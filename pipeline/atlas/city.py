@@ -14,16 +14,19 @@ from .common import derived_id, log, place_name, place_offset, stable_seed, warn
 from .sites import core_zone, landmark_sites, main_axis
 
 
-def street_place_stems(features: list[dict], cities: list[dict], skip: str) -> list[dict]:
-    """Stems for streets named after the territory's other cities and its named landforms."""
+def street_place_stems(features: list[dict], cities: list[dict], skip: str, only: set | None = None) -> list[dict]:
+    """Stems for streets named after the territory's other cities and its named landforms; `only`: just these
+    cities and landforms (those of the city's own nation, where the territory holds several)."""
     out = []
     for c in cities:
-        if c["id"] == skip:
+        if c["id"] == skip or only is not None and c["id"] not in only:
             continue
         n = c["names"]
         out.append({"zh": n["zh"].removesuffix("市"), "en": n["en"].removesuffix(" City"),
                     **{k: n[k] for k in CONLANGS if n.get(k)}})
     for fe in features:
+        if only is not None and fe["id"] not in only:
+            continue
         if fe["subtype"] in ("bay", "fjord", "peak", "lake", "mountain_range", "island", "cape", "glacier"):
             n = fe["names"]
             out.append({"zh": n["zh"], "en": n["en"], **{k: n[k] for k in CONLANGS if n.get(k)}})
@@ -55,9 +58,32 @@ def build_streets(world, sp, features, frame, seed, cities, districts, district_
     rivers_r = real(shapely.union_all(river_lines)).buffer(sp.get("river_gap_km", 0.05)) if river_lines else None
     safe_all = real(land) if lakes_r is None else real(land).difference(lakes_r)
     out = []
+    naming = world.street_naming(gen) if (gen := next((g for g in world.generators if g.get("streets") == sp), None)) else {}
+    nation_of = {}
+    if naming:  # each city's nation, and the nation each named landform lies in (by the district round its spot)
+        for c in cities:
+            cur = c
+            while cur and cur["id"] not in naming:
+                cur = world.divisions.get(cur.get("parent"))
+            nation_of[c["id"]] = cur["id"] if cur else None
+        for fe in features:
+            at = (fe.get("detect") or {}).get("at_km")
+            i = next((i for i, poly in dist_polys.items() if at and poly.contains(Point(at))), None)
+            nation_of[fe["id"]] = nation_of.get(cities[district_city[i]]["id"]) if i is not None else None
     for ci, city in enumerate(cities):
-        namer = streets.Namer(ROOT / "world" / "names" / "streets.yaml", street_place_stems(features, cities, city["id"]),
-                              territory_langs(cities), sp.get("name_styles"))
+        own = naming.get(nation_of.get(city["id"]))  # None: a territory of one nation, or a nation without its own naming
+        if own:
+            ws = own["weights"]
+            styles_of = {st: ({k: v for k, v in ws.items() if k != "numbered"} if st != "planned" else ws) for st in ("planned", "mixed", "organic")}
+            # the nation's own towns (the districts of this unit) and the landforms within it
+            towns = [d for i, d in enumerate(districts) if district_city[i] == ci]
+            places = street_place_stems([fe for fe in features if nation_of.get(fe["id"]) == nation_of[city["id"]]], towns, "", None)
+            namer = streets.Namer(ROOT / "world" / "names" / "streets.yaml", places, territory_langs(cities), styles_of,
+                                  {"heroes": own["people"], "national": own["symbols"], "surnames": own["surnames"]},
+                                  sp["nation_naming"].get("numbered_max"))
+        else:
+            namer = streets.Namer(ROOT / "world" / "names" / "streets.yaml", street_place_stems(features, cities, city["id"]),
+                                  territory_langs(cities), sp.get("name_styles"))
         city_streets, styles, named, ctx, city_sites = [], {}, {}, {}, []
         for i, d in enumerate(districts):
             if district_city[i] != ci or ("only" in sp and d["id"] not in sp["only"]):
@@ -112,6 +138,13 @@ def build_streets(world, sp, features, frame, seed, cities, districts, district_
                    district_city[district_index[nm["district"]]] == ci and not any(st.key == (district_index[nm["district"]], "grid", nm["axis"], nm.get("line", 0)) for st in city_streets)]
         for zh in missing:
             warn(f"street {zh}: no arterial at that axis and line")
+        if own and own["ally"]:
+            # the capital's longest unnamed avenue honours its closest ally (one avenue, and only a mutual ally)
+            cap = next((i for i, d in enumerate(districts) if d["id"] == own["capital"]), None)
+            free = [st for st in city_streets if st.cls == "arterial" and st.key not in named and st.district == cap]
+            if free:
+                st = max(free, key=lambda st: (round(st.geom.length, 6), repr(st.key)))
+                named[st.key] = {"names": namer.compose(own["ally"], namer.suffixes["arterial"][0]), "status": "generated"}
         rng = np.random.default_rng([seed, 7, ci])
         streets.assign_names(city_streets, namer, styles, rng, named)
         out.append((cities[ci], city_streets, ctx, city_sites))

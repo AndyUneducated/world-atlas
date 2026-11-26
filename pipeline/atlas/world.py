@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import re
 from pathlib import Path
 
@@ -157,6 +158,10 @@ def _merge(base: dict, over: dict) -> dict:
     return out
 
 
+# Names of real places a street of the fictional world must not carry (a national animal written "马达加斯加狐猴").
+REAL_PLACE_WORDS = re.compile(r"马达加斯加|Madagascar|非洲|Africa|印度|India|阿拉伯|Arab")
+
+
 class ValidationError(Exception):
     pass
 
@@ -255,7 +260,62 @@ class World:
         ids = inside | set(self.ancestors(tid)) | places | lines | features
         names = {p.name: p.read_text(encoding="utf-8") for p in sorted((self.root / "names").glob("*.yaml"))}
         entities = {i: {k: v for k, v in self.entities[i].items() if k not in TEXT_KEYS} for i in sorted(ids)}
-        return {"spec": spec, "entities": entities, "engineering": self.engineering, "names": names}
+        out = {"spec": spec, "entities": entities, "engineering": self.engineering, "names": names}
+        if naming := self.street_naming(spec):  # nation card data the street names are drawn from (not in `entities`)
+            out["street_naming"] = naming
+        return out
+
+    def street_naming(self, spec: dict) -> dict:
+        """How each nation of a region with several names its streets (streets.nation_naming in its generator):
+        its class's theme weights, the people its streets may be named after (its past leaders, its head where the
+        class honours the living, and figures with the class's titles drawn from its name pool), its national symbols,
+        and the one ally an avenue of its capital may be named after: a mutual ally neither side counts as a rival."""
+        nn = (spec.get("streets") or {}).get("nation_naming")
+        if not nn:
+            return {}
+        pools, local = self.politics.get("names", {}), self.politics.get("local_names", {})
+        bare = lambda s: re.sub(r"（[^）]*）|\([^)]*\)", "", s).strip()  # noqa: E731
+        out = {}
+        for nid in sorted(m for m in self.region_members(spec) if self.divisions.get(m, {}).get("subtype") == "country"):
+            if nid not in nn["nations"]:
+                continue
+            n, cls = self.divisions[nid], nn["classes"][nn["nations"][nid]]
+            nat = n.get("nation") or {}
+            people = [{"zh": bare(p["name"]["zh"]), "en": bare(p["name"]["en"])} for p in nat.get("predecessors") or []]
+            if cls.get("head") and nat.get("head", {}).get("name"):
+                people.append({"zh": bare(nat["head"]["name"]["zh"]), "en": bare(nat["head"]["name"]["en"])})
+            cap = self.divisions.get(n.get("capital"), {})
+            lang = "art-x-kasiri" if cap.get("names", {}).get("art-x-kasiri") else "art-x-ranova"
+            own = local.get(nid) or {}
+            lang = lang if lang in own else next(iter(own), lang)
+            pool = own.get(lang) or pools.get(lang)
+            rng = __import__("numpy").random.default_rng(int(hashlib.sha1(f"streets:{nid}".encode()).hexdigest()[:8], 16))
+            titles = cls.get("titles") or []
+            for k in range(cls.get("figures", 0) if titles and pool else 0):
+                zh_t, en_t = (x.strip() for x in titles[k % len(titles)].split("|"))
+                for _ in range(50):
+                    g, f = pool["given"][int(rng.integers(len(pool["given"])))], pool["family"][int(rng.integers(len(pool["family"])))]
+                    gz, fz, ge, fe = (g[0], f[0], g[1], f[1]) if lang == "zh" else (g[1], f[1], g[0], f[0])
+                    p = {"zh": zh_t.format(g=gz, f=fz), "en": en_t.format(g=ge, f=fe)}
+                    if p["zh"] not in {q["zh"] for q in people}:
+                        people.append(p)
+                        break
+            symbols = [{"zh": bare(s["zh"]), "en": " ".join(x[:1].upper() + x[1:] for x in bare(s["en"]).split())}
+                       for k in ("flower", "tree", "bird", "animal") if isinstance(s := (nat.get("symbols") or {}).get(k), dict)
+                       and 1 < len(bare(s["zh"])) <= 6 and not REAL_PLACE_WORDS.search(s["zh"] + " " + s["en"])]
+            ally = None
+            for a in nat.get("allies") or []:
+                o = (self.divisions.get(a) or {}).get("nation") or {}
+                if nid in (o.get("allies") or []) and nid not in (o.get("rivals") or []) and a not in (nat.get("rivals") or []) \
+                        and a in nn["nations"] and self.divisions[a].get("short_names"):
+                    ally = {k: self.divisions[a]["short_names"][k] for k in ("zh", "en")}
+                    break
+            # plain family names (拉科托街): the name pool's, without a given name, so no living person is meant
+            surnames = [{"zh": f[0], "en": f[1]} if lang == "zh" else {"zh": f[1], "en": f[0]} for f in (pool or {}).get("family", [])
+                        if not REAL_PLACE_WORDS.search(f[0] + f[1])] if cls["weights"].get("surnames") else []
+            out[nid] = {"weights": cls["weights"], "people": people, "symbols": symbols, "surnames": surnames, "ally": ally,
+                        "capital": n.get("capital")}
+        return out
 
     @staticmethod
     def _flag_errors(d: dict) -> list[str]:

@@ -261,12 +261,16 @@ class Namer:
     """Street names in Chinese, English and the city's own languages, from stems and class suffixes, unique within a city."""
 
     def __init__(self, path: Path, places: list[dict], langs: tuple[str, ...] = ("art-x-viking", "art-x-buckham"),
-                 styles: dict | None = None):
+                 styles: dict | None = None, themes: dict | None = None, numbered_max: int | None = None):
+        """themes: stems for themes of this city alone (a nation's people and symbols); numbered_max: the highest
+        ordinal of a numbered street (经十二路); without it a city that runs out of names numbers on."""
         self.langs = langs
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         self.suffixes = {cls: [_row(s) for s in rows] for cls, rows in data["suffixes"].items()}
         self.themes = {t: [_row(s) for s in rows] for t, rows in data["themes"].items()}
         self.themes["places"] = places
+        self.themes.update(themes or {})
+        self.numbered_max = numbered_max
         self.numbered = [_row(s) for s in data["numbered"]]
         self.styles = styles or data["styles"]
         self.used: set[str] = set()
@@ -308,6 +312,8 @@ class Namer:
 
     def theme(self, style: str, rng: np.random.Generator) -> str:
         weights = self.styles[style]
+        if self.numbered_max:  # a city with its own themes (a nation's) skips those it has no stems for
+            weights = {t: w for t, w in weights.items() if t == "numbered" or self.themes.get(t)}
         names = list(weights)
         w = np.array([weights[t] for t in names], float)
         return names[rng.choice(len(names), p=w / w.sum())]
@@ -327,6 +333,8 @@ class Namer:
     def single(self, cls: str, style: str, rng: np.random.Generator) -> dict:
         for _ in range(40):
             t = self.theme(style, rng)
+            while t == "numbered" and self.numbered_max:  # a city with its own themes keeps to them
+                t = self.theme(style, rng)
             if t == "numbered":
                 t = "civic"
             names = self.compose(self.stem(t, rng), self.suffix(cls, rng))
@@ -341,10 +349,29 @@ class Namer:
             t = self.theme(style, rng)
             stem = self.numbered[rng.integers(2)] if t == "numbered" else self.stem(t, rng)
             suffix = self.suffix(cls, rng) if t != "numbered" else self.suffixes["collector"][0]
+            if t == "numbered" and self.numbered_max and count > self.numbered_max:
+                continue
             names = [self.compose(stem, suffix, n + 1) for n in range(count)]
             if not any(nm["zh"] in self.used for nm in names):
                 self.used.update(nm["zh"] for nm in names)
                 return names
+        if self.numbered_max:  # pools used up: the first stem of the city's themes with a suffix still free
+            weights = self.styles[style]
+            for t in sorted((t for t in weights if t != "numbered" and self.themes.get(t)), key=lambda t: -weights[t]):
+                for stem in self.themes[t]:
+                    for suffix in self.suffixes[cls]:
+                        names = [self.compose(stem, suffix, n + 1 if count > 1 else 0) for n in range(count)]
+                        if not any(nm["zh"] in self.used for nm in names):
+                            self.used.update(nm["zh"] for nm in names)
+                            return names
+            for k in range(2, self.numbered_max + 1):  # then a stem's second, third … street of a kind (泉水三街)
+                for t in sorted((t for t in weights if t != "numbered" and self.themes.get(t)), key=lambda t: -weights[t]):
+                    for stem in self.themes[t]:
+                        for suffix in self.suffixes[cls]:
+                            names = [self.compose(stem, suffix, k + n) for n in range(count)]
+                            if k + count - 1 <= self.numbered_max and not any(nm["zh"] in self.used for nm in names):
+                                self.used.update(nm["zh"] for nm in names)
+                                return names
         # pools used up: continue a numbered series past its highest ordinal
         stem, suffix = self.numbered[rng.integers(2)], self.suffixes["collector"][0]
         start = 1
