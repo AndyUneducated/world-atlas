@@ -56,3 +56,4 @@
 - 转轮无边法王国的任职者（M110）：全部是出家人，用法号人名库 `local_names.div_zw79v9`（姓位放「尊者」，名是法号），国家块 `name_langs: {zh: 100}`；大衡王朝用古典风格的汉语人名库。
 - 坦德罗的地点按名片摆放（M142）：镇上只留首席修道院长府、神圣议会厅、通行证办公室、客舍、圣像画坊和手稿图书馆；圣山顶小礼拜堂在 2625 m 的主峰；圣十字、变容、圣母安息、圣乔治四座修道院在约 1100 m 的半山腰台地；圣尼古拉、灯塔、瀑布、白崖四座在海边悬崖；圣灵、雪松两座在内陆深林，牧羊人、洞穴两座最偏远，离镇约 17 km；寂静谷隐修处在内陆。这些地点都写 `rural: true`。圣山有十二座修道院，地图上全部画出（另有两处隐修处）；神圣议会十二席，每座修道院一名代表（M145，原先名片写二十座）。
 - 街道命名（M146）：每个国家只用本国的城市、地貌、人物和象征命名街道，首都另有一条以盟国命名的大道；各国的政体分类在 `world/generator/ranova.yaml` 的 `streets.nation_naming.nations`，各类的主题权重和人物称号在同一处的 `classes`，新增的词表（revolution、fatherland、christian、islamic、buddhist、royal、millennial、solar、commune、dynasty、company）在 `world/names/streets.yaml`。
+- 路名词表扩充（M147）：拉诺瓦专用词表 ranova_flora、ranova_fauna、ranova_land、ranova_trades、ranova_culture，以及地名式词干 ranova_words、kasiri_words（各国按首都的语言取用，分类权重里写作 native），都在 `world/names/streets.yaml`。名片若举例具体路名，改词表后要核对这些路名是否还在（Linux 构建为准）。

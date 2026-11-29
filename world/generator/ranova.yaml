@@ -216,42 +216,43 @@ streets:
   # leaders name streets after their leaders and heroes, theocracies after their faith, democracies plainly.
   # weights: the themes of world/names/streets.yaml, plus places (its own cities and landforms), heroes (its past
   # leaders, its head if head: true, and `figures` people with the class's titles from its name pool) and national
-  # (its flower, tree, bird and animal), surnames (plain family names from its name pool); numbered only in planned districts, at most numbered_max to a grid.
+  # (its flower, tree, bird and animal), surnames (plain family names from its name pool), native (place-like words in its
+  # capital's language, M147); numbered only in planned districts, at most numbered_max to a grid.
   nation_naming:
     numbered_max: 12
     classes:
-      democracy: { weights: { surnames: 3, places: 4, landscape: 3, flora: 3, fauna: 2, trades: 2, culture: 2, national: 1, heroes: 1, numbered: 1 } }
-      christian_democracy: { weights: { surnames: 3, places: 4, landscape: 3, flora: 2, fauna: 1, trades: 2, culture: 2, christian: 2, national: 1, heroes: 1, numbered: 1 } }
-      islamic_democracy: { weights: { surnames: 3, places: 4, landscape: 3, flora: 2, fauna: 1, trades: 3, culture: 2, islamic: 2, national: 1, numbered: 1 } }
-      royal_democracy: { weights: { surnames: 3, places: 4, landscape: 3, flora: 2, fauna: 1, trades: 2, culture: 2, royal: 2, national: 1, heroes: 1, numbered: 1 } }
-      trusteeship: { weights: { surnames: 1, places: 3, landscape: 3, flora: 2, culture: 2, trades: 1, civic: 2, numbered: 1 } }
-      nominal_republic: { weights: { surnames: 3, places: 3, trades: 3, landscape: 2, flora: 2, fauna: 1, culture: 1, national: 1 } }
-      party_state: { weights: { revolution: 4, heroes: 3, places: 2, national: 1, culture: 1, landscape: 1, numbered: 2 }, figures: 10,
+      democracy: { weights: { surnames: 3, places: 4, landscape: 3, flora: 3, fauna: 2, trades: 2, culture: 2, national: 1, heroes: 1, numbered: 1, ranova_flora: 3, ranova_fauna: 2, ranova_land: 3, ranova_trades: 2, ranova_culture: 2, native: 4 } }
+      christian_democracy: { figures: 40, titles: ["圣{g} | St {g}"], weights: { surnames: 3, places: 4, landscape: 3, flora: 2, fauna: 1, trades: 2, culture: 2, christian: 2, national: 1, heroes: 2, numbered: 1, ranova_flora: 2, ranova_fauna: 1, ranova_land: 3, ranova_trades: 2, ranova_culture: 2, native: 4 } }
+      islamic_democracy: { weights: { surnames: 3, places: 4, landscape: 3, flora: 2, fauna: 1, trades: 3, culture: 2, islamic: 2, national: 1, numbered: 1, ranova_flora: 2, ranova_fauna: 1, ranova_land: 3, ranova_trades: 3, ranova_culture: 2, native: 4 } }
+      royal_democracy: { weights: { surnames: 3, places: 4, landscape: 3, flora: 2, fauna: 1, trades: 2, culture: 2, royal: 2, national: 1, heroes: 1, numbered: 1, ranova_flora: 2, ranova_fauna: 1, ranova_land: 3, ranova_trades: 2, ranova_culture: 2, native: 4 } }
+      trusteeship: { weights: { surnames: 1, places: 3, landscape: 3, flora: 2, culture: 2, trades: 1, civic: 2, numbered: 1, ranova_flora: 2, ranova_land: 3, ranova_trades: 1, ranova_culture: 2, native: 4 } }
+      nominal_republic: { weights: { surnames: 3, places: 3, trades: 3, landscape: 2, flora: 2, fauna: 1, culture: 1, national: 1, ranova_flora: 2, ranova_fauna: 1, ranova_land: 2, ranova_trades: 3, ranova_culture: 1, native: 4 } }
+      party_state: { weights: { revolution: 4, heroes: 3, places: 2, national: 1, culture: 1, landscape: 1, numbered: 2, ranova_land: 1, ranova_culture: 1, native: 2 }, figures: 10,
                      titles: ["{f}烈士 | Martyr {f}", "{f}将军 | General {f}", "{f}同志 | Comrade {f}"] }
-      leader_cult: { weights: { revolution: 3, heroes: 4, places: 2, national: 1, culture: 1, numbered: 2 }, head: true, figures: 10,
+      leader_cult: { weights: { revolution: 3, heroes: 4, places: 2, national: 1, culture: 1, numbered: 2, ranova_culture: 1, native: 2, ranova_land: 1 }, head: true, figures: 10,
                      titles: ["{f}烈士 | Martyr {f}", "{f}将军 | General {f}", "{f}同志 | Comrade {f}"] }
-      guerrilla: { weights: { revolution: 4, heroes: 3, places: 2, landscape: 2, trades: 1 }, figures: 10,
+      guerrilla: { weights: { revolution: 4, heroes: 3, places: 2, landscape: 2, trades: 1, ranova_land: 2, ranova_trades: 1, native: 2 }, figures: 10,
                    titles: ["{f}烈士 | Martyr {f}", "{f}同志 | Comrade {f}"] }
-      national_dictatorship: { weights: { fatherland: 4, heroes: 3, places: 2, national: 1, landscape: 1, numbered: 2 }, head: true, figures: 10,
+      national_dictatorship: { weights: { fatherland: 4, heroes: 3, places: 2, national: 1, landscape: 1, numbered: 2, ranova_land: 1, native: 2 }, head: true, figures: 10,
                                titles: ["{f}元帅 | Marshal {f}", "{f}将军 | General {f}", "{f}烈士 | Martyr {f}"] }
-      junta: { weights: { fatherland: 4, heroes: 3, places: 2, national: 1, landscape: 1, numbered: 2 }, figures: 10,
+      junta: { weights: { fatherland: 4, heroes: 3, places: 2, national: 1, landscape: 1, numbered: 2, ranova_land: 1, native: 2 }, figures: 10,
                titles: ["{f}元帅 | Marshal {f}", "{f}将军 | General {f}", "{f}上校 | Colonel {f}"] }
-      legion: { weights: { fatherland: 3, christian: 2, heroes: 3, places: 2, landscape: 1, numbered: 1 }, head: true, figures: 10,
+      legion: { weights: { fatherland: 3, christian: 2, heroes: 3, places: 2, landscape: 1, numbered: 1, ranova_land: 1, native: 2 }, head: true, figures: 10,
                 titles: ["殉道者{g} | Martyr {g}", "{f}队长 | Captain {f}"] }
-      emirate: { weights: { islamic: 5, heroes: 2, places: 2, landscape: 2, trades: 1 }, figures: 8,
+      emirate: { weights: { islamic: 5, heroes: 2, places: 2, landscape: 2, trades: 1, ranova_land: 2, ranova_trades: 1, native: 2 }, figures: 8,
                  titles: ["伊玛目{f} | Imam {f}", "谢赫{g} | Sheikh {g}"] }
-      sultanate: { weights: { islamic: 3, royal: 2, heroes: 2, places: 3, landscape: 2, trades: 1, national: 1 }, head: true, figures: 6,
+      sultanate: { weights: { islamic: 3, royal: 2, heroes: 2, places: 3, landscape: 2, trades: 1, national: 1, ranova_land: 2, ranova_trades: 1, native: 2 }, head: true, figures: 6,
                    titles: ["苏丹{g} | Sultan {g}", "谢赫{g} | Sheikh {g}"] }
-      monastic: { weights: { christian: 5, heroes: 2, places: 2, landscape: 2, trades: 1, flora: 1 }, figures: 8, titles: ["圣{g} | St {g}"] }
-      buddhist_kingdom: { weights: { buddhist: 3, royal: 2, heroes: 1, places: 3, landscape: 2, flora: 2, national: 1 } }
-      buddhist_theocracy: { weights: { buddhist: 5, heroes: 2, places: 2, landscape: 2 }, figures: 8, titles: ["{g}尊者 | Venerable {g}"] }
-      millennial: { weights: { millennial: 5, heroes: 1, places: 2, landscape: 1 }, head: true, figures: 6, titles: ["使者{g} | Messenger {g}"] }
-      solar: { weights: { solar: 4, heroes: 2, places: 2, landscape: 2, flora: 1 }, head: true }
-      dynasty: { weights: { surnames: 1, dynasty: 4, places: 3, landscape: 2, trades: 1, flora: 1, heroes: 1 } }
-      commune: { weights: { surnames: 1, commune: 4, trades: 3, places: 2, landscape: 2, flora: 1 } }
-      clans: { weights: { surnames: 1, landscape: 4, flora: 3, fauna: 3, places: 3, trades: 1 } }
-      matrilineal: { weights: { surnames: 1, landscape: 4, flora: 3, fauna: 3, places: 3, trades: 1, heroes: 1 }, figures: 6, titles: ["{g}祖母 | Grandmother {g}"] }
-      company: { weights: { company: 4, trades: 3, places: 2, landscape: 1, numbered: 2 } }
+      monastic: { weights: { christian: 5, heroes: 2, places: 2, landscape: 2, trades: 1, flora: 1, ranova_flora: 1, ranova_land: 2, ranova_trades: 1, native: 2 }, figures: 8, titles: ["圣{g} | St {g}"] }
+      buddhist_kingdom: { weights: { buddhist: 3, royal: 2, heroes: 1, places: 3, landscape: 2, flora: 2, national: 1, ranova_flora: 2, ranova_land: 2, native: 2 } }
+      buddhist_theocracy: { weights: { buddhist: 5, heroes: 2, places: 2, landscape: 2, ranova_land: 2, native: 2 }, figures: 8, titles: ["{g}尊者 | Venerable {g}"] }
+      millennial: { weights: { millennial: 5, heroes: 1, places: 2, landscape: 1, ranova_land: 1, native: 2 }, head: true, figures: 6, titles: ["使者{g} | Messenger {g}"] }
+      solar: { weights: { solar: 4, heroes: 2, places: 2, landscape: 2, flora: 1, ranova_flora: 1, ranova_land: 2, native: 2 }, head: true }
+      dynasty: { weights: { surnames: 1, dynasty: 4, places: 3, landscape: 2, trades: 1, flora: 1, heroes: 1, ranova_flora: 1, ranova_land: 2, ranova_trades: 1 } }
+      commune: { weights: { surnames: 1, commune: 4, trades: 3, places: 2, landscape: 2, flora: 1, ranova_flora: 1, ranova_land: 2, ranova_trades: 3, native: 4 } }
+      clans: { weights: { surnames: 1, landscape: 4, flora: 3, fauna: 3, places: 3, trades: 1, ranova_flora: 3, ranova_fauna: 3, ranova_land: 4, ranova_trades: 1, native: 4 } }
+      matrilineal: { weights: { surnames: 1, landscape: 4, flora: 3, fauna: 3, places: 3, trades: 1, heroes: 1, ranova_flora: 3, ranova_fauna: 3, ranova_land: 4, ranova_trades: 1, native: 4 }, figures: 6, titles: ["{g}祖母 | Grandmother {g}"] }
+      company: { weights: { company: 4, trades: 3, places: 2, landscape: 1, numbered: 2, ranova_land: 1, ranova_trades: 3, native: 2 } }
     nations:
       div_p735rv: democracy             # 拉诺瓦联合共和国（流亡政府）
       div_mj41d0: christian_democracy   # 安博哈拉基督教联邦

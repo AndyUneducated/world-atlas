@@ -269,7 +269,8 @@ class Namer:
         self.suffixes = {cls: [_row(s) for s in rows] for cls, rows in data["suffixes"].items()}
         self.themes = {t: [_row(s) for s in rows] for t, rows in data["themes"].items()}
         self.themes["places"] = places
-        self.themes.update(themes or {})
+        # a theme given by name (a nation's native words) takes that theme of the file
+        self.themes.update({k: self.themes.get(v, []) if isinstance(v, str) else v for k, v in (themes or {}).items()})
         self.numbered_max = numbered_max
         self.numbered = [_row(s) for s in data["numbered"]]
         self.styles = styles or data["styles"]

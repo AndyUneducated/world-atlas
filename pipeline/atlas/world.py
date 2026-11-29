@@ -313,8 +313,10 @@ class World:
             # plain family names (拉科托街): the name pool's, without a given name, so no living person is meant
             surnames = [{"zh": f[0], "en": f[1]} if lang == "zh" else {"zh": f[1], "en": f[0]} for f in (pool or {}).get("family", [])
                         if not REAL_PLACE_WORDS.search(f[0] + f[1])] if cls["weights"].get("surnames") else []
+            # place-like stems in the capital's language (world/names/streets.yaml: ranova_words, kasiri_words)
+            native = next((f"{k.removeprefix('art-x-')}_words" for k in ("art-x-kasiri", "art-x-ranova") if cap.get("names", {}).get(k)), None)
             out[nid] = {"weights": cls["weights"], "people": people, "symbols": symbols, "surnames": surnames, "ally": ally,
-                        "capital": n.get("capital")}
+                        "capital": n.get("capital"), "native": native}
         return out
 
     @staticmethod

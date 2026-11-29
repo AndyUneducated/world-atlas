@@ -79,7 +79,7 @@ def build_streets(world, sp, features, frame, seed, cities, districts, district_
             towns = [d for i, d in enumerate(districts) if district_city[i] == ci]
             places = street_place_stems([fe for fe in features if nation_of.get(fe["id"]) == nation_of[city["id"]]], towns, "", None)
             namer = streets.Namer(ROOT / "world" / "names" / "streets.yaml", places, territory_langs(cities), styles_of,
-                                  {"heroes": own["people"], "national": own["symbols"], "surnames": own["surnames"]},
+                                  {"heroes": own["people"], "national": own["symbols"], "surnames": own["surnames"], "native": own["native"] or ""},
                                   sp["nation_naming"].get("numbered_max"))
         else:
             namer = streets.Namer(ROOT / "world" / "names" / "streets.yaml", street_place_stems(features, cities, city["id"]),
