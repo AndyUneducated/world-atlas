@@ -627,6 +627,58 @@ def _government(entities: dict, people: "_People", nid: str, n: dict) -> None:
     }
 
 
+
+def _councils(world: World, model: dict, entities: dict, people: "_People") -> None:
+    """City councils of states whose parliament is not modelled as an election (politics.yaml councils:, M154), keyed
+    by a state or a province: the nearest key above a city applies. A body with appointed: true has only its head
+    (and basis, how it is chosen, where not by the national government); otherwise the council's seats go to the
+    parties by their shares (a province's local entry replaces them there), varied city by city and divided by
+    d'Hondt; the government is the parties listed in order that hold seats, joined by the largest others until it has
+    a majority, and the mayor and the speaker are of its first party. Named last, so that adding them renames no one."""
+    spec = model.get("councils", {})
+    for cid, c in world.divisions.items():
+        up = [cid, *world.ancestors(cid)]
+        if c.get("subtype") != "locality" or cid not in entities or any(a in model["legislatures"] or a in model.get("appointed_councils", {}) for a in up):
+            continue
+        if not (key := next((a for a in up if a in spec), None)):
+            continue
+        body, clangs = spec[key], _langs(entities, cid)
+        where = next((a for a in up if a in people.local), key)
+        head = {"title": body["mayor"], "name": people.draw("mayor:" + cid, clangs, where=where)}
+        out = {"names": body["names"], **({"notes": body["notes"]} if "notes" in body else {})}
+        if body.get("appointed"):
+            entities[cid]["council"] = {**out, "appointed": True, **({"basis": body["basis"]} if "basis" in body else {}), "head": head}
+            continue
+        local = next((body["local"][a] for a in up if a in body.get("local", {})), {})
+        shares, order = local.get("shares", body["shares"]), local.get("government", body.get("government", []))
+        rng = _rng("council:" + cid)
+        share = {p: v * float(np.exp(rng.normal(0, body.get("spread", 0.15)))) for p, v in shares.items()}
+        tot = sum(share.values())
+        share = {p: v / tot for p, v in share.items()}
+        b0, b1, lo, hi = body.get("seats", (21, 6, 15, 61))
+        seats = int(np.clip(round(b0 + b1 * math.log2(max(c.get("population", 100_000), 1) / 100_000)), lo, hi))
+        seats += 1 - seats % 2
+        won = {p: 0 for p in share}
+        for _ in range(seats):
+            p = max(share, key=lambda q: share[q] / (won[q] + 1))
+            won[p] += 1
+        gov = [p for p in order if won.get(p)]
+        for p in sorted(won, key=lambda q: (-won[q], -share[q])):
+            if sum(won[g] for g in gov) * 2 > seats:
+                break
+            if p not in gov and won[p]:
+                gov.append(p)
+        gov = gov or [max(won, key=won.get)]
+        lead = max(gov, key=lambda g: won[g]) if not order else gov[0]
+        entities[cid]["council"] = {
+            **out,
+            "turnout": round(float(np.clip(body.get("turnout", 55) + rng.uniform(-6, 6), 20, 95)), 1),
+            "head": {**head, "party": lead},
+            "speaker": {"title": body["speaker"], "party": lead,
+                        "name": people.draw("council-speaker:" + cid, clangs, where=where)},
+            **_chamber(won, share, {}, gov),
+        }
+
 def _key_offices(entities: dict, people: "_People", nid: str, n: dict) -> None:
     """A state's key offices, each holder drawn unless the card block names them."""
     langs, avoid = _name_langs(entities, nid, n), {_given(n["head"]["name"])}
@@ -915,7 +967,7 @@ def annotate(world: World, entities: dict) -> None:
             "id": pid, "kind": "party", "subtype": "party", "status": "generated",
             **{k: p[k] for k in ("names", "short_names", "color", "flag", "flag_notes", "spectrum", "family", "ideology", "axes", "leader",
                                  "leader_title", "members", "youth_wing", "slogan", "policies", "allies", "factions", "organisation", "notes",
-                                 "history", "seated", "based", "legal_status", "reunification", "backers") if k in p},
+                                 "history", "seated", "based", "legal_status", "reunification", "secession", "backers") if k in p},
             "home": home,
             "standing": _standing(world, entities, pid, p, home),
             **({"hq": hq} if hq else {}),
@@ -943,6 +995,7 @@ def annotate(world: World, entities: dict) -> None:
                                             "head": {"title": body["mayor"], "name": people.draw("mayor:" + c["id"], clangs, where=nid)}}
     _leadership(world, model, entities, people, parties, seats_held)
     _organizations(world, model, entities, people)
+    _councils(world, model, entities, people)
     if dump := os.environ.get("ATLAS_DUMP_NAMES"):  # every drawn name by its key, to carry renames into the texts
         with open(dump, "w", encoding="utf-8") as f:
             json.dump(people.memo, f, ensure_ascii=False)

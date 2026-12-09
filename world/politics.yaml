@@ -564,6 +564,109 @@ appointed_councils:
     names: {zh: "城仓与劳役署", en: "Storehouse and Labour Office"}
     mayor: {zh: "仓守", en: "Keeper of the Storehouse"}
     notes: {zh: "仓守由所在一方的总督以太阳之子的名义任命，掌管城中的粮仓和劳役名册；各村社推举的头人每月在仓署前与他和结绳官核对账目。", en: "The Keeper of the Storehouse is appointed by the governor of the quarter in the name of the Son of the Sun and holds the city's granaries and labour rolls; every month the headmen chosen by the village communities check the accounts with him and the cord-keepers at the storehouse door."}
+# City councils of states whose parliament is not modelled as an election (M154), keyed by a state or a province;
+# the nearest key above a city applies. appointed: true gives a body with only its head, and basis says how it is
+# chosen where that is not by the national government. Otherwise the seats go to the parties by shares (a province's
+# local entry replaces shares and government there), varied city by city (spread) and divided by d'Hondt; seats is
+# [at 100,000 people, added per doubling, least, most]; government lists the parties that govern where they win
+# seats, the largest others joining until it has a majority.
+councils:
+  # >>> vedra (M154)
+  div_mxk885:  # 瓦尼亚：民选市议会
+    names: {zh: 市议会, en: City Council}
+    mayor: {zh: 市长, en: Mayor}
+    speaker: {zh: 市议会议长, en: Chair of the City Council}
+    notes: {zh: 市议会按比例代表制选举，任期四年；市长由议会多数选出，领导市政府。, en: 'The city council is elected by proportional representation for four years; the mayor is chosen by its majority and leads the city government.'}
+    turnout: 58
+    shares: {pty_jqnwrm: 36, pty_ncer3e: 25, pty_f163h4: 18, pty_g7db2m: 10}
+    government: [pty_jqnwrm, pty_ncer3e]
+    local:
+      div_e4j47k: {shares: {pty_m10v4z: 32, pty_jqnwrm: 24, pty_ncer3e: 22, pty_f163h4: 12, pty_g7db2m: 6}, government: [pty_m10v4z, pty_jqnwrm]}
+      div_4z3k75: {shares: {pty_21f5qv: 40, pty_ncer3e: 20, pty_jqnwrm: 18, pty_f163h4: 6, pty_g7db2m: 4}, government: [pty_21f5qv, pty_ncer3e]}
+      div_4z3f6y: {shares: {pty_9f9qks: 42, pty_ncer3e: 20, pty_jqnwrm: 16, pty_g7db2m: 8, pty_f163h4: 4}, government: [pty_9f9qks, pty_ncer3e]}
+  div_2s5x7j:  # 布拉什科
+    appointed: true
+    names: {zh: 市行政公署, en: City Administration}
+    mayor: {zh: 市行政长官, en: Head of the City Administration}
+    basis: {zh: 由自称的布拉什科共和国总统任命，瓦尼亚联邦不承认, en: 'Appointed by the president of the self-proclaimed Republic of Brashko; not recognised by the Vanian federation'}
+    notes: {zh: 联邦法律下的市议会在独立宣布后停止运作，市行政长官由布拉什科共和国总统任命，向共和国内政部负责。, en: 'The city council under federal law stopped meeting after independence was declared; the head of the city administration is appointed by the president of the Republic of Brashko and answers to its interior ministry.'}
+  div_g113sd:  # 南塔拉什
+    appointed: true
+    names: {zh: 市人民委员会, en: City People's Committee}
+    mayor: {zh: 主席, en: Chair}
+    basis: {zh: 由居民大会推举，联邦只承认殖民地总督府, en: "Chosen by residents' assemblies; the federation recognises only the Governor's Office"}
+    notes: {zh: 人民委员会由各街区的居民大会推举，收税、办学校、调解纠纷；联邦殖民地总督府仍在运作，但城里的大部分事务由人民委员会处理。, en: "The People's Committee is chosen by the residents' assemblies of each quarter; it collects taxes, runs schools and settles disputes. The federal Governor's Office still works, but most of the town's affairs are handled by the committee."}
+  div_5ztd7v:  # 托尔卡
+    appointed: true
+    names: {zh: 戒严区市政管理处, en: Martial Law Municipal Office}
+    mayor: {zh: 主任, en: Director}
+    notes: {zh: 戒严以来，市政由联邦任命的管理处主任负责，城里的联邦军队指挥官对治安和宵禁有最终决定权。, en: 'Since martial law was declared, the town is run by a director appointed by the federation, and the commander of the federal troops in town has the last word on policing and the curfew.'}
+  div_sajfdg:  # 下谷
+    appointed: true
+    names: {zh: 军政署城镇办事处, en: Town Office of the Military Administration}
+    mayor: {zh: 主任, en: Director}
+    basis: {zh: 由联邦国防部军政署任命, en: Appointed by the Military Administration of the federal Ministry of Defence}
+    notes: {zh: 占领区不设民选机构，城镇由军政署派驻的办事处管理；原居民的长老会可以向办事处提出请愿，但没有决定权。, en: "The occupied zone has no elected bodies; its towns are run by offices of the Military Administration. The original residents' councils of elders may petition the office but decide nothing."}
+  div_srn7wv:  # 卡斯特里亚：不经竞争的市议会
+    names: {zh: 市议会, en: City Council}
+    mayor: {zh: 市长, en: Mayor}
+    speaker: {zh: 市议会主席, en: President of the City Council}
+    notes: {zh: 市议会每五年选举一次，但反对派候选人常被取消资格，选举不具竞争性；市长由总统任命，市议会只能确认。, en: 'The city council is elected every five years, but opposition candidates are often struck off and the elections are not competitive; the mayor is appointed by the president and the council can only confirm the choice.'}
+    turnout: 71
+    spread: 0.08
+    shares: {pty_zp6ddf: 76, pty_17tfzd: 16, pty_tkvf67: 8}
+    government: [pty_zp6ddf]
+    local:
+      div_yej1sb: {shares: {pty_zp6ddf: 94, pty_17tfzd: 6}}  # 卡斯特拉：社会党只保住两席
+  div_z356kj:  # 察尔塔
+    appointed: true
+    names: {zh: 市直接管理处, en: City Office of Direct Administration}
+    mayor: {zh: 主任, en: Director}
+    notes: {zh: 自治暂停以后，市议会被解散，城市由中央直接管理署派驻的管理处治理，主任多由卡斯特拉调来的官员担任。, en: 'Since autonomy was suspended the city council has been dissolved and the city is run by an office of the Central Direct Administration, its directors mostly officials sent from Kastra.'}
+  div_wnxb26:  # 特里瓦莱：教派配额
+    names: {zh: 市议会, en: City Council}
+    mayor: {zh: 市长, en: Mayor}
+    speaker: {zh: 市议会议长, en: Speaker of the City Council}
+    notes: {zh: 市议会的议席按三个宗教共同体在本市登记的人口分配，每个教派的议席全部归名册上得票第一的名单；市长和议长由不同教派的议员轮流担任。, en: "The council's seats are shared among the three religious communities by their registered population in the city, and each community's seats all go to the list that tops its roll; the mayor and the speaker rotate between members of different communities."}
+    turnout: 61
+    spread: 0.3
+    shares: {pty_qw2xav: 34, pty_dhrj5b: 33, pty_2p51xe: 33}
+    government: [pty_qw2xav, pty_dhrj5b, pty_2p51xe]
+    local:
+      div_jacg70: {shares: {pty_dhrj5b: 68, pty_2p51xe: 17, pty_qw2xav: 15}, government: [pty_dhrj5b, pty_qw2xav]}  # 卡尔诺瓦，北谷天主教徒
+      div_shqvjj: {shares: {pty_2p51xe: 66, pty_qw2xav: 19, pty_dhrj5b: 15}, government: [pty_2p51xe, pty_qw2xav]}  # 萨兰巴尔，南谷穆斯林
+  div_a78y7e:  # 塞韦尔纳
+    names: {zh: 市议会, en: Municipal Council}
+    mayor: {zh: 市长, en: Mayor}
+    speaker: {zh: 市议会主席, en: Chair of the Municipal Council}
+    notes: {zh: 市议会按比例代表制选举，任期四年，与全国选举同日举行；市长由议会多数选出。, en: 'The municipal council is elected by proportional representation for four years, on the same day as the national election; the mayor is chosen by its majority.'}
+    turnout: 66
+    spread: 0.08
+    shares: {pty_sbsmja: 38, pty_zsvcaq: 20, pty_kg5fr7: 16, pty_93a7vy: 16, pty_p7mjgs: 10}
+    government: [pty_sbsmja, pty_93a7vy, pty_p7mjgs]
+    local:
+      div_ypeb8a: {shares: {pty_93a7vy: 30, pty_p7mjgs: 26, pty_sbsmja: 24, pty_zsvcaq: 16, pty_kg5fr7: 3}, government: [pty_93a7vy, pty_p7mjgs, pty_sbsmja]}  # 斯涅日纳
+      div_1j2dss: {shares: {pty_sbsmja: 33, pty_kg5fr7: 32, pty_zsvcaq: 15, pty_93a7vy: 12, pty_p7mjgs: 8}}  # 普里贝伊
+  div_pz96n8:  # 塔拉什
+    appointed: true
+    names: {zh: 抽签市民会议, en: Citizens' Assembly by Lot}
+    mayor: {zh: 轮值召集人, en: Rotating Convenor}
+    basis: {zh: 从本市十八岁以上的居民中抽签产生，任期一年, en: "Drawn by lot from the city's residents aged eighteen and over, for one year"}
+    notes: {zh: 市民会议有五十一名成员，和全国抽签大会一样一年一换、不得连任；召集人每季度从成员中再抽一次。, en: "The citizens' assembly has fifty-one members who, like the national Assembly by Lot, serve one year and may not serve again; its convenor is drawn again from among them every quarter."}
+  div_b0atcb:  # 卡尔米拉
+    appointed: true
+    names: {zh: 城市运营委员会, en: City Operations Board}
+    mayor: {zh: 总经理, en: General Manager}
+    basis: {zh: 由专家委员会任命, en: Appointed by the Board of Experts}
+    notes: {zh: 城邦没有另设市议会；地铁、港口、供水和街道由专家委员会任命的城市运营委员会管理，它每季度向目标议会报告完成情况。, en: 'The city-state has no separate council; the metro, the port, the water supply and the streets are run by the City Operations Board, appointed by the Board of Experts, which reports to the Target Assembly every quarter.'}
+  div_j4b86b:  # 米罗港
+    appointed: true
+    names: {zh: 共管行政署, en: Condominium Administration}
+    mayor: {zh: 署长, en: Administrator}
+    basis: {zh: 由两国联合委员会任命, en: "Appointed by the two countries' Joint Commission"}
+    notes: {zh: 城市由联合委员会任命的共管行政署管理。城里唯一的民选机构是二十四个街区理事会，每个九席，每三年由两种护照的成年居民一起选出，只有咨询权；最近一次选举中，以个人名义参选、印着湖鸥的本地人党党员赢得二百一十六席中的约六十席，瓦尼亚岸公民名单约五十五席，卡斯特里亚籍居民团结会约四十五席，湖港劳动者联盟约三十五席。, en: "The city is run by the Condominium Administration, appointed by the Joint Commission. Its only elected bodies are the twenty-four quarter councils of nine seats each, chosen every three years by adult residents of both passports and only advisory; at the last election members of the Locals' Party standing as individuals under the lake-gull sign won about sixty of the 216 seats, the Vanian Shore list about fifty-five, the Solidarity of Kastrian Residents about forty-five and the Lake Port Workers' Union about thirty-five."}
+  # <<< vedra
+
 names:
   zh:
     family: [[林, Lin], [陈, Chen], [王, Wang], [周, Zhou], [许, Xu], [沈, Shen], [顾, Gu], [叶, Ye], [何, He], [苏, Su], [方, Fang], [江, Jiang], [白, Bai], [唐, Tang], [韩, Han], [秦, Qin], [黄, Huang], [吴, Wu], [赵, Zhao], [孙, Sun], [朱, Zhu], [胡, Hu], [郭, Guo], [罗, Luo], [梁, Liang], [宋, Song], [郑, Zheng], [谢, Xie], [冯, Feng], [曹, Cao], [彭, Peng], [曾, Zeng], [蔡, Cai], [贾, Jia], [丁, Ding], [魏, Wei], [薛, Xue], [余, Yu], [潘, Pan], [杜, Du], [戴, Dai], [夏, Xia], [钟, Zhong], [田, Tian], [任, Ren], [范, Fan], [邓, Deng], [陆, Lu], [姚, Yao], [金, Jin], [程, Cheng], [高, Gao], [邵, Shao], [孟, Meng], [龙, Long], [熊, Xiong], [袁, Yuan], [董, Dong], [萧, Xiao], [石, Shi], [廖, Liao], [严, Yan], [毛, Mao], [郝, Hao], [邱, Qiu], [尹, Yin], [钱, Qian], [黎, Li], [易, Yi], [常, Chang], [乔, Qiao], [赖, Lai], [龚, Gong], [文, Wen], [庞, Pang], [兰, Lan], [陶, Tao], [洪, Hong], [翟, Zhai], [安, An], [倪, Ni], [牛, Niu], [季, Ji], [章, Zhang], [葛, Ge], [尤, You], [毕, Bi], [聂, Nie], [焦, Jiao], [向, Xiang], [柳, Liu], [邢, Xing], [岑, Cen]]
@@ -636,7 +739,7 @@ local_names:
 # A party of a nation's fixed chamber has `seated: <nation>` in place of targets (its group there names
 # it, party: <id>) and may give its standing (lead, coalition, allied, majority, opposition; default lead
 # if it is the largest group, else opposition); other parties' standing follows from the result.
-# Optional: legal_status, reunification (Ranova), backers (states, by id) and hq (a city; default the
+# Optional: legal_status, reunification (Ranova), secession (Vedra, M154), backers (states, by id) and hq (a city; default the
 # capital where it is strongest). The vote at the two elections before, on the card, is the model's.
 parties:
   # ── 跨领地政党 ──
@@ -4419,6 +4522,8 @@ parties:
     allies: [pty_ncer3e]
     seated: div_mxk885
     standing: lead
+    legal_status: {"zh": "合法政党，联邦议院第一大党，领导联邦政府", "en": "A lawful party, the largest in the Federal Assembly, leading the federal government"}
+    secession: {"zh": "反对把退出写进法律，以高度自治换布拉什科解散军队，在托尔卡戒严与试探接触并行，下谷在和约前维持现状", "en": "Opposes writing exit into law; offers Brashko high autonomy if it disbands its army, pairs martial law in Torka with tentative contacts, and keeps the Lower Valley as it is until a peace treaty"}
     notes: {zh: '联邦人民党是瓦尼亚联邦共和国最大的政党，也是联邦政府的主导党。党主席米兰·科洛夫任联邦总理，领导联邦人民党和社会民主联盟的联合政府；党在四百二十席的联邦议院里占一百四十八席，加上社会民主联盟的九十六席，执政联盟共有二百四十四席，比过半数多三十三席。联邦关系部、财政部、内政部和国防部都由人民党的部长掌管，其中联邦关系部部长斯捷潘·维德林是科洛夫最亲近的助手，与十四个单位的谈判几乎都由他出面。党员约二十一万，是全国党员最多的政党。
 
         人民党是一个基督教民主政党，出身于天主教平信徒协会和王国核心诸省的地方名流。它的基本主张写在党章第一条：联邦是「十四个单位自愿的家」，维系它的应当是谈判、法律和钱，而不是军队。对戈尔纳瓦，党提出按年签订的财政协定，让高原把一部分联邦税留在省里修路和养老；对布拉什科，它提出可以给予与阿尔沙韦提一样的高度自治，条件是解散自建的军队、恢复联邦的货币；对托尔卡，它一面维持城镇的戒严，一面让联邦关系部通过中间人与游击队的政治代表试探接触。党反对社会民主联盟提出的退出联邦法定程序，认为把「离开」写进法律只会鼓励更多的单位离开；两党在联合政府里为此争论了好几年，最后约定先请联邦宪法法院出具咨询意见，执政期间各自保留立场。
@@ -4481,6 +4586,8 @@ parties:
     allies: [pty_jqnwrm, pty_g7db2m]
     seated: div_mxk885
     standing: coalition
+    legal_status: {"zh": "合法政党，联邦议院第二大党，参加联邦政府", "en": "A lawful party, the second largest in the Federal Assembly and a partner in the federal government"}
+    secession: {"zh": "主张以《联邦成员资格法》为退出联邦设立公投加谈判的合法程序，给托尔卡真正自治，通过谈判把下谷归还特里瓦莱", "en": "Wants a lawful way out of the federation, by referendum and negotiation under its Federal Membership Act, real autonomy for Torka, and the Lower Valley returned to Trivale by negotiation"}
     notes: {zh: '社会民主联盟是瓦尼亚的中左翼政党，联邦议院第二大党，占九十六席，是联邦人民党在联邦政府里的联合伙伴。主席叶莲娜·卢科娃任联邦副总理兼联邦劳动和社会部部长，联盟还掌管教育部、卫生部和交通部。卢科娃出身维塞尔纳的纺织工人家庭，当过工会律师，以说话直、记性好著称，议会辩论里常常当场背出对手几年前的发言。联盟党员约十六万人。
 
         联盟在联邦问题上的主张最有争议，也最出名：为退出联邦立一套合法程序。它起草的《联邦成员资格法》草案规定，一个单位的议会以三分之二多数提出请求后，可以举行公投，赞成票须超过登记选民的一半；之后要与联邦谈判至少三年，分清债务、养老金、军事设施和少数群体的权利，再由联邦议院批准。联盟说，民主国家不能用坦克留住人，有了一扇看得见的门，多数人反而不会走；批评者说这等于给布拉什科和南塔拉什递上了钥匙。人民党至今不同意把草案提交表决，两党在联合协议里约定先请联邦宪法法院出具咨询意见。
@@ -4542,6 +4649,8 @@ parties:
     allies: []
     seated: div_mxk885
     standing: opposition
+    legal_status: {"zh": "合法政党，联邦议院第三大党，最大的反对党", "en": "A lawful party, the third largest in the Federal Assembly and the largest in opposition"}
+    secession: {"zh": "视十四个单位不可分割，主张限期过后以武力收复布拉什科、剿灭托尔卡游击队，并把下谷正式并入联邦", "en": "Holds the fourteen units indivisible; would retake Brashko by force once a deadline passes, crush the Torka guerrillas and formally annex the Lower Valley"}
     notes: {zh: '瓦尼亚统一阵线是联邦议院第三大党、最大的反对党，占七十二席，支持率在近几次选举中一路上升。阵线主席弗拉斯蒂米尔·扎拉托夫是退役的海军上校，生在斯特拉日岛，当过近海舰队的舰长，退役后为布拉什科安置区的居民打官司、讨补偿而出名。阵线自称「一个不可分割的瓦尼亚的守夜人」，党员约九万五千人。
 
         阵线反对任何形式的退出联邦，认为联邦宪法里「十四个单位」是不可改变的条款。它主张给布拉什科的分离政权一个期限，期满不解散军队就由联邦国防军收复；主张停止与托尔卡游击队的一切接触，彻底剿灭游击队；主张把下谷正式并入联邦，结束「无限期的军政署」；主张联邦派人接管哈伊达尔谷的省教育厅，强制执行世俗教育法；对戈尔纳瓦拒交的联邦税，它要求冻结联邦对该省的全部拨款。阵线同样反对社会民主联盟的退出法，称之为「分裂许可证」，也反对人民党的财政协定，说联邦把钱花在了不想留下的地方。
@@ -4602,6 +4711,8 @@ parties:
     allies: [pty_ncer3e]
     seated: div_mxk885
     standing: opposition
+    legal_status: {"zh": "合法政党，联邦议院第四大党，属于反对党", "en": "A lawful party, the fourth largest in the Federal Assembly, in opposition"}
+    secession: {"zh": "支持社会民主联盟的退出法，主张通过谈判把下谷归还特里瓦莱、在托尔卡停火谈判、南塔拉什岛民立即取得完整公民权", "en": "Backs the Social Democratic Union's exit bill, and wants the Lower Valley returned to Trivale by negotiation, a ceasefire and talks in Torka, and full citizenship now for the islanders of South Talash"}
     notes: {zh: '绿色联邦是瓦尼亚的绿党，在联邦议院占三十四席，是第四大党。它属于反对党，但在退出法和下谷问题上常常与执政的社会民主联盟一起投票。党由两位联合发言人领导：伊琳娜·奥泽罗娃是奥泽列茨湿地保护站出身的水文学家，托米斯拉夫·韦塞林是扎尔诺韦茨大学的城市规划讲师；党章规定两位发言人必须一男一女，各任两届后不得连任。党员约两万八千人，地方支部的会议对所有人开放，非党员也可以发言。
 
         党的立身之本是奥斯塔瓦河的水。它主张拆除科洛夫纳最老的那座坝，恢复科洛夫卡河的自然流动，让鱼类回游上游产卵；主张与卡斯特里亚共同设立奥斯塔瓦流域委员会，由上下游两国的农民、渔民和城市各派代表，按年分配枯水年的水量。党与卡斯特里亚奥斯塔瓦三角洲的稻农合作多年，两边的人每年在边界两侧同时举行「河流日」，在上游和下游各取一瓶水交换。人民党指责它「替卡斯特里亚说话」，上奥斯塔瓦的农会说拆坝会让平原上的田地干裂，党在农村选区里屡屡落败。
@@ -4662,6 +4773,7 @@ parties:
     allies: []
     seated: div_mxk885
     standing: opposition
+    secession: {"zh": "要财政自治不要独立，反对任何退出和退出程序，主张停止对布拉什科和南塔拉什的联邦拨款，但反对动武", "en": "Wants fiscal self-rule, not independence; opposes any exit and any exit procedure, and would cut off federal money to Brashko and South Talash but not send in the army"}
     legal_status: {zh: 合法政党，在戈尔纳瓦高原省议会占多数并组成省政府；联邦宪法法院两次判决它主导的停缴平衡基金违宪，省议会两次拒绝执行, en: 'A lawful party, with a majority in the Gornava Highlands Provincial Assembly and the provincial government in its hands; the Federal Constitutional Court has twice ruled its halt to equalisation payments unconstitutional, and the assembly has twice refused to comply'}
     hq: div_gx5jzj
     notes: {zh: '戈尔纳瓦自主党是戈尔纳瓦高原省的执政党，主张财政自治而不主张独立。党主席拉多万·热列兹尼克是戈尔纳瓦高原省省长，出身鲁达诺夫的矿山机械厂工程师家庭，做过矿业财团的财务总监；在省议会里，自主党单独占有过半数席位。在斯韦滕的联邦议院，它有 22 席，是第五大党团，坐在反对党一边，党团主席是来自省会金融界的维拉·鲁达科娃。党员约 3.4 万人。
@@ -4730,6 +4842,7 @@ parties:
     allies: [pty_9f9qks]
     seated: div_mxk885
     standing: opposition
+    secession: {"zh": "无意独立，反对退出程序，主张托尔卡停火谈判、与特里瓦莱谈定下谷边界让难民回乡，不承认南塔拉什独立", "en": "Has no wish for independence and opposes the exit procedure; wants a ceasefire and talks in Torka and a negotiated border with Trivale so Lower Valley refugees can go home, and does not recognise South Talash's independence"}
     legal_status: {zh: 合法政党，在哈伊达尔谷省议会占多数并组成省政府；联邦宪法法院判决它通过的宗教课省法违宪，省议会拒绝撤销, en: 'A lawful party, with a majority in the Haydar Valley Provincial Assembly and the provincial government in its hands; the Federal Constitutional Court has struck down its provincial law on religion classes, and the assembly has refused to repeal it'}
     hq: div_9caqhm
     notes: {zh: '哈伊达尔正义党是哈伊达尔谷省的执政党，也是瓦尼亚唯一一个以穆斯林为主的政党。党主席萨利姆·阿尔达诺维奇是哈伊达尔谷省省长，出身哈伊达尔老城一个做杏干生意的商行家族，当过律师，专打宗教自由的官司；正义党在省议会里占多数，在联邦议院有 18 席，坐在反对党一边，党团主席是阿米诺沃的教师阿伊莎·梅尔哈诺娃。党员约 4.1 万人，总部在哈伊达尔老城。
@@ -4797,6 +4910,7 @@ parties:
     allies: [pty_21f5qv, pty_4xs09f]
     seated: div_mxk885
     standing: opposition
+    secession: {"zh": "留在联邦并守住自治，要求卡斯特里亚恢复察尔塔自治，但不支持察尔塔独立或并入瓦尼亚，反对布拉什科和南塔拉什分离也反对动武", "en": "Stays in the federation and guards its autonomy; wants Kastria to restore Tsarta's autonomy but backs neither Tsarta's independence nor its joining Vania, and opposes both the breakaway of Brashko and South Talash and the use of force against them"}
     legal_status: {zh: 合法政党，在阿尔沙韦提自治区议会占多数并组成自治区政府, en: 'A lawful party, with a majority in the Arshaveti Regional Assembly and the regional government in its hands'}
     hq: div_6ebmac
     notes: {zh: '阿尔沙韦提民族大会是阿尔沙韦提自治区的执政党，自联邦成立以来几乎从未失去过自治区议会的多数。大会主席塔玛尔·察赫韦利泽是阿尔沙韦提自治区主席，出身洛米斯格里的牧人家庭，在察赫维大学教过宪法，是第一位领导大会的女性。在联邦议院，民族大会有 16 席，坐在反对党一边，党团主席是科拉什韦蒂的工程师瓦赫坦·科拉什维利。党员约 5.2 万人，总部在察赫维新城。
@@ -4867,6 +4981,7 @@ parties:
     allies: []
     based: div_mxk885
     standing: illegal
+    secession: {"zh": "要求托尔卡获得与阿尔沙韦提一样的真正自治，文件大多不提独立，党内却有人主张自决公投", "en": "Demands real autonomy for Torka on the Arshaveti model; its papers mostly leave independence out, though some in its ranks want a self-determination referendum"}
     hq: div_4wtt3s
     legal_status: {zh: 被瓦尼亚联邦政府取缔并列为恐怖组织，在瓦尼亚境内参加或资助阵线可判处监禁，政治局主席被缺席判刑；在塞韦尔纳以托尔卡难民协会的名义登记，政治局的办事处在首都塞韦尔纳, en: 'Banned by the Vanian federal government and listed as a terrorist organisation; in Vania, membership or funding of the Front is punishable by prison, and the chair of its Political Bureau has been sentenced in absentia; in Severna it is registered as a Torka refugees'' association, and its Political Bureau keeps an office in the capital, Severna'}
     notes: {zh: '托尔卡解放阵线是托尔卡叛乱的政治组织，托尔卡山地游击队是它的武装。阵线的政治局主席尼科·巴尔赫维泽是杜赫瓦人，过去是木材厂的会计，叛乱开始后离开山区，如今在塞韦尔纳首都主持政治局的办事处；游击队的指挥员留在山里，名字很少公开。阵线没有议席，被瓦尼亚联邦政府取缔并列为恐怖组织，在瓦尼亚境内参加或资助阵线可判处监禁，巴尔赫维泽本人被缺席判刑。阵线自称有约两千五百名登记成员，不包括游击队员，这个数字无法核实。
@@ -4933,6 +5048,7 @@ parties:
     allies: [pty_17tfzd]
     seated: div_srn7wv
     standing: lead
+    secession: {"zh": "拒绝察尔塔自决公投，坚持在「宪法秩序恢复」之前直接管理，同时承认并支持布拉什科共和国", "en": "Refuses Tsarta a self-determination referendum and keeps it under direct rule until 'constitutional order is restored', while recognising and backing the Republic of Brashko"}
     legal_status: {zh: 执政党，国民议会三百席中占二百一十四席；总统、总理、四位省长和察尔塔直接管理署署长都是党员, en: 'The governing party, with 214 of the 300 seats in the National Assembly; the president, the prime minister, the four provincial governors and the head of the Tsarta Direct Administration are all members'}
     hq: div_yej1sb
     notes: {zh: '祖国复兴党是卡斯特里亚共和国的执政党，也是这个选举威权国家一切权力的轴心。党主席是总统博格丹·韦利科夫，他已经执政十四年，宪法的任期限制在他第二任期内由党在国民议会里修改；第一副主席是总理安娜·特尔诺娃，负责政府的日常运转。党在三百席的国民议会里占二百一十四席，二十七名无党派议员中绝大多数也投票支持政府，四个省的省长、察尔塔直接管理署署长、中央选举委员会主席和宪法法院九名法官中的七名都是党员。党员约四十二万人，公务员、国有企业经理、中小学校长和军官入党的比例很高，许多人说入党与其说是信仰，不如说是升迁的前提。
@@ -4994,6 +5110,7 @@ parties:
     allies: [pty_zp6ddf]
     seated: div_srn7wv
     standing: allied
+    secession: {"zh": "口头支持在宪法框架内逐步恢复察尔塔自治但不给时间表，每次都投票延长紧急状态，在布拉什科问题上随政府", "en": "Speaks of restoring Tsarta's autonomy step by step within the constitution but sets no date, votes every time to extend the state of emergency, and follows the government on Brashko"}
     legal_status: {zh: 合法登记的反对党，国民议会四十一席，占一个副议长席位和社会政策委员会主席职位；不在政府中任职, en: 'A registered opposition party with 41 seats in the National Assembly, a deputy speakership and the chair of the social policy committee; it holds no post in the government'}
     hq: div_yej1sb
     notes: {zh: '卡斯特里亚社会党是国民议会里的第二大党，占四十一席，被人们称为「体制内的反对党」：它批评政府的经济政策，在电视上与执政党的议员争论退休金和工资，但从不质疑总统的权力，也从不参加街头抗议。党主席维克托·戈卢别夫是一位前钢铁厂工程师，担任国民议会副议长已经十年；党的议员团团长、律师柳德米拉·扎哈罗娃主持议会的社会政策委员会。党员约六万五千人，多是退休工人、教师、医生和国有企业的老职工。
@@ -5056,6 +5173,7 @@ parties:
     allies: []
     seated: div_srn7wv
     standing: opposition
+    secession: {"zh": "主张恢复察尔塔自治议会、在国际观察下与察尔塔人谈判自决公投的条件，并撤回对布拉什科的承认", "en": "Would restore Tsarta's autonomous assembly, negotiate the terms of a self-determination referendum with its people under international observation, and withdraw recognition of Brashko"}
     legal_status: {zh: 合法登记的反对党，国民议会十八席；创始人在狱中，多名党员受到刑事调查，党的电视发言时间被限制在法定最低, en: 'A registered opposition party with 18 seats in the National Assembly; its founder is in prison, several members are under criminal investigation, and its airtime is held to the legal minimum'}
     hq: div_yej1sb
     notes: {zh: '公民选择是卡斯特里亚国民议会里唯一真正反对政府的政党，占十八席。党主席米拉·卡林娜是一位宪法律师，曾为被拘押的察尔塔抗议者辩护；党的创始人、前财政部副部长帕维尔·泽连科约五年前以「逃税」罪名被判九年徒刑，至今关在维洛加的监狱里，党的每一次代表大会都在主席台上为他留一把空椅子。党员约九千人，多是首都的律师、医生、程序员、大学教师和小企业主。
@@ -5118,6 +5236,7 @@ parties:
     allies: [pty_9f9qks]
     based: div_srn7wv
     standing: extra
+    secession: {"zh": "要求按建国时的协议在国际观察下举行察尔塔自决公投，对留下还是离开不表态，坚持非暴力", "en": "Demands the self-determination referendum for Tsarta promised at independence, under international observers; takes no side on staying or leaving, and holds to non-violence"}
     legal_status: {zh: 仍是合法登记的政党，但约十年来抵制一切选举，没有议席；紧急状态下它的集会被禁止，主席处于软禁之中，政府多次以「煽动分裂」为由申请取缔, en: 'Still a registered party, but it has boycotted every election for some ten years and holds no seats; under the state of emergency its gatherings are banned and its chair is under house arrest, and the government has several times applied to ban it for ''inciting separatism'''}
     backers: [div_mxk885]
     hq: div_9za5qr
@@ -5181,6 +5300,7 @@ parties:
     allies: []
     based: div_srn7wv
     standing: illegal
+    secession: {"zh": "主张立即恢复察尔塔自治、在新宪法下举行自决公投，撤回对布拉什科的承认，与瓦尼亚建立正常的邻国关系", "en": "Would restore Tsarta's autonomy at once and hold a self-determination referendum under a new constitution, withdraw recognition of Brashko and build normal neighbourly ties with Vania"}
     legal_status: {zh: 约六年前被宪法法院以「极端主义组织」为由取缔，在卡斯特里亚境内持有它的标志、转发它的视频都可能被判刑；领导人在塞韦尔纳流亡，被卡斯特里亚通缉, en: 'Banned by the Constitutional Court as an ''extremist organisation'' some six years ago; in Kastria, displaying its symbols or sharing its videos can bring a prison sentence, and its leaders live in exile in Severna, wanted by Kastria'}
     hq: div_4wtt3s
     notes: {zh: '自由卡斯特里亚是卡斯特里亚被取缔的反对派运动，总部设在北端的塞韦尔纳共和国的首都塞韦尔纳。协调委员会主席阿尔乔姆·列斯科夫原是卡斯特拉的一位城市规划师和博客作者，约七年前组织了首都的「白色星期日」抗议：几万人在选举舞弊之后穿着白衣走上街头，在国民议会门前静坐了三天。抗议被驱散以后，列斯科夫被判入狱，保释期间翻山出境，经瓦尼亚去了塞韦尔纳。约六年前，宪法法院以「极端主义组织」为由取缔了自由卡斯特里亚，此后在国内持有它的标志、转发它的视频都可能被判刑。
@@ -5243,6 +5363,7 @@ parties:
     allies: [pty_qw2xav, pty_2p51xe]
     seated: div_wnxb26
     standing: coalition
+    secession: {"zh": "主张通过国际调解要求瓦尼亚撤出下谷，在瓦尼亚撤军之前不签任何划界协议", "en": "Wants Vania made to leave the Lower Valley through international mediation, and will sign no boundary agreement until its troops are gone"}
     backers: [div_mj41d0]
     hq: div_jacg70
     legal_status: {zh: 合法政党，按宪法在天主教共同体的选民名册上提名候选人；现任总统是党主席, en: A lawful party that nominates its candidates on the Catholic community's electoral register under the constitution; the party chairman is the sitting president}
@@ -5310,6 +5431,7 @@ parties:
     allies: [pty_dhrj5b, pty_qw2xav]
     seated: div_wnxb26
     standing: coalition
+    secession: {"zh": "主张通过国际调解收回下谷，反对任何承认现状的协议，坚持难民返乡前与本地居民享有同等权利", "en": "Wants the Lower Valley recovered through international mediation, rejects any agreement that accepts the status quo, and insists refugees have equal rights with local people until they go home"}
     backers: [div_t5zph6]
     hq: div_shqvjj
     legal_status: {zh: 合法政党，按宪法在伊斯兰共同体的选民名册上提名候选人；现任议长是党主席, en: A lawful party that nominates its candidates on the Muslim community's electoral register under the constitution; the party chairman is the sitting Speaker}
@@ -5378,6 +5500,7 @@ parties:
     allies: [pty_dhrj5b, pty_2p51xe]
     seated: div_wnxb26
     standing: lead
+    secession: {"zh": "主张维持停火、经国际调解谈判收回下谷，反对武装行动，不愿为察尔塔等地的同族卷入两国的争执", "en": "Wants the ceasefire kept and the Lower Valley recovered through mediated talks, opposes armed action, and will not be drawn into the two states' quarrel over its kin in Tsarta and elsewhere"}
     hq: div_ffenrk
     legal_status: {zh: 合法政党，按宪法在圣火共同体的选民名册上提名候选人；现任总理是联盟召集人, en: A lawful party that nominates its candidates on the Hearth community's electoral register under the constitution; its convenor is the sitting Prime Minister}
     notes: {zh: '圣火联盟是特里瓦莱中谷圣火共同体的政党，代表信仰圣火的阿尔沙韦提人，占据共和国议会里圣火共同体的全部三十席。联盟召集人达维特·梅杜里泽是共和国总理，领导由三党组成的部长会议；按宪法，总理必须是圣火信徒，所以每一届政府都由联盟领导。按配额轮换，联盟目前掌管司法部、国防部和经济和贸易部。联盟的总部在首都梅杜里老城，离那座三门朝向古井的广场只有几步路。
@@ -5444,6 +5567,7 @@ parties:
     allies: []
     based: div_wnxb26
     standing: extra
+    secession: {"zh": "主张通过国际调解收回下谷，下谷难民立即获得完整公民权和选举权，反对三大党把难民当作配额之争的筹码", "en": "Wants the Lower Valley recovered through international mediation and full citizenship and the vote for its refugees now, and objects to the three big parties using refugees as chips in the quota fight"}
     hq: div_ffenrk
     legal_status: {zh: 合法登记的政党，但因宪法要求每个候选人先登记教派、每份名单只能出自一个共同体，它无法以本党名义提出候选人名单，在议会里没有席位, en: 'A lawfully registered party, but because the constitution requires every candidate to register a faith and every list to come from a single community, it cannot put forward a list in its own name and has no seat in parliament'}
     notes: {zh: '跨教派公民党是特里瓦莱唯一不属于任何共同体的政党，主张废除教派配额、按人头选举。它是合法登记的政党，却从未进入议会：宪法规定每个候选人必须先登记一个教派，每份名单只能出自一个共同体，而每个共同体的三十席又全部归本共同体名册上得票最多的名单。公民党不愿把自己的候选人分成三份去和三个大党竞争，配额监督委员会则一再驳回它跨教派的联合名单。党于是在每次选举中呼吁支持者投空白票，空白票的比例已经成为观察它影响力的指标。
@@ -5509,6 +5633,7 @@ parties:
     allies: [pty_2p51xe]
     based: div_wnxb26
     standing: extra
+    secession: {"zh": "坚持任何协议都写明下谷居民的返乡权和财产权，反对承认停火线为边界，只以和平方式争取返乡", "en": "Insists that any agreement write in the Lower Valley people's right to return and to their property, rejects the ceasefire line as a border, and seeks the return by peaceful means only"}
     hq: div_shqvjj
     legal_status: {zh: 合法登记的政党；它跨教派的名单被配额监督委员会驳回，以本党名义在伊斯兰共同体名册上参选时又因该共同体三十席全归得票最多的名单而一席未得, en: 'A lawfully registered party; its cross-faith list was rejected by the Quota Supervisory Commission, and when it stood in its own name on the Muslim community''s register it won no seat, because all thirty of that community''s seats go to the list that comes first'}
     notes: {zh: '下谷难民党是谷地战争后从下谷逃到特里瓦莱的难民的政党。约三十年前，瓦尼亚在战争中占领了下谷，下谷的尼日多尔、普雷韦斯和周边村庄的居民大批出逃，如今仍有约十四万人住在梅杜里和萨兰巴尔城郊的临时住区里。党主席伊斯梅尔·多林是普雷韦斯人，战争时还是少年，跟着父母翻山逃到萨兰巴尔，后来在临时住区里当了二十年小学教师。党的总部设在萨兰巴尔难民住区的一所旧仓库里，墙上挂满了下谷村庄的老照片。
@@ -5576,6 +5701,8 @@ parties:
     allies: [pty_93a7vy, pty_p7mjgs]
     seated: div_a78y7e
     standing: lead
+    legal_status: {"zh": "合法政党，人民议会第一大党，领导联合政府", "en": "A lawful party, the largest in the People's Assembly, leading the coalition government"}
+    secession: {"zh": "在分离问题上不选边，主张布拉什科和南塔拉什的地位由各方在中立场所谈判，曾推动政府提出调停托尔卡", "en": "Takes no side on secession; wants the status of Brashko and South Talash negotiated among the parties on neutral ground, and had the government offer to mediate in Torka"}
     notes: {zh: '社会民主工党是塞韦尔纳共和国执政时间最长的政党，也是全岛最老的工人政党之一。党主席列娜·普里贝耶娃现任首相，领导由社会民主工党、左翼联盟和绿党组成的联合政府。党在人民议会 169 席中占 64 席，是第一大党，但离过半数差得很远：加上左翼联盟的 22 席才刚好过半，只比多数多一票，再加上绿党的 15 席，政府才算站稳。党员约十六万五千人，其中一半以上同时是工会会员，这在全岛的政党里绝无仅有。
 
         普里贝耶娃出身东部渔港普里贝伊的一个渔民家庭，父亲是渔船工会的老会员，她本人做过鱼品加工厂的车间代表，后来在劳资协商委员会里当了十年的职工方委员，以耐心和记性好著称：据说她能背出每一份行业集体合同里的加班费率。她当选党主席时，党刚在大选中失去了二十多年来最多的议席，她的任务是把向北方人党流失的渔港和工业城市选民拉回来。
@@ -5640,6 +5767,8 @@ parties:
     allies: []
     seated: div_a78y7e
     standing: opposition
+    legal_status: {"zh": "合法政党，人民议会第二大党，最大的反对党", "en": "A lawful party, the second largest in the People's Assembly and the largest in opposition"}
+    secession: {"zh": "认为中立就该少说话，在布拉什科和南塔拉什问题上只在各方都请求时出面，批评政府在托尔卡调停上太主动", "en": "Holds that neutrality means saying little: Severna should step in on Brashko and South Talash only if every side asks, and the government has been too forward in offering to mediate in Torka"}
     notes: {zh: '自由党是塞韦尔纳人民议会的第二大党，在 169 席中占 38 席，是最大的反对党。党主席米罗斯拉夫·卡林原是斯涅日纳海洋研究所的船舶工程师，后来自己开了一家设计海上风机基础的小公司，雇了四十个人，正好卡在劳资共决的门槛下面，他常说自己「每天都在想要不要雇第四十一个人」。他在议会里以数字说话，演讲时总带着一张折叠好的工资单。
 
         自由党的立场是：福利国家要保住，但必须先让它付得起账。党认为塞韦尔纳的高税率正在赶走最能干的年轻人，每年都有一批刚毕业的工程师和医生南下卡尔米拉，所以主张把最高一档所得税率降低十个百分点、简化企业的报税和用工手续。对劳资共决，党不主张废除，而是要让雇员不足一百人的企业可以与职工协商退出，社会民主工党则恰恰想把门槛降到一百人，两党在这条线上来回拉锯了很多年。
@@ -5704,6 +5833,8 @@ parties:
     allies: []
     seated: div_a78y7e
     standing: opposition
+    legal_status: {"zh": "合法政党，人民议会第三大党，属于反对党", "en": "A lawful party, the third largest in the People's Assembly, in opposition"}
+    secession: {"zh": "主张严格中立，不在下谷和托尔卡问题上过于积极，维和营的钱应先花在本国的海岸警卫队上", "en": "Wants strict neutrality and no forward role on the Lower Valley or Torka, with peacekeeping money spent first on Severna's own coast guard"}
     notes: {zh: '北方人党是塞韦尔纳人民议会的第三大党，在 169 席中占 30 席，是增长最快的反对党。党主席维克托·莫罗兹是普里贝伊的渔船船长，二十多岁就有了自己的拖网船，至今每年春天的送船节仍亲自开船出港。他说话直来直去，常在议会里用渔民的说法：「船上的口粮先给出过海的人。」
 
         党的核心主张是「福利沙文主义」——批评者这样称呼，党自己则叫「先照顾好家里的人」。它不反对福利国家，相反主张保留免费医疗、免费大学和高额养老金，但要求新来者在塞韦尔纳工作纳税满七年，才能领取全额失业救济和住房补贴。党还主张由人民议会每年设定难民和移民的接收上限，超过上限的部分由政府出钱在原籍国附近安置；入籍要通过瓦尼亚语和公民知识考试。党说，塞韦尔纳收容了二十一万难民，约占人口的三十分之一，社会保险总署的支出和公共住房的排队名单都在变长，这些钱是几代人交税攒下来的。
@@ -5767,6 +5898,8 @@ parties:
     allies: [pty_sbsmja, pty_p7mjgs]
     seated: div_a78y7e
     standing: coalition
+    legal_status: {"zh": "合法政党，人民议会中执政联盟的第二大党，掌管两个部", "en": "A lawful party, the second largest in the governing coalition in the People's Assembly, holding two ministries"}
+    secession: {"zh": "主张塞韦尔纳不只调停，还要公开批评各方侵犯人权，要求政府就托尔卡平民伤亡和察尔塔拘押发表声明", "en": "Wants Severna not only to mediate but to speak out against rights abuses by every side, and presses the government for statements on civilian deaths in Torka and detentions in Tsarta"}
     notes: {zh: '左翼联盟是塞韦尔纳执政联盟中的第二大党，在人民议会 169 席中占 22 席。没有这 22 席，社会民主工党和绿党就凑不出多数，政府也就不复存在，所以联盟虽然只有社会民主工党三分之一的议席，在内阁里却分到了两个分量很重的部：召集人娜塔莉娅·韦尔巴任社会保障部长，联盟的玛雅·卢尔希泽任移民和融合部长。
 
         韦尔巴是莱德尼克一家船用发动机厂的焊工出身，当过多年的车间工会主席，在那场关于老工厂关闭的谈判里，她带着工人在厂门口守了四十天，最后迫使资方把工厂卖给了一家职工合作社。卢尔希泽是阿尔沙韦提人，十几岁时随家人从托尔卡山区逃到塞韦尔纳，在斯涅日纳读完法律，当过难民法律援助中心的律师；她是塞韦尔纳第一位出身难民的内阁部长，这让她成了北方人党最常点名批评的对象，也让她在难民社区里极受欢迎。
@@ -5826,6 +5959,8 @@ parties:
     allies: [pty_sbsmja, pty_93a7vy]
     seated: div_a78y7e
     standing: coalition
+    legal_status: {"zh": "合法政党，人民议会中执政联盟最小的伙伴，掌管能源部和渔业和海洋部", "en": "A lawful party, the smallest partner in the governing coalition in the People's Assembly, holding the energy and the fisheries and marine ministries"}
+    secession: {"zh": "不就各地的去留表态，主张塞韦尔纳通过奥斯塔瓦河放水量的技术谈判和下谷战后水土治理介入岛上争端", "en": "Takes no stand on who should stay or go; would have Severna engage in the island's disputes through technical talks on the Ostava's water releases and repair of the Lower Valley's war-damaged soil and water"}
     notes: {zh: '绿党是塞韦尔纳执政联盟中最小的伙伴，在人民议会 169 席中占 15 席。党实行发言人制，现任发言人伊琳娜·索斯诺娃任能源部长，党的另一位议员任渔业和海洋部长。在执政联盟里，绿党的议席不是决定性的，社会民主工党和左翼联盟加起来已经刚好过半，但只多一票，所以绿党的 15 席让政府在每一次表决里都多了一层保险，社会民主工党也乐于把能源和渔业这两个最难的部交给它。
 
         索斯诺娃是斯涅日纳海洋研究所的海洋生物学家，研究北方海里的鳕鱼种群二十年。她第一次引起全国注意，是在一次议会听证会上把一箱从海底拖网里捞上来的破碎珊瑚倒在桌上。她说话慢，用词精确，被反对者称为「拿着显微镜的部长」。
@@ -5885,6 +6020,7 @@ parties:
     allies: [pty_m8s8yp]
     based: div_pz96n8
     standing: extra
+    secession: {"zh": "主张继续承认南塔拉什人民共和国，坚持一座岛上的人都应自己做主，反对以降低承认换取瓦尼亚放宽渔业限制", "en": "Wants Talash to keep recognising the People's Republic of South Talash, holds that the people of one island should rule themselves, and opposes trading recognition for looser Vanian fishing limits"}
     legal_status: {zh: 依《辩论社团法》登记的辩论俱乐部，不参加任何选举，社员被抽中后在任期内暂停社内职务, en: 'A debating club registered under the Debating Societies Act; it stands in no election, and members drawn by lot set aside their club offices for their year in office'}
     notes: {zh: '一岛社是塔拉什共和国最老、声音最大的辩论俱乐部之一，主张继续承认南塔拉什人民共和国，坚持一座岛上的人都应该自己做主。召集人凯泰万·西瓦图里泽是首都一所中学的历史老师，她的祖父几代以前从南边的西瓦图里迁来，姓氏的意思就是「西瓦图里来的人」。社员约四千八百人，大多住在首都城南的「南来人街」和东部的渔村。
 
@@ -5950,6 +6086,7 @@ parties:
     allies: []
     based: div_pz96n8
     standing: extra
+    secession: {"zh": "不主张撤回对南塔拉什的承认，但要把每年一次的承认表决改为五年一次，并经塞韦尔纳与瓦尼亚谈渔业协定", "en": "Would not withdraw recognition of South Talash, but wants the yearly recognition vote held every five years and a fisheries agreement with Vania brokered through Severna"}
     legal_status: {zh: 依《辩论社团法》登记的辩论俱乐部，不参加任何选举；会费主要来自渔业合作社的团体会员, en: A debating club registered under the Debating Societies Act that stands in no election; its dues come mostly from fishing co-operatives as group members}
     notes: {zh: '外海会是塔拉什共和国渔民和船主的辩论俱乐部，主张用务实的外交让渔船重新出海。会长戈恰·巴赫塔泽是一名退休的金枪鱼船长，在外海跑了三十多年船，瓦尼亚开始限制塔拉什的渔船以后，他的船队从十二条缩减到四条。会员约三千六百人，另有二十多家渔业合作社作为团体会员，大多在首都港口和北岸的渔村。
 
@@ -6015,6 +6152,7 @@ parties:
     allies: [pty_anmbaq]
     based: div_pz96n8
     standing: extra
+    secession: {"zh": "与一岛社站在一起，支持继续承认南塔拉什，把守着同一种圣火的南边岛民视为同胞", "en": "Stands with the One Island Society in backing continued recognition of South Talash, counting the southern islanders, who keep the same fire, as its own people"}
     legal_status: {zh: 依《辩论社团法》登记的辩论俱乐部，不参加任何选举；基本法禁止设国教，学社不得以宗教团体的名义向抽签大会提案, en: 'A debating club registered under the Debating Societies Act that stands in no election; the Basic Law forbids an established religion, and the Circle may not bring bills to the Lot Assembly in the name of a religious body'}
     notes: {zh: '火坛学社是塔拉什共和国最大的辩论俱乐部，社员约六千五百人，大多是信仰圣火的渔民、农民和珍珠作坊的工匠。守火人祖拉布·卡尔达瓦是首都岬角火坛的一名志愿看守，年轻时在小学教书，退休以后每天清晨去火坛添椰壳，社员们就在火坛下面的石阶上开会。圣火信仰是全国近一半人的信仰，学社说自己不是教会，而是「信火的人讨论公共事务的地方」，天主教徒和不信教的人也可以入社。
 
@@ -6079,6 +6217,7 @@ parties:
     allies: []
     based: div_pz96n8
     standing: extra
+    secession: {"zh": "支持继续承认南塔拉什，但赞成外海会把每年一次的承认表决改为五年一次", "en": "Backs continued recognition of South Talash, but agrees with the Open Sea Club that the yearly recognition vote should be held every five years"}
     legal_status: {zh: 依《辩论社团法》登记的辩论俱乐部，不参加任何选举；修改抽签制度须经抽签大会三分之二多数通过并交全民复决, en: A debating club registered under the Debating Societies Act that stands in no election; changing the lot needs a two-thirds majority of the Lot Assembly and a national referendum}
     notes: {zh: '长签社是塔拉什共和国主张改革抽签制度的辩论俱乐部，社员约两千一百人，大多是首都的教师、医生、大学生和退休的文官。召集人埃卡·梅斯希是首都大学的统计学讲师，几年前被抽中当了一年财务厅的负责人，她说那一年让她明白了一件事：一年刚够学会怎么读预算，下一年就要把位子交给一个从零开始的人，而真正写预算的始终是那几位常设的文官。
 
@@ -6144,6 +6283,7 @@ parties:
     allies: [pty_3fkj6e]
     seated: div_b0atcb
     standing: lead
+    secession: {"zh": "坚持严格中立，不就岛上各地的分离表态，视各方存放在卡尔米拉银行里的资金为城邦最好的安全保障", "en": "Keeps strictly neutral and takes no position on the island's breakaways, seeing the money every side keeps in Karmila's banks as the city's best security"}
     legal_status: {zh: 依城邦宪章登记的纲领联盟，只能为一份目标纲领拉票，不得提名或支持任何个人, en: A programme alliance registered under the City Charter; it may canvass only for a programme of goals and may not nominate or endorse any person}
     notes: {zh: '增长纲领联盟是卡尔米拉城邦最大的纲领联盟，在四十八席的目标议会里占二十席。城邦的公民每四年投票一次，投的不是人，而是一份由数字组成的目标纲领；得票最多的纲领成为城邦未来四年的目标，各联盟按得票比例分得目标议会的席位。增长纲领在最近两次投票中都得票最多，专家委员会主席埃米尔·瓦尔杰克领导的十一人专家委员会这几年执行的就是它的纲领。联盟的纲领召集人马雷克·东布罗夫是一名港口物流公司的前总经理，他不担任任何公职，按宪章也不能推荐任何人进入专家委员会，他的工作是写纲领、算数字、在投票前向公民解释这些数字。联盟有约三万八千名登记会员，大多是金融区的职员、数据中心的工程师和港口的经理。
 
@@ -6209,6 +6349,7 @@ parties:
     allies: [pty_2aefbr]
     seated: div_b0atcb
     standing: opposition
+    secession: {"zh": "主张把中立写进宪章，城邦银行不得为任何交战方的军事采购贷款，也不承销瓦尼亚或卡斯特里亚的国债", "en": "Wants neutrality written into the charter, with no loans from the city's banks for any belligerent's arms purchases and no underwriting of Vanian or Kastrian government bonds"}
     legal_status: {zh: 依城邦宪章登记的纲领联盟，只能为一份目标纲领拉票，不得提名或支持任何个人, en: A programme alliance registered under the City Charter; it may canvass only for a programme of goals and may not nominate or endorse any person}
     notes: {zh: '稳健纲领联盟是卡尔米拉城邦的第二大纲领联盟，在目标议会里占十六席。它的纲领在城邦早期的投票中多次得票最多，近两次输给了增长纲领，所以它在目标议会里是反对派：专家委员会执行的是增长纲领的目标，稳健联盟的工作是在每季度的数据公布后追问没达标的委员，并在修改纲领时守住财政的底线。联盟的纲领召集人薇拉·利斯托娃是一名退休的银行审计师，曾经在商事最高法院做过多年的仲裁员，她在目标议会的质询会上以问题短、追问长出名。联盟有约两万七千名登记会员，大多是老城的店主、中小银行的职员、退休公务员和年纪较大的公民。
 
@@ -6274,6 +6415,7 @@ parties:
     allies: [pty_f9m6cs]
     seated: div_b0atcb
     standing: opposition
+    secession: {"zh": "在岛上的分离争端中与其他联盟一样守中立，但主张城邦银行公开为交战各方管理的资金总额", "en": "Shares the other alliances' neutrality in the island's secession disputes, but wants the city's banks to disclose the total they manage for the warring sides"}
     legal_status: {zh: 依城邦宪章登记的纲领联盟，只能为一份目标纲领拉票，不得提名或支持任何个人, en: A programme alliance registered under the City Charter; it may canvass only for a programme of goals and may not nominate or endorse any person}
     notes: {zh: '宜居纲领联盟是卡尔米拉城邦的第三大纲领联盟，在目标议会里占十二席，是反对派。它的主张很简单：城邦的目标表里应该有住在城里的所有人，而不只是有投票权的公民。纲领召集人安娜·韦斯卡是港口后面一家社区诊所的医生，她在诊所里见到的工伤、拥挤住房引起的传染病和没有身份的孩子，成了联盟纲领里一个个具体的数字。联盟有约一万九千名登记会员，大多是年轻的公民、教师、医护人员和住在老港区的居民，也有许多已经入籍的前外来劳工。
 
@@ -6339,6 +6481,7 @@ parties:
     allies: [pty_19p2t2]
     based: div_b0atcb
     standing: extra
+    secession: {"zh": "不反对城邦在岛上的分离争端中严格中立，但主张城邦银行为交战各方管理的资金接受独立审计", "en": "Does not oppose the city's strict neutrality in the island's secession disputes, but wants the money its banks manage for the warring sides independently audited"}
     legal_status: {zh: 依城邦宪章登记的纲领联盟，在上次纲领投票中得票未达进入目标议会所需的 8%；目标纲领投票署曾以「不是可以计量的目标」为由删去它纲领中选举委员的条款, en: A programme alliance registered under the City Charter that won less than the 8% needed for seats at the last programme vote; the Office of the Programme Vote once struck the clause on electing Board members from its programme as 'not a measurable goal'}
     notes: {zh: '问责纲领联盟是卡尔米拉城邦第四个纲领联盟，也是唯一一个在目标议会里没有席位的。它的主张直截了当：城邦应该由能被选出、也能被撤换的人治理。纲领召集人帕维尔·斯特拉克是城邦大学的一名法学讲师，曾经为工人公寓的租户打过几场官司，他常说的一句话是：「专家委员会从来没有人因为决策失误下台，只有人因为数字没完成提前退休。」联盟有约六千名登记会员，大多是大学师生、律师、记者和已经入籍的前外来劳工。
 
@@ -6404,6 +6547,7 @@ parties:
     allies: [pty_a9hpsh]
     based: div_j4b86b
     standing: extra
+    secession: {"zh": "主张米罗港脱离共管成为中立自由市，由全体居民公投决定城市地位，反对瓦尼亚把续签变成布拉什科问题的筹码", "en": "Wants Miroport out of the condominium as a neutral free city, its status settled by a referendum of all residents, and opposes Vania turning the renewal into a bargaining chip over Brashko"}
     legal_status: {zh: 作为社团合法登记，可以集会、出版和征集请愿签名；不是两国任何一国的登记政党，因此不能参加两国在城里举行的选举，党员只能以个人名义参选街区理事会, en: 'Lawfully registered as an association and free to meet, publish and gather petitions; registered as a party in neither state, it cannot stand in either state''s elections held in the city, and its members stand for the neighbourhood councils only as individuals'}
     notes: {zh: '米罗港本地人党是主张米罗港脱离共管、成为中立自由市的本地政党，召集人莉迪亚·扎托卡三十多岁，原是一所双语学校的体育教师，也是两岸划船赛冠军船队的老舵手。党员约九千人，大多是三十五岁以下、在城里出生长大的年轻人，其中不少人连自己出生时被选定的是哪一本护照都觉得是父母的事。
 
@@ -6465,6 +6609,8 @@ parties:
     allies: []
     based: div_j4b86b
     standing: extra
+    legal_status: {"zh": "按共管行政署的规则登记的居民名单，由瓦尼亚两个执政党的地方组织联合组成，推出共同候选人参选街区理事会", "en": "A residents' list registered under the Condominium Administration's rules, formed by the local branches of Vania's two governing parties, which put up joint candidates for the neighbourhood councils"}
+    secession: {"zh": "守住共管，反对米罗港独立，认为布拉什科是瓦尼亚的一个省，主张打击经布拉什科控制水域的走私", "en": "Defends the condominium and opposes Miroport independence; holds Brashko to be a province of Vania and wants smuggling through Brashko-held waters stopped"}
     notes: {zh: '瓦尼亚岸公民名单是米罗港瓦尼亚籍居民的居民名单，领衔人斯捷潘·卢戈夫五十多岁，是在米罗港瓦尼亚法院执业多年的律师，曾为《湖岸》编辑部打赢过一场管辖权官司。名单由瓦尼亚执政的联邦人民党和社会民主联盟在米罗港的地方组织联合组成：两党在城里的党员不分彼此，在街区理事会选举中推出共同的候选人，在瓦尼亚联邦选举时再各自为本党拉票。名单约有七千名成员，在城北的北坡、老城的天主教堂区和瓦尼亚一侧的湖滨街区最强，最近一次街区理事会选举赢得约五十五席。
 
         米罗港没有居民选出的议会，联合委员会的瓦尼亚方六名委员由联邦政府任命。名单没有任命权，却是联邦政府了解城里民情的主要渠道：委员人选上任前通常要来名单的周一例会上讲话，名单的意见书每年按时送到斯韦滕。名单的工作大多是具体的：为瓦尼亚籍居民在城里办护照、养老金和联邦证件，替被卡斯特里亚籍顾客起诉的瓦尼亚店主找律师，在街区理事会上争公交线路和学校学位。
@@ -6525,6 +6671,8 @@ parties:
     allies: []
     based: div_j4b86b
     standing: extra
+    legal_status: {"zh": "按共管行政署的规则登记的侨民团体，章程自称非党派，会员参选街区理事会", "en": "An expatriate association registered under the Condominium Administration's rules, non-partisan by its statutes; its members stand for the neighbourhood councils"}
+    secession: {"zh": "附和卡斯特拉支持布拉什科自决，同时坚决反对米罗港独立，称本地人党是「瓦尼亚资助的分裂活动」", "en": "Echoes Kastra in backing self-determination for Brashko while firmly opposing Miroport independence, calling the Locals' Party 'separatism paid for by Vania'"}
     notes: {zh: '米罗港卡斯特里亚籍居民团结会是米罗港持卡斯特里亚护照的居民中最大的组织，主席尼科拉·韦尔尼克六十岁上下，原是卡斯特里亚海关驻米罗港的官员，退休后在南岸的新教堂区担任长老。团结会章程上写的是「非党派的侨民团体」，实际上与卡斯特里亚执政的祖国复兴党关系密切：它的骨干大多是祖国复兴党党员，卡斯特里亚方的联合委员会委员常在它的年会上讲话，卡斯特拉每逢选举都由它在城里组织卡斯特里亚籍居民投票。团结会自称有一万一千名会员，在城南的南岸街区、灯塔区以南和卡斯特里亚学校周围最强，最近一次街区理事会选举赢得约四十五席。
 
         米罗港没有居民选出的议会，团结会通过街区理事会和卡斯特里亚方的委员说话。它的日常工作很实际：帮卡斯特里亚籍居民办证件和养老金，组织新教堂区的节日和夏令营，为卡斯特里亚学校争取场地，在医院替卡斯特里亚籍病人排队挂号。许多会员说，他们加入是因为团结会办事快；批评者说，会员资格在卡斯特里亚的社会信用评分里能加分，这才是会员多的原因。
@@ -6585,6 +6733,8 @@ parties:
     allies: [pty_g3g5ty]
     based: div_j4b86b
     standing: extra
+    legal_status: {"zh": "按共管行政署的规则登记的居民名单，参选街区理事会和湖港用户理事会，不在两国选举中推出候选人", "en": "A residents' list registered under the Condominium Administration's rules; it stands for the neighbourhood councils and the Lake Port Users' Council but puts up no candidates in either country's elections"}
+    secession: {"zh": "不把米罗港独立写进纲领，成员各有立场，主张「先把工钱统一，再谈护照」，要求交涉布拉什科水域的扣船收费", "en": "Leaves Miroport independence out of its programme, its members being divided; puts 'equal pay first, passports later', and wants Brashko's seizures and tolls on lake shipping taken up with both states"}
     notes: {zh: '米罗港湖港劳动者联盟是米罗港唯一不分护照的工人政党，总干事安德烈·莫克罗夫四十多岁，在东码头开了二十年龙门吊，持瓦尼亚护照，妻子持卡斯特里亚护照，两个孩子一个选了瓦尼亚籍，一个选了卡斯特里亚籍。联盟约有五千五百名成员，大多是码头工人、驳船船员、渔民、仓库工人和公交司机，在东码头、渔港和湖滨的工人住宅区最强，最近一次街区理事会选举赢得约三十五席。
 
         米罗港没有居民选出的议会，联盟能参加的选举有两种。一是二十四个街区理事会的选举，联盟的候选人和本地人党的候选人在东码头和渔港联合提名，互不竞争；二是湖港局下设的湖港用户理事会，十五席中五席由登记在册的码头和船上工人选出，五席由船运公司和贸易商选出，五席由两国指派，联盟的候选人在最近两届都拿下了工人五席中的四席。在两国各自的选举中，联盟不推候选人，只公布各党对湖港工人的承诺供成员参考。

@@ -149,7 +149,20 @@ divisions:
       status: frozen
     allies: [div_a78y7e, div_b0atcb, div_j4b86b]
     rivals: [div_srn7wv, div_wnxb26, div_pz96n8]
-    backers: ['country:CN']
+    backers: ["country:CN"]
+    predecessors:
+    - {"title": {"zh": "联邦总理", "en": "Federal Chancellor"}, "name": {"zh": "斯坦尼斯拉夫·别雷", "en": "Stanislav Bely"}, "note": {"zh": "联邦成立时的首任总理，主持制定联邦宪法，把各地按不同地位带进联邦", "en": "The first chancellor at the founding of the federation, who oversaw the federal constitution and brought each land in on a different footing"}}
+    - {"title": {"zh": "联邦总理", "en": "Federal Chancellor"}, "name": {"zh": "斯拉沃米尔·泽姆利亚克", "en": "Slavomir Zemlyak"}, "note": {"zh": "谷地战争时的总理，下令出兵占领下谷，停火后辞职", "en": "Chancellor during the Valley War, who ordered the occupation of the Lower Valley and resigned after the ceasefire"}}
+    - {"title": {"zh": "联邦总理", "en": "Federal Chancellor"}, "name": {"zh": "柳博芙·戈卢布", "en": "Lyubov Golub"}, "note": {"zh": "布拉什科宣布独立时在任，拒绝动武，设立联邦关系部与各单位谈判", "en": "In office when Brashko declared independence; she refused to use force and set up the Ministry of Federal Relations to negotiate with the units"}}
+    offices:
+    - {"names": {"zh": "联邦国防军", "en": "Federal Armed Forces"}, "title": {"zh": "总参谋长", "en": "Chief of the General Staff"}}
+    - {"names": {"zh": "联邦中央银行", "en": "Federal Central Bank"}, "title": {"zh": "行长", "en": "Governor"}}
+    - {"names": {"zh": "联邦审计院", "en": "Federal Court of Audit"}, "title": {"zh": "院长", "en": "President"}}
+    - {"names": {"zh": "联邦选举委员会", "en": "Federal Electoral Commission"}, "title": {"zh": "主席", "en": "Chair"}}
+    - {"names": {"zh": "联邦总检察院", "en": "Office of the Federal Prosecutor"}, "title": {"zh": "联邦总检察长", "en": "Federal Prosecutor-General"}}
+    - {"names": {"zh": "联邦宪法保卫局", "en": "Federal Office for the Protection of the Constitution"}, "title": {"zh": "局长", "en": "Director"}}
+    - {"names": {"zh": "联邦人权专员公署", "en": "Office of the Federal Human Rights Commissioner"}, "title": {"zh": "联邦人权专员", "en": "Federal Human Rights Commissioner"}}
+    - {"names": {"zh": "下谷军政署", "en": "Lower Valley Military Administration"}, "title": {"zh": "军政长官", "en": "Military Governor"}}
     culture:
       holiday: {zh: 宪法日, en: Constitution Day}
       dish: {zh: 酸菜炖肉, en: Sauerkraut and pork stew}
@@ -277,6 +290,7 @@ divisions:
     charge: tower
     charge_color: '#FFFFFF'
   flag_notes: {zh: 斯韦滕的旗沿用斯韦滕省旗的样式和两种颜色，塔楼是老城山顶的王宫。, en: "The flag of Sveten keeps the design and two colours of the flag of Sveten Province, with the tower for the old royal palace on the hill."}
+  symbols: {"flower": {"zh": "丁香", "en": "Lilac"}, "tree": {"zh": "七叶树", "en": "Horse chestnut"}}
   traits:
     industries: [government, finance, media]
     heritage: vania_global
@@ -326,6 +340,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 维塞尔纳的旗用三种颜色，齿轮和锤子是工厂。, en: 'The flag of Veselna uses three colours, with the gear and hammer for its factories.'}
+  symbols: {"flower": {"zh": "蜀葵", "en": "Hollyhock"}, "tree": {"zh": "槭树", "en": "Sycamore maple"}}
   traits:
     industries: [manufacturing, logistics]
     heritage: vania_global
@@ -374,6 +389,7 @@ divisions:
     charge: book
     charge_color: '#FFFFFF'
   flag_notes: {zh: 扎尔诺韦茨的旗用两种颜色，书是大学和研究所。, en: 'The flag of Zarnovets uses two colours, with the book for its university and institutes.'}
+  symbols: {"flower": {"zh": "矢车菊", "en": "Cornflower"}, "tree": {"zh": "鹅耳枥", "en": "Hornbeam"}}
   traits:
     industries: [education, research]
     heritage: vania_global
@@ -422,6 +438,7 @@ divisions:
     charge: wheat
     charge_color: '#1E1E1E'
   flag_notes: {zh: 卢科温的旗用三种颜色，麦穗是平原上的田地。, en: 'The flag of Lukovin uses three colours, with the ear of grain for the fields of the plain.'}
+  symbols: {"flower": {"zh": "虞美人", "en": "Corn poppy"}, "tree": {"zh": "苹果", "en": "Apple"}}
   traits:
     industries: [food, agriculture]
     heritage: vania_global
@@ -470,6 +487,7 @@ divisions:
     charge: compass
     charge_color: '#FFFFFF'
   flag_notes: {zh: 斯特雷利诺的旗用三种颜色，罗盘是机场和交通枢纽。, en: 'The flag of Strelino uses three colours, with the compass for its airport and junctions.'}
+  symbols: {"flower": {"zh": "千屈菜", "en": "Purple loosestrife"}, "tree": {"zh": "黑杨", "en": "Black poplar"}}
   traits:
     industries: [aviation, logistics]
     heritage: vania_global
@@ -518,6 +536,7 @@ divisions:
     charge: pine
     charge_color: '#FFFFFF'
   flag_notes: {zh: 亚森科沃的旗用两种颜色，松树是山上的森林。, en: 'The flag of Yasenkovo uses two colours, with the pine for its forests.'}
+  symbols: {"flower": {"zh": "铃兰", "en": "Lily of the valley"}, "tree": {"zh": "白蜡树", "en": "Ash"}}
   traits:
     industries: [forestry, residential]
     heritage: vania_global
@@ -614,6 +633,7 @@ divisions:
     charge: scales
     charge_color: '#FFFFFF'
   flag_notes: {zh: 拉多诺的旗沿用上奥斯塔瓦省旗的样式和三种颜色，天平是城里的粮食交易所。, en: "The flag of Radono keeps the design and three colours of the flag of Upper Ostava Province, with the scales for the city's grain exchange."}
+  symbols: {"flower": {"zh": "向日葵", "en": "Sunflower"}, "tree": {"zh": "无梗花栎", "en": "Sessile oak"}}
   traits:
     industries: [food, agriculture, commerce]
     heritage: vania
@@ -663,6 +683,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 科洛夫纳的旗用三种颜色，河流是穿城而过的河。, en: 'The flag of Kolovna uses three colours, with the river for the river through it.'}
+  symbols: {"flower": {"zh": "黄花九轮草", "en": "Cowslip"}, "tree": {"zh": "水青冈", "en": "Beech"}}
   traits:
     industries: [hydropower, manufacturing]
     heritage: vania
@@ -711,6 +732,7 @@ divisions:
     charge: sprout
     charge_color: '#FFFFFF'
   flag_notes: {zh: 德雷日察的旗用两种颜色，新芽是农田和果园。, en: 'The flag of Drezhitsa uses two colours, with the sprout for its farms and orchards.'}
+  symbols: {"flower": {"zh": "红车轴草", "en": "Red clover"}, "tree": {"zh": "单柱山楂", "en": "Hawthorn"}}
   traits:
     industries: [agriculture, dairy]
     heritage: vania
@@ -759,6 +781,7 @@ divisions:
     charge: salt
     charge_color: '#1E1E1E'
   flag_notes: {zh: 托明的旗用两种颜色，盐晶是盐田和盐矿。, en: 'The flag of Tomin uses two colours, with the salt crystal for its salt works.'}
+  symbols: {"flower": {"zh": "菊苣", "en": "Chicory"}, "tree": {"zh": "白柳", "en": "White willow"}}
   traits:
     industries: [agriculture, food]
     heritage: vania
@@ -853,6 +876,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 利斯特万的旗沿用米罗湖省旗的样式和三种颜色，齿轮和锤子是汽车厂。, en: "The flag of Listvan keeps the design and three colours of the flag of Lake Miro Province, with the gear and hammer for its car works."}
+  symbols: {"flower": {"zh": "芍药", "en": "Peony"}, "tree": {"zh": "心叶椴", "en": "Small-leaved lime"}}
   traits:
     industries: [automotive, manufacturing]
     heritage: vania
@@ -901,6 +925,7 @@ divisions:
     charge: fish
     charge_color: '#FFFFFF'
   flag_notes: {zh: 鲁萨尔斯克的旗用三种颜色，鱼是渔业。, en: 'The flag of Rusalsk uses three colours, with the fish for its fishing.'}
+  symbols: {"flower": {"zh": "海石竹", "en": "Sea thrift"}, "tree": {"zh": "垂柳", "en": "Weeping willow"}}
   traits:
     industries: [fishing, tourism]
     heritage: vania
@@ -949,6 +974,7 @@ divisions:
     charge: turbine
     charge_color: '#FFFFFF'
   flag_notes: {zh: 维德里纳的旗用三种颜色，风机是新能源工厂。, en: 'The flag of Vidrina uses three colours, with the turbine for its energy works.'}
+  symbols: {"flower": {"zh": "黄菖蒲", "en": "Yellow flag iris"}, "tree": {"zh": "桤木", "en": "Black alder"}}
   traits:
     industries: [manufacturing, battery]
     heritage: vania
@@ -997,6 +1023,7 @@ divisions:
     charge: gull
     charge_color: '#FFFFFF'
   flag_notes: {zh: 奥泽列茨的旗用两种颜色，海鸥是湖岸和海岸。, en: 'The flag of Ozerets uses two colours, with the gull for its shore.'}
+  symbols: {"flower": {"zh": "白睡莲", "en": "White water lily"}, "tree": {"zh": "银白杨", "en": "White poplar"}}
   traits:
     industries: [agriculture, residential]
     heritage: vania
@@ -1093,6 +1120,7 @@ divisions:
     charge: anchor
     charge_color: '#FFFFFF'
   flag_notes: {zh: 布里亚涅的旗用三种颜色，铁锚是港口。, en: 'The flag of Briane uses three colours, with the anchor for its harbour.'}
+  symbols: {"flower": {"zh": "夹竹桃", "en": "Oleander"}, "tree": {"zh": "伞松", "en": "Stone pine"}}
   traits:
     industries: [port, shipbuilding, tourism]
     heritage: vania
@@ -1145,6 +1173,7 @@ divisions:
     charge: sail
     charge_color: '#FFFFFF'
   flag_notes: {zh: 波莫里扬的旗用三种颜色，船帆是游船和度假海岸。, en: 'The flag of Pomoryan uses three colours, with the sail for its pleasure boats and resorts.'}
+  symbols: {"flower": {"zh": "香桃木", "en": "Myrtle"}, "tree": {"zh": "海岸松", "en": "Maritime pine"}}
   traits:
     industries: [tourism, cruise]
     heritage: vania
@@ -1197,6 +1226,7 @@ divisions:
     charge: grapes
     charge_color: '#FFFFFF'
   flag_notes: {zh: 斯卡利纳的旗用两种颜色，葡萄是坡上的葡萄园。, en: 'The flag of Skalina uses two colours, with the grapes for its hillside vineyards.'}
+  symbols: {"flower": {"zh": "岩蔷薇", "en": "Rockrose"}, "tree": {"zh": "地中海柏木", "en": "Mediterranean cypress"}}
   traits:
     industries: [wine, tourism]
     heritage: vania
@@ -1250,6 +1280,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 洛扎维的旗用三种颜色，葡萄是坡上的葡萄园。, en: 'The flag of Lozavy uses three colours, with the grapes for its hillside vineyards.'}
+  symbols: {"flower": {"zh": "扁桃花", "en": "Almond blossom"}, "tree": {"zh": "油橄榄", "en": "Olive"}}
   traits:
     industries: [wine, agriculture]
     heritage: vania
@@ -1298,6 +1329,7 @@ divisions:
     charge: lighthouse
     charge_color: '#FFFFFF'
   flag_notes: {zh: 加莱亚的旗用两种颜色，灯塔是岬角上的灯塔。, en: 'The flag of Galeya uses two colours, with the lighthouse on its headland.'}
+  symbols: {"flower": {"zh": "薰衣草", "en": "Lavender"}, "tree": {"zh": "冬青栎", "en": "Holm oak"}}
   traits:
     industries: [fishing, tourism]
     heritage: vania
@@ -1394,6 +1426,7 @@ divisions:
     charge: rudder
     charge_color: '#FFFFFF'
   flag_notes: {zh: 斯特拉日的旗沿用斯特拉日岛省旗的样式和两种颜色，船舵是造船厂和海军。, en: "The flag of Strazh keeps the design and two colours of the flag of Strazh Island Province, with the rudder for its shipyard and the navy."}
+  symbols: {"flower": {"zh": "海滨蝇子草", "en": "Sea campion"}, "tree": {"zh": "黑松", "en": "Black pine"}}
   traits:
     industries: [defence, shipbuilding]
     heritage: vania
@@ -1446,6 +1479,7 @@ divisions:
     charge: lighthouse
     charge_color: '#FFFFFF'
   flag_notes: {zh: 马亚奇的旗用两种颜色，灯塔是岬角上的灯塔。, en: 'The flag of Mayach uses two colours, with the lighthouse on its headland.'}
+  symbols: {"flower": {"zh": "滨菊", "en": "Oxeye daisy"}, "tree": {"zh": "花楸", "en": "Rowan"}}
   traits:
     industries: [fishing, defence]
     heritage: vania
@@ -1542,6 +1576,7 @@ divisions:
     charge: fish
     charge_color: '#FFFFFF'
   flag_notes: {zh: 新韦斯纳的旗沿用新韦斯纳岛省旗的样式和两种颜色，鱼是渔港。, en: "The flag of Novovesna keeps the design and two colours of the flag of Novovesna Island Province, with the fish for its fishing harbour."}
+  symbols: {"flower": {"zh": "雪花莲", "en": "Snowdrop"}, "tree": {"zh": "刺柏", "en": "Common juniper"}}
   traits:
     industries: [fishing, tourism]
     heritage: vania
@@ -1634,6 +1669,7 @@ divisions:
     charge: terraces
     charge_color: '#FFFFFF'
   flag_notes: {zh: 察赫维的旗沿用阿尔沙韦提自治区旗的样式和三种颜色，台地是老城所在的阶地。, en: "The flag of Tsakhvi keeps the design and three colours of the flag of Arshaveti Autonomous Region, with the terraces for the old town's terraced slope."}
+  symbols: {"flower": {"zh": "黄杜鹃", "en": "Yellow azalea"}, "tree": {"zh": "夏栎", "en": "Pedunculate oak"}}
   traits:
     industries: [pilgrimage, herding, hydropower]
     heritage: arshaveti
@@ -1682,6 +1718,7 @@ divisions:
     charge: peaks
     charge_color: '#FFFFFF'
   flag_notes: {zh: 洛米斯格里的旗用三种颜色，山峰是周围的群山。, en: 'The flag of Lomisgeri uses three colours, with the peaks for the mountains around it.'}
+  symbols: {"flower": {"zh": "高山火绒草", "en": "Edelweiss"}, "tree": {"zh": "东方云杉", "en": "Oriental spruce"}}
   traits:
     industries: [herding, dairy]
     heritage: arshaveti
@@ -1731,6 +1768,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 科拉什韦蒂的旗用三种颜色，蒸汽是水电站和温泉。, en: 'The flag of Korashveti uses three colours, with the steam for its power station and springs.'}
+  symbols: {"flower": {"zh": "龙胆", "en": "Gentian"}, "tree": {"zh": "红豆杉", "en": "Yew"}}
   traits:
     industries: [hydropower, forestry]
     heritage: arshaveti
@@ -1827,6 +1865,7 @@ divisions:
     charge: gull
     charge_color: '#FFFFFF'
   flag_notes: {zh: 卡梅尼的旗沿用卡梅尼群岛自治区旗的样式和两种颜色，海鸥是港口。, en: "The flag of Kameni keeps the design and two colours of the flag of Kameni Isles Autonomous Region, with the gull for its harbour."}
+  symbols: {"flower": {"zh": "补血草", "en": "Sea lavender"}, "tree": {"zh": "海岸松", "en": "Maritime pine"}}
   traits:
     industries: [fishing, tourism, port]
     heritage: vania
@@ -1875,6 +1914,7 @@ divisions:
     charge: whaletail
     charge_color: '#FFFFFF'
   flag_notes: {zh: 里巴尔纳的旗用三种颜色，鲸尾是外海的鲸群。, en: 'The flag of Ribarna uses three colours, with the whale''s tail for the whales of the open sea.'}
+  symbols: {"flower": {"zh": "黄花海罂粟", "en": "Yellow horned poppy"}, "tree": {"zh": "柽柳", "en": "Tamarisk"}}
   traits:
     industries: [fishing, aquaculture]
     heritage: vania
@@ -1923,6 +1963,7 @@ divisions:
     charge: salt
     charge_color: '#FFFFFF'
   flag_notes: {zh: 索兰卡的旗用两种颜色，盐晶是盐田和盐矿。, en: 'The flag of Solanka uses two colours, with the salt crystal for its salt works.'}
+  symbols: {"flower": {"zh": "海滨刺芹", "en": "Sea holly"}, "tree": {"zh": "角豆树", "en": "Carob"}}
   traits:
     industries: [salt, tourism]
     heritage: vania
@@ -2015,6 +2056,7 @@ divisions:
     charge: crystal
     charge_color: '#FFFFFF'
   flag_notes: {zh: 戈尔纳瓦的旗沿用戈尔纳瓦高原省旗的样式和两种颜色，晶体是高原的矿石。, en: "The flag of Gornava keeps the design and two colours of the flag of Gornava Highlands Province, with the crystal for the ores of the highlands."}
+  symbols: {"flower": {"zh": "白头翁", "en": "Pasqueflower"}, "tree": {"zh": "山杨", "en": "Aspen"}}
   traits:
     industries: [mining, finance]
     heritage: vania
@@ -2064,6 +2106,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 鲁达诺夫的旗用三种颜色，齿轮和锤子是工厂。, en: 'The flag of Rudanov uses three colours, with the gear and hammer for its factories.'}
+  symbols: {"flower": {"zh": "毛地黄", "en": "Foxglove"}, "tree": {"zh": "赤松", "en": "Forest pine"}}
   traits:
     industries: [mining, manufacturing]
     heritage: vania
@@ -2112,6 +2155,7 @@ divisions:
     charge: pine
     charge_color: '#FFFFFF'
   flag_notes: {zh: 若尔特诺的旗用三种颜色，松树是山上的森林。, en: 'The flag of Zholtno uses three colours, with the pine for its forests.'}
+  symbols: {"flower": {"zh": "柳兰", "en": "Fireweed"}, "tree": {"zh": "落叶松", "en": "Larch"}}
   traits:
     industries: [forestry, agriculture]
     heritage: vania
@@ -2160,6 +2204,7 @@ divisions:
     charge: crystal
     charge_color: '#FFFFFF'
   flag_notes: {zh: 斯维内茨的旗用两种颜色，晶体是矿石。, en: 'The flag of Svinets uses two colours, with the crystal for its ores.'}
+  symbols: {"flower": {"zh": "石竹", "en": "Pink"}, "tree": {"zh": "垂枝桦", "en": "Silver birch"}}
   traits:
     industries: [mining]
     heritage: vania
@@ -2256,6 +2301,7 @@ divisions:
     charge: grapes
     charge_color: '#FFFFFF'
   flag_notes: {zh: 哈伊达尔的旗沿用哈伊达尔谷省旗的样式和两种颜色，葡萄是谷里的果园。, en: "The flag of Haydar keeps the design and two colours of the flag of Haydar Valley Province, with the grapes for the valley's orchards."}
+  symbols: {"flower": {"zh": "百叶蔷薇", "en": "Cabbage rose"}, "tree": {"zh": "杏", "en": "Apricot"}}
   traits:
     industries: [trade, fruit]
     heritage: vania
@@ -2304,6 +2350,7 @@ divisions:
     charge: palm
     charge_color: '#FFFFFF'
   flag_notes: {zh: 阿米诺沃的旗用三种颜色，棕榈是谷地的果园。, en: 'The flag of Aminovo uses three colours, with the palm for the valley''s orchards.'}
+  symbols: {"flower": {"zh": "素方花", "en": "Common jasmine"}, "tree": {"zh": "石榴", "en": "Pomegranate"}}
   traits:
     industries: [fruit, agriculture]
     heritage: vania
@@ -2353,6 +2400,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 卡迪里纳的旗用三种颜色，八角星是谷地古老的纹样。, en: 'The flag of Kadirina uses three colours, with the eight-pointed star, an old pattern of the valley.'}
+  symbols: {"flower": {"zh": "番红花", "en": "Saffron crocus"}, "tree": {"zh": "白桑", "en": "White mulberry"}}
   traits:
     industries: [agriculture, food]
     heritage: vania
@@ -2449,6 +2497,7 @@ divisions:
     charge: wheat
     charge_color: '#FFFFFF'
   flag_notes: {zh: 布拉什科的旗沿用布拉什科省旗的样式和两种颜色，麦穗是平原上的麦田。, en: "The flag of Brashko keeps the design and two colours of the flag of Brashko Province, with the ear of grain for the wheat fields of the plain."}
+  symbols: {"flower": {"zh": "虞美人", "en": "Corn poppy"}, "tree": {"zh": "胡桃", "en": "Walnut"}}
   traits:
     industries: [agriculture, arms]
     heritage: vania
@@ -2498,6 +2547,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 戈拉日的旗用三种颜色，麦穗是平原上的田地。, en: 'The flag of Gorazh uses three colours, with the ear of grain for the fields of the plain.'}
+  symbols: {"flower": {"zh": "金雀儿", "en": "Common broom"}, "tree": {"zh": "甜樱桃", "en": "Wild cherry"}}
   traits:
     industries: [agriculture, contraband]
     heritage: vania
@@ -2546,6 +2596,7 @@ divisions:
     charge: sprout
     charge_color: '#1E1E1E'
   flag_notes: {zh: 乌兹达尔的旗用两种颜色，新芽是农田和果园。, en: 'The flag of Uzdal uses two colours, with the sprout for its farms and orchards.'}
+  symbols: {"flower": {"zh": "菊苣", "en": "Chicory"}, "tree": {"zh": "白榆", "en": "White elm"}}
   traits:
     industries: [agriculture]
     heritage: vania
@@ -2638,6 +2689,7 @@ divisions:
     charge: pearl
     charge_color: '#FFFFFF'
   flag_notes: {zh: 佐瓦里的旗沿用南塔拉什殖民地旗的样式和三种颜色，珍珠是岛上的采珠业。, en: "The flag of Zovari keeps the design and three colours of the flag of South Talash Colony, with the pearl for the island's pearl divers."}
+  symbols: {"flower": {"zh": "叶子花", "en": "Bougainvillea"}, "tree": {"zh": "露兜树", "en": "Screw pine"}}
   traits:
     industries: [fishing, port]
     heritage: arshaveti_island
@@ -2687,6 +2739,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 西瓦图里的旗用三种颜色，海龟是岛的海岸。, en: 'The flag of Sivaturi uses three colours, with the turtle for the island''s shores.'}
+  symbols: {"flower": {"zh": "姜花", "en": "White ginger lily"}, "tree": {"zh": "红厚壳", "en": "Tamanu"}}
   traits:
     industries: [agriculture, fishing]
     heritage: arshaveti_island
@@ -2785,6 +2838,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 托尔卡的旗沿用托尔卡自治区旗的样式和三种颜色，松树是山上的森林。, en: "The flag of Torka keeps the design and three colours of the flag of Torka Autonomous Region, with the pine for the mountain forests."}
+  symbols: {"flower": {"zh": "头巾百合", "en": "Martagon lily"}, "tree": {"zh": "冷杉", "en": "Silver fir"}}
   traits:
     industries: [herding, forestry]
     heritage: arshaveti
@@ -2833,6 +2887,7 @@ divisions:
     charge: antlers
     charge_color: '#FFFFFF'
   flag_notes: {zh: 杜赫瓦的旗用两种颜色，鹿角是山林。, en: 'The flag of Dukhva uses two colours, with the antlers for the mountain forests.'}
+  symbols: {"flower": {"zh": "仙客来", "en": "Cyclamen"}, "tree": {"zh": "栗树", "en": "Sweet chestnut"}}
   traits:
     industries: [herding, contraband]
     heritage: arshaveti
@@ -2929,6 +2984,7 @@ divisions:
     charge: sprout
     charge_color: '#FFFFFF'
   flag_notes: {zh: 尼日多尔的旗沿用下谷占领区旗的样式和两种颜色，新芽是河谷的农田。, en: "The flag of Nizhdol keeps the design and two colours of the flag of Lower Valley Occupied Zone, with the sprout for the farms of the valley."}
+  symbols: {"flower": {"zh": "德国鸢尾", "en": "Bearded iris"}, "tree": {"zh": "榅桲", "en": "Quince"}}
   traits:
     industries: [agriculture, security]
     heritage: vania_mixed
@@ -2977,6 +3033,7 @@ divisions:
     charge: dove
     charge_color: '#FFFFFF'
   flag_notes: {zh: 普雷韦斯的旗用三种颜色，鸽子是和平的愿望。, en: 'The flag of Preves uses three colours, with the dove for the wish for peace.'}
+  symbols: {"flower": {"zh": "犬蔷薇", "en": "Dog rose"}, "tree": {"zh": "无花果", "en": "Fig"}}
   traits:
     industries: [agriculture]
     heritage: vania_mixed
@@ -3102,7 +3159,20 @@ divisions:
       status: active
     allies: [div_b0atcb, div_j4b86b]
     rivals: [div_mxk885, div_a78y7e]
-    backers: ['country:CN']
+    backers: ["country:CN"]
+    predecessors:
+    - {"title": {"zh": "总统", "en": "President"}, "name": {"zh": "亚罗斯拉夫·格罗兹德", "en": "Yaroslav Grozd"}, "note": {"zh": "独立战争的指挥者，带领东南诸省脱离王国，是开国总统", "en": "Commander in the War of Independence who led the south-eastern provinces out of the kingdom; the founding president"}}
+    - {"title": {"zh": "总统", "en": "President"}, "name": {"zh": "鲍里斯·奥列尼克", "en": "Boris Olenik"}, "note": {"zh": "与瓦尼亚签订米罗港共管条约，结束了两国对湖港的争夺", "en": "Signed the Miroport condominium treaty with Vania, ending the two states' struggle for the lake port"}}
+    - {"title": {"zh": "总统", "en": "President"}, "name": {"zh": "鲁扎·格拉博娃", "en": "Ruzha Grabova"}, "note": {"zh": "最后一位经竞争性选举产生的总统，卸任时把权力交给韦利科夫", "en": "The last president chosen in a contested election, who handed power to Velikov when she stood down"}}
+    offices:
+    - {"names": {"zh": "中央选举委员会", "en": "Central Electoral Commission"}, "title": {"zh": "主席", "en": "Chair"}}
+    - {"names": {"zh": "总统办公厅", "en": "Presidential Administration"}, "title": {"zh": "主任", "en": "Head"}}
+    - {"names": {"zh": "卡斯特里亚国民军", "en": "Kastrian National Army"}, "title": {"zh": "总参谋长", "en": "Chief of the General Staff"}}
+    - {"names": {"zh": "卡斯特里亚国家银行", "en": "National Bank of Kastria"}, "title": {"zh": "行长", "en": "Governor"}}
+    - {"names": {"zh": "共和国总检察院", "en": "Prosecutor-General's Office"}, "title": {"zh": "总检察长", "en": "Prosecutor-General"}}
+    - {"names": {"zh": "国家社会信用中心", "en": "National Social Credit Centre"}, "title": {"zh": "主任", "en": "Director"}}
+    - {"names": {"zh": "国家广播电视和网络委员会", "en": "State Committee for Broadcasting and the Internet"}, "title": {"zh": "主席", "en": "Chair"}}
+    - {"names": {"zh": "中央驻察尔塔直接管理署", "en": "Directorate of Direct Rule in Tsarta"}, "title": {"zh": "署长", "en": "Director"}}
     culture:
       holiday: {zh: 复兴日, en: Renewal Day}
       dish: {zh: 河鱼烩饭, en: River fish and rice}
@@ -3235,6 +3305,7 @@ divisions:
     charge: tower
     charge_color: '#FFFFFF'
   flag_notes: {zh: 卡斯特拉的旗沿用卡斯特拉省旗的样式和两种颜色，塔楼是山顶的要塞。, en: "The flag of Kastra keeps the design and two colours of the flag of Kastra Province, with the tower for the fortress on the hilltop."}
+  symbols: {"flower": {"zh": "丁香", "en": "Lilac"}, "tree": {"zh": "二球悬铃木", "en": "Hybrid plane"}}
   traits:
     industries: [government, security, media]
     heritage: vania
@@ -3284,6 +3355,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 维洛加的旗用三种颜色，齿轮和锤子是工厂。, en: 'The flag of Viloga uses three colours, with the gear and hammer for its factories.'}
+  symbols: {"flower": {"zh": "蜀葵", "en": "Hollyhock"}, "tree": {"zh": "刺槐", "en": "Black locust"}}
   traits:
     industries: [manufacturing, automotive]
     heritage: vania
@@ -3332,6 +3404,7 @@ divisions:
     charge: book
     charge_color: '#FFFFFF'
   flag_notes: {zh: 斯拉夫纳的旗用两种颜色，书是大学和研究所。, en: 'The flag of Slavna uses two colours, with the book for its university and institutes.'}
+  symbols: {"flower": {"zh": "报春花", "en": "Primrose"}, "tree": {"zh": "阔叶椴", "en": "Large-leaved lime"}}
   traits:
     industries: [education, research]
     heritage: vania
@@ -3380,6 +3453,7 @@ divisions:
     charge: wheat
     charge_color: '#FFFFFF'
   flag_notes: {zh: 泰尔纳的旗用三种颜色，麦穗是平原上的田地。, en: 'The flag of Terna uses three colours, with the ear of grain for the fields of the plain.'}
+  symbols: {"flower": {"zh": "红罂粟", "en": "Red poppy"}, "tree": {"zh": "黑刺李", "en": "Blackthorn"}}
   traits:
     industries: [agriculture, food]
     heritage: vania
@@ -3428,6 +3502,7 @@ divisions:
     charge: pine
     charge_color: '#FFFFFF'
   flag_notes: {zh: 博罗维的旗用两种颜色，松树是山上的森林。, en: 'The flag of Borovy uses two colours, with the pine for its forests.'}
+  symbols: {"flower": {"zh": "金雀儿", "en": "Common broom"}, "tree": {"zh": "海岸松", "en": "Maritime pine"}}
   traits:
     industries: [forestry, residential]
     heritage: vania
@@ -3476,6 +3551,7 @@ divisions:
     charge: anvil
     charge_color: '#FFFFFF'
   flag_notes: {zh: 恰尔纳的旗用两种颜色，铁砧是工厂和工匠。, en: 'The flag of Charna uses two colours, with the anvil for its works and craftsmen.'}
+  symbols: {"flower": {"zh": "向日葵", "en": "Sunflower"}, "tree": {"zh": "胡桃", "en": "Walnut"}}
   traits:
     industries: [arms, manufacturing]
     heritage: vania
@@ -3572,6 +3648,7 @@ divisions:
     charge: anchor
     charge_color: '#FFFFFF'
   flag_notes: {zh: 列维纳的旗用三种颜色，铁锚是港口。, en: 'The flag of Levina uses three colours, with the anchor for its harbour.'}
+  symbols: {"flower": {"zh": "黄菖蒲", "en": "Yellow flag iris"}, "tree": {"zh": "白柳", "en": "White willow"}}
   traits:
     industries: [port, rice, logistics]
     heritage: vania
@@ -3621,6 +3698,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 里乔纳的旗用三种颜色，麦穗是平原上的田地。, en: 'The flag of Richona uses three colours, with the ear of grain for the fields of the plain.'}
+  symbols: {"flower": {"zh": "千屈菜", "en": "Purple loosestrife"}, "tree": {"zh": "桤木", "en": "Black alder"}}
   traits:
     industries: [rice, food]
     heritage: vania
@@ -3669,6 +3747,7 @@ divisions:
     charge: fish
     charge_color: '#FFFFFF'
   flag_notes: {zh: 卡纳尔斯克的旗用三种颜色，鱼是渔业。, en: 'The flag of Kanalsk uses three colours, with the fish for its fishing.'}
+  symbols: {"flower": {"zh": "萍蓬草", "en": "Yellow water lily"}, "tree": {"zh": "垂柳", "en": "Weeping willow"}}
   traits:
     industries: [fishing, aquaculture]
     heritage: vania
@@ -3717,6 +3796,7 @@ divisions:
     charge: gull
     charge_color: '#FFFFFF'
   flag_notes: {zh: 普里莫拉的旗用两种颜色，海鸥是湖岸和海岸。, en: 'The flag of Primora uses two colours, with the gull for its shore.'}
+  symbols: {"flower": {"zh": "花蔺", "en": "Flowering rush"}, "tree": {"zh": "银白杨", "en": "White poplar"}}
   traits:
     industries: [port, fishing]
     heritage: vania
@@ -3817,6 +3897,7 @@ divisions:
     charge: compass
     charge_color: '#FFFFFF'
   flag_notes: {zh: 拉祖尔纳的旗沿用拉祖尔纳海岸省旗的样式和三种颜色，罗盘是岬角上的老航海城。, en: "The flag of Lazurna keeps the design and three colours of the flag of Lazurna Coast Province, with the compass for the old seafaring town on its headland."}
+  symbols: {"flower": {"zh": "橙花", "en": "Orange blossom"}, "tree": {"zh": "油橄榄", "en": "Olive"}}
   traits:
     industries: [tourism, luxury]
     heritage: vania
@@ -3865,6 +3946,7 @@ divisions:
     charge: sun
     charge_color: '#FFFFFF'
   flag_notes: {zh: 帕米亚的旗用三种颜色，太阳是国家的太阳。, en: 'The flag of Pamya uses three colours, with the sun of the nation.'}
+  symbols: {"flower": {"zh": "夹竹桃", "en": "Oleander"}, "tree": {"zh": "伞松", "en": "Stone pine"}}
   traits:
     industries: [tourism, cruise]
     heritage: vania
@@ -3913,6 +3995,7 @@ divisions:
     charge: grapes
     charge_color: '#FFFFFF'
   flag_notes: {zh: 泽拉蒂的旗用两种颜色，葡萄是坡上的葡萄园。, en: 'The flag of Zelaty uses two colours, with the grapes for its hillside vineyards.'}
+  symbols: {"flower": {"zh": "薰衣草", "en": "Lavender"}, "tree": {"zh": "地中海柏木", "en": "Mediterranean cypress"}}
   traits:
     industries: [wine, fruit]
     heritage: vania
@@ -4009,6 +4092,7 @@ divisions:
     charge: peaks
     charge_color: '#FFFFFF'
   flag_notes: {zh: 克列梅拉的旗沿用克列梅拉山省旗的样式和两种颜色，山峰是克列梅拉山。, en: "The flag of Kremela keeps the design and two colours of the flag of Kremela Hills Province, with the peaks for the Kremela hills."}
+  symbols: {"flower": {"zh": "铃兰", "en": "Lily of the valley"}, "tree": {"zh": "冷杉", "en": "Silver fir"}}
   traits:
     industries: [datacenter, security]
     heritage: vania
@@ -4058,6 +4142,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 鲁多韦茨的旗用三种颜色，十字镐是矿山。, en: 'The flag of Rudovets uses three colours, with the picks for its mines.'}
+  symbols: {"flower": {"zh": "毛地黄", "en": "Foxglove"}, "tree": {"zh": "落叶松", "en": "Larch"}}
   traits:
     industries: [mining]
     heritage: vania
@@ -4106,6 +4191,7 @@ divisions:
     charge: peaks
     charge_color: '#FFFFFF'
   flag_notes: {zh: 维萨科的旗用两种颜色，山峰是周围的群山。, en: 'The flag of Visako uses two colours, with the peaks for the mountains around it.'}
+  symbols: {"flower": {"zh": "仙客来", "en": "Cyclamen"}, "tree": {"zh": "水青冈", "en": "Beech"}}
   traits:
     industries: [mining, forestry]
     heritage: vania
@@ -4202,6 +4288,7 @@ divisions:
     charge: star8
     charge_color: '#FFFFFF'
   flag_notes: {zh: 察尔塔的旗沿用察尔塔自治区旗的样式和三种颜色，八角星是阿尔沙韦提人古老的纹样。, en: "The flag of Tsarta keeps the design and three colours of the flag of Tsarta Autonomous Region, with the eight-pointed star, an old Arshaveti pattern."}
+  symbols: {"flower": {"zh": "高山火绒草", "en": "Edelweiss"}, "tree": {"zh": "东方云杉", "en": "Oriental spruce"}}
   traits:
     industries: [herding, agriculture]
     heritage: arshaveti
@@ -4250,6 +4337,7 @@ divisions:
     charge: peaks
     charge_color: '#FFFFFF'
   flag_notes: {zh: 阿赫塔里的旗用三种颜色，山峰是周围的群山。, en: 'The flag of Akhtari uses three colours, with the peaks for the mountains around it.'}
+  symbols: {"flower": {"zh": "龙胆", "en": "Gentian"}, "tree": {"zh": "花楸", "en": "Rowan"}}
   traits:
     industries: [herding, dairy]
     heritage: arshaveti
@@ -4363,7 +4451,20 @@ divisions:
       status: ceasefire
     allies: [div_a78y7e]
     rivals: [div_mxk885]
-    backers: [div_mj41d0, div_t5zph6]
+    backers: ["div_mj41d0", "div_t5zph6"]
+    predecessors:
+    - {"title": {"zh": "总统", "en": "President"}, "name": {"zh": "安东·维诺格拉德", "en": "Anton Vinograd"}, "note": {"zh": "三谷独立时的首任总统，与另两个共同体的长老签订分权协议", "en": "The first president at the independence of the three valleys, who signed the power-sharing compact with the elders of the other two communities"}}
+    - {"title": {"zh": "总理", "en": "Prime Minister"}, "name": {"zh": "贝西克·赫维纳泽", "en": "Besik Khvinadze"}, "note": {"zh": "谷地战争时的总理，在停火协议上签字后辞职", "en": "Prime minister during the Valley War, who resigned after signing the ceasefire"}}
+    - {"title": {"zh": "总统", "en": "President"}, "name": {"zh": "卢卡·佩特拉克", "en": "Luka Petrak"}, "note": {"zh": "难民涌入后在任，提出重新统计人口，被议会否决", "en": "In office after the refugees arrived; his proposal for a new census was voted down in the Assembly"}}
+    offices:
+    - {"names": {"zh": "共和国国防军", "en": "Republican Defence Force"}, "title": {"zh": "总司令", "en": "Commander-in-Chief"}}
+    - {"names": {"zh": "特里瓦莱国家银行", "en": "National Bank of Trivale"}, "title": {"zh": "行长", "en": "Governor"}}
+    - {"names": {"zh": "配额监督委员会", "en": "Quota Oversight Commission"}, "title": {"zh": "主席", "en": "Chair"}}
+    - {"names": {"zh": "共同体登记总署", "en": "General Registry of Communities"}, "title": {"zh": "总登记官", "en": "Registrar-General"}}
+    - {"names": {"zh": "选举委员会", "en": "Electoral Commission"}, "title": {"zh": "主席", "en": "Chair"}}
+    - {"names": {"zh": "审计院", "en": "Court of Audit"}, "title": {"zh": "院长", "en": "President"}}
+    - {"names": {"zh": "监察专员公署", "en": "Office of the Ombudsman"}, "title": {"zh": "监察专员", "en": "Ombudsman"}}
+    - {"names": {"zh": "下谷停火线联络处", "en": "Lower Valley Ceasefire Liaison Office"}, "title": {"zh": "首席联络官", "en": "Chief Liaison Officer"}}
     culture:
       holiday: {zh: 建国日（三碗节）, en: Independence Day (the Feast of the Three Bowls)}
       dish: {zh: 香料烤羊, en: Spiced roast lamb}
@@ -4449,6 +4550,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 梅杜里的旗用三种颜色，鸽子是和平的愿望。, en: 'The flag of Meduri uses three colours, with the dove for the wish for peace.'}
+  symbols: {"flower": {"zh": "石榴花", "en": "Pomegranate blossom"}, "tree": {"zh": "三球悬铃木", "en": "Oriental plane"}}
   traits:
     industries: [trade, government, pilgrimage]
     heritage: vania_mixed
@@ -4497,6 +4599,7 @@ divisions:
     charge: cross
     charge_color: '#FFFFFF'
   flag_notes: {zh: 卡尔诺瓦的旗用两种颜色，十字是天主教会。, en: 'The flag of Karnova uses two colours, with the cross for the Catholic Church.'}
+  symbols: {"flower": {"zh": "白花百合", "en": "Madonna lily"}, "tree": {"zh": "胡桃", "en": "Walnut"}}
   traits:
     industries: [agriculture, wine]
     heritage: vania_mixed
@@ -4545,6 +4648,7 @@ divisions:
     charge: dove
     charge_color: '#FFFFFF'
   flag_notes: {zh: 萨兰巴尔的旗用两种颜色，鸽子是和平的愿望。, en: 'The flag of Salambar uses two colours, with the dove for the wish for peace.'}
+  symbols: {"flower": {"zh": "素方花", "en": "Common jasmine"}, "tree": {"zh": "角豆树", "en": "Carob"}}
   traits:
     industries: [trade, fruit, port]
     heritage: vania_mixed
@@ -4668,7 +4772,20 @@ divisions:
       status: ceasefire
     allies: [div_mxk885, div_wnxb26, div_pz96n8]
     rivals: [div_srn7wv]
-    backers: [div_gebca7, div_4f0pgt]
+    backers: ["div_gebca7", "div_4f0pgt"]
+    predecessors:
+    - {"title": {"zh": "首相", "en": "Prime Minister"}, "name": {"zh": "博日达尔·克拉辛", "en": "Bozhidar Krasin"}, "note": {"zh": "共和国首任首相，把北方的渔港和工厂城市联合成一个国家", "en": "The republic's first prime minister, who joined the northern fishing ports and mill towns into one state"}}
+    - {"title": {"zh": "首相", "en": "Prime Minister"}, "name": {"zh": "卡塔琳娜·沃尔科娃", "en": "Katarina Volkova"}, "note": {"zh": "半年总罢工时在任，促成劳资共决法，结束了罢工", "en": "In office during the six-month general strike, which she ended by bringing in the co-determination law"}}
+    - {"title": {"zh": "首相", "en": "Prime Minister"}, "name": {"zh": "博戈柳布·奥斯特罗夫", "en": "Bogolyub Ostrov"}, "note": {"zh": "宣布永久中立，并让大学向全岛学生免费开放", "en": "Declared permanent neutrality and opened the free universities to students from all over the island"}}
+    offices:
+    - {"names": {"zh": "塞韦尔纳国防军", "en": "Severnan Defence Force"}, "title": {"zh": "国防总司令", "en": "Chief of Defence"}}
+    - {"names": {"zh": "塞韦尔纳银行", "en": "Bank of Severna"}, "title": {"zh": "行长", "en": "Governor"}}
+    - {"names": {"zh": "国家审计署", "en": "National Audit Office"}, "title": {"zh": "审计长", "en": "Auditor General"}}
+    - {"names": {"zh": "议会监察专员公署", "en": "Office of the Parliamentary Ombudsman"}, "title": {"zh": "监察专员", "en": "Ombudsman"}}
+    - {"names": {"zh": "国家警察总署", "en": "National Police Agency"}, "title": {"zh": "总警监", "en": "National Police Commissioner"}}
+    - {"names": {"zh": "社会保险总署", "en": "Social Insurance Agency"}, "title": {"zh": "署长", "en": "Director-General"}}
+    - {"names": {"zh": "劳资协商委员会", "en": "Labour Relations Council"}, "title": {"zh": "主席", "en": "Chair"}}
+    - {"names": {"zh": "下谷停火线国际观察团", "en": "International Observer Mission on the Lower Valley Ceasefire Line"}, "title": {"zh": "团长", "en": "Head of Mission"}}
     culture:
       holiday: {zh: 共决日, en: Co-determination Day}
       dish: {zh: 熏鱼土豆, en: Smoked fish and potatoes}
@@ -4753,6 +4870,7 @@ divisions:
     charge: ring_homes
     charge_color: '#FFFFFF'
   flag_notes: {zh: 塞韦尔纳的旗用两种颜色，围成一圈的房屋是人人有份的社会。, en: 'The flag of Severna uses two colours, with the ring of homes for a society in which everyone has a share.'}
+  symbols: {"flower": {"zh": "铃兰", "en": "Lily of the valley"}, "tree": {"zh": "垂枝桦", "en": "Silver birch"}}
   traits:
     industries: [shipbuilding, government, healthcare]
     heritage: vania
@@ -4801,6 +4919,7 @@ divisions:
     charge: turbine
     charge_color: '#FFFFFF'
   flag_notes: {zh: 莱德尼克的旗用三种颜色，风机是新能源工厂。, en: 'The flag of Lednik uses three colours, with the turbine for its energy works.'}
+  symbols: {"flower": {"zh": "柳兰", "en": "Fireweed"}, "tree": {"zh": "云杉", "en": "Spruce"}}
   traits:
     industries: [wind, manufacturing]
     heritage: vania
@@ -4850,6 +4969,7 @@ divisions:
     charge_color: '#FFFFFF'
     vertical: true
   flag_notes: {zh: 斯涅日纳的旗用三种颜色，雪花是北方的冬天。, en: 'The flag of Snezhna uses three colours, with the snowflake for the northern winter.'}
+  symbols: {"flower": {"zh": "云莓", "en": "Cloudberry"}, "tree": {"zh": "花楸", "en": "Rowan"}}
   traits:
     industries: [education, research, ski]
     heritage: vania
@@ -4898,6 +5018,7 @@ divisions:
     charge: fish
     charge_color: '#FFFFFF'
   flag_notes: {zh: 普里贝伊的旗用两种颜色，鱼是渔业。, en: 'The flag of Pribey uses two colours, with the fish for its fishing.'}
+  symbols: {"flower": {"zh": "海石竹", "en": "Sea thrift"}, "tree": {"zh": "赤松", "en": "Forest pine"}}
   traits:
     industries: [fishing, port]
     heritage: vania
@@ -4997,6 +5118,20 @@ divisions:
       status: frozen
     allies: [div_a78y7e]
     rivals: [div_mxk885]
+    backers: []
+    predecessors:
+    - {"title": {"zh": "抽签大会议长", "en": "Speaker of the Lot Assembly"}, "name": {"zh": "伊阿索内·纳达里亚", "en": "Iasone Nadaria"}, "note": {"zh": "共和国成立那年抽中的第一位议长，是一名采珠人", "en": "The first speaker, drawn in the year the republic was founded; a pearl diver"}}
+    - {"title": {"zh": "抽签大会议长", "en": "Speaker of the Lot Assembly"}, "name": {"zh": "埃特里·楚拉泽", "en": "Eteri Churadze"}, "note": {"zh": "承认南塔拉什那年的议长，一名护士，主持了那次投票", "en": "Speaker in the year South Talash was recognised; a nurse who chaired that vote"}}
+    - {"title": {"zh": "抽签大会议长", "en": "Speaker of the Lot Assembly"}, "name": {"zh": "埃列克莱·奥努里泽", "en": "Erekle Onuridze"}, "note": {"zh": "瓦尼亚实施渔业限制那年的议长，一名渔民，大会否决了报复性关税", "en": "Speaker in the year Vania imposed its fishing limits; a fisherman, under whom the Assembly voted down retaliatory tariffs"}}
+    offices:
+    - {"names": {"zh": "常任文官署", "en": "Permanent Civil Service"}, "title": {"zh": "常任秘书长", "en": "Permanent Secretary"}}
+    - {"names": {"zh": "公民审议院", "en": "Citizens' Review Chamber"}, "title": {"zh": "召集人", "en": "Convenor"}}
+    - {"names": {"zh": "抽签监督委员会", "en": "Lot Oversight Board"}, "title": {"zh": "主席", "en": "Chair"}}
+    - {"names": {"zh": "议事培训学院", "en": "College for Drawn Members"}, "title": {"zh": "院长", "en": "Principal"}}
+    - {"names": {"zh": "塔拉什货币局", "en": "Talash Currency Board"}, "title": {"zh": "局长", "en": "Director"}}
+    - {"names": {"zh": "公共账目审查处", "en": "Office of the Public Accounts Examiner"}, "title": {"zh": "审查长", "en": "Examiner"}}
+    - {"names": {"zh": "塔拉什海岸警卫队", "en": "Talash Coast Guard"}, "title": {"zh": "司令", "en": "Commander"}}
+    - {"names": {"zh": "公民防卫队", "en": "Citizens' Defence Corps"}, "title": {"zh": "总训练官", "en": "Chief Training Officer"}}
     culture:
       holiday: {zh: 签牌节, en: Day of the Tokens}
       dish: {zh: 椰汁炖鱼, en: Fish in coconut milk}
@@ -5078,6 +5213,7 @@ divisions:
     charge: pearl
     charge_color: '#FFFFFF'
   flag_notes: {zh: 塔拉什的旗用三种颜色，珍珠是岛上的采珠业。, en: 'The flag of Talash uses three colours, with the pearl for the island''s pearl divers.'}
+  symbols: {"flower": {"zh": "鸡蛋花", "en": "Frangipani"}, "tree": {"zh": "面包树", "en": "Breadfruit"}}
   traits:
     industries: [fishing, tourism]
     heritage: arshaveti_island
@@ -5126,6 +5262,7 @@ divisions:
     charge: boat
     charge_color: '#FFFFFF'
   flag_notes: {zh: 奥罗蒂的旗用两种颜色，小船是岛民的渔船。, en: 'The flag of Oroti uses two colours, with the boat for the islanders'' fishing boats.'}
+  symbols: {"flower": {"zh": "朱槿", "en": "Hibiscus"}, "tree": {"zh": "椰子", "en": "Coconut palm"}}
   traits:
     industries: [agriculture, fishing]
     heritage: arshaveti_island
@@ -5228,6 +5365,20 @@ divisions:
       budget_gdp: 0.4
     allies: [div_mxk885, div_srn7wv]
     rivals: []
+    backers: []
+    predecessors:
+    - {"title": {"zh": "专家委员会主席", "en": "Chair of the Board of Experts"}, "name": {"zh": "马克西姆·梅德尼克", "en": "Maksim Mednik"}, "note": {"zh": "城邦宪章生效后的首任主席，原是港口银行的总会计师", "en": "The first chair under the city charter, formerly chief accountant of the harbour bank"}}
+    - {"title": {"zh": "专家委员会主席", "en": "Chair of the Board of Experts"}, "name": {"zh": "布拉妮斯拉娃·托波尔斯卡", "en": "Branislava Topolska"}, "note": {"zh": "城邦改投「目标纲领」以后的第一任主席", "en": "The first chair after the city switched to voting on target programmes"}}
+    - {"title": {"zh": "专家委员会主席", "en": "Chair of the Board of Experts"}, "name": {"zh": "季米特尔·赫拉德", "en": "Dimitar Hrad"}, "note": {"zh": "住房目标连续两年没有完成，任期未满就「提前退休」", "en": "Took \"early retirement\" before his term was out after the housing target was missed two years running"}}
+    offices:
+    - {"names": {"zh": "目标议会", "en": "Target Assembly"}, "title": {"zh": "议长", "en": "Speaker"}}
+    - {"names": {"zh": "目标纲领投票署", "en": "Target Ballot Office"}, "title": {"zh": "署长", "en": "Director"}}
+    - {"names": {"zh": "卡尔米拉中央银行", "en": "Central Bank of Kalmira"}, "title": {"zh": "行长", "en": "Governor"}}
+    - {"names": {"zh": "城邦卫队", "en": "City Guard"}, "title": {"zh": "卫队长", "en": "Commandant"}}
+    - {"names": {"zh": "宪章法院", "en": "Charter Court"}, "title": {"zh": "首席法官", "en": "Chief Justice"}}
+    - {"names": {"zh": "城邦数据管理局", "en": "City Data Authority"}, "title": {"zh": "局长", "en": "Director"}}
+    - {"names": {"zh": "入籍考试委员会", "en": "Naturalisation Examination Board"}, "title": {"zh": "主席", "en": "Chair"}}
+    - {"names": {"zh": "公民申诉专员公署", "en": "Office of the Citizens' Complaints Commissioner"}, "title": {"zh": "申诉专员", "en": "Complaints Commissioner"}}
     culture:
       holiday: {zh: 港口买断日, en: Harbour Purchase Day}
       dish: {zh: 海鲜拼盘, en: Seafood platter}
@@ -5312,6 +5463,7 @@ divisions:
     charge: key
     charge_color: '#FFFFFF'
   flag_notes: {zh: 卡尔米拉的旗用两种颜色，钥匙是金库和数据库。, en: 'The flag of Kalmira uses two colours, with the key for the vaults and the ledgers.'}
+  symbols: {"flower": {"zh": "叶子花", "en": "Bougainvillea"}, "tree": {"zh": "伞松", "en": "Stone pine"}}
   traits:
     industries: [finance, datacenter, port]
     heritage: vania_global
@@ -5407,6 +5559,20 @@ divisions:
       budget_gdp: 0
     allies: [div_mxk885, div_srn7wv]
     rivals: []
+    backers: []
+    predecessors:
+    - {"title": {"zh": "联合委员会共同主席（瓦尼亚方）", "en": "Co-Chair of the Joint Commission (Vania)"}, "name": {"zh": "阿尔卡季·别列格", "en": "Arkady Bereg"}, "note": {"zh": "共管条约签订后主持了联合委员会的第一次会议", "en": "Chaired the first meeting of the Joint Commission after the condominium treaty was signed"}}
+    - {"title": {"zh": "联合委员会共同主席（卡斯特里亚方）", "en": "Co-Chair of the Joint Commission (Kastria)"}, "name": {"zh": "雅德维加·苏霍娃", "en": "Yadviga Sukhova"}, "note": {"zh": "任内推动建立双语学校，两国孩子第一次坐进同一间教室", "en": "Pushed through the two-language schools, putting children of both states in the same classrooms for the first time"}}
+    - {"title": {"zh": "联合委员会共同主席（瓦尼亚方）", "en": "Co-Chair of the Joint Commission (Vania)"}, "name": {"zh": "格列布·索科林", "en": "Gleb Sokolin"}, "note": {"zh": "《湖岸》迁来后，第一个在委员会上投票反对关闭它", "en": "After Lakeshore moved in, the first to vote in the Commission against closing it down"}}
+    offices:
+    - {"names": {"zh": "联合委员会秘书处", "en": "Secretariat of the Joint Commission"}, "title": {"zh": "秘书长", "en": "Secretary-General"}}
+    - {"names": {"zh": "管辖权争议仲裁庭", "en": "Jurisdiction Disputes Tribunal"}, "title": {"zh": "庭长", "en": "Presiding Judge"}}
+    - {"names": {"zh": "国籍选择登记处", "en": "Nationality Choice Registry"}, "title": {"zh": "登记官", "en": "Registrar"}}
+    - {"names": {"zh": "共管市选举办公室", "en": "Condominium Electoral Office"}, "title": {"zh": "主任", "en": "Director"}}
+    - {"names": {"zh": "共管市审计处", "en": "Condominium Audit Office"}, "title": {"zh": "审计长", "en": "Auditor"}}
+    - {"names": {"zh": "非军事化监察处", "en": "Demilitarisation Inspectorate"}, "title": {"zh": "首席监察员", "en": "Chief Inspector"}}
+    - {"names": {"zh": "共管条约续签联合工作组", "en": "Joint Working Group on the Treaty Renewal"}, "title": {"zh": "共同召集人", "en": "Co-Convenors"}}
+    - {"names": {"zh": "分界线灯塔", "en": "Boundary Lighthouse"}, "title": {"zh": "灯塔看守员", "en": "Lighthouse Keeper"}}
     culture:
       holiday: {zh: 湖节, en: Lake Festival}
       dish: {zh: 湖鱼汤, en: Lake fish soup}
@@ -5488,6 +5654,7 @@ divisions:
     charge: scales
     charge_color: '#FFFFFF'
   flag_notes: {zh: 米罗港的旗用两种颜色，天平是两国共管。, en: 'The flag of Miroport uses two colours, with the scales for the rule shared by two states.'}
+  symbols: {"flower": {"zh": "黄菖蒲", "en": "Yellow flag iris"}, "tree": {"zh": "黑杨", "en": "Black poplar"}}
   traits:
     industries: [trade, media, logistics]
     heritage: vania_global

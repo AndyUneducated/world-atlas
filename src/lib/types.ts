@@ -193,6 +193,8 @@ export interface Entity {
   hq?: string;
   legal_status?: Localized;
   reunification?: Localized;
+  /** Vedra (M154): the party's stance on the breakaway regions and the right to leave a state. */
+  secession?: Localized;
   /** States that back the party from outside. */
   backers?: string[];
   /** Its vote at home over the last elections, oldest first, percent. */
@@ -348,6 +350,8 @@ interface AppointedCouncil {
   appointed: true;
   names: Localized;
   notes?: Localized;
+  /** How the body is chosen, where it is not appointed by the national government (by lot, by a breakaway government). */
+  basis?: Localized;
   head: Officeholder;
 }
 

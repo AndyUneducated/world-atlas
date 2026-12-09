@@ -629,7 +629,7 @@ function divisionGroups(entity: Entity, lang: Lang, accent: string, shared: Shar
 function partyGroups(entity: Entity, lang: Lang, shared: SharedParts): GroupDef[] {
   return [
     { key: "overview", title: t("about", lang), body: <>{shared.party("profile")}{shared.about}</> },
-    { key: "positions", title: t("groupPositions", lang), body: shared.party("positions"), show: !!(entity.axes || entity.policies?.length || entity.base || entity.reunification) },
+    { key: "positions", title: t("groupPositions", lang), body: shared.party("positions"), show: !!(entity.axes || entity.policies?.length || entity.base || entity.reunification || entity.secession) },
     { key: "seats", title: t("groupSeats", lang), body: shared.party("seats") },
     { key: "organisation", title: t("organisation", lang), body: shared.party("organisation"), show: !!(entity.youth_wing || entity.organisation || entity.factions?.length || (entity.branches?.length ?? 0) > 1) },
     { key: "history", title: t("groupHistory", lang), body: shared.party("history"), show: !!(entity.history || entity.allies?.length || entity.backers?.length) },

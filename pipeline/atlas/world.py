@@ -1060,6 +1060,31 @@ class World:
                     errors.append(f"politics: appointed_councils {nid}: {k} needs zh and en")
             if set(ac) - {"names", "mayor", "notes"}:
                 errors.append(f"politics: appointed_councils {nid}: names, mayor (the title) and notes only")
+        party_ids = {p["id"] for p in pol.get("parties", [])}
+        for key, c in pol.get("councils", {}).items():
+            if key not in self.divisions or key in legs or any(a in legs for a in self.ancestors(key)):
+                errors.append(f"politics: councils {key}: a state or province without a modelled election")
+            text = ("names", "mayor", "notes", "basis") if c.get("appointed") else ("names", "mayor", "speaker", "notes")
+            for k in text:
+                if k in c or k != "basis":
+                    if not all((c.get(k) or {}).get(lang) for lang in REQUIRED_LANGS):
+                        errors.append(f"politics: councils {key}: {k} needs zh and en")
+            if c.get("appointed"):
+                if set(c) - {"appointed", "names", "mayor", "basis", "notes"}:
+                    errors.append(f"politics: councils {key}: an appointed body has names, mayor, basis and notes only")
+                continue
+            for where, sh in [(key, c.get("shares")), *((d, v.get("shares")) for d, v in (c.get("local") or {}).items())]:
+                if not sh or set(sh) - party_ids or any(not isinstance(v, (int, float)) or v <= 0 for v in sh.values()):
+                    errors.append(f"politics: councils {key}: shares at {where} name known parties with positive numbers")
+            for d, v in (c.get("local") or {}).items():
+                if key not in self.ancestors(d):
+                    errors.append(f"politics: councils {key}: local {d} is not inside it")
+                if set(v.get("government", [])) - set(v.get("shares") or {}):
+                    errors.append(f"politics: councils {key}: local {d} government outside its shares")
+            if set(c.get("government", [])) - set(c.get("shares") or {}):
+                errors.append(f"politics: councils {key}: government outside its shares")
+            if "seats" in c and not (len(c["seats"]) == 4 and c["seats"][2] <= c["seats"][3]):
+                errors.append(f"politics: councils {key}: seats is [at 100,000, per doubling, least, most]")
         mins = pol.get("ministries", [])
         if not mins or len({m.get("id") for m in mins}) != len(mins):
             errors.append("politics: ministries lists each ministry once, with an id")
@@ -1108,7 +1133,7 @@ class World:
                     errors.append(f"politics: {pid}: an illegal party works from exile, so its hq is a city outside {based}")
             elif "standing" in p or not p.get("targets") or set(p["targets"]) - set(legs):
                 errors.append(f"politics: {pid}: targets name only territories with a legislature; its standing follows from the result")
-            for k in ("legal_status", "reunification"):
+            for k in ("legal_status", "reunification", "secession"):
                 if k in p and not all(p[k].get(lang) for lang in REQUIRED_LANGS):
                     errors.append(f"politics: {pid}: {k} needs zh and en")
             if bad := [x for x in p.get("backers", []) if x not in self.entities]:

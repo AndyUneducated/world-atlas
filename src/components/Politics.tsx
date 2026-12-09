@@ -439,7 +439,7 @@ export function CouncilSection({ data, entity, lang }: { data: AtlasData; entity
           <Rows rows={[[c.head.title[lang], c.head.name[lang]]]} />
         </Branch>
         <Branch label={t("cityBody", lang)}>
-          <BodyName name={c.names[lang]} sub={t("appointedBody", lang)} />
+          <BodyName name={c.names[lang]} sub={c.basis?.[lang] ?? t("appointedBody", lang)} />
           {c.notes && <Paragraphs text={c.notes[lang]} className="text-[13px] leading-relaxed text-ink" />}
         </Branch>
       </Section>
@@ -709,6 +709,11 @@ export function PartySections({ data, entity, lang, part }: { data: AtlasData; e
       {show("positions") && entity.reunification && (
         <Section title={t("reunification", lang)}>
           <p className="text-[13px] leading-relaxed text-ink">{entity.reunification[lang]}</p>
+        </Section>
+      )}
+      {show("positions") && entity.secession && (
+        <Section title={t("secession", lang)}>
+          <p className="text-[13px] leading-relaxed text-ink">{entity.secession[lang]}</p>
         </Section>
       )}
       {show("organisation") && entity.leadership?.core.length ? <LeadershipSection posts={entity.leadership.core} lang={lang} /> : null}
