@@ -57,6 +57,16 @@ territories:
       - [-161.53, 33.2, 130, 0.3]    # 帝国尘谷 and the south-eastern desert
       - [-161.93, 35.1, 150, 0.35]   # the high desert
       - [-163.03, 36.5, 110, 0.3]    # 坏账谷, behind the Sierra Valuation
+  nat_4jepwq:  # Vedra (M150): westerlies off a cool sea; a dry-summer south-west coast, a snowy continental lee in the north-east
+    ocean_offset_c: -0.8
+    wind_from_deg: 250
+    precip_mm: 900
+    precip_lat: [42.0, 0.12]   # drier in the south, wetter towards the cold north
+    shadow: 0.75
+    profile: mediterranean
+    sun_share: 0.6
+    day_range_c: 9.5
+    summer_heat_c: 9           # the eastern plain bakes in summer, far above the sea-cooled coast
   div_p735rv:  # Ranova: the north-east trades off a warm sea, a wet windward east and a dry lee in the south-west
     ocean_offset_c: 0.3
     wind_from_deg: 70

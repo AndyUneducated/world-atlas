@@ -6,7 +6,7 @@ export type Appearance = "auto" | ThemeId;
 export type BBox = [number, number, number, number];
 export type LngLat = [number, number];
 
-export const NAME_LANGS = ["zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri"] as const;
+export const NAME_LANGS = ["zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri", "art-x-vanian", "art-x-arshaveti"] as const;
 export type NameLang = (typeof NAME_LANGS)[number];
 type Names = Partial<Record<NameLang, string>> & { zh: string; en: string };
 export type Localized = { zh: string; en: string };

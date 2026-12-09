@@ -616,6 +616,101 @@ function goldenSun() {
   );
 }
 
+// ── Vedra (维德拉岛, M150) ──
+
+/** Vania: blue over white over blue, a ring of fourteen white stars on the upper blue, one for each first-level unit. */
+function vania() {
+  const stars = Array.from({ length: 14 }, (_, i) => {
+    const a = (i / 14) * Math.PI * 2 - Math.PI / 2;
+    return <path key={i} d={star(12 + 7.2 * Math.cos(a), 12 + 7.2 * Math.sin(a), 5, 1.35, 0.55)} fill="#fff" />;
+  });
+  return (
+    <>
+      <rect width="60" height="40" fill="#2F5D8C" />
+      <rect y="16" width="60" height="8" fill="#fff" />
+      <rect y="18.4" width="60" height="3.2" fill="#C9A227" />
+      {stars}
+    </>
+  );
+}
+
+/** Kastria: crimson with a white band at the hoist and a gold sun of twelve rays. */
+function kastria() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#8C2F39" />
+      <rect width="12" height="40" fill="#fff" />
+      <rect x="12" width="2" height="40" fill="#1E1E1E" />
+      <path d={star(37, 20, 12, 11, 6.5)} fill={GOLD} />
+      <circle cx="37" cy="20" r="5.2" fill="#8C2F39" stroke={GOLD} strokeWidth="1.2" />
+    </>
+  );
+}
+
+/** Trivale: three upright bands, one for each community: a white cross on blue, a white crescent on green, a gold flame on red. */
+function trivale() {
+  return (
+    <>
+      <rect width="20" height="40" fill="#2E5AAC" />
+      <rect x="20" width="20" height="40" fill="#2F7D4F" />
+      <rect x="40" width="20" height="40" fill="#B3312D" />
+      <path d="M8.5 12h3v6h5v3h-5v9h-3v-9h-5v-3h5z" fill="#fff" />
+      <circle cx="30" cy="20" r="6.5" fill="#fff" />
+      <circle cx="32.6" cy="18.8" r="5.6" fill="#2F7D4F" />
+      <path d="M50 11c3 4.5 5 7.5 5 11a5 5 0 0 1-10 0c0-2.6 1.4-4.2 2.6-5.6.2 2 1 3 2 3.4-.4-2.6-.2-5.6.4-8.8z" fill={GOLD} />
+    </>
+  );
+}
+
+/** Severna: green with a white cross set towards the hoist, edged in deep blue. */
+function severna() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#2E8B57" />
+      <path d="M17 0v40M0 20h60" stroke="#fff" strokeWidth="9" />
+      <path d="M17 0v40M0 20h60" stroke="#1D3557" strokeWidth="4.5" />
+    </>
+  );
+}
+
+/** Talash: amber over sea blue, divided by a white wave, with the white token of the lot in the upper hoist. */
+function talash() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#E09F3E" />
+      <path d={`${waves(24, 4, 2.6, 60)}V40H0Z`} fill="#fff" />
+      <path d={`${waves(27, 4, 2.6, 60)}V40H0Z`} fill="#1F5F8B" />
+      <circle cx="14" cy="11" r="6" fill="#fff" />
+      <circle cx="14" cy="11" r="3.4" fill="none" stroke="#1F5F8B" strokeWidth="1.2" />
+    </>
+  );
+}
+
+/** Kalmira: teal with nine white squares in a three-by-three grid, one of them gold: the ledger and the city in it. */
+function kalmira() {
+  const cells = [];
+  for (let r = 0; r < 3; r++)
+    for (let c = 0; c < 3; c++)
+      cells.push(<rect key={`${r}${c}`} x={19 + c * 8} y={8 + r * 8} width="6" height="6" fill={r === 1 && c === 2 ? GOLD : "#fff"} />);
+  return (
+    <>
+      <rect width="60" height="40" fill="#1B998B" />
+      {cells}
+    </>
+  );
+}
+
+/** Miroport: the blue of Vania and the crimson of Kastria divided by a white wave, the lake that both share. */
+function miroport() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#2F5D8C" />
+      <path d={`${waves(20, 3, 4, 60)}V40H0Z`} fill="#fff" />
+      <path d={`${waves(23, 3, 4, 60)}V40H0Z`} fill="#8C2F39" />
+    </>
+  );
+}
+
 export const NATION_FLAGS: Record<string, NationFlag> = {
   ambohara: { w: 60, h: 40, draw: ambohara },
   avaratsy: { w: 60, h: 40, draw: avaratsy },
@@ -650,4 +745,11 @@ export const NATION_FLAGS: Record<string, NationFlag> = {
   united_republic: { w: 60, h: 40, draw: unitedRepublic },
   china: { w: 60, h: 40, draw: china },
   usa: { w: 76, h: 40, draw: usa },
+  vania: { w: 60, h: 40, draw: vania },
+  kastria: { w: 60, h: 40, draw: kastria },
+  trivale: { w: 60, h: 40, draw: trivale },
+  severna: { w: 60, h: 40, draw: severna },
+  talash: { w: 60, h: 40, draw: talash },
+  kalmira: { w: 60, h: 40, draw: kalmira },
+  miroport: { w: 60, h: 40, draw: miroport },
 };

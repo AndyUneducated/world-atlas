@@ -1,0 +1,357 @@
+# Procedural generator parameters for Vedra (维德拉岛, M150): an island of some 560,000 km² leaning north-west to
+# south-east at about 41° N, 138° W, some 2,750 km north-east of Ranova (as far as California is from Ranova), with
+# the Kameni Isles off its west coast, Talash Island to the south and two far islands. Seven states share it.
+# The root is the island itself (a natural feature): no one state holds it. Vania and Kastria are laid out as
+# their first-level units, the small states as states; every city is the last level. Design: docs/regions/vedra-design.md.
+# Positions and lengths are in design km in a local equal-area frame; frame.scale converts them to real km.
+territory: nat_4jepwq
+ref_infix: VD  # feeder roads X-VD-1 …
+states:
+  - div_w802hc  # 斯韦滕省
+  - div_zg1s5y  # 上奥斯塔瓦省
+  - div_75fr4y  # 米罗湖省
+  - div_0pnwr3  # 布里亚涅海岸省
+  - div_w5hpxh  # 斯特拉日岛省
+  - div_h5trac  # 新韦斯纳岛省
+  - div_4z3f6y  # 阿尔沙韦提自治区
+  - div_wmwqa0  # 卡梅尼群岛自治区
+  - div_e4j47k  # 戈尔纳瓦高原省
+  - div_4z3k75  # 哈伊达尔谷省
+  - div_2s5x7j  # 布拉什科省
+  - div_g113sd  # 南塔拉什殖民地
+  - div_5ztd7v  # 托尔卡自治区
+  - div_sajfdg  # 下谷占领区
+  - div_f1bek0  # 卡斯特拉省
+  - div_vwt90n  # 奥斯塔瓦三角洲省
+  - div_hcsm26  # 拉祖尔纳海岸省
+  - div_v2k2ha  # 克列梅拉山省
+  - div_z356kj  # 察尔塔自治区
+  - div_wnxb26  # 特里瓦莱共和国
+  - div_a78y7e  # 塞韦尔纳共和国
+  - div_pz96n8  # 塔拉什共和国
+  - div_b0atcb  # 卡尔米拉城邦
+  - div_j4b86b  # 米罗港共管市
+
+seed: 151
+frame:
+  origin_lonlat: [-138.0, 41.0]
+  size_km: [640, 640]
+  scale: 2.8284
+  resolution_km: 0.5
+
+land:
+  outlines:
+    - path: [[164.5, 570.6], [172.8, 567.9], [181.0, 565.2], [189.3, 562.5], [196.1, 558.8], [202.7, 554.8], [209.2, 550.9], [215.8, 546.9], [222.3, 543.0], [228.5, 538.8], [234.8, 534.6], [241.0, 530.4], [247.2, 526.2], [253.7, 522.2], [260.7, 518.5], [267.7, 514.9], [274.7, 511.3], [281.6, 507.6], [288.6, 504.0], [295.6, 500.3], [301.5, 495.9], [307.5, 491.5], [313.5, 487.2], [319.4, 482.8], [325.4, 478.4], [331.3, 474.0], [336.4, 468.9], [341.1, 463.6], [345.8, 458.3], [350.5, 453.0], [355.1, 447.7], [359.8, 442.3], [364.1, 436.7], [367.8, 430.6], [371.4, 424.6], [375.1, 418.5], [378.8, 412.4], [382.4, 406.4], [386.1, 400.3], [389.8, 394.2], [393.4, 388.1], [397.1, 382.1], [400.8, 376.0], [404.4, 369.9], [408.1, 363.9], [412.7, 358.5], [417.5, 353.3], [422.4, 348.1], [427.3, 342.9], [432.1, 337.6], [435.2, 331.2], [438.4, 324.8], [441.5, 318.3], [444.7, 311.9], [447.7, 305.3], [450.4, 298.5], [453.0, 291.7], [455.7, 284.9], [458.3, 278.0], [460.9, 271.2], [463.6, 264.4], [466.2, 257.6], [468.9, 250.8], [471.5, 243.9], [474.2, 237.1], [476.8, 230.3], [479.5, 223.5], [481.6, 216.3], [483.5, 208.9], [485.4, 201.5], [487.3, 194.2], [489.1, 186.8], [491.0, 179.4], [492.5, 171.7], [493.0, 163.3], [493.5, 154.9], [494.0, 146.5], [493.8, 137.7], [492.6, 128.0], [491.3, 118.3], [468.7, 101.7], [461.3, 105.1], [453.9, 108.4], [446.6, 111.8], [439.2, 115.1], [431.8, 118.4], [424.9, 122.2], [418.7, 126.4], [412.5, 130.6], [406.3, 134.8], [400.1, 139.0], [393.9, 143.2], [388.4, 147.9], [382.9, 152.7], [377.4, 157.4], [372.0, 162.2], [366.5, 166.9], [361.1, 171.7], [356.3, 176.9], [351.8, 182.4], [347.4, 188.0], [343.0, 193.5], [338.5, 199.0], [334.1, 204.5], [330.2, 210.3], [327.3, 217.0], [324.5, 223.7], [321.7, 230.4], [318.9, 237.1], [314.7, 242.8], [309.5, 247.8], [304.3, 252.7], [299.1, 257.7], [294.0, 262.6], [289.0, 267.8], [284.2, 273.0], [279.3, 278.2], [274.5, 283.4], [269.8, 288.7], [267.7, 295.9], [265.5, 303.1], [263.4, 310.3], [261.3, 317.5], [256.8, 323.0], [247.9, 325.2], [238.9, 327.4], [239.9, 336.9], [241.2, 346.6], [237.7, 352.8], [231.1, 356.7], [224.4, 360.6], [217.8, 364.5], [213.2, 369.9], [209.7, 376.1], [206.2, 382.3], [202.7, 388.4], [199.2, 394.6], [197.3, 402.0], [195.5, 409.4], [193.7, 416.9], [191.9, 424.3], [189.6, 431.4], [184.7, 436.6], [179.9, 441.8], [175.0, 447.0], [170.2, 452.2], [166.2, 458.0], [163.4, 464.7], [160.5, 471.4], [157.7, 478.1], [154.9, 484.8], [152.3, 491.6], [149.9, 498.6], [147.4, 505.5], [144.9, 512.5], [142.4, 519.4], [141.1, 527.2], [139.7, 535.0], [138.4, 542.7], [137.1, 550.5]]
+      weight: 1.0
+      soft_km: 4
+  # Gaussian lobes: [cx, cy, rx, ry, rotation_deg, weight]: the islands
+  lobes:
+    - [190.6, 340.6, 15, 8.5, -53.7, 1]  # kameni
+    - [191.7, 313.8, 11, 7, -53.7, 1]  # kameni
+    - [214.6, 296.0, 12, 7, -53.7, 1]  # kameni
+    - [163.6, 355.4, 8.5, 6, -53.7, 1]  # kameni
+    - [218.4, 319.6, 5, 4, -53.7, 1]  # kameni
+    - [322.4, 105.1, 54, 25, -53.7, 1]  # talash
+    - [309.0, 136.9, 16, 11, -53.7, 1]  # talash
+    - [414.3, 546.2, 14, 9, -53.7, 1]  # strazh
+    - [418.1, 569.8, 7, 5, -53.7, 1]  # strazh
+    - [71.9, 488.9, 11, 8, -53.7, 1]  # novovesna
+  coast_noise: { amplitude: 0.13, scale_km: 36, octaves: 6, detail_amplitude: 0.06, detail_scale_km: 5 }
+  rough:
+    - [208.7, 395.4, 40, 24, 0.32, 7]   # the drowned valleys of the Briane coast
+    - [306.2, 245.5, 34, 20, 0.28, 7]   # the south-west coast under the range
+    - [166.5, 537.5, 30, 26, 0.3, 6]   # the northern cape of Severna
+
+terrain:
+  max_elevation_m: 4400
+  alpine_max_m: 4700
+  ridges:
+    - { feature: nat_e1h1vb, path: [[176.8, 489.7], [209.8, 437.8], [255.9, 388.5], [303.7, 326.7], [344.9, 273.9], [379.7, 216.4], [424.3, 152.2]], height_m: 3000, width_km: 26 }   # 西涅戈尔山脉
+    - { feature: nat_pk5atx, path: [[277.3, 366.2], [283.8, 360.6]], height_m: 4400, width_km: 9 }   # 别洛韦尔赫山
+    - { feature: nat_87rj69, path: [[215.7, 497.5], [242.0, 475.2], [258.5, 445.8]], height_m: 1500, width_km: 36 }   # 戈尔纳瓦高原
+    - { feature: nat_qkf80n, path: [[446.0, 244.3], [472.4, 215.1], [487.3, 184.6]], height_m: 1600, width_km: 16 }   # 克列梅拉山
+    - { feature: nat_s48vcb, path: [[310.8, 124.3], [330.6, 97.3]], height_m: 1100, width_km: 9 }   # 塔拉什丘陵
+    - { feature: nat_05q354, path: [[165.0, 529.5], [189.5, 512.9]], height_m: 1300, width_km: 12 }   # 塞韦尔纳丘陵
+  plains:
+    - [325.4, 425.7, 26, 0.55]   # the Sveten plain
+    - [353.6, 377.1, 24, 0.55]   # the Upper Ostava plain
+    - [444.0, 277.4, 18, 0.6]   # the Ostava delta
+    - [286.0, 313.7, 10, 0.45]   # the Haydar valley
+    - [216.7, 401.3, 10, 0.45]   # the Briane bay
+  valleys:
+    - { feature: nat_dmyz9x, path: [[306.4, 377.1], [334.1, 376.7], [361.9, 355.6], [381.7, 328.6], [393.3, 306.0], [413.0, 289.3], [439.1, 280.7], [460.3, 278.9]], width_km: 12, source_m: 120, strength: 1.0 }   # 奥斯塔瓦河
+
+hydrology:
+  river_min_drainage_km2: 60
+  river_candidate_km2: 300
+  estuary_km2: 1500
+  lakes:
+    - { feature: nat_s4fhk1, in: div_w694p3, at: [394.4, 304.0], radius_km: 7.5, stretch: 1.6, angle_deg: -54 }   # 米罗湖，瓦尼亚与卡斯特里亚的界湖
+  named_rivers:
+    - { feature: nat_dmyz9x, through: div_zg1s5y }   # 奥斯塔瓦河
+
+coast:
+  mainland: true
+  island_min_km2: 1.0
+  bay_close_km: 6
+  bay_min_km2: 10
+  cape_open_km: 3
+  cape_min_prominence_km: 2
+  strait_max_gap_km: 12
+  match_radius_km: 14
+
+relief:
+  peak_min_elev_m: 1200
+  peak_min_prominence_m: 400
+  pass_min_elev_m: 900
+  snowline_m: 3300
+  snowline_aspect_m: 300
+  glacier_max_slope_deg: 40
+
+# Temperate forest where no other rule applies; maquis and garrigue on the dry south-west coast, steppe in the lee
+# of the range on the eastern plain's edge.
+landcover:
+  base: forest
+  montane_m: 1800
+  urban_density_per_km2: 3500
+  urban_terrace_slope_deg: 18
+  wetland_max_elev_m: 15
+  wetland_wetness: 2.2
+  farm_max_elev_m: 1400
+  farm_max_slope_deg: 8
+  farm_reach_km: 22
+  treeline_m: 2400
+  treeline_aspect_m: 200
+  rock_above_treeline_m: 300
+  rock_slope_deg: 38
+  dry_zones:
+    - { kind: scrub, ellipse: [213.7, 385.2, 30, 70], max_elev_m: 900 }   # the Briane coast's maquis
+    - { kind: scrub, ellipse: [310.2, 248.5, 26, 60], max_elev_m: 900 }   # the south-west coast
+    - { kind: scrub, ellipse: [445.5, 140.1, 30, 26], max_elev_m: 700 }   # the Lazurna coast
+    - { kind: savanna, ellipse: [359.0, 325.7, 18, 36], max_elev_m: 900 }   # steppe in the range's lee
+
+streets:
+  core_people_per_km2: 9000
+  local_spacing_km: { planned: [0.16, 0.22], mixed: [0.14, 0.2], organic: [0.11, 0.17] }
+  only: [div_y0425r, div_m8s5z2, div_pe8tck, div_2tssg0, div_g5sta5, div_08je0t, div_6eyxxw, div_kj5gz8, div_tyxn7k, div_t7se50, div_w694p3, div_27g0z6, div_c5katn, div_p37cvk, div_731j92, div_3nnr49, div_nx977v, div_b8qdc9, div_ew0789, div_zds5pd, div_3j3vb9, div_bhrfby, div_6ebmac, div_csmqz4, div_resmzm, div_9vy2wt, div_medgx0, div_kjf3pv, div_gx5jzj, div_qfdyx9, div_seqnha, div_nnawcy, div_9caqhm, div_9kdbs3, div_sger0p, div_1sm7qg, div_v5cf47, div_17k2jt, div_g3ghz0, div_crdqta, div_6hgm3y, div_3qr19q, div_qtm3hz, div_mfg133, div_yej1sb, div_qcrw3y, div_qz19vn, div_w89mjj, div_869z79, div_vbs66e, div_w1m3ce, div_rhrmnd, div_j5d4gd, div_xqx7fc, div_ktbmxc, div_e4gbtb, div_h7gmdf, div_k6m41x, div_vc3ntb, div_333f8f, div_9za5qr, div_8hw8jx, div_ffenrk, div_jacg70, div_shqvjj, div_4wtt3s, div_h233hx, div_ypeb8a, div_1j2dss, div_34d3z5, div_r1tf88, div_rh92fm, div_sdvqz3]
+  name_styles:
+    planned: { civic: 3, culture: 3, numbered: 2, trees: 2, places: 2, landscape: 1 }
+    mixed: { trees: 2, animals: 2, landscape: 3, culture: 2, places: 3, trades: 1 }
+    organic: { trades: 3, landscape: 3, families: 1, places: 2, trees: 1, animals: 1 }
+  districts:
+    div_y0425r: { style: planned, detail_km2: 30 }   # 斯韦滕
+    div_m8s5z2: { style: mixed, detail_km2: 30 }   # 维塞尔纳
+    div_pe8tck: { style: mixed, detail_km2: 30 }   # 扎尔诺韦茨
+    div_2tssg0: { style: mixed, detail_km2: 30 }   # 卢科温
+    div_g5sta5: { style: mixed, detail_km2: 30 }   # 斯特雷利诺
+    div_08je0t: { style: mixed, detail_km2: 30 }   # 亚森科沃
+    div_6eyxxw: { style: mixed, detail_km2: 30 }   # 拉多诺
+    div_kj5gz8: { style: mixed, detail_km2: 30 }   # 科洛夫纳
+    div_tyxn7k: { style: mixed, detail_km2: 30 }   # 德雷日察
+    div_t7se50: { style: mixed, detail_km2: 30 }   # 托明
+    div_w694p3: { style: mixed, detail_km2: 30 }   # 利斯特万
+    div_27g0z6: { style: mixed, detail_km2: 30 }   # 鲁萨尔斯克
+    div_c5katn: { style: mixed, detail_km2: 30 }   # 维德里纳
+    div_p37cvk: { style: mixed, detail_km2: 30 }   # 奥泽列茨
+    div_731j92: { style: mixed, detail_km2: 30 }   # 布里亚涅
+    div_3nnr49: { style: mixed, detail_km2: 30 }   # 波莫里扬
+    div_nx977v: { style: mixed, detail_km2: 30 }   # 斯卡利纳
+    div_b8qdc9: { style: mixed, detail_km2: 30 }   # 洛扎维
+    div_ew0789: { style: organic, detail_km2: 30 }   # 加莱亚
+    div_zds5pd: { style: organic, detail_km2: 30 }   # 斯特拉日
+    div_3j3vb9: { style: organic, detail_km2: 30 }   # 马亚奇
+    div_bhrfby: { style: organic, detail_km2: 30 }   # 新韦斯纳
+    div_6ebmac: { style: organic, detail_km2: 30 }   # 察赫维
+    div_csmqz4: { style: organic, detail_km2: 30 }   # 洛米斯格里
+    div_resmzm: { style: organic, detail_km2: 30 }   # 科拉什韦蒂
+    div_9vy2wt: { style: organic, detail_km2: 30 }   # 卡梅尼
+    div_medgx0: { style: organic, detail_km2: 30 }   # 里巴尔纳
+    div_kjf3pv: { style: organic, detail_km2: 30 }   # 索兰卡
+    div_gx5jzj: { style: mixed, detail_km2: 30 }   # 戈尔纳瓦
+    div_qfdyx9: { style: mixed, detail_km2: 30 }   # 鲁达诺夫
+    div_seqnha: { style: organic, detail_km2: 30 }   # 若尔特诺
+    div_nnawcy: { style: organic, detail_km2: 30 }   # 斯维内茨
+    div_9caqhm: { style: mixed, detail_km2: 30 }   # 哈伊达尔
+    div_9kdbs3: { style: mixed, detail_km2: 30 }   # 阿米诺沃
+    div_sger0p: { style: organic, detail_km2: 30 }   # 卡迪里纳
+    div_1sm7qg: { style: mixed, detail_km2: 30 }   # 布拉什科
+    div_v5cf47: { style: organic, detail_km2: 30 }   # 戈拉日
+    div_17k2jt: { style: organic, detail_km2: 30 }   # 乌兹达尔
+    div_g3ghz0: { style: organic, detail_km2: 30 }   # 佐瓦里
+    div_crdqta: { style: organic, detail_km2: 30 }   # 西瓦图里
+    div_6hgm3y: { style: organic, detail_km2: 30 }   # 托尔卡
+    div_3qr19q: { style: organic, detail_km2: 30 }   # 杜赫瓦
+    div_qtm3hz: { style: organic, detail_km2: 30 }   # 尼日多尔
+    div_mfg133: { style: organic, detail_km2: 30 }   # 普雷韦斯
+    div_yej1sb: { style: planned, detail_km2: 30 }   # 卡斯特拉
+    div_qcrw3y: { style: mixed, detail_km2: 30 }   # 维洛加
+    div_qz19vn: { style: mixed, detail_km2: 30 }   # 斯拉夫纳
+    div_w89mjj: { style: mixed, detail_km2: 30 }   # 泰尔纳
+    div_869z79: { style: organic, detail_km2: 30 }   # 博罗维
+    div_vbs66e: { style: organic, detail_km2: 30 }   # 恰尔纳
+    div_w1m3ce: { style: mixed, detail_km2: 30 }   # 列维纳
+    div_rhrmnd: { style: mixed, detail_km2: 30 }   # 里乔纳
+    div_j5d4gd: { style: mixed, detail_km2: 30 }   # 卡纳尔斯克
+    div_xqx7fc: { style: mixed, detail_km2: 30 }   # 普里莫拉
+    div_ktbmxc: { style: mixed, detail_km2: 30 }   # 拉祖尔纳
+    div_e4gbtb: { style: mixed, detail_km2: 30 }   # 帕米亚
+    div_h7gmdf: { style: organic, detail_km2: 30 }   # 泽拉蒂
+    div_k6m41x: { style: mixed, detail_km2: 30 }   # 克列梅拉
+    div_vc3ntb: { style: organic, detail_km2: 30 }   # 鲁多韦茨
+    div_333f8f: { style: organic, detail_km2: 30 }   # 维萨科
+    div_9za5qr: { style: organic, detail_km2: 30 }   # 察尔塔
+    div_8hw8jx: { style: organic, detail_km2: 30 }   # 阿赫塔里
+    div_ffenrk: { style: organic, detail_km2: 30 }   # 梅杜里
+    div_jacg70: { style: mixed, detail_km2: 30 }   # 卡尔诺瓦
+    div_shqvjj: { style: mixed, detail_km2: 30 }   # 萨兰巴尔
+    div_4wtt3s: { style: planned, detail_km2: 30 }   # 塞韦尔纳
+    div_h233hx: { style: planned, detail_km2: 30 }   # 莱德尼克
+    div_ypeb8a: { style: planned, detail_km2: 30 }   # 斯涅日纳
+    div_1j2dss: { style: mixed, detail_km2: 30 }   # 普里贝伊
+    div_34d3z5: { style: organic, detail_km2: 30 }   # 塔拉什
+    div_r1tf88: { style: organic, detail_km2: 30 }   # 奥罗蒂
+    div_rh92fm: { style: planned, detail_km2: 30 }   # 卡尔米拉
+    div_sdvqz3: { style: mixed, detail_km2: 30 }   # 米罗港
+
+layout:
+  anchored: true
+  claims_first: true
+  # unit seeds
+  cities:
+    div_w802hc: [310.6, 442.5]   # 斯韦滕省
+    div_zg1s5y: [339.6, 394.5]   # 上奥斯塔瓦省
+    div_75fr4y: [361.9, 355.6]   # 米罗湖省
+    div_0pnwr3: [218.4, 402.5]   # 布里亚涅海岸省
+    div_w5hpxh: [415.0, 553.7]   # 斯特拉日岛省
+    div_h5trac: [71.9, 488.9]   # 新韦斯纳岛省
+    div_4z3f6y: [275.5, 375.3]   # 阿尔沙韦提自治区
+    div_wmwqa0: [201.4, 320.9]   # 卡梅尼群岛自治区
+    div_e4j47k: [224.1, 475.9]   # 戈尔纳瓦高原省
+    div_4z3k75: [286.0, 313.7]   # 哈伊达尔谷省
+    div_2s5x7j: [407.5, 354.4]   # 布拉什科省
+    div_g113sd: [337.3, 81.4]   # 南塔拉什殖民地
+    div_5ztd7v: [349.5, 304.9]   # 托尔卡自治区
+    div_sajfdg: [336.9, 268.0]   # 下谷占领区
+    div_f1bek0: [430.1, 211.8]   # 卡斯特拉省
+    div_vwt90n: [437.6, 272.7]   # 奥斯塔瓦三角洲省
+    div_hcsm26: [445.5, 140.1]   # 拉祖尔纳海岸省
+    div_v2k2ha: [462.5, 221.8]   # 克列梅拉山省
+    div_z356kj: [395.7, 241.9]   # 察尔塔自治区
+    div_wnxb26: [335.7, 225.6]   # 特里瓦莱共和国
+    div_a78y7e: [173.1, 528.5]   # 塞韦尔纳共和国
+    div_pz96n8: [309.1, 130.0]   # 塔拉什共和国
+    div_b0atcb: [245.1, 332.2]   # 卡尔米拉城邦
+    div_j4b86b: [400.6, 311.3]   # 米罗港共管市
+  # city seeds: the unit's anchor plus these times 0.42 √(unit area) / scale
+  districts:
+    div_y0425r: [0.466, 0.157]   # 斯韦滕
+    div_m8s5z2: [-0.244, -1.785]   # 维塞尔纳
+    div_pe8tck: [1.009, -0.303]   # 扎尔诺韦茨
+    div_2tssg0: [-0.161, 0.553]   # 卢科温
+    div_g5sta5: [0.779, -1.493]   # 斯特雷利诺
+    div_08je0t: [-0.161, -0.7]   # 亚森科沃
+    div_6eyxxw: [0.04, -0.458]   # 拉多诺
+    div_kj5gz8: [-0.081, -2.341]   # 科洛夫纳
+    div_tyxn7k: [0.644, 0.665]   # 德雷日察
+    div_t7se50: [1.491, -0.475]   # 托明
+    div_w694p3: [-0.028, 0.05]   # 利斯特万
+    div_27g0z6: [1.037, -0.276]   # 鲁萨尔斯克
+    div_c5katn: [0.732, -1.689]   # 维德里纳
+    div_p37cvk: [-1.18, 0.311]   # 奥泽列茨
+    div_731j92: [-0.22, -0.457]   # 布里亚涅
+    div_3nnr49: [0.85, -1.312]   # 波莫里扬
+    div_nx977v: [-0.084, 0.593]   # 斯卡利纳
+    div_b8qdc9: [1.452, 0.418]   # 洛扎维
+    div_ew0789: [0.791, -0.224]   # 加莱亚
+    div_zds5pd: [-0.027, -0.74]   # 斯特拉日
+    div_3j3vb9: [0.293, 1.762]   # 马亚奇
+    div_bhrfby: [0.0, 0.0]   # 新韦斯纳
+    div_6ebmac: [0.07, 0.26]   # 察赫维
+    div_csmqz4: [-0.453, -1.048]   # 洛米斯格里
+    div_resmzm: [1.137, -0.908]   # 科拉什韦蒂
+    div_9vy2wt: [-1.013, 1.291]   # 卡梅尼
+    div_medgx0: [-3.317, 3.03]   # 里巴尔纳
+    div_kjf3pv: [0.422, -1.621]   # 索兰卡
+    div_gx5jzj: [0.114, 0.312]   # 戈尔纳瓦
+    div_qfdyx9: [-0.106, -0.705]   # 鲁达诺夫
+    div_seqnha: [1.296, -0.087]   # 若尔特诺
+    div_nnawcy: [1.42, -1.228]   # 斯维内茨
+    div_9caqhm: [0.655, 0.264]   # 哈伊达尔
+    div_9kdbs3: [-0.488, 0.764]   # 阿米诺沃
+    div_sger0p: [-0.083, -1.021]   # 卡迪里纳
+    div_1sm7qg: [0.031, -0.779]   # 布拉什科
+    div_v5cf47: [-0.658, -2.742]   # 戈拉日
+    div_17k2jt: [0.679, -1.907]   # 乌兹达尔
+    div_g3ghz0: [0.131, 0.057]   # 佐瓦里
+    div_crdqta: [-0.71, 1.269]   # 西瓦图里
+    div_6hgm3y: [0.148, -0.188]   # 托尔卡
+    div_3qr19q: [-1.759, -1.187]   # 杜赫瓦
+    div_qtm3hz: [0.309, -0.302]   # 尼日多尔
+    div_mfg133: [-0.721, 0.55]   # 普雷韦斯
+    div_yej1sb: [-0.126, -0.661]   # 卡斯特拉
+    div_qcrw3y: [0.627, -1.809]   # 维洛加
+    div_qz19vn: [-1.124, -0.36]   # 斯拉夫纳
+    div_w89mjj: [-1.764, -1.319]   # 泰尔纳
+    div_869z79: [-1.293, -2.054]   # 博罗维
+    div_vbs66e: [-0.54, -1.489]   # 恰尔纳
+    div_w1m3ce: [0.025, 0.294]   # 列维纳
+    div_rhrmnd: [0.006, -1.592]   # 里乔纳
+    div_j5d4gd: [0.628, -0.873]   # 卡纳尔斯克
+    div_xqx7fc: [-1.199, -0.192]   # 普里莫拉
+    div_ktbmxc: [0.125, -0.311]   # 拉祖尔纳
+    div_e4gbtb: [1.169, -0.901]   # 帕米亚
+    div_h7gmdf: [-1.01, 0.257]   # 泽拉蒂
+    div_k6m41x: [0.312, -0.425]   # 克列梅拉
+    div_vc3ntb: [-0.392, -1.169]   # 鲁多韦茨
+    div_333f8f: [0.594, -2.517]   # 维萨科
+    div_9za5qr: [0.705, -0.56]   # 察尔塔
+    div_8hw8jx: [-0.625, 0.821]   # 阿赫塔里
+    div_ffenrk: [0.371, 0.511]   # 梅杜里
+    div_jacg70: [1.499, -0.072]   # 卡尔诺瓦
+    div_shqvjj: [0.896, -1.141]   # 萨兰巴尔
+    div_4wtt3s: [-0.034, 0.134]   # 塞韦尔纳
+    div_h233hx: [0.22, -1.419]   # 莱德尼克
+    div_ypeb8a: [1.442, -0.261]   # 斯涅日纳
+    div_1j2dss: [3.618, -1.406]   # 普里贝伊
+    div_34d3z5: [-0.131, 0.55]   # 塔拉什
+    div_r1tf88: [0.366, -0.941]   # 奥罗蒂
+    div_rh92fm: [0.0, 0.0]   # 卡尔米拉
+    div_sdvqz3: [0.0, 0.0]   # 米罗港
+  islands:
+    div_zds5pd: [[414.3, 546.2], [418.1, 569.8]]
+    div_3j3vb9: [[414.3, 546.2], [418.1, 569.8]]
+    div_bhrfby: [[71.9, 488.9]]
+    div_9vy2wt: [[190.6, 340.6]]
+    div_medgx0: [[191.7, 313.8], [163.6, 355.4]]
+    div_kjf3pv: [[214.6, 296.0]]
+    div_rh92fm: [[218.4, 319.6]]
+  zones:
+    div_pz96n8: { path: [[313.3, 195.3], [358.8, 133.2], [265.3, 64.6], [219.7, 126.7]] }
+    div_g113sd: { path: [[358.8, 133.2], [409.0, 64.8], [315.4, -3.8], [265.3, 64.6]] }
+    div_sajfdg: { path: [[296.3, 262.5], [319.4, 231.0], [366.1, 265.2], [343.0, 296.8]] }
+    div_wmwqa0: { path: [[174.6, 391.2], [250.5, 287.7], [153.7, 216.7], [77.8, 320.2]] }
+    div_wnxb26: { path: [[304.8, 230.6], [351.0, 167.6], [404.2, 206.6], [358.0, 269.6]] }
+  boundary_warp_km: 5
+  coastal:
+    div_27g0z6: null   # 鲁萨尔斯克
+    div_731j92: null   # 布里亚涅
+    div_3nnr49: null   # 波莫里扬
+    div_ew0789: null   # 加莱亚
+    div_zds5pd: null   # 斯特拉日
+    div_3j3vb9: null   # 马亚奇
+    div_bhrfby: null   # 新韦斯纳
+    div_9vy2wt: null   # 卡梅尼
+    div_medgx0: null   # 里巴尔纳
+    div_kjf3pv: null   # 索兰卡
+    div_g3ghz0: null   # 佐瓦里
+    div_crdqta: null   # 西瓦图里
+    div_w1m3ce: null   # 列维纳
+    div_j5d4gd: null   # 卡纳尔斯克
+    div_xqx7fc: null   # 普里莫拉
+    div_e4gbtb: null   # 帕米亚
+    div_shqvjj: null   # 萨兰巴尔
+    div_4wtt3s: null   # 塞韦尔纳
+    div_1j2dss: null   # 普里贝伊
+    div_34d3z5: null   # 塔拉什
+    div_r1tf88: null   # 奥罗蒂
+    div_rh92fm: null   # 卡尔米拉

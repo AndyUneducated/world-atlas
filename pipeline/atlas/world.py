@@ -16,7 +16,8 @@ WORLD_DIR = ROOT / "world"
 ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$")
 B32 = "0123456789abcdefghjkmnpqrstvwxyz"  # the alphabet of an id's six characters
 # Name languages, as NAME_LANGS in src/lib/types.ts: Chinese and English are required, the conlangs optional.
-NAME_LANGS = ("zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri")
+NAME_LANGS = ("zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri",
+              "art-x-vanian", "art-x-arshaveti")
 REQUIRED_LANGS, CONLANGS = NAME_LANGS[:2], NAME_LANGS[2:]
 # The levels: a state (country: China, the United States, a nation of Ranova, the government in exile) has
 # no parent; a territory (dependency) is a country's; a city (locality) is a territory's or a state's; a

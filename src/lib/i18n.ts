@@ -483,6 +483,8 @@ export const NAME_LANG_LABELS: Record<NameLang, Record<Lang, string>> = {
   es: { zh: "西班牙语", en: "Spanish" },
   "art-x-ranova": { zh: "拉诺瓦语", en: "Ranovan" },
   "art-x-kasiri": { zh: "卡西里语", en: "Kasiri" },
+  "art-x-vanian": { zh: "瓦尼亚语", en: "Vanian" },
+  "art-x-arshaveti": { zh: "阿尔沙韦提语", en: "Arshavetian" },
 };
 
 /** Short tags for the names under a card's title. */
@@ -496,6 +498,8 @@ export const NAME_TAGS: Record<NameLang, Record<Lang, string>> = {
   es: { zh: "西", en: "ES" },
   "art-x-ranova": { zh: "拉", en: "RNV" },
   "art-x-kasiri": { zh: "卡", en: "KSR" },
+  "art-x-vanian": { zh: "瓦", en: "VAN" },
+  "art-x-arshaveti": { zh: "阿", en: "ARS" },
 };
 
 /** Cities and districts under special rules (special_status in world/divisions). */

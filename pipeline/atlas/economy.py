@@ -58,6 +58,9 @@ def _district(world: World, did: str, model: dict) -> dict:
     profile = eth.get("profiles", {}).get(t.get("ethnicity", t["heritage"]))
     if profile:
         out["ethnicity"] = [profile.get(g, 0) * float(np.exp(rng.normal(0, noise["languages"]))) for g in eth["groups"]]
+    # languages added later draw last, so the figures of districts that do not speak them stay as they were
+    out["languages"] += [model["heritage"][t["heritage"]].get(lg, 0) * float(np.exp(rng.normal(0, noise["languages"])))
+                         for lg in model.get("languages_more", [])]
     return out
 
 
@@ -86,7 +89,7 @@ def _card(v: dict, lead: list[str], model: dict) -> tuple[dict, dict]:
     }
     if "median" in v:
         economy["median_income_usd"] = round_sig(v["median"], 2)
-    langs = {lg: p for lg, p in zip(model["languages"], _percent(v["languages"])) if p}
+    langs = {lg: p for lg, p in zip([*model["languages"], *model.get("languages_more", [])], _percent(v["languages"])) if p}
     demographics = {"age": _percent(v["age"]), "languages": langs}
     if "ethnicity" in v:
         demographics["ethnicity"] = {g: p for g, p in zip(model["ethnicity"]["groups"], _percent(v["ethnicity"])) if p}

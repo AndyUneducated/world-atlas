@@ -323,6 +323,7 @@ LANG_NAMES = {
     "zh": ("中文", "Chinese"), "art-x-viking": ("维京语", "Viking"), "art-x-buckham": ("巴克汉姆语", "Buckham"),
     "en": ("英语", "English"), "art-x-tavrunaq": ("塔夫鲁纳克语", "Tavrunaq"), "art-x-ivuran": ("伊武兰语", "Ivuran"),
     "es": ("西班牙语", "Spanish"), "art-x-ranova": ("拉诺瓦语", "Ranovan"), "art-x-kasiri": ("卡西里语", "Kasiri"),
+    "art-x-vanian": ("瓦尼亚语", "Vanian"), "art-x-arshaveti": ("阿尔沙韦提语", "Arshavetian"),
 }
 # features read the same both ways: a negative lean is a lean towards the other pole
 BIPOLAR = {

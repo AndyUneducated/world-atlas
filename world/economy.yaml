@@ -51,6 +51,14 @@ base_gdp_per_capita:
   div_zybzvt: 2030   # 太阳神国度
   'country:CN': 11900  # 中华人民共和国
   'country:US': 63500  # 美利坚合众国
+  # Vedra (M150): an industrial federation, a managed republic, a welfare state, a banking city and the poorer valleys
+  div_mxk885: 28000  # 瓦尼亚联邦共和国
+  div_srn7wv: 16000  # 卡斯特里亚共和国
+  div_wnxb26: 9000  # 特里瓦莱共和国
+  div_a78y7e: 52000  # 塞韦尔纳共和国
+  div_pz96n8: 21000  # 塔拉什共和国
+  div_b0atcb: 85000  # 卡尔米拉城邦
+  div_j4b86b: 30000  # 米罗港共管市
 # Median income per earner (USD a year), for territories that set it: base x (district GDP per head /
 # territory base) ^ elasticity x perturbation, so that it rises far more slowly than the GDP per head of
 # rich districts; a city or territory averages its districts' medians by population on a log scale.
@@ -143,6 +151,8 @@ industries:
 # Autonomous State, English-speaking, Spanish-speaking and mixed places (about 65% English, 30% Spanish
 # and 5% other first languages overall, here given as Chinese). A language a heritage leaves out has no speakers there.
 languages: [zh, art-x-viking, art-x-buckham, en, art-x-tavrunaq, art-x-ivuran, es, art-x-ranova, art-x-kasiri]
+# languages added later, drawn after everything else so no earlier district's figures move (M150)
+languages_more: [art-x-vanian, art-x-arshaveti]
 heritage:
   chinese: { zh: 74, art-x-viking: 12, art-x-buckham: 6, en: 6 }
   viking:  { zh: 36, art-x-viking: 52, art-x-buckham: 5, en: 6 }
@@ -167,6 +177,12 @@ heritage:
   ranova_global:  { art-x-ranova: 48, art-x-kasiri: 14, en: 28, zh: 10 }
   kasiri:         { art-x-kasiri: 82, art-x-ranova: 14, en: 4 }
   kasiri_global:  { art-x-kasiri: 55, art-x-ranova: 15, en: 22, zh: 8 }
+  # Vedra (M150): Vanian across the island, Arshavetian in the mountain valleys and on Talash
+  vania:            { art-x-vanian: 93, art-x-arshaveti: 3, en: 3, zh: 1 }
+  vania_global:     { art-x-vanian: 72, art-x-arshaveti: 5, en: 16, zh: 7 }
+  vania_mixed:      { art-x-vanian: 58, art-x-arshaveti: 38, en: 4 }
+  arshaveti:        { art-x-arshaveti: 78, art-x-vanian: 20, en: 2 }
+  arshaveti_island: { art-x-arshaveti: 86, art-x-vanian: 10, en: 4 }
   # China and the United States as wholes (first languages outside the list above left out)
   mainland: { zh: 100 }
   usa:      { en: 84, es: 14, zh: 2 }
@@ -192,6 +208,9 @@ age:
   ranova_young: [38, 58, 4]   # Ranova's poor and war-torn interior
   ranova_mid:   [30, 64, 6]
   ranova_old:   [10, 60, 30]  # the rich island states
+  vedra_young:  [24, 64, 12]  # Vedra's mountain valleys, the colony and the war zones
+  vedra_mid:    [16, 66, 18]
+  vedra_old:    [13, 62, 25]  # the northern welfare state and the banking city
   china: [16, 69, 15]
   usa:   [18, 64, 18]
 
