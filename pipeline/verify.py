@@ -706,6 +706,28 @@ def check_flags(ents: dict) -> dict[str, list[str]]:
     return {"no two flags alike": bad}
 
 
+# M161: the drawn flags (cities, provinces, parties, organisations) stay varied: no layout on more than this share of
+# them, and no charge on more of them than this.
+FLAG_LAYOUT_SHARE = 0.15
+FLAG_CHARGE_USES = 5
+
+
+def check_flag_variety(ents: dict) -> dict[str, list[str]]:
+    """No layout carries more than 15% of the drawn flags and no charge appears on more than five of them (M161:
+    395 flags had shared 12 layouts, and a third were one charge on a plain field)."""
+    flags = [e["flag"] for e in ents.values() if isinstance(e.get("flag"), dict)]
+    bad = []
+    layouts = Counter(f["layout"] for f in flags)
+    for layout, n in layouts.most_common():
+        if n > FLAG_LAYOUT_SHARE * len(flags):
+            bad.append(f"layout {layout} on {n} of {len(flags)} flags (at most {FLAG_LAYOUT_SHARE:.0%})")
+    charges = Counter(c for f in flags for c in {f.get("charge"), *(x["charge"] for x in f.get("extra", []))} if c)
+    for name, n in charges.most_common():
+        if n > FLAG_CHARGE_USES:
+            bad.append(f"charge {name} on {n} flags (at most {FLAG_CHARGE_USES})")
+    return {"flags varied": bad}
+
+
 def main():
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
@@ -713,7 +735,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, lambda: check_flags(ents), check_warnings, check_sizes):
+                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))

@@ -13,7 +13,7 @@ divisions:
   motto: {zh: 多而为一, en: "Many, and one"}
   notes: {zh: '瓦尼亚联邦共和国是维德拉岛上最大的国家，占据全岛北部和中部的大片土地，连同西面的卡梅尼群岛、南面塔拉什岛的南半部和两组远海岛屿，面积约 30.6 万平方公里，人口约 1945 万，首都斯韦滕。联邦由十四个一级单位组成：九个省、三个自治区、一个殖民地和一个占领区，国旗上的十四颗星一颗不多、一颗不少。
 
-      瓦尼亚是维德拉王国的继承者。王国解体约八十年后，核心诸省以联邦形式重组，把剩下的殖民地和征服来的土地一并带进联邦，却给了它们各不相同的地位：有的完全平等，有的高度自治，有的居民至今没有完整的公民权。今天的瓦尼亚因此是一个真正的民主联邦，也是一个四分五裂的国家：六个单位团结在中央周围，两个依法高度自治，两个与联邦政府在宪法法院上僵持不下，布拉什科和南塔拉什已经事实独立，托尔卡山区有游击队，从特里瓦莱夺来的下谷由军政署管理。
+      瓦尼亚是维德拉王国的继承者。王国解体后，核心诸省在约八十年前以联邦形式重组，把剩下的殖民地和征服来的土地一并带进联邦，却给了它们各不相同的地位：有的完全平等，有的高度自治，有的居民至今没有完整的公民权。今天的瓦尼亚因此是一个真正的民主联邦，也是一个四分五裂的国家：六个单位团结在中央周围，两个依法高度自治，两个与联邦政府在宪法法院上僵持不下，布拉什科和南塔拉什已经事实独立，托尔卡山区有游击队，从特里瓦莱夺来的下谷由军政署管理。
 
       联邦实行议会制。总统是虚位元首，联邦总理领导政府，向四百二十席的联邦议院负责；各单位另派代表组成联邦参议院。最忙的机构是联邦宪法法院，它每年要裁决几十起联邦与各单位之间的权限争议，戈尔纳瓦拒交联邦税、哈伊达尔谷拒行世俗教育法的案子都排在这里。
 
@@ -23,7 +23,7 @@ divisions:
 
       国内最大的争论是一个老问题：一个民主国家应当怎样对待不想留下的人。执政的联邦人民党主张用谈判和财政让步留住各地，社会民主联盟主张为退出联邦立一套合法程序，瓦尼亚统一阵线则要求对布拉什科和托尔卡动武，支持率一年比一年高。每年宪法日，十四个单位的旗帜要在斯韦滕的联邦广场上一字排开，近几年总有几根旗杆空着，广场管理员照样把空旗杆擦得锃亮。', en: 'The Federal Republic of Vania is the largest state on Vedra, holding much of the north and centre of the island together with the Kameni Isles to the west, the southern half of Talash Island and two groups of far islands: some 306,000 km² and about 19.45 million people, with its capital at Sveten. The federation is made up of fourteen first-level units, nine provinces, three autonomous regions, a colony and an occupied zone, and the fourteen stars of its flag are never one more or one fewer.
 
-      Vania is the heir of the Kingdom of Vedra. Some eighty years after the kingdom broke up, its core provinces regrouped as a federation and brought the remaining colonies and conquered lands into it, but gave them different standings: some fully equal, some highly autonomous, some whose residents still lack full citizenship. Vania today is therefore both a working democratic federation and a country coming apart: six units stand by the centre, two are autonomous by law, two are locked with the federal government in the Constitutional Court, Brashko and South Talash are independent in fact, guerrillas hold the mountains of Torka, and the Lower Valley, taken from Trivale, is run by a military administration.
+      Vania is the heir of the Kingdom of Vedra. Some eighty years ago, after the kingdom had broken up, its core provinces regrouped as a federation and brought the remaining colonies and conquered lands into it, but gave them different standings: some fully equal, some highly autonomous, some whose residents still lack full citizenship. Vania today is therefore both a working democratic federation and a country coming apart: six units stand by the centre, two are autonomous by law, two are locked with the federal government in the Constitutional Court, Brashko and South Talash are independent in fact, guerrillas hold the mountains of Torka, and the Lower Valley, taken from Trivale, is run by a military administration.
 
       The federation is a parliamentary republic. The president is a ceremonial head of state; the Federal Chancellor leads the government and answers to the 420-seat Federal Assembly, while the units send delegates to a Federal Senate. The busiest institution is the Federal Constitutional Court, which rules on dozens of disputes between the federation and its units every year; Gornava''s refusal to pay federal taxes and the Haydar Valley''s refusal to apply the secular schools law are both on its list.
 
@@ -54,7 +54,7 @@ divisions:
       title: {zh: 联邦总统, en: Federal President}
       name: {zh: 达里娅·斯特雷利娜, en: Darya Strelina}
     power: {zh: 联邦议院选出的联邦总理和联邦政府；联邦宪法法院裁决联邦与各单位的权限之争, en: The Federal Chancellor and government chosen by the Federal Assembly; the Federal Constitutional Court rules between the federation and its units}
-    recognition: 6
+    recognition: 36
     legislature:
       names: {zh: 联邦议院, en: Federal Assembly}
       seats: 420
@@ -240,12 +240,8 @@ divisions:
   area_km2: 26000
   capital: div_y0425r
   color: '#2F5D8C'
-  flag:
-    layout: seal
-    colors: ['#2F5D8C', '#FFFFFF']
-    charge: star_ring
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 斯韦滕省的旗用两种颜色，星环代表联邦各单位。, en: 'The flag of Sveten Province uses two colours, with the ring of stars for the federation''s units.'}
+  flag: {"layout": "chief", "colors": ["#FFFFFF", "#2F5D8C", "#C9A227"], "charge": "scales", "charge_color": "#2F5D8C", "charge_in": "ground"}
+  flag_notes: {"zh": "白底上方是一道联邦蓝的宽带，下缘镶一道金线，白底中间是一架蓝色的天平。蓝和金取自国旗；天平代表设在省会的联邦宪法法院，也代表本省一贯的主张：联邦靠法律和谈判维系，而不是靠武力。", "en": "A broad band of federal blue across the top of a white field, edged below with a gold line, and a pair of blue scales on the white. The blue and gold come from the national flag; the scales stand for the Federal Constitutional Court in the provincial seat, and for the province's constant view that the federation is held together by law and negotiation, not by force."}
   traits:
     industries: [government, finance, media]
     heritage: vania_global
@@ -284,12 +280,8 @@ divisions:
   population: 3200000
   area_km2: 6000
   color: '#2F5D8C'
-  flag:
-    layout: seal
-    colors: ['#2F5D8C', '#FFFFFF']
-    charge: tower
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 斯韦滕的旗沿用斯韦滕省旗的样式和两种颜色，塔楼是老城山顶的王宫。, en: "The flag of Sveten keeps the design and two colours of the flag of Sveten Province, with the tower for the old royal palace on the hill."}
+  flag: {"layout": "sunburst", "colors": ["#2F5D8C", "#C9A227", "#FFFFFF"], "charge": "crown", "charge_color": "#2F5D8C", "count": 16}
+  flag_notes: {"zh": "蓝金两色的光芒从中心射出，中间的白色圆盘上是一顶蓝色的王冠。光芒来自城名「明亮的地方」和第一位国王看见的那道穿过云层的阳光；王冠是王国在此建都的纪念，旧王宫如今是联邦总统府。", "en": "Rays of blue and gold spreading from the centre, with a blue crown on a white disc in the middle. The rays come from the city's name, 'the bright place', and the sunbeam through the clouds that the first king saw here; the crown remembers the kingdom that made this its capital, whose old palace is now the federal president's house."}
   symbols: {"flower": {"zh": "丁香", "en": "Lilac"}, "tree": {"zh": "七叶树", "en": "Horse chestnut"}}
   traits:
     industries: [government, finance, media]
@@ -333,13 +325,8 @@ divisions:
   population: 900000
   area_km2: 5000
   color: '#2F5D8C'
-  flag:
-    layout: bands
-    colors: ['#2F5D8C', '#E9C46A', '#2F5D8C']
-    charge: gear_hammer
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 维塞尔纳的旗用三种颜色，齿轮和锤子是工厂。, en: 'The flag of Veselna uses three colours, with the gear and hammer for its factories.'}
+  flag: {"layout": "dancetty", "colors": ["#C9A227", "#2F5D8C"], "charge": "anvil", "charge_color": "#2F5D8C", "count": 6}
+  flag_notes: {"zh": "上金下蓝，以一道锯齿线分开，金色部分里是一个蓝色的铁砧。锯齿是沿铁路排开的机床厂的刀口；铁砧是高原铁矿在这里锻成的机器，也是工匠节上老技工打铁用的砧子；金色是秋天集市上的粮食，城名「欢快的」就来自那个集市。", "en": "Gold above blue, parted by a toothed line, with a blue anvil on the gold. The teeth are the cutters of the machine-tool works along the railway; the anvil is the highland ore worked into machines here, and the one the old smiths forge on at the craftsmen's festival; the gold is the grain of the autumn fair that gave the town its name, 'the merry one'."}
   symbols: {"flower": {"zh": "蜀葵", "en": "Hollyhock"}, "tree": {"zh": "槭树", "en": "Sycamore maple"}}
   traits:
     industries: [manufacturing, logistics]
@@ -356,7 +343,7 @@ divisions:
 
       扎尔诺韦茨的研究与全国的产业紧密相连。农学院培育的麦种种满了上奥斯塔瓦的平原，地质研究所为戈尔纳瓦的矿山勘探矿脉，材料研究所和米罗湖畔的电池工厂合作开发新电池。城北的科技园里有几百家小公司，从大学实验室里走出来的年轻人在这里创业。
 
-      大学城也是全国思想最活跃的地方。学生们常常在城中心的广场上辩论联邦的未来：应该允许不服从的单位退出吗？殖民地的居民应不应该立刻获得完整的公民权？扎尔诺韦茨的投票结果总是全国最「自由」的，社会民主联盟和绿色联邦在这里得票最高，瓦尼亚统一阵线几乎拿不到席位。首都的保守派报纸常说，扎尔诺韦茨是「离现实最远的城市」。
+      大学城也是全国思想最活跃的地方。学生们常常在城中心的广场上辩论联邦的未来：应该允许不服从的单位退出吗？殖民地的居民应不应该立刻获得完整的公民权？扎尔诺韦茨的投票结果总是全国最「自由」的，但联邦人民党在市议会里占多数，社会民主联盟居第二。首都的保守派报纸常说，扎尔诺韦茨是「离现实最远的城市」。
 
       城里最古老的建筑是一座水磨坊，至今仍在转动，磨坊里改成了一间小咖啡馆，磨出的面粉用来做城里最有名的杏仁面包。每年开学的时候，新生会被老生带到磨坊前，按传统把一粒麦子扔进水渠，许愿自己的学业像水车一样转个不停。
 
@@ -370,7 +357,7 @@ divisions:
 
       Zarnovets''s research is closely tied to the country''s industries. The wheat bred at its agricultural college covers the plain of Upper Ostava, its geological institute prospects ore for the Gornava mines, and its materials institute develops new batteries with the plants by Lake Miro. Hundreds of small firms fill the technology park north of the town, founded by young people straight out of the university laboratories.
 
-      The university town is also the liveliest place in the country for ideas. Students often debate the federation''s future in the central square: should defiant units be allowed to leave? Should colonial residents receive full citizenship at once? Zarnovets always votes the most ''liberal'' in the country, the Social Democratic Union and the Green Federation do best here, and the Vanian Unity Front hardly wins a seat. The capital''s conservative papers like to call Zarnovets ''the town furthest from reality''.
+      The university town is also the liveliest place in the country for ideas. Students often debate the federation''s future in the central square: should defiant units be allowed to leave? Should colonial residents receive full citizenship at once? Zarnovets always votes the most ''liberal'' in the country, yet the Federal People''s Party holds a majority on the council, with the Social Democratic Union second. The capital''s conservative papers like to call Zarnovets ''the town furthest from reality''.
 
       The oldest building in town is a watermill that still turns, now a small café, and the flour it grinds goes into the town''s famous almond bread. At the start of each academic year older students take the newcomers to the mill, where by tradition they throw a grain of wheat into the race and wish that their studies may turn as tirelessly as the wheel.
 
@@ -383,12 +370,8 @@ divisions:
   population: 700000
   area_km2: 4000
   color: '#2F5D8C'
-  flag:
-    layout: hoist
-    colors: ['#2F5D8C', '#FFFFFF']
-    charge: book
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 扎尔诺韦茨的旗用两种颜色，书是大学和研究所。, en: 'The flag of Zarnovets uses two colours, with the book for its university and institutes.'}
+  flag: {"layout": "canton", "colors": ["#FFFFFF", "#2F5D8C", "#5B8DD6"], "charge": "owl", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "白底，左上角的蓝色方块里是一只白色的猫头鹰，底边是一道矢车菊蓝的横带。猫头鹰代表大学和联邦科学院的研究所；矢车菊是市花，也是国花；白底是这座从磨坊镇变成大学城的城市的书页。", "en": "A white field with a white owl on a blue canton and a cornflower-blue stripe along the foot. The owl stands for the university and the institutes of the Federal Academy of Sciences; the cornflower is both the city's and the nation's flower; the white is the page of a mill town that became a university town."}
   symbols: {"flower": {"zh": "矢车菊", "en": "Cornflower"}, "tree": {"zh": "鹅耳枥", "en": "Hornbeam"}}
   traits:
     industries: [education, research]
@@ -405,7 +388,7 @@ divisions:
 
       与首都的繁华相比，卢科温显得朴素而安静。城中心是一座红砖市政厅和一座天主教堂，周围是两三层的老房子和每周两次的集市。年轻人大多去了首都或米罗湖省的工厂，留在城里的多是老人和农场主。城市的人口这些年一直在缓慢减少，有几所乡村学校已经合并。
 
-      卢科温是近年政治变化最大的地方之一。过去这里是联邦人民党的稳固票仓，如今瓦尼亚统一阵线的支持率迅速上升，它在市议会里已经是第二大党。很多卢科温人觉得，联邦把太多的钱花在了不服从的单位和殖民地上，而像卢科温这样一直安分守己的地方却被遗忘了；他们对外来季节工的态度也越来越冷淡。统一阵线的竞选海报贴满了集市的墙，上面写着「卢科温人先」。
+      卢科温是近年政治变化最大的地方之一。过去这里是联邦人民党的稳固票仓，如今瓦尼亚统一阵线的支持率迅速上升，它在市议会里已经占了五分之一的席位。很多卢科温人觉得，联邦把太多的钱花在了不服从的单位和殖民地上，而像卢科温这样一直安分守己的地方却被遗忘了；他们对外来季节工的态度也越来越冷淡。统一阵线的竞选海报贴满了集市的墙，上面写着「卢科温人先」。
 
       城里也有另一种声音。卢科温的农会和天主教会一起开办了一个季节工服务中心，为外来的工人提供住处、医疗和语言课；中心的负责人是一位老神父，他说，没有这些工人，卢科温的洋葱就只能烂在地里。
 
@@ -419,7 +402,7 @@ divisions:
 
       Beside the bustle of the capital, Lukovin seems plain and quiet. The town centre is a red-brick town hall and a Catholic church, surrounded by old two- and three-storey houses and a market twice a week. Most of the young have gone to the capital or to the factories of Lake Miro Province, and those who stay are mostly the old and the farmers. The population has been slowly shrinking for years, and several village schools have merged.
 
-      Lukovin is one of the places whose politics have changed most in recent years. It used to be a safe seat for the Federal People''s Party; now support for the Vanian Unity Front is rising fast, and it is already the second party on the town council. Many in Lukovin feel that the federation spends too much on the defiant units and the colonies while places like Lukovin, which have always kept to the rules, are forgotten, and they have grown cooler towards the seasonal workers from outside. The Unity Front''s posters, reading ''Lukovin first'', cover the market walls.
+      Lukovin is one of the places whose politics have changed most in recent years. It used to be a safe seat for the Federal People''s Party; now support for the Vanian Unity Front is rising fast, and it already holds a fifth of the seats on the town council. Many in Lukovin feel that the federation spends too much on the defiant units and the colonies while places like Lukovin, which have always kept to the rules, are forgotten, and they have grown cooler towards the seasonal workers from outside. The Unity Front''s posters, reading ''Lukovin first'', cover the market walls.
 
       The town has another voice too. Lukovin''s farmers'' union and the Catholic Church together run a service centre for seasonal workers, offering lodging, medical care and language classes; it is run by an old priest who says that without these workers Lukovin''s onions would simply rot in the ground.
 
@@ -432,12 +415,8 @@ divisions:
   population: 500000
   area_km2: 4000
   color: '#E9C46A'
-  flag:
-    layout: horizon
-    colors: ['#E9C46A', '#2F5D8C', '#3A7D44']
-    charge: wheat
-    charge_color: '#1E1E1E'
-  flag_notes: {zh: 卢科温的旗用三种颜色，麦穗是平原上的田地。, en: 'The flag of Lukovin uses three colours, with the ear of grain for the fields of the plain.'}
+  flag: {"layout": "stripes", "colors": ["#3A7D44", "#C9A227"], "count": 5}
+  flag_notes: {"zh": "绿金相间的五道横条，没有图案。横条是城外一垄垄的田地：绿色是洋葱、甜菜和苹果园，金色是麦田。市民说，首都人餐桌上的酸菜都从这几道条纹里来。", "en": "Five stripes of green and gold and no charge. The stripes are the rows of the fields outside town: green for the onions, beet and apple orchards, gold for the wheat. People here say every jar of sauerkraut on the capital's tables comes out of these stripes."}
   symbols: {"flower": {"zh": "虞美人", "en": "Corn poppy"}, "tree": {"zh": "苹果", "en": "Apple"}}
   traits:
     industries: [food, agriculture]
@@ -481,12 +460,8 @@ divisions:
   population: 400000
   area_km2: 4000
   color: '#2F5D8C'
-  flag:
-    layout: diagonal
-    colors: ['#2F5D8C', '#FFFFFF', '#C1121F']
-    charge: compass
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 斯特雷利诺的旗用三种颜色，罗盘是机场和交通枢纽。, en: 'The flag of Strelino uses three colours, with the compass for its airport and junctions.'}
+  flag: {"layout": "chevron", "colors": ["#2F5D8C", "#FFFFFF", "#C9A227"], "charge": "arrow_up", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "蓝底，旗杆一侧是一道白色的人字形，里面嵌着金色的三角，旗尾是一支向上的白色箭头。城名的意思是「箭」，来自王国时代的射箭场；人字和箭头也是今天从城北的国际机场起飞的航班。", "en": "Blue, with a white chevron from the hoist filled with gold, and a white arrow pointing upwards in the fly. The town's name means 'arrow', after the kingdom's archery ground; the chevron and the arrow are also the flights that take off today from the international airport north of the town."}
   symbols: {"flower": {"zh": "千屈菜", "en": "Purple loosestrife"}, "tree": {"zh": "黑杨", "en": "Black poplar"}}
   traits:
     industries: [aviation, logistics]
@@ -530,12 +505,8 @@ divisions:
   population: 300000
   area_km2: 3000
   color: '#3A7D44'
-  flag:
-    layout: border
-    colors: ['#3A7D44', '#FFFFFF']
-    charge: pine
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 亚森科沃的旗用两种颜色，松树是山上的森林。, en: 'The flag of Yasenkovo uses two colours, with the pine for its forests.'}
+  flag: {"layout": "wide_center", "colors": ["#3A7D44", "#FFFFFF", "#3A7D44"], "charge": "stag", "charge_color": "#3A7D44"}
+  flag_notes: {"zh": "绿、白、绿三道横带，中间的白带加宽，旗杆一侧是一头跃起的绿色雄鹿。绿色是城市四周的白蜡树、橡树和桦树林，城名就是「白蜡树林」；白色是林间的湖面，雄鹿是首都人周末进林子里想见到的东西。", "en": "Green, white and green across, the white twice as wide, with a leaping green stag towards the hoist. The green is the ash, oak and birch woods round the town, whose name means 'ash wood'; the white is the lakes among them, and the stag is what the capital's weekend visitors hope to see."}
   symbols: {"flower": {"zh": "铃兰", "en": "Lily of the valley"}, "tree": {"zh": "白蜡树", "en": "Ash"}}
   traits:
     industries: [forestry, residential]
@@ -579,12 +550,8 @@ divisions:
   area_km2: 38000
   capital: div_6eyxxw
   color: '#4F7CAC'
-  flag:
-    layout: horizon
-    colors: ['#4F7CAC', '#E8C547', '#3A7D44']
-    charge: wheat
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 上奥斯塔瓦省的旗用三种颜色，麦穗是平原上的田地。, en: 'The flag of Upper Ostava Province uses three colours, with the ear of grain for the fields of the plain.'}
+  flag: {"layout": "quartered", "colors": ["#E8C547", "#3A7D44", "#3A7D44", "#E8C547", "#4F7CAC"], "charge": "wheat", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "金绿两色四等分，中央的蓝色圆盘上是一束白色的麦穗。金色是麦田和向日葵，绿色是甜菜地和奶牛牧场，蓝色圆盘是从省境西缘流过的奥斯塔瓦河；麦穗代表本省「瓦尼亚粮仓」的称号。", "en": "Quartered gold and green, with a sheaf of white wheat on a blue disc where the quarters meet. The gold is the wheat and sunflower fields, the green the beet and the dairy pastures, the blue disc the Ostava along the province's western edge; the wheat is the province's name as the granary of Vania."}
   traits:
     industries: [agriculture, hydropower, food]
     heritage: vania
@@ -600,7 +567,7 @@ divisions:
 
       每年秋收后的丰收集市是拉多诺最热闹的时候。集市持续一个星期，全国的粮商、农机商和农民都会来，广场上摆满了新收的粮食、拖拉机和牲口，晚上有舞会和烟火。集市上最受欢迎的比赛是「最重的甜菜」，获胜者能得到一辆新的手推车，和一整年在城里的面包店免费买面包的权利。
 
-      拉多诺在政治上坚定地支持中央，联邦人民党在这里的得票全国最高。农民们最关心的是农业补贴、灌溉用水和粮价，对首都关于不服从单位的辩论并不太热心。科洛夫纳的水坝给平原带来了稳定的灌溉，也让拉多诺和下游的卡斯特里亚三角洲成了对头，城里的农会经常组织请愿，反对联邦和卡斯特里亚签订任何减少灌溉用水的协议。
+      拉多诺在政治上坚定地支持中央，联邦人民党是市议会第一大党。农民们最关心的是农业补贴、灌溉用水和粮价，对首都关于不服从单位的辩论并不太热心。科洛夫纳的水坝给平原带来了稳定的灌溉，也让拉多诺和下游的卡斯特里亚三角洲成了对头，城里的农会经常组织请愿，反对联邦和卡斯特里亚签订任何减少灌溉用水的协议。
 
       近年来，拉多诺也在变化。年轻人去首都读书后很少回来，大农场靠机械和季节工经营，城郊建起了几家大型食品加工厂，吸引了来自殖民地的工人。城里的老人抱怨，过去收割时节全城的人都下地帮忙，现在只有机器在田里轰鸣。
 
@@ -614,7 +581,7 @@ divisions:
 
       The harvest fair after each autumn harvest is Radono''s busiest time. It lasts a week and draws grain merchants, machinery dealers and farmers from all over the country; the square is filled with new grain, tractors and livestock, and the nights bring dances and fireworks. The most popular contest is for the heaviest sugar beet, and the winner gets a new handcart and the right to a year''s free bread from the town''s bakeries.
 
-      Radono stands firmly with the centre, and the Federal People''s Party''s vote here is the highest in the country. Farmers care most about subsidies, irrigation water and grain prices and are not much taken with the capital''s arguments over the defiant units. The Kolovna dams give the plain reliable irrigation and have also made Radono and Kastria''s delta downstream into rivals; the town''s farmers'' union often organises petitions against any agreement between the federation and Kastria that would cut irrigation water.
+      Radono stands firmly with the centre, and the Federal People''s Party is the largest party on the town council. Farmers care most about subsidies, irrigation water and grain prices and are not much taken with the capital''s arguments over the defiant units. The Kolovna dams give the plain reliable irrigation and have also made Radono and Kastria''s delta downstream into rivals; the town''s farmers'' union often organises petitions against any agreement between the federation and Kastria that would cut irrigation water.
 
       Radono has been changing in recent years. Young people who go to study in the capital rarely come back, the big farms run on machinery and seasonal labour, and several large food-processing plants have gone up on the edge of town, drawing workers from the colonies. Old people complain that the whole town used to turn out in the fields at harvest, while now only machines roar there.
 
@@ -627,12 +594,8 @@ divisions:
   population: 1100000
   area_km2: 12000
   color: '#4F7CAC'
-  flag:
-    layout: horizon
-    colors: ['#4F7CAC', '#E8C547', '#3A7D44']
-    charge: scales
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 拉多诺的旗沿用上奥斯塔瓦省旗的样式和三种颜色，天平是城里的粮食交易所。, en: "The flag of Radono keeps the design and three colours of the flag of Upper Ostava Province, with the scales for the city's grain exchange."}
+  flag: {"layout": "shield", "colors": ["#E8C547", "#3A7D44", "#4F7CAC", "#FFFFFF"], "charge": "sunflower", "charge_color": "#E8C547"}
+  flag_notes: {"zh": "上金下绿两道横带，中间是一面白边的蓝色盾牌，盾上是一朵金色的向日葵。金和绿是省旗的颜色，向日葵是市花；城名的意思是「喜悦」，相传第一批移民看见这片沃土，高兴得跪下亲吻泥土。", "en": "Gold over green, with a blue shield edged in white in the middle bearing a gold sunflower. The gold and green are the province's colours and the sunflower is the city's flower; the name means 'joy', after the first settlers who, it is said, knelt and kissed the soil when they saw this land."}
   symbols: {"flower": {"zh": "向日葵", "en": "Sunflower"}, "tree": {"zh": "无梗花栎", "en": "Sessile oak"}}
   traits:
     industries: [food, agriculture, commerce]
@@ -676,13 +639,8 @@ divisions:
   population: 500000
   area_km2: 9000
   color: '#4F7CAC'
-  flag:
-    layout: bands
-    colors: ['#4F7CAC', '#FFFFFF', '#4F7CAC']
-    charge: river
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 科洛夫纳的旗用三种颜色，河流是穿城而过的河。, en: 'The flag of Kolovna uses three colours, with the river for the river through it.'}
+  flag: {"layout": "wavy_bars", "colors": ["#4F7CAC", "#FFFFFF", "#E8C547"], "charge": "circle_dot", "charge_color": "#FFFFFF", "count": 3}
+  flag_notes: {"zh": "蓝底上三道白金相间的波浪横条，上方是一个白色的轮子。城名的意思是「轮子」，过去河边排满了水车；波浪是从山口流出的科洛夫卡河，轮子今天也是河上三座大坝里转动的涡轮。", "en": "Three wavy bars of white and gold on blue, with a white wheel above them. The town's name means 'wheel', after the water wheels that once lined the river; the waves are the Kolovka coming out of its gorge, and the wheel is now also the turbines turning in its three dams."}
   symbols: {"flower": {"zh": "黄花九轮草", "en": "Cowslip"}, "tree": {"zh": "水青冈", "en": "Beech"}}
   traits:
     industries: [hydropower, manufacturing]
@@ -699,7 +657,7 @@ divisions:
 
       城里的农业学院是全国最好的畜牧学校，培育的奶牛品种出口到岛上各国。学院的实验农场对外开放，周末常有首都的家庭带着孩子来看挤奶和喂小牛。近年来，学院也在研究如何减少畜牧业的排放，这是绿色联邦在城里最关心的问题。
 
-      德雷日察在政治上坚定支持中央，联邦人民党长期在市议会里占多数。乳农们最关心的是联邦的农业补贴和与卡斯特里亚的贸易：卡斯特里亚是德雷日察奶酪的第二大市场，每当两国关系紧张，卡斯特里亚就会以「卫生检查」为由限制瓦尼亚奶酪进口，城里的奶农为此损失惨重。乳农合作社因此一直主张两国改善关系，在这一点上和首都的强硬派意见不合。
+      德雷日察在政治上坚定支持中央，联邦人民党长期是市议会第一大党。乳农们最关心的是联邦的农业补贴和与卡斯特里亚的贸易：卡斯特里亚是德雷日察奶酪的第二大市场，每当两国关系紧张，卡斯特里亚就会以「卫生检查」为由限制瓦尼亚奶酪进口，城里的奶农为此损失惨重。乳农合作社因此一直主张两国改善关系，在这一点上和首都的强硬派意见不合。
 
       德雷日察是一座安静的小城，城中心有一座古老的修道院和一座钟楼，周围是整齐的农舍和花园。城里的居民大多世代务农，很少有外来人口，年轻人去首都读书以后，有不少会回来接手家里的农场。
 
@@ -713,7 +671,7 @@ divisions:
 
       The town''s agricultural college is the best school of animal husbandry in the country, and the dairy breeds it develops are exported across the island. Its experimental farm is open to visitors, and at weekends families from the capital bring their children to watch the milking and feed the calves. In recent years the college has also been studying how to cut livestock emissions, the question the Green Federation cares about most in the town.
 
-      Drezhitsa stands firmly with the centre, and the Federal People''s Party has long held a majority on the town council. Dairy farmers care most about federal farm subsidies and trade with Kastria, the second-largest market for Drezhitsa cheese: whenever relations sour, Kastria restricts Vanian cheese imports on grounds of ''hygiene checks'', and the town''s dairymen lose heavily. The dairy cooperative has therefore always argued for better relations between the two states, which puts it at odds with the hard-liners in the capital.
+      Drezhitsa stands firmly with the centre, and the Federal People''s Party has long been the largest party on the town council. Dairy farmers care most about federal farm subsidies and trade with Kastria, the second-largest market for Drezhitsa cheese: whenever relations sour, Kastria restricts Vanian cheese imports on grounds of ''hygiene checks'', and the town''s dairymen lose heavily. The dairy cooperative has therefore always argued for better relations between the two states, which puts it at odds with the hard-liners in the capital.
 
       Drezhitsa is a quiet little town, its centre an old monastery and a bell tower amid neat farmhouses and gardens. Most of its people have farmed for generations and few outsiders settle here; quite a few young people who go to study in the capital come back to take over the family farm.
 
@@ -726,12 +684,8 @@ divisions:
   population: 400000
   area_km2: 9000
   color: '#3A7D44'
-  flag:
-    layout: mirror
-    colors: ['#3A7D44', '#E8C547']
-    charge: sprout
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 德雷日察的旗用两种颜色，新芽是农田和果园。, en: 'The flag of Drezhitsa uses two colours, with the sprout for its farms and orchards.'}
+  flag: {"layout": "hoist", "colors": ["#E8C547", "#3A7D44", "#FFFFFF"], "charge": "trefoil", "charge_color": "#3A7D44"}
+  flag_notes: {"zh": "上绿下白两道横条，旗杆一侧是一个金色三角，三角里是一片绿色的三叶草。三叶草是市花红车轴草，也是奶牛场的牧草；绿白两色是由灌木丛开垦成的草地和牛奶，城名就是「灌木丛」。", "en": "Green over white with a gold triangle at the hoist bearing a green trefoil. The trefoil is the red clover, the city's flower and the dairy farms' fodder; the green and white are the meadows cleared from scrubland, which the name 'thicket' remembers, and the milk."}
   symbols: {"flower": {"zh": "红车轴草", "en": "Red clover"}, "tree": {"zh": "单柱山楂", "en": "Hawthorn"}}
   traits:
     industries: [agriculture, dairy]
@@ -775,12 +729,8 @@ divisions:
   population: 300000
   area_km2: 8000
   color: '#E8C547'
-  flag:
-    layout: hoist
-    colors: ['#E8C547', '#4F7CAC']
-    charge: salt
-    charge_color: '#1E1E1E'
-  flag_notes: {zh: 托明的旗用两种颜色，盐晶是盐田和盐矿。, en: 'The flag of Tomin uses two colours, with the salt crystal for its salt works.'}
+  flag: {"layout": "gyronny", "colors": ["#E8C547", "#4F7CAC", "#FFFFFF"], "charge": "horse", "charge_color": "#4F7CAC"}
+  flag_notes: {"zh": "金蓝两色的八块楔形在中心相交，中间的白色圆盘上是一匹蓝色的马。楔形是在这里交会的道路，马是王国时代运盐商队的驮马，城名「疲倦」就来自人困马乏、在此歇脚过夜的商队。", "en": "Eight wedges of gold and blue meeting in the centre, with a blue horse on a white disc. The wedges are the roads that meet here and the horse the pack horses of the kingdom's salt caravans; the town's name, 'weariness', comes from the tired caravans that stopped here for the night."}
   symbols: {"flower": {"zh": "菊苣", "en": "Chicory"}, "tree": {"zh": "白柳", "en": "White willow"}}
   traits:
     industries: [agriculture, food]
@@ -820,13 +770,8 @@ divisions:
   area_km2: 24000
   capital: div_w694p3
   color: '#3E7CB1'
-  flag:
-    layout: bands
-    colors: ['#3E7CB1', '#FFFFFF', '#3E7CB1']
-    charge: anvil
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 米罗湖省的旗用三种颜色，铁砧是工厂和工匠。, en: 'The flag of Lake Miro Province uses three colours, with the anvil for its works and craftsmen.'}
+  flag: {"layout": "rings", "colors": ["#1D4E7A", "#3E7CB1", "#FFFFFF", "#3E7CB1"], "charge": "swan", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "深蓝底上一圈套一圈的蓝白圆环，中心是一只白色的天鹅。圆环是米罗湖面上散开的涟漪，本省只占着湖岸一角，却把湖当作自己的标志；天鹅是湖上的水鸟，也是每年湖面封冻时孩子们放的风筝的样子。", "en": "Rings of blue and white on dark blue, with a white swan at their heart. The rings are ripples spreading on Lake Miro, of which the province holds only one corner of shore but which it takes as its emblem; the swan is the lake's water bird, and the shape of the kites the children fly when the lake first freezes."}
   traits:
     industries: [manufacturing, automotive, logistics]
     heritage: vania
@@ -869,13 +814,8 @@ divisions:
   population: 1000000
   area_km2: 7000
   color: '#3E7CB1'
-  flag:
-    layout: bands
-    colors: ['#3E7CB1', '#FFFFFF', '#3E7CB1']
-    charge: gear_hammer
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 利斯特万的旗沿用米罗湖省旗的样式和三种颜色，齿轮和锤子是汽车厂。, en: "The flag of Listvan keeps the design and three colours of the flag of Lake Miro Province, with the gear and hammer for its car works."}
+  flag: {"layout": "canton", "colors": ["#3E7CB1", "#FFFFFF", "#E9C46A"], "charge": "bee", "charge_color": "#3A7D44"}
+  flag_notes: {"zh": "湖蓝色的旗面，左上角的白色方块里是一只绿色的蜜蜂，底边是一道金色横带。城名的意思是「树叶」，城外过去有大片椴树林，夏天开花时满城甜香、蜂群成片；蜜蜂也是装配线上忙碌的工人，金带是开出工厂的汽车。", "en": "Lake blue with a green bee on a white canton and a gold stripe along the foot. The name means 'leaf', after the lime woods that once filled the town with a sweet scent and swarms of bees each summer; the bee is also the busy workers of the assembly lines, and the gold stripe the cars that leave them."}
   symbols: {"flower": {"zh": "芍药", "en": "Peony"}, "tree": {"zh": "心叶椴", "en": "Small-leaved lime"}}
   traits:
     industries: [automotive, manufacturing]
@@ -919,12 +859,8 @@ divisions:
   population: 500000
   area_km2: 6000
   color: '#3E7CB1'
-  flag:
-    layout: horizon
-    colors: ['#3E7CB1', '#FFFFFF', '#7FB7BE']
-    charge: fish
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 鲁萨尔斯克的旗用三种颜色，鱼是渔业。, en: 'The flag of Rusalsk uses three colours, with the fish for its fishing.'}
+  flag: {"layout": "horizon", "colors": ["#1D3557", "#3E7CB1", "#FFFFFF"], "charge": "star4", "charge_color": "#F4E3B1", "edge": "waves"}
+  flag_notes: {"zh": "深蓝的夜空下是起伏的蓝色海面和一道白浪，天上是一颗米色的四角星。城名来自民间传说里的海中精灵，她们在月夜里坐在礁石边的柳树上唱歌，把迷路的渔夫引回家；这颗星就是指路的光。", "en": "A dark night sky over a rolling blue sea edged with a white wave, and a cream four-pointed star above. The town is named after the sea sprites of folk tales, who sit in the willows by the rocks on moonlit nights and sing lost fishermen home; the star is the light that shows them the way."}
   symbols: {"flower": {"zh": "海石竹", "en": "Sea thrift"}, "tree": {"zh": "垂柳", "en": "Weeping willow"}}
   traits:
     industries: [fishing, tourism]
@@ -968,12 +904,8 @@ divisions:
   population: 400000
   area_km2: 6000
   color: '#3E7CB1'
-  flag:
-    layout: diagonal
-    colors: ['#3E7CB1', '#E9C46A', '#1D3557']
-    charge: turbine
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 维德里纳的旗用三种颜色，风机是新能源工厂。, en: 'The flag of Vidrina uses three colours, with the turbine for its energy works.'}
+  flag: {"layout": "bend", "colors": ["#3E7CB1", "#E9C46A"], "charge": "lightning", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "湖蓝色的旗面上一道金色斜带，上方是一道白色闪电。闪电代表城里的电池厂，这座新兴工业城市靠它起家；金色斜带是流向米罗湖的奥斯塔瓦河下游，河岸的芦苇丛过去住着很多水獭，城名就是「水獭」。", "en": "Lake blue with a gold band from hoist to fly and a white lightning bolt above it. The bolt is the battery works on which this new industrial town was built; the gold band is the lower Ostava flowing to Lake Miro, whose reed beds were once full of otters, the animal the town is named after."}
   symbols: {"flower": {"zh": "黄菖蒲", "en": "Yellow flag iris"}, "tree": {"zh": "桤木", "en": "Black alder"}}
   traits:
     industries: [manufacturing, battery]
@@ -1017,12 +949,8 @@ divisions:
   population: 300000
   area_km2: 5000
   color: '#7FB7BE'
-  flag:
-    layout: border
-    colors: ['#7FB7BE', '#3E7CB1']
-    charge: gull
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 奥泽列茨的旗用两种颜色，海鸥是湖岸和海岸。, en: 'The flag of Ozerets uses two colours, with the gull for its shore.'}
+  flag: {"layout": "bordure_disc", "colors": ["#3E7CB1", "#7FB7BE", "#FFFFFF"], "charge": "gull", "charge_color": "#3E7CB1"}
+  flag_notes: {"zh": "蓝色宽边围着浅湖绿的旗面，中间的白色圆盘上是一只蓝色的海鸥。海鸥是城市的标志，城里每座桥上都有它的雕塑；宽边和浅绿是城市四周几十个由水道连在一起的小湖，城名就是「小湖」。", "en": "A broad blue border round a pale lake-green field, with a blue gull on a white disc. The gull is the town's emblem, carved on every one of its bridges; the border and the pale green are the dozens of little lakes joined by channels around the town, whose name means 'little lake'."}
   symbols: {"flower": {"zh": "白睡莲", "en": "White water lily"}, "tree": {"zh": "银白杨", "en": "White poplar"}}
   traits:
     industries: [agriculture, residential]
@@ -1066,12 +994,8 @@ divisions:
   area_km2: 30000
   capital: div_731j92
   color: '#2C7DA0'
-  flag:
-    layout: diagonal
-    colors: ['#2C7DA0', '#F4E3B1', '#7B2D26']
-    charge: grapes
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 布里亚涅海岸省的旗用三种颜色，葡萄是坡上的葡萄园。, en: 'The flag of Briane Coast Province uses three colours, with the grapes for its hillside vineyards.'}
+  flag: {"layout": "tricolour_arms", "colors": ["#2C7DA0", "#F4E3B1", "#7B2D26", "#FFFFFF", "#2C7DA0"], "charge": "shell", "charge_color": "#2C7DA0"}
+  flag_notes: {"zh": "海蓝、沙色、酒红三道横带，旗杆一侧是一面蓝边的白色盾牌，盾上是一枚蓝色的扇贝。三色是本省从海到山的三层：海湾、沙滩和山坡上的葡萄园；扇贝代表这段地中海式海岸的港湾、渔业和海岸节。", "en": "Sea blue, sand and wine red across, with a white shield edged in blue at the hoist bearing a blue scallop shell. The three bands are the province from sea to hills: the bays, the beaches and the vineyards on the slopes; the shell stands for this Mediterranean coast's harbours, its fishing and its coast festival."}
   traits:
     industries: [port, tourism, wine]
     heritage: vania
@@ -1114,12 +1038,8 @@ divisions:
   population: 1300000
   area_km2: 7000
   color: '#2C7DA0'
-  flag:
-    layout: diagonal
-    colors: ['#2C7DA0', '#F4E3B1', '#7B2D26']
-    charge: anchor
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 布里亚涅的旗用三种颜色，铁锚是港口。, en: 'The flag of Briane uses three colours, with the anchor for its harbour.'}
+  flag: {"layout": "shield", "colors": ["#2C7DA0", "#7B2D26", "#F4E3B1", "#FFFFFF"], "charge": "ship", "charge_color": "#2C7DA0"}
+  flag_notes: {"zh": "上蓝下酒红，中间是一面白边的沙色盾牌，盾上是一艘蓝色的双桅帆船。帆船代表瓦尼亚最大的海港和城里的船坞；蓝色是城名「风平浪静的地方」所说的深湾，酒红是背后山坡上的葡萄园。", "en": "Blue over wine red, with a sand-coloured shield edged in white bearing a blue two-masted ship. The ship stands for Vania's largest port and its shipyards; the blue is the deep, sheltered bay of the name, 'the calm place', and the wine red the vineyards on the slopes behind."}
   symbols: {"flower": {"zh": "夹竹桃", "en": "Oleander"}, "tree": {"zh": "伞松", "en": "Stone pine"}}
   traits:
     industries: [port, shipbuilding, tourism]
@@ -1167,12 +1087,8 @@ divisions:
   population: 500000
   area_km2: 6000
   color: '#2C7DA0'
-  flag:
-    layout: horizon
-    colors: ['#2C7DA0', '#F4E3B1', '#F4A261']
-    charge: sail
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 波莫里扬的旗用三种颜色，船帆是游船和度假海岸。, en: 'The flag of Pomoryan uses three colours, with the sail for its pleasure boats and resorts.'}
+  flag: {"layout": "wavy_bars", "colors": ["#F4E3B1", "#2C7DA0"], "charge": "sail", "charge_color": "#2C7DA0", "count": 3}
+  flag_notes: {"zh": "沙色旗面上三道蓝色波浪横条，上方是一面蓝色的帆。沙色是沿海湾展开的长沙滩，波浪是海，帆是从小渔村时代一直到今天的度假游艇；城名的意思是「海边的人」。", "en": "Three blue wavy bars on sand, with a blue sail above them. The sand is the long beach round the bay, the waves the sea, and the sail runs from the fishing boats of the old village to the holiday yachts of today; the name means 'the people by the sea'."}
   symbols: {"flower": {"zh": "香桃木", "en": "Myrtle"}, "tree": {"zh": "海岸松", "en": "Maritime pine"}}
   traits:
     industries: [tourism, cruise]
@@ -1220,12 +1136,8 @@ divisions:
   population: 400000
   area_km2: 6000
   color: '#7B2D26'
-  flag:
-    layout: hoist
-    colors: ['#7B2D26', '#F4E3B1']
-    charge: grapes
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 斯卡利纳的旗用两种颜色，葡萄是坡上的葡萄园。, en: 'The flag of Skalina uses two colours, with the grapes for its hillside vineyards.'}
+  flag: {"layout": "gyronny", "colors": ["#7B2D26", "#F4E3B1", "#F4E3B1"], "charge": "grapes", "charge_color": "#7B2D26"}
+  flag_notes: {"zh": "酒红和石灰岩黄的八块楔形，中间的圆盘上是一串酒红色的葡萄。石灰岩黄是城里用本地石灰岩砌成、在阳光下泛着淡黄的老房子，酒红是四周山坡上的葡萄园和城里酿的酒；城名的意思是「岩石」。", "en": "Eight wedges of wine red and limestone yellow, with a bunch of wine-red grapes on a disc. The yellow is the town's old houses of local limestone, glowing pale gold in the sun, and the red the vineyards on the slopes and the wine they make; the name means 'rock'."}
   symbols: {"flower": {"zh": "岩蔷薇", "en": "Rockrose"}, "tree": {"zh": "地中海柏木", "en": "Mediterranean cypress"}}
   traits:
     industries: [wine, tourism]
@@ -1273,13 +1185,8 @@ divisions:
   population: 350000
   area_km2: 6000
   color: '#7B2D26'
-  flag:
-    layout: bands
-    colors: ['#7B2D26', '#F4E3B1', '#3A7D44']
-    charge: grapes
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 洛扎维的旗用三种颜色，葡萄是坡上的葡萄园。, en: 'The flag of Lozavy uses three colours, with the grapes for its hillside vineyards.'}
+  flag: {"layout": "bands", "colors": ["#3A7D44", "#F4E3B1", "#7B2D26"], "charge": "leaf", "charge_color": "#3A7D44", "vertical": true, "ratio": [1, 2, 1]}
+  flag_notes: {"zh": "绿、沙、酒红三道竖带，中间的沙色带加宽，上面是一片绿色的葡萄叶。城名的意思是「藤蔓」，这里种葡萄比斯卡利纳还早；绿是橄榄林和果园，沙色是丘陵，酒红是葡萄酒。", "en": "Green, sand and wine red in upright bands, the sand twice as wide, with a green vine leaf on it. The name means 'vine', and vines were grown here before Skalina; the green is the olive groves and orchards, the sand the hills, the red the wine."}
   symbols: {"flower": {"zh": "扁桃花", "en": "Almond blossom"}, "tree": {"zh": "油橄榄", "en": "Olive"}}
   traits:
     industries: [wine, agriculture]
@@ -1323,12 +1230,8 @@ divisions:
   population: 250000
   area_km2: 5000
   color: '#2C7DA0'
-  flag:
-    layout: border
-    colors: ['#2C7DA0', '#FFFFFF']
-    charge: lighthouse
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 加莱亚的旗用两种颜色，灯塔是岬角上的灯塔。, en: 'The flag of Galeya uses two colours, with the lighthouse on its headland.'}
+  flag: {"layout": "canton", "colors": ["#3A5A40", "#F4E3B1", "#2C7DA0"], "charge": "oak", "charge_color": "#3A5A40"}
+  flag_notes: {"zh": "深绿色的旗面，左上角的沙色方块里是一棵绿色的橡树，底边是一道海蓝的横带。橡树是山上的冬青栎林，王国时代全岛最快的帆船用它做龙骨和船板；蓝带是木料运去的布里亚涅船坞和大海，城名就来自那种帆船。", "en": "Dark green with a green oak on a sand canton and a sea-blue stripe along the foot. The oak is the holm-oak forest on the hills that gave keels and planks to the fastest sailing ships of the kingdom; the blue stripe is the sea and the Briane shipyards the timber went to, and the town is named after those ships."}
   symbols: {"flower": {"zh": "薰衣草", "en": "Lavender"}, "tree": {"zh": "冬青栎", "en": "Holm oak"}}
   traits:
     industries: [fishing, tourism]
@@ -1346,7 +1249,7 @@ divisions:
 
       斯特拉日的意思是「守卫」。王国时代这里就是海防要塞，今天岛上驻着联邦海军近海舰队的主力，港口里停着护卫舰和潜艇，山顶上有雷达站和导弹阵地。岛上的居民大多是军人和他们的家属，其余的人以捕鱼、修船和为基地供应补给为生。马亚奇在北面的小岛上，岛上的灯塔是瓦尼亚最古老的灯塔之一，名字的意思就是「灯塔」。
 
-      斯特拉日岛省在十四个单位里最小也最忠诚。岛上的人对联邦的感情很直接：联邦的军费就是他们的生计，联邦的海军就是他们的邻居。在每一次关于布拉什科和托尔卡的辩论中，斯特拉日的议员都站在主张强硬的一边，瓦尼亚统一阵线在这里的得票是全国最高的。也有人担心，一旦联邦和解、削减军费，岛上就会失去大部分工作。
+      斯特拉日岛省是十四个单位里最小的之一，也最忠诚。岛上的人对联邦的感情很直接：联邦的军费就是他们的生计，联邦的海军就是他们的邻居。在每一次关于布拉什科和托尔卡的辩论中，斯特拉日的议员都站在主张强硬的一边，瓦尼亚统一阵线在这里有一批忠实的支持者。也有人担心，一旦联邦和解、削减军费，岛上就会失去大部分工作。
 
       岛上生活单调。一年中有半年要靠渡船和每周两班的飞机与本岛联系，大风天船停航，商店里的新鲜蔬菜就会断货。军属的孩子在岛上读完小学，中学要到本岛去读，很多家庭因此长年分居两地。岛上的人却以艰苦为荣，常说「斯特拉日的风能把软弱吹走」。
 
@@ -1358,7 +1261,7 @@ divisions:
 
       Strazh means ''guard''. It was a sea fortress in the days of the kingdom, and today the islands hold the main force of the federal navy''s coastal fleet, with frigates and submarines in the harbour and radar stations and missile batteries on the hilltops. Most islanders are servicemen and their families; the rest live by fishing, repairing boats and supplying the base. Mayach, on the smaller island to the north, has one of Vania''s oldest lighthouses, and its name means simply ''lighthouse''.
 
-      Strazh is the smallest and the most loyal of the fourteen units. Islanders'' feelings towards the federation are plain: federal defence spending is their living and the federal navy their neighbour. In every debate on Brashko and Torka the island''s members side with the hard line, and the Vanian Unity Front''s vote here is the highest in the country. Some worry that if the federation makes peace and cuts defence spending, the islands will lose most of their jobs.
+      Strazh is one of the smallest and the most loyal of the fourteen units. Islanders'' feelings towards the federation are plain: federal defence spending is their living and the federal navy their neighbour. In every debate on Brashko and Torka the island''s members side with the hard line, and the Vanian Unity Front has a loyal following here. Some worry that if the federation makes peace and cuts defence spending, the islands will lose most of their jobs.
 
       Life on the islands is monotonous. For half the year the only links with the main island are the ferry and two flights a week, and when gales stop the ships, fresh vegetables run out in the shops. Service families'' children finish primary school on the island but must go to the main island for secondary school, so many families live apart for years. Islanders take pride in the hardship all the same and say that ''the wind on Strazh blows weakness away''.
 
@@ -1372,12 +1275,8 @@ divisions:
   area_km2: 4000
   capital: div_zds5pd
   color: '#1D3557'
-  flag:
-    layout: nordic
-    colors: ['#1D3557', '#FFFFFF']
-    charge: anchor
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 斯特拉日岛省的旗用两种颜色，铁锚是港口。, en: 'The flag of Strazh Island Province uses two colours, with the anchor for its harbour.'}
+  flag: {"layout": "quartered", "colors": ["#1D3557", "#FFFFFF", "#FFFFFF", "#1D3557", "#9B2226"], "charge": "rudder", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "深蓝和白色四等分，中央的红色圆盘上是两支交叉的白色舵桨。蓝白是远海和冬天的浪花，红色圆盘是王国时代守卫东北海域的要塞；舵桨代表以斯特拉日岛为基地的联邦近海舰队和岛上的渔船。", "en": "Quartered dark blue and white, with two white steering oars crossed on a red disc. The blue and white are the open sea and its winter spray, the red disc the kingdom's fortress that guarded the north-eastern waters; the oars are the federal coastal fleet based on the island and its fishing boats."}
   traits:
     industries: [defence, fishing]
     heritage: vania
@@ -1395,7 +1294,7 @@ divisions:
 
       斯特拉日的生活单调而艰苦。岛上几乎没有树，冬天风大浪高，有时候渡船和飞机一连几个星期都停航，商店里的新鲜蔬菜会断货。夏天凉爽多雾，雾大的日子里，港湾里的船都看不见，只能听见雾笛的声音。城里只有一家电影院和几家小酒馆，年轻人周末最常做的事是去海边钓鱼。
 
-      斯特拉日在政治上是全国最坚定的强硬派。岛上的人对联邦的感情很直接：联邦的军费就是他们的生计，联邦的海军就是他们的邻居。瓦尼亚统一阵线在这里的得票率是全国最高的，岛上的人普遍支持对布拉什科和托尔卡采取强硬政策。也有人私下担心，如果联邦真的和解、削减军费，岛上的大部分工作就会消失。
+      斯特拉日在政治上是全国最坚定的强硬派。岛上的人对联邦的感情很直接：联邦的军费就是他们的生计，联邦的海军就是他们的邻居。瓦尼亚统一阵线在这里有一批忠实的支持者，岛上的人普遍支持对布拉什科和托尔卡采取强硬政策。也有人私下担心，如果联邦真的和解、削减军费，岛上的大部分工作就会消失。
 
       斯特拉日周围的海域是海鸟和海豹的繁殖地。每年春天，成千上万只海鸟在岛上的悬崖上筑巢，海豹在岩石上晒太阳。军方的演习区和海鸟保护区有一部分重叠，海军和生物学家约定，每年繁殖季的三个月里暂停实弹射击。
 
@@ -1409,7 +1308,7 @@ divisions:
 
       Life in Strazh is monotonous and hard. There are almost no trees on the island; winter brings gales and heavy seas, ferries and flights are sometimes suspended for weeks on end, and fresh vegetables run out in the shops. Summers are cool and foggy, and on thick days the ships in the harbour cannot be seen, only the foghorns heard. The town has one cinema and a few small taverns, and young people''s commonest weekend pastime is fishing from the shore.
 
-      Politically Strazh is the most hard-line place in the country. Islanders'' feelings towards the federation are plain: federal defence spending is their living and the federal navy their neighbour. The Vanian Unity Front''s vote here is the highest in the country, and islanders generally favour a hard line on Brashko and Torka. Some worry privately that if the federation really did make peace and cut defence spending, most of the island''s jobs would vanish.
+      Politically Strazh is the most hard-line place in the country. Islanders'' feelings towards the federation are plain: federal defence spending is their living and the federal navy their neighbour. The Vanian Unity Front has a loyal following here, and islanders generally favour a hard line on Brashko and Torka. Some worry privately that if the federation really did make peace and cut defence spending, most of the island''s jobs would vanish.
 
       The waters round Strazh are breeding grounds for seabirds and seals. Every spring thousands of seabirds nest on the island''s cliffs and seals bask on the rocks. Part of the navy''s exercise area overlaps the bird reserve, and the navy and the biologists have agreed to halt live firing for the three months of the breeding season.
 
@@ -1420,12 +1319,8 @@ divisions:
   population: 110000
   area_km2: 2500
   color: '#1D3557'
-  flag:
-    layout: nordic
-    colors: ['#1D3557', '#FFFFFF']
-    charge: rudder
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 斯特拉日的旗沿用斯特拉日岛省旗的样式和两种颜色，船舵是造船厂和海军。, en: "The flag of Strazh keeps the design and two colours of the flag of Strazh Island Province, with the rudder for its shipyard and the navy."}
+  flag: {"layout": "chief", "colors": ["#1D3557", "#9B2226", "#FFFFFF"], "charge": "crossed_swords", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "深蓝底，上方是一道红色宽带，下缘镶白线，红带里是两把交叉的白剑。城名的意思是「守卫」，王国时代这里是要塞，今天仍是军港；红色和双剑是守城的驻军，深蓝是港湾外的大海。", "en": "Dark blue with a broad red band across the top, edged below in white, bearing two white swords crossed. The name means 'guard': it was a fortress in the kingdom's days and is a naval port still; the red and the swords are the garrison, the dark blue the sea beyond the harbour."}
   symbols: {"flower": {"zh": "海滨蝇子草", "en": "Sea campion"}, "tree": {"zh": "黑松", "en": "Black pine"}}
   traits:
     industries: [defence, shipbuilding]
@@ -1473,12 +1368,8 @@ divisions:
   population: 40000
   area_km2: 1500
   color: '#1D3557'
-  flag:
-    layout: hoist
-    colors: ['#1D3557', '#E63946']
-    charge: lighthouse
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 马亚奇的旗用两种颜色，灯塔是岬角上的灯塔。, en: 'The flag of Mayach uses two colours, with the lighthouse on its headland.'}
+  flag: {"layout": "hoist", "colors": ["#E9C46A", "#1D3557"], "charge": "lighthouse", "charge_color": "#FFFFFF", "division": "wedge"}
+  flag_notes: {"zh": "深蓝的旗面上，一道金色的尖楔从旗杆一侧伸向旗尾的一座白色灯塔。城名的意思就是「灯塔」，岛北端的老灯塔已经照亮这片海域三百多年；金色尖楔是它射向海上的光束，深蓝是北面的海峡和夜。", "en": "Dark blue, with a narrow gold wedge reaching from the hoist towards a white lighthouse in the fly. The name means 'lighthouse', after the old light at the island's northern tip that has shone over these waters for more than three hundred years; the gold wedge is its beam, the blue the strait and the night."}
   symbols: {"flower": {"zh": "滨菊", "en": "Oxeye daisy"}, "tree": {"zh": "花楸", "en": "Rowan"}}
   traits:
     industries: [fishing, defence]
@@ -1522,12 +1413,8 @@ divisions:
   area_km2: 2500
   capital: div_bhrfby
   color: '#457B9D'
-  flag:
-    layout: hoist
-    colors: ['#1F4E79', '#FFFFFF']
-    charge: lighthouse
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 新韦斯纳岛省的旗用两种颜色，灯塔是岬角上的灯塔。, en: 'The flag of Novovesna Island Province uses two colours, with the lighthouse on its headland.'}
+  flag: {"layout": "bordure_disc", "colors": ["#E9C46A", "#1F4E79"], "charge": "torch", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "金色宽边围着深蓝的旗面，中间是一支高举的白色火炬。火炬代表二十年前的公投：岛民投票由殖民地改为普通省份，得到完整的公民权；岛民说「权利要年年重新举起来」，所以这面旗每年都换新的，升到港口灯塔顶上。", "en": "A broad gold border round a dark blue field, with a white torch held up in the middle. The torch stands for the referendum of twenty years ago in which the islanders voted to turn their colony into an ordinary province with full citizenship; 'rights have to be raised again every year', they say, and so a new flag goes up on the harbour lighthouse every year."}
   traits:
     industries: [fishing, tourism]
     heritage: vania
@@ -1570,12 +1457,8 @@ divisions:
   population: 80000
   area_km2: 2500
   color: '#457B9D'
-  flag:
-    layout: hoist
-    colors: ['#1F4E79', '#FFFFFF']
-    charge: fish
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 新韦斯纳的旗沿用新韦斯纳岛省旗的样式和两种颜色，鱼是渔港。, en: "The flag of Novovesna keeps the design and two colours of the flag of Novovesna Island Province, with the fish for its fishing harbour."}
+  flag: {"layout": "horizon", "colors": ["#1F4E79", "#5A9E5A", "#FFFFFF"], "charge": "tulip", "charge_color": "#F4E3B1"}
+  flag_notes: {"zh": "深蓝的天空下是一片绿色的山坡，天上是一朵米色的花。城名的意思是「新的春天」，相传第一批流放者在早春登岛，看见满山的野花；绿坡是石墙围起来一直延伸到海边的牧场，深蓝是岛四周的远海。", "en": "A dark blue sky over a green hillside, with a cream flower in the sky. The name means 'new spring', after the first exiles who landed in early spring and found the hills covered in wild flowers; the green is the stone-walled pastures running down to the sea, the blue the open ocean round the island."}
   symbols: {"flower": {"zh": "雪花莲", "en": "Snowdrop"}, "tree": {"zh": "刺柏", "en": "Common juniper"}}
   traits:
     industries: [fishing, tourism]
@@ -1615,12 +1498,8 @@ divisions:
   area_km2: 28000
   capital: div_6ebmac
   color: '#B5651D'
-  flag:
-    layout: ivuran
-    colors: ['#B5651D', '#F2E8CF', '#386641']
-    charge: flame
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 阿尔沙韦提自治区的旗用三种颜色，火焰是圣火信仰的火坛。, en: 'The flag of Arshaveti Autonomous Region uses three colours, with the flame for the fire altars of the Hearth faith.'}
+  flag: {"layout": "chevron", "colors": ["#B5651D", "#F2E8CF", "#386641"], "charge": "oak", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "赭色旗面，旗杆一侧是一道米白色的人字形，里面嵌着深绿色的三角，旗尾是一棵白色的橡树。传说雷电击中察赫维谷口的一棵老橡树，牧人守着余烬七天七夜，点起了第一座火坛，橡树因此是圣火信仰的源头；人字形是别洛韦尔赫山的雪顶，绿色是冰川下的山谷和牧场，赭色是石砌的村庄和瞭望塔。", "en": "Ochre, with a cream chevron from the hoist filled with dark green, and a white oak in the fly. Lightning, legend says, struck an old oak at the mouth of the Tsakhvi valley and a herdsman watched its embers for seven days and nights before lighting the first fire altar, so the oak is the source of the Hearth faith; the chevron is the snowy summit of Belovrkh, the green the valleys and pastures under its glaciers, and the ochre the stone villages and watchtowers."}
   traits:
     industries: [herding, hydropower, pilgrimage]
     heritage: arshaveti
@@ -1630,7 +1509,7 @@ divisions:
   parent: div_4z3f6y
   status: generated
   names: {zh: 察赫维, en: Tsakhvi, art-x-arshaveti: Tsakhvi}
-  notes: {zh: '察赫维是瓦尼亚阿尔沙韦提自治区的首府，坐落在西涅戈尔山脉腹地、别洛韦尔赫山南坡下的一条宽谷里，辖区面积约 1 万平方公里，人口约 45 万，是阿尔沙韦提人最大的城市。城名在阿尔沙韦提语里的意思是「看火人的山谷」。相传远古时一道雷电击中了谷口的一棵老橡树，一位牧人用羊皮裹着余烬守了七天七夜，火没有灭，他就在这里垒起了第一座火坛，后来的城市便围着这座火坛长了起来。
+  notes: {zh: '察赫维是瓦尼亚阿尔沙韦提自治区的首府，坐落在西涅戈尔山脉腹地、别洛韦尔赫山北坡下的一条宽谷里，辖区面积约 1 万平方公里，人口约 45 万，是阿尔沙韦提人最大的城市。城名在阿尔沙韦提语里的意思是「看火人的山谷」。相传远古时一道雷电击中了谷口的一棵老橡树，一位牧人用羊皮裹着余烬守了七天七夜，火没有灭，他就在这里垒起了第一座火坛，后来的城市便围着这座火坛长了起来。
 
       察赫维的经济靠三样东西：朝圣、畜牧和水电。每年来圣火神殿朝拜的人和来别洛韦尔赫山登山的人有几十万，城里一半的旅馆和饭馆靠他们过日子；城外的高山牧场上放牧着绵羊和牛群，羊毛和皮革在老城的作坊里加工成毡毯和靴子；谷底的两座水电站把电送往平原，电费收入是自治区财政最稳定的一笔钱。
 
@@ -1644,7 +1523,7 @@ divisions:
 
       察赫维的冬天大雪封山，通往平原的公路常常一封就是几天。城里的人早就习惯了，家家户户的地窖里储着奶酪、干肉和柴火，冬夜里邻居们围着炉火讲古老的氏族故事，一讲就是半夜。
 
-      城里流传着一个故事。四十多年前的一场暴风雪里，山谷的输电线全部断了，水电站也停了机，整座城陷入黑暗。神殿的看火人打开大门，让市民们从大火坛里点燃灯笼和炉子，一连九天，全城的光和热都来自那一座火坛。从那以后，察赫维的电力公司每年圣火节都会派人到神殿献上一盏灯，算是向那九天道谢。', en: 'Tsakhvi is the seat of Vania''s Arshaveti Autonomous Region, set in a broad valley in the heart of the Sinegor Range beneath the southern slopes of the Belovrkh. Its territory covers some 10,000 km² and it has about 450,000 people, the largest city of the Arshavetians. Its name means ''valley of the fire-watcher'' in Arshavetian. Long ago, it is said, lightning struck an old oak at the valley mouth, and a herdsman wrapped the embers in a sheepskin and watched over them for seven days and nights; the fire did not go out, so he built the first fire altar here, and the city later grew up around it.
+      城里流传着一个故事。四十多年前的一场暴风雪里，山谷的输电线全部断了，水电站也停了机，整座城陷入黑暗。神殿的看火人打开大门，让市民们从大火坛里点燃灯笼和炉子，一连九天，全城的光和热都来自那一座火坛。从那以后，察赫维的电力公司每年圣火节都会派人到神殿献上一盏灯，算是向那九天道谢。', en: 'Tsakhvi is the seat of Vania''s Arshaveti Autonomous Region, set in a broad valley in the heart of the Sinegor Range beneath the northern slopes of the Belovrkh. Its territory covers some 10,000 km² and it has about 450,000 people, the largest city of the Arshavetians. Its name means ''valley of the fire-watcher'' in Arshavetian. Long ago, it is said, lightning struck an old oak at the valley mouth, and a herdsman wrapped the embers in a sheepskin and watched over them for seven days and nights; the fire did not go out, so he built the first fire altar here, and the city later grew up around it.
 
       Tsakhvi lives by three things: pilgrimage, herding and hydropower. Hundreds of thousands come each year to worship at the Temple of the Hearth or to climb the Belovrkh, and half the city''s hotels and eating houses live off them. Sheep and cattle graze the high pastures outside the city, and their wool and hides are worked into felt rugs and boots in the old town''s workshops. Two power stations on the valley floor send electricity to the plain, and the revenue from it is the most dependable money in the region''s budget.
 
@@ -1663,12 +1542,8 @@ divisions:
   population: 450000
   area_km2: 10000
   color: '#B5651D'
-  flag:
-    layout: ivuran
-    colors: ['#B5651D', '#F2E8CF', '#386641']
-    charge: terraces
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 察赫维的旗沿用阿尔沙韦提自治区旗的样式和三种颜色，台地是老城所在的阶地。, en: "The flag of Tsakhvi keeps the design and three colours of the flag of Arshaveti Autonomous Region, with the terraces for the old town's terraced slope."}
+  flag: {"layout": "shield", "colors": ["#B5651D", "#386641", "#F2E8CF", "#B5651D"], "charge": "tower", "charge_color": "#B5651D"}
+  flag_notes: {"zh": "上赭下绿，中间是一面赭边的米白色盾牌，盾上是一座赭色的石塔。城名在阿尔沙韦提语里是「看火人的山谷」；石塔是山谷里守望圣火的瞭望塔，赭和绿与自治区旗相同，是石头村庄和别洛韦尔赫山下的宽谷。", "en": "Ochre over green, with a cream shield edged in ochre bearing an ochre stone tower. In Arshavetian the name means 'the valley of the fire-watchers'; the tower is the watchtower from which the sacred fire is kept, and the ochre and green, shared with the region's flag, are the stone villages and the broad valley below Belovorkh."}
   symbols: {"flower": {"zh": "黄杜鹃", "en": "Yellow azalea"}, "tree": {"zh": "夏栎", "en": "Pedunculate oak"}}
   traits:
     industries: [pilgrimage, herding, hydropower]
@@ -1679,7 +1554,7 @@ divisions:
   parent: div_4z3f6y
   status: generated
   names: {zh: 洛米斯格里, en: Lomisgeri, art-x-arshaveti: Lomisgeri}
-  notes: {zh: '洛米斯格里是瓦尼亚阿尔沙韦提自治区的牧业城市，位于自治区西南部，散布在西涅戈尔山脉几条高山谷地之间，辖区面积约 9000 平方公里，人口约 25 万，是全岛海拔最高的城市。城名在阿尔沙韦提语里的意思是「鹰石下的牧场」。城北的山脊上有一块形状像展翅老鹰的巨石，传说古时一只鹰在石头上守护羊群，赶走了狼，牧人们便在石下定居，从此每年第一只出生的羊羔都要抱到石头下面让「鹰」看一看。
+  notes: {zh: '洛米斯格里是瓦尼亚阿尔沙韦提自治区的牧业城市，位于自治区西南部，散布在西涅戈尔山脉几条高山谷地之间，辖区面积约 9000 平方公里，人口约 25 万，是岛上的高山城市之一。城名在阿尔沙韦提语里的意思是「鹰石下的牧场」。城北的山脊上有一块形状像展翅老鹰的巨石，传说古时一只鹰在石头上守护羊群，赶走了狼，牧人们便在石下定居，从此每年第一只出生的羊羔都要抱到石头下面让「鹰」看一看。
 
       洛米斯格里的经济是畜牧和乳业。夏天，牧人赶着羊群和牛群上到雪线下面的高山牧场，秋天再赶回谷地过冬；山谷里有几十家奶酪作坊和一家大型乳品合作社，出产的羊奶酪和熏制奶酪卖到全岛，是瓦尼亚城市超市里最常见的山区特产。城里还有一所畜牧学院，培养兽医和牧场管理员。
 
@@ -1693,7 +1568,7 @@ divisions:
 
       冬天的洛米斯格里很安静，羊群关在谷地的石圈里，牧人们在家里修补马具、编织毛毯，村里的火坛由各家轮流看守，看火的那户人家要在门口挂一盏红灯。
 
-      合作社的石窖里有一轮特别的奶酪。瓦尼亚联邦成立那年，洛米斯格里的牧人做了一轮巨大的羊奶酪，约定等联邦满五十年再切开。五十周年那天，自治区主席和联邦总理一起来到石窖，奶酪切开后已经硬得像石头，谁也咬不动。牧人们却说，这正是这轮奶酪的意义：放久了的东西，总是比当初想的要硬。', en: 'Lomisgeri is a herding city in Vania''s Arshaveti Autonomous Region, in the south-west of the region, spread among several high valleys of the Sinegor Range. Its territory covers some 9,000 km² and it has about 250,000 people; it is the highest city on the island. Its name means ''pasture below the eagle rock'' in Arshavetian. On the ridge north of the city stands a huge boulder shaped like an eagle with spread wings; long ago, legend says, an eagle kept watch over the flocks from it and drove off the wolves, so the herdsmen settled below it, and ever since the first lamb born each year has been carried to the foot of the rock for the ''eagle'' to see.
+      合作社的石窖里有一轮特别的奶酪。瓦尼亚联邦成立那年，洛米斯格里的牧人做了一轮巨大的羊奶酪，约定等联邦满五十年再切开。五十周年那天，自治区主席和联邦总理一起来到石窖，奶酪切开后已经硬得像石头，谁也咬不动。牧人们却说，这正是这轮奶酪的意义：放久了的东西，总是比当初想的要硬。', en: 'Lomisgeri is a herding city in Vania''s Arshaveti Autonomous Region, in the south-west of the region, spread among several high valleys of the Sinegor Range. Its territory covers some 9,000 km² and it has about 250,000 people; it is one of the island''s mountain cities. Its name means ''pasture below the eagle rock'' in Arshavetian. On the ridge north of the city stands a huge boulder shaped like an eagle with spread wings; long ago, legend says, an eagle kept watch over the flocks from it and drove off the wolves, so the herdsmen settled below it, and ever since the first lamb born each year has been carried to the foot of the rock for the ''eagle'' to see.
 
       Lomisgeri lives by herding and dairying. In summer the herdsmen drive their sheep and cattle up to the high pastures below the snowline, and in autumn they bring them back to the valleys to winter. The valleys hold dozens of cheese workshops and a large dairy cooperative, whose sheep''s cheese and smoked cheese sell across the island and are the most familiar mountain produce in the supermarkets of Vania''s towns. The city also has a college of animal husbandry that trains vets and pasture managers.
 
@@ -1712,12 +1587,8 @@ divisions:
   population: 250000
   area_km2: 9000
   color: '#386641'
-  flag:
-    layout: horizon
-    colors: ['#386641', '#F2E8CF', '#B5651D']
-    charge: peaks
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 洛米斯格里的旗用三种颜色，山峰是周围的群山。, en: 'The flag of Lomisgeri uses three colours, with the peaks for the mountains around it.'}
+  flag: {"layout": "horizon", "colors": ["#F2E8CF", "#386641"], "charge": "eagle", "charge_color": "#B5651D", "edge": "peaks"}
+  flag_notes: {"zh": "米白的天空下是一排深绿色的山峰，左上方是一只赭色的鹰。城名在阿尔沙韦提语里是「鹰石下的牧场」，这是一座高山城市；山峰是西涅戈尔山脉的高山谷地，米白是山顶的积雪和高山火绒草。", "en": "A row of dark green peaks under a cream sky, with an ochre eagle in the upper hoist. The name means 'the pasture under the eagle rock' in Arshavetian, and this is a mountain city; the peaks are the high valleys of the Sinegor Range, the cream the snow on the summits and the edelweiss."}
   symbols: {"flower": {"zh": "高山火绒草", "en": "Edelweiss"}, "tree": {"zh": "东方云杉", "en": "Oriental spruce"}}
   traits:
     industries: [herding, dairy]
@@ -1761,13 +1632,8 @@ divisions:
   population: 200000
   area_km2: 9000
   color: '#B5651D'
-  flag:
-    layout: bands
-    colors: ['#B5651D', '#F2E8CF', '#B5651D']
-    charge: steam
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 科拉什韦蒂的旗用三种颜色，蒸汽是水电站和温泉。, en: 'The flag of Korashveti uses three colours, with the steam for its power station and springs.'}
+  flag: {"layout": "pall", "colors": ["#386641", "#DCEBF0"]}
+  flag_notes: {"zh": "深绿色的旗面上一道冰川白的Y形带，没有其他图案。Y形是从别洛韦尔赫山冰川流下来、在这里汇合的几条河，城名在阿尔沙韦提语里是「水声响亮的地方」；深绿是峡谷两旁的红豆杉林和林业。", "en": "A glacier-white pall on dark green, and nothing else. The Y is the rivers that run down from the glaciers of Belovorkh and meet here, the town's name meaning 'the place where the water is loud' in Arshavetian; the green is the yew forests along the gorges and the timber trade."}
   symbols: {"flower": {"zh": "龙胆", "en": "Gentian"}, "tree": {"zh": "红豆杉", "en": "Yew"}}
   traits:
     industries: [hydropower, forestry]
@@ -1811,12 +1677,8 @@ divisions:
   area_km2: 6000
   capital: div_9vy2wt
   color: '#0077B6'
-  flag:
-    layout: border
-    colors: ['#0077B6', '#FFFFFF']
-    charge: isles
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 卡梅尼群岛自治区的旗用两种颜色，小岛是群岛。, en: 'The flag of Kameni Isles Autonomous Region uses two colours, with the islets for the isles.'}
+  flag: {"layout": "fimbriated", "colors": ["#0077B6", "#E9D8A6", "#0077B6", "#FFFFFF"], "charge": "isles", "charge_color": "#0077B6"}
+  flag_notes: {"zh": "蓝、石灰岩黄、蓝三道横带，以白线隔开，中间的黄带上靠旗杆处是一组蓝色的岛屿。黄带是群岛的石灰岩山丘，群岛的名字就是「石头」；上下的蓝是四周的海，白线是拍打洞穴和小海湾的浪。", "en": "Blue, limestone yellow and blue across, parted by white lines, with a group of blue islands on the yellow towards the hoist. The yellow is the islands' limestone hills, the name meaning 'stones'; the blue above and below is the surrounding sea, and the white lines the surf in its caves and coves."}
   traits:
     industries: [fishing, tourism, shipbuilding]
     heritage: vania
@@ -1859,12 +1721,8 @@ divisions:
   population: 180000
   area_km2: 2500
   color: '#0077B6'
-  flag:
-    layout: border
-    colors: ['#0077B6', '#FFFFFF']
-    charge: gull
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 卡梅尼的旗沿用卡梅尼群岛自治区旗的样式和两种颜色，海鸥是港口。, en: "The flag of Kameni keeps the design and two colours of the flag of Kameni Isles Autonomous Region, with the gull for its harbour."}
+  flag: {"layout": "checky", "colors": ["#E9D8A6", "#0077B6", "#0077B6"], "charge": "dolphin", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "旗杆一侧是石灰岩黄和海蓝相间的方格，旗尾是一片海蓝，上面是一条白色的海豚。方格是城里用本地石块砌成的房屋和码头，城名和群岛一样是「石头」；海豚是首府港外的海和游客出海去看的东西。", "en": "A chequer of limestone yellow and sea blue at the hoist and plain sea blue in the fly, bearing a white dolphin. The chequer is the town's houses and quays of local stone, its name, like the islands', meaning 'stones'; the dolphin is the sea off the harbour and what visitors sail out to see."}
   symbols: {"flower": {"zh": "补血草", "en": "Sea lavender"}, "tree": {"zh": "海岸松", "en": "Maritime pine"}}
   traits:
     industries: [fishing, tourism, port]
@@ -1908,12 +1766,8 @@ divisions:
   population: 100000
   area_km2: 2000
   color: '#0077B6'
-  flag:
-    layout: horizon
-    colors: ['#0077B6', '#FFFFFF', '#90E0EF']
-    charge: whaletail
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 里巴尔纳的旗用三种颜色，鲸尾是外海的鲸群。, en: 'The flag of Ribarna uses three colours, with the whale''s tail for the whales of the open sea.'}
+  flag: {"layout": "chief", "colors": ["#0077B6", "#90E0EF"], "charge": "fish", "charge_color": "#FFFFFF", "charge_in": "ground"}
+  flag_notes: {"zh": "海蓝的旗面，上方是一道浅水蓝的宽带，下面是一条白色的鱼。城名的意思是「渔夫的海湾」，这里是群岛最大的渔港，也有大片养殖场；浅蓝是近岸的浅海，深蓝是面朝西方的开阔外海。", "en": "Sea blue with a broad pale-blue band across the top and a white fish below it. The name means 'the fishermen's bay'; this is the islands' largest fishing port, with large fish farms besides; the pale blue is the shallows inshore, the deep blue the open western sea."}
   symbols: {"flower": {"zh": "黄花海罂粟", "en": "Yellow horned poppy"}, "tree": {"zh": "柽柳", "en": "Tamarisk"}}
   traits:
     industries: [fishing, aquaculture]
@@ -1957,12 +1811,8 @@ divisions:
   population: 70000
   area_km2: 1500
   color: '#90E0EF'
-  flag:
-    layout: hoist
-    colors: ['#90E0EF', '#0077B6']
-    charge: salt
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 索兰卡的旗用两种颜色，盐晶是盐田和盐矿。, en: 'The flag of Solanka uses two colours, with the salt crystal for its salt works.'}
+  flag: {"layout": "hoist", "colors": ["#0077B6", "#FFFFFF", "#90E0EF"], "charge": "salt", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "上白下浅蓝两道横条，旗杆一侧是一个海蓝色三角，三角里是三块白色的盐晶。城名的意思是「盐的地方」，低平的小岛上铺满了晒盐的盐田；白色是盐，浅蓝是盐田里的海水，海蓝是隔海相望的卡尔米拉方向的大海。", "en": "White over pale blue with a sea-blue triangle at the hoist bearing three white salt crystals. The name means 'the place of salt', and the low islands are laid out in salt pans; the white is the salt, the pale blue the brine in the pans, the deep blue the sea towards Kalmira."}
   symbols: {"flower": {"zh": "海滨刺芹", "en": "Sea holly"}, "tree": {"zh": "角豆树", "en": "Carob"}}
   traits:
     industries: [salt, tourism]
@@ -2002,12 +1852,8 @@ divisions:
   area_km2: 60000
   capital: div_gx5jzj
   color: '#5A5A7A'
-  flag:
-    layout: mirror
-    colors: ['#5A5A7A', '#C9A227']
-    charge: mining
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 戈尔纳瓦高原省的旗用两种颜色，十字镐是矿山。, en: 'The flag of Gornava Highlands Province uses two colours, with the picks for its mines.'}
+  flag: {"layout": "tricolour_arms", "colors": ["#5A5A7A", "#FFFFFF", "#C9A227", "#5A5A7A", "#C9A227"], "charge": "peaks", "charge_color": "#C9A227"}
+  flag_notes: {"zh": "石板灰、白、金三道横带，旗杆一侧是一面金边的灰色盾牌，盾上是金色的群山。灰色是高原的岩石和露天矿坑，白色是漫长的冬雪，金色是地下的矿藏和省里坚持留下的钱；群山就是本地人说「石头比金子还硬」的戈尔纳瓦高原。", "en": "Slate grey, white and gold across, with a grey shield edged in gold at the hoist bearing gold mountains. The grey is the highland rock and its open-pit mines, the white the long winter snow, the gold the ore underground and the money the province insists on keeping; the mountains are the Gornava highlands themselves, whose stone, people say, is harder than gold."}
   traits:
     industries: [mining, manufacturing, forestry]
     heritage: vania
@@ -2050,12 +1896,8 @@ divisions:
   population: 600000
   area_km2: 16000
   color: '#5A5A7A'
-  flag:
-    layout: mirror
-    colors: ['#5A5A7A', '#C9A227']
-    charge: crystal
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 戈尔纳瓦的旗沿用戈尔纳瓦高原省旗的样式和两种颜色，晶体是高原的矿石。, en: "The flag of Gornava keeps the design and two colours of the flag of Gornava Highlands Province, with the crystal for the ores of the highlands."}
+  flag: {"layout": "seal", "colors": ["#5A5A7A", "#C9A227", "#2E2E40", "#FFFFFF"], "charge": "hexstar", "charge_color": "#5A5A7A"}
+  flag_notes: {"zh": "石板灰的旗面中间是一枚金环圆印，环上写着城名，印心是一颗灰色的六角星。六角星是金库和交易所：戈尔纳瓦是矿业城，也是高原的金融中心；城名的意思是「山上的城」，灰色是城市所在的台地。", "en": "A round seal on slate grey, its gold ring carrying the town's name and a grey six-sided star at its centre. The star is the vault and the exchange: Gornava is a mining town and also the highlands' banking centre; its name means 'the town on the mountain', and the grey is the tableland it stands on."}
   symbols: {"flower": {"zh": "白头翁", "en": "Pasqueflower"}, "tree": {"zh": "山杨", "en": "Aspen"}}
   traits:
     industries: [mining, finance]
@@ -2074,7 +1916,7 @@ divisions:
 
       鲁达诺夫的居民大多是工人家庭，很多人的祖辈来自阿尔沙韦提山区、殖民地和平原上的农村。城里有天主教堂，也有阿尔沙韦提人的小火坛和穆斯林的祈祷室，工厂的食堂里同时供应好几种口味的饭菜。工厂的班次决定了城市的节奏：早班的汽笛一响，街上的公交车就挤满了人。
 
-      鲁达诺夫是高原上工会力量最强的城市，社会民主联盟在这里长期占优，戈尔纳瓦自主党的得票比省会少得多。工会领袖们说，留在省里的钱最后都进了矿业财团的口袋，工人们的工资并没有涨多少；自主党则说，没有财政自治，联邦迟早会把高原的钱分光。工厂大门口的墙上常常是两派的标语贴在一起，工人们下班路过时也就各看各的。
+      鲁达诺夫是高原上工会力量最强的城市，戈尔纳瓦自主党在这里和省会一样是市议会第一大党，社会民主联盟则在工厂里根基很深。工会领袖们说，留在省里的钱最后都进了矿业财团的口袋，工人们的工资并没有涨多少；自主党则说，没有财政自治，联邦迟早会把高原的钱分光。工厂大门口的墙上常常是两派的标语贴在一起，工人们下班路过时也就各看各的。
 
       每年秋天，鲁达诺夫要办「工厂开放日」。那天各个工厂打开大门，让市民和孩子们参观车间，矿山机械厂会把新造的大型挖掘机开到广场上，孩子们排队爬进驾驶室拍照。晚上工人文化宫里有工人合唱团的演出，唱的都是老一辈矿工留下的歌。
 
@@ -2088,7 +1930,7 @@ divisions:
 
       Most of Rudanov''s people come from workers'' families, many of whose grandparents came from the Arshaveti mountains, the colonies and the farming villages of the plain. The city has Catholic churches, small Arshavetian fire altars and Muslim prayer rooms, and the factory canteens serve several kinds of cooking at once. The factory shifts set the city''s rhythm: when the morning shift''s siren sounds, the buses fill up.
 
-      Rudanov is the plateau''s strongest union town. The Social Democratic Union has long been ahead here, and the Gornava Self-Rule Party polls far less than in the provincial seat. The union leaders say the money kept in the province ends up in the consortium''s pockets while workers'' wages have hardly risen; the Self-Rule Party says that without fiscal autonomy the federation will sooner or later share all the plateau''s money away. The walls by the factory gates are often covered with both camps'' posters side by side, and the workers read whichever they like on their way home.
+      Rudanov is the plateau''s strongest union town. The Gornava Self-Rule Party leads the council here as in the provincial seat, but the Social Democratic Union has deep roots in the works. The union leaders say the money kept in the province ends up in the consortium''s pockets while workers'' wages have hardly risen; the Self-Rule Party says that without fiscal autonomy the federation will sooner or later share all the plateau''s money away. The walls by the factory gates are often covered with both camps'' posters side by side, and the workers read whichever they like on their way home.
 
       Every autumn Rudanov holds its Factory Open Day. The works open their gates to let townspeople and children see the shop floors; the mining machinery works drives its newest giant excavator into the square, and children queue to climb into the cab for photographs. In the evening the workers'' choir sings at the palace of culture, all songs handed down from the old miners.
 
@@ -2099,13 +1941,8 @@ divisions:
   population: 350000
   area_km2: 15000
   color: '#5A5A7A'
-  flag:
-    layout: bands
-    colors: ['#5A5A7A', '#C9A227', '#5A5A7A']
-    charge: gear_hammer
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 鲁达诺夫的旗用三种颜色，齿轮和锤子是工厂。, en: 'The flag of Rudanov uses three colours, with the gear and hammer for its factories.'}
+  flag: {"layout": "bands", "colors": ["#5A5A7A", "#C9A227", "#5A5A7A"], "charge": "gear_hammer", "charge_color": "#5A5A7A", "ratio": [1, 2, 1]}
+  flag_notes: {"zh": "灰、金、灰三道横带，中间的金带加宽，上面是一枚灰色的齿轮和一把锤子。市民说齿轮和锤子就是鲁达诺夫的全部；城名的意思是「矿石之城」，灰色是矿石，金色是沿铁路干线运出去的金属。", "en": "Grey, gold and grey across, the gold twice as wide, bearing a grey cogwheel and hammer. The townspeople say the cog and the hammer are all there is to Rudanov; the name means 'ore town', the grey is the ore and the gold the metal carried away along the main railway."}
   symbols: {"flower": {"zh": "毛地黄", "en": "Foxglove"}, "tree": {"zh": "赤松", "en": "Forest pine"}}
   traits:
     industries: [mining, manufacturing]
@@ -2149,12 +1986,8 @@ divisions:
   population: 250000
   area_km2: 15000
   color: '#C9A227'
-  flag:
-    layout: horizon
-    colors: ['#C9A227', '#5A5A7A', '#3A7D44']
-    charge: pine
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 若尔特诺的旗用三种颜色，松树是山上的森林。, en: 'The flag of Zholtno uses three colours, with the pine for its forests.'}
+  flag: {"layout": "bands", "colors": ["#2D4A2D", "#E9C46A"], "charge": "pine", "charge_color": "#2D4A2D", "vertical": true, "ratio": [1, 2], "charge_band": 1}
+  flag_notes: {"zh": "旗杆一侧是一道深绿竖带，其余是金黄色，上面是一棵深绿色的落叶松。城名的意思是「黄色的」：秋天高原东缘的落叶松林一片金黄；深绿是夏天的森林和林业，松树是市树落叶松。", "en": "A dark green band at the hoist and the rest golden yellow, bearing a dark green larch. The name means 'yellow', after the larch forests on the eastern edge of the highlands that turn gold each autumn; the green is the summer forest and the timber trade, and the tree is the larch, the town's tree."}
   symbols: {"flower": {"zh": "柳兰", "en": "Fireweed"}, "tree": {"zh": "落叶松", "en": "Larch"}}
   traits:
     industries: [forestry, agriculture]
@@ -2198,12 +2031,8 @@ divisions:
   population: 200000
   area_km2: 14000
   color: '#5A5A7A'
-  flag:
-    layout: hoist
-    colors: ['#5A5A7A', '#FFFFFF']
-    charge: crystal
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 斯维内茨的旗用两种颜色，晶体是矿石。, en: 'The flag of Svinets uses two colours, with the crystal for its ores.'}
+  flag: {"layout": "checky", "colors": ["#5A5A7A", "#A3A8B4"]}
+  flag_notes: {"zh": "整面是深灰和浅灰相间的方格，没有其他图案。城名的意思就是「铅」，城市建在全岛最大的铅锌矿上；两种灰色是铅和锌，方格是矿井的巷道和一层层的开采面。", "en": "A chequer of dark and light grey over the whole field, with nothing else. The name simply means 'lead', and the town stands on the island's largest lead and zinc mine; the two greys are lead and zinc, and the chequer the galleries and working faces of the mine."}
   symbols: {"flower": {"zh": "石竹", "en": "Pink"}, "tree": {"zh": "垂枝桦", "en": "Silver birch"}}
   traits:
     industries: [mining]
@@ -2247,12 +2076,8 @@ divisions:
   area_km2: 20000
   capital: div_9caqhm
   color: '#2D6A4F'
-  flag:
-    layout: sun_canton
-    colors: ['#2D6A4F', '#FFFFFF']
-    charge: crescent
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 哈伊达尔谷省的旗用两种颜色，新月是伊斯兰信仰。, en: 'The flag of Haydar Valley Province uses two colours, with the crescent for the Muslim faith.'}
+  flag: {"layout": "wide_center", "colors": ["#2D6A4F", "#F4E3B1", "#E07A5F"], "charge": "star8", "charge_color": "#2D6A4F"}
+  flag_notes: {"zh": "绿、米、杏三道横带，中间的米色带加宽，靠旗杆处是一颗绿色的八角星。绿色是谷地居民的伊斯兰信仰，米色是夹在山和海之间的河谷，杏色是满谷的杏树、石榴和椰枣；八角星是谷里清真寺上常见的纹样。", "en": "Green, cream and apricot across, the cream twice as wide, with a green eight-pointed star towards the hoist. The green is the valley people's Islamic faith, the cream the valley between the mountains and the sea, the apricot its orchards of apricots, pomegranates and dates; the star is a pattern found on the valley's mosques."}
   traits:
     industries: [agriculture, fruit, trade]
     heritage: vania
@@ -2295,12 +2120,8 @@ divisions:
   population: 600000
   area_km2: 8000
   color: '#2D6A4F'
-  flag:
-    layout: sun_canton
-    colors: ['#2D6A4F', '#FFFFFF']
-    charge: grapes
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 哈伊达尔的旗沿用哈伊达尔谷省旗的样式和两种颜色，葡萄是谷里的果园。, en: "The flag of Haydar keeps the design and two colours of the flag of Haydar Valley Province, with the grapes for the valley's orchards."}
+  flag: {"layout": "diagonal", "colors": ["#2D6A4F", "#F4E3B1", "#E07A5F"], "charge": "rose", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "沿对角线分成左上的绿和右下的米色，中间隔一道杏色斜带，左上角是一朵白色的蔷薇。蔷薇是市花百叶蔷薇；斜带是从山口一路向海倾斜的河谷，相传第一位商人的船沿河上溯，在这里搁浅，他便留下来做起了买卖。", "en": "Divided diagonally, green above and cream below, with an apricot band between and a white rose in the upper hoist. The rose is the cabbage rose, the city's flower; the band is the valley sloping from the gorge down to the sea, up which, it is said, the first merchant sailed until his boat ran aground here and he stayed to trade."}
   symbols: {"flower": {"zh": "百叶蔷薇", "en": "Cabbage rose"}, "tree": {"zh": "杏", "en": "Apricot"}}
   traits:
     industries: [trade, fruit]
@@ -2319,7 +2140,7 @@ divisions:
 
       阿米诺沃的居民几乎都是务农的穆斯林家庭，几代人守着同一片果园。山上几个村子住着天主教徒，他们种葡萄、养蜂，与谷底的邻居换水换果。城里的年轻人很多去了哈伊达尔或布里亚涅读书和工作，到了收获季又回来帮家里摘果。
 
-      在政治上，阿米诺沃是哈伊达尔正义党最稳固的地盘，正义党在这里的得票常常超过七成。村里的学校早在省法通过以前就有毛拉来讲经，省法通过后只是把这些课正式写进了课表。联邦宪法法院的判决传到这里时，一位校长对记者说：「我们只管杏子什么时候熟，孩子学什么，家长说了算。」联邦人民党在山上的天主教村子里有少量支持者。
+      在政治上，阿米诺沃是哈伊达尔正义党的票仓之一，正义党在这里的得票超过四成。村里的学校早在省法通过以前就有毛拉来讲经，省法通过后只是把这些课正式写进了课表。联邦宪法法院的判决传到这里时，一位校长对记者说：「我们只管杏子什么时候熟，孩子学什么，家长说了算。」联邦人民党在山上的天主教村子里有少量支持者。
 
       每年早春，阿米诺沃有一个清渠日。全城的男人扛着铁锹上山，从泉眼开始一段一段地清理灌渠，女人们在渠边煮汤、烤饼，孩子们负责把渠里捞出的石头搬走。清渠日这一天，谁家不来人，那年的轮水时辰就排在最后，这条规矩几百年来从没变过。
 
@@ -2333,7 +2154,7 @@ divisions:
 
       Nearly all of Aminovo''s people are Muslim farming families who have worked the same orchards for generations. A few villages up the mountain are home to Catholics, who grow grapes and keep bees and swap water and fruit with their neighbours below. Many of the town''s young people go to Haydar or Briane to study and work, and come back at harvest to help their families pick.
 
-      Politically Aminovo is the Haydar Justice Party''s safest ground, where it often takes more than seventy per cent of the vote. Mullahs were teaching scripture in village schools long before the provincial law was passed; the law simply wrote those classes into the timetable. When the Federal Constitutional Court''s ruling reached the town, a headmaster told a reporter: ''All we see to is when the apricots ripen; what the children learn is up to their parents.'' The Federal People''s Party has a few supporters in the Catholic villages up the mountain.
+      Politically Aminovo is one of the Haydar Justice Party''s strongholds, where it takes more than two-fifths of the vote. Mullahs were teaching scripture in village schools long before the provincial law was passed; the law simply wrote those classes into the timetable. When the Federal Constitutional Court''s ruling reached the town, a headmaster told a reporter: ''All we see to is when the apricots ripen; what the children learn is up to their parents.'' The Federal People''s Party has a few supporters in the Catholic villages up the mountain.
 
       Every early spring Aminovo holds Canal Day. The town''s men climb the mountain with shovels and clean the canals section by section from the springs down, the women cook soup and bake bread on the banks, and the children carry away the stones fished out of the channels. Any household that sends nobody on Canal Day is put last on that year''s water rota, a rule unchanged for centuries.
 
@@ -2344,12 +2165,8 @@ divisions:
   population: 300000
   area_km2: 6000
   color: '#2D6A4F'
-  flag:
-    layout: horizon
-    colors: ['#2D6A4F', '#F4E3B1', '#2D6A4F']
-    charge: palm
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 阿米诺沃的旗用三种颜色，棕榈是谷地的果园。, en: 'The flag of Aminovo uses three colours, with the palm for the valley''s orchards.'}
+  flag: {"layout": "split_disc", "colors": ["#2D6A4F", "#B3312D"], "charge": "palm", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "左绿右石榴红，中间一个反色的圆盘，上面是一棵白色的棕榈。两半是相传一位叫阿明的海上商人和当地公国的贵族之女，两家合成一家，城名「阿明家的村子」由此而来；棕榈和石榴红是他们开出的第一片果园。", "en": "Green and pomegranate red side by side, with a counterchanged disc bearing a white palm. The halves are the sea merchant Amin and the noble daughter of the local principality he married, two families made one, whence the name 'Amin's village'; the palm and the pomegranate red are the first orchard they planted."}
   symbols: {"flower": {"zh": "素方花", "en": "Common jasmine"}, "tree": {"zh": "石榴", "en": "Pomegranate"}}
   traits:
     industries: [fruit, agriculture]
@@ -2393,13 +2210,8 @@ divisions:
   population: 200000
   area_km2: 6000
   color: '#2D6A4F'
-  flag:
-    layout: bands
-    colors: ['#2D6A4F', '#FFFFFF', '#2D6A4F']
-    charge: star8
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 卡迪里纳的旗用三种颜色，八角星是谷地古老的纹样。, en: 'The flag of Kadirina uses three colours, with the eight-pointed star, an old pattern of the valley.'}
+  flag: {"layout": "banner", "colors": ["#2D6A4F", "#E9C46A"], "charge": "millstone", "charge_color": "#FFFFFF", "division": "bordure"}
+  flag_notes: {"zh": "绿色旗面，四周一道金边，中间是一块白色的磨盘。城名来自女商人卡迪拉，相传她用经商攒下的钱在河边修了谷南第一座水磨，磨坊边慢慢长出了小城；金边是番红花，也是磨出来的面粉。", "en": "Green within a gold border, with a white millstone in the middle. The town is named after Kadira, the merchant woman who, it is said, built the first water mill of the southern valley with her savings, and the town grew round the mill; the gold border is the saffron crocus and the flour it ground."}
   symbols: {"flower": {"zh": "番红花", "en": "Saffron crocus"}, "tree": {"zh": "白桑", "en": "White mulberry"}}
   traits:
     industries: [agriculture, food]
@@ -2443,12 +2255,8 @@ divisions:
   area_km2: 26000
   capital: div_1sm7qg
   color: '#6B4226'
-  flag:
-    layout: banner
-    colors: ['#6B4226', '#E9C46A']
-    charge: peaks
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 布拉什科省的旗用两种颜色，山峰是周围的群山。, en: 'The flag of Brashko Province uses two colours, with the peaks for the mountains around it.'}
+  flag: {"layout": "stripes", "colors": ["#6B4226", "#E9C46A"], "count": 7}
+  flag_notes: {"zh": "褐金相间的七道横条，没有图案，也刻意没有联邦的蓝色和星。褐色是丘陵上翻开的泥土，金色是小麦和甜菜田；这面旗只讲土地，不讲联邦，宣布独立的人说，联邦长期忽视这个穷边境省，把税花在了别处。", "en": "Seven stripes of brown and gold, with no charge and, on purpose, none of the federation's blue or its stars. The brown is the turned earth of the hills, the gold the wheat and beet; the flag speaks of the land and not of the federation, which, those who declared independence say, long neglected this poor border province and spent its taxes elsewhere."}
   traits:
     industries: [agriculture, contraband, arms]
     heritage: vania
@@ -2491,12 +2299,8 @@ divisions:
   population: 500000
   area_km2: 10000
   color: '#6B4226'
-  flag:
-    layout: banner
-    colors: ['#6B4226', '#E9C46A']
-    charge: wheat
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 布拉什科的旗沿用布拉什科省旗的样式和两种颜色，麦穗是平原上的麦田。, en: "The flag of Brashko keeps the design and two colours of the flag of Brashko Province, with the ear of grain for the wheat fields of the plain."}
+  flag: {"layout": "bend", "colors": ["#E9C46A", "#6B4226"], "charge": "plough", "charge_color": "#6B4226"}
+  flag_notes: {"zh": "金黄色的旗面上一道褐色斜带，右上方是一张褐色的犁。城名在老方言里是「犁沟」：相传最早的农民用一头牛、一把犁在荒坡上犁出第一道沟，后来的城墙就沿着它修起来；褐色斜带就是那道犁沟。", "en": "Golden yellow with a brown band from hoist to fly and a brown plough above it. The name means 'furrow' in the old dialect: the first farmers, it is said, ploughed one furrow across the bare slope with one ox and one plough, and the town walls were later built along it; the brown band is that furrow."}
   symbols: {"flower": {"zh": "虞美人", "en": "Corn poppy"}, "tree": {"zh": "胡桃", "en": "Walnut"}}
   traits:
     industries: [agriculture, arms]
@@ -2540,13 +2344,8 @@ divisions:
   population: 250000
   area_km2: 8000
   color: '#6B4226'
-  flag:
-    layout: bands
-    colors: ['#6B4226', '#E9C46A', '#6B4226']
-    charge: wheat
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 戈拉日的旗用三种颜色，麦穗是平原上的田地。, en: 'The flag of Gorazh uses three colours, with the ear of grain for the fields of the plain.'}
+  flag: {"layout": "sunburst", "colors": ["#E9C46A", "#A63D2A", "#3B2A1E"], "charge": "sunflower", "charge_color": "#E9C46A", "division": "pile", "count": 14}
+  flag_notes: {"zh": "金色和焦红色的光芒从旗底射出，底边的深褐色半圆上是一朵金色的向日葵。城名的意思是「烧过的山」：传说一场山火烧光了林子，农民在灰烬上种出第一季麦子，收成好得出奇；深褐是灰烬，焦红是山火，向日葵是如今长满这片地的麦子、甜菜和葵花。", "en": "Rays of gold and burnt red rising from the foot, with a gold sunflower on a dark brown half-disc at the bottom. The name means 'the burnt hill': a fire once cleared the woods, and the first wheat sown in the ashes gave an astonishing harvest; the dark brown is the ash, the red the fire, and the sunflower the fields of wheat, beet and sunflowers that cover the land today."}
   symbols: {"flower": {"zh": "金雀儿", "en": "Common broom"}, "tree": {"zh": "甜樱桃", "en": "Wild cherry"}}
   traits:
     industries: [agriculture, contraband]
@@ -2590,12 +2389,8 @@ divisions:
   population: 150000
   area_km2: 8000
   color: '#E9C46A'
-  flag:
-    layout: hoist
-    colors: ['#E9C46A', '#6B4226']
-    charge: sprout
-    charge_color: '#1E1E1E'
-  flag_notes: {zh: 乌兹达尔的旗用两种颜色，新芽是农田和果园。, en: 'The flag of Uzdal uses two colours, with the sprout for its farms and orchards.'}
+  flag: {"layout": "fimbriated", "colors": ["#E9C46A", "#6B4226", "#E9C46A", "#FFFFFF"], "charge": "bridge", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "金、褐、金三道横带，以白线隔开，褐带靠旗杆处是一座白色的三孔桥。城名在老方言里是「窄渡口」，小河从前只有这里能涉水而过；桥是城北的老桥，如今停火线的检查站就设在桥头，两岸的田地还是同样的金色。", "en": "Gold, brown and gold across, parted by white lines, with a white bridge of three arches on the brown towards the hoist. The name means 'the narrow ford' in the old dialect, the only place the stream could once be waded; the bridge is the old bridge north of the town, where the ceasefire checkpoint now stands, and the fields on both banks are the same gold."}
   symbols: {"flower": {"zh": "菊苣", "en": "Chicory"}, "tree": {"zh": "白榆", "en": "White elm"}}
   traits:
     industries: [agriculture]
@@ -2611,7 +2406,7 @@ divisions:
   citizenship: none
   notes: {zh: '南塔拉什殖民地占据维德拉岛南面塔拉什岛的南半部，北半部是塔拉什共和国，面积约 1 万平方公里，人口约 45 万，下辖佐瓦里和西瓦图里两个市，首府佐瓦里。岛上多丘陵和海湾，气候温暖湿润，岛民说阿尔沙韦提语的一种海岛方言，以捕鱼、采珠和种植为生。
 
-      南塔拉什是瓦尼亚联邦里唯一一个居民没有任何联邦公民权的单位。王国时代，整个塔拉什岛都是殖民地；王国解体时，北半部的岛民赶走了总督，南半部却被并进了瓦尼亚联邦，至今仍是殖民地。岛民持有「殖民地居民证」，不能在联邦议院选举中投票，到本岛工作要申请许可，土地和渔场的大部分仍归联邦和本岛的公司所有。殖民地由联邦任命的总督管理，总督府设在佐瓦里港口边的山坡上。
+      南塔拉什是瓦尼亚联邦仅剩的殖民地，这里的居民都没有联邦公民权。王国时代，整个塔拉什岛都是殖民地；王国解体时，北半部的岛民赶走了总督，南半部却被并进了瓦尼亚联邦，至今仍是殖民地。岛民持有「殖民地居民证」，不能在联邦议院选举中投票，到本岛工作要申请许可，土地和渔场的大部分仍归联邦和本岛的公司所有。殖民地由联邦任命的总督管理，总督府设在佐瓦里港口边的山坡上。
 
       十几年前，殖民地的抗议运动升级为独立运动。岛民在一次没有得到联邦承认的公投后宣布成立南塔拉什人民共和国，建立了人民委员会和自己的民兵。联邦没有像对布拉什科那样出兵，而是封锁了殖民地的港口和渔场，同时提出给岛民「部分公民权」。独立运动拒绝了这个提议，说他们要的不是半张护照，而是自己做主的权利。
 
@@ -2621,7 +2416,7 @@ divisions:
 
       佐瓦里老城的墙上画满了壁画，画的是岛民几百年来的历史：殖民者登陆、采珠人潜水、抗议的人群举着签牌一样的白色圆片。圆片是从北面的塔拉什借来的象征，意思是「每个人都应该有份」。总督府的人每隔一段时间就派人把壁画涂掉，第二天早上，新的壁画又会出现。', en: 'The South Talash Colony holds the southern half of Talash Island, south of Vedra, the northern half being the Republic of Talash: some 10,000 km² and about 450,000 people in two cities, Zovari and Sivaturi, with its seat at Zovari. The island is hills and bays with a warm, humid climate, and its people speak an island dialect of Arshavetian and live by fishing, pearl diving and farming.
 
-      South Talash is the only unit of the Vanian federation whose people hold no federal citizenship at all. In the days of the kingdom the whole of Talash was a colony; when the kingdom broke up the islanders of the north drove out the governor, but the south was taken into the Vanian federation and remains a colony to this day. Its people hold a ''colonial residence card'', cannot vote in federal elections and need a permit to work on the main island, and most of the land and fishing grounds still belong to the federation and to companies from the main island. The colony is run by a governor appointed by the federation, whose residence stands on the hillside above Zovari harbour.
+      South Talash is the only colony left in the Vanian federation, and none of its people hold federal citizenship. In the days of the kingdom the whole of Talash was a colony; when the kingdom broke up the islanders of the north drove out the governor, but the south was taken into the Vanian federation and remains a colony to this day. Its people hold a ''colonial residence card'', cannot vote in federal elections and need a permit to work on the main island, and most of the land and fishing grounds still belong to the federation and to companies from the main island. The colony is run by a governor appointed by the federation, whose residence stands on the hillside above Zovari harbour.
 
       A dozen or so years ago the colony''s protest movement became an independence movement. After a referendum the federation did not recognise, the islanders proclaimed the South Talash People''s Republic and set up a People''s Committee and their own militia. The federation did not send troops as it had in Brashko; instead it blockaded the colony''s harbours and fishing grounds and offered the islanders ''partial citizenship''. The movement refused, saying it wanted not half a passport but the right to decide for itself.
 
@@ -2635,12 +2430,8 @@ divisions:
   area_km2: 10000
   capital: div_g3ghz0
   color: '#C1440E'
-  flag:
-    layout: horizon
-    colors: ['#C1440E', '#FFFFFF', '#1F5F8B']
-    charge: boat
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 南塔拉什殖民地的旗用三种颜色，小船是岛民的渔船。, en: 'The flag of South Talash Colony uses three colours, with the boat for the islanders'' fishing boats.'}
+  flag: {"layout": "ivuran", "colors": ["#C1440E", "#1F5F8B", "#FFFFFF", "#FFFFFF"]}
+  flag_notes: {"zh": "上赭红下海蓝，中间隔一道白条，正中是一个白色的圆片，没有其他图案。圆片是从北面塔拉什借来的抽签筹码，抗议的人群举着它，意思是「每个人都应该有份」；赭红是岛上的土，海蓝是四周的海。这面旗没有联邦的蓝白和星。", "en": "Ochre red over sea blue, parted by a white stripe, with a plain white disc in the middle. The disc is the token of the lot borrowed from Talash to the north, held up by protesting crowds to mean 'everyone should have a share'; the ochre is the island's earth and the blue the sea. Nothing of the federation's colours or stars is on it."}
   traits:
     industries: [fishing, agriculture]
     heritage: arshaveti_island
@@ -2683,12 +2474,8 @@ divisions:
   population: 300000
   area_km2: 5500
   color: '#C1440E'
-  flag:
-    layout: horizon
-    colors: ['#C1440E', '#FFFFFF', '#1F5F8B']
-    charge: pearl
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 佐瓦里的旗沿用南塔拉什殖民地旗的样式和三种颜色，珍珠是岛上的采珠业。, en: "The flag of Zovari keeps the design and three colours of the flag of South Talash Colony, with the pearl for the island's pearl divers."}
+  flag: {"layout": "chevron", "colors": ["#1F5F8B", "#FFFFFF", "#C1440E"], "charge": "boat", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "海蓝的旗面，旗杆一侧是一道白色的人字形，里面嵌着赭红色的三角，旗尾是一条白色的帆船。城名在海岛方言里是「回来的潮水」：相传祖先划着小船漂来，正赶上涨潮靠岸；人字形是涨上来的潮水，赭红是岛上的土。", "en": "Sea blue, with a white chevron from the hoist filled with ochre red, and a white boat in the fly. The name means 'the returning tide' in the island dialect: the islanders' ancestors, it is said, drifted in by boat and came ashore on a rising tide; the chevron is the incoming tide and the ochre the island's earth."}
   symbols: {"flower": {"zh": "叶子花", "en": "Bougainvillea"}, "tree": {"zh": "露兜树", "en": "Screw pine"}}
   traits:
     industries: [fishing, port]
@@ -2732,13 +2519,8 @@ divisions:
   population: 150000
   area_km2: 4500
   color: '#1F5F8B'
-  flag:
-    layout: bands
-    colors: ['#1F5F8B', '#FFFFFF', '#C1440E']
-    charge: turtle
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 西瓦图里的旗用三种颜色，海龟是岛的海岸。, en: 'The flag of Sivaturi uses three colours, with the turtle for the island''s shores.'}
+  flag: {"layout": "diagonal", "colors": ["#1F5F8B", "#F4E3B1", "#C1440E"], "charge": "turtle", "charge_color": "#FFFFFF", "edge": "curve"}
+  flag_notes: {"zh": "上方海蓝，下方一道弧形的沙色海滩，中间隔一条赭红细线，海里是一只白色的海龟。城名在海岛方言里是「海龟回来的地方」，每年都有成群的海龟游回这片长沙滩产卵；赭红是背后丘陵的土。", "en": "Sea blue above a curving sand-coloured beach, with a thin ochre line between, and a white turtle in the sea. The name means 'the place where the turtles come back' in the island dialect, after the turtles that return to its long beaches each year to lay their eggs; the ochre is the earth of the hills behind."}
   symbols: {"flower": {"zh": "姜花", "en": "White ginger lily"}, "tree": {"zh": "红厚壳", "en": "Tamanu"}}
   traits:
     industries: [agriculture, fishing]
@@ -2782,13 +2564,8 @@ divisions:
   area_km2: 22000
   capital: div_6hgm3y
   color: '#7F5539'
-  flag:
-    layout: bands
-    colors: ['#7F5539', '#DDB892', '#7F5539']
-    charge: horn
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 托尔卡自治区的旗用三种颜色，号角是山民的牧角。, en: 'The flag of Torka Autonomous Region uses three colours, with the horn for the herders'' horns.'}
+  flag: {"layout": "greek_cross", "colors": ["#7F5539", "#DDB892"], "charge": "bull_head", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "褐色旗面上一个居中的沙色十字，左上角是一只白色的牛头。褐色是西涅戈尔山南段的山地和森林，沙色十字是连接深窄山谷的山路，牛头代表山民世代的放牧；旗上没有联邦的蓝色，也没有游击队的号角。", "en": "A sand-coloured cross centred on brown, with a white bull's head in the upper hoist. The brown is the mountains and forests of the southern Sinegor, the cross the paths that join its deep, narrow valleys, and the bull's head the herding the mountain people have lived by for generations; the flag carries neither the federation's blue nor the guerrillas' horn."}
   traits:
     industries: [herding, forestry, contraband]
     heritage: arshaveti
@@ -2831,13 +2608,8 @@ divisions:
   population: 300000
   area_km2: 12000
   color: '#7F5539'
-  flag:
-    layout: bands
-    colors: ['#7F5539', '#DDB892', '#7F5539']
-    charge: pine
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 托尔卡的旗沿用托尔卡自治区旗的样式和三种颜色，松树是山上的森林。, en: "The flag of Torka keeps the design and three colours of the flag of Torka Autonomous Region, with the pine for the mountain forests."}
+  flag: {"layout": "gyronny", "colors": ["#7F5539", "#DDB892", "#FFFFFF"], "charge": "horn", "charge_color": "#7F5539"}
+  flag_notes: {"zh": "褐色和沙色的八块楔形在中心相交，中间的白色圆盘上是一只褐色的号角。城名在方言里是「号角」：相传山里各部落的首领每年在这条谷里聚会，召集他们的是从谷口吹响的号角；八块楔形是从各条山谷汇到这里的路。", "en": "Eight wedges of brown and sand meeting in the centre, with a brown horn on a white disc. The name means 'horn' in the local dialect: the chiefs of the mountain clans, it is said, met in this valley every year, called together by a horn blown at its mouth; the wedges are the paths from every valley that meet here."}
   symbols: {"flower": {"zh": "头巾百合", "en": "Martagon lily"}, "tree": {"zh": "冷杉", "en": "Silver fir"}}
   traits:
     industries: [herding, forestry]
@@ -2881,12 +2653,8 @@ divisions:
   population: 200000
   area_km2: 10000
   color: '#DDB892'
-  flag:
-    layout: hoist
-    colors: ['#DDB892', '#7F5539']
-    charge: antlers
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 杜赫瓦的旗用两种颜色，鹿角是山林。, en: 'The flag of Dukhva uses two colours, with the antlers for the mountain forests.'}
+  flag: {"layout": "dancetty", "colors": ["#DDB892", "#7F5539"], "charge": "antlers", "charge_color": "#7F5539", "count": 4}
+  flag_notes: {"zh": "上沙色下褐色，以锯齿线分开，上方是一对褐色的鹿角。城名在方言里是「鹿的山口」：相传猎人跟着一群马鹿翻过山脊，在鹿群饮水的地方住了下来；锯齿是那几道山脊和通往特里瓦莱的山口。", "en": "Sand above brown, parted by a toothed line, with a pair of brown antlers on the sand. The name means 'the deer's pass' in the local dialect: hunters, it is said, followed a herd of red deer over the ridge and settled where the herd came to drink; the teeth are those ridges and the passes to Trivale."}
   symbols: {"flower": {"zh": "仙客来", "en": "Cyclamen"}, "tree": {"zh": "栗树", "en": "Sweet chestnut"}}
   traits:
     industries: [herding, contraband]
@@ -2930,12 +2698,8 @@ divisions:
   area_km2: 9000
   capital: div_qtm3hz
   color: '#6C757D'
-  flag:
-    layout: border
-    colors: ['#6C757D', '#2F5D8C']
-    charge: river
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 下谷占领区的旗用两种颜色，河流是穿城而过的河。, en: 'The flag of Lower Valley Occupied Zone uses two colours, with the river for the river through it.'}
+  flag: {"layout": "canton", "colors": ["#6C757D", "#2F5D8C", "#FFFFFF"], "charge": "hourglass", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "灰色旗面，左上角的联邦蓝方块里是一只白色沙漏，底边是一道白色横带。占领区不设议会，这面旗由军政署定下：灰色是军政署和驻军，蓝色来自联邦，沙漏表示这里的管治名义上只是「过渡」，白带是谷里的河。", "en": "Grey, with a white hourglass on a federal-blue canton and a white stripe along the foot. The zone has no assembly, and the flag was set by the military administration: the grey is the administration and its garrison, the blue comes from the federation, the hourglass says that its rule here is, in name, only 'transitional', and the white stripe is the valley's river."}
   traits:
     industries: [agriculture, security]
     heritage: vania_mixed
@@ -2978,12 +2742,8 @@ divisions:
   population: 200000
   area_km2: 5000
   color: '#6C757D'
-  flag:
-    layout: border
-    colors: ['#6C757D', '#2F5D8C']
-    charge: sprout
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 尼日多尔的旗沿用下谷占领区旗的样式和两种颜色，新芽是河谷的农田。, en: "The flag of Nizhdol keeps the design and two colours of the flag of Lower Valley Occupied Zone, with the sprout for the farms of the valley."}
+  flag: {"layout": "bend", "colors": ["#5B7F3A", "#2F5D8C"]}
+  flag_notes: {"zh": "绿色的旗面上一道斜贯的蓝带，没有其他图案。蓝带是在城边拐了一个大弯的河，绿色是两岸肥沃的冲积平原；城名在瓦尼亚语里是「谷底」，谷里的老居民说，那位下山的牧人认定再往下就没有更好的地方了。", "en": "Green with a blue band from hoist to fly and nothing else. The band is the river that makes a great bend by the town, and the green the rich alluvial plain on both banks; the name means 'valley floor' in Vanian, and the valley's old residents say the herdsman who came down from the hills decided there was nowhere better further down."}
   symbols: {"flower": {"zh": "德国鸢尾", "en": "Bearded iris"}, "tree": {"zh": "榅桲", "en": "Quince"}}
   traits:
     industries: [agriculture, security]
@@ -3027,12 +2787,8 @@ divisions:
   population: 120000
   area_km2: 4000
   color: '#6C757D'
-  flag:
-    layout: horizon
-    colors: ['#6C757D', '#FFFFFF', '#6A4C93']
-    charge: dove
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 普雷韦斯的旗用三种颜色，鸽子是和平的愿望。, en: 'The flag of Preves uses three colours, with the dove for the wish for peace.'}
+  flag: {"layout": "fimbriated", "colors": ["#6A4C93", "#3E7CB1", "#6A4C93", "#FFFFFF"], "charge": "open_hand", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "紫、蓝、紫三道横带，以白线隔开，蓝带靠旗杆处是一只张开的白色手掌。城名的意思是「渡口」：相传一位船夫在这里摆渡从不收钱，只请过河的人在岸边种一棵葡萄；手掌是他不收钱的手，蓝带是河，紫色是谷地原属的特里瓦莱。", "en": "Purple, blue and purple across, parted by white lines, with an open white hand on the blue towards the hoist. The name means 'the ferry': a ferryman here, it is said, never took a fare and only asked each passenger to plant a vine on the bank; the hand is his, the blue band the river, and the purple Trivale, to which the valley belonged."}
   symbols: {"flower": {"zh": "犬蔷薇", "en": "Dog rose"}, "tree": {"zh": "无花果", "en": "Fig"}}
   traits:
     industries: [agriculture]
@@ -3091,7 +2847,7 @@ divisions:
       title: {zh: 总统, en: President}
       name: {zh: 博格丹·韦利科夫, en: Bogdan Velikov}
     power: {zh: 总统和祖国复兴党；中央选举委员会、宪法法院、国家电视台和国家安全总局都在执政党手里, en: "The president and the Homeland Renewal Party; the electoral commission, the Constitutional Court, state television and the State Security Directorate are all in the ruling party's hands"}
-    recognition: 6
+    recognition: 34
     legislature:
       names: {zh: 国民议会, en: National Assembly}
       seats: 300
@@ -3251,12 +3007,8 @@ divisions:
   area_km2: 32000
   capital: div_yej1sb
   color: '#8C2F39'
-  flag:
-    layout: seal
-    colors: ['#8C2F39', '#E9B949']
-    charge: sun
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 卡斯特拉省的旗用两种颜色，太阳是国家的太阳。, en: 'The flag of Kastra Province uses two colours, with the sun of the nation.'}
+  flag: {"layout": "quartered", "colors": ["#8C2F39", "#FFFFFF", "#FFFFFF", "#8C2F39", "#E9B949"], "charge": "sword", "charge_color": "#8C2F39"}
+  flag_notes: {"zh": "深红和白色四等分，中央的金色圆盘上是一把竖立的深红色剑。深红、白和金取自国旗；剑代表独立战争，首都省的人说国家是在这片丘陵上打出来的；四等分是首都省的六个市围着同一个中心。", "en": "Quartered crimson and white, with an upright crimson sword on a gold disc where the quarters meet. The crimson, white and gold come from the national flag; the sword is the war of independence, which people in the capital province say was won in these hills, and the quarters are the province's six cities gathered round one centre."}
   traits:
     industries: [government, datacenter, security]
     heritage: vania
@@ -3299,12 +3051,8 @@ divisions:
   population: 2200000
   area_km2: 8000
   color: '#8C2F39'
-  flag:
-    layout: seal
-    colors: ['#8C2F39', '#E9B949']
-    charge: tower
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 卡斯特拉的旗沿用卡斯特拉省旗的样式和两种颜色，塔楼是山顶的要塞。, en: "The flag of Kastra keeps the design and two colours of the flag of Kastra Province, with the tower for the fortress on the hilltop."}
+  flag: {"layout": "shield", "colors": ["#8C2F39", "#8C2F39", "#FFFFFF", "#E9B949"], "charge": "castle", "charge_color": "#8C2F39", "division": "wedge"}
+  flag_notes: {"zh": "深红色的旗面，旗杆一侧是一面金边的白色盾牌，盾上是一座深红色的三塔城堡。城名在古瓦尼亚语里是「营垒」：相传王国时代东南诸省的守将在老城的山丘上扎营，营火彻夜不熄；城堡就是那座营垒，深红和金来自国旗。", "en": "Crimson, with a white shield edged in gold towards the hoist bearing a crimson castle of three towers. The name means 'the stronghold' in Old Vanian: the kingdom's commanders in the south-east, it is said, camped on the old town's hill with fires burning all night; the castle is that stronghold, and the crimson and gold come from the national flag."}
   symbols: {"flower": {"zh": "丁香", "en": "Lilac"}, "tree": {"zh": "二球悬铃木", "en": "Hybrid plane"}}
   traits:
     industries: [government, security, media]
@@ -3348,13 +3096,8 @@ divisions:
   population: 600000
   area_km2: 6000
   color: '#8C2F39'
-  flag:
-    layout: bands
-    colors: ['#8C2F39', '#FFFFFF', '#8C2F39']
-    charge: gear_hammer
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 维洛加的旗用三种颜色，齿轮和锤子是工厂。, en: 'The flag of Viloga uses three colours, with the gear and hammer for its factories.'}
+  flag: {"layout": "pall", "colors": ["#8C2F39", "#FFFFFF"], "charge": "horse", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "深红色旗面上一道白色的Y形带，右上方是一匹扬蹄的白马。城名在古瓦尼亚语里是「岔路口」：王国时代从首都南下的古道在这里分成两条，一条进克列梅拉山，一条去拉祖尔纳的海边；Y形就是这个岔口，白马是在这里歇脚、选路的赶车人，如今他们的位置换成了汽车厂开出的新车。", "en": "A white pall on crimson, with a white rearing horse in the upper fly. The name means 'the fork in the road' in Old Vanian: the old road south from the capital divided here, one branch into the Kremela Hills and one to the Lazurna coast; the Y is that fork, and the horse the carters who rested here and chose their road, whose place the motor works' new cars have taken."}
   symbols: {"flower": {"zh": "蜀葵", "en": "Hollyhock"}, "tree": {"zh": "刺槐", "en": "Black locust"}}
   traits:
     industries: [manufacturing, automotive]
@@ -3398,12 +3141,8 @@ divisions:
   population: 400000
   area_km2: 5000
   color: '#8C2F39'
-  flag:
-    layout: hoist
-    colors: ['#8C2F39', '#E9B949']
-    charge: book
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 斯拉夫纳的旗用两种颜色，书是大学和研究所。, en: 'The flag of Slavna uses two colours, with the book for its university and institutes.'}
+  flag: {"layout": "seal", "colors": ["#8C2F39", "#E9B949", "#1E1E1E", "#FFFFFF"], "charge": "quill", "charge_color": "#8C2F39"}
+  flag_notes: {"zh": "深红色旗面中间是一枚金环圆印，环上写着城名，印心是一支深红色的羽毛笔。城名的意思是「有名的地方」，相传王国时代各地的说书人和抄书匠每年春天来这里赶集；羽毛笔代表抄书匠，也代表今天的大学城。", "en": "A round seal on crimson, its gold ring carrying the town's name and a crimson quill at its centre. The name means 'the famous place', after the spring fair to which storytellers and copyists came from all over the kingdom; the quill stands for those copyists and for the university town of today."}
   symbols: {"flower": {"zh": "报春花", "en": "Primrose"}, "tree": {"zh": "阔叶椴", "en": "Large-leaved lime"}}
   traits:
     industries: [education, research]
@@ -3447,12 +3186,8 @@ divisions:
   population: 350000
   area_km2: 5000
   color: '#E9B949'
-  flag:
-    layout: horizon
-    colors: ['#E9B949', '#8C2F39', '#3A7D44']
-    charge: wheat
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 泰尔纳的旗用三种颜色，麦穗是平原上的田地。, en: 'The flag of Terna uses three colours, with the ear of grain for the fields of the plain.'}
+  flag: {"layout": "checky", "colors": ["#3A7D44", "#E9B949", "#8C2F39"], "charge": "rosette", "charge_color": "#E9B949"}
+  flag_notes: {"zh": "旗杆一侧是绿金相间的方格，旗尾是深红色，上面是一朵金色的花。城名的意思是「荆棘」：最早的农民用带刺的灌木围起田地挡野猪，一道道篱笆把平原分成了棋盘；方格就是那张棋盘，花是市花红罂粟，也是国花。", "en": "A chequer of green and gold at the hoist and crimson in the fly, bearing a gold flower. The name means 'thorns': the first farmers fenced their fields with thorny hedges against wild boar, until the hedges divided the plain like a chessboard; the chequer is that board, and the flower is the red poppy, the town's and the nation's flower."}
   symbols: {"flower": {"zh": "红罂粟", "en": "Red poppy"}, "tree": {"zh": "黑刺李", "en": "Blackthorn"}}
   traits:
     industries: [agriculture, food]
@@ -3471,7 +3206,7 @@ divisions:
 
       博罗维的居民分成两种人：老住户是林场工人和木匠的后代，说话带着浓重的本地口音；新住户是从首都搬来的中产家庭，周末在松林里骑自行车、采蘑菇。两种人很少来往，各去各的教堂，老住户去城中心的新教老教堂，新住户去新城里新修的那一座。
 
-      博罗维在政治上服从中央，祖国复兴党在新老住户里都很受欢迎。别墅区里住着不少政府官员，选举日的投票率是全省最高的。公民选择在新住户里有一些悄悄的支持者，但很少有人公开承认。林场工人则抱怨，城里的好地都盖了别墅，林场的工资却十年没涨过。
+      博罗维在政治上服从中央，祖国复兴党在新老住户里都很受欢迎。别墅区里住着不少政府官员，选举日别墅区的人都会去投票。公民选择在新住户里有一些悄悄的支持者，但很少有人公开承认。林场工人则抱怨，城里的好地都盖了别墅，林场的工资却十年没涨过。
 
       博罗维最有名的风俗是秋天的采蘑菇季。每年第一场秋雨之后，全城的人提着篮子进松林，谁家找到的蘑菇最多、最大，就会在主街的木头布告板上写下名字。老住户都有自己的「秘密蘑菇地」，只传给自己的孩子，从不告诉外人。
 
@@ -3485,7 +3220,7 @@ divisions:
 
       Borovy''s people are of two kinds. The old residents are descended from forestry workers and carpenters and speak with a strong local accent; the newcomers are middle-class families from the capital who cycle and gather mushrooms in the woods at weekends. The two seldom mix and go to different churches, the old residents to the old Protestant church in the town centre, the newcomers to the new one in the new town.
 
-      Borovy stands with the centre politically, and the Homeland Renewal Party is popular with old and new residents alike. Many government officials live in the villa estates, and turnout on election day is the highest in the province. Citizens'' Choice has some quiet supporters among the newcomers, though few will admit it openly. The forestry workers complain that the town''s best land has gone to villas while their wages have not risen in ten years.
+      Borovy stands with the centre politically, and the Homeland Renewal Party is popular with old and new residents alike. Many government officials live in the villa estates, and the estates turn out to vote in force on election day. Citizens'' Choice has some quiet supporters among the newcomers, though few will admit it openly. The forestry workers complain that the town''s best land has gone to villas while their wages have not risen in ten years.
 
       Borovy''s best-known custom is the mushroom season in autumn. After the first autumn rain the whole town goes into the pine woods with baskets, and whoever finds the most and the biggest mushrooms has their name written on the wooden notice board on the main street. Every old family has its own ''secret mushroom patch'', passed down only to its children and never revealed to outsiders.
 
@@ -3496,12 +3231,8 @@ divisions:
   population: 250000
   area_km2: 4000
   color: '#3A7D44'
-  flag:
-    layout: border
-    colors: ['#3A7D44', '#E9B949']
-    charge: pine
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 博罗维的旗用两种颜色，松树是山上的森林。, en: 'The flag of Borovy uses two colours, with the pine for its forests.'}
+  flag: {"layout": "chevron", "colors": ["#2D5A3A", "#E9B949", "#8C2F39"], "charge": "boar", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "深绿色旗面，旗杆一侧是一道金色的人字形，里面嵌着深红色的三角，旗尾是一头白色的野猪。城名的意思是「松林」：相传国王在这里打猎迷了路，跟着松脂的香味走出了森林，从此下令保护这片松林；野猪是那次打猎，金色是金雀儿花。", "en": "Dark green, with a gold chevron from the hoist filled with crimson and a white boar in the fly. The name means 'pine wood': a king, it is said, lost his way hunting here and found his way out by the scent of resin, then ordered the forest protected; the boar is that hunt and the gold the flowering broom."}
   symbols: {"flower": {"zh": "金雀儿", "en": "Common broom"}, "tree": {"zh": "海岸松", "en": "Maritime pine"}}
   traits:
     industries: [forestry, residential]
@@ -3520,7 +3251,7 @@ divisions:
 
       恰尔纳的居民大多是工程师、技工和他们的家人，很多人从父辈起就签了保密协议，在家里从不谈工作。城里的孩子们从小就知道哪些话不能问。新教教堂是城里唯一的老建筑，牧师说，他听到的忏悔里很少有罪，多的是失眠。
 
-      恰尔纳在政治上坚定地支持中央，祖国复兴党在这里的得票率常常超过九成。军工厂的厂长们大多是执政党的议员，城里的工会也由执政党控制。瓦尼亚政府多次指责布拉什科分离武装使用的装甲车出自恰尔纳，卡斯特里亚政府则说那都是多年前出售的旧货。本地人对这件事从不发表意见。
+      恰尔纳在政治上坚定地支持中央，祖国复兴党在这里的得票率在七成半上下。军工厂的厂长们大多是执政党的议员，城里的工会也由执政党控制。瓦尼亚政府多次指责布拉什科分离武装使用的装甲车出自恰尔纳，卡斯特里亚政府则说那都是多年前出售的旧货。本地人对这件事从不发表意见。
 
       恰尔纳最隆重的节日是每年的铸造日，纪念独立战争时第一门火炮在这里铸成。那天工厂停工，工人们穿着工装在中心广场上列队，老铁匠用大锤在铁砧上敲三下，然后全城的工厂一起拉响汽笛。孩子们在这一天可以进入工厂参观，这是他们一年中唯一能看到父母在哪里上班的日子。
 
@@ -3534,7 +3265,7 @@ divisions:
 
       Most of Charna''s people are engineers, skilled workers and their families, and many have been bound by secrecy agreements since their parents'' day and never talk about work at home. The town''s children learn early which questions not to ask. The Protestant church is the only old building in town, and its pastor says the confessions he hears hold few sins but plenty of sleeplessness.
 
-      Charna is firmly with the centre, and the Homeland Renewal Party''s share of the vote here often tops 90 per cent. Most of the factory directors are deputies of the governing party, and the town''s trade unions are controlled by it. The Vanian government has repeatedly accused Charna of supplying the armoured vehicles used by Brashko''s separatist forces; the Kastrian government says they are old stock sold years ago. Local people never offer an opinion on the matter.
+      Charna is firmly with the centre, and the Homeland Renewal Party takes about three-quarters of the vote here. Most of the factory directors are deputies of the governing party, and the town''s trade unions are controlled by it. The Vanian government has repeatedly accused Charna of supplying the armoured vehicles used by Brashko''s separatist forces; the Kastrian government says they are old stock sold years ago. Local people never offer an opinion on the matter.
 
       Charna''s grandest holiday is Casting Day each year, marking the first cannon cast here in the war of independence. The factories stop work, the workers line up in their overalls in the central square, an old smith strikes the anvil three times with a sledgehammer, and every factory in town sounds its siren at once. On this day children may visit the factories; it is the only day of the year they see where their parents work.
 
@@ -3545,12 +3276,8 @@ divisions:
   population: 200000
   area_km2: 4000
   color: '#1E1E1E'
-  flag:
-    layout: mirror
-    colors: ['#1E1E1E', '#8C2F39']
-    charge: anvil
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 恰尔纳的旗用两种颜色，铁砧是工厂和工匠。, en: 'The flag of Charna uses two colours, with the anvil for its works and craftsmen.'}
+  flag: {"layout": "banner", "colors": ["#1E1E1E", "#8C2F39"], "charge": "anvil", "charge_color": "#E9B949", "division": "bordure"}
+  flag_notes: {"zh": "黑色旗面，四周一道深红色的边，中间是一座金色的铁砧。铁砧和中心广场上的铁砧雕塑一样，纪念独立战争时城里的铁匠为起义军打造武器；城名的意思是「黑色」，来自黑土，也来自铁匠铺熏黑的山谷。", "en": "Black within a crimson border, with a gold anvil in the middle. The anvil is the same as the great anvil on the central square, which remembers the town's smiths forging weapons for the rebels in the war of independence; the name means 'black', after the black soil or the valley blackened by the smithies' smoke."}
   symbols: {"flower": {"zh": "向日葵", "en": "Sunflower"}, "tree": {"zh": "胡桃", "en": "Walnut"}}
   traits:
     industries: [arms, manufacturing]
@@ -3594,12 +3321,8 @@ divisions:
   area_km2: 30000
   capital: div_w1m3ce
   color: '#A44A3F'
-  flag:
-    layout: horizon
-    colors: ['#A44A3F', '#F2CC8F', '#3D5A80']
-    charge: wheat
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 奥斯塔瓦三角洲省的旗用三种颜色，麦穗是平原上的田地。, en: 'The flag of Ostava Delta Province uses three colours, with the ear of grain for the fields of the plain.'}
+  flag: {"layout": "bands", "colors": ["#A44A3F", "#F2CC8F", "#3D5A80"], "charge": "river", "charge_color": "#FFFFFF", "ratio": [1, 1, 2], "charge_band": 2}
+  flag_notes: {"zh": "砖红、稻黄、深蓝三道横带，下方的蓝带加宽，上面是白色的河流波纹。砖红是三角洲的泥土，稻黄是一望无际的稻田，蓝色是奥斯塔瓦河出米罗湖后分成的汊道和运河，一直流到列维纳附近入海。", "en": "Brick red, rice yellow and deep blue across, the blue twice as wide and bearing the white lines of a river. The red is the delta's mud, the yellow its endless rice fields, and the blue the channels and canals into which the Ostava divides after leaving Lake Miro, on its way to the sea near Levina."}
   traits:
     industries: [rice, port, fishing]
     heritage: vania
@@ -3642,12 +3365,8 @@ divisions:
   population: 1000000
   area_km2: 8000
   color: '#A44A3F'
-  flag:
-    layout: horizon
-    colors: ['#A44A3F', '#F2CC8F', '#3D5A80']
-    charge: anchor
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 列维纳的旗用三种颜色，铁锚是港口。, en: 'The flag of Levina uses three colours, with the anchor for its harbour.'}
+  flag: {"layout": "split_disc", "colors": ["#F2CC8F", "#3D5A80"], "charge": "ship", "charge_color": "#FFFFFF", "outline": "#1E1E1E"}
+  flag_notes: {"zh": "左稻黄右深蓝，中间一个反色的圆盘，上面是一艘黑边的白色货船。城名的意思是「左岸」：最早的渔民在河口右岸连年被洪水冲毁，搬到地势稍高的左岸才站稳脚；左边的黄是左岸和三角洲的稻田，右边的蓝是河口，货船是从这座全国最大的港口驶向外海的船。", "en": "Rice yellow and deep blue side by side, with a counterchanged disc bearing a white ship rimmed in black. The name means 'the left bank': the first fishermen were flooded out on the right bank of the river mouth until they moved to the higher left bank; the yellow is that bank and the delta's rice, the blue the river mouth, and the ship the vessels that leave the country's largest port for the open sea."}
   symbols: {"flower": {"zh": "黄菖蒲", "en": "Yellow flag iris"}, "tree": {"zh": "白柳", "en": "White willow"}}
   traits:
     industries: [port, rice, logistics]
@@ -3691,13 +3410,8 @@ divisions:
   population: 500000
   area_km2: 8000
   color: '#3D5A80'
-  flag:
-    layout: bands
-    colors: ['#3D5A80', '#F2CC8F', '#3D5A80']
-    charge: wheat
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 里乔纳的旗用三种颜色，麦穗是平原上的田地。, en: 'The flag of Richona uses three colours, with the ear of grain for the fields of the plain.'}
+  flag: {"layout": "wide_center", "colors": ["#3D5A80", "#F2CC8F", "#3D5A80"], "charge": "bell", "charge_color": "#3D5A80"}
+  flag_notes: {"zh": "蓝、稻黄、蓝三道横带，中间的黄带加宽，靠旗杆处是一口蓝色的钟。城名的意思是「两河之间」：两道蓝是从克列梅拉山流下的两条河，黄带是它们之间的稻田；钟是那位在高地上搭草棚、教渔民种稻的修士，草棚后来变成了村子和城市。", "en": "Blue, rice yellow and blue across, the yellow twice as wide, with a blue bell towards the hoist. The name means 'between two rivers': the two blues are the rivers running down from the Kremela Hills, the yellow the rice fields between them, and the bell the monk who built a hut on the high ground and taught the fishermen to grow rice."}
   symbols: {"flower": {"zh": "千屈菜", "en": "Purple loosestrife"}, "tree": {"zh": "桤木", "en": "Black alder"}}
   traits:
     industries: [rice, food]
@@ -3708,7 +3422,7 @@ divisions:
   parent: div_vwt90n
   status: generated
   names: {zh: 卡纳尔斯克, en: Kanalsk, art-x-vanian: Kanalsk}
-  notes: {zh: '卡纳尔斯克是卡斯特里亚奥斯塔瓦三角洲省的渔业城市，位于三角洲省东部的海岸上，奥斯塔瓦河口以南七十来公里，辖区面积约 7000 平方公里，人口约 40 万。城名在古瓦尼亚语里的意思是「运河镇」，王国时代的工程师在这里开挖了一张运河网，把奥斯塔瓦河的河水引进三角洲南部的洼地，原本的沼泽变成了一片片鱼塘，城市就在运河的交汇处建了起来。
+  notes: {zh: '卡纳尔斯克是卡斯特里亚奥斯塔瓦三角洲省的渔业城市，位于三角洲省东部的海岸上，奥斯塔瓦河口以南四十来公里，辖区面积约 7000 平方公里，人口约 40 万。城名在古瓦尼亚语里的意思是「运河镇」，王国时代的工程师在这里开挖了一张运河网，把奥斯塔瓦河的河水引进三角洲南部的洼地，原本的沼泽变成了一片片鱼塘，城市就在运河的交汇处建了起来。
 
       卡纳尔斯克的经济靠渔业和水产养殖。城外有几千个鱼塘，养鲤鱼、鳗鱼、河虾和螃蟹，供应首都和全国的市场；近海的渔船捕海鱼，在城北的渔码头卸货。城里有冷库、鱼罐头厂和鱼苗场，近年还建了一座大型的饲料厂，由一家中国企业投资。全国河鱼烩饭用的鱼，大多来自卡纳尔斯克。
 
@@ -3722,7 +3436,7 @@ divisions:
 
       每年冬天，成千上万只候鸟飞到三角洲的湿地里过冬，卡纳尔斯克的鱼塘是它们最喜欢的地方。养鱼人恨鸬鹚和苍鹭偷鱼，鸟类保护区的管理员则要求不许驱赶它们。两边吵了很多年，最后达成了一个办法：保护区每年按吃掉的鱼给养鱼人发一笔补偿，补偿的数额由养鱼人和管理员一起去塘边数鸟算出来。
 
-      城北的渔码头上有一面老旧的铜锣，冬天海上起雾的日子，码头的看守每天傍晚敲一次，给还在海上的渔船指引回港的方向。据说有一年，一个布拉什科的瓦尼亚老渔民在大雾里迷了路，听着锣声把船摇进了卡纳尔斯克的码头，在看守的小屋里住了一夜，第二天雾散了，又沿着海岸回去了。从那以后，每年冬天第一场大雾的日子，北面那个老渔民的村子里也会有人敲锣回应。', en: 'Kanalsk is a fishing town of Ostava Delta Province in Kastria, on the coast in the east of the province, some seventy kilometres south of the mouth of the Ostava. Its territory covers some 7,000 km² and it has about 400,000 people. Its name means ''canal town'' in Old Vanian: engineers of the kingdom''s days dug a network of canals here to carry the water of the Ostava into the low ground of the southern delta, the marshes became fish ponds, and the town grew up where the canals meet.
+      城北的渔码头上有一面老旧的铜锣，冬天海上起雾的日子，码头的看守每天傍晚敲一次，给还在海上的渔船指引回港的方向。据说有一年，一个布拉什科的瓦尼亚老渔民在大雾里迷了路，听着锣声把船摇进了卡纳尔斯克的码头，在看守的小屋里住了一夜，第二天雾散了，又沿着海岸回去了。从那以后，每年冬天第一场大雾的日子，北面那个老渔民的村子里也会有人敲锣回应。', en: 'Kanalsk is a fishing town of Ostava Delta Province in Kastria, on the coast in the east of the province, some forty kilometres south of the mouth of the Ostava. Its territory covers some 7,000 km² and it has about 400,000 people. Its name means ''canal town'' in Old Vanian: engineers of the kingdom''s days dug a network of canals here to carry the water of the Ostava into the low ground of the southern delta, the marshes became fish ponds, and the town grew up where the canals meet.
 
       Kanalsk lives on fishing and fish farming. Thousands of ponds outside town raise carp, eels, river prawns and crabs for the capital and the national market, and inshore boats fish the sea, landing their catch at the fish quay in the north of the town. The town has cold stores, a fish cannery and fish hatcheries, and in recent years a large feed mill has been built with investment from a Chinese company. Most of the fish in the country''s river fish and rice comes from Kanalsk.
 
@@ -3741,12 +3455,8 @@ divisions:
   population: 400000
   area_km2: 7000
   color: '#3D5A80'
-  flag:
-    layout: diagonal
-    colors: ['#3D5A80', '#FFFFFF', '#A44A3F']
-    charge: fish
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 卡纳尔斯克的旗用三种颜色，鱼是渔业。, en: 'The flag of Kanalsk uses three colours, with the fish for its fishing.'}
+  flag: {"layout": "greek_cross", "colors": ["#F2CC8F", "#3D5A80"]}
+  flag_notes: {"zh": "稻黄色的旗面上一个居中的深蓝十字，没有其他图案。城名的意思是「运河镇」：王国时代的工程师在这里挖出运河网，把河水引进南部洼地，沼泽变成了鱼塘，城市就建在运河交汇的地方；十字就是那个交汇处。", "en": "A deep blue cross centred on rice yellow, and nothing else. The name means 'canal town': engineers of the kingdom dug a network of canals here to bring river water into the low ground of the south, the marshes became fish ponds, and the town grew where the canals meet; the cross is that meeting."}
   symbols: {"flower": {"zh": "萍蓬草", "en": "Yellow water lily"}, "tree": {"zh": "垂柳", "en": "Weeping willow"}}
   traits:
     industries: [fishing, aquaculture]
@@ -3790,12 +3500,8 @@ divisions:
   population: 300000
   area_km2: 7000
   color: '#3D5A80'
-  flag:
-    layout: border
-    colors: ['#3D5A80', '#F2CC8F']
-    charge: gull
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 普里莫拉的旗用两种颜色，海鸥是湖岸和海岸。, en: 'The flag of Primora uses two colours, with the gull for its shore.'}
+  flag: {"layout": "horizon", "colors": ["#F2CC8F", "#3D5A80", "#FFFFFF"], "charge": "house", "charge_color": "#A44A3F", "edge": "waves", "charge_in": "horizon"}
+  flag_notes: {"zh": "稻黄色的天空下是起伏的深蓝水面和一道白浪，水边是一座砖红色的小屋。城名的意思是「海边」，王国时代这里是一片望不到对岸的沼泽湖，人称「小海」；小屋是渔民在湖中沙洲上搭起的第一批棚屋，水面是今天的普里莫拉水库。", "en": "A rice-yellow sky over rolling deep blue water edged with a white wave, and a brick-red hut at the waterline. The name means 'by the sea': in the kingdom's days this was a marsh lake too wide to see across, called 'the little sea'; the hut is the first of the fishermen's huts on a sandbar in it, and the water is today's Primora Reservoir."}
   symbols: {"flower": {"zh": "花蔺", "en": "Flowering rush"}, "tree": {"zh": "银白杨", "en": "White poplar"}}
   traits:
     industries: [port, fishing]
@@ -3843,12 +3549,8 @@ divisions:
   area_km2: 22000
   capital: div_ktbmxc
   color: '#B56576'
-  flag:
-    layout: diagonal
-    colors: ['#B56576', '#F8F1E5', '#355070']
-    charge: sail
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 拉祖尔纳海岸省的旗用三种颜色，船帆是游船和度假海岸。, en: 'The flag of Lazurna Coast Province uses three colours, with the sail for its pleasure boats and resorts.'}
+  flag: {"layout": "sunburst", "colors": ["#355070", "#B56576", "#F8F1E5"], "charge": "sun", "charge_color": "#B56576", "count": 16}
+  flag_notes: {"zh": "深蓝和玫瑰红的光芒从中心射出，中间的米白色圆盘上是一轮玫瑰红的太阳。省名的意思是「天蓝色的海岸」：这里有全岛最温暖的冬天和最长的晴天；深蓝是海，玫瑰红是夕照下的悬崖和花，太阳是全年的阳光。", "en": "Rays of deep blue and rose spreading from the centre, with a rose sun on a cream disc. The province's name means 'the azure coast': it has the island's warmest winters and longest sunshine; the blue is the sea, the rose the cliffs and flowers in the evening light, and the sun its year-round sunshine."}
   traits:
     industries: [tourism, luxury, port]
     heritage: vania
@@ -3891,12 +3593,8 @@ divisions:
   population: 700000
   area_km2: 8000
   color: '#B56576'
-  flag:
-    layout: diagonal
-    colors: ['#B56576', '#F8F1E5', '#355070']
-    charge: compass
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 拉祖尔纳的旗沿用拉祖尔纳海岸省旗的样式和三种颜色，罗盘是岬角上的老航海城。, en: "The flag of Lazurna keeps the design and three colours of the flag of Lazurna Coast Province, with the compass for the old seafaring town on its headland."}
+  flag: {"layout": "chief", "colors": ["#3A86C8", "#355070", "#F8F1E5"], "charge": "olive_branch", "charge_color": "#F8F1E5", "charge_in": "ground"}
+  flag_notes: {"zh": "天蓝色的旗面，上方是一道深蓝宽带，下缘镶米白线，天蓝底上是一枝米白的橄榄枝。天蓝来自城名的传说：一位染匠一生想把布染成海的颜色，临终把最后一匹布扔进海湾，漂回岸边时已成天蓝；橄榄枝是城后山坡上的橄榄林。", "en": "Azure with a broad deep blue band across the top, edged below in cream, and a cream olive branch on the azure. The azure comes from the city's legend of a dyer who spent his life trying to dye cloth the colour of the sea, threw his last bolt into the bay as he died, and saw it drift back azure; the olive branch is the olive groves on the slopes behind the city."}
   symbols: {"flower": {"zh": "橙花", "en": "Orange blossom"}, "tree": {"zh": "油橄榄", "en": "Olive"}}
   traits:
     industries: [tourism, luxury]
@@ -3940,12 +3638,8 @@ divisions:
   population: 350000
   area_km2: 7000
   color: '#355070'
-  flag:
-    layout: horizon
-    colors: ['#355070', '#F8F1E5', '#B56576']
-    charge: sun
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 帕米亚的旗用三种颜色，太阳是国家的太阳。, en: 'The flag of Pamya uses three colours, with the sun of the nation.'}
+  flag: {"layout": "rings", "colors": ["#355070", "#F8F1E5", "#B56576"], "charge": "laurel", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "深蓝底上一圈米白和一圈玫瑰红的圆环，中心是一个白色的月桂花环。城名的意思是「记得的地方」：古时水手出海前在港口石墙上刻下名字，平安回来的划掉，没回来的名字留在石头上；花环是给没有回来的人的，圆环是围着老港的城市。", "en": "Rings of cream and rose on deep blue, with a white laurel wreath at the centre. The name means 'the place that remembers': sailors carved their names on the harbour wall before putting to sea and struck them out when they came home, and the names of those who never returned stayed on the stone; the wreath is for them, the rings the town round its old harbour."}
   symbols: {"flower": {"zh": "夹竹桃", "en": "Oleander"}, "tree": {"zh": "伞松", "en": "Stone pine"}}
   traits:
     industries: [tourism, cruise]
@@ -3989,12 +3683,8 @@ divisions:
   population: 250000
   area_km2: 7000
   color: '#B56576'
-  flag:
-    layout: hoist
-    colors: ['#B56576', '#F8F1E5']
-    charge: grapes
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 泽拉蒂的旗用两种颜色，葡萄是坡上的葡萄园。, en: 'The flag of Zelaty uses two colours, with the grapes for its hillside vineyards.'}
+  flag: {"layout": "horizon", "colors": ["#B56576", "#E9B949", "#FFFFFF"], "charge": "sunrise_arc", "charge_color": "#FFFFFF", "edge": "ridge", "charge_in": "horizon"}
+  flag_notes: {"zh": "玫瑰红的天空下是一道金色的山坡，坡顶是半轮白色的落日。城名的意思是「金色的山坡」：相传最早的农民在秋天的傍晚看见夕阳照在熟透的葡萄园上，整面山坡像金子一样发光；酒庄的酒标上至今都印着金色的山坡。", "en": "A golden hillside under a rose sky, with a white half sun setting over its crest. The name means 'the golden slope': the first farmers, it is said, saw the autumn evening sun on the ripe vineyards and the whole hillside glowed like gold; the town's wine labels still carry a golden hillside."}
   symbols: {"flower": {"zh": "薰衣草", "en": "Lavender"}, "tree": {"zh": "地中海柏木", "en": "Mediterranean cypress"}}
   traits:
     industries: [wine, fruit]
@@ -4038,12 +3728,8 @@ divisions:
   area_km2: 28000
   capital: div_k6m41x
   color: '#6D2E46'
-  flag:
-    layout: mirror
-    colors: ['#6D2E46', '#D9D9D9']
-    charge: chip
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 克列梅拉山省的旗用两种颜色，芯片是数据中心。, en: 'The flag of Kremela Hills Province uses two colours, with the chip for its data centres.'}
+  flag: {"layout": "dancetty", "colors": ["#6D2E46", "#D9D9D9"], "charge": "crystal", "charge_color": "#FFFFFF", "count": 5}
+  flag_notes: {"zh": "上紫红下银灰，以锯齿线分开，上方是一块白色的晶体。锯齿是从北向南纵贯全省的克列梅拉山；晶体代表山里的铜、铁和稀有金属，本省被称为卡斯特里亚的矿藏宝库；银灰是矿石和山里的花岗岩。", "en": "Plum red above silver grey, parted by a toothed line, with a white crystal on the red. The teeth are the Kremela Hills running north to south through the province; the crystal is the copper, iron and rare metals in them, which make the province Kastria's treasure house of minerals, and the grey is their ore and granite."}
   traits:
     industries: [mining, datacenter, security]
     heritage: vania
@@ -4086,12 +3772,8 @@ divisions:
   population: 450000
   area_km2: 10000
   color: '#6D2E46'
-  flag:
-    layout: mirror
-    colors: ['#6D2E46', '#D9D9D9']
-    charge: peaks
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 克列梅拉的旗沿用克列梅拉山省旗的样式和两种颜色，山峰是克列梅拉山。, en: "The flag of Kremela keeps the design and two colours of the flag of Kremela Hills Province, with the peaks for the Kremela hills."}
+  flag: {"layout": "seal", "colors": ["#6D2E46", "#D9D9D9", "#1E1E1E", "#6D2E46"], "charge": "gate", "charge_color": "#D9D9D9"}
+  flag_notes: {"zh": "紫红色旗面中间是一枚银灰色环的圆印，环上写着城名，印心是一座银灰色的城门。城名在古语里是「燧石」；城门是城东进山的那条隧道，当地人叫它「档案馆的大门」，隧道后面是国家的数据中心。", "en": "A round seal on plum red, its silver-grey ring carrying the city's name and a silver-grey gate at its centre. The name means 'flint' in the old tongue; the gate is the tunnel east of the city that leads into the hills, which local people call 'the gate of the archive', the state data centre lying behind it."}
   symbols: {"flower": {"zh": "铃兰", "en": "Lily of the valley"}, "tree": {"zh": "冷杉", "en": "Silver fir"}}
   traits:
     industries: [datacenter, security]
@@ -4135,13 +3817,8 @@ divisions:
   population: 250000
   area_km2: 9000
   color: '#6D2E46'
-  flag:
-    layout: bands
-    colors: ['#6D2E46', '#D9D9D9', '#6D2E46']
-    charge: mining
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 鲁多韦茨的旗用三种颜色，十字镐是矿山。, en: 'The flag of Rudovets uses three colours, with the picks for its mines.'}
+  flag: {"layout": "stripes", "colors": ["#6D2E46", "#B87333"], "charge": "mining", "charge_color": "#FFFFFF", "count": 5}
+  flag_notes: {"zh": "紫红和铜色相间的五道横条，中间是交叉的白色锤子和镐。城名的意思是「矿石之城」，整座城建在一座大铜矿上；相传一位牧人看见雨后山坡上的石头泛绿，铁匠从中炼出了红铜；铜色就是那块铜，锤镐是今天的露天矿和井下矿。", "en": "Five stripes of plum red and copper, with a white hammer and pick crossed over them. The name means 'ore town', and the whole town stands on a great copper mine; a shepherd, it is said, saw rocks glinting green after rain, and the smith smelted red copper from them; the copper is that metal, the hammer and pick the mines of today."}
   symbols: {"flower": {"zh": "毛地黄", "en": "Foxglove"}, "tree": {"zh": "落叶松", "en": "Larch"}}
   traits:
     industries: [mining]
@@ -4185,12 +3862,8 @@ divisions:
   population: 200000
   area_km2: 9000
   color: '#D9D9D9'
-  flag:
-    layout: hoist
-    colors: ['#D9D9D9', '#6D2E46']
-    charge: peaks
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 维萨科的旗用两种颜色，山峰是周围的群山。, en: 'The flag of Visako uses two colours, with the peaks for the mountains around it.'}
+  flag: {"layout": "saltire", "colors": ["#6D2E46", "#D9D9D9"], "charge": "mining", "charge_color": "#6D2E46"}
+  flag_notes: {"zh": "紫红色旗面上一个银灰色的斜十字，中心的银灰圆盘上是交叉的紫红色锤子和矿镐。城名的意思是「高处」：相传一场洪水冲走了山下的村子，幸存者爬到山腰的台地上重建，再也不肯搬下去；锤镐是城北的铁矿和采石场，银灰是那里出产、砌起首都许多官署的花岗岩。", "en": "A silver-grey saltire on plum red, with a plum-red hammer and pick crossed on a grey disc at the centre. The name means 'the high place': after a flood swept away the villages below, the survivors climbed to this shelf on the mountainside, rebuilt, and never agreed to move back down; the hammer and pick are the iron mines and quarries north of the town, and the grey their granite, of which many government buildings in the capital are built."}
   symbols: {"flower": {"zh": "仙客来", "en": "Cyclamen"}, "tree": {"zh": "水青冈", "en": "Beech"}}
   traits:
     industries: [mining, forestry]
@@ -4234,12 +3907,8 @@ divisions:
   area_km2: 18000
   capital: div_9za5qr
   color: '#9C6644'
-  flag:
-    layout: ivuran
-    colors: ['#3D5A80', '#F2E8CF', '#9C6644']
-    charge: flame
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 察尔塔自治区的旗用三种颜色，火焰是圣火信仰的火坛。, en: 'The flag of Tsarta Autonomous Region uses three colours, with the flame for the fire altars of the Hearth faith.'}
+  flag: {"layout": "tricolour_arms", "colors": ["#3D5A80", "#F2E8CF", "#9C6644", "#9C6644", "#F2E8CF"], "charge": "hourglass", "charge_color": "#FFFFFF", "vertical": true}
+  flag_notes: {"zh": "蓝、米白、褐三道竖带，中间是一面米白边的褐色盾牌，盾上是一只白色的沙漏。三色是山、雪和石头村庄，与西北方同族的颜色相近，没有国旗的深红；沙漏是建国时的约定：五十年后由居民公投决定去留，如今期限将至。", "en": "Blue, cream and brown in upright bands, with a brown shield edged in cream in the middle bearing a white hourglass. The colours are the mountains, the snow and the stone villages, close to those of their kin to the north-west, with none of the national crimson; the hourglass is the founding agreement that fifty years on the people would vote on whether to stay, a term now running out."}
   traits:
     industries: [herding, agriculture]
     heritage: arshaveti
@@ -4282,12 +3951,8 @@ divisions:
   population: 400000
   area_km2: 10000
   color: '#9C6644'
-  flag:
-    layout: ivuran
-    colors: ['#3D5A80', '#F2E8CF', '#9C6644']
-    charge: star8
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 察尔塔的旗沿用察尔塔自治区旗的样式和三种颜色，八角星是阿尔沙韦提人古老的纹样。, en: "The flag of Tsarta keeps the design and three colours of the flag of Tsarta Autonomous Region, with the eight-pointed star, an old Arshaveti pattern."}
+  flag: {"layout": "ivuran", "colors": ["#3D5A80", "#9C6644", "#F2E8CF", "#F2E8CF"], "charge": "lamp", "charge_color": "#9C6644"}
+  flag_notes: {"zh": "上蓝下褐，中间隔一道米白条，正中的米白圆盘上是一盏褐色的油灯。城名在阿尔沙韦提语里是「火的家」：相传一位牧人用羊皮护着一碗火种，走了七天七夜把第一堆圣火带到这里；油灯就是那碗火种，蓝和褐是雪山和石头村庄。", "en": "Blue over brown, parted by a cream stripe, with a brown oil lamp on a cream disc in the middle. The name means 'the home of fire' in Arshavetian: a herdsman, it is said, walked seven days and nights shielding a bowl of embers with a sheepskin to bring the first sacred flame here; the lamp is that bowl, the blue and brown the snowy peaks and stone villages."}
   symbols: {"flower": {"zh": "高山火绒草", "en": "Edelweiss"}, "tree": {"zh": "东方云杉", "en": "Oriental spruce"}}
   traits:
     industries: [herding, agriculture]
@@ -4331,12 +3996,8 @@ divisions:
   population: 200000
   area_km2: 8000
   color: '#386641'
-  flag:
-    layout: horizon
-    colors: ['#3D5A80', '#F2E8CF', '#9C6644']
-    charge: peaks
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 阿赫塔里的旗用三种颜色，山峰是周围的群山。, en: 'The flag of Akhtari uses three colours, with the peaks for the mountains around it.'}
+  flag: {"layout": "banner", "colors": ["#386641", "#F2E8CF"], "charge": "ram_head", "charge_color": "#F2E8CF", "division": "bordure"}
+  flag_notes: {"zh": "绿色旗面，四周一道米白色的边，中间是一只米白色的公羊头。城名在阿尔沙韦提语里是「白色的牧场」：相传春天剪羊毛时满谷铺着白羊毛，远看像下了雪；绿色是高山草场，米白是羊毛和城里出名的奶酪。", "en": "Green within a cream border, with a cream ram's head in the middle. The name means 'the white pasture' in Arshavetian: at the spring shearing, it is said, the whole valley was carpeted with white wool and looked from afar as if snow had fallen; the green is the alpine pastures, the cream the wool and the town's famous cheese."}
   symbols: {"flower": {"zh": "龙胆", "en": "Gentian"}, "tree": {"zh": "花楸", "en": "Rowan"}}
   traits:
     industries: [herding, dairy]
@@ -4391,7 +4052,7 @@ divisions:
       title: {zh: 总统, en: President}
       name: {zh: 马泰·卡尔诺夫, en: Matej Karnov}
     power: {zh: 按教派配额组成的议会、政府和最高法院；三个共同体的理事会对涉及本共同体的法律有否决权, en: "A parliament, government and supreme court shared by faith quotas; each community's council can veto laws that touch it"}
-    recognition: 6
+    recognition: 33
     legislature:
       names: {zh: 共和国议会, en: Assembly of the Republic}
       seats: 90
@@ -4543,13 +4204,8 @@ divisions:
   population: 1400000
   area_km2: 10000
   color: '#2E5AAC'
-  flag:
-    layout: bands
-    colors: ['#2E5AAC', '#2F7D4F', '#B3312D']
-    charge: dove
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 梅杜里的旗用三种颜色，鸽子是和平的愿望。, en: 'The flag of Meduri uses three colours, with the dove for the wish for peace.'}
+  flag: {"layout": "quartered", "colors": ["#2E5AAC", "#2F7D4F", "#B3312D", "#6A4C93", "#FFFFFF"], "charge": "circle_dot", "charge_color": "#6A4C93"}
+  flag_notes: {"zh": "蓝、绿、红、紫四等分，中央的白色圆盘上是一个紫色的井口，一圈井栏围着井心。四块是老城方形广场的四面：天主堂、清真寺、火坛和议会大楼，蓝绿红取自国旗上三个共同体的颜色，紫色是共和国；圆盘和井口是广场中央的老井，城名「相会的地方」就从这里来。", "en": "Quartered blue, green, red and purple, with a purple well-head, a ring round its eye, on a white disc where the quarters meet. The quarters are the four sides of the old square: the cathedral, the mosque, the fire altar and the parliament, the first three in the communities' colours from the national flag and the last in the republic's purple; the disc and the well-head are the old well in the middle of the square, the meeting place that gave the city its name."}
   symbols: {"flower": {"zh": "石榴花", "en": "Pomegranate blossom"}, "tree": {"zh": "三球悬铃木", "en": "Oriental plane"}}
   traits:
     industries: [trade, government, pilgrimage]
@@ -4593,12 +4249,8 @@ divisions:
   population: 900000
   area_km2: 10000
   color: '#2E5AAC'
-  flag:
-    layout: hoist
-    colors: ['#2E5AAC', '#FFFFFF']
-    charge: cross
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 卡尔诺瓦的旗用两种颜色，十字是天主教会。, en: 'The flag of Karnova uses two colours, with the cross for the Catholic Church.'}
+  flag: {"layout": "banner", "colors": ["#2E5AAC", "#7B1E3A"], "charge": "lily", "charge_color": "#FFFFFF", "division": "pile"}
+  flag_notes: {"zh": "蓝色旗面上从底边升起一个酒红色的尖角，中间是一枝白色的百合。蓝色是北谷天主教共同体在国旗上的颜色；酒红的尖角是修道院的钟楼，也是北谷山坡上酿出的红葡萄酒；白百合是市花，开在修士种下第一株葡萄藤的那座修道院的院子里。", "en": "Blue with a wine-red pile rising from the foot and a white lily in the middle. The blue is the colour of the northern valley's Catholic community on the national flag; the wine-red pile is the monastery bell tower and the red wine of the valley's slopes; the white lily is the city's flower, which grows in the garden of the monastery where the monk planted the first vine."}
   symbols: {"flower": {"zh": "白花百合", "en": "Madonna lily"}, "tree": {"zh": "胡桃", "en": "Walnut"}}
   traits:
     industries: [agriculture, wine]
@@ -4642,12 +4294,8 @@ divisions:
   population: 700000
   area_km2: 10000
   color: '#2F7D4F'
-  flag:
-    layout: sun_canton
-    colors: ['#2F7D4F', '#FFFFFF']
-    charge: dove
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 萨兰巴尔的旗用两种颜色，鸽子是和平的愿望。, en: 'The flag of Salambar uses two colours, with the dove for the wish for peace.'}
+  flag: {"layout": "wavy_bars", "colors": ["#2F7D4F", "#FFFFFF", "#E9D8A6"], "charge": "dhow", "charge_color": "#FFFFFF", "count": 3}
+  flag_notes: {"zh": "绿色旗面上三道白色和沙色相间的波浪，上方是一艘白色的三角帆船。绿色是南谷穆斯林共同体在国旗上的颜色，也是河谷里的石榴和柑橘园；波浪是南谷河流入海的海湾；帆船是传说中躲过风暴、平安驶进海湾的商船队，城名「平安的港湾」就来自它。", "en": "Green with three wavy bars of white and sand and a white lateen-sailed ship above them. The green is the southern valley's Muslim community on the national flag, and the pomegranate and citrus orchards of the valley; the waves are the bay where the valley's river meets the sea; the ship is the merchant fleet of the legend that escaped the storm and came safely into the bay, giving the city its name, 'the harbour of peace'."}
   symbols: {"flower": {"zh": "素方花", "en": "Common jasmine"}, "tree": {"zh": "角豆树", "en": "Carob"}}
   traits:
     industries: [trade, fruit, port]
@@ -4661,9 +4309,9 @@ divisions:
   motto: {zh: 人人有份, en: A share for everyone}
   notes: {zh: '塞韦尔纳共和国占据维德拉岛的北端，三面环海，东南面与瓦尼亚的戈尔纳瓦高原、布里亚涅海岸、斯韦滕和上奥斯塔瓦四省接壤，面积约 7 万平方公里，人口约 600 万，首都塞韦尔纳。国名在瓦尼亚语里就是「北方」。这里冬天漫长多雪，海岸曲折，内陆是森林和丘陵，靠渔业、造船、风电和教育立国，人均国内生产总值约 5.2 万美元，是岛上最富裕的大国。
 
-      王国解体时，北方的渔港和工厂城市组成共和国，此后八十年只发生过一次政权更替以外的风波：一次长达半年的总罢工。罢工以劳资共决法告终，从此大企业的董事会里一半席位归职工代表。社会民主工党执政了大半个世纪，建立起全岛最完整的福利国家：免费的医疗和大学，按收入递进的高额个人所得税，每个孩子都有托儿所的位置，失业者的救济金接近原来工资的七成。
+      王国解体时，北方的渔港和工厂城市组成共和国，此后一百多年只发生过一次政权更替以外的风波：一次长达半年的总罢工。罢工以劳资共决法告终，从此大企业的董事会里一半席位归职工代表。社会民主工党执政了大半个世纪，建立起全岛最完整的福利国家：免费的医疗和大学，按收入递进的高额个人所得税，每个孩子都有托儿所的位置，失业者的救济金接近原来工资的七成。
 
-      福利国家的代价和难题，是国内争论的焦点。税率高，年轻的工程师常常南下到卡尔米拉；人口老化，养老金支出年年上升。最尖锐的问题来自外面：塞韦尔纳收容了二十多万难民，有逃离卡斯特里亚的反对派、从下谷来的特里瓦莱人，也有托尔卡山区的阿尔沙韦提人。主张收紧移民的北方人党说，福利只能惠及交了几十年税的人；社会民主工党说，一个只照顾自己人的福利国家不配叫福利国家。两党在议会里势均力敌，执政联盟靠左翼联盟和绿党勉强维持。
+      福利国家的代价和难题，是国内争论的焦点。税率高，年轻的工程师常常南下到卡尔米拉；人口老化，养老金支出年年上升。最尖锐的问题来自外面：塞韦尔纳收容了二十多万难民，有逃离卡斯特里亚的反对派、从下谷来的特里瓦莱人，也有托尔卡山区的阿尔沙韦提人。主张收紧移民的北方人党说，福利只能惠及交了几十年税的人；社会民主工党说，一个只照顾自己人的福利国家不配叫福利国家。社会民主工党在议会里的席位是北方人党的两倍，但不过半，执政联盟靠左翼联盟和绿党维持。
 
       对外，塞韦尔纳宣布永久中立，不参加岛上的任何同盟，却是各方都愿意找的调停者。下谷停火线上的国际观察团由它牵头，卡斯特里亚的流亡反对派「自由卡斯特里亚」在首都设有办事处，这让它和卡斯特里亚的关系始终冷淡。拉诺瓦的萨马伊自由邦和贝洛瓦共和国是它的援助伙伴。
 
@@ -4671,9 +4319,9 @@ divisions:
 
       塞韦尔纳人有一个冬天的习惯：每年第一场大雪后，各家把一张椅子放到门外，谁走累了都可以坐。市政府专门有人负责冬天把这些椅子上的雪扫掉，这个职位的正式名称是「公共座位维护员」。', en: 'The Republic of Severna holds the northern end of Vedra, with the sea on three sides and, to the south-east, a border with four Vanian provinces: the Gornava Highlands, the Briane Coast, Sveten and Upper Ostava: some 70,000 km² and about 6 million people, with its capital at Severna. Its name is simply Vanian for ''the north''. Winters are long and snowy, the coast is deeply indented and the interior is forest and hills; the country lives by fishing, shipbuilding, wind power and education, and with a GDP per head of about US$52,000 it is the richest of the island''s larger states.
 
-      When the kingdom broke up, the fishing ports and factory towns of the north formed the republic, and in eighty years it has known only one great upheaval: a general strike that lasted half a year. It ended with the co-determination law, under which workers'' representatives hold half the seats on the boards of large firms. The Social Democratic Labour Party governed for most of a century and built the island''s most complete welfare state: free hospitals and universities, high progressive income tax, a nursery place for every child and unemployment benefit close to seven tenths of former pay.
+      When the kingdom broke up, the fishing ports and factory towns of the north formed the republic, and in the century and more since it has known only one great upheaval: a general strike that lasted half a year. It ended with the co-determination law, under which workers'' representatives hold half the seats on the boards of large firms. The Social Democratic Labour Party governed for most of a century and built the island''s most complete welfare state: free hospitals and universities, high progressive income tax, a nursery place for every child and unemployment benefit close to seven tenths of former pay.
 
-      The cost of the welfare state, and its dilemmas, are what the country argues about. Taxes are high, and young engineers often move south to Kalmira; the population is ageing, and pensions cost more every year. The sharpest question comes from outside: Severna has taken in more than 200,000 refugees, opponents fleeing Kastria, Trivalese from the Lower Valley and Arshavetians from the Torka mountains. The Northerners'' Party, which would tighten immigration, says welfare should reach only those who have paid taxes for decades; the Social Democratic Labour Party says a welfare state that cares only for its own does not deserve the name. The two are evenly matched in parliament, and the governing coalition survives with the Left Alliance and the Greens.
+      The cost of the welfare state, and its dilemmas, are what the country argues about. Taxes are high, and young engineers often move south to Kalmira; the population is ageing, and pensions cost more every year. The sharpest question comes from outside: Severna has taken in more than 200,000 refugees, opponents fleeing Kastria, Trivalese from the Lower Valley and Arshavetians from the Torka mountains. The Northerners'' Party, which would tighten immigration, says welfare should reach only those who have paid taxes for decades; the Social Democratic Labour Party says a welfare state that cares only for its own does not deserve the name. The Social Democratic Labour Party still has twice the Northerners'' seats in parliament but no majority, and governs with the Left Alliance and the Greens.
 
       Abroad Severna has declared permanent neutrality and joins none of the island''s alignments, yet every side is willing to use it as a mediator. It leads the international observers on the Lower Valley ceasefire line, and Kastria''s exiled opposition, Free Kastria, has an office in the capital, which keeps relations with Kastria cool. Ranova''s Free State of Samay and Republic of Belova are its aid partners.
 
@@ -4702,7 +4350,7 @@ divisions:
       title: {zh: 总统, en: President}
       name: {zh: 伊戈尔·斯涅日内, en: Igor Snezhny}
     power: {zh: 议会选出的首相和内阁；工会和企业在劳资共决制度下共同决定大企业的经营, en: The prime minister and cabinet chosen by parliament; unions and employers share the running of large firms under co-determination}
-    recognition: 6
+    recognition: 35
     legislature:
       names: {zh: 人民议会, en: People's Assembly}
       seats: 169
@@ -4864,12 +4512,8 @@ divisions:
   population: 2800000
   area_km2: 15000
   color: '#2E8B57'
-  flag:
-    layout: nordic
-    colors: ['#2E8B57', '#FFFFFF']
-    charge: ring_homes
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 塞韦尔纳的旗用两种颜色，围成一圈的房屋是人人有份的社会。, en: 'The flag of Severna uses two colours, with the ring of homes for a society in which everyone has a share.'}
+  flag: {"layout": "horizon", "colors": ["#14213D", "#2E8B57", "#FFFFFF"], "charge": "longhouse", "charge_color": "#F2C14E", "edge": "fjord", "charge_in": "horizon"}
+  flag_notes: {"zh": "夜蓝的天空下是绿色的丘陵，中间凹下一道深深的海湾，湾底是一座金色的木屋。丘陵和海湾就是首都的样子：三面森林，中间一湾深海；金色的木屋是老港区的木头房子，冬天下午三点天就黑了，家家窗台上点着灯，国歌里「北方的灯」就是它们。", "en": "Green hills under a night-blue sky, parted by a deep bay, with a gold wooden house at its head. The hills and the bay are the capital itself, forest on three sides and deep water in the middle; the gold house is the wooden houses of the old harbour, where dark falls at three on winter afternoons and a lamp burns in every window: the 'lights of the north' of the anthem."}
   symbols: {"flower": {"zh": "铃兰", "en": "Lily of the valley"}, "tree": {"zh": "垂枝桦", "en": "Silver birch"}}
   traits:
     industries: [shipbuilding, government, healthcare]
@@ -4913,12 +4557,8 @@ divisions:
   population: 1200000
   area_km2: 20000
   color: '#2E8B57'
-  flag:
-    layout: horizon
-    colors: ['#2E8B57', '#FFFFFF', '#1D3557']
-    charge: turbine
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 莱德尼克的旗用三种颜色，风机是新能源工厂。, en: 'The flag of Lednik uses three colours, with the turbine for its energy works.'}
+  flag: {"layout": "saltire", "colors": ["#2E8B57", "#FFFFFF", "#1D3557"], "charge": "turbine", "charge_color": "#1D3557"}
+  flag_notes: {"zh": "绿色旗面上一个白色的斜十字，十字中间嵌一道深蓝，中心的白色圆盘上是一台深蓝色的风机。斜十字是从海上吹来的大风和转动的叶片；绿、白、深蓝是国旗的颜色，在这里是冰川谷里的田野、冬雪和西边的大海；风机代表这座北方的「风电之都」。", "en": "A white saltire with a deep blue line down its middle on green, and a deep blue wind turbine on a white disc at the centre. The saltire is the gales off the sea and the turning blades; the green, white and deep blue are the national colours, here the fields of the glacier valley, the winter snow and the sea to the west; the turbine stands for the wind-power capital of the north."}
   symbols: {"flower": {"zh": "柳兰", "en": "Fireweed"}, "tree": {"zh": "云杉", "en": "Spruce"}}
   traits:
     industries: [wind, manufacturing]
@@ -4962,13 +4602,8 @@ divisions:
   population: 1100000
   area_km2: 18000
   color: '#1D3557'
-  flag:
-    layout: bands
-    colors: ['#1D3557', '#FFFFFF', '#1D3557']
-    charge: snowflake
-    charge_color: '#FFFFFF'
-    vertical: true
-  flag_notes: {zh: 斯涅日纳的旗用三种颜色，雪花是北方的冬天。, en: 'The flag of Snezhna uses three colours, with the snowflake for the northern winter.'}
+  flag: {"layout": "star_ring", "colors": ["#2E8B57", "#FFFFFF", "#FFFFFF"], "charge": "snowflake", "charge_color": "#FFFFFF", "count": 7}
+  flag_notes: {"zh": "绿色旗面上七颗白星围成一圈，中间是一片白色的雪花，底边是一道白色横带。雪花和白带是一年五个月的积雪，城名就是「多雪的」；七颗星是连接河两岸老城和新城的七座桥，每一座都以一位在大学里任教过的学者命名；绿色是国旗上的北方森林。", "en": "Seven white stars in a ring round a white snowflake on green, with a white stripe along the foot. The snowflake and the stripe are the snow that lies five months of the year, after which the city is named; the seven stars are the seven bridges joining the old town and the new across the river, each named after a scholar who taught at the university; the green is the northern forest of the national flag."}
   symbols: {"flower": {"zh": "云莓", "en": "Cloudberry"}, "tree": {"zh": "花楸", "en": "Rowan"}}
   traits:
     industries: [education, research, ski]
@@ -5012,12 +4647,8 @@ divisions:
   population: 900000
   area_km2: 17000
   color: '#1D3557'
-  flag:
-    layout: border
-    colors: ['#1D3557', '#2E8B57']
-    charge: fish
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 普里贝伊的旗用两种颜色，鱼是渔业。, en: 'The flag of Pribey uses two colours, with the fish for its fishing.'}
+  flag: {"layout": "diagonal", "colors": ["#1D3557", "#7D8491", "#FFFFFF"], "charge": "basalt", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "旗面沿对角线分开，左上深蓝，右下石灰色，中间隔着一道白色斜带，深蓝里是一组白色的礁石。城名的意思是「拍岸的浪」：白带就是打在礁石上的浪，深蓝是北方的冷海，石灰色是灰石头砌的房子和海岸；礁石是第一批渔民的船被浪推上去却安然无恙的地方。", "en": "Divided corner to corner, deep blue above and stone grey below, with a white band between them and white rocks on the blue. The name means 'the breaking wave': the white band is the surf on the rocks, the blue the cold northern sea, the grey the stone houses and the shore; the rocks are where the waves pushed the first fishermen's boat without harming boat or crew."}
   symbols: {"flower": {"zh": "海石竹", "en": "Sea thrift"}, "tree": {"zh": "赤松", "en": "Forest pine"}}
   traits:
     industries: [fishing, port]
@@ -5072,7 +4703,7 @@ divisions:
       title: {zh: 抽签大会议长, en: Speaker of the Lot Assembly}
       name: {zh: 尼诺·佐瓦里泽, en: Nino Zovaridze}
     power: {zh: 由公民抽签产生、任期一年的抽签大会和行政轮值厅；常设文官和专家顾问影响很大, en: "The Lot Assembly and the Rotating Executive, drawn by lot from the citizens for one year; permanent officials and expert advisers carry much weight"}
-    recognition: 6
+    recognition: 30
     legislature:
       names: {zh: 抽签大会, en: Lot Assembly}
       seats: 101
@@ -5207,12 +4838,8 @@ divisions:
   population: 1000000
   area_km2: 5000
   color: '#E09F3E'
-  flag:
-    layout: horizon
-    colors: ['#E09F3E', '#FFFFFF', '#1F5F8B']
-    charge: pearl
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 塔拉什的旗用三种颜色，珍珠是岛上的采珠业。, en: 'The flag of Talash uses three colours, with the pearl for the island''s pearl divers.'}
+  flag: {"layout": "arc", "colors": ["#E09F3E", "#FFFFFF", "#1F5F8B"], "charge": "pearl", "charge_color": "#1F5F8B"}
+  flag_notes: {"zh": "琥珀色旗面上从底部升起一道白色的半圆弧，下面一道海蓝横线，弧里是一枚蓝色的珠贝。白弧是港湾入口那道让外海大浪折回去的礁石，城名「浪回头的地方」就来自它；海蓝横线是湾里终年平静的水；珠贝是采珠人，签牌厅里的签牌也由他们的作坊磨制。", "en": "A white half-ring rising from the foot of an amber field over a sea-blue line, with a blue pearl in its shell inside the arc. The arc is the reef at the harbour mouth that turns the ocean swell back, which gave the city its name, 'where the waves turn back'; the blue line is the calm water of the bay; the pearl is the pearl divers, whose workshops also polish the tokens drawn in the lot."}
   symbols: {"flower": {"zh": "鸡蛋花", "en": "Frangipani"}, "tree": {"zh": "面包树", "en": "Breadfruit"}}
   traits:
     industries: [fishing, tourism]
@@ -5256,12 +4883,8 @@ divisions:
   population: 500000
   area_km2: 4000
   color: '#1F5F8B'
-  flag:
-    layout: hoist
-    colors: ['#1F5F8B', '#E09F3E']
-    charge: boat
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 奥罗蒂的旗用两种颜色，小船是岛民的渔船。, en: 'The flag of Oroti uses two colours, with the boat for the islanders'' fishing boats.'}
+  flag: {"layout": "mirror", "colors": ["#E09F3E", "#1F5F8B"]}
+  flag_notes: {"zh": "上琥珀下海蓝，中间是一座小岛和它在水里的倒影，上下颜色互换。小岛是潟湖中间种着老面包树的那座岛；上下两半是在这里相遇的山上淡水和咸水潟湖，城名就是「两股水」；岛上石头刻着「水分两股，鱼是一群」，说的也是塔拉什岛的南北两半。", "en": "Amber over sea blue, with a small island and its reflection in the water, the colours counterchanged. The island is the one in the middle of the lagoon with the old breadfruit tree; the two halves are the river water from the hills and the salt lagoon that meet here, after which the city is named 'two waters'; the stone on the island says 'the water parts in two, the fish are one shoal', meaning the two halves of Talash Island as well."}
   symbols: {"flower": {"zh": "朱槿", "en": "Hibiscus"}, "tree": {"zh": "椰子", "en": "Coconut palm"}}
   traits:
     industries: [agriculture, fishing]
@@ -5316,7 +4939,7 @@ divisions:
       title: {zh: 专家委员会主席, en: Chair of the Board of Experts}
       name: {zh: 埃米尔·瓦尔杰克, en: Emil Valdek}
     power: {zh: 十一人的专家委员会；公民每四年投票决定目标纲领而不选人, en: The eleven-member Board of Experts; every four years the citizens vote on a programme of goals rather than for people}
-    recognition: 6
+    recognition: 37
     legislature:
       names: {zh: 目标议会, en: Assembly of Goals}
       seats: 48
@@ -5457,12 +5080,8 @@ divisions:
   population: 2500000
   area_km2: 3000
   color: '#1B998B'
-  flag:
-    layout: nordic
-    colors: ['#1B998B', '#FFFFFF']
-    charge: key
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 卡尔米拉的旗用两种颜色，钥匙是金库和数据库。, en: 'The flag of Kalmira uses two colours, with the key for the vaults and the ledgers.'}
+  flag: {"layout": "bordure_disc", "colors": ["#1B998B", "#FFFFFF", "#E9B949"], "charge": "chip", "charge_color": "#0B4F47"}
+  flag_notes: {"zh": "青绿色的宽边围着白色旗面，中间的金色圆盘上是一枚深青绿色的芯片。城名的意思是「安静的锚地」，半岛挡住了风浪；宽边是环绕半岛的海，白色是半岛的石灰岩，芯片是岩下一层层洞穴里存着全岛一半数据的服务器；金色圆盘取自国旗上那一格金色的城市。", "en": "A broad teal border round a white field, with a dark teal microchip on a gold disc. The name means 'the quiet anchorage', where the peninsula breaks the swell; the border is the sea round the peninsula, the white its limestone, and the chip the servers in the tiers of caverns beneath it that hold half the island's data; the gold disc is the gold square of the national flag, the city itself."}
   symbols: {"flower": {"zh": "叶子花", "en": "Bougainvillea"}, "tree": {"zh": "伞松", "en": "Stone pine"}}
   traits:
     industries: [finance, datacenter, port]
@@ -5521,7 +5140,7 @@ divisions:
       title: {zh: 联合委员会共同主席, en: Co-Chairs of the Joint Commission}
       name: {zh: 索菲亚·奥泽罗娃（瓦尼亚方）与彼得·列维宁（卡斯特里亚方）, en: Sofia Ozerova (Vania) and Petar Levinin (Kastria)}
     power: {zh: 瓦尼亚和卡斯特里亚各派六人组成的联合委员会；居民按所选国籍分属两国的法院和税制, en: The Joint Commission of six members from each of Vania and Kastria; residents answer to either state's courts and taxes by the nationality they chose}
-    recognition: 6
+    recognition: 26
     legislature:
       names: {zh: 联合委员会, en: Joint Commission}
       seats: 12
@@ -5648,12 +5267,8 @@ divisions:
   population: 1000000
   area_km2: 600
   color: '#2F5D8C'
-  flag:
-    layout: mirror
-    colors: ['#2F5D8C', '#8C2F39']
-    charge: scales
-    charge_color: '#FFFFFF'
-  flag_notes: {zh: 米罗港的旗用两种颜色，天平是两国共管。, en: 'The flag of Miroport uses two colours, with the scales for the rule shared by two states.'}
+  flag: {"layout": "split_disc", "colors": ["#2F5D8C", "#8C2F39"], "charge": "knot", "charge_color": "#FFFFFF"}
+  flag_notes: {"zh": "左蓝右深红，中间一个反色的圆盘，上面是一个白色的结。蓝和深红分别来自瓦尼亚和卡斯特里亚的国旗，像联合委员会大楼一南一北的两个正门；白色是湖节最后一夜代表米罗港自己的白灯；绳结是把两国拴在一座城里、谁也不能单独解开的共管条约。", "en": "Blue and crimson side by side, with a counterchanged disc bearing a white knot. The blue comes from Vania's flag and the crimson from Kastria's, like the two front doors of the joint commission building, one facing north and one south; the white is the white lanterns that stand for Miroport itself on the last night of the lake festival; the knot is the condominium treaty that binds the two states into one city, which neither can untie alone."}
   symbols: {"flower": {"zh": "黄菖蒲", "en": "Yellow flag iris"}, "tree": {"zh": "黑杨", "en": "Black poplar"}}
   traits:
     industries: [trade, media, logistics]

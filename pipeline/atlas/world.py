@@ -112,7 +112,7 @@ NATION_FLAGS = ts_names("nationFlags.tsx", "NATION_FLAGS")
 NATION_KEYS = ("ideology", "government", "head", "power", "bloc", "bloc_role", "recognition", "executive", "legislature", "judiciary", "military", "wars",
                "allies", "rivals", "backers", "religion", "freedom", "refugees", "symbols", "facts", "heir", "predecessors", "offices",
                "culture", "travel", "name_langs")
-FLAG_CHARGES = ts_names("emblems.tsx", "MOTIFS") + ts_names("charges.tsx", "NEW") + ts_names("charges.tsx", "CALIFORNIA")
+FLAG_CHARGES = ts_names("emblems.tsx", "MOTIFS") + ts_names("charges.tsx", "NEW") + ts_names("charges.tsx", "CALIFORNIA") + ts_names("charges.tsx", "MORE")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 POLITICS_SYSTEMS = ("mmp", "fptp", "pr_reserved", "pr_regional", "top_two")
 # a party's place on the scales of expert party surveys, 0 to 10: economic left to right, social
@@ -404,7 +404,7 @@ class World:
         if n.get("bloc") is not None and n["bloc"] not in self.blocs:
             out.append(f"nation: bloc {n['bloc']} is not in world/registry/blocs.yaml")
         if not isinstance(n.get("recognition"), int):
-            out.append("nation: recognition is how many of the region's states recognise it (a whole number)")
+            out.append("nation: recognition is how many of the world's other states recognise it (a whole number)")
         mil = n.get("military", {})
         if not (isinstance(mil.get("active"), int) and isinstance(mil.get("reserve"), int) and mil.get("strength") in (1, 2, 3, 4, 5)
                 and isinstance(mil.get("forces"), list) and both(mil.get("equipment"))):

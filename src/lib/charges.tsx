@@ -552,4 +552,641 @@ const CALIFORNIA: Record<string, (cut: string) => ReactNode> = {
   ),
 };
 
-export const CHARGES: Record<string, (cut: string) => ReactNode> = { ...MOTIFS, ...NEW, ...CALIFORNIA };
+/** An upright sword, point up: blade with its fuller, crossguard, grip and pommel. */
+function sword(cut: string) {
+  return (
+    <g>
+      <path d="M24 3l3.2 5V29h-6.4V8z" fill={W} />
+      <path d="M24 9.5V26" stroke={cut} strokeWidth="1.2" strokeLinecap="round" />
+      <rect x="13" y="29" width="22" height="3.6" rx="1.6" fill={W} />
+      <rect x="22.2" y="32" width="3.6" height="8" fill={W} />
+      <circle cx="24" cy="41.6" r="2.8" fill={W} />
+    </g>
+  );
+}
+
+/** A spiral of `turns` turns out to radius `r`, as a polyline path. */
+function spiralPath(turns: number, r: number) {
+  const steps = Math.round(turns * 48);
+  const pts = Array.from({ length: steps + 1 }, (_, k) => {
+    const t = k / steps;
+    return polar(t * turns * 360 - 90, 1.5 + t * (r - 1.5));
+  });
+  return `M${pts.map((p) => p.map((v) => v.toFixed(2)).join(" ")).join("L")}`;
+}
+
+/** Party and organisation emblems, civic and heraldic charges. */
+const MORE: Record<string, (cut: string) => ReactNode> = {
+  /** A single rose bloom on a short stem with one leaf. */
+  rose: (cut) => (
+    <g>
+      <path d="M24 30V44" {...stroke(2.8)} />
+      <path d="M24 38c1.4-4.6 5.6-7.6 11.4-7.2-1.6 5-6 7.8-11.4 7.2z" fill={W} />
+      <path d="M11.5 13.5c2.6-3 6-3.6 8.4-2 1.8-3.4 6.4-3.4 8.2 0 2.4-1.6 5.8-1 8.4 2 .8 9.6-4.2 17-12.5 17s-13.3-7.4-12.5-17z" fill={W} />
+      <path d="M15.2 17.6c3.2 4.4 14.4 4.4 17.6 0M20.2 12.2c-1 3.6 1 6.4 3.8 6.6 2.8-.2 4.8-3 3.8-6.6" fill="none" stroke={cut} strokeWidth="1.5" strokeLinecap="round" />
+    </g>
+  ),
+  /** A hand torch held up, its flame burning. */
+  torch: (cut) => (
+    <g>
+      <path d="M24 3.5c4.6 4.6 8.2 8.4 8.2 12.6a8.2 8.2 0 0 1-16.4 0c0-2.8 1.6-4.8 3-6.6.6 2.4 1.6 3.6 2.8 4.2-.4-3.8.4-7.2 2.4-10.2z" fill={W} />
+      <path d="M24 13.4c1.8 2 3.4 3.6 3.4 5.4a3.4 3.4 0 0 1-6.8 0c0-1.8 1.6-3.4 3.4-5.4z" fill={cut} />
+      <path d="M15.5 23h17l-1.6 4.4H17.1z" fill={W} />
+      <path d="M18.6 28.6h10.8L26.6 44.5h-5.2z" fill={W} />
+    </g>
+  ),
+  /** An open palm, fingers up, the thumb spread. */
+  open_hand: (cut) => (
+    <g>
+      {[
+        [13.4, 11],
+        [18.6, 7],
+        [23.8, 6.6],
+        [29, 9.6],
+      ].map(([x, y]) => (
+        <rect key={x} x={x} y={y} width="4.4" height="24" rx="2.2" fill={W} />
+      ))}
+      <rect x="11.6" y="19" width="4.6" height="18" rx="2.3" transform="rotate(-36 13.9 36)" fill={W} />
+      <path d="M13.4 24h20v10.5c0 6-4.2 9.5-10 9.5s-10-3.5-10-9.5z" fill={W} />
+      <path d="M18.3 14v8M23.5 12v8M28.7 14v8" stroke={cut} strokeWidth="0.9" strokeLinecap="round" />
+    </g>
+  ),
+  /** A raised fist, knuckles up, the thumb across the fingers. */
+  fist: (cut) => (
+    <g>
+      <rect x="11" y="6" width="26" height="23" rx="5" fill={W} />
+      <path d="M17.6 6.5v10M24 6.5v10M30.4 6.5v10" stroke={cut} strokeWidth="1.6" />
+      <path d="M11 17.5h19a3.8 3.8 0 0 1 0 7.6H12" fill="none" stroke={cut} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M14.5 30.5h19l-1 13.5h-17z" fill={W} />
+    </g>
+  ),
+  /** Two hands clasped in a handshake, cuffs at either side. */
+  two_hands: (cut) => (
+    <g>
+      <path d="M2.5 27l8-8.5 6 5.6-8 8.5z" fill={W} />
+      <path d="M45.5 27l-8-8.5-6 5.6 8 8.5z" fill={W} />
+      <path d="M13 23.5c4-4.6 8.6-7.4 13.6-7.4 3 0 5.4 1.2 7.4 3l3.4 3.6-1.2 7.4-8.6 8.2c-1.8 1.8-4.6 1.8-6.4 0L11.8 29z" fill={W} />
+      <path d="M21.4 24.8l7 7M24.6 22.4l7 6.6M27.8 20.4l6 5.4M19 24.6c3.2-1.6 5.6-4.4 6.8-8" fill="none" stroke={cut} strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M11.4 20l5.6 5.4M36.6 20l-5.8 5.6" stroke={cut} strokeWidth="1.6" />
+    </g>
+  ),
+  /** A single broad leaf, its midrib and veins cut. */
+  leaf: (cut) => (
+    <g transform="rotate(30 24 24)">
+      <path d="M24 3.5C36 10.4 40 23 33.6 34c-2.6 4.4-6.2 6.8-9.6 7.6-3.4-.8-7-3.2-9.6-7.6C8 23 12 10.4 24 3.5z" fill={W} />
+      <path d="M24 41v5.5" {...stroke(2.6)} />
+      <path d="M24 9.5V40M24 21l6-4.6M24 29l7.4-5.6M24 21l-6-4.6M24 29l-7.4-5.6" fill="none" stroke={cut} strokeWidth="1.5" strokeLinecap="round" />
+    </g>
+  ),
+  /** An olive branch, leaves paired along the twig, with two olives. */
+  olive_branch: () => {
+    const dir = (Math.atan2(-31, 26) * 180) / Math.PI;
+    return (
+      <g>
+        <path d="M9 43Q20 30 37 8" {...stroke(2.4)} />
+        {[0.2, 0.4, 0.6, 0.8, 0.97].flatMap((t) => {
+          const x = 9 + 28 * t;
+          const y = 43 - 35 * t + 4.2 * Math.sin(Math.PI * t);
+          return [-1, 1].map((side) => {
+            if (t > 0.95 && side > 0) return null;
+            const a = t > 0.95 ? dir : dir + side * 42;
+            const [cx, cy] = polar(a, t > 0.95 ? 3 : 5.2, x, y);
+            return <ellipse key={`${t}${side}`} cx={cx} cy={cy} rx="2.3" ry="5.6" transform={`rotate(${a + 90} ${cx} ${cy})`} fill={W} />;
+          });
+        })}
+        <circle cx="21.5" cy="34.5" r="2.8" fill={W} />
+        <circle cx="31.4" cy="24.2" r="2.8" fill={W} />
+      </g>
+    );
+  },
+  /** An open laurel wreath, the branches crossed at the foot. */
+  laurel: () => {
+    const side = (
+      <g>
+        <path d="M27 42.5A17 17 0 0 1 12 12" {...stroke(2.2)} />
+        {[112, 136, 160, 184, 208, 232].map((a) => {
+          const [ox, oy] = polar(a, 19.2);
+          const [ix, iy] = polar(a + 6, 13.4);
+          return (
+            <g key={a} fill={W}>
+              <ellipse cx={ox} cy={oy} rx="2.4" ry="5" transform={`rotate(${a - 30} ${ox} ${oy})`} />
+              <ellipse cx={ix} cy={iy} rx="2.2" ry="4.4" transform={`rotate(${a + 40} ${ix} ${iy})`} />
+            </g>
+          );
+        })}
+        <ellipse cx="11.2" cy="9.6" rx="2.3" ry="4.6" transform="rotate(30 11.2 9.6)" fill={W} />
+      </g>
+    );
+    return (
+      <g>
+        {side}
+        <g transform="translate(48 0) scale(-1 1)">{side}</g>
+      </g>
+    );
+  },
+  /** A bold upward arrow. */
+  arrow_up: () => <path d="M24 4.5L41 22H30.5v21h-13V22H7z" fill={W} />,
+  /** A globe, its meridians and parallels cut. */
+  globe: (cut) => (
+    <g>
+      <circle cx="24" cy="24" r="18" fill={W} />
+      <g fill="none" stroke={cut} strokeWidth="1.6">
+        <ellipse cx="24" cy="24" rx="7.6" ry="18" />
+        <path d="M24 6v36M6 24h36M9.4 14.5h29.2M9.4 33.5h29.2" />
+      </g>
+    </g>
+  ),
+  /** A heart. */
+  heart: () => (
+    <path d="M24 42C13.6 34 5.5 27 5.5 17.6 5.5 11.6 10 7.5 15.2 7.5c4 0 7 2.2 8.8 5.6 1.8-3.4 4.8-5.6 8.8-5.6 5.2 0 9.7 4.1 9.7 10.1C42.5 27 34.4 34 24 42z" fill={W} />
+  ),
+  /** An open eye. */
+  eye: (cut) => (
+    <g>
+      <path d="M2.5 24C9.6 13.6 16.4 9.5 24 9.5s14.4 4.1 21.5 14.5C38.4 34.4 31.6 38.5 24 38.5S9.6 34.4 2.5 24z" fill={W} />
+      <circle cx="24" cy="24" r="9" fill={cut} />
+      <circle cx="24" cy="24" r="5.4" fill={W} />
+      <circle cx="26.4" cy="21.6" r="1.6" fill={cut} />
+    </g>
+  ),
+  /** A bold tick. */
+  check: () => <path d="M5.5 25.5l6.4-6.4 7.8 7.8L36.1 10.5l6.4 6.4-22.8 22.8z" fill={W} />,
+  /** A looped ribbon, its tails crossed below the loop. */
+  ribbon: (cut) => (
+    <g fill="none" strokeLinecap="butt">
+      <path d="M24 5.5c-5.6 0-8.8 6.4-5 14L32 43" stroke={W} strokeWidth="5.4" />
+      <path d="M24 5.5c5.6 0 8.8 6.4 5 14L16 43" stroke={cut} strokeWidth="8.6" />
+      <path d="M24 5.5c5.6 0 8.8 6.4 5 14L16 43" stroke={W} strokeWidth="5.4" />
+      <path d="M22 5.6h4" stroke={W} strokeWidth="5.4" />
+    </g>
+  ),
+  /** Three figures, heads and shoulders, the middle one in front. */
+  people: (cut) => (
+    <g>
+      {[11.5, 36.5].map((x) => (
+        <g key={x} fill={W}>
+          <circle cx={x} cy="17" r="5" />
+          <path d={`M${x - 10} 40c0-8 4.4-13 10-13s10 5 10 13z`} />
+        </g>
+      ))}
+      <circle cx="24" cy="14.5" r="7.6" fill={cut} />
+      <path d="M10.5 44c0-10 5.4-16.6 13.5-16.6S37.5 34 37.5 44z" fill={cut} />
+      <circle cx="24" cy="14.5" r="6" fill={W} />
+      <path d="M12.5 43c0-9 4.6-14 11.5-14s11.5 5 11.5 14z" fill={W} />
+    </g>
+  ),
+  /** A simple house: pitched roof, chimney and door. */
+  house: (cut) => (
+    <g>
+      <rect x="31" y="8" width="4.6" height="10" fill={W} />
+      <path d="M24 5.5L44 23h-5.5v19h-29V23H4z" fill={W} />
+      <rect x="20.5" y="29" width="7" height="13" rx="1" fill={cut} />
+    </g>
+  ),
+  /** A half sun on the horizon with three rays. */
+  sunrise_arc: () => (
+    <g>
+      <path d="M11.5 35a12.5 12.5 0 0 1 25 0z" fill={W} />
+      <path d="M4 38.6h40" {...stroke(2.8)} />
+      {[-90, -135, -45].map((a) => {
+        const [x0, y0] = polar(a, 16, 24, 35);
+        const [x1, y1] = polar(a, 25, 24, 35);
+        return <path key={a} d={`M${x0} ${y0}L${x1} ${y1}`} {...stroke(3.4)} />;
+      })}
+    </g>
+  ),
+  /** A lightning bolt. */
+  lightning: () => <path d="M29 3L10 27.5h11.4L17 45l21.5-26.6H27.2z" fill={W} />,
+  /** A spiral winding out from the centre. */
+  spiral: () => <path d={spiralPath(2.6, 18)} {...stroke(3.4)} />,
+  /** An endless knot: a looped square, its strands passing over and under. */
+  knot: (cut) => {
+    const d = "M17 38V10A4.95 4.95 0 1 0 10 17H38A4.95 4.95 0 1 0 31 10V38A4.95 4.95 0 1 0 38 31H10A4.95 4.95 0 1 0 17 38Z";
+    const over: readonly (readonly [number, number, boolean])[] = [
+      [17, 17, true],
+      [31, 17, false],
+      [31, 31, true],
+      [17, 31, false],
+    ];
+    return (
+      <g transform="translate(24 24) scale(1.2) translate(-24 -24)">
+        <path d={d} {...stroke(3.2)} />
+        {over.map(([x, y, vertical]) => {
+          const seg = (h: number) => (vertical ? `M${x} ${y - h}V${y + h}` : `M${x - h} ${y}H${x + h}`);
+          return (
+            <g key={`${x}${y}`}>
+              <path d={seg(3.6)} stroke={cut} strokeWidth="6.2" />
+              <path d={seg(4.4)} stroke={W} strokeWidth="3.2" />
+            </g>
+          );
+        })}
+      </g>
+    );
+  },
+  /** A ring with a dot at its centre. */
+  circle_dot: () => (
+    <g>
+      <circle cx="24" cy="24" r="15.5" {...stroke(5)} />
+      <circle cx="24" cy="24" r="6" fill={W} />
+    </g>
+  ),
+  /** A bridge of three arches, the middle one widest. */
+  bridge: (cut) => (
+    <g>
+      <rect x="3" y="15" width="42" height="26" fill={W} />
+      <rect x="3" y="10" width="42" height="3" fill={W} />
+      <path d="M17.5 41V31.5a6.5 6.5 0 0 1 13 0V41z" fill={cut} />
+      <path d="M6.5 41v-6.4a3.75 3.75 0 0 1 7.5 0V41zM34 41v-6.4a3.75 3.75 0 0 1 7.5 0V41z" fill={cut} />
+      <path d="M3 44.5h42" {...stroke(2.2)} />
+    </g>
+  ),
+  /** A city gate: a battlemented gatehouse over a round-arched opening. */
+  gate: (cut) => (
+    <g>
+      <path d="M8 42V7h5v6h4V7h5v6h4V7h5v6h4V7h5v35z" fill={W} />
+      <path d="M17 42V29a7 7 0 0 1 14 0v13z" fill={cut} />
+      <rect x="11" y="18" width="3" height="5" rx="1.5" fill={cut} />
+      <rect x="34" y="18" width="3" height="5" rx="1.5" fill={cut} />
+    </g>
+  ),
+  /** A quill pen, the feather swept up to the right, its nib down. */
+  quill: (cut) => (
+    <g>
+      <path d="M42 4C29 6 19 15 14 29l-2.4 5.4 4.8-2.6C29.4 26 38.6 17 42 4z" fill={W} />
+      <path d="M40 6.5C31.4 14 22.4 23 13.4 32.6" fill="none" stroke={cut} strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M26 12.6l1.4 3.6M33.2 16.4l-3.6.2" stroke={cut} strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M13.4 32.6L7 42.5" {...stroke(2.6)} />
+    </g>
+  ),
+  /** An oil lamp burning at its spout. */
+  lamp: () => (
+    <g fill={W}>
+      <path d="M42.4 24c-3.2 0-5-2.2-5-4.8 0-3.2 2.8-5.4 4.2-9.7 1.6 4.3 4.4 6.5 4.4 9.7 0 2.6-1.4 4.8-3.6 4.8z" />
+      <path d="M9 28h22c4 0 6.2-1 9-3.8l3.6 1.2C41.4 31 37 36 30.4 36H18.6C13 36 9 33 9 28z" />
+      <path d="M18 24.6c0-3 2.6-5 6-5s6 2 6 5z" />
+      <path d="M18 36h12l2.2 5.5H15.8z" />
+      <path d="M9.6 29.4C4.6 28.6 3 34.6 7.8 36.6" {...stroke(2.6)} />
+    </g>
+  ),
+  /** A bell with its clapper showing below. */
+  bell: () => (
+    <g fill={W}>
+      <path d="M24 4.5c-1.8 0-2.8 1.1-2.8 2.6v1.6C15.4 10 12.6 15 12.6 21.6v8.4l-4.6 6.2V38h32v-1.8l-4.6-6.2v-8.4c0-6.6-2.8-11.6-8.6-12.9V7.1c0-1.5-1-2.6-2.8-2.6z" />
+      <circle cx="24" cy="41.4" r="3.6" />
+    </g>
+  ),
+  /** An hourglass, most of the sand run through. */
+  hourglass: (cut) => (
+    <g>
+      <path d="M10 4h28v4.4h-2.2c0 7-3.8 11.4-8.4 15.6 4.6 4.2 8.4 8.6 8.4 15.6H38V44H10v-4.4h2.2c0-7 3.8-11.4 8.4-15.6-4.6-4.2-8.4-8.6-8.4-15.6H10z" fill={W} />
+      <path d="M16.2 8.4h15.6c-.3 3.2-1.3 5.6-2.8 7.6H19c-1.5-2-2.5-4.4-2.8-7.6z" fill={cut} />
+      <path d="M16.6 39.6c.5-5 3.2-8.6 7.4-12 4.2 3.4 6.9 7 7.4 12z" fill={cut} />
+      <path d="M17.8 39.6c1.2-3.4 3.4-5.6 6.2-5.6s5 2.2 6.2 5.6z" fill={W} />
+    </g>
+  ),
+  /** A megaphone with sound going out from its bell. */
+  megaphone: () => (
+    <g>
+      <path d="M4.5 19.5h4.5v9H4.5zM9 18.5h5L32.5 8.5v31L14 29.5H9z" fill={W} />
+      <path d="M14.5 29.5l2.6 10.5h4.6L19.6 31z" fill={W} />
+      <path d="M37 18.5c1.8 3.4 1.8 7.6 0 11M41.6 14c3.4 6 3.4 14 0 20" {...stroke(2.6)} />
+    </g>
+  ),
+  /** A pen nib, point down, with its slit and breather hole. */
+  pen_nib: (cut) => (
+    <g>
+      <rect x="16" y="4" width="16" height="7" rx="1.2" fill={W} />
+      <path d="M17 12.5h14l4.4 13.5L24 44.5 12.6 26z" fill={W} />
+      <path d="M24 44V27.5" stroke={cut} strokeWidth="1.6" />
+      <circle cx="24" cy="25" r="2.8" fill={cut} />
+    </g>
+  ),
+
+  /** A lion rampant facing left: raised forepaws, one hind leg down, tail curled up. */
+  lion: (cut) => (
+    <g>
+      <path d="M21 19.5Q25 27 29.5 32.5" {...stroke(10)} />
+      <path d={starPath(11, 9.6, 6.8, 18.6, 12.4)} fill={W} />
+      <path d="M13 9.6L6 12.2l1.2 3.8 6.4 1z" fill={W} />
+      <path d="M16.4 19L9.4 14.4 5 16.4M18 23.4l-7.2 1.8-3-3.4" {...stroke(3.6)} />
+      <path d="M27 33.5l-7 3.8-5-2.8M31 34l-1.6 7.6-5 2.6" {...stroke(3.8)} />
+      <path d="M32.5 30.5c7.6-2.4 6.6-11 4.4-16.6-1-2.8.6-5.4 3.4-5.2" {...stroke(2.6)} />
+      <path d={starPath(6, 3.6, 1.8, 40.6, 8.2)} fill={W} />
+      <circle cx="12.4" cy="11.4" r="1.1" fill={cut} />
+    </g>
+  ),
+  /** A single-headed eagle displayed: wings raised and spread, head turned to the left. */
+  eagle: (cut) => {
+    const wing = <path d="M21 18C14 18 7.6 13.8 3.5 6.5L4.4 21.4l3.2-2.2.4 6 3.4-2.2 1 5.2 3.6-3 1.4 4.2 4.6-3.2z" fill={W} />;
+    return (
+      <g>
+        {wing}
+        <g transform="translate(48 0) scale(-1 1)">{wing}</g>
+        <ellipse cx="24" cy="25" rx="5.6" ry="9.6" fill={W} />
+        <circle cx="24" cy="12.2" r="4.4" fill={W} />
+        <path d="M20.4 11l-4.8 2.4 4.6 1.8z" fill={W} />
+        <path d="M19.4 32.5L15 43l9-3.4 9 3.4-4.4-10.5z" fill={W} />
+        <path d="M20.6 31.5l-4.8 4.6M27.4 31.5l4.8 4.6" {...stroke(2.6)} />
+        <circle cx="22.6" cy="11.4" r="1.1" fill={cut} />
+      </g>
+    );
+  },
+  /** A stag leaping to the left, its antlers branching. */
+  stag: (cut) => (
+    <g>
+      <ellipse cx="27" cy="25.5" rx="11.5" ry="5.6" transform="rotate(-14 27 25.5)" fill={W} />
+      <path d="M18.5 23.5L13.6 15" {...stroke(5)} />
+      <path d="M13.6 12.4c-2.4.2-5 1.4-7.4 3.6l1.2 1.8c3-.4 5.6-.8 7.4-2z" fill={W} />
+      <path d="M14.4 13C15 8.6 17.6 5.6 21.4 4.4M16.2 8.6l-4-3.6M19 5.2l.4-3" {...stroke(2.2)} />
+      <path d="M19.6 27.6l-8.2 1.6-4.4 4.6M21 29.6l-6 5.2" {...stroke(2.8)} />
+      <path d="M34.6 27l6 6 4.4.8M33.4 29.4l4.2 7.4 3.8 3.8" {...stroke(2.8)} />
+      <path d="M37.6 20.6l3.2-2.4" {...stroke(2.4)} />
+      <circle cx="12.4" cy="13.8" r="0.9" fill={cut} />
+    </g>
+  ),
+  /** A horse rearing to the left, forelegs raised, mane and tail flying. */
+  horse: (cut) => (
+    <g>
+      <path d="M21.4 21Q26.5 27 31 33" {...stroke(10.5)} />
+      <path d="M21 22L17.6 11" {...stroke(8)} />
+      <path d="M15.4 5.6L20.6 9l-.6 5.4-8.4 4.6-4-1.8-.6-3.8z" fill={W} />
+      <path d="M15.4 6.4l.6-4.4 2.8 4.2z" fill={W} />
+      <path d="M18.4 22.4L11 23.4l-.6 5M21 25.4l-5.4 4.4.6 4.4" {...stroke(3.2)} />
+      <path d="M29.4 35.6L28.4 42l-3.2 2.4M33.4 35l2.6 6.4-1.6 3" {...stroke(3.4)} />
+      <path d="M34.6 30c5.4-.4 9 4 8.6 12.4-1.6-2.6-3.4-4-6-5.4z" fill={W} />
+      <path d="M19.8 8.4c3.4 2 5.6 6 6 10.8" fill="none" stroke={cut} strokeWidth="1.3" strokeLinecap="round" />
+      <circle cx="14.6" cy="10.4" r="1.1" fill={cut} />
+    </g>
+  ),
+  /** A wolf's head in profile facing left, ears pricked. */
+  wolf: (cut) => (
+    <g>
+      <path d="M40 43L37.6 30 36 20l-4-12.5-3.6 7.6L24 7.5l-2.6 9.2C17 18.4 12 20.4 4.5 23.6l.4 3.4 8.4.6-2.2 3.2 8.6.6L21 43l3-3.6 3 3.6 3-3.6 3 3.6 3-3.6z" fill={W} />
+      <path d="M16.6 20.2l4.4-.6" stroke={cut} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M6 26.6h6" stroke={cut} strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M26.6 28c2.4 3.4 3 8.6 2.6 14.6" fill="none" stroke={cut} strokeWidth="1.3" strokeLinecap="round" />
+    </g>
+  ),
+  /** A wild boar facing left, bristled back and tusk showing. */
+  boar: (cut) => (
+    <g>
+      <path d="M5 27.5c.4-5 6-9.4 14.4-11L22.6 12l2.6 3 3-3.4 2.8 3.2 3-2.4 1.4 3.4C40.8 17.6 44 22 43.2 28.4L42.4 35h-3.6l-.8-4.6-3.6.8-.8 5.4h-3.8l-.6-5.6H17.6L16.8 37H13l-.2-6.2C9.4 30.4 6.4 29.6 5 27.5z" fill={W} />
+      <path d="M15.2 17.8l1.6-4.8 3 3.8z" fill={W} />
+      <path d="M11.2 27.6c-1.6-1.4-1.6-3.8 0-5.6" fill="none" stroke={cut} strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="14" cy="21.6" r="1.1" fill={cut} />
+      <path d="M43 22.4c2.4-.4 2.8 2.4 1 3" {...stroke(1.6)} />
+    </g>
+  ),
+  /** A bull's head affronty, its horns curving up. */
+  bull_head: (cut) => {
+    const horn = <path d="M15.4 17.6C7 17.4 2.6 11.6 4.4 3.6 6.4 9 9.6 11.2 15.6 12z" fill={W} />;
+    return (
+      <g>
+        {horn}
+        <g transform="translate(48 0) scale(-1 1)">{horn}</g>
+        <path d="M5.6 16.4c2.6 1.6 5 2 8 2l3 2.4h14.8l3-2.4c3 0 5.4-.4 8-2-1 4-3.6 6.6-7 6.8l-3.8 3.4L30 39c-.6 3.4-3 5.2-6 5.2s-5.4-1.8-6-5.2l-1.6-12.8-3.8-3.4c-3.4-.2-6-2.8-7-6.8z" fill={W} />
+        <path d="M15.2 12.6h17.6l-1.4 8.2H16.6z" fill={W} />
+        <circle cx="19.2" cy="25.4" r="1.6" fill={cut} />
+        <circle cx="28.8" cy="25.4" r="1.6" fill={cut} />
+        <ellipse cx="21.2" cy="39" rx="1.3" ry="1.8" fill={cut} />
+        <ellipse cx="26.8" cy="39" rx="1.3" ry="1.8" fill={cut} />
+      </g>
+    );
+  },
+  /** A ram's head affronty, its horns curled round at the sides. */
+  ram_head: (cut) => {
+    const horn = <path d="M20 12.6C13 6.6 4.4 10.6 4.6 19c.2 7.2 9.6 8.6 10.4 2.6.4-3.2-2.8-4.4-4.4-2.6" {...stroke(4.4)} />;
+    return (
+      <g>
+        {horn}
+        <g transform="translate(48 0) scale(-1 1)">{horn}</g>
+        <path d="M17.2 10.4h13.6l2.4 11-3 14.8c-.8 4.4-3.2 7-6.2 7s-5.4-2.6-6.2-7l-3-14.8z" fill={W} />
+        <path d="M19.6 21.4l3 .8M28.4 21.4l-3 .8" stroke={cut} strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M21.6 37.6l2.4 1.8 2.4-1.8" fill="none" stroke={cut} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    );
+  },
+  /** A swan swimming, its neck curved and wing raised. */
+  swan: (cut) => (
+    <g>
+      <path d="M8 29c3.6 9 26 11 35.5-1-1.4-8.6-6-15-14.4-15.4 3.4 3.6 3.6 8.6 1 11.6-3 3.4-9.4 4.8-14 4.8z" fill={W} />
+      <path d="M15 30.5C12 22.4 6.6 18.4 9 11.6c1.6-4.4 7-4.6 8.4-.8" {...stroke(4.4)} />
+      <path d="M17 9.4l6 3.2-6.4.6z" fill={W} />
+      <path d="M30 17c2.6 3.6 2.2 8-1 10.6" fill="none" stroke={cut} strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M5 40c3.2-2 6.4-2 9.6 0s6.2 2 9.4 0 6.2-2 9.4 0 6.4 2 9.6 0" {...stroke(2.2)} />
+    </g>
+  ),
+  /** An owl affronty on a branch, ear tufts up, its round eyes staring. */
+  owl: (cut) => (
+    <g>
+      <path d="M11.4 6.5l5.4 5.6c4.4-1.4 10-1.4 14.4 0l5.4-5.6.6 14c2 9.4-2 19.6-13.2 21.4C12.8 40.1 8.8 29.9 10.8 20.5z" fill={W} />
+      <circle cx="18" cy="21.4" r="5.4" fill={cut} />
+      <circle cx="30" cy="21.4" r="5.4" fill={cut} />
+      <circle cx="18" cy="21.4" r="2.4" fill={W} />
+      <circle cx="30" cy="21.4" r="2.4" fill={W} />
+      <path d="M22 27.8l2 3.6 2-3.6" fill={cut} />
+      <path d="M18.6 34l2.4 2 3-2 3 2 2.4-2" fill="none" stroke={cut} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5 43.5h38" {...stroke(2.6)} />
+    </g>
+  ),
+  /** A bee seen from above, wings spread, its abdomen banded. */
+  bee: (cut) => (
+    <g>
+      <ellipse cx="14.6" cy="17" rx="8.4" ry="5" transform="rotate(30 14.6 17)" fill={W} />
+      <ellipse cx="33.4" cy="17" rx="8.4" ry="5" transform="rotate(-30 33.4 17)" fill={W} />
+      <ellipse cx="24" cy="30" rx="8.6" ry="11.6" fill={cut} />
+      <circle cx="24" cy="15.4" r="5.8" fill={cut} />
+      <ellipse cx="24" cy="30" rx="7" ry="10.4" fill={W} />
+      <circle cx="24" cy="15.4" r="4.4" fill={W} />
+      <path d="M17.4 27h13.2M17.4 32.6h13.2M19.4 37.6h9.2" stroke={cut} strokeWidth="2.2" />
+      <path d="M22 11.4l-3.4-6M26 11.4l3.4-6" {...stroke(1.8)} />
+      <path d="M22.4 40l1.6 5 1.6-5z" fill={W} />
+    </g>
+  ),
+  /** A dolphin arching to the right, its dorsal fin up and flukes down. */
+  dolphin: (cut) => (
+    <g>
+      <path d="M9.6 31C11 20 19 13 28 13c6 0 10 3.6 11.6 8.6l5.9 3-.5 1.8-6.2.2c-3.4-3.2-8.2-5.2-13.2-4.8-6 .6-10.2 5.2-11.2 10.2l3.2 7.6-5.4-2.4-6.8 2.6z" fill={W} />
+      <path d="M22.4 14c1.6-3 2.6-5.6 2.2-8.4 2.8 2.2 4.8 5 5.4 7.8z" fill={W} />
+      <path d="M29.6 21.8l-2.2 6.4 5.2-5z" fill={W} />
+      <circle cx="36.8" cy="20.4" r="1.1" fill={cut} />
+    </g>
+  ),
+  /** A simple crown of three points, each tipped with a ball. */
+  crown: (cut) => (
+    <g>
+      <path d="M8.6 34.5L6 14.5l9.4 8.6L24 9.5l8.6 13.6 9.4-8.6-2.6 20z" fill={W} />
+      <rect x="8.4" y="36.5" width="31.2" height="5.6" rx="1" fill={W} />
+      <circle cx="6" cy="12.6" r="2.8" fill={W} />
+      <circle cx="24" cy="7.4" r="2.8" fill={W} />
+      <circle cx="42" cy="12.6" r="2.8" fill={W} />
+      <circle cx="16" cy="39.3" r="1.5" fill={cut} />
+      <circle cx="24" cy="39.3" r="1.5" fill={cut} />
+      <circle cx="32" cy="39.3" r="1.5" fill={cut} />
+    </g>
+  ),
+  /** An upright sword, point up. */
+  sword: (cut) => sword(cut),
+  /** Two swords crossed in saltire, points up. */
+  crossed_swords: (cut) => (
+    <g>
+      <g transform="rotate(-38 24 24)">{sword(cut)}</g>
+      <g transform="rotate(38 24 24)">
+        <path d="M24 3l3.2 5V29h-6.4V8z" fill="none" stroke={cut} strokeWidth="2.8" />
+        <rect x="13" y="29" width="22" height="3.6" rx="1.6" fill="none" stroke={cut} strokeWidth="2.8" />
+        <rect x="22.2" y="32" width="3.6" height="8" fill="none" stroke={cut} strokeWidth="2.8" />
+        {sword(cut)}
+      </g>
+    </g>
+  ),
+  /** A castle of three battlemented towers, the middle one tallest, its gate open. */
+  castle: (cut) => {
+    const tower = (x: number, w: number, top: number) => {
+      const m = w / 3.6;
+      const g = (w - 3 * m) / 2;
+      return `M${x} 43V${top}h${m}v3h${g}v-3h${m}v3h${g}v-3h${m}V43z`;
+    };
+    return (
+      <g>
+        <rect x="12" y="24" width="24" height="19" fill={W} />
+        <path d={tower(4, 10.5, 13)} fill={W} />
+        <path d={tower(33.5, 10.5, 13)} fill={W} />
+        <path d={tower(17.5, 13, 5)} fill={W} />
+        <path d="M19.5 43v-6.6a4.5 4.5 0 0 1 9 0V43z" fill={cut} />
+        <rect x="22.6" y="14" width="2.8" height="5.6" rx="1.4" fill={cut} />
+        <rect x="7.8" y="22" width="2.8" height="5" rx="1.4" fill={cut} />
+        <rect x="37.4" y="22" width="2.8" height="5" rx="1.4" fill={cut} />
+      </g>
+    );
+  },
+  /** A plough: beam, handles, coulter, and the share with its mouldboard. */
+  plough: () => (
+    <g>
+      <path d="M4 14.5L33 24.5M31 26L42.6 8M34 32l11-15.6" {...stroke(3)} />
+      <path d="M14.6 18l-2.2 16" {...stroke(2.6)} />
+      <path d="M6 42L34 42V25.6c-7.4 1-13 5.6-15.6 11.4z" fill={W} />
+    </g>
+  ),
+  /** A millstone, its furrows dressed round the eye. */
+  millstone: (cut) => (
+    <g>
+      <circle cx="24" cy="24" r="18.5" fill={W} />
+      {Array.from({ length: 8 }, (_, k) => {
+        const [x0, y0] = polar(k * 45, 7.2);
+        const [x1, y1] = polar(k * 45 + 28, 16);
+        return <path key={k} d={`M${x0.toFixed(2)} ${y0.toFixed(2)}L${x1.toFixed(2)} ${y1.toFixed(2)}`} stroke={cut} strokeWidth="1.8" strokeLinecap="round" />;
+      })}
+      <circle cx="24" cy="24" r="4.4" fill={cut} />
+    </g>
+  ),
+  /** An oak, its broad crown lobed and its trunk spreading at the root. */
+  oak: (cut) => (
+    <g>
+      <path d="M21 28.5l-.8 10.8-5.6 3.7h18.8l-5.6-3.7-.8-10.8z" fill={W} />
+      <g fill={W}>
+        <circle cx="24" cy="13" r="8.6" />
+        <circle cx="14.4" cy="18.6" r="8" />
+        <circle cx="33.6" cy="18.6" r="8" />
+        <circle cx="16.6" cy="26.4" r="6.6" />
+        <circle cx="31.4" cy="26.4" r="6.6" />
+        <circle cx="24" cy="24" r="8.4" />
+      </g>
+      <path d="M24 32V22M24 27l-5.4-4.4M24 25.6l5-4" fill="none" stroke={cut} strokeWidth="1.6" strokeLinecap="round" />
+    </g>
+  ),
+  /** A lily in flower: three petals curling out of the cup, on a stem with two leaves. */
+  lily: () => (
+    <g fill={W}>
+      <path d="M24 3.5c3.6 5.6 4.4 13 0 21.5-4.4-8.5-3.6-15.9 0-21.5z" />
+      <path d="M22.2 24.6C16 23.4 9.6 18.4 6 10.6c5.8 1 11 4.4 15.6 9.6z" />
+      <path d="M25.8 24.6c6.2-1.2 12.6-6.2 16.2-14-5.8 1-11 4.4-15.6 9.6z" />
+      <path d="M18.4 22.6h11.2L27.4 29h-6.8z" />
+      <path d="M24 28.5V44.5" {...stroke(2.6)} />
+      <path d="M24 42.5c-5.8-.6-10-4.4-11.6-10 5.4 1 9.6 4.2 11.6 10zM24 39c5.6-.4 9.8-3.8 11.4-9-5.2.6-9.4 3.6-11.4 9z" />
+    </g>
+  ),
+  /** A trefoil: three round leaves on a short stalk. */
+  trefoil: () => (
+    <g fill={W}>
+      <circle cx="24" cy="12.6" r="7.6" />
+      <circle cx="15.6" cy="26.2" r="7.6" />
+      <circle cx="32.4" cy="26.2" r="7.6" />
+      <circle cx="24" cy="22" r="5" />
+      <path d="M24 26c0 6.6 1 12 3.6 17.5" {...stroke(3)} />
+    </g>
+  ),
+  /** An eight-petalled rosette round a seeded centre. */
+  rosette: (cut) => (
+    <g>
+      {Array.from({ length: 8 }, (_, k) => {
+        const [x, y] = polar(k * 45 - 90, 10.6);
+        return <ellipse key={k} cx={x} cy={y} rx="4.8" ry="8.2" transform={`rotate(${k * 45} ${x} ${y})`} fill={W} />;
+      })}
+      <circle cx="24" cy="24" r="6.6" fill={cut} />
+      <circle cx="24" cy="24" r="4.4" fill={W} />
+    </g>
+  ),
+  /** A sunflower: a ring of petals round a seeded disc, on a stem with a leaf. */
+  sunflower: (cut) => (
+    <g>
+      <path d="M24 32v13" {...stroke(2.8)} />
+      <path d="M24 40c1.4-4 5.2-6.6 10.6-6.2-1.6 4.4-5.6 6.8-10.6 6.2z" fill={W} />
+      {Array.from({ length: 14 }, (_, k) => {
+        const [x, y] = polar((k * 360) / 14 - 90, 12, 24, 19);
+        return <ellipse key={k} cx={x} cy={y} rx="2.6" ry="4.6" transform={`rotate(${(k * 360) / 14} ${x} ${y})`} fill={W} />;
+      })}
+      <circle cx="24" cy="19" r="8.6" fill={cut} />
+      <circle cx="24" cy="19" r="7.2" fill={W} />
+      {[
+        [21.4, 16.4],
+        [26.6, 16.4],
+        [24, 19],
+        [21.4, 21.6],
+        [26.6, 21.6],
+      ].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.1" fill={cut} />
+      ))}
+    </g>
+  ),
+  /** A tulip: a three-pointed cup on a stem between two leaves. */
+  tulip: (cut) => (
+    <g>
+      <path d="M24 27v17.5" {...stroke(2.8)} />
+      <path d="M23 44c-6-1.6-10.4-7-11.6-14.4 6.2 2.6 10.2 7.6 11.6 14.4zM25 44c6-1.6 10.4-7 11.6-14.4-6.2 2.6-10.2 7.6-11.6 14.4z" fill={W} />
+      <path d="M14 6.5l5.6 6L24 4.5l4.4 8 5.6-6c2.4 7 2 14.6-1.8 19-2.4 2.8-5.2 3.8-8.2 3.8s-5.8-1-8.2-3.8c-3.8-4.4-4.2-12-1.8-19z" fill={W} />
+      <path d="M19.6 12.5c.4 6 1.8 11 4.4 16" fill="none" stroke={cut} strokeWidth="1.4" strokeLinecap="round" />
+    </g>
+  ),
+  /** A scallop shell, its ribs fanning from the hinge. */
+  shell: (cut) => {
+    const angles = Array.from({ length: 8 }, (_, k) => 200 + k * 20);
+    const rim = angles.map((a) => polar(a, 18, 24, 27));
+    const bulges = angles.slice(1).map((a) => polar(a - 10, 20.6, 24, 27));
+    const f = (p: [number, number]) => p.map((v) => v.toFixed(2)).join(" ");
+    const d = `M24 41L${f(rim[0])}${bulges.map((b, i) => `Q${f(b)} ${f(rim[i + 1])}`).join("")}Z`;
+    return (
+      <g>
+        <path d={d} fill={W} />
+        <path d="M17.6 38h12.8l-1.6 5.6h-9.6z" fill={W} />
+        {angles.slice(1, -1).map((a) => {
+          const [x, y] = polar(a, 16.6, 24, 27);
+          return <path key={a} d={`M24 37.6L${x.toFixed(2)} ${y.toFixed(2)}`} stroke={cut} strokeWidth="1.5" strokeLinecap="round" />;
+        })}
+        <path d="M17.6 38h12.8" stroke={cut} strokeWidth="1.2" />
+      </g>
+    );
+  },
+  /** A two-masted sailing ship, square sails set and pennants flying, a raised stern. */
+  ship: () => (
+    <g fill={W}>
+      <path d="M3 31.5h42l-5 9H9.4z" />
+      <path d="M34 27h10.5v4.5H34z" />
+      <path d="M16.5 4v28M31.5 6v26" {...stroke(1.8)} />
+      <path d="M9.6 12.6h13.8c1.8 4 1.8 9.4 0 13.4H9.6c1.8-4 1.8-9.4 0-13.4zM24.6 14h13.8c1.8 3.8 1.8 8.8 0 12.6H24.6c1.8-3.8 1.8-8.8 0-12.6z" />
+      <path d="M12 6.8h9c1 1.4 1 3.2 0 4.6h-9c1-1.4 1-3.2 0-4.6zM27 8.6h9c1 1.4 1 3.2 0 4.6h-9c1-1.4 1-3.2 0-4.6z" />
+      <path d="M16.5 3.4l6 1.6-6 1.6zM31.5 5.4l6 1.6-6 1.6z" />
+    </g>
+  ),
+};
+
+export const CHARGES: Record<string, (cut: string) => ReactNode> = { ...MOTIFS, ...NEW, ...CALIFORNIA, ...MORE };

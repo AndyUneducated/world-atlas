@@ -12,6 +12,13 @@
  * - sun_canton: the territory's rising sun in the canton (the new industrial cities of the south);
  * - seal: a round seal with its legend on a plain field (the oldest flags still flown);
  * - nordic, bands, hoist, diagonal, mirror: one-off designs.
+ *
+ * Added in M159, so that no one layout carries the flags of a whole region:
+ * - quartered, saltire, greek_cross, chevron, chief, canton, pall, stripes, checky, rings, gyronny, bend, dancetty,
+ *   wavy_bars, fimbriated, wide_center, sunburst, star_ring, bordure_disc: the common partitions and ordinaries;
+ * - tricolour_arms, shield: a tricolour or plain field with a shield of arms (Vedra's civic flags);
+ * - badge, initials, wordmark, swoosh, split_disc, arc: logo flags for parties and organisations, some with
+ *   their initials (`text`).
  */
 import type { ReactNode } from "react";
 import { CHARGES } from "./charges";
@@ -23,6 +30,9 @@ const H = 40;
 
 const FLAG_LAYOUTS = [
   "ensign", "banner", "horizon", "border", "ivuran", "sun_canton", "seal", "nordic", "bands", "hoist", "diagonal", "mirror",
+  "quartered", "saltire", "greek_cross", "chevron", "chief", "canton", "pall", "stripes", "checky", "rings", "tricolour_arms",
+  "shield", "wide_center", "dancetty", "wavy_bars", "star_ring", "sunburst", "gyronny", "fimbriated", "bend", "bordure_disc",
+  "badge", "initials", "wordmark", "swoosh", "split_disc", "arc",
 ] as const;
 
 interface Ctx {
@@ -307,8 +317,460 @@ function seal(c: Ctx) {
   );
 }
 
+
+const ink = (c: Ctx) => c.spec.charge_color ?? "#fff";
+
+/** Four quarters, the first and last alike (or four colours), a charge on a disc where they meet. */
+function quartered(c: Ctx) {
+  const [a, b, x = b, y = a, disc] = c.spec.colors;
+  return (
+    <>
+      <rect width={30} height={20} fill={a} />
+      <rect x={30} width={30} height={20} fill={b} />
+      <rect y={20} width={30} height={20} fill={x} />
+      <rect x={30} y={20} width={30} height={20} fill={y} />
+      {disc && <circle cx="30" cy="20" r="9.5" fill={disc} />}
+      {c.spec.charge && charge(c, 30, 20, disc ? 13 : 15)}
+    </>
+  );
+}
+
+/** A diagonal cross corner to corner, edged when a third colour is given. */
+function saltire(c: Ctx) {
+  const [field, cross, inner] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <path d={`M0 0L${W} ${H}M${W} 0L0 ${H}`} stroke={cross} strokeWidth="8" />
+      {inner && <path d={`M0 0L${W} ${H}M${W} 0L0 ${H}`} stroke={inner} strokeWidth="3" />}
+      {c.spec.charge && (
+        <>
+          <circle cx="30" cy="20" r="8.5" fill={cross} />
+          {charge(c, 30, 20, 12)}
+        </>
+      )}
+    </>
+  );
+}
+
+/** A centred cross with equal arms; the charge in the upper hoist quarter. */
+function greekCross(c: Ctx) {
+  const [field, cross] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <rect x="26" width="8" height={H} fill={cross} />
+      <rect y="16" width={W} height="8" fill={cross} />
+      {c.spec.charge && charge(c, 13, 8, 10)}
+    </>
+  );
+}
+
+/** A chevron from the hoist pointing into the fly, the charge in the fly. */
+function chevron(c: Ctx) {
+  const [field, band, inner] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <path d={`M0 0H9L31 20L9 ${H}H0L22 20Z`} fill={band} />
+      {inner && <path d={`M0 0L22 20L0 ${H}Z`} fill={inner} />}
+      {c.spec.charge && charge(c, 44, 20, 18)}
+    </>
+  );
+}
+
+/** A broad band across the top (the chief) with the charge in it, or (charge_in: ground) on the field below. */
+function chief(c: Ctx) {
+  const [field, top, line] = c.spec.colors;
+  const below = c.spec.charge_in === "ground";
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <rect width={W} height="13" fill={top} />
+      {line && <rect y="13" width={W} height="1.6" fill={line} />}
+      {c.spec.charge && (below ? charge(c, 30, 27, 16) : charge(c, 30, 6.5, 10))}
+    </>
+  );
+}
+
+/** A plain field with a canton at the upper hoist holding the charge; an optional stripe along the foot. */
+function canton(c: Ctx) {
+  const [field, box, foot] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      {foot && <rect y="33" width={W} height="7" fill={foot} />}
+      <rect width="26" height="20" fill={box} />
+      {c.spec.charge && charge(c, 13, 10, 13)}
+    </>
+  );
+}
+
+/** A Y-shaped pall, its stem running to the fly. */
+function pall(c: Ctx) {
+  const [field, band, triangle] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <path d={`M0 0L24 20L0 ${H}M24 20H${W}`} stroke={band} strokeWidth="7" fill="none" />
+      {triangle && <path d={`M0 4.6L18.6 20L0 35.4Z`} fill={triangle} />}
+      {c.spec.charge && charge(c, triangle ? 6.5 : 44, triangle ? 20 : 9, triangle ? 8 : 11)}
+    </>
+  );
+}
+
+/** count stripes (default 7) alternating the first two colours, a canton in the third with the charge. */
+function stripes(c: Ctx) {
+  const [a, b, box] = c.spec.colors;
+  const n = c.spec.count ?? 7;
+  const h = H / n;
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => (
+        <rect key={i} y={i * h} width={W} height={h + 0.05} fill={i % 2 ? b : a} />
+      ))}
+      {box && <rect width="24" height={h * Math.ceil(n / 2)} fill={box} />}
+      {c.spec.charge && (box ? charge(c, 12, (h * Math.ceil(n / 2)) / 2, 12) : charge(c, 30, 20, 16))}
+    </>
+  );
+}
+
+/** A chequered hoist (or the whole field) of the first two colours, the charge on the plain fly. */
+function checky(c: Ctx) {
+  const [a, b, fly] = c.spec.colors;
+  const cols = fly ? 4 : 12;
+  const size = 5;
+  return (
+    <>
+      <rect width={W} height={H} fill={fly ?? a} />
+      {Array.from({ length: 8 }, (_, y) =>
+        Array.from({ length: cols }, (_, x) => <rect key={`${x}-${y}`} x={x * size} y={y * size} width={size} height={size} fill={(x + y) % 2 ? b : a} />),
+      )}
+      {c.spec.charge && (fly ? charge(c, 40, 20, 18) : (
+        <>
+          <circle cx="30" cy="20" r="9" fill={a} />
+          {charge(c, 30, 20, 12)}
+        </>
+      ))}
+    </>
+  );
+}
+
+/** Concentric rings in the given colours on the first, the charge at their heart. */
+function rings(c: Ctx) {
+  const [field, ...ring] = c.spec.colors;
+  const r0 = 17;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      {ring.map((col_, i) => (
+        <circle key={i} cx="30" cy="20" r={r0 - i * (r0 / (ring.length + 0.6))} fill={col_} />
+      ))}
+      {c.spec.charge && charge(c, 30, 20, 11)}
+    </>
+  );
+}
+
+function shieldPath(cx: number, y0: number, w: number, h: number) {
+  const x0 = cx - w / 2;
+  const x1 = cx + w / 2;
+  return `M${x0} ${y0}H${x1}V${y0 + h * 0.55}Q${x1} ${y0 + h * 0.88} ${cx} ${y0 + h}Q${x0} ${y0 + h * 0.88} ${x0} ${y0 + h * 0.55}Z`;
+}
+
+/** Three bands, upright (vertical) or across, with a shield of arms in the middle: the shield's field is the
+ * fourth colour, its rim the fifth (default gold). */
+function tricolourArms(c: Ctx) {
+  const [a, b, x, field = b, rim = "#E9B949"] = c.spec.colors;
+  const v = c.spec.vertical;
+  return (
+    <>
+      {v ? (
+        <>
+          <rect width="20" height={H} fill={a} />
+          <rect x="20" width="20" height={H} fill={b} />
+          <rect x="40" width="20" height={H} fill={x} />
+        </>
+      ) : (
+        <>
+          <rect width={W} height="13.34" fill={a} />
+          <rect y="13.33" width={W} height="13.34" fill={b} />
+          <rect y="26.66" width={W} height="13.34" fill={x} />
+        </>
+      )}
+      <path d={shieldPath(v ? 30 : 22, 8, 15, 24)} fill={field} stroke={rim} strokeWidth="1.3" />
+      {charge(c, v ? 30 : 22, 18.6, 11)}
+    </>
+  );
+}
+
+/** A plain or two-band field with a shield of arms at the centre (or at the hoist, division: wedge). */
+function shield(c: Ctx) {
+  const [upper, lower = upper, field = "#fff", rim] = c.spec.colors;
+  const cx = c.spec.division === "wedge" ? 16 : 30;
+  return (
+    <>
+      <rect width={W} height={20} fill={upper} />
+      <rect y="20" width={W} height={20} fill={lower} />
+      <path d={shieldPath(cx, 6, 19, 29)} fill={field} stroke={rim ?? "none"} strokeWidth="1.4" />
+      {charge(c, cx, 18.5, 14)}
+    </>
+  );
+}
+
+/** Three bands across, the middle twice as wide, the charge at its hoist third. */
+function wideCenter(c: Ctx) {
+  const [edge, middle, other = edge] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height="10" fill={edge} />
+      <rect y="10" width={W} height="20" fill={middle} />
+      <rect y="30" width={W} height="10" fill={other} />
+      {c.spec.charge && charge(c, c.spec.charge_in === "horizon" ? 30 : 19, 20, 16)}
+    </>
+  );
+}
+
+/** Divided across by a zigzag (indented) line, the charge in the upper part. */
+function dancetty(c: Ctx) {
+  const [upper, lower] = c.spec.colors;
+  const n = c.spec.count ?? 6;
+  const step = W / n;
+  let d = `M0 25`;
+  for (let i = 0; i < n; i++) d += `L${i * step + step / 2} 18L${(i + 1) * step} 25`;
+  const vertical = c.spec.vertical;
+  return (
+    <>
+      <rect width={W} height={H} fill={upper} />
+      {vertical ? (
+        <path d={`M17 0` + Array.from({ length: 5 }, (_, i) => `L23 ${i * 8 + 4}L17 ${i * 8 + 8}`).join("") + `H${W}V0Z`} fill={lower} />
+      ) : (
+        <path d={d + `V${H}H0Z`} fill={lower} />
+      )}
+      {c.spec.charge && (vertical ? charge(c, 41, 20, 17) : charge(c, 30, 10, 12))}
+    </>
+  );
+}
+
+/** count wavy bars (default 3) of the second colour on the first, the charge above them. */
+function wavyBars(c: Ctx) {
+  const [field, bar, third = bar] = c.spec.colors;
+  const n = c.spec.count ?? 3;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      {Array.from({ length: n }, (_, i) => (
+        <path key={i} d={waves(22 + i * (16 / n) + 1.5, 4, 1.8)} fill="none" stroke={i % 2 ? third : bar} strokeWidth={9 / n + 0.6} />
+      ))}
+      {c.spec.charge && charge(c, 30, 10.5, 12)}
+    </>
+  );
+}
+
+/** A ring of count stars (default 8) round the charge, on a plain field or over a band along the foot. */
+function starRing(c: Ctx) {
+  const [field, star_, foot] = c.spec.colors;
+  const n = c.spec.count ?? 8;
+  const cy = foot ? 17 : 20;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      {foot && <rect y="33" width={W} height="7" fill={foot} />}
+      {Array.from({ length: n }, (_, i) => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        return <path key={i} d={starPoints(30 + 12 * Math.cos(a), cy + 12 * Math.sin(a), 1.9)} fill={star_} />;
+      })}
+      {c.spec.charge && charge(c, 30, cy, 12)}
+    </>
+  );
+}
+
+function starPoints(x: number, y: number, r: number) {
+  const pts = Array.from({ length: 10 }, (_, k) => {
+    const a = -Math.PI / 2 + (k * Math.PI) / 5;
+    const rr = k % 2 ? r * 0.42 : r;
+    return `${(x + rr * Math.cos(a)).toFixed(2)} ${(y + rr * Math.sin(a)).toFixed(2)}`;
+  });
+  return `M${pts.join("L")}Z`;
+}
+
+/** Rays of two colours from the centre (or, division: pile, from the foot), a disc with the charge. */
+function sunburst(c: Ctx) {
+  const [a, b, disc] = c.spec.colors;
+  const n = c.spec.count ?? 16;
+  const fromFoot = c.spec.division === "pile";
+  const cx = 30;
+  const cy = fromFoot ? H : 20;
+  const rays = Array.from({ length: n }, (_, i) => {
+    const a0 = (i * 2 * Math.PI) / n;
+    const a1 = ((i + 1) * 2 * Math.PI) / n;
+    return `M${cx} ${cy}L${cx + 80 * Math.cos(a0)} ${cy + 80 * Math.sin(a0)}L${cx + 80 * Math.cos(a1)} ${cy + 80 * Math.sin(a1)}Z`;
+  });
+  return (
+    <>
+      <rect width={W} height={H} fill={a} />
+      {rays.map((d, i) => i % 2 === 0 && <path key={i} d={d} fill={b} />)}
+      {disc && <circle cx={cx} cy={fromFoot ? H : cy} r={fromFoot ? 13 : 9} fill={disc} />}
+      {c.spec.charge && charge(c, cx, fromFoot ? 33 : cy, fromFoot ? 10 : 12)}
+    </>
+  );
+}
+
+/** Eight wedges meeting at the centre, alternating two colours, the charge on a disc. */
+function gyronny(c: Ctx) {
+  const [a, b, disc] = c.spec.colors;
+  const pts = [[0, 0], [30, 0], [W, 0], [W, 20], [W, H], [30, H], [0, H], [0, 20]];
+  return (
+    <>
+      {pts.map((p, i) => {
+        const q = pts[(i + 1) % 8];
+        return <path key={i} d={`M30 20L${p[0]} ${p[1]}L${q[0]} ${q[1]}Z`} fill={i % 2 ? b : a} />;
+      })}
+      {disc && <circle cx="30" cy="20" r="9" fill={disc} />}
+      {c.spec.charge && charge(c, 30, 20, disc ? 12 : 14)}
+    </>
+  );
+}
+
+/** Three bands across parted by thin stripes of the fourth colour (default white), the charge in the middle band. */
+function fimbriated(c: Ctx) {
+  const [a, b, x, fim = "#fff"] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height="13.34" fill={a} />
+      <rect y="13.33" width={W} height="13.34" fill={b} />
+      <rect y="26.66" width={W} height="13.34" fill={x} />
+      <rect y="12.4" width={W} height="1.9" fill={fim} />
+      <rect y="25.7" width={W} height="1.9" fill={fim} />
+      {c.spec.charge && charge(c, c.spec.charge_in === "horizon" ? 30 : 11, 20, 9.5)}
+    </>
+  );
+}
+
+/** A band from the upper hoist to the lower fly over a field of one or two colours, the charge above it. */
+function bend(c: Ctx) {
+  const [upper, band, lower = upper] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={upper} />
+      <path d={`M${W} 0V${H}H0Z`} fill={lower} />
+      <path d={`M0 0L${W} ${H}`} stroke={band} strokeWidth="9" />
+      {c.spec.charge && charge(c, 40, 10, 12)}
+    </>
+  );
+}
+
+/** A broad border round a field with a disc at the centre bearing the charge. */
+function bordureDisc(c: Ctx) {
+  const [rim, field, disc] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={rim} />
+      <rect x="5" y="5" width={W - 10} height={H - 10} fill={field} />
+      {disc && <circle cx="30" cy="20" r="10.5" fill={disc} />}
+      {c.spec.charge && charge(c, 30, 20, disc ? 14 : 18)}
+    </>
+  );
+}
+
+const sans = "'Helvetica Neue', Arial, sans-serif";
+
+/** A logo flag: a rounded badge in the middle with the charge, the initials beneath it when given. */
+function badge(c: Ctx) {
+  const [field, box, letters = ink(c)] = c.spec.colors;
+  const text = c.spec.text;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <rect x={text ? 21 : 19} y={text ? 4.5 : 8} width={text ? 18 : 22} height={text ? 18 : 22} rx="5" fill={box} />
+      {charge(c, 30, text ? 13.5 : 19, text ? 12 : 15)}
+      {text && (
+        <text x="30" y="34" textAnchor="middle" fontSize="8.5" fontWeight="800" fontFamily={sans} letterSpacing="0.4" fill={letters}>
+          {text}
+        </text>
+      )}
+    </>
+  );
+}
+
+/** A logo flag: the party's initials large across the field over an underline, the charge before them. */
+function initials(c: Ctx) {
+  const [field, letters, line = letters] = c.spec.colors;
+  const text = c.spec.text ?? "";
+  const size = text.length > 3 ? 12 : 15;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <text x={c.spec.charge ? 36 : 30} y="25.5" textAnchor="middle" fontSize={size} fontWeight="900" fontFamily={sans} fill={letters}>
+        {text}
+      </text>
+      <rect x="8" y="30" width="44" height="2.4" rx="1.2" fill={line} />
+      {c.spec.charge && charge(c, 11.5, 20, 11, ink(c))}
+    </>
+  );
+}
+
+/** A logo flag: the charge on the upper field, a band along the foot carrying the initials. */
+function wordmark(c: Ctx) {
+  const [field, band, letters = field] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <rect y="27" width={W} height="13" fill={band} />
+      {charge(c, 30, 13.5, 17)}
+      {c.spec.text && (
+        <text x="30" y="36.4" textAnchor="middle" fontSize="8" fontWeight="800" fontFamily={sans} letterSpacing="0.8" fill={letters}>
+          {c.spec.text}
+        </text>
+      )}
+    </>
+  );
+}
+
+/** A logo flag: a sweeping band rising from the lower hoist to the upper fly, the charge above it. */
+function swoosh(c: Ctx) {
+  const [field, band, second] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <path d={`M0 ${H}V31C18 35 38 26 ${W} 9V20C40 33 20 40 6 ${H}Z`} fill={band} />
+      {second && <path d={`M0 ${H}V36C20 39 42 31 ${W} 22V27C44 35 26 40 14 ${H}Z`} fill={second} />}
+      {c.spec.charge && charge(c, 18, 14, 14)}
+    </>
+  );
+}
+
+/** Divided upright, a disc on the line counterchanged, the charge on it. */
+function splitDisc(c: Ctx) {
+  const [a, b] = c.spec.colors;
+  return (
+    <>
+      <rect width="30" height={H} fill={a} />
+      <rect x="30" width="30" height={H} fill={b} />
+      <path d="M30 9A11 11 0 0 0 30 31Z" fill={b} />
+      <path d="M30 9A11 11 0 0 1 30 31Z" fill={a} />
+      {c.spec.charge && charge(c, 30, 20, 13)}
+    </>
+  );
+}
+
+/** A logo flag: a rising arc (half a ring) from the foot with the charge inside it, a line beneath. */
+function arc(c: Ctx) {
+  const [field, ring, line] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <path d="M12 32A18 18 0 0 1 48 32H42A12 12 0 0 0 18 32Z" fill={ring} />
+      {line && <rect x="8" y="33.5" width="44" height="2.2" fill={line} />}
+      {c.spec.charge && charge(c, 30, 25, 11)}
+    </>
+  );
+}
+
 const LAYOUTS: Record<(typeof FLAG_LAYOUTS)[number], (c: Ctx) => ReactNode> = {
   ensign, banner, horizon, border, ivuran, sun_canton: sunCanton, seal, nordic, bands, hoist, diagonal, mirror,
+  quartered, saltire, greek_cross: greekCross, chevron, chief, canton, pall, stripes, checky, rings, tricolour_arms: tricolourArms,
+  shield, wide_center: wideCenter, dancetty, wavy_bars: wavyBars, star_ring: starRing, sunburst, gyronny, fimbriated, bend,
+  bordure_disc: bordureDisc, badge, initials, wordmark, swoosh, split_disc: splitDisc, arc,
 };
 
 /** A city's flag on the 60×40 box, or null if its layout is unknown. */

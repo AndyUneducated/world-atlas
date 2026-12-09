@@ -5,7 +5,7 @@ import { GroupTitle, NotApplicable, Paragraphs, Rows, Section, ShareBar, ShareRo
 import { Emblem, hasEmblem } from "./Emblem";
 import { Hemicycle } from "./Hemicycle";
 import { BodyName, Branch, CourtBody, MinisterList, OfficeRows, type PartyPart } from "./Politics";
-import { islandStates, isRegistryCountry } from "../lib/entity";
+import { isRegistryCountry } from "../lib/entity";
 import { displayName, formatNumber, formatPopulation, shortName, t, type StringKey } from "../lib/i18n";
 import type { AtlasData, Entity, Faith, FixedChamber, ForceBranch, Lang, Localized, NationFacts, WarStatus } from "../lib/types";
 import { useAtlas } from "../store";
@@ -135,9 +135,9 @@ function BlocBadge({ data, facts, lang }: { data: AtlasData; facts: NationFacts;
   );
 }
 
-/** The states that may recognise it: every state on Ranova but itself. */
+/** The states that may recognise it: every state in the world but itself (the island states, China and the United States). */
 function otherStates(data: AtlasData, entity: Entity) {
-  return islandStates(data).filter((e) => e.id !== entity.id).length;
+  return Object.values(data.entities).filter((e) => e.kind === "division" && e.subtype === "country" && e.id !== entity.id).length;
 }
 
 function IdentitySection({ data, entity, facts, lang }: { data: AtlasData; entity: Entity; facts: NationFacts; lang: Lang }) {

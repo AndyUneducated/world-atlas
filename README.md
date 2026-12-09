@@ -14,7 +14,8 @@ An interactive atlas of **Homeworld**, a fictional planet. The mapped regions ar
 territories, among them North Viking Island (北维京岛领地) and the Viking Islands
 (维京群岛领地); the US state of California; and Ranova (拉诺瓦岛), a tropical island
 about 1,500 km south-east of California shared by 30 nations in three blocs, and claimed
-whole by the United Republic it once was, now a government in exile.
+whole by the United Republic it once was, now a government in exile; and Vedra (维德拉岛), an
+island of some 570,000 km² north-east of Ranova shared by seven states.
 
 Live site: https://andyuneducated.github.io/world-atlas/
 
@@ -26,7 +27,7 @@ Everything on the map is generated from the YAML files in `world/`. Nothing in
 ```mermaid
 flowchart LR
   W["world/*.yaml<br/>canon and generator parameters"] --> B["pipeline/build.py"]
-  B --> R["one region per territory<br/>cn-nv, cn-vk, cn-ao, cn-es, us-ca, ranova"]
+  B --> R["one region per territory<br/>cn-nv, cn-vk, cn-ao, cn-es, us-ca, ranova, vedra"]
   R <-.-> C[(".cache/regions<br/>one result per region")]
   R --> M["merge: crossings,<br/>traffic and service"]
   M --> D["public/data<br/>GeoJSON, entities, terrain PMTiles"]
@@ -90,16 +91,19 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   fictional Viking (`art-x-viking`) and Buckham (`art-x-buckham`) on North Viking Island
   and the Viking Islands, Tavrunaq (`art-x-tavrunaq`) on the Arctic Ocean Territory, Ivuran
   (`art-x-ivuran`) on the Everlong Summer Islands, Spanish (`es`) in California, and on
-  Ranova Ranovan (`art-x-ranova`) and Kasiri (`art-x-kasiri`).
+  Ranova Ranovan (`art-x-ranova`) and Kasiri (`art-x-kasiri`); on Vedra Vanian
+  (`art-x-vanian`) and Arshaveti (`art-x-arshaveti`).
 - **Hierarchy.** Country → territory (`dependency`) → city (`locality`) → district
   (`borough`), following the Overture Maps division subtypes. Countries carry ISO 3166-1
   codes; division codes follow the six-digit GB/T 2260 pattern (`900000` → `900100` →
   `900101`). Ranova belongs to no country: its nations are themselves `country` entries
   with no parent (numeric codes `910`…`939`) and their cities localities with no districts;
   the United Republic in exile (`RA`, `950`) is a country like the others, marked
-  `uncontrolled` for the capital and area it does not hold.
+  `uncontrolled` for the capital and area it does not hold. Vedra's seven states are
+  likewise parentless countries (`940`…`946`); Vania and Kastria have first-level units
+  (`dependency`: provinces, autonomous regions, a colony, an occupied zone) above their cities.
 - **Regions.** Each territory has one generator file, `world/generator/<region>.yaml`
-  (`cn-nv`, `cn-vk`, `cn-ao`, `cn-es`, `us-ca`, `ranova`); its natural features live in `world/features/<region>-*.yaml` and are
+  (`cn-nv`, `cn-vk`, `cn-ao`, `cn-es`, `us-ca`, `ranova`, `vedra`); its natural features live in `world/features/<region>-*.yaml` and are
   only matched and used for street names inside that region.
 - **Routes.** Four grades, the same in every territory: national expressways `G-NV-1…`,
   territorial expressways `S-NV-1…`, territorial highways `S-NV-101…` and city roads
@@ -107,7 +111,7 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   territories are `G-XTR-1…` (`world/transport/cn-xtr.yaml`). California has territorial
   highways and county roads only, under real-style numbers (`I-5`, `US-101`, `SR-1`, `G4`, and the private `P48`);
   Ranova has territorial highways `S-RA-101…` and Masovoly's military roads, whose
-  `PA-` codes are random, not a series. A route's
+  `PA-` codes are random, not a series; Vedra has territorial highways `S-VD-101…`. A route's
   `via` lists cities or districts; `ring`, `straight` (straight legs, crossing hills and
   water on structures) and per-leg `legs` overrides shape the path. Territorial routes name
   a `shield` glyph for the upper half of their sign.

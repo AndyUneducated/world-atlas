@@ -31,6 +31,10 @@ export interface CityFlagSpec {
   charge_in?: "sky" | "horizon" | "ground";
   /** seal: the language of the legend, besides English. */
   legend?: NameLang;
+  /** stripes, wavy_bars, star_ring, sunburst, dancetty: how many stripes, bars, stars, rays or teeth. */
+  count?: number;
+  /** badge, initials, wordmark: the initials or short name written on the flag (Latin letters, up to 5). */
+  text?: string;
   /** Further charges, placed on the 60×40 box. */
   extra?: { charge: string; color: string; x: number; y: number; size: number }[];
 }
@@ -248,7 +252,7 @@ export interface NationFacts {
   power: Localized;
   bloc?: string | null;
   bloc_role?: Localized;
-  /** How many of the region's other states recognise it (for a country, of every region's states). */
+  /** How many of the world's other states recognise it (every island state, China and the United States). */
   recognition: number;
   /** A legislature with fixed seats, where there is no election to model. */
   legislature?: FixedChamber | NoBranch;
