@@ -1,0 +1,31 @@
+# Required buildings (M149): verify.py checks that every state, and every first-level unit of a state (a territory,
+# province, autonomous region or colony: subtype dependency), has each building here among its places, by its full
+# Chinese name. {name} is the state's or the unit's Chinese name. A unit needs the buildings under `all` and those
+# under its kind (its title.zh, e.g. 自治区, 殖民地); `legislature: true` adds its court and one building for each
+# department its legislature record lists (the US states).
+facilities:
+  country:CN:
+    units:
+      all:
+        - "{name}政府"
+        - "{name}政策和计划委员会"
+        - "{name}对外事务部"
+        - "{name}财政部"
+        - "{name}司法部"
+        - "{name}公共安全部"
+        - "{name}教育、科学和文化部"
+        - "{name}交通部"
+        - "{name}建设部"
+        - "{name}民政部"
+        - "{name}劳动和社会保障部"
+        - "{name}卫生和人类服务部"
+        - "{name}自然资源和环境保护部"
+        - "中央政府常驻{name}高级国务督办办公室"
+        - "中央政府常驻{name}巡视员办公室"
+        - "中央政府常驻{name}人权事务高级专员办公室"
+  country:US:
+    units:
+      all:
+        - "{name}州议会大厦"
+        - "{name}州长办公厅"
+      legislature: true

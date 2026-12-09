@@ -13,7 +13,7 @@ from . import placeforms
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIR = ROOT / "world"
 
-ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$")
+ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$")
 B32 = "0123456789abcdefghjkmnpqrstvwxyz"  # the alphabet of an id's six characters
 # Name languages, as NAME_LANGS in src/lib/types.ts: Chinese and English are required, the conlangs optional.
 NAME_LANGS = ("zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri")
@@ -26,6 +26,14 @@ PARENT_SUBTYPES = {"country": (), "dependency": ("country",), "locality": ("depe
 # Division codes (GB/T 2260): six digits, of which a territory uses the first two, a city four
 # and a district all six; the rest are zeros (900000 → 900100 → 900101). A state has its ISO 3166-1 code instead.
 CODE_DIGITS = {"dependency": 2, "locality": 4, "borough": 6}
+# Units a region can lay out as its top level with their cities as its last (states:): a state of its own, or a
+# first-level unit of a state (a province, an autonomous region, a colony: subtype dependency, its kind in title).
+STATE_UNITS = ("country", "dependency")
+# How a first-level unit stands towards its state's government, and its residents' citizenship (M149).
+STANCES = ("loyal", "autonomy", "dispute", "de_facto", "insurgency")
+# Organisations other than parties (politics.yaml organizations:, M149): what kind each is.
+ORG_TYPES = ("union", "business", "religious", "media", "ngo", "armed", "other")
+CITIZENSHIP = ("full", "partial", "none")
 # What a state may mark not applicable (na:), giving the reason: a government in exile has no people of its own.
 NA_FIELDS = ("population", "traits", "climate", "density", "economy", "demographics", "elections")
 # What a state may claim without controlling it (uncontrolled:); its card marks them so.
@@ -179,6 +187,9 @@ class World:
         self.railways = self._collect(root / "transport", "railways")
         # Building types (name: subtype and site); a place takes one with `type:`, and a file's `groups:` lay members out on slots.
         self.building_types: dict = _load(root / "registry" / "building_types.yaml").get("building_types") or {}
+        # the buildings each state and each of its first-level units must have (verify.py, M149)
+        fac = root / "registry" / "facilities.yaml"
+        self.facilities: dict = (_load(fac).get("facilities") or {}) if fac.exists() else {}
         self.places = self._collect(root / "places", "places", lambda doc: placeforms.expand_file(doc, self.building_types))
         # A region's features live in world/features/<generator file name>-*.yaml.
         # Each generator is merged over the settings every territory shares (world/generator/_defaults.yaml).
@@ -191,6 +202,8 @@ class World:
         self.politics: dict = _load(root / "politics.yaml")
         # every state: the countries of the registry and the states drawn on the map (subtype country)
         self.states = {i: e for i, e in self.entities.items() if e.get("subtype") == "country"}
+        # the states and provinces regions lay out with their cities as the last level (whose cities have no districts)
+        self._state_units = set(self.states) | {s for g in self.generators for s in g.get("states", [])}
         self._parents = {d.get("parent") for d in self.divisions.values()}
         self._region_of = {did: gen for gen in self.generators for did in self.region_members(gen)}
 
@@ -230,13 +243,25 @@ class World:
     def region_units(self, spec: dict) -> list[dict]:
         """A region's top divisions as its generator lays them out: the states drawn in it (states:), in that
         order, or else its territory's cities in code order."""
-        if "states" in spec:
+        if "states" in spec:  # states, or first-level units of states (provinces), or both
             return [self.divisions[s] for s in spec["states"] if s in self.divisions]
         return sorted(self.children(spec["territory"]), key=lambda d: d["codes"]["admin"])
 
+    def region_root(self, spec: dict) -> dict:
+        """What a region is laid out as: its territory (a division), or for a land no one state holds, the
+        island itself (a natural feature named in territory:, M149)."""
+        return self.entities[spec["territory"]]
+
+    def island_rooted(self, spec: dict) -> bool:
+        return spec["territory"] in self.features
+
     def region_members(self, spec: dict) -> set[str]:
-        """A region's territory, its top divisions and everything under them."""
-        inside, todo = set(), [spec["territory"], *(d["id"] for d in self.region_units(spec))]
+        """A region's territory, its top divisions and everything under them, and the states whose provinces
+        (first-level units) are among its top divisions."""
+        units = self.region_units(spec)
+        states = [u["parent"] for u in units if u["subtype"] == "dependency" and self.divisions.get(u.get("parent", ""), {}).get("subtype") == "country"
+                  and u["parent"] != spec["territory"] and "states" in spec]
+        inside, todo = set(states), [spec["territory"], *(d["id"] for d in units)]
         while todo:
             if (cur := todo.pop()) not in inside:
                 inside.add(cur)
@@ -527,7 +552,7 @@ class World:
     def validate(self) -> list[str]:
         return (self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
                 + self._line_errors() + self._feature_errors() + self._place_errors() + self._railway_errors()
-                + self._crossing_errors() + self._generator_errors() + self._politics_errors())
+                + self._crossing_errors() + self._generator_errors() + self._politics_errors() + self._organization_errors())
 
     def _state_and_entity_errors(self) -> list[str]:
         """Every state's card and ISO code; every entity's id, names, status and wonder."""
@@ -569,7 +594,7 @@ class World:
             else:
                 parent = self.entities.get(d.get("parent", ""))
                 want = PARENT_SUBTYPES[d["subtype"]]
-                if parent is None or parent.get("subtype") not in want or d["subtype"] == "borough" and parent.get("parent") in self.states:
+                if parent is None or parent.get("subtype") not in want or d["subtype"] == "borough" and parent.get("parent") in self._state_units:
                     errors.append(f"{did}: parent {d.get('parent')} is not a {' or '.join(want)}"
                                   + (" (a state's cities have no districts)" if d["subtype"] == "borough" else ""))
                     continue
@@ -589,8 +614,22 @@ class World:
                     errors.append(f"{did}: admin code {admin} does not extend parent code {parent_admin}")
             if d.get("route_shield", "crest") not in ROUTE_SHIELDS:
                 errors.append(f"{did}: route_shield must be one of {', '.join(ROUTE_SHIELDS)}")
-            if d["subtype"] == "dependency" and d.get("flag") not in FLAGS:
+            if d["subtype"] == "dependency" and did in self._state_units:  # a province laid out as a unit, like a city
+                if not HEX.match(str(d.get("color", ""))):
+                    errors.append(f"{did}: a province drawn as a unit needs a colour (#RRGGBB)")
+                errors += [f"{did}: flag {e}" for e in (self._flag_errors(d) if isinstance(d.get("flag"), dict) else
+                                                         [] if d.get("flag") in FLAGS else ["a province's flag is a city-style flag or one of " + ", ".join(FLAGS)])]
+                if self.divisions.get(d.get("capital", ""), {}).get("parent") != did:
+                    errors.append(f"{did}: a province drawn as a unit names its capital, one of its cities")
+            elif d["subtype"] == "dependency" and d.get("flag") not in FLAGS:
                 errors.append(f"{did}: a territory needs a flag, one of {', '.join(FLAGS)}")
+            if d["subtype"] == "dependency":
+                if "title" in d and not (isinstance(d["title"], dict) and all(d["title"].get(lang) for lang in REQUIRED_LANGS)):
+                    errors.append(f"{did}: title names the kind of unit (zh, en): 省 / Province, 自治区 / Autonomous Region, …")
+                if "stance" in d and d["stance"] not in STANCES:
+                    errors.append(f"{did}: stance is one of {', '.join(STANCES)}")
+                if "citizenship" in d and d["citizenship"] not in CITIZENSHIP:
+                    errors.append(f"{did}: citizenship is one of {', '.join(CITIZENSHIP)}")
             if d["subtype"] == "locality":
                 if not HEX.match(str(d.get("color", ""))):
                     errors.append(f"{did}: a city needs a colour (#RRGGBB) for its map tint and card accents")
@@ -822,12 +861,16 @@ class World:
         errors: list[str] = []
         for gen in self.generators:
             ops = self.divisions.get(gen.get("territory", ""), {}).get("operators", {})
+            if gen.get("territory") in self.features:  # an island no one state holds: each state runs its own lines
+                if self.features[gen["territory"]].get("subtype") != "island":
+                    errors.append(f"generator: territory {gen['territory']} is a feature but not an island")
+                ops = {k: {lang: "-" for lang in REQUIRED_LANGS} for k in OPERATOR_KINDS}
             for k in OPERATOR_KINDS:
                 if not all(ops.get(k, {}).get(lang) for lang in REQUIRED_LANGS):
                     errors.append(f"{gen.get('territory')}: operators.{k} needs a name (zh, en): who runs the territory's {k} lines")
             layout = gen.get("layout", {})
-            if bad := [s for s in gen.get("states", []) if self.divisions.get(s, {}).get("subtype") != "country"]:
-                errors.append(f"generator: states {', '.join(bad)} are not states drawn on the map")
+            if bad := [s for s in gen.get("states", []) if self.divisions.get(s, {}).get("subtype") not in STATE_UNITS]:
+                errors.append(f"generator: states {', '.join(bad)} are not states or provinces drawn on the map")
             for c in self.region_units(gen):
                 if c["id"] not in layout.get("cities", {}):
                     errors.append(f"generator: {c['id']} has no anchor in layout.cities")
@@ -909,6 +952,36 @@ class World:
         for nm in sp.get("named", []):
             if not self.is_leaf(nm.get("district", "")):
                 errors.append(f"generator: named street {nm.get('names', {}).get('zh')}: {nm.get('district')} is not a district or a state's city")
+        return errors
+
+    def _organization_errors(self) -> list[str]:
+        """politics.yaml organizations: unions, business groups, religious bodies, media, NGOs and armed groups, each
+        with its kind, the state or division it is based in, a card's worth of text and, where given, a leader, an hq
+        building and the parties it stands with."""
+        pol, errors, seen = self.politics, [], set()
+        parties = {p["id"] for p in pol.get("parties", [])}
+        for o in pol.get("organizations", []) or []:
+            oid = o.get("id", "")
+            if not re.fullmatch(r"org_[0-9a-hjkmnp-tv-z]{6}", oid) or oid in seen or oid in self.entities:
+                errors.append(f"politics: organization {oid or '?'}: needs its own id (org_…)")
+            seen.add(oid)
+            if not all(o.get("names", {}).get(lang) for lang in REQUIRED_LANGS):
+                errors.append(f"politics: {oid}: names need zh and en")
+            if o.get("org_type") not in ORG_TYPES:
+                errors.append(f"politics: {oid}: org_type is one of {', '.join(ORG_TYPES)}")
+            if o.get("based") not in self.divisions:
+                errors.append(f"politics: {oid}: based names the division it works in")
+            if len((o.get("notes") or {}).get("zh", "")) < 200 or not (o.get("notes") or {}).get("en"):
+                errors.append(f"politics: {oid}: notes need zh (at least 200 characters) and en")
+            if (lead := o.get("leader")) is not None and not (all(lead.get("title", {}).get(lang) for lang in REQUIRED_LANGS)
+                                                              and (lead.get("name") is None or all(lead["name"].get(lang) for lang in REQUIRED_LANGS))):
+                errors.append(f"politics: {oid}: leader gives a title (zh, en) and optionally a name (zh, en)")
+            if "hq" in o and o["hq"] not in self.places:
+                errors.append(f"politics: {oid}: hq is a place (its building)")
+            if bad := [p for p in o.get("parties", []) if p not in parties]:
+                errors.append(f"politics: {oid}: unknown parties {', '.join(bad)}")
+            if "color" in o and not HEX.match(str(o["color"])):
+                errors.append(f"politics: {oid}: color is #RRGGBB")
         return errors
 
     def _politics_errors(self) -> list[str]:

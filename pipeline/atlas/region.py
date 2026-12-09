@@ -24,7 +24,7 @@ from .terrain import drainage_surface, elevation, land_mask
 from .network import ROAD_RANK, build_graph
 from .transport import Router
 from .vectorize import point_lonlat, polygonize_labels, to_lonlat
-from .world import FACILITY_LAYOUTS, MILITARY_VARIANTS, RUNWAY_LAYOUTS, SEGMENTED_NETWORKS, World
+from .world import FACILITY_LAYOUTS, MILITARY_VARIANTS, RUNWAY_LAYOUTS, SEGMENTED_NETWORKS, STATE_UNITS, World
 from .common import (BUILDING_MINZOOM, STREET_MINZOOM, bbox_lonlat, derived_id, drawn_along, feature, fill_undrawn, log, owned_runs, place_offset, run_positions,
                      place_name, undrawn_steps, smooth_line, smooth_pinned, tile_minzoom, warn)
 from .sites import SEA_BRIDGE_HALF_WIDTH_KM, landmark_sites
@@ -272,8 +272,8 @@ def _setup(x: SimpleNamespace) -> None:
     x.gr = Grid(spec["frame"]["size_km"], spec["frame"]["resolution_km"] * 4, noise_h)
     x.layout = layout = spec["layout"]
 
-    x.territory = territory = world.divisions[spec["territory"]]
-    x.in_territory = [territory["id"], *world.ancestors(territory["id"])]
+    x.territory = territory = world.region_root(spec)
+    x.in_territory = [territory["id"], *world.ancestors(territory["id"])]  # an island root has no ancestors
     x.cities = cities = world.region_units(spec)
     districts, district_city = [], []
     added = layout.get("added_districts", [])
@@ -866,7 +866,7 @@ def _railways(x: SimpleNamespace) -> None:
                         pt = nearest_points(inside, at)[0]
                 # a city's core district takes the city's name (维京港站); on Ranova the top unit is a state, so its
                 # capital's station takes the capital's own name, not the state's
-                by_city = i == core[ci] and cities[ci].get("subtype") != "country"
+                by_city = i == core[ci] and cities[ci].get("subtype") not in STATE_UNITS
                 stem = world.places[v]["names"] if v in place_at else bare_name(cities[ci] if by_city else districts[i])
                 stations[sid] = {"names": rail_station_names(stem, freight), "xy": (pt.x, pt.y), "district": i, "lines": [], "freight": freight}
             stations[sid]["names"].update(r.get("station_names", {}).get(v, {}))
@@ -889,7 +889,7 @@ def _metro(x: SimpleNamespace) -> None:
 
 def _export_divisions(x: SimpleNamespace) -> None:
     """The territory, its cities and districts: shapes, labels and their entities' extent and stats."""
-    spec, g, frame, territory, cities, districts, district_city = x.spec, x.g, x.frame, x.territory, x.cities, x.districts, x.district_city
+    world, spec, g, frame, territory, cities, districts, district_city = x.world, x.spec, x.g, x.frame, x.territory, x.cities, x.districts, x.district_city
     land, elev, city_r, dist_r, poles, core, dist_polys, city_polys, terr_poly, entities = \
         x.land, x.elev, x.city_r, x.dist_r, x.poles, x.core, x.dist_polys, x.city_polys, x.terr_poly, x.entities
     log("exporting")
@@ -927,16 +927,17 @@ def _export_divisions(x: SimpleNamespace) -> None:
     # a territory is named across its land; where the region's territory is a state's claim (a government
     # in exile's), the land is named as geography (island_names) and the label opens no card
     island = spec.get("island_names")
+    landmass = island or world.island_rooted(spec)  # an island no one state holds is named as geography too
     label_features.append(feature(point_lonlat(frame, *pole_of_inaccessibility(land, g.xs, g.ys)), {
-        "id": terr["id"], "kind": "landmass" if island else "dependency", "name_zh": (island or terr["names"])["zh"],
+        "id": terr["id"], "kind": "landmass" if landmass else "dependency", "name_zh": (island or terr["names"])["zh"],
         "name_en": (island or terr["names"])["en"], "rank": 0}))
     for ci, c in enumerate(cities):
-        state = c["subtype"] == "country"
+        state = c["subtype"] in STATE_UNITS
         add_division(c, city_polys[ci], poles[core[ci]], city_r == ci, {"color": c["color"], "city": c["id"], "rank": 1})
         if state:  # a state is named across its land; its cities carry the dots
             own = [poles[i] for i, dc in enumerate(district_city) if dc == ci]
             label_features.append(feature(point_lonlat(frame, *label_pole(city_r == ci, own, g)), {
-                "id": c["id"], "kind": "state", "name_zh": c["names"]["zh"], "name_en": c["names"]["en"],
+                "id": c["id"], "kind": "state" if c["subtype"] == "country" else "province", "name_zh": c["names"]["zh"], "name_en": c["names"]["en"],
                 "short_zh": c.get("short_names", c["names"])["zh"], "short_en": c.get("short_names", c["names"])["en"],
                 "population": c["population"], "color": c["color"], "rank": 0 if c["area_km2"] >= 20000 else 1}))
             continue
@@ -945,9 +946,23 @@ def _export_divisions(x: SimpleNamespace) -> None:
             "id": c["id"], "kind": "locality", "name_zh": c["names"]["zh"], "name_en": c["names"]["en"],
             "capital": is_capital, "population": c["population"], "color": c["color"],
             "rank": 1 if is_capital else (2 if c["population"] >= 500_000 else 3)}))
+    # a state laid out as its provinces: its land is theirs together, named across it (its border drawn as a state's)
+    by_state: dict[str, list[int]] = {}
+    for ci, c in enumerate(cities):
+        if c["subtype"] == "dependency" and world.divisions.get(c.get("parent", ""), {}).get("subtype") == "country":
+            by_state.setdefault(c["parent"], []).append(ci)
+    for sid, cis in by_state.items():
+        st, mask = world.divisions[sid], np.isin(city_r, cis)
+        geom = shapely.union_all([city_polys[ci] for ci in cis])
+        own = [poles[i] for i, dc in enumerate(district_city) if dc in cis]
+        add_division(st, geom, label_pole(mask, own, g), mask, {"color": st["color"], "city": sid, "rank": 1})
+        label_features.append(feature(point_lonlat(frame, *label_pole(mask, own, g)), {
+            "id": sid, "kind": "state", "name_zh": st["names"]["zh"], "name_en": st["names"]["en"],
+            "short_zh": st.get("short_names", st["names"])["zh"], "short_en": st.get("short_names", st["names"])["en"],
+            "population": st["population"], "color": st["color"], "rank": 0 if st["area_km2"] >= 20000 else 1}))
     for i, d in enumerate(districts):
         ci = district_city[i]
-        if cities[ci]["subtype"] == "country":  # a state's city is a city of its own colour, its capital with a larger dot
+        if cities[ci]["subtype"] in STATE_UNITS:  # a state's city is a city of its own colour, its capital with a larger dot
             add_division(d, dist_polys[i], poles[i], dist_r == i, {"color": d["color"], "city": d["id"], "rank": 2})
             is_capital = cities[ci].get("capital") == d["id"]
             label_features.append(feature(point_lonlat(frame, *poles[i]), {

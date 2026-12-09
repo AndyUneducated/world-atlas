@@ -773,6 +773,22 @@ def _leadership(world: World, model: dict, entities: dict, people: "_People", pa
         e["leadership"] = {"core": posts, "orgs": heads}
 
 
+def _organizations(world: World, model: dict, entities: dict, people: "_People") -> None:
+    """An entity for every organisation other than a party (M149): its kind, where it works, its leader (drawn from
+    the place's names unless given) and the parties it stands with. Drawn after every officeholder, so adding one
+    renames no one."""
+    for o in model.get("organizations", []) or []:
+        oid, based = o["id"], o["based"]
+        lead = o.get("leader")
+        name = (lead or {}).get("name") or (people.draw("org:" + oid, _langs(entities, based), where=based) if lead else None)
+        entities[oid] = {
+            "id": oid, "kind": "organization", "subtype": o["org_type"], "status": o.get("status", "generated"),
+            **{k: o[k] for k in ("names", "short_names", "notes", "history", "color", "parties", "hq", "founded") if k in o},
+            "based": based, "ancestors": [based, *world.ancestors(based)],
+            **({"head": {"title": lead["title"], "name": name}} if lead else {}),
+        }
+
+
 def annotate(world: World, entities: dict) -> None:
     """Add elections and officeholders to territories, cities and districts, and an entity for every party."""
     model = world.politics
@@ -925,6 +941,7 @@ def annotate(world: World, entities: dict) -> None:
             entities[c["id"]]["council"] = {"names": body["names"], **({"notes": body["notes"]} if "notes" in body else {}), "appointed": True,
                                             "head": {"title": body["mayor"], "name": people.draw("mayor:" + c["id"], clangs, where=nid)}}
     _leadership(world, model, entities, people, parties, seats_held)
+    _organizations(world, model, entities, people)
     if dump := os.environ.get("ATLAS_DUMP_NAMES"):  # every drawn name by its key, to carry renames into the texts
         with open(dump, "w", encoding="utf-8") as f:
             json.dump(people.memo, f, ensure_ascii=False)

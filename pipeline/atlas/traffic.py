@@ -34,6 +34,8 @@ def _operator(world: World, ent: dict, r: dict, entities: dict) -> dict | None:
     first = entities.get((ent.get("via") or [""])[0], {})
     chain = ent.get("ancestors") or [first.get("in"), *first.get("ancestors", [])]
     terr = next((a for a in chain if a in {g["territory"] for g in world.generators}), None)
+    if terr in world.features:  # on an island no one state holds, the line's own state runs it
+        terr = next((a for a in [*(first.get("ancestors") or []), *chain] if world.divisions.get(a or "", {}).get("operators")), None)
     return world.divisions.get(terr or "", {}).get("operators", {}).get(OPERATOR_KIND[r["network"]])
 
 

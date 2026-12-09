@@ -399,6 +399,21 @@ export function buildStyle(opts: {
       "line-width": ["interpolate", ["linear"], ["zoom"], 5, m.cityLine.width * 0.6, 10, m.cityLine.width * 1.8],
     },
   });
+  // A state's first-level unit (a province, autonomous region or colony laid out as a unit, M149): a firm dashed line,
+  // between a city's border and a nation's.
+  style.push({
+    id: "province-line",
+    type: "line",
+    source: "divisions",
+    filter: ["all", isSubtype("dependency"), ["==", ["get", "rank"], 1]],
+    layout: { visibility: visible(layers.boundaries), "line-join": "round" },
+    paint: {
+      "line-color": m.label.territory,
+      "line-opacity": 0.6,
+      "line-dasharray": [5, 2.5],
+      "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.7, 10, 1.6],
+    },
+  });
   // A nation's border: a broad tint of its colour inside a firm line, as on a political map.
   style.push(
     {
@@ -988,6 +1003,27 @@ export function buildStyle(opts: {
         "text-color": m.label.territory,
         ...halo,
         "text-opacity": ["interpolate", ["linear"], ["zoom"], 3.6, 0, 4.2, 0.95, 8.2, 0.85, 9, 0],
+      },
+    },
+    {
+      id: "province-label",
+      type: "symbol",
+      source: "labels",
+      minzoom: 5.2,
+      maxzoom: 9.5,
+      filter: isKind("province"),
+      layout: {
+        "text-field": ["get", `short_${lang}`],
+        "text-font": FONT.medium,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 5.2, 9.5, 8, 12.5],
+        "text-letter-spacing": lang === "en" ? 0.1 : 0.2,
+        "text-max-width": 8,
+        "symbol-sort-key": ["get", "rank"],
+      },
+      paint: {
+        "text-color": m.label.territory,
+        ...halo,
+        "text-opacity": ["interpolate", ["linear"], ["zoom"], 5.2, 0, 5.8, 0.85, 9, 0.8, 9.5, 0],
       },
     },
     {

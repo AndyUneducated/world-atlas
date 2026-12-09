@@ -2,11 +2,22 @@ import {
   Anchor, Banknote, Bath, Beef, Beer, Bird, BrickWall, Briefcase, Building, Building2, Bus, Camera, Car, CarFront, Castle, Church, Citrus, Clapperboard, Construction, Crosshair, Crown, CupSoda, Dices, Drone, Droplets, Drum, Factory, FerrisWheel, Flag, Flame, FlaskConical, Flower2, Footprints, Fuel, GraduationCap, Grape, Handshake, Helicopter, Hospital, Hotel, House, HouseHeart,
   Landmark, LandPlot, Lighthouse, Lock, Magnet, MapPin, MicVocal, Microchip, MoonStar, Mountain, MountainSnow, Navigation2, Orbit, PawPrint, PersonStanding, Pickaxe, Plane, PlaneTakeoff, Rabbit, Radar, Rocket, Route, Satellite, SatelliteDish, Shield, ShieldHalf, Ship,
   Scale, ShipWheel, Shell, Shirt, ShoppingBag, ShoppingCart, Siren, Snowflake, Server, Sparkle, Sparkles, Sprout, SquareParking, Sun, Swords, Target, Telescope, Tent, ToothbrushSparkles, TrainFront, TramFront, Trees, Trophy, Utensils, Vault, Vote, Warehouse, Waves, WavesLadder, Wind, Wine, Wrench, Zap,
+  Users,
+  Newspaper,
+  HandHeart,
 } from "lucide-react";
 import type { Entity } from "../lib/types";
 
 export function EntityIcon({ entity, className }: { entity: Entity; className?: string }) {
   const props = { className, strokeWidth: 1.8 };
+  if (entity.kind === "organization") {
+    if (entity.subtype === "media") return <Newspaper {...props} />;
+    if (entity.subtype === "religious") return <Church {...props} />;
+    if (entity.subtype === "business") return <Briefcase {...props} />;
+    if (entity.subtype === "armed") return <Swords {...props} />;
+    if (entity.subtype === "ngo") return <HandHeart {...props} />;
+    return <Users {...props} />;
+  }
   if (entity.kind === "route") {
     if (entity.network === "intercity_rail" || entity.network === "freight_rail") return <TrainFront {...props} />;
     if (entity.network === "metro") return <TramFront {...props} />;

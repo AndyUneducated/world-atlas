@@ -42,6 +42,22 @@ const STRINGS = {
   names: { zh: "名称", en: "Names" },
   codes: { zh: "编码", en: "Codes" },
   about: { zh: "概况", en: "Overview" },
+  organization: { zh: "组织", en: "Organisation" },
+  orgLeader: { zh: "负责人", en: "Leader" },
+  orgBased: { zh: "所在", en: "Based in" },
+  orgHq: { zh: "总部", en: "Headquarters" },
+  orgFounded: { zh: "成立", en: "Founded" },
+  orgParties: { zh: "关联政党", en: "Parties" },
+  stance: { zh: "对中央立场", en: "Stance towards the centre" },
+  citizenship: { zh: "居民公民权", en: "Residents' citizenship" },
+  stanceLoyal: { zh: "服从中央", en: "Loyal" },
+  stanceAutonomy: { zh: "依法高度自治", en: "Autonomous by law" },
+  stanceDispute: { zh: "宪制争议", en: "In constitutional dispute" },
+  stanceDeFacto: { zh: "事实独立", en: "Independent in fact" },
+  stanceInsurgency: { zh: "武装叛乱或戒严", en: "Insurgency or martial law" },
+  citizenshipFull: { zh: "完整", en: "Full" },
+  citizenshipPartial: { zh: "部分", en: "Partial" },
+  citizenshipNone: { zh: "无", en: "None" },
   motto: { zh: "格言", en: "Motto" },
   subdivisions: { zh: "下辖", en: "Subdivisions" },
   passesThrough: { zh: "途经", en: "Passes through" },
@@ -505,6 +521,13 @@ const SUBTYPE_LABELS: Record<string, Record<Lang, string>> = {
   locality: { zh: "市", en: "City" },
   borough: { zh: "区", en: "District" },
   party: { zh: "政党", en: "Political party" },
+  union: { zh: "工会", en: "Trade union" },
+  business: { zh: "商会与财团", en: "Business group" },
+  religious: { zh: "宗教团体", en: "Religious body" },
+  media: { zh: "媒体", en: "Media" },
+  ngo: { zh: "非政府组织", en: "Non-governmental organisation" },
+  armed: { zh: "武装组织", en: "Armed group" },
+  other: { zh: "组织", en: "Organisation" },
   mountain_range: { zh: "山脉", en: "Mountain range" },
   ridge: { zh: "山岭", en: "Ridge" },
   plateau: { zh: "高原", en: "Plateau" },
@@ -651,6 +674,7 @@ export function kindLabel(e: Entity, lang: Lang): string {
   if (e.subtype === "station" && e.source === "generated:metro") return STRINGS.metroStation[lang];
   if (e.subtype === "station") return STRINGS.railStation[lang];
   if (e.special_status && SPECIAL_LABELS[e.special_status]) return SPECIAL_LABELS[e.special_status][lang];
+  if (e.title) return e.title[lang] ?? e.title.zh; // a state's first-level unit: 省, 自治区, 殖民地 …
   return SUBTYPE_LABELS[e.subtype ?? ""]?.[lang] ?? e.subtype ?? "";
 }
 

@@ -869,6 +869,8 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
           <ElectionSection data={data} entity={entity} lang={lang} />
           {!entity.segments?.length && <ChildList data={data} entity={entity} lang={lang} />}
           <RelationsSection data={data} entity={entity} lang={lang} />
+          <OrganizationSection data={data} entity={entity} lang={lang} />
+          <UnitStandingSection entity={entity} lang={lang} />
           <PeopleSection entity={entity} reference={reference} lang={lang} accent={accent} />
           <EconomySection entity={entity} reference={reference} lang={lang} accent={accent} />
           <ClimateSection data={data} entity={entity} lang={lang} />
@@ -1079,5 +1081,47 @@ function BottomSheet({ data, entity, lang }: { data: AtlasData; entity: Entity; 
         <CardBody data={data} entity={entity} lang={lang} />
       </ScrollArea>
     </motion.article>
+  );
+}
+
+/** An organisation's facts (M149): its leader, where it works, its headquarters and the parties it stands with. */
+function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+  const select = useAtlas((s) => s.select);
+  if (entity.kind !== "organization") return null;
+  const link = (id: string) => {
+    const e = data.entities[id];
+    return e ? (
+      <button key={id} onClick={() => select(id)} className="text-left underline decoration-dotted underline-offset-2 hover:text-accent">
+        {shortName(e, lang)}
+      </button>
+    ) : null;
+  };
+  const rows: [string, ReactNode][] = [
+    ...(entity.head ? [[entity.head.title[lang], entity.head.name[lang]] as [string, ReactNode]] : []),
+    ...(entity.based ? [[t("orgBased", lang), link(entity.based)] as [string, ReactNode]] : []),
+    ...(entity.hq ? [[t("orgHq", lang), link(entity.hq)] as [string, ReactNode]] : []),
+    ...(entity.founded ? [[t("orgFounded", lang), String(entity.founded)] as [string, ReactNode]] : []),
+    ...(entity.parties?.length ? [[t("orgParties", lang), <span className="flex flex-wrap gap-x-2">{entity.parties.map(link)}</span>] as [string, ReactNode]] : []),
+  ];
+  return rows.length ? (
+    <Section title={t("organization", lang)}>
+      <Rows rows={rows} ddClassName="text-ink" />
+    </Section>
+  ) : null;
+}
+
+/** A state's first-level unit (M149): how it stands towards the state's government and its residents' citizenship. */
+function UnitStandingSection({ entity, lang }: { entity: Entity; lang: Lang }) {
+  if (entity.kind !== "division" || (!entity.stance && !entity.citizenship)) return null;
+  const STANCE = { loyal: "stanceLoyal", autonomy: "stanceAutonomy", dispute: "stanceDispute", de_facto: "stanceDeFacto", insurgency: "stanceInsurgency" } as const;
+  const CITIZEN = { full: "citizenshipFull", partial: "citizenshipPartial", none: "citizenshipNone" } as const;
+  const rows: [string, ReactNode][] = [
+    ...(entity.stance ? [[t("stance", lang), t(STANCE[entity.stance], lang)] as [string, ReactNode]] : []),
+    ...(entity.citizenship ? [[t("citizenship", lang), t(CITIZEN[entity.citizenship], lang)] as [string, ReactNode]] : []),
+  ];
+  return (
+    <Section title={kindLabel(entity, lang)}>
+      <Rows rows={rows} ddClassName="text-ink" />
+    </Section>
   );
 }

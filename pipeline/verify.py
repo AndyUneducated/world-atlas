@@ -31,7 +31,6 @@ ON_LINE_M = 15  # coordinates are rounded to 4 decimals (up to 11 m), so a highl
 JOIN_M = 30  # line ends closer than this meet
 MINISTRIES = ("对外事务部", "财政部", "司法部", "公共安全部", "教育、科学和文化部", "交通部", "建设部", "民政部",
               "劳动和社会保障部", "卫生和人类服务部", "自然资源和环境保护部")
-CENTRAL_OFFICES = ("高级国务督办办公室", "巡视员办公室", "人权事务高级专员办公室")
 # Rendered by the browser's own font (localIdeographFontFamily) rather than from glyph files: CJK ideographs,
 # kana and hangul.
 LOCAL_GLYPHS = ((0x3040, 0x30FF), (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xAC00, 0xD7AF), (0xF900, 0xFAFF))
@@ -140,25 +139,23 @@ def check_numbers(ents: dict) -> dict[str, list[str]]:
     return {"route numbers without gaps": gaps, "no OT codes": old}
 
 
-def check_government(ents: dict) -> dict[str, list[str]]:
-    """Every Chinese territory has its government buildings on the map (once only one territory had them);
-    a US state has its capitol, the governor's office, its supreme court and each of its departments."""
+def check_government(world: World, ents: dict) -> dict[str, list[str]]:
+    """Every state and every first-level unit of a state has the buildings world/registry/facilities.yaml lists
+    for it (M149; the Chinese territories' and the US states' lists were once written here)."""
     names = {e["names"]["zh"] for e in ents.values() if e.get("kind") == "place"}
     missing = []
-    for e in ents.values():
-        if e.get("subtype") != "dependency":
-            continue
-        t = e["names"]["zh"]
-        if "country:US" in (e.get("ancestors") or []):
-            L = e.get("legislature", {})
-            want = [f"{t}州议会大厦", f"{t}州长办公厅", L.get("court", {}).get("names", {}).get("zh", f"{t}最高法院"),
-                    *(f"{t}{m['ministry']['zh']}" for m in L.get("ministers", []))]
-        elif "country:CN" in (e.get("ancestors") or []):
-            want = [f"{t}政府", f"{t}政策和计划委员会", *(f"{t}{m}" for m in MINISTRIES),
-                    *(f"中央政府常驻{t}{o}" for o in CENTRAL_OFFICES)]
-        else:
-            continue
-        missing += [w for w in want if w not in names]
+    for sid, fac in world.facilities.items():
+        missing += [w for w in (x.format(name=ents.get(sid, {}).get("names", {}).get("zh", "")) for x in fac.get("state", [])) if w not in names]
+        units = fac.get("units") or {}
+        for e in ents.values():
+            if e.get("subtype") != "dependency" or sid not in (e.get("ancestors") or []):
+                continue
+            t = e["names"]["zh"]
+            want = [x.format(name=t) for x in [*units.get("all", []), *units.get((e.get("title") or {}).get("zh", ""), [])]]
+            if units.get("legislature"):
+                L = e.get("legislature", {})
+                want += [L.get("court", {}).get("names", {}).get("zh", f"{t}最高法院"), *(f"{t}{m['ministry']['zh']}" for m in L.get("ministers", []))]
+            missing += [w for w in want if w not in names]
     return {"government buildings in every territory": missing}
 
 
@@ -195,7 +192,9 @@ def check_expected(world: World, ents: dict) -> dict[str, list[str]]:
     failed = []
     for spec in world.generators:
         tid = spec["territory"]
-        mine = {k: e for k, e in ents.items() if tid in e.get("ancestors", [])}
+        # on an island no one state holds, its states' and provinces' land is the region's too
+        within = {tid} | (world.region_members(spec) if world.island_rooted(spec) else set())
+        mine = {k: e for k, e in ents.items() if within & set(e.get("ancestors", []))}
         failed += check_expectations(spec.get("expect", {}), mine)
     return {"setting's superlatives hold": failed}
 
@@ -615,7 +614,7 @@ def main():
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
     results = {}
-    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_government(ents), lambda: check_parties(ents), lambda: check_stations(ents),
+    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_government(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
                   check_warnings, check_sizes):

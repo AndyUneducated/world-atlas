@@ -35,7 +35,7 @@ export interface CityFlagSpec {
   extra?: { charge: string; color: string; x: number; y: number; size: number }[];
 }
 
-type EntityKind = "division" | "natural" | "route" | "place" | "party" | "bloc";
+type EntityKind = "division" | "natural" | "route" | "place" | "party" | "bloc" | "organization";
 type StructureKind = "bridge" | "tunnel" | "snow_shed";
 type EntityStatus = "canon" | "draft" | "generated";
 
@@ -84,6 +84,15 @@ export interface Entity {
   capital?: string | Localized | null;
   /** Fields that do not apply to the entity (a government in exile's population, economy, elections), and why. */
   na?: { fields: string[]; note: Localized };
+  /** First-level units of a state (M149): their kind (省 / 自治区 / 殖民地 …), how they stand towards the state's
+   * government and their residents' citizenship. */
+  title?: Localized;
+  stance?: "loyal" | "autonomy" | "dispute" | "de_facto" | "insurgency";
+  citizenship?: "full" | "partial" | "none";
+  /** Organisations other than parties (M149): their leader and the parties they stand with. */
+  head?: Officeholder;
+  parties?: string[];
+  founded?: number;
   /** States: what they claim but do not control (the government in exile's capital and land). */
   uncontrolled?: ("capital" | "area")[];
   special_status?: string;
