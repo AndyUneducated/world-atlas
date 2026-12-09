@@ -133,6 +133,10 @@ PARTY_STANDINGS = ("lead", "coalition", "allied", "majority", "opposition", "ext
 # underground or armed groups: an outlawed party works from exile and backs them from there)
 UNSEATED_STANDINGS = ("extra", "illegal")
 STREET_STYLES = ("planned", "mixed", "organic")
+# a nation's own language for its street names and figures: the first of these its capital is named in, a minority
+# language before the island's common one (Kasiri before Ranovan, Arshavetian before Vanian); each has a pool of
+# names in politics.yaml and place-like stems in world/names/streets.yaml (<language>_words)
+NATIVE_LANGS = ("art-x-kasiri", "art-x-ranova", "art-x-arshaveti", "art-x-vanian")
 BUILDING_MIX_KEYS = ("slabs", "towers", "perimeter", "houses", "podium", "industrial", "civic", "park")
 # Landforms the generator detects and names by location (see pipeline/atlas/coast.py).
 DETECT_KINDS = ("island", "bay", "fjord", "cape", "strait", "estuary", "river", "peak", "pass", "glacier")
@@ -311,7 +315,7 @@ class World:
             if cls.get("head") and nat.get("head", {}).get("name"):
                 people.append({"zh": bare(nat["head"]["name"]["zh"]), "en": bare(nat["head"]["name"]["en"])})
             cap = self.divisions.get(n.get("capital"), {})
-            lang = "art-x-kasiri" if cap.get("names", {}).get("art-x-kasiri") else "art-x-ranova"
+            lang = next((k for k in NATIVE_LANGS if cap.get("names", {}).get(k)), "art-x-ranova")
             own = local.get(nid) or {}
             lang = lang if lang in own else next(iter(own), lang)
             pool = own.get(lang) or pools.get(lang)
@@ -339,8 +343,8 @@ class World:
             # plain family names (拉科托街): the name pool's, without a given name, so no living person is meant
             surnames = [{"zh": f[0], "en": f[1]} if lang == "zh" else {"zh": f[1], "en": f[0]} for f in (pool or {}).get("family", [])
                         if not REAL_PLACE_WORDS.search(f[0] + f[1])] if cls["weights"].get("surnames") else []
-            # place-like stems in the capital's language (world/names/streets.yaml: ranova_words, kasiri_words)
-            native = next((f"{k.removeprefix('art-x-')}_words" for k in ("art-x-kasiri", "art-x-ranova") if cap.get("names", {}).get(k)), None)
+            # place-like stems in the capital's language (world/names/streets.yaml: kasiri_words, ranova_words, …)
+            native = next((f"{k.removeprefix('art-x-')}_words" for k in NATIVE_LANGS if cap.get("names", {}).get(k)), None)
             out[nid] = {"weights": cls["weights"], "people": people, "symbols": symbols, "surnames": surnames, "ally": ally,
                         "capital": n.get("capital"), "native": native}
         return out
@@ -957,7 +961,7 @@ class World:
 
     def _organization_errors(self) -> list[str]:
         """politics.yaml organizations: unions, business groups, religious bodies, media, NGOs and armed groups, each
-        with its kind, the state or division it is based in, a card's worth of text and, where given, a leader, an hq
+        with its kind, the state or division it is based in, a card's worth of text and, where given, a flag, a leader, an hq
         building and the parties it stands with."""
         pol, errors, seen = self.politics, [], set()
         parties = {p["id"] for p in pol.get("parties", [])}
@@ -983,6 +987,10 @@ class World:
                 errors.append(f"politics: {oid}: unknown parties {', '.join(bad)}")
             if "color" in o and not HEX.match(str(o["color"])):
                 errors.append(f"politics: {oid}: color is #RRGGBB")
+            if "flag" in o:  # M153: an organisation may fly a flag of its own, drawn as a city flag
+                errors += [f"politics: {oid}: flag {e}" for e in self._flag_errors(o)]
+                if not all((o.get("flag_notes") or {}).get(lang) for lang in REQUIRED_LANGS):
+                    errors.append(f"politics: {oid}: a flag needs flag_notes in zh and en")
         return errors
 
     def _politics_errors(self) -> list[str]:

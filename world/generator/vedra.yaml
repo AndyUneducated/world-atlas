@@ -138,6 +138,28 @@ streets:
     planned: { civic: 3, culture: 3, numbered: 2, trees: 2, places: 2, landscape: 1 }
     mixed: { trees: 2, animals: 2, landscape: 3, culture: 2, places: 3, trades: 1 }
     organic: { trades: 3, landscape: 3, families: 1, places: 2, trees: 1, animals: 1 }
+  # Each state names its streets in its own way (M153, as Ranova's since M146): from its own cities, landforms and
+  # words, the vedra_* themes and the stems of its capital's language (native: vanian_words, arshaveti_words).
+  nation_naming:
+    numbered_max: 12
+    classes:
+      federation: { weights: { surnames: 3, places: 4, landscape: 3, flora: 2, fauna: 1, trades: 2, culture: 2, christian: 1, national: 1, heroes: 1, numbered: 1,
+                               vedra_flora: 3, vedra_fauna: 2, vedra_land: 3, vedra_trades: 2, vedra_culture: 2, native: 3 } }
+      dominant_party: { weights: { fatherland: 3, heroes: 3, places: 3, national: 2, landscape: 1, christian: 1, numbered: 2, vedra_land: 2, vedra_culture: 1, native: 2 },
+                        head: true, figures: 8, titles: ["{f}将军 | General {f}", "英雄{f} | Hero {f}"] }
+      confessional: { weights: { surnames: 2, places: 3, landscape: 2, christian: 2, islamic: 2, trades: 2, vedra_culture: 3, vedra_flora: 2, vedra_land: 2, vedra_trades: 1, native: 3 } }
+      welfare: { weights: { surnames: 2, places: 3, landscape: 3, trades: 3, culture: 2, flora: 1, numbered: 1, vedra_flora: 2, vedra_fauna: 1, vedra_land: 3, vedra_trades: 3, native: 3 } }
+      lot: { weights: { surnames: 1, places: 3, landscape: 4, fauna: 2, culture: 2, trades: 2, vedra_fauna: 2, vedra_land: 3, vedra_culture: 2, native: 4 } }
+      technocracy: { weights: { civic: 2, numbered: 3, trades: 2, places: 2, culture: 2, landscape: 1, vedra_trades: 2, vedra_land: 1, native: 2 } }
+      condominium: { weights: { surnames: 2, places: 4, landscape: 3, trades: 3, flora: 1, vedra_trades: 2, vedra_land: 2, vedra_flora: 1, native: 3 } }
+    nations:
+      div_mxk885: federation      # 瓦尼亚联邦共和国
+      div_srn7wv: dominant_party  # 卡斯特里亚共和国
+      div_wnxb26: confessional    # 特里瓦莱共和国
+      div_a78y7e: welfare         # 塞韦尔纳共和国
+      div_pz96n8: lot             # 塔拉什共和国
+      div_b0atcb: technocracy     # 卡尔米拉城邦
+      div_j4b86b: condominium     # 米罗港共管市
   districts:
     div_y0425r: { style: planned, detail_km2: 30 }   # 斯韦滕
     div_m8s5z2: { style: mixed, detail_km2: 30 }   # 维塞尔纳

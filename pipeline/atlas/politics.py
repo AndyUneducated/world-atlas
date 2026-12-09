@@ -784,7 +784,7 @@ def _organizations(world: World, model: dict, entities: dict, people: "_People")
         name = (lead or {}).get("name") or (people.draw("org:" + oid, _langs(entities, based), where=based) if lead else None)
         entities[oid] = {
             "id": oid, "kind": "organization", "subtype": o["org_type"], "status": o.get("status", "generated"),
-            **{k: o[k] for k in ("names", "short_names", "notes", "history", "color", "parties", "hq", "founded") if k in o},
+            **{k: o[k] for k in ("names", "short_names", "notes", "history", "color", "parties", "hq", "founded", "flag", "flag_notes") if k in o},
             "based": based, "ancestors": [based, *world.ancestors(based)],
             **({"head": {"title": lead["title"], "name": name}} if lead else {}),
         }
