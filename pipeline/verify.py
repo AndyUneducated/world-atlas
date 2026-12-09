@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from atlas.common import OUT  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
 from atlas.region import check_expectations  # noqa: E402
-from atlas.world import BACKGROUND_NETWORKS, ROOT, SEGMENTED_NETWORKS, World  # noqa: E402
+from atlas.world import BACKGROUND_NETWORKS, ROOT, SEGMENTED_NETWORKS, World, zone_of  # noqa: E402
 from tiles import TILE_LAYERS  # noqa: E402
 from cardcheck import check_bilingual, check_names, check_route_structures, check_site_sizes, check_text_records  # noqa: E402
 
@@ -36,7 +36,7 @@ MINISTRIES = ("对外事务部", "财政部", "司法部", "公共安全部", "�
 LOCAL_GLYPHS = ((0x3040, 0x30FF), (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xAC00, 0xD7AF), (0xF900, 0xFAFF))
 LABEL_KEY = re.compile(r"^(name_|ref$|short)")
 REAL_REF = r"(I|US|SR)-\d{1,3}|[A-Z]\d{1,2}"
-MILITARY_REF = r"PA-\d{4}"
+MILITARY_REF = r"MAS-PA\d{4}"
 # metres per degree of longitude at the equator and of latitude, for the checks measured in metres
 M_PER_DEG_LON, M_PER_DEG_LAT = 111320, 110574
 
@@ -116,10 +116,52 @@ def farthest(lines: list[list], onto: list[list], lat0: float) -> float:
     return float(dist.max())
 
 
+# Codes from before the World Geographic Code (M168–M172): route numbers S-VD-109, PA-7351, X-RA-001, calling
+# codes +8940, ISO 3166-2 style codes VA-40 and CN-NV, six-digit division codes in a codes field.
+OLD_CODES = re.compile(r"(?<![A-Za-z0-9-])(?:[SGXP]-[A-Z]{2,3}-\d+|PA-\d{4}|\+89\d\d|\+85[1478]|(?:CN|US)-[A-Z]{2}|(?:VA|KS)-\d\d)(?![A-Za-z0-9])")
+
+
+def check_codes(ents: dict) -> dict[str, list[str]]:
+    """The World Geographic Code (docs/codes.md): a state's or territory's zone is the zone of its capital, its
+    serials in a zone and every division's serials under its parent run 01, 02, 03… with no gaps; no text keeps
+    a code of the old kinds."""
+    bad, gaps, old = [], [], []
+    zones = defaultdict(list)
+    for eid, e in ents.items():
+        c = e.get("codes") or {}
+        if "zone" in c:
+            cap = ents.get(e.get("capital") if isinstance(e.get("capital"), str) else "", e)
+            if zone_of(*cap["center"]) != c["zone"]:
+                bad.append(f"{e['names']['zh']}: zone {c['zone']}, capital in {zone_of(*cap['center'])}")
+            zones[c["zone"]].append(int(c["numeric"][-2:]))
+    kids = defaultdict(list)
+    for eid, e in ents.items():
+        a = (e.get("codes") or {}).get("admin")
+        if a:
+            kids[a.rsplit("-", 1)[0]].append(int(a.rsplit("-", 1)[1]))
+    for key, nums in [*zones.items(), *kids.items()]:
+        if sorted(nums) != list(range(1, len(nums) + 1)):
+            gaps.append(f"{key}: {sorted(nums)}")
+
+    def walk(v, eid):
+        if isinstance(v, str):
+            if m := OLD_CODES.search(v):
+                old.append(f"{eid}: {m.group(0)}")
+        elif isinstance(v, dict):
+            for x in v.values():
+                walk(x, eid)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, eid)
+    for eid, e in ents.items():
+        walk(e, eid)
+    return {"zones are the capitals' zones": bad, "code serials without gaps": gaps, "no old codes": sorted(set(old))[:40]}
+
+
 def check_numbers(ents: dict) -> dict[str, list[str]]:
     """Route numbers run 1, 2, 3… (territorial highways 101, 102…) with no gaps, and no code uses the old OT.
     California's real-world numbers (I-5, US-101, SR-1, county routes such as G4) and Masovoly's People's Army
-    road codes (PA-7351, random four digits) are not a sequence."""
+    road codes (MAS-PA7351, random four digits) are not a sequence."""
     series = defaultdict(list)
     old = []
     for eid, e in ents.items():
@@ -732,7 +774,7 @@ def main():
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
     results = {}
-    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
+    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
                   check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes):

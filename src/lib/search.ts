@@ -83,7 +83,7 @@ export class SearchIndex {
         ]
           .filter((x): x is string => !!x)
           .map(norm);
-        const keys = [e.names.zh, e.short_names?.zh, e.codes?.admin, e.codes?.unlocode, e.codes?.iso3166_2, e.codes?.iso3166_1?.alpha2, e.codes?.iso3166_1?.alpha3]
+        const keys = [e.names.zh, e.short_names?.zh, e.codes?.admin, e.codes?.city, e.codes?.alpha3, e.codes?.numeric, e.codes?.iso3166_1?.alpha2, e.codes?.iso3166_1?.alpha3]
           .filter((x): x is string => !!x)
           .map(norm);
         const weight =

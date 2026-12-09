@@ -534,10 +534,12 @@ function ClimateSection({ data, entity, lang }: { data: AtlasData; entity: Entit
 function codes(e: Entity, lang: Lang) {
   const c = e.codes ?? {};
   const out: [string, string][] = [];
+  if (c.alpha3) out.push([t("alphaCode", lang), c.alpha3]);
+  if (c.numeric) out.push([t("numericCode", lang), c.numeric]);
+  if (c.zone) out.push([t("zoneCode", lang), c.zone]);
   if (c.admin) out.push([t("adminCode", lang), c.admin]);
-  if (c.iso3166_2) out.push(["ISO 3166-2", c.iso3166_2]);
+  if (c.city) out.push([t("cityCode", lang), c.city]);
   if (c.iso3166_1) out.push(["ISO 3166-1", `${c.iso3166_1.alpha2} · ${c.iso3166_1.alpha3} · ${c.iso3166_1.numeric}`]);
-  if (c.unlocode) out.push(["UN/LOCODE", c.unlocode]);
   if (e.ref && e.kind === "route") out.push([lang === "zh" ? "路线编号" : "Route number", e.ref]);
   return out;
 }

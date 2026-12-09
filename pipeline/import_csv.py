@@ -30,19 +30,20 @@ from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas.world import (CODE_DIGITS, DETECT_KINDS, FEATURE_SUBTYPES, HARBOUR_TERMINALS, NETWORK_CLASS, PARENT_SUBTYPES,  # noqa: E402
-                         RAIL_NETWORKS, ROOT, SITE_LAYOUTS, WORLD_DIR, World, code_digits, ts_names)
+from atlas.world import (DETECT_KINDS, FEATURE_SUBTYPES, HARBOUR_TERMINALS, NETWORK_CLASS, PARENT_SUBTYPES,  # noqa: E402
+                         RAIL_NETWORKS, ROOT, SITE_LAYOUTS, WORLD_DIR, World, ts_names)
 import add_places  # noqa: E402
 from new_id import mint  # noqa: E402
 
 DELETE = object()
 STATUSES = ("canon", "draft", "generated")
-REF_PATTERNS = {  # the infix is the territory's ISO 3166-2 suffix (NV, VK, …)
-    "national_expressway": r"G-[A-Z]{2,3}-\d{1,2}",
-    "territorial_expressway": r"S-[A-Z]{2,3}-\d{1,2}",
-    "territorial_highway": r"S-[A-Z]{2,3}-[1-9]\d{2}|(I|US|SR)-\d{1,3}",  # California: real numbers
-    # California's county routes (G4) and Masovoly's People's Army road codes (PA-7351), as verify.py's REAL_REF and MILITARY_REF
-    "municipal_road": r"X-[A-Z]{2,3}-\d{3}|[A-Z]\d{1,2}|PA-\d{4}",
+OWNER = r"(?:[A-Z]{3}|[A-R]\d\d[A-Z])"  # a state's or territory's code, or a landmass's (docs/codes.md)
+REF_PATTERNS = {
+    "national_expressway": OWNER + r"-G\d{1,2}",
+    "territorial_expressway": OWNER + r"-S\d{1,2}",
+    "territorial_highway": OWNER + r"-S[1-9]\d{2}|(I|US|SR)-\d{1,3}",  # California: real numbers
+    # California's county routes (G4) and Masovoly's People's Army road codes (MAS-PA7351), as verify.py's REAL_REF and MILITARY_REF
+    "municipal_road": OWNER + r"-X\d{1,3}|[A-Z]\d{1,2}|MAS-PA\d{4}",
 }
 NETWORKS = {n: (NETWORK_CLASS[n], pattern) for n, pattern in REF_PATTERNS.items()}
 
@@ -408,21 +409,21 @@ class Importer:
         state_city = subtype == "locality" and psub == "country"
         used = {d.get("codes", {}).get("admin") for d in self.world.divisions.values()} | set(self.new_codes.values())
         if is_new and "codes.admin" not in changes and parent:
-            base = self.new_codes.get(parent) or self.world.divisions.get(parent, {}).get("codes", {}).get("admin")
-            if base and psub in CODE_DIGITS:
-                base = base[:code_digits({"subtype": psub})]
+            pc = self.world.divisions.get(parent, {}).get("codes", {})
+            base = self.new_codes.get(parent) or pc.get("admin") or pc.get("alpha3")
+            if base:  # the parent's code and the next free two-digit serial (docs/codes.md)
                 n = 1
-                while f"{base}{n:02d}".ljust(6, "0") in used:
+                while f"{base}-{n:02d}" in used:
                     n += 1
-                changes["codes.admin"] = f"{base}{n:02d}".ljust(6, "0")
+                changes["codes.admin"] = f"{base}-{n:02d}"
             elif parent in self.ids:
                 self.problems.add(self.where(i, "parent"), "上级是本文件中新建的条目时，须排在本行之前")
         code = changes.get("codes.admin")
         if code is DELETE:
             self.problems.add(self.where(i, "admin_code"), "行政区必须有区划代码")
         elif isinstance(code, str):
-            if not (code.isdigit() and len(code) == 6):
-                self.problems.add(self.where(i, "admin_code"), f"“{code}”应为 6 位数字")
+            if not re.fullmatch(r"[A-Z]{3}(-\d\d)+", code):
+                self.problems.add(self.where(i, "admin_code"), f"“{code}”应为上级代码加两位序号，如 VAN-01-03")
             elif is_new and code in used:
                 self.problems.add(self.where(i, "admin_code"), f"区划代码 {code} 已被使用")
             self.new_codes[eid] = code

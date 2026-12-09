@@ -26,12 +26,12 @@ export function lineage(data: AtlasData, e: Entity): Entity[] {
 /** China and the United States, from the registry rather than drawn on the map. */
 export const isRegistryCountry = (e: Entity) => e.id.startsWith("country:");
 
-/** The states holding land on Ranova, by ISO number: every country but China, the United States and the
+/** The states holding land on Ranova, by numeric code: every country but China, the United States and the
  * government in exile. */
 export function islandStates(data: AtlasData): Entity[] {
   return Object.values(data.entities)
     .filter((e) => e.kind === "division" && e.subtype === "country" && !isRegistryCountry(e) && !holdsNoLand(e))
-    .sort((a, b) => (a.codes?.iso3166_1?.numeric ?? "").localeCompare(b.codes?.iso3166_1?.numeric ?? ""));
+    .sort((a, b) => (a.codes?.numeric ?? "").localeCompare(b.codes?.numeric ?? ""));
 }
 
 export function pathLabel(data: AtlasData, e: Entity, lang: Lang): string {

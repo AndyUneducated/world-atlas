@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import math
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -49,6 +50,15 @@ SPUR_REACH_KM = 400  # a spur (ends_at_network) searches this far (real km) for 
 MAJOR_LANDFORM_KM2 = 200
 MAJOR_CAPE_KM = 12
 MAJOR_PEAK_PROMINENCE_M = 450
+
+
+# Roads are laid in the order of their series and number, the owner (docs/codes.md) left out: the order the
+# roads were laid in before the codes changed (M171), so no road moves.
+OWNER_PREFIX = re.compile(r"^(?:[A-Z]{3}|[A-R]\d\d[A-Z])-(?=[A-Z])")
+
+
+def series_key(ref: str) -> str:
+    return OWNER_PREFIX.sub("", ref)
 
 
 def check_expectations(expect: dict, entities: dict) -> list[str]:
@@ -621,7 +631,7 @@ def _route_roads(x: SimpleNamespace) -> None:
     # round them: no stretch carries two names (M112)
     fixed = lambda r: bool(r.get("straight") or r.get("line") or any(leg.get("straight") for leg in r.get("legs", {}).values()))
     routes = sorted((r for r in world.routes.values() if stops_here(r, territory["id"], road_stop)),
-                    key=lambda r: (not fixed(r), ROAD_RANK[r["class"]], r.get("build_order", 0), r["ref"]))
+                    key=lambda r: (not fixed(r), ROAD_RANK[r["class"]], r.get("build_order", 0), series_key(r["ref"])))
     for r in routes:
         via = stops_here(r, territory["id"], road_stop)
         via = via + via[:1] if r.get("ring") else via
@@ -684,7 +694,7 @@ def _access_roads(x: SimpleNamespace) -> None:
     world, spec, frame, s, layout, territory, districts, district_city = x.world, x.spec, x.frame, x.s, x.layout, x.territory, x.districts, x.district_city
     poles, core, router, node, land_r, district_index, place_at = x.poles, x.core, x.router, x.node, x.land_r, x.district_index, x.place_at
     road_out, road_via, street_out, all_sites = x.road_out, x.road_via, x.street_out, x.all_sites
-    feeder_seq, infix = 0, spec.get("ref_infix") or territory["codes"]["iso3166_2"].split("-")[1]
+    feeder_seq, owner = 0, spec.get("ref_owner") or territory["codes"]["alpha3"]
     landmass = ndimage.label(land_r, np.ones((3, 3)))[0].ravel()
 
     def feeder(i, d):
@@ -702,7 +712,7 @@ def _access_roads(x: SimpleNamespace) -> None:
         a, b = place_name(districts[core[ci]]["names"]), place_name(d["names"])
         rid = derived_id("rte", f"feeder:{d['id']}")
         r = {
-            "id": rid, "ref": f"X-{infix}-{feeder_seq:03d}", "network": "municipal_road", "class": "secondary",
+            "id": rid, "ref": f"{owner}-X{feeder_seq}", "network": "municipal_road", "class": "secondary",
             "status": "generated", "via": [districts[core[ci]]["id"], d["id"]],
             "names": {"zh": f"{a['zh']}—{b['zh']}公路", "en": f"{a['en']}–{b['en']} Road"},
         }
@@ -745,7 +755,7 @@ def _access_roads(x: SimpleNamespace) -> None:
         feeder_seq += 1
         rid = derived_id("rte", f"access:{pid}")
         r = {
-            "id": rid, "ref": f"X-{infix}-{feeder_seq:03d}", "network": "municipal_road", "class": "secondary",
+            "id": rid, "ref": f"{owner}-X{feeder_seq}", "network": "municipal_road", "class": "secondary",
             "status": "generated", "via": [p["in"], pid],
             "names": {"zh": f"{p['names']['zh']}公路", "en": f"{p['names']['en']} Road"},
         }

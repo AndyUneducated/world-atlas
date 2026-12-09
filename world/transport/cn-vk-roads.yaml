@@ -1,9 +1,9 @@
 # Road routes of the Viking Islands. Same conventions as cn-nv-roads.yaml, with the
 # territory infix VK:
-#   G-VK-1..99    国家高速 national expressway    (class motorway)
-#   S-VK-1..99    领地高速 territorial expressway (class motorway)
-#   S-VK-101..    领道 territorial highway        (class primary)
-#   X-VK-001..    市道 city road                  (class secondary, derived)
+#   VKI-G1..99    国家高速 national expressway    (class motorway)
+#   VKI-S1..99    领地高速 territorial expressway (class motorway)
+#   VKI-S101..    领道 territorial highway        (class primary)
+#   VKI-X1..       市道 city road                  (class secondary, derived)
 # via entries may also be places with a site (e.g. a ferry terminal): the route stops at the
 # landward side of the site.
 # shield (territorial routes): sea-themed symbol on the Viking Islands' oval shield.
@@ -11,7 +11,7 @@ routes:
   # 国家高速: the trunk along the main-island chain, sea crossings between the main islands and
   # spines inside them.
   - id: rte_6mvf59
-    ref: G-VK-1
+    ref: VKI-G1
     network: national_expressway
     class: motorway
     status: generated
@@ -29,7 +29,7 @@ routes:
     tunnel_cost: 3.5
     via: [div_6930nk, div_bsbr5w, div_qjzmw5, div_er5g6j, div_33vctd, div_3cvg2q]
   - id: rte_1htwsa
-    ref: G-VK-2
+    ref: VKI-G2
     network: national_expressway
     class: motorway
     status: generated
@@ -48,7 +48,7 @@ routes:
     straight: true  # one straight crossing of the Aveline Strait beside the railway bridge (M139, the owner asked 2026-11-23)
     via: [div_3cvg2q, div_x22naa]
   - id: rte_zxcxr7
-    ref: G-VK-3
+    ref: VKI-G3
     network: national_expressway
     class: motorway
     status: generated
@@ -65,7 +65,7 @@ routes:
       en: The Akkersey Strait between Akkersey and Longship Island is deep and fast-flowing, one of the most dangerous waters in the islands, and ferries were often stopped by the tides. The Akkersey Strait Crossing runs from Flodvik on Longship Island's north-west shore across the strait to Naustheim District and on to Chain Town in Akkersvik, Akkersey's gateway to the capital. The current is strongest mid-strait, so the main bridge uses long spans to keep piers out of the water, while near the shores the road skirts steep headlands on viaducts. The pier foundations could only be worked at slack water each day, which made the job unusually long. Since it opened, Akkersvik's shipbuilding and Longship's shipping and finance have grown into one.
     via: [div_x20mfy, div_zg05xa]
   - id: rte_pb0tnq
-    ref: G-VK-4
+    ref: VKI-G4
     network: national_expressway
     class: motorway
     status: generated
@@ -83,7 +83,7 @@ routes:
     tunnel_cost: 3.5
     via: [div_0770jy, div_ewqq3p, div_x22naa]
   - id: rte_v17pgv
-    ref: G-VK-5
+    ref: VKI-G5
     network: national_expressway
     class: motorway
     status: generated
@@ -101,7 +101,7 @@ routes:
     tunnel_cost: 3.5
     via: [div_a2n8cw, div_zg05xa, div_bbmwea]
   - id: rte_2bcpa1
-    ref: G-VK-6
+    ref: VKI-G6
     network: national_expressway
     class: motorway
     status: generated
@@ -119,7 +119,7 @@ routes:
     tunnel_cost: 3.5
     via: [div_er5g6j, div_x20mfy, div_3cvg2q]
   - id: rte_za26jr
-    ref: G-VK-7
+    ref: VKI-G7
     network: national_expressway
     class: motorway
     status: generated
@@ -136,7 +136,7 @@ routes:
       en: Open sea separates Warmspring Island from Aveline Island, and travel between them used to loop round by Longship Island. The Sigley Sea Crossing runs from Warmspring across the water by way of Longship Island's stern to Måsey at the south-west tip of Aveline Island, then over the Sigley Strait to Siglavik on Sigley, the direct expressway between Warmspring and Aveline. A large share of it is bridge, the long sea viaducts in two stretches, with a service area and lookout on Sigley at its end, and the decks are streamlined box girders with wind screens against the sea gales. Sigley has gone from a remote outpost to the end of an expressway, and Siglavik's tourism and logistics have grown with it.
     via: [div_qjzmw5, div_0770jy, div_esaav7]
   - id: rte_33tmrb
-    ref: G-VK-8
+    ref: VKI-G8
     network: national_expressway
     class: motorway
     status: generated
@@ -156,7 +156,7 @@ routes:
   # 领地高速 (territorial expressways, class motorway): from the big cities to their ports and
   # suburbs and airports.
   - id: rte_p3r778
-    ref: S-VK-1
+    ref: VKI-S1
     network: territorial_expressway
     class: motorway
     status: generated
@@ -174,7 +174,7 @@ routes:
     shield: gull
     via: [div_g2g1yc, div_xps98r]
   - id: rte_tjbqng
-    ref: S-VK-2
+    ref: VKI-S2
     network: territorial_expressway
     class: motorway
     status: generated
@@ -192,7 +192,7 @@ routes:
     shield: ship
     via: [div_g2g1yc, div_jzqknb, div_j6mw1m]
   - id: rte_d67xzw
-    ref: S-VK-3
+    ref: VKI-S3
     network: territorial_expressway
     class: motorway
     status: generated
@@ -211,7 +211,7 @@ routes:
     shield: anchor
     via: [div_b569a2, div_3zqdra]
   - id: rte_zc14xp
-    ref: S-VK-4
+    ref: VKI-S4
     network: territorial_expressway
     class: motorway
     status: generated
@@ -229,7 +229,7 @@ routes:
     shield: sailboat
     via: [div_vhsby1, div_tkvfsx]
   - id: rte_7r6n3d
-    ref: S-VK-5
+    ref: VKI-S5
     network: territorial_expressway
     class: motorway
     status: generated
@@ -249,7 +249,7 @@ routes:
 
   # 领道 (territorial highways, class primary): every district centre lies on a territorial route.
   - id: rte_cx8xa1
-    ref: S-VK-101
+    ref: VKI-S101
     network: territorial_highway
     class: primary
     status: generated
@@ -267,7 +267,7 @@ routes:
     shield: wave
     via: [div_1tva4b, div_ej0v6c, div_drqyc2, div_dtk19k]
   - id: rte_15zjhp
-    ref: S-VK-102
+    ref: VKI-S102
     network: territorial_highway
     class: primary
     status: generated
@@ -285,7 +285,7 @@ routes:
     shield: lighthouse
     via: [div_tkvfsx, div_8a2hzm]
   - id: rte_8jm50e
-    ref: S-VK-103
+    ref: VKI-S103
     network: territorial_highway
     class: primary
     status: generated
@@ -303,7 +303,7 @@ routes:
     shield: shell
     via: [div_cz7sch, div_v2tq1k, div_ghpaw7, div_b4by9r]
   - id: rte_f4nr9s
-    ref: S-VK-104
+    ref: VKI-S104
     network: territorial_highway
     class: primary
     status: generated
@@ -321,7 +321,7 @@ routes:
     shield: whale
     via: [div_khmgcq, div_5p2a2d]
   - id: rte_gp49t9
-    ref: S-VK-105
+    ref: VKI-S105
     network: territorial_highway
     class: primary
     status: generated
@@ -339,7 +339,7 @@ routes:
     shield: dolphin
     via: [div_0yqqc3, div_kecby5, div_xps98r]
   - id: rte_v97vbz
-    ref: S-VK-106
+    ref: VKI-S106
     network: territorial_highway
     class: primary
     status: generated
@@ -357,7 +357,7 @@ routes:
     shield: starfish
     via: [div_rvrs7v, div_v3mfeg, div_bs2e6p, div_vhsby1]
   - id: rte_mdpeba
-    ref: S-VK-107
+    ref: VKI-S107
     network: territorial_highway
     class: primary
     status: generated
@@ -375,7 +375,7 @@ routes:
     shield: fish
     via: [div_z1y7bz, div_626x3f, div_5rbg50]
   - id: rte_pytm4p
-    ref: S-VK-108
+    ref: VKI-S108
     network: territorial_highway
     class: primary
     status: generated
@@ -393,7 +393,7 @@ routes:
     shield: helm
     via: [div_j1czet, div_a2n8cw, div_qyhvjj]
   - id: rte_ga64q4
-    ref: S-VK-109
+    ref: VKI-S109
     network: territorial_highway
     class: primary
     status: generated
@@ -411,7 +411,7 @@ routes:
     shield: buoy
     via: [div_b569a2, div_27g39m, div_k4wvwe]
   - id: rte_3wg1t6
-    ref: S-VK-110
+    ref: VKI-S110
     network: territorial_highway
     class: primary
     status: generated
@@ -429,7 +429,7 @@ routes:
     shield: knot
     via: [div_berjt2, div_2q2fcx]
   - id: rte_cgwhfz
-    ref: S-VK-111
+    ref: VKI-S111
     network: territorial_highway
     class: primary
     status: generated
@@ -447,7 +447,7 @@ routes:
     shield: coral
     via: [div_ht5w2y, poi_khwt70]
   - id: rte_1znwx2
-    ref: S-VK-112
+    ref: VKI-S112
     network: territorial_highway
     class: primary
     status: generated
@@ -465,7 +465,7 @@ routes:
     shield: jellyfish
     via: [div_f07nky, poi_jvgsbc]
   - id: rte_n6fxbt
-    ref: S-VK-113
+    ref: VKI-S113
     network: territorial_highway
     class: primary
     status: generated
@@ -483,7 +483,7 @@ routes:
     shield: fishhook
     via: [div_7pf4qf, poi_bw56b6]
   - id: rte_j3v7pf
-    ref: S-VK-114
+    ref: VKI-S114
     network: territorial_highway
     class: primary
     status: generated
@@ -501,7 +501,7 @@ routes:
     shield: octopus
     via: [div_72h3ge, poi_p3cv8y]
   - id: rte_f9qd2s
-    ref: S-VK-115
+    ref: VKI-S115
     network: territorial_highway
     class: primary
     status: generated

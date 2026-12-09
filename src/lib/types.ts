@@ -71,10 +71,13 @@ export interface Entity {
   status: EntityStatus;
   names: Names;
   short_names?: Localized;
+  /** World Geographic Code (docs/codes.md); China and the United States keep their ISO 3166-1 code. */
   codes?: {
+    alpha3?: string;
+    numeric?: string;
+    zone?: string;
     admin?: string;
-    iso3166_2?: string;
-    unlocode?: string;
+    city?: string;
     iso3166_1?: { alpha2: string; alpha3: string; numeric: string };
   };
   population?: number;

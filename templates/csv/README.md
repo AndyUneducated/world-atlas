@@ -58,7 +58,7 @@ npm run data                                    # 重新生成地图
 | 列 | 英文列名 | 说明 |
 |---|---|---|
 | 编号、状态 | id、status | |
-| 编号牌 | ref | 按等级：`G-NV-1`、`S-NV-1`、`S-NV-101`、`X-NV-001`；加州领道用现实编号（`I-5`、`US-101`、`SR-1`），县道是市道（`G4`）；马索沃利人民军军用公路是市道，编号 `PA-` 加随机四位数（`PA-7351`） |
+| 编号牌 | ref | 按等级：`NVI-G1`、`NVI-S1`、`NVI-S101`、`NVI-X1`（所属方加系列字母加数字，见 docs/codes.md）；加州领道用现实编号（`I-5`、`US-101`、`SR-1`），县道是市道（`G4`）；马索沃利人民军军用公路是市道，编号 `PA-` 加随机四位数（`PA-7351`） |
 | 等级 | network | `national_expressway`（国家高速）、`territorial_expressway`（领地高速）、`territorial_highway`（领道）、`municipal_road`（市道） |
 | 道路类别 | class | 留空时按等级自动填写 |
 | 中文名 … 卡西里语名 | name_zh … name_kasiri | |

@@ -24,9 +24,24 @@ REQUIRED_LANGS, CONLANGS = NAME_LANGS[:2], NAME_LANGS[2:]
 # district (borough) is a territory's city's. A state's cities have no districts.
 DIVISION_SUBTYPES = ("country", "dependency", "locality", "borough")
 PARENT_SUBTYPES = {"country": (), "dependency": ("country",), "locality": ("dependency", "country"), "borough": ("locality",)}
-# Division codes (GB/T 2260): six digits, of which a territory uses the first two, a city four
-# and a district all six; the rest are zeros (900000 → 900100 → 900101). A state has its ISO 3166-1 code instead.
-CODE_DIGITS = {"dependency": 2, "locality": 4, "borough": 6}
+# World Geographic Code (docs/codes.md, M168): the globe in 10° zones, rows A–R from the south, columns 01–36
+# from 180°W (K04 = 10°–20°N, 150°–140°W). A state or territory has a three-letter code, a numeric code (its
+# capital's zone as four digits, then its serial in the zone: 130501) and from them its calling code and domain;
+# a division below it extends its parent's code by two digits a level (VAN-01, VAN-01-03), a city has a city
+# code (VAN SVT). Real countries (China, the United States) keep their ISO 3166-1 codes.
+ALPHA3 = re.compile(r"[A-Z]{3}")
+ZONE = re.compile(r"([A-R])(\d\d)")
+CITY_CODE = re.compile(r"[A-Z]{3} [A-Z]{3}")
+
+
+def zone_of(lon: float, lat: float) -> str:
+    """The 10° zone a point lies in: row letter from the south, column from 180°W."""
+    return f"{chr(65 + int((lat + 90) // 10))}{int((lon + 180) // 10) + 1:02d}"
+
+
+def zone_digits(zone: str) -> str:
+    """A zone's four-digit form: K04 → 1104."""
+    return f"{ord(zone[0]) - 64:02d}{zone[1:]}"
 # Units a region can lay out as its top level with their cities as its last (states:): a state of its own, or a
 # first-level unit of a state (a province, an autonomous region, a colony: subtype dependency, its kind in title).
 STATE_UNITS = ("country", "dependency")
@@ -41,9 +56,6 @@ NA_FIELDS = ("population", "traits", "climate", "density", "economy", "demograph
 UNCONTROLLED_FIELDS = ("capital", "area")
 
 
-def code_digits(d: dict) -> int | None:
-    """How many leading digits of a division's admin code are its own; the rest are zero."""
-    return CODE_DIGITS.get(d.get("subtype"))
 
 # Landmark footprint templates (see pipeline/atlas/buildings.py): city buildings, then facilities (transport,
 # mines, the variant layouts, detention, checkpoints, racetracks and clinics).
@@ -384,6 +396,28 @@ class World:
             out.append("a territory's religion lists faiths (names zh, en) with shares adding up to 100")
         return out
 
+    def _code_errors(self, d: dict) -> list[str]:
+        """A state's or territory's codes (docs/codes.md): China and the United States their ISO 3166-1 code, every
+        other one a three-letter code, a numeric code from its zone and serial, and the calling code and domain
+        that follow from them (or none, — or 无)."""
+        codes = d.get("codes", {})
+        if d["id"].startswith("country:"):
+            iso = codes.get("iso3166_1", {})
+            ok = re.fullmatch(r"[A-Z]{2}", str(iso.get("alpha2", ""))) and ALPHA3.fullmatch(str(iso.get("alpha3", ""))) and re.fullmatch(r"\d{3}", str(iso.get("numeric", "")))
+            return [] if set(codes) == {"iso3166_1"} and ok else ["a real country's codes are its ISO 3166-1 code (alpha2, alpha3, numeric)"]
+        out = []
+        zone, num = str(codes.get("zone", "")), str(codes.get("numeric", ""))
+        if set(codes) != {"alpha3", "numeric", "zone"} or not ALPHA3.fullmatch(str(codes.get("alpha3", ""))) or not ZONE.fullmatch(zone) \
+                or not 1 <= int(zone[1:] or 0) <= 36 or not re.fullmatch(zone_digits(zone) + r"\d\d", num) or num.endswith("00"):
+            return ["codes give alpha3 (three letters), zone (A–R and 01–36) and numeric (the zone's four digits and a two-digit serial from 01)"]
+        facts = (d.get("nation") or {}).get("facts") or d.get("facts") or {}
+        none = ("—", "无")
+        if facts.get("calling_code") not in (None, *none, "+" + num.lstrip("0")):
+            out.append(f"calling_code is +{num.lstrip('0')} (from the numeric code), or — where there is none")
+        if facts.get("tld") not in (None, *none, "." + codes["alpha3"].lower()):
+            out.append(f"tld is .{codes['alpha3'].lower()} (from the three-letter code), or — where there is none")
+        return out
+
     def _nation_errors(self, d: dict) -> list[str]:
         """A state's card block, the same for a region's nations, a government in exile and a country: what kind
         of state it is, who holds power, its bloc, armed forces, wars, faiths, freedoms, refugees, symbols and
@@ -495,12 +529,7 @@ class World:
         cap = d.get("capital")
         if not (self.divisions.get(cap, {}).get("subtype") == "locality" if isinstance(cap, str) else both(cap)):
             out.append("capital is a city on the map, or the names (zh, en) of a capital off it")
-        codes = d.get("codes", {})
-        iso = codes.get("iso3166_1", {})
-        if set(codes) != {"iso3166_1"} or not (re.fullmatch(r"[A-Z]{2}", str(iso.get("alpha2", "")))
-                                               and re.fullmatch(r"[A-Z]{3}", str(iso.get("alpha3", "")))
-                                               and re.fullmatch(r"\d{3}", str(iso.get("numeric", "")))):
-            out.append("codes give only iso3166_1 (alpha2, alpha3, numeric): a state has no admin or iso3166_2 code")
+        out += self._code_errors(d)
         if "population" in skip:
             if "population" in d:
                 out.append("population is marked not applicable (na:), and given")
@@ -562,13 +591,8 @@ class World:
     def _state_and_entity_errors(self) -> list[str]:
         """Every state's card and ISO code; every entity's id, names, status and wonder."""
         errors: list[str] = []
-        iso: dict[str, str] = {}
         for sid, s in self.states.items():
             errors += [f"{sid}: {e}" for e in self._state_errors(s)]
-            for k, v in s.get("codes", {}).get("iso3166_1", {}).items():
-                if (k, v) in iso:
-                    errors.append(f"{sid}: ISO 3166-1 {k} {v} already used by {iso[(k, v)]}")
-                iso[(k, v)] = sid
         for eid, e in self.entities.items():
             if not ID_PATTERN.match(eid):
                 errors.append(f"{eid}: malformed id")
@@ -583,6 +607,40 @@ class World:
                 elif "structure" in w and (w["structure"] not in WONDER_STRUCTURES or eid not in {**self.routes, **self.railways}):
                     errors.append(f"{eid}: wonder.structure is one of {', '.join(WONDER_STRUCTURES)} and only on a line")
         return errors
+
+    def _division_code_errors(self, d: dict, parent: dict, seen: dict[str, str]) -> list[str]:
+        """A division's codes (docs/codes.md): a state or territory its own (checked with the state), every
+        division below one its parent's code and a two-digit serial, a city also a city code; codes unique."""
+        did, codes = d["id"], d.get("codes", {})
+        out = []
+        if d["subtype"] == "dependency" and "alpha3" in codes:  # a territory: the same codes as a state
+            out += self._code_errors(d)
+            own = [codes.get("alpha3"), codes.get("numeric")]
+        elif d["subtype"] == "country":
+            own = [codes.get("alpha3"), codes.get("numeric")]
+        else:
+            admin = str(codes.get("admin", ""))
+            pc = parent.get("codes", {})
+            base = pc.get("admin") or pc.get("alpha3")
+            if not base or not re.fullmatch(re.escape(base) + r"-\d\d", admin) or admin.endswith("-00"):
+                out.append(f"admin code {admin or '(none)'} is the parent's code {base} and a two-digit serial from 01 (codes.admin)")
+            want = {"admin", "city"} if d["subtype"] == "locality" else {"admin"}
+            if set(codes) != want:
+                out.append("a city's codes are admin and city; a district's or unit's, admin")
+            if d["subtype"] == "locality":
+                top = d
+                while top.get("parent") in self.divisions and "alpha3" not in top.get("codes", {}):
+                    top = self.divisions[top["parent"]]
+                a3 = top.get("codes", {}).get("alpha3", "")
+                if not (CITY_CODE.fullmatch(str(codes.get("city", ""))) and str(codes.get("city", "")).startswith(a3 + " ")):
+                    out.append(f"city code {codes.get('city')} is the state's code {a3} and three letters")
+            own = [admin, codes.get("city")]
+        for c in own:
+            if c and c in seen:
+                out.append(f"code {c} already used by {seen[c]}")
+            elif c:
+                seen[c] = did
+        return out
 
     def _division_errors(self) -> list[str]:
         """Every division's level and parent, admin code, flag, colour, children's totals and traits."""
@@ -603,20 +661,7 @@ class World:
                     errors.append(f"{did}: parent {d.get('parent')} is not a {' or '.join(want)}"
                                   + (" (a state's cities have no districts)" if d["subtype"] == "borough" else ""))
                     continue
-            admin = d.get("codes", {}).get("admin")
-            if not admin and d["subtype"] in ("locality", "borough"):
-                errors.append(f"{did}: needs an admin code (codes.admin)")
-            if admin:
-                if admin in codes:
-                    errors.append(f"{did}: admin code {admin} already used by {codes[admin]}")
-                codes[admin] = did
-                level = code_digits(d)
-                if not re.fullmatch(r"\d{6}", admin) or (level and admin[level:].strip("0")):
-                    errors.append(f"{did}: admin code {admin} must have 6 digits, zero past the first {level}")
-                parent_admin = parent.get("codes", {}).get("admin")
-                parent_level = code_digits(parent)
-                if parent_admin and parent_level and not admin.startswith(parent_admin[:parent_level]):
-                    errors.append(f"{did}: admin code {admin} does not extend parent code {parent_admin}")
+            errors += [f"{did}: {e}" for e in self._division_code_errors(d, parent, codes)]
             if d.get("route_shield", "crest") not in ROUTE_SHIELDS:
                 errors.append(f"{did}: route_shield must be one of {', '.join(ROUTE_SHIELDS)}")
             if d["subtype"] == "dependency" and did in self._state_units:  # a province laid out as a unit, like a city

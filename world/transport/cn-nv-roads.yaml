@@ -1,10 +1,10 @@
 # Road routes of North Viking Island.
 #
 # Four grades, the same in every territory; route numbers carry the territory infix:
-#   G-NV-1..99    国家高速 national expressway    (class motorway)
-#   S-NV-1..99    领地高速 territorial expressway (class motorway)
-#   S-NV-101..    领道 territorial highway        (class primary)
-#   X-NV-001..    市道 city road                  (class secondary)
+#   NVI-G1..99    国家高速 national expressway    (class motorway)
+#   NVI-S1..99    领地高速 territorial expressway (class motorway)
+#   NVI-S101..    领道 territorial highway        (class primary)
+#   NVI-X1..       市道 city road                  (class secondary)
 # There are no national roads below expressway grade and no township roads.
 # class uses Overture Maps / OSM highway=* road classes.
 #
@@ -29,7 +29,7 @@
 # below and later routes avoid the corridors of earlier ones.
 routes:
   - id: rte_rr93s4
-    ref: G-NV-1
+    ref: NVI-G1
     network: national_expressway
     class: motorway
     status: canon
@@ -49,7 +49,7 @@ routes:
       div_q4d6n6: { tunnel_cost: 1.8 }  # 自由市—塔夫鲁普库维克: straighter, more tunnels
     via: [div_m41gwn, div_nbrnfr, div_q4d6n6, div_k4s990, div_da3s38, div_ygk521, div_8emjne, div_yjghe9, div_0yef9a]
   - id: rte_h4x8zc
-    ref: G-NV-2
+    ref: NVI-G2
     network: national_expressway
     class: motorway
     status: canon
@@ -66,7 +66,7 @@ routes:
     straight: true
     via: [div_nbrnfr, div_m41gwn]
   - id: rte_cs3vnw
-    ref: G-NV-3
+    ref: NVI-G3
     network: national_expressway
     class: motorway
     status: generated
@@ -82,7 +82,7 @@ routes:
     tunnel_cost: 3.5
     via: [div_yjghe9, div_prcxzt]
   - id: rte_dprjx3
-    ref: G-NV-4
+    ref: NVI-G4
     network: national_expressway
     class: motorway
     status: generated
@@ -98,7 +98,7 @@ routes:
     ends_at_network: true
     via: [div_nwke3f, div_rdypg7, div_ygk521]
   - id: rte_2w74xj
-    ref: S-NV-1
+    ref: NVI-S1
     network: territorial_expressway
     class: motorway
     status: generated
@@ -114,7 +114,7 @@ routes:
     shield: wheat
     via: [div_nbrnfr, div_yjghe9]
   - id: rte_72cfce
-    ref: S-NV-2
+    ref: NVI-S2
     network: territorial_expressway
     class: motorway
     status: generated
@@ -130,7 +130,7 @@ routes:
     shield: compass
     via: [div_0yef9a, div_q4d6n6]
   - id: rte_5r9t2v
-    ref: S-NV-3
+    ref: NVI-S3
     network: territorial_expressway
     class: motorway
     status: generated
@@ -146,7 +146,7 @@ routes:
     shield: star
     via: [div_z29w6h, div_t3bfmm, div_7rk2mh, div_16cxr8, div_fr1vq9, div_g27nda, div_s8f4kt]
   - id: rte_9f3k6w
-    ref: S-NV-4
+    ref: NVI-S4
     network: territorial_expressway
     class: motorway
     status: generated
@@ -163,7 +163,7 @@ routes:
     shield: waterfall
     via: [div_m2tz6c, div_0t2t36, div_j82dgm]
   - id: rte_45kxch
-    ref: S-NV-5
+    ref: NVI-S5
     network: territorial_expressway
     class: motorway
     status: generated
@@ -182,7 +182,7 @@ routes:
   # 领道 (territorial highways, class primary): dual carriageways threading district centres, so
   # that every district centre lies on a territorial route.
   - id: rte_p3w6nd
-    ref: S-NV-101
+    ref: NVI-S101
     network: territorial_highway
     class: primary
     status: generated
@@ -198,7 +198,7 @@ routes:
     shield: lighthouse
     via: [div_z29w6h, div_k1yr6m, div_pkfa1g, div_zs7kjk, div_479xae]
   - id: rte_c8j4ya
-    ref: S-NV-102
+    ref: NVI-S102
     network: territorial_highway
     class: primary
     status: generated
@@ -214,7 +214,7 @@ routes:
     shield: salmon
     via: [div_b3qw9e, div_16cxr8, div_b1dx32, div_mpfctv, div_davn2j, div_0wvh63]
   - id: rte_m2q7xb
-    ref: S-NV-103
+    ref: NVI-S103
     network: territorial_highway
     class: primary
     status: generated
@@ -230,7 +230,7 @@ routes:
     shield: fir
     via: [div_rzw76f, div_k5f1mz, div_j82dgm, div_t8bg0d]
   - id: rte_t6h2pe
-    ref: S-NV-104
+    ref: NVI-S104
     network: territorial_highway
     class: primary
     status: generated
@@ -246,7 +246,7 @@ routes:
     shield: reindeer
     via: [div_s1qwxh, div_4vnc7y, div_qpyn9e]
   - id: rte_x4b8rn
-    ref: S-NV-105
+    ref: NVI-S105
     network: territorial_highway
     class: primary
     status: generated
@@ -262,7 +262,7 @@ routes:
     shield: swallow
     via: [div_z8yxye, div_hyxnpg, div_8njcs3, div_8m0jx4, div_e6pc44, div_f9x3wn, div_8p9k5t, div_ts5cw5]
   - id: rte_2d7v5m
-    ref: S-NV-106
+    ref: NVI-S106
     network: territorial_highway
     class: primary
     status: generated
@@ -278,7 +278,7 @@ routes:
     shield: sunrise
     via: [div_6byxb5, div_w1ea18, div_f5s7ax, div_ts88e3, div_tc0ngk]
   - id: rte_7k2m9q
-    ref: S-NV-107
+    ref: NVI-S107
     network: territorial_highway
     class: primary
     status: generated
@@ -294,7 +294,7 @@ routes:
     shield: snowflake
     via: [div_w1ea18, div_0tsyzy, div_nytsvb]
   - id: rte_jd77nt
-    ref: S-NV-108
+    ref: NVI-S108
     network: territorial_highway
     class: primary
     status: generated

@@ -69,7 +69,7 @@ def annotate_states(world: World, entities: dict) -> None:
 
     nations = {sid: s["nation"] for sid, s in world.states.items() if sid in world.divisions}
     for bid, b in world.blocs.items():
-        members = sorted((n for n, v in nations.items() if v.get("bloc") == bid), key=lambda n: world.divisions[n]["codes"]["iso3166_1"]["numeric"])
+        members = sorted((n for n, v in nations.items() if v.get("bloc") == bid), key=lambda n: world.divisions[n]["codes"]["numeric"])
         entities[bid].update({"member_nations": members, "leader_nation": b["leader"],
                               "population": sum(world.divisions[n].get("population", 0) for n in members)})
         if box := union(members):

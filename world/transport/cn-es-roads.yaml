@@ -1,15 +1,15 @@
 # Road routes of the Everlong Summer Islands Territory.
 #
 # Four grades, the same in every territory; route numbers carry the territory infix:
-#   G-ES-1..99    国家高速 national expressway    (class motorway)
-#   S-ES-1..99    领地高速 territorial expressway (class motorway)
-#   S-ES-101..    领道 territorial highway        (class primary)
-#   X-ES-001..    市道 city road                  (class secondary)
+#   ESI-G1..99    国家高速 national expressway    (class motorway)
+#   ESI-S1..99    领地高速 territorial expressway (class motorway)
+#   ESI-S101..    领道 territorial highway        (class primary)
+#   ESI-X1..       市道 city road                  (class secondary)
 # The fields are those of world/transport/cn-nv-roads.yaml. Malakan, Pilu and the Vahira Islands
 # have no road link and are reached by sea.
 routes:
   - id: rte_p0mcjs
-    ref: G-ES-1
+    ref: ESI-G1
     network: national_expressway
     class: motorway
     status: generated
@@ -30,7 +30,7 @@ routes:
     legs: { div_56take: { straight: true } }  # 乌拉帕区 – 伊拉米区 straight through the Tirakesu ridge in tunnels (M140, the owner asked)
     via: [div_a0nff8, div_ycfvt9, div_n90922, div_0dgwyn, div_v7v7hg, div_0hrhwh, div_6cy2yw, div_gzefq6, div_a5rwcq, div_f0wwdt, div_daamp6, div_56take, div_pr78k0, div_n11kpv, div_y57m7b, div_h88tgx, div_p3x7j4]  # maisari – sarukkai – ilavam – oluvar – elakur – eruttam – kandava – toranka – takavi – ombel – urapa – ilami – tovulu – padaran – karina – tanivu – hamatu
   - id: rte_t9ghre
-    ref: G-ES-2
+    ref: ESI-G2
     network: national_expressway
     class: motorway
     status: generated
@@ -47,7 +47,7 @@ routes:
     tunnel_cost: 3.5
     via: [div_3ytmrh, div_rmy0kf, div_yah63b, div_2fhccc, div_w7bas1, div_qp9ner]  # kannarur – sakila – pesavi – talu – belua – oruvu
   - id: rte_yb3kje
-    ref: G-ES-3
+    ref: ESI-G3
     network: national_expressway
     class: motorway
     status: generated
@@ -63,7 +63,7 @@ routes:
       en: "The north-west coast of the main island is the territory's country of spices, rainforest and orchards: pepper and cardamom on the slopes of Pennaram, the territory's largest tropical rainforest in Lomiran, pearl oysters off Nalumai and mango and durian on its plain. These cities were once linked to Sarunnam only by an old coast road that the rains often washed out. The territory built the Nalu Expressway north-east from Sarunnam along the north-west coast to carry spices, fruit and pearls to the ports of the delta and to bring visitors to the rainforest and the beaches. In the rainforest it keeps as far as it can to the corridor of the old road, crossing rivers and flooded forest mostly on bridges; beyond Nalumai it turns into the Unokesu uplands and runs through the Unovila mining zone to Evutola Commune."
     via: [div_8jecyx, div_k880h3, div_a3c8d6, div_pgh98w, div_8p898f, div_pfrpr2, div_afy2b3, div_a349sd, div_gkda74, div_27fbbk]  # vashtarai – pilakkai – marandur – luvana – katamu – mailua – senalu – viranta – parantu – pakari
   - id: rte_w4kz7n
-    ref: G-ES-4
+    ref: ESI-G4
     network: national_expressway
     class: motorway
     status: generated
@@ -79,7 +79,7 @@ routes:
     ends_at_network: true
     via: [div_z0z4vz, div_f0wwdt]  # pasalu – ombel
   - id: rte_yx03y0
-    ref: S-ES-1
+    ref: ESI-S1
     network: territorial_expressway
     class: motorway
     status: generated
@@ -97,7 +97,7 @@ routes:
     ring: true
     via: [div_n90922, div_8jecyx, div_xz0zqd, div_1z75n0, div_54sm84]  # ilavam – vashtarai – serukkam – aranta – mendalur
   - id: rte_17aygk
-    ref: S-ES-2
+    ref: ESI-S2
     network: territorial_expressway
     class: motorway
     status: generated
@@ -114,7 +114,7 @@ routes:
     shield: turtle
     via: [div_a0nff8, div_3skbd8, div_3x32j4, div_qsykjk]  # maisari – karanga – tilumai – orovu
   - id: rte_pxgkc5
-    ref: S-ES-3
+    ref: ESI-S3
     network: territorial_expressway
     class: motorway
     status: generated
@@ -131,7 +131,7 @@ routes:
     shield: anchor
     via: [div_qj7vjy, div_0hrhwh]  # turakkai – eruttam
   - id: rte_0y7qbq
-    ref: S-ES-4
+    ref: ESI-S4
     network: territorial_expressway
     class: motorway
     status: generated
@@ -148,7 +148,7 @@ routes:
     shield: ship
     via: [div_hceeaa, div_3e94sq, div_n11kpv]  # seranu – ilatan – padaran
   - id: rte_7dxvrt
-    ref: S-ES-101
+    ref: ESI-S101
     network: territorial_highway
     class: primary
     status: generated
@@ -165,7 +165,7 @@ routes:
     shield: waterfall
     via: [div_t5wpdw, div_pfrpr2]  # hanupala – mailua
   - id: rte_2rakh3
-    ref: S-ES-102
+    ref: ESI-S102
     network: territorial_highway
     class: primary
     status: generated
@@ -182,7 +182,7 @@ routes:
     shield: wheat
     via: [div_9hrhrv, div_6cy2yw, div_w2pbh1]  # silinda – kandava – perunda
   - id: rte_tw60g3
-    ref: S-ES-103
+    ref: ESI-S103
     network: territorial_highway
     class: primary
     status: generated
@@ -199,7 +199,7 @@ routes:
     shield: peaks
     via: [div_a3c8d6, div_mw1wjx, div_v7v7hg]  # marandur – palavur – elakur
   - id: rte_ffxbnw
-    ref: S-ES-104
+    ref: ESI-S104
     network: territorial_highway
     class: primary
     status: generated
@@ -216,7 +216,7 @@ routes:
     shield: pickaxe
     via: [div_fwnndh, div_6z737x]  # horatan – unovila
   - id: rte_7k06ya
-    ref: S-ES-105
+    ref: ESI-S105
     network: territorial_highway
     class: primary
     status: generated
@@ -233,7 +233,7 @@ routes:
     shield: palm
     via: [div_w7bas1, div_y57m7b]  # belua – karina
   - id: rte_cdsnm9
-    ref: S-ES-106
+    ref: ESI-S106
     network: territorial_highway
     class: primary
     status: generated

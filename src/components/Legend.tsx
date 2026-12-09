@@ -76,9 +76,9 @@ function ElevationRamp({ relief }: { relief: [number, string][] }) {
 }
 
 const ROADS: { key: keyof LayerToggles; style: (m: MapTheme) => { fill: string; casing: string }; sample?: Entity; height?: number }[] = [
-  { key: "nationalExpressway", style: (m) => m.nationalExpressway, sample: sampleRoute("legend:g", "G-NV-1", "national_expressway") },
-  { key: "territorialExpressway", style: (m) => m.territorialExpressway, sample: sampleRoute("legend:s", "S-NV-1", "territorial_expressway", "wheat") },
-  { key: "territorialHighway", style: (m) => m.territorialExpressway, sample: sampleRoute("legend:p", "S-NV-101", "territorial_highway", "lighthouse"), height: 14 },
+  { key: "nationalExpressway", style: (m) => m.nationalExpressway, sample: sampleRoute("legend:g", "NVI-G1", "national_expressway") },
+  { key: "territorialExpressway", style: (m) => m.territorialExpressway, sample: sampleRoute("legend:s", "NVI-S1", "territorial_expressway", "wheat") },
+  { key: "territorialHighway", style: (m) => m.territorialExpressway, sample: sampleRoute("legend:p", "NVI-S101", "territorial_highway", "lighthouse"), height: 14 },
   { key: "cityRoads", style: (m) => m.cityRoad },
 ];
 

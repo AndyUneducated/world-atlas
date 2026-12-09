@@ -80,7 +80,7 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
 ## Conventions
 
 - **IDs.** Each entity has a permanent ID (`div_…`, `nat_…`, `rte_…`, `poi_…`, `bld_…`, `pty_…` for parties)
-  that never changes. Business codes (division codes, ISO codes, route numbers) are
+  that never changes. Business codes (division codes, state codes, route numbers) are
   separate fields and may change. They always run in order with no gaps: when a route or
   division is added, removed or regraded, the numbers after it close up, and freed numbers
   are reused.
@@ -94,24 +94,29 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   Ranova Ranovan (`art-x-ranova`) and Kasiri (`art-x-kasiri`); on Vedra Vanian
   (`art-x-vanian`) and Arshaveti (`art-x-arshaveti`).
 - **Hierarchy.** Country → territory (`dependency`) → city (`locality`) → district
-  (`borough`), following the Overture Maps division subtypes. Countries carry ISO 3166-1
-  codes; division codes follow the six-digit GB/T 2260 pattern (`900000` → `900100` →
-  `900101`). Ranova belongs to no country: its nations are themselves `country` entries
-  with no parent (numeric codes `910`…`939`) and their cities localities with no districts;
-  the United Republic in exile (`RA`, `950`) is a country like the others, marked
-  `uncontrolled` for the capital and area it does not hold. Vedra's seven states are
-  likewise parentless countries (`940`…`946`); Vania and Kastria have first-level units
-  (`dependency`: provinces, autonomous regions, a colony, an occupied zone) above their cities.
+  (`borough`), following the Overture Maps division subtypes. Ranova belongs to no country:
+  its nations are themselves `country` entries with no parent and their cities localities
+  with no districts; the United Republic in exile is a country like the others, marked
+  `uncontrolled` for the capital and area it does not hold. Vedra's seven states are likewise
+  parentless countries; Vania and Kastria have first-level units (`dependency`: provinces,
+  autonomous regions, a colony, an occupied zone) above their cities.
+- **Codes.** The World Geographic Code ([`docs/codes.md`](docs/codes.md)): the globe in 10°
+  zones (`K04` = 10°–20°N, 150°–140°W). A state or territory has a three-letter code (`KAS`),
+  a numeric code from its capital's zone and its serial there (`130501`), and from them its
+  calling code (`+130501`) and domain (`.kas`). Divisions extend their parent's code two digits
+  a level (`VAN-01`, `VAN-01-03`), every city has a city code (`VAN SVT`). China and the
+  United States keep their real ISO codes.
 - **Regions.** Each territory has one generator file, `world/generator/<region>.yaml`
   (`cn-nv`, `cn-vk`, `cn-ao`, `cn-es`, `us-ca`, `ranova`, `vedra`); its natural features live in `world/features/<region>-*.yaml` and are
   only matched and used for street names inside that region.
-- **Routes.** Four grades, the same in every territory: national expressways `G-NV-1…`,
-  territorial expressways `S-NV-1…`, territorial highways `S-NV-101…` and city roads
-  `X-NV-001…` (with the territory infix: `NV`, `VK`, `AO`, `ES`). Expressways between
-  territories are `G-XTR-1…` (`world/transport/cn-xtr.yaml`). California has territorial
+- **Routes.** Four grades, the same in every territory: national expressways `NVI-G1…`,
+  territorial expressways `NVI-S1…`, territorial highways `NVI-S101…` and city roads
+  `NVI-X1…`: the owner (a territory's or state's code, or for roads across a whole island its
+  landmass code, `K04A`, `N05A`), the series letter and the number. Expressways between
+  territories are `CHN-G1…` (`world/transport/cn-xtr.yaml`). California has territorial
   highways and county roads only, under real-style numbers (`I-5`, `US-101`, `SR-1`, `G4`, and the private `P48`);
-  Ranova has territorial highways `S-RA-101…` and Masovoly's military roads, whose
-  `PA-` codes are random, not a series; Vedra has territorial highways `S-VD-101…`. A route's
+  Ranova has territorial highways `K04A-S101…` and Masovoly's military roads, whose
+  `MAS-PA` codes are random, not a series; Vedra has territorial highways `N05A-S101…`. A route's
   `via` lists cities or districts; `ring`, `straight` (straight legs, crossing hills and
   water on structures) and per-leg `legs` overrides shape the path. Territorial routes name
   a `shield` glyph for the upper half of their sign.

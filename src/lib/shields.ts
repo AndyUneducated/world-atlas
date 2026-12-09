@@ -28,10 +28,13 @@ interface Shield {
   ratio: number;
 }
 
-/** "S-NV-101" (series, territory, number), or a real-world number such as California's "I-5" or "US-101". */
+/** "NVI-S101" (owner, series, number: the owner a state's or territory's code, or a landmass's such as K04A;
+ * docs/codes.md), or a real-world number such as California's "I-5" or "US-101". */
 function parseRef(ref: string) {
-  const m = /^([A-Z]+)-(?:([A-Z]+)-)?(\d+)$/.exec(ref);
-  return m ? { series: m[1], region: m[2] ?? "", number: m[3] } : null;
+  const m = /^([A-Z]{3}|[A-R]\d\d[A-Z])-([A-Z]+)(\d+)$/.exec(ref);
+  if (m) return { series: m[2], region: m[1], number: m[3] };
+  const r = /^([A-Z]+)-(\d+)$/.exec(ref);
+  return r ? { series: r[1], region: "", number: r[2] } : null;
 }
 
 export const hasShield = (e: Entity) => e.kind === "route" && !!e.ref && !!parseRef(e.ref) && /^(national|territorial)_/.test(e.network ?? "");
