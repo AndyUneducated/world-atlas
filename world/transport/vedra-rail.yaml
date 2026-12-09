@@ -1,0 +1,185 @@
+# Railways of Vedra (维德拉岛, M156): the old kingdom's trunk lines kept by each state, high-speed lines inside Vania and
+# Severna, and two heavy-haul ore lines. No line crosses a ceasefire line or a closed border. The fields are those of
+# world/transport/cn-nv-rail.yaml; via lists cities in order.
+railways:
+  # ── 铁路 ──
+  - id: rte_xr46mb
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names:
+      zh: 斯卡铁路
+      en: Sveten–Kastra Railway
+    notes:
+      zh: "斯卡铁路连接瓦尼亚的首都斯韦滕和卡斯特里亚的首都卡斯特拉，自斯韦滕中央车站出发，经平原上的拉多诺和水坝城科洛夫纳进入戒严中的托尔卡山区，过托尔卡后在阿赫塔里进入卡斯特里亚，再经察尔塔到达卡斯特拉城南的车站，全长约九百公里，是两国之间唯一一条直通的铁路。线路为双线电气化铁路，运营时速 200 公里，直通列车全程约六个小时，每天对开一趟，另有两国各自的区间车和货车。两国关系紧张的年份，直通列车照样每天对开，车厢里坐满了探亲的人和做生意的人；瓦尼亚交通部门厅里的翻牌发车牌只显示这一趟车的车次和时刻，部里的人说，只要牌子还在翻，两国就还在说话。\n托尔卡段沿线由联邦军队守卫，宵禁时段不行车；阿赫塔里站是边境站，两国的边防在站台上查验证件，阿尔沙韦提旅客要接受额外审查。卡斯特拉的终点站离首都地铁 1 号线的南端只有几步路，卡斯特拉人习惯把它叫作「高铁站」，因为这条中国企业参与改建的线路是全国最快的铁路。"
+      en: "The Sveten–Kastra Railway links Sveten, the capital of Vania, with Kastra, the capital of Kastria. From Sveten Central it runs through Radono on the plain and the dam town of Kolovna into the Torka mountains, under martial law, and beyond Torka enters Kastria at Akhtari, going on through Tsarta to the station on the south side of Kastra; at about 900 km it is the only through railway between the two countries. It is a double-track electrified line on which trains run at 200 km/h; the through train takes about six hours and runs once a day each way, alongside each country's own regional and goods trains. In years when relations are tense the through train still runs every day, full of people visiting family and doing business; in the lobby of the Vanian transport ministry an old flap departure board shows only this train's number and times, and the ministry's staff say that as long as the board keeps flipping, the two countries are still talking.\nFederal troops guard the Torka section, where no trains run during the curfew; Akhtari is the border station, where both countries' border police check papers on the platform and Arshaveti passengers face extra checks. The terminus in Kastra is a few steps from the southern end of Metro Line 1, and Kastrans call it 'the high-speed station', since the line, rebuilt with Chinese firms, is the fastest railway in the country."
+    background:
+      zh: 王国时代，王家铁路从斯韦滕向东南修了两条干线：一条沿东部平原经布拉什科通往列维纳，另一条穿过托尔卡和察尔塔的山谷，原为调兵进入被征服的阿尔沙韦提山谷而修，王国解体后只开慢车。十五年前布拉什科停火，平原铁路被停火线截断。两国随后借助中国企业的贷款和施工队，把山区铁路改建为双线电气化铁路，以长隧道取代了翻山的老线，托尔卡段的工地由军队守卫。
+      en: Under the Kingdom of Vedra the royal railways built two trunk lines south-east from the capital, Sveten, one across the eastern plain through Brashko and Uzdal to Levina, the other a mountain line through the valleys of Torka and Tsarta, first built to move troops into the conquered Arshaveti valleys. After the Kingdom broke up the mountain line, single-track and slow, carried only stopping trains for decades. Fifteen years ago the Brashko ceasefire cut the plain line at the ceasefire line. The two countries then rebuilt the mountain line, with loans and construction crews from Chinese firms, as a double-track electrified railway, replacing the old line over the passes with long tunnels, while troops guarded the works in Torka.
+    operator: { zh: 斯卡铁路联合管理局, en: Sveten–Kastra Railway Joint Administration }
+    color: '#C0392B'
+    tech: { operating_speed_kmh: 200, design_speed_kmh: 250 }
+    via: [div_y0425r, div_6eyxxw, div_kj5gz8, div_6hgm3y, div_8hw8jx, div_9za5qr, div_yej1sb]  # 斯韦滕—拉多诺—科洛夫纳—托尔卡—阿赫塔里—察尔塔—卡斯特拉
+  - id: rte_v1qw30
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names:
+      zh: 塞斯铁路
+      en: Severna–Sveten Railway
+    notes:
+      zh: "塞斯铁路自塞韦尔纳的首都塞韦尔纳出发，沿北海岸经大学城斯涅日纳和渔港普里贝伊进入瓦尼亚，到达斯韦滕中央车站，全长约七百二十公里，是维德拉王国修建的第一条铁路，斯韦滕中央车站因此被称为全岛铁路网的起点。线路为双线电气化铁路，运营时速 160 公里，直通列车全程五个小时左右，每天对开六趟。塞韦尔纳境内的路段由塞韦尔纳国家铁路养护和经营，直通列车也由它开行，瓦尼亚境内的一小段由瓦尼亚联邦铁路养护。货运以普里贝伊的熏鱼、冻鱼和塞韦尔纳的船用零件为主，往北运的是瓦尼亚的面粉和农机。\n这条铁路也是难民和流亡者的路：托尔卡叛乱以来，许多托尔卡人坐它北上塞韦尔纳；卡斯特里亚的流亡者从米罗港到斯韦滕以后，也常常换乘这趟车去塞韦尔纳的移民和融合署登记。塞韦尔纳的列车员按劳资共决的规矩轮流排班，车上的餐车卖熏鱼土豆和肉桂面包，冬天下午三点车窗外就黑了，车厢里的灯一盏盏亮起来。"
+      en: "The Severna–Sveten Railway runs from Severna, the capital of Severna, along the north coast through the university city of Snezhna and the fishing port of Pribey into Vania, to Sveten Central, about 720 km. It was the first railway the Kingdom of Vedra built, which is why Sveten Central is called the starting point of the island's railway network. It is a double-track electrified line on which trains run at 160 km/h, the through trains taking about five hours, six a day each way. Severna State Railways keeps and runs the Severnan section and runs the through trains; Vanian Federal Railways keeps the short stretch in Vania. Its goods traffic is mainly smoked and frozen fish from Pribey and Severnan ship parts, with Vanian flour and farm machinery going north.\nIt is also a line of refugees and exiles: since the Torka insurgency many Torka people have taken it north to Severna, and Kastrian exiles who reach Sveten by way of Miroport often change to it to register with Severna's migration and integration agency. Severna's train crews draw up their rosters by turns under the rules of co-determination, the buffet car sells smoked fish with potatoes and cinnamon buns, and in winter the windows go dark at three in the afternoon as the carriage lights come on one by one."
+    background:
+      zh: 维德拉王国时期，王家铁路的第一条线路从都城斯韦滕通往北方的渔港，把北方的鱼和木材运进都城。王国解体后，北段归了塞韦尔纳，两国约定直通列车不在国界上换车头，这条规矩一直保留到今天。塞韦尔纳在社会民主工党执政时期用国家预算把本国路段改建为双线电气化铁路，瓦尼亚随后改建了国界到斯韦滕的一段。
+      en: Under the Kingdom of Vedra the first line of the royal railways ran from the capital, Sveten, to the northern fishing ports, bringing northern fish and timber into the capital. When the Kingdom broke up the northern section passed to Severna, and the two states agreed that through trains would not change locomotives at the border, a rule kept to this day. Under the Social Democratic Labour Party Severna rebuilt its section as a double-track electrified line from the state budget, and Vania then rebuilt the stretch from the border to Sveten.
+    operator: { zh: 塞韦尔纳国家铁路, en: Severna State Railways }
+    color: '#1F6FB2'
+    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    via: [div_4wtt3s, div_ypeb8a, div_1j2dss, div_y0425r]  # 塞韦尔纳—斯涅日纳—普里贝伊—斯韦滕
+  - id: rte_bcv4fc
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names:
+      zh: 高原铁路
+      en: Highland Railway
+    notes:
+      zh: "高原铁路自戈尔纳瓦高原的省会戈尔纳瓦出发，经矿城鲁达诺夫、斯维内茨和工业城维塞尔纳下到平原，再经拉多诺到达米罗湖省的省会利斯特万，全长约六百九十公里，是连接高原矿区和米罗湖畔工厂的铁路干线。线路为双线电气化铁路，客车运营时速 120 公里，全程约六个小时；货车比客车多，鲁达诺夫提炼的电池金属和斯维内茨的铅锌精矿沿它运到利斯特万，再经支线送往维德里纳的电池厂，拉多诺编组站的粮车也走这条线。由瓦尼亚联邦铁路经营，戈尔纳瓦境内路段的维护费大半由省里承担。\n鲁达诺夫和维塞尔纳都是沿着这条铁路长起来的城市：维塞尔纳的机床厂和农机厂沿铁路一家接一家排开，老火车站的站台上立着一台退役的蒸汽机车；鲁达诺夫的铁路站场就在城中心，站前保留着一段炉渣砌成的老墙，墙上的铜牌记着当年困在暴风雪中的那列运矿火车的车号。高原冬季漫长，除雪是省交通厅最大的一笔开支，雪大的夜里，扫雪车跟在每一列车前面开路。"
+      en: "The Highland Railway runs from Gornava, the highland capital, through the mining towns of Rudanov and Svinets and the industrial town of Veselna down to the plain, and on through Radono to Listvan, capital of Lake Miro Province, about 690 km; it is the trunk line between the mines of the plateau and the factories by Lake Miro. It is a double-track electrified line on which passenger trains run at 120 km/h, taking about six hours; goods trains outnumber them, carrying the battery metals refined at Rudanov and the lead and zinc concentrate of Svinets to Listvan and on by branch line to the battery works at Vidrina, and the grain trains of the Radono yard use the line too. Vanian Federal Railways runs it, and the province pays most of the upkeep of the section in Gornava.\nRudanov and Veselna both grew up along the line: Veselna's machine-tool and farm-machinery works stand one after another beside the tracks, and a retired steam locomotive stands on the platform of its old station; Rudanov's railway yard is in the middle of the town, and in front of its station stands a stretch of old slag wall with a brass plate giving the number of the ore train once snowbound there. Highland winters are long, snow clearing is the provincial transport department's largest expense, and on heavy nights a snowplough runs ahead of every train."
+    background:
+      zh: 一百多年前，维德拉王国把铁路修上了戈尔纳瓦高原，高原上的铁矿石和平原上的粮食在维塞尔纳交汇，鲁达诺夫起初只是铁路边的一个小站。王国解体后，这条铁路全在后来的瓦尼亚境内；联邦时代，联邦用贷款把它改建为双线电气化铁路，戈尔纳瓦的矿山也是靠这条铁路建起来的。批评者常提醒戈尔纳瓦人这笔贷款，省交通厅则说，如今铁路的维护费大半由省里承担。
+      en: Over a century ago the Kingdom of Vedra brought the railway up onto the Gornava Highlands; the plateau's iron ore and the plain's grain met at Veselna, and Rudanov began as a small halt beside the line. When the Kingdom broke up the whole line lay in what became Vania; in federal times the federation borrowed to rebuild it as a double-track electrified railway, and Gornava's mines were built on its back. Critics often remind Gornavans of that loan; the provincial transport department answers that the province now pays most of the line's upkeep.
+    operator: { zh: 瓦尼亚联邦铁路, en: Vanian Federal Railways }
+    color: '#B7950B'
+    tech: { operating_speed_kmh: 120, design_speed_kmh: 160 }
+    via: [div_gx5jzj, div_qfdyx9, div_nnawcy, div_m8s5z2, div_6eyxxw, div_w694p3]  # 戈尔纳瓦—鲁达诺夫—斯维内茨—维塞尔纳—拉多诺—利斯特万
+  - id: rte_kyx6zh
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names:
+      zh: 布斯铁路
+      en: Briane–Sveten Railway
+    notes:
+      zh: "布斯铁路自瓦尼亚最大的海港布里亚涅出发，经加莱亚以长隧道穿过西涅戈尔山脉，经阿尔沙韦提自治区的首府察赫维和工业城维塞尔纳到达首都斯韦滕，全长约四百九十公里，是布里亚涅港扩建工程的一部分，近年才通车，由瓦尼亚联邦铁路经营。线路为双线电气化铁路，客车运营时速 200 公里，布里亚涅到首都两个半小时左右；夜里跑的是集装箱列车，把港口新建的深水码头卸下的货物运往维塞尔纳的物流园分拣，再运往全国。察赫维站的站名用瓦尼亚语和阿尔沙韦提语两种文字书写。\n港口扩建让布里亚涅的货运量翻了一番，也带来了争议：联邦议院为港口的租约辩论过好几次，绿色联邦和瓦尼亚统一阵线难得地站在同一边，都反对把港口租给外国公司太久。铁路通车那天，第一列客车开出布里亚涅时经过港口的老灯塔，所有的渔船一起拉响了汽笛。"
+      en: "The Briane–Sveten Railway runs from Briane, Vania's largest seaport, through Galeya and under the Sinegor Mountains in long tunnels, then through Tsakhvi, capital of the Arshaveti Autonomous Region, and the industrial town of Veselna to the capital, Sveten, about 490 km. Part of the expansion of the port of Briane, it opened only recently and is run by Vanian Federal Railways. It is a double-track electrified line on which passenger trains run at 200 km/h, taking about two and a half hours from Briane to the capital; at night container trains carry the cargo landed at the port's new deep-water quay to the logistics park at Veselna for sorting and dispatch across the country. The name boards at Tsakhvi station are in both Vanian and Arshaveti.\nThe port expansion has doubled Briane's freight and brought controversy with it: the Federal Assembly has debated the port lease several times, and the Green Federation and the Vanian Unity Front, for once on the same side, both oppose leasing the port to a foreign company for too long. On the day the line opened, as the first passenger train left Briane past the old lighthouse at the harbour mouth, every fishing boat in the port sounded its horn at once."
+    background:
+      zh: 布里亚涅港过去只靠一条王国时代修的单线山区铁路和弯道密布的山路通往首都，港口的货物要在维塞尔纳转运。近十年，中国企业投资扩建了布里亚涅港，新建能停靠最大集装箱船的深水码头；联邦以联邦担保的贷款修建了这条新铁路，与港口扩建同时动工，是近年联邦最大的工程之一。为避开山区的陡坡，线路以一连串长隧道穿过西涅戈尔山脉，取代了王国时代那条靠之字形折返爬坡的老线。
+      en: The port of Briane used to reach the capital only by a single-track mountain line of the Kingdom and a winding road, its cargo transhipped at Veselna. In the last ten years Chinese firms have invested in expanding the port, building a deep-water quay for the largest container ships, and the federation built this new railway with federally guaranteed loans, starting work at the same time as the port; it is one of the largest federal works of recent years. To avoid the steep mountain grades the line passes under the Sinegor Mountains in a chain of long tunnels, replacing the Kingdom's old line, which climbed by zigzag reversing spurs.
+    operator: { zh: 瓦尼亚联邦铁路, en: Vanian Federal Railways }
+    color: '#D97706'
+    tech: { operating_speed_kmh: 200, design_speed_kmh: 250 }
+    via: [div_731j92, div_ew0789, div_6ebmac, div_m8s5z2, div_y0425r]  # 布里亚涅—加莱亚—察赫维—维塞尔纳—斯韦滕
+  - id: rte_q9hefs
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names:
+      zh: 布卡铁路
+      en: Briane–Kalmira Railway
+    notes:
+      zh: "布卡铁路自布里亚涅出发，沿西南海岸经度假城波莫里扬到达卡尔米拉城邦，全长约二百四十公里，是一条以通勤为主的海岸铁路。线路为双线电气化铁路，运营时速 120 公里，沿着曲折的海岸穿过一连串短隧道，布里亚涅到卡尔米拉约两个小时，高峰时段每二十分钟一班。瓦尼亚境内的路段由布里亚涅海岸省地方铁路养护和经营，卡尔米拉境内的一小段由城邦养护，列车在卡尔米拉站与城邦每九十秒一班的地铁换乘。\n布里亚涅和卡尔米拉之间每天有上万人往返：布里亚涅人到卡尔米拉打工、存钱，卡尔米拉人到布里亚涅买房、度假；波莫里扬的银行职员每天早上坐它去卡尔米拉上班，加莱亚在卡尔米拉打工的年轻人周末坐快车回家。夏天的几个月，开往波莫里扬的列车挤满了去海滩的游客，车厢里的冲浪板和遮阳伞多到让列车员头疼。"
+      en: "The Briane–Kalmira Railway runs from Briane along the south-west coast through the resort of Pomoryan to the City-State of Kalmira, about 240 km; it is a coastal line carrying mostly commuters. It is a double-track electrified line on which trains run at 120 km/h, following the winding coast through a string of short tunnels and taking about two hours from Briane to Kalmira, every twenty minutes at peak times. Briane Coast Provincial Railways keeps and runs the Vanian section and the city-state keeps its short stretch; at Kalmira station the trains connect with the city's metro, which runs every ninety seconds.\nTens of thousands travel between Briane and Kalmira every day: Brianese go to Kalmira to work and to bank, Kalmirans go to Briane to buy houses and take holidays; Pomoryan's bank clerks ride it to work in Kalmira every morning, and the young people of Galeya working in Kalmira take the fast train home at weekends. In the summer months the trains to Pomoryan are packed with beachgoers, and the surfboards and parasols in the carriages are the guards' despair."
+    background:
+      zh: 维德拉王国时期，王家铁路沿西南海岸修了一条通往卡尔米拉港的支线，运送港口的货物和葡萄酒。王国解体时，卡尔米拉的商人买下了港口，连同港区里的铁路一起独立。几十年后，布里亚涅海岸省和卡尔米拉合资把它改建为双线电气化铁路，城邦出了大部分的钱，条件是开通高峰时段的通勤列车。
+      en: Under the Kingdom of Vedra the royal railways built a branch along the south-west coast to the port of Kalmira, carrying the port's cargo and wine. When the Kingdom broke up Kalmira's merchants bought their port, and the railway within the harbour went independent with it. Decades later Briane Coast Province and Kalmira jointly rebuilt it as a double-track electrified line, the city-state paying most of the cost on condition that peak-hour commuter trains were run.
+    operator: { zh: 布里亚涅海岸省地方铁路, en: Briane Coast Provincial Railways }
+    color: '#0E9AA7'
+    tech: { operating_speed_kmh: 120, design_speed_kmh: 160 }
+    via: [div_731j92, div_3nnr49, div_rh92fm]  # 布里亚涅—波莫里扬—卡尔米拉
+  - id: rte_j2fsjr
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names:
+      zh: 列拉铁路
+      en: Levina–Lazurna Railway
+    notes:
+      zh: "列拉铁路自卡斯特里亚最大的港口列维纳出发，经三角洲上的里乔纳到达首都卡斯特拉，再经军工城恰尔纳和汽车城维洛加下到南海岸的拉祖尔纳，全长约五百八十公里，是卡斯特里亚的铁路主干，由卡斯特里亚国家铁路经营。线路为双线电气化铁路，运营时速 160 公里，全程约四个小时，高峰时段每半小时一班。货运繁忙：维洛加汽车厂的整车、首都的设备和三角洲的稻米运到列维纳港出口，进口的燃料和原料从列维纳运往内地。\n恰尔纳的坦克、装甲车和火炮工厂沿着铁路一家接一家排开，工厂周围不许拍照，列车经过时车窗外是长长的围墙。外地人第一次来恰尔纳，常常赶不上回首都的火车，有一年一位来视察的部长也误了车，在车站等了三个小时。每年复兴日前，开往首都的列车挂上十二道光芒的铜太阳徽章，夏天开往拉祖尔纳的列车坐满了去海边度假的家庭。"
+      en: "The Levina–Lazurna Railway runs from Levina, Kastria's largest port, through Richona on the delta to the capital, Kastra, and on through the arms town of Charna and the car town of Viloga down to Lazurna on the south coast, about 580 km; it is Kastria's main line, run by Kastrian State Railways. It is a double-track electrified line on which trains run at 160 km/h, taking about four hours, every half hour at peak times. Its freight is heavy: finished cars from the Viloga plant, equipment from the capital and rice from the delta go to the port of Levina for export, and imported fuel and raw materials come inland from it.\nCharna's tank, armoured-vehicle and artillery works stand one after another along the line; no photographs may be taken near them, and passing trains look out on long walls. Visitors to Charna often miss the last train back to the capital, and one year even a minister on an inspection missed it and waited three hours at the station. Before every Renewal Day the trains to the capital carry the twelve-rayed copper sun, and in summer the trains to Lazurna are full of families going to the seaside."
+    background:
+      zh: 维德拉王国时期，王家铁路从列维纳港经卡斯特拉通往南海岸，是王国南方各省的铁路主干。王国解体后，这条铁路全在卡斯特里亚境内，独立后的卡斯特里亚把它改建为双线电气化铁路，在维洛加设了通往克列梅拉山的岔线。近年列维纳港的新集装箱码头建成后，国家铁路又在港区修建了新的编组站。
+      en: Under the Kingdom of Vedra the royal railways ran from the port of Levina through Kastra to the south coast, the main line of the Kingdom's southern provinces. When the Kingdom broke up the whole line lay in Kastria, which rebuilt it as a double-track electrified railway and opened a junction at Viloga for the line into the Kremela hills. Since the new container terminal at Levina was finished, the state railways have built a new marshalling yard in the port.
+    operator: { zh: 卡斯特里亚国家铁路, en: Kastrian State Railways }
+    color: '#2E7D32'
+    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    via: [div_w1m3ce, div_rhrmnd, div_yej1sb, div_vbs66e, div_qcrw3y, div_ktbmxc]  # 列维纳—里乔纳—卡斯特拉—恰尔纳—维洛加—拉祖尔纳
+
+  # ── 高速铁路 ──
+  - id: rte_khh7rz
+    network: intercity_rail
+    status: generated
+    names:
+      zh: 斯利高速铁路
+      en: Sveten–Listvan High-Speed Railway
+    notes:
+      zh: "斯利高速铁路连接首都斯韦滕和米罗湖省的省会利斯特万，中途停靠平原上的拉多诺，全长约三百公里，是瓦尼亚唯一的高速铁路，由瓦尼亚联邦铁路经营。列车为晴空 400 型，运营时速 400 公里，斯韦滕到利斯特万直达约五十分钟，高峰时段每二十分钟一班，每年运送约九百万人次。线路大部分铺设在上奥斯塔瓦平原麦田间的高架桥上，冬天的暴风雪中也很少停运。客流以首都和湖区之间的通勤和商务旅客为主：利斯特万汽车厂和维德里纳电池厂的工程师、经理每天往返首都，湖区的大学生周末回首都的家；利斯特万难民接待中心的工作人员也常坐它去首都的联邦部门开会。\n秋收后的丰收集市期间，拉多诺站挤满了来自全国的粮商。利斯特万汽车厂的开放日那天，开往利斯特万的早班车上坐满了老工人的家属，他们赶去河滨大道看当年生产的第一辆车绕城一周。"
+      en: "The Sveten–Listvan High-Speed Railway links the capital, Sveten, with Listvan, capital of Lake Miro Province, calling at Radono on the plain, about 300 km; it is Vania's only high-speed line, run by Vanian Federal Railways. Its Clear Sky 400 trains run at 400 km/h and take about fifty minutes non-stop from Sveten to Listvan, every twenty minutes at peak times, carrying some nine million passengers a year. Most of the line runs on viaduct across the wheat fields of the Upper Ostava plain and rarely stops even in winter blizzards. Its passengers are mostly commuters and business travellers between the capital and the lake district: engineers and managers of the Listvan car plant and the Vidrina battery works travel to the capital every day, and students in the lake district go home to the capital at weekends; staff of Listvan's refugee reception centre often ride it to meetings in the federal ministries.\nDuring the harvest fair after the autumn harvest Radono station is crowded with grain dealers from all over the country. On the open day of the Listvan car plant the early trains to Listvan fill with the families of old workers, hurrying to the riverside avenue to watch the year's first car driven round the town."
+    background:
+      zh: 首都和米罗湖区是瓦尼亚经济最活跃的两个地方，两地之间的王家大道和老铁路在上下班时段常常拥挤，冬天的风雪更让平原上的交通时断时续。联邦以联邦预算出资修建了这条高速铁路，线路取道平原，以高架桥跨过麦田和奥斯塔瓦河的支流，少占耕地，也避开了冬季积雪。开通以后，湖区的工厂可以从首都招到工程师和管理人员，首都的年轻家庭也开始搬到房价便宜的拉多诺。
+      en: The capital and the Lake Miro district are the two busiest economic centres of Vania, and the Royal Road and the old railway between them were congested at rush hour, with winter blizzards making travel across the plain unreliable. The federation paid for this high-speed line from the federal budget, laying it across the plain on viaducts over the wheat fields and the tributaries of the Ostava, taking little farmland and keeping clear of the winter drifts. Since it opened the lakeside factories have been able to hire engineers and managers from the capital, and young families from the capital have begun moving to Radono, where houses are cheaper.
+    operator: { zh: 瓦尼亚联邦铁路, en: Vanian Federal Railways }
+    color: '#6D28D9'
+    tech: { operating_speed_kmh: 400, design_speed_kmh: 450 }
+    via: [div_y0425r, div_6eyxxw, div_w694p3]  # 斯韦滕—拉多诺—利斯特万
+  - id: rte_et7pan
+    network: intercity_rail
+    status: generated
+    names:
+      zh: 塞莱高速铁路
+      en: Severna–Lednik High-Speed Railway
+    notes:
+      zh: "塞莱高速铁路连接塞韦尔纳的首都塞韦尔纳和大河边的工业城莱德尼克，全长约二百一十公里，是塞韦尔纳唯一的高速铁路，由塞韦尔纳国家铁路经营。列车为北极光 400 型，运营时速 400 公里，两城之间直达约三十五分钟，高峰时段每二十分钟一班，每年运送约七百万人次。莱德尼克站在大河的北岸，旁边就是渡轮码头，乘客下车后可以直接换乘那条开了一百二十年的渡轮去南岸的工厂；塞韦尔纳站在老港区附近，离人民议会和各部都只有几分钟的步行路。客流以通勤为主：首都的工程师去莱德尼克的风机厂和变压器厂上班，莱德尼克的工人和学生进城办事、上学。\n票价按收入减免，持社会保险卡的乘客买票打折，车厢里同时坐着工厂的董事和车间的工人。冬天的早班车开出时天还没亮，车窗外的海岸平原一片雪白，只有莱德尼克风电场的风机顶上闪着红灯。"
+      en: "The Severna–Lednik High-Speed Railway links Severna, the capital of Severna, with Lednik, the industrial city on the great river, about 210 km; it is Severna's only high-speed line, run by Severna State Railways. Its Aurora 400 trains run at 400 km/h and take about thirty-five minutes non-stop, every twenty minutes at peak times, carrying some seven million passengers a year. Lednik station stands on the north bank of the river beside the ferry pier, where passengers can step straight onto the hundred-and-twenty-year-old ferry to the factories on the south bank; Severna station is near the old harbour, a few minutes' walk from the People's Assembly and the ministries. Most passengers are commuters: engineers from the capital working at Lednik's turbine and transformer plants, and Lednik's workers and students going into town on business or to study.\nFares are reduced according to income, holders of the social insurance card travel at a discount, and company directors and shop-floor workers ride in the same carriages. In winter the first morning train leaves before dawn, the coastal plain outside white with snow and only the red lights on the turbines of the Lednik wind farm blinking in the dark."
+    background:
+      zh: 塞韦尔纳和莱德尼克是塞韦尔纳最大的两座城市，两城之间原有一条王国时代的单线铁路，冬季暴雪时常常停运。社会民主工党政府把修建高速铁路写进了与工会联合会的协议，工程由国家预算出资，劳资协商委员会参与了设计，线路沿海岸平原铺设，以低矮的路基和防雪栅栏抵御北方的暴风雪。
+      en: Severna and Lednik are Severna's two largest cities, linked before by a single-track line of the Kingdom that often stopped in winter blizzards. The Social Democratic Labour government wrote a high-speed line into its agreement with the trade union federation; the state budget paid for it, the labour consultation council took part in its design, and it runs across the coastal plain on low embankment with snow fences against the northern blizzards.
+    operator: { zh: 塞韦尔纳国家铁路, en: Severna State Railways }
+    color: '#0284C7'
+    tech: { operating_speed_kmh: 400, design_speed_kmh: 450 }
+    via: [div_4wtt3s, div_h233hx]  # 塞韦尔纳—莱德尼克
+
+  # ── 重载铁路 ──
+  - id: rte_4wq9h1
+    network: freight_rail
+    conventional: true
+    status: generated
+    names:
+      zh: 戈布重载铁路
+      en: Gornava–Briane Heavy-Haul Railway
+    notes:
+      zh: "戈布重载铁路自戈尔纳瓦城北的露天铁矿和铜矿出发，经鲁达诺夫的冶炼厂，沿高原西缘南下，经洛扎维和加莱亚的河谷下到布里亚涅港东岸的矿石码头，全长约四百一十公里，是戈尔纳瓦矿石出海的主要通道，由戈尔纳瓦省营铁路经营。线路为双线电气化重载铁路，只跑货车，满载列车运营时速 80 公里，全程约五个小时。列车为矿工重载列车，每列七十节货车、净载约五千吨，每天开出五列满载列车，把铁矿石、铜精矿和鲁达诺夫精炼厂的阴极铜运到港口装船，回程运回焦煤、燃料和矿山设备，一年运量约九百万吨。线路从海拔一千多米的高原下到海边，重车下坡、空车上坡，最大坡度 12‰，高原路段修有长长的防雪棚。\n高原冬季漫长，运矿列车要在大雪中照常运行，除雪是省交通厅最大的一笔开支。矿业财团按吨位付运费，它的总部大楼里挂着一块屏幕，实时显示当天开出的列车数；每年矿工节，第一列满载列车的车头上挂着用本地铜铸成的奖章。"
+      en: "The Gornava–Briane Heavy-Haul Railway runs from the open-pit iron and copper mines north of Gornava past the smelters of Rudanov and down the western edge of the plateau and the valleys of Lozavy and Galeya to the ore quay on the east side of the port of Briane, about 410 km; it is the main outlet to the sea for Gornava's ore, run by Gornava Provincial Railways. It is a double-track electrified heavy-haul line carrying freight only, its loaded trains running at 80 km/h and taking about five hours. Its Miner heavy-haul trains of seventy wagons carry some 5,000 tonnes each, and five loaded trains a day take iron ore, copper concentrate and cathode copper from the Rudanov refinery to the ships, bringing back coking coal, fuel and mining equipment; it moves about nine million tonnes a year. The line descends from a plateau over a thousand metres high to the sea, loaded trains running downhill and empties climbing, at grades of up to 12‰, with long snow sheds on the highland stretches.\nHighland winters are long, the ore trains must run through heavy snow, and snow clearing is the provincial transport department's largest expense. The mining consortium pays freight by the tonne, and a screen in its headquarters shows the number of trains dispatched each day; every Miners' Day the first loaded train carries on its locomotive a medal cast from local copper."
+    background:
+      zh: 王国时代，戈尔纳瓦的矿石要沿高原铁路运到维塞尔纳，再转运到港口，运力常年不足。联邦成立后，联邦用贷款修建了这条从矿山直通布里亚涅港的重载铁路，戈尔纳瓦的矿山因此迅速扩张。如今省里说，铁路的维护费大半由省里承担；联邦的批评者则提醒，铁路当年是靠联邦的贷款修起来的。财政争议以来，省里接管了线路的经营，挂出了戈尔纳瓦省营铁路的牌子。
+      en: In the Kingdom's time Gornava's ore had to go by the Highland Railway to Veselna and be transhipped to the ports, never with enough capacity. After the federation was founded it borrowed to build this heavy-haul line straight from the mines to the port of Briane, and Gornava's mines grew fast. Today the province says it pays most of the line's upkeep, while federal critics point out that it was built on federal loans. Since the tax dispute began the province has taken over the running of the line under the name of Gornava Provincial Railways.
+    operator: { zh: 戈尔纳瓦省营铁路, en: Gornava Provincial Railways }
+    color: '#6B4F3A'
+    tech:
+      operating_speed_kmh: 80
+      design_speed_kmh: 100
+      train: { names: { zh: 矿工重载列车, en: Miner heavy-haul train }, wagons: 70, net_t: 5000 }
+      loaded_trains_per_day: 5
+    via: [div_gx5jzj, div_qfdyx9, div_b8qdc9, div_ew0789, div_731j92]  # 戈尔纳瓦—鲁达诺夫—洛扎维—加莱亚—布里亚涅
+  - id: rte_z0mgt8
+    network: freight_rail
+    conventional: true
+    status: generated
+    names:
+      zh: 鲁列重载铁路
+      en: Rudovets–Levina Heavy-Haul Railway
+    notes:
+      zh: "鲁列重载铁路自克列梅拉山中的铜矿城鲁多韦茨出发，向北经克列梅拉下到奥斯塔瓦三角洲，到达列维纳港的矿石码头，全长约三百三十公里，由卡斯特里亚国家铁路为国营的鲁多韦茨铜业公司经营。线路为双线电气化重载铁路，只跑货车，满载列车运营时速 80 公里，全程四个多小时。列车为铜山重载列车，每列五十节货车、净载约三千五百吨，每天开出三列满载列车，运出铜精矿、阴极铜和克列梅拉山的铁矿石，回程运回燃料、硫酸和矿山设备，一年运量约四百万吨。线路沿山谷下行，重车下坡，最大坡度 12‰，下到三角洲以后走在高出稻田的路基上。\n铜价好的年份，鲁多韦茨的矿工工资和奖金跟着涨，每天开出的列车也会增加一列；铜价跌的年份，矿业公司减少班次，站场上停满了空车。经过克列梅拉城东时，线路旁边就是那条通往数据中心、禁止拍照的公路，司机们说，这一段他们只看铁轨，不看窗外。"
+      en: "The Rudovets–Levina Heavy-Haul Railway runs from the copper town of Rudovets in the Kremela hills north through Kremela down to the Ostava delta and the ore quay in the port of Levina, about 330 km; Kastrian State Railways runs it for the state-owned Rudovets Copper Company. It is a double-track electrified heavy-haul line carrying freight only, its loaded trains running at 80 km/h and taking a little over four hours. Its Copper Mountain heavy-haul trains of fifty wagons carry some 3,500 tonnes each, and three loaded trains a day take out copper concentrate, cathode copper and iron ore from the Kremela hills, bringing back fuel, sulphuric acid and mining equipment; it moves about four million tonnes a year. The line runs down the valleys, loaded trains going downhill, at grades of up to 12‰, and on the delta it runs on embankment above the rice fields.\nIn years when the copper price is good the miners of Rudovets get higher wages and bonuses and an extra train leaves each day; when it falls the company cuts shifts and the yard fills with empty wagons. East of Kremela the line runs beside the road to the data centre where photography is forbidden, and the drivers say that on this stretch they look only at the rails, never out of the window."
+    background:
+      zh: 鲁多韦茨的铜矿开采了一百多年，过去矿石要沿克列梅拉山的山路用卡车运到维洛加，再经列拉铁路运到列维纳港，运力不足，山路也常被冬雪封住。卡斯特里亚独立后，国家铁路从鲁多韦茨另修了一条直通列维纳港的重载线路，让长列车从矿山直达码头，矿石在码头直接装船。近年列维纳港扩建时，铁路的码头一端也随之延长。
+      en: The copper of Rudovets has been mined for over a century; its ore once went by lorry over the Kremela hill roads to Viloga and then by the Levina–Lazurna Railway to the port of Levina, never with enough capacity, and the hill roads were often closed by winter snow. After Kastria's independence the state railways built a heavy-haul line of its own from Rudovets straight to the port of Levina, so that long trains could run from the mine to the quay and the ore go straight onto ships. When the port of Levina was expanded in recent years the line's quay end was extended with it.
+    operator: { zh: 卡斯特里亚国家铁路, en: Kastrian State Railways }
+    color: '#B87333'
+    tech:
+      operating_speed_kmh: 80
+      design_speed_kmh: 100
+      train: { names: { zh: 铜山重载列车, en: Copper Mountain heavy-haul train }, wagons: 50, net_t: 3500 }
+      loaded_trains_per_day: 3
+    via: [div_vc3ntb, div_k6m41x, div_w1m3ce]  # 鲁多韦茨—克列梅拉—列维纳

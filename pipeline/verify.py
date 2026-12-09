@@ -179,6 +179,60 @@ def check_parties(ents: dict) -> dict[str, list[str]]:
             out.append(f"{e['names']['zh']}: one person holds two posts")
     return {"every party has a leadership": out}
 
+
+def check_parity(world: World, ents: dict) -> dict[str, list[str]]:
+    """Every island of nations carries what Ranova's has (M157): each nation with cities its key offices, backers
+    and at least 20 places besides its government buildings; each city its council or appointed body and its
+    flower and tree; each party its stance on the island's question (reunification on Ranova, secession on
+    Vedra), and a party that holds a fixed seat or none its legal status; each island at least five trunk roads
+    and three railways with cards."""
+    out = []
+    for spec in world.generators:
+        if not world.island_rooted(spec):
+            continue
+        within = {spec["territory"]} | world.region_members(spec)
+        nations = {k for k in within if ents.get(k, {}).get("subtype") == "country"}
+        if not nations:
+            continue
+        cities = {k: e for k, e in ents.items() if e.get("subtype") == "locality" and nations & {k, *e.get("ancestors", [])}}
+        places: dict[str, int] = {}
+        for e in ents.values():
+            if e.get("kind") == "place" and e.get("subtype") not in ("government", "court", "station"):
+                for a in set(e.get("ancestors", [])) & nations:
+                    places[a] = places.get(a, 0) + 1
+        for n in sorted(nations):
+            if not any(n in e.get("ancestors", []) for e in cities.values()):
+                continue  # a government in exile, with no city of its own
+            e, name = ents[n], ents[n]["names"]["zh"]
+            if not e.get("offices"):
+                out.append(f"{name}: no key offices")
+            if "backers" not in (e.get("nation") or {}) and "backers" not in e:
+                out.append(f"{name}: no backers")
+            if places.get(n, 0) < 20:
+                out.append(f"{name}: {places.get(n, 0)} places besides government buildings (at least 20)")
+        for e in cities.values():
+            if not e.get("council"):
+                out.append(f"{e['names']['zh']}: no council")
+            if not {"flower", "tree"} <= set(e.get("symbols") or {}):
+                out.append(f"{e['names']['zh']}: no city flower and tree")
+        for e in ents.values():
+            if e.get("kind") != "party" or not nations & {e.get("seated"), e.get("based"), *(e.get("territories") or [])}:
+                continue
+            if not (e.get("reunification") or e.get("secession")):
+                out.append(f"{e['names']['zh']}: no stance on the island's question")
+            if (e.get("seated") or e.get("based")) and not e.get("legal_status"):
+                out.append(f"{e['names']['zh']}: no legal status")
+        # a road's via lists cities, a railway's its stations: a line belongs to the island when either is in its cities
+        lines = [e for e in ents.values() if e.get("kind") == "route" and e.get("notes")
+                 and any(v in cities or (ents.get(v) or {}).get("in") in cities
+                         or set((ents.get(v) or {}).get("ancestors") or []) & set(cities) for v in e.get("via", []))]
+        roads = sum(e.get("network") in ("territorial_highway", "territorial_expressway", "national_expressway") for e in lines)
+        rails = sum(e.get("network") in ("intercity_rail", "freight_rail") for e in lines)
+        if roads < 5 or rails < 3:
+            out.append(f"{ents.get(spec['territory'], {}).get('names', {}).get('zh', spec['territory'])}: {roads} trunk roads and {rails} railways with cards (at least 5 and 3)")
+    return {"every island of nations has what Ranova's has": out}
+
+
 def check_stations(ents: dict) -> dict[str, list[str]]:
     """A station stands in the district it is named for and listed under."""
     divs = {f["properties"]["id"]: shape(f["geometry"]) for f in load("divisions.geojson")["features"]}
@@ -656,7 +710,7 @@ def main():
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
     results = {}
-    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_government(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
+    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
                   check_yaml_nulls, lambda: check_flags(ents), check_warnings, check_sizes):
