@@ -229,7 +229,7 @@ def main():
                 if not spots:
                     sys.exit(f"no free spot in {world.divisions[did]['names']['zh']} for {m['names']['zh']}; give its offset_km")
                 off = list(spots[0])
-            entry = {"id": m["id"], **({"type": m.get("type", b["type"])} if "subtype" not in m else {}), "status": m.get("status", status),
+            entry = {"id": m["id"], **({"type": m.get("type") or b["type"]} if "subtype" not in m else {}), "status": m.get("status", status),
                      **{k: v for k, v in body(m).items() if k != "site"}, "in": did, "offset_km": off, **({"site": m["site"]} if "site" in m else {})}
             out.append(entry)
             # later places of the batch keep clear of this one

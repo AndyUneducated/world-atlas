@@ -652,7 +652,7 @@ function bend(c: Ctx) {
   return (
     <>
       <rect width={W} height={H} fill={upper} />
-      <path d={`M${W} 0V${H}H0Z`} fill={lower} />
+      <path d={`M0 0L${W} ${H}H0Z`} fill={lower} />
       <path d={`M0 0L${W} ${H}`} stroke={band} strokeWidth="9" />
       {c.spec.charge && charge(c, 40, 10, 12)}
     </>
