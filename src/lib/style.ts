@@ -47,7 +47,7 @@ const fadeOut = (z: number): ExpressionSpecification => ["interpolate", ["linear
 /** Road sign layers, which double as hit targets for their road. */
 export const SHIELD_LAYERS = ["road-shield", "road-shield-primary"];
 /** Name labels of the territory, cities and districts: the only way to pick a division on the map. */
-export const DIVISION_LABEL_LAYERS = ["district-label", "city-label-major", "city-label-minor", "nation-label", "territory-label"];
+export const DIVISION_LABEL_LAYERS = ["district-label", "city-label-major", "city-label-minor", "province-label", "nation-label", "territory-label"];
 
 /** Coastal landform kinds (label `kind`), split by whether they are water or land. */
 const LANDFORM_KINDS = { water: ["bay", "fjord", "strait", "estuary"], land: ["island", "cape"] } as const;
@@ -414,21 +414,8 @@ export function buildStyle(opts: {
       "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.7, 10, 1.6],
     },
   });
-  // A nation's border: a broad tint of its colour inside a firm line, as on a political map.
+  // A nation's border: a firm line (the band of each nation's colour inside it was taken out, 2026-12-08).
   style.push(
-    {
-      id: "nation-border-tint",
-      type: "line",
-      source: "divisions",
-      filter: isState,
-      layout: { visibility: visible(layers.boundaries), "line-join": "round" },
-      paint: {
-        "line-color": ["get", "color"],
-        "line-opacity": 0.35,
-        "line-offset": ["interpolate", ["linear"], ["zoom"], 4, 1, 10, 3],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 2, 10, 6],
-      },
-    },
     {
       id: "nation-border",
       type: "line",
