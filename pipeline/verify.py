@@ -275,6 +275,64 @@ def check_parity(world: World, ents: dict) -> dict[str, list[str]]:
     return {"every island of nations has what Ranova's has": out}
 
 
+# Per-island floors against Ranova (M167): a new island of nations must not fall far behind the first one.
+PARITY_PLACES = 0.6  # places per million people, as a share of Ranova's
+PARITY_KINDS = {"hospital": 0.5, "power_station": 0.5, "factory": 0.5, "office": 0.5, "hotel": 0.5, "marketplace": 0.5,
+                "school": 0.5, "air_base": 0.5, "heliport": 0.5, "lighthouse": 0.5, "depot": 0.5}
+PARITY_SECONDARY_ROADS = 4  # named secondary roads with cards
+PARITY_ORGANIZATIONS = 10
+PARITY_CARD_ZH = 400  # characters in an airport's or a port's card
+
+
+def check_island_parity(world: World, ents: dict) -> dict[str, list[str]]:
+    """Every island of nations keeps up with Ranova (M167): places per million people, the key kinds of place per
+    million (hospitals, power stations, factories, offices, hotels, markets, schools, air bases, heliports,
+    lighthouses, depots) at least half Ranova's rate, at least four named secondary roads, ten organisations,
+    and every civil airport's and port's card at least 400 characters."""
+    islands = {}
+    for spec in world.generators:  # an island whose own states are its countries (not China's or the United States')
+        within = {spec["territory"]} | world.region_members(spec)
+        nations = {k for k in within if ents.get(k, {}).get("subtype") == "country" and not k.startswith("country:")}
+        if nations:
+            islands[spec["_region"]] = (spec, nations)
+    if "ranova" not in islands:
+        return {"every island keeps up with Ranova": []}
+
+    def tally(nations):
+        pop = sum(ents[n].get("population") or 0 for n in nations) / 1e6
+        cities = {k for k, e in ents.items() if e.get("subtype") == "locality" and nations & {k, *e.get("ancestors", [])}}
+        mine = [e for e in ents.values() if e.get("kind") == "place" and set(e.get("ancestors", [])) & nations]
+        kinds = Counter(e.get("subtype") for e in mine)
+        kinds["depot"] += kinds["vehicle_depot"]
+        rest = sum(n for k, n in kinds.items() if k not in ("government", "court", "station", "vehicle_depot"))
+        roads = [e for e in ents.values() if e.get("kind") == "route" and e.get("network") == "municipal_road" and e.get("notes")
+                 and e.get("class") == "secondary" and any(v in cities or v in nations for v in e.get("via", []))]
+        orgs = [e for e in ents.values() if e.get("kind") == "organization"
+                and (e.get("based") in nations or e.get("based") in cities)]
+        short = [e["names"]["zh"] for e in mine if e.get("subtype") in ("airport", "port") and not e.get("military")
+                 and len((e.get("notes") or {}).get("zh", "")) < PARITY_CARD_ZH]
+        return pop, rest, kinds, len(roads), len(orgs), short
+
+    rpop, rrest, rkinds, *_ = tally(islands["ranova"][1])
+    out = []
+    for name, (spec, nations) in islands.items():
+        pop, rest, kinds, roads, orgs, short = tally(nations)
+        island = (spec.get("island_names") or ents.get(spec["territory"], {}).get("names") or {}).get("zh", name)
+        if name != "ranova":
+            if rest < PARITY_PLACES * rrest / rpop * pop:
+                out.append(f"{island}: {rest} places for {pop:.0f} million people (at least {PARITY_PLACES * rrest / rpop * pop:.0f})")
+            for k, share in PARITY_KINDS.items():
+                need = max(1, round(share * rkinds[k] / rpop * pop))
+                if kinds[k] < need:
+                    out.append(f"{island}: {kinds[k]} {k} (at least {need})")
+        if roads < PARITY_SECONDARY_ROADS:
+            out.append(f"{island}: {roads} named secondary roads (at least {PARITY_SECONDARY_ROADS})")
+        if orgs < PARITY_ORGANIZATIONS:
+            out.append(f"{island}: {orgs} organisations (at least {PARITY_ORGANIZATIONS})")
+        out += [f"{island}: {n}'s card is under {PARITY_CARD_ZH} characters" for n in short]
+    return {"every island keeps up with Ranova": out}
+
+
 def check_stations(ents: dict) -> dict[str, list[str]]:
     """A station stands in the district it is named for and listed under."""
     divs = {f["properties"]["id"]: shape(f["geometry"]) for f in load("divisions.geojson")["features"]}
@@ -774,7 +832,7 @@ def main():
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
     results = {}
-    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
+    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
                   check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes):

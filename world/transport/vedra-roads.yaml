@@ -182,3 +182,82 @@ routes:
     background: {"zh": "维德拉王国时期，整座塔拉什岛是王国的殖民地，殖民当局修了一条连接岛上港口和种植园的殖民地大道，西瓦图里一段用海边的珊瑚石铺成。王国解体后，南半部被并进了瓦尼亚联邦，联邦在老路的内侧另修了一条双向八车道的公路，海边那段珊瑚石老路则原样留了下来。", "en": "Under the Kingdom of Vedra all of Talash Island was a royal colony, and the colonial authorities built a road linking the island's harbours and plantations, its Sivaturi stretch paved with coral stone from the shore. After the Kingdom broke up the southern half was taken into the Vanian federation, which built an eight-lane road inland of the old one between Zovari and Sivaturi and left the coral-stone stretch by the sea as it was."}
     shield: turtle
     via: [div_g3ghz0, div_crdqta]  # 佐瓦里—西瓦图里
+  # Named secondary roads (M164): city roads, class secondary, numbered by the state that keeps them (VAN-X1.., KAS-X1..,
+  # TRV-X1..; the generated feeders are N05A-X1..). Each fills a link the royal roads lack.
+  - id: rte_v1fw7k
+    ref: VAN-X1
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "看火人公路", "en": "Firewatcher Road"}
+    notes:
+      zh: "看火人公路是市道 VAN-X1，全长约 70 公里，从阿尔沙韦提自治区的首府察赫维出发，向东翻过一道山梁，下到水电城科拉什韦蒂的峡谷口，是自治区东西两部分之间最近的一条路。过去两地之间的车要先下到平原，再沿干线公路绕回山里，走这条路省下大半天。公路是双向两车道，弯多坡陡，限速 60 公里，由阿尔沙韦提自治区交通厅养护，路牌用瓦尼亚语和阿尔沙韦提语两种文字。\n路上跑的多是水电站的工程车、运原木的卡车和察赫维与科拉什韦蒂之间的省营班车，圣火节前后还有成群的朝圣者搭车进山。冬天山梁上积雪很深，交通厅的除雪车每天早上先清这条路，封路的消息在早饭时的广播里播报。山梁最高处有一座石砌的小火坛，过路的司机常停下车往坛里添一根木柴，说这样一路上就不会出事。"
+      en: "The Firewatcher Road is city road VAN-X1, about 70 km long. From Tsakhvi, capital of the Arshaveti Autonomous Region, it climbs east over a ridge and comes down to the mouth of the gorges at the hydro-power town of Korashveti; it is the shortest road between the western and eastern parts of the region. Traffic between the two used to go down to the plain and back up along the trunk roads, and this road saves the better part of a day. It is a two-lane road, winding and steep, with a limit of 60 km/h, kept by the Arshaveti Autonomous Region Department of Transport, and its signs are in both Vanian and Arshaveti.\nIt carries mostly the power stations' service vehicles, timber lorries and the regional buses between Tsakhvi and Korashveti, and around the Sacred Fire Festival crowds of pilgrims ride up into the mountains on it. In winter the snow lies deep on the ridge; the department's ploughs clear this road first every morning, and closures are read out on the radio at breakfast time. At the top of the ridge stands a small stone fire altar, and passing drivers often stop to put a log on it, saying that then nothing will go wrong on the way."
+    background: {"zh": "王国时代察赫维和科拉什韦蒂之间只有一条骡道，山民赶着羊群翻过山梁去对面的集市。科拉什韦蒂的水坝开工以后，水电公司把骡道拓宽成运送设备的工程便道；自治区成立后，交通厅把它铺上沥青，改成全年通车的市道，并以察赫维城名里的「看火人」命名。", "en": "Under the Kingdom only a mule track ran between Tsakhvi and Korashveti, and highlanders drove their sheep over the ridge to the market on the other side. When work began on the Korashveti dams the power company widened the track into a works road for its machinery; after the autonomous region was set up its transport department surfaced it, made it an all-year city road and named it after the 'firewatcher' in Tsakhvi's name."}
+    via: [div_6ebmac, div_resmzm]  # 察赫维—科拉什韦蒂
+  - id: rte_1fyd2a
+    ref: VAN-X2
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "藤蔓山口公路", "en": "Vine Pass Road"}
+    notes:
+      zh: "藤蔓山口公路是市道 VAN-X2，从布里亚涅海岸省的葡萄酒城洛扎维出发，向北爬上山坡，经过一道山口登上戈尔纳瓦高原，到达矿城斯维内茨，是海岸省内陆和高原东南部之间唯一的直通公路。公路是双向两车道，山口一段弯道一个接一个，冬天常因大雪封闭；洛扎维境内由布里亚涅海岸省交通厅养护，高原上的一段由戈尔纳瓦高原省交通厅养护，省里拒交联邦税以后，联邦的养路补贴停了，高原一段的路面坑坑洼洼，两省的司机一过山口就知道换了地界。\n路上跑的是斯维内茨矿上的工人、运葡萄酒和橄榄油上高原的货车，以及秋天下山来洛扎维摘葡萄的矿工家属。王国时代高原上的人管这条路叫「酒路」，因为矿工的酒都是从洛扎维驮上去的。山口上有一家小酒馆，墙上挂着历年封路的日期，酒馆老板说，哪年封得早，哪年洛扎维的酒就卖得好。"
+      en: "The Vine Pass Road is city road VAN-X2. From the wine town of Lozavy in Briane Coast Province it climbs north up the hillsides and over a pass onto the Gornava plateau to the mining town of Svinets; it is the only direct road between the inland part of the coast province and the south-east of the plateau. It is a two-lane road, one hairpin after another on the pass, and often closed by heavy snow in winter. The Briane Coast Province Department of Transport keeps the Lozavy section and the Gornava Highland Province department the stretch on the plateau; since the province refused to pay federal taxes the federal road subsidy has stopped, the plateau stretch is full of potholes, and drivers of both provinces know they have changed hands as soon as they cross the pass.\nIt carries miners from Svinets, lorries taking wine and olive oil up to the plateau and, in autumn, miners' families coming down to pick grapes at Lozavy. Under the Kingdom the plateau people called it 'the wine road', because the miners' wine was carried up it from Lozavy by packhorse. A small tavern stands on the pass with the dates of every year's closure on its wall; the landlord says that the earlier the road closes, the better Lozavy's wine sells."
+    background: {"zh": "这条路原是王国时代从高原矿区下到海岸的驮马道。联邦成立后，联邦把它修成全年可走的公路，以便矿区的物资不必绕道首都；路修好以后，海岸省的葡萄酒和高原的铅锌精矿第一次可以直接交换。", "en": "The road began as the Kingdom's packhorse track from the plateau mines down to the coast. After its founding the federation made it a road open all year, so that supplies for the mines need not go round by the capital; once it was built the coast province's wine and the plateau's lead and zinc concentrate could be traded directly for the first time."}
+    via: [div_b8qdc9, div_nnawcy]  # 洛扎维—斯维内茨
+  - id: rte_q4mx9d
+    ref: VAN-X3
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "落叶松公路", "en": "Larch Road"}
+    notes:
+      zh: "落叶松公路是市道 VAN-X3，全长约 110 公里，从戈尔纳瓦高原东南部的矿城斯维内茨出发，向北穿过高原东缘的丘陵和落叶松林，到达林业城若尔特诺，把高原上的两条干线公路连了起来。公路是双向两车道，限速 80 公里，由戈尔纳瓦高原省交通厅养护，冬天除雪是省里最大的一笔开支。\n路上跑的是运松木的卡车、给矿井送坑木的车和两城之间的省营班车，斯维内茨的矿井每年要用掉大量的落叶松坑木，大多是从若尔特诺沿这条路运来的。秋天落叶松林在几天之内变成一片金黄，周末开车来看林子的人把路边的停车处挤得满满的，若尔特诺的森林小火车也在这时挂上观光车厢。路边每隔一段就有一个伐木工人用原木搭的歇脚棚，棚里的长凳上刻满了过路人的名字。"
+      en: "The Larch Road is city road VAN-X3, about 110 km long. From the mining town of Svinets in the south-east of the Gornava plateau it runs north through the hills and larch forests of the plateau's eastern edge to the forestry town of Zholtno, linking the two trunk roads that cross the plateau. It is a two-lane road with a limit of 80 km/h, kept by the Gornava Highland Province Department of Transport, for which snow clearing is the largest expense.\nIt carries timber lorries, pit props for the mines and the provincial buses between the two towns; the Svinets mines use a great many larch pit props every year, and most come down this road from Zholtno. In autumn the larch forests turn gold within a few days, people driving up at weekends to see them fill every lay-by, and Zholtno's forest railway puts on its sightseeing carriages. Every so often a log shelter built by woodcutters stands beside the road, its benches carved all over with travellers' names."
+    background: {"zh": "落叶松公路由林场的运材道路连接而成。戈尔纳瓦高原省与联邦发生财政争议以后，省里用自己的矿业税收把它拓宽铺平，作为不依赖联邦拨款修成的第一条公路，省长在通车典礼上说，这条路「一分钱也没有从斯韦滕来」。", "en": "The Larch Road was pieced together from the forest estates' timber tracks. After Gornava Highland Province fell out with the federation over money, the province widened and surfaced it with its own mining revenue, the first road it built without federal funds; at the opening the governor said that 'not a penny of it came from Sveten'."}
+    via: [div_nnawcy, div_seqnha]  # 斯维内茨—若尔特诺
+  - id: rte_c7hn2w
+    ref: VAN-X4
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "机场东路", "en": "Airport East Road"}
+    notes:
+      zh: "机场东路是市道 VAN-X4，全长约 80 公里，从斯韦滕省的机场城斯特雷利诺向东北穿过平原上的麦田，到达大学城扎尔诺韦茨，让两城之间的车不必绕进首都。公路是双向四车道，限速 100 公里，由斯韦滕省交通厅养护。\n路上最多的是扎尔诺韦茨科技园和机场货运区之间的货车：材料研究所和电池厂合作的样品、实验室的仪器和小公司的零件，大多从斯特雷利诺的航空货运中心运进运出。早晚还有大批学生和研究人员往返，扎尔诺韦茨的学生在机场打零工，周末航班多的日子，机场的咖啡馆里一半的店员都是大学生。路中间有一座磨坊改成的加油站，风车的叶片还在，扎尔诺韦茨的学生把它画进了大学的校徽。"
+      en: "The Airport East Road is city road VAN-X4, about 80 km long. It runs north-east from the airport town of Strelino in Sveten Province across the wheat fields of the plain to the university town of Zarnovets, sparing traffic between the two the drive through the capital. It is a four-lane road with a limit of 100 km/h, kept by the Sveten Province Department of Transport.\nMost of its traffic is lorries between the Zarnovets technology park and the airport's cargo area: samples from the materials institute's work with the battery makers, laboratory instruments and small firms' parts mostly go in and out through the Strelino air cargo centre. Students and researchers travel it morning and evening too, for Zarnovets students take odd jobs at the airport, and on busy weekends half the staff in the airport's cafés are students. Halfway along stands a mill turned petrol station with its sails still on, and the Zarnovets students have put it in the university's crest."
+    background: {"zh": "扎尔诺韦茨的研究所越来越多以后，研究人员抱怨去机场要穿过首都的拥堵路段，有时比坐飞机还久。斯韦滕省把两城之间几条乡道连起来拓宽，修成了这条公路，钱一半来自省里，一半来自科技园的公司。", "en": "As the Zarnovets institutes multiplied, researchers complained that getting to the airport through the capital's congested roads could take longer than the flight. Sveten Province joined up and widened several country lanes between the two towns to make this road, paid for half by the province and half by the firms of the technology park."}
+    via: [div_g5sta5, div_pe8tck]  # 斯特雷利诺—扎尔诺韦茨
+  - id: rte_k2rt8b
+    ref: KAS-X1
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "运河公路", "en": "Canal Road"}
+    notes:
+      zh: "运河公路是市道 KAS-X1，全长约 120 公里，从奥斯塔瓦三角洲东部海岸的渔业城卡纳尔斯克出发，沿着王国时代开挖的运河向西南穿过鱼塘和稻田，到达稻米之乡里乔纳，是三角洲南部东西之间的直通公路。公路是双向两车道，建在高出田面的土堤上，沿途有几十座跨越运河和排水渠的小桥，由奥斯塔瓦三角洲省交通厅养护。\n路上跑的是运鱼的冷藏车、运米的卡车和两城之间的班车：卡纳尔斯克的河鱼运到里乔纳，里乔纳的稻米运回卡纳尔斯克，正好凑成全国有名的河鱼烩饭。国有农业公司的大农场建起来以后，路上多了运无人机和化肥的车。路边的检查点会扫描司机的身份证，信用分低的人要停车接受检查。秋收时节，农民把稻谷摊在路肩上晒，司机们只好放慢车速，从金黄的稻谷边上开过。"
+      en: "The Canal Road is city road KAS-X1, about 120 km long. From the fishing town of Kanalsk on the eastern coast of the Ostava delta it follows the canals dug under the Kingdom south-west through fish ponds and paddy fields to the rice town of Richona; it is the through road between east and west in the southern delta. It is a two-lane road built on an embankment above the fields, crossing canals and drains on dozens of small bridges, and is kept by the Ostava Delta Province Department of Transport.\nIt carries refrigerated fish lorries, rice trucks and the buses between the two towns: Kanalsk's river fish go to Richona and Richona's rice comes back to Kanalsk, the two halves of the country's famous river fish and rice. Since the state farming company built its large farms, lorries carrying drones and fertiliser have joined them. Roadside checkpoints scan drivers' identity cards, and those with low credit ratings must pull over to be searched. At harvest time farmers spread their paddy on the hard shoulder to dry, and drivers slow down to pass beside the golden grain."
+    background: {"zh": "王国时代的工程师在三角洲南部开挖运河网时，在主运河旁修了一条纤道，供人拉船。卡斯特里亚独立后，政府把纤道加高拓宽，铺成公路，让三角洲南部的鱼和米不必绕道列维纳。", "en": "When the Kingdom's engineers dug the canal network of the southern delta they built a towpath beside the main canal for hauling boats. After Kastria's independence the government raised, widened and surfaced the towpath as a road, so that the fish and rice of the southern delta need not go round by Levina."}
+    via: [div_j5d4gd, div_rhrmnd]  # 卡纳尔斯克—里乔纳
+  - id: rte_m9qe4t
+    ref: KAS-X2
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "铜谷公路", "en": "Copper Valley Road"}
+    notes:
+      zh: "铜谷公路是市道 KAS-X2，全长约 100 公里，从卡斯特拉省的汽车城维洛加出发，向东北进入克列梅拉山，沿一条山谷上行到达铜矿城鲁多韦茨。维洛加的城名意思是「岔路口」，王国时代从首都南下的古道在这里分成两条，进克列梅拉山的那一条就是今天的铜谷公路。公路是双向两车道，山谷里的路段弯多坡陡，限速 60 公里；卡斯特拉省境内由卡斯特拉省交通厅养护，山里的一段由克列梅拉山省交通厅养护。\n路上跑的是鲁多韦茨铜业公司的车：运铜锭和铜精矿下山的重型卡车、运炸药和设备上山的货车，还有维洛加汽车厂送给矿上的新卡车，常常是一长串一起开上山。矿上换班的时候，路上全是接送矿工的大巴。山谷两侧的石头常泛着淡淡的绿色，司机们说，看见路边的石头变绿，就快到鲁多韦茨了。"
+      en: "The Copper Valley Road is city road KAS-X2, about 100 km long. From the car town of Viloga in Kastra Province it heads north-east into the Kremela hills and climbs a valley to the copper town of Rudovets. Viloga's name means 'the fork in the road': under the Kingdom the old road south from the capital divided here, and the branch into the Kremela hills is today's Copper Valley Road. It is a two-lane road, winding and steep in the valley, with a limit of 60 km/h; the Kastra Province Department of Transport keeps the section in its province and the Kremela Hills Province department the stretch in the mountains.\nIts traffic belongs to the Rudovets Copper Company: heavy lorries bringing copper ingots and concentrate down, lorries taking explosives and machinery up, and new trucks from the Viloga car works for the mines, often driven up in a long convoy. At shift changes the road fills with buses carrying miners. The rocks on either side of the valley often have a faint green sheen, and drivers say that when the stones by the road turn green, Rudovets is near."
+    background: {"zh": "这条路原是王国时代通往克列梅拉山矿区的古道。卡斯特里亚独立后，国营铜业公司扩大开采，政府把古道拓宽，铺成能走重型卡车的公路，矿石从此不必全靠铁路运出山谷。", "en": "The road was the Kingdom's old track to the mines of the Kremela hills. After Kastria's independence, as the state copper company expanded, the government widened the track into a road fit for heavy lorries, and the ore no longer had to leave the valley by rail alone."}
+    via: [div_qcrw3y, div_vc3ntb]  # 维洛加—鲁多韦茨
+  - id: rte_t5pa1n
+    ref: TRV-X1
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "尼日多尔老路", "en": "Old Nizhdol Road"}
+    notes:
+      zh: "尼日多尔老路是市道 TRV-X1，全长约 40 公里，从特里瓦莱的首都梅杜里出发，向西北穿过中谷盆地边上的村庄和葡萄园，到达下谷停火线口岸，在两道铁丝网前到了尽头。谷地战争以前，这条路一直通到下谷的尼日多尔，是两地之间最近的路；停火以后，口岸以外的路段归瓦尼亚的军政署管，特里瓦莱这一边就成了一条断头路。公路是双向两车道，由特里瓦莱交通部养护。\n如今路上最常见的是塞韦尔纳牵头的国际观察团的白色越野车，每天往返口岸；偶尔有离散家庭坐着班车去缓冲区的会面室，或者获准过线送葬的家属。下谷来的难民在路边的村子里开了小饭馆和修车铺，招牌上写着他们老家的村名。口岸前最后一个路口立着一块旧路牌，上面写着「尼日多尔 30 公里」，没有人把它取下来。"
+      en: "The Old Nizhdol Road is city road TRV-X1, about 40 km long. From Meduri, the capital of Trivale, it runs north-west past the villages and vineyards on the edge of the Middle Valley basin to the Lower Valley Ceasefire Line Crossing, where it ends in front of two wire fences. Before the Valley War the road went on to Nizhdol in the Lower Valley, the shortest way between the two; since the ceasefire the stretch beyond the crossing has belonged to the Vanian military administration, and on the Trivale side it has become a dead end. It is a two-lane road kept by Trivale's Ministry of Transport.\nThe commonest vehicles on it now are the white four-by-fours of the Severnan-led international observer mission, which go to and from the crossing every day; now and then divided families ride a bus to the meeting room in the buffer zone, or relatives are allowed across for a funeral. Refugees from the Lower Valley have opened small restaurants and repair shops in the villages along the road, their signs bearing the names of the villages they came from. At the last junction before the crossing an old sign still reads 'Nizhdol 30 km', and nobody has taken it down."
+    background: {"zh": "这条路是王国时代从三谷通往下谷的老路的一段。谷地战争中瓦尼亚占领下谷，停火线切断了这条路；特里瓦莱政府决定保留口岸以内的路段，按原样养护，议会的说法是「路要留着，等下谷回来的那一天」。", "en": "The road is part of the Kingdom's old road from the Three Valleys to the Lower Valley. When Vania occupied the Lower Valley in the Valley War, the ceasefire line cut it; the Trivale government decided to keep the stretch on its side and maintain it as it was, in the assembly's words 'so that the road is there on the day the Lower Valley comes back'."}
+    via: [div_ffenrk, poi_hw3fej]  # 梅杜里—下谷停火线口岸

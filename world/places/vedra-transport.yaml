@@ -1,0 +1,260 @@
+# Vedra's (维德拉岛) lighthouses, air bases and transport depots (M164), added to bring Vedra's transport sites up to
+# Ranova's. Airports, ports and ferry terminals are in vedra-sites.yaml. Positions were found with
+# pipeline/placecheck.py against the Linux build; offsets are real km from the city's centre. See cn-nv-places.yaml
+# for the fields.
+places:
+
+  # ── 灯塔 / Lighthouses ──
+  - id: poi_c7x75b
+    subtype: lighthouse
+    status: generated
+    names: {"zh": "马亚奇灯塔", "en": "Mayach Lighthouse"}
+    notes:
+      zh: "马亚奇灯塔立在马亚奇岛的最北端，是瓦尼亚最古老的灯塔之一，已经照亮这片海域三百多年，马亚奇的城名意思就是「灯塔」。塔身用岛上的灰石砌成，高三十多米，晴朗的夜里，塔顶的灯光能照到几十海里以外，北面远海的渔船和商船靠它找到回港的航路。\n灯塔早已自动化，看守人一家却已经在塔下住了五代，联邦海事局几次提出撤销这个职位，都因为岛上居民的反对而作罢。每年夏天全岛的人一起修补灯塔的外墙；海军节的夜里，看守人把灯光调到最亮，对岸斯特拉日港里的船同时亮灯回应。一位靠这道光在风暴中回港的老船长葬在灯塔旁边，墓碑朝着大海。"
+      en: "Mayach Lighthouse stands at the northern tip of Mayach Island, one of the oldest lighthouses in Vania; it has lit these waters for more than three hundred years, and Mayach's name itself means 'lighthouse'. The tower is built of the island's grey stone, over 30 m high, and on clear nights its light reaches dozens of nautical miles, guiding fishing boats and merchant ships home from the open sea to the north.\nThe light has long been automatic, yet the keeper's family has lived at its foot for five generations; the federal maritime authority has tried several times to abolish the post and given up each time in the face of the islanders' opposition. Every summer the whole island turns out to repair the tower's walls, and on the night of Navy Day the keeper turns the light up to full and every ship in Strazh harbour across the strait lights up in reply. An old captain who found his way home through a storm by this light is buried beside it, his gravestone facing the sea."
+    in: div_3j3vb9
+    offset_km: [13.7, 31.35]
+    site: {"layout": "tower", "size_m": [60, 60], "rural": true}
+  - id: poi_8kyhye
+    subtype: lighthouse
+    status: generated
+    names: {"zh": "布里亚涅港口灯塔", "en": "Briane Harbour Lighthouse"}
+    notes:
+      zh: "布里亚涅港口灯塔立在布里亚涅湾口的岩岬上，是港口入口处的一座古老石塔，进出瓦尼亚最大海港的集装箱船、渡轮和渔船都从它脚下经过。灯塔下面的岩石上刻着一行字：「出海的人都要回家。」这行字是谁刻的已经没人知道，但每一艘出港的渔船经过灯塔时，船长都会拉响汽笛，向那行字致意。\n灯塔由联邦海事局管理，灯光早已自动化，塔下的看守小屋改成了一间小小的航海纪念室，墙上挂着历年没有回港的渔船的名字。降落布里亚涅机场的飞机常从海湾上空转一个弯，乘客从舷窗里能看见白色的塔身。每个星期一清早，加莱亚的渔民坐火车来港里上船，出海时也要从灯塔前经过。"
+      en: "Briane Harbour Lighthouse stands on a rocky headland at the mouth of Briane Bay, an old stone tower at the harbour entrance, and the container ships, ferries and fishing boats using Vania's largest seaport all pass beneath it. On the rock below it is carved a line: 'All who go to sea must come home.' Nobody knows who carved it, but every fishing boat leaving harbour sounds its horn as it passes the lighthouse in salute to those words.\nThe federal maritime authority runs the light, which has long been automatic; the keeper's cottage at its foot is now a small seafaring memorial room, hung with the names of the boats that never came back. Aircraft landing at Briane often turn over the bay, and passengers can see the white tower from their windows. Early every Monday the fishermen of Galeya come down by train to board their boats, and they too pass the lighthouse on their way out."
+    in: div_731j92
+    offset_km: [-7.12, -7.79]
+    site: {"layout": "tower", "size_m": [60, 60], "rural": true}
+  - id: poi_ktzt3m
+    subtype: lighthouse
+    status: generated
+    names: {"zh": "北岬灯塔", "en": "North Cape Lighthouse"}
+    notes:
+      zh: "北岬灯塔在塞韦尔纳北面的岬角上，是维德拉岛最北端的灯塔，红白相间的塔身立在光秃秃的岩石上，为绕过北岬的渔船、渡轮和开往塞韦尔纳港的货船指引航道。冬天塞韦尔纳下午三点天就黑了，灯塔要亮十几个小时，岬角上的风常常大到人站不稳。\n灯塔由塞韦尔纳海事局管理，看守人是工会会员，按集体合同轮班，每班两人，冬天的值班补贴是全国最高的之一。灯塔旁的旧雾笛房改成了一间供徒步者避风的小屋，屋里的炉子和柴火由看守人照管，来往的人可以免费过夜，只要走时把柴添满。北岬海军基地的巡逻艇出港时，常在灯塔下鸣笛向看守人打招呼。"
+      en: "North Cape Lighthouse, on the headland north of Severna, is the northernmost lighthouse on Vedra, a red-and-white tower on bare rock guiding fishing boats, ferries and freighters for Severna's port around the cape. In winter darkness falls on Severna at three in the afternoon and the light burns for well over twelve hours, and the wind on the cape is often too strong to stand in.\nThe Severnan maritime authority runs it, and its keepers are union members working shifts under a collective agreement, two to a shift, with one of the highest winter allowances in the country. The old foghorn house beside the tower is now a shelter for walkers, its stove and firewood looked after by the keepers; anyone may sleep there free so long as they fill the woodpile before they leave. Patrol boats leaving the North Cape naval base often sound their horns below the lighthouse to greet the keepers."
+    in: div_4wtt3s
+    offset_km: [-8.55, 24.74]
+    site: {"layout": "tower", "size_m": [60, 60], "rural": true}
+  - id: poi_cqpdkz
+    subtype: lighthouse
+    status: generated
+    names: {"zh": "卡梅尼东岬灯塔", "en": "Kameni East Point Lighthouse"}
+    notes:
+      zh: "卡梅尼东岬灯塔在大卡梅尼岛东北的岬角上，面朝维德拉岛的西南海岸，为往返布里亚涅的渡轮和群岛之间的小渡船指引进港的航路，也照着在群岛之间作业的渔船。白色的圆塔不高，但建在崖顶上，晴天从布里亚涅开来的渡轮离岛还很远就能看见它。\n灯塔由卡梅尼群岛自治区的海事部门管理，这是自治法交给群岛的权力之一，塔门上挂着自治区的旗。港务长的办公室保管着灯塔从王国时代开始的值班日志，和四百多本港口日志锁在同一个柜子里。冬天风浪大、渡轮停航的日子，岛民常爬上岬角看灯塔，说只要灯还亮着，船总会来的。"
+      en: "Kameni East Point Lighthouse, on the headland in the north-east of Great Kameni, faces the south-west coast of Vedra and lights the way in for the ferries to and from Briane, the small inter-island ferries and the fishing boats working among the islands. The white round tower is not tall, but it stands on the clifftop, and on clear days the ferries from Briane can see it while still far from the islands.\nThe maritime office of the Kameni Islands Autonomous Region runs it, one of the powers the autonomy statute gives the islands, and the region's flag hangs over its door. The harbour master's office keeps its logbooks from the Kingdom's time onwards, locked in the same cupboard as the four hundred and more port logs. On stormy winter days when the ferries do not sail, islanders often climb to the point to look at the light, saying that as long as it burns the boat will come."
+    in: div_9vy2wt
+    offset_km: [2.85, 8.5]
+    site: {"layout": "tower", "size_m": [60, 60], "rural": true}
+  - id: poi_fqt8ym
+    subtype: lighthouse
+    status: generated
+    names: {"zh": "奥斯塔瓦河口灯塔", "en": "Ostava Mouth Lighthouse"}
+    notes:
+      zh: "奥斯塔瓦河口灯塔在列维纳北面的海岸上，标出奥斯塔瓦河入海口的航道，进出列维纳港的货船、开往海军基地的军舰和三角洲的渔船都靠它进出河口。河口的沙洲年年移动，灯塔旁的信号站每个月测一次水深，把新的航道图送到港务局，引水员说，在这片海上，海图比天气变得还快。\n灯塔是一座钢架塔，由卡斯特里亚交通部的海事局管理，塔下驻着一个海军观察哨，进出河口的船只都要用无线电报告船名。上游水坝建成以后，河里带下来的泥沙少了，河口的海岸开始后退，灯塔已经往岸里搬过一次，旧塔的地基如今泡在海水里，退潮时才露出来。"
+      en: "Ostava Mouth Lighthouse, on the coast north of Levina, marks the channel into the mouth of the Ostava, and freighters using Levina port, warships bound for the naval base and the delta's fishing boats all rely on it to enter and leave the river. The sandbars at the mouth shift every year; the signal station beside the lighthouse sounds the depth every month and sends the new channel chart to the port authority, and the pilots say that in these waters the charts change faster than the weather.\nThe lighthouse is a steel lattice tower run by the maritime authority of Kastria's Ministry of Transport, with a naval observation post at its foot, and every ship entering or leaving the river must report its name by radio. Since the dams upstream were built the river carries less silt, the coast at the mouth has begun to retreat, and the lighthouse has already been moved inland once; the old tower's foundations now stand in the sea and show only at low tide."
+    in: div_w1m3ce
+    offset_km: [-2.13, 15.55]
+    site: {"layout": "tower", "size_m": [60, 60], "rural": true}
+  - id: poi_awe8ka
+    subtype: lighthouse
+    status: generated
+    names: {"zh": "帕米亚角灯塔", "en": "Pamya Point Lighthouse"}
+    notes:
+      zh: "帕米亚角灯塔在帕米亚东北的海岬上，是卡斯特里亚东南海岸的转向标，沿海岸北上列维纳和南下拉祖尔纳的船都在这里转向，夏天开往帕米亚游轮码头的游轮也靠它进湾。塔身刷成白色，顶上是一圈红色的灯廊，是帕米亚明信片上最常见的风景。\n灯塔由交通部的海事局管理，塔下的旧看守房在夏天对游客开放，门票收入归市里。海岬上的一片海湾别墅区属于执政党的高层，灯塔周围的小路因此常有警卫巡逻，游客拍照时要避开别墅的方向。渔民说，灯塔的光从来不会照到别墅那一边，那是灯塔的规矩，也是帕米亚的规矩。"
+      en: "Pamya Point Lighthouse, on the headland north-east of Pamya, is the turning mark of Kastria's south-east coast: ships heading north to Levina or south to Lazurna change course here, and in summer the cruise ships bound for the Pamya cruise terminal steer by it into the bay. Its tower is painted white with a ring of red gallery at the top, the most common view on Pamya's postcards.\nThe Ministry of Transport's maritime authority runs it, and in summer the old keeper's house at its foot is open to visitors, the takings going to the town. The bay villas on the headland belong to the ruling party's leaders, so guards often patrol the paths around the lighthouse, and visitors taking pictures must keep the villas out of the frame. The fishermen say the light never shines towards the villas: that is the lighthouse's rule, and Pamya's."
+    in: div_e4gbtb
+    offset_km: [16.13, 7.33]
+    site: {"layout": "tower", "size_m": [60, 60], "rural": true}
+  - id: poi_0xkj6g
+    subtype: lighthouse
+    status: generated
+    names: {"zh": "塔拉什港灯塔", "en": "Talash Harbour Lighthouse"}
+    notes:
+      zh: "塔拉什港灯塔在港湾西岸外的岬角上，为每天开往卡尔米拉的渡轮、每周几班开往塞韦尔纳的渡轮和采珠渔港的小船指引进出港湾的航路。塔身是一座矮胖的石塔，屋顶铺着岛上的石板，看上去更像一座农舍。\n灯塔由塔拉什海岸警卫队管理，看守人和别的公职一样由抽签产生，任期一年，不连任，所以岛上有好几百人当过守灯人。每个守灯人走之前都要在灯室的墙上写一句话，墙上已经写满了，最早的几句是用王国时代的拼法写的。去南塔拉什的船出港以后，也要在灯塔前转向南行。"
+      en: "Talash Harbour Lighthouse, on the headland beyond the west shore of the harbour, lights the way in and out for the daily ferries to Kalmira, the ferries that sail to Severna several times a week and the small boats of the pearl-fishing harbour. It is a squat stone tower roofed with the island's slates, looking more like a farmhouse than a lighthouse.\nThe Talash Coast Guard runs it, and like every other public post its keepers are chosen by lot for one year and cannot serve again, so several hundred islanders have kept the light. Each keeper writes a line on the wall of the lamp room before leaving; the wall is full now, and the oldest lines are in the spelling of the Kingdom's time. Boats bound for South Talash also turn south in front of the lighthouse once out of the harbour."
+    in: div_34d3z5
+    offset_km: [-5.92, -0.98]
+    site: {"layout": "tower", "size_m": [60, 60], "rural": true}
+  - id: poi_enr37j
+    subtype: lighthouse
+    status: generated
+    names: {"zh": "普里贝伊防波堤灯塔", "en": "Pribey Breakwater Lighthouse"}
+    notes:
+      zh: "普里贝伊防波堤灯塔立在普里贝伊港防波堤尽头，是全岛最大的渔港的入港标志，每天清晨出海、傍晚回港的几百条渔船都从它旁边经过。塔身是一座绿色的铁塔，按照航标的规矩，进港时它在船的右手边。\n灯塔由塞韦尔纳海事局管理，港里的渔业合作社负责每年给它刷一次漆，刷漆的那天码头上会摆出熏鱼和啤酒，谁来帮忙谁就能吃。冬天北方的风暴来时，防波堤上浪花能打过塔顶，海岸警卫队的救援船就停在灯塔里侧的港池里，随时准备出海。"
+      en: "Pribey Breakwater Lighthouse stands at the end of the breakwater of Pribey harbour, the entrance mark of the biggest fishing port on the island; the hundreds of boats that go out at dawn and come back at dusk all pass beside it. It is a green iron tower and, by the rules of buoyage, stands on a ship's right hand as it enters.\nThe Severnan maritime authority runs it, and the harbour's fishing co-operative paints it once a year; on painting day smoked fish and beer are laid out on the quay, and anyone who helps may eat. When winter storms come down from the north, spray from the breakwater flies over the top of the tower, and the coast guard's rescue boats lie in the basin just inside it, ready to put out at any moment."
+    in: div_1j2dss
+    offset_km: [1.84, 1.91]
+    site: {"layout": "tower", "size_m": [60, 60], "rural": true}
+
+  # ── 空军基地 / Air bases ──
+  - id: poi_h3m9ak
+    type: air_base_airbase_2400x900_uav_rural
+    status: generated
+    names: {"zh": "托尔卡无人机基地", "en": "Torka Drone Base"}
+    notes:
+      zh: "托尔卡无人机基地在托尔卡城西南的谷底上，是联邦国防军在托尔卡山区反叛乱作战的空中眼睛，侦察无人机日夜在山地上空盘旋，监视游击队控制的森林和通往特里瓦莱的山路。基地的跑道很短，四周是两道铁丝网和沙袋垒起的岗楼，夜里探照灯照着跑道两头的山坡。山里的村民说，天上那种嗡嗡响的东西飞过的日子，第二天总有人被带走；基地的军官则说，自从有了无人机，伏击车队的事少了一大半。"
+      en: "Torka Drone Base, on the valley floor south-west of Torka, is the eye in the sky of the federal forces' counter-insurgency in the Torka mountains: its reconnaissance drones circle day and night over the guerrilla-held forests and the mountain paths to Trivale. Its runway is short, ringed by two wire fences and sandbagged watchtowers, and at night searchlights sweep the slopes at either end. Villagers in the hills say that on days when the buzzing things fly over, somebody is always taken away the next day; the base's officers say that since the drones came, ambushes on convoys have fallen by more than half."
+    in: div_6hgm3y
+    offset_km: [-2.83, -2.9]
+    military:
+      unit: {"zh": "空军第三无人机侦察中队", "en": "3rd Drone Reconnaissance Squadron"}
+      branch: {"zh": "联邦国防军空军", "en": "Federal Air Force"}
+      equipment: {"zh": "中空长航时侦察无人机约十架、地面控制站", "en": "About ten medium-altitude long-endurance reconnaissance drones and ground control stations"}
+      personnel: 400
+      access: {"zh": "军事禁区，不对外开放", "en": "Restricted military area, closed to the public"}
+  - id: poi_fx0ehh
+    type: air_base_airbase_3200x1400_fighter_rural
+    status: generated
+    names: {"zh": "维塞尔纳空军运输基地", "en": "Veselna Air Transport Base"}
+    notes:
+      zh: "维塞尔纳空军运输基地在维塞尔纳城东的平原上，是联邦国防军空军运输联队的驻地，运输机把部队和物资送往托尔卡、下谷和斯特拉日岛，冬天大雪封山时也给高原和阿尔沙韦提山区的城镇空投药品和饲料。基地离城东的军械库和陆军车辆修理厂都不远，装甲车修好以后，有时就直接从这里装机运走。拖拉机厂的工人说，运输机起飞时的轰鸣比厂里的冲床还响，但他们的孩子都能叫出每种飞机的名字。"
+      en: "Veselna Air Transport Base, on the plain east of Veselna, is the home of the Federal Air Force's transport wing; its aircraft fly troops and supplies to Torka, the Lower Valley and Strazh Island, and when snow closes the mountains in winter they drop medicines and fodder to the towns of the plateau and the Arshaveti mountains. The base is close to the armoury and the army vehicle repair depot east of town, and repaired armoured vehicles are sometimes loaded straight onto aircraft here. Workers at the tractor works say the roar of a transport taking off is louder than the presses in the factory, but their children can name every type of aircraft."
+    in: div_m8s5z2
+    offset_km: [8.7, 1.1]
+    military:
+      unit: {"zh": "空军第一运输联队", "en": "1st Air Transport Wing"}
+      branch: {"zh": "联邦国防军空军", "en": "Federal Air Force"}
+      equipment: {"zh": "中型运输机约十六架、加油机两架", "en": "About 16 medium transport aircraft and two tankers"}
+      personnel: 1500
+      access: {"zh": "军事禁区，不对外开放", "en": "Restricted military area, closed to the public"}
+  - id: poi_c136zq
+    type: air_base_airbase_3200x1400_fighter_rural
+    status: generated
+    names: {"zh": "斯特拉日海军航空站", "en": "Strazh Naval Air Station"}
+    notes:
+      zh: "斯特拉日海军航空站在斯特拉日港湾东面，挨着民用的斯特拉日机场，是近海舰队的航空基地，驻有海上巡逻机和反潜直升机，日夜巡视东北远海的海面和水下。巡逻机的航线和山顶雷达站的扫描范围相连，数据送往近海舰队指挥所和首都的总参谋部。岛上的居民大多是军人家属，航空站的孩子和渔民的孩子在同一所学校读书，每年海军节，巡逻机低空飞过港湾，给马亚奇灯塔的「点灯」开场。"
+      en: "Strazh Naval Air Station, east of Strazh harbour next to the civil Strazh Airport, is the coastal fleet's air base, with maritime patrol aircraft and anti-submarine helicopters that watch the surface and the depths of the north-eastern sea day and night. The patrol aircraft's tracks join up with the coverage of the hilltop radar station, and their data goes to the coastal fleet command post and the General Staff in the capital. Most islanders are service families, the air station's children and the fishermen's go to the same school, and every Navy Day the patrol aircraft fly low over the harbour to open the 'lighting of the lamp' at Mayach Lighthouse."
+    in: div_zds5pd
+    offset_km: [4.63, -1.35]
+    military:
+      unit: {"zh": "近海舰队海上巡逻航空大队", "en": "Coastal Fleet Maritime Patrol Group"}
+      branch: {"zh": "联邦国防军海军", "en": "Federal Navy"}
+      equipment: {"zh": "海上巡逻机六架、反潜直升机八架", "en": "Six maritime patrol aircraft and eight anti-submarine helicopters"}
+      personnel: 900
+      access: {"zh": "军事禁区，不对外开放", "en": "Restricted military area, closed to the public"}
+  - id: poi_dj6f3g
+    type: air_base_airbase_2400x900_uav_rural
+    status: generated
+    names: {"zh": "尼日多尔无人机基地", "en": "Nizhdol Drone Base"}
+    notes:
+      zh: "尼日多尔无人机基地在尼日多尔城东北的谷地里，挨着驻军作战中心和直升机场，驻有一个无人机中队，侦察无人机沿着下谷停火线来回飞行，监视特里瓦莱一侧的前沿营地和通往梅杜里的老路，也在谷地里搜寻地下抵抗组织。国际观察团多次要求无人机不得飞越缓冲区，军政署的回答一向是「按停火协议执行」。下谷的原居民把天上的无人机叫作「军政署的眼睛」，晒在院子里的衣服见它飞过就收进屋里。"
+      en: "Nizhdol Drone Base, in the valley north-east of Nizhdol beside the garrison operations centre and the heliport, holds a drone squadron whose reconnaissance drones fly up and down the Lower Valley ceasefire line, watching the Trivale forward camps and the old road to Meduri, and search the valley for the underground resistance. The international observer mission has asked many times that the drones keep out of the buffer zone, and the military administration's answer has always been that it 'acts according to the ceasefire agreement'. The valley's original inhabitants call the drones 'the administration's eyes', and when one flies over they take their washing in from the yard."
+    in: div_qtm3hz
+    offset_km: [3.34, 2.85]
+    military:
+      unit: {"zh": "空军第四无人机侦察中队", "en": "4th Drone Reconnaissance Squadron"}
+      branch: {"zh": "联邦国防军空军", "en": "Federal Air Force"}
+      equipment: {"zh": "侦察无人机约八架、地面控制站", "en": "About eight reconnaissance drones and ground control stations"}
+      personnel: 300
+      access: {"zh": "军事禁区，不对外开放", "en": "Restricted military area, closed to the public"}
+  - id: poi_2e226w
+    type: air_base_airbase_2400x900_uav_rural
+    status: generated
+    names: {"zh": "鲁萨尔斯克海岸警卫航空站", "en": "Rusalsk Coast Guard Air Station"}
+    notes:
+      zh: "鲁萨尔斯克海岸警卫航空站在鲁萨尔斯克城西的海岸平原上，是联邦边防和海岸警卫队在东海岸的航空站，驻有巡逻无人机和搜救直升机，巡视鲁萨尔斯克以南被停火线截断的海岸和布拉什科一侧的海面，拦截走私香烟和燃料的快艇。托尔卡叛乱以后，从南面坐渔船逃来的难民越来越多，航空站的直升机救起过不少在风浪里翻船的人。渔港的渔民说，搜救直升机的机组是全城最受欢迎的人，在鱼市上买鱼从来不用排队。"
+      en: "Rusalsk Coast Guard Air Station, on the coastal plain west of Rusalsk, is the Federal Border and Coast Guard's air station on the east coast, with patrol drones and search-and-rescue helicopters that watch the coast south of Rusalsk, cut by the ceasefire line, and the sea off Brashko, intercepting speedboats running cigarettes and fuel. Since the Torka insurgency more and more refugees have fled by fishing boat from the south, and the station's helicopters have pulled many from boats capsized in heavy seas. Fishermen at the harbour say the rescue crews are the most popular people in town and never have to queue at the fish market."
+    in: div_27g0z6
+    offset_km: [-8.92, -3.27]
+    military:
+      unit: {"zh": "东部海岸警卫航空中队", "en": "Eastern Coast Guard Air Squadron"}
+      branch: {"zh": "联邦边防和海岸警卫队", "en": "Federal Border and Coast Guard"}
+      equipment: {"zh": "巡逻无人机六架、搜救直升机四架", "en": "Six patrol drones and four search-and-rescue helicopters"}
+      personnel: 350
+      access: {"zh": "军事管理区，搜救开放日对公众开放", "en": "Military area, open to the public on its search-and-rescue open day"}
+  - id: poi_xsyfgw
+    type: air_base_airbase_3200x1400_fighter_rural
+    status: generated
+    names: {"zh": "列维纳海军航空站", "en": "Levina Naval Air Station"}
+    notes:
+      zh: "列维纳海军航空站在列维纳城西北的三角洲平地上，是卡斯特里亚国民军海军的航空基地，驻有海上巡逻机和舰载直升机，巡视三角洲外海和北面布拉什科的海面，也为国民军海岸防卫司令部提供空中侦察。跑道修在填高的土台上，四周是稻田和排水渠，涨潮的季节跑道两头的田里一片汪洋。航空站的军人家属大多在城里的港区工作，基地的信用分制度和城里一样，按时出勤的军人家属可以优先分到港区的公寓。"
+      en: "Levina Naval Air Station, on the flat delta land north-west of Levina, is the Kastrian National Army navy's air base, with maritime patrol aircraft and ship-borne helicopters that watch the sea off the delta and the waters off Brashko to the north, and provide air reconnaissance for the National Army Coastal Defence Command. Its runway is built on a raised earth platform among paddy fields and drains, and in the high-tide season the fields at either end lie under water. Most service families work in the port district in town, and the base uses the same credit ratings as the town: families of servicemen with good attendance get first pick of flats in the port district."
+    in: div_w1m3ce
+    offset_km: [-9.3, 6.8]
+    military:
+      unit: {"zh": "海军航空团", "en": "Naval Aviation Regiment"}
+      branch: {"zh": "卡斯特里亚国民军海军", "en": "Kastrian National Army (navy)"}
+      equipment: {"zh": "海上巡逻机四架、舰载直升机十架、中国产侦察无人机", "en": "Four maritime patrol aircraft, ten ship-borne helicopters and Chinese-made reconnaissance drones"}
+      personnel: 800
+      access: {"zh": "军事禁区，不对外开放", "en": "Restricted military area, closed to the public"}
+  - id: poi_qvpjqd
+    type: air_base_airbase_3200x1400_fighter_rural
+    status: generated
+    names: {"zh": "克列梅拉空军基地", "en": "Kremela Air Base"}
+    notes:
+      zh: "克列梅拉空军基地在克列梅拉城西的山间盆地里，是卡斯特里亚国民军空军的防空截击基地，驻有一个战斗机大队，和山脊雷达站、国家安全总局的数据中心一起组成东部山区的防空圈，保卫被执政党称作「数字复兴」的克列梅拉数据中心。跑道两头都是山，起飞的战斗机要沿着谷地爬升，飞行员说这是全国最难飞的基地。基地的军人进出要刷身份证，家属区的路口装着数据中心的人脸识别摄像头，城里的人开玩笑说，这里连飞机都要先刷脸。"
+      en: "Kremela Air Base, in a mountain basin west of Kremela, is the Kastrian National Army air force's interceptor base, home to a fighter group that, with the ridge radar station and the State Security data centre, forms the air-defence ring of the eastern mountains, guarding the Kremela data centre the ruling party calls its 'digital renewal'. There are mountains at both ends of the runway and fighters must climb out along the valley; pilots call it the hardest base in the country to fly from. Servicemen swipe their identity cards to come and go, and the junction to the family quarters carries the data centre's face-recognition cameras; people in town joke that here even the aircraft have to show their faces."
+    in: div_k6m41x
+    offset_km: [-6.5, 0.6]
+    military:
+      unit: {"zh": "空军第二战斗机大队", "en": "2nd Fighter Group"}
+      branch: {"zh": "卡斯特里亚国民军空军", "en": "Kastrian National Army (air force)"}
+      equipment: {"zh": "战斗机约十二架、防空导弹营一个", "en": "About 12 fighters and an air-defence missile battalion"}
+      personnel: 1000
+      access: {"zh": "军事禁区，不对外开放", "en": "Restricted military area, closed to the public"}
+
+  # ── 车辆段和车场 / Depots ──
+  - id: poi_8gnyg4
+    type: depot_plant_800x500_depot_rural
+    status: generated
+    names: {"zh": "斯韦滕环城电车车场", "en": "Sveten Ring Tram Depot"}
+    notes:
+      zh: "斯韦滕环城电车车场在首都东郊，是运行了一百多年的环城电车的停车和检修基地，两条仍用木头车厢的线路的老电车也停在这里。车场的木工车间是全国唯一还能修木头车厢的地方，几位老师傅带着学徒，用橡木和黄铜按原样更换车厢的地板和窗框。电车由市里经营，车辆更新要省交通厅出钱，每次讨论要不要淘汰木头车厢，交通厅都会收到一大批市民来信，迄今为止，木头车厢一次也没有输过。每年秋天车场开放一天，孩子们可以坐上老电车在车场里绕一圈。"
+      en: "The Sveten Ring Tram Depot, on the eastern edge of the capital, is where the ring trams that have run for more than a century are stabled and overhauled, including the old cars of the two lines that still use wooden bodies. Its joinery shop is the only place in the country that can still repair wooden tramcars, and a few old craftsmen and their apprentices renew the floors and window frames in oak and brass exactly as they were. The city runs the trams but the provincial transport department pays for new cars, and whenever it considers retiring the wooden cars it receives a flood of letters from citizens; so far the wooden cars have never lost. Every autumn the depot opens for a day, and children can ride an old tram round the yard."
+    in: div_y0425r
+    offset_km: [4.6, 4.0]
+  - id: poi_sv0q8m
+    type: depot_plant_1200x800_depot_rural
+    status: generated
+    names: {"zh": "拉多诺机务段", "en": "Radono Locomotive Depot"}
+    notes:
+      zh: "拉多诺机务段在拉多诺城西的编组站旁边，是瓦尼亚联邦铁路在平原上最大的机车检修基地，斯卡铁路、高原铁路和斯利高速铁路的机车都在这里保养，编组站的粮车也从这里配机车。几座长长的检修库里同时能修十几台机车，转盘边上停着一台退役的老蒸汽机车。秋收以后是机务段最忙的时候，平原上的麦子和甜菜要赶在冬天之前运走，机车日夜不停地进出。机务段的工人是全城收入最稳定的人家，城里的姑娘说，嫁给开火车的，一年到头都有饭吃。"
+      en: "Radono Locomotive Depot, beside the marshalling yard west of Radono, is Vanian Federal Railways' largest locomotive works on the plain, maintaining the locomotives of the Sveten–Kastra Railway, the Highland Railway and the Sveten–Listvan High-Speed Railway and supplying engines for the yard's grain trains. Its long workshops can take a dozen and more locomotives at once, and a retired steam engine stands by the turntable. The weeks after harvest are the busiest, when the plain's wheat and beet must be moved before winter and locomotives come and go day and night. The depot's workers are the families with the steadiest income in town, and the town's girls say that marry an engine driver and you will eat all year round."
+    in: div_6eyxxw
+    offset_km: [-5.3, 0.3]
+  - id: poi_2q3qsd
+    subtype: vehicle_depot
+    status: generated
+    names: {"zh": "戈尔纳瓦高原除雪车场", "en": "Gornava Highland Snowplough Depot"}
+    notes:
+      zh: "戈尔纳瓦高原除雪车场在戈尔纳瓦城边，是戈尔纳瓦高原省交通厅的除雪车和养路车基地，几十辆黄色的铲雪车、撒盐车和平地机停在长长的车库里，旁边是一座堆满融雪盐的圆顶仓库。高原冬季漫长，除雪是省交通厅最大的一笔开支；省里拒交联邦税以后，联邦的养路补贴停了，车场的新铲雪车都是用省里的矿业税收买的，车门上只印着省徽。雪大的夜里，车场的司机分成几队，同时开往高原公路、落叶松公路和通往矿山的路。"
+      en: "The Gornava Highland Snowplough Depot, on the edge of Gornava, is the base of the Gornava Highland Province Department of Transport's snowploughs and road-maintenance vehicles: dozens of yellow ploughs, gritters and graders stand in its long garages beside a domed store piled with road salt. Highland winters are long and snow clearing is the department's largest expense; since the province refused to pay federal taxes the federal road subsidy has stopped, and the depot's new ploughs were all bought with the province's mining revenue, their doors bearing only the provincial arms. On heavy nights the drivers set out in several teams at once for the Highland Road, the Larch Road and the roads to the mines."
+    in: div_gx5jzj
+    offset_km: [-1.2, 1.0]
+    site: {"layout": "complex", "size_m": [600, 250], "rural": true}
+  - id: poi_4h96j6
+    type: depot_plant_600x400_depot_rural
+    status: generated
+    names: {"zh": "塞韦尔纳电动公交车场", "en": "Severna Electric Bus Depot"}
+    notes:
+      zh: "塞韦尔纳电动公交车场在塞韦尔纳城南，是首都公交公司的停车和充电基地，几百辆电动公交车夜里停在这里充电，车库顶上铺着太阳能板。公交公司是市营的，司机按集体合同工作，劳资协商委员会规定冬天每辆车出车前都要预热半小时，车场因此比别的城市早起一个钟头。近年来，许多从卡斯特里亚和托尔卡来的难民在车场当司机和机修工，车场的语言课每周两次，墙上的排班表用三种文字写。"
+      en: "The Severna Electric Bus Depot, south of Severna, is where the capital's bus company parks and charges its fleet: several hundred electric buses charge here overnight under solar panels on the garage roofs. The bus company belongs to the city and its drivers work under a collective agreement; the labour council has ruled that in winter every bus must be warmed for half an hour before it leaves, so the depot starts work an hour earlier than any other city's. In recent years many refugees from Kastria and Torka have become drivers and mechanics here, the depot holds language classes twice a week, and the rota on the wall is written in three scripts."
+    in: div_4wtt3s
+    offset_km: [1.44, -6.86]
+  - id: poi_t9ckm8
+    type: depot_plant_600x400_depot_rural
+    status: generated
+    names: {"zh": "卡斯特拉公交总场", "en": "Kastra Central Bus Depot"}
+    notes:
+      zh: "卡斯特拉公交总场在首都东南郊，是首都国营公交公司最大的车场，停着几百辆维洛加汽车厂造的公共汽车，其中近一半是新组装的电动车。每辆车上都装着摄像头，画面接到车场的调度室，再接到国家安全总局的指挥中心。司机的出勤和准点记进信用分，分数高的司机可以挑好跑的线路。复兴日那天，车场要派出上百辆车接送参加庆典的人，车头插着小国旗，从清早一直开到烟火放完。"
+      en: "Kastra Central Bus Depot, in the south-east suburbs of the capital, is the largest depot of the capital's state bus company, holding several hundred buses built at the Viloga car works, nearly half of them newly assembled electric ones. Every bus carries cameras whose pictures go to the depot's control room and on to the State Security command centre. Drivers' attendance and punctuality go into their credit ratings, and those with high scores get first choice of the easy routes. On Renewal Day the depot sends out more than a hundred buses to carry people to the celebrations, little national flags on their bonnets, from early morning until the fireworks are over."
+    in: div_yej1sb
+    offset_km: [4.8, -4.1]
+  - id: poi_r41z9q
+    type: depot_plant_800x500_depot_rural
+    status: generated
+    names: {"zh": "鲁多韦茨重载机务段", "en": "Rudovets Heavy-Haul Locomotive Depot"}
+    notes:
+      zh: "鲁多韦茨重载机务段在鲁多韦茨城东，是鲁列重载铁路的机车基地，拉铜山重载列车的大功率机车在这里检修和整备，满载铜精矿的列车从这里出发，经克列梅拉下到列维纳港。机务段由国营铁路公司经营，工人却大多是铜业公司职工的子弟，跟矿井一样按早班、中班和夜班倒班，汽笛声和矿上的汽笛一起响。检修库里的空气带着铜粉的味道，机车的车身常常泛着一层淡绿色，工人们说，在鲁多韦茨，连火车头都是铜做的。"
+      en: "Rudovets Heavy-Haul Locomotive Depot, east of Rudovets, is the engine base of the Rudovets–Levina Heavy-Haul Railway, where the powerful locomotives of the Copper Mountain heavy-haul trains are serviced and prepared, and the loaded trains of copper concentrate set out from here through Kremela down to Levina port. The state railway company runs it, but most of its workers are the children of copper company families and work the same early, middle and night shifts as the mines, their whistle sounding with the mine whistles. The air in the workshops tastes of copper dust and the locomotives often carry a faint green sheen; the workers say that in Rudovets even the engines are made of copper."
+    in: div_vc3ntb
+    offset_km: [2.4, 0.0]
+  - id: poi_bedrss
+    type: depot_plant_600x400_depot_rural
+    status: generated
+    names: {"zh": "梅杜里长途汽车总站", "en": "Meduri Coach Station and Depot"}
+    notes:
+      zh: "梅杜里长途汽车总站在梅杜里城西，是特里瓦莱长途班车的总站和车场，开往北谷、南谷、萨兰巴尔港和停火线附近村庄的班车都从这里出发。三个共同体的节日时间不同，车站的时刻表一年要改好几次：天主教的复活节、穆斯林的开斋节和圣火节前后，开往各个山谷的班车都要加开。候车厅里有一个祈祷角，十字架、指示礼拜方向的牌子和一个小火盆并排摆着。下谷来的难民有不少在这里当司机，他们开的车常常是最早出发、最晚回来的那几班。"
+      en: "Meduri Coach Station and Depot, west of Meduri, is the main station and depot for Trivale's long-distance buses: the coaches to the North and South Valleys, the port of Salambar and the villages near the ceasefire line all leave from here. The three communities keep their festivals at different times, so the timetable changes several times a year, with extra coaches into every valley around Catholic Easter, the Muslim Eid and the Sacred Fire Festival. The waiting hall has a prayer corner where a cross, a sign pointing the direction of prayer and a small fire bowl stand side by side. Many refugees from the Lower Valley drive for the station, and theirs are often the first coaches out and the last back."
+    in: div_ffenrk
+    offset_km: [-7.7, -0.9]
