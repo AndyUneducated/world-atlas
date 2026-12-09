@@ -46,11 +46,12 @@ function swatch(k: keyof LayerToggles, m: MapTheme, layers: LayerToggles): CSSPr
       return bar(`repeating-linear-gradient(90deg, ${m.skyway} 0 6px, transparent 6px 9px)`, 3);
     case "boundaries":
     case "districtLines":
+    case "cityLines":
       return {
         inset: 5,
         border: `1.5px solid ${m.cityLine.color}`,
         borderRadius: 4,
-        background: layers.districtLines ? `linear-gradient(90deg, transparent calc(50% - 0.5px), ${m.districtLine.color} calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px))` : undefined,
+        background: layers.cityLines && layers.districtLines ? `linear-gradient(90deg, transparent calc(50% - 0.5px), ${m.districtLine.color} calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px))` : undefined,
       };
     case "choropleth":
       return { inset: 0, background: `linear-gradient(135deg, ${m.choropleth.join(", ")})` };
@@ -81,8 +82,10 @@ export function LayersTab() {
   /** Boundaries tile: the tile toggles the layer; its two-way switch picks city or district detail (and turns the layer on). */
   const boundariesTile = () => {
     const on = layers.boundaries;
-    const pick = (district: boolean) => {
-      if (layers.districtLines !== district) toggleLayer("districtLines");
+    const level = !layers.cityLines ? 0 : layers.districtLines ? 2 : 1;
+    const pick = (to: number) => {
+      if (layers.cityLines !== to >= 1) toggleLayer("cityLines");
+      if (layers.districtLines !== to >= 2) toggleLayer("districtLines");
       if (!on) toggleLayer("boundaries");
     };
     return (
@@ -98,20 +101,20 @@ export function LayersTab() {
         <span className="pointer-events-none relative min-w-0 flex-1">
           <span className={clsx("block truncate text-[12px] leading-tight", on ? "font-medium text-ink" : "text-muted")}>{t("boundaries", lang)}</span>
           <span role="radiogroup" aria-label={t("boundaryLevel", lang)} className={clsx("pointer-events-auto mt-1 inline-flex rounded-md bg-hover p-0.5 transition-opacity", !on && "opacity-60")}>
-            {[false, true].map((district) => {
-              const checked = layers.districtLines === district;
+            {[0, 1, 2].map((to) => {
+              const checked = level === to;
               return (
                 <button
-                  key={String(district)}
+                  key={to}
                   role="radio"
                   aria-checked={checked}
-                  onClick={() => pick(district)}
+                  onClick={() => pick(to)}
                   className={clsx(
-                    "rounded-[5px] px-1.5 py-px text-[10.5px] leading-4 transition-colors",
+                    "whitespace-nowrap rounded-[5px] px-1 py-px text-[10.5px] leading-4 transition-colors",
                     checked ? "bg-panel-solid font-medium text-ink shadow-sm" : "text-muted hover:text-ink",
                   )}
                 >
-                  {t(district ? "levelDistrict" : "levelCity", lang)}
+                  {t((["levelProvince", "levelCity", "levelDistrict"] as const)[to], lang)}
                 </button>
               );
             })}

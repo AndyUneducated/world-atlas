@@ -368,11 +368,12 @@ export function buildStyle(opts: {
       type: "line",
       source: "divisions",
       filter: isSubtype("borough"),
-      layout: { visibility: visible(layers.boundaries && layers.districtLines), "line-join": "round" },
+      layout: { visibility: visible(layers.boundaries && layers.cityLines && layers.districtLines), "line-join": "round", "line-cap": "round" },
+      // the finest line: dotted
       paint: {
         "line-color": m.districtLine.color,
-        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.5, 7.4, 0.85, 12, m.districtLine.width * 2],
-        "line-dasharray": [4, 2],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 7.4, 0.95, 12, m.districtLine.width * 2],
+        "line-dasharray": [0.1, 2.4],
         "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.65, 7, 1],
       },
     },
@@ -384,8 +385,8 @@ export function buildStyle(opts: {
       type: "line",
       source: "divisions",
       filter: isSubtype("locality"),
-      layout: { visibility: visible(layers.boundaries), "line-join": "round" },
-      paint: { "line-color": m.cityLine.glow, "line-width": 5, "line-blur": 4 },
+      layout: { visibility: visible(layers.boundaries && layers.cityLines), "line-join": "round" },
+      paint: { "line-color": m.cityLine.glow, "line-width": 4, "line-blur": 4 },
     });
   }
   style.push({
@@ -393,14 +394,23 @@ export function buildStyle(opts: {
     type: "line",
     source: "divisions",
     filter: isSubtype("locality"),
-    layout: { visibility: visible(layers.boundaries), "line-join": "round" },
+    layout: { visibility: visible(layers.boundaries && layers.cityLines), "line-join": "round" },
     paint: {
       "line-color": m.cityLine.color,
       "line-width": ["interpolate", ["linear"], ["zoom"], 5, m.cityLine.width * 0.6, 10, m.cityLine.width * 1.8],
     },
   });
-  // A state's first-level unit (a province, autonomous region or colony laid out as a unit, M149): a firm dashed line,
-  // between a city's border and a nation's.
+  // A state's first-level unit (a province, autonomous region or colony laid out as a unit, M149): a dash-dot line,
+  // between a city's thin solid line and a nation's broad one.
+  style.push({
+    id: "province-line-casing",
+    type: "line",
+    source: "divisions",
+    filter: ["all", isSubtype("dependency"), ["==", ["get", "rank"], 1]],
+    layout: { visibility: visible(layers.boundaries), "line-join": "round" },
+    // covers the city line beneath, so the provincial line's gaps show the land and not a city's line
+    paint: { "line-color": m.land, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 3, 10, 6] },
+  });
   style.push({
     id: "province-line",
     type: "line",
@@ -408,14 +418,28 @@ export function buildStyle(opts: {
     filter: ["all", isSubtype("dependency"), ["==", ["get", "rank"], 1]],
     layout: { visibility: visible(layers.boundaries), "line-join": "round" },
     paint: {
-      "line-color": m.label.territory,
-      "line-opacity": 0.6,
-      "line-dasharray": [5, 2.5],
-      "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.7, 10, 1.6],
+      "line-color": m.label.text,
+      "line-opacity": 0.7,
+      "line-dasharray": [5, 1.6, 0.8, 1.6],
+      "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.9, 10, 2],
     },
   });
-  // A nation's border: a firm line (the band of each nation's colour inside it was taken out, 2026-12-08).
+  // A nation's border: the broadest line, solid, over a soft neutral casing that sets it off from the land and the
+  // lines beneath (the band of each nation's own colour inside it was taken out, 2026-12-08).
   style.push(
+    {
+      id: "nation-border-casing",
+      type: "line",
+      source: "divisions",
+      filter: isState,
+      layout: { visibility: visible(layers.boundaries), "line-join": "round" },
+      paint: {
+        "line-color": m.label.halo,
+        "line-opacity": 0.55,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 3, 10, 7],
+        "line-blur": 1,
+      },
+    },
     {
       id: "nation-border",
       type: "line",
@@ -423,9 +447,9 @@ export function buildStyle(opts: {
       filter: isState,
       layout: { visibility: visible(layers.boundaries), "line-join": "round" },
       paint: {
-        "line-color": m.label.territory,
+        "line-color": m.label.text,
         "line-opacity": 0.8,
-        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.9, 10, 2.4],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.3, 10, 3.2],
       },
     },
   );

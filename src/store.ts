@@ -9,7 +9,9 @@ export interface LayerToggles {
   landcover: boolean;
   choropleth: boolean;
   boundaries: boolean;
-  /** With boundaries on: district boundaries as well as city ones, at every zoom. */
+  /** With boundaries on: city boundaries as well as national and provincial ones. */
+  cityLines: boolean;
+  /** With boundaries and cityLines on: district boundaries as well, at every zoom. */
   districtLines: boolean;
   nationalExpressway: boolean;
   territorialExpressway: boolean;
@@ -135,6 +137,7 @@ const DEFAULT_LAYERS: LayerToggles = {
   landcover: true,
   choropleth: false,
   boundaries: true,
+  cityLines: true,
   districtLines: true,
   nationalExpressway: true,
   territorialExpressway: true,
