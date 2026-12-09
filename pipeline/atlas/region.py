@@ -299,7 +299,11 @@ def _setup(x: SimpleNamespace) -> None:
         district_city.append(next(ci for ci, c in enumerate(cities) if c["id"] == world.divisions[did]["parent"]))
     x.districts, x.district_city = districts, district_city
     x.city_index = {c["id"]: ci for ci, c in enumerate(cities)}
-    x.total_area = sum(c["area_km2"] for c in cities) / frame.km2(1.0)
+    # layout.area_targets: the area a unit is laid out for, where it differs from the area it records (the area
+    # drawn): a unit whose recorded area was set to its drawn one keeps its old target, so the layout stays put
+    targets = layout.get("area_targets", {})
+    x.target_area = target_area = lambda d: targets.get(d["id"], d["area_km2"])
+    x.total_area = sum(target_area(c) for c in cities) / frame.km2(1.0)
     x.dirs = district_directions(layout, districts, district_city)
 
 
@@ -336,7 +340,7 @@ def _partition(x: SimpleNamespace) -> None:
             px, py = (g.X, g.Y) if z.get("exact") else (zx, zy)
             return shapely.contains_xy(poly, px, py), bool(z.get("whole"))
 
-        city_r, _, land = partition(land, wx, wy, anchors, [c["area_km2"] for c in cities], g.cell, anchored=anchored,
+        city_r, _, land = partition(land, wx, wy, anchors, [x.target_area(c) for c in cities], g.cell, anchored=anchored,
                                     claims=city_claims, claims_first=claims_first, zones=[zone(c["id"]) for c in cities])
         dist_r = np.full(g.shape, -1)
         dist_errs = np.zeros(len(districts))
@@ -344,9 +348,9 @@ def _partition(x: SimpleNamespace) -> None:
             idx = [i for i, dc in enumerate(district_city) if dc == ci]
             cmask = city_r == ci
             ax, ay = anchors[ci]
-            r = 0.42 * math.sqrt(c["area_km2"]) / frame.km(1.0)
+            r = 0.42 * math.sqrt(x.target_area(c)) / frame.km(1.0)
             seeds = [(ax + r * dirs[districts[i]["id"]][0], ay + r * dirs[districts[i]["id"]][1]) for i in idx]
-            sub, err, fitted = partition(cmask, wx, wy, seeds, [districts[i]["area_km2"] for i in idx], g.cell, sea=~land,
+            sub, err, fitted = partition(cmask, wx, wy, seeds, [x.target_area(districts[i]) for i in idx], g.cell, sea=~land,
                                          anchored=anchored, claims=[claims.get(districts[i]["id"], []) for i in idx],
                                          claims_first=claims_first, zones=[zone(districts[i]["id"]) for i in idx])
             land = (land & ~cmask) | fitted
@@ -358,7 +362,7 @@ def _partition(x: SimpleNamespace) -> None:
         return land, city_r, dist_r, dist_errs
 
     stage_inputs = {"spec": {k: spec.get(k) for k in ("seed", "frame", "land", "layout")}, "dirs": dirs,
-                    "areas": [(d["id"], d["area_km2"]) for d in cities + districts]}
+                    "areas": [(d["id"], x.target_area(d)) for d in cities + districts]}
     x.land, x.city_r, x.dist_r, x.dist_errs = stage(f"partition-{territory['id']}", stage_inputs, land_and_partition,
                                                     ("divisions", "terrain", "noise", "grid"), x.use_cache)
 
@@ -369,7 +373,7 @@ def _terrain(x: SimpleNamespace) -> None:
     cities, districts, district_city = x.cities, x.districts, x.district_city
     land, city_r, dist_r, dist_errs = x.land, x.city_r, x.dist_r, x.dist_errs
     log(f"{territory['names']['en']}: terrain")
-    city_t = np.array([c["area_km2"] for c in cities], float)
+    city_t = np.array([x.target_area(c) for c in cities], float)
     city_t *= land.sum() * g.cell / city_t.sum()
     city_err = np.abs(np.bincount(city_r[land], minlength=len(cities)) * g.cell - city_t) / city_t
     x.city_err, x.dist_err = city_err, dist_err = float(city_err.max()), float(dist_errs.max())

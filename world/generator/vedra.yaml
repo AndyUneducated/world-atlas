@@ -86,7 +86,7 @@ hydrology:
   river_candidate_km2: 300
   estuary_km2: 1500
   lakes:
-    - { feature: nat_s4fhk1, in: div_w694p3, at: [394.4, 304.0], radius_km: 7.5, stretch: 1.6, angle_deg: -54 }   # 米罗湖，瓦尼亚与卡斯特里亚的界湖
+    - { feature: nat_s4fhk1, in: div_17k2jt, at: [394.4, 304.0], radius_km: 7.5, stretch: 1.6, angle_deg: -54 }   # 米罗湖，瓦尼亚与卡斯特里亚的界湖
   named_rivers:
     - { feature: nat_dmyz9x, through: div_zg1s5y }   # 奥斯塔瓦河
 
@@ -238,6 +238,14 @@ streets:
 layout:
   anchored: true
   claims_first: true
+  # areas the units are laid out for, where the area they record is the one drawn (2026-12-09)
+  area_targets:
+    div_g113sd: 10000   # 南塔拉什殖民地 (drawn 8,900)
+    div_g3ghz0: 5500   # 佐瓦里 (drawn 4,900)
+    div_crdqta: 4500   # 西瓦图里 (drawn 4,000)
+    div_sajfdg: 9000   # 下谷占领区 (drawn 10,500)
+    div_qtm3hz: 5000   # 尼日多尔 (drawn 5,800)
+    div_mfg133: 4000   # 普雷韦斯 (drawn 4,700)
   # unit seeds
   cities:
     div_w802hc: [310.6, 442.5]   # 斯韦滕省
