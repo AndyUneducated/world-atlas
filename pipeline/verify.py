@@ -610,6 +610,48 @@ def check_sizes() -> dict[str, list[str]]:
     return {"fetched JSON fits the browser": big, "deployed data fits GitHub Pages": over}
 
 
+def check_yaml_nulls() -> dict[str, list[str]]:
+    """No key in world/ is left without a value (M151: an unquoted English text with a comma in a flow mapping,
+    such as {zh: …, en: Rise, Kastria}, reads as the key 'Kastria' with no value and loses half the text)."""
+    import yaml
+    bad = []
+
+    def walk(o, where):
+        if isinstance(o, dict):
+            text = "zh" in o or "en" in o  # a text map; other maps (generator seeds, costs) may leave a key empty
+            for k, v in o.items():
+                if v is None and text:
+                    bad.append(f"{where}: {str(k)[:60]}")
+                walk(v, where)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x, where)
+    for f in sorted((ROOT / "world").rglob("*.yaml")):
+        walk(yaml.safe_load(f.read_text(encoding="utf-8")), str(f.relative_to(ROOT)))
+    return {"no text cut short by a comma": bad}
+
+
+def check_flags(ents: dict) -> dict[str, list[str]]:
+    """No two drawn flags alike (M151): the same layout, division and charge with every colour within 60 (RGB
+    distance) of the other's, in order. A unit's capital keeps the unit's design with an emblem of its own."""
+    def rgb(h):
+        h = h.lstrip("#")
+        return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float)
+    flags = [(e["names"]["zh"], e["flag"]) for e in ents.values() if isinstance(e.get("flag"), dict)]
+    groups = defaultdict(list)
+    for name, f in flags:
+        groups[json.dumps({k: v for k, v in f.items() if "color" not in k}, sort_keys=True)].append((name, f))
+    bad = []
+    for same in groups.values():
+        for i, (na, fa) in enumerate(same):
+            ca = [*fa.get("colors", []), fa.get("charge_color") or "#000000"]
+            for nb, fb in same[i + 1:]:
+                cb = [*fb.get("colors", []), fb.get("charge_color") or "#000000"]
+                if len(ca) == len(cb) and all(np.linalg.norm(rgb(x) - rgb(y)) < 60 for x, y in zip(ca, cb)):
+                    bad.append(f"{na} and {nb}")
+    return {"no two flags alike": bad}
+
+
 def main():
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
@@ -617,7 +659,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_government(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_warnings, check_sizes):
+                  check_yaml_nulls, lambda: check_flags(ents), check_warnings, check_sizes):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))
