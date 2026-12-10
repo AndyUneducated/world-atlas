@@ -17,6 +17,15 @@ const STRINGS = {
   exploreWaters: { zh: "河流与湖泊", en: "Rivers and lakes" },
   exploreAirports: { zh: "机场", en: "Airports" },
   exploreMilitary: { zh: "军事设施", en: "Military sites" },
+  exploreCoasts: { zh: "岛屿与海岸", en: "Islands and coasts" },
+  exploreLandforms: { zh: "冰川与地形", en: "Glaciers and landforms" },
+  exploreOrganizations: { zh: "组织", en: "Organisations" },
+  trunkRoads: { zh: "干线公路", en: "Trunk roads" },
+  secondaryRoads: { zh: "次级公路", en: "Secondary roads" },
+  trunkRoad: { zh: "干线公路", en: "Trunk road" },
+  secondaryRoad: { zh: "次级公路", en: "Secondary road" },
+  ranovaIsland: { zh: "拉诺瓦岛", en: "Ranova" },
+  moreResults: { zh: "还有 {n} 条结果，请输入更多文字缩小范围", en: "{n} more results: type more to narrow them" },
   ranges: { zh: "山脉", en: "Ranges" },
   peaks: { zh: "山峰", en: "Peaks" },
   rivers: { zh: "河流", en: "Rivers" },
@@ -678,9 +687,18 @@ const NETWORK_LABELS: Record<string, Record<Lang, string>> = {
   metro: { zh: "地铁线路", en: "Metro line" },
 };
 
+/** A route on an island of states rather than in a territory: it lies under no registry country (China, the United States). */
+export function onIsland(e: Entity): boolean {
+  return !!e.ancestors?.length && !e.ancestors.some((a) => a.startsWith("country:"));
+}
+
 export function kindLabel(e: Entity, lang: Lang): string {
   if (e.kind === "route" && e.maglev) return STRINGS[e.maglev === "open" ? "maglevOpenLine" : "maglevLine"][lang];
   if (e.kind === "route" && e.conventional) return STRINGS[e.network === "freight_rail" ? "conventionalFreight" : "conventionalLine"][lang];
+  // on an island of states (Ranova, Vedra) the highways are trunk roads and the numbered branches secondary roads:
+  // there are no territories there; a territory's routes sit under China or the United States
+  if (e.kind === "route" && onIsland(e) && e.network === "territorial_highway") return STRINGS.trunkRoad[lang];
+  if (e.kind === "route" && onIsland(e) && e.network === "municipal_road" && e.ref) return STRINGS.secondaryRoad[lang];
   if (e.kind === "route") return NETWORK_LABELS[e.network ?? ""]?.[lang] ?? e.class ?? "";
   if (e.subtype === "station" && e.source === "generated:metro") return STRINGS.metroStation[lang];
   if (e.subtype === "station") return STRINGS.railStation[lang];

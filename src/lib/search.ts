@@ -1,9 +1,12 @@
+import { kindLabel } from "./i18n";
 import { NAME_LANGS, type Entity } from "./types";
 
 interface Doc {
   entity: Entity;
   keys: string[];
   latin: string[];
+  /** What it is, in each language ("医院", "hospital"): a query naming the kind lists every one of it. */
+  labels: string[];
   weight: number;
 }
 
@@ -83,13 +86,14 @@ export class SearchIndex {
         ]
           .filter((x): x is string => !!x)
           .map(norm);
-        const keys = [e.names.zh, e.short_names?.zh, e.codes?.admin, e.codes?.city, e.codes?.alpha3, e.codes?.numeric, e.codes?.iso3166_1?.alpha2, e.codes?.iso3166_1?.alpha3]
+        const keys = [e.names.zh, e.short_names?.zh, e.codes?.admin, e.codes?.city, e.codes?.alpha3, e.codes?.numeric, e.codes?.zone, e.codes?.iso3166_1?.alpha2, e.codes?.iso3166_1?.alpha3]
           .filter((x): x is string => !!x)
           .map(norm);
         const weight =
           (KIND_WEIGHT[(e.kind === "route" ? e.class : e.subtype) ?? ""] ?? 5) +
           (e.population ? Math.log10(e.population) : 0);
-        return { entity: e, keys: [...keys, ...latin], latin, weight };
+        const labels = [kindLabel(e, "zh"), kindLabel(e, "en")].filter(Boolean).map(norm);
+        return { entity: e, keys: [...keys, ...latin], latin, labels, weight };
       });
   }
 
@@ -105,6 +109,8 @@ export class SearchIndex {
         else if (k.startsWith(q)) best = Math.max(best, 80 - Math.min(20, k.length - q.length));
         else if (k.includes(q)) best = Math.max(best, 55);
       }
+      // a query that names the kind outranks a name that only contains it ("医院" finds hospitals before 医院路)
+      if (d.labels.includes(q)) best = Math.max(best, 100);
       if (best) hits.push({ entity: d.entity, score: best + d.weight });
     }
     if (!hits.length && q.length >= 3) {

@@ -828,6 +828,49 @@ def check_flag_variety(ents: dict) -> dict[str, list[str]]:
     return {"flags varied": bad}
 
 
+EXPLORE_GROUPS = ROOT / "src" / "lib" / "explore-groups.json"
+EXPLORE_ROUTES = {"national_expressway", "territorial_expressway", "territorial_highway", "intercity_rail", "freight_rail", "metro"}
+
+
+def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
+    """The search box's explore list reaches everything it is meant to (M177), by the rules SearchBox follows: every
+    state sits under China, the United States or an island of states (an island region's bounds hold its centre);
+    every first-level unit and city under one of those states; every natural feature, organisation and military
+    kind in a group of src/lib/explore-groups.json; and every route with a card in a road or rail group (a city road
+    with a number as a city road, or on an island of states a secondary road)."""
+    groups = json.loads(EXPLORE_GROUPS.read_text(encoding="utf-8"))
+    bad = []
+    natural = {k for ks in groups["natural"].values() for k in ks}
+    present = Counter(e.get("subtype") for e in ents.values())
+    bad += [f"explore-groups.json: no {k} in the data" for k in sorted(natural | set(groups["military"]) | set(groups["organizations"])) if not present[k]]
+    states = set()
+    for e in ents.values():
+        if e.get("subtype") != "country" or not e.get("bbox"):
+            continue
+        if e["id"].startswith("country:") or any(r["id"] == e["id"] for r in manifest["regions"]):
+            states.add(e["id"])
+            continue
+        x, y = e.get("center") or (None, None)
+        if x is not None and any(ents.get(r["id"], {}).get("subtype") != "dependency" and r["bounds"][0] <= x <= r["bounds"][2] and r["bounds"][1] <= y <= r["bounds"][3] for r in manifest["regions"]):
+            states.add(e["id"])
+        else:
+            bad.append(f"{e['names']['zh']}: a state on no island of the regions")
+    units = {e["id"] for e in ents.values() if e.get("subtype") == "dependency" and any(a in states for a in e.get("ancestors") or [])}
+    for e in ents.values():
+        name, st = e["names"]["zh"], e.get("subtype")
+        if e.get("kind") == "division" and st == "dependency" and e["id"] not in units:
+            bad.append(f"{name}: a first-level unit under no listed state")
+        elif e.get("kind") == "division" and st == "locality" and e.get("parent") not in states | units:
+            bad.append(f"{name}: a city under no listed state or unit")
+        elif e.get("kind") == "natural" and st not in natural:
+            bad.append(f"{name}: no explore group for {st}")
+        elif e.get("kind") == "organization" and (st not in groups["organizations"] or not any(a in states for a in e.get("ancestors") or [])):
+            bad.append(f"{name}: an organisation the explore list does not reach")
+        elif e.get("kind") == "route" and e.get("notes") and e.get("ref") and e.get("network") not in EXPLORE_ROUTES | {"municipal_road"}:
+            bad.append(f"{name} ({e['ref']}): a road with a card in no explore group ({e.get('network')})")
+    return {"the explore list reaches everything": bad}
+
+
 def main():
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
@@ -835,7 +878,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes):
+                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest)):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))

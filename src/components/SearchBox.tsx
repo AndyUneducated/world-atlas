@@ -3,21 +3,27 @@ import { Check, ChevronDown, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { accentColor, holdsNoLand, islandStates, isRegistryCountry, pathLabel, wonderName } from "../lib/entity";
-import { displayName, formatNumber, kindLabel, otherName, shortName, t, type StringKey } from "../lib/i18n";
+import { displayName, formatNumber, kindLabel, onIsland, otherName, shortName, t, type StringKey } from "../lib/i18n";
+import EXPLORE from "../lib/explore-groups.json";
 import { SearchIndex } from "../lib/search";
 import { ROAD_NETWORKS } from "../lib/style";
 import { hasShield } from "../lib/shields";
 import { RouteShield } from "./RouteShield";
-import type { Entity } from "../lib/types";
+import type { Entity, Lang } from "../lib/types";
 import { useAtlas } from "../store";
 import { Emblem, hasEmblem } from "./Emblem";
 import { EntityIcon } from "./EntityIcon";
 
-const ROAD_GROUPS = ["nationalExpressway", "territorialExpressway", "territorialHighway"] as const;
+/** The territories' road networks (China's, California's) and their city roads with a card, then the islands of states'
+ * trunk and secondary roads. */
+const NETWORK_GROUPS = ["nationalExpressway", "territorialExpressway", "territorialHighway"] as const;
+const ROAD_GROUPS = [...NETWORK_GROUPS, "cityRoads", "trunkRoads", "secondaryRoads"] as const;
 type RoadGroup = (typeof ROAD_GROUPS)[number];
 type RailGroup = "rail" | "maglevs";
-type ExploreGroup = "nations" | "blocs" | "cities" | "wonders" | "parties" | "roads" | "transit" | "mountains" | "waters" | "airports" | "military";
-const EXPLORE_GROUPS: ExploreGroup[] = ["nations", "blocs", "cities", "wonders", "parties", "roads", "transit", "mountains", "waters", "airports", "military"];
+type NaturalGroup = keyof typeof EXPLORE.natural;
+const NATURAL_GROUPS = Object.keys(EXPLORE.natural) as NaturalGroup[];
+type ExploreGroup = "nations" | "blocs" | "cities" | "wonders" | "parties" | "organizations" | "roads" | "transit" | NaturalGroup | "airports" | "military";
+const EXPLORE_GROUPS: ExploreGroup[] = ["nations", "blocs", "cities", "wonders", "parties", "organizations", "roads", "transit", ...NATURAL_GROUPS, "airports", "military"];
 const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
   nations: "exploreNations",
   blocs: "exploreBlocs",
@@ -26,13 +32,45 @@ const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
   parties: "parties",
   roads: "exploreRoads",
   transit: "exploreTransit",
+  organizations: "exploreOrganizations",
   mountains: "exploreMountains",
   waters: "exploreWaters",
+  coasts: "exploreCoasts",
+  landforms: "exploreLandforms",
   airports: "exploreAirports",
   military: "exploreMilitary",
 };
-/** The military sites the explore list shows: bases and missile sites, not every armoury and checkpoint. */
-const MILITARY_SUBTYPES = new Set(["military_base", "air_base", "naval_base", "missile_site"]);
+/** The military sites the explore list shows: bases, missile sites, patrol bases and supply depots. */
+const MILITARY_SUBTYPES = new Set(EXPLORE.military);
+/** The headings of the natural features' and organisations' subgroups, plural. */
+const SUB_TITLES: Record<string, Record<Lang, string>> = {
+  mountain_range: { zh: "山脉", en: "Ranges" },
+  peak: { zh: "山峰", en: "Peaks" },
+  river: { zh: "河流", en: "Rivers" },
+  lake: { zh: "湖泊", en: "Lakes" },
+  island: { zh: "岛屿", en: "Islands" },
+  archipelago: { zh: "群岛", en: "Archipelagos" },
+  bay: { zh: "海湾", en: "Bays" },
+  fjord: { zh: "峡湾", en: "Fjords" },
+  strait: { zh: "海峡", en: "Straits" },
+  estuary: { zh: "河口", en: "Estuaries" },
+  cape: { zh: "岬角", en: "Capes" },
+  glacier: { zh: "冰川", en: "Glaciers" },
+  volcano: { zh: "火山", en: "Volcanoes" },
+  plateau: { zh: "高原", en: "Plateaus" },
+  ridge: { zh: "山脊", en: "Ridges" },
+  pass: { zh: "山口", en: "Passes" },
+  union: { zh: "工会", en: "Trade unions" },
+  business: { zh: "商会与财团", en: "Business groups" },
+  religious: { zh: "宗教团体", en: "Religious bodies" },
+  media: { zh: "媒体", en: "Media" },
+  ngo: { zh: "非政府组织", en: "NGOs" },
+  armed: { zh: "武装组织", en: "Armed groups" },
+};
+/** Natural features listed by their area, largest first; the rest by length, then height, then name. */
+const BY_AREA = new Set(["lake", "island", "archipelago", "bay", "fjord", "glacier"]);
+/** The most results the search lists at once. */
+const MAX_HITS = 50;
 /** A row of an explore list: an entity with the figure shown at its right. */
 type ExploreRow = { e: Entity; right?: string };
 /** A part of an explore group: a subgroup that folds on its own (`title`), or the group's rows themselves (no title). */
@@ -92,47 +130,82 @@ export function SearchBox() {
   const territories = useMemo(() => (data ? data.manifest.regions.map((r) => data.entities[r.id]).filter(Boolean) : []), [data]);
   /** The states holding land on Ranova, by ISO number. */
   const island = useMemo(() => (data ? islandStates(data) : []), [data]);
-  /** China and the United States, then the states on Ranova (the government in exile first): the scope
-   * choices, each country followed by its territories. */
-  const nations = useMemo(() => {
+  /** The parts of the world the lists fall into: China, the United States, then each island of states, its states by
+   * number (a state that holds no land with the island it governs from). */
+  const areas = useMemo(() => {
     if (!data) return [];
-    const countries = Object.values(data.entities).filter((e) => e.subtype === "country" && e.bbox && isRegistryCountry(e));
+    const registry = Object.values(data.entities).filter((e) => e.subtype === "country" && e.bbox && isRegistryCountry(e));
+    const out: { key: string; title: string; island: boolean; nations: Entity[] }[] = registry.map((e) => ({ key: e.id, title: shortName(e, lang), island: false, nations: [e] }));
     const landless = Object.values(data.entities).filter((e) => e.subtype === "country" && e.bbox && holdsNoLand(e));
-    return [...countries, ...landless, ...island];
-  }, [data, island]);
-  const scopes = useMemo(() => {
-    const out: { e: Entity; depth: number }[] = [];
-    for (const n of nations) {
-      out.push({ e: n, depth: 0 });
-      for (const r of territories.filter((r) => r.ancestors?.includes(n.id))) out.push({ e: r, depth: 1 });
+    for (const r of data.manifest.regions) {
+      const root = data.entities[r.id];
+      if (!root || root.subtype === "dependency") continue;
+      const [w, s, e, n] = r.bounds;
+      const inside = (x: Entity) => !!x.center && x.center[0] >= w && x.center[0] <= e && x.center[1] >= s && x.center[1] <= n;
+      const nations = [...landless.filter((x) => x.id === root.id), ...island.filter(inside)];
+      out.push({ key: r.id, title: root.kind === "natural" ? displayName(root, lang) : t("ranovaIsland", lang), island: true, nations });
     }
     return out;
-  }, [nations, territories]);
+  }, [data, island, lang]);
+  /** Each state's first-level units (territories, provinces): China's in the order of the regions, the rest by code. */
+  const divisionsOf = useMemo(() => {
+    const out = new Map<string, Entity[]>();
+    if (!data) return out;
+    const order = new Map(data.manifest.regions.map((r, i) => [r.id, i]));
+    for (const e of Object.values(data.entities)) {
+      if (e.kind !== "division" || e.subtype !== "dependency") continue;
+      const n = e.ancestors?.find((a) => data.entities[a]?.subtype === "country");
+      if (n) out.set(n, [...(out.get(n) ?? []), e]);
+    }
+    for (const list of out.values())
+      list.sort((a, b) => (order.get(a.id) ?? 1e9) - (order.get(b.id) ?? 1e9) || (a.codes?.admin ?? "").localeCompare(b.codes?.admin ?? ""));
+    return out;
+  }, [data]);
+  /** The scope choices: each state followed by its first-level units, an island's states under its name. */
+  const scopes = useMemo(() => {
+    const out: { e: Entity; depth: number; area: string; header?: string }[] = [];
+    for (const a of areas)
+      a.nations.forEach((n, i) => {
+        out.push({ e: n, depth: 0, area: a.key, header: a.island && i === 0 ? a.title : undefined });
+        for (const r of divisionsOf.get(n.id) ?? []) out.push({ e: r, depth: 1, area: a.key });
+      });
+    return out;
+  }, [areas, divisionsOf]);
+  /** The area a state, unit or anything under them is in. */
+  const areaOf = useMemo(() => {
+    const at = new Map(scopes.map((x) => [x.e.id, x.area]));
+    return (e: Entity) => at.get(e.id) ?? e.ancestors?.map((a) => at.get(a)).find(Boolean);
+  }, [scopes]);
   const inScope = useMemo(() => {
     const under = (e?: Entity) => !!e && !!scope && (e.id === scope || !!e.ancestors?.includes(scope));
     return (e: Entity) =>
       !scope || under(e) || !!e.territories?.some((id) => under(data?.entities[id])) || !!e.via?.some((id) => under(data?.entities[id]));
   }, [scope, data]);
-  const hits = useMemo(() => (index ? index.search(query, 8, inScope) : []), [index, query, inScope]);
-  /** Cities: a territory's children, then those of the states on Ranova. */
+  const allHits = useMemo(() => (index ? index.search(query, Infinity, inScope) : []), [index, query, inScope]);
+  const hits = allHits.slice(0, MAX_HITS);
+  /** Cities: those of each state and first-level unit, in the order of the scope choices. */
   const cities = useMemo(() => {
     if (!data) return [];
-    return [...territories.filter((r) => r.subtype === "dependency"), ...island]
-      .flatMap((r) => r.children ?? [])
-      .map((id) => data.entities[id])
-      .filter((e) => e && inScope(e));
-  }, [data, territories, island, inScope]);
+    return scopes.flatMap(({ e }) => (e.children ?? []).map((id) => data.entities[id]).filter((c) => c?.kind === "division" && c.subtype === "locality" && inScope(c)));
+  }, [data, scopes, inScope]);
   /** Countries, each followed by its territories (China's territories, California). */
   const nationList = useMemo(() => scopes.map((x) => x.e).filter(inScope), [scopes, inScope]);
   const routes = useMemo(() => {
-    const out: Record<RoadGroup | RailGroup, Entity[]> = { nationalExpressway: [], territorialExpressway: [], territorialHighway: [], rail: [], maglevs: [] };
+    const out: Record<RoadGroup | RailGroup, Entity[]> = { nationalExpressway: [], territorialExpressway: [], territorialHighway: [], cityRoads: [], trunkRoads: [], secondaryRoads: [], rail: [], maglevs: [] };
     if (!data) return out;
     for (const e of Object.values(data.entities)) {
       if (e.kind !== "route" || !e.bbox || !inScope(e)) continue;
       // railways split by technology: wheeled lines (conventional and high-speed), and maglevs (open-air and
       // vacuum, the vacuum heavy-haul lines too; the wheeled heavy-haul lines are railways)
       const rail = e.network === "intercity_rail" || e.network === "freight_rail";
-      const g = rail ? (e.maglev || (e.network === "freight_rail" && !e.conventional) ? "maglevs" : "rail") : ROAD_GROUPS.find((k) => (ROAD_NETWORKS[k] as readonly string[]).includes(e.network ?? ""));
+      // on an island of states: the highways are trunk roads, and the numbered branches with a card secondary roads
+      const g = rail
+        ? e.maglev || (e.network === "freight_rail" && !e.conventional) ? "maglevs" : "rail"
+        : onIsland(e) && e.network === "territorial_highway"
+          ? "trunkRoads"
+          : e.network === "municipal_road"
+            ? e.ref && e.notes ? (onIsland(e) ? "secondaryRoads" : "cityRoads") : undefined
+            : NETWORK_GROUPS.find((k) => (ROAD_NETWORKS[k] as readonly string[]).includes(e.network ?? ""));
       if (g) out[g].push(e);
     }
     for (const g of ROAD_GROUPS) out[g].sort(byRef);
@@ -142,9 +215,9 @@ export function SearchBox() {
   /** Wonders by territory (those between two territories last), then landforms, places and lines. */
   const wonders = useMemo(() => {
     if (!data) return [];
-    // a generated region is a territory, or Ranova with every state on it
-    const islandIds = new Set(island.map((s) => s.id));
-    const owns = (r: Entity, id: string) => id === r.id || (r.subtype !== "dependency" && islandIds.has(id));
+    // a generated region is a territory, or an island with every state on it
+    const states = new Map(areas.map((a) => [a.key, new Set(a.nations.map((n) => n.id))]));
+    const owns = (r: Entity, id: string) => id === r.id || (r.subtype !== "dependency" && !!states.get(r.id)?.has(id));
     const home = (e: Entity) => {
       const own = territories.filter(
         (r) => e.ancestors?.some((a) => owns(r, a)) || e.territories?.some((a) => owns(r, a)) || e.via?.some((v) => data.entities[v]?.ancestors?.some((a) => owns(r, a))),
@@ -155,7 +228,7 @@ export function SearchBox() {
     return Object.values(data.entities)
       .filter((e) => e.wonder && e.bbox && inScope(e))
       .sort((a, b) => rank(a) - rank(b));
-  }, [data, territories, island, inScope]);
+  }, [data, territories, areas, inScope]);
   /** Parties standing in the scope, most seats in its parliaments first, then in every parliament. */
   const partyList = useMemo(() => {
     if (!data) return [];
@@ -183,15 +256,29 @@ export function SearchBox() {
     const sub = (key: string, title: string, list: Entity[], right?: (e: Entity) => string | undefined): ExploreSub[] =>
       list.length ? [{ key, title, rows: list.map((e) => ({ e, right: right?.(e) })) }] : [];
     const length = (e: Entity) => km(e.stats?.length_km);
-    const depth = new Map(scopes.map((x) => [x.e.id, x.depth]));
-    parts.nations = [
-      ...sub("countries", t("exploreCountries", lang), nationList.filter((e) => !depth.get(e.id))),
-      ...sub("territories", t("exploreTerritories", lang), nationList.filter((e) => depth.get(e.id))),
-    ];
-    parts.cities = flat(cities.map((e) => ({ e })));
+    // states and their units, and cities, under China, the United States and each island
+    const byArea = (list: Entity[]) => areas.flatMap((a) => sub(a.key, a.title, list.filter((e) => areaOf(e) === a.key)));
+    parts.nations = byArea(nationList);
+    parts.cities = byArea(cities);
     parts.wonders = flat(wonders.map((e) => ({ e })));
     parts.parties = flat(partyList.map((p) => ({ e: p.e, right: `${p.seats} ${t("seatsUnit", lang)}` })));
     parts.roads = ROAD_GROUPS.flatMap((g) => sub(g, t(g, lang), routes[g], length));
+    // organisations by kind, each under the state it is based in
+    const stateOf = (e: Entity) => e.ancestors?.map((a) => data.entities[a]).find((a) => a?.subtype === "country");
+    const stateAt = new Map(scopes.map((x, i) => [x.e.id, i]));
+    parts.organizations = EXPLORE.organizations.flatMap((k) =>
+      sub(
+        k,
+        SUB_TITLES[k][lang],
+        Object.values(data.entities)
+          .filter((e) => e.kind === "organization" && e.subtype === k && inScope(e))
+          .sort((a, b) => (stateAt.get(stateOf(a)?.id ?? "") ?? 1e9) - (stateAt.get(stateOf(b)?.id ?? "") ?? 1e9) || displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")),
+        (e) => {
+          const s = stateOf(e);
+          return s ? shortName(s, lang) : undefined;
+        },
+      ),
+    );
     // blocs: those with a member in the scope
     parts.blocs = flat(
       Object.values(data.entities)
@@ -211,16 +298,20 @@ export function SearchBox() {
       ...sub("maglevs", t("exploreMaglev", lang), routes.maglevs, length),
       ...sub("metro", t("exploreMetro", lang), metro, length),
     ];
-    const of = (subtype: string) => all.filter((e) => e.subtype === subtype);
-    parts.mountains = [
-      ...sub("ranges", t("ranges", lang), of("mountain_range").sort((a, b) => (b.stats?.elev_max_m ?? 0) - (a.stats?.elev_max_m ?? 0)), (e) => m(e.stats?.elev_max_m)),
-      ...sub("peaks", t("peaks", lang), of("peak").sort((a, b) => (b.stats?.elevation_m ?? 0) - (a.stats?.elevation_m ?? 0)), (e) => m(e.stats?.elevation_m)),
-    ];
-    parts.waters = [
-      ...sub("rivers", t("rivers", lang), of("river").sort((a, b) => (b.stats?.length_km ?? 0) - (a.stats?.length_km ?? 0)), length),
-      ...sub("lakes", t("lakes", lang), of("lake").sort((a, b) => (b.stats?.area_km2_mapped ?? 0) - (a.stats?.area_km2_mapped ?? 0)),
-        (e) => (e.stats?.area_km2_mapped ? `${formatNumber(e.stats.area_km2_mapped, lang, 0)} km²` : undefined)),
-    ];
+    const of = (subtype: string) => all.filter((e) => e.kind === "natural" && e.subtype === subtype);
+    // each natural feature's figure: its area, else its length, else its height
+    const figure = (e: Entity): [number, string | undefined] => {
+      const s = e.stats ?? {};
+      if (BY_AREA.has(e.subtype ?? "") && s.area_km2_mapped) return [s.area_km2_mapped, `${formatNumber(s.area_km2_mapped, lang, 0)} km²`];
+      if (s.length_km) return [s.length_km, km(s.length_km)];
+      const h = s.elevation_m ?? s.elev_max_m;
+      if (h) return [h, m(h)];
+      return [0, undefined];
+    };
+    for (const g of NATURAL_GROUPS)
+      parts[g] = EXPLORE.natural[g].flatMap((k) =>
+        sub(k, SUB_TITLES[k][lang], of(k).sort((a, b) => figure(b)[0] - figure(a)[0] || displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")), (e) => figure(e)[1]),
+      );
     // airports and military sites under the territory or state they are in, in the order of the nations list
     const regionAt = new Map(nationList.map((n, i) => [n.id, i]));
     const regionOf = (e: Entity) => e.ancestors?.find((a) => regionAt.has(a));
@@ -238,13 +329,13 @@ export function SearchBox() {
       const c = e.ancestors?.map((a) => data.entities[a]).find((a) => a?.subtype === "locality");
       return c ? displayName(c, lang) : undefined;
     };
-    parts.airports = byRegion(of("airport").sort((a, b) => displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")), cityName);
+    parts.airports = byRegion(all.filter((e) => e.subtype === "airport").sort((a, b) => displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")), cityName);
     parts.military = byRegion(
       all.filter((e) => MILITARY_SUBTYPES.has(e.subtype ?? "")).sort((a, b) => (a.subtype ?? "").localeCompare(b.subtype ?? "") || displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")),
       (e) => kindLabel(e, lang),
     );
     return parts;
-  }, [data, inScope, scope, lang, scopes, nationList, cities, wonders, partyList, routes]);
+  }, [data, inScope, scope, lang, scopes, areas, areaOf, nationList, cities, wonders, partyList, routes]);
   /** Which groups and subgroups are open, by key (`group`, or `group:sub`); every one starts folded. */
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const toggle = (key: string, open?: boolean) => setExpanded((x) => ({ ...x, [key]: open ?? !x[key] }));
@@ -395,10 +486,11 @@ export function SearchBox() {
                 transition={{ duration: 0.14, ease: "easeOut" }}
                 className="glass scrollbar-thin absolute top-11 left-0 z-30 max-h-[min(60dvh,480px)] min-w-52 origin-top-left overflow-y-auto rounded-xl p-1"
               >
-                {[{ e: null, depth: 0 }, ...scopes].map(({ e, depth }) => {
+                {[{ e: null, depth: 0, header: undefined }, ...scopes].map(({ e, depth, header }) => {
                   const id = e?.id ?? null;
                   return (
                     <li key={id ?? "all"} role="option" aria-selected={scope === id}>
+                      {header && <div className="px-2.5 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-faint uppercase">{header}</div>}
                       <button
                         onMouseDown={(ev) => ev.preventDefault()}
                         onClick={() => {
@@ -513,6 +605,9 @@ export function SearchBox() {
                       </li>
                     );
                   })}
+                  {allHits.length > hits.length && (
+                    <li className="px-3 py-2 text-center text-[12px] text-faint">{t("moreResults", lang).replace("{n}", String(allHits.length - hits.length))}</li>
+                  )}
                 </ul>
               ) : (
                 <p className="px-3 py-4 text-center text-[13px] text-muted">{t("noResults", lang)}</p>
@@ -539,7 +634,7 @@ export function SearchBox() {
                             onClick={() => choose(e.id)}
                             className={clsx("flex min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] text-ink hover:bg-hover", active && "bg-hover")}
                           >
-                            {g === "nations" || g === "cities" || g === "parties" ? (
+                            {g === "nations" || g === "cities" || g === "parties" || (g === "organizations" && hasEmblem(e)) ? (
                               <Emblem entity={flagOf} size={20} className="shrink-0" />
                             ) : g === "wonders" ? (
                               <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-violet-500">
@@ -556,13 +651,17 @@ export function SearchBox() {
                               <span className="flex w-9 shrink-0 justify-center">
                                 <span className="h-1.5 w-6 rounded-full" style={{ background: accent }} />
                               </span>
-                            ) : g === "mountains" || g === "waters" || g === "airports" || g === "military" ? (
+                            ) : g === "organizations" || NATURAL_GROUPS.includes(g as NaturalGroup) || g === "airports" || g === "military" ? (
                               <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-hover text-muted">
                                 <EntityIcon entity={e} className="size-3.5" />
                               </span>
                             ) : (
                               <span className="flex w-9 shrink-0 justify-center">
-                                <RouteShield entity={e} height={key === "roads:nationalExpressway" ? 20 : 22} />
+                                {hasShield(e) ? (
+                                  <RouteShield entity={e} height={key === "roads:nationalExpressway" ? 20 : 22} />
+                                ) : (
+                                  <span className="rounded border border-line px-1 text-[10px] font-medium whitespace-nowrap text-muted">{e.ref}</span>
+                                )}
                               </span>
                             )}
                             {g === "wonders" ? (

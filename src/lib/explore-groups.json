@@ -1,0 +1,11 @@
+{
+  "_comment": "What the search box's explore list shows, read by the app (SearchBox) and checked by pipeline/verify.py: every natural feature's subtype is in one group, and every subtype a military group names exists.",
+  "natural": {
+    "mountains": ["mountain_range", "peak"],
+    "waters": ["river", "lake"],
+    "coasts": ["island", "archipelago", "bay", "fjord", "strait", "estuary", "cape"],
+    "landforms": ["glacier", "volcano", "plateau", "ridge", "pass"]
+  },
+  "military": ["military_base", "air_base", "naval_base", "missile_site", "patrol_base", "depot"],
+  "organizations": ["union", "business", "religious", "media", "ngo", "armed"]
+}
