@@ -8,10 +8,10 @@ export interface LayerToggles {
   terrain: boolean;
   landcover: boolean;
   choropleth: boolean;
-  boundaries: boolean;
-  /** With boundaries on: city boundaries as well as national and provincial ones. */
+  /** Boundaries, each level on its own: national borders, provincial lines, city lines and district lines. */
+  nationLines: boolean;
+  provinceLines: boolean;
   cityLines: boolean;
-  /** With boundaries and cityLines on: district boundaries as well, at every zoom. */
   districtLines: boolean;
   nationalExpressway: boolean;
   territorialExpressway: boolean;
@@ -136,7 +136,8 @@ const DEFAULT_LAYERS: LayerToggles = {
   terrain: false,
   landcover: true,
   choropleth: false,
-  boundaries: true,
+  nationLines: true,
+  provinceLines: true,
   cityLines: true,
   districtLines: true,
   nationalExpressway: true,
@@ -148,6 +149,13 @@ const DEFAULT_LAYERS: LayerToggles = {
   buildings: true,
   skyways: true,
 };
+/** Settings saved before the boundary levels had a switch each (one switch and a level, city lines needing it on,
+ * district lines needing both) become the four switches they showed. */
+function migrateLines(l: LayerToggles & { boundaries?: boolean }): LayerToggles {
+  if (l.boundaries === undefined) return l;
+  const { boundaries, ...rest } = l;
+  return { ...rest, nationLines: boundaries, provinceLines: boundaries, cityLines: boundaries && rest.cityLines, districtLines: boundaries && rest.cityLines && rest.districtLines };
+}
 const DEFAULT_DISPLAY: DisplayToggles = { legend: false, scalePosition: false, zoomButtons: false };
 
 export const useAtlas = create<AtlasState>((set) => ({
@@ -159,7 +167,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   selectedId: initial.sel ?? null,
   selectionNonce: 0,
   fitSelection: true,
-  layers: readStored(STORAGE.layers, DEFAULT_LAYERS),
+  layers: migrateLines(readStored(STORAGE.layers, DEFAULT_LAYERS)),
   display: readStored(STORAGE.display, DEFAULT_DISPLAY),
   route: { from: null, to: null },
   measure: null,

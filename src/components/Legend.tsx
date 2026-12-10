@@ -129,10 +129,10 @@ function LegendBody({ m, layers, lang }: { m: MapTheme; layers: LayerToggles; la
         <Heading>{t("places", lang)}</Heading>
         <ul className="space-y-0.5">
           <Row label={t("city", lang)} swatch={<span className="size-2.5 rounded-full" style={{ background: m.cityDot.fill, boxShadow: `0 0 0 1.5px ${m.cityDot.stroke}` }} />} />
-          {layers.boundaries && <Row label={t("boundaryNation", lang)} swatch={<LineSwatch color={m.label.text} casing={m.label.halo} width={2.4} />} />}
-          {layers.boundaries && <Row label={t("boundaryProvince", lang)} swatch={<LineSwatch color={m.label.territory} width={1.6} dash="8 2.5 1.3 2.5" />} />}
-          {layers.boundaries && layers.cityLines && <Row label={t("boundaryCity", lang)} swatch={<LineSwatch color={m.cityLine.color} width={1.1} />} />}
-          {layers.boundaries && layers.cityLines && layers.districtLines && <Row label={t("boundaryDistrict", lang)} swatch={<LineSwatch color={m.districtLine.color} width={1.4} dash="0.1 3.4" />} />}
+          {layers.nationLines && <Row label={t("boundaryNation", lang)} swatch={<LineSwatch color={m.label.text} casing={m.label.halo} width={2.4} />} />}
+          {layers.provinceLines && <Row label={t("boundaryProvince", lang)} swatch={<LineSwatch color={m.label.territory} width={1.6} dash="8 2.5 1.3 2.5" />} />}
+          {layers.cityLines && <Row label={t("boundaryCity", lang)} swatch={<LineSwatch color={m.cityLine.color} width={1.1} />} />}
+          {layers.districtLines && <Row label={t("boundaryDistrict", lang)} swatch={<LineSwatch color={m.districtLine.color} width={1.4} dash="0.1 3.4" />} />}
         </ul>
       </section>
       {layers.landcover && (

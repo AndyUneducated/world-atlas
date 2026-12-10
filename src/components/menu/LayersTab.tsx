@@ -9,7 +9,7 @@ import { Switch } from "../Switch";
 const GROUPS: { title: StringKey; keys: (keyof LayerToggles)[]; cards?: boolean }[] = [
   { title: "roads", keys: ["nationalExpressway", "territorialExpressway", "territorialHighway", "cityRoads"], cards: true },
   { title: "transit", keys: ["railways", "metro"], cards: true },
-  { title: "mapDetails", keys: ["terrain", "landcover", "buildings", "skyways", "boundaries", "choropleth"], cards: true },
+  { title: "mapDetails", keys: ["terrain", "landcover", "buildings", "skyways", "choropleth", "nationLines"], cards: true },
 ];
 
 const bar = (background: string, height = 5): CSSProperties => ({ background, height, top: `calc(50% - ${height / 2}px)` });
@@ -44,7 +44,8 @@ function swatch(k: keyof LayerToggles, m: MapTheme, layers: LayerToggles): CSSPr
     }
     case "skyways":
       return bar(`repeating-linear-gradient(90deg, ${m.skyway} 0 6px, transparent 6px 9px)`, 3);
-    case "boundaries":
+    case "nationLines":
+    case "provinceLines":
     case "districtLines":
     case "cityLines":
       return {
@@ -79,46 +80,44 @@ export function LayersTab() {
       <Check className="size-2" strokeWidth={4} />
     </span>
   );
-  /** Boundaries tile: the tile toggles the layer; its two-way switch picks city or district detail (and turns the layer on). */
+  /** Boundaries: one tile across the grid with a switch for each level (national, provincial, city, district), any of
+   * them on together; the tile itself turns all of them off, or back to national and provincial. */
+  const LINES = [
+    ["nationLines", "lineNation"],
+    ["provinceLines", "lineProvince"],
+    ["cityLines", "lineCity"],
+    ["districtLines", "lineDistrict"],
+  ] as const;
   const boundariesTile = () => {
-    const on = layers.boundaries;
-    const level = !layers.cityLines ? 0 : layers.districtLines ? 2 : 1;
-    const pick = (to: number) => {
-      if (layers.cityLines !== to >= 1) toggleLayer("cityLines");
-      if (layers.districtLines !== to >= 2) toggleLayer("districtLines");
-      if (!on) toggleLayer("boundaries");
+    const on = LINES.some(([k]) => layers[k]);
+    const all = () => {
+      for (const [k] of LINES) if (layers[k] !== (!on && (k === "nationLines" || k === "provinceLines"))) toggleLayer(k);
     };
     return (
       <div
         key="boundaries"
-        className={clsx("relative flex min-w-0 items-center gap-2 rounded-xl p-1.5 ring-1 transition-colors", on ? "bg-accent-soft ring-accent/35" : "ring-line hover:bg-hover")}
+        className={clsx("relative col-span-2 flex min-w-0 items-center gap-2 rounded-xl p-1.5 ring-1 transition-colors", on ? "bg-accent-soft ring-accent/35" : "ring-line hover:bg-hover")}
       >
-        <button onClick={() => toggleLayer("boundaries")} aria-pressed={on} aria-label={t("boundaries", lang)} className="absolute inset-0 rounded-xl" />
+        <button onClick={all} aria-pressed={on} aria-label={t("boundaries", lang)} className="absolute inset-0 rounded-xl" />
         <span className="pointer-events-none relative shrink-0">
-          {thumb("boundaries", "size-8")}
+          {thumb(on ? "nationLines" : "provinceLines", "size-8")}
           {tick(on)}
         </span>
-        <span className="pointer-events-none relative min-w-0 flex-1">
-          <span className={clsx("block truncate text-[12px] leading-tight", on ? "font-medium text-ink" : "text-muted")}>{t("boundaries", lang)}</span>
-          <span role="radiogroup" aria-label={t("boundaryLevel", lang)} className={clsx("pointer-events-auto mt-1 inline-flex rounded-md bg-hover p-0.5 transition-opacity", !on && "opacity-60")}>
-            {[0, 1, 2].map((to) => {
-              const checked = level === to;
-              return (
-                <button
-                  key={to}
-                  role="radio"
-                  aria-checked={checked}
-                  onClick={() => pick(to)}
-                  className={clsx(
-                    "whitespace-nowrap rounded-[5px] px-1 py-px text-[10.5px] leading-4 transition-colors",
-                    checked ? "bg-panel-solid font-medium text-ink shadow-sm" : "text-muted hover:text-ink",
-                  )}
-                >
-                  {t((["levelProvince", "levelCity", "levelDistrict"] as const)[to], lang)}
-                </button>
-              );
-            })}
-          </span>
+        <span className={clsx("pointer-events-none relative shrink-0 text-[12px] leading-tight", on ? "font-medium text-ink" : "text-muted")}>{t("boundaries", lang)}</span>
+        <span role="group" aria-label={t("boundaries", lang)} className="pointer-events-auto relative ml-auto inline-flex rounded-md bg-hover p-0.5">
+          {LINES.map(([k, label]) => (
+            <button
+              key={k}
+              aria-pressed={layers[k]}
+              onClick={() => toggleLayer(k)}
+              className={clsx(
+                "whitespace-nowrap rounded-[5px] px-1.5 py-px text-[10.5px] leading-4 transition-colors",
+                layers[k] ? "bg-panel-solid font-medium text-ink shadow-sm" : "text-muted hover:text-ink",
+              )}
+            >
+              {t(label, lang)}
+            </button>
+          ))}
         </span>
       </div>
     );
@@ -132,7 +131,7 @@ export function LayersTab() {
           {group.cards ? (
             <div className="grid grid-cols-2 gap-1.5 px-1 pb-1">
               {group.keys.map((k) =>
-                k === "boundaries" ? (
+                k === "nationLines" ? (
                   boundariesTile()
                 ) : (
                   <button

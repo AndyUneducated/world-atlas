@@ -368,7 +368,7 @@ export function buildStyle(opts: {
       type: "line",
       source: "divisions",
       filter: isSubtype("borough"),
-      layout: { visibility: visible(layers.boundaries && layers.cityLines && layers.districtLines), "line-join": "round", "line-cap": "round" },
+      layout: { visibility: visible(layers.districtLines), "line-join": "round", "line-cap": "round" },
       // the finest line: dotted
       paint: {
         "line-color": m.districtLine.color,
@@ -385,7 +385,7 @@ export function buildStyle(opts: {
       type: "line",
       source: "divisions",
       filter: isSubtype("locality"),
-      layout: { visibility: visible(layers.boundaries && layers.cityLines), "line-join": "round" },
+      layout: { visibility: visible(layers.cityLines), "line-join": "round" },
       paint: { "line-color": m.cityLine.glow, "line-width": 4, "line-blur": 4 },
     });
   }
@@ -394,7 +394,7 @@ export function buildStyle(opts: {
     type: "line",
     source: "divisions",
     filter: isSubtype("locality"),
-    layout: { visibility: visible(layers.boundaries && layers.cityLines), "line-join": "round" },
+    layout: { visibility: visible(layers.cityLines), "line-join": "round" },
     paint: {
       "line-color": m.cityLine.color,
       "line-width": ["interpolate", ["linear"], ["zoom"], 5, m.cityLine.width * 0.6, 10, m.cityLine.width * 1.8],
@@ -407,7 +407,7 @@ export function buildStyle(opts: {
     type: "line",
     source: "divisions",
     filter: ["all", isSubtype("dependency"), ["==", ["get", "rank"], 1]],
-    layout: { visibility: visible(layers.boundaries), "line-join": "round" },
+    layout: { visibility: visible(layers.provinceLines), "line-join": "round" },
     // covers the city line beneath, so the provincial line's gaps show the land and not a city's line
     paint: { "line-color": m.land, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 3, 10, 6] },
   });
@@ -416,7 +416,7 @@ export function buildStyle(opts: {
     type: "line",
     source: "divisions",
     filter: ["all", isSubtype("dependency"), ["==", ["get", "rank"], 1]],
-    layout: { visibility: visible(layers.boundaries), "line-join": "round" },
+    layout: { visibility: visible(layers.provinceLines), "line-join": "round" },
     paint: {
       "line-color": m.label.text,
       "line-opacity": 0.7,
@@ -432,7 +432,7 @@ export function buildStyle(opts: {
       type: "line",
       source: "divisions",
       filter: isState,
-      layout: { visibility: visible(layers.boundaries), "line-join": "round" },
+      layout: { visibility: visible(layers.nationLines), "line-join": "round" },
       paint: {
         "line-color": m.label.halo,
         "line-opacity": 0.55,
@@ -445,7 +445,7 @@ export function buildStyle(opts: {
       type: "line",
       source: "divisions",
       filter: isState,
-      layout: { visibility: visible(layers.boundaries), "line-join": "round" },
+      layout: { visibility: visible(layers.nationLines), "line-join": "round" },
       paint: {
         "line-color": m.label.text,
         "line-opacity": 0.8,
