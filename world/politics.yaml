@@ -142,6 +142,17 @@ legislatures:
     reserved_city_share: 0.25
     threshold: 0.03
     turnout: 0.66
+    chambers:
+    - names: {zh: 原住民院, en: Indigenous Chamber}
+      seats: 15
+      basis: delegated
+      powers: {zh: "涉及原住民土地、狩猎和捕鱼权、塔夫鲁纳克语和圣地的法案须经原住民院同意，原住民院可以否决；其他法案只能提出意见。", en: "Bills touching Indigenous land, hunting and fishing rights, the Tavrunaq language or sacred sites need its consent and it may veto them; on other bills it may only give its opinion."}
+      groups:
+      - {names: {zh: 塔夫鲁利特长老议事会代表, en: Delegates of the Tavrulit Elders' Council}, seats: 6, color: '#5B7F95'}
+      - {names: {zh: 基卢克图阿尔各村社代表, en: Delegates of the Kiluktuar villages}, seats: 5, color: '#8C6D46'}
+      - {names: {zh: 城市原住民协会代表, en: Delegates of the urban Indigenous associations}, seats: 4, color: '#A3A86B'}
+      notes: {zh: "代表由两个原住民自治区的长老议事会和村社大会推举，城市里的塔夫鲁利特人由原住民协会推举，任期五年，不按政党组团。", en: "Delegates are put forward by the elders' councils and village meetings of the two Indigenous regions, and those for the Tavrulit of the cities by their associations, for five years; they sit by community, not by party."}
+    relations: {zh: "领地议会是立法机关，政府只向它负责；原住民院对涉及原住民权利的法案有否决权，被否决的法案须由两院联合委员会重新协商，三年内不得原样再提。", en: "The Territorial Assembly makes the law and the government answers to it alone; the Indigenous Chamber can veto bills touching Indigenous rights, and a vetoed bill goes to a joint committee of both houses and may not come back unchanged for three years."}
     governor: { zh: 总督, en: Governor }
     governor_name: { zh: 叶静宜, en: Ye Jingyi }  # appointed by the central government
     premier: { zh: 总理, en: Premier }
@@ -267,6 +278,7 @@ legislatures:
       names: { zh: 加利福尼亚州参议院, en: California State Senate }
       seats: 40
       speaker: { zh: 临时议长, en: President pro Tempore }
+    relations: {zh: "两院权力相同：法案须经两院以相同文本通过，文本不一致时由两院各派议员组成协商委员会拟出折中文本，再交两院表决。", en: "The two houses have equal powers: a bill must pass both in the same words, and when their texts differ a conference committee of members from each drafts a compromise for both to vote on."}
     turnout: 0.5
     governor: { zh: 州长, en: Governor }
     minority: { zh: 少数党领袖, en: Minority Leader }
@@ -325,6 +337,15 @@ legislatures:
   # how they come to office), and without one the premier is head of state too.
   div_mj41d0:  # M1
     names: {"zh": "联邦议会", "en": "Federal Assembly"}
+    chambers:
+    - names: {zh: 联邦院, en: Federal Council}
+      sits: 联邦议会
+      seats: 35
+      basis: delegated
+      quota: {div_qnzksj: 6, div_cwevsp: 4, div_gjh4td: 4, div_wzx2kn: 3, div_0b42e0: 3, div_6py47w: 3, div_7kqjx0: 3, div_z0k237: 3, div_6kfbjm: 3, div_bhwdjs: 3}
+      powers: {zh: "涉及各市权限、税收分成和宪法的法案须经联邦院同意；其他法案联邦院可以提出异议，联邦议会以过半数再次通过即可推翻。", en: "Bills touching the cities' powers, the sharing of taxes or the constitution need its consent; to other bills it may object, and the Federal Assembly overrides it by passing them again by a majority of its members."}
+      notes: {zh: "各市政府派出代表团，首都 6 票，瓦凡博和塔马塔各 4 票，其余各市 3 票，代表团按市政府的意见统一投票。", en: "Each city government sends a delegation: six votes for the capital, four each for Vavambo and Tamata and three for each other city, each delegation voting as one on its government's instructions."}
+    relations: {zh: "联邦议会是立法机关，政府只向它负责；联邦院由各市政府的代表团组成，对涉及各市的法案有否决权，两院意见不同时由调解委员会协商。", en: "The Federal Assembly makes the law and the government answers to it alone; the Federal Council, made of the city governments' delegations, can veto bills that touch the cities, and a mediation committee settles disagreements between the two."}
     system: "mmp"
     executive: "elected"
     seats: 151
@@ -386,6 +407,18 @@ legislatures:
     ministries: {"external": {"zh": "外交部", "en": "Ministry of Foreign Affairs"}, "finance": {"zh": "财政部", "en": "Ministry of Finance"}, "justice": {"zh": "司法部", "en": "Ministry of Justice"}, "security": {"zh": "国防部", "en": "Ministry of Defence"}, "education": {"zh": "教育部", "en": "Ministry of Education"}, "transport": {"zh": "交通与港口部", "en": "Ministry of Transport and Ports"}, "construction": {"zh": "投资与开发部", "en": "Ministry of Investment and Development"}, "civil": {"zh": "内政部", "en": "Ministry of the Interior"}, "labour": {"zh": "劳动部", "en": "Ministry of Labour"}, "health": {"zh": "卫生部", "en": "Ministry of Health"}, "environment": {"zh": "环境部", "en": "Ministry of the Environment"}}
   div_78xf6t:  # N2
     names: {"zh": "王国议会", "en": "Parliament of the Kingdom"}
+    chambers:
+    - names: {zh: 贵族院, en: House of Peers}
+      sits: 王国议会
+      seats: 40
+      basis: mixed
+      powers: {zh: "可以修改或把法案推迟一年，但不能否决；预算案不经贵族院。", en: "It may amend a bill or hold it back for a year but cannot veto it, and the budget does not go to it."}
+      groups:
+      - {names: {zh: 世袭贵族, en: Hereditary peers}, seats: 20, color: '#5E3A7A'}
+      - {names: {zh: 终身议员, en: Life peers}, seats: 14, color: '#8C7AA8'}
+      - {names: {zh: 王国教会主教, en: Bishops of the Church of the Kingdom}, seats: 6, color: '#C9B458'}
+      notes: {zh: "世袭贵族在旧贵族家族中互选 20 人；终身议员由国王依首相提名任命，多是退休的法官、将军和学者；王国教会的六位主教是当然议员。", en: "Twenty hereditary peers are elected by the old noble families from among themselves; life peers are appointed by the King on the Prime Minister's advice, mostly retired judges, generals and scholars; the six bishops of the Church of the Kingdom sit by right."}
+    relations: {zh: "王国议会是立法机关，首相向它负责；贵族院只能修改或推迟法案，王国议会第二年再次通过的法案即使贵族院反对也成为法律。", en: "The Parliament of the Kingdom makes the law and the Prime Minister answers to it; the House of Peers can only amend or delay, and a bill the Parliament passes again the next year becomes law even against the Peers."}
     system: "pr_regional"
     seats: 51
     turnout: 0.74
@@ -666,6 +699,63 @@ councils:
     basis: {zh: 由两国联合委员会任命, en: "Appointed by the two countries' Joint Commission"}
     notes: {zh: 城市由联合委员会任命的共管行政署管理。城里唯一的民选机构是二十四个街区理事会，每个九席，每三年由两种护照的成年居民一起选出，只有咨询权；最近一次选举中，以个人名义参选、印着湖鸥的本地人党党员赢得二百一十六席中的约六十席，瓦尼亚岸公民名单约五十五席，卡斯特里亚籍居民团结会约四十五席，湖港劳动者联盟约三十五席。, en: "The city is run by the Condominium Administration, appointed by the Joint Commission. Its only elected bodies are the twenty-four quarter councils of nine seats each, chosen every three years by adult residents of both passports and only advisory; at the last election members of the Locals' Party standing as individuals under the lake-gull sign won about sixty of the 216 seats, the Vanian Shore list about fifty-five, the Solidarity of Kastrian Residents about forty-five and the Lake Port Workers' League about thirty-five."}
   # <<< vedra
+
+units:
+  # >>> vedra (M182): the government and assembly of each first-level unit of a state, keyed by the state; a unit's
+  # local entry replaces what it names. An elected assembly's seats follow its cities' council votes, and its
+  # government the state's council order (councils:); an appointed unit has only its head.
+  div_mxk885:  # 瓦尼亚
+    names: {zh: 省议会, en: Provincial Assembly}
+    head: {zh: 省长, en: Governor}
+    speaker: {zh: 省议会议长, en: Speaker of the Provincial Assembly}
+    notes: {zh: "省议会按比例代表制选举，任期四年，管教育、警察、医院、地方道路和省税；省长由议会多数选出，领导省政府。省政府派代表团出席联邦参议院，代表团按省政府的意见统一投票。", en: "The provincial assembly is elected by proportional representation for four years and runs schools, the police, hospitals, local roads and provincial taxes; the governor is chosen by its majority and leads the provincial government, which sends the province's delegation to the Federal Senate, where it votes as one on the government's instructions."}
+    local:
+      div_4z3f6y:  # 阿尔沙韦提
+        names: {zh: 自治区议会, en: Autonomous Assembly}
+        head: {zh: 自治区主席, en: President of the Autonomous Region}
+        speaker: {zh: 自治区议会议长, en: Speaker of the Autonomous Assembly}
+        notes: {zh: "自治区议会按比例代表制选举，任期四年，除省级权力外还管阿尔沙韦提语、双语学校、圣火节等宗教节日和山地牧场；自治区主席由议会多数选出。自治法的修改须经自治区议会同意，联邦不能单方面改动。", en: "The Autonomous Assembly is elected by proportional representation for four years; beyond a province's powers it has the Arshaveti language, the bilingual schools, the Hearth Festival and other holy days and the mountain pastures. The president of the region is chosen by its majority, and the autonomy statute can be changed only with the assembly's consent, never by the federation alone."}
+      div_wmwqa0:  # 卡梅尼群岛
+        names: {zh: 群岛议会, en: Island Assembly}
+        head: {zh: 群岛首席执政官, en: Chief Executive of the Isles}
+        speaker: {zh: 群岛议会议长, en: Speaker of the Island Assembly}
+        notes: {zh: "群岛议会按比例代表制选举，任期四年，管渔业配额、港口收入、海事法院和岛上的税；首席执政官由议会多数选出。群岛加入联邦时保留的特权写在自治法里，修改须经群岛议会同意。", en: "The Island Assembly is elected by proportional representation for four years and runs the fishing quotas, the port revenue, the maritime court and the islands' taxes; the Chief Executive is chosen by its majority. The privileges the isles kept when they joined the federation are written into the autonomy statute, which can be changed only with the assembly's consent."}
+      div_2s5x7j:  # 布拉什科
+        appointed: true
+        names: {zh: 布拉什科共和国政府（事实政权）, en: Government of the Republic of Brashko (de facto)}
+        head: {zh: 共和国总统, en: President of the Republic}
+        basis: {zh: 由自称的布拉什科共和国选举产生，瓦尼亚联邦和联合国都不承认, en: "Chosen in the self-proclaimed Republic of Brashko; recognised by neither the Vanian federation nor the United Nations"}
+        notes: {zh: "省议会宣布独立以后，联邦法律下的省政府和省议会停止运作。今天的布拉什科由自称的共和国总统和共和国议会管理，只有卡斯特里亚承认它；联邦参议院里布拉什科的三票一直空着。", en: "Since the provincial assembly declared independence, the provincial government and assembly under federal law have stopped working. Brashko is run by the president and the parliament of the self-proclaimed republic, which only Kastria recognises, and Brashko's three votes in the Federal Senate have stood empty ever since."}
+      div_g113sd:  # 南塔拉什
+        appointed: true
+        names: {zh: 殖民地总督府, en: Governor's Office of the Colony}
+        head: {zh: 总督, en: Governor}
+        basis: {zh: 由联邦总统任命, en: Appointed by the federal president}
+        notes: {zh: "殖民地由联邦任命的总督管理。殖民地议会只能就预算和条例提出意见，议员一部分由总督任命，一部分由岛民选出；十几年前民选的岛民议员集体退出，如今开会的大多是任命的议员和商人代表。殖民地在联邦参议院的票一直空着。实际上岛上的大部分村庄和佐瓦里老城由各街区居民大会推举的人民委员会管理，总督府的政令出了港区就很少有人执行。", en: "The colony is run by a governor appointed by the federation. Its Colonial Council may only advise on the budget and ordinances, its members partly named by the governor and partly elected by the islanders; the elected islanders walked out together more than ten years ago, and those who sit now are mostly appointees and merchants. The colony's votes in the Federal Senate have stood empty ever since. In practice most of the villages and the old town of Zovari are run by People's Councils chosen by neighbourhood assemblies, and the governor's orders are seldom carried out beyond the port."}
+      div_5ztd7v:  # 托尔卡
+        appointed: true
+        names: {zh: 戒严区联邦特派专员公署, en: Office of the Federal Commissioner for the Martial Law Zone}
+        head: {zh: 联邦特派专员, en: Federal Commissioner}
+        basis: {zh: 由联邦政府任命, en: Appointed by the federal government}
+        notes: {zh: "托尔卡的自治区议会由区内居民选举，但通过的条例要经联邦任命的官员批准才能生效。戒严以来，民政权力归联邦特派专员，山区的选民大多无法投票，议会只能在白天开会；自治区在联邦参议院的代表团也由专员公署指派。部落长老会可以向专员请愿，但没有决定权。", en: "Torka's Autonomous Assembly is elected by the region's people, but its ordinances take effect only once an official appointed by the federation approves them. Since martial law the Federal Commissioner has held civil power, most voters in the mountains cannot vote and the assembly may sit only by day; the commissioner's office also names the region's delegation to the Federal Senate. The tribal councils of elders may petition the commissioner but decide nothing."}
+      div_sajfdg:  # 下谷
+        appointed: true
+        names: {zh: 下谷军政署, en: Lower Valley Military Administration}
+        head: {zh: 军政长官, en: Military Administrator}
+        basis: {zh: 由联邦国防部任命, en: Appointed by the federal Ministry of Defence}
+        notes: {zh: "占领区不设民选机构，由联邦国防部任命的军政长官管理，民政、治安和道路都归军政署；占领区在联邦参议院的三票由谁来投至今没有定论，一直空着；特里瓦莱和联合国都认为，由军政署派人去投票将违反停火协议。", en: "The occupied zone has no elected bodies: it is run by a military administrator appointed by the federal Ministry of Defence, whose administration has the civil service, policing and roads. No one has settled who may cast its three votes in the Federal Senate, and they stand empty; Trivale and the United Nations hold that sending the administration's own delegates would breach the ceasefire."}
+  div_srn7wv:  # 卡斯特里亚
+    names: {zh: 省议会, en: Provincial Assembly}
+    head: {zh: 省长, en: Governor}
+    speaker: {zh: 省议会主席, en: President of the Provincial Assembly}
+    notes: {zh: "省议会每五年选举一次，但反对派候选人常被取消资格，选举不具竞争性；省长由总统任命，省议会只能确认。省里的预算、警察和学校都要按中央的规划办，省议会一年只开两次会。", en: "The provincial assembly is elected every five years, but opposition candidates are often struck off and the elections are not contested; the governor is appointed by the president and the assembly can only confirm the choice. The province's budget, police and schools follow the centre's plans, and the assembly meets only twice a year."}
+    local:
+      div_z356kj:  # 察尔塔
+        appointed: true
+        names: {zh: 察尔塔直接管理署, en: Charta Directorate of Direct Administration}
+        head: {zh: 署长, en: Director}
+        basis: {zh: 由中央政府任命, en: Appointed by the central government}
+        notes: {zh: "自治议会通过自决公投决议以后，中央暂停了察尔塔的自治，解散自治议会，改由直接管理署治理；署长和各处处长多由卡斯特拉调来。自治议会大楼的大门至今锁着。", en: "After the Autonomous Assembly resolved to hold its own referendum on self-determination, the centre suspended Charta's autonomy, dissolved the assembly and put the region under a Directorate of Direct Administration, whose director and department heads mostly come from Kastra. The doors of the assembly building are still locked."}
 
 names:
   zh:
@@ -2619,10 +2709,10 @@ parties:
     targets: {"div_78xf6t": 38}
     lean: {"old": 1.5, "income": 0.3, "urban": -0.2}
     reunification: {"zh": "支持以联邦方式和平统一，但要求保留王国的君主制和自治", "en": "Supports peaceful union as a federation, provided the kingdom keeps its monarchy and self-rule"}
-    notes: {"zh": "基督教民主联盟是米拉卡王国议会的第一大党，现任首相里沃·拉乔纳是党的领袖。他出身于首都一个圣公会牧师家庭，当过中学校长和旅游大臣，以温和、稳重著称。基民盟与王国党组成联合政府，两党都拥护君主立宪，在家庭和信仰问题上看法相近。党员约二万六千，在一个八十万人口的国家里，这是一个相当大的数字。\n党的思想来自基督教民主传统，又融入了米拉卡的王室和乡村文化。它主张家庭补贴和带薪育儿假延长到一年；旅游收入的一部分用于保护乡村教堂和历史小镇；海军继续在海上搜救难民船，难民由教会和社区负责安置；渔业配额向本地的小渔船倾斜。在外交上，基民盟支持王国留在圣约同盟，但坚持米拉卡的温和立场，多次促成交战各方在首都的谈判。\n基民盟上一次与社会自由党组成大联合政府时，推动了难民接待中心的建设和一项新的渔业法，但两党在税收和教会学校上的争吵最终让联合破裂。此后它转而与王国党联合，基民盟掌握财政、国防、教育和内政等大部分部门，王国党负责卫生和农业、渔业与环境，外交和司法两部则由无党派人士主持。社会自由党批评基民盟「把王国交给了保守派」，基民盟则说，稳定的政府比完美的政府更重要。\n基民盟的组织以教区和乡镇为基础，每个教区都有一个党的小组，小组每月在教堂的会堂里开会，会后一起喝茶、吃点心。党首由全国大会选出，传统上须是一位虔诚的教会成员，但章程并没有写明这一点。党的候选人名单由各选区的党员投票排序，再由全国委员会调整，以保证新教徒和天主教徒、男子和女子都有代表。党的经费来自党费、小额捐款和教会社团的义卖，它也接受一部分离岸服务业的捐款，社会自由党常就此批评它。青年联盟每年组织去难民接待中心的志愿服务，也在乡村教堂里组织青年诗班。\n基民盟的选民是年长者、乡村和小镇的居民，以及新教和天主教的教会成员。每年国王生日的前一天，党在首都的圣公会大教堂举行感恩礼拜，然后在教堂草坪上举办茶会，首相亲自给老人们倒茶。党旗是深绿色的旗面，四周一圈白色边框，中间一个白色十字，绿色是王国的田野和森林，白色十字代表信仰。", "en": "The Christian Democratic Union is the largest party in the Kingdom of Miraka's parliament, and its leader, Rivo Rajaona, is Prime Minister. He comes from the family of an Anglican vicar in the capital, was a headmaster and then tourism minister, and is known for being calm and steady. The CDU governs with the Kingdom Party; both uphold the constitutional monarchy and see eye to eye on family and faith. With some 26,000 members it is a large party for a country of 800,000. \nIts thinking comes from the Christian democratic tradition, blended with Miraka's royal and village culture. It wants family allowances and paid parental leave extended to a year; part of the tourist revenue spent on the village churches and old towns; the navy to keep rescuing refugee boats, with churches and communities settling the refugees; and the fishing quotas weighted towards local small boats. Abroad it keeps the kingdom in the Covenant League but holds to Miraka's moderate line, and has more than once brought the warring sides to talks in the capital. \nThe last time the CDU governed in a grand coalition with the Social Liberals, it built the refugee reception centre and passed a new fisheries law, but quarrels over tax and church schools finally broke the coalition. Since then it has governed with the Kingdom Party: the CDU holds most ministries, finance, defence, education and the interior among them, the Kingdom Party holds health and agriculture, fisheries and the environment, and foreign affairs and justice are run by non-party ministers. The Social Liberals say the CDU has 'handed the kingdom to the conservatives'; the CDU says a stable government matters more than a perfect one. \nThe CDU is organised by parish and village: every parish has a party group that meets monthly in the church hall, with tea and cakes afterwards. The national congress elects the leader, who by tradition is a devout churchgoer, though the rules do not say so. Candidate lists are ranked by members' votes in each constituency and then adjusted by the national committee so that Protestants and Catholics, women and men all have a place. Money comes from dues, small gifts and church fêtes, and it also takes some donations from offshore services, for which the Social Liberals often criticise it. The Young Union volunteers at the refugee reception centre every year and runs youth choirs in the village churches.\nIts voters are older people, the people of the villages and small towns, and the members of the Protestant and Catholic churches. On the eve of the King's birthday each year the party holds a service of thanksgiving in the Anglican cathedral of the capital, followed by tea on the cathedral lawn, where the Prime Minister himself pours for the elderly. Its flag is dark green with a white border and a white cross: the green is the kingdom's fields and woods, the cross the faith."}
+    notes: {"zh": "基督教民主联盟是米拉卡王国议会的第一大党，现任首相里沃·拉乔纳是党的领袖。他出身于首都一个王国教会牧师家庭，当过中学校长和旅游大臣，以温和、稳重著称。基民盟与王国党组成联合政府，两党都拥护君主立宪，在家庭和信仰问题上看法相近。党员约二万六千，在一个八十万人口的国家里，这是一个相当大的数字。\n党的思想来自基督教民主传统，又融入了米拉卡的王室和乡村文化。它主张家庭补贴和带薪育儿假延长到一年；旅游收入的一部分用于保护乡村教堂和历史小镇；海军继续在海上搜救难民船，难民由教会和社区负责安置；渔业配额向本地的小渔船倾斜。在外交上，基民盟支持王国留在圣约同盟，但坚持米拉卡的温和立场，多次促成交战各方在首都的谈判。\n基民盟上一次与社会自由党组成大联合政府时，推动了难民接待中心的建设和一项新的渔业法，但两党在税收和教会学校上的争吵最终让联合破裂。此后它转而与王国党联合，基民盟掌握财政、国防、教育和内政等大部分部门，王国党负责卫生和农业、渔业与环境，外交和司法两部则由无党派人士主持。社会自由党批评基民盟「把王国交给了保守派」，基民盟则说，稳定的政府比完美的政府更重要。\n基民盟的组织以教区和乡镇为基础，每个教区都有一个党的小组，小组每月在教堂的会堂里开会，会后一起喝茶、吃点心。党首由全国大会选出，传统上须是一位虔诚的教会成员，但章程并没有写明这一点。党的候选人名单由各选区的党员投票排序，再由全国委员会调整，以保证新教徒和天主教徒、男子和女子都有代表。党的经费来自党费、小额捐款和教会社团的义卖，它也接受一部分离岸服务业的捐款，社会自由党常就此批评它。青年联盟每年组织去难民接待中心的志愿服务，也在乡村教堂里组织青年诗班。\n基民盟的选民是年长者、乡村和小镇的居民，以及新教和天主教的教会成员。每年国王生日的前一天，党在首都的王国教会大教堂举行感恩礼拜，然后在教堂草坪上举办茶会，首相亲自给老人们倒茶。党旗是深绿色的旗面，四周一圈白色边框，中间一个白色十字，绿色是王国的田野和森林，白色十字代表信仰。", "en": "The Christian Democratic Union is the largest party in the Kingdom of Miraka's parliament, and its leader, Rivo Rajaona, is Prime Minister. He comes from the family of a vicar of the Church of the Kingdom in the capital, was a headmaster and then tourism minister, and is known for being calm and steady. The CDU governs with the Kingdom Party; both uphold the constitutional monarchy and see eye to eye on family and faith. With some 26,000 members it is a large party for a country of 800,000. \nIts thinking comes from the Christian democratic tradition, blended with Miraka's royal and village culture. It wants family allowances and paid parental leave extended to a year; part of the tourist revenue spent on the village churches and old towns; the navy to keep rescuing refugee boats, with churches and communities settling the refugees; and the fishing quotas weighted towards local small boats. Abroad it keeps the kingdom in the Covenant League but holds to Miraka's moderate line, and has more than once brought the warring sides to talks in the capital. \nThe last time the CDU governed in a grand coalition with the Social Liberals, it built the refugee reception centre and passed a new fisheries law, but quarrels over tax and church schools finally broke the coalition. Since then it has governed with the Kingdom Party: the CDU holds most ministries, finance, defence, education and the interior among them, the Kingdom Party holds health and agriculture, fisheries and the environment, and foreign affairs and justice are run by non-party ministers. The Social Liberals say the CDU has 'handed the kingdom to the conservatives'; the CDU says a stable government matters more than a perfect one. \nThe CDU is organised by parish and village: every parish has a party group that meets monthly in the church hall, with tea and cakes afterwards. The national congress elects the leader, who by tradition is a devout churchgoer, though the rules do not say so. Candidate lists are ranked by members' votes in each constituency and then adjusted by the national committee so that Protestants and Catholics, women and men all have a place. Money comes from dues, small gifts and church fêtes, and it also takes some donations from offshore services, for which the Social Liberals often criticise it. The Young Union volunteers at the refugee reception centre every year and runs youth choirs in the village churches.\nIts voters are older people, the people of the villages and small towns, and the members of the Protestant and Catholic churches. On the eve of the King's birthday each year the party holds a service of thanksgiving in the cathedral of the Church of the Kingdom of the capital, followed by tea on the cathedral lawn, where the Prime Minister himself pours for the elderly. Its flag is dark green with a white border and a white cross: the green is the kingdom's fields and woods, the cross the faith."}
     history: {"zh": "基督教民主联盟由大分裂时请王室登基的教会领袖和群岛议员创立。王国成立后，它起草了宪法中关于家庭和教会的条款，此后长期是议会中最大的政党。", "en": "The Christian Democratic Union was founded by the church leaders and island councillors who asked the royal family to take the throne in the Sundering. Once the kingdom was founded it drafted the constitution's clauses on the family and the church, and it has long been the largest party in parliament."}
     flag_notes: {"zh": "党旗是深绿色的旗面，四周一圈白色边框，中间一个白色十字。绿色是王国的田野和森林，十字是信仰，边框代表守护。", "en": "The flag is dark green with a white border and a white cross. The green is the kingdom's fields and woods, the cross the faith and the border protection."}
-    factions: [{"names": {"zh": "圣公会派", "en": "Anglican Wing"}, "notes": {"zh": "圣公会教区和乡村士绅，最关心教会学校、乡村教堂和王室传统。", "en": "The Anglican parishes and country gentry, who care most about church schools, village churches and royal tradition."}}, {"names": {"zh": "社会派", "en": "Social Wing"}, "notes": {"zh": "天主教徒和年轻党员，关心难民安置、育儿假和住房，主张与社会自由党合作。", "en": "Catholics and younger members, concerned with refugee settlement, parental leave and housing, who favour working with the Social Liberals."}}]
+    factions: [{"names": {"zh": "王国教会派", "en": "Church Wing"}, "notes": {"zh": "王国教会教区和乡村士绅，最关心教会学校、乡村教堂和王室传统。", "en": "The parishes of the Church of the Kingdom and country gentry, who care most about church schools, village churches and royal tradition."}}, {"names": {"zh": "社会派", "en": "Social Wing"}, "notes": {"zh": "天主教徒和年轻党员，关心难民安置、育儿假和住房，主张与社会自由党合作。", "en": "Catholics and younger members, concerned with refugee settlement, parental leave and housing, who favour working with the Social Liberals."}}]
     organisation: {"newspaper": {"zh": "《王国周报》", "en": "Kingdom Weekly"}, "think_tank": {"zh": "家庭与社会研究所", "en": "Institute for Family and Society"}, "women": {"zh": "基督教妇女联合会", "en": "Christian Women's Union"}}
   - id: "pty_n8jyz6"
     names: {"zh": "社会自由党", "en": "Social Liberal Party"}

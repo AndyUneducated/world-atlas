@@ -191,6 +191,30 @@ class ValidationError(Exception):
     pass
 
 
+# How a further chamber of a legislature is filled (M181): by election, by the delegations of a state's units, by
+# appointment, by birth, by office, by lot, by the trades and bodies of a corporate state, or by several of these.
+CHAMBER_BASES = ("elected", "delegated", "appointed", "hereditary", "ex_officio", "sortition", "corporate", "mixed")
+
+
+def chamber_errors(leg: dict) -> list[str]:
+    """A legislature's further chambers (chambers:, after its first): each has names, seats, a basis, what it may
+    do (powers) and groups (names, seats, color) filling its seats, all in zh and en; relations, how the chambers
+    settle a disagreement, is given wherever there is more than one."""
+    both = lambda v: isinstance(v, dict) and all(v.get(lang) for lang in REQUIRED_LANGS)
+    out = []
+    for i, c in enumerate(leg.get("chambers", []) or []):
+        groups = c.get("groups", [])
+        if "quota" in c:  # delegated by the units: the build fills the groups from their governments
+            groups = [{"names": {"zh": "-", "en": "-"}, "seats": sum(c["quota"].values()), "color": "#000000"}]
+        if not (both(c.get("names")) and isinstance(c.get("seats"), int) and c["seats"] > 0 and c.get("basis") in CHAMBER_BASES
+                and both(c.get("powers")) and groups and sum(g.get("seats", 0) for g in groups) == c["seats"]
+                and all(both(g.get("names")) and isinstance(g.get("seats"), int) and HEX.match(str(g.get("color", ""))) for g in groups)):
+            out.append(f"chamber {i + 2}: names, seats, basis ({', '.join(CHAMBER_BASES)}), powers and groups filling its seats")
+    if (leg.get("chambers") or leg.get("upper")) and not both(leg.get("relations")):
+        out.append("a legislature of more than one chamber says how they settle a disagreement (relations, zh and en)")
+    return out
+
+
 class World:
     def __init__(self, root: Path = WORLD_DIR):
         self.root = root
@@ -455,6 +479,7 @@ class World:
             if bad := [x for x in n.get(rel, []) if x not in self.entities]:
                 out.append(f"nation: unknown {rel} {', '.join(bad)}")
         none = lambda b: both(b.get("none")) and len(b) == 1
+        out += [f"nation: {e}" for e in chamber_errors(n.get("legislature", {}))]
         elected = d["id"] in self.politics.get("legislatures", {})
         if elected and {"executive", "legislature", "judiciary"} & set(n):
             out.append("nation: a nation with an elected legislature in world/politics.yaml gives its government there")
@@ -1066,6 +1091,7 @@ class World:
             if not all(isinstance(leg.get(k), list) and len(leg[k]) == 2 and all(isinstance(x, (int, float)) for x in leg[k])
                        for k in ("council_seats", "council_range")):
                 errors.append(f"politics: {tid}: its city councils need council_seats [a, b] and council_range [least, most]")
+            errors += [f"politics: {tid}: {e}" for e in chamber_errors(leg)]
             if upper and not (isinstance(upper.get("seats"), int) and upper["seats"] > 0 and elected):
                 errors.append(f"politics: {tid}: an upper chamber has a number of seats, under an elected executive")
             known = {m.get("id") for m in pol.get("ministries", [])}
@@ -1164,7 +1190,8 @@ class World:
             if "second_office" in p and not both(p["second_office"]):
                 errors.append(f"politics: {pid}: second_office is the title of the party's second office, in zh and en")
             if seated := p.get("seated"):
-                groups = self.divisions.get(seated, {}).get("nation", {}).get("legislature", {}).get("groups", [])
+                fl = self.divisions.get(seated, {}).get("nation", {}).get("legislature", {})
+                groups = [*fl.get("groups", []), *(g for c in fl.get("chambers", []) for g in c.get("groups", []))]
                 if "targets" in p or "based" in p or seated not in self.states or not any(g.get("party") == pid for g in groups):
                     errors.append(f"politics: {pid}: a seated party holds one or more groups of a state's fixed legislature and stands in no election")
                 if p.get("standing", "lead") not in PARTY_STANDINGS:
@@ -1210,7 +1237,8 @@ class World:
                 errors.append(f"politics: {p.get('id')}: unknown allies {', '.join(bad)}")
         seated = {p.get("id"): p.get("seated") for p in pol.get("parties", [])}
         for did, d in self.divisions.items():
-            for g in d.get("nation", {}).get("legislature", {}).get("groups", []):
+            fl = d.get("nation", {}).get("legislature", {})
+            for g in [*fl.get("groups", []), *(g for c in fl.get("chambers", []) for g in c.get("groups", []))]:
                 if "party" in g and seated.get(g["party"]) != did:
                     errors.append(f"politics: {did}: legislature group {g['names'].get('en')} names {g['party']}, which is not a party seated there")
         return errors

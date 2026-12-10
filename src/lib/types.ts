@@ -207,7 +207,8 @@ export interface Entity {
   /** Its vote at home over the last elections, oldest first, percent. */
   trend?: number[];
   /** Seats held in each territorial parliament and city council. */
-  seats?: { at: string; seats: number; of: number; upper?: boolean }[];
+  /** upper: the second chamber of an elected legislature; chamber: the index of a further chamber (chambers:). */
+  seats?: { at: string; seats: number; of: number; upper?: boolean; chamber?: number }[];
   /** Nations: the card's facts. */
   nation?: NationFacts;
   /** Nations without an elected parliament: their executive and judiciary, named by the politics model. */
@@ -232,7 +233,19 @@ export type WarStatus = "active" | "ceasefire" | "frozen" | "ended";
 /** A branch of government a state does without, and what stands in its place. */
 type NoBranch = { none: Localized };
 
-export type FixedChamber = { names: Localized; seats: number; groups: { names: Localized; seats: number; color: string; party?: string }[]; notes?: Localized };
+/** How a further chamber is filled (M181). */
+export type ChamberBasis = "elected" | "delegated" | "appointed" | "hereditary" | "ex_officio" | "sortition" | "corporate" | "mixed";
+export type FixedChamber = {
+  names: Localized;
+  seats: number;
+  groups: { names: Localized; seats: number; color: string; party?: string }[];
+  notes?: Localized;
+  /** A further chamber: how it is filled and what it may do. */
+  basis?: ChamberBasis;
+  powers?: Localized;
+};
+/** A legislature of fixed seats: its first chamber, then any further ones and how they settle a disagreement. */
+export type FixedLegislature = FixedChamber & { chambers?: FixedChamber[]; relations?: Localized };
 
 interface NationGovernment {
   executive: NoBranch | { names: Localized; notes?: Localized; head?: Officeholder; deputy?: Officeholder; ministers: { ministry: Localized; name: Localized }[] };
@@ -258,7 +271,7 @@ export interface NationFacts {
   /** How many of the world's other states recognise it (every island state, China and the United States). */
   recognition: number;
   /** A legislature with fixed seats, where there is no election to model. */
-  legislature?: FixedChamber | NoBranch;
+  legislature?: FixedLegislature | NoBranch;
   /** Named armed and security forces, each with its generic service branches (CIA: military and security forces). */
   military: { active: number; reserve: number; strength: 1 | 2 | 3 | 4 | 5; forces: { names: Localized; branches: ForceBranch[] }[]; service: Localized; equipment: Localized; budget_gdp?: number };
   wars?: { names: Localized; role: Localized; status: WarStatus }[];
@@ -335,6 +348,9 @@ export interface Legislature extends Chamber {
   notes?: Localized;
   /** The second chamber, elected the same way. */
   upper?: Seating;
+  /** Further chambers filled otherwise (M181), and how the chambers settle a disagreement. */
+  chambers?: FixedChamber[];
+  relations?: Localized;
   /** The chief justice, the court's other judges and the law it applies. */
   court: Officeholder & { names: Localized; judges: Localized[]; law?: Localized };
   /** The head's deputy, of a governing party. */

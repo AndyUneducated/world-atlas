@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { Fragment, useContext, useMemo, useState, type ReactNode } from "react";
 import { displayName, formatNumber, shortName, t, type StringKey } from "../lib/i18n";
 import { governmentSeats, majority, PARTY_AXES, SYSTEM_NAMES, systemText } from "../lib/politics";
-import type { AtlasData, Chamber, Entity, Lang, Legislature, Localized, Officeholder, Seating } from "../lib/types";
+import type { AtlasData, Chamber, ChamberBasis, Entity, FixedChamber, FixedLegislature, Lang, Legislature, Localized, Officeholder, Seating } from "../lib/types";
 import { useAtlas } from "../store";
 import { GroupTitle, Paragraphs, Rows, Section, Sub, useCardOpen } from "./CardParts";
 import { Emblem, hasEmblem } from "./Emblem";
@@ -110,6 +110,81 @@ export function PartiesSection({ data, entity, lang }: { data: AtlasData; entity
         </ul>
       )}
     </Section>
+  );
+}
+
+/** How a further chamber is filled (M181). */
+const BASIS_NAMES: Record<ChamberBasis, Localized> = {
+  elected: { zh: "选举产生", en: "Elected" },
+  delegated: { zh: "各单位派代表", en: "Delegated by the units" },
+  appointed: { zh: "任命", en: "Appointed" },
+  hereditary: { zh: "世袭", en: "Hereditary" },
+  ex_officio: { zh: "当然议员", en: "Ex officio" },
+  sortition: { zh: "抽签产生", en: "Chosen by lot" },
+  corporate: { zh: "按行业和团体选出", en: "Chosen by trades and bodies" },
+  mixed: { zh: "多种方式产生", en: "Filled several ways" },
+};
+
+/** A chamber of fixed seats: its seating, its groups and, for a further chamber, how it is filled and what it may do. */
+export function FixedChamberView({ leg, lang }: { leg: FixedChamber; lang: Lang }) {
+  const select = useAtlas((s) => s.select);
+  const seats = useMemo(() => leg.groups.map((g, i) => ({ id: `g${i}`, seats: g.seats, color: g.color, order: i })), [leg]);
+  return (
+    <>
+      <BodyName name={leg.names[lang]} sub={[leg.basis && BASIS_NAMES[leg.basis][lang], `${leg.seats} ${t("seatsUnit", lang)}`].filter(Boolean).join(" · ")} />
+      <div className="mx-auto max-w-[300px]">
+        <Hemicycle parties={seats} total={leg.seats} lang={lang} />
+      </div>
+      <ul className="mt-3 -mx-2">
+        {leg.groups.map((g) => {
+          const cells = (
+            <>
+              <span className="size-2.5 rounded-sm" style={{ background: g.color }} />
+              <span className="min-w-0 break-words leading-snug text-ink">{g.names[lang]}</span>
+              <span className="text-ink tabular-nums">{g.seats}</span>
+              <span className="text-right text-faint tabular-nums">{Math.round((100 * g.seats) / leg.seats)}%</span>
+            </>
+          );
+          const row = "grid w-full grid-cols-[auto_1fr_auto_2.75rem] items-center gap-2 rounded-lg px-2 py-1 text-left text-[12.5px]";
+          return (
+            <li key={g.names.en}>
+              {g.party ? (
+                <button onClick={() => select(g.party!)} className={clsx(row, "hover:bg-hover")}>
+                  {cells}
+                </button>
+              ) : (
+                <div className={row}>{cells}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {leg.powers && <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted">{leg.powers[lang]}</p>}
+      {(leg.notes || !leg.basis) && <p className="mt-2.5 text-[12px] text-faint">{leg.notes?.[lang] ?? t("fixedSeats", lang)}</p>}
+    </>
+  );
+}
+
+/** A legislature's further chambers, one under another, and how the chambers settle a disagreement. */
+export function FurtherChambers({ chambers, relations, lang }: { chambers?: FixedChamber[]; relations?: Localized; lang: Lang }) {
+  return (
+    <>
+      {(chambers ?? []).map((c) => (
+        <div key={c.names.en} className="mt-5">
+          <FixedChamberView leg={c} lang={lang} />
+        </div>
+      ))}
+      {relations && <p className="mt-3 text-[12.5px] leading-relaxed text-muted">{relations[lang]}</p>}
+    </>
+  );
+}
+
+export function FixedLegislatureView({ leg, lang }: { leg: FixedLegislature; lang: Lang }) {
+  return (
+    <>
+      <FixedChamberView leg={leg} lang={lang} />
+      <FurtherChambers chambers={leg.chambers} relations={leg.relations} lang={lang} />
+    </>
   );
 }
 
@@ -408,6 +483,7 @@ export function LegislatureSection({ data, entity, lang }: { data: AtlasData; en
             </div>
           </div>
         )}
+        <FurtherChambers chambers={L.chambers} relations={L.relations} lang={lang} />
         <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted">{L.system_notes?.[lang] ?? systemText(L, lang)}</p>
         {L.notes && <Paragraphs text={L.notes[lang]} className="mt-2 text-[12.5px] leading-relaxed text-muted" />}
       </Branch>
@@ -534,7 +610,7 @@ const AXIS_KEYS: Record<(typeof PARTY_AXES)[number], [StringKey, StringKey, Stri
 };
 
 /** One line per chamber a party sits in: its flag, name, share of the seats and its role there. */
-function SeatRow({ party, at, seats, of, vote, upper, lang }: { party: Entity; at: Entity; seats: number; of: number; vote?: number; upper?: boolean; lang: Lang }) {
+function SeatRow({ party, at, seats, of, vote, upper, label, lang }: { party: Entity; at: Entity; seats: number; of: number; vote?: number; upper?: boolean; label?: Localized; lang: Lang }) {
   const select = useAtlas((s) => s.select);
   const chamber = at.legislature ?? (at.council && !("appointed" in at.council) ? at.council : undefined);
   const seating = upper ? at.legislature?.upper : chamber;
@@ -546,7 +622,7 @@ function SeatRow({ party, at, seats, of, vote, upper, lang }: { party: Entity; a
         <span className="flex items-center gap-2 text-[13px]">
           {hasEmblem(at) ? <Emblem entity={at} size={20} className="shrink-0" /> : <span className="size-2 shrink-0 rounded-full bg-faint" />}
           <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
-            <span className="text-ink">{upper && seating ? seating.names[lang] : (shortName(at, lang))}</span>
+            <span className="text-ink">{label ? label[lang] : upper && seating ? seating.names[lang] : shortName(at, lang)}</span>
             {head && <Tag tone="mayor">{chamber.head.title[lang]}</Tag>}
             {gov && !head && <Tag tone="gov">{t(chamber?.elected ? "inMajority" : "inGovernment", lang)}</Tag>}
           </span>
@@ -601,6 +677,7 @@ export function PartySections({ data, entity, lang, part }: { data: AtlasData; e
   const color = entity.color ?? "var(--ui-accent)";
   const held = entity.seats ?? [];
   const national = (entity.territories ?? []).some((id) => data.entities[id]?.subtype === "country");
+  const units = held.filter((s) => data.entities[s.at]?.subtype === "dependency" && !entity.territories?.includes(s.at)).sort((a, b) => b.seats / b.of - a.seats / a.of);
   const councils = held
     .filter((s) => data.entities[s.at]?.subtype === "locality")
     .sort((a, b) => b.seats / b.of - a.seats / a.of);
@@ -762,9 +839,19 @@ export function PartySections({ data, entity, lang, part }: { data: AtlasData; e
               const at = data.entities[tid];
               const L = at?.legislature;
               if (!at) return null;
+              const fixed = at.nation?.legislature && "groups" in at.nation.legislature ? at.nation.legislature : undefined;
+              const further = L?.chambers ?? fixed?.chambers ?? [];
+              const extra = held.filter((s) => s.at === tid && s.chamber !== undefined).map((s) => (
+                <SeatRow key={`${tid}:${s.chamber}`} party={entity} at={at} seats={s.seats} of={s.of} label={further[s.chamber!]?.names} lang={lang} />
+              ));
               if (!L) {
-                const s = held.find((s) => s.at === tid);
-                return s ? <SeatRow key={tid} party={entity} at={at} seats={s.seats} of={s.of} lang={lang} /> : null;
+                const s = held.find((s) => s.at === tid && s.chamber === undefined);
+                return (
+                  <Fragment key={tid}>
+                    {s && <SeatRow party={entity} at={at} seats={s.seats} of={s.of} label={further.length ? fixed?.names : undefined} lang={lang} />}
+                    {extra}
+                  </Fragment>
+                );
               }
               const row = L.parties.find((p) => p.id === entity.id);
               const up = L.upper?.parties.find((p) => p.id === entity.id);
@@ -772,6 +859,7 @@ export function PartySections({ data, entity, lang, part }: { data: AtlasData; e
                 <Fragment key={tid}>
                   <SeatRow party={entity} at={at} seats={row?.seats ?? 0} of={L.seats} vote={row?.vote} lang={lang} />
                   {L.upper && <SeatRow party={entity} at={at} seats={up?.seats ?? 0} of={L.upper.seats} upper lang={lang} />}
+                  {extra}
                 </Fragment>
               );
             })}
@@ -780,6 +868,15 @@ export function PartySections({ data, entity, lang, part }: { data: AtlasData; e
         {entity.trend && entity.trend.length > 1 && (
           <Sub label={t("voteTrend", lang)}>
             <VoteTrend values={entity.trend} color={color} lang={lang} />
+          </Sub>
+        )}
+        {units.length > 0 && (
+          <Sub label={`${t("unitSeats", lang)} · ${units.length}`}>
+            <ul className="-mx-2">
+              {units.map((s) => (
+                <SeatRow key={s.at} party={entity} at={data.entities[s.at]} seats={s.seats} of={s.of} lang={lang} />
+              ))}
+            </ul>
           </Sub>
         )}
         {(!national || councils.length > 0) && <Sub label={`${t("councilSeats", lang)} · ${councils.length}`}>

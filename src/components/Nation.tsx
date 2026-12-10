@@ -1,13 +1,12 @@
 import clsx from "clsx";
 import { motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { GroupTitle, NotApplicable, Paragraphs, Rows, Section, ShareBar, ShareRows, Sub } from "./CardParts";
 import { Emblem, hasEmblem } from "./Emblem";
-import { Hemicycle } from "./Hemicycle";
-import { BodyName, Branch, CourtBody, MinisterList, OfficeRows, type PartyPart } from "./Politics";
+import { BodyName, Branch, CourtBody, FixedLegislatureView, MinisterList, OfficeRows, type PartyPart } from "./Politics";
 import { isRegistryCountry } from "../lib/entity";
 import { displayName, formatNumber, formatPopulation, shortName, t, type StringKey } from "../lib/i18n";
-import type { AtlasData, Entity, Faith, FixedChamber, ForceBranch, Lang, Localized, NationFacts, WarStatus } from "../lib/types";
+import type { AtlasData, Entity, Faith, ForceBranch, Lang, Localized, NationFacts, WarStatus } from "../lib/types";
 import { useAtlas } from "../store";
 
 const STRENGTH: Localized[] = [
@@ -213,44 +212,6 @@ function IdentitySection({ data, entity, facts, lang }: { data: AtlasData; entit
 }
 
 /** A chamber whose seats the system hands out: the half circle and its groups. */
-function FixedChamberView({ leg, lang }: { leg: FixedChamber; lang: Lang }) {
-  const select = useAtlas((s) => s.select);
-  const seats = useMemo(() => leg.groups.map((g, i) => ({ id: `g${i}`, seats: g.seats, color: g.color, order: i })), [leg]);
-  return (
-    <>
-      <BodyName name={leg.names[lang]} sub={`${leg.seats} ${t("seatsUnit", lang)}`} />
-      <div className="mx-auto max-w-[300px]">
-        <Hemicycle parties={seats} total={leg.seats} lang={lang} />
-      </div>
-      <ul className="mt-3 -mx-2">
-        {leg.groups.map((g) => {
-          const cells = (
-            <>
-              <span className="size-2.5 rounded-sm" style={{ background: g.color }} />
-              <span className="min-w-0 break-words leading-snug text-ink">{g.names[lang]}</span>
-              <span className="text-ink tabular-nums">{g.seats}</span>
-              <span className="text-right text-faint tabular-nums">{Math.round((100 * g.seats) / leg.seats)}%</span>
-            </>
-          );
-          const row = "grid w-full grid-cols-[auto_1fr_auto_2.75rem] items-center gap-2 rounded-lg px-2 py-1 text-left text-[12.5px]";
-          return (
-            <li key={g.names.en}>
-              {g.party ? (
-                <button onClick={() => select(g.party!)} className={clsx(row, "hover:bg-hover")}>
-                  {cells}
-                </button>
-              ) : (
-                <div className={row}>{cells}</div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      <p className="mt-2.5 text-[12px] text-faint">{leg.notes?.[lang] ?? t("fixedSeats", lang)}</p>
-    </>
-  );
-}
-
 const Without = ({ text, lang }: { text: Localized; lang: Lang }) => <p className="text-[12.5px] leading-relaxed text-muted">{text[lang]}</p>;
 
 /** A nation without an elected parliament: its government and ministers, the chamber the system fills (or
@@ -277,7 +238,7 @@ function GovernmentSection({ entity, facts, lang }: { entity: Entity; facts: Nat
         </Branch>
       )}
       {leg && (
-        <Branch label={t("legislature", lang)}>{"none" in leg ? <Without text={leg.none} lang={lang} /> : <FixedChamberView leg={leg} lang={lang} />}</Branch>
+        <Branch label={t("legislature", lang)}>{"none" in leg ? <Without text={leg.none} lang={lang} /> : <FixedLegislatureView leg={leg} lang={lang} />}</Branch>
       )}
       {ju && (
         <Branch label={t("judiciary", lang)}>

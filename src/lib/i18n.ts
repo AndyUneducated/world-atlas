@@ -381,6 +381,7 @@ const STRINGS = {
   statNational: { zh: "国家议会", en: "Parliament" },
   statVote: { zh: "得票率", en: "Vote" },
   councilSeats: { zh: "市议会议席", en: "Council seats" },
+  unitSeats: { zh: "省级议会议席", en: "Provincial assembly seats" },
   statParliaments: { zh: "领地议会", en: "Parliament" },
   statCouncils: { zh: "市议会", en: "Councils" },
   allies: { zh: "友党", en: "Allies" },

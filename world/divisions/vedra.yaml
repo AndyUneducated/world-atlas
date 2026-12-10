@@ -89,6 +89,17 @@ divisions:
       - names: {zh: 其他地区政党, en: Other regional parties}
         seats: 14
         color: '#9E9E9E'
+      chambers:
+      - names: {zh: 联邦参议院, en: Federal Senate}
+        seats: 53
+        basis: delegated
+        quota: {div_w802hc: 6, div_0pnwr3: 5, div_zg1s5y: 5, div_75fr4y: 5, div_e4j47k: 4, div_4z3k75: 4, div_4z3f6y: 3, div_wmwqa0: 3, div_w5hpxh: 3, div_h5trac: 3, div_2s5x7j: 3, div_g113sd: 3, div_5ztd7v: 3, div_sajfdg: 3}
+        vacant: [div_2s5x7j, div_g113sd, div_sajfdg]
+        vacant_group: {names: {zh: 空缺（布拉什科、南塔拉什、下谷）, en: 'Empty (Brashko, South Talash, Lower Valley)'}, color: '#D5D5D5'}
+        appointed_group: {names: {zh: 托尔卡专员公署指派的代表, en: Delegates named by Torka's commissioner}, color: '#6E6E6E'}
+        powers: {zh: "涉及各单位权限、财政分配和宪法修改的法律须经联邦参议院同意；其他法律参议院可以提出异议，联邦议院以过半数再次通过即可推翻。", en: "Laws touching the units' powers, the sharing of revenue or the constitution need its consent; to other laws it may object, and the Federal Assembly overrides it by passing them again by a majority of its members."}
+        notes: {zh: "十四个单位各派一个代表团，按人口有三至六票，代表团按本单位政府的意见统一投票。布拉什科和南塔拉什事实独立以后，它们的票一直空着；下谷占领区由军政署管理，它的票由谁来投至今没有定论，也空着。", en: "Each of the fourteen units sends one delegation with three to six votes by population, voting as one on its government's instructions. Brashko's and South Talash's votes have stood empty since they broke away, and so have the Lower Valley's, since no one has settled who may cast them for a zone run by the military administration."}
+      relations: {zh: "联邦议院是立法机关，联邦总理向它负责；联邦参议院由各单位政府的代表团组成，对涉及各单位的法律有否决权，两院意见不同时由调解委员会协商。", en: "The Federal Assembly makes the law and the Federal Chancellor answers to it; the Federal Senate, made of the unit governments' delegations, can veto laws that touch the units, and a mediation committee settles disagreements between the two."}
     executive:
       names: {zh: 联邦政府, en: Federal Government}
       head:
@@ -965,7 +976,7 @@ divisions:
   citizenship: full
   notes: {zh: '布里亚涅海岸省位于维德拉岛西南海岸的北段，背靠西涅戈尔山脉，面朝大海，面积约 3 万平方公里，人口约 280 万，下辖布里亚涅、波莫里扬、斯卡利纳、洛扎维和加莱亚五个市，省会布里亚涅。这是一段典型的地中海式海岸：夏天干燥炎热，冬天多雨温和，海岸线被淹没的河谷切成一个个深湾，山坡上是橄榄树、葡萄园和灌木丛。
 
-      布里亚涅是瓦尼亚最大的海港，造船厂、集装箱码头和渔港占据了整个海湾。中国投资扩建了港区，新码头和通往首都的铁路是近年联邦最大的工程之一，也引来了关于外国资本影响的争论。波莫里扬以海滨度假和游轮闻名，夏天游客的人数比当地居民还多，内陆的加莱亚则是渔业公司和罐头厂的所在地；斯卡利纳和洛扎维的山坡上种满葡萄，布里亚涅海岸的红葡萄酒是全岛最有名的。
+      布里亚涅是瓦尼亚最大的海港，造船厂、集装箱码头和渔港占据了整个海湾。中国投资扩建了港区，新码头和通往首都的铁路是近年联邦最大的工程之一，也引来了关于外国资本影响的争论。波莫里扬以海滨度假和游轮闻名，夏天游客的人数比当地居民还多，内陆的加莱亚则是渔业公司和罐头厂的所在地；靠海一侧的低坡上种满葡萄，布里亚涅海岸的红葡萄酒是全岛最有名的，大多出自斯卡利纳的酒庄，在高处的斯卡利纳城里石崖下的岩窖中陈酿。
 
       布里亚涅海岸省坚定支持中央，它的繁荣有很大一部分来自联邦：联邦海军的部分舰队驻在这里，港口扩建也靠联邦担保的贷款。省里的人却对首都有自己的不满，他们觉得平原上的政客不懂海，每次讨论渔业配额，都觉得自己吃了亏。南面紧挨着的卡尔米拉城邦是一个特殊的邻居：两地之间每天有上万人往返，布里亚涅人到卡尔米拉打工、存钱，卡尔米拉人到布里亚涅买房、度假。
 
@@ -977,7 +988,7 @@ divisions:
 
       海岸上的人讲究午睡。中午最热的两个小时，商店关门，街上几乎没有人，只有港口的起重机还在转动。省政府曾经试图推行不午休的工作制度，以便和首都的办公时间一致，结果全省的公务员集体请了一个星期的病假，这个制度后来再也没有人提起。', en: 'Briane Coast Province lies on the northern part of Vedra''s south-west coast, with the Sinegor Range behind it and the sea in front: some 30,000 km² and about 2.8 million people in five cities, Briane, Pomoryan, Skalina, Lozavy and Galeya, with its seat at Briane. It is a coast of the Mediterranean kind, with hot, dry summers and mild, rainy winters, a shoreline cut into deep bays by drowned valleys, and olive groves, vineyards and scrub on the hills.
 
-      Briane is Vania''s largest seaport, its shipyards, container quays and fishing harbour filling the whole bay. Chinese investment has expanded the port, and the new quays and the railway to the capital are among the federation''s largest works of recent years, though they have also stirred argument about the influence of foreign capital. Pomoryan is known for seaside holidays and cruise ships, and in summer visitors outnumber residents, while inland Galeya is home to fishing companies and canneries; the hillsides of Skalina and Lozavy are covered in vines, and the red wine of the Briane coast is the best known on the island.
+      Briane is Vania''s largest seaport, its shipyards, container quays and fishing harbour filling the whole bay. Chinese investment has expanded the port, and the new quays and the railway to the capital are among the federation''s largest works of recent years, though they have also stirred argument about the influence of foreign capital. Pomoryan is known for seaside holidays and cruise ships, and in summer visitors outnumber residents, while inland Galeya is home to fishing companies and canneries; the lower slopes towards the sea are covered in vines, and the red wine of the Briane coast is the best known on the island, most of it from Skalina''s estates, aged in the rock cellars under the cliff in the high town of Skalina.
 
       The province stands firmly with the centre, and much of its prosperity comes from the federation: part of the federal navy is based here, and the port expansion rests on federally guaranteed loans. People here nonetheless have their own complaints about the capital, feeling that politicians from the plain do not understand the sea and that the province comes off worse in every argument over fishing quotas. Its neighbour to the south, the City-State of Kalmira, is a special one: tens of thousands cross between them every day, people from Briane going to work and save in Kalmira, Kalmirans coming to buy homes and holiday in Briane.
 
@@ -1098,45 +1109,45 @@ divisions:
   parent: div_0pnwr3
   status: generated
   names: {zh: 斯卡利纳, en: Skalina, art-x-vanian: Skalina}
-  notes: {zh: '斯卡利纳是瓦尼亚布里亚涅海岸省的葡萄酒之城，位于布里亚涅以北、离海约 45 公里的山坡上，城市建在一片陡峭的岩壁下面，四周的山坡种满了葡萄，辖区面积约 6000 平方公里，人口约 40 万。城名的意思是「岩石」，城里的老房子大多是用本地的石灰岩砌成的，在阳光下泛着淡黄色的光。
+  notes: {zh: '斯卡利纳是瓦尼亚布里亚涅海岸省的葡萄酒之城，位于布里亚涅以北、离海约 45 公里的西涅戈尔山脉西坡上，城市建在海拔约 2,600 米的一片陡峭岩壁下面，辖区面积约 6000 平方公里，人口约 40 万。城里冷得种不了葡萄，葡萄园在辖区西部朝着大海的低坡上，城里是酒陈酿和买卖的地方。城名的意思是「岩石」，城里的老房子大多是用本地的石灰岩砌成的，在阳光和雪光下泛着淡黄色的光。
 
-      斯卡利纳的葡萄园是全岛最有名的。山坡朝南，阳光充足，石灰岩的土壤贫瘠却排水良好，种出的葡萄个小皮厚，酿出的红葡萄酒颜色深、口感浓。布里亚涅海岸的红葡萄酒大多出自斯卡利纳，城里有几百家大小酒庄，有的已经传了十几代人。
+      斯卡利纳的葡萄园是全岛最有名的。它们在城下低得多的向阳坡地上，阳光充足，石灰岩的土壤贫瘠却排水良好，种出的葡萄个小皮厚，酿出的红葡萄酒颜色深、口感浓。新酒在坡下的压榨房里酿好，再用罐车沿盘山公路运上来，放进城里凿在岩壁里的酒窖。岩窖里一年到头都是同样的低温，老酿酒师说，斯卡利纳的酒比别处耐放，靠的就是这份冷。布里亚涅海岸的红葡萄酒大多出自斯卡利纳的酒庄，城里有几百家大小酒庄，有的已经传了十几代人。
 
-      每年秋天的采摘季是斯卡利纳最忙的时候。葡萄园里挤满了采摘工，除了本地人，还有大批从阿尔沙韦提山区和殖民地来的季节工。采下的葡萄用拖拉机和马车运到酒庄，在石头砌成的酒窖里发酵、陈酿。采摘季结束时，全城会举行一次丰收庆典，每家酒庄都会打开一桶新酒，请所有人免费品尝。
+      每年秋天的采摘季是斯卡利纳最忙的时候。山下的葡萄园里挤满了采摘工，除了本地人，还有大批从阿尔沙韦提山区和殖民地来的季节工。采下的葡萄用拖拉机和马车运到坡下的压榨房，发酵好的新酒再装上罐车，运进城里的岩窖陈酿。采摘季结束时，城里往往已经下过头几场雪，全城会举行一次丰收庆典，每家酒庄都会打开一桶新酒，请所有人免费品尝。
 
       斯卡利纳的葡萄酒也是一门大生意。酒庄的酒出口到全岛和拉诺瓦，城里的葡萄酒学院培养的酿酒师在全岛都很抢手。近年来，卡尔米拉的投资者买下了不少老酒庄，有人担心本地的酒庄会被外地资本吞并，老酿酒师的手艺会失传。
 
-      斯卡利纳也面临着气候变化的挑战。近年的夏天越来越热、越来越干，葡萄成熟得越来越早，有几年的收成因为干旱而大减。酒庄们正在尝试种植更耐旱的葡萄品种，把葡萄园往更高的山坡上移。
+      斯卡利纳也面临着气候变化的挑战。近年山下的夏天越来越热、越来越干，葡萄成熟得越来越早，有几年的收成因为干旱而大减。酒庄们正在尝试种植更耐旱的葡萄品种，把葡萄园往更高的山坡上移。有人开玩笑说，照这样下去，总有一天葡萄会种到城门口来。
 
-      斯卡利纳的老城是一座安静的山城。石头路沿着岩壁蜿蜒而上，路边是酒庄的门面和品酒室，城中心的广场上有一座古老的教堂和一口泉眼。傍晚的时候，人们坐在广场边的长椅上，喝着本地的葡萄酒，看着太阳朝远处大海的方向落下去。
+      斯卡利纳的老城是一座安静的高山城，一年到头都冷。海上来的云撞在岩壁上，十一月到来年三月几乎天天下雪，积雪常常埋到一楼的窗台，街边挖出齐肩高的雪沟；夏天短而凉，中午也只有七八度，夜里仍在零下。石头路沿着岩壁蜿蜒而上，路边是酒庄的门面和品酒室，城中心的广场上有一座古老的教堂和一口泉眼，泉眼上盖着一间石屋，冬天才不会冻住。傍晚的时候，人们裹着毯子坐在广场边的长椅上，喝着本地的葡萄酒，看着太阳朝远处大海的方向落下去。
 
       城里有一个古老的传统：每当一个孩子出生，家里就会酿一桶酒，封存在酒窖里，等孩子结婚的时候再打开。斯卡利纳的婚礼上，新人喝的第一杯酒，总是和他们同龄的那一桶。
 
       城里的葡萄酒学院每年秋天会举办一次品酒比赛，评委们蒙着眼睛品尝几百种酒，猜出每一瓶酒出自哪一面山坡。据说最好的评委能分辨出相隔不到一公里的两片葡萄园，冠军会被全城的人称为「舌头」，这个称号要保持一整年。
 
-      老酿酒师们常说，好酒需要三样东西：阳光、石头和耐心。前两样斯卡利纳有的是，第三样要靠人自己。', en: 'Skalina is the wine town of Vania''s Briane Coast Province, on the hills north of Briane, some 45 km from the sea, built beneath a steep cliff and surrounded by slopes covered in vines: some 6,000 km² and about 400,000 people. Its name means ''rock'', and most of its old houses are built of the local limestone, which glows a pale yellow in the sun.
+      老酿酒师们常说，好酒需要三样东西：阳光、石头和耐心。阳光在山下，石头在山上，第三样要靠人自己。', en: 'Skalina is the wine town of Vania''s Briane Coast Province, on the western slopes of the Sinegor Range north of Briane, some 45 km from the sea, built beneath a steep cliff at about 2,600 m: some 6,000 km² and about 400,000 people. The town is far too cold for vines; its vineyards lie on the lower slopes in the west of its territory, facing the sea, and the town is where the wine is aged and sold. Its name means ''rock'', and most of its old houses are built of the local limestone, which glows a pale yellow in the sun and the snow.
 
-      Skalina''s vineyards are the most famous on the island. The south-facing slopes get plenty of sun, and the thin limestone soil drains well, giving small, thick-skinned grapes that make deep-coloured, full-bodied red wine. Most of the Briane coast''s red wine comes from Skalina, which has hundreds of estates large and small, some in the same family for a dozen generations.
+      Skalina''s vineyards are the most famous on the island. They lie on sunny slopes far below the town, where the thin limestone soil drains well, giving small, thick-skinned grapes that make deep-coloured, full-bodied red wine. The new wine is made in press-houses at the foot of the slopes and carried up the hairpin road by tanker to the cellars cut into the cliff in town, which keep the same chill all year; the old winemakers say that chill is why Skalina''s wine keeps better than any other. Most of the Briane coast''s red wine comes from Skalina''s estates, hundreds of them large and small, some in the same family for a dozen generations.
 
-      The autumn picking season is Skalina''s busiest time. The vineyards fill with pickers, local people and great numbers of seasonal workers from the Arshaveti mountains and the colonies. The grapes go by tractor and cart to the estates to ferment and age in stone-built cellars. When the picking ends the whole town holds a harvest celebration, and every estate opens a barrel of new wine for anyone to taste free.
+      The autumn picking season is Skalina''s busiest time. The vineyards below fill with pickers, local people and great numbers of seasonal workers from the Arshaveti mountains and the colonies. The grapes go by tractor and cart to the press-houses at the foot of the slopes, and once fermented the new wine goes up by tanker to age in the rock cellars in town. By the time the picking ends the first snows have usually fallen in town, and the whole town holds a harvest celebration, and every estate opens a barrel of new wine for anyone to taste free.
 
       Skalina''s wine is big business too. Its estates export across the island and to Ranova, and winemakers trained at the town''s wine college are in demand everywhere on the island. In recent years Kalmiran investors have bought many old estates, and some fear that local wineries will be swallowed by outside money and the old winemakers'' skills lost.
 
-      Skalina faces the challenge of a changing climate as well. Summers have grown hotter and drier, the grapes ripen earlier and earlier, and in some years drought has cut the harvest sharply. The estates are trying more drought-tolerant varieties and moving vineyards higher up the slopes.
+      Skalina faces the challenge of a changing climate as well. Summers on the lower slopes have grown hotter and drier, the grapes ripen earlier and earlier, and in some years drought has cut the harvest sharply. The estates are trying more drought-tolerant varieties and moving vineyards higher up the slopes; some joke that at this rate the vines will one day reach the town gate.
 
-      Skalina''s old town is a quiet hill town. Stone streets wind up beneath the cliff past estate fronts and tasting rooms, and the central square has an old church and a spring. In the evenings people sit on the benches round the square with a glass of local wine, watching the sun go down towards the distant sea.
+      Skalina''s old town is a quiet mountain town, and cold all year. Clouds off the sea break against the cliff, and from November to March it snows almost every day; the snow often lies up to the ground-floor windowsills, with shoulder-high trenches dug along the streets. The summers are short and cool, seven or eight degrees at midday and still below freezing at night. Stone streets wind up beneath the cliff past estate fronts and tasting rooms, and the central square has an old church and a spring, housed in a little stone hut so that it does not freeze in winter. In the evenings people sit wrapped in blankets on the benches round the square with a glass of local wine, watching the sun go down towards the distant sea.
 
       The town keeps an old tradition: when a child is born, the family makes a barrel of wine and seals it in the cellar until the child marries. At a Skalina wedding the couple''s first glass is always from the barrel as old as they are.
 
       Each autumn the town''s wine college holds a blind tasting where judges sample hundreds of wines and guess which slope each came from. The best judges, it is said, can tell apart two vineyards less than a kilometre apart, and the winner is known to the whole town as ''the Tongue'' for a full year.
 
-      Old winemakers like to say good wine needs three things: sun, stone and patience. Skalina has plenty of the first two; the third is up to the people.'}
+      Old winemakers like to say good wine needs three things: sun, stone and patience. The sun is down the slope, the stone is up in town, and the third is up to the people.'}
   codes: {admin: VAN-04-03, city: VAN SKL}
   population: 400000
   area_km2: 6000
   color: '#7B2D26'
   flag: {"layout": "gyronny", "colors": ["#7B2D26", "#F4E3B1", "#F4E3B1"], "charge": "grapes", "charge_color": "#7B2D26"}
-  flag_notes: {"zh": "酒红和石灰岩黄的八块楔形，中间的圆盘上是一串酒红色的葡萄。石灰岩黄是城里用本地石灰岩砌成、在阳光下泛着淡黄的老房子，酒红是四周山坡上的葡萄园和城里酿的酒；城名的意思是「岩石」。", "en": "Eight wedges of wine red and limestone yellow, with a bunch of wine-red grapes on a disc. The yellow is the town's old houses of local limestone, glowing pale gold in the sun, and the red the vineyards on the slopes and the wine they make; the name means 'rock'."}
+  flag_notes: {"zh": "酒红和石灰岩黄的八块楔形，中间的圆盘上是一串酒红色的葡萄。石灰岩黄是城里用本地石灰岩砌成、在阳光下泛着淡黄的老房子，酒红是山下的葡萄园和城里岩窖中陈酿的酒；城名的意思是「岩石」。", "en": "Eight wedges of wine red and limestone yellow, with a bunch of wine-red grapes on a disc. The yellow is the town's old houses of local limestone, glowing pale gold in the sun, and the red the vineyards below and the wine laid down in the town's rock cellars; the name means 'rock'."}
   symbols: {"flower": {"zh": "岩蔷薇", "en": "Rockrose"}, "tree": {"zh": "地中海柏木", "en": "Mediterranean cypress"}}
   traits:
     industries: [wine, tourism]
@@ -1147,39 +1158,9 @@ divisions:
   parent: div_0pnwr3
   status: generated
   names: {zh: 洛扎维, en: Lozavy, art-x-vanian: Lozavy}
-  notes: {zh: '洛扎维是瓦尼亚布里亚涅海岸省东北部的小城，位于远离海岸的内陆丘陵上，北面是戈尔纳瓦高原，离奥斯塔瓦河的上游不远，周围是葡萄园、橄榄林和果园，辖区面积约 6000 平方公里，人口约 35 万。城名来自瓦尼亚语的「藤蔓」，这里种葡萄的历史比斯卡利纳还要早，城里的人常说，斯卡利纳的葡萄藤最早是从洛扎维移过去的。
-
-      洛扎维和斯卡利纳不同，这里的葡萄园大多在平缓的坡地上，土壤肥沃，酿出的酒比斯卡利纳的更清淡、更果香。城里的葡萄酒合作社是全国最大的，几千户小葡萄农把葡萄交给合作社统一酿造和销售，合作社的酒在全国的超市里都能买到，价格便宜，很受普通家庭欢迎。
-
-      除了葡萄，洛扎维还种着大片的橄榄树。城外的橄榄林里有几百年的老树，树干扭曲粗壮，每年秋天收获的橄榄在城里的榨油厂压成橄榄油。洛扎维的橄榄油和葡萄酒一样有名，城里每家人的厨房里都放着一大瓶。
-
-      洛扎维是一座农民的城市，政治上温和保守。城里的葡萄农和橄榄农关心的是农产品的价格、灌溉用水和季节工的供应，对首都的政治辩论并不太热心。近年来，洛扎维的农民和斯卡利纳的酒庄主一样担心卡尔米拉资本的收购，合作社为此专门修改了章程，规定社员的土地只能卖给其他社员。
-
-      洛扎维的生活节奏很慢。城中心的广场上，老人们坐在梧桐树下的长椅上下棋、聊天，咖啡馆从早开到晚。中午最热的时候，整座城市都在午睡，只有蝉在树上叫个不停。
-
-      洛扎维每年有两个大节日。秋天的葡萄节上，人们穿着传统的服装，在广场上用脚踩葡萄，比赛谁踩出的葡萄汁最多；冬天的橄榄节上，各家榨油厂会把第一批新油拿出来，配上刚烤好的面包请大家品尝。
-
-      城里最古老的建筑是一座罗马式的石头教堂，教堂的地下室里保存着几百年前的葡萄酒罐，罐子上刻着当年葡萄农的名字。有的名字至今还能在洛扎维找到，他们的后代仍然在同一块地上种葡萄。
-
-      洛扎维的合作社每年冬天召开一次社员大会，几千名社员挤在城里的体育馆里，为葡萄的收购价格和新设备的投资投票。大会常常要开一整天，中午大家一起吃合作社准备的面包、奶酪和新酒，投票的结果第二天会贴在每个村子的教堂门口。合作社的老社员说，这一天比选举还要热闹。
-
-      洛扎维人说，在这里，土地比人活得久，所以人要好好对待土地。', en: 'Lozavy is a small town in the north-east of Vania''s Briane Coast Province, in the inland hills far from the coast, with the Gornava Highlands to the north and the upper Ostava not far off, surrounded by vineyards, olive groves and orchards: some 6,000 km² and about 350,000 people. Its name comes from the Vanian word for ''vine''; wine has been grown here even longer than in Skalina, and townspeople like to say Skalina''s first vines were taken from Lozavy.
-
-      Lozavy is different from Skalina: most of its vineyards lie on gentle slopes of rich soil, and its wines are lighter and fruitier. The town''s wine cooperative is the largest in the country; thousands of small growers deliver their grapes to it to be made and sold together, and its wine, sold cheaply in supermarkets across the country, is popular with ordinary households.
-
-      Besides grapes, Lozavy grows great stands of olives. The groves outside town hold trees centuries old, their trunks twisted and thick, and each autumn''s olives are pressed into oil in the town''s mills. Lozavy''s olive oil is as well known as its wine, and every kitchen in town keeps a big bottle of it.
-
-      Lozavy is a farmers'' town, politically moderate and conservative. Its grape and olive growers care about farm prices, irrigation water and the supply of seasonal workers, and take little interest in the capital''s political debates. In recent years Lozavy''s farmers, like Skalina''s estate owners, have worried about Kalmiran buyers, and the cooperative changed its rules so that members'' land may be sold only to other members.
-
-      Life moves slowly in Lozavy. In the main square old men play chess and chat on the benches under the plane trees, and the cafés stay open from morning till night. In the heat of midday the whole town takes its siesta, and only the cicadas keep calling in the trees.
-
-      Lozavy has two great festivals each year. At the autumn grape festival people in traditional dress tread grapes in the square, competing to see who can press the most juice; at the winter olive festival every mill brings out its first new oil to taste with freshly baked bread.
-
-      The town''s oldest building is a stone church in the Romanesque style, whose crypt holds wine jars centuries old, carved with the names of the growers of the day. Some of those names can still be found in Lozavy, where their descendants grow vines on the same land.
-
-      Each winter Lozavy''s cooperative holds a general meeting, thousands of members packed into the town sports hall to vote on grape prices and new equipment. The meeting often lasts all day, with lunch of the cooperative''s bread, cheese and new wine, and the results are posted the next day on every village church door. Old members say the day is livelier than an election.
-
-      People in Lozavy say that here the land outlives the people, so the people must treat the land well.'}
+  notes:
+    zh: "洛扎维是瓦尼亚布里亚涅海岸省东北部的高山小城，坐落在海拔约两千米的高原边缘，北面是戈尔纳瓦高原，离奥斯塔瓦河的上游不远，辖区面积约 6000 平方公里，人口约 35 万。城名来自瓦尼亚语的「藤蔓」，老人们说很久以前这里的气候暖得多，山坡上真的种过葡萄，斯卡利纳的葡萄藤最早就是从洛扎维移过去的；如今城外是高山草场和冷杉林，一年里有七个月积雪，连最暖的七月夜里也会结霜。\n葡萄早已不在这里生长，可洛扎维仍是全国最大的葡萄酒合作社的所在地。几千户葡萄农住在省里靠海的低坡上，每年秋天把葡萄装进冷藏车运上山，合作社在城下凿进山体的冷窖里统一酿造和贮存，酒窖常年只有几度，酒熟得慢，味道清淡、果香重。合作社的酒在全国的超市里都能买到，价格便宜，很受普通家庭欢迎。\n洛扎维本地人靠的是牧场。夏天，羊群和牛群赶上更高的草场，村里的奶酪坊做出带烟熏味的硬奶酪，冬天把干草和奶酪运下山去卖；高原上的风也被拿来发电，山脊上立着一排风机。\n洛扎维是一座农民和牧民的城市，政治上温和保守。城里人关心的是奶价、冬天封路的日子和山下季节工的供应，对首都的政治辩论并不太热心。近年来，合作社的社员和斯卡利纳的酒庄主一样担心卡尔米拉资本的收购，合作社为此专门修改了章程，规定社员的土地只能卖给其他社员。\n洛扎维的生活节奏很慢。城中心的广场四周是厚墙陡顶的石头房子，冬天积雪齐窗，老人们在有暖炉的咖啡馆里下棋、聊天，咖啡馆从早开到晚。夏天短而晴朗，人们趁着这几个星期修屋顶、晒干草，广场上的长椅才又坐满了人。\n洛扎维每年有两个大节日。秋天的葡萄节上，从山下运来的第一车葡萄被摆在广场上，人们穿着传统的服装用脚踩葡萄，比赛谁踩出的葡萄汁最多；冬天的奶酪节上，各家奶酪坊把当年最好的奶酪拿出来，配上刚烤好的面包请大家品尝。\n城里最古老的建筑是一座罗马式的石头教堂，教堂的地下室里保存着几百年前的葡萄酒罐，罐子上刻着当年葡萄农的名字。有的名字至今还能在合作社的社员名册上找到，他们的后代仍然在山下同一片坡地上种葡萄。\n洛扎维的合作社每年冬天召开一次社员大会，几千名社员冒着雪上山，挤在城里的体育馆里，为葡萄的收购价格和新设备的投资投票。大会常常要开一整天，中午大家一起吃合作社准备的面包、奶酪和新酒，投票的结果第二天会贴在每个村子的教堂门口。合作社的老社员说，这一天比选举还要热闹。\n洛扎维人说，在这里，雪比人活得久，所以人要学会等。"
+    en: "Lozavy is a small mountain town in the north-east of Vania's Briane Coast Province, on the edge of a plateau about 2,000 m up, with the Gornava Highlands to the north and the upper Ostava not far off: some 6,000 km² and about 350,000 people. Its name comes from the Vanian word for 'vine'; old people say the climate here was once much warmer and vines really grew on these slopes, and that Skalina's first vines were taken from Lozavy. Today the town is ringed by mountain pasture and fir forest, snow lies for seven months of the year, and even in July, the warmest month, there is frost at night.\nGrapes have long since stopped growing here, yet Lozavy is still home to the largest wine cooperative in the country. Thousands of growers live on the lower slopes of the province towards the sea and each autumn send their grapes up the mountain in refrigerated lorries; the cooperative makes and keeps the wine in cold cellars cut into the rock below the town, where it stays a few degrees above freezing all year and ripens slowly, light and fruity. Its wine, sold cheaply in supermarkets across the country, is popular with ordinary households.\nLozavy itself lives by its pastures. In summer the flocks and herds are driven up to the higher meadows, the village dairies make a hard, smoky cheese, and in winter hay and cheese are carried down the mountain to sell; the plateau wind is put to work too, with a row of turbines along the ridge.\nLozavy is a town of farmers and herders, politically moderate and conservative. Its people care about milk prices, the days the road is closed by snow and the supply of seasonal workers from below, and take little interest in the capital's political debates. In recent years the cooperative's members, like Skalina's estate owners, have worried about Kalmiran buyers, and the cooperative changed its rules so that members' land may be sold only to other members.\nLife moves slowly in Lozavy. The main square is ringed by thick-walled, steep-roofed stone houses, and in winter, with snow up to the windows, old men play chess and chat in cafés warmed by stoves that stay open from morning till night. The summer is short and clear, and people spend its few weeks mending roofs and drying hay, when the benches in the square fill up again.\nLozavy has two great festivals each year. At the autumn grape festival the first lorry of grapes from below is laid out in the square and people in traditional dress tread them, competing to see who can press the most juice; at the winter cheese festival every dairy brings out its best cheese of the year to taste with freshly baked bread.\nThe town's oldest building is a stone church in the Romanesque style, whose crypt holds wine jars centuries old, carved with the names of the growers of the day. Some of those names can still be found in the cooperative's register, where their descendants grow vines on the same slopes below.\nEach winter Lozavy's cooperative holds a general meeting, thousands of members climbing through the snow to pack the town sports hall and vote on grape prices and new equipment. The meeting often lasts all day, with lunch of the cooperative's bread, cheese and new wine, and the results are posted the next day on every village church door. Old members say the day is livelier than an election.\nPeople in Lozavy say that here the snow outlives the people, so the people must learn to wait."
   codes: {admin: VAN-04-04, city: VAN LZV}
   population: 350000
   area_km2: 6000
@@ -2667,7 +2648,7 @@ divisions:
   title: {zh: 占领区, en: Occupied Zone}
   stance: insurgency
   citizenship: none
-  notes: {zh: '下谷占领区位于维德拉岛中南部，是特里瓦莱三条山谷中最下游的一段河谷，不临海，河水出谷后向西南穿过托尔卡的山地入海；西面和北面是托尔卡，东面是察尔塔，东南隔停火线与特里瓦莱相望，面积约 10500 平方公里，人口约 32 万，下辖尼日多尔和普雷韦斯两个市，首府尼日多尔。河谷土地肥沃，过去是特里瓦莱的粮仓和葡萄酒产区。
+  notes: {zh: '下谷占领区位于维德拉岛中南部，是特里瓦莱三条山谷中最下游的一段河谷，不临海，河水出谷后向西南穿过托尔卡的山地入海；西面和北面是托尔卡，东面是察尔塔，东南隔停火线与特里瓦莱相望，面积约 10500 平方公里，人口约 32 万，下辖尼日多尔和普雷韦斯两个市，首府尼日多尔。谷底海拔一千二百到一千四百米左右，夏天短而凉，冬天多雪，土地却很肥沃，过去是特里瓦莱的粮仓和葡萄酒产区。
 
       三十年前的谷地战争中，瓦尼亚以保护谷中瓦尼亚语居民为由出兵，占领了下谷。停火以后，瓦尼亚没有把下谷并入任何一个省，而是设立占领区，由联邦国防部下属的军政署管理。原居民中的穆斯林和圣火信徒大多在战争中逃往特里瓦莱，留下来的人没有瓦尼亚公民权，只能领取「占领区居民证」；战后从本岛迁来的瓦尼亚语移民则享有完整的公民权。一个河谷里住着两种身份的人，是下谷最尖锐的现实。
 
@@ -2679,7 +2660,7 @@ divisions:
 
       占领区的学校用瓦尼亚语上课，原居民的孩子在家里学自己的语言和信仰。军政署近年允许开办一所双语小学，报名的人远远多于名额。
 
-      每年停火纪念日，停火线两边的人都会走到线前。特里瓦莱一侧的难民举着写有自家村名的牌子，占领区一侧的老人隔着铁丝网喊出亲人的名字。观察团的人说，这是他们一年中最难熬的一天，也是唯一能让两边的人隔着铁丝网说上几句话的日子。', en: 'The Lower Valley Occupied Zone lies in south-central Vedra, the lowest of Trivale''s three valleys, landlocked, its river leaving the valley south-westwards through the Torka mountains to the sea, with Torka to the west and north, Tsarta to the east and Trivale across the ceasefire line to the south-east: some 10,500 km² and about 320,000 people in two cities, Nizhdol and Preves, with its seat at Nizhdol. The valley''s land is fertile, and it was once Trivale''s granary and wine country.
+      每年停火纪念日，停火线两边的人都会走到线前。特里瓦莱一侧的难民举着写有自家村名的牌子，占领区一侧的老人隔着铁丝网喊出亲人的名字。观察团的人说，这是他们一年中最难熬的一天，也是唯一能让两边的人隔着铁丝网说上几句话的日子。', en: 'The Lower Valley Occupied Zone lies in south-central Vedra, the lowest of Trivale''s three valleys, landlocked, its river leaving the valley south-westwards through the Torka mountains to the sea, with Torka to the west and north, Tsarta to the east and Trivale across the ceasefire line to the south-east: some 10,500 km² and about 320,000 people in two cities, Nizhdol and Preves, with its seat at Nizhdol. The valley floor lies at about 1,200 to 1,400 m, with short, cool summers and snowy winters, but its land is fertile, and it was once Trivale''s granary and wine country.
 
       In the Valley War thirty years ago Vania sent in troops, saying it was protecting the valley''s Vanian-speaking people, and occupied the Lower Valley. After the ceasefire Vania joined it to no province but made it an occupied zone, run by a military administration under the federal Ministry of Defence. Most of the original Muslim and Hearth inhabitants fled to Trivale during the war; those who stayed have no Vanian citizenship and hold only an ''occupied zone residence card'', while the Vanian-speaking settlers who came from the main island after the war enjoy full citizenship. Two kinds of people with two standings in one valley: that is the Lower Valley''s sharpest reality.
 
@@ -2708,9 +2689,9 @@ divisions:
   parent: div_sajfdg
   status: generated
   names: {zh: 尼日多尔, en: Nizhdol, art-x-vanian: Nizhdol}
-  notes: {zh: '尼日多尔是瓦尼亚下谷占领区的首府，也是联邦国防部下属的军政署所在地，位于下谷东南部的河谷里，河流在这里拐了一个大弯，两岸是肥沃的冲积平原，辖区面积约 5800 平方公里，人口约 20 万。城名在瓦尼亚语里是「谷底」的意思，谷里的老居民则说，这个名字来自一位从山上下来定居的牧人，他看中了河湾里的一片草地，说「再往下就没有更好的地方了」。
+  notes: {zh: '尼日多尔是瓦尼亚下谷占领区的首府，也是联邦国防部下属的军政署所在地，位于下谷东南部海拔约 1,400 米的高山河谷里，河流在这里拐了一个大弯，两岸是平坦的河滩草地和田地，再往外，山坡一直升到三千多米，辖区面积约 5800 平方公里，人口约 20 万。城名在瓦尼亚语里是「谷底」的意思，谷里的老居民则说，这个名字来自一位从山上下来定居的牧人，他看中了河湾里的一片草地，说「再往下就没有更好的地方了」。
 
-      尼日多尔的经济靠农业和安保。河谷的平原上种着小麦、玉米、蔬菜和果树，城郊的粮仓和罐头厂过去供应着整个特里瓦莱。如今，城里最大的雇主是军政署和驻军：营房、检查站、仓库和修车厂雇用了大批本地人，从本岛来的安保公司负责看守移民定居点，塞韦尔纳牵头的国际观察团的后勤也在这里采购。
+      尼日多尔的经济靠农业和安保。谷底种着大麦、土豆、卷心菜和饲草，向阳的坡脚有几片耐寒的苹果园；谷里的夏天短而凉，雨雪大多落在十一月到来年三月，谷底的雪一积就是几个月，地里一年只收一季。城郊的粮仓、土豆窖和罐头厂过去供应着整个特里瓦莱。如今，城里最大的雇主是军政署和驻军：营房、检查站、仓库和修车厂雇用了大批本地人，从本岛来的安保公司负责看守移民定居点，塞韦尔纳牵头的国际观察团的后勤也在这里采购。
 
       城市被河流分成两半。河的南岸是老城，有清真寺、火坛和一座天主教堂，街巷狭窄，很多房子在战争中被毁，至今只修好了一部分，几座空着的老宅门上还挂着原来主人的门牌。河的北岸是战后建起的新区，一排排整齐的公寓楼住着从本岛迁来的瓦尼亚语移民，军政署的大楼就建在新区的中心，楼顶的天线和观察塔从城里任何地方都看得见。
 
@@ -2722,9 +2703,9 @@ divisions:
 
       尼日多尔的集市上，原居民和移民之间有一种不成文的规矩：买东西不问对方住在河的哪一边。卖菜的老妇人说，菜是同一片地里长出来的，价钱也应该一样。
 
-      军政署的通行证办公室门口每天早上都排着长队。排队的大多是原居民，有人要去城外的地里干活，有人要去看病。排在队首的常常是一位老教师，他每天来申请同一张通行证，去河对岸的一所老学校。那所学校战后就关了门，他说，他只是去把教室的窗户打开透透气，等有一天孩子们回来，屋子里不会有霉味。', en: 'Nizhdol is the seat of Vania''s Lower Valley Occupied Zone and of the Military Administration under the federal defence ministry, in the south-east of the Lower Valley, where the river makes a great bend between fertile alluvial plains: some 5,800 km² and about 200,000 people. In Vanian its name means ''the valley floor''; the valley''s older residents say it comes from a herdsman who came down from the mountains to settle, picked out a meadow in the river bend and said, ''further down there is nowhere better.''
+      军政署的通行证办公室门口每天早上都排着长队。排队的大多是原居民，有人要去城外的地里干活，有人要去看病。排在队首的常常是一位老教师，他每天来申请同一张通行证，去河对岸的一所老学校。那所学校战后就关了门，他说，他只是去把教室的窗户打开透透气，等有一天孩子们回来，屋子里不会有霉味。', en: 'Nizhdol is the seat of Vania''s Lower Valley Occupied Zone and of the Military Administration under the federal defence ministry, in the south-east of the Lower Valley, a high valley at about 1,400 m where the river makes a great bend between flat riverside meadows and fields, with mountainsides climbing beyond them to over 3,000 m: some 5,800 km² and about 200,000 people. In Vanian its name means ''the valley floor''; the valley''s older residents say it comes from a herdsman who came down from the mountains to settle, picked out a meadow in the river bend and said, ''further down there is nowhere better.''
 
-      Nizhdol''s economy rests on farming and security. The valley plain grows wheat, maize, vegetables and fruit trees, and the granaries and canneries on the edge of town once supplied the whole of Trivale. Today the city''s biggest employers are the Military Administration and the garrison: barracks, checkpoints, depots and vehicle workshops employ large numbers of locals, security firms from the main island guard the settlers'' settlements, and the international observer mission led by Severna buys its supplies here.
+      Nizhdol''s economy rests on farming and security. The valley floor grows barley, potatoes, cabbages and hay, with a few orchards of hardy apples at the foot of the sunny slopes; summers in the valley are short and cool, most of the rain and snow falls between November and March, the snow lies on the valley floor for months, and the fields give only one harvest a year. The granaries, potato stores and canneries on the edge of town once supplied the whole of Trivale. Today the city''s biggest employers are the Military Administration and the garrison: barracks, checkpoints, depots and vehicle workshops employ large numbers of locals, security firms from the main island guard the settlers'' settlements, and the international observer mission led by Severna buys its supplies here.
 
       The river splits the city in two. On the south bank is the old town, with a mosque, a fire altar and a Catholic church, its lanes narrow; many houses were destroyed in the war and only some have been repaired, and a few empty old houses still carry their original owners'' name plates on the door. On the north bank is the district built after the war, where neat rows of blocks house Vanian-speaking settlers from the main island; the Military Administration building stands at its centre, the aerials and watchtower on its roof visible from anywhere in town.
 
@@ -2742,7 +2723,7 @@ divisions:
   area_km2: 5800
   color: '#6C757D'
   flag: {"layout": "bend", "colors": ["#5B7F3A", "#2F5D8C"]}
-  flag_notes: {"zh": "绿色的旗面上一道斜贯的蓝带，没有其他图案。蓝带是在城边拐了一个大弯的河，绿色是两岸肥沃的冲积平原；城名在瓦尼亚语里是「谷底」，谷里的老居民说，那位下山的牧人认定再往下就没有更好的地方了。", "en": "Green with a blue band from hoist to fly and nothing else. The band is the river that makes a great bend by the town, and the green the rich alluvial plain on both banks; the name means 'valley floor' in Vanian, and the valley's old residents say the herdsman who came down from the hills decided there was nowhere better further down."}
+  flag_notes: {"zh": "绿色的旗面上一道斜贯的蓝带，没有其他图案。蓝带是在城边拐了一个大弯的河，绿色是两岸的河滩草地和田地；城名在瓦尼亚语里是「谷底」，谷里的老居民说，那位下山的牧人认定再往下就没有更好的地方了。", "en": "Green with a blue band from hoist to fly and nothing else. The band is the river that makes a great bend by the town, and the green the meadows and fields on both banks; the name means 'valley floor' in Vanian, and the valley's old residents say the herdsman who came down from the hills decided there was nowhere better further down."}
   symbols: {"flower": {"zh": "德国鸢尾", "en": "Bearded iris"}, "tree": {"zh": "榅桲", "en": "Quince"}}
   traits:
     industries: [agriculture, security]
@@ -2753,11 +2734,11 @@ divisions:
   parent: div_sajfdg
   status: generated
   names: {zh: 普雷韦斯, en: Preves, art-x-vanian: Preves}
-  notes: {zh: '普雷韦斯是瓦尼亚下谷占领区的一个市，位于下谷的下游，河谷在这里展开成一片向西南倾斜的缓坡，河水再往下便流出占领区，穿过托尔卡的山地入海，辖区面积约 4700 平方公里，人口约 12 万。城名的意思是「渡口」，相传很久以前，一位船夫在这里用一条木船载人过河，从不收钱，只请过河的人在岸边种一棵葡萄，渡口边的葡萄园就是这样一棵一棵种起来的。
+  notes: {zh: '普雷韦斯是瓦尼亚下谷占领区的一个市，位于下谷的下游，河谷在这里展开成一片向西南倾斜的缓坡，城区海拔约 1,300 米，北面的山高过三千米，河水再往下便流出占领区，穿过托尔卡的山地入海，辖区面积约 4700 平方公里，人口约 12 万。城名的意思是「渡口」，相传很久以前，一位船夫在这里用一条木船载人过河，从不收钱，只请过河的人在岸边种一棵葡萄，渡口边的葡萄园就是这样一棵一棵种起来的。
 
-      普雷韦斯是一座农业城市，过去是特里瓦莱最有名的葡萄酒产区。缓坡上的葡萄园、河边的果园和麦田养活了这里的大多数人。战争以后，葡萄园有一半荒废了，藤蔓爬满了倒塌的石墙；另一半由战后迁来的移民重新种上，酿出的酒主要卖到本岛。老酒庄有的关了门，有的换了主人，城里新开了几家酿酒合作社。
+      普雷韦斯是一座农业城市，过去是特里瓦莱最有名的葡萄酒产区。在这么高的谷地里种葡萄，靠的是缓坡朝着西南、整个下午都晒得到太阳：葡萄藤压得很低，贴着白天晒热的石墙生长，要到深秋才熟，有的年份头一场霜下来时葡萄还挂在藤上，酒农们干脆等它冻透了再采，酿成又甜又酸的冰酒，这是普雷韦斯最出名的酒。葡萄园和河边的大麦田、土豆地、耐寒的苹果园养活了这里的大多数人。战争以后，葡萄园有一半荒废了，藤蔓爬满了倒塌的石墙；另一半由战后迁来的移民重新种上，酿出的酒主要卖到本岛。老酒庄有的关了门，有的换了主人，城里新开了几家酿酒合作社。
 
-      小城的老城区沿着河岸排开，石头房子的墙上爬着葡萄藤，河边还留着几座老渡口的石阶。城中心的广场上有一座老钟楼，钟楼的一面墙上至今留着战争时的弹孔，市政府没有修补，说要让后人记得。城外的山坡上散布着移民的新定居点，红顶白墙，四周围着栅栏。
+      小城的老城区沿着河岸排开，石头房子的墙上爬着葡萄藤，河边还留着几座老渡口的石阶。谷里冬天的雪下得很厚，石阶常常几个月埋在雪下；夏天短而凉爽，正午也很少超过十八九度。城中心的广场上有一座老钟楼，钟楼的一面墙上至今留着战争时的弹孔，市政府没有修补，说要让后人记得。城外的山坡上散布着移民的新定居点，红顶白墙，四周围着栅栏。
 
       普雷韦斯的居民和整个下谷一样，分成两种身份。战后迁来的移民享有完整的公民权，多在葡萄园和合作社里干活；留下来的原居民只有占领区居民证，他们中有天主教徒，也有少数穆斯林和圣火信徒，许多人在移民的葡萄园里打零工。原居民的孩子在家里学自己的语言和信仰，城里那所军政署允许开办的双语小学，报名的人远远多于名额。
 
@@ -2767,11 +2748,11 @@ divisions:
 
       普雷韦斯人有一种做法：酿好的新酒不马上喝，要先在酒桶上画一只白鸽，等到第二年春天鸽子画得发旧了才开桶。这个习惯据说是战后才有的，城里人说，白鸽是在等一个好消息。
 
-      城里最老的酒庄里还保存着战前的酒窖。原来的主人逃到了特里瓦莱，新来的经营者是从本岛来的移民，他把整座酒庄都翻修了，却从来不动窖里的老酒，说「那是别人的东西」。每年，他都会把酒窖打扫一遍，给每一个酒瓶擦去灰尘，再在门口的登记簿上写下日期。登记簿的第一页，是原来的主人离开前写下的最后一行字：酒还没有熟，等我回来。', en: 'Preves is a city in Vania''s Lower Valley Occupied Zone, in the lower reaches of the valley, where it opens into a gentle slope tilting south-west, below which the river leaves the zone and runs through the Torka mountains to the sea: some 4,700 km² and about 120,000 people. Its name means ''the ferry''; long ago, it is said, a boatman carried people across the river here in a wooden boat and never took any money, asking only that each passenger plant a vine on the bank, and so the vineyards by the ferry were planted one vine at a time.
+      城里最老的酒庄里还保存着战前的酒窖。原来的主人逃到了特里瓦莱，新来的经营者是从本岛来的移民，他把整座酒庄都翻修了，却从来不动窖里的老酒，说「那是别人的东西」。每年，他都会把酒窖打扫一遍，给每一个酒瓶擦去灰尘，再在门口的登记簿上写下日期。登记簿的第一页，是原来的主人离开前写下的最后一行字：酒还没有熟，等我回来。', en: 'Preves is a city in Vania''s Lower Valley Occupied Zone, in the lower reaches of the valley, where it opens into a gentle slope tilting south-west at about 1,300 m, with mountains of over 3,000 m to the north, below which the river leaves the zone and runs through the Torka mountains to the sea: some 4,700 km² and about 120,000 people. Its name means ''the ferry''; long ago, it is said, a boatman carried people across the river here in a wooden boat and never took any money, asking only that each passenger plant a vine on the bank, and so the vineyards by the ferry were planted one vine at a time.
 
-      Preves is a farming town, and was once Trivale''s most famous wine district. The vineyards on the slopes and the orchards and wheat fields by the river feed most of its people. After the war half the vineyards were abandoned, their vines climbing over fallen stone walls; the other half have been replanted by settlers who came after the war, and their wine is sold mainly on the main island. Some old wine estates have closed, others have changed hands, and a few new winemaking cooperatives have opened in town.
+      Preves is a farming town, and was once Trivale''s most famous wine district. Vines grow in a valley this high only because the slope faces south-west into the whole afternoon''s sun: they are trained low against stone walls that hold the day''s warmth and ripen only in late autumn, and in some years the first frost finds the grapes still on the vine, so the growers wait until they have frozen through to pick them and make a sweet, sharp ice wine, Preves''s best-known wine. The vineyards, with the barley, potato fields and hardy apple orchards by the river, feed most of its people. After the war half the vineyards were abandoned, their vines climbing over fallen stone walls; the other half have been replanted by settlers who came after the war, and their wine is sold mainly on the main island. Some old wine estates have closed, others have changed hands, and a few new winemaking cooperatives have opened in town.
 
-      The old quarter runs along the riverbank, its stone houses covered in vines, and a few stone stairways of the old ferry still lead down to the water. On the square in the centre stands an old clock tower, one wall still marked with bullet holes from the war; the town government has not repaired them, saying later generations should remember. On the hillsides outside town are scattered the settlers'' new settlements, red-roofed and white-walled, surrounded by fences.
+      The old quarter runs along the riverbank, its stone houses covered in vines, and a few stone stairways of the old ferry still lead down to the water. Winter snow lies deep in the valley and buries the stairs for months; summers are short and cool, seldom above eighteen or nineteen degrees at midday. On the square in the centre stands an old clock tower, one wall still marked with bullet holes from the war; the town government has not repaired them, saying later generations should remember. On the hillsides outside town are scattered the settlers'' new settlements, red-roofed and white-walled, surrounded by fences.
 
       Like the whole Lower Valley, Preves''s people hold two kinds of status. Settlers who came after the war have full citizenship and mostly work in the vineyards and cooperatives; the original residents who stayed have only occupied-zone residence cards. Among them are Catholics and a few Muslims and Hearth faithful, and many do casual work in the settlers'' vineyards. The original residents'' children learn their own language and faith at home, and the bilingual primary school that the Military Administration has allowed in town has far more applicants than places.
 
@@ -2975,7 +2956,7 @@ divisions:
   title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
-  notes: {zh: '卡斯特拉省是卡斯特里亚的首都省，位于维德拉岛东南部的中心，北面是察尔塔自治区，东北是奥斯塔瓦三角洲，东面是克列梅拉山，东南是拉祖尔纳海岸，西北是特里瓦莱，面积约 3.2 万平方公里，人口约 400 万，下辖卡斯特拉、维洛加、斯拉夫纳、泰尔纳、博罗维和恰尔纳六个市，省会就是首都卡斯特拉。全省是一片缓缓起伏的丘陵和河谷平原，夏天炎热，冬天偶有降雪。
+  notes: {zh: '卡斯特拉省是卡斯特里亚的首都省，位于维德拉岛东南部的中心，北面是察尔塔自治区，东北是奥斯塔瓦三角洲，东面是克列梅拉山，东南是拉祖尔纳海岸，西北是特里瓦莱，面积约 3.2 万平方公里，人口约 400 万，下辖卡斯特拉、维洛加、斯拉夫纳、泰尔纳、博罗维和恰尔纳六个市，省会就是首都卡斯特拉。全省大半是高原和山地，首都坐落在一片海拔近两千米的盆地里，西面和西南面的西涅戈尔山脉高过三千五百米，只有西面泰尔纳一带的河谷低一些、暖和一些。高处的夏天短而凉爽，冬天寒冷，雨雪多落在冬季。
 
       卡斯特拉是共和国的心脏。总统府、国民议会、宪法法院、中央选举委员会和十二个部都在首都，国家安全总局的总部是一座没有窗户的黑色大楼，当地人叫它「黑盒子」。维洛加有全国最大的汽车装配厂，斯拉夫纳是大学城，泰尔纳和博罗维是首都周围的农业和住宅城市，恰尔纳则是军工城，坦克和装甲车的工厂沿着铁路排开。
 
@@ -2987,7 +2968,7 @@ divisions:
 
       首都的地铁有五条线，全部由国有公司建设和运营，站台上的大屏幕滚动播放政府的公告和信用分排行榜。
 
-      首都人有一个流行的说法：「在卡斯特拉，墙有耳朵，所以要学会和墙说话。」老人们在公园里下棋时说的都是天气和收成，只有到了几百公里外米罗港的咖啡馆里，他们才会说起真正想说的话。', en: 'Kastra Province is Kastria''s capital province, at the centre of south-eastern Vedra, with the Tsarta Autonomous Region to the north, the Ostava delta to the north-east, the Kremela Hills to the east, the Lazurna coast to the south-east and Trivale to the north-west: some 32,000 km² and about 4 million people in six cities, Kastra, Viloga, Slavna, Terna, Borovy and Charna, its seat being the capital, Kastra. The province is gently rolling hills and river plains, hot in summer, with occasional snow in winter.
+      首都人有一个流行的说法：「在卡斯特拉，墙有耳朵，所以要学会和墙说话。」老人们在公园里下棋时说的都是天气和收成，只有到了几百公里外米罗港的咖啡馆里，他们才会说起真正想说的话。', en: 'Kastra Province is Kastria''s capital province, at the centre of south-eastern Vedra, with the Tsarta Autonomous Region to the north, the Ostava delta to the north-east, the Kremela Hills to the east, the Lazurna coast to the south-east and Trivale to the north-west: some 32,000 km² and about 4 million people in six cities, Kastra, Viloga, Slavna, Terna, Borovy and Charna, its seat being the capital, Kastra. Most of the province is upland and mountain: the capital lies in a basin nearly 2,000 m up, the Sinegor Range rises above 3,500 m to the west and south-west, and only the valleys round Terna in the west lie lower and warmer. On the high ground the summers are short and cool and the winters cold, with most of the rain and snow falling in winter.
 
       Kastra is the heart of the republic. The presidential palace, the National Assembly, the Constitutional Court, the Central Electoral Commission and the twelve ministries are in the capital, and the headquarters of the State Security Directorate is a windowless black building that locals call ''the black box''. Viloga has the country''s largest car assembly plant, Slavna is a university town, Terna and Borovy are farming and residential towns round the capital, and Charna is an arms town whose tank and armoured-vehicle factories line the railway.
 
@@ -3016,11 +2997,11 @@ divisions:
   parent: div_f1bek0
   status: generated
   names: {zh: 卡斯特拉, en: Kastra, art-x-vanian: Kastra}
-  notes: {zh: '卡斯特拉是卡斯特里亚共和国的首都，也是卡斯特拉省的省会，坐落在维德拉岛东南部丘陵的中心，一条小河绕着老城所在的山丘流过，辖区面积约 8000 平方公里，人口约 220 万，是全国最大的城市。城名在古瓦尼亚语里的意思是「营垒」，相传王国时代东南诸省的守将曾在这座山丘上扎营，营火彻夜不熄，第二天山下的村民便把这里叫作卡斯特拉。独立战争时期，起义者在同一座山顶修起了要塞，城名从此又多了一层意思。
+  notes: {zh: '卡斯特拉是卡斯特里亚共和国的首都，也是卡斯特拉省的省会，坐落在维德拉岛东南部中心海拔约 1,900 米的一片高原盆地里，四面是更高的山，一条小河绕着老城所在的山丘流过，辖区面积约 8000 平方公里，人口约 220 万，是全国最大的城市。城名在古瓦尼亚语里的意思是「营垒」，相传王国时代东南诸省的守将曾在这座山丘上扎营，营火彻夜不熄，第二天山下的村民便把这里叫作卡斯特拉。独立战争时期，起义者在同一座山顶修起了要塞，城名从此又多了一层意思。
 
       首都的经济就是国家本身。总统府、国民议会、宪法法院和十二个部提供了全市近三分之一的工作岗位，国家安全总局的「黑盒子」周围聚集着一圈承接监控、安保和数据处理业务的公司，城北的媒体城里是国家电视台和几家主要报社的大楼。首都的年轻人说，在这里找工作，先要问的不是工资，而是这个单位「离政府有多近」。
 
-      城市分三层：山顶是要塞和老城，山脚下是王国时代的商业街，再往外是独立后修建的新城。新城以复兴大道为轴，大道宽阔笔直，两旁是整齐的政府大楼和种满红罂粟的花坛，尽头是独立广场，广场中央立着一轮十二道光芒的铜太阳，和国旗上的一模一样。城郊是一圈又一圈新建的公寓区，楼顶上挂着「秩序、复兴、祖国」的标语。
+      城市分三层：山顶是要塞和老城，山脚下是王国时代的商业街，再往外是独立后修建的新城。新城以复兴大道为轴，大道宽阔笔直，两旁是整齐的政府大楼和种满红罂粟的花坛，尽头是独立广场，广场中央立着一轮十二道光芒的铜太阳，和国旗上的一模一样。城郊是一圈又一圈新建的公寓区，楼顶上挂着「秩序、复兴、祖国」的标语。首都的天气冷而干：一年的雨雪不多，大半落在冬天，冬夜常冷到零下八九度，盆地里的积雪却不厚；夏天晴朗凉爽，中午不过十八九度，晚上出门要穿外套。复兴大道上的红罂粟只在六七月开花，政府的花匠每年要把花坛翻种两回。
 
       首都的人口来自全国各地。三角洲来的年轻人在餐馆和工地打工，山区来的人在数据中心和安保公司上班，城东的老街区里还住着一些察尔塔的阿尔沙韦提人，开烤肉铺和地毯店。新教教堂是城里最常见的公共建筑，阿尔沙韦提人的圣火祠只有一座，门口装着两个摄像头。社会信用评分在首都推行得最早，市民们习惯了随时在手机上查看自己的分数。
 
@@ -3030,11 +3011,11 @@ divisions:
 
       首都的地铁有五条线，1 号线从要塞脚下一直通到城南的高铁站，从那里乘直通列车可以北上瓦尼亚的首都斯韦滕。两国关系紧张的年份，这趟列车照样每天对开，车厢里坐满了探亲的人和做生意的人。
 
-      要塞的城墙上刻着独立战争阵亡者的名字，最下面一排留着一段空白的石面。导游说，那是留给「将来为祖国牺牲的人」的；老城的居民却有另一种说法：那段石面上原本刻着几个后来被认定为叛徒的名字，某一天夜里被磨平了。每年春天下过雨，石面上会隐约显出几道刻痕，孩子们喜欢用手指去描，保安看见了，就把他们轻轻赶开。', en: 'Kastra is the capital of the Republic of Kastria and the seat of Kastra Province, at the centre of the hills of south-eastern Vedra, where a small river winds round the hill of the old town. Its territory covers some 8,000 km² and it has about 2.2 million people, the largest city in the country. Its name means ''the encampment'' in Old Vanian: in the kingdom''s days, it is said, the commander of the south-eastern provinces pitched camp on this hill and his fires burned all night, and the next morning the villagers below began calling the place Kastra. In the war of independence the rebels built a fortress on the same hilltop, and the name took on a second meaning.
+      要塞的城墙上刻着独立战争阵亡者的名字，最下面一排留着一段空白的石面。导游说，那是留给「将来为祖国牺牲的人」的；老城的居民却有另一种说法：那段石面上原本刻着几个后来被认定为叛徒的名字，某一天夜里被磨平了。每年春天下过雨，石面上会隐约显出几道刻痕，孩子们喜欢用手指去描，保安看见了，就把他们轻轻赶开。', en: 'Kastra is the capital of the Republic of Kastria and the seat of Kastra Province, in a high basin at about 1,900 m at the centre of south-eastern Vedra, ringed by higher mountains, where a small river winds round the hill of the old town. Its territory covers some 8,000 km² and it has about 2.2 million people, the largest city in the country. Its name means ''the encampment'' in Old Vanian: in the kingdom''s days, it is said, the commander of the south-eastern provinces pitched camp on this hill and his fires burned all night, and the next morning the villagers below began calling the place Kastra. In the war of independence the rebels built a fortress on the same hilltop, and the name took on a second meaning.
 
       The capital''s economy is the state itself. The presidential palace, the National Assembly, the Constitutional Court and the twelve ministries provide nearly a third of the city''s jobs; a ring of firms doing surveillance, security and data-processing work has gathered round the State Security Directorate''s ''black box'', and the media city in the north holds the buildings of state television and several of the main newspapers. Young people in the capital say that when you look for a job here, the first question is not the pay but how ''close to the government'' the employer is.
 
-      The city has three layers: the fortress and the old town on the hilltop, the shopping streets of the kingdom''s days at the foot of the hill, and beyond them the new town built after independence. The new town is laid out along Renewal Avenue, broad and straight, lined with orderly government buildings and flowerbeds full of red poppies; at its end lies Independence Square, with a bronze sun of twelve rays in the middle, exactly like the one on the flag. On the outskirts ring after ring of new blocks of flats carry the slogan ''Order, renewal, homeland'' on their roofs.
+      The city has three layers: the fortress and the old town on the hilltop, the shopping streets of the kingdom''s days at the foot of the hill, and beyond them the new town built after independence. The new town is laid out along Renewal Avenue, broad and straight, lined with orderly government buildings and flowerbeds full of red poppies; at its end lies Independence Square, with a bronze sun of twelve rays in the middle, exactly like the one on the flag. On the outskirts ring after ring of new blocks of flats carry the slogan ''Order, renewal, homeland'' on their roofs. The capital''s weather is cold and dry: little rain or snow falls in a year, most of it in winter, and winter nights often drop to eight or nine degrees below zero, though the snow in the basin seldom lies deep; summers are clear and cool, no more than eighteen or nineteen degrees at midday, and a coat is needed in the evening. The red poppies on Renewal Avenue flower only in June and July, and the government''s gardeners replant the beds twice a year.
 
       The capital''s people come from the whole country. Young people from the delta work in restaurants and on building sites, people from the hills work in the data centres and security firms, and some Arshavetians from Tsarta live in the old quarter in the east of the city, keeping grill houses and carpet shops. Protestant churches are the commonest public buildings in the city; there is only one Hearth shrine of the Arshavetians, with two cameras over its door. The social credit score came to the capital first, and its citizens are used to checking their scores on their phones at any moment.
 
@@ -3106,11 +3087,11 @@ divisions:
   parent: div_f1bek0
   status: generated
   names: {zh: 斯拉夫纳, en: Slavna, art-x-vanian: Slavna}
-  notes: {zh: '斯拉夫纳是卡斯特里亚卡斯特拉省的大学城，位于首都卡斯特拉以西，坐落在首都通往察尔塔的河谷里，辖区面积约 5000 平方公里，人口约 40 万。城名在古瓦尼亚语里的意思是「有名的地方」，相传王国时代这里每年春天有一场集市，各地的说书人和抄书匠都来赶集，集市的名气比城还大，城名便由此而来。
+  notes: {zh: '斯拉夫纳是卡斯特里亚卡斯特拉省的大学城，位于首都卡斯特拉以西，坐落在首都通往察尔塔的一条高山河谷里，城区海拔约 1,700 米，四周是更高的雪山，辖区面积约 5000 平方公里，人口约 40 万。城名在古瓦尼亚语里的意思是「有名的地方」，相传王国时代这里每年春天有一场集市，各地的说书人和抄书匠都来赶集，集市的名气比城还大，城名便由此而来。
 
       斯拉夫纳的经济靠教育和科研。斯拉夫纳大学是卡斯特里亚最古老的大学，王国时代是东南诸省唯一的高等学府，今天有四万多名学生；城南的科学城里是国家科学院的十几个研究所，研究方向从农业育种、材料到计算机，其中有几个所为克列梅拉山里的数据中心做软件。全市每四个人里就有一个是学生、教师或研究人员。
 
-      老城保留着王国时代的样子，窄街两旁是石头砌的学院楼和学生公寓，书店、印刷所和便宜的小饭馆挤在一起。大学的主楼有一座钟楼，钟楼上的钟每隔一刻钟敲一次，城里人靠它上课和下班。科学城是独立后新建的，玻璃大楼之间是整齐的草坪，大门口有门禁，外人不能随便进去。
+      斯拉夫纳的天气和首都一样冷而干：冬天漫长，夜里常在零下七八度，河谷里的风很硬；夏天短而晴朗，中午二十度上下，是一年里最好的时候。老城保留着王国时代的样子，窄街两旁是石头砌的学院楼和学生公寓，书店、印刷所和便宜的小饭馆挤在一起。大学的主楼有一座钟楼，钟楼上的钟每隔一刻钟敲一次，城里人靠它上课和下班。科学城是独立后新建的，玻璃大楼之间是整齐的草坪，大门口有门禁，外人不能随便进去。
 
       斯拉夫纳的居民比全国平均年轻得多，暑假里城里一下子空了一半。学生来自全国各地，也有察尔塔的阿尔沙韦提学生，他们在宿舍里用自己的语言说话，在课堂上说瓦尼亚语。大学的神学院培养新教牧师，城里有一座天主教小教堂，是王国时代留下来的，每周日只有几十个人去做弥撒。
 
@@ -3120,11 +3101,11 @@ divisions:
 
       大学的图书馆里有一间不对外开放的阅览室，里面收着几十年来被下架的书。研究人员凭介绍信可以进去，但要在门口的登记簿上写下自己的名字和要看的书名。图书管理员说，这本登记簿本身就是一部值得研究的书。
 
-      钟楼的大钟曾经停过一次。那是复兴日前夜，钟楼的齿轮被人卡进了一本书，第二天全城的钟声都没有响。警察查了一个月，没有查出是谁干的，那本书被拿走以后再也没有人见过。从那以后，学生们之间流传一句话：「钟不响的时候，听得最清楚。」', en: 'Slavna is the university town of Kastra Province in Kastria, west of the capital Kastra in the river valley that leads towards Tsarta. Its territory covers some 5,000 km² and it has about 400,000 people. Its name means ''the renowned place'' in Old Vanian: in the kingdom''s days, it is said, a fair was held here every spring to which storytellers and copyists came from far and wide, and the fair was more famous than the town, which took its name from it.
+      钟楼的大钟曾经停过一次。那是复兴日前夜，钟楼的齿轮被人卡进了一本书，第二天全城的钟声都没有响。警察查了一个月，没有查出是谁干的，那本书被拿走以后再也没有人见过。从那以后，学生们之间流传一句话：「钟不响的时候，听得最清楚。」', en: 'Slavna is the university town of Kastra Province in Kastria, west of the capital Kastra in the high river valley that leads towards Tsarta, at about 1,700 m among higher, snow-capped mountains. Its territory covers some 5,000 km² and it has about 400,000 people. Its name means ''the renowned place'' in Old Vanian: in the kingdom''s days, it is said, a fair was held here every spring to which storytellers and copyists came from far and wide, and the fair was more famous than the town, which took its name from it.
 
       Slavna lives on education and research. Slavna University is Kastria''s oldest university, in the kingdom''s days the only place of higher learning in the south-eastern provinces, and today it has more than 40,000 students; the science city in the south of the town holds a dozen institutes of the National Academy of Sciences, working on everything from crop breeding and materials to computing, and several of them write software for the data centres in the Kremela Hills. One in four of the town''s people is a student, a teacher or a researcher.
 
-      The old town keeps the look of the kingdom''s days: stone college buildings and student lodgings line its narrow streets, crowded with bookshops, printers and cheap eating houses. The university''s main building has a clock tower whose bell strikes every quarter of an hour, and the town goes to class and leaves work by it. The science city was built after independence, its glass buildings set among neat lawns behind gates that outsiders may not freely pass.
+      Slavna''s weather is as cold and dry as the capital''s: the winters are long, the nights often fall to seven or eight degrees below zero and a hard wind blows down the valley; the summers are short and clear, around twenty degrees at midday, the best time of the year. The old town keeps the look of the kingdom''s days: stone college buildings and student lodgings line its narrow streets, crowded with bookshops, printers and cheap eating houses. The university''s main building has a clock tower whose bell strikes every quarter of an hour, and the town goes to class and leaves work by it. The science city was built after independence, its glass buildings set among neat lawns behind gates that outsiders may not freely pass.
 
       Slavna''s people are far younger than the national average, and in the summer holidays half the town empties at once. Students come from all over the country, Arshavetian students from Tsarta among them, who speak their own language in the halls and Vanian in class. The university''s divinity school trains Protestant pastors, and the town has a small Catholic chapel left from the kingdom''s days, where only a few dozen people go to Mass on Sundays.
 
@@ -3196,31 +3177,31 @@ divisions:
   parent: div_f1bek0
   status: generated
   names: {zh: 博罗维, en: Borovy, art-x-vanian: Borovy}
-  notes: {zh: '博罗维是卡斯特里亚卡斯特拉省的林业和住宅城市，位于首都卡斯特拉西南，坐落在一片近海的丘陵松林之中，往南二三十公里就是海岸，辖区面积约 4000 平方公里，人口约 25 万。城名在古瓦尼亚语里的意思是「松林」，相传王国时代的国王在这里打猎时迷了路，跟着松脂的香味走出了森林，从此下令保护这片松林，不许百姓砍伐。
+  notes: {zh: '博罗维是卡斯特里亚卡斯特拉省的林业和住宅城市，位于首都卡斯特拉西南，坐落在海拔约 1,600 米的一片高地上，往南二三十公里就是海岸，城下的山坡一直到海边都盖着松林，城后再往上，松树越来越矮、越来越稀，渐渐变成高山草地，辖区面积约 4000 平方公里，人口约 25 万。城名在古瓦尼亚语里的意思是「松林」，相传王国时代的国王在这里打猎时迷了路，跟着松脂的香味走出了森林，从此下令保护这片松林，不许百姓砍伐。
 
       博罗维的经济靠林业和首都。松林里有国营林场、锯木厂和家具厂，出产的松木家具和松脂制品销往全国；但如今城里一半以上的居民每天坐一个小时的城际快车去首都上班，城市越来越像首都的一个卧室。近年沿着松林边缘修了许多别墅区，买房的大多是首都的官员和商人。
 
-      博罗维的老城很小，一条主街两旁是木头房子，屋檐下挂着雕花的松木板。新城是一片片的别墅区和公寓楼，被松林隔开，每个小区都有自己的大门和保安。林间有几条修得很好的公路，通向一些地图上没有标出名字的院子，当地人只说那是「上面的人」的地方。
+      博罗维的天气比首都湿润，也温和一些：海上来的云在这里撞上山，冬天雨雪多，常常一连几天浓雾，夜里只比零度低一点；夏天凉爽，中午很少超过十七度，首都的人周末上来，多半是为了松林里的空气。老城很小，一条主街两旁是木头房子，屋顶又陡又长，屋檐下挂着雕花的松木板。新城是一片片的别墅区和公寓楼，被松林隔开，每个小区都有自己的大门和保安。林间有几条修得很好的公路，通向一些地图上没有标出名字的院子，当地人只说那是「上面的人」的地方。
 
       博罗维的居民分成两种人：老住户是林场工人和木匠的后代，说话带着浓重的本地口音；新住户是从首都搬来的中产家庭，周末在松林里骑自行车、采蘑菇。两种人很少来往，各去各的教堂，老住户去城中心的新教老教堂，新住户去新城里新修的那一座。
 
       博罗维在政治上服从中央，祖国复兴党在新老住户里都很受欢迎。别墅区里住着不少政府官员，选举日别墅区的人都会去投票。公民选择在新住户里有一些悄悄的支持者，但很少有人公开承认。林场工人则抱怨，城里的好地都盖了别墅，林场的工资却十年没涨过。
 
-      博罗维最有名的风俗是秋天的采蘑菇季。每年第一场秋雨之后，全城的人提着篮子进松林，谁家找到的蘑菇最多、最大，就会在主街的木头布告板上写下名字。老住户都有自己的「秘密蘑菇地」，只传给自己的孩子，从不告诉外人。
+      博罗维最有名的风俗是秋天的采蘑菇季。每年第一场秋雨之后，全城的人提着篮子下到城下的松林里，谁家找到的蘑菇最多、最大，就会在主街的木头布告板上写下名字。老住户都有自己的「秘密蘑菇地」，只传给自己的孩子，从不告诉外人。
 
       松林南面靠海的地方有一片军事禁区，是陆军的海岸靶场，铁丝网一直拉到林子深处。察尔塔实行紧急状态以后，调往北方的部队都要先在这里集训，禁区又往北扩了几公里，有几个老住户的蘑菇地也被圈了进去，他们只能隔着铁丝网看着蘑菇在里面长大、烂掉。
 
-      博罗维的林场里有一棵老松树，据说就是当年国王迷路时靠着休息的那一棵。树干上挂着一块铜牌，写着「王的松树」。独立后，有人提议把牌子换成「复兴之树」，林场的老护林员没有同意，说：「树不管谁当家，它只管长。」牌子到今天也没有换。', en: 'Borovy is a forestry and residential town of Kastra Province in Kastria, south-west of the capital Kastra among pine-covered hills near the sea, with the coast some twenty or thirty kilometres to the south. Its territory covers some 4,000 km² and it has about 250,000 people. Its name means ''the pine woods'' in Old Vanian: a king of the old kingdom, it is said, lost his way here while hunting and followed the scent of pine resin out of the forest, after which he ordered the woods protected and forbade the people to fell them.
+      博罗维的林场里有一棵老松树，据说就是当年国王迷路时靠着休息的那一棵。树干上挂着一块铜牌，写着「王的松树」。独立后，有人提议把牌子换成「复兴之树」，林场的老护林员没有同意，说：「树不管谁当家，它只管长。」牌子到今天也没有换。', en: 'Borovy is a forestry and residential town of Kastra Province in Kastria, south-west of the capital Kastra on an upland at about 1,600 m, with the coast some twenty or thirty kilometres to the south; pine forest covers the slopes below the town all the way to the sea, while above it the pines grow ever shorter and sparser and give way to mountain grassland. Its territory covers some 4,000 km² and it has about 250,000 people. Its name means ''the pine woods'' in Old Vanian: a king of the old kingdom, it is said, lost his way here while hunting and followed the scent of pine resin out of the forest, after which he ordered the woods protected and forbade the people to fell them.
 
       Borovy lives on forestry and on the capital. In the pine woods are state forestry farms, sawmills and furniture works, and their pine furniture and resin products are sold all over the country; but today more than half the town''s people take the hour-long express train to work in the capital every day, and the town is more and more the capital''s bedroom. In recent years many villa estates have been built along the edges of the woods, mostly bought by officials and businessmen from the capital.
 
-      Borovy''s old town is small, a single main street lined with wooden houses with carved pine boards hanging under their eaves. The new town is a scatter of villa estates and blocks of flats separated by the pine woods, each with its own gate and guards. Several well-kept roads run through the forest to compounds whose names are not on the map; locals say only that they belong to ''the people upstairs''.
+      Borovy''s weather is wetter than the capital''s and a little milder: clouds off the sea run into the mountains here, the winters bring plenty of rain and snow and days of thick fog, and the nights fall only a little below freezing; the summers are cool, seldom above seventeen degrees at midday, and people from the capital come up at weekends mostly for the air of the pine woods. The old town is small, a single main street lined with wooden houses with long, steep roofs and carved pine boards hanging under their eaves. The new town is a scatter of villa estates and blocks of flats separated by the pine woods, each with its own gate and guards. Several well-kept roads run through the forest to compounds whose names are not on the map; locals say only that they belong to ''the people upstairs''.
 
       Borovy''s people are of two kinds. The old residents are descended from forestry workers and carpenters and speak with a strong local accent; the newcomers are middle-class families from the capital who cycle and gather mushrooms in the woods at weekends. The two seldom mix and go to different churches, the old residents to the old Protestant church in the town centre, the newcomers to the new one in the new town.
 
       Borovy stands with the centre politically, and the Homeland Renewal Party is popular with old and new residents alike. Many government officials live in the villa estates, and the estates turn out to vote in force on election day. Citizens'' Choice has some quiet supporters among the newcomers, though few will admit it openly. The forestry workers complain that the town''s best land has gone to villas while their wages have not risen in ten years.
 
-      Borovy''s best-known custom is the mushroom season in autumn. After the first autumn rain the whole town goes into the pine woods with baskets, and whoever finds the most and the biggest mushrooms has their name written on the wooden notice board on the main street. Every old family has its own ''secret mushroom patch'', passed down only to its children and never revealed to outsiders.
+      Borovy''s best-known custom is the mushroom season in autumn. After the first autumn rain the whole town goes down into the pine woods below with baskets, and whoever finds the most and the biggest mushrooms has their name written on the wooden notice board on the main street. Every old family has its own ''secret mushroom patch'', passed down only to its children and never revealed to outsiders.
 
       South of the woods, towards the sea, lies a military zone, the army''s coastal firing range, whose barbed wire runs deep into the forest. After the state of emergency was declared in Tsarta, the troops sent north all trained here first, and the zone was pushed several kilometres further north, taking in the mushroom patches of a few old families, who can only watch through the wire as their mushrooms grow and rot inside.
 
@@ -3241,13 +3222,14 @@ divisions:
   parent: div_f1bek0
   status: generated
   names: {zh: 恰尔纳, en: Charna, art-x-vanian: Charna}
-  notes: {zh: '恰尔纳是卡斯特里亚卡斯特拉省的军工城市，位于首都卡斯特拉以南，坐落在经维洛加通往克列梅拉山的铁路线上，辖区面积约 4000 平方公里，人口约 20 万。城名在古瓦尼亚语里的意思是「黑色」，有人说是因为这里的土是黑的，也有人说是因为王国时代这里已经有了铁匠铺，炉子的烟把整个山谷熏黑了。本地人更喜欢第二种说法。
+  wonder: {zh: "世界海拔最高的城市，城区海拔约 3500 米", en: "The highest city in the world, about 3,500 m up"}
+  notes: {zh: '恰尔纳是卡斯特里亚卡斯特拉省的军工城市，位于首都卡斯特拉以南，建在西涅戈尔山脉南段海拔约 3,500 米的一片高山台地上，是世界上海拔最高的城市，经维洛加通往克列梅拉山的铁路从城下的山谷里穿过，辖区面积约 4000 平方公里，人口约 20 万。城名在古瓦尼亚语里的意思是「黑色」，有人说是因为这里的土是黑的，也有人说是因为王国时代这里已经有了铁匠铺，炉子的烟把整个山谷熏黑了。本地人更喜欢第二种说法。
 
-      恰尔纳的经济几乎全靠军工。沿着铁路排开的几家国有工厂生产坦克、装甲车、火炮和弹药，用的钢材来自克列梅拉山里的矿山和冶炼厂；城北还有一家机床厂，为全国的工厂提供设备。军工厂的订单来自国防部，工资比全省平均高出一截，城里几乎每一家人都有人在厂里上班。
+      恰尔纳的经济几乎全靠军工。几家国有工厂建在城下四五百米的山谷里，沿着铁路排开，生产坦克、装甲车、火炮和弹药，用的钢材来自克列梅拉山里的矿山和冶炼厂，每天早上，工人们坐通勤大巴沿着盘山路下到谷里上班；城北还有一家机床厂，为全国的工厂提供设备。军工厂的订单来自国防部，工资比全省平均高出一截，城里几乎每一家人都有人在厂里上班。
 
-      恰尔纳是一座半封闭的城市。进城的公路上有检查站，外地人要有邀请函才能过夜，工厂周围不许拍照。城市本身整齐而朴素，街道按工厂的编号命名，比如「第二厂街」「第四厂街」；中心广场上立着一座巨大的铁砧雕塑，和市旗上的一样，是独立战争时期城里的铁匠为起义军打造武器的纪念。
+      恰尔纳是一座半封闭的城市，也是一座终年寒冷的城市。这里没有一个月的平均气温在零度以上：雪从十月下到来年四月，夏天晴朗干燥，中午能有八九度，夜里照样在零下十度以下，背阴处的积雪一年到头不化。进城的公路上有检查站，外地人要有邀请函才能过夜，工厂周围不许拍照。城市本身整齐而朴素，楼房墙厚窗小，楼与楼之间用有顶的走廊连着，冬天出门不必走进风雪里；街道按工厂的编号命名，比如「第二厂街」「第四厂街」；中心广场上立着一座巨大的铁砧雕塑，和市旗上的一样，是独立战争时期城里的铁匠为起义军打造武器的纪念。
 
-      恰尔纳的居民大多是工程师、技工和他们的家人，很多人从父辈起就签了保密协议，在家里从不谈工作。城里的孩子们从小就知道哪些话不能问。新教教堂是城里唯一的老建筑，牧师说，他听到的忏悔里很少有罪，多的是失眠。
+      恰尔纳的居民大多是工程师、技工和他们的家人，很多人从父辈起就签了保密协议，在家里从不谈工作。外地人刚到恰尔纳，头几天常常头疼、喘不上气，夜里睡不着。城里的孩子们从小就知道哪些话不能问。新教教堂是城里唯一的老建筑，牧师说，他听到的忏悔里很少有罪，多的是失眠。
 
       恰尔纳在政治上坚定地支持中央，祖国复兴党在这里的得票率在七成半上下。军工厂的厂长们大多是执政党的议员，城里的工会也由执政党控制。瓦尼亚政府多次指责布拉什科分离武装使用的装甲车出自恰尔纳，卡斯特里亚政府则说那都是多年前出售的旧货。本地人对这件事从不发表意见。
 
@@ -3255,13 +3237,13 @@ divisions:
 
       近年军工厂开始从中国引进无人机的生产线，城里来了一批年轻的电子工程师，他们住在新修的公寓楼里，楼下开了城里的第一家奶茶店。老技工们说，以前的武器要靠手艺，现在的武器要靠电脑。
 
-      恰尔纳有一个流传很久的说法：城里的钟表比全国其他地方快两分钟，因为工厂的汽笛总是提前响。外地人第一次来，常常赶不上回首都的火车。有一年，一位来视察的部长也误了车，在车站等了三个小时。第二天，城里所有的钟都被调准了；一个星期以后，它们又快了两分钟。', en: 'Charna is an arms town of Kastra Province in Kastria, south of the capital Kastra on the railway that runs through Viloga to the Kremela Hills. Its territory covers some 4,000 km² and it has about 200,000 people. Its name means ''black'' in Old Vanian: some say for the black soil, others that there were already smithies here in the kingdom''s days and the smoke of their forges blackened the whole valley. Local people prefer the second story.
+      恰尔纳有一个流传很久的说法：城里的钟表比全国其他地方快两分钟，因为工厂的汽笛总是提前响。外地人第一次来，常常赶不上回首都的火车。有一年，一位来视察的部长也误了车，在车站等了三个小时。第二天，城里所有的钟都被调准了；一个星期以后，它们又快了两分钟。', en: 'Charna is an arms town of Kastra Province in Kastria, south of the capital Kastra, built on a high shelf at about 3,500 m in the southern Sinegor Range, the highest city in the world; the railway that runs through Viloga to the Kremela Hills passes through the valley below it. Its territory covers some 4,000 km² and it has about 200,000 people. Its name means ''black'' in Old Vanian: some say for the black soil, others that there were already smithies here in the kingdom''s days and the smoke of their forges blackened the whole valley. Local people prefer the second story.
 
-      Charna''s economy rests almost wholly on arms. Several state factories strung out along the railway build tanks, armoured vehicles, artillery and ammunition from steel supplied by the mines and smelters of the Kremela Hills; a machine-tool works in the north of the town equips factories all over the country. The arms works take their orders from the Ministry of Defence and pay well above the provincial average, and almost every household in town has someone working in them.
+      Charna''s economy rests almost wholly on arms. Several state factories stand in the valley some 400 to 500 m below the town, strung out along the railway, building tanks, armoured vehicles, artillery and ammunition from steel supplied by the mines and smelters of the Kremela Hills, and every morning the workers ride the buses down the hairpins to work; a machine-tool works in the north of the town equips factories all over the country. The arms works take their orders from the Ministry of Defence and pay well above the provincial average, and almost every household in town has someone working in them.
 
-      Charna is a half-closed town. There is a checkpoint on the road in, outsiders need an invitation to stay the night, and photography is forbidden round the factories. The town itself is tidy and plain, its streets named after the factories'' numbers, such as ''Works Two Street'' and ''Works Four Street''; in the central square stands a huge iron anvil, the same as the one on the town''s flag, commemorating the town''s smiths who forged weapons for the rebels in the war of independence.
+      Charna is a half-closed town, and a cold one all year round. No month here has a mean temperature above freezing: snow falls from October to April, and the summers are clear and dry, reaching eight or nine degrees at midday but still dropping below minus ten at night, while in the shade the snow never melts. There is a checkpoint on the road in, outsiders need an invitation to stay the night, and photography is forbidden round the factories. The town itself is tidy and plain, its buildings thick-walled and small-windowed and joined by covered passages so that no one need go out into the snow in winter, its streets named after the factories'' numbers, such as ''Works Two Street'' and ''Works Four Street''; in the central square stands a huge iron anvil, the same as the one on the town''s flag, commemorating the town''s smiths who forged weapons for the rebels in the war of independence.
 
-      Most of Charna''s people are engineers, skilled workers and their families, and many have been bound by secrecy agreements since their parents'' day and never talk about work at home. The town''s children learn early which questions not to ask. The Protestant church is the only old building in town, and its pastor says the confessions he hears hold few sins but plenty of sleeplessness.
+      Most of Charna''s people are engineers, skilled workers and their families, and many have been bound by secrecy agreements since their parents'' day and never talk about work at home. Newcomers often spend their first days with headaches and short of breath, lying awake at night. The town''s children learn early which questions not to ask. The Protestant church is the only old building in town, and its pastor says the confessions he hears hold few sins but plenty of sleeplessness.
 
       Charna is firmly with the centre, and the Homeland Renewal Party takes about three-quarters of the vote here. Most of the factory directors are deputies of the governing party, and the town''s trade unions are controlled by it. The Vanian government has repeatedly accused Charna of supplying the armoured vehicles used by Brashko''s separatist forces; the Kastrian government says they are old stock sold years ago. Local people never offer an opinion on the matter.
 
@@ -3648,9 +3630,9 @@ divisions:
   parent: div_hcsm26
   status: generated
   names: {zh: 泽拉蒂, en: Zelaty, art-x-vanian: Zelaty}
-  notes: {zh: '泽拉蒂是卡斯特里亚拉祖尔纳海岸省的葡萄酒之城，坐落在海岸背后的丘陵地带，城区在一条朝南的河谷里，四周的山坡上种满了葡萄和柑橘，辖区面积约 7000 平方公里，人口约 25 万。城名的意思是「金色的山坡」。传说最早来这里开荒的农民在秋天的傍晚看见夕阳照在成熟的葡萄园上，整面山坡像金子一样发光，就给这里取了这个名字。
+  notes: {zh: '泽拉蒂是卡斯特里亚拉祖尔纳海岸省的葡萄酒之城，坐落在海岸背后的山地里，城区在海拔约 1,400 米的一条朝南的河谷里，四周的向阳山坡上种满了葡萄，辖区面积约 7000 平方公里，人口约 25 万。城名的意思是「金色的山坡」。传说最早来这里开荒的农民在秋天的傍晚看见夕阳照在成熟的葡萄园上，整面山坡像金子一样发光，就给这里取了这个名字。
 
-      葡萄酒和水果是泽拉蒂的命脉。河谷两侧的山坡上有两百多家酒庄，出产卡斯特里亚最好的白葡萄酒，酒标上大多印着金色的山坡。谷底的平地种着柑橘、桃子和无花果，每年夏秋两季，冷藏卡车把水果运往首都和三角洲的港口。城北有一座国营的果汁厂和一座罐头厂，是本地最大的雇主。
+      葡萄酒和水果是泽拉蒂的命脉。河谷两侧的山坡上有两百多家酒庄，出产卡斯特里亚最好的白葡萄酒，酒标上大多印着金色的山坡。这么高的地方种葡萄并不容易：夏天中午也只有十七八度，夜里凉到两三度，葡萄要到十月底才熟透，春天一有晚霜，酒农们就在葡萄行间点起火盆守一整夜。也正是这份凉意让葡萄留住了酸味，酿出的白葡萄酒清冽爽口。谷底的平地上是一排排玻璃温室，借着充足的阳光种柑橘、桃子和无花果，每年夏秋两季，冷藏卡车把水果运往首都和三角洲的港口。城北有一座国营的果汁厂和一座罐头厂，是本地最大的雇主。
 
       泽拉蒂的城区不大，一条主街沿着河谷蜿蜒，两旁是石头砌成的老酒窖和品酒室。城中心的广场上有一座新教教堂，钟楼是全城最高的建筑，钟声在河谷里能传出好几公里。城外的山坡上散布着酒庄的庄园，石墙和柏树把一块块葡萄园隔开，秋天的时候，整条河谷都飘着葡萄发酵的气味。
 
@@ -3658,13 +3640,13 @@ divisions:
 
       泽拉蒂在政治上服从中央，祖国复兴党在市议会里占绝对多数。酒农们关心的主要是水和价格：枯水年的时候，河谷的灌溉用水要和下游沿海的城镇和酒店统筹分配，酒农和海边的酒店之间常有争执。近年来政府提高了葡萄酒出口的补贴，酒农的收入增加了不少，城里对政府的满意度也随之提高。
 
-      泽拉蒂的人口一半住在城里，一半住在山坡上的村庄里。每年采摘季节，从三角洲和山区来的季节工住进酒庄的宿舍，和本地人一起采葡萄、摘柑橘。很多季节工年复一年回到同一座酒庄，有的和本地人结了婚，在河谷里安了家，他们的孩子如今也在酒庄里工作。
+      泽拉蒂的人口一半住在城里，一半住在山坡上的村庄里。每年采摘季节，从三角洲和山区来的季节工住进酒庄的宿舍，和本地人一起采葡萄、在温室里摘果子。很多季节工年复一年回到同一座酒庄，有的和本地人结了婚，在河谷里安了家，他们的孩子如今也在酒庄里工作。
 
-      泽拉蒂最重要的节日是秋天的「金坡节」。采摘结束后的那个星期天，全城的人带着第一批新酒走上城北的山坡，等着太阳落山，看夕阳把葡萄园染成金色。酒农们先把一杯新酒倒在地上敬给土地，然后才开始喝酒唱歌，一直到深夜。
+      泽拉蒂最重要的节日是秋天的「金坡节」。采摘结束后的那个星期天，全城的人裹着大衣、带着第一批新酒走上城北的山坡，等着太阳落山，看夕阳把葡萄园染成金色。酒农们先把一杯新酒倒在地上敬给土地，然后才开始喝酒唱歌，一直到深夜。
 
-      泽拉蒂还有一个习俗：每个孩子出生的那一年，父母会在家里的酒窖中存下一瓶当年的酒，等孩子结婚的时候再打开。城里最老的一座酒窖里存着一瓶一百多年前的酒，当年的那个孩子一辈子没有结婚，酒也就一直没有开。如今酒窖的主人是他的曾侄孙，他说这瓶酒他不打算开，只是每年秋天把它擦一遍。', en: 'Zelaty is the wine town of Kastria''s Lazurna Coast Province, in the hills behind the coast, its streets set in a south-facing valley with vines and citrus on every slope around: some 7,000 km² and about 250,000 people. Its name means ''the golden slope''. The first farmers to clear the land here, legend says, saw the setting sun of an autumn evening shining on the ripe vineyards so that the whole hillside glowed like gold, and named the place for it.
+      泽拉蒂还有一个习俗：每个孩子出生的那一年，父母会在家里的酒窖中存下一瓶当年的酒，等孩子结婚的时候再打开。城里最老的一座酒窖里存着一瓶一百多年前的酒，当年的那个孩子一辈子没有结婚，酒也就一直没有开。如今酒窖的主人是他的曾侄孙，他说这瓶酒他不打算开，只是每年秋天把它擦一遍。', en: 'Zelaty is the wine town of Kastria''s Lazurna Coast Province, in the mountains behind the coast, its streets set at about 1,400 m in a south-facing valley with vines on every sunny slope around: some 7,000 km² and about 250,000 people. Its name means ''the golden slope''. The first farmers to clear the land here, legend says, saw the setting sun of an autumn evening shining on the ripe vineyards so that the whole hillside glowed like gold, and named the place for it.
 
-      Wine and fruit are Zelaty''s lifeblood. More than two hundred estates on the valley slopes make Kastria''s best white wine, most of their labels printed with a golden hillside. The flat valley floor grows citrus, peaches and figs, and every summer and autumn refrigerated lorries carry the fruit to the capital and the ports of the delta. North of the town a state juice plant and a cannery are the largest local employers.
+      Wine and fruit are Zelaty''s lifeblood. More than two hundred estates on the valley slopes make Kastria''s best white wine, most of their labels printed with a golden hillside. Growing vines this high is not easy: summer days reach only seventeen or eighteen degrees and the nights drop to two or three, the grapes are not fully ripe until late October, and when a late frost threatens in spring the growers keep watch all night among the rows beside braziers. Yet it is this coolness that keeps the grapes'' acidity and makes the white wine so crisp. The flat valley floor is covered in rows of glasshouses that use the plentiful sun to grow citrus, peaches and figs, and every summer and autumn refrigerated lorries carry the fruit to the capital and the ports of the delta. North of the town a state juice plant and a cannery are the largest local employers.
 
       Zelaty is small, its main street winding along the valley between old stone wine cellars and tasting rooms. On the central square stands a Protestant church whose bell tower is the tallest building in town, its bells carrying several kilometres down the valley. The estates are scattered over the slopes outside the town, their vineyards divided by stone walls and cypresses, and in autumn the whole valley smells of fermenting grapes.
 
@@ -3672,9 +3654,9 @@ divisions:
 
       Politically Zelaty stands with the centre, and the Homeland Renewal Party holds an absolute majority on the city council. The winegrowers care mainly about water and prices: in dry years the valley''s irrigation water has to be shared with the coastal towns and hotels downstream, and the winegrowers and the seaside hotels often quarrel. In recent years the government has raised its subsidy for wine exports, the growers'' incomes have risen markedly, and satisfaction with the government has risen with them.
 
-      Half of Zelaty''s people live in the town and half in the villages on the slopes. Each harvest, seasonal workers from the delta and the hills move into the estates'' hostels and pick grapes and citrus alongside the locals. Many return to the same estate year after year; some have married locals and settled in the valley, and their children now work on the estates too.
+      Half of Zelaty''s people live in the town and half in the villages on the slopes. Each harvest, seasonal workers from the delta and the hills move into the estates'' hostels and pick grapes and greenhouse fruit alongside the locals. Many return to the same estate year after year; some have married locals and settled in the valley, and their children now work on the estates too.
 
-      Zelaty''s most important festival is the Feast of the Golden Slope in autumn. On the Sunday after the harvest ends the whole town carries the first new wine up the slope north of the town and waits for sunset to watch the vineyards turn gold. The growers first pour a glass of new wine on the ground as an offering to the land, and only then begin drinking and singing, late into the night.
+      Zelaty''s most important festival is the Feast of the Golden Slope in autumn. On the Sunday after the harvest ends the whole town, wrapped in coats, carries the first new wine up the slope north of the town and waits for sunset to watch the vineyards turn gold. The growers first pour a glass of new wine on the ground as an offering to the land, and only then begin drinking and singing, late into the night.
 
       Zelaty has another custom: in the year a child is born, the parents lay down a bottle of that year''s wine in the family cellar, to be opened at the child''s wedding. The oldest cellar in town holds a bottle more than a hundred years old; the child it was laid down for never married, so it has never been opened. Its owner today is that man''s great-grandnephew, who says he has no plans to open it, but wipes it clean every autumn.'}
   codes: {admin: KAS-03-03, city: KAS ZLT}
@@ -4371,6 +4353,19 @@ divisions:
         party: pty_p7mjgs
         seats: 15
         color: '#27AE60'
+      sits: 塞韦尔纳议会
+      chambers:
+      - names: {zh: 劳动院, en: Chamber of Labour}
+        sits: 塞韦尔纳议会
+        seats: 48
+        basis: corporate
+        powers: {zh: "工资、工时、劳动保护、养老金和共同决定制的法案须先送劳动院审议，劳动院可以把法案推迟六个月，但不能否决；它也可以自己提出这方面的法案。", en: "Bills on wages, working hours, safety at work, pensions and co-determination go to it first; it may hold them back for six months but cannot veto them, and it may bring such bills of its own."}
+        groups:
+        - {names: {zh: 塞韦尔纳工会联合会代表, en: Delegates of the Severnan Confederation of Trade Unions}, seats: 24, color: '#B03A2E'}
+        - {names: {zh: 雇主联合会代表, en: Delegates of the Employers' Federation}, seats: 16, color: '#2C3E50'}
+        - {names: {zh: 塞韦尔纳合作社联盟代表, en: Delegates of the Severnan Co-operative Union}, seats: 8, color: '#D4AC0D'}
+        notes: {zh: "代表由工会联合会、雇主联合会和合作社联盟各自的代表大会选出，任期四年。", en: "Delegates are chosen by the congresses of the trade union confederation, the employers' federation and the co-operative union, for four years."}
+      relations: {zh: "人民议会是立法机关，首相向它负责；劳动院是共同决定制在国家一级的延伸，劳资双方在这里先把劳动法案谈一遍，人民议会在推迟期满后可以照原样通过。", en: "The People's Assembly makes the law and the Prime Minister answers to it; the Chamber of Labour carries co-determination up to the level of the state, where workers and employers go over labour bills first, and once the delay has run the People's Assembly may pass them as they stand."}
     executive:
       names: {zh: 内阁, en: Cabinet}
       head:
@@ -4706,6 +4701,23 @@ divisions:
       - names: {zh: 抽签产生的公民代表, en: Citizens drawn by lot}
         seats: 101
         color: '#E09F3E'
+      chambers:
+      - names: {zh: 公民审议院, en: Citizens' Review Chamber}
+        seats: 31
+        basis: sortition
+        powers: {zh: "抽签大会通过的法律和预算先送审议院复读，审议院不能修改，只能附上理由退回大会重议一次。", en: "Laws and budgets the Lot Assembly passes go to it for a second reading; it cannot amend them, only send them back once with its reasons."}
+        groups:
+        - {names: {zh: 抽签产生的四十岁以上公民, en: Citizens over forty drawn by lot}, seats: 31, color: '#C27C2C'}
+        notes: {zh: "只从年满四十岁的公民中抽签，任期一年。", en: "Drawn by lot from citizens aged forty or over, for one year."}
+      - names: {zh: 宪法陪审团, en: Constitutional Jury}
+        sits: 塔拉什抽签大会堂
+        seats: 201
+        basis: sortition
+        powers: {zh: "只在修改基本法时召集，听完双方陈述后投票，过三分之二才能通过，决定是最终的。", en: "Called only to amend the Basic Law; it hears both sides and votes, a change needing two-thirds, and its decision is final."}
+        groups:
+        - {names: {zh: 抽签产生的公民陪审员, en: Citizen jurors drawn by lot}, seats: 201, color: '#8C5A1E'}
+        notes: {zh: "每次召集时重新抽签，审完一项修正案就解散。", en: "Drawn afresh each time it is called and dissolved once it has decided the amendment."}
+      relations: {zh: "抽签大会是立法机关，行政轮值厅向它负责；公民审议院只能把法律退回重议一次，大会再次通过即成为法律；基本法的修改要另抽宪法陪审团表决，大会无权自己修改。", en: "The Lot Assembly makes the law and the Rotating Executive answers to it; the Citizens' Review Chamber can only send a law back once, and the Assembly's second vote is final; the Basic Law can be changed only by a Constitutional Jury drawn for the purpose, never by the Assembly alone."}
     executive:
       names: {zh: 行政轮值厅, en: Rotating Executive}
       head:
@@ -5227,6 +5239,7 @@ divisions:
   parent: div_j4b86b
   status: generated
   names: {zh: 米罗港, en: Miroport, art-x-vanian: Miroport}
+  wonder: {zh: "世界唯一由两个国家共同管理的城市", en: "The only city in the world governed jointly by two states"}
   notes: {zh: '米罗港是米罗港共管市的全部，城市就是整个共管区，坐落在米罗湖东北岸，西北是瓦尼亚的米罗湖省，东面是瓦尼亚的布拉什科省，城南的大片湖面也属布拉什科，湖的南端才是卡斯特里亚，辖区面积约 600 平方公里，是岛上面积最小的城市辖区之一，人口约 100 万。城名的意思是「米罗湖的港」，而「米罗」在古语里的意思是「平静」：湖面很少起浪，相传王国时代的船夫说，这片湖水平得能照见人心。如今，这座湖港却夹在两个互不信任的国家之间。
 
       米罗港靠贸易、媒体和物流为生。湖上的货船把瓦尼亚的汽车和电池、卡斯特里亚三角洲的稻米在这里转运，城东的物流园是两国之间最大的货物集散地，卡车排队等着在两国的海关各盖一次章。米罗港也是岛上的媒体之城：独立媒体《湖岸》、几家国际通讯社的分社和两国的广播电台都在城里，湖边的会展中心一年要办几十场博览会。

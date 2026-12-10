@@ -199,13 +199,23 @@ countries:
         - {zh: 国土安全部, en: Department of Homeland Security}
         notes: {zh: "总统既是国家元首也是政府首脑，内阁由副总统和十五个行政部门的首长组成，部长由总统提名、参议院确认，对总统负责。", en: "The President is both head of state and head of government. The Cabinet is made up of the Vice President and the heads of the fifteen executive departments, who are nominated by the President, confirmed by the Senate and answer to the President."}
       legislature:
-        names: {zh: 国会, en: Congress}
-        seats: 535
+        names: {zh: 国会众议院, en: House of Representatives}
+        seats: 435
         groups:
-        - {names: {zh: 共和党, en: Republican Party}, seats: 271, color: '#E81B23'}
-        - {names: {zh: 民主党, en: Democratic Party}, seats: 262, color: '#1A6FD1'}
-        - {names: {zh: 无党派, en: Independents}, seats: 2, color: '#9E9E9E'}
-        notes: {zh: "国会由参议院（100 席，每州 2 席，任期六年）和众议院（435 席，按人口分配，任期两年）组成，议员都由选民直接选举。图中是两院合计的议席。", en: "Congress is made up of the Senate (100 seats, two per state, for six years) and the House of Representatives (435 seats shared out by population, for two years), all elected directly by the voters. The chart shows the seats of both houses together."}
+        - {names: {zh: 共和党, en: Republican Party}, seats: 218, color: '#E81B23'}
+        - {names: {zh: 民主党, en: Democratic Party}, seats: 217, color: '#1A6FD1'}
+        chambers:
+        - names: {zh: 国会参议院, en: Senate}
+          seats: 100
+          basis: elected
+          powers: {zh: "与众议院权力相同，法案须经两院通过；另独享批准条约、确认部长和法官任命、审理弹劾案的权力。", en: "Equal to the House in making law, a bill needing both; the Senate alone ratifies treaties, confirms ministers and judges and tries impeachments."}
+          groups:
+          - {names: {zh: 共和党, en: Republican Party}, seats: 53, color: '#E81B23'}
+          - {names: {zh: 民主党, en: Democratic Party}, seats: 45, color: '#1A6FD1'}
+          - {names: {zh: 无党派, en: Independents}, seats: 2, color: '#9E9E9E'}
+          notes: {zh: "每州 2 席，任期六年，每两年改选三分之一。", en: "Two seats a state, for six years, a third elected every two years."}
+        relations: {zh: "两院同为国会，法案须以相同文本经两院通过、总统签署；文本不同时由两院协商委员会拟出折中文本。总统否决的法案，两院各以三分之二多数可以推翻。", en: "The two houses together are Congress: a bill must pass both in the same words and be signed by the President, a conference committee settling differences between their texts, and a veto can be overridden by two-thirds of each house."}
+        notes: {zh: "众议院 435 席，按人口分配给各州，任期两年，议员都由选民直接选举。", en: "The House has 435 seats shared out among the states by population, elected directly for two years."}
       judiciary:
         names: {zh: 美国最高法院, en: Supreme Court of the United States}
         title: {zh: 首席大法官, en: Chief Justice}

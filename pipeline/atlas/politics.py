@@ -299,6 +299,13 @@ def _person(rng: np.random.Generator, pools: dict, lang: str, taken: set[str]) -
             given, family = given + stage.get("given", []), family + stage.get("family", [])
 
 
+def seats_held_in(seats_held: dict, at: str, chamber: dict, i: int) -> None:
+    """A party's groups in a further chamber (chambers: of a legislature, M181) count among its seats there."""
+    for g in chamber.get("groups", []):
+        if (p := g.get("party")) in seats_held:
+            seats_held[p].append({"at": at, "seats": g["seats"], "of": chamber["seats"], "chamber": i})
+
+
 def _chamber(won: dict[str, int], share: dict[str, float], extra: dict, gov: list[str]) -> dict:
     parties = sorted((p for p in won if won[p] or share[p] >= 0.01), key=lambda p: (-won[p], -share[p]))
     return {
@@ -679,6 +686,94 @@ def _councils(world: World, model: dict, entities: dict, people: "_People") -> N
             **_chamber(won, share, {}, gov),
         }
 
+def _units(world: World, model: dict, entities: dict, people: "_People", seats_held: dict) -> None:
+    """The governments and assemblies of a state's first-level units (politics.yaml units:, M182), keyed by state, a
+    unit's local entry replacing what it names. An appointed unit has only its head and how the head is chosen;
+    otherwise the assembly's seats go to the parties by their city councils' votes, weighted by the cities'
+    people, by d'Hondt, and the government is formed as a city's is, from the state's council order (a unit's local
+    one first). A chamber delegated by the units (quota:) is then filled: a unit's votes go to its government's
+    parties by their seats, an appointed unit's to its delegation (vacant: those who send none)."""
+    cspec = model.get("councils", {})
+    for sid, spec in model.get("units", {}).items():
+        state = world.divisions[sid]
+        for u in sorted(world.children(sid), key=lambda d: d["id"]):
+            if u.get("subtype") != "dependency":
+                continue
+            uid = u["id"]
+            b = {**{k: v for k, v in spec.items() if k != "local"}, **spec.get("local", {}).get(uid, {})}
+            langs = _langs(entities, uid)
+            head = {"title": b["head"], "name": people.draw("unit-head:" + uid, langs, where=sid)}
+            out = {"names": b["names"], **({"notes": b["notes"]} if "notes" in b else {})}
+            if b.get("appointed"):
+                entities[uid]["council"] = {**out, "appointed": True, **({"basis": b["basis"]} if "basis" in b else {}), "head": head}
+                continue
+            votes: dict[str, float] = {}
+            weight = turnout = 0.0
+            for c in world.children(uid):
+                council = entities.get(c["id"], {}).get("council")
+                if c.get("subtype") != "locality" or not council or council.get("appointed"):
+                    continue
+                w = float(c.get("population") or 0)
+                weight += w
+                turnout += w * council["turnout"]
+                for p in council["parties"]:
+                    votes[p["id"]] = votes.get(p["id"], 0.0) + w * p["vote"]
+            tot = sum(votes.values())
+            share = {p: v / tot for p, v in votes.items()}
+            b0, b1, lo, hi = b.get("seats", (41, 8, 21, 101))
+            seats = int(np.clip(round(b0 + b1 * math.log2(max(u.get("population", 1_000_000), 1) / 1_000_000)), lo, hi))
+            seats += 1 - seats % 2
+            won = {p: 0 for p in share}
+            for _ in range(seats):
+                p = max(share, key=lambda q: share[q] / (won[q] + 1))
+                won[p] += 1
+            cs = cspec.get(sid, {})
+            order = b.get("government") or cs.get("local", {}).get(uid, {}).get("government") or cs.get("government", [])
+            gov = [p for p in order if won.get(p)]
+            for p in sorted(won, key=lambda q: (-won[q], -share[q])):
+                if sum(won[g] for g in gov) * 2 > seats:
+                    break
+                if p not in gov and won[p]:
+                    gov.append(p)
+            lead = gov[0]
+            entities[uid]["council"] = {
+                **out, "turnout": round(turnout / weight, 1),
+                "head": {**head, "party": lead},
+                "speaker": {"title": b["speaker"], "party": lead, "name": people.draw("unit-speaker:" + uid, langs, where=sid)},
+                **_chamber(won, share, {}, gov),
+            }
+            for p, n in won.items():
+                if n and p in seats_held:
+                    seats_held[p].append({"at": uid, "seats": n, "of": seats})
+    for sid, e in entities.items():
+        leg = e.get("legislature") or (e.get("nation") or {}).get("legislature") or {}
+        for i, ch in enumerate(leg.get("chambers", [])):
+            if "quota" not in ch:
+                continue
+            held: dict[str, int] = {}
+            for uid, n in ch["quota"].items():
+                council = entities[uid]["council"]
+                if council.get("appointed"):
+                    key = "vacant" if uid in ch.get("vacant", []) else "appointed"
+                    held[key] = held.get(key, 0) + n
+                    continue
+                gseats = {p["id"]: p["seats"] for p in council["parties"] if p["id"] in council["government"]}
+                got = {p: 0 for p in gseats}
+                for _ in range(n):
+                    p = max(gseats, key=lambda q: gseats[q] / (got[q] + 1))
+                    got[p] += 1
+                for p, k in got.items():
+                    held[p] = held.get(p, 0) + k
+            groups = []
+            for p, n in sorted(held.items(), key=lambda x: (x[0] in ("vacant", "appointed"), -x[1])):
+                if p in ("vacant", "appointed"):
+                    groups.append({"names": ch[p + "_group"]["names"], "seats": n, "color": ch[p + "_group"]["color"]})
+                else:
+                    groups.append({"names": model["_party_names"][p], "seats": n, "color": model["_party_colors"][p], "party": p})
+            ch["groups"] = groups
+            seats_held_in(seats_held, sid, ch, i)
+
+
 def _key_offices(entities: dict, people: "_People", nid: str, n: dict) -> None:
     """A state's key offices, each holder drawn unless the card block names them."""
     langs, avoid = _name_langs(entities, nid, n), {_given(n["head"]["name"])}
@@ -848,6 +943,8 @@ def annotate(world: World, entities: dict) -> None:
     if not model:
         return
     parties = {p["id"]: p for p in model["parties"]}
+    model["_party_names"] = {pid: p["names"] for pid, p in parties.items()}
+    model["_party_colors"] = {pid: p["color"] for pid, p in parties.items()}
     seats_held: dict[str, list[dict]] = {pid: [] for pid in parties}
     people = _People(model, entities)
     holders: dict[str, dict] = {}
@@ -878,6 +975,7 @@ def annotate(world: World, entities: dict) -> None:
             **({"elected": True} if elected else {}),
             **({"notes": leg["notes"]} if "notes" in leg else {}),
             **({"system_notes": leg["system_notes"]} if "system_notes" in leg else {}),
+            **{k: leg[k] for k in ("chambers", "relations") if k in leg},
             "head": head,
             **({} if elected or "governor_name" not in leg else {"governor": {"title": leg["governor"], "name": leg["governor_name"],
                                                 **({"note": leg["governor_note"]} if "governor_note" in leg else {})}}),
@@ -904,6 +1002,8 @@ def annotate(world: World, entities: dict) -> None:
         for p, n in won.items():
             if n:
                 seats_held[p].append({"at": tid, "seats": n, "of": sum(won.values())})
+        for i, ch in enumerate(leg.get("chambers", [])):
+            seats_held_in(seats_held, tid, ch, i)
         pops = {d: world.divisions[d]["population"] for d in terr.districts}
         total_pop = sum(pops.values())
         votes = terr.votes(terr.districts)
@@ -960,6 +1060,8 @@ def annotate(world: World, entities: dict) -> None:
         if seated := p.get("seated"):
             leg = world.divisions[seated]["nation"]["legislature"]
             seats_held[pid] += [{"at": seated, "seats": g["seats"], "of": leg["seats"]} for g in leg["groups"] if g.get("party") == pid]
+            for i, ch in enumerate(leg.get("chambers", [])):
+                seats_held[pid] += [{"at": seated, "seats": g["seats"], "of": ch["seats"], "chamber": i} for g in ch.get("groups", []) if g.get("party") == pid]
         state = seated or p.get("based")
         home = state or max(p["targets"], key=p["targets"].get)
         hq = p.get("hq") or world.divisions[home].get("capital")
@@ -996,6 +1098,7 @@ def annotate(world: World, entities: dict) -> None:
     _leadership(world, model, entities, people, parties, seats_held)
     _organizations(world, model, entities, people)
     _councils(world, model, entities, people)
+    _units(world, model, entities, people, seats_held)
     if dump := os.environ.get("ATLAS_DUMP_NAMES"):  # every drawn name by its key, to carry renames into the texts
         with open(dump, "w", encoding="utf-8") as f:
             json.dump(people.memo, f, ensure_ascii=False)

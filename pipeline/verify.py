@@ -705,7 +705,33 @@ def check_wonders(ents: dict) -> dict[str, list[str]]:
             n = re.search(r"约 ?([\d,]+) ?公里(?!每)", clause)
             if n and what != "speed" and mine and abs(float(n.group(1).replace(",", "")) - mine) > 0.05 * mine:
                 bad.append(f"{e['names']['zh']}: the wonder says {n.group(1)} km, the build {mine:g} km")
-    return {"route wonders hold": bad}
+    return {"route wonders hold": bad, "place wonders hold": _place_wonders(ents)}
+
+
+# Records a natural feature's or a city's wonder claims (M180): the phrase, who may hold it, the figure and its unit.
+PLACE_RECORDS = (
+    ("世界最大的岛屿", lambda e: e.get("subtype") == "island", lambda e: e.get("stats", {}).get("area_km2_mapped", 0), r"约 ?([\d.]+) ?万平方公里", 1e4),
+    ("世界海拔最高的城市", lambda e: e.get("subtype") == "locality", lambda e: e.get("stats", {}).get("elev_center_m", 0), r"海拔约 ?([\d,]+) ?米", 1),
+)
+
+
+def _place_wonders(ents: dict) -> list[str]:
+    """Every record an island's or a city's wonder claims still holds, its figure within 5% of the built one."""
+    bad = []
+    for e in ents.values():
+        w = (e.get("wonder") or {}).get("zh", "") if isinstance(e.get("wonder"), dict) else ""
+        for phrase, fits, measure, figure, unit in PLACE_RECORDS:
+            if phrase not in w:
+                continue
+            if not fits(e):
+                bad.append(f"{e['names']['zh']}: 「{phrase}」 does not fit it")
+                continue
+            top = max((x for x in ents.values() if fits(x)), key=measure)
+            if top is not e:
+                bad.append(f"{e['names']['zh']}: 「{phrase}」 is {top['names']['zh']} ({measure(top):g} against {measure(e):g})")
+            if (n := re.search(figure, w)) and abs(float(n.group(1).replace(",", "")) * unit - measure(e)) > 0.05 * measure(e):
+                bad.append(f"{e['names']['zh']}: the wonder says {n.group(1)}, the build {measure(e):g}")
+    return bad
 
 
 def check_intros(ents: dict) -> dict[str, list[str]]:
@@ -832,6 +858,38 @@ EXPLORE_GROUPS = ROOT / "src" / "lib" / "explore-groups.json"
 EXPLORE_ROUTES = {"national_expressway", "territorial_expressway", "territorial_highway", "intercity_rail", "freight_rail", "metro"}
 
 
+def check_chambers(ents: dict) -> dict[str, list[str]]:
+    """Legislatures of more than one chamber (M181): every further chamber has its own building among the state's
+    places (where its first chamber has one on the map), a party sits in a chamber only where it holds a group there, and a state whose card speaks of its own
+    second chamber (两院, 参议院) has one in its data."""
+    out: dict[str, list[str]] = {"chamber building": [], "second chamber": [], "chamber seats": []}
+    places: dict[str, set[str]] = {}
+    for e in ents.values():
+        if e.get("kind") == "place":
+            for a in e.get("ancestors") or []:
+                places.setdefault(a, set()).add(e["names"]["zh"])
+    for e in ents.values():
+        if e.get("kind") != "division":
+            continue
+        fixed = (e.get("nation") or {}).get("legislature") or {}
+        leg = e.get("legislature") or (fixed if "groups" in fixed else {})
+        if not leg:
+            continue
+        name = e["names"]["zh"]
+        # a chamber's building carries its name, or the one it meets in (sits:); a state whose capital is off the map has none
+        mapped = any(leg.get("sits", leg["names"]["zh"]) in n for n in places.get(e["id"], ()))
+        for i, c in enumerate(leg.get("chambers", [])):
+            if mapped and not any(c.get("sits", c["names"]["zh"]) in n for n in places.get(e["id"], ())):
+                out["chamber building"].append(f"{name}: no building for {c['names']['zh']}")
+            for g in c["groups"]:
+                if (p := g.get("party")) and not any(s.get("chamber") == i and s["at"] == e["id"] for s in ents.get(p, {}).get("seats", [])):
+                    out["chamber seats"].append(f"{name} {c['names']['zh']}: {p} holds no seats there")
+        if e.get("subtype") == "country" and re.search(r"两院|参议院", (e.get("notes") or {}).get("zh", "")) \
+                and not (leg.get("chambers") or leg.get("upper")):
+            out["second chamber"].append(f"{name}: its card speaks of a second chamber its legislature does not have")
+    return out
+
+
 def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
     """The search box's explore list reaches everything it is meant to (M177), by the rules SearchBox follows: every
     state sits under China, the United States or an island of states (an island region's bounds hold its centre);
@@ -878,7 +936,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest)):
+                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents)):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))
