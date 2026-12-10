@@ -80,6 +80,10 @@ export interface Entity {
     city?: string;
     iso3166_1?: { alpha2: string; alpha3: string; numeric: string };
   };
+  /** Licence plates (M189): a division's plate prefix (NV·A, SVE·1, AMB). */
+  plate?: string;
+  /** A state's plate rule: its international vehicle code, the rule, a sample plate and special series. */
+  plates?: { intl: string | null; rule: Localized; notes: Localized; level1: string; sample: string | null; series?: { code: string; names: Localized }[] };
   population?: number;
   area_km2?: number;
   notes?: Localized;

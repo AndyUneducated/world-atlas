@@ -23,7 +23,7 @@ from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import cache, climate, common, economy, politics, sites, traffic  # noqa: E402
+from atlas import cache, climate, common, economy, plates, politics, sites, traffic  # noqa: E402
 from atlas.common import OUT, log, write_geojson  # noqa: E402
 from atlas.dem_tiles import TILE_PX, merge_dem_tiles, pack_dem_tiles, zoom_range  # noqa: E402
 from atlas.region import LAYERS, build_region  # noqa: E402
@@ -114,6 +114,7 @@ def refresh_text(world: World) -> None:
         del entities[eid]
     economy.annotate(world, entities)
     politics.annotate(world, entities)
+    plates.annotate(world, entities)
     write_entities(entities)
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     manifest["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -235,6 +236,7 @@ def main():
     economy.annotate(world, entities)
     climate.annotate(world, entities, layers["divisions"])
     politics.annotate(world, entities)
+    plates.annotate(world, entities)
     dem_bounds = [f(r["frame_bounds"][i] for r in regions) for i, f in enumerate((min, min, max, max))]
     n, open_water = pack_dem_tiles(staging, OUT / DEM_ARCHIVE, dem_bounds, zooms)
     shutil.rmtree(staging)

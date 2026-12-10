@@ -531,6 +531,31 @@ function ClimateSection({ data, entity, lang }: { data: AtlasData; entity: Entit
   );
 }
 
+/** A state's licence plates (M189): its rule, a sample plate drawn as one, and its special series. */
+function PlatesSection({ plates, lang }: { plates: NonNullable<Entity["plates"]>; lang: Lang }) {
+  return (
+    <Section title={t("plates", lang)}>
+      <p className="text-[13px] font-medium text-ink">{plates.rule[lang]}</p>
+      {plates.sample && (
+        <div className="mt-2 flex items-center gap-2 text-[12px] text-muted">
+          <span>{t("plateSample", lang)}</span>
+          <span className="inline-flex items-center rounded-[5px] border-2 border-ink/70 bg-panel-solid px-2 py-0.5 font-mono text-[13px] font-semibold tracking-wider text-ink">
+            {plates.sample}
+          </span>
+        </div>
+      )}
+      <Paragraphs text={plates.notes[lang]} className="mt-2 text-[13px] leading-relaxed text-muted" />
+      {plates.series?.length ? (
+        <p className="mt-1.5 text-[12.5px] text-muted">
+          {t("plateSeries", lang)}
+          {lang === "zh" ? "：" : ": "}
+          {plates.series.map((s) => `${s.code} ${s.names[lang]}`).join(lang === "zh" ? "；" : "; ")}
+        </p>
+      ) : null}
+    </Section>
+  );
+}
+
 function codes(e: Entity, lang: Lang) {
   const c = e.codes ?? {};
   const out: [string, string][] = [];
@@ -539,6 +564,8 @@ function codes(e: Entity, lang: Lang) {
   if (c.zone) out.push([t("zoneCode", lang), c.zone]);
   if (c.admin) out.push([t("adminCode", lang), c.admin]);
   if (c.city) out.push([t("cityCode", lang), c.city]);
+  if (e.plate) out.push([t("plateCode", lang), e.plate]);
+  if (e.plates?.intl) out.push([t("intlVehicleCode", lang), e.plates.intl]);
   if (c.iso3166_1) out.push(["ISO 3166-1", `${c.iso3166_1.alpha2} · ${c.iso3166_1.alpha3} · ${c.iso3166_1.numeric}`]);
   if (e.ref && e.kind === "route") out.push([lang === "zh" ? "路线编号" : "Route number", e.ref]);
   return out;
@@ -747,10 +774,15 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
       )}
     </Section>
   );
-  const codeSection = codeRows.length > 0 && (
-    <Section title={t("codes", lang)}>
-      <Rows rows={codeRows} ddClassName="font-mono text-[12.5px] text-ink" />
-    </Section>
+  const codeSection = (codeRows.length > 0 || entity.plates) && (
+    <>
+      {codeRows.length > 0 && (
+        <Section title={t("codes", lang)}>
+          <Rows rows={codeRows} ddClassName="font-mono text-[12.5px] text-ink" />
+        </Section>
+      )}
+      {entity.plates && <PlatesSection plates={entity.plates} lang={lang} />}
+    </>
   );
 
   return (

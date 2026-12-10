@@ -906,6 +906,59 @@ def check_chambers(ents: dict) -> dict[str, list[str]]:
     return out
 
 
+PLATE_LEVEL1 = {"latin2": r"[A-Z]{2}", "latin3": r"[A-Z]{3}", "latin1": r"[A-Z]", "hanzi": r"[\u4e00-\u9fff]", "military": r"M[1-9]"}
+PLATE_LEVEL2 = {"letter": r"[A-HJ-NP-Z]", "digit": r"[1-9A-HJ-NP-Z]"}
+
+
+def check_plates(world: World, ents: dict) -> dict[str, list[str]]:
+    """Licence plates (M189, world/registry/plates.yaml): every state has a rule; its level-1 units (territories,
+    provinces, or cities where there are none) each a code of the state's form, unique in the state; under a
+    level-1 unit, where the rule has a second level, every city a code unique under its unit; and the cards show them."""
+    from atlas import plates
+    states, bad = plates.load(world), []
+    for sid, e in ents.items():
+        if e.get("kind") == "division" and e.get("subtype") == "country" and sid not in states:
+            bad.append(f"{e['names']['zh']}: no licence plate rule")
+    for sid, s in states.items():
+        name = ents.get(sid, {}).get("names", {}).get("zh", sid)
+        if sid not in ents:
+            bad.append(f"{sid}: a plate rule for no state")
+            continue
+        if not all((s.get(k) or {}).get(l) for k in ("rule", "notes") for l in ("zh", "en")):
+            bad.append(f"{name}: plate rule and notes in both languages")
+        codes, l1, l2 = s.get("codes") or {}, s.get("level1"), s.get("level2", "none")
+        if l1 in ("none", "special"):
+            if codes or (l1 == "special") != bool(re.fullmatch(r"[A-Z]{2}", str(s.get("special") or ""))):
+                bad.append(f"{name}: level1 {l1} has no codes, and special a two-letter code")
+            continue
+        if l1 not in PLATE_LEVEL1 or l2 not in (*PLATE_LEVEL2, "none"):
+            bad.append(f"{name}: level1 {l1}, level2 {l2} unknown")
+            continue
+        units = [ents[c] for c in ents[sid].get("children", []) if c in ents]
+        seen = Counter(str(codes.get(u["id"])) for u in units)
+        for u in units:
+            c = codes.get(u["id"])
+            if c is None or not re.fullmatch(PLATE_LEVEL1[l1], str(c)):
+                bad.append(f"{name} {u['names']['zh']}: plate code {c} is not {l1}")
+            elif seen[str(c)] > 1:
+                bad.append(f"{name} {u['names']['zh']}: plate code {c} used twice")
+            if u.get("plate") != (None if c is None else str(c)):
+                bad.append(f"{name} {u['names']['zh']}: card shows plate {u.get('plate')}")
+            kids = [ents[k] for k in u.get("children", []) if k in ents and ents[k].get("subtype") == "locality"]
+            if l2 == "none":
+                if any(k["id"] in codes for k in kids):
+                    bad.append(f"{name} {u['names']['zh']}: second-level codes without a second level")
+                continue
+            own = Counter(str(codes.get(k["id"])) for k in kids)
+            for k in kids:
+                kc = codes.get(k["id"])
+                if kc is None or not re.fullmatch(PLATE_LEVEL2[l2], str(kc)) or own[str(kc)] > 1:
+                    bad.append(f"{name} {k['names']['zh']}: city plate code {kc} ({l2}, unique in {u['names']['zh']})")
+        stray = set(codes) - {u["id"] for u in units} - {k for u in units for k in u.get("children", [])}
+        bad += [f"{name}: plate code for {x}, not one of its divisions" for x in sorted(stray)]
+    return {"licence plates": bad}
+
+
 def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
     """The search box's explore list reaches everything it is meant to (M177), by the rules SearchBox follows: every
     state sits under China, the United States or an island of states (an island region's bounds hold its centre);
@@ -952,7 +1005,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents)):
+                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents)):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))
