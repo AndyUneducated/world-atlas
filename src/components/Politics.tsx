@@ -622,7 +622,10 @@ function SeatRow({ party, at, seats, of, vote, upper, label, lang }: { party: En
         <span className="flex items-center gap-2 text-[13px]">
           {hasEmblem(at) ? <Emblem entity={at} size={20} className="shrink-0" /> : <span className="size-2 shrink-0 rounded-full bg-faint" />}
           <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
-            <span className="text-ink">{label ? label[lang] : upper && seating ? seating.names[lang] : shortName(at, lang)}</span>
+            <span className="text-ink">
+              {shortName(at, lang)}
+              {(label || (upper && seating)) && <span className="text-muted"> · {(label ?? seating!.names)[lang]}</span>}
+            </span>
             {head && <Tag tone="mayor">{chamber.head.title[lang]}</Tag>}
             {gov && !head && <Tag tone="gov">{t(chamber?.elected ? "inMajority" : "inGovernment", lang)}</Tag>}
           </span>

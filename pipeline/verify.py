@@ -862,7 +862,23 @@ def check_chambers(ents: dict) -> dict[str, list[str]]:
     """Legislatures of more than one chamber (M181): every further chamber has its own building among the state's
     places (where its first chamber has one on the map), a party sits in a chamber only where it holds a group there, and a state whose card speaks of its own
     second chamber (两院, 参议院) has one in its data."""
-    out: dict[str, list[str]] = {"chamber building": [], "second chamber": [], "chamber seats": []}
+    out: dict[str, list[str]] = {"chamber building": [], "second chamber": [], "chamber seats": [], "plain institution names": []}
+    # A legislature, government or council is named without its place (国民议会, 省议会, 市议会, 领地议会): its own card
+    # stands under the place's name, and the site puts the place in front wherever it shows it elsewhere (2026-12-09).
+    # The one exception is a regime whose own name is a place's (Brashko's de facto government).
+    own_name = {"布拉什科共和国政府（事实政权）"}
+    for e in ents.values():
+        if e.get("kind") != "division":
+            continue
+        n = e.get("nation") or {}
+        leg = e.get("legislature") or {}
+        bodies = [leg, leg.get("upper") or {}, *leg.get("chambers", []), n.get("legislature") or {}, *(n.get("legislature") or {}).get("chambers", []),
+                  n.get("executive") or {}, e.get("council") or {}]
+        places = {x for x in (e["names"]["zh"], (e.get("short_names") or {}).get("zh")) if x}
+        for b in bodies:
+            z = (b.get("names") or {}).get("zh")
+            if z and z not in own_name and any(z.startswith(pl) for pl in places):
+                out["plain institution names"].append(f"{e['names']['zh']}: {z} carries its place's name")
     places: dict[str, set[str]] = {}
     for e in ents.values():
         if e.get("kind") == "place":
