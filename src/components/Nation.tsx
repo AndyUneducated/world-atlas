@@ -196,8 +196,8 @@ function IdentitySection({ data, entity, facts, lang }: { data: AtlasData; entit
               : []),
           [
             t("recognition", lang),
-            <span key="r" className="flex items-center gap-2">
-              <span className="flex gap-[2px]">
+            <span key="r" className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="flex flex-wrap gap-[2px]">
                 {Array.from({ length: others }, (_, i) => (
                   <span key={i} className={clsx("h-2.5 w-1 rounded-full", i < facts.recognition ? "bg-emerald-500" : "bg-hover")} />
                 ))}

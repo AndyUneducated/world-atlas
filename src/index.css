@@ -93,6 +93,12 @@ body,
   text-overflow: clip;
   white-space: normal;
 }
+/* a row's label sizes its column to its longest word: "anywhere" would let an auto-width column shrink to one
+ * letter in English ("Governme-nt"); a word too long for the card still breaks */
+.card-text dt {
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
 /* numbers never break in the middle ("9,600,000"); where they could be long the font scales instead */
 .card-text .tabular-nums {
   overflow-wrap: normal;

@@ -165,7 +165,7 @@ def district(eid: str, e: dict, terr: dict, model: dict, land: _Land, elev: floa
         weights = base / base.mean() * (1 - min(cont * 1.2, 1) * 0.6) + inland * min(cont * 1.2, 1) * 0.6
     weights = np.clip(weights, 0.03, None)
     weights = weights / weights.mean()
-    lift = {"maritime": 0.55, "arctic": 0.25, "tropical": 0.35, "mediterranean": 0.6}[profile]
+    lift = {"maritime": 0.55, "arctic": 0.25, "tropical": 0.35, "mediterranean": 0.6}.get(profile, 0.4)  # continental and others
     # precip_lat: [latitude, k], wetter by a factor e^k per degree poleward of that latitude
     lat_ref, k_lat = terr.get("precip_lat", [lat, 0])
     total = (terr["precip_mm"] * math.exp(k_lat * (abs(lat) - lat_ref)) * (0.75 + 0.5 * math.exp(-fetch / 120))

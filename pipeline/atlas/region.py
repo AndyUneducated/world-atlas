@@ -364,7 +364,7 @@ def _partition(x: SimpleNamespace) -> None:
     stage_inputs = {"spec": {k: spec.get(k) for k in ("seed", "frame", "land", "layout")}, "dirs": dirs,
                     "areas": [(d["id"], x.target_area(d)) for d in cities + districts]}
     x.land, x.city_r, x.dist_r, x.dist_errs = stage(f"partition-{territory['id']}", stage_inputs, land_and_partition,
-                                                    ("divisions", "terrain", "noise", "grid"), x.use_cache)
+                                                    ("divisions", "terrain", "noise", "grid", "region"), x.use_cache)
 
 
 def _terrain(x: SimpleNamespace) -> None:
@@ -1149,7 +1149,7 @@ def _engineering(x: SimpleNamespace) -> None:
             return {"zh": f"{district['zh']}高架桥", "en": f"{district['en']} Viaduct"}
         return {"zh": f"{district['zh']}{grand}", "en": f"{district['en']} {'Sea Bridge' if wet else 'Viaduct'}"}
 
-    def engineer(ent, path, std, rt, ref=None, stations=0, unlimited=False, undersea=False):
+    def engineer(ent, path, std, rt, ref=None, stations=0, unlimited=False, undersea=False, eid=None):
         """Structure profile, cost estimate, longest structures and (for roads) speed limits of a routed line;
         an unlimited road has none anywhere, an undersea one tunnels under the water it crosses."""
         line_km = LineString([rt.xy(c) for c in path])
@@ -1174,7 +1174,7 @@ def _engineering(x: SimpleNamespace) -> None:
             steps[i0:i1] = [sg["speed_kmh"]] * (i1 - i0)
         ent["speed"] = engineering.speed_summary(limits or [whole])
         # the planner drives at the limit, and at the grade's cruising speed where there is none
-        step_kmh[ent["id"]] = [v or std.get("cruise_kmh") or std["speed"]["min"] for v in steps]
+        step_kmh[eid or ent["id"]] = [v or std.get("cruise_kmh") or std["speed"]["min"] for v in steps]
     step_kmh = x.step_kmh = {}
     x.engineer = engineer
 
@@ -1348,7 +1348,7 @@ def _export_roads(x: SimpleNamespace) -> None:
             ent["stats"]["length_km"] = round(sum(s["km"] for s in ent["segments"]), 1)
         if r["network"] in standards:
             engineer(ent, path, standards[r["network"]], router, r["ref"] if r["network"] != "municipal_road" else None,
-                     unlimited=r.get("unlimited", False), undersea=r.get("undersea", False))
+                     unlimited=r.get("unlimited", False), undersea=r.get("undersea", False), eid=r["id"])
             for kind, names in r.get("structure_names", {}).items():
                 if kind in ent["structures"]:
                     ent["structures"][kind]["names"] = names

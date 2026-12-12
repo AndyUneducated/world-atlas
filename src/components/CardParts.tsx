@@ -169,7 +169,7 @@ export function NotApplicable({ entity, field, title, lang }: { entity: Entity; 
 
 export function Rows({ rows, ddClassName = "text-ink tabular-nums" }: { rows: [string, ReactNode][]; ddClassName?: string }) {
   return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
+    <dl className="grid grid-cols-[fit-content(45%)_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-[13px]">
       {rows.map(([k, v], i) => (
         // labels can repeat (two deputy speakers), so the key carries the position too
         <div key={`${i}:${k}`} className="contents">

@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import pickle
+import re
 import shutil
 from pathlib import Path
 from typing import Any, Callable
@@ -14,7 +16,7 @@ CACHE_DIR = ROOT / ".cache"
 REGION_DIR = CACHE_DIR / "regions"
 CODE_DIR = Path(__file__).resolve().parent
 # Run by build.py on the merged world after the regions; no region build imports them.
-POST_MERGE = ("traffic", "economy", "climate", "politics")
+POST_MERGE = ("traffic", "economy", "climate", "politics", "plates")
 
 
 def _code_digest(modules: tuple[str, ...]) -> str:
@@ -22,6 +24,19 @@ def _code_digest(modules: tuple[str, ...]) -> str:
     for m in modules:
         h.update((CODE_DIR / f"{m}.py").read_bytes())
     return h.hexdigest()
+
+
+def _dump(obj: Any, path: Path) -> None:
+    """Pickle to a temporary file and move it into place, so an interrupted write leaves no truncated cache."""
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "wb") as f:
+        pickle.dump(obj, f, protocol=pickle.HIGHEST_PROTOCOL)
+    os.replace(tmp, path)
+
+
+def _mine(name: str, p: Path, suffix: str = "") -> bool:
+    """p is one of `name`'s cache entries (name-<16 hex>), not another region's that shares its prefix."""
+    return re.fullmatch(re.escape(name) + r"-[0-9a-f]{16}" + re.escape(suffix), p.name) is not None
 
 
 def _key(inputs: Any, modules: tuple[str, ...]) -> str:
@@ -39,10 +54,10 @@ def stage(name: str, inputs: Any, compute: Callable[[], Any], modules: tuple[str
             return pickle.load(f)
     result = compute()
     CACHE_DIR.mkdir(exist_ok=True)
-    for old in CACHE_DIR.glob(f"{name}-*.pkl"):
-        old.unlink()
-    with open(path, "wb") as f:
-        pickle.dump(result, f, protocol=pickle.HIGHEST_PROTOCOL)
+    _dump(result, path)
+    for old in CACHE_DIR.glob(f"{name}-*.pkl"):  # the older copies, once the new one is safely written
+        if old != path and _mine(name, old, ".pkl"):
+            old.unlink()
     return result
 
 
@@ -61,16 +76,22 @@ def region(name: str, inputs: Any, compute: Callable[[Path], Any], enabled: bool
     path = REGION_DIR / f"{name}-{_key(inputs, modules)}"
     stored = path / "result.pkl"
     if stale_ok and not stored.exists():
-        older = sorted(REGION_DIR.glob(f"{name}-*/result.pkl"), key=lambda p: p.stat().st_mtime)
+        older = sorted((p for p in REGION_DIR.glob(f"{name}-*/result.pkl") if _mine(name, p.parent)), key=lambda p: p.stat().st_mtime)
         if not older:
             return None
         stored = older[-1]
     if (enabled or stale_ok) and stored.exists():
         return stored.parent, "cached" if stored.parent == path else "stale"
-    for old in REGION_DIR.glob(f"{name}-*"):
-        shutil.rmtree(old)
+    if path.exists():  # a build of these inputs that never finished
+        shutil.rmtree(path)
     path.mkdir(parents=True)
-    result = compute(path)
-    with open(stored, "wb") as f:
-        pickle.dump(result, f, protocol=pickle.HIGHEST_PROTOCOL)
+    try:
+        result = compute(path)
+        _dump(result, stored)
+    except BaseException:
+        shutil.rmtree(path, ignore_errors=True)  # the last good result stays for the next run
+        raise
+    for old in REGION_DIR.glob(f"{name}-*"):
+        if old != path and _mine(name, old):
+            shutil.rmtree(old)
     return path, "built"

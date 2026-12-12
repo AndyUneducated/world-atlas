@@ -27,6 +27,9 @@ def build_graph(roads, terminals: dict[str, int], nx: int, res_km: float):
                 if old is None or rank < old[0]:
                     adj[u][v] = (rank, ri, v_kmh)
 
+    if not adj and terminals:
+        raise ValueError("a region with cities but no road cells: give it at least one route")
+
     def nearest_cell(c):
         cy, cx = divmod(c, nx)
         return min(adj, key=lambda k: (divmod(k, nx)[0] - cy) ** 2 + (divmod(k, nx)[1] - cx) ** 2)

@@ -318,7 +318,7 @@ export function MapView() {
 
   return (
     <div className="absolute inset-0">
-      <div ref={container} className="h-full w-full" aria-label="Map" />
+      <div ref={container} className="h-full w-full" aria-label={t("mapLabel", lang)} />
     </div>
   );
 }

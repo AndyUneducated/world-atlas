@@ -48,6 +48,8 @@ def largest_remainder(weights: dict, seats: int, minimum: int = 0) -> dict:
     `minimum`; ties go to the key that comes first."""
     out = {k: minimum for k in weights}
     left = seats - minimum * len(weights)
+    if left < 0:
+        raise ValueError(f"{seats} seats cannot give {len(weights)} shares at least {minimum} each")
     total = sum(weights.values()) or 1
     raw = {k: left * w / total for k, w in weights.items()}
     for k in raw:

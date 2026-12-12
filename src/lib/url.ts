@@ -14,7 +14,7 @@ export function readUrl(): UrlState {
   const lang = params.get("lang");
   if (lang === "zh" || lang === "en") out.lang = lang;
   const map = params.get("map")?.split("/").map(Number);
-  if (map && map.length >= 3 && map.every(Number.isFinite)) {
+  if (map && map.length >= 3 && map.every(Number.isFinite) && Math.abs(map[1]) <= 90 && map[0] >= 0 && map[0] <= 24) {
     out.view = { zoom: map[0], lat: map[1], lng: map[2], bearing: map[3] ?? 0 };
   }
   return out;

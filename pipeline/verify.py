@@ -130,7 +130,10 @@ def check_codes(ents: dict) -> dict[str, list[str]]:
     for eid, e in ents.items():
         c = e.get("codes") or {}
         if "zone" in c:
-            cap = ents.get(e.get("capital") if isinstance(e.get("capital"), str) else "", e)
+            cap = ents.get(e.get("capital") if isinstance(e.get("capital"), str) else "")
+            if not cap or not cap.get("center"):
+                bad.append(f"{e['names']['zh']}: capital {e.get('capital')!r} is not a built entity")
+                continue
             if zone_of(*cap["center"]) != c["zone"]:
                 bad.append(f"{e['names']['zh']}: zone {c['zone']}, capital in {zone_of(*cap['center'])}")
             zones[c["zone"]].append(int(c["numeric"][-2:]))
@@ -155,7 +158,7 @@ def check_codes(ents: dict) -> dict[str, list[str]]:
                 walk(x, eid)
     for eid, e in ents.items():
         walk(e, eid)
-    return {"zones are the capitals' zones": bad, "code serials without gaps": gaps, "no old codes": sorted(set(old))[:40]}
+    return {"zones are the capitals' zones": bad, "code serials without gaps": gaps, "no old codes": sorted(set(old))}
 
 
 def check_numbers(ents: dict) -> dict[str, list[str]]:
@@ -359,6 +362,8 @@ def check_glyphs() -> dict[str, list[str]]:
     starts = [int(s) for s in re.search(r"const starts = \[([\d, ]+)\]", src).group(1).split(",")]
     ok = [(s, s + 255) for s in starts] + list(LOCAL_GLYPHS)
     bad = Counter()
+    # tiles.py packs these layers and removes their GeoJSON: run verify.py before it, or they go unchecked
+    packed = [n for n in TILE_LAYERS if not (OUT / f"{n}.geojson").exists()]
     for p in sorted(OUT.glob("*.geojson")):
         for f in load(p.name)["features"]:
             for k, v in f["properties"].items():
@@ -366,7 +371,8 @@ def check_glyphs() -> dict[str, list[str]]:
                     for ch in v:
                         if not any(lo <= ord(ch) <= hi for lo, hi in ok):
                             bad[f"{ch} U+{ord(ch):04X} in {v}"] += 1
-    return {"label characters have glyphs": [k for k, _ in bad.most_common()]}
+    title = "label characters have glyphs" + (f" (not checked, already packed by tiles.py: {', '.join(packed)})" if packed else "")
+    return {title: [k for k, _ in bad.most_common()]}
 
 
 def check_models(ents: dict) -> dict[str, list[str]]:
@@ -651,6 +657,9 @@ def _undersea(s: dict) -> bool:
 # The measure is the route's length, or its longest structure of that kind; speed is the operating speed.
 RECORDS = {
     "高速公路": ("length", lambda e: e.get("network") in ("national_expressway", "territorial_expressway")),
+    # an expressway whose middle lies north of the Arctic Circle (or south of the Antarctic one)
+    "极地高速公路": ("length", lambda e: e.get("network") in ("national_expressway", "territorial_expressway")
+                    and abs((e.get("center") or [0, 0])[1]) >= 66.5),
     "铁路": ("length", lambda e: e.get("network") in RAILS),
     "轮轨铁路": ("length", _wheeled),
     "普通铁路": ("length", lambda e: e.get("network") == "intercity_rail" and e.get("conventional")),
@@ -691,7 +700,8 @@ def check_wonders(ents: dict) -> dict[str, list[str]]:
             if not m:
                 continue
             key = m.group(2) + ("_快" if m.group(1) == "快" else "")
-            if key not in RECORDS:
+            if key not in RECORDS:  # a record the check cannot measure is a record no one checks
+                bad.append(f"{e['names']['zh']}: 「世界最{m.group(1)}的{m.group(2)}」 is not a record verify.py knows (RECORDS)")
                 continue
             what, field = RECORDS[key]
             if not field(e):

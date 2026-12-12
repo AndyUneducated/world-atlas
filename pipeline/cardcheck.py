@@ -92,7 +92,7 @@ def check_text_records(ents: dict) -> dict[str, list[str]]:
     that kind) holds the record in the world, or in its own territory, in the build."""
     routes = [e for e in ents.values() if e.get("kind") == "route" and e.get("network") not in STREETS]
     bad = []
-    pat = re.compile(r"(世界|" + "|".join(TERRITORY_WORDS) + r")(?:上)?最(长|短|快)的([一-鿿]{1,6}?)(?=[，。；、（\s]|$|之一|，|是|也)")
+    pat = re.compile(r"(世界|" + "|".join(TERRITORY_WORDS) + r")(?:上)?最(长|短|快)的([一-鿿]{1,6}?)(?=[，。；、（\s]|$|之一|，|是|也|长|全长|约|\d)")
     for e in routes:
         for clause in _clauses(_text(e, "zh")):
             for m in pat.finditer(clause):
@@ -199,7 +199,7 @@ def _figures(t: str, units) -> dict[str, set[float]]:
                 continue
             raw = g[0].replace(",", "")
             v = (float(raw) if re.fullmatch(r"[\d.]+", raw) else _zh_numeral(raw)) * (SCALE.get(g[1], 1) if len(g) > 1 else 1)
-            if v >= 10:
+            if v >= 10:  # below 10 the spoken forms (九公里半, 一米七二, 两公里多) read too loosely to compare
                 out.setdefault(unit, set()).add(v)
     return out
 

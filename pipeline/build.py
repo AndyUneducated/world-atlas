@@ -10,6 +10,7 @@ The regions build in parallel, one process each (--jobs); their log lines carry 
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import pickle
 import shutil
@@ -110,8 +111,16 @@ def refresh_text(world: World) -> None:
         sys.exit(f"--text: {len(missing)} entities are not in the last build ({', '.join(missing[:3])}); run a full build")
     copy_text(base, entities)
     annotate_states(world, entities)
-    for eid in [k for k, v in entities.items() if v.get("kind") == "party"]:
+    # as a full build would: parties and organisations come only from politics, and what the post-merge steps
+    # write starts again from the sources, so a council, an organisation or traits taken out of them go too
+    for eid in [k for k, v in entities.items() if v.get("kind") in ("party", "organization")]:
         del entities[eid]
+    for eid, e in entities.items():
+        for k in ANNOTATED_KEYS:
+            if k in base.get(eid, {}):
+                e[k] = base[eid][k]
+            else:
+                e.pop(k, None)
     economy.annotate(world, entities)
     politics.annotate(world, entities)
     plates.annotate(world, entities)
@@ -122,6 +131,10 @@ def refresh_text(world: World) -> None:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     log("card text, economy and elections refreshed in entities.json")
     log("done")
+
+
+# keys the post-merge steps (economy, politics) write onto entities; --text clears them before running those again
+ANNOTATED_KEYS = ("economy", "demographics", "council", "legislature", "election", "government", "offices", "leadership")
 
 
 def write_entities(entities: dict) -> None:
@@ -136,7 +149,9 @@ def region_worker(name: str, fresh: bool, stale_ok: bool):
     common.LOG_TAG = f"{name} "
     world = World()
     spec = next(s for s in world.generators if s["_region"] == name)
-    inputs = {**world.region_sources(spec), "dem_zooms": list(zoom_range(world.generators))}  # set by the finest region
+    inputs = {**world.region_sources(spec), "dem_zooms": list(zoom_range(world.generators)),  # set by the finest region
+              # the region builds on base_entities, which lives here and not in atlas/
+              "base_code": inspect.getsource(base_entities) + repr(BUILD_ONLY_KEYS)}
     def compute(folder: Path) -> dict:
         common.WARNINGS.clear()
         sites.PLACEMENT.clear()
@@ -187,9 +202,6 @@ def main():
     order = [s["_region"] for s in world.generators]
     with ProcessPoolExecutor(max_workers=max(1, min(args.jobs, len(order)))) as pool:
         jobs = [pool.submit(region_worker, n, args.fresh, bool(args.only) and n not in args.only) for n in order]
-        if OUT.exists():  # the regions build into .cache, so the old output is cleared meanwhile
-            shutil.rmtree(OUT)
-        OUT.mkdir(parents=True)
         found = [j.result() for j in jobs]
     results, warnings = [], []
     for name, got in zip(order, found):
@@ -238,6 +250,10 @@ def main():
     politics.annotate(world, entities)
     plates.annotate(world, entities)
     dem_bounds = [f(r["frame_bounds"][i] for r in regions) for i, f in enumerate((min, min, max, max))]
+    # the old output stays until every region and every merged step has succeeded
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
     n, open_water = pack_dem_tiles(staging, OUT / DEM_ARCHIVE, dem_bounds, zooms)
     shutil.rmtree(staging)
     log(f"  {n} terrain tiles to zoom {zooms[-1]} in {DEM_ARCHIVE} ({open_water} open water, "

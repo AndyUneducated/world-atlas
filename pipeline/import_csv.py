@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import os
 import re
 import shutil
 import sys
@@ -181,7 +182,8 @@ def read_csv(path: Path) -> list[dict[str, str]]:
             continue
     else:
         sys.exit(f"无法读取 {path.name}：请另存为 UTF-8 编码的 CSV")
-    return list(csv.DictReader(text.splitlines()))
+    # newline="": a quoted cell keeps its line breaks (an Excel note of two paragraphs)
+    return list(csv.DictReader(io.StringIO(text, newline="")))
 
 
 def set_path(obj, path, value):
@@ -225,10 +227,13 @@ class Importer:
             alias[c.zh] = c.key
         out = []
         unknown = set()
-        for r in rows:
+        for i, r in enumerate(rows):
             m = {}
             for h, v in r.items():
-                if h is None:
+                if h is None:  # more cells than columns: most often a comma in a cell that is not quoted
+                    if any((x or "").strip() for x in v):
+                        self.problems.add(self.filename, f"{self.where(i)}多出 {len(v)} 个单元格（“{'、'.join(x for x in v if x)[:40]}”）："
+                                                         "单元格里有逗号时，请把整个单元格放在英文双引号里")
                     continue
                 key = alias.get(h.strip().lower()) or alias.get(h.strip())
                 if key is None:
@@ -653,6 +658,7 @@ def main():
     ap.add_argument("--kind", choices=KINDS)
     ap.add_argument("--into", type=Path, help="新条目写入的 YAML 文件（默认为该类的主文件）")
     ap.add_argument("--check", action="store_true", help="只校验，不写入")
+    ap.add_argument("--drop-comments", action="store_true", help="更新的条目里有注释时，不再询问，直接删去注释写入")
     args = ap.parse_args()
 
     stem = args.csv.stem.lower()
@@ -710,6 +716,7 @@ def main():
             sys.exit(f"{eid}：找不到负责其所在领地的生成器文件（world/generator/）")
 
         added, updated = [], []
+        dropped: list[tuple[str, list[str]]] = []
         for eid, is_new, changes, extras in plans:
             if is_new:
                 src = imp.groups[imp.member_of[eid][0]][0] if eid in imp.member_of else into
@@ -754,6 +761,9 @@ def main():
                 lines.extend(block)
             else:
                 start, end = item_block(lines, eid)
+                notes = [ln.strip() for ln in lines[start:end] if re.search(r"(^|\s)#", ln)]
+                if notes:
+                    dropped.append((eid, notes))
                 lines[start:end] = block
             name = ent["names"]["zh"]
             for path, v in extras.items():
@@ -780,11 +790,22 @@ def main():
             print(f"  + {label(e)}")
         for e in updated:
             print(f"  ~ {label(e)}")
+        if dropped:
+            print("注意：更新会删去这些条目里的注释：")
+            for eid, notes in dropped:
+                print(f"  {eid}：" + "；".join(n[:60] for n in notes[:3]) + ("……" if len(notes) > 3 else ""))
         if args.check:
             print("（--check：未写入）")
             return
-        for path in texts:
-            shutil.copyfile(tmp_world / path.relative_to(WORLD_DIR), path)
+        if dropped and not args.drop_comments:
+            if not sys.stdin.isatty() or input("仍然写入？（y/N）").strip().lower() != "y":
+                sys.exit("未写入。确认可以删去注释后，加 --drop-comments 再运行。")
+        # only files that changed; all of them written beside their targets first, then swapped in together
+        changed = [p for p in texts if (tmp_world / p.relative_to(WORLD_DIR)).read_bytes() != (p.read_bytes() if p.exists() else b"")]
+        for path in changed:
+            shutil.copyfile(tmp_world / path.relative_to(WORLD_DIR), path.with_name(path.name + ".tmp"))
+        for path in changed:
+            os.replace(path.with_name(path.name + ".tmp"), path)
             print(f"已写入 {path.relative_to(ROOT).as_posix()}")
         print("运行 npm run data 重新生成地图。")
 

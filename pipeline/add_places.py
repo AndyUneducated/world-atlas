@@ -38,8 +38,9 @@ def scalar(v) -> str:
     if isinstance(v, bool):
         return "true" if v else "false"
     if isinstance(v, (int, float)):
-        return f"{v:g}" if isinstance(v, float) else str(v)
-    if isinstance(v, str) and BARE.match(v) and v not in ("true", "false", "null", "auto"):
+        return repr(v)
+    # bare only where YAML reads it back as the same string (not Yes, 2024, 1.5 or a date)
+    if isinstance(v, str) and BARE.match(v) and v != "auto" and yaml.safe_load(v) == v:
         return v
     return json.dumps(v, ensure_ascii=False)
 
@@ -135,7 +136,8 @@ def checked_write(edits: dict[Path, list[str]], world: World, new_ids: list[str]
         districts = sorted({new.places[i]["in"] for i in new_ids})
         found, missing = placecheck.check(new, districts)
         if missing:
-            print("  note: the last build has no layout for " + ", ".join(missing) + "; these places are unchecked until the next build")
+            sys.exit("not written: the last build has no layout for " + ", ".join(missing)
+                     + ", so overlaps and sites off the land cannot be checked; build first")
         if found:
             sys.exit("not written, the build would warn:\n" + "\n".join(f"  · {w}" for ws in found.values() for w in ws))
         if write:

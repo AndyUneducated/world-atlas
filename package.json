@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "data": "python pipeline/build.py && python pipeline/verify.py && python pipeline/tiles.py",
     "data:check": "python pipeline/build.py --check",
-    "data:linux": "docker run --rm -v \"$PWD\":/w -v atlas-linux-cache:/w/.cache -w /w python:3.14-slim sh -c 'pip install -q -r pipeline/requirements.txt && python pipeline/build.py --jobs 2' && .venv/bin/python pipeline/tiles.py && .venv/bin/python pipeline/verify.py",
+    "data:linux": "docker run --rm -v \"$PWD\":/w -v atlas-linux-cache:/w/.cache -w /w python:3.14-slim sh -c 'pip install -q -r pipeline/requirements.txt && python pipeline/build.py --jobs 2' && .venv/bin/python pipeline/verify.py && .venv/bin/python pipeline/tiles.py",
     "data:import": "python pipeline/import_csv.py",
     "data:add": "python pipeline/add_places.py",
     "data:place": "python pipeline/placecheck.py",

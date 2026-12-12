@@ -98,6 +98,7 @@ const STRINGS = {
   zoneCode: { zh: "网格区", en: "Grid zone" },
   cityCode: { zh: "城市代码", en: "City code" },
   plateCode: { zh: "车牌前缀", en: "Plate prefix" },
+  mapLabel: { zh: "地图", en: "Map" },
   intlVehicleCode: { zh: "国际车辆代码", en: "International vehicle code" },
   plates: { zh: "车牌", en: "Licence plates" },
   plateSample: { zh: "示例", en: "Sample" },
@@ -752,8 +753,9 @@ export function formatUsd(n: number, lang: Lang): string {
 }
 
 export function formatDuration(minutes: number, lang: Lang) {
-  const h = Math.floor(minutes / 60);
-  const m = Math.round(minutes % 60);
+  const total = Math.round(minutes);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
   return h ? `${h} ${t("hour", lang)} ${m} ${t("minute", lang)}` : `${Math.max(m, 1)} ${t("minute", lang)}`;
 }
 

@@ -15,7 +15,7 @@ import os
 
 import numpy as np
 
-from .common import largest_remainder as _hamilton, stable_seed
+from .common import largest_remainder as _hamilton, stable_seed, warn
 from .world import World
 
 
@@ -719,6 +719,9 @@ def _units(world: World, model: dict, entities: dict, people: "_People", seats_h
                 for p in council["parties"]:
                     votes[p["id"]] = votes.get(p["id"], 0.0) + w * p["vote"]
             tot = sum(votes.values())
+            if not tot:  # no elected city council to count: the unit's assembly cannot be worked out
+                warn(f"{u['names']['zh']}: no elected city council, so no provincial assembly")
+                continue
             share = {p: v / tot for p, v in votes.items()}
             b0, b1, lo, hi = b.get("seats", (41, 8, 21, 101))
             seats = int(np.clip(round(b0 + b1 * math.log2(max(u.get("population", 1_000_000), 1) / 1_000_000)), lo, hi))

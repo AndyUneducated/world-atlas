@@ -30,5 +30,6 @@ export async function loadAtlas(): Promise<AtlasData> {
     const p = f.properties as { id: string; color?: string };
     if (p.color) colors[p.id] = p.color;
   }
-  return { manifest, entities, layers, colors, graph };
+  // no prototype: an id from a link (#sel=constructor) finds nothing rather than Object's members
+  return { manifest, entities: Object.assign(Object.create(null) as Record<string, Entity>, entities), layers, colors, graph };
 }

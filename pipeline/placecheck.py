@@ -230,7 +230,7 @@ def main():
     if missing:
         print(f"not in the last build (build first): {', '.join(missing)}")
     print(f"{sum(len(w) for w in found.values())} warning(s)")
-    sys.exit(1 if found else 0)
+    sys.exit(1 if found or missing else 0)  # a district not in the last build was not checked at all
 
 
 if __name__ == "__main__":

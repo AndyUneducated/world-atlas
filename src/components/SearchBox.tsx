@@ -426,6 +426,8 @@ export function SearchBox() {
   }, [exploreAt, expanded]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // an input method (pinyin) is still composing: Enter and the arrows belong to it
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
     if (showExplore && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
       e.preventDefault();
       setExploreAt((i) => (e.key === "ArrowDown" ? Math.min(i + 1, exploreStops.length - 1) : Math.max(i - 1, -1)));
@@ -548,7 +550,7 @@ export function SearchBox() {
             <X className="size-4" />
           </button>
         ) : (
-          <kbd className="hidden rounded-md border border-line px-1.5 py-0.5 font-sans text-[11px] text-faint sm:block">Ctrl K</kbd>
+          <kbd className="hidden rounded-md border border-line px-1.5 py-0.5 font-sans text-[11px] text-faint sm:block">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K"}</kbd>
         )}
       </div>
 

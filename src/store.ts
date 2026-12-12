@@ -119,9 +119,25 @@ const initial = readUrl();
 const STORAGE = { appearance: "atlas.appearance", layers: "atlas.layers.v2", display: "atlas.display.v3" };
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
+/** localStorage may be blocked (private browsing, a sandbox) or full: reading falls back, writing is skipped. */
+function storageGet(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function storageSet(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* settings just won't persist */
+  }
+}
+
 function readStored<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = storageGet(key);
     return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
   } catch {
     return fallback;
@@ -129,7 +145,7 @@ function readStored<T>(key: string, fallback: T): T {
 }
 
 const resolveTheme = (a: Appearance): ThemeId => (a === "auto" ? (darkQuery.matches ? "dark" : "light") : a);
-const storedAppearance = (localStorage.getItem(STORAGE.appearance) as Appearance | null) ?? "auto";
+const storedAppearance = (storageGet(STORAGE.appearance) as Appearance | null) ?? "auto";
 const appearance: Appearance = ["auto", "light", "dark"].includes(storedAppearance) ? storedAppearance : "auto";
 
 const DEFAULT_LAYERS: LayerToggles = {
@@ -180,7 +196,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   setData: (data) => set({ data }),
   setMap: (map) => set({ map }),
   setAppearance: (a) => {
-    localStorage.setItem(STORAGE.appearance, a);
+    storageSet(STORAGE.appearance, a);
     set({ appearance: a, theme: resolveTheme(a) });
   },
   setLang: (lang) => set({ lang }),
@@ -193,6 +209,7 @@ export const useAtlas = create<AtlasState>((set) => ({
         const scroll = scroller && scroller.id === s.selectedId ? scroller.el.scrollTop : 0;
         back = [...s.back, { id: s.selectedId, card: { open: s.cardView.open, scroll }, list: opts?.list }];
         window.history.pushState({ atlasBack: back.length }, "");
+        forward.length = 0;
       }
       const cardView = id === s.selectedId ? s.cardView : FRESH_CARD;
       return { selectedId: id, selectionNonce: s.selectionNonce + 1, fitSelection: fit, highlight: null, back, cardView };
@@ -210,30 +227,46 @@ export const useAtlas = create<AtlasState>((set) => ({
   toggleLayer: (key) =>
     set((s) => {
       const layers = { ...s.layers, [key]: !s.layers[key] };
-      localStorage.setItem(STORAGE.layers, JSON.stringify(layers));
+      storageSet(STORAGE.layers, JSON.stringify(layers));
       return { layers };
     }),
   toggleDisplay: (key) =>
     set((s) => {
       const display = { ...s.display, [key]: !s.display[key] };
-      localStorage.setItem(STORAGE.display, JSON.stringify(display));
+      storageSet(STORAGE.display, JSON.stringify(display));
       return { display };
     }),
 }));
 
-window.addEventListener("popstate", () => {
-  const { back } = useAtlas.getState();
-  const entry = back.at(-1);
+/** Cards left by the browser's Back, for its Forward; cleared when a new card is opened. */
+const forward: BackEntry[] = [];
+
+window.addEventListener("popstate", (ev) => {
+  const s = useAtlas.getState();
+  // each pushed history entry records how many cards were behind it: fewer than now is Back, more is Forward
+  const depth = typeof ev.state?.atlasBack === "number" ? ev.state.atlasBack : 0;
+  const here: BackEntry = { id: s.selectedId, card: { open: s.cardView.open, scroll: 0 } };
+  let entry: BackEntry | undefined;
+  let back = s.back;
+  if (depth < back.length) {
+    entry = back.at(-1);
+    back = back.slice(0, -1);
+    if (entry) forward.push(here);
+  } else if (depth > back.length) {
+    entry = forward.pop();
+    if (entry) back = [...back, here];
+  }
   // entries left behind after a map click started a new history have nothing to go back to
   if (!entry) return;
-  useAtlas.setState((s) => ({
-    back: back.slice(0, -1),
-    selectedId: entry.id,
-    selectionNonce: s.selectionNonce + 1,
-    fitSelection: entry.id !== null,
+  const to = entry;
+  useAtlas.setState((st) => ({
+    back,
+    selectedId: to.id,
+    selectionNonce: st.selectionNonce + 1,
+    fitSelection: to.id !== null,
     highlight: null,
-    restoreList: entry.list ?? null,
-    cardView: entry.card,
+    restoreList: to.list ?? null,
+    cardView: to.card,
   }));
 });
 
