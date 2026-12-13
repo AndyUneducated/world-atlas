@@ -1,0 +1,815 @@
+# Flag design records (M201): vania. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+#
+# The Federal Republic of Vania's fourteen units and their cities (family vania_federal). The unit flags are the
+# existing provincial flags (docs/flags-research.md §4.8 keeps them), except three: the Lower Valley's hourglass is an
+# icon charge and became a key, and the Arshaveti chevron (South Africa) and the South Talash disc on two bands (Laos)
+# were redrawn after review. City flags follow each unit's city_rules in flag-system.yaml: loyal units' cities keep the
+# unit's colours and add their own device, the oldest towns fly banners of arms, the autonomous mountain and island
+# peoples their own colours, the de facto independent units a revolutionary pattern without blue or stars, and the
+# occupied zone the occupier's grey ensign with federal blue in the canton.
+flags:
+  # ================================================================ Sveten Province (keep)
+  - id: div_w802hc               # 斯韦滕省
+    era: administrative
+    pattern: {zh: 德国州公务旗式的上宽带旗, en: Chief flag in the manner of a German Land service flag}
+    inherits: {from: div_mxk885, element: colours}
+    flag: {layout: chief, colors: ['#FFFFFF', '#2F5D8C', '#C9A227'], charge: scales, charge_color: '#2F5D8C', charge_in: ground}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 国旗的白色, en: The white of the national flag}, source: div_mxk885}
+      - {part: chief, color: '#2F5D8C', means: {zh: 联邦蓝，取自国旗, en: "Federal blue, from the national flag"}, source: div_mxk885}
+      - {part: line, color: '#C9A227', means: {zh: 国旗上的金线，联邦宪法, en: "The gold line of the national flag, the federal constitution"}, source: div_mxk885}
+      - {part: charge, charge: scales, color: '#2F5D8C', means: {zh: 设在首都的联邦宪法法院；联邦靠法律维系, en: The Federal Constitutional Court in the capital; a federation held together by law}, source: {zh: 联邦宪法法院}}
+    notes:
+      zh: '白底上方是一道联邦蓝的宽带，下缘镶一道金线，白底中间是一架蓝色的天平。蓝、白、金三色和金线都取自国旗，宽带的样子像德国各州挂在官署门前的公务旗，表明这是联邦首都所在的省。天平代表设在省会的联邦宪法法院，也代表本省一贯的主张：联邦靠法律和谈判维系，而不是靠武力。'
+      en: 'A broad band of federal blue across the top of a white field, edged below with a gold line, and a pair of blue scales on the white. The blue, white and gold and the gold line all come from the national flag, and the broad band recalls the service flags German Länder hang at their offices, marking the province of the federal capital. The scales stand for the Federal Constitutional Court in the provincial seat, and for the province''s constant view that the federation is held together by law and negotiation, not by force.'
+
+  - id: div_y0425r               # 斯韦滕
+    era: administrative
+    pattern: {zh: 首都的国色三条旗（1:2:1 横条加城徽）, en: Capital's flag in the national colours (1:2:1 bands with the town's charge)}
+    inherits: {from: div_mxk885, element: colours}
+    flag: {layout: spanish_fess, colors: ['#2F5D8C', '#FFFFFF'], charge: castle, charge_color: '#2F5D8C'}
+    elements:
+      - {part: bands, color: '#2F5D8C', means: {zh: 国旗上下的联邦蓝；首都用国色, en: The federal blue above and below on the national flag; the capital uses the national colours}, source: div_mxk885}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 国旗中间的白带, en: The white band of the national flag}, source: div_mxk885}
+      - {part: charge, charge: castle, color: '#2F5D8C', means: {zh: 老城小山上的旧王宫，如今的联邦总统府, en: "The old royal palace on the hill of the old town, now the president's residence"}, source: {zh: 山顶是旧王宫}}
+    notes:
+      zh: '蓝、白、蓝三道横条，中间的白带加宽一倍，靠旗杆处是一座蓝色的城堡。蓝白两色和三条的次序都取自国旗，首都按联邦的规矩用国色而不另起炉灶；城堡是王国时代老城中央小山上的旧王宫，第一位国王在这里建都，如今这里是联邦总统府。'
+      en: 'Blue, white and blue bands, the white twice as wide, with a blue castle toward the hoist. The blue and white and the order of the bands come from the national flag, for by federal custom the capital flies the national colours rather than colours of its own; the castle is the old royal palace on the hill at the heart of the kingdom''s old town, where the first king made his capital and where the federal president lives today.'
+
+  - id: div_g5sta5               # 斯特雷利诺
+    era: modern
+    pattern: {zh: 现代几何城市旗（斜带）, en: Modern geometric city flag (a rising band)}
+    inherits: {from: div_w802hc, element: colours}
+    flag: {layout: bend_sinister, colors: ['#2F5D8C', '#FFFFFF', '#2F5D8C'], charge: bow_arrow, charge_color: '#C9A227'}
+    elements:
+      - {part: field, color: '#2F5D8C', means: {zh: 本省的联邦蓝, en: The province's federal blue}, source: div_w802hc}
+      - {part: band, color: '#FFFFFF', means: {zh: 从旗杆下方升向旗尾上方的跑道和起飞的航线, en: The runway and the climbing flight path from the lower hoist to the upper fly}, source: {zh: 全国最大的机场}}
+      - {part: charge, charge: bow_arrow, color: '#C9A227', means: {zh: 城名「箭」，王国时代国王的弓箭手在这里训练, en: 'The name, "arrow": the king''s archers trained here in the kingdom''s day'}, source: {zh: 国王的弓箭手在这里训练}}
+    notes:
+      zh: '联邦蓝的旗面上，一道白色斜带从旗杆下方升向旗尾上方，左上角是一张金色的弓和箭。斜带是城北全国最大的机场里起飞的航线，按省里的规矩，这座年轻的机场城用现代的蓝白斜分；弓箭来自城名「箭」，王国时代国王的弓箭手在这里的射箭场上训练。'
+      en: 'A white band rising across a field of federal blue from the lower hoist to the upper fly, with a gold bow and arrow in the upper hoist. The band is the flight path climbing from the country''s largest airport north of the town, for by the province''s rule this young airport town flies a modern blue and white diagonal; the bow and arrow come from the name, "arrow", for the king''s archers trained at the range here in the kingdom''s day.'
+
+  - id: div_m8s5z2               # 维塞尔纳
+    era: middle
+    pattern: {zh: 德国州式两色旗加徽（锯齿分割）, en: Land-style two-colour flag with a device (parted dancetty)}
+    inherits: {from: div_w802hc, element: colours}
+    flag: {layout: dancetty, colors: ['#2F5D8C', '#FFFFFF'], charge: anvil, charge_color: '#C9A227', count: 6}
+    elements:
+      - {part: upper, color: '#2F5D8C', means: {zh: 本省的联邦蓝, en: The province's federal blue}, source: div_w802hc}
+      - {part: lower, color: '#FFFFFF', means: {zh: 本省的白；锯齿是沿铁路排开的机床厂, en: The province's white; the teeth are the machine-tool works along the railway}, source: {zh: 机床厂、农机厂和铸造厂沿着铁路}}
+      - {part: charge, charge: anvil, color: '#C9A227', means: {zh: 工匠节上老技工锻铁的铁砧, en: The anvil the old smiths work at the Craftsmen's Festival}, source: {zh: 工匠节}}
+    notes:
+      zh: '上蓝下白，以一道锯齿线分开，蓝色部分里是一个金色的铁砧。蓝白两色来自省旗和国旗，按省里的规矩，老工业城用蓝白两色加一件金色图案；锯齿是沿着铁路一家接一家排开的机床厂和农机厂，铁砧是每年工匠节上老技工带着徒弟锻铁的砧子。'
+      en: 'Blue over white, parted by a zigzag line, with a gold anvil on the blue. The blue and white come from the provincial and national flags, for by the province''s rule the old industrial town flies blue and white with a gold device; the zigzag is the machine-tool and farm-machinery works lined up one after another along the railway, and the anvil is the one the old smiths and their apprentices forge at every Craftsmen''s Festival.'
+
+  - id: div_2tssg0               # 卢科温
+    era: middle
+    pattern: {zh: 德国州式两色旗加盾徽, en: Land-style bicolour with a shield of arms}
+    inherits: {from: div_w802hc, element: colours}
+    flag: {layout: bicolour_arms, colors: ['#FFFFFF', '#2F5D8C', '#FFFFFF', '#C9A227'], charge: wheat_sheaf, charge_color: '#2F5D8C'}
+    elements:
+      - {part: upper, color: '#FFFFFF', means: {zh: 本省的白, en: The province's white}, source: div_w802hc}
+      - {part: lower, color: '#2F5D8C', means: {zh: 本省的联邦蓝, en: The province's federal blue}, source: div_w802hc}
+      - {part: rim, color: '#C9A227', means: {zh: 省旗上的金线，围着盾牌, en: "The gold line of the provincial flag, round the shield"}, source: div_w802hc}
+      - {part: charge, charge: wheat_sheaf, color: '#2F5D8C', means: {zh: 城外的麦田和菜田，首都的菜篮子, en: "The wheat and vegetable fields outside the town, the capital's larder"}, source: {zh: 首都的菜篮子}}
+    notes:
+      zh: '上白下蓝两道横条，正中是一面金边的白色盾牌，盾上是一捆蓝色的麦束。白、蓝和金边来自省旗，像德国各州那样用本地的两色加一面盾；麦束是城外的麦田、甜菜地和洋葱田，卢科温是首都的菜篮子，首都人餐桌上的酸菜和面粉大多从这里来。'
+      en: 'White over blue, with a gold-edged white shield in the middle bearing a blue sheaf of wheat. The white, the blue and the gold edge come from the provincial flag, two local colours and a shield in the manner of the German Länder; the sheaf is the wheat, beet and onion fields round the town, for Lukovin is the capital''s larder and most of the sauerkraut and flour on the capital''s tables comes from here.'
+
+  - id: div_pe8tck               # 扎尔诺韦茨
+    era: middle
+    pattern: {zh: 方角徽旗, en: Canton flag with the town's badge}
+    inherits: {from: div_w802hc, element: colours}
+    flag: {layout: canton, colors: ['#FFFFFF', '#2F5D8C', '#2F5D8C'], charge: owl, charge_color: '#C9A227'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 本省的白, en: The province's white}, source: div_w802hc}
+      - {part: canton and foot, color: '#2F5D8C', means: {zh: 本省的联邦蓝；底边是穿城而过的小河, en: The province's federal blue; the foot stripe is the little river through the town}, source: div_w802hc}
+      - {part: charge, charge: owl, color: '#C9A227', means: {zh: 大学和联邦科学院的研究所, en: The universities and the institutes of the Federal Academy of Sciences}, source: {zh: 联邦科学院的大部分研究所}}
+    notes:
+      zh: '白底，左上角是联邦蓝的方块，方块里是一只金色的猫头鹰，底边是一道蓝色的横带。蓝白来自省旗，金色图案是省里给老城定的规矩；猫头鹰代表这里的两所大学和联邦科学院的大部分研究所，这座从磨坊镇变成的大学城以知识闻名全国，底边的蓝带是在城中蜿蜒的小河。'
+      en: 'White, with a block of federal blue in the upper hoist bearing a gold owl and a blue stripe along the foot. The blue and white come from the provincial flag and the gold device from the province''s rule for its old towns; the owl stands for the two universities and most of the institutes of the Federal Academy of Sciences, for this mill town turned university town is known across the country for learning, and the blue stripe is the little river winding through it.'
+
+  - id: div_08je0t               # 亚森科沃
+    era: middle
+    pattern: {zh: 波浪底纹章旗, en: Civic flag with a wavy base}
+    inherits: {from: div_w802hc, element: colours}
+    flag: {layout: base_wave, colors: ['#C9A227', '#2F5D8C', '#FFFFFF'], charge: bee, charge_color: '#2F5D8C'}
+    elements:
+      - {part: field, color: '#C9A227', means: {zh: 省旗的金；秋天变成金黄色的白蜡树和桦树, en: The provincial gold; the ash and birch leaves that turn gold in autumn}, source: {zh: 叶子变成金黄色}}
+      - {part: waves, color: '#2F5D8C', means: {zh: 林间的湖泊，省旗的蓝, en: "The lakes among the trees, in the provincial blue"}, source: {zh: 林间散布着湖泊和木屋}}
+      - {part: second wave, color: '#FFFFFF', means: {zh: 湖面，省旗的白, en: "The lake surface, in the provincial white"}, source: div_w802hc}
+      - {part: charge, charge: bee, color: '#2F5D8C', means: {zh: 林中古老修道院的修士养的蜂, en: The bees kept by the monks of the old forest monastery}, source: {zh: 修士们养蜂}}
+    notes:
+      zh: '金色的旗面下部是蓝白两道波浪，上方是一只蓝色的蜜蜂。金色是城名「白蜡树林」里那片秋天变成金黄的白蜡树和桦树，波浪是林间散布的湖泊，三种颜色都来自省旗；蜜蜂是森林里古老修道院的蜂群，修士们的蜂蜜在全国都有名。'
+      en: 'Gold, with blue and white waves at the foot and a blue bee above them. The gold is the ash and birch of the town''s name, "ash grove", turning gold in autumn, the waves are the lakes scattered among the trees, and all three colours come from the provincial flag; the bee stands for the hives of the old forest monastery, whose monks'' honey is known across the country.'
+
+  # ================================================================ Upper Ostava Province
+  - id: div_zg1s5y               # 上奥斯塔瓦省
+    era: founding
+    pattern: {zh: 四分纹章旗, en: Quartered banner of arms}
+    flag: {layout: quartered, colors: ['#E8C547', '#3A7D44', '#3A7D44', '#E8C547', '#4F7CAC'], charge: wheat, charge_color: '#FFFFFF', outline: '#4F7CAC'}
+    elements:
+      - {part: quarters, color: '#E8C547', means: {zh: 麦田和向日葵, en: The wheat fields and sunflowers}, source: {zh: 小麦、甜菜和向日葵}}
+      - {part: quarters, color: '#3A7D44', means: {zh: 甜菜地和奶牛牧场, en: The beet fields and dairy pastures}, source: {zh: 奶牛场}}
+      - {part: disc, color: '#4F7CAC', means: {zh: 奥斯塔瓦河；比联邦蓝浅一级，服从而不照搬, en: "The Ostava; a shade lighter than federal blue, loyal but not copied"}, source: div_zg1s5y}
+      - {part: charge, charge: wheat, color: '#FFFFFF', means: {zh: 麦穗，「瓦尼亚的粮仓」, en: "The sheaf, the granary of Vania"}, source: {zh: 瓦尼亚的粮仓}}
+    notes:
+      zh: '金绿两色四等分，中央的蓝色圆盘上是一束白色的麦穗。金色是麦田和向日葵，绿色是甜菜地和奶牛牧场，四分的格局来自纹章旗；蓝色圆盘是从省境西缘流过的奥斯塔瓦河，比联邦蓝浅一级，表示服从联邦而不照搬它的颜色；麦穗代表本省「瓦尼亚的粮仓」的称号。'
+      en: 'Quartered gold and green, with a white sheaf of wheat on a blue disc at the centre. The gold is the wheat and sunflowers and the green the beet fields and dairy pastures, quartered as on a banner of arms; the blue disc is the Ostava along the province''s western edge, a shade lighter than federal blue, loyal to the federation without copying its colour; the sheaf stands for the province''s name as the granary of Vania.'
+
+  - id: div_6eyxxw               # 拉多诺
+    era: administrative
+    pattern: {zh: 省会的反色四分旗, en: Seat's counterchanged quartered flag}
+    inherits: {from: div_zg1s5y, element: colours}
+    flag: {layout: quartered, colors: ['#3A7D44', '#E8C547', '#E8C547', '#3A7D44', '#4F7CAC'], charge: sunflower, charge_color: '#E8C547'}
+    elements:
+      - {part: quarters, color: '#3A7D44', means: {zh: 省旗的绿，牧场和甜菜地, en: "The provincial green, pastures and beet fields"}, source: div_zg1s5y}
+      - {part: quarters, color: '#E8C547', means: {zh: 省旗的金，麦田, en: "The provincial gold, the wheat fields"}, source: div_zg1s5y}
+      - {part: disc, color: '#4F7CAC', means: {zh: 从城西流过的奥斯塔瓦河, en: The Ostava flowing past the west of the town}, source: {zh: 河流从城西流过}}
+      - {part: charge, charge: sunflower, color: '#E8C547', means: {zh: 城四周平原上的向日葵, en: The sunflowers of the plain round the town}, source: {zh: 向日葵}}
+    notes:
+      zh: '绿金两色四等分，与省旗的次序正好相反，中央的蓝色圆盘上是一朵金色的向日葵。按省里的规矩，省会用省旗的金绿四分和河蓝圆盘，只把颜色对调、换上本城的图案；圆盘是从城西流过的奥斯塔瓦河，向日葵是城四周一望无际的平原上和小麦、甜菜一起种着的花。'
+      en: 'Quartered green and gold, the reverse of the provincial order, with a gold sunflower on a blue disc at the centre. By the province''s rule its seat flies the provincial gold and green quarters with the river-blue disc, only counterchanged and with the town''s own device; the disc is the Ostava flowing past the west of the town, and the sunflower grows with the wheat and beet on the endless plain round it.'
+
+  - id: div_t7se50               # 托明
+    era: middle
+    pattern: {zh: 斜分两色旗加徽, en: Bicolour divided per bend sinister with a device}
+    inherits: {from: div_zg1s5y, element: colours}
+    flag: {layout: diagonal, colors: ['#E8C547', '#3A7D44', '#FFFFFF'], charge: horse, charge_color: '#3A7D44'}
+    elements:
+      - {part: upper, color: '#E8C547', means: {zh: 省旗的金, en: The provincial gold}, source: div_zg1s5y}
+      - {part: lower, color: '#3A7D44', means: {zh: 省旗的绿，平原东缘的田地, en: "The provincial green, the fields of the plain's eastern edge"}, source: div_zg1s5y}
+      - {part: band, color: '#FFFFFF', means: {zh: 当年盐车走过的石板路, en: The flagstone road the salt carts once used}, source: {zh: 当年盐车走过的路}}
+      - {part: charge, charge: horse, color: '#3A7D44', means: {zh: 运盐商队的驮马，城名「疲倦」, en: 'The pack horse of the salt caravans; the name means "weary"'}, source: {zh: 运盐的商队}}
+    notes:
+      zh: '金绿两色沿对角线斜分，中间隔一道白色斜带，左上的金色里是一匹绿色的马。金绿是省旗的颜色，按省里的规矩，农业城镇用金绿分割加本城图案；白带是老城里当年盐车走过的石板路，马是王国时代运盐的商队，城名「疲倦」就来自人困马乏、在此歇脚过夜的商队。'
+      en: 'Gold and green divided diagonally by a white band, with a green horse on the gold in the upper hoist. Gold and green are the provincial colours, which by the province''s rule the farm towns divide and charge with their own device; the white band is the flagstone road in the old town that the salt carts used, and the horse is the kingdom''s salt caravans, whose weary men and horses stopped here for the night and gave the town its name, "weary".'
+
+  - id: div_tyxn7k               # 德雷日察
+    era: middle
+    pattern: {zh: 德国州式两色旗加盾徽, en: Land-style bicolour with a shield of arms}
+    inherits: {from: div_zg1s5y, element: colours}
+    flag: {layout: bicolour_arms, colors: ['#3A7D44', '#E8C547', '#FFFFFF', '#E8C547'], charge: clover, charge_color: '#3A7D44'}
+    elements:
+      - {part: upper, color: '#3A7D44', means: {zh: 省旗的绿，城市周围的牧草地, en: "The provincial green, the pastures round the town"}, source: {zh: 成片的牧草地}}
+      - {part: lower and rim, color: '#E8C547', means: {zh: 省旗的金, en: The provincial gold}, source: div_zg1s5y}
+      - {part: shield, color: '#FFFFFF', means: {zh: 牛奶，瓦尼亚的乳业之都, en: Milk; the dairy capital of Vania}, source: {zh: 瓦尼亚的乳业之都}}
+      - {part: charge, charge: clover, color: '#3A7D44', means: {zh: 奶牛场的牧草, en: The pasture clover of the dairy farms}, source: {zh: 牧草地}}
+    notes:
+      zh: '上绿下金两道横条，正中是一面金边的白色盾牌，盾上是一片绿色的三叶草。绿金是省旗的颜色，绿色也是城市周围成片的牧草地；白盾是牛奶，德雷日察是瓦尼亚的乳业之都，乳品厂把几十万头奶牛的奶做成奶酪和黄油；三叶草是奶牛吃的牧草，也是放牧节上花冠里的花。'
+      en: 'Green over gold, with a gold-edged white shield in the middle bearing a green clover. Green and gold are the provincial colours, the green also the pastures that surround the town; the white shield is milk, for Drezhitsa is the dairy capital of Vania whose works turn the milk of hundreds of thousands of cows into cheese and butter; the clover is the cows'' pasture, and a flower of the garlands at the herding festival.'
+
+  - id: div_kj5gz8               # 科洛夫纳
+    era: new
+    pattern: {zh: 现代波浪条旗, en: Modern wavy-barred flag}
+    inherits: {from: div_zg1s5y, element: colours}
+    flag: {layout: wavy_bars, colors: ['#4F7CAC', '#FFFFFF'], charge: wheel, charge_color: '#FFFFFF', count: 3}
+    elements:
+      - {part: field, color: '#4F7CAC', means: {zh: 省旗的河蓝；水坝城市用河蓝, en: "The provincial river blue, which the dam towns use"}, source: div_zg1s5y}
+      - {part: waves, color: '#FFFFFF', means: {zh: 科洛夫卡河上三座大坝放出的水, en: The water let through the three dams on the Kolovka}, source: {zh: 科洛夫卡河上的三座大坝}}
+      - {part: charge, charge: wheel, color: '#FFFFFF', means: {zh: 城名「轮子」，从前的水车和今天的涡轮, en: 'The name, "wheel": the old water wheels and today''s turbines'}, source: {zh: 城名的意思是「轮子」}}
+    notes:
+      zh: '河蓝色的旗面下部是三道白色波浪，上方是一个白色的轮子。按省里的规矩，水坝城市用河蓝加白色图案；三道波浪是科洛夫卡河上联邦成立后建起的三座大坝放出的水，轮子来自城名「轮子」，从前河边排满了水车，今天转动的是大坝里的涡轮机。'
+      en: 'River blue with three white wavy bars below and a white wheel above. By the province''s rule the dam towns fly river blue with a white device; the three waves are the water let through the three dams built on the Kolovka after the federation was founded, and the wheel comes from the town''s name, "wheel", for water wheels once lined the river where the dams'' turbines turn today.'
+
+  # ================================================================ Lake Miro Province
+  - id: div_75fr4y               # 米罗湖省
+    era: founding
+    pattern: {zh: 同心圆环旗, en: Concentric-ring flag}
+    flag: {layout: rings, colors: ['#1D4E7A', '#3E7CB1', '#FFFFFF', '#3E7CB1'], charge: swan, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1D4E7A', means: {zh: 米罗湖深处的水, en: The deep water of Lake Miro}, source: div_75fr4y}
+      - {part: rings, color: '#3E7CB1', means: {zh: 湖面的涟漪, en: The ripples on the lake}, source: div_75fr4y}
+      - {part: ring, color: '#FFFFFF', means: {zh: 白色的涟漪圈, en: The white ring of ripples}, source: div_75fr4y}
+      - {part: charge, charge: swan, color: '#FFFFFF', means: {zh: 湖上的天鹅；湖的大部分在分离政权手里，旗上的湖也是一种主张, en: "The swan of the lake; most of the lake is in separatist hands, so the lake on the flag is also a claim"}, source: {zh: 湖的大部分水面和湖岸属于布拉什科省}}
+    notes:
+      zh: '深蓝底上一圈套一圈的蓝白圆环，中心是一只白色的天鹅。圆环是米罗湖面上散开的涟漪，深蓝是湖心的深水；本省只占着湖岸一角，湖的大部分水面和湖岸属于布拉什科省、如今在分离政权手里，省里仍把湖当作自己的标志，所以旗上的湖也是一种主张。'
+      en: 'Rings of blue and white one inside another on deep blue, with a white swan at the centre. The rings are the ripples spreading on Lake Miro and the deep blue its deep water; the province holds only one corner of the shore, and most of the lake and its shores belong to Brashko Province and are now in separatist hands, yet the province keeps the lake as its sign, so the lake on its flag is also a claim.'
+
+  - id: div_w694p3               # 利斯特万
+    era: administrative
+    pattern: {zh: 上宽带旗加徽, en: Flag with a chief and a device}
+    inherits: {from: div_75fr4y, element: colours}
+    flag: {layout: chief, colors: ['#3E7CB1', '#1D4E7A', '#FFFFFF'], charge: cog, charge_color: '#FFFFFF', charge_in: ground}
+    elements:
+      - {part: field, color: '#3E7CB1', means: {zh: 省旗的湖蓝, en: The provincial lake blue}, source: div_75fr4y}
+      - {part: chief, color: '#1D4E7A', means: {zh: 省旗的深湖蓝, en: The provincial deep lake blue}, source: div_75fr4y}
+      - {part: line, color: '#FFFFFF', means: {zh: 省旗的白, en: The provincial white}, source: div_75fr4y}
+      - {part: charge, charge: cog, color: '#FFFFFF', means: {zh: 全国最大的汽车厂, en: The country's largest car works}, source: {zh: 全国最大的汽车厂}}
+    notes:
+      zh: '湖蓝色的旗面，上方是一道深湖蓝的宽带，下缘镶一道白线，下面是一个白色的齿轮。两种蓝和白都来自省旗，按省里的规矩，工业城市用湖蓝加白色的齿轮或电池格；齿轮是城南全国最大的汽车厂，城里每三个劳动者里就有一个在汽车业工作。'
+      en: 'Lake blue with a broad band of deep lake blue across the top, edged below with a white line, and a white cog beneath. The two blues and the white come from the provincial flag, for by the province''s rule the industrial towns fly lake blue with a white cog or battery cells; the cog is the country''s largest car works in the south of the town, where one worker in three is employed in the motor trade.'
+
+  - id: div_27g0z6               # 鲁萨尔斯克
+    era: middle
+    pattern: {zh: 波浪底纹章旗, en: Civic flag with a wavy base}
+    inherits: {from: div_75fr4y, element: colours}
+    flag: {layout: base_wave, colors: ['#1D4E7A', '#3E7CB1', '#FFFFFF'], charge: star4, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1D4E7A', means: {zh: 月夜的天空，省旗的深湖蓝, en: "The moonlit sky, in the provincial deep blue"}, source: div_75fr4y}
+      - {part: wave, color: '#3E7CB1', means: {zh: 海湾，省旗的湖蓝, en: "The bay, in the provincial lake blue"}, source: div_75fr4y}
+      - {part: second wave, color: '#FFFFFF', means: {zh: 岸边的浪花, en: The surf on the shore}, source: div_75fr4y}
+      - {part: charge, charge: star4, color: '#FFFFFF', means: {zh: 传说里海中精灵把迷路的渔夫引回家的光, en: The light by which the sea spirits of the legend lead lost fishermen home}, source: {zh: 把迷路的渔夫引回家}}
+    notes:
+      zh: '深蓝的旗面下部是蓝白两道波浪，上方是一颗白色的四角星。按省里的规矩，各市都守着蓝色系，这座全省唯一临海的城市用两种蓝和白画出海湾和浪花；四角星来自城名的传说：海中精灵在月夜里坐在礁石旁的柳树上唱歌，把迷路的渔夫引回家。'
+      en: 'Deep blue with waves of blue and white at the foot and a white four-pointed star above. By the province''s rule every city keeps to blues, and the province''s only seaside town draws its bay and surf in two blues and white; the star comes from the legend of the name, the sea spirits who sit singing in the willows by the rocks on moonlit nights and lead lost fishermen home.'
+
+  - id: div_p37cvk               # 奥泽列茨
+    era: middle
+    pattern: {zh: 对角四分旗加圆盘, en: Per saltire flag with a disc}
+    inherits: {from: div_75fr4y, element: colours}
+    flag: {layout: per_saltire, colors: ['#3E7CB1', '#1D4E7A', '#FFFFFF'], charge: gull, charge_color: '#3E7CB1'}
+    elements:
+      - {part: top and bottom, color: '#3E7CB1', means: {zh: 四周的小湖，省旗的湖蓝, en: "The little lakes all round, in the provincial lake blue"}, source: div_75fr4y}
+      - {part: sides, color: '#1D4E7A', means: {zh: 把湖连在一起的水道, en: The channels joining the lakes}, source: {zh: 由一条条水道连在一起}}
+      - {part: disc, color: '#FFFFFF', means: {zh: 省旗的白, en: The provincial white}, source: div_75fr4y}
+      - {part: charge, charge: gull, color: '#3E7CB1', means: {zh: 城市的标志海鸥, en: "The gull, the town's emblem"}, source: {zh: 奥泽列茨的海鸥是城里的标志}}
+    notes:
+      zh: '两种蓝色沿两条对角线分成四块，正中的白色圆盘上是一只蓝色的海鸥。四块蓝色是城名「小湖」所说的几十个湖泊，它们由一条条水道连在一起，最后汇入奥斯塔瓦河；颜色守着省里的蓝色系。海鸥是城里的标志，每座桥上都有它的雕塑，傍晚老人们坐在湖边看它们飞。'
+      en: 'Two blues divided along both diagonals into four, with a blue gull on a white disc at the centre. The blue triangles are the dozens of lakes of the name, "little lake", joined by channels that run at last into the Ostava, in the blues the province keeps to. The gull is the town''s emblem, carved on every bridge, and in the evening the old people sit by the lakes and watch it fly.'
+
+  - id: div_c5katn               # 维德里纳
+    era: new
+    pattern: {zh: 现代几何城市旗（斜带）, en: Modern geometric city flag (a bend)}
+    inherits: {from: div_75fr4y, element: colours}
+    flag: {layout: bend, colors: ['#1D4E7A', '#FFFFFF', '#3E7CB1']}
+    elements:
+      - {part: upper, color: '#1D4E7A', means: {zh: 省旗的深湖蓝，米罗湖, en: "The provincial deep lake blue, Lake Miro"}, source: div_75fr4y}
+      - {part: band, color: '#FFFFFF', means: {zh: 流向米罗湖的奥斯塔瓦河下游, en: The lower Ostava flowing to Lake Miro}, source: {zh: 奥斯塔瓦河下游}}
+      - {part: lower, color: '#3E7CB1', means: {zh: 省旗的湖蓝, en: The provincial lake blue}, source: div_75fr4y}
+    notes:
+      zh: '一道白色斜带从旗杆上方斜贯到旗尾下方，把深湖蓝和湖蓝分开，没有其他图案。维德里纳是近二十年才兴起的电池工业城，按省里的规矩用省旗的蓝白画一面现代的几何旗；白带是从城边流过、二十多公里后注入米罗湖的奥斯塔瓦河下游，上下两种蓝是湖与河岸。'
+      en: 'A white band running diagonally from the upper hoist to the lower fly, dividing deep lake blue from lake blue, with no device. Vidrina is a battery town that grew up only in the last twenty years, and by the province''s rule it flies a modern geometric flag in the provincial blues and white; the band is the lower Ostava, which flows past the town and into Lake Miro some twenty kilometres on, and the two blues are the lake and the riverbanks.'
+
+  # ================================================================ Briane Coast Province
+  - id: div_0pnwr3               # 布里亚涅海岸省
+    era: founding
+    pattern: {zh: 三色加盾徽, en: Tricolour with arms}
+    flag: {layout: tricolour_arms, colors: ['#2C7DA0', '#F4E3B1', '#7B2D26', '#FFFFFF', '#2C7DA0'], charge: shell, charge_color: '#2C7DA0'}
+    elements:
+      - {part: upper band and rim, color: '#2C7DA0', means: {zh: 海湾, en: The bays}, source: {zh: 一个个深湾}}
+      - {part: middle band, color: '#F4E3B1', means: {zh: 沙滩, en: The beaches}, source: div_0pnwr3}
+      - {part: lower band, color: '#7B2D26', means: {zh: 山坡上的葡萄园, en: The vineyards on the slopes}, source: {zh: 山坡上是橄榄树、葡萄园和灌木丛}}
+      - {part: shield, color: '#FFFFFF', means: {zh: 盾牌, en: The shield}, source: div_0pnwr3}
+      - {part: charge, charge: shell, color: '#2C7DA0', means: {zh: 港湾、渔港和海岸节, en: "The harbours, fishing ports and the coast festival"}, source: {zh: 海岸节}}
+    notes:
+      zh: '海蓝、沙色、酒红三道横带，旗杆一侧是一面蓝边的白色盾牌，盾上是一枚蓝色的扇贝。三色是本省从海到山的三层：被淹没的河谷切出的一个个深湾、沙滩和山坡上的葡萄园；三色加盾是王国时代海岸老商港的旗式，扇贝代表这段地中海式海岸的港湾、渔业和夏天的海岸节。'
+      en: 'Bands of sea blue, sand and wine red, with a blue-edged white shield at the hoist bearing a blue scallop. The three colours are the province''s three layers from sea to mountain, the deep bays cut by drowned valleys, the beaches and the vineyards on the slopes; the tricolour with a shield is the pattern of the kingdom''s old trading ports on this coast, and the scallop stands for the harbours, the fishing and the summer coast festival of this Mediterranean shore.'
+
+  - id: div_731j92               # 布里亚涅
+    era: administrative
+    pattern: {zh: 地中海港城的单色底盾徽旗, en: Mediterranean port flag with a shield on a plain field}
+    inherits: {from: div_0pnwr3, element: shield}
+    flag: {layout: shield, colors: ['#2C7DA0', '#2C7DA0', '#FFFFFF', '#F4E3B1'], charge: anchor, charge_color: '#2C7DA0'}
+    elements:
+      - {part: field, color: '#2C7DA0', means: {zh: 省旗的海蓝，风平浪静的深湾, en: "The provincial sea blue, the calm deep bay"}, source: div_0pnwr3}
+      - {part: shield, color: '#FFFFFF', means: {zh: 省旗的白盾, en: The white shield of the provincial flag}, source: div_0pnwr3}
+      - {part: rim, color: '#F4E3B1', means: {zh: 省旗的沙色, en: The provincial sand}, source: div_0pnwr3}
+      - {part: charge, charge: anchor, color: '#2C7DA0', means: {zh: 瓦尼亚最大的海港, en: The largest seaport of Vania}, source: {zh: 瓦尼亚最大的海港}}
+    notes:
+      zh: '海蓝色的旗面中间是一面沙色镶边的白色盾牌，盾上是一只蓝色的锚。按省里的规矩，省会用海蓝加锚盾：海蓝是城名「风平浪静的地方」所说的深湾，白盾和沙色镶边取自省旗；锚代表瓦尼亚最大的海港，王国时代起商船和战舰就停泊在这里。'
+      en: 'Sea blue with a white shield edged in sand in the middle, bearing a blue anchor. By the province''s rule its seat flies sea blue with an anchor shield; the blue is the deep bay of the name, "the calm place", and the white shield with its sand edge comes from the provincial flag; the anchor stands for the largest seaport of Vania, where merchantmen and warships have anchored since the kingdom''s day.'
+
+  - id: div_b8qdc9               # 洛扎维
+    era: old
+    pattern: {zh: 纹章旗, en: Banner of arms}
+    inherits: {from: div_0pnwr3, element: colours}
+    flag: {layout: banner, colors: ['#7B2D26'], charge: vine, charge_color: '#F4E3B1'}
+    elements:
+      - {part: field, color: '#7B2D26', means: {zh: 省旗的酒红，合作社冷窖里的葡萄酒, en: "The provincial wine red, the wine of the cooperative's cold cellars"}, source: div_0pnwr3}
+      - {part: charge, charge: vine, color: '#F4E3B1', means: {zh: 城名「藤蔓」，斯卡利纳的葡萄藤从这里移过去, en: 'The name, "vine": Skalina''s vines were first taken from here'}, source: {zh: 斯卡利纳的葡萄藤最早就是从洛扎维移过去的}}
+    notes:
+      zh: '酒红色的旗面上一株沙色的葡萄藤，藤上挂着一串葡萄。这是一面只有两种颜色、一个图案的纹章旗，属于海岸最古老的城镇；城名的意思是「藤蔓」，老人们说很久以前这里的山坡真的种过葡萄，斯卡利纳的葡萄藤最早就是从洛扎维移过去的。如今葡萄早已不在这里生长，全国最大的葡萄酒合作社却仍在城下的冷窖里酿酒。'
+      en: 'A sand-coloured vine with a bunch of grapes on a field of wine red. It is a banner of arms of two colours and one device, belonging to the oldest town of the coast; the name means "vine", and the old people say the slopes here once really grew grapes, and that Skalina''s vines were first taken from Lozavy. Grapes no longer grow here, but the country''s largest wine cooperative still makes its wine in the cold cellars below the town.'
+
+  - id: div_nx977v               # 斯卡利纳
+    era: old
+    pattern: {zh: 竖三色加盾徽, en: Vertical tricolour with arms}
+    inherits: {from: div_0pnwr3, element: colours}
+    flag: {layout: tricolour_arms, vertical: true, colors: ['#F4E3B1', '#7B2D26', '#F4E3B1', '#F4E3B1', '#7B2D26'], charge: grapes, charge_color: '#7B2D26'}
+    elements:
+      - {part: side bands and shield, color: '#F4E3B1', means: {zh: 用本地石灰岩砌成、泛着淡黄色的老房子, en: The old houses of local limestone glowing pale yellow}, source: {zh: 用本地的石灰岩砌成}}
+      - {part: middle band and rim, color: '#7B2D26', means: {zh: 省旗的酒红，岩窖里陈酿的红葡萄酒, en: "The provincial wine red, the red wine ageing in the rock cellars"}, source: {zh: 红葡萄酒}}
+      - {part: charge, charge: grapes, color: '#7B2D26', means: {zh: 全岛最有名的葡萄园, en: The most famous vineyards on the island}, source: {zh: 斯卡利纳的葡萄园是全岛最有名的}}
+    notes:
+      zh: '沙色、酒红、沙色三道竖带，中间是一面酒红镶边的沙色盾牌，盾上是一串酒红色的葡萄。三色加盾是海岸老城的旗式，这一面只用两种颜色：沙色是城名「岩石」所说的本地石灰岩老房子，在阳光和雪光下泛着淡黄色；酒红是凿在岩壁里的酒窖中陈酿的红葡萄酒，葡萄来自全岛最有名的葡萄园。'
+      en: 'Upright bands of sand, wine red and sand, with a sand shield edged in wine red in the middle bearing a wine-red bunch of grapes. The tricolour with arms is the pattern of the coast''s old towns, here in only two colours; the sand is the old houses of local limestone, glowing pale yellow in sun and snowlight, of a town whose name means "rock", and the wine red is the red wine ageing in cellars cut into the cliff, from the most famous vineyards on the island.'
+
+  - id: div_ew0789               # 加莱亚
+    era: middle
+    pattern: {zh: 省三色加本城盾徽（如殖民地船旗加徽章）, en: The province's tricolour with the town's own shield (as a colonial badge on an ensign)}
+    inherits: {from: div_0pnwr3, element: stripe}
+    flag: {layout: tricolour_arms, colors: ['#2C7DA0', '#F4E3B1', '#7B2D26', '#FFFFFF', '#2C7DA0'], charge: ship_galley, charge_color: '#2C7DA0'}
+    elements:
+      - {part: upper band and rim, color: '#2C7DA0', means: {zh: 省旗的海蓝, en: The provincial sea blue}, source: div_0pnwr3}
+      - {part: middle band, color: '#F4E3B1', means: {zh: 省旗的沙色, en: The provincial sand}, source: div_0pnwr3}
+      - {part: lower band, color: '#7B2D26', means: {zh: 省旗的酒红, en: The provincial wine red}, source: div_0pnwr3}
+      - {part: shield, color: '#FFFFFF', means: {zh: 省旗的白盾, en: The white shield of the provincial flag}, source: div_0pnwr3}
+      - {part: charge, charge: ship_galley, color: '#2C7DA0', means: {zh: 城名来自古代的帆船，山上的橡树做了它的龙骨, en: "The galley that gave the town its name, built of the oaks on its hills"}, source: {zh: 城名来自古代的一种帆船}}
+    notes:
+      zh: '海蓝、沙色、酒红三道横带，旗杆一侧是一面蓝边的白色盾牌，盾上是一艘蓝色的古帆船。整面旗就是省旗，只把盾里的扇贝换成本城的纹章，像殖民地在宗主的船旗上加自己的徽章；城名来自古代的一种帆船，王国时代辖区低山上的橡树林为全岛最快的帆船提供了龙骨和船板。'
+      en: 'Bands of sea blue, sand and wine red, with a blue-edged white shield at the hoist bearing a blue galley. The whole flag is the provincial flag with the scallop on the shield replaced by the town''s own arms, as a colony puts its badge on its sovereign''s ensign; the name comes from an ancient kind of sailing ship, for in the kingdom''s day the oak woods on the low hills here gave the island''s fastest ships their keels and planks.'
+
+  - id: div_3nnr49               # 波莫里扬
+    era: new
+    pattern: {zh: 现代横条城市旗, en: Modern banded city flag}
+    inherits: {from: div_0pnwr3, element: colours}
+    flag: {layout: bands, colors: ['#2C7DA0', '#FFFFFF', '#F4E3B1'], ratio: [3, 1, 2], charge: sail, charge_color: '#FFFFFF', charge_band: 0}
+    elements:
+      - {part: upper band, color: '#2C7DA0', means: {zh: 省旗的海蓝，清澈平静的海, en: "The provincial sea blue, the clear calm sea"}, source: div_0pnwr3}
+      - {part: thin band, color: '#FFFFFF', means: {zh: 拍上沙滩的浪线, en: The line of surf on the beach}, source: div_0pnwr3}
+      - {part: lower band, color: '#F4E3B1', means: {zh: 沿海湾展开的长沙滩, en: The long beach along the bay}, source: {zh: 一片长长的沙滩沿着海湾展开}}
+      - {part: charge, charge: sail, color: '#FFFFFF', means: {zh: 港口里的游艇和游轮，过去是渔船的帆, en: "The yachts and cruise ships in the harbour, once the fishing boats' sails"}, source: {zh: 港口里停着游艇和游轮}}
+    notes:
+      zh: '海蓝、白、沙色三道横条，上面的海蓝最宽，里面是一面白色的帆。按省里的规矩，新兴的度假城用现代的横条：海蓝是清澈平静的海，细细的白条是拍上沙滩的浪，沙色是沿着海湾展开的十几公里长沙滩；帆是港口里的游艇和游轮，也是城北老渔村的木船。'
+      en: 'Bands of sea blue, white and sand, the blue widest and bearing a white sail. By the province''s rule the new resort town flies modern bands; the sea blue is the clear calm sea, the thin white band the surf on the shore and the sand the beach stretching more than ten kilometres along the bay; the sail is the yachts and cruise ships in the harbour, and the wooden boats of the old fishing village north of the town.'
+
+  # ================================================================ Strazh Island Province
+  - id: div_w5hpxh               # 斯特拉日岛省
+    era: founding
+    pattern: {zh: 海军式四分旗, en: Naval quartered flag}
+    flag: {layout: quartered, colors: ['#1D3557', '#FFFFFF', '#FFFFFF', '#1D3557', '#9B2226'], charge: rudder, charge_color: '#FFFFFF'}
+    elements:
+      - {part: quarters, color: '#1D3557', means: {zh: 远海, en: The open sea}, source: div_w5hpxh}
+      - {part: quarters, color: '#FFFFFF', means: {zh: 冬天的浪花, en: The winter surf}, source: {zh: 冬天风大浪高}}
+      - {part: disc, color: '#9B2226', means: {zh: 王国时代守卫东北海域的海防要塞, en: The kingdom's sea fortress guarding the north-eastern waters}, source: {zh: 海防要塞}}
+      - {part: charge, charge: rudder, color: '#FFFFFF', means: {zh: 以本岛为基地的联邦近海舰队和渔船, en: "The federal coastal fleet based on the island, and its fishing boats"}, source: {zh: 近海舰队}}
+    notes:
+      zh: '深蓝和白色四等分，中央的红色圆盘上是两支交叉的白色舵桨。四分的格局来自海军旗，深蓝是远海，白色是冬天风大浪高时的浪花；红色圆盘是王国时代守卫东北海域的海防要塞，舵桨代表以斯特拉日岛为基地的联邦近海舰队和岛上的渔船。'
+      en: 'Quartered navy and white, with two crossed white steering oars on a red disc at the centre. The quartering comes from naval flags; the navy is the open sea and the white the surf of the windy winters; the red disc is the kingdom''s sea fortress that guarded the north-eastern waters, and the oars stand for the federal coastal fleet based on Strazh and the island''s fishing boats.'
+
+  - id: div_zds5pd               # 斯特拉日
+    era: middle
+    pattern: {zh: 海军式四分旗换本城徽, en: The naval quartered pattern with the town's device}
+    inherits: {from: div_w5hpxh, element: colours}
+    flag: {layout: quartered, colors: ['#1D3557', '#FFFFFF', '#FFFFFF', '#1D3557', '#9B2226'], charge: castle, charge_color: '#FFFFFF'}
+    elements:
+      - {part: quarters, color: '#1D3557', means: {zh: 省旗的深蓝，港湾外的大海, en: "The provincial navy, the sea outside the harbour"}, source: div_w5hpxh}
+      - {part: quarters, color: '#FFFFFF', means: {zh: 省旗的白, en: The provincial white}, source: div_w5hpxh}
+      - {part: disc, color: '#9B2226', means: {zh: 省旗的要塞红, en: The provincial fortress red}, source: div_w5hpxh}
+      - {part: charge, charge: castle, color: '#FFFFFF', means: {zh: 城名「守卫」，王国时代保卫东北海域的要塞, en: 'The name, "guard": the kingdom''s fortress guarding the north-eastern sea'}, source: {zh: 保卫东北海域的要塞}}
+    notes:
+      zh: '深蓝和白色四等分，中央的红色圆盘上是一座白色的要塞。按省里的规矩，两个市都用省旗的海军式四分，只在中间换上本城的图案；要塞来自城名「守卫」，王国时代这里是保卫东北海域的要塞，防波堤上至今立着古老的炮台，今天它仍是联邦海军近海舰队的军港。'
+      en: 'Quartered navy and white, with a white fortress on a red disc at the centre. By the province''s rule both towns fly the naval quartering of the provincial flag with their own device at the centre; the fortress comes from the name, "guard", for in the kingdom''s day this was the fortress guarding the north-eastern sea, an old battery still stands on the breakwater, and the harbour is still the base of the federal coastal fleet.'
+
+  - id: div_3j3vb9               # 马亚奇
+    era: middle
+    pattern: {zh: 海军式四分旗换本城徽, en: The naval quartered pattern with the town's device}
+    inherits: {from: div_w5hpxh, element: colours}
+    flag: {layout: quartered, colors: ['#1D3557', '#FFFFFF', '#FFFFFF', '#1D3557', '#9B2226'], charge: lighthouse, charge_color: '#FFFFFF'}
+    elements:
+      - {part: quarters, color: '#1D3557', means: {zh: 省旗的深蓝，北面的海峡, en: "The provincial navy, the strait to the north"}, source: div_w5hpxh}
+      - {part: quarters, color: '#FFFFFF', means: {zh: 省旗的白, en: The provincial white}, source: div_w5hpxh}
+      - {part: disc, color: '#9B2226', means: {zh: 省旗的要塞红, en: The provincial fortress red}, source: div_w5hpxh}
+      - {part: charge, charge: lighthouse, color: '#FFFFFF', means: {zh: 城名「灯塔」，瓦尼亚最古老的灯塔之一, en: 'The name, "lighthouse": one of the oldest lighthouses in Vania'}, source: {zh: 瓦尼亚最古老的灯塔之一}}
+    notes:
+      zh: '深蓝和白色四等分，中央的红色圆盘上是一座白色的灯塔。这是省旗的海军式四分，按省里的规矩把中间换成本城的图案；城名的意思就是「灯塔」，岛北端这座瓦尼亚最古老的灯塔之一已经照亮这片海域三百多年，看守人一家在这里住了五代。'
+      en: 'Quartered navy and white, with a white lighthouse on a red disc at the centre. It is the naval quartering of the provincial flag with the town''s own device at the centre, as the province''s rule says; the name means "lighthouse", for one of the oldest lighthouses in Vania has lit these waters from the island''s north point for more than three hundred years, kept by one family for five generations.'
+
+  # ================================================================ Novovesna Island Province
+  - id: div_h5trac               # 新韦斯纳岛省
+    era: modern
+    pattern: {zh: 宽边旗, en: Flag with a broad border}
+    inherits: {from: div_mxk885, element: colours}
+    flag: {layout: bordure_disc, colors: ['#E9C46A', '#1F4E79'], charge: torch, charge_color: '#FFFFFF'}
+    elements:
+      - {part: border, color: '#E9C46A', means: {zh: 公投那年的春天，岛名「新的春天」, en: 'The spring of the referendum year; the island''s name means "new spring"'}, source: {zh: 岛名的意思是「新的春天」}}
+      - {part: field, color: '#1F4E79', means: {zh: 海；接近联邦蓝，改省后取得的公民权, en: "The sea; close to federal blue, for the citizenship won when the colony became a province"}, source: {zh: 取得完整的联邦公民权}}
+      - {part: charge, charge: torch, color: '#FFFFFF', means: {zh: 高举的火炬，「权利要年年重新举起来」, en: 'The raised torch: "rights must be raised again every year"'}, source: {zh: 权利要年年重新举起来}}
+    notes:
+      zh: '金色宽边围着深蓝的旗面，中间是一支高举的白色火炬。金边是岛名「新的春天」，也是公投那年的春天；深蓝接近联邦蓝，代表二十年前岛民投票由殖民地改为普通省份后取得的完整公民权。岛民说「权利要年年重新举起来」，所以这面旗每年都换新的，升到港口灯塔顶上。'
+      en: 'A broad gold border round a field of deep blue, with a raised white torch in the middle. The gold border is the island''s name, "new spring", and the spring of the referendum year; the deep blue, close to federal blue, is the full citizenship the islanders won when they voted twenty years ago to turn the colony into an ordinary province. Islanders say "rights must be raised again every year", so the flag is renewed every year and hoisted to the top of the harbour lighthouse.'
+
+  - id: div_bhrfby               # 新韦斯纳
+    era: modern
+    pattern: {zh: 宽边旗换本城徽, en: The provincial bordered flag with the town's device}
+    inherits: {from: div_h5trac, element: border}
+    flag: {layout: bordure_disc, colors: ['#E9C46A', '#1F4E79'], charge: lighthouse, charge_color: '#FFFFFF'}
+    elements:
+      - {part: border, color: '#E9C46A', means: {zh: 省旗的金边, en: The gold border of the provincial flag}, source: div_h5trac}
+      - {part: field, color: '#1F4E79', means: {zh: 省旗的深蓝，岛四周的远海, en: "The provincial deep blue, the open sea round the island"}, source: div_h5trac}
+      - {part: charge, charge: lighthouse, color: '#FFFFFF', means: {zh: 港口的灯塔，改制纪念日游行的终点, en: "The harbour lighthouse, where the parade on Reform Day ends"}, source: {zh: 游行的终点是港口的灯塔}}
+    notes:
+      zh: '金色宽边围着深蓝的旗面，中间是一座白色的灯塔。按省里的规矩，全省唯一的市用省旗，只把火炬换成港口的灯塔：每年改制纪念日，游行的终点是港口的灯塔，岛上最年长和最年轻的两位选民一起把新的省旗升到塔顶。殖民地时期的旧方角旗保存在博物馆里。'
+      en: 'A broad gold border round deep blue, with a white lighthouse in the middle. By the province''s rule its only town flies the provincial flag with the harbour lighthouse in place of the torch; every Reform Day the parade ends at the harbour lighthouse, where the island''s oldest and youngest voters hoist the new provincial flag together. The old ensign of the colonial era is kept in the museum.'
+
+  # ================================================================ Arshaveti Autonomous Region (own)
+  - id: div_4z3f6y               # 阿尔沙韦提自治区
+    era: founding
+    pattern: {zh: 1:2:1 三条加徽的民族旗, en: 'National flag of a people: 1:2:1 bands with an emblem'}
+    exception:
+      zh: '原旗旗杆一侧的人字形与南非国旗的构图相近，按审查意见改为三道横条：雪顶在上、山谷居中、石村在下，人字形留给阿尔沙韦提民族大会的党旗。'
+      en: 'The old flag''s hoist chevron came too close to the flag of South Africa, so on review it became three bands, the snowcap above, the valleys in the middle and the stone villages below; the chevron is left to the Arshavetian National Congress.'
+    flag: {layout: spanish_fess, colors: ['#F2E8CF', '#386641', '#B5651D'], charge: oak, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper band, color: '#F2E8CF', means: {zh: 别洛韦尔赫山终年积雪的山顶, en: The ever-snowy summit of Belovrkh}, source: {zh: 山顶终年积雪}}
+      - {part: middle band, color: '#386641', means: {zh: 冰川下的山谷和牧场, en: The valleys and pastures below the glaciers}, source: {zh: 冰川下面的山谷}}
+      - {part: lower band, color: '#B5651D', means: {zh: 石砌的村庄和瞭望塔, en: The stone villages and watchtowers}, source: {zh: 石砌的村庄、牧场和瞭望塔}}
+      - {part: charge, charge: oak, color: '#FFFFFF', means: {zh: 被雷电点燃的老橡树，圣火信仰的源头, en: "The old oak struck by lightning, the source of the hearth faith"}, source: div_6ebmac}
+    notes:
+      zh: '米白、深绿、赭色三道横条，中间的深绿加宽，靠旗杆处是一棵白色的橡树。三道横条从上到下就是阿尔沙韦提人的山：别洛韦尔赫山终年积雪的山顶，冰川下的山谷和牧场，石砌的村庄和瞭望塔；旗上不用联邦的颜色。橡树是圣火信仰的源头，相传雷电击中察赫维谷口的一棵老橡树，牧人守着余烬点起了第一座火坛。'
+      en: 'Bands of snow white, deep green and ochre, the green twice as wide, with a white oak toward the hoist. From top to bottom the bands are the Arshavetian mountains, the ever-snowy summit of Belovrkh, the valleys and pastures below its glaciers and the stone villages and watchtowers; there is no federal blue. The oak is the source of the hearth faith, for lightning struck an old oak at the mouth of the Tsakhvi valley and a herdsman kept its embers alive to light the first fire altar.'
+
+  - id: div_6ebmac               # 察赫维
+    era: old
+    pattern: {zh: 瑞士各州式的纹章旗, en: Banner of arms in the manner of the Swiss cantons}
+    inherits: {from: div_4z3f6y, element: colours}
+    flag: {layout: banner, colors: ['#B5651D'], charge: fire_altar, charge_color: '#F2E8CF'}
+    elements:
+      - {part: field, color: '#B5651D', means: {zh: 自治区旗的赭色，台地上一层叠一层的石头老城, en: "The region's ochre, the stone old town rising in tiers on its terrace"}, source: div_4z3f6y}
+      - {part: charge, charge: fire_altar, color: '#F2E8CF', means: {zh: 牧人守着余烬垒起的第一座火坛，城市围着它长起来, en: "The first fire altar the herdsman built round the embers, which the town grew up around"}, source: {zh: 垒起了第一座火坛}}
+    notes:
+      zh: '赭色的旗面上一座米白色的火坛，坛上燃着火焰。这是一面两色一图案的古老纹章旗，属于阿尔沙韦提人最古老的城市：城名是「看火人的山谷」，相传牧人用羊皮裹着雷火的余烬守了七天七夜，在这里垒起了第一座火坛，后来的城市便围着它长了起来。赭色是台地上一层叠一层的石头老城，米白是别洛韦尔赫山的雪。'
+      en: 'A snow-white fire altar with its flame on a field of ochre. It is an ancient banner of arms of two colours and one device, the flag of the oldest Arshavetian city, the "valley of the fire-keepers": a herdsman, it is said, kept the embers of a lightning fire alive in a sheepskin for seven days and nights and built the first fire altar here, and the town grew up around it. The ochre is the stone old town rising in tiers on its terrace, and the snow white the snows of Belovrkh.'
+
+  - id: div_csmqz4               # 洛米斯格里
+    era: middle
+    pattern: {zh: 山地天际线旗, en: Mountain skyline flag}
+    inherits: {from: div_4z3f6y, element: colours}
+    flag: {layout: horizon, colors: ['#F2E8CF', '#386641'], charge: eagle, charge_color: '#B5651D', edge: peaks}
+    elements:
+      - {part: sky, color: '#F2E8CF', means: {zh: 自治区旗的米白，雪线, en: "The region's snow white, the snowline"}, source: {zh: 雪线下面的高山牧场}}
+      - {part: mountains, color: '#386641', means: {zh: 自治区旗的深绿，高山谷地和牧场, en: "The region's deep green, the high valleys and pastures"}, source: div_4z3f6y}
+      - {part: charge, charge: eagle, color: '#B5651D', means: {zh: 城北山脊上像展翅老鹰的巨石，城名「鹰石下的牧场」, en: 'The eagle-shaped rock on the ridge north of the town; the name means "pasture below the eagle rock"'}, source: {zh: 形状像展翅老鹰的巨石}}
+    notes:
+      zh: '米白的天空下是一排深绿色的山峰，左上方是一只赭色的鹰。三种颜色都来自自治区旗，不用联邦的颜色；城名的意思是「鹰石下的牧场」，城北山脊上有一块形状像展翅老鹰的巨石，传说古时一只鹰在石头上守护羊群、赶走了狼，牧人们便在石下定居。山峰是牧人夏天赶着羊群上去的雪线下面的高山牧场。'
+      en: 'A row of deep green peaks under a snow-white sky, with an ochre eagle in the upper hoist. All three colours come from the regional flag, with no federal blue; the name means "pasture below the eagle rock", for on the ridge north of the town is a great rock shaped like an eagle with spread wings, and the legend says an eagle on it guarded the flocks and drove off the wolves, so the herdsmen settled below. The peaks are the high pastures below the snowline where the flocks go in summer.'
+
+  - id: div_resmzm               # 科拉什韦蒂
+    era: middle
+    pattern: {zh: 波浪条纹章旗, en: Civic flag with wavy bars}
+    inherits: {from: div_4z3f6y, element: colours}
+    flag: {layout: wavy_bars, colors: ['#386641', '#F2E8CF'], charge: sacred_flame, charge_color: '#F2E8CF', count: 3}
+    elements:
+      - {part: field, color: '#386641', means: {zh: 自治区旗的深绿，峡谷两旁的森林, en: "The region's deep green, the forests on both sides of the gorges"}, source: div_4z3f6y}
+      - {part: waves, color: '#F2E8CF', means: {zh: 从冰川流下来、在这里汇合的几条河, en: The rivers from the glaciers that meet here}, source: {zh: 几条从别洛韦尔赫山冰川流下来的河流在这里汇合}}
+      - {part: charge, charge: sacred_flame, color: '#F2E8CF', means: {zh: 传说里吵得看火人睡不着的火坛之火, en: "The altar fire whose keepers, the legend says, the river kept awake"}, source: {zh: 连火坛的看火人都睡不着觉}}
+    notes:
+      zh: '深绿的旗面下部是三道米白色的波浪，上方是一朵米白色的圣火。颜色取自自治区旗，不用联邦的颜色；波浪是从别洛韦尔赫山冰川流下来、在这里汇合的几条河，城名是「水声响亮的地方」，相传河水吵得连火坛的看火人都睡不着觉，老祖母便教人们在河边唱歌。深绿是峡谷两旁的森林。'
+      en: 'Deep green with three snow-white wavy bars below and a snow-white sacred flame above. The colours come from the regional flag, with no federal blue; the waves are the rivers from the glaciers of Belovrkh that meet here, for the name means "the place of loud water", and the legend says the river was so loud that even the keepers of the fire altar could not sleep, until an old grandmother taught people to sing by the river. The green is the forest on both sides of the gorges.'
+
+  # ================================================================ Kameni Isles Autonomous Region (own)
+  - id: div_wmwqa0               # 卡梅尼群岛自治区
+    era: founding
+    pattern: {zh: 白线隔开的海岛三色旗, en: Fimbriated island tricolour}
+    flag: {layout: fimbriated, colors: ['#0077B6', '#E9D8A6', '#0077B6', '#FFFFFF'], charge: isles, charge_color: '#0077B6', outline: '#E9D8A6'}
+    elements:
+      - {part: outer bands, color: '#0077B6', means: {zh: 群岛四周的海, en: The sea round the isles}, source: div_wmwqa0}
+      - {part: middle band, color: '#E9D8A6', means: {zh: 群岛的石灰岩山丘，「石头」, en: "The limestone hills, the stones of the name"}, source: {zh: 石灰岩山丘}}
+      - {part: lines, color: '#FFFFFF', means: {zh: 拍打洞穴和小海湾的浪, en: The surf beating on the caves and coves}, source: {zh: 海岸布满洞穴和小海湾}}
+      - {part: charge, charge: isles, color: '#0077B6', means: {zh: 大卡梅尼岛和周围的小岛, en: Great Kameni and the small isles round it}, source: {zh: 由大卡梅尼岛和周围几个小岛组成}}
+    notes:
+      zh: '蓝、石灰岩黄、蓝三道横带，以白线隔开，中间的黄带上靠旗杆处是一组蓝色的岛屿。黄带是群岛的石灰岩山丘，群岛的名字就是「石头」；上下的蓝是四周的海，白线是拍打洞穴和小海湾的浪。群岛有自己的民用船旗，渔船挂这面旗而不挂联邦旗，这是加入联邦时保留的特权。'
+      en: 'Bands of blue, limestone yellow and blue parted by white lines, with a group of blue islands on the yellow band toward the hoist. The yellow is the limestone hills, for the isles'' name means "stones"; the blue above and below is the surrounding sea, and the white lines the surf beating on the caves and coves. The isles have their own civil ensign, and their fishing boats fly this flag rather than the federal one, a privilege kept on joining the federation.'
+
+  - id: div_9vy2wt               # 卡梅尼
+    era: administrative
+    pattern: {zh: 偏置圆盘旗, en: Flag with an offset disc}
+    inherits: {from: div_wmwqa0, element: colours}
+    flag: {layout: offset_disc, colors: ['#0077B6', '#E9D8A6'], charge: castle, charge_color: '#0077B6'}
+    elements:
+      - {part: field, color: '#0077B6', means: {zh: 群岛旗的海蓝；群岛的市旗都用蓝底, en: The isles' sea blue; the isles' town flags are all blue}, source: div_wmwqa0}
+      - {part: disc, color: '#E9D8A6', means: {zh: 港口外给水手认路的石灰岩礁石，城名「石头」, en: 'The limestone reef outside the harbour that guided sailors; the name means "stone"'}, source: {zh: 白色的石灰岩礁石}}
+      - {part: charge, charge: castle, color: '#0077B6', means: {zh: 山顶上王国时代的海防要塞, en: The kingdom's sea fort on the hilltop}, source: {zh: 王国时代的海防要塞}}
+    notes:
+      zh: '海蓝的旗面上，靠旗杆处是一个石灰岩色的圆盘，盘上是一座蓝色的城堡。按群岛的规矩，市旗都用蓝底；圆盘是港口外那块石灰岩礁石，古时水手夜里靠月光照在石头上的微光认路，港口和城市便因此得名。城堡是山顶上王国时代的海防要塞，当年防海盗、收港口税，如今是群岛博物馆。'
+      en: 'Sea blue with a limestone-coloured disc toward the hoist bearing a blue castle. By the isles'' rule the town flags are blue; the disc is the limestone reef outside the harbour, which glowed faintly under the moon and showed sailors their way at night, and gave the port and town their name. The castle is the kingdom''s sea fort on the hilltop, which once kept off pirates and collected harbour dues and is now the isles'' museum.'
+
+  - id: div_kjf3pv               # 索兰卡
+    era: middle
+    pattern: {zh: 方格旗加徽, en: Chequered hoist with a charge}
+    inherits: {from: div_wmwqa0, element: colours}
+    flag: {layout: checky, colors: ['#0077B6', '#FFFFFF', '#0077B6'], charge: salt, charge_color: '#FFFFFF'}
+    elements:
+      - {part: chequers and fly, color: '#0077B6', means: {zh: 群岛旗的海蓝，引进盐田的海水, en: "The isles' sea blue, the seawater let into the pans"}, source: {zh: 海水引进浅池}}
+      - {part: chequers, color: '#FFFFFF', means: {zh: 盐田里结出的白盐, en: The white salt forming in the pans}, source: {zh: 结出白色的盐}}
+      - {part: charge, charge: salt, color: '#FFFFFF', means: {zh: 城名「盐的地方」, en: 'The name, "place of salt"'}, source: {zh: 城名的意思是「盐的地方」}}
+    notes:
+      zh: '旗杆一侧是海蓝和白色相间的方格，旗尾是一片海蓝，上面是三块白色的盐晶。按群岛的规矩市旗用蓝底：方格是岛东岸的大片盐田，海水引进浅池，经过一个夏天的风吹日晒结出白色的盐；盐晶来自城名「盐的地方」，相传一位渔夫的妻子在海边的石洼里第一次尝到了盐。'
+      en: 'A chequer of sea blue and white at the hoist and plain sea blue in the fly, bearing three white salt crystals. By the isles'' rule the town flies blue; the chequer is the salt pans on the east shore, where seawater is let into shallow pools and a summer of wind and sun leaves white salt; the crystals come from the name, "place of salt", for a fisherman''s wife, it is said, first tasted salt in a rock pool by the sea.'
+
+  - id: div_medgx0               # 里巴尔纳
+    era: middle
+    pattern: {zh: 波浪条纹章旗, en: Civic flag with wavy bars}
+    inherits: {from: div_wmwqa0, element: colours}
+    flag: {layout: wavy_bars, colors: ['#0077B6', '#FFFFFF'], charge: fish, charge_color: '#E9D8A6', count: 3}
+    elements:
+      - {part: field, color: '#0077B6', means: {zh: 群岛旗的海蓝，面朝西方的开阔外海, en: "The isles' sea blue, the open sea to the west"}, source: div_wmwqa0}
+      - {part: waves, color: '#FFFFFF', means: {zh: 群岛旗的白浪, en: The isles' white surf}, source: div_wmwqa0}
+      - {part: charge, charge: fish, color: '#E9D8A6', means: {zh: 群岛最大的渔港，「这片海够养活所有人」, en: 'The isles'' largest fishing port: "this sea can feed everyone"'}, source: {zh: 群岛最大的渔港}}
+    notes:
+      zh: '海蓝的旗面下部是三道白色波浪，上方是一条石灰岩黄的鱼。按群岛的规矩市旗用蓝底，颜色都来自群岛旗；这里是群岛最大的渔港，城名是「渔夫的海湾」，相传第一批渔民一网打上来的鱼多得拉不上船，只好放回一半，说「这片海够养活所有人」，就在湾边住了下来。'
+      en: 'Sea blue with three white wavy bars below and a limestone-yellow fish above. By the isles'' rule the town flies blue, and its colours come from the isles'' flag; this is the isles'' largest fishing port, the "fishermen''s bay", where the first fishermen, it is said, hauled in a catch too big to lift aboard, threw half of it back, said "this sea can feed everyone" and settled by the bay.'
+
+  # ================================================================ Gornava Highlands Province
+  - id: div_e4j47k               # 戈尔纳瓦高原省
+    era: founding
+    pattern: {zh: 三色加盾徽, en: Tricolour with arms}
+    inherits: {from: div_mxk885, element: colours}
+    flag: {layout: tricolour_arms, colors: ['#5A5A7A', '#FFFFFF', '#C9A227', '#5A5A7A', '#C9A227'], charge: peaks, charge_color: '#C9A227'}
+    elements:
+      - {part: upper band and shield, color: '#5A5A7A', means: {zh: 高原的岩石和露天矿坑, en: The rock of the highlands and the open pits}, source: {zh: 露天矿坑}}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 漫长的冬雪, en: The long winter snow}, source: {zh: 冬天漫长寒冷}}
+      - {part: lower band and rim, color: '#C9A227', means: {zh: 地下的矿藏和省里坚持留下的钱；与联邦的金同色，故意留下的联邦痕迹, en: "The ore below and the money the province insists on keeping; the federation's own gold, a federal trace kept on purpose"}, source: div_mxk885}
+      - {part: charge, charge: peaks, color: '#C9A227', means: {zh: 「戈尔纳瓦的石头比金子硬」, en: '"Gornava''s stone is harder than gold"'}, source: {zh: 戈尔纳瓦的石头比金子硬}}
+    notes:
+      zh: '石板灰、白、金三道横带，旗杆一侧是一面金边的灰色盾牌，盾上是金色的群山。灰色是高原的岩石和露天矿坑，白色是漫长的冬雪，金色是地下的矿藏和省里坚持留下的钱；金与联邦旗同色，是与联邦打财政官司的省故意留下的联邦痕迹。群山就是本地人说「戈尔纳瓦的石头比金子硬」的高原。'
+      en: 'Bands of slate grey, white and gold, with a gold-edged grey shield at the hoist bearing gold mountains. The grey is the rock of the highlands and the open pits, the white the long winter snow, and the gold the ore below and the money the province insists on keeping; it is the federal flag''s own gold, the federal trace a province at law with the federation over money chose to keep. The mountains are the highlands of the local saying, "Gornava''s stone is harder than gold".'
+
+  - id: div_gx5jzj               # 戈尔纳瓦
+    era: administrative
+    pattern: {zh: 竖三色加盾徽, en: Vertical tricolour with arms}
+    inherits: {from: div_e4j47k, element: colours}
+    flag: {layout: tricolour_arms, vertical: true, colors: ['#5A5A7A', '#FFFFFF', '#C9A227', '#FFFFFF', '#5A5A7A'], charge: mining, charge_color: '#5A5A7A'}
+    elements:
+      - {part: hoist band and rim, color: '#5A5A7A', means: {zh: 省旗的灰，城北像灰色漏斗的露天矿坑, en: "The provincial grey, the open pit north of the town like a grey funnel"}, source: {zh: 一座巨大的露天矿坑}}
+      - {part: middle band and shield, color: '#FFFFFF', means: {zh: 省旗的白, en: The provincial white}, source: div_e4j47k}
+      - {part: fly band, color: '#C9A227', means: {zh: 省旗的金，铁矿和铜矿, en: "The provincial gold, the iron and copper mines"}, source: div_e4j47k}
+      - {part: charge, charge: mining, color: '#5A5A7A', means: {zh: 矿业财团的总部和矿工节, en: The mining consortium's headquarters and the miners' festival}, source: {zh: 矿业财团的总部}}
+    notes:
+      zh: '灰、白、金三道竖带，中间是一面灰边的白色盾牌，盾上是两把交叉的灰色矿锤。按省里的规矩，矿业城市用灰白金三色加盾；省会把省旗的三色竖过来，灰色是城北那座像灰色漏斗的露天矿坑，金色是城市周围的铁矿和铜矿；矿锤代表设在城里的矿业财团的总部，也代表每年矿工节上搬石头比赛的矿工。'
+      en: 'Upright bands of grey, white and gold, with a grey-edged white shield in the middle bearing two crossed grey mining hammers. By the province''s rule the mining towns fly grey, white and gold with a shield; the seat turns the provincial bands upright, the grey being the open pit north of the town like a grey funnel and the gold the iron and copper mines round it; the hammers stand for the mining consortium''s headquarters in the town and for the miners who carry stones at the yearly miners'' festival.'
+
+  - id: div_nnawcy               # 斯维内茨
+    era: middle
+    pattern: {zh: 三色加盾徽, en: Tricolour with arms}
+    inherits: {from: div_e4j47k, element: colours}
+    flag: {layout: tricolour_arms, colors: ['#5A5A7A', '#FFFFFF', '#5A5A7A', '#FFFFFF', '#C9A227'], charge: pick_and_shovel, charge_color: '#5A5A7A'}
+    elements:
+      - {part: outer bands, color: '#5A5A7A', means: {zh: 省旗的灰，城名「铅」, en: 'The provincial grey; the name means "lead"'}, source: {zh: 城名在瓦尼亚语里的意思就是「铅」}}
+      - {part: middle band and shield, color: '#FFFFFF', means: {zh: 省旗的白, en: The provincial white}, source: div_e4j47k}
+      - {part: rim, color: '#C9A227', means: {zh: 省旗的金, en: The provincial gold}, source: div_e4j47k}
+      - {part: charge, charge: pick_and_shovel, color: '#5A5A7A', means: {zh: 全岛最大的铅锌矿, en: The largest lead and zinc mine on the island}, source: {zh: 全岛最大的铅锌矿}}
+    notes:
+      zh: '灰、白、灰三道横带，旗杆一侧是一面金边的白色盾牌，盾上是交叉的灰色矿镐和铁锹。按省里的规矩，矿业城市用灰白金三色加盾，这里的灰色比别处都多：城名的意思就是「铅」，城市建在全岛最大的铅锌矿上，矿坑一直挖到了城边，城里一大半的家庭都有人在井下工作。'
+      en: 'Bands of grey, white and grey, with a gold-edged white shield at the hoist bearing a crossed grey pick and shovel. By the province''s rule the mining towns fly grey, white and gold with a shield, and here there is more grey than anywhere: the name means "lead", the town stands on the largest lead and zinc mine on the island, the pits reach to its edge, and more than half its families have someone underground.'
+
+  - id: div_seqnha               # 若尔特诺
+    era: middle
+    pattern: {zh: 竖分两色旗加徽, en: Vertical bicolour with a device}
+    inherits: {from: div_e4j47k, element: colours}
+    exception:
+      zh: '矿业城市用三色加盾，若尔特诺几乎没有矿山，靠林业为生，所以不用盾，只取省旗的金和灰。'
+      en: 'The mining towns fly a tricolour with a shield, but Zholtno has almost no mines and lives by its forests, so it has no shield and takes only the provincial gold and grey.'
+    flag: {layout: bands, vertical: true, colors: ['#C9A227', '#5A5A7A'], ratio: [2, 1], charge: pine, charge_color: '#5A5A7A', charge_band: 0}
+    elements:
+      - {part: hoist band, color: '#C9A227', means: {zh: 秋天几天之内变成金黄色的落叶松林，城名「黄色的」, en: 'The larch woods that turn gold within days in autumn; the name means "yellow"'}, source: {zh: 整片森林会在几天之内变成金黄色}}
+      - {part: fly band, color: '#5A5A7A', means: {zh: 省旗的灰，高原, en: "The provincial grey, the highlands"}, source: div_e4j47k}
+      - {part: charge, charge: pine, color: '#5A5A7A', means: {zh: 高原东北缘的落叶松, en: The larches of the plateau's north-eastern edge}, source: {zh: 大片落叶松}}
+    notes:
+      zh: '旗杆一侧三分之二是金色，旗尾三分之一是石板灰，金色上是一棵灰色的落叶松。城名的意思是「黄色的」：高原东北缘长着大片落叶松，每年秋天整片森林会在几天之内变成金黄色，最早来伐木的人就是看到满山金黄才在这里落脚。灰色是省旗的高原；这座几乎没有矿山的林业城因此不用矿城的盾。'
+      en: 'Gold for two thirds from the hoist and slate grey for the last third, with a grey larch on the gold. The name means "yellow": great larch woods grow on the north-eastern edge of the plateau, and every autumn the whole forest turns gold within a few days, which is what made the first loggers settle here. The grey is the highlands of the provincial flag; a forest town with almost no mines, it does without the mining towns'' shield.'
+
+  - id: div_qfdyx9               # 鲁达诺夫
+    era: new
+    pattern: {zh: 现代 1:2:1 横条加徽, en: 'Modern 1:2:1 bands with a device'}
+    inherits: {from: div_e4j47k, element: colours}
+    flag: {layout: spanish_fess, colors: ['#5A5A7A', '#C9A227'], charge: gear_hammer, charge_color: '#5A5A7A'}
+    elements:
+      - {part: outer bands, color: '#5A5A7A', means: {zh: 省旗的灰，矿石, en: "The provincial grey, the ore"}, source: div_e4j47k}
+      - {part: middle band, color: '#C9A227', means: {zh: 省旗的金，沿铁路干线运出去的金属, en: "The provincial gold, the metal sent out along the main line"}, source: div_e4j47k}
+      - {part: charge, charge: gear_hammer, color: '#5A5A7A', means: {zh: 「齿轮和锤子就是鲁达诺夫的全部」, en: '"Cog and hammer are all of Rudanov"'}, source: {zh: 齿轮和锤子就是鲁达诺夫的全部}}
+    notes:
+      zh: '灰、金、灰三道横条，中间的金带加宽，靠旗杆处是一枚灰色的齿轮和一把锤子。这是高原上最年轻、按工厂需要规划出来的城市，所以用现代的横条而不用老矿城的盾；城名是「矿石之城」，灰色是矿石，金色是在冶炼厂里提炼、沿铁路干线运往米罗湖的金属，市民说齿轮和锤子就是鲁达诺夫的全部。'
+      en: 'Bands of grey, gold and grey, the gold twice as wide, with a grey cog and hammer toward the hoist. This is the youngest town on the plateau, planned to suit its works, so it flies modern bands rather than the old mining towns'' shield; the name means "ore town", the grey is the ore and the gold the metal refined in its smelters and sent along the main line to Lake Miro, and its people say cog and hammer are all of Rudanov.'
+
+  # ================================================================ Haydar Valley Province
+  - id: div_4z3k75               # 哈伊达尔谷省
+    era: founding
+    pattern: {zh: 中间加宽的三条旗加徽, en: Triband with a wide centre and an emblem}
+    flag: {layout: wide_center, colors: ['#2D6A4F', '#F4E3B1', '#E07A5F'], charge: star8, charge_color: '#2D6A4F'}
+    elements:
+      - {part: upper band, color: '#2D6A4F', means: {zh: 谷地居民的伊斯兰信仰, en: The Islamic faith of the valley's people}, source: {zh: 谷里的居民大多是穆斯林}}
+      - {part: middle band, color: '#F4E3B1', means: {zh: 夹在山和海之间的河谷, en: The valley between the mountains and the sea}, source: {zh: 夹在西涅戈尔山脉和大海之间}}
+      - {part: lower band, color: '#E07A5F', means: {zh: 满谷的杏树、石榴和椰枣, en: "The apricot, pomegranate and date trees of the valley"}, source: {zh: 杏树、石榴、无花果和椰枣}}
+      - {part: charge, charge: star8, color: '#2D6A4F', means: {zh: 谷里清真寺上常见的八角星纹样, en: The eight-pointed star common on the valley's mosques}, source: {zh: 清真寺宣礼塔}}
+    notes:
+      zh: '绿、米、杏三道横带，中间的米色带加宽，靠旗杆处是一颗绿色的八角星。绿色是谷地居民的伊斯兰信仰，米色是夹在山和海之间的长河谷，杏色是满谷的杏树、石榴和椰枣；八角星是谷里清真寺上常见的纹样。旗上不用新月，按谷里的习惯，新月留给清真寺本身。'
+      en: 'Bands of green, cream and apricot, the cream twice as wide, with a green eight-pointed star toward the hoist. The green is the Islamic faith of the valley''s people, the cream the long valley between the mountains and the sea, and the apricot its apricot, pomegranate and date trees; the eight-pointed star is a pattern common on the valley''s mosques. There is no crescent, which by the valley''s custom belongs to the mosques themselves.'
+
+  - id: div_9caqhm               # 哈伊达尔
+    era: administrative
+    pattern: {zh: 1:2:1 横条加双徽的省会旗, en: 'Seat''s flag: 1:2:1 bands with two devices'}
+    inherits: {from: div_4z3k75, element: colours}
+    flag:
+      layout: spanish_fess
+      colors: ['#2D6A4F', '#F4E3B1']
+      charge: tower
+      charge_color: '#2D6A4F'
+      extra: [{charge: bell, color: '#2D6A4F', x: 40, y: 20, size: 15}]
+    elements:
+      - {part: outer bands, color: '#2D6A4F', means: {zh: 省旗的绿，谷地居民的信仰, en: "The provincial green, the faith of the valley's people"}, source: div_4z3k75}
+      - {part: middle band, color: '#F4E3B1', means: {zh: 省旗的米色，向海倾斜的河谷, en: "The provincial cream, the valley sloping to the sea"}, source: div_4z3k75}
+      - {part: charge, charge: tower, color: '#2D6A4F', means: {zh: 清真寺的宣礼塔, en: The minaret of the mosque}, source: {zh: 清真寺的宣礼塔和天主教堂的钟楼隔着一条窄街相望}}
+      - {part: second charge, charge: bell, color: '#2D6A4F', means: {zh: 天主教堂的钟楼, en: The bell tower of the Catholic church}, source: {zh: 清真寺的宣礼塔和天主教堂的钟楼隔着一条窄街相望}}
+    notes:
+      zh: '绿、米、绿三道横条，中间的米色带加宽，上面并排着一座绿色的塔和一口绿色的钟。按省里的规矩，省会的旗上宣礼塔和钟楼并列：老城里清真寺的宣礼塔和天主教堂的钟楼隔着一条窄街相望，两者之间的小广场上就是那座同时报礼拜和弥撒时间的老水钟。绿和米来自省旗。'
+      en: 'Bands of green, cream and green, the cream twice as wide, bearing a green tower and a green bell side by side. By the province''s rule the seat''s flag sets a minaret beside a bell tower, for in the old town the minaret of the mosque and the bell tower of the Catholic church face each other across a narrow street, and on the little square between them stands the old water clock that tells the hours of both prayer and Mass. The green and cream come from the provincial flag.'
+
+  - id: div_9kdbs3               # 阿米诺沃
+    era: old
+    pattern: {zh: 竖分两色加盾徽（联姻纹章）, en: Bicolour per pale with a shield (arms of a marriage)}
+    inherits: {from: div_4z3k75, element: colours}
+    flag: {layout: bicolour_arms, vertical: true, colors: ['#2D6A4F', '#E07A5F', '#F4E3B1', '#2D6A4F'], charge: terraces, charge_color: '#2D6A4F'}
+    elements:
+      - {part: hoist half and rim, color: '#2D6A4F', means: {zh: 省旗的绿，从海上来的商人阿明一家的信仰, en: "The provincial green, the faith of Amin the merchant from the sea"}, source: div_4z3k75}
+      - {part: fly half, color: '#E07A5F', means: {zh: 省旗的杏色；当地公国贵族之女一家的果园, en: The provincial apricot; the orchards of the noble's daughter's family}, source: {zh: 娶了当地公国的一位贵族之女}}
+      - {part: shield, color: '#F4E3B1', means: {zh: 省旗的米色，河谷, en: "The provincial cream, the valley"}, source: div_4z3k75}
+      - {part: charge, charge: terraces, color: '#2D6A4F', means: {zh: 山坡上一层层的梯田果园, en: The terraced orchards on the slopes}, source: {zh: 山坡上一层层的梯田}}
+    notes:
+      zh: '旗杆一侧是绿色，旗尾是杏色，中间是一面绿边的米色盾牌，盾上是绿色的层层梯田。两半是纹章里的「联姻」：相传海上来的商人阿明娶了当地公国的一位贵族之女，两家合成一家，城名「阿明家的村子」由此而来。梯田是他们开出的果园，今天山坡上一层层的梯田里种着杏树、石榴和无花果。'
+      en: 'Green at the hoist and apricot in the fly, with a green-edged cream shield in the middle bearing green terraces. The two halves are the heraldic arms of a marriage, for Amin, a merchant from the sea, is said to have married the daughter of a noble of the local principality, joining the two houses and giving the town its name, "Amin''s village". The terraces are the orchard they cleared, and today apricots, pomegranates and figs grow on terrace after terrace up the slopes.'
+
+  - id: div_sger0p               # 卡迪里纳
+    era: old
+    pattern: {zh: 带宽边的纹章旗, en: Banner of arms with a bordure}
+    inherits: {from: div_4z3k75, element: colours}
+    flag: {layout: banner, division: bordure, colors: ['#2D6A4F', '#F4E3B1'], charge: millstone, charge_color: '#F4E3B1'}
+    elements:
+      - {part: field, color: '#2D6A4F', means: {zh: 省旗的绿，沿河岸排开的椰枣林, en: "The provincial green, the date palms along the river"}, source: {zh: 椰枣林沿着河岸排开}}
+      - {part: bordure, color: '#F4E3B1', means: {zh: 省旗的米色，磨出来的面粉, en: "The provincial cream, the flour from the mill"}, source: div_4z3k75}
+      - {part: charge, charge: millstone, color: '#F4E3B1', means: {zh: 女商人卡迪拉修的谷南第一座水磨, en: "The first water mill in the south of the valley, built by the merchant Kadira"}, source: {zh: 在河边修了谷南的第一座水磨}}
+    notes:
+      zh: '绿色旗面四周一道米色宽边，中间是一块米色的磨盘。这是一面两色一图案的纹章旗：城名来自女商人卡迪拉，相传她用经商攒下的钱在河边修了谷南的第一座水磨，周围的农民都来磨面，磨坊边慢慢长出了小城；那座水磨至今还在转。绿色是沿河岸排开的椰枣林，宽边是磨出来的面粉。'
+      en: 'Green with a broad cream border and a cream millstone in the middle. It is a banner of arms of two colours and one device; the town is named after Kadira, a woman merchant who is said to have spent her savings on the first water mill in the south of the valley, where the farmers came to grind their grain and a little town grew up beside it, and the mill still turns. The green is the date palms along the river, and the border the flour from the mill.'
+
+  # ================================================================ Brashko Province (de facto independent)
+  - id: div_2s5x7j               # 布拉什科省
+    era: revolution
+    pattern: {zh: 无徽的多条革命旗, en: Plain striped revolutionary flag}
+    flag: {layout: stripes, colors: ['#6B4226', '#E9C46A'], count: 7}
+    elements:
+      - {part: stripes, color: '#6B4226', means: {zh: 丘陵上翻开的泥土, en: The turned earth of the hills}, source: {zh: 起伏的丘陵}}
+      - {part: stripes, color: '#E9C46A', means: {zh: 小麦和甜菜田, en: The wheat and beet fields}, source: {zh: 种着小麦和甜菜}}
+    notes:
+      zh: '褐金相间的七道横条，没有图案，也刻意不用联邦的颜色和星。褐色是起伏的丘陵上翻开的泥土，金色是小麦和甜菜田；这面旗只讲土地，不讲联邦。宣布独立的人说，联邦长期忽视这个贫穷的边境省份，把它的税收拿去补贴别处；停火线北面联邦控制的一小块仍挂联邦旗。'
+      en: 'Seven bars of brown and gold, with no device and deliberately without the federal blue and stars. The brown is the turned earth of the rolling hills and the gold the wheat and beet fields; the flag speaks of the land, not of the federation. Those who declared independence say the federation long neglected this poor border province and spent its taxes elsewhere; the small strip north of the ceasefire line held by the federation still flies the federal flag.'
+
+  - id: div_1sm7qg               # 布拉什科
+    era: revolution
+    pattern: {zh: 旗杆一侧三角加横条的革命旗, en: Revolutionary flag with a hoist triangle over bars}
+    inherits: {from: div_2s5x7j, element: colours}
+    flag: {layout: hoist, colors: ['#1E1E1E', '#6B4226', '#E9C46A'], charge: plough, charge_color: '#E9C46A'}
+    elements:
+      - {part: triangle, color: '#1E1E1E', means: {zh: 卡斯特里亚国旗的黑线，庇护者的标记, en: "The black line of the Kastrian flag, the protector's mark"}, source: div_srn7wv}
+      - {part: upper bar, color: '#6B4226', means: {zh: 省旗的褐，丘陵的泥土, en: "The provincial brown, the earth of the hills"}, source: div_2s5x7j}
+      - {part: lower bar, color: '#E9C46A', means: {zh: 省旗的金，麦田和甜菜田, en: "The provincial gold, the wheat and beet fields"}, source: div_2s5x7j}
+      - {part: charge, charge: plough, color: '#E9C46A', means: {zh: 城名「犁沟」，最早的农民犁出的第一道沟, en: 'The name, "furrow": the first furrow ploughed by the first farmers'}, source: {zh: 「犁沟」的意思}}
+    notes:
+      zh: '上褐下金两道横条，旗杆一侧是一个黑色的三角，三角里是一张金色的犁。这是分离政权给城市定的「革命旗」：褐金来自省旗，不用联邦的颜色和星，黑色借自庇护者卡斯特里亚的国旗。城名在老方言里是「犁沟」的意思，相传最早的农民用一头牛、一把犁在荒坡上犁出第一道沟，后来的城墙就沿着它修起来。'
+      en: 'Brown over gold, with a black triangle at the hoist bearing a gold plough. It is the revolutionary pattern the separatist government set for its towns; the brown and gold come from the provincial flag, there is no blue and no star, and the black is borrowed from the flag of Kastria, the protector. In the old dialect the name means "furrow", for the first farmers, it is said, ploughed a first furrow on the bare slope with one ox and one plough, and the town walls were later built along it.'
+
+  - id: div_v5cf47               # 戈拉日
+    era: revolution
+    pattern: {zh: 旗杆一侧人字形的革命旗, en: Revolutionary flag with a hoist chevron}
+    inherits: {from: div_2s5x7j, element: colours}
+    flag: {layout: chevron, colors: ['#E9C46A', '#1E1E1E', '#6B4226'], charge: mountain, charge_color: '#6B4226'}
+    elements:
+      - {part: field, color: '#E9C46A', means: {zh: 省旗的金，灰烬上种出的第一季麦子, en: "The provincial gold, the first wheat sown in the ashes"}, source: div_2s5x7j}
+      - {part: chevron, color: '#1E1E1E', means: {zh: 卡斯特里亚国旗的黑线，庇护者的标记, en: "The black line of the Kastrian flag, the protector's mark"}, source: div_srn7wv}
+      - {part: triangle, color: '#6B4226', means: {zh: 省旗的褐，丘陵的泥土, en: "The provincial brown, the earth of the hills"}, source: div_2s5x7j}
+      - {part: charge, charge: mountain, color: '#6B4226', means: {zh: 城名「烧过的山」, en: 'The name, "burnt hill"'}, source: {zh: 城名的意思是「烧过的山」}}
+    notes:
+      zh: '金色的旗面，旗杆一侧是一道黑色的人字形，里面嵌着褐色的三角，旗尾是一座褐色的山。这是分离政权的「革命旗」格式：褐金来自省旗，黑色借自卡斯特里亚，不用联邦的颜色和星。城名的意思是「烧过的山」，传说一场山火烧光了林子，来开荒的农民在灰烬上种出了第一季麦子，收成好得出奇，于是留了下来。'
+      en: 'Gold, with a black chevron at the hoist enclosing a brown triangle and a brown hill in the fly. It is the separatist government''s revolutionary pattern, brown and gold from the provincial flag and black borrowed from Kastria, with no blue and no stars. The name means "burnt hill", for a fire, the legend says, burnt the woods here bare, and the farmers who came to clear the land sowed their first wheat in the ashes and had so fine a harvest that they stayed.'
+
+  - id: div_17k2jt               # 乌兹达尔
+    era: revolution
+    pattern: {zh: 旗杆一侧黑边的竖条革命旗, en: Revolutionary vertical bands with a black hoist edge}
+    inherits: {from: div_2s5x7j, element: colours}
+    flag: {layout: bands, vertical: true, colors: ['#1E1E1E', '#6B4226', '#E9C46A'], ratio: [1, 3, 3], charge: bridge, charge_color: '#E9C46A', charge_band: 1}
+    elements:
+      - {part: hoist edge, color: '#1E1E1E', means: {zh: 卡斯特里亚国旗的黑线，庇护者的标记, en: "The black line of the Kastrian flag, the protector's mark"}, source: div_srn7wv}
+      - {part: middle band, color: '#6B4226', means: {zh: 省旗的褐，被停火线一分为二的土地, en: "The provincial brown, the land cut in two by the ceasefire line"}, source: {zh: 停火线从它的辖区中间穿过}}
+      - {part: fly band, color: '#E9C46A', means: {zh: 省旗的金，平原上的麦田, en: "The provincial gold, the wheat of the plain"}, source: div_2s5x7j}
+      - {part: charge, charge: bridge, color: '#E9C46A', means: {zh: 城名「窄渡口」，小河只有一处能涉水而过, en: 'The name, "narrow ford": the one place the stream could be crossed'}, source: {zh: 只有一处能涉水而过}}
+    notes:
+      zh: '旗杆一侧一道细细的黑边，其余是褐、金两道竖带，褐带上是一座金色的桥。按分离政权的「革命旗」格式，褐金来自省旗，黑边借自卡斯特里亚，不用联邦的颜色和星。城名在老方言里是「窄渡口」，从前小河只有一处能涉水而过；如今停火线从辖区中间穿过，北面安置区里的人仍挂联邦格式的旧市旗。'
+      en: 'A thin black edge at the hoist and upright bands of brown and gold, with a gold bridge on the brown. In the separatists'' revolutionary pattern the brown and gold come from the provincial flag and the black edge is borrowed from Kastria, with no blue and no stars. The name means "narrow ford" in the old dialect, for the stream could once be waded in only one place; today the ceasefire line runs through the town''s land, and the resettlement camp to the north still flies the old city flag in the federal pattern.'
+
+  # ================================================================ South Talash Colony (de facto independent)
+  - id: div_g113sd               # 南塔拉什殖民地
+    era: revolution
+    pattern: {zh: 对角四分加圆片的抗议旗, en: Protest flag divided per saltire with a disc}
+    exception:
+      zh: '原旗两色横分、正中白色圆片，与老挝国旗相近，按审查意见改为对角四分：赭色在上下，海蓝在两侧，抽签筹码仍在正中。'
+      en: 'The old flag, two bands with a white disc at the centre, came too close to the flag of Laos, so on review it was divided per saltire, red ochre above and below and sea blue at the sides, with the lot token still at the centre.'
+    flag: {layout: per_saltire, colors: ['#C1440E', '#1F5F8B', '#FFFFFF']}
+    elements:
+      - {part: top and bottom, color: '#C1440E', means: {zh: 岛上丘陵的土, en: The soil of the island's hills}, source: {zh: 岛上多丘陵和海湾}}
+      - {part: sides, color: '#1F5F8B', means: {zh: 四周的海；与北面塔拉什的海蓝同色，同岛的人, en: "The surrounding sea; the same sea blue as Talash to the north, people of one island"}, source: div_g113sd}
+      - {part: disc, color: '#FFFFFF', means: {zh: 抗议人群举着的白色圆片，「每个人都应该有份」, en: 'The white disc the protesters carry: "everyone should have a share"'}, source: {zh: 每个人都应该有份}}
+    notes:
+      zh: '旗面沿两条对角线分成四块，上下是赭色，左右是海蓝，正中是一个白色的圆片，没有其他图案。圆片是从北面塔拉什借来的抽签筹码，佐瓦里老城的壁画上画着抗议的人群举着它，意思是「每个人都应该有份」；赭色是岛上丘陵的土，海蓝是两边的海。这面旗不用联邦的颜色和星，是人民委员会的旗。'
+      en: 'Divided along both diagonals, red ochre above and below and sea blue at the sides, with a white disc at the centre and no other device. The disc is the lot token borrowed from Talash to the north, carried by the protesters painted on the walls of Zovari''s old town, meaning "everyone should have a share"; the red ochre is the soil of the island''s hills and the sea blue the sea on either side. The flag has none of the federation''s blue and white and no stars; it is the people''s committee''s flag.'
+
+  - id: div_g3ghz0               # 佐瓦里
+    era: revolution
+    pattern: {zh: 抗议旗圆片里加本城徽, en: The protest flag with the town's device on the disc}
+    inherits: {from: div_g113sd, element: disc}
+    flag: {layout: per_saltire, colors: ['#C1440E', '#1F5F8B', '#FFFFFF'], charge: boat, charge_color: '#1F5F8B'}
+    elements:
+      - {part: top and bottom, color: '#C1440E', means: {zh: 抗议旗的赭色, en: The red ochre of the protest flag}, source: div_g113sd}
+      - {part: sides, color: '#1F5F8B', means: {zh: 抗议旗的海蓝, en: The sea blue of the protest flag}, source: div_g113sd}
+      - {part: disc, color: '#FFFFFF', means: {zh: 抗议旗的抽签筹码, en: The lot token of the protest flag}, source: div_g113sd}
+      - {part: charge, charge: boat, color: '#1F5F8B', means: {zh: 祖先划着小船漂来，城名「回来的潮水」, en: 'The ancestors'' small boat; the name means "the returning tide"'}, source: {zh: 划着小船从海上漂来}}
+    notes:
+      zh: '赭色和海蓝沿对角线分成四块，正中的白色圆片里是一条蓝色的小船。这是人民委员会控制的老城挂的旗：抗议旗的格式，圆片里放本城的图案；城名是「回来的潮水」，相传岛民的祖先划着小船从海上漂来，正赶上涨潮靠岸。山坡上的总督府则挂联邦旗和殖民地的旧方角旗，一座城两面旗。'
+      en: 'Red ochre and sea blue divided along the diagonals, with a blue boat on the white disc at the centre. It is the flag of the old town held by the people''s committee, the protest pattern with the town''s device on the disc; the name means "the returning tide", for the islanders'' ancestors, it is said, drifted here in small boats and came ashore on a rising tide. The Governor''s House on the hill flies the federal flag and the old colonial ensign instead, two flags in one town.'
+
+  - id: div_crdqta               # 西瓦图里
+    era: revolution
+    pattern: {zh: 抗议旗圆片里加本城徽, en: The protest flag with the town's device on the disc}
+    inherits: {from: div_g113sd, element: disc}
+    flag: {layout: per_saltire, colors: ['#C1440E', '#1F5F8B', '#FFFFFF'], charge: turtle, charge_color: '#C1440E'}
+    elements:
+      - {part: top and bottom, color: '#C1440E', means: {zh: 抗议旗的赭色，背后丘陵的土, en: "The red ochre of the protest flag, the soil of the hills behind"}, source: div_g113sd}
+      - {part: sides, color: '#1F5F8B', means: {zh: 抗议旗的海蓝, en: The sea blue of the protest flag}, source: div_g113sd}
+      - {part: disc, color: '#FFFFFF', means: {zh: 抗议旗的抽签筹码, en: The lot token of the protest flag}, source: div_g113sd}
+      - {part: charge, charge: turtle, color: '#C1440E', means: {zh: 城名「海龟回来的地方」, en: 'The name, "where the turtles return"'}, source: {zh: 海龟回来的地方}}
+    notes:
+      zh: '赭色和海蓝沿对角线分成四块，正中的白色圆片里是一只赭色色的海龟。西瓦图里只挂抗议旗，人民委员会在这里的影响比在首府更大；圆片里放本城的图案：城名是「海龟回来的地方」，每年都有成群的海龟从远海游回这片长沙滩产卵，传说岛民的第一位女祖先就是跟着一只海龟上的岸。'
+      en: 'Red ochre and sea blue divided along the diagonals, with a red-ochre turtle on the white disc at the centre. Sivaturi flies only the protest flag, and the people''s committee is stronger here than in the capital; the disc carries the town''s device, for the name means "where the turtles return", the turtles coming back from the open sea every year to lay their eggs on the long beach, and the islanders'' first mother, the legend says, came ashore following a turtle.'
+
+  # ================================================================ Torka Autonomous Region (own)
+  - id: div_5ztd7v               # 托尔卡自治区
+    era: founding
+    pattern: {zh: 瑞士各州式的居中十字旗, en: Centred-cross flag in the manner of the Swiss cantons}
+    flag: {layout: greek_cross, colors: ['#7F5539', '#DDB892'], charge: bull_head, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#7F5539', means: {zh: 西涅戈尔山南段的高山和森林, en: The mountains and forests of the southern Sinegor}, source: {zh: 西涅戈尔山脉南段的一片高山和森林}}
+      - {part: cross, color: '#DDB892', means: {zh: 连接深窄山谷的山路, en: The mountain paths between the narrow valleys}, source: {zh: 山谷深窄}}
+      - {part: charge, charge: bull_head, color: '#FFFFFF', means: {zh: 山民世代的放牧, en: The mountain people's herding}, source: {zh: 以放牧、伐木为生}}
+    notes:
+      zh: '褐色旗面上一个居中的沙色十字，左上角是一只白色的牛头。褐色是西涅戈尔山脉南段的高山和森林，沙色十字是连接深窄山谷的山路，牛头代表山民世代的放牧。这面旗刻意两边都不靠：不用联邦的颜色，也没有游击队的号角；戒严下的两座城镇同时挂它和联邦旗。'
+      en: 'A centred sand-coloured cross on brown, with a white bull''s head in the upper hoist. The brown is the mountains and forests of the southern Sinegor, the sand cross the mountain paths between the deep narrow valleys, and the bull''s head the herding of the mountain people over generations. The flag is careful to lean neither way, with no federal blue and no guerrilla horn; the two towns under martial law fly it beside the federal flag.'
+
+  - id: div_6hgm3y               # 托尔卡
+    era: old
+    pattern: {zh: 八分纹章旗, en: Gyronny banner of arms}
+    inherits: {from: div_5ztd7v, element: colours}
+    flag: {layout: gyronny, colors: ['#7F5539', '#DDB892', '#FFFFFF'], charge: fire_altar, charge_color: '#7F5539', outline: '#FFFFFF'}
+    elements:
+      - {part: gyrons, color: '#7F5539', means: {zh: 自治区旗的褐，山地, en: "The region's brown, the mountains"}, source: div_5ztd7v}
+      - {part: gyrons, color: '#DDB892', means: {zh: 从各条山谷汇到这里的路，各部落首领每年在这里聚会, en: "The paths from every valley meeting here, where the tribal chiefs gathered each year"}, source: {zh: 山里各部落的首领每年都在这条谷里聚会}}
+      - {part: disc, color: '#FFFFFF', means: {zh: 自治区旗的白, en: The region's white}, source: div_5ztd7v}
+      - {part: charge, charge: fire_altar, color: '#7F5539', means: {zh: 老城中心的火坛, en: The fire altar at the heart of the old town}, source: {zh: 中心是一座火坛}}
+    notes:
+      zh: '褐色和沙色的八块楔形在中心相交，中间的白色圆盘上是一座褐色的火坛。楔形是从各条山谷汇到这里的路：城名是「号角」，相传山里各部落的首领每年都在这条谷里聚会，召集他们的是谷口吹响的牛角号。号角如今是游击队的标志，夜里也被禁止吹响，所以旗上只画聚会的地方，也就是老城中心的火坛。'
+      en: 'Eight wedges of brown and sand meeting at the centre, with a brown fire altar on a white disc. The wedges are the paths from every valley meeting here; the name means "horn", for the chiefs of the mountain tribes, the legend says, gathered in this valley every year, called by an ox horn blown at its mouth. The horn is now the guerrillas'' sign and may not be blown at night, so the flag shows only the meeting place, the fire altar at the heart of the old town.'
+
+  - id: div_3qr19q               # 杜赫瓦
+    era: old
+    pattern: {zh: 锯齿分割的纹章旗, en: Banner of arms parted dancetty}
+    inherits: {from: div_5ztd7v, element: colours}
+    flag: {layout: dancetty, colors: ['#DDB892', '#7F5539'], charge: antlers, charge_color: '#7F5539', count: 4}
+    elements:
+      - {part: upper, color: '#DDB892', means: {zh: 自治区旗的沙色，翻过山脊的山路, en: "The region's sand, the paths over the ridges"}, source: div_5ztd7v}
+      - {part: lower, color: '#7F5539', means: {zh: 自治区旗的褐，山脊和通往特里瓦莱的山口, en: "The region's brown, the ridges and the passes to Trivale"}, source: div_5ztd7v}
+      - {part: charge, charge: antlers, color: '#7F5539', means: {zh: 城名「鹿的山口」，猎人跟着马鹿翻过山脊, en: 'The name, "pass of the deer": hunters followed red deer over the ridge'}, source: {zh: 跟着一群马鹿翻过了山脊}}
+    notes:
+      zh: '上沙色下褐色，以一道锯齿线分开，上方是一对褐色的鹿角。这是一面两色一图案的老纹章旗，颜色来自自治区旗；城名在方言里是「鹿的山口」，相传最早的猎人跟着一群马鹿翻过了山脊，发现了这片有水有草的山谷，就在鹿群饮水的地方住了下来。锯齿是那几道山脊和东南面通往特里瓦莱的山口。'
+      en: 'Sand over brown, parted by a zigzag line, with a pair of brown antlers above. It is an old banner of arms of two colours and one device, its colours from the regional flag; the name means "pass of the deer", for the first hunters, it is said, followed a herd of red deer over the ridge, found a valley with water and grass and settled where the deer drank. The zigzag is those ridges and the passes to Trivale in the south-east.'
+
+  # ================================================================ Lower Valley Occupied Zone (colonial)
+  - id: div_sajfdg               # 下谷占领区
+    era: occupation
+    pattern: {zh: 军政署旗（灰底、左上角宗主色方块，仿殖民地船旗）, en: "Military administration flag (grey with the sovereign's colour in the canton, after a colonial ensign)"}
+    inherits: {from: div_mxk885, element: colours}
+    flag: {layout: canton, colors: ['#6C757D', '#2F5D8C', '#FFFFFF'], charge: key, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#6C757D', means: {zh: 军政署和驻军, en: The military administration and the garrison}, source: div_sajfdg}
+      - {part: canton, color: '#2F5D8C', means: {zh: 左上角的联邦蓝，占领者的标记, en: "The federal blue in the canton, the occupier's mark"}, source: div_mxk885}
+      - {part: foot stripe, color: '#FFFFFF', means: {zh: 谷里的河, en: The valley's river}, source: div_sajfdg}
+      - {part: charge, charge: key, color: '#FFFFFF', means: {zh: 代管的钥匙：宪法把这里列为「暂由联邦管理的地区」, en: 'The key held in custody: the constitution lists the zone as "an area provisionally administered by the federation"'}, source: {zh: 暂由联邦管理的地区}}
+    notes:
+      zh: '灰色旗面，左上角的联邦蓝方块里是一把白色的钥匙，底边是一道白色横带。占领区不设议会，这面旗由军政署定下，格式像殖民地的船旗：灰色是军政署和驻军，蓝色来自联邦，底边的白带是谷里的河。钥匙是代管的钥匙，宪法把下谷列为「暂由联邦管理的地区」，国际上没有任何国家承认瓦尼亚对它的主权。'
+      en: 'Grey, with a white key in a block of federal blue in the upper hoist and a white stripe along the foot. The zone has no assembly, and the flag was set by the military administration in the manner of a colonial ensign; the grey is the administration and the garrison, the blue comes from the federation and the white stripe is the valley''s river. The key is a key held in custody, for the constitution lists the Lower Valley as "an area provisionally administered by the federation", and no state recognises Vanian sovereignty over it.'
+
+  - id: div_qtm3hz               # 尼日多尔
+    era: occupation
+    pattern: {zh: 占领者格式的方角旗, en: Canton flag in the occupier's pattern}
+    inherits: {from: div_sajfdg, element: canton}
+    flag: {layout: canton, colors: ['#6C757D', '#2F5D8C'], charge: river, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#6C757D', means: {zh: 占领区旗的灰，军政署, en: "The zone's grey, the military administration"}, source: div_sajfdg}
+      - {part: canton, color: '#2F5D8C', means: {zh: 占领区旗左上角的联邦蓝, en: The federal blue in the zone flag's canton}, source: div_sajfdg}
+      - {part: charge, charge: river, color: '#FFFFFF', means: {zh: 在城边拐了一个大弯的河, en: The river making its great bend at the town}, source: {zh: 河流在这里拐了一个大弯}}
+    notes:
+      zh: '灰色旗面，左上角的联邦蓝方块里是一道白色的河。按军政署的规定，占领区的城市都挂占领者的格式：灰底，左上角联邦蓝，加本市的白色图案；河是在城边拐了一个大弯的那条河，城名是「谷底」。原来的特里瓦莱市旗被收进了军政署的仓库，逃到特里瓦莱的原居民在难民区里继续挂它。'
+      en: 'Grey, with a white river in a block of federal blue in the upper hoist. By the military administration''s rule the zone''s towns fly the occupier''s pattern, grey with federal blue in the canton and the town''s white device; the river is the one that makes its great bend at the town, whose name means "valley floor". The original Trivalean city flag went into the administration''s store, and the original inhabitants who fled to Trivale still fly it in the refugee quarters.'
+
+  - id: div_mfg133               # 普雷韦斯
+    era: occupation
+    pattern: {zh: 占领者格式的方角旗, en: Canton flag in the occupier's pattern}
+    inherits: {from: div_sajfdg, element: canton}
+    flag: {layout: canton, colors: ['#6C757D', '#2F5D8C', '#FFFFFF'], charge: grapes, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#6C757D', means: {zh: 占领区旗的灰，军政署, en: "The zone's grey, the military administration"}, source: div_sajfdg}
+      - {part: canton, color: '#2F5D8C', means: {zh: 占领区旗左上角的联邦蓝, en: The federal blue in the zone flag's canton}, source: div_sajfdg}
+      - {part: foot stripe, color: '#FFFFFF', means: {zh: 渡口所在的河, en: The river at the ferry}, source: div_sajfdg}
+      - {part: charge, charge: grapes, color: '#FFFFFF', means: {zh: 渡口边一棵一棵种起来的葡萄园, en: The vineyards planted vine by vine beside the ferry}, source: {zh: 渡口边的葡萄园}}
+    notes:
+      zh: '灰色旗面，左上角的联邦蓝方块里是一串白色的葡萄，底边是一道白色横带。这是军政署给占领区城市定的占领者格式；底边的白带是城名「渡口」所说的那条河，葡萄是渡口边的葡萄园，相传船夫摆渡从不收钱，只请过河的人在岸边种一棵葡萄。战后一半葡萄园荒了，原来的特里瓦莱市旗在难民区里挂着。'
+      en: 'Grey, with a white bunch of grapes in a block of federal blue in the upper hoist and a white stripe along the foot. It is the occupier''s pattern the military administration set for the zone''s towns; the white stripe is the river of the name, "ferry", and the grapes are the vineyards beside the ferry, for the ferryman, it is said, never took a fare and asked only that each passenger plant a vine on the bank. Half the vineyards went to waste after the war, and the original Trivalean city flag hangs in the refugee quarters.'

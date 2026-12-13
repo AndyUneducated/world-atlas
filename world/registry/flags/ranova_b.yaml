@@ -1,0 +1,436 @@
+# Flag design records (M201): ranova_b. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+# The cities of ten Ranovan states: the Dawn, the Archangel, Avaratsy, Tsimarovo, Masovoly, Ambovy, Heng, Sahiliya,
+# the Boundless Dharma Wheel and the Sun God; each follows its state's city_rules in flag-system.yaml.
+flags:
+  # ------------------------------------------------------------ Most Holy Millennial Realm of the Dawn
+  - id: div_0a6gt7               # 马扎瓦 Mazava
+    era: administrative
+    pattern: {zh: 规划圣城的城市平面旗, en: Plan flag of a planned holy city}
+    inherits: {from: div_nyhhhg, element: colours}
+    flag: {layout: rings, colors: ['#8E1B3A', '#E0662A', '#F6C343'], charge: tower, charge_color: '#8E1B3A'}
+    elements:
+      - {part: field, color: '#8E1B3A', means: {zh: 最外层的街区，渐变底部的深红，「旧世界的黑夜将尽」, en: 'The outermost districts, the deep crimson at the foot of the gradient: the night of the old world ending'}, source: div_nyhhhg}
+      - {part: ring, color: '#E0662A', means: {zh: 中间的街区，渐变中段的晨橙，黎明, en: 'The middle districts, the dawn orange of the middle of the gradient'}, source: div_nyhhhg}
+      - {part: inner ring, color: '#F6C343', means: {zh: 紧挨黎明塔的第一同心圆街区，越靠中心越接近金黄, en: 'The first concentric district next to the Dawn Tower; the nearer the centre, the nearer to golden yellow'}, source: {zh: 十二个同心圆街区}}
+      - {part: charge, charge: tower, color: '#8E1B3A', means: {zh: 黎明塔，先知居住的圣城中心, en: 'The Dawn Tower where the prophet lives, the centre of the holy city'}, source: {zh: 以先知居住的黎明塔为中心层层展开}}
+    notes:
+      zh: 深红底上套着晨橙和金黄两道圆环，正中一座深红色的高塔。圣城按预言建成十二个同心圆街区，以先知居住的黎明塔为中心层层展开，圆环就是这张城市平面图；颜色取自国旗长幡的渐变，越靠中心越接近金黄，最外层是「旧世界将尽」的深红。
+      en: Rings of dawn orange and golden yellow on deep crimson, with a deep crimson tower in the middle. The holy city was built by prophecy as twelve concentric districts spreading out from the Dawn Tower where the prophet lives, and the rings are that plan; the colours are the gradient of the national pennant, nearer to golden yellow towards the centre and at the edge the crimson of the old world's end.
+
+  # ------------------------------------------------------------ Legionary State of the Archangel
+  - id: div_a1sa6r               # 安博希马西 Ambohimasy
+    era: founding
+    pattern: {zh: 一党制国家的运动式城市旗（覆棺旗）, en: Movement-pattern city flag of a one-party state (a pall flag)}
+    inherits: {from: div_q7nhd9, element: border}
+    flag: {layout: banner, colors: ['#4A2463', '#111111'], division: bordure, charge: anchor, charge_color: '#E9B949'}
+    elements:
+      - {part: field, color: '#4A2463', means: {zh: 忏悔与哀悼的礼仪色，军团员的衬衫, en: 'The liturgical colour of penance and mourning, the legionaries'' shirts'}, source: div_q7nhd9}
+      - {part: border, color: '#111111', means: {zh: 黑边，对殉道者的哀悼；城旗在葬礼上覆盖灵柩, en: 'The black border, mourning for the martyrs; the flag covers coffins at funerals'}, source: div_q7nhd9}
+      - {part: charge, charge: anchor, color: '#E9B949', means: {zh: 唯一的港口，创团队长兰杰瓦在这座港口的战斗中被打死；首都独有的金色纪念他, en: 'The only port, where the Founding Captain Ranjeva was killed in battle; the gold, which only the capital may add, remembers him'}, source: {zh: 兰杰瓦正是在这座港口的战斗中被打死的}}
+    notes:
+      zh: 紫底黑边，正中一只金色铁锚。紫色是军团员衬衫和忏悔哀悼的颜色，黑边哀悼殉道者，城旗在葬礼上覆盖灵柩。铁锚是全国唯一的港口，创团队长兰杰瓦就在这座港口的战斗中被打死，大天使国在他的灵柩前宣布成立；金色本只用于国旗和殉道者地宫，三座城市里只有首都可以用它纪念队长。
+      en: Purple within a black border, with a gold anchor in the middle. Purple is the colour of the legionaries' shirts and of penance and mourning, the black border mourns the martyrs, and the flag covers coffins at funerals. The anchor is the country's only port, where the Founding Captain Ranjeva was killed in battle and the state was proclaimed before his coffin; gold is otherwise kept for the national flag and the Crypt of the Martyrs, and of the three cities only the capital may use it, in his memory.
+  - id: div_taqb88               # 安德拉诺拉瓦 Andranolava
+    era: founding
+    pattern: {zh: 一党制国家的运动式城市旗（覆棺旗）, en: Movement-pattern city flag of a one-party state (a pall flag)}
+    inherits: {from: div_q7nhd9, element: border}
+    flag: {layout: banner, colors: ['#4A2463', '#111111'], division: bordure, charge: lamp, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#4A2463', means: {zh: 忏悔与哀悼的礼仪色，军团员的衬衫, en: 'The liturgical colour of penance and mourning, the legionaries'' shirts'}, source: div_q7nhd9}
+      - {part: border, color: '#111111', means: {zh: 黑边，对殉道者的哀悼；城里到处是黑框讣告, en: 'The black border, mourning for the martyrs; the town is full of black-edged death notices'}, source: {zh: 城里到处是黑框讣告和殉道者的画像}}
+      - {part: charge, charge: lamp, color: '#FFFFFF', means: {zh: 殉道者纪念日放在长湖上的纸灯, en: 'The paper lamps set on the long lake on the Day of the Martyrs'}, source: {zh: 城里的人在湖上放下纸灯}}
+    notes:
+      zh: 紫底黑边，正中一盏白色的灯。紫色和黑边是军团国三座城市共同的覆棺旗格式，紫色是军团员的衬衫，黑边哀悼殉道者，这座城里到处是黑框讣告。白灯是每年殉道者纪念日放进安德拉诺拉瓦湖的纸灯，成串的灯顺着长湖漂远；城旗上没有翅膀和光环，那是国旗专用的。
+      en: Purple within a black border, with a white lamp in the middle. Purple and the black border are the pall-flag pattern shared by the Legion's three cities, the purple of the legionaries' shirts and a border mourning the martyrs, in a town full of black-edged death notices. The white lamp is the paper lamps set on Lake Andranolava each Day of the Martyrs, drifting away in strings down the long lake; there are no wings or halo, which belong to the national flag.
+  - id: div_69p834               # 瓦托福齐 Vatofotsy
+    era: founding
+    pattern: {zh: 一党制国家的运动式城市旗（覆棺旗）, en: Movement-pattern city flag of a one-party state (a pall flag)}
+    inherits: {from: div_q7nhd9, element: border}
+    flag: {layout: banner, colors: ['#4A2463', '#111111'], division: bordure, charge: key, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#4A2463', means: {zh: 忏悔与哀悼的礼仪色，军团员的衬衫, en: 'The liturgical colour of penance and mourning, the legionaries'' shirts'}, source: div_q7nhd9}
+      - {part: border, color: '#111111', means: {zh: 黑边，对殉道者的哀悼；白石墓园里的志愿军团员, en: 'The black border, mourning for the martyrs; the volunteers buried in the White Stone Cemetery'}, source: {zh: 白石墓园}}
+      - {part: charge, charge: key, color: '#FFFFFF', means: {zh: 大部分时间关闭的南门检查站，白色是城名「白石」的石灰岩, en: 'The South Gate checkpoint, closed most of the time; white is the limestone of the name White Stone'}, source: {zh: 瓦托福齐南门检查站}}
+    notes:
+      zh: 紫底黑边，正中一把白色钥匙。紫色和黑边是军团国城市共同的覆棺旗格式，北坡白石墓园里的志愿军团员下葬时都盖着它。钥匙是城南旧国道上的南门检查站，口岸大部分时间关闭，只放行持特别通行证的货车；白色是城外的石灰岩山丘，城名「白石」由此而来。
+      en: Purple within a black border, with a white key in the middle. Purple and the black border are the pall-flag pattern of the Legion's cities, laid over every volunteer buried in the White Stone Cemetery on the northern slope. The key is the South Gate checkpoint on the old national road, closed most of the time and open only to lorries with special passes; the white is the limestone hills outside town that give it the name White Stone.
+
+  # ------------------------------------------------------------ Socialist Republic of Avaratsy
+  - id: div_89czvj               # 沃希马希 Vohimahy
+    era: revolution
+    pattern: {zh: 苏联加盟共和国式条纹旗, en: Soviet-republic stripe flag}
+    inherits: {from: div_r9whm0, element: colours}
+    flag: {layout: soviet_stripe, colors: ['#C8102E', '#0B5A2E', '#F6C343'], charge: anchor, charge_color: '#F6C343'}
+    elements:
+      - {part: field, color: '#C8102E', means: {zh: 革命和工人赤卫队，国旗的红色, en: 'The revolution and the workers'' red guards, the red of the national flag'}, source: div_r9whm0}
+      - {part: stripe, color: '#0B5A2E', means: {zh: 北方的雨林和稻田，国旗的深绿, en: 'The rainforest and rice fields of the north, the green of the national flag'}, source: div_r9whm0}
+      - {part: line, color: '#F6C343', means: {zh: 首都独有的金线，国旗上的金色，表示首都挂的是国旗本身加港口, en: 'A gold line only the capital has, the gold of the national flag, for the capital flies the national flag itself with a harbour'}, source: div_r9whm0}
+      - {part: charge, charge: anchor, color: '#F6C343', means: {zh: 沃希马希港和造船厂, en: 'Vohimahy harbour and its shipyard'}, source: {zh: 沃希马希造船厂}}
+    notes:
+      zh: 红底，下方一道深绿横条，两色之间一道金线，左上角一只金色铁锚。像苏联各加盟共和国那样，阿瓦拉齐的五个市在革命后统一了市旗：上红下绿是国旗的颜色，红色加宽到三分之二，左上角放本市的金色图案，齿轮和五角星留给国家。首都的旗多一道金线，表示它挂的是国旗本身加港口；铁锚是沃希马希港和造船厂。
+      en: Red with a deep green stripe along the foot, a gold line between them, and a gold anchor in the upper hoist. Like the Soviet republics, Avaratsy's five cities took uniform flags after the revolution; the national red over green, the red widened to two thirds, the city's gold device in the upper hoist, the cogwheel and star kept for the state. The capital alone adds a gold line, as it flies the national flag itself with a harbour; the anchor is Vohimahy harbour and its shipyard.
+  - id: div_xvdp2k               # 察拉沃卡 Tsaravoka
+    era: revolution
+    pattern: {zh: 苏联加盟共和国式条纹旗, en: Soviet-republic stripe flag}
+    inherits: {from: div_r9whm0, element: colours}
+    flag: {layout: soviet_stripe, colors: ['#C8102E', '#0B5A2E'], charge: boat, charge_color: '#F6C343'}
+    elements:
+      - {part: field, color: '#C8102E', means: {zh: 革命和工人赤卫队，国旗的红色, en: 'The revolution and the workers'' red guards, the red of the national flag'}, source: div_r9whm0}
+      - {part: stripe, color: '#0B5A2E', means: {zh: 北方的雨林和稻田，国旗的深绿, en: 'The rainforest and rice fields of the north, the green of the national flag'}, source: div_r9whm0}
+      - {part: charge, charge: boat, color: '#F6C343', means: {zh: 从岛北端海岬出海的国营捕捞船队；金色是国旗上工农的金色, en: 'The state fishing fleet that sails from the island''s northern cape; the gold of workers and peasants on the national flag'}, source: {zh: 国营捕捞船队}}
+    notes:
+      zh: 红底，下方三分之一是深绿横条，左上角一艘金色渔船。这是阿瓦拉齐革命后统一的市旗格式：国旗的红绿两色，红色加宽到三分之二，左上角放本市的金色图案。渔船是从岛北端海岬出海的国营捕捞船队，渔业和丁香是察拉沃卡的两大产业。
+      en: Red with a deep green stripe along the lower third and a gold fishing boat in the upper hoist. This is the uniform city flag Avaratsy adopted after the revolution; the national red and green, the red widened to two thirds, the city's gold device in the upper hoist. The boat is the state fishing fleet that sails from the island's northern cape; fishing and cloves are Tsaravoka's two trades.
+  - id: div_jhtwr7               # 安巴拉努西 Ambalanosy
+    era: revolution
+    pattern: {zh: 苏联加盟共和国式条纹旗, en: Soviet-republic stripe flag}
+    inherits: {from: div_r9whm0, element: colours}
+    flag: {layout: soviet_stripe, colors: ['#C8102E', '#0B5A2E'], charge: rice_sheaf, charge_color: '#F6C343'}
+    elements:
+      - {part: field, color: '#C8102E', means: {zh: 革命和工人赤卫队，国旗的红色, en: 'The revolution and the workers'' red guards, the red of the national flag'}, source: div_r9whm0}
+      - {part: stripe, color: '#0B5A2E', means: {zh: 北方的雨林和稻田，国旗的深绿, en: 'The rainforest and rice fields of the north, the green of the national flag'}, source: div_r9whm0}
+      - {part: charge, charge: rice_sheaf, color: '#F6C343', means: {zh: 河谷里「红旗」集体农庄的稻谷, en: 'The rice of the Red Flag collective farm in the valley'}, source: {zh: 「红旗」集体农庄是河谷里最大的集体农庄}}
+    notes:
+      zh: 红底，下方三分之一是深绿横条，左上角一束金色稻穗。格式与阿瓦拉齐其他各市相同：国旗的红绿两色，左上角是本市的金色图案。稻穗是河谷里的「红旗」集体农庄，几千名庄员在国有土地上种植水稻和甘蔗；稻谷沿稻谷公路运出，换回马索沃利的大米和拖拉机零件。
+      en: Red with a deep green stripe along the lower third and a gold sheaf of rice in the upper hoist. It follows the pattern of every Avaratsy city; the national red and green with the city's gold device in the upper hoist. The sheaf is the Red Flag collective farm in the valley, where thousands of members grow rice and sugar cane on state land; the grain goes out along the Rice Road.
+  - id: div_1zgqyc               # 安科里卡 Ankorika
+    era: revolution
+    pattern: {zh: 苏联加盟共和国式条纹旗, en: Soviet-republic stripe flag}
+    inherits: {from: div_r9whm0, element: colours}
+    flag: {layout: soviet_stripe, colors: ['#C8102E', '#0B5A2E'], charge: millstone, charge_color: '#F6C343'}
+    elements:
+      - {part: field, color: '#C8102E', means: {zh: 革命和工人赤卫队，国旗的红色, en: 'The revolution and the workers'' red guards, the red of the national flag'}, source: div_r9whm0}
+      - {part: stripe, color: '#0B5A2E', means: {zh: 北方的雨林和稻田，国旗的深绿, en: 'The rainforest and rice fields of the north, the green of the national flag'}, source: div_r9whm0}
+      - {part: charge, charge: millstone, color: '#F6C343', means: {zh: 河口的国营糖厂，全国最大的糖厂, en: 'The state sugar mill on the estuary, the largest in the country'}, source: {zh: 安科里卡制糖厂是全国最大的糖厂}}
+    notes:
+      zh: 红底，下方三分之一是深绿横条，左上角一盘金色磨盘。格式与阿瓦拉齐其他各市相同，国旗的红绿两色加本市的金色图案。磨盘是河口的安科里卡制糖厂，全国最大的糖厂，榨季收购周边种植园的甘蔗；大分裂后它和罐头厂一起收归国有，成了国营大厂。
+      en: Red with a deep green stripe along the lower third and a gold millstone in the upper hoist. It follows the pattern of every Avaratsy city, the national red and green with the city's gold device. The millstone is the Ankorika sugar mill on the estuary, the largest in the country, which buys the cane of the surrounding plantations each crushing season; after the Sundering it and the cannery became state works.
+  - id: div_cq4dgt               # 马罗瓦托 Marovato
+    era: revolution
+    pattern: {zh: 苏联加盟共和国式条纹旗, en: Soviet-republic stripe flag}
+    inherits: {from: div_r9whm0, element: colours}
+    flag: {layout: soviet_stripe, colors: ['#C8102E', '#0B5A2E'], charge: mining, charge_color: '#F6C343'}
+    elements:
+      - {part: field, color: '#C8102E', means: {zh: 革命和工人赤卫队，国旗的红色, en: 'The revolution and the workers'' red guards, the red of the national flag'}, source: div_r9whm0}
+      - {part: stripe, color: '#0B5A2E', means: {zh: 北方的雨林和稻田，国旗的深绿, en: 'The rainforest and rice fields of the north, the green of the national flag'}, source: div_r9whm0}
+      - {part: charge, charge: mining, color: '#F6C343', means: {zh: 马罗瓦托铬镍矿，全国最大的矿山, en: 'The Marovato chrome and nickel mine, the largest in the country'}, source: {zh: 马罗瓦托铬镍矿是全国最大的矿山}}
+    notes:
+      zh: 红底，下方三分之一是深绿横条，左上角一对交叉的金色锤镐。格式与阿瓦拉齐其他各市相同，国旗的红绿两色加本市的金色图案。锤镐是马罗瓦托铬镍矿，全国最大的矿山；联合共和国时期这里的矿工工会是左翼运动的骨干，大分裂时工人赤卫队接管了矿山。
+      en: Red with a deep green stripe along the lower third and a gold crossed hammer and pick in the upper hoist. It follows the pattern of every Avaratsy city, the national red and green with the city's gold device. The hammer and pick are the Marovato chrome and nickel mine, the largest in the country; under the United Republic its miners' union was the backbone of the left, and in the Sundering the workers' red guards took the mine.
+
+  # ------------------------------------------------------------ National Socialist Empire of Tsimarovo
+  - id: div_j0txx6               # 齐马罗沃 Tsimarovo
+    era: founding
+    pattern: {zh: 运动旗的地方变体, en: Local variant of a movement banner}
+    inherits: {from: div_rbcxzz, element: stripe}
+    flag: {layout: bands, vertical: true, ratio: [14, 1, 30, 1, 14], colors: ['#A3141B', '#111111', '#FFFFFF', '#111111', '#A3141B'], charge_band: 2, charge: torch, charge_color: '#111111'}
+    elements:
+      - {part: field, color: '#A3141B', means: {zh: 运动的颜色，官方说是「血统」, en: 'The movement''s colour, officially lineage'}, source: div_rbcxzz}
+      - {part: edges, color: '#111111', means: {zh: 白色竖带两侧的黑边，取自国旗, en: 'The black edges of the white band, from the national flag'}, source: div_rbcxzz}
+      - {part: upright band, color: '#FFFFFF', means: {zh: 黑边的白色竖带，「家园」, en: 'The black-edged white upright band, the homeland'}, source: div_rbcxzz}
+      - {part: charge, charge: torch, color: '#111111', means: {zh: 中轴大道上的国民大厅，建国阅兵在大道上举行, en: 'The National Hall on the central avenue, where the founding parade is held'}, source: {zh: 新古典风格的国民大厅和领袖府沿中轴大道对称排列}}
+    notes:
+      zh: 红底，正中一道黑边白色竖带，带上一支黑色火炬。建国时所有城市旗都换成了运动格式：红底、居中一道黑边白色竖带，带上是本市的黑色图案，颜色和竖带都取自国旗。火炬代表中轴大道上的国民大厅，每年的建国阅兵都在大道上举行。联合共和国时期的旧市旗被禁止，只在地下网络和流亡社区里流传；邻国把这面旗看作排外和扩张的标志。
+      en: Red with a black-edged white upright band in the middle bearing a black torch. At the founding every city flag was replaced by the movement's pattern, red with a black-edged white upright band in the middle bearing the city's device in black, colours and band from the national flag. The torch stands for the National Hall on the central avenue, where the founding parade is held each year. The old United Republic flag of the city is banned and circulates underground and in exile; neighbours see this one as a sign of exclusion and expansion.
+  - id: div_s0cxrv               # 伊拉希 Ilahy
+    era: founding
+    pattern: {zh: 运动旗的地方变体, en: Local variant of a movement banner}
+    inherits: {from: div_rbcxzz, element: stripe}
+    flag: {layout: bands, vertical: true, ratio: [14, 1, 30, 1, 14], colors: ['#A3141B', '#111111', '#FFFFFF', '#111111', '#A3141B'], charge_band: 2, charge: ship, charge_color: '#111111'}
+    elements:
+      - {part: field, color: '#A3141B', means: {zh: 运动的颜色，官方说是「血统」, en: 'The movement''s colour, officially lineage'}, source: div_rbcxzz}
+      - {part: edges, color: '#111111', means: {zh: 白色竖带两侧的黑边，取自国旗, en: 'The black edges of the white band, from the national flag'}, source: div_rbcxzz}
+      - {part: upright band, color: '#FFFFFF', means: {zh: 黑边的白色竖带，「家园」, en: 'The black-edged white upright band, the homeland'}, source: div_rbcxzz}
+      - {part: charge, charge: ship, color: '#111111', means: {zh: 由海军把守的伊拉希港，国家唯一的出海口, en: 'Ilahy harbour, held by the navy, the country''s only outlet to the sea'}, source: {zh: 海军和海岸炮台把守着港湾}}
+    notes:
+      zh: 红底，正中一道黑边白色竖带，带上一艘黑色舰船。这是建国时强令各城采用的运动格式：红底、黑边白色竖带，带上是本市的黑色图案，颜色和竖带都取自国旗。舰船是伊拉希河口由海军和海岸炮台把守的港湾，国家唯一的出海口，福罗纳的矿石和兵工厂的产品从这里装船。
+      en: Red with a black-edged white upright band in the middle bearing a black warship. This is the movement's pattern every city was made to take at the founding, a black-edged white band on red bearing the city's device in black, colours and band from the national flag. The ship is the harbour at the mouth of the Ilahy, held by the navy and the coastal batteries, the country's only outlet to the sea, where Forona's ore and arms are loaded.
+  - id: div_fv1vhe               # 贝拉纳 Belana
+    era: founding
+    pattern: {zh: 运动旗的地方变体, en: Local variant of a movement banner}
+    inherits: {from: div_rbcxzz, element: stripe}
+    flag: {layout: bands, vertical: true, ratio: [14, 1, 30, 1, 14], colors: ['#A3141B', '#111111', '#FFFFFF', '#111111', '#A3141B'], charge_band: 2, charge: salt, charge_color: '#111111'}
+    elements:
+      - {part: field, color: '#A3141B', means: {zh: 运动的颜色，官方说是「血统」, en: 'The movement''s colour, officially lineage'}, source: div_rbcxzz}
+      - {part: edges, color: '#111111', means: {zh: 白色竖带两侧的黑边，取自国旗, en: 'The black edges of the white band, from the national flag'}, source: div_rbcxzz}
+      - {part: upright band, color: '#FFFFFF', means: {zh: 黑边的白色竖带，「家园」, en: 'The black-edged white upright band, the homeland'}, source: div_rbcxzz}
+      - {part: charge, charge: salt, color: '#111111', means: {zh: 海边的贝拉纳盐场，当地最大的雇主, en: 'The Belana salt works by the sea, the largest employer'}, source: {zh: 贝拉纳盐场是当地最大的雇主}}
+    notes:
+      zh: 红底，正中一道黑边白色竖带，带上三颗黑色盐晶。这是建国时强令各城采用的运动格式，红底、黑边白色竖带，带上是本市的黑色图案。盐晶是海边的贝拉纳盐场，当地最大的雇主，许多家庭世代以晒盐为生；旧市旗上的红土台地和天空在运动格式里都没有了位置。
+      en: Red with a black-edged white upright band in the middle bearing three black salt crystals. This is the movement's pattern every city was made to take at the founding, a black-edged white band on red bearing the city's device in black. The crystals are the Belana salt works by the sea, the largest employer, where families have made salt for generations; the red tableland and sky of the old city flag found no place in the movement's pattern.
+  - id: div_vqr33a               # 安塔诺 Antano
+    era: founding
+    pattern: {zh: 运动旗的地方变体（占领者的样式）, en: Local variant of a movement banner (the occupier's style)}
+    inherits: {from: div_rbcxzz, element: stripe}
+    flag: {layout: bands, vertical: true, ratio: [14, 1, 30, 1, 14], colors: ['#A3141B', '#111111', '#FFFFFF', '#111111', '#A3141B'], charge_band: 2, charge: plough, charge_color: '#111111'}
+    elements:
+      - {part: field, color: '#A3141B', means: {zh: 运动的颜色，官方说是「血统」, en: 'The movement''s colour, officially lineage'}, source: div_rbcxzz}
+      - {part: edges, color: '#111111', means: {zh: 白色竖带两侧的黑边，取自国旗, en: 'The black edges of the white band, from the national flag'}, source: div_rbcxzz}
+      - {part: upright band, color: '#FFFFFF', means: {zh: 黑边的白色竖带，「家园」；原住民称挂这面旗的地方是「被换了旗的土地」, en: 'The black-edged white upright band, the homeland; the indigenous people call the places that fly it the lands whose flags were changed'}, source: div_rbcxzz}
+      - {part: charge, charge: plough, color: '#111111', means: {zh: 国营农场与定居者村开垦的高原，原来的旗上是一架白犁, en: 'The plateau broken by the state farms and settler villages; the old flag had a white plough'}, source: {zh: 国营农场与「定居者村」在草原上相间分布}}
+    notes:
+      zh: 红底，正中一道黑边白色竖带，带上一架黑色的犁。犁代表国营农场和定居者村开垦的西部干旱高原，从前的市旗上是一架白犁，改成运动格式后犁画到了白色竖带上。定居者村也挂同样格式的旗，这是占领者的样式；被迁走的原住民把城旗看作夺地的标志，称这些地方为「被换了旗的土地」。
+      en: Red with a black-edged white upright band in the middle bearing a black plough. The plough stands for the dry western plateau broken by the state farms and settler villages; the earlier city flag had a white plough, which went onto the white band when the flag took the movement's pattern. The settler villages fly the same pattern, the occupier's style; the indigenous people who were moved off see the city flag as a sign of the land taken from them, and call these the lands whose flags were changed.
+  - id: div_2xgnjq               # 福罗纳 Forona
+    era: founding
+    pattern: {zh: 运动旗的地方变体, en: Local variant of a movement banner}
+    inherits: {from: div_rbcxzz, element: stripe}
+    flag: {layout: bands, vertical: true, ratio: [14, 1, 30, 1, 14], colors: ['#A3141B', '#111111', '#FFFFFF', '#111111', '#A3141B'], charge_band: 2, charge: anvil, charge_color: '#111111'}
+    elements:
+      - {part: field, color: '#A3141B', means: {zh: 运动的颜色，官方说是「血统」, en: 'The movement''s colour, officially lineage'}, source: div_rbcxzz}
+      - {part: edges, color: '#111111', means: {zh: 白色竖带两侧的黑边，取自国旗, en: 'The black edges of the white band, from the national flag'}, source: div_rbcxzz}
+      - {part: upright band, color: '#FFFFFF', means: {zh: 黑边的白色竖带，「家园」, en: 'The black-edged white upright band, the homeland'}, source: div_rbcxzz}
+      - {part: charge, charge: anvil, color: '#111111', means: {zh: 炼钢厂和兵工厂，官方所说「战争机器的心脏」, en: 'The steelworks and the arsenal, the heart of the war machine, as the state calls it'}, source: {zh: 官方称它是国家「战争机器的心脏」}}
+    notes:
+      zh: 红底，正中一道黑边白色竖带，带上一座黑色铁砧。这是建国时强令各城采用的运动格式，红底、黑边白色竖带，带上是本市的黑色图案。铁砧是伊瓦卡山脚下相邻的炼钢厂和兵工厂，铁矿石经传送带直接送进钢铁联合企业，官方称这座城是国家「战争机器的心脏」。
+      en: Red with a black-edged white upright band in the middle bearing a black anvil. This is the movement's pattern every city was made to take at the founding, a black-edged white band on red bearing the city's device in black. The anvil is the steelworks and arsenal side by side at the foot of the Ivaka hills, fed by conveyor straight from the iron mine; the state calls the town the heart of its war machine.
+
+  # ------------------------------------------------------------ Democratic People's Republic of Masovoly
+  - id: div_gt2h78               # 安德里安巴 Andriamba
+    era: revolution
+    pattern: {zh: 世袭共产主义政权的领袖崇拜式城市旗, en: City flag of a hereditary communist regime with a leader cult}
+    inherits: {from: div_s07wh5, element: disc}
+    flag: {layout: bordure_disc, colors: ['#F2C230', '#B3171F', '#FFFFFF'], charge: castle, charge_color: '#B3171F', outline: '#FFFFFF'}
+    elements:
+      - {part: border, color: '#F2C230', means: {zh: 国旗上夹着红带的金线，「永恒的光辉」, en: 'The gold lines that edge the red band of the national flag, eternal radiance'}, source: div_s07wh5}
+      - {part: field, color: '#B3171F', means: {zh: 劳动党的红旗，国旗的红色宽带, en: 'The red banner of the Workers'' Party, the broad red band of the national flag'}, source: div_s07wh5}
+      - {part: disc, color: '#FFFFFF', means: {zh: 国旗上红太阳所在的白盘；城旗的白盘里是本市的图案而不是太阳, en: 'The white disc that holds the red sun on the national flag; on a city flag it holds the city''s device, never the sun'}, source: div_s07wh5}
+      - {part: charge, charge: castle, color: '#B3171F', means: {zh: 永生宫，创始领袖的官邸，他的遗体安放在中央大厅, en: 'The Palace of Eternal Life, the founding leader''s residence, where his body lies'}, source: {zh: 广场北侧的永生宫原是创始领袖的官邸}}
+    notes:
+      zh: 红底金边，正中白盘里一座红色的宫殿。城旗沿用国旗的红色和白盘，白盘里不是太阳，而是本市的图案：太阳和金星只属于领袖和国家。宫殿是领袖广场北侧的永生宫，创始领袖的官邸，他的遗体安放在中央大厅里；金边取自国旗红带两侧的金线「永恒的光辉」，三座城市的旗都有。
+      en: Red within a gold border, with a red palace on a white disc in the middle. The city flag keeps the national red and white disc, but the disc holds the city's device, not the sun; the sun and the gold star belong to the leader and the state. The palace is the Palace of Eternal Life on the north side of Leader Square, the founding leader's residence, where his body lies; the gold border, the eternal radiance that edges the national red band, is shared by all three cities.
+  - id: div_qe8t49               # 菲拉纳 Firana
+    era: revolution
+    pattern: {zh: 世袭共产主义政权的领袖崇拜式城市旗, en: City flag of a hereditary communist regime with a leader cult}
+    inherits: {from: div_s07wh5, element: disc}
+    flag: {layout: bordure_disc, colors: ['#F2C230', '#B3171F', '#FFFFFF'], charge: terraces, charge_color: '#B3171F', outline: '#FFFFFF'}
+    elements:
+      - {part: border, color: '#F2C230', means: {zh: 国旗上夹着红带的金线，「永恒的光辉」, en: 'The gold lines that edge the red band of the national flag, eternal radiance'}, source: div_s07wh5}
+      - {part: field, color: '#B3171F', means: {zh: 劳动党的红旗，国旗的红色宽带, en: 'The red banner of the Workers'' Party, the broad red band of the national flag'}, source: div_s07wh5}
+      - {part: disc, color: '#FFFFFF', means: {zh: 国旗上红太阳所在的白盘，城旗里放本市的图案, en: 'The white disc of the red sun on the national flag, holding the city''s device'}, source: div_s07wh5}
+      - {part: charge, charge: terraces, color: '#B3171F', means: {zh: 菲拉纳国营农场的梯田，全国最大的粮食产地, en: 'The terraces of the Firana state farm, the country''s largest granary'}, source: {zh: 菲拉纳国营农场的梯田是全国最大的粮食产地}}
+    notes:
+      zh: 红底金边，正中白盘里一级级红色梯田。城旗沿用国旗的红色、金线和白盘，白盘里是本市的图案，太阳和金星留给领袖和国家。梯田是菲拉纳国营农场的梯田，全国最大的粮食产地，农忙季节城里的学生、工人和士兵都要下乡插秧和收割，歉收的年份要靠阿瓦拉齐的援助。
+      en: Red within a gold border, with red terraces on a white disc in the middle. The city flag keeps the national red, gold lines and white disc, with the city's device in the disc and the sun and gold star left to the leader and the state. The terraces are those of the Firana state farm, the country's largest granary, where students, workers and soldiers are sent to plant and harvest, and which in bad years leans on aid from Avaratsy.
+  - id: div_tjwyxx               # 法尼里 Faniry
+    era: occupation
+    pattern: {zh: 占领者强令改挂的吞并城市旗, en: Annexed city's flag imposed in the occupier's pattern}
+    inherits: {from: div_s07wh5, element: disc}
+    flag: {layout: bordure_disc, colors: ['#F2C230', '#B3171F', '#FFFFFF'], charge: dolphin, charge_color: '#B3171F', outline: '#FFFFFF'}
+    elements:
+      - {part: border, color: '#F2C230', means: {zh: 国旗上夹着红带的金线，「永恒的光辉」；并入后改照马索沃利的样式, en: 'The gold lines that edge the red band of the national flag, eternal radiance; changed to Masovoly''s pattern on annexation'}, source: div_s07wh5}
+      - {part: field, color: '#B3171F', means: {zh: 劳动党的红旗，国旗的红色宽带, en: 'The red banner of the Workers'' Party, the broad red band of the national flag'}, source: div_s07wh5}
+      - {part: disc, color: '#FFFFFF', means: {zh: 国旗上红太阳所在的白盘，城旗里放本市的图案, en: 'The white disc of the red sun on the national flag, holding the city''s device'}, source: div_s07wh5}
+      - {part: charge, charge: dolphin, color: '#B3171F', means: {zh: 河口的渔港，法尼里是东海岸的渔港和河口城镇, en: 'The fishing harbour on the estuary; Faniry is a fishing port and river-mouth town on the east coast'}, source: {zh: 法尼里是东海岸的渔港和河口城镇}}
+    notes:
+      zh: 红底金边，正中白盘里一只红色海豚。沿海战争中法尼里被马索沃利吞并，被强令改挂占领者格式的旗：金边、红底和白盘都照马索沃利国旗的样式，只留下渔港的海豚。原来的公社旗被禁止，逃到伊瓦洛的流亡公社仍挂旧旗，所以法尼里有两面旗：城里一面，难民村里一面。
+      en: Red within a gold border, with a red dolphin on a white disc in the middle. Annexed by Masovoly in the Coastal War, Faniry was made to fly a flag in the occupier's pattern; the gold border, red field and white disc all follow the Masovoly national flag, and only the fishing port's dolphin was kept. The communes' old flag was banned; the exiled communes in Ivalo still fly it, so Faniry has two flags, one in the city and one in the refugee villages.
+
+  # ------------------------------------------------------------ Republic of Ambovy
+  - id: div_3j9c24               # 安博维 Ambovy
+    era: modern
+    pattern: {zh: 中美洲式蓝白蓝横条旗, en: Central American blue-white-blue bars}
+    inherits: {from: div_sh6pkn, element: stripe}
+    flag: {layout: wide_center, colors: ['#1B4F9C', '#FFFFFF', '#1B4F9C'], charge: coffee_branch, charge_color: '#2E7D32'}
+    elements:
+      - {part: bars, color: '#1B4F9C', means: {zh: 国旗的蓝色，天空与和平, en: 'The blue of the national flag, sky and peace'}, source: div_sh6pkn}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 国旗的白色，民间说是「白色在中间」, en: 'The white of the national flag; the white in the middle, says the street'}, source: div_sh6pkn}
+      - {part: charge, charge: coffee_branch, color: '#2E7D32', means: {zh: 结着豆荚的可可枝，首都的经济以商贸、香料与可可为主；香草绿取自国旗, en: 'A cocoa branch with its pods, for the capital lives by trade, spices and cocoa; the vanilla green of the national flag'}, source: {zh: 经济以商贸、香料与可可为主}}
+    notes:
+      zh: 蓝、白、蓝三条横带，中间的白色宽带靠旗杆一侧一枝绿色的可可枝。蓝白蓝是国旗的颜色和现实中中美洲各国旗的家族样式，可可是首都的作物，绿色是国旗上的香草绿，香草花本身留给国家。这面旗做得很简单：城外庄园里三家族的商号旗挂得比它高，民间说城市旗软弱，家族旗强势。
+      en: Blue, white and blue bars, with a green cocoa branch towards the hoist on the broad white band. Blue-white-blue are the national colours and the family pattern of the real Central American flags; cocoa is the capital's crop, the green is the national vanilla green, and the vanilla flower itself is kept for the state. It is a plain flag; the house flags of the Three Families on the estates outside town fly higher, and people say the city flags are weak and the family flags strong.
+  - id: div_zjhw8d               # 拉诺马 Ranoma
+    era: modern
+    pattern: {zh: 带盾徽的三色旗, en: Tricolour with a shield of arms}
+    inherits: {from: div_sh6pkn, element: stripe}
+    flag: {layout: tricolour_arms, colors: ['#1B4F9C', '#FFFFFF', '#1B4F9C', '#2E7D32'], charge: pepper, charge_color: '#E9B949'}
+    elements:
+      - {part: bars, color: '#1B4F9C', means: {zh: 国旗的蓝色，天空与和平, en: 'The blue of the national flag, sky and peace'}, source: div_sh6pkn}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 国旗的白色, en: 'The white of the national flag'}, source: div_sh6pkn}
+      - {part: shield, color: '#2E7D32', means: {zh: 香草绿，内陆丘陵里的种植园和森林, en: 'Vanilla green, the plantations and forests of the inland hills'}, source: {zh: 香料与可可、林业与木材加工是拉诺马的支柱}}
+      - {part: charge, charge: pepper, color: '#E9B949', means: {zh: 东部丘陵的胡椒种植园；金色是种植园的财富, en: 'The pepper plantations of the eastern hills; gold is the plantations'' wealth'}, source: {zh: 香草、可可和胡椒种植园遍布山坡}}
+    notes:
+      zh: 蓝、白、蓝三条横带，旗杆一侧一面绿盾，盾上一串金色胡椒。三条横带是国旗的蓝白蓝，绿盾是内陆丘陵里的种植园和森林，胡椒是拉诺马的作物，金色是种植园的财富。香草花留给国家，所以以香草为生的拉诺马在旗上画胡椒；山坡上拉马纳纳庄园的家族旗挂得比市旗高。
+      en: Blue, white and blue bars with a green shield at the hoist bearing a gold sprig of pepper. The bars are the national blue-white-blue, the green shield the plantations and forests of the inland hills, the pepper Ranoma's crop and the gold the plantations' wealth. The vanilla flower is kept for the state, so vanilla-growing Ranoma puts pepper on its flag; the family flag of the Ramanana estate on the hillside flies higher than the city's.
+
+  # ------------------------------------------------------------ Great Heng Dynasty
+  - id: div_7ct07a               # 承天 Chengtian
+    era: administrative
+    pattern: {zh: 东亚古代官署旗（府旗）, en: Old East Asian official banner (prefecture flag)}
+    inherits: {from: div_st5cb2, element: stripe}
+    flag: {layout: bands, vertical: true, ratio: [1, 3], colors: ['#B3261E', '#1D4F7A'], charge_band: 1, charge: gate, charge_color: '#E9B949'}
+    elements:
+      - {part: hoist strip, color: '#B3261E', means: {zh: 都城府的颜色绯色，四色朝服之一，也是承天宫的朱墙, en: 'The capital prefecture''s colour, crimson, one of the four court robes, and the vermilion walls of the palace'}, source: {zh: 紫、绯、绿、青四色朝服}}
+      - {part: field, color: '#1D4F7A', means: {zh: 石青，天的颜色，国旗的底色, en: 'Azurite, the colour of heaven, the field of the national flag'}, source: div_st5cb2}
+      - {part: charge, charge: gate, color: '#E9B949', means: {zh: 中轴线上的承天门；金色是国旗衡器的金, en: 'The Chengtian Gate on the central axis; the gold of the steelyard on the national flag'}, source: {zh: 中轴线从城南的圜丘经承天门直抵承天宫}}
+    notes:
+      zh: 石青底，旗杆一侧一道绯色竖条，右侧一座金色城门。府旗照古代官署旗的样式：石青是国旗的天色，竖条是本府的颜色，四府分用百官朝服的四种颜色，都城用绯色，也是承天宫的朱墙。城门是中轴线上的承天门；古代官旗在竖条上写府名，市旗不写字，由城门代替。
+      en: Azurite with a crimson strip at the hoist and a gold gateway in the fly. Prefecture flags follow the old official banners; azurite is the heaven of the national flag and the strip is the prefecture's colour, the four prefectures taking the four colours of the court robes, purple, crimson, green and blue; the capital has crimson, also the vermilion walls of the palace. The gateway is the Chengtian Gate on the central axis; old official banners wrote the prefecture's name on the strip, and the city flag puts the gate there instead of letters.
+  - id: div_g843pd               # 稷丰 Jifeng
+    era: old
+    pattern: {zh: 东亚古代官署旗（府旗）, en: Old East Asian official banner (prefecture flag)}
+    inherits: {from: div_st5cb2, element: stripe}
+    flag: {layout: bands, vertical: true, ratio: [1, 3], colors: ['#2E6B3F', '#1D4F7A'], charge_band: 1, charge: rice_sheaf, charge_color: '#E9B949'}
+    elements:
+      - {part: hoist strip, color: '#2E6B3F', means: {zh: 稷丰府的颜色，百官四色朝服中的绿色，也是府城四周的水田, en: 'Jifeng prefecture''s colour, the green of the four court robes, and the rice fields round the town'}, source: div_7ct07a}
+      - {part: field, color: '#1D4F7A', means: {zh: 石青，天的颜色，国旗的底色, en: 'Azurite, the colour of heaven, the field of the national flag'}, source: div_st5cb2}
+      - {part: charge, charge: rice_sheaf, color: '#E9B949', means: {zh: 稷丰常平仓和万顷田的稻谷，王朝的粮仓；金色取自国旗的衡器, en: 'The rice of the Jifeng granary and its broad fields, the dynasty''s granary; the gold of the steelyard'}, source: {zh: 稷丰常平仓是王朝最大的官仓}}
+    notes:
+      zh: 石青底，旗杆一侧一道绿色竖条，右侧一束金色稻穗。府旗照古代官署旗的样式，石青是国旗的天色，竖条是本府的颜色：四府分用百官朝服的四色，稷丰用绿色，也是府城四周一望无际的水田。稻穗是稷丰常平仓，王朝最大的官仓，丰年平价收购，荒年平价出售；府名照例写在竖条上，市旗不写字。
+      en: Azurite with a green strip at the hoist and a gold sheaf of rice in the fly. Prefecture flags follow the old official banners, azurite for the heaven of the national flag and the strip in the prefecture's colour; the four prefectures take the four colours of the court robes, and Jifeng has green, also the endless rice fields round the town. The sheaf is the Jifeng Ever-Normal Granary, the dynasty's largest, buying at fair prices in good years and selling in bad; the name that old banners wrote on the strip is left off the city flag.
+    exception: {zh: 绿色不在国旗的颜色里：它是百官四色朝服之一，按府旗规则作为本府的颜色。, en: 'Green is not a national colour; it is one of the four colours of the court robes, the prefecture''s colour under the prefecture-flag rule.'}
+  - id: div_k1g6r6               # 鹿鸣 Luming
+    era: old
+    pattern: {zh: 东亚古代官署旗（府旗）, en: Old East Asian official banner (prefecture flag)}
+    inherits: {from: div_st5cb2, element: stripe}
+    flag: {layout: bands, vertical: true, ratio: [1, 3], colors: ['#7FB3A6', '#1D4F7A'], charge_band: 1, charge: stag, charge_color: '#E9B949', outline: '#1D4F7A'}
+    elements:
+      - {part: hoist strip, color: '#7FB3A6', means: {zh: 鹿鸣府的颜色，四色朝服中的青色，也是官窑青瓷「像雨后的天空」的釉色, en: 'Luming prefecture''s colour, the blue-green of the four court robes, and the celadon glaze of its imperial kilns'}, source: {zh: 官窑青瓷的釉色像雨后的天空}}
+      - {part: field, color: '#1D4F7A', means: {zh: 石青，天的颜色，国旗的底色, en: 'Azurite, the colour of heaven, the field of the national flag'}, source: div_st5cb2}
+      - {part: charge, charge: stag, color: '#E9B949', means: {zh: 鹿，城名取自经书中的《鹿鸣》之诗, en: 'The stag, for the town is named after the Deer Cry ode of the classics'}, source: {zh: 城名取自经书中宴饮宾客的诗篇《鹿鸣》}}
+    notes:
+      zh: 石青底，旗杆一侧一道青瓷色竖条，右侧一只金色的鹿。府旗照古代官署旗的样式，石青是国旗的天色，竖条是本府的颜色：四府分用百官朝服的四色，鹿鸣用青色，正是官窑青瓷「像雨后的天空」的釉色。鹿来自城名，城名取自经书中宴饮宾客的诗篇《鹿鸣》，新科举人赴宴时都要演唱；金色取自国旗的衡器。
+      en: Azurite with a celadon strip at the hoist and a gold stag in the fly. Prefecture flags follow the old official banners, azurite for the heaven of the national flag and the strip in the prefecture's colour; of the four court-robe colours Luming has blue-green, the very glaze of its imperial celadon, like the sky after rain. The stag is the town's name, taken from the Deer Cry, the ode of the classics sung at the feast for new graduates; the gold is that of the national steelyard.
+    exception: {zh: 青瓷色不在国旗的颜色里：它是百官四色朝服中的青色，按府旗规则作为本府的颜色。, en: 'Celadon is not a national colour; it is the blue-green of the four court robes, the prefecture''s colour under the prefecture-flag rule.'}
+  - id: div_rrx5v5               # 衡源 Hengyuan
+    era: old
+    pattern: {zh: 东亚古代官署旗（府旗）, en: Old East Asian official banner (prefecture flag)}
+    inherits: {from: div_st5cb2, element: stripe}
+    flag: {layout: bands, vertical: true, ratio: [1, 3], colors: ['#5B2C6F', '#1D4F7A'], charge_band: 1, charge: castle, charge_color: '#E9B949'}
+    elements:
+      - {part: hoist strip, color: '#5B2C6F', means: {zh: 衡源府的颜色，百官四色朝服中的紫色, en: 'Hengyuan prefecture''s colour, the purple of the four court robes'}, source: div_7ct07a}
+      - {part: field, color: '#1D4F7A', means: {zh: 石青，天的颜色，国旗的底色, en: 'Azurite, the colour of heaven, the field of the national flag'}, source: div_st5cb2}
+      - {part: charge, charge: castle, color: '#E9B949', means: {zh: 东关，横跨旧国道的石砌关城，王朝东面的门户, en: 'The East Pass, the stone gate-fort across the old national road, the dynasty''s eastern gate'}, source: {zh: 东关是两国之间唯一的关口}}
+    notes:
+      zh: 石青底，旗杆一侧一道紫色竖条，右侧一座金色关城。府旗照古代官署旗的样式，石青是国旗的天色，竖条是本府的颜色，衡源用百官朝服四色中的紫色。关城是东关，横跨在通往齐马罗沃的旧国道上的石砌关城，衡源是王朝东面的门户，关门紧闭时只放逃难的人进来；金色取自国旗的衡器。
+      en: Azurite with a purple strip at the hoist and a gold gate-fort in the fly. Prefecture flags follow the old official banners, azurite for the heaven of the national flag and the strip in the prefecture's colour, Hengyuan's being the purple of the four court robes. The fort is the East Pass, the stone gate-fort across the old road to Tsimarovo; Hengyuan is the dynasty's eastern gate, and when the pass is shut only refugees are let in. The gold is that of the national steelyard.
+    exception: {zh: 紫色不在国旗的颜色里：它是百官四色朝服之一，按府旗规则作为本府的颜色。, en: 'Purple is not a national colour; it is one of the four colours of the court robes, the prefecture''s colour under the prefecture-flag rule.'}
+
+  # ------------------------------------------------------------ Islamic Republic of Sahiliya
+  - id: div_f9gjbe               # 萨希勒 Sahil
+    era: old
+    pattern: {zh: 阿拉伯海港的商会旗, en: Chamber-of-commerce flag of an Arab sea port}
+    inherits: {from: div_t5zph6, element: colours}
+    flag: {layout: stripes, count: 5, colors: ['#00704A', '#FFFFFF', '#1E5AA8'], charge: tower, charge_color: '#FFFFFF'}
+    elements:
+      - {part: stripes, color: '#00704A', means: {zh: 商会的绿色，伊斯兰, en: 'The chamber''s green, Islam'}, source: div_t5zph6}
+      - {part: stripes, color: '#FFFFFF', means: {zh: 商会的白色，沿海湾展开的白色老城, en: 'The chamber''s white, the white old town along the bay'}, source: {zh: 白色的老城沿海湾展开}}
+      - {part: canton, color: '#1E5AA8', means: {zh: 海蓝，西海岸和千年的航海贸易；港口城市的旗用蓝色, en: 'Sea blue, the west coast and a thousand years of seafaring trade; port cities use blue'}, source: div_t5zph6}
+      - {part: charge, charge: tower, color: '#FFFFFF', means: {zh: 大清真寺的宣礼塔, en: 'The minaret of the Great Mosque'}, source: {zh: 大清真寺的宣礼塔和议会大厦的圆顶隔着集市相望}}
+    notes:
+      zh: 绿白相间的五道横条，左上角海蓝方块里一座白色宣礼塔。萨希勒是全岛最古老的贸易港，城旗来自商会：绿、白是商会的颜色，绿色是伊斯兰，白色是沿海湾展开的白色老城；海蓝是西海岸和千年的航海贸易，宣礼塔是大清真寺，隔着集市与议会大厦的圆顶相望。新月和八角星留给国家。
+      en: Five green and white stripes, with a white minaret in a sea-blue canton. Sahil is the island's oldest trading port, and its flag comes from its chamber of commerce; green and white are the chamber's colours, green for Islam and white for the white old town along the bay; sea blue is the west coast and a thousand years of seafaring, and the minaret is the Great Mosque's, facing the dome of parliament across the bazaar. The crescent and eight-pointed star are kept for the state.
+  - id: div_2btpwg               # 班达里 Bandari
+    era: old
+    pattern: {zh: 阿拉伯海港的商会旗, en: Chamber-of-commerce flag of an Arab sea port}
+    inherits: {from: div_t5zph6, element: colours}
+    flag: {layout: hoist, colors: ['#1E5AA8', '#00704A', '#FFFFFF', '#00704A'], charge: boat, charge_color: '#FFFFFF'}
+    elements:
+      - {part: hoist triangle, color: '#1E5AA8', means: {zh: 海蓝，南部的海港；港口城市的旗用蓝色, en: 'Sea blue, the southern harbour; port cities use blue'}, source: div_t5zph6}
+      - {part: stripes, color: '#00704A', means: {zh: 商会的绿色，伊斯兰；各市旗都保留一道绿色, en: 'The chamber''s green, Islam; every city flag keeps a band of green'}, source: div_t5zph6}
+      - {part: middle stripe, color: '#FFFFFF', means: {zh: 商会的白色，波浪中单桅帆船的航迹, en: 'The chamber''s white, the wake of a dhow in the waves'}, source: div_t5zph6}
+      - {part: charge, charge: boat, color: '#FFFFFF', means: {zh: 每天凌晨靠岸的渔船和班达里鱼市, en: 'The fishing boats that land every dawn, and the Bandari fish market'}, source: {zh: 每天凌晨渔船靠岸}}
+    notes:
+      zh: 绿、白、绿三道横条，旗杆一侧一个海蓝三角，三角里一艘白色渔船。旗来自港口的商会，绿白是商会的颜色，绿色是伊斯兰，白色是单桅帆船的航迹；海蓝是南部的海港。渔船是每天凌晨靠岸的渔船，港口旁的班达里鱼市在一小时内把渔获按重量拍卖完，渔业和水产加工是城市的支柱。
+      en: Green, white and green bars with a sea-blue triangle at the hoist bearing a white fishing boat. The flag comes from the port's chamber of commerce; green and white are the chamber's colours, green for Islam and white for a dhow's wake, and sea blue is the southern harbour. The boat is the fishing fleet that lands every dawn, its catch auctioned by weight within the hour at the Bandari fish market; fishing and fish processing keep the town.
+  - id: div_n49g57               # 扎纳拉 Zanara
+    era: old
+    pattern: {zh: 阿拉伯海港的商会旗（加纪念死难者的黑条）, en: Chamber-of-commerce flag of an Arab sea port (with a black band for the dead)}
+    inherits: {from: div_t5zph6, element: colours}
+    flag: {layout: canton, colors: ['#00704A', '#1E5AA8', '#111111'], charge: dhow, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#00704A', means: {zh: 商会的绿色，伊斯兰, en: 'The chamber''s green, Islam'}, source: div_t5zph6}
+      - {part: canton, color: '#1E5AA8', means: {zh: 海蓝，西海岸；港口城市的旗用蓝色, en: 'Sea blue, the west coast; port cities use blue'}, source: div_t5zph6}
+      - {part: foot band, color: '#111111', means: {zh: 西岸战争中多次遭袭、多次易手，旗底的黑条纪念死难者, en: 'Attacked and taken again and again in the West Bank War; the black band at the foot remembers the dead'}, source: {zh: 城镇多次易手，又多次遭到袭击}}
+      - {part: charge, charge: dhow, color: '#FFFFFF', means: {zh: 把扎纳拉的盐运到岛上各个港口的单桅帆船, en: 'The dhows that carried Zanara''s salt to every port of the island'}, source: {zh: 单桅帆船曾把这里的盐运到岛上各个港口}}
+    notes:
+      zh: 绿底，左上角海蓝方块里一艘白色单桅帆船，旗底一道黑条。旗来自盐商的商会：绿色是伊斯兰，海蓝是西海岸，帆船曾把扎纳拉的盐运到岛上各个港口。扎纳拉离贾巴利亚边境最近，西岸战争中多次易手、多次遭到袭击，像北部其他受袭的城镇一样在旗底加了一道黑条，纪念死难者。
+      en: Green with a white dhow in a sea-blue canton and a black band along the foot. The flag comes from the salt merchants' chamber; green is Islam, sea blue the west coast, and the dhow carried Zanara's salt to every port of the island. Zanara lies nearest the Jabaliya border and in the West Bank War was attacked and changed hands again and again, so like the other northern towns struck in the war it added a black band at the foot for the dead.
+    exception: {zh: 黑色不在国旗的颜色里：按城市旗规则，战争中受袭的北部城镇在旗底加一道黑条纪念死难者。, en: 'Black is not a national colour; under the city-flag rules, northern towns struck in the war add a black band at the foot for the dead.'}
+  - id: div_m9kp3y               # 姆吉尼 Mjini
+    era: new
+    pattern: {zh: 内陆新城的绿底城市旗（加纪念死难者的黑条）, en: Green city flag of a newer inland town (with a black band for the dead)}
+    inherits: {from: div_t5zph6, element: colours}
+    flag: {layout: bands, ratio: [4, 1], colors: ['#00704A', '#111111'], charge_band: 0, charge: olive_branch, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#00704A', means: {zh: 伊斯兰；内陆新城用绿底加本市图案, en: 'Islam; the newer inland towns use green with the city''s device'}, source: div_t5zph6}
+      - {part: foot band, color: '#111111', means: {zh: 西岸战争中多次遭到袭击，旗底的黑条纪念死难者, en: 'Attacked again and again in the West Bank War; the black band at the foot remembers the dead'}, source: {zh: 姆吉尼和北部的扎纳拉多次遭到袭击}}
+      - {part: charge, charge: olive_branch, color: '#FFFFFF', means: {zh: 丘陵上的丁香枝，旱季采摘晒干的丁香, en: 'A clove sprig, the cloves picked and dried on the hills in the dry season'}, source: {zh: 丁香和腰果种植园遍布丘陵}}
+    notes:
+      zh: 绿底，正中一枝白色丁香枝，旗底一道黑条。内陆的新城不用商会旗，而是绿底加本市的图案，新月和星留给国家。丁香枝是遍布丘陵的丁香种植园，旱季采摘工人在花蕾开放之前把它们摘下晒干，整个山谷都飘着丁香的香气。西岸战争中姆吉尼多次遭到袭击，旗底加了一道黑条纪念死难者。
+      en: Green with a white clove sprig in the middle and a black band along the foot. The newer inland towns fly no chamber flag but green with the city's device, leaving the crescent and star to the state. The sprig is the clove plantations that cover the hills, where pickers take the buds before they redden in the dry season and the whole valley smells of cloves. Mjini was attacked again and again in the West Bank War, and added a black band at the foot for the dead.
+    exception: {zh: 黑色不在国旗的颜色里：按城市旗规则，战争中受袭的北部城镇在旗底加一道黑条纪念死难者。, en: 'Black is not a national colour; under the city-flag rules, northern towns struck in the war add a black band at the foot for the dead.'}
+  - id: div_6jwhzg               # 卡西里 Kasiri
+    era: new
+    pattern: {zh: 内陆新城的绿底城市旗, en: Green city flag of a newer inland town}
+    inherits: {from: div_t5zph6, element: colours}
+    flag: {layout: banner, colors: ['#00704A'], charge: book, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#00704A', means: {zh: 伊斯兰；内陆新城用绿底加本市图案, en: 'Islam; the newer inland towns use green with the city''s device'}, source: div_t5zph6}
+      - {part: charge, charge: book, color: '#FFFFFF', means: {zh: 卡西里经学院，温和派宗教学者的中心；白色是国旗上信仰与学问的白色, en: 'The Kasiri seminary, the centre of the moderate scholars; the white of faith and learning on the national flag'}, source: {zh: 也是温和派宗教学者的中心}}
+    notes:
+      zh: 绿底，正中一本白色的书。内陆的新城不用商会旗，而是绿底加本市的图案，新月和八角星留给国家。书是城里的卡西里经学院，全国培养伊玛目和宗教学者的学府，也是温和派宗教学者的中心；白色取自国旗，那里的白色代表信仰与学问。
+      en: Green with a white book in the middle. The newer inland towns fly no chamber flag but green with the city's device, leaving the crescent and eight-pointed star to the state. The book is the town's Kasiri seminary, which trains the country's imams and scholars and is the centre of the moderate school; the white is that of the national flag, where it stands for faith and learning.
+
+  # ------------------------------------------------------------ Kingdom of the Boundless Dharma Wheel
+  - id: div_zqxatj               # 安巴尼埃洛 Ambanielo
+    era: old
+    pattern: {zh: 寺院之城的僧袍色城旗, en: Robe-coloured flag of a monastery town}
+    inherits: {from: div_zw79v9, element: colours}
+    flag: {layout: banner, colors: ['#6B1F4E'], charge: stupa, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#6B1F4E', means: {zh: 白伞宗的僧袍色；都城由大寺住持兼管, en: 'The robe colour of the White Parasol school; the capital is run by the abbot of the great monastery'}, source: div_zw79v9}
+      - {part: charge, charge: stupa, color: '#FFFFFF', means: {zh: 雪伞山西坡的雪伞大寺，拥有都城周围大半的寺田；白色是雪伞山, en: 'The Snow Parasol monastery on the western slope, which owns most of the temple land round the capital; white is the Snow Parasol range'}, source: {zh: 雪伞山西坡的雪伞大寺住着约四千名僧人}}
+    notes:
+      zh: 僧袍色的旗面正中一座白色的寺院塔顶。旗面是白伞宗的僧袍色，都城由大寺住持兼管；塔顶是雪伞山西坡的雪伞大寺，住着约四千名僧人，拥有都城周围大半的寺田，白色是雪伞山。宝伞只属于法王，所以城旗上没有它。
+      en: Robe-coloured, with a white monastery spire in the middle. The field is the robe colour of the White Parasol school, for the capital is run by the abbot of its great monastery; the spire is the Snow Parasol monastery on the western slope, home to some four thousand monks and owner of most of the temple land round the capital, and white is the Snow Parasol range. The parasol belongs to the Dharma King alone, and the city flag does not bear it.
+  - id: div_qhbbr0               # 瓦瓦拉诺 Vavarano
+    era: old
+    pattern: {zh: 关城的上下分色城旗, en: Divided flag of a gate town}
+    inherits: {from: div_zw79v9, element: colours}
+    flag: {layout: chief, colors: ['#6B1F4E', '#FFFFFF'], charge_in: ground, charge: gate, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#6B1F4E', means: {zh: 白伞宗的僧袍色；城市由当地大寺的住持兼管, en: 'The robe colour of the White Parasol school; the town is run by the abbot of its great monastery'}, source: {zh: 城市由当地大寺的住持兼管}}
+      - {part: chief, color: '#FFFFFF', means: {zh: 国旗上宝伞和雪伞山三峰的白色, en: 'The white of the parasol and the three peaks of the Snow Parasol range on the national flag'}, source: div_zw79v9}
+      - {part: charge, charge: gate, color: '#FFFFFF', means: {zh: 城南的南关，一道石门和一排关楼；城名意为「城门」, en: 'The South Pass south of town, a stone gate and a row of gate towers; the name means city gate'}, source: {zh: 城南约 14 公里的南关是一道石门和一排关楼}}
+    notes:
+      zh: 上方一道白色宽带，下方僧袍色的旗面上一座白色城门。僧袍色和白色取自国旗，城市由当地大寺的住持兼管；城门是城南的南关，一道石门和一排关楼，守着通往太阳神国度的山口和南北商道，城名意为「城门」。宝伞只属于法王。
+      en: A broad white chief over a robe-coloured field bearing a white gateway. The robe colour and white come from the national flag, and the town is run by the abbot of its great monastery; the gateway is the South Pass, a stone gate and a row of gate towers guarding the pass to the Realm of the Sun God and the north-south trade road, and the town's name means city gate. The parasol belongs to the Dharma King alone.
+
+  # ------------------------------------------------------------ Realm of the Sun God
+  - id: div_depam8               # 沃沃南德罗 Vovonandro
+    era: old
+    pattern: {zh: 结绳四方色的地方旗, en: Quarter-colour flag of the knotted-cord accounts}
+    flag: {layout: banner, colors: ['#9E1B32'], charge: terraces, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#9E1B32', means: {zh: 都城所在一方的颜色深红，也是太阳之子的日裔王族, en: 'Deep red, the colour of the capital''s quarter and of the solar royal line'}, source: div_zybzvt}
+      - {part: charge, charge: terraces, color: '#FFFFFF', means: {zh: 一级梯田，城外山坡上石渠引水的梯田；白色是结绳记账的四色绳之一, en: 'A single terrace, the stone-channelled terraces on the slopes outside town; white is one of the four cords of the knotted accounts'}, source: {zh: 石渠把山泉引进每一级田}}
+    notes:
+      zh: 深红底，正中一级白色梯田。国土分为四方，城市旗是所在一方的颜色加一级梯田，四方的颜色就是结绳记账的四色绳；都城一方用深红，也是太阳之子的日裔王族。梯田是城外山坡上层层修到山脊的梯田，石渠把山泉引进每一级田。太阳只属于太阳之子和神庙。
+      en: Deep red with a single white terrace in the middle. The land is divided into four quarters, and a city flag is its quarter's colour with a single terrace, the colours of the quarters being the four cords of the knotted accounts; the capital's quarter is deep red, also the solar royal line. The terrace is the terraces climbing the slopes outside town to the ridge, a stone channel bringing spring water to every step. The gold sun belongs to the Son of the Sun and the temple alone.
+    exception: {zh: 白色不在国旗的颜色里：它是城市旗规则所说结绳记账的四色绳之一。, en: 'White is not a national colour; it is one of the four cords of the knotted accounts named in the city-flag rules.'}
+  - id: div_0ehtbq               # 安西拉 Ansira
+    era: old
+    pattern: {zh: 结绳四方色的地方旗, en: Quarter-colour flag of the knotted-cord accounts}
+    inherits: {from: div_depam8, element: charge}
+    flag: {layout: banner, colors: ['#FFFFFF'], charge: terraces, charge_color: '#2F6B3A'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 西方的颜色白色，结绳记账的四色绳之一，也是海边盐田的盐, en: 'White, the colour of the western quarter and one of the four cords, and the salt of the pans by the sea'}, source: {zh: 城名意为「盐之地」}}
+      - {part: charge, charge: terraces, color: '#2F6B3A', means: {zh: 一级梯田，绿色是村社的梯田, en: 'A single terrace; green is the villages'' terraces'}, source: div_zybzvt}
+    notes:
+      zh: 白底，正中一级绿色梯田。城市旗是所在一方的颜色加一级梯田，四方的颜色是结绳记账的四色绳；安西拉一方用白色，也是海边盐田晒出的盐，城名意为「盐之地」。绿色取自国旗，是村社的梯田。太阳只属于太阳之子和神庙，所以这座王国唯一的出海口也不用它。
+      en: White with a single green terrace in the middle. A city flag is its quarter's colour with a single terrace, the colours of the quarters being the four cords of the knotted accounts; Ansira's quarter is white, also the salt dried in the pans by the sea, for the name means land of salt. The green, from the national flag, is the villages' terraces. The gold sun belongs to the Son of the Sun and the temple alone, so even the kingdom's only port does not use it.
+    exception: {zh: 白色不在国旗的颜色里：它是城市旗规则所说结绳记账的四色绳之一。, en: 'White is not a national colour; it is one of the four cords of the knotted accounts named in the city-flag rules.'}
+  - id: div_tvpd91               # 瓦瓦哈迪 Vavahady
+    era: old
+    pattern: {zh: 结绳四方色的地方旗, en: Quarter-colour flag of the knotted-cord accounts}
+    inherits: {from: div_depam8, element: charge}
+    flag: {layout: banner, colors: ['#111111'], charge: terraces, charge_color: '#2F6B3A'}
+    elements:
+      - {part: field, color: '#111111', means: {zh: 东方的颜色黑色，结绳记账的四色绳之一；东部山村的劳役最重，金矿和石堡靠村民服役维持, en: 'Black, the colour of the eastern quarter and one of the four cords; the eastern villages bear the heaviest labour service, in the gold mine and the stone fort'}, source: {zh: 东部山村的劳役最重}}
+      - {part: charge, charge: terraces, color: '#2F6B3A', means: {zh: 一级梯田，山谷两侧密布的梯田；绿色是村社的梯田, en: 'A single terrace, the terraces thick on both sides of the valley; green is the villages'' terraces'}, source: {zh: 山谷两侧梯田密布}}
+    notes:
+      zh: 黑底，正中一级绿色梯田。城市旗是所在一方的颜色加一级梯田，四方的颜色是结绳记账的四色绳；瓦瓦哈迪守着东隘和日门山口，所在的东方用黑色，那里山村的劳役最重，矿井和石堡都靠村民服役维持。梯田是山谷两侧密布的梯田，绿色取自国旗。太阳只属于太阳之子和神庙。
+      en: Black with a single green terrace in the middle. A city flag is its quarter's colour with a single terrace, the colours of the quarters being the four cords of the knotted accounts; Vavahady guards the East Pass and the Sun Gate pass, and its eastern quarter is black, where the villages bear the heaviest labour service, keeping the mines and the stone fort. The terrace is those thick on both sides of the valley, its green from the national flag. The gold sun belongs to the Son of the Sun and the temple alone.
+    exception: {zh: 黑色不在国旗的颜色里：它是城市旗规则所说结绳记账的四色绳之一。, en: 'Black is not a national colour; it is one of the four cords of the knotted accounts named in the city-flag rules.'}

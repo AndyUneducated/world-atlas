@@ -1,0 +1,444 @@
+# Flag design records (M201): norse. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+#
+# The cities of North Viking Island (div_fbfqv9) and the Viking Islands (div_raat4g), the two territories of the
+# `norse` family. Layers, after each territory's city_rules in world/registry/flag-system.yaml:
+# - North Viking Island: Viking Port flies the original Nordic cross (the territory borrowed it); the old Norse
+#   towns reuse the territory's cross with their own arms in the canton (Lorond Mountain); Lekor keeps its seal;
+#   the Tavrunaq-named towns fly the stepped-diamond border of Tavrulit (div_8c2skk); the old Buckham trading
+#   ports fly banners of arms; the capital and the towns planned after the territory was set up fly the ensign
+#   (territory flag in the canton, badge in a disc), and New City and Skytown later took modern flags in the
+#   territory's deep blue, white and gold.
+# - Viking Islands: the Norse old towns fly banners of arms in red, gold, sea blue and white, Norwegian municipal
+#   style (one or two tinctures and one charge), the capital Longship alone with a gold border; the Tavrunaq-named
+#   towns of the western isles fly the border; the English colonial ports and forts fly the blue ensign with the
+#   territory flag in the canton, and the oldest fort (Fort Calloway) keeps its garrison seal; Warmspring, the
+#   last town founded, has a modern civic flag.
+flags:
+  # ------------------------------------------------------------------ North Viking Island
+  - id: div_m41gwn               # 维京港市 Viking Port, 930
+    era: old
+    pattern: {zh: 北欧十字旗（领地十字的原型）, en: Nordic cross flag (the original of the territory's cross)}
+    flag: {layout: nordic, colors: ['#0F5E4A', '#FFFFFF', '#E9B949']}
+    elements:
+      - {part: field, color: '#0F5E4A', means: {zh: 鲸湾的海水，城市从鲸湾畔的捕鲸站起家, en: 'the water of Whale Bay, where the city began as a whaling station'}, source: {zh: 鲸湾畔的捕鲸站}}
+      - {part: cross edging, color: '#FFFFFF', means: {zh: 格约特斯塔德的维京石垒, en: the Viking stone ramparts of Gjotstad}, source: {zh: 格约特斯塔德的维京石垒}}
+      - {part: cross, color: '#E9B949', means: {zh: 北欧十字，从捕鲸站时代繁荣起来的航运与贸易；领地旗的十字由此借去, en: 'the Nordic cross, the shipping and trade that grew from the whaling station; the territory took its cross from it'}, source: {zh: 领地旗上的北欧十字原本取自维京港市旗}}
+    notes:
+      zh: 墨绿底上一个偏向旗杆、镶白边的金色北欧十字。墨绿是鲸湾的海水，城市从鲸湾畔的捕鲸站起家；白边是格约特斯塔德的维京石垒；金色十字是从捕鲸站时代繁荣起来的航运与贸易。这是全岛最早挂起的十字旗，领地旗上的北欧十字正是从它借去的，老港人至今爱说领地旗是「向我们借的」。
+      en: A gold Nordic cross edged in white, set towards the hoist on dark green. The green is the water of Whale Bay, where the city began as a whaling station; the white edging is the Viking stone ramparts of Gjotstad; the gold cross is the shipping and trade that have flourished since the whaling days. It is the oldest cross flag on the island, and the territory flag borrowed its Nordic cross from it; Old Port people still like to say the territory flag was "borrowed from us".
+    exception: {zh: 墨绿不在领地调色板里。领地的城市规则规定最老的维京语港口用本城自己颜色的十字，并以维京港的墨绿金十字为例；这面旗比领地旗更早，领地旗的十字取自它。, en: 'Dark green is not in the territory palette. The territory''s city rules let the oldest Norse ports fly a cross in their own colours and name Viking Port''s gold cross on dark green as the example; this flag is older than the territory flag, which took its cross from it.'}
+
+  - id: div_yjghe9               # 勒克尔市 Lekor, 1050
+    era: old
+    pattern: {zh: 印章旗（原样保留的旧市印）, en: seal flag (the old town seal kept unchanged)}
+    flag: {layout: seal, colors: ['#F3EEDC', '#2F6B3A', '#F2D27A', '#2F6B3A'], charge: wheat, charge_color: '#F2D27A', outline: '#2F6B3A', legend: art-x-viking}
+    elements:
+      - {part: field, color: '#F3EEDC', means: {zh: 乳业合作社的鲜奶, en: the milk of the dairy cooperatives}, source: {zh: 乳业合作社}}
+      - {part: seal ring and legend, color: '#2F6B3A', means: {zh: 河谷两岸的牧场, en: the pastures along the valleys}, source: {zh: 麦田、油菜田和牧场沿河谷铺开}}
+      - {part: seal centre, color: '#F2D27A', means: {zh: 印心的淡金色与麦穗同色, en: "the pale gold of the seal's centre, the colour of the wheat"}, source: {zh: 全岛最重要的粮仓}}
+      - {part: charge, charge: wheat, color: '#F2D27A', means: {zh: 全岛最重要的粮仓和河谷里的麦田, en: 'the island''s most important granary, the wheat fields of the valleys'}, source: {zh: 全岛最重要的粮仓}}
+    notes:
+      zh: 米白底正中一枚绿色圆形市印，印环上用维京语和英语写着市名，印心是一束金色麦穗。米白是乳业合作社的鲜奶，绿色是河谷两岸的牧场，麦穗是全岛最重要的粮仓。这面旗定于勒克尔还管辖本岛西部和中部大片土地的时候，自由市、西北市、塔夫鲁普库维克和洛龙山相继从它的地界里析出以后，它一直沿用，没有改过一针一线。
+      en: A green round town seal on cream, its ring lettered with the town's name in Viking and English and a sheaf of golden wheat at its centre. The cream is the milk of the dairy cooperatives, the green the pastures along the valleys, and the wheat the island's most important granary. The flag was set when Lekor still governed wide lands in the west and centre of the island; Freedom City, Northwest City, Tavrupukkuvik and Lorond Mountain were later carved out of it, and the flag has been flown ever since without a stitch changed.
+    exception: {zh: 领地的城市规则规定最早的一批（勒克尔）保留印章旗不改：印环上的维京语和英语市名是旧市印原样升上旗杆的文字，米白、绿和淡金也早于领地的调色板。, en: 'The territory''s city rules say the very oldest (Lekor) keep their seal flags unchanged: the legend in Viking and English is the old seal raised to the flagpole as it was, and its cream, green and pale gold are older than the territory palette.'}
+
+  - id: div_8emjne               # 雅利基卢克市 Jaalikiluk, 1180
+    era: old
+    pattern: {zh: 塔夫鲁纳克滚边旗, en: Tavrunaq border flag}
+    inherits: {from: div_8c2skk, element: border}
+    flag: {layout: border, colors: ['#0B3D91', '#FFFFFF', '#0B3D91'], charge: reindeer, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#0B3D91', means: {zh: 穿过平原注入大海的雅利基卢克河，深蓝取自领地旗, en: 'the Jaalikiluk river winding across the plain to the sea, in the territory''s deep blue'}, source: {zh: 一路向北，在这里蜿蜒穿过平原注入大海}}
+      - {part: border band, color: '#FFFFFF', means: {zh: 塔夫鲁利特区旗的阶梯菱形滚边，表明市名来自塔夫鲁纳克语（「风河」）, en: 'the stepped-diamond border of the Tavrulit flag, for a name in Tavrunaq ("wind river")'}, source: div_8c2skk}
+      - {part: border pattern, color: '#0B3D91', means: {zh: 滚边上的阶梯菱形, en: the stepped diamonds of the border}, source: div_8c2skk}
+      - {part: charge, charge: reindeer, color: '#FFFFFF', means: {zh: 在尼尔萨利特过冬的驯鹿群, en: the reindeer wintering at Nirsalit}, source: {zh: 驯鹿的冬季牧场}}
+    notes:
+      zh: 旗杆一侧是白底深蓝纹的塔夫鲁纳克阶梯菱形滚边，其余深蓝色旗面上一头白色驯鹿。滚边取自塔夫鲁利特原住民自治区的区旗，各领地以塔夫鲁纳克语命名的城镇都挂它，市名在塔夫鲁纳克语里正是「风河」；深蓝是穿过平原注入大海的雅利基卢克河，驯鹿是秋天迁往尼尔萨利特冬季牧场的鹿群。牧民说「风走河道，驯鹿走风道」，旗上正是一河一鹿。
+      en: A Tavrunaq stepped-diamond border, deep blue on white, at the hoist, and a white reindeer on the deep blue field. The border comes from the flag of the Tavrulit indigenous region and is flown by every Tavrunaq-named town in the territories; in Tavrunaq the city's name means "wind river". The deep blue is the Jaalikiluk winding across the plain to the sea, and the reindeer the herds that move to the Nirsalit winter pastures each autumn. The herders say "the wind follows the river, the reindeer follow the wind", and the flag shows just a river and a reindeer.
+
+  - id: div_q4d6n6               # 塔夫鲁普库维克市 Tavrupukkuvik, 1290
+    era: old
+    pattern: {zh: 塔夫鲁纳克滚边旗, en: Tavrunaq border flag}
+    inherits: {from: div_8c2skk, element: border}
+    flag: {layout: border, colors: ['#E9B949', '#0B3D91', '#FFFFFF'], charge: sprout, charge_color: '#0B3D91'}
+    elements:
+      - {part: field, color: '#E9B949', means: {zh: 本岛粮食产区里成熟的麦田，金色取自领地旗, en: 'the ripe wheat of the island''s grain land, in the territory''s gold'}, source: {zh: 本岛机械化程度最高的粮食和饲料产区}}
+      - {part: border band, color: '#0B3D91', means: {zh: 塔夫鲁利特区旗的滚边，配上领地的深蓝, en: 'the border of the Tavrulit flag, in the territory''s deep blue'}, source: div_8c2skk}
+      - {part: border pattern, color: '#FFFFFF', means: {zh: 滚边上的阶梯菱形，表明市名来自塔夫鲁纳克语, en: 'the stepped diamonds, for a name in Tavrunaq'}, source: div_8c2skk}
+      - {part: charge, charge: sprout, color: '#0B3D91', means: {zh: 市名「土地生长之处」的本义, en: 'what the name means, "where the land grows"'}, source: {zh: 土地生长之处}}
+    notes:
+      zh: 旗杆一侧是深蓝底白纹的塔夫鲁纳克阶梯菱形滚边，其余金色旗面上一株深蓝色的幼苗。滚边沿用塔夫鲁利特原住民自治区区旗的纹样，表明市名来自塔夫鲁纳克语；金色是本岛机械化程度最高的粮食产区里成熟的麦田，幼苗是市名「土地生长之处」的本义。深蓝和金都取自领地旗，把原住民的纹样和领地连在一起。
+      en: A Tavrunaq stepped-diamond border, white on deep blue, at the hoist, and a deep blue sprout on the gold field. The border follows the flag of the Tavrulit indigenous region and says that the city's name is Tavrunaq; the gold is the ripe wheat of the island's most mechanised grain land, and the sprout is what the name means, "where the land grows". Deep blue and gold both come from the territory flag, joining the native pattern to the territory.
+
+  - id: div_prcxzt               # 洛龙山市 Lorond Mountain, 1310
+    era: old
+    pattern: {zh: 北欧十字加本城纹章（十字左上格放城徽）, en: Nordic cross with the town's arms in the canton}
+    inherits: {from: div_fbfqv9, element: cross}
+    flag: {layout: cross_canton, colors: ['#0B3D91', '#FFFFFF'], charge: fir, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#0B3D91', means: {zh: 领地旗的深蓝，环岛的北方海洋, en: 'the deep blue of the territory flag, the northern sea round the island'}, source: div_fbfqv9}
+      - {part: cross, color: '#FFFFFF', means: {zh: 领地旗的北欧十字（原出维京港），老城以它为框架, en: 'the territory''s Nordic cross (first Viking Port''s), the frame for the old town''s arms'}, source: div_fbfqv9}
+      - {part: charge, charge: fir, color: '#FFFFFF', means: {zh: 洛龙山坡上按配额采伐的云杉林和冷杉林, en: 'the spruce and fir forests of the Lorond slopes, felled by quota'}, source: {zh: 纳帕图克的云杉林和冷杉林在严格的采伐配额下经营}}
+    notes:
+      zh: 深蓝底上一个偏向旗杆的白色北欧十字，左上格里是一棵白色冷杉。十字和深蓝取自领地旗，去掉只属于首府和领地机关的八角星，换上本城的纹章，这是本岛维京老城「十字加本城徽章」的格式。冷杉是洛龙山脉山坡上的云杉林和冷杉林，它们在严格的采伐配额下经营，林业是这座以维京语为母语的山城世代的支柱。
+      en: A white Nordic cross set towards the hoist on deep blue, with a white fir tree in the upper hoist quarter. The cross and the blue come from the territory flag; the eight-pointed star, which belongs to the capital and territorial bodies, gives way to the town's own arms, the island's cross-and-badge pattern for its old Norse towns. The fir is the spruce and fir forest of the Lorond slopes, worked under strict felling quotas; forestry has kept this Viking-speaking mountain town for generations.
+
+  - id: div_da3s38               # 萨科勒市 Sakole, 1420
+    era: middle
+    pattern: {zh: 纹章旗（巴克汉姆语老贸易港）, en: banner of arms (old Buckham trading port)}
+    inherits: {from: div_fbfqv9, element: colours}
+    flag: {layout: banner, colors: ['#0B3D91'], charge: fish_naiant, charge_color: '#E9B949'}
+    elements:
+      - {part: field, color: '#0B3D91', means: {zh: 城区沿岸展开的萨科湾，深蓝取自领地旗, en: 'Sako Bay along which the town spreads, in the territory''s deep blue'}, source: {zh: 萨科勒城区沿萨科湾的狭窄岸地展开}}
+      - {part: charge, charge: fish_naiant, color: '#E9B949', means: {zh: 城市的发祥地萨科渔港和萨科鱼市, en: 'Sako fishing harbour and fish market, where the town began'}, source: {zh: 萨科区是城市的发祥地}}
+    notes:
+      zh: 深蓝旗面上一条横游的金色鱼，是巴克汉姆语老贸易港的纹章旗格式：一色旗面，一件纹章。深蓝是城区沿岸展开的萨科湾，金色的鱼是城市的发祥地萨科渔港和萨科鱼市。萨科勒人把自己的城市叫作「铁与鱼之城」，工厂后来成了全岛最大的工业基地，旗上留下的仍是起家的那条鱼；深蓝和金都是领地旗的颜色。
+      en: A gold fish swimming across deep blue, the banner of arms of the old Buckham trading ports, one charge on a plain field. The blue is Sako Bay, along whose narrow shore the town spreads, and the fish is Sako fishing harbour and fish market, where the town began. Sakole people call their town "the city of iron and fish"; the factories later made it the island's biggest industrial base, but the flag keeps the fish it started from. Deep blue and gold are both colours of the territory flag.
+
+  - id: div_k4hg7b               # 贝克勒自由贸易区 Beckerle, 1460
+    era: middle
+    pattern: {zh: 纹章旗（上下两分、图案互换）, en: 'banner of arms, divided across and counterchanged'}
+    inherits: {from: div_fbfqv9, element: colours}
+    flag: {layout: mirror, colors: ['#FFFFFF', '#0B3D91']}
+    elements:
+      - {part: upper half and reflection, color: '#FFFFFF', means: {zh: 无风时的镜岛和它在水中的倒影, en: Mirror Island and its reflection on a still day}, source: {zh: 海岸外有镜岛}}
+      - {part: lower half and island, color: '#0B3D91', means: {zh: 南端环抱自由贸易区的海，深蓝取自领地旗, en: 'the sea round the southern tip, in the territory''s deep blue'}, source: div_fbfqv9}
+    notes:
+      zh: 上白下深蓝，正中一座深蓝色的小岛，倒映在深蓝的海面上成为白色的倒影，上下颜色互换，倒影里三道细纹是水波。小岛是贝克勒海岸外的镜岛，无风的日子整座岛倒映在水面上；深蓝取自领地旗，是环抱南端的海。这是巴克汉姆语老贸易港的纹章旗格式，一面两分的旗上只放一件图案。
+      en: White over deep blue, with a small deep blue island in the middle reflected white in the deep blue sea below, the colours counterchanged, three fine lines in the reflection for ripples. The island is Mirror Island off the Beckerle coast, which on still days lies doubled on the water; the deep blue, from the territory flag, is the sea round the southern tip. It is the banner of arms of the old Buckham trading ports, a divided field with a single figure.
+
+  - id: div_nbrnfr               # 自由市 Freedom City, 1990 (capital)
+    era: administrative
+    pattern: {zh: 英国殖民地式蓝船旗（方角旗加圆徽）, en: British colonial blue ensign with a badge}
+    inherits: {from: div_fbfqv9, element: canton}
+    flag: {layout: ensign, colors: ['#0B3D91', '#E9B949'], charge: torch, charge_color: '#0B3D91'}
+    elements:
+      - {part: canton, means: {zh: 领地旗，表明城市由领地规划建立, en: 'the territory flag, for a city the territory planned'}, source: div_fbfqv9}
+      - {part: field, color: '#0B3D91', means: {zh: 领地旗的深蓝，领地新建的市以深蓝为底, en: 'the territory''s deep blue, the field of the cities it founded'}, source: div_fbfqv9}
+      - {part: disc, color: '#E9B949', means: {zh: 领地八角星的金色，只有首府可以用, en: 'the gold of the territory''s eight-pointed star, which the capital alone may use'}, source: div_fbfqv9}
+      - {part: charge, charge: torch, color: '#0B3D91', means: {zh: 城中最高的自由塔和领地格言, en: 'Liberty Tower, the tallest building, and the territory''s motto'}, source: {zh: 自由塔是城中最高的建筑}}
+    notes:
+      zh: 深蓝方角旗，左上角是领地旗，右侧一枚金色圆徽，徽上一支深蓝火炬。领地设立后规划的首府和新城都用这种方角旗，像英国殖民地在蓝船旗上加徽章；首府的圆徽与其他城市不同，用的是领地旗八角星的金色。火炬是人民广场边城中最高的自由塔，也是领地格言「自由，平等，博爱」。
+      en: A deep blue ensign with the territory flag in the canton and a gold disc in the fly bearing a deep blue torch. The capital and the cities planned after the territory was set up fly this ensign, as British colonies put their badges on the blue ensign; the capital's disc, unlike the other cities', is gold, after the territory's eight-pointed star. The torch is Liberty Tower on People's Square, the tallest building in the city, and the territory's motto of liberty, equality and fraternity.
+
+  - id: div_0yef9a               # 西北市 Northwest City, 1990
+    era: new
+    pattern: {zh: 英国殖民地式蓝船旗（方角旗加圆徽）, en: British colonial blue ensign with a badge}
+    inherits: {from: div_fbfqv9, element: canton}
+    flag: {layout: ensign, colors: ['#0B3D91', '#FFFFFF'], charge: star_cluster, charge_color: '#0B3D91'}
+    elements:
+      - {part: canton, means: {zh: 领地旗，表明城市由领地规划建立, en: 'the territory flag, for a city the territory planned'}, source: div_fbfqv9}
+      - {part: field, color: '#0B3D91', means: {zh: 领地旗的深蓝，领地新建的市以深蓝为底, en: 'the territory''s deep blue, the field of the cities it founded'}, source: div_fbfqv9}
+      - {part: disc, color: '#FFFFFF', means: {zh: 放本市图案的白色圆徽, en: the white disc that carries the city's device}, source: div_fbfqv9}
+      - {part: charge, charge: star_cluster, color: '#0B3D91', means: {zh: 望星天文台向市民开放的星空, en: the night sky Wangxing Observatory opens to the public}, source: {zh: 看月面环形山和星团}}
+    notes:
+      zh: 深蓝方角旗，左上角是领地旗，右侧白色圆徽里是一团深蓝色的星。领地设立后从勒克尔析出的科研城市沿用这种方角旗；星团是城里格外珍惜的夜空：冬天晴朗的新月之夜，路灯统一调暗，望星天文台向市民开放，排队看月面环形山和星团的人里一半是孩子。深蓝与白都取自领地旗。
+      en: A deep blue ensign with the territory flag in the canton and a cluster of deep blue stars in a white disc in the fly. The research city carved out of Lekor after the territory was set up keeps this ensign; the star cluster is the night sky the city guards so carefully, when on clear new-moon nights in winter the street lights are dimmed and Wangxing Observatory opens to the public, half of those queuing to see the craters and star clusters children. The deep blue and white come from the territory flag.
+
+  - id: div_rdypg7               # 马斯林山市 Maslin Mountain, 1991
+    era: new
+    pattern: {zh: 英国殖民地式蓝船旗（方角旗加圆徽）, en: British colonial blue ensign with a badge}
+    inherits: {from: div_fbfqv9, element: canton}
+    flag: {layout: ensign, colors: ['#0B3D91', '#FFFFFF'], charge: peaks, charge_color: '#0B3D91'}
+    elements:
+      - {part: canton, means: {zh: 领地旗，表明城市由领地规划建立, en: 'the territory flag, for a city the territory planned'}, source: div_fbfqv9}
+      - {part: field, color: '#0B3D91', means: {zh: 领地旗的深蓝，领地新建的市以深蓝为底, en: 'the territory''s deep blue, the field of the cities it founded'}, source: div_fbfqv9}
+      - {part: disc, color: '#FFFFFF', means: {zh: 放本市图案的白色圆徽, en: the white disc that carries the city's device}, source: div_fbfqv9}
+      - {part: charge, charge: peaks, color: '#0B3D91', means: {zh: 三面环抱城市的马斯林雪峰, en: the snow peaks of the Maslin range round three sides of the city}, source: {zh: 三面被马斯林山脉的雪峰环绕}}
+    notes:
+      zh: 深蓝方角旗，左上角是领地旗，右侧白色圆徽里是深蓝色的群峰。领地设立后规划的航天和军事城市都用这种方角旗；群峰是三面环抱城市的马斯林山脉雪峰，只有东面是通向海岸的平地，蒂鲁尤阿克峰和霍尔沃思峰的峰顶还设着观测站。深蓝与白都取自领地旗，阅兵日和发射日山里的营地都升起它。
+      en: A deep blue ensign with the territory flag in the canton and deep blue peaks in a white disc in the fly. The space and military cities planned after the territory was set up fly this ensign; the peaks are the snowy Maslin range that closes round the city on three sides, open only to the coastal plain in the east, with observing stations on the summits of Tirrujuaq and Holworth. The deep blue and white come from the territory flag; it is raised over the mountain camps on parade and launch days.
+
+  - id: div_k4s990               # 新城市 New City, 1993
+    era: new
+    pattern: {zh: 现代几何旗, en: modern geometric flag}
+    inherits: {from: div_fbfqv9, element: colours}
+    flag: {layout: quartered, colors: ['#0B3D91', '#FFFFFF', '#FFFFFF', '#0B3D91', '#E9B949']}
+    elements:
+      - {part: first and fourth quarters, color: '#0B3D91', means: {zh: 按统一规划一次建成的街区，深蓝取自领地旗, en: 'the districts built to one plan, in the territory''s deep blue'}, source: {zh: 全市按照统一规划建设}}
+      - {part: second and third quarters, color: '#FFFFFF', means: {zh: 同步配套的学校、医院和公园, en: 'the schools, hospitals and parks built with them'}, source: {zh: 高层住宅、学校、医院、公园和轨道交通同步配套}}
+      - {part: disc, color: '#E9B949', means: {zh: 新市中心中苑区，金色取自领地旗, en: 'Zhongyuan, the new city centre, in the territory''s gold'}, source: {zh: 中苑区是从青坪区析出的新市中心}}
+    notes:
+      zh: 深蓝和白四格交错，正中一枚金色圆盘，没有别的图案。四格是按统一规划一次建成的街区，高层住宅、学校、医院、公园和轨道交通同步配套；金色圆盘是从青坪区析出的新市中心中苑区。新城由领地规划兴建，起初挂方角旗，后来改用这面现代旗，仍保留领地旗的深蓝、白和金作为来历。
+      en: Quarters of deep blue and white with a plain gold disc at the centre and no other device. The quarters are the districts built at one go to a single plan, flats, schools, hospitals, parks and rail laid out together; the gold disc is Zhongyuan, the new city centre carved out of Qingping. New City was planned by the territory and first flew the ensign; its later modern flag keeps the territory's deep blue, white and gold as a sign of where it came from.
+
+  - id: div_ygk521               # 天城市 Skytown, 1995
+    era: new
+    pattern: {zh: 现代几何旗, en: modern geometric flag}
+    inherits: {from: div_fbfqv9, element: colours}
+    flag: {layout: base_wave, colors: ['#0B3D91', '#FFFFFF', '#E9B949'], charge: mountain, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#0B3D91', means: {zh: 柳萨湾上的天空和海，深蓝取自领地旗, en: 'the sky and sea over Liusa Bay, in the territory''s deep blue'}, source: div_fbfqv9}
+      - {part: wave, color: '#FFFFFF', means: {zh: 柳萨湾的浪, en: the surf of Liusa Bay}, source: {zh: 天台山、柳萨湾和绵长的沙滩}}
+      - {part: second wave, color: '#E9B949', means: {zh: 全岛最好的海滩银滩，金色取自领地旗, en: 'Silver Beach, the best beach on the island, in the territory''s gold'}, source: {zh: 银滩区拥有全岛最好的海滩}}
+      - {part: charge, charge: mountain, color: '#FFFFFF', means: {zh: 全市最高点天台山, en: 'Mount Tiantai, the city''s highest point'}, source: {zh: 天台山海拔 1723 米}}
+    notes:
+      zh: 深蓝旗面下方是一道白浪和一道金色波浪，上方一座白色的山。白山是全市最高的天台山，雨后从山顶望柳萨湾常能看到横跨海湾的彩虹；白浪是柳萨湾，金色波浪是全岛最好的海滩银滩。天城是领地设立后析出的度假城市，起初挂方角旗，后来改用这面现代旗，保留了领地的深蓝、白和金。
+      en: A white wave and a gold wave across the foot of a deep blue field, with a white mountain above. The mountain is Mount Tiantai, the city's highest point, from which a rainbow is often seen across Liusa Bay after rain; the white wave is Liusa Bay and the gold one Silver Beach, the best beach on the island. Skytown is a resort city carved out after the territory was set up; it first flew the ensign and its later modern flag keeps the territory's deep blue, white and gold.
+
+  # ------------------------------------------------------------------ Viking Islands
+  - id: div_3cvg2q               # 长船市 Longship, 860 (capital)
+    era: old
+    pattern: {zh: 纹章旗（首府独享金边）, en: banner of arms with the capital's gold border}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: banner, colors: ['#B22234', '#F2C14E'], division: bordure, charge: prow, charge_color: '#F2C14E'}
+    elements:
+      - {part: field, color: '#B22234', means: {zh: 领地旗上维京时代的红色旗色, en: 'the Viking-age red of the territory flag'}, source: div_raat4g}
+      - {part: bordure, color: '#F2C14E', means: {zh: 首府的金边，群岛各市中只有长船镶边, en: 'the capital''s gold border, which no other island city may bear'}, source: div_raat4g}
+      - {part: charge, charge: prow, color: '#F2C14E', means: {zh: 城市所在的维京时代长船港和城名里的长船, en: 'the Viking-age longship harbour the city stands on, and the longship of its name'}, source: {zh: 建在长船岛东北部维京时代的长船港上}}
+    notes:
+      zh: 红底镶金边，正中一只金色的龙头船首。城市建在维京时代的长船港上，龙头船首讲的是城名和城市的起源，也呼应领地旗上的金色长船；红与金是领地旗上维京时代的旗色，金边是首府的标志，群岛各市的旗中只有长船镶边。石砌古城和汇金湾畔的玻璃塔楼都挂这面旗，「一半古一半新」的城市共用一面最老的旗。
+      en: Red with a gold border, and a gold dragon prow at the centre. The city stands on the Viking-age longship harbour; the prow tells of its name and its beginnings and answers the gold longship of the territory flag. Red and gold are the Viking-age colours of the territory flag, and the gold border marks the capital, the only city in the islands whose flag is bordered. The stone old town and the glass towers of Huijin Bay both fly it, one old flag for a city "half old, half new".
+
+  - id: div_er5g6j               # 斯蒂尔维克市 Styrvik, 980
+    era: old
+    pattern: {zh: 纹章旗（斜十字）, en: 'banner of arms, a saltire'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: saltire, colors: ['#1B4F9C', '#F2C14E'], charge: rudder, charge_color: '#1B4F9C', outline: '#F2C14E'}
+    elements:
+      - {part: field, color: '#1B4F9C', means: {zh: 长船、暖泉与阿夫琳港三岛之间的水道, en: 'the channels between Longship, Warmspring and Aveline'}, source: {zh: 扼守长船、暖泉与阿夫琳港三岛之间的水道}}
+      - {part: saltire and disc, color: '#F2C14E', means: {zh: 水上交通和公路交通交汇的十字路口，金色取自领地旗的长船, en: 'the crossroads of sea and road traffic, in the gold of the territory''s longship'}, source: {zh: 交汇的十字路口}}
+      - {part: charge, charge: rudder, color: '#1B4F9C', means: {zh: 城名「舵湾」，城市坐在长船岛「船尾」的舵位上, en: 'the name "rudder bay", the city sitting at the steering place of Longship Island''s stern'}, source: {zh: 舵湾}}
+    notes:
+      zh: 海蓝底上一道金色斜十字贯通四角，交点处的金色圆盘里是一支海蓝色的维京舵。城名在维京语里意为「舵湾」，城市坐在长船岛「船尾」的舵位上；海蓝是长船、暖泉与阿夫琳港三岛之间的水道，斜十字是水上交通和公路交通在这里交汇的十字路口。蓝与金是群岛老城纹章旗最常见的两色。
+      en: A gold saltire running corner to corner on sea blue, with a sea blue Viking steering oar on a gold disc where its arms cross. The name means "rudder bay" in Viking, for the city sits at the steering place of Longship Island's "stern"; the blue is the channels between Longship, Warmspring and Aveline, and the saltire the crossroads where sea and road traffic meet here. Blue and gold are the commonest pair on the islands' old banners of arms.
+
+  - id: div_ewqq3p               # 萨尔塔维克市 Saltavik, 1000
+    era: old
+    pattern: {zh: 纹章旗（棋盘格）, en: 'banner of arms, chequy'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: checky, colors: ['#1B4F9C', '#FFFFFF'], charge: salt, charge_color: '#FFFFFF'}
+    elements:
+      - {part: blue squares and disc, color: '#1B4F9C', means: {zh: 引进盐田的海水, en: the sea water let into the salt pans}, source: {zh: 因海湾里成片的盐田而得名}}
+      - {part: white squares, color: '#FFFFFF', means: {zh: 盐田里晒出的盐, en: the salt dried in the pans}, source: {zh: 晴天里白花花的盐田晃得人睁不开眼}}
+      - {part: charge, charge: salt, color: '#FFFFFF', means: {zh: 自维京时代起用日晒和熬煮法生产的海盐, en: 'the sea salt made by sun and boiling since Viking times'}, source: {zh: 自维京时代起就以日晒和熬煮法生产海盐}}
+    notes:
+      zh: 海蓝与白相间的棋盘格铺满旗面，正中海蓝圆盘上是白色盐晶。城名在维京语里意为「盐湾」：棋盘格是湾边一格一格的盐田，海蓝是引进来的海水，白是晒出的盐；盐晶是自维京时代起用日晒和熬煮法生产的海盐，萨尔塔维克海盐至今是群岛最有名的特产之一。
+      en: A chequer of sea blue and white over the whole field, with white salt crystals on a sea blue disc at the centre. The name means "salt bay" in Viking; the chequer is the salt pans laid out square by square along the bay, the blue the sea water let in and the white the salt it leaves; the crystals are the sea salt made by sun and by boiling since Viking times, which is still among the islands' best-known products.
+
+  - id: div_33vctd               # 谢尔海姆市 Kjølheim, 1040
+    era: old
+    pattern: {zh: 纹章旗（尖三角分割）, en: 'banner of arms, a pile'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: banner, colors: ['#B22234', '#F2C14E'], division: pile}
+    elements:
+      - {part: field, color: '#B22234', means: {zh: 领地旗上维京时代的红色旗色, en: 'the Viking-age red of the territory flag'}, source: div_raat4g}
+      - {part: pile, color: '#F2C14E', means: {zh: 形如长船龙骨的谢尔海姆山，金色取自领地旗的长船, en: 'Mount Kjølheim, shaped like a longship''s keel, in the gold of the territory''s longship'}, source: {zh: 因形如长船的龙骨而得名}}
+    notes:
+      zh: 红底上一座从旗底升起、几乎抵到上缘的金色三角。谢尔海姆在维京语里意为「龙骨之乡」，金色三角是形如长船龙骨的谢尔海姆山，金色也是领地旗上那艘长船的颜色；红是维京时代的旗色。全旗没有别的图案，只靠一刀分割，是群岛最简洁的市旗之一。
+      en: A gold triangle rising from the foot of a red field almost to its top edge. Kjølheim means "home of the keel" in Viking; the triangle is Mount Kjølheim, shaped like the keel of a longship, and its gold is the colour of the longship on the territory flag; the red is the Viking-age colour. There is no other device, only one cut across the field, and it is one of the simplest city flags in the islands.
+
+  - id: div_0770jy               # 莫塞市 Måsey, 1080
+    era: old
+    pattern: {zh: 纹章旗（波浪底）, en: 'banner of arms, with a wavy base'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: base_wave, colors: ['#B22234', '#1B4F9C', '#FFFFFF'], charge: gull, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#B22234', means: {zh: 群岛维京老城旗上最常见的红底, en: 'the red field commonest on the islands'' old Norse town flags'}, source: div_raat4g}
+      - {part: wave, color: '#1B4F9C', means: {zh: 宽阔的莫斯维克湾, en: the wide water of Mosvik Bay}, source: {zh: 莫斯维克湾水面宽阔、海滩洁白}}
+      - {part: second wave, color: '#FFFFFF', means: {zh: 湾边洁白的海滩, en: the white beaches of the bay}, source: {zh: 莫斯维克湾水面宽阔、海滩洁白}}
+      - {part: charge, charge: gull, color: '#FFFFFF', means: {zh: 城名「鸥岛」，湾上成群的银鸥, en: 'the name "gull island", the herring gulls of the bay'}, source: {zh: 成群的银鸥}}
+    notes:
+      zh: 红底，旗底一道海蓝波浪和一道白色波浪，上方一只展翅的白色海鸥。莫塞在维京语里意为「鸥岛」，城市因莫斯维克湾上成群的银鸥得名；海蓝波浪是宽阔的湾水，白色波浪是湾边洁白的海滩，红是群岛维京老城旗上最常见的底色。夏天湾上的银鸥胆子大得惊人，本地人说它们才是这座「鸥岛」真正的主人。
+      en: Red with a sea blue wave and a white wave across the foot, and a white gull with spread wings above them. Måsey means "gull island" in Viking, named for the herring gulls that crowd Mosvik Bay; the blue wave is the wide water of the bay, the white wave its white beaches, and the red the commonest field on the islands' old Norse town flags. The gulls are astonishingly bold, and locals say they are the true masters of "gull island".
+
+  - id: div_x20mfy               # 弗洛德维克市 Flodvik, 1100
+    era: old
+    pattern: {zh: 纹章旗（波纹横条）, en: 'banner of arms, wavy bars'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: wavy_bars, colors: ['#1B4F9C', '#FFFFFF'], count: 2, charge: wheel, charge_color: '#F2C14E'}
+    elements:
+      - {part: field, color: '#1B4F9C', means: {zh: 在这里收窄的阿克斯海峡, en: 'the Akkers Strait, which narrows here'}, source: {zh: 阿克斯海峡在这里收窄}}
+      - {part: wavy bars, color: '#FFFFFF', means: {zh: 每天两次的涨落潮, en: the two tides of every day}, source: {zh: 利用每天两次的涨落潮发电}}
+      - {part: charge, charge: wheel, color: '#F2C14E', means: {zh: 横跨湾口、用潮水发电的潮汐电站, en: 'the tidal power station across the bay mouth'}, source: {zh: 弗洛德维克潮汐电站横跨海湾口}}
+    notes:
+      zh: 海蓝底下半部两道白色波浪，上方一只金色的轮子。弗洛德维克在维京语里是「潮湾」：海蓝是在这里收窄、潮差大的阿克斯海峡，两道波浪是每天两次的涨潮和退潮，轮子是横跨湾口、用潮水发电的潮汐电站，也是城里最引以为傲的工程。金与蓝是群岛老城纹章旗最常见的颜色。
+      en: Two white waves across the lower half of a sea blue field, with a gold wheel above them. Flodvik means "tide bay" in Viking; the blue is the Akkers Strait, narrowing here with a great tidal range, the two waves are the two tides of every day, and the wheel is the tidal power station across the bay mouth, the work the town is proudest of. Gold and blue are the commonest colours of the islands' old banners of arms.
+
+  - id: div_3zqdra               # 托克维克市 Tåkevik, 1120
+    era: old
+    pattern: {zh: 纹章旗（中宽横条）, en: 'banner of arms, a broad fess'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: wide_center, colors: ['#FFFFFF', '#1B4F9C', '#FFFFFF'], charge: fish_naiant, charge_color: '#F2C14E'}
+    elements:
+      - {part: upper and lower bands, color: '#FFFFFF', means: {zh: 西风在锚链山前凝成、压在海湾上的浓雾, en: 'the fog the west wind forms against the Anchor Chain hills, lying on the bay'}, source: {zh: 在锚链山前凝成浓雾}}
+      - {part: middle band, color: '#1B4F9C', means: {zh: 雾中的托克维克湾, en: Tåkevik Bay inside the fog}, source: {zh: 托克维克湾是城市的门户}}
+      - {part: charge, charge: fish_naiant, color: '#F2C14E', means: {zh: 峡湾里网箱养殖的鲑鱼, en: the salmon raised in pens in the fjords}, source: {zh: 峡湾里的网箱养殖鲑鱼和贻贝}}
+    notes:
+      zh: 上下两道白色窄带夹着一道宽阔的海蓝带，海蓝带靠旗杆一侧是一条金色鲑鱼。托克维克在维京语里是「雾湾」：两道白带是西风在锚链山前凝成、压在海面上的浓雾，海蓝是雾中的托克维克湾，鲑鱼是峡湾里网箱养殖的鲑鱼，也是渔家厨房的主角。本地人说「白雾晴，灰雾雨」，旗上画的是晴天的雾。
+      en: A broad sea blue band between two narrow white ones, with a gold salmon towards the hoist on the blue. Tåkevik means "fog bay" in Viking; the white bands are the fog the west wind forms against the Anchor Chain hills and lays on the sea, the blue is Tåkevik Bay inside it, and the salmon is the fish raised in pens in the fjords, the mainstay of the fishing families' kitchens. Locals say "white fog, fair; grey fog, rain", and the flag shows the fair-weather fog.
+
+  - id: div_zg05xa               # 阿克斯维克市 Akkersvik, 1150
+    era: old
+    pattern: {zh: 纹章旗（一色旗面一件纹章）, en: 'banner of arms, one charge on a plain field'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: banner, colors: ['#1B4F9C'], charge: anchor, charge_color: '#F2C14E'}
+    elements:
+      - {part: field, color: '#1B4F9C', means: {zh: 水深浪静的阿克斯维克湾, en: 'Akkersvik Bay, deep and sheltered'}, source: {zh: 港湾水深浪静}}
+      - {part: charge, charge: anchor, color: '#F2C14E', means: {zh: 城名「锚湾」，形如船锚的阿克斯岛, en: 'the name "anchor bay", and Akkers Island shaped like an anchor'}, source: {zh: 因阿克斯岛形如船锚}}
+    notes:
+      zh: 海蓝旗面正中一只金色铁锚。阿克斯维克在维京语里意为「锚湾」，阿克斯岛形如船锚，城市就坐落在两只锚爪之间的阿克斯维克湾里；海蓝是水深浪静、自古就是群岛最好避风港的湾水，铁锚是城名，也是群岛最大的集装箱港和造船基地。老城人家的门环、链城区的路灯杆和本地足球队的队徽上都是这只锚。
+      en: A gold anchor in the middle of a sea blue field. Akkersvik means "anchor bay" in Viking; Akkers Island is shaped like an anchor and the city lies in Akkersvik Bay between its two flukes. The blue is the deep, calm water of the bay, the best harbour of refuge in the islands since early times, and the anchor is the name and the islands' biggest container port and shipyards. The same anchor is on the door knockers of the old town, the lamp posts of Chain Town and the local football club's badge.
+
+  - id: div_6930nk               # 克莱特斯塔德市 Klettstad, 1160
+    era: old
+    pattern: {zh: 纹章旗（一色旗面一件纹章）, en: 'banner of arms, one charge on a plain field'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: banner, colors: ['#B22234'], charge: basalt, charge_color: '#F2C14E'}
+    elements:
+      - {part: field, color: '#B22234', means: {zh: 维京时代的红色，也是孩子们收集的红色火山渣, en: 'the Viking-age red, and the red volcanic slag the children collect'}, source: {zh: 满是气孔的红色火山渣}}
+      - {part: charge, charge: basalt, color: '#F2C14E', means: {zh: 港口所在的玄武岩台地和海崖，城名「岩城」, en: 'the basalt terraces and sea cliffs the port is built on; the name "rock town"'}, source: {zh: 熔岩在西岸冷却成玄武岩台地和海崖}}
+    notes:
+      zh: 红底正中一组高低不齐的金色玄武岩柱。克莱特斯塔德在维京语里意为「岩城」，暖泉火山的熔岩在西岸冷却成玄武岩台地和海崖，港口就建在台地边的深水湾里，房子的墙基也是整块的玄武岩柱；红是维京时代的旗色，也是本地孩子争相收集的红色火山渣。红与金是群岛老城纹章旗最常见的两色。
+      en: A cluster of gold basalt columns of uneven height in the middle of a red field. Klettstad means "rock town" in Viking; the lava of the Warmspring volcano cooled on the west coast into basalt terraces and sea cliffs, the port lies in the deep bay at their edge, and house walls stand on whole basalt columns. The red is the Viking-age colour and also the red volcanic slag the local children love to collect. Red and gold are the commonest pair on the islands' old banners of arms.
+
+  - id: div_esaav7               # 西格拉维克市 Siglavik, 1190
+    era: old
+    pattern: {zh: 纹章旗（中宽竖条）, en: 'banner of arms, a pale'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: pale, colors: ['#1B4F9C', '#F2C14E', '#1B4F9C'], charge: pine, charge_color: '#1B4F9C'}
+    elements:
+      - {part: sides, color: '#1B4F9C', means: {zh: 西格利岛两侧的海面, en: 'the sea on either side of Sigli Island'}, source: {zh: 坐落在暖泉岛与阿夫琳岛之间的海面上}}
+      - {part: pale, color: '#F2C14E', means: {zh: 笔直高大的松木，过去的造船桅杆，城名「桅湾」, en: 'the tall straight pine, once ships'' masts; the name "mast bay"'}, source: {zh: 岛上长满笔直高大的松树}}
+      - {part: charge, charge: pine, color: '#1B4F9C', means: {zh: 岛上最高、留作航标的「老桅杆」, en: 'the "Old Mast", the tallest pine, left standing as a seamark'}, source: {zh: 老桅杆}}
+    notes:
+      zh: 海蓝、金、海蓝三道竖条，中间的金条加宽，金条上一棵海蓝色的松树。西格利岛长满笔直高大的松树，过去是造船桅杆的上等材料，岛名和市名在维京语里意为「桅岛」和「桅湾」：金条就是一根桅杆，两侧海蓝是岛两边的海；松树是岛上最高、造船的人舍不得砍、留给进出海峡的船当航标的「老桅杆」。
+      en: Upright bands of sea blue, gold and sea blue, the gold one twice as wide and bearing a sea blue pine. Sigli Island is covered in tall straight pines, once the best timber for ships' masts, and its name and the city's mean "mast island" and "mast bay" in Viking; the gold band is a mast and the blue the sea on either side of the island. The pine is the "Old Mast", the tallest tree on the island, which the shipwrights would not fell and left as a seamark for ships in the strait.
+
+  - id: div_bbmwea               # 富鲁海姆市 Furuheim, 1200
+    era: old
+    pattern: {zh: 纹章旗（一色旗面一件纹章）, en: 'banner of arms, one charge on a plain field'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: banner, colors: ['#F2C14E'], charge: pine, charge_color: '#B22234'}
+    elements:
+      - {part: field, color: '#F2C14E', means: {zh: 松脂熬成的松焦油和满城的松香, en: 'the pine tar boiled from resin, and the scent of pine all over town'}, source: {zh: 林场世代传着熬松焦油的手艺}}
+      - {part: charge, charge: pine, color: '#B22234', means: {zh: 市树赤松，城名「松林之乡」的来历, en: 'the city tree, the red pine, which gives the name "home of the pine forest"'}, source: {zh: 市树赤松是城名「松林之乡」的来历}}
+    notes:
+      zh: 金色旗面正中一棵红色的松树。富鲁海姆在维京语里意为「松林之乡」，红松就是市树赤松，城名正是从它来的；金色是林场世代熬制的松焦油，过去用来涂船底防腐，本地人说住久了连晒干的衣服都带着松香。红与金是领地旗上维京时代的旗色，也是群岛老城纹章旗最常见的两色。
+      en: A red pine tree in the middle of a gold field. Furuheim means "home of the pine forest" in Viking, and the red pine is the city tree, the Scots pine the name comes from; the gold is the pine tar the forest families have boiled for generations, once used to keep ships' bottoms from rotting; locals say that after a while even the washing smells of pine. Red and gold are the Viking-age colours of the territory flag and the commonest pair on the islands' old banners of arms.
+
+  - id: div_4vcskg               # 乌利克尤阿克市 Ulikjuaq, 1220
+    era: old
+    pattern: {zh: 塔夫鲁纳克滚边旗, en: Tavrunaq border flag}
+    inherits: {from: div_8c2skk, element: border}
+    flag: {layout: border, colors: ['#1B4F9C', '#FFFFFF', '#1B4F9C'], charge: fish, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1B4F9C', means: {zh: 岛周围鳕鱼产卵的冷水海域, en: 'the cold waters round the island where the cod spawn'}, source: {zh: 周围的冷水海域是鳕鱼的产卵场}}
+      - {part: border band, color: '#FFFFFF', means: {zh: 塔夫鲁利特区旗的滚边，配上象牙般白的风干鳕鱼的颜色, en: 'the border of the Tavrulit flag, in the ivory white of dried cod'}, source: div_8c2skk}
+      - {part: border pattern, color: '#1B4F9C', means: {zh: 滚边上的阶梯菱形，表明市名来自塔夫鲁纳克语（「大鱼」）, en: 'the stepped diamonds, for a name in Tavrunaq ("big fish")'}, source: div_8c2skk}
+      - {part: charge, charge: fish, color: '#FFFFFF', means: {zh: 群岛最著名的特产风干鳕鱼, en: 'stockfish, the islands'' best-known product'}, source: {zh: 制成群岛最著名的特产风干鳕鱼}}
+    notes:
+      zh: 旗杆一侧是白底海蓝纹的塔夫鲁纳克阶梯菱形滚边，其余海蓝色旗面上一条白色鳕鱼。滚边取自塔夫鲁利特原住民自治区的区旗，市名在塔夫鲁纳克语里是「大鱼」；海蓝是岛周围鳕鱼产卵的冷水海域，白鱼是群岛最著名的特产风干鳕鱼，滚边的白也是鱼干在冷风里晒成的象牙白。岛上人说「风越冷，鱼越白」。
+      en: A Tavrunaq stepped-diamond border, sea blue on white, at the hoist, and a white cod on the sea blue field. The border comes from the flag of the Tavrulit indigenous region, and the city's name means "big fish" in Tavrunaq; the blue is the cold water round the island where the cod spawn, the white fish is stockfish, the islands' best-known product, and the white of the border is the ivory the fish turn as they dry in the cold wind. Islanders say "the colder the wind, the whiter the fish".
+
+  - id: div_87ygkn               # 乌维克库特市 Uviqkut, 1250
+    era: old
+    pattern: {zh: 塔夫鲁纳克滚边旗, en: Tavrunaq border flag}
+    inherits: {from: div_8c2skk, element: border}
+    flag: {layout: border, colors: ['#FFFFFF', '#1B4F9C', '#FFFFFF'], charge: whaletail, charge_color: '#1B4F9C'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 外岛风大浪急的浪花, en: 'the surf of the stormy outer isles'}, source: {zh: 乌维克库特风大浪急、天高海阔}}
+      - {part: border band, color: '#1B4F9C', means: {zh: 塔夫鲁利特区旗的滚边，配上乌维克库特海峡的海蓝, en: 'the border of the Tavrulit flag, in the sea blue of the Uviqkut Strait'}, source: div_8c2skk}
+      - {part: border pattern, color: '#FFFFFF', means: {zh: 滚边上的阶梯菱形，表明市名来自塔夫鲁纳克语（「岛」）, en: 'the stepped diamonds, for a name in Tavrunaq ("island")'}, source: div_8c2skk}
+      - {part: charge, charge: whaletail, color: '#1B4F9C', means: {zh: 夏季经过乌维克库特海峡和观鲸湾的鲸, en: 'the whales that pass through the strait and Whale-watching Bay in summer'}, source: {zh: 座头鲸、虎鲸和小须鲸夏季洄游的通道}}
+    notes:
+      zh: 旗杆一侧是海蓝底白纹的塔夫鲁纳克阶梯菱形滚边，其余白色旗面上一条海蓝色的鲸尾。滚边取自塔夫鲁利特原住民自治区的区旗，市名在塔夫鲁纳克语里就是「岛」；白色是外岛风大浪急的浪花，鲸尾是夏天经过乌维克库特海峡和观鲸湾的座头鲸、虎鲸和小须鲸。它与邻近乌利克尤阿克的旗颜色互换，两座外岛城镇像一对。
+      en: A Tavrunaq stepped-diamond border, white on sea blue, at the hoist, and a sea blue whale's tail on the white field. The border comes from the flag of the Tavrulit indigenous region, and the city's name simply means "island" in Tavrunaq; the white is the surf of the stormy outer isles, and the tail the humpbacks, orcas and minkes that pass through the Uviqkut Strait and Whale-watching Bay each summer. Its colours are the reverse of neighbouring Ulikjuaq's, a pair of outer-isle towns.
+
+  - id: div_x22naa               # 阿夫琳港市 Port Aveline, 1652
+    era: colonial
+    pattern: {zh: 英国殖民地式蓝船旗（方角旗加圆徽）, en: British colonial blue ensign with a badge}
+    inherits: {from: div_raat4g, element: canton}
+    flag: {layout: ensign, colors: ['#1B4F9C', '#FFFFFF'], charge: boat, charge_color: '#B22234'}
+    elements:
+      - {part: canton, means: {zh: 领地旗，殖民时代英语港口的格式, en: 'the territory flag, the form of the English ports of the colonial era'}, source: div_raat4g}
+      - {part: field, color: '#1B4F9C', means: {zh: 殖民港口方角旗的海蓝旗面, en: 'the sea blue field of the colonial ports'' ensign'}, source: div_raat4g}
+      - {part: disc, color: '#FFFFFF', means: {zh: 放本市图案的白色圆徽, en: the white disc that carries the city's device}, source: div_raat4g}
+      - {part: charge, charge: boat, color: '#B22234', means: {zh: 最先在这里靠岸、城市得名的商船「阿夫琳号」, en: 'the merchant ship Aveline, first to land here, which named the town'}, source: {zh: 商船「阿夫琳号」}}
+    notes:
+      zh: 群岛方角旗：海蓝底，左上角是领地旗，右侧白色圆徽里是一艘红色的帆船。殖民时代以船长、家族和圣人命名的英语港口和要塞都用这种格式，是英国殖民地船旗的直系后代。帆船是最先在这里靠岸、城市因它得名的商船「阿夫琳号」，它的木雕船首像至今立在帆城的广场上。
+      en: The islands' ensign; sea blue with the territory flag in the canton and a red sailing ship in a white disc in the fly. The English ports and forts of the colonial era named after captains, families and saints all fly this form, a direct descendant of the British colonial ensigns. The ship is the merchantman Aveline, first to land here and the town's namesake, whose carved figurehead still stands in the square of Sail Town.
+
+  - id: div_qy1rtm               # 卡洛韦堡市 Fort Calloway, 1668
+    era: colonial
+    pattern: {zh: 印章旗（要塞驻军的公章）, en: seal flag (the garrison seal)}
+    flag: {layout: seal, colors: ['#1B2F5E', '#F2C14E', '#1B2F5E', '#FFFFFF'], charge: castle, charge_color: '#1B2F5E', outline: '#FFFFFF'}
+    elements:
+      - {part: field and legend, color: '#1B2F5E', means: {zh: 驻军公章的墨蓝, en: 'the dark blue ink of the garrison seal'}, source: {zh: 城市则得名于扼守山路的一座古老石堡}}
+      - {part: seal ring, color: '#F2C14E', means: {zh: 公章的金环，金色同领地旗的长船, en: 'the gold ring of the seal, the gold of the territory''s longship'}, source: div_raat4g}
+      - {part: seal centre, color: '#FFFFFF', means: {zh: 印心的白底, en: the white centre of the seal}, source: div_raat4g}
+      - {part: charge, charge: castle, color: '#1B2F5E', means: {zh: 扼守卡洛韦岭山路、城市得名的古老石堡, en: 'the old stone fort guarding the Calloway ridge road, which named the town'}, source: {zh: 扼守山路的一座古老石堡}}
+    notes:
+      zh: 墨蓝底正中一枚金色圆印，印环上写着英语城名，白色印心里是一座墨蓝色的城堡。城市得名于扼守卡洛韦岭山路的一座古老石堡，石堡的厚墙上至今留着射击孔；这枚印是要塞时代驻军的公章，后来原样升上旗杆，是群岛最老的要塞旗，所以没有改成方角旗。
+      en: A gold round seal on dark blue, its ring lettered with the town's English name and a dark blue castle in its white centre. The town is named after the old stone fort guarding the road over the Calloway ridge, its thick walls still pierced with loopholes; the seal is the garrison's seal from the days of the fort, raised to the flagpole as it was, and as the oldest fort flag in the islands it was never turned into an ensign.
+    exception: {zh: 领地的城市规则规定最古老的要塞保留驻军的印章旗（卡洛韦堡）：印环上的英语城名是旧公章原样升上旗杆的文字，墨蓝是公章原来的颜色，比领地调色板早。, en: 'The territory''s city rules say the oldest fort keeps its garrison seal (Fort Calloway): the English name on the ring is the old seal raised to the flagpole as it was, and its dark blue is the seal''s own colour, older than the territory palette.'}
+
+  - id: div_px9s45               # 埃德文港市 Port Edevane, 1685
+    era: colonial
+    pattern: {zh: 英国殖民地式蓝船旗（方角旗加圆徽）, en: British colonial blue ensign with a badge}
+    inherits: {from: div_raat4g, element: canton}
+    flag: {layout: ensign, colors: ['#1B4F9C', '#FFFFFF'], charge: sun_rising, charge_color: '#B22234'}
+    elements:
+      - {part: canton, means: {zh: 领地旗，殖民时代英语港口的格式, en: 'the territory flag, the form of the English ports of the colonial era'}, source: div_raat4g}
+      - {part: field, color: '#1B4F9C', means: {zh: 殖民港口方角旗的海蓝旗面, en: 'the sea blue field of the colonial ports'' ensign'}, source: div_raat4g}
+      - {part: disc, color: '#FFFFFF', means: {zh: 放本市图案的白色圆徽, en: the white disc that carries the city's device}, source: div_raat4g}
+      - {part: charge, charge: sun_rising, color: '#B22234', means: {zh: 群岛每天最早迎来的第一缕阳光, en: the first sunlight of the day in the islands}, source: {zh: 每天最早迎来群岛的第一缕阳光}}
+    notes:
+      zh: 群岛方角旗：海蓝底，左上角是领地旗，右侧白色圆徽里是一轮升起的红日。城市以最早在这里筑港的埃德文船长命名，按殖民时代英语港口的格式挂方角旗；红日是埃德文岛每天最早迎来的群岛第一缕阳光，也是岛上的日出旅游。日出俱乐部的会员不论晴雨，每天清晨都到东岸的礁石上等太阳。
+      en: The islands' ensign; sea blue with the territory flag in the canton and a rising red sun in a white disc in the fly. The town is named after Captain Edevane, who first built a harbour here, and flies the ensign of the English colonial ports; the sun is the first sunlight of the day in the islands, which reaches Edevane Island first, and the sunrise tourism it brings. Members of the Sunrise Club go to the rocks of the east shore every morning, rain or shine, to wait for it.
+
+  - id: div_5ab7n6               # 圣翁丁市 Saint-Ondine, 1700
+    era: colonial
+    pattern: {zh: 英国殖民地式蓝船旗（方角旗加圆徽）, en: British colonial blue ensign with a badge}
+    inherits: {from: div_raat4g, element: canton}
+    flag: {layout: ensign, colors: ['#1B4F9C', '#FFFFFF'], charge: star8, charge_color: '#1B4F9C'}
+    elements:
+      - {part: canton, means: {zh: 领地旗，殖民时代以圣人命名的港口的格式, en: 'the territory flag, the form of the colonial ports named after saints'}, source: div_raat4g}
+      - {part: field, color: '#1B4F9C', means: {zh: 殖民港口方角旗的海蓝旗面, en: 'the sea blue field of the colonial ports'' ensign'}, source: div_raat4g}
+      - {part: disc, color: '#FFFFFF', means: {zh: 放本市图案的白色圆徽, en: the white disc that carries the city's device}, source: div_raat4g}
+      - {part: charge, charge: star8, color: '#1B4F9C', means: {zh: 航海者的守护圣人圣翁丁的指路星, en: 'the guiding star of Saint Ondine, patron of seafarers'}, source: {zh: 航海者的守护圣人}}
+    notes:
+      zh: 群岛方角旗：海蓝底，左上角是领地旗，右侧白色圆徽里是一颗海蓝色的八芒星。殖民时代以圣人命名的港口沿用这种格式；八芒星是航海者的守护圣人圣翁丁，八道光芒指向渔船出海的每个方向。每年夏初的圣翁丁节，渔船挂满彩旗绕岛一周，镇上的老人在岸边撒花瓣，祈求圣人保佑出海平安。
+      en: The islands' ensign; sea blue with the territory flag in the canton and a sea blue eight-pointed star in a white disc in the fly. The colonial ports named after saints keep this form; the star is Saint Ondine, patron of seafarers, its eight points reaching every way the fishing boats put out. At the Saint Ondine festival each early summer the fishing boats sail round the island dressed in flags while the old people of the town scatter petals from the shore and pray for safe voyages.
+
+  - id: div_47173y               # 布兰诺克堡市 Fort Brannock, 1710
+    era: colonial
+    pattern: {zh: 英国殖民地式蓝船旗（方角旗加圆徽）, en: British colonial blue ensign with a badge}
+    inherits: {from: div_raat4g, element: canton}
+    flag: {layout: ensign, colors: ['#1B4F9C', '#FFFFFF'], charge: tower, charge_color: '#B22234'}
+    elements:
+      - {part: canton, means: {zh: 领地旗，殖民时代要塞的格式, en: 'the territory flag, the form of the forts of the colonial era'}, source: div_raat4g}
+      - {part: field, color: '#1B4F9C', means: {zh: 殖民港口方角旗的海蓝旗面, en: 'the sea blue field of the colonial ports'' ensign'}, source: div_raat4g}
+      - {part: disc, color: '#FFFFFF', means: {zh: 放本市图案的白色圆徽, en: the white disc that carries the city's device}, source: div_raat4g}
+      - {part: charge, charge: tower, color: '#B22234', means: {zh: 城名所取的殖民时代古堡, en: 'the colonial-era fort the town is named after'}, source: {zh: 城名取自殖民时代的一座古堡}}
+    notes:
+      zh: 群岛方角旗：海蓝底，左上角是领地旗，右侧白色圆徽里是一座红色的塔楼。城名取自殖民时代的一座古堡，古堡至今立在镇边的草坡上，石墙被海风打磨得十分光滑；殖民时代的要塞按英语港口的格式挂方角旗，只有最老的卡洛韦堡保留印章旗。如今岛上满是风机，周末年轻家庭就在古堡下的草坡上野餐。
+      en: The islands' ensign; sea blue with the territory flag in the canton and a red tower in a white disc in the fly. The town is named after a colonial-era fort that still stands on the grassy slope by the town, its stone walls worn smooth by the sea wind; the colonial forts fly the ensign of the English ports, only the oldest, Fort Calloway, keeping its seal. Today the island is full of wind turbines, and young families picnic on the slope below the fort at weekends.
+
+  - id: div_bsbr5w               # 新特雷曼市 New Tremaine, 1720
+    era: colonial
+    pattern: {zh: 英国殖民地式蓝船旗（方角旗加圆徽）, en: British colonial blue ensign with a badge}
+    inherits: {from: div_raat4g, element: canton}
+    flag: {layout: ensign, colors: ['#1B4F9C', '#FFFFFF'], charge: sprout, charge_color: '#1B4F9C'}
+    elements:
+      - {part: canton, means: {zh: 领地旗，殖民时代以家族命名的港口的格式, en: 'the territory flag, the form of the colonial ports named after families'}, source: div_raat4g}
+      - {part: field, color: '#1B4F9C', means: {zh: 殖民港口方角旗的海蓝旗面, en: 'the sea blue field of the colonial ports'' ensign'}, source: div_raat4g}
+      - {part: disc, color: '#FFFFFF', means: {zh: 放本市图案的白色圆徽, en: the white disc that carries the city's device}, source: div_raat4g}
+      - {part: charge, charge: sprout, color: '#1B4F9C', means: {zh: 靠地热全年恒温的温室农业, en: 'the greenhouse farming kept warm all year by geothermal heat'}, source: {zh: 温室农业是新特雷曼最有特色的产业}}
+    notes:
+      zh: 群岛方角旗：海蓝底，左上角是领地旗，右侧白色圆徽里是一株海蓝色的幼苗。城市得名于最早在这里开采硫磺的特雷曼家族，殖民时代以家族命名的港口都挂这种方角旗；幼苗是城里最有特色的温室农业，暖泉火山的地热让玻璃温室全年恒温，北方的冬天也能收获番茄和草莓。
+      en: The islands' ensign; sea blue with the territory flag in the canton and a sea blue sprout in a white disc in the fly. The town is named after the Tremaine family, who first mined sulphur here, and the colonial ports named after families all fly this ensign; the sprout is the town's most distinctive trade, greenhouse farming, the heat of the Warmspring volcano keeping its glasshouses warm all year so that tomatoes and strawberries ripen through the northern winter.
+
+  - id: div_qjzmw5               # 暖泉市 Warmspring, 1790
+    era: middle
+    pattern: {zh: 现代城市旗（中宽竖条）, en: 'modern civic flag on a broad pale'}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: pale, colors: ['#1B4F9C', '#FFFFFF', '#1B4F9C'], charge: volcano, charge_color: '#B22234'}
+    elements:
+      - {part: sides, color: '#1B4F9C', means: {zh: 暖泉岛两侧的海和温泉湾, en: 'the sea on both sides of Warmspring Island, and Hot Spring Bay'}, source: {zh: 海岸上有温泉湾和温泉岬}}
+      - {part: pale, color: '#FFFFFF', means: {zh: 暖泉冰帽，冰与火交融, en: 'the Warmspring ice cap, where ice meets fire'}, source: {zh: 冰帽下的冰川和火山相映}}
+      - {part: charge, charge: volcano, color: '#B22234', means: {zh: 暖泉火山，全岛温泉和地热的来源, en: 'the Warmspring volcano, source of the island''s hot springs and geothermal heat'}, source: {zh: 暖泉火山和暖泉冰帽是岛上的地标}}
+    notes:
+      zh: 海蓝、白、海蓝三道竖条，中间的白条加宽，白条上一座红色的火山。火山是暖泉火山，它的地热让全岛遍布温泉、喷气孔和地热田；白条是火山顶上的暖泉冰帽，冰帽下的冰川和火山相映，冰与火交融；两侧海蓝是环绕暖泉岛的海。暖泉是群岛最晚兴起的城镇，没有沿用老城的纹章旗或殖民港口的方角旗，用了一面现代的竖条旗。
+      en: Upright bands of sea blue, white and sea blue, the white one twice as wide and bearing a red volcano. The volcano is the Warmspring volcano, whose heat fills the island with hot springs, fumaroles and geothermal fields; the white band is the Warmspring ice cap on its summit, glacier and volcano side by side, ice meeting fire; the blue on either side is the sea round the island. Warmspring is the youngest town in the islands and took neither the old towns' banner of arms nor the colonial ports' ensign but a modern flag of upright bands.

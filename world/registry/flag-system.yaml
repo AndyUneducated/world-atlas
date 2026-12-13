@@ -1,0 +1,2282 @@
+# The flag system of each state and territory (M199): its flag family, palette and proportions, and the rules its
+# provinces', cities', parties' and organisations' flags follow. docs/flags-research.md explains the reasoning.
+#
+# family: the design tradition a state's flags descend from; parent names the flag that stance refers to.
+# stance: keep (flies the parent unchanged), modify (keeps its structure or colours and changes the rest),
+#   reject (a new flag drawn against the parent), colonial (a pattern handed down or imposed by a sovereign,
+#   governor or occupier), own (a tradition of its own, older than or apart from any parent).
+# ratio: height:width of the state's flags; its provinces' and cities' flags follow it. The Chinese territories and
+#   California stay at 2:3 (DECISIONS M48, M52); the ratios of the Ranovan and Vedran states are proposals.
+# palette: every colour of the current national, territorial or provincial flag (shades lists tints of the same
+#   colour that the current flag also uses), each with what it means in this state; cities, parties and
+#   organisations draw from it as the city_rules and party_rules say.
+families:
+  - id: china
+    parent: china
+    names: {zh: 五星红旗, en: Five-Star Red Flag}
+    notes:
+      zh: 中国的国旗只属于国家。四个领地的旗帜按 M52 不带任何国家元素，各自从本地的历史长出自己的家族；红底金星的组合在领地里保留给国家本身，政党和城市都不得使用。
+      en: The flag of China belongs to the state alone. Under M52 the four territories' flags carry no national element and each grows a family of its own from local history; red with gold stars is kept for the state itself, and no territorial party or city may use it.
+  - id: usa
+    parent: usa
+    names: {zh: 星条旗与美国州旗传统, en: The Stars and Stripes and the American state-flag tradition}
+    notes:
+      zh: 美国的州旗多是「蓝底加州徽」（seal on a bedsheet），少数是好设计。加利福尼亚自治州的旗戏仿旧熊旗，它的城市旗也是对美国城市旗的戏仿：老城挂印章旗，新城挂公司标志一样的旗，偶尔有一面真正的好旗。
+      en: Most American state flags are a seal on a blue bedsheet, and a few are good designs. The California Autonomous State's flag parodies the old Bear Flag, and its city flags parody American city flags; old towns fly seals, new towns fly flags that look like company logos, and once in a while there is a genuinely good one.
+  - id: norse
+    parent: north_viking
+    names: {zh: 北方十字与长船, en: The northern cross and the longship}
+    notes:
+      zh: 北维京岛和维京群岛共同的维京传统。十字取自北维京岛最早的城市维京港的市旗，领地旗沿用了它；红与金是维京时代的旗色，维京群岛用在长船上。像英国殖民地在蓝船旗上加徽章那样，老城的旗把十字或领地旗当作框架，把本城的纹章放进去；以英语命名的殖民港口用方角旗，把领地旗放在左上角。
+      en: The Viking tradition shared by North Viking Island and the Viking Islands. The cross comes from the city flag of Viking Port, the island's oldest city, and the territory flag took it over; red and gold are the Viking-age colours, which the Viking Islands put on their longship. As British colonies put their badges on the blue ensign, the old towns use the cross or the territory flag as a frame for their own arms, and the English-named colonial ports fly an ensign with the territory flag in the canton.
+  - id: tavrunaq
+    parent: arctic_ocean
+    names: {zh: 塔夫鲁纳克的天空与滚边, en: The Tavrunaq sky and border}
+    notes:
+      zh: 塔夫鲁纳克人的旗帜语法：天空加地平线的构图、指路的石堆、织物和皮袍滚边上的阶梯菱形。北冰洋领地的旗是它的范本；各领地取塔夫鲁纳克语名的城镇都在旗杆一侧加阶梯菱形滚边（以塔夫鲁利特原住民自治区的旗为本），表示同一个民族跨越领地的边界。
+      en: The grammar of Tavrunaq flags; a sky over a skyline, the cairn that shows the way, and the stepped diamonds on the borders of cloth and hide coats. The Arctic Ocean flag is its model; towns with Tavrunaq names in every territory put a stepped-diamond border at the hoist (after the flag of the Tavrulit indigenous region) to show one people across territorial lines.
+  - id: ivuran
+    parent: everlong_summer
+    names: {zh: 伊武兰古王国的绯红与金, en: The crimson and gold of the Ivuran kingdom}
+    notes:
+      zh: 长夏群岛古王国王旗的绯红与金色，传给了领地旗的朝阳。古王国的老城用两色夹一道细条、正中一个圆片的古王国旗；领地设立后兴起的工业城市把领地的朝阳放在左上角，像殖民地把宗主的旗放在角上，只是这里放的是本地的太阳。
+      en: The crimson and gold of the old kingdom's royal banner, handed on to the rising sun of the territory flag. The old kingdom's towns fly the old two-band flag with a thin stripe and a disc; the industrial cities that rose after the territory was set up put the territory's rising sun in the canton, as a colony puts its sovereign's flag in the corner, except that here it is a local sun.
+  - id: united_republic
+    parent: united_republic
+    names: {zh: 联合共和国与条约船旗, en: The United Republic and the treaty ensigns}
+    notes:
+      zh: 拉诺瓦联合共和国的国旗是绿底白色斜十字、中央红盘金星；它的船旗把这个联合标志放在左上角，旗面颜色表示用途（红是民用船旗，蓝是政府船旗，白是商港船旗），右侧圆徽是港口或机关的徽章，形式与英国的红船旗、蓝船旗相同。大分裂时依据条约和平脱离的五个国家保留了船旗的样式，只换旗面颜色和徽章；流亡政府仍挂联合共和国国旗本身。家族的比例统一为 1:2，与船旗的长旗面一致。
+      en: The flag of the United Republic of Ranova is a white saltire on green with a red disc and a gold star at the centre; its ensigns put this union mark in the canton, with the field colour telling the use (red the civil ensign, blue the government ensign, white the ensign of the merchant ports) and a port's or office's badge in a disc in the fly, in the manner of the British red and blue ensigns. The five states that left by treaty in the Sundering kept the ensign pattern and changed only the field and the badge; the government in exile still flies the national flag itself. The family's ratio is 1:2, the long fly of the ensigns.
+  - id: red_banner
+    parent: red_banner
+    names: {zh: 大分裂的红旗, en: The red banners of the Sundering}
+    notes:
+      zh: 父本是联合共和国时期工会和劳动党游行时举的红旗：素红底，左上一颗金星（这面旗不在数据里，是设计依据）。大分裂时北方和东北的党组织各自把它改成国旗：阿瓦拉齐加上绿色和工农徽，马索沃利加上领袖的红太阳，伊索卡的游击队加上锄头和步枪；伊瓦洛的公社把红旗斜切一刀加上黑色，宣布拒绝一切国家。四家都以红为主色，又都想证明自己才是正统。
+      en: The parent is the red banner the trade unions and the Labour Party carried in the United Republic, plain red with a gold star in the upper hoist (this flag is not in the data; it is the basis of the designs). In the Sundering the party organisations of the north and north-east each turned it into a national flag; Avaratsy added green and the emblem of workers and peasants, Masovoly the leader's red sun, the Isoka guerrillas a hoe and a rifle, and the Ivalo communes cut the red with a black diagonal to refuse every state. All four keep red as the main colour, and each claims to be the true heir.
+  - id: covenant
+    parent: united_republic
+    names: {zh: 圣约同盟的信仰与王冠, en: Faith and crown of the Covenant League}
+    notes:
+      zh: 圣约同盟成员的旗：十字、新月、法轮、王冠和修道院的圣幡。它们大多来自比联合共和国更老的教会、王室和寺院，只有安博哈拉是在接管联合共和国首都后专门用拉丁十字取代了旧旗的斜十字。家族内部不共享颜色，共享的是「宗教符号放在国旗正中或旗杆一侧」的做法，以及市旗上的教堂、清真寺和寺院纹章。
+      en: The flags of the Covenant League; the cross, the crescent, the dharma wheel, the crown and the monastery's processional banner. Most come from churches, crowns and monasteries older than the United Republic; only Ambohara, on taking the old capital, put a Latin cross in deliberate place of the old saltire. The family shares no colours; what it shares is a religious sign at the centre or the hoist of the national flag, and church, mosque and monastery arms on city flags.
+  - id: origin_axis
+    parent: tsimarovo
+    names: {zh: 运动旗与军政府旗, en: Movement banners and junta flags}
+    notes:
+      zh: 祖源轴心各国的旗都是从一个运动或一支军队的旗升格为国旗的：齐马罗沃的运动旗（红底、黑边白色竖带、黑色徽记）是范本，卡波拉用同样的黑红白语法翻过来反对它，梅纳瓦利的橄榄绿来自军服，大天使军团国的紫色来自军团员的衬衫。这些旗不写在任何邻国的城市里，邻国普遍禁止展示；本世界只用虚构符号，不用卍字或 SS 闪电。
+      en: Every Origin Axis flag is a movement's or an army's banner raised to a national flag; Tsimarovo's movement banner (red, a black-edged white upright band, a black device) is the model, Kabola turns the same black-red-white grammar against it, Menavaly's olive comes from the army's uniform, and the Archangel's purple from the legionaries' shirts. Neighbouring states commonly ban their display; this world uses only invented signs, never a swastika or SS runes.
+  - id: merchant
+    parent: united_republic
+    names: {zh: 商港、种植园与公司, en: "Ports, plantations and companies"}
+    notes:
+      zh: 拉诺瓦西岸和西北外海靠贸易立国的国家：贝洛瓦的自由市场共和国、瓦罗纳的商人共和国、安博维的种植园主共和国和卡托拉的公司国家。贝洛瓦和安博维抛弃了联合共和国旗，画了现代的三色旗；瓦罗纳沿用商会世代用的三尾长旗；卡托拉干脆把公司标志当国旗。家族的共同点是颜色来自商品和商号（橙色、香草绿、商船的深红、公司的标准色），城市旗常像商号旗（house flag）。
+      en: The states of Ranova's west coast and north-western isles that live by trade; Belova's free-market republic, Varona's merchant republic, Ambovy's planters' republic and Katora's company state. Belova and Ambovy threw out the United Republic flag and drew modern tricolours; Varona keeps the three-tongued pennant its chambers of commerce have flown for generations; Katora simply flies the company logo. What they share is colours taken from goods and firms (orange, vanilla green, the crimson of merchant sails, a corporate standard colour), and city flags that often look like house flags.
+  - id: ancestral
+    parent: own
+    names: {zh: 先祖的土地, en: Ancestral lands}
+    notes:
+      zh: 不从联合共和国旗、而从更古老的东西长出来的旗：阿拉齐纳九个氏族的篝火、齐阿拉森林居民的树皮布、金日山太阳神庙的金墙、衡河平原书院的北斗和衡器。它们都用天然颜料能染出的颜色（赭、褐、绿、深红、石青、杏黄），图案来自手工艺和仪式，城市旗也是村社、氏族或府县的旗。
+      en: Flags grown not from the United Republic flag but from something older; the council fire of Alatsina's nine clans, the bark cloth of the Tsiala forest people, the gold wall of the Temple of the Sun, the Dipper and the steelyard of the Heng plain's academies. They use colours natural dyes can give (ochre, brown, green, deep red, azurite blue, apricot yellow), devices from crafts and rites, and their city flags are flags of villages, clans or prefectures.
+  - id: visionary
+    parent: own
+    names: {zh: 预言与圣战, en: Prophecy and holy war}
+    notes:
+      zh: 自封政权的旗：黎明千年国的三角长幡和贾巴利亚武装组织的黑白山旗。两者都宣称旧世界即将或应该终结，旗只在控制区内使用，没有城市旗传统，城镇和据点挂同一面旗，或挂在旗上加一个据点名的版本。本世界不用清真言黑旗。
+      en: The flags of self-proclaimed regimes; the Dawn Realm's triangular pennant and the Jabaliya militants' black-and-white mountain flag. Both say the old world will or must end; the flags are used only inside their territory, there is no tradition of city flags, and towns and strongholds fly the same flag or a version with the place's name added. This world never uses the black shahada flag.
+  - id: vedra_kingdom
+    parent: vedra_kingdom
+    names: {zh: 维德拉王国的后继国家, en: The successors of the Kingdom of Vedra}
+    notes:
+      zh: 父本是维德拉王国的旗（不在数据里，是设计依据）：蓝白两色，金色王冠。王国解体后，瓦尼亚作为继承者保留了蓝白，把王冠换成十四颗星和一道金线；卡斯特里亚用独立战争的深红彻底拒绝它；塞韦尔纳把王国的深蓝收进自己的北方十字；塔拉什把殖民者的颜色全部丢掉；特里瓦莱和卡尔米拉另起炉灶；米罗港的旗由条约规定，一半是瓦尼亚的蓝，一半是卡斯特里亚的深红。
+      en: The parent is the flag of the Kingdom of Vedra (not in the data; it is the basis of the designs), blue and white with a gold crown. After the kingdom broke up, Vania as its successor kept the blue and white and put fourteen stars and a gold line where the crown was; Kastria rejected it wholesale for the deep red of its war of independence; Severna took the kingdom's deep blue into a northern cross of its own; Talash threw away the colonisers' colours altogether; Trivale and Kalmira started afresh; and Miroport's flag is set by treaty, half Vanian blue and half Kastrian crimson.
+  - id: vania_federal
+    parent: vania
+    names: {zh: 瓦尼亚联邦与它的十四个单位, en: The Vanian federation and its fourteen units}
+    notes:
+      zh: 像德国各州和美国各州一样，瓦尼亚的一级单位各有旗帜，忠于联邦的程度直接写在旗上：服从的单位用联邦的蓝、白和金；高度自治的单位用自己民族或海岛的颜色；与联邦打宪法官司的单位用本地的颜色，但不去掉联邦的痕迹；事实独立的单位刻意去掉蓝色和星；占领区的旗由军政署定，左上角是联邦蓝，就像殖民地的船旗。
+      en: As with the German Länder and the American states, each of Vania's first-level units has a flag, and how loyal it is shows on the flag; the loyal units use the federal blue, white and gold, the autonomous ones the colours of their people or their islands, those fighting the federation in the constitutional court their local colours without erasing every federal trace, the de facto independent ones deliberately leave out the blue and the stars, and the occupied zone flies a flag set by the military administration with federal blue in the canton, like a colonial ensign.
+  - id: kastria_state
+    parent: kastria
+    names: {zh: 卡斯特里亚与它的五个单位, en: Kastria and its five units}
+    notes:
+      zh: 卡斯特里亚的四个省和察尔塔自治区。首都省用国旗的深红、白和金；三角洲、海岸和矿山三省用各自物产的颜色，但都不碰国旗的黑线；察尔塔的旗刻意没有深红，用与瓦尼亚境内同族相近的山、雪、石三色。
+      en: Kastria's four provinces and the Tsarta Autonomous Region. The capital province uses the national crimson, white and gold; the delta, coast and mountain provinces use the colours of what they produce but never touch the national black line; Tsarta's flag deliberately has no crimson and uses the mountain, snow and stone colours of its kin across the Vanian border.
+
+systems:
+  # ---------------------------------------------------------------- China and its territories
+  - id: country:CN
+    family: china
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#EE1C25'
+        zh: 红
+        en: red
+        means:
+          zh: 革命；在领地里保留给国家，任何领地、城市和政党的旗都不得以红底配金色五角星。
+          en: The revolution; in the territories it is kept for the state, and no territorial, city or party flag may put gold five-pointed stars on red.
+      - hex: '#FFDE00'
+        zh: 金黄
+        en: yellow
+        means:
+          zh: 五颗星，党的领导和人民的团结。
+          en: The five stars, the leadership of the Party and the unity of the people.
+    city_rules:
+      zh: 国家本身不给领地的市定旗。领地旗和市旗按 M52 不带国家元素，各领地的规则见各自的条目。中央政府在领地的机关（总督府、驻军、海关）挂国旗，不另设机关旗。
+      en: The state sets no flags for the territories' cities. Territory and city flags carry no national element (M52); each territory's rules are in its own entry. Central government offices in the territories (the governors, the garrison, customs) fly the national flag and have no office flags of their own.
+    party_rules:
+      zh: 领地的政党旗不得用五星红旗的构图（红底、左上一大四小的星）。左翼政党可以用通用的镰刀锤子、齿轮和五角星（M58），但星要单独一颗、放在别的位置，或改用别的颜色。
+      en: Territorial party flags may not use the layout of the Five-Star Red Flag (red, one large and four small stars in the upper hoist). Left parties may use the common hammer and sickle, cogwheel and star (M58), but a star must stand alone, sit elsewhere or take another colour.
+
+  - id: div_fbfqv9
+    family: norse
+    stance: modify
+    ratio: [2, 3]
+    palette:
+      - hex: '#0B3D91'
+        zh: 深蓝
+        en: deep blue
+        means:
+          zh: 环岛的北方海洋；领地设立后新建的市以深蓝为底。
+          en: The northern sea around the island; the cities the territory founded take deep blue as their field.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 北欧十字，取自维京港的市旗，维京航海者的传统。
+          en: The Nordic cross, taken from Viking Port's city flag, the tradition of the Norse seafarers.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 八角星，八方来客汇聚一岛；在市旗上只有首府和领地机关可以用金色八角星。
+          en: The eight-pointed star, people from every quarter meeting on one island; on city flags only the capital and territorial bodies may use a gold eight-pointed star.
+    city_rules:
+      zh: 最老的维京语港口和渔镇（维京港、西岸和北岸的老镇）用北欧十字，十字的颜色是本城自己的，像维京港的墨绿金十字一样，不必与领地旗相同；其中的老城可在十字的左上格放本城纹章，这是「十字加本城徽章」的本岛格式。巴克汉姆语老贸易港用纹章旗（banner of arms），一色或两分的旗面上一件纹章。塔夫鲁纳克语城镇用阶梯菱形滚边。领地设立后规划的首府、新城、航天和军事城市用方角旗：领地旗在左上角，深蓝旗面右侧白色圆徽里是本市的图案，正如英国殖民地在蓝船旗上加徽章；它们之中后来改了现代旗的（如新城、天城）保留领地的深蓝或金色作为来历。最早的一批（勒克尔）保留印章旗不改。
+      en: The oldest Norse ports and fishing towns (Viking Port, the old towns of the west and north coasts) fly a Nordic cross in a colour of their own, as Viking Port's gold cross on dark green, not necessarily the territory's; an old town may put its arms in the upper hoist quarter of the cross, the island's cross-and-badge pattern. The old Buckham trading ports fly banners of arms, one charge on a plain or divided field. Tavrunaq towns fly the stepped-diamond border. The capital, new towns and the space and military cities planned after the territory was set up fly the ensign, the territory flag in the canton and the city's device in a white disc on deep blue in the fly, as British colonies put their badges on the blue ensign; those that later took a modern flag (New City, Skytown) keep the territory's deep blue or gold as a sign of where they came from. The very oldest (Lekor) keep their seal flags unchanged.
+    party_rules:
+      zh: 政党不得用北欧十字和金色八角星，这两样留给领地和城市。政党旗用斜分、横条和标志物，可带简称首字；联邦主义的全领地政党可以用十字以外的「八方」图形（如八道光芒、八格）。
+      en: Parties may not use the Nordic cross or the gold eight-pointed star, which are kept for the territory and its cities. Party flags use diagonals, bands and a device, and may carry initials; territory-wide federalist parties may use an eight-fold figure other than the cross (eight rays, eight segments).
+
+  - id: div_raat4g
+    family: norse
+    stance: modify
+    ratio: [2, 3]
+    palette:
+      - hex: '#B22234'
+        zh: 红
+        en: red
+        means:
+          zh: 维京时代的旗色，红帆；群岛维京老城旗上最常见的底色。
+          en: The Viking-age colour, the red sail; the commonest field on the islands' old Norse town flags.
+      - hex: '#F2C14E'
+        zh: 金
+        en: gold
+        means:
+          zh: 长船和维京金饰；金色镶边只属于首府长船。
+          en: The longship and Norse gold work; a gold border belongs to the capital Longship alone.
+      - hex: '#1B4F9C'
+        zh: 海蓝
+        en: sea blue
+        means:
+          zh: 把二十座城市连在一起的海峡；殖民时代的英语港口用深蓝做方角旗的旗面。
+          en: The straits that join the twenty cities; the English ports of the colonial era use dark blue as the field of their ensign.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 浪花；殖民港口方角旗上放本市图案的圆徽。
+          en: The surf; the disc that carries the city's device on the colonial ports' ensigns.
+    city_rules:
+      zh: 维京老城（群岛的大多数）用纹章旗：一两种颜色、一件纹章，红与金、蓝与金最常见，首府长船独享金边。殖民时代以船长、家族和圣人命名的英语港口和要塞用方角旗，领地旗在左上角，蓝底白圆徽里是本市图案，这是英国殖民地船旗的直系后代；其中最古老的要塞保留驻军的印章旗（卡洛韦堡）。西部外岛的塔夫鲁纳克语城镇用阶梯菱形滚边。领地设立后的新城和新港用现代几何旗，颜色取领地的红、金、蓝，图案讲本市的产业。
+      en: The Norse old towns (most of the islands) fly banners of arms, one or two colours and one charge, red with gold and blue with gold most of all, with a gold border for the capital Longship alone. The English ports and forts of the colonial era named after captains, families and saints fly the ensign, the territory flag in the canton and the city's device in a white disc on blue, direct descendants of the British colonial ensigns; the oldest fort keeps its garrison seal (Fort Calloway). The Tavrunaq towns of the western isles fly the stepped-diamond border. Towns and ports founded after the territory was set up fly modern geometric flags in the territory's red, gold and blue, their device telling the town's trade.
+    party_rules:
+      zh: 长船、圆盾和金边留给领地和城市。两大党沿用殖民时期议会的习惯，用两色以波浪线分开加一件航海图案：第一群岛社会民主党是红和深海蓝加老式渔船帆，蓝桨保守党是两种蓝加交叉的舵桨；小党用横条加标志物。任何政党旗不得把领地旗放在左上角。
+      en: The longship, the round shields and the gold border are kept for the territory and its cities. The two big parties keep the habits of the colonial parliament, two colours parted by a wavy line with a seafaring device; the First Islands Social Democrats red and deep sea blue with an old fishing sail, the Blue Oar Conservatives two blues with crossed steering oars; small parties use bands with a device. No party flag may put the territory flag in the canton.
+
+  - id: div_hpmerr
+    family: tavrunaq
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#0B1A36'
+        zh: 夜空蓝
+        en: night blue
+        means:
+          zh: 极夜的天空；北冰洋的市旗上半部是天空。
+          en: The sky of the polar night; the upper half of an Arctic city flag is the sky.
+      - hex: '#5EF2C2'
+        zh: 极光绿
+        en: aurora green
+        shades: ['#7CF7D4', '#3BA7F5']
+        means:
+          zh: 极光；只有领地旗可以画渐变的极光，市旗用一道平涂的绿带或绿弧代替。
+          en: The aurora; only the territory flag may draw it as a gradient, and city flags use a flat green band or arc instead.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 北极星，指路的星。
+          en: The polar star that shows the way.
+      - hex: '#F4F8FB'
+        zh: 冰白
+        en: ice white
+        means:
+          zh: 冰原，这片土地；市旗的下半部是冰原或海。
+          en: The ice, the land itself; the lower half of a city flag is ice or sea.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 人，石堆路标；地平线上的图案用红色表示人的作为。
+          en: People, the cairn; a device on the skyline is red to mark what people have made.
+    city_rules:
+      zh: 塔夫鲁纳克语的老聚落（内陆苔原、北岸大河流域）用阶梯菱形滚边，并在旗面上放氏族或营地的图案。领地的城市大多是天空加地平线的「地平线旗」，以首府努卡塔克为范本，地平线上立一件本城的物件（港口吊车、矿井架、数据中心、灯塔），天空是夜蓝或晨蓝。帕卢尔尼克金融特区和数据中心新城可以用现代的几何旗，但仍要有一道地平线。西尔米瓦克自由邦和两个原住民自治区各有自己的议会，可以用不含地平线的独立旗。
+      en: The old Tavrunaq settlements (the inland tundra, the river basin of the north coast) fly the stepped-diamond border with a clan or camp device on the field. Most of the territory's cities fly the horizon flag, after the capital Nuqattaaq, a thing of their own standing on the skyline (a harbour crane, a headframe, a data centre, a lighthouse) under a night-blue or dawn-blue sky. The Pallurniq Financial Zone and the data-centre new towns may fly modern geometric flags but keep a horizon. The Free State of Sirmivak and the two indigenous regions have their own assemblies and may fly flags of their own without a horizon.
+    party_rules:
+      zh: 石堆路标和北极星留给领地。塔夫鲁利特人民党和长老之道可以用阶梯菱形滚边（这是民族纹样，不是领地标志）；其余政党用横条、斜分和标志物。
+      en: The cairn and the polar star are kept for the territory. The Tavrulit People's Party and the Way of the Elders may use the stepped-diamond border (a national pattern, not a territorial sign); other parties use bands, diagonals and a device.
+
+  - id: div_nwm019
+    family: ivuran
+    stance: modify
+    ratio: [2, 3]
+    palette:
+      - hex: '#C8102E'
+        zh: 绯红
+        en: crimson
+        means:
+          zh: 古王国王旗的颜色；古王国的老城用绯红做上半部。
+          en: The colour of the old kingdom's royal banner; the old kingdom's towns take crimson for the upper band.
+      - hex: '#F6C343'
+        zh: 金
+        en: gold
+        shades: ['#FFE08A']
+        means:
+          zh: 长夏的朝阳和古王旗的金色；新兴工业城市在左上角放这轮朝阳。
+          en: The rising sun of the long summer and the gold of the royal banner; the new industrial cities put this sun in the canton.
+      - hex: '#E8741E'
+        zh: 橙
+        en: orange
+        means:
+          zh: 太阳的光环，热带的炎热；市旗少用，留给朝阳。
+          en: The ring of the sun, the tropical heat; rare on city flags, kept for the sun.
+      - hex: '#2E7D32'
+        zh: 梯田绿
+        en: terrace green
+        shades: ['#43A047', '#66BB6A']
+        means:
+          zh: 山地的水稻梯田；市旗只用一种绿，不画分层的梯田。
+          en: The rice terraces of the hills; city flags use one green and do not draw the terraces in steps.
+      - hex: '#1565C0'
+        zh: 海蓝
+        en: sea blue
+        means:
+          zh: 环绕群岛的大海。
+          en: The sea around the islands.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 浪花；古王国旗正中的圆片。
+          en: The surf; the disc at the centre of the old kingdom's flag.
+    city_rules:
+      zh: 古王国的老城（萨伦纳姆、蒂拉凯苏山区的老镇）用古王国旗：上下两色夹一道细条，正中一个圆片，圆片里是本城的图案；最老的萨伦纳姆保留印章旗。领地设立后兴起的工业和港口城市用旭日方角旗，领地的朝阳在左上角，其余旗面是本市的产业颜色。新首府米雷兰是规划城市，用领地的绯红和金，图案是湖。埃武托拉公社和基拉努特别自治市各依宪章定旗：公社旗可以没有图案，基拉努的旗像科技公司的标志，这是它自己选的。基鲁迈群岛联合邦的六座岛各有岛旗，联合邦旗把六岛放在一起。
+      en: The old kingdom's towns (Sarunnam, the old towns of the Tirakesu Mountains) fly the old kingdom's flag, two bands parted by a thin stripe and a disc in the middle carrying the town's device; Sarunnam, the oldest, keeps its seal. The industrial and port cities that rose after the territory was set up fly the sun canton, the territory's rising sun in the upper hoist and the rest of the field in the colours of their trade. The new capital Mirelan, a planned city, uses the territory's crimson and gold with a lake for its device. The Evutola Commune and the special city of Kilanu set their flags by their charters; the commune's may have no device at all, and Kilanu's looks like a tech company's logo, by its own choice. Each of the six Kirumai islands has an island flag, and the federation's flag sets the six together.
+    party_rules:
+      zh: 朝阳和古王国旗的圆片留给领地和城市。共产国际用素红旗、左上角小的金色镰刀锤子（M58 已定）；人民公社共产主义运动用不带星的红黑；其余政党用横条、斜分和标志物。
+      en: The rising sun and the old kingdom's disc are kept for the territory and its cities. The International Communist Party flies plain red with a small gold hammer and sickle in the upper hoist (settled in M58); the People's Commune Communist Movement red and black without a star; other parties use bands, diagonals and a device.
+
+  # ---------------------------------------------------------------- The United States and California
+  - id: country:US
+    family: usa
+    stance: own
+    ratio: [10, 19]
+    palette:
+      - hex: '#3C3B6E'
+        zh: 深蓝
+        en: navy blue
+        means:
+          zh: 警惕、坚持与正义；美国州旗最常见的蓝底就是这种蓝。
+          en: Vigilance, perseverance and justice; the blue field of most American state flags is this blue.
+      - hex: '#B22234'
+        zh: 红
+        en: red
+        means:
+          zh: 勇敢；十三道条纹之一。
+          en: Valour; one of the thirteen stripes.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 纯洁与清白；五十颗星。
+          en: Purity and innocence; the fifty stars.
+    city_rules:
+      zh: 美国本身不给加利福尼亚的市定旗，见加利福尼亚自治州。联邦机构在州内挂星条旗。
+      en: The United States sets no flags for California's cities; see the California Autonomous State. Federal offices in the state fly the Stars and Stripes.
+    party_rules:
+      zh: 加州的政党旗不得用星条旗的条纹加星区构图。
+      en: Californian party flags may not use the stripes-and-canton layout of the Stars and Stripes.
+
+  - id: div_x2z14w
+    family: usa
+    stance: modify
+    ratio: [2, 3]
+    palette:
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 旧熊旗的白底；州政府说是「无限的可能」，居民说是「还没写的条款」。
+          en: The white field of the old Bear Flag; the state government calls it limitless possibility, the residents the terms not yet written.
+      - hex: '#B22234'
+        zh: 红
+        en: red
+        means:
+          zh: 旧熊旗的红条和红星，「我们还没想好的东西」。
+          en: The red stripe and star of the old Bear Flag, the thing we have not decided yet.
+      - hex: '#7A4A23'
+        zh: 熊褐
+        en: bear brown
+        means:
+          zh: 棕熊，自然；第一稿有六条腿。
+          en: The grizzly, nature; the first draft had six legs.
+      - hex: '#3E7D32'
+        zh: 草绿
+        en: grass green
+        means:
+          zh: 熊脚下那一小片草地，中央渴谷里剩下的绿色。
+          en: The little patch of grass under the bear, the green left in the Central Thirsty Valley.
+      - hex: '#E8B523'
+        zh: 电路金
+        en: circuit gold
+        means:
+          zh: 电路走线，「未来」；公司城的旗几乎都用这种金。
+          en: The circuit traces, the future; nearly every company town's flag uses this gold.
+    city_rules:
+      zh: 加州的市旗是对美国城市旗的戏仿，按年代分三层。西班牙传教站时代的老城（拉丁裔老镇）用印章旗：蓝底正中一枚市印，印环上用英语和西班牙语写满市名、建市年份和格言，远看是一团看不清的圆，这正是被批评的「床单上的印章」，在这里是有意的。淘金和铁路时代的老城用把州旗缩小放在角上、其余旗面写市名的旗。人工智能时代的公司城用公司标志一样的旗：单色底、一个圆角图形、一行无衬线字，有的旗上还印着赞助商。偶尔有一座市（通常是工会或社区组织重新设计的）挂一面真正的好旗：两三种颜色、一个简单图形、没有字，像芝加哥或丹佛那样被市民自发印在 T 恤上。
+      en: California's city flags parody American city flags, in three layers by age. The old towns of the Spanish mission era (the old Latino towns) fly seals; a city seal in the middle of blue, its ring crammed with the name in English and Spanish, the founding year and a motto, a blur from any distance; this is the criticised seal on a bedsheet, here on purpose. The old towns of the gold rush and the railway fly the state flag shrunk into a corner with the city's name written across the rest. The company towns of the AI age fly flags like company logos, a plain field, a rounded shape and a line of sans-serif type, some with a sponsor printed on them. Once in a while a city (usually one redesigned by a union or a neighbourhood group) flies a genuinely good flag, two or three colours, a simple figure and no words, printed on T-shirts by its own people like Chicago's or Denver's.
+    party_rules:
+      zh: 熊、红星和电路走线留给州。政党旗可以戏仿美国政党的标志：两大党各有一只动物，第三党用渐变色和英文口号；左翼的工会党和失业者组织用红底加工具，不用星。
+      en: The bear, the red star and the circuit traces are kept for the state. Party flags may parody American party marks; each of the two big parties has an animal, third parties use gradients and English slogans, and the left's union party and organisations of the jobless use red with tools and no star.
+
+  # ---------------------------------------------------------------- Ranova: the United Republic and the treaty states
+  - id: div_p735rv
+    family: united_republic
+    stance: keep
+    ratio: [1, 2]
+    palette:
+      - hex: '#0B6B3A'
+        zh: 绿
+        en: green
+        means:
+          zh: 全岛的土地，从高原到两侧的群岛。
+          en: The land of the whole island, from the highlands to the isles on either side.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 斜十字，把本岛和两侧群岛连在一起的道路和航线；联合的标志。
+          en: The saltire, the roads and sea lanes joining the main island to the isles on either side; the sign of union.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 中央的红盘，共和国的人民；船旗里红色旗面是民用船旗。
+          en: The red disc at the centre, the people of the republic; among the ensigns a red field is the civil ensign.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 五角星，宪法；船旗圆徽的金边。
+          en: The five-pointed star, the constitution; the gold rim of the ensigns' badge disc.
+    city_rules:
+      zh: 流亡政府不管辖任何城市。它的机构、代表处和难民营登记处挂联合共和国国旗；难民营各区的自治委员会用旧船旗的格式（联合标志在左上角、蓝色政府船旗旗面、白圆徽里是营区的图案），表示它们是共和国在流亡中的一部分。联合共和国时期的旧省旗只作为档案保存，不再升起。
+      en: The government in exile governs no city. Its offices, missions and refugee registration points fly the United Republic flag; the self-governing committees of the camp districts use the old ensign pattern (the union mark in the canton, the blue field of the government ensign, the district's device in a white disc), to say they are part of the republic in exile. The old provincial flags of the United Republic are kept as archives and no longer raised.
+    party_rules:
+      zh: 临时国民议会里的党团可以把联合标志的颜色（绿白红金）用在党旗上，但不得用完整的斜十字和红盘金星。主张联邦统一的党用绿白，旧执政党的残部用旧党旗。
+      en: Parliamentary groups in the provisional assembly may use the union colours (green, white, red, gold) but not the full saltire with the red disc and gold star. Parties for federal reunification use green and white, and the remnants of the old ruling parties their old party flags.
+
+  - id: div_gempde
+    family: united_republic
+    stance: modify
+    ratio: [1, 2]
+    palette:
+      - hex: '#B22234'
+        zh: 船旗红
+        en: ensign red
+        means:
+          zh: 旧联合共和国的红色民用船旗，表明公国依条约和平脱离。
+          en: The red civil ensign of the old United Republic, showing the principality left by treaty and in peace.
+      - hex: '#0B6B3A'
+        zh: 绿
+        en: green
+        means:
+          zh: 左上角联合标志的绿底，与旧共和国的联系。
+          en: The green of the union mark in the canton, the tie to the old republic.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 斜十字和放筹码的圆徽。
+          en: The saltire and the disc that carries the chip.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 联合标志的红盘和筹码的红白相间。
+          en: The red disc of the union mark and the red and white of the chip.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 联合标志的金星和筹码上的星，亲王家族。
+          en: The gold star of the union mark and the star on the chip, the princely house.
+    city_rules:
+      zh: 全国只有萨拉卡一座城市，市旗就是国旗的变体：船旗红底、左上角联合标志，圆徽里换成大公宫所在的岩岬。各赌场和酒店的商号旗用红白，不得用联合标志。
+      en: Saraka is the only city, and its flag is a variant of the national flag; the red ensign with the union mark in the canton, and in the disc the headland of the Prince's palace. The house flags of the casinos and hotels use red and white and may not use the union mark.
+    party_rules:
+      zh: 国民联盟和独立议员不得用联合标志和筹码。国民联盟用上白下红加红色船锚，红色取自船旗，但不带联合标志。
+      en: The National Union and the independent members may not use the union mark or the chip. The National Union flies white over red with a red anchor, the red taken from the ensign but without the union mark.
+
+  - id: div_gebca7
+    family: united_republic
+    stance: modify
+    ratio: [1, 2]
+    palette:
+      - hex: '#1C4E9C'
+        zh: 船旗蓝
+        en: ensign blue
+        means:
+          zh: 旧联合共和国的蓝色政府船旗；萨马伊原是东南群岛的行政中心。
+          en: The blue government ensign of the old United Republic; Samay was the seat of government of the south-eastern isles.
+      - hex: '#0B6B3A'
+        zh: 绿
+        en: green
+        means:
+          zh: 联合标志的绿底。
+          en: The green of the union mark.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 斜十字和圆徽。
+          en: The saltire and the disc.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 三环中的红环，基督教；联合标志的红盘。
+          en: The red ring of the three, Christianity; the red disc of the union mark.
+      - hex: '#2E7D32'
+        zh: 环绿
+        en: ring green
+        means:
+          zh: 三环中的绿环，伊斯兰教。
+          en: The green ring of the three, Islam.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 三环中的金环，佛教；联合标志的金星。
+          en: The gold ring of the three, Buddhism; the gold star of the union mark.
+    city_rules:
+      zh: 首都萨马伊用国旗的蓝色船旗格式，圆徽换成火山。安提瓦和努西法拉岛是条约前就有的老港口，用旧共和国时期的市旗：蓝白两色、一件纹章，不带联合标志。新建的大学区和度假区用现代几何旗，颜色取三环的红、绿、金之一，不得同时用三色，三色并用留给国家。
+      en: The capital Samay flies the blue ensign pattern of the national flag with a volcano in the disc. Antiva and Nosifara, old ports from before the treaty, keep their United Republic era city flags, blue and white with one charge and no union mark. New university and resort districts fly modern geometric flags in one of the three ring colours; all three together are kept for the state.
+    party_rules:
+      zh: 三环和联合标志留给国家。自由民主党、社会民主党和信仰社区联盟各用一种颜色加标志物；现有党旗符合这条：自由民主党是蓝白蓝加金色星环（取自蓝色船旗），社会民主党是红底握手，信仰社区联盟是紫底金书。
+      en: The three rings and the union mark are kept for the state. The Liberal Democrats, the Social Democrats and the Alliance of Faith Communities each take one colour with a device; the present flags fit this; the Liberal Democrats blue-white-blue with a gold ring of stars (from the blue ensign), the Social Democrats clasped hands on red, the Alliance a gold book on purple.
+
+  - id: div_3w5wwh
+    family: united_republic
+    stance: modify
+    ratio: [1, 2]
+    palette:
+      - hex: '#F4F4EF'
+        zh: 船旗白
+        en: ensign white
+        means:
+          zh: 旧联合共和国商港的白色船旗。
+          en: The white ensign of the old United Republic's merchant ports.
+      - hex: '#1A2A5A'
+        zh: 深蓝
+        en: navy
+        means:
+          zh: 铁锚，港口；也是港务局和航运公司的商号旗颜色。
+          en: The anchor, the port; also the colour of the harbour board's and the shipping lines' house flags.
+      - hex: '#0B6B3A'
+        zh: 绿
+        en: green
+        means:
+          zh: 联合标志的绿底。
+          en: The green of the union mark.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 斜十字和圆徽。
+          en: The saltire and the disc.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 联合标志的红盘。
+          en: The red disc of the union mark.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 联合标志的金星和圆徽的金边。
+          en: The gold star of the union mark and the gold rim of the disc.
+    city_rules:
+      zh: 城邦只有一座城，城旗就是国旗；各码头区、保税区和航运公司挂商号旗（house flags）：白或深蓝底、一个字母或一件简单图形，这是自由港最常见的旗。商号旗不得带联合标志。
+      en: The city-state is one city and its flag is the national flag; the terminals, bonded zones and shipping lines fly house flags, white or navy with a letter or a simple figure, the commonest flags in the free port. House flags may not carry the union mark.
+    party_rules:
+      zh: 商会联盟用深蓝镶金边加金色船首，像一面商号旗；民主派可以用旧共和国的绿色加一张选票，表示要求全面直选。
+      en: The Chambers Alliance flies a gold prow on navy within a gold border, like a house flag; the democrats may use the old republic's green with a ballot, for full direct elections.
+
+  - id: div_4nnakk
+    family: united_republic
+    stance: modify
+    ratio: [1, 2]
+    palette:
+      - hex: '#00838F'
+        zh: 潟湖青
+        en: lagoon teal
+        means:
+          zh: 环绕群岛的蓝色潟湖；在旧船旗的格式里换上了群岛自己的颜色。
+          en: The blue lagoons around the isles; the isles' own colour put into the old ensign pattern.
+      - hex: '#E8735A'
+        zh: 珊瑚
+        en: coral
+        shades: ['#7A2E1F']
+        means:
+          zh: 宝贝贝壳，母亲传给女儿的信物；只有国旗和母亲议会可以用宝贝。
+          en: The cowrie, the token a mother hands to her daughter; only the national flag and the Mothers' Council may use the cowrie.
+      - hex: '#0B6B3A'
+        zh: 绿
+        en: green
+        means:
+          zh: 联合标志的绿底。
+          en: The green of the union mark.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 斜十字和圆徽。
+          en: The saltire and the disc.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 联合标志的红盘。
+          en: The red disc of the union mark.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 联合标志的金星。
+          en: The gold star of the union mark.
+    city_rules:
+      zh: 首府伊纳拉用国旗格式，圆徽里换成首府的潟湖。雷尼和各村用氏族旗：潟湖青或珊瑚色底，旗杆一侧是母系氏族的纹样带，从母亲传给女儿时缝上新的一条，旗因此越传越长。城市旗不用联合标志。
+      en: The capital Inara uses the national pattern with its own lagoon in the disc. Reny and the villages fly clan flags, lagoon teal or coral with a band of the matrilineal clan's pattern at the hoist; a new strip is sewn on each time the flag passes from mother to daughter, so the flags grow longer. City flags do not use the union mark.
+    party_rules:
+      zh: 宝贝和联合标志留给国家。海洋公地党用深蓝和浅蓝的海平线加海龟；其余政党用横条和标志物。
+      en: The cowrie and the union mark are kept for the state. The Ocean Commons Party flies a turtle on a horizon of deep and pale blue; other parties use bands with a device.
+
+  - id: div_7t7xz6
+    family: united_republic
+    stance: modify
+    ratio: [1, 2]
+    palette:
+      - hex: '#4A90D9'
+        zh: 淡蓝
+        en: light blue
+        means:
+          zh: 国际机构的颜色，托管。
+          en: The colour of the international bodies, the trusteeship.
+      - hex: '#1A2A5A'
+        zh: 深蓝
+        en: navy
+        means:
+          zh: 旧海军要塞的塔楼，「把要塞变成和平之地」。
+          en: The tower of the old naval fortress, turning the fortress into a place of peace.
+      - hex: '#0B6B3A'
+        zh: 绿
+        en: green
+        shades: ['#2E7D32']
+        means:
+          zh: 联合标志的绿底；较浅的绿是两枝橄榄枝。
+          en: The green of the union mark; the lighter green is the two olive branches.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 斜十字和圆徽。
+          en: The saltire and the disc.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 联合标志的红盘。
+          en: The red disc of the union mark.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 联合标志的金星。
+          en: The gold star of the union mark.
+    city_rules:
+      zh: 全岛只有安巴罗一座城，城旗用国旗格式。难民营各区用淡蓝底、白色圆徽里一件简单图形（区号、井、学校），这是援助机构的识别旗，不是城市旗；各国使馆挂本国国旗，流亡政府的机构挂联合共和国国旗。
+      en: Ambaro is the only town, and its flag follows the national pattern. The camp districts fly light blue with a simple figure in a white disc (a district number, a well, a school), aid agency identification flags rather than city flags; embassies fly their national flags, and the government in exile's offices the United Republic flag.
+    party_rules:
+      zh: 岛民理事会选举不分政党，候选人名单用淡蓝底加号码。托管地内禁止展示交战各方的军旗和运动旗。
+      en: Elections to the Islanders' Council are non-partisan; candidate lists use light blue with a number. Displaying the war flags and movement banners of the warring sides is banned in the trust territory.
+
+  # ---------------------------------------------------------------- Ranova: the red banners
+  - id: div_r9whm0
+    family: red_banner
+    stance: modify
+    ratio: [2, 3]
+    palette:
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 革命，工人赤卫队；北方工会运动的红旗。
+          en: The revolution, the workers' red guards; the red banner of the northern trade unions.
+      - hex: '#0B5A2E'
+        zh: 深绿
+        en: deep green
+        means:
+          zh: 北方的雨林和稻田，集体农庄。
+          en: The rainforest and rice fields of the north, the collective farms.
+      - hex: '#F6C343'
+        zh: 金
+        en: gold
+        means:
+          zh: 半个齿轮、稻穗和五角星，工农联盟和党的领导；金色五角星只属于国家和共产党。
+          en: The half cogwheel, the rice sheaf and the star, the alliance of workers and peasants and the leadership of the Party; the gold star belongs to the state and the Communist Party alone.
+    city_rules:
+      zh: 像苏联各加盟共和国在 1950 年代统一改成「红旗加一道横条」那样，阿瓦拉齐的五个市在建国后统一了市旗：上红下绿的国旗格式，红色部分加宽到三分之二，左上角是本市的金色图案（港口、矿山、糖厂、稻穗），不得用齿轮和五角星。首都沃希马希用国旗本身加港口。联合共和国时期的旧市旗被废除，只在博物馆里展出。
+      en: As the Soviet republics all took red flags with a stripe in the 1950s, Avaratsy's five cities had their flags made uniform after the revolution; the national red over green, the red widened to two thirds, with the city's gold device in the upper hoist (a harbour, a mine, a sugar mill, a sheaf) and never the cogwheel or the star. The capital Vohimahy flies the national flag with a harbour. The United Republic era city flags were abolished and survive only in museums.
+    party_rules:
+      zh: 共产党旗是素红旗，正中金色镰刀锤子；人民政治协商委员会和民主党派联合会的旗必须带一小块红色，表示接受党的领导，不得用五角星。流亡和地下的反对派不在国内挂旗。
+      en: The Communist Party flies plain red with a gold hammer and sickle in the middle; the People's Political Consultative Committee and the Federation of Democratic Parties must carry a little red, to show they accept the Party's leadership, and may not use the star. The exiled and underground opposition flies nothing at home.
+
+  - id: div_s07wh5
+    family: red_banner
+    stance: modify
+    ratio: [1, 2]
+    palette:
+      - hex: '#B3171F'
+        zh: 红
+        en: red
+        means:
+          zh: 红太阳，创始领袖；劳动党的红旗。
+          en: The red sun, the founding leader; the red banner of the Workers' Party.
+      - hex: '#1F6E43'
+        zh: 绿
+        en: green
+        means:
+          zh: 国土。
+          en: The land.
+      - hex: '#F2C230'
+        zh: 金
+        en: gold
+        means:
+          zh: 「永恒的光辉」；金星是继承人。
+          en: Eternal radiance; the gold star is the heir.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 红太阳所在的白色圆盘。
+          en: The white disc that holds the red sun.
+    city_rules:
+      zh: 首都安德里安巴和内陆的菲拉纳用国旗的三色横条，红带上的白盘里不是太阳，而是本市的图案；太阳和金星只属于领袖和国家。沿海战争中吞并的法尼里被强令改挂占领者格式的旗，原来的公社红黑旗被禁止，逃到伊瓦洛的流亡公社仍挂旧旗，所以法尼里有两面旗：城里一面，难民村里一面。
+      en: The capital Andriamba and inland Firana fly the national three bands with the city's device, not the sun, in the white disc on the red; the sun and the gold star belong to the leader and the state. Faniry, annexed in the Coastal War, was made to fly a flag in the occupier's pattern and its communes' red and black flag was banned; the exiled communes in Ivalo still fly the old one, so Faniry has two flags, one in the city and one in the refugee villages.
+    party_rules:
+      zh: 劳动党是唯一的政党，党旗是红底上金色的锄头、锤子和毛笔，加一颗金星；社会主义青年同盟用同样的图案，旗面是绿色。其他组织的旗都要带红太阳的白盘。
+      en: The Workers' Party is the only party; its flag is red with a gold hoe, hammer and brush and a gold star; the Socialist Youth League uses the same on green. Every other organisation's flag must carry the white disc of the red sun.
+
+  - id: div_9w60j4
+    family: red_banner
+    stance: modify
+    ratio: [2, 3]
+    palette:
+      - hex: '#B71C1C'
+        zh: 红
+        en: red
+        means:
+          zh: 人民战争，土地革命。
+          en: The people's war, the land revolution.
+      - hex: '#F6C343'
+        zh: 金
+        en: gold
+        means:
+          zh: 五角星、锄头和步枪，「农民拿起武器」。
+          en: The star, the hoe and the rifle, peasants taking up arms.
+      - hex: '#1B1B1B'
+        zh: 黑
+        en: black
+        means:
+          zh: 不在国旗上；用在部队番号旗和袖标上，与红色配成游击队的颜色，旗上常写解放军的简称和番号。
+          en: Not on the flag; used on unit flags and armbands, red and black as the guerrilla colours, often with the army's initials and unit number.
+    city_rules:
+      zh: 解放区没有城市旗传统。伊索卡和卡里两个据点、各村的革命委员会都挂同一面红旗，只在旗杆一侧加一道黑条，写上据点或村名。游击队的部队旗是红黑斜分，带简称和番号，像现实中游击队的旗那样以文字为主。
+      en: The liberated zone has no tradition of city flags. The strongholds of Isoka and Kary and the villages' revolutionary committees all fly the same red flag, with a black strip at the hoist bearing the stronghold's or village's name. Guerrilla unit flags are red and black divided diagonally with initials and a number, mostly lettering, like real guerrilla flags.
+    party_rules:
+      zh: 人民战争党的党旗就是国旗去掉步枪：红底、金星和锄头；解放区民兵用红黑。区内不允许其他政党。
+      en: The Ranovan People's War Party's flag is the national flag without the rifle, red with the gold star and the hoe; the zone's militia use red and black. No other party is allowed in the zone.
+
+  - id: div_0cazhp
+    family: red_banner
+    stance: reject
+    ratio: [2, 3]
+    palette:
+      - hex: '#C0392B'
+        zh: 红
+        en: red
+        means:
+          zh: 工人的团结，码头和纺织厂的工人议会。
+          en: The solidarity of the workers, the dock and mill workers' councils.
+      - hex: '#111111'
+        zh: 黑
+        en: black
+        means:
+          zh: 对一切统治的拒绝；斜切红旗的那一刀。
+          en: The refusal of all rule; the cut that splits the red banner.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 全体大会围坐的圆圈。
+          en: The circle the general assembly sits in.
+    city_rules:
+      zh: 各公社的旗由公社的全体大会表决，公社可以没有旗。惯例是红黑斜分，旗上的白环里放公社的图案（织机、锚、稻穗），工人议会的公社红在上，村社的黑在上。沿海被吞并的公社（法尼里等）在流亡中保留原来的旗，并在白环外加一道缺口，表示「沿海流亡公社」，直到回去为止。
+      en: Each commune's flag is voted by its general assembly, and a commune may have none. By custom it is red and black divided diagonally with the commune's device in the white ring (a loom, an anchor, a sheaf), red uppermost for workers' council communes and black for village communes. The annexed coastal communes (Faniry and the rest) keep their old flags in exile with a gap cut into the ring, the exiled coastal communes, until they return.
+    party_rules:
+      zh: 联合会没有政党，只有协会和民兵。民兵旗是黑底红环；对外联络小组用白底红黑环。任何组织不得用国家标志，因为联合会不承认国家标志这回事。
+      en: The federation has no parties, only associations and the militia. The militia flies a red ring on black; the external liaison group a red and black ring on white. No body may use a state emblem, since the federation does not accept that there is such a thing.
+
+  # ---------------------------------------------------------------- Ranova: the Covenant League
+  - id: div_mj41d0
+    family: covenant
+    stance: reject
+    ratio: [2, 3]
+    palette:
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 高原的晨雾；联邦市旗的上半部。
+          en: The morning mist of the highlands; the upper part of the federal cities' flags.
+      - hex: '#0B3A75'
+        zh: 深蓝
+        en: deep blue
+        means:
+          zh: 联邦两端的大海；星。
+          en: The seas at both ends of the federation; the stars.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 拉丁十字，立国的基督教信仰；取代了联合共和国的斜十字。
+          en: The Latin cross, the Christian faith of the founding; it replaced the United Republic's saltire.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 十字的金边；只用于国旗和联邦机关。
+          en: The gold edge of the cross; for the national flag and federal bodies only.
+    city_rules:
+      zh: 十个联邦市像德国各州一样各有两面旗：市民旗是白蓝两色加本市纹章，政府旗在纹章上方加一颗蓝星（国旗弧上属于本市的那颗）。高原上的老城（首都安博哈拉等）用教区和主教座堂的纹章，常有教堂、钥匙或羔羊；大分裂后接管的联合共和国旧省城去掉旧省旗，换成联邦格式；两端的港市用深蓝在上。首都的市旗用国色，纹章是主教座堂。
+      en: Like the German Länder, each of the ten federal cities has two flags; the civil flag is white and blue with the city's arms, and the government flag adds a blue star above them (the city's own star from the national arc). The old highland towns (the capital Ambohara and others) take the arms of their parishes and cathedrals, often a church, keys or a lamb; the United Republic provincial towns taken over in the Sundering dropped their old flags for the federal pattern; the two port cities put the deep blue on top. The capital's flag uses the national colours with the cathedral as its arms.
+    party_rules:
+      zh: 拉丁十字、十星弧和金边留给国家和教会。政党可以有宗教符号，但不得用拉丁十字，也不得把十字放在国旗的位置（旗杆一侧）：家园党用深蓝底金色等臂十字，基督教人民党用祭衣的酒红加白鸽，联邦自由党用金色和深蓝斜分加猫头鹰（自由派的金黄），高原农民党用绿金两色加稻穗。
+      en: The Latin cross, the arc of ten stars and the gold edge are kept for the state and the churches. Parties may carry religious signs, but not the Latin cross and not a cross where the national flag has it, at the hoist; the Homeland Party flies a gold Greek cross on deep blue, the Christian People's Party a white dove on vestment maroon, the Federal Liberal Party gold and navy divided diagonally with an owl (liberal gold), the Highland Farmers' Party green and gold with a sheaf of rice.
+
+  - id: div_t5zph6
+    family: covenant
+    stance: own
+    ratio: [1, 2]
+    palette:
+      - hex: '#00704A'
+        zh: 绿
+        en: green
+        means:
+          zh: 伊斯兰；各市旗都保留一道绿色。
+          en: Islam; every city flag keeps a band of green.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 新月和八角星，信仰与学问；波浪中的白线是单桅帆船的航迹。
+          en: The crescent and the eight-pointed star, faith and learning; the white line in the wave is a dhow's wake.
+      - hex: '#1E5AA8'
+        zh: 海蓝
+        en: sea blue
+        means:
+          zh: 西海岸和千年的航海贸易；港口城市的旗用蓝色。
+          en: The west coast and a thousand years of seafaring trade; port cities use blue.
+    city_rules:
+      zh: 萨希勒等卡西里老港的旗来自商会：商会的颜色（绿、蓝、白、红）横条，旗杆一侧是清真寺宣礼塔或单桅帆船，有的旗上用卡西里语写商会的名字，这是现实中阿拉伯海港商旗的样式。北部内陆的新城用绿底加本市图案，不用新月和星，那两样留给国家。战争中受袭的北部城镇在旗底加一道黑条纪念死难者。
+      en: Sahil and the other old Kasiri ports have flags from their chambers of commerce, bands in the chamber's colours (green, blue, white, red) with a minaret or a dhow at the hoist, some with the chamber's name in Kasiri, after the merchant flags of real Arab sea ports. The newer inland towns of the north use green with the city's device and never the crescent and star, which are kept for the state. Northern towns struck in the war add a black band at the foot for the dead.
+    party_rules:
+      zh: 新月环抱八角星的组合留给国家和宗教学者委员会，单独的新月可以用：伊斯兰公正党是绿底白新月，海岸民族党是深蓝和米白波浪加白帆，人民劳动党是红底齿轮和锤子；政党旗不得写清真言。
+      en: The crescent embracing an eight-pointed star is kept for the state and the Council of Religious Scholars, while a crescent alone is allowed; the Islamic Justice Party flies a white crescent on green, the Coast National Party a white sail over navy and cream waves, the People's Labour Party a cogwheel and hammer on red; no party flag may bear the shahada.
+
+  - id: div_38z2mg
+    family: covenant
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#7A1F3D'
+        zh: 紫红
+        en: maroon
+        means:
+          zh: 珊瑚礁和苏丹的王袍。
+          en: The coral reefs and the Sultan's robe.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 带六个锯齿的竖条，六个世家。
+          en: The serrated band with six points, the six houses.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 新月，伊斯兰信仰；只用于国旗和王室。
+          en: The crescent, the Islamic faith; for the national flag and the royal house only.
+    city_rules:
+      zh: 三座岛的城镇用六个世家的旗：每个世家一种颜色的锯齿竖条，配紫红或白色旗面，城镇旗就是治理该岛的世家的旗加一件本岛的图案（西岛的鱼、东岛的海滩）。首都努西拉挂国旗本身。外籍劳工的居住区不挂城市旗。
+      en: The towns of the three islands fly the flags of the six houses, a serrated band in each house's colour against maroon or white, a town's flag being the flag of the house that governs its island with the island's device (a fish for the west island, a beach for the east). The capital Nusira flies the national flag itself. The foreign workers' quarters fly no city flags.
+    party_rules:
+      zh: 国内禁止政党，因此没有党旗。商会和宗教团体的旗不得用锯齿竖条和金色新月。
+      en: Parties are banned, so there are no party flags. The flags of chambers of commerce and religious bodies may not use the serrated band or the gold crescent.
+
+  - id: div_78xf6t
+    family: covenant
+    stance: colonial
+    ratio: [1, 2]
+    palette:
+      - hex: '#1F4E99'
+        zh: 宝蓝
+        en: royal blue
+        means:
+          zh: 忠诚；联合共和国时期西北群岛世袭总督的蓝旗。
+          en: Loyalty; the blue flag of the hereditary governors of the north-western isles in the United Republic.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 王冠，王室；总督旗上的徽章在独立后成了国徽。
+          en: The crown, the royal house; the badge of the governors' flag became the national arms at independence.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 王冠上的红宝石。
+          en: The rubies of the crown.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 环绕王国的大海。
+          en: The sea around the kingdom.
+    city_rules:
+      zh: 王国的旗来自总督旗，正如英国殖民地总督的旗在独立后常成为国旗的底子。首都米拉卡用宝蓝底，白浪之上是本市的纹章，不用王冠；农业城镇贝拉诺用白底蓝浪加菠萝。教区和渔港的旗带一个十字或锚，配宝蓝或白色。
+      en: The kingdom's flag comes from the governors' flag, as British colonial governors' flags often became the base of national flags at independence. The capital Miraka flies royal blue with the city's arms above a white wave and no crown; the farming town of Belano white with blue waves and a pineapple. Parish and fishing-port flags carry a cross or an anchor on royal blue or white.
+    party_rules:
+      zh: 王冠留给王室。基督教民主联盟用深绿底白边白十字（绿色是王国的田野），社会自由党用橙白斜分加三个人像，小党各取一种颜色和一件标志物，都不用宝蓝。
+      en: The crown is kept for the royal house. The Christian Democratic Union flies a white cross within a white border on deep green (the kingdom's fields), the Social Liberal Party orange and white divided diagonally with three figures, and the small parties one colour and one device each, none of them royal blue.
+
+  - id: div_gd73a5
+    family: covenant
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#F4A300'
+        zh: 藏红花
+        en: saffron
+        means:
+          zh: 僧袍。
+          en: The monks' robes.
+      - hex: '#8E1B1B'
+        zh: 深红
+        en: deep red
+        means:
+          zh: 王室；国旗的边框。
+          en: The royal house; the border of the flag.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 法轮和莲花；国王居于僧团之上，法轮由王室授予寺院。
+          en: The dharma wheel and the lotus; the king stands above the monastic order and grants the wheel to the monasteries.
+    city_rules:
+      zh: 都城洛哈瓦托和港口桑博用藏红花底，四周深红边框，正中是本城的寺院或港口的图案，不用法轮。各大寺院有自己的长幡，挂在寺门两侧，但不是城市旗。佛教旗（五色旗）在寺院里与国旗并挂。
+      en: The capital Lohavato and the port of Sambo fly saffron within a deep red border with a temple or harbour device at the centre, never the wheel. The great monasteries have their own long banners hung either side of their gates, but they are not city flags. The Buddhist flag of five colours hangs with the national flag in the monasteries.
+    party_rules:
+      zh: 法轮、莲花和深红边框留给国王和寺院。政党只能用藏红花以外的颜色，惯例是绿、蓝和白。
+      en: The wheel, the lotus and the deep red border are kept for the king and the monasteries. Parties may use only colours other than saffron, by custom green, blue and white.
+
+  - id: div_c28art
+    family: covenant
+    stance: own
+    ratio: [3, 2]
+    palette:
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 圣幡的金色旗面，圣山的荣光。
+          en: The gold of the processional banner, the glory of the Holy Mount.
+      - hex: '#7A1020'
+        zh: 深红
+        en: deep red
+        means:
+          zh: 圣山坦德罗和殉道的修士；镶边。
+          en: The Holy Mount of Tendro and the martyred monks; the edging.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 山顶的十字，修道院的信仰。
+          en: The cross on the summit, the monastery's faith.
+    city_rules:
+      zh: 所有旗都是竖挂的三尾圣幡（gonfalon），这是修道院游行的样式，比例 3:2（高大于宽）。十二座修道院各有一面圣幡，颜色和圣徒不同，金深红两色留给神圣议会；首府坦德罗港口小镇用白底深红镶边加船；西北小岛上的女修道院用蓝。圣幡上可以写修道院名，用古教会的字体，这是宗教旗的惯例。
+      en: Every flag is a hanging three-tailed gonfalon, the monastery's processional form, at 3:2 (taller than wide). Each of the twelve monasteries has a gonfalon of its own colour and saint, gold and deep red being kept for the Holy Synod; the port town of Tendro uses white with deep red edging and a boat; the convents on the north-western isle use blue. A gonfalon may bear the monastery's name in the Old Church lettering, as religious banners do.
+    party_rules:
+      zh: 圣山没有政党。骑士团的军旗是白底深红十字（骑士团的旗不参战，只在仪式上用）。
+      en: The Holy Mount has no parties. The Knights' banner is a deep red cross on white, used only in ceremonies, since the order takes no part in war.
+
+  - id: div_zw79v9
+    family: covenant
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#6B1F4E'
+        zh: 紫红
+        en: purple-red
+        means:
+          zh: 白伞宗的僧袍。
+          en: The robes of the White Parasol school.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 宝伞和雪伞山的三峰。
+          en: The parasol and the three peaks of the Snow Parasol range.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 流苏、宝珠和底部的金带，法王和「归法」的土地；只用于国旗和法王。
+          en: The fringe, the jewel and the gold band, the Dharma King and the land that belongs to the Dharma; for the national flag and the King only.
+    city_rules:
+      zh: 都城安巴尼埃洛用紫红底、本城大寺的屋顶；关城瓦瓦拉诺用紫红和白横分，加一道城门。土地归寺院所有，各寺的田庄用寺院的长幡代替村旗。宝伞只属于法王。
+      en: The capital Ambanielo flies purple-red with the roof of its great monastery; the gate town of Vavarano purple-red and white divided with a gateway. The land belongs to the monasteries, and each monastery's estates fly its long banner instead of village flags. The parasol belongs to the Dharma King alone.
+    party_rules:
+      zh: 没有政党。寺院和信众团体的长幡用僧袍色，不用金色。
+      en: There are no parties. Monastery and lay association banners use robe colours, never gold.
+
+  # ---------------------------------------------------------------- Ranova: the Origin Axis
+  - id: div_rbcxzz
+    family: origin_axis
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#A3141B'
+        zh: 红
+        en: red
+        means:
+          zh: 运动的颜色；官方说是「血统」。
+          en: The movement's colour; officially lineage.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 黑边的白色竖带，「家园」。
+          en: The black-edged white upright band, the homeland.
+      - hex: '#111111'
+        zh: 黑
+        en: black
+        means:
+          zh: 三支长矛和炉台横杠，「血统、土地、领袖」。
+          en: The three spears and the hearth bar, lineage, land and leader.
+    city_rules:
+      zh: 建国时所有城市旗被换成运动格式：红底、居中一道黑边白色竖带，带上是本市的黑色图案，像现实中一党制政权把各地的旗都改成运动旗的变体。联合共和国时期的旧市旗被禁止，旧旗在地下网络和流亡社区里流传。夺来的阿拉齐纳牧区上新建的「定居者村」用同一格式，这是占领者的样式；原住民称它们为「被换了旗的土地」。
+      en: At the founding every city flag was replaced with the movement's pattern, red with a black-edged white upright band in the middle bearing the city's device in black, as real one-party regimes have turned local flags into variants of the movement's banner. The United Republic era city flags are banned and circulate in the underground and in exile. The settler villages built on the seized Alatsina pastures use the same pattern, the occupier's style; the indigenous people call them the lands whose flags were changed.
+    party_rules:
+      zh: 民族社会主义运动是唯一的政党，党旗是红褐斜分、左上角一座带星的山峰，与国旗分开；民族卫队用黑底。被取缔的平等公民阵线在国外用米色天空下贯穿全国的蓝色河流和红色链环，「河不问谁的血统」。本世界不用卍字或 SS 闪电。
+      en: The National Socialist Movement is the only party; its flag, red and brown divided diagonally with a starred peak in the upper hoist, is kept apart from the national flag; the National Guard uses black. The banned Equal Citizens' Front of Tsimarovo flies, abroad, the blue river that crosses the country under a cream sky with red chain links, a river that asks no one's lineage. This world never uses a swastika or SS runes.
+
+  - id: div_hm0zqz
+    family: origin_axis
+    stance: reject
+    ratio: [2, 3]
+    palette:
+      - hex: '#111111'
+        zh: 黑
+        en: black
+        means:
+          zh: 旗面；运动认为旧世界已经烧尽。
+          en: The field; the movement holds that the old world has burnt out.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 缺口的圆环，「旧世界的破碎」。
+          en: The broken ring, the breaking of the old world.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 贯穿圆环的斜杠，「新秩序的开端」。
+          en: The slash through the ring, the beginning of the new order.
+    city_rules:
+      zh: 只有一座城市卡波拉，城旗就是运动旗。支队的检查站和巡逻队挂带编号的小三角旗。旧海军军港时期的港旗被焚毁。
+      en: Kabola is the only city and its flag is the movement's flag. The squads' checkpoints and patrols fly small numbered pennants. The harbour flag of the old naval base was burnt.
+    party_rules:
+      zh: 没有政党；新秩序运动和它的支队用同一面旗。邻国普遍禁止展示这面旗。
+      en: There are no parties; the New Order movement and its squads use one flag. Neighbouring states commonly ban its display.
+
+  - id: div_dmf47n
+    family: origin_axis
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#4B5320'
+        zh: 橄榄绿
+        en: olive green
+        means:
+          zh: 军队；军政府的颜色。
+          en: The army; the junta's colour.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 横带，「秩序与和平」。
+          en: The band, order and peace.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 白带的金边，军衔和委员会的权威。
+          en: The gold edge of the white band, the officers' rank and the Committee's authority.
+      - hex: '#C8102E'
+        zh: 红
+        en: red
+        means:
+          zh: 红星，为国牺牲的军人。
+          en: The red star, soldiers who died for the country.
+    city_rules:
+      zh: 政变前的文官政府定过两座城市的旗（红土悬崖和牛群）；政变后军政府把城市旗都改成军区旗：橄榄绿底，左上角是国旗的白带，旗面上写军区番号和城市名，像现实中军政府用军区代替地方政府那样。民间仍在节日里挂旧的红土色市旗，宵禁时被没收。
+      en: The civilian government before the coup set flags for the two cities (the red cliffs, the herds); after the coup the junta made them military district flags, olive with the national white band in the canton and the district number and city name written on, as real juntas replace local government with military districts. People still hang the old red-earth city flags on holidays, and they are seized at curfew.
+    party_rules:
+      zh: 国家拯救运动是唯一允许的组织，旗是橄榄绿底上一枚金环印章，环上写运动的名称，中间一颗红星。旧的文官政党被取缔。
+      en: The National Salvation Movement is the only organisation allowed; its flag is a gold-ringed seal on olive with the movement's name on the ring and a red star at the centre. The old civilian parties are banned.
+
+  - id: div_q7nhd9
+    family: origin_axis
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#4A2463'
+        zh: 紫
+        en: purple
+        means:
+          zh: 忏悔与哀悼的礼仪色，军团员的衬衫。
+          en: The liturgical colour of penance and mourning, the legionaries' shirts.
+      - hex: '#111111'
+        zh: 黑
+        en: black
+        means:
+          zh: 黑边，对殉道者的哀悼。
+          en: The black border, mourning for the martyrs.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 大天使的翅膀。
+          en: The wings of the Archangel.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 光环；只用于国旗和殉道者地宫。
+          en: The halo; for the national flag and the Crypt of the Martyrs only.
+    city_rules:
+      zh: 三个城市用紫底黑边，正中是本城的殉道者或守护圣徒的标记（蜡烛、钥匙、锚），没有翅膀和光环。首都安博希马西的城旗多一道金线，纪念创团队长在港口战死。旗在葬礼上覆盖灵柩，所以每座城的旗都备有大量的副本。
+      en: The three cities fly purple within a black border with the sign of their martyr or patron (a candle, a key, an anchor) and no wings or halo. The capital Ambohimasy adds a gold line for the Founding Captain killed at its port. The flags cover coffins at funerals, so every city keeps a great stock of copies.
+    party_rules:
+      zh: 军团是唯一的政党，用国旗；「纯誓派」等派系用紫底上不同的图案，暗中流传。
+      en: The Legion is the only party and uses the national flag; factions such as the Pure Oath circulate their own devices on purple in secret.
+
+  # ---------------------------------------------------------------- Ranova: ports, plantations and companies
+  - id: div_4f0pgt
+    family: merchant
+    stance: reject
+    ratio: [1, 2]
+    palette:
+      - hex: '#00897B'
+        zh: 青绿
+        en: teal
+        means:
+          zh: 海湾。
+          en: The bay.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 自由；三角中的白星是首都。
+          en: Freedom; the white star in the triangle is the capital.
+      - hex: '#F57C00'
+        zh: 橙
+        en: orange
+        means:
+          zh: 热带的阳光和财富。
+          en: The tropical sun and wealth.
+      - hex: '#1A2A5A'
+        zh: 深蓝
+        en: navy
+        means:
+          zh: 旗杆一侧的三角，宪法和法治。
+          en: The triangle at the hoist, the constitution and the rule of law.
+    city_rules:
+      zh: 首都贝洛瓦用国旗的三色，三角里的白星换成海湾和高楼；内陆的安博塔是出口加工区和种植园城镇，用橙白两色和一朵棉花。贝洛瓦是全岛最开放的社会，市旗由市议会公开征集设计，像现实中的城市旗重新设计运动那样，要求两三种颜色、没有字、二十步外能认出。
+      en: The capital Belova uses the national tricolour with its bay and towers in place of the white star; inland Ambota, an export processing and plantation town, orange and white with a cotton boll. Belova is the island's most open society, and its city flags are chosen by open competition in the city councils, as in real flag redesign movements; two or three colours, no lettering, recognisable at twenty paces.
+    party_rules:
+      zh: 自由党用金黄底深蓝斜带加地球（自由派的金黄），公民联盟用紫白紫加三个人像；政党不得用旗杆一侧的三角和白星。
+      en: The Liberal Party flies a navy bend and a globe on gold (liberal gold), the Civic Alliance purple-white-purple with three figures; no party may use the hoist triangle and white star.
+
+  - id: div_hxyyfe
+    family: merchant
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#9B1B30'
+        zh: 深红
+        en: crimson
+        means:
+          zh: 商船的帆色。
+          en: The colour of merchant sails.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 船舵和燕尾的金线，航海和贸易。
+          en: The rudder and the gold edging of the tongues, seafaring and trade.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 不在国旗上；三大商会的商号旗用白底。
+          en: Not on the flag; the three great chambers' house flags use white.
+    city_rules:
+      zh: 城邦只有一座城，城旗就是国旗。三大商会和各航运家族有商号旗：白底或深红底，一个字母或一件纹章，商会旗是长三角旗，家族旗是燕尾旗，这是现实中航运公司 house flag 的传统。船厂和码头挂商号旗，不挂城旗。
+      en: The city-state is one city and its flag is the national flag. The three chambers and the shipping families have house flags, white or crimson with a letter or a charge, the chambers' as long pennants and the families' swallow-tailed, the tradition of real shipping lines' house flags. Shipyards and quays fly house flags, not the city flag.
+    party_rules:
+      zh: 船舵和三尾留给国家。自由商人党用商船深红加金色印章和钥匙，海员工党用红蓝两色以波浪分开加白锚。
+      en: The rudder and the three tongues are kept for the state. The Free Merchants' Party flies a gold seal with a key on merchant crimson, the Seafarers' Labour Party red and blue parted by a wave with a white anchor.
+
+  - id: div_sh6pkn
+    family: merchant
+    stance: reject
+    ratio: [3, 5]
+    palette:
+      - hex: '#1B4F9C'
+        zh: 蓝
+        en: blue
+        means:
+          zh: 天空与和平；蓝白蓝是现实中中美洲各国旗的家族样式。
+          en: Sky and peace; blue-white-blue is the family pattern of the real Central American flags.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 官方说是纯洁，民间说是「白色在中间」。
+          en: Purity, officially; the white in the middle, says the street.
+      - hex: '#2E7D32'
+        zh: 香草绿
+        en: vanilla green
+        means:
+          zh: 香草花，出口作物。
+          en: The vanilla flower, the export crop.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 花心，种植园的财富。
+          en: The heart of the flower, the plantations' wealth.
+    city_rules:
+      zh: 首都安博维和东部的拉诺马用蓝白蓝加本市的作物（可可、胡椒），庄园区的大种植园挂家族的商号旗，三家族的旗比市旗挂得高。旗帜反映这里的现实：城市旗软弱，家族旗强势。
+      en: The capital Ambovy and Ranoma in the east fly blue-white-blue with their crop (cocoa, pepper); the great estates fly the families' house flags, and the Three Families' flags hang higher than the city flags. The flags show the reality; weak city flags, strong family flags.
+    party_rules:
+      zh: 香草花留给国家。国民团结党用蓝、米黄、蓝横条加一串胡椒果，像国旗的影子；共和自由党用金橙和深褐加天平。民间说两党旗上的颜色都是出资人的颜色。
+      en: The vanilla flower is kept for the state. The National Unity Party flies blue, cream and blue bars with a sprig of pepper, a shadow of the national flag; the Republican Liberal Party gold-orange and dark brown with scales. People say the colours on both are the funders' colours.
+
+  - id: div_3zzzry
+    family: merchant
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#141414'
+        zh: 黑
+        en: black
+        means:
+          zh: 「专业与保密」。
+          en: Professionalism and secrecy.
+      - hex: '#F28C28'
+        zh: 橙
+        en: orange
+        means:
+          zh: 公司的标准色。
+          en: The company's standard colour.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 六边形，「坚固的结构」。
+          en: The hexagon, solid structure.
+    city_rules:
+      zh: 特许领的旗就是卡托拉安全集团的公司标志，只有一座公司城，城旗也是标志，只多一行城名。各部门（航空、训练、后勤）用同一标志换一种辅助色，像公司的子品牌；雇佣兵队伍的队旗是黑橙两色加编号，像现实中私人军事公司的徽章。
+      en: The chartered territory's flag is the Katora Security Group's logo, and its one company town flies the same logo with a line of the town's name. The divisions (aviation, training, logistics) use the same logo in another accent colour, like sub-brands; the mercenary teams fly black and orange with a number, like real private military companies' patches.
+    party_rules:
+      zh: 没有政党。承包商协会的旗是灰底橙色扳手，它是岛上唯一不属于董事会的组织旗。
+      en: There are no parties. The Katora Contractors' Association flies an orange spanner on grey, the only organisation flag on the island that does not belong to the board.
+
+  # ---------------------------------------------------------------- Ranova: ancestral lands
+  - id: div_ht80hm
+    family: ancestral
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#C98A2B'
+        zh: 赭黄
+        en: ochre
+        means:
+          zh: 南方的草原。
+          en: The southern grassland.
+      - hex: '#2F6B2F'
+        zh: 绿
+        en: green
+        means:
+          zh: 森林；旗杆一侧的三角。
+          en: The forest; the triangle at the hoist.
+      - hex: '#5A3A1E'
+        zh: 褐
+        en: brown
+        means:
+          zh: 土地和牛群。
+          en: The land and the herds.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 九个氏族和议事场中央长明的篝火。
+          en: The nine clans and the council fire that never goes out.
+    city_rules:
+      zh: 四个城镇和难民营用氏族旗：每个氏族一种牛的毛色（赭、褐、黑白花、白），旗上是氏族的牛耳记号。议事中心阿拉齐纳用国旗的赭、绿、褐加一团火。被齐马罗沃夺走的牧区上，原来的氏族旗被定居者村的运动旗取代；流离失所的氏族在难民营里把旗倒挂，表示土地还没收回。
+      en: The four towns and the camps fly clan flags, each clan a cattle colour (ochre, brown, pied, white) with the clan's ear-mark. The council seat Alatsina flies the national ochre, green and brown with a fire. On the pastures Tsimarovo seized, the clan flags were replaced by the settler villages' movement flags; displaced clans hang their flags upside down in the camps until the land is returned.
+    party_rules:
+      zh: 没有竞争性政党。九火盟约会用国旗的火；青年火焰阵线用褐底红色火焰。
+      en: There are no competing parties. The Covenant of the Nine Fires uses the national fire; the Youth Fire Front a red flame on brown.
+
+  - id: div_1tan4g
+    family: ancestral
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#1D4E2A'
+        zh: 深绿
+        en: deep green
+        means:
+          zh: 森林；燕尾是叶尖。
+          en: The forest; the swallowtail is a leaf's tip.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 猴面包树和人与森林之间「不可越过的界线」。
+          en: The baobab and the line between people and forest that must not be crossed.
+      - hex: '#8B6B4A'
+        zh: 树皮本色
+        en: undyed bark
+        means:
+          zh: 不在国旗上；营地的旗用不染色的树皮布，本色就是这种褐。
+          en: Not on the flag; the camps' flags are undyed bark cloth, and this brown is its natural colour.
+    city_rules:
+      zh: 野化邦没有城市，几十个营地用树皮布的燕尾小旗，上面用炭或白土画营地的动物（狐猴、隐肛狸、变色龙）。不用发动机织的布和化学染料，所以旗的颜色只有深绿、白和树皮本色。
+      en: The polity has no cities; its camps fly small swallow-tailed bark-cloth flags painted in charcoal or white clay with the camp's animal (a lemur, a fossa, a chameleon). No machine-woven cloth or chemical dye is used, so the flags have only deep green, white and the colour of the bark.
+    party_rules:
+      zh: 没有政党，也没有组织旗。
+      en: There are no parties and no organisation flags.
+
+  - id: div_zybzvt
+    family: ancestral
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#9E1B32'
+        zh: 深红
+        en: deep red
+        means:
+          zh: 太阳之子的日裔王族。
+          en: The solar royal line of the Son of the Sun.
+      - hex: '#2F6B3A'
+        zh: 绿
+        en: green
+        means:
+          zh: 村社的梯田。
+          en: The villages' terraces.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 十六道光芒的太阳；只用于国旗和神庙。
+          en: The sixteen-rayed sun; for the national flag and the temple only.
+    city_rules:
+      zh: 国土分四方、十六个河谷。三座城市和各村用四方的颜色（深红、绿、白、黑，结绳记账的四色绳），城市旗是本方的颜色加一级梯田，河谷旗加本谷的作物。金色太阳只属于太阳之子和神庙。
+      en: The land is divided into four quarters and sixteen valleys. The three cities and the villages use the colours of the quarters (deep red, green, white and black, the four cords of the knotted accounts); a city flag is its quarter's colour with a single terrace, a valley flag adds the valley's crop. The gold sun belongs to the Son of the Sun and the temple alone.
+    party_rules:
+      zh: 没有政党。劳役队用本方颜色的小旗。
+      en: There are no parties. Labour-service teams carry small flags in their quarter's colour.
+
+  - id: div_st5cb2
+    family: ancestral
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#1D4F7A'
+        zh: 石青
+        en: azurite blue
+        shades: ['#163D5E']
+        means:
+          zh: 天的颜色；北斗七星用更深的石青。
+          en: The colour of heaven; the seven stars of the Dipper are a deeper azurite.
+      - hex: '#E3A82B'
+        zh: 杏黄
+        en: apricot yellow
+        means:
+          zh: 成熟的稻谷和天子的袍服；只用于国旗和朝廷。
+          en: Ripe rice and the robe of the Son of Heaven; for the national flag and the court only.
+      - hex: '#B3261E'
+        zh: 朱红
+        en: vermilion
+        means:
+          zh: 宫墙和天子的朱批。
+          en: The palace walls and the emperor's vermilion endorsements.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 衡器，「持平如衡」。
+          en: The steelyard, holding the balance level.
+    city_rules:
+      zh: 四府（承天、稷丰、衡源、鹿鸣）的府旗按古代官署旗的样式：石青底，旗杆一侧一道杏黄以外的颜色竖条（府的颜色），条上用楷书写府名，像现实中东亚古代的官旗以字为主，这是本世界少数允许以文字为主的旗。书院用白底蓝字的院旗。
+      en: The flags of the four prefectures (Chengtian, Jifeng, Hengyuan, Luming) follow old official banners, azurite with a vertical strip at the hoist in the prefecture's colour (never apricot) bearing its name in regular script, mostly lettering like the official banners of old East Asia, one of the few kinds of flag in this world allowed to be chiefly text. The academies fly white with blue lettering.
+    party_rules:
+      zh: 没有政党；朝中的学派（复礼学派等）不用旗。杏黄、朱红边线、北斗和衡器留给天子。
+      en: There are no parties, and the schools at court (the Restoration of Rites school and others) have no flags. Apricot yellow, the vermilion line, the Dipper and the steelyard are kept for the Son of Heaven.
+
+  # ---------------------------------------------------------------- Ranova: prophecy and holy war
+  - id: div_nyhhhg
+    family: visionary
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#8E1B3A'
+        zh: 深红
+        en: deep crimson
+        means:
+          zh: 长幡底部，「旧世界的黑夜将尽」。
+          en: The foot of the pennant, the night of the old world ending.
+      - hex: '#E0662A'
+        zh: 晨橙
+        en: dawn orange
+        means:
+          zh: 渐变的中段，黎明。
+          en: The middle of the gradient, the dawn.
+      - hex: '#F6C343'
+        zh: 金黄
+        en: golden yellow
+        means:
+          zh: 长幡顶部，「最后的黎明」。
+          en: The top of the pennant, the last dawn.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 半日和十一道光芒。
+          en: The half sun and its eleven rays.
+    city_rules:
+      zh: 唯一的城市圣城马扎瓦按十二个同心圆街区规划，每个街区有一面三角长幡，颜色是渐变中的一段（越靠城中心越接近金黄），使徒的街区在中心。长幡都指向东方的大海。
+      en: The holy city Mazava, the only city, is planned as twelve concentric districts, each with a triangular pennant in one step of the gradient (closer to golden yellow nearer the centre), the apostles' district at the heart. Every pennant points east to the sea.
+    party_rules:
+      zh: 没有政党。圣殿护卫队用白底长幡，离开教团的人被禁止携带任何长幡。
+      en: There are no parties. The Temple Guard carries a white pennant, and those who leave the order may carry none.
+
+  - id: div_5b4193
+    family: visionary
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 武装组织所说的「纯洁」。
+          en: What the militants call purity.
+      - hex: '#111111'
+        zh: 黑
+        en: black
+        means:
+          zh: 三峰山和横杠，「坚守的山」。
+          en: The three-peaked mountain and the bar, the mountain that holds out.
+      - hex: '#C8B88A'
+        zh: 土黄
+        en: dust khaki
+        means:
+          zh: 不在旗上；山口据点和收费站的小旗用土黄底写据点名。
+          en: Not on the flag; the small flags of the mountain-pass posts and toll stations are dust khaki with the post's name.
+    city_rules:
+      zh: 没有城市旗传统。贾巴勒和马尔萨挂同一面旗；「委员会」和据点在旗的横杠下写名字。本世界不用清真言黑旗。萨希利亚和国际组织不承认这面旗。
+      en: There is no tradition of city flags. Jabal and Marsa fly the same flag; the committees and posts write their names under the bar. This world never uses the black shahada flag. Neither Sahiliya nor any international body recognises this flag.
+    party_rules:
+      zh: 没有政党；坚山运动用白上深灰下、白色部分一座深灰色的山，与控制区的旗同源。
+      en: There are no parties; the Steadfast Mountain Movement flies white over dark grey with a dark grey mountain on the white, of one stock with the territory's flag.
+
+  # ---------------------------------------------------------------- Vedra: Vania and its fourteen units
+  - id: div_mxk885
+    family: vedra_kingdom
+    stance: modify
+    ratio: [3, 5]
+    palette:
+      - hex: '#2F5D8C'
+        zh: 联邦蓝
+        en: federal blue
+        means:
+          zh: 继承自维德拉王国的蓝；服从联邦的单位和城市旗都保留它。
+          en: The blue inherited from the Kingdom of Vedra; loyal units and their cities keep it.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 王国的白；十四颗星。
+          en: The kingdom's white; the fourteen stars.
+      - hex: '#C9A227'
+        zh: 金
+        en: gold
+        means:
+          zh: 白带里的金线，把各地连在一起的联邦宪法；取代了王国的王冠。
+          en: The gold line in the white band, the federal constitution that holds the lands together; it took the place of the royal crown.
+    city_rules:
+      zh: 联邦的城市旗按单位走，见各单位的条目。通则有四层：王国时代的老城（王宫和要塞周围的老城区、诸公国的旧都）用纹章旗或三色加盾（tricolour with arms），盾上是公国或城市的旧纹章；联邦成立时规划的首都斯韦滕和工业城用联邦的蓝金加一件图案；殖民地和征服地并入联邦后改建的城市沿用所在单位的颜色；战后和近年的新城用现代几何旗。十四颗星（两排各七颗）只属于联邦，任何城市旗不得用。
+      en: Federal city flags follow their unit; see each unit's entry. There are four general layers. The old towns of the kingdom (the old quarters round palaces and forts, the former seats of the principalities) fly banners of arms or a tricolour with a shield of the principality's or town's old arms; the capital Sveten, planned at the founding of the federation, and the industrial towns use the federal blue and gold with a device; towns rebuilt after colonies and conquests joined the federation take their unit's colours; post-war and recent new towns fly modern geometric flags. The fourteen stars (two rows of seven) belong to the federation alone, and no city flag may use them.
+    party_rules:
+      zh: 十四颗星和白带金线留给联邦。全国性政党不得用联邦蓝作底色，但可以用一颗星或一道金线。现有的联邦人民党党旗是深蓝底十四颗金星围着一座房子，与这条冲突，重绘时要换成别的星数或别的图案。地区政党用本单位的颜色；主张独立的运动另有「独立旗」，按政党旗处理，不得同时使用联邦的颜色。
+      en: The fourteen stars and the white band with a gold line are kept for the federation. National parties may not use federal blue as their field but may use a single star or a gold line. The present Federal People's Party flag, fourteen gold stars round a house on deep blue, conflicts with this; in the redesign its stars should be given another number or another device. Regional parties use their unit's colours; independence movements have independence flags, treated as party flags, which may not also use the federal colours.
+
+  - id: div_w802hc
+    family: vania_federal
+    stance: keep
+    ratio: [3, 5]
+    palette:
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 旗面；省会就是联邦首都。
+          en: The field; the provincial seat is the federal capital.
+      - hex: '#2F5D8C'
+        zh: 联邦蓝
+        en: federal blue
+        means:
+          zh: 上方的宽带和天平，取自国旗。
+          en: The broad chief and the scales, from the national flag.
+      - hex: '#C9A227'
+        zh: 金
+        en: gold
+        means:
+          zh: 宽带下缘的金线，联邦宪法。
+          en: The gold line under the chief, the federal constitution.
+    city_rules:
+      zh: 六个市都用联邦蓝白，首都斯韦滕在白底上放旧王宫所在的小山；老工业城维塞尔纳和大学城扎尔诺韦茨用蓝白加金色图案；近年的机场城用现代的蓝白斜分。天平只属于省。
+      en: All six cities use the federal blue and white; the capital Sveten puts the hill of the old palace on white, the old mill town Veselna and the university town Zarnovets blue and white with a gold device, the recent airport town a modern blue and white diagonal. The scales belong to the province alone.
+    party_rules:
+      zh: 同联邦通则。
+      en: As the federal rules.
+
+  - id: div_zg1s5y
+    family: vania_federal
+    stance: modify
+    ratio: [3, 5]
+    palette:
+      - hex: '#E8C547'
+        zh: 金黄
+        en: wheat gold
+        means:
+          zh: 麦田和向日葵。
+          en: The wheat fields and sunflowers.
+      - hex: '#3A7D44'
+        zh: 绿
+        en: green
+        means:
+          zh: 甜菜地和奶牛牧场。
+          en: The beet fields and dairy pastures.
+      - hex: '#4F7CAC'
+        zh: 河蓝
+        en: river blue
+        means:
+          zh: 奥斯塔瓦河；比联邦蓝浅一级，表示服从而不照搬。
+          en: The Ostava; a shade lighter than federal blue, loyal but not copied.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 麦穗，「瓦尼亚粮仓」。
+          en: The sheaf, the granary of Vania.
+    city_rules:
+      zh: 省会拉多诺用金绿四分加河蓝圆盘；水坝城市用河蓝加白色水坝；面粉厂和农机城镇用金绿横分加本市图案。
+      en: The capital Radono flies the gold and green quarters with a river-blue disc; the dam towns river blue with a white dam; the mill and farm-machinery towns gold and green divided with their device.
+    party_rules:
+      zh: 同联邦通则；绿色联邦在省内的支部用自己的党旗，不加麦穗。
+      en: As the federal rules; the Green Federation's branch uses its own flag without the sheaf.
+
+  - id: div_75fr4y
+    family: vania_federal
+    stance: modify
+    ratio: [3, 5]
+    palette:
+      - hex: '#1D4E7A'
+        zh: 深湖蓝
+        en: deep lake blue
+        means:
+          zh: 米罗湖深处的水。
+          en: The deep water of Lake Miro.
+      - hex: '#3E7CB1'
+        zh: 湖蓝
+        en: lake blue
+        means:
+          zh: 湖面的涟漪。
+          en: The ripples on the lake.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 天鹅和白色的涟漪圈。
+          en: The swan and the white rings of ripples.
+    city_rules:
+      zh: 省会利斯特万和电池城维德里纳是工业城，用湖蓝加白色齿轮或电池格；临海的鲁萨尔斯克用海蓝和白色木屋。各市都用蓝色系，因为省把湖当作标志；湖的大部分在布拉什科分离政权手里，省旗上的湖因此也是一种主张。
+      en: The capital Listvan and the battery town Vidrina are industrial and use lake blue with a white cog or battery cells; Rusalsk on the coast sea blue with a white cabin. Every city keeps to blues because the province takes the lake as its sign; most of the lake is held by the Brashko separatists, so the lake on these flags is also a claim.
+    party_rules:
+      zh: 同联邦通则。
+      en: As the federal rules.
+
+  - id: div_0pnwr3
+    family: vania_federal
+    stance: modify
+    ratio: [3, 5]
+    palette:
+      - hex: '#2C7DA0'
+        zh: 海蓝
+        en: sea blue
+        means:
+          zh: 海湾；盾牌的蓝边。
+          en: The bays; the blue edge of the shield.
+      - hex: '#F4E3B1'
+        zh: 沙色
+        en: sand
+        means:
+          zh: 沙滩。
+          en: The beaches.
+      - hex: '#7B2D26'
+        zh: 酒红
+        en: wine red
+        means:
+          zh: 山坡上的葡萄园。
+          en: The vineyards on the slopes.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 盾牌，扇贝是港湾和渔业。
+          en: The shield; the scallop is harbours and fishing.
+    city_rules:
+      zh: 地中海式海岸的老港口是王国时代最早的商港，用三色加盾：本省的海、沙、酒三色之一做旗面，盾上是城市的旧纹章（船、塔、葡萄串）。省会布里亚涅用海蓝加锚盾；新建的集装箱港区和度假区用现代横条。
+      en: The old ports of this Mediterranean coast were the kingdom's first trading ports and fly a tricolour with arms, one of the province's sea, sand and wine colours as the field and the town's old arms on a shield (a ship, a tower, a bunch of grapes). The capital Briane flies sea blue with an anchor shield; the new container port and resort districts modern bands.
+    party_rules:
+      zh: 同联邦通则。
+      en: As the federal rules.
+
+  - id: div_w5hpxh
+    family: vania_federal
+    stance: modify
+    ratio: [3, 5]
+    palette:
+      - hex: '#1D3557'
+        zh: 深蓝
+        en: deep navy
+        means:
+          zh: 远海。
+          en: The open sea.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 冬天的浪花，交叉的舵桨。
+          en: The winter surf, the crossed steering oars.
+      - hex: '#9B2226'
+        zh: 要塞红
+        en: fortress red
+        means:
+          zh: 王国时代守卫东北海域的要塞。
+          en: The kingdom's fortress that guarded the north-eastern sea.
+    city_rules:
+      zh: 斯特拉日和灯塔岛上的马亚奇用海军旗的格式：深蓝白四分，中间换上本市的图案（斯特拉日是要塞，马亚奇是灯塔）。驻军的舰艇挂联邦海军旗。
+      en: Strazh and Mayach on the lighthouse isle use the naval pattern, navy and white quartered with their own device at the centre (a fort for Strazh, a lighthouse for Mayach). The garrison's ships fly the federal naval ensign.
+    party_rules:
+      zh: 同联邦通则。
+      en: As the federal rules.
+
+  - id: div_h5trac
+    family: vania_federal
+    stance: modify
+    ratio: [3, 5]
+    palette:
+      - hex: '#1F4E79'
+        zh: 深蓝
+        en: deep blue
+        means:
+          zh: 海；接近联邦蓝，表示改省后取得的公民权。
+          en: The sea; close to federal blue, for the citizenship won when the colony became a province.
+      - hex: '#E9C46A'
+        zh: 金
+        en: gold
+        means:
+          zh: 宽边，公投那年的春天（岛名意为「新的春天」）。
+          en: The broad border, the spring of the referendum year (the island's name means new spring).
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 高举的火炬，「权利要年年重新举起来」。
+          en: The raised torch; rights must be raised again every year.
+    city_rules:
+      zh: 全省只有新韦斯纳一个市，市旗就是省旗去掉火炬、换上港口灯塔。殖民地时期的旧旗（左上角王国旗、蓝底白圆徽里是渔网）保存在博物馆里，岛民说它是「从前的方角旗」。
+      en: Novovesna is the province's only city, and its flag is the provincial flag with the harbour lighthouse in place of the torch. The colonial-era flag (the kingdom's flag in the canton, a fishing net in a white disc on blue) is kept in the museum; islanders call it the old ensign.
+    party_rules:
+      zh: 同联邦通则。
+      en: As the federal rules.
+
+  - id: div_4z3f6y
+    family: vania_federal
+    stance: own
+    ratio: [3, 5]
+    palette:
+      - hex: '#B5651D'
+        zh: 赭
+        en: ochre
+        means:
+          zh: 石砌的村庄和瞭望塔。
+          en: The stone villages and watchtowers.
+      - hex: '#F2E8CF'
+        zh: 米白
+        en: snow white
+        means:
+          zh: 别洛韦尔赫山的雪顶，人字形。
+          en: The snowcap of Belovrkh, the chevron.
+      - hex: '#386641'
+        zh: 深绿
+        en: deep green
+        means:
+          zh: 冰川下的山谷和牧场。
+          en: The valleys and pastures below the glaciers.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 橡树，圣火信仰的源头。
+          en: The oak, the source of the hearth faith.
+    city_rules:
+      zh: 三个市用阿尔沙韦提人的山地旗：赭、雪、绿三色之一做底，加本市的火坛、瞭望塔或橡树叶，不用联邦蓝。村庄的火坛旗是三角小旗，由看守火坛的家族轮流保管。自治区的旗与卡斯特里亚境内的察尔塔用同一组颜色，表示同一个民族。
+      en: The three cities fly the Arshaveti mountain pattern, one of ochre, snow and green as the field with their fire altar, watchtower or oak leaves, and no federal blue. Village altar flags are small triangles kept in turn by the families who tend the fire. The region's colours match Tsarta's across the Kastrian border, one people on both sides.
+    party_rules:
+      zh: 阿尔沙韦提民族大会用自治区的赭、雪、绿三色和人字形；全国性政党在自治区内用双语的党旗。
+      en: The Arshavetian National Congress uses the region's ochre, snow and green and the chevron; national parties fly bilingual flags in the region.
+
+  - id: div_wmwqa0
+    family: vania_federal
+    stance: own
+    ratio: [3, 5]
+    palette:
+      - hex: '#0077B6'
+        zh: 海蓝
+        en: sea blue
+        means:
+          zh: 群岛四周的海。
+          en: The sea around the isles.
+      - hex: '#E9D8A6'
+        zh: 石灰岩黄
+        en: limestone yellow
+        means:
+          zh: 群岛的石灰岩山丘，「石头」。
+          en: The limestone hills, the stones of the name.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 拍打洞穴和小海湾的浪。
+          en: The surf beating on the caves and coves.
+    city_rules:
+      zh: 三个市用群岛的蓝黄白，像海岛自治领那样有自己的民用船旗：渔船挂群岛旗而不是联邦旗，这是加入联邦时保留的特权。市旗是蓝底，加本市的盐田、渔网或灯塔。
+      en: The three cities use the isles' blue, yellow and white, and like island dominions the isles have their own civil ensign; fishing boats fly the isles' flag rather than the federal one, a privilege kept on joining the federation. City flags are blue with the town's salt pans, nets or lighthouse.
+    party_rules:
+      zh: 同联邦通则；群岛的地方政党用蓝黄两色。
+      en: As the federal rules; the isles' local parties use blue and yellow.
+
+  - id: div_e4j47k
+    family: vania_federal
+    stance: modify
+    ratio: [3, 5]
+    palette:
+      - hex: '#5A5A7A'
+        zh: 石板灰
+        en: slate grey
+        means:
+          zh: 高原的岩石和露天矿坑。
+          en: The rock of the highlands and the open pits.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 漫长的冬雪。
+          en: The long winter snow.
+      - hex: '#C9A227'
+        zh: 金
+        en: gold
+        means:
+          zh: 地下的矿藏和「省里坚持留下的钱」；与联邦的金同色，是省里故意留下的联邦痕迹。
+          en: The ore below and the money the province insists on keeping; the same gold as the federation's, the federal trace the province chose to keep.
+    city_rules:
+      zh: 四个矿业城市用三色加盾，盾上是矿锤、矿车或熔炉，旗面用灰白金。省政府在财政争议后把省旗挂在联邦旗之上，被宪法法院裁定违宪；市旗则一直与联邦旗并挂。
+      en: The four mining towns fly a tricolour with arms, a pick, a mine cart or a furnace on the shield, in grey, white and gold. After the fiscal dispute the provincial government hung its flag above the federal one, which the constitutional court ruled unconstitutional; the city flags have always hung beside the federal flag.
+    party_rules:
+      zh: 戈尔纳瓦自主党用金底灰色徽章，不用联邦蓝；全国性政党同联邦通则。
+      en: The Gornava Self-Rule Party uses a grey badge on gold and no federal blue; national parties as the federal rules.
+
+  - id: div_4z3k75
+    family: vania_federal
+    stance: modify
+    ratio: [3, 5]
+    palette:
+      - hex: '#2D6A4F'
+        zh: 绿
+        en: green
+        means:
+          zh: 谷地居民的伊斯兰信仰；八角星。
+          en: The Islamic faith of the valley's people; the eight-pointed star.
+      - hex: '#F4E3B1'
+        zh: 米色
+        en: cream
+        means:
+          zh: 夹在山和海之间的河谷。
+          en: The valley between the mountains and the sea.
+      - hex: '#E07A5F'
+        zh: 杏色
+        en: apricot
+        means:
+          zh: 满谷的杏树、石榴和椰枣。
+          en: The apricot, pomegranate and date trees of the valley.
+    city_rules:
+      zh: 三个市用绿、米、杏三色加本市的图案（清真寺的宣礼塔、教堂钟楼、果园），省会哈伊达尔的旗上宣礼塔和钟楼并列。不用新月，新月在维德拉没有国家专用，但谷里的习惯是把它留给清真寺本身。
+      en: The three cities use green, cream and apricot with their device (a minaret, a church bell tower, an orchard); the capital Haydar puts a minaret and a bell tower side by side. They do not use the crescent; no state on Vedra reserves it, but by the valley's custom it belongs to the mosques themselves.
+    party_rules:
+      zh: 哈伊达尔正义党用米色和绿色；全国性政党同联邦通则。
+      en: The Haydar Justice Party uses cream and green; national parties as the federal rules.
+
+  - id: div_2s5x7j
+    family: vania_federal
+    stance: reject
+    ratio: [3, 5]
+    palette:
+      - hex: '#6B4226'
+        zh: 褐
+        en: brown
+        means:
+          zh: 丘陵上翻开的泥土。
+          en: The turned earth of the hills.
+      - hex: '#E9C46A'
+        zh: 金
+        en: gold
+        means:
+          zh: 小麦和甜菜田。
+          en: The wheat and beet fields.
+      - hex: '#1E1E1E'
+        zh: 黑
+        en: black
+        means:
+          zh: 不在省旗上；国民卫队的旗借用卡斯特里亚国旗的黑线，表示庇护者。
+          en: Not on the provincial flag; the National Guard's flag borrows the black line of the Kastrian flag, the protector's mark.
+    city_rules:
+      zh: 分离政权控制的省会布拉什科和戈拉日按「革命旗」的格式：褐金横条，旗杆一侧一道黑边和本市的图案，不得有蓝色和星。停火线北侧联邦控制的那一小块仍用联邦格式（蓝金加图案），市政府挂联邦旗，所以同一个省有两套市旗，以停火线为界。
+      en: Brashko and Gorazh, held by the separatist government, follow the revolutionary pattern, brown and gold bars with a black edge at the hoist and the town's device, never blue and never stars. The small strip north of the ceasefire line held by the federation keeps the federal pattern (blue and gold with a device) and its councils fly the federal flag, so the province has two sets of city flags, divided by the ceasefire line.
+    party_rules:
+      zh: 分离政权一侧不允许挂联邦政党的旗；布拉什科国民卫队用军绿和土黄的军服色，旗杆一侧一道黑色山形条，即卡斯特里亚的黑线。联邦一侧同联邦通则。
+      en: Federal party flags may not be flown on the separatist side; the Brashko National Guard uses the army green and khaki of its uniform with a black chevron at the hoist, Kastria's black line. The federal side follows the federal rules.
+
+  - id: div_g113sd
+    family: vania_federal
+    stance: reject
+    ratio: [3, 5]
+    palette:
+      - hex: '#C1440E'
+        zh: 赭红
+        en: red ochre
+        means:
+          zh: 岛上的土。
+          en: The island's soil.
+      - hex: '#1F5F8B'
+        zh: 海蓝
+        en: sea blue
+        means:
+          zh: 四周的海；与北面塔拉什的海蓝同色，表示同岛的人。
+          en: The surrounding sea; the same sea blue as Talash to the north, people of one island.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 抽签筹码，「每个人都应该有份」；中间的白条。
+          en: The lot token, everyone should have a share; the white stripe.
+    city_rules:
+      zh: 首府佐瓦里有两面旗：总督府挂联邦旗和殖民地的旧方角旗（左上角联邦旗、蓝底白圆徽里是珍珠贝），山坡下人民委员会控制的老城挂抗议旗的格式（赭红海蓝加白圆片），圆片里放本市图案。西瓦图里只挂抗议旗。这是「殖民地旗」与「革命旗」并存的样子。
+      en: The capital Zovari has two flags; the Governor's House flies the federal flag and the old colonial ensign (the federal flag in the canton, a pearl oyster in a white disc on blue), while the old town below, held by the people's committee, flies the protest pattern (red ochre and sea blue with a white disc) with the town's device in the disc. Sivaturi flies only the protest flag. It is what a colonial flag and a revolutionary flag look like side by side.
+    party_rules:
+      zh: 独立运动的旗就是这面抗议旗；殖民地内的联邦政党不能参加联邦议院选举，挂党旗没有意义，所以很少出现。
+      en: The independence movement's flag is the protest flag itself; federal parties cannot stand for the federal assembly in the colony, so their flags are rarely seen.
+
+  - id: div_5ztd7v
+    family: vania_federal
+    stance: own
+    ratio: [3, 5]
+    palette:
+      - hex: '#7F5539'
+        zh: 褐
+        en: brown
+        means:
+          zh: 西涅戈尔山南段的山地和森林。
+          en: The mountains and forests of the southern Sinegor.
+      - hex: '#DDB892'
+        zh: 沙色
+        en: sand
+        means:
+          zh: 十字，连接深窄山谷的山路。
+          en: The cross, the mountain paths between the narrow valleys.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 牛头，山民世代的放牧。
+          en: The bull's head, the mountain people's herding.
+    city_rules:
+      zh: 托尔卡和杜赫瓦两个城镇在戒严下由联邦官员管理，挂自治区旗和联邦旗；山区游击队控制的村庄挂解放阵线的号角旗。自治区旗本身刻意两边都不靠：没有联邦的蓝，也没有游击队的号角。
+      en: Torka and Dukhva, under martial law and run by federal officials, fly the regional and federal flags; the guerrilla-held villages in the mountains fly the Liberation Front's horn flag. The regional flag itself is careful to lean neither way, with no federal blue and no guerrilla horn.
+    party_rules:
+      zh: 托尔卡解放阵线的旗是橄榄绿底、浅棕方牌上一支牛角号和简称，在戒严区内禁止展示；托尔卡山地游击队用深绿和黑色锯齿分开的旗，没有图案。
+      en: The Torka Liberation Front flies a horn and its initials on a light brown plaque on olive green, banned in the martial law zone; the Torka Mountain Guerrillas fly deep green and black parted dancetty, with no device.
+
+  - id: div_sajfdg
+    family: vania_federal
+    stance: colonial
+    ratio: [3, 5]
+    palette:
+      - hex: '#6C757D'
+        zh: 灰
+        en: grey
+        means:
+          zh: 军政署和驻军。
+          en: The military administration and the garrison.
+      - hex: '#2F5D8C'
+        zh: 联邦蓝
+        en: federal blue
+        means:
+          zh: 左上角的联邦蓝方块，占领者的标记。
+          en: The block of federal blue in the canton, the occupier's mark.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 钥匙，暂由联邦管理，管治名义上只是「过渡」；底边的白带是谷里的河。
+          en: The key, held in trust by the federation, rule that is only provisional in name; the white band at the foot is the valley's river.
+    city_rules:
+      zh: 占领区的城市挂占领者格式的旗：灰底，左上角联邦蓝方块，旗面上是本市的白色图案，像殖民地的船旗。尼日多尔和普雷韦斯原来的特里瓦莱市旗（三个共同体的三色竖条）被收进军政署的仓库，逃到特里瓦莱的原居民在难民区里继续挂它们。
+      en: The zone's cities fly the occupier's pattern, grey with federal blue in the canton and the city's white device, like a colonial ensign. Nizhdol's and Preves's original Trivalean flags (three vertical bands for the three communities) went into the military administration's store; the original inhabitants who fled to Trivale still fly them in the refugee quarters.
+    party_rules:
+      zh: 占领区不设议会，政党不得在区内活动；瓦尼亚语移民可以挂联邦政党的旗。下谷抵抗阵线用黑底暗紫红斜带，在难民区里与原来的市旗并挂。
+      en: The zone has no assembly and parties may not operate in it; Vanian-speaking settlers may fly federal party flags. The Lower Valley Resistance Front flies a dark plum bend on black, hung beside the old city flags in the refugee quarters.
+
+  # ---------------------------------------------------------------- Vedra: Kastria and its five units
+  - id: div_srn7wv
+    family: vedra_kingdom
+    stance: reject
+    ratio: [1, 2]
+    palette:
+      - hex: '#8C2F39'
+        zh: 深红
+        en: crimson
+        means:
+          zh: 独立战争中流的血；拒绝了王国的蓝。
+          en: The blood shed in the war of independence; it rejected the kingdom's blue.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 旗杆一侧的白带，国家对自己的承诺。
+          en: The white band at the hoist, the nation's promise to itself.
+      - hex: '#1E1E1E'
+        zh: 黑
+        en: black
+        means:
+          zh: 黑线，「不再分裂」；只用于国旗和国家机关。
+          en: The black line, never divided again; for the national flag and state bodies only.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 十二道光芒的太阳，复兴。
+          en: The twelve-rayed sun, renewal.
+    city_rules:
+      zh: 城市旗按单位走，见各单位的条目。通则：首都和独立战争中的要塞城市用深红底加金边白盾（三塔城堡、剑），新城（复兴大道一类的独立后新区）用深红白横分加金色图案；王国时代的老城保留自己的旧纹章旗。黑线和十二道光芒的太阳不得出现在任何城市旗上。国家安全总局要求所有市旗在政府网站上以统一的模板显示。
+      en: City flags follow their unit; see each unit's entry. In general the capital and the fortress towns of the war of independence fly crimson with a gold-edged white shield (a three-towered castle, a sword); the new towns (the post-independence districts along avenues like Renewal Avenue) crimson and white divided with a gold device; the old towns of the kingdom keep their old banners of arms. The black line and the twelve-rayed sun may appear on no city flag. The State Security Directorate requires every city flag to appear on government websites in one standard template.
+    party_rules:
+      zh: 黑线和十二道光芒的太阳留给国家。祖国复兴党用酒红底、地平线上升起的金色朝阳（党旗与国旗颜色相近，反对派批评这是把党当作国家）；卡斯特里亚社会党用珊瑚红和白；公民选择和自由卡斯特里亚用蓝、青绿，刻意避开深红。
+      en: The black line and the twelve-rayed sun are kept for the state. The Homeland Renewal Party flies a gold sun rising over a horizon on wine red (so close to the national colours that the opposition says it treats the party as the state); the Socialist Party of Kastria coral and white; Citizens' Choice and Free Kastria blue and teal, deliberately avoiding crimson.
+
+  - id: div_f1bek0
+    family: kastria_state
+    stance: keep
+    ratio: [1, 2]
+    palette:
+      - hex: '#8C2F39'
+        zh: 深红
+        en: crimson
+        means:
+          zh: 国旗的深红；四分的两格。
+          en: The national crimson; two of the quarters.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 国旗的白；另两格。
+          en: The national white; the other two quarters.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 圆盘，剑立在上面，独立战争。
+          en: The disc on which the sword stands, the war of independence.
+    city_rules:
+      zh: 首都卡斯特拉用深红底、金边白盾上的三塔城堡；军工城恰尔纳用深红加剑形图案；大学城和住宅城市用深红白横分加金色图案。六个市围着同一个中心，市旗都保留一点深红。
+      en: The capital Kastra flies crimson with a three-towered castle on a gold-edged white shield; the arms town Charna crimson with a blade-shaped device; the university and residential towns crimson and white divided with a gold device. The six cities ring one centre and every city flag keeps some crimson.
+    party_rules:
+      zh: 同国家通则。
+      en: As the national rules.
+
+  - id: div_vwt90n
+    family: kastria_state
+    stance: own
+    ratio: [1, 2]
+    palette:
+      - hex: '#A44A3F'
+        zh: 砖红
+        en: brick red
+        means:
+          zh: 三角洲的泥土；比国旗的深红浅，也更像泥土。
+          en: The delta's mud; lighter than the national crimson, and more like earth.
+      - hex: '#F2CC8F'
+        zh: 稻黄
+        en: rice yellow
+        means:
+          zh: 稻田。
+          en: The rice fields.
+      - hex: '#3D5A80'
+        zh: 深蓝
+        en: deep blue
+        means:
+          zh: 出湖后的汊道和运河。
+          en: The branches and canals after the river leaves the lake.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 河流波纹。
+          en: The ripples of the river.
+    city_rules:
+      zh: 省会列维纳和港口城市用蓝底白波纹加船或吊车；稻作和渔业城镇用稻黄加鱼或稻穗。三角洲的命运在上游，省旗把河放在最下面最宽的一道，城市旗也都有一道水。
+      en: The capital Levina and the port towns use blue with white ripples and a ship or crane; the rice and fishing towns rice yellow with a fish or a sheaf. The delta's fate lies upstream, so the provincial flag puts the river in the widest, lowest band, and every city flag has a band of water.
+    party_rules:
+      zh: 同国家通则。
+      en: As the national rules.
+
+  - id: div_hcsm26
+    family: kastria_state
+    stance: own
+    ratio: [1, 2]
+    palette:
+      - hex: '#355070'
+        zh: 深蓝
+        en: deep blue
+        means:
+          zh: 海，「天蓝色的海岸」。
+          en: The sea, the azure coast.
+      - hex: '#B56576'
+        zh: 玫瑰红
+        en: rose
+        means:
+          zh: 夕照下的悬崖和花；太阳。
+          en: The cliffs and flowers at sunset; the sun.
+      - hex: '#F8F1E5'
+        zh: 米白
+        en: cream
+        means:
+          zh: 太阳所在的圆盘，全年的阳光。
+          en: The disc that holds the sun, the year-round sunshine.
+    city_rules:
+      zh: 度假城市拉祖尔纳和帕米亚用玫瑰红和深蓝的光芒或横条加本市图案（帆船、悬崖）；产酒的泽拉蒂用米白底加葡萄。王国时代的老城旗保留纹章。
+      en: The resort towns Lazurna and Pamya use rose and deep blue rays or bands with their device (a sailboat, a cliff); the wine town Zelaty cream with grapes. The kingdom-era old town flags keep their arms.
+    party_rules:
+      zh: 同国家通则。
+      en: As the national rules.
+
+  - id: div_v2k2ha
+    family: kastria_state
+    stance: modify
+    ratio: [1, 2]
+    palette:
+      - hex: '#6D2E46'
+        zh: 紫红
+        en: plum red
+        means:
+          zh: 山的颜色；接近国旗的深红，表示「数字复兴」的忠诚。
+          en: The colour of the hills; close to the national crimson, the loyalty of the digital renewal.
+      - hex: '#D9D9D9'
+        zh: 银灰
+        en: silver grey
+        means:
+          zh: 矿石和花岗岩。
+          en: The ore and the granite.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 晶体，铜、铁和稀有金属。
+          en: The crystal, copper, iron and rare metals.
+    city_rules:
+      zh: 省会克列梅拉和矿业城鲁多韦茨用紫红银灰锯齿加本市的矿物或工具；数据中心不挂旗，入口所在的隧道只挂国旗。
+      en: The capital Kremela and the mining town Rudovets use plum and silver grey divided dancetty with their mineral or tool; the data centre flies no flag, and the tunnel at its entrance only the national flag.
+    party_rules:
+      zh: 同国家通则。
+      en: As the national rules.
+
+  - id: div_z356kj
+    family: kastria_state
+    stance: reject
+    ratio: [1, 2]
+    palette:
+      - hex: '#3D5A80'
+        zh: 蓝
+        en: blue
+        means:
+          zh: 山。
+          en: The mountains.
+      - hex: '#F2E8CF'
+        zh: 米白
+        en: snow white
+        means:
+          zh: 雪；与瓦尼亚境内阿尔沙韦提自治区的雪同色。
+          en: The snow; the same snow as the Arshaveti region in Vania.
+      - hex: '#9C6644'
+        zh: 褐
+        en: brown
+        means:
+          zh: 石头村庄；盾牌。
+          en: The stone villages; the shield.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 相握的手，建省时的协定和五十年后自决公投的约定，如今期限已过。
+          en: Clasped hands, the founding agreement and the promised referendum after fifty years, now overdue.
+    city_rules:
+      zh: 察尔塔和阿赫塔里用阿尔沙韦提人的山地旗：竖三色加盾，盾上是火坛或瞭望塔，没有深红。中央政府要求市政府在市旗旁并挂国旗，自治议会抵制选举后，许多村庄只挂火坛三角旗。
+      en: Tsarta and Akhtari fly the Arshaveti mountain pattern, a vertical tricolour with a shield bearing a fire altar or a watchtower, and no crimson. The central government requires the councils to fly the national flag beside their own; since the autonomous assembly boycotted the elections many villages fly only the altar triangles.
+    party_rules:
+      zh: 察尔塔的政党用山、雪、石三色；察尔塔母亲委员会用黑底米白宽边加白色沙漏，这面旗在紧急状态下被禁止。
+      en: Tsarta's parties use the mountain, snow and stone colours; the Committee of Tsarta Mothers flies a white hourglass on black within a cream border, banned under the emergency.
+
+  # ---------------------------------------------------------------- Vedra: the small states
+  - id: div_wnxb26
+    family: vedra_kingdom
+    stance: own
+    ratio: [2, 3]
+    palette:
+      - hex: '#2E5AAC'
+        zh: 蓝
+        en: blue
+        means:
+          zh: 北谷的天主教徒；白十字。
+          en: The Catholics of the north valley; the white cross.
+      - hex: '#2F7D4F'
+        zh: 绿
+        en: green
+        means:
+          zh: 南谷的穆斯林；白新月。
+          en: The Muslims of the south valley; the white crescent.
+      - hex: '#B3312D'
+        zh: 红
+        en: red
+        means:
+          zh: 中谷的圣火信徒；金色火焰。
+          en: The hearth faithful of the middle valley; the gold flame.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 十字和新月。
+          en: The cross and the crescent.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 圣火。
+          en: The sacred flame.
+    city_rules:
+      zh: 每座城按所在山谷用该共同体的颜色（北谷蓝、南谷绿、中谷红），加本城的图案；首都梅杜里是三个共同体合建的，用三色竖条加城门，三条一样宽。十字、新月和火焰留给国家，城市旗不得只用其中一个共同体的符号，避免一座城被认作某一家的。被占领的下谷城市在难民区里保留特里瓦莱格式的旧旗。
+      en: Each city uses its valley's community colour (blue in the north, green in the south, red in the middle) with its own device; the capital Meduri, built by all three, uses the three vertical bands with a gate, equal in width. The cross, crescent and flame are kept for the state, and no city flag may carry the sign of one community alone, so that no city is claimed by one side. The occupied Lower Valley towns keep their Trivalean flags in the refugee quarters.
+    party_rules:
+      zh: 每个政党只能用本共同体的颜色（天主教人民党蓝、伊斯兰团结党绿、圣火联盟红）；跨教派公民党用三色以外的琥珀色和灰色，因为三色已被三家分完。
+      en: Each party may use only its community's colour (the Catholic People's Party blue, the Islamic Unity Party green, the Hearth Union red); the Cross-Faith Citizens' Party uses amber and grey outside the three, since the three colours are all taken.
+
+  - id: div_a78y7e
+    family: vedra_kingdom
+    stance: modify
+    ratio: [5, 8]
+    palette:
+      - hex: '#2E8B57'
+        zh: 绿
+        en: green
+        means:
+          zh: 北方的森林和牧场。
+          en: The northern forests and pastures.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 冬天的雪；偏向旗杆的十字。
+          en: The winter snow; the cross towards the hoist.
+      - hex: '#1D3557'
+        zh: 深蓝
+        en: deep blue
+        means:
+          zh: 北方的海；压在十字中间，是王国的蓝收进了北方的十字。
+          en: The northern sea; set inside the cross, the kingdom's blue taken into a northern cross.
+    city_rules:
+      zh: 像北欧国家那样，塞韦尔纳的市旗是纹章旗：一两种颜色、一件简单的纹章，十字只属于国家。渔港用蓝底，工厂城市用绿底，大学城用白底。最老的王国时代渔港保留旧纹章，半年总罢工后成立的合作社城镇在旗角加一道红线。
+      en: As in the Nordic countries, Severna's city flags are banners of arms, one or two colours and a simple charge, the cross belonging to the state alone. Fishing ports use blue fields, mill towns green and university towns white. The oldest fishing ports of the kingdom's day keep their old arms, and the co-operative towns founded after the six-month general strike add a red line in a corner.
+    party_rules:
+      zh: 十字留给国家。社会民主工党用红底白色方牌加红玫瑰，北方人党用灰白地平线，左翼联盟用紫红，绿党用绿白；政党旗可以带简称，社会民主工党的白色方牌上就写着缩写。
+      en: The cross is kept for the state. The Social Democratic Labour Party uses a white plaque with a red rose on red, the Northerners' Party a grey and white horizon, the Left Alliance purple and red, the Greens green and white; party flags may carry initials, as the Social Democratic Labour Party's white plaque does.
+
+  - id: div_pz96n8
+    family: vedra_kingdom
+    stance: reject
+    ratio: [2, 3]
+    palette:
+      - hex: '#E09F3E'
+        zh: 琥珀
+        en: amber
+        means:
+          zh: 岛上的晚霞。
+          en: The island's evening sky.
+      - hex: '#1F5F8B'
+        zh: 海蓝
+        en: sea blue
+        means:
+          zh: 环岛的大海；与南塔拉什的海蓝同色。
+          en: The sea around the island; the same sea blue as South Talash.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 抽签用的签牌，每个公民都可能被抽中；波浪。
+          en: The lot token that any citizen may draw; the wave.
+    city_rules:
+      zh: 赶走总督时，岛民烧掉了殖民地的方角旗。市旗每年由抽签大会抽出的市民小组决定是否修改，所以每座城的旗都很简单：琥珀和海蓝两色、一道白浪，左上角一个签牌，签牌里是本城的图案（珍珠、渔船、码头）。
+      en: When the islanders drove out the governor they burnt the colonial ensign. Each year a citizens' panel drawn by lot decides whether to change a city's flag, so they stay simple; amber and sea blue, a white wave, and a lot token in the canton carrying the town's device (a pearl, a fishing boat, a quay).
+    party_rules:
+      zh: 没有政党参选，抽签大会不分党派。社团和合作社的旗不得用签牌。
+      en: No parties stand, and the Lot Assembly is non-partisan. Associations and co-operatives may not use the lot token.
+
+  - id: div_b0atcb
+    family: vedra_kingdom
+    stance: own
+    ratio: [1, 1]
+    palette:
+      - hex: '#1B998B'
+        zh: 青绿
+        en: teal
+        means:
+          zh: 城邦的海和账簿的底色。
+          en: The city's sea and the ground of its ledger.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 九个方块，账簿和数据。
+          en: The nine squares, the ledger and the data.
+      - hex: '#E9B949'
+        zh: 金
+        en: gold
+        means:
+          zh: 中间一行最右的一块，城邦本身，账上最值钱的一格。
+          en: The right-hand square of the middle row, the city itself, the most valuable cell in the books.
+    city_rules:
+      zh: 城邦像瑞士各州那样用方旗（1:1），这是它与周围瓦尼亚的长旗最明显的区别。全国只有一座城，各区的旗用三乘三的格子，金格的位置换成本区在地图上的方位；卡梅尼群岛中的小岛用青绿加一格蓝。
+      en: The city-state flies square flags (1:1) like the Swiss cantons, its plainest difference from the long flags of the Vania around it. It is one city; its districts fly the three-by-three grid with the gold cell moved to where the district lies on the map, and its islet in the Kameni Isles teal with one blue cell.
+    party_rules:
+      zh: 公民投票的是「目标纲领」而不是候选人，各纲领联盟的旗像图表：增长纲领用上升的弧线，稳健纲领用圆盘，宜居纲领用一道拱。格子图案留给城邦。
+      en: Citizens vote on target programmes, not candidates, and the programme alliances' flags look like charts; Growth a rising arc, Stability a disc, Liveable City an arch. The grid is kept for the city-state.
+
+  - id: div_j4b86b
+    family: vedra_kingdom
+    stance: modify
+    ratio: [2, 3]
+    palette:
+      - hex: '#2F5D8C'
+        zh: 瓦尼亚蓝
+        en: Vanian blue
+        means:
+          zh: 上半，取自瓦尼亚国旗。
+          en: The upper half, from the Vanian flag.
+      - hex: '#8C2F39'
+        zh: 卡斯特里亚深红
+        en: Kastrian crimson
+        means:
+          zh: 下半，取自卡斯特里亚国旗。
+          en: The lower half, from the Kastrian flag.
+      - hex: '#FFFFFF'
+        zh: 白
+        en: white
+        means:
+          zh: 白浪，两国共有的米罗湖；条约规定旗上不得有任何一国的国徽。
+          en: The white wave, Lake Miro shared by both; the treaty forbids either state's arms on the flag.
+    city_rules:
+      zh: 比例 2:3 是共管条约规定的，既不是瓦尼亚的 3:5，也不是卡斯特里亚的 1:2。城里的街区、学校和邮局按归属挂瓦尼亚或卡斯特里亚的旗，联合委员会的机构挂共管旗；双语学校和湖节的划船队用上蓝下红各半的旗。
+      en: The ratio 2:3 is set by the condominium treaty, neither Vania's 3:5 nor Kastria's 1:2. Districts, schools and post offices fly the Vanian or Kastrian flag by which state runs them, and the Joint Commission's bodies fly the condominium flag; the two-language schools and the lake festival's rowing crews use half blue and half crimson.
+    party_rules:
+      zh: 米罗港本地人党用白色波浪而不用任何一国的颜色；两国的政党在城里各按本国的规则。《湖岸》等卡斯特里亚流亡媒体不挂旗。
+      en: The Miroport Locals' Party uses the white wave and neither state's colour; each state's parties follow their own state's rules in the city. Kastrian exile media such as The Lakeshore fly no flags.

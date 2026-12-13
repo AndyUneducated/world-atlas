@@ -17,16 +17,26 @@ export interface NationFlag {
 
 const GOLD = "#E9B949";
 
-/** The mark of the former United Republic: a white saltire on green, a red disc and a gold star where the arms cross. */
+/**
+ * The mark of the former United Republic: on green, a white saltire set towards the hoist in a square of the
+ * flag's height (so the crossing still shows when the flag is furled), a red disc and a gold star where its arms cross.
+ */
 function unionMark(w: number, h: number) {
-  const t = Math.min(w, h) * 0.2;
-  const r = Math.min(w, h) * 0.2;
+  const t = h * 0.2;
+  const r = h * 0.2;
   return (
     <>
       <rect width={w} height={h} fill="#0B6B3A" />
-      <path d={`M0 0L${w} ${h}M${w} 0L0 ${h}`} stroke="#fff" strokeWidth={t} />
-      <circle cx={w / 2} cy={h / 2} r={r} fill="#C8102E" stroke="#fff" strokeWidth={t * 0.25} />
-      <path d={star(w / 2, h / 2, 5, r * 0.72, r * 0.3)} fill={GOLD} />
+      <path d={`M0 0L${h} ${h}M${h} 0L0 ${h}`} stroke="#fff" strokeWidth={t} />
+      <circle
+        cx={h / 2}
+        cy={h / 2}
+        r={r}
+        fill="#C8102E"
+        stroke="#fff"
+        strokeWidth={t * 0.25}
+      />
+      <path d={star(h / 2, h / 2, 5, r * 0.72, r * 0.3)} fill={GOLD} />
     </>
   );
 }
@@ -45,7 +55,14 @@ function ensign(id: string, field: string, badge: ReactNode) {
       </defs>
       <rect width="60" height="40" fill={field} />
       <g clipPath={`url(#${id}-canton)`}>{unionMark(30, 20)}</g>
-      <circle cx="45" cy="20" r="8.2" fill="#fff" stroke={GOLD} strokeWidth="0.9" />
+      <circle
+        cx="45"
+        cy="20"
+        r="8.2"
+        fill="#fff"
+        stroke={GOLD}
+        strokeWidth="0.9"
+      />
       {badge}
     </>
   );
@@ -61,7 +78,13 @@ function ambohara() {
     <>
       <rect width="60" height="40" fill="#fff" />
       <rect y="27" width="60" height="13" fill="#0B3A75" />
-      <path d="M13 4H19V12H25V18H19V36H13V18H7V12H13Z" fill="#C8102E" stroke={GOLD} strokeWidth="1.2" strokeLinejoin="round" />
+      <path
+        d="M13 4H19V12H25V18H19V36H13V18H7V12H13Z"
+        fill="#C8102E"
+        stroke={GOLD}
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
       {stars.map((d, i) => (
         <path key={i} d={d} fill="#0B3A75" />
       ))}
@@ -80,49 +103,70 @@ function avaratsy() {
         <path d="M22.5 25A7.5 7.5 0 0 1 37.5 25" strokeWidth="2.2" />
         {teeth.map((a) => {
           const r = (a * Math.PI) / 180;
-          return <path key={a} d={`M${30 + 8 * Math.cos(r)} ${25 + 8 * Math.sin(r)}L${30 + 10 * Math.cos(r)} ${25 + 10 * Math.sin(r)}`} strokeWidth="1.8" />;
+          return (
+            <path
+              key={a}
+              d={`M${30 + 8 * Math.cos(r)} ${25 + 8 * Math.sin(r)}L${30 + 10 * Math.cos(r)} ${25 + 10 * Math.sin(r)}`}
+              strokeWidth="1.8"
+            />
+          );
         })}
         <path d="M30 31C30 26 31 21 34 17" strokeWidth="1.1" />
         <path d="M30 31C29 25 26 21 23 19" strokeWidth="1.1" />
-        <path d="M34 17l-1.6 1.2M33.3 19l-1.8 0.6M32.5 21l-1.8 0.3M23 19l1.9 0.4M24.7 20.6l1.7 0.8M26.2 22.5l1.5 1.1" strokeWidth="1" />
+        <path
+          d="M34 17l-1.6 1.2M33.3 19l-1.8 0.6M32.5 21l-1.8 0.3M23 19l1.9 0.4M24.7 20.6l1.7 0.8M26.2 22.5l1.5 1.1"
+          strokeWidth="1"
+        />
       </g>
       <path d={star(30, 9, 5, 4.2, 1.7)} fill="#F6C343" />
     </>
   );
 }
 
-/** Masovoly: green, gold and red bands with a white disc bearing the red sun of the founding house. */
+/** Masovoly: a broad red pale between green, parted by gold lines, with a white disc bearing the red sun of the founding leader and the gold star of his heir. */
 function masovoly() {
   const rays = Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6);
   return (
     <>
       <rect width="60" height="30" fill="#1F6E43" />
-      <rect y="5" width="60" height="20" fill="#F2C230" />
-      <rect y="6.2" width="60" height="17.6" fill="#B3171F" />
-      <circle cx="18" cy="15" r="7.4" fill="#fff" />
+      <rect x="14" width="32" height="30" fill="#F2C230" />
+      <rect x="15.4" width="29.2" height="30" fill="#B3171F" />
+      <circle cx="30" cy="15" r="8.6" fill="#fff" />
       {rays.map((a) => (
-        <path key={a} d={`M${18 + 3.8 * Math.cos(a)} ${15 + 3.8 * Math.sin(a)}L${18 + 6.2 * Math.cos(a)} ${15 + 6.2 * Math.sin(a)}`} stroke="#B3171F" strokeWidth="1" />
+        <path
+          key={a}
+          d={`M${30 + 4.4 * Math.cos(a)} ${15 + 4.4 * Math.sin(a)}L${30 + 7.2 * Math.cos(a)} ${15 + 7.2 * Math.sin(a)}`}
+          stroke="#B3171F"
+          strokeWidth="1.2"
+        />
       ))}
-      <circle cx="18" cy="15" r="3.1" fill="#B3171F" />
-      <path d={star(18, 15, 5, 1.6, 0.65)} fill="#F2C230" />
+      <circle cx="30" cy="15" r="3.6" fill="#B3171F" />
+      <path d={star(30, 15, 5, 1.9, 0.75)} fill="#F2C230" />
     </>
   );
 }
 
-/** Tsimarovo: red with a black-ringed white disc and three black spears over a hearth bar. */
+/** Tsimarovo: red, with a black-edged white pale down the middle, and on it three black spears held by a hearth bar across their shafts. */
 function tsimarovo() {
+  const spear = (x: number, top: number) => (
+    <g key={x}>
+      <path
+        d={`M${x} ${top}C${x + 2.4} ${top + 3} ${x + 2.4} ${top + 6} ${x} ${top + 9}C${x - 2.4} ${top + 6} ${x - 2.4} ${top + 3} ${x} ${top}Z`}
+      />
+      <rect x={x - 0.75} y={top + 8.5} width="1.5" height={34.5 - top - 8.5} />
+      <path d={`M${x - 0.75} 34.5H${x + 0.75}L${x} 36.8Z`} />
+    </g>
+  );
   return (
     <>
       <rect width="60" height="40" fill="#A3141B" />
-      <circle cx="30" cy="20" r="12" fill="#fff" stroke="#111" strokeWidth="1.4" />
+      <rect x="18" width="24" height="40" fill="#111" />
+      <rect x="19.6" width="20.8" height="40" fill="#fff" />
       <g fill="#111">
-        <path d="M29.2 28V12.5L30 9.2L30.8 12.5V28Z" />
-        <path d="M30 9.2L31.8 13H28.2Z" />
-        <path d="M24.4 27.2L22.9 14.7L22.6 12L24.2 14.3L25.6 27Z" />
-        <path d="M22.6 12L24.9 15.3L22 15.9Z" />
-        <path d="M35.6 27.2L37.1 14.7L37.4 12L35.8 14.3L34.4 27Z" />
-        <path d="M37.4 12L35.1 15.3L38 15.9Z" />
-        <rect x="21.5" y="27" width="17" height="2.4" rx="0.4" />
+        {spear(24.3, 6.5)}
+        {spear(30, 3.2)}
+        {spear(35.7, 6.5)}
+        <rect x="21.6" y="24" width="16.8" height="3.4" />
       </g>
     </>
   );
@@ -133,7 +177,12 @@ function kabola() {
   return (
     <>
       <rect width="60" height="40" fill="#111" />
-      <path d="M35.8 11.7A10 10 0 1 0 39.5 17" fill="none" stroke="#fff" strokeWidth="3.2" />
+      <path
+        d="M35.8 11.7A10 10 0 1 0 39.5 17"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="3.2"
+      />
       <path d="M12 34L48 6" stroke="#C8102E" strokeWidth="3.6" />
     </>
   );
@@ -165,7 +214,12 @@ function sahiliya(id: string) {
       <rect width="60" height="40" fill="#fff" mask={`url(#${id}-moon)`} />
       <path d={star(32.5, 15.5, 8, 3.6, 1.7)} fill="#fff" />
       <path d={waves(31, 4, 1.4) + "V40H0Z"} fill="#1E5AA8" />
-      <path d={waves(35.5, 4, 1.2)} fill="none" stroke="#fff" strokeWidth="0.9" />
+      <path
+        d={waves(35.5, 4, 1.2)}
+        fill="none"
+        stroke="#fff"
+        strokeWidth="0.9"
+      />
     </>
   );
 }
@@ -175,7 +229,10 @@ function jabaliya() {
   return (
     <>
       <rect width="60" height="40" fill="#fff" />
-      <path d="M8 30L20 15L25.5 21.5L32 10L39.5 21.5L45 16L54 30Z" fill="#111" />
+      <path
+        d="M8 30L20 15L25.5 21.5L32 10L39.5 21.5L45 16L54 30Z"
+        fill="#111"
+      />
       <rect x="8" y="32.5" width="46" height="2.6" fill="#111" />
     </>
   );
@@ -183,16 +240,28 @@ function jabaliya() {
 
 /** Alatsina: ochre with a green hoist triangle and the ring of nine clans around the council fire. */
 function alatsina() {
-  const dots = Array.from({ length: 9 }, (_, i) => (i * 2 * Math.PI) / 9 - Math.PI / 2);
+  const dots = Array.from(
+    { length: 9 },
+    (_, i) => (i * 2 * Math.PI) / 9 - Math.PI / 2,
+  );
   return (
     <>
       <rect width="60" height="40" fill="#C98A2B" />
       <rect y="34" width="60" height="6" fill="#5A3A1E" />
       <path d="M0 0L22 20L0 40Z" fill="#2F6B2F" />
       {dots.map((a) => (
-        <circle key={a} cx={39 + 7.5 * Math.cos(a)} cy={18 + 7.5 * Math.sin(a)} r="1.5" fill="#fff" />
+        <circle
+          key={a}
+          cx={39 + 7.5 * Math.cos(a)}
+          cy={18 + 7.5 * Math.sin(a)}
+          r="1.5"
+          fill="#fff"
+        />
       ))}
-      <path d="M39 14.5C41.5 17 41.5 20.5 39 21.5C36.5 20.5 36.5 17 39 14.5Z" fill="#fff" />
+      <path
+        d="M39 14.5C41.5 17 41.5 20.5 39 21.5C36.5 20.5 36.5 17 39 14.5Z"
+        fill="#fff"
+      />
     </>
   );
 }
@@ -203,7 +272,14 @@ function faniry() {
     <>
       <path d="M0 0H60L0 40Z" fill="#C0392B" />
       <path d="M60 0V40H0Z" fill="#111" />
-      <circle cx="30" cy="20" r="3.6" fill="none" stroke="#fff" strokeWidth="1.3" />
+      <circle
+        cx="30"
+        cy="20"
+        r="3.6"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="1.3"
+      />
     </>
   );
 }
@@ -229,7 +305,10 @@ function tsiala() {
 
 /** The Realm of the Dawn: a pennant shading from crimson to gold, the half sun rising at the hoist. */
 function dawn(id: string) {
-  const rays = Array.from({ length: 11 }, (_, i) => Math.PI + ((i + 0.5) * Math.PI) / 11);
+  const rays = Array.from(
+    { length: 11 },
+    (_, i) => Math.PI + ((i + 0.5) * Math.PI) / 11,
+  );
   return (
     <>
       <defs>
@@ -241,7 +320,12 @@ function dawn(id: string) {
       </defs>
       <rect width="60" height="40" fill={`url(#${id}-sky)`} />
       {rays.map((a) => (
-        <path key={a} d={`M${13 + 9.5 * Math.cos(a)} ${28 + 9.5 * Math.sin(a)}L${13 + 15 * Math.cos(a)} ${28 + 15 * Math.sin(a)}`} stroke="#fff" strokeWidth="1.1" />
+        <path
+          key={a}
+          d={`M${13 + 9.5 * Math.cos(a)} ${28 + 9.5 * Math.sin(a)}L${13 + 15 * Math.cos(a)} ${28 + 15 * Math.sin(a)}`}
+          stroke="#fff"
+          strokeWidth="1.1"
+        />
       ))}
       <path d="M5 28A8 8 0 0 1 21 28Z" fill="#fff" />
       <rect y="28" width="60" height="1.2" fill="#fff" />
@@ -257,7 +341,15 @@ function ambovy() {
       <rect width="60" height="40" fill="#1B4F9C" />
       <rect y="13.3" width="60" height="13.4" fill="#fff" />
       {petals.map((a) => (
-        <ellipse key={a} cx="30" cy="16.6" rx="1.9" ry="3.6" fill="#2E7D32" transform={`rotate(${a} 30 20)`} />
+        <ellipse
+          key={a}
+          cx="30"
+          cy="16.6"
+          rx="1.9"
+          ry="3.6"
+          fill="#2E7D32"
+          transform={`rotate(${a} 30 20)`}
+        />
       ))}
       <circle cx="30" cy="20" r="1.8" fill={GOLD} />
     </>
@@ -287,10 +379,23 @@ function lohavato() {
     <>
       <rect width="60" height="40" fill="#8E1B1B" />
       <rect x="3" y="3" width="54" height="34" fill="#F4A300" />
-      <circle cx="30" cy="17" r="7.6" fill="none" stroke="#fff" strokeWidth="1.6" />
+      <circle
+        cx="30"
+        cy="17"
+        r="7.6"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="1.6"
+      />
       <circle cx="30" cy="17" r="1.9" fill="#fff" />
       {spokes.map((a) => (
-        <path key={a} d={`M${30 + 1.9 * Math.cos(a)} ${17 + 1.9 * Math.sin(a)}L${30 + 9.4 * Math.cos(a)} ${17 + 9.4 * Math.sin(a)}`} stroke="#fff" strokeWidth="1.1" strokeLinecap="round" />
+        <path
+          key={a}
+          d={`M${30 + 1.9 * Math.cos(a)} ${17 + 1.9 * Math.sin(a)}L${30 + 9.4 * Math.cos(a)} ${17 + 9.4 * Math.sin(a)}`}
+          stroke="#fff"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+        />
       ))}
       <g fill="#fff">
         <path d="M30 26C31.8 28 31.8 30.5 30 32.5C28.2 30.5 28.2 28 30 26Z" />
@@ -314,17 +419,17 @@ function belova() {
   );
 }
 
-/** Nusira: maroon with a serrated white hoist and a gold crescent. */
+/** Nusira: maroon under a white chief that hangs down in six points, and a gold crescent in the middle. */
 function nusira(id: string) {
-  let d = "M0 0H14";
-  for (let i = 0; i < 6; i++) d += `L21 ${(i + 0.5) * (40 / 6)}L14 ${(i + 1) * (40 / 6)}`;
-  d += "H0Z";
+  let d = "M0 0V7";
+  for (let i = 0; i < 6; i++) d += `L${i * 10 + 5} 14L${(i + 1) * 10} 7`;
+  d += "V0Z";
   return (
     <>
       <defs>
         <mask id={`${id}-moon`}>
-          <circle cx="40" cy="20" r="6" fill="#fff" />
-          <circle cx="42.4" cy="19" r="5" fill="#000" />
+          <circle cx="30" cy="26" r="7.2" fill="#fff" />
+          <circle cx="32.7" cy="24.7" r="5.9" fill="#000" />
         </mask>
       </defs>
       <rect width="60" height="40" fill="#7A1F3D" />
@@ -361,7 +466,15 @@ function saraka(id: string) {
     <>
       <circle cx="45" cy="20" r="6" fill="#B22234" />
       {notches.map((a) => (
-        <rect key={a} x="44" y="14" width="2" height="2.2" fill="#fff" transform={`rotate(${a} 45 20)`} />
+        <rect
+          key={a}
+          x="44"
+          y="14"
+          width="2"
+          height="2.2"
+          fill="#fff"
+          transform={`rotate(${a} 45 20)`}
+        />
       ))}
       <circle cx="45" cy="20" r="3.6" fill="#fff" />
       <path d={star(45, 20, 5, 3, 1.2)} fill={GOLD} />
@@ -372,10 +485,12 @@ function saraka(id: string) {
 /** Katora: black with an orange diagonal and the white hexagon of the company. */
 function katora() {
   const hex = (r: number) =>
-    "M" + Array.from({ length: 6 }, (_, i) => {
+    "M" +
+    Array.from({ length: 6 }, (_, i) => {
       const a = Math.PI / 6 + (i * Math.PI) / 3;
       return `${(30 + r * Math.cos(a)).toFixed(2)} ${(20 + r * Math.sin(a)).toFixed(2)}`;
-    }).join("L") + "Z";
+    }).join("L") +
+    "Z";
   return (
     <>
       <rect width="60" height="40" fill="#141414" />
@@ -395,12 +510,21 @@ function varona() {
       <rect width="60" height="40" fill="#9B1B30" />
       <g stroke={GOLD} strokeLinecap="round">
         {spokes.map((a) => (
-          <path key={a} d={`M${20 + 1.5 * Math.cos(a)} ${20 + 1.5 * Math.sin(a)}L${20 + 10 * Math.cos(a)} ${20 + 10 * Math.sin(a)}`} strokeWidth="1.5" />
+          <path
+            key={a}
+            d={`M${20 + 1.5 * Math.cos(a)} ${20 + 1.5 * Math.sin(a)}L${20 + 10 * Math.cos(a)} ${20 + 10 * Math.sin(a)}`}
+            strokeWidth="1.5"
+          />
         ))}
         <circle cx="20" cy="20" r="6.6" fill="none" strokeWidth="1.8" />
       </g>
       <circle cx="20" cy="20" r="2" fill={GOLD} />
-      <path d="M44 0L60 6.7L48 13.3L60 20L48 26.7L60 33.3L44 40" fill="none" stroke={GOLD} strokeWidth="1.2" />
+      <path
+        d="M44 0L60 6.7L48 13.3L60 20L48 26.7L60 33.3L44 40"
+        fill="none"
+        stroke={GOLD}
+        strokeWidth="1.2"
+      />
     </>
   );
 }
@@ -439,7 +563,12 @@ function inara(id: string) {
       <ellipse cx="45" cy="20" rx="4" ry="5.8" fill="#E8735A" />
       <path d="M45 15.2V24.8" stroke="#7A2E1F" strokeWidth="0.9" />
       {[16.8, 18.6, 20.4, 22.2].map((y) => (
-        <path key={y} d={`M44.1 ${y}H45.9`} stroke="#7A2E1F" strokeWidth="0.6" />
+        <path
+          key={y}
+          d={`M44.1 ${y}H45.9`}
+          stroke="#7A2E1F"
+          strokeWidth="0.6"
+        />
       ))}
     </>,
   );
@@ -452,7 +581,12 @@ function ambaro(id: string) {
     "#4A90D9",
     <>
       <path d="M42.6 25V16.5H43.8V15H45V16.5H46.2V15H47.4V25Z" fill="#1A2A5A" />
-      <path d="M40 23C39.5 20 40 17.5 41.4 15.6M50 23C50.5 20 50 17.5 48.6 15.6" fill="none" stroke="#2E7D32" strokeWidth="1" />
+      <path
+        d="M40 23C39.5 20 40 17.5 41.4 15.6M50 23C50.5 20 50 17.5 48.6 15.6"
+        fill="none"
+        stroke="#2E7D32"
+        strokeWidth="1"
+      />
     </>,
   );
 }
@@ -462,9 +596,20 @@ function tendro() {
   return (
     <>
       <rect width="40" height="60" fill={GOLD} />
-      <path d={GONFALON} fill="none" stroke="#7A1020" strokeWidth="3" strokeLinejoin="round" />
+      <path
+        d={GONFALON}
+        fill="none"
+        stroke="#7A1020"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
       <path d="M7 44L20 22L33 44Z" fill="#7A1020" />
-      <path d="M19 10H21V14H24V16H21V22H19V16H16V14H19Z" fill="#fff" stroke="#7A1020" strokeWidth="0.6" />
+      <path
+        d="M19 10H21V14H24V16H21V22H19V16H16V14H19Z"
+        fill="#fff"
+        stroke="#7A1020"
+        strokeWidth="0.6"
+      />
       <rect x="4" y="4" width="32" height="2" fill="#7A1020" />
     </>
   );
@@ -493,7 +638,11 @@ function china() {
       <rect width="60" height="40" fill="#EE1C25" />
       <path d={star(10, 10, 5, 6, 6 * 0.382)} fill="#FFDE00" />
       {small.map(([x, y]) => (
-        <path key={`${x}-${y}`} d={star(x, y, 5, 2, 2 * 0.382, Math.atan2(10 - y, 10 - x))} fill="#FFDE00" />
+        <path
+          key={`${x}-${y}`}
+          d={star(x, y, 5, 2, 2 * 0.382, Math.atan2(10 - y, 10 - x))}
+          fill="#FFDE00"
+        />
       ))}
     </>
   );
@@ -507,13 +656,20 @@ function usa() {
   const stars: string[] = [];
   for (let row = 0; row < 9; row++) {
     const y = (cantonH / 10) * (row + 1);
-    for (let col = row % 2; col < 11; col += 2) stars.push(star((cantonW / 12) * (col + 1), y, 5, 1.23, 1.23 * 0.382));
+    for (let col = row % 2; col < 11; col += 2)
+      stars.push(star((cantonW / 12) * (col + 1), y, 5, 1.23, 1.23 * 0.382));
   }
   return (
     <>
       <rect width="76" height="40" fill="#fff" />
       {Array.from({ length: 7 }, (_, i) => (
-        <rect key={i} y={i * 2 * stripe} width="76" height={stripe} fill="#B22234" />
+        <rect
+          key={i}
+          y={i * 2 * stripe}
+          width="76"
+          height={stripe}
+          fill="#B22234"
+        />
       ))}
       <rect width={cantonW} height={cantonH} fill="#3C3B6E" />
       <path d={stars.join("")} fill="#fff" />
@@ -525,7 +681,6 @@ const SWALLOWTAIL = "M0 0H60L46 20L60 40H0Z";
 const PENNANT = "M0 0L60 20L0 40Z";
 const TONGUES = "M0 0H44L60 6.7L48 13.3L60 20L48 26.7L60 33.3L44 40H0Z";
 const GONFALON = "M0 0H40V48L33.3 60L26.7 48L20 60L13.3 48L6.7 60L0 48Z";
-
 
 /** Great Heng: azure, with an apricot band at the hoist edged in vermilion bearing the seven azure stars of the Northern Dipper (the fifth, Yuheng, largest), and a gold balance in the fly. */
 function heng() {
@@ -544,12 +699,22 @@ function heng() {
       <rect width="60" height="40" fill="#1D4F7A" />
       <rect width="15" height="40" fill="#E3A82B" />
       <rect x="15" width="1.6" height="40" fill="#B3261E" />
-      <path d={dipper.map(([x, y], i) => (i === 4 ? star(x, y, 5, 2.3, 0.95) : star(x, y, 5, 1.4, 0.58))).join("")} fill="#163D5E" />
+      <path
+        d={dipper
+          .map(([x, y], i) =>
+            i === 4 ? star(x, y, 5, 2.3, 0.95) : star(x, y, 5, 1.4, 0.58),
+          )
+          .join("")}
+        fill="#163D5E"
+      />
       <g fill="none" stroke={GOLD} strokeLinecap="round">
         <path d="M37.5 9V32" strokeWidth="1.8" />
         <path d="M33 32.4H42" strokeWidth="2" />
         <path d="M24.5 11.6H50.5" strokeWidth="1.8" />
-        <path d="M26 11.6L22.4 21.4M26 11.6L29.6 21.4M49 11.6L45.4 21.4M49 11.6L52.6 21.4" strokeWidth="0.7" />
+        <path
+          d="M26 11.6L22.4 21.4M26 11.6L29.6 21.4M49 11.6L45.4 21.4M49 11.6L52.6 21.4"
+          strokeWidth="0.7"
+        />
       </g>
       <circle cx="37.5" cy="8.2" r="1.6" fill={GOLD} />
       <path d="M22 21.4H30A4 3 0 0 1 22 21.4Z" fill={GOLD} />
@@ -560,7 +725,8 @@ function heng() {
 
 /** Legionary State of the Archangel: violet within a black border, a pair of white wings spread upward under a gold halo. */
 function archangel() {
-  const wing = "M29 26.5C25 22.5 18.5 16.5 11 11.5L14.5 17L12.8 17.6L17.2 21.2L15.6 22L20.6 24.6L19.2 25.6L24.4 27.6L23.4 28.8L29 29.6Z";
+  const wing =
+    "M29 26.5C25 22.5 18.5 16.5 11 11.5L14.5 17L12.8 17.6L17.2 21.2L15.6 22L20.6 24.6L19.2 25.6L24.4 27.6L23.4 28.8L29 29.6Z";
   return (
     <>
       <rect width="60" height="40" fill="#111" />
@@ -570,7 +736,14 @@ function archangel() {
         <path d={wing} transform="matrix(-1 0 0 1 60 0)" />
         <rect x="29" y="25" width="2" height="5.4" rx="0.6" />
       </g>
-      <circle cx="30" cy="14.5" r="4" fill="none" stroke={GOLD} strokeWidth="1.4" />
+      <circle
+        cx="30"
+        cy="14.5"
+        r="4"
+        fill="none"
+        stroke={GOLD}
+        strokeWidth="1.4"
+      />
     </>
   );
 }
@@ -581,12 +754,19 @@ function unsurpassedDharma() {
   return (
     <>
       <rect width="60" height="40" fill="#6B1F4E" />
-      <path d="M0 40V32L9 26.5L15 29.5L30 19L45 29.5L51 26.5L60 32V40Z" fill="#fff" />
+      <path
+        d="M0 40V32L9 26.5L15 29.5L30 19L45 29.5L51 26.5L60 32V40Z"
+        fill="#fff"
+      />
       <rect y="36.5" width="60" height="3.5" fill={GOLD} />
       <path d="M30 14.6V19.8" stroke={GOLD} strokeWidth="1.4" />
       <path d="M17 15C19 9.2 24 6.2 30 6.2C36 6.2 41 9.2 43 15Z" fill="#fff" />
       {fringe.map((x) => (
-        <path key={x} d={`M${x} 15A${26 / 12} ${26 / 12} 0 0 0 ${x + 26 / 6} 15Z`} fill={GOLD} />
+        <path
+          key={x}
+          d={`M${x} 15A${26 / 12} ${26 / 12} 0 0 0 ${x + 26 / 6} 15Z`}
+          fill={GOLD}
+        />
       ))}
       <circle cx="30" cy="4.6" r="1.5" fill={GOLD} />
     </>
@@ -599,8 +779,16 @@ function goldenSun() {
   return (
     <>
       <rect width="60" height="40" fill="#9E1B32" />
-      <path d="M0 40V35.5H7.5V31H15V26.5H22.5V22H37.5V26.5H45V31H52.5V35.5H60V40Z" fill="#2F6B3A" />
-      <path d="M0 35.5H7.5V31H15V26.5H22.5V22H37.5V26.5H45V31H52.5V35.5H60" fill="none" stroke={GOLD} strokeWidth="0.8" />
+      <path
+        d="M0 40V35.5H7.5V31H15V26.5H22.5V22H37.5V26.5H45V31H52.5V35.5H60V40Z"
+        fill="#2F6B3A"
+      />
+      <path
+        d="M0 35.5H7.5V31H15V26.5H22.5V22H37.5V26.5H45V31H52.5V35.5H60"
+        fill="none"
+        stroke={GOLD}
+        strokeWidth="0.8"
+      />
       <g stroke={GOLD} strokeLinecap="round">
         {rays.map((a, i) => (
           <path
@@ -611,18 +799,32 @@ function goldenSun() {
         ))}
       </g>
       <circle cx="30" cy="12" r="5" fill={GOLD} />
-      <circle cx="30" cy="12" r="3.2" fill="none" stroke="#9E1B32" strokeWidth="0.6" />
+      <circle
+        cx="30"
+        cy="12"
+        r="3.2"
+        fill="none"
+        stroke="#9E1B32"
+        strokeWidth="0.6"
+      />
     </>
   );
 }
 
 // ── Vedra (维德拉岛, M150) ──
 
-/** Vania: blue over white over blue, a ring of fourteen white stars on the upper blue, one for each first-level unit. */
+/** Vania: blue with a white band across the middle and a gold line through it; fourteen white stars in two rows of seven in the upper hoist, one for each first-level unit. */
 function vania() {
   const stars = Array.from({ length: 14 }, (_, i) => {
-    const a = (i / 14) * Math.PI * 2 - Math.PI / 2;
-    return <path key={i} d={star(12 + 7.2 * Math.cos(a), 12 + 7.2 * Math.sin(a), 5, 1.35, 0.55)} fill="#fff" />;
+    const row = Math.floor(i / 7);
+    const col = i % 7;
+    return (
+      <path
+        key={i}
+        d={star(4.8 + col * 4.2 + row * 2.1, 4.9 + row * 6, 5, 1.8, 0.72)}
+        fill="#fff"
+      />
+    );
   });
   return (
     <>
@@ -642,7 +844,14 @@ function kastria() {
       <rect width="12" height="40" fill="#fff" />
       <rect x="12" width="2" height="40" fill="#1E1E1E" />
       <path d={star(37, 20, 12, 11, 6.5)} fill={GOLD} />
-      <circle cx="37" cy="20" r="5.2" fill="#8C2F39" stroke={GOLD} strokeWidth="1.2" />
+      <circle
+        cx="37"
+        cy="20"
+        r="5.2"
+        fill="#8C2F39"
+        stroke={GOLD}
+        strokeWidth="1.2"
+      />
     </>
   );
 }
@@ -657,7 +866,10 @@ function trivale() {
       <path d="M8.5 12h3v6h5v3h-5v9h-3v-9h-5v-3h5z" fill="#fff" />
       <circle cx="30" cy="20" r="6.5" fill="#fff" />
       <circle cx="32.6" cy="18.8" r="5.6" fill="#2F7D4F" />
-      <path d="M50 11c3 4.5 5 7.5 5 11a5 5 0 0 1-10 0c0-2.6 1.4-4.2 2.6-5.6.2 2 1 3 2 3.4-.4-2.6-.2-5.6.4-8.8z" fill={GOLD} />
+      <path
+        d="M50 11c3 4.5 5 7.5 5 11a5 5 0 0 1-10 0c0-2.6 1.4-4.2 2.6-5.6.2 2 1 3 2 3.4-.4-2.6-.2-5.6.4-8.8z"
+        fill={GOLD}
+      />
     </>
   );
 }
@@ -681,7 +893,14 @@ function talash() {
       <path d={`${waves(24, 4, 2.6, 60)}V40H0Z`} fill="#fff" />
       <path d={`${waves(27, 4, 2.6, 60)}V40H0Z`} fill="#1F5F8B" />
       <circle cx="14" cy="11" r="6" fill="#fff" />
-      <circle cx="14" cy="11" r="3.4" fill="none" stroke="#1F5F8B" strokeWidth="1.2" />
+      <circle
+        cx="14"
+        cy="11"
+        r="3.4"
+        fill="none"
+        stroke="#1F5F8B"
+        strokeWidth="1.2"
+      />
     </>
   );
 }
@@ -691,7 +910,16 @@ function kalmira() {
   const cells = [];
   for (let r = 0; r < 3; r++)
     for (let c = 0; c < 3; c++)
-      cells.push(<rect key={`${r}${c}`} x={19 + c * 8} y={8 + r * 8} width="6" height="6" fill={r === 1 && c === 2 ? GOLD : "#fff"} />);
+      cells.push(
+        <rect
+          key={`${r}${c}`}
+          x={19 + c * 8}
+          y={8 + r * 8}
+          width="6"
+          height="6"
+          fill={r === 1 && c === 2 ? GOLD : "#fff"}
+        />,
+      );
   return (
     <>
       <rect width="60" height="40" fill="#1B998B" />

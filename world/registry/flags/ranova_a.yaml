@@ -1,0 +1,579 @@
+# Flag design records (M201): ranova_a. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+flags:
+  # ── Free Communes of Ivalo ──
+  - id: div_fka4hr               # 伊瓦洛 Ivalo
+    era: revolution
+    pattern: {zh: 无政府工团主义的红黑斜分旗, en: anarcho-syndicalist red-and-black diagonal flag}
+    inherits: {from: div_0cazhp, element: colours}
+    flag: {layout: diagonal, colors: ['#111111', '#C0392B'], extra: [{charge: roundel_ring, color: '#FFFFFF', x: 30, y: 20, size: 24}, {charge: rice_sheaf, color: '#FFFFFF', x: 30, y: 20, size: 12}]}
+    elements:
+      - {part: upper field, color: '#111111', means: {zh: 对一切统治的拒绝；村社的公社旗黑色在上, en: the refusal of all rule; village communes put black uppermost}, source: div_0cazhp}
+      - {part: lower field, color: '#C0392B', means: {zh: 工人的团结, en: the solidarity of the workers}, source: div_0cazhp}
+      - {part: ring, charge: roundel_ring, color: '#FFFFFF', means: {zh: 全体大会围坐的圆圈，大会堂里只有一圈长凳, en: the circle of the general assembly; the hall has only a ring of benches}, source: {zh: 只有一圈长凳}}
+      - {part: charge, charge: rice_sheaf, color: '#FFFFFF', means: {zh: 公社稻作站和存进公社粮仓的收成, en: the Commune Rice Station and the harvest in the commune granary}, source: {zh: 伊瓦洛公社稻作站}}
+    notes:
+      zh: 黑红两色沿对角线斜分，黑色在上，正中一个白色圆环，环里一束白色稻穗。按公社旗的惯例，村社的旗黑色在上，工人议会公社的旗红色在上：黑色是对一切统治的拒绝，红色是工人的团结。白环是全体大会，大会堂里没有主席台，只有一圈长凳；稻穗是伊瓦洛公社稻作站和存进公社粮仓的收成。
+      en: Black and red divided diagonally, black uppermost, with a white ring at the centre and a white sheaf of rice inside it. By the custom of the commune flags, village communes put black on top and workers' council communes red; black is the refusal of all rule, red the solidarity of the workers. The ring is the general assembly, whose hall has no platform, only a ring of benches; the sheaf is the Ivalo Commune Rice Station and the harvest stored in the commune granary.
+
+  # ── Rewilded Polity of Tsiala ──
+  - id: div_qfht7f               # 齐阿拉 Tsiala
+    era: founding
+    pattern: {zh: 树皮布营地旗, en: bark-cloth camp flag}
+    inherits: {from: div_1tan4g, element: colours}
+    flag: {layout: banner, division: bordure, colors: ['#8B6B4A', '#1D4E2A'], charge: bee, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#8B6B4A', means: {zh: 不染色的树皮布本色, en: the natural colour of undyed bark cloth}, source: div_1tan4g}
+      - {part: border, color: '#1D4E2A', means: {zh: 环绕营地的森林, en: the forest round the camps}, source: div_1tan4g}
+      - {part: charge, charge: bee, color: '#FFFFFF', means: {zh: 用白土画的蜜蜂：采野蜂蜜时只取一半蜂巢, en: a bee in white clay; when gathering wild honey only half the comb is taken}, source: {zh: 只取一半蜂巢}}
+    notes:
+      zh: 不染色的树皮布旗面，四周一道深绿宽边，正中用白土画着一只蜜蜂。城旗用树皮纤维手工织成，只在营地之间传递，不用化学染料，旗面就是树皮的本色；深绿的边是环绕营地的森林；蜜蜂来自营地采野蜂蜜的规矩：采蜜前先唱歌安抚蜂群，只取一半蜂巢，把另一半留给森林。
+      en: Undyed bark cloth with a broad deep green border and a bee painted in white clay at the centre. The flag is woven by hand from bark fibre and passed only between the camps, with no chemical dye, so the field is the bark's own colour; the green border is the forest round the camps; the bee comes from the camps' rule for wild honey; they sing to calm the swarm first and take only half the comb, leaving the rest to the forest.
+
+  # ── Sultanate of Nusira ──
+  - id: div_vtqsys               # 努西拉 Nusira
+    era: administrative
+    pattern: {zh: 首都照挂国旗式样（锯齿上带加新月）, en: capital flying the national pattern (pointed top band and crescent)}
+    inherits: {from: div_38z2mg, element: colours}
+    flag: {layout: dancetty, colors: ['#FFFFFF', '#7A1F3D'], count: 6, extra: [{charge: crescent, color: '#E9B949', x: 30, y: 31, size: 12}]}
+    elements:
+      - {part: top band, color: '#FFFFFF', means: {zh: 上方的白带，下缘垂下六个齿尖，六个世家, en: "the white band along the top hanging in six points, the six houses"}, source: {zh: 六个世家宣誓效忠}}
+      - {part: field, color: '#7A1F3D', means: {zh: 珊瑚礁和苏丹的王袍, en: the coral reefs and the Sultan's robe}, source: div_38z2mg}
+      - {part: charge, charge: crescent, color: '#E9B949', means: {zh: 伊斯兰信仰；只用于国旗和王室，首都挂国旗本身, en: "the Islamic faith; for the national flag and the royal house only, and the capital flies the national flag itself"}, source: div_38z2mg}
+    notes:
+      zh: 枣红底，上方一道白带，下缘垂下六个齿尖，白带下方一弯金色新月。按城市规则，首都挂国旗本身，所以市旗照国旗的格式画：白带的六个齿尖是宣誓效忠王室的六个世家，枣红是珊瑚礁和苏丹的王袍，金色新月是伊斯兰信仰。苏丹宫和清真寺沿城中的海湾排开。
+      en: Maroon under a white band along the top whose lower edge hangs in six points, with a gold crescent below it. By the city rules the capital flies the national flag itself, so its flag follows the national pattern; the six points are the six houses sworn to the crown, maroon the coral reefs and the Sultan's robe, and the gold crescent the Islamic faith. The Sultan's palace and the mosque line the bay of the city.
+  - id: div_s55y1p               # 马卡拉 Makara
+    era: old
+    pattern: {zh: 世家旗（上带加本岛图案）, en: house flag (a top band and the island's device)}
+    inherits: {from: div_38z2mg, element: colours}
+    flag: {layout: chief, colors: ['#7A1F3D', '#FFFFFF'], charge_in: ground, charge: fish, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#7A1F3D', means: {zh: 珊瑚礁和苏丹的王袍, en: the coral reefs and the Sultan's robe}, source: div_38z2mg}
+      - {part: top band, color: '#FFFFFF', means: {zh: 国旗上的白带，不带只属于国旗的六个齿尖：一个世家的旗, en: the national white band without the six points kept for the national flag; the flag of one house}, source: div_38z2mg}
+      - {part: charge, charge: fish, color: '#FFFFFF', means: {zh: 西岛的图案；渔民世代在礁盘上捕鱼, en: the west island's device; its fishers have fished the reef flats for generations}, source: {zh: 岛上的渔民世代在礁盘上捕鱼}}
+    notes:
+      zh: 枣红底，上方一道平直的白带，白带下方一条白色的鱼。三座岛的城镇挂治理本岛的世家的旗：世家的旗取国旗上方的白带，但去掉代表全部六个世家的齿尖，只代表其中一家；鱼是西岛的图案，岛上的渔民世代在礁盘上捕鱼，早在海上钻井平台出现以前，马卡拉就是卡西里商人歇脚补水的港湾。
+      en: Maroon with a straight white band along the top and a white fish below it. The towns of the three islands fly the flag of the house that governs their island; a house flag takes the white band of the national flag without the points that stand for all six houses, since it stands for one; the fish is the west island's device, whose fishers have worked the reef flats for generations, and long before the offshore rigs Makara was where Kasiri traders put in for water.
+  - id: div_xby4t2               # 达兰 Daran
+    era: new
+    pattern: {zh: 世家旗（上带加本岛图案）, en: house flag (a top band and the island's device)}
+    inherits: {from: div_38z2mg, element: colours}
+    flag: {layout: chief, colors: ['#FFFFFF', '#7A1F3D'], charge_in: ground, charge: shell, charge_color: '#7A1F3D'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 沿海岸展开的白沙滩, en: the white beaches along the shore}, source: {zh: 白沙滩沿海岸展开}}
+      - {part: top band, color: '#7A1F3D', means: {zh: 治理东岛的世家的旗，与西岛的旗颜色互换, en: "the flag of the house that governs the east island, the west island's colours counterchanged"}, source: div_38z2mg}
+      - {part: charge, charge: shell, color: '#7A1F3D', means: {zh: 东岛的图案「海滩」, en: "the east island's device, the beach"}, source: div_38z2mg}
+    notes:
+      zh: 白底，上方一道枣红横带，下方一枚枣红贝壳。这是治理东岛的世家的旗，与西岛马卡拉的世家旗同一格式而颜色互换：上方的横带是世家的标记；白色是沿海岸展开的白沙滩，贝壳是东岛的图案「海滩」。达兰是苏丹国「后石油愿景」里发展旅游的主角，旱季正是海滩游客最多的时候。
+      en: White with a maroon band along the top and a maroon shell below. It is the flag of the house that governs the east island, in the same form as the house flag of Makara on the west island with the colours counterchanged; the top band is the house's mark, the white the beaches along the shore and the shell the east island's device, the beach. Daran carries the tourism of the sultanate's post-oil vision, and the dry season brings the most visitors to its beaches.
+
+  # ── Free Port of Mahavelo ──
+  - id: div_56918f               # 马哈维洛 Mahavelo
+    era: administrative
+    pattern: {zh: 白色商港船旗（左上角国旗，旗尾圆徽）, en: "white merchant-port ensign (national flag in the canton, badge in the fly)"}
+    inherits: {from: div_3w5wwh, element: canton}
+    flag: {layout: ensign, colors: ['#F4F4EF', '#1A2A5A'], charge: anchor, charge_color: '#F4F4EF'}
+    elements:
+      - {part: canton, means: {zh: 左上角是自由港的国旗，带着联合标志, en: "the free port's national flag in the canton, with the union mark"}, source: div_3w5wwh}
+      - {part: field, color: '#F4F4EF', means: {zh: 旧联合共和国商港的白色船旗, en: the white ensign of the old United Republic's merchant ports}, source: div_3w5wwh}
+      - {part: disc, color: '#1A2A5A', means: {zh: 港务局和航运公司商号旗的深蓝, en: the navy of the harbour board's and shipping lines' house flags}, source: div_3w5wwh}
+      - {part: charge, charge: anchor, color: '#F4F4EF', means: {zh: 铁锚，自由港, en: "the anchor, the free port"}, source: div_3w5wwh}
+    notes:
+      zh: 白色船旗，左上角是自由港的国旗，旗尾一个深蓝圆徽，徽里一只白色铁锚。自由港只有一座城，城旗用船旗的格式，像英国殖民地在船旗上加徽章：白色是旧联合共和国商港的船旗，角上的国旗带着联合标志，表明港口的商会依条约和平分离；铁锚是集装箱码头占满整座小岛的自由港，深蓝是港务局和航运公司商号旗的颜色。
+      en: A white ensign with the free port's national flag in the canton and a navy disc in the fly bearing a white anchor. The free port is a single city and its flag is an ensign, as British colonies put their badges on an ensign; white is the ensign of the old United Republic's merchant ports, and the national flag in the corner carries the union mark, showing that the port's chamber of commerce left by treaty and in peace; the anchor is the free port whose container terminals fill the whole island, and navy the colour of the harbour board's and shipping lines' house flags.
+
+  # ── Katora Chartered Territory ──
+  - id: div_ecyjmg               # 卡托拉 Katora
+    era: logo
+    pattern: {zh: 公司标志旗加城名, en: corporate logo flag with the town's name}
+    inherits: {from: div_3zzzry, element: colours}
+    flag: {layout: wordmark, colors: ['#141414', '#F28C28', '#141414'], charge: shield_plain, charge_color: '#FFFFFF', text: KATORA}
+    elements:
+      - {part: field, color: '#141414', means: {zh: 公司所说的「专业与保密」, en: what the company calls professionalism and secrecy}, source: div_3zzzry}
+      - {part: band, color: '#F28C28', means: {zh: 公司的标准色, en: the company's standard colour}, source: div_3zzzry}
+      - {part: letters, color: '#141414', means: {zh: 公司城的旗只多一行城名, en: the company town's flag adds only a line with its name}, source: div_3zzzry}
+      - {part: charge, charge: shield_plain, color: '#FFFFFF', means: {zh: 集团的本行安保, en: "the group's trade, security"}, source: {zh: 卡托拉安全集团}}
+    notes:
+      zh: 黑底，上方一面白色盾牌，下方一道橙色横带，带上用黑字写着城名 KATORA。特许领的旗就是卡托拉安全集团的公司标志，唯一的公司城只多一行城名：黑色是公司所说的「专业与保密」，橙色是公司的标准色，白盾是集团的本行安保。市旗挂在总部和机场塔台上。
+      en: Black with a white shield above and an orange band along the foot bearing the town's name, KATORA, in black. The territory's flag is the Katora Security Group's logo, and its one company town adds only a line with its name; black is what the company calls professionalism and secrecy, orange its standard colour and the white shield the group's trade, security. The flag flies on the headquarters and the airfield's control tower.
+    exception: {zh: 旗上有字：特许领的规则规定公司城的旗是公司标志加一行城名。, en: 'Lettering: the territory''s rules make the company town''s flag the company logo with a line of the town''s name.'}
+
+  # ── Republic of Belova ──
+  - id: div_xfvevz               # 贝洛瓦 Belova
+    era: administrative
+    pattern: {zh: 旗杆三角三色旗, en: tricolour with a hoist triangle}
+    inherits: {from: div_4f0pgt, element: colours}
+    flag: {layout: hoist, colors: ['#1A2A5A', '#00897B', '#FFFFFF', '#F57C00'], charge: tower, charge_color: '#FFFFFF'}
+    elements:
+      - {part: triangle, color: '#1A2A5A', means: {zh: 宪法和法治, en: the constitution and the rule of law}, source: div_4f0pgt}
+      - {part: upper stripe, color: '#00897B', means: {zh: 海湾, en: the bay}, source: div_4f0pgt}
+      - {part: middle stripe, color: '#FFFFFF', means: {zh: 自由, en: freedom}, source: div_4f0pgt}
+      - {part: lower stripe, color: '#F57C00', means: {zh: 热带的阳光和财富, en: the tropical sun and wealth}, source: div_4f0pgt}
+      - {part: charge, charge: tower, color: '#FFFFFF', means: {zh: 金融中心的玻璃高楼，代替国旗上代表首都的白星, en: "the glass towers of the financial centre, in place of the national flag's star for the capital"}, source: {zh: 玻璃高楼}}
+    notes:
+      zh: 旗杆一侧一个深蓝三角，三角里一座白色塔楼，旗面是青、白、橙三道横条。按城市规则，首都用国旗的三色，只把三角里代表首都的白星换成本市的高楼：深蓝三角是宪法和法治，青色是城市沿岸展开的海湾，白色是自由，橙色是热带的阳光和财富；塔楼是全岛最大的金融中心的玻璃高楼。
+      en: A navy triangle at the hoist with a white tower in it, over three stripes of teal, white and orange. By the city rules the capital keeps the national tricolour and puts its own towers in place of the white star for the capital; the navy triangle is the constitution and the rule of law, teal the bay the city spreads along, white freedom and orange the tropical sun and wealth; the tower is the glass towers of the island's largest financial centre.
+  - id: div_ah0qbp               # 安博塔 Ambota
+    era: new
+    pattern: {zh: 西班牙式横三色（1:2:1）加徽, en: Spanish fess (1:2:1) with a charge}
+    inherits: {from: div_4f0pgt, element: colours}
+    flag: {layout: spanish_fess, colors: ['#F57C00', '#FFFFFF', '#F57C00'], charge: cotton, charge_color: '#F57C00'}
+    elements:
+      - {part: outer stripes, color: '#F57C00', means: {zh: 热带的阳光和财富；出口加工区的工厂, en: the tropical sun and wealth; the factories of the export zone}, source: div_4f0pgt}
+      - {part: middle stripe, color: '#FFFFFF', means: {zh: 自由, en: freedom}, source: div_4f0pgt}
+      - {part: charge, charge: cotton, color: '#F57C00', means: {zh: 周边的甘蔗和棉花种植园, en: the cane and cotton plantations round the town}, source: {zh: 甘蔗和棉花种植园}}
+    notes:
+      zh: 橙、白、橙三道横条，中间的白条宽一倍，白条靠旗杆一侧一朵橙色棉花。贝洛瓦的市旗由市议会公开征集，要求两三种颜色、没有字：橙色取自国旗，是热带的阳光和财富，也是沿高速公路排开的出口加工厂；白色是自由；棉花是周边大片的甘蔗和棉花种植园，市花也是棉花。
+      en: Orange, white and orange across, the white twice as wide, with an orange cotton boll on it toward the hoist. Belova's city flags are chosen by open competition in the councils, with two or three colours and no lettering; orange comes from the national flag, the tropical sun and wealth, and also the export factories along the motorway; white is freedom; the cotton boll is the wide cane and cotton plantations round the town, whose flower is the cotton flower.
+
+  # ── Commonwealth of the Inara Isles ──
+  - id: div_t4rn8w               # 伊纳拉 Inara
+    era: administrative
+    pattern: {zh: 船旗的圆徽（去掉联合标志）, en: the ensign's badge disc without the union mark}
+    inherits: {from: div_4nnakk, element: disc}
+    flag: {layout: offset_disc, colors: ['#00838F', '#FFFFFF'], charge: wavy_water, charge_color: '#00838F'}
+    elements:
+      - {part: field, color: '#00838F', means: {zh: 环绕群岛的潟湖, en: the lagoons round the isles}, source: div_4nnakk}
+      - {part: disc, color: '#FFFFFF', means: {zh: 国旗格式里的圆徽, en: the disc of the national pattern}, source: div_4nnakk}
+      - {part: charge, charge: wavy_water, color: '#00838F', means: {zh: 首府自己的潟湖, en: the capital's own lagoon}, source: {zh: 四周是珊瑚礁和蓝色的潟湖}}
+    notes:
+      zh: 潟湖青底，靠旗杆一侧一个白色圆盘，盘里是青色的潟湖水波。首府沿用国旗的格式，只去掉左上角的联合标志：青色是环绕群岛的潟湖，白盘是国旗上的圆徽；圆徽里不放只属于国旗和母亲议会的宝贝，而换成首府自己的潟湖，伊纳拉岛四周是珊瑚礁和蓝色的潟湖。
+      en: Lagoon teal with a white disc toward the hoist holding teal lagoon waves. The capital keeps the national pattern without the union mark in the canton; teal is the lagoons round the isles and the white disc the badge of the national flag, but instead of the cowrie, kept for the national flag and the Mothers' Council, it holds the capital's own lagoon, for Inara is ringed by coral reefs and blue lagoons.
+  - id: div_gh1s9q               # 雷尼 Reny
+    era: old
+    pattern: {zh: 母系氏族旗（旗杆纹样带）, en: matrilineal clan flag with a patterned hoist band}
+    inherits: {from: div_4nnakk, element: colours}
+    flag: {layout: border, colors: ['#E8735A', '#00838F', '#FFFFFF'], charge: pearl, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#E8735A', means: {zh: 珊瑚色，母女相传的宝贝贝壳的颜色, en: "coral, the colour of the cowrie handed from mother to daughter"}, source: div_4nnakk}
+      - {part: hoist band, color: '#00838F', means: {zh: 潟湖, en: the lagoon}, source: div_4nnakk}
+      - {part: pattern, color: '#FFFFFF', means: {zh: 母系氏族的纹样，旗传给女儿时缝上新的一条, en: the matrilineal clan's pattern; a strip is sewn on each time the flag passes to a daughter}, source: div_4nnakk}
+      - {part: charge, charge: pearl, color: '#FFFFFF', means: {zh: 各母系氏族经营的珍珠养殖场, en: the pearl farms run by the matrilineal clans}, source: {zh: 珍珠养殖场和肉桂园由各母系氏族经营}}
+    notes:
+      zh: 珊瑚色底，旗杆一侧是一道潟湖青的纹样带，带上是白色的菱形纹，旗面上一颗白色珍珠。雷尼和各村挂氏族旗：纹样带是母系氏族的纹样，旗从母亲传给女儿时就缝上新的一条，所以越传越长；珊瑚色是母女相传的宝贝贝壳，青色是潟湖，珍珠是由各母系氏族经营的珍珠养殖场。城名意为「母亲」。
+      en: Coral with a lagoon-teal band at the hoist patterned with white diamonds, and a white pearl in the field. Reny and the villages fly clan flags; the band is the matrilineal clan's pattern, and a new strip is sewn on each time the flag passes from mother to daughter, so it grows longer; coral is the cowrie handed from mother to daughter, teal the lagoon, and the pearl the pearl farms the clans run. The town's name means mother.
+
+  # ── Islamic Emirate of Jabaliya ──
+  - id: div_2e6j0g               # 贾巴勒 Jabal
+    era: founding
+    pattern: {zh: 武装组织的无图像城旗, en: aniconic militant town flag}
+    inherits: {from: div_5b4193, element: colours}
+    flag: {layout: dancetty, colors: ['#FFFFFF', '#111111'], count: 3}
+    elements:
+      - {part: upper field, color: '#FFFFFF', means: {zh: 武装组织所说的「纯洁」, en: what the militants call purity}, source: div_5b4193}
+      - {part: lower field, color: '#111111', means: {zh: 三峰山，「坚守的山」；贾巴勒丘陵, en: the three-peaked mountain that holds out; the Jabal Hills}, source: {zh: 武装组织不许城旗上有任何图像}}
+    notes:
+      zh: 白底，下方黑色，以三个齿尖的锯齿线分开。武装组织不许城旗上有任何图像，只准用图形：三个齿尖是它旗上的三峰山，也是城市所在的贾巴勒丘陵；白色是它所说的「纯洁」，黑色是「坚守的山」。酋长国没有获得任何国家承认，这面旗也一样。
+      en: White over black, divided by a zigzag of three points. The armed group allows no images on the town flag, only shapes; the three points are the three-peaked mountain of its flag and the Jabal Hills the town lies in; white is what it calls purity and black the mountain that holds out. No state recognises the emirate, nor this flag.
+  - id: div_ddag7p               # 马尔萨 Marsa
+    era: occupation
+    pattern: {zh: 武装组织的无图像城旗, en: aniconic militant town flag}
+    inherits: {from: div_5b4193, element: colours}
+    flag: {layout: wavy_bars, colors: ['#FFFFFF', '#111111'], count: 3}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 武装组织所说的「纯洁」, en: what the militants call purity}, source: div_5b4193}
+      - {part: waves, color: '#111111', means: {zh: 黑色取自武装组织的旗；波浪是西北海岸的小港, en: black from the militants' flag; the waves are the small north-west coast port}, source: {zh: 城旗和贾巴勒一样只有图形没有图像}}
+    notes:
+      zh: 白底，下方三道黑色波浪。和贾巴勒的城旗一样只有图形没有图像：波浪是西北海岸的这座小港，渔船和走私快艇共用一个码头；白色是武装组织所说的「纯洁」，黑色取自它的旗。马尔萨被并入控制区后换上了这面旗，挂在港务所和清真寺门前。
+      en: White with three black wavy bars below. Like Jabal's flag it has shapes and no images; the waves are this small port on the north-west coast, where fishing boats and smugglers' speedboats share one quay; white is what the armed group calls purity, and black comes from its flag. Marsa took this flag after it was brought into the group's zone, and it hangs at the harbour office and the mosque.
+
+  # ── Kingdom of Miraka ──
+  - id: div_b3521p               # 米拉卡 Miraka
+    era: administrative
+    pattern: {zh: 总督旗式的王国城旗, en: civic flag after the governors' flag}
+    inherits: {from: div_78xf6t, element: colours}
+    flag: {layout: base_wave, colors: ['#1F4E99', '#FFFFFF'], charge: castle, charge_color: '#E9B949'}
+    elements:
+      - {part: field, color: '#1F4E99', means: {zh: 忠诚；西北群岛世袭总督的蓝旗, en: loyalty; the blue flag of the hereditary governors}, source: div_78xf6t}
+      - {part: wave, color: '#FFFFFF', means: {zh: 环绕王国的大海, en: the sea round the kingdom}, source: div_78xf6t}
+      - {part: charge, charge: castle, color: '#E9B949', means: {zh: 港口广场上的王宫；金色是王室, en: the palace on the harbour square; gold is the royal house}, source: {zh: 米拉卡王宫在广场东侧}}
+    notes:
+      zh: 宝蓝底，下方一道白色波浪，波浪上方一座金色城堡。王国的旗来自联合共和国时期西北群岛世袭总督的蓝旗，首都的市旗保留了总督旗的宝蓝和白浪，但不用王冠：宝蓝是忠诚，白浪是环绕王国的大海；城堡是港口广场东侧的王宫，金色是住在里面的王室。
+      en: Royal blue with a white wave along the foot and a gold castle above it. The kingdom's flag comes from the blue flag of the north-western isles' hereditary governors, and the capital keeps its royal blue and white wave without the crown; blue is loyalty and the wave the sea round the kingdom; the castle is the palace on the east side of the harbour square, and gold the royal house that lives in it.
+  - id: div_v3fqk0               # 贝拉诺 Belano
+    era: old
+    pattern: {zh: 白底蓝浪的乡镇旗, en: country-town flag of white with blue waves}
+    inherits: {from: div_78xf6t, element: colours}
+    flag: {layout: base_wave, colors: ['#FFFFFF', '#1F4E99'], charge: palm_tree, charge_color: '#1F4E99'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 环绕王国的大海, en: the sea round the kingdom}, source: div_78xf6t}
+      - {part: wave, color: '#1F4E99', means: {zh: 忠诚，总督旗的宝蓝, en: "loyalty, the governors' royal blue"}, source: div_78xf6t}
+      - {part: charge, charge: palm_tree, color: '#1F4E99', means: {zh: 城外的菠萝和椰子种植园, en: the pineapple and coconut plantations}, source: {zh: 菠萝和椰子种植园}}
+    notes:
+      zh: 白底，下方一道宝蓝波浪，上方一棵宝蓝色的椰子树。城市规则给农业城镇贝拉诺定下白底蓝浪，正好与首都的宝蓝底白浪相反：白色是环绕王国的大海，宝蓝是总督旗传下来的忠诚；椰子树代表西部缓坡上的菠萝和椰子种植园，菠萝是王国最重要的农产品，市树是椰子树。
+      en: White with a royal blue wave along the foot and a royal blue coconut palm above. The city rules give the farming town of Belano white with blue waves, the reverse of the capital's blue with a white wave; white is the sea round the kingdom and blue the loyalty handed down from the governors' flag; the palm stands for the pineapple and coconut plantations on the western slopes, pineapples being the kingdom's chief crop and the coconut palm the town tree.
+
+  # ── Ambaro International Trust Territory ──
+  - id: div_pr4aer               # 安巴罗 Ambaro
+    era: administrative
+    pattern: {zh: 托管地船旗（左上角国旗，旗尾圆徽）, en: "trust-territory ensign (national flag in the canton, badge in the fly)"}
+    inherits: {from: div_7t7xz6, element: canton}
+    flag: {layout: ensign, colors: ['#4A90D9', '#FFFFFF'], charge: tower, charge_color: '#1A2A5A'}
+    elements:
+      - {part: canton, means: {zh: 左上角是托管地的旗，带着联合标志, en: "the trust territory's flag in the canton, with the union mark"}, source: div_7t7xz6}
+      - {part: field, color: '#4A90D9', means: {zh: 国际机构的颜色，托管, en: "the colour of the international bodies, the trusteeship"}, source: div_7t7xz6}
+      - {part: disc, color: '#FFFFFF', means: {zh: 船旗旗尾的白色圆徽, en: the white badge disc of the ensign}, source: div_7t7xz6}
+      - {part: charge, charge: tower, color: '#1A2A5A', means: {zh: 旧海军要塞的塔楼，「把要塞变成和平之地」, en: "the tower of the old naval fortress, turning the fortress into a place of peace"}, source: {zh: 港口岬角上的旧海军要塞如今是国际委员会的总部}}
+    notes:
+      zh: 淡蓝船旗，左上角是托管地的旗，旗尾白色圆徽里一座深蓝塔楼。全岛只有安巴罗一座城，城旗用船旗的格式：淡蓝是托管岛屿的国际机构，角上的旗带着联合标志；塔楼是港口岬角上的旧海军要塞，安巴罗之围就围的是它，如今这里是国际委员会的总部，深蓝表示「把要塞变成和平之地」。
+      en: A light blue ensign with the trust territory's flag in the canton and a white disc in the fly bearing a navy tower. Ambaro is the only town, and its flag is an ensign; light blue is the international bodies that hold the island in trust, and the flag in the corner carries the union mark; the tower is the old naval fortress on the harbour headland, the object of the siege of Ambaro and now the headquarters of the international commission, its navy turning the fortress into a place of peace.
+
+  # ── Isoka People's War Liberated Zone ──
+  - id: div_1rjhwr               # 伊索卡 Isoka
+    era: revolution
+    pattern: {zh: 苏联加盟共和国式红旗加条, en: Soviet-republic style red flag with a stripe}
+    inherits: {from: div_9w60j4, element: colours}
+    flag: {layout: soviet_stripe, colors: ['#B71C1C', '#1B4D2B', '#F6C343'], charge: hoe_rifle, charge_color: '#F6C343'}
+    elements:
+      - {part: field, color: '#B71C1C', means: {zh: 人民战争，土地革命, en: "the people's war, the land revolution"}, source: div_9w60j4}
+      - {part: stripe, color: '#1B4D2B', means: {zh: 革命委员会营旗的深绿，藏着营地的伊索卡山的森林, en: "the deep green of the Revolutionary Committee's camp flag, the forest of Mount Isoka that hides the camp"}, source: {zh: 藏在岛屿中南部伊索卡山的森林里}}
+      - {part: line, color: '#F6C343', means: {zh: 金色，「农民拿起武器」, en: "gold, peasants taking up arms"}, source: div_9w60j4}
+      - {part: charge, charge: hoe_rifle, color: '#F6C343', means: {zh: 锄头和步枪，武装组织所说的「农民拿起武器」, en: "the hoe and the rifle, what the militants call peasants taking up arms"}, source: div_9w60j4}
+    notes:
+      zh: 红底，下方一道深绿横条，条上镶一道金线，左上角一把金色锄头和一支步枪交叉。城旗就是革命委员会的营旗，只在控制区内使用：红色是人民战争和土地革命，深绿是藏着营地的伊索卡山的森林和山洞，锄头和步枪是武装组织所说的「农民拿起武器」。
+      en: Red with a deep green stripe along the foot edged above with a gold line, and a gold hoe and rifle crossed in the upper hoist. The city flag is the Revolutionary Committee's camp flag, used only inside the zone it controls; red is the people's war and the land revolution, green the forests and caves of Mount Isoka that hide the camp, and the hoe and rifle what the militants call peasants taking up arms.
+    exception: {zh: 深绿不在解放区的调色板上：它是革命委员会营旗原有的颜色，伊索卡的城旗就是这面营旗。, en: 'Deep green is not in the zone''s palette: it is the Revolutionary Committee''s camp flag''s own colour, and Isoka''s city flag is that camp flag.'}
+  - id: div_ctv1dd               # 卡里 Kary
+    era: revolution
+    pattern: {zh: 游击据点红旗加名条, en: guerrilla stronghold red flag with a name strip}
+    inherits: {from: div_9w60j4, element: colours}
+    flag: {layout: wordmark, colors: ['#B71C1C', '#1B1B1B', '#F6C343'], charge: star5, charge_color: '#F6C343', text: KARY}
+    elements:
+      - {part: field, color: '#B71C1C', means: {zh: 人民战争；各据点挂同一面红旗, en: the people's war; every stronghold flies the same red flag}, source: div_9w60j4}
+      - {part: strip, color: '#1B1B1B', means: {zh: 写地名的黑条；红黑是游击队的颜色, en: the black strip with the place's name; red and black are the guerrilla colours}, source: div_9w60j4}
+      - {part: letters, color: '#F6C343', means: {zh: 据点名, en: the stronghold's name}, source: div_9w60j4}
+      - {part: charge, charge: star5, color: '#F6C343', means: {zh: 解放区旗上的五角星, en: the star of the zone's flag}, source: div_9w60j4}
+    notes:
+      zh: 红底，上方一颗金色五角星，下方一道黑色横条，条上用金字写着据点名 KARY。解放区没有城市旗传统，伊索卡、卡里两个据点和各村的革命委员会都挂同一面红旗，只加一道写着地名的黑条：红色是人民战争，金星取自解放区的旗，红黑两色是游击队的颜色。周边国家的军队多次进剿，镇子几度被毁又重建。
+      en: Red with a gold star above and a black strip along the foot bearing the stronghold's name, KARY, in gold. The liberated zone has no tradition of city flags; the strongholds of Isoka and Kary and the villages' revolutionary committees fly the same red flag with only a black strip naming the place; red is the people's war, the gold star comes from the zone's flag, and red and black are the guerrilla colours. Neighbouring armies have come in many times, and the town has been destroyed and rebuilt more than once.
+    exception: {zh: 旗上有字：解放区的规则要求据点的红旗在黑条上写据点名，像游击队的旗那样以字为主。, en: 'Lettering: the zone''s rules have each stronghold write its name on the black strip of the red flag, as guerrilla flags are mostly lettering.'}
+
+  # ── Monastery of the Holy Mount and Knights of Tendro ──
+  - id: div_resgrm               # 坦德罗 Tendro
+    era: old
+    pattern: {zh: 修道院圣幡式的港镇旗, en: port-town flag in the form of a monastic gonfalon}
+    inherits: {from: div_c28art, element: border}
+    flag: {layout: banner, division: bordure, colors: ['#FFFFFF', '#7A1020'], charge: boat, charge_color: '#7A1020'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 修道院的信仰, en: the monastery's faith}, source: div_c28art}
+      - {part: border, color: '#7A1020', means: {zh: 深红镶边，圣山和殉道的修士, en: "the deep red edging, the Holy Mount and the martyred monks"}, source: div_c28art}
+      - {part: charge, charge: boat, color: '#7A1020', means: {zh: 圣山脚下的港口；最早的修士从海上来, en: the harbour below the Holy Mount; the first monks came by sea}, source: {zh: 相传最早的修士从海上来}}
+    notes:
+      zh: 白底，四周一道深红镶边，正中一条深红色的船。圣山的旗都是修道院游行的圣幡，神圣议会的两种颜色留给议会本身，港口小镇坦德罗只用白底深红边：白色是修道院的信仰，深红镶边是圣山和殉道的修士；船是圣山脚下的港口，相传最早的修士就是从海上来的。
+      en: White with a deep red edging and a deep red boat at the centre. Every flag of the Holy Mount is a processional gonfalon of the monasteries, and the Holy Synod's two colours are kept for the Synod itself, so the port town of Tendro uses white with a deep red edge; white is the monastery's faith and the deep red edging the Holy Mount and its martyred monks; the boat is the harbour below the mountain, for the first monks are said to have come by sea.
+
+  # ── Salvation Republic of Menavaly ──
+  - id: div_8p600p               # 梅纳瓦利 Menavaly
+    era: administrative
+    pattern: {zh: 军政府的军区旗, en: junta military-district flag}
+    inherits: {from: div_dmf47n, element: colours}
+    flag: {layout: wordmark, colors: ['#4B5320', '#FFFFFF', '#4B5320'], charge: star5, charge_color: '#C8102E', outline: '#E9B949', text: MENAVALY}
+    elements:
+      - {part: field, color: '#4B5320', means: {zh: 军队，军政府的颜色, en: "the army, the junta's colour"}, source: div_dmf47n}
+      - {part: band, color: '#FFFFFF', means: {zh: 国旗的白带，「秩序与和平」, en: "the national white band, order and peace"}, source: div_dmf47n}
+      - {part: letters, color: '#4B5320', means: {zh: 军区旗上写的城名, en: the city name written on the district flag}, source: div_dmf47n}
+      - {part: charge, charge: star5, color: '#C8102E', means: {zh: 红星，为国牺牲的军人, en: "the red star, soldiers who died for the country"}, source: div_dmf47n}
+      - {part: star edge, color: '#E9B949', means: {zh: 金边，军衔和委员会的权威, en: "the gold edge, the officers\u00001\u0000s authority"}, source: div_dmf47n}
+    notes:
+      zh: 橄榄色底，上方一颗金边红星，下方一道白色横带，带上用橄榄色字写着城名。政变后军政府把城市旗都改成了军区旗：橄榄色是军队，白带是国旗上的「秩序与和平」，金边是军衔和委员会的权威，红星是为国牺牲的军人。民间仍在节日里挂政变前的红土色旧市旗，宵禁时被没收。
+      en: Olive with a gold-edged red star above and a white band along the foot bearing the city's name in olive. After the coup the junta turned the city flags into military district flags; olive is the army, the white band the national flag's order and peace, the gold edge the officers' rank and the Committee's authority, and the red star the soldiers who died for the country. People still hang the old red-earth city flag of before the coup on holidays, and it is seized at curfew.
+    exception: {zh: 旗上有字：军政府的规则把城市旗改成写着城名的军区旗，像现实中以军区代替地方政府的军政府那样。, en: 'Lettering: the junta''s rules turned city flags into military district flags with the city''s name written on, as real juntas replace local government with military districts.'}
+  - id: div_rxj1qr               # 阿纳拉 Anala
+    era: administrative
+    pattern: {zh: 军政府的军区旗, en: junta military-district flag}
+    inherits: {from: div_dmf47n, element: colours}
+    flag: {layout: wordmark, colors: ['#4B5320', '#FFFFFF', '#4B5320'], charge: eagle, charge_color: '#E9B949', text: ANALA}
+    elements:
+      - {part: field, color: '#4B5320', means: {zh: 军队，军政府的颜色, en: "the army, the junta's colour"}, source: div_dmf47n}
+      - {part: band, color: '#FFFFFF', means: {zh: 国旗的白带，「秩序与和平」, en: "the national white band, order and peace"}, source: div_dmf47n}
+      - {part: letters, color: '#4B5320', means: {zh: 军区旗上写的城名, en: the city name written on the district flag}, source: div_dmf47n}
+      - {part: charge, charge: eagle, color: '#E9B949', means: {zh: 驻在这里的军官；金色是军衔和委员会的权威, en: the officers stationed here; gold is their rank and the Committee's authority}, source: {zh: 稀树草原上的瘤牛和金矿是军官们的财源}}
+    notes:
+      zh: 橄榄色底，上方一只金色雄鹰，下方一道白色横带，带上用橄榄色字写着城名。阿纳拉和首都一样挂军区旗，只换了徽记：橄榄色是军队，白带是国旗上的「秩序与和平」；雄鹰是驻在这里的军官，金色是军衔和委员会的权威，稀树草原上的瘤牛和金矿是军官们的财源。
+      en: Olive with a gold eagle above and a white band along the foot bearing the city's name in olive. Anala flies a military district flag like the capital's with another device; olive is the army and the white band the national flag's order and peace; the eagle is the officers stationed here and gold their rank and the Committee's authority, the zebu and the gold mine of the savanna being the officers' source of wealth.
+    exception: {zh: 旗上有字：军政府的规则把城市旗改成写着城名的军区旗。, en: 'Lettering: the junta''s rules turned city flags into military district flags with the city''s name written on.'}
+
+  # ── Kingdom of Lohavato ──
+  - id: div_mt8f0c               # 洛哈瓦托 Lohavato
+    era: administrative
+    pattern: {zh: 王家边框旗, en: royal bordered flag}
+    inherits: {from: div_gd73a5, element: border}
+    flag: {layout: bordure_disc, colors: ['#8E1B1B', '#F4A300', '#FFFFFF'], charge: stupa, charge_color: '#8E1B1B'}
+    elements:
+      - {part: border, color: '#8E1B1B', means: {zh: 王室，国旗的边框, en: "the royal house, the border of the national flag"}, source: div_gd73a5}
+      - {part: field, color: '#F4A300', means: {zh: 僧袍, en: the monks' robes}, source: div_gd73a5}
+      - {part: disc, color: '#FFFFFF', means: {zh: 国旗上法轮的白色, en: the white of the national flag's wheel}, source: div_gd73a5}
+      - {part: charge, charge: stupa, color: '#8E1B1B', means: {zh: 断崖下的第一座寺院, en: the first monastery below the escarpment}, source: {zh: 从海上来的僧侣在断崖下建起第一座寺院}}
+    notes:
+      zh: 番红底，四周一道深红宽边，正中白色圆盘里一座深红色佛塔。都城沿用国旗的番红底和深红边框，按规矩不用法轮：番红是僧袍，深红边框是王室，白盘取自国旗上法轮的白色；佛塔是断崖下的第一座寺院，相传从海上来的僧侣在那里建寺，周围的部族首领皈依佛教，后来形成了洛哈瓦托王室。
+      en: Saffron within a broad deep red border, with a deep red stupa on a white disc at the centre. The capital keeps the national saffron and deep red border and, by rule, never the wheel; saffron is the monks' robes, the deep red border the royal house and the white disc the white of the national wheel; the stupa is the first monastery below the escarpment, built, it is said, by monks who came from the sea, whose converts among the chiefs became the royal house of Lohavato.
+  - id: div_v9zhk4               # 桑博 Sambo
+    era: old
+    pattern: {zh: 王国港口旗（海浪加徽）, en: the kingdom's port flag (waves and a charge)}
+    inherits: {from: div_gd73a5, element: colours}
+    flag: {layout: base_wave, colors: ['#F4A300', '#8E1B1B', '#F4A300'], charge: turtle, charge_color: '#8E1B1B'}
+    elements:
+      - {part: field, color: '#F4A300', means: {zh: 僧袍, en: the monks' robes}, source: div_gd73a5}
+      - {part: waves, color: '#8E1B1B', means: {zh: 王国唯一的港口；深红是王室, en: the kingdom's only port; deep red is the royal house}, source: {zh: 王国唯一的港口}}
+      - {part: charge, charge: turtle, color: '#8E1B1B', means: {zh: 海龟，靠海吃饭的渔港, en: "the sea turtle, a fishing port that lives by the sea"}, source: {zh: 桑博靠海吃饭}}
+    notes:
+      zh: 番红底，下方是深红和番红相间的海浪，上方一只深红色海龟。海浪是王国唯一的港口，海龟是这座靠海吃饭的渔港；番红和深红取自国旗，是僧袍和王室。城旗挂在港口的灯塔上，出港的渔船都要向它鸣笛。
+      en: Saffron with waves of deep red and saffron along the foot and a deep red sea turtle above. The waves are the kingdom's only port, and the turtle this fishing port that lives by the sea; saffron and deep red come from the national flag, the monks' robes and the royal house. The flag flies on the harbour lighthouse, and every fishing boat sounds its horn to it on the way out.
+
+  # ── Free State of Samay ──
+  - id: div_56wn6n               # 萨马伊 Samay
+    era: administrative
+    pattern: {zh: 蓝色政府船旗（左上角国旗，旗尾圆徽）, en: "blue government ensign (national flag in the canton, badge in the fly)"}
+    inherits: {from: div_gebca7, element: canton}
+    flag: {layout: ensign, colors: ['#1C4E9C', '#FFFFFF'], charge: volcano, charge_color: '#1C4E9C'}
+    elements:
+      - {part: canton, means: {zh: 左上角是自由邦的国旗，带着联合标志, en: "the free state's national flag in the canton, with the union mark"}, source: div_gebca7}
+      - {part: field, color: '#1C4E9C', means: {zh: 旧联合共和国的蓝色政府船旗；萨马伊原是东南群岛的行政中心, en: the United Republic's blue government ensign; Samay was the seat of government of the south-eastern isles}, source: div_gebca7}
+      - {part: disc, color: '#FFFFFF', means: {zh: 船旗旗尾的白色圆徽, en: the white badge disc of the ensign}, source: div_gebca7}
+      - {part: charge, charge: volcano, color: '#1C4E9C', means: {zh: 城后的萨马伊火山, en: Mount Samay behind the city}, source: {zh: 背后是萨马伊火山的山坡}}
+    notes:
+      zh: 蓝色船旗，左上角是自由邦的国旗，旗尾白色圆徽里一座蓝色火山。首都用蓝色政府船旗的格式：蓝色表明萨马伊原是东南群岛的行政中心，角上的国旗带着联合标志，表明自由邦依条约和平分离；国旗圆徽里的三环三色并用留给国家，首都的圆徽换成城后的萨马伊火山。
+      en: A blue ensign with the free state's national flag in the canton and a white disc in the fly bearing a blue volcano. The capital uses the blue government ensign; blue shows that Samay was the seat of government of the south-eastern isles, and the national flag in the corner carries the union mark of the peaceful separation by treaty; the three rings of the national badge are kept for the state, and the capital's badge holds Mount Samay behind the city instead.
+  - id: div_fczac1               # 安提瓦 Antiva
+    era: old
+    pattern: {zh: 联合共和国时期的市旗（主旗头加徽）, en: United Republic era civic flag (a chief and one charge)}
+    inherits: {from: div_gebca7, element: colours}
+    flag: {layout: chief, colors: ['#FFFFFF', '#1C4E9C'], charge_in: ground, charge: coffee_branch, charge_color: '#1C4E9C'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 联合共和国时期市旗的白色, en: the white of the United Republic era city flag}, source: div_gebca7}
+      - {part: chief, color: '#1C4E9C', means: {zh: 联合共和国时期市旗的蓝色, en: the blue of the United Republic era city flag}, source: div_gebca7}
+      - {part: charge, charge: coffee_branch, color: '#1C4E9C', means: {zh: 火山灰土上的种植园, en: the plantations on the volcanic soil}, source: {zh: 可可、香草和咖啡长得格外好}}
+    notes:
+      zh: 白底，上方一道蓝色宽带，下方一枝蓝色的咖啡枝。安提瓦在条约以前就是东南群岛行政中心背后的种植园区，保留了联合共和国时期的市旗：蓝白两色、一件纹章、不带联合标志；咖啡枝代表火山东坡的种植园，火山灰土和充沛的雨水让可可、香草和咖啡长得格外好。
+      en: White with a broad blue chief and a blue coffee branch below. Antiva was the plantation district behind the seat of government of the south-eastern isles before the treaty, and keeps its United Republic era city flag, blue and white with one charge and no union mark; the coffee branch is the plantations on the volcano's eastern slope, where the volcanic soil and heavy rain make cacao, vanilla and coffee grow especially well.
+  - id: div_5sev3r               # 努西法拉 Nosifara
+    era: old
+    pattern: {zh: 联合共和国时期的港口市旗（海浪加徽）, en: United Republic era port flag (a wave and one charge)}
+    inherits: {from: div_gebca7, element: colours}
+    flag: {layout: base_wave, colors: ['#1C4E9C', '#FFFFFF'], charge: anchor, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1C4E9C', means: {zh: 联合共和国时期市旗的蓝色, en: the blue of the United Republic era city flag}, source: div_gebca7}
+      - {part: wave, color: '#FFFFFF', means: {zh: 联合共和国时期市旗的白色；岛外的海, en: the white of the United Republic era city flag; the sea round the island}, source: div_gebca7}
+      - {part: charge, charge: anchor, color: '#FFFFFF', means: {zh: 岛上的码头，如今援助组织的仓库沿码头排开, en: "the island's quay, now lined with the aid agencies' warehouses"}, source: {zh: 援助组织的仓库沿码头排开}}
+    notes:
+      zh: 蓝底，下方一道白色波浪，上方一只白色铁锚。努西法拉也保留了联合共和国时期的老港口市旗：蓝白两色、一件纹章、不带联合标志。铁锚是岛上的码头，如今联合国机构和援助组织的仓库沿码头排开，渡轮从萨马伊港开来，在码头上卸下旅客和援助物资。
+      en: Blue with a white wave along the foot and a white anchor above. Nosifara too keeps its old port flag from the United Republic era, blue and white with one charge and no union mark. The anchor is the island's quay, where the warehouses of the UN agencies and aid organisations now stand in a row and the ferry from Samay unloads passengers and relief supplies.
+
+  # ── Principality of Saraka ──
+  - id: div_nxg2c2               # 萨拉卡 Saraka
+    era: administrative
+    pattern: {zh: 红色民用船旗（左上角国旗，旗尾圆徽）, en: "red civil ensign (national flag in the canton, badge in the fly)"}
+    inherits: {from: div_gempde, element: canton}
+    flag: {layout: ensign, colors: ['#B22234', '#FFFFFF'], charge: rosette, charge_color: '#B22234'}
+    elements:
+      - {part: canton, means: {zh: 左上角是公国的国旗，带着联合标志, en: "the principality's national flag in the canton, with the union mark"}, source: div_gempde}
+      - {part: field, color: '#B22234', means: {zh: 旧联合共和国的红色民用船旗，公国依条约和平脱离, en: the United Republic's red civil ensign; the principality left by treaty and in peace}, source: {zh: 联合共和国红色船旗的样式}}
+      - {part: disc, color: '#FFFFFF', means: {zh: 船旗旗尾的白色圆徽, en: the white badge disc of the ensign}, source: div_gempde}
+      - {part: charge, charge: rosette, color: '#B22234', means: {zh: 像轮盘的花饰，代替国旗圆徽里的筹码；赌场, en: a rosette like a roulette wheel in place of the national badge's chip; the casinos}, source: {zh: 城旗和国旗并挂在赌场门口}}
+    notes:
+      zh: 红色船旗，左上角是公国的国旗，旗尾白色圆徽里一枚红色的八瓣花饰。萨拉卡沿用了联合共和国红色船旗的样式，城旗把国旗本身放在角上，圆徽里的筹码换成像轮盘的花饰，红白两色也是赌场的颜色。城旗和国旗并挂在赌场门口，当地人开玩笑说，在萨拉卡分不清哪面是国家、哪面是生意。
+      en: A red ensign with the principality's national flag in the canton and a white disc in the fly bearing a red eight-petalled rosette. Saraka kept the red ensign of the United Republic; the city flag puts the national flag itself in the corner and turns the chip of the national badge into a rosette like a roulette wheel, red and white being the casinos' colours too. The two flags hang side by side at the casino doors, and locals joke that in Saraka you cannot tell which is the state and which the business.
+
+  # ── New Order Free Territory of Kabola ──
+  - id: div_axvb2e               # 卡波拉 Kabola
+    era: revolution
+    pattern: {zh: 运动旗, en: movement banner}
+    inherits: {from: div_hm0zqz, element: colours}
+    flag: {layout: bend_sinister, colors: ['#111111', '#C8102E', '#111111', '#FFFFFF']}
+    elements:
+      - {part: field, color: '#111111', means: {zh: 运动认为旧世界已经烧尽, en: the movement holds that the old world has burnt out}, source: div_hm0zqz}
+      - {part: slash, color: '#C8102E', means: {zh: 斜杠，「新秩序的开端」, en: "the slash, the beginning of the new order"}, source: div_hm0zqz}
+      - {part: fimbriation, color: '#FFFFFF', means: {zh: 斜杠两侧的白边，运动旗上破碎圆环的白色，「旧世界的破碎」, en: "the white edging of the slash, the white of the broken ring on the movement's flag, the breaking of the old world"}, source: div_hm0zqz}
+    notes:
+      zh: 黑底，一道镶白边的红色斜杠从左下贯穿到右上。卡波拉只有一座城，城旗用运动旗的黑、白、红三色：黑色是运动所说「已经烧尽的旧世界」，白边取自运动旗上缺口圆环的白色，是「旧世界的破碎」，红杠是「新秩序的开端」。旧军港时期的港旗已被焚毁，老人们私下说军港「换过几面旗，鱼还是那些鱼」。
+      en: Black with a white-edged red slash from the lower hoist to the upper fly. Kabola is the only city and its flag takes the movement flag's black, white and red; black is what the movement calls the burnt-out old world, the white edging, from the broken ring of the movement's flag, the breaking of the old world, and the red slash the beginning of the new order. The old naval port's harbour flag was burnt, and old people say privately that the port has changed flags a few times, but the fish are the same fish.
+
+  # ── Alatsina Indigenous Confederacy ──
+  - id: div_xa2b3m               # 阿拉齐纳 Alatsina
+    era: administrative
+    pattern: {zh: 议事会旗, en: council flag}
+    inherits: {from: div_ht80hm, element: colours}
+    flag: {layout: rings, colors: ['#C98A2B', '#5A3A1E', '#2F6B2F'], charge: flame, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#C98A2B', means: {zh: 南方的草原, en: the southern grassland}, source: div_ht80hm}
+      - {part: outer ring, color: '#5A3A1E', means: {zh: 土地和牛群, en: the land and the herds}, source: div_ht80hm}
+      - {part: inner ring, color: '#2F6B2F', means: {zh: 森林, en: the forest}, source: div_ht80hm}
+      - {part: charge, charge: flame, color: '#FFFFFF', means: {zh: 订立盟约时的篝火，邦联旗上长明的篝火, en: "the council fire of the covenant, the fire that never goes out"}, source: {zh: 在阿拉齐纳的篝火旁订立盟约}}
+    notes:
+      zh: 赭黄底上褐、绿两重同心圆，圆心一团白色火焰。议事中心用邦联旗的赭黄、绿、褐三色加一团火：赭黄是南方的草原，褐色是土地和牛群，绿色是森林；同心圆是圆形议事场上围坐的九个氏族，火焰是他们在阿拉齐纳的篝火旁订立盟约时的那团火，也是邦联旗上长明的篝火。
+      en: Ochre with two concentric rings, brown and green, and a white flame at their heart. The council seat flies the confederacy's ochre, green and brown with a fire; ochre is the southern grassland, brown the land and the herds, green the forest; the rings are the nine clans seated round the circular council ground, and the flame the fire by which they made their covenant at Alatsina, the fire that never goes out on the confederacy's flag.
+  - id: div_xa2n57               # 法里 Fary
+    era: old
+    pattern: {zh: 氏族旗（牛的毛色加耳记）, en: clan flag (a cattle colour and an ear-mark)}
+    inherits: {from: div_ht80hm, element: colours}
+    flag: {layout: hoist, division: wedge, colors: ['#FFFFFF', '#C98A2B'], charge: kayak, charge_color: '#5A3A1E'}
+    elements:
+      - {part: wedge, color: '#FFFFFF', means: {zh: 氏族剪在牛耳上的记号, en: the clan's ear-mark cut in its cattle's ears}, source: div_ht80hm}
+      - {part: field, color: '#C98A2B', means: {zh: 氏族的牛的毛色：赭, en: "the clan's cattle colour, ochre"}, source: div_ht80hm}
+      - {part: charge, charge: kayak, color: '#5A3A1E', means: {zh: 独木舟，渔村的生计；褐色是土地, en: "the canoe, the fishing villages' living; brown is the land"}, source: {zh: 法里独木舟作坊}}
+    notes:
+      zh: 赭黄底，旗杆一侧一道白色楔形伸进旗面，旗面右侧一条褐色独木舟。邦联的城镇都挂氏族旗，每个氏族一种牛的毛色：法里的氏族是赭黄色的牛，白色楔形是氏族剪在牛耳上的记号；独木舟是南部海岸的渔村，法里独木舟作坊是南部海岸最大的独木舟作坊，渔民驾着它在珊瑚礁外捕鱼。
+      en: Ochre with a white wedge running in from the hoist and a brown canoe in the fly. The confederacy's towns fly clan flags, each clan a cattle colour; Fary's clan has ochre cattle, and the white wedge is the mark the clan cuts in their ears; the canoe is the fishing villages of the south coast, where the Fary Canoe Workshop is the largest on the coast and the fishers paddle out beyond the reef.
+  - id: div_h9a46w               # 曼加 Manga
+    era: old
+    pattern: {zh: 氏族旗（牛的毛色加耳记）, en: clan flag (a cattle colour and an ear-mark)}
+    inherits: {from: div_ht80hm, element: colours}
+    flag: {layout: serrated_hoist, colors: ['#5A3A1E', '#FFFFFF'], count: 3, charge: pepper, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#5A3A1E', means: {zh: 氏族的牛的毛色：褐, en: "the clan's cattle colour, brown"}, source: div_ht80hm}
+      - {part: serrated hoist, color: '#FFFFFF', means: {zh: 氏族剪在牛耳上的记号，三个齿, en: "the clan's ear-mark, three notches"}, source: div_ht80hm}
+      - {part: charge, charge: pepper, color: '#FFFFFF', means: {zh: 氏族合作社经营的胡椒园, en: the pepper gardens run by the clan co-operatives}, source: {zh: 雨林边缘的香草和胡椒园由氏族合作社经营}}
+    notes:
+      zh: 褐底，旗杆一侧一道白色竖条，以三个齿尖与旗面相接，旗面上一枝白色胡椒。曼加的氏族是褐色的牛，三个齿尖是氏族剪在牛耳上的记号；胡椒是东海岸雨林边缘的香草和胡椒园，由氏族合作社经营，胡椒藤爬满雨林边的树干。
+      en: Brown with a white band at the hoist meeting the field in three points, and a white pepper sprig in the fly. Manga's clan has brown cattle, and the three points are the clan's ear-mark; the pepper is the vanilla and pepper gardens at the edge of the east-coast rainforest, run by the clan co-operatives, where pepper vines climb the trees.
+  - id: div_3jg5nn               # 伊特拉 Itra
+    era: old
+    pattern: {zh: 氏族旗（牛的毛色加耳记）, en: clan flag (a cattle colour and an ear-mark)}
+    inherits: {from: div_ht80hm, element: colours}
+    flag: {layout: checky, colors: ['#5A3A1E', '#FFFFFF', '#C98A2B'], charge: zebu_spear, charge_color: '#FFFFFF'}
+    elements:
+      - {part: chequers, color: '#5A3A1E', means: {zh: 氏族的花牛的毛色, en: the clan's pied cattle}, source: div_ht80hm}
+      - {part: chequers, color: '#FFFFFF', means: {zh: 氏族的花牛的毛色, en: the clan's pied cattle}, source: div_ht80hm}
+      - {part: fly, color: '#C98A2B', means: {zh: 南方的草原, en: the southern grassland}, source: div_ht80hm}
+      - {part: charge, charge: zebu_spear, color: '#FFFFFF', means: {zh: 牧人守护牛群的矛；牛群是财富和聘礼的计量单位, en: the herder's spear guarding the herd; cattle are the measure of wealth and bride price}, source: {zh: 聘礼的计量单位}}
+    notes:
+      zh: 旗杆一侧是褐白相间的方格，旗面赭黄，上面一支白色的瘤牛角长矛。伊特拉的氏族是褐白花的牛，方格就是花牛的毛色；赭黄是氏族放牧的南方草原，长矛是牧人守护牛群的矛。这里的人以瘤牛为生，牛群是财富和聘礼的计量单位。
+      en: Brown and white chequers at the hoist, ochre in the fly, with a white zebu-horn spear on it. Itra's clan has pied brown and white cattle, and the chequers are their hide; ochre is the southern grassland the clan grazes, and the spear the herder's spear that guards the herd. People here live by their zebu, and cattle are the measure of wealth and of bride price.
+
+  # ── Merchant Republic of Varona ──
+  - id: div_9gzdds               # 瓦罗纳 Varona
+    era: old
+    pattern: {zh: 商会长旗改成的方旗, en: square banner cut from the merchant pennant}
+    inherits: {from: div_hxyyfe, element: colours}
+    flag: {layout: banner, division: bordure, colors: ['#9B1B30', '#E9B949'], charge: rudder, charge_color: '#E9B949'}
+    elements:
+      - {part: field, color: '#9B1B30', means: {zh: 商船的帆色, en: the colour of merchant sails}, source: div_hxyyfe}
+      - {part: border, color: '#E9B949', means: {zh: 长旗燕尾上的金线, en: the gold edging of the pennant's tongues}, source: div_hxyyfe}
+      - {part: charge, charge: rudder, color: '#E9B949', means: {zh: 船舵，航海和贸易, en: "the rudder, seafaring and trade"}, source: div_hxyyfe}
+    notes:
+      zh: 深红底，四周一道金边，正中一只金色船舵。商业共和国只有一座城，城旗就是国旗，只把三尾长旗剪成方旗，好挂在交易所和船厂门口：深红是商船的帆色，金边是长旗燕尾上的金线，船舵是航海和贸易。联合共和国时期瓦罗纳就是西北最大的商港。
+      en: Crimson with a gold border and a gold rudder at the centre. The merchant republic is one city and its flag is the national flag, the three-tongued pennant cut square to hang at the exchange and the shipyards; crimson is the colour of merchant sails, the gold border the gold edging of the pennant's tongues and the rudder seafaring and trade. Varona was already the largest port of the north-west in the United Republic.
+
+  # ── Christian Federation of Ambohara ──
+  - id: div_qnzksj               # 安博哈拉 Ambohara
+    era: administrative
+    pattern: {zh: 德国式州旗（两色加纹章）, en: German Land-style bicolour with arms}
+    inherits: {from: div_mj41d0, element: colours}
+    flag: {layout: bicolour_arms, colors: ['#FFFFFF', '#0B3A75', '#C8102E', '#FFFFFF'], charge: mitre, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper band, color: '#FFFFFF', means: {zh: 高原的晨雾，联邦市旗的上半部, en: "the morning mist of the highlands, the upper part of the federal cities' flags"}, source: div_mj41d0}
+      - {part: lower band, color: '#0B3A75', means: {zh: 联邦两端的大海, en: the seas at both ends of the federation}, source: div_mj41d0}
+      - {part: shield, color: '#C8102E', means: {zh: 立国的基督教信仰, en: the Christian faith of the founding}, source: div_mj41d0}
+      - {part: charge, charge: mitre, color: '#FFFFFF', means: {zh: 主教冠，南面山顶的圣三一大教堂, en: "the mitre, Holy Trinity Cathedral on the southern hill"}, source: {zh: 南面山顶的圣三一大教堂}}
+    notes:
+      zh: 上白下蓝，正中一面白边红盾，盾上一顶白色主教冠。十个联邦市的市民旗都是白蓝两色加本市纹章：白色是高原的晨雾，蓝色是联邦两端的大海。首都用国色，纹章是主教座堂：红盾是立国的基督教信仰，主教冠是南面山顶的圣三一大教堂，与联邦议会和总统府分踞三座山顶。
+      en: White over blue with a white-edged red shield at the centre bearing a white mitre. The civil flags of the ten federal cities are white and blue with the city's arms; white is the morning mist of the highlands, blue the seas at both ends of the federation. The capital uses the national colours with its cathedral as arms; the red shield is the Christian faith of the founding, and the mitre Holy Trinity Cathedral on the southern hill, which shares the three hilltops with the Federal Assembly and the presidential palace.
+  - id: div_6py47w               # 安卡瓦 Ankava
+    era: old
+    pattern: {zh: 德国式州旗（竖分两色加纹章）, en: German Land-style bicolour per pale with arms}
+    inherits: {from: div_mj41d0, element: colours}
+    flag: {layout: bicolour_arms, vertical: true, colors: ['#FFFFFF', '#0B3A75', '#FFFFFF', '#0B3A75'], charge: volcano, charge_color: '#0B3A75'}
+    elements:
+      - {part: hoist half, color: '#FFFFFF', means: {zh: 高原的晨雾, en: the morning mist of the highlands}, source: div_mj41d0}
+      - {part: fly half, color: '#0B3A75', means: {zh: 联邦的大海, en: the federation's seas}, source: div_mj41d0}
+      - {part: charge, charge: volcano, color: '#0B3A75', means: {zh: 城外的安卡瓦火山，「冒烟的山」, en: "Mount Ankava outside the town, the smoking mountain"}, source: {zh: 意为「冒烟的山」}}
+    notes:
+      zh: 左白右蓝，正中一面蓝边白盾，盾上一座蓝色火山。安卡瓦是高原西部的老城，市民旗按联邦格式用白蓝两色：白色是高原的晨雾，蓝色是联邦的大海；火山是城外的安卡瓦火山，城名在拉诺瓦语里意为「冒烟的山」，肥沃的火山灰土上种满咖啡、玉米和果树。
+      en: White and blue side by side with a blue-edged white shield at the centre bearing a blue volcano. Ankava is an old town of the western highlands, and its civil flag uses the federal white and blue; white is the morning mist of the highlands and blue the federation's seas; the volcano is Mount Ankava outside the town, whose name means the smoking mountain, its rich volcanic soil planted with coffee, maize and fruit trees.
+  - id: div_wzx2kn               # 菲安特拉 Fiantra
+    era: old
+    pattern: {zh: 教区纹章的双色市旗, en: civic bicolour with parish arms}
+    inherits: {from: div_mj41d0, element: colours}
+    flag: {layout: bands, colors: ['#FFFFFF', '#0B3A75'], ratio: [2, 1], charge: rice_sheaf, charge_band: 0, charge_color: '#C8102E'}
+    elements:
+      - {part: upper band, color: '#FFFFFF', means: {zh: 高原的晨雾，联邦市旗的上半部, en: "the morning mist of the highlands, the upper part of the federal cities' flags"}, source: div_mj41d0}
+      - {part: lower band, color: '#0B3A75', means: {zh: 联邦的大海, en: the federation's seas}, source: div_mj41d0}
+      - {part: charge, charge: rice_sheaf, color: '#C8102E', means: {zh: 送到教堂圣坛前的第一捆新稻；红色是基督教信仰, en: the first sheaf of the new rice brought to the church altar; red is the Christian faith}, source: {zh: 把第一捆新稻送到教堂的圣坛前感恩}}
+    notes:
+      zh: 上白下蓝，白色占三分之二，白色中一束红色稻穗。菲安特拉是联邦的粮仓，梯田从安博河谷一级级爬上山坡；高原的老城用教区的纹章，这里的纹章是一束稻穗，因为农民每年把第一捆新稻送到教堂的圣坛前感恩，红色是立国的基督教信仰，白蓝两色是联邦的晨雾和大海。
+      en: White over blue, the white two thirds of the flag, with a red sheaf of rice on the white. Fiantra is the federation's granary, its terraces climbing up from the Ambo valley; the old highland towns take their parish arms, and here the arms are a sheaf, for every year the farmers bring the first sheaf of the new rice to the church altar in thanks; red is the Christian faith of the founding, and white and blue the federation's mist and seas.
+  - id: div_7kqjx0               # 安德里纳 Andrina
+    era: old
+    pattern: {zh: 镶边的双色市旗, en: civic flag with a bordure}
+    inherits: {from: div_mj41d0, element: colours}
+    flag: {layout: bordure_disc, colors: ['#0B3A75', '#FFFFFF'], charge: bull_head, charge_color: '#0B3A75'}
+    elements:
+      - {part: border, color: '#0B3A75', means: {zh: 联邦的大海, en: the federation's seas}, source: div_mj41d0}
+      - {part: field, color: '#FFFFFF', means: {zh: 高原的晨雾, en: the morning mist of the highlands}, source: div_mj41d0}
+      - {part: charge, charge: bull_head, color: '#0B3A75', means: {zh: 高原南部的瘤牛牧群, en: the zebu herds of the southern highlands}, source: {zh: 瘤牛是财富和聘礼的象征}}
+    notes:
+      zh: 白底，四周一道蓝色宽边，正中一个蓝色瘤牛头。安德里纳是高原南部的放牧城市，市民旗用联邦的白蓝两色：白色是高原的晨雾，蓝边是联邦的大海；瘤牛头是这里的牧群，经济以瘤牛放牧为主，瘤牛是财富和聘礼的象征，城里的瘤牛市场是全岛最大的牲口集市。
+      en: White within a broad blue border, with a blue zebu head at the centre. Andrina is the grazing city of the southern highlands, and its civil flag uses the federal white and blue; white is the morning mist and the blue border the federation's seas; the zebu head is its herds, for the economy rests on zebu, a sign of wealth and bride price, and its zebu market is the largest livestock fair on the island.
+  - id: div_gjh4td               # 塔马塔 Tamata
+    era: middle
+    pattern: {zh: 德国式州旗（两色加纹章，盾靠旗杆）, en: German Land-style bicolour with arms at the hoist}
+    inherits: {from: div_mj41d0, element: colours}
+    flag: {layout: shield, division: wedge, colors: ['#FFFFFF', '#0B3A75', '#C8102E'], charge: lily, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper band, color: '#FFFFFF', means: {zh: 高原的晨雾，联邦市旗的上半部, en: "the morning mist, the upper part of the federal cities' flags"}, source: div_mj41d0}
+      - {part: lower band, color: '#0B3A75', means: {zh: 联邦的大海, en: the federation's seas}, source: div_mj41d0}
+      - {part: shield, color: '#C8102E', means: {zh: 立国的基督教信仰, en: the Christian faith of the founding}, source: div_mj41d0}
+      - {part: charge, charge: lily, color: '#FFFFFF', means: {zh: 百合是圣母的花，塔马塔圣母主教座堂, en: "the lily, flower of Our Lady, for the Cathedral of Our Lady of Tamata"}, source: {zh: 塔马塔圣母主教座堂}}
+    notes:
+      zh: 上白下蓝，靠旗杆一侧一面红盾，盾上一朵白色百合。塔马塔是联邦面向太平洋的港口门户，市民旗用联邦的白蓝两色；红盾是立国的基督教信仰，百合是圣母的花，城里有联邦最大的天主教教区，塔马塔圣母主教座堂是它的主教座堂，每逢圣母升天节信众抬着圣像绕城游行。
+      en: White over blue with a red shield toward the hoist bearing a white lily. Tamata is the federation's port gateway to the Pacific, and its civil flag uses the federal white and blue; the red shield is the Christian faith of the founding and the lily the flower of Our Lady, for the city has the federation's largest Catholic diocese, whose seat is the Cathedral of Our Lady of Tamata, and on the Assumption the faithful carry her image round the town.
+  - id: div_6kfbjm               # 努西姆博 Nosimbo
+    era: middle
+    pattern: {zh: 岛与倒影的双色市旗, en: civic bicolour with an island and its reflection}
+    inherits: {from: div_mj41d0, element: colours}
+    flag: {layout: mirror, colors: ['#0B3A75', '#FFFFFF']}
+    elements:
+      - {part: upper half and reflection, color: '#0B3A75', means: {zh: 联邦两端的大海，两端的城市深蓝在上, en: the seas at both ends of the federation; the cities at the ends put deep blue on top}, source: div_mj41d0}
+      - {part: lower half and island, color: '#FFFFFF', means: {zh: 高原的晨雾；岛是城名所说的「安博之岛」, en: the morning mist; the island is the Isle of the Ambo of the name}, source: {zh: 名字意为「安博之岛」}}
+    notes:
+      zh: 上蓝下白，中间是一座岛和它在水中的倒影，颜色上下互换。城名意为「安博之岛」，指对岸注入大海的安博河；联邦把这里看作国土西北端的哨所，两端的城市把深蓝放在上面，表示联邦两端的大海，白色是高原的晨雾。
+      en: Blue over white, with an island and its reflection in the water, the colours counterchanged. The name means Isle of the Ambo, after the river entering the sea on the opposite shore; the federation sees the island as its north-western outpost, and the cities at the ends put deep blue on top for the seas at both ends of the federation, white being the morning mist of the highlands.
+  - id: div_cwevsp               # 瓦凡博 Vavambo
+    era: middle
+    pattern: {zh: 港市的海浪市旗, en: port civic flag with a wave}
+    inherits: {from: div_mj41d0, element: colours}
+    flag: {layout: base_wave, colors: ['#0B3A75', '#FFFFFF'], charge: ship, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#0B3A75', means: {zh: 联邦两端的大海，两端的港市深蓝在上, en: the seas at both ends; the ports at the ends put deep blue on top}, source: div_mj41d0}
+      - {part: wave, color: '#FFFFFF', means: {zh: 安博河注入西北湾的河口, en: the mouth of the Ambo into the north-west bay}, source: {zh: 坐落在安博河注入西北湾的河口}}
+      - {part: charge, charge: ship, color: '#FFFFFF', means: {zh: 联邦唯一的深水港, en: the federation's only deep-water port}, source: {zh: 瓦凡博是联邦唯一的深水港}}
+    notes:
+      zh: 蓝底，下方一道白色波浪，上方一艘白色帆船。瓦凡博在联邦国土的西北端，两端的港市把深蓝放在上面，表示联邦两端的大海；白浪是安博河注入西北湾的河口，帆船是这座港口：瓦凡博是联邦唯一的深水港，大分裂后成了全国的进出口命脉。
+      en: Blue with a white wave along the foot and a white sailing ship above. Vavambo lies at the north-western end of the federation, and the ports at the ends put deep blue on top for the seas at both ends; the white wave is the mouth of the Ambo into the north-west bay, and the ship the port itself, the federation's only deep-water port and, since the Sundering, the country's lifeline for trade.
+  - id: div_0b42e0               # 安帕尼 Ampany
+    era: middle
+    pattern: {zh: 德国式州旗（两色加纹章）, en: German Land-style bicolour with arms}
+    inherits: {from: div_mj41d0, element: colours}
+    flag: {layout: bicolour_arms, colors: ['#0B3A75', '#FFFFFF', '#0B3A75', '#FFFFFF'], charge: tower, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper band, color: '#0B3A75', means: {zh: 联邦两端的大海，两端的港市深蓝在上, en: the seas at both ends; the ports at the ends put deep blue on top}, source: div_mj41d0}
+      - {part: lower band, color: '#FFFFFF', means: {zh: 高原的晨雾, en: the morning mist of the highlands}, source: div_mj41d0}
+      - {part: charge, charge: tower, color: '#FFFFFF', means: {zh: 防备南方的要塞, en: the fortress that guards the south}, source: {zh: 安帕尼是联邦防备齐马罗沃和伊索卡游击队的南方要塞}}
+    notes:
+      zh: 上蓝下白，正中一面白边蓝盾，盾上一座白色塔楼。安帕尼在联邦带状国土的东南端，两端的港市把深蓝放在上面，表示联邦两端的大海，白色是高原的晨雾；塔楼表示安帕尼是联邦防备齐马罗沃和伊索卡游击队的南方要塞，港内是东南舰队的母港。
+      en: Blue over white with a white-edged blue shield at the centre bearing a white tower. Ampany lies at the south-eastern end of the federation's long strip of land, and the ports at the ends put deep blue on top for the seas at both ends, white being the morning mist; the tower shows that Ampany is the federation's southern fortress against Tsimarovo and the Isoka guerrillas, its harbour the home port of the south-eastern fleet.
+  - id: div_z0k237               # 拉诺梅纳 Ranomena
+    era: new
+    pattern: {zh: 现代几何市旗（锯齿分割）, en: modern geometric civic flag (indented division)}
+    inherits: {from: div_mj41d0, element: colours}
+    flag: {layout: dancetty, colors: ['#FFFFFF', '#0B3A75'], count: 4, charge: pine, charge_color: '#0B3A75'}
+    elements:
+      - {part: upper field, color: '#FFFFFF', means: {zh: 高原的晨雾, en: the morning mist of the highlands}, source: div_mj41d0}
+      - {part: lower field, color: '#0B3A75', means: {zh: 联邦旗的深蓝；锯齿是法拉纳断崖, en: the federal deep blue; the indented line is the Farana Escarpment}, source: {zh: 坐落在法拉纳断崖顶上}}
+      - {part: charge, charge: pine, color: '#0B3A75', means: {zh: 加勒比松，林场的主力树种, en: "the Caribbean pine, the main tree of the plantations"}, source: {zh: 城树加勒比松是林场的主力树种}}
+    notes:
+      zh: 上白下蓝，以锯齿线分开，白色中一棵蓝色松树。拉诺梅纳是二十世纪才兴起的林业城市，建在法拉纳断崖顶上，锯齿是断崖的崖壁；白色是高原的晨雾，蓝色取自联邦旗；松树是城树加勒比松，它是林场的主力树种，桉树和松树林场一直延伸到东部雨林边缘。
+      en: White over blue, divided by an indented line, with a blue pine on the white. Ranomena is a forestry town that grew up in the twentieth century on top of the Farana Escarpment, and the indented line is the cliff; white is the morning mist of the highlands and blue comes from the federal flag; the pine is the town tree, the Caribbean pine, the main tree of the plantations of eucalyptus and pine that reach to the edge of the eastern rainforest.
+  - id: div_bhwdjs               # 努西亚特拉 Nosiatra
+    era: new
+    pattern: {zh: 西班牙式横三色（1:2:1）加徽, en: Spanish fess (1:2:1) with a charge}
+    inherits: {from: div_mj41d0, element: colours}
+    flag: {layout: wide_center, colors: ['#0B3A75', '#FFFFFF', '#0B3A75'], charge_in: horizon, charge: lighthouse, charge_color: '#0B3A75'}
+    elements:
+      - {part: outer bands, color: '#0B3A75', means: {zh: 联邦两端的大海, en: the seas at both ends of the federation}, source: div_mj41d0}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 岛上守望的航道海面；高原的晨雾, en: the sea lane the island watches; the morning mist}, source: {zh: 面对东南群岛之间的航道}}
+      - {part: charge, charge: lighthouse, color: '#0B3A75', means: {zh: 监视航道的信号站和雷达站, en: the signal and radar station watching the sea lane}, source: {zh: 这座岛就是守望东南航道的前哨}}
+    notes:
+      zh: 蓝、白、蓝三条横带，中间的白带宽一倍，正中一座蓝色灯塔。努西亚特拉是联邦东南端的外海岛屿，和西北端的努西姆博一样把深蓝放在上面，表示联邦两端的大海；宽阔的白带是岛上守望的航道海面，灯塔是监视东南群岛之间航道的信号站，这座岛就是守望东南航道的前哨。
+      en: Blue, white and blue across, the white twice as wide, with a blue lighthouse at the centre. Nosiatra is the federation's island at its south-eastern end, and like Nosimbo at the north-western end it puts deep blue on top for the seas at both ends; the broad white is the sea lane the island watches, and the lighthouse the signal station watching the channels between the south-eastern isles, for the island is the outpost guarding the south-eastern lane.

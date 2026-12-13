@@ -29,18 +29,69 @@
 import type { ReactNode } from "react";
 import { CHARGES } from "./charges";
 import { FLAGS } from "./flags";
+import { NATION_FLAGS } from "./nationFlags";
 import type { CityFlagSpec, Entity } from "./types";
 
 const W = 60;
 const H = 40;
 
 export const FLAG_LAYOUTS = [
-  "ensign", "banner", "horizon", "border", "ivuran", "sun_canton", "seal", "nordic", "bands", "hoist", "diagonal", "mirror",
-  "quartered", "saltire", "greek_cross", "chevron", "chief", "canton", "pall", "stripes", "checky", "rings", "tricolour_arms",
-  "shield", "wide_center", "dancetty", "wavy_bars", "star_ring", "sunburst", "gyronny", "fimbriated", "bend", "bordure_disc",
-  "badge", "initials", "wordmark", "swoosh", "split_disc", "arc",
-  "soviet_stripe", "lozenge", "pale", "spanish_fess", "bicolour_arms", "paly", "lozengy", "bend_sinister", "per_saltire",
-  "triangle_stars", "canton_stars", "cross_canton", "base_wave", "chief_stars", "offset_disc", "serrated_hoist", "quarterly_cross",
+  "ensign",
+  "banner",
+  "horizon",
+  "border",
+  "ivuran",
+  "sun_canton",
+  "seal",
+  "nordic",
+  "bands",
+  "hoist",
+  "diagonal",
+  "mirror",
+  "quartered",
+  "saltire",
+  "greek_cross",
+  "chevron",
+  "chief",
+  "canton",
+  "pall",
+  "stripes",
+  "checky",
+  "rings",
+  "tricolour_arms",
+  "shield",
+  "wide_center",
+  "dancetty",
+  "wavy_bars",
+  "star_ring",
+  "sunburst",
+  "gyronny",
+  "fimbriated",
+  "bend",
+  "bordure_disc",
+  "badge",
+  "initials",
+  "wordmark",
+  "swoosh",
+  "split_disc",
+  "arc",
+  "soviet_stripe",
+  "lozenge",
+  "pale",
+  "spanish_fess",
+  "bicolour_arms",
+  "paly",
+  "lozengy",
+  "bend_sinister",
+  "per_saltire",
+  "triangle_stars",
+  "canton_stars",
+  "cross_canton",
+  "base_wave",
+  "chief_stars",
+  "offset_disc",
+  "serrated_hoist",
+  "quarterly_cross",
 ] as const;
 
 interface Ctx {
@@ -54,7 +105,8 @@ interface Ctx {
 function waves(y: number, n: number, a: number, x0 = 0, x1 = W) {
   const half = (x1 - x0) / n / 2;
   let d = `M${x0} ${y}`;
-  for (let i = 0; i < n * 2; i++) d += `q${half / 2} ${i % 2 ? a : -a} ${half} 0`;
+  for (let i = 0; i < n * 2; i++)
+    d += `q${half / 2} ${i % 2 ? a : -a} ${half} 0`;
   return d;
 }
 
@@ -62,15 +114,38 @@ function waves(y: number, n: number, a: number, x0 = 0, x1 = W) {
  * A charge painted in one tincture through a mask, so its cut-outs show the field beneath. An outline
  * is the charge's solid silhouette, a little larger, under it.
  */
-function Charge({ id, name, color, x, y, size, outline }: { id: string; name?: string; color: string; x: number; y: number; size: number; outline?: string }) {
+function Charge({
+  id,
+  name,
+  color,
+  x,
+  y,
+  size,
+  outline,
+}: {
+  id: string;
+  name?: string;
+  color: string;
+  x: number;
+  y: number;
+  size: number;
+  outline?: string;
+}) {
   const draw = name ? CHARGES[name] : undefined;
   if (!draw) return null;
   const key = `${id}-${name}-${Math.round(x * 10)}-${Math.round(y * 10)}`;
-  const box = (s: number) => ({ x: x - s * 0.6, y: y - s * 0.6, width: s * 1.2, height: s * 1.2 });
+  const box = (s: number) => ({
+    x: x - s * 0.6,
+    y: y - s * 0.6,
+    width: s * 1.2,
+    height: s * 1.2,
+  });
   const layer = (s: number, fill: string, k: string, solid: boolean) => (
     <>
       <mask id={k} maskUnits="userSpaceOnUse" {...box(s)}>
-        <g transform={`translate(${x - s / 2} ${y - s / 2}) scale(${s / 48})`}>{draw(solid ? "#fff" : "#000")}</g>
+        <g transform={`translate(${x - s / 2} ${y - s / 2}) scale(${s / 48})`}>
+          {draw(solid ? "#fff" : "#000")}
+        </g>
       </mask>
       <rect {...box(s)} fill={fill} mask={`url(#${k})`} />
     </>
@@ -83,8 +158,22 @@ function Charge({ id, name, color, x, y, size, outline }: { id: string; name?: s
   );
 }
 
-const charge = (c: Ctx, x: number, y: number, size: number, color = c.spec.charge_color ?? "#fff") => (
-  <Charge id={c.id} name={c.spec.charge} color={color} x={x} y={y} size={size} outline={c.spec.outline} />
+const charge = (
+  c: Ctx,
+  x: number,
+  y: number,
+  size: number,
+  color = c.spec.charge_color ?? "#fff",
+) => (
+  <Charge
+    id={c.id}
+    name={c.spec.charge}
+    color={color}
+    x={x}
+    y={y}
+    size={size}
+    outline={c.spec.outline}
+  />
 );
 
 function ensign(c: Ctx) {
@@ -93,7 +182,11 @@ function ensign(c: Ctx) {
     <>
       <rect width={W} height={H} fill={field} />
       <svg width={W / 2} height={H / 2} viewBox={`0 0 ${W} ${H}`}>
-        {c.territory ? c.territory(`${c.id}-t`) : <rect width={W} height={H} fill="#fff" />}
+        {c.territory ? (
+          c.territory(`${c.id}-t`)
+        ) : (
+          <rect width={W} height={H} fill="#fff" />
+        )}
       </svg>
       <circle cx="45" cy="20" r="9" fill={badge} />
       {charge(c, 45, 20, 13)}
@@ -107,9 +200,13 @@ function banner(c: Ctx) {
   return (
     <>
       <rect width={W} height={H} fill={d === "bordure" ? second : field} />
-      {d === "bordure" && <rect x="3.2" y="3.2" width={W - 6.4} height={H - 6.4} fill={field} />}
+      {d === "bordure" && (
+        <rect x="3.2" y="3.2" width={W - 6.4} height={H - 6.4} fill={field} />
+      )}
       {d === "pile" && <path d={`M4 ${H}L30 7L56 ${H}Z`} fill={second} />}
-      {d === "wavy" && <path d={waves(21.5, 4, 2.6) + `V${H}H0Z`} fill={second} />}
+      {d === "wavy" && (
+        <path d={waves(21.5, 4, 2.6) + `V${H}H0Z`} fill={second} />
+      )}
       {c.spec.charge && charge(c, 30, 20, d === "bordure" ? 24 : 27)}
     </>
   );
@@ -143,11 +240,20 @@ function bands(c: Ctx) {
     const from = (at / total) * (v ? W : H);
     at += ratio[i];
     const to = (at / total) * (v ? W : H);
-    return v ? <rect key={i} x={from} width={to - from} height={H} fill={col} /> : <rect key={i} y={from} width={W} height={to - from} fill={col} />;
+    return v ? (
+      <rect key={i} x={from} width={to - from} height={H} fill={col} />
+    ) : (
+      <rect key={i} y={from} width={W} height={to - from} fill={col} />
+    );
   });
   // the charge sits in the middle of the band it names (default: the middle of the flag)
   const i = c.spec.charge_band;
-  const mid = i === undefined ? (v ? W : H) / 2 : ((ratio.slice(0, i).reduce((a, b) => a + b, 0) + ratio[i] / 2) / total) * (v ? W : H);
+  const mid =
+    i === undefined
+      ? (v ? W : H) / 2
+      : ((ratio.slice(0, i).reduce((a, b) => a + b, 0) + ratio[i] / 2) /
+          total) *
+        (v ? W : H);
   return (
     <>
       {parts}
@@ -166,7 +272,10 @@ function hoist(c: Ctx) {
       {stripes.map((col, i) => (
         <rect key={i} y={i * h} width={W} height={h} fill={col} />
       ))}
-      <path d={wedge ? "M0 13.5L41 20L0 26.5Z" : `M0 0L24 20L0 ${H}Z`} fill={triangle} />
+      <path
+        d={wedge ? "M0 13.5L41 20L0 26.5Z" : `M0 0L24 20L0 ${H}Z`}
+        fill={triangle}
+      />
       {wedge ? charge(c, 48.5, 20, 15) : charge(c, 8.4, 20, 11)}
     </>
   );
@@ -180,7 +289,14 @@ function diagonal(c: Ctx) {
       <>
         <rect width={W} height={H} fill={upper} />
         <path d={`M0 ${H}C16 37.5 36 30 ${W} 14V${H}Z`} fill={lower} />
-        {band && <path d={`M-1 ${H - 3.6}C15 33.6 35 26 ${W + 1} 9.6`} fill="none" stroke={band} strokeWidth="1.5" />}
+        {band && (
+          <path
+            d={`M-1 ${H - 3.6}C15 33.6 35 26 ${W + 1} 9.6`}
+            fill="none"
+            stroke={band}
+            strokeWidth="1.5"
+          />
+        )}
         {charge(c, 14, 13, 15)}
       </>
     );
@@ -189,7 +305,9 @@ function diagonal(c: Ctx) {
     <>
       <rect width={W} height={H} fill={lower} />
       <path d={`M0 0H${W}L0 ${H}Z`} fill={upper} />
-      {band && <path d={`M${W - 7.2} 0H${W}V4.8L7.2 ${H}H0V${H - 4.8}Z`} fill={band} />}
+      {band && (
+        <path d={`M${W - 7.2} 0H${W}V4.8L7.2 ${H}H0V${H - 4.8}Z`} fill={band} />
+      )}
       {charge(c, 14, 11.5, 15)}
     </>
   );
@@ -198,7 +316,8 @@ function diagonal(c: Ctx) {
 /** An island and its reflection, counterchanged across the waterline. */
 function mirror(c: Ctx) {
   const [upper, lower] = c.spec.colors;
-  const hill = "M8 20C12.5 19.2 14.8 17.6 17.4 15.4C20.4 10.8 24 8.4 28 8.4C32.8 8.4 36 11.6 38.6 14.8C42.4 16.4 46.6 18.4 53 20Z";
+  const hill =
+    "M8 20C12.5 19.2 14.8 17.6 17.4 15.4C20.4 10.8 24 8.4 28 8.4C32.8 8.4 36 11.6 38.6 14.8C42.4 16.4 46.6 18.4 53 20Z";
   return (
     <>
       <rect width={W} height={20} fill={upper} />
@@ -208,7 +327,12 @@ function mirror(c: Ctx) {
         <path d={hill} fill={upper} />
       </g>
       {[23.4, 26.8, 29.6].map((y, i) => (
-        <path key={y} d={`M${13 + i * 4} ${y}H${47 - i * 4}`} stroke={lower} strokeWidth={0.9 - i * 0.15} />
+        <path
+          key={y}
+          d={`M${13 + i * 4} ${y}H${47 - i * 4}`}
+          stroke={lower}
+          strokeWidth={0.9 - i * 0.15}
+        />
       ))}
     </>
   );
@@ -230,10 +354,26 @@ function horizon(c: Ctx) {
     <>
       <rect width={W} height={H} fill={sky} />
       <path d={shapes[edge] ?? shapes.straight} fill={ground} />
-      {edge === "waves" && <path d={waves(y + 4.2, 5, 1.2)} fill="none" stroke={accent} strokeWidth="1.1" />}
-      {c.spec.river && <path d={`M24 ${H}C27 35 34 33.5 32 30.5S28 ${y + 1.5} 30.6 ${y}H31.6C30 ${y + 1.8} 35 27.8 37 30.6S33 36.5 36 ${H}Z`} fill={accent} />}
+      {edge === "waves" && (
+        <path
+          d={waves(y + 4.2, 5, 1.2)}
+          fill="none"
+          stroke={accent}
+          strokeWidth="1.1"
+        />
+      )}
+      {c.spec.river && (
+        <path
+          d={`M24 ${H}C27 35 34 33.5 32 30.5S28 ${y + 1.5} 30.6 ${y}H31.6C30 ${y + 1.8} 35 27.8 37 30.6S33 36.5 36 ${H}Z`}
+          fill={accent}
+        />
+      )}
       {c.spec.charge &&
-        (inGround ? charge(c, 30, 33, 11) : c.spec.charge_in === "horizon" ? charge(c, 30, y - 5.5, 15) : charge(c, edge === "peaks" ? 12 : 30, 11, 12))}
+        (inGround
+          ? charge(c, 30, 33, 11)
+          : c.spec.charge_in === "horizon"
+            ? charge(c, 30, y - 5.5, 15)
+            : charge(c, edge === "peaks" ? 12 : 30, 11, 12))}
     </>
   );
 }
@@ -252,7 +392,10 @@ function border(c: Ctx) {
         {diamonds.map((y) => (
           <g key={y}>
             <path d={`M7.5 ${y - 3.6}L11.1 ${y}L7.5 ${y + 3.6}L3.9 ${y}Z`} />
-            <path d={`M7.5 ${y - 1.8}L9.3 ${y}L7.5 ${y + 1.8}L5.7 ${y}Z`} fill={band} />
+            <path
+              d={`M7.5 ${y - 1.8}L9.3 ${y}L7.5 ${y + 1.8}L5.7 ${y}Z`}
+              fill={band}
+            />
             <rect x="6.9" y={y + 3.6} width="1.2" height="0.8" />
           </g>
         ))}
@@ -269,7 +412,14 @@ function ivuran(c: Ctx) {
       <rect width={W} height={20} fill={upper} />
       <rect y="20" width={W} height={20} fill={lower} />
       <rect y="18.6" width={W} height="2.8" fill={stripe} />
-      <circle cx="30" cy="20" r="11" fill={disc} stroke={stripe} strokeWidth="1.6" />
+      <circle
+        cx="30"
+        cy="20"
+        r="11"
+        fill={disc}
+        stroke={stripe}
+        strokeWidth="1.6"
+      />
       {charge(c, 30, 20, 15)}
     </>
   );
@@ -289,11 +439,19 @@ function sunCanton(c: Ctx) {
       {lower && <rect y="32" width={W} height="8" fill={lower} />}
       <svg width="30" height="20" viewBox="0 0 30 20">
         <rect width="30" height="20" fill="#C8102E" />
-        {wedges.map((d, i) => i % 2 === 0 && <path key={i} d={d} fill="#F6C343" />)}
+        {wedges.map(
+          (d, i) => i % 2 === 0 && <path key={i} d={d} fill="#F6C343" />,
+        )}
         <circle cx="15" cy="20" r="5.4" fill="#E8741E" />
         <circle cx="15" cy="20" r="4.2" fill="#FFE08A" />
       </svg>
-      <rect width="30" height="20" fill="none" stroke="#F6C343" strokeWidth="0.8" />
+      <rect
+        width="30"
+        height="20"
+        fill="none"
+        stroke="#F6C343"
+        strokeWidth="0.8"
+      />
       {charge(c, 45, lower ? 17 : 20, 17)}
     </>
   );
@@ -303,7 +461,10 @@ function sunCanton(c: Ctx) {
 function seal(c: Ctx) {
   const [field, ring, ink, inner = field] = c.spec.colors;
   const lang = c.spec.legend ?? "en";
-  const legend = [c.names[lang as keyof Entity["names"]] ?? c.names.en, c.names.en]
+  const legend = [
+    c.names[lang as keyof Entity["names"]] ?? c.names.en,
+    c.names.en,
+  ]
     .filter((v, i, a) => v && a.indexOf(v) === i)
     .map((v) => v!.toUpperCase())
     .join("  ✦  ");
@@ -312,11 +473,38 @@ function seal(c: Ctx) {
     <>
       <rect width={W} height={H} fill={field} />
       <circle cx="30" cy="20" r="15.6" fill={ring} />
-      <circle cx="30" cy="20" r="15" fill="none" stroke={ink} strokeWidth="0.35" />
-      <circle cx="30" cy="20" r="11" fill={inner} stroke={ink} strokeWidth="0.5" />
-      <path id={`${c.id}-legend`} d={`M30 ${20 + r}a${r} ${r} 0 1 1 0.01 0`} fill="none" />
-      <text fontSize="2.5" fontWeight="600" fill={ink} fontFamily="Georgia, 'Times New Roman', serif">
-        <textPath href={`#${c.id}-legend`} textLength={2 * Math.PI * r * 0.96} lengthAdjust="spacing">
+      <circle
+        cx="30"
+        cy="20"
+        r="15"
+        fill="none"
+        stroke={ink}
+        strokeWidth="0.35"
+      />
+      <circle
+        cx="30"
+        cy="20"
+        r="11"
+        fill={inner}
+        stroke={ink}
+        strokeWidth="0.5"
+      />
+      <path
+        id={`${c.id}-legend`}
+        d={`M30 ${20 + r}a${r} ${r} 0 1 1 0.01 0`}
+        fill="none"
+      />
+      <text
+        fontSize="2.5"
+        fontWeight="600"
+        fill={ink}
+        fontFamily="Georgia, 'Times New Roman', serif"
+      >
+        <textPath
+          href={`#${c.id}-legend`}
+          textLength={2 * Math.PI * r * 0.96}
+          lengthAdjust="spacing"
+        >
           {`${legend}  ✦  `}
         </textPath>
       </text>
@@ -324,7 +512,6 @@ function seal(c: Ctx) {
     </>
   );
 }
-
 
 const ink = (c: Ctx) => c.spec.charge_color ?? "#fff";
 
@@ -350,7 +537,13 @@ function saltire(c: Ctx) {
     <>
       <rect width={W} height={H} fill={field} />
       <path d={`M0 0L${W} ${H}M${W} 0L0 ${H}`} stroke={cross} strokeWidth="8" />
-      {inner && <path d={`M0 0L${W} ${H}M${W} 0L0 ${H}`} stroke={inner} strokeWidth="3" />}
+      {inner && (
+        <path
+          d={`M0 0L${W} ${H}M${W} 0L0 ${H}`}
+          stroke={inner}
+          strokeWidth="3"
+        />
+      )}
       {c.spec.charge && (
         <>
           <circle cx="30" cy="20" r="8.5" fill={cross} />
@@ -396,7 +589,8 @@ function chief(c: Ctx) {
       <rect width={W} height={H} fill={field} />
       <rect width={W} height="13" fill={top} />
       {line && <rect y="13" width={W} height="1.6" fill={line} />}
-      {c.spec.charge && (below ? charge(c, 30, 27, 16) : charge(c, 30, 6.5, 10))}
+      {c.spec.charge &&
+        (below ? charge(c, 30, 27, 16) : charge(c, 30, 6.5, 10))}
     </>
   );
 }
@@ -420,9 +614,15 @@ function pall(c: Ctx) {
   return (
     <>
       <rect width={W} height={H} fill={field} />
-      <path d={`M0 0L24 20L0 ${H}M24 20H${W}`} stroke={band} strokeWidth="7" fill="none" />
+      <path
+        d={`M0 0L24 20L0 ${H}M24 20H${W}`}
+        stroke={band}
+        strokeWidth="7"
+        fill="none"
+      />
       {triangle && <path d={`M0 4.6L18.6 20L0 35.4Z`} fill={triangle} />}
-      {c.spec.charge && charge(c, triangle ? 6.5 : 44, triangle ? 20 : 9, triangle ? 8 : 11)}
+      {c.spec.charge &&
+        charge(c, triangle ? 6.5 : 44, triangle ? 20 : 9, triangle ? 8 : 11)}
     </>
   );
 }
@@ -435,10 +635,19 @@ function stripes(c: Ctx) {
   return (
     <>
       {Array.from({ length: n }, (_, i) => (
-        <rect key={i} y={i * h} width={W} height={h + 0.05} fill={i % 2 ? b : a} />
+        <rect
+          key={i}
+          y={i * h}
+          width={W}
+          height={h + 0.05}
+          fill={i % 2 ? b : a}
+        />
       ))}
       {box && <rect width="24" height={h * Math.ceil(n / 2)} fill={box} />}
-      {c.spec.charge && (box ? charge(c, 12, (h * Math.ceil(n / 2)) / 2, 12) : charge(c, 30, 20, 16))}
+      {c.spec.charge &&
+        (box
+          ? charge(c, 12, (h * Math.ceil(n / 2)) / 2, 12)
+          : charge(c, 30, 20, 16))}
     </>
   );
 }
@@ -452,14 +661,26 @@ function checky(c: Ctx) {
     <>
       <rect width={W} height={H} fill={fly ?? a} />
       {Array.from({ length: 8 }, (_, y) =>
-        Array.from({ length: cols }, (_, x) => <rect key={`${x}-${y}`} x={x * size} y={y * size} width={size} height={size} fill={(x + y) % 2 ? b : a} />),
+        Array.from({ length: cols }, (_, x) => (
+          <rect
+            key={`${x}-${y}`}
+            x={x * size}
+            y={y * size}
+            width={size}
+            height={size}
+            fill={(x + y) % 2 ? b : a}
+          />
+        )),
       )}
-      {c.spec.charge && (fly ? charge(c, 40, 20, 18) : (
-        <>
-          <circle cx="30" cy="20" r="9" fill={a} />
-          {charge(c, 30, 20, 12)}
-        </>
-      ))}
+      {c.spec.charge &&
+        (fly ? (
+          charge(c, 40, 20, 18)
+        ) : (
+          <>
+            <circle cx="30" cy="20" r="9" fill={a} />
+            {charge(c, 30, 20, 12)}
+          </>
+        ))}
     </>
   );
 }
@@ -472,7 +693,13 @@ function rings(c: Ctx) {
     <>
       <rect width={W} height={H} fill={field} />
       {ring.map((col_, i) => (
-        <circle key={i} cx="30" cy="20" r={r0 - i * (r0 / (ring.length + 0.6))} fill={col_} />
+        <circle
+          key={i}
+          cx="30"
+          cy="20"
+          r={r0 - i * (r0 / (ring.length + 0.6))}
+          fill={col_}
+        />
       ))}
       {c.spec.charge && charge(c, 30, 20, 11)}
     </>
@@ -505,7 +732,12 @@ function tricolourArms(c: Ctx) {
           <rect y="26.66" width={W} height="13.34" fill={x} />
         </>
       )}
-      <path d={shieldPath(v ? 30 : 22, 8, 15, 24)} fill={field} stroke={rim} strokeWidth="1.3" />
+      <path
+        d={shieldPath(v ? 30 : 22, 8, 15, 24)}
+        fill={field}
+        stroke={rim}
+        strokeWidth="1.3"
+      />
       {charge(c, v ? 30 : 22, 18.6, 11)}
     </>
   );
@@ -519,7 +751,12 @@ function shield(c: Ctx) {
     <>
       <rect width={W} height={20} fill={upper} />
       <rect y="20" width={W} height={20} fill={lower} />
-      <path d={shieldPath(cx, 6, 19, 29)} fill={field} stroke={rim ?? "none"} strokeWidth="1.4" />
+      <path
+        d={shieldPath(cx, 6, 19, 29)}
+        fill={field}
+        stroke={rim ?? "none"}
+        strokeWidth="1.4"
+      />
       {charge(c, cx, 18.5, 14)}
     </>
   );
@@ -533,7 +770,8 @@ function wideCenter(c: Ctx) {
       <rect width={W} height="10" fill={edge} />
       <rect y="10" width={W} height="20" fill={middle} />
       <rect y="30" width={W} height="10" fill={other} />
-      {c.spec.charge && charge(c, c.spec.charge_in === "horizon" ? 30 : 19, 20, 16)}
+      {c.spec.charge &&
+        charge(c, c.spec.charge_in === "horizon" ? 30 : 19, 20, 16)}
     </>
   );
 }
@@ -544,17 +782,29 @@ function dancetty(c: Ctx) {
   const n = c.spec.count ?? 6;
   const step = W / n;
   let d = `M0 25`;
-  for (let i = 0; i < n; i++) d += `L${i * step + step / 2} 18L${(i + 1) * step} 25`;
+  for (let i = 0; i < n; i++)
+    d += `L${i * step + step / 2} 18L${(i + 1) * step} 25`;
   const vertical = c.spec.vertical;
   return (
     <>
       <rect width={W} height={H} fill={upper} />
       {vertical ? (
-        <path d={`M17 0` + Array.from({ length: 5 }, (_, i) => `L23 ${i * 8 + 4}L17 ${i * 8 + 8}`).join("") + `H${W}V0Z`} fill={lower} />
+        <path
+          d={
+            `M17 0` +
+            Array.from(
+              { length: 5 },
+              (_, i) => `L23 ${i * 8 + 4}L17 ${i * 8 + 8}`,
+            ).join("") +
+            `H${W}V0Z`
+          }
+          fill={lower}
+        />
       ) : (
         <path d={d + `V${H}H0Z`} fill={lower} />
       )}
-      {c.spec.charge && (vertical ? charge(c, 41, 20, 17) : charge(c, 30, 10, 12))}
+      {c.spec.charge &&
+        (vertical ? charge(c, 41, 20, 17) : charge(c, 30, 10, 12))}
     </>
   );
 }
@@ -567,7 +817,13 @@ function wavyBars(c: Ctx) {
     <>
       <rect width={W} height={H} fill={field} />
       {Array.from({ length: n }, (_, i) => (
-        <path key={i} d={waves(22 + i * (16 / n) + 1.5, 4, 1.8)} fill="none" stroke={i % 2 ? third : bar} strokeWidth={9 / n + 0.6} />
+        <path
+          key={i}
+          d={waves(22 + i * (16 / n) + 1.5, 4, 1.8)}
+          fill="none"
+          stroke={i % 2 ? third : bar}
+          strokeWidth={9 / n + 0.6}
+        />
       ))}
       {c.spec.charge && charge(c, 30, 10.5, 12)}
     </>
@@ -585,7 +841,13 @@ function starRing(c: Ctx) {
       {foot && <rect y="33" width={W} height="7" fill={foot} />}
       {Array.from({ length: n }, (_, i) => {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
-        return <path key={i} d={starPoints(30 + 12 * Math.cos(a), cy + 12 * Math.sin(a), 1.9)} fill={star_} />;
+        return (
+          <path
+            key={i}
+            d={starPoints(30 + 12 * Math.cos(a), cy + 12 * Math.sin(a), 1.9)}
+            fill={star_}
+          />
+        );
       })}
       {c.spec.charge && charge(c, 30, cy, 12)}
     </>
@@ -617,7 +879,14 @@ function sunburst(c: Ctx) {
     <>
       <rect width={W} height={H} fill={a} />
       {rays.map((d, i) => i % 2 === 0 && <path key={i} d={d} fill={b} />)}
-      {disc && <circle cx={cx} cy={fromFoot ? H : cy} r={fromFoot ? 13 : 9} fill={disc} />}
+      {disc && (
+        <circle
+          cx={cx}
+          cy={fromFoot ? H : cy}
+          r={fromFoot ? 13 : 9}
+          fill={disc}
+        />
+      )}
       {c.spec.charge && charge(c, cx, fromFoot ? 33 : cy, fromFoot ? 10 : 12)}
     </>
   );
@@ -626,12 +895,27 @@ function sunburst(c: Ctx) {
 /** Eight wedges meeting at the centre, alternating two colours, the charge on a disc. */
 function gyronny(c: Ctx) {
   const [a, b, disc] = c.spec.colors;
-  const pts = [[0, 0], [30, 0], [W, 0], [W, 20], [W, H], [30, H], [0, H], [0, 20]];
+  const pts = [
+    [0, 0],
+    [30, 0],
+    [W, 0],
+    [W, 20],
+    [W, H],
+    [30, H],
+    [0, H],
+    [0, 20],
+  ];
   return (
     <>
       {pts.map((p, i) => {
         const q = pts[(i + 1) % 8];
-        return <path key={i} d={`M30 20L${p[0]} ${p[1]}L${q[0]} ${q[1]}Z`} fill={i % 2 ? b : a} />;
+        return (
+          <path
+            key={i}
+            d={`M30 20L${p[0]} ${p[1]}L${q[0]} ${q[1]}Z`}
+            fill={i % 2 ? b : a}
+          />
+        );
       })}
       {disc && <circle cx="30" cy="20" r="9" fill={disc} />}
       {c.spec.charge && charge(c, 30, 20, disc ? 12 : 14)}
@@ -649,7 +933,8 @@ function fimbriated(c: Ctx) {
       <rect y="26.66" width={W} height="13.34" fill={x} />
       <rect y="12.4" width={W} height="1.9" fill={fim} />
       <rect y="25.7" width={W} height="1.9" fill={fim} />
-      {c.spec.charge && charge(c, c.spec.charge_in === "horizon" ? 30 : 11, 20, 9.5)}
+      {c.spec.charge &&
+        charge(c, c.spec.charge_in === "horizon" ? 30 : 11, 20, 9.5)}
     </>
   );
 }
@@ -689,10 +974,26 @@ function badge(c: Ctx) {
   return (
     <>
       <rect width={W} height={H} fill={field} />
-      <rect x={text ? 21 : 19} y={text ? 4.5 : 8} width={text ? 18 : 22} height={text ? 18 : 22} rx="5" fill={box} />
+      <rect
+        x={text ? 21 : 19}
+        y={text ? 4.5 : 8}
+        width={text ? 18 : 22}
+        height={text ? 18 : 22}
+        rx="5"
+        fill={box}
+      />
       {charge(c, 30, text ? 13.5 : 19, text ? 12 : 15)}
       {text && (
-        <text x="30" y="34" textAnchor="middle" fontSize="8.5" fontWeight="800" fontFamily={sans} letterSpacing="0.4" fill={letters}>
+        <text
+          x="30"
+          y="34"
+          textAnchor="middle"
+          fontSize="8.5"
+          fontWeight="800"
+          fontFamily={sans}
+          letterSpacing="0.4"
+          fill={letters}
+        >
           {text}
         </text>
       )}
@@ -708,7 +1009,15 @@ function initials(c: Ctx) {
   return (
     <>
       <rect width={W} height={H} fill={field} />
-      <text x={c.spec.charge ? 36 : 30} y="25.5" textAnchor="middle" fontSize={size} fontWeight="900" fontFamily={sans} fill={letters}>
+      <text
+        x={c.spec.charge ? 36 : 30}
+        y="25.5"
+        textAnchor="middle"
+        fontSize={size}
+        fontWeight="900"
+        fontFamily={sans}
+        fill={letters}
+      >
         {text}
       </text>
       <rect x="8" y="30" width="44" height="2.4" rx="1.2" fill={line} />
@@ -726,7 +1035,16 @@ function wordmark(c: Ctx) {
       <rect y="27" width={W} height="13" fill={band} />
       {charge(c, 30, 13.5, 17)}
       {c.spec.text && (
-        <text x="30" y="36.4" textAnchor="middle" fontSize="8" fontWeight="800" fontFamily={sans} letterSpacing="0.8" fill={letters}>
+        <text
+          x="30"
+          y="36.4"
+          textAnchor="middle"
+          fontSize="8"
+          fontWeight="800"
+          fontFamily={sans}
+          letterSpacing="0.8"
+          fill={letters}
+        >
           {c.spec.text}
         </text>
       )}
@@ -740,8 +1058,16 @@ function swoosh(c: Ctx) {
   return (
     <>
       <rect width={W} height={H} fill={field} />
-      <path d={`M0 ${H}V31C18 35 38 26 ${W} 9V20C40 33 20 40 6 ${H}Z`} fill={band} />
-      {second && <path d={`M0 ${H}V36C20 39 42 31 ${W} 22V27C44 35 26 40 14 ${H}Z`} fill={second} />}
+      <path
+        d={`M0 ${H}V31C18 35 38 26 ${W} 9V20C40 33 20 40 6 ${H}Z`}
+        fill={band}
+      />
+      {second && (
+        <path
+          d={`M0 ${H}V36C20 39 42 31 ${W} 22V27C44 35 26 40 14 ${H}Z`}
+          fill={second}
+        />
+      )}
       {c.spec.charge && charge(c, 18, 14, 14)}
     </>
   );
@@ -782,7 +1108,12 @@ function sovietStripe(c: Ctx) {
     <>
       <rect width={W} height={H} fill={field} />
       {line && <rect y="27" width={W} height="2" fill={line} />}
-      <rect y={line ? 29 : 28} width={W} height={line ? 11 : 12} fill={stripe} />
+      <rect
+        y={line ? 29 : 28}
+        width={W}
+        height={line ? 11 : 12}
+        fill={stripe}
+      />
       {c.spec.charge && charge(c, 11, 10.5, 12)}
     </>
   );
@@ -844,7 +1175,12 @@ function bicolourArms(c: Ctx) {
           <rect y="20" width={W} height="20" fill={lower} />
         </>
       )}
-      <path d={shieldPath(30, 7, 16, 26)} fill={field} stroke={rim} strokeWidth="1.3" />
+      <path
+        d={shieldPath(30, 7, 16, 26)}
+        fill={field}
+        stroke={rim}
+        strokeWidth="1.3"
+      />
       {charge(c, 30, 18.4, 11.5)}
     </>
   );
@@ -858,7 +1194,13 @@ function paly(c: Ctx) {
   return (
     <>
       {Array.from({ length: n }, (_, i) => (
-        <rect key={i} x={i * w} width={w + 0.05} height={H} fill={i % 2 ? b : a} />
+        <rect
+          key={i}
+          x={i * w}
+          width={w + 0.05}
+          height={H}
+          fill={i % 2 ? b : a}
+        />
       ))}
       {disc && <circle cx="30" cy="20" r="10" fill={disc} />}
       {c.spec.charge && charge(c, 30, 20, disc ? 13 : 18)}
@@ -871,7 +1213,15 @@ function lozengy(c: Ctx) {
   const [a, b, field] = c.spec.colors;
   // lozenges 6 wide and 8 tall, rows offset by half, so the field shows between them as lozenges of the other colour
   const cells = [];
-  for (let y = 0; y <= 10; y++) for (let x = -1; x <= 10; x++) cells.push(<path key={`${x}-${y}`} d={`M${x * 6 + (y % 2) * 3} ${y * 4 - 4}l3 4l-3 4l-3 -4Z`} fill={b} />);
+  for (let y = 0; y <= 10; y++)
+    for (let x = -1; x <= 10; x++)
+      cells.push(
+        <path
+          key={`${x}-${y}`}
+          d={`M${x * 6 + (y % 2) * 3} ${y * 4 - 4}l3 4l-3 4l-3 -4Z`}
+          fill={b}
+        />,
+      );
   return (
     <>
       <rect width={W} height={H} fill={a} />
@@ -923,7 +1273,11 @@ function triangleStars(c: Ctx) {
       ))}
       <path d={`M0 0L26 20L0 ${H}Z`} fill={triangle} />
       {Array.from({ length: n }, (_, i) => (
-        <path key={i} d={starPoints(7.5, 20 + (i - (n - 1) / 2) * 8.5, 3.1)} fill={star} />
+        <path
+          key={i}
+          d={starPoints(7.5, 20 + (i - (n - 1) / 2) * 8.5, 3.1)}
+          fill={star}
+        />
       ))}
       {c.spec.charge && charge(c, 43, 20, 13)}
     </>
@@ -941,11 +1295,25 @@ function cantonStars(c: Ctx) {
   return (
     <>
       {Array.from({ length: n }, (_, i) => (
-        <rect key={i} y={i * h} width={W} height={h + 0.05} fill={i % 2 ? b : a} />
+        <rect
+          key={i}
+          y={i * h}
+          width={W}
+          height={h + 0.05}
+          fill={i % 2 ? b : a}
+        />
       ))}
       <rect width="26" height={h * Math.ceil(n / 2)} fill={box} />
       {Array.from({ length: stars }, (_, i) => (
-        <path key={i} d={starPoints(4 + (i % cols) * (18 / Math.max(cols - 1, 1)), (h * Math.ceil(n / 2)) * (i < cols ? 0.3 : 0.7), 2.4)} fill={star} />
+        <path
+          key={i}
+          d={starPoints(
+            4 + (i % cols) * (18 / Math.max(cols - 1, 1)),
+            h * Math.ceil(n / 2) * (i < cols ? 0.3 : 0.7),
+            2.4,
+          )}
+          fill={star}
+        />
       ))}
       {c.spec.charge && charge(c, 43, 20 + h / 2, 12)}
     </>
@@ -995,7 +1363,11 @@ function chiefStars(c: Ctx) {
       <rect width={W} height={H} fill={field} />
       <rect width={W} height="12" fill={chief_} />
       {Array.from({ length: n }, (_, i) => (
-        <path key={i} d={starPoints(30 + (i - (n - 1) / 2) * 11, 6, 3.2)} fill={star} />
+        <path
+          key={i}
+          d={starPoints(30 + (i - (n - 1) / 2) * 11, 6, 3.2)}
+          fill={star}
+        />
       ))}
       {c.spec.charge && charge(c, 30, 26.5, 16)}
     </>
@@ -1051,26 +1423,103 @@ function quarterlyCross(c: Ctx) {
 }
 
 const LAYOUTS: Record<(typeof FLAG_LAYOUTS)[number], (c: Ctx) => ReactNode> = {
-  ensign, banner, horizon, border, ivuran, sun_canton: sunCanton, seal, nordic, bands, hoist, diagonal, mirror,
-  quartered, saltire, greek_cross: greekCross, chevron, chief, canton, pall, stripes, checky, rings, tricolour_arms: tricolourArms,
-  shield, wide_center: wideCenter, dancetty, wavy_bars: wavyBars, star_ring: starRing, sunburst, gyronny, fimbriated, bend,
-  bordure_disc: bordureDisc, badge, initials, wordmark, swoosh, split_disc: splitDisc, arc,
-  soviet_stripe: sovietStripe, lozenge, pale, spanish_fess: spanishFess, bicolour_arms: bicolourArms, paly, lozengy,
-  bend_sinister: bendSinister, per_saltire: perSaltire, triangle_stars: triangleStars, canton_stars: cantonStars,
-  cross_canton: crossCanton, base_wave: baseWave, chief_stars: chiefStars, offset_disc: offsetDisc, serrated_hoist: serratedHoist,
+  ensign,
+  banner,
+  horizon,
+  border,
+  ivuran,
+  sun_canton: sunCanton,
+  seal,
+  nordic,
+  bands,
+  hoist,
+  diagonal,
+  mirror,
+  quartered,
+  saltire,
+  greek_cross: greekCross,
+  chevron,
+  chief,
+  canton,
+  pall,
+  stripes,
+  checky,
+  rings,
+  tricolour_arms: tricolourArms,
+  shield,
+  wide_center: wideCenter,
+  dancetty,
+  wavy_bars: wavyBars,
+  star_ring: starRing,
+  sunburst,
+  gyronny,
+  fimbriated,
+  bend,
+  bordure_disc: bordureDisc,
+  badge,
+  initials,
+  wordmark,
+  swoosh,
+  split_disc: splitDisc,
+  arc,
+  soviet_stripe: sovietStripe,
+  lozenge,
+  pale,
+  spanish_fess: spanishFess,
+  bicolour_arms: bicolourArms,
+  paly,
+  lozengy,
+  bend_sinister: bendSinister,
+  per_saltire: perSaltire,
+  triangle_stars: triangleStars,
+  canton_stars: cantonStars,
+  cross_canton: crossCanton,
+  base_wave: baseWave,
+  chief_stars: chiefStars,
+  offset_disc: offsetDisc,
+  serrated_hoist: serratedHoist,
   quarterly_cross: quarterlyCross,
 };
 
 /** A city's flag on the 60×40 box, or null if its layout is unknown. */
-export function cityFlag(spec: CityFlagSpec, id: string, names: Entity["names"], territoryFlag?: string): ReactNode {
+export function cityFlag(
+  spec: CityFlagSpec,
+  id: string,
+  names: Entity["names"],
+  territoryFlag?: string,
+): ReactNode {
   const draw = LAYOUTS[spec.layout as keyof typeof LAYOUTS];
   if (!draw) return null;
-  const ctx: Ctx = { id, spec, names, territory: territoryFlag ? FLAGS[territoryFlag] : undefined };
+  // the parent's flag for an ensign's canton: a territory's drawing, or a state's own flag stretched to the canton
+  const nation = territoryFlag ? NATION_FLAGS[territoryFlag] : undefined;
+  const territory = territoryFlag
+    ? (FLAGS[territoryFlag] ??
+      (nation &&
+        ((tid: string) => (
+          <svg
+            width={W}
+            height={H}
+            viewBox={`0 0 ${nation.w} ${nation.h}`}
+            preserveAspectRatio="none"
+          >
+            {nation.draw(tid)}
+          </svg>
+        ))))
+    : undefined;
+  const ctx: Ctx = { id, spec, names, territory };
   return (
     <>
       {draw(ctx)}
       {spec.extra?.map((x, i) => (
-        <Charge key={i} id={`${id}-x${i}`} name={x.charge} color={x.color} x={x.x} y={x.y} size={x.size} />
+        <Charge
+          key={i}
+          id={`${id}-x${i}`}
+          name={x.charge}
+          color={x.color}
+          x={x.x}
+          y={x.y}
+          size={x.size}
+        />
       ))}
     </>
   );

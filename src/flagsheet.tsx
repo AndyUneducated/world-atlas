@@ -116,7 +116,76 @@ function Layouts() {
   );
 }
 
-function Sheet({ data }: { data: AtlasData }) {
+/** ?c=records&f=<group>: the flags of a design-record file as pipeline/flagpreview.py wrote them, drawn on the built
+ * entities (names, parents) but with the new specs. */
+function Records({
+  data,
+  list,
+}: {
+  data: AtlasData;
+  list: { id: string; flag: Entity["flag"]; era?: string }[];
+}) {
+  return (
+    <div
+      style={{
+        padding: 16,
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))",
+        gap: 10,
+      }}
+    >
+      {list.map((r) => {
+        const e = {
+          ...(data.entities[r.id] ?? {
+            id: r.id,
+            names: { zh: r.id, en: r.id },
+            kind: "division",
+          }),
+          flag: r.flag,
+        } as Entity;
+        return (
+          <figure
+            key={r.id}
+            style={{
+              margin: 0,
+              background: "#f7f5f0",
+              padding: 6,
+              borderRadius: 6,
+            }}
+          >
+            <Flag entity={e} size={136} />
+            <div
+              style={{
+                display: "flex",
+                gap: 6,
+                alignItems: "end",
+                marginTop: 4,
+              }}
+            >
+              <Flag entity={e} size={42} />
+              <Flag entity={e} size={20} />
+            </div>
+            <figcaption style={{ font: "11px system-ui", marginTop: 3 }}>
+              {e.names.zh}{" "}
+              <span style={{ color: "#888" }}>
+                {r.id} · {r.era}
+              </span>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
+
+function Sheet({
+  data,
+  records,
+}: {
+  data: AtlasData;
+  records?: { id: string; flag: Entity["flag"]; era?: string }[];
+}) {
+  if (records) return <Records data={data} list={records} />;
   if (pick === "charges") return <Charges />;
   if (pick === "layouts") return <Layouts />;
   return (
@@ -167,7 +236,15 @@ function Sheet({ data }: { data: AtlasData }) {
   );
 }
 
-loadAtlas().then((data) => {
+loadAtlas().then(async (data) => {
   useAtlas.setState({ data });
-  createRoot(document.getElementById("root")!).render(<Sheet data={data} />);
+  const records =
+    pick === "records"
+      ? await fetch(`/flag-preview/${q.get("f")}.json?t=${Date.now()}`).then(
+          (r) => r.json(),
+        )
+      : undefined;
+  createRoot(document.getElementById("root")!).render(
+    <Sheet data={data} records={records} />,
+  );
 });

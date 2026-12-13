@@ -1,0 +1,464 @@
+# Flag design records (M201): vedra_other. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+# Kastria's five units and their cities, and the cities of Trivale, Severna, Talash, Kalmira and Miroport.
+flags:
+  # ------------------------------------------------------------------ Kastria: Kastra Province (keep)
+  - id: div_f1bek0               # 卡斯特拉省 Kastra Province
+    era: founding
+    pattern: {zh: 四分式省旗加中央徽章, en: Quartered provincial flag with a central badge}
+    inherits: {from: div_srn7wv, element: colours}
+    flag: {layout: quartered, colors: ['#FFFFFF', '#8C2F39', '#8C2F39', '#FFFFFF', '#E9B949'], charge: sword, charge_color: '#8C2F39'}
+    elements:
+      - {part: quarters, color: '#8C2F39', means: {zh: 国旗的深红，独立战争中流的血, en: 'The national crimson, the blood of the war of independence'}, source: div_srn7wv}
+      - {part: quarters, color: '#FFFFFF', means: {zh: 国旗的白，国家对自己的承诺, en: 'The national white, the nation''s promise to itself'}, source: div_srn7wv}
+      - {part: disc, color: '#E9B949', means: {zh: 国旗的金色；六个市围着的同一个中心, en: 'The national gold; the one centre the six cities ring'}, source: {zh: 六个市}}
+      - {part: charge, charge: sword, color: '#8C2F39', means: {zh: 独立战争；首都省是共和国的心脏, en: 'The war of independence; the capital province is the heart of the republic'}, source: {zh: 共和国的心脏}}
+    notes:
+      zh: 白色和深红四等分，中央的金色圆盘上是一把竖立的深红色剑。首都省照挂国家的颜色：深红是独立战争中流的血，白色是国家对自己的承诺，金色取自国旗的太阳；四块围着一个圆盘，是省内六个市围着同一个中心；剑是独立战争，首都省自称共和国的心脏。
+      en: Quartered white and crimson, with an upright crimson sword on a gold disc where the quarters meet. The capital province flies the national colours unchanged; the crimson is the blood of the war of independence, the white the nation's promise to itself, the gold taken from the national sun. The quarters round one disc are the province's six cities ringing one centre, and the sword is the war of independence, for the province calls itself the heart of the republic.
+
+  - id: div_yej1sb               # 卡斯特拉 Kastra (capital)
+    era: administrative
+    pattern: {zh: 首都旗：国色底加盾徽, en: "Capital flag, national colour with a shield of arms"}
+    inherits: {from: div_f1bek0, element: colours}
+    flag: {layout: shield, colors: ['#8C2F39', '#8C2F39', '#FFFFFF', '#E9B949'], charge: castle, charge_color: '#8C2F39', division: wedge}
+    elements:
+      - {part: field, color: '#8C2F39', means: {zh: 国旗的深红；首都用国色, en: 'The national crimson; the capital flies the national colour'}, source: div_srn7wv}
+      - {part: shield, color: '#FFFFFF', means: {zh: 国旗的白, en: The national white}, source: div_srn7wv}
+      - {part: rim, color: '#E9B949', means: {zh: 国旗的金色, en: The national gold}, source: div_srn7wv}
+      - {part: charge, charge: castle, color: '#8C2F39', means: {zh: 老城山丘上的营垒，独立战争时起义者在同一座山顶修起的要塞, en: 'The camp on the old-town hill, and the fortress the insurgents built on the same summit in the war of independence'}, source: {zh: 修起了要塞}}
+    notes:
+      zh: 深红色的旗面，旗杆一侧是一面金边的白色盾牌，盾上是一座深红色的三塔城堡。首都用国色：深红、白和金都取自国旗。城堡是城名「营垒」的来历：王国时代东南诸省的守将在老城的山丘上扎营，独立战争时起义者又在同一座山顶修起了要塞。
+      en: A crimson field with a gold-edged white shield at the hoist bearing a crimson three-towered castle. The capital flies the national colours, crimson, white and gold. The castle is the camp of the city's name; the guardians of the south-eastern provinces camped on the old-town hill in the kingdom's day, and in the war of independence the insurgents built a fortress on the same summit.
+
+  - id: div_w89mjj               # 泰尔纳 Terna (oldest town, 1180)
+    era: old
+    pattern: {zh: 保留旧纹章的老城旗，旗尾加国色, en: Old town banner of arms with the national colour in the fly}
+    inherits: {from: div_f1bek0, element: colours}
+    flag: {layout: checky, colors: ['#3A7D44', '#E9B949', '#8C2F39'], charge: rosette, charge_color: '#E9B949'}
+    elements:
+      - {part: chequy, color: '#3A7D44', means: {zh: 荆棘篱笆围起的田地，王国时代就有的旧纹章, en: 'The fields fenced with thorn hedges, the old arms of the kingdom''s day'}, source: {zh: 荆棘篱笆}}
+      - {part: chequy, color: '#E9B949', means: {zh: 篱笆之间成熟的麦田, en: The ripe fields between the hedges}, source: {zh: 分成了棋盘}}
+      - {part: fly, color: '#8C2F39', means: {zh: 国旗的深红，独立后加上；省里每面市旗都保留一点深红, en: 'The national crimson, added after independence; every city flag of the province keeps some crimson'}, source: div_srn7wv}
+      - {part: charge, charge: rosette, color: '#E9B949', means: {zh: 市花红罂粟, en: 'The red poppy, the city flower'}, source: {zh: 红罂粟}}
+    notes:
+      zh: 旗杆一侧是绿金相间的方格，旗尾是深红色，上面是一朵金色的花。方格是省里最老的纹章：城名的意思是「荆棘」，最早的农民用荆棘篱笆围起田地，把平原分成了棋盘。独立以后，老城保留了这块旧纹章，只在旗尾加上国旗的深红；花是平原上大片种植的红罂粟。
+      en: A chequer of green and gold at the hoist and a crimson fly bearing a gold flower. The chequer is the oldest arms in the province; the city's name means thorns, for the first farmers fenced their fields with thorn hedges and cut the plain into a chessboard. After independence the old town kept its old arms and only added the national crimson in the fly; the flower is the red poppy grown all over the plain.
+    exception:
+      zh: 绿色不在首都省的调色板里：方格是王国时代就有的旧纹章，按国家规则，老城保留旧纹章，只在旗尾加上深红。
+      en: Green is not in the capital province's palette; the chequer is an arms of the kingdom's day, which under the national rules an old town keeps, adding crimson only in the fly.
+
+  - id: div_qz19vn               # 斯拉夫纳 Slavna (1280, university)
+    era: middle
+    pattern: {zh: 斜分双色市旗加金色徽记, en: Per-bend civic bicolour with a gold device}
+    inherits: {from: div_f1bek0, element: colours}
+    flag: {layout: diagonal, colors: ['#8C2F39', '#FFFFFF'], charge: quill, charge_color: '#E9B949'}
+    elements:
+      - {part: upper, color: '#8C2F39', means: {zh: 国旗的深红, en: The national crimson}, source: div_srn7wv}
+      - {part: lower, color: '#FFFFFF', means: {zh: 国旗的白；大学城用深红白分割的旗, en: 'The national white; the university town flies crimson and white divided'}, source: div_f1bek0}
+      - {part: charge, charge: quill, color: '#E9B949', means: {zh: 每年春天来赶集的抄书匠，也是今天的大学, en: 'The scribes who came to the spring fair, and the university of today'}, source: {zh: 抄书匠}}
+    notes:
+      zh: 旗面沿对角线分成深红和白两半，深红的一角里是一支金色的羽毛笔。按首都省的规则，大学城用国旗的深红和白分割旗面，再加一件金色的徽记。羽毛笔是城名「有名的地方」的来历：王国时代各地的说书人和抄书匠每年春天来这里赶集；它也代表全国最古老的斯拉夫纳大学。
+      en: Divided diagonally crimson and white, with a gold quill in the crimson corner. Under the capital province's rules the university town divides its flag in the national crimson and white and adds a gold device. The quill is the origin of the name, the famous place; in the kingdom's day storytellers and scribes came here to a fair every spring. It is also Slavna University, the oldest in the country.
+
+  - id: div_qcrw3y               # 维洛加 Viloga (1300)
+    era: middle
+    pattern: {zh: 叉形十字市旗, en: Civic flag with a pall}
+    inherits: {from: div_f1bek0, element: colours}
+    flag: {layout: pall, colors: ['#8C2F39', '#FFFFFF'], charge: horse, charge_color: '#E9B949'}
+    elements:
+      - {part: field, color: '#8C2F39', means: {zh: 国旗的深红, en: The national crimson}, source: div_srn7wv}
+      - {part: pall, color: '#FFFFFF', means: {zh: 古道在这里分成两条的岔路口, en: 'The fork where the old road splits in two'}, source: {zh: 岔路口}}
+      - {part: charge, charge: horse, color: '#E9B949', means: {zh: 在岔口歇脚、决定往哪边走的赶车人, en: 'The carters who rested at the fork and chose their road'}, source: {zh: 赶车人}}
+    notes:
+      zh: 深红色旗面上一道白色的Y形带，右上方是一匹金色的马。城名的意思是「岔路口」：王国时代从首都南下的古道在这里分成两条，一条进克列梅拉山，一条去拉祖尔纳的海边，Y形就是这个岔口；马是在这里歇脚、选路的赶车人。深红和白取自国旗，金色徽记是首都省市旗的通例。
+      en: A white Y on crimson with a gold horse in the upper fly. The name means crossroads; in the kingdom's day the old road south from the capital split here, one branch into the Kremela Hills and one to the Lazurna shore, and the Y is that fork. The horse is the carters who rested here and chose their road. Crimson and white are the national colours, and the gold device is the custom of the capital province's cities.
+
+  - id: div_869z79               # 博罗维 Borovy (1350, residential)
+    era: middle
+    pattern: {zh: 人字形市旗, en: Civic flag with a chevron}
+    inherits: {from: div_f1bek0, element: colours}
+    flag: {layout: chevron, colors: ['#8C2F39', '#FFFFFF'], charge: pine, charge_color: '#E9B949'}
+    elements:
+      - {part: field, color: '#8C2F39', means: {zh: 国旗的深红, en: The national crimson}, source: div_srn7wv}
+      - {part: chevron, color: '#FFFFFF', means: {zh: 国旗的白；住宅城市用深红白分割的旗, en: 'The national white; the residential town flies crimson and white divided'}, source: div_f1bek0}
+      - {part: charge, charge: pine, color: '#E9B949', means: {zh: 国王下令保护的松林, en: 'The pine forest the king ordered protected'}, source: {zh: 保护这片松林}}
+    notes:
+      zh: 深红色旗面，旗杆一侧是一道白色的人字形，旗尾是一棵金色的松树。城名的意思是「松林」：相传国王在这里打猎迷了路，跟着松脂的香味走出森林，从此下令保护这片松林。深红和白取自国旗，按首都省的规则，住宅城市用深红白分割的旗加一件金色徽记。
+      en: A crimson field with a white chevron at the hoist and a gold pine in the fly. The name means pine forest; a king lost while hunting here followed the scent of resin out of the woods and ordered the forest protected. Crimson and white are the national colours, and under the capital province's rules the residential towns fly crimson and white divided with a gold device.
+
+  - id: div_vbs66e               # 恰尔纳 Charna (1600, arms town)
+    era: revolution
+    pattern: {zh: 独立战争要塞城市的盾徽旗, en: "Fortress town flag of the war of independence, a shield on the national colour"}
+    inherits: {from: div_yej1sb, element: shield}
+    flag: {layout: shield, colors: ['#8C2F39', '#8C2F39', '#FFFFFF', '#E9B949'], charge: sword, charge_color: '#8C2F39'}
+    elements:
+      - {part: field, color: '#8C2F39', means: {zh: 国旗的深红，独立战争中流的血, en: 'The national crimson, the blood of the war of independence'}, source: div_srn7wv}
+      - {part: shield, color: '#FFFFFF', means: {zh: 国旗的白, en: The national white}, source: div_srn7wv}
+      - {part: rim, color: '#E9B949', means: {zh: 国旗的金色, en: The national gold}, source: div_srn7wv}
+      - {part: charge, charge: sword, color: '#8C2F39', means: {zh: 独立战争时城里的铁匠为起义军打造的武器, en: 'The weapons the town''s smiths forged for the insurgents in the war of independence'}, source: {zh: 起义}}
+    notes:
+      zh: 深红色旗面正中是一面金边的白色盾牌，盾上是一把竖立的深红色剑。按国家规则，独立战争中的要塞城市和首都一样用深红底加金边白盾；首都的盾上是城堡，恰尔纳的盾上是剑，纪念独立战争时城里的铁匠为起义军打造武器，也代表今天山谷里的军工厂。
+      en: A crimson field with a gold-edged white shield in the middle bearing an upright crimson sword. Under the national rules the fortress towns of the war of independence fly, like the capital, a gold-edged white shield on crimson; the capital's shield bears a castle and Charna's a sword, for the weapons the town's smiths forged for the insurgents in the war of independence and the arms works in the valley today.
+
+  # ------------------------------------------------------------------ Kastria: Ostava Delta Province (own)
+  - id: div_vwt90n               # 奥斯塔瓦三角洲省 Ostava Delta Province
+    era: founding
+    pattern: {zh: 物产色横条省旗, en: Provincial flag of horizontal bands in the colours of its land}
+    flag: {layout: bands, colors: ['#A44A3F', '#F2CC8F', '#3D5A80'], charge: river, charge_color: '#FFFFFF', ratio: [1, 1, 2], charge_band: 2}
+    elements:
+      - {part: top band, color: '#A44A3F', means: {zh: 冲积平原的泥土，比国旗的深红浅, en: 'The mud of the alluvial plain, lighter than the national crimson'}, source: {zh: 冲积平原}}
+      - {part: middle band, color: '#F2CC8F', means: {zh: 稻田, en: The rice fields}, source: {zh: 稻田}}
+      - {part: lower band, color: '#3D5A80', means: {zh: 奥斯塔瓦河流出米罗湖后的河道和运河, en: 'The channels and canals of the Ostava after it leaves Lake Miro'}, source: {zh: 河道和运河}}
+      - {part: charge, charge: river, color: '#FFFFFF', means: {zh: 河流的波纹, en: The ripples of the river}, source: {zh: 河道和运河}}
+    notes:
+      zh: 砖红、稻黄、深蓝三道横带，下方的蓝带加宽，上面是白色的河流波纹。三角洲的旗用本地物产的颜色而不碰国旗的符号：砖红是冲积平原的泥土，稻黄是一望无际的稻田，蓝色是奥斯塔瓦河流出米罗湖后的河道和运河。三角洲的命运在上游，所以河放在最下面最宽的一道。
+      en: Three bands of brick red, rice yellow and deep blue, the blue doubled, with white river ripples. The delta flies the colours of its land and never touches the national symbols; brick red is the mud of the alluvial plain, rice yellow the endless paddies, and blue the channels and canals of the Ostava after it leaves Lake Miro. The delta's fate lies upstream, so the river is the lowest and widest band.
+
+  - id: div_w1m3ce               # 列维纳 Levina (capital)
+    era: administrative
+    pattern: {zh: 港口城市的波纹船旗, en: Port city flag of wavy bars and a ship}
+    inherits: {from: div_vwt90n, element: colours}
+    flag: {layout: wavy_bars, colors: ['#3D5A80', '#FFFFFF'], charge: ship, charge_color: '#FFFFFF', count: 3}
+    elements:
+      - {part: field, color: '#3D5A80', means: {zh: 省旗上的深蓝，河口分成的汊道, en: 'The deep blue of the provincial flag, the river mouth splitting into channels'}, source: div_vwt90n}
+      - {part: bars, color: '#FFFFFF', means: {zh: 省旗上的白色波纹, en: The white ripples of the provincial flag}, source: div_vwt90n}
+      - {part: charge, charge: ship, color: '#FFFFFF', means: {zh: 从全国最大的港口驶向外海的货船, en: 'The ships leaving the country''s largest port for the open sea'}, source: {zh: 全国最大的港口城市}}
+    notes:
+      zh: 深蓝色旗面上三道白色波纹，上方是一艘白色的货船。按三角洲省的规则，省会和港口城市用蓝底白波纹加船：深蓝和白色波纹取自省旗，是河水在城边分成几条汊道流入大海的河口；货船是从列维纳港驶向外海的船，这里是全国最大的港口城市。
+      en: Three white wavy bars on deep blue with a white ship above. Under the delta's rules the capital and the port towns fly blue with white ripples and a ship; the deep blue and the white ripples come from the provincial flag and are the river mouth, where the water splits into channels to the sea. The ship sails out of Levina, the country's largest port.
+
+  - id: div_rhrmnd               # 里乔纳 Richona (1300, rice)
+    era: old
+    pattern: {zh: 中宽横三色市旗, en: Civic triband with a broad middle band}
+    inherits: {from: div_vwt90n, element: colours}
+    flag: {layout: wide_center, colors: ['#3D5A80', '#F2CC8F', '#3D5A80'], charge: rice_sheaf, charge_color: '#3D5A80', charge_in: horizon}
+    elements:
+      - {part: outer bands, color: '#3D5A80', means: {zh: 城两边的两条河, en: The two rivers either side of the town}, source: {zh: 两河之间}}
+      - {part: middle band, color: '#F2CC8F', means: {zh: 两河之间的稻田, en: The rice fields between the rivers}, source: div_vwt90n}
+      - {part: charge, charge: rice_sheaf, color: '#3D5A80', means: {zh: 修士教渔民种下的稻子，全国的米仓, en: 'The rice the monk taught the fishers to grow, the country''s granary'}, source: {zh: 全国的米仓}}
+    notes:
+      zh: 蓝、稻黄、蓝三道横带，中间的黄带加宽，正中是一束蓝色的稻穗。城名的意思是「两河之间」：两道蓝是从克列梅拉山流下的两条河，也是三角洲市旗都有的一道水；黄带是两河之间的稻田，颜色取自省旗。稻穗是那位修士教渔民种下的稻子，今天这里是全国的米仓。
+      en: Blue, rice yellow and blue, the yellow doubled, with a blue sheaf of rice in the middle. The name means between two rivers; the two blue bands are the rivers that come down from the Kremela Hills, and the band of water every delta city flag has. The yellow band is the rice between them, in the provincial colour, and the sheaf is the rice a monk taught the fishers to grow; the town is now the country's granary.
+
+  - id: div_xqx7fc               # 普里莫拉 Primora (1500)
+    era: middle
+    pattern: {zh: 水波底纹市旗, en: Civic flag with a wavy base}
+    inherits: {from: div_vwt90n, element: colours}
+    flag: {layout: base_wave, colors: ['#F2CC8F', '#3D5A80', '#FFFFFF'], charge: gull, charge_color: '#3D5A80'}
+    elements:
+      - {part: field, color: '#F2CC8F', means: {zh: 省旗的稻黄；渔业城镇用稻黄底, en: 'The provincial rice yellow; the fishing towns fly a yellow field'}, source: div_vwt90n}
+      - {part: water, color: '#3D5A80', means: {zh: 小海，今天的普里莫拉水库, en: 'The Little Sea, today the Primora reservoir'}, source: {zh: 小海}}
+      - {part: wave, color: '#FFFFFF', means: {zh: 省旗的白色波纹, en: The white ripples of the provincial flag}, source: div_vwt90n}
+      - {part: charge, charge: gull, color: '#3D5A80', means: {zh: 围着渔船飞了三天三夜的海鸥，城市的标志, en: 'The gulls that circled the fishers'' boats for three days, the town''s emblem'}, source: {zh: 海鸥也成了城市的标志}}
+    notes:
+      zh: 稻黄色旗面，底部是深蓝的水面和一道白浪，上方是一只深蓝色的海鸥。黄底是三角洲渔业城镇的通例，水是被人叫作「小海」的沼泽湖，独立以后成了普里莫拉水库；海鸥是渔民在沙洲上搭第一批棚屋时围着船飞了三天三夜的海鸥，后来成了城市的标志。
+      en: A rice-yellow field with deep blue water and a white wave at the foot and a deep blue gull above. The yellow field is the custom of the delta's fishing towns; the water is the marsh lake called the Little Sea, which became the Primora reservoir after independence. The gull is the one that circled the fishers' boats for three days when they built their first huts on the sandbar, and later became the town's emblem.
+
+  - id: div_j5d4gd               # 卡纳尔斯克 Kanalsk (1650)
+    era: middle
+    pattern: {zh: 居中十字市旗, en: Civic flag with a centred cross}
+    inherits: {from: div_vwt90n, element: colours}
+    flag: {layout: greek_cross, colors: ['#F2CC8F', '#3D5A80'], charge: fish, charge_color: '#3D5A80'}
+    elements:
+      - {part: field, color: '#F2CC8F', means: {zh: 省旗的稻黄；渔业城镇用稻黄底, en: 'The provincial rice yellow; the fishing towns fly a yellow field'}, source: div_vwt90n}
+      - {part: cross, color: '#3D5A80', means: {zh: 运河的交汇处，城市就建在这里, en: 'Where the canals meet, where the town was built'}, source: {zh: 运河的交汇处}}
+      - {part: charge, charge: fish, color: '#3D5A80', means: {zh: 沼泽变成的鱼塘, en: 'The fish ponds the marsh became'}, source: {zh: 鱼塘}}
+    notes:
+      zh: 稻黄色的旗面上一个居中的深蓝十字，左上角是一条深蓝色的鱼。城名的意思是「运河镇」：王国时代的工程师在这里挖出运河网，城市就建在运河的交汇处，十字就是那个交汇处，也是三角洲市旗都有的一道水。鱼是沼泽变成的几千个鱼塘，黄底是三角洲渔业城镇的通例。
+      en: A centred deep blue cross on rice yellow with a deep blue fish in the upper hoist. The name means canal town; engineers of the kingdom dug a network of canals here and the town grew where they meet, and the cross is that meeting, the band of water every delta city flag has. The fish is the thousands of ponds the marsh became, and the yellow field is the custom of the delta's fishing towns.
+
+  # ------------------------------------------------------------------ Kastria: Lazurna Coast Province (own)
+  - id: div_hcsm26               # 拉祖尔纳海岸省 Lazurna Coast Province
+    era: founding
+    pattern: {zh: 斜带省旗加太阳, en: Provincial flag with a bend and a sun}
+    flag: {layout: bend, colors: ['#B56576', '#F8F1E5', '#355070'], charge: sun, charge_color: '#F8F1E5'}
+    elements:
+      - {part: upper, color: '#B56576', means: {zh: 夕照下的悬崖和花, en: The cliffs and flowers at sunset}, source: {zh: 悬崖}}
+      - {part: bend, color: '#F8F1E5', means: {zh: 沙滩，全年的阳光, en: 'The beaches, the year-round sunshine'}, source: {zh: 最长的晴天}}
+      - {part: lower, color: '#355070', means: {zh: 海，「天蓝色的海岸」, en: 'The sea, the azure coast'}, source: {zh: 天蓝色的海岸}}
+      - {part: charge, charge: sun, color: '#F8F1E5', means: {zh: 全岛最温暖的冬天和最长的晴天, en: 'The warmest winters and the longest sunshine on the island'}, source: {zh: 最温暖的冬天}}
+    notes:
+      zh: 一道米白色的斜带从旗杆上角斜到旗尾下角，上方是玫瑰红，下方是深蓝，玫瑰红里是一轮米白的太阳。省名的意思是「天蓝色的海岸」：深蓝是海，玫瑰红是夕照下的悬崖和花，米白斜带是海与悬崖之间的沙滩；太阳是全岛最温暖的冬天和最长的晴天。省旗用本地的颜色，不碰国旗的任何符号。
+      en: A cream bend from the upper hoist to the lower fly, rose above and deep blue below, with a cream sun in the rose. The name means the azure coast; deep blue is the sea, rose the cliffs and flowers at sunset, and the cream bend the beaches between sea and cliff. The sun is the warmest winters and the longest sunshine on the island. The province flies its own colours and never touches the national symbols.
+
+  - id: div_ktbmxc               # 拉祖尔纳 Lazurna (capital)
+    era: administrative
+    pattern: {zh: 西班牙式中宽横条市旗, en: Spanish-style civic triband with a broad middle band}
+    inherits: {from: div_hcsm26, element: colours}
+    flag: {layout: spanish_fess, colors: ['#355070', '#B56576', '#355070'], charge: boat, charge_color: '#F8F1E5'}
+    elements:
+      - {part: outer bands, color: '#355070', means: {zh: 省旗的深蓝，染布匠想染出的大海, en: 'The provincial deep blue, the sea the dyer tried to match'}, source: {zh: 染布匠}}
+      - {part: middle band, color: '#B56576', means: {zh: 省旗的玫瑰红，海湾背后的悬崖, en: 'The provincial rose, the cliffs behind the bay'}, source: div_hcsm26}
+      - {part: charge, charge: boat, color: '#F8F1E5', means: {zh: 游艇码头上的白色帆船, en: 'The white sailboats in the yacht harbour'}, source: {zh: 白色的帆船}}
+    notes:
+      zh: 深蓝、玫瑰红、深蓝三道横带，中间的玫瑰红加宽，靠旗杆处是一艘米白的帆船。按海岸省的规则，度假城市用省旗的玫瑰红和深蓝加本市图案：深蓝是传说里染布匠一辈子想染出的大海，玫瑰红是海湾背后的悬崖；帆船是拉祖尔纳湾游艇码头上停满的白色帆船。
+      en: Deep blue, rose and deep blue bands, the rose doubled, with a cream sailboat towards the hoist. Under the coast province's rules the resort towns fly its rose and deep blue with a device of their own; the blue is the sea the dyer of the legend spent his life trying to match, the rose the cliffs behind the bay, and the sailboat stands for the white sailboats filling the yacht harbour on Lazurna Bay.
+
+  - id: div_e4gbtb               # 帕米亚 Pamya (300, oldest)
+    era: old
+    pattern: {zh: 王国时代保留下来的纹章旗, en: Banner of arms kept from the kingdom's day}
+    inherits: {from: div_hcsm26, element: colours}
+    flag: {layout: banner, colors: ['#355070', '#F8F1E5'], charge: laurel_wreath, charge_color: '#F8F1E5'}
+    elements:
+      - {part: field, color: '#355070', means: {zh: 水手出海的大海, en: The sea the sailors set out on}, source: div_hcsm26}
+      - {part: charge, charge: laurel_wreath, color: '#F8F1E5', means: {zh: 给石堤上留下名字、没有回来的水手的花环, en: 'A wreath for the sailors whose names stayed on the harbour wall'}, source: {zh: 让后人记得}}
+    notes:
+      zh: 深蓝色旗面中间是一个米白色的月桂花环。帕米亚是海岸最老的城，按省的规则，王国时代的老城旗保留纹章。城名的意思是「记得的地方」：古时水手出海前在港口石堤上刻下名字，平安回来的划掉，没回来的名字留在石头上让后人记得；花环是给他们的，深蓝是他们出海的大海。
+      en: A cream laurel wreath on deep blue. Pamya is the oldest town of the coast, and under the province's rules the old towns of the kingdom's day keep their arms. The name means the place that remembers; sailors carved their names on the harbour wall before sailing, those who came back struck them out, and the names of those who did not stayed on the stone. The wreath is for them, and the blue is the sea they sailed.
+
+  - id: div_h7gmdf               # 泽拉蒂 Zelaty (1250, wine)
+    era: middle
+    pattern: {zh: 尖角分割的纹章旗, en: Banner of arms with a pile}
+    inherits: {from: div_hcsm26, element: colours}
+    flag: {layout: banner, colors: ['#F8F1E5', '#B56576'], charge: grapes, charge_color: '#355070', division: pile}
+    elements:
+      - {part: field, color: '#F8F1E5', means: {zh: 省旗的米白；产酒城市用米白底, en: 'The provincial cream; the wine town flies a cream field'}, source: div_hcsm26}
+      - {part: pile, color: '#B56576', means: {zh: 夕阳照着的向阳山坡, en: 'The south-facing slope in the evening sun'}, source: {zh: 夕阳照在成熟的葡萄园上}}
+      - {part: charge, charge: grapes, color: '#355070', means: {zh: 山坡上的两百多家酒庄, en: 'The two hundred wineries on the slopes'}, source: {zh: 酒庄}}
+    notes:
+      zh: 米白色旗面上从底边升起一个玫瑰红的尖角，正中是一串深蓝色的葡萄。按海岸省的规则，产酒的泽拉蒂用米白底加葡萄。尖角是城名的来历：最早的农民在秋天的傍晚看见夕阳照在成熟的葡萄园上，整面山坡都在发光；葡萄是河谷两侧山坡上的两百多家酒庄。
+      en: A cream field with a rose pile rising from the foot and a deep blue bunch of grapes in the middle. Under the coast province's rules the wine town Zelaty flies cream with grapes. The pile is the slope of the name; the first farmers saw the evening sun on the ripe vineyards one autumn and the whole hillside shone. The grapes are the two hundred wineries on the slopes of the valley.
+
+  # ------------------------------------------------------------------ Kastria: Kremela Hills Province (modify)
+  - id: div_v2k2ha               # 克列梅拉山省 Kremela Hills Province
+    era: founding
+    pattern: {zh: 斜带省旗, en: Provincial flag with a bend sinister}
+    flag: {layout: bend_sinister, colors: ['#6D2E46', '#D9D9D9'], charge: hammers_crossed, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#6D2E46', means: {zh: 山的颜色，接近国旗的深红，表示忠诚, en: 'The colour of the hills, close to the national crimson, for loyalty'}, source: div_srn7wv}
+      - {part: bend, color: '#D9D9D9', means: {zh: 纵贯全省的克列梅拉山，山里的矿石和花岗岩, en: 'The Kremela Hills running through the whole province, their ore and granite'}, source: {zh: 纵贯全省}}
+      - {part: charge, charge: hammers_crossed, color: '#FFFFFF', means: {zh: 山里的铜、铁和稀有金属，矿产宝库, en: 'The copper, iron and rare metals of the hills, the treasury of ore'}, source: {zh: 矿产宝库}}
+    notes:
+      zh: 梅红色旗面上一道银灰色的斜带，从旗杆下角斜到旗尾上角，旗杆上角是一对交叉的白色锤子。斜带是从北向南纵贯全省的克列梅拉山，银灰是山里的矿石和花岗岩；梅红是山的颜色，接近国旗的深红，表示这个省对国家的忠诚；锤子是采矿，本省被称为卡斯特里亚的矿产宝库。
+      en: A silver-grey band from the lower hoist to the upper fly on plum, with two crossed white hammers in the upper hoist. The band is the Kremela Hills running north to south through the whole province, its silver the ore and granite in them; the plum is the colour of the hills, close to the national crimson, for the province's loyalty; the hammers are mining, for the province is called Kastria's treasury of ore.
+
+  - id: div_k6m41x               # 克列梅拉 Kremela (capital)
+    era: administrative
+    pattern: {zh: 竖三条（加拿大式）市旗, en: Canadian-pale civic flag}
+    inherits: {from: div_v2k2ha, element: colours}
+    flag: {layout: pale, colors: ['#D9D9D9', '#6D2E46', '#D9D9D9'], charge: star4, charge_color: '#FFFFFF'}
+    elements:
+      - {part: sides, color: '#D9D9D9', means: {zh: 省旗的银灰，盆地四周的山, en: 'The provincial silver grey, the mountains round the basin'}, source: div_v2k2ha}
+      - {part: pale, color: '#6D2E46', means: {zh: 省旗的梅红，城市所在的高山盆地, en: 'The provincial plum, the mountain basin the town lies in'}, source: {zh: 高山盆地}}
+      - {part: charge, charge: star4, color: '#FFFFFF', means: {zh: 河滩上的燧石打出的火花, en: 'The spark struck from the flint on the river bank'}, source: {zh: 能打出火花的黑色石头}}
+    notes:
+      zh: 银灰、梅红、银灰三道竖条，中间的梅红加宽，正中是一颗白色的四角星。梅红和银灰取自省旗：中间是城市所在的高山盆地，两边是盆地四周的山。四角星是火花，城名在古语里是「燧石」：古代的山民在河滩上捡到能打出火花的石头，靠它度过了一个寒冷的冬天。
+      en: Silver grey, plum and silver grey upright, the plum doubled, with a white four-pointed star in the middle. The plum and silver come from the provincial flag; the middle is the mountain basin the town lies in, the sides the mountains around it. The star is a spark, for the name means flint; mountain folk found stones on the river bank that struck sparks and saw out a cold winter with them.
+
+  - id: div_333f8f               # 维萨科 Visako (1100)
+    era: old
+    pattern: {zh: 带顶条的纹章旗, en: Banner of arms with a chief}
+    inherits: {from: div_v2k2ha, element: colours}
+    flag: {layout: chief, colors: ['#6D2E46', '#D9D9D9'], charge: fir, charge_color: '#D9D9D9', charge_in: ground}
+    elements:
+      - {part: field, color: '#6D2E46', means: {zh: 省旗的梅红，克列梅拉山, en: 'The provincial plum, the Kremela Hills'}, source: div_v2k2ha}
+      - {part: chief, color: '#D9D9D9', means: {zh: 幸存者爬上去重建村子的山腰平台，用灰白色花岗岩砌成的城, en: 'The ledge the survivors climbed to and rebuilt on, a town of grey-white granite'}, source: {zh: 花岗岩}}
+      - {part: charge, charge: fir, color: '#D9D9D9', means: {zh: 全国最好的林场之一, en: 'One of the best forests in the country'}, source: {zh: 林场}}
+    notes:
+      zh: 梅红色旗面，上方是一道银灰色的宽条，下面是一棵银灰色的冷杉。城名的意思是「高处」：洪水冲毁山下的村庄后，幸存的人爬到山腰的平台上重新建村，再也不肯搬下去；顶上的银灰是那片平台，也是城里房子用的灰白色花岗岩。冷杉是城外全国最好的林场之一。
+      en: A plum field with a broad silver-grey band across the top and a silver-grey fir below. The name means high place; after a flood swept away the village below, the survivors climbed to a ledge on the mountainside and rebuilt there, refusing ever to move down. The silver band is that ledge, and the grey-white granite the town is built of; the fir is one of the best forests in the country, just outside the town.
+
+  - id: div_vc3ntb               # 鲁多韦茨 Rudovets (1450, copper)
+    era: middle
+    pattern: {zh: 带宽边的纹章旗, en: Banner of arms with a bordure}
+    inherits: {from: div_v2k2ha, element: colours}
+    flag: {layout: banner, colors: ['#6D2E46', '#D9D9D9'], division: bordure, charge: pick_and_shovel, charge_color: '#B87333'}
+    elements:
+      - {part: field, color: '#6D2E46', means: {zh: 省旗的梅红，克列梅拉山, en: 'The provincial plum, the Kremela Hills'}, source: div_v2k2ha}
+      - {part: bordure, color: '#D9D9D9', means: {zh: 省旗的银灰；城边那个阶梯状深坑的边缘, en: 'The provincial silver grey; the rim of the stepped pit beside the town'}, source: {zh: 阶梯状深坑}}
+      - {part: charge, charge: pick_and_shovel, color: '#B87333', means: {zh: 铁匠炼出的红铜，和今天的露天矿与地下矿, en: 'The red copper the smith smelted, and today''s open pit and deep mines'}, source: {zh: 红色的铜}}
+    notes:
+      zh: 梅红色旗面，四周一道银灰色的宽边，中间是一把铜色的镐和锹。梅红和银灰取自省旗，宽边是城边那个阶梯状的露天矿坑。城名的意思是「矿石之城」：相传牧羊人看见雨后山坡上的岩石变了颜色，铁匠从中炼出了红色的铜；铜色就是那块铜，镐和锹是今天的露天矿和地下矿。
+      en: A plum field within a broad silver-grey border, with a copper pick and shovel in the middle. The plum and silver come from the provincial flag, and the border is the stepped open pit beside the town. The name means town of ore; a shepherd saw rocks change colour after rain and a smith smelted red copper from them. The copper tint is that copper, and the tools are the open pit and the deep mines of today.
+    exception:
+      zh: 铜色不在省的调色板里：它是城名「矿石之城」所说的那块红铜，鲁多韦茨出产全国大部分的铜。
+      en: Copper is not in the province's palette; it is the red copper of the name, and Rudovets produces most of the country's copper.
+
+  # ------------------------------------------------------------------ Kastria: Tsarta Autonomous Region (reject)
+  - id: div_z356kj               # 察尔塔自治区 Tsarta Autonomous Region
+    era: founding
+    pattern: {zh: 竖三色加盾的山地旗, en: Mountain vertical tricolour with a shield of arms}
+    flag: {layout: tricolour_arms, colors: ['#3D5A80', '#F2E8CF', '#9C6644', '#9C6644', '#F2E8CF'], charge: two_hands, charge_color: '#FFFFFF', vertical: true}
+    elements:
+      - {part: hoist band, color: '#3D5A80', means: {zh: 西涅戈尔山脉, en: The Sinegor Mountains}, source: {zh: 西涅戈尔山脉}}
+      - {part: middle band, color: '#F2E8CF', means: {zh: 雪，与西北方同族的颜色相近, en: 'The snow, close to the colours of their kin to the north-west'}, source: {zh: 同族}}
+      - {part: fly band, color: '#9C6644', means: {zh: 山谷里的石头村庄, en: The stone villages of the valleys}, source: {zh: 石头村庄}}
+      - {part: charge, charge: two_hands, color: '#FFFFFF', means: {zh: 建国时的协议：五十年后举行自决公投, en: 'The agreement made at the founding of the state, a referendum after fifty years'}, source: {zh: 自决公投}}
+    notes:
+      zh: 蓝、米白、褐三道竖带，中间是一面米白边的褐色盾牌，盾上是一双紧握的白色的手。三色是山、雪和石头村庄，与西北方瓦尼亚境内同族的颜色相近，刻意不用国旗的颜色。握手是建国时签订的协议：察尔塔作为自治区加入共和国，五十年后由居民自决公投，如今期限早已过去。
+      en: Vertical bands of blue, cream and brown with a cream-edged brown shield in the middle bearing two clasped white hands. The bands are the mountains, the snow and the stone villages, close to the colours of their kin across the Vanian border, and deliberately without the national colours. The hands are the agreement made at the founding; Tsarta joined the republic as an autonomous region with a referendum on self-determination after fifty years, a deadline long past.
+
+  - id: div_9za5qr               # 察尔塔 Tsarta (-200)
+    era: old
+    pattern: {zh: 阿尔沙韦提山地旗：竖三色加城徽, en: "Arshaveti mountain pattern, a vertical tricolour with the town's arms"}
+    inherits: {from: div_z356kj, element: shield}
+    flag: {layout: tricolour_arms, colors: ['#3D5A80', '#F2E8CF', '#9C6644', '#F2E8CF', '#9C6644'], charge: fire_altar, charge_color: '#9C6644', vertical: true}
+    elements:
+      - {part: hoist band, color: '#3D5A80', means: {zh: 区旗的蓝，积雪的山峰, en: 'The regional blue, the snowy peaks'}, source: div_z356kj}
+      - {part: middle band and shield, color: '#F2E8CF', means: {zh: 区旗的米白，雪, en: 'The regional cream, the snow'}, source: div_z356kj}
+      - {part: fly band and rim, color: '#9C6644', means: {zh: 区旗的褐，石头村庄, en: 'The regional brown, the stone villages'}, source: div_z356kj}
+      - {part: charge, charge: fire_altar, color: '#9C6644', means: {zh: 牧人带来火种后建起的第一座火坛, en: 'The first fire altar, built by the herdsman who carried the flame here'}, source: {zh: 第一座火坛}}
+    notes:
+      zh: 蓝、米白、褐三道竖带，中间一面褐边的米白盾牌，盾上是一座褐色的火坛。察尔塔用阿尔沙韦提人的山地旗：三色取自区旗，是山、雪和石头村庄，不用国旗的颜色。城名的意思是「火的家」：一位牧人用羊皮护着一盆火种走了七天七夜，到这片盆地时火还没熄，就在这里建起了第一座火坛。
+      en: Vertical bands of blue, cream and brown with a brown-edged cream shield bearing a brown fire altar. Tsarta flies the Arshaveti mountain pattern; the bands come from the regional flag, mountains, snow and stone villages, without the national colours. The name means home of fire; a herdsman carried embers wrapped in sheepskin for seven days and nights, and finding them still alight in this basin he built the first fire altar here.
+
+  - id: div_8hw8jx               # 阿赫塔里 Akhtari (800)
+    era: old
+    pattern: {zh: 阿尔沙韦提山地旗：竖三色加城徽, en: "Arshaveti mountain pattern, a vertical tricolour with the town's arms"}
+    inherits: {from: div_z356kj, element: shield}
+    flag: {layout: tricolour_arms, colors: ['#3D5A80', '#F2E8CF', '#9C6644', '#3D5A80', '#F2E8CF'], charge: ram_head, charge_color: '#F2E8CF', vertical: true}
+    elements:
+      - {part: hoist band and shield, color: '#3D5A80', means: {zh: 区旗的蓝，河谷两侧的高山, en: 'The regional blue, the mountains either side of the valley'}, source: div_z356kj}
+      - {part: middle band and rim, color: '#F2E8CF', means: {zh: 区旗的米白；春天铺满河谷的白色羊毛, en: 'The regional cream; the white wool that covered the valley each spring'}, source: {zh: 白色的羊毛}}
+      - {part: fly band, color: '#9C6644', means: {zh: 区旗的褐，石头房子, en: 'The regional brown, the stone houses'}, source: div_z356kj}
+      - {part: charge, charge: ram_head, color: '#F2E8CF', means: {zh: 高山草场上的羊群, en: The flocks of the high pastures}, source: {zh: 高山草场}}
+    notes:
+      zh: 蓝、米白、褐三道竖带，中间一面米白边的蓝色盾牌，盾上是一只米白色的公羊头。阿赫塔里和首府一样用阿尔沙韦提人的山地旗，三色取自区旗，不用国旗的颜色。城名的意思是「白色的牧场」：春天剪毛的时候整条河谷铺满白色的羊毛，远看像下了雪；公羊头是高山草场上的羊群。
+      en: Vertical bands of blue, cream and brown with a cream-edged blue shield bearing a cream ram's head. Like the regional capital, Akhtari flies the Arshaveti mountain pattern in the regional colours, without the national colours. The name means white pasture; at the spring shearing the whole valley was covered in white wool and looked like snow from afar. The ram's head is the flocks of the high pastures.
+
+  # ------------------------------------------------------------------ Trivale (own)
+  - id: div_ffenrk               # 梅杜里 Meduri (capital)
+    era: administrative
+    pattern: {zh: 竖三色市旗加城门, en: Civic vertical tricolour with a gate}
+    inherits: {from: div_wnxb26, element: colours}
+    flag: {layout: bands, colors: ['#2E5AAC', '#2F7D4F', '#B3312D'], vertical: true, charge: gate, charge_color: '#FFFFFF', charge_band: 1}
+    elements:
+      - {part: hoist band, color: '#2E5AAC', means: {zh: 北谷的天主教徒, en: The Catholics of the north valley}, source: div_wnxb26}
+      - {part: middle band, color: '#2F7D4F', means: {zh: 南谷的穆斯林, en: The Muslims of the south valley}, source: div_wnxb26}
+      - {part: fly band, color: '#B3312D', means: {zh: 中谷的圣火信徒, en: The hearth faithful of the middle valley}, source: div_wnxb26}
+      - {part: charge, charge: gate, color: '#FFFFFF', means: {zh: 三条山谷的牧人每年相会的地方；白色是国旗上十字和新月共有的颜色, en: 'The place where the herders of the three valleys met each summer; white is the colour the cross and the crescent share on the national flag'}, source: {zh: 相会的地方}}
+    notes:
+      zh: 蓝、绿、红三道一样宽的竖带，中间是一座白色的城门。首都是三个共同体合建的，所以三色并列：蓝是北谷的天主教徒，绿是南谷的穆斯林，红是中谷的圣火信徒，三条一样宽。城门是城名「相会的地方」：三条山谷的牧人每年夏天在这片盆地里相会，市集渐渐变成了城市。
+      en: Three equal vertical bands of blue, green and red with a white gate in the middle. The capital was built by all three communities, so their colours stand side by side and equally wide; blue for the Catholics of the north valley, green for the Muslims of the south, red for the hearth faithful of the middle valley. The gate is the meeting place of the name, where the herders of the three valleys met each summer until the fair became a city.
+
+  - id: div_jacg70               # 卡尔诺瓦 Karnova (1000, north valley)
+    era: old
+    pattern: {zh: 单色纹章旗, en: Plain banner of arms}
+    inherits: {from: div_wnxb26, element: colours}
+    flag: {layout: banner, colors: ['#2E5AAC'], charge: vine, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#2E5AAC', means: {zh: 北谷天主教共同体在国旗上的蓝, en: 'The blue of the north valley''s Catholic community on the national flag'}, source: div_wnxb26}
+      - {part: charge, charge: vine, color: '#FFFFFF', means: {zh: 修士背上山、种在泉眼旁的那株葡萄藤, en: 'The vine the monks carried up and planted by the spring'}, source: {zh: 葡萄藤}}
+    notes:
+      zh: 蓝色旗面中间是一株白色的葡萄藤。按特里瓦莱的规则，每座城用本山谷共同体的颜色加本城的图案：蓝色是北谷天主教徒在国旗上的颜色。城名的意思是「葡萄藤下」：最早的修士从河谷里背上来一株葡萄藤种在泉眼旁，山上太冷，它从没结过果子，修士们却年年护着它，让它活了下来。
+      en: A white vine on blue. Under Trivale's rules each town flies its valley community's colour with its own device, and blue is the colour of the north valley's Catholics on the national flag. The name means under the vine; the first monks carried a vine up from the valley and planted it by a spring, and though it was too cold for it ever to bear fruit, they sheltered it year after year and kept it alive.
+
+  - id: div_shqvjj               # 萨兰巴尔 Salambar (1050, south valley)
+    era: old
+    pattern: {zh: 波纹纹章旗, en: Banner of arms with wavy bars}
+    inherits: {from: div_wnxb26, element: colours}
+    flag: {layout: wavy_bars, colors: ['#2F7D4F', '#FFFFFF'], charge: dhow, charge_color: '#FFFFFF', count: 3}
+    elements:
+      - {part: field, color: '#2F7D4F', means: {zh: 南谷穆斯林共同体在国旗上的绿, en: 'The green of the south valley''s Muslim community on the national flag'}, source: div_wnxb26}
+      - {part: bars, color: '#FFFFFF', means: {zh: 南谷河流入海的海湾, en: 'The bay where the south valley''s river meets the sea'}, source: {zh: 南谷的河流在这里入海}}
+      - {part: charge, charge: dhow, color: '#FFFFFF', means: {zh: 躲过风暴、平安驶进海湾的商船队, en: 'The merchant fleet that came safely into the bay through a storm'}, source: {zh: 商船队}}
+    notes:
+      zh: 绿色旗面上三道白色波纹，上方是一艘白色的三角帆船。绿色是南谷穆斯林共同体在国旗上的颜色；波纹是南谷的河流入海的海湾，这里是三谷唯一的出海口。帆船是城名「平安的港湾」的来历：古时一支商船队在海上遇到风暴，平安驶进这个海湾，船长兑现誓言在岸边建起清真寺，城市从那里开始。
+      en: Three white wavy bars on green with a white dhow above. Green is the colour of the south valley's Muslims on the national flag; the bars are the bay where the south valley's river reaches the sea, the three valleys' only outlet. The dhow is the origin of the name, safe harbour; a merchant fleet caught in a storm came safely into this bay, and its captain kept his vow and built a mosque on the shore, where the town began.
+
+  # ------------------------------------------------------------------ Severna (modify)
+  - id: div_4wtt3s               # 塞韦尔纳 Severna (capital)
+    era: administrative
+    pattern: {zh: 北欧式纹章旗（波浪分割）, en: "Nordic civic banner of arms, divided wavy"}
+    inherits: {from: div_a78y7e, element: colours}
+    flag: {layout: banner, colors: ['#2E8B57', '#1D3557'], charge: ship, charge_color: '#FFFFFF', division: wavy}
+    elements:
+      - {part: upper, color: '#2E8B57', means: {zh: 国旗的绿，三面的森林丘陵, en: 'The national green, the wooded hills on three sides'}, source: {zh: 森林丘陵}}
+      - {part: lower, color: '#1D3557', means: {zh: 国旗的深蓝，深深的海湾, en: 'The national deep blue, the deep bay'}, source: {zh: 海湾}}
+      - {part: charge, charge: ship, color: '#FFFFFF', means: {zh: 海湾南岸的船厂，造船是这座城市的老本行, en: 'The shipyards on the south shore of the bay, the city''s oldest trade'}, source: {zh: 造船是这座城市的老本行}}
+    notes:
+      zh: 旗面以波浪线分成上绿下深蓝，正中是一艘白色的船。首都用国色：绿是三面低矮的森林丘陵，深蓝是城市所在的深深海湾，十字按规则只属于国家。船是海湾南岸的船厂，造船是这座城市的老本行；城名「北方」来自海湾里那几个渔村：王国时代南方的商人每到秋天就说「去北方收鱼」。
+      en: Divided wavy, green above and deep blue below, with a white ship in the middle. The capital flies the national colours; green for the low wooded hills on three sides, deep blue for the deep bay, and no cross, which belongs to the state alone. The ship is the shipyards on the south shore of the bay, the city's oldest trade; the name, north, comes from the fishing villages of the bay, where southern merchants of the kingdom said each autumn they were going north for fish.
+
+  - id: div_1j2dss               # 普里贝伊 Pribey (1600, fishing port)
+    era: old
+    pattern: {zh: 王国时代渔港的纹章旗, en: Banner of arms of a fishing port of the kingdom's day}
+    inherits: {from: div_a78y7e, element: colours}
+    flag: {layout: banner, colors: ['#1D3557'], charge: boat, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1D3557', means: {zh: 国旗的深蓝，北方的冷海；渔港用蓝底, en: 'The national deep blue, the cold northern sea; the fishing ports fly a blue field'}, source: div_a78y7e}
+      - {part: charge, charge: boat, color: '#FFFFFF', means: {zh: 第一批渔民的船，浪把它推上礁石却安然无恙, en: 'The first fishers'' boat, which the waves threw onto the rocks unharmed'}, source: {zh: 船没有坏}}
+    notes:
+      zh: 深蓝色旗面中间是一艘白色的帆船。普里贝伊是王国时代最老的渔港之一，按塞韦尔纳的规则保留旧纹章，渔港用蓝底。城名的意思是「拍岸的浪」：第一批渔民靠岸时，浪把船推上了礁石，船没有坏，人也没有伤，他们认为这是海在欢迎他们，就在礁石上建起了第一座木屋；帆船就是那条船。
+      en: A white sailing boat on deep blue. Pribey is one of the oldest fishing ports of the kingdom's day and under Severna's rules keeps its old arms, on the blue field of the fishing ports. The name means breaking wave; when the first fishers landed, a wave threw their boat onto the rocks without harming boat or crew, and taking it for the sea's welcome they built their first cabin on the rocks; the boat is that boat.
+
+  - id: div_ypeb8a               # 斯涅日纳 Snezhna (1760, university)
+    era: middle
+    pattern: {zh: 北欧式纹章旗, en: Nordic civic banner of arms}
+    inherits: {from: div_a78y7e, element: colours}
+    flag: {layout: banner, colors: ['#FFFFFF'], charge: snowflake, charge_color: '#1D3557'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 国旗的白，一年五个月的积雪；大学城用白底, en: 'The national white, five months of snow a year; the university towns fly a white field'}, source: {zh: 一年有五个月积雪}}
+      - {part: charge, charge: snowflake, color: '#1D3557', means: {zh: 城名「多雪的」；深蓝是海洋研究所研究的北方海域, en: 'The name, snowy; the deep blue is the northern sea the ocean institute studies'}, source: {zh: 多雪的}}
+    notes:
+      zh: 白色旗面中间是一片深蓝色的雪花。按塞韦尔纳的规则，大学城用白底。城名的意思是「多雪的」：这里一年有五个月积雪，王国时代的测量员冬天来到这里，在地图上找不到别的特征可写，只好写下「雪」字。雪花的深蓝是国旗上北方的海，城东的海洋研究所就研究这片海的鱼群和海冰。
+      en: A deep blue snowflake on white. Under Severna's rules the university towns fly a white field. The name means snowy; snow lies here five months a year, and the kingdom's surveyors, arriving in winter, found nothing else to write on the map but snow. The snowflake's deep blue is the northern sea of the national flag, whose fish and ice the ocean institute east of the town studies.
+
+  - id: div_h233hx               # 莱德尼克 Lednik (1880, wind/mill town)
+    era: new
+    pattern: {zh: 北欧式两色分割旗, en: Nordic two-colour divided civic flag}
+    inherits: {from: div_a78y7e, element: colours}
+    flag: {layout: dancetty, colors: ['#FFFFFF', '#2E8B57'], count: 4}
+    elements:
+      - {part: upper, color: '#FFFFFF', means: {zh: 城外高原上的冰盖, en: The ice cap on the plateau outside the town}, source: {zh: 冰盖}}
+      - {part: lower, color: '#2E8B57', means: {zh: 国旗的绿；冰川犁出的河谷；工厂城市用绿底, en: 'The national green; the valley the glacier ploughed; the mill towns fly green'}, source: {zh: 犁出了这条河谷}}
+    notes:
+      zh: 旗面以锯齿线分开，上白下绿，没有其他图案。城名的意思是「冰川」：白色是至今压在城外高原上的冰盖，锯齿是它的边缘；绿色是冰川远古时一直滑到海边、犁出的那条河谷。按塞韦尔纳的规则，工厂城市用绿底，市旗只用一两种颜色。
+      en: Divided by an indented line, white above and green below, with nothing else. The name means glacier; the white is the ice cap still lying on the plateau outside the town, the teeth its edge, and the green the valley the glacier ploughed when it slid to the sea long ago. Under Severna's rules the mill towns fly green and city flags keep to one or two colours.
+
+  # ------------------------------------------------------------------ Talash (reject)
+  - id: div_34d3z5               # 塔拉什 Talash (capital)
+    era: revolution
+    pattern: {zh: 抽签共和国的市旗：琥珀底上的签牌, en: 'Lot republic civic flag: the lot token on amber'}
+    inherits: {from: div_pz96n8, element: colours}
+    flag: {layout: offset_disc, colors: ['#E09F3E', '#FFFFFF'], charge: pearl, charge_color: '#1F5F8B'}
+    elements:
+      - {part: field, color: '#E09F3E', means: {zh: 国旗的琥珀，岛上的晚霞, en: 'The national amber, the island''s evening sky'}, source: div_pz96n8}
+      - {part: disc, color: '#FFFFFF', means: {zh: 签牌，每年在港口边的签牌厅里公开抽签, en: 'The lot token, drawn in public each year in the lot hall by the harbour'}, source: {zh: 签牌厅}}
+      - {part: charge, charge: pearl, color: '#1F5F8B', means: {zh: 国旗的海蓝；在湾外珊瑚礁里潜水的采珠人, en: 'The national sea blue; the pearl divers of the reefs beyond the bay'}, source: {zh: 采珠人}}
+    notes:
+      zh: 琥珀色旗面，靠旗杆一侧是一个白色的大圆片，上面是一颗海蓝色的珠贝。赶走总督时岛民烧掉了殖民地的方角旗，市旗只用国旗的颜色：琥珀是岛上的晚霞，白色圆片是签牌，每年在港口边的签牌厅里公开抽签；签牌上是本城的图案，珠贝是湾外潜水的采珠人，签牌厅里的签牌也由他们的作坊磨制。
+      en: An amber field with a large white disc towards the hoist bearing a sea-blue pearl shell. When the islanders drove out the governor they burnt the colonial ensign, and the city flag keeps to the national colours; amber is the island's evening sky and the white disc the lot token, drawn in public each year in the lot hall by the harbour. On the token is the town's device, the pearl shell of the divers beyond the bay, whose workshops also cut the tokens for the hall.
+
+  - id: div_r1tf88               # 奥罗蒂 Oroti
+    era: revolution
+    pattern: {zh: 抽签共和国的市旗：上下互换的岛与倒影加签牌, en: 'Lot republic civic flag: an island and its counterchanged reflection with the lot token'}
+    inherits: {from: div_pz96n8, element: colours}
+    flag: {layout: mirror, colors: ['#1F5F8B', '#E09F3E'], extra: [{charge: roundel_ring, color: '#FFFFFF', x: 9, y: 9, size: 14}]}
+    elements:
+      - {part: lower and island, color: '#E09F3E', means: {zh: 国旗的琥珀；从山上流下来的淡水河, en: 'The national amber; the freshwater river coming down from the hills'}, source: {zh: 淡水河}}
+      - {part: upper and reflection, color: '#1F5F8B', means: {zh: 国旗的海蓝；咸水潟湖, en: 'The national sea blue; the salt lagoon'}, source: {zh: 咸水潟湖}}
+      - {part: token, charge: roundel_ring, color: '#FFFFFF', means: {zh: 抽签用的签牌，每个公民都可能被抽中, en: 'The lot token that any citizen may draw'}, source: div_pz96n8}
+    notes:
+      zh: 上海蓝下琥珀，中间是一座小岛和它在水里的倒影，上下颜色互换，左上角是一枚白色签牌。城名的意思是「两股水」：上下两半是在这里相遇的咸水潟湖和山上淡水河，颜色取自国旗；小岛是潟湖中间的那座岛。签牌是塔拉什每座市旗都有的抽签标志，每个公民都可能被抽中。
+      en: Sea blue over amber, with an island and its reflection in the middle in counterchanged colours and a white lot token in the upper hoist. The name means two waters; the halves are the salt lagoon and the freshwater river from the hills that meet here, in the national colours, and the island is the one in the middle of the lagoon. The token is the sign of the lot that every Talash city flag carries, for any citizen may be drawn.
+
+  # ------------------------------------------------------------------ Kalmira (own)
+  - id: div_rh92fm               # 卡尔米拉 Kalmira
+    era: administrative
+    pattern: {zh: 城邦的宽边圆盘旗, en: City-state flag with a bordure and a disc}
+    inherits: {from: div_b0atcb, element: colours}
+    flag: {layout: bordure_disc, colors: ['#1B998B', '#FFFFFF', '#E9B949'], charge: anchor, charge_color: '#1B998B'}
+    elements:
+      - {part: bordure, color: '#1B998B', means: {zh: 国旗的青色，环绕半岛的海, en: 'The national teal, the sea round the peninsula'}, source: div_b0atcb}
+      - {part: field, color: '#FFFFFF', means: {zh: 国旗的白；半岛的石灰岩, en: 'The national white; the limestone of the peninsula'}, source: {zh: 石灰岩}}
+      - {part: disc, color: '#E9B949', means: {zh: 国旗上那一格金色：城邦本身, en: 'The gold cell of the national flag, the city-state itself'}, source: div_b0atcb}
+      - {part: charge, charge: anchor, color: '#1B998B', means: {zh: 城名「安静的锚地」：躲风暴的商船, en: 'The name, the quiet anchorage, where ships sheltered from storms'}, source: {zh: 安静的锚地}}
+    notes:
+      zh: 青色的宽边围着白色旗面，中间的金色圆盘上是一只青色的锚。城就是国，国旗上的格子留给城邦本身，市旗只取它的三种颜色：青色是环绕半岛的海，白色是半岛的石灰岩，金色圆盘是国旗上那一格城邦。锚是城名「安静的锚地」：王国时代的商船遇到风暴都躲进这个港湾，船长们说，到了这里锚链就不响了。
+      en: A teal border round a white field with a teal anchor on a gold disc in the middle. The city is the state; the grid of the national flag is kept for the city-state, and the city flag takes only its three colours; teal for the sea round the peninsula, white for its limestone, and the gold disc for the gold cell of the national flag. The anchor is the quiet anchorage of the name, where ships of the kingdom sheltered from storms and captains said the anchor chains fell silent.
+
+  # ------------------------------------------------------------------ Miroport (modify)
+  - id: div_sdvqz3               # 米罗港 Miroport
+    era: founding
+    pattern: {zh: 共管地的左右对分旗，圆盘颜色互换, en: Condominium flag divided per pale with a counterchanged disc}
+    inherits: {from: div_j4b86b, element: colours}
+    flag: {layout: split_disc, colors: ['#2F5D8C', '#8C2F39'], charge: knot, charge_color: '#FFFFFF'}
+    elements:
+      - {part: hoist, color: '#2F5D8C', means: {zh: 瓦尼亚蓝，取自共管旗, en: 'Vanian blue, from the condominium flag'}, source: div_j4b86b}
+      - {part: fly, color: '#8C2F39', means: {zh: 卡斯特里亚深红，取自共管旗, en: 'Kastrian crimson, from the condominium flag'}, source: div_j4b86b}
+      - {part: charge, charge: knot, color: '#FFFFFF', means: {zh: 共管旗的白，两国共有的湖；绳结是把两国拴在一座城里的共管条约, en: 'The white of the condominium flag, the lake both share; the knot is the condominium treaty that ties the two states to one city'}, source: {zh: 共管条约}}
+    notes:
+      zh: 左蓝右深红，中间一个颜色互换的圆盘，上面是一个白色的结。蓝和深红取自共管旗，分别是瓦尼亚和卡斯特里亚；按条约，旗上不得有任何一国的国徽，所以城旗只换了两国颜色的位置。白色是两国共有的湖，绳结是把两国拴在一座城里、谁也不能单独解开的共管条约。
+      en: Blue at the hoist and crimson in the fly, with a counterchanged disc in the middle bearing a white knot. The blue and crimson come from the condominium flag, Vania and Kastria; the treaty forbids either state's arms on the flag, so the city only rearranges the two colours. White is the lake both share, and the knot is the condominium treaty that ties the two states to one city, which neither can untie alone.

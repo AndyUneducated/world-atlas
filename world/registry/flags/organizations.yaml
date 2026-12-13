@@ -1,0 +1,857 @@
+# Flag design records (M201): organizations. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks. Every organisation's own colour leads
+# its flag; each flag follows the real-world kind of its body (union banner, chamber or company house flag, church
+# flag, broadcaster or newspaper logo flag, NGO flag, militia flag) and the reserved symbols of its state.
+flags:
+  # ---------------------------------------------------------------- Vania (div_mxk885) and its units
+  - id: org_28q494               # 瓦尼亚工会联合会
+    era: founding
+    pattern: {zh: 工会字标旗, en: trade-union wordmark flag}
+    flag: {layout: wordmark, colors: ['#A93226', '#F4EFE6', '#A93226'], text: VFTU, charge: lamp, charge_color: '#F4EFE6'}
+    elements:
+      - {part: field, color: '#A93226', means: {zh: 工会游行队伍的砖红, en: the brick red of the unions' marches}, source: {zh: 各行业工会的队伍从斯韦滕的火车站走到联邦广场}}
+      - {part: band and letters, color: '#F4EFE6', means: {zh: 游行时举在前面的会名横幅，下面是二十多个行业工会, en: "the name banner carried at the head of the march, over the twenty-odd sector unions"}, source: {zh: 由二十多个行业工会组成}}
+      - {part: charge, charge: lamp, color: '#F4EFE6', means: {zh: 劳动节走在队伍最前面的矿工手里的头灯, en: the headlamps the miners hold at the front of the May Day march}, source: {zh: 矿工走在最前面，手里举着头灯}}
+    notes:
+      zh: 联合会旗是砖红色旗面，上方是一盏奶白色的矿灯，旗脚一道奶白色横条，上面用砖红色写着英文缩写VFTU。砖红是工会游行队伍的颜色；矿灯是每年劳动节走在队伍最前面的矿工手里举着的头灯，也代表联合会里吵得最凶、两次威胁退出却都留下来的矿工工会；横条和缩写是游行时举在最前面的会名横幅，后面跟着二十多个行业工会。
+      en: The federation's flag is brick red, with a cream miner's lamp above and a cream band along the foot bearing the English initials VFTU in brick red. Brick red is the colour of the unions' marches; the lamp is the headlamps the miners hold at the front of the march every May Day, and stands too for the miners' union, the federation's loudest member, which twice threatened to leave and twice stayed; the band and initials are the name banner carried at the head of the march, followed by the twenty-odd sector unions.
+
+  - id: org_678qbs               # 联邦工商会
+    era: founding
+    pattern: {zh: 商会印章旗, en: chamber seal flag}
+    flag: {layout: seal, colors: ['#1C3D5A', '#C9A227', '#1C3D5A'], charge: scales, charge_color: '#C9A227'}
+    elements:
+      - {part: field, color: '#1C3D5A', means: {zh: 王国时代商人行会的深蓝, en: the dark blue of the merchant guilds of the kingdom}, source: {zh: 王国时代各城有自己的商人行会}}
+      - {part: seal ring, color: '#C9A227', means: {zh: 联邦旗上把各地连在一起的金线：工商会要的是一个完整的全国市场, en: "the gold line of the federal flag that holds the lands together: the chamber wants one whole national market"}, source: div_mxk885}
+      - {part: charge, charge: scales, color: '#C9A227', means: {zh: 全国框架工资协议，工商会坐在资方一端, en: "the national framework wage agreement, with the chamber on the employers' side"}, source: {zh: 工商会是全国框架工资协议的资方}}
+    notes:
+      zh: 工商会旗是深蓝色旗面，中间一枚金色圆印，印环上写着工商会的名字，印心是一架金色的天平。圆印沿用王国时代各城商人行会盖在契约上的印章，深蓝是行会的旧色；金色取自联邦旗上那道把各地连在一起的金线，因为工商会要的是一个完整的全国市场；天平是每年同工会谈判全国框架工资协议，工商会坐在资方的一端。
+      en: The chamber's flag is dark blue with a gold seal in the middle, its ring bearing the chamber's name and its centre a pair of gold scales. The seal follows the seals the merchant guilds of the kingdom's towns set on their contracts, and dark blue is the guilds' old colour; the gold is the gold line of the federal flag that holds the lands together, because what the chamber wants is one whole national market; the scales are the national framework wage agreement negotiated with the unions every year, with the chamber on the employers' side.
+
+  - id: org_sz3rtg               # 戈尔纳瓦矿业财团
+    era: modern
+    pattern: {zh: 公司商号旗, en: company house flag}
+    inherits: {from: div_e4j47k, element: colours}
+    flag: {layout: chief, colors: ['#8C5A2B', '#5A5A7A', '#C9A227'], charge: mining, charge_color: '#C9A227', charge_in: ground}
+    elements:
+      - {part: field, color: '#8C5A2B', means: {zh: 高原的铜，矿工节的铜奖章也用它铸成, en: "the copper of the highlands, of which the Miners' Day medal is cast"}, source: {zh: 冠军的铜奖章由财团的冶炼厂用本地的铜铸成}}
+      - {part: chief, color: '#5A5A7A', means: {zh: 省旗的石板灰，高原的岩石和露天矿坑, en: "the slate grey of the provincial flag, the rock and open pits"}, source: div_e4j47k}
+      - {part: line, color: '#C9A227', means: {zh: 省旗的金，地下的矿藏和省里坚持留下的钱, en: "the gold of the provincial flag, the ore below and the money the province keeps"}, source: div_e4j47k}
+      - {part: charge, charge: mining, color: '#C9A227', means: {zh: 锤子和镐，财团的四万名雇员, en: "hammer and pick, the consortium's forty thousand employees"}, source: {zh: 雇用约四万人}}
+    notes:
+      zh: 财团旗是铜褐色旗面，上方一道石板灰的宽条，宽条下缘一条金线，旗面中间是金色的锤子和镐。铜褐是高原上挖出的铜，矿工节搬石头比赛的铜奖章也用它铸成；石板灰和金线取自戈尔纳瓦省旗，是高原的岩石和地下的矿藏，也是省里坚持留在本地的钱；锤子和镐是财团的四万名雇员。
+      en: The consortium's flag is copper brown, with a slate-grey chief edged below by a gold line and a gold hammer and pick in the middle of the field. Copper brown is the copper dug from the highlands, of which the medal for the Miners' Day stone-carrying race is cast; the slate grey and gold come from the Gornava provincial flag, the rock of the highlands and the ore beneath, and the money the province insists on keeping; the hammer and pick are the consortium's forty thousand employees.
+
+  - id: org_286yec               # 瓦尼亚天主教主教团
+    era: founding
+    pattern: {zh: 主教纹章旗, en: episcopal banner of arms}
+    flag: {layout: banner, colors: ['#7A5BA8'], charge: mitre, charge_color: '#F5F0E1'}
+    elements:
+      - {part: field, color: '#7A5BA8', means: {zh: 主教的礼仪色, en: the liturgical colour of bishops}, source: {zh: 全体天主教主教}}
+      - {part: charge, charge: mitre, color: '#F5F0E1', means: {zh: 十几个教区的主教, en: the bishops of the dozen-odd dioceses}, source: {zh: 由十几个教区的主教组成}}
+    notes:
+      zh: 主教团旗是紫色旗面，正中一顶奶白色的主教冠，没有别的图案，是一面教会常用的纹章旗。紫色是主教的礼仪色；主教冠代表十几个教区的主教，他们由斯韦滕总主教主持，聚在一起成为主教团。旗上不放国家的标志：主教团说，教会不负责划边界，只负责为人祈祷。
+      en: The conference's flag is purple with a cream mitre in the middle and nothing else, a banner of arms of the kind churches use. Purple is the liturgical colour of bishops; the mitre stands for the bishops of the dozen-odd dioceses, who meet as the conference under the Archbishop of Sveten. The flag carries no state symbol; the conference says the Church does not draw borders, it only prays for people.
+
+  - id: org_c8tamw               # 伊斯兰宗教理事会（瓦尼亚）
+    era: founding
+    pattern: {zh: 伊斯兰团体旗, en: Islamic body's flag}
+    flag: {layout: base_wave, colors: ['#2E7D32', '#F3E9D2'], charge: crescent, charge_color: '#F3E9D2'}
+    elements:
+      - {part: field, color: '#2E7D32', means: {zh: 伊斯兰教的绿, en: the green of Islam}, source: {zh: 伊斯兰宗教理事会}}
+      - {part: wave, color: '#F3E9D2', means: {zh: 哈伊达尔谷的灌溉渠水，轮值表写在清真寺门口, en: "the irrigation water of the Haidar valley, whose rota is written at the mosque door"}, source: {zh: 谷地的灌溉轮值表写在清真寺门口的木板上}}
+      - {part: charge, charge: crescent, color: '#F3E9D2', means: {zh: 理事会据以公布斋月日期的新月, en: the new moon by which the council announces Ramadan}, source: {zh: 斋月日期的公布}}
+    notes:
+      zh: 理事会旗是绿色旗面，下方一道奶白色的波浪，上方是一弯奶白色的新月。绿色是伊斯兰教的颜色；新月是理事会每年观看、据此公布斋月日期的那弯月亮；波浪是哈伊达尔谷的灌溉渠水，开闸的时辰写在清真寺门口的木板上，两家争起来总是到清真寺去找木板，这是理事会最古老的职责之一。
+      en: The council's flag is green with a cream wave along the foot and a cream crescent above. Green is the colour of Islam; the crescent is the new moon the council watches each year to announce the dates of Ramadan; the wave is the irrigation water of the Haidar valley, whose opening hours are written on the board at the mosque door; when two families quarrel over them they go to the board at the mosque, one of the council's oldest duties.
+
+  - id: org_ksh5e2               # 圣火守护者议会
+    era: founding
+    pattern: {zh: 宗教游行旗, en: religious processional banner}
+    flag: {layout: bordure_disc, colors: ['#7B2D26', '#D9822B', '#F6D365'], charge: torch, charge_color: '#7B2D26'}
+    elements:
+      - {part: border, color: '#7B2D26', means: {zh: 围着火坛轮流看守的各家, en: the households that take turns keeping the hearth}, source: {zh: 每个村庄的火坛由各家轮流看守}}
+      - {part: field, color: '#D9822B', means: {zh: 圣火, en: the sacred fire}, source: {zh: 圣火信仰}}
+      - {part: disc, color: '#F6D365', means: {zh: 察赫维神殿的大火坛, en: the great hearth of the temple at Tsakhvi}, source: {zh: 察赫维的圣火神殿}}
+      - {part: charge, charge: torch, color: '#7B2D26', means: {zh: 圣火节夜里交给最远村庄的第一支火把, en: "the first torch of the festival night, handed to the farthest village"}, source: {zh: 大守火人在神殿的大火坛前点燃第一支火把}}
+    notes:
+      zh: 议会旗是橙色旗面，四周一道深红褐色的宽边，中间一个浅金色圆盘，盘上是一支深红褐色的火把。橙色是圣火；宽边是各村围着火坛轮流看守的人家；圆盘是察赫维神殿里的大火坛；火把是每年圣火节夜里大守火人点燃、交给最远村庄来的年轻人的第一支火把，近几年总是先交给托尔卡来的人。
+      en: The council's flag is orange with a broad dark red-brown border and a pale gold disc in the middle bearing a dark red-brown torch. Orange is the sacred fire; the border is the households of each village who take turns keeping its hearth; the disc is the great hearth of the temple at Tsakhvi; the torch is the first torch the Great Hearth Keeper lights on the festival night and hands to the young people from the farthest village, in recent years always to those from Torka first.
+
+  - id: org_zq6ae2               # 瓦尼亚联邦广播电视台
+    era: logo
+    pattern: {zh: 公共广播机构标志旗, en: public broadcaster's logo flag}
+    flag: {layout: sunburst, colors: ['#F2F2F2', '#22577A', '#F2F2F2'], count: 28, charge: clapper, charge_color: '#22577A'}
+    elements:
+      - {part: rays, color: '#22577A', means: {zh: 十四道光芒：章程要求面向的十四个单位, en: "fourteen rays, the fourteen units the charter says it must serve"}, source: {zh: 章程要求它面向全国十四个单位播出}}
+      - {part: field and disc, color: '#F2F2F2', means: {zh: 屏幕, en: the screen}, source: {zh: 经营四个电视频道和六个广播频率}}
+      - {part: charge, charge: clapper, color: '#22577A', means: {zh: 四个电视频道每天开拍的节目, en: the programmes of its four channels}, source: {zh: 经营四个电视频道和六个广播频率}}
+    notes:
+      zh: 广播电视台的旗是白底上十四道蓝色光芒，从中间的白色圆盘向四周散开，盘上是一块蓝色的场记板。十四道光芒是章程规定要照顾的全国十四个单位，连同已经事实独立的布拉什科和南塔拉什，晚间天气预报照样报那里的气温；白色圆盘是屏幕，场记板是台里四个电视频道每天开拍的节目。旗上只有光芒，不用联邦旗上那两排十四颗星。
+      en: The broadcaster's flag is white with fourteen blue rays spreading from a white disc in the middle, which bears a blue clapperboard. The fourteen rays are the fourteen units its charter tells it to serve, including Brashko and South Talash, now independent in fact, whose temperatures the evening forecast still reads; the white disc is the screen, and the clapperboard the programmes of its four channels. The flag has rays only, not the two rows of fourteen stars of the federal flag.
+
+  - id: org_8khw77               # 《斯韦滕晨报》
+    era: logo
+    pattern: {zh: 报纸报头旗, en: newspaper masthead flag}
+    flag: {layout: initials, colors: ['#F4F1EA', '#3D3D3D'], text: SMN, charge: tower, charge_color: '#3D3D3D'}
+    elements:
+      - {part: field, color: '#F4F1EA', means: {zh: 新闻纸, en: newsprint}, source: {zh: 每天印约二十万份}}
+      - {part: letters, color: '#3D3D3D', means: {zh: 油墨和报名的缩写, en: ink and the paper's initials}, source: {zh: 瓦尼亚历史最长、发行量最大的全国性日报}}
+      - {part: charge, charge: tower, color: '#3D3D3D', means: {zh: 斯韦滕老城那座带钟楼的报业大楼, en: the newspaper building with the clock tower in Sveten's old town}, source: {zh: 带钟楼的报业大楼}}
+    notes:
+      zh: 晨报的旗像它的报头：新闻纸的米白色旗面，正中是黑色的英文缩写SMN，下面一道同色横线，缩写前面是一座钟楼。米白和黑色是纸和油墨，晨报每天印约二十万份；钟楼是斯韦滕老城那座带钟楼的报业大楼。报社由员工和读者共同持股，任何人持股不得超过一成，旗上因此不放任何人的名字或家徽。
+      en: The paper's flag is like its masthead; a field the off-white of newsprint, the English initials SMN in black across the middle over a rule of the same colour, and a clock tower before the initials. Off-white and black are paper and ink, some two hundred thousand copies a day; the tower is the newspaper building with the clock tower in Sveten's old town. The paper belongs to a foundation owned by its staff and readers, no one holding more than a tenth, so the flag carries no one's name or arms.
+
+  - id: org_p0n9cd               # 塔拉什公民权利协会
+    era: modern
+    pattern: {zh: 民间团体会旗, en: civic association's flag}
+    flag: {layout: offset_disc, colors: ['#3A7CA5', '#FFFFFF'], charge: pearl, charge_color: '#3A7CA5'}
+    elements:
+      - {part: field, color: '#3A7CA5', means: {zh: 南塔拉什四周的海, en: the sea around South Talash}, source: div_g113sd}
+      - {part: disc, color: '#FFFFFF', means: {zh: 协会的档案：墙可以刷白，档案刷不白, en: "the association's archive: walls can be whitewashed, archives cannot"}, source: {zh: 墙可以刷白，档案刷不白}}
+      - {part: charge, charge: pearl, color: '#3A7CA5', means: {zh: 协会起源于采珠人家庭的互助小组, en: the association began as a mutual-aid group of pearl-diving families}, source: {zh: 佐瓦里几个采珠人和渔民家庭}}
+    notes:
+      zh: 协会旗是蓝色旗面，偏旗杆一侧一个白色圆盘，盘上是一颗蓝色的珍珠。蓝色是南塔拉什四周的海；珍珠是协会的来历：它起初是佐瓦里几个采珠人和渔民家庭为申请工作许可组成的互助小组，总部至今设在一座旧珍珠仓库里；白色圆盘是协会的档案，召集人说，墙可以刷白，档案刷不白。协会只管权利，不管国旗，这面旗只是会旗。
+      en: The association's flag is blue with a white disc towards the hoist bearing a blue pearl. Blue is the sea around South Talash; the pearl is where the association came from, a mutual-aid group of pearl-diving and fishing families of Zovari applying for work permits, whose headquarters is still an old pearl warehouse; the white disc is its archive; the convener says walls can be whitewashed, archives cannot. The association deals in rights, not national flags, and this is only its own flag.
+
+  - id: org_1t8vxj               # 托尔卡山地游击队
+    era: revolution
+    pattern: {zh: 游击队旗, en: guerrilla flag}
+    flag: {layout: dancetty, colors: ['#2F4F3A', '#141414'], count: 5}
+    elements:
+      - {part: upper, color: '#2F4F3A', means: {zh: 游击队控制的高山牧场和森林, en: the high pastures and forests the guerrillas hold}, source: {zh: 控制着自治区大部分的高山牧场和森林}}
+      - {part: lower, color: '#141414', means: {zh: 戒严和夜间宵禁中的城镇, en: the towns under martial law and night curfew}, source: {zh: 城镇实行戒严和夜间宵禁}}
+    notes:
+      zh: 游击队旗上半深绿、下半黑色，中间一道五齿的锯齿线，没有任何图案。深绿是游击队控制的高山牧场和森林，锯齿是牧场上方的山脊；黑色是山下戒严和夜间宵禁中的城镇，山里的老人说，现在夜里听到号角，人们只会把灯熄掉。旗上不放字、不放人像，总指挥的身份也从不公开。
+      en: The guerrillas' flag is dark green above and black below, parted by a zigzag of five teeth, with no charge. Dark green is the high pastures and forests the guerrillas hold, the zigzag the ridges above them; black is the towns below under martial law and night curfew; the old people of the mountains say that now, when a horn sounds at night, people only put out the lights. The flag has no letters and no faces, and the commander's identity is never made public.
+
+  - id: org_3qvksg               # 下谷抵抗阵线
+    era: revolution
+    pattern: {zh: 地下武装旗, en: underground armed group's flag}
+    flag: {layout: bend, colors: ['#1C1C1C', '#6B2D45']}
+    elements:
+      - {part: field, color: '#1C1C1C', means: {zh: 阵线的地下状态, en: the Front's underground existence}, source: {zh: 阵线的声明通常以传单的形式出现在老城的墙上}}
+      - {part: bend, color: '#6B2D45', means: {zh: 穿过下谷、每隔几公里一个检查站的公路, en: the road through the valley with a checkpoint every few kilometres}, source: {zh: 主要公路上每隔几公里就有检查站}}
+    notes:
+      zh: 阵线旗是黑色旗面，一道深莓红色的斜带从左上角伸到右下角，没有任何图案。黑色是阵线的地下状态：它没有固定的地盘，发言人不露面，声明只以传单出现在老城的墙上；斜带是穿过下谷、每隔几公里一个检查站的公路，原居民要走这条路回家。难民区里，这面旗与下谷原来的市旗并挂。
+      en: The Front's flag is black with a dark berry-red band running from the upper hoist to the lower fly, and no charge. Black is the Front's underground existence; it holds no ground, its spokesman never shows his face, and its statements appear only as leaflets on the walls of the old towns; the band is the road through the Lower Valley with a checkpoint every few kilometres, the road the original inhabitants must take to go home. In the refugee quarters this flag hangs beside the valley's old town flags.
+
+  - id: org_3z41dc               # 布拉什科国民卫队
+    era: revolution
+    pattern: {zh: 军旗, en: military colour}
+    flag: {layout: chevron, colors: ['#5C5B3A', '#1E1E1A', '#C9B458'], charge: crossed_swords, charge_color: '#C9B458'}
+    elements:
+      - {part: field, color: '#5C5B3A', means: {zh: 卫队军服的橄榄色, en: the olive of the Guard's uniform}, source: {zh: 布拉什科国民卫队}}
+      - {part: chevron, color: '#1E1E1A', means: {zh: 卡斯特里亚国旗的黑线，庇护者, en: "the black line of the Kastrian flag, the protector"}, source: div_srn7wv}
+      - {part: triangle, color: '#C9B458', means: {zh: 布拉什科丘陵上的麦田, en: the wheat fields of Brashko's hills}, source: div_2s5x7j}
+      - {part: charge, charge: crossed_swords, color: '#C9B458', means: {zh: 约一万二千人的军队, en: the army of some twelve thousand}, source: {zh: 卫队有约一万二千名现役人员}}
+    notes:
+      zh: 国民卫队旗是军服的橄榄色旗面，旗杆一侧一道黑色山形条，里面嵌着一块土黄色三角，旗尾是一对土黄色的交叉剑。橄榄色是卫队的军服；黑色山形条借自卡斯特里亚国旗的黑线，表示庇护者，卫队的贷款和武器都靠它；土黄是布拉什科丘陵上的麦田，卫队的士兵大多是本地农家的儿子；交叉剑是这支约一万二千人、实行义务兵役的军队。
+      en: The Guard's flag is the olive of its uniform, with a black chevron at the hoist enclosing a khaki triangle and a pair of khaki crossed swords in the fly. Olive is the Guard's uniform; the black chevron is borrowed from the black line of the Kastrian flag, the mark of the protector on whose loans and weapons the Guard depends; khaki is the wheat fields of Brashko's hills, since most of its soldiers are sons of local farms; the swords are this army of some twelve thousand conscripts.
+
+  # ---------------------------------------------------------------- Kastria (div_srn7wv) and Miro Port
+  - id: org_v9nte1               # 卡斯特里亚劳动者联合会
+    era: founding
+    pattern: {zh: 官办工会旗, en: official trade-union banner}
+    flag: {layout: banner, colors: ['#A23B3B'], charge: cog, charge_color: '#E9B949'}
+    elements:
+      - {part: field, color: '#A23B3B', means: {zh: 劳动者的红, en: the red of labour}, source: {zh: 卡斯特里亚劳动者联合会}}
+      - {part: charge, charge: cog, color: '#E9B949', means: {zh: 劳动节总统颁发的金色齿轮徽章, en: the gold cogwheel badge the president awards on May Day}, source: {zh: 金色的齿轮徽章}}
+    notes:
+      zh: 联合会旗是红色旗面，正中一枚金色齿轮，没有别的图案。红色是劳动者的颜色；齿轮是每年劳动节总统在卡斯特拉亲手颁给「劳动模范」的金色齿轮徽章，得到它的人申请公寓时可以排到前面。劳动节游行时，各行业工会的方阵就跟在这面旗后面，走过总统府前的观礼台。
+      en: The federation's flag is red with a gold cogwheel in the middle and nothing else. Red is the colour of labour; the cogwheel is the gold cogwheel badge the president himself pins on the model workers in Kastra every May Day, which moves its holder up the queue for a flat. In the May Day parade the blocks of the sector unions march behind this flag past the reviewing stand before the presidential palace.
+
+  - id: org_1p86wb               # 国家投资控股公司
+    era: logo
+    pattern: {zh: 国有企业标志旗, en: state company's logo flag}
+    flag: {layout: badge, colors: ['#0B3D2E', '#E9B949'], charge: key, charge_color: '#0B3D2E'}
+    elements:
+      - {part: field, color: '#0B3D2E', means: {zh: 三角洲的稻田和公司的碾米厂, en: the delta's rice fields and the company's mills}, source: {zh: 奥斯塔瓦三角洲的大型碾米厂}}
+      - {part: badge, color: '#E9B949', means: {zh: 国旗上复兴的金色，「复兴红利」, en: "the gold of renewal on the national flag, the Renewal Dividend"}, source: {zh: 复兴红利}}
+      - {part: charge, charge: key, color: '#0B3D2E', means: {zh: 公司的钥匙标志, en: the company's key emblem}, source: {zh: 球衣胸前印着它的钥匙标志}}
+    notes:
+      zh: 控股公司旗是深松色旗面，中间一块圆角的金色方牌，牌上是一把深松色的钥匙。钥匙是公司的标志，全国少年足球联赛的球衣胸前都印着它，表示公司握着港口、电网、矿山和移动通信的钥匙；金色是国旗上复兴的颜色，公司每年秋天以复兴的名义把一部分利润打进公民的账户；深松色是三角洲的稻田和公司的碾米厂。
+      en: The holding's flag is dark green with a rounded gold plaque in the middle bearing a dark green key. The key is the company's emblem, printed on the shirts of the national youth football league, for the company holds the keys to the ports, the grid, the mines and the mobile network; gold is the colour of renewal on the national flag, and every autumn the company pays part of its dividend into citizens' accounts as the Renewal Dividend; dark green is the delta's rice fields and the company's mills.
+
+  - id: org_bwbm7s               # 卡斯特里亚新教会
+    era: founding
+    pattern: {zh: 教会旗, en: church flag}
+    flag: {layout: greek_cross, colors: ['#4A6FA5', '#F4F1EA'], charge: book_open, charge_color: '#F4F1EA'}
+    elements:
+      - {part: field, color: '#4A6FA5', means: {zh: 教会自己的颜色；宪法写着政教分离, en: the church's own colour; the constitution separates church and state}, source: {zh: 宪法规定政教分离}}
+      - {part: cross, color: '#F4F1EA', means: {zh: 四臂是四个教区, en: its four arms are the four dioceses}, source: {zh: 它分为四个教区}}
+      - {part: charge, charge: book_open, color: '#F4F1EA', means: {zh: 每个堂区门口那本公开的账簿, en: the open account book at every parish church door}, source: {zh: 每个堂区的教堂门口挂着一本公开的账簿}}
+    notes:
+      zh: 教会旗是蓝色旗面，一个奶白色的等臂十字贯穿旗面，左上角是一本打开的奶白色账簿。十字的四臂是教会的四个教区，对应卡斯特拉、奥斯塔瓦三角洲、拉祖尔纳海岸和克列梅拉山四省；账簿是每个堂区教堂门口那本公开的账簿，任何人都可以翻看，这是当年反对旧教会敛财留下的规矩；蓝色是教会自己的颜色，宪法写着政教分离。
+      en: The church's flag is blue with a cream cross of equal arms running across it and an open cream account book in the upper hoist. The four arms are the church's four dioceses, matching the provinces of Kastra, the Ostava Delta, the Lazurna Coast and the Kremela Hills; the book is the open account book hanging at every parish church door for anyone to read, a rule left from the protest against the old church's greed; blue is the church's own colour, for the constitution separates church and state.
+
+  - id: org_jkg028               # 卡斯特里亚国家电视台
+    era: logo
+    pattern: {zh: 国家电视台标志旗, en: state broadcaster's logo flag}
+    inherits: {from: pty_zp6ddf, element: colours}
+    flag: {layout: arc, colors: ['#7A1F2B', '#E9B949', '#F2E8CF'], charge: orbit, charge_color: '#F2E8CF'}
+    elements:
+      - {part: field, color: '#7A1F2B', means: {zh: 祖国复兴党党旗的酒红, en: the wine red of the Homeland Renewal Party's flag}, source: pty_zp6ddf}
+      - {part: arc, color: '#E9B949', means: {zh: 党旗上从地平线升起的金色朝阳, en: the gold sun rising from the horizon on the party flag}, source: pty_zp6ddf}
+      - {part: line and charge, color: '#F2E8CF', means: {zh: 地平线, en: the horizon}, source: pty_zp6ddf}
+      - {part: charge, charge: orbit, color: '#F2E8CF', means: {zh: 五个电视频道和四套广播节目的信号, en: the signal of its five channels and four radio services}, source: {zh: 经营五个电视频道和四套广播节目}}
+    notes:
+      zh: 电视台旗是酒红色旗面，下方一道金色的半圆拱，拱下一条米白色的横线，拱心是一个米白色的环绕轨道。酒红底和升起的金色半圆照搬祖国复兴党党旗上从地平线升起的朝阳，反对派说电视台就是党的屏幕；横线是地平线；轨道是台里五个电视频道和四套广播节目的信号。
+      en: The station's flag is wine red with a gold half-ring rising from below over an off-white line, and an off-white orbit inside the ring. The wine red and the rising gold half-circle copy the sun rising from the horizon on the Homeland Renewal Party's flag, and the opposition says the station is the party's screen; the line is the horizon; the orbit is the signal of its five television channels and four radio services.
+
+  - id: org_0m5mtk               # 《湖岸》
+    era: logo
+    pattern: {zh: 网络媒体标志, en: online outlet's logo}
+    flag: {layout: horizon, colors: ['#E8E4D8', '#2F6F8F', '#E8E4D8'], edge: waves, charge: lamp, charge_color: '#2F6F8F', charge_in: horizon}
+    elements:
+      - {part: sky and wave line, color: '#E8E4D8', means: {zh: 晴天时看得见对岸的天空, en: the clear sky in which the far shore can be seen}, source: {zh: 晴天时可以看到湖南端卡斯特里亚的岸}}
+      - {part: lake, color: '#2F6F8F', means: {zh: 编辑部窗外的米罗湖, en: Lake Miro outside the newsroom window}, source: {zh: 编辑部的窗户正对着米罗湖}}
+      - {part: charge, charge: lamp, color: '#2F6F8F', means: {zh: 截稿后值班编辑在窗口点的灯, en: the lamp the night editor lights in the window after deadline}, source: {zh: 值班编辑会在窗口点一盏灯}}
+    notes:
+      zh: 《湖岸》不挂旗，这是它印在网站和每天早上那封邮件上的标志：浅色天空下一片蓝色湖水，湖面一道浅色波纹，水边一盏蓝色的灯。湖是编辑部窗外的米罗湖，晴天时看得见湖南端卡斯特里亚的岸；灯是每天截稿以后值班编辑在窗口点的那盏灯，关灯的时候说一句「对岸收到了」。
+      en: The Lakeshore flies no flag; this is the mark on its website and its morning email, a blue lake under a pale sky, a pale ripple on the water and a blue lamp at the water's edge. The lake is Lake Miro outside the newsroom window, from which on a clear day the Kastrian shore at the south end can be seen; the lamp is the one the night editor lights in the window after every deadline, saying as it goes out, "the far shore has it".
+
+  - id: org_0sdn65               # 跨湖商会
+    era: modern
+    pattern: {zh: 商会会旗, en: chamber of commerce flag}
+    flag: {layout: base_wave, colors: ['#5D4A7A', '#FFFFFF'], charge: scales, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#5D4A7A', means: {zh: 两国国旗颜色相混的紫：会员两国籍各占一半, en: "the purple of the two flags' colours mixed: members half from each nation"}, source: {zh: 瓦尼亚籍和卡斯特里亚籍的老板大致各占一半}}
+      - {part: wave, color: '#FFFFFF', means: {zh: 米罗港市旗的白浪，两国共有的米罗湖, en: "the white wave of the Miro Port flag, the lake both nations share"}, source: div_j4b86b}
+      - {part: charge, charge: scales, color: '#FFFFFF', means: {zh: 两岸价格表，两套制度之间的称量, en: "the two-shore price list, the weighing between two systems"}, source: {zh: 两岸价格表}}
+    notes:
+      zh: 商会旗是紫色旗面，下方一道白色波浪，上方是一架白色的天平。紫色是两国国旗颜色相混的结果，商会会员里两国籍的老板大致各占一半；白浪取自米罗港市旗，是两国共有的米罗湖；天平是商会每天早上发布的两岸价格表，把同一件商品在两边的价格并排列出，也是两位共同会长一起签字才算数的规矩。
+      en: The chamber's flag is purple with a white wave along the foot and white scales above. Purple is what comes of mixing the two nations' flag colours, and the chamber's members are about half of each nationality; the white wave comes from the Miro Port city flag, the lake both nations share; the scales are the two-shore price list the chamber publishes every morning, the same goods priced side by side for each shore, and the rule that a decision counts only when both co-presidents sign.
+
+  # ---------------------------------------------------------------- Tsarta (div_z356kj)
+  - id: org_be2mqn               # 察尔塔母亲委员会
+    era: modern
+    pattern: {zh: 民间抗议旗, en: civic protest flag}
+    flag: {layout: bordure_disc, colors: ['#F4F1EA', '#3B3B3B'], charge: hourglass, charge_color: '#F4F1EA'}
+    elements:
+      - {part: border, color: '#F4F1EA', means: {zh: 母亲们在老城火坛院子里围坐的那一圈, en: the circle the mothers sit in in the hearth courtyards of the old town}, source: {zh: 察尔塔老城的火坛院子里}}
+      - {part: field, color: '#3B3B3B', means: {zh: 母亲们戴的黑头巾, en: the black headscarves the mothers wear}, source: {zh: 母亲们戴着黑头巾}}
+      - {part: charge, charge: hourglass, color: '#F4F1EA', means: {zh: 每周三在广场上默默站的那一个小时；察尔塔旗上过期的约定, en: the silent hour in the square each Wednesday; the overdue promise on the Tsarta flag}, source: {zh: 默默站一个小时}}
+    notes:
+      zh: 委员会旗是黑色旗面，四周一道米白色的宽边，中间一只米白色的沙漏。黑色是母亲们每周三戴的黑头巾；宽边是她们在老城火坛院子里围坐开会的那一圈；沙漏是她们在中央直接管理署对面的广场上默默站着的那一个小时，也是察尔塔旗上那只沙漏：约定的期限已过，她们还在等亲人的下落。这面旗在紧急状态下被禁止。
+      en: The committee's flag is black with a broad off-white border and an off-white hourglass in the middle. Black is the headscarves the mothers wear every Wednesday; the border is the circle in which they sit to meet in the hearth courtyards of the old town; the hourglass is the hour they stand in silence in the square opposite the direct-rule office, and also the hourglass of the Tsarta flag, whose promised time has passed while they still wait to learn where their families are. The flag is banned under the state of emergency.
+
+  # ---------------------------------------------------------------- Trivale (div_wnxb26)
+  - id: org_t4fm2q               # 特里瓦莱天主教共同体
+    era: founding
+    pattern: {zh: 宗教共同体旗, en: religious community flag}
+    inherits: {from: div_wnxb26, element: colours}
+    flag: {layout: chief, colors: ['#2E5AAC', '#FFFFFF'], charge: lily, charge_color: '#FFFFFF', charge_in: ground}
+    elements:
+      - {part: field, color: '#2E5AAC', means: {zh: 国旗上北谷天主教徒的蓝, en: the blue of the north valley's Catholics on the national flag}, source: div_wnxb26}
+      - {part: chief, color: '#FFFFFF', means: {zh: 国旗上北谷的白十字的白, en: the white of the north valley's cross on the national flag}, source: div_wnxb26}
+      - {part: charge, charge: lily, color: '#FFFFFF', means: {zh: 圣母；共同体开办的学校和医院, en: the Virgin; the community's schools and hospitals}, source: {zh: 开办北谷的学校和医院}}
+    notes:
+      zh: 共同体旗是蓝色旗面，上方一道白色宽条，下方正中一朵白色百合。蓝色和白色取自国旗上北谷天主教徒的蓝底白十字，每个共同体只用自己的颜色；百合是圣母，天主教的象征，共同体管理成员的婚姻和继承，也开办北谷的学校和医院。旗上不画十字，十字留在国旗上，代表天主教徒在共和国里的那一份。
+      en: The community's flag is blue with a white chief and a white lily in the middle below. Blue and white come from the white cross on blue of the north valley's Catholics on the national flag, for each community uses only its own colours; the lily is the Virgin, the sign of the Catholic faith; the community governs its members' marriages and inheritance and runs the schools and hospitals of the north valley. The flag bears no cross; the cross stays on the national flag, the Catholics' share of the republic.
+
+  - id: org_mf9qj2               # 特里瓦莱伊斯兰共同体
+    era: founding
+    pattern: {zh: 宗教共同体旗, en: religious community flag}
+    inherits: {from: div_wnxb26, element: colours}
+    flag: {layout: canton, colors: ['#2F7D4F', '#FFFFFF'], charge: crescent, charge_color: '#2F7D4F'}
+    elements:
+      - {part: field, color: '#2F7D4F', means: {zh: 国旗上南谷穆斯林的绿, en: the green of the south valley's Muslims on the national flag}, source: div_wnxb26}
+      - {part: canton, color: '#FFFFFF', means: {zh: 国旗上白新月的白, en: the white of the crescent on the national flag}, source: div_wnxb26}
+      - {part: charge, charge: crescent, color: '#2F7D4F', means: {zh: 南谷各清真寺，共同体由它们的瓦合甫管理会而来, en: "the mosques of the south valley, from whose waqf boards the community grew"}, source: {zh: 南谷各清真寺的瓦合甫管理会}}
+    notes:
+      zh: 共同体旗是绿色旗面，左上角一块白色方块，里面是一弯绿色的新月。绿色和白色是国旗上南谷穆斯林的绿底白新月，每个共同体只用自己的颜色；左上角把国旗的白新月反过来画成白底绿月，表示共同体起源于王国时代南谷各清真寺的瓦合甫管理会，先有清真寺和学校，后有公法上的共同体。
+      en: The community's flag is green with a white canton holding a green crescent. Green and white are the white crescent on green of the south valley's Muslims on the national flag, for each community uses only its own colours; the canton turns the national flag's white crescent round, a green moon on white, because the community grew from the waqf boards of the south valley's mosques in the days of the kingdom, the mosques and schools coming before the community in public law.
+
+  - id: org_ca9mcb               # 特里瓦莱圣火共同体
+    era: founding
+    pattern: {zh: 宗教共同体旗, en: religious community flag}
+    inherits: {from: div_wnxb26, element: colours}
+    flag: {layout: offset_disc, colors: ['#B3312D', '#E9B949'], charge: fire_altar, charge_color: '#B3312D'}
+    elements:
+      - {part: field, color: '#B3312D', means: {zh: 国旗上中谷圣火信徒的红, en: the red of the middle valley's hearth faithful on the national flag}, source: div_wnxb26}
+      - {part: disc, color: '#E9B949', means: {zh: 国旗上的金色圣火, en: the gold sacred flame of the national flag}, source: div_wnxb26}
+      - {part: charge, charge: fire_altar, color: '#B3312D', means: {zh: 每个村庄的火坛，火种几百年不灭, en: "the hearth of every village, its fire unbroken for centuries"}, source: {zh: 火种几百年不灭}}
+    notes:
+      zh: 共同体旗是红色旗面，偏旗杆一侧一个金色圆盘，盘上是一座红色的火坛。红色和金色是国旗上中谷圣火信徒的红底金火，每个共同体只用自己的颜色；火坛是中谷每个村庄都有的那一座，由火守看护，火种几百年不灭；共同体每年与瓦尼亚和察尔塔的火守互派火守交换火种，圆盘就是捧在手里送过山去的那团火。
+      en: The community's flag is red with a gold disc towards the hoist bearing a red fire altar. Red and gold are the gold flame on red of the middle valley's hearth faithful on the national flag, for each community uses only its own colours; the altar is the hearth every middle-valley village has, kept by its hearth keeper, its fire unbroken for centuries; each year the community exchanges keepers and fire with the hearth keepers of Vania and Tsarta, and the disc is the fire carried in the hands over the mountains.
+
+  # ---------------------------------------------------------------- Severna (div_a78y7e)
+  - id: org_ffwqgv               # 塞韦尔纳工会联合会
+    era: founding
+    pattern: {zh: 工会旗, en: trade-union flag}
+    flag: {layout: diagonal, colors: ['#C0392B', '#1D3557', '#FFFFFF'], charge: two_hands, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper, color: '#C0392B', means: {zh: 工人和那场半年的总罢工, en: the workers and the six-month general strike}, source: {zh: 它领导了那场长达半年的总罢工}}
+      - {part: lower, color: '#1D3557', means: {zh: 国旗的深蓝，北方的海、渔港和船厂, en: "the deep blue of the national flag, the northern sea, its fishing ports and yards"}, source: div_a78y7e}
+      - {part: band, color: '#FFFFFF', means: {zh: 劳资协商委员会的谈判桌, en: the table of the labour council}, source: {zh: 劳资协商委员会}}
+      - {part: charge, charge: two_hands, color: '#FFFFFF', means: {zh: 共决：董事会里一半席位归职工代表, en: "co-determination: half the board seats go to the workers"}, source: {zh: 大企业董事会里一半的席位归职工代表}}
+    notes:
+      zh: 联合会旗沿对角线分成左上的红色和右下的深蓝色，中间隔着一道白色斜带，红色一侧是两只相握的白色的手。红色是工人和那场长达半年的总罢工；深蓝是北方的海，联合会由各渔港和船厂的工会组成；白带是劳资协商委员会的谈判桌；两只手是共决，大企业董事会里一半的席位归职工代表。每年共决日，工人和董事一起吃一顿熏鱼和土豆。
+      en: The confederation's flag is divided diagonally into red in the upper hoist and deep blue in the lower fly, parted by a white band, with two white hands clasped in the red. Red is the workers and the six-month general strike; deep blue is the northern sea, for the confederation was formed by the unions of the fishing ports and shipyards; the white band is the table of the labour council; the hands are co-determination, half the seats on every large company's board going to the workers. Every Co-determination Day, workers and directors eat smoked fish and potatoes together.
+
+  - id: org_f6k1yg               # 塞韦尔纳合作社联盟
+    era: founding
+    pattern: {zh: 合作社运动旗, en: co-operative movement flag}
+    flag: {layout: wide_center, colors: ['#2F8F5B', '#F1E9D2'], charge: pine, charge_color: '#2F8F5B'}
+    elements:
+      - {part: bands, color: '#2F8F5B', means: {zh: 森林和林业合作社, en: the forests and the forestry co-operatives}, source: {zh: 林业合作社}}
+      - {part: middle, color: '#F1E9D2', means: {zh: 社员大会的记录簿，一人一票, en: "the minute book of the members' meeting, one member one vote"}, source: {zh: 每个合作社都有一本社员大会的记录簿}}
+      - {part: charge, charge: pine, color: '#2F8F5B', means: {zh: 合作社起源于北方的伐木工人和渔民, en: the co-operatives began among the northern loggers and fishermen}, source: {zh: 北方渔民和伐木工人}}
+    notes:
+      zh: 合作社联盟旗是三道横条，上下两道绿色，中间一道宽阔的米白色，靠旗杆一侧是一棵绿色的松树。松树是联盟的来历：王国时代北方的伐木工人和渔民为了对抗收购商压价组织起合作社；绿色是森林；米白的宽条是每个合作社那本社员大会的记录簿，从成立那天起记下每一次一人一票的投票。
+      en: The union's flag has three bands, green above and below and a broad off-white band between, with a green pine towards the hoist. The pine is where the union came from, the co-operatives the northern loggers and fishermen formed in the days of the kingdom against the buyers' low prices; green is the forest; the broad off-white band is the minute book every co-operative keeps of its members' meetings, recording every one-member-one-vote ballot since its founding.
+
+  # ---------------------------------------------------------------- Talash (div_pz96n8) and Kalmira (div_b0atcb)
+  - id: org_bj9pe8               # 抽签改革协会
+    era: modern
+    pattern: {zh: 公民团体会旗, en: civic association's flag}
+    inherits: {from: div_pz96n8, element: colours}
+    flag: {layout: base_wave, colors: ['#E09F3E', '#1F5F8B'], charge: frame_drum, charge_color: '#1F5F8B'}
+    elements:
+      - {part: field, color: '#E09F3E', means: {zh: 国旗的琥珀，岛上的晚霞, en: "the amber of the national flag, the island's evening sky"}, source: div_pz96n8}
+      - {part: wave, color: '#1F5F8B', means: {zh: 环岛的海和协会的码头辩论, en: the sea round the island and the association's dockside debates}, source: {zh: 码头辩论}}
+      - {part: charge, charge: frame_drum, color: '#1F5F8B', means: {zh: 签牌节前夜协会摆在港口边的铜鼓, en: the copper drum the association sets up by the harbour on the eve of the Lot Festival}, source: {zh: 一口和签牌厅里一样的铜鼓}}
+    notes:
+      zh: 协会旗是琥珀色旗面，下方一道深蓝色的波浪，上方是一面深蓝色的鼓。琥珀色和海蓝取自塔拉什的国旗，是岛上的晚霞和环岛的海，协会每年把讨论搬到渔船甲板上的码头辩论也在海边；鼓是签牌节前夜协会在港口边摆的那口铜鼓，和签牌厅里的一样，路人从里面抽一张纸签。国家的签牌不许社团使用，旗上就只画鼓。
+      en: The association's flag is amber with a deep blue wave along the foot and a deep blue drum above. Amber and sea blue come from the Talash flag, the island's evening sky and the sea around it, beside which the association holds its yearly dockside debates on the decks of fishing boats; the drum is the copper drum it sets up by the harbour on the eve of the Lot Festival, like the one in the Lot Hall, from which passers-by draw a paper lot. The state's lot token may not be used by associations, so the flag shows only the drum.
+
+  - id: org_bxy5pb               # 卡尔米拉投资者协会
+    era: founding
+    pattern: {zh: 商人团体商号旗, en: merchants' house flag}
+    flag: {layout: offset_disc, colors: ['#0B2545', '#1B998B'], charge: ship, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#0B2545', means: {zh: 老牌私人银行的资本, en: the capital of the old private banks}, source: {zh: 老牌私人银行}}
+      - {part: disc, color: '#1B998B', means: {zh: 城邦旗的青色，城邦的海, en: "the teal of the city-state's flag, its sea"}, source: div_b0atcb}
+      - {part: charge, charge: ship, color: '#FFFFFF', means: {zh: 凑钱买断港口的商人, en: the merchants who pooled their money to buy the port}, source: {zh: 凑钱买断港口的商人}}
+    notes:
+      zh: 协会旗是深蓝色旗面，偏旗杆一侧一个青色圆盘，盘上是一艘白色的帆船。帆船是协会的前身：王国解体时凑钱买断港口的商人组成的港口买主会，会长的祖上就是其中一位；青色取自城邦旗，是城邦的海；深蓝是老牌私人银行的资本。旗上不用格子，那是城邦自己的图案。
+      en: The association's flag is dark blue with a teal disc towards the hoist bearing a white sailing ship. The ship is the association's forerunner, the port buyers' guild of the merchants who pooled their money to buy the harbour when the kingdom broke up, one of them the president's ancestor; teal comes from the city-state's flag, its sea; dark blue is the capital of the old private banks. The flag uses no squares, the city-state's own pattern.
+
+  # ---------------------------------------------------------------- Ambohara (div_mj41d0)
+  - id: org_5qnr74               # 安博哈拉教会联合会
+    era: founding
+    pattern: {zh: 教会联合会旗, en: council of churches flag}
+    flag: {layout: banner, colors: ['#2F4A8A', '#F4F1E8'], division: bordure, charge: latin_cross, charge_color: '#F4F1E8'}
+    elements:
+      - {part: field, color: '#2F4A8A', means: {zh: 国旗的深蓝，联邦两端的大海, en: "the deep blue of the national flag, the seas at both ends of the federation"}, source: div_mj41d0}
+      - {part: border, color: '#F4F1E8', means: {zh: 从十二座山丘上的教堂出发、在联合会大楼前汇合的游行, en: the processions from the churches on the twelve hills that meet before the council's building}, source: {zh: 首都各教派的游行队伍从十二座山丘上的教堂同时出发}}
+      - {part: charge, charge: latin_cross, color: '#F4F1E8', means: {zh: 立国的基督教信仰，拉丁十字留给国家和教会, en: the Christian faith of the founding; the Latin cross is kept for the state and the churches}, source: div_mj41d0}
+    notes:
+      zh: 联合会旗是深蓝色旗面，四周一道奶白色的边，正中一个奶白色的拉丁十字。拉丁十字是国旗上立国的基督教信仰，按惯例只有国家和教会能用它，联合会是唯一把它放在旗正中的团体；奶白的边是复活节前首都各教派从十二座山丘上的教堂出发、在联合会大楼前汇合的游行，新教的七个教派和天主教围着同一个十字。
+      en: The council's flag is deep blue with a cream border and a cream Latin cross in the middle. The Latin cross is the Christian faith of the founding on the national flag, which by custom only the state and the churches may use, and the council is the only body to put it in the centre of its flag; the cream border is the Easter-eve procession of the capital's churches, setting out from the twelve hills and meeting before the council's building, the seven Protestant churches and the Catholics around one cross.
+
+  - id: org_97j147               # 安博哈拉工会总联合会
+    era: founding
+    pattern: {zh: 工会缩写旗, en: trade-union initials flag}
+    flag: {layout: initials, colors: ['#8E2A2A', '#F4EFE6'], text: AFTU, charge: two_hands, charge_color: '#F4EFE6'}
+    elements:
+      - {part: field, color: '#8E2A2A', means: {zh: 工会的深红, en: the deep red of the unions}, source: {zh: 安博哈拉工会总联合会}}
+      - {part: letters and line, color: '#F4EFE6', means: {zh: 缩写和把各工会连在一起的横线, en: the initials and the line that joins the unions}, source: {zh: 此后又吸收了铁路和矿业的工会}}
+      - {part: charge, charge: two_hands, color: '#F4EFE6', means: {zh: 天主教和新教两家工会在瓦凡博签约, en: the Catholic and Protestant unions signing at Vavambo}, source: {zh: 在瓦凡博签约组成总联合会}}
+    notes:
+      zh: 总联合会旗是深红色旗面，正中是奶白色的英文缩写AFTU，下面一道奶白色横线，缩写前面是两只相握的手。两只手是高原战争期间天主教工人联合会和新教劳工协会在瓦凡博签约，组成总联合会，各自保留会费和教会背景；横线把后来加入的铁路和矿业工会连在一起；深红是工会的颜色。
+      en: The federation's flag is deep red with the English initials AFTU in cream across the middle over a cream rule, and two clasped hands before the initials. The hands are the Catholic Workers' Union and the Protestant Labour Association signing at Vavambo during the Highland War to form the federation, each keeping its own dues and church; the rule joins in the railway and mining unions that came later; deep red is the colour of the unions.
+
+  - id: org_c6srnx               # 安博哈拉工商会联合会
+    era: founding
+    pattern: {zh: 商品交易所会旗, en: exchange and chamber flag}
+    flag: {layout: per_saltire, colors: ['#1E3D59', '#B07D3A', '#F5F0E1'], charge: bell, charge_color: '#1E3D59'}
+    elements:
+      - {part: top and bottom, color: '#1E3D59', means: {zh: 商会的深蓝，老商品交易所, en: "the chambers' deep blue, the old commodity exchange"}, source: {zh: 老商品交易所}}
+      - {part: sides, color: '#B07D3A', means: {zh: 交易所旧铜钟的铜色，也是高原的咖啡, en: "the bronze of the exchange's old bell, and the coffee of the highlands"}, source: {zh: 敲响交易所的旧铜钟}}
+      - {part: disc, color: '#F5F0E1', means: {zh: 交易所的大厅, en: the exchange hall}, source: {zh: 各地的庄园主把麻袋排在大厅里}}
+      - {part: charge, charge: bell, color: '#1E3D59', means: {zh: 咖啡评级会上会长敲响的旧铜钟, en: the old bell the president rings at the coffee grading}, source: {zh: 敲响交易所的旧铜钟}}
+    notes:
+      zh: 工商联旗沿两条对角线分成四块，上下是深蓝色，左右是铜色，中间一个奶白色圆盘，盘上是一口深蓝色的钟。钟是首都老商品交易所的旧铜钟，每年秋收后的咖啡评级会上由会长敲响，宣布当年的最高价；铜色是这口钟，也是高原的咖啡；深蓝是商会的颜色；奶白圆盘是交易所的大厅，庄园主们把麻袋排在那里。
+      en: The federation's flag is divided per saltire, deep blue above and below and bronze at the sides, with a cream disc in the middle bearing a deep blue bell. The bell is the old bronze bell of the capital's commodity exchange, which the president rings at the coffee grading after each harvest to announce the year's top price; bronze is that bell and the coffee of the highlands; deep blue is the chambers' colour; the cream disc is the exchange hall where the planters line up their sacks.
+
+  - id: org_34rcc7               # 《台地报》
+    era: logo
+    pattern: {zh: 报纸报头旗, en: newspaper masthead flag}
+    flag: {layout: horizon, colors: ['#FAFAF5', '#2B2B2B'], edge: straight, charge: quill, charge_color: '#2B2B2B'}
+    elements:
+      - {part: sky, color: '#FAFAF5', means: {zh: 新闻纸, en: newsprint}, source: {zh: 每天发行约九万份}}
+      - {part: tableland, color: '#2B2B2B', means: {zh: 报名由来的高原台地；油墨, en: the tableland that gave the paper its name; ink}, source: {zh: 编辑部设在首都安博哈拉高原台地边缘的一栋旧印刷厂里}}
+      - {part: charge, charge: quill, color: '#2B2B2B', means: {zh: 报社立身的调查报道, en: the investigative reporting the paper stands on}, source: {zh: 此后一直以调查报道立足}}
+    notes:
+      zh: 报社的旗是白色旗面，下方三分之一是一块平顶的黑色台地，台地上空是一支黑色的羽毛笔。台地就是报名的由来：编辑部设在首都高原台地边缘的一座旧印刷厂里；黑白是油墨和新闻纸；羽毛笔是报社立身的调查报道，它揭露过国民警卫队的越权拘押和军火采购的回扣。报纸不属于任何政党或教会，旗上也就没有十字。
+      en: The paper's flag is white with a flat-topped black tableland across the lower third and a black quill in the sky above it. The tableland is the paper's name, for its newsroom is an old printing works on the edge of the capital's tableland; black and white are ink and newsprint; the quill is the investigative reporting the paper stands on, which exposed the National Guard's unlawful detentions and the kickbacks in arms purchases. The paper belongs to no party or church, so the flag bears no cross.
+
+  - id: org_7t1bt7               # 高原战争老兵协会
+    era: founding
+    pattern: {zh: 退伍军人协会旗, en: veterans' association flag}
+    flag: {layout: spanish_fess, colors: ['#4E5B31', '#E8D9A8'], charge: laurel_wreath, charge_color: '#4E5B31'}
+    elements:
+      - {part: edges, color: '#4E5B31', means: {zh: 老兵们戴的战时军帽, en: the wartime caps the veterans wear}, source: {zh: 老兵们戴着战时的军帽}}
+      - {part: middle, color: '#E8D9A8', means: {zh: 高原北缘清除雷区后要重新种上的稻田, en: the rice fields of the northern rim to be planted again once cleared of mines}, source: {zh: 让老兵的家乡重新种上稻子}}
+      - {part: charge, charge: laurel_wreath, color: '#4E5B31', means: {zh: 献给阵亡者纪念墙上的名字, en: laid for the names on the memorial wall}, source: {zh: 首都的阵亡者纪念墙}}
+    notes:
+      zh: 协会旗是三道横条，上下两道橄榄绿，中间一道宽阔的沙色，靠旗杆一侧是一个橄榄绿的月桂花环。橄榄绿是老兵们每年联邦日戴着的战时军帽；沙色是高原北缘的稻田，协会要求清除那里的雷区，让老兵的家乡重新种上稻子；花环献给首都阵亡者纪念墙上的名字，会长每年拄着拐杖在墙前读出当年去世的会员。
+      en: The association's flag has three bands, olive green above and below and a broad sand band between, with an olive-green laurel wreath towards the hoist. Olive green is the wartime caps the veterans wear every Federation Day; sand is the rice fields of the northern rim of the highlands, where the association wants the minefields cleared so that the veterans' home villages can plant rice again; the wreath is for the names on the capital's memorial wall, before which the president, on his crutch, reads the members who died that year.
+
+  - id: org_1z6a6h               # 安德里纳边境自卫联防
+    era: modern
+    pattern: {zh: 村庄民兵旗, en: village militia flag}
+    flag: {layout: dancetty, colors: ['#5A4632', '#D8C9A3'], charge: torch, charge_color: '#D8C9A3'}
+    elements:
+      - {part: upper, color: '#5A4632', means: {zh: 三十多个村庄的土地, en: the land of the thirty-odd villages}, source: {zh: 由三十多个村庄的自卫团联合而成}}
+      - {part: lower, color: '#D8C9A3', means: {zh: 稻田, en: the rice fields}, source: {zh: 稻田边的瞭望棚}}
+      - {part: charge, charge: torch, color: '#D8C9A3', means: {zh: 瞭望棚之间传下去的灯光信号, en: the light signal passed from lookout to lookout}, source: {zh: 一串灯光沿着山谷传下去}}
+    notes:
+      zh: 联防旗上半深褐色，下半浅沙色，中间一道锯齿线，上半中间是一支浅沙色的火炬。锯齿线是安德里纳以南的山脊，联防守着的那条边境；深褐是三十多个村庄的土地，浅沙是稻田；火炬是每晚瞭望棚之间用手电筒打的信号，一串灯光沿着山谷传下去，告诉大家这一夜平安无事。
+      en: The leagues' flag is dark brown above and pale sand below, parted by a zigzag line, with a pale sand torch in the brown. The zigzag is the ridges south of Andrina, the border the leagues guard; dark brown is the land of the thirty-odd villages and pale sand their rice fields; the torch is the signal flashed every night from lookout to lookout, a string of lights passed down the valley to tell everyone the night is quiet.
+
+  # ---------------------------------------------------------------- Avaratsy (div_r9whm0)
+  - id: org_v606zr               # 阿瓦拉齐总工会
+    era: revolution
+    pattern: {zh: 社会主义国家工会旗, en: socialist state trade-union flag}
+    inherits: {from: div_r9whm0, element: colours}
+    flag: {layout: soviet_stripe, colors: ['#B5121B', '#0B5A2E', '#F6C343'], charge: gear_hammer, charge_color: '#F6C343'}
+    elements:
+      - {part: field, color: '#B5121B', means: {zh: 北方工会运动的红旗, en: the red banner of the northern trade unions}, source: div_r9whm0}
+      - {part: stripe, color: '#0B5A2E', means: {zh: 集体农庄, en: the collective farms}, source: {zh: 一直扩大到每一个集体农庄}}
+      - {part: line, color: '#F6C343', means: {zh: 党的领导, en: the leadership of the Party}, source: div_r9whm0}
+      - {part: charge, charge: gear_hammer, color: '#F6C343', means: {zh: 二十个产业工会, en: the twenty industrial unions}, source: {zh: 由二十个产业工会组成}}
+    notes:
+      zh: 总工会旗是红色旗面，旗脚是一道深绿色横条，上缘镶一条金线，左上角是金色的齿轮和锤子。红色是北方工会运动的红旗，大分裂前港口和矿山的工会就举着它罢工；深绿是集体农庄，总工会的组织随着国有化扩大到每一个集体农庄；金线是党的领导；齿轮和锤子是二十个产业工会。旗上不用五角星，它只属于国家和共产党。
+      en: The union's flag is red with a deep green stripe along the foot, edged above with a gold line, and a gold cogwheel and hammer in the upper hoist. Red is the red banner of the northern trade unions, under which the port and mine unions struck before the Sundering; deep green is the collective farms, to every one of which the union's organisation spread with nationalisation; the gold line is the leadership of the Party; the cogwheel and hammer are the twenty industrial unions. The flag has no star, which belongs to the state and the Communist Party alone.
+
+  - id: org_qzrzhv               # 马罗瓦托铬镍联合企业
+    era: revolution
+    pattern: {zh: 国营企业厂旗, en: state enterprise's works flag}
+    flag: {layout: canton, colors: ['#5C6B73', '#C8102E', '#D9D9D9'], charge: mining, charge_color: '#F6C343'}
+    elements:
+      - {part: field, color: '#5C6B73', means: {zh: 铬和镍, en: chrome and nickel}, source: {zh: 铬和镍是共和国最主要的出口商品}}
+      - {part: canton, color: '#C8102E', means: {zh: 第一车矿石上插的小红旗；企业里党委的领导, en: the little red flag on the first ore wagon; the Party committee's leadership}, source: {zh: 车厢上插着一面小红旗}}
+      - {part: foot, color: '#D9D9D9', means: {zh: 马沃重载铁路, en: the Mavo heavy-haul railway}, source: {zh: 马沃重载铁路}}
+      - {part: charge, charge: mining, color: '#F6C343', means: {zh: 四座铬矿和两座镍矿, en: the four chrome and two nickel mines}, source: {zh: 四座铬矿和两座镍矿}}
+    notes:
+      zh: 联合企业旗是钢灰色旗面，左上角一块红色方块，里面是金色的锤子和镐，旗脚是一道浅灰色横条。钢灰是铬和镍；红色方块是每月第一车矿石开出井口时车厢上插的那面小红旗，也是企业里共产党委员会的领导；锤子和镐是四座铬矿和两座镍矿；浅灰的横条是把矿石运到沃希马希港的马沃重载铁路。
+      en: The combine's flag is steel grey with a red canton holding a gold hammer and pick and a light grey stripe along the foot. Steel grey is chrome and nickel; the red canton is the little red flag on the first wagon of ore that leaves the pithead each month, and the leadership of the Party committee in the enterprise; the hammer and pick are the four chrome and two nickel mines; the light grey stripe is the Mavo heavy-haul railway that carries the ore to the port of Vohimahy.
+
+  - id: org_8zya6h               # 阿瓦拉齐人民广播电视台
+    era: revolution
+    pattern: {zh: 国家广播机构标志旗, en: state broadcaster's logo flag}
+    flag: {layout: rings, colors: ['#C8102E', '#F6C343', '#C8102E'], charge: circle_dot, charge_color: '#F6C343'}
+    elements:
+      - {part: field and inner disc, color: '#C8102E', means: {zh: 党和革命, en: the Party and the revolution}, source: div_r9whm0}
+      - {part: ring, color: '#F6C343', means: {zh: 从东郊电视塔传向全国的电波, en: the waves sent over the country from the television tower in the eastern suburbs}, source: {zh: 东郊建起电视塔}}
+      - {part: charge, charge: circle_dot, color: '#F6C343', means: {zh: 大分裂时赤卫队占领的发射台, en: the transmitter the red guards seized in the Sundering}, source: {zh: 工人赤卫队占领了沃希马希的发射台}}
+    notes:
+      zh: 电视台旗是红色旗面，中间一个金色的圆环，环里是红色的圆面，正中一个金色的圆点和细环。圆点是沃希马希的发射台，大分裂时工人赤卫队占领了它，第一次广播就宣布成立社会主义共和国；圆环是从东郊电视塔传向全国的电波，每晚七点工厂、农庄和学校里同时响起晚间新闻的片头曲；红色是党和革命。
+      en: The station's flag is red with a gold ring in the middle, red within it, and at the centre a gold dot in a fine ring. The dot is the transmitter of Vohimahy, which the workers' red guards seized in the Sundering and from which the first broadcast proclaimed the socialist republic; the ring is the waves sent across the country from the tower in the eastern suburbs, the evening news theme sounding at seven in every factory, farm and school; red is the Party and the revolution.
+
+  # ---------------------------------------------------------------- Sahiliya (div_t5zph6)
+  - id: org_8cb33z               # 海岸清真寺与宗教基金联合会
+    era: founding
+    pattern: {zh: 宗教团体旗, en: religious body's flag}
+    flag: {layout: lozenge, colors: ['#1F6B45', '#F3EAD3', '#1F6B45'], charge: rosette, charge_color: '#F3EAD3'}
+    elements:
+      - {part: field and disc, color: '#1F6B45', means: {zh: 伊斯兰的绿, en: the green of Islam}, source: div_t5zph6}
+      - {part: lozenge, color: '#F3EAD3', means: {zh: 宗教基金：清真寺名下的店铺、码头仓库和椰林, en: "the endowments: the mosques' shops, dock warehouses and coconut groves"}, source: {zh: 清真寺名下的店铺、码头仓库和椰林}}
+      - {part: charge, charge: rosette, color: '#F3EAD3', means: {zh: 萨希勒老城大清真寺的几何花饰, en: the geometric ornament of the great mosque of Sahil's old town}, source: {zh: 萨希勒老城的大清真寺}}
+    notes:
+      zh: 联合会旗是深绿色旗面，中间一块奶白色的菱形，菱形里一个深绿色圆盘，盘上是一枚奶白色的几何花饰。深绿是伊斯兰教的颜色；菱形是联合会统一管理的三百多份宗教捐产，清真寺名下的店铺、码头仓库和椰林的收入都从这里支付伊玛目的薪水和穷人的救济；花饰取自萨希勒老城大清真寺的装饰。新月和八角星留给国家，旗上不用。
+      en: The federation's flag is dark green with a cream lozenge holding a dark green disc, on which is a cream geometric rosette. Dark green is the colour of Islam; the lozenge is the three hundred-odd endowments the federation manages together, the mosques' shops, dock warehouses and coconut groves whose income pays the imams and relieves the poor; the rosette is an ornament of the great mosque of Sahil's old town. The crescent and eight-pointed star are kept for the state and are not on the flag.
+
+  - id: org_4sd9qj               # 萨希勒商会
+    era: old
+    pattern: {zh: 商人行会商号旗, en: merchant guild's house flag}
+    flag: {layout: base_wave, colors: ['#0F4C5C', '#F6EFD9'], charge: dhow, charge_color: '#F6EFD9'}
+    elements:
+      - {part: field, color: '#0F4C5C', means: {zh: 西海岸的海；港口城市的旗用海色, en: the west-coast sea; port towns' flags use the sea's colour}, source: div_t5zph6}
+      - {part: wave, color: '#F6EFD9', means: {zh: 单桅帆船的航迹, en: the wake of a dhow}, source: div_t5zph6}
+      - {part: charge, charge: dhow, color: '#F6EFD9', means: {zh: 经营单桅帆船航线的船东, en: the dhow owners among its members}, source: {zh: 经营单桅帆船航线的船东}}
+    notes:
+      zh: 商会旗是深青色旗面，下方一道奶白色的波浪，上方是一艘奶白色的单桅帆船。帆船是商会的起源：萨希勒的商人行会在联合共和国以前就掌管港口的度量衡，会员至今有经营单桅帆船航线的船东；深青是西海岸的海，按惯例港口城市的旗用海的颜色；白浪是帆船的航迹。
+      en: The chamber's flag is deep teal with a cream wave along the foot and a cream dhow above. The dhow is where the chamber began; Sahil's merchant guild kept the port's weights and measures before the United Republic, and dhow owners are still among its members; deep teal is the west-coast sea, whose colour port towns' flags use by custom; the white wave is the dhow's wake.
+
+  - id: org_df9yz0               # 萨希利亚港口与渔业工会联合会
+    era: founding
+    pattern: {zh: 工会旗, en: trade-union flag}
+    flag: {layout: wavy_bars, colors: ['#D35400', '#FFFFFF', '#1E5AA8'], count: 3, charge: scales, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#D35400', means: {zh: 天亮前出海、开秤的时辰, en: the hour before dawn when the boats go out and the scales open}, source: {zh: 每天凌晨四点，班达里渔市开秤}}
+      - {part: white bars, color: '#FFFFFF', means: {zh: 海盐场, en: the salt pans}, source: {zh: 海盐场工人}}
+      - {part: blue bars, color: '#1E5AA8', means: {zh: 国旗的海蓝，西海岸的海, en: "the sea blue of the national flag, the west coast"}, source: div_t5zph6}
+      - {part: charge, charge: scales, color: '#FFFFFF', means: {zh: 渔市秤边记账的值班员, en: the union steward keeping the book at the fish-market scales}, source: {zh: 记下每一筐鱼的分量和价钱}}
+    notes:
+      zh: 联合会旗是橙色旗面，下半部三道白色和蓝色相间的波浪，上方是一架白色的秤。秤是联合会最出名的差事：每天凌晨四点班达里渔市开秤，值班员站在秤边记下每一筐鱼的分量和价钱，鱼贩子就不敢压价；橙色是天亮前出海、开秤的时辰；蓝色波浪是西海岸的海；白色是海盐场的盐。
+      en: The federation's flag is orange with three wavy bars of white and blue across the lower half and white scales above. The scales are the federation's best-known duty; at four every morning the Bandari fish market opens its scales, and the steward stands beside them writing down the weight and price of every basket, so that the dealers dare not push prices down; orange is the hour before dawn when the boats go out and the scales open; the blue waves are the west-coast sea; white is the salt of the salt pans.
+
+  # ---------------------------------------------------------------- Zimarovo (div_rbcxzz)
+  - id: org_asgsrq               # 民族劳动阵线
+    era: revolution
+    pattern: {zh: 一党制国家劳动组织旗, en: one-party state's labour front flag}
+    flag: {layout: stripes, colors: ['#7A1F1F', '#1C1C1C', '#E3C16F'], count: 5, charge: plough, charge_color: '#1C1C1C'}
+    elements:
+      - {part: red stripes, color: '#7A1F1F', means: {zh: 运动的颜色, en: the movement's colour}, source: div_rbcxzz}
+      - {part: black stripes, color: '#1C1C1C', means: {zh: 运动旗上的黑, en: the black of the movement's flag}, source: div_rbcxzz}
+      - {part: canton, color: '#E3C16F', means: {zh: 定居者分得的土地, en: the land handed to the settlers}, source: {zh: 定居者村的工地}}
+      - {part: charge, charge: plough, color: '#1C1C1C', means: {zh: 「土地、血统、劳动」, en: '"land, lineage, labour"'}, source: {zh: 土地、血统、劳动}}
+    notes:
+      zh: 阵线旗由五道暗红和黑色相间的横条组成，左上角一块土金色方块，上面是一把黑色的犁。暗红和黑色是民族社会主义运动的颜色；犁和土金色是会员每天清晨在厂门口高喊的「土地、血统、劳动」，土地分给了定居者；被迫服劳动服务、编进劳动队送到农场和工地的原住民和卡西里人，则把这面旗叫作「营地旗」。
+      en: The Front's flag has five stripes of dark red and black with an earth-gold canton bearing a black plough. Dark red and black are the colours of the National Socialist movement; the plough and the earth gold are the "land, lineage, labour" the members shout at the factory gates every morning, the land having gone to the settlers; the indigenous people and Kasiri forced into labour service and sent in labour gangs to the farms and building sites call it the "camp flag".
+
+  - id: org_p6btwk               # 福罗纳钢铁与兵工联合体
+    era: revolution
+    pattern: {zh: 国营兵工厂厂旗, en: state arms works flag}
+    flag: {layout: canton, colors: ['#3A3A3A', '#A3141B'], charge: sword, charge_color: '#E6E6E6'}
+    elements:
+      - {part: field, color: '#3A3A3A', means: {zh: 福罗纳的钢铁, en: Forona's steel}, source: {zh: 集采矿、炼钢、兵工和卡车制造于一身}}
+      - {part: canton, color: '#A3141B', means: {zh: 运动的颜色, en: the movement's colour}, source: div_rbcxzz}
+      - {part: charge, charge: sword, color: '#E6E6E6', means: {zh: 为国防军造的武器, en: the weapons made for the army}, source: {zh: 国防军的自行火炮、装甲车外壳、迫击炮弹和国产军用卡车都出自这里}}
+    notes:
+      zh: 联合体旗是铁灰色旗面，左上角一块暗红色方块，上面是一把浅灰色的剑。铁灰是福罗纳高炉里炼出的钢；暗红是民族社会主义运动的颜色，联合体直属国防部，实际听命于运动的领导层；剑是它为国防军造的自行火炮、装甲车和迫击炮弹，民族卫队的武器也由它供应。
+      en: The combine's flag is iron grey with a dark red canton bearing a light grey sword. Iron grey is the steel of Forona's blast furnaces; dark red is the colour of the National Socialist movement, for the combine answers to the defence ministry and in fact to the movement's leaders; the sword is the self-propelled guns, armoured cars and mortar bombs it makes for the army, and it supplies the National Guard's weapons too.
+
+  - id: org_km9t3v               # 先民祖灵会
+    era: revolution
+    pattern: {zh: 官方宗教团体旗, en: state-sponsored religious body's flag}
+    flag: {layout: bands, colors: ['#6B3E26', '#C9A66B', '#6B3E26'], ratio: [1, 2, 1], charge: bull_head, charge_color: '#6B3E26', charge_band: 1}
+    elements:
+      - {part: outer bands, color: '#6B3E26', means: {zh: 首都的先民祖屋, en: the First Settlers' ancestral house in the capital}, source: {zh: 首都齐马罗沃城西的先民祖屋}}
+      - {part: middle band, color: '#C9A66B', means: {zh: 登记在会下的两千座祭坛和祖屋, en: the two thousand altars and ancestral houses registered with it}, source: {zh: 全国约有两千座祭坛和祖屋登记在会下}}
+      - {part: charge, charge: bull_head, color: '#6B3E26', means: {zh: 民族觉醒日宰杀的瘤牛, en: the zebu slaughtered on National Awakening Day}, source: {zh: 大祭司在先民祖屋前宰杀一头瘤牛}}
+    notes:
+      zh: 祖灵会旗是深褐、土黄、深褐三道横条，中间的土黄宽一倍，上面一颗深褐色的瘤牛头。深褐是首都城西的先民祖屋，土黄是登记在会下的两千座祭坛和祖屋，被夹在祖屋的颜色当中；瘤牛头是民族觉醒日黎明大祭司在先民祖屋前宰杀的那头瘤牛，牛角挂上祖屋的门楣。阿拉齐纳的长老把祖灵会做的事叫作「抢走祖先」。
+      en: The assembly's flag has three bands, dark brown, earth yellow and dark brown, the yellow twice as wide and bearing a dark brown zebu head. The brown is the First Settlers' ancestral house west of the capital, the yellow the two thousand registered altars and ancestral houses, held between the colours of that house; the head is the zebu the high priest slaughters before the house at dawn on National Awakening Day, its horns hung over the lintel. The elders of Arazina call what the assembly does "stealing the ancestors".
+
+  # ---------------------------------------------------------------- Daheng (div_st5cb2)
+  - id: org_vr4jqk               # 《承天邸报》
+    era: old
+    pattern: {zh: 府衙字旗, en: character banner of an office}
+    flag: {layout: initials, colors: ['#7A1F12', '#F3E9D2'], text: 邸报}
+    elements:
+      - {part: field, color: '#7A1F12', means: {zh: 天子诏令的朱批, en: the vermilion of the emperor's edicts}, source: {zh: 天子的诏令}}
+      - {part: letters and line, color: '#F3E9D2', means: {zh: 邸报的纸, en: the gazette's paper}, source: {zh: 邸报局改用雕版和铅字合印}}
+    notes:
+      zh: 邸报旗是深红色旗面，正中两个米白色的大字「邸报」，下面一道米白色横线。大衡的府旗以字为主，邸报也照这个规矩，只写名字，不画图案；深红是天子诏令的朱批，米白是邸报的纸；横线是门下省的审核，给事中封还的诏书不登。北斗和衡器留给天子，旗上一样不用。
+      en: The gazette's flag is deep red with the two characters 邸报, "court gazette", large in off-white across the middle over an off-white rule. Daheng's office flags are written rather than drawn, and the gazette follows the rule, its name and no device; deep red is the vermilion of the emperor's edicts, off-white the gazette's paper; the rule is the Chancellery's review, for an edict sent back by a supervising secretary is not printed. The Dipper and the steelyard are kept for the emperor and none of them is used.
+
+  - id: org_kab0z4               # 鹿鸣瓷茶会馆
+    era: old
+    pattern: {zh: 行会会馆字号旗, en: guild hall's name banner}
+    flag: {layout: wordmark, colors: ['#4F7F72', '#EDEBE3', '#4F7F72'], text: 鹿鸣, charge: leaf, charge_color: '#EDEBE3'}
+    elements:
+      - {part: field and letters, color: '#4F7F72', means: {zh: 鹿鸣青瓷的釉色, en: the glaze of Luming celadon}, source: {zh: 鹿鸣丘陵烧制的青瓷和山茶}}
+      - {part: band, color: '#EDEBE3', means: {zh: 瓷胎，新出窑的青瓷茶盏, en: "the porcelain body, the new tea bowls from the kiln"}, source: {zh: 几十只新出窑的青瓷茶盏}}
+      - {part: charge, charge: leaf, color: '#EDEBE3', means: {zh: 鹿鸣山上的茶，头采新茶, en: "the tea of the Luming hills, the first picking"}, source: {zh: 头采新茶}}
+    notes:
+      zh: 会馆旗上方是青瓷色旗面，正中一片瓷白色的茶叶，下方一道瓷白色的宽条，上面用青瓷色写着「鹿鸣」二字。青瓷色和瓷白是鹿鸣窑口烧出的青瓷的釉和胎，茶叶是鹿鸣山上的茶；每年头采新茶那天，会首在院子里用新出窑的青瓷茶盏泡第一壶，定下当年的茶价。旗上以字为主，照大衡府旗的规矩。
+      en: The guild's flag is celadon green with a porcelain-white tea leaf above and a porcelain-white band along the foot bearing the characters 鹿鸣, "Luming", in celadon. Celadon and porcelain white are the glaze and body of the celadon fired in Luming's kilns, and the leaf is the tea of the Luming hills; on the day of the first picking each spring the head of the guild brews the first pot in new bowls from the kiln and sets the year's tea price. The flag is mainly lettering, after the rule of Daheng's office flags.
+
+  # ---------------------------------------------------------------- Belova (div_4f0pgt)
+  - id: org_c0t32v               # 贝洛瓦海湾控股
+    era: logo
+    pattern: {zh: 企业集团标志旗, en: conglomerate's logo flag}
+    flag: {layout: swoosh, colors: ['#0B3C5D', '#328CC1', '#FFFFFF'], charge: sail, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#0B3C5D', means: {zh: 海湾边最高的玻璃大楼映着的深水, en: the deep water mirrored in the tallest glass tower on the bay}, source: {zh: 贝洛瓦海湾边最高的一座玻璃大楼}}
+      - {part: swoosh, color: '#328CC1', means: {zh: 贝洛瓦海湾, en: Belova Bay}, source: {zh: 首都海湾边一半的写字楼}}
+      - {part: second swoosh and charge, color: '#FFFFFF', means: {zh: 海湾节那晚大楼顶上的灯墙, en: the wall of lights on the tower on the night of the Bay Festival}, source: {zh: 集团在大楼顶上点亮整面灯墙}}
+      - {part: charge, charge: sail, color: '#FFFFFF', means: {zh: 刻着集团徽记的帆船赛奖杯, en: the regatta trophy that bears the group's emblem}, source: {zh: 这一晚的帆船赛奖杯也由董事长亲手颁发}}
+    notes:
+      zh: 集团旗是深海蓝旗面，一道浅蓝色的弧带从旗杆下角扫向旗尾上角，下面跟着一道白色细带，左上方是一片白色的帆。弧带是贝洛瓦海湾，集团的码头、船运和首都海湾边一半的写字楼都在湾边；白带是海湾节那晚大楼顶上点亮的灯墙；白帆是那一晚由董事长亲手颁发的帆船赛奖杯，奖杯底座刻着的就是这个徽记。
+      en: The group's flag is deep sea blue with a light blue sweep rising from the lower hoist to the upper fly, a narrow white sweep below it and a white sail in the upper hoist. The sweep is Belova Bay, on whose shore stand the group's docks, its shipping and half the office towers of the capital's waterfront; the white band is the wall of lights on the tower's roof on the night of the Bay Festival; the sail is the regatta trophy the chairman presents that night, whose base bears this very emblem.
+
+  - id: org_z83dap               # 贝洛瓦码头与加工区工会
+    era: modern
+    pattern: {zh: 工会旗, en: trade-union flag}
+    flag: {layout: bend, colors: ['#C0392B', '#F4D03F', '#1A1A1A'], charge: fist, charge_color: '#F4D03F'}
+    elements:
+      - {part: upper, color: '#C0392B', means: {zh: 工会，公民联盟的支柱, en: "the union, the backbone of the Citizens' Alliance"}, source: {zh: 工会是公民联盟的支柱}}
+      - {part: bend, color: '#F4D03F', means: {zh: 五一游行时码头工人戴的安全帽, en: the helmets the dockers wear on the May Day march}, source: {zh: 码头工人戴着安全帽}}
+      - {part: lower, color: '#1A1A1A', means: {zh: 刻着工伤死者名字的石碑, en: the stone carved with the names of those killed at work}, source: {zh: 写着历年死于工伤的工人名字的石碑}}
+      - {part: charge, charge: fist, color: '#F4D03F', means: {zh: 联合罢工后两家工会合并, en: the two unions merging after their joint strike}, source: {zh: 两家工会在一次长达一个月的联合罢工后合并}}
+    notes:
+      zh: 工会旗上方红色、下方黑色，一道黄色宽带从旗杆上角斜到旗尾下角，红色里是一只黄色的拳头。拳头是码头工会和加工区女工的工会在一个月的联合罢工后合并成一家；黄带是五一游行时码头工人戴的安全帽；黑色是港口边那块刻着历年工伤死者名字的石碑，游行到那里结束；红色是工会。
+      en: The union's flag is red above and black below, divided by a broad yellow band from the upper hoist to the lower fly, with a yellow fist in the red. The fist is the dockers' union and the export-zone women's union merging after a month-long joint strike; the yellow band is the helmets the dockers wear on the May Day march; black is the stone by the harbour carved with the names of those killed at work, where the march ends; red is the union.
+
+  - id: org_xc8acg               # 海湾电视台
+    era: logo
+    pattern: {zh: 电视台标志旗, en: television station's logo flag}
+    flag: {layout: arc, colors: ['#0E2A3B', '#1ABC9C', '#FFFFFF'], charge: eye, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#0E2A3B', means: {zh: 晚间新闻开始前的夜色, en: the evening before the news begins}, source: {zh: 每天晚上七点的新闻开始前}}
+      - {part: arc, color: '#1ABC9C', means: {zh: 覆盖西海岸各国的信号, en: the signal over the west-coast countries}, source: {zh: 信号覆盖西海岸各国}}
+      - {part: line and charge, color: '#FFFFFF', means: {zh: 海湾全景里的海平线, en: the horizon of the bay panorama}, source: {zh: 当天的海湾全景}}
+      - {part: charge, charge: eye, color: '#FFFFFF', means: {zh: 在前线长期驻点的记者, en: the reporters stationed at the front lines}, source: {zh: 它的记者在萨希利亚北部和梅纳瓦利边境长期驻点}}
+    notes:
+      zh: 电视台旗是深夜色旗面，下方一道青绿色的半圆拱，拱下一条白线，拱心是一只白色的眼睛。拱是电视台覆盖西海岸各国的信号；白线是海平线，每晚七点新闻开始前，演播大楼外的大屏幕播放当天的海湾全景；眼睛是电视台的记者，他们在萨希利亚北部和梅纳瓦利边境长期驻点。
+      en: The station's flag is night blue with a sea-green half-ring rising from below over a white line, and a white eye inside the ring. The ring is the station's signal over the west-coast countries; the white line is the horizon, for before the news at seven each evening the screen outside the studio tower shows the day's panorama of the bay; the eye is the station's reporters, stationed for long stretches in northern Sahiliya and on the Menavaly border.
+
+  # ---------------------------------------------------------------- Masovoly (div_s07wh5)
+  - id: org_h930ws               # 马索沃利职业总同盟
+    era: revolution
+    pattern: {zh: 一党制国家群众组织旗, en: one-party state's mass organisation flag}
+    inherits: {from: div_s07wh5, element: disc}
+    flag: {layout: offset_disc, colors: ['#B3171F', '#FFFFFF'], charge: heart, charge_color: '#B3171F'}
+    elements:
+      - {part: field, color: '#B3171F', means: {zh: 劳动党的红旗, en: the red banner of the Workers' Party}, source: div_s07wh5}
+      - {part: disc, color: '#FFFFFF', means: {zh: 国旗上托着红太阳的白盘，所有组织都要带, en: "the white disc that holds the red sun, which every organisation must carry"}, source: div_s07wh5}
+      - {part: charge, charge: heart, color: '#B3171F', means: {zh: 「一心团结」, en: '"one heart, united"'}, source: {zh: 「一心团结」}}
+    notes:
+      zh: 总同盟旗是红色旗面，偏旗杆一侧一个白色圆盘，盘上是一颗红色的心。红色是劳动党的红旗；白盘取自国旗上托着红太阳的白色圆盘，马索沃利所有组织的旗都必须带它，表示服从；红心是「一心团结」，每天早上上工以前，各厂的支部在车间门口领读一段「一心团结」语录，全国的工厂汽笛同时鸣响。
+      en: The league's flag is red with a white disc towards the hoist bearing a red heart. Red is the red banner of the Workers' Party; the white disc is the white disc that holds the red sun on the national flag, which every organisation in Masovoly must carry as a sign of obedience; the red heart is "one heart, united", the sayings each factory branch reads aloud at the workshop door every morning before work while every factory whistle in the country sounds.
+
+  - id: org_qb219j               # 马索沃利中央广播委员会
+    era: revolution
+    pattern: {zh: 国家广播机构标志旗, en: state broadcaster's logo flag}
+    inherits: {from: div_s07wh5, element: disc}
+    flag: {layout: rings, colors: ['#9C1C1C', '#FFFFFF', '#9C1C1C', '#FFFFFF'], charge: megaphone, charge_color: '#9C1C1C'}
+    elements:
+      - {part: field and ring, color: '#9C1C1C', means: {zh: 劳动党的红, en: the red of the Workers' Party}, source: div_s07wh5}
+      - {part: rings and disc, color: '#FFFFFF', means: {zh: 国旗上托着红太阳的白盘；一圈圈传开的声音, en: the white disc of the red sun; the sound spreading ring by ring}, source: div_s07wh5}
+      - {part: charge, charge: megaphone, color: '#9C1C1C', means: {zh: 每个村庄的有线喇叭, en: the wired loudspeaker in every village}, source: {zh: 全国的有线喇叭同步转播}}
+    notes:
+      zh: 委员会旗是深红色旗面，中间是两重白色和深红色相间的同心圆，圆心的白盘上是一只深红色的喇叭。白盘取自国旗上托着红太阳的白色圆盘，马索沃利的组织都要带它；一圈圈的圆是从广播山传向全国的声音；喇叭是装在每个村庄和工厂的有线喇叭，太阳节那天全国的喇叭同步转播，每户必须有一名成年人守在旁边。
+      en: The committee's flag is deep red with two rings of white and deep red in the middle and a deep red loudspeaker on the white disc at their centre. The white disc comes from the white disc that holds the red sun on the national flag, which every organisation in Masovoly must carry; the rings are the sound spreading over the country from Broadcasting Hill; the loudspeaker is the wired speaker in every village and factory; on the Sun Festival all of them carry the same broadcast, and every household must keep one adult beside one.
+
+  # ---------------------------------------------------------------- Arazina (div_ht80hm)
+  - id: org_555brs               # 九氏族蓝宝石合作社
+    era: founding
+    pattern: {zh: 原住民合作社旗, en: indigenous co-operative flag}
+    inherits: {from: div_ht80hm, element: colours}
+    flag: {layout: wide_center, colors: ['#C98A2B', '#1F4E9C'], charge: flame, charge_color: '#FFFFFF'}
+    elements:
+      - {part: edges, color: '#C98A2B', means: {zh: 国旗的赭黄，南方的草原, en: "the ochre of the national flag, the southern grassland"}, source: div_ht80hm}
+      - {part: middle, color: '#1F4E9C', means: {zh: 蓝宝石，雨季草原的颜色, en: "the sapphire, the colour of the grassland in the rains"}, source: {zh: 宝石在火光下发出的蓝色}}
+      - {part: charge, charge: flame, color: '#FFFFFF', means: {zh: 国旗上长明的盟约之火, en: the undying council fire of the national flag}, source: div_ht80hm}
+    notes:
+      zh: 合作社旗由三道横条组成：上下两道赭黄色窄条，中间一道宽阔的深蓝色，靠旗杆一侧是一团白色的火焰。深蓝是蓝宝石的颜色，牧民说宝石在火光下发出的蓝色，就是九个氏族的草原在雨季里的颜色；火焰是国旗上长明的盟约之火，每年挖到的最大一颗宝石要先放在火光下照一照，再交给买家；赭黄是南方的草原。
+      en: The co-operative's flag has three bands, narrow ochre above and below and a broad deep blue between, with a white flame towards the hoist. Deep blue is the sapphire; the herders say the blue a stone shows in firelight is the colour of the nine clans' grassland in the rains; the flame is the undying council fire of the national flag, before which the year's largest stone is held up to the light before it goes to the buyer; ochre is the southern grassland.
+
+  # ---------------------------------------------------------------- Varona (div_hxyyfe)
+  - id: org_b6173a               # 瓦罗纳航运商会
+    era: old
+    pattern: {zh: 航运商号旗, en: shipping house flag}
+    flag: {layout: initials, colors: ['#F2F2EA', '#14325C', '#9B1B30'], text: VSC}
+    elements:
+      - {part: field, color: '#F2F2EA', means: {zh: 三大商会商号旗的白底, en: the white field of the three great chambers' house flags}, source: div_hxyyfe}
+      - {part: letters, color: '#14325C', means: {zh: 海, en: the sea}, source: {zh: 瓦罗纳航运商会}}
+      - {part: line, color: '#9B1B30', means: {zh: 商船的帆色, en: the colour of merchant sails}, source: div_hxyyfe}
+    notes:
+      zh: 商会旗是一面白底的商号旗，正中是深蓝色的英文缩写VSC，下面一道深红色横线。瓦罗纳的三大商会都挂白底的商号旗，用一个字母或一件纹章相区分，航运商会用的是缩写；深蓝是海；深红横线是商船的帆色。每年春季海神节几百艘船在港内巡游，排在最前面的永远是航运商会的旗舰。
+      en: The chamber's flag is a white house flag with the English initials VSC in deep blue across the middle over a crimson rule. Varona's three great chambers all fly white house flags, told apart by a letter or a charge, and the Shipping Chamber uses its initials; deep blue is the sea; the crimson rule is the colour of merchant sails. At the spring festival of the sea god, when hundreds of ships parade in the harbour, the Shipping Chamber's flagship always leads.
+
+  - id: org_v5dw4x               # 瓦罗纳船厂与海员工会联合会
+    era: founding
+    pattern: {zh: 海员工会旗, en: seafarers' union flag}
+    flag: {layout: chevron, colors: ['#A31F34', '#FFFFFF', '#14325C'], charge: anchor_rope, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#A31F34', means: {zh: 商船的帆色, en: the colour of merchant sails}, source: div_hxyyfe}
+      - {part: chevron, color: '#FFFFFF', means: {zh: 赛船节上划开的浪, en: the wake of the regatta boats}, source: {zh: 共和国赛船节}}
+      - {part: triangle, color: '#14325C', means: {zh: 会堂所在的旧船坞, en: the old dock that houses the hall}, source: {zh: 一座用旧船坞改成的会堂里}}
+      - {part: charge, charge: anchor_rope, color: '#FFFFFF', means: {zh: 缆绳系在一起的十一个工会, en: the eleven unions bound by one rope}, source: {zh: 由船厂工人、码头工人、海员和港口拖轮船员的十一个工会组成}}
+    notes:
+      zh: 联合会旗是深红色旗面，旗杆一侧一道白色山形条，里面嵌着一块深蓝色三角，旗尾是一只缠着缆绳的白色铁锚。缆绳把十一个工会系在一起：船厂工人、码头工人、海员和拖轮船员；深红是商船的帆色；深蓝三角是会堂所在的旧船坞，白色山形是赛船节上船厂队和海员队划开的浪。
+      en: The federation's flag is crimson with a white chevron at the hoist enclosing a deep blue triangle, and a white anchor wound with rope in the fly. The rope binds together its eleven unions of shipyard workers, dockers, seamen and tug crews; crimson is the colour of merchant sails; the deep blue triangle is the old dock in which the union hall stands, and the white chevron the wake the shipyard and seamen's crews cut at the Republic Regatta.
+
+  # ---------------------------------------------------------------- Samay (div_gebca7)
+  - id: org_fs1spp               # 萨马伊宗教领袖理事会
+    era: founding
+    pattern: {zh: 宗教联合机构旗, en: interfaith council flag}
+    flag: {layout: banner, colors: ['#3D7EA6'], charge: gate, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#3D7EA6', means: {zh: 老港的海, en: the sea of the old harbour}, source: {zh: 萨马伊老港边的一座旧海关楼里}}
+      - {part: charge, charge: gate, color: '#FFFFFF', means: {zh: 各宗教领袖每月碰头的旧海关楼, en: the old customs house where the faiths' leaders met each month}, source: {zh: 各宗教的领袖开始每月在旧海关楼里碰头}}
+    notes:
+      zh: 理事会旗是蓝色旗面，正中是一座白色的门楼，没有别的图案。门楼是老港边那座旧海关楼：大分裂的战乱把难民送到萨马伊时，各宗教的领袖开始每月在这里碰头，一起安排救济，楼的一层至今是教堂、清真寺和佛寺的联合办事处；蓝色是老港的海。三环是国家的标志，理事会不用它。
+      en: The council's flag is blue with a white gatehouse in the middle and nothing else. The gatehouse is the old customs house by the old harbour; when the wars of the Sundering brought refugees to Samay, the leaders of the faiths began to meet there every month to arrange relief, and its ground floor is still the joint office of the church, the mosque and the temple; blue is the sea of the old harbour. The three rings are the state's emblem and the council does not use them.
+
+  - id: org_ewa5t0               # 努西法拉难民法律援助中心
+    era: modern
+    pattern: {zh: 援助机构旗, en: aid organisation's flag}
+    flag: {layout: canton, colors: ['#E67E22', '#FFFFFF', '#1C4E9C'], charge: book_open, charge_color: '#E67E22'}
+    elements:
+      - {part: field, color: '#E67E22', means: {zh: 码头上搭起的帐篷, en: the tents pitched on the quay}, source: {zh: 第一批难民在努西法拉的码头上搭起帐篷}}
+      - {part: canton, color: '#FFFFFF', means: {zh: 门口发的硬纸卡：「你有名字，也有权利」, en: "the card handed out at the door: you have a name, and rights"}, source: {zh: 写着号码的硬纸卡}}
+      - {part: foot, color: '#1C4E9C', means: {zh: 律师每周坐船渡过来的海, en: the sea the lawyers crossed each week by boat}, source: {zh: 几名萨马伊律师每周坐船来营地}}
+      - {part: charge, charge: book_open, color: '#E67E22', means: {zh: 身份登记、庇护申请和出生证明, en: "identity registration, asylum claims and birth certificates"}, source: {zh: 身份登记、庇护申请、家庭团聚和出生证明}}
+    notes:
+      zh: 中心旗是橙色旗面，左上角一块白色方块，里面是一本打开的橙色登记簿，旗脚是一道蓝色横条。登记簿是中心每年替一万多名难民办的身份登记、庇护申请和出生证明；白色方块是每周一门口发的那张硬纸卡，背面写着「你有名字，也有权利」；橙色是第一批难民在码头上搭起的帐篷；蓝色是萨马伊律师当年每周坐船渡过来的海。
+      en: The centre's flag is orange with a white canton holding an open orange register, and a blue stripe along the foot. The register is the identity papers, asylum claims and birth certificates the centre handles for over ten thousand refugees a year; the white canton is the card handed out at the door every Monday, printed on the back "you have a name, and rights"; orange is the tents the first refugees pitched on the quay; blue is the sea the Samay lawyers crossed by boat each week in the early days.
+
+  # ---------------------------------------------------------------- Menavaly, Nusira, Mahavelo, Miraka
+  - id: org_zj0a7j               # 梅纳瓦利国家黄金公司
+    era: occupation
+    pattern: {zh: 军管企业旗, en: military-run company flag}
+    flag: {layout: canton, colors: ['#B8860B', '#4B5320'], charge: eagle, charge_color: '#E9B949'}
+    elements:
+      - {part: field, color: '#B8860B', means: {zh: 黄金，军政府的外汇来源, en: "gold, the junta's source of foreign currency"}, source: {zh: 黄金是军政府最重要的外汇来源}}
+      - {part: canton, color: '#4B5320', means: {zh: 军队，军政府的颜色, en: "the army, the junta's colour"}, source: div_dmf47n}
+      - {part: charge, charge: eagle, color: '#E9B949', means: {zh: 矿工安全帽上漆的金鹰标志, en: the gold eagle painted on the miners' helmets}, source: {zh: 帽子上漆着公司的金鹰标志}}
+    notes:
+      zh: 公司旗是暗金色旗面，左上角一块橄榄色方块，里面是一只金色的鹰。暗金是黄金，军政府最重要的外汇来源；橄榄色是军队，公司由国家拯救委员会直接控制，经理都是现役或退役军官，所以军队的方块压在金色旗面的角上；金鹰是公司的标志，阅兵时矿工方队的安全帽上都漆着它。
+      en: The company's flag is dark gold with an olive canton holding a gold eagle. Dark gold is gold, the junta's chief source of foreign currency; olive is the army, for the company is run directly by the National Salvation Committee and its managers are serving or retired officers, so the army's square sits in the corner of the gold field; the gold eagle is the company's emblem, painted on the helmets of the miners' column at the parade.
+
+  - id: org_3vhgz0               # 努西拉国家石油公司
+    era: logo
+    pattern: {zh: 王室企业商号旗, en: royal company's house flag}
+    flag: {layout: chief, colors: ['#8C1C3A', '#F4F0E6', '#1A1A1A'], charge: derrick, charge_color: '#F4F0E6', charge_in: ground}
+    elements:
+      - {part: field, color: '#8C1C3A', means: {zh: 苏丹的王袍, en: the Sultan's robe}, source: div_38z2mg}
+      - {part: chief, color: '#F4F0E6', means: {zh: 西岛马卡拉的补给基地和港口, en: the supply base and port of Makala on the west island}, source: {zh: 西岛马卡拉的油气补给基地}}
+      - {part: line, color: '#1A1A1A', means: {zh: 海底的石油, en: the oil under the sea}, source: {zh: 群岛近海的全部油气田}}
+      - {part: charge, charge: derrick, color: '#F4F0E6', means: {zh: 群岛近海的油气田, en: the offshore oil and gas fields}, source: {zh: 群岛近海的全部油气田}}
+    notes:
+      zh: 公司旗是深莓红色旗面，上方一道奶白色的宽条，宽条下缘一道黑线，旗面中间是一座奶白色的井架。深莓红是苏丹的王袍，公司由王室成员和苏丹的近亲把持；奶白宽条是西岛马卡拉的补给基地和港口，黑线是海底的石油；井架是公司经营的群岛近海全部油气田。国旗的锯齿条和新月留给国家，旗上不用。
+      en: The company's flag is deep berry red with a cream chief edged below by a black line, and a cream derrick in the middle of the field. Berry red is the Sultan's robe, for the company is held by the royal family and the Sultan's close kin; the cream chief is the supply base and port of Makala on the west island, the black line the oil beneath the sea; the derrick is all the offshore oil and gas fields the company works. The serrated band and the crescent of the national flag are kept for the state and are not used.
+
+  - id: org_cc6xdy               # 马哈维洛码头工人工会
+    era: founding
+    pattern: {zh: 码头工会旗, en: dockworkers' union flag}
+    flag: {layout: chief, colors: ['#C8102E', '#1A2A5A', '#FFFFFF'], charge: anchor, charge_color: '#FFFFFF', charge_in: ground}
+    elements:
+      - {part: field, color: '#C8102E', means: {zh: 劳工运动，工会是劳工联合会的骨干, en: the labour movement; the union is the backbone of the Labour Federation}, source: {zh: 工会是劳工联合会的骨干}}
+      - {part: chief, color: '#1A2A5A', means: {zh: 港务局和航运公司商号旗的颜色, en: the colour of the harbour board's and shipping lines' house flags}, source: div_3w5wwh}
+      - {part: line, color: '#FFFFFF', means: {zh: 会所楼顶的牌子, en: the sign on the union house roof}, source: {zh: 港口开了三十年，我们也干了三十年}}
+      - {part: charge, charge: anchor, color: '#FFFFFF', means: {zh: 港口, en: the port}, source: div_3w5wwh}
+    notes:
+      zh: 工会旗是红色旗面，上方一道深蓝色宽条，下缘一道白线，红色旗面正中是一只白色的铁锚。深蓝是港务局和船公司商号旗的颜色，工会说自己是在别人的球场上踢球；白线是会所楼顶那块牌子：「港口开了三十年，我们也干了三十年」；铁锚是港口；红色是劳工运动，工会三十多年没有发动过全港罢工，却多次以放慢作业迫使码头公司让步。
+      en: The union's flag is red with a deep blue chief edged below with a white line and a white anchor in the middle of the red. Deep blue is the colour of the harbour board's and the shipping lines' house flags, and the union says it plays on someone else's pitch; the white line is the sign on the union house roof, "the port has worked thirty years, and so have we"; the anchor is the port; red is the labour movement, for in thirty-odd years the union has never called a port-wide strike but has often won by slowing the work down.
+
+  - id: org_60rfhk               # 米拉卡海上搜救志愿协会
+    era: founding
+    pattern: {zh: 救生艇协会旗, en: lifeboat society flag}
+    flag: {layout: quartered, colors: ['#F39C12', '#1B3A5C', '#1B3A5C', '#F39C12', '#FFFFFF'], charge: boat, charge_color: '#1B3A5C'}
+    elements:
+      - {part: first and fourth quarters, color: '#F39C12', means: {zh: 协会的橙色救生艇, en: the society's orange lifeboats}, source: {zh: 协会的橙色救生艇}}
+      - {part: second and third quarters, color: '#1B3A5C', means: {zh: 救生艇负责的近岸和礁石区, en: the inshore waters and reefs the lifeboats cover}, source: {zh: 协会的救生艇负责近岸和礁石区}}
+      - {part: disc, color: '#FFFFFF', means: {zh: 老港灯塔的光，总部在灯塔旁, en: "the light of the old harbour lighthouse, beside which the society has its base"}, source: {zh: 米拉卡老港的灯塔旁}}
+      - {part: charge, charge: boat, color: '#1B3A5C', means: {zh: 协会最早那艘划桨救生艇, en: the society's first rowing lifeboat}, source: {zh: 最初只有米拉卡老港的一艘划桨救生艇}}
+    notes:
+      zh: 协会旗分成四块，左上和右下是橙色，右上和左下是深蓝色，中间一个白色圆盘，盘上是一条深蓝色的小艇。橙色是协会的救生艇，国王生日的海上阅舰上它们排在海军巡逻舰后面；深蓝是救生艇负责的近岸和礁石区；白盘是老港灯塔的光，协会总部就在灯塔旁；小艇是协会最早的那艘划桨救生艇。
+      en: The society's flag is quartered, orange in the upper hoist and lower fly and deep blue in the others, with a white disc in the middle bearing a deep blue boat. Orange is the society's lifeboats, which follow the navy's patrol ships at the King's Birthday review; deep blue is the inshore waters and reefs they cover; the white disc is the light of the old harbour lighthouse, beside which the society has its base; the boat is the society's first rowing lifeboat.
+
+  # ---------------------------------------------------------------- Jabaliya, the Archangel, the Sun Realm
+  - id: org_s62xa5               # 山谷部落护村联盟
+    era: revolution
+    pattern: {zh: 部落自卫武装旗, en: tribal self-defence flag}
+    flag: {layout: hoist, colors: ['#8D6E63', '#2E7D32', '#F2E8D5', '#2E7D32'], charge: ram_head, charge_color: '#F2E8D5'}
+    elements:
+      - {part: triangle, color: '#8D6E63', means: {zh: 贾巴勒的山, en: the Jabal mountains}, source: {zh: 贾巴勒以东和以南的山谷}}
+      - {part: outer stripes, color: '#2E7D32', means: {zh: 山谷里农夫的田地和牧场, en: the fields and pastures of the valley farmers}, source: {zh: 多是牧羊人和农夫}}
+      - {part: middle stripe, color: '#F2E8D5', means: {zh: 羊群, en: the flocks}, source: {zh: 山顶的牧羊人把羊群赶到某一面山坡上}}
+      - {part: charge, charge: ram_head, color: '#F2E8D5', means: {zh: 领着羊群报信的头羊, en: the lead ram whose flock carries the warning}, source: {zh: 山顶的牧羊人把羊群赶到某一面山坡上}}
+    notes:
+      zh: 联盟的旗是绿、奶白、绿三道横条，靠旗杆一侧是一个褐色三角，三角里是一颗奶白色的公羊头。褐色是贾巴勒的山，绿色是山谷里的田地和牧场，奶白是羊群；公羊头是领着羊群的头羊：山顶的牧羊人把羊群赶到哪一面山坡，邻村的人就知道今晚会不会有武装人员来。这面旗从不在村里挂出，只在与外界会面时展开。
+      en: The league's flag has three stripes of green, cream and green, with a brown triangle at the hoist bearing a cream ram's head. Brown is the Jabal mountains, green the fields and pastures of the valleys, cream the flocks; the ram is the lead ram, for which slope the shepherds on the summit drive their flock to tells the next village whether armed men are coming that night. The flag is never flown in the villages, only unfurled at meetings with outsiders.
+
+  - id: org_g06r36               # 守夜教会
+    era: revolution
+    pattern: {zh: 国家教会旗, en: state church flag}
+    inherits: {from: div_q7nhd9, element: colours}
+    flag: {layout: banner, colors: ['#4A2463', '#111111'], division: bordure, charge: bell, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#4A2463', means: {zh: 忏悔与哀悼的礼仪色, en: the liturgical colour of penance and mourning}, source: div_q7nhd9}
+      - {part: border, color: '#111111', means: {zh: 国旗的黑边，对殉道者的哀悼, en: "the black border of the national flag, mourning for the martyrs"}, source: div_q7nhd9}
+      - {part: charge, charge: bell, color: '#FFFFFF', means: {zh: 每念一个亡名就敲一下的钟, en: the bell struck once for every death-name read}, source: {zh: 每念一个名字，钟楼就敲一下钟}}
+    notes:
+      zh: 教会旗是紫色旗面，四周一道黑色的宽边，正中是一口白色的钟。紫色是忏悔与哀悼的礼仪色，也是军团员衬衫的颜色；黑边取自国旗，是对殉道者的哀悼；钟是殉道者大殡日夜里地宫旁的钟楼，司祭每念出一个亡名，钟楼就敲一下，往往要敲到天亮。
+      en: The church's flag is purple with a broad black border and a white bell in the middle. Purple is the liturgical colour of penance and mourning and the colour of the legionaries' shirts; the black border comes from the national flag, mourning for the martyrs; the bell is the bell tower by the crypt on the night of the Great Funeral of the Martyrs, struck once for each death-name the priests read, often until dawn.
+
+  - id: org_xtzazq               # 太阳神庙祭司团
+    era: founding
+    pattern: {zh: 神庙旗, en: temple banner}
+    flag: {layout: sunburst, colors: ['#E0A100', '#9E1B32', '#F6D365'], count: 32, charge: knot, charge_color: '#9E1B32'}
+    elements:
+      - {part: field, color: '#E0A100', means: {zh: 太阳的金色，只用于国旗和神庙, en: "the sun's gold, for the flag and the temple only"}, source: div_zybzvt}
+      - {part: rays, color: '#9E1B32', means: {zh: 太阳之子的日裔王族, en: the solar royal line of the Son of the Sun}, source: div_zybzvt}
+      - {part: disc, color: '#F6D365', means: {zh: 冬至取火的金镜, en: the gold mirror that takes fire at the winter solstice}, source: {zh: 大祭司在日之广场举起金镜}}
+      - {part: charge, charge: knot, color: '#9E1B32', means: {zh: 祭司学堂教的结绳记账, en: the knotted-cord records taught in the priests' school}, source: {zh: 结绳记账}}
+    notes:
+      zh: 祭司团旗是金色旗面，十六道深红色的光芒从中间向外放射，中央一个浅金色圆盘，盘上是一个深红色的绳结。十六道光芒是国旗上的太阳，它只用于国旗和神庙；浅金圆盘是冬至那天大祭司在日之广场举起、从第一缕阳光中取火的金镜；绳结是祭司学堂教的结绳记账，大祭司年轻时当过二十年结绳官；深红是太阳之子的王族。
+      en: The priesthood's flag is gold with sixteen deep red rays spreading from the middle and a pale gold disc at the centre bearing a deep red knot. The sixteen rays are the sun of the national flag, used only on that flag and by the temple; the pale gold disc is the gold mirror the high priest raises in the Square of the Sun at the winter solstice to take fire from the first ray of light; the knot is the knotted-cord accounts taught in the priests' school, where the high priest himself kept cords for twenty years; deep red is the royal line of the Son of the Sun.
+
+  # ---------------------------------------------------------------- Ambovy, Lohavato, Isoka, Inara, Saraka, Ivalo, Ambaro
+  - id: org_1ytbxz               # 安博维香草出口联合会
+    era: logo
+    pattern: {zh: 行业卡特尔会旗, en: trade cartel's flag}
+    inherits: {from: div_sh6pkn, element: colours}
+    flag: {layout: chief_stars, colors: ['#2E7D32', '#1B4F9C'], count: 3, charge: vine, charge_color: '#F6F1E1'}
+    elements:
+      - {part: field, color: '#2E7D32', means: {zh: 国旗的香草绿, en: the vanilla green of the national flag}, source: div_sh6pkn}
+      - {part: chief, color: '#1B4F9C', means: {zh: 国旗的蓝, en: the blue of the national flag}, source: div_sh6pkn}
+      - {part: stars and charge, color: '#F6F1E1', means: {zh: 三颗星是把持理事会的三个大家族, en: the three stars are the three families that hold the board}, source: {zh: 三个最大的家族逐渐控制了联合会的理事会}}
+      - {part: charge, charge: vine, color: '#F6F1E1', means: {zh: 香草藤，香草节的香草荚拱门, en: "the vanilla vine, the arch of pods at the Vanilla Festival"}, source: {zh: 用香草荚编成的拱门}}
+    notes:
+      zh: 联合会旗是绿色旗面，上方一道蓝色宽条，条上三颗米白色的星，绿色旗面中间是一株米白色的香草藤。绿色和蓝色取自国旗；香草花留给国家，联合会只画藤，每年香草节它在首都主街搭起用香草荚编成的拱门；三颗星是把持理事会的三个大家族，国际观察者说联合会是「三家族」卡特尔的合法门面。
+      en: The union's flag is green with a blue chief bearing three off-white stars and an off-white vanilla vine in the middle of the green. Green and blue come from the national flag; the vanilla flower is kept for the state, so the union draws only the vine, and every Vanilla Festival it builds an arch of vanilla pods over the capital's main street; the three stars are the three great families that hold its board, and foreign observers call the union the legal front of the "three families" cartel.
+
+  - id: org_8z3rf4               # 洛哈瓦托王家广播电台
+    era: logo
+    pattern: {zh: 王家广播电台标志旗, en: royal radio's logo flag}
+    flag: {layout: horizon, colors: ['#D98A00', '#8E1B1B', '#F5E6C4'], edge: ridge, charge: bell, charge_color: '#F5E6C4'}
+    elements:
+      - {part: sky, color: '#D98A00', means: {zh: 国旗的藏红花色，僧袍, en: "the saffron of the national flag, the monks' robes"}, source: div_gd73a5}
+      - {part: cliff, color: '#8E1B1B', means: {zh: 王室；发射塔所在的法拉纳断崖, en: the royal house; the Farana cliff that carries the mast}, source: {zh: 发射塔建在法拉纳断崖顶上}}
+      - {part: charge, charge: bell, color: '#F5E6C4', means: {zh: 每天清晨播出的断崖寺院晨钟, en: the morning bell of the cliff monastery broadcast at dawn}, source: {zh: 断崖寺院的晨钟}}
+    notes:
+      zh: 电台旗是藏红花色的天空下一道深红色的断崖，天空中挂着一口米黄色的钟。断崖是都城背后的法拉纳断崖，电台的发射塔就建在崖顶，信号能传到王国的每一个山谷；深红是王室，电台从大分裂起归王室所有；藏红花色是僧袍；钟是每天清晨五点半电台准时播出的断崖寺院晨钟。
+      en: The radio's flag is a deep red cliff under a saffron sky, with a pale yellow bell hanging in the sky. The cliff is the Farana cliff behind the capital, on whose top stands the radio's mast, reaching every valley of the kingdom; deep red is the royal house, which has owned the radio since the Sundering; saffron is the monks' robes; the bell is the morning bell of the cliff monastery, which the radio broadcasts at half past five every morning.
+
+  - id: org_7kvt4t               # 拉诺瓦人民解放军第三纵队
+    era: revolution
+    pattern: {zh: 游击队番号旗, en: guerrilla unit flag}
+    inherits: {from: div_9w60j4, element: colours}
+    flag: {layout: wordmark, colors: ['#7B241C', '#1B1B1B', '#F6C343'], text: RPLA-3, charge: hoe_rifle, charge_color: '#F6C343'}
+    elements:
+      - {part: field, color: '#7B241C', means: {zh: 人民战争的红, en: the red of the people's war}, source: div_9w60j4}
+      - {part: band, color: '#1B1B1B', means: {zh: 部队番号旗的黑，红黑是游击队的颜色, en: the black of unit flags; red and black are the guerrilla colours}, source: div_9w60j4}
+      - {part: letters and charge, color: '#F6C343', means: {zh: 解放区旗的金, en: the gold of the liberated zone's flag}, source: div_9w60j4}
+      - {part: charge, charge: hoe_rifle, color: '#F6C343', means: {zh: 农民拿起武器, en: peasants taking up arms}, source: div_9w60j4}
+    notes:
+      zh: 纵队旗是暗红色旗面，上方是金色的锄头和步枪，旗脚一道黑色宽条，上面用金色写着解放军的英文简称和番号「RPLA-3」。暗红、金色和锄头步枪取自解放区的旗；红黑两色、简称和番号是解放区部队旗的惯例；第三纵队是游击队里最大的一支，以卡里周围的山洞为据点，近年成了解放区里主张谈判的一派。
+      en: The column's flag is dark red with a gold hoe and rifle above and a black band along the foot bearing the army's English initials and number, RPLA-3, in gold. Dark red, gold and the hoe and rifle come from the flag of the liberated zone; red and black, initials and a number are the custom of the zone's unit flags; the Third Column is the largest of the guerrilla columns, based in the caves around Kari, and has lately become the faction in the zone that favours negotiation.
+
+  - id: org_5gjmgv               # 潟湖与珊瑚礁守护会
+    era: modern
+    pattern: {zh: 环保团体会旗, en: conservation society flag}
+    flag: {layout: wavy_bars, colors: ['#1A8FA0', '#FFFFFF', '#E8735A'], count: 3, charge: fish, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1A8FA0', means: {zh: 国旗的潟湖青, en: the lagoon teal of the national flag}, source: div_4nnakk}
+      - {part: white bars, color: '#FFFFFF', means: {zh: 观测点放下的白色瓷砖, en: the white tiles laid at the observation points}, source: {zh: 放下一块刻着日期的白色瓷砖}}
+      - {part: coral bars, color: '#E8735A', means: {zh: 瓷砖上长出的活珊瑚, en: the living coral that grows on the tiles}, source: {zh: 瓷砖上长出了多少珊瑚}}
+      - {part: charge, charge: fish, color: '#FFFFFF', means: {zh: 每月记录的鱼群, en: the fish counted every month}, source: {zh: 鱼群的数量}}
+    notes:
+      zh: 守护会旗是潟湖青色旗面，下半部三道白色和珊瑚色相间的波浪，上方是一条白色的鱼。潟湖青是群岛四周的潟湖；珊瑚色是活着的珊瑚，白色是观测员每月放进礁石里、一年后再潜下去看长出多少珊瑚的瓷砖；鱼是观测员每月记录的鱼群数量。宝贝贝壳只属于国旗和母亲议会，旗上不画。
+      en: The society's flag is lagoon teal with three wavy bars of white and coral across the lower half and a white fish above. Lagoon teal is the lagoons around the isles; coral is living coral, and white the tiles the observers lay on the reef each month and dive to a year later to see how much coral has grown; the fish is the fish the observers count every month. The cowrie belongs to the national flag and the Mothers' Council, and is not on the flag.
+
+  - id: org_67szwe               # 萨拉卡海角娱乐公司
+    era: logo
+    pattern: {zh: 娱乐公司标志旗, en: leisure company's logo flag}
+    flag: {layout: checky, colors: ['#7B1E3A', '#111111'], charge: wheel, charge_color: '#D4AF37'}
+    elements:
+      - {part: wine squares and disc, color: '#7B1E3A', means: {zh: 萨拉卡大奖赛终点的方格旗, en: the chequered flag at the finish of the Saraka Grand Prix}, source: {zh: 萨拉卡大奖赛}}
+      - {part: black squares, color: '#111111', means: {zh: 萨拉卡大奖赛终点的方格旗, en: the chequered flag at the finish of the Saraka Grand Prix}, source: {zh: 萨拉卡大奖赛}}
+      - {part: charge, charge: wheel, color: '#D4AF37', means: {zh: 冠军在赌场大厅转的轮盘, en: the roulette wheel the winner spins in the casino hall}, source: {zh: 冠军要在赌场的大厅里转一次轮盘}}
+    notes:
+      zh: 公司旗铺满酒红色和黑色相间的方格，正中一个酒红色圆盘，盘上是一只金色的轮盘。方格是公司每年夏天举办的萨拉卡大奖赛终点挥动的方格旗，赛车从公司的酒店门口呼啸而过；轮盘是大赌场，比赛结束那晚冠军要在大厅里转一次轮盘，押上的筹码全部捐给慈善基金。联合标志和筹码是公国的，旗上不用。
+      en: The company's flag is chequered all over in wine red and black, with a wine-red disc in the middle bearing a gold roulette wheel. The chequers are the chequered flag waved at the finish of the Saraka Grand Prix, which the company stages every summer, the cars roaring past its hotels; the wheel is the great casino, where on the night after the race the winner spins the wheel once and the stake goes to charity. The union mark and the chip belong to the principality and are not used.
+
+  - id: org_w5h3k3               # 东海岸码头与纺织工人联合会
+    era: revolution
+    pattern: {zh: 工团主义工会旗, en: syndicalist union flag}
+    flag: {layout: split_disc, colors: ['#9E2A22', '#1A1A1A'], charge: anchor, charge_color: '#F2E3C6'}
+    elements:
+      - {part: red half, color: '#9E2A22', means: {zh: 工人议会的团结, en: the solidarity of the workers' councils}, source: div_0cazhp}
+      - {part: black half, color: '#1A1A1A', means: {zh: 对一切统治的拒绝, en: the refusal of all rule}, source: div_0cazhp}
+      - {part: charge, charge: anchor, color: '#F2E3C6', means: {zh: 法尼里的码头和会员原来的泊位, en: the docks of Faniri and the members' old berths}, source: {zh: 按旧的码头编号报出自己原来的泊位}}
+    notes:
+      zh: 联合会旗左右分成红黑两半，中间一个圆盘也一分为二，左黑右红，与旗面颜色相反，盘上是一只米色的铁锚。红黑是工团运动的颜色，联合会不用任何国家标志；圆盘一半在内陆、一半留在被占的海边；铁锚是法尼里的码头，每个星期日早上会员们按旧的码头编号报出自己原来的泊位，再一起朝东方的断崖望一会儿。
+      en: The federation's flag is divided upright into red and black, with a disc in the middle also divided, black and red, counterchanged, bearing a beige anchor. Red and black are the colours of syndicalism, and the federation uses no state symbol; the disc is half inland and half left on the occupied coast; the anchor is the docks of Faniri, where every Sunday morning the members call out the numbers of their old berths and then look together for a while towards the cliffs in the east.
+
+  - id: org_5h0fny               # 全岛排雷行动联盟
+    era: modern
+    pattern: {zh: 人道排雷组织旗, en: humanitarian mine action flag}
+    flag: {layout: hoist, colors: ['#C0392B', '#E3B505'], charge: check, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#E3B505', means: {zh: 清理完毕后插下的黄色木桩连成的线, en: the line of yellow stakes set at the edge of cleared land}, source: {zh: 这样的黄桩已经连成了一条线}}
+      - {part: triangle, color: '#C0392B', means: {zh: 雷区的警告, en: the minefield warning}, source: {zh: 埋设雷区}}
+      - {part: charge, charge: check, color: '#FFFFFF', means: {zh: 清理完毕，请老人第一个走进去, en: "cleared, and an elder invited to walk in first"}, source: {zh: 请当地的一位老人第一个走进去}}
+    notes:
+      zh: 联盟旗是黄色旗面，旗杆一侧一个红色三角，三角里是一个白色的勾。黄色是排雷员清理完一块地后在地边插下的黄色木桩，在高原北缘的一些村子里，这样的黄桩已经连成了一条线；红色三角是雷区的警告牌；白勾表示这块地已经清理完毕，可以请当地的一位老人第一个走进去。旗上没有任何国家的颜色，联盟只在交战双方都同意的地方排雷。
+      en: The coalition's flag is yellow with a red triangle at the hoist bearing a white tick. Yellow is the yellow-painted stakes the deminers drive in at the edge of each piece of cleared land, which in some villages of the highland rim already run in a line; the red triangle is the minefield warning sign; the tick says the land is cleared and a local elder can be asked to walk in first. The flag carries no state's colours, for the coalition clears mines only where both sides agree.

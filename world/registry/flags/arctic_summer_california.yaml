@@ -1,0 +1,584 @@
+# Flag design records (M201): arctic_summer_california. Each record carries the flag and its notes (they replace the
+# entity's own flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+#
+# Arctic Ocean Territory (family tavrunaq): the horizon flag after the capital (night sky over ice or sea, a red thing
+# people made on the skyline); the stepped-diamond border of the Tavrulit flag for the old Tavrunaq settlements of the
+# tundra and the river basin; geometric flags that keep a horizon for the data-centre town and the financial zone;
+# a free state's flag of its own. Colours: night blue, aurora green (a flat band, never a gradient), white, ice white, red.
+# Everlong Summer Islands (family ivuran): the old kingdom's flag (crimson over a second colour, a thin stripe, a disc
+# with the town's device) for the old towns; the seal for Sarunnam alone; the sun canton for the industrial and port
+# cities; crimson and gold for the capital; the Evutola Commune and Kilanu by their charters.
+# California (family usa, parody): seals on blue for the mission towns, the state flag in the canton for the gold-rush
+# and railway towns, logo flags with letters for the company towns, and a few genuinely good flags in every layer.
+flags:
+  # ================================================================ Arctic Ocean Territory (div_hpmerr)
+  - id: div_8besy9               # 努卡塔克市 Nuqattaaq, the capital
+    era: administrative
+    pattern: {zh: 地平线旗（天空在上、冰原在下，地平线上立一件本城之物）, en: "Horizon flag (sky above, ice below, a thing of the city on the skyline)"}
+    inherits: {from: div_hpmerr, element: colours}
+    flag: {layout: horizon, colors: ['#0B1A36', '#F4F8FB'], edge: fjord, charge: frame_drum, charge_color: '#C8102E', charge_in: horizon}
+    elements:
+      - {part: sky, color: '#0B1A36', means: {zh: 极夜的天空，取自领地旗的夜空, en: "The sky of the polar night, from the territory flag"}, source: div_hpmerr}
+      - {part: ground, color: '#F4F8FB', means: {zh: 冰原；中间分开的两道岬角夹出城市起家的峡湾口, en: The ice; the two headlands parting in the middle frame the fjord mouth where the city began}, source: {zh: 峡湾口西岸的一处渔港}}
+      - {part: charge, charge: frame_drum, color: '#C8102E', means: {zh: 港口里的皮鼓，「极光在天上，鼓声在港里」；红色是人和人的作为, en: 'The drum in the harbour, "the aurora in the sky, the drum in the port"; red stands for people and what they make'}, source: {zh: 鼓声在港里}}
+    notes:
+      zh: 上半是极夜的夜空，下半是白色冰原，冰原在中间分开，两道岬角夹出一个峡湾口，口上是一面红色皮鼓。努卡塔克最早是峡湾口西岸的一处渔港，老人常说「极光在天上，鼓声在港里」，天再黑，港口也有人气；红色按领地的规矩代表人和人的作为。北冰洋各市的地平线旗都以这面首府旗为范本。
+      en: 'The night sky of the polar night above and white ice below, parted in the middle where two headlands frame a fjord mouth, with a red drum over it. Nuqattaaq began as a fishing port on the west shore of the fjord mouth, and the old people say "the aurora in the sky, the drum in the port": however dark it gets, the harbour is alive. Red, by the territory''s rule, stands for people and what they make. The horizon flags of the Arctic cities all follow this flag of the capital.'
+
+  - id: div_nbf1bw               # 萨尔瓦克市 Saarvaq
+    era: old
+    pattern: {zh: 地平线旗（海上的地平线）, en: Horizon flag (a horizon at sea)}
+    inherits: {from: div_hpmerr, element: colours}
+    flag: {layout: horizon, colors: ['#0B1A36', '#F4F8FB', '#0B1A36'], edge: waves, charge: kayak, charge_color: '#C8102E', charge_in: horizon}
+    elements:
+      - {part: sky, color: '#0B1A36', means: {zh: 极夜的天空；也是海面上的一道浪线, en: The sky of the polar night; also the wave line on the sea}, source: div_hpmerr}
+      - {part: sea, color: '#F4F8FB', means: {zh: 萨尔苏瓦峡湾口终年不冻的海, en: "The sea at the mouth of the Saarsuva fjord, open all year"}, source: {zh: 暖流让港口终年不冻}}
+      - {part: charge, charge: kayak, color: '#C8102E', means: {zh: 皮划艇，靠海吃饭的城市最早的出海方式；红色是人的作为, en: 'The kayak, the oldest way to sea for a city that lives off the sea; red is what people make'}, source: {zh: 靠海吃饭的传统一直没变}}
+    notes:
+      zh: 上半是极夜的夜空，下半是白色的海面，海面翻起一道道波浪，浪线上划着一只红色皮划艇。萨尔瓦克从萨尔苏瓦峡湾口的渔港发展起来，靠海吃饭的传统一直没变，皮划艇是塔夫鲁纳克人最古老的出海方式，红色是人和人的作为。每年夏天的皮划艇节，划手们都以这面旗为终点线。
+      en: The night sky above and the white sea below, rising in waves, with a red kayak on the wave line. Saarvaq grew from the fishing port at the mouth of the Saarsuva fjord and still lives off the sea; the kayak is the oldest Tavrunaq way to sea, and red stands for people and what they make. Every summer the paddlers of the kayak festival race to this flag as their finishing line.
+
+  - id: div_8c2skk               # 塔夫鲁利特原住民自治区 Tavrulit Indigenous Autonomous Region
+    era: old
+    pattern: {zh: 民族旗（旗杆一侧的民族纹样滚边）, en: A people's national flag with a patterned border at the hoist}
+    flag: {layout: border, colors: ['#8E3B24', '#1A1A1A', '#F4EFE2'], charge: frame_drum, charge_color: '#E9B949'}
+    elements:
+      - {part: field, color: '#8E3B24', means: {zh: 赭红，苔原海岸岩雕的颜料, en: "Ochre, the pigment of the rock carvings on the tundra coast"}, source: {zh: 海岸上留有岩雕}}
+      - {part: border band, color: '#1A1A1A', means: {zh: 塔夫鲁纳克滚边的黑底, en: The black ground of the Tavrunaq border}, source: {zh: 各领地塔夫鲁纳克城镇的旗都以这面区旗为本}}
+      - {part: border pattern, color: '#F4EFE2', means: {zh: 滚边上的阶梯菱形，各领地塔夫鲁纳克城镇的旗都借用它, en: "The stepped diamonds of the border, which Tavrunaq towns in every territory borrow"}, source: {zh: 各领地塔夫鲁纳克城镇的旗都以这面区旗为本}}
+      - {part: charge, charge: frame_drum, color: '#E9B949', means: {zh: 手鼓，代代相传的鼓舞与口述史诗, en: 'The frame drum: the drum dances and spoken epics handed down'}, source: {zh: 狗拉雪橇赛、鼓舞、口述史诗和岩雕骨雕代代相传}}
+    notes:
+      zh: 旗杆一侧是黑底米白纹的塔夫鲁纳克滚边，滚边里一列阶梯菱形，其余赭红色旗面上一面金色手鼓。赭红是苔原海岸岩雕的颜料，手鼓代表代代相传的鼓舞与口述史诗，也是长老议事会召集族人时敲响的鼓。各领地塔夫鲁纳克城镇的旗都以这面区旗为本，把同样的滚边放在旗杆一侧，它也被当作塔夫鲁利特人的民族旗。
+      en: A Tavrunaq border of off-white stepped diamonds on black at the hoist, and a gold frame drum on the ochre field. Ochre is the pigment of the rock carvings on the tundra coast; the drum stands for the drum dances and spoken epics handed down the generations, and is the drum the council of elders beats to call the people together. The flags of Tavrunaq towns in every territory are based on this one and put the same border at the hoist; it is also taken as the national flag of the Tavrulit people.
+    exception:
+      zh: 赭红、黑和米白不在领地调色板里：这是塔夫鲁利特人的民族旗，颜色来自岩雕的颜料和滚边纹样，各领地的塔夫鲁纳克城镇都以它为本，所以保留原色。
+      en: Ochre, black and off-white are not on the territory's palette; this is the Tavrulit people's national flag, its colours those of the rock carvings and the border pattern, and Tavrunaq towns in every territory take it as their model, so it keeps them.
+
+  - id: div_dk2gh7               # 基卢克图阿尔原住民自治区 Kiluktuar Indigenous Autonomous Region
+    era: old
+    pattern: {zh: 塔夫鲁纳克滚边旗（旗杆一侧滚边，旗面上一个图案）, en: "Tavrunaq border flag (a border at the hoist, one device on the field)"}
+    inherits: {from: div_8c2skk, element: border}
+    flag: {layout: border, colors: ['#0B1A36', '#C8102E', '#F4F8FB'], charge: river, charge_color: '#F4F8FB'}
+    elements:
+      - {part: field, color: '#0B1A36', means: {zh: 北岸九十九天极夜的天色, en: The sky of the north coast's ninety-nine days of polar night}, source: {zh: 这里的极夜长达九十九天}}
+      - {part: border band, color: '#C8102E', means: {zh: 塔夫鲁利特区旗的滚边，红色是人：河口的人和苔原上的族人是同一个民族, en: 'The border of the Tavrulit flag; red is people: the people of the river mouth and those of the tundra are one people'}, source: div_8c2skk}
+      - {part: border pattern, color: '#F4F8FB', means: {zh: 阶梯菱形, en: The stepped diamonds}, source: div_8c2skk}
+      - {part: charge, charge: river, color: '#F4F8FB', means: {zh: 基卢克图阿尔河，「大河」，冬天封冻成白色, en: 'The Kiluktuar, "the great river", white with ice in winter'}, source: {zh: 基卢克图阿尔在塔夫鲁纳克语里是「大河」}}
+    notes:
+      zh: 旗杆一侧是红底白纹的塔夫鲁纳克滚边，取自塔夫鲁利特区旗，表明这里的人和苔原上的族人是同一个民族；其余的夜色旗面上是三道白色水波，那就是大河。基卢克图阿尔在塔夫鲁纳克语里是「大河」，河面冬天封冻，春末开冰那天被当作新一年的开始。河口的人管这面旗叫「一条河的旗」。
+      en: A Tavrunaq border of white on red at the hoist, taken from the Tavrulit flag to show that the people here and those of the tundra are one people; on the night-coloured field three white wavy lines are the great river. Kiluktuar means "the great river" in Tavrunaq; it freezes in winter, and the day the ice breaks in late spring is taken as the start of a new year. The people of the river mouth call this "the flag of one river".
+
+  - id: div_dfmj5f               # 乌库拉克市 Ukkulaaq
+    era: middle
+    pattern: {zh: 地平线旗（山脊上的炉火）, en: Horizon flag (a furnace fire on the ridge)}
+    inherits: {from: div_hpmerr, element: colours}
+    flag: {layout: horizon, colors: ['#0B1A36', '#F4F8FB'], edge: ridge, charge: flame, charge_color: '#C8102E', charge_in: horizon}
+    elements:
+      - {part: sky, color: '#0B1A36', means: {zh: 极夜的天空, en: The sky of the polar night}, source: div_hpmerr}
+      - {part: ground, color: '#F4F8FB', means: {zh: 峡湾两岸积雪的岩山, en: The snow-covered rock hills on both sides of the fjord}, source: {zh: 长约 57 公里的乌库苏瓦峡湾口}}
+      - {part: charge, charge: flame, color: '#C8102E', means: {zh: 基萨尔维克冶炼厂的炉火，地平线上的人造之物画成红色, en: The furnace of the Kisarvik smelter; what people made on the skyline is red}, source: {zh: 远远望见冶炼厂的光，就知道离家不远了}}
+    notes:
+      zh: 极夜的夜空下是一道白色的山脊，山脊上升起一团红色火焰。火焰是基萨尔维克冶炼厂冶炼内陆镍矿的炉火，按领地的规矩，地平线上的人造之物画成红色；山脊是峡湾两岸积雪的岩山。乌库拉克是一座按班次过日子的城市，人们说，极夜里远远望见冶炼厂的光，就知道离家不远了。
+      en: A white ridge under the night sky of the polar night, with a red flame rising from it. The flame is the furnace of the Kisarvik smelter, which smelts the nickel of the interior; by the territory's rule, what people made on the skyline is drawn in red. The ridge is the snowy rock on both sides of the fjord. Ukkulaaq lives by its shifts, and people say that when you see the smelter's light from far off in the polar night, you know you are nearly home.
+
+  - id: div_djze5f               # 考尔尼克市 Qaurniq
+    era: middle
+    pattern: {zh: 地平线旗的变体（上方一道天空，下方是土地）, en: A variant of the horizon flag (a band of sky over the land)}
+    inherits: {from: div_hpmerr, element: colours}
+    flag: {layout: chief, colors: ['#F4F8FB', '#0B1A36', '#5EF2C2'], charge: mining, charge_color: '#C8102E', charge_in: ground}
+    elements:
+      - {part: field, color: '#F4F8FB', means: {zh: 冰原，也是伊卢克萨特盐湖的盐壳, en: 'The ice, and the salt crust of the Iluksat salt lake'}, source: {zh: 从伊卢考湖的盐湖卤水中提锂}}
+      - {part: chief, color: '#0B1A36', means: {zh: 极夜的天空, en: The sky of the polar night}, source: div_hpmerr}
+      - {part: line, color: '#5EF2C2', means: {zh: 极光，市旗按领地规矩平涂成一道绿线, en: 'The aurora, a flat green line, as the territory''s rule asks of city flags'}, source: div_hpmerr}
+      - {part: charge, charge: mining, color: '#C8102E', means: {zh: 交叉的锤镐，露天钻石矿、镍矿和提锂厂的矿工, en: 'Crossed hammer and pick: the miners of the open-pit diamond mine, the nickel mine and the lithium works'}, source: {zh: 市民管市旗叫「矿工的旗」}}
+    notes:
+      zh: 白色旗面上方是一道夜色的天空，天空下缘镶一条绿色极光，白地上一对交叉的红色锤镐。白色是冰原，也是伊卢克萨特盐湖的盐壳；绿线是平涂成一条的极光；锤镐是露天钻石矿、镍矿和提锂厂的矿工，红色是人的作为。考尔尼克的第二产业占经济一半以上，市民把这面旗叫作「矿工的旗」。
+      en: A band of night sky across the top of a white field, edged below with a green line of aurora, and a red crossed hammer and pick on the white. White is the ice and the salt crust of the Iluksat salt lake; the green line is the aurora laid flat; the hammer and pick are the miners of the open-pit diamond and nickel mines and the lithium works, red for what people make. Industry is more than half of Qaurniq's economy, and its people call this "the miners' flag".
+
+  - id: div_d48kz7               # 西尔米瓦克自由邦 Free State of Sirmivak
+    era: middle
+    pattern: {zh: 自治政体自己的旗（锯齿分界的两色旗）, en: A self-governing body's own flag (two colours parted by an indented line)}
+    inherits: {from: div_hpmerr, element: colours}
+    flag: {layout: dancetty, colors: ['#0B1A36', '#F4F8FB'], count: 5, charge: star_cluster, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper, color: '#0B1A36', means: {zh: 九十九天的极夜，陶瓦尼克天文台观星的季节, en: 'The ninety-nine days of polar night, the observing season of the Tauvanik observatory'}, source: {zh: 陶瓦尼克天文台趁着九十九天的极夜整季观测}}
+      - {part: lower, color: '#F4F8FB', means: {zh: 西尔米冰盖, en: The Sirmi ice sheet}, source: {zh: 西尔米冰盖是世界最大的冰盖}}
+      - {part: indented line, means: {zh: 从冰面上拔起的西尔米峰和它周围的山尖, en: Sirmi Peak and the summits round it rising from the ice}, source: {zh: 从冰面上陡然拔起一千五百多米}}
+      - {part: charge, charge: star_cluster, color: '#FFFFFF', means: {zh: 天文台在极夜里观测的星空, en: The stars the observatory watches through the polar night}, source: {zh: 陶瓦尼克区的天文台和观测站散布在冰盖以东的高地上}}
+    notes:
+      zh: 夜色在上、白色冰盖在下，两者以一道锯齿线分开，夜空里一簇白星。锯齿是从冰面上陡然拔起的西尔米峰和它周围的山尖，白色是世界最大的西尔米冰盖；星簇是陶瓦尼克天文台在九十九天极夜里整季观测的星空。自由邦有自己的邦宪章和议会，按领地的规矩可以用一面不带地平线的旗。
+      en: Night above and the white ice sheet below, parted by an indented line, with a cluster of white stars in the sky. The teeth are Sirmi Peak and the summits round it rising sheer from the ice, and the white is the Sirmi ice sheet, the largest in the world; the stars are the sky the Tauvanik observatory watches all through the ninety-nine days of polar night. The free state has its own charter and assembly and, by the territory's rule, may fly a flag without a horizon.
+
+  - id: div_eqzm0n               # 乌维克萨克市 Uviqsaaq
+    era: middle
+    pattern: {zh: 地平线旗的变体（海上的群岛）, en: A variant of the horizon flag (islands on the sea)}
+    inherits: {from: div_hpmerr, element: colours}
+    flag: {layout: base_wave, colors: ['#0B1A36', '#F4F8FB', '#0B1A36'], charge: isles, charge_color: '#F4F8FB'}
+    elements:
+      - {part: sky, color: '#0B1A36', means: {zh: 极夜的天空；也是海浪之间的深水, en: The sky of the polar night; also the deep water between the waves}, source: div_hpmerr}
+      - {part: waves, color: '#F4F8FB', means: {zh: 远海的海浪，群岛对外只靠的海路, en: 'The waves of the open sea, the sea road that is the islands'' only way out'}, source: {zh: 我们的高速公路是航线和海路}}
+      - {part: charge, charge: isles, color: '#F4F8FB', means: {zh: 乌库乌维特群岛；海岛与冰原同色，都是这片土地, en: 'The Ukkuuvit islands, in the colour of the ice: the land itself'}, source: {zh: 全市都在乌库乌维特群岛上}}
+    notes:
+      zh: 夜色天空下，白色的海浪翻起两道，浪上浮着白色的海岛。全市都在乌库乌维特群岛上，没有通往大陆的公路，本地人说「我们的高速公路是航线和海路」；海岛和冰原同色，都是这片土地，海浪是补给船和渔船往来的海路。风暴一来，船和飞机都停，岛上的人就等。
+      en: White waves rising twice under the night sky, with white islands floating on them. The whole city is on the Ukkuuvit islands, with no road to the mainland; "our motorways are the air routes and the sea lanes," people say. The islands share the colour of the ice, the land itself, and the waves are the sea road of the supply ships and fishing boats. When a storm comes, ships and planes stop, and the islands wait.
+
+  - id: div_aggzhy               # 图利瓦克市 Tullivaq
+    era: new
+    pattern: {zh: 现代几何旗（三道横条，保留地平线）, en: "Modern geometric flag (three bands, keeping a horizon)"}
+    inherits: {from: div_hpmerr, element: colours}
+    flag: {layout: bands, colors: ['#0B1A36', '#5EF2C2', '#F4F8FB'], ratio: [5, 1, 4], charge: snowflake, charge_color: '#FFFFFF', charge_band: 0}
+    elements:
+      - {part: upper band, color: '#0B1A36', means: {zh: 八十多天极夜的天空, en: The sky of more than eighty days of polar night}, source: {zh: 每年有八十多天极夜}}
+      - {part: middle band, color: '#5EF2C2', means: {zh: 极光，平涂成地平线上的一道细条, en: 'The aurora, laid flat as a thin band on the horizon'}, source: div_hpmerr}
+      - {part: lower band, color: '#F4F8FB', means: {zh: 冰原，这片土地, en: 'The ice, the land itself'}, source: div_hpmerr}
+      - {part: charge, charge: snowflake, color: '#FFFFFF', means: {zh: 冷，让数据中心不必另外制冷的极地冷空气, en: 'Cold: the polar air that cools the data centres'}, source: {zh: 市名里的 tulli 在塔夫鲁纳克语里是「冷」}}
+    notes:
+      zh: 三道横条，上为夜色，中为一道细窄的绿色极光，下为白色冰原，夜空里一枚白色雪花。图利瓦克是数据中心与算力的新城，按领地的规矩用几何旗，但保留了一道地平线；市名里的 tulli 就是「冷」，雪花是让数据中心不必另外制冷的极地冷空气，余热再送进全市的游泳馆和温室。市内每一座机房里都挂着这面旗。
+      en: Three bands, night above, a narrow green band of aurora, and white ice below, with a white snowflake in the night sky. Tullivaq is the territory's new town of data centres and computing; by the territory's rule it flies a geometric flag but keeps a horizon. Its name comes from tulli, "cold", and the snowflake is the polar air that cools the data centres, whose waste heat then warms the city's pools and greenhouses. The flag hangs in every server room in the city.
+
+  - id: div_p808br               # 帕卢尔尼克金融特区 Pallurniq Financial Zone
+    era: new
+    pattern: {zh: 现代几何旗（标志式，保留地平线）, en: "Modern geometric flag (logo-like, keeping a horizon)"}
+    inherits: {from: div_hpmerr, element: colours}
+    flag: {layout: arc, colors: ['#0B1A36', '#F4F8FB', '#5EF2C2'], charge: key, charge_color: '#F4F8FB'}
+    elements:
+      - {part: field, color: '#0B1A36', means: {zh: 极夜的天空, en: The sky of the polar night}, source: div_hpmerr}
+      - {part: dome, color: '#F4F8FB', means: {zh: 特区的穹顶, en: The domes of the zone}, source: {zh: 全是塔楼与穹顶}}
+      - {part: line, color: '#5EF2C2', means: {zh: 地平线，画成一道平涂的极光绿线, en: 'The horizon, drawn as a flat line of aurora green'}, source: div_hpmerr}
+      - {part: charge, charge: key, color: '#F4F8FB', means: {zh: 冻土里的保险库，存的是全领地居民的红利；冰白是这片土地, en: 'The vault in the permafrost, holding the dividend of every resident; ice white is the land itself'}, source: {zh: 银行的利润用于领地居民分红}}
+    notes:
+      zh: 夜色旗面上，一座白色半圆穹顶立在一道绿色的地平线上，穹顶里一把白色钥匙。特区全是塔楼与穹顶，暖廊和地下通道把它们连成一体；钥匙是冻土里的保险库，钥匙和穹顶同是冰原的颜色，因为这里的财富属于这片土地：银行的利润按人分给领地居民，远在北岸和苔原上的人家也能分到一份。特区按领地的规矩可以用几何旗，但要保留地平线。
+      en: On a night-coloured field a white half-round dome stands on a green horizon, with a white key inside it. The zone is all towers and domes joined by warm walkways and tunnels; the key is the vault in the permafrost, in the colour of the ice like the dome, for the wealth here belongs to the land; the bank's profits are paid out to the territory's residents, down to the households on the north coast and the tundra. By the territory's rule the zone may fly a geometric flag but keeps a horizon.
+
+  # ================================================================ Everlong Summer Islands Territory (div_nwm019)
+  - id: div_kv6b3e               # 萨伦纳姆市 Sarunnam, the old royal capital
+    era: old
+    pattern: {zh: 印章旗（古王国旧都的王印原样升上旗杆）, en: Seal flag (the royal seal of the old capital raised on the flagpole as it was)}
+    flag: {layout: seal, colors: ['#C8102E', '#F6C343', '#C8102E', '#C8102E'], charge: stupa, charge_color: '#F6C343', legend: art-x-ivuran}
+    elements:
+      - {part: field, color: '#C8102E', means: {zh: 古王国王旗的绯红；印文和印心也是绯红, en: The crimson of the old kingdom's royal banner; the legend and the centre are crimson too}, source: div_nwm019}
+      - {part: seal ring, color: '#F6C343', means: {zh: 王旗的金色, en: The gold of the royal banner}, source: div_nwm019}
+      - {part: charge, charge: stupa, color: '#F6C343', means: {zh: 伊什万塔寺庙群的石构寺塔, en: The stone stupa of the Ishvanta temples}, source: {zh: 城北的伊什万塔寺庙群是世界最大的古代石构寺庙群}}
+    notes:
+      zh: 绯红旗面正中一枚金色圆印，印环上用伊武兰语和英语写着城名，绯红的印心里是一座金色石构寺塔。这是古王国旧都的王印，绯红与金是王旗的两种颜色；寺塔是城北的伊什万塔寺庙群，世界最大的古代石构寺庙群。王国时代王印只盖在诏书上，如今原样挂在领地最大城市的码头和摩天楼上，是长夏群岛最老的一面城市旗。
+      en: A gold seal in the middle of a crimson field, the city's name in Ivuran and English round its ring and a gold stone stupa in its crimson centre. It is the royal seal of the old kingdom's capital, in crimson and gold, the two colours of the royal banner; the stupa is the Ishvanta temples north of the city, the largest group of ancient stone temples in the world. In the kingdom's time the seal was set only on edicts; now it hangs as it was on the quays and towers of the territory's largest city, the oldest city flag of the islands.
+    exception:
+      zh: 印环上有伊武兰语和英语的城名：按领地的规矩，最老的萨伦纳姆保留印章旗，王印是原样升上旗杆的。
+      en: The ring carries the city's name in Ivuran and English; by the territory's rule Sarunnam, the oldest town, keeps its seal, raised on the flagpole as it was.
+
+  - id: div_8hy4nc               # 彭纳拉姆市 Pennaram
+    era: old
+    pattern: {zh: 古王国城镇旗（上下两色加细条，正中圆徽）, en: "Old-kingdom town flag (two bands and a thin stripe, a disc in the middle)"}
+    inherits: {from: family:ivuran, element: disc}
+    flag: {layout: ivuran, colors: ['#C8102E', '#F6C343', '#F6C343', '#FFFFFF'], charge: pepper, charge_color: '#2E7D32', outline: '#F6C343'}
+    elements:
+      - {part: upper band, color: '#C8102E', means: {zh: 古王国王旗的绯红, en: The crimson of the old kingdom's royal banner}, source: div_nwm019}
+      - {part: lower band and stripe, color: '#F6C343', means: {zh: 王旗的金色；彭纳拉姆的旗就是绯红在上、金在下的王旗加圆徽, en: The gold of the royal banner; Pennaram's flag is the crimson-over-gold royal banner with the disc}, source: div_nwm019}
+      - {part: disc, color: '#FFFFFF', means: {zh: 古王国旗正中的圆片, en: The disc at the centre of the old kingdom's flag}, source: div_nwm019}
+      - {part: charge, charge: pepper, color: '#2E7D32', means: {zh: 胡椒藤，背后山地里的香料园；绿色取自山地, en: 'A pepper vine, the spice gardens of the hills behind; the green of the hills'}, source: {zh: 城名在伊武兰语里意为「胡椒之城」}}
+    notes:
+      zh: 上绯红、下金，正中一枚金边白色圆徽，圆徽里是一株绿色胡椒藤。绯红在上、金在下是古王国王旗的两种颜色，古王国的老城都用这种两色加圆徽的旗，彭纳拉姆的这面最接近王旗本身；城名意为「胡椒之城」，胡椒藤是背后山地里的香料园，旧时香料商队从这里翻过山口，把胡椒运往三角洲。
+      en: Crimson over gold with a gold-rimmed white disc in the middle bearing a green pepper vine. Crimson over gold are the two colours of the old kingdom's royal banner; the old kingdom's towns all fly two colours and a disc, and Pennaram's is the nearest to the royal banner itself. The name means "city of pepper"; the vine is the spice gardens in the hills behind, from where the spice caravans once carried pepper over the pass to the delta.
+
+  - id: div_mzhe0m               # 温达坎市 Undakan
+    era: old
+    pattern: {zh: 古王国城镇旗（上下两色加细条，正中圆徽）, en: "Old-kingdom town flag (two bands and a thin stripe, a disc in the middle)"}
+    inherits: {from: family:ivuran, element: disc}
+    flag: {layout: ivuran, colors: ['#C8102E', '#2E7D32', '#F6C343', '#FFFFFF'], charge: terraces, charge_color: '#2E7D32', outline: '#F6C343'}
+    elements:
+      - {part: upper band, color: '#C8102E', means: {zh: 古王国王旗的绯红, en: The crimson of the old kingdom's royal banner}, source: div_nwm019}
+      - {part: lower band, color: '#2E7D32', means: {zh: 山坡上的水稻梯田, en: The rice terraces on the hillsides}, source: {zh: 城名在伊武兰语里意为「台阶之地」}}
+      - {part: stripe, color: '#F6C343', means: {zh: 王旗的金色, en: The gold of the royal banner}, source: div_nwm019}
+      - {part: disc, color: '#FFFFFF', means: {zh: 古王国旗正中的圆片, en: The disc at the centre of the old kingdom's flag}, source: div_nwm019}
+      - {part: charge, charge: terraces, color: '#2E7D32', means: {zh: 层层叠叠的梯田山, en: A hill of terraces}, source: {zh: 全市从河谷一直伸到中脊的最高处}}
+    notes:
+      zh: 上绯红、下梯田绿，中间一道金色细条，正中白色圆徽里是一座绿色的梯田山。温达坎的城名意为「台阶之地」，全市从河谷一直伸到中脊的最高处，山坡上是层层水稻梯田；绯红与金是古王国王旗的颜色，古王国的城镇都按王旗的式样上下两色、中间一个圆徽，圆徽里是本城的图案。
+      en: Crimson over terrace green, parted by a thin gold stripe, with a green hill of terraces in a white disc in the middle. Undakan means "land of steps"; the city reaches from the valley to the highest point of the central ridge, and its slopes are rice terraces. Crimson and gold are the colours of the old kingdom's royal banner, and the old kingdom's towns follow it, two bands and a disc in the middle carrying the town's own device.
+
+  - id: div_11j4xw               # 瓦利凯市 Vallikkai
+    era: old
+    pattern: {zh: 古王国城镇旗（上下两色加细条，正中圆徽）, en: "Old-kingdom town flag (two bands and a thin stripe, a disc in the middle)"}
+    inherits: {from: family:ivuran, element: disc}
+    flag: {layout: ivuran, colors: ['#C8102E', '#1565C0', '#F6C343', '#FFFFFF'], charge: boat, charge_color: '#1565C0', outline: '#F6C343'}
+    elements:
+      - {part: upper band, color: '#C8102E', means: {zh: 古王国王旗的绯红, en: The crimson of the old kingdom's royal banner}, source: div_nwm019}
+      - {part: lower band, color: '#1565C0', means: {zh: 长长的海岸外的大海, en: The sea off the long coast}, source: {zh: 城名在伊武兰语里意为「长长的海岸」}}
+      - {part: stripe, color: '#F6C343', means: {zh: 王旗的金色；也是骑楼街香料仓库里的货, en: The gold of the royal banner; also the goods in the spice warehouses of the arcaded street}, source: {zh: 老城坎纳鲁尔区保留着骑楼街和香料仓库}}
+      - {part: disc, color: '#FFFFFF', means: {zh: 古王国旗正中的圆片, en: The disc at the centre of the old kingdom's flag}, source: div_nwm019}
+      - {part: charge, charge: boat, color: '#1565C0', means: {zh: 扼守东西航线的港口里的帆船, en: A sailing boat of the port that commands the east–west sea lane}, source: {zh: 瓦利凯港扼守东西航线}}
+    notes:
+      zh: 上绯红、下海蓝，中间一道金色细条，正中白色圆徽里是一艘海蓝色的帆船。瓦利凯意为「长长的海岸」，海蓝是城区沿岸展开的那片海，帆船是扼守东西航线的港口；金条是王旗的金色，也是老城骑楼街香料仓库里的货。绯红与金是古王国王旗的颜色，老城都用这种两色夹细条、正中圆徽的旗。
+      en: Crimson over sea blue, parted by a thin gold stripe, with a sea-blue sailing boat in a white disc in the middle. Vallikkai means "the long coast"; the blue is the sea the city spreads along, and the boat is the port that commands the east–west sea lane. The gold stripe is the gold of the royal banner and the goods in the spice warehouses of the old arcaded street. Crimson and gold are the colours of the royal banner, and the old towns fly two bands with a stripe and a disc.
+
+  - id: div_bca7d9               # 纳卢迈市 Nalumai
+    era: old
+    pattern: {zh: 古王国城镇旗（上下两色加细条，正中圆徽）, en: "Old-kingdom town flag (two bands and a thin stripe, a disc in the middle)"}
+    inherits: {from: family:ivuran, element: disc}
+    flag: {layout: ivuran, colors: ['#C8102E', '#E8741E', '#FFFFFF', '#1565C0'], charge: pearl, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper band, color: '#C8102E', means: {zh: 古王国王旗的绯红, en: The crimson of the old kingdom's royal banner}, source: div_nwm019}
+      - {part: lower band, color: '#E8741E', means: {zh: 热带的炎热：纳卢迈旱季有两三个月几乎滴雨不下, en: 'The tropical heat: Nalumai''s dry season has two or three months almost without rain'}, source: {zh: 旱季有两三个月几乎滴雨不下}}
+      - {part: stripe, color: '#FFFFFF', means: {zh: 浪花；古王国城镇的旗里只有纳卢迈用白色细条, en: The surf; Nalumai alone among the old towns has a white stripe}, source: div_nwm019}
+      - {part: disc, color: '#1565C0', means: {zh: 古王国旗的圆片，在这里画成海, en: 'The disc of the old kingdom''s flag, drawn here as the sea'}, source: div_nwm019}
+      - {part: charge, charge: pearl, color: '#FFFFFF', means: {zh: 迈卢阿珍珠贝养殖场的白珍珠, en: The white pearls of the Mailua pearl farms}, source: {zh: 迈卢阿珍珠贝养殖场出产领地有名的白珍珠}}
+    notes:
+      zh: 上绯红、下橙，中间一道白色细条，正中海蓝色圆徽里是一颗白色珍珠。城名意为「浪中的珍珠」，珍珠是迈卢阿区沿海珍珠贝养殖场出产的白珍珠，圆徽画成海，珍珠就在浪中；橙色是热带的炎热，这里旱季有两三个月几乎滴雨不下。古王国城镇的旗里只有纳卢迈用白色细条，那是浪花。
+      en: Crimson over orange, parted by a thin white stripe, with a white pearl in a sea-blue disc in the middle. The name means "pearl in the waves"; the pearl is the white pearl of the Mailua pearl farms, and the disc is drawn as the sea, so the pearl lies in the waves. Orange is the tropical heat, for the dry season here has two or three months almost without rain. Nalumai alone among the old kingdom's towns has a white stripe; it is the surf.
+
+  - id: div_xp7ha2               # 基鲁迈联合邦 Commonwealth of Kirumai
+    era: middle
+    pattern: {zh: 联合邦旗（一圈星代表组成联合邦的各岛）, en: Federation flag (a ring of stars for the member islands)}
+    inherits: {from: div_nwm019, element: colours}
+    flag: {layout: star_ring, colors: ['#1565C0', '#FFFFFF'], count: 6, charge: boat, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1565C0', means: {zh: 环绕群岛的大海, en: The sea round the islands}, source: div_nwm019}
+      - {part: stars, color: '#FFFFFF', means: {zh: 六座岛，「一串挂在海上的珍珠」, en: 'The six islands, "a string of pearls hung on the sea"'}, source: {zh: 岛民说六座岛是一串挂在海上的珍珠}}
+      - {part: charge, charge: boat, color: '#FFFFFF', means: {zh: 几户人家合用的渔船，「船是大家的」, en: 'The fishing boat a few households share: "the boat belongs to everyone"'}, source: {zh: 许多村落仍按伊武兰人的传统划船出海、分享渔获}}
+    notes:
+      zh: 海蓝旗面正中一艘白色渔船，四周围着一圈六颗白星。邦名意为「一串珍珠」，岛民说六座岛是一串挂在海上的珍珠，六颗星就是按盟约结成联合邦的六座岛，每座岛还有自己的岛旗；渔船是村落里几户人家合用的那条船，许多村落仍按伊武兰人的传统划船出海、分享渔获，老话说「船是大家的」。
+      en: 'A white fishing boat in the middle of a sea-blue field, ringed by six white stars. The name means "a string of pearls", and the islanders call their six islands a string of pearls hung on the sea; the six stars are the six islands joined by the covenant, each of which also has its own island flag. The boat is the one a few households of a village share, for many villages still row out and share the catch in the Ivuran way: "the boat belongs to everyone".'
+
+  - id: div_5tgnmz               # 塔卢马兰市 Talumaran
+    era: new
+    pattern: {zh: 旭日方角旗（左上角是领地的朝阳）, en: Sun-canton flag (the territory's rising sun in the canton)}
+    inherits: {from: div_nwm019, element: charge}
+    flag: {layout: sun_canton, colors: ['#1565C0'], charge: anchor, charge_color: '#FFFFFF'}
+    elements:
+      - {part: canton, color: '#C8102E', means: {zh: 领地旗的朝阳，领地设立后兴起的工业和港口城市都把它放在左上角, en: 'The territory flag''s rising sun, which the industrial and port cities that rose after the territory was set up carry in the canton'}, source: div_nwm019}
+      - {part: field, color: '#1565C0', means: {zh: 塔卢马兰湾，领地最大的海湾, en: "Talumaran Bay, the territory's largest"}, source: {zh: 塔卢马兰湾面积约 1630 平方公里}}
+      - {part: charge, charge: anchor, color: '#FFFFFF', means: {zh: 船锚：城名意为「停泊之地」, en: 'An anchor: the name means "the place of mooring"'}, source: {zh: 城名在伊武兰语里意为「停泊之地」}}
+    notes:
+      zh: 长夏新城旗：海蓝旗面，左上角是领地旗上的朝阳，右侧一枚白色船锚。领地设立后靠港口和工业兴起的城市都把领地的朝阳放在左上角，其余旗面用本市产业的颜色。塔卢马兰意为「停泊之地」，湾口外的塔卢努岛挡住外海的风浪，湾内自古是船只避风的锚地，如今这里有船厂、深水港和新能源车厂。
+      en: 'A new town flag of the islands: sea blue, with the territory flag''s rising sun in the canton and a white anchor in the fly. The cities that rose on ports and industry after the territory was set up carry its rising sun in the canton and the colours of their trade on the rest. Talumaran means "the place of mooring"; Talunu Island at the mouth of the bay holds off the open sea, and the calm bay has sheltered ships since early times. Today it has shipyards, a deep-water port and an electric-car works.'
+
+  - id: div_k4tk68               # 洛米兰市 Lomiran
+    era: new
+    pattern: {zh: 竖三色（中间宽的方形，1:2:1）加图案, en: "Upright triband (1:2:1, a square in the middle) with a device"}
+    inherits: {from: div_nwm019, element: colours}
+    flag: {layout: pale, colors: ['#2E7D32', '#F6C343', '#2E7D32'], charge: hornbill, charge_color: '#2E7D32'}
+    elements:
+      - {part: sides, color: '#2E7D32', means: {zh: 绿色取自山地，在这里是领地最大的热带雨林, en: 'The green of the hills, here the territory''s largest rainforest'}, source: {zh: 城名在伊武兰语里意为「森林之地」}}
+      - {part: middle, color: '#F6C343', means: {zh: 古王国王旗的金色, en: The gold of the old kingdom's royal banner}, source: div_nwm019}
+      - {part: charge, charge: hornbill, color: '#2E7D32', means: {zh: 雨林里的犀鸟, en: The hornbill of the rainforest}, source: {zh: 栖息着犀鸟、云豹、长臂猿和上千种兰花}}
+    notes:
+      zh: 两侧是绿色，中间是一块宽阔的金色方形，方形里一只绿色犀鸟。城名意为「森林之地」，绿色是领地最大的热带雨林，国家公园管理区覆盖全市一半的土地；犀鸟栖息在雨林里，是走树冠步道的游客最想见到的鸟；金色取自古王国王旗。洛米兰靠自然保护、旅游和生物医药为生，不是工业城市，所以不用新城的朝阳方角旗。
+      en: Green at both sides and a broad gold square in the middle with a green hornbill. The name means "land of forest"; the green is the territory's largest rainforest, half the city being national park, and the hornbill, which lives in the forest, is the bird every visitor on the canopy walk hopes to see. The gold is the old kingdom's royal banner. Lomiran lives by conservation, tourism and biomedicine, not industry, and so does not fly the sun canton of the new towns.
+
+  - id: div_7z142e               # 乌诺卡里市 Unokari
+    era: new
+    pattern: {zh: 旭日方角旗（左上角是领地的朝阳）, en: Sun-canton flag (the territory's rising sun in the canton)}
+    inherits: {from: div_nwm019, element: charge}
+    flag: {layout: sun_canton, colors: ['#2E7D32'], charge: mining, charge_color: '#FFFFFF'}
+    elements:
+      - {part: canton, color: '#C8102E', means: {zh: 领地旗的朝阳，新兴工业城市放在左上角, en: 'The territory flag''s rising sun, carried in the canton by the new industrial cities'}, source: div_nwm019}
+      - {part: field, color: '#2E7D32', means: {zh: 山地的绿色，矿区边采边复绿, en: 'The green of the hills: the mines are replanted as they are worked'}, source: {zh: 领地要求矿区边采边复绿}}
+      - {part: charge, charge: mining, color: '#FFFFFF', means: {zh: 交叉的锤镐，开采镍和钴的矿工, en: "Crossed hammer and pick, the miners of nickel and cobalt"}, source: {zh: 城名在伊武兰语里意为「矿石的山谷」}}
+    notes:
+      zh: 长夏新城旗：绿色旗面，左上角是领地旗上的朝阳，右侧一对交叉的白色锤镐。城名意为「矿石的山谷」，锤镐是开采镍和钴的矿工；绿色取自山地，领地要求矿区边采边复绿，采过的山坡随即种上原生树种。冶炼厂的工人说，旗上的朝阳照着的是在佩鲁诺炼好、做成电池的镍。
+      en: 'A new town flag of the islands: green, with the territory flag''s rising sun in the canton and a white crossed hammer and pick in the fly. The name means "valley of ore"; the hammer and pick are the miners of nickel and cobalt, and the green is the hills, for the territory has the mines replanted as they are worked, with native trees on every slope that is finished. The smelter workers say the sun on the flag shines on the nickel refined at Peruno and made into batteries.'
+
+  - id: div_khxhrn               # 米雷兰市 Mirelan, the capital
+    era: administrative
+    pattern: {zh: 首府旗（领地色加本市图案）, en: Capital's flag (the territory's colours with a device of its own)}
+    inherits: {from: div_nwm019, element: colours}
+    flag: {layout: offset_disc, colors: ['#C8102E', '#F6C343'], charge: wavy_water, charge_color: '#C8102E'}
+    elements:
+      - {part: field, color: '#C8102E', means: {zh: 领地旗和古王旗的绯红, en: The crimson of the territory flag and the royal banner}, source: div_nwm019}
+      - {part: disc, color: '#F6C343', means: {zh: 长夏的太阳和王旗的金色, en: The sun of the long summer and the gold of the royal banner}, source: div_nwm019}
+      - {part: charge, charge: wavy_water, color: '#C8102E', means: {zh: 翁贝尔哈努湖, en: Lake Ombelhanu}, source: {zh: 翁贝尔哈努湖东南岸}}
+    notes:
+      zh: 绯红旗面上，靠旗杆一侧一枚金色圆盘，盘上是绯红色的水波。米雷兰是领地设立后全新规划的首府，按规矩用领地的绯红和金；圆盘是长夏的太阳，水波是城市所在的翁贝尔哈努湖，湖边的老人说「湖上有云，夏天就长」。它是长夏群岛最年轻的市旗之一。
+      en: A gold disc toward the hoist of a crimson field, with crimson waves on it. Mirelan is the capital planned from scratch after the territory was set up, and by the rule it flies the territory's crimson and gold; the disc is the sun of the long summer and the waves are Lake Ombelhanu, on whose shore the city stands. "Clouds on the lake, a long summer," the old people by the water say. It is one of the youngest city flags of the islands.
+
+  - id: div_6kjc7x               # 埃武托拉公社 Evutola Commune
+    era: modern
+    pattern: {zh: 公社旗（依宪章不放图案）, en: "Commune flag (no device, by its charter)"}
+    inherits: {from: family:ivuran, element: disc}
+    flag: {layout: rings, colors: ['#C8102E', '#FFFFFF', '#C8102E']}
+    elements:
+      - {part: field, color: '#C8102E', means: {zh: 古王国的绯红；公社的名字来自领地格言所本的伊武兰老话, en: 'The crimson of the old kingdom; the commune is named from the old Ivuran saying behind the territory''s motto'}, source: {zh: 取自领地格言所本的老话}}
+      - {part: ring, color: '#FFFFFF', means: {zh: 古王国旗正中的圆片，公社把它空着；也是一环一环的公社住宅, en: 'The disc of the old kingdom''s flag, left empty by the commune; also the ring-shaped commune housing'}, source: {zh: 奥鲁武区是环形公社住宅}}
+    notes:
+      zh: 绯红旗面正中一道白色圆环，环里没有任何图案。圆环是古王国旗正中的圆片，公社按自己的宪章把它空着，不放任何人的徽记；它也是奥鲁武区一环一环的公社住宅，城名「大家的家」就画在这里。重大事务由居民议事会直接表决，人民宫顶上挂的就是这面旗，居民只叫它「我们的旗」。
+      en: A white ring in the middle of a crimson field, with nothing inside it. The ring is the disc of the old kingdom's flag, which the commune by its charter leaves empty of anyone's device; it is also the rings of the commune housing in Oruvu, and so the name, "everyone's home". Great matters are decided by the residents' assembly directly; this is the flag over the People's Palace, and the residents call it simply "our flag".
+
+  - id: div_24d8z4               # 基拉努特别自治市 Kilanu
+    era: modern
+    pattern: {zh: 科技公司标志式的旗（依宪章自选）, en: A flag like a tech company's logo (chosen under its charter)}
+    flag: {layout: badge, colors: ['#FFFFFF', '#1565C0'], charge: star4, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 海岸上洁白的石英砂滩, en: The white quartz-sand beaches of the coast}, source: {zh: 海岸上洁白的石英砂滩由此得名}}
+      - {part: badge, color: '#1565C0', means: {zh: 基拉湾的海, en: The sea of Kila Bay}, source: {zh: 城区沿基拉湾和海岸展开}}
+      - {part: charge, charge: star4, color: '#FFFFFF', means: {zh: 「明亮的沙」闪出的光，芯片用的硅就从这种砂里来, en: 'The glint of "bright sand", the sand that silicon for chips comes from'}, source: {zh: 城名在伊武兰语里意为「明亮的沙」}}
+    notes:
+      zh: 白色旗面正中一块海蓝色的圆角方块，像一个应用图标，方块里一颗白色四芒星。基拉努依自己的宪章定旗，选了一面像科技公司标志的旗。城名意为「明亮的沙」，四芒星是海岸上洁白的石英砂闪出的光，芯片用的硅就从这种砂里提炼；白色是沙滩，海蓝是基拉湾的海。
+      en: A sea-blue rounded square like an app icon in the middle of a white field, with a white four-pointed star in it. Kilanu sets its flag under its own charter and chose one that looks like a tech company's logo. The name means "bright sand"; the star is the glint of the white quartz sand of the coast, from which the silicon for chips is refined; white is the beach and blue the sea of Kila Bay.
+
+  # ================================================================ California Autonomous State (div_x2z14w)
+  - id: div_3mdaee               # 圣遣返市 San Deportes
+    era: old
+    pattern: {zh: 美国式印章旗（蓝底上的城市印章，「床单上的印章」）, en: "American seal flag (a city seal on blue, the \u00000\u0000)"}
+    flag: {layout: seal, colors: ['#3C3B6E', '#E8B523', '#3C3B6E', '#3C3B6E'], charge: badge, charge_color: '#E8B523', legend: es}
+    elements:
+      - {part: field, color: '#3C3B6E', means: {zh: 美国州旗最常见的蓝底，也是执法局制服的颜色；印文和印心同色, en: The blue of most American state flags and of the enforcement agency's uniforms; the legend and the centre share it}, source: country:US}
+      - {part: seal ring, color: '#E8B523', means: {zh: 州旗的电路金, en: The circuit gold of the state flag}, source: div_x2z14w}
+      - {part: charge, charge: badge, color: '#E8B523', means: {zh: 州移民与海关执法局的七芒徽章, en: The seven-pointed badge of the state immigration and customs agency}, source: {zh: 也是州移民与海关执法局的大本营}}
+    notes:
+      zh: 深蓝底正中一枚金色圆印，印环上用英语和西班牙语写着城名，深蓝的印心里是一枚金色的七芒执法徽章。传教站时代的老城都挂这种「床单上的印章」，远看只是一团看不清的圆。圣遣返是州移民与海关执法局的大本营，执法局在每座拘留中心门口都挂这面旗，市政府后来才发现旗的版权登记在执法局名下。
+      en: A gold seal in the middle of dark blue, the city's name in English and Spanish round the ring and a gold seven-pointed enforcement badge in the blue centre. The towns of the mission era all fly this "seal on a bedsheet", a blur from any distance. San Deportes is the base of the state immigration and customs agency, which hangs the flag at the door of every detention centre; the city only later found that the flag's copyright is registered in the agency's name.
+    exception:
+      zh: 深蓝来自美国州旗的蓝底，不在州调色板里；印环上写着英语和西班牙语的城名：这是有意戏仿的「床单上的印章」。
+      en: The dark blue comes from the American state flags and is not on the state's palette, and the ring is lettered with the name in English and Spanish; this is the "seal on a bedsheet", parodied on purpose.
+
+  - id: div_9tem3t               # 莫内特里市 Monetary
+    era: old
+    pattern: {zh: 美国式印章旗（蓝底上的城市印章）, en: American seal flag (a city seal on blue)}
+    flag: {layout: seal, colors: ['#6CA6CD', '#FFFFFF', '#1D4E89', '#1D4E89'], charge: dolphin, charge_color: '#FFFFFF', legend: es}
+    elements:
+      - {part: field, color: '#6CA6CD', means: {zh: 海湾上的天空, en: The sky over the bay}, source: {zh: 罐头厂区是海湾边的老罐头厂街和水族馆}}
+      - {part: seal ring, color: '#FFFFFF', means: {zh: 州旗的白底, en: The white field of the state flag}, source: div_x2z14w}
+      - {part: legend and centre, color: '#1D4E89', means: {zh: 大海, en: The sea}, source: {zh: 滤镜山脉直接插进大海}}
+      - {part: charge, charge: dolphin, color: '#FFFFFF', means: {zh: 水族馆门前常见的海豚，代替了早已没有的沙丁鱼, en: 'The dolphin seen outside the aquarium, in place of the sardines long gone'}, source: {zh: 罐头厂区是海湾边的老罐头厂街和水族馆}}
+    notes:
+      zh: 淡蓝底正中一枚白色圆印，印环上用英语和西班牙语写着城名，深蓝的印心里一只白色海豚。淡蓝是海湾上的天空，深蓝是大海；印心原本画的是罐头厂街当年装罐的沙丁鱼，沙丁鱼没了以后换成了水族馆门前常见的海豚。这是传教站时代老城的「床单上的印章」，城旗是全市唯一不收费就能看的风景。
+      en: A white seal in the middle of light blue, the city's name in English and Spanish round the ring and a white dolphin in the deep-blue centre. Light blue is the sky over the bay and deep blue the sea; the centre once showed the sardines Cannery Row used to can, and when the sardines were gone it took the dolphin seen outside the aquarium. It is the "seal on a bedsheet" of a mission-era town, and the only view in the city you can see for free.
+    exception:
+      zh: 淡蓝和深蓝不在州调色板里，印环上写着城名：传教站时代的老城按州的规矩挂蓝底印章旗，这是有意的戏仿。
+      en: Light and deep blue are not on the state's palette, and the ring is lettered; by the state's rule the mission-era towns fly seals on blue, a parody on purpose.
+
+  - id: div_xrad3x               # 圣塞雷娜市 Santa Serena
+    era: old
+    pattern: {zh: 美国式印章旗（蓝底上的城市印章）, en: American seal flag (a city seal on blue)}
+    flag: {layout: seal, colors: ['#3C3B6E', '#FFFFFF', '#B22234', '#3C3B6E'], charge: bell, charge_color: '#FFFFFF', legend: es}
+    elements:
+      - {part: field, color: '#3C3B6E', means: {zh: 美国州旗最常见的蓝底；印心同色, en: The blue of most American state flags; the centre shares it}, source: country:US}
+      - {part: seal ring, color: '#FFFFFF', means: {zh: 州旗的白底, en: The white field of the state flag}, source: div_x2z14w}
+      - {part: legend, color: '#B22234', means: {zh: 老传教站的红瓦, en: The red tiles of the old mission}, source: {zh: 白墙红瓦的老传教站}}
+      - {part: charge, charge: bell, color: '#FFFFFF', means: {zh: 老传教站的钟, en: The bell of the old mission}, source: {zh: 传教区是城市的中心}}
+    notes:
+      zh: 深蓝底正中一枚白色圆印，印环上用红字以英语和西班牙语写着城名，深蓝的印心里一口白色的钟。钟是传教区白墙红瓦的老传教站钟楼，红字是它的红瓦；这是传教站时代老城的「床单上的印章」，远看只是一团看不清的圆。乔什和露西各出了一半设计费，所以印环上英语和西班牙语的城名一样长。
+      en: A white seal in the middle of dark blue, the city's name in red, in English and Spanish, round the ring, and a white bell in the blue centre. The bell is the belfry of the old white-walled, red-tiled mission, and the red letters are its tiles. It is the "seal on a bedsheet" of a mission-era town, a blur from any distance. Josh and Lucy each paid half the design fee, so the English and the Spanish names take up the same length of ring.
+    exception:
+      zh: 深蓝来自美国州旗的蓝底，不在州调色板里；印环上写着城名：这是有意戏仿的「床单上的印章」。
+      en: The dark blue comes from the American state flags and is not on the state's palette, and the ring is lettered; this is the "seal on a bedsheet", parodied on purpose.
+
+  - id: div_35n7cb               # 贝叶斯市 Bayesian
+    era: old
+    pattern: {zh: 应用图标式的标志旗, en: Logo flag like an app icon}
+    flag: {layout: badge, colors: ['#0F172A', '#38BDF8'], charge: robot, charge_color: '#0F172A'}
+    elements:
+      - {part: field, color: '#0F172A', means: {zh: 熄了灯的城市夜晚, en: The city at night with its lights out}, source: {zh: 人们一个街区一个街区地搬走}}
+      - {part: badge, color: '#38BDF8', means: {zh: 风投湾, en: Venture Bay}, source: {zh: 贝叶斯市围着风投湾}}
+      - {part: charge, charge: robot, color: '#0F172A', means: {zh: 城里近三百万台机器人, en: The nearly three million robots of the city}, source: {zh: 却有近三百万台机器人}}
+    notes:
+      zh: 深蓝底正中一块天蓝色圆角方块，像一个应用图标，方块里一个深蓝的机器人头。贝叶斯是传教站时代的老城，本该挂一面印章旗，如今挂的却是一个应用图标：天蓝是风投湾，深蓝是熄了灯的城市夜晚，机器人是城里近三百万台替人扫地、剪草、按时开关灯的机器人。市政府的人工智能从几万份方案里选中它，理由是「在所有测试观众中引起的反感最少」，测试观众也是人工智能。
+      en: A sky-blue rounded square like an app icon in the middle of dark blue, with a dark-blue robot head in it. Bayesian is a town of the mission era and ought to fly a seal; instead it flies an app icon. Sky blue is Venture Bay, dark blue the city at night with its lights out, and the robot the nearly three million robots that sweep, mow and switch the lights on and off for people. The city's AI chose it from tens of thousands of entries because it "caused the least aversion among all test audiences"; the test audiences were AIs too.
+    exception:
+      zh: 深蓝和天蓝不在州调色板里：这面旗是市政府的人工智能从几万份方案里选出的应用图标，不跟随任何调色板。
+      en: Dark blue and sky blue are not on the state's palette; the flag is an app icon picked by the city's AI from tens of thousands of entries and follows no palette.
+
+  - id: div_w1vh1a               # 失落天使市 Lost Angeles
+    era: old
+    pattern: {zh: 改旗运动后的好旗（光芒图案）, en: A good flag of the flag-redesign movement (rays)}
+    flag: {layout: sunburst, colors: ['#3B1F5E', '#B5482F', '#F2A33A'], division: pile, count: 18, charge: clapper, charge_color: '#3B1F5E', outline: '#F2A33A'}
+    elements:
+      - {part: rays, color: '#3B1F5E', means: {zh: 首映夜扫过夜空的探照灯之间的夜色；盆地烟雾里的晚霞, en: The night between the searchlights of a premiere; the sunset in the basin's smog}, source: {zh: 好莱怪区是影视业的老家}}
+      - {part: rays, color: '#B5482F', means: {zh: 探照灯的光芒，烟雾里锈红的晚霞, en: 'The searchlight beams, the rust-red sunset in the smog'}, source: {zh: 烟雾谷区}}
+      - {part: sun, color: '#F2A33A', means: {zh: 半轮橙色的太阳, en: A half sun in orange}, source: {zh: 南海岸付费墙山脉和大海之间的盆地}}
+      - {part: charge, charge: clapper, color: '#3B1F5E', means: {zh: 好莱怪区的电影场记板, en: The clapperboard of Hollyweird}, source: {zh: 好莱怪区是影视业的老家}}
+    notes:
+      zh: 紫色和锈红相间的光芒从旗底中心向上放射，底边升起半轮橙色的太阳，日轮里一块紫色电影场记板。光芒是首映夜扫过夜空的探照灯，紫、锈红和橙是盆地烟雾里的晚霞；场记板代表好莱怪区，如今上面写的「第几镜」由人工智能自动填写。三种颜色、一个图形、没有字，这是传教站时代老城里少有的一面好旗，城旗也是全城少数还由真人设计的东西。
+      en: Purple and rust-red rays fan up from the middle of the foot, where half an orange sun rises with a purple film clapperboard in it. The rays are the searchlights of a premiere night, and purple, rust and orange the sunset in the basin's smog; the clapperboard is Hollyweird, where the take numbers are now filled in by AI. Three colours, one figure and no words; it is one of the few good flags among the mission-era towns, and one of the few things in the city still designed by a human.
+    exception:
+      zh: 紫、锈红和橙不在州调色板里：它们是盆地烟雾里的晚霞，这面旗是真人重新设计的好旗，不跟随州旗的颜色。
+      en: Purple, rust and orange are not on the state's palette; they are the sunset in the basin's smog, on a good flag redesigned by a human that does not follow the state flag's colours.
+
+  - id: div_91r9b3               # 萨克拉钱托市 Sacramoney, the capital
+    era: administrative
+    pattern: {zh: 首府旗（州色加本市图案）, en: Capital's flag (the state's colours with a device of its own)}
+    inherits: {from: div_x2z14w, element: colours}
+    flag: {layout: arc, colors: ['#B22234', '#E8B523', '#E8B523'], charge: two_hands, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#B22234', means: {zh: 州旗的红条, en: The red stripe of the state flag}, source: div_x2z14w}
+      - {part: dome and line, color: '#E8B523', means: {zh: 州议会大厦的金色穹顶，州旗的电路金, en: 'The gold dome of the Capitol, in the state flag''s circuit gold'}, source: {zh: 州议会大厦的金色穹顶在游说区正中}}
+      - {part: charge, charge: two_hands, color: '#FFFFFF', means: {zh: 游说公司和筹款餐厅里谈成的生意, en: The deals done in the lobbying firms and fund-raising restaurants}, source: {zh: 周围几条街上挤满了游说公司、律师事务所和政治筹款餐厅}}
+    notes:
+      zh: 红底上一道金色半环从旗底升起，下面一条金线，半环里一双白色的手正在握手。首府用州旗的红、金、白：半环是州议会大厦的金色穹顶，握手是穹顶周围游说公司、律师事务所和筹款餐厅里谈成的生意，议员们说在这里吃一顿早餐比竞选还贵。市议会曾提议在旗上加一行赞助商名单，因为字太小印不出来才作罢。
+      en: A gold half ring rises from the foot of a red field over a gold line, with two white hands shaking inside it. The capital flies the state flag's red, gold and white; the half ring is the gold dome of the Capitol, and the handshake the deals done in the lobbying firms, law offices and fund-raising restaurants around it, where legislators say breakfast costs more than a campaign. The council once proposed adding a line of sponsors, and dropped it only because the letters were too small to print.
+
+  - id: div_6shwy9               # 梅洛特市 Merlotte
+    era: middle
+    pattern: {zh: 方角旗（州旗缩小放在左上角，本市图案在旗尾）, en: "Canton flag (the state flag shrunk into the canton, the city's device in the fly)"}
+    inherits: {from: div_x2z14w, element: canton}
+    flag: {layout: ensign, colors: ['#B22234', '#FFFFFF'], charge: grapes, charge_color: '#B22234'}
+    elements:
+      - {part: canton, means: {zh: 缩小的州旗, en: The state flag in miniature}, source: div_x2z14w}
+      - {part: field, color: '#B22234', means: {zh: 红酒，也是州旗下方的红条, en: 'Red wine, and the red stripe of the state flag'}, source: {zh: 是一座葡萄酒城}}
+      - {part: disc, color: '#FFFFFF', means: {zh: 州旗的白底, en: The white field of the state flag}, source: div_x2z14w}
+      - {part: charge, charge: grapes, color: '#B22234', means: {zh: 一块一块拍卖的葡萄园, en: The vineyards auctioned plot by plot}, source: {zh: 山谷里的葡萄园按地块拍卖}}
+    notes:
+      zh: 红底，左上角是缩小的州旗，右侧白色圆盘里一串红色葡萄。拓荒时代的老城都把州旗缩小放在角上；红色是红酒，也是州旗下方的红条，葡萄是谷地里一座接一座的酒庄。山谷里的葡萄园按地块拍卖，一亩地的价格比失落天使市中心的写字楼还贵，带葡萄的旗帜周边比不带的贵三倍。
+      en: Red, with the state flag shrunk into the canton and a bunch of red grapes in a white disc in the fly. The old towns of the gold rush put the state flag in the corner; the red is red wine and the state flag's red stripe, and the grapes are the wineries that follow one another up the valley. The vineyards are auctioned plot by plot, an acre dearer than an office block in downtown Lost Angeles, and flag merchandise with the grapes costs three times as much as without.
+
+  - id: div_r7wm1v               # 斯塔克顿市 Stuckton
+    era: middle
+    pattern: {zh: 美国城市旗的「设计中」样稿（尖楔加待定记号）, en: An American city flag left "in progress" (a wedge and a placeholder mark)}
+    flag: {layout: hoist, colors: ['#4B5563', '#9CA3AF', '#D1D5DB'], division: wedge, charge: brackets, charge_color: '#F59E0B'}
+    elements:
+      - {part: wedge, color: '#4B5563', means: {zh: 一条修到一半的铁路, en: A railway built halfway}, source: {zh: 铁轨出了站往北只铺了两公里就停住了}}
+      - {part: upper band, color: '#9CA3AF', means: {zh: 铺好的月台, en: The finished platforms}, source: {zh: 站房盖好了，月台也铺好了}}
+      - {part: lower band, color: '#D1D5DB', means: {zh: 城南那片空地, en: The empty lot south of the city}, source: {zh: 终于修到了城南的一片空地上}}
+      - {part: charge, charge: brackets, color: '#F59E0B', means: {zh: 工程图纸上「待定」的记号, en: 'The "to be decided" mark on an engineering drawing'}, source: {zh: 因为下一段还在做环境评估}}
+    notes:
+      zh: 浅灰和银灰两道横条，一道深灰尖楔从旗杆一侧伸进旗面，尖端前是一对橙色的方括号。尖楔是一条修到一半的铁路，方括号是工程图纸上「待定」的记号：高铁的终点站修好了，铁轨出站往北只铺了两公里就停住了。市议会说等高铁通车那天就把括号去掉，换上真正的图案，城旗的设计费已经为此预留了。
+      en: Two bands of light grey and silver with a dark grey wedge reaching in from the hoist, and a pair of orange square brackets before its point. The wedge is a railway built halfway and the brackets the "to be decided" mark on an engineering drawing; the high-speed terminus was finished, and the track runs two kilometres north and stops. The council says it will take the brackets off and put in a real device the day the trains run, and the design fee has been set aside for it.
+    exception:
+      zh: 灰色和橙色不在州调色板里：这面旗还停在工程图纸的样稿阶段，用的是图纸的颜色。
+      en: Grey and orange are not on the state's palette; the flag is still a draft on the engineering drawings and uses their colours.
+
+  - id: div_v78vjn               # 欧福利亚市 Euphoria
+    era: middle
+    pattern: {zh: 横条旗（去掉图案后的空旗）, en: Striped flag (emptied of its device)}
+    inherits: {from: div_x2z14w, element: colours}
+    flag: {layout: stripes, colors: ['#3E7D32', '#FFFFFF'], count: 5}
+    elements:
+      - {part: green stripes, color: '#3E7D32', means: {zh: 雾气缭绕的杉林；州旗上剩下的那点绿, en: 'The misty redwood forest; the green that is left on the state flag'}, source: {zh: 雾气缭绕的红杉林和崎岖的海岸占了大半个市}}
+      - {part: white stripes, color: '#FFFFFF', means: {zh: 林间一层层的雾, en: The layers of fog in the forest}, source: {zh: 雾气缭绕的红杉林和崎岖的海岸占了大半个市}}
+    notes:
+      zh: 绿白相间的五道横条，没有任何图案。绿色是雾气缭绕的杉林，白色是林间一层层的雾。旗上原本有一片叶子，合法化之后被市议会悄悄去掉，换什么一直没有议定，城里的欢乐也就只剩下城名了；带叶子的老旗现在在林区小镇卖得很好。去掉图案以后，它反倒碰巧成了一面好旗：两种颜色，没有字。
+      en: Five stripes of green and white with no device. Green is the misty forest of tall trees and white the fog lying in it. The flag once had a leaf, which the council quietly removed after legalisation, and what to put instead has never been agreed, so all the euphoria left in town is its name; the old flag with the leaf now sells well in the forest villages. Emptied, it happens to be a good flag, two colours and no words.
+
+  - id: div_jmxc1m               # 巴雷尔斯菲尔德市 Barrelsfield
+    era: middle
+    pattern: {zh: 好的美国城市旗（斜分加斜带和图案）, en: A good American city flag (divided diagonally with a band and a device)}
+    flag: {layout: diagonal, colors: ['#111111', '#B22234', '#E8B523'], charge: derrick, charge_color: '#E8B523'}
+    elements:
+      - {part: upper, color: '#111111', means: {zh: 石油, en: Oil}, source: {zh: 是一座石油城}}
+      - {part: lower, color: '#B22234', means: {zh: 炼油厂的火炬，州旗的红, en: 'The refinery flares, in the state flag''s red'}, source: {zh: 炼油厂、乡村音乐酒吧和牛仔竞技场挤在一起}}
+      - {part: band, color: '#E8B523', means: {zh: 石油换来的钱，州旗的电路金, en: 'The money oil brings, in the state flag''s circuit gold'}, source: div_x2z14w}
+      - {part: charge, charge: derrick, color: '#E8B523', means: {zh: 油田里的井架, en: The derricks of the oil field}, source: {zh: 谷底的油田里几万台抽油机日夜点头}}
+    notes:
+      zh: 黑红两色斜分，中间一道金色斜带，上方一座金色的油井架。黑色是石油，红色是炼油厂的火炬，金色是石油换来的钱；谷底的油田里几万台抽油机日夜点头。这是加州少有的一面好旗，三种颜色、一个图形、没有字；城旗是市里唯一没有被人工智能改过的公共设计，市议会为此专门立了一条法令。
+      en: Black and red divided diagonally by a gold band, with a gold derrick above. Black is oil, red the refinery flares and gold the money oil brings, while tens of thousands of pump jacks nod day and night in the valley's oil fields. It is one of California's few good flags, three colours, one figure and no words, and the only public design in the city that no AI has touched; the council passed an ordinance to keep it so.
+    exception:
+      zh: 黑色不在州调色板里：黑色是石油，这面旗是市里唯一没有被人工智能改过的设计，保留原色。
+      en: Black is not on the state's palette; it is oil, and the flag, the only design in the city no AI has changed, keeps it.
+
+  - id: div_jysn35               # 仓储帝国市 Warehouse Empire
+    era: middle
+    pattern: {zh: 公司标志旗（大号缩写加对勾）, en: Company-logo flag (large initials and a tick)}
+    inherits: {from: div_x2z14w, element: colours}
+    flag: {layout: initials, colors: ['#7A4A23', '#FFFFFF'], text: WE, charge: check, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#7A4A23', means: {zh: 纸箱的棕色，也是州旗上的熊褐, en: 'Cardboard brown, the state flag''s bear brown'}, source: {zh: 这里是全州的仓库}}
+      - {part: letters and line, color: '#FFFFFF', means: {zh: 面单的白色，城名的缩写, en: 'Label white, the initials of the city'}, source: {zh: 这里是全州的仓库}}
+      - {part: charge, charge: check, color: '#FFFFFF', means: {zh: 物流系统里那一声「已送达」, en: 'The "delivered" of the logistics system'}, source: {zh: 仓库里是机器人}}
+    notes:
+      zh: 纸箱棕底上一个白色对勾和两个白色大字母「WE」，下面一道白线。棕色是纸箱，对勾是物流系统里那一声「已送达」，字母是城名的缩写；仓储帝国是全州的仓库，这面旗挂在每座仓库门口，看起来就像一张贴在箱子上的面单，市民给它起的外号是「快递单」。仓库里是机器人，仓库外是排队等着进去补位的人。
+      en: A white tick and two large white letters, WE, on cardboard brown over a white line. The brown is cardboard, the tick the "delivered" of the logistics system and the letters the city's initials. Warehouse Empire is the state's warehouse, and the flag hangs at every warehouse door looking like a shipping label stuck on a box; its people call it "the label". Inside the warehouses are robots, and outside, people queuing to fill in.
+    exception:
+      zh: 旗上有字母：这是戏仿公司标志的旗，加州的公司城和仓储城用缩写当旗。
+      en: The flag carries letters; it parodies a company logo, as California's company and warehouse towns fly their initials.
+
+  - id: div_03k9fc               # 阿尔蒙多市 Almondo
+    era: middle
+    pattern: {zh: 方角旗（州旗缩小放在左上角，本市图案在旗尾）, en: "Canton flag (the state flag shrunk into the canton, the city's device in the fly)"}
+    inherits: {from: div_x2z14w, element: canton}
+    flag: {layout: ensign, colors: ['#3E7D32', '#FFFFFF'], charge: plough, charge_color: '#7A4A23'}
+    elements:
+      - {part: canton, means: {zh: 缩小的州旗, en: The state flag in miniature}, source: div_x2z14w}
+      - {part: field, color: '#3E7D32', means: {zh: 州旗上熊脚下那一小片草地，中央渴谷里剩下的绿色, en: 'The patch of grass under the bear on the state flag, the green left in the Central Thirsty Valley'}, source: div_x2z14w}
+      - {part: disc, color: '#FFFFFF', means: {zh: 州旗的白底, en: The white field of the state flag}, source: div_x2z14w}
+      - {part: charge, charge: plough, color: '#7A4A23', means: {zh: 租地雇工手里的犁, en: The plough of the hired hands who rent the land}, source: {zh: 可种地的人大多是租地、租水、租农机的雇工}}
+    notes:
+      zh: 绿底，左上角是缩小的州旗，右侧白色圆盘里一具褐色的犁。拓荒和铁路时代的老城都把州旗缩小放在角上；绿色是州旗上熊脚下那一小片草地，中央渴谷里剩下的绿色。犁是租地雇工手里的农具，土地、水和农机都归湾区的投资公司所有；公司股东曾要求把犁换成拖拉机，理由是「拖拉机更能代表规模效益」，因为设计费已经花完才作罢。
+      en: Green, with the state flag shrunk into the canton and a brown plough in a white disc in the fly. The old towns of the gold rush and the railway put the state flag in the corner; the green is the patch of grass under the bear on the state flag, the green left in the Central Thirsty Valley. The plough belongs to the hired hands who rent the land, while the land, the water and the machines belong to Bay Area funds; the fund's shareholders asked for a tractor instead, "a better picture of economies of scale", and gave up only because the design budget was spent.
+
+  - id: div_57c6nv               # 雷达克特市 Redacted
+    era: middle
+    pattern: {zh: 横三条加图案（公开版本）, en: Three bands with a device (the public version)}
+    flag: {layout: bands, colors: ['#111111', '#FFFFFF', '#111111'], ratio: [2, 1, 2], charge: eye, charge_color: '#111111', charge_band: 1}
+    elements:
+      - {part: outer bands, color: '#111111', means: {zh: 涂黑的部分, en: The redacted parts}, source: {zh: 所有向州政府提交的文件都会先把一大半内容涂黑}}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 公开的那一行, en: The one line released}, source: {zh: 只剩下「已涂黑」三个字}}
+      - {part: charge, charge: eye, color: '#111111', means: {zh: 市民盯着州政府的目光, en: The citizens' eye on the state government}, source: {zh: 这里的人对州政府极不信任}}
+    notes:
+      zh: 黑、白、黑三道横条，中间的白条上一只黑色的眼睛。这里的人对州政府极不信任，向州政府提交的文件都会先把一大半内容涂黑，城旗也一样：市政府说原设计已经涂黑，现在看到的是公开版本，眼睛代表市民盯着州政府的目光；原设计据说藏在市政厅地下室里，没有人申请到查阅权限。
+      en: Three bands, black, white and black, with a black eye on the white. People here trust the state government so little that every document they send it has most of its text blacked out first, and the flag too; the city says the original design is redacted and this is the public version, the eye being the citizens watching the state. The original is said to be in the basement of city hall, and no one has been granted access.
+    exception:
+      zh: 黑色不在州调色板里：黑色是涂黑文件的墨，这是城名的由来。
+      en: Black is not on the state's palette; it is the ink of the redactions that gave the city its name.
+
+  - id: div_aq1ydw               # 帕姆斯普林克勒市 Palm Sprinklers
+    era: middle
+    pattern: {zh: 地平线风景旗（荒漠上一棵棕榈）, en: Horizon flag (a palm on the desert)}
+    inherits: {from: div_x2z14w, element: colours}
+    flag: {layout: horizon, colors: ['#E8B523', '#7A4A23'], charge: palm, charge_color: '#3E7D32', charge_in: horizon}
+    elements:
+      - {part: sky, color: '#E8B523', means: {zh: 荒漠上的烈日，州旗的电路金, en: 'The desert sun, in the state flag''s circuit gold'}, source: div_x2z14w}
+      - {part: ground, color: '#7A4A23', means: {zh: 荒漠, en: The desert}, source: {zh: 是一座荒漠城市}}
+      - {part: charge, charge: palm, color: '#3E7D32', means: {zh: 全靠喷灌活着的棕榈，州旗上唯一的绿, en: 'The palm that lives on sprinklers, in the state flag''s one green'}, source: {zh: 这里的棕榈树和草坪全靠喷灌活着}}
+    notes:
+      zh: 金黄的天空下是褐色的荒漠，地平线上一棵绿色的棕榈。这里的棕榈树和草坪全靠喷灌活着，绿色是城旗上唯一需要浇水的颜色，市政府每年为城旗拨一笔「颜色维护费」，用来重新印刷褪色的旗子；金黄是荒漠的烈日，也是州旗的电路金。市政府自己的标志是一只喷着水的喷头，没有上旗。
+      en: A brown desert under a golden sky, with a green palm on the horizon. The palms and lawns here live on sprinklers, and green is the only colour on the flag that needs watering; the city sets aside a "colour maintenance fund" every year to reprint faded flags. The gold is the desert sun and the state flag's circuit gold. The city's own logo, a sprinkler head spraying water, stayed off the flag.
+
+  - id: div_dyj07f               # 玛门市 Mammon
+    era: middle
+    pattern: {zh: 订阅服务式的公司标志旗（圆角方块加字母）, en: A subscription-service logo flag (a rounded square and letters)}
+    inherits: {from: div_x2z14w, element: colours}
+    flag: {layout: badge, colors: ['#FFFFFF', '#B22234', '#B22234'], text: M+, charge: peaks, charge_color: '#E8B523'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 雪, en: Snow}, source: {zh: 雪道区是山里的滑雪小城}}
+      - {part: badge and letters, color: '#B22234', means: {zh: 州旗的红，订阅服务的标志色, en: 'The state flag''s red, as a subscription brand'}, source: div_x2z14w}
+      - {part: charge, charge: peaks, color: '#E8B523', means: {zh: 独角兽峰；金色也是季票的价钱, en: 'Unicorn Peak; the gold is also the price of the season pass'}, source: {zh: 自治州最高峰独角兽峰就在城西北的山脊上}}
+    notes:
+      zh: 白底正中一块红色圆角方块，方块里一组金色山峰，下面写着红色的「M+」，像一个订阅服务的标志。雪道区的整座山被一家基金买下，居民交给它的不是房租，而是「山地订阅费」；金色山峰是独角兽峰，金色也是季票的价钱。这面旗的版权属于买下山的基金，市政府每年要付授权费才能挂自己的旗。
+      en: A red rounded square in the middle of white with gold peaks in it and a red "M+" below, like the logo of a subscription service. A fund bought the whole mountain, and residents pay it a "mountain subscription" rather than rent; the gold peaks are Unicorn Peak, and the gold is also the price of a season pass. The fund that bought the mountain holds the flag's copyright, and the city pays a licence fee every year to fly its own flag.
+    exception:
+      zh: 旗上有字母：这是戏仿订阅服务标志的旗，按州的规矩，被公司买下的城市挂公司标志一样的旗。
+      en: The flag carries letters; it parodies a subscription logo, as by the state's rule a town bought by a company flies a flag like a company logo.
+
+  - id: div_943qb5               # 离岸群岛市 Offshore Islands
+    era: middle
+    pattern: {zh: 公司商标旗（图案加字母横带）, en: Trademark flag (a device over a lettered band)}
+    flag: {layout: wordmark, colors: ['#0EA5E9', '#0F172A', '#FDE68A'], text: LLC, charge: shell, charge_color: '#FDE68A'}
+    elements:
+      - {part: field, color: '#0EA5E9', means: {zh: 海, en: The sea}, source: {zh: 离岸群岛市是南海岸外的六座岛屿}}
+      - {part: band, color: '#0F172A', means: {zh: 挖空了山体的地下避难城, en: The underground refuge hollowed out of the mountain}, source: {zh: 岛内的山体被挖空}}
+      - {part: letters, color: '#FDE68A', means: {zh: 沙黄，「还在测量中」的海岛土地, en: 'Sand, the island land "still being surveyed"'}, source: {zh: 海岛的土地还在测量中}}
+      - {part: charge, charge: shell, color: '#FDE68A', means: {zh: 空壳岛和岛上注册的几万家空壳公司, en: 'Shell Island and the tens of thousands of shell companies registered there'}, source: {zh: 岛上登记着几万家公司}}
+    notes:
+      zh: 天蓝旗面上一枚沙黄色扇贝壳，旗底一道深色横带，上面写着沙黄色的「LLC」。天蓝是海，扇贝壳是空壳岛和岛上注册的几万家空壳公司；深色横带是地堡岛上挖空了山体的地下避难城。LLC 是有限责任公司的缩写，这面旗在岛上注册为一家公司的商标，公司地址是一个信箱；岛上的土地还在测量中，所以旗上没有画岛。
+      en: A sand-yellow scallop shell on sky blue over a dark band lettered LLC in sand yellow. The blue is the sea and the shell Shell Island and the tens of thousands of shell companies registered there; the dark band is the refuge hollowed out of the mountain on Bunker Island. LLC stands for limited liability company, and the flag is registered on the islands as one company's trademark, its address a post-office box. The island land is still being surveyed, so no island is drawn.
+    exception:
+      zh: 天蓝、深色和沙黄不在州调色板里，旗上有字母：这面旗是一家空壳公司注册的商标，用的是商标的颜色。
+      en: Sky blue, the dark band and sand yellow are not on the state's palette, and the flag is lettered; it is a shell company's registered trademark and uses its colours.
+
+  - id: div_7zxffd               # 艾尔瓦纳市 Irvana
+    era: new
+    pattern: {zh: 地产公司标志旗（图案加字母横带）, en: Developer's logo flag (a device over a lettered band)}
+    flag: {layout: wordmark, colors: ['#EDE6D6', '#B8A88A', '#7C6F57'], text: HOA, charge: house, charge_color: '#7C6F57'}
+    elements:
+      - {part: field, color: '#EDE6D6', means: {zh: 《社区守则》允许的米色之一, en: One of the beiges the Community Code allows}, source: {zh: 全城的外墙只允许十二种米色}}
+      - {part: band, color: '#B8A88A', means: {zh: 另一种获准的米色, en: Another approved beige}, source: {zh: 全城的外墙只允许十二种米色}}
+      - {part: letters, color: '#7C6F57', means: {zh: 第三种获准的米色，业主委员会的缩写, en: 'A third approved beige, the letters of the homeowners'' association'}, source: {zh: 每个村落有自己的业主委员会}}
+      - {part: charge, charge: house, color: '#7C6F57', means: {zh: 规划好的一模一样的房子, en: The identical planned houses}, source: {zh: 全城由一家地产公司从一张白纸上规划出来}}
+    notes:
+      zh: 米色底上一座深褐色的小房子，旗底一道浅褐横带，上面写着深褐色的「HOA」。全城由一家地产公司从一张白纸上规划出来，城旗也像这家公司的标志；HOA 是业主委员会的缩写，三种颜色都在《社区守则》允许的十二种米色之内。小房子的门原本画成另一种颜色，业主委员会开了罚单后改成了深褐。
+      en: A dark brown house on beige over a light brown band lettered HOA in dark brown. A property company planned the whole city on a blank sheet, and the flag looks like that company's logo; HOA is the homeowners' association, and all three colours are among the twelve beiges the Community Code allows. The door of the house was first drawn in another colour, and was changed to dark brown after the association issued a fine.
+    exception:
+      zh: 三种米色不在州调色板里，旗上有字母：《社区守则》只允许十二种米色，这面旗是地产公司的标志。
+      en: The three beiges are not on the state's palette, and the flag is lettered; the Community Code allows only twelve beiges, and the flag is the developer's logo.
+
+  - id: div_dwdr6m               # 比尔斯伯勒市 Billsborough
+    era: new
+    pattern: {zh: 纹章旗（金边围着的城门，私人庄园式）, en: "Banner of arms (a gate within a gold border, like a private estate's)"}
+    inherits: {from: div_x2z14w, element: colours}
+    flag: {layout: banner, colors: ['#3E7D32', '#E8B523'], division: bordure, charge: gate, charge_color: '#E8B523'}
+    elements:
+      - {part: field, color: '#3E7D32', means: {zh: 钞票的绿, en: The green of banknotes}, source: {zh: 是一座富豪城}}
+      - {part: bordure, color: '#E8B523', means: {zh: 庄园的围墙，州旗的电路金, en: 'The estate walls, in the state flag''s circuit gold'}, source: {zh: 门禁高地区是东坡和山脚的庄园群}}
+      - {part: charge, charge: gate, color: '#E8B523', means: {zh: 只为几百户真正的居民打开的大门, en: The gate that opens only for the few hundred real residents}, source: {zh: 其中真正的居民只有几百户}}
+    notes:
+      zh: 绿色旗面围着一圈金边，正中一座金色的城门楼。绿色是钞票，金边是庄园的围墙，城门是每座庄园只为几百户真正的居民打开的大门，门外住着厨师、园丁、保镖和直升机驾驶员。这座城是科技寡头为了不归贝叶斯市管、不交贝叶斯市的税而设立的；原版旗锁在市政厅的金库里，外面挂的都是编了号的复制品。
+      en: A gold gatehouse in the middle of a green field within a gold border. Green is money, the border the walls of the estates, and the gate the one each estate opens only for its few hundred real residents, with the cooks, gardeners, bodyguards and helicopter pilots living outside. The city was set up by tech oligarchs so as not to be governed or taxed by Bayesian; the original flag is locked in the vault of city hall, and those flown outside are numbered copies.

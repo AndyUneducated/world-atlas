@@ -38,7 +38,7 @@ TEXT_LAYOUTS = {"seal", "badge", "initials", "wordmark"}
 # inheritance made visible: the element named and the layouts (or test) that show it
 SHOWS = {
     "cross": {"nordic", "cross_canton", "greek_cross", "fimbriated", "quarterly_cross", "saltire"},
-    "canton": {"ensign", "canton", "canton_stars", "cross_canton", "stripes"},
+    "canton": {"ensign", "canton", "canton_stars", "cross_canton", "stripes", "sun_canton"},
     "stripe": {"bands", "stripes", "soviet_stripe", "wide_center", "spanish_fess", "chief", "chief_stars", "wavy_bars", "tricolour_arms", "bicolour_arms", "canton"},
     "disc": {"offset_disc", "bordure_disc", "ivuran", "split_disc", "lozenge", "rings", "per_saltire", "quarterly_cross", "paly"},
     "border": {"border", "bordure_disc", "banner"},
@@ -52,6 +52,28 @@ CHARGE_ON = {
     "lozengy": 2, "canton": 1, "stripes": 2, "canton_stars": 2, "sun_canton": None, "hoist": 0, "triangle_stars": 0,
     "serrated_hoist": 0, "pale": 1, "spanish_fess": 1, "wide_center": 1, "chief_stars": 0, "soviet_stripe": 0,
 }
+def charge_ground(f: dict, on: int) -> str:
+    """The colour the charge is painted on, following the layout functions in src/lib/cityFlags.tsx."""
+    cols, lay = f["colors"], f["layout"]
+    if lay == "bordure_disc":
+        return cols[2] if len(cols) > 2 else cols[1]
+    if lay == "seal":  # the charge sits on the inner disc (fourth colour, else the field)
+        return cols[3] if len(cols) > 3 else cols[0]
+    if lay == "ivuran":
+        return cols[3] if len(cols) > 3 else "#FFFFFF"
+    if lay == "bands":
+        ratio = f.get("ratio") or [1] * len(cols)
+        i = f.get("charge_band")
+        if i is None:  # the middle of the flag: the band that covers the half-way point
+            half, at = sum(ratio) / 2, 0
+            for i, r in enumerate(ratio):
+                if at + r > half:
+                    break
+                at += r
+        return cols[min(i, len(cols) - 1)]
+    return cols[on] if -len(cols) <= on < len(cols) else cols[0]
+
+
 # zh colour words in flag notes, and the hue families they need on the flag
 NOTE_COLOURS = {"红": "red", "蓝": "blue", "绿": "green", "黄": "yellow", "金": "yellow", "黑": "black", "紫": "purple", "橙": "orange", "白": "white", "银": "white"}
 # well-known real flags: layout family and colour order (named colours), which no flag here may repeat
@@ -241,7 +263,7 @@ def check(world, ents: dict, only: set[str] | None = None) -> dict[str, list[str
         # 3. contrast
         on = CHARGE_ON.get(f["layout"], 0)
         if f.get("charge") and on is not None and not f.get("outline"):
-            under = f["colors"][on] if -len(f["colors"]) <= on < len(f["colors"]) else f["colors"][0]
+            under = charge_ground(f, on)
             fg = f.get("charge_color", "#FFFFFF")
             if contrast(fg, under) < MIN_CONTRAST:
                 res[R[3]].append(f"{fid}: charge {f['charge']} {fg} on {under}: contrast {contrast(fg, under):.2f} < {MIN_CONTRAST}")
@@ -295,6 +317,11 @@ def check(world, ents: dict, only: set[str] | None = None) -> dict[str, list[str
         lay = f["layout"]
         fam = ("v" if f.get("vertical") else "h") if lay == "bands" else "disc" if lay in ("offset_disc", "bordure_disc") else lay
         seq = " ".join(named(c) for c in f.get("colors", [])[: 3 if lay == "bands" else 2])
+        # never the layout of the Nazi flag (a red field, a white disc, a black device), whatever the record says
+        disc_on = {"offset_disc": 1, "bordure_disc": 1, "rings": 1, "lozenge": 2, "per_saltire": 2, "paly": 2, "quarterly_cross": 3}
+        if lay in disc_on and len(f["colors"]) > disc_on[lay] and named(f["colors"][0]) == "red" and named(f["colors"][disc_on[lay]]) == "white" \
+                and named(f.get("charge_color", "#FFFFFF")) == "black":
+            res[R[8]].append(f"{fid}: a black device on a white disc on red is the Nazi flag's layout")
         if (fam, seq) in REAL and not r.get("exception"):
             res[R[8]].append(f"{fid}: {lay} {seq} is a well-known real flag")
         # 9. notes name only the flag's colours

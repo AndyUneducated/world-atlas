@@ -1,0 +1,933 @@
+# Flag design records (M201): parties_cn_ca_vedra. Each record carries the flag and its notes (they replace the
+# entity's own flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+# Parties of China's four territories, California and Vedra's seven states. Party flags follow the party-flag
+# conventions of their ideology (docs/flags-research.md, 7) and their state's party_rules
+# (world/registry/flag-system.yaml); sister parties of one international share a motif only where it makes sense.
+flags:
+  # ---------------------------------------------------------------- North Viking Island (div_fbfqv9)
+  # party_rules: no Nordic cross, no gold eight-pointed star; bends, bars and emblems, initials allowed;
+  # a federalist all-territory party may use an "eight-way" figure other than the cross.
+  - id: pty_jh513z   # 社会民主互助工党
+    era: founding
+    pattern: {zh: "工党横条徽章旗", en: "Labour party banner of bands with an emblem"}
+    flag: {layout: bands, colors: ["#E4572E", "#FFFFFF", "#E4572E"], ratio: [1, 2, 1], charge: two_hands, charge_color: "#E4572E"}
+    elements:
+      - {part: bands, color: "#E4572E", means: {zh: "党色朱红，船坞焊花和炉火的颜色", en: "The party's vermilion, the colour of welding sparks and furnace fire"}, source: {zh: "船坞和冶炼厂"}}
+      - {part: middle band, color: "#FFFFFF", means: {zh: "互助会账本上清清楚楚的每一笔", en: "Every clear entry in the mutual aid society's ledger"}, source: {zh: "互助会"}}
+      - {part: charge, charge: two_hands, color: "#E4572E", means: {zh: "早年移民之间互相担保、轮流帮忙", en: "The early settlers standing surety for each other and taking turns to help"}, source: {zh: "互相担保借钱"}}
+    notes:
+      zh: "党旗是朱红、白、朱红三道横条，中间较宽的白条上是一双紧握的朱红色的手。朱红是船坞焊花和炉火的颜色，提醒党别忘了船坞和冶炼厂；白色是互助会账本上清清楚楚的每一笔；紧握的双手来自早年互助会会员证上的图案，象征移民之间互相担保借钱、轮流帮忙盖房，谁也不放开谁，正合口号「你扶我一把，我拉你一程」。"
+      en: "The party flag has three bands, vermilion, white and vermilion, with a pair of clasped vermilion hands on the broader white band. Vermilion is the colour of welding sparks and furnace fire, a reminder not to forget the shipyards and smelters; white is every clear entry in the mutual aid society's ledger; the clasped hands come from the early society's membership card and stand for settlers who stood surety for each other's loans and took turns building each other's houses, neither letting go, as the slogan says: you give me a hand, I'll give you a lift."
+
+  - id: pty_2033kv   # 绿脉党
+    era: founding
+    pattern: {zh: "绿党斜分叶徽旗", en: "Green party flag, divided per bend with a leaf"}
+    flag: {layout: diagonal, colors: ["#2E9E5B", "#1C6B3E"], charge: leaf, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper, color: "#2E9E5B", means: {zh: "党色浅绿，苔原、草场和梯田", en: "The party's light green, the tundra, meadows and terraces"}, source: {zh: "给苔原和珊瑚一张选票"}}
+      - {part: lower, color: "#1C6B3E", means: {zh: "深绿，森林和海草", en: "Dark green, the forests and the seagrass"}, source: {zh: "生态政党"}}
+      - {part: charge, charge: leaf, color: "#FFFFFF", means: {zh: "叶脉，把各地保护区连成一片的生态廊道，党名由来", en: "The leaf's veins, the ecological corridors that link the reserves, from which the party takes its name"}, source: {zh: "叶片上输送养分的叶脉"}}
+    notes:
+      zh: "党旗由两种绿色沿对角线斜分，左上角是一片白色的叶子，叶脉清晰可见。浅绿是苔原、草场和梯田，深绿是森林和海草，合起来是口号「给苔原和珊瑚一张选票」里那些自己不会投票的东西；叶脉把养分送到整片叶子，就像生态廊道把各地保护区连成一片，党名由此而来。绿色加一片叶子是绿党的通用标志。"
+      en: "The flag is divided diagonally into two greens, with a white leaf, its veins clearly drawn, in the upper hoist. Light green is the tundra, meadows and terraces, dark green the forests and seagrass: together the things in the slogan 'give the tundra and the coral a vote' that cannot vote for themselves. The veins carry food to the whole leaf as the corridors link the reserves into one, which gave the party its name. Green and a leaf are the common mark of green parties."
+
+  - id: pty_ymxc2s   # 灯塔自由民主党
+    era: modern
+    pattern: {zh: "自由派黄底斜带徽章旗", en: "Liberal yellow flag with a bend and an emblem"}
+    flag: {layout: bend_sinister, colors: ["#F2B705", "#1C2E4A", "#F2B705"], charge: lighthouse, charge_color: "#1C2E4A"}
+    elements:
+      - {part: field, color: "#F2B705", means: {zh: "党色金黄，自由派的颜色，也是灯塔洒在海面上的光", en: "The party's golden yellow, the liberal colour and the light the lighthouse throws on the sea"}, source: {zh: "灯塔自由民主党"}}
+      - {part: bend, color: "#1C2E4A", means: {zh: "一条深蓝的航道，口号「照亮每一条航道」", en: "A dark blue sea lane, from the slogan 'light every sea lane'"}, source: {zh: "照亮每一条航道"}}
+      - {part: charge, charge: lighthouse, color: "#1C2E4A", means: {zh: "灯塔，不替船决定去哪里，只让每条船看得见礁石：公开信息", en: "The lighthouse, which does not choose a ship's course but lets every ship see the rocks: open information"}, source: {zh: "政府透明"}}
+    notes:
+      zh: "党旗是金黄色旗面，一道深蓝色斜带从旗杆下角伸向旗尾上角，左上方是一座深蓝色的灯塔。金黄是自由派的传统颜色，也是灯塔洒在海面上的光；斜带是口号「照亮每一条航道」里的航道；灯塔不替船决定去哪里，只让每一条船都看得见礁石，党员说这就是他们理解的政府透明和公开信息。改名时旗上的夜景改成了这面更像标志的旗。"
+      en: "The flag is golden yellow, with a dark blue band from the lower hoist to the upper fly and a dark blue lighthouse above it. Golden yellow is the liberals' traditional colour and the light the lighthouse throws on the sea; the band is the sea lane of the slogan 'light every sea lane'; the lighthouse does not tell a ship where to go but lets every ship see the rocks, which members say is what they mean by open government and open information. The night scene on the old flag gave way to this more emblem-like design when the party was renamed."
+
+  - id: pty_ydphtm   # 罗盘党
+    era: logo
+    pattern: {zh: "中间派单色徽章旗", en: "Centrist plain flag with an emblem"}
+    flag: {layout: banner, colors: ["#8459D6"], charge: compass, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#8459D6", means: {zh: "紫色由红与蓝调和而成，不左不右", en: "Purple, mixed from red and blue: neither left nor right"}, source: {zh: "不左不右，只往前"}}
+      - {part: charge, charge: compass, color: "#FFFFFF", means: {zh: "罗盘，先看指针再定方向", en: "The compass: read the needle, then set the course"}, source: {zh: "先看数据，再定方向"}}
+    notes:
+      zh: "党旗是紫色旗面上的一枚白色罗盘。紫色不属于任何一派，表示罗盘党自称的「不左不右，只往前」，只看指针指向哪里；罗盘取自口号「先看数据，再定方向」，也呼应学会时期会员证上的标志。旗面刻意不加任何文字和装饰，党员说这样「误差最小」。"
+      en: "The flag is a white compass on purple. Purple, mixed from red and blue, stands for the party's claim to be 'neither left nor right, only forward', watching only where the needle points; the compass comes from the slogan 'look at the data, then set the course' and from the badge of its days as a society. The flag deliberately carries no words or ornament, which members say keeps 'the error smallest'."
+
+  - id: pty_mak5vy   # 全领地联邦联盟
+    era: modern
+    pattern: {zh: "保守派八分徽章旗", en: "Conservative gyronny flag with an emblem"}
+    inherits: {from: div_fbfqv9, element: colours}
+    flag: {layout: gyronny, colors: ["#1F4E9E", "#0B3D91", "#FFFFFF"], charge: anchor, charge_color: "#1F4E9E", outline: "#FFFFFF"}
+    elements:
+      - {part: gyrons, color: "#1F4E9E", means: {zh: "党色蓝，中右派的颜色和环岛的海", en: "The party's blue, the colour of the centre right and of the sea round the island"}, source: {zh: "主要中右政党"}}
+      - {part: gyrons, color: "#0B3D91", means: {zh: "领地的深蓝；八格是党规准许联邦派用的「八方」图形，代表各领地在共同的规则下各有自主", en: "The territory's deep blue; the eight gyrons are the 'eight ways' figure the rules allow a federalist party, the territories each with their own say under common rules"}, source: div_fbfqv9}
+      - {part: disc, color: "#FFFFFF", means: {zh: "共同的市场和规则，把八格合在一起", en: "The common market and rules that hold the eight parts together"}, source: {zh: "守住领地之间共同的市场和规则"}}
+      - {part: charge, charge: anchor, color: "#1F4E9E", means: {zh: "锚，原名锚联盟，「稳得住，才走得远」", en: "The anchor, from its old name the Anchor Union: 'hold steady to go far'"}, source: {zh: "稳得住，才走得远"}}
+    notes:
+      zh: "党旗由党色蓝和领地深蓝相间的八格组成，正中白色圆盘上是一只蓝色的锚。领地的党规不许政党用十字和八角星，只准联邦派用别的「八方」图形，八格就是各领地在共同的规则下各有自主；白色圆盘是党要守住领地之间共同的市场和规则；锚来自原名锚联盟和口号「稳得住，才走得远」。"
+      en: "The flag has eight gyrons in the party's blue and the territory's deep blue, with a blue anchor on a white disc at the centre. The territory's rules forbid parties the cross and the eight-pointed star and allow a federalist party only another 'eight ways' figure: the eight gyrons are the territories, each with its own say under common rules. The white disc is the common market and rules between the territories the party wants to keep; the anchor comes from its old name, the Anchor Union, and the slogan 'hold steady to go far'."
+
+  - id: pty_0h5194   # 岛民之声爱国阵线
+    era: founding
+    pattern: {zh: "民粹派竖条徽章旗", en: "Populist bicolour with an emblem"}
+    flag: {layout: bands, colors: ["#7B5E3B", "#F3E9D2"], vertical: true, ratio: [1, 2], charge: horn, charge_band: 1, charge_color: "#7B5E3B"}
+    elements:
+      - {part: hoist band, color: "#7B5E3B", means: {zh: "党色褐，渔船的木板、矿区的泥土和卡车的轮胎印", en: "The party's brown, the planks of fishing boats, the mud of the mines and the tyre tracks of lorries"}, source: {zh: "靠反对燃油税起家的抗议党"}}
+      - {part: fly band, color: "#F3E9D2", means: {zh: "晒网的沙滩", en: "The beaches where nets are dried"}, source: {zh: "让岛民自己说话"}}
+      - {part: charge, charge: horn, color: "#7B5E3B", means: {zh: "号角，车队请愿时司机们一齐鸣笛，让偏远的声音传到首府", en: "The horn: the drivers sounding their horns together on the convoy petition, so that remote places are heard in the capital"}, source: {zh: "觉得自己被首府忽视的人"}}
+    notes:
+      zh: "党旗由褐色和米色两道竖条组成，靠旗杆的褐色条较窄，较宽的米色条上是一只褐色号角。褐色是渔船的木板、矿区的泥土和卡车的轮胎印，这个党本是靠反对燃油税起家的抗议党；米色是晒网的沙滩；号角来自车队请愿时司机们一齐鸣笛的场面，要让那些觉得自己被首府忽视的人的声音传到首府，正如口号「让岛民自己说话」。"
+      en: "The flag has two upright bands, a narrower brown one at the hoist and a broader beige one carrying a brown horn. Brown is the planks of fishing boats, the mud of the mines and the tyre tracks of lorries, for a party that began as a protest against fuel tax; beige is the beaches where nets are dried; the horn recalls the drivers sounding their horns together on the convoy petition, carrying the voices of people who feel the capital ignores them, as the slogan says: let the islanders speak for themselves."
+
+  - id: pty_fn97vt   # 开源党
+    era: logo
+    pattern: {zh: "数字权利党单色徽章旗", en: "Digital-rights party plain flag with an emblem"}
+    flag: {layout: banner, colors: ["#6D6875"], charge: brackets, charge_color: "#9EF0B5"}
+    elements:
+      - {part: field, color: "#6D6875", means: {zh: "党色灰紫，程序员熟悉的深色编辑器", en: "The party's grey-violet, the dark editor programmers know"}, source: {zh: "公开的代码，公开的政府"}}
+      - {part: charge, charge: brackets, color: "#9EF0B5", means: {zh: "终端字符色的代码括号：把权力放进括号，公开、有边界、谁都能读", en: "Code brackets in terminal green: power put in brackets, open, bounded and readable by all"}, source: {zh: "政府应当像公开的代码一样谁都能检查"}}
+    notes:
+      zh: "党旗是深灰色的纯色旗面，中间一对夹着一道斜线的薄荷绿代码括号。深灰是程序员熟悉的编辑器背景，薄荷绿是终端里字符的颜色。括号在代码里圈出一段谁都能调用、也能检查的内容，党员说这是「把权力放进括号」：政府应当像公开的代码一样谁都能检查，正合口号「公开的代码，公开的政府」。括号里只有一道斜线，内容由公民来写。"
+      en: "The flag is plain grey-violet with a pair of mint-green code brackets round a slash. Grey-violet is the background of a programmer's editor, mint green the colour of characters on a terminal. In code, brackets enclose something anyone can call and check; members call it 'putting power in brackets': the government should be open to inspection like open code, as the slogan 'open code, open government' says. Between the brackets there is only a slash; the citizens write the rest."
+
+  - id: pty_x004cm   # 渔农党
+    era: founding
+    pattern: {zh: "农民党双色横条旗", en: "Agrarian party bicolour with emblems"}
+    flag: {layout: bands, colors: ["#7BA23F", "#1F6FA8"], charge: wheat, charge_band: 0, charge_color: "#FFFFFF", extra: [{charge: fish, color: "#FFFFFF", x: 30, y: 30, size: 15}]}
+    elements:
+      - {part: upper band, color: "#7BA23F", means: {zh: "党色草绿，田野和牧场", en: "The party's grass green, the fields and pastures"}, source: {zh: "有人种地，有人出海，才有饭吃"}}
+      - {part: lower band, color: "#1F6FA8", means: {zh: "海蓝，海洋和渔场", en: "Sea blue, the ocean and the fishing grounds"}, source: {zh: "沿海的渔民和养殖户"}}
+      - {part: charge, charge: wheat, color: "#FFFFFF", means: {zh: "麦穗，种地的人", en: "The ear of wheat, the people who farm"}, source: {zh: "内陆的奶农、牧民和林业工人"}}
+      - {part: charge, charge: fish, color: "#FFFFFF", means: {zh: "鱼，出海的人", en: "The fish, the people who go to sea"}, source: {zh: "沿海的渔民和养殖户"}}
+    notes:
+      zh: "党旗由一条草绿色和一条海蓝色的色带组成，绿带上是一穗白色的麦子，蓝带上游着一条白色的鱼，分别代表内陆的奶农、牧民和林业工人，以及沿海的渔民和养殖户。两条色带一样宽，说明农民和渔民在党内地位相同，正合口号「有人种地，有人出海，才有饭吃」。党员自嘲这面旗「能做一顿饭」。"
+      en: "The flag has a grass-green band over a sea-blue one, a white ear of wheat on the green and a white fish swimming in the blue: the dairy farmers, herders and foresters of the interior and the fishers and fish farmers of the coast. The bands are of equal width because farmers and fishers stand equal in the party, as the slogan says: someone farms, someone goes to sea, and so there is food. Members joke that the flag 'makes a meal'."
+
+  - id: pty_k4krwn   # 长屋党
+    era: founding
+    pattern: {zh: "保守派单色徽章旗", en: "Conservative plain flag with an emblem"}
+    flag: {layout: banner, colors: ["#2C3E50"], charge: longhouse, charge_color: "#C9A227"}
+    elements:
+      - {part: field, color: "#2C3E50", means: {zh: "党色深蓝，北方的夜和海", en: "The party's dark blue, the northern night and sea"}, source: {zh: "传统保守派"}}
+      - {part: charge, charge: longhouse, color: "#C9A227", means: {zh: "金色长屋：火塘的光，一家几代人同在一个屋顶下", en: "The gold longhouse: the light of the hearth, generations of one family under one roof"}, source: {zh: "守住炉火"}}
+    notes:
+      zh: "党旗是深蓝色的纯色旗面，中间一座金色的长屋。深蓝是北方的夜和海，金色是火塘的光，也是老船坞里桐油木料的颜色。长屋象征一家几代人围着火塘过日子的方式，正是党名和口号「守住炉火」的来源；党要把长屋遗址和老船坞列入保护名录。旗上只画屋子不画人，党员说屋子在，人就会回来。"
+      en: "The flag is plain dark blue with a gold longhouse. Dark blue is the northern night and sea, gold the light of the hearth and the colour of oiled timber in the old shipyards. The longhouse stands for generations of a family living round one hearth, the source of the party's name and its slogan 'keep the hearth'; the party wants longhouse sites and old shipyards protected. Only the house is drawn, not the people: members say that while the house stands, the people will come back."
+
+  - id: pty_w45j5f   # 海港运动
+    era: founding
+    pattern: {zh: "市政党旗杆三角条纹旗", en: "Municipalist flag, a hoist triangle over stripes"}
+    flag: {layout: hoist, colors: ["#0F3B5F", "#1F9ACF", "#FFFFFF", "#1F9ACF"], charge: gull, charge_color: "#FFFFFF"}
+    elements:
+      - {part: triangle, color: "#0F3B5F", means: {zh: "深蓝三角，老港的码头和城市的根", en: "The dark blue triangle, the quays of the old harbour and the city's roots"}, source: {zh: "维京港是北维京岛最早的城市"}}
+      - {part: stripes, color: "#1F9ACF", means: {zh: "党色海蓝，港湾里一道道的浪", en: "The party's sea blue, the waves in the harbour"}, source: {zh: "维京港的事，维京港定"}}
+      - {part: stripes, color: "#FFFFFF", means: {zh: "航道标线", en: "The lines that mark the channel"}, source: {zh: "老城和港区的规划"}}
+      - {part: charge, charge: gull, color: "#FFFFFF", means: {zh: "海鸥绕着港口飞、从不远去：只认这一座港", en: "The gull circles the harbour and never strays: loyal to this one port"}, source: {zh: "只在维京港和周边竞选"}}
+    notes:
+      zh: "党旗靠旗杆一侧是一个深蓝色的三角，旗面是海蓝与白色相间的横条，三角里飞着一只白色的海鸥。深蓝三角是老港的码头和城市的根，维京港是北维京岛最早的城市；海蓝和白色的横条是港湾里的浪和航道标线。海鸥总是绕着港口飞，从不远去，就像只在维京港和周边竞选的海港运动，口号是「维京港的事，维京港定」。"
+      en: "A dark blue triangle at the hoist lies over stripes of sea blue and white, with a white gull flying in the triangle. The triangle is the quays of the old harbour and the roots of the city, Viking Harbour being the oldest city on North Viking Island; the blue and white stripes are the waves and channel markings of the harbour. The gull always circles the port and never goes far, like a movement that stands only in Viking Harbour and around it, with the slogan 'Viking Harbour decides for Viking Harbour'."
+
+  - id: pty_p15smt   # 巴克汉姆人联盟
+    era: founding
+    pattern: {zh: "语言少数派斜分徽章旗", en: "Language-minority party flag, divided per bend with an emblem"}
+    flag: {layout: diagonal, colors: ["#A23E8C", "#F7E6F0"], charge: tower, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper, color: "#A23E8C", means: {zh: "党色紫色，一种语言", en: "The party's magenta, one of the two languages"}, source: {zh: "两种语言，一个家"}}
+      - {part: lower, color: "#F7E6F0", means: {zh: "浅粉，另一种语言；两色共用一面旗", en: "Pale pink, the other language; the two colours share one flag"}, source: {zh: "两种语言，一个家"}}
+      - {part: charge, charge: tower, color: "#FFFFFF", means: {zh: "萨科勒老城的钟楼，联盟要修缮的地标", en: "The clock tower of Sakkole's old town, the landmark the League wants restored"}, source: {zh: "修缮萨科勒老城的钟楼和石桥"}}
+    notes:
+      zh: "党旗沿对角线分成紫色与浅粉两色，紫色一侧是一座白色的钟楼。两种颜色象征两种语言：彼此不同，却共用一面旗，正合口号「两种语言，一个家」。钟楼取自萨科勒老城的石砌钟楼，是巴克汉姆人社群熟悉的地标，联盟主张修缮萨科勒老城的钟楼和石桥。党员说，钟楼每到整点同时为两种语言的人报时。"
+      en: "The flag is divided diagonally into magenta and pale pink, with a white clock tower on the magenta. The two colours are the two languages, different but sharing one flag, as in the slogan 'two languages, one home'. The tower is the stone clock tower of Sakkole's old town, a landmark the Buckham community knows well, and the League wants the old town's tower and stone bridge restored. Members say the tower strikes the hour for speakers of both languages at once."
+
+  - id: pty_bvpxk0   # 星途党
+    era: modern
+    pattern: {zh: "科技派弧带徽章旗", en: "Tech-party swoosh flag with an emblem"}
+    flag: {layout: swoosh, colors: ["#3B3F8F", "#FFFFFF"], charge: orbit, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#3B3F8F", means: {zh: "党色靛蓝，天文台每晚看到的夜空", en: "The party's indigo, the night sky the observatory sees every night"}, source: {zh: "下一站：星空"}}
+      - {part: swoosh, color: "#FFFFFF", means: {zh: "火箭从西荒高原升空的轨迹", en: "The path of a rocket rising from the Western Wastes plateau"}, source: {zh: "西荒高原发射场"}}
+      - {part: charge, charge: orbit, color: "#FFFFFF", means: {zh: "卫星的轨道，也是党名里的「途」", en: "A satellite's orbit, and the 'way' in the party's name"}, source: {zh: "以航天和科研为核心议题"}}
+    notes:
+      zh: "党旗是靛蓝色旗面，一道白色弧带从旗杆下角扬向旗尾上角，左上方是一条白色的轨道。靛蓝是天文台每晚看到的夜空，口号是「下一站：星空」；弧带是火箭从西荒高原发射场升空的轨迹；轨道象征人造卫星，也象征党名里的「途」。这个以航天和科研为核心议题的小党，把原来山脊夜景的旗改成了这面标志旗。"
+      en: "The flag is indigo, with a white band sweeping from the lower hoist to the upper fly and a white orbit in the upper hoist. Indigo is the night sky the observatory sees, as in the slogan 'next stop: the stars'; the band is the climb of a rocket from the Western Wastes launch site; the orbit stands for satellites and for the 'way' in the party's name. This small party of space and science replaced its old flag, a night scene over a ridge, with this emblem."
+
+  - id: pty_xmdckb   # 高地牧场联盟
+    era: modern
+    pattern: {zh: "农民党锯齿分界徽章旗", en: "Agrarian flag divided by an indented line, with an emblem"}
+    flag: {layout: dancetty, colors: ["#8C6A3F", "#FFFFFF"], count: 5, charge: antlers, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper, color: "#8C6A3F", means: {zh: "党色褐，夏季牧场的泥土和枯草", en: "The party's brown, the earth and dry grass of the summer pastures"}, source: {zh: "内陆山区的牧民和小农"}}
+      - {part: lower, color: "#FFFFFF", means: {zh: "锯齿是内陆的山峰，白色是冬天的雪：党要领地负担牧区道路的冬季除雪", en: "The teeth are the inland peaks and white the winter snow: the party wants the territory to clear the pasture roads in winter"}, source: {zh: "牧区道路的冬季除雪"}}
+      - {part: charge, charge: antlers, color: "#FFFFFF", means: {zh: "驯鹿角，传统的放牧和转场，每年脱落又重新长出", en: "Reindeer antlers, the traditional herding and its seasonal moves, shed and grown again every year"}, source: {zh: "把驯鹿和牛羊的传统放牧路线写入土地法"}}
+    notes:
+      zh: "党旗由一道锯齿线分成上下两部分，上方是褐色，下方是白色的山峰，褐色里是一对白色的驯鹿角。褐色是夏季牧场的泥土和枯草；白色的锯齿是内陆的山峰和冬天的雪，联盟要领地负担牧区道路的冬季除雪；驯鹿角象征党要写入土地法的传统放牧路线，鹿角每年脱落又重新长出，就像山里人一年年守着牧场。口号是「山上也有人」。"
+      en: "An indented line divides the flag into brown above and white peaks below, with a pair of white reindeer antlers on the brown. Brown is the earth and dry grass of the summer pastures; the white teeth are the inland peaks and the winter snow, and the Union wants the territory to clear the pasture roads in winter; the antlers are the traditional herding routes it wants written into the land law, shed and grown again every year as the highlanders keep their pastures year after year. Its slogan: there are people up the mountain too."
+
+  # ---------------------------------------------------------------- Viking Islands (div_raat4g)
+  # party_rules: the two big parties keep the colonial assembly's habit, two colours parted by a wavy line with a
+  # nautical emblem; small parties use bands with an emblem; no party puts the territory flag in the canton.
+  - id: pty_z573k7   # 第一群岛社会民主党
+    era: founding
+    pattern: {zh: "群岛议会式波浪分界航海徽旗", en: "Island-assembly flag, two colours parted by a wavy line with a nautical emblem"}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: banner, colors: ["#D7263D", "#1B4F9C"], division: wavy, charge: sail, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper, color: "#D7263D", means: {zh: "党色红，群岛渔船旧时染成红褐色的帆，船工们自己的颜色；也是社会民主派的红", en: "The party's red, the red-brown sails of the islands' old fishing boats, the boatmen's own colour; also the red of social democracy"}, source: div_raat4g}
+      - {part: lower, color: "#1B4F9C", means: {zh: "领地的海蓝，把各岛连在一起的海峡；波浪线是风浪里同舟共济", en: "The territory's sea blue, the straits that link the islands; the wavy line is sharing one boat in a storm"}, source: div_raat4g}
+      - {part: charge, charge: sail, color: "#FFFFFF", means: {zh: "群岛渔船的老式帆：风是大家的，帆也是大家的", en: "The old-style sail of the islands' fishing boats: the wind is everyone's, and so is the sail"}, source: {zh: "同一阵风，同一条船"}}
+    notes:
+      zh: "党旗由红色和海蓝两色组成，中间以一道波浪线分开，旗面上是一面白色的老式渔船帆。红色取自群岛渔船旧时染成红褐色的帆，是船工们自己的颜色，也是社会民主派的红；海蓝是把群岛连在一起的海峡，波浪线是风浪里同舟共济。老党员常说「风是大家的，帆也是大家的」，口号「同一阵风，同一条船」由此而来。帆画得朴素，因为它属于每一个出海的人。"
+      en: "The flag is red and sea blue parted by a wavy line, with a white old-style fishing sail. The red is the red-brown the islands' fishing boats once dyed their sails, the boatmen's own colour and the red of social democracy; the sea blue is the straits that join the islands, the wavy line sharing one boat in a storm. Old members say 'the wind is everyone's, and so is the sail', the source of the slogan 'one wind, one boat'. The sail is drawn plainly because it belongs to everyone who goes to sea."
+
+  - id: pty_hwkmx1   # 蓝桨保守党
+    era: founding
+    pattern: {zh: "群岛议会式波浪分界航海徽旗", en: "Island-assembly flag, two colours parted by a wavy line with a nautical emblem"}
+    flag: {layout: banner, colors: ["#2F6DB5", "#1B3F73"], division: wavy, charge: rudder, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper, color: "#2F6DB5", means: {zh: "党色蓝，晴天的海面", en: "The party's blue, the sea on a fine day"}, source: {zh: "划得稳，靠得岸"}}
+      - {part: lower, color: "#1B3F73", means: {zh: "深蓝，深水；波浪线是船走过的航道", en: "Dark blue, deep water; the wavy line is the wake of a ship"}, source: {zh: "划得稳，靠得岸"}}
+      - {part: charge, charge: rudder, color: "#FFFFFF", means: {zh: "殖民时代船东们举的蓝桨，本是长船尾部转向的舵桨：舵要有人稳稳把住", en: "The blue oar the shipowners raised in colonial days, really the steering oar at a longship's stern: someone must hold the helm steady"}, source: {zh: "蓝桨守的是规矩"}}
+    notes:
+      zh: "党旗由两种蓝色组成，中间以一道波浪线分开，旗面上是一支白色的舵桨。浅一些的蓝是晴天的海面，深蓝是深水，波浪线是船走过的航道。党名叫蓝桨，旗上画的却不是划水的桨：殖民时代船东们举的那支蓝桨，本来就是长船尾部用来转向的舵桨。党内爱说桨要大家一起划，舵要有人稳稳把住，所谓「蓝桨守的是规矩」，口号是「划得稳，靠得岸」。"
+      en: "The flag is two blues parted by a wavy line, with a white steering oar. The lighter blue is the sea on a fine day, the darker deep water, the wavy line a ship's wake. The party is called the Blue Oar, but the oar on the flag is not for rowing: the blue oar the shipowners raised in colonial days was the steering oar at a longship's stern. Members like to say that everyone rows but someone must hold the helm, that 'the Blue Oar keeps the rules'; the slogan is 'row steady, reach the shore'."
+
+  - id: pty_vxz9jt   # 小岛联邦党
+    era: modern
+    pattern: {zh: "小党横条徽章旗", en: "Small-party banner of bands with an emblem"}
+    inherits: {from: div_raat4g, element: colours}
+    flag: {layout: bands, colors: ["#4FB3A9", "#FFFFFF", "#1B4F9C"], ratio: [3, 1, 1], charge: isles, charge_band: 0, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper band, color: "#4FB3A9", means: {zh: "党色青色，浅海、礁盘和外岛航道上的海水", en: "The party's teal, the shallows, reefs and the water of the outer-island lanes"}, source: {zh: "外围小岛的居民"}}
+      - {part: middle band, color: "#FFFFFF", means: {zh: "领地旗的白，浪花", en: "The territory's white, the spray"}, source: div_raat4g}
+      - {part: lower band, color: "#1B4F9C", means: {zh: "领地的海蓝，把小岛和大岛连起来的渡轮航线", en: "The territory's sea blue, the ferry routes that join the small isles to the large"}, source: div_raat4g}
+      - {part: charge, charge: isles, color: "#FFFFFF", means: {zh: "一组小岛，取自第一次大会时渡轮甲板上手绘的横幅", en: "A group of small isles, from the hand-painted banner on a ferry deck at the first congress"}, source: {zh: "别让最后一盏灯熄灭"}}
+    notes:
+      zh: "党旗是三道横条，宽的青色条在上，下面是一道白条和一道海蓝条，青色条上是一组白色的小岛。青色是浅海、礁盘和外岛航道上的海水；白色和海蓝取自领地的颜色，是浪花和把外围小岛与大岛连起来的渡轮航线。小岛图案取自第一次大会时渡轮甲板上手绘的横幅，口号是「别让最后一盏灯熄灭」。按领地的习惯，小党用横条加标志物。"
+      en: "The flag has three bands, a broad teal one above a white and a sea-blue one, with a group of white isles on the teal. Teal is the shallows, reefs and the water of the outer-island lanes; white and sea blue are the territory's colours, the spray and the ferry routes that join the outer isles to the large ones. The isles come from a banner painted by hand on a ferry deck at the first congress; the slogan is 'don't let the last light go out'. By the territory's custom, small parties fly bands with an emblem."
+
+  - id: pty_9w8gxv   # 自由港党
+    era: modern
+    pattern: {zh: "小党横条徽章旗", en: "Small-party banner of bands with an emblem"}
+    flag: {layout: bands, colors: ["#C9A227", "#1B1B1B"], ratio: [2, 1], charge: prow, charge_band: 0, charge_color: "#1B1B1B"}
+    elements:
+      - {part: upper band, color: "#C9A227", means: {zh: "党色金，贸易带来的财富和商港夜里的灯光", en: "The party's gold, the wealth trade brings and the lights of the port at night"}, source: {zh: "免税自由港"}}
+      - {part: lower band, color: "#1B1B1B", means: {zh: "黑色，账本上的墨水和夜里的深海", en: "Black, the ink of the ledger and the deep sea at night"}, source: {zh: "古典自由主义小党"}}
+      - {part: charge, charge: prow, color: "#1B1B1B", means: {zh: "劈开海水的船首：先开出航道，再谈别的", en: "A prow cutting the water: open the sea lane first, talk about the rest later"}, source: {zh: "少一张表格，多一条船"}}
+    notes:
+      zh: "党旗由宽的金色横条和窄的黑色横条组成，金色上是一只黑色的船首。金色是贸易带来的财富，也是党要建成的免税自由港夜里的灯光；黑色是账本上的墨水和夜里的深海；劈开海水的船首被党员读作「先开出航道，再谈别的」，口号是「少一张表格，多一条船」。按领地的习惯，小党用横条加标志物。"
+      en: "The flag has a broad gold band over a narrow black one, with a black prow on the gold. Gold is the wealth of trade and the night lights of the free port the party wants to build; black is the ink of the ledger and the deep sea at night; members read the prow cutting the water as 'open the lane first, talk about the rest later', and the slogan is 'one form fewer, one ship more'. By the territory's custom, small parties fly bands with an emblem."
+
+  # ---------------------------------------------------------------- Arctic Ocean (div_hpmerr)
+  # party_rules: the cairn and the polar star are the territory's; the Tavrulit People's Party and the Way of the
+  # Elders may use the stepped-diamond border (a national pattern); other parties use bands, bends and emblems.
+  - id: pty_6yj1xj   # 塔夫鲁利特人民党
+    era: founding
+    pattern: {zh: "原住民政党滚边徽章旗", en: "Indigenous party flag with a patterned hoist border"}
+    inherits: {from: div_8c2skk, element: border}
+    flag: {layout: border, colors: ["#B23A48", "#1C2B4A", "#FFFFFF"], charge: whaletail, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#B23A48", means: {zh: "党色红，代表人", en: "The party's red, for the people"}, source: div_hpmerr}
+      - {part: border, color: "#1C2B4A", means: {zh: "极夜里的海；花纹带取自塔夫鲁利特人皮袍边缘的阶梯菱形绣纹", en: "The sea in the polar night; the band is the stepped-diamond embroidery on the hem of Tavrulit fur coats"}, source: div_8c2skk}
+      - {part: pattern, color: "#FFFFFF", means: {zh: "冰雪", en: "Ice and snow"}, source: div_hpmerr}
+      - {part: charge, charge: whaletail, color: "#FFFFFF", means: {zh: "鲸尾，以渔猎为生的祖辈；沉下去的还会再浮上来", en: "The whale's tail, the ancestors who lived by hunting and fishing; what dives will surface again"}, source: {zh: "这片土地记得我们"}}
+    notes:
+      zh: "党旗靠旗杆的一侧是一条深蓝底白花纹的阶梯菱形花纹带，红色旗面上是一条白色鲸尾。花纹带取自塔夫鲁利特人皮袍边缘的传统绣纹，这是民族纹样，领地准许两个原住民政党使用；鲸尾是鲸鱼潜入深海前露出水面的那一刻，象征以渔猎为生的祖辈，也象征沉下去的还会再浮上来，正如口号「这片土地记得我们」。红色代表人，深蓝是极夜里的海，白色是冰雪。"
+      en: "A stepped-diamond band, white on dark blue, runs down the hoist, and a white whale's tail lies on the red field. The band comes from the embroidery on the hems of Tavrulit fur coats, a national pattern the territory allows its two indigenous parties; the tail is the moment a whale shows before it dives, the ancestors who lived by hunting and fishing and the promise that what goes down comes up again, as the slogan says: this land remembers us. Red is the people, dark blue the sea in the polar night, white the ice and snow."
+
+  - id: pty_1aej3q   # 长老之道
+    era: founding
+    pattern: {zh: "原住民政党滚边徽章旗", en: "Indigenous party flag with a patterned hoist border"}
+    inherits: {from: div_8c2skk, element: border}
+    flag: {layout: border, colors: ["#5B3A29", "#E8D9B5", "#5B3A29"], charge: frame_drum, charge_color: "#E8D9B5"}
+    elements:
+      - {part: field, color: "#5B3A29", means: {zh: "党色褐，驯鹿皮和鼓框木头", en: "The party's brown, reindeer hide and the wood of the drum frame"}, source: {zh: "先听长者，再问风雪"}}
+      - {part: border, color: "#E8D9B5", means: {zh: "米色花纹带，皮袍边缘的阶梯菱形绣纹；冬末苔原上枯草的颜色", en: "The beige band, the stepped-diamond embroidery of the coat hems; the colour of dry tundra grass at the end of winter"}, source: div_8c2skk}
+      - {part: charge, charge: frame_drum, color: "#E8D9B5", means: {zh: "框鼓，长老之道集会开场用的鼓：长者的声音和村落的聚集", en: "The frame drum that opens the Elders' gatherings: the voice of the elders and the village coming together"}, source: {zh: "长老议事会"}}
+    notes:
+      zh: "党旗由褐色和米色构成，靠旗杆的一侧是一条阶梯菱形花纹带，旗面上是一面米色的框鼓。花纹带是塔夫鲁利特人皮袍边缘的民族纹样；框鼓是长老之道集会开场用的鼓，象征长者的声音和村落的聚集，党主张每个村落的长老议事会对土地使用有否决权，口号是「先听长者，再问风雪」。褐色是驯鹿皮和鼓框木头，米色是绷紧的鼓面，也是冬末苔原上枯草的颜色。"
+      en: "The flag is brown and beige, with a stepped-diamond band at the hoist and a beige frame drum on the field. The band is the national pattern on the hems of Tavrulit fur coats; the drum opens the Elders' gatherings and stands for the voice of the elders and the village coming together, for a party that wants each village's council of elders to have a veto over land use; its slogan is 'hear the elders first, then ask the storm'. Brown is reindeer hide and the drum's wooden frame, beige the stretched drumskin and the dry tundra grass at the end of winter."
+
+  - id: pty_ec1v2s   # 金库党
+    era: logo
+    pattern: {zh: "亲商政党方角徽章旗", en: "Pro-business party flag with a canton badge"}
+    flag: {layout: canton, colors: ["#111827", "#C9A227", "#C9A227"], charge: hexstar, charge_color: "#111827"}
+    elements:
+      - {part: field, color: "#111827", means: {zh: "党色黑，极夜，也是机房里一排排的服务器", en: "The party's black, the polar night and the rows of servers in the data halls"}, source: {zh: "数据中心的电价"}}
+      - {part: canton, color: "#C9A227", means: {zh: "金色方块，金库门和全民红利；脚下的金条是主权基金", en: "The gold canton, the vault door and the dividend for all; the gold stripe at the foot is the sovereign fund"}, source: {zh: "冰原上的金库，全民的红利"}}
+      - {part: charge, charge: hexstar, color: "#111827", means: {zh: "六边形框着四芒星，像金库门上的密码转盘，也像六个角的雪花", en: "A hexagon framing a four-pointed star, like the dial on a vault door and like a six-sided snowflake"}, source: {zh: "金融特区"}}
+    notes:
+      zh: "党旗是黑色旗面，左上角一块金色方块，里面是一个黑色六边形框着一颗四芒星，旗脚是一道金色横条。黑色是极夜，也是机房里一排排的服务器；金色方块是金库的门，六边形既像门上的密码转盘，也像一片雪花；脚下的金条是主权基金每年发给每位居民的那笔钱，冰原上的金库要让全民受益。它像一面公司旗，党员说这正是金融特区的样子。"
+      en: "The flag is black with a gold canton in which a black hexagon frames a four-pointed star, and a gold stripe along the foot. Black is the polar night and the rows of servers in the data halls; the gold canton is the vault door, the hexagon both the dial on it and a snowflake; the stripe at the foot is the dividend the sovereign fund pays every resident each year, as the slogan says: a vault on the ice, a dividend for all. It looks like a company flag, which members say is just what the financial zone looks like."
+
+  - id: pty_18qa5s   # 冶炼与矿山工会社会主义工人党
+    era: founding
+    pattern: {zh: "工会红旗", en: "Trade-union red banner"}
+    flag: {layout: soviet_stripe, colors: ["#8E2C1C", "#F2A541"], charge: gear_hammer, charge_color: "#F2A541"}
+    elements:
+      - {part: field, color: "#8E2C1C", means: {zh: "党色铁锈红，炉膛里铁水和矿石的颜色；旧工会旗的底色", en: "The party's rust red, the colour of molten iron and ore in the furnace; the field of the old union banner"}, source: {zh: "炉火不灭，饭碗不丢"}}
+      - {part: stripe, color: "#F2A541", means: {zh: "琥珀色，极夜里冶炼厂烟囱的灯火", en: "Amber, the lights on the smelter chimneys in the polar night"}, source: {zh: "冶炼工会党"}}
+      - {part: charge, charge: gear_hammer, color: "#F2A541", means: {zh: "齿轮里嵌着锤子：工人不在机器之外，而在机器的中心", en: "A hammer set in a gear: the workers are not outside the machine but at its heart"}, source: {zh: "工厂应当由在炉前干活的人管理"}}
+    notes:
+      zh: "党旗是一面铁锈红的旗面，旗脚一道琥珀色横条，靠旗杆的上角是一个琥珀色的齿轮，齿轮里嵌着一把锤子。铁锈红取自炉膛里铁水和矿石的颜色，是旧的冶炼工会党工会旗的底色；琥珀色是极夜里冶炼厂烟囱的灯火。齿轮代表工厂与机器，锤子代表亲手干活的人，锤子在齿轮之内，意思是工厂应当由在炉前干活的人管理，口号是「炉火不灭，饭碗不丢」。"
+      en: "The flag is rust red with an amber stripe along the foot and, in the upper hoist, an amber gear with a hammer set inside it. Rust red is the colour of molten iron and ore, the field of the old Smelters' Union banner; amber is the lights of the smelter chimneys in the polar night. The gear is the factory and its machines, the hammer the people who work by hand; the hammer inside the gear means the plant should be run by those who work at the furnace. The slogan: keep the furnace lit, keep the job."
+
+  - id: pty_4ahf45   # 北岸联盟
+    era: modern
+    pattern: {zh: "地区党斜带徽章旗", en: "Regional party flag with a bend and an emblem"}
+    inherits: {from: div_hpmerr, element: colours}
+    flag: {layout: bend, colors: ["#5DA9E9", "#FFFFFF", "#0B1A36"], charge: snowflake, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper, color: "#5DA9E9", means: {zh: "党色浅蓝，封冻的海面上的天光", en: "The party's light blue, the daylight over the frozen sea"}, source: {zh: "冰封的海岸也要通航"}}
+      - {part: bend, color: "#FFFFFF", means: {zh: "白色斜带，破冰船在冰上开出的航道", en: "The white bend, the channel an icebreaker cuts through the ice"}, source: {zh: "补给全靠破冰船和飞机"}}
+      - {part: lower, color: "#0B1A36", means: {zh: "领地的夜空蓝，九十九天的极夜", en: "The territory's night-sky blue, the ninety-nine days of polar night"}, source: div_hpmerr}
+      - {part: charge, charge: snowflake, color: "#FFFFFF", means: {zh: "雪花：每个小镇像雪花的一瓣，各不相同，又连在一起", en: "The snowflake: every small town like one arm of it, each different, all joined"}, source: {zh: "北岸的事情应当在北岸决定"}}
+    notes:
+      zh: "党旗一道白色斜带从旗杆上角伸向旗尾下角，上方是浅蓝，下方是夜空蓝，右上方是一枚白色的雪花。浅蓝是封冻海面上的天光，夜空蓝是北岸小镇每年九十九天的极夜；白色斜带是破冰船在冰上开出的航道，那里的补给全靠破冰船和飞机，口号是「冰封的海岸也要通航」。雪花寓意每个小镇像雪花的一瓣，各不相同，又连在一起：北岸的事情应当在北岸决定。"
+      en: "A white bend runs from the upper hoist to the lower fly, with light blue above, night-sky blue below and a white snowflake in the upper fly. Light blue is the daylight over the frozen sea, night-sky blue the ninety-nine days of polar night in the North Shore towns; the bend is the channel an icebreaker cuts, since supplies come only by icebreaker and plane, as in the slogan 'even a frozen coast must be navigable'. The snowflake means each town is one arm of it, each different, all joined: the North Shore's affairs should be decided on the North Shore."
+
+  - id: pty_xbk4h7   # 北方领土保守党
+    era: modern
+    pattern: {zh: "保守派斜分徽章旗", en: "Conservative flag divided per bend with an emblem"}
+    flag: {layout: diagonal, colors: ["#9C5B2E", "#F4F8FB"], charge: bear, charge_color: "#F4F8FB"}
+    elements:
+      - {part: upper, color: "#9C5B2E", means: {zh: "党色铜褐，冰原上傍晚的天色，也是老向导皮大衣的颜色", en: "The party's copper brown, the evening sky over the ice and the colour of an old guide's fur coat"}, source: {zh: "冰川向导"}}
+      - {part: lower, color: "#F4F8FB", means: {zh: "领地的冰白，西尔米冰盖和自由邦的荒地", en: "The territory's ice white, the Silmi ice cap and the free state's open land"}, source: div_hpmerr}
+      - {part: charge, charge: bear, color: "#F4F8FB", means: {zh: "白熊，冰原上最古老的邻居，也是党员出门要带防熊步枪的原因", en: "The white bear, the oldest neighbour on the ice and the reason members carry a bear rifle"}, source: {zh: "防熊步枪许可证"}}
+    notes:
+      zh: "党旗沿对角线分为铜褐和冰白两色，铜褐一侧立着一头冰白色的熊。铜褐色是冰原上傍晚的天色，也是冰川向导皮大衣的颜色；冰白是领地的冰原，西尔米冰盖和自由邦上任人自建住房的荒地。白熊是冰原上最古老的邻居，也是党主张在各镇办事处当场办理防熊步枪许可证的原因。口号是「自己的雪自己铲」。"
+      en: "The flag is divided diagonally into copper brown and ice white, with an ice-white bear on the brown. Copper brown is the evening sky over the ice and the colour of a glacier guide's fur coat; ice white is the territory's ice, the Silmi ice cap and the free state's open land where residents may build their own houses. The bear is the oldest neighbour on the ice, and the reason the party wants bear-rifle permits issued on the spot in every town office. Its slogan: shovel your own snow."
+
+  # ---------------------------------------------------------------- Long Summer Islands (div_nwm019)
+  # party_rules: the rising sun and the disc of the old kingdom's flag are the territory's and its cities'; the
+  # International keeps its plain red flag with a small gold hammer and sickle (M58); the Commune red and black
+  # without a star; other parties use bands, bends and emblems.
+  - id: pty_09zrw1   # 国际共产党
+    era: modern
+    pattern: {zh: "共产党素红旗", en: "Communist plain red flag"}
+    flag: {layout: banner, colors: ["#CC0000"], extra: [{charge: hammer_sickle, color: "#FFD700", x: 12, y: 12, size: 16}]}
+    elements:
+      - {part: field, color: "#CC0000", means: {zh: "红色，各地劳动者的团结；整面红色留出来，表示党只是更大队伍里的一个小队", en: "Red, the solidarity of working people everywhere; the field left plain because the party is one small unit in a larger column"}, source: {zh: "共有的才是长久的"}}
+      - {part: charge, charge: hammer_sickle, color: "#FFD700", means: {zh: "镰刀是创党时的稻农合作社，锤子是港口和工厂的工人，五角星是大学读书会和年轻党员；金色是收成", en: "The sickle is the rice co-operatives at the founding, the hammer the port and factory workers, the star the university reading circles and young members; gold is the harvest"}, source: {zh: "改良共产主义"}}
+    notes:
+      zh: "党旗是一面素红旗，金色的镰刀、锤子和五角星缩在靠旗杆的上角，在党第二次改名时启用。主张改名的一方说，图案缩到一角、把整面红色留出来，意思是党只是一支更大队伍里的一个小队。镰刀代表创党时的稻农合作社，锤子代表港口和工厂的工人，五角星代表大学读书会和年轻党员；红色象征各地劳动者的团结，金色象征收成。"
+      en: "The party flag is plain red with a gold hammer, sickle and star drawn small in the upper hoist, adopted at the party's second renaming. Those who pressed for the new name said that shrinking the emblem into the corner and leaving the red open meant the party is only one small unit in a larger column. The sickle stands for the rice co-operatives of its founding, the hammer for port and factory workers, the star for the university reading circles and young members; the red is the solidarity of working people everywhere, the gold the harvest."
+
+  - id: pty_6c94cq   # 人民公社共产主义运动
+    era: revolution
+    pattern: {zh: "自由意志共产主义红黑斜分旗", en: "Libertarian-communist red and black flag divided per bend"}
+    flag: {layout: diagonal, colors: ["#E63946", "#1B1B1B"], charge: ring_homes, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper, color: "#E63946", means: {zh: "党色红，共产主义", en: "The party's red, communism"}, source: {zh: "人民公社共产主义运动"}}
+      - {part: lower, color: "#1B1B1B", means: {zh: "黑色，拒绝等级与命令的自由传统；红黑缺一不可", en: "Black, the libertarian refusal of rank and command; red and black need each other"}, source: {zh: "自由是方法，公社是地方，共产主义是目的"}}
+      - {part: charge, charge: ring_homes, color: "#FFFFFF", means: {zh: "一圈屋门朝向圆心的房屋：街区大会，每一户都面对共同的广场", en: "A ring of houses with their doors to the centre: the neighbourhood assembly, every household facing the common square"}, source: {zh: "一切归于大会"}}
+    notes:
+      zh: "党旗沿一条从旗尾上角斜向旗杆下角的斜线一分为二，靠旗杆的上半是红色，另一半是黑色。红黑斜分是工团主义和无政府传统的旗：红色是共产主义，黑色是拒绝等级与命令的自由传统，用成员的话说「自由是方法，公社是地方，共产主义是目的」。红色上是一圈白色的房屋，屋门都朝向圆心，象征街区大会，正合口号「一切归于大会」。旗上没有星。"
+      en: "The flag is divided by a line from the upper fly to the lower hoist, red in the upper hoist half and black in the other. Red and black divided diagonally is the flag of the syndicalist and anarchist tradition: red is communism, black the libertarian refusal of rank and command; in members' words, 'freedom is the method, the commune the place, communism the aim'. On the red is a ring of white houses with their doors to the centre, the neighbourhood assembly, as the slogan says: all power to the assembly. The flag has no star."
+
+  - id: pty_e7tyeb   # 伊武兰民族复兴党
+    era: modern
+    pattern: {zh: "族群地区党斜带徽章旗", en: "Ethnic-regionalist flag with a bend and an emblem"}
+    inherits: {from: div_nwm019, element: colours}
+    flag: {layout: bend, colors: ["#D9822B", "#F6C343", "#8E1B3A"], charge: hornbill, charge_color: "#8E1B3A"}
+    elements:
+      - {part: upper, color: "#D9822B", means: {zh: "党色橙，寺庙屋瓦和成熟稻谷", en: "The party's orange, temple roof tiles and ripe rice"}, source: {zh: "修复古王国的寺庙、水渠和梯田"}}
+      - {part: bend, color: "#F6C343", means: {zh: "古王旗的金色，一条从古到今的路", en: "The gold of the old royal banner, a road from the old kingdom to today"}, source: div_nwm019}
+      - {part: lower, color: "#8E1B3A", means: {zh: "深红，古王国的旧色，伊武兰语是古王国的语言", en: "Deep crimson, the old kingdom's colour; Ivuran was the kingdom's language"}, source: {zh: "伊武兰语是群岛古王国的语言"}}
+      - {part: charge, charge: hornbill, color: "#8E1B3A", means: {zh: "犀鸟：「犀鸟记得每一棵结过果的树」，记忆与回报", en: "The hornbill: 'the hornbill remembers every tree that bore fruit', memory and return"}, source: {zh: "用自己的语言说出自己的名字"}}
+    notes:
+      zh: "党旗一道金色斜带从旗杆上角伸向旗尾下角，上方是橙色，下方是深红，右上方是一只深红色的犀鸟。橙色是寺庙屋瓦和成熟稻谷的颜色，深红与金色取自古王国的旧色，伊武兰语正是古王国的语言；古王旗的圆片留给领地和城市，党旗不用。犀鸟出自伊武兰老话「犀鸟记得每一棵结过果的树」，象征记忆与回报，口号是「用自己的语言说出自己的名字」。"
+      en: "A gold bend runs from the upper hoist to the lower fly, with orange above, deep crimson below and a deep crimson hornbill in the upper fly. Orange is temple roof tiles and ripe rice; deep crimson and gold are the old kingdom's colours, Ivuran being the kingdom's language; the disc of the old royal banner is kept for the territory and its cities, so the party leaves it out. The hornbill comes from the Ivuran saying 'the hornbill remembers every tree that bore fruit', memory and return; the slogan is 'say your own name in your own language'."
+
+  - id: pty_4zctgr   # 梯田农民党
+    era: founding
+    pattern: {zh: "农民党三色横条旗", en: "Agrarian party flag of three bands with an emblem"}
+    flag: {layout: bands, colors: ["#4C8C2B", "#7DB24A", "#A9CF6B"], charge: terraces, charge_band: 1, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper band, color: "#4C8C2B", means: {zh: "党色深绿，山顶的森林", en: "The party's dark green, the forest on the summit"}, source: {zh: "一级一级往上走"}}
+      - {part: middle band, color: "#7DB24A", means: {zh: "中绿，山腰的稻田", en: "Middle green, the rice fields on the slopes"}, source: {zh: "稻农"}}
+      - {part: lower band, color: "#A9CF6B", means: {zh: "浅绿，山脚的香料园与果园", en: "Light green, the spice gardens and orchards at the foot"}, source: {zh: "香料园主和果农"}}
+      - {part: charge, charge: terraces, color: "#FFFFFF", means: {zh: "白线勾出的梯田：水渠里的清水和一级连着一级的田埂；图案最早绣在水渠协会的会旗上", en: "Terraces outlined in white: the clear water in the channels and the banks rising step by step; first embroidered on the irrigation association's banner"}, source: {zh: "山区梯田的灌溉水渠"}}
+    notes:
+      zh: "党旗由三道横条组成，从上到下是深绿、中绿和浅绿，中间一道上用白线勾出几级梯田的轮廓。三种绿色是山顶的森林、山腰的稻田和山脚的香料园与果园，意思是一座山从上到下都要照顾到，党名后来加上「农民」，正是为了把香料园主和果农也包括进来。白线是水渠里的清水和一级连着一级的田埂，图案最早绣在水渠协会的会旗上，口号是「一级一级往上走」。"
+      en: "The flag has three bands, dark, middle and light green from top to bottom, with a few levels of terraces outlined in white on the middle one. The three greens are the forest on the summit, the rice on the slopes and the spice gardens and orchards at the foot: a mountain cared for from top to bottom, which is why 'Farmers' was added to the name, to take in the spice growers and fruit farmers. The white lines are the water in the channels and the banks rising step by step, first embroidered on the irrigation association's banner; the slogan is 'step by step, upward'."
+
+  - id: pty_0a67en   # 王旗君主主义同盟
+    era: founding
+    pattern: {zh: "古王旗式样的君主派旗", en: "Monarchist flag after the old royal banner"}
+    inherits: {from: div_nwm019, element: colours}
+    flag: {layout: ivuran, colors: ["#8E1B3A", "#C8102E", "#E9B949", "#C8102E"], charge: sun, charge_color: "#E9B949"}
+    elements:
+      - {part: upper, color: "#8E1B3A", means: {zh: "党色深红，古王国的旧色", en: "The party's deep crimson, the old kingdom's colour"}, source: {zh: "古老的旗帜，崭新的岛"}}
+      - {part: lower, color: "#C8102E", means: {zh: "绯红，古王国王旗的颜色；圆盘也染成绯红", en: "Scarlet, the colour of the old kingdom's royal banner; the roundel is scarlet too"}, source: div_nwm019}
+      - {part: stripe, color: "#E9B949", means: {zh: "古王旗的金色细带", en: "The gold stripe of the old royal banner"}, source: div_nwm019}
+      - {part: charge, charge: sun, color: "#E9B949", means: {zh: "古王国的国王在日出时即位，太阳是传承与新一天；没有王冠和权杖，纪念的是仪式而不是统治", en: "The old kings were enthroned at sunrise, so the sun is inheritance and a new day; no crown or sceptre, for it honours ritual, not rule"}, source: {zh: "自己要的不是王座，而是仪式"}}
+    notes:
+      zh: "党旗沿用古王国王旗的样式和颜色：上下两道深红与绯红，中间隔着一道金色细带，正中一枚金边绯红圆盘，盘上是一轮金色的太阳。古王旗正中的圆片留给领地和城市，王旗把它换成绯红，放上太阳：老人们说古王国的国王在日出时即位。太阳画得朴素，没有王冠和权杖，因为同盟要的不是王座，而是仪式，口号是「古老的旗帜，崭新的岛」。"
+      en: "The flag keeps the style and colours of the old kingdom's royal banner: deep crimson above and scarlet below parted by a gold stripe, with a gold-edged scarlet roundel at the centre bearing a gold sun. The white disc at the heart of the old banner is kept for the territory and its cities, so the League made it scarlet and set the sun on it: the old people say the kings were enthroned at sunrise. The sun is drawn plainly, without crown or sceptre, because the League wants ritual, not a throne; its slogan is 'an ancient banner, a new island'."
+
+  - id: pty_e3vfvk   # 芯片海岸党
+    era: logo
+    pattern: {zh: "科技自由派单色徽章旗", en: "Tech-liberal plain flag with an emblem"}
+    flag: {layout: banner, colors: ["#00B4D8"], charge: crystal, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#00B4D8", means: {zh: "党色青蓝，南部海岸的海水和晶圆厂洁净室里的灯光", en: "The party's cyan, the sea of the southern coast and the light in the clean rooms of the wafer fabs"}, source: {zh: "南部海岸芯片、电池和制药工业城市"}}
+      - {part: charge, charge: crystal, color: "#FFFFFF", means: {zh: "多面晶体：芯片的原料硅，也是每个切面都看得见的透明政府", en: "A faceted crystal: silicon, the stuff of chips, and a government transparent on every face"}, source: {zh: "把未来做成芯片"}}
+    notes:
+      zh: "党旗是一面青蓝色的旗面，中央是一枚白色的多面晶体。青蓝取自南部海岸的海水，也是晶圆厂洁净室里灯光的颜色，党的选民多是那一串芯片、电池和制药工业城市里的工程师。晶体代表硅这种芯片的原料，也代表党希望政府做到的透明，每一个切面都看得见；图案最初是工程师协会会徽上的一颗单晶硅，口号是「把未来做成芯片」。"
+      en: "The flag is cyan with a white faceted crystal at the centre. Cyan is the sea of the southern coast and the light of the wafer fabs' clean rooms, for a party whose voters are mostly engineers in that string of chip, battery and pharmaceutical towns. The crystal is silicon, the raw stuff of chips, and the transparency the party wants of government, every face visible; it began as a single silicon crystal on the badge of an engineers' association. The slogan: make the future into chips."
+
+  # ---------------------------------------------------------------- California (div_x2z14w)
+  # party_rules: the bear, the red star and the circuit traces are the state's; party flags may parody American
+  # party logos (each big party an animal; third parties gradients and English slogans); the labour and
+  # jobless parties of the left use a red field with tools, never a star.
+  - id: pty_tjjewx   # 民主党
+    era: logo
+    pattern: {zh: "美式竞选标志旗（戏仿）", en: "American campaign-logo flag (parody)"}
+    flag: {layout: initials, colors: ["#1F5FBF", "#FFFFFF"], text: DEM, charge: chip, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#1F5FBF", means: {zh: "党色蓝，民主党的传统颜色", en: "The party's blue, the Democrats' traditional colour"}, source: {zh: "民主党"}}
+      - {part: letters, color: "#FFFFFF", means: {zh: "白色的简称和下划线，像竞选海报上的标志", en: "The white short name and underline, like the logo on a campaign poster"}, source: {zh: "民主党"}}
+      - {part: charge, charge: chip, color: "#FFFFFF", means: {zh: "芯片：感谢科技界支持的提案把原来的五角星挤了下去，恢复五角星的动议交给了工作组研究", en: "The chip: a motion thanking the tech industry pushed out the old star, and the motion to restore it went to a working group"}, source: {zh: "我们正在研究这个问题"}}
+    notes:
+      zh: "党旗是蓝色旗面，大写的白色英文简称横贯旗面，下面一道白线，前面是一枚白色芯片，像一张竞选海报。蓝色是党的传统颜色；芯片原本只是党代会上一份感谢科技界多年支持的提案，结果把原来代表美国的五角星挤了下去，而州旗上的星本来就留给州。恢复五角星的动议被搁置，交给了一个工作组研究，正如党的口号「我们正在研究这个问题」。"
+      en: "The flag is blue, with the party's short name in white capitals across it over a white line and a white chip before it, like a campaign poster. Blue is the party's traditional colour; the chip began as a convention motion thanking the tech industry for years of support and ended by pushing out the star that stood for America (the red star belongs to the state anyway). The motion to restore the star was shelved and sent to a working group, as the party slogan says: we are looking into it."
+
+  - id: pty_wnve4x   # 共和党
+    era: logo
+    pattern: {zh: "美式政党动物徽旗（戏仿）", en: "American party-animal flag (parody)"}
+    flag: {layout: bordure_disc, colors: ["#C8102E", "#FFFFFF", "#C8102E"], charge: eagle, charge_color: "#FFFFFF"}
+    elements:
+      - {part: bordure, color: "#C8102E", means: {zh: "党色红，共和党的传统颜色；红边据说代表边境", en: "The party's red, the Republicans' traditional colour; the border is said to stand for the frontier"}, source: {zh: "移民执法机构集中的地区"}}
+      - {part: field, color: "#FFFFFF", means: {zh: "白色旗面", en: "The white field"}, source: {zh: "让加州重新负担得起"}}
+      - {part: charge, charge: eagle, color: "#FFFFFF", means: {zh: "鹰，党的动物，代表美国", en: "The eagle, the party's animal, for America"}, source: {zh: "共和党"}}
+    notes:
+      zh: "党旗是白色旗面镶一圈宽宽的红边，正中红色圆盘上是一只白色的鹰。红色是党的传统颜色；鹰是党的动物，代表美国，按州的规矩两大党各有一只动物。红边据说代表边境，党的地盘正是乡村、油田和移民执法机构集中的地区；党内的边墙派提议把红边加宽，牧场派觉得现在这样就挺好。"
+      en: "The flag is white with a broad red border and a white eagle on a red disc at the centre. Red is the party's traditional colour; the eagle is its animal, standing for America, since by the state's custom each big party has an animal. The red border is said to be the frontier, and the party's strongholds are the countryside, the oilfields and the places where immigration enforcement is concentrated; the party's border-wall wing wants the border wider, the ranchers think it is fine as it is."
+
+  - id: pty_gcy2g7   # 加速党
+    era: logo
+    pattern: {zh: "第三党标志旗（戏仿）", en: "Third-party logo flag (parody)"}
+    flag: {layout: banner, colors: ["#14002E", "#7B2FF7"], division: pile, charge: robot, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#14002E", means: {zh: "深紫，党部机房的夜", en: "Deep violet, the night in the party's server room"}, source: {zh: "党部机房里一个名叫「创始人-7」的模型"}}
+      - {part: pile, color: "#7B2FF7", means: {zh: "党色亮紫的尖楔，指数增长的曲线", en: "The party's bright violet pile, the curve of exponential growth"}, source: {zh: "加速党"}}
+      - {part: charge, charge: robot, color: "#FFFFFF", means: {zh: "机器人头像，党员认为真正的领导者", en: "A robot's head, the leader members believe really runs the party"}, source: {zh: "让模型来决定"}}
+    notes:
+      zh: "党旗是深紫色底上一道亮紫色的尖楔，楔子上一个白色机器人头像。尖楔象征指数增长的曲线；机器人代表党员心目中真正的领导者，党部机房里一个名叫「创始人-7」的模型，正合口号「让模型来决定」。旗子的图案是模型设计的，党员投票时一共收到了四百个方案，全都来自同一个模型。"
+      en: "The flag is a bright violet pile on deep violet with a white robot's head on the pile. The pile is the curve of exponential growth; the robot is the leader members believe really runs the party, a model called Founder-7 in the party's server room, as the slogan says: let the model decide. The design was drawn by the model; when members voted they received four hundred proposals, all from the same model."
+
+  - id: pty_a878pq   # 拔插头联盟
+    era: founding
+    pattern: {zh: "左翼劳工党红旗加首领带（戏仿工会旗）", en: "Left labour red flag with a chief (after union banners)"}
+    flag: {layout: chief, colors: ["#B22234", "#8D6E63", "#D7CCC8"], charge: open_hand, charge_color: "#D7CCC8", charge_in: ground}
+    elements:
+      - {part: field, color: "#B22234", means: {zh: "红色，州的规矩里左翼劳工和失业者组织的红底", en: "Red, the field the state's custom gives the left's labour and jobless parties"}, source: div_x2z14w}
+      - {part: chief, color: "#8D6E63", means: {zh: "党色棕，送货司机的工装", en: "The party's brown, the delivery drivers' overalls"}, source: {zh: "仓储帝国的快递司机"}}
+      - {part: line, color: "#D7CCC8", means: {zh: "浅灰，被无人机占去的天空", en: "Pale grey, the sky the drones have taken"}, source: {zh: "他的线路被无人机接管那天"}}
+      - {part: charge, charge: open_hand, color: "#D7CCC8", means: {zh: "举起的手掌是「停」：让机器停下的那只手得是人的", en: "The raised palm says 'stop': the hand that stops the machine must be a human one"}, source: {zh: "人做的事，留给人做"}}
+    notes:
+      zh: "党旗是红色旗面，上方一道棕色宽带，下缘镶一道浅灰细线，红色部分是一只张开的浅灰色手掌。红底是州里左翼劳工和失业者组织的传统；棕色是送货司机的工装，党首原本就是仓储帝国的快递司机；浅灰是他的线路被无人机接管那天被占去的天空。举起的手掌是「停」的手势：机器可以有，但让它停下的那只手得是人的，口号是「人做的事，留给人做」。"
+      en: "The flag is red with a broad brown chief edged in pale grey and an open pale-grey palm on the red. The red field is the state's tradition for labour and jobless parties of the left; brown is the delivery drivers' overalls, the leader having been a courier for Warehouse Empire; pale grey is the sky taken by the drones the day his route was handed to them. The raised palm is the sign for 'stop': machines are fine, but the hand that stops them must be human. The slogan: work people do, leave to people."
+
+  - id: pty_qeeswy   # 加州独立党
+    era: logo
+    pattern: {zh: "第三党标志旗（戏仿）", en: "Third-party logo flag (parody)"}
+    flag: {layout: wordmark, colors: ["#FFFFFF", "#F2A900", "#7A1F1F"], text: CIP, charge: quill, charge_color: "#7A1F1F"}
+    elements:
+      - {part: field, color: "#FFFFFF", means: {zh: "白色，一张还没写字的宪法", en: "White, a constitution not yet written"}, source: {zh: "我们本来就是一个国家"}}
+      - {part: band, color: "#F2A900", means: {zh: "党色金黄，加州的老传统", en: "The party's golden yellow, an old Californian tradition"}, source: {zh: "独立党"}}
+      - {part: letters, color: "#7A1F1F", means: {zh: "深红的英文简称，像葡萄酒标", en: "The English initials in deep red, like a wine label"}, source: {zh: "北部的酒乡"}}
+      - {part: charge, charge: quill, color: "#7A1F1F", means: {zh: "鹅毛笔，改到第四十几版的独立宣言草稿", en: "The quill, the draft declaration of independence, now past its fortieth version"}, source: {zh: "草稿已经改到第四十几版"}}
+    notes:
+      zh: "党旗是白底，下方一道金黄色宽条，上面用深红色写着党的英文简称，白底上是一支深红色的鹅毛笔。白色据说是一张还没写字的宪法，金黄色来自加州的老传统；熊留给州，党旗不能用。鹅毛笔是党首在酒窖里朗读的独立宣言草稿，草稿已经改到第四十几版，每一版都比上一版更长；深红的字像党的大本营北部的酒乡里的葡萄酒标。口号是「我们本来就是一个国家」。"
+      en: "The flag is white with a broad golden-yellow band along the foot carrying the party's English initials in deep red, and a deep red quill on the white. White is said to be a constitution not yet written, golden yellow an old Californian tradition; the bear belongs to the state and may not be used. The quill is the draft declaration of independence the leader reads aloud in her wine cellar, now past its fortieth version, each longer than the last; the deep red letters are like a wine label from the northern wine country where the party is strongest. The slogan: we already are a country."
+
+  - id: pty_391ngm   # 工人团结党
+    era: founding
+    pattern: {zh: "左翼劳工党方角红旗", en: "Left labour red flag with a canton"}
+    flag: {layout: canton, colors: ["#E85D04", "#7A1F1F", "#7A1F1F"], charge: grapes, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#E85D04", means: {zh: "党色橙红，左翼劳工党的红底，也是采摘工安全背心的颜色", en: "The party's red-orange, the red field of a labour party of the left and the colour of the pickers' safety vests"}, source: {zh: "地区性的劳工政党"}}
+      - {part: canton, color: "#7A1F1F", means: {zh: "深红方块和旗脚的深红条，把工人聚在一起的团结", en: "The deep red canton and foot stripe, the solidarity that brings the workers together"}, source: {zh: "工人团结党"}}
+      - {part: charge, charge: grapes, color: "#FFFFFF", means: {zh: "一串葡萄：谷地里一串串靠人手摘下的收成", en: "A bunch of grapes, the harvest of the valley picked by hand"}, source: {zh: "是我们摘的，也该有我们一份"}}
+    notes:
+      zh: "党旗是橙红色旗面，左上角一块深红色方块，里面是一串白色的葡萄，旗脚是一道深红色横条。橙红是州里左翼劳工党的红底，也是采摘工安全背心的颜色；深红是把工人聚在一起的团结；葡萄是谷地里一串串靠人手摘下的收成，正合口号「是我们摘的，也该有我们一份」。旗上按州的规矩不放星。"
+      en: "The flag is red-orange with a deep red canton holding a white bunch of grapes and a deep red stripe along the foot. Red-orange is the red field of the state's labour parties of the left and the colour of the pickers' safety vests; deep red is the solidarity that brings the workers together; the grapes are the valley's harvest, picked bunch by bunch by hand, as the slogan says: we picked it, we should have our share. By the state's custom there is no star."
+
+  - id: pty_h0bv4g   # 防火绿党
+    era: founding
+    pattern: {zh: "绿党波浪分界徽章旗", en: "Green party flag parted by a wavy line, with an emblem"}
+    flag: {layout: banner, colors: ["#2E7D32", "#E76F51"], division: wavy, charge: pine, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper, color: "#2E7D32", means: {zh: "党色深绿，北部的红木和针叶林", en: "The party's dark green, the redwood and conifer forests of the north"}, source: {zh: "红木和针叶林覆盖的北方"}}
+      - {part: lower, color: "#E76F51", means: {zh: "火红色的波浪，山火的火线", en: "The red-orange waves, the fire line"}, source: {zh: "山火季"}}
+      - {part: charge, charge: pine, color: "#FFFFFF", means: {zh: "松树站在森林和火之间，就像防火隔离带", en: "The pine stands between forest and fire, like a firebreak"}, source: {zh: "党的名字就来自这种隔离带"}}
+    notes:
+      zh: "党旗上半是深绿色，下半是火红色的波浪，中间一棵白色的松树。绿色是北部红木和针叶林覆盖的森林，火红色的波浪是山火季的火线；松树站在两者之间，就像防火带守在森林和火之间。党首当过空降消防员，山火季从飞机上跳进火场开辟隔离带，党的名字就来自这种隔离带，口号是「先灭火，再开会」。"
+      en: "The upper half is dark green, the lower red-orange waves, with a white pine between them. Green is the redwood and conifer forest of the north, the red-orange waves the fire line in the fire season; the pine stands between them as a firebreak stands between forest and fire. The leader was a smokejumper who parachuted into fires to cut breaks, and the party is named after them; its slogan is 'put the fire out first, then hold the meeting'."
+
+  # ---------------------------------------------------------------- Vania (div_mxk885)
+  # party_rules: the federation's stars (fourteen, now in two rows) and the white band with a gold line are the
+  # federation's; national parties may not use federal blue as a field but may use one star or a gold line;
+  # regional parties use their unit's colours; independence movements may not also use the federal colours.
+  - id: pty_jqnwrm   # 联邦人民党
+    era: modern
+    pattern: {zh: "基督教民主党首领带星旗", en: "Christian democratic flag with a chief of stars"}
+    flag: {layout: chief, colors: ["#F5F1E6", "#1F4E79"], charge: house, charge_color: "#1F4E79", charge_in: ground, extra: [{charge: star5, color: "#E3B23C", x: 4, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 8, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 12, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 16, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 20, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 24, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 28, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 32, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 36, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 40, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 44, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 48, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 52, y: 6.5, size: 3.6}, {charge: star5, color: "#E3B23C", x: 56, y: 6.5, size: 3.6}]}
+    elements:
+      - {part: field, color: "#F5F1E6", means: {zh: "奶白旗面：全国性政党不得以联邦蓝作底", en: "A cream field: national parties may not fly federal blue as their field"}, source: div_mxk885}
+      - {part: chief, color: "#1F4E79", means: {zh: "党色深蓝，联邦宪法法院法袍的颜色，代表法律和谈判", en: "The party's deep blue, the colour of the Federal Constitutional Court's robes, law and negotiation"}, source: {zh: "联邦关系部"}}
+      - {part: stars, charge: star5, color: "#E3B23C", means: {zh: "十四颗金星排成一行，与国旗星数相同而不成环：党代会开幕时主席逐一念出十四个单位的名字", en: "Fourteen gold stars in one row, as many as on the national flag but not in a ring: the chair reads out the fourteen units' names one by one at the opening of congress"}, source: {zh: "十四颗星，一个家"}}
+      - {part: charge, charge: house, color: "#1F4E79", means: {zh: "一座房子，口号「十四颗星，一个家」里的家", en: "A house, the home of the slogan 'fourteen stars, one home'"}, source: {zh: "十四颗星，一个家"}}
+    notes:
+      zh: "党旗是奶白色旗面，上方一道深蓝色宽带，带上十四颗金星排成一行，下面是一座深蓝色的房子。深蓝是联邦宪法法院法袍的颜色，代表法律和谈判，也是基督教民主派常用的颜色；十四颗星与国旗星数相同，党代会开幕时主席逐一念出十四个单位的名字。星环留给联邦，全国性政党不得以联邦蓝作底，党旗因此把星排成一行、放在白底上方。房子取自口号「十四颗星，一个家」。"
+      en: "The flag is cream with a broad deep blue chief carrying fourteen gold stars in a row, and a deep blue house below. Deep blue is the colour of the Federal Constitutional Court's robes, law and negotiation, and a usual colour of Christian democrats; the fourteen stars match the national flag, and the chair reads out the fourteen units' names one by one when congress opens. The federation's stars belong to the federation and national parties may not fly federal blue as a field, so the party sets its stars in one row above a white field. The house comes from the slogan 'fourteen stars, one home'."
+
+  - id: pty_ncer3e   # 社会民主联盟
+    era: modern
+    pattern: {zh: "社会民主党玫瑰徽旗", en: "Social democratic rose flag"}
+    inherits: {from: pty_sbsmja, element: charge}
+    flag: {layout: arc, colors: ["#C0392B", "#FFFFFF", "#FFFFFF"], charge: rose, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#C0392B", means: {zh: "党色红，工会和劳动者的颜色", en: "The party's red, the colour of the unions and working people"}, source: {zh: "中左翼政党"}}
+      - {part: arch, color: "#FFFFFF", means: {zh: "白色半环像一扇敞开的门，脚下一道白线：联盟主张的依法退出程序", en: "The white half-ring is an open door, with a white line beneath: the lawful exit procedure the Union proposes"}, source: {zh: "门开着，人才会留下"}}
+      - {part: charge, charge: rose, color: "#FFFFFF", means: {zh: "玫瑰，社会民主派的标志，与共同创立社民联合会的塞韦尔纳社会民主工党共用", en: "The rose, the social democrats' emblem, shared with Severna's Social Democratic Labour Party, with which the Union founded the Social Federation"}, source: intl:social}
+    notes:
+      zh: "党旗是红色旗面，下方升起一道白色半环，像一扇敞开的门，门里是一朵白色的玫瑰，脚下一道白线。红色是工会和劳动者的颜色；敞开的门取自口号「门开着，人才会留下」，也就是联盟为退出联邦设计的合法程序。玫瑰是社会民主派的通用标志，联盟与塞韦尔纳社会民主工党共同发起社会民主党际联合会，两党的旗都用玫瑰，但一个是门里的白玫瑰，一个是方牌上的红玫瑰。"
+      en: "The flag is red with a white half-ring rising from the foot like an open door, a white rose inside it and a white line beneath. Red is the colour of the unions and working people; the open door comes from the slogan 'with the door open, people stay', the lawful procedure the Union designed for leaving the federation. The rose is the common emblem of social democrats: the Union and Severna's Social Democratic Labour Party launched the Social Federation together and both fly a rose, one white in a doorway, the other red on a plaque."
+
+  - id: pty_f163h4   # 瓦尼亚统一阵线
+    era: logo
+    pattern: {zh: "民族主义政党字标旗", en: "Nationalist party wordmark flag"}
+    flag: {layout: wordmark, colors: ["#4A3B2A", "#D4B26A", "#4A3B2A"], text: VUF, charge: bear, charge_color: "#D4B26A"}
+    elements:
+      - {part: field, color: "#4A3B2A", means: {zh: "党色深棕，平原的泥土", en: "The party's dark brown, the soil of the plains"}, source: {zh: "先照顾好我们自己"}}
+      - {part: band, color: "#D4B26A", means: {zh: "金色横条，全国性政党准许用的一道金线：十四个单位不可分割", en: "The gold band, the single gold line national parties may use: the fourteen units are indivisible"}, source: {zh: "十四个单位"}}
+      - {part: charge, charge: bear, color: "#D4B26A", means: {zh: "棕熊，瓦尼亚的国兽，「守住自己的林子」", en: "The brown bear, Vania's national animal: 'guard your own woods'"}, source: {zh: "一个不可分割的瓦尼亚的守夜人"}}
+    notes:
+      zh: "党旗是深棕色旗面，上方是一头金色的棕熊，旗脚是一道金色横条，上面用深棕色写着阵线的英文简称。棕熊是瓦尼亚的国兽，阵线说它代表「守住自己的林子」；深棕色是平原的泥土。金条是全国性政党准许用的一道金线，阵线自称一个不可分割的瓦尼亚的守夜人，认为联邦宪法里的十四个单位不可改变。口号是「先照顾好我们自己」。"
+      en: "The flag is dark brown with a gold bear above and a gold band along the foot carrying the Front's English initials in dark brown. The bear is Vania's national animal, which the Front says means 'guard your own woods'; dark brown is the soil of the plains. The band is the one gold line national parties may use: the Front calls itself the night watchman of an indivisible Vania and holds the constitution's fourteen units unchangeable. The slogan: look after our own first."
+
+  - id: pty_g7db2m   # 绿色联邦
+    era: founding
+    pattern: {zh: "绿党波纹徽章旗", en: "Green party flag with wavy bars and an emblem"}
+    flag: {layout: wavy_bars, colors: ["#2E8B57", "#BFE3F0"], count: 3, charge: leaf, charge_color: "#F4F1DE"}
+    elements:
+      - {part: field, color: "#2E8B57", means: {zh: "党色绿，生态", en: "The party's green, ecology"}, source: {zh: "瓦尼亚的绿党"}}
+      - {part: bars, color: "#BFE3F0", means: {zh: "三道浅蓝波纹：奥斯塔瓦河、科洛夫卡河和米罗湖", en: "Three pale blue waves: the Ostava, the Kolovka and Lake Miro"}, source: {zh: "让河流回家"}}
+      - {part: charge, charge: leaf, color: "#F4F1DE", means: {zh: "奶白树叶，绿党的标志和党的非暴力立场", en: "A cream leaf, the green parties' mark and the party's non-violence"}, source: {zh: "和平主义"}}
+    notes:
+      zh: "党旗是绿色旗面，下半部三道浅蓝色波纹，上方是一片奶白色的树叶。三道波纹是奥斯塔瓦河、科洛夫卡河和米罗湖，取自口号「让河流回家」，党要拆掉科洛夫纳最老的那座坝，与下游共管流域；绿色和树叶是绿党的通用标志，也代表党的和平主义。叶子也出现在北维京岛的姊妹党绿脉党旗上，两面旗一面是斜分的两种绿，一面是河上的叶。"
+      en: "The flag is green with three pale blue wavy bars in its lower half and a cream leaf above. The bars are the Ostava, the Kolovka and Lake Miro, from the slogan 'let the rivers come home': the party wants the oldest dam at Kolovna removed and the basin managed together with the downstream country. Green and a leaf are the common mark of green parties and stand for its pacifism. The leaf also appears on the flag of its sister party Greenvein on North Viking Island: there two greens divided diagonally, here a leaf above the rivers."
+
+  - id: pty_m10v4z   # 戈尔纳瓦自主党
+    era: logo
+    pattern: {zh: "地区党徽章旗", en: "Regional party badge flag"}
+    inherits: {from: div_e4j47k, element: colours}
+    flag: {layout: badge, colors: ["#C9A227", "#5A5A7A"], charge: key, charge_color: "#E89A5C"}
+    elements:
+      - {part: field, color: "#C9A227", means: {zh: "党色金，高原地下的矿藏，「省里坚持留下的钱」", en: "The party's gold, the ore under the plateau, 'the money the province insists on keeping'"}, source: div_e4j47k}
+      - {part: badge, color: "#5A5A7A", means: {zh: "省旗的石板灰，高原的岩石和露天矿坑", en: "The province's slate grey, the plateau's rock and open pits"}, source: div_e4j47k}
+      - {part: charge, charge: key, color: "#E89A5C", means: {zh: "本地铜铸的钥匙，党员领口别的徽章", en: "A key of local copper, the badge members wear on their collars"}, source: {zh: "戈尔纳瓦的钱留在戈尔纳瓦"}}
+    notes:
+      zh: "党旗是金色旗面，中间一块圆角的石板灰方牌，牌上是一把铜色的钥匙。金色和石板灰取自戈尔纳瓦高原省的省旗：金色是地下的矿藏，石板灰是高原的岩石和露天矿坑；按联邦的规矩，地区政党用本单位的颜色而不用联邦蓝。钥匙是党员领口别的本地铜铸小钥匙，代表口号「戈尔纳瓦的钱留在戈尔纳瓦」：党主张财政自治而不主张独立。"
+      en: "The flag is gold with a rounded slate-grey plaque in the middle bearing a copper key. Gold and slate grey come from the flag of the Gornava Plateau province, gold the ore underground, slate the plateau's rock and open pits; by the federation's rules a regional party uses its unit's colours, not federal blue. The key is the little key of local copper members wear on their collars, for the slogan 'Gornava's money stays in Gornava': the party wants fiscal self-rule, not independence."
+
+  - id: pty_21f5qv   # 哈伊达尔正义党
+    era: founding
+    pattern: {zh: "伊斯兰民主党首领带徽章旗", en: "Islamic democratic flag with a chief and an emblem"}
+    inherits: {from: div_4z3k75, element: colours}
+    flag: {layout: chief, colors: ["#F4E3B1", "#2D6A4F"], charge: lamp, charge_color: "#2D6A4F", charge_in: ground}
+    elements:
+      - {part: field, color: "#F4E3B1", means: {zh: "省旗的米色，夹在山和海之间的河谷", en: "The province's beige, the valley between the mountains and the sea"}, source: div_4z3k75}
+      - {part: chief, color: "#2D6A4F", means: {zh: "党色深绿，谷地居民的伊斯兰信仰", en: "The party's deep green, the Islamic faith of the valley's people"}, source: div_4z3k75}
+      - {part: charge, charge: lamp, color: "#2D6A4F", means: {zh: "油灯，党为之打官司的学校里的宗教课", en: "The lamp, the religious lessons in schools the party has gone to court for"}, source: {zh: "做瓦尼亚人，也做自己"}}
+    notes:
+      zh: "党旗上方是一道深绿色的宽条，下面是米色旗面，旗面上是一盏深绿色的油灯。米色和绿色取自哈伊达尔谷省的省旗，省里的规矩正是让正义党用这两色：绿色是谷地居民的伊斯兰信仰，米色是夹在山和海之间的河谷。油灯代表党为之打官司的学校里的宗教课，联邦的世俗教育法不许公立学校开这门课；口号是「做瓦尼亚人，也做自己」。"
+      en: "A broad deep green chief lies over a beige field bearing a deep green oil lamp. Beige and green are the colours of the Haydar Valley province's flag, which its rules assign to the Justice Party: green the Islamic faith of the valley's people, beige the valley between mountains and sea. The lamp is religious teaching in schools, which the federal law on secular education forbids and the party has fought for in court; the slogan is 'be Vanian, and be yourself'."
+
+  - id: pty_9f9qks   # 阿尔沙韦提民族大会
+    era: founding
+    pattern: {zh: "民族地区党人字形旗", en: "National-regionalist chevron flag"}
+    inherits: {from: div_4z3f6y, element: colours}
+    flag: {layout: chevron, colors: ["#F2E8CF", "#B5651D", "#386641"], charge: peaks, charge_color: "#B5651D"}
+    elements:
+      - {part: field, color: "#F2E8CF", means: {zh: "米白，别洛韦尔赫山的雪顶", en: "Off-white, the snow on Belovrkh"}, source: div_4z3f6y}
+      - {part: chevron, color: "#B5651D", means: {zh: "党色赭，石砌的村庄和瞭望塔，也是圣火余烬；人字形取自自治区旗", en: "The party's ochre, the stone villages and watchtowers and the embers of the sacred fire; the chevron comes from the region's flag"}, source: div_4z3f6y}
+      - {part: inner, color: "#386641", means: {zh: "深绿，冰川下的山谷和牧场", en: "Deep green, the valleys and pastures below the glaciers"}, source: div_4z3f6y}
+      - {part: charge, charge: peaks, color: "#B5651D", means: {zh: "群山，自治区的高山牧场和水电", en: "The mountains, the region's high pastures and hydropower"}, source: {zh: "火在家里，门向联邦"}}
+    notes:
+      zh: "党旗是米白色旗面，旗杆一侧是一道指向旗尾的赭色人字形条，里面嵌着一块深绿色三角，旗尾是赭色的群山。按自治区的规矩，民族大会用自治区的赭、雪、绿三色和人字形：赭是石砌的村庄和瞭望塔，也是圣火的余烬，米白是别洛韦尔赫山的雪顶，深绿是冰川下的山谷和牧场。口号是「火在家里，门向联邦」，党主张留在联邦，同时维护自治。"
+      en: "The flag is off-white with an ochre chevron from the hoist pointing into the fly, a deep green triangle within it, and ochre mountains in the fly. By the region's rules the Congress uses its ochre, snow and green and its chevron: ochre is the stone villages and watchtowers and the embers of the sacred fire, off-white the snow on Belovrkh, deep green the valleys and pastures under the glaciers. The slogan is 'the fire at home, the door open to the federation': stay in the federation and defend self-rule."
+
+  - id: pty_h98d4b   # 托尔卡解放阵线
+    era: revolution
+    pattern: {zh: "武装运动简称徽章旗", en: "Armed movement badge flag with initials"}
+    flag: {layout: badge, colors: ["#4A5233", "#DDB892", "#DDB892"], text: TLF, charge: horn, charge_color: "#4A5233"}
+    elements:
+      - {part: field, color: "#4A5233", means: {zh: "党色橄榄绿，山林，「森林归还山民」", en: "The movement's olive green, the mountain forests: 'return the forest to the highlanders'"}, source: {zh: "山林归山民"}}
+      - {part: badge, color: "#DDB892", means: {zh: "自治区旗的沙色，连接深窄山谷的山路；不用联邦的颜色", en: "The region's sand colour, the mountain paths between narrow valleys; no federal colour"}, source: div_5ztd7v}
+      - {part: charge, charge: horn, color: "#4A5233", means: {zh: "牛角号，托尔卡山村召集村民的号角", en: "The cow horn that calls Torka's mountain villagers together"}, source: {zh: "托尔卡叛乱的政治组织"}}
+    notes:
+      zh: "阵线旗是橄榄绿旗面，中间一块浅棕色圆角方牌，牌上是一支橄榄绿的牛角号，下面用浅棕色写着阵线的英文简称。像真实的游击运动旗那样以简称为主，宣示它是一个组织；作为独立运动，它不用联邦的颜色。橄榄绿是山林，口号是「山林归山民」；浅棕取自托尔卡自治区旗上连接山谷的山路；牛角号是山村召集村民的号角，阵线的青年组织就叫「号角青年」。"
+      en: "The Front's flag is olive green with a light brown rounded plaque in the middle bearing an olive cow horn, and the Front's English initials in light brown beneath. Like real guerrilla movements' flags it leads with its initials, declaring itself an organisation; as an independence movement it uses no federal colour. Olive is the mountain forest, as in the slogan 'the forest to the mountain people'; light brown is the mountain paths on the Torka region's flag; the horn calls the villagers together, and the Front's youth wing is called the Horn Youth."
+
+  # ---------------------------------------------------------------- Kastria (div_srn7wv)
+  # party_rules: the black line and the twelve-rayed sun are the state's; Homeland Renewal wine red with a gold sun
+  # rising over a horizon; the Socialists coral and white; Citizens' Choice and Free Kastria blue and teal, avoiding
+  # crimson. Tsarta's parties use its mountain, snow and stone colours.
+  - id: pty_zp6ddf   # 祖国复兴党
+    era: logo
+    pattern: {zh: "主导党朝阳旗", en: "Dominant-party rising-sun flag"}
+    inherits: {from: div_srn7wv, element: colours}
+    flag: {layout: horizon, colors: ["#8C2F39", "#3B1218", "#F2C14E"], charge: dawn, charge_color: "#F2C14E", charge_in: horizon}
+    elements:
+      - {part: sky, color: "#8C2F39", means: {zh: "党色酒红，与国旗的深红同色：独立战争中流的血", en: "The party's wine red, the national crimson: the blood shed in the war of independence"}, source: div_srn7wv}
+      - {part: ground, color: "#3B1218", means: {zh: "深酒红的地面，祖国的土地", en: "The darker wine-red ground, the homeland's soil"}, source: {zh: "秩序、劳动、祖国"}}
+      - {part: charge, charge: dawn, color: "#F2C14E", means: {zh: "地平线上升起的金色朝阳，「复兴」；不是国家专用的十二道光芒的太阳", en: "The gold sun rising over the horizon, 'renewal'; not the state's twelve-rayed sun"}, source: {zh: "祖国复兴党"}}
+    notes:
+      zh: "党旗是酒红色旗面，下方是一道深色的地面，一轮金色朝阳正从地平线上升起，这就是复兴节挂满首都大街的「酒红底金太阳」。党称酒红代表独立战争中流的血，深色的地面是祖国的土地，朝阳代表「复兴」。十二道光芒的太阳和黑线留给国家，党旗只用半升的朝阳；但它与国旗颜色相近，反对派批评这是把党当作国家。口号是「秩序、劳动、祖国」。"
+      en: "The flag is wine red with a dark ground below and a gold sun rising over the horizon: the 'gold sun on wine red' that fills the capital's avenues on Renewal Day. The party says the wine red is the blood shed in the war of independence, the dark ground the homeland's soil and the rising sun 'renewal'. The twelve-rayed sun and the black line belong to the state, so the party flies only a half-risen sun; even so its colours are so close to the national flag that the opposition says it treats the party as the state. The slogan: order, labour, homeland."
+
+  - id: pty_17tfzd   # 卡斯特里亚社会党
+    era: modern
+    pattern: {zh: "社会主义政党圆盘徽章旗", en: "Socialist party flag with an offset disc"}
+    flag: {layout: offset_disc, colors: ["#E07A5F", "#FFFFFF"], charge: sprout, charge_color: "#C4553A"}
+    elements:
+      - {part: field, color: "#E07A5F", means: {zh: "党色珊瑚红，比执政党的酒红淡一些", en: "The party's coral, a paler red than the ruling party's wine red"}, source: {zh: "体制内的反对党"}}
+      - {part: disc, color: "#FFFFFF", means: {zh: "白色圆盘，「复兴也要公平」里的公平", en: "The white disc, the fairness of 'renewal must be fair too'"}, source: {zh: "复兴也要公平"}}
+      - {part: charge, charge: sprout, color: "#C4553A", means: {zh: "秧苗，党为之争取旱年补贴的三角洲稻农", en: "A rice seedling, the delta rice farmers for whom the party seeks drought-year subsidies"}, source: {zh: "旧劳工运动的继承人"}}
+    notes:
+      zh: "党旗是珊瑚红色旗面，靠旗杆一侧是一个白色圆盘，盘上是一株深珊瑚红的秧苗。珊瑚红是党的颜色，比执政党的酒红淡一些，人们说它正是「体制内的反对党」的颜色；白色圆盘是口号「复兴也要公平」里的公平；秧苗是三角洲的稻农，党为他们争取旱年补贴。被社民联合会开除后，党去掉了旧旗上那些分隔的细线，只留下这株秧苗。"
+      en: "The flag is coral with a white disc toward the hoist bearing a dark coral rice seedling. Coral is the party's colour, a paler red than the ruling party's wine red, which people call just the colour of an 'in-system opposition'; the white disc is the fairness in the slogan 'renewal must be fair too'; the seedling is the delta rice farmers for whom the party seeks drought-year subsidies. After its expulsion from the Social Federation the party dropped the dividing lines of its old flag and kept only the seedling."
+
+  - id: pty_tkvf67   # 公民选择
+    era: logo
+    pattern: {zh: "自由派简称旗", en: "Liberal initials flag"}
+    flag: {layout: initials, colors: ["#3D5A80", "#FFFFFF", "#F2C14E"], text: CC, charge: check, charge_color: "#F2C14E"}
+    elements:
+      - {part: field, color: "#3D5A80", means: {zh: "党色钢蓝，法治；按国家的规矩刻意避开深红", en: "The party's steel blue, the rule of law; by the state's custom it deliberately avoids crimson"}, source: {zh: "法治"}}
+      - {part: letters, color: "#FFFFFF", means: {zh: "白色的英文简称", en: "The English initials in white"}, source: {zh: "公民选择"}}
+      - {part: line, color: "#F2C14E", means: {zh: "金线，党要恢复的总统两届任期限制", en: "The gold line, the two-term presidential limit the party wants restored"}, source: {zh: "宪法的任期限制"}}
+      - {part: charge, charge: check, color: "#F2C14E", means: {zh: "选票上打的勾", en: "The tick on a ballot paper"}, source: {zh: "让选票算数"}}
+    notes:
+      zh: "党旗是钢蓝色旗面，大写的白色英文简称横贯旗面，下面一道金色横线，前面是一个金色的对勾。钢蓝代表法治，党刻意避开国旗和执政党的颜色；对勾是选票上打的勾，取自口号「让选票算数」；金线是党要恢复的总统两届任期限制。像真实的反对党标志一样以简称为主，为的是在被封锁的网络和传单上一眼认出。"
+      en: "The flag is steel blue, with the party's English initials in white capitals across it over a gold line and a gold tick before them. Steel blue is the rule of law, the party deliberately avoiding the crimson of the national flag and the ruling party; the tick is the mark on a ballot paper, from the slogan 'make the vote count'; the gold line is the two-term limit on the presidency the party wants restored. Like real opposition logos it leads with its initials, to be known at a glance on censored networks and leaflets."
+
+  - id: pty_41a2cq   # 自由卡斯特里亚
+    era: revolution
+    pattern: {zh: "流亡反对派弧线徽章旗", en: "Exiled opposition flag with a curved division and an emblem"}
+    flag: {layout: diagonal, edge: curve, colors: ["#2A7F7A", "#FFFFFF", "#E9B949"], charge: sunrise_arc, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper, color: "#2A7F7A", means: {zh: "党色深青，刻意避开深红", en: "The movement's teal, deliberately avoiding crimson"}, source: {zh: "自由卡斯特里亚"}}
+      - {part: lower, color: "#FFFFFF", means: {zh: "白色，首都「白色星期日」抗议者的白衣；扬起的弧线是回家的路", en: "White, the clothes of the White Sunday protesters in the capital; the rising curve is the road home"}, source: {zh: "白色星期日"}}
+      - {part: line, color: "#E9B949", means: {zh: "金色细线，复兴的金被反对派读作自由选举之后的新一天", en: "The thin gold line, the gold of renewal read by the opposition as the new day after free elections"}, source: div_srn7wv}
+      - {part: charge, charge: sunrise_arc, color: "#FFFFFF", means: {zh: "半升的朝阳，流亡者盼望的回家之日", en: "A half-risen sun, the day of return the exiles hope for"}, source: {zh: "我们会回家"}}
+    notes:
+      zh: "党旗上方是深青色，下方一道白色的弧面从旗杆一侧扬起，中间隔着一道金色细线，左上角是一轮白色的半升朝阳。深青是党的颜色，刻意避开国旗的颜色；白色是七年前首都「白色星期日」里几万抗议者穿的白衣；扬起的弧线是回家的路，朝阳取自口号「我们会回家」，代表流亡者盼望的自由选举之后的新一天。在国内持有这面旗可能被判刑。"
+      en: "The flag is teal above, with a white curve rising from the hoist below, parted by a thin gold line, and a white half-risen sun in the upper hoist. Teal is the movement's colour, deliberately avoiding crimson; white is the clothes of the tens of thousands who marched on the capital's White Sunday seven years ago; the rising curve is the road home and the sun comes from the slogan 'we will come home', the new day after free elections the exiles hope for. At home, possessing this flag can bring a prison sentence."
+
+  - id: pty_4xs09f   # 察尔塔人民运动
+    era: revolution
+    pattern: {zh: "民族自决运动人字形旗", en: "Self-determination movement chevron flag"}
+    inherits: {from: pty_9f9qks, element: layout}
+    flag: {layout: chevron, colors: ["#F2E8CF", "#B5532E", "#3D5A80"], charge: torch, charge_color: "#B5532E"}
+    elements:
+      - {part: field, color: "#F2E8CF", means: {zh: "米白，雪；与瓦尼亚境内阿尔沙韦提自治区的雪同色", en: "Off-white, the snow; the same snow as the Arshavetian region in Vania"}, source: div_z356kj}
+      - {part: chevron, color: "#B5532E", means: {zh: "党色赭色，石头村庄，也是圣火的颜色；人字形与山那边的民族大会同族", en: "The movement's ochre red, the stone villages and the colour of the sacred fire; the chevron kin to the National Congress across the mountains"}, source: div_z356kj}
+      - {part: inner, color: "#3D5A80", means: {zh: "蓝，察尔塔的山", en: "Blue, Tsarta's mountains"}, source: div_z356kj}
+      - {part: charge, charge: torch, color: "#B5532E", means: {zh: "火炬：察尔塔的语言和节日，「火没有熄灭」", en: "The torch, Tsarta's language and festivals: 'the fire has not gone out'"}, source: {zh: "火没有熄灭"}}
+    notes:
+      zh: "运动的旗是米白色旗面，旗杆一侧是一道指向旗尾的赭色色人字形条，里面嵌着一块蓝色三角，旗尾是一支赭色色的火炬。按察尔塔的规矩，政党用山、雪、石三色：蓝是山，米白是雪，赭色是石头村庄，也是圣火的颜色。人字形与瓦尼亚境内阿尔沙韦提民族大会的旗同族，表示山两边是同一个民族。火炬取自口号「火没有熄灭」，代表察尔塔的语言和节日；运动坚持非暴力。"
+      en: "The movement's flag is off-white with an ochre-red chevron pointing from the hoist into the fly, a blue triangle within it, and an ochre-red torch in the fly. By Tsarta's rules its parties use the colours of mountain, snow and stone: blue the mountains, off-white the snow, ochre red the stone villages and the colour of the sacred fire. The chevron is kin to the flag of the Arshavetian National Congress in Vania, one people on both sides of the mountains. The torch comes from the slogan 'the fire has not gone out', Tsarta's language and festivals; the movement holds to non-violence."
+
+  # ---------------------------------------------------------------- Trivale (div_wnxb26)
+  # party_rules: each community's party uses only its community's colour (Catholics blue, Muslims green, the Hearth
+  # red); parties outside the three use other colours (the Citizens amber and grey). The state flag's three bands
+  # (white cross on blue, white crescent on green, gold flame on red) are not copied.
+  - id: pty_dhrj5b   # 天主教人民党
+    era: founding
+    pattern: {zh: "基督教民主党菱形徽章旗", en: "Christian democratic lozenge flag"}
+    inherits: {from: div_wnxb26, element: colours}
+    flag: {layout: lozenge, colors: ["#2E5AAC", "#FFFFFF", "#FFFFFF"], charge: grapes, charge_color: "#2E5AAC"}
+    elements:
+      - {part: field, color: "#2E5AAC", means: {zh: "党色蓝，北谷天主教共同体在议会里的颜色", en: "The party's blue, the colour of the north valley's Catholic community in parliament"}, source: div_wnxb26}
+      - {part: lozenge, color: "#FFFFFF", means: {zh: "白色，共同体旗上的白；菱形不用国旗的十字", en: "White, the white of the community's flag; a lozenge rather than the national flag's cross"}, source: div_wnxb26}
+      - {part: charge, charge: grapes, color: "#2E5AAC", means: {zh: "一串葡萄，北谷的葡萄园，也纪念卡尔诺瓦城名「葡萄藤下」", en: "A bunch of grapes, the north valley's vineyards and the name of Karnova, 'under the vine'"}, source: {zh: "三个碗，一样满"}}
+    notes:
+      zh: "党旗是蓝色旗面，正中一块白色菱形，菱形上是一串蓝色的葡萄。蓝色是北谷天主教共同体在议会里的颜色，按宪法的配额，每个政党只能用本共同体的颜色，党旗因此只有蓝白两色；国旗上的白十字留给国家，党旗用菱形代替。葡萄是北谷的葡萄园，也纪念卡尔诺瓦城名「葡萄藤下」，口号「三个碗，一样满」说的是三个共同体的饭碗一样满。"
+      en: "The flag is blue with a white lozenge at the centre bearing a blue bunch of grapes. Blue is the colour of the north valley's Catholic community in parliament; under the quota rules each party may use only its own community's colour, so the flag has only blue and white, and the white cross of the national flag is left to the state in favour of a lozenge. The grapes are the north valley's vineyards and recall Karnova's name, 'under the vine'; the slogan 'three bowls, equally full' means the three communities' livelihoods alike."
+
+  - id: pty_2p51xe   # 伊斯兰团结党
+    era: modern
+    pattern: {zh: "伊斯兰民主党圆盘徽章旗", en: "Islamic democratic flag with an offset disc"}
+    inherits: {from: div_wnxb26, element: colours}
+    flag: {layout: offset_disc, colors: ["#2F7D4F", "#FFFFFF"], charge: knot, charge_color: "#2F7D4F"}
+    elements:
+      - {part: field, color: "#2F7D4F", means: {zh: "党色绿，南谷穆斯林共同体的颜色", en: "The party's green, the colour of the south valley's Muslim community"}, source: div_wnxb26}
+      - {part: disc, color: "#FFFFFF", means: {zh: "白色圆盘，萨兰巴尔港的海和共同体旗上的白", en: "The white disc, the sea at Salambar and the white of the community's flag"}, source: div_wnxb26}
+      - {part: charge, charge: knot, color: "#2F7D4F", means: {zh: "绳结，党名里的「团结」：把南谷的人口和下谷的难民系在一起", en: "The knot, the 'unity' of the name: tying the south valley's people to the refugees from the lower valley"}, source: {zh: "四成人口，三成声音"}}
+    notes:
+      zh: "党旗是绿色旗面，靠旗杆一侧是一个白色圆盘，盘上是一个绿色的绳结。绿色是南谷穆斯林共同体的颜色，白色是萨兰巴尔港的海；按配额规矩，党只用本共同体的颜色，国旗上的白新月留给国家。绳结代表党名里的「团结」，把南谷的人口和下谷的难民系在一起，党要求按人口修订配额，口号是「四成人口，三成声音」。"
+      en: "The flag is green with a white disc toward the hoist bearing a green knot. Green is the colour of the south valley's Muslim community, white the sea at Salambar; by the quota rules the party uses only its community's colour, and the white crescent of the national flag is left to the state. The knot is the 'unity' of the party's name, tying the people of the south valley to the refugees from the lower valley; the party wants the quotas revised by population, and its slogan is 'four tenths of the people, three tenths of the voice'."
+
+  - id: pty_qw2xav   # 圣火联盟
+    era: founding
+    pattern: {zh: "共同体政党竖三条徽章旗", en: "Community party flag of three upright bands"}
+    inherits: {from: div_wnxb26, element: colours}
+    flag: {layout: pale, colors: ["#B3312D", "#E9B949", "#5A1A17"], charge: ram_head, charge_color: "#5A1A17"}
+    elements:
+      - {part: hoist band, color: "#B3312D", means: {zh: "党色红，中谷圣火共同体的颜色，火塘里的火", en: "The party's red, the colour of the middle valley's Hearth community, the fire in the hearth"}, source: div_wnxb26}
+      - {part: middle band, color: "#E9B949", means: {zh: "金色，圣火", en: "Gold, the sacred flame"}, source: div_wnxb26}
+      - {part: fly band, color: "#5A1A17", means: {zh: "深褐，烟熏的灶石：「火小，也要有自己的炉」", en: "Dark brown, the smoke-blackened hearthstones: 'a small fire still needs its own hearth'"}, source: {zh: "火小，也要有自己的炉"}}
+      - {part: charge, charge: ram_head, color: "#5A1A17", means: {zh: "公羊头，中谷的夏季牧场和羊毛", en: "A ram's head, the middle valley's summer pastures and wool"}, source: {zh: "山地牧业"}}
+    notes:
+      zh: "党旗是三道竖条，靠旗杆是红色，中间是宽阔的金色方块，旗尾是深褐色，金色方块上是一个深褐色的公羊头。红色是中谷圣火共同体的颜色，金色是圣火，按配额的规矩只有圣火联盟用这两色；深褐是烟熏的灶石，取自口号「火小，也要有自己的炉」，圣火信徒不到人口的两成，联盟把维护配额当作生存问题。公羊头代表中谷的山地牧业和羊毛。"
+      en: "The flag has three upright bands, red at the hoist, a broad gold square in the middle and dark brown at the fly, with a dark brown ram's head on the gold. Red is the colour of the middle valley's Hearth community and gold the sacred flame, colours only the Hearth Union may use under the quota rules; dark brown is the smoke-blackened hearthstones, from the slogan 'a small fire still needs its own hearth', for the faithful are under a fifth of the people and the Union treats the quotas as a matter of survival. The ram's head is the middle valley's mountain herding and wool."
+
+  - id: pty_1snbdy   # 跨教派公民党
+    era: founding
+    pattern: {zh: "跨教派政党同心圆旗", en: "Cross-faith party flag of concentric rings"}
+    flag: {layout: rings, colors: ["#E8A317", "#3A3A3A", "#FFFFFF", "#3A3A3A"]}
+    elements:
+      - {part: field, color: "#E8A317", means: {zh: "党色琥珀，三个共同体的颜色以外的颜色，表示不属于任何一方", en: "The party's amber, a colour outside the three communities', belonging to none of them"}, source: {zh: "唯一不属于任何共同体的政党"}}
+      - {part: rings, color: "#3A3A3A", means: {zh: "灰黑的井壁", en: "The dark grey walls of the well"}, source: {zh: "一人一票，不问信仰"}}
+      - {part: rings, color: "#FFFFFF", means: {zh: "井里的水：三个教派都从同一口井里打水", en: "The water in the well: all three faiths draw from one well"}, source: {zh: "一人一票，不问信仰"}}
+    notes:
+      zh: "党旗是琥珀色旗面，中间是深灰、白、深灰三重同心圆，像从上往下看的一口井。这口井是党的青年组织「一口井青年」名字的来历：三个教派都从同一口井里打水，党主张废除教派配额、一人一票，口号是「一人一票，不问信仰」。琥珀和灰都在三个共同体的颜色以外，因为三色已被三家分完，公民党是唯一不属于任何共同体的政党。"
+      en: "The flag is amber with three concentric rings, dark grey, white and dark grey, like a well seen from above. The well gave the party's youth wing, the One Well Youth, its name: all three faiths draw water from the same well, and the party wants the confessional quotas abolished for one person, one vote; its slogan is 'one person, one vote, whatever the faith'. Amber and grey lie outside the three communities' colours, which are all taken, for it is the only party belonging to no community."
+
+  - id: pty_x90445   # 下谷难民党
+    era: founding
+    pattern: {zh: "返乡运动方角徽章旗", en: "Return movement flag with a canton"}
+    flag: {layout: canton, colors: ["#F2E6C8", "#8C5A3C", "#8C5A3C"], charge: gate, charge_color: "#F2E6C8"}
+    elements:
+      - {part: field, color: "#F2E6C8", means: {zh: "浅麦色，难民临时住区的土墙", en: "Pale wheat, the earth walls of the refugees' temporary settlements"}, source: {zh: "临时住区"}}
+      - {part: canton, color: "#8C5A3C", means: {zh: "党色棕，下谷的土地；三谷的颜色以外，因为难民来自各个教派", en: "The party's brown, the soil of the lower valley; outside the three valleys' colours, since the refugees are of every faith"}, source: {zh: "下谷难民党"}}
+      - {part: charge, charge: gate, color: "#F2E6C8", means: {zh: "一扇门，下谷难民留在身后的家门", en: "A door, the homes the lower valley's refugees left behind"}, source: {zh: "钥匙还在，门也还在"}}
+    notes:
+      zh: "党旗是浅麦色旗面，左上角一块棕色方块，里面是一扇奶白色的门，旗脚是一道棕色横条。门取自口号「钥匙还在，门也还在」，是下谷难民留在身后的家门；棕色是下谷的土地，浅麦色是梅杜里和萨兰巴尔城郊临时住区的土墙。难民大多是穆斯林和圣火信徒，党要跨教派参选，所以不用任何一个共同体的颜色。"
+      en: "The flag is pale wheat with a brown canton holding a cream door and a brown stripe along the foot. The door comes from the slogan 'the key is still here, and so is the door': the homes the lower valley's refugees left behind. Brown is the soil of the lower valley, pale wheat the earth walls of the temporary settlements outside Meduri and Salambar. The refugees are mostly Muslims and Hearth faithful and the party wants to stand across the faiths, so it uses no community's colour."
+
+  # ---------------------------------------------------------------- Severna (div_a78y7e)
+  # party_rules: the cross is the state's; the Social Democratic Labour Party red with a white plaque, a red rose and
+  # its initials; the Northerners grey and white with a horizon; the Left Alliance purple and red; the Greens green
+  # and white; party flags may carry initials.
+  - id: pty_sbsmja   # 社会民主工党
+    era: logo
+    pattern: {zh: "社会民主党玫瑰徽章旗", en: "Social democratic rose badge flag"}
+    flag: {layout: badge, colors: ["#C0392B", "#FFFFFF", "#FFFFFF"], text: SDLP, charge: rose, charge_color: "#C0392B"}
+    elements:
+      - {part: field, color: "#C0392B", means: {zh: "党色红，社会民主党的传统颜色", en: "The party's red, the social democrats' traditional colour"}, source: {zh: "全岛最老的工人政党之一"}}
+      - {part: plaque, color: "#FFFFFF", means: {zh: "白色方牌，像大公司董事会里职工代表的席位牌：共同决定制", en: "The white plaque, like the place card of a workers' representative on a company board: co-determination"}, source: {zh: "人人有份"}}
+      - {part: charge, charge: rose, color: "#C0392B", means: {zh: "红玫瑰，社会民主派的标志；与一同创立社民联合会的瓦尼亚社会民主联盟共用", en: "The red rose, the social democrats' emblem, shared with Vania's Social Democratic Union, its co-founder of the Social Federation"}, source: intl:social}
+    notes:
+      zh: "党旗是红色旗面，中间一块白色圆角方牌，牌上是一朵红玫瑰，下面用白色写着党的英文简称。红色和玫瑰是社会民主党的传统标志，党与瓦尼亚社会民主联盟共同发起社民联合会，两党都用玫瑰；方牌像塞韦尔纳大公司董事会里职工代表的席位牌，代表党的共同决定制和口号「人人有份」。党员一半以上同时是工会会员。"
+      en: "The flag is red with a white rounded plaque in the middle bearing a red rose and the party's English initials in white beneath. Red and the rose are the social democrats' traditional emblems; the party and Vania's Social Democratic Union launched the Social Federation together and both fly a rose. The plaque is like the place card of a workers' representative on the board of a Severnan company, for the party's co-determination and its slogan 'a share for everyone'. More than half its members also belong to a union."
+
+  - id: pty_zsvcaq   # 自由党
+    era: logo
+    pattern: {zh: "自由派黄底弧带徽章旗", en: "Liberal yellow swoosh flag with an emblem"}
+    flag: {layout: swoosh, colors: ["#F1C40F", "#1F3A5F"], charge: compass, charge_color: "#1F3A5F"}
+    elements:
+      - {part: field, color: "#F1C40F", means: {zh: "党色金黄，自由派的颜色", en: "The party's golden yellow, the liberal colour"}, source: {zh: "自由党"}}
+      - {part: swoosh, color: "#1F3A5F", means: {zh: "深蓝弧带，北方的海；扬起是减税后的增长", en: "The dark blue swoosh, the northern sea; its rise is growth after tax cuts"}, source: {zh: "减税"}}
+      - {part: charge, charge: compass, color: "#1F3A5F", means: {zh: "指向北方的罗盘，把努力工作的人留在北方", en: "A compass pointing north: keep hard-working people in the north"}, source: {zh: "让努力的人留在北方"}}
+    notes:
+      zh: "党旗是金黄色旗面，一道深蓝色的弧带从旗杆下角扬向旗尾上角，左上方是一枚深蓝色的罗盘。金黄是自由派的传统颜色；深蓝是北方的海，扬起的弧带代表减税后的增长；罗盘指向北方，取自口号「让努力的人留在北方」，党认为高税率正在把刚毕业的工程师和医生赶到南方。十字留给国家，党旗不用。"
+      en: "The flag is golden yellow with a dark blue swoosh rising from the lower hoist to the upper fly and a dark blue compass in the upper hoist. Golden yellow is the liberals' traditional colour; dark blue is the northern sea, and the rising swoosh is growth after tax cuts; the compass points north, from the slogan 'keep hard workers in the north', since the party believes high taxes drive young engineers and doctors south. The cross belongs to the state and is not used."
+
+  - id: pty_kg5fr7   # 北方人党
+    era: founding
+    pattern: {zh: "民族保守党地平线徽章旗", en: "National-conservative horizon flag with an emblem"}
+    flag: {layout: horizon, edge: waves, colors: ["#34495E", "#E8ECEF", "#34495E"], charge: boat, charge_color: "#FFFFFF"}
+    elements:
+      - {part: sky, color: "#34495E", means: {zh: "党色石板灰，北方冬天的天", en: "The party's slate grey, the northern winter sky"}, source: {zh: "北方人党"}}
+      - {part: sea, color: "#E8ECEF", means: {zh: "浅灰白，结冰的海", en: "Pale grey-white, the frozen sea"}, source: {zh: "普里贝伊"}}
+      - {part: charge, charge: boat, color: "#FFFFFF", means: {zh: "渔船，普里贝伊和沿海小港的船队；党首是渔船船长", en: "A fishing boat, the fleets of Pribey and the small coastal harbours; the leader is a trawler captain"}, source: {zh: "普里贝伊的渔船船长"}}
+    notes:
+      zh: "党旗上方是石板灰的天空，下方是浅灰白色的海面，海上有一道石板灰的波纹，天空中是一艘白色的渔船。石板灰是党的颜色和北方冬天的天，浅灰白是结冰的海；渔船是普里贝伊和沿海小港的船队，党首就是普里贝伊的渔船船长，党反对削减近海捕捞配额。这是国家规矩里给北方人党定下的灰白地平线，口号是「先照顾好家里的人」。"
+      en: "The flag has a slate-grey sky over a pale grey-white sea with a slate-grey wave, and a white fishing boat in the sky. Slate grey is the party's colour and the northern winter sky, pale grey-white the frozen sea; the boat is the fleets of Pribey and the small coastal harbours, the leader himself a Pribey trawler captain, and the party opposes cuts to inshore quotas. This is the grey and white horizon the state's rules give the Northerners; the slogan is 'look after the people at home first'."
+
+  - id: pty_93a7vy   # 左翼联盟
+    era: founding
+    pattern: {zh: "民主社会主义斜分拳头旗", en: "Democratic-socialist flag divided per bend with a fist"}
+    flag: {layout: diagonal, colors: ["#8E44AD", "#C0392B"], charge: fist, charge_color: "#FFFFFF"}
+    elements:
+      - {part: upper, color: "#8E44AD", means: {zh: "党色紫，联盟的颜色", en: "The party's purple, the Alliance's colour"}, source: {zh: "左翼联盟"}}
+      - {part: lower, color: "#C0392B", means: {zh: "红色，社会主义", en: "Red, socialism"}, source: {zh: "左翼联盟"}}
+      - {part: charge, charge: fist, color: "#FFFFFF", means: {zh: "握紧的拳头，团结：公共住房、难民权利和裁军", en: "The clenched fist, solidarity: public housing, refugees' rights and disarmament"}, source: {zh: "一个也不落下"}}
+    notes:
+      zh: "党旗沿对角线分为左上紫色和右下红色，紫色一侧是一只白色的拳头。紫色是联盟的颜色，红色是社会主义，正是国家规矩里给左翼联盟定下的紫红两色；拳头是左翼的通用标志，代表团结，联盟说它握紧的是公共住房、难民权利和裁军，口号是「一个也不落下」。"
+      en: "The flag is divided diagonally, purple in the upper hoist and red in the lower fly, with a white fist on the purple. Purple is the Alliance's colour and red socialism, the purple and red the state's rules give it; the fist is the left's common sign for solidarity, which the Alliance says holds public housing, refugees' rights and disarmament. Its slogan: leave no one behind."
+
+  - id: pty_p7mjgs   # 绿党
+    era: modern
+    pattern: {zh: "绿党斜带徽章旗", en: "Green party flag with a bend and an emblem"}
+    flag: {layout: bend, colors: ["#27AE60", "#FFFFFF", "#27AE60"], charge: turbine, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#27AE60", means: {zh: "党色绿，绿党的颜色", en: "The party's green, the green parties' colour"}, source: {zh: "绿党"}}
+      - {part: bend, color: "#FFFFFF", means: {zh: "白色斜带，海上的风", en: "The white bend, the wind over the sea"}, source: {zh: "风是我们的，海也是"}}
+      - {part: charge, charge: turbine, color: "#FFFFFF", means: {zh: "风机，党要扩大一倍的海上风电", en: "A wind turbine, the offshore wind power the party wants doubled"}, source: {zh: "能源部长"}}
+    notes:
+      zh: "党旗是绿色旗面，一道白色斜带从旗杆上角伸向旗尾下角，右上方是一座白色的风力发电机。绿白两色是国家规矩里给绿党定下的颜色：绿色是绿党的颜色，白色斜带是海上的风；风机是党要扩大一倍的海上风电，党的发言人正是能源部长，口号是「风是我们的，海也是」。"
+      en: "The flag is green with a white bend from the upper hoist to the lower fly and a white wind turbine in the upper fly. Green and white are the colours the state's rules give the Greens: green the party's colour, the white bend the wind over the sea; the turbine is the offshore wind power the party wants doubled, its spokesperson being the energy minister. The slogan: the wind is ours, and so is the sea."
+
+  # ---------------------------------------------------------------- Karmira (div_b0atcb)
+  # party_rules: programme alliances' flags look like charts (Growth a rising arc, Stability a disc, Liveable City an
+  # arch); the grid is the city-state's.
+  - id: pty_2aefbr   # 增长纲领联盟
+    era: logo
+    pattern: {zh: "纲领联盟图表式弧带旗", en: "Programme alliance chart flag with rising swooshes"}
+    inherits: {from: div_b0atcb, element: colours}
+    flag: {layout: swoosh, colors: ["#0B3C49", "#1B998B", "#7FD8BE"], charge: arrow_up, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#0B3C49", means: {zh: "深墨绿，图表的底", en: "Deep ink green, the ground of the chart"}, source: {zh: "目标纲领"}}
+      - {part: swoosh, color: "#1B998B", means: {zh: "联盟的青绿，也是城邦的海和账簿的底色；上升的弧线", en: "The alliance's teal, also the city's sea and the ground of its ledger; the rising curve"}, source: div_b0atcb}
+      - {part: swoosh, color: "#7FD8BE", means: {zh: "浅青绿的第二道弧线：港口吞吐量和数据中心的规模", en: "The second, paler curve: port throughput and the scale of the data centres"}, source: {zh: "每一个数字都要比去年好"}}
+      - {part: charge, charge: arrow_up, color: "#FFFFFF", means: {zh: "向上的箭头，增长率", en: "The upward arrow, the growth rate"}, source: {zh: "每一个数字都要比去年好"}}
+    notes:
+      zh: "联盟旗是深墨绿色旗面，两道青绿色的弧带从旗杆下角扬向旗尾上角，左上方是一个白色向上的箭头。城邦的纲领联盟旗都像图表，增长纲领是上升的弧线；青绿是联盟的颜色，也是城邦的海和账簿的底色；两道弧带和箭头取自口号「每一个数字都要比去年好」，代表增长率、港口吞吐量和数据中心的规模。格子图案留给城邦，旗上不用。"
+      en: "The alliance's flag is deep ink green with two teal swooshes rising from the lower hoist to the upper fly and a white upward arrow in the upper hoist. Karmira's programme alliances fly flags like charts, and Growth's is a rising curve; teal is the alliance's colour and the city's sea and ledger; the curves and arrow come from the slogan 'every number better than last year', the growth rate, port throughput and the size of the data centres. The grid belongs to the city-state and is not used."
+
+  - id: pty_3fkj6e   # 稳健纲领联盟
+    era: logo
+    pattern: {zh: "纲领联盟图表式圆盘旗", en: "Programme alliance chart flag with a disc"}
+    flag: {layout: bordure_disc, colors: ["#3D5A80", "#E0E6EE", "#3D5A80"], charge: castle, charge_color: "#E0E6EE"}
+    elements:
+      - {part: bordure, color: "#3D5A80", means: {zh: "联盟的钢蓝，宽边框：平衡预算和不超过两成的公共债务", en: "The alliance's steel blue, the broad border: a balanced budget and public debt under a fifth"}, source: {zh: "不欠一分钱，不赌一块砖"}}
+      - {part: field, color: "#E0E6EE", means: {zh: "浅灰，老城的石头", en: "Pale grey, the stone of the old town"}, source: {zh: "老城的店主"}}
+      - {part: charge, charge: castle, color: "#E0E6EE", means: {zh: "城堡，城邦的老城和金融区的限高线", en: "The castle, the old town and the height limit of the financial district"}, source: {zh: "老城的店主"}}
+    notes:
+      zh: "联盟旗是浅灰色旗面，四周一道宽阔的钢蓝色边框，中间钢蓝色圆盘上是一座浅灰色的城堡。城邦的纲领联盟旗都像图表，稳健纲领是一个圆盘，像一张收支平衡的饼图；宽边框代表平衡预算和守住的债务上限，城堡是城邦的老城和市中心高楼的限高线，联盟的会员多是老城的店主，口号是「不欠一分钱，不赌一块砖」。"
+      en: "The alliance's flag is pale grey with a broad steel-blue border and a pale grey castle on a steel-blue disc at the centre. Karmira's programme alliances fly flags like charts, and Stability's is a disc, like a pie chart that balances; the broad border is the balanced budget and the debt ceiling it guards, and the castle is the old town and the height limit of the financial district, for an alliance largely of old-town shopkeepers. The slogan: owe not a penny, gamble not a brick."
+
+  - id: pty_19p2t2   # 宜居纲领联盟
+    era: logo
+    pattern: {zh: "纲领联盟图表式拱形旗", en: "Programme alliance chart flag with an arch"}
+    inherits: {from: div_b0atcb, element: colours}
+    flag: {layout: arc, colors: ["#F4A261", "#FFFFFF", "#1B998B"], charge: people, charge_color: "#1D5C57"}
+    elements:
+      - {part: field, color: "#F4A261", means: {zh: "联盟的杏橙色", en: "The alliance's apricot"}, source: {zh: "宜居纲领联盟"}}
+      - {part: arch, color: "#FFFFFF", means: {zh: "白色拱：步行十分钟可到的绿地和住房", en: "The white arch: housing, and green space within ten minutes' walk"}, source: {zh: "住房"}}
+      - {part: line, color: "#1B998B", means: {zh: "城邦的青色横线，那张把人写进去的表", en: "The city's teal line, the table people are to be written into"}, source: div_b0atcb}
+      - {part: charge, charge: people, color: "#1D5C57", means: {zh: "三个并肩的人像，住在城里的每一个人，外来工人也算在内", en: "Three figures side by side, everyone living in the city, migrant workers included"}, source: {zh: "把住在这里的人写进表里"}}
+    notes:
+      zh: "联盟旗是杏橙色旗面，下方升起一道白色拱形，拱下一道青色横线，拱里是三个并肩的深青色人像。城邦的纲领联盟旗都像图表，宜居纲领是一道拱；人像是住在城里的每一个人，不论有没有投票权，外来工人也算在内，正如口号「把住在这里的人写进表里」，青色横线就是城邦的那张目标表；白色的拱是联盟最看重的住房和步行可到的公园。"
+      en: "The alliance's flag is apricot with a white arch rising from the foot, a teal line beneath it and three dark teal figures side by side within it. Karmira's alliances fly flags like charts, and Liveable City's is an arch; the figures are everyone who lives in the city, voters or not, migrant workers included, as the slogan says: write the people who live here into the table, the teal line being the city's table of targets; the white arch is housing, the alliance's first concern, and green space within walking distance."
+
+  - id: pty_f9m6cs   # 问责纲领联盟
+    era: logo
+    pattern: {zh: "纲领联盟首领带徽章旗", en: "Programme alliance flag with a chief and an emblem"}
+    flag: {layout: chief, colors: ["#FFFFFF", "#6A4C93"], charge: eye, charge_color: "#FFFFFF", outline: "#6A4C93"}
+    elements:
+      - {part: field, color: "#FFFFFF", means: {zh: "大片白色，公开的账本", en: "The broad white field, the open ledger"}, source: {zh: "能被选出、也能被撤换的人"}}
+      - {part: chief, color: "#6A4C93", means: {zh: "联盟的紫色，像图表顶上的标题栏", en: "The alliance's purple, like the title bar at the top of a chart"}, source: {zh: "问责纲领联盟"}}
+      - {part: charge, charge: eye, color: "#FFFFFF", means: {zh: "眼睛：公开的会议记录和投票，让市民看着专家委员会", en: "The eye: open minutes and votes, so citizens can watch the expert committee"}, source: {zh: "数字可以算，人也要能换"}}
+    notes:
+      zh: "联盟旗是白色旗面，上方一道紫色宽条，宽条中间是一只白色的眼睛。白色的大片旗面是公开的账本，紫色宽条像图表顶上的标题栏；眼睛代表联盟要求的公开会议记录和投票，让市民看着专家委员会。联盟主张城邦应该由能被选出、也能被撤换的人治理，口号是「数字可以算，人也要能换」。"
+      en: "The alliance's flag is white with a broad purple chief bearing a white eye. The white field is the open ledger and the purple chief like the title bar of a chart; the eye is the open minutes and votes the alliance demands, so citizens can watch the expert committee. It holds that the city should be governed by people who can be elected and removed; its slogan is 'numbers can be counted, and people must be replaceable'."
+
+  # ---------------------------------------------------------------- Talash (div_pz96n8)
+  # party_rules: no parties stand; the Lot Assembly is non-partisan; associations may not use the lot token. These are
+  # debating clubs, and their flags are club banners.
+  - id: pty_anmbaq   # 一岛社
+    era: founding
+    pattern: {zh: "辩论俱乐部倒影旗", en: "Debating club banner of an island and its reflection"}
+    flag: {layout: mirror, colors: ["#E09F3E", "#C1440E"]}
+    elements:
+      - {part: upper, color: "#E09F3E", means: {zh: "塔拉什的琥珀色，岛上的晚霞", en: "Talash's amber, the island's evening sky"}, source: div_pz96n8}
+      - {part: lower, color: "#C1440E", means: {zh: "社色赭色，南塔拉什旗上岛上的土；一座岛和它的倒影颜色互换，两半本是一体", en: "The society's ochre red, the island's earth on South Talash's flag; an island and its reflection in swapped colours, two halves of one"}, source: div_g113sd}
+    notes:
+      zh: "社旗上半是塔拉什共和国的琥珀色，下半是南塔拉什旗上的赭色色，中间是一座岛和它在水中的倒影，颜色上下互换。社员说，一座岛的两半本是一体，倒影代表口号「一座岛，每个人都有一枚签牌」：两边的人终有一天在同一片海上自己做主。签牌留给国家，社旗不画签牌，只画岛。"
+      en: "The upper half is the Republic of Talash's amber, the lower South Talash's ochre red, with an island and its reflection in the water between them, the colours counterchanged. Members say the two halves of one island are one; the reflection stands for the slogan 'one island, a lot token for everyone': one day the people of both sides will govern themselves on the same sea. The lot token belongs to the state, so the banner shows only the island."
+
+  - id: pty_1mz6a0   # 外海会
+    era: founding
+    pattern: {zh: "渔民俱乐部字标式会旗", en: "Fishers' club banner with a foot band"}
+    inherits: {from: div_pz96n8, element: colours}
+    flag: {layout: wordmark, colors: ["#1F5F8B", "#FFFFFF"], charge: sail, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#1F5F8B", means: {zh: "海蓝，外海渔场", en: "Sea blue, the open-sea fishing grounds"}, source: div_pz96n8}
+      - {part: band, color: "#FFFFFF", means: {zh: "白色横条，每个渔港都贴着的「外海表」", en: "The white band, the 'Open Sea table' posted in every fishing harbour"}, source: {zh: "外海表"}}
+      - {part: charge, charge: sail, color: "#FFFFFF", means: {zh: "船帆，「先让船出海」", en: "A sail: 'let the boats go out first'"}, source: {zh: "先让船出海"}}
+    notes:
+      zh: "社旗是海蓝色旗面，上方是一面白色的船帆，旗脚是一道白色横条。海蓝是外海渔场，船帆取自口号「先让船出海」；白色横条是每个渔港都贴着的「外海表」，社里把渔获、油价和被扣船只的数字都写在上面。外海会不竞选，旗上没有字，也不画国家留下的签牌。"
+      en: "The banner is sea blue with a white sail above and a white band along the foot. Sea blue is the open-sea fishing grounds, the sail from the slogan 'let the boats go out first'; the white band is the 'Open Sea table' posted in every fishing harbour, where the club writes up catches, fuel prices and the number of seized boats. The club does not stand for election; its banner has no letters and no lot token, which belongs to the state."
+
+  - id: pty_m8s8yp   # 火坛学社
+    era: founding
+    pattern: {zh: "信仰社群光芒旗", en: "Faith society banner of rays"}
+    flag: {layout: sunburst, colors: ["#8E2C14", "#C4561E", "#F2D49B"], count: 16}
+    elements:
+      - {part: rays, color: "#8E2C14", means: {zh: "社色深红，火光", en: "The society's deep red, the firelight"}, source: {zh: "签由天定，火由人守"}}
+      - {part: rays, color: "#C4561E", means: {zh: "橙红的光芒，火光照到全岛每个村子的火塘", en: "The red-orange rays, the light reaching every village hearth on the island"}, source: {zh: "在每个村的火坛边办周末辩论"}}
+      - {part: disc, color: "#F2D49B", means: {zh: "浅金圆盘，首都岬角上的那座圣火", en: "The pale gold disc, the sacred fire on the capital's headland"}, source: {zh: "首都岬角火坛"}}
+    notes:
+      zh: "社旗是深红和橙红相间的十六道光芒，从中心一个浅金色的圆盘向四面散开。圆盘是首都岬角火坛上的那座圣火，火光照到全岛每个村子的火塘，象征社在每个村的火坛边办的周末辩论。社里说，抽签和火一样不由人手挑选，口号是「签由天定，火由人守」；签牌留给国家，社旗只画火。"
+      en: "The banner has sixteen rays, alternately deep red and red-orange, spreading from a pale gold disc at the centre. The disc is the sacred fire on the headland altar in the capital, its light reaching the hearth of every village, for the weekend debates the society holds by each village's fire altar. Members say the lot, like fire, is not chosen by human hands: 'the lot is drawn by heaven, the fire kept by people'; the lot token belongs to the state, so the banner shows only the fire."
+
+  - id: pty_fa8d3f   # 长签社
+    era: logo
+    pattern: {zh: "改革俱乐部简称旗", en: "Reform club initials banner"}
+    flag: {layout: initials, colors: ["#4A7C59", "#F4EBD0"], text: LTS, charge: hourglass, charge_color: "#F4EBD0"}
+    elements:
+      - {part: field, color: "#4A7C59", means: {zh: "社色苔绿", en: "The society's moss green"}, source: {zh: "抽签不变，抽得更好"}}
+      - {part: letters, color: "#F4EBD0", means: {zh: "浅米色的英文简称和下划线", en: "The English initials and underline in light beige"}, source: {zh: "长签社"}}
+      - {part: charge, charge: hourglass, color: "#F4EBD0", means: {zh: "沙漏：两年任期、每年换一半，新旧议员的时间像沙漏一样交叠", en: "The hourglass: two-year terms with half renewed each year, old and new members' time overlapping like sand"}, source: {zh: "一年就换"}}
+    notes:
+      zh: "社旗是苔绿色旗面，大写的浅米色英文简称横贯旗面，下面一道浅米色横线，前面是一个浅米色的沙漏。沙漏代表社主张的两年任期、每年换一半，新旧议员的时间像沙漏一样交叠，以免「一年就换」把权力交到常设文官手里；口号是「抽签不变，抽得更好」。社旗不画国家留下的签牌。"
+      en: "The banner is moss green with the society's English initials in light beige capitals across it over a light beige line and a light beige hourglass before them. The hourglass is the two-year term with half renewed each year that the society proposes, old and new members' time overlapping like sand, so that 'changing every year' does not hand power to the permanent officials; its slogan is 'keep the lot, draw it better'. The banner does not show the lot token, which belongs to the state."
+
+  # ---------------------------------------------------------------- Miroport (div_j4b86b)
+  # party_rules: the Locals' Party uses the white wave and neither state's colour; each state's parties follow their
+  # own state's rules in the city.
+  - id: pty_g3g5ty   # 米罗港本地人党
+    era: founding
+    pattern: {zh: "城市自主党波浪徽章旗", en: "City-autonomy party flag with a wavy base"}
+    flag: {layout: base_wave, colors: ["#1E7F86", "#FFFFFF"], charge: gull, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#1E7F86", means: {zh: "党色青绿，米罗湖的水；不是任何一国的颜色", en: "The party's teal, the water of Lake Miro; neither state's colour"}, source: {zh: "米罗港独立"}}
+      - {part: wave, color: "#FFFFFF", means: {zh: "白浪，两国共有的米罗湖", en: "The white wave, Lake Miro shared by both states"}, source: div_j4b86b}
+      - {part: charge, charge: gull, color: "#FFFFFF", means: {zh: "海鸥，竞选街区理事会时传单上只印的那只鸟：不认护照", en: "The gull, the only thing printed on its leaflets for the neighbourhood councils: a bird with no passport"}, source: {zh: "一座城，一本护照"}}
+    notes:
+      zh: "党旗是青色旗面，下方一道白色的波浪，上方是一只白色的海鸥。白浪取自市旗，是两国共有的米罗湖，党只用白浪而不用两国任何一国的颜色；青色是湖水本身。海鸥在湖上两岸来回飞，从不认护照，党员竞选街区理事会时传单上只印这只海鸥，口号是「一座城，一本护照」。"
+      en: "The flag is teal with a white wave along the foot and a white gull above it. The white wave comes from the city's flag, Lake Miro shared by both states, and the party uses only it, never Vania's blue or Kastria's crimson; teal is the lake water itself. The gull flies back and forth between the shores with no passport, and it is all the party prints on its leaflets for the neighbourhood councils; the slogan is 'one city, one passport'."
+
+  - id: pty_jk3qqz   # 瓦尼亚岸公民名单
+    era: logo
+    pattern: {zh: "居民名单斜带徽章旗", en: "Residents' list flag with a bend sinister"}
+    flag: {layout: bend_sinister, colors: ["#3A6EA5", "#FFFFFF", "#3A6EA5"], charge: pen_nib, charge_color: "#FFFFFF"}
+    elements:
+      - {part: field, color: "#3A6EA5", means: {zh: "名单的蓝，北岸的瓦尼亚居民；按瓦尼亚的规矩不以联邦蓝作底", en: "The list's blue, the Vanian residents of the north shore; by Vania's rules not federal blue as a field"}, source: {zh: "瓦尼亚籍居民"}}
+      - {part: bend, color: "#FFFFFF", means: {zh: "白色斜带，一行新闻稿", en: "The white bend, a line of newsprint"}, source: {zh: "新闻自由"}}
+      - {part: charge, charge: pen_nib, color: "#FFFFFF", means: {zh: "笔尖，名单坚持的新闻自由；领衔人为《湖岸》编辑部打赢过官司", en: "A pen nib, the press freedom the list stands for; its leader won a case for The Lakeshore's newsroom"}, source: {zh: "《湖岸》编辑部"}}
+    notes:
+      zh: "名单旗是蓝色旗面，一道白色斜带从旗杆下角伸向旗尾上角，左上方是一支白色的笔尖。蓝色代表北岸的瓦尼亚籍居民，名单由瓦尼亚的两个执政党在城里联合组成，按瓦尼亚的规矩不以联邦蓝作底，也不用联邦的星和线；白色斜带是一行新闻稿。笔尖代表名单坚持的新闻自由，领衔人曾为《湖岸》编辑部打赢过一场管辖权官司，口号是「门关着，灯亮着」。"
+      en: "The list's flag is blue with a white band from the lower hoist to the upper fly and a white pen nib in the upper hoist. Blue is the Vanian residents of the north shore; the list is formed in the city by Vania's two governing parties and by Vania's rules flies no federal blue field, no star and no gold line; the white band is a line of newsprint. The nib is the press freedom the list stands for, its leader having won a jurisdiction case for The Lakeshore's newsroom; the slogan is 'the door shut, the light on'."
+
+  - id: pty_8f32x1   # 米罗港卡斯特里亚籍居民团结会
+    era: logo
+    pattern: {zh: "侨民团体首领带朝阳旗", en: "Expatriate association flag with a chief and a rising sun"}
+    inherits: {from: pty_zp6ddf, element: charge}
+    flag: {layout: chief, colors: ["#F3E9D2", "#9B2D3A"], charge: dawn, charge_color: "#F2C14E", outline: "#9B2D3A"}
+    elements:
+      - {part: field, color: "#F3E9D2", means: {zh: "奶白，米罗港南岸，「湖这边也是祖国」", en: "Cream, Miroport's south shore: 'this side of the lake is the homeland too'"}, source: {zh: "湖这边也是祖国"}}
+      - {part: chief, color: "#9B2D3A", means: {zh: "会色酒红，取自卡斯特里亚执政党的旗", en: "The association's wine red, from the Kastrian ruling party's flag"}, source: pty_zp6ddf}
+      - {part: charge, charge: dawn, color: "#F2C14E", means: {zh: "金色朝阳，祖国复兴党的「复兴」，表示会员站在本国政府一边；不用国家的十二道光芒的太阳", en: "The gold rising sun, the 'renewal' of the Homeland Renewal Party, showing members stand with their government; not the state's twelve-rayed sun"}, source: pty_zp6ddf}
+    notes:
+      zh: "会旗是奶白色旗面，上方一道酒红色宽条，宽条中间是一轮金色的朝阳。酒红和金色朝阳取自卡斯特里亚执政的祖国复兴党的旗，表示会员站在本国政府一边，骨干大多是复兴党党员；按卡斯特里亚的规矩，十二道光芒的太阳留给国家，会旗只用半升的朝阳。奶白是米罗港南岸，取自口号「湖这边也是祖国」。"
+      en: "The association's flag is cream with a broad wine-red chief bearing a gold rising sun. The wine red and gold sun come from the flag of Kastria's ruling Homeland Renewal Party, showing that members stand with their government, most of its core being party members; by Kastria's rules the twelve-rayed sun belongs to the state, so the flag carries only a half-risen sun. Cream is Miroport's south shore, from the slogan 'this side of the lake is the homeland too'."
+
+  - id: pty_a9hpsh   # 米罗港湖港劳动者联盟
+    era: founding
+    pattern: {zh: "跨岸工党分色圆盘旗", en: "Cross-shore labour flag, divided with a counterchanged disc"}
+    flag: {layout: split_disc, colors: ["#E07B24", "#1F3A5F"], charge: bridge, charge_color: "#FFFFFF"}
+    elements:
+      - {part: hoist, color: "#E07B24", means: {zh: "党色橙，码头工人的安全背心", en: "The party's orange, the dockers' safety vests"}, source: {zh: "码头工人"}}
+      - {part: fly, color: "#1F3A5F", means: {zh: "深蓝，湖水；左右互换的圆盘是两本护照的工人站在同一条码头上", en: "Dark blue, the lake; the counterchanged disc is workers of two passports on one quay"}, source: {zh: "同一个码头，同一份工钱"}}
+      - {part: charge, charge: bridge, color: "#FFFFFF", means: {zh: "白色三拱桥，横跨两边", en: "A white three-arched bridge spanning both sides"}, source: {zh: "唯一不分护照的工人政党"}}
+    notes:
+      zh: "联盟旗左橙右深蓝，正中一枚圆盘颜色互换，盘上是一座白色的三拱桥。橙色是码头工人的安全背心，深蓝是湖水；左右互换的圆盘和横跨两边的桥代表两本护照的工人站在同一条码头上，联盟是米罗港唯一不分护照的工人政党，口号是「同一个码头，同一份工钱」。它不用瓦尼亚的蓝或卡斯特里亚的颜色，因为它不属于任何一岸。"
+      en: "The flag is orange at the hoist and dark blue at the fly, with a counterchanged disc at the centre bearing a white three-arched bridge. Orange is the dockers' safety vests, dark blue the lake; the counterchanged disc and the bridge spanning both halves are workers of two passports on one quay, for the League is Miroport's only workers' party that ignores passports; its slogan is 'one quay, one wage'. It uses neither Vania's blue nor Kastria's crimson, for it belongs to neither shore."

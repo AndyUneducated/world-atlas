@@ -940,13 +940,14 @@ def check_flags(ents: dict) -> dict[str, list[str]]:
 
 
 # M161: the drawn flags (cities, provinces, parties, organisations) stay varied: no layout on more than this share of
-# them, and no charge on more of them than this.
+# them, and no charge on more of them than this share (M201: 3%, since every flag now follows a real-world kind
+# with a design record, and a few charges, such as a port's anchor, recur as they do on real sets of city flags).
 FLAG_LAYOUT_SHARE = 0.15
-FLAG_CHARGE_USES = 5
+FLAG_CHARGE_SHARE = 0.03
 
 
 def check_flag_variety(ents: dict) -> dict[str, list[str]]:
-    """No layout carries more than 15% of the drawn flags and no charge appears on more than five of them (M161:
+    """No layout carries more than 15% of the drawn flags and no charge appears on more than 3% of them (M161, M201:
     395 flags had shared 12 layouts, and a third were one charge on a plain field)."""
     flags = [e["flag"] for e in ents.values() if isinstance(e.get("flag"), dict)]
     bad = []
@@ -956,8 +957,8 @@ def check_flag_variety(ents: dict) -> dict[str, list[str]]:
             bad.append(f"layout {layout} on {n} of {len(flags)} flags (at most {FLAG_LAYOUT_SHARE:.0%})")
     charges = Counter(c for f in flags for c in {f.get("charge"), *(x["charge"] for x in f.get("extra", []))} if c)
     for name, n in charges.most_common():
-        if n > FLAG_CHARGE_USES:
-            bad.append(f"charge {name} on {n} flags (at most {FLAG_CHARGE_USES})")
+        if n > FLAG_CHARGE_SHARE * len(flags):
+            bad.append(f"charge {name} on {n} of {len(flags)} flags (at most {FLAG_CHARGE_SHARE:.0%})")
     return {"flags varied": bad}
 
 

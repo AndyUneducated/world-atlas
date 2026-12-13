@@ -113,7 +113,7 @@ def ts_names(file: str, const: str) -> tuple[str, ...]:
     """The keys of an object literal (or the strings of an array) declared as `const` in src/lib/<file>."""
     src = (ROOT / "src" / "lib" / file).read_text(encoding="utf-8")
     block = re.split(rf"(?:export )?const {const}\b", src, maxsplit=1)[1].split("\n};", 1)[0].split("] as const", 1)[0]
-    return tuple(re.findall(r'^  (\w+):', block, flags=re.M)) or tuple(re.findall(r'"(\w+)"', block))
+    return tuple(re.findall(r'^  (\w+)(?::|,$)', block, flags=re.M)) or tuple(re.findall(r'"(\w+)"', block))
 
 
 # City flags: the layouts in src/lib/cityFlags.tsx and the charges in src/lib/charges.tsx and emblems.tsx.
@@ -124,7 +124,7 @@ NATION_FLAGS = ts_names("nationFlags.tsx", "NATION_FLAGS")
 NATION_KEYS = ("ideology", "government", "head", "power", "bloc", "bloc_role", "recognition", "executive", "legislature", "judiciary", "military", "wars",
                "allies", "rivals", "backers", "religion", "freedom", "refugees", "symbols", "facts", "heir", "predecessors", "offices",
                "culture", "travel", "name_langs")
-FLAG_CHARGES = ts_names("emblems.tsx", "MOTIFS") + ts_names("charges.tsx", "NEW") + ts_names("charges.tsx", "CALIFORNIA") + ts_names("charges.tsx", "MORE")
+FLAG_CHARGES = ts_names("emblems.tsx", "MOTIFS") + ts_names("charges.tsx", "NEW") + ts_names("charges.tsx", "CALIFORNIA") + ts_names("charges.tsx", "MORE") + ts_names("chargesHeraldic.tsx", "HERALDIC")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 POLITICS_SYSTEMS = ("mmp", "fptp", "pr_reserved", "pr_regional", "top_two")
 # a party's place on the scales of expert party surveys, 0 to 10: economic left to right, social
@@ -244,6 +244,7 @@ class World:
         self.climate: dict = _load(root / "climate.yaml")
         self.politics: dict = _load(root / "politics.yaml")
         self.structure_errors = self._merge_structure(root / "party-structure")
+        self.flag_record_errors = self._merge_flag_records(root / "registry" / "flags")
         # every state: the countries of the registry and the states drawn on the map (subtype country)
         self.states = {i: e for i, e in self.entities.items() if e.get("subtype") == "country"}
         # the states and provinces regions lay out with their cities as the last level (whose cities have no districts)
@@ -402,7 +403,7 @@ class World:
             out.append("colours must be #RRGGBB")
         for name in [f.get("charge"), *(x.get("charge") for x in f.get("extra", []))]:
             if name is not None and name not in FLAG_CHARGES:
-                out.append(f"charge {name!r} is not drawn in src/lib/charges.tsx or emblems.tsx")
+                out.append(f"charge {name!r} is not drawn in src/lib/charges.tsx, chargesHeraldic.tsx or emblems.tsx")
         if "legend" in f and not d["names"].get(f["legend"]):
             out.append(f"legend language {f['legend']} has no name to write")
         return out
@@ -645,6 +646,29 @@ class World:
                     out.append(f"party-structure: {pid}: a department needs names and its head's title (zh, en)")
         return out
 
+    def _merge_flag_records(self, folder: Path) -> list[str]:
+        """world/registry/flags/*.yaml (M201): each flag's design record carries the flag itself (flag:) and its notes
+        (notes: -> flag_notes); they replace what the division's or party's own entry gives. The rest of the record
+        (era, pattern, inherits, elements) is for pipeline/atlas/flagcheck.py."""
+        out, seen = [], {}
+        owners = dict(self.divisions)
+        owners.update({p["id"]: p for p in self.politics.get("parties", [])})
+        owners.update({o["id"]: o for o in self.politics.get("organizations", []) or []})
+        for path in sorted(folder.glob("*.yaml")) if folder.exists() else []:
+            for r in (_load(path) or {}).get("flags", []) or []:
+                rid = r.get("id")
+                if rid not in owners:
+                    out.append(f"flags/{path.name}: {rid} is not a division, party or organisation")
+                    continue
+                if rid in seen:
+                    out.append(f"flags/{path.name}: {rid} is also in {seen[rid]}")
+                seen[rid] = path.name
+                if "flag" in r:
+                    owners[rid]["flag"] = r["flag"]
+                if "notes" in r:
+                    owners[rid]["flag_notes"] = r["notes"]
+        return out
+
     def _international_errors(self) -> list[str]:
         """world/registry/internationals.yaml (M196): each international's card, colour, seat and members; a party or
         organisation belongs to at most one, and the parties of China's territories and of California only observe."""
@@ -681,7 +705,7 @@ class World:
         return out
 
     def validate(self) -> list[str]:
-        return (self.structure_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
+        return (self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
                 + self._line_errors() + self._feature_errors() + self._place_errors() + self._railway_errors()
                 + self._crossing_errors() + self._generator_errors() + self._politics_errors() + self._organization_errors())
 
