@@ -890,6 +890,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
             codes: codeSection,
             parties: <PartiesSection data={data} entity={entity} lang={lang} />,
             party: (part) => <PartySections data={data} entity={entity} lang={lang} part={part} />,
+            organization: <OrganizationSection data={data} entity={entity} lang={lang} />,
           }}
         />
       ) : (

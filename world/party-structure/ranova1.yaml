@@ -1,0 +1,1317 @@
+# M198: organs and departments of the parties of the Ranova island states (group ranova1)
+parties:
+  # ---- Christian Federation of Ambohara ----
+  - id: pty_ndaaxe  # 家园党
+    organs:
+      - key: congress
+        names: {zh: 全国党代会, en: National Conference}
+        size: congress
+        term: 4
+        chosen: {zh: 由各联邦市的党代会选派, en: Sent by the party conferences of the federal cities}
+        meets: {zh: 每四年一次, en: Every 4 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 4
+        chosen: {zh: 由全国党代会选举，各联邦市党代会主席为当然委员, en: Elected by the National Conference, with the chairs of the city conferences ex officio}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 4
+        chosen: {zh: 由全国党代会选举, en: Elected by the National Conference}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: character
+        names: {zh: 品格委员会, en: Character Committee}
+        size: small
+        term: 4
+        chosen: {zh: 由牧师和平信徒组成, en: Pastors and lay members}
+        meets: {zh: 每次选举前审查候选人名单, en: Before each election, to vet the candidate lists}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 教区支部工作部, en: Parish Branches Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 国际部, en: International Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 地方事务部, en: Local Government Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 教会联络部, en: Church Liaison Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_qx8ded  # 基督教人民党: the template's organs fit (the leader is chosen by a ballot of all members, not by an organ)
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 党务部, en: Party Organisation Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 国际部, en: International Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 地方事务部, en: Local Government Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 工会与合作社联络部, en: Unions and Cooperatives Liaison Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_1pt8ss  # 高原农民党
+    organs:
+      - key: congress
+        names: {zh: 田野理事会, en: Field Council}
+        size: delegates_small
+        term: 1
+        chosen: {zh: 由各乡镇农会推举, en: Delegates of the district farmers' associations}
+        meets: {zh: 每年一次，在收割后, en: Once a year, after the harvest}
+      - key: committee
+        names: {zh: 全国委员会, en: National Committee}
+        size: council
+        term: 1
+        chosen: {zh: 由田野理事会选举, en: Elected by the Field Council}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 1
+        chosen: {zh: 由全国委员会选举, en: Elected by the National Committee}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: leader
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 宣传部, en: Publicity Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 乡镇农会联络部, en: Farmers' Associations Liaison Department}, title: {zh: 主任, en: Director}, post: Liaison Officer for the Branches}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 乡村工作部, en: Village Work Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 农技与兽医服务部, en: Farming and Veterinary Advice Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_p223sw  # 联邦自由党
+    organs:
+      - key: congress
+        names: {zh: 党员大会, en: Members' Assembly}
+        size: all
+        term: 2
+        chosen: {zh: 全体党员在网上参加和投票, en: Every member, taking part and voting online}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 2
+        chosen: {zh: 由党员在网上选举, en: Elected by the members online}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国委员会选举, en: Elected by the National Council}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由党员在网上选举, en: Elected by the members online}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 网络与传播部, en: Online and Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 国际部, en: International Department}, title: {zh: 主任, en: Director}}
+      - names: {zh: 调查研究部, en: Research and Inquiries Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为党在议会调查委员会中的议员搜集材料。, en: Gathers material for the party's members on the Assembly's committees of inquiry.}
+
+  # ---- Islamic Republic of Sahiliya ----
+  - id: pty_vwmra6  # 伊斯兰公正党
+    organs:
+      - key: congress
+        names: {zh: 全国协商会议, en: National Consultative Council}
+        size: congress
+        term: 3
+        chosen: {zh: 由各清真寺街区支部选派，宗教学者和商人各占一部分席位, en: Sent by the mosque-neighbourhood branches, with seats for religious scholars and merchants}
+        meets: {zh: 每三年一次, en: Every 3 years}
+        notes: {zh: 章程规定协商会议中至少四分之一是女性。, en: Its rules require at least a quarter of the council to be women.}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 3
+        chosen: {zh: 由全国协商会议选举, en: Elected by the National Consultative Council}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 3
+        chosen: {zh: 由全国协商会议选举, en: Elected by the National Consultative Council}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: examiners
+        names: {zh: 候选人考试委员会, en: Candidates' Examination Board}
+        size: small
+        term: 3
+        meets: {zh: 每次选举前, en: Before each election}
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 3
+        chosen: {zh: 由全国协商会议选举, en: Elected by the National Consultative Council}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 街区支部工作部, en: Neighbourhood Branches Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 国际部, en: International Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 地方事务部, en: Local Government Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 宗教事务部, en: Religious Affairs Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_n471ee  # 海岸民族党
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 4
+        chosen: {zh: 由各港口城市的地方委员会选派, en: Sent by the local committees of the port towns}
+        meets: {zh: 每四年一次, en: Every 4 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: ethics
+        names: {zh: 伦理委员会, en: Ethics Committee}
+        size: small
+        term: 4
+        chosen: {zh: 由代表大会选举，独立于党的领导层, en: Elected by the congress, independent of the leadership}
+        meets: {zh: 常设, en: Permanent}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 港口委员会工作部, en: Port Committees Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 国际部, en: International Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 地方事务部, en: Local Government Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 侨务部, en: Diaspora Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_bqcdmg  # 人民劳动党
+    organs:
+      - key: congress
+        names: {zh: 党代会, en: Party Conference}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部和港口与渔业工会选派, en: Sent by the branches and the port and fishing unions}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国执行委员会, en: National Executive Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由党代会选举, en: Elected by the conference}
+        meets: {zh: 每月一次, en: Monthly}
+        head: 'post:Chair of the National Executive Committee'
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国执行委员会选举, en: Elected by the National Executive Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Commission}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由党代会选举, en: Elected by the conference}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 总书记办公室, en: General Secretary's Office}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 党务部, en: Party Organisation Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}, post: Chair of the Policy Committee}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 国际部, en: International Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 工会联络部, en: Trade Union Liaison Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 法律援助部, en: Legal Aid Department}, title: {zh: 主任, en: Director}}
+
+  # ---- Republic of Belova ----
+  - id: pty_4mfc5r  # 自由党
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各选区组织选派, en: Sent by the constituency organisations}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由党首、财务主管和各选区的负责人组成, en: The leader, the treasurer and the heads of the constituencies}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - names: {zh: 竞选团队, en: Campaign Team}
+        title: {zh: 总干事, en: Director}
+        post: Campaign Director
+        notes: {zh: 由民调专家、数据分析师和广告顾问组成。, en: Pollsters, data analysts and advertising consultants.}
+      - {names: {zh: 初选办公室, en: Primaries Office}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 财务主管, en: Treasurer}, post: Treasurer}
+      - {names: {zh: 捐款人联络部, en: Donor Relations Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_2x7jg1  # 新贝洛瓦党
+    organs:
+      - key: congress
+        names: {zh: 全国大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各街区组织选派, en: Sent by the neighbourhood organisations}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 2
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 街区工作部, en: Neighbourhoods Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+
+  - id: pty_sba4y2  # 公民联盟
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部和集体成员组织选派, en: Sent by the branches and the collective members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国理事会, en: National Board}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举，每个集体成员组织各有席位, en: Elected by the congress, with a seat for each collective member}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 党务部, en: Party Organisation Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 集体成员联络部, en: Collective Members Liaison Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 公民之家工作部, en: Citizens' Houses Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_trd3n4  # 港口绿党
+    organs:
+      - key: congress
+        names: {zh: 党员大会, en: Members' Assembly}
+        size: all
+        chosen: {zh: 全体党员均可出席、提出议案和表决, en: Open to every member, each of whom may bring a motion and vote}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Council}
+        size: council
+        term: 1
+        chosen: {zh: 由各地小组轮流派员, en: Members sent by the local groups in rotation}
+        meets: {zh: 每月一次, en: Monthly}
+        head: second
+      - key: executive
+        names: {zh: 联合主席团, en: Co-Chairs' Board}
+        size: small
+        term: 2
+        chosen: {zh: 由党员大会选举，男女各半, en: Elected by the Members' Assembly, half women}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 调解委员会, en: Mediation Panel}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由党员大会抽签产生, en: Drawn by lot at the Members' Assembly}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 全国办公室, en: National Office}, title: {zh: 协调人, en: Coordinator}}
+      - {names: {zh: 政策工作组, en: Policy Working Groups}, title: {zh: 召集人, en: Convenor}, post: Convenor of the Policy Committee}
+      - {names: {zh: 地方组织网络, en: Local Groups Network}, title: {zh: 协调人, en: Coordinator}, post: Coordinator of the Local Groups}
+      - {names: {zh: 传播组, en: Communications Team}, title: {zh: 协调人, en: Coordinator}}
+      - {names: {zh: 财务组, en: Finance Team}, title: {zh: 司库, en: Treasurer}, post: Treasurer}
+      - {names: {zh: 海湾行动组, en: Bay Action Team}, title: {zh: 协调人, en: Coordinator}}
+
+  # ---- Kingdom of Miraka ----
+  - id: pty_98adzp  # 基督教民主联盟
+    organs:
+      - key: congress
+        names: {zh: 全国大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各教区和乡镇的党小组选派, en: Sent by the parish and village groups}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 教区小组工作部, en: Parish Groups Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 教会联络部, en: Church Liaison Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_n8jyz6  # 社会自由党: the template's organs fit (leader and candidates are chosen by a direct ballot of members)
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 党务部, en: Party Organisation Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 大学工作部, en: Universities Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_6p04v5  # 海员与渔民党
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各渔村和码头的支部选派, en: Sent by the branches of the fishing villages and quays}
+        meets: {zh: 每两年一次，在渔汛后的淡季, en: Every 2 years, in the slack season after the fishing}
+      - key: committee
+        names: {zh: 全国执行委员会, en: National Executive Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由全国代表大会选举, en: Elected by the National Congress}
+        meets: {zh: 每月一次, en: Monthly}
+        head: 'post:Chair of the National Executive Committee'
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国执行委员会选举, en: Elected by the National Executive Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Commission}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由全国代表大会选举, en: Elected by the National Congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 总书记办公室, en: General Secretary's Office}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 支部工作部, en: Branches Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}, post: Chair of the Policy Committee}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 渔民交流部, en: Fishers' Exchange Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_8d0gjg  # 王国党
+    organs:
+      - key: congress
+        names: {zh: 全国大会, en: National Congress}
+        size: delegates_small
+        term: 3
+        chosen: {zh: 由各「团」选派, en: Sent by the 'regiments'}
+        meets: {zh: 每三年一次, en: Every 3 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Committee}
+        size: council
+        term: 3
+        chosen: {zh: 由全国大会选举，各团团长为当然委员, en: Elected by the National Congress, with the heads of the regiments ex officio}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+      - key: patrons
+        names: {zh: 赞助人会议, en: Council of Patrons}
+        size: small
+        chosen: {zh: 由主席邀请退役将领、乡村士绅和大捐赠人, en: Invited by the chair from retired generals, the country gentry and major donors}
+        meets: {zh: 每年一次, en: Once a year}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 秘书长, en: Secretary-General}, post: Secretary-General}
+      - {names: {zh: 礼仪处, en: Office of Ceremonies}, title: {zh: 礼仪长, en: Master of Ceremonies}, post: Master of Ceremonies}
+      - {names: {zh: 王室联络处, en: Royal Liaison Office}, title: {zh: 联络官, en: Liaison Officer}, post: Royal Liaison Officer}
+      - {names: {zh: 宣传处, en: Publicity Office}, title: {zh: 发言人, en: Spokesperson}, post: Spokesperson}
+      - {names: {zh: 财务处, en: Treasury}, title: {zh: 司库, en: Treasurer}, post: Treasurer}
+      - {names: {zh: 退伍军人联络处, en: Veterans' Liaison Office}, title: {zh: 联络官, en: Liaison Officer}}
+
+  # ---- Commercial Republic of Varona ----
+  - id: pty_h3247c  # 自由商人党
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由三大商会的会员大会选派, en: Sent by the general meetings of the three great houses}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 商会联络部, en: Houses Liaison Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+
+  - id: pty_6x6ncn  # 海员工党
+    organs:
+      - key: congress
+        names: {zh: 全国大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部和两大工会选派, en: Sent by the branches and the two unions}
+        meets: {zh: 每两年一次, en: Every 2 years}
+        notes: {zh: 船厂工会和海员工会在大会中拥有一半票数。, en: The shipyard and seafarers' unions hold half the votes.}
+      - key: committee
+        names: {zh: 全国执行委员会, en: National Executive Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 每月一次, en: Monthly}
+        head: 'post:Chair of the National Executive Committee'
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国执行委员会选举, en: Elected by the National Executive Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Commission}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 总书记办公室, en: General Secretary's Office}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 党务部, en: Party Organisation Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}, post: Chair of the Policy Committee}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 工会联络部, en: Trade Union Liaison Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 租户咨询部, en: Tenants' Advice Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_vcr9n8  # 港城公民党: the template's organs fit (the leader is chosen by a ballot of all members)
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 街区小组工作部, en: Neighbourhood Circles Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+
+  # ---- Free State of Samay ----
+  - id: pty_tg50gk  # 自由民主党
+    organs:
+      - key: congress
+        names: {zh: 全国大会, en: National Congress}
+        size: congress
+        term: 3
+        chosen: {zh: 由各城市和各岛的地方委员会选派, en: Sent by the local committees of each city and island}
+        meets: {zh: 每三年一次, en: Every 3 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 3
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 3
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 3
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 党务部, en: Party Organisation Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 国际部, en: International Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_v1pkft  # 社会民主党
+    organs:
+      - key: congress
+        names: {zh: 全国大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部和种植园与旅游业工会选派, en: Sent by the branches and the plantation and tourism workers' union}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国执行委员会, en: National Executive Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 每月一次, en: Monthly}
+        head: 'post:Chair of the National Executive Committee'
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国执行委员会选举, en: Elected by the National Executive Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Commission}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由全国大会选举, en: Elected by the National Congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 总书记办公室, en: General Secretary's Office}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 党务部, en: Party Organisation Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}, post: Chair of the Policy Committee}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 工会联络部, en: Trade Union Liaison Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 难民工作部, en: Refugee Affairs Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_y19nf5  # 信仰社区联盟
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各教区、清真寺和寺庙的联盟小组选派, en: Sent by the Alliance groups of the parishes, mosques and temples}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国理事会, en: National Board}
+        size: council
+        term: 2
+        chosen: {zh: 各宗教社区按人数分配席位, en: Seats shared among the faith communities by their numbers}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国理事会选举, en: Elected by the National Board}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: joint
+        names: {zh: 联席会议, en: Joint Meeting}
+        size: 10
+        chosen: {zh: 各宗教社区各派代表, en: Delegates of each faith community}
+        meets: {zh: 每当有法案涉及宗教时, en: Whenever a bill touches religion}
+        notes: {zh: 凡涉及宗教的法案，都要先在这里取得各社区代表的一致意见，否则联盟的议员可以自由投票。, en: Any bill touching religion must first win the agreement of every community's delegates here, or the Alliance's members of parliament may vote as they please.}
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 宗教社区联络部, en: Faith Communities Liaison Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 慈善与安置部, en: Charity and Resettlement Department}, title: {zh: 主任, en: Director}}
+
+  # ---- Inara Isles ----
+  - id: pty_xd89bc  # 氏族传统党
+    organs:
+      - key: congress
+        names: {zh: 家长会议, en: Council of Heads}
+        size: delegates_small
+        term: 4
+        chosen: {zh: 由各氏族支部推举，多为女家长或长女, en: Put forward by each clan branch, most of them clan mothers or eldest daughters}
+        meets: {zh: 每四年一次, en: Every 4 years}
+      - key: elders
+        names: {zh: 长老会, en: Council of Elders}
+        size: elders
+        chosen: {zh: 各氏族长老当然成员, en: Each clan's elders sit by right}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: 'post:Convenor of the Council of Elders'
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Committee}
+        size: executive
+        term: 4
+        chosen: {zh: 由家长会议选举, en: Elected by the Council of Heads}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - {names: {zh: 典礼司, en: Office of Rites}, title: {zh: 司仪, en: Master of Rites}, post: Master of Rites}
+      - {names: {zh: 氏族联络处, en: Clan Liaison Office}, title: {zh: 联络人, en: Liaison Officer}}
+      - {names: {zh: 发言人办公室, en: Spokesperson's Office}, title: {zh: 发言人, en: Spokesperson}, post: Spokesperson}
+      - {names: {zh: 财务处, en: Treasury}, title: {zh: 司库, en: Treasurer}, post: Treasurer}
+      - {names: {zh: 青年与传承处, en: Youth and Heritage Office}, title: {zh: 主管, en: Head}}
+      - {names: {zh: 习惯法与土地处, en: Customary Law and Land Office}, title: {zh: 主管, en: Head}}
+
+  - id: pty_jxm618  # 海洋公地党
+    organs:
+      - key: congress
+        names: {zh: 海滩会议, en: Beach Meeting}
+        size: all
+        chosen: {zh: 全体党员均可出席、发言和表决, en: Open to every member, each of whom may speak and vote}
+        meets: {zh: 每月大潮日一次, en: Monthly, at spring tide}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: executive
+        names: {zh: 协调小组, en: Coordinating Group}
+        size: 7
+        term: 1
+        chosen: {zh: 每年抽签产生, en: Drawn by lot each year}
+        meets: {zh: 每周一次, en: Weekly}
+        head: {title: {zh: 召集人, en: Convener}, name: {zh: 诺罗·瓦希纳, en: Noro Vahina}}
+      - key: tribunal
+        names: {zh: 调解委员会, en: Mediation Panel}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由海滩会议抽签产生, en: Drawn by lot at the Beach Meeting}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 全国办公室, en: National Office}, title: {zh: 协调人, en: Coordinator}}
+      - {names: {zh: 政策工作组, en: Policy Working Groups}, title: {zh: 召集人, en: Convenor}, post: Convenor of the Policy Committee}
+      - {names: {zh: 地方组织网络, en: Local Groups Network}, title: {zh: 协调人, en: Coordinator}, post: Coordinator of the Local Groups}
+      - {names: {zh: 传播组, en: Communications Team}, title: {zh: 协调人, en: Coordinator}}
+      - {names: {zh: 财务组, en: Finance Team}, title: {zh: 司库, en: Treasurer}, post: Treasurer}
+      - {names: {zh: 珊瑚礁修复组, en: Reef Restoration Team}, title: {zh: 协调人, en: Coordinator}}
+
+  - id: pty_mmqk4n  # 新岛民党
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部按党员人数选派, en: Sent by the branches in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举，各集体成员协会各有席位, en: Elected by the congress, with seats for each member association}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 协会联络部, en: Associations Liaison Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+
+  # ---- Socialist Republic of Avaratsy ----
+  - id: pty_7dctfd  # 阿瓦拉齐共产党
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 5
+        chosen: {zh: 由各省代表会议选举, en: Elected by the provincial conferences}
+        meets: {zh: 每五年一次, en: Every 5 years}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Committee}
+        size: committee
+        term: 5
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每年两次全体会议, en: Two plenums a year}
+        head: leader
+      - key: politburo
+        names: {zh: 中央政治局, en: Politburo}
+        size: politburo
+        term: 5
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Committee}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+      - key: standing
+        names: {zh: 中央政治局常务委员会, en: Politburo Standing Committee}
+        size: standing
+        term: 5
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: secretariat
+        names: {zh: 中央书记处, en: Secretariat}
+        size: secretariat
+        term: 5
+        chosen: {zh: 由政治局常委会提名，中央委员会通过, en: Nominated by the Standing Committee, approved by the Central Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: second
+      - key: control
+        names: {zh: 中央纪律检查委员会, en: Central Discipline Inspection Commission}
+        size: control
+        term: 5
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 常设, en: Permanent}
+        head: 'post:Secretary of the Discipline Inspection Commission'
+      - key: military
+        names: {zh: 中央军事委员会, en: Central Military Commission}
+        size: small
+        term: 5
+        chosen: {zh: 由中央委员会决定, en: Decided by the Central Committee}
+        head: leader
+    departments:
+      - {names: {zh: 中央办公厅, en: General Office}, title: {zh: 主任, en: Director}, post: Director of the General Office}
+      - {names: {zh: 中央组织部, en: Organisation Department}, title: {zh: 部长, en: Head}, post: 'Head, Organisation Department of the Communist Party'}
+      - {names: {zh: 中央宣传部, en: Propaganda Department}, title: {zh: 部长, en: Head}, post: Head of the Propaganda Department}
+      - {names: {zh: 中央统一战线工作部, en: United Front Work Department}, title: {zh: 部长, en: Head}, post: Head of the United Front Work Department}
+      - {names: {zh: 中央对外联络部, en: International Department}, title: {zh: 部长, en: Head}, post: Head of the International Department}
+      - {names: {zh: 中央政策研究室, en: Policy Research Office}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 中央财经委员会办公室, en: Office of the Finance and Economy Commission}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 中央党校, en: Central Party School}, title: {zh: 校长, en: President}}
+      - {names: {zh: 中央政法委员会, en: Political and Legal Affairs Commission}, title: {zh: 书记, en: Secretary}}
+      - {names: {zh: 中央档案馆, en: Central Archives}, title: {zh: 馆长, en: Director}}
+
+  - id: pty_haqm7z  # 共产主义农工联盟: the template's organs fit
+    departments:
+      - {names: {zh: 中央办公厅, en: General Office}, title: {zh: 主任, en: Director}, post: Director of the General Office}
+      - {names: {zh: 中央组织部, en: Organisation Department}, title: {zh: 部长, en: Head}, post: Head of the Organisation Department}
+      - {names: {zh: 中央宣传部, en: Propaganda Department}, title: {zh: 部长, en: Head}, post: Head of the Propaganda Department}
+      - {names: {zh: 中央统一战线工作部, en: United Front Work Department}, title: {zh: 部长, en: Head}, post: Head of the United Front Work Department}
+      - names: {zh: 中央政策研究室, en: Policy Research Office}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 起草呈交部长会议的「农工建议书」。, en: Drafts the Worker–Peasant Memoranda sent to the Council of Ministers.}
+      - {names: {zh: 集体农庄工作部, en: Collective Farms Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 外出庄员工作部, en: Migrant Members' Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 联盟干部学校, en: League Cadre School}, title: {zh: 校长, en: President}, post: President of the Party School}
+
+  - id: pty_c8q9ws  # 人民政治协商委员会
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 5
+        chosen: {zh: 由各界别选派, en: Sent by the sections}
+        meets: {zh: 每五年一次, en: Every 5 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Committee}
+        size: council
+        term: 5
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每年春季人民代表大会开会前举行一周的协商会议, en: A week of consultation each spring, before the People's Congress sits}
+        head: leader
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 5
+        chosen: {zh: 由全国委员会推举, en: Chosen by the National Committee}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - {names: {zh: 办公厅, en: General Office}, title: {zh: 主任, en: Director}, post: Director of the General Office}
+      - {names: {zh: 组织部, en: Organisation Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 宣传部, en: Publicity Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 界别工作部, en: Sections Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 群众团体联络部, en: Mass Organisations Liaison Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 宗教事务部, en: Religious Affairs Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 归侨工作部, en: Returned Overseas Ranovans Department}, title: {zh: 部长, en: Head}}
+
+  - id: pty_q2d7ne  # 民主党派联合会
+    organs:
+      - key: congress
+        names: {zh: 全体会议, en: Plenary Session}
+        size: congress
+        term: 5
+        chosen: {zh: 由三个成员党选派, en: Sent by the three member parties}
+        meets: {zh: 每年两次，在人民代表大会开会前和建国纪念日前, en: Twice a year, before the People's Congress sits and before National Day}
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 5
+        chosen: {zh: 由全体会议推举, en: Chosen by the Plenary Session}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - {names: {zh: 办公厅, en: General Office}, title: {zh: 主任, en: Director}, post: Director of the General Office}
+      - {names: {zh: 成员党联络部, en: Member Parties Liaison Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 提案部, en: Proposals Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 宣传部, en: Publicity Department}, title: {zh: 部长, en: Head}}
+
+  # ---- Democratic People's Republic of Masovoly ----
+  - id: pty_v6k8hy  # 马索沃利劳动党
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 5
+        chosen: {zh: 由各省代表会议选举, en: Elected by the provincial conferences}
+        meets: {zh: 每五年一次, en: Every 5 years}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Committee}
+        size: committee
+        term: 5
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每年两次全体会议, en: Two plenums a year}
+        head: leader
+      - key: politburo
+        names: {zh: 中央政治局, en: Politburo}
+        size: politburo
+        term: 5
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Committee}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+      - key: standing
+        names: {zh: 中央政治局常务委员会, en: Politburo Standing Committee}
+        size: standing
+        term: 5
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: secretariat
+        names: {zh: 中央书记局, en: Secretariat}
+        size: secretariat
+        term: 5
+        chosen: {zh: 由政治局常委会提名，中央委员会通过, en: Nominated by the Standing Committee, approved by the Central Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: second
+      - key: control
+        names: {zh: 中央纪律检查委员会, en: Central Discipline Inspection Commission}
+        size: control
+        term: 5
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 常设, en: Permanent}
+        head: 'post:Secretary of the Discipline Inspection Commission'
+      - key: military
+        names: {zh: 中央军事委员会, en: Central Military Commission}
+        size: small
+        term: 5
+        chosen: {zh: 由中央委员会决定, en: Decided by the Central Committee}
+        head: leader
+    departments:
+      - {names: {zh: 中央办公厅, en: General Office}, title: {zh: 主任, en: Director}, post: Director of the General Office}
+      - {names: {zh: 组织指导部, en: Organisation and Guidance Department}, title: {zh: 部长, en: Director}, post: 'Director, Organisation and Guidance Department of the Workers'' Party'}
+      - {names: {zh: 宣传鼓动部, en: Propaganda and Agitation Department}, title: {zh: 部长, en: Director}, post: 'Director, Propaganda and Agitation Department of the Workers'' Party'}
+      - {names: {zh: 政治保卫部, en: Political Security Department}, title: {zh: 部长, en: Director}, post: 'Director, Political Security Department of the Workers'' Party'}
+      - {names: {zh: 总务局, en: General Affairs Bureau}, title: {zh: 局长, en: Director}, post: 'Director, General Affairs Bureau of the Workers'' Party'}
+      - {names: {zh: 中央统一战线工作部, en: United Front Work Department}, title: {zh: 部长, en: Head}, post: Head of the United Front Work Department}
+      - {names: {zh: 中央对外联络部, en: International Department}, title: {zh: 部长, en: Head}, post: Head of the International Department}
+      - {names: {zh: 中央党校, en: Central Party School}, title: {zh: 校长, en: President}, post: President of the Party School}
+
+  - id: pty_y2ta7b  # 社会主义青年同盟
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 5
+        chosen: {zh: 由学校、工厂和军队的同盟组织选派, en: Sent by the League's organisations in the schools, factories and army}
+        meets: {zh: 每五年一次, en: Every 5 years}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Committee}
+        size: council
+        term: 5
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每年一次, en: Once a year}
+        head: leader
+      - key: secretariat
+        names: {zh: 中央书记处, en: Secretariat}
+        size: secretariat
+        term: 5
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - {names: {zh: 办公厅, en: General Office}, title: {zh: 主任, en: Director}, post: Director of the General Office}
+      - {names: {zh: 组织部, en: Organisation Department}, title: {zh: 部长, en: Head}, post: Head of the Organisation Department}
+      - {names: {zh: 宣传部, en: Propaganda Department}, title: {zh: 部长, en: Head}, post: Head of the Propaganda Department}
+      - {names: {zh: 少年先锋队工作部, en: Young Pioneers Department}, title: {zh: 部长, en: Head}, post: Head of the Young Pioneers}
+      - {names: {zh: 学校工作部, en: Schools Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 工厂工作部, en: Factories Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 军队工作部, en: Army Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 青年突击队总部, en: Youth Shock Brigades Command}, title: {zh: 总队长, en: Commander}}
+      - {names: {zh: 青年宫, en: Youth Palace}, title: {zh: 主任, en: Director}}
+
+  # ---- National Socialist Reich of Tsimarovo ----
+  - id: pty_c0mwhz  # 民族社会主义运动
+    organs:
+      - key: executive
+        names: {zh: 领导委员会, en: Leadership Council}
+        size: executive
+        chosen: {zh: 由帝国元首任命, en: Appointed by the Reich Leader}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - {names: {zh: 办公厅, en: General Office}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 组织部, en: Organisation Department}, title: {zh: 部长, en: Head}, post: Head of Organisation}
+      - {names: {zh: 宣传部, en: Propaganda Department}, title: {zh: 部长, en: Head}, post: Head of Propaganda}
+      - {names: {zh: 安全部, en: Security Department}, title: {zh: 部长, en: Head}, post: Head of Security}
+      - {names: {zh: 民族卫队司令部, en: National Guard Command}, title: {zh: 司令, en: Commander}, post: Commander of the Militia}
+      - {names: {zh: 血统审查处, en: Lineage Vetting Office}, title: {zh: 处长, en: Head}}
+      - {names: {zh: 经济事务部, en: Economic Affairs Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 对外联络部, en: External Liaison Department}, title: {zh: 部长, en: Head}}
+
+  # ---- Republic of Ambovy ----
+  - id: pty_hg5zv0  # 国民团结党
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 4
+        chosen: {zh: 由各种植区的地方委员会选派, en: Sent by the local committees of the growing districts}
+        meets: {zh: 每四年一次, en: Every 4 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 4
+        chosen: {zh: 由代表大会选举，各种植区委员会主席为当然委员, en: Elected by the congress, with the chairs of the district committees ex officio}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 种植区工作部, en: Growing Districts Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 出口商联络部, en: Exporters' Liaison Department}, title: {zh: 主任, en: Director}}
+
+  - id: pty_pv9t56  # 共和自由党
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 4
+        chosen: {zh: 由各地支部按党员人数选派, en: Sent by the branches in proportion to their members}
+        meets: {zh: 每四年一次, en: Every 4 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: policy
+        names: {zh: 政策大会, en: Policy Conference}
+        size: congress
+        term: 1
+        chosen: {zh: 由各地支部选派, en: Sent by the branches}
+        meets: {zh: 每年一次, en: Once a year}
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 俱乐部与商会联络部, en: Clubs and Chambers Liaison Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+
+  # ---- Principality of Saraka ----
+  - id: pty_8nm98k  # 国民联盟
+    organs:
+      - key: congress
+        names: {zh: 成员大会, en: General Meeting}
+        size: all
+        term: 3
+        chosen: {zh: 全体成员均可出席和表决, en: Open to every member, each with a vote}
+        meets: {zh: 每三年一次, en: Every 3 years}
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Committee}
+        size: small
+        term: 3
+        chosen: {zh: 由成员大会选举, en: Elected by the General Meeting}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 秘书长, en: Secretary-General}, post: Secretary-General}
+      - {names: {zh: 大公宫联络处, en: Palace Liaison Office}, title: {zh: 联络官, en: Liaison Officer}, post: Royal Liaison Officer}
+      - {names: {zh: 礼仪处, en: Office of Ceremonies}, title: {zh: 礼仪长, en: Master of Ceremonies}, post: Master of Ceremonies}
+      - {names: {zh: 财务处, en: Treasury}, title: {zh: 司库, en: Treasurer}, post: Treasurer}
+
+  # ---- Free Port of Mahavelo ----
+  - id: pty_zwfjy3  # 商会联盟
+    organs:
+      - key: committee
+        names: {zh: 理事会, en: Council}
+        size: council
+        term: 2
+        chosen: {zh: 由各商会和公会作为团体会员推选代表, en: Delegates of the member chambers and associations}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+      - key: executive
+        names: {zh: 常务委员会, en: Standing Committee}
+        size: executive
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Council}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 会员事务部, en: Member Bodies Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 功能组别事务部, en: Functional Constituencies Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+
+  - id: pty_y65zt8  # 民主派
+    organs:
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Committee}
+        size: small
+        chosen: {zh: 由各成员组织派代表组成, en: Delegates of the member groups}
+        meets: {zh: 每次选举前和按需召开, en: Before each election and as needed}
+        head: leader
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 选区协调部, en: Constituencies Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}, post: Campaign Director}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+
+  - id: pty_f6r3v9  # 劳工联合会
+    organs:
+      - key: congress
+        names: {zh: 代表大会, en: Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各属会选派, en: Sent by the affiliated unions}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 理事会, en: Executive Council}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+      - key: executive
+        names: {zh: 常务理事会, en: Standing Council}
+        size: executive
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Executive Council}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Commission}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - {names: {zh: 总书记办公室, en: General Secretary's Office}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 属会联络部, en: Affiliated Unions Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 政策部, en: Policy Department}, title: {zh: 主任, en: Director}, post: Chair of the Policy Committee}
+      - {names: {zh: 竞选部, en: Campaigns Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 传播部, en: Communications Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+      - {names: {zh: 国际部, en: International Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 会员服务部, en: Members' Services Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 外籍工人部, en: Foreign Workers' Department}, title: {zh: 主任, en: Director}}
+
+  # ---- Isoka People's War Liberated Zone ----
+  - id: pty_ct67m0  # 拉诺瓦人民战争党
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        chosen: {zh: 由游击队连队和村庄的支部选派, en: Sent by the branches of the guerrilla companies and villages}
+        meets: {zh: 不定期秘密召开, en: In secret, at no fixed time}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Committee}
+        size: committee
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 不定期秘密召开, en: In secret, at no fixed time}
+        head: leader
+      - key: politburo
+        names: {zh: 中央政治局, en: Politburo}
+        size: politburo
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Committee}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+      - key: standing
+        names: {zh: 中央政治局常务委员会, en: Politburo Standing Committee}
+        size: standing
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: secretariat
+        names: {zh: 中央书记处, en: Secretariat}
+        size: secretariat
+        chosen: {zh: 由政治局常委会提名，中央委员会通过, en: Nominated by the Standing Committee, approved by the Central Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: second
+      - key: military
+        names: {zh: 中央军事委员会, en: Central Military Commission}
+        size: small
+        chosen: {zh: 由人民解放军的指挥员和政治委员组成, en: Commanders and political commissars of the People's Liberation Army}
+        meets: {zh: 不定期秘密召开, en: In secret, at no fixed time}
+        head: {title: {zh: 常务副主席, en: Executive Vice-Chairman}, name: {zh: 「火山」同志（化名）, en: Comrade Volcano (nom de guerre)}}
+      - key: control
+        names: {zh: 中央纪律检查委员会, en: Central Discipline Inspection Commission}
+        size: control
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 常设, en: Permanent}
+        head: 'post:Secretary of the Discipline Inspection Commission'
+    departments:
+      - {names: {zh: 中央办公厅, en: General Office}, title: {zh: 主任, en: Director}, post: Director of the General Office}
+      - {names: {zh: 中央组织部, en: Organisation Department}, title: {zh: 部长, en: Head}, post: Head of the Organisation Department}
+      - {names: {zh: 中央宣传部, en: Propaganda Department}, title: {zh: 部长, en: Head}, post: Head of the Propaganda Department}
+      - {names: {zh: 后勤部, en: Supply Department}, title: {zh: 部长, en: Head}}
+      - {names: {zh: 保卫部, en: Security Department}, title: {zh: 部长, en: Head}}
+
+  - id: pty_vjdafs  # 山村互救会
+    organs:
+      - key: congress
+        names: {zh: 全体代表大会, en: General Assembly}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由安德里纳、安博维和安巴罗的会员选派, en: Sent by the members in Andrina, Ambovy and Ambaro}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 理事会, en: Council}
+        size: 15
+        term: 2
+        chosen: {zh: 由全体代表大会选举, en: Elected by the General Assembly}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Council}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: leader
+    departments:
+      - {names: {zh: 秘书处, en: Secretariat}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 接应与安置部, en: Reception and Resettlement Department}, title: {zh: 主任, en: Director}}
+      - {names: {zh: 山村联络部, en: Hill Villages Liaison Department}, title: {zh: 联络人, en: Liaison Officer}, post: Liaison Officer for the Branches}
+      - {names: {zh: 财务部, en: Finance Department}, title: {zh: 主任, en: Director}, post: Treasurer}
+
+  # ---- Most Holy Millennial Realm of the Dawn ----
+  - id: pty_j646td  # 黎明教团
+    organs:
+      - key: elders
+        names: {zh: 十二使徒长老会, en: Council of the Twelve Apostles}
+        size: 12
+        chosen: {zh: 由先知任命, en: Appointed by the Prophet}
+    departments:
+      - {names: {zh: 圣城供给司, en: Supply Office of the Holy City}, title: {zh: 总管事, en: Steward}, post: Steward}
+      - {names: {zh: 宣教处, en: Mission Office}, title: {zh: 主管, en: Head}, post: Head of Mission}
+      - {names: {zh: 教义与学校处, en: Doctrine and Schools Office}, title: {zh: 主管, en: Head}}
+      - names: {zh: 启示誊录处, en: Office of the Revelations}
+        title: {zh: 主管, en: Head}
+        post: Deputy Head
+        notes: {zh: 掌管先知的文书和启示的誊录。, en: Keeps the Prophet's papers and the transcripts of his revelations.}
+      - {names: {zh: 戒律处, en: Office of Discipline}, title: {zh: 戒律长老, en: Elder of Discipline}, post: Elder of Discipline}
+      - {names: {zh: 朝圣者接待处, en: Pilgrims' Office}, title: {zh: 主管, en: Head}}
+      - {names: {zh: 对外联络处, en: Liaison Office}, title: {zh: 联络人, en: Liaison Officer}, post: Liaison Officer}
+      - {names: {zh: 财务处, en: Treasury}, title: {zh: 司库, en: Treasurer}, post: Treasurer}

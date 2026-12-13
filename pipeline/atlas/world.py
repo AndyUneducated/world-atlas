@@ -13,7 +13,7 @@ from . import placeforms
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIR = ROOT / "world"
 
-ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$")
+ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$|^intl:[a-z]+$")
 B32 = "0123456789abcdefghjkmnpqrstvwxyz"  # the alphabet of an id's six characters
 # Name languages, as NAME_LANGS in src/lib/types.ts: Chinese and English are required, the conlangs optional.
 NAME_LANGS = ("zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri",
@@ -104,7 +104,7 @@ WONDER_STRUCTURES = ("bridge", "tunnel", "snow_shed")
 FORCE_BRANCHES = ("army", "navy", "air_force", "marines", "coast_guard", "air_defence", "special_forces", "gendarmerie",
                   "border_guard", "paramilitary", "militia", "guard", "peacekeepers", "private_military", "police",
                   "rocket_force", "space_force", "cyber_force")
-TRAIT_KEYS = ("industries", "heritage", "age", "income", "ethnicity")
+TRAIT_KEYS = ("industries", "heritage", "age", "income", "ethnicity", "founded")
 ROUTE_SHIELDS = ("crest", "maritime", "polar", "tropic", "spade")  # territorial route shield designs, see src/lib/shields.ts
 FLAGS = ("north_viking", "viking_islands", "arctic_ocean", "everlong_summer", "california")  # territory flag designs, see src/lib/flags.tsx
 
@@ -222,6 +222,8 @@ class World:
         self.entities: dict[str, dict] = {}
         self.countries = self._collect(root / "registry", "countries")
         self.blocs = self._collect(root / "registry", "blocs")
+        # party internationals (M196): alliances of parties across states, listed with the blocs
+        self.internationals = self._collect(root / "registry", "internationals")
         self.divisions = self._collect(root / "divisions", "divisions")
         self.features = self._collect(root / "features", "features")
         self.routes = self._collect(root / "transport", "routes")
@@ -241,6 +243,7 @@ class World:
         self.economy: dict = _load(root / "economy.yaml")
         self.climate: dict = _load(root / "climate.yaml")
         self.politics: dict = _load(root / "politics.yaml")
+        self.structure_errors = self._merge_structure(root / "party-structure")
         # every state: the countries of the registry and the states drawn on the map (subtype country)
         self.states = {i: e for i, e in self.entities.items() if e.get("subtype") == "country"}
         # the states and provinces regions lay out with their cities as the last level (whose cities have no districts)
@@ -590,6 +593,8 @@ class World:
         for key, table in (("heritage", "heritage"), ("age", "age")):
             if key in traits and traits[key] not in econ.get(table, {}):
                 out.append(f"{key} {traits[key]} not in world/economy.yaml")
+        if "founded" in traits and not (isinstance(traits["founded"], int) and -3000 <= traits["founded"] <= 2025):
+            out.append("founded is the year the place was founded (an integer, negative before year 1)")
         if "ethnicity" in traits and traits["ethnicity"] not in econ.get("ethnicity", {}).get("profiles", {}):
             out.append(f"ethnicity {traits['ethnicity']} not in world/economy.yaml")
         return out
@@ -608,8 +613,75 @@ class World:
                 out.append(f"{bid}: short_names, motto and doctrine need zh and en")
         return out
 
+    PARTY_STRUCTURE_KEYS = ("organs", "departments")
+    ORG_STRUCTURE_KEYS = ("organs", "officers", "units", "profile", "founded")
+
+    def _merge_structure(self, folder: Path) -> list[str]:
+        """world/party-structure/*.yaml (M198): each party's own organs and departments and each organisation's
+        organs, officers, units and figures, kept apart from politics.yaml and merged into it here, by id."""
+        out, seen = [], {}
+        parties = {p["id"]: p for p in self.politics.get("parties", [])}
+        orgs = {o["id"]: o for o in self.politics.get("organizations", []) or []}
+        for path in sorted(folder.glob("*.yaml")) if folder.exists() else []:
+            doc = _load(path) or {}
+            for kind, table, keys in (("parties", parties, self.PARTY_STRUCTURE_KEYS), ("organizations", orgs, self.ORG_STRUCTURE_KEYS)):
+                for item in doc.get(kind, []) or []:
+                    iid = item.get("id")
+                    if iid not in table:
+                        out.append(f"{path.name}: {iid} is not one of the {kind} in politics.yaml")
+                        continue
+                    if iid in seen:
+                        out.append(f"{path.name}: {iid} is also in {seen[iid]}")
+                    seen[iid] = path.name
+                    if bad := [k for k in item if k not in ("id", *keys)]:
+                        out.append(f"{path.name}: {iid}: unknown keys {', '.join(bad)}")
+                    table[iid].update({k: v for k, v in item.items() if k in keys})
+        for pid, p in parties.items():
+            for o in p.get("organs", []) or []:
+                if not all(o.get("names", {}).get(lang) for lang in REQUIRED_LANGS) or o.get("key") is None or "size" not in o:
+                    out.append(f"party-structure: {pid}: an organ needs key, names (zh, en) and size")
+            for d in p.get("departments", []) or []:
+                if not all(d.get("names", {}).get(lang) for lang in REQUIRED_LANGS) or not all(d.get("title", {}).get(lang) for lang in REQUIRED_LANGS):
+                    out.append(f"party-structure: {pid}: a department needs names and its head's title (zh, en)")
+        return out
+
+    def _international_errors(self) -> list[str]:
+        """world/registry/internationals.yaml (M196): each international's card, colour, seat and members; a party or
+        organisation belongs to at most one, and the parties of China's territories and of California only observe."""
+        out, seen = [], {}
+        parties = {p["id"]: p for p in self.politics.get("parties", [])}
+        orgs = {o["id"] for o in self.politics.get("organizations", []) or []}
+        for iid, i in self.internationals.items():
+            if len((i.get("notes") or {}).get("zh", "")) < 500 or not (i.get("notes") or {}).get("en"):
+                out.append(f"{iid}: an international's card (notes) needs zh of at least 500 characters, and en")
+            if not HEX.match(str(i.get("color", ""))):
+                out.append(f"{iid}: color must be #RRGGBB")
+            if i.get("hq") not in self.divisions:
+                out.append(f"{iid}: hq is the division (a city) its secretariat sits in")
+            if not all(isinstance(i.get(k), dict) and all(i[k].get(lang) for lang in REQUIRED_LANGS) for k in ("short_names", "motto", "doctrine")):
+                out.append(f"{iid}: short_names, motto and doctrine need zh and en")
+            if not isinstance(i.get("founded"), int):
+                out.append(f"{iid}: founded is a year")
+            for m in i.get("membership", []):
+                mid = m.get("id")
+                if mid not in parties and mid not in orgs:
+                    out.append(f"{iid}: member {mid} is not a party or organisation")
+                if m.get("status") not in ("member", "observer", "associate", "former", "expelled"):
+                    out.append(f"{iid}: {mid}: status is member | observer | associate | former | expelled")
+                if mid in seen:
+                    out.append(f"{iid}: {mid} already belongs to {seen[mid]}")
+                seen[mid] = iid
+                p = parties.get(mid)
+                if p and m.get("status") == "member" and not (p.get("seated") or p.get("based")):
+                    home = max(p.get("targets", {"": 1}), key=p.get("targets", {"": 1}).get)
+                    if self.divisions.get(home, {}).get("parent") in self.countries:
+                        out.append(f"{iid}: {mid} is a party of a territory or state of China or the United States; it may only observe")
+            if not any(m.get("status") == "member" for m in i.get("membership", [])):
+                out.append(f"{iid}: needs full members")
+        return out
+
     def validate(self) -> list[str]:
-        return (self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
+        return (self.structure_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
                 + self._line_errors() + self._feature_errors() + self._place_errors() + self._railway_errors()
                 + self._crossing_errors() + self._generator_errors() + self._politics_errors() + self._organization_errors())
 

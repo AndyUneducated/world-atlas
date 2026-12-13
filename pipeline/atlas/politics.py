@@ -15,6 +15,7 @@ import os
 
 import numpy as np
 
+from . import partyorg
 from .common import largest_remainder as _hamilton, stable_seed, warn
 from .world import World
 
@@ -1102,6 +1103,12 @@ def annotate(world: World, entities: dict) -> None:
     _organizations(world, model, entities, people)
     _councils(world, model, entities, people)
     _units(world, model, entities, people, seats_held)
+    # M195–M197: organs, departments, offices held, internationals and organisations' structure, drawn last of all
+    partyorg.structure(entities, people, parties, _langs)
+    partyorg.nation_parties(world, entities, parties)
+    partyorg.offices_held(entities, parties)
+    partyorg.internationals(world, entities, parties)
+    partyorg.organizations(model, entities, people, _langs)
     if dump := os.environ.get("ATLAS_DUMP_NAMES"):  # every drawn name by its key, to carry renames into the texts
         with open(dump, "w", encoding="utf-8") as f:
             json.dump(people.memo, f, ensure_ascii=False)

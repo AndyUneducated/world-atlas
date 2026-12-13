@@ -214,15 +214,112 @@ def check_parties(ents: dict) -> dict[str, list[str]]:
         if e.get("kind") != "party":
             continue
         L = e.get("leadership") or {}
-        if not e.get("leader_title") or len(L.get("core", [])) < 4 or not L.get("orgs") or "secretary" in e:
+        if not e.get("leader_title") or len(L.get("core", [])) + len(e.get("departments", [])) < 4 or not L.get("orgs") or "secretary" in e:
             out.append(f"{e['names']['zh']}: no leader's title or leadership")
             continue
         names = [e["leader"]["en"], *([e["second"]["name"]["en"]] if "second" in e else []),
+                 *(d["head"]["name"]["en"] for d in e.get("departments", []) if d["head"]["name"]["en"] != "Identity unknown"),
                  *(x["name"]["en"] for x in L["core"] if x["name"]["en"] != "Identity unknown"
                    and not (x["name"] == e["leader"] and ("党团" in x["title"]["zh"] or "州议会" in x["title"]["zh"])))]
         if len(names) != len(set(names)):
             out.append(f"{e['names']['zh']}: one person holds two posts")
     return {"every party has a leadership": out}
+
+
+CN_DIGIT = {"零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+CN_UNIT = {"十": 10, "百": 100, "千": 1000}
+
+
+def cn_number(s: str) -> float | None:
+    """A number written in Chinese or Arabic digits, with 万 and 亿 (二万四千, 4.2万, 3,600); None if it is not one."""
+    s = s.replace(",", "")
+    try:
+        mult = 1
+        if s.endswith("亿"):
+            s, mult = s[:-1], 100_000_000
+        if "万" in s:
+            hi, lo = s.split("万", 1)
+            return ((cn_number(hi) or 0) * 10_000 + (cn_number(lo) or 0)) * mult
+        if re.fullmatch(r"\d+(\.\d+)?", s):
+            return float(s) * mult
+        total, cur = 0, 0
+        for ch in s:
+            if ch in CN_DIGIT:
+                cur = CN_DIGIT[ch]
+            elif ch in CN_UNIT:
+                total += (cur or 1) * CN_UNIT[ch]
+                cur = 0
+            else:
+                return None
+        return (total + cur) * mult
+    except (ValueError, TypeError):
+        return None
+
+
+ORGAN_CHAIN = ("congress", "committee", "politburo", "executive", "standing", "secretariat")
+
+
+def check_party_structure(ents: dict) -> dict[str, list[str]]:
+    """M195–M197: a party's organs larger to smaller down the chain, every department and organ head a person; nobody
+    in two parties' or organisations' leaderships; a nation's government posts held by its governing parties; the
+    membership the card's text gives within a fifth of the figure."""
+    order, people, offices, text = [], {}, [], []
+    governing = ("lead", "majority", "coalition", "allied")
+    for e in ents.values():
+        if e.get("kind") not in ("party", "organization"):
+            continue
+        chain = [o for o in e.get("organs", []) if o["key"] in ORGAN_CHAIN]
+        for big, small in zip(chain, chain[1:]):
+            if big["size"] <= small["size"]:
+                order.append(f"{e['id']}: {big['names']['zh']} ({big['size']}) is not larger than {small['names']['zh']} ({small['size']})")
+        names = [e.get("leader"), (e.get("second") or {}).get("name"), (e.get("head") or {}).get("name")]
+        bodies = {x["names"]["zh"] for x in ents.values() if x.get("kind") in ("party", "organization")}
+        names += [p["name"] for p in (e.get("leadership") or {}).get("core", [])]
+        names += [p["name"] for p in (e.get("leadership") or {}).get("orgs", []) if p["org"]["zh"] not in bodies]  # a wing that is a party of its own
+        names += [d["head"]["name"] for d in e.get("departments", [])] + [o["head"]["name"] for o in e.get("organs", []) if o.get("head")]
+        names += [o["name"] for o in e.get("officers", [])]
+        for n in {x["zh"] for x in names if x and x.get("zh") and x["zh"] not in ("身份不详", "身份不公开")}:
+            people.setdefault(n, set()).add(e["id"])
+        if e.get("kind") == "party" and e.get("members"):
+            for m in re.finditer(r"党员(?:约|近|超过|逾|已达|有|共)?([0-9.,]+万?|[零一二两三四五六七八九十百千万]+)(?:多)?(?:名|人)?", (e.get("notes") or {}).get("zh", "")):
+                v = cn_number(m.group(1))
+                if v and v >= 100 and abs(v - e["members"]) > 0.2 * e["members"]:
+                    text.append(f"{e['id']}: card says 党员{m.group(1)}, data {e['members']}")
+    clash = [f"{n}: {', '.join(sorted(ids))}" for n, ids in people.items() if len(ids) > 1]
+    for nid, n in ents.items():
+        ex = (n.get("government") or {}).get("executive") or {}
+        for o in [ex.get("head"), ex.get("deputy"), *ex.get("ministers", [])]:
+            if o and (p := o.get("party")) and ents.get(p, {}).get("standing") not in governing:
+                offices.append(f"{nid}: {o.get('ministry', o.get('title', {})).get('zh')} held by {p}, which does not govern")
+    return {"party organs larger to smaller (M195)": order, "nobody leads two parties or organisations (M195)": clash,
+            "government posts held by governing parties (M195)": offices, "party membership in card text matches data (M195)": text}
+
+
+OWN_FLAG = re.compile(r"[^。\n]*(?:市旗|党旗|会旗|城旗|区旗|省旗|州旗|队旗|教旗|旗面)[^。\n]*")
+FLAG_LOOKS = re.compile(r"[红蓝白黄金绿黑紫橙银]色|[红蓝白黄绿黑紫橙]底|十字|五角星|星星|图案|条纹|徽章|旗徽|镶边")
+# Sentences kept on purpose: Viking Port's card tells how the territory's cross came from its own flag (M194).
+FLAG_TEXT_KEPT = {"div_m41gwn"}
+
+
+def check_flag_text(world: World) -> dict[str, list[str]]:
+    """M194: a city's, party's or organisation's card says how its flag is used, never what it looks like: the flag's
+    own notes (flag_notes) describe it, so the two cannot disagree when the flag is redrawn."""
+    items = [(i, d) for i, d in world.divisions.items() if d.get("subtype") == "locality"]
+    items += [(p["id"], p) for p in world.politics.get("parties", []) + (world.politics.get("organizations") or [])]
+    bad = []
+    for i, d in items:
+        if i in FLAG_TEXT_KEPT:
+            continue
+        for k in ("notes", "history"):
+            for m in OWN_FLAG.finditer((d.get(k) or {}).get("zh", "")):
+                if FLAG_LOOKS.search(m.group(0)):
+                    bad.append(f"{i} {k}: {m.group(0)[:60]}")
+    return {"cards do not describe their own flag (M194)": bad}
+
+
+def check_flag_records(world: World, ents: dict) -> dict[str, list[str]]:
+    from atlas import flagcheck
+    return flagcheck.check(world, ents)
 
 
 def check_parity(world: World, ents: dict) -> dict[str, list[str]]:
@@ -1012,7 +1109,7 @@ def main():
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
     results = {}
-    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_stations(ents),
+    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
                   check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents)):

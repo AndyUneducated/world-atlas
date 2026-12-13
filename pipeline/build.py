@@ -56,6 +56,8 @@ def base_entities(world: World) -> dict:
             ent["kind"] = "place"
         elif eid in world.blocs:
             ent["kind"], ent["subtype"] = "bloc", "bloc"
+        elif eid in world.internationals:
+            ent["kind"], ent["subtype"] = "bloc", "international"
         out[eid] = ent
     return out
 
@@ -107,6 +109,9 @@ def refresh_text(world: World) -> None:
         sys.exit("--text needs a finished build in public/data; run a full build first")
     entities = json.loads(path.read_text(encoding="utf-8"))
     base = base_entities(world)
+    # blocs and party internationals come from the registry alone (no region draws them): a new one is added as is
+    for eid in [k for k in base.keys() - entities.keys() if k in world.blocs or k in world.internationals]:
+        entities[eid] = dict(base[eid])
     if missing := sorted(base.keys() - entities.keys()):
         sys.exit(f"--text: {len(missing)} entities are not in the last build ({', '.join(missing[:3])}); run a full build")
     copy_text(base, entities)

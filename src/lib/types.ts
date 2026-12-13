@@ -191,6 +191,17 @@ export interface Entity {
   allies?: string[];
   factions?: { names: Localized; notes: Localized }[];
   organisation?: Partial<Record<"newspaper" | "think_tank" | "unions" | "women", Localized>>;
+  /** M195: a party's or organisation's organs from its congress down, its departments and the posts its people hold. */
+  organs?: { key: string; names: Localized; size: number; term?: number; chosen?: Localized; meets?: Localized; notes?: Localized; head?: Officeholder }[];
+  departments?: { names: Localized; head: Officeholder; notes?: Localized }[];
+  offices_held?: { at: string; body?: Localized; title: Localized; name: Localized }[];
+  /** M196: the party international it belongs to, and an international's members. */
+  international?: { id: string; status: "member" | "observer" | "associate" | "former" | "expelled"; since?: number };
+  member_parties?: { id: string; status: string; since?: number }[];
+  /** M197: an organisation's units, figures and officers. */
+  units?: { names: Localized; kind?: Localized; notes?: Localized; at?: string }[];
+  profile?: { label: Localized; value: Localized }[];
+  officers?: Officeholder[];
   /** Where its vote is strongest and weakest, from the model's leanings. */
   base?: { strong: Localized[]; weak: Localized[] };
   history?: Localized;
@@ -252,7 +263,8 @@ export type FixedChamber = {
 export type FixedLegislature = FixedChamber & { chambers?: FixedChamber[]; relations?: Localized };
 
 interface NationGovernment {
-  executive: NoBranch | { names: Localized; notes?: Localized; head?: Officeholder; deputy?: Officeholder; ministers: { ministry: Localized; name: Localized }[] };
+  /** party: the governing party the post holder belongs to (M195), unset for non-partisan posts. */
+  executive: NoBranch | { names: Localized; notes?: Localized; head?: Officeholder & { party?: string }; deputy?: Officeholder & { party?: string }; ministers: { ministry: Localized; name: Localized; party?: string }[] };
   /** The presiding judge, the bench's other judges and the law it applies. */
   judiciary: NoBranch | (Officeholder & { names: Localized; law: Localized; notes?: Localized; judges: Localized[] });
 }

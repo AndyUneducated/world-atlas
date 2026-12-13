@@ -1,0 +1,1416 @@
+# M198: party structure for the parties of Vedra's island states (group vedra).
+parties:
+  # ---------------------------------------------------------------- Vania
+  - id: pty_jqnwrm  # 联邦人民党: Christian democrats leading the federal government
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由十四个单位的支部按党员人数选派, en: Sent by the branches of the fourteen units in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举，各单位党部主席为当然委员, en: Elected by the congress, with the chairs of the units' party organisations ex officio}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 党务部, en: Party Organisation Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 联邦单位工作部, en: Federal Units Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 联系十四个单位的党部，为财政协定和自治谈判准备党内的立场。, en: Keeps in touch with the party in each of the fourteen units and prepares the party's line for the fiscal compacts and autonomy talks.}
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 竞选部, en: Campaigns Department}
+        title: {zh: 主任, en: Director}
+        post: Campaign Director
+      - names: {zh: 传播部, en: Communications Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 家庭与教会事务部, en: Family and Church Affairs Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 联系天主教平信徒协会，跟进家庭津贴和教会办学拨款。, en: Keeps the link with the Catholic lay associations and follows the family allowance and the grants to church schools.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+      - names: {zh: 地方事务部, en: Local Government Department}
+        title: {zh: 主任, en: Director}
+
+  - id: pty_ncer3e  # 社会民主联盟: centre-left partner in the federal government
+    organs:
+      - key: congress
+        names: {zh: 党代会, en: Party Conference}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部按党员人数选派, en: Sent by the branches in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国执行委员会, en: National Executive Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由党代会选举, en: Elected by the conference}
+        meets: {zh: 每月一次, en: Monthly}
+        head: 'post:Chair of the National Executive Committee'
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国执行委员会选举, en: Elected by the National Executive Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Commission}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由党代会选举, en: Elected by the conference}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 总书记办公室, en: General Secretary's Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 党务部, en: Party Organisation Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Policy Committee
+      - names: {zh: 宪法与联邦事务部, en: Constitutional and Federal Affairs Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 起草并跟进《联邦成员资格法》草案。, en: Drafted and follows the Federal Membership bill.}
+      - names: {zh: 竞选部, en: Campaigns Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 传播部, en: Communications Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+      - names: {zh: 工会联络部, en: Trade Union Liaison Department}
+        title: {zh: 主任, en: Director}
+
+  - id: pty_f163h4  # 瓦尼亚统一阵线: hard-line opposition, a front of veterans' and settlers' groups
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 5
+        chosen: {zh: 由各地组织和阵亡士兵家属协会、安置区委员会等创始团体选派, en: Sent by the local organisations and by the founding bodies, the fallen soldiers' families' association and the settlement committees}
+        meets: {zh: 每五年一次, en: Every 5 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Committee}
+        size: council
+        term: 5
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每年一次, en: Once a year}
+        head: leader
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 5
+        chosen: {zh: 由全国委员会推举, en: Chosen by the National Committee}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 办公厅, en: General Office}
+        title: {zh: 主任, en: Director}
+        post: Director of the General Office
+      - names: {zh: 组织部, en: Organisation Department}
+        title: {zh: 部长, en: Head}
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 部长, en: Head}
+      - names: {zh: 安置区工作部, en: Settlements Department}
+        title: {zh: 部长, en: Head}
+        notes: {zh: 联系布拉什科安置区的委员会，阵线的这一半就是从那里来的。, en: Keeps in touch with the Brashko settlement committees, where half the Front came from.}
+      - names: {zh: 退伍军人和烈属工作部, en: Veterans' and Families Department}
+        title: {zh: 部长, en: Head}
+      - names: {zh: 社会服务部, en: Social Services Department}
+        title: {zh: 部长, en: Head}
+        notes: {zh: 管理各地办事处的免费午餐和法律咨询。, en: Runs the free lunches and legal advice at the local offices.}
+
+  - id: pty_g7db2m  # 绿色联邦: Vania's greens, opposition
+    organs:
+      - key: congress
+        names: {zh: 党员大会, en: Members' Assembly}
+        size: all
+        term: 1
+        chosen: {zh: 全体党员均可出席和表决, en: Open to every member, each with a vote}
+        meets: {zh: 每年一次, en: Once a year}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Council}
+        size: council
+        term: 1
+        chosen: {zh: 由各地支部轮流派员, en: Members sent by the local branches in rotation}
+        meets: {zh: 每月一次, en: Monthly}
+        head: second
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Committee}
+        size: small
+        term: 2
+        chosen: {zh: 由党员大会选举，两位联合发言人当然列席, en: Elected by the Members' Assembly; the two co-speakers sit by right}
+        meets: {zh: 每周一次, en: Weekly}
+        notes: {zh: 两位联合发言人必须一男一女，各任两届后不得连任。, en: The two co-speakers must be a woman and a man, and each may serve no more than two terms.}
+        head: leader
+      - key: tribunal
+        names: {zh: 调解委员会, en: Mediation Panel}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由党员大会抽签产生, en: Drawn by lot at the Members' Assembly}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 联邦办公室, en: Federal Office}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 政策工作组, en: Policy Working Groups}
+        title: {zh: 召集人, en: Convenor}
+        post: Convenor of the Policy Committee
+      - names: {zh: 河流与流域工作组, en: River and Basin Working Group}
+        title: {zh: 召集人, en: Convenor}
+        notes: {zh: 与卡斯特里亚三角洲的稻农一起筹办每年的「河流日」。, en: Organises the yearly River Day with the rice farmers of Kastria's delta.}
+      - names: {zh: 地方组织网络, en: Local Groups Network}
+        title: {zh: 协调人, en: Coordinator}
+        post: Coordinator of the Local Groups
+      - names: {zh: 传播组, en: Communications Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  - id: pty_m10v4z  # 戈尔纳瓦自主党: governing party of the Gornava Highland
+    organs:
+      - key: congress
+        names: {zh: 全体代表大会, en: General Assembly}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由省内各地支部按党员人数选派, en: Sent by the branches across the province in proportion to their members}
+        meets: {zh: 每两年一次，在省会戈尔纳瓦, en: Every 2 years, in the provincial capital Gornava}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Council}
+        size: council
+        term: 2
+        chosen: {zh: 由全体代表大会选举, en: Elected by the General Assembly}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Council}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财政政策部, en: Fiscal Policy Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 与联邦就平衡基金和专门账户打交道，替党的省政府准备平衡法的谈判方案。, en: Deals with the federation over the equalisation fund and the special account, and prepares the party's provincial government for the talks on a new equalisation law.}
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 地方支部联络部, en: Branch Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 矿区与林区工作部, en: Mining and Forest Districts Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+
+  - id: pty_21f5qv  # 哈伊达尔正义党: Muslim party governing the Haydar Valley
+    organs:
+      - key: congress
+        names: {zh: 全党代表大会, en: Party Congress}
+        size: congress
+        term: 4
+        chosen: {zh: 由谷地各支部按党员人数选派, en: Sent by the branches of the valley in proportion to their members}
+        meets: {zh: 每四年一次，在哈伊达尔老城, en: Every 4 years, in Haydar's old town}
+      - key: committee
+        names: {zh: 舒拉会议, en: Shura Council}
+        size: council
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+      - key: advisers
+        names: {zh: 宗教顾问团, en: Board of Religious Advisers}
+        size: small
+        chosen: {zh: 由谷地各清真寺管理委员会推举的伊玛目和宗教学者, en: Imams and religious scholars put forward by the valley's mosque committees}
+        meets: {zh: 按需召开, en: As needed}
+        head: 'post:Elder of Discipline'
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Steward
+      - names: {zh: 宗教自由与教育部, en: Religious Freedom and Education Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 法律事务部, en: Legal Affairs Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 在联邦宪法法院为省教育法辩护。, en: Defends the provincial education law before the Federal Constitutional Court.}
+      - names: {zh: 果农与灌溉事务部, en: Growers and Irrigation Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+        post: Head of Mission
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  - id: pty_9f9qks  # 阿尔沙韦提民族大会: governing party of the Arshaveti autonomous region
+    organs:
+      - key: congress
+        names: {zh: 代表大会, en: Delegates' Congress}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由各山谷和各地支部选派，自治区外的支部也派代表, en: Sent by the valleys and branches, including those outside the autonomous region}
+        meets: {zh: 每两年一次，在察赫维, en: Every 2 years, in Tsakhvi}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Council}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Council}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 法律部, en: Legal Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 把联邦收回自治权力的每一次尝试告到联邦宪法法院。, en: Takes every federal attempt to claw back an autonomous power to the Federal Constitutional Court.}
+      - names: {zh: 语言与学校部, en: Language and Schools Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 察尔塔同胞联络部, en: Tsarta Kin Liaison Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 安排每年从察尔塔来自治区上学的学生。, en: Arranges the yearly intake of students from Tsarta.}
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 地方支部联络部, en: Branch Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+
+  - id: pty_h98d4b  # 托尔卡解放阵线: banned political wing of the Torka insurgency
+    organs:
+      - key: politics
+        names: {zh: 政治局, en: Political Bureau}
+        size: small
+        chosen: {zh: 由流亡的阵线干部组成, en: The Front's cadres in exile}
+        meets: {zh: 每月一次，在塞韦尔纳首都的办事处, en: Monthly, at the office in Severna's capital}
+        notes: {zh: 在塞韦尔纳以难民协会的名义合法登记。, en: Lawfully registered in Severna as a refugee association.}
+        head: leader
+      - key: command
+        names: {zh: 山林指挥部, en: Forest Command}
+        size: small
+        chosen: {zh: 由托尔卡山地游击队各部的指挥员组成，名字很少公开, en: The commanders of the Torka Mountain Guerrillas' units, whose names are seldom made public}
+        meets: {zh: 不定期秘密召开, en: In secret, at no fixed time}
+        head: 'post:Military Commander'
+    departments:
+      - names: {zh: 难民事务部, en: Refugee Affairs Department}
+        title: {zh: 主管, en: Head}
+      - names: {zh: 宣传部, en: Information Department}
+        title: {zh: 发言人, en: Spokesperson}
+        post: Spokesperson
+      - names: {zh: 后勤部, en: Logistics Department}
+        title: {zh: 主管, en: Head}
+        post: Head of Logistics
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主管, en: Head}
+        post: Head of Finance
+
+  # ---------------------------------------------------------------- Kastria
+  - id: pty_zp6ddf  # 祖国复兴党: ruling party of an electoral autocracy
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 5
+        chosen: {zh: 由各地支部选派，名单须经组织部审核, en: Sent by the branches, from lists vetted by the Organisation Department}
+        meets: {zh: 每五年一次, en: Every 5 years}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Committee}
+        size: committee
+        term: 5
+        chosen: {zh: 由主席提名，代表大会鼓掌通过, en: Named by the chairman and approved by acclamation}
+        meets: {zh: 每年一次, en: Once a year}
+        head: leader
+      - key: executive
+        names: {zh: 常务委员会, en: Standing Committee}
+        size: executive
+        term: 5
+        chosen: {zh: 由主席任命, en: Appointed by the chairman}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: control
+        names: {zh: 纪律与安全委员会, en: Discipline and Security Commission}
+        size: control
+        term: 5
+        chosen: {zh: 由主席任命, en: Appointed by the chairman}
+        meets: {zh: 常设, en: Permanent}
+        head: 'post:Head of Security'
+    departments:
+      - names: {zh: 办公厅, en: General Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 组织部, en: Organisation Department}
+        title: {zh: 部长, en: Head}
+        post: Head of Organisation
+        notes: {zh: 管理公务员、国企经理、校长和军官的入党与升迁名单。, en: Keeps the lists by which civil servants, state managers, head teachers and officers join and rise.}
+      - names: {zh: 宣传部, en: Propaganda Department}
+        title: {zh: 部长, en: Head}
+        post: Head of Propaganda
+      - names: {zh: 选举工作部, en: Elections Department}
+        title: {zh: 部长, en: Head}
+      - names: {zh: 安全部, en: Security Department}
+        title: {zh: 部长, en: Head}
+      - names: {zh: 民兵总部, en: Militia Command}
+        title: {zh: 总指挥, en: Commander}
+        post: Commander of the Militia
+      - names: {zh: 经济事务部, en: Economic Affairs Department}
+        title: {zh: 部长, en: Head}
+      - names: {zh: 宗教与社会团体部, en: Religious and Civic Bodies Department}
+        title: {zh: 部长, en: Head}
+        notes: {zh: 负责与卡斯特里亚新教会和劳动者联合会的往来。, en: Handles relations with the Kastrian New Church and the Kastrian Workers' Federation.}
+      - names: {zh: 对外联络部, en: External Liaison Department}
+        title: {zh: 部长, en: Head}
+
+  - id: pty_17tfzd  # 卡斯特里亚社会党: the tolerated "opposition within the system"
+    organs:
+      - key: congress
+        names: {zh: 党代会, en: Party Conference}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部按党员人数选派, en: Sent by the branches in proportion to their members}
+        meets: {zh: 每两年一次，在工人文化宫, en: Every 2 years, in a Workers' Palace of Culture}
+      - key: committee
+        names: {zh: 全国执行委员会, en: National Executive Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由党代会选举, en: Elected by the conference}
+        meets: {zh: 每月一次, en: Monthly}
+        head: 'post:Chair of the National Executive Committee'
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国执行委员会选举, en: Elected by the National Executive Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Commission}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由党代会选举, en: Elected by the conference}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 总书记办公室, en: General Secretary's Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 党务部, en: Party Organisation Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 社会政策部, en: Social Policy Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Policy Committee
+        notes: {zh: 为议会社会政策委员会准备退休金、工资和社会信用评分的提案。, en: Prepares the bills on pensions, wages and the social credit score for the Assembly's social policy committee.}
+      - names: {zh: 竞选部, en: Campaigns Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 传播部, en: Communications Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+      - names: {zh: 工会联络部, en: Trade Union Liaison Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 退休者工作部, en: Pensioners' Department}
+        title: {zh: 主任, en: Director}
+
+  - id: pty_tkvf67  # 公民选择: the one real opposition party in the National Assembly
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部按党员人数选派, en: Sent by the branches in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 维护党的宪法改革方案。, en: Keeps the party's constitutional reform plan.}
+      - names: {zh: 法律援助部, en: Legal Aid Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为被取消资格的候选人和被拘押的党员打官司。, en: Fights the cases of disqualified candidates and detained members.}
+      - names: {zh: 选举监督部, en: Election Monitoring Department}
+        title: {zh: 主任, en: Director}
+        post: Campaign Director
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  - id: pty_4xs09f  # 察尔塔人民运动: boycotting movement of Tsarta's Arshavetians, under emergency rule
+    organs:
+      - key: congress
+        names: {zh: 全体代表大会, en: General Assembly}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由察尔塔和阿赫塔里的各村各支部推举, en: Put forward by the villages and branches of Tsarta and Akhtari}
+        meets: {zh: 紧急状态以来无法公开召开, en: Unable to meet openly since the state of emergency}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Council}
+        size: council
+        term: 2
+        chosen: {zh: 由全体代表大会选举，紧急状态以来未曾改选, en: Elected by the General Assembly; not re-elected since the state of emergency}
+        meets: {zh: 不定期，分散在各处开会, en: At no fixed time, in scattered places}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Council}
+        meets: {zh: 每周一次, en: Weekly}
+        head: {title: {zh: 副主席, en: Vice-Chair}, name: {zh: 祖拉布·卡赫塔泽, en: Zurab Kakhtadze}}
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 联络部, en: Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 被拘押者援助部, en: Detainees' Aid Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 整理被拘押者和失踪者的名单，为他们的家属请律师。, en: Compiles the lists of the detained and the missing and finds lawyers for their families.}
+      - names: {zh: 语言与学校部, en: Language and Schools Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+
+  - id: pty_41a2cq  # 自由卡斯特里亚: banned opposition movement in exile in Severna
+    organs:
+      - key: congress
+        names: {zh: 分会代表大会, en: Congress of Chapters}
+        size: delegates_small
+        term: 1
+        chosen: {zh: 由塞韦尔纳、米罗港和瓦尼亚各城的分会选派；国内的支持者没有登记，不派代表, en: Sent by the chapters in Severna, Miroport and the Vanian cities; supporters inside Kastria are unregistered and send no one}
+        meets: {zh: 每年一次，在塞韦尔纳, en: Once a year, in Severna}
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Council}
+        size: council
+        term: 1
+        chosen: {zh: 由分会代表大会选举, en: Elected by the Congress of Chapters}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 演播室, en: Broadcast Studio}
+        title: {zh: 总编辑, en: Editor-in-Chief}
+        notes: {zh: 设在塞韦尔纳的一间旧印刷厂里。, en: Housed in an old printing works in Severna.}
+      - names: {zh: 国内联络组, en: Home Network Team}
+        title: {zh: 协调人, en: Coordinator}
+        post: Coordinator of the Local Groups
+      - names: {zh: 流亡者援助组, en: Exiles' Aid Team}
+        title: {zh: 协调人, en: Coordinator}
+        post: Chair of the Members' Assembly
+      - names: {zh: 法律组, en: Legal Team}
+        title: {zh: 协调人, en: Coordinator}
+        post: Convenor of the Policy Committee
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  # ---------------------------------------------------------------- Trivale
+  - id: pty_dhrj5b  # 天主教人民党: party of the Catholic community of the North Valley
+    organs:
+      - key: congress
+        names: {zh: 代表大会, en: Party Congress}
+        size: congress
+        term: 4
+        chosen: {zh: 由北谷各教区的支部选派, en: Sent by the branches of the North Valley's parishes}
+        meets: {zh: 每四年一次, en: Every 4 years}
+      - key: committee
+        names: {zh: 中央理事会, en: Central Council}
+        size: council
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每月一次，常在梅杜里老城的天主堂后院, en: Monthly, often in the yard behind the Catholic church in Meduri's old town}
+        head: leader
+      - key: advisers
+        names: {zh: 教区顾问团, en: Parish Advisers}
+        size: small
+        chosen: {zh: 由北谷各教区的神父推举, en: Put forward by the priests of the North Valley's parishes}
+        meets: {zh: 按需召开, en: As needed}
+        head: 'post:Elder of Discipline'
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Steward
+      - names: {zh: 配额与共同体事务处, en: Quota and Community Affairs Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 教会学校事务处, en: Church Schools Office}
+        title: {zh: 主任, en: Director}
+        post: Head of Mission
+      - names: {zh: 葡萄农联络处, en: Vine Growers' Liaison Office}
+        title: {zh: 联络人, en: Liaison Officer}
+      - names: {zh: 对外联络处, en: External Liaison Office}
+        title: {zh: 联络人, en: Liaison Officer}
+        post: Liaison Officer
+        notes: {zh: 联系安博哈拉的天主教团体。, en: Keeps the link with the Catholic bodies of Ambohara.}
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  - id: pty_2p51xe  # 伊斯兰团结党: party of the Muslim community of the South Valley
+    organs:
+      - key: congress
+        names: {zh: 代表大会, en: Party Congress}
+        size: congress
+        term: 4
+        chosen: {zh: 由南谷各支部和难民住区的支部按党员人数选派, en: Sent by the branches of the South Valley and of the refugee settlements in proportion to their members}
+        meets: {zh: 每四年一次, en: Every 4 years}
+      - key: committee
+        names: {zh: 舒拉会议, en: Shura Council}
+        size: council
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每月一次，在萨兰巴尔港区的旧海关大楼, en: Monthly, in the old customs house in Saranbar's port}
+        head: leader
+      - key: advisers
+        names: {zh: 宗教学者顾问团, en: Board of Religious Scholars}
+        size: small
+        chosen: {zh: 由南谷各清真寺社团推举的宗教学者, en: Scholars put forward by the mosque communities of the South Valley}
+        meets: {zh: 按需召开, en: As needed}
+        head: 'post:Elder of Discipline'
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Steward
+      - names: {zh: 普查与配额事务处, en: Census and Quota Office}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 起草提交共同体理事会和议会的修宪动议。, en: Drafts the constitutional motions put to the community council and the parliament.}
+      - names: {zh: 难民住区工作处, en: Refugee Settlements Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 港口与渔业工作处, en: Port and Fisheries Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 宣教处, en: Mission Office}
+        title: {zh: 主管, en: Head}
+        post: Head of Mission
+      - names: {zh: 慈善与救济处, en: Charity and Relief Office}
+        title: {zh: 主管, en: Head}
+      - names: {zh: 对外联络处, en: External Liaison Office}
+        title: {zh: 联络人, en: Liaison Officer}
+        post: Liaison Officer
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  - id: pty_qw2xav  # 圣火联盟: party of the Hearth community of the Middle Valley, leads the government
+    organs:
+      - key: congress
+        names: {zh: 全体代表大会, en: General Assembly}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由中谷各村的分会推举, en: Put forward by the village branches of the Middle Valley}
+        meets: {zh: 每两年一次，在火坛旁的院子里, en: Every 2 years, in a courtyard beside a hearth}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Council}
+        size: council
+        term: 2
+        chosen: {zh: 由全体代表大会选举, en: Elected by the General Assembly}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Council}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 语言与学校部, en: Language and Schools Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 村社分会联络部, en: Village Branches Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 难民工作部, en: Refugee Work Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为下谷来的圣火难民修建临时火坛和学校。, en: Builds temporary hearths and schools for the Hearth refugees from the Lower Valley.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+
+  - id: pty_1snbdy  # 跨教派公民党: cross-community party, against the quotas, no seats
+    organs:
+      - key: congress
+        names: {zh: 党员大会, en: Members' Assembly}
+        size: all
+        term: 1
+        chosen: {zh: 全体党员均可出席和表决, en: Open to every member, each with a vote}
+        meets: {zh: 每年一次, en: Once a year}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Council}
+        size: council
+        term: 1
+        chosen: {zh: 由各地小组轮流派员, en: Members sent by the local groups in rotation}
+        meets: {zh: 每月一次, en: Monthly}
+        notes: {zh: 同一共同体出身的委员不得超过一半，这条规则适用于党的每一级委员会。, en: No more than half its members may come from one community, a rule that holds for every committee of the party.}
+        head: second
+      - key: executive
+        names: {zh: 召集人团, en: Convenors' Board}
+        size: small
+        term: 2
+        chosen: {zh: 由党员大会选举, en: Elected by the Members' Assembly}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 联络办公室, en: Central Office}
+        title: {zh: 协调人, en: Coordinator}
+        post: Coordinator of the Local Groups
+      - names: {zh: 政策工作组, en: Policy Working Groups}
+        title: {zh: 召集人, en: Convenor}
+        post: Convenor of the Policy Committee
+      - names: {zh: 空白票运动组, en: Blank Vote Campaign Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 传播组, en: Communications Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  - id: pty_x90445  # 下谷难民党: party of the Lower Valley refugees, no seats
+    organs:
+      - key: congress
+        names: {zh: 全体代表大会, en: General Assembly}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由梅杜里和萨兰巴尔城郊各难民住区的支部选派, en: Sent by the branches in the refugee settlements outside Meduri and Saranbar}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Council}
+        size: council
+        term: 2
+        chosen: {zh: 由全体代表大会选举, en: Elected by the General Assembly}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Council}
+        meets: {zh: 每两周一次，在萨兰巴尔住区的旧仓库, en: Fortnightly, in the old warehouse in the Saranbar settlement}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 返乡权部, en: Right of Return Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 地契与户籍收集组, en: Deeds and Records Team}
+        title: {zh: 组长, en: Team Leader}
+        notes: {zh: 组织志愿者收集下谷人家的地契、照片和证人口述。, en: Organises the volunteers who gather the Lower Valley families' deeds, photographs and witness accounts.}
+      - names: {zh: 住区工作部, en: Settlements Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+
+  # ---------------------------------------------------------------- Severna
+  - id: pty_sbsmja  # 社会民主工党: Severna's long-governing labour party
+    organs:
+      - key: congress
+        names: {zh: 党代会, en: Party Conference}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部按党员人数选派, en: Sent by the branches in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国执行委员会, en: National Executive Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由党代会选举, en: Elected by the conference}
+        meets: {zh: 每月一次, en: Monthly}
+        head: 'post:Chair of the National Executive Committee'
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国执行委员会选举, en: Elected by the National Executive Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Commission}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由党代会选举, en: Elected by the conference}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 总书记办公室, en: General Secretary's Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 党务部, en: Party Organisation Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Policy Committee
+      - names: {zh: 共决工作部, en: Co-determination Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 推动把劳资共决扩大到中等规模的企业。, en: Works to extend co-determination to medium-sized firms.}
+      - names: {zh: 竞选部, en: Campaigns Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 传播部, en: Communications Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+      - names: {zh: 国际部, en: International Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 工会联络部, en: Trade Union Liaison Department}
+        title: {zh: 主任, en: Director}
+
+  - id: pty_zsvcaq  # 自由党: Severna's liberals, main opposition
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部按党员人数选派, en: Sent by the branches in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举，各地支部主席为当然委员, en: Elected by the congress, with the branch chairs ex officio}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次，在被党员称作「灯塔」的党总部, en: Weekly, at the headquarters members call 'the Lighthouse'}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 党务部, en: Party Organisation Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 竞选部, en: Campaigns Department}
+        title: {zh: 主任, en: Director}
+        post: Campaign Director
+      - names: {zh: 传播部, en: Communications Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 企业与自由职业者联络部, en: Business and Professions Liaison Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+
+  - id: pty_kg5fr7  # 北方人党: welfare-chauvinist opposition (an ordinary party, not a clan body)
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部按党员人数选派, en: Sent by the branches in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Committee}
+        size: executive
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Convenor of the Council of Elders
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+        post: Spokesperson
+      - names: {zh: 渔港支部联络部, en: Fishing Ports Branches Department}
+        title: {zh: 主任, en: Director}
+        post: Master of Rites
+      - names: {zh: 竞选部, en: Campaigns Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  - id: pty_93a7vy  # 左翼联盟: second party of Severna's government
+    organs:
+      - key: congress
+        names: {zh: 党代会, en: Party Conference}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地支部按党员人数选派, en: Sent by the branches in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 全国执行委员会, en: National Executive Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由党代会选举, en: Elected by the conference}
+        meets: {zh: 每月一次, en: Monthly}
+        head: 'post:Chair of the National Executive Committee'
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国执行委员会选举, en: Elected by the National Executive Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Commission}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由党代会选举, en: Elected by the conference}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 总书记办公室, en: General Secretary's Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 党务部, en: Party Organisation Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Policy Committee
+      - names: {zh: 难民与新公民工作部, en: Refugees and New Citizens Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 工会联络部, en: Trade Union Liaison Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 竞选部, en: Campaigns Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 传播部, en: Communications Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+
+  - id: pty_p7mjgs  # 绿党: smallest partner in Severna's government
+    organs:
+      - key: congress
+        names: {zh: 党员大会, en: Members' Assembly}
+        size: all
+        term: 1
+        chosen: {zh: 全体党员均可出席和表决, en: Open to every member, each with a vote}
+        meets: {zh: 每年一次, en: Once a year}
+        notes: {zh: 重要决定都交全体党员表决，会常常开到深夜。, en: Every important decision is put to a vote of all members, and the sessions often run late into the night.}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Council}
+        size: council
+        term: 1
+        chosen: {zh: 由各地小组轮流派员, en: Members sent by the local groups in rotation}
+        meets: {zh: 每月一次, en: Monthly}
+        head: second
+      - key: executive
+        names: {zh: 发言人团, en: Spokespersons' Board}
+        size: small
+        term: 2
+        chosen: {zh: 由党员大会选举, en: Elected by the Members' Assembly}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 调解委员会, en: Mediation Panel}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由党员大会抽签产生, en: Drawn by lot at the Members' Assembly}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 全国办公室, en: National Office}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 政策工作组, en: Policy Working Groups}
+        title: {zh: 召集人, en: Convenor}
+        post: Convenor of the Policy Committee
+      - names: {zh: 地方组织网络, en: Local Groups Network}
+        title: {zh: 协调人, en: Coordinator}
+        post: Coordinator of the Local Groups
+      - names: {zh: 传播组, en: Communications Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+      - names: {zh: 行动组, en: Campaigns and Actions Team}
+        title: {zh: 协调人, en: Coordinator}
+        notes: {zh: 组织每年春天在莱德尼克冰川谷的植树。, en: Organises the spring tree planting in Lednik's glacial valley.}
+
+  # ---------------------------------------------------------------- Talash (debating clubs, not standing for anything)
+  - id: pty_anmbaq  # 一岛社: debating club for recognising South Talash
+    organs:
+      - key: congress
+        names: {zh: 社员大会, en: Members' Meeting}
+        size: all
+        term: 1
+        chosen: {zh: 全体社员均可出席和表决, en: Open to every member, each with a vote}
+        meets: {zh: 每年一次，在签牌节以前, en: Once a year, before the Token Festival}
+      - key: executive
+        names: {zh: 理事会, en: Board}
+        size: small
+        term: 1
+        chosen: {zh: 由社员大会选举, en: Elected by the Members' Meeting}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 辩论部, en: Debates Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 草案与签名部, en: Drafts and Signatures Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 听证发言组, en: Hearings Team}
+        title: {zh: 组长, en: Team Leader}
+      - names: {zh: 手册编辑部, en: Handbook Editorial Office}
+        title: {zh: 主编, en: Editor}
+
+  - id: pty_1mz6a0  # 外海会: fishermen's and boat owners' debating club
+    organs:
+      - key: congress
+        names: {zh: 会员大会, en: Members' Meeting}
+        size: all
+        term: 1
+        chosen: {zh: 全体会员均可出席和表决，二十多家渔业合作社作为团体会员参加, en: Open to every member, each with a vote, with some twenty fishing cooperatives taking part as group members}
+        meets: {zh: 每年一次，在鱼市二楼, en: Once a year, upstairs at the fish market}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: executive
+        names: {zh: 理事会, en: Board}
+        size: small
+        term: 1
+        chosen: {zh: 由会员大会选举, en: Elected by the Members' Meeting}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 辩论会组, en: Debates Team}
+        title: {zh: 组长, en: Team Leader}
+      - names: {zh: 草案部, en: Drafts Department}
+        title: {zh: 主任, en: Director}
+        post: Convenor of the Policy Committee
+      - names: {zh: 渔民培训组, en: Fishermen's Classes Team}
+        title: {zh: 组长, en: Team Leader}
+      - names: {zh: 合作社联络部, en: Cooperatives Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Coordinator of the Local Groups
+
+  - id: pty_m8s8yp  # 火坛学社: the largest debating club, built on the village hearths
+    organs:
+      - key: congress
+        names: {zh: 村坛代表大会, en: Congress of the Village Hearths}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由各村火坛的社员小组推举, en: Put forward by the members' groups at each village hearth}
+        meets: {zh: 每两年一次，只在白天开会, en: Every 2 years, sitting by day only}
+      - key: committee
+        names: {zh: 理事会, en: Council}
+        size: 25
+        term: 2
+        chosen: {zh: 由村坛代表大会选举, en: Elected by the Congress of the Village Hearths}
+        meets: {zh: 每季度一次，在首都岬角火坛下的石阶上, en: Quarterly, on the steps below the headland hearth in the capital}
+        head: leader
+      - key: executive
+        names: {zh: 执行组, en: Executive Group}
+        size: small
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Council}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: leader
+    departments:
+      - names: {zh: 辩论部, en: Debates Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 草案部, en: Drafts Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 讲习部, en: Instruction Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 在签牌节以前给可能被抽中的人讲议事规则。, en: Teaches the rules of procedure to those who may be drawn, before the Token Festival.}
+      - names: {zh: 村坛联络部, en: Village Hearths Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  - id: pty_fa8d3f  # 长签社: debating club for reforming the lot
+    organs:
+      - key: congress
+        names: {zh: 年会, en: Annual Meeting}
+        size: all
+        term: 1
+        chosen: {zh: 全体社员均可出席和表决, en: Open to every member, each with a vote}
+        meets: {zh: 每年一次, en: Once a year}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: executive
+        names: {zh: 理事会, en: Board}
+        size: small
+        term: 1
+        chosen: {zh: 由年会选举, en: Elected by the Annual Meeting}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 辩论部, en: Debates Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 草案与复决部, en: Drafts and Referendums Department}
+        title: {zh: 主任, en: Director}
+        post: Convenor of the Policy Committee
+      - names: {zh: 社刊编辑部, en: Journal Editorial Office}
+        title: {zh: 主编, en: Editor}
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  # ---------------------------------------------------------------- Karmila (programme alliances)
+  - id: pty_2aefbr  # 增长纲领联盟: largest programme alliance, its programme in force
+    organs:
+      - key: congress
+        names: {zh: 会员代表大会, en: Members' Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由登记会员按街区选派, en: Sent by the registered members district by district}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 纲领委员会, en: Programme Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由会员代表大会选举, en: Elected by the Members' Congress}
+        meets: {zh: 每季度一次，在统计与预测局公布数据之后, en: Quarterly, after the Statistics and Forecasting Office publishes its figures}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由会员代表大会选举, en: Elected by the Members' Congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 纲领测算部, en: Programme Figures Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 目标跟踪部, en: Targets Tracking Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 拉票部, en: Canvassing Department}
+        title: {zh: 主任, en: Director}
+        post: Campaign Director
+      - names: {zh: 目标议会党团办公室, en: Target Assembly Group Office}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Parliamentary Group
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+
+  - id: pty_3fkj6e  # 稳健纲领联盟: second programme alliance, the fiscal hawks
+    organs:
+      - key: congress
+        names: {zh: 会员代表大会, en: Members' Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由登记会员按街区选派, en: Sent by the registered members district by district}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 纲领委员会, en: Programme Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由会员代表大会选举, en: Elected by the Members' Congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由会员代表大会选举, en: Elected by the Members' Congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 纲领测算部, en: Programme Figures Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 质询部, en: Questions Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Parliamentary Group
+        notes: {zh: 为目标议会的季度质询会准备追问。, en: Prepares the follow-up questions for the Target Assembly's quarterly hearings.}
+      - names: {zh: 审计部, en: Audit Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 传播部, en: Communications Department}
+        title: {zh: 主任, en: Director}
+        post: Campaign Director
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+
+  - id: pty_19p2t2  # 宜居纲领联盟: third programme alliance, housing and residents
+    organs:
+      - key: congress
+        names: {zh: 会员大会, en: Members' Assembly}
+        size: all
+        term: 1
+        chosen: {zh: 全体登记会员均可出席和表决, en: Open to every registered member, each with a vote}
+        meets: {zh: 每年一次, en: Once a year}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Council}
+        size: council
+        term: 1
+        chosen: {zh: 由各街区小组轮流派员, en: Members sent by the district groups in rotation}
+        meets: {zh: 每月一次, en: Monthly}
+        head: second
+      - key: executive
+        names: {zh: 纲领小组, en: Programme Team}
+        size: small
+        term: 2
+        chosen: {zh: 由会员大会选举, en: Elected by the Members' Assembly}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 住房表调查组, en: Housing Survey Team}
+        title: {zh: 召集人, en: Convenor}
+        post: Convenor of the Policy Committee
+        notes: {zh: 继续统计港口后面工人公寓的面积和人数。, en: Still counts the floor space and the residents of the workers' blocks behind the port.}
+      - names: {zh: 入籍与外来劳工组, en: Citizenship and Migrant Workers Team}
+        title: {zh: 召集人, en: Convenor}
+      - names: {zh: 街区组织网络, en: District Groups Network}
+        title: {zh: 协调人, en: Coordinator}
+        post: Coordinator of the Local Groups
+      - names: {zh: 传播组, en: Communications Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  - id: pty_f9m6cs  # 问责纲领联盟: the alliance below the 8% threshold
+    organs:
+      - key: congress
+        names: {zh: 会员大会, en: Members' Assembly}
+        size: all
+        term: 1
+        chosen: {zh: 全体登记会员均可出席和表决, en: Open to every registered member, each with a vote}
+        meets: {zh: 每年一次, en: Once a year}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Council}
+        size: council
+        term: 1
+        chosen: {zh: 由各街区小组轮流派员, en: Members sent by the district groups in rotation}
+        meets: {zh: 每月一次, en: Monthly}
+        head: second
+      - key: executive
+        names: {zh: 纲领小组, en: Programme Team}
+        size: small
+        term: 2
+        chosen: {zh: 由会员大会选举, en: Elected by the Members' Assembly}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 诉讼组, en: Litigation Team}
+        title: {zh: 召集人, en: Convenor}
+        notes: {zh: 在商事最高法院为公开专家委员会的会议纪要打官司。, en: Brings the cases in the Commercial Supreme Court to open the Expert Committee's minutes.}
+      - names: {zh: 影子报告组, en: Shadow Report Team}
+        title: {zh: 召集人, en: Convenor}
+        post: Convenor of the Policy Committee
+      - names: {zh: 传播组, en: Communications Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  # ---------------------------------------------------------------- Miroport
+  - id: pty_g3g5ty  # 米罗港本地人党: for a free city, not recognised as a party by either state
+    organs:
+      - key: congress
+        names: {zh: 党员大会, en: Members' Assembly}
+        size: all
+        term: 1
+        chosen: {zh: 全体党员均可出席和表决, en: Open to every member, each with a vote}
+        meets: {zh: 每年一次, en: Once a year}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Council}
+        size: council
+        term: 1
+        chosen: {zh: 由各街区小组轮流派员, en: Members sent by the district groups in rotation}
+        meets: {zh: 每月一次, en: Monthly}
+        head: second
+      - key: executive
+        names: {zh: 召集人团, en: Convenors' Board}
+        size: small
+        term: 2
+        chosen: {zh: 由党员大会选举, en: Elected by the Members' Assembly}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 街区选举组, en: District Elections Team}
+        title: {zh: 协调人, en: Coordinator}
+        post: Coordinator of the Local Groups
+        notes: {zh: 为以个人名义参选街区理事会、只印湖鸥的候选人统一协调。, en: Coordinates the candidates who stand for the district councils as individuals, under the gull alone.}
+      - names: {zh: 公投请愿组, en: Referendum Petition Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 政策工作组, en: Policy Working Groups}
+        title: {zh: 召集人, en: Convenor}
+        post: Convenor of the Policy Committee
+      - names: {zh: 传播组, en: Communications Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+        notes: {zh: 管理党费和湖节鱼汤摊的收入。, en: Keeps the dues and the takings of the fish soup stall at the Lake Festival.}
+
+  - id: pty_jk3qqz  # 瓦尼亚岸公民名单: joint list of Vania's governing parties in Miroport
+    organs:
+      - key: congress
+        names: {zh: 成员大会, en: Members' Meeting}
+        size: all
+        term: 3
+        chosen: {zh: 全体成员均可出席，联邦人民党和社会民主联盟在城里的党员都是成员, en: Open to every member; the Federal People's Party's and the Social Democratic Union's members in the city all belong}
+        meets: {zh: 每三年一次，在街区理事会选举之前定出共同候选人, en: Every 3 years, before the district council elections, to settle the joint candidates}
+      - key: committee
+        names: {zh: 理事会, en: Council}
+        size: 21
+        term: 3
+        chosen: {zh: 由成员大会选举, en: Elected by the Members' Meeting}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 周一例会, en: Monday Meeting}
+        size: small
+        term: 3
+        chosen: {zh: 由理事会选举，名单在街区理事会里的议员可以列席, en: Elected by the Council; the list's district councillors may sit in}
+        meets: {zh: 每周一, en: Every Monday}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 证件与养老金服务部, en: Papers and Pensions Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 法律援助部, en: Legal Aid Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 街区事务部, en: District Affairs Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+
+  - id: pty_8f32x1  # 米罗港卡斯特里亚籍居民团结会: Kastrian residents' body, close to the Homeland Renewal Party
+    organs:
+      - key: congress
+        names: {zh: 会员年会, en: Annual Meeting}
+        size: delegates_small
+        term: 1
+        chosen: {zh: 由各街区分会选派, en: Sent by the district chapters}
+        meets: {zh: 每年一次，卡斯特里亚方的联合委员会委员常来讲话, en: Once a year; the Kastrian members of the Joint Commission often address it}
+      - key: committee
+        names: {zh: 理事会, en: Council}
+        size: council
+        term: 3
+        chosen: {zh: 由会员年会选举, en: Elected by the Annual Meeting}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 3
+        chosen: {zh: 由理事会推举, en: Chosen by the Council}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 办公厅, en: General Office}
+        title: {zh: 主任, en: Director}
+        post: Director of the General Office
+      - names: {zh: 证件与养老金服务部, en: Papers and Pensions Department}
+        title: {zh: 部长, en: Head}
+      - names: {zh: 选举组织部, en: Elections Department}
+        title: {zh: 部长, en: Head}
+        notes: {zh: 每逢卡斯特里亚选举在城里组织卡斯特里亚籍居民投票。, en: Gets the Kastrian residents to the polls at every Kastrian election.}
+      - names: {zh: 街区干事部, en: District Officers Department}
+        title: {zh: 部长, en: Head}
+      - names: {zh: 学校与教会事务部, en: Schools and Church Department}
+        title: {zh: 部长, en: Head}
+
+  - id: pty_a9hpsh  # 米罗港湖港劳动者联盟: the one cross-passport workers' party
+    organs:
+      - key: congress
+        names: {zh: 成员代表大会, en: Delegates' Conference}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由东码头、渔港和各工人住宅区的小组按成员人数选派，不论护照, en: Sent by the groups of the East Docks, the fishing harbour and the workers' estates in proportion to their members, whatever their passports}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 执行委员会, en: Executive Committee}
+        size: 15
+        term: 2
+        chosen: {zh: 由成员代表大会选举, en: Elected by the conference}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 总干事办公室, en: General Secretary's Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 街区选举部, en: District Elections Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the National Executive Committee
+        notes: {zh: 与本地人党在东码头和渔港联合提名。, en: Puts up joint candidates with the Locals' Party in the East Docks and the fishing harbour.}
+      - names: {zh: 湖港用户理事会工作组, en: Port Users' Council Team}
+        title: {zh: 组长, en: Team Leader}
+      - names: {zh: 劳动法典部, en: Labour Code Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Policy Committee
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer

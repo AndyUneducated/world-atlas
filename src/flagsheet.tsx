@@ -1,0 +1,173 @@
+/**
+ * Development only (not in the build, which bundles index.html alone): every flag of one area side by side at the
+ * sizes the site draws them, for reviewing a country's flags as a set. /flags.html?c=<country id>|cn|us|parties|orgs
+ */
+import { createRoot } from "react-dom/client";
+import { Flag } from "./components/Emblem";
+import { CHARGES } from "./lib/charges";
+import { cityFlag, FLAG_LAYOUTS } from "./lib/cityFlags";
+import { loadAtlas } from "./lib/data";
+import type { AtlasData, Entity } from "./lib/types";
+import { useAtlas } from "./store";
+import "./index.css";
+
+const q = new URLSearchParams(location.search);
+const pick = q.get("c") ?? "";
+
+function members(data: AtlasData): [string, Entity[]][] {
+  const all = Object.values(data.entities).filter((e) => e.flag);
+  const under = (id: string) =>
+    all.filter(
+      (e) =>
+        e.id === id ||
+        e.ancestors?.includes(id) ||
+        e.home === id ||
+        data.entities[e.home ?? ""]?.ancestors?.includes(id),
+    );
+  if (pick === "parties")
+    return [["parties", all.filter((e) => e.kind === "party")]];
+  if (pick === "orgs")
+    return [["organisations", all.filter((e) => e.kind === "organization")]];
+  if (pick) return [[data.entities[pick]?.names.zh ?? pick, under(pick)]];
+  return [
+    [
+      "countries and territories",
+      all.filter(
+        (e) =>
+          e.kind === "division" &&
+          (e.subtype === "country" || e.subtype === "dependency"),
+      ),
+    ],
+  ];
+}
+
+/** ?c=charges: every charge, white on a dark tile at three sizes, then dark on a light one. */
+function Charges() {
+  const names = Object.keys(CHARGES).sort();
+  return (
+    <div
+      style={{
+        padding: 16,
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(118px, 1fr))",
+        gap: 8,
+      }}
+    >
+      {names.map((n) => (
+        <figure
+          key={n}
+          style={{
+            margin: 0,
+            background: "#1d3a5f",
+            padding: 6,
+            borderRadius: 6,
+            color: "#fff",
+          }}
+        >
+          <svg viewBox="0 0 48 48" width={96} height={96}>
+            {CHARGES[n]("#1d3a5f")}
+          </svg>
+          <div style={{ display: "flex", gap: 4, alignItems: "end" }}>
+            <svg viewBox="0 0 48 48" width={28} height={28}>
+              {CHARGES[n]("#1d3a5f")}
+            </svg>
+            <svg viewBox="0 0 48 48" width={14} height={14}>
+              {CHARGES[n]("#1d3a5f")}
+            </svg>
+          </div>
+          <figcaption style={{ font: "11px system-ui" }}>{n}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+/** ?c=layouts: every layout in one set of sample colours with a lion. */
+function Layouts() {
+  const colors = ["#C8102E", "#FFFFFF", "#0B3A75", "#E9B949", "#1E6B3A"];
+  return (
+    <div
+      style={{
+        padding: 16,
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
+        gap: 8,
+      }}
+    >
+      {FLAG_LAYOUTS.map((l) => (
+        <figure key={l} style={{ margin: 0 }}>
+          <svg viewBox="0 0 60 40" width={132} height={88}>
+            {cityFlag(
+              {
+                layout: l,
+                colors,
+                charge: "lion",
+                charge_color: "#E9B949",
+                text: "ABC",
+              },
+              `s-${l}`,
+              { zh: "样", en: "Sample" },
+            )}
+          </svg>
+          <figcaption style={{ font: "11px system-ui" }}>{l}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function Sheet({ data }: { data: AtlasData }) {
+  if (pick === "charges") return <Charges />;
+  if (pick === "layouts") return <Layouts />;
+  return (
+    <div style={{ padding: 16 }}>
+      {members(data).map(([title, list]) => (
+        <section key={title}>
+          <h2 style={{ font: "600 15px system-ui" }}>
+            {title} · {list.length}
+          </h2>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))",
+              gap: 10,
+            }}
+          >
+            {list.map((e) => (
+              <figure
+                key={e.id}
+                style={{
+                  margin: 0,
+                  background: "#f7f5f0",
+                  padding: 6,
+                  borderRadius: 6,
+                }}
+              >
+                <Flag entity={e} size={136} />
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 6,
+                    alignItems: "end",
+                    marginTop: 4,
+                  }}
+                >
+                  <Flag entity={e} size={42} />
+                  <Flag entity={e} size={20} />
+                </div>
+                <figcaption style={{ font: "11px system-ui", marginTop: 3 }}>
+                  {e.names.zh} <span style={{ color: "#888" }}>{e.id}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+loadAtlas().then((data) => {
+  useAtlas.setState({ data });
+  createRoot(document.getElementById("root")!).render(<Sheet data={data} />);
+});

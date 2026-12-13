@@ -1,0 +1,1614 @@
+# M198: party structure for the parties of Ranova's island states (group ranova2).
+parties:
+  - id: pty_z3sfq1  # 夜行者协会: a registered charity of former believers in Sambo
+    organs:
+      - key: congress
+        names: {zh: 会员大会, en: Members' Meeting}
+        size: all
+        term: 1
+        chosen: {zh: 全体会员均可出席和表决, en: Open to every member, each with a vote}
+        meets: {zh: 每年一次，在桑博的协会会所, en: Once a year, in the Association's house in Sambo}
+      - key: committee
+        names: {zh: 理事会, en: Board of Trustees}
+        size: 15
+        term: 2
+        chosen: {zh: 由会员大会选举，依洛哈瓦托的慈善团体法登记, en: Elected by the Members' Meeting and registered under Lohavato's charities law}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: 7
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Board of Trustees}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+        notes: {zh: 负责与洛哈瓦托当局的往来和慈善团体的登记事务。, en: Handles dealings with Lohavato's authorities and the charity's registration.}
+      - names: {zh: 新来者安置部, en: Newcomers' Settlement Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为刚离开圣城的年轻人找住处、补学历和找工作。, en: Finds homes, schooling and work for young people just out of the holy city.}
+      - names: {zh: 联络网工作部, en: Network Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+        notes: {zh: 暗中联系千年国境内信徒亲属组成的联络网。, en: Keeps quiet contact with the network of believers' relatives inside the Realm.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_102926  # 坚山运动: armed group ruling the self-proclaimed emirate
+    organs:
+      - key: command
+        names: {zh: 军事委员会, en: Military Commission}
+        size: small
+        chosen: {zh: 由埃米尔和各部队指挥官组成, en: The emir and the commanders of its units}
+        meets: {zh: 不定期秘密召开, en: In secret, at no fixed time}
+        notes: {zh: 舒拉会议名义上是最高议事机构，实际权力集中在埃米尔和军事委员会手中。, en: The shura is nominally the highest council, but real power lies with the emir and the Military Commission.}
+        head: leader
+      - key: politics
+        names: {zh: 宣传委员会, en: Propaganda Commission}
+        size: small
+        chosen: {zh: 由埃米尔任命, en: Appointed by the emir}
+        meets: {zh: 每月一次, en: Monthly}
+        notes: {zh: 经营一座地下电台，播放埃米尔的讲话。, en: Runs a clandestine radio station that broadcasts the emir's speeches.}
+        head: 'post:Political Commissar'
+      - key: control
+        names: {zh: 劝善惩恶委员会, en: Commission for the Promotion of Virtue}
+        size: small
+        chosen: {zh: 由埃米尔从宗教人士中任命, en: Appointed by the emir from among the clerics}
+        meets: {zh: 常设, en: Permanent}
+        notes: {zh: 即「宗教警察」，其女子监察队在集市和水井边检查女性的衣着和出行。, en: "The 'religious police'; its women's inspection squads check women's dress and movements at markets and wells."}
+    departments:
+      - names: {zh: 军事部, en: Military Department}
+        title: {zh: 指挥官, en: Commander}
+        post: Military Commander
+        notes: {zh: 指挥各部队和马尔萨港外的快艇队。, en: Commands the units and the speedboat squadron off Marsa.}
+      - names: {zh: 情报部, en: Intelligence Department}
+        title: {zh: 主管, en: Head}
+        post: Head of Intelligence
+      - names: {zh: 后勤部, en: Logistics Department}
+        title: {zh: 主管, en: Head}
+        post: Head of Logistics
+        notes: {zh: 经手走私燃料和武器。, en: Handles the smuggled fuel and arms.}
+      - names: {zh: 财政处, en: Treasury}
+        title: {zh: 主管, en: Head}
+        post: Head of Finance
+        notes: {zh: 在山口征收「天课」和通行费。, en: "Collects the 'alms' and tolls of the mountain passes."}
+  - id: pty_0mnf83  # 贾巴利亚难民回乡与和平委员会: refugees' association in the camps
+    organs:
+      - key: congress
+        names: {zh: 会员代表大会, en: General Assembly}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由各难民营按登记会员人数选派, en: Sent by each camp in proportion to its registered members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Council}
+        size: council
+        term: 2
+        chosen: {zh: 由会员代表大会选举，部落长老的代表列席, en: Elected by the General Assembly, with the tribal elders' representatives attending}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Council}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 学校工作部, en: Schools Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 管理营地的女子中学和山区的秘密课堂。, en: Runs the camp girls' secondary schools and the hidden classes in the hills.}
+      - names: {zh: 救济部, en: Relief Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 证词收集部, en: Testimony Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 收集难民的证词，提交给联合国和人权组织。, en: Gathers refugees' testimony for the United Nations and human rights organisations.}
+      - names: {zh: 营地联络部, en: Camps Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_9m0gsk  # 国家拯救运动: the junta's sole lawful organisation
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 5
+        chosen: {zh: 由各营、各军管会和各村的拯救委员会选派, en: Sent by the salvation committees of the battalions, military administrations and villages}
+        meets: {zh: 每五年一次, en: Every 5 years}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Committee}
+        size: committee
+        term: 5
+        chosen: {zh: 由运动主席提名，代表大会鼓掌通过, en: Named by the chairman and approved by acclamation}
+        meets: {zh: 每年一次，在国家拯救日前后, en: Once a year, around National Salvation Day}
+        head: leader
+      - key: executive
+        names: {zh: 常务委员会, en: Standing Committee}
+        size: executive
+        term: 5
+        chosen: {zh: 由运动主席从国家拯救委员会的将领中任命, en: Appointed by the chairman from the generals of the National Salvation Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: control
+        names: {zh: 纪律与安全委员会, en: Discipline and Security Commission}
+        size: control
+        term: 5
+        chosen: {zh: 由运动主席任命, en: Appointed by the chairman}
+        meets: {zh: 常设, en: Permanent}
+        head: 'post:Head of Security'
+    departments:
+      - names: {zh: 办公厅, en: General Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 组织部, en: Organisation Department}
+        title: {zh: 部长, en: Head}
+        post: Head of Organisation
+        notes: {zh: 管理各营、各军管会和各村的委员会。, en: Oversees the committees of the battalions, military administrations and villages.}
+      - names: {zh: 宣传部, en: Propaganda Department}
+        title: {zh: 部长, en: Head}
+        post: Head of Propaganda
+        notes: {zh: 组织国家拯救日的效忠宣誓和火炬游行。, en: Stages the oath of loyalty and the torch parade on National Salvation Day.}
+      - names: {zh: 民兵总部, en: Militia Command}
+        title: {zh: 总指挥, en: Commander}
+        post: Commander of the Militia
+      - names: {zh: 公民军事役动员部, en: Civic-Military Service Department}
+        title: {zh: 部长, en: Head}
+        post: Head of the Youth Corps
+        notes: {zh: 征召年满十七岁的青年服两年「公民—军事役」。, en: "Calls up everyone of seventeen for two years of 'civic-military service'."}
+      - names: {zh: 经济事务部, en: Economic Affairs Department}
+        title: {zh: 部长, en: Head}
+        notes: {zh: 与军队福利基金一起分配金矿、港口和瘤牛出口的收入。, en: Shares out the income of the gold mines, the ports and zebu exports with the Army Welfare Fund.}
+      - names: {zh: 对外联络部, en: External Liaison Department}
+        title: {zh: 部长, en: Head}
+  - id: pty_0ysg20  # 红土海岸民主联盟: banned opposition, run from exile in Belova
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由流亡组织、难民营和国内秘密网络选派, en: Sent by the exile branches, the refugee camps and the secret network at home}
+        meets: {zh: 每两年一次，在贝洛瓦, en: Every 2 years, in Belova}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次，在贝洛瓦, en: Weekly, in Belova}
+        notes: {zh: 主席被软禁期间，由流亡的副主席主持。, en: Chaired by the deputy chair in exile while the chair is under house arrest.}
+        head: 'post:Deputy Chair'
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Board}
+        size: tribunal
+        term: 4
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 国内工作部, en: Home Network Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 联系以读书会、教会团契和渔民互助会为掩护的秘密网络。, en: Keeps in touch with the secret network behind reading circles, church fellowships and fishers' societies.}
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 国际与人权部, en: International and Human Rights Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 向各国议会和人权组织提交拯救营幸存者的证词。, en: Brings salvation camp survivors' testimony to foreign parliaments and human rights groups.}
+      - names: {zh: 难民营工作部, en: Camps Department}
+        title: {zh: 主任, en: Director}
+        post: Campaign Director
+      - names: {zh: 传播部, en: Communications Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_36rwme  # 铁星团: about 400 exiled officers in Tsimarovo
+    organs:
+      - key: command
+        names: {zh: 团指挥部, en: Legion Command}
+        size: 5
+        chosen: {zh: 由团长和流亡的校级军官组成, en: The commander and the field officers in exile}
+        meets: {zh: 不定期秘密召开, en: In secret, at no fixed time}
+        notes: {zh: 团长的身份不明，只以化名「红土上校」发表通告。, en: "The commander's identity is unknown; he issues bulletins only as 'the Red Earth Colonel'."}
+        head: leader
+      - key: politics
+        names: {zh: 宣誓委员会, en: Oath Council}
+        size: small
+        chosen: {zh: 由团指挥部任命, en: Appointed by the Legion Command}
+        meets: {zh: 每月一次, en: Monthly}
+        notes: {zh: 主持入团宣誓，新成员在铁铸的八角星上刻下自己的名字。, en: Holds the oath at which new members scratch their names on an eight-pointed star of cast iron.}
+        head: 'post:Political Commissar'
+    departments:
+      - names: {zh: 军事部, en: Military Department}
+        title: {zh: 指挥官, en: Commander}
+        post: Military Commander
+      - names: {zh: 军中联络部, en: Barracks Network Department}
+        title: {zh: 主管, en: Head}
+        post: Head of Intelligence
+        notes: {zh: 联系梅纳瓦利营房里按五人一组单线联系的同情者。, en: Keeps in touch with the sympathisers in Menavaly's barracks, linked in cells of five.}
+      - names: {zh: 宣传部, en: Information Department}
+        title: {zh: 发言人, en: Spokesperson}
+        post: Spokesperson
+        notes: {zh: 油印《铁星通告》，秘密带回梅纳瓦利。, en: Stencils the Iron Star Bulletin and carries it into Menavaly in secret.}
+      - names: {zh: 财务与后勤部, en: Finance and Logistics Department}
+        title: {zh: 主管, en: Head}
+        post: Head of Finance
+  - id: pty_44gvkd  # 创始合伙人契约会: the founding families who own the Katora Security Group
+    organs:
+      - key: congress
+        names: {zh: 合伙人会议, en: Partners' Meeting}
+        size: all
+        chosen: {zh: 全体合伙人，入会须经全体合伙人一致同意, en: Every partner; admission needs the consent of all the partners}
+        meets: {zh: 每季度一次，在机场塔台顶层的会议室, en: Quarterly, in the conference room at the top of the airfield's control tower}
+        notes: {zh: 审阅合同和利润，推举集团董事会的六名股东董事。, en: Reviews contracts and profits and puts forward the six shareholder directors of the group's board.}
+        head: leader
+      - key: executive
+        names: {zh: 管理委员会, en: Management Committee}
+        size: 5
+        chosen: {zh: 由首席合伙人、两名管理合伙人、首席财务官和首席法务官组成, en: The Senior Partner, the two Managing Partners, the Chief Financial Officer and the Chief Legal Officer}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: control
+        names: {zh: 合规委员会, en: Compliance Committee}
+        size: small
+        chosen: {zh: 由合伙人会议任命, en: Appointed by the Partners' Meeting}
+        meets: {zh: 常设, en: Permanent}
+        head: 'post:Head of Compliance'
+    departments:
+      - names: {zh: 合同与客户处, en: Contracts and Clients Office}
+        title: {zh: 管理合伙人, en: Managing Partner}
+        post: Managing Partner
+        notes: {zh: 不分阵营，与出价最高的客户签约。, en: Signs with the highest bidder, whatever its bloc.}
+      - names: {zh: 财务处, en: Finance Office}
+        title: {zh: 首席财务官, en: Chief Financial Officer}
+        post: Chief Financial Officer
+        notes: {zh: 集团的资金经萨拉卡的私人银行进出。, en: The group's money moves through Saraka's private banks.}
+      - names: {zh: 法务处, en: Legal Office}
+        title: {zh: 首席法务官, en: Chief Legal Officer}
+        post: Chief Legal Officer
+      - names: {zh: 安保处, en: Security Office}
+        title: {zh: 安保总监, en: Head of Security}
+        post: Head of Security
+  - id: pty_tgax2p  # 卡托拉承包商协会: the territory's only staff body
+    organs:
+      - key: congress
+        names: {zh: 会员大会, en: General Meeting}
+        size: all
+        chosen: {zh: 有投票权的会员均可出席；低等级合同的雇员可以入会，但没有投票权, en: Open to every voting member; staff on the lower contract grades may join but have no vote}
+        meets: {zh: 每月一次，在训练场边的旧机库, en: Monthly, in the old hangar beside the training ranges}
+        notes: {zh: 每两年推选一名员工代表，经董事会确认后进入集团董事会；每次开会都宣读阵亡同事的名单。, en: Chooses the staff director every two years for the board to confirm; at every meeting the names of colleagues killed on contract are read out.}
+        head: leader
+      - key: committee
+        names: {zh: 理事会, en: Council}
+        size: council
+        term: 2
+        chosen: {zh: 由会员大会选举, en: Elected by the General Meeting}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Council}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: second
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 合同与抚恤部, en: Contracts and Benefits Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 争取危险津贴按战区等级每年调整，抚恤写入标准合同。, en: Presses for hazard pay adjusted yearly by theatre grade and benefits written into the standard contract.}
+      - names: {zh: 申诉部, en: Grievances Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 会员联络部, en: Members' Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_ha7z3b  # 效忠誓约会: the royal house and six great houses of Nusira
+    organs:
+      - key: congress
+        names: {zh: 全体会议, en: Full Council}
+        size: all
+        chosen: {zh: 王室亲王、六个世家的家长和大部族的长老当然出席, en: The princes of the royal house, the heads of the great houses and the elders of the larger tribes, by right}
+        meets: {zh: 每年斋月一次，在王宫大厅, en: Once a year in Ramadan, in the palace hall}
+        notes: {zh: 讨论王位继承、世家之间的联姻和油气收入的分配，会议记录从不公开。, en: Discusses the succession, marriages between the houses and the sharing of oil and gas income; its minutes are never published.}
+        head: leader
+      - key: executive
+        names: {zh: 世家家长会, en: Council of House Heads}
+        size: 7
+        chosen: {zh: 王储和六个世家的家长当然成员, en: The Crown Prince and the heads of the six great houses, by right}
+        meets: {zh: 每月一次, en: Monthly}
+        notes: {zh: 商定协商会议的人选和大臣人选。, en: Settles the members of the Consultative Council and the choice of ministers.}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 秘书长, en: Secretary-General}
+        post: Secretary-General
+        notes: {zh: 掌管誓约会的文书和宣誓名册。, en: Keeps the Council's papers and the roll of the oath.}
+      - names: {zh: 礼仪处, en: Office of Ceremonies}
+        title: {zh: 礼仪长, en: Master of Ceremonies}
+        post: Master of Ceremonies
+        notes: {zh: 在新苏丹登基或册立王储时主持重新宣誓。, en: Leads the renewed oath when a new Sultan takes the throne or a crown prince is named.}
+      - names: {zh: 王室联络处, en: Royal Liaison Office}
+        title: {zh: 联络官, en: Liaison Officer}
+        post: Royal Liaison Officer
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_w8wcm2  # 努西拉工商会: the sultanate's business chamber
+    organs:
+      - key: congress
+        names: {zh: 会员大会, en: General Meeting}
+        size: all
+        term: 2
+        chosen: {zh: 全体个人会员；只有公民可以入会, en: Every individual member; only citizens may join}
+        meets: {zh: 每年一次, en: Once a year}
+      - key: committee
+        names: {zh: 理事会, en: Board of Directors}
+        size: 21
+        term: 2
+        chosen: {zh: 由会员大会选举，大商行、船东和银行各占一定名额, en: Elected by the General Meeting, with places set aside for the trading houses, shipowners and banks}
+        meets: {zh: 每季度一次, en: Quarterly}
+        notes: {zh: 推举协商会议的十名商界代表，再经苏丹任命。, en: Puts forward the ten business members of the Consultative Council for the Sultan to appoint.}
+        head: leader
+      - key: executive
+        names: {zh: 常务理事会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Board of Directors}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 政府事务部, en: Government Affairs Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Parliamentary Group
+        notes: {zh: 在协商会议中就关税、签证和劳工规定提出意见。, en: Speaks for the Chamber on tariffs, visas and labour rules in the Consultative Council.}
+      - names: {zh: 会员服务部, en: Members' Services Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 每年出资举办传统帆船赛。, en: Pays for the traditional dhow race each year.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_hvf17x  # 纯正召唤: banned purist preachers in exile in Varona
+    organs:
+      - key: committee
+        names: {zh: 宣教者舒拉, en: Shura of Preachers}
+        size: 15
+        chosen: {zh: 由流亡瓦罗纳的宣教者推举, en: Chosen by the preachers in exile in Varona}
+        meets: {zh: 每周五聚礼后，在港区的小清真寺, en: Every Friday after prayers, in the small mosque in the harbour district}
+        head: leader
+      - key: advisers
+        names: {zh: 教法顾问团, en: Board of Jurists}
+        size: 5
+        chosen: {zh: 由宣教长从宣教学校的教师中聘请, en: Invited by the Chief Preacher from the teachers of the preaching school}
+        meets: {zh: 按需召开, en: As needed}
+        head: 'post:Elder of Discipline'
+    departments:
+      - names: {zh: 录音与寄送处, en: Recordings Office}
+        title: {zh: 主管, en: Head}
+        post: Deputy Head
+        notes: {zh: 复制讲道录音，通过存储卡、渔船和加密群组送回群岛。, en: Copies the sermons and sends them to the islands on memory cards, fishing boats and encrypted groups.}
+      - names: {zh: 学习班联络处, en: Study Circles Liaison Office}
+        title: {zh: 联络人, en: Liaison Officer}
+        post: Liaison Officer
+        notes: {zh: 联系国内的秘密学习班。, en: Keeps in touch with the secret study circles at home.}
+      - names: {zh: 总务处, en: Stewardship Office}
+        title: {zh: 总管事, en: Steward}
+        post: Steward
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_b87s9e  # 劳工城委员会: banned foreign workers' committees, run from Miraka
+    organs:
+      - key: congress
+        names: {zh: 成员大会, en: Members' Assembly}
+        size: all
+        term: 1
+        chosen: {zh: 在米拉卡和海外的成员均可出席，劳工城里的成员托人带去书面意见, en: Open to every member in Miraka and abroad; members in the labour towns send written views}
+        meets: {zh: 每年一次，在米拉卡的旧仓库, en: Once a year, in the old warehouse in Miraka}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Committee}
+        size: 11
+        term: 1
+        chosen: {zh: 由被驱逐出境的工人代表组成，委员名字不公开, en: Deported workers' delegates, whose names are not published}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 宿舍楼网络组, en: Blocks Network Team}
+        title: {zh: 协调人, en: Coordinator}
+        post: Coordinator of the Local Groups
+        notes: {zh: 联系劳工城里由各楼推选的秘密代表。, en: Keeps in touch with the secret delegates chosen in each block of the labour towns.}
+      - names: {zh: 互助与庇护组, en: Mutual Aid and Shelter Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 政策组, en: Policy Team}
+        title: {zh: 召集人, en: Convenor}
+        post: Convenor of the Policy Committee
+      - names: {zh: 传播组, en: Communications Team}
+        title: {zh: 协调人, en: Coordinator}
+        notes: {zh: 编印《宿舍楼通讯》，夹在家信和食品包里带进劳工城。, en: Edits the Block Newsletter and slips it into the labour towns in family letters and food parcels.}
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_0m6p3x  # 王国国民协会: Lohavato's chartered royal association
+    organs:
+      - key: congress
+        names: {zh: 会员大会, en: General Meeting}
+        size: delegates_small
+        term: 3
+        chosen: {zh: 由各地方分会选派, en: Sent by the local branches}
+        meets: {zh: 每三年一次，在都城, en: Every 3 years, in the capital}
+      - key: committee
+        names: {zh: 中央理事会, en: Central Council}
+        size: council
+        term: 3
+        chosen: {zh: 由会员大会选举, en: Elected by the General Meeting}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 常务理事会, en: Executive Board}
+        size: executive
+        term: 3
+        chosen: {zh: 由中央理事会选举, en: Elected by the Central Council}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 秘书长, en: Secretary-General}
+        post: Secretary-General
+      - names: {zh: 选举与分会工作处, en: Elections and Branches Office}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 汇总各选区分会推举的两到三名候选人，送王室咨议会审查。, en: Gathers the two or three candidates each constituency branch puts forward and sends them to the Royal Privy Council for vetting.}
+      - names: {zh: 礼仪处, en: Office of Ceremonies}
+        title: {zh: 礼仪长, en: Master of Ceremonies}
+        post: Master of Ceremonies
+        notes: {zh: 筹办法轮节迎接国王和僧团游行的灯会。, en: Arranges the lamps that greet the procession of the King and the monks at the Festival of the Wheel.}
+      - names: {zh: 王室联络处, en: Royal Liaison Office}
+        title: {zh: 联络官, en: Liaison Officer}
+        post: Royal Liaison Officer
+      - names: {zh: 宣传处, en: Publicity Office}
+        title: {zh: 发言人, en: Spokesperson}
+        post: Spokesperson
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_hrtat7  # 护法僧伽会: Lohavato's monastic order in politics
+    organs:
+      - key: congress
+        names: {zh: 僧伽大会, en: Great Assembly of the Sangha}
+        size: congress
+        term: 4
+        chosen: {zh: 全国寺院的住持当然出席，另由受具足戒的僧人按寺院推选, en: The abbots of every monastery by right, with monks chosen by each monastery from the fully ordained}
+        meets: {zh: 每四年一次，在雨季安居结束后, en: Every 4 years, at the end of the rains retreat}
+        notes: {zh: 推选王国议会的十名僧团代表。, en: Chooses the ten monastic delegates of the Royal Assembly.}
+      - key: committee
+        names: {zh: 议事会, en: Council of Deliberation}
+        size: council
+        term: 4
+        chosen: {zh: 由僧伽大会选举, en: Elected by the Great Assembly}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+      - key: advisers
+        names: {zh: 长老会, en: Council of Senior Monks}
+        size: small
+        chosen: {zh: 由僧王从戒腊最长的住持中延请，终身任职, en: Invited by the Supreme Patriarch from the most senior abbots, for life}
+        meets: {zh: 按需召开, en: As needed}
+        notes: {zh: 僧伽会的重要决议经长老会呈僧王过目。, en: The Council's weightier resolutions go through it to the Supreme Patriarch.}
+        head: 'post:Elder of Discipline'
+    departments:
+      - names: {zh: 会务处, en: Secretariat}
+        title: {zh: 秘书长, en: Secretary-General}
+        post: Secretary-General
+        notes: {zh: 在都城的会所主持日常会务。, en: Runs daily business from the Council's house in the capital.}
+      - names: {zh: 议政处, en: Assembly Affairs Office}
+        title: {zh: 主管, en: Head}
+        post: Vice-President
+        notes: {zh: 协调十名僧团代表在王国议会中的投票。, en: Coordinates the votes of the ten monastic delegates in the Royal Assembly.}
+      - names: {zh: 弘法处, en: Dharma Teaching Office}
+        title: {zh: 弘法主任, en: Director of Dharma Teaching}
+        post: Director of Dharma Teaching
+      - names: {zh: 寺院学堂处, en: Monastery Schools Office}
+        title: {zh: 主管, en: Head}
+      - names: {zh: 对外联络处, en: Liaison Office}
+        title: {zh: 联络人, en: Liaison Officer}
+        post: Liaison Officer
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_ngza8k  # 宪政民主党: Lohavato's opposition in exile in Samay
+    organs:
+      - key: congress
+        names: {zh: 党员大会, en: Members' Congress}
+        size: all
+        term: 2
+        chosen: {zh: 流亡海外的党员均可出席, en: Open to every member abroad}
+        meets: {zh: 每两年一次，在萨马伊, en: Every 2 years, in Samay}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: 15
+        term: 2
+        chosen: {zh: 由党员大会选举, en: Elected by the Members' Congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: 7
+        term: 2
+        chosen: {zh: 由党员大会选举, en: Elected by the Members' Congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 国内联络部, en: Home Liaison Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 联系桑博传阅党刊的秘密读书小组。, en: Keeps in touch with the secret reading groups in Sambo that pass the party's paper round.}
+      - names: {zh: 传播部, en: Communications Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 通过网络和短波广播把《灯火》送回国内。, en: Sends The Lamp home over the internet and shortwave radio.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_tdmqwf  # 东岸劳动者解放阵线: some 500 communist cadres in Andriamba
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: 60
+        term: 5
+        chosen: {zh: 由安德里安巴的骨干和国内各小组秘密选派, en: Sent in secret by the cadres in Andriamba and the cells at home}
+        meets: {zh: 每五年一次，在安德里安巴, en: Every 5 years, in Andriamba}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Committee}
+        size: 15
+        term: 5
+        chosen: {zh: 由全国代表大会选举, en: Elected by the National Congress}
+        meets: {zh: 每年两次全体会议, en: Two plenums a year}
+        head: leader
+      - key: politburo
+        names: {zh: 中央政治局, en: Politburo}
+        size: 7
+        term: 5
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Committee}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+      - key: standing
+        names: {zh: 中央政治局常务委员会, en: Politburo Standing Committee}
+        size: standing
+        term: 5
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: secretariat
+        names: {zh: 中央书记处, en: Secretariat}
+        size: secretariat
+        term: 5
+        chosen: {zh: 由政治局常委会提名，中央委员会通过, en: Nominated by the Standing Committee, approved by the Central Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        notes: {zh: 常务书记主管与国内三人小组的联络。, en: Its standing secretary handles liaison with the cells of three at home.}
+        head: second
+      - key: control
+        names: {zh: 中央纪律检查委员会, en: Central Discipline Inspection Commission}
+        size: 3
+        term: 5
+        chosen: {zh: 由全国代表大会选举, en: Elected by the National Congress}
+        meets: {zh: 常设, en: Permanent}
+        head: 'post:Secretary of the Discipline Inspection Commission'
+    departments:
+      - names: {zh: 中央办公厅, en: General Office}
+        title: {zh: 主任, en: Director}
+        post: Director of the General Office
+      - names: {zh: 中央组织部, en: Organisation Department}
+        title: {zh: 部长, en: Head}
+        post: Head of the Organisation Department
+        notes: {zh: 管理国内彼此不知真实姓名的三人小组。, en: Runs the cells of three at home, whose members do not know one another's real names.}
+      - names: {zh: 中央宣传部, en: Propaganda Department}
+        title: {zh: 部长, en: Head}
+        post: Head of the Propaganda Department
+        notes: {zh: 印行《东岸火》，并为马索沃利电台的拉诺瓦语节目撰写声明。, en: Prints East Coast Fire and writes the statements for Masovoly's Ranovan-language broadcasts.}
+      - names: {zh: 中央对外联络部, en: International Department}
+        title: {zh: 部长, en: Head}
+        post: Head of the International Department
+  - id: pty_4cg6ba  # 圣山兄弟会: the community of all the Holy Mountain's monks
+    organs:
+      - key: congress
+        names: {zh: 兄弟会大会, en: Great Synaxis}
+        size: delegates_small
+        term: 4
+        chosen: {zh: 十二座修道院的修士各按人数推举代表, en: Delegates chosen by the monks of each of the twelve monasteries in proportion to their number}
+        meets: {zh: 每四年一次, en: Every 4 years}
+      - key: committee
+        names: {zh: 院长会议, en: Council of Abbots}
+        size: 13
+        chosen: {zh: 十二座修道院的院长当然成员，由首席修道院长主持, en: The abbots of the twelve monasteries by right, under the First Abbot}
+        meets: {zh: 每月一次, en: Monthly}
+        notes: {zh: 神圣议会的十二名代表由各修道院的修士按兄弟会的章程推举。, en: The twelve delegates of the Holy Synod are chosen by each monastery's monks under the Brotherhood's rules.}
+        head: leader
+      - key: advisers
+        names: {zh: 戒律长老团, en: Elders of Discipline}
+        size: small
+        chosen: {zh: 由院长会议从年长的修士中推举，终身任职, en: Chosen by the Council of Abbots from the senior monks, for life}
+        meets: {zh: 按需召开, en: As needed}
+        head: 'post:Elder of Discipline'
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 秘书长, en: Secretary-General}
+        post: Secretary-General
+        notes: {zh: 负责神圣议会的文书和与安博哈拉的联络。, en: Handles the Synod's papers and liaison with Ambohara.}
+      - names: {zh: 总务处, en: Stewardship Office}
+        title: {zh: 总务修士, en: Steward}
+        post: Steward of the Brotherhood
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库修士, en: Treasurer}
+        post: Treasurer of the Brotherhood
+      - names: {zh: 圣器室, en: Sacristy}
+        title: {zh: 圣器室长, en: Sacristan}
+        post: Sacristan
+      - names: {zh: 客房处, en: Guesthouse Office}
+        title: {zh: 客房修士, en: Guestmaster}
+        post: Guestmaster
+        notes: {zh: 接待朝圣者，战时也收容交战各方的伤员和难民。, en: Receives pilgrims, and in the war took in the wounded and refugees of every side.}
+      - names: {zh: 图书与手抄本馆, en: Library and Manuscripts}
+        title: {zh: 馆长, en: Librarian}
+        notes: {zh: 手抄本不得出售或出境，学者只能在圣山影印研究。, en: No manuscript may be sold or leave the mountain; scholars copy and study them only there.}
+  - id: pty_0e0vdx  # 末时警醒兄弟会: expelled schismatic monks on Nosifara
+    organs:
+      - key: congress
+        names: {zh: 修士全体会议, en: Chapter of the Monks}
+        size: 310
+        chosen: {zh: 被逐出圣山的全体修士，平信徒不能出席, en: Every monk expelled from the mountain; lay people may not attend}
+        meets: {zh: 每月一次，在流亡岩顶修道院, en: Monthly, at the Crag Monastery in Exile}
+        head: leader
+      - key: advisers
+        names: {zh: 长老会, en: Council of Elders}
+        size: 5
+        chosen: {zh: 由属灵长老指定, en: Named by the Spiritual Elder}
+        meets: {zh: 按需召开, en: As needed}
+        head: 'post:Elder of Discipline'
+    departments:
+      - names: {zh: 募捐与对外处, en: Alms and Outside Affairs Office}
+        title: {zh: 主管, en: Head}
+        post: Deputy Head
+        notes: {zh: 负责募捐和与萨马伊当局的往来。, en: Handles fundraising and dealings with the Samay authorities.}
+      - names: {zh: 北坡联络处, en: Northern Slope Liaison Office}
+        title: {zh: 联络人, en: Liaison Officer}
+        post: Liaison Officer
+        notes: {zh: 夜里用渔船为北坡洞窟里的同情者运送补给和长老的书信。, en: Sends stores and the Elder's letters by fishing boat at night to sympathisers in the caves of the northern slope.}
+      - names: {zh: 总务处, en: Stewardship Office}
+        title: {zh: 总管事, en: Steward}
+        post: Steward
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_ckp9e1  # 圣山平信徒公民会: the lay people of Tendro's harbour town
+    organs:
+      - key: congress
+        names: {zh: 会员代表大会, en: Members' Assembly}
+        size: congress
+        term: 2
+        chosen: {zh: 由港口小镇和西北小岛的各堂区按会员人数选派, en: Sent by the parishes of the harbour town and the north-western island in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 理事会, en: Council}
+        size: council
+        term: 2
+        chosen: {zh: 由会员代表大会选举, en: Elected by the Members' Assembly}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Council}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 租约与房屋部, en: Leases and Housing Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 争取平信徒家庭买下世代居住的房屋，把租约延长到九十九年。, en: Presses for lay families to buy the houses they have lived in for generations and for ninety-nine-year leases.}
+      - names: {zh: 教育与卫生部, en: Schools and Health Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为港口小镇的中学和诊所奔走。, en: Campaigns for a secondary school and a clinic in the harbour town.}
+      - names: {zh: 请愿部, en: Petitions Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_67s3fm  # 九火盟约会: the covenant of the Alatsina clans
+    organs:
+      - key: congress
+        names: {zh: 篝火大会, en: Gathering of the Fire}
+        size: delegates_small
+        term: 1
+        chosen: {zh: 各氏族和村社按习惯推举, en: Put forward by each clan and village by custom}
+        meets: {zh: 每年雨季开始时，在阿拉齐纳, en: Once a year when the rains begin, at Alatsina}
+        notes: {zh: 与祭祖仪式和赛牛会同时举行。, en: Held with the ancestral ceremony and the cattle races.}
+      - key: elders
+        names: {zh: 盟约长老会, en: Council of Sworn Elders}
+        size: 72
+        chosen: {zh: 九氏族议事会中在篝火旁宣誓守约的四十五名长老和二十七名女长老, en: The 45 elders and 27 women elders of the Council of the Nine Clans who have sworn by the fire}
+        meets: {zh: 遇重大问题时在篝火旁协商, en: By the fire, whenever a weighty question arises}
+        notes: {zh: 不设党纲和党章，按习惯法协商，直到九个氏族一致同意。, en: It has no programme or statutes; it talks things over under customary law until all nine clans agree.}
+        head: 'post:Convenor of the Council of Elders'
+      - key: executive
+        names: {zh: 九火会, en: Council of the Nine Fires}
+        size: 9
+        term: 1
+        chosen: {zh: 九个氏族各出一名长老, en: One elder from each of the nine clans}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 典礼司, en: Office of Rites}
+        title: {zh: 司仪, en: Master of Rites}
+        post: Master of Rites
+      - names: {zh: 协商记录处, en: Records of the Fire}
+        title: {zh: 记录官, en: Recorder}
+        post: Deputy Head
+        notes: {zh: 记录篝火旁的每一次协商。, en: Records every deliberation by the fire.}
+      - names: {zh: 氏族联络处, en: Clan Liaison Office}
+        title: {zh: 联络人, en: Liaison Officer}
+      - names: {zh: 发言人办公室, en: Spokesperson's Office}
+        title: {zh: 发言人, en: Spokesperson}
+        post: Spokesperson
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+      - names: {zh: 牧民与援助处, en: Herders and Aid Office}
+        title: {zh: 主管, en: Head}
+        notes: {zh: 战时组织牧民南迁，分配国际援助。, en: Organises the herders' move south in wartime and shares out international aid.}
+      - names: {zh: 难民营与流动学校处, en: Camps and Mobile Schools Office}
+        title: {zh: 主管, en: Head}
+      - names: {zh: 青年与传承处, en: Youth and Heritage Office}
+        title: {zh: 主管, en: Head}
+  - id: pty_6zmw02  # 青年火焰阵线: Alatsina's youth front
+    organs:
+      - key: congress
+        names: {zh: 青年大会, en: Youth Assembly}
+        size: delegates_small
+        term: 1
+        chosen: {zh: 由难民营和牧区的阵线小组选派, en: Sent by the Front's groups in the camps and the pastures}
+        meets: {zh: 每年一次，在伊特拉的牧区, en: Once a year, in the pastures of Itra}
+        notes: {zh: 年轻人骑着摩托车从各地赶来，在篝火旁摔牛、唱战歌。, en: Young people ride in on motorcycles to wrestle zebu and sing war songs by the fire.}
+      - key: committee
+        names: {zh: 召集人会议, en: Council of Conveners}
+        size: 27
+        term: 1
+        chosen: {zh: 九个氏族的阵线小组各选三人, en: Three from the Front's groups in each of the nine clans}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 1
+        chosen: {zh: 由召集人会议选举, en: Elected by the Council of Conveners}
+        meets: {zh: 每两周一次，在伊特拉, en: Fortnightly, in Itra}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 议事会工作部, en: Council Affairs Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Parliamentary Group
+        notes: {zh: 协调九氏族议事会里的十八名青年代表。, en: Coordinates the eighteen youth delegates in the Council of the Nine Clans.}
+      - names: {zh: 自卫队联络部, en: Defence Force Liaison Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为氏族自卫队送水送粮、传递消息。, en: Carries water, food and messages for the Clan Defence Force.}
+      - names: {zh: 营地与牧区联络部, en: Camps and Pastures Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 油印《火焰》，在难民营和自卫队营地里传阅。, en: Stencils The Flame and passes it round the camps and the defence force posts.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_p9rk68  # 流离者委员会: the camp residents outside Alatsina
+    organs:
+      - key: congress
+        names: {zh: 营地代表大会, en: Camps Assembly}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由各氏族在营地里的家庭代表选派, en: Sent by the family representatives of each clan in the camps}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 理事会, en: Council}
+        size: council
+        term: 2
+        chosen: {zh: 由营地代表大会选举, en: Elected by the Camps Assembly}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Council}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 人口登记处, en: Population Register Office}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+        notes: {zh: 登记营地每一户的牛群数目和原来的牧场。, en: Records every camp household's herd and former pasture.}
+      - names: {zh: 援助分发部, en: Aid Distribution Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 与国际援助机构一起分发粮食和饮水。, en: Hands out food and water with the international aid agencies.}
+      - names: {zh: 返乡与和谈部, en: Return and Talks Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 教育与卫生部, en: Schools and Health Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 管理营地的流动学校、诊所和水井。, en: Runs the camps' mobile schools, clinics and wells.}
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 营地联络部, en: Camps Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_hpzm9d  # 东海岸工团联合会: the communes' federation of workers' councils
+    organs:
+      - key: congress
+        names: {zh: 工团代表大会, en: Congress of Syndicates}
+        size: congress
+        term: 1
+        chosen: {zh: 由各工人议会选派，可被车间随时召回, en: Sent by the workers' councils and recallable by the shop floor at any time}
+        meets: {zh: 每年一次，在伊瓦洛的工人议会联合会会所, en: Once a year, in the House of the Workers' Councils in Ivalo}
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Council}
+        size: council
+        term: 1
+        chosen: {zh: 各工人议会各派一人，可随时召回, en: One from each workers' council, recallable at any time}
+        meets: {zh: 每月一次, en: Monthly}
+        head: second
+      - key: secretariat
+        names: {zh: 书记处, en: Secretariat}
+        size: 5
+        term: 1
+        chosen: {zh: 由工团代表大会选举，书记任期一年，期满回到车间, en: Elected by the Congress of Syndicates; secretaries serve one year and then go back to the shop floor}
+        meets: {zh: 每周一次, en: Weekly}
+        notes: {zh: 联合会不设主席，日常事务由书记处负责。, en: The Federation has no chair; day-to-day business falls to the secretariat.}
+        head: leader
+      - key: tribunal
+        names: {zh: 调解委员会, en: Mediation Panel}
+        size: tribunal
+        term: 1
+        chosen: {zh: 由工团代表大会抽签产生, en: Drawn by lot at the Congress of Syndicates}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 工人议会联络组, en: Workers' Councils Liaison Team}
+        title: {zh: 协调人, en: Coordinator}
+        post: Coordinator of the Local Groups
+      - names: {zh: 劳动券与交换组, en: Labour Vouchers and Exchange Team}
+        title: {zh: 协调人, en: Coordinator}
+        notes: {zh: 推动统一各公社的劳动券折算标准。, en: Presses for one labour-voucher rate across the communes.}
+      - names: {zh: 山路贸易组, en: Mountain Trade Team}
+        title: {zh: 协调人, en: Coordinator}
+        notes: {zh: 经洛哈瓦托和安博哈拉的山路，用布匹和木材换回机床和柴油。, en: Trades cloth and timber for machine tools and diesel over the mountain roads through Lohavato and Ambohara.}
+      - names: {zh: 沿海联络组, en: Coast Liaison Team}
+        title: {zh: 协调人, en: Coordinator}
+        notes: {zh: 设法联系困在被占沿海的会员，要求释放被关押的工人议会代表。, en: Tries to reach members trapped on the occupied coast and campaigns for the jailed council delegates.}
+      - names: {zh: 民兵联络组, en: Militia Liaison Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 政策工作组, en: Policy Working Groups}
+        title: {zh: 召集人, en: Convenor}
+        post: Convenor of the Policy Committee
+      - names: {zh: 传播组, en: Communications Team}
+        title: {zh: 协调人, en: Coordinator}
+        notes: {zh: 在伊瓦洛复刊《工人议会报》，刊登各车间大会的决议。, en: Has restarted the Workers' Council Paper in Ivalo, printing the resolutions of shop-floor meetings.}
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_syapgg  # 村社同盟: the inland village communes of Ivalo
+    organs:
+      - key: congress
+        names: {zh: 同盟大会, en: League Assembly}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由各村社的全体大会选派, en: Sent by each commune's general assembly}
+        meets: {zh: 每两年一次，在祖先墓地旁的议事棚, en: Every 2 years, in a meeting shed beside the ancestral tombs}
+      - key: committee
+        names: {zh: 召集人会议, en: Council of Conveners}
+        size: council
+        term: 2
+        chosen: {zh: 各村社的召集人当然成员，由他们轮流推举同盟召集人, en: The conveners of the communes by right, who choose the League's Convenor in turn}
+        meets: {zh: 每季度一次, en: Quarterly}
+        notes: {zh: 代表大会里的四十五名村社代表在这里协商后共同表态。, en: The forty-five village commune delegates in the Congress agree their common position here.}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由召集人会议选举, en: Elected by the Council of Conveners}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: second
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 代表大会工作部, en: Congress Affairs Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Parliamentary Group
+      - names: {zh: 比价与交换部, en: Exchange Rates Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 准备每季与工团联合会商定稻米、木薯和木材的比价。, en: Prepares each season's rates for rice, cassava and timber agreed with the Federation of Syndicates.}
+      - names: {zh: 土地部, en: Land Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 按各户人口重新分配耕地，商议把哪些坡地和林地分给难民村。, en: Oversees the reallotment of fields by household and the choice of hillsides and woods for the refugee villages.}
+      - names: {zh: 灌渠与用水部, en: Irrigation Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 雨林与墓地保护部, en: Forest and Tombs Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 保护断崖下的雨林和祖灵墓地，不让伐木公司进入村社土地。, en: Protects the rainforest below the escarpment and the ancestral tombs and keeps loggers off commune land.}
+      - names: {zh: 村社联络部, en: Communes Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_gc3rzq  # 自由公社纲领联盟: the 'organised' Platform in Ivalo
+    organs:
+      - key: congress
+        names: {zh: 成员大会, en: Members' Assembly}
+        size: all
+        term: 1
+        chosen: {zh: 全体成员均可出席和表决, en: Open to every member, each with a vote}
+        meets: {zh: 每年一次，在伊瓦洛, en: Once a year, in Ivalo}
+        head: 'post:Chair of the Members'' Assembly'
+      - key: committee
+        names: {zh: 协调委员会, en: Coordinating Council}
+        size: 15
+        term: 1
+        chosen: {zh: 由成员大会选举, en: Elected by the Members' Assembly}
+        meets: {zh: 每月一次, en: Monthly}
+        head: second
+      - key: secretariat
+        names: {zh: 书记处, en: Secretariat}
+        size: 5
+        term: 1
+        chosen: {zh: 由成员大会选举, en: Elected by the Members' Assembly}
+        meets: {zh: 每周一次，在伊瓦洛, en: Weekly, in Ivalo}
+        head: leader
+    departments:
+      - names: {zh: 政策工作组, en: Policy Working Groups}
+        title: {zh: 召集人, en: Convenor}
+        post: Convenor of the Policy Committee
+        notes: {zh: 为全体大会起草防卫纵队和经济计划委员会的提案。, en: Drafts the motions on defence columns and a planning committee for the general assembly.}
+      - names: {zh: 地方小组网络, en: Local Groups Network}
+        title: {zh: 协调人, en: Coordinator}
+        post: Coordinator of the Local Groups
+      - names: {zh: 传播组, en: Communications Team}
+        title: {zh: 协调人, en: Coordinator}
+      - names: {zh: 财务组, en: Finance Team}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_enj7t6  # 岛民联盟: Ambaro's islanders
+    organs:
+      - key: congress
+        names: {zh: 会员代表大会, en: Members' Assembly}
+        size: congress
+        term: 2
+        chosen: {zh: 由港区和各渔村的分会按会员人数选派, en: Sent by the harbour and fishing-village branches in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Council}
+        size: 21
+        term: 2
+        chosen: {zh: 由会员代表大会选举, en: Elected by the Members' Assembly}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Council}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 岛民理事会工作部, en: Islanders' Board Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为秘书长准备联盟在岛民理事会中的提案。, en: Prepares the League's motions on the Islanders' Board for the secretary.}
+      - names: {zh: 土地与排雷部, en: Land and Mine Clearance Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 催促清除非军事区的地雷，争取归还被营地和援助仓库占用的土地。, en: Presses for the demilitarised zone's mines to be cleared and the land under camps and aid warehouses returned.}
+      - names: {zh: 港区与渔村联络部, en: Harbour and Villages Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_p3kxp4  # 托管地劳工联合会: Ambaro's union federation
+    organs:
+      - key: congress
+        names: {zh: 会员代表大会, en: Delegate Conference}
+        size: congress
+        term: 2
+        chosen: {zh: 由各成员工会按会员人数选派, en: Sent by the member unions in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 执行委员会, en: Executive Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由会员代表大会选举，各成员工会至少一席, en: Elected by the Delegate Conference, with at least one seat for each member union}
+        meets: {zh: 每月一次, en: Monthly}
+        head: 'post:Chair of the National Executive Committee'
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 2
+        chosen: {zh: 由执行委员会选举, en: Elected by the Executive Committee}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+      - key: tribunal
+        names: {zh: 仲裁委员会, en: Arbitration Commission}
+        size: tribunal
+        term: 2
+        chosen: {zh: 由会员代表大会选举, en: Elected by the Delegate Conference}
+        meets: {zh: 按需召开, en: As needed}
+    departments:
+      - names: {zh: 集体谈判部, en: Collective Bargaining Department}
+        title: {zh: 主任, en: Director}
+        post: Deputy General Secretary
+        notes: {zh: 协助秘书长与援助机构和维和部队进行集体谈判。, en: Helps the secretary bargain collectively with the aid agencies and the peacekeepers.}
+      - names: {zh: 政策部, en: Policy Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Policy Committee
+      - names: {zh: 成员工会联络部, en: Member Unions Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 难民工人部, en: Refugee Workers' Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为在营地居住满三年的难民争取工作许可。, en: Campaigns for work permits for refugees with three years in the camps.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+        notes: {zh: 管理罢工基金。, en: Keeps the strike fund.}
+  - id: pty_pqj8wr  # 未降者同盟: banned garrison veterans, led from Katora
+    organs:
+      - key: command
+        names: {zh: 指挥委员会, en: Command Council}
+        size: 5
+        chosen: {zh: 由总指挥和围城时的守军老兵组成, en: The Commander and veterans of the siege garrison}
+        meets: {zh: 不定期在卡托拉召开, en: In Katora, at no fixed time}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 秘书长, en: Secretary-General}
+        post: Secretary-General
+        notes: {zh: 主持会务。, en: Runs the League's affairs.}
+      - names: {zh: 军事部, en: Military Department}
+        title: {zh: 指挥官, en: Commander}
+        post: Military Commander
+      - names: {zh: 宣传部, en: Information Department}
+        title: {zh: 主编, en: Editor}
+        name: {zh: 蒂亚维纳·拉奈沃松, en: Tiavina Ranaivoson}
+        notes: {zh: 在卡托拉编印《守军》，秘密带入安巴罗。, en: Edits and prints The Garrison in Katora and carries it into Ambaro in secret.}
+      - names: {zh: 后勤与筹款部, en: Logistics and Finance Department}
+        title: {zh: 主管, en: Head}
+        post: Head of Finance
+  - id: pty_z90c3q  # 宪政共和联盟: the caucus of the pre-Sundering deputies
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由议员团、流亡政府工作人员和各地侨居成员选派, en: Sent by the caucus, the staff of the government in exile and the members abroad}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 议员团, en: Caucus of Deputies}
+        size: 24
+        chosen: {zh: 大分裂前当选、仍然在世的临时国民议会议员当然成员, en: The members of the Provisional National Assembly elected before the Sundering and still living, by right}
+        meets: {zh: 议会开会期间每周一次, en: Weekly while the Assembly sits}
+        notes: {zh: 议员大多已年过六旬，每有一位去世，议员团就少一名成员。, en: Most of its deputies are over sixty, and each death leaves it one member fewer.}
+        head: 'post:Chair of the Parliamentary Group'
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国代表大会选举, en: Elected by the National Congress}
+        meets: {zh: 每周一次, en: Weekly}
+        head: second
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 党鞭办公室, en: Whip's Office}
+        title: {zh: 党鞭, en: Chief Whip}
+        post: Chief Whip
+      - names: {zh: 和谈与宪法部, en: Talks and Constitution Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为安巴罗和谈准备停火、战俘交换和联邦方案的文件。, en: Prepares the papers on a ceasefire, prisoner exchanges and a federation for the Ambaro talks.}
+      - names: {zh: 侨民联络部, en: Diaspora Liaison Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_0zbc52  # 海外拉诺瓦人联合会: the diaspora's federation
+    organs:
+      - key: congress
+        names: {zh: 代表大会, en: Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由各地分会按会员人数选派, en: Sent by the branches abroad in proportion to their members}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 分会会长会议, en: Council of Branch Heads}
+        size: council
+        term: 2
+        chosen: {zh: 各地分会的会长当然成员, en: The heads of the branches abroad, by right}
+        meets: {zh: 每年一次，在不同的侨民城市轮流举行, en: Once a year, in a different diaspora city each time}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the Congress}
+        meets: {zh: 每周一次，在安博哈拉的总部, en: Weekly, at the headquarters in Ambohara}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 选举部, en: Elections Department}
+        title: {zh: 主任, en: Director}
+        post: Campaign Director
+        notes: {zh: 每五年组织侨民议席改选的统一候选人名单。, en: Draws up the joint list for the diaspora seats every five years.}
+      - names: {zh: 募捐部, en: Fundraising Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Finance Committee
+        notes: {zh: 每年联合共和国日组织各地分会募捐，所得大多交给流亡政府。, en: Runs the branches' collections each Day of the United Republic, most of the money going to the government in exile.}
+      - names: {zh: 分会联络部, en: Branches Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 青年与语言部, en: Youth and Language Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为海外出生的第二代开设周末语言班，组织夏季回乡团。, en: Runs weekend language classes and summer trips home for the second generation.}
+      - names: {zh: 传播部, en: Communications Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_462jtr  # 归乡运动: the camps' movement
+    organs:
+      - key: congress
+        names: {zh: 营地代表大会, en: Camps Congress}
+        size: delegates_small
+        term: 2
+        chosen: {zh: 由萨马伊、阿拉齐纳、萨希利亚、贝洛瓦和安巴罗等地的营地委员会选派, en: Sent by the camp committees of Samay, Alatsina, Sahiliya, Belova, Ambaro and elsewhere}
+        meets: {zh: 每两年一次, en: Every 2 years}
+      - key: committee
+        names: {zh: 营地委员会联席会议, en: Joint Council of Camp Committees}
+        size: council
+        term: 2
+        chosen: {zh: 各营地委员会各派代表, en: Representatives of each camp committee}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: executive
+        term: 2
+        chosen: {zh: 由联席会议选举, en: Elected by the Joint Council}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 议会党团办公室, en: Assembly Group Office}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Parliamentary Group
+        notes: {zh: 协调十六名营地议员在临时国民议会中的投票。, en: Coordinates the votes of the sixteen camp deputies in the Provisional National Assembly.}
+      - names: {zh: 返乡与赔偿部, en: Return and Compensation Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 营地联络部, en: Camps Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+      - names: {zh: 学校与工作许可部, en: Schools and Work Permits Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 宣传部, en: Publicity Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 每年秋天组织营地的「钥匙游行」。, en: "Organises the camps' 'parade of keys' each autumn."}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_cmxc91  # 复礼社: the dynasty's union of academies
+    organs:
+      - key: congress
+        names: {zh: 春秋大会, en: Spring and Autumn Assembly}
+        size: delegates_small
+        term: 1
+        chosen: {zh: 各书院和社学的社员推举代表, en: Delegates put forward by the members of each academy and village school}
+        meets: {zh: 每年春秋两季，在承天书院, en: Twice a year, in spring and autumn, at the Chengtian Academy}
+        notes: {zh: 社员身穿青衿深衣，向太祖的牌位行礼后讲论经义。, en: "Members in the blue-collared scholar's robe bow to the founder's tablet before they discuss the classics."}
+      - key: elders
+        names: {zh: 山长会, en: Council of Academy Masters}
+        size: elders
+        chosen: {zh: 各书院的山长当然成员, en: The masters of the academies, by right}
+        meets: {zh: 每季度一次, en: Quarterly}
+        notes: {zh: 推举廷议中的十二名书院山长。, en: Puts forward the twelve academy masters of the Court Council.}
+        head: leader
+      - key: executive
+        names: {zh: 执事会, en: Board of Officers}
+        size: 7
+        chosen: {zh: 由社首从各书院的执事中延请, en: Invited by the head from the officers of the academies}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 社籍处, en: Registry}
+        title: {zh: 副山长, en: Deputy Master}
+        post: Deputy Master of the Academy
+        notes: {zh: 掌管社籍和各书院的往来文书。, en: Keeps the membership rolls and the correspondence between academies.}
+      - names: {zh: 司礼处, en: Office of Rites}
+        title: {zh: 司礼, en: Master of Rites}
+        post: Master of Rites
+      - names: {zh: 学监处, en: Proctor's Office}
+        title: {zh: 学监, en: Proctor}
+        post: Proctor
+      - names: {zh: 藏书处, en: Library}
+        title: {zh: 掌书, en: Keeper of the Books}
+        post: Keeper of the Books
+      - names: {zh: 讲会处, en: Lectures Office}
+        title: {zh: 讲席, en: Lecturer}
+        post: Lecturer
+      - names: {zh: 社学处, en: Village Schools Office}
+        title: {zh: 主管, en: Head}
+        notes: {zh: 推动每个里都设社学。, en: Presses for a school in every village.}
+      - names: {zh: 司库, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_mft94t  # 大衡立宪维新会: banned constitutionalists in Belova
+    organs:
+      - key: congress
+        names: {zh: 会员大会, en: Members' Meeting}
+        size: all
+        term: 2
+        chosen: {zh: 流亡海外的会员均可出席, en: Open to every member abroad}
+        meets: {zh: 每两年一次，在贝洛瓦, en: Every 2 years, in Belova}
+      - key: committee
+        names: {zh: 理事会, en: Council}
+        size: 15
+        term: 2
+        chosen: {zh: 由会员大会选举, en: Elected by the Members' Meeting}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: 7
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Council}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 编辑部, en: Editorial Office}
+        title: {zh: 主编, en: Editor}
+        name: {zh: 里沃·拉齐曼德雷西, en: Rivo Ratsimandresy}
+        notes: {zh: 主编《维新》月刊，由海上偷运回国。, en: Edits the monthly Reform, which is smuggled home by sea.}
+      - names: {zh: 国内联络部, en: Home Liaison Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 联系以诗社、文会为掩护的秘密读书会。, en: Keeps in touch with the secret reading circles that meet as poetry clubs and literary societies.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+        notes: {zh: 经费来自留学生和海商子弟的捐款。, en: Its money comes from students abroad and the children of sea merchants.}
+  - id: pty_pafnk1  # 大天使军团: the Legionary State's only organisation
+    organs:
+      - key: congress
+        names: {zh: 军团大会, en: Legion Congress}
+        size: congress
+        term: 5
+        chosen: {zh: 由各城市守夜团推举, en: Put forward by the city vigils}
+        meets: {zh: 每五年一次，在殉道者地宫前, en: Every 5 years, before the Crypt of the Martyrs}
+      - key: committee
+        names: {zh: 元老会, en: Council of Elders}
+        size: committee
+        term: 5
+        chosen: {zh: 由队长提名，军团大会鼓掌通过, en: Named by the Captain and approved by acclamation}
+        meets: {zh: 每年一次，在殉道者大殡日前后, en: Once a year, around the Great Funeral of the Martyrs}
+        head: leader
+      - key: secretariat
+        names: {zh: 书记处, en: Secretariat}
+        size: 9
+        term: 5
+        chosen: {zh: 由队长任命, en: Appointed by the Captain}
+        meets: {zh: 每周一次，在紫衫楼, en: Weekly, at the Violet House}
+        notes: {zh: 统领各城市守夜团和十人一组的「誓约小组」，紫衫楼里存放着每个军团员的誓词和「忠诚记录」。, en: "Directs the city vigils and the 'oath groups' of ten; the Violet House keeps every legionary's oath and 'record of loyalty'."}
+        head: second
+      - key: tribunal
+        names: {zh: 荣誉法庭, en: Court of Honour}
+        size: tribunal
+        chosen: {zh: 由队长任命, en: Appointed by the Captain}
+        meets: {zh: 常设，闭门审判, en: Permanent, sitting behind closed doors}
+        notes: {zh: 以「背誓罪」审判军团员和「无誓者」，可判处死刑。, en: "Tries legionaries and the 'unsworn' for 'oath-breaking', which carries the death penalty."}
+        head: 'post:Head of Security'
+    departments:
+      - names: {zh: 办公厅, en: General Office}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 誓约组织部, en: Oath Organisation Department}
+        title: {zh: 部长, en: Head}
+        post: Head of Organisation
+        notes: {zh: 主持入团者在殉道者地宫的烛光宣誓，颁发「亡名」。, en: "Holds the candlelit oath in the Crypt of the Martyrs and gives each new member a 'death name'."}
+      - names: {zh: 宣传部, en: Propaganda Department}
+        title: {zh: 部长, en: Head}
+        post: Head of Propaganda
+      - names: {zh: 紫衫卫队, en: Purple Shirt Guard}
+        title: {zh: 指挥官, en: Commander}
+        post: Commander of the Militia
+      - names: {zh: 殉道者葬仪处, en: Office of Martyrs' Funerals}
+        title: {zh: 主管, en: Head}
+        notes: {zh: 筹办军团员的国葬和每年殉道者大殡日的烛光游行。, en: Arranges legionaries' state funerals and the candlelit march of the Great Funeral of the Martyrs.}
+      - names: {zh: 荣誉劳动总署, en: Honour Labour Directorate}
+        title: {zh: 总监, en: Director}
+        notes: {zh: 安排每个成年人每年数周无偿的「荣誉劳动」。, en: "Allots every adult's weeks of unpaid 'honour labour' each year."}
+      - names: {zh: 合作社总社, en: Central Union of Legion Cooperatives}
+        title: {zh: 总管, en: Steward-General}
+        post: Steward-General, Central Union of Legion Cooperatives
+      - names: {zh: 青年部, en: Youth Department}
+        title: {zh: 部长, en: Head}
+        post: Head of the Youth Corps
+      - names: {zh: 对外联络部, en: External Liaison Department}
+        title: {zh: 部长, en: Head}
+        notes: {zh: 联络祖源轴心，向南方战争派出志愿军团。, en: Deals with the Origin Axis and sends the volunteer legions to the Southern War.}
+  - id: pty_xv398q  # 和解与自由运动: banned opposition, exiled in Ambohara
+    organs:
+      - key: congress
+        names: {zh: 全国代表大会, en: National Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由安博哈拉、邻国流亡社区和海外侨民的分会选派, en: Sent by the branches in Ambohara, the exile communities of neighbouring states and the diaspora}
+        meets: {zh: 每两年一次，在安博哈拉, en: Every 2 years, in Ambohara}
+      - key: committee
+        names: {zh: 全国委员会, en: National Council}
+        size: 21
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: executive
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the congress}
+        meets: {zh: 每周一次，在旧教区会所, en: Weekly, in the old parish hall}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 国内网络部, en: Home Network Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 联系以家庭祈祷会和渔民互助会为掩护的秘密网络。, en: Keeps in touch with the secret network behind family prayer groups and fishers' societies.}
+      - names: {zh: 证词与人权部, en: Testimony and Human Rights Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 救济与法律援助部, en: Relief and Legal Aid Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 为流亡者提供救济和法律帮助，这是运动最早的工作。, en: Gives exiles relief and legal help, the Movement's first work.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_ryqb04  # 白伞僧团: the national monastic order of the Dharma Wheel
+    organs:
+      - key: congress
+        names: {zh: 僧伽大会, en: Great Assembly of the Order}
+        size: delegates_small
+        term: 4
+        chosen: {zh: 各寺、各尼院的僧尼推选代表, en: Delegates chosen by the monks and nuns of each monastery and convent}
+        meets: {zh: 每四年一次，在雪伞大寺, en: Every 4 years, at the Great Monastery of the Snow Parasol}
+        notes: {zh: 推选大僧伽会议的僧众代表和尼众代表。, en: Chooses the monks' and nuns' delegates to the Great Sangha Council.}
+      - key: committee
+        names: {zh: 住持联席会, en: Joint Council of Abbots}
+        size: council
+        chosen: {zh: 各大寺住持和转世上师当然成员, en: The abbots of the great monasteries and the reincarnate teachers, by right}
+        meets: {zh: 每月一次, en: Monthly}
+        notes: {zh: 法王是僧团的最高精神领袖，日常事务由僧团首座主持。, en: The Dharma King is the Order's supreme spiritual head; its daily affairs are led by the Presiding Abbot.}
+        head: leader
+      - key: advisers
+        names: {zh: 戒律院, en: Chapter of Discipline}
+        size: small
+        chosen: {zh: 由住持联席会从戒腊最长的僧人中推举, en: Chosen by the Joint Council of Abbots from the most senior monks}
+        meets: {zh: 按需召开, en: As needed}
+        head: 'post:Master of Discipline'
+    departments:
+      - names: {zh: 僧籍与粮仓处, en: Rolls and Granaries Office}
+        title: {zh: 副首座, en: Deputy Head}
+        post: Deputy Head of the Sangha
+        notes: {zh: 掌管僧籍和各寺粮仓的账册，佃农每年要把收成的三分之一交进粮仓。, en: Keeps the monastic rolls and the granary ledgers; tenants pay a third of their harvest into the granaries each year.}
+      - names: {zh: 知事处, en: Stewardship Office}
+        title: {zh: 知事, en: Steward}
+        post: Steward
+      - names: {zh: 庄园与劳役处, en: Estates and Labour Dues Office}
+        title: {zh: 主管, en: Head}
+        notes: {zh: 管理寺田的租种、佃农的劳役和通行证。, en: Runs the tenancies of the monastery fields, the tenants' labour dues and the passes.}
+      - names: {zh: 经学处, en: Scriptures Office}
+        title: {zh: 经师, en: Master of Scriptures}
+        post: Master of Scriptures
+      - names: {zh: 库房, en: Stores}
+        title: {zh: 管库僧, en: Keeper of the Stores}
+        post: Keeper of the Stores
+      - names: {zh: 外务处, en: Outside Affairs Office}
+        title: {zh: 外务僧官, en: Officer for Outside Affairs}
+        post: Officer for Outside Affairs
+  - id: pty_by35q3  # 耕者同盟: the Dharma Wheel's opposition in exile in Samay
+    organs:
+      - key: congress
+        names: {zh: 全体大会, en: General Meeting}
+        size: all
+        term: 2
+        chosen: {zh: 全体成员均可出席和表决, en: Open to every member, each with a vote}
+        meets: {zh: 每两年一次，在萨马伊, en: Every 2 years, in Samay}
+      - key: committee
+        names: {zh: 中央委员会, en: Central Council}
+        size: 13
+        term: 2
+        chosen: {zh: 由全体大会选举, en: Elected by the General Meeting}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行局, en: Executive Bureau}
+        size: 7
+        term: 2
+        chosen: {zh: 由中央委员会选举, en: Elected by the Central Council}
+        meets: {zh: 每两周一次, en: Fortnightly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 编辑与广播部, en: Editorial and Broadcasting Department}
+        title: {zh: 主编, en: Editor}
+        name: {zh: 里沃·拉马蒙吉, en: Rivo Ramamonjy}
+        notes: {zh: 主编《耕者》月刊，开办短波广播。, en: Edits The Tiller monthly and runs the shortwave broadcasts.}
+      - names: {zh: 夜校联络部, en: Night Schools Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Liaison Officer for the Branches
+        notes: {zh: 联系佃农村庄里的秘密夜校和互助会。, en: Keeps in touch with the secret night schools and mutual aid groups in the tenant villages.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+        notes: {zh: 只接受侨民的捐款。, en: Takes money only from Ranovans abroad.}
+  - id: pty_40ex8f  # 四方村社头人会: the village headmen's petitioning society
+    organs:
+      - key: congress
+        names: {zh: 秋收聚会, en: Harvest Gathering}
+        size: delegates_small
+        term: 1
+        chosen: {zh: 各村社推举的头人, en: The headmen chosen by the village communities}
+        meets: {zh: 每年秋收后一次，在都城, en: Once a year after the harvest, in the capital}
+        notes: {zh: 在四方会议厅门外递交请愿绳，由结绳官当众宣读。, en: Hands in the petition cord at the doors of the Hall of the Four Quarters, where the cord-keepers read it out in public.}
+      - key: elders
+        names: {zh: 四方长老会, en: Council of Elders of the Four Quarters}
+        size: elders
+        chosen: {zh: 由东西南北四方各村社的长老推举, en: Put forward by the elders of the villages of each of the four quarters}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: 'post:Convenor of the Council of Elders'
+      - key: executive
+        names: {zh: 召集人会议, en: Conveners' Council}
+        size: 9
+        term: 1
+        chosen: {zh: 四方各推举两名头人，召集人主持, en: Two headmen from each quarter, under the convener}
+        meets: {zh: 每月一次, en: Monthly}
+        head: leader
+    departments:
+      - names: {zh: 请愿处, en: Petitions Office}
+        title: {zh: 主管, en: Head}
+        notes: {zh: 协助秘书长在秋收前把各村的请愿汇总成册。, en: Helps the secretary gather the villages' petitions into a register before each harvest.}
+      - names: {zh: 四方联络处, en: Four Quarters Liaison Office}
+        title: {zh: 主管, en: Head}
+        post: Deputy Head
+      - names: {zh: 驿路联络处, en: Relay Paths Office}
+        title: {zh: 主管, en: Head}
+        notes: {zh: 把《请愿绳》的抄本沿着山路一站一站传下去。, en: Sends the hand copies of The Petition Cord from post to post along the mountain paths.}
+      - names: {zh: 劳役事务处, en: Labour Service Office}
+        title: {zh: 主管, en: Head}
+      - names: {zh: 村学处, en: Village Schools Office}
+        title: {zh: 主管, en: Head}
+      - names: {zh: 财务处, en: Treasury}
+        title: {zh: 司库, en: Treasurer}
+        post: Treasurer
+  - id: pty_r0ydea  # 金日宪政同盟: the Sun God Realm's banned opposition in Belova
+    organs:
+      - key: congress
+        names: {zh: 会员代表大会, en: Members' Congress}
+        size: congress
+        term: 2
+        chosen: {zh: 由贝洛瓦、萨马伊和安巴罗的侨民分会选派, en: Sent by the emigrant branches in Belova, Samay and Ambaro}
+        meets: {zh: 每两年一次，在贝洛瓦, en: Every 2 years, in Belova}
+      - key: committee
+        names: {zh: 理事会, en: Council}
+        size: 15
+        term: 2
+        chosen: {zh: 由会员代表大会选举, en: Elected by the Members' Congress}
+        meets: {zh: 每季度一次, en: Quarterly}
+        head: leader
+      - key: executive
+        names: {zh: 执行委员会, en: Executive Board}
+        size: 7
+        term: 2
+        chosen: {zh: 由理事会选举, en: Elected by the Council}
+        meets: {zh: 每周一次, en: Weekly}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy Secretary-General
+      - names: {zh: 国内网络部, en: Home Network Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 联系以织布小组和驿站歇脚处为掩护的秘密网络。, en: Keeps in touch with the secret network behind weaving circles and relay-post resting places.}
+      - names: {zh: 广播与出版部, en: Broadcasting and Publications Department}
+        title: {zh: 主任, en: Director}
+      - names: {zh: 证词部, en: Testimony Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 向国际劳工机构和人权组织提交劳役者和金矿犯人的证词。, en: Brings the testimony of labour conscripts and mine convicts to international labour bodies and human rights groups.}
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
+  - id: pty_n028kf  # 齐马罗沃平等公民阵线: Tsimarovo's banned opposition in Vohimahy
+    organs:
+      - key: congress
+        names: {zh: 代表大会, en: Conference}
+        size: congress
+        term: 2
+        chosen: {zh: 由阿瓦拉齐、贝洛瓦和海外流亡社区的支部选派, en: Sent by the branches in the exile communities of Avaratsy, Belova and overseas}
+        meets: {zh: 每两年一次，在沃希马希, en: Every 2 years, in Vohimahy}
+      - key: committee
+        names: {zh: 全国执行委员会, en: National Executive Committee}
+        size: council
+        term: 2
+        chosen: {zh: 由代表大会选举, en: Elected by the Conference}
+        meets: {zh: 每月一次, en: Monthly}
+        head: 'post:Chair of the National Executive Committee'
+      - key: executive
+        names: {zh: 主席团, en: Presidium}
+        size: executive
+        term: 2
+        chosen: {zh: 由全国执行委员会选举, en: Elected by the National Executive Committee}
+        meets: {zh: 每周一次，在旧海员俱乐部, en: Weekly, in the old seamen's club}
+        head: leader
+    departments:
+      - names: {zh: 秘书处, en: Secretariat}
+        title: {zh: 主任, en: Director}
+        post: Deputy General Secretary
+      - names: {zh: 编辑部, en: Editorial Office}
+        title: {zh: 主编, en: Editor}
+        name: {zh: 哈贾·兰德里亚马纳纳, en: Haja Randriamanana}
+        notes: {zh: 主编《同一片土地》。, en: Edits One Land.}
+      - names: {zh: 国内网络部, en: Home Network Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 提前通知将被降级或迁走的家庭，用渔船把被追捕的人送往北方。, en: Warns families about to be downgraded or removed and takes the hunted north by fishing boat.}
+      - names: {zh: 广播部, en: Broadcasting Department}
+        title: {zh: 主任, en: Director}
+        notes: {zh: 每晚播出「伊拉希河之声」，念出拘押营里的人名。, en: Broadcasts the Voice of the Ilahy every night, reading out the names of people in the camps.}
+      - names: {zh: 工会联络部, en: Trade Union Liaison Department}
+        title: {zh: 主任, en: Director}
+        post: Chair of the Policy Committee
+      - names: {zh: 财务部, en: Finance Department}
+        title: {zh: 主任, en: Director}
+        post: Treasurer
