@@ -1,8 +1,9 @@
 # Flag design records (M201): arctic_summer_california. Each record carries the flag and its notes (they replace the
 # entity's own flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
 #
-# Arctic Ocean Territory (family tavrunaq): the horizon flag after the capital (night sky over ice or sea, a red thing
-# people made on the skyline); the stepped-diamond border of the Tavrulit flag for the old Tavrunaq settlements of the
+# Arctic Ocean Territory (family tavrunaq): the territorial pattern for the six directly governed cities (the territory
+# flag's night sky, polar star and aurora, the town's white device in the lower fly, ringed for towns founded before
+# 1900); the stepped-diamond border of the Tavrulit flag for the old Tavrunaq settlements of the
 # tundra and the river basin; geometric flags that keep a horizon for the data-centre town and the financial zone;
 # a free state's flag of its own. Colours: night blue, aurora green (a flat band, never a gradient), white, ice white, red.
 # Everlong Summer Islands (family ivuran): the old kingdom's flag (crimson over a second colour, a thin stripe, a disc
@@ -13,31 +14,33 @@
 flags:
   # ================================================================ Arctic Ocean Territory (div_hpmerr)
   - id: div_8besy9               # 努卡塔克市 Nuqattaaq, the capital
-    era: administrative
-    pattern: {zh: 地平线旗（天空在上、冰原在下，地平线上立一件本城之物）, en: "Horizon flag (sky above, ice below, a thing of the city on the skyline)"}
-    inherits: {from: div_hpmerr, element: colours}
-    flag: {layout: horizon, colors: ['#0B1A36', '#F4F8FB'], edge: fjord, charge: frame_drum, charge_color: '#C8102E', charge_in: horizon}
+    era: old
+    pattern: {zh: 领地旗式（领地旗的夜空、北极星和极光，右下角放本城标志）, en: "Territorial pattern (the territory flag's night sky, star and aurora, the town's device in the lower fly)"}
+    inherits: {from: div_hpmerr, element: aurora}
+    flag: {layout: aurora, colors: ['#0B1A36', '#5EF2C2', '#FFFFFF', '#FFFFFF'], charge: frame_drum, charge_color: '#FFFFFF'}
     elements:
-      - {part: sky, color: '#0B1A36', means: {zh: 极夜的天空，取自领地旗的夜空, en: "The sky of the polar night, from the territory flag"}, source: div_hpmerr}
-      - {part: ground, color: '#F4F8FB', means: {zh: 冰原；中间分开的两道岬角夹出城市起家的峡湾口, en: The ice; the two headlands parting in the middle frame the fjord mouth where the city began}, source: {zh: 峡湾口西岸的一处渔港}}
-      - {part: charge, charge: frame_drum, color: '#C8102E', means: {zh: 港口里的皮鼓，「极光在天上，鼓声在港里」；红色是人和人的作为, en: 'The drum in the harbour, "the aurora in the sky, the drum in the port"; red stands for people and what they make'}, source: {zh: 鼓声在港里}}
+      - {part: field, color: '#0B1A36', means: {zh: 极夜的天空，取自领地旗, en: "The sky of the polar night, from the territory flag"}, source: div_hpmerr}
+      - {part: aurora, color: '#5EF2C2', means: {zh: 领地旗的极光，从右上斜到左下, en: "The territory flag's aurora, sweeping from the upper fly to the lower hoist"}, source: div_hpmerr}
+      - {part: star, color: '#FFFFFF', means: {zh: 领地旗的北极星；直辖市才在旗上用它，表示由领地直接治理, en: "The territory flag's polar star; only the directly governed cities bear it, as the territory's own sign"}, source: div_hpmerr}
+      - {part: ring, color: '#FFFFFF', means: {zh: 徽章圈，1900 年前建城的老城才有, en: "A badge ring, borne only by towns founded before 1900"}, source: div_hpmerr}
+      - {part: charge, charge: frame_drum, color: '#FFFFFF', means: {zh: '港口里的皮鼓，「极光在天上，鼓声在港里」', en: 'The drum in the harbour: "the aurora in the sky, the drum in the port"'}, source: {zh: '鼓声在港里'}}
     notes:
-      zh: 上半是极夜的夜空，下半是白色冰原，冰原在中间分开，两道岬角夹出一个峡湾口，口上是一面红色皮鼓。努卡塔克最早是峡湾口西岸的一处渔港，老人常说「极光在天上，鼓声在港里」，天再黑，港口也有人气；红色按领地的规矩代表人和人的作为。北冰洋各市的地平线旗都以这面首府旗为范本。
-      en: 'The night sky of the polar night above and white ice below, parted in the middle where two headlands frame a fjord mouth, with a red drum over it. Nuqattaaq began as a fishing port on the west shore of the fjord mouth, and the old people say "the aurora in the sky, the drum in the port": however dark it gets, the harbour is alive. Red, by the territory''s rule, stands for people and what they make. The horizon flags of the Arctic cities all follow this flag of the capital.'
-
+      zh: '夜色的旗面，左上角是领地旗的白色北极星，一道极光绿的弧带从右上角斜到左下角，右下角是本城的白色皮鼓，外加一个白圈，这是 1900 年前建城的老城才有的徽章圈。北冰洋领地直辖的市都用这种领地旗式，只换右下角的标志；自治单位用自己的旗。努卡塔克是领地的首府，1640 年在峡湾口西岸起家，是领地最早的城市。'
+      en: 'A night-blue field with the territory flag''s white polar star in the upper hoist, an aurora-green band sweeping from the upper fly to the lower hoist, and the town''s white drum in the lower fly; a white ring round it marks a town founded before 1900, like a colony''s badge. Every city governed directly by the Arctic Ocean territory flies this territorial pattern and changes only the device; the self-governing units fly flags of their own. Nuqattaaq is the territory''s capital, founded in 1640 on the west shore of the fjord mouth, the territory''s oldest city.'
   - id: div_nbf1bw               # 萨尔瓦克市 Saarvaq
     era: old
-    pattern: {zh: 地平线旗（海上的地平线）, en: Horizon flag (a horizon at sea)}
-    inherits: {from: div_hpmerr, element: colours}
-    flag: {layout: horizon, colors: ['#0B1A36', '#F4F8FB', '#0B1A36'], edge: waves, charge: kayak, charge_color: '#C8102E', charge_in: horizon}
+    pattern: {zh: 领地旗式（领地旗的夜空、北极星和极光，右下角放本城标志）, en: "Territorial pattern (the territory flag's night sky, star and aurora, the town's device in the lower fly)"}
+    inherits: {from: div_hpmerr, element: aurora}
+    flag: {layout: aurora, colors: ['#0B1A36', '#5EF2C2', '#FFFFFF', '#FFFFFF'], charge: kayak, charge_color: '#FFFFFF'}
     elements:
-      - {part: sky, color: '#0B1A36', means: {zh: 极夜的天空；也是海面上的一道浪线, en: The sky of the polar night; also the wave line on the sea}, source: div_hpmerr}
-      - {part: sea, color: '#F4F8FB', means: {zh: 萨尔苏瓦峡湾口终年不冻的海, en: "The sea at the mouth of the Saarsuva fjord, open all year"}, source: {zh: 暖流让港口终年不冻}}
-      - {part: charge, charge: kayak, color: '#C8102E', means: {zh: 皮划艇，靠海吃饭的城市最早的出海方式；红色是人的作为, en: 'The kayak, the oldest way to sea for a city that lives off the sea; red is what people make'}, source: {zh: 靠海吃饭的传统一直没变}}
+      - {part: field, color: '#0B1A36', means: {zh: 极夜的天空，取自领地旗, en: "The sky of the polar night, from the territory flag"}, source: div_hpmerr}
+      - {part: aurora, color: '#5EF2C2', means: {zh: 领地旗的极光，从右上斜到左下, en: "The territory flag's aurora, sweeping from the upper fly to the lower hoist"}, source: div_hpmerr}
+      - {part: star, color: '#FFFFFF', means: {zh: 领地旗的北极星；直辖市才在旗上用它，表示由领地直接治理, en: "The territory flag's polar star; only the directly governed cities bear it, as the territory's own sign"}, source: div_hpmerr}
+      - {part: ring, color: '#FFFFFF', means: {zh: 徽章圈，1900 年前建城的老城才有, en: "A badge ring, borne only by towns founded before 1900"}, source: div_hpmerr}
+      - {part: charge, charge: kayak, color: '#FFFFFF', means: {zh: '皮划艇，靠海吃饭的城市最早的出海方式', en: 'The kayak, the oldest way to sea for a city that lives off the sea'}, source: {zh: '靠海吃饭的传统一直没变'}}
     notes:
-      zh: 上半是极夜的夜空，下半是白色的海面，海面翻起一道道波浪，浪线上划着一只红色皮划艇。萨尔瓦克从萨尔苏瓦峡湾口的渔港发展起来，靠海吃饭的传统一直没变，皮划艇是塔夫鲁纳克人最古老的出海方式，红色是人和人的作为。每年夏天的皮划艇节，划手们都以这面旗为终点线。
-      en: The night sky above and the white sea below, rising in waves, with a red kayak on the wave line. Saarvaq grew from the fishing port at the mouth of the Saarsuva fjord and still lives off the sea; the kayak is the oldest Tavrunaq way to sea, and red stands for people and what they make. Every summer the paddlers of the kayak festival race to this flag as their finishing line.
-
+      zh: '夜色的旗面，左上角是领地旗的白色北极星，一道极光绿的弧带从右上角斜到左下角，右下角是本城的白色皮划艇，外加一个白圈，这是 1900 年前建城的老城才有的徽章圈。北冰洋领地直辖的市都用这种领地旗式，只换右下角的标志；自治单位用自己的旗。萨尔瓦克 1690 年建港，是领地第二老的城市，至今靠海吃饭。'
+      en: 'A night-blue field with the territory flag''s white polar star in the upper hoist, an aurora-green band sweeping from the upper fly to the lower hoist, and the town''s white kayak in the lower fly; a white ring round it marks a town founded before 1900, like a colony''s badge. Every city governed directly by the Arctic Ocean territory flies this territorial pattern and changes only the device; the self-governing units fly flags of their own. Saarvaq was founded as a harbour in 1690, the territory''s second-oldest city, and still lives off the sea.'
   - id: div_8c2skk               # 塔夫鲁利特原住民自治区 Tavrulit Indigenous Autonomous Region
     era: old
     pattern: {zh: 民族旗（旗杆一侧的民族纹样滚边）, en: A people's national flag with a patterned border at the hoist}
@@ -70,31 +73,30 @@ flags:
 
   - id: div_dfmj5f               # 乌库拉克市 Ukkulaaq
     era: middle
-    pattern: {zh: 地平线旗（山脊上的炉火）, en: Horizon flag (a furnace fire on the ridge)}
-    inherits: {from: div_hpmerr, element: colours}
-    flag: {layout: horizon, colors: ['#0B1A36', '#F4F8FB'], edge: ridge, charge: flame, charge_color: '#C8102E', charge_in: horizon}
+    pattern: {zh: 领地旗式（领地旗的夜空、北极星和极光，右下角放本城标志）, en: "Territorial pattern (the territory flag's night sky, star and aurora, the town's device in the lower fly)"}
+    inherits: {from: div_hpmerr, element: aurora}
+    flag: {layout: aurora, colors: ['#0B1A36', '#5EF2C2', '#FFFFFF'], charge: flame, charge_color: '#FFFFFF'}
     elements:
-      - {part: sky, color: '#0B1A36', means: {zh: 极夜的天空, en: The sky of the polar night}, source: div_hpmerr}
-      - {part: ground, color: '#F4F8FB', means: {zh: 峡湾两岸积雪的岩山, en: The snow-covered rock hills on both sides of the fjord}, source: {zh: 长约 57 公里的乌库苏瓦峡湾口}}
-      - {part: charge, charge: flame, color: '#C8102E', means: {zh: 基萨尔维克冶炼厂的炉火，地平线上的人造之物画成红色, en: The furnace of the Kisarvik smelter; what people made on the skyline is red}, source: {zh: 远远望见冶炼厂的光，就知道离家不远了}}
+      - {part: field, color: '#0B1A36', means: {zh: 极夜的天空，取自领地旗, en: "The sky of the polar night, from the territory flag"}, source: div_hpmerr}
+      - {part: aurora, color: '#5EF2C2', means: {zh: 领地旗的极光，从右上斜到左下, en: "The territory flag's aurora, sweeping from the upper fly to the lower hoist"}, source: div_hpmerr}
+      - {part: star, color: '#FFFFFF', means: {zh: 领地旗的北极星；直辖市才在旗上用它，表示由领地直接治理, en: "The territory flag's polar star; only the directly governed cities bear it, as the territory's own sign"}, source: div_hpmerr}
+      - {part: charge, charge: flame, color: '#FFFFFF', means: {zh: '基萨尔维克冶炼厂的炉火', en: 'The furnace of the Kisarvik smelter'}, source: {zh: '远远望见冶炼厂的光，就知道离家不远了'}}
     notes:
-      zh: 极夜的夜空下是一道白色的山脊，山脊上升起一团红色火焰。火焰是基萨尔维克冶炼厂冶炼内陆镍矿的炉火，按领地的规矩，地平线上的人造之物画成红色；山脊是峡湾两岸积雪的岩山。乌库拉克是一座按班次过日子的城市，人们说，极夜里远远望见冶炼厂的光，就知道离家不远了。
-      en: A white ridge under the night sky of the polar night, with a red flame rising from it. The flame is the furnace of the Kisarvik smelter, which smelts the nickel of the interior; by the territory's rule, what people made on the skyline is drawn in red. The ridge is the snowy rock on both sides of the fjord. Ukkulaaq lives by its shifts, and people say that when you see the smelter's light from far off in the polar night, you know you are nearly home.
-
+      zh: '夜色的旗面，左上角是领地旗的白色北极星，一道极光绿的弧带从右上角斜到左下角，右下角是本城的白色炉火。北冰洋领地直辖的市都用这种领地旗式，只换右下角的标志；自治单位用自己的旗。乌库拉克 1931 年随冶炼厂兴起，市民说远远望见炉火就知道离家不远了。'
+      en: 'A night-blue field with the territory flag''s white polar star in the upper hoist, an aurora-green band sweeping from the upper fly to the lower hoist, and the town''s white flame in the lower fly. Every city governed directly by the Arctic Ocean territory flies this territorial pattern and changes only the device; the self-governing units fly flags of their own. Ukkulaaq grew up round the smelter from 1931; its people say that seeing the furnace glow from afar means home is near.'
   - id: div_djze5f               # 考尔尼克市 Qaurniq
     era: middle
-    pattern: {zh: 地平线旗的变体（上方一道天空，下方是土地）, en: A variant of the horizon flag (a band of sky over the land)}
-    inherits: {from: div_hpmerr, element: colours}
-    flag: {layout: chief, colors: ['#F4F8FB', '#0B1A36', '#5EF2C2'], charge: mining, charge_color: '#C8102E', charge_in: ground}
+    pattern: {zh: 领地旗式（领地旗的夜空、北极星和极光，右下角放本城标志）, en: "Territorial pattern (the territory flag's night sky, star and aurora, the town's device in the lower fly)"}
+    inherits: {from: div_hpmerr, element: aurora}
+    flag: {layout: aurora, colors: ['#0B1A36', '#5EF2C2', '#FFFFFF'], charge: mining, charge_color: '#FFFFFF'}
     elements:
-      - {part: field, color: '#F4F8FB', means: {zh: 冰原，也是伊卢克萨特盐湖的盐壳, en: 'The ice, and the salt crust of the Iluksat salt lake'}, source: {zh: 从伊卢考湖的盐湖卤水中提锂}}
-      - {part: chief, color: '#0B1A36', means: {zh: 极夜的天空, en: The sky of the polar night}, source: div_hpmerr}
-      - {part: line, color: '#5EF2C2', means: {zh: 极光，市旗按领地规矩平涂成一道绿线, en: 'The aurora, a flat green line, as the territory''s rule asks of city flags'}, source: div_hpmerr}
-      - {part: charge, charge: mining, color: '#C8102E', means: {zh: 交叉的锤镐，露天钻石矿、镍矿和提锂厂的矿工, en: 'Crossed hammer and pick: the miners of the open-pit diamond mine, the nickel mine and the lithium works'}, source: {zh: 市民管市旗叫「矿工的旗」}}
+      - {part: field, color: '#0B1A36', means: {zh: 极夜的天空，取自领地旗, en: "The sky of the polar night, from the territory flag"}, source: div_hpmerr}
+      - {part: aurora, color: '#5EF2C2', means: {zh: 领地旗的极光，从右上斜到左下, en: "The territory flag's aurora, sweeping from the upper fly to the lower hoist"}, source: div_hpmerr}
+      - {part: star, color: '#FFFFFF', means: {zh: 领地旗的北极星；直辖市才在旗上用它，表示由领地直接治理, en: "The territory flag's polar star; only the directly governed cities bear it, as the territory's own sign"}, source: div_hpmerr}
+      - {part: charge, charge: mining, color: '#FFFFFF', means: {zh: '交叉的锤镐，露天钻石矿、镍矿和提锂厂的矿工', en: 'Crossed hammer and pick: the miners of the open-pit diamond mine, the nickel mine and the lithium works'}, source: {zh: '市民管市旗叫「矿工的旗」'}}
     notes:
-      zh: 白色旗面上方是一道夜色的天空，天空下缘镶一条绿色极光，白地上一对交叉的红色锤镐。白色是冰原，也是伊卢克萨特盐湖的盐壳；绿线是平涂成一条的极光；锤镐是露天钻石矿、镍矿和提锂厂的矿工，红色是人的作为。考尔尼克的第二产业占经济一半以上，市民把这面旗叫作「矿工的旗」。
-      en: A band of night sky across the top of a white field, edged below with a green line of aurora, and a red crossed hammer and pick on the white. White is the ice and the salt crust of the Iluksat salt lake; the green line is the aurora laid flat; the hammer and pick are the miners of the open-pit diamond and nickel mines and the lithium works, red for what people make. Industry is more than half of Qaurniq's economy, and its people call this "the miners' flag".
-
+      zh: '夜色的旗面，左上角是领地旗的白色北极星，一道极光绿的弧带从右上角斜到左下角，右下角是本城的白色锤镐。北冰洋领地直辖的市都用这种领地旗式，只换右下角的标志；自治单位用自己的旗。考尔尼克 1972 年因矿设市，第二产业占经济一半以上，市民把这面旗叫作「矿工的旗」。'
+      en: 'A night-blue field with the territory flag''s white polar star in the upper hoist, an aurora-green band sweeping from the upper fly to the lower hoist, and the town''s white hammer and pick in the lower fly. Every city governed directly by the Arctic Ocean territory flies this territorial pattern and changes only the device; the self-governing units fly flags of their own. Qaurniq became a city for its mines in 1972; industry is more than half its economy, and its people call this "the miners'' flag".'
   - id: div_d48kz7               # 西尔米瓦克自由邦 Free State of Sirmivak
     era: middle
     pattern: {zh: 自治政体自己的旗（锯齿分界的两色旗）, en: A self-governing body's own flag (two colours parted by an indented line)}
@@ -111,31 +113,30 @@ flags:
 
   - id: div_eqzm0n               # 乌维克萨克市 Uviqsaaq
     era: middle
-    pattern: {zh: 地平线旗的变体（海上的群岛）, en: A variant of the horizon flag (islands on the sea)}
-    inherits: {from: div_hpmerr, element: colours}
-    flag: {layout: base_wave, colors: ['#0B1A36', '#F4F8FB', '#0B1A36'], charge: isles, charge_color: '#F4F8FB'}
+    pattern: {zh: 领地旗式（领地旗的夜空、北极星和极光，右下角放本城标志）, en: "Territorial pattern (the territory flag's night sky, star and aurora, the town's device in the lower fly)"}
+    inherits: {from: div_hpmerr, element: aurora}
+    flag: {layout: aurora, colors: ['#0B1A36', '#5EF2C2', '#FFFFFF'], charge: isles, charge_color: '#FFFFFF'}
     elements:
-      - {part: sky, color: '#0B1A36', means: {zh: 极夜的天空；也是海浪之间的深水, en: The sky of the polar night; also the deep water between the waves}, source: div_hpmerr}
-      - {part: waves, color: '#F4F8FB', means: {zh: 远海的海浪，群岛对外只靠的海路, en: 'The waves of the open sea, the sea road that is the islands'' only way out'}, source: {zh: 我们的高速公路是航线和海路}}
-      - {part: charge, charge: isles, color: '#F4F8FB', means: {zh: 乌库乌维特群岛；海岛与冰原同色，都是这片土地, en: 'The Ukkuuvit islands, in the colour of the ice: the land itself'}, source: {zh: 全市都在乌库乌维特群岛上}}
+      - {part: field, color: '#0B1A36', means: {zh: 极夜的天空，取自领地旗, en: "The sky of the polar night, from the territory flag"}, source: div_hpmerr}
+      - {part: aurora, color: '#5EF2C2', means: {zh: 领地旗的极光，从右上斜到左下, en: "The territory flag's aurora, sweeping from the upper fly to the lower hoist"}, source: div_hpmerr}
+      - {part: star, color: '#FFFFFF', means: {zh: 领地旗的北极星；直辖市才在旗上用它，表示由领地直接治理, en: "The territory flag's polar star; only the directly governed cities bear it, as the territory's own sign"}, source: div_hpmerr}
+      - {part: charge, charge: isles, color: '#FFFFFF', means: {zh: '乌库乌维特群岛，全市都在这片群岛上', en: 'The Ukkuuvit islands, on which the whole city stands'}, source: {zh: '全市都在乌库乌维特群岛上'}}
     notes:
-      zh: 夜色天空下，白色的海浪翻起两道，浪上浮着白色的海岛。全市都在乌库乌维特群岛上，没有通往大陆的公路，本地人说「我们的高速公路是航线和海路」；海岛和冰原同色，都是这片土地，海浪是补给船和渔船往来的海路。风暴一来，船和飞机都停，岛上的人就等。
-      en: White waves rising twice under the night sky, with white islands floating on them. The whole city is on the Ukkuuvit islands, with no road to the mainland; "our motorways are the air routes and the sea lanes," people say. The islands share the colour of the ice, the land itself, and the waves are the sea road of the supply ships and fishing boats. When a storm comes, ships and planes stop, and the islands wait.
-
+      zh: '夜色的旗面，左上角是领地旗的白色北极星，一道极光绿的弧带从右上角斜到左下角，右下角是本城的白色群岛。北冰洋领地直辖的市都用这种领地旗式，只换右下角的标志；自治单位用自己的旗。乌维克萨克 1961 年设市，全市都在乌库乌维特群岛上，对外只靠海路。'
+      en: 'A night-blue field with the territory flag''s white polar star in the upper hoist, an aurora-green band sweeping from the upper fly to the lower hoist, and the town''s white islands in the lower fly. Every city governed directly by the Arctic Ocean territory flies this territorial pattern and changes only the device; the self-governing units fly flags of their own. Uviqsaaq became a city in 1961; it lies wholly on the Ukkuuvit islands and reaches the world only by sea.'
   - id: div_aggzhy               # 图利瓦克市 Tullivaq
     era: new
-    pattern: {zh: 现代几何旗（三道横条，保留地平线）, en: "Modern geometric flag (three bands, keeping a horizon)"}
-    inherits: {from: div_hpmerr, element: colours}
-    flag: {layout: bands, colors: ['#0B1A36', '#5EF2C2', '#F4F8FB'], ratio: [5, 1, 4], charge: snowflake, charge_color: '#FFFFFF', charge_band: 0}
+    pattern: {zh: 领地旗式（领地旗的夜空、北极星和极光，右下角放本城标志）, en: "Territorial pattern (the territory flag's night sky, star and aurora, the town's device in the lower fly)"}
+    inherits: {from: div_hpmerr, element: aurora}
+    flag: {layout: aurora, colors: ['#0B1A36', '#5EF2C2', '#FFFFFF'], charge: snowflake, charge_color: '#FFFFFF'}
     elements:
-      - {part: upper band, color: '#0B1A36', means: {zh: 八十多天极夜的天空, en: The sky of more than eighty days of polar night}, source: {zh: 每年有八十多天极夜}}
-      - {part: middle band, color: '#5EF2C2', means: {zh: 极光，平涂成地平线上的一道细条, en: 'The aurora, laid flat as a thin band on the horizon'}, source: div_hpmerr}
-      - {part: lower band, color: '#F4F8FB', means: {zh: 冰原，这片土地, en: 'The ice, the land itself'}, source: div_hpmerr}
-      - {part: charge, charge: snowflake, color: '#FFFFFF', means: {zh: 冷，让数据中心不必另外制冷的极地冷空气, en: 'Cold: the polar air that cools the data centres'}, source: {zh: 市名里的 tulli 在塔夫鲁纳克语里是「冷」}}
+      - {part: field, color: '#0B1A36', means: {zh: 极夜的天空，取自领地旗, en: "The sky of the polar night, from the territory flag"}, source: div_hpmerr}
+      - {part: aurora, color: '#5EF2C2', means: {zh: 领地旗的极光，从右上斜到左下, en: "The territory flag's aurora, sweeping from the upper fly to the lower hoist"}, source: div_hpmerr}
+      - {part: star, color: '#FFFFFF', means: {zh: 领地旗的北极星；直辖市才在旗上用它，表示由领地直接治理, en: "The territory flag's polar star; only the directly governed cities bear it, as the territory's own sign"}, source: div_hpmerr}
+      - {part: charge, charge: snowflake, color: '#FFFFFF', means: {zh: '冷，让数据中心不必另外制冷的极地冷空气', en: 'Cold: the polar air that cools the data centres'}, source: {zh: '市名里的 tulli 在塔夫鲁纳克语里是「冷」'}}
     notes:
-      zh: 三道横条，上为夜色，中为一道细窄的绿色极光，下为白色冰原，夜空里一枚白色雪花。图利瓦克是数据中心与算力的新城，按领地的规矩用几何旗，但保留了一道地平线；市名里的 tulli 就是「冷」，雪花是让数据中心不必另外制冷的极地冷空气，余热再送进全市的游泳馆和温室。市内每一座机房里都挂着这面旗。
-      en: Three bands, night above, a narrow green band of aurora, and white ice below, with a white snowflake in the night sky. Tullivaq is the territory's new town of data centres and computing; by the territory's rule it flies a geometric flag but keeps a horizon. Its name comes from tulli, "cold", and the snowflake is the polar air that cools the data centres, whose waste heat then warms the city's pools and greenhouses. The flag hangs in every server room in the city.
-
+      zh: '夜色的旗面，左上角是领地旗的白色北极星，一道极光绿的弧带从右上角斜到左下角，右下角是本城的白色雪花。北冰洋领地直辖的市都用这种领地旗式，只换右下角的标志；自治单位用自己的旗。图利瓦克 1994 年建成，是领地最年轻的直辖市，靠极地冷空气给数据中心降温。'
+      en: 'A night-blue field with the territory flag''s white polar star in the upper hoist, an aurora-green band sweeping from the upper fly to the lower hoist, and the town''s white snowflake in the lower fly. Every city governed directly by the Arctic Ocean territory flies this territorial pattern and changes only the device; the self-governing units fly flags of their own. Tullivaq was built in 1994, the youngest of the territory''s directly governed cities, its data centres cooled by the polar air.'
   - id: div_p808br               # 帕卢尔尼克金融特区 Pallurniq Financial Zone
     era: new
     pattern: {zh: 现代几何旗（标志式，保留地平线）, en: "Modern geometric flag (logo-like, keeping a horizon)"}

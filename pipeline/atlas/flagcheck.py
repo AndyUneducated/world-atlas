@@ -44,13 +44,14 @@ SHOWS = {
     "border": {"border", "bordure_disc", "banner"},
     "triangle": {"hoist", "triangle_stars", "pall", "serrated_hoist"},
     "shield": {"shield", "tricolour_arms", "bicolour_arms", "lozengy"},
+    "aurora": {"aurora"},
 }
 # the colour each layout draws its charge on: index into colors, or "badge" layouts' own fields
 CHARGE_ON = {
     "ensign": 1, "bordure_disc": 1, "rings": -1, "badge": 1, "split_disc": None, "lozenge": 2, "offset_disc": 1,
     "per_saltire": 2, "quarterly_cross": 3, "paly": 2, "tricolour_arms": 3, "shield": 2, "bicolour_arms": 2,
     "lozengy": 2, "canton": 1, "stripes": 2, "canton_stars": 2, "sun_canton": None, "hoist": 0, "triangle_stars": 0,
-    "serrated_hoist": 0, "pale": 1, "spanish_fess": 1, "wide_center": 1, "chief_stars": 0, "soviet_stripe": 0,
+    "serrated_hoist": 0, "pale": 1, "spanish_fess": 1, "wide_center": 1, "chief_stars": 0, "soviet_stripe": 0, "aurora": 0,
 }
 def charge_ground(f: dict, on: int) -> str:
     """The colour the charge is painted on, following the layout functions in src/lib/cityFlags.tsx."""

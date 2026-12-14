@@ -28,7 +28,7 @@
  */
 import type { ReactNode } from "react";
 import { CHARGES } from "./charges";
-import { FLAGS } from "./flags";
+import { FLAGS, star } from "./flags";
 import { NATION_FLAGS } from "./nationFlags";
 import type { CityFlagSpec, Entity } from "./types";
 
@@ -75,6 +75,7 @@ export const FLAG_LAYOUTS = [
   "swoosh",
   "split_disc",
   "arc",
+  "aurora",
   "soviet_stripe",
   "lozenge",
   "pale",
@@ -1087,6 +1088,22 @@ function splitDisc(c: Ctx) {
   );
 }
 
+/** The Arctic Ocean's territorial pattern: the night sky of the territory flag, its four-pointed star in the upper hoist
+ * and its aurora sweeping from the upper fly down to the lower hoist, the town's charge in the lower fly; a fourth colour
+ * rings the charge (the oldest towns, like a colony's badge). */
+function aurora(c: Ctx) {
+  const [field, band, starCol = "#fff", ring] = c.spec.colors;
+  return (
+    <>
+      <rect width={W} height={H} fill={field} />
+      <path d="M0 31C19 27 37 16 60 2V10C38 22 21 34 0 39Z" fill={band} />
+      <path d={star(11, 10, 4, 6.2, 1.6)} fill={starCol} />
+      {ring && <circle cx="47.5" cy="31" r="7.4" fill="none" stroke={ring} strokeWidth="1.5" />}
+      {c.spec.charge && charge(c, ring ? 47.5 : 45, ring ? 31 : 29, ring ? 9.5 : 14)}
+    </>
+  );
+}
+
 /** A logo flag: a rising arc (half a ring) from the foot with the charge inside it, a line beneath. */
 function arc(c: Ctx) {
   const [field, ring, line] = c.spec.colors;
@@ -1462,6 +1479,7 @@ const LAYOUTS: Record<(typeof FLAG_LAYOUTS)[number], (c: Ctx) => ReactNode> = {
   swoosh,
   split_disc: splitDisc,
   arc,
+  aurora,
   soviet_stripe: sovietStripe,
   lozenge,
   pale,
