@@ -1,12 +1,13 @@
 /**
- * City flags, drawn on the same 60×40 (3:2) box as the territory flags. A city describes its flag in its
- * division YAML as a layout, its tinctures and a charge; the pipeline checks the names against this file
- * and src/lib/charges.tsx. Layouts follow the families of the territories' settlement layers:
+ * City flags, drawn on the same 60×40 (3:2) box as the territory flags. A flag is a layout, its tinctures and a
+ * charge; it comes from the design records in world/registry/flags/*.yaml (M201), which replace an entity's own `flag`,
+ * and pipeline/atlas/flagcheck.py checks them against this file and src/lib/charges.tsx. The same specs serve
+ * provinces, parties and organisations. Layouts follow the families of the territories' settlement layers:
  *
  * - ensign: the territory flag in the canton and a white badge in the fly (cities a territory founded,
  *   colonial ports and forts);
  * - banner: a banner of arms, one charge on a plain or divided field (the Norse towns);
- * - horizon: sky over ice or sea with a charge on the skyline (the Arctic cities);
+ * - horizon: sky over ice or sea with a charge on the skyline (the Arctic financial zone, parties, organisations);
  * - border: a Tavrunaq patterned band at the hoist (Tavrunaq towns in every territory);
  * - ivuran: two bands parted by a stripe, with a disc in the middle (the old kingdom's towns);
  * - sun_canton: the territory's rising sun in the canton (the new industrial cities of the south);
@@ -25,6 +26,9 @@
  *   (a Land's colours and arms), paly, lozengy, bend_sinister, per_saltire, triangle_stars, canton_stars, cross_canton
  *   (an old town's arms in the canton of its territory's cross), base_wave, chief_stars, offset_disc, serrated_hoist,
  *   quarterly_cross.
+ *
+ * Added after M201: aurora (the Arctic territory flag's night sky, pole star and aurora, the town's device in the lower
+ * fly, ringed for towns founded before 1900), for the six cities the territory governs directly.
  */
 import type { ReactNode } from "react";
 import { CHARGES } from "./charges";

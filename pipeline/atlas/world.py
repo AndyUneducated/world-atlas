@@ -539,7 +539,8 @@ class World:
 
     def _state_errors(self, d: dict) -> list[str]:
         """What every state gives, the same for China, the United States, the nations of Ranova and the
-        government in exile: its card block, colour, flag, capital, ISO 3166-1 code, people, land and traits,
+        government in exile: its card block, colour, flag, capital, codes (ISO 3166-1 for China and the United States, the World Geographic
+        Code for the rest), people, land and traits,
         and its climate in words where the map draws none of its cities; what it marks not applicable (na:)
         it leaves out."""
         out = self._nation_errors(d)

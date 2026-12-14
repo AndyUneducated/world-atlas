@@ -1014,7 +1014,7 @@ export function LegislatureSection({
   );
 }
 
-/** A city's politics: the mayor, and the council with its speaker. */
+/** A city's or province's politics: the mayor or governor, and the council with its speaker. */
 export function CouncilSection({
   data,
   entity,

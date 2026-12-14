@@ -3,7 +3,8 @@ structure (M195–M197). Run last in politics.annotate, so that every name drawn
 adding it renames no one.
 
 A party's organs (its congress, committees and control bodies) and its departments come from its type's template
-(PARTY_ORGANS, PARTY_DEPARTMENTS) unless politics.yaml gives the party its own (`organs:`, `departments:`). An organ's
+(PARTY_ORGANS, PARTY_DEPARTMENTS) unless world/party-structure/*.yaml gives the party its own
+(`organs:`, `departments:`; merged into politics by World._merge_structure). An organ's
 size is scaled to the party's membership; a department's head is the holder of the matching post the party already
 has (组织部部长 …) or is drawn. The posts the departments take are left out of the leadership list, so nobody is shown
 twice."""

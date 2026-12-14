@@ -1,9 +1,11 @@
-"""Card text against the build (M143): `verify.py` runs these three on the merged entities.
+"""Card text against the build (M143): `verify.py` runs these five on the merged entities.
 
 - text records: 世界 / 领地 / 全岛 最长 / 最短 / 最快 claims in a route's text still hold
 - route structures: the structure a route's text calls its longest is the one the build has, at the length it
   gives, and the number of river crossings it gives is the built one
+- names: a name is short and has no full stop
 - zh and en: the figures in a card's Chinese and English text are the same figures
+- site sizes: a size a place's card quotes is the size it is drawn at
 
 The numbers the build gives are those of the Linux build that CI deploys (M141)."""
 from __future__ import annotations

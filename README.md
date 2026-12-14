@@ -45,7 +45,7 @@ figures on the route cards are computed over the whole map.
 | Path | Contents |
 |:--|:--|
 | `world/planet.yaml` | Planet and coordinate reference system |
-| `world/registry/` | Countries (ISO 3166-1) and Ranova's blocs |
+| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
 | `world/divisions/` | Administrative divisions: territory, cities, districts |
 | `world/features/` | Natural features: mountain ranges, rivers, lakes, coastal landforms (bays, fjords, capes, straits, islands, river mouths), peaks, passes and glaciers |
 | `world/transport/` | Numbered routes (expressways, highways, cross-territory `G-XTR-…`), intercity railways and engineering standards |
@@ -53,6 +53,7 @@ figures on the route cards are computed over the whole map.
 | `world/generator/` | Layout parameters: coastline, terrain, city anchors, seeds |
 | `world/names/` | Stems and suffixes for generated street names |
 | `world/climate.yaml`, `economy.yaml`, `politics.yaml` | Climate, economy and population, and election models |
+| `world/party-structure/` | Each party's and organisation's organs, departments and officeholders |
 | `pipeline/` | Python generator |
 | `src/` | Web app |
 
@@ -105,7 +106,21 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   a numeric code from its capital's zone and its serial there (`130501`), and from them its
   calling code (`+130501`) and domain (`.kas`). Divisions extend their parent's code two digits
   a level (`VAN-01`, `VAN-01-03`), every city has a city code (`VAN SVT`). China and the
-  United States keep their real ISO codes.
+  United States keep their real ISO codes. Licence plate prefixes follow each state's own rule
+  (`world/registry/plates.yaml`): usually two letters for a territory, province or city and one
+  character for the town below, but some states use three, one or none.
+- **Politics.** A legislature has one or more chambers, each with how it is chosen (elected,
+  delegated by member units, appointed, hereditary, by lot, by sector) and its powers; delegated
+  chambers take their seats from the units' governing parties. Vania's and Kastria's provinces have
+  governments and assemblies of their own. Institutions are stored under plain names (领地议会) and
+  shown with their place outside their own card. Parties carry organs, departments, the offices
+  their people hold and the party international they belong to.
+- **Flags.** Every flag below a state (cities, provinces, parties, organisations) has a design
+  record in `world/registry/flags/` that gives its era, pattern, what it inherits and what each
+  colour and charge means; the record replaces the entity's own `flag` and `flag_notes`.
+  `world/registry/flag-system.yaml` holds each state's palette and rules for its cities, after the
+  research in [`docs/flags-research.md`](docs/flags-research.md). Card text tells a flag's use and
+  story, not its look.
 - **Regions.** Each territory has one generator file, `world/generator/<region>.yaml`
   (`cn-nv`, `cn-vk`, `cn-ao`, `cn-es`, `us-ca`, `ranova`, `vedra`); its natural features live in `world/features/<region>-*.yaml` and are
   only matched and used for street names inside that region.
@@ -187,6 +202,10 @@ They also need matplotlib: `pip install -r pipeline/requirements-tools.txt`.
 | `names.py save <file>` / `names.py diff <a> <b>` | Snapshot and compare the generated station and route names around a naming change |
 | `replace.py <edits.yaml> [--dry]` | A batch of exact text replacements, applied all or nothing |
 
+Flags have two tools of their own: `python pipeline/flagcheck.py [id …]` runs the ten flag checks without a build,
+and `python pipeline/flagpreview.py <group>` writes one design-record file for the flag sheet at
+`http://localhost:5173/flags.html?c=records&f=<group>`.
+
 New entities take an ID from `python pipeline/new_id.py <prefix> [count]` (for example
 `rte`, `poi`), which mints IDs not yet in use. `npm run fonts` re-downloads the Latin label
 glyphs into `public/fonts/`; CJK labels are drawn from local fonts and need none.
@@ -195,7 +214,9 @@ The build fails if two territories' land overlaps. `python pipeline/verify.py` t
 output against invariants that earlier bugs broke (highlights on the drawn line, unbroken routes,
 route numbers without gaps, route shapes that do not double back, government buildings in every
 territory, label glyphs, model consistency, file sizes the browser and GitHub Pages accept, and no
-build warnings: sites that overlap, ports off the coast, places outside every town); CI
+build warnings: sites that overlap, ports off the coast, places outside every town), and the newer rules: the
+flag checks, every chamber with its building and its seats, licence plates, wonders that are still the world's
+first, and every state, city, organisation and natural feature reachable in the explore list. CI
 runs it after every build and deploys only if it passes. Pushing to `main` runs the pipeline and
 deploys to GitHub Pages through `.github/workflows/deploy.yml`; CI keeps `.cache` between
 runs, so only the regions that changed are rebuilt.
@@ -209,7 +230,7 @@ GeoJSON, but `buildings.geojson` is now larger than a browser can parse in one p
 
 The design rules, both the owner's and those made without an explicit instruction, are recorded in
 [`DECISIONS.md`](DECISIONS.md); each region's setting is in [`docs/regions/`](docs/regions/), and
-milestones before the latest ten are in [`docs/roadmap-archive.md`](docs/roadmap-archive.md).
+older milestones are in [`docs/roadmap-archive.md`](docs/roadmap-archive.md).
 
 ## License
 

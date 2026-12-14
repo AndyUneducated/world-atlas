@@ -123,7 +123,8 @@ export interface Entity {
   segments?: RouteSegment[];
   /** #RRGGBB; set on cities, used for map tint and card accents. */
   color?: string;
-  /** Territories: a design in lib/flags.tsx; cities: a layout from lib/cityFlags.tsx and its tinctures. */
+  /** Territories: a design in lib/flags.tsx; states: one in lib/nationFlags.tsx; cities, provinces, parties and
+   * organisations: a layout from lib/cityFlags.tsx and its tinctures. */
   flag?: string | CityFlagSpec;
   /** What the flag's colours and charges stand for. */
   flag_notes?: { zh: string; en: string };
@@ -165,7 +166,8 @@ export interface Entity {
   climate_notes?: { zh: string; en: string };
   /** Territories: the parliament, the government it formed and the territory's officeholders. */
   legislature?: Legislature;
-  /** Cities: the council, its speaker and the mayor; in a nation without elections, the body it appoints. */
+  /** Cities and provinces (Vania, Kastria): the council, its speaker and the mayor or governor; in a nation without
+   * elections, the body it appoints. */
   council?: Council | AppointedCouncil;
   /** Districts: how the district voted in the territorial election. */
   election?: { turnout: number; vote: { id: string; vote: number }[] };
@@ -221,7 +223,7 @@ export interface Entity {
   backers?: string[];
   /** Its vote at home over the last elections, oldest first, percent. */
   trend?: number[];
-  /** Seats held in each territorial parliament and city council. */
+  /** Seats held in each territorial parliament, provincial assembly and city council. */
   /** upper: the second chamber of an elected legislature; chamber: the index of a further chamber (chambers:). */
   seats?: { at: string; seats: number; of: number; upper?: boolean; chamber?: number }[];
   /** Nations: the card's facts. */
