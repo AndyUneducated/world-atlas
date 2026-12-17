@@ -508,7 +508,8 @@ def _cabinet(model: dict, tid: str, won: dict[str, int], gov: list[str], parties
     own field."""
     mins = model["ministries"]
     rng = _rng("cabinet:" + tid)
-    experts = sorted((m for m in mins if rng.random() < m.get("nonpartisan", 0)), key=lambda m: -m["nonpartisan"])[:MAX_EXPERTS]
+    cap = model["legislatures"][tid].get("experts", MAX_EXPERTS)  # a legislature may allow fewer (experts: 0, a one-party cabinet)
+    experts = sorted((m for m in mins if rng.random() < m.get("nonpartisan", 0)), key=lambda m: -m["nonpartisan"])[:cap]
     while True:
         out = {p: 0 for p in gov}
         picks = []
