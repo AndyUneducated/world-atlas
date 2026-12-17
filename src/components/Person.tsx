@@ -65,8 +65,8 @@ export function Portrait({ entity, accent, width = 72 }: { entity: Entity; accen
   const height = Math.round((width * 4) / 3);
   if (entity.portrait) {
     const src = `${BASE_URL}${entity.portrait}`;
-    // large: the picture's own 3:4 at up to 576 wide, fitted inside the window
-    const big = Math.min(576, window.innerWidth - 48, ((window.innerHeight - 96) * 3) / 4);
+    // large: the picture's own 768×1024 at most, fitted inside the window (the card shows the same file, scaled down)
+    const big = Math.min(768, window.innerWidth - 48, ((window.innerHeight - 96) * 3) / 4);
     return (
       <>
         <button onClick={() => setOpen(true)} className="shrink-0 cursor-zoom-in transition-transform duration-200 hover:scale-[1.03]" aria-label={t("enlarge", lang)}>

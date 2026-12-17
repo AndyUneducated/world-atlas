@@ -6,7 +6,7 @@
 A prompt is the fixed house style, the person's age and sex, the look of their state (world/people/looks.yaml) or,
 for someone born abroad, the ethnicity on their card, and the dress of their role (military, clergy, judge, monarch
 or civilian). The seed comes from the person's id, so a portrait is redrawn the same. Masters (768×1024 PNG) stay in
-the generator's folder, outside the repository; the site gets public/portraits/<id>.webp (384×512), which the build
+the generator's folder, outside the repository; the site gets public/portraits/<id>.webp at the same 768×1024 (one file for the card and the large view), which the build
 links on the card. The generator lives in $PORTRAIT_GEN (default ~/.portrait-gen: a venv with mflux, and batch.py)."""
 from __future__ import annotations
 
