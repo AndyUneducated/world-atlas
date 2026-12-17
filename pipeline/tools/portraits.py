@@ -27,9 +27,7 @@ from atlas.world import World  # noqa: E402
 
 GEN = Path(os.environ.get("PORTRAIT_GEN", Path.home() / ".portrait-gen"))
 WEB = ROOT / "public" / "portraits"
-STYLE = ("Official portrait painting, realistic painted style like a retouched photograph painted over in oils, "
-         "head and shoulders, three-quarter view facing slightly left, soft directional light from the left, "
-         "muted desaturated colours, subtle film grain, plain dark grey-green background with a soft vignette. ")
+LOOKS = ROOT / "world" / "people" / "looks.yaml"  # the house style (_style) and each state's look and dress
 JUDGES = ("judge", "chief_justice")
 BROAD = {"east asian", "white", "black", "latina", "latino", "han chinese", "chinese"}
 
@@ -60,7 +58,7 @@ def prompt(card: dict, roles: list[dict], looks: dict) -> str:
     faith = ((card.get("religion") or {}).get("en") or "").lower()
     if ("muslim" in faith or "islam" in faith) and "turban" not in wear and "cap" not in wear and "headscarf" not in wear:
         wear += ", a small embroidered round cap" if sex == "man" else ", a neat headscarf"
-    return f"{STYLE}The sitter: a {age}-year-old {sex}, {look}{own_look}, wearing {wear}, calm composed expression."
+    return f"{looks['_style']} The sitter: a {age}-year-old {sex}, {look}{own_look}, wearing {wear}, calm composed expression."
 
 
 def seed(pid: str) -> int:
@@ -68,7 +66,7 @@ def seed(pid: str) -> int:
 
 
 def jobs(world: World, only: set[str], state: str | None) -> list[dict]:
-    looks = yaml.safe_load((ROOT / "world" / "people" / "looks.yaml").read_text(encoding="utf-8")) or {}
+    looks = yaml.safe_load(LOOKS.read_text(encoding="utf-8")) or {}
     ents = json.loads((ROOT / "public" / "data" / "entities.json").read_text(encoding="utf-8"))
     reg = {p["id"]: p for p in world.people}
     roles = P.roles(ents)

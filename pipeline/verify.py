@@ -982,7 +982,7 @@ def check_chambers(ents: dict) -> dict[str, list[str]]:
         n = e.get("nation") or {}
         leg = e.get("legislature") or {}
         bodies = [leg, leg.get("upper") or {}, *leg.get("chambers", []), n.get("legislature") or {}, *(n.get("legislature") or {}).get("chambers", []),
-                  n.get("executive") or {}, e.get("council") or {}]
+                  (e.get("government") or {}).get("executive") or {}, e.get("council") or {}]
         places = {x for x in (e["names"]["zh"], (e.get("short_names") or {}).get("zh")) if x}
         for b in bodies:
             z = (b.get("names") or {}).get("zh")

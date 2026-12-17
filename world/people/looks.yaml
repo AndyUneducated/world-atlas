@@ -1,7 +1,9 @@
-# Portrait prompt fragments for the local image model (realistic official
-# portraits, head and shoulders, oil-painted, muted). A script builds each
-# prompt as "<age>-year-old <man|woman>, <look>, <dress for their role>".
-# Source: docs/people-research.md, section 五、头像外观.
+# Portraits (M216): the single source of what the local image model is told. `_style` is the house style every prompt
+# starts with; then, per state or territory (by id), how its people look and what they wear in each role.
+# pipeline/tools/portraits.py builds each prompt as "<style> The sitter: a <age>-year-old <man|woman>, <look>[, the
+# card's own look], wearing <dress for their role>[, headwear for their faith], calm composed expression."
+# docs/people-research.md (五、头像外观) explains the reasoning in Chinese and points here for the wording.
+_style: "Official portrait painting, realistic painted style like a retouched photograph painted over in oils, head and shoulders, three-quarter view facing slightly left, soft directional light from the left, muted desaturated colours, subtle film grain, plain dark grey-green background with a soft vignette."
 
 # ---------------------------------------------------------------- Ranova
 

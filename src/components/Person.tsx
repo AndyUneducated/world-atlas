@@ -5,6 +5,7 @@ import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
 import { Rows, Section } from "./CardParts";
 import { Lightbox } from "./Lightbox";
+import { linkPattern, NOW } from "../lib/people";
 
 /** A person's name wherever a card shows one (M205): a link to their card where they have one. */
 export function PersonName({ name, lang, className = "text-ink", plain }: { name: Localized; lang: Lang; className?: string; plain?: boolean }) {
@@ -33,14 +34,13 @@ export function PersonList({ names, lang }: { names: Localized[]; lang: Lang }) 
   );
 }
 
-const TOKEN = /\[\[([a-z]+_[0-9a-z]{6}|country:[A-Z]{2})\]\]/g;
 
 /** Card text with each [[id]] written as that place's, party's or organisation's name, a link to its card. */
 export function LinkedText({ text, data, lang }: { text: string; data: AtlasData; lang: Lang }) {
   const select = useAtlas((s) => s.select);
   const out: ReactNode[] = [];
   let last = 0;
-  for (const m of text.matchAll(TOKEN)) {
+  for (const m of text.matchAll(linkPattern())) {
     out.push(text.slice(last, m.index));
     const e = data.entities[m[1]];
     out.push(
@@ -92,7 +92,6 @@ const ymd = (date: string, lang: Lang) => {
   const [y, m, d] = date.split("-").map(Number);
   return lang === "zh" ? `${y} 年 ${m} 月 ${d} 日` : new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 };
-const NOW = 2026; // the world's present year, as pipeline/atlas/people.py
 
 /** A person's card (M205), the same parts in the same order for everyone; a part they have nothing for is left out. */
 export function PersonSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {

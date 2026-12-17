@@ -1,8 +1,13 @@
 """People (M203–): the person registry and the people the built cards name."""
 from __future__ import annotations
 
+import datetime
+import json
+import re
+from pathlib import Path
 
-PLACEHOLDER = __import__("re").compile(r"^(Unknown|Not publicly|None named|Identity |On the Dharma King)")  # a withheld name or a rule, not a person
+
+PLACEHOLDER = re.compile(r"^(Unknown|Not publicly|None named|Identity |On the Dharma King)")  # a withheld name or a rule, not a person
 
 
 def named_people(entities: dict, every_zh: dict[str, set[str]] | None = None) -> dict[str, dict]:
@@ -70,9 +75,9 @@ def registry_errors(registry: list[dict], entities: dict) -> list[str]:
 # provinces, party leaders and the heads of organisations and party internationals. Mayors, party officers and an
 # organisation's other officers keep their names on the cards they serve on, with no card of their own.
 CARD_ROLES = [
-    (r"^nation\.head$", "head"), (r"^nation\.executive\.head$", "head"), (r"^government\.executive\.head$", "head"),
+    (r"^nation\.head$", "head"), (r"^government\.executive\.head$", "head"),
     (r"^legislature\.head$", "head"), (r"^legislature\.governor$", "head"),
-    (r"^nation\.executive\.deputy$", "deputy"), (r"^government\.executive\.deputy$", "deputy"), (r"^legislature\.deputy$", "deputy"),
+    (r"^government\.executive\.deputy$", "deputy"), (r"^legislature\.deputy$", "deputy"),
     (r"^nation\.heir$", "heir"), (r"^nation\.predecessors\[\]$", "former"),
     (r"^government\.executive\.ministers\[\]$", "minister"), (r"^legislature\.ministers\[\]$", "minister"),
     (r"^government\.judiciary$", "chief_justice"), (r"^legislature\.court$", "chief_justice"),
@@ -83,14 +88,14 @@ CARD_ROLES = [
     (r"^council\.head$", "unit_head"),  # only a province's (a city's council head is its mayor)
     (r"^leader$", "party_leader"), (r"^head$", "org_head"),
 ]
-ROLE_ORDER = ["head", "deputy", "heir", "former", "speaker", "opposition", "minister", "chief_justice", "judge", "office",
-              "unit_head", "party_leader", "org_head"]
+# shared with the site: src/lib/people-rules.json
+RULES = json.loads((Path(__file__).resolve().parents[2] / "src" / "lib" / "people-rules.json").read_text(encoding="utf-8"))
+ROLE_ORDER = RULES["role_order"]
 
 
 def roles(entities: dict) -> dict[str, list[dict]]:
     """Each person's roles on the built cards, by English name: where (at), the role, its title as that card gives it
     (a minister's is the ministry's name), the party it names and whether the role gives a card."""
-    import re
     pats = [(re.compile(p), r) for p, r in CARD_ROLES]
     out: dict[str, list[dict]] = {}
 
@@ -104,7 +109,7 @@ def roles(entities: dict) -> dict[str, list[dict]]:
             role = None
         if role not in (None, "party_leader", "org_head") and e.get("kind") != "division":
             role = None
-        if __import__("re").search(r"·.+(和|与).+·", n["zh"]):  # two co-chairs under one name: no card for a pair
+        if re.search(r"·.+(和|与).+·", n["zh"]):  # two co-chairs under one name: no card for a pair
             role = None
         title = (x or {}).get("ministry") or (x or {}).get("title") or {}
         if e.get("kind") == "party" and path == "leader":
@@ -135,10 +140,10 @@ def in_scope(person_roles: list[dict]) -> bool:
     return any(r["role"] for r in person_roles)
 
 
-NOW = 2026  # the world's present year (DECISIONS, 2026-12-16)
+NOW = RULES["now"]  # the world's present year (DECISIONS, 2026-12-16)
 DATE = r"\d{4}(?:\.(?:0[1-9]|1[0-2]))?"
-WHEN = __import__("re").compile(rf"^({DATE})(?:–({DATE}|今))?$")
-TOKEN = __import__("re").compile(r"\[\[([a-z]+_[0-9a-z]{6}|country:[A-Z]{2})\]\]")
+WHEN = re.compile(rf"^({DATE})(?:–({DATE}|今))?$")
+TOKEN = re.compile(RULES["link"])
 LANG_PAIR = ("zh", "en")
 MILITARY = ("司令", "参谋长", "元帅", "将军", "指挥官", "总指挥", "卫队长", "统帅")
 
@@ -150,7 +155,6 @@ def render(text: str, entities: dict, lang: str) -> str:
 
 def _day(x) -> bool:
     """A YYYY-MM-DD that is a real day."""
-    import datetime
     try:
         return isinstance(x, str) and len(x) == 10 and bool(datetime.date.fromisoformat(x))
     except ValueError:
@@ -207,7 +211,7 @@ def _date_errors(card: dict, born: dict, entities: dict, say) -> list[str]:
             say(f"career[{i}] {c['when']}: aged {a - by}")
     for i, p in enumerate(card.get("posts") or []):
         since = str(p.get("since", ""))
-        if not __import__("re").match(rf"^{DATE}$", since) or not by + 18 <= _year(since) <= last:
+        if not re.match(rf"^{DATE}$", since) or not by + 18 <= _year(since) <= last:
             say(f"posts[{i}].since is YYYY or YYYY.MM, from age 18")
     return []
 
@@ -283,7 +287,7 @@ REGISTERED: set[str] = set()  # every registered person: a card may link one who
 
 CARD_KEYS = ("id", "state", "monarch", "local", "sex", "born", "died", "ethnicity", "language", "religion", "rank", "clergy",
              "titles", "posts", "career", "party", "faction", "notes", "honours", "look")
-PORTRAITS = __import__("pathlib").Path(__file__).resolve().parents[2] / "public" / "portraits"
+PORTRAITS = Path(__file__).resolve().parents[2] / "public" / "portraits"
 
 
 def annotate(world, entities: dict) -> list[str]:

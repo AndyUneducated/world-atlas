@@ -15,7 +15,9 @@ territories, among them North Viking Island (北维京岛领地) and the Viking 
 (维京群岛领地); the US state of California; and Ranova (拉诺瓦岛), a tropical island
 about 1,500 km south-east of California shared by 30 nations in three blocs, and claimed
 whole by the United Republic it once was, now a government in exile; and Vedra (维德拉岛), an
-island of some 570,000 km² north-east of Ranova shared by seven states.
+island of some 570,000 km² north-east of Ranova shared by seven states. Every place, route, party and
+organisation has a card, and so do 1,430 officeholders (heads of state and government, ministers, judges, state
+officers, party leaders and others), each with a career from birth and a portrait drawn by a local image model.
 
 Live site: https://andyuneducated.github.io/world-atlas/
 
@@ -54,7 +56,8 @@ figures on the route cards are computed over the whole map.
 | `world/names/` | Stems and suffixes for generated street names |
 | `world/climate.yaml`, `economy.yaml`, `politics.yaml` | Climate, economy and population, and election models |
 | `world/party-structure/` | Each party's and organisation's organs, departments and officeholders |
-| `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name; person cards (`cards/*.yaml`); each state's rules for titles and honours (`honours.yaml`) |
+| `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name; person cards (`cards/*.yaml`, one file per state); each state's rules for titles and honours (`honours.yaml`); what the portrait model is told (`looks.yaml`: the house style and each state's look and dress) |
+| `public/portraits/` | One portrait per person card, `<id>.webp` at 768×1024, drawn locally (see Portraits below) and committed |
 | `pipeline/` | Python generator |
 | `src/` | Web app |
 
@@ -121,8 +124,12 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   all with the same parts in the same order: born, posts held now, career from birth, party, life and
   honours; rank, clerical rank and titles only where they apply. Card text links a place, party or
   organisation as `[[id]]`; every card that names a person with a card links to it. The build checks
-  dates, ages, birthplaces, that every office the cards give a person is among their posts, and each
-  state's rules for titles and honours (`world/people/honours.yaml`).
+  dates, ages, birthplaces, that every office the cards give a person is among their posts, each
+  state's rules for titles and honours (`world/people/honours.yaml`), and that everyone in scope has
+  a card. A part a card has nothing for is left out: the site shows a section only when the card fills it.
+  The rules the site and the build share (the world's present year, 2026; the order of a person's roles;
+  the `[[id]]` link pattern) are in one file, `src/lib/people-rules.json`. The portrait at the top of a
+  person's card, like the flag at the top of a place's, opens large on a click.
 - **Flags.** Every flag below a state (cities, provinces, parties, organisations) has a design
   record in `world/registry/flags/` that gives its era, pattern, what it inherits and what each
   colour and charge means; the record replaces the entity's own `flag` and `flag_notes`.
@@ -209,7 +216,8 @@ They also need matplotlib: `pip install -r pipeline/requirements-tools.txt`.
 | `elections.py [territory] [--districts]` | Rerun the elections with the current sources: seats, cabinet, mayors, councils |
 | `names.py save <file>` / `names.py diff <a> <b>` | Snapshot and compare the generated station and route names around a naming change |
 | `replace.py <edits.yaml> [--dry]` | A batch of exact text replacements, applied all or nothing |
-| `people.py freeze` / `people.py check` / `people.py brief <state>` | Register everyone the last build drew or named who is not in `world/people/registry.yaml` yet; the build then takes their names from there, so nothing added later renames anyone |
+| `people.py freeze` / `people.py check` / `people.py brief <state>` / `people.py lint <cards.yaml …>` | Register everyone the last build drew or named who is not in `world/people/registry.yaml` yet (the build then takes their names from there, so nothing added later renames anyone); a state's people in scope with their roles, places and parties, for writing cards; check card files without building |
+| `portraits.py prompts [id …]` / `portraits.py make [--state <id>] [id …]` | Print each person's portrait prompt; draw the missing portraits with the local image model |
 
 Flags have two tools of their own: `python pipeline/flagcheck.py [id …]` runs the ten flag checks without a build,
 and `python pipeline/flagpreview.py <group>` writes one design-record file for the flag sheet at
@@ -236,6 +244,13 @@ with [tippecanoe](https://github.com/felt/tippecanoe), and the site reads them t
 CI always builds the archive. Without tippecanoe a local build loads the same layers as
 GeoJSON, but `buildings.geojson` is now larger than a browser can parse in one piece (about
 512 MB), so a local preview of the whole map needs tippecanoe.
+
+Portraits are drawn on the owner's machine, not in CI: `pipeline/tools/portraits.py make` builds each prompt from
+the card (age, sex, the card's own `look`, the dress of the person's role and headwear for their faith) and the state's
+entry in `world/people/looks.yaml`, takes the seed from the person's id, and runs Z-Image-Turbo through
+[mflux](https://github.com/filipstrand/mflux) from a separate environment, `$PORTRAIT_GEN` (default `~/.portrait-gen`:
+a venv with mflux and its `batch.py`). The 768×1024 PNG originals stay there; the site gets the same size as WebP in
+`public/portraits/`, one file for the card and the enlarged view, loaded only when a card is opened.
 
 The design rules, both the owner's and those made without an explicit instruction, are recorded in
 [`DECISIONS.md`](DECISIONS.md); each region's setting is in [`docs/regions/`](docs/regions/), and

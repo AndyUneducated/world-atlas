@@ -21,6 +21,7 @@ import {
   type StringKey,
 } from "../lib/i18n";
 import EXPLORE from "../lib/explore-groups.json";
+import { roleRank } from "../lib/people";
 import { SearchIndex } from "../lib/search";
 import { ROAD_NETWORKS } from "../lib/style";
 import { hasShield } from "../lib/shields";
@@ -518,11 +519,7 @@ export function SearchBox() {
       ),
     );
     // M205: people under their state, in the order of their highest role (leaders first)
-    const ROLE_ORDER = ["head", "deputy", "heir", "former", "speaker", "opposition", "minister", "chief_justice", "judge", "office", "unit_head", "party_leader", "org_head"];
-    const roleRank = (e: Entity) => {
-      const i = ROLE_ORDER.indexOf(e.roles?.[0]?.role ?? "");
-      return i < 0 ? ROLE_ORDER.length : i;
-    };
+    const rank = (e: Entity) => roleRank(e.roles?.[0]?.role);
     const persons = Object.values(data.entities).filter((e) => e.kind === "person" && inScope(e));
     const byState = new Map<string, Entity[]>();
     for (const e of persons) byState.set(e.state ?? "", [...(byState.get(e.state ?? "") ?? []), e]);
@@ -532,7 +529,7 @@ export function SearchBox() {
         sub(
           sid,
           data.entities[sid] ? shortName(data.entities[sid], lang) : "",
-          list.sort((a, b) => roleRank(a) - roleRank(b) || displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")),
+          list.sort((a, b) => rank(a) - rank(b) || displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")),
           (e) => e.roles?.[0]?.title?.[lang],
         ),
       );

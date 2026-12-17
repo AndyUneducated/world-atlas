@@ -1124,6 +1124,12 @@ def annotate(world: World, entities: dict) -> None:
     partyorg.offices_held(entities, parties)
     partyorg.internationals(world, entities, parties)
     partyorg.organizations(model, entities, people, _langs)
+    # a state's executive and court as its card block writes them are inputs: the built, named ones are under government
+    for nid in world.divisions:
+        n = entities.get(nid, {}).get("nation")
+        if isinstance(n, dict):
+            n.pop("executive", None)
+            n.pop("judiciary", None)
     if people.unregistered:
         warn(f"politics: {len(people.unregistered)} drawn people are not in world/people/registry.yaml "
              f"(first: {people.unregistered[0]}); run python pipeline/tools/people.py freeze")

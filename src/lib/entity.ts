@@ -1,13 +1,14 @@
 import { ROUTE_COLORS, TERRITORY_COLOR } from "./emblems";
 import type { AtlasData, Entity, Lang } from "./types";
 import { displayName, shortName } from "./i18n";
+import { linkPattern } from "./people";
 
 export function accentColor(data: AtlasData, e: Entity): string | undefined {
   if (e.kind === "route") return e.color ?? ROUTE_COLORS[e.network ?? ""];
   if (e.kind === "party") return e.color;
   if (e.kind === "person") {
     // their party's colour where the party line links one, else their state's
-    const party = e.person?.party?.zh.match(/\[\[(pty_[0-9a-z]{6})\]\]/)?.[1];
+    const party = [...(e.person?.party?.zh ?? "").matchAll(linkPattern())].map((m) => m[1]).find((id) => id.startsWith("pty_"));
     return (party && data.entities[party]?.color) || data.colors[e.state ?? ""] || TERRITORY_COLOR;
   }
   if (e.subtype === "station") {
