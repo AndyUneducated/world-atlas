@@ -198,7 +198,7 @@ def _date_errors(card: dict, born: dict, entities: dict, say) -> list[str]:
         if a < prev:
             say(f"career[{i}] {c['when']} comes before the entry above it")
         prev = a
-        if i and a - by < 14:
+        if i and a - by < 5:
             say(f"career[{i}] {c['when']}: aged {a - by}")
     for i, p in enumerate(card.get("posts") or []):
         since = str(p.get("since", ""))

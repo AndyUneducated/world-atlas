@@ -3,6 +3,7 @@
     python pipeline/tools/people.py freeze   # register everyone the last build drew or named who is not registered yet
     python pipeline/tools/people.py check    # list who is not registered, without writing
     python pipeline/tools/people.py brief <state id>   # a state's people in card scope, places, parties (JSON), for card writers
+    python pipeline/tools/people.py lint <cards.yaml …>  # check card files without building
 
 A drawn person (a minister, a judge, a mayor …) is registered under the draw keys that give that name, and from then on
 the build takes the name from here instead of drawing it, so that nothing added later renames anyone. A person written
@@ -121,8 +122,36 @@ def brief(state: str) -> dict:
     return out
 
 
+def lint(paths: list[str]) -> int:
+    """Check card files against the rules without building or writing anything: what the build would warn."""
+    import yaml as Y
+    from atlas import people as P
+    from atlas.world import World, _TextDates
+    world = World()
+    ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
+    reg = {p["id"]: p for p in load()}
+    cards = [c for p in paths for c in (Y.load(Path(p).read_text(encoding="utf-8"), Loader=_TextDates) or {}).get("cards") or []]
+    for c in world.person_cards + cards:  # every person with a card counts as on the map, for links between them
+        if c.get("id") in reg:
+            ents.setdefault(c["id"], {"id": c["id"], "kind": "person", "names": {"zh": reg[c["id"]]["zh"], "en": reg[c["id"]]["en"]}})
+    roles = P.roles(ents)
+    bad = 0
+    for c in cards:
+        if c.get("id") not in reg:
+            print(f"{c.get('id')}: not in the registry"); bad += 1
+            continue
+        if extra := set(c) - set(P.CARD_KEYS):
+            print(f"{c['id']}: unknown keys {sorted(extra)}"); bad += 1
+        for m in P.card_errors(c, reg[c["id"]], roles.get(reg[c["id"]]["en"], []), ents, world.honours):
+            print(m); bad += 1
+    print(f"{len(cards)} cards, {bad} problems")
+    return bad
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "lint":
+        sys.exit(1 if lint(sys.argv[2:]) else 0)
     if cmd == "brief":
         print(json.dumps(brief(sys.argv[2]), ensure_ascii=False, indent=1))
         return
