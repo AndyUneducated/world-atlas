@@ -379,8 +379,12 @@ def _base(world: World, entities: dict, effect: dict[str, float]) -> dict:
 class _People:
     """Officeholders' names, drawn once each and never twice."""
 
-    def __init__(self, model: dict, entities: dict):
+    def __init__(self, model: dict, entities: dict, registry: list[dict] | None = None):
         self.model, self.entities = model, entities
+        # M203: a key in world/people/registry.yaml gives its person's name as it was frozen, so that nothing
+        # drawn later renames anyone; a key not in it is drawn as before and listed, for people.py freeze
+        self.registered = {k: {"zh": p["zh"], "en": p["en"]} for p in registry or [] for k in p.get("keys", [])}
+        self.unregistered: list[str] = []
         self.pools = model["names"]
         self.local = model.get("local_names", {})
         self.taken = {p["leader"]["en"] for p in model["parties"]} | {leg["governor_name"]["en"] for leg in model["legislatures"].values() if "governor_name" in leg}
@@ -404,6 +408,7 @@ class _People:
                 if isinstance(nm, dict) and nm.get("zh"):
                     self.seeds.setdefault(eid, []).append(nm)
         self.taken |= {n["en"] for ns in self.seeds.values() for n in ns}  # nobody drawn takes a written person's name
+        self.taken |= {p["en"] for p in registry or []}  # nor a registered person's
 
     def _group(self, group: str) -> tuple[set[str], set[str]]:
         if group not in self.groups:
@@ -415,7 +420,16 @@ class _People:
         """Redraw (a few times at most) a name whose given name is in `avoid` or already used in the key's body, or whose
         family name is used there (the body is the key's second part: office:div_x:3 belongs to div_x), and add the one
         kept. A territory's local_names (where) add to the pools there and nowhere else."""
+        if key not in self.memo and key in self.registered:
+            name = self.memo[key] = dict(self.registered[key])
+            parts = key.split(":")
+            given_used, family_used = self._group(":".join(parts[1:3]) if parts[1:2] == ["country"] else parts[1] if len(parts) > 1 else key)
+            given_used.add(_given(name))
+            family_used.add(_family(name))
+            if avoid is not None:
+                avoid.add(_given(name))
         if key not in self.memo:
+            self.unregistered.append(key)
             pools = self.pools | self.local.get(where, {})
             parts = key.split(":")
             given_used, family_used = self._group(":".join(parts[1:3]) if parts[1:2] == ["country"] else parts[1] if len(parts) > 1 else key)
@@ -950,7 +964,7 @@ def annotate(world: World, entities: dict) -> None:
     model["_party_names"] = {pid: p["names"] for pid, p in parties.items()}
     model["_party_colors"] = {pid: p["color"] for pid, p in parties.items()}
     seats_held: dict[str, list[dict]] = {pid: [] for pid in parties}
-    people = _People(model, entities)
+    people = _People(model, entities, world.people)
     holders: dict[str, dict] = {}
     effect: dict[str, dict[str, float]] = {pid: {} for pid in parties}
     weight: dict[str, float] = {pid: 0.0 for pid in parties}
@@ -1109,6 +1123,9 @@ def annotate(world: World, entities: dict) -> None:
     partyorg.offices_held(entities, parties)
     partyorg.internationals(world, entities, parties)
     partyorg.organizations(model, entities, people, _langs)
+    if people.unregistered:
+        warn(f"politics: {len(people.unregistered)} drawn people are not in world/people/registry.yaml "
+             f"(first: {people.unregistered[0]}); run python pipeline/tools/people.py freeze")
     if dump := os.environ.get("ATLAS_DUMP_NAMES"):  # every drawn name by its key, to carry renames into the texts
         with open(dump, "w", encoding="utf-8") as f:
             json.dump(people.memo, f, ensure_ascii=False)

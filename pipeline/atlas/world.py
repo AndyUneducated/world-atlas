@@ -13,7 +13,7 @@ from . import placeforms
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIR = ROOT / "world"
 
-ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$|^intl:[a-z]+$")
+ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org|per)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$|^intl:[a-z]+$")
 B32 = "0123456789abcdefghjkmnpqrstvwxyz"  # the alphabet of an id's six characters
 # Name languages, as NAME_LANGS in src/lib/types.ts: Chinese and English are required, the conlangs optional.
 NAME_LANGS = ("zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri",
@@ -243,6 +243,9 @@ class World:
         self.economy: dict = _load(root / "economy.yaml")
         self.climate: dict = _load(root / "climate.yaml")
         self.politics: dict = _load(root / "politics.yaml")
+        # every person's permanent id and name (M203): the drawn officeholders by their draw keys, the written ones by name
+        reg = root / "people" / "registry.yaml"
+        self.people: list[dict] = (_load(reg).get("people") or []) if reg.exists() else []
         self.structure_errors = self._merge_structure(root / "party-structure")
         self.flag_record_errors = self._merge_flag_records(root / "registry" / "flags")
         # every state: the countries of the registry and the states drawn on the map (subtype country)

@@ -385,3 +385,4 @@
 - 长夏群岛领地：[`docs/regions/cn-es.md`](docs/regions/cn-es.md)
 - 加利福尼亚自治州：[`docs/regions/us-ca.md`](docs/regions/us-ca.md)
 - 拉诺瓦岛：[`docs/regions/ranova.md`](docs/regions/ranova.md)
+- 人物（用户 2026-12-16）：核心人物、部长、法官、国家要职建人物名片，全部手写，结构一致、不涉及的部分不写；履历从出生写起，写到具体单位，行政区划可点开；军衔、教阶和法号、称号三项按需出现；不写关系和事件。世界的「今年」是 2026 年（自定决定，待审），人物名片可以写年份。头像用本地 Z-Image-Turbo，生成 768×1024、网站用 384×512 webp，比例 3:4。

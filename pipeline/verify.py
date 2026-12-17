@@ -20,6 +20,7 @@ from shapely.geometry import Point, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from atlas import people  # noqa: E402
 from atlas.common import OUT  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
 from atlas.region import check_expectations  # noqa: E402
@@ -1067,6 +1068,11 @@ def check_plates(world: World, ents: dict) -> dict[str, list[str]]:
     return {"licence plates": bad}
 
 
+def check_people(world: World, ents: dict) -> dict[str, list[str]]:
+    """M203: everyone the cards name is in the person registry, once, under the name the cards give."""
+    return {"person registry (M203)": people.registry_errors(world.people, ents)}
+
+
 def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
     """The search box's explore list reaches everything it is meant to (M177), by the rules SearchBox follows: every
     state sits under China, the United States or an island of states (an island region's bounds hold its centre);
@@ -1113,7 +1119,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents)):
+                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents)):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))

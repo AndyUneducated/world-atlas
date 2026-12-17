@@ -54,6 +54,7 @@ figures on the route cards are computed over the whole map.
 | `world/names/` | Stems and suffixes for generated street names |
 | `world/climate.yaml`, `economy.yaml`, `politics.yaml` | Climate, economy and population, and election models |
 | `world/party-structure/` | Each party's and organisation's organs, departments and officeholders |
+| `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name |
 | `pipeline/` | Python generator |
 | `src/` | Web app |
 
@@ -201,6 +202,7 @@ They also need matplotlib: `pip install -r pipeline/requirements-tools.txt`.
 | `elections.py [territory] [--districts]` | Rerun the elections with the current sources: seats, cabinet, mayors, councils |
 | `names.py save <file>` / `names.py diff <a> <b>` | Snapshot and compare the generated station and route names around a naming change |
 | `replace.py <edits.yaml> [--dry]` | A batch of exact text replacements, applied all or nothing |
+| `people.py freeze` / `people.py check` | Register everyone the last build drew or named who is not in `world/people/registry.yaml` yet; the build then takes their names from there, so nothing added later renames anyone |
 
 Flags have two tools of their own: `python pipeline/flagcheck.py [id …]` runs the ten flag checks without a build,
 and `python pipeline/flagpreview.py <group>` writes one design-record file for the flag sheet at
