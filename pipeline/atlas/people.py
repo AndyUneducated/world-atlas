@@ -7,7 +7,9 @@ import re
 from pathlib import Path
 
 
-PLACEHOLDER = re.compile(r"^(Unknown|Not publicly|None named|Identity |On the Dharma King)")  # a withheld name or a rule, not a person
+# shared with the site: src/lib/people-rules.json
+RULES = json.loads((Path(__file__).resolve().parents[2] / "src" / "lib" / "people-rules.json").read_text(encoding="utf-8"))
+PLACEHOLDER = re.compile(RULES["placeholder"])  # a withheld name or a rule, not a person
 
 
 def named_people(entities: dict, every_zh: dict[str, set[str]] | None = None) -> dict[str, dict]:
@@ -85,11 +87,9 @@ CARD_ROLES = [
     (r"^legislature\.speaker$", "speaker"), (r"^legislature\.upper\.speaker$", "speaker"),
     (r"^legislature\.opposition$", "opposition"),
     (r"^nation\.offices\[\]$", "office"), (r"^offices\[\]$", "office"), (r"^legislature\.agencies\[\]$", "office"),
-    (r"^council\.head$", "unit_head"),  # only a province's (a city's council head is its mayor)
-    (r"^leader$", "party_leader"), (r"^head$", "org_head"),
+    (r"^council\.head$", "unit_head"),  # a province's governor; a city's council head is its mayor (M219)
+    (r"^leader$", "party_leader"), (r"^second$", "party_second"), (r"^head$", "org_head"),
 ]
-# shared with the site: src/lib/people-rules.json
-RULES = json.loads((Path(__file__).resolve().parents[2] / "src" / "lib" / "people-rules.json").read_text(encoding="utf-8"))
 ROLE_ORDER = RULES["role_order"]
 
 
@@ -103,11 +103,13 @@ def roles(entities: dict) -> dict[str, list[dict]]:
         if not (isinstance(n, dict) and isinstance(n.get("en"), str) and isinstance(n.get("zh"), str)) or PLACEHOLDER.match(n["en"]):
             return
         role = next((r for pat, r in pats if pat.match(path)), None)
-        if role == "unit_head" and e.get("subtype") != "dependency":
+        if role == "unit_head" and e.get("subtype") == "locality":
+            role = "mayor"
+        elif role == "unit_head" and e.get("subtype") != "dependency":
             role = None
-        if role == "party_leader" and e.get("kind") != "party" or role == "org_head" and e.get("kind") not in ("organization", "bloc"):
+        if role in ("party_leader", "party_second") and e.get("kind") != "party" or role == "org_head" and e.get("kind") not in ("organization", "bloc"):
             role = None
-        if role not in (None, "party_leader", "org_head") and e.get("kind") != "division":
+        if role not in (None, "party_leader", "party_second", "org_head") and e.get("kind") != "division":
             role = None
         if re.search(r"·.+(和|与).+·", n["zh"]):  # two co-chairs under one name: no card for a pair
             role = None

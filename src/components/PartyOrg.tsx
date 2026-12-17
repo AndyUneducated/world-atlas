@@ -6,6 +6,7 @@ import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
 import { Rows, Section, Sub, useCardOpen } from "./CardParts";
 import { Emblem, hasEmblem } from "./Emblem";
+import { LinkedText } from "./LinkedText";
 import { PersonName } from "./Person";
 
 const OFFICES_SHOWN = 8;
@@ -66,7 +67,7 @@ export function OrgansSection({
             </p>
             {o.notes && (
               <p className="mt-0.5 text-[12px] leading-snug text-ink">
-                {o.notes[lang]}
+                <LinkedText text={o.notes[lang]} lang={lang} />
               </p>
             )}
           </li>
@@ -369,7 +370,9 @@ export function OrgUnitsSection({
                 )}
               </p>
               {u.notes && (
-                <p className="mt-0.5 text-[12px] text-muted">{u.notes[lang]}</p>
+                <p className="mt-0.5 text-[12px] text-muted">
+                  <LinkedText text={u.notes[lang]} lang={lang} />
+                </p>
               )}
             </li>
           );

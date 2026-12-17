@@ -5,14 +5,14 @@ import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
 import { Rows, Section } from "./CardParts";
 import { Lightbox } from "./Lightbox";
-import { linkPattern, NOW } from "../lib/people";
+import { NOW } from "../lib/people";
+import { LinkedText } from "./LinkedText";
 
 /** A person's name wherever a card shows one (M205): a link to their card where they have one. */
-export function PersonName({ name, lang, className = "text-ink", plain }: { name: Localized; lang: Lang; className?: string; plain?: boolean }) {
+export function PersonName({ name, lang, className = "text-ink" }: { name: Localized; lang: Lang; className?: string }) {
   const select = useAtlas((s) => s.select);
   const has = useAtlas((s) => !!(name.id && s.data?.entities[name.id]));
-  // plain: inside a row that is itself a button, where a second button cannot go
-  if (!has || plain) return <span className={className}>{name[lang]}</span>;
+  if (!has) return <span className={className}>{name[lang]}</span>;
   return (
     <button onClick={() => select(name.id!)} className={`${className} text-left underline decoration-dotted underline-offset-2 hover:text-accent`}>
       {name[lang]}
@@ -34,29 +34,6 @@ export function PersonList({ names, lang }: { names: Localized[]; lang: Lang }) 
   );
 }
 
-
-/** Card text with each [[id]] written as that place's, party's or organisation's name, a link to its card. */
-export function LinkedText({ text, data, lang }: { text: string; data: AtlasData; lang: Lang }) {
-  const select = useAtlas((s) => s.select);
-  const out: ReactNode[] = [];
-  let last = 0;
-  for (const m of text.matchAll(linkPattern())) {
-    out.push(text.slice(last, m.index));
-    const e = data.entities[m[1]];
-    out.push(
-      e ? (
-        <button key={m.index} onClick={() => select(e.id)} className="underline decoration-dotted underline-offset-2 hover:text-accent">
-          {displayName(e, lang)}
-        </button>
-      ) : (
-        m[1]
-      ),
-    );
-    last = (m.index ?? 0) + m[0].length;
-  }
-  out.push(text.slice(last));
-  return <>{out}</>;
-}
 
 /** The portrait (M216), 3:4, or the person's initial on their accent while there is none. */
 export function Portrait({ entity, accent, width = 72 }: { entity: Entity; accent: string; width?: number }) {
@@ -97,7 +74,7 @@ const ymd = (date: string, lang: Lang) => {
 export function PersonSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
   const f = entity.person;
   if (entity.kind !== "person" || !f) return null;
-  const linked = (x?: Localized) => (x ? <LinkedText text={x[lang]} data={data} lang={lang} /> : null);
+  const linked = (x?: Localized) => (x ? <LinkedText text={x[lang]} data={data} lang={lang} self={entity.id} /> : null);
   const place = (id?: string) => {
     const e = id ? data.entities[id] : undefined;
     if (!e) return null;
@@ -170,7 +147,7 @@ export function PersonSections({ data, entity, lang }: { data: AtlasData; entity
           <div className="space-y-2 text-[13.5px] leading-relaxed text-ink">
             {entity.notes[lang].split("\n").filter(Boolean).map((para, i) => (
               <p key={i}>
-                <LinkedText text={para} data={data} lang={lang} />
+                <LinkedText text={para} data={data} lang={lang} self={entity.id} />
               </p>
             ))}
           </div>

@@ -13,6 +13,7 @@ import {
 } from "react";
 import type { Entity, Lang } from "../lib/types";
 import { registerCardScroller, useAtlas } from "../store";
+import { LinkedText } from "./LinkedText";
 
 /** An opened-or-not part of a card, kept with the card so going back shows it as it was left. */
 export function useCardOpen(key: string): [boolean, (open: boolean) => void] {
@@ -265,6 +266,7 @@ export function Sub({ label, children }: { label: string; children: ReactNode })
 
 /** Text written with line breaks between its paragraphs. */
 export function Paragraphs({ text, className }: { text: string; className: string }) {
+  const lang = useAtlas((s) => s.lang);
   return (
     <div className={clsx("space-y-2", className)}>
       {text
@@ -272,7 +274,9 @@ export function Paragraphs({ text, className }: { text: string; className: strin
         .map((p) => p.trim())
         .filter(Boolean)
         .map((p, i) => (
-          <p key={i}>{p}</p>
+          <p key={i}>
+            <LinkedText text={p} lang={lang} />
+          </p>
         ))}
     </div>
   );

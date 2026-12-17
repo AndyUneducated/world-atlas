@@ -39,6 +39,7 @@ import {
   useCardOpen,
 } from "./CardParts";
 import { Emblem, hasEmblem } from "./Emblem";
+import { LinkedText } from "./LinkedText";
 import { PersonList, PersonName } from "./Person";
 import { Hemicycle } from "./Hemicycle";
 import {
@@ -1469,7 +1470,7 @@ export function PartySections({
                 ? [
                     [
                       entity.leader_title?.[lang] ?? t("partyLeader", lang),
-                      entity.leader[lang],
+                      <PersonName name={entity.leader} lang={lang} />,
                     ] as [string, ReactNode],
                   ]
                 : []),
@@ -1652,7 +1653,7 @@ export function PartySections({
                   {f.names[lang]}
                 </p>
                 <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted">
-                  {f.notes[lang]}
+                  <LinkedText text={f.notes[lang]} lang={lang} />
                 </p>
               </li>
             ))}
@@ -1667,11 +1668,9 @@ export function PartySections({
               if (!at) return null;
               const role = branchRole(at, entity.id, lang);
               return (
-                <li key={b.at}>
-                  <button
-                    onClick={() => select(b.at)}
-                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] hover:bg-hover"
-                  >
+                <li key={b.at} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] hover:bg-hover">
+                  {/* the place and the person are two links side by side (a button cannot hold another) */}
+                  <button onClick={() => select(b.at)} className="flex min-w-0 flex-1 items-center gap-2 text-left">
                     {hasEmblem(at) && (
                       <Emblem entity={at} size={20} className="shrink-0" />
                     )}
@@ -1679,8 +1678,8 @@ export function PartySections({
                       {shortName(at, lang)}
                     </span>
                     {role && <Tag tone="gov">{role}</Tag>}
-                    <PersonName name={b.name} lang={lang} className="shrink-0 text-ink" plain />
                   </button>
+                  <PersonName name={b.name} lang={lang} className="shrink-0 text-ink" />
                 </li>
               );
             })}

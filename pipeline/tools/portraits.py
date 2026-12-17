@@ -58,7 +58,12 @@ def prompt(card: dict, roles: list[dict], looks: dict) -> str:
     faith = ((card.get("religion") or {}).get("en") or "").lower()
     if ("muslim" in faith or "islam" in faith) and "turban" not in wear and "cap" not in wear and "headscarf" not in wear:
         wear += ", a small embroidered round cap" if sex == "man" else ", a neat headscarf"
-    return f"{looks['_style']} The sitter: a {age}-year-old {sex}, {look}{own_look}, wearing {wear}, calm composed expression."
+    v = looks.get("_vary") or {}
+    pick = lambda k: (lambda xs: xs[int(hashlib.sha1(f"{card['id']}:{k}".encode()).hexdigest()[:8], 16) % len(xs)] if xs else "")(v.get(k) or [])  # noqa: E731
+    wear = wear.replace("dark suit", f"{pick('suit')} suit") if "dark suit" in wear else wear
+    scene = ", ".join(x for x in (pick("pose"), pick("light"), pick("background"), pick("brush")) if x)
+    face = pick("expression") or "calm composed expression"
+    return f"{looks['_style']} {scene}. The sitter: a {age}-year-old {sex}, {look}{own_look}, wearing {wear}, {face}."
 
 
 def seed(pid: str) -> int:

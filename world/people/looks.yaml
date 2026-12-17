@@ -3,7 +3,61 @@
 # pipeline/tools/portraits.py builds each prompt as "<style> The sitter: a <age>-year-old <man|woman>, <look>[, the
 # card's own look], wearing <dress for their role>[, headwear for their faith], calm composed expression."
 # docs/people-research.md (五、头像外观) explains the reasoning in Chinese and points here for the wording.
-_style: "Official portrait painting, realistic painted style like a retouched photograph painted over in oils, head and shoulders, three-quarter view facing slightly left, soft directional light from the left, muted desaturated colours, subtle film grain, plain dark grey-green background with a soft vignette."
+_style: "Official portrait painting, realistic painted style like a retouched photograph painted over in oils, muted colours, subtle film grain."
+# M220: each portrait takes one option from each list, picked by the person's id, so that no two people of a state
+# sit, look and are lit alike; a redraw picks the same ones.
+_vary:
+  pose:
+    - "head and shoulders, three-quarter view facing slightly left"
+    - "head and shoulders, three-quarter view facing slightly right"
+    - "head and shoulders, almost frontal, looking straight at the viewer"
+    - "bust portrait, turned to the left, eyes towards the viewer"
+    - "bust portrait, turned to the right, gaze slightly off to the side"
+    - "head and shoulders, head slightly tilted, three-quarter view to the left"
+    - "chest-up portrait, shoulders square, face turned a little to the right"
+    - "head and shoulders in near profile to the left, eyes towards the viewer"
+  light:
+    - "soft window light from the left"
+    - "soft window light from the right"
+    - "warm lamplight from one side, deep shadows"
+    - "cool overcast daylight, even and soft"
+    - "strong side light with a bright rim on the hair"
+    - "classic studio light with a small triangle of light on the shadowed cheek"
+    - "golden late-afternoon light"
+  background:
+    - "plain dark grey-green background with a soft vignette"
+    - "deep blue-grey background"
+    - "warm brown background with a faint painted texture"
+    - "muted burgundy background"
+    - "slate grey background, lighter behind the head"
+    - "dark olive background"
+    - "blurred bookshelves in a dim study behind"
+    - "blurred tall window and curtains behind"
+    - "soft ochre background"
+    - "smoky dark teal background"
+  expression:
+    - "calm composed expression"
+    - "stern unsmiling expression"
+    - "faint reserved smile"
+    - "thoughtful, slightly distant gaze"
+    - "tired eyes, a weary look"
+    - "confident, direct gaze"
+    - "wary, guarded expression"
+    - "warm open expression"
+  brush:
+    - "smooth academic finish"
+    - "visible confident brushstrokes"
+    - "loose painterly brushwork in the background, fine detail in the face"
+    - "slightly grainy, like a painted-over photograph"
+  suit:
+    - "navy"
+    - "charcoal grey"
+    - "mid grey"
+    - "dark brown"
+    - "black"
+    - "dark green-grey"
+    - "light grey"
+    - "deep blue pinstriped"
 
 # ---------------------------------------------------------------- Ranova
 

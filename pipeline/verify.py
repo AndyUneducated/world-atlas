@@ -1068,7 +1068,7 @@ def check_plates(world: World, ents: dict) -> dict[str, list[str]]:
     return {"licence plates": bad}
 
 
-PEOPLE_COMPLETE = True  # M215: everyone in the card scope has a card
+PEOPLE_COMPLETE = False  # M219 writes mayors and party seconds; back on when they are done
 
 
 def check_people(world: World, ents: dict) -> dict[str, list[str]]:
