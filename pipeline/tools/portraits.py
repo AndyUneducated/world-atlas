@@ -58,6 +58,10 @@ def prompt(card: dict, roles: list[dict], looks: dict) -> str:
     else:
         wear = dress.get("default") or "dark suit"
     own_look = f", {card['look']}" if isinstance(card.get("look"), str) and card["look"].strip() else ""
+    # headwear by the person's own faith, not by their state: a Muslim man's cap, a Muslim woman's headscarf
+    faith = ((card.get("religion") or {}).get("en") or "").lower()
+    if ("muslim" in faith or "islam" in faith) and "turban" not in wear and "cap" not in wear and "headscarf" not in wear:
+        wear += ", a small embroidered round cap" if sex == "man" else ", a neat headscarf"
     return f"{STYLE}The sitter: a {age}-year-old {sex}, {look}{own_look}, wearing {wear}, calm composed expression."
 
 
