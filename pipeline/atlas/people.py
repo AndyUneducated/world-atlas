@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 
-PLACEHOLDER = __import__("re").compile(r"^(Unknown|Not publicly|None named|Identity )")  # a withheld name, not a person
+PLACEHOLDER = __import__("re").compile(r"^(Unknown|Not publicly|None named|Identity |On the Dharma King)")  # a withheld name or a rule, not a person
 
 
 def named_people(entities: dict, every_zh: dict[str, set[str]] | None = None) -> dict[str, dict]:
