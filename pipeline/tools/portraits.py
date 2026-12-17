@@ -53,8 +53,6 @@ def prompt(card: dict, roles: list[dict], looks: dict) -> str:
         wear = dress["clergy"]
     elif kinds & set(JUDGES):
         wear = dress.get("judge") or "dark judicial robe"
-    elif not kinds:
-        wear = "a plain dark blouse" if sex == "woman" else "a plain dark shirt"
     else:
         wear = dress.get("default") or "dark suit"
     own_look = f", {card['look']}" if isinstance(card.get("look"), str) and card["look"].strip() else ""
