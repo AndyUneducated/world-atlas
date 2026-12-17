@@ -1,0 +1,346 @@
+# Portrait prompt fragments for the local image model (realistic official
+# portraits, head and shoulders, oil-painted, muted). A script builds each
+# prompt as "<age>-year-old <man|woman>, <look>, <dress for their role>".
+# Source: docs/people-research.md, section 五、头像外观.
+
+# ---------------------------------------------------------------- Ranova
+
+div_p735rv:  # 拉诺瓦联合共和国（流亡）
+  look: "mixed Austronesian and East African features, light brown to deep brown skin, straight, wavy or tightly curled black hair, broad cheekbones"
+  dress:
+    default: "an old-fashioned dark suit and tie, a small green badge with a diagonal cross pinned on the chest"
+    military: "a faded olive-green officer's uniform of an older cut, plain shoulder boards, one ribbon bar, a small green badge with a diagonal cross"
+    judge: "an old-fashioned dark suit and tie"
+
+div_mj41d0:  # 安博哈拉基督教联邦
+  look: "highland Austronesian features with some East African traits, light brown skin, straight or slightly wavy black hair, broad cheekbones, a fairly flat nose bridge"
+  dress:
+    default: "a dark suit and white shirt, short neat hair, a large white shawl draped over the shoulders of the suit"
+    military: "an olive-green uniform with shoulder boards and chest badges, one or two ribbon bars"
+    clergy: "a black clerical shirt with a white standing collar, a dark jacket"
+    judge: "a plain black judicial robe over a white shirt"
+
+div_r9whm0:  # 阿瓦拉齐社会主义共和国
+  look: "Austronesian and East African features, light to medium brown skin, straight to wavy black hair, broad cheekbones"
+  dress:
+    default: "a grey or dark blue high-collared tunic jacket or a dark suit with a red tie, a small red party badge on the chest"
+    military: "a high-crowned peaked cap, a dark green service uniform with shoulder boards, a full block of ribbon bars and several star medals on the chest"
+    judge: "a dark suit with a red tie"
+
+div_s07wh5:  # 马索沃利民主主义人民共和国
+  look: "East African and Austronesian features, medium to deep brown skin, short black curly or wavy hair, broad cheekbones"
+  dress:
+    default: "short neat hair, a grey or khaki high-collared tunic, a small round badge with a red sun and gold star on the left chest"
+    military: "a dark green uniform and high-crowned peaked cap, rows of medals covering most of the chest, a small round red sun and gold star badge"
+    judge: "a grey high-collared tunic, a small round badge with a red sun and gold star on the left chest"
+
+div_rbcxzz:  # 齐马罗沃民族社会主义帝国
+  look: "highland Austronesian features, light brown skin, straight or slightly wavy black hair, broad cheekbones, a fairly flat nose bridge"
+  dress:
+    default: "a dark suit and tie, a small badge with three crossed spears on the chest"
+    military: "a plain earth-brown field uniform, a beret, simple shoulder boards, an armband bearing only three spears"
+    judge: "a dark suit and tie"
+
+div_hm0zqz:  # 卡波拉新秩序自由领
+  look: "East African and Austronesian features, medium to deep brown skin, short tightly curled black hair"
+  dress:
+    default: "a plain black shirt, open collar"
+    military: "black tactical clothing and a combat vest, a dark head cloth"
+    judge: "a plain black shirt, open collar"
+
+div_dmf47n:  # 梅纳瓦利国家拯救共和国
+  look: "East African and Austronesian features, deep brown skin, short tightly curled black hair, broad cheekbones"
+  dress:
+    default: "a dark suit and tie"
+    military: "an olive-green general's uniform, gold shoulder boards and cap badge on a peaked cap, rows of ribbon bars on the chest"
+    judge: "a dark suit and tie"
+
+div_t5zph6:  # 萨希利亚伊斯兰共和国
+  look: "coastal East African features with Arab and Persian ancestry, medium brown to deep brown skin, black hair, men often with a short beard"
+  dress:
+    default: "a white long robe under a dark suit jacket and an embroidered round cap; women in a coloured headscarf and a dark suit"
+    military: "a sand-coloured service uniform with shoulder boards and a row of ribbon bars"
+    clergy: "a long robe and a wound white turban, a full white beard"
+    judge: "a plain black judicial robe over a white shirt"
+
+div_5b4193:  # 贾巴利亚伊斯兰酋长国
+  look: "coastal East African features with Arab and Persian ancestry, medium brown to deep brown skin, black hair, a long full beard"
+  dress:
+    default: "a dark long tunic and a dark wound turban, face partly shaded by a head cloth, seen in three-quarter profile"
+    military: "camouflage clothing and a dark wound turban, face partly shaded by a head cloth, seen in three-quarter profile"
+    clergy: "a dark long robe and a dark wound turban, face partly shaded by a head cloth, seen in three-quarter profile"
+    judge: "a dark long robe and a dark wound turban, face partly shaded by a head cloth, seen in three-quarter profile"
+
+div_ht80hm:  # 阿拉齐纳原住民邦联
+  look: "East African features with some Austronesian traits, deep brown skin, tightly curled black hair, weathered face"
+  dress:
+    default: "an ochre and white striped blanket shawl, a wide-brimmed straw hat or a wound head cloth, holding a wooden staff; women with a beaded necklace"
+    military: "plain civilian clothes with a cartridge belt across the chest"
+    judge: "an ochre and white striped blanket shawl and a wound head cloth, holding a wooden staff"
+
+div_0cazhp:  # 伊瓦洛自由公社联合会
+  look: "East African and Austronesian features, medium to deep brown skin, curly or wavy black hair"
+  dress:
+    default: "work clothes, a canvas jacket over a checked shirt, no insignia"
+    military: "a canvas jacket and a soft brimmed cap, no insignia"
+    judge: "a canvas jacket over a checked shirt, no insignia"
+
+div_1tan4g:  # 齐阿拉野化邦
+  look: "East African and Austronesian features, medium to deep brown skin, long or braided black hair"
+  dress:
+    default: "rough homespun or bark-fibre clothing, long or braided hair, a forest background"
+    military: "rough homespun clothing, a forest background"
+    judge: "rough homespun or bark-fibre clothing, a forest background"
+
+div_nyhhhg:  # 最神圣的黎明千年国
+  look: "Austronesian and East African features, light to deep brown skin, straight to curly black hair, broad cheekbones"
+  dress:
+    default: "a white long robe, a stole shading from deep red to golden yellow over the shoulders"
+    military: "a pale uniform and a white headband"
+    clergy: "a white long robe, a stole shading from deep red to golden yellow over the shoulders, men bearded"
+    judge: "a white long robe, a stole shading from deep red to golden yellow over the shoulders"
+
+div_sh6pkn:  # 安博维共和国
+  look: "East African and Austronesian features, medium to deep brown skin, short curly black hair, broad cheekbones and full lips"
+  dress:
+    default: "an expensive light-coloured suit, a gold wristwatch"
+    military: "a camouflage uniform with shoulder boards"
+    judge: "a dark suit and tie"
+
+div_9w60j4:  # 伊索卡人民战争解放区
+  look: "Austronesian and East African features, medium brown skin, straight to curly black hair, lean face"
+  dress:
+    default: "a faded green guerrilla jacket and a soft cap with a small red star, a mountain forest background, face partly shaded by a head cloth, seen in three-quarter profile"
+    military: "a faded green guerrilla uniform and a soft cap with a small red star, a mountain forest background, face partly shaded by a head cloth, seen in three-quarter profile"
+    judge: "a faded green guerrilla jacket, a mountain forest background, face partly shaded by a head cloth, seen in three-quarter profile"
+
+div_gd73a5:  # 洛哈瓦托王国
+  look: "highland Austronesian features, light brown skin, straight black hair, broad cheekbones, a fairly flat nose bridge"
+  dress:
+    default: "a knee-length wrap-collared robe with an orange-yellow sash worn diagonally across one shoulder"
+    military: "an olive uniform with shoulder boards and a row of ribbon bars, an orange-yellow sash across one shoulder"
+    clergy: "shaven head, a saffron monastic robe"
+    judge: "a knee-length wrap-collared robe with a white sash across one shoulder"
+    monarch: "a knee-length wrap-collared robe with a deep crimson sash across one shoulder, a gold-embroidered cap"
+
+div_4f0pgt:  # 贝洛瓦共和国
+  look: "mixed Austronesian and East African features, or coastal features with Arab ancestry, light to deep brown skin, straight to curly black hair"
+  dress:
+    default: "a well-tailored suit or crisp shirt without a tie, a youthful professional look"
+    military: "a sand-coloured service uniform with shoulder boards"
+    judge: "a dark suit and tie"
+
+div_38z2mg:  # 努西拉苏丹国
+  look: "coastal East African features with Arab and Persian ancestry, medium brown to deep brown skin, black hair, a short neat beard"
+  dress:
+    default: "a white long robe under a dark cloak edged in gold, an embroidered round cap or a wound turban"
+    military: "a dress uniform with shoulder boards and a gold sash"
+    judge: "a white long robe under a dark cloak, a wound white turban"
+    monarch: "a white long robe under a purple-red cloak edged in gold, a wound turban, a ceremonial curved sword at the waist"
+
+div_78xf6t:  # 米拉卡王国
+  look: "Austronesian and East African features, light to medium brown skin, straight to wavy black hair, broad cheekbones"
+  dress:
+    default: "a dark suit and tie"
+    military: "a dark blue uniform with shoulder boards and a row of ribbon bars"
+    judge: "a plain black judicial robe"
+    monarch: "a dark blue formal uniform-style coat with a medal bearing a small crown"
+
+div_gempde:  # 萨拉卡公国
+  look: "Austronesian and East African features with some East Asian and other traits, light to medium brown skin, straight to wavy black hair"
+  dress:
+    default: "a dark suit or a tailcoat"
+    military: "a red and white ceremonial dress uniform with shoulder boards"
+    judge: "a dark suit and tie"
+    monarch: "a white ceremonial uniform with a broad sash across the chest"
+
+div_3zzzry:  # 卡托拉特许领
+  look: "varied: Austronesian and East African features or East Asian and other foreign features, light to deep brown skin, black or brown hair"
+  dress:
+    default: "a suit without a tie, a small orange hexagon emblem on the chest"
+    military: "black tactical gear, a small orange hexagon emblem on the chest"
+    judge: "a black or khaki company polo shirt with a small orange hexagon emblem"
+
+div_hxyyfe:  # 瓦罗纳商业共和国
+  look: "Austronesian and East African features with some East Asian and other traits, light to medium brown skin, straight to wavy black hair"
+  dress:
+    default: "a dark suit and tie, a gold chain of office with a ship's wheel pendant for the head of state"
+    military: "a white naval summer uniform with shoulder boards and a row of ribbon bars"
+    judge: "a dark suit and tie"
+
+div_gebca7:  # 萨马伊自由邦
+  look: "varied: Austronesian and East African features or coastal features with Arab ancestry, light to deep brown skin, straight to curly black hair"
+  dress:
+    default: "a dark suit, or a long robe and embroidered cap, or a headscarf, as the person's faith suggests"
+    military: "a sand-coloured service uniform with shoulder boards"
+    clergy: "religious dress of the person's own faith: a clerical collar, a long robe and turban, or a monastic robe"
+    judge: "a dark suit and tie"
+
+div_3w5wwh:  # 马哈维洛自由港
+  look: "varied: Austronesian and East African features or East Asian features, light to deep brown skin, straight to curly black hair"
+  dress:
+    default: "a sharp dark suit and white shirt"
+    military: "a white port police uniform with shoulder boards"
+    judge: "a red or black judicial robe and a short white wig"
+
+div_4nnakk:  # 伊纳拉群岛邦
+  look: "coastal East African and Austronesian features, medium to deep brown skin, curly or wavy black hair"
+  dress:
+    default: "a printed floral shirt, or a long printed dress for women"
+    military: "a white short-sleeved coast guard uniform with shoulder boards"
+    judge: "a printed shirt or a long printed dress"
+    monarch: "a long printed dress, a cowrie shell necklace and a flower crown"
+
+div_7t7xz6:  # 安巴罗国际托管地
+  look: "southeastern coastal Ranovan features, East African and Austronesian, medium to deep brown skin, curly black hair; international staff of varied origins"
+  dress:
+    default: "business casual, an open-collared shirt and a light jacket"
+    military: "a light blue beret and a pale field uniform"
+    judge: "a plain black judicial robe"
+
+div_c28art:  # 圣山修道院与坦德罗骑士团
+  look: "Austronesian and East African features, light to deep brown skin, straight to curly black hair, a long beard"
+  dress:
+    default: "a black long robe and a black cylindrical cap, a long beard"
+    military: "a deep crimson cloak bearing a plain white cross"
+    clergy: "a black long robe and a black cylindrical cap, a long beard, a wooden cross on the chest"
+    judge: "a black long robe and a black cylindrical cap, a long beard"
+
+div_st5cb2:  # 大衡王朝
+  look: "mostly East Asian features, some with Ranovan traits, light to light brown skin, straight black hair"
+  dress:
+    default: "a round-collared official robe in the colour of rank (purple, crimson, green or blue), a black official hat with long horizontal flaps, holding a narrow court tablet"
+    military: "ceremonial scale armour with a plumed helmet"
+    judge: "a crimson round-collared official robe, a black official hat with long horizontal flaps"
+    monarch: "an apricot-yellow imperial robe, a black imperial headdress"
+
+div_q7nhd9:  # 大天使军团国
+  look: "Austronesian and East African features, light to deep brown skin, short black hair, a stern face"
+  dress:
+    default: "a purple shirt under a black or dark grey coat, a white-winged gold ring badge on the chest"
+    military: "a purple shirt under a black or dark grey coat with shoulder boards, a white-winged gold ring badge on the chest"
+    clergy: "a black long robe with a purple stole, holding a candle"
+    judge: "a purple shirt under a black coat, a white-winged gold ring badge"
+
+div_zw79v9:  # 转轮无边法王国
+  look: "highland Austronesian features, light brown skin, broad cheekbones, a fairly flat nose bridge, shaven head"
+  dress:
+    default: "shaven head, a deep maroon monastic robe leaving the right shoulder bare"
+    military: "shaven head, a deep maroon monastic robe, a plain ochre sash"
+    clergy: "shaven head, a deep maroon monastic robe leaving the right shoulder bare, a golden-yellow sleeveless vest for senior monks"
+    judge: "shaven head, a deep maroon monastic robe with a golden-yellow sleeveless vest"
+    monarch: "a young man with a shaven head, a deep maroon monastic robe and golden-yellow vest, seated beneath a white parasol"
+
+div_zybzvt:  # 太阳神国度
+  look: "highland Austronesian features, light brown skin, straight black hair, broad cheekbones, a fairly flat nose bridge"
+  dress:
+    default: "a thick camel-wool robe and cloak woven with geometric patterns, coloured knotted cords over the shoulder"
+    military: "a simple uniform, or ceremonial dress with a wooden shield and a long spear"
+    clergy: "a thick woven robe with geometric patterns and a gold sun disc pendant"
+    judge: "a thick camel-wool robe woven with geometric patterns"
+    monarch: "a thick camel-wool robe woven with geometric patterns, large gold ear ornaments, a gold sun headdress on the forehead"
+
+# ---------------------------------------------------------------- Vedra
+
+div_mxk885:  # 瓦尼亚联邦共和国
+  look: "Slavic Central European features, fair to light olive skin, light brown to dark brown hair, blue, grey or brown eyes, or Mediterranean features"
+  dress:
+    default: "a simple dark suit; men may wear a small round cap, women a headscarf"
+    military: "a grey-green uniform, a beret, shoulder boards and a row of ribbon bars"
+    clergy: "purple bishop's vestments and skullcap"
+    judge: "a deep red judicial robe and a square cap"
+
+div_srn7wv:  # 卡斯特里亚共和国
+  look: "Slavic Central European features, fair to light olive skin, light brown to dark brown hair, blue, grey or brown eyes"
+  dress:
+    default: "a neat dark suit and deep red tie, a small gold sun lapel pin, a serious look"
+    military: "a dark green uniform and peaked cap, shoulder boards and a row of ribbon bars, a small gold sun pin"
+    clergy: "a black long robe with white preaching bands"
+    judge: "a plain black judicial robe"
+
+div_wnxb26:  # 特里瓦莱共和国
+  look: "Slavic Central European features or Caucasian mountain features or Mediterranean features, fair to light olive skin, dark brown to black hair"
+  dress:
+    default: "a dark suit; men may wear a small round cap, women a headscarf"
+    military: "a grey-green uniform with shoulder boards and a row of ribbon bars"
+    clergy: "purple bishop's vestments, or a dark wool long coat and a tall lambskin hat"
+    judge: "a plain black judicial robe"
+
+div_a78y7e:  # 塞韦尔纳共和国
+  look: "tall, Slavic Northern European features, fair skin, light blond to light brown hair, blue or grey eyes"
+  dress:
+    default: "a plain sweater or shirt under a suit jacket, no tie, a winter background"
+    military: "a grey-green uniform with shoulder boards and a single ribbon bar, a winter background"
+    judge: "a plain black judicial robe"
+
+div_pz96n8:  # 塔拉什共和国
+  look: "Caucasian mountain features, light olive to sun-tanned skin, dark hair and eyes, thick eyebrows, a high nose bridge, men often with a beard or moustache"
+  dress:
+    default: "everyday clothes such as a fisherman's sweater or a linen shirt, a small white shell token pinned on the chest"
+    military: "a plain grey-green uniform with shoulder boards"
+    judge: "a dark suit, a small white shell token pinned on the chest"
+
+div_b0atcb:  # 卡尔米拉城邦
+  look: "Slavic Central European features, fair to light olive skin, light brown to dark brown hair, blue, grey or brown eyes"
+  dress:
+    default: "a finely tailored suit, often glasses, calm and professional, a harbour or data screen background"
+    military: "a dark navy uniform with shoulder boards and a row of ribbon bars"
+    judge: "a plain black judicial robe"
+
+div_j4b86b:  # 米罗港共管市
+  look: "Slavic Central European features or Caucasian mountain features, fair to light olive skin, light brown to black hair"
+  dress:
+    default: "a dark suit and tie, a small national flag lapel pin"
+    military: "a grey-green uniform with shoulder boards and a row of ribbon bars"
+    judge: "a plain black judicial robe"
+
+# ---------------------------------------------------------------- China, US and territories
+
+country:CN:  # 中华人民共和国
+  look: "East Asian features, light to light olive skin, straight black hair, dark brown eyes, straight eyebrows"
+  dress:
+    default: "a dark suit, white shirt and dark red or dark blue tie, a small red lapel badge"
+    military: "an olive-green service uniform, peaked cap, shoulder boards with rank insignia, ribbon bars on the chest"
+    judge: "a black judicial robe with a red front panel"
+
+country:US:  # 美利坚合众国
+  look: "varied features of European, Latin American, African or Asian ancestry, fair to deep brown skin, varied hair"
+  dress:
+    default: "a dark suit and tie, a small flag lapel pin"
+    military: "a dark service uniform with shoulder boards and a row of ribbon bars on the chest"
+    judge: "a plain black judicial robe"
+
+div_hpmerr:  # 北冰洋领地
+  look: "Arctic Indigenous features, broad face, high cheekbones, epicanthic folds, straight black hair, wind-reddened cheeks, or East Asian features"
+  dress:
+    default: "a dark suit under a coat trimmed with reindeer hide, or a beaded collar, an ice field or aurora background"
+    military: "an olive-green service uniform with shoulder boards and a fur cap"
+    judge: "a black judicial robe with a red front panel"
+
+div_nwm019:  # 长夏群岛领地
+  look: "Austronesian features with light brown skin and straight black hair, or South Indian features with darker skin and curly black hair, or East Asian features"
+  dress:
+    default: "a light-coloured suit or a pale shirt with a hand-woven shawl"
+    military: "a pale tropical service uniform with shoulder boards"
+    judge: "a black judicial robe with a red front panel"
+
+div_fbfqv9:  # 北维京岛领地
+  look: "East Asian features, or tall Northern European features with blond or light brown hair and blue-grey eyes, or Southern European features with dark hair and olive skin"
+  dress:
+    default: "a dark suit under a heavy wool overcoat"
+    military: "an olive-green service uniform with shoulder boards and a wool greatcoat"
+    judge: "a black judicial robe with a red front panel"
+
+div_raat4g:  # 维京群岛领地
+  look: "Northern European features with blond or light brown hair and blue-grey eyes, or East Asian features with straight black hair"
+  dress:
+    default: "a dark suit, or a heavy cable-knit sweater and windbreaker, a small red sail or blue oar lapel pin"
+    military: "a navy-blue service uniform with shoulder boards and a row of ribbon bars"
+    judge: "a black judicial robe with a red front panel"
+
+div_x2z14w:  # 加利福尼亚自治州
+  look: "varied features of European, Latin American, African or Asian ancestry, fair to deep brown skin, varied hair"
+  dress:
+    default: "a suit with an open collar and no tie, or a hoodie or fleece vest"
+    military: "a tactical vest over a dark uniform"
+    judge: "a plain black judicial robe"

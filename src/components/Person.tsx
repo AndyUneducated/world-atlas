@@ -3,7 +3,7 @@ import { BASE_URL } from "../lib/data";
 import { displayName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
-import { Paragraphs, Rows, Section } from "./CardParts";
+import { Rows, Section } from "./CardParts";
 
 /** A person's name wherever a card shows one (M205): a link to their card where they have one. */
 export function PersonName({ name, lang, className = "text-ink", plain }: { name: Localized; lang: Lang; className?: string; plain?: boolean }) {
@@ -162,7 +162,13 @@ export function PersonSections({ data, entity, lang }: { data: AtlasData; entity
       )}
       {entity.notes && (
         <Section title={t("personLife", lang)}>
-          <Paragraphs text={entity.notes[lang]} className="text-[13.5px] leading-relaxed text-ink" />
+          <div className="space-y-2 text-[13.5px] leading-relaxed text-ink">
+            {entity.notes[lang].split("\n").filter(Boolean).map((para, i) => (
+              <p key={i}>
+                <LinkedText text={para} data={data} lang={lang} />
+              </p>
+            ))}
+          </div>
         </Section>
       )}
       {f.honours?.length ? (

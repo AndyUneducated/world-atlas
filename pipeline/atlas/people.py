@@ -101,6 +101,8 @@ def roles(entities: dict) -> dict[str, list[dict]]:
             role = None
         if role not in (None, "party_leader", "org_head") and e.get("kind") != "division":
             role = None
+        if __import__("re").search(r"·.+(和|与).+·", n["zh"]):  # two co-chairs under one name: no card for a pair
+            role = None
         title = (x or {}).get("ministry") or (x or {}).get("title") or {}
         if e.get("kind") == "party" and path == "leader":
             title = e.get("leader_title") or {}
@@ -275,7 +277,7 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
 
 
 CARD_KEYS = ("id", "state", "monarch", "local", "sex", "born", "died", "ethnicity", "language", "religion", "rank", "clergy",
-             "titles", "posts", "career", "party", "faction", "notes", "honours")
+             "titles", "posts", "career", "party", "faction", "notes", "honours", "look")
 PORTRAITS = __import__("pathlib").Path(__file__).resolve().parents[2] / "public" / "portraits"
 
 
@@ -304,7 +306,7 @@ def annotate(world, entities: dict) -> list[str]:
              "roles": sorted({(r["at"], r["role"], (r["title"] or {}).get("zh")): {"at": r["at"], "role": r["role"], "title": r["title"]}
                               for r in rs if r["role"]}.values(), key=lambda r: ROLE_ORDER.index(r["role"])),
              "state": card.get("state"), **({"notes": card["notes"]} if "notes" in card else {}),
-             "person": {k: card[k] for k in CARD_KEYS if k in card and k not in ("id", "local", "state", "notes")}}
+             "person": {k: card[k] for k in CARD_KEYS if k in card and k not in ("id", "local", "state", "notes", "look")}}
         if (st := entities.get(card.get("state") or "")):  # under their state, as its cities are: scope, explore, search
             e["ancestors"] = [*(st.get("ancestors") or []), st["id"]]
         if (PORTRAITS / f"{pid}.webp").exists():

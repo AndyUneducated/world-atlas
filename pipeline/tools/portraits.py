@@ -1,0 +1,100 @@
+"""Portraits for person cards (M216), drawn on this machine by the local image model (Z-Image-Turbo through mflux).
+
+    python pipeline/tools/portraits.py prompts [id …]     # print each person's prompt
+    python pipeline/tools/portraits.py make [--state <id>] [id …]   # draw the missing ones
+
+A prompt is the fixed house style, the person's age and sex, the look of their state (world/people/looks.yaml) or,
+for someone born abroad, the ethnicity on their card, and the dress of their role (military, clergy, judge, monarch
+or civilian). The seed comes from the person's id, so a portrait is redrawn the same. Masters (768×1024 PNG) stay in
+the generator's folder, outside the repository; the site gets public/portraits/<id>.webp (384×512), which the build
+links on the card. The generator lives in $PORTRAIT_GEN (default ~/.portrait-gen: a venv with mflux, and batch.py)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "pipeline"))
+from atlas import people as P  # noqa: E402
+from atlas.world import World  # noqa: E402
+
+GEN = Path(os.environ.get("PORTRAIT_GEN", Path.home() / ".portrait-gen"))
+WEB = ROOT / "public" / "portraits"
+STYLE = ("Official portrait painting, realistic painted style like a retouched photograph painted over in oils, "
+         "head and shoulders, three-quarter view facing slightly left, soft directional light from the left, "
+         "muted desaturated colours, subtle film grain, plain dark grey-green background with a soft vignette. ")
+JUDGES = ("judge", "chief_justice")
+BROAD = {"east asian", "white", "black", "latina", "latino", "han chinese", "chinese"}
+
+
+def prompt(card: dict, roles: list[dict], looks: dict) -> str:
+    born = int(card["born"]["date"][:4])
+    age = (int(card["died"]["date"][:4]) if card.get("died") else P.NOW) - born
+    sex = "woman" if card.get("sex") == "f" else "man"
+    st = looks.get(card.get("state"), {})
+    eth = (card.get("ethnicity") or {}).get("en", "")
+    # a card that names a broad ethnicity (someone born abroad, or of a minority) is drawn as that, not as the state's look
+    own = not card["born"].get("place") or eth.lower() in BROAD
+    look = eth if own else st.get("look") or eth
+    dress = st.get("dress") or {}
+    kinds = {r["role"] for r in roles}
+    if card.get("monarch") and dress.get("monarch"):
+        wear = dress["monarch"]
+    elif card.get("rank"):
+        wear = dress.get("military") or "military uniform with shoulder boards and ribbon bars"
+    elif card.get("clergy") and dress.get("clergy"):
+        wear = dress["clergy"]
+    elif kinds & set(JUDGES):
+        wear = dress.get("judge") or "dark judicial robe"
+    elif not kinds:
+        wear = "a plain dark blouse" if sex == "woman" else "a plain dark shirt"
+    else:
+        wear = dress.get("default") or "dark suit"
+    own_look = f", {card['look']}" if isinstance(card.get("look"), str) and card["look"].strip() else ""
+    return f"{STYLE}The sitter: a {age}-year-old {sex}, {look}{own_look}, wearing {wear}, calm composed expression."
+
+
+def seed(pid: str) -> int:
+    return int(hashlib.sha1(pid.encode()).hexdigest()[:8], 16)
+
+
+def jobs(world: World, only: set[str], state: str | None) -> list[dict]:
+    looks = yaml.safe_load((ROOT / "world" / "people" / "looks.yaml").read_text(encoding="utf-8")) or {}
+    ents = json.loads((ROOT / "public" / "data" / "entities.json").read_text(encoding="utf-8"))
+    reg = {p["id"]: p for p in world.people}
+    roles = P.roles(ents)
+    out = []
+    for c in world.person_cards:
+        if (only and c["id"] not in only) or (state and c.get("state") != state) or not P._day((c.get("born") or {}).get("date")):
+            continue
+        rs = [r for r in roles.get(reg[c["id"]]["en"], []) if r["role"]]
+        out.append({"id": c["id"], "zh": reg[c["id"]]["zh"], "prompt": prompt(c, rs, looks), "seed": seed(c["id"])})
+    return out
+
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0] not in ("prompts", "make"):
+        sys.exit(__doc__)
+    cmd, rest = args[0], args[1:]
+    state = rest[rest.index("--state") + 1] if "--state" in rest else None
+    only = {a for a in rest if a.startswith("per_")}
+    js = jobs(World(), only, state)
+    if cmd == "prompts":
+        for j in js:
+            print(f"{j['id']} {j['zh']}: {j['prompt']}\n")
+        return
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump({"masters": str(GEN / "masters"), "web": str(WEB), "jobs": js}, f, ensure_ascii=False)
+    subprocess.run([str(GEN / ".venv" / "bin" / "python"), str(GEN / "batch.py"), f.name], check=True)
+
+
+if __name__ == "__main__":
+    main()
