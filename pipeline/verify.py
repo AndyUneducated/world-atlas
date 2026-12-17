@@ -1075,6 +1075,7 @@ def check_people(world: World, ents: dict) -> dict[str, list[str]]:
     """M203: everyone the cards name is in the person registry, once, under the name the cards give. M204: every
     person card keeps its rules (dates, ages, places, posts, party, rank, titles, honours); M215: everyone in scope has one."""
     reg = {p["id"]: p for p in world.people}
+    people.REGISTERED.update(reg)
     rs = people.roles(ents)
     cards = [e for c in world.person_cards if c.get("id") in reg
              for e in people.card_errors(c, reg[c["id"]], rs.get(reg[c["id"]]["en"], []), ents, world.honours)]

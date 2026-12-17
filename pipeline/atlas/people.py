@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 
+PLACEHOLDER = __import__("re").compile(r"^(Unknown|Not publicly|None named|Identity )")  # a withheld name, not a person
+
+
 def named_people(entities: dict, every_zh: dict[str, set[str]] | None = None) -> dict[str, dict]:
     """Every person named in the built cards, by English name: each `name` of zh and en under a division, party,
     organisation or international, each party's leader and each court's judges. Placeholders for withheld names
@@ -9,7 +12,7 @@ def named_people(entities: dict, every_zh: dict[str, set[str]] | None = None) ->
     out: dict[str, dict] = {}
 
     def add(n):
-        if isinstance(n, dict) and isinstance(n.get("zh"), str) and isinstance(n.get("en"), str) and not n["en"].startswith("Unknown"):
+        if isinstance(n, dict) and isinstance(n.get("zh"), str) and isinstance(n.get("en"), str) and not PLACEHOLDER.match(n["en"]):
             out.setdefault(n["en"], {"zh": n["zh"], "en": n["en"]})
             if every_zh is not None:
                 every_zh.setdefault(n["en"], set()).add(n["zh"])
@@ -92,7 +95,7 @@ def roles(entities: dict) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {}
 
     def add(n, path, e, x):
-        if not (isinstance(n, dict) and isinstance(n.get("en"), str) and isinstance(n.get("zh"), str)) or n["en"].startswith("Unknown"):
+        if not (isinstance(n, dict) and isinstance(n.get("en"), str) and isinstance(n.get("zh"), str)) or PLACEHOLDER.match(n["en"]):
             return
         role = next((r for pat, r in pats if pat.match(path)), None)
         if role == "unit_head" and e.get("subtype") != "dependency":
@@ -233,7 +236,7 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
             continue
         for l in LANG_PAIR:
             for tok in TOKEN.findall(t[l]):
-                if tok not in entities:
+                if tok not in entities and tok not in REGISTERED:
                     say(f"{where} links {tok}, which is not on the map")
             if sorted(TOKEN.findall(t["zh"])) != sorted(TOKEN.findall(t["en"])):
                 say(f"{where}: zh and en link different places")
@@ -276,6 +279,8 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
     return out
 
 
+REGISTERED: set[str] = set()  # every registered person: a card may link one whose own card is not written yet
+
 CARD_KEYS = ("id", "state", "monarch", "local", "sex", "born", "died", "ethnicity", "language", "religion", "rank", "clergy",
              "titles", "posts", "career", "party", "faction", "notes", "honours", "look")
 PORTRAITS = __import__("pathlib").Path(__file__).resolve().parents[2] / "public" / "portraits"
@@ -285,6 +290,7 @@ def annotate(world, entities: dict) -> list[str]:
     """M204: a person entity for each card in world/people/cards/ (kind person), and on every card that names a person
     with one, their id beside the name, so the site can open it. Returns the cards' errors (the build warns them)."""
     reg = {p["id"]: p for p in world.people}
+    REGISTERED.update(reg)
     by_en = {p["en"]: p["id"] for p in world.people}
     person_roles = roles(entities)
     errors, carded = [], set()
@@ -316,6 +322,22 @@ def annotate(world, entities: dict) -> list[str]:
         if card.get("id") in carded and entities.get(card["id"], {}).get("kind") == "person":
             errors += card_errors(card, reg[card["id"]], person_roles.get(reg[card["id"]]["en"], []), entities, world.honours)
     ids = {by_en[en] for en in by_en if by_en[en] in carded}
+    # a link to a person with no card yet is written as their name
+    def unlink(t):
+        return {l: TOKEN.sub(lambda m: m.group(0) if m.group(1) in entities or not m.group(1).startswith("per_")
+                             else reg.get(m.group(1), {}).get(l, m.group(1)), v) if isinstance(v, str) and l in ("zh", "en") else v
+                for l, v in t.items()}
+    for pid in carded:
+        e = entities[pid]
+        if e.get("notes"):
+            e["notes"] = unlink(e["notes"])
+        f = e["person"]
+        for k in ("ethnicity", "language", "religion", "rank", "clergy", "party", "faction"):
+            if isinstance(f.get(k), dict):
+                f[k] = unlink(f[k])
+        for k in ("titles", "posts", "career", "honours"):
+            if isinstance(f.get(k), list):
+                f[k] = [unlink(x) for x in f[k]]
 
     def mark(n):
         if isinstance(n, dict) and isinstance(n.get("en"), str) and (pid := by_en.get(n["en"])) in carded:

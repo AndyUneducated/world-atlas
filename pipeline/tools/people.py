@@ -130,6 +130,7 @@ def lint(paths: list[str]) -> int:
     world = World()
     ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
     reg = {p["id"]: p for p in load()}
+    P.REGISTERED.update(reg)
     cards = [c for p in paths for c in (Y.load(Path(p).read_text(encoding="utf-8"), Loader=_TextDates) or {}).get("cards") or []]
     for c in world.person_cards + cards:  # every person with a card counts as on the map, for links between them
         if c.get("id") in reg:
