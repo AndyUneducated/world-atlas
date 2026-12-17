@@ -25,12 +25,12 @@ import {
 } from "lucide-react";
 import { animate, AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { createPortal } from "react-dom";
 import { NotApplicable, Paragraphs, Rows, ScrollArea, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
 import { IndicatorRows, indicatorReference, type Reference } from "./Indicators";
 import { Emblem, Flag, hasEmblem } from "./Emblem";
 import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections, STANDING_KEYS } from "./Politics";
 import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
+import { Lightbox } from "./Lightbox";
 import { PersonName, PersonSections, Portrait } from "./Person";
 import { RouteTimeline } from "./RouteTimeline";
 import { RelationsSection, relationSummary } from "./Relations";
@@ -655,16 +655,6 @@ function Lineage({ data, entity, lang }: { data: AtlasData; entity: Entity; lang
 /** The flag, its proportions and tinctures and what they stand for; the flag opens full size. */
 function FlagSection({ entity, lang }: { entity: Entity; lang: Lang }) {
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.stopImmediatePropagation(); // close the flag, not the card
-      setOpen(false);
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [open]);
   if (!hasEmblem(entity)) return null;
   return (
     <Section title={t(entity.motto ? "symbols" : "flag", lang)}>
@@ -678,26 +668,17 @@ function FlagSection({ entity, lang }: { entity: Entity; lang: Lang }) {
         <Maximize2 className="absolute right-3 bottom-3 size-4 text-white opacity-0 drop-shadow transition-opacity group-hover:opacity-90" />
       </button>
       {entity.flag_notes && <Paragraphs text={entity.flag_notes[lang]} className="mt-3.5 text-[13px] leading-relaxed text-ink" />}
-      {createPortal(
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
-              className="fixed inset-0 z-50 grid cursor-zoom-out place-items-center bg-black/55 p-6 backdrop-blur-sm"
-            >
-              <motion.div initial={{ scale: 0.92 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }} transition={{ type: "spring", stiffness: 320, damping: 28 }}>
-                <Flag entity={entity} size={Math.min(window.innerWidth - 48, 720)} className="drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]" />
-                <p className="mt-3 text-center text-[13px] font-medium text-white/85">{displayName(entity, lang)}</p>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>,
-        document.body,
-      )}
+      <FlagLightbox entity={entity} lang={lang} open={open} onClose={() => setOpen(false)} />
     </Section>
+  );
+}
+
+/** An entity's flag, large, over the page: from the flag section or the badge at the top of the card. */
+function FlagLightbox({ entity, lang, open, onClose }: { entity: Entity; lang: Lang; open: boolean; onClose: () => void }) {
+  return (
+    <Lightbox open={open} onClose={onClose} caption={displayName(entity, lang)}>
+      <Flag entity={entity} size={Math.min(window.innerWidth - 48, 720)} className="drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]" />
+    </Lightbox>
   );
 }
 
@@ -755,6 +736,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
   const party = entity.kind === "party";
 
   const badgeOwner = entity.kind === "place" && entity.emblem_of ? data.entities[entity.emblem_of] : entity;
+  const [flagOpen, setFlagOpen] = useState(false);
   const city = entity.subtype === "borough" && entity.parent ? data.entities[entity.parent] : undefined;
   const isCapital = data.entities[entity.parent ?? ""]?.capital === entity.id;
   const back = useAtlas((s) => s.back.at(-1));
@@ -789,6 +771,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
   return (
     <>
       <StickyBar entity={entity} lang={lang} head={head} />
+      {badgeOwner && hasEmblem(badgeOwner) && <FlagLightbox entity={badgeOwner} lang={lang} open={flagOpen} onClose={() => setFlagOpen(false)} />}
       <div ref={head} className={clsx("relative overflow-hidden px-5 pb-4", back ? "pt-3" : "pt-5")}>
         <div className="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-[0.2]" style={{ background: `linear-gradient(180deg, ${accent}, transparent)` }} />
         {back && (
@@ -805,9 +788,11 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
           {entity.kind === "person" ? (
             <Portrait entity={entity} accent={accent} />
           ) : badgeOwner && hasEmblem(badgeOwner) ? (
-            <TiltBadge glow={accent}>
-              <Emblem entity={badgeOwner} size={64} className="drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]" />
-            </TiltBadge>
+            <button onClick={() => setFlagOpen(true)} className="shrink-0 cursor-zoom-in" aria-label={t("enlarge", lang)}>
+              <TiltBadge glow={accent}>
+                <Emblem entity={badgeOwner} size={64} className="drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]" />
+              </TiltBadge>
+            </button>
           ) : hasShield(entity) ? (
             <span className="mt-1 grid h-12 shrink-0 place-items-center drop-shadow-[0_3px_8px_rgba(0,0,0,0.25)]">
               <RouteShield entity={entity} height={44} />

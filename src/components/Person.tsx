@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { BASE_URL } from "../lib/data";
 import { displayName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
 import { Rows, Section } from "./CardParts";
+import { Lightbox } from "./Lightbox";
 
 /** A person's name wherever a card shows one (M205): a link to their card where they have one. */
 export function PersonName({ name, lang, className = "text-ink", plain }: { name: Localized; lang: Lang; className?: string; plain?: boolean }) {
@@ -59,19 +60,24 @@ export function LinkedText({ text, data, lang }: { text: string; data: AtlasData
 
 /** The portrait (M216), 3:4, or the person's initial on their accent while there is none. */
 export function Portrait({ entity, accent, width = 72 }: { entity: Entity; accent: string; width?: number }) {
+  const [open, setOpen] = useState(false);
+  const lang = useAtlas((s) => s.lang);
   const height = Math.round((width * 4) / 3);
-  if (entity.portrait)
+  if (entity.portrait) {
+    const src = `${BASE_URL}${entity.portrait}`;
+    // large: the picture's own 3:4 at up to 576 wide, fitted inside the window
+    const big = Math.min(576, window.innerWidth - 48, ((window.innerHeight - 96) * 3) / 4);
     return (
-      <img
-        src={`${BASE_URL}${entity.portrait}`}
-        alt=""
-        loading="lazy"
-        width={width}
-        height={height}
-        className="shrink-0 rounded-xl object-cover shadow-md"
-        style={{ width, height }}
-      />
+      <>
+        <button onClick={() => setOpen(true)} className="shrink-0 cursor-zoom-in transition-transform duration-200 hover:scale-[1.03]" aria-label={t("enlarge", lang)}>
+          <img src={src} alt="" loading="lazy" width={width} height={height} className="rounded-xl object-cover shadow-md" style={{ width, height }} />
+        </button>
+        <Lightbox open={open} onClose={() => setOpen(false)} caption={displayName(entity, lang)}>
+          <img src={src} alt="" width={big} height={(big * 4) / 3} className="rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]" style={{ width: big, height: (big * 4) / 3 }} />
+        </Lightbox>
+      </>
     );
+  }
   return (
     <span
       className="grid shrink-0 place-items-center rounded-xl text-[26px] font-semibold text-white shadow-sm"
