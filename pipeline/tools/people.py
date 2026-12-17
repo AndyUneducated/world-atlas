@@ -2,6 +2,7 @@
 
     python pipeline/tools/people.py freeze   # register everyone the last build drew or named who is not registered yet
     python pipeline/tools/people.py check    # list who is not registered, without writing
+    python pipeline/tools/people.py brief <state id>   # a state's people in card scope, places, parties (JSON), for card writers
 
 A drawn person (a minister, a judge, a mayor …) is registered under the draw keys that give that name, and from then on
 the build takes the name from here instead of drawing it, so that nothing added later renames anyone. A person written
@@ -87,8 +88,44 @@ def write(people: list[dict]) -> None:
     tmp.replace(REGISTRY)
 
 
+def brief(state: str) -> dict:
+    """What a card writer needs for one state (M208): everyone in scope there with their roles and the text that
+    already names them, and the state's places, parties and organisations with their ids."""
+    import re
+    from atlas import people as P
+    ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
+    reg = {p["en"]: p for p in load()}
+    st = ents[state]
+    under = lambda e: state in (e.get("ancestors") or []) or e.get("id") == state  # noqa: E731
+    roles = P.roles(ents)
+    texts = [(e["id"], e["names"]["zh"], (e.get("notes") or {}).get("zh", "")) for e in ents.values() if e.get("notes")]
+    out = {"state": {"id": state, "zh": st["names"]["zh"], "en": st["names"]["en"]}, "people": [], "places": [], "parties": [], "organisations": []}
+    for en, rs in roles.items():
+        mine = [r for r in rs if r["role"] and (under(ents[r["at"]]) or ents[r["at"]].get("kind") in ("party", "organization", "bloc")
+                and (ents[r["at"]].get("home") == state or ents[r["at"]].get("based") == state or under(ents.get(ents[r["at"]].get("home") or ents[r["at"]].get("based") or "", {}))))]
+        if not mine or en not in reg:
+            continue
+        p = reg[en]
+        said = [f"{eid} {name}: " + " ".join(x for x in re.split("(?<=。)", t) if p["zh"] in x)[:600] for eid, name, t in texts if p["zh"] in t]
+        out["people"].append({"id": p["id"], "zh": p["zh"], "en": p["en"],
+                              "roles": [{"at": r["at"], "at_zh": ents[r["at"]]["names"]["zh"], "role": r["role"], "title": r["title"], "party": r.get("party")} for r in mine],
+                              "mentioned": said[:8]})
+    for e in ents.values():
+        if e.get("kind") == "division" and under(e) and e["id"] != state:
+            out["places"].append({"id": e["id"], "zh": e["names"]["zh"], "en": e["names"]["en"], "subtype": e.get("subtype"),
+                                  "founded": (e.get("traits") or {}).get("founded")})
+        elif e.get("kind") == "party" and (e.get("home") == state or under(ents.get(e.get("home") or "", {}))):
+            out["parties"].append({"id": e["id"], "zh": e["names"]["zh"], "en": e["names"]["en"]})
+        elif e.get("kind") == "organization" and (e.get("based") == state or under(e)):
+            out["organisations"].append({"id": e["id"], "zh": e["names"]["zh"], "en": e["names"]["en"]})
+    return out
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "brief":
+        print(json.dumps(brief(sys.argv[2]), ensure_ascii=False, indent=1))
+        return
     if cmd not in ("freeze", "check"):
         sys.exit(__doc__)
     drawn = drawn_names()

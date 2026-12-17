@@ -60,3 +60,288 @@ def registry_errors(registry: list[dict], entities: dict) -> list[str]:
         elif other := every_zh[en] - {by_en[en]["zh"]}:
             out.append(f"{en}: the cards call them {'/'.join(sorted(other))}, the registry {by_en[en]['zh']}")
     return out
+
+
+# M204: the roles that give a person a card (the user's scope, 2026-12-16): a state's or territory's leaders, former
+# leaders and heirs, ministers, judges, speakers, state offices (army, central bank, prosecutor …), the heads of the
+# provinces, party leaders and the heads of organisations and party internationals. Mayors, party officers and an
+# organisation's other officers keep their names on the cards they serve on, with no card of their own.
+CARD_ROLES = [
+    (r"^nation\.head$", "head"), (r"^nation\.executive\.head$", "head"), (r"^government\.executive\.head$", "head"),
+    (r"^legislature\.head$", "head"), (r"^legislature\.governor$", "head"),
+    (r"^nation\.executive\.deputy$", "deputy"), (r"^government\.executive\.deputy$", "deputy"), (r"^legislature\.deputy$", "deputy"),
+    (r"^nation\.heir$", "heir"), (r"^nation\.predecessors\[\]$", "former"),
+    (r"^government\.executive\.ministers\[\]$", "minister"), (r"^legislature\.ministers\[\]$", "minister"),
+    (r"^government\.judiciary$", "chief_justice"), (r"^legislature\.court$", "chief_justice"),
+    (r"^government\.judiciary\.judges\[\]$", "judge"), (r"^legislature\.court\.judges\[\]$", "judge"),
+    (r"^legislature\.speaker$", "speaker"), (r"^legislature\.upper\.speaker$", "speaker"),
+    (r"^legislature\.opposition$", "opposition"),
+    (r"^nation\.offices\[\]$", "office"), (r"^offices\[\]$", "office"), (r"^legislature\.agencies\[\]$", "office"),
+    (r"^council\.head$", "unit_head"),  # only a province's (a city's council head is its mayor)
+    (r"^leader$", "party_leader"), (r"^head$", "org_head"),
+]
+ROLE_ORDER = ["head", "deputy", "heir", "former", "speaker", "opposition", "minister", "chief_justice", "judge", "office",
+              "unit_head", "party_leader", "org_head"]
+
+
+def roles(entities: dict) -> dict[str, list[dict]]:
+    """Each person's roles on the built cards, by English name: where (at), the role, its title as that card gives it
+    (a minister's is the ministry's name), the party it names and whether the role gives a card."""
+    import re
+    pats = [(re.compile(p), r) for p, r in CARD_ROLES]
+    out: dict[str, list[dict]] = {}
+
+    def add(n, path, e, x):
+        if not (isinstance(n, dict) and isinstance(n.get("en"), str) and isinstance(n.get("zh"), str)) or n["en"].startswith("Unknown"):
+            return
+        role = next((r for pat, r in pats if pat.match(path)), None)
+        if role == "unit_head" and e.get("subtype") != "dependency":
+            role = None
+        if role == "party_leader" and e.get("kind") != "party" or role == "org_head" and e.get("kind") not in ("organization", "bloc"):
+            role = None
+        if role not in (None, "party_leader", "org_head") and e.get("kind") != "division":
+            role = None
+        title = (x or {}).get("ministry") or (x or {}).get("title") or {}
+        if e.get("kind") == "party" and path == "leader":
+            title = e.get("leader_title") or {}
+        out.setdefault(n["en"], []).append({"at": e["id"], "path": path, "role": role, "title": title, "party": (x or {}).get("party")})
+
+    def walk(x, path, e):
+        if isinstance(x, dict):
+            add(x.get("name"), path, e, x)
+            for k, v in x.items():
+                if k == "judges" and isinstance(v, list):
+                    for j in v:
+                        add(j, f"{path}.judges[]", e, None)
+                walk(v, f"{path}.{k}" if path else k, e)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, path + "[]", e)
+
+    for e in entities.values():
+        if e.get("kind") in ("division", "party", "organization", "bloc"):
+            if e.get("kind") == "party":
+                add(e.get("leader"), "leader", e, None)
+            walk(e, "", e)
+    return out
+
+
+def in_scope(person_roles: list[dict]) -> bool:
+    return any(r["role"] for r in person_roles)
+
+
+NOW = 2026  # the world's present year (DECISIONS, 2026-12-16)
+DATE = r"\d{4}(?:\.(?:0[1-9]|1[0-2]))?"
+WHEN = __import__("re").compile(rf"^({DATE})(?:–({DATE}|今))?$")
+TOKEN = __import__("re").compile(r"\[\[([a-z]+_[0-9a-z]{6}|country:[A-Z]{2})\]\]")
+LANG_PAIR = ("zh", "en")
+MILITARY = ("司令", "参谋长", "元帅", "将军", "指挥官", "总指挥", "卫队长", "统帅")
+
+
+def render(text: str, entities: dict, lang: str) -> str:
+    """Text with each [[id]] link written out as that entity's name."""
+    return TOKEN.sub(lambda m: ((entities.get(m.group(1)) or {}).get("names") or {}).get(lang, m.group(1)), text)
+
+
+def _day(x) -> bool:
+    """A YYYY-MM-DD that is a real day."""
+    import datetime
+    try:
+        return isinstance(x, str) and len(x) == 10 and bool(datetime.date.fromisoformat(x))
+    except ValueError:
+        return False
+
+
+def _year(s: str) -> int:
+    return int(str(s)[:4])
+
+
+def _texts(card: dict):
+    """Every {zh, en} text of a card, with where it is."""
+    for k in ("ethnicity", "language", "religion", "rank", "clergy", "party", "faction", "notes"):
+        if isinstance(card.get(k), dict):
+            yield k, card[k]
+    for k in ("titles", "posts", "career", "honours"):
+        for i, x in enumerate(card.get(k) or []):
+            yield f"{k}[{i}]", x
+    if isinstance((card.get("died") or {}).get("burial"), dict):
+        yield "died.burial", card["died"]["burial"]
+
+
+def _date_errors(card: dict, born: dict, entities: dict, say) -> list[str]:
+    """Dates in order, ages possible, the birthplace founded by the birth year."""
+    by = _year(born["date"])
+    place = born.get("place")
+    if place and place not in entities:
+        say(f"born.place {place} is not on the map")
+    elif place and isinstance(f := (entities[place].get("traits") or {}).get("founded"), int) and f > by:
+        say(f"born {by} in {entities[place]['names']['zh']}, founded {f}")
+    died = card.get("died")
+    last = NOW
+    if died:
+        if not _day(died.get("date")) or _year(died["date"]) < by:
+            say("died.date is YYYY-MM-DD, after birth")
+        else:
+            last = _year(died["date"])
+    if not died and NOW - by > 100:
+        say(f"alive at {NOW - by}")
+    prev = 0
+    for i, c in enumerate(card.get("career") or []):
+        m = WHEN.match(str(c.get("when", "")))
+        if not m:
+            say(f"career[{i}].when is YYYY, YYYY.MM, or a span of them (–今 for ongoing)")
+            continue
+        a = _year(m.group(1))
+        b = NOW if m.group(2) == "今" else _year(m.group(2)) if m.group(2) else a
+        if a < by or b > last or b < a:
+            say(f"career[{i}] {c['when']} is outside {by}–{last}")
+        if a < prev:
+            say(f"career[{i}] {c['when']} comes before the entry above it")
+        prev = a
+        if i and a - by < 14:
+            say(f"career[{i}] {c['when']}: aged {a - by}")
+    for i, p in enumerate(card.get("posts") or []):
+        since = str(p.get("since", ""))
+        if not __import__("re").match(rf"^{DATE}$", since) or not by + 18 <= _year(since) <= last:
+            say(f"posts[{i}].since is YYYY or YYYY.MM, from age 18")
+    return []
+
+
+def card_errors(card: dict, person: dict, person_roles: list[dict], entities: dict, honours: dict) -> list[str]:
+    """One card against the rules of M204: fields well formed, dates in order and ages possible, places and links
+    real, every role the cards give the person among the posts, the party the cards give in the party line, and rank,
+    clergy, titles and honours as the state allows."""
+    pid, out = card["id"], []
+    say = lambda m: out.append(f"{pid} {person['zh']}: {m}")  # noqa: E731
+    for k in ("ethnicity", "language", "religion", "rank", "clergy", "party", "faction", "notes", "born", "died", "local"):
+        if k in card and not isinstance(card[k], dict):
+            say(f"{k} is a mapping")
+            card = {**card, k: None}
+    for k in ("titles", "posts", "career", "honours"):
+        if k in card and not (isinstance(card[k], list) and all(isinstance(x, dict) for x in card[k])):
+            say(f"{k} is a list of mappings")
+            card = {**card, k: [x for x in card[k] if isinstance(x, dict)] if isinstance(card[k], list) else []}
+    for k, xs in (("career", "when"), ("posts", "since")):
+        for i, x in enumerate(card.get(k) or []):
+            if isinstance(x.get(xs), float):
+                say(f"{k}[{i}].{xs} {x[xs]}: write a year and month in quotes, '2001.10'")
+    for where, t in _texts(card):
+        if not (isinstance(t, dict) and all(isinstance(t.get(l), str) and t[l].strip() for l in LANG_PAIR)):
+            say(f"{where} needs zh and en")
+            continue
+        for l in LANG_PAIR:
+            for tok in TOKEN.findall(t[l]):
+                if tok not in entities:
+                    say(f"{where} links {tok}, which is not on the map")
+            if sorted(TOKEN.findall(t["zh"])) != sorted(TOKEN.findall(t["en"])):
+                say(f"{where}: zh and en link different places")
+                break
+    if card.get("sex") not in ("m", "f"):
+        say("sex is m or f")
+    born = card.get("born") or {}
+    if not _day(born.get("date")):
+        say("born.date is YYYY-MM-DD")
+    else:
+        out += _date_errors(card, born, entities, say)
+    died = card.get("died")
+    posts = " ".join(render(p.get("zh") or "", entities, "zh") for p in card.get("posts") or [])
+    if not died:
+        for r in person_roles:
+            if r["role"] in (None, "former", "judge"):
+                continue
+            want = (r["title"] or {}).get("zh", "")
+            want = want.split("（")[0]
+            if want and want not in posts:
+                say(f"no post names {want} ({entities[r['at']]['names']['zh']})")
+        if any(r["role"] == "judge" for r in person_roles) and "法官" not in posts and "大法官" not in posts:
+            say("a judge's posts name 法官")
+    parties = {r["party"] for r in person_roles if r.get("party")} | {r["at"] for r in person_roles if r["role"] == "party_leader"}
+    for p in parties:
+        if f"[[{p}]]" not in (card.get("party") or {}).get("zh", ""):
+            say(f"the cards seat them for {p}; the party line does not link it")
+    state = card.get("state")
+    rules = honours.get(state) or {}
+    if not rules:
+        say(f"state {state} has no rules in world/people/honours.yaml")
+    if card.get("titles") and not rules.get("cult") and not card.get("monarch"):
+        say("titles (称号) only where the state has a cult of the leader, or for a monarch")
+    military = any(any(w in ((r["title"] or {}).get("zh") or "") for w in MILITARY) for r in person_roles if r["role"] not in (None, "former"))
+    if military and not card.get("rank"):
+        say("a military role needs a rank")
+    cap = {"low": 4, "normal": 10, "high": 200}.get(rules.get("pomp", "normal"), 10)
+    if len(card.get("honours") or []) > cap:
+        say(f"{len(card['honours'])} honours where {state} gives at most {cap}")
+    return out
+
+
+CARD_KEYS = ("id", "state", "monarch", "local", "sex", "born", "died", "ethnicity", "language", "religion", "rank", "clergy",
+             "titles", "posts", "career", "party", "faction", "notes", "honours")
+PORTRAITS = __import__("pathlib").Path(__file__).resolve().parents[2] / "public" / "portraits"
+
+
+def annotate(world, entities: dict) -> list[str]:
+    """M204: a person entity for each card in world/people/cards/ (kind person), and on every card that names a person
+    with one, their id beside the name, so the site can open it. Returns the cards' errors (the build warns them)."""
+    reg = {p["id"]: p for p in world.people}
+    by_en = {p["en"]: p["id"] for p in world.people}
+    person_roles = roles(entities)
+    errors, carded = [], set()
+    for card in world.person_cards:
+        pid = card.get("id")
+        if pid not in reg:
+            errors.append(f"person card {pid} is not in world/people/registry.yaml")
+            continue
+        if pid in carded:
+            errors.append(f"{pid} has two cards")
+            continue
+        if extra := set(card) - set(CARD_KEYS):
+            errors.append(f"{pid}: unknown keys {sorted(extra)}")
+        p, rs = reg[pid], person_roles.get(reg[pid]["en"], [])
+        carded.add(pid)
+        main = min((r for r in rs if r["role"]), key=lambda r: ROLE_ORDER.index(r["role"]), default=None)
+        e = {"id": pid, "kind": "person", "subtype": main["role"] if main else "other", "status": "canon",
+             "names": {"zh": p["zh"], "en": p["en"], **(card.get("local") or {})},
+             "roles": sorted({(r["at"], r["role"], (r["title"] or {}).get("zh")): {"at": r["at"], "role": r["role"], "title": r["title"]}
+                              for r in rs if r["role"]}.values(), key=lambda r: ROLE_ORDER.index(r["role"])),
+             "state": card.get("state"), **({"notes": card["notes"]} if "notes" in card else {}),
+             "person": {k: card[k] for k in CARD_KEYS if k in card and k not in ("id", "local", "state", "notes")}}
+        if (st := entities.get(card.get("state") or "")):  # under their state, as its cities are: scope, explore, search
+            e["ancestors"] = [*(st.get("ancestors") or []), st["id"]]
+        if (PORTRAITS / f"{pid}.webp").exists():
+            e["portrait"] = f"portraits/{pid}.webp"
+        entities[pid] = e
+    for card in world.person_cards:  # once every card's entity exists, so a card may link a person whose card comes later
+        if card.get("id") in carded and entities.get(card["id"], {}).get("kind") == "person":
+            errors += card_errors(card, reg[card["id"]], person_roles.get(reg[card["id"]]["en"], []), entities, world.honours)
+    ids = {by_en[en] for en in by_en if by_en[en] in carded}
+
+    def mark(n):
+        if isinstance(n, dict) and isinstance(n.get("en"), str) and (pid := by_en.get(n["en"])) in carded:
+            n["id"] = pid
+
+    def walk(x):
+        if isinstance(x, dict):
+            mark(x.get("name"))
+            for k, v in x.items():
+                if k == "judges" and isinstance(v, list):
+                    for j in v:
+                        mark(j)
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    if ids:
+        for e in entities.values():
+            if e.get("kind") in ("division", "party", "organization", "bloc"):
+                if e.get("kind") == "party":
+                    mark(e.get("leader"))
+                walk(e)
+    return errors
+
+
+def coverage(world, entities: dict) -> list[str]:
+    """Everyone in the card scope who has no card yet."""
+    carded = {c.get("id") for c in world.person_cards}
+    reg = {p["en"]: p for p in world.people}
+    return [f"{reg[en]['id']} {reg[en]['zh']}" for en, rs in roles(entities).items() if in_scope(rs) and en in reg and reg[en]["id"] not in carded]

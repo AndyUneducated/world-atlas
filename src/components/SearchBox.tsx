@@ -54,6 +54,7 @@ type ExploreGroup =
   | "wonders"
   | "parties"
   | "organizations"
+  | "people"
   | "roads"
   | "transit"
   | NaturalGroup
@@ -66,6 +67,7 @@ const EXPLORE_GROUPS: ExploreGroup[] = [
   "wonders",
   "parties",
   "organizations",
+  "people",
   "roads",
   "transit",
   ...NATURAL_GROUPS,
@@ -81,6 +83,7 @@ const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
   roads: "exploreRoads",
   transit: "exploreTransit",
   organizations: "exploreOrganizations",
+  people: "explorePeople",
   mountains: "exploreMountains",
   waters: "exploreWaters",
   coasts: "exploreCoasts",
@@ -514,6 +517,25 @@ export function SearchBox() {
         },
       ),
     );
+    // M205: people under their state, in the order of their highest role (leaders first)
+    const ROLE_ORDER = ["head", "deputy", "heir", "former", "speaker", "opposition", "minister", "chief_justice", "judge", "office", "unit_head", "party_leader", "org_head"];
+    const roleRank = (e: Entity) => {
+      const i = ROLE_ORDER.indexOf(e.roles?.[0]?.role ?? "");
+      return i < 0 ? ROLE_ORDER.length : i;
+    };
+    const persons = Object.values(data.entities).filter((e) => e.kind === "person" && inScope(e));
+    const byState = new Map<string, Entity[]>();
+    for (const e of persons) byState.set(e.state ?? "", [...(byState.get(e.state ?? "") ?? []), e]);
+    parts.people = [...byState.entries()]
+      .sort(([a], [b]) => (stateAt.get(a) ?? 1e9) - (stateAt.get(b) ?? 1e9) || a.localeCompare(b))
+      .flatMap(([sid, list]) =>
+        sub(
+          sid,
+          data.entities[sid] ? shortName(data.entities[sid], lang) : "",
+          list.sort((a, b) => roleRank(a) - roleRank(b) || displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")),
+          (e) => e.roles?.[0]?.title?.[lang],
+        ),
+      );
     // blocs: those with a member in the scope
     // M196: the states' blocs, then the party internationals (those with a member party in the scope)
     const blocs = Object.values(data.entities).filter((e) => e.kind === "bloc");
@@ -1122,6 +1144,7 @@ export function SearchBox() {
                                 />
                               </span>
                             ) : g === "organizations" ||
+                              g === "people" ||
                               NATURAL_GROUPS.includes(g as NaturalGroup) ||
                               g === "airports" ||
                               g === "military" ? (

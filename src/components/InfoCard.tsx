@@ -31,6 +31,7 @@ import { IndicatorRows, indicatorReference, type Reference } from "./Indicators"
 import { Emblem, Flag, hasEmblem } from "./Emblem";
 import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections, STANDING_KEYS } from "./Politics";
 import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
+import { PersonName, PersonSections, Portrait } from "./Person";
 import { RouteTimeline } from "./RouteTimeline";
 import { RelationsSection, relationSummary } from "./Relations";
 import { Climograph } from "./Climograph";
@@ -801,7 +802,9 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
           </button>
         )}
         <div className="relative flex items-start gap-3.5">
-          {badgeOwner && hasEmblem(badgeOwner) ? (
+          {entity.kind === "person" ? (
+            <Portrait entity={entity} accent={accent} />
+          ) : badgeOwner && hasEmblem(badgeOwner) ? (
             <TiltBadge glow={accent}>
               <Emblem entity={badgeOwner} size={64} className="drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]" />
             </TiltBadge>
@@ -848,6 +851,15 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
                   </li>
                 ))}
             </ul>
+            {entity.person?.titles?.length ? (
+              <ul className="mt-2 flex flex-wrap gap-1">
+                {entity.person.titles.map((x) => (
+                  <li key={x.zh} className="rounded-md border border-amber-400/40 bg-amber-400/10 px-1.5 py-px text-[11px] text-amber-600 dark:text-amber-400">
+                    {x[lang]}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             {entity.wonder && (
               <p className="mt-2 text-[12.5px] leading-snug text-violet-500">
                 {entity.wonder.structure && <span className="font-semibold">{wonderName(entity, lang)} · </span>}
@@ -869,7 +881,9 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
         </div>
       )}
 
-      {isGroupedCard(entity) ? (
+      {entity.kind === "person" ? (
+        <PersonSections data={data} entity={entity} lang={lang} />
+      ) : isGroupedCard(entity) ? (
         <CardGroups
           data={data}
           entity={entity}
@@ -1132,7 +1146,7 @@ function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: 
     ) : null;
   };
   const rows: [string, ReactNode][] = [
-    ...(entity.head ? [[entity.head.title[lang], entity.head.name[lang]] as [string, ReactNode]] : []),
+    ...(entity.head ? [[entity.head.title[lang], <PersonName name={entity.head.name} lang={lang} />] as [string, ReactNode]] : []),
     ...(entity.based ? [[t("orgBased", lang), link(entity.based)] as [string, ReactNode]] : []),
     ...(entity.hq ? [[t("orgHq", lang), link(entity.hq)] as [string, ReactNode]] : []),
     ...(entity.founded ? [[t("orgFounded", lang), String(entity.founded)] as [string, ReactNode]] : []),

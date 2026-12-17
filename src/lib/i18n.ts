@@ -20,6 +20,37 @@ const STRINGS = {
   exploreCoasts: { zh: "岛屿与海岸", en: "Islands and coasts" },
   exploreLandforms: { zh: "冰川与地形", en: "Glaciers and landforms" },
   exploreOrganizations: { zh: "组织", en: "Organisations" },
+  explorePeople: { zh: "人物", en: "People" },
+  person: { zh: "人物", en: "Person" },
+  personBasic: { zh: "基本信息", en: "Basic facts" },
+  personPosts: { zh: "现任职务", en: "Current posts" },
+  personCareer: { zh: "履历", en: "Career" },
+  personPartyFaction: { zh: "党籍和派系", en: "Party and faction" },
+  personLife: { zh: "生平", en: "Life" },
+  personHonours: { zh: "荣誉和勋章", en: "Honours" },
+  personBorn: { zh: "出生", en: "Born" },
+  personDied: { zh: "去世", en: "Died" },
+  personAge: { zh: "年龄", en: "Age" },
+  personBurial: { zh: "墓地", en: "Buried" },
+  personSex: { zh: "性别", en: "Sex" },
+  personMale: { zh: "男", en: "Male" },
+  personFemale: { zh: "女", en: "Female" },
+  personEthnicity: { zh: "民族", en: "Ethnicity" },
+  personLanguage: { zh: "母语", en: "Mother tongue" },
+  personReligion: { zh: "宗教", en: "Religion" },
+  personRank: { zh: "军衔", en: "Rank" },
+  personClergy: { zh: "教阶和法号", en: "Clerical rank and name" },
+  personParty: { zh: "党籍", en: "Party" },
+  personFaction: { zh: "派系", en: "Faction" },
+  peopleHeads: { zh: "国家领导人", en: "Leaders" },
+  peopleCabinet: { zh: "内阁", en: "Cabinet" },
+  peopleCourts: { zh: "法院", en: "Courts" },
+  peopleOffices: { zh: "国家要职", en: "State offices" },
+  peopleProvinces: { zh: "省级", en: "Provinces" },
+  peopleParties: { zh: "党魁", en: "Party leaders" },
+  peopleOrgs: { zh: "组织负责人", en: "Heads of organisations" },
+  peopleFormer: { zh: "前任领导人", en: "Former leaders" },
+  peopleOther: { zh: "其他人物", en: "Others" },
   trunkRoads: { zh: "干线公路", en: "Trunk roads" },
   secondaryRoads: { zh: "次级公路", en: "Secondary roads" },
   trunkRoad: { zh: "干线公路", en: "Trunk road" },
@@ -730,6 +761,7 @@ export function kindLabel(e: Entity, lang: Lang): string {
   if (e.subtype === "station" && e.source === "generated:metro") return STRINGS.metroStation[lang];
   if (e.subtype === "station") return STRINGS.railStation[lang];
   if (e.special_status && SPECIAL_LABELS[e.special_status]) return SPECIAL_LABELS[e.special_status][lang];
+  if (e.kind === "person") return e.roles?.[0]?.title?.[lang] || STRINGS.person[lang];
   if (e.title) return e.title[lang] ?? e.title.zh; // a state's first-level unit: 省, 自治区, 殖民地 …
   return SUBTYPE_LABELS[e.subtype ?? ""]?.[lang] ?? e.subtype ?? "";
 }

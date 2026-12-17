@@ -24,8 +24,8 @@ from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import cache, climate, common, economy, plates, politics, sites, traffic  # noqa: E402
-from atlas.common import OUT, log, write_geojson  # noqa: E402
+from atlas import cache, climate, common, economy, people, plates, politics, sites, traffic  # noqa: E402
+from atlas.common import OUT, log, warn, write_geojson  # noqa: E402
 from atlas.dem_tiles import TILE_PX, merge_dem_tiles, pack_dem_tiles, zoom_range  # noqa: E402
 from atlas.region import LAYERS, build_region  # noqa: E402
 from atlas.routes import merge_crossings  # noqa: E402
@@ -118,7 +118,7 @@ def refresh_text(world: World) -> None:
     annotate_states(world, entities)
     # as a full build would: parties and organisations come only from politics, and what the post-merge steps
     # write starts again from the sources, so a council, an organisation or traits taken out of them go too
-    for eid in [k for k, v in entities.items() if v.get("kind") in ("party", "organization")]:
+    for eid in [k for k, v in entities.items() if v.get("kind") in ("party", "organization", "person")]:
         del entities[eid]
     for eid, e in entities.items():
         for k in ANNOTATED_KEYS:
@@ -129,6 +129,8 @@ def refresh_text(world: World) -> None:
     economy.annotate(world, entities)
     politics.annotate(world, entities)
     plates.annotate(world, entities)
+    for msg in people.annotate(world, entities):
+        warn(msg)
     write_entities(entities)
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     manifest["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -145,8 +147,10 @@ ANNOTATED_KEYS = ("economy", "demographics", "council", "legislature", "election
 def write_entities(entities: dict) -> None:
     """entities.json, without the keys only the build reads."""
     out = {eid: {k: v for k, v in e.items() if k not in BUILD_ONLY_KEYS} for eid, e in entities.items()}
-    with open(OUT / "entities.json", "w", encoding="utf-8") as f:
+    tmp = OUT / "entities.json.tmp"  # written whole, then swapped in: a failure leaves the last good file
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    tmp.replace(OUT / "entities.json")
 
 
 def region_worker(name: str, fresh: bool, stale_ok: bool):
@@ -254,6 +258,8 @@ def main():
     climate.annotate(world, entities, layers["divisions"])
     politics.annotate(world, entities)
     plates.annotate(world, entities)
+    for msg in people.annotate(world, entities):
+        warn(msg)
     dem_bounds = [f(r["frame_bounds"][i] for r in regions) for i, f in enumerate((min, min, max, max))]
     # the old output stays until every region and every merged step has succeeded
     if OUT.exists():

@@ -5,11 +5,13 @@ import {
   Users,
   Newspaper,
   HandHeart,
+  UserRound,
 } from "lucide-react";
 import type { Entity } from "../lib/types";
 
 export function EntityIcon({ entity, className }: { entity: Entity; className?: string }) {
   const props = { className, strokeWidth: 1.8 };
+  if (entity.kind === "person") return <UserRound {...props} />;
   if (entity.kind === "organization") {
     if (entity.subtype === "media") return <Newspaper {...props} />;
     if (entity.subtype === "religious") return <Church {...props} />;

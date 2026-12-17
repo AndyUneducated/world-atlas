@@ -39,6 +39,7 @@ import {
   useCardOpen,
 } from "./CardParts";
 import { Emblem, hasEmblem } from "./Emblem";
+import { PersonList, PersonName } from "./Person";
 import { Hemicycle } from "./Hemicycle";
 import {
   DepartmentsSection,
@@ -439,7 +440,7 @@ export function Holder({
   const p = party ? data.entities[party] : undefined;
   return (
     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span className="text-ink">{name[lang]}</span>
+      <PersonName name={name} lang={lang} />
       {p ? (
         <PartyChip party={p} lang={lang} />
       ) : note ? (
@@ -598,7 +599,7 @@ function runoffRow(
           {pct(h.vote, lang)}
         </span>
         <span className="text-faint">{t("versus", lang)}</span>
-        {r.name && <span className="text-ink">{r.name[lang]}</span>}
+        {r.name && <PersonName name={r.name} lang={lang} />}
         {p && <PartyChip party={p} lang={lang} />}
         <span className="text-muted tabular-nums">{pct(r.vote, lang)}</span>
       </span>,
@@ -706,7 +707,7 @@ export function MinisterList<
               {holder ? (
                 holder(m)
               ) : (
-                <span className="text-ink">{m.name[lang]}</span>
+                <PersonName name={m.name} lang={lang} />
               )}
             </li>
           ))}
@@ -744,15 +745,13 @@ export function CourtBody({
           ...(court.law
             ? [[t("legalSystem", lang), court.law[lang]] as [string, ReactNode]]
             : []),
-          [court.title[lang], court.name[lang]],
+          [court.title[lang], <PersonName name={court.name} lang={lang} />],
           ...(court.judges.length
             ? [
                 [
                   t("judges", lang),
                   <span className="leading-relaxed text-ink">
-                    {court.judges
-                      .map((j) => j[lang])
-                      .join(lang === "zh" ? "、" : ", ")}
+                    <PersonList names={court.judges} lang={lang} />
                   </span>,
                 ] as [string, ReactNode],
               ]
@@ -866,7 +865,7 @@ export function OfficeRows({
           [
             a.names[lang],
             <span className="text-ink">
-              <span className="text-muted">{a.title[lang]}</span> {a.name[lang]}
+              <span className="text-muted">{a.title[lang]}</span> <PersonName name={a.name} lang={lang} />
             </span>,
           ] as [string, ReactNode],
       )}
@@ -1030,7 +1029,7 @@ export function CouncilSection({
     return (
       <Section title={t("politicsTitle", lang)} flat>
         <Branch label={t("executive", lang)}>
-          <Rows rows={[[c.head.title[lang], c.head.name[lang]]]} />
+          <Rows rows={[[c.head.title[lang], <PersonName name={c.head.name} lang={lang} />]]} />
         </Branch>
         <Branch label={t("cityBody", lang)}>
           <BodyName
@@ -1375,7 +1374,10 @@ export function PartySections({
     return h ? (
       <span>
         {name[lang]}
-        <span className="text-muted">{` · ${h.title[lang]} ${h.name[lang]}`}</span>
+        <span className="text-muted">
+          {` · ${h.title[lang]} `}
+          <PersonName name={h.name} lang={lang} className="text-muted" />
+        </span>
       </span>
     ) : (
       name[lang]
@@ -1473,7 +1475,7 @@ export function PartySections({
                 : []),
               ...(entity.second
                 ? [
-                    [entity.second.title[lang], entity.second.name[lang]] as [
+                    [entity.second.title[lang], <PersonName name={entity.second.name} lang={lang} />] as [
                       string,
                       ReactNode,
                     ],
@@ -1677,7 +1679,7 @@ export function PartySections({
                       {shortName(at, lang)}
                     </span>
                     {role && <Tag tone="gov">{role}</Tag>}
-                    <span className="shrink-0 text-ink">{b.name[lang]}</span>
+                    <PersonName name={b.name} lang={lang} className="shrink-0 text-ink" plain />
                   </button>
                 </li>
               );

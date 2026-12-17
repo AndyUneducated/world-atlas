@@ -9,7 +9,8 @@ export type LngLat = [number, number];
 export const NAME_LANGS = ["zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri", "art-x-vanian", "art-x-arshaveti"] as const;
 export type NameLang = (typeof NAME_LANGS)[number];
 type Names = Partial<Record<NameLang, string>> & { zh: string; en: string };
-export type Localized = { zh: string; en: string };
+/** Text in both languages; a person's name carries their id where they have a card (M204). */
+export type Localized = { zh: string; en: string; id?: string };
 
 /** A city flag: a layout from lib/cityFlags.tsx, its tinctures in the layout's order and an optional charge. */
 export interface CityFlagSpec {
@@ -39,7 +40,7 @@ export interface CityFlagSpec {
   extra?: { charge: string; color: string; x: number; y: number; size: number }[];
 }
 
-type EntityKind = "division" | "natural" | "route" | "place" | "party" | "bloc" | "organization";
+type EntityKind = "division" | "natural" | "route" | "place" | "party" | "bloc" | "organization" | "person";
 type StructureKind = "bridge" | "tunnel" | "snow_shed";
 type EntityStatus = "canon" | "draft" | "generated";
 
@@ -61,6 +62,25 @@ interface EntityStats {
   undersea_tunnel_km?: number;
   /** Districts: length of the skyway network. */
   skyways_km?: number;
+}
+
+/** A person card's parts (M204). Text links places, parties and organisations as [[id]]. */
+export interface PersonFacts {
+  monarch?: boolean;
+  sex?: "m" | "f";
+  born?: { date: string; place?: string };
+  died?: { date: string; place?: string; burial?: Localized };
+  ethnicity?: Localized;
+  language?: Localized;
+  religion?: Localized;
+  rank?: Localized;
+  clergy?: Localized;
+  titles?: Localized[];
+  posts?: (Localized & { since: string })[];
+  career?: (Localized & { when: string })[];
+  party?: Localized;
+  faction?: Localized;
+  honours?: Localized[];
 }
 
 export interface Entity {
@@ -90,6 +110,11 @@ export interface Entity {
   motto?: Localized;
   parent?: string;
   ancestors?: string[];
+  /** People (M204): the state whose card they belong to, their roles on other cards, the card's parts and portrait. */
+  state?: string;
+  portrait?: string;
+  roles?: { at: string; role: string; title: Localized }[];
+  person?: PersonFacts;
   children?: string[];
   /** A city's id; for China and the United States, whose cities are not on the map, the capital's names. */
   capital?: string | Localized | null;

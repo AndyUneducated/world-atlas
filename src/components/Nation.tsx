@@ -49,6 +49,7 @@ import type {
   WarStatus,
 } from "../lib/types";
 import { useAtlas } from "../store";
+import { PersonName } from "./Person";
 
 const STRENGTH: Localized[] = [
   { zh: "微弱", en: "Token" },
@@ -316,9 +317,9 @@ function IdentitySection({
       <Rows
         rows={[
           [t("governmentForm", lang), facts.government[lang]],
-          [facts.head.title[lang], facts.head.name[lang]],
+          [facts.head.title[lang], <PersonName name={facts.head.name} lang={lang} />],
           ...(facts.heir
-            ? ([[facts.heir.title[lang], facts.heir.name[lang]]] as [
+            ? ([[facts.heir.title[lang], <PersonName name={facts.heir.name} lang={lang} />]] as [
                 string,
                 ReactNode,
               ][])
@@ -330,7 +331,7 @@ function IdentitySection({
                   <ul key="p" className="space-y-1">
                     {facts.predecessors.map((p) => (
                       <li key={p.name.en} className="leading-snug">
-                        <span className="text-ink">{p.name[lang]}</span>
+                        <PersonName name={p.name} lang={lang} />
                         <span className="text-muted"> · {p.title[lang]}</span>
                         {p.note && (
                           <span className="block text-[12px] text-muted">
@@ -452,7 +453,7 @@ function GovernmentSection({
                               lang={lang}
                             />
                           ) : (
-                            o.name[lang]
+                            <PersonName name={o.name} lang={lang} />
                           ),
                         ] as [string, ReactNode],
                     )}
@@ -1421,7 +1422,7 @@ function internationalGroups(
       : []),
     ...(entity.head
       ? [
-          [entity.head.title[lang], entity.head.name[lang]] as [
+          [entity.head.title[lang], <PersonName name={entity.head.name} lang={lang} />] as [
             string,
             ReactNode,
           ],

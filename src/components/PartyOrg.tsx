@@ -6,6 +6,7 @@ import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
 import { Rows, Section, Sub, useCardOpen } from "./CardParts";
 import { Emblem, hasEmblem } from "./Emblem";
+import { PersonName } from "./Person";
 
 const OFFICES_SHOWN = 8;
 
@@ -46,7 +47,7 @@ export function OrgansSection({
               {o.head && (
                 <span className="text-muted">
                   · {o.head.title[lang]}{" "}
-                  <span className="text-ink">{o.head.name[lang]}</span>
+                  <PersonName name={o.head.name} lang={lang} />
                 </span>
               )}
             </p>
@@ -96,7 +97,7 @@ export function DepartmentsSection({
             <span className="leading-snug text-ink">{d.names[lang]}</span>
             <span className="leading-snug text-muted">
               {d.head.title[lang]}{" "}
-              <span className="text-ink">{d.head.name[lang]}</span>
+              <PersonName name={d.head.name} lang={lang} />
             </span>
           </li>
         ))}
@@ -155,7 +156,7 @@ export function OfficesHeldSection({
                         : p.title[lang]}
                     </span>
                     <span className="leading-snug text-ink">
-                      {p.name[lang]}
+                      <PersonName name={p.name} lang={lang} />
                     </span>
                   </li>
                 ))}
@@ -325,7 +326,7 @@ export function OrgProfileSection({
         <Section title={t("leadership", lang)}>
           <Rows
             rows={officers.map(
-              (o) => [o.title[lang], o.name[lang]] as [string, ReactNode],
+              (o) => [o.title[lang], <PersonName name={o.name} lang={lang} />] as [string, ReactNode],
             )}
             ddClassName="text-ink"
           />

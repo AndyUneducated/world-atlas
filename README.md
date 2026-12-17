@@ -54,7 +54,7 @@ figures on the route cards are computed over the whole map.
 | `world/names/` | Stems and suffixes for generated street names |
 | `world/climate.yaml`, `economy.yaml`, `politics.yaml` | Climate, economy and population, and election models |
 | `world/party-structure/` | Each party's and organisation's organs, departments and officeholders |
-| `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name |
+| `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name; person cards (`cards/*.yaml`); each state's rules for titles and honours (`honours.yaml`) |
 | `pipeline/` | Python generator |
 | `src/` | Web app |
 
@@ -116,6 +116,13 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   governments and assemblies of their own. Institutions are stored under plain names (领地议会) and
   shown with their place outside their own card. Parties carry organs, departments, the offices
   their people hold and the party international they belong to.
+- **People.** Leaders, former leaders, heirs, ministers, judges, speakers, state officers, provincial
+  governors, party leaders and the heads of organisations have person cards (`world/people/cards/`),
+  all with the same parts in the same order: born, posts held now, career from birth, party, life and
+  honours; rank, clerical rank and titles only where they apply. Card text links a place, party or
+  organisation as `[[id]]`; every card that names a person with a card links to it. The build checks
+  dates, ages, birthplaces, that every office the cards give a person is among their posts, and each
+  state's rules for titles and honours (`world/people/honours.yaml`).
 - **Flags.** Every flag below a state (cities, provinces, parties, organisations) has a design
   record in `world/registry/flags/` that gives its era, pattern, what it inherits and what each
   colour and charge means; the record replaces the entity's own `flag` and `flag_notes`.
@@ -202,7 +209,7 @@ They also need matplotlib: `pip install -r pipeline/requirements-tools.txt`.
 | `elections.py [territory] [--districts]` | Rerun the elections with the current sources: seats, cabinet, mayors, councils |
 | `names.py save <file>` / `names.py diff <a> <b>` | Snapshot and compare the generated station and route names around a naming change |
 | `replace.py <edits.yaml> [--dry]` | A batch of exact text replacements, applied all or nothing |
-| `people.py freeze` / `people.py check` | Register everyone the last build drew or named who is not in `world/people/registry.yaml` yet; the build then takes their names from there, so nothing added later renames anyone |
+| `people.py freeze` / `people.py check` / `people.py brief <state>` | Register everyone the last build drew or named who is not in `world/people/registry.yaml` yet; the build then takes their names from there, so nothing added later renames anyone |
 
 Flags have two tools of their own: `python pipeline/flagcheck.py [id …]` runs the ten flag checks without a build,
 and `python pipeline/flagpreview.py <group>` writes one design-record file for the flag sheet at

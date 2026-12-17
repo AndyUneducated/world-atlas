@@ -1068,9 +1068,24 @@ def check_plates(world: World, ents: dict) -> dict[str, list[str]]:
     return {"licence plates": bad}
 
 
+PEOPLE_COMPLETE = False  # M215 turns on: everyone in the card scope has a card
+
+
 def check_people(world: World, ents: dict) -> dict[str, list[str]]:
-    """M203: everyone the cards name is in the person registry, once, under the name the cards give."""
-    return {"person registry (M203)": people.registry_errors(world.people, ents)}
+    """M203: everyone the cards name is in the person registry, once, under the name the cards give. M204: every
+    person card keeps its rules (dates, ages, places, posts, party, rank, titles, honours); M215: everyone in scope has one."""
+    reg = {p["id"]: p for p in world.people}
+    rs = people.roles(ents)
+    cards = [e for c in world.person_cards if c.get("id") in reg
+             for e in people.card_errors(c, reg[c["id"]], rs.get(reg[c["id"]]["en"], []), ents, world.honours)]
+    missing = [c.get("id") for c in world.person_cards if c.get("id") not in reg or c.get("id") not in ents]
+    out = {"person registry (M203)": people.registry_errors(world.people, ents),
+           "person cards (M204)": cards + [f"{m}: card not built (not registered, or the build is older than the card)" for m in missing]}
+    gaps = people.coverage(world, ents)
+    print(f"     person cards: {len(world.person_cards)} written, {len(gaps)} in scope still to write")
+    if PEOPLE_COMPLETE:
+        out["everyone in scope has a person card (M215)"] = gaps
+    return out
 
 
 def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:

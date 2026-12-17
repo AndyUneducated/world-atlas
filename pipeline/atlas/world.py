@@ -215,6 +215,14 @@ def chamber_errors(leg: dict) -> list[str]:
     return out
 
 
+class _TextDates(yaml.SafeLoader):
+    """A person card's 1968-03-14 stays the text it was written as (the card check reads it), even when no such day is."""
+
+
+_TextDates.yaml_implicit_resolvers = {k: [(tag, rx) for tag, rx in v if tag != "tag:yaml.org,2002:timestamp"]
+                                      for k, v in yaml.SafeLoader.yaml_implicit_resolvers.items()}
+
+
 class World:
     def __init__(self, root: Path = WORLD_DIR):
         self.root = root
@@ -246,6 +254,11 @@ class World:
         # every person's permanent id and name (M203): the drawn officeholders by their draw keys, the written ones by name
         reg = root / "people" / "registry.yaml"
         self.people: list[dict] = (_load(reg).get("people") or []) if reg.exists() else []
+        # person cards (M204), one file per state or group, and each state's rules for titles and honours
+        self.person_cards: list[dict] = [c for p in sorted((root / "people" / "cards").glob("*.yaml"))
+                                         for c in (yaml.load(p.read_text(encoding="utf-8"), Loader=_TextDates) or {}).get("cards") or []]
+        hon = root / "people" / "honours.yaml"
+        self.honours: dict = (_load(hon).get("states") or {}) if hon.exists() else {}
         self.structure_errors = self._merge_structure(root / "party-structure")
         self.flag_record_errors = self._merge_flag_records(root / "registry" / "flags")
         # every state: the countries of the registry and the states drawn on the map (subtype country)
