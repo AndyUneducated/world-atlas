@@ -5,7 +5,9 @@
 
 A prompt is the fixed house style, the person's age and sex, the look of their state (world/people/looks.yaml) or,
 for someone born abroad, the ethnicity on their card, and the dress of their role (military, clergy, judge, monarch
-or civilian). The seed comes from the person's id, so a portrait is redrawn the same. Masters (768×1024 PNG) stay in
+or civilian). The seed comes from the person's id, so a portrait is redrawn the same; a person listed in
+world/people/portrait-takes.yaml with take n > 1 gets a fresh seed and fresh pose, light and background picks (a retake
+of a portrait that came out too like another's), and `make` redraws it. Masters (768×1024 PNG) stay in
 the generator's folder, outside the repository; the site gets public/portraits/<id>.webp at the same 768×1024 (one file for the card and the large view), which the build
 links on the card. The generator lives in $PORTRAIT_GEN (default ~/.portrait-gen: a venv with mflux, and batch.py)."""
 from __future__ import annotations
@@ -29,10 +31,17 @@ GEN = Path(os.environ.get("PORTRAIT_GEN", Path.home() / ".portrait-gen"))
 WEB = ROOT / "public" / "portraits"
 LOOKS = ROOT / "world" / "people" / "looks.yaml"  # the house style (_style) and each state's look and dress
 JUDGES = ("judge", "chief_justice")
+TAKES = ROOT / "world" / "people" / "portrait-takes.yaml"  # id → take number, for retakes
 BROAD = {"east asian", "white", "black", "latina", "latino", "han chinese", "chinese"}
 
 
-def prompt(card: dict, roles: list[dict], looks: dict) -> str:
+def key(pid: str, takes: dict[str, int]) -> str:
+    """What the seed and the picks hash: the id, or the id and its take for a retake."""
+    n = takes.get(pid, 1)
+    return pid if n <= 1 else f"{pid}#{n}"
+
+
+def prompt(card: dict, roles: list[dict], looks: dict, takes: dict[str, int] | None = None) -> str:
     born = int(card["born"]["date"][:4])
     age = (int(card["died"]["date"][:4]) if card.get("died") else P.NOW) - born
     sex = "woman" if card.get("sex") == "f" else "man"
@@ -59,19 +68,28 @@ def prompt(card: dict, roles: list[dict], looks: dict) -> str:
     if ("muslim" in faith or "islam" in faith) and "turban" not in wear and "cap" not in wear and "headscarf" not in wear:
         wear += ", a small embroidered round cap" if sex == "man" else ", a neat headscarf"
     v = looks.get("_vary") or {}
-    pick = lambda k: (lambda xs: xs[int(hashlib.sha1(f"{card['id']}:{k}".encode()).hexdigest()[:8], 16) % len(xs)] if xs else "")(v.get(k) or [])  # noqa: E731
+    kk = key(card["id"], takes or {})
+    pick = lambda k: (lambda xs: xs[int(hashlib.sha1(f"{kk}:{k}".encode()).hexdigest()[:8], 16) % len(xs)] if xs else "")(v.get(k) or [])  # noqa: E731
     wear = wear.replace("dark suit", f"{pick('suit')} suit") if "dark suit" in wear else wear
     scene = ", ".join(x for x in (pick("pose"), pick("light"), pick("background"), pick("brush")) if x)
     face = pick("expression") or "calm composed expression"
     return f"{looks['_style']} {scene}. The sitter: a {age}-year-old {sex}, {look}{own_look}, wearing {wear}, {face}."
 
 
-def seed(pid: str) -> int:
-    return int(hashlib.sha1(pid.encode()).hexdigest()[:8], 16)
+def seed(pid: str, takes: dict[str, int] | None = None) -> int:
+    return int(hashlib.sha1(key(pid, takes or {}).encode()).hexdigest()[:8], 16)
+
+
+def load_takes() -> dict[str, int]:
+    if not TAKES.exists():
+        return {}
+    raw = yaml.safe_load(TAKES.read_text(encoding="utf-8")) or {}
+    return {str(k): int(v) for k, v in (raw.get("takes") or {}).items()}
 
 
 def jobs(world: World, only: set[str], state: str | None) -> list[dict]:
     looks = yaml.safe_load(LOOKS.read_text(encoding="utf-8")) or {}
+    takes = load_takes()
     ents = json.loads((ROOT / "public" / "data" / "entities.json").read_text(encoding="utf-8"))
     reg = {p["id"]: p for p in world.people}
     roles = P.roles(ents)
@@ -80,7 +98,8 @@ def jobs(world: World, only: set[str], state: str | None) -> list[dict]:
         if (only and c["id"] not in only) or (state and c.get("state") != state) or not P._day((c.get("born") or {}).get("date")):
             continue
         rs = [r for r in roles.get(reg[c["id"]]["en"], []) if r["role"]]
-        out.append({"id": c["id"], "zh": reg[c["id"]]["zh"], "prompt": prompt(c, rs, looks), "seed": seed(c["id"])})
+        out.append({"id": c["id"], "zh": reg[c["id"]]["zh"], "prompt": prompt(c, rs, looks, takes), "seed": seed(c["id"], takes),
+                    "take": takes.get(c["id"], 1)})
     return out
 
 
@@ -96,6 +115,20 @@ def main():
         for j in js:
             print(f"{j['id']} {j['zh']}: {j['prompt']}\n")
         return
+    # a master from another take than the takes file asks for: move it to masters/old/ (never delete it) so batch.py
+    # draws the asked-for take; <id>.take records which take a master is
+    masters = GEN / "masters"
+    masters.mkdir(parents=True, exist_ok=True)
+    for j in js:
+        mark = masters / f"{j['id']}.take"
+        txt = mark.read_text().strip() if mark.exists() else ""
+        drawn = int(txt) if txt.isdigit() else 1
+        if j["take"] != drawn:
+            src = masters / f"{j['id']}.png"
+            if src.exists():
+                (masters / "old").mkdir(exist_ok=True)
+                src.rename(masters / "old" / f"{j['id']}.t{drawn}.png")
+            mark.write_text(str(j["take"]))
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
         json.dump({"masters": str(GEN / "masters"), "web": str(WEB), "jobs": js}, f, ensure_ascii=False)
     subprocess.run([str(GEN / ".venv" / "bin" / "python"), str(GEN / "batch.py"), f.name], check=True)

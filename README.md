@@ -133,7 +133,8 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   the `[[id]]` link pattern) are in one file, `src/lib/people-rules.json`. The portrait at the top of a
   person's card, like the flag at the top of a place's, opens large on a click. Each portrait's pose, light,
   background, expression, brushwork and suit colour are picked from `_vary` in `world/people/looks.yaml` by the
-  person's id, so the people of a state do not all sit alike.
+  person's id, so the people of a state do not all sit alike; a portrait that still came out too like another in
+  its state is listed in `world/people/portrait-takes.yaml` and drawn again as a second take.
 - **Orders and decorations.** Each state's orders, medals, honorary titles and court honours are in
   `world/people/orders/<state>.yaml` (type, precedence, founding year, grades, what they are given for, design,
   ribbon stripes, origin, and the prompt for a picture of the highest grade); `world/people/honours.yaml` keeps each
@@ -259,7 +260,8 @@ GeoJSON, but `buildings.geojson` is now larger than a browser can parse in one p
 
 Portraits are drawn on the owner's machine, not in CI: `pipeline/tools/portraits.py make` builds each prompt from
 the card (age, sex, the card's own `look`, the dress of the person's role and headwear for their faith) and the state's
-entry in `world/people/looks.yaml`, takes the seed from the person's id, and runs Z-Image-Turbo through
+entry in `world/people/looks.yaml`, takes the seed from the person's id (and its take number, for a retake listed in
+`world/people/portrait-takes.yaml`; the master of the earlier take is kept in `masters/old/`), and runs Z-Image-Turbo through
 [mflux](https://github.com/filipstrand/mflux) from a separate environment, `$PORTRAIT_GEN` (default `~/.portrait-gen`:
 a venv with mflux and its `batch.py`). The 768×1024 PNG originals stay there; the site gets the same size as WebP in
 `public/portraits/`, one file for the card and the enlarged view, loaded only when a card is opened.
