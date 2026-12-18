@@ -146,27 +146,25 @@ function masovoly() {
   );
 }
 
-/** Tsimarovo: red, with a black-edged white pale down the middle, and on it three black spears held by a hearth bar across their shafts. */
+/**
+ * Greater Tsimarovan Reich: red, and on a white disc set a little towards the hoist a black swastika standing on a
+ * point, after the Nazi flag (DECISIONS, 2026-12-18). The swastika is drawn upright in a box of side e, then turned 45°.
+ */
 function tsimarovo() {
-  const spear = (x: number, top: number) => (
-    <g key={x}>
-      <path
-        d={`M${x} ${top}C${x + 2.4} ${top + 3} ${x + 2.4} ${top + 6} ${x} ${top + 9}C${x - 2.4} ${top + 6} ${x - 2.4} ${top + 3} ${x} ${top}Z`}
-      />
-      <rect x={x - 0.75} y={top + 8.5} width="1.5" height={34.5 - top - 8.5} />
-      <path d={`M${x - 0.75} 34.5H${x + 0.75}L${x} 36.8Z`} />
-    </g>
-  );
+  const e = 18;
+  const w = 0.1875 * e;
+  const h = e / 2;
   return (
     <>
       <rect width="60" height="40" fill="#A3141B" />
-      <rect x="18" width="24" height="40" fill="#111" />
-      <rect x="19.6" width="20.8" height="40" fill="#fff" />
-      <g fill="#111">
-        {spear(24.3, 6.5)}
-        {spear(30, 3.2)}
-        {spear(35.7, 6.5)}
-        <rect x="21.6" y="24" width="16.8" height="3.4" />
+      <circle cx="27.5" cy="20" r="14" fill="#fff" />
+      <g transform="translate(27.5 20) rotate(45)" fill="#111">
+        <rect x={-w / 2} y={-h} width={w} height={e} />
+        <rect x={-h} y={-w / 2} width={e} height={w} />
+        <rect x={-w / 2} y={-h} width={h + w / 2} height={w} />
+        <rect x={h - w} y={-w / 2} width={w} height={h + w / 2} />
+        <rect x={-h} y={h - w} width={h + w / 2} height={w} />
+        <rect x={-h} y={-h} width={w} height={h + w / 2} />
       </g>
     </>
   );
@@ -723,27 +721,22 @@ function heng() {
   );
 }
 
-/** Legionary State of the Archangel: violet within a black border, a pair of white wings spread upward under a gold halo. */
+/** National Legionary State: legionary green within a black border, and on a white disc the Legion's black triple cross. */
 function archangel() {
-  const wing =
-    "M29 26.5C25 22.5 18.5 16.5 11 11.5L14.5 17L12.8 17.6L17.2 21.2L15.6 22L20.6 24.6L19.2 25.6L24.4 27.6L23.4 28.8L29 29.6Z";
+  const at = [25.25, 30, 34.75];
   return (
     <>
       <rect width="60" height="40" fill="#111" />
-      <rect x="2.6" y="2.6" width="54.8" height="34.8" fill="#4A2463" />
-      <g fill="#fff">
-        <path d={wing} />
-        <path d={wing} transform="matrix(-1 0 0 1 60 0)" />
-        <rect x="29" y="25" width="2" height="5.4" rx="0.6" />
+      <rect x="2.6" y="2.6" width="54.8" height="34.8" fill="#2E5C33" />
+      <circle cx="30" cy="20" r="13" fill="#fff" />
+      <g fill="#111">
+        {at.map((c) => (
+          <rect key={`v${c}`} x={c - 1} y="11" width="2" height="18" />
+        ))}
+        {at.map((c) => (
+          <rect key={`h${c}`} x="21" y={c - 10 - 1} width="18" height="2" />
+        ))}
       </g>
-      <circle
-        cx="30"
-        cy="14.5"
-        r="4"
-        fill="none"
-        stroke={GOLD}
-        strokeWidth="1.4"
-      />
     </>
   );
 }

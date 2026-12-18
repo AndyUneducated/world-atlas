@@ -9,7 +9,7 @@ from pathlib import Path
 IMAGES = Path(__file__).resolve().parents[2] / "public" / "orders"
 TYPES = ("order", "medal", "title", "commemorative", "court", "service")
 # a year, not an amount or a count: not followed by 万, 元, 人, 名, 枚 …
-YEAR = re.compile(r"(?<!\d)(1[7-9]\d\d|20[0-2]\d)(?!\d)(?!\s*[万亿元人名枚点米])")
+YEAR = re.compile(r"(?<!\d)(1[7-9]\d\d|20[0-5]\d)(?!\d)(?!\s*[万亿元人名枚点米])")
 TIMES = re.compile(r"^\D{0,4}?[×x](\d+)|^\D{0,4}?(\d+)\s*次")  # right after the order and grade: ×3, 3次
 
 

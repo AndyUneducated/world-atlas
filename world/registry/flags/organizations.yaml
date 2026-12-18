@@ -481,18 +481,18 @@ flags:
       en: The federation's flag is orange with three wavy bars of white and blue across the lower half and white scales above. The scales are the federation's best-known duty; at four every morning the Bandari fish market opens its scales, and the steward stands beside them writing down the weight and price of every basket, so that the dealers dare not push prices down; orange is the hour before dawn when the boats go out and the scales open; the blue waves are the west-coast sea; white is the salt of the salt pans.
 
   # ---------------------------------------------------------------- Zimarovo (div_rbcxzz)
-  - id: org_asgsrq               # 民族劳动阵线
+  - id: org_asgsrq               # 帝国劳动阵线
     era: revolution
-    pattern: {zh: 一党制国家劳动组织旗, en: one-party state's labour front flag}
-    flag: {layout: stripes, colors: ['#7A1F1F', '#1C1C1C', '#E3C16F'], count: 5, charge: plough, charge_color: '#1C1C1C'}
+    pattern: {zh: 纳粹德国德意志劳动阵线的旗（红底、白盘、黑色齿轮）, en: "The flag of the German Labour Front of Nazi Germany (red, a white disc, a black cogwheel)"}
+    real_model: div_rbcxzz  # the owner's decision of 2026-12-18: this state copies real fascist symbols
+    flag: {layout: bordure_disc, colors: ['#7A1F1F', '#7A1F1F', '#FFFFFF'], charge: cog, charge_color: '#111111'}
     elements:
-      - {part: red stripes, color: '#7A1F1F', means: {zh: 运动的颜色, en: the movement's colour}, source: div_rbcxzz}
-      - {part: black stripes, color: '#1C1C1C', means: {zh: 运动旗上的黑, en: the black of the movement's flag}, source: div_rbcxzz}
-      - {part: canton, color: '#E3C16F', means: {zh: 定居者分得的土地, en: the land handed to the settlers}, source: {zh: 定居者村的工地}}
-      - {part: charge, charge: plough, color: '#1C1C1C', means: {zh: 「土地、血统、劳动」, en: '"land, lineage, labour"'}, source: {zh: 土地、血统、劳动}}
+      - {part: field, color: '#7A1F1F', means: {zh: 党旗的红色，阵线自己的暗红, en: "The red of the Party flag, the Front's own dark red"}, source: div_rbcxzz}
+      - {part: disc, color: '#FFFFFF', means: {zh: 党旗和国旗上的白色圆盘, en: the white disc of the Party and national flags}, source: div_rbcxzz}
+      - {part: charge, charge: cog, color: '#111111', means: {zh: 齿轮，照搬德意志劳动阵线的标志；被迫服劳动服务的人叫它「营地旗」, en: 'The cogwheel, copied from the German Labour Front; those forced into labour service call it the "camp flag"'}, source: {zh: 齿轮}}
     notes:
-      zh: 阵线旗由五道暗红和黑色相间的横条组成，左上角一块土金色方块，上面是一把黑色的犁。暗红和黑色是民族社会主义运动的颜色；犁和土金色是会员每天清晨在厂门口高喊的「土地、血统、劳动」，土地分给了定居者；被迫服劳动服务、编进劳动队送到农场和工地的原住民和卡西里人，则把这面旗叫作「营地旗」。
-      en: The Front's flag has five stripes of dark red and black with an earth-gold canton bearing a black plough. Dark red and black are the colours of the National Socialist movement; the plough and the earth gold are the "land, lineage, labour" the members shout at the factory gates every morning, the land having gone to the settlers; the indigenous people and Kasiri forced into labour service and sent in labour gangs to the farms and building sites call it the "camp flag".
+      zh: 阵线旗是暗红底，正中一个白色圆盘，盘上一个黑色齿轮，照搬纳粹德国德意志劳动阵线的旗，只把齿轮里的卐字省去，挂在旁边的党旗上。暗红是阵线自己的颜色，白盘取自党旗和国旗；会员每天清晨在厂门口的这面旗下高喊「土地、血统、劳动」；被迫服劳动服务、编进劳动队送到农场和工地的原住民和卡西里人，则把这面旗叫作「营地旗」。
+      en: The Front's flag is dark red with a white disc in the middle bearing a black cogwheel, copied from the flag of the German Labour Front of Nazi Germany, the swastika within the cog left to the Party flag that hangs beside it. The dark red is the Front's own colour and the white disc comes from the Party and national flags; members shout "land, lineage, labour" under it at the factory gates every morning, and the indigenous people and Kasiri forced into labour service and sent in labour gangs to the farms and building sites call it the "camp flag".
 
   - id: org_p6btwk               # 福罗纳钢铁与兵工联合体
     era: revolution
@@ -500,11 +500,11 @@ flags:
     flag: {layout: canton, colors: ['#3A3A3A', '#A3141B'], charge: sword, charge_color: '#E6E6E6'}
     elements:
       - {part: field, color: '#3A3A3A', means: {zh: 福罗纳的钢铁, en: Forona's steel}, source: {zh: 集采矿、炼钢、兵工和卡车制造于一身}}
-      - {part: canton, color: '#A3141B', means: {zh: 运动的颜色, en: the movement's colour}, source: div_rbcxzz}
+      - {part: canton, color: '#A3141B', means: {zh: 国社党党旗的红色, en: the red of the Party flag}, source: div_rbcxzz}
       - {part: charge, charge: sword, color: '#E6E6E6', means: {zh: 为国防军造的武器, en: the weapons made for the army}, source: {zh: 国防军的自行火炮、装甲车外壳、迫击炮弹和国产军用卡车都出自这里}}
     notes:
-      zh: 联合体旗是铁灰色旗面，左上角一块暗红色方块，上面是一把浅灰色的剑。铁灰是福罗纳高炉里炼出的钢；暗红是民族社会主义运动的颜色，联合体直属国防部，实际听命于运动的领导层；剑是它为国防军造的自行火炮、装甲车和迫击炮弹，民族卫队的武器也由它供应。
-      en: The combine's flag is iron grey with a dark red canton bearing a light grey sword. Iron grey is the steel of Forona's blast furnaces; dark red is the colour of the National Socialist movement, for the combine answers to the defence ministry and in fact to the movement's leaders; the sword is the self-propelled guns, armoured cars and mortar bombs it makes for the army, and it supplies the National Guard's weapons too.
+      zh: 联合体旗是铁灰色旗面，左上角一块暗红色方块，上面是一把浅灰色的剑。铁灰是福罗纳高炉里炼出的钢；暗红是国社党党旗的颜色，联合体直属国防部，实际听命于党的领导层；剑是它为国防军造的自行火炮、装甲车和迫击炮弹，党卫队的武器也由它供应。
+      en: The combine's flag is iron grey with a dark red canton bearing a light grey sword. Iron grey is the steel of Forona's blast furnaces; dark red is the colour of the National Socialist Party's flag, for the combine answers to the defence ministry and in fact to the Party's leaders; the sword is the self-propelled guns, armoured cars and mortar bombs it makes for the army, and it supplies the Protection Squadron's weapons too.
 
   - id: org_km9t3v               # 先民祖灵会
     era: revolution
@@ -744,14 +744,14 @@ flags:
     era: revolution
     pattern: {zh: 国家教会旗, en: state church flag}
     inherits: {from: div_q7nhd9, element: colours}
-    flag: {layout: banner, colors: ['#4A2463', '#111111'], division: bordure, charge: bell, charge_color: '#FFFFFF'}
+    flag: {layout: banner, colors: ['#111111', '#2E5C33'], division: bordure, charge: bell, charge_color: '#FFFFFF'}
     elements:
-      - {part: field, color: '#4A2463', means: {zh: 忏悔与哀悼的礼仪色, en: the liturgical colour of penance and mourning}, source: div_q7nhd9}
-      - {part: border, color: '#111111', means: {zh: 国旗的黑边，对殉道者的哀悼, en: "the black border of the national flag, mourning for the martyrs"}, source: div_q7nhd9}
+      - {part: field, color: '#111111', means: {zh: 守夜的黑夜，对殉道者的哀悼, en: "the night of the vigil, mourning for the martyrs"}, source: div_q7nhd9}
+      - {part: border, color: '#2E5C33', means: {zh: 军团员的绿衫，圣灵降临节的礼仪色, en: "the legionaries' green shirts, the liturgical colour of Pentecost"}, source: div_q7nhd9}
       - {part: charge, charge: bell, color: '#FFFFFF', means: {zh: 每念一个亡名就敲一下的钟, en: the bell struck once for every death-name read}, source: {zh: 每念一个名字，钟楼就敲一下钟}}
     notes:
-      zh: 教会旗是紫色旗面，四周一道黑色的宽边，正中是一口白色的钟。紫色是忏悔与哀悼的礼仪色，也是军团员衬衫的颜色；黑边取自国旗，是对殉道者的哀悼；钟是殉道者大殡日夜里地宫旁的钟楼，司祭每念出一个亡名，钟楼就敲一下，往往要敲到天亮。
-      en: The church's flag is purple with a broad black border and a white bell in the middle. Purple is the liturgical colour of penance and mourning and the colour of the legionaries' shirts; the black border comes from the national flag, mourning for the martyrs; the bell is the bell tower by the crypt on the night of the Great Funeral of the Martyrs, struck once for each death-name the priests read, often until dawn.
+      zh: 教会旗是黑色旗面，四周一道绿色的宽边，正中是一口白色的钟。黑色是守夜的黑夜，也是对殉道者的哀悼；绿边是军团员衬衫的颜色，也是东方教会礼仪中圣灵降临节的颜色；钟是殉道者大殡日夜里地宫旁的钟楼，司祭每念出一个亡名，钟楼就敲一下，往往要敲到天亮。
+      en: The church's flag is black with a broad green border and a white bell in the middle. Black is the night of the vigil and mourning for the martyrs; the green border is the colour of the legionaries' shirts and the Eastern Church's liturgical colour of Pentecost; the bell is the bell tower by the crypt on the night of the Great Funeral of the Martyrs, struck once for each death-name the priests read, often until dawn.
 
   - id: org_xtzazq               # 太阳神庙祭司团
     era: founding

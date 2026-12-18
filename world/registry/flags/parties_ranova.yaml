@@ -379,17 +379,18 @@ flags:
       en: "The league's flag is green with a gold torch in the middle and a gold five-pointed star in the upper hoist, the Workers' Party's flag with its deep red changed for the green of the national flag, showing that the league is the one youth body the party leads; its watchword is 'be successors of one-hearted unity'. Gold is the league's own colour, and the colour of the scarves of the Young Pioneers it runs."
 
   # ---------------------------------------------------------------- Tsimarovo (div_rbcxzz)
-  - id: pty_c0mwhz  # 民族社会主义运动
+  - id: pty_c0mwhz  # 齐马罗沃国家社会主义工人党
     era: revolution
-    pattern: {zh: 一党制运动旗, en: Single-party movement banner}
-    flag: {layout: diagonal, colors: ['#A3141B', '#3B2F2A'], charge: peaks_star, charge_color: '#E8D9B5'}
+    pattern: {zh: 纳粹党党旗（红底、白色圆盘、黑色卐字）, en: "The Nazi Party flag (red field, white disc, black swastika)"}
+    real_model: div_rbcxzz  # the owner's decision of 2026-12-18: this state copies real fascist symbols
+    flag: {layout: bordure_disc, colors: ['#A3141B', '#A3141B', '#FFFFFF'], charge: hakenkreuz, charge_color: '#111111'}
     elements:
-      - {part: upper half, color: '#A3141B', means: {zh: 运动的红色，官方说是「血统」；运动称之为定居者的牺牲, en: "The movement's red, officially 'blood'; the movement calls it the settlers' sacrifice"}, source: div_rbcxzz}
-      - {part: lower half, color: '#3B2F2A', means: {zh: 南方高原的土地, en: "The land of the southern highlands"}, source: {zh: 土地与秩序}}
-      - {part: charge, charge: peaks_star, color: '#E8D9B5', means: {zh: 带星的山峰；与国旗的黑边白盘分开, en: "A peak with a star, kept apart from the flag's black-edged white disc"}, source: {zh: 南方的退伍军人组织}}
+      - {part: field, color: '#A3141B', means: {zh: 党的红色，官方说是党的社会理想和「血统」, en: "The Party's red, officially its social ideal and 'lineage'"}, source: div_rbcxzz}
+      - {part: disc, color: '#FFFFFF', means: {zh: 白色圆盘，官方说是民族, en: "The white disc, officially the nation"}, source: div_rbcxzz}
+      - {part: charge, charge: hakenkreuz, color: '#111111', means: {zh: 卐字，照搬纳粹党的标志，官方说是「定居者血统的胜利」, en: "The swastika, copied from the Nazi Party, officially 'the victory of the settlers' blood'"}, source: {zh: 卐字}}
     notes:
-      zh: 运动的旗帜以对角线分为红色和深褐色，左上角是一座米色的山峰，峰顶一颗星。红色是运动的颜色，官方说是「血统」；深褐色是口号「土地与秩序」里的土地；山峰和星是联合共和国末期南方退伍军人组织的标志。按国家的规定，党旗与国旗分开，不用国旗的圆盘和三支长矛；本世界不用卍字或闪电符号。
-      en: "The movement's flag is divided corner to corner into red and dark brown, with a beige peak bearing a star in the upper hoist. Red is the movement's colour, officially 'blood'; the dark brown is the land of its watchword 'land and order'; the peak and star were the badge of the southern veterans' organisations in the last years of the United Republic. By state rule the party flag is kept apart from the national flag, without the national flag's disc and the three spears; no swastika or lightning runes are used in this world."
+      zh: 党旗是红底，正中一个白色圆盘，盘上一个转了 45 度、四臂向右弯折的黑色卐字，与现实中纳粹党的党旗相同。党从 2013 年成立起就用这面旗，建国时把它升格为国旗，国旗的圆盘稍偏旗杆一侧，党旗的圆盘居中。党称红色是党的社会理想和「血统」，白色是民族，卐字是「定居者血统的胜利」。多数邻国禁止展示这面旗。
+      en: "The Party's flag is red with a white disc in the middle bearing a black swastika turned 45°, its arms bent to the right, the same as the flag of the real Nazi Party. The Party has flown it since its founding in 2013 and raised it to the national flag at the founding of the state; the national flag's disc sits a little towards the hoist, the Party's in the centre. The Party says the red is its social ideal and 'lineage', the white the nation and the swastika 'the victory of the settlers' blood'. Most neighbouring states ban its display."
 
   - id: pty_n028kf  # 齐马罗沃平等公民阵线
     era: modern
@@ -936,19 +937,18 @@ flags:
       zh: 会旗沿对角线分为青色和石青色，左上角一支米白色的笔。石青取自国旗，是天的颜色，表示维新会忠于王朝；青色代表「维新」；笔是维新会由之而起的温若虚的万言书，也是在贝洛瓦出版的会刊，口号「开议院，定宪法」。衡器和北斗留给天子，会旗不用。
       en: "The society's flag is divided corner to corner into teal and azurite, with a cream pen in the upper hoist. The azurite, from the national flag, is the colour of heaven and the society's loyalty to the dynasty; the teal is 'renewal'; the pen is Wen Ruoxu's ten-thousand-word memorial from which the society arose, and the journal it publishes in Belova, after its watchword 'open a parliament, settle a constitution'. The steelyard and the Dipper belong to the Son of Heaven and are left off."
 
-  # ---------------------------------------------------------------- Legionary State of the Archangel (div_q7nhd9)
-  - id: pty_pafnk1  # 大天使军团
+  # ---------------------------------------------------------------- National Legionary State (div_q7nhd9)
+  - id: pty_pafnk1  # 大天使米迦勒军团
     era: revolution
-    pattern: {zh: 军团的灵柩旗, en: Legion's pall banner}
+    pattern: {zh: 法西斯运动的军团旗, en: Legion banner of a fascist movement}
     inherits: {from: div_q7nhd9, element: colours}
-    flag: {layout: banner, colors: ['#4A2463', '#111111'], division: bordure, charge: cross, charge_color: '#FFFFFF'}
+    flag: {layout: banner, colors: ['#2E5C33'], charge: triple_cross, charge_color: '#111111'}
     elements:
-      - {part: field, color: '#4A2463', means: {zh: 忏悔与哀悼的礼仪色，军团员的紫色衬衫；军团自己的颜色, en: "The liturgical colour of penance and mourning, the legionaries' purple shirts; the legion's own colour"}, source: {zh: 军团员穿紫色衬衫}}
-      - {part: border, color: '#111111', means: {zh: 对殉道者的哀悼, en: "Mourning for the martyrs"}, source: div_q7nhd9}
-      - {part: charge, charge: cross, color: '#FFFFFF', means: {zh: 军团起源的神学院和大天使兄弟会, en: "The seminary and the Brotherhood of the Archangel the legion grew from"}, source: {zh: 大天使兄弟会}}
+      - {part: field, color: '#2E5C33', means: {zh: 军团员的绿色衬衫，东方教会圣灵降临节的礼仪色；军团自己的颜色, en: "The legionaries' green shirts, the Eastern Church's liturgical colour of Pentecost; the legion's own colour"}, source: {zh: 军团员穿绿色衬衫}}
+      - {part: charge, charge: triple_cross, color: '#111111', means: {zh: 三重十字，兰杰瓦坐牢时牢窗的铁栅，军团的标志, en: "The triple cross, the bars of the cell window behind which Ranjeva was jailed, the Legion's sign"}, source: {zh: 三重十字}}
     notes:
-      zh: 军团的旗帜是紫底黑边，中间一个白色十字。紫色是军团员衬衫的颜色，也是教会礼仪中忏悔和哀悼的颜色；黑边是对殉道者的哀悼；白色十字是军团起源的神学院和大天使兄弟会。军团员下葬时，灵柩先覆盖这面团旗，入土前再换成国旗；光环留给国旗和殉道者地宫，团旗不用。
-      en: "The legion's flag is purple with a black border and a white cross in the middle. The purple is the colour of the legionaries' shirts and the church's colour of penance and mourning; the black border is mourning for the martyrs; the white cross is the seminary and the Brotherhood of the Archangel the legion grew from. At a legionary's burial the coffin is first draped in this flag and then in the national flag before it is lowered; the halo is kept for the national flag and the martyrs' crypt."
+      zh: 军团旗是一面纯绿色的旗，正中一个黑色的三重十字，照着历史上法西斯运动的军团旗。绿色是军团员衬衫的颜色，也是东方教会礼仪中圣灵降临节的颜色；三重十字是牢窗的铁栅，纪念兰杰瓦和兄弟会成员坐过的牢。军团员下葬时，灵柩先覆盖这面团旗，入土前再换成国旗；国旗是这面旗加上哀悼的边框和正中的圆盘升格而成。
+      en: "The Legion's flag is plain green with a black triple cross in the middle, after the legion banners of the historical fascist movements. The green is the colour of the legionaries' shirts and the Eastern Church's liturgical colour of Pentecost; the triple cross is the bars of a prison window, in memory of the jail Ranjeva and the Brothers served. At a legionary's burial the coffin is first draped in this flag and then in the national flag before it is lowered; the national flag is this banner raised to a state flag with a mourning border and a central disc."
 
   - id: pty_xv398q  # 和解与自由运动
     era: modern
@@ -956,11 +956,11 @@ flags:
     flag: {layout: banner, colors: ['#2E6D5A', '#F2EFE6'], division: bordure, charge: sprout, charge_color: '#F2EFE6'}
     elements:
       - {part: field, color: '#2E6D5A', means: {zh: 西海岸的稻田，运动自己的颜色, en: "The rice fields of the west coast, the movement's own colour"}, source: pty_xv398q}
-      - {part: border and charge, color: '#F2EFE6', means: {zh: 和平，不用军团的紫与黑, en: "Peace, without the legion's purple and black"}, source: {zh: 让活着的人回到国家的中心}}
+      - {part: border and charge, color: '#F2EFE6', means: {zh: 和平，不用军团的哀悼色, en: "Peace, without the legion's colour of mourning"}, source: {zh: 让活着的人回到国家的中心}}
       - {part: charge, charge: sprout, color: '#F2EFE6', means: {zh: 活着的人和新的生命，与军团把死亡奉为重生的教义相对, en: "The living and new life, against the legion's creed of death as rebirth"}, source: {zh: 让活着的人回到国家的中心}}
     notes:
-      zh: 旗帜是深绿色旗面，米白色镶边，中间一株米白色的幼苗。幼苗代表活着的人和新的生命，与军团把死亡奉为重生的教义针锋相对，口号「让活着的人回到国家的中心」；深绿是西海岸的稻田。运动由逃离的神职人员和行刑小队受害者的家属在安博哈拉创立，旗上刻意不用军团的颜色和镶边。
-      en: "The flag is deep green with a cream border and a cream shoot in the middle. The shoot is the living and new life, set squarely against the legion's creed of death as rebirth, after the watchword 'bring the living back to the heart of the nation'; the deep green is the rice fields of the west coast. The movement was founded in Ambohara by exiled clergy and the families of the firing squads' victims, and its flag deliberately avoids the legion's colours and border."
+      zh: 旗帜是深绿色旗面，米白色镶边，中间一株米白色的幼苗。幼苗代表活着的人和新的生命，与军团把死亡奉为重生的教义针锋相对，口号「让活着的人回到国家的中心」；深绿是西海岸的稻田。运动由逃离的神职人员和死亡小队受害者的家属在安博哈拉创立，旗上有意用稻田的绿色，从穿绿衫的军团手里把这种颜色要回来，却刻意不用军团哀悼殉道者的边框和三重十字。
+      en: "The flag is deep green with a cream border and a cream shoot in the middle. The shoot is the living and new life, set squarely against the legion's creed of death as rebirth, after the watchword 'bring the living back to the heart of the nation'; the deep green is the rice fields of the west coast. The movement was founded in Ambohara by exiled clergy and the families of the death squads' victims, and its flag takes the green of the paddies on purpose, to win the colour back from the green-shirted legion, while deliberately avoiding the legion's mourning border and triple cross."
 
   # ---------------------------------------------------------------- Kingdom of the Boundless Dharma Wheel (div_zw79v9)
   - id: pty_ryqb04  # 白伞僧团

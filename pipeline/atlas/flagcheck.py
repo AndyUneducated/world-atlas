@@ -35,6 +35,9 @@ MAX_COLOURS = 4
 MIN_CONTRAST = 1.7  # WCAG contrast ratio between a charge and what it is drawn on (a white charge on mid-blue is ~5)
 PALETTE_DELTA = 0.13  # how far (in RGB, 0–1) a colour may sit from the palette colour it stands for
 TEXT_LAYOUTS = {"seal", "badge", "initials", "wordmark"}
+# states whose flags may copy real fascist symbols, the Nazi flag's layout included (the owner's decision, 2026-12-18);
+# a record opts in with real_model: <state id>
+REAL_MODEL_STATES = {"div_rbcxzz"}
 # inheritance made visible: the element named and the layouts (or test) that show it
 SHOWS = {
     "cross": {"nordic", "cross_canton", "greek_cross", "fimbriated", "quarterly_cross", "saltire"},
@@ -318,10 +321,12 @@ def check(world, ents: dict, only: set[str] | None = None) -> dict[str, list[str
         lay = f["layout"]
         fam = ("v" if f.get("vertical") else "h") if lay == "bands" else "disc" if lay in ("offset_disc", "bordure_disc") else lay
         seq = " ".join(named(c) for c in f.get("colors", [])[: 3 if lay == "bands" else 2])
-        # never the layout of the Nazi flag (a red field, a white disc, a black device), whatever the record says
+        # never the layout of the Nazi flag (a red field, a white disc, a black device), unless the record names one of
+        # the states the owner allowed to copy real fascist symbols (2026-12-18) as its real_model
         disc_on = {"offset_disc": 1, "bordure_disc": 1, "rings": 1, "lozenge": 2, "per_saltire": 2, "paly": 2, "quarterly_cross": 3}
         if lay in disc_on and len(f["colors"]) > disc_on[lay] and named(f["colors"][0]) == "red" and named(f["colors"][disc_on[lay]]) == "white" \
-                and named(f.get("charge_color", "#FFFFFF")) == "black":
+                and named(f.get("charge_color", "#FFFFFF")) == "black" \
+                and not (r.get("real_model") in REAL_MODEL_STATES and r.get("real_model") == st):
             res[R[8]].append(f"{fid}: a black device on a white disc on red is the Nazi flag's layout")
         if (fam, seq) in REAL and not r.get("exception"):
             res[R[8]].append(f"{fid}: {lay} {seq} is a well-known real flag")

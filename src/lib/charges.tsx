@@ -46,6 +46,62 @@ function hammer(angle: number) {
 }
 
 const NEW: Record<string, (cut: string) => ReactNode> = {
+  /** The swastika (Hakenkreuz) of the Nazi model: a right-facing hooked cross turned 45°, the arms bending clockwise. */
+  hakenkreuz: () => (
+    <g transform="rotate(45 24 24)" fill={W}>
+      <rect x="21" y="8" width="6" height="32" />
+      <rect x="8" y="21" width="32" height="6" />
+      <rect x="21" y="8" width="16" height="6" />
+      <rect x="34" y="21" width="6" height="16" />
+      <rect x="11" y="34" width="16" height="6" />
+      <rect x="8" y="11" width="6" height="16" />
+    </g>
+  ),
+  /** The Legion's triple cross: a grille of three upright and three cross bars, the prison window of the Iron Guard. */
+  triple_cross: () => (
+    <g fill={W}>
+      {[12.5, 22, 31.5].map((x) => (
+        <rect key={`v${x}`} x={x} y="6" width="4" height="36" />
+      ))}
+      {[12.5, 22, 31.5].map((y) => (
+        <rect key={`h${y}`} x="6" y={y} width="36" height="4" />
+      ))}
+    </g>
+  ),
+  /** A death's head over two crossed bones, the guard's badge; the eyes and nose are cut. */
+  skull_bones: (cut) => (
+    <g>
+      <g transform="rotate(35 24 34)">
+        <rect x="6" y="32" width="36" height="4" rx="2" fill={W} />
+      </g>
+      <g transform="rotate(-35 24 34)">
+        <rect x="6" y="32" width="36" height="4" rx="2" fill={W} />
+      </g>
+      <path d="M24 6C15.5 6 11 11.8 11 18.5c0 4.2 1.8 7.2 4.6 9v4.3h16.8v-4.3c2.8-1.8 4.6-4.8 4.6-9C37 11.8 32.5 6 24 6z" fill={W} />
+      <ellipse cx="19.2" cy="19" rx="3.2" ry="3.6" fill={cut} />
+      <ellipse cx="28.8" cy="19" rx="3.2" ry="3.6" fill={cut} />
+      <path d="M24 23.2l-2 3.6h4z" fill={cut} />
+      {[19.5, 22.5, 25.5, 28.5].map((x) => (
+        <rect key={x} x={x - 0.6} y="28.4" width="1.2" height="3.4" fill={cut} />
+      ))}
+    </g>
+  ),
+  /** Two sig runes side by side, lightning-shaped, the guard's sign. */
+  sig_runes: () => (
+    <g fill={W}>
+      <path d="M17.5 5L8 22.5h8.6L9.5 43L22 19.5h-8.4L21.5 5z" />
+      <path d="M35.5 5L26 22.5h8.6L27.5 43L40 19.5h-8.4L39.5 5z" />
+    </g>
+  ),
+  /** The wolf hook (Wolfsangel): an upright bar with a crossbar and a hook at each end. */
+  wolfsangel: () => (
+    <g fill={W}>
+      <rect x="21.5" y="6" width="5" height="36" />
+      <rect x="13" y="21.5" width="22" height="5" />
+      <path d="M21.5 6h12v5h-7v4h-5z" />
+      <path d="M26.5 42h-12v-5h7v-4h5z" />
+    </g>
+  ),
   star8: () => <path d={starPath(8, 17, 7.4)} fill={W} />,
   star4: () => (
     <g fill={W}>
@@ -1188,4 +1244,6 @@ export const CHARGE_GROUPS: Record<string, string[]> = {
     "keys_crossed",
   ],
   wreaths: ["laurel", "laurel_wreath", "oak_wreath", "roundel_ring"],
+  /** Signs of real fascist movements, only for the states that model one (DECISIONS, 2026-12-18). */
+  regime: ["hakenkreuz", "triple_cross", "skull_bones", "sig_runes", "wolfsangel"],
 };

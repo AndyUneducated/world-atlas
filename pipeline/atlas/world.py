@@ -614,7 +614,7 @@ class World:
         for key, table in (("heritage", "heritage"), ("age", "age")):
             if key in traits and traits[key] not in econ.get(table, {}):
                 out.append(f"{key} {traits[key]} not in world/economy.yaml")
-        if "founded" in traits and not (isinstance(traits["founded"], int) and -3000 <= traits["founded"] <= 2025):
+        if "founded" in traits and not (isinstance(traits["founded"], int) and -3000 <= traits["founded"] <= 2049):
             out.append("founded is the year the place was founded (an integer, negative before year 1)")
         if "ethnicity" in traits and traits["ethnicity"] not in econ.get("ethnicity", {}).get("profiles", {}):
             out.append(f"ethnicity {traits['ethnicity']} not in world/economy.yaml")

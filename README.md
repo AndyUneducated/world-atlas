@@ -129,7 +129,7 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   dates, ages, birthplaces, that every office the cards give a person is among their posts, each
   state's rules for titles and honours (`world/people/honours.yaml`), and that everyone in scope has
   a card. A part a card has nothing for is left out: the site shows a section only when the card fills it.
-  The rules the site and the build share (the world's present year, 2026; the order of a person's roles;
+  The rules the site and the build share (the world's present year, 2050; the order of a person's roles;
   the `[[id]]` link pattern) are in one file, `src/lib/people-rules.json`. The portrait at the top of a
   person's card, like the flag at the top of a place's, opens large on a click. Each portrait's pose, light,
   background, expression, brushwork and suit colour are picked from `_vary` in `world/people/looks.yaml` by the
