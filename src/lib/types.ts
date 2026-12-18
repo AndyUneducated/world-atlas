@@ -463,7 +463,7 @@ export interface Climate {
   at?: string;
 }
 
-/** Cities, districts and territories, from the economy model (world/economy.yaml; 2050 USD). */
+/** Cities, districts and territories, from the economy model (world/economy.yaml; US dollars). */
 interface Economy {
   gdp_usd: number;
   gdp_per_capita_usd: number;
@@ -504,7 +504,7 @@ interface MilitaryFacts {
   access: Record<Lang, string>;
 }
 
-/** Structure profile and cost estimate of the stretches built under a route (2050 USD). */
+/** Structure profile and cost estimate of the stretches built under a route (US dollars). */
 interface Engineering {
   length_km: number;
   bridge_km: number;

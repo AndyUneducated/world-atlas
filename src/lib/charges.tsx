@@ -521,15 +521,14 @@ const NEW: Record<string, (cut: string) => ReactNode> = {
   crescent: () => (
     <path d="M29 7.5a17 17 0 1 0 0 33a13.4 13.4 0 1 1 0-33z" fill={W} />
   ),
-  /** A sickle and a hammer crossed under a star, the old sign of workers and peasants together. */
+  /** The hammer and sickle of the Soviet model: the sickle's blade opening to the lower right, the hammer crossing it with its head at the upper left. */
   hammer_sickle: () => (
-    <g>
-      <path d={starPath(5, 6, 2.4, 24, 6.8)} fill={W} />
-      <path d="M15.4 37.2A12.6 12.6 0 1 1 35.8 30.6" {...stroke(3.6)} />
-      <path d="M15.4 37.2L10 42.6" {...stroke(4.6)} />
-      <g transform="rotate(-45 27.5 29)">
-        <rect x="26.1" y="18.5" width="2.8" height="23" rx="1.2" fill={W} />
-        <rect x="21" y="15" width="13" height="5.6" rx="1" fill={W} />
+    <g fill={W}>
+      <path d="M13.74 30.28A16 16 0 1 1 41.04 25.47L40.74 21.49A12 12 0 1 0 19.17 25.88Z" />
+      <path d="M15.4 28.6L9 38.4" {...stroke(4.6)} />
+      <g transform="translate(18 19) rotate(-45)">
+        <rect x="-7.5" y="-3.25" width="15" height="6.5" rx="0.6" />
+        <rect x="-2" y="3" width="4" height="28" rx="1" />
       </g>
     </g>
   ),

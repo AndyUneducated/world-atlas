@@ -25,6 +25,8 @@ from pathlib import Path
 
 import yaml
 
+from .world import NATION_FLAGS  # the hand-drawn flags
+
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "world" / "registry"
 CHARGES_TS = ROOT / "src" / "lib" / "charges.tsx"
@@ -344,6 +346,8 @@ def check(world, ents: dict, only: set[str] | None = None) -> dict[str, list[str
             if a in by and b in by and max(by[a])[0] > min(by[b])[0]:
                 res[R[6]].append(f"{st}: {max(by[a])[1]} ({max(by[a])[0]}, {'old' if a == 0 else 'middle'}) is younger than {min(by[b])[1]} ({min(by[b])[0]}, {'middle' if b == 1 else 'new'})")
     for rid, r in records.items():
-        if rid not in flags:
+        # a party's or organisation's flag drawn after a real model names its drawing in src/lib/nationFlags.tsx
+        drawn = isinstance(r.get("flag"), str) and r["flag"] in NATION_FLAGS and rid.startswith(("pty_", "org_"))
+        if rid not in flags and not drawn:
             res[R[0]].append(f"{r['_file']}: {rid} has a record but no city-style flag")
     return res

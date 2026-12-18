@@ -932,7 +932,153 @@ function miroport() {
   );
 }
 
+/* ---- Movement flags: party and organisation flags drawn after real models (DECISIONS, 2026-12-18) ---- */
+
+/** A swastika standing on a point, centred at (cx, cy), drawn upright in a box of side e and turned 45°. */
+function swastika(cx: number, cy: number, e: number, fill: string) {
+  const w = 0.1875 * e;
+  const h = e / 2;
+  return (
+    <g transform={`translate(${cx} ${cy}) rotate(45)`} fill={fill}>
+      <rect x={-w / 2} y={-h} width={w} height={e} />
+      <rect x={-h} y={-w / 2} width={e} height={w} />
+      <rect x={-w / 2} y={-h} width={h + w / 2} height={w} />
+      <rect x={h - w} y={-w / 2} width={w} height={h + w / 2} />
+      <rect x={-h} y={h - w} width={h + w / 2} height={w} />
+      <rect x={-h} y={-h} width={w} height={h + w / 2} />
+    </g>
+  );
+}
+
+/** The sickle's blade (a crescent opening to the lower right) and handle, in a 48 box. */
+const SICKLE = "M13.74 30.28A16 16 0 1 1 41.04 25.47L40.74 21.49A12 12 0 1 0 19.17 25.88Z";
+
+/** The hammer and sickle of the Soviet model in a 48 box at (x, y), `size` wide: the hammer's head at the upper left. */
+function hammerSickle(x: number, y: number, size: number, fill: string) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${size / 48})`} fill={fill}>
+      <path d={SICKLE} />
+      <path d="M15.4 28.6L9 38.4" stroke={fill} strokeWidth="4.6" strokeLinecap="round" />
+      <g transform="translate(18 19) rotate(-45)">
+        <rect x="-7.5" y="-3.25" width="15" height="6.5" rx="0.6" />
+        <rect x="-2" y="3" width="4" height="28" rx="1" />
+      </g>
+    </g>
+  );
+}
+
+/** International Communist Party: red, with the gold hammer and sickle and an outlined star in the canton, after the Soviet flag. */
+function communistCanton() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#CC0000" />
+      <path d={star(12.6, 6.2, 5, 3.1, 1.25)} fill="none" stroke="#FFD700" strokeWidth="0.75" />
+      {hammerSickle(3.6, 9.2, 18, "#FFD700")}
+    </>
+  );
+}
+
+/** People's War Party (Maoist): red, with a large gold hammer and sickle in the upper hoist, after the Chinese Communist Party's flag. */
+function maoistBanner() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#B71C1C" />
+      {hammerSickle(3, 2.5, 22, "#F6C343")}
+    </>
+  );
+}
+
+/** Communist Party of Avaratsy: red, with a large gold hammer and sickle in the middle. */
+function communistCentre() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#C8102E" />
+      {hammerSickle(17, 7, 26, "#F6C343")}
+    </>
+  );
+}
+
+/**
+ * Workers' Party of Masovoly: red, with a gold hammer, sickle and writing brush in the middle and the heir's gold star in
+ * the upper hoist, after the Workers' Party of Korea; its youth league flies the same on green.
+ */
+function labourBrush(field: string) {
+  const g = "#F2C230";
+  return (
+    <>
+      <rect width="60" height="40" fill={field} />
+      <path d={star(7.5, 7.5, 5, 3.6, 1.45)} fill={g} />
+      <g transform="translate(17.5 7.5) scale(0.52)" fill={g}>
+        <path d={SICKLE} transform="translate(-4 2)" />
+        <path d="M11.4 30.6L5 40.4" stroke={g} strokeWidth="4.6" strokeLinecap="round" />
+        <rect x="17" y="5" width="14" height="6.5" rx="0.6" />
+        <rect x="22" y="11" width="4" height="33" rx="1" />
+        <g transform="rotate(32 24 24)">
+          <rect x="38.4" y="2" width="2.6" height="34" rx="1" />
+          <path d="M39.7 36C37.6 39 37.6 42 39.7 47.5C41.8 42 41.8 39 39.7 36Z" />
+        </g>
+      </g>
+    </>
+  );
+}
+
+/** National Socialist Tsimarovan Workers' Party: red, a white disc in the middle and a black swastika on a point, after the Nazi party flag. */
+function nsParty() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#A3141B" />
+      <circle cx="30" cy="20" r="14" fill="#fff" />
+      {swastika(30, 20, 18, "#111")}
+    </>
+  );
+}
+
+/** Reich Labour Front: dark red, a white disc and on it a black cogwheel with a swastika at its hub, after the German Labour Front. */
+function labourFront() {
+  const teeth = Array.from({ length: 12 }, (_, i) => i * 30);
+  return (
+    <>
+      <rect width="60" height="40" fill="#7A1F1F" />
+      <circle cx="30" cy="20" r="14" fill="#fff" />
+      <g fill="#111">
+        {teeth.map((d) => (
+          <rect key={d} x="28.4" y="7.6" width="3.2" height="4" transform={`rotate(${d} 30 20)`} />
+        ))}
+        <circle cx="30" cy="20" r="9.2" />
+      </g>
+      <circle cx="30" cy="20" r="6.6" fill="#fff" />
+      {swastika(30, 20, 8.4, "#111")}
+    </>
+  );
+}
+
+/** Legion of the Archangel Michael: legionary green with a large black triple cross, after the Iron Guard's flag. */
+function legionBanner() {
+  const at = [-6.6, 0, 6.6].map((d) => 20 + d);
+  return (
+    <>
+      <rect width="60" height="40" fill="#2E5C33" />
+      <g fill="#111">
+        {at.map((c) => (
+          <rect key={`v${c}`} x={c + 10 - 1.4} y="7.4" width="2.8" height="25.2" />
+        ))}
+        {at.map((c) => (
+          <rect key={`h${c}`} x="17.4" y={c - 1.4} width="25.2" height="2.8" />
+        ))}
+      </g>
+    </>
+  );
+}
+
 export const NATION_FLAGS: Record<string, NationFlag> = {
+  communist_canton: { w: 60, h: 40, draw: communistCanton },
+  maoist_banner: { w: 60, h: 40, draw: maoistBanner },
+  communist_centre: { w: 60, h: 40, draw: communistCentre },
+  labour_brush: { w: 60, h: 40, draw: () => labourBrush("#B3171F") },
+  labour_brush_green: { w: 60, h: 40, draw: () => labourBrush("#1F6E43") },
+  ns_party: { w: 60, h: 40, draw: nsParty },
+  labour_front: { w: 60, h: 40, draw: labourFront },
+  legion_banner: { w: 60, h: 40, draw: legionBanner },
   ambohara: { w: 60, h: 40, draw: ambohara },
   avaratsy: { w: 60, h: 40, draw: avaratsy },
   masovoly: { w: 60, h: 30, draw: masovoly },

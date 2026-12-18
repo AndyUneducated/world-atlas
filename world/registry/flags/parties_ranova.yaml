@@ -305,7 +305,7 @@ flags:
     era: revolution
     pattern: {zh: 共产党红旗, en: Communist party red banner}
     inherits: {from: div_r9whm0, element: colours}
-    flag: {layout: banner, colors: ['#C8102E'], charge: hammer_sickle, charge_color: '#F6C343'}
+    flag: communist_centre  # drawn in src/lib/nationFlags.tsx
     elements:
       - {part: field, color: '#C8102E', means: {zh: 革命和工人赤卫队，北方工会运动的红旗, en: "The revolution and the workers' Red Guards, the red flag of the northern union movement"}, source: {zh: 工人赤卫队}}
       - {part: charge, charge: hammer_sickle, color: '#F6C343', means: {zh: 工农联盟；党起源于北方港口和矿山的工会, en: "The alliance of workers and peasants; the party grew from the unions of the northern ports and mines"}, source: {zh: 港口和矿山}}
@@ -354,36 +354,36 @@ flags:
   - id: pty_v6k8hy  # 马索沃利劳动党
     era: revolution
     pattern: {zh: 执政劳动党的红旗, en: Ruling workers' party red banner}
-    flag: {layout: banner, colors: ['#B3171F'], charge: torch, charge_color: '#F2C230', extra: [{charge: star5, color: '#F2C230', x: 9.5, y: 9.5, size: 7}]}
+    flag: labour_brush  # drawn in src/lib/nationFlags.tsx
     elements:
       - {part: field, color: '#B3171F', means: {zh: 劳动党的红旗，红太阳和创始领袖, en: "The Workers' Party's red flag, the red sun and the founding leader"}, source: div_s07wh5}
       - {part: charges, color: '#F2C230', means: {zh: 「永恒的光辉」, en: "'Eternal radiance'"}, source: div_s07wh5}
-      - {part: charge, charge: torch, color: '#F2C230', means: {zh: 创始领袖点燃的革命之火；诞辰日的火炬游行, en: "The fire of revolution the founding leader lit; the torch parade on his birthday"}, source: {zh: 火炬游行}}
+      - {part: charge, charge: hammer_sickle, color: '#F2C230', means: {zh: 锤子、镰刀和毛笔：工人、农民和知识分子，照着朝鲜劳动党的党徽, en: "Hammer, sickle and writing brush: workers, peasants and intellectuals, after the emblem of the Workers' Party of Korea"}, source: div_s07wh5}
       - {part: extra charge, charge: star5, color: '#F2C230', means: {zh: 金星是领袖的继承人, en: "The gold star is the leader's heir"}, source: {zh: 金星是他的继承人}}
     notes:
-      zh: 党旗是深红色旗面，中间一支金色的火炬，左上角一颗金色五角星。深红是劳动党的红旗和创始领袖的红太阳；火炬是创始领袖点燃的革命之火，每年诞辰日数万名青年在安德里安巴的中央广场举着火炬游行；金星是国旗上代表继承人的那颗星，表示领导职位在领袖家族中传承。
-      en: "The flag is deep red with a gold torch in the middle and a gold five-pointed star in the upper hoist. The deep red is the Workers' Party's red flag and the founding leader's red sun; the torch is the fire of revolution he lit, carried by tens of thousands of young people in the torch parade in Andrianaba's central square on his birthday; the gold star is the star on the national flag that stands for the heir, the leadership passing down the leader's family."
+      zh: 党旗是深红色旗面，中间是金色的锤子、镰刀和毛笔，左上角一颗金色五角星，照着朝鲜劳动党的党旗。深红是劳动党的红旗和创始领袖的红太阳；锤子是工人，镰刀是农民，毛笔是知识分子；金星是国旗上代表继承人的那颗星，表示领导职位在领袖家族中传承。每年诞辰日数万名青年举着这面旗和火炬在安德里安巴的中央广场游行。
+      en: "The flag is deep red with a gold hammer, sickle and writing brush in the middle and a gold five-pointed star in the upper hoist, after the flag of the Workers' Party of Korea. The deep red is the Workers' Party's red flag and the founding leader's red sun; the hammer is the workers, the sickle the peasants and the brush the intellectuals; the gold star is the star on the national flag that stands for the heir, the leadership passing down the leader's family. On his birthday tens of thousands of young people march with it and with torches in Andrianaba's central square."
 
   - id: pty_y2ta7b  # 社会主义青年同盟
     era: revolution
     pattern: {zh: 共产主义青年团旗, en: Communist youth league flag}
     inherits: {from: pty_v6k8hy, element: charge}
-    flag: {layout: banner, colors: ['#1F6E43'], charge: torch, charge_color: '#F2C230', extra: [{charge: star5, color: '#F2C230', x: 9.5, y: 9.5, size: 7}]}
+    flag: labour_brush_green  # drawn in src/lib/nationFlags.tsx
     elements:
       - {part: field, color: '#1F6E43', means: {zh: 国旗的绿色，国土；按规定青年同盟用党旗的图案、绿色旗面, en: "The green of the national flag, the land; by rule the youth league flies the party's device on green"}, source: div_s07wh5}
       - {part: charges, color: '#F2C230', means: {zh: 少先队员金黄色的领巾，同盟自己的颜色, en: "The golden scarves of the Young Pioneers, the league's own colour"}, source: {zh: 金黄色的领巾}}
-      - {part: charge, charge: torch, color: '#F2C230', means: {zh: 劳动党的火炬，同盟是党的接班人, en: "The Workers' Party's torch; the league is the party's successor"}, source: {zh: 做一心团结的接班人}}
+      - {part: charge, charge: hammer_sickle, color: '#F2C230', means: {zh: 劳动党党旗上的锤子、镰刀和毛笔，同盟是党的接班人, en: "The hammer, sickle and brush of the Workers' Party's flag; the league is the party's successor"}, source: {zh: 做一心团结的接班人}}
       - {part: extra charge, charge: star5, color: '#F2C230', means: {zh: 继承人的金星, en: "The heir's gold star"}, source: div_s07wh5}
     notes:
-      zh: 同盟的旗帜是绿色旗面，中间一支金色的火炬，左上角一颗金色五角星，与劳动党的党旗图案相同，只把旗面换成了国旗的绿色，表示同盟是党领导的唯一青年组织，口号「做一心团结的接班人」。金黄是同盟自己的颜色，也是同盟管理的少年先锋队员领巾的颜色。
-      en: "The league's flag is green with a gold torch in the middle and a gold five-pointed star in the upper hoist, the Workers' Party's flag with its deep red changed for the green of the national flag, showing that the league is the one youth body the party leads; its watchword is 'be successors of one-hearted unity'. Gold is the league's own colour, and the colour of the scarves of the Young Pioneers it runs."
+      zh: 同盟的旗帜是绿色旗面，中间是金色的锤子、镰刀和毛笔，左上角一颗金色五角星，与劳动党的党旗图案相同，只把旗面换成了国旗的绿色，表示同盟是党领导的唯一青年组织，口号「做一心团结的接班人」。金黄是同盟自己的颜色，也是同盟管理的少年先锋队员领巾的颜色。
+      en: "The league's flag is green with a gold hammer, sickle and writing brush in the middle and a gold five-pointed star in the upper hoist, the Workers' Party's flag with its deep red changed for the green of the national flag, showing that the league is the one youth body the party leads; its watchword is 'be successors of one-hearted unity'. Gold is the league's own colour, and the colour of the scarves of the Young Pioneers it runs."
 
   # ---------------------------------------------------------------- Tsimarovo (div_rbcxzz)
   - id: pty_c0mwhz  # 齐马罗沃国家社会主义工人党
     era: revolution
     pattern: {zh: 纳粹党党旗（红底、白色圆盘、黑色卐字）, en: "The Nazi Party flag (red field, white disc, black swastika)"}
     real_model: div_rbcxzz  # the owner's decision of 2026-12-18: this state copies real fascist symbols
-    flag: {layout: bordure_disc, colors: ['#A3141B', '#A3141B', '#FFFFFF'], charge: hakenkreuz, charge_color: '#111111'}
+    flag: ns_party  # drawn in src/lib/nationFlags.tsx
     elements:
       - {part: field, color: '#A3141B', means: {zh: 党的红色，官方说是党的社会理想和「血统」, en: "The Party's red, officially its social ideal and 'lineage'"}, source: div_rbcxzz}
       - {part: disc, color: '#FFFFFF', means: {zh: 白色圆盘，官方说是民族, en: "The white disc, officially the nation"}, source: div_rbcxzz}
@@ -485,15 +485,13 @@ flags:
     era: revolution
     pattern: {zh: 毛主义游击党旗, en: Maoist guerrilla party flag}
     inherits: {from: div_9w60j4, element: colours}
-    flag: {layout: banner, colors: ['#B71C1C', '#F6C343'], division: bordure, charge: hoe_rifle, charge_color: '#F6C343'}
+    flag: maoist_banner  # drawn in src/lib/nationFlags.tsx
     elements:
       - {part: field, color: '#B71C1C', means: {zh: 人民战争和土地革命，党自己的颜色, en: "The people's war and the land revolution, the party's own colour"}, source: div_9w60j4}
-      - {part: border and charge, color: '#F6C343', means: {zh: 「包围城市的农村」, en: "'The countryside encircling the cities'"}, source: div_9w60j4}
-      - {part: charge, charge: hoe_rifle, color: '#F6C343', means: {zh: 交叉的锄头和步枪：「锄头开路，步枪护田」, en: "Crossed hoe and rifle: 'the hoe opens the way, the rifle guards the field'"}, source: {zh: 锄头开路，步枪护田}}
+      - {part: charge, charge: hammer_sickle, color: '#F6C343', means: {zh: 金色的锤子和镰刀，工农联盟；照着中国共产党党旗, en: "The gold hammer and sickle, the alliance of workers and peasants, after the flag of the Communist Party of China"}, source: div_9w60j4}
     notes:
-      zh: 党旗是红色旗面，金色镶边，中间是金色的交叉锄头和步枪。红色是人民战争和土地革命；锄头代表土地革命，步枪代表人民战争，党旗与口号「锄头开路，步枪护田」一起刷在解放区每个村庄的土墙上；金边是党所说的「包围城市的农村」。国旗上的五角星留给解放区本身，党旗不用。
-      en: "The flag is red with a gold border and a gold hoe and rifle crossed in the middle. Red is the people's war and the land revolution; the hoe is the land revolution and the rifle the people's war, and the flag is painted on the mud walls of every village in the liberated zone together with the watchword 'the hoe opens the way, the rifle guards the field'; the gold border is what the party calls 'the countryside encircling the cities'. The star of the national flag is left to the zone itself."
-    exception: {zh: 区内规则说党旗是国旗去掉步枪，但党的名片写明党旗交叉锄头和步枪并刷在村墙上，这里保留步枪，去掉五角星。, en: "The zone's rule says the party flag is the national flag without the rifle, but the party's card has the crossed hoe and rifle painted on village walls; the rifle stays and the star goes."}
+      zh: 党旗是红色旗面，靠旗杆的上角一把金色的锤子和镰刀，照着中国共产党党旗的样子。红色是人民战争和土地革命，锤子镰刀是工农联盟；党说自己继承的是毛泽东的人民战争道路，所以党旗也照搬那面旗。锄头和步枪留在解放区的区旗和人民解放军的军旗上，口号「锄头开路，步枪护田」仍刷在每个村庄的土墙上。
+      en: "The flag is red with a gold hammer and sickle in the upper hoist, after the flag of the Communist Party of China. Red is the people's war and the land revolution, and the hammer and sickle the alliance of workers and peasants; the party claims Mao Zedong's road of people's war, so it copies that party's flag too. The hoe and rifle are kept for the zone's flag and the People's Liberation Army's flags, and the watchword 'the hoe opens the way, the rifle guards the field' is still painted on the mud walls of every village."
 
   - id: pty_vjdafs  # 山村互救会
     era: modern
@@ -942,7 +940,7 @@ flags:
     era: revolution
     pattern: {zh: 法西斯运动的军团旗, en: Legion banner of a fascist movement}
     inherits: {from: div_q7nhd9, element: colours}
-    flag: {layout: banner, colors: ['#2E5C33'], charge: triple_cross, charge_color: '#111111'}
+    flag: legion_banner  # drawn in src/lib/nationFlags.tsx
     elements:
       - {part: field, color: '#2E5C33', means: {zh: 军团员的绿色衬衫，东方教会圣灵降临节的礼仪色；军团自己的颜色, en: "The legionaries' green shirts, the Eastern Church's liturgical colour of Pentecost; the legion's own colour"}, source: {zh: 军团员穿绿色衬衫}}
       - {part: charge, charge: triple_cross, color: '#111111', means: {zh: 三重十字，兰杰瓦坐牢时牢窗的铁栅，军团的标志, en: "The triple cross, the bars of the cell window behind which Ranjeva was jailed, the Legion's sign"}, source: {zh: 三重十字}}

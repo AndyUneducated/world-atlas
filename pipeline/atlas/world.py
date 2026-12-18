@@ -409,9 +409,12 @@ class World:
         return out
 
     @staticmethod
-    def _flag_errors(d: dict) -> list[str]:
-        """A city flag names a known layout, #RRGGBB tinctures and known charges."""
+    def _flag_errors(d: dict, drawn_ok: bool = False) -> list[str]:
+        """A city flag names a known layout, #RRGGBB tinctures and known charges. A party's or organisation's flag
+        (drawn_ok) may instead name a drawing in src/lib/nationFlags.tsx, for flags after a real model (2026-12-18)."""
         f = d.get("flag")
+        if drawn_ok and isinstance(f, str):
+            return [] if f in NATION_FLAGS else [f"{f!r} is not a drawing in src/lib/nationFlags.tsx"]
         if not isinstance(f, dict):
             return ["missing: a city flag gives at least a layout and its colours"]
         out = []
@@ -1174,7 +1177,7 @@ class World:
             if "color" in o and not HEX.match(str(o["color"])):
                 errors.append(f"politics: {oid}: color is #RRGGBB")
             if "flag" in o:  # M153: an organisation may fly a flag of its own, drawn as a city flag
-                errors += [f"politics: {oid}: flag {e}" for e in self._flag_errors(o)]
+                errors += [f"politics: {oid}: flag {e}" for e in self._flag_errors(o, drawn_ok=True)]
                 if not all((o.get("flag_notes") or {}).get(lang) for lang in REQUIRED_LANGS):
                     errors.append(f"politics: {oid}: a flag needs flag_notes in zh and en")
         return errors
@@ -1294,7 +1297,7 @@ class World:
                     errors.append(f"politics: {pid}: {k} needs zh and en")
             if not HEX.match(str(p.get("color", ""))):
                 errors.append(f"politics: {pid}: color must be #RRGGBB")
-            errors += [f"politics: {pid}: flag {e}" for e in self._flag_errors(p)]
+            errors += [f"politics: {pid}: flag {e}" for e in self._flag_errors(p, drawn_ok=True)]
             if not (isinstance(p.get("spectrum"), (int, float)) and -3 <= p["spectrum"] <= 3):
                 errors.append(f"politics: {pid}: spectrum is a number from -3 (left) to 3 (right)")
             if not (isinstance(p.get("members"), int) and p["members"] > 0):
