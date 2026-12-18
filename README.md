@@ -261,7 +261,7 @@ GeoJSON, but `buildings.geojson` is now larger than a browser can parse in one p
 Portraits are drawn on the owner's machine, not in CI: `pipeline/tools/portraits.py make` builds each prompt from
 the card (age, sex, the card's own `look`, the dress of the person's role and headwear for their faith) and the state's
 entry in `world/people/looks.yaml`, takes the seed from the person's id (and its take number, for a retake listed in
-`world/people/portrait-takes.yaml`; the master of the earlier take is kept in `masters/old/`), and runs Z-Image-Turbo through
+`world/people/portrait-takes.yaml`), and runs Z-Image-Turbo through
 [mflux](https://github.com/filipstrand/mflux) from a separate environment, `$PORTRAIT_GEN` (default `~/.portrait-gen`:
 a venv with mflux and its `batch.py`). The 768×1024 PNG originals stay there; the site gets the same size as WebP in
 `public/portraits/`, one file for the card and the enlarged view, loaded only when a card is opened.

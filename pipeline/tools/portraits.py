@@ -115,8 +115,8 @@ def main():
         for j in js:
             print(f"{j['id']} {j['zh']}: {j['prompt']}\n")
         return
-    # a master from another take than the takes file asks for: move it to masters/old/ (never delete it) so batch.py
-    # draws the asked-for take; <id>.take records which take a master is
+    # a master from another take than the takes file asks for: delete it so batch.py draws the asked-for take;
+    # <id>.take records which take a master is
     masters = GEN / "masters"
     masters.mkdir(parents=True, exist_ok=True)
     for j in js:
@@ -124,10 +124,7 @@ def main():
         txt = mark.read_text().strip() if mark.exists() else ""
         drawn = int(txt) if txt.isdigit() else 1
         if j["take"] != drawn:
-            src = masters / f"{j['id']}.png"
-            if src.exists():
-                (masters / "old").mkdir(exist_ok=True)
-                src.rename(masters / "old" / f"{j['id']}.t{drawn}.png")
+            (masters / f"{j['id']}.png").unlink(missing_ok=True)
             mark.write_text(str(j["take"]))
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
         json.dump({"masters": str(GEN / "masters"), "web": str(WEB), "jobs": js}, f, ensure_ascii=False)
