@@ -58,6 +58,7 @@ figures on the route cards are computed over the whole map.
 | `world/party-structure/` | Each party's and organisation's organs, departments and officeholders |
 | `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name; person cards (`cards/*.yaml`, one file per state); each state's rules for titles and honours (`honours.yaml`); what the portrait model is told (`looks.yaml`: the house style and each state's look and dress) |
 | `public/portraits/` | One portrait per person card, `<id>.webp` at 768×1024, drawn locally (see Portraits below) and committed |
+| `public/orders/` | One picture per order, `<id>.webp` at 768×768, drawn locally and committed |
 | `pipeline/` | Python generator |
 | `src/` | Web app |
 
@@ -120,16 +121,26 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   shown with their place outside their own card. Parties carry organs, departments, the offices
   their people hold and the party international they belong to.
 - **People.** Leaders, former leaders, heirs, ministers, judges, speakers, state officers, provincial
-  governors, party leaders and the heads of organisations have person cards (`world/people/cards/`),
+  governors, mayors, party leaders and their seconds (总书记, 秘书长) and the heads of organisations have person cards (`world/people/cards/`),
   all with the same parts in the same order: born, posts held now, career from birth, party, life and
   honours; rank, clerical rank and titles only where they apply. Card text links a place, party or
-  organisation as `[[id]]`; every card that names a person with a card links to it. The build checks
+  organisation as `[[id]]`; every full name of a person with a card is a link wherever any card's text names them
+  (found in the site, longest name first). The build checks
   dates, ages, birthplaces, that every office the cards give a person is among their posts, each
   state's rules for titles and honours (`world/people/honours.yaml`), and that everyone in scope has
   a card. A part a card has nothing for is left out: the site shows a section only when the card fills it.
   The rules the site and the build share (the world's present year, 2026; the order of a person's roles;
   the `[[id]]` link pattern) are in one file, `src/lib/people-rules.json`. The portrait at the top of a
-  person's card, like the flag at the top of a place's, opens large on a click.
+  person's card, like the flag at the top of a place's, opens large on a click. Each portrait's pose, light,
+  background, expression, brushwork and suit colour are picked from `_vary` in `world/people/looks.yaml` by the
+  person's id, so the people of a state do not all sit alike.
+- **Orders and decorations.** Each state's orders, medals, honorary titles and court honours are in
+  `world/people/orders/<state>.yaml` (type, precedence, founding year, grades, what they are given for, design,
+  ribbon stripes, origin, and the prompt for a picture of the highest grade); `world/people/honours.yaml` keeps each
+  state's cult and pomp. The build ties every honour line of a person card to the order it names (the grade, years
+  and repeats read from the line, so the line stays the one record) and lists the holders, by grade, on the order's
+  card; a person's honours show the ribbon, drawn from its stripes, and link the order. The explore list groups
+  orders by state in order of precedence.
 - **Flags.** Every flag below a state (cities, provinces, parties, organisations) has a design
   record in `world/registry/flags/` that gives its era, pattern, what it inherits and what each
   colour and charge means; the record replaces the entity's own `flag` and `flag_notes`.
@@ -218,6 +229,7 @@ They also need matplotlib: `pip install -r pipeline/requirements-tools.txt`.
 | `replace.py <edits.yaml> [--dry]` | A batch of exact text replacements, applied all or nothing |
 | `people.py freeze` / `people.py check` / `people.py brief <state>` / `people.py lint <cards.yaml …>` | Register everyone the last build drew or named who is not in `world/people/registry.yaml` yet (the build then takes their names from there, so nothing added later renames anyone); a state's people in scope with their roles, places and parties, for writing cards; check card files without building |
 | `portraits.py prompts [id …]` / `portraits.py make [--state <id>] [id …]` | Print each person's portrait prompt; draw the missing portraits with the local image model |
+| `medals.py prompts [id …]` / `medals.py make [id …]` | Print each order's picture prompt; draw the missing pictures with the same model |
 
 Flags have two tools of their own: `python pipeline/flagcheck.py [id …]` runs the ten flag checks without a build,
 and `python pipeline/flagpreview.py <group>` writes one design-record file for the flag sheet at
@@ -251,6 +263,8 @@ entry in `world/people/looks.yaml`, takes the seed from the person's id, and run
 [mflux](https://github.com/filipstrand/mflux) from a separate environment, `$PORTRAIT_GEN` (default `~/.portrait-gen`:
 a venv with mflux and its `batch.py`). The 768×1024 PNG originals stay there; the site gets the same size as WebP in
 `public/portraits/`, one file for the card and the enlarged view, loaded only when a card is opened.
+`pipeline/tools/medals.py make` draws the orders the same way: the order's `image` line after `_medal_style` in
+`looks.yaml`, square 768×768, into `public/orders/`.
 
 The design rules, both the owner's and those made without an explicit instruction, are recorded in
 [`DECISIONS.md`](DECISIONS.md); each region's setting is in [`docs/regions/`](docs/regions/), and
