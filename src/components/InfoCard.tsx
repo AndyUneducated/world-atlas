@@ -32,6 +32,7 @@ import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, Pa
 import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
 import { Lightbox } from "./Lightbox";
 import { PersonName, PersonSections, Portrait } from "./Person";
+import { OrderImage, OrderSections } from "./Order";
 import { RouteTimeline } from "./RouteTimeline";
 import { RelationsSection, relationSummary } from "./Relations";
 import { Climograph } from "./Climograph";
@@ -787,6 +788,8 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
         <div className="relative flex items-start gap-3.5">
           {entity.kind === "person" ? (
             <Portrait entity={entity} accent={accent} />
+          ) : entity.kind === "order" ? (
+            <OrderImage entity={entity} />
           ) : badgeOwner && hasEmblem(badgeOwner) ? (
             <button onClick={() => setFlagOpen(true)} className="shrink-0 cursor-zoom-in" aria-label={t("enlarge", lang)}>
               <TiltBadge glow={accent}>
@@ -868,6 +871,8 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
 
       {entity.kind === "person" ? (
         <PersonSections data={data} entity={entity} lang={lang} />
+      ) : entity.kind === "order" ? (
+        <OrderSections data={data} entity={entity} lang={lang} />
       ) : isGroupedCard(entity) ? (
         <CardGroups
           data={data}

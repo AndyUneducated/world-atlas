@@ -24,7 +24,7 @@ from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import cache, climate, common, economy, people, plates, politics, sites, traffic  # noqa: E402
+from atlas import cache, climate, common, economy, orders, people, plates, politics, sites, traffic  # noqa: E402
 from atlas.common import OUT, log, warn, write_geojson  # noqa: E402
 from atlas.dem_tiles import TILE_PX, merge_dem_tiles, pack_dem_tiles, zoom_range  # noqa: E402
 from atlas.region import LAYERS, build_region  # noqa: E402
@@ -118,7 +118,7 @@ def refresh_text(world: World) -> None:
     annotate_states(world, entities)
     # as a full build would: parties and organisations come only from politics, and what the post-merge steps
     # write starts again from the sources, so a council, an organisation or traits taken out of them go too
-    for eid in [k for k, v in entities.items() if v.get("kind") in ("party", "organization", "person")]:
+    for eid in [k for k, v in entities.items() if v.get("kind") in ("party", "organization", "person", "order")]:
         del entities[eid]
     for eid, e in entities.items():
         for k in ANNOTATED_KEYS:
@@ -130,6 +130,8 @@ def refresh_text(world: World) -> None:
     politics.annotate(world, entities)
     plates.annotate(world, entities)
     for msg in people.annotate(world, entities):
+        warn(msg)
+    for msg in orders.annotate(world, entities):
         warn(msg)
     write_entities(entities)
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
@@ -259,6 +261,8 @@ def main():
     politics.annotate(world, entities)
     plates.annotate(world, entities)
     for msg in people.annotate(world, entities):
+        warn(msg)
+    for msg in orders.annotate(world, entities):
         warn(msg)
     dem_bounds = [f(r["frame_bounds"][i] for r in regions) for i, f in enumerate((min, min, max, max))]
     # the old output stays until every region and every merged step has succeeded

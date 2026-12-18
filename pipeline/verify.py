@@ -1068,7 +1068,7 @@ def check_plates(world: World, ents: dict) -> dict[str, list[str]]:
     return {"licence plates": bad}
 
 
-PEOPLE_COMPLETE = False  # M219 writes mayors and party seconds; back on when they are done
+PEOPLE_COMPLETE = True  # everyone in scope has a card (M215, M219)
 
 
 def check_people(world: World, ents: dict) -> dict[str, list[str]]:
@@ -1087,6 +1087,32 @@ def check_people(world: World, ents: dict) -> dict[str, list[str]]:
     if PEOPLE_COMPLETE:
         out["everyone in scope has a person card (M215)"] = gaps
     return out
+
+
+ORDER_PICTURES_COMPLETE = False  # M221 draws them; on once every order has its picture
+
+
+def check_orders(world: World, ents: dict) -> dict[str, list[str]]:
+    """M221: every order is well formed (orders.annotate's problems), no two orders of a state share a ribbon or a name, every order has its picture (the honour lines left untied, counted below, are
+    foreign, academic or church honours with no card of their own)."""
+    from atlas import orders as O
+    work = {k: v for k, v in ents.items() if v.get("kind") != "order"}
+    work = json.loads(json.dumps(work))  # annotate marks the honour lines; the built data is left as it is
+    bad = O.annotate(world, work)
+    by_state: dict[str, list[dict]] = {}
+    for e in work.values():
+        if e.get("kind") == "order":
+            by_state.setdefault(e["state"], []).append(e)
+    for sid, os_ in by_state.items():
+        for k, label in ((lambda e: json.dumps(e["order"].get("ribbon")), "ribbon"), (lambda e: e["names"]["zh"], "name")):
+            c = Counter(k(e) for e in os_)
+            bad += [f"{sid}: two orders share a {label} ({[e['names']['zh'] for e in os_ if k(e) == v]})" for v, n in c.items() if n > 1]
+        if ORDER_PICTURES_COMPLETE:
+            bad += [f"{e['id']} {e['names']['zh']}: no picture (pipeline/tools/medals.py make)" for e in os_ if not e.get("image")]
+    n = sum(len(v) for v in by_state.values())
+    tied = sum(len(e["holders"]) for v in by_state.values() for e in v)
+    print(f"     orders: {n}, honour lines tied to them: {tied}, untied: {len(O.unmatched(work))}")
+    return {"orders and decorations (M221)": bad}
 
 
 def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
@@ -1135,7 +1161,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents)):
+                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents), lambda: check_orders(world, ents)):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))

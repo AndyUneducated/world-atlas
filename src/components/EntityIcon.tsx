@@ -1,17 +1,10 @@
-import {
-  Anchor, Banknote, Bath, Beef, Beer, Bird, BrickWall, Briefcase, Building, Building2, Bus, Camera, Car, CarFront, Castle, Church, Citrus, Clapperboard, Construction, Crosshair, Crown, CupSoda, Dices, Drone, Droplets, Drum, Factory, FerrisWheel, Flag, Flame, FlaskConical, Flower2, Footprints, Fuel, GraduationCap, Grape, Handshake, Helicopter, Hospital, Hotel, House, HouseHeart,
-  Landmark, LandPlot, Lighthouse, Lock, Magnet, MapPin, MicVocal, Microchip, MoonStar, Mountain, MountainSnow, Navigation2, Orbit, PawPrint, PersonStanding, Pickaxe, Plane, PlaneTakeoff, Rabbit, Radar, Rocket, Route, Satellite, SatelliteDish, Shield, ShieldHalf, Ship,
-  Scale, ShipWheel, Shell, Shirt, ShoppingBag, ShoppingCart, Siren, Snowflake, Server, Sparkle, Sparkles, Sprout, SquareParking, Sun, Swords, Target, Telescope, Tent, ToothbrushSparkles, TrainFront, TramFront, Trees, Trophy, Utensils, Vault, Vote, Warehouse, Waves, WavesLadder, Wind, Wine, Wrench, Zap,
-  Users,
-  Newspaper,
-  HandHeart,
-  UserRound,
-} from "lucide-react";
+import { Anchor, Banknote, Bath, Beef, Beer, Bird, BrickWall, Briefcase, Building, Building2, Bus, Camera, Car, CarFront, Castle, Church, Citrus, Clapperboard, Construction, Crosshair, Crown, CupSoda, Dices, Drone, Droplets, Drum, Factory, FerrisWheel, Flag, Flame, FlaskConical, Flower2, Footprints, Fuel, GraduationCap, Grape, HandHeart, Handshake, Helicopter, Hospital, Hotel, House, HouseHeart, LandPlot, Landmark, Lighthouse, Lock, Magnet, MapPin, Medal, MicVocal, Microchip, MoonStar, Mountain, MountainSnow, Navigation2, Newspaper, Orbit, PawPrint, PersonStanding, Pickaxe, Plane, PlaneTakeoff, Rabbit, Radar, Rocket, Route, Satellite, SatelliteDish, Scale, Server, Shell, Shield, ShieldHalf, Ship, ShipWheel, Shirt, ShoppingBag, ShoppingCart, Siren, Snowflake, Sparkle, Sparkles, Sprout, SquareParking, Sun, Swords, Target, Telescope, Tent, ToothbrushSparkles, TrainFront, TramFront, Trees, Trophy, UserRound, Users, Utensils, Vault, Vote, Warehouse, Waves, WavesLadder, Wind, Wine, Wrench, Zap } from "lucide-react";
 import type { Entity } from "../lib/types";
 
 export function EntityIcon({ entity, className }: { entity: Entity; className?: string }) {
   const props = { className, strokeWidth: 1.8 };
   if (entity.kind === "person") return <UserRound {...props} />;
+  if (entity.kind === "order") return <Medal {...props} />;
   if (entity.kind === "organization") {
     if (entity.subtype === "media") return <Newspaper {...props} />;
     if (entity.subtype === "religious") return <Church {...props} />;

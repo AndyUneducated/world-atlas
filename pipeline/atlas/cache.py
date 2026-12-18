@@ -16,7 +16,7 @@ CACHE_DIR = ROOT / ".cache"
 REGION_DIR = CACHE_DIR / "regions"
 CODE_DIR = Path(__file__).resolve().parent
 # Run by build.py on the merged world after the regions; no region build imports them.
-POST_MERGE = ("traffic", "economy", "climate", "politics", "plates")
+POST_MERGE = ("traffic", "economy", "climate", "politics", "plates", "orders")
 
 
 def _code_digest(modules: tuple[str, ...]) -> str:

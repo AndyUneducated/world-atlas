@@ -7,6 +7,7 @@ import { Rows, Section } from "./CardParts";
 import { Lightbox } from "./Lightbox";
 import { NOW } from "../lib/people";
 import { LinkedText } from "./LinkedText";
+import { HonourLine } from "./Order";
 
 /** A person's name wherever a card shows one (M205): a link to their card where they have one. */
 export function PersonName({ name, lang, className = "text-ink" }: { name: Localized; lang: Lang; className?: string }) {
@@ -157,10 +158,7 @@ export function PersonSections({ data, entity, lang }: { data: AtlasData; entity
         <Section title={t("personHonours", lang)}>
           <ul className="space-y-0.5 text-[13px] text-ink">
             {f.honours.map((h, i) => (
-              <li key={i} className="flex gap-1.5">
-                <span className="text-amber-500">▪</span>
-                <span>{linked(h)}</span>
-              </li>
+              <HonourLine key={i} data={data} line={h} lang={lang} self={entity.id} />
             ))}
           </ul>
         </Section>

@@ -11,6 +11,7 @@ export function accentColor(data: AtlasData, e: Entity): string | undefined {
     const party = [...(e.person?.party?.zh ?? "").matchAll(linkPattern())].map((m) => m[1]).find((id) => id.startsWith("pty_"));
     return (party && data.entities[party]?.color) || data.colors[e.state ?? ""] || TERRITORY_COLOR;
   }
+  if (e.kind === "order") return e.order?.ribbon?.[Math.floor((e.order.ribbon.length - 1) / 2)]?.color ?? data.colors[e.state ?? ""];
   if (e.subtype === "station") {
     const line = data.entities[e.lines?.[0] ?? ""];
     return line?.color ?? ROUTE_COLORS.intercity_rail;

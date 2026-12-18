@@ -40,7 +40,7 @@ export interface CityFlagSpec {
   extra?: { charge: string; color: string; x: number; y: number; size: number }[];
 }
 
-type EntityKind = "division" | "natural" | "route" | "place" | "party" | "bloc" | "organization" | "person";
+type EntityKind = "division" | "natural" | "route" | "place" | "party" | "bloc" | "organization" | "person" | "order";
 type StructureKind = "bridge" | "tunnel" | "snow_shed";
 type EntityStatus = "canon" | "draft" | "generated";
 
@@ -64,6 +64,15 @@ interface EntityStats {
   skyways_km?: number;
 }
 
+export interface OrderFacts {
+  precedence?: number;
+  established?: number;
+  grades?: Localized[];
+  awarded_for?: Localized;
+  design?: Localized;
+  ribbon?: { color: string; w: number }[];
+}
+
 /** A person card's parts (M204). Text links places, parties and organisations as [[id]]. */
 export interface PersonFacts {
   monarch?: boolean;
@@ -80,7 +89,8 @@ export interface PersonFacts {
   career?: (Localized & { when: string })[];
   party?: Localized;
   faction?: Localized;
-  honours?: Localized[];
+  /** Each line, and (M221) the order it names and the grade, as the build read them from the line. */
+  honours?: (Localized & { order?: string; grade?: number })[];
 }
 
 export interface Entity {
@@ -115,6 +125,11 @@ export interface Entity {
   portrait?: string;
   roles?: { at: string; role: string; title: Localized }[];
   person?: PersonFacts;
+  /** Orders and decorations (M221): the order's facts, a picture of its highest grade, and the holders read from the
+   * person cards (grade: an index into grades). */
+  order?: OrderFacts;
+  image?: string;
+  holders?: { id: string; grade?: number; years?: number[]; times?: number }[];
   children?: string[];
   /** A city's id; for China and the United States, whose cities are not on the map, the capital's names. */
   capital?: string | Localized | null;

@@ -22,6 +22,7 @@ import {
 } from "../lib/i18n";
 import EXPLORE from "../lib/explore-groups.json";
 import { roleRank } from "../lib/people";
+import { RibbonBar } from "./Order";
 import { SearchIndex } from "../lib/search";
 import { ROAD_NETWORKS } from "../lib/style";
 import { hasShield } from "../lib/shields";
@@ -56,6 +57,7 @@ type ExploreGroup =
   | "parties"
   | "organizations"
   | "people"
+  | "orders"
   | "roads"
   | "transit"
   | NaturalGroup
@@ -69,6 +71,7 @@ const EXPLORE_GROUPS: ExploreGroup[] = [
   "parties",
   "organizations",
   "people",
+  "orders",
   "roads",
   "transit",
   ...NATURAL_GROUPS,
@@ -85,6 +88,7 @@ const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
   transit: "exploreTransit",
   organizations: "exploreOrganizations",
   people: "explorePeople",
+  orders: "exploreOrders",
   mountains: "exploreMountains",
   waters: "exploreWaters",
   coasts: "exploreCoasts",
@@ -531,6 +535,20 @@ export function SearchBox() {
           data.entities[sid] ? shortName(data.entities[sid], lang) : "",
           list.sort((a, b) => rank(a) - rank(b) || displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")),
           (e) => e.roles?.[0]?.title?.[lang],
+        ),
+      );
+    // M221: each state's orders and decorations, in its order of wear
+    const byOrderState = new Map<string, Entity[]>();
+    for (const e of Object.values(data.entities))
+      if (e.kind === "order" && inScope(e)) byOrderState.set(e.state ?? "", [...(byOrderState.get(e.state ?? "") ?? []), e]);
+    parts.orders = [...byOrderState.entries()]
+      .sort(([a], [b]) => (stateAt.get(a) ?? 1e9) - (stateAt.get(b) ?? 1e9) || a.localeCompare(b))
+      .flatMap(([sid, list]) =>
+        sub(
+          sid,
+          data.entities[sid] ? shortName(data.entities[sid], lang) : "",
+          list.sort((a, b) => (a.order?.precedence ?? 99) - (b.order?.precedence ?? 99)),
+          (e) => kindLabel(e, lang),
         ),
       );
     // blocs: those with a member in the scope
@@ -1139,6 +1157,10 @@ export function SearchBox() {
                                   className="h-1.5 w-6 rounded-full"
                                   style={{ background: accent }}
                                 />
+                              </span>
+                            ) : g === "orders" ? (
+                              <span className="flex w-7 shrink-0 justify-center">
+                                <RibbonBar ribbon={e.order?.ribbon} width={24} height={9} />
                               </span>
                             ) : g === "organizations" ||
                               g === "people" ||

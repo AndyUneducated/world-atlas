@@ -1,4 +1,4 @@
-import type { Entity, Lang, NameLang } from "./types";
+import type { Entity, Lang, Localized, NameLang } from "./types";
 
 const STRINGS = {
   searchPlaceholder: { zh: "搜索地点、道路、车站、山川", en: "Search places, roads, stations, landforms" },
@@ -22,6 +22,18 @@ const STRINGS = {
   exploreOrganizations: { zh: "组织", en: "Organisations" },
   explorePeople: { zh: "人物", en: "People" },
   person: { zh: "人物", en: "Person" },
+  exploreOrders: { zh: "勋章与荣誉", en: "Orders and decorations" },
+  orderState: { zh: "颁发国家", en: "Awarded by" },
+  orderEstablished: { zh: "设立", en: "Established" },
+  orderPrecedence: { zh: "位次", en: "Precedence" },
+  orderHolderCount: { zh: "持有人", en: "Holders" },
+  orderGrades: { zh: "等级", en: "Grades" },
+  orderGradeUnknown: { zh: "等级未详", en: "Grade not given" },
+  orderAwardedFor: { zh: "授予条件", en: "Awarded for" },
+  orderDesign: { zh: "式样", en: "Design" },
+  orderRibbon: { zh: "绶带", en: "Ribbon" },
+  orderOrigin: { zh: "由来", en: "Origin" },
+  orderHolders: { zh: "持有者", en: "Holders" },
   personBasic: { zh: "基本信息", en: "Basic facts" },
   personPosts: { zh: "现任职务", en: "Current posts" },
   personCareer: { zh: "履历", en: "Career" },
@@ -750,6 +762,16 @@ export function onIsland(e: Entity): boolean {
   return !!e.ancestors?.length && !e.ancestors.some((a) => a.startsWith("country:"));
 }
 
+/** The kinds of honour (M221). */
+const ORDER_TYPES: Record<string, Localized> = {
+  order: { zh: "勋章", en: "Order" },
+  medal: { zh: "奖章", en: "Medal" },
+  title: { zh: "荣誉称号", en: "Honorary title" },
+  commemorative: { zh: "纪念章", en: "Commemorative medal" },
+  court: { zh: "宫廷荣衔", en: "Court honour" },
+  service: { zh: "服役章", en: "Service medal" },
+};
+
 export function kindLabel(e: Entity, lang: Lang): string {
   if (e.kind === "route" && e.maglev) return STRINGS[e.maglev === "open" ? "maglevOpenLine" : "maglevLine"][lang];
   if (e.kind === "route" && e.conventional) return STRINGS[e.network === "freight_rail" ? "conventionalFreight" : "conventionalLine"][lang];
@@ -762,6 +784,7 @@ export function kindLabel(e: Entity, lang: Lang): string {
   if (e.subtype === "station") return STRINGS.railStation[lang];
   if (e.special_status && SPECIAL_LABELS[e.special_status]) return SPECIAL_LABELS[e.special_status][lang];
   if (e.kind === "person") return e.roles?.[0]?.title?.[lang] || STRINGS.person[lang];
+  if (e.kind === "order") return ORDER_TYPES[e.subtype ?? ""]?.[lang] ?? STRINGS.exploreOrders[lang];
   if (e.title) return e.title[lang] ?? e.title.zh; // a state's first-level unit: 省, 自治区, 殖民地 …
   return SUBTYPE_LABELS[e.subtype ?? ""]?.[lang] ?? e.subtype ?? "";
 }

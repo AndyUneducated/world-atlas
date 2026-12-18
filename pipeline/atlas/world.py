@@ -259,6 +259,9 @@ class World:
                                          for c in (yaml.load(p.read_text(encoding="utf-8"), Loader=_TextDates) or {}).get("cards") or []]
         hon = root / "people" / "honours.yaml"
         self.honours: dict = (_load(hon).get("states") or {}) if hon.exists() else {}
+        # each state's orders and decorations (M221), one file per state
+        self.orders: list[dict] = [o for p in sorted((root / "people" / "orders").glob("*.yaml"))
+                                   for o in (_load(p) or {}).get("orders") or []]
         self.structure_errors = self._merge_structure(root / "party-structure")
         self.flag_record_errors = self._merge_flag_records(root / "registry" / "flags")
         # every state: the countries of the registry and the states drawn on the map (subtype country)

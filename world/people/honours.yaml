@@ -1,424 +1,144 @@
 # Each state's rules for person cards (M204, filled in M206): cult — whether its leaders carry titles (称号) beyond
-# their offices; pomp — how many honours a card may list (low 4, normal 10, high no limit); orders — its own orders
-# and decorations, which an honour on a card names. The reasons for each state are in docs/people-research.md §3.
+# their offices; pomp — how many honours a card may list (low 4, normal 10, high no limit); its orders and
+# decorations are in world/people/orders/ (M221), one file per state. The reasons for each state are in docs/people-research.md §3.
 states:
   # 中国、美国和五块领地
   country:CN:  # 中华人民共和国
     cult: false
     pomp: low
-    orders:
-      - {zh: 共和国勋章, en: Medal of the Republic}
-      - {zh: 友谊勋章, en: Friendship Medal}
-      - {zh: 七一勋章, en: July 1 Medal}
-      - {zh: 八一勋章, en: August 1 Medal}
-      - {zh: 国家荣誉称号, en: National Honorary Title}
-      - {zh: 全国劳动模范, en: National Model Worker}
-      - {zh: 全国先进工作者, en: National Advanced Worker}
-      - {zh: 一等功, en: First-Class Merit}
   country:US:  # 美利坚合众国
     cult: false
     pomp: low
-    orders:
-      - {zh: 总统自由勋章, en: Presidential Medal of Freedom}
-      - {zh: 国会金质奖章, en: Congressional Gold Medal}
-      - {zh: 荣誉勋章, en: Medal of Honor}
-      - {zh: 国防杰出服务勋章, en: Defense Distinguished Service Medal}
-      - {zh: 功绩勋章, en: Legion of Merit}
-      - {zh: 银星勋章, en: Silver Star}
-      - {zh: 铜星勋章, en: Bronze Star Medal}
-      - {zh: 紫心勋章, en: Purple Heart}
-      - {zh: 总统公民奖章, en: Presidential Citizens Medal}
   div_hpmerr:  # 北冰洋领地
     cult: false
     pomp: low
-    orders:
-      - {zh: 回光勋章, en: Order of the Returning Light}
-      - {zh: 北极星奖章, en: Pole Star Medal}
-      - {zh: 石堆路标奖章, en: Cairn Medal}
-      - {zh: 冰原救援奖章, en: Ice Field Rescue Medal}
-      - {zh: 塔夫鲁纳克语传承奖, en: Tavrunaq Language Award}
   div_nwm019:  # 长夏群岛领地
     cult: false
     pomp: low
-    orders:
-      - {zh: 长夏勋章, en: Order of the Everlong Summer}
-      - {zh: 犀鸟奖章, en: Hornbill Medal}
-      - {zh: 梯田奖章, en: Terrace Medal}
-      - {zh: 雨鼓奖章, en: Rain Drum Medal}
-      - {zh: 三语服务奖, en: Three Languages Service Award}
   div_fbfqv9:  # 北维京岛领地
     cult: false
     pomp: low
-    orders:
-      - {zh: 北岛勋章, en: Order of the North Island}
-      - {zh: 八角星勋章, en: Order of the Eight-Pointed Star}
-      - {zh: 白桦奖章, en: Birch Medal}
-      - {zh: 航天贡献奖章, en: Spaceflight Service Medal}
-      - {zh: 海上救援奖章, en: Sea Rescue Medal}
   div_raat4g:  # 维京群岛领地
     cult: false
     pomp: low
-    orders:
-      - {zh: 长船勋章, en: Order of the Longship}
-      - {zh: 方帆奖章, en: Square Sail Medal}
-      - {zh: 海峡奖章, en: Straits Medal}
-      - {zh: 群岛海难救助奖章, en: Islands Lifesaving Medal}
-      - {zh: 渡轮服务奖章, en: Ferry Service Medal}
   div_x2z14w:  # 加利福尼亚自治州
     cult: false
     pomp: low
-    orders:
-      - {zh: 金熊勋章, en: Golden Bear Medal}
-      - {zh: 州长卓越奖, en: "Governor's Award for Excellence"}
-      - {zh: 先上线奖, en: Ship It First Award}
-      - {zh: 年度颠覆者奖, en: Disruptor of the Year}
-      - {zh: 州议会表彰决议, en: Legislative Resolution of Commendation}
-      - {zh: 罢免幸存者证书, en: Recall Survivor Certificate}
-      - {zh: 州警卫队功绩奖章, en: State Guard Medal of Merit}
 
   # 拉诺瓦
   div_p735rv:  # 拉诺瓦联合共和国（流亡政府）：仍颁发联合共和国的旧勋章，多授侨民和难民营工作者
     cult: false
     pomp: low
-    orders:
-      - {zh: 联合共和国勋章, en: Order of the United Republic}
-      - {zh: 一岛一家勋章, en: Order of One Island}
-      - {zh: 宪法金星勋章, en: Order of the Golden Star of the Constitution}
-      - {zh: 凤凰木奖章, en: Flame Tree Medal}
-      - {zh: 和平谈判服务奖章, en: Peace Talks Service Medal}
   div_mj41d0:  # 安博哈拉基督教联邦
     cult: false
     pomp: low
-    orders:
-      - {zh: 高原十字勋章, en: Order of the Highland Cross}
-      - {zh: 十星勋章, en: Order of the Ten Stars}
-      - {zh: 联邦信义勋章, en: Federal Order of Faithfulness}
-      - {zh: 高原战争英勇十字, en: Highland War Cross of Valour}
-      - {zh: 白兰花奖章, en: White Orchid Medal}
-      - {zh: 家庭奖章, en: Family Medal}
-      - {zh: 安巴罗之围纪念章, en: Siege of Ambaro Commemorative Medal}
   div_r9whm0:  # 阿瓦拉齐社会主义共和国：苏联式，同一勋章可多次授予
     cult: false
     pomp: high
-    orders:
-      - {zh: 共和国英雄, en: Hero of the Republic}
-      - {zh: 社会主义劳动英雄, en: Hero of Socialist Labour}
-      - {zh: 北方红旗勋章, en: Order of the Northern Red Banner}
-      - {zh: 劳动红旗勋章, en: Order of the Red Banner of Labour}
-      - {zh: 解放日勋章, en: Order of Liberation Day}
-      - {zh: 齿轮与稻穗勋章, en: Order of the Cog and Ear}
-      - {zh: 人民友谊勋章, en: Order of Friendship of Peoples}
-      - {zh: 高原战争战功勋章, en: Highland War Order of Combat Merit}
-      - {zh: 工农赤卫队功绩奖章, en: "Medal of Merit of the Workers' and Peasants' Guard"}
-      - {zh: 安巴罗之围参战纪念章, en: Siege of Ambaro Campaign Medal}
-      - {zh: 人民军建军纪念章, en: "People's Army Anniversary Medal"}
-      - {zh: 功勋矿工, en: Honoured Miner}
   div_s07wh5:  # 马索沃利民主主义人民共和国：领袖崇拜；「永远的」称号只属于两位已故领袖
     cult: true
     pomp: high
-    orders:
-      - {zh: 一心团结英雄, en: Hero of One-Heart Unity}
-      - {zh: 劳动英雄, en: Labour Hero}
-      - {zh: 拉齐马·沃利勋章, en: Order of Ratsima Voly}
-      - {zh: 永恒太阳勋章, en: Order of the Eternal Sun}
-      - {zh: 金星勋章, en: Order of the Gold Star}
-      - {zh: 国旗勋章, en: Order of the National Flag}
-      - {zh: 一心团结勋章, en: Order of One-Heart Unity}
-      - {zh: 战士荣誉勋章, en: "Soldier's Order of Honour"}
-      - {zh: 沿海战争战功勋章, en: Coastal War Order of Combat Merit}
-      - {zh: 法尼里解放纪念章, en: Faniry Liberation Medal}
-      - {zh: 光荣榜金质奖章, en: Gold Medal of the Board of Honour}
-      - {zh: 领袖亲笔表彰状, en: "Leader's Personal Citation"}
   div_rbcxzz:  # 齐马罗沃民族社会主义帝国：只写名称，不写颂扬之词
     cult: true
     pomp: high
-    orders:
-      - {zh: 帝国三矛勋章, en: Imperial Order of the Three Spears}
-      - {zh: 炉台勋章, en: Order of the Hearth}
-      - {zh: 祖先土地勋章, en: Order of the Ancestral Land}
-      - {zh: 民族觉醒勋章, en: Order of the National Awakening}
-      - {zh: 海雕勋章, en: Order of the Sea Eagle}
-      - {zh: 帝国元首荣誉剑, en: "Imperial Leader's Sword of Honour"}
-      - {zh: 南方战争战役章, en: Southern War Campaign Medal}
-      - {zh: 拓殖功勋章, en: Settlement Merit Medal}
-      - {zh: 青年团金质团徽, en: Youth League Gold Badge}
-      - {zh: 定居者自卫团服役章, en: "Settlers' Defence Corps Service Badge"}
   div_hm0zqz:  # 卡波拉新秩序自由领：运动自己发的徽章
     cult: false
     pomp: low
-    orders:
-      - {zh: 先锋支队战斗章, en: Vanguard Combat Badge}
-      - {zh: 夺港纪念章, en: Seizure of the Port Badge}
-      - {zh: 运动功勋章, en: Movement Merit Badge}
-      - {zh: 训练营结训章, en: Training Camp Badge}
   div_dmf47n:  # 梅纳瓦利国家拯救共和国：将领胸前挂满勋章
     cult: false
     pomp: high
-    orders:
-      - {zh: 国家拯救勋章, en: Order of National Salvation}
-      - {zh: 红星勋章, en: Order of the Red Star}
-      - {zh: 军功十字勋章, en: Military Merit Cross}
-      - {zh: 秩序与纪律勋章, en: Order of Order and Discipline}
-      - {zh: 火焰百合勋章, en: Order of the Flame Lily}
-      - {zh: 南方战争服役章, en: Southern War Service Medal}
-      - {zh: 反游击作战章, en: Counter-Insurgency Medal}
-      - {zh: 国家宪兵功绩勋章, en: National Gendarmerie Medal of Merit}
-      - {zh: 空军飞行荣誉章, en: Air Force Flying Badge of Honour}
-      - {zh: 国家拯救日纪念章, en: National Salvation Day Medal}
   div_t5zph6:  # 萨希利亚伊斯兰共和国
     cult: false
     pomp: low
-    orders:
-      - {zh: 新月与星勋章, en: Order of the Crescent and Star}
-      - {zh: 海岸勋章, en: Order of the Coast}
-      - {zh: 单桅帆船勋章, en: Order of the Dhow}
-      - {zh: 西岸战争英勇勋章, en: West Coast War Medal for Valour}
-      - {zh: 茉莉奖章, en: Jasmine Medal}
   div_5b4193:  # 贾巴利亚伊斯兰酋长国：武装组织不设勋章，名片不列荣誉
     cult: false
     pomp: low
-    orders: []
   div_ht80hm:  # 阿拉齐纳原住民邦联：荣誉是被编进篝火旁的歌，不发勋章
     cult: false
     pomp: low
-    orders: []
   div_0cazhp:  # 伊瓦洛自由公社联合会：公社拒绝一切勋章
     cult: false
     pomp: low
-    orders: []
   div_1tan4g:  # 齐阿拉野化邦：没有国家机构，没有勋章
     cult: false
     pomp: low
-    orders: []
   div_nyhhhg:  # 最神圣的黎明千年国：先知崇拜
     cult: true
-    pomp: normal
-    orders:
-      - {zh: 晨星勋章, en: Order of the Morning Star}
-      - {zh: 第一缕光奖章, en: Medal of the First Light}
-      - {zh: 十二圈荣誉章, en: Badge of the Twelve Circles}
-      - {zh: 白鹭奖章, en: Egret Medal}
-      - {zh: 黎明塔守望章, en: Dawn Tower Watch Badge}
-      - {zh: 圣殿护卫忠诚章, en: Temple Guard Loyalty Badge}
+    pomp: high
   div_sh6pkn:  # 安博维共和国：勋章多在香草节上颁发
     cult: false
     pomp: normal
-    orders:
-      - {zh: 香草花勋章, en: Order of the Vanilla Flower}
-      - {zh: 国民团结勋章, en: Order of National Unity}
-      - {zh: 总统功绩勋章, en: Presidential Order of Merit}
-      - {zh: 国民军服役奖章, en: National Army Service Medal}
-      - {zh: 缉毒功绩奖章, en: Counter-Narcotics Merit Medal}
-      - {zh: 香草节荣誉公民, en: Honorary Citizen of the Vanilla Festival}
   div_9w60j4:  # 伊索卡人民战争解放区：革命委员会不授勋章，只在群众大会上表扬
     cult: false
     pomp: low
-    orders: []
   div_gd73a5:  # 洛哈瓦托王国
     cult: false
     pomp: normal
-    orders:
-      - {zh: 八辐法轮勋章, en: Order of the Eight-Spoked Wheel}
-      - {zh: 蓝莲勋章, en: Order of the Blue Lotus}
-      - {zh: 雷鸣之谷勋章, en: Order of the Thundering Valley}
-      - {zh: 王室功绩勋章, en: Royal Order of Merit}
-      - {zh: 国民幸福奖章, en: National Happiness Medal}
-      - {zh: 酥油灯奖章, en: Butter Lamp Medal}
-      - {zh: 皇家陆军服役奖章, en: Royal Army Service Medal}
   div_4f0pgt:  # 贝洛瓦共和国
     cult: false
     pomp: low
-    orders:
-      - {zh: 共和国功绩勋章, en: Order of Merit of the Republic}
-      - {zh: 海湾之星勋章, en: Order of the Star of the Bay}
-      - {zh: 鸡蛋花奖章, en: Frangipani Medal}
-      - {zh: 国防军服役奖章, en: Defence Force Service Medal}
-      - {zh: 公共服务奖章, en: Public Service Medal}
   div_38z2mg:  # 努西拉苏丹国
     cult: false
     pomp: normal
-    orders:
-      - {zh: 努西尔勋章, en: Order of Nusir}
-      - {zh: 金新月勋章, en: Order of the Golden Crescent}
-      - {zh: 六世家勋章, en: Order of the Six Houses}
-      - {zh: 绿海龟勋章, en: Order of the Green Turtle}
-      - {zh: 苏丹功绩奖章, en: "Sultan's Medal of Merit"}
-      - {zh: 王家武装部队服役奖章, en: Royal Armed Forces Service Medal}
-      - {zh: 登基纪念章, en: Accession Jubilee Medal}
-      - {zh: 西岸战争援助奖章, en: West Coast War Support Medal}
   div_78xf6t:  # 米拉卡王国
     cult: false
     pomp: low
-    orders:
-      - {zh: 王冠勋章, en: Order of the Crown}
-      - {zh: 托阿维纳王室勋章, en: Royal Order of Toavina}
-      - {zh: 座头鲸勋章, en: Order of the Humpback}
-      - {zh: 海上搜救奖章, en: Search and Rescue Medal}
-      - {zh: 皇家武装部队长期服役奖章, en: Royal Armed Forces Long Service Medal}
   div_gempde:  # 萨拉卡公国
     cult: false
     pomp: normal
-    orders:
-      - {zh: 雷米大公勋章, en: Order of Prince Remi}
-      - {zh: 九重葛勋章, en: Order of the Bougainvillea}
-      - {zh: 文化功绩勋章, en: Order of Cultural Merit}
-      - {zh: 体育荣誉奖章, en: Medal of Sporting Honour}
-      - {zh: 大公宪兵功绩奖章, en: Princely Gendarmerie Medal of Merit}
   div_3zzzry:  # 卡托拉特许领：公司奖章和服务年资章
     cult: false
     pomp: normal
-    orders:
-      - {zh: 年度最佳承包商奖章, en: Contractor of the Year Medal}
-      - {zh: 使命必达勋章, en: Mission Assured Medal}
-      - {zh: 游隼勋章, en: Peregrine Medal}
-      - {zh: 作战部署章, en: Operational Deployment Badge}
-      - {zh: 五年忠诚服务章, en: Five-Year Loyalty Pin}
-      - {zh: 特许状日服务章, en: Charter Day Service Pin}
-      - {zh: 董事长嘉奖, en: "Chairman's Commendation"}
   div_hxyyfe:  # 瓦罗纳商业共和国
     cult: false
     pomp: low
-    orders:
-      - {zh: 金舵勋章, en: Order of the Golden Helm}
-      - {zh: 海神戒指勋章, en: Order of the Sea Ring}
-      - {zh: 三商会勋章, en: Order of the Three Guilds}
-      - {zh: 共和国海军服役奖章, en: Republic Navy Service Medal}
-      - {zh: 城市卫队奖章, en: City Guard Medal}
   div_gebca7:  # 萨马伊自由邦
     cult: false
     pomp: low
-    orders:
-      - {zh: 三环勋章, en: Order of the Three Rings}
-      - {zh: 萨马伊火山勋章, en: Order of the Samay Volcano}
-      - {zh: 宽容奖章, en: Tolerance Medal}
-      - {zh: 维和服务奖章, en: Peacekeeping Service Medal}
-      - {zh: 海龟奖章, en: Turtle Medal}
   div_3w5wwh:  # 马哈维洛自由港
     cult: false
     pomp: low
-    orders:
-      - {zh: 大铁锚勋章, en: Grand Anchor Medal}
-      - {zh: 金锚勋章, en: Gold Anchor Star}
-      - {zh: 银锚勋章, en: Silver Anchor Star}
-      - {zh: 铜锚勋章, en: Bronze Anchor Star}
-      - {zh: 港口荣誉奖章, en: Port Medal of Honour}
-      - {zh: 行政长官社区服务奖状, en: "Chief Executive's Commendation for Community Service"}
   div_4nnakk:  # 伊纳拉群岛邦
     cult: false
     pomp: low
-    orders:
-      - {zh: 宝贝贝壳勋章, en: Order of the Cowrie}
-      - {zh: 大母奖章, en: "Great Mother's Medal"}
-      - {zh: 儒艮奖章, en: Dugong Medal}
-      - {zh: 潟湖守护奖章, en: Lagoon Guardian Medal}
   div_7t7xz6:  # 安巴罗国际托管地
     cult: false
     pomp: low
-    orders:
-      - {zh: 安巴罗和平奖章, en: Ambaro Peace Medal}
-      - {zh: 托管地服务奖章, en: Trust Territory Service Medal}
-      - {zh: 橄榄枝奖章, en: Olive Branch Medal}
-      - {zh: 多国维和部队奖章, en: Multinational Peacekeeping Force Medal}
   div_c28art:  # 圣山修道院与坦德罗骑士团：修士不受勋，只授骑士、平信徒和外国施主
     cult: false
     pomp: low
-    orders:
-      - {zh: 圣山十字勋章, en: Order of the Cross of the Holy Mount}
-      - {zh: 骑士团功绩十字, en: Cross of Merit of the Knights of Tendro}
-      - {zh: 朝圣者奖章, en: "Pilgrim's Medal"}
-      - {zh: 三尾圣幡奖章, en: Medal of the Three-Tailed Banner}
   div_st5cb2:  # 大衡王朝：勋级、赐服、加衔
     cult: false
-    pomp: normal
-    orders:
-      - {zh: 柱国, en: Pillar of the State}
-      - {zh: 复礼功臣, en: Meritorious Minister of the Restoration}
-      - {zh: 赐绯, en: Grant of the Scarlet Robe}
-      - {zh: 赐紫金鱼袋, en: Grant of the Purple Robe and Gold Fish Pouch}
-      - {zh: 太子少保, en: Junior Guardian of the Heir}
-      - {zh: 太子太保, en: Grand Guardian of the Heir}
-      - {zh: 玉衡章, en: Jade Balance Medal}
-      - {zh: 御赐匾额, en: Imperial Inscribed Plaque}
+    pomp: high
   div_q7nhd9:  # 大天使军团国：殉道崇拜
     cult: true
-    pomp: normal
-    orders:
-      - {zh: 大天使勋章, en: Order of the Archangel}
-      - {zh: 殉道者光环勋章, en: "Order of the Martyr's Halo"}
-      - {zh: 紫衫荣誉章, en: Violet Shirt Badge of Honour}
-      - {zh: 守夜烛火章, en: Vigil Candle Badge}
-      - {zh: 志愿军团章, en: Volunteer Legion Badge}
-      - {zh: 荣誉劳动奖章, en: Honour Labour Medal}
-      - {zh: 长春花奖章, en: Periwinkle Medal}
+    pomp: high
   div_zw79v9:  # 转轮无边法王国：出家人不受世俗荣誉，地位只看戒腊和法位
     cult: false
     pomp: low
-    orders: []
   div_zybzvt:  # 太阳神国度：王家赏赐
     cult: false
     pomp: normal
-    orders:
-      - {zh: 金耳饰, en: Golden Ear Spools}
-      - {zh: 太阳金镜章, en: Order of the Golden Mirror}
-      - {zh: 十六河谷勋章, en: Order of the Sixteen Valleys}
-      - {zh: 金雀花勋章, en: Order of the Broom Flower}
-      - {zh: 王道驿卒章, en: "Royal Road Runner's Badge"}
-      - {zh: 粮仓守护章, en: "Granary Keeper's Badge"}
-      - {zh: 彩绳荣誉结, en: Honour Knot of Coloured Cords}
 
   # 维德拉
   div_mxk885:  # 瓦尼亚联邦共和国
     cult: false
     pomp: low
-    orders:
-      - {zh: 联邦功绩勋章, en: Federal Order of Merit}
-      - {zh: 十四星勋章, en: Order of the Fourteen Stars}
-      - {zh: 矢车菊奖章, en: Cornflower Medal}
-      - {zh: 联邦国防军荣誉十字, en: Federal Defence Force Cross of Honour}
-      - {zh: 宪法日奖章, en: Constitution Day Medal}
-      - {zh: 谷地战争服役章, en: Valley War Service Medal}
   div_srn7wv:  # 卡斯特里亚共和国
     cult: false
     pomp: normal
-    orders:
-      - {zh: 复兴勋章, en: Order of the Revival}
-      - {zh: 金太阳勋章, en: Order of the Golden Sun}
-      - {zh: 祖国功勋勋章, en: Order of Merit for the Fatherland}
-      - {zh: 金雕勋章, en: Order of the Golden Eagle}
-      - {zh: 卡斯特里亚英雄, en: Hero of Kastria}
-      - {zh: 国家安全功绩奖章, en: State Security Medal of Merit}
-      - {zh: 布拉什科冲突服役奖章, en: Brashko Conflict Service Medal}
-      - {zh: 模范公民, en: Exemplary Citizen}
-      - {zh: 总统荣誉证书, en: Presidential Certificate of Honour}
   div_wnxb26:  # 特里瓦莱共和国
     cult: false
     pomp: low
-    orders:
-      - {zh: 三谷勋章, en: Order of the Three Valleys}
-      - {zh: 三碗奖章, en: Medal of the Three Bowls}
-      - {zh: 石榴花勋章, en: Order of the Pomegranate Flower}
-      - {zh: 共和国国防军服役奖章, en: Defence Force Service Medal}
   div_a78y7e:  # 塞韦尔纳共和国
     cult: false
     pomp: low
-    orders:
-      - {zh: 北方之灯勋章, en: Order of the Northern Lamp}
-      - {zh: 共决奖章, en: Co-Determination Medal}
-      - {zh: 石南花奖章, en: Heather Medal}
-      - {zh: 维和服务奖章, en: Peacekeeping Service Medal}
   div_pz96n8:  # 塔拉什共和国：共和国不设勋章
     cult: false
     pomp: low
-    orders: []
   div_b0atcb:  # 卡尔米拉城邦
     cult: false
     pomp: low
-    orders:
-      - {zh: 正午之钟勋章, en: Order of the Noon Bell}
-      - {zh: 金格奖章, en: Golden Square Medal}
-      - {zh: 城邦功绩证书, en: Certificate of Civic Merit}
-      - {zh: 年度最佳指标奖, en: Indicator of the Year Award}
   div_j4b86b:  # 米罗港共管市：居民按护照接受瓦尼亚或卡斯特里亚的荣誉，共管市自己不设勋章
     cult: false
     pomp: low
-    orders: []
