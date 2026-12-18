@@ -1089,7 +1089,7 @@ def check_people(world: World, ents: dict) -> dict[str, list[str]]:
     return out
 
 
-ORDER_PICTURES_COMPLETE = False  # M221 draws them; on once every order has its picture
+ORDER_PICTURES_COMPLETE = True  # M221 draws them; on once every order has its picture
 
 
 def check_orders(world: World, ents: dict) -> dict[str, list[str]]:
