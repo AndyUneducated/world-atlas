@@ -40,7 +40,7 @@ export interface CityFlagSpec {
   extra?: { charge: string; color: string; x: number; y: number; size: number }[];
 }
 
-type EntityKind = "division" | "natural" | "route" | "place" | "party" | "bloc" | "organization" | "person" | "order";
+type EntityKind = "division" | "natural" | "route" | "place" | "party" | "bloc" | "organization" | "person" | "order" | "force";
 type StructureKind = "bridge" | "tunnel" | "snow_shed";
 type EntityStatus = "canon" | "draft" | "generated";
 
@@ -71,6 +71,30 @@ export interface OrderFacts {
   awarded_for?: Localized;
   design?: Localized;
   ribbon?: { color: string; w: number }[];
+}
+
+/** An armed force (M229): a state's armed forces (level 0), a service or independent force (1), or a command, district,
+ * theatre or fleet (2). Its commander's person card is linked by id; its honours are tied to order cards. */
+export interface ForceFacts {
+  type: string;
+  level: number;
+  parent: string | null;
+  children: string[];
+  founded?: number | string;
+  hq?: string;
+  zone?: string[];
+  garrisons?: string[];
+  strength?: number;
+  equipment?: Localized;
+  commander?: { title: Localized; name: Localized & { id?: string } };
+  offices?: { title: Localized; name: Localized & { id?: string } }[];
+  motto?: Localized;
+  titles?: Localized[];
+  honours?: (Localized & { order?: string; grade?: number })[];
+  ranks?: Localized[];
+  uniform?: Localized & { prompt: string };
+  colour?: string;
+  aliases?: { zh?: string[]; en?: string[] };
 }
 
 /** A person card's parts (M204). Text links places, parties and organisations as [[id]]. */
@@ -130,6 +154,9 @@ export interface Entity {
   order?: OrderFacts;
   image?: string;
   holders?: { id: string; grade?: number; years?: number[]; times?: number }[];
+  force?: ForceFacts;
+  /** A place's garrisons (M229): the forces that list it. */
+  garrisons?: string[];
   children?: string[];
   /** A city's id; for China and the United States, whose cities are not on the map, the capital's names. */
   capital?: string | Localized | null;
@@ -620,6 +647,7 @@ export const LAYER_FILES = [
   "rail",
   "stations",
   "bathymetry",
+  "zones",
 ] as const;
 export type LayerFile = (typeof LAYER_FILES)[number];
 

@@ -9,7 +9,7 @@ import { Switch } from "../Switch";
 const GROUPS: { title: StringKey; keys: (keyof LayerToggles)[]; cards?: boolean }[] = [
   { title: "roads", keys: ["nationalExpressway", "territorialExpressway", "territorialHighway", "cityRoads"], cards: true },
   { title: "transit", keys: ["railways", "metro"], cards: true },
-  { title: "mapDetails", keys: ["terrain", "landcover", "buildings", "skyways", "choropleth", "nationLines"], cards: true },
+  { title: "mapDetails", keys: ["terrain", "landcover", "buildings", "skyways", "zones", "choropleth", "nationLines"], cards: true },
 ];
 
 const bar = (background: string, height = 5): CSSProperties => ({ background, height, top: `calc(50% - ${height / 2}px)` });
@@ -54,6 +54,8 @@ function swatch(k: keyof LayerToggles, m: MapTheme, layers: LayerToggles): CSSPr
         borderRadius: 4,
         background: layers.cityLines && layers.districtLines ? `linear-gradient(90deg, transparent calc(50% - 0.5px), ${m.districtLine.color} calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px))` : undefined,
       };
+    case "zones":
+      return { inset: 4, border: "1.5px dashed #B4483C", borderRadius: 5, background: "repeating-linear-gradient(135deg, #B4483C33 0 4px, transparent 4px 8px)" };
     case "choropleth":
       return { inset: 0, background: `linear-gradient(135deg, ${m.choropleth.join(", ")})` };
   }

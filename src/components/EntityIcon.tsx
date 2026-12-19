@@ -5,6 +5,7 @@ export function EntityIcon({ entity, className }: { entity: Entity; className?: 
   const props = { className, strokeWidth: 1.8 };
   if (entity.kind === "person") return <UserRound {...props} />;
   if (entity.kind === "order") return <Medal {...props} />;
+  if (entity.kind === "force") return entity.subtype === "fleet" || entity.subtype === "flotilla" ? <Anchor {...props} /> : <ShieldHalf {...props} />;
   if (entity.kind === "organization") {
     if (entity.subtype === "media") return <Newspaper {...props} />;
     if (entity.subtype === "religious") return <Church {...props} />;

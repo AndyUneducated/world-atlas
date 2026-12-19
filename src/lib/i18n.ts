@@ -34,6 +34,27 @@ const STRINGS = {
   orderRibbon: { zh: "绶带", en: "Ribbon" },
   orderOrigin: { zh: "由来", en: "Origin" },
   orderHolders: { zh: "持有者", en: "Holders" },
+  exploreForces: { zh: "武装力量", en: "Armed forces" },
+  forceState: { zh: "所属国家", en: "State" },
+  forceParent: { zh: "上级", en: "Under" },
+  forceFounded: { zh: "组建", en: "Formed" },
+  forceHq: { zh: "司令部", en: "Headquarters" },
+  forceStrength: { zh: "兵力", en: "Strength" },
+  forceZone: { zh: "防区", en: "Defence zone" },
+  forceCommand: { zh: "指挥官与要职", en: "Command" },
+  forceMotto: { zh: "口号与格言", en: "Motto" },
+  forceTitles: { zh: "荣誉称号", en: "Honorary titles" },
+  forceHonours: { zh: "集体勋章", en: "Unit honours" },
+  forceEquipment: { zh: "主要装备", en: "Main equipment" },
+  forceAbout: { zh: "简介", en: "About" },
+  forceRanks: { zh: "军衔", en: "Ranks" },
+  forceUniform: { zh: "军服", en: "Uniform" },
+  forceChildren: { zh: "下属单位", en: "Subordinate forces" },
+  forceGarrisons: { zh: "驻地", en: "Garrisons" },
+  placeGarrison: { zh: "驻军", en: "Garrison" },
+  nationForces: { zh: "武装力量", en: "Armed forces" },
+  orderUnits: { zh: "获授部队", en: "Units awarded" },
+  zones: { zh: "军队防区", en: "Defence zones" },
   personBasic: { zh: "基本信息", en: "Basic facts" },
   personPosts: { zh: "现任职务", en: "Current posts" },
   personCareer: { zh: "履历", en: "Career" },
@@ -762,6 +783,30 @@ export function onIsland(e: Entity): boolean {
   return !!e.ancestors?.length && !e.ancestors.some((a) => a.startsWith("country:"));
 }
 
+/** The kinds of armed force (M229). */
+const FORCE_TYPES: Record<string, Localized> = {
+  armed_forces: { zh: "武装力量", en: "Armed forces" },
+  service: { zh: "军种", en: "Service" },
+  guard: { zh: "警卫部队", en: "Guard" },
+  special: { zh: "特种部队", en: "Special forces" },
+  border: { zh: "边防部队", en: "Border force" },
+  coast_guard: { zh: "海岸警卫队", en: "Coast guard" },
+  peacekeeping: { zh: "维和部队", en: "Peacekeepers" },
+  gendarmerie: { zh: "宪兵", en: "Gendarmerie" },
+  militia: { zh: "民兵", en: "Militia" },
+  theatre: { zh: "战区", en: "Theatre command" },
+  district: { zh: "军区", en: "Military district" },
+  command: { zh: "司令部", en: "Command" },
+  fleet: { zh: "舰队", en: "Fleet" },
+  army: { zh: "集团军", en: "Army" },
+  corps: { zh: "军", en: "Corps" },
+  division: { zh: "师", en: "Division" },
+  brigade: { zh: "旅", en: "Brigade" },
+  flotilla: { zh: "区舰队", en: "Flotilla" },
+  air_command: { zh: "空军司令部", en: "Air command" },
+  other: { zh: "部队", en: "Force" },
+};
+
 /** The kinds of honour (M221). */
 const ORDER_TYPES: Record<string, Localized> = {
   order: { zh: "勋章", en: "Order" },
@@ -785,6 +830,7 @@ export function kindLabel(e: Entity, lang: Lang): string {
   if (e.special_status && SPECIAL_LABELS[e.special_status]) return SPECIAL_LABELS[e.special_status][lang];
   if (e.kind === "person") return e.roles?.[0]?.title?.[lang] || STRINGS.person[lang];
   if (e.kind === "order") return ORDER_TYPES[e.subtype ?? ""]?.[lang] ?? STRINGS.exploreOrders[lang];
+  if (e.kind === "force") return FORCE_TYPES[e.subtype ?? ""]?.[lang] ?? STRINGS.exploreForces[lang];
   if (e.title) return e.title[lang] ?? e.title.zh; // a state's first-level unit: 省, 自治区, 殖民地 …
   return SUBTYPE_LABELS[e.subtype ?? ""]?.[lang] ?? e.subtype ?? "";
 }

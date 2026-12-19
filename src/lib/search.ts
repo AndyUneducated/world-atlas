@@ -74,7 +74,7 @@ export class SearchIndex {
 
   private constructor(entities: Entity[], pinyin: Pinyin) {
     this.docs = entities
-      .filter((e) => e.bbox || e.kind === "party" || e.kind === "organization" || e.kind === "person" || e.kind === "order")
+      .filter((e) => e.bbox || e.kind === "party" || e.kind === "organization" || e.kind === "person" || e.kind === "order" || e.kind === "force")
       .map((e) => {
         const syllables = pinyin(e.names.zh, { toneType: "none", type: "array" });
         const latin = [

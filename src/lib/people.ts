@@ -46,8 +46,18 @@ export function personNames(data: AtlasData): Record<"zh" | "en", NameIndex> {
   };
   for (const e of Object.values(data.entities) as Entity[]) {
     if (e.kind === "person") add({ ...e.names, id: e.id });
-    else if (e.kind === "division" || e.kind === "party" || e.kind === "organization" || e.kind === "bloc") walk(e);
+    else if (e.kind === "division" || e.kind === "party" || e.kind === "organization" || e.kind === "bloc" || e.kind === "force") walk(e);
   }
+  // M229: a force's name and its other names link its card wherever a text gives them in full (the build checks that
+  // no name belongs to two forces); a person's name of the same spelling keeps the link
+  const forces = { zh: new Map<string, string | null>(), en: new Map<string, string | null>() };
+  const put = (m: Map<string, string | null>, n: string, id: string) => m.set(n, m.has(n) && m.get(n) !== id ? null : id);
+  for (const e of Object.values(data.entities) as Entity[]) {
+    if (e.kind !== "force") continue;
+    for (const zh of [e.names.zh, ...(e.force?.aliases?.zh ?? [])]) if (zh.length >= 3) put(forces.zh, zh, e.id);
+    for (const en of [e.names.en, ...(e.force?.aliases?.en ?? [])]) if (/\s/.test(en.trim())) put(forces.en, en, e.id);
+  }
+  for (const l of ["zh", "en"] as const) for (const [n, id] of forces[l]) if (id && !ids[l].get(n)) ids[l].set(n, id);
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const build = (m: Map<string, string | null>, latin: boolean): NameIndex => {
     const names = [...m.keys()].sort((a, b) => b.length - a.length).map(esc);

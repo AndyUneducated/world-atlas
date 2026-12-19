@@ -131,6 +131,7 @@ export function buildStyle(opts: {
   sources["streets-named"] = { type: "geojson", data: data.layers["streets-named"], promoteId: "id" };
   sources.landmarks = { type: "geojson", data: data.layers.landmarks, promoteId: "id" };
   sources.skyways = { type: "geojson", data: data.layers.skyways };
+  sources.zones = { type: "geojson", data: data.layers.zones };
   sources.rail = { type: "geojson", data: data.layers.rail };
   sources.stations = { type: "geojson", data: data.layers.stations };
   if (tiles) sources.tiles = { type: "vector", url: `pmtiles://${BASE_URL}data/${tiles.url}` };
@@ -524,6 +525,35 @@ export function buildStyle(opts: {
       "line-opacity": ["interpolate", ["linear"], ["zoom"], 11.5, 0, 12.2, 0.9],
     },
   });
+  // M229: defence zones, a tinted area with a dashed edge in each force's colour; a command's zone over its service's
+  const isArea: ExpressionSpecification = ["!", ["has", "label_of"]];
+  const zoneColor: ExpressionSpecification = ["coalesce", ["get", "color"], "#B4483C"];
+  style.push(
+    {
+      id: "zone-fill",
+      type: "fill",
+      source: "zones",
+      filter: isArea,
+      layout: { visibility: visible(layers.zones) },
+      paint: { "fill-color": zoneColor, "fill-opacity": ["match", ["get", "level"], 2, 0.24, 0.14] },
+    },
+    {
+      id: "zone-line",
+      type: "line",
+      source: "zones",
+      filter: isArea,
+      layout: { visibility: visible(layers.zones), "line-join": "round" },
+      paint: { "line-color": zoneColor, "line-width": ["match", ["get", "level"], 2, 1.6, 2.4], "line-dasharray": [3, 1.5], "line-opacity": 1 },
+    },
+    {
+      id: "zone-label",
+      type: "symbol",
+      source: "zones",
+      filter: ["has", "label_of"],
+      layout: { visibility: visible(layers.zones), "text-field": name(lang), "text-font": FONT.medium, "text-size": 12, "text-max-width": 8 },
+      paint: { "text-color": zoneColor, "text-halo-color": m.land, "text-halo-width": 1.6 },
+    } as LayerSpecification,
+  );
   const roadTiers = [
     { id: "city-road", network: ROAD_NETWORKS.cityRoads, s: m.cityRoad, on: layers.cityRoads, casing: 1.2, fill: 0.7, minzoom: 7.6 },
     { id: "territorial-highway", network: ROAD_NETWORKS.territorialHighway, s: m.territorialExpressway, on: layers.territorialHighway, casing: 1.3, fill: 0.75, minzoom: 0 },

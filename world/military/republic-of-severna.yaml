@@ -1,0 +1,234 @@
+# Armed forces (M229): Republic of Severna (div_a78y7e). A small conscript-free defence force of 18,000 that guards
+# the undersea cables and the northern sea lanes and staffs the Lower Valley observer mission; no divisions, two army
+# brigades, a navy of patrol ships and submarines and an air force of one fighter squadron. The Coast Guard and the
+# Peacekeeping Battalion are listed on the state's card on their own. Ranks follow the Nordic pattern: brigadier
+# general is the highest rank below the Chief of Defence, who alone is a major general.
+forces:
+  - id: mil_4h6b4w
+    state: div_a78y7e
+    type: armed_forces
+    names: {zh: 塞韦尔纳国防军, en: Severnan Defence Force, art-x-vanian: "Obrana Severny"}
+    aliases: {zh: [塞韦尔纳国防军司令部], en: [Severnan Defence Force headquarters]}
+    founded: "2017.09"
+    hq: poi_th3g27
+    strength: 18000
+    commander:
+      title: {zh: 国防总司令, en: Chief of Defence}
+      name: {zh: 帕维尔·佩恰尔, en: Pavel Pechar}
+    offices:
+      - title: {zh: 国防军军士长, en: Chief Warrant Officer of the Defence Force}
+        name: {zh: 亚罗米尔·斯塔维奇, en: Jaromir Stavich}
+    motto: {zh: "守住北方，守住海底", en: "Hold the north, hold the seabed"}
+    honours: []
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+    uniform:
+      zh: 灰绿色常服，肩章，左胸一条勋表；冬季外加灰绿色呢大衣。军官帽徽是一盏白色的北方之灯。
+      en: A grey-green service uniform with shoulder boards and a single ribbon bar, with a grey-green greatcoat in winter; officers' cap badges show a white northern lamp.
+      prompt: "a grey-green service uniform with shoulder boards and a single ribbon bar, a small white lamp cap badge, a winter background"
+    equipment:
+      zh: 两个机械化旅的装甲车和自行火炮，六艘巡逻舰、两艘潜艇，一个战斗机中队和一个搜救直升机中队，北岬和雪岭两座远程雷达站。
+      en: Armoured vehicles and self-propelled guns for two mechanised brigades, six patrol ships, two submarines, one fighter squadron, one search-and-rescue helicopter squadron and the long-range radars at North Cape and Snow Ridge.
+    notes:
+      zh: "塞韦尔纳国防军在大分裂后的 2017 年由原联合共和国北方驻军改编而成，只有一万八千名现役军人，没有师，也没有义务兵：十九岁的公民可以在九个月兵役和社会服务之间自选。它的主要任务写在 2019 年的国防白皮书里：守护通往瓦尼亚的海底电缆和输电线，巡逻北方航道，并为下谷停火线国际观察团派兵。国防总司令由政府提名、议会国防委员会听证后任命，军衔为少将，是全军唯一的将官以上军衔。国防军总部设在首都北郊，各军种司令部也在同一座院子里。"
+      en: "The Severnan Defence Force was formed in 2017, after the Great Split, from the United Republic's northern garrison. It has only 18,000 regulars, no divisions and no conscripts: at nineteen a citizen chooses between nine months of military service and civilian service. Its tasks are those set out in the 2019 defence white paper: guarding the undersea cables and power lines to Vania, patrolling the northern sea lanes and sending troops to the Lower Valley ceasefire observer mission. The Chief of Defence is nominated by the government and appointed after a hearing in the Assembly's defence committee; at major general they hold the force's highest rank. The Defence Force's headquarters is on the northern edge of the capital, with the headquarters of each service in the same compound."
+
+  - id: mil_2q7625
+    state: div_a78y7e
+    parent: mil_4h6b4w
+    type: service
+    names: {zh: 塞韦尔纳国防军陆军, en: Severnan Defence Force Army}
+    aliases: {zh: [塞韦尔纳陆军], en: [Severnan Army]}
+    founded: "2017.09"
+    hq: poi_th3g27
+    strength: 9800
+    commander:
+      title: {zh: 陆军司令, en: Chief of the Army}
+      name: {zh: 米罗斯拉夫·科瓦里克, en: Miroslav Kovarik}
+    motto: {zh: "冰原上也站得住", en: "We stand on the ice as well"}
+    equipment:
+      zh: 履带式步兵战车约一百二十辆，轮式装甲车约八十辆，自行榴弹炮二十四门，雪地车和全地形履带车各一个营的编制。
+      en: About 120 tracked infantry fighting vehicles and 80 wheeled armoured vehicles, 24 self-propelled howitzers, and a battalion's worth each of snowmobiles and tracked all-terrain carriers.
+    uniform:
+      zh: 灰绿色常服和贝雷帽，北方旅为深绿色贝雷帽，南方旅为黑色贝雷帽；野战时穿白灰两色雪地迷彩。
+      en: The grey-green service uniform with a beret, dark green for the Northern Brigade and black for the Southern; in the field, white and grey snow camouflage.
+      prompt: "a grey-green service uniform with shoulder boards and a dark beret, a single ribbon bar, a winter background"
+    notes:
+      zh: "陆军是国防军最大的军种，只有两个机械化旅：守北面山地和冰川谷的北方旅，守首都和东部边境口岸的南方旅。两个旅各有一个营常年在冰原和高原训练场做寒区训练。维和营名义上由陆军提供兵员，但作战指挥直属国防总司令。陆军司令同时是国防副总司令之一。"
+      en: "The Army is the Defence Force's largest service and has just two mechanised brigades: the Northern Brigade, holding the mountains and the glacier valley in the north, and the Southern Brigade, holding the capital and the eastern border crossings. Each brigade keeps a battalion in cold-weather training on the ice and plateau ranges all year. The Army supplies the men and women of the Peacekeeping Battalion, but the battalion answers directly to the Chief of Defence. The Chief of the Army is also one of the Deputy Chiefs of Defence."
+
+  - id: mil_b5g31n
+    state: div_a78y7e
+    parent: mil_2q7625
+    type: brigade
+    names: {zh: 塞韦尔纳陆军北方旅, en: Northern Brigade}
+    aliases: {zh: [陆军北方旅, 北方旅（第一机械化旅）], en: [Northern Brigade of the Severnan Army]}
+    founded: "2017.10"
+    hq: poi_rys6qd
+    zone: [div_h233hx, div_ypeb8a]
+    colour: "#5B7F95"
+    garrisons: [poi_rys6qd, poi_kyjb9x, poi_frs29r, poi_a67z5c]
+    strength: 3600
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 达尼洛·霍卢布, en: Danilo Holub}
+    motto: {zh: "冰川谷第一", en: "First in the glacier valley"}
+    titles:
+      - {zh: "冰川谷旅（2021 年议会授予的荣誉称号）", en: "Glacier Valley Brigade (honorary title granted by the Assembly, 2021)"}
+    honours:
+      - {zh: "维和服务奖章（集体嘉奖，2021，首批下谷观察连出自本旅）", en: "Peacekeeping Service Medal (unit citation, 2021; the first observer company in the Lower Valley came from the brigade)"}
+    equipment:
+      zh: 三个机械化步兵营、一个炮兵营、一个工兵营和一个雪地侦察连，履带式步兵战车约七十辆。
+      en: Three mechanised infantry battalions, an artillery battalion, an engineer battalion and a snow reconnaissance company, with about 70 tracked infantry fighting vehicles.
+    notes:
+      zh: "北方旅驻冰川谷营，又称第一机械化旅，负责莱德尼克和斯涅日纳两市的山地和冰川谷。2020 年谷地战争停火后，第一个进驻下谷停火线的观察连就是从本旅第 1 营抽调的，带队的连长是后来的国防总司令[[per_9bj373]]。旅里的老兵仍把雪岭寒区训练场叫作「北方旅的客厅」。"
+      en: "The Northern Brigade, also known as the 1st Mechanised Brigade, is based at Glacier Valley Camp and holds the mountains and the glacier valley of Lednik and Snezhna. After the Valley War ceasefire in 2020 the first observer company to enter the Lower Valley was drawn from its 1st Battalion, under a company commander who later became Chief of Defence, [[per_9bj373]]. Old hands still call the Snow Ridge cold-weather range the brigade's living room."
+
+  - id: mil_r4p002
+    state: div_a78y7e
+    parent: mil_2q7625
+    type: brigade
+    names: {zh: 塞韦尔纳陆军南方旅, en: Southern Brigade}
+    aliases: {zh: [陆军南方旅], en: [Southern Brigade of the Severnan Army]}
+    founded: "2017.10"
+    hq: poi_hsf3nb
+    zone: [div_4wtt3s, div_1j2dss]
+    colour: "#7D8A5A"
+    garrisons: [poi_hsf3nb, poi_78w0hx]
+    strength: 3400
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 卢卡·韦斯纳尔, en: Luka Vesnar}
+    motto: {zh: "首都在我们身后", en: "The capital is behind us"}
+    equipment:
+      zh: 两个机械化步兵营、一个轮式装甲营、一个炮兵营和一个防空连，另管国防军北方军械库的警卫。
+      en: Two mechanised infantry battalions, a wheeled armoured battalion, an artillery battalion and an air-defence battery; it also guards the Defence Force's Northern Armoury.
+    notes:
+      zh: "南方旅驻普里贝伊东部营地，负责首都和东部边境的四个陆路口岸。旅里义务服役的公民最多，每年九月新兵入营时，营地门口排着送行的家长。它的第 3 步兵营曾由[[per_9bj373]]指挥。"
+      en: "The Southern Brigade is based at the Pribey Eastern Camp and holds the capital and the four land crossings on the eastern border. It takes more of the citizens who choose military service than any other unit, and each September, when the new intake arrives, parents queue at the camp gate to see them off. Its 3rd Infantry Battalion was once commanded by [[per_9bj373]]."
+
+  - id: mil_20z4va
+    state: div_a78y7e
+    parent: mil_4h6b4w
+    type: service
+    names: {zh: 塞韦尔纳国防军海军, en: Severnan Defence Force Navy}
+    aliases: {zh: [塞韦尔纳海军], en: [Severnan Navy]}
+    founded: "2017.09"
+    hq: poi_9w2b7e
+    garrisons: [poi_9w2b7e]
+    strength: 3200
+    commander:
+      title: {zh: 海军司令, en: Chief of the Navy}
+      name: {zh: 伊雷娜·斯塔罗斯京, en: Irena Starostin}
+    motto: {zh: "电缆在哪里，我们就在哪里", en: "Where the cables run, so do we"}
+    ranks:
+      - {zh: 海军少尉, en: Sub-Lieutenant}
+      - {zh: 海军中尉, en: Lieutenant (Navy)}
+      - {zh: 海军上尉, en: Lieutenant Commander}
+      - {zh: 海军少校, en: Commander}
+      - {zh: 海军中校, en: Senior Commander}
+      - {zh: 海军上校, en: Captain (Navy)}
+      - {zh: 海军准将, en: Commodore}
+    uniform:
+      zh: 深蓝色海军常服，袖口金色袖章，白顶大檐帽；舰上穿深蓝色作训服。
+      en: A dark blue naval service uniform with gold sleeve rings and a white-topped peaked cap; dark blue working dress at sea.
+      prompt: "a dark navy-blue naval officer's uniform with gold sleeve rings, a white-topped peaked cap, one ribbon bar, a grey northern sea behind"
+    equipment:
+      zh: 六艘巡逻舰（其中两艘破冰型）、两艘常规动力潜艇、一艘电缆维修船和一个扫雷潜水分队。
+      en: Six patrol ships (two of them ice-strengthened), two conventional submarines, a cable repair ship and a mine-clearance diving unit.
+    notes:
+      zh: "海军以北岬海军基地为母港，舰队司令部也设在那里。它最主要的任务是巡逻和守护通往瓦尼亚的海底电缆和输电线，2031 年起海军专门编了一艘电缆维修船。两艘潜艇轮流在北方航道值班，冬季由破冰型巡逻舰开路。"
+      en: "The Navy's home port is the North Cape Naval Base, where the fleet headquarters also stands. Its chief task is patrolling and guarding the undersea cables and power lines to Vania; since 2031 it has had a cable repair ship of its own. The two submarines take turns on watch in the northern sea lanes, with the ice-strengthened patrol ships breaking a way for them in winter."
+
+  - id: mil_qcdjrt
+    state: div_a78y7e
+    parent: mil_4h6b4w
+    type: service
+    names: {zh: 塞韦尔纳国防军空军, en: Severnan Defence Force Air Force}
+    aliases: {zh: [塞韦尔纳空军], en: [Severnan Air Force]}
+    founded: "2017.09"
+    hq: poi_qg2vmc
+    garrisons: [poi_qg2vmc, poi_wdm1jz, poi_7ckmbb]
+    strength: 2600
+    commander:
+      title: {zh: 空军司令, en: Chief of the Air Force}
+      name: {zh: 托米斯拉夫·别卢哈, en: Tomislav Belukha}
+    motto: {zh: "极夜里也看得见", en: "We see in the polar night"}
+    uniform:
+      zh: 蓝灰色空军常服，胸前飞行徽章，大檐帽上有一对银色翅膀。
+      en: A blue-grey air force service uniform with pilot's wings on the chest and silver wings on the peaked cap.
+      prompt: "a blue-grey air force officer's uniform with pilot's wings on the chest and a peaked cap with silver wings, a winter airfield behind"
+    equipment:
+      zh: 第一战斗机中队的十二架多用途战斗机，搜救中队的六架直升机，两座远程雷达站。
+      en: Twelve multirole fighters of the 1st Fighter Squadron, six helicopters of the Search and Rescue Squadron and two long-range radar stations.
+    notes:
+      zh: "空军是三个军种中最小的，只有一个战斗机中队和一个搜救中队，都驻东丘空军基地。北岬和雪岭两座雷达站全年值班，极夜期间雷达站的士兵每月轮换一次。搜救中队每年冬天要出动上百次，大部分是去救困在山里的滑雪者和渔船。"
+      en: "The Air Force is the smallest of the three services, with one fighter squadron and one search-and-rescue squadron, both at East Hill Air Base. The North Cape and Snow Ridge radar stations are manned all year; in the polar night their crews rotate monthly. The rescue squadron flies more than a hundred missions each winter, most of them to skiers stranded in the mountains and to fishing boats."
+
+  - id: mil_c9k98s
+    state: div_a78y7e
+    type: coast_guard
+    names: {zh: 海岸警卫队, en: Coast Guard}
+    aliases: {zh: [塞韦尔纳海岸警卫队], en: [Severnan Coast Guard]}
+    founded: "2018.03"
+    hq: poi_hqsgr9
+    garrisons: [poi_hqsgr9]
+    strength: 1300
+    commander:
+      title: {zh: 海岸警卫队总监, en: Director of the Coast Guard}
+      name: {zh: 阿涅日卡·姆拉泽克, en: Anezhka Mrazek}
+    motto: {zh: "没有一条船在海上被丢下", en: "No boat left alone at sea"}
+    ranks:
+      - {zh: 警卫队少尉, en: Coast Guard Ensign}
+      - {zh: 警卫队中尉, en: Coast Guard Lieutenant}
+      - {zh: 警卫队上尉, en: Coast Guard Captain}
+      - {zh: 警卫队少校, en: Coast Guard Major}
+      - {zh: 警卫队中校, en: Coast Guard Lieutenant Colonel}
+      - {zh: 警卫队上校, en: Coast Guard Colonel}
+      - {zh: 警卫队准将, en: Coast Guard Commodore}
+    uniform:
+      zh: 深蓝色制服，左臂一道橙色斜条和白色救生圈徽章。
+      en: A dark blue uniform with an orange diagonal stripe and a white lifebuoy badge on the left sleeve.
+      prompt: "a dark blue coast guard officer's uniform with an orange diagonal stripe and a white lifebuoy badge on the sleeve, a stormy harbour behind"
+    equipment:
+      zh: 十四艘巡逻艇、四艘远海救援船和两架固定翼巡逻机，东西两个支队。
+      en: Fourteen patrol boats, four offshore rescue vessels and two fixed-wing patrol aircraft, in an eastern and a western squadron.
+    notes:
+      zh: "海岸警卫队属内政部，不归国防军指挥，负责渔业执法、海上搜救和边境海域的巡逻。东部支队驻海岸警卫队东部基地。战时它可以由政府令划归海军指挥，但至今从没有这样做过。"
+      en: "The Coast Guard belongs to the Ministry of the Interior, not the Defence Force, and handles fisheries enforcement, search and rescue at sea and patrols of the border waters. Its eastern squadron is based at the Coast Guard Eastern Base. In war a government order may place it under the Navy, but this has never been done."
+
+  - id: mil_f60gmh
+    state: div_a78y7e
+    type: peacekeeping
+    names: {zh: 维和营, en: Peacekeeping Battalion}
+    aliases: {zh: [塞韦尔纳维和营], en: [Severnan Peacekeeping Battalion]}
+    founded: "2020.06"
+    hq: poi_v7k8qg
+    garrisons: [poi_v7k8qg]
+    strength: 600
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 博扬·切尔尼, en: Boyan Cherny}
+    motto: {zh: "我们只带眼睛去", en: "We go with our eyes only"}
+    titles:
+      - {zh: "下谷营（士兵和停火线两岸居民对它的称呼）", en: "The Lower Valley Battalion (as its soldiers and the people on both sides of the line call it)"}
+    honours:
+      - {zh: "北方之灯勋章（集体授予，2030，停火十周年）", en: "Order of the Northern Lamp (conferred on the battalion, 2030, on the tenth anniversary of the ceasefire)"}
+      - {zh: "维和服务奖章（集体嘉奖，2021）", en: "Peacekeeping Service Medal (unit citation, 2021)"}
+    uniform:
+      zh: 灰绿色野战服，浅蓝色贝雷帽，左臂观察团臂章。
+      en: A grey-green field uniform, a light blue beret and the observer mission's armband on the left sleeve.
+      prompt: "a grey-green field uniform with a light blue beret and an observer mission armband, a valley and a ceasefire line behind"
+    equipment:
+      zh: 轻型轮式装甲车、无人侦察机和夜视观察器材，按观察团规定不配重武器。
+      en: Light wheeled armoured vehicles, reconnaissance drones and night observation equipment; under the mission's rules it carries no heavy weapons.
+    notes:
+      zh: "维和营 2020 年谷地战争停火后组建，是下谷停火线国际观察团的主力，三个连轮流在停火线上值守，每六个月换一次防。兵员来自陆军两个旅的志愿者，作战指挥直属国防总司令，在停火线上则听观察团团长调遣。三十年来全营从未开过一枪，停火线两岸的居民都叫它「下谷营」。"
+      en: "The Peacekeeping Battalion was formed after the Valley War ceasefire in 2020 and is the core of the International Observer Mission on the Lower Valley Ceasefire Line, its three companies taking turns on the line for six months at a time. Its soldiers are volunteers from the Army's two brigades; it answers directly to the Chief of Defence, and on the line to the head of the observer mission. In thirty years it has never fired a shot, and the people on both sides of the line call it the Lower Valley Battalion."

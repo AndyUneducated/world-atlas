@@ -37,7 +37,7 @@ def named_people(entities: dict, every_zh: dict[str, set[str]] | None = None) ->
                 walk(v)
 
     for e in entities.values():
-        if e.get("kind") in ("division", "party", "organization", "bloc"):
+        if e.get("kind") in ("division", "party", "organization", "bloc", "force"):
             if e.get("kind") == "party":
                 add(e.get("leader"))
             walk(e)
@@ -89,6 +89,7 @@ CARD_ROLES = [
     (r"^nation\.offices\[\]$", "office"), (r"^offices\[\]$", "office"), (r"^legislature\.agencies\[\]$", "office"),
     (r"^council\.head$", "unit_head"),  # a province's governor; a city's council head is its mayor (M219)
     (r"^leader$", "party_leader"), (r"^second$", "party_second"), (r"^head$", "org_head"),
+    (r"^force\.commander$", "commander"),  # M229: the commander of a state's armed forces, a service or a command
 ]
 ROLE_ORDER = RULES["role_order"]
 
@@ -109,7 +110,9 @@ def roles(entities: dict) -> dict[str, list[dict]]:
             role = None
         if role in ("party_leader", "party_second") and e.get("kind") != "party" or role == "org_head" and e.get("kind") not in ("organization", "bloc"):
             role = None
-        if role not in (None, "party_leader", "party_second", "org_head") and e.get("kind") != "division":
+        if role == "commander" and e.get("kind") != "force":
+            role = None
+        if role not in (None, "party_leader", "party_second", "org_head", "commander") and e.get("kind") != "division":
             role = None
         if re.search(r"·.+(和|与).+·", n["zh"]):  # two co-chairs under one name: no card for a pair
             role = None
@@ -131,7 +134,7 @@ def roles(entities: dict) -> dict[str, list[dict]]:
                 walk(v, path + "[]", e)
 
     for e in entities.values():
-        if e.get("kind") in ("division", "party", "organization", "bloc"):
+        if e.get("kind") in ("division", "party", "organization", "bloc", "force"):
             if e.get("kind") == "party":
                 add(e.get("leader"), "leader", e, None)
             walk(e, "", e)
@@ -276,7 +279,8 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
         say(f"state {state} has no rules in world/people/honours.yaml")
     if card.get("titles") and not rules.get("cult") and not card.get("monarch"):
         say("titles (称号) only where the state has a cult of the leader, or for a monarch")
-    military = any(any(w in ((r["title"] or {}).get("zh") or "") for w in MILITARY) for r in person_roles if r["role"] not in (None, "former"))
+    military = any(r["role"] == "commander" or any(w in ((r["title"] or {}).get("zh") or "") for w in MILITARY)
+                   for r in person_roles if r["role"] not in (None, "former"))
     if military and not card.get("rank"):
         say("a military role needs a rank")
     cap = {"low": 4, "normal": 10, "high": 200}.get(rules.get("pomp", "normal"), 10)
@@ -363,7 +367,7 @@ def annotate(world, entities: dict) -> list[str]:
 
     if ids:
         for e in entities.values():
-            if e.get("kind") in ("division", "party", "organization", "bloc"):
+            if e.get("kind") in ("division", "party", "organization", "bloc", "force"):
                 if e.get("kind") == "party":
                     mark(e.get("leader"))
                 walk(e)

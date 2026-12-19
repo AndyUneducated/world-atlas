@@ -58,6 +58,7 @@ type ExploreGroup =
   | "organizations"
   | "people"
   | "orders"
+  | "forces"
   | "roads"
   | "transit"
   | NaturalGroup
@@ -72,6 +73,7 @@ const EXPLORE_GROUPS: ExploreGroup[] = [
   "organizations",
   "people",
   "orders",
+  "forces",
   "roads",
   "transit",
   ...NATURAL_GROUPS,
@@ -89,6 +91,7 @@ const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
   organizations: "exploreOrganizations",
   people: "explorePeople",
   orders: "exploreOrders",
+  forces: "exploreForces",
   mountains: "exploreMountains",
   waters: "exploreWaters",
   coasts: "exploreCoasts",
@@ -548,6 +551,21 @@ export function SearchBox() {
           sid,
           data.entities[sid] ? shortName(data.entities[sid], lang) : "",
           list.sort((a, b) => (a.order?.precedence ?? 99) - (b.order?.precedence ?? 99)),
+          (e) => kindLabel(e, lang),
+        ),
+      );
+    // M229: each state's armed forces, each force followed by those under it
+    const byForceState = new Map<string, Entity[]>();
+    for (const e of Object.values(data.entities))
+      if (e.kind === "force" && !e.force?.parent && inScope(e)) byForceState.set(e.state ?? "", [...(byForceState.get(e.state ?? "") ?? []), e]);
+    const tree = (e: Entity): Entity[] => [e, ...(e.force?.children ?? []).map((id) => data.entities[id]).filter(Boolean).flatMap(tree)];
+    parts.forces = [...byForceState.entries()]
+      .sort(([a], [b]) => (stateAt.get(a) ?? 1e9) - (stateAt.get(b) ?? 1e9) || a.localeCompare(b))
+      .flatMap(([sid, list]) =>
+        sub(
+          sid,
+          data.entities[sid] ? shortName(data.entities[sid], lang) : "",
+          list.flatMap(tree),
           (e) => kindLabel(e, lang),
         ),
       );

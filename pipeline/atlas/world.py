@@ -13,7 +13,7 @@ from . import placeforms
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIR = ROOT / "world"
 
-ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org|per)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$|^intl:[a-z]+$")
+ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org|per|mil)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$|^intl:[a-z]+$")
 B32 = "0123456789abcdefghjkmnpqrstvwxyz"  # the alphabet of an id's six characters
 # Name languages, as NAME_LANGS in src/lib/types.ts: Chinese and English are required, the conlangs optional.
 NAME_LANGS = ("zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri",
@@ -262,6 +262,9 @@ class World:
         # each state's orders and decorations (M221), one file per state
         self.orders: list[dict] = [o for p in sorted((root / "people" / "orders").glob("*.yaml"))
                                    for o in (_load(p) or {}).get("orders") or []]
+        # each state's armed forces (M229), one file per state: services, commands, districts and fleets
+        self.forces: list[dict] = [f for p in sorted((root / "military").glob("*.yaml"))
+                                   for f in (yaml.load(p.read_text(encoding="utf-8"), Loader=_TextDates) or {}).get("forces") or []]
         self.structure_errors = self._merge_structure(root / "party-structure")
         self.flag_record_errors = self._merge_flag_records(root / "registry" / "flags")
         # every state: the countries of the registry and the states drawn on the map (subtype country)

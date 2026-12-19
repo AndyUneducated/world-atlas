@@ -41,7 +41,18 @@ def key(pid: str, takes: dict[str, int]) -> str:
     return pid if n <= 1 else f"{pid}#{n}"
 
 
-def prompt(card: dict, roles: list[dict], looks: dict, takes: dict[str, int] | None = None) -> str:
+def uniform(roles: list[dict], ents: dict) -> str | None:
+    """M229: the uniform of the force a commander leads, or of the nearest force above it that gives one."""
+    for r in roles:
+        f = ents.get(r["at"]) if r.get("role") == "commander" else None
+        while f and f.get("kind") == "force":
+            if (u := (f["force"].get("uniform") or {}).get("prompt")):
+                return u
+            f = ents.get(f["force"].get("parent") or "")
+    return None
+
+
+def prompt(card: dict, roles: list[dict], looks: dict, takes: dict[str, int] | None = None, ents: dict | None = None) -> str:
     born = int(card["born"]["date"][:4])
     age = (int(card["died"]["date"][:4]) if card.get("died") else P.NOW) - born
     sex = "woman" if card.get("sex") == "f" else "man"
@@ -55,7 +66,9 @@ def prompt(card: dict, roles: list[dict], looks: dict, takes: dict[str, int] | N
     if card.get("monarch") and dress.get("monarch"):
         wear = dress["monarch"]
     elif card.get("rank"):
-        wear = dress.get("military") or "military uniform with shoulder boards and ribbon bars"
+        wear = uniform(roles, ents or {}) or dress.get("military") or "military uniform with shoulder boards and ribbon bars"
+        if (r := (card.get("rank") or {}).get("en")):
+            wear += f", the rank insignia of a {r}"
     elif card.get("clergy") and dress.get("clergy"):
         wear = dress["clergy"]
     elif kinds & set(JUDGES):
@@ -98,7 +111,7 @@ def jobs(world: World, only: set[str], state: str | None) -> list[dict]:
         if (only and c["id"] not in only) or (state and c.get("state") != state) or not P._day((c.get("born") or {}).get("date")):
             continue
         rs = [r for r in roles.get(reg[c["id"]]["en"], []) if r["role"]]
-        out.append({"id": c["id"], "zh": reg[c["id"]]["zh"], "prompt": prompt(c, rs, looks, takes), "seed": seed(c["id"], takes),
+        out.append({"id": c["id"], "zh": reg[c["id"]]["zh"], "prompt": prompt(c, rs, looks, takes, ents), "seed": seed(c["id"], takes),
                     "take": takes.get(c["id"], 1)})
     return out
 

@@ -579,12 +579,16 @@ function ArmedForces({
   facts,
   lang,
   accent,
+  links = {},
 }: {
   facts: NationFacts;
   lang: Lang;
   accent: string;
+  /** M229: each force's Chinese name to its force card, where it has one. */
+  links?: Record<string, string>;
 }) {
   const m = facts.military;
+  const select = useAtlas((s) => s.select);
   return (
     <Section title={t("military", lang)}>
       <div className="mb-3.5 flex items-center gap-3">
@@ -628,7 +632,13 @@ function ArmedForces({
                 {m.forces.map((f) => (
                   <span key={f.names.en} className="flex flex-col gap-1">
                     <span className="font-medium text-ink">
-                      {f.names[lang]}
+                      {links[f.names.zh] ? (
+                        <button onClick={() => select(links[f.names.zh])} className="text-left underline decoration-dotted underline-offset-2 hover:text-accent">
+                          {f.names[lang]}
+                        </button>
+                      ) : (
+                        f.names[lang]
+                      )}
                     </span>
                     <span className="flex flex-wrap gap-1">
                       {f.branches.map((b) => (
@@ -652,6 +662,13 @@ function ArmedForces({
       />
     </Section>
   );
+}
+
+/** M229: a state's top-level forces with a card, by Chinese name. */
+function forceLinks(data: AtlasData, state: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const e of Object.values(data.entities)) if (e.kind === "force" && e.state === state && !e.force?.parent) out[e.names.zh] = e.id;
+  return out;
 }
 
 function WarsSection({ facts, lang }: { facts: NationFacts; lang: Lang }) {
@@ -1208,7 +1225,7 @@ export function CardGroups({
           title: t("groupMilitary", lang),
           body: (
             <>
-              <ArmedForces facts={f} lang={lang} accent={accent} />
+              <ArmedForces facts={f} lang={lang} accent={accent} links={forceLinks(data, entity.id)} />
               <WarsSection facts={f} lang={lang} />
             </>
           ),

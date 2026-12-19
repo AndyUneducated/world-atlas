@@ -80,5 +80,5 @@ export function Emblem(props: Props & { entity: Entity }) {
 }
 
 export function hasEmblem(e: Entity) {
-  return ((e.kind === "division" && (e.subtype === "dependency" || e.subtype === "locality" || e.subtype === "country")) || e.kind === "party" || e.kind === "organization") && !!e.flag;
+  return ((e.kind === "division" && (e.subtype === "dependency" || e.subtype === "locality" || e.subtype === "country")) || e.kind === "party" || e.kind === "organization" || e.kind === "force") && !!e.flag;
 }

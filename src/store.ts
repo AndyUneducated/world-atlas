@@ -21,6 +21,8 @@ export interface LayerToggles {
   metro: boolean;
   buildings: boolean;
   skyways: boolean;
+  /** M229: the armed forces' defence zones. */
+  zones: boolean;
 }
 
 /** On-screen map furniture the user can hide from the settings panel. */
@@ -164,6 +166,7 @@ const DEFAULT_LAYERS: LayerToggles = {
   metro: false,
   buildings: true,
   skyways: true,
+  zones: false,
 };
 /** Settings saved before the boundary levels had a switch each (one switch and a level, city lines needing it on,
  * district lines needing both) become the four switches they showed. */

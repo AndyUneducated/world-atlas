@@ -56,8 +56,9 @@ def annotate(world, entities: dict) -> list[str]:
         if e.get("kind") == "order":
             by_state.setdefault(e["state"], []).append(e)
     every = sorted((e for e in entities.values() if e.get("kind") == "order"), key=lambda e: -len(e["names"]["zh"]))
-    for p in [e for e in entities.values() if e.get("kind") == "person"]:
-        for h in (p.get("person") or {}).get("honours") or []:
+    # a person's honours, and the collective honours of a force (M229)
+    for p in [e for e in entities.values() if e.get("kind") in ("person", "force")]:
+        for h in (p.get("person") or p.get("force") or {}).get("honours") or []:
             zh = h.get("zh") or ""
             # the longest order name in the line; between equally long ones, the person's own state's
             hits = [o for o in every if o["names"]["zh"] in zh]
@@ -90,12 +91,12 @@ def annotate(world, entities: dict) -> list[str]:
 
 
 def unmatched(entities: dict) -> list[tuple[str, str]]:
-    """Honour lines of person cards that name no order: (person id, line). Foreign, academic and church honours may be
+    """Honour lines of person and force cards that name no order: (person id, line). Foreign, academic and church honours may be
     among them; the state's own decorations must not."""
     out = []
     for p in entities.values():
-        if p.get("kind") == "person":
-            for h in (p.get("person") or {}).get("honours") or []:
+        if p.get("kind") in ("person", "force"):
+            for h in (p.get("person") or p.get("force") or {}).get("honours") or []:
                 if not h.get("order"):
                     out.append((p["id"], h.get("zh") or ""))
     return out

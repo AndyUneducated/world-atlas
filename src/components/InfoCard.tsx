@@ -32,6 +32,7 @@ import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, Pa
 import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
 import { Lightbox } from "./Lightbox";
 import { PersonName, PersonSections, Portrait } from "./Person";
+import { ForceList, ForceSections } from "./Force";
 import { OrderImage, OrderSections } from "./Order";
 import { RouteTimeline } from "./RouteTimeline";
 import { RelationsSection, relationSummary } from "./Relations";
@@ -873,6 +874,8 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
         <PersonSections data={data} entity={entity} lang={lang} />
       ) : entity.kind === "order" ? (
         <OrderSections data={data} entity={entity} lang={lang} />
+      ) : entity.kind === "force" ? (
+        <ForceSections data={data} entity={entity} lang={lang} />
       ) : isGroupedCard(entity) ? (
         <CardGroups
           data={data}
@@ -918,6 +921,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
           <BackedSection data={data} entity={entity} lang={lang} />
 
           <MilitarySection entity={entity} lang={lang} />
+          {entity.garrisons?.length ? <ForceList data={data} ids={entity.garrisons} title={t("placeGarrison", lang)} lang={lang} /> : null}
           <RoadSection entity={entity} lang={lang} />
           <ServiceSection entity={entity} lang={lang} />
           <TechSection entity={entity} lang={lang} />

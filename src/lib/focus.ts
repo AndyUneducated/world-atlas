@@ -3,7 +3,7 @@ import { EMPTY_FC } from "./data";
 import type { AtlasData, LayerFile } from "./types";
 
 /** route-shared holds the stretches a route runs along lines drawn under another route's id, so a route lights up end to end. */
-const FOCUSABLE: LayerFile[] = ["divisions", "water", "coast", "glaciers", "roads", "route-shared", "streets-named", "landmarks", "rail", "rivers-named", "ridges"];
+const FOCUSABLE: LayerFile[] = ["divisions", "water", "coast", "glaciers", "roads", "route-shared", "streets-named", "landmarks", "rail", "rivers-named", "ridges", "zones"];
 
 /** Every feature drawn for an id: a route's own lines, its shared stretches and any undersea tunnel. */
 export function indexFeatures(data: AtlasData): Map<string, Feature[]> {

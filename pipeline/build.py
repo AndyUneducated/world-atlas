@@ -24,7 +24,7 @@ from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import cache, climate, common, economy, orders, people, plates, politics, sites, traffic  # noqa: E402
+from atlas import cache, climate, common, economy, military, orders, people, plates, politics, sites, traffic  # noqa: E402
 from atlas.common import OUT, log, warn, write_geojson  # noqa: E402
 from atlas.dem_tiles import TILE_PX, merge_dem_tiles, pack_dem_tiles, zoom_range  # noqa: E402
 from atlas.region import LAYERS, build_region  # noqa: E402
@@ -118,7 +118,7 @@ def refresh_text(world: World) -> None:
     annotate_states(world, entities)
     # as a full build would: parties and organisations come only from politics, and what the post-merge steps
     # write starts again from the sources, so a council, an organisation or traits taken out of them go too
-    for eid in [k for k, v in entities.items() if v.get("kind") in ("party", "organization", "person", "order")]:
+    for eid in [k for k, v in entities.items() if v.get("kind") in ("party", "organization", "person", "order", "force")]:
         del entities[eid]
     for eid, e in entities.items():
         for k in ANNOTATED_KEYS:
@@ -129,11 +129,16 @@ def refresh_text(world: World) -> None:
     economy.annotate(world, entities)
     politics.annotate(world, entities)
     plates.annotate(world, entities)
+    for msg in military.annotate(world, entities):
+        warn(msg)
     for msg in people.annotate(world, entities):
         warn(msg)
     for msg in orders.annotate(world, entities):
         warn(msg)
+    for msg in military.rank_errors(entities):
+        warn(msg)
     write_entities(entities)
+    log(f"{military.write_zones(entities, OUT)} defence zones")
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     manifest["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with open(OUT / "manifest.json", "w", encoding="utf-8") as f:
@@ -143,7 +148,8 @@ def refresh_text(world: World) -> None:
 
 
 # keys the post-merge steps (economy, politics) write onto entities; --text clears them before running those again
-ANNOTATED_KEYS = ("economy", "demographics", "council", "legislature", "election", "government", "offices", "leadership")
+ANNOTATED_KEYS = ("economy", "demographics", "council", "legislature", "election", "government", "offices", "leadership",
+                  "garrisons")
 
 
 def write_entities(entities: dict) -> None:
@@ -260,9 +266,13 @@ def main():
     climate.annotate(world, entities, layers["divisions"])
     politics.annotate(world, entities)
     plates.annotate(world, entities)
+    for msg in military.annotate(world, entities):
+        warn(msg)
     for msg in people.annotate(world, entities):
         warn(msg)
     for msg in orders.annotate(world, entities):
+        warn(msg)
+    for msg in military.rank_errors(entities):
         warn(msg)
     dem_bounds = [f(r["frame_bounds"][i] for r in regions) for i, f in enumerate((min, min, max, max))]
     # the old output stays until every region and every merged step has succeeded
@@ -278,6 +288,7 @@ def main():
     with open(OUT / "graph.json", "w", encoding="utf-8") as f:
         json.dump(graph, f, separators=(",", ":"))
     write_entities(entities)
+    log(f"{military.write_zones(entities, OUT)} defence zones")
     manifest = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "planet": world.planet,

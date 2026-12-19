@@ -89,7 +89,9 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
   const select = useAtlas((s) => s.select);
   const f = entity.order ?? {};
   const state = entity.state ? data.entities[entity.state] : undefined;
-  const holders = entity.holders ?? [];
+  // M229: forces hold an order too; they are listed apart from the people
+  const holders = (entity.holders ?? []).filter((h) => data.entities[h.id]?.kind !== "force");
+  const units = (entity.holders ?? []).filter((h) => data.entities[h.id]?.kind === "force");
   // people, not entries: one person may hold two grades of the same order
   const people = [...new Set(holders.map((h) => h.id))];
   const living = people.filter((id) => !data.entities[id]?.person?.died).length;
@@ -184,6 +186,25 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
                 </div>
               ))}
           </div>
+        </Section>
+      )}
+      {units.length > 0 && (
+        <Section title={t("orderUnits", lang)}>
+          <ul className="space-y-0.5 text-[13px] text-ink">
+            {units.map((h, i) => {
+              const u = data.entities[h.id];
+              const st = u.state ? data.entities[u.state] : undefined;
+              return (
+                <li key={i} className="flex items-baseline justify-between gap-3">
+                  <span className="min-w-0">
+                    {link(u.id, displayName(u, lang))}
+                    {st && <span className="ml-1.5 text-[12px] text-faint">{shortName(st, lang)}</span>}
+                  </span>
+                  <span className="shrink-0 text-[12px] text-muted tabular-nums">{(h.years ?? []).join(", ")}</span>
+                </li>
+              );
+            })}
+          </ul>
         </Section>
       )}
     </>
