@@ -1,0 +1,177 @@
+# Armed forces (M229): Alatsina Indigenous Confederacy (div_ht80hm). The Clan Defence Force is a volunteer militia of
+# the nine clans, about 4,000 men and women, in four detachments by clan territory (Itra: Itrasoa and the displaced
+# Ranotsy; Alatsina: Valoha, Andohy and Ambato; Manga: Mangasy and Antsiva; Fary: Fariva and Antalo), each with the war
+# leaders of its clans beside its leader, and a herders' reserve of some 12,000 called out in wartime. The Herders'
+# Watch (an office of the Confederacy) is its intelligence network. No ranks, only posts (戊式), from member to
+# commander. No uniforms: own clothes and a cartridge belt. Honours: none (deeds go into the songs at the fire).
+# Timeline: covenant 2017, Southern War 2022 (open war 2022–2027, border raids since).
+forces:
+  - id: mil_zwd0d3
+    state: div_ht80hm
+    type: militia
+    names: {zh: 阿拉齐纳氏族自卫队, en: Alatsina Clan Defence Force, art-x-ranova: "Fiarovan'ny Foko Alatsina"}
+    aliases: {zh: [氏族自卫队（阿拉齐纳）], en: [Clan Defence Force of the Nine Clans]}
+    founded: "2017.08"
+    hq: poi_wd169c
+    garrisons: [poi_wd169c]
+    strength: 4000
+    commander:
+      title: {zh: 统领, en: Commander}
+      name: {zh: 米林德拉·拉乔纳, en: Mirindra Rajaona}
+    offices:
+      - title: {zh: 副统领, en: Deputy Commander}
+        name: {zh: 菲迪·拉哈里松, en: Fidy Raharison}
+      - title: {zh: 牧人瞭望网联络长, en: Chief Liaison of the Herders' Watch}
+        name: {zh: 蒂安娜·拉哈里, en: Tiana Rahary}
+    motto: {zh: "牛群在哪里，我们就在哪里", en: "Where the herds go, we go"}
+    ranks:
+      - {zh: 队员, en: Member}
+      - {zh: 小组长, en: Squad Leader}
+      - {zh: 巡逻队长, en: Patrol Leader}
+      - {zh: 战头, en: Clan War Leader}
+      - {zh: 分队副队长, en: Deputy Detachment Leader}
+      - {zh: 分队队长, en: Detachment Leader}
+      - {zh: 副统领, en: Deputy Commander}
+      - {zh: 统领, en: Commander}
+    uniform:
+      zh: 没有军服，队员穿自己的衣服，胸前斜挎子弹带；男队员多裹头巾，女队员戴串珠项链，天冷时披赭白条纹的毯子披肩。唯一的标志是左臂上的一条赭红布带，上面刻着九道缺口，代表九个氏族。战头另在布带上系一撮瘤牛尾毛。
+      en: No uniform; members wear their own clothes with a cartridge belt slung across the chest, the men mostly in head cloths, the women with beaded necklaces, and an ochre and white striped blanket shawl in the cold. The only mark is an ochre-red band on the left arm cut with nine notches for the nine clans; war leaders tie a tuft of zebu tail hair to it.
+      prompt: "plain civilian clothes with a cartridge belt across the chest, an ochre-red armband with nine notches on the left arm, a wound head cloth, dry savanna with baobab trees behind"
+    equipment:
+      zh: 约四千支步枪，多为旧式步枪和猎枪，少量轻机枪和缴获的火箭筒；三百多辆摩托车，十几辆皮卡；对讲机和手机组成的牧人瞭望网；没有重武器。
+      en: About 4,000 rifles, mostly old rifles and hunting guns, a few light machine guns and captured rocket launchers; more than three hundred motorcycles and a dozen pick-up trucks; the Herders' Watch network of handheld radios and mobile telephones; no heavy weapons.
+    notes:
+      zh: "阿拉齐纳氏族自卫队是九个氏族 2017 年在阿拉齐纳的篝火旁订立盟约时组建的，最初只是各氏族护卫牛群的年轻人。2022 年齐马罗沃发动南方战争，自卫队扩大到约四千人，掩护数十万牧民赶着牛群南撤，五年的公开战争中邦联仍失去了约三分之一的土地。自卫队按氏族领地编成伊特拉、阿拉齐纳、曼加和法里四个分队，每个分队里各氏族的战头带本氏族的队员；十八岁以上的男女自愿加入，不发军饷，由氏族按家户供给口粮。统领由九氏族议事会推举，现任统领是[[per_jkgzd7]]。它的眼睛是[[per_6zyy3s]]主持的牧人瞭望网：边境牧区的牧人用对讲机和手机报告齐马罗沃一侧的动向，自卫队的摩托车巡逻队往往比越境抢牛的人先到。"
+      en: "The Alatsina Clan Defence Force was formed when the nine clans made their covenant at the fire in Alatsina in 2017, and at first was just the young men and women of each clan who guarded its herds. When Tsimarovo launched the Southern War in 2022 it grew to about 4,000 and covered the flight of hundreds of thousands of herders driving their cattle south, though in five years of open war the Confederacy still lost about a third of its land. The force is organised by clan territory into four detachments, Itra, Alatsina, Manga and Fary, in which each clan's war leader leads the clan's own members; men and women over eighteen volunteer, receive no pay and are fed by their clans household by household. Its commander is chosen by the Council of the Nine Clans; the present commander is [[per_jkgzd7]]. Its eyes are the Herders' Watch run by [[per_6zyy3s]]: herders in the border pastures report movements on the Tsimarovo side by radio and mobile telephone, and the force's motorcycle patrols often reach a cattle raid before the raiders do."
+
+  - id: mil_2de66k
+    state: div_ht80hm
+    parent: mil_zwd0d3
+    type: militia
+    names: {zh: 阿拉齐纳氏族自卫队伊特拉分队, en: Itra Detachment of the Clan Defence Force}
+    aliases: {zh: [氏族自卫队伊特拉分队, 伊特拉分队], en: [Itra Detachment]}
+    founded: "2017.08"
+    hq: poi_2nw7jv
+    zone: [div_3jg5nn]
+    colour: "#A0522D"
+    garrisons: [poi_2nw7jv, poi_zr4b1y]
+    strength: 1500
+    commander:
+      title: {zh: 分队队长, en: Detachment Leader}
+      name: {zh: 诺罗·拉齐马, en: Noro Ratsima}
+    offices:
+      - title: {zh: 拉诺齐氏族战头, en: War Leader of the Ranotsy Clan}
+        name: {zh: 齐里·拉库图贝, en: Tsiry Rakotobe}
+      - title: {zh: 摩托车巡逻队队长, en: Leader of the Motorcycle Patrol}
+        name: {zh: 米哈贾·拉沃, en: Mihaja Ravao}
+    motto: {zh: "北门不关", en: "The north gate does not close"}
+    titles:
+      - {zh: "「北门」（篝火歌里对伊特拉分队的称呼）", en: "\"The North Gate\" (as the songs at the fire call the Itra Detachment)"}
+    equipment:
+      zh: 自卫队一半以上的摩托车和全部火箭筒；伊特拉牛群护卫哨的瞭望塔和无线电，口岸检查站。
+      en: More than half the force's motorcycles and all its rocket launchers; the watchtower and radios of the Itra Herd Guard Post, and the checkpoint at the border crossing.
+    notes:
+      zh: "伊特拉分队守卫邦联北部、与齐马罗沃接壤的[[div_3jg5nn]]，兵员来自伊特拉索阿氏族和失去北部牧场的拉诺齐氏族，是人数最多、伤亡也最重的分队。它驻在[[poi_2nw7jv]]，守护南撤的牛群、九氏族的蓝宝石矿和[[poi_zr4b1y]]；护卫哨旁的木柱上刻着三十年来阵亡队员的名字。它的摩托车巡逻队沿边境日夜巡逻，防备越境抢牛和齐马罗沃的袭击，现任统领[[per_jkgzd7]]就是从这里的巡逻队长、分队队长做起的。2040 年起由[[per_kegk7e]]任分队队长，她是自卫队第一位女分队队长。"
+      en: "The Itra Detachment holds [[div_3jg5nn]] in the north of the Confederacy, on the border with Tsimarovo. Its members come from the Itrasoa clan and from the Ranotsy, who lost their northern pastures, and it is the largest detachment and the one that has lost the most. Based at the [[poi_2nw7jv]], it guards the herds driven south, the Nine Clans' sapphire mines and the [[poi_zr4b1y]]; the wooden pillar beside the guard post carries the names of its dead from thirty years. Its motorcycle patrol rides the border day and night against cattle raids and Tsimarovan attacks; the present commander of the force, [[per_jkgzd7]], rose here from patrol leader to detachment leader. Since 2040 it has been led by [[per_kegk7e]], the first woman to lead a detachment."
+
+  - id: mil_ap0syp
+    state: div_ht80hm
+    parent: mil_zwd0d3
+    type: militia
+    names: {zh: 阿拉齐纳氏族自卫队阿拉齐纳分队, en: Alatsina Detachment of the Clan Defence Force}
+    aliases: {zh: [氏族自卫队阿拉齐纳分队, 阿拉齐纳分队], en: [Alatsina Detachment]}
+    founded: "2017.08"
+    hq: poi_wd169c
+    zone: [div_xa2b3m]
+    colour: "#C9A13B"
+    garrisons: [poi_wd169c, poi_n1qg0b]
+    strength: 1200
+    commander:
+      title: {zh: 分队队长, en: Detachment Leader}
+      name: {zh: 拉多·拉贝里韦洛, en: Rado Raberivelo}
+    offices:
+      - title: {zh: 安多希氏族战头, en: War Leader of the Andohy Clan}
+        name: {zh: 恩贾托·兰德里安贾菲, en: Njato Randrianjafy}
+      - title: {zh: 安巴托氏族战头, en: War Leader of the Ambato Clan}
+        name: {zh: 沃拉娜·拉扎菲贝, en: Volana Razafibe}
+    motto: {zh: "篝火不灭", en: "The fire does not go out"}
+    equipment:
+      zh: 步枪和猎枪，摩托车约八十辆，皮卡六辆；营地里有自卫队唯一的修枪铺和一座弹药仓库。
+      en: Rifles and hunting guns, about eighty motorcycles and six pick-ups; the camp holds the force's only gunsmith's shop and an ammunition store.
+    notes:
+      zh: "阿拉齐纳分队守卫邦联的议事中心[[div_xa2b3m]]和周围的草原，兵员来自瓦洛哈、安多希和安巴托三个氏族，驻[[poi_wd169c]]，营地也是统领的指挥部。它的主要任务是守护城外收容约十六万名流离失所者的难民营和[[poi_n1qg0b]]，护送从法里运来的援助车队，也守卫安多希山的圣林。每年雨季开始时，九个氏族的牧人赶着牛群汇聚到阿拉齐纳，分队要在赛牛会上维持秩序；赛牛会上瘤牛摔跤的赢家，常常第二天就来营地报名。"
+      en: "The Alatsina Detachment holds [[div_xa2b3m]], the seat of the Confederacy's council, and the grassland around it. Its members come from the Valoha, Andohy and Ambato clans, and it is based at the [[poi_wd169c]], which is also the commander's headquarters. Its chief tasks are guarding the camps outside the town, home to some 160,000 displaced people, and the [[poi_n1qg0b]], escorting the aid convoys up from Fary and guarding the sacred groves of the Andohy. When the herders of the nine clans bring their cattle to Alatsina at the start of the rains, the detachment keeps order at the cattle fair; the winners of the zebu wrestling often come to the camp to sign on the next day."
+
+  - id: mil_rtx0je
+    state: div_ht80hm
+    parent: mil_zwd0d3
+    type: militia
+    names: {zh: 阿拉齐纳氏族自卫队曼加分队, en: Manga Detachment of the Clan Defence Force}
+    aliases: {zh: [氏族自卫队曼加分队, 曼加分队], en: [Manga Detachment]}
+    founded: "2017.08"
+    hq: div_h9a46w
+    zone: [div_h9a46w]
+    colour: "#3F7F5F"
+    strength: 700
+    commander:
+      title: {zh: 分队队长, en: Detachment Leader}
+      name: {zh: 赫里·拉索阿纳德拉, en: Hery Rasoanadra}
+    offices:
+      - title: {zh: 安齐瓦氏族战头, en: War Leader of the Antsiva Clan}
+        name: {zh: 安贾·拉沃洛纳, en: Anja Ravolona}
+    motto: {zh: "雨林替我们站岗", en: "The rainforest keeps watch for us"}
+    equipment:
+      zh: 步枪和猎枪，几十条带舷外支架的机动独木舟，雨林里的步行巡逻队；摩托车很少。
+      en: Rifles and hunting guns, a few dozen motorised outrigger canoes and foot patrols in the rainforest; few motorcycles.
+    notes:
+      zh: "曼加分队守卫东部海岸的雨林和海湾[[div_h9a46w]]，兵员来自海边的曼加西氏族和内陆雨林的安齐瓦氏族。曼加离前线最远，南方战争的公开战争期间它每年轮流派两百人北上增援伊特拉；平时它在海湾里拦截走私船和盗伐紫檀的团伙，与邦联巡护队一起在雨林里巡逻。雨季道路中断时，分队用独木舟沿海岸送信和运送伤员。"
+      en: "The Manga Detachment holds the rainforest and bays of the east coast, [[div_h9a46w]], with members from the Mangasy clan of the coast and the Antsiva clan of the inland forest. Manga is the farthest from the front; during the open war it sent two hundred people north in rotation each year to reinforce Itra. In quieter times it stops smugglers' boats and rosewood-felling gangs in the bays and patrols the forest with the Confederacy's Ranger Patrol. When the rains cut the roads, the detachment carries messages and wounded along the coast by canoe."
+
+  - id: mil_wckk93
+    state: div_ht80hm
+    parent: mil_zwd0d3
+    type: militia
+    names: {zh: 阿拉齐纳氏族自卫队法里分队, en: Fary Detachment of the Clan Defence Force}
+    aliases: {zh: [氏族自卫队法里分队, 法里分队], en: [Fary Detachment]}
+    founded: "2017.08"
+    hq: div_xa2n57
+    zone: [div_xa2n57]
+    colour: "#3C7A9A"
+    strength: 600
+    commander:
+      title: {zh: 分队队长, en: Detachment Leader}
+      name: {zh: 海因戈·拉法拉, en: Haingo Rafara}
+    offices:
+      - title: {zh: 安塔洛氏族战头, en: War Leader of the Antalo Clan}
+        name: {zh: 达马·拉齐法, en: Dama Ratsifa}
+    motto: {zh: "援助的船靠岸，我们就在码头上", en: "When the aid ships come in, we are on the quay"}
+    equipment:
+      zh: 步枪，十几辆摩托车和四辆皮卡，护航用的独木舟和两艘援助组织赠送的小汽艇。
+      en: Rifles, a dozen motorcycles and four pick-ups, canoes for escort work and two small motor launches given by the aid agencies.
+    notes:
+      zh: "法里分队守卫南部海岸的渔村联合体[[div_xa2n57]]，兵员来自海边的法里瓦氏族和安多希山南坡的安塔洛氏族，女队员比哪个分队都多。南方战争以来，阿拉齐纳城外的难民营靠海上运来的物资维持，分队的主要任务就是守卫法里援助港，并沿阿拉齐纳公路护送白色卡车到难民营；码头上卸货的多是难民营的居民，分队队员也常常帮着扛粮袋。2044 年起由渔家女儿[[per_kkvw6r]]任分队队长。"
+      en: "The Fary Detachment holds [[div_xa2n57]], the union of fishing villages on the south coast, with members from the Fariva clan of the shore and the Antalo clan of the Andohy's southern slope; it has more women than any other detachment. Since the Southern War the camps outside Alatsina have depended on supplies brought by sea, and the detachment's chief task is guarding the Fary Aid Port and escorting the white lorries up the Alatsina Road to the camps; most of the dockers who unload them live in the camps, and the detachment's members often help carry the sacks. Since 2044 it has been led by [[per_kkvw6r]], a fisherman's daughter."
+
+  - id: mil_ws39as
+    state: div_ht80hm
+    parent: mil_zwd0d3
+    type: militia
+    names: {zh: 阿拉齐纳氏族自卫队牧民预备队, en: Herders' Reserve of the Clan Defence Force}
+    aliases: {zh: [牧民预备队], en: [Herders' Reserve]}
+    founded: "2022.04"
+    hq: poi_wd169c
+    strength: 12000
+    commander:
+      title: {zh: 牧民预备队召集人, en: Convener of the Herders' Reserve}
+      name: {zh: 贝扎·拉马罗松, en: Beza Ramaroson}
+    motto: {zh: "牛角一响，草原上的人都来", en: "When the horn sounds, the whole grassland comes"}
+    uniform:
+      zh: 牧人的日常衣着：赭白条纹的毯子披肩、宽檐草帽或头巾，手持木杖，应召时斜挎子弹带或背一支自家的猎枪；不戴臂带，只在帽上或头巾上插一根白羽毛。
+      en: "Herders' everyday dress: an ochre and white striped blanket shawl, a wide-brimmed straw hat or head cloth and a wooden staff, with a cartridge belt or the family's hunting gun when called out; no armband, only a white feather in the hat or head cloth."
+      prompt: "an ochre and white striped blanket shawl, a wide-brimmed straw hat with a white feather, holding a wooden staff, a hunting rifle on the shoulder, zebu cattle on dry grassland behind"
+    equipment:
+      zh: 各家自己的猎枪、长矛和砍刀，牛角号；自卫队仓库里为预备队存着约两千支旧步枪。
+      en: Each family's own hunting guns, spears and machetes, and cattle-horn trumpets; the force's stores hold about two thousand old rifles for the reserve.
+    notes:
+      zh: "牧民预备队 2022 年南方战争爆发时组建，九个氏族的成年牧民都在名册上，约一万二千人，平时放牧，战时听到牛角号就带着自家的枪和长矛到指定的牧场集合，由各氏族的战头带领。2022 年到 2027 年的公开战争中，预备队三次应召，掩护牛群南撤、守卫水井和牧道。召集人由九氏族议事会从年长的战头中推举，现任召集人[[per_h9v591]]是拉诺齐氏族的老战头。预备队平时最重要的工作是牧人瞭望网：每个放牧的人都是自卫队的眼睛。"
+      en: "The Herders' Reserve was formed when the Southern War broke out in 2022. The grown herders of all nine clans, about 12,000 people, are on its rolls; they herd in peacetime and in war, at the sound of the cattle horn, gather with their own guns and spears at an appointed pasture under their clans' war leaders. In the open war of 2022 to 2027 the reserve was called out three times, to cover the herds driven south and guard the wells and drove roads. Its convener is chosen by the Council of the Nine Clans from among the older war leaders; the present convener, [[per_h9v591]], is an old war leader of the Ranotsy clan. In peacetime its most important work is the Herders' Watch: everyone out with the herds is an eye of the Defence Force."

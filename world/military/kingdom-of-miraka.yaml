@@ -1,0 +1,183 @@
+# Armed forces (M229): Kingdom of Miraka (div_78xf6t). Small, all-volunteer forces of about 5,000 in two cards: the
+# Royal Miraka Armed Forces (a navy built round a squadron of patrol ships that rescues refugees at sea, a light army
+# battalion group and the ceremonial Royal Guard) and the Miraka Coast Guard. The Chief of the Defence Staff is a rear
+# admiral; ranks follow the British pattern, with the Navy's own ladder (the King is an honorary admiral) and the Coast
+# Guard's marked '(Coast Guard)'. Honours: pomp low.
+forces:
+  - id: mil_yyass0
+    state: div_78xf6t
+    type: armed_forces
+    names: {zh: 米拉卡皇家武装部队, en: Royal Miraka Armed Forces}
+    aliases: {zh: [米拉卡国防参谋部, 米拉卡皇家武装部队司令部], en: [Miraka Defence Staff]}
+    founded: "2017.12"
+    hq: div_b3521p
+    strength: 4300
+    commander:
+      title: {zh: 国防参谋长, en: Chief of the Defence Staff}
+      name: {zh: 汉塔·兰德里亚曼皮奥诺纳, en: Hanta Randriamampionona}
+    motto: {zh: "为国王，为海上的每一个人", en: "For the King, and for everyone at sea"}
+    honours: []
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier}
+      - {zh: 少将, en: Major General}
+    uniform:
+      zh: 深蓝色常服，肩章，一排勋表，帽徽是一顶小王冠下交叉的锚和步枪；热带季节穿白色短袖衬衫配深蓝色肩章。
+      en: A dark blue service uniform with shoulder boards and a row of ribbon bars, the cap badge a small crown above a crossed anchor and rifle; in the hot season, a white short-sleeved shirt with dark blue shoulder boards.
+      prompt: "a dark blue service uniform with shoulder boards and a row of ribbon bars, a peaked cap with a small crown over crossed anchor and rifle, a tropical harbour with fishing boats behind"
+    equipment:
+      zh: 海军的六艘巡逻舰和四艘巡逻艇，陆军一个步兵营群的轻武器和轻型装甲车，两架海上巡逻机，以及王家卫队的礼仪装备。
+      en: The Navy's six patrol ships and four patrol boats, small arms and light armoured vehicles for the Army's infantry battalion group, two maritime patrol aircraft, and the ceremonial kit of the Royal Guard.
+    notes:
+      zh: "米拉卡皇家武装部队在王国独立后的 2017 年底组建，全是志愿兵，十八岁起可以入伍，没有义务兵役。宪法规定国王是名义上的统帅，国防参谋长由国王依内阁建议任命，军队预算由议会逐项审核。王国以海军为主力，三十年来最主要的任务是在海上搜救从本岛逃出来的难民船和打击走私，高原战争和西岸战争期间巡逻舰救起了上万人。国王托阿维纳二世是荣誉海军上将，每年生日在首都外海检阅舰队。"
+      en: "The Royal Miraka Armed Forces were formed at the end of 2017, after the Kingdom became independent; they are all volunteer, open from eighteen, with no conscription. Under the constitution the King is their nominal commander, the Chief of the Defence Staff is appointed by the King on the cabinet's advice, and Parliament examines the defence budget line by line. The Navy is the main force, and for thirty years its chief task has been rescuing refugee boats fleeing the main island and fighting smuggling; in the Highland War and the West Coast War its patrol ships pulled more than ten thousand people from the sea. King Toavina II is an honorary admiral and reviews the fleet off the capital each year on his birthday."
+
+  - id: mil_dzg680
+    state: div_78xf6t
+    parent: mil_yyass0
+    type: service
+    names: {zh: 皇家米拉卡海军, en: Royal Miraka Navy}
+    aliases: {zh: [米拉卡皇家海军, 米拉卡海军], en: [Mirakan Navy]}
+    founded: "2017.12"
+    hq: poi_2k7scj
+    garrisons: [poi_2k7scj]
+    strength: 2600
+    commander:
+      title: {zh: 海军司令, en: Commander of the Navy}
+      name: {zh: 洛朗·拉贝阿里索阿, en: Laurent Rabearisoa}
+    motto: {zh: "风浪越大，越要出海", en: "The higher the sea, the more we sail"}
+    honours: []
+    ranks:
+      - {zh: 海军少尉, en: Acting Sub-Lieutenant}
+      - {zh: 海军中尉, en: Sub-Lieutenant}
+      - {zh: 海军上尉, en: Lieutenant}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander}
+      - {zh: 海军上校, en: Captain}
+      - {zh: 海军准将, en: Commodore}
+      - {zh: 海军少将, en: Rear Admiral}
+      - {zh: 海军中将, en: Vice Admiral}
+      - {zh: 海军上将, en: Admiral}
+    uniform:
+      zh: 英式深蓝色海军常服，袖口金色袖章，白顶大檐帽，帽徽是王冠下的锚；热带季节穿白色短袖制服和白色短裤、长筒白袜。
+      en: A British-style dark navy-blue service uniform with gold sleeve lace and a white-topped peaked cap whose badge is an anchor beneath a crown; in the hot season, white short-sleeved tropical dress with white shorts and long white socks.
+      prompt: "a British-style dark navy-blue naval officer's uniform with gold sleeve lace, a white-topped peaked cap with a crown and anchor badge, one ribbon bar, a white patrol ship in a tropical harbour behind"
+    equipment:
+      zh: 巡逻舰支队的六艘巡逻舰，四艘近海巡逻艇，两架海上巡逻机，一个潜水救援分队和海上医疗队。
+      en: The six patrol ships of the Patrol Ship Squadron, four inshore patrol boats, two maritime patrol aircraft, a rescue diving team and a medical team for work at sea.
+    notes:
+      zh: "皇家米拉卡海军以首都的米拉卡皇家海军基地为母港，是王国武装部队的主力，舰艇不多，但每艘巡逻舰都配有医疗室和能容纳三百人的后甲板。它最出名的是海上搜救，高原战争和西岸战争期间，巡逻舰几乎每周都要出海接难民船。王国西面的卡托拉特许领雇佣兵曾多次越界训练，海军的巡逻舰负责监视边界海域。每年国王生日，海军在首都外海举行阅舰，巡逻舰挂满信号旗从王宫前驶过。"
+      en: "The Royal Miraka Navy's home port is the Miraka Royal Naval Base in the capital, and it is the main arm of the Kingdom's forces: few ships, but every patrol ship has a sick bay and an afterdeck that can take three hundred people. It is best known for rescue at sea; in the Highland War and the West Coast War its patrol ships went out to refugee boats almost every week. When mercenaries from the Katora Chartered Territory to the west trained across the line, it was the Navy's patrol ships that watched the border waters. Each year on the King's birthday the Navy holds a fleet review off the capital, the patrol ships dressed overall with signal flags as they pass the palace."
+
+  - id: mil_t6a5z2
+    state: div_78xf6t
+    parent: mil_dzg680
+    type: flotilla
+    names: {zh: 皇家米拉卡海军巡逻舰支队, en: "Patrol Ship Squadron, Royal Miraka Navy"}
+    aliases: {zh: [米拉卡巡逻舰支队], en: [Mirakan Patrol Ship Squadron]}
+    founded: "2018.03"
+    hq: poi_2k7scj
+    strength: 1100
+    commander:
+      title: {zh: 巡逻舰支队支队长, en: Commander of the Patrol Ship Squadron}
+      name: {zh: 约纳·拉马南贾托, en: Jona Ramananjato}
+    motto: {zh: "不让一条船沉下去", en: "Let no boat go down"}
+    honours:
+      - {zh: "海上搜救奖章（集体嘉奖，2020，高原战争期间搜救难民船）", en: "Search and Rescue Medal (unit citation, 2020, for rescuing refugee boats in the Highland War)"}
+      - {zh: "座头鲸勋章（集体授予，2034，西岸战争期间的海上救援）", en: "Order of the Humpback (conferred on the squadron, 2034, for its rescues at sea in the West Coast War)"}
+    equipment:
+      zh: 巡逻舰「座头鲸」号、「凤凰木」号、「木槿」号、「鸡蛋花」号、「海龟」号和「信天翁」号，每艘配一艘救生快艇和一间医疗室。
+      en: The patrol ships Humpback, Flame Tree, Hibiscus, Frangipani, Turtle and Albatross, each with a rescue launch and a sick bay.
+    notes:
+      zh: "巡逻舰支队是皇家米拉卡海军的核心，六艘巡逻舰轮流在王国和本岛之间的海峡值班。西岸战争期间的一场风暴中，「木槿」号在一夜之间救起一百四十多名落水难民，舰长是后来的农业部长[[per_11at3t]]；国防参谋长[[per_m9d5dv]]也指挥过这个支队。巡逻舰的舰名都取自王国的花木和海洋动物，难民们管它们叫「白船」。"
+      en: "The Patrol Ship Squadron is the core of the Royal Miraka Navy, its six patrol ships taking turns on watch in the strait between the Kingdom and the main island. In a storm during the West Coast War the Hibiscus pulled more than 140 refugees from the water in a single night, under the command of the future agriculture minister [[per_11at3t]]; the Chief of the Defence Staff, [[per_m9d5dv]], has also commanded the squadron. The ships are named after the Kingdom's flowers, trees and sea creatures, and refugees call them 'the white ships'."
+
+  - id: mil_m4h9hn
+    state: div_78xf6t
+    parent: mil_yyass0
+    type: service
+    names: {zh: 皇家米拉卡陆军, en: Royal Miraka Army}
+    aliases: {zh: [米拉卡皇家陆军, 米拉卡陆军], en: [Mirakan Army]}
+    founded: "2018.01"
+    hq: poi_fjw4cj
+    garrisons: [poi_fjw4cj, poi_bkab79, poi_y01bc8]
+    strength: 1300
+    commander:
+      title: {zh: 陆军司令, en: Commander of the Army}
+      name: {zh: 诺埃尔·拉索洛福尼里纳, en: Noel Rasolofonirina}
+    motto: {zh: "岸上的人交给我们", en: "Those who reach the shore are ours to keep"}
+    honours: []
+    uniform:
+      zh: 深蓝色常服配红色帽墙的大檐帽，裤子外侧一道红色裤线；野战时穿卡其色热带作战服，戴深蓝色宽边帽。
+      en: A dark blue service uniform with a red-banded peaked cap and a red stripe down the trousers; in the field, khaki tropical combat dress and a dark blue bush hat.
+      prompt: "a dark blue army service uniform with a red-banded peaked cap and shoulder boards, one ribbon bar, a pineapple plantation and a colonial-style village behind"
+    equipment:
+      zh: 一个步兵营群（两个步兵连、一个支援连、一个工兵排），约十二辆轻型装甲车，另管皇家陆军第一军械库和米拉卡射击场。
+      en: One infantry battalion group (two rifle companies, a support company and an engineer platoon), about twelve light armoured vehicles, and the Royal Army's 1st Armoury and the Miraka range.
+    notes:
+      zh: "皇家米拉卡陆军只有一个营群，驻首都的米拉卡兵营，名义上编为第 1 步兵旅。它的主要任务是守卫王国的两个城市和机场、港口，并在难民船靠岸时接应和登记难民，难民接待中心的外围警戒也由陆军负责。陆军每年和安博哈拉联邦陆军举行一次联合演习，军官多在安博哈拉联邦参谋学院受训。"
+      en: "The Royal Miraka Army is a single battalion group, based at the Miraka barracks in the capital and nominally organised as the 1st Infantry Brigade. Its main tasks are guarding the Kingdom's two towns, its airport and its port, and receiving and registering refugees when their boats come ashore; it also keeps the outer guard of the Refugee Reception Centre. It holds a joint exercise with the Ambohara Federal Army every year, and most of its officers train at the Ambohara Federal Staff College."
+
+  - id: mil_6qaksb
+    state: div_78xf6t
+    parent: mil_yyass0
+    type: guard
+    names: {zh: 米拉卡王家卫队, en: Royal Guard of Miraka}
+    aliases: {zh: [米拉卡王室卫队, 米拉卡王家卫队司令部], en: [Mirakan Royal Guard]}
+    founded: "2017.12"
+    hq: div_b3521p
+    strength: 260
+    commander:
+      title: {zh: 王家卫队司令, en: Commander of the Royal Guard}
+      name: {zh: 克莱尔·拉法诺梅扎纳, en: Claire Rafanomezana}
+    motto: {zh: "王冠之下，站得笔直", en: "Upright beneath the crown"}
+    honours: []
+    uniform:
+      zh: 礼服是白色热带立领上衣，深蓝色领口和袖口，一条红色绶带从右肩斜挎下来，头戴白色遮阳盔，盔顶一簇深蓝色羽饰；执勤时穿深蓝色常服。
+      en: In full dress, a white tropical high-collared tunic with dark blue collar and cuffs, a red sash from the right shoulder and a white sun helmet topped with a dark blue plume; on duty, the dark blue service uniform.
+      prompt: "a white tropical high-collared ceremonial tunic with dark blue collar and cuffs, a red sash across the chest, a white sun helmet with a dark blue plume, a white royal palace with palm trees behind"
+    equipment:
+      zh: 一个卫兵连和一支军乐队，礼仪步枪和佩剑，王宫的警卫岗亭。
+      en: A guard company and a military band, ceremonial rifles and swords, and the sentry boxes of the palace.
+    notes:
+      zh: "米拉卡王家卫队是王国最小的部队，一个卫兵连加一支军乐队，负责王宫的警卫和礼仪。王宫前每天上午的换岗仪式是首都最受游客欢迎的景点之一，卫兵戴着插羽饰的白色遮阳盔，军乐队演奏王国教会的赞美诗。卫队的军官从陆军中挑选，王家卫队司令通常也兼任国王的侍从武官长。洛哈瓦托王室卫队的卫队长[[per_a66f4d]]年轻时曾在这里做过两年交流军官。"
+      en: "The Royal Guard of Miraka is the Kingdom's smallest unit, a guard company and a band, responsible for guarding the palace and for ceremony. The changing of the guard in front of the palace each morning is one of the capital's favourite sights for visitors, the guardsmen in plumed white sun helmets and the band playing hymns of the Church of the Kingdom. Its officers are chosen from the Army, and its commander usually also serves as the King's chief aide-de-camp. The commandant of the Royal Lohavato Guard, [[per_a66f4d]], spent two years here as an exchange officer in his youth."
+
+  - id: mil_xkapnz
+    state: div_78xf6t
+    type: coast_guard
+    names: {zh: 米拉卡海岸警卫队, en: Miraka Coast Guard}
+    aliases: {zh: [米拉卡海岸警卫队司令部], en: [Mirakan Coast Guard]}
+    founded: "2018.01"
+    hq: poi_j3625a
+    garrisons: [poi_j3625a]
+    strength: 700
+    commander:
+      title: {zh: 司令, en: Commandant}
+      name: {zh: 坦泰利·拉汉塔马拉拉, en: Tantely Rahantamalala}
+    motto: {zh: "海上没有陌生人", en: "No strangers at sea"}
+    honours:
+      - {zh: "海上搜救奖章（集体嘉奖，2031，西岸战争期间搜救难民船）", en: "Search and Rescue Medal (unit citation, 2031, for rescuing refugee boats in the West Coast War)"}
+    ranks:
+      - {zh: 少尉（海岸警卫队）, en: Ensign (Coast Guard)}
+      - {zh: 中尉（海岸警卫队）, en: Lieutenant (junior grade) (Coast Guard)}
+      - {zh: 上尉（海岸警卫队）, en: Lieutenant (Coast Guard)}
+      - {zh: 少校（海岸警卫队）, en: Lieutenant Commander (Coast Guard)}
+      - {zh: 中校（海岸警卫队）, en: Commander (Coast Guard)}
+      - {zh: 上校（海岸警卫队）, en: Captain (Coast Guard)}
+      - {zh: 准将（海岸警卫队）, en: Commodore (Coast Guard)}
+    uniform:
+      zh: 浅蓝色衬衫配深蓝色裤子和肩章，右袖一道红白两色斜条，白顶大檐帽的帽徽是救生圈托着王冠。
+      en: A light blue shirt with dark blue trousers and shoulder boards, a red-and-white diagonal stripe on the right sleeve, and a white-topped peaked cap whose badge is a crown on a lifebuoy.
+      prompt: "a light blue coast guard shirt with dark blue shoulder boards and a red-and-white diagonal stripe on the sleeve, a white-topped peaked cap with a crown and lifebuoy badge, a small harbour and a rescue boat behind"
+    equipment:
+      zh: 十二艘巡逻艇和高速快艇，一艘远海救援船，海上搜救协调中心的雷达和无线电网。
+      en: Twelve patrol boats and fast launches, an offshore rescue vessel, and the radar and radio network of the Maritime Rescue Coordination Centre.
+    notes:
+      zh: "米拉卡海岸警卫队属交通与海事部，不归国防参谋长指挥，负责近海巡逻、缉私和海上搜救，总部设在贝拉诺海岸巡逻基地。缉私处专门查利用游艇转运走私货物的案件，海上搜救协调中心统一调度海军、海岸警卫队和民间渔船的救援。现任司令[[per_s50sd5]]出身贝拉诺渔民家庭，从巡逻艇艇员做起。"
+      en: "The Miraka Coast Guard belongs to the Ministry of Transport and Maritime Affairs, not the Chief of the Defence Staff, and is responsible for inshore patrols, anti-smuggling work and rescue at sea, with its headquarters at the Belano coastal patrol base. Its anti-smuggling division pursues cargoes moved by yacht, and its Maritime Rescue Coordination Centre directs rescues by the Navy, the Coast Guard and civilian fishing boats alike. Its commandant, [[per_s50sd5]], comes from a Belano fishing family and started as a crewman on a patrol boat."

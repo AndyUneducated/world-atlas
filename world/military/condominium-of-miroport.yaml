@@ -1,0 +1,123 @@
+# Armed forces (M229): Condominium of Miroport (div_j4b86b). The city is demilitarised by the condominium treaty of 1953:
+# no troops may be stationed in it, and residents do their service in Vania or Kastria by the passport they chose. Its
+# only armed bodies are the two states' police forces under the Condominium Administration, each wearing its own state's
+# uniform and ranks, a joint coordinator whose office rotates between the two sides every two years, and the Joint Lake
+# Patrol on the city's waters, crewed from both. No zones (police, not regional commands); no rank ladder of the city's
+# own: the Vanian police use Vanian civil police grades, the Kastrian police militarised ranks. The city gives no
+# honours, so the forces carry none.
+forces:
+  - id: mil_qxwa2f
+    state: div_j4b86b
+    type: other
+    names: {zh: 两国警察, en: The two police forces, art-x-vanian: "Dvije policije"}
+    aliases: {zh: [米罗港两国警察, 联合警务协调室], en: [Miroport's two police forces, Joint Police Coordination Office]}
+    founded: "1953.10"
+    hq: div_sdvqz3
+    garrisons: [poi_xd5y51, poi_449wat]
+    strength: 4400
+    commander:
+      title: {zh: 联合警务协调官, en: Joint Police Coordinator}
+      name: {zh: 博格丹·列斯尼克, en: Bogdan Lesnik}
+    offices:
+      - title: {zh: 副协调官（瓦尼亚方）, en: Deputy Coordinator (Vanian side)}
+        name: {zh: 马捷·斯塔尔采维奇, en: Matej Starcevich}
+    motto: {zh: "一座城，两套法，一样的街", en: "One city, two laws, the same streets"}
+    equipment:
+      zh: 两家警察局按条约限额配备的手枪、少量冲锋枪和防暴器材（每季度由非军事化监察处清点），约三百辆警车，两国各自的通讯网和一条两局共用的值班热线。
+      en: Pistols, a few submachine guns and riot gear for each force within the treaty's limits (counted every quarter by the Demilitarisation Inspectorate), some three hundred patrol cars, each state's own radio network and one duty hotline shared by the two forces.
+    notes:
+      zh: "米罗港没有军队：1953 年的共管条约规定城里不得驻扎任何武装部队，两国警察的人数和枪械都有上限，非军事化监察处的监察员每季度清点一次两家警察局的枪械库。城里只有两支警察，瓦尼亚警察管瓦尼亚籍居民，卡斯特里亚警察管卡斯特里亚籍居民，各自向本国内政部和联合委员会负责，谁也不能进入对方国籍居民的住宅。两局之间设联合警务协调室，协调官由两国警官每两年轮流担任，主持每周的联席会议、分配交通事故和湖上案件的管辖，但不能向对方的警察下命令。北门和东门两个口岸由两局各派一个班共同值守。居民的兵役在所选国籍的国家服，城里每年九月都有两批年轻人分别坐上去瓦尼亚和卡斯特里亚的大巴。"
+      en: "Miroport has no army. The condominium treaty of 1953 forbids any armed force to be stationed in the city and caps the numbers and weapons of the two police forces; the inspectors of the Demilitarisation Inspectorate count both forces' armouries every quarter. The city has only its two police forces: the Vanian police for residents with Vanian passports, the Kastrian police for those with Kastrian ones, each answering to its own Ministry of the Interior and to the Joint Commission, and neither may enter the homes of the other's nationals. Between them sits the Joint Police Coordination Office, whose coordinator, an officer of each state in turn for two years, chairs the weekly joint meeting and settles which force takes a traffic accident or a case on the lake, but may give no orders to the other side's police. At the North Gate and East Gate crossings each force posts a section side by side. Residents serve in the state whose passport they hold, and every September two groups of young people board buses, one for Vania and one for Kastria."
+
+  - id: mil_v68ybb
+    state: div_j4b86b
+    parent: mil_qxwa2f
+    type: other
+    names: {zh: 共管行政署瓦尼亚警察局, en: Vanian Police of the Condominium Administration, art-x-vanian: "Vanijska policija Miroporta"}
+    aliases: {zh: [米罗港瓦尼亚警察局], en: [Vanian Police in Miroport]}
+    founded: "1953.10"
+    hq: div_sdvqz3
+    garrisons: [poi_xd5y51, poi_449wat]
+    strength: 2300
+    commander:
+      title: {zh: 局长, en: Chief}
+      name: {zh: 德萨·帕斯图什科, en: Desa Pastushko}
+    motto: {zh: "门里是法，门外是我们", en: "Inside the door is the law; outside it, us"}
+    ranks:
+      - {zh: 警员, en: Police Officer}
+      - {zh: 高级警员, en: Senior Police Officer}
+      - {zh: 警长, en: Police Sergeant}
+      - {zh: 警督, en: Inspector}
+      - {zh: 高级警督, en: Chief Inspector}
+      - {zh: 警察总督察, en: Superintendent}
+      - {zh: 警察总监, en: Police Director}
+    uniform:
+      zh: 深蓝色警服配浅蓝色衬衫，深蓝色大檐帽上是银色矢车菊和「POLICIJA」字样的帽徽，肩章用银色横杠和矢车菊表示警衔；左臂是瓦尼亚国旗和米罗港城徽并排的臂章。
+      en: A dark blue police uniform with a light blue shirt and a dark blue peaked cap whose badge shows a silver cornflower and the word POLICIJA; grades are shown by silver bars and cornflowers on the shoulder boards, and the left sleeve bears the Vanian flag beside the Miroport arms.
+      prompt: "a dark blue police uniform with a light blue shirt, silver bars on the shoulder boards, a dark blue peaked cap with a silver cornflower badge, a sleeve patch with a flag and a city crest, an old lakeside street with bilingual signs behind"
+    equipment:
+      zh: 老城、北坡、湖岸和东门四个分局，刑事侦查科、交通科和湖上警务组，手枪和少量冲锋枪，五艘警用快艇。
+      en: Four stations (Old Town, North Slope, Lakeshore and East Gate), a criminal investigation section, a traffic section and a lake policing group, pistols and a few submachine guns, and five police launches.
+    notes:
+      zh: "瓦尼亚警察局隶属联邦内政部，同时向联合委员会的瓦尼亚方委员负责，管辖持瓦尼亚护照的居民和城里瓦尼亚一侧的机构。按条约，卡斯特里亚警察不得进入瓦尼亚籍居民的住宅，独立媒体《湖岸》的编辑部和卡斯特里亚流亡者的住处因此由瓦尼亚警察守在门外。警员多是本地长大的瓦尼亚籍居民，警衔沿用瓦尼亚的文职警察序列，没有军衔。局长由联邦内政部提名、联合委员会瓦尼亚方委员同意后任命。"
+      en: "The Vanian Police belong to the Federal Ministry of the Interior and also answer to the Vanian members of the Joint Commission; they have jurisdiction over residents with Vanian passports and the Vanian side's institutions in the city. Under the treaty Kastrian police may not enter the homes of Vanian residents, so it is the Vanian police who stand outside the newsroom of the independent paper The Lakeshore and the homes of Kastrian exiles. Most officers are Vanian residents who grew up in the city, and they hold Vania's civil police grades, not military ranks. The Chief is nominated by the Federal Ministry of the Interior and appointed with the consent of the Vanian members of the Joint Commission."
+
+  - id: mil_p5bdah
+    state: div_j4b86b
+    parent: mil_qxwa2f
+    type: other
+    names: {zh: 共管行政署卡斯特里亚警察局, en: Kastrian Police of the Condominium Administration, art-x-vanian: "Kastrijska policija Miroporta"}
+    aliases: {zh: [米罗港卡斯特里亚警察局], en: [Kastrian Police in Miroport]}
+    founded: "1953.10"
+    hq: div_sdvqz3
+    strength: 2000
+    commander:
+      title: {zh: 局长, en: Chief}
+      name: {zh: 玛丽亚姆·茨哈凯亚, en: Mariam Tskhakaia}
+    motto: {zh: "秩序就是和谐", en: "Order is harmony"}
+    ranks:
+      - {zh: 警察少尉, en: Police Second Lieutenant}
+      - {zh: 警察中尉, en: Police Lieutenant}
+      - {zh: 警察上尉, en: Police Captain}
+      - {zh: 警察少校, en: Police Major}
+      - {zh: 警察中校, en: Police Lieutenant Colonel}
+      - {zh: 警察上校, en: Police Colonel}
+      - {zh: 警察少将, en: Police Major General}
+    uniform:
+      zh: 深灰蓝色警服，高顶大檐帽，帽徽和左胸都是金色太阳，肩章用金星表示警衔，和卡斯特里亚国内的警察一样；左臂是卡斯特里亚国旗和米罗港城徽并排的臂章。
+      en: A dark grey-blue police uniform with a high-crowned peaked cap, a gold sun on the cap badge and on the left breast and gold stars on the shoulder boards for rank, as worn by police inside Kastria; the left sleeve bears the Kastrian flag beside the Miroport arms.
+      prompt: "a dark grey-blue police uniform with gold stars on the shoulder boards, a high-crowned peaked cap with a gold sun badge, a small gold sun on the left breast, a sleeve patch with a flag and a city crest, a lakeside quay behind"
+    equipment:
+      zh: 湖港、南岸和新城三个分局，刑事侦查科、交通科和「侨民事务科」，手枪和少量冲锋枪，四艘警用快艇和一套从中国购买的街头监控系统（只装在卡斯特里亚一侧的机构周围）。
+      en: Three stations (Lake Port, South Shore and New Town), criminal investigation, traffic and an 'expatriate affairs section', pistols and a few submachine guns, four police launches and a street camera system bought from China (installed only around the Kastrian side's institutions).
+    notes:
+      zh: "卡斯特里亚警察局隶属卡斯特里亚内务部，管辖持卡斯特里亚护照的居民和卡斯特里亚一侧的机构，用卡斯特里亚警察的军事化警衔。2046 年[[per_8t26j5]]任局长后设立「侨民事务科」，登记卡斯特里亚籍居民的住址和联系方式，城里普遍认为国家安全总局的人就在这个科里。卡斯特里亚政府多次要求联合委员会关闭《湖岸》编辑部，局里的警察每次都只能停在瓦尼亚籍房东的楼门外。局长由卡斯特里亚内务部任命，不须联合委员会同意。"
+      en: "The Kastrian Police belong to Kastria's Ministry of Internal Affairs and have jurisdiction over residents with Kastrian passports and the Kastrian side's institutions; they hold the militarised ranks of the Kastrian police. After [[per_8t26j5]] became Chief in 2046 she set up an 'expatriate affairs section' that records the addresses and contacts of Kastrian residents, and the city widely believes the State Security Service works from it. Kastria's government has repeatedly asked the Joint Commission to close The Lakeshore's newsroom, and each time the force's officers have had to stop at the door of its Vanian landlord's building. The Chief is appointed by Kastria's Ministry of Internal Affairs without the Joint Commission's consent."
+
+  - id: mil_9cfnr6
+    state: div_j4b86b
+    parent: mil_qxwa2f
+    type: other
+    names: {zh: 米罗湖联合水上巡逻队, en: Lake Miro Joint Patrol, art-x-vanian: "Zajednička jezerska patrola"}
+    aliases: {zh: [米罗港联合水上巡逻队, 联合水上巡逻队], en: [Joint Lake Patrol of Miroport]}
+    founded: "2031.05"
+    hq: poi_gbeqqw
+    garrisons: [poi_gbeqqw]
+    strength: 120
+    commander:
+      title: {zh: 队长, en: Commander}
+      name: {zh: 伊万卡·布罗德尼克, en: Ivanka Brodnik}
+    offices:
+      - title: {zh: 副队长（卡斯特里亚方）, en: Deputy Commander (Kastrian side)}
+        name: {zh: 塔马兹·克瓦拉茨赫利亚, en: Tamaz Kvaratskhelia}
+    motto: {zh: "一条船，两边一起用力", en: "One boat, both sides pulling"}
+    uniform:
+      zh: 队员穿各自警察局的制服，外加橙色救生背心和一条白色臂章，臂章上是米罗港城旗；艇上不分国籍，按值班表编组。
+      en: Each member wears their own force's uniform under an orange life vest, with a white armband bearing the Miroport flag; the boats are crewed by duty roster, not by passport.
+      prompt: "a police uniform under an orange life vest with a white armband bearing a city flag, a police launch on a wide grey lake with an old lighthouse behind"
+    equipment:
+      zh: 六艘警用快艇（两局各出三艘）和一艘破冰拖船，驻米罗港东码头；按条约不装任何机枪。
+      en: Six police launches (three from each force) and an ice-breaking tug, based at the Miroport East Docks; under the treaty none carries a machine gun.
+    notes:
+      zh: "联合水上巡逻队是 2031 年一艘客驳在城外湖面翻沉后成立的：那一次两国警察为管辖权在码头上争了四十分钟才出艇，淹死了十一个人。此后两局各出三艘快艇和一半人员，混编值班，每条艇上至少有一名瓦尼亚警察和一名卡斯特里亚警察，谁的居民出事就由谁的警察登船处理。它负责城市水域的航行秩序和走私查缉；湖上救援仍由两局各自出艇，[[per_2knxf7]]主张把救援也并入联合值班表。队长由两局轮流推荐，任期四年。它是城里唯一真正混编的执法单位，湖节两岸划船赛的警戒船也由它出。"
+      en: "The Joint Lake Patrol was set up after a passenger barge capsized on the lake outside the city in 2031: the two police forces argued over jurisdiction on the quay for forty minutes before a boat went out, and eleven people drowned. Since then each force has contributed three launches and half the crews to a mixed duty roster, with at least one Vanian and one Kastrian officer on every boat; whoever's resident is involved, that state's officer goes aboard. The patrol keeps order on the city's waters and chases smugglers; rescues on the lake are still sent out by each force separately, and [[per_2knxf7]] wants them put on the joint roster too. Its commander is nominated by each force in turn for four years. It is the only truly mixed law-enforcement unit in the city, and it provides the safety boats for the cross-lake race at the Lake Festival."

@@ -1,0 +1,189 @@
+# Armed forces (M229): Merchant Republic of Varona (div_hxyyfe). A city-state of 1.1 million with no army and no
+# conscription: a volunteer Republic Navy of 3,500 (an Escort Squadron of frigates for the trade routes, a Patrol
+# Squadron for the home waters and a marine corps) and the City Guard, about 6,000 citizen volunteers in quarter and
+# guild companies who train two weeks a year, heirs of the merchants' guard that held the port in the Sundering of 2017.
+# Navy ranks run from ensign to rear admiral (the Commander-in-Chief alone is a flag officer); the marines wear navy
+# ranks. The City Guard has no military ranks, only civic titles of office. Pomp moderate: the Sea Festival and the
+# Regatta give the city its ceremonies, and collective honours are few.
+forces:
+  - id: mil_6n28q6
+    state: div_hxyyfe
+    type: service
+    names: {zh: 瓦罗纳共和国海军, en: Varona Republic Navy, art-x-ranova: "Tafika an-dranomasin'i Varona"}
+    aliases: {zh: [瓦罗纳海军, 共和国海军司令部], en: [Varonan Navy, Republic Navy Headquarters]}
+    founded: "2017.09"
+    hq: poi_95rjze
+    garrisons: [poi_95rjze]
+    strength: 3500
+    commander:
+      title: {zh: 总司令, en: Commander-in-Chief}
+      name: {zh: 南比尼纳·拉扎菲马赫法, en: Nambinina Razafimahefa}
+    offices:
+      - title: {zh: 海军参谋长, en: Chief of Naval Staff}
+        name: {zh: 周岚舟, en: Zhou Lanzhou}
+      - title: {zh: 海军总军士长, en: Master Chief Petty Officer of the Navy}
+        name: {zh: 朱马·姆瓦利姆, en: Juma Mwalimu}
+    motto: {zh: "航线畅通，港口开放", en: "Open sea lanes, an open port"}
+    titles:
+      - {zh: "海神的新郎（海神节上执政官的旗舰由海军护航，水手们沿用的老称呼）", en: "The Sea's Bridegroom (the sailors' old name for the navy, which escorts the Consul's barge at the Sea Festival)"}
+    honours:
+      - {zh: "金舵勋章（集体授予，2027，共和国成立十周年，表彰海军十年间为商船护航）", en: "Order of the Golden Helm (conferred on the navy, 2027, the Republic's tenth anniversary, for ten years of escorting merchant shipping)"}
+    ranks:
+      - {zh: 海军少尉, en: Ensign}
+      - {zh: 海军中尉, en: Lieutenant (junior grade)}
+      - {zh: 海军上尉, en: Lieutenant}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander}
+      - {zh: 海军上校, en: Captain}
+      - {zh: 海军少将, en: Rear Admiral}
+    uniform:
+      zh: 夏季白色海军常服，硬肩章，左胸一排勋表，白顶大檐帽，帽徽是金色舵轮外绕一圈缆绳；冬季和礼仪场合换深蓝色双排扣常服，袖口金色袖章。海神节上军官佩一条细金链。
+      en: A white naval summer uniform with stiff shoulder boards, a row of ribbon bars on the left breast and a white-topped peaked cap whose badge is a gold ship's wheel ringed by a rope; in winter and on state occasions a dark blue double-breasted uniform with gold sleeve rings. At the Sea Festival officers wear a thin gold chain.
+      prompt: "a white naval summer uniform with stiff shoulder boards and a row of ribbon bars, a white-topped peaked cap with a gold ship's wheel badge ringed by rope, a crowded harbour with container cranes behind"
+    equipment:
+      zh: 四艘护卫舰、十艘巡逻艇、两艘登陆艇、一艘补给船和一个海上直升机中队（六架反潜和搜救直升机，其中两架 2040 年代新购），另有瓦罗纳海军兵工厂的船坞和修造车间。
+      en: Four frigates, ten patrol boats, two landing craft, a replenishment ship and a maritime helicopter squadron of six anti-submarine and rescue helicopters (two of them bought in the 2040s), with the docks and workshops of the Varona Naval Arsenal.
+    notes:
+      zh: "瓦罗纳共和国海军在 2017 年大分裂中由留在港内的联合共和国西北舰队舰艇和官兵组建，第一批军官里有后来的总司令[[per_xvnhkw]]。共和国没有陆军和空军，海军就是全部的正规武装：护航支队在商船航线上护航，巡逻支队守本国水域，陆战队守港口和岛屿。海军全部是志愿兵，十八岁起可以报名，水手的薪水和船厂工人相当，军官多出自海事学院的海军班。总司令由政务委员会提名、大议会表决任命，是全军唯一的将官。海军司令部设在老港边的瓦罗纳海军兵工厂，那里四百年前就是城里的造船场。"
+      en: "The Varona Republic Navy was formed in the Sundering of 2017 from the ships and crews of the United Republic's North-Western Fleet that stayed in the harbour; among its first officers was a future Commander-in-Chief, [[per_xvnhkw]]. The Republic has no army and no air force, so the navy is its whole regular force: the Escort Squadron escorts merchant shipping on the trade routes, the Patrol Squadron holds the home waters and the marines guard the port and the islands. All its sailors are volunteers, who may join at eighteen and are paid about as much as shipyard workers; most officers come from the naval class of the Maritime College. The Commander-in-Chief is nominated by the Council of Government and appointed by a vote of the Great Council, and is the only flag officer. Navy headquarters is at the Varona Naval Arsenal by the old harbour, where the city has built ships for four hundred years."
+
+  - id: mil_v5zrr5
+    state: div_hxyyfe
+    parent: mil_6n28q6
+    type: flotilla
+    names: {zh: 共和国海军护航支队, en: "Escort Squadron, Republic Navy"}
+    aliases: {zh: [瓦罗纳护航支队, 海军护航支队], en: [Varonan Escort Squadron]}
+    founded: "2019.03"
+    hq: poi_95rjze
+    garrisons: [poi_95rjze]
+    strength: 1300
+    commander:
+      title: {zh: 支队长, en: Squadron Commander}
+      name: {zh: 托基·拉哈里松, en: Toky Raharison}
+    motto: {zh: "战争会结束，生意不会", en: "Wars end, business does not"}
+    honours:
+      - {zh: "共和国海军服役奖章（集体嘉奖，2044，努西拉锚地对峙中护送四十一艘商船安全出港）", en: "Republic Navy Service Medal (unit citation, 2044, for bringing forty-one merchant ships safely out past the stand-off at Nusira's anchorages)"}
+    equipment:
+      zh: 四艘护卫舰（「军舰鸟」「鸡蛋花」「信天翁」「拉菲亚」号）、一艘补给船，以及常驻护卫舰上的两架海上直升机。
+      en: Four frigates (Frigatebird, Frangipani, Albatross and Raffia), a replenishment ship and the two maritime helicopters that live aboard the frigates.
+    notes:
+      zh: "护航支队 2019 年随第一艘护卫舰「军舰鸟」号入役而组建，是海军的主力，四艘护卫舰轮流出海，任何时候总有两艘在商船航线上。商船按航运商会的排期编队出港，由护卫舰护送到公海或盟国港口外，护航费由航运商会和国库各付一半。共和国与努西拉在锚地和渔场上的纠纷使支队多次与努西拉海军对峙，每次都以双方后撤收场，没有开过一枪。支队长是海军里最显要的职位，此前三任总司令都当过护航支队支队长。"
+      en: "The Escort Squadron was formed in 2019, when the first frigate, Frigatebird, entered service, and is the navy's main force: its four frigates take turns at sea, so that two are always on the trade routes. Merchant ships leave in convoys scheduled by the Shipping Chamber and are escorted to the open sea or to the approaches of allied ports, the cost split between the Chamber and the treasury. The Republic's quarrels with Nusira over anchorages and fishing grounds have brought the squadron face to face with Nusira's navy several times; each time both sides pulled back and no shot was fired. Command of the squadron is the most prominent post in the navy: the last three Commanders-in-Chief all held it."
+
+  - id: mil_f0ftc2
+    state: div_hxyyfe
+    parent: mil_6n28q6
+    type: flotilla
+    names: {zh: 共和国海军巡逻支队, en: "Patrol Squadron, Republic Navy"}
+    aliases: {zh: [瓦罗纳巡逻支队, 海军巡逻支队], en: [Varonan Patrol Squadron]}
+    founded: "2017.09"
+    hq: poi_95rjze
+    zone: [div_9gzdds]
+    colour: "#2F6F8F"
+    garrisons: [poi_95rjze]
+    strength: 700
+    commander:
+      title: {zh: 支队长, en: Squadron Commander}
+      name: {zh: 巴卡里·奥马里, en: Bakari Omari}
+    motto: {zh: "港里的每一盏灯我们都认得", en: "We know every light in the harbour"}
+    honours:
+      - {zh: "海神戒指勋章（集体授予，2034，东岛渡轮火灾中救起四百一十二人）", en: "Order of the Sea Ring (conferred on the squadron, 2034, for saving 412 people from the burning East Island ferry)"}
+    equipment:
+      zh: 十艘巡逻艇（其中「北岸」号是大分裂时从西北舰队留下的老艇，已改作训练艇）、四艘快速拦截艇和一艘消防救援船。
+      en: Ten patrol boats (among them North Bank, an old boat kept from the North-Western Fleet in the Sundering and now used for training), four fast interceptors and a fireboat.
+    notes:
+      zh: "巡逻支队是海军最早的单位，由大分裂时留在港内的几艘巡逻艇组成，负责本国领海、港口进出航道和主岛与东北小岛之间的渡轮航线。它同时承担海上搜救、走私查缉和港区消防，每天进出港的上千艘船都要从它的巡逻艇旁经过。2034 年东岛渡轮起火，支队在一小时内救起四百一十二人，全支队获授海神戒指勋章。支队的年轻军官大多从这里开始，海军里的说法是「先在港里学会让路，再到海上去护航」。"
+      en: "The Patrol Squadron is the navy's oldest unit, made up of the patrol boats that stayed in the harbour in the Sundering. It holds the territorial waters, the approach channels and the ferry route between the main island and the small north-eastern island, and does search and rescue, anti-smuggling work and harbour firefighting besides; the thousand ships that come and go each day all pass its boats. When the East Island ferry caught fire in 2034 the squadron pulled 412 people from the water within an hour, and the whole squadron received the Order of the Sea Ring. Most young officers start here; the navy saying is 'learn to give way in the harbour before you escort at sea'."
+
+  - id: mil_y4q6y1
+    state: div_hxyyfe
+    parent: mil_6n28q6
+    type: service
+    names: {zh: 共和国海军陆战队, en: Republic Navy Marines}
+    aliases: {zh: [瓦罗纳海军陆战队, 瓦罗纳陆战队], en: [Varonan Marines]}
+    founded: "2017.10"
+    hq: poi_95rjze
+    garrisons: [poi_95rjze]
+    strength: 600
+    commander:
+      title: {zh: 司令官, en: Commandant}
+      name: {zh: 哈里·拉科托阿里松, en: Hary Rakotoarison}
+    motto: {zh: "码头是我们的", en: "The quays are ours"}
+    titles:
+      - {zh: "老港营（第 1 营的称号，纪念 2017 年守住老港码头）", en: "The Old Harbour Battalion (title of the 1st Battalion, for holding the old harbour quays in 2017)"}
+    honours:
+      - {zh: "城市卫队奖章（集体授予第 1 营，2018，大分裂时与城市卫队一同守港）", en: "City Guard Medal (conferred on the 1st Battalion, 2018, for holding the port alongside the City Guard in the Sundering)"}
+    uniform:
+      zh: 与海军相同的白色夏季常服，但戴墨绿色贝雷帽，帽徽是金色船锚压着舵轮；野战时穿灰蓝色城市迷彩。
+      en: The navy's white summer uniform, but with a dark green beret whose badge is a gold anchor over a ship's wheel; in the field, grey-blue urban camouflage.
+      prompt: "a white naval summer uniform with shoulder boards and a row of ribbon bars, a dark green beret with a gold anchor-and-wheel badge, harbour quays and moored ships behind"
+    equipment:
+      zh: 两个陆战营、一个登临检查分队和一个潜水排，轻型装甲车十余辆、两艘登陆艇和快艇若干。
+      en: Two marine battalions, a boarding team and a diving platoon, with a dozen light armoured vehicles, two landing craft and a number of fast boats.
+    notes:
+      zh: "陆战队由大分裂时留在瓦罗纳的联合共和国海军陆战队西北营改编而成，2017 年它与商人们组织的城市卫队一起守住了老港码头，第 1 营因此称「老港营」。它是共和国唯一的地面部队，负责港口、兵工厂、东北小岛和海底电缆登陆站的守卫，登临检查分队随护卫舰出海检查可疑船只。陆战队每年为城市卫队主持两周集训，教市民用步枪、守码头和疏散街区，卫队的老队员都认得陆战队的教官。陆战队的军官和士兵用海军军衔，司令官由海军上校担任。"
+      en: "The marines were formed from the United Republic Marines' North-Western Battalion, which stayed in Varona in the Sundering; in 2017 it held the old harbour quays together with the City Guard the merchants had raised, which is why the 1st Battalion is called the Old Harbour Battalion. It is the Republic's only ground force, guarding the port, the arsenal, the north-eastern island and the landing station of the undersea cables, and its boarding team sails with the frigates to search suspect ships. Each year the marines run the City Guard's two weeks of training, teaching citizens the rifle, the defence of the quays and the evacuation of a neighbourhood, and the Guard's old hands know the marine instructors by name. Marines wear navy ranks, and the Commandant is a navy captain."
+
+  - id: mil_cyda5e
+    state: div_hxyyfe
+    type: militia
+    names: {zh: 瓦罗纳城市卫队, en: Varona City Guard, art-x-ranova: "Mpiambina ny tanànan'i Varona"}
+    aliases: {zh: [城市卫队总部], en: [City Guard Headquarters]}
+    founded: "2017.08"
+    hq: poi_5y1rfn
+    garrisons: [poi_5y1rfn, poi_t4ezp5, poi_d5131d]
+    strength: 6000
+    commander:
+      title: {zh: 队长, en: Captain}
+      name: {zh: 里亚娜·拉萨莫埃利纳, en: Riana Rasamoelina}
+    offices:
+      - title: {zh: 卫队副队长, en: Lieutenant of the Guard}
+        name: {zh: 米奥拉·拉贝南德拉萨纳, en: Miora Rabenandrasana}
+    motto: {zh: "港口对所有人开放，由我们看守", en: "The port is open to all, and we keep it"}
+    titles:
+      - {zh: "守港人（2017 年起城里人对卫队的称呼）", en: "The Harbour Keepers (as the city has called the Guard since 2017)"}
+    honours:
+      - {zh: "金舵勋章（集体授予，2018，大分裂时守住港口）", en: "Order of the Golden Helm (conferred on the Guard, 2018, for holding the port in the Sundering)"}
+    ranks:
+      - {zh: 卫队员, en: Guardsman}
+      - {zh: 十人长, en: Leader of Ten}
+      - {zh: 旗手, en: Standard-Bearer}
+      - {zh: 副连队长, en: Lieutenant of a Company}
+      - {zh: 连队长, en: Company Captain}
+      - {zh: 卫队副队长, en: Lieutenant of the Guard}
+      - {zh: 卫队队长, en: Captain of the Guard}
+    uniform:
+      zh: 深蓝色短上衣和灰色长裤，左肩斜挂一条本连颜色的肩带（十二个街区连和三个商会连各有颜色），黑色软檐帽上别一枚铜质舵轮徽。海神节游行时，各连旗手扛着长戟和连旗走在船队前面。
+      en: A short dark blue tunic and grey trousers, with a sash in the company's colour over the left shoulder (each of the twelve quarter companies and three guild companies has its own) and a brass ship's-wheel badge on a soft black cap. In the Sea Festival procession each company's standard-bearer marches ahead of the boats with a halberd and the company flag.
+      prompt: "a short dark blue tunic with a coloured sash over the left shoulder and a brass ship's-wheel badge on a soft black cap, an old harbour quay and tall apartment blocks behind"
+    equipment:
+      zh: 步枪和轻机枪存放在城市卫队第一军械库，平时不带回家；另有几十辆市政卡车、救护车和消防车可在动员时调用，以及瓦罗纳射击场。
+      en: Rifles and light machine guns kept in the City Guard's First Armoury and never taken home in peacetime; some dozens of municipal lorries, ambulances and fire engines that can be called on in a mobilisation; and the Varona shooting range.
+    notes:
+      zh: "城市卫队起源于 2017 年大分裂：联合共和国撤走驻军后，三大商会和各街区自发组织志愿市民，与海军陆战队一起守住了港口和仓库，商人们随后宣布建立共和国。卫队至今仍由志愿市民组成，按十二个街区和航运、贸易、银行家三个商会编成十五个连，每年集训两周，由陆战队教官主持。卫队不设军衔，只有队长、连队长、旗手和十人长这些按职务称呼的职衔；连队长由本连队员选举，队长按传统由大议会从退役海军军官中任命。平时卫队只有总部的五百多名常设人员，负责军械库、射击场和港区巡逻；遇到风暴、火灾和动员时，各连按街区集合。每年海神节和赛船节，卫队是游行队伍里最长的一段。"
+      en: "The City Guard began in the Sundering of 2017: when the United Republic withdrew its garrison, the three great chambers and the neighbourhoods raised citizen volunteers who held the port and the warehouses together with the marines, and the merchants then proclaimed the Republic. The Guard is still made up of citizen volunteers, in fifteen companies, one for each of the twelve quarters and one each for the Shipping, Trade and Bankers' chambers; they train two weeks a year under marine instructors. It has no military ranks, only civic titles of office such as captain, company captain, standard-bearer and leader of ten; company captains are elected by their companies, and the Captain of the Guard is by tradition appointed by the Great Council from among retired naval officers. In ordinary times only the five hundred or so permanent staff at headquarters are on duty, keeping the armoury, the range and the harbour patrols; in storms, fires and mobilisations the companies muster by quarter. At every Sea Festival and Regatta the Guard is the longest part of the procession."
+
+  - id: mil_zz8e7a
+    state: div_hxyyfe
+    parent: mil_cyda5e
+    type: militia
+    names: {zh: 城市卫队船厂连, en: "Shipyard Company, City Guard"}
+    aliases: {zh: [城市卫队船厂志愿连, 船厂志愿连], en: [Shipyard Volunteer Company]}
+    founded: "2017.08"
+    hq: poi_t4ezp5
+    garrisons: [poi_t4ezp5]
+    strength: 480
+    commander:
+      title: {zh: 连队长, en: Company Captain}
+      name: {zh: 祖维纳·赛义夫, en: Zuwena Seif}
+    motto: {zh: "钢板挡得住", en: "Steel plate will hold"}
+    titles:
+      - {zh: "第一连（全卫队游行时走在最前面，因为 2017 年它最先集合）", en: "The First Company (it leads every Guard procession, having been first to muster in 2017)"}
+    honours:
+      - {zh: "城市卫队奖章（集体授予，2018，全连当年守港的二百零六名队员）", en: "City Guard Medal (conferred on the company, 2018, for the 206 members who held the port that year)"}
+    equipment:
+      zh: 步枪、轻机枪和两挺重机枪，平时存放在第一军械库；船厂的龙门吊、焊机和钢板是它最有名的「装备」。
+      en: Rifles, light machine guns and two heavy machine guns, kept in the First Armoury; the shipyard's gantry cranes, welding sets and steel plate are its most famous 'equipment'.
+    notes:
+      zh: "船厂连由瓦罗纳船厂的工人组成，2017 年八月联合共和国驻军撤走的那一夜，船厂的焊工和吊车司机最先拿起枪，用龙门吊把集装箱和钢板吊到老港的路口堵成街垒，这就是「钢板挡得住」的由来。它是卫队十五个连里最大的一个，也是唯一由工人而不是商人发起的连，海员工党和航运商会都把它当作自己的传统，反对党领袖[[per_qxarv0]]当年就是连里的焊工。连里的队员大多是船厂的焊工、电工和吊车司机，集训时常常顺手把卫队的旧卡车修好。连队长由全连选举，现任连队长[[per_rs8yk0]]是船厂的龙门吊组长。"
+      en: "The Shipyard Company is made up of the workers of the Varona shipyard. On the night in August 2017 when the United Republic's garrison left, the shipyard's welders and crane drivers were the first to take up arms, swinging containers and steel plate onto the old harbour's crossroads with the gantry cranes to make barricades, which is where 'steel plate will hold' comes from. It is the largest of the Guard's fifteen companies and the only one raised by workers rather than merchants, and both the Seafarers' Labour Party and the Shipping Chamber claim it as part of their tradition; the leader of the opposition, [[per_qxarv0]], was one of its welders that year. Most of its members are shipyard welders, electricians and crane drivers, who tend to fix the Guard's old lorries during training. Its captain is elected by the whole company; the present one, [[per_rs8yk0]], is foreman of the shipyard's gantry cranes."

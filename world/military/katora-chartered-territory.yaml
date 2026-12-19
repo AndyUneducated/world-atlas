@@ -1,0 +1,195 @@
+# Armed forces (M229): Katora Chartered Territory (div_3zzzry). The Katora Security Group is both the company that owns
+# the territory and its only armed force: about 4,500 contracted employees and contractors on the active roster and
+# some 3,000 former employees on the reserve roster, in four departments (Land Operations, Special Operations, Aviation,
+# Maritime Security). Organisation as in docs/people-research.md: operations group → department → task group → squad,
+# task groups numbered by contract ("TF-31"). Ranks are company grades (contractor grades one to four, senior
+# contractor, squad leader, operations manager …), with the military rank each officer held before signing written in
+# the career; aircrew have a grade ladder of their own. The Maritime Security Department was the Maritime Operations
+# Department of the existing careers until 2041. Honours: the company's own medals, given freely.
+forces:
+  - id: mil_qjwyc0
+    state: div_3zzzry
+    type: armed_forces
+    names: {zh: 卡托拉安全集团, en: Katora Security Group, art-x-ranova: "Vondrona Fiarovana Katora"}
+    aliases: {zh: [卡托拉作战集团, 作战承包商, 卡托拉安全集团作战集团], en: [Katora Operations Group, Combat Contractors]}
+    founded: "2018.03"
+    hq: bld_j1zd5h
+    garrisons: [poi_y0pgca, poi_705c0s]
+    strength: 4500
+    commander:
+      title: {zh: 作战总监, en: Director of Operations}
+      name: {zh: 塔图·坦布韦, en: Tatu Tambwe}
+    offices:
+      - title: {zh: 董事长兼总督（特许状规定的最高统帅）, en: Chairman and Governor (supreme commander under the charter)}
+        name: {zh: 拉法·马蒂, en: Rafa Maty}
+      - title: {zh: 安全运营部高级副总裁, en: "Senior Vice-President, Security Operations Division"}
+        name: {zh: 利瓦·安德里亚钦巴, en: Liva Andriatsimba}
+      - title: {zh: 风险情报部情报总监, en: "Director of Intelligence, Risk Intelligence Unit"}
+        name: {zh: 齐奥里·拉扎纳科托, en: Tsiory Razanakoto}
+    motto: {zh: "按约交付", en: "Delivered as contracted"}
+    honours:
+      - {zh: "董事长嘉奖（集团集体嘉奖，2043，公司成立二十五周年阅兵）", en: "Chairman's Commendation (group citation, 2043, the parade for the company's twenty-fifth anniversary)"}
+    ranks:
+      - {zh: 一级承包商, en: Grade-One Contractor (private)}
+      - {zh: 二级承包商, en: Grade-Two Contractor (lance corporal)}
+      - {zh: 三级承包商, en: Grade-Three Contractor (corporal)}
+      - {zh: 四级承包商, en: Grade-Four Contractor (sergeant)}
+      - {zh: 高级承包商, en: Senior Contractor (staff sergeant)}
+      - {zh: 小队长, en: Squad Leader (lieutenant)}
+      - {zh: 作战经理, en: Operations Manager (captain to major)}
+      - {zh: 高级作战经理, en: Senior Operations Manager (lieutenant colonel)}
+      - {zh: 部门总经理, en: Department General Manager (colonel)}
+      - {zh: 副作战总监, en: Deputy Director of Operations (brigadier)}
+      - {zh: 作战总监, en: Director of Operations (major general)}
+    uniform:
+      zh: 黑色战术服，左胸一枚小小的橙色六边形徽标，没有国徽和军衔章，职级写在胸前的魔术贴名牌上（如「OM-2」）；总部的管理人员穿不打领带的深色西装，别同样的橙色六边形徽标。阅兵时戴黑色贝雷帽，帽徽也是橙色六边形。
+      en: Black tactical dress with a small orange hexagon on the left breast and no national crest or rank insignia; the company grade is printed on a hook-and-loop name tape on the chest (e.g. "OM-2"). Headquarters staff wear dark suits without ties and the same orange hexagon pin. On parade, a black beret with an orange hexagon badge.
+      prompt: "black tactical gear with a small orange hexagon emblem on the chest, a hook-and-loop name tape with a grade code, no national insignia, a black beret with an orange hexagon badge, a hangar and runway behind"
+    equipment:
+      zh: 武装直升机和运输直升机、轻型攻击机、侦察和攻击无人机、远程雷达站、快艇和近海护卫艇，装甲越野车和城市作战训练村；人均装备全岛最精良。
+      en: Helicopter gunships and transport helicopters, light attack aircraft, reconnaissance and strike drones, a long-range radar station, fast boats and offshore escort craft, armoured off-road vehicles and an urban-combat training village; the best equipment per head on the island.
+    notes:
+      zh: "卡托拉安全集团既是拥有特许领的公司，也是特许领唯一的武装力量：2018 年 3 月由[[per_jdg12c]]和十一名退役军官在买下的联合共和国海军基地上创办，向本岛各国出售安保、培训和作战服务。现役约四千五百人，全是年满十八岁的签约雇员和承包商，来自全岛和岛外几十个国家，合同期满的前雇员编入约三千人的预备名册，一纸通知就可以召回。作战人员不按军衔而按公司职级编排，作战总监[[per_31gdgk]]指挥全部在役人员，向安全运营部高级副总裁[[per_2kgj12]]负责，董事长兼总督按特许状是最高统帅。集团下设陆上作战部、特种作战部、航空部和海上安保部，在外的部队按合同编成任务组，番号就是合同编号。国际组织多次指责它的雇员在南方战争和西岸战争中侵犯人权，集团拒绝接受任何外国法院的管辖，按与客户国家签订的协议把被控的雇员解约后移交。每年公司成立纪念日，全集团在航空站阅兵并举行空中表演。"
+      en: "The Katora Security Group is both the company that owns the territory and its only armed force. It was founded in March 2018 by [[per_jdg12c]] and eleven other retired officers on the United Republic naval base they had bought, to sell security, training and combat services to the states of the main island. Its active roster of about 4,500 is made up entirely of contracted employees and contractors aged eighteen or over, from all over the island and dozens of countries beyond it; former employees whose contracts end go onto a reserve roster of about 3,000 and can be recalled by a single notice. Its fighters are graded not by military rank but by company grade; the Director of Operations, [[per_31gdgk]], commands all active personnel and reports to the Senior Vice-President for Security Operations, [[per_2kgj12]], and under the charter the Chairman and Governor is supreme commander. The group has four departments, Land Operations, Special Operations, Aviation and Maritime Security, and its units abroad are formed into task groups numbered after their contracts. International organisations have repeatedly accused its employees of human-rights abuses in the Southern War and the West Coast War; the group accepts the jurisdiction of no foreign court and, under its agreements with client states, terminates the contracts of accused employees and hands them over. Every year on the company's founding day the whole group parades at the air station, with an air display."
+
+  - id: mil_cpt7yz
+    state: div_3zzzry
+    parent: mil_qjwyc0
+    type: service
+    names: {zh: 陆上作战部, en: Land Operations Department}
+    aliases: {zh: [卡托拉陆上作战部, 作战集团陆上作战部], en: [Katora Land Operations Department]}
+    founded: "2018.03"
+    hq: poi_tffs1r
+    garrisons: [poi_tffs1r, poi_m3tfkf, poi_w4anns, poi_y0pgca]
+    strength: 2000
+    commander:
+      title: {zh: 陆上作战部总经理, en: "General Manager, Land Operations"}
+      name: {zh: 奥马里·基班加, en: Omari Kibanga}
+    offices:
+      - title: {zh: 首席承包商, en: Chief Contractor}
+        name: {zh: 巴拉卡·姆塔维, en: Baraka Mtawe}
+    motto: {zh: "客户的边界就是我们的前线", en: "The client's border is our front line"}
+    honours:
+      - {zh: "作战部署章（全部集体佩戴，2019 年起每份作战合同加刻一道编号条）", en: "Operational Deployment Badge (worn by the whole department; a numbered bar for every combat contract since 2019)"}
+    equipment:
+      zh: 第一步兵旅的三个步兵营（营区常驻约一千五百人），装甲越野车、轻型迫击炮、反无人机系统；城市作战训练村和综合训练场为客户部队办训练班。
+      en: The three infantry battalions of the 1st Infantry Brigade (about 1,500 at the camp at any time), armoured off-road vehicles, light mortars and counter-drone systems; the urban-combat training village and the combined training ground run courses for client forces.
+    notes:
+      zh: "陆上作战部是集团最大的部门，常驻[[poi_tffs1r]]的第一步兵旅是它的预备力量，其余人员编成任务组派往客户国家，最大的是驻萨希利亚的任务组 TF-31。它的生意有三类：油气设施、矿山和车队的保安合同，为客户部队开设射击、车队护卫和城市作战的训练班，以及南方战争中同时与多方签订的作战合同；集团的规矩是同一场战争里两边的任务组不得相距五十公里以内。[[per_2kgj12]]和[[per_31gdgk]]都是从这个部门的小队长做起的。"
+      en: "The Land Operations Department is the group's largest. The 1st Infantry Brigade at the [[poi_tffs1r]] is its reserve, and the rest of its people are formed into task groups and sent to client states, the largest of them Task Group TF-31 in Sahiliya. Its business is of three kinds: security contracts for oil and gas installations, mines and convoys; courses in marksmanship, convoy protection and urban combat for client forces; and the combat contracts held with several sides at once in the Southern War, where the group's rule is that no two of its task groups on opposite sides may be within fifty kilometres of each other. Both [[per_2kgj12]] and [[per_31gdgk]] started as squad leaders in this department."
+
+  - id: mil_9my8w1
+    state: div_3zzzry
+    parent: mil_cpt7yz
+    type: command
+    names: {zh: 任务组 TF-31（萨希利亚油气保安合同）, en: Task Group TF-31 (Sahiliya oil and gas security contract)}
+    aliases: {zh: [陆上作战部任务组 TF-31（萨希利亚油气保安合同）, 任务组 TF-31], en: [Task Group TF-31]}
+    founded: "2026.05"
+    hq: poi_tffs1r
+    strength: 420
+    commander:
+      title: {zh: 作战经理, en: Operations Manager}
+      name: {zh: 宋立勤, en: Song Liqin}
+    motto: {zh: "管线不断，合同不断", en: "While the pipeline flows, so does the contract"}
+    honours:
+      - {zh: "董事长嘉奖（任务组集体嘉奖，2033，西岸战争中输油管线零中断）", en: "Chairman's Commendation (task group citation, 2033, no break in the pipeline through the West Coast War)"}
+      - {zh: "使命必达勋章（全体小队长集体授予，2046，合同第四次续签）", en: "Mission Assured Medal (conferred on all its squad leaders, 2046, on the contract's fourth renewal)"}
+    equipment:
+      zh: 四个保安小队和一个快速反应小队，装甲越野车二十余辆，小型侦察无人机，管线监控站的雷达和热成像设备。
+      en: Four security squads and a quick-reaction squad, twenty-odd armoured off-road vehicles, small reconnaissance drones and the radar and thermal cameras of the pipeline monitoring stations.
+    notes:
+      zh: "任务组 TF-31 是集团历史最长的一份合同：2026 年起为萨希利亚守卫西海岸的油气设施和输油管线，后勤和轮换都从[[poi_tffs1r]]出发，人员每四个月换一次班。西岸战争期间它负责管线的护卫，萨希利亚政府至今每三年续签一次。[[per_2kgj12]]、[[per_31gdgk]]和现任作战经理[[per_mwagsp]]都在这里当过小队长，集团里的人把它叫作「作战总监的摇篮」。人权组织记录过它的保安在管线沿线驱赶渔村居民。"
+      en: "Task Group TF-31 is the group's longest-running contract: since 2026 it has guarded the oil and gas installations and pipelines of Sahiliya's west coast, with its logistics and rotations run from the [[poi_tffs1r]] and its people changing every four months. During the West Coast War it guarded the pipelines, and the Sahiliyan government still renews the contract every three years. [[per_2kgj12]], [[per_31gdgk]] and its present operations manager, [[per_mwagsp]], all served in it as squad leaders, and in the group it is called 'the cradle of directors of operations'. Human-rights groups have documented its guards driving fishing villagers away from the pipeline route."
+
+  - id: mil_42tb6v
+    state: div_3zzzry
+    parent: mil_qjwyc0
+    type: special
+    names: {zh: 特种作战部, en: Special Operations Department}
+    aliases: {zh: [卡托拉特种作战部], en: [Katora Special Operations Department]}
+    founded: "2021.06"
+    hq: poi_m3tfkf
+    garrisons: [poi_m3tfkf]
+    strength: 250
+    commander:
+      title: {zh: 特种作战部总经理, en: "General Manager, Special Operations"}
+      name: {zh: 德拉·拉扎菲马哈特拉, en: Dera Razafimahatratra}
+    motto: {zh: "没有人知道我们来过", en: "No one knows we were there"}
+    titles:
+      - {zh: "游隼（集团内部的称呼，取自游隼勋章）", en: "The Peregrines (as the group calls them, after the Peregrine Medal)"}
+    honours:
+      - {zh: "游隼勋章（集体授予，2034，南方战争中救出被围的客户车队）", en: "Peregrine Medal (conferred on the department, 2034, for rescuing a besieged client convoy in the Southern War)"}
+    uniform:
+      zh: 灰绿色迷彩作战服，不戴任何徽标，连橙色六边形也不戴；在岛上时穿黑色战术服和灰色贝雷帽。
+      en: Grey-green camouflage combat dress with no insignia at all, not even the orange hexagon; on the island, black tactical dress and a grey beret.
+      prompt: "grey-green camouflage combat dress with no insignia, a grey beret, night-vision mount on a helmet held under the arm, an overcast training range behind"
+    equipment:
+      zh: 六个特种作战小队，夜视和通信器材、消音武器、伞降和潜水装备，与航空部共用两架专门改装的运输直升机。
+      en: Six special operations squads with night-vision and communications equipment, suppressed weapons and parachute and diving gear, sharing two specially converted transport helicopters with the Aviation Department.
+    notes:
+      zh: "特种作战部只有约两百五十人，多是各国特种部队和伞兵部队的老兵，按合同执行人质营救、要人护卫、渗透侦察和突袭，平时驻[[poi_m3tfkf]]，为客户的特种部队办训练班。它的合同大多不公开，连集团年报里也只写合同编号。2034 年南方战争中，它的两个小队乘直升机救出了被围的客户车队，全部门因此获得游隼勋章，集团里从此叫他们「游隼」。国际组织怀疑它参与了南方战争中几次没有人认领的暗杀，集团不予置评。"
+      en: "The Special Operations Department has only about 250 people, most of them veterans of other countries' special forces and parachute units. Under contract they carry out hostage rescues, close protection of important persons, covert reconnaissance and raids; at home they are based at the [[poi_m3tfkf]], where they train clients' special forces. Most of their contracts are never made public, and even the group's annual report gives only their numbers. In 2034, in the Southern War, two of its squads flew in by helicopter and brought out a besieged client convoy; the whole department received the Peregrine Medal, and the group has called them the Peregrines ever since. International organisations suspect it of several unclaimed assassinations in the Southern War; the group makes no comment."
+
+  - id: mil_0j4fwy
+    state: div_3zzzry
+    parent: mil_qjwyc0
+    type: service
+    names: {zh: 航空部, en: Aviation Department}
+    aliases: {zh: [卡托拉航空部, 卡托拉安全集团航空部], en: [Katora Aviation Department, Aviation Division]}
+    founded: "2018.09"
+    hq: poi_41dxw1
+    garrisons: [poi_41dxw1, poi_3m82rz, poi_705c0s, poi_7wfa12]
+    strength: 1500
+    commander:
+      title: {zh: 航空部总经理, en: "General Manager, Aviation"}
+      name: {zh: 钟启航, en: Zhong Qihang}
+    offices:
+      - title: {zh: 首席飞行员, en: Chief Pilot}
+        name: {zh: 尼娅·兰德里亚, en: Nia Randria}
+    motto: {zh: "合同到哪里，我们飞到哪里", en: "We fly wherever the contract goes"}
+    honours:
+      - {zh: "特许状日服务章（集体授予，2041，特许状二十周年空中表演）", en: "Charter Day Service Pin (conferred on the department, 2041, for the air display on the charter's twentieth anniversary)"}
+    ranks:
+      - {zh: 机组员, en: Aircrew Member}
+      - {zh: 副驾驶, en: First Officer}
+      - {zh: 机长, en: Captain (aircraft commander)}
+      - {zh: 高级机长, en: Senior Captain}
+      - {zh: 飞行队长, en: Flight Leader}
+      - {zh: 航空队长, en: Wing Leader}
+    uniform:
+      zh: 黑色飞行服，左胸橙色六边形，右臂是所属航空队的臂章（第一航空队是一只橙色游隼）；地勤穿黑色工装和橙色反光背心。
+      en: A black flight suit with the orange hexagon on the left breast and the wing patch on the right sleeve (an orange peregrine for the 1st Air Wing); ground crew wear black overalls and orange high-visibility vests.
+      prompt: "a black flight suit with a small orange hexagon emblem on the chest and an orange falcon patch on the sleeve, a flight helmet under the arm, helicopters on an apron behind"
+    equipment:
+      zh: 第一航空队的八架运输机、十二架轻型攻击机和几架教练机，直升机中队的八架武装直升机和六架运输直升机，第一无人机大队的约十二架侦察无人机和几架攻击无人机，第一雷达站的远程警戒雷达和低空补盲雷达，训练中心的六台飞行模拟器。
+      en: The 1st Air Wing's eight transports, twelve light attack aircraft and a few trainers; the helicopter squadron's eight gunships and six transport helicopters; the 1st Drone Group's twelve or so reconnaissance drones and a few strike drones; the long-range surveillance radar and low-altitude gap-filler of the 1st Radar Station; and the six flight simulators of the training centre.
+    notes:
+      zh: "航空部以[[poi_41dxw1]]为基地，第一航空队的运输机和轻型攻击机、直升机中队、[[poi_3m82rz]]的第一无人机大队、[[poi_705c0s]]和[[poi_7wfa12]]都归它管。它的飞机按合同出租，连同机组、地勤和燃料一起报价，在南方战争中为多方执行过运输、火力支援和侦察任务。每年公司成立纪念日的空中表演由它组织，压轴是三架武装直升机拖着橙色烟带低空飞过总部大厦。飞行员和机组的职级另成一套，从机组员到航空队长。"
+      en: "The Aviation Department is based at the [[poi_41dxw1]] and runs the 1st Air Wing's transports and light attack aircraft, the helicopter squadron, the 1st Drone Group at the [[poi_3m82rz]], the [[poi_705c0s]] and the [[poi_7wfa12]]. Its aircraft are hired out under contract, priced together with their aircrew, ground crew and fuel, and in the Southern War they flew transport, fire-support and reconnaissance missions for several sides. It stages the air display on the company's founding day, which ends with three gunships trailing orange smoke low over the headquarters tower. Aircrew have a ladder of grades of their own, from aircrew member to wing leader."
+
+  - id: mil_g4n5ba
+    state: div_3zzzry
+    parent: mil_qjwyc0
+    type: coast_guard
+    names: {zh: 海上安保部, en: Maritime Security Department}
+    aliases: {zh: [卡托拉海上安保部, 卡托拉海上作战部], en: [Katora Maritime Security Department, Maritime Security Division, Katora Maritime Operations Department]}
+    founded: "2019.02"
+    hq: poi_pbqnct
+    garrisons: [poi_pbqnct]
+    strength: 600
+    commander:
+      title: {zh: 海上安保部总经理, en: "General Manager, Maritime Security"}
+      name: {zh: 米亚里·拉贝阿里索阿, en: Miary Rabearisoa}
+    motto: {zh: "我们的海，客户的船", en: "Our sea, our clients' ships"}
+    honours:
+      - {zh: "使命必达勋章（集体授予，2027，南方战争中护送补给船队无一损失）", en: "Mission Assured Medal (conferred on the department, 2027, for escorting the supply convoys of the Southern War without loss)"}
+    uniform:
+      zh: 深灰色海上作业服和救生背心，左胸橙色六边形，黑色棒球帽；护航任务组在船上穿黑色战术服。
+      en: Dark grey sea-going working dress and a life vest, the orange hexagon on the left breast and a black baseball cap; escort task groups wear black tactical dress on board.
+      prompt: "a dark grey sea-going working uniform with a small orange hexagon emblem on the chest, a black baseball cap, a fast patrol boat and a harbour behind"
+    equipment:
+      zh: 卡托拉巡逻队的八艘巡逻快艇和一艘海上搜救船，护航任务组的三艘护航艇，船上配重机枪和小型无人机。
+      en: The Katora Patrol's eight fast patrol boats and search-and-rescue vessel, and the escort task groups' three escort craft, armed with heavy machine guns and carrying small drones.
+    notes:
+      zh: "海上安保部 2019 年作为海上作战部成立，2041 年改用现名，并入领海巡逻后兼管特许领的海岸警卫：卡托拉巡逻队从[[poi_pbqnct]]出发巡逻领海、渔场和航道，缉私和海上搜救，与努西拉在渔场划界上的争执常常就是两边巡逻艇的对峙。它的另一半人员编成护航任务组，为萨希利亚和努西拉近海的油气平台和补给船护航，南方战争中护送过多方的补给船。现任首席运营官[[per_kqhcv0]]和作战总监[[per_31gdgk]]都在这里带过任务组。"
+      en: "The Maritime Security Department was set up in 2019 as the Maritime Operations Department and took its present name in 2041, when territorial-waters patrol was added and it became the territory's coast guard as well: the Katora Patrol sails from the [[poi_pbqnct]] to patrol the territorial sea, the fishing grounds and the sea lanes, hunt smugglers and rescue fishers, and the fisheries boundary dispute with Nusira often comes down to a stand-off between the two sides' patrol boats. The other half of its people are formed into escort task groups for the oil and gas platforms and supply ships off Sahiliya and Nusira, and in the Southern War it escorted supply ships for several sides. The present Chief Operating Officer, [[per_kqhcv0]], and the Director of Operations, [[per_31gdgk]], both led task groups here."

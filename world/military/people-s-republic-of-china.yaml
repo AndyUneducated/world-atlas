@@ -1,0 +1,888 @@
+# Armed forces (M229): People's Republic of China (country:CN). The real institutions and unit names of the People's
+# Liberation Army and the People's Armed Police are kept (services, theatre commands, group armies, fleets, the Beijing
+# Garrison, the Xinjiang Military District, the Airborne Corps, the Armed Police corps and the China Coast Guard); every
+# person is fictional. Mainland China has no shape on the map, so mainland forces take the state itself as their
+# headquarters and draw no defence zone. China's four territories (North Viking Island, the Viking Islands, the Arctic
+# Ocean Territory and the Everlong Summer Islands) form a sixth theatre, the Territories Theatre Command (formed 2016 with
+# the other five, from the old territorial military districts), with a garrison in each territory and the Everlong
+# Summer Fleet at Vahira; the Deep Space Force's Maslin Mountain command sits under its own service. The People's Liberation
+# Army is commanded by the Central Military Commission, whose chairman is the President; the card names its senior
+# uniformed vice-chairman as commander, since the chairman holds no rank. Group armies and fleets are listed directly
+# under their theatres (the theatre army and navy headquarters between them are not separate cards). Honours: pomp low,
+# collective First-Class Merits only.
+forces:
+  - id: mil_hr1nrb
+    state: "country:CN"
+    type: armed_forces
+    names: {zh: 中国人民解放军, en: People's Liberation Army}
+    aliases: {en: [Chinese People's Liberation Army]}
+    founded: "1927.08"
+    hq: "country:CN"
+    strength: 2000000
+    commander:
+      title: {zh: 中央军事委员会副主席, en: Vice-Chairman of the Central Military Commission}
+      name: {zh: 尤海白, en: You Haibai}
+    offices:
+      - title: {zh: 中央军事委员会主席, en: Chairman of the Central Military Commission}
+        name: {zh: 钟启明, en: Zhong Qiming}
+      - title: {zh: 中央军委联合参谋部参谋长, en: Chief of the Joint Staff}
+        name: {zh: 钱素云, en: Qian Suyun}
+      - title: {zh: 中央军委政治工作部主任, en: Director of the Political Work Department}
+        name: {zh: 温启贤, en: Wen Qixian}
+    motto: {zh: "听党指挥、能打胜仗、作风优良", en: "Obey the Party's command, be able to fight and win, maintain fine conduct"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: First Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 大校, en: Senior Colonel}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: 松枝绿常服，大檐帽正中是红五星和金色「八一」字样的帽徽，肩章缀金星和枝叶，左胸勋表，右胸胸标和姓名牌；各军种在这套底色上用自己的颜色、领花和臂章区分，夏季换短袖衬衣，礼仪场合加金色绶带。
+      en: A pine-green service uniform; the peaked cap carries the red star with the gold characters for 'August 1', the shoulder boards carry gold stars and sprays of leaves, with ribbon bars on the left breast and a badge and name tag on the right; each service marks itself on this base with its own colours, collar badges and sleeve patch, with short-sleeved shirts in summer and gold aiguillettes on ceremonial occasions.
+      prompt: "an olive pine-green PLA service uniform, a peaked cap with a red star and gold 'August 1' cap badge, shoulder boards with gold stars, ribbon bars on the left breast"
+    equipment:
+      zh: 陆基、海基和空基三位一体的核力量，三艘核动力与常规动力航空母舰编成的三个航母编队，隐身战斗机和远程轰炸机，可重复使用的空天飞机，陆基中远程导弹，太空监视和反导拦截网络，以及数以万计的无人机和无人舰艇。
+      en: A nuclear triad on land, at sea and in the air; three carrier groups built around nuclear and conventionally powered carriers; stealth fighters and long-range bombers; reusable spaceplanes; land-based intermediate and long-range missiles; a space surveillance and missile-defence network; and tens of thousands of drones and unmanned vessels.
+    notes:
+      zh: "中国人民解放军诞生于 1927 年 8 月 1 日的南昌起义，是中国共产党领导的人民军队，由中共中央军事委员会和国家中央军事委员会统一领导和指挥，两个军委实际是一套班子，主席由国家主席[[per_zmjnjf]]兼任。军委下设陆军、海军、空军、火箭军、深空太空军、网络空间部队和联勤保障部队等军种和部队，作战指挥按东部、南部、西部、北部、中部和领地六个战区展开：「军委管总、战区主战、军种主建」。现役约二百万人，以志愿兵为主，义务兵服役两年。2016 年起它在中国的四块领地设立领地战区，马斯林山是全军最大的航天与寒区训练基地。在拉诺瓦岛，解放军不驻一兵一卒，只在使馆派驻武官。"
+      en: "The People's Liberation Army was born in the Nanchang Uprising of 1 August 1927 and is the people's army led by the Communist Party of China, under the unified leadership and command of the Party's and the State's Central Military Commissions, which are in practice one body chaired by the President, [[per_zmjnjf]]. Under the Commission are the Ground Force, Navy, Air Force, Rocket Force, Deep Space Force, Cyberspace Force and Joint Logistic Support Force, while operations are commanded through six theatres, Eastern, Southern, Western, Northern, Central and the Territories: 'the Commission runs the whole, the theatres fight, the services build'. It has about two million regulars, mostly volunteers, with conscripts serving two years. Since 2016 it has kept a Territories Theatre in China's four territories, and Maslin Mountain is its largest space and cold-weather training base. On Ranova it keeps not a single soldier, only defence attachés at its embassy."
+
+  # ── Services ──
+  - id: mil_n0wcyh
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: service
+    names: {zh: 中国人民解放军陆军, en: PLA Ground Force}
+    aliases: {zh: [解放军陆军], en: [People's Liberation Army Ground Force]}
+    founded: "2015.12"
+    hq: "country:CN"
+    strength: 960000
+    commander:
+      title: {zh: 陆军司令员, en: Commander of the Ground Force}
+      name: {zh: 韩振岳, en: Han Zhenyue}
+    offices:
+      - title: {zh: 陆军政治委员, en: Political Commissar of the Ground Force}
+        name: {zh: 郑国梁, en: Zheng Guoliang}
+    motto: {zh: "陆上无敌，寸土不让", en: "Unbeaten on land, not an inch given"}
+    uniform:
+      zh: 松枝绿常服，左臂陆军臂章（红五星、钢剑和麦穗），领花为金色五星和剑；野战时穿星空迷彩作训服和凯夫拉头盔，寒区部队配白色雪地罩衣。
+      en: The pine-green service uniform with the Ground Force sleeve patch (a red star, a sword and ears of wheat) and gold star-and-sword collar badges; in the field, 'starry sky' digital camouflage and a Kevlar helmet, with white snow smocks for cold-weather units.
+      prompt: "a pine-green PLA Ground Force service uniform with a red star and sword sleeve patch, gold collar badges, a peaked cap with a red star badge, shoulder boards with gold stars, ribbon bars"
+    equipment:
+      zh: 十三个集团军共八十多个合成旅，重型、中型、轻型合成营，主战坦克和轮式突击车、远程火箭炮、陆航直升机旅、地面无人战车和巡飞弹，以及新疆、西藏两个军区的高原部队。
+      en: Thirteen group armies with more than eighty combined-arms brigades of heavy, medium and light battalions; main battle tanks and wheeled assault guns, long-range rocket artillery, army aviation helicopter brigades, unmanned ground vehicles and loitering munitions, and the high-altitude troops of the Xinjiang and Tibet military districts.
+    notes:
+      zh: "陆军领导机构 2015 年底成立，此前陆军没有单独的司令部，由总部直接管理。它「主建」不「主战」：负责部队的组建、训练和装备，作战时各集团军归战区指挥。2017 年改革把原来的十八个集团军压成十三个，番号从第 71 到第 83，师改旅、团改营，合成旅成为基本作战单位。新疆军区和西藏军区由陆军直接领导，驻领地的陆军部队在马斯林山雪谷营区轮训寒区作战。"
+      en: "The Ground Force's own leading organ was set up at the end of 2015; before that the army had no headquarters of its own and was run directly by the general departments. It 'builds' rather than 'fights': it raises, trains and equips the troops, and in war the group armies answer to the theatres. The 2017 reform cut the eighteen group armies to thirteen, numbered 71 to 83, turned divisions into brigades and regiments into battalions, and made the combined-arms brigade the basic fighting unit. The Xinjiang and Tibet military districts are led directly by the Ground Force, and army units in the territories rotate through the Snow Valley Garrison at Maslin Mountain for cold-weather training."
+
+  - id: mil_bxqdb4
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: service
+    names: {zh: 中国人民解放军海军, en: PLA Navy}
+    aliases: {zh: [解放军海军], en: [People's Liberation Army Navy]}
+    founded: "1949.04"
+    hq: "country:CN"
+    strength: 300000
+    commander:
+      title: {zh: 海军司令员, en: Commander of the Navy}
+      name: {zh: 葛远帆, en: Ge Yuanfan}
+    offices:
+      - title: {zh: 海军政治委员, en: Political Commissar of the Navy}
+        name: {zh: 柴定邦, en: Chai Dingbang}
+    motto: {zh: "海洋强国，舰行万里", en: "A maritime power; our ships sail ten thousand li"}
+    ranks:
+      - {zh: 海军少尉, en: Ensign}
+      - {zh: 海军中尉, en: Lieutenant Junior Grade}
+      - {zh: 海军上尉, en: Lieutenant}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander}
+      - {zh: 海军上校, en: Captain}
+      - {zh: 海军大校, en: Senior Captain}
+      - {zh: 海军少将, en: Rear Admiral}
+      - {zh: 海军中将, en: Vice Admiral}
+      - {zh: 海军上将, en: Admiral}
+    uniform:
+      zh: 冬季藏青色常服、夏季白色常服，大檐帽帽徽在八一五星外加一圈金锚和麦穗，肩章底色为藏青，领花是金锚；舰上穿海洋迷彩作训服，水兵戴飘带帽。
+      en: Dark navy-blue service dress in winter and white in summer; the cap badge sets the August 1 star within a gold anchor and wheat ears, the shoulder boards are navy blue and the collar badges gold anchors; at sea, ocean-camouflage working dress, with ribboned caps for sailors.
+      prompt: "a dark navy-blue PLA Navy officer's service uniform with navy shoulder boards bearing gold stars, gold anchor collar badges, a white-topped peaked cap with a gold anchor and red star badge, ribbon bars"
+    equipment:
+      zh: 三艘航空母舰和配套的舰载机师，五十多艘驱逐舰、六十多艘护卫舰，十余艘弹道导弹核潜艇和攻击型核潜艇，常规潜艇和大型两栖攻击舰，海军陆战队，以及成规模的无人舰艇支队。
+      en: Three aircraft carriers and their carrier air divisions, more than fifty destroyers and sixty frigates, a dozen and more ballistic-missile and attack nuclear submarines, conventional submarines and large amphibious assault ships, the Marine Corps, and whole flotillas of unmanned vessels.
+    notes:
+      zh: "海军 1949 年 4 月在江苏泰州白马庙成立，2016 年起北海、东海、南海三个舰队分别改为北部、东部、南部战区海军，但官兵仍习惯叫老名字。2040 年代它组建了三个常态化的航母编队，远海训练从一年一两次变成每月都有。长夏舰队以瓦希拉群岛为基地，是海军在热带大洋上唯一的舰队，归领地战区指挥。海军司令员[[per_j11s5f]]任内主持了多航母编队的组建，2047 年升任中央军委副主席后由海军司令员接任。"
+      en: "The Navy was founded in April 1949 at Baimamiao in Taizhou, Jiangsu. In 2016 its North Sea, East Sea and South Sea Fleets became the Northern, Eastern and Southern Theatre Navies, though sailors still use the old names. In the 2040s it formed three standing carrier groups, and far-seas training went from once or twice a year to every month. The Everlong Summer Fleet, based on the Vahira Islands, is the Navy's only fleet on the tropical ocean and answers to the Territories Theatre. [[per_j11s5f]] oversaw the forming of the carrier groups as Commander of the Navy and handed over to the present commander on becoming Vice-Chairman of the Central Military Commission in 2047."
+
+  - id: mil_f7tszv
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: service
+    names: {zh: 中国人民解放军空军, en: PLA Air Force}
+    aliases: {zh: [解放军空军], en: [People's Liberation Army Air Force]}
+    founded: "1949.11"
+    hq: "country:CN"
+    strength: 400000
+    commander:
+      title: {zh: 空军司令员, en: Commander of the Air Force}
+      name: {zh: 申晓岚, en: Shen Xiaolan}
+    offices:
+      - title: {zh: 空军政治委员, en: Political Commissar of the Air Force}
+        name: {zh: 鲁汉生, en: Lu Hansheng}
+    motto: {zh: "空天一体，攻防兼备", en: "Air and space as one, ready to strike and to defend"}
+    uniform:
+      zh: 深蓝灰色常服，帽徽为八一五星加银色双翼，领花是金色翅膀和五星，飞行员左胸佩飞行等级章；飞行时穿橄榄色抗荷服和头盔。
+      en: A deep blue-grey service uniform; the cap badge sets the August 1 star between silver wings, the collar badges are gold wings and a star, and pilots wear their flying grade badge on the left breast; in the air, olive anti-g suits and helmets.
+      prompt: "a deep blue-grey PLA Air Force officer's service uniform, a peaked cap with a red star between silver wings, gold wing collar badges, pilot's badge on the left breast, shoulder boards with gold stars, ribbon bars"
+    equipment:
+      zh: 隐身战斗机和多用途战斗机组成的歼击航空兵旅，远程隐身轰炸机，预警机、加油机和大型运输机，地空导弹旅和雷达旅，以及忠诚僚机式的无人作战飞机；空降兵军也归空军建制。
+      en: Fighter brigades of stealth and multirole fighters, long-range stealth bombers, airborne early-warning, tanker and heavy transport aircraft, surface-to-air missile and radar brigades, and 'loyal wingman' combat drones; the Airborne Corps also belongs to the Air Force.
+    notes:
+      zh: "空军 1949 年 11 月成立，2017 年改革后撤销师一级，以航空兵旅和航空基地为骨干，每个航空基地管辖几个旅和场站。它在领地驻有两个航空基地：北维京岛马斯林山的第七航空基地（东营）和第八航空基地（雪谷），长夏群岛基鲁迈岛的第十五航空基地（卡朗加），后者与海军瓦希拉岛屿机场互为备降场。马斯林山飞行学院同时培养空军和深空太空军的飞行员。2045 年起由空军第一位女性司令员[[per_bq4swf]]指挥。"
+      en: "The Air Force was founded in November 1949. The 2017 reform abolished its divisions, leaving aviation brigades and air bases as its backbone, each air base running several brigades and airfields. In the territories it keeps the 7th Air Base (East Camp) and the 8th Air Base (Snow Valley) at Maslin Mountain on North Viking Island, and the 15th Air Base (Karanga) on Kirumai in the Everlong Summer Islands, which shares diversion duty with the Navy's Vahira Island Airfield. The Maslin Mountain Flight Academy trains pilots for both the Air Force and the Deep Space Force. Since 2045 it has been led by its first woman commander, [[per_bq4swf]]."
+
+  - id: mil_79vmp9
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: service
+    names: {zh: 中国人民解放军火箭军, en: PLA Rocket Force}
+    aliases: {zh: [解放军火箭军], en: [People's Liberation Army Rocket Force]}
+    founded: "2015.12"
+    hq: "country:CN"
+    strength: 150000
+    commander:
+      title: {zh: 火箭军司令员, en: Commander of the Rocket Force}
+      name: {zh: 杜铁衡, en: Du Tieheng}
+    offices:
+      - title: {zh: 火箭军政治委员, en: Political Commissar of the Rocket Force}
+        name: {zh: 薛长庚, en: Xue Changgeng}
+    motto: {zh: "千里之外，一击必中", en: "A thousand li away, and one strike is enough"}
+    uniform:
+      zh: 松枝绿常服，肩章和领章边缘一道橙红色细线，左臂火箭军臂章是金色火箭穿过轨道环；导弹阵地上穿深绿色连体工作服。
+      en: The pine-green service uniform with a thin orange-red edge to the shoulder boards and collar tabs, and the Rocket Force sleeve patch of a gold rocket through an orbit ring; on the missile sites, dark green coveralls.
+      prompt: "a pine-green PLA Rocket Force service uniform with thin orange-red piping on the shoulder boards and collar tabs, a sleeve patch of a gold rocket through an orbit ring, a peaked cap with a red star badge, ribbon bars"
+    equipment:
+      zh: 九个导弹基地下属的数十个导弹旅，装备陆基洲际弹道导弹、中远程弹道导弹、高超声速滑翔导弹和陆基巡航导弹，以及保障和工程部队。
+      en: Dozens of missile brigades under nine missile bases, armed with land-based intercontinental and intermediate-range ballistic missiles, hypersonic glide missiles and ground-launched cruise missiles, with support and engineering units.
+    notes:
+      zh: "火箭军的前身是 1966 年组建的第二炮兵，2015 年底改称火箭军，成为独立军种，掌握陆基核力量和常规导弹力量。它的九个基地分布在内地的山区，导弹旅常年在山谷和隧道里机动值班。现任联合参谋部参谋长[[per_arqqpq]]曾在火箭军从技术营一直干到司令员，2047 年由[[per_2y9mkd]]接任。火箭军不在任何领地部署导弹。"
+      en: "The Rocket Force grew out of the Second Artillery, formed in 1966, and at the end of 2015 became a service of its own under its present name, holding the land-based nuclear and conventional missile forces. Its nine bases lie in the mountains of the interior, and its missile brigades stand duty year-round on the move in valleys and tunnels. The present Chief of the Joint Staff, [[per_arqqpq]], rose in the Rocket Force from its technical battalions to its command, handing over to [[per_2y9mkd]] in 2047. The Rocket Force deploys no missiles in any of the territories."
+
+  - id: mil_vpyztr
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: service
+    names: {zh: 中国人民解放军深空太空军, en: PLA Deep Space Force}
+    aliases: {zh: [深空太空军], en: [Deep Space Force]}
+    founded: "2024.04"
+    hq: "country:CN"
+    strength: 70000
+    commander:
+      title: {zh: 深空太空军司令员, en: Commander of the Deep Space Force}
+      name: {zh: 程望舒, en: Cheng Wangshu}
+    motto: {zh: "仰望星空，守护家园", en: "Eyes on the stars, guarding home"}
+    uniform:
+      zh: 石墨灰色立领常服，左胸银色星环徽章，深灰色大檐帽的帽墙有一道银线，肩章缀银色细边；在马斯林山值勤时穿白灰两色的防寒服，空天飞机乘员穿橙色飞行服。
+      en: A graphite-grey high-collared service uniform with a silver star-and-ring badge on the left breast, a dark grey peaked cap with a silver band, and shoulder boards edged in silver; on duty at Maslin Mountain, a white-and-grey cold-weather suit, with orange flight suits for spaceplane crews.
+      prompt: "a graphite-grey high-collared PLA Deep Space Force service uniform with a silver star-and-ring badge on the left breast, a dark grey peaked cap with a silver band and red star badge, shoulder boards edged in silver with gold stars"
+    equipment:
+      zh: 在轨的侦察、导航、通信和预警卫星群，可重复使用的空天飞机联队，地面和高山的空间态势感知雷达与光学站，深空测控网，以及中段反导拦截旅。
+      en: Constellations of reconnaissance, navigation, communications and early-warning satellites in orbit, a wing of reusable spaceplanes, ground and mountaintop space-surveillance radars and optical stations, a deep-space tracking network, and a midcourse missile-defence interceptor brigade.
+    notes:
+      zh: "深空太空军的前身是 2024 年 4 月从原战略支援部队分出的军事航天部队，2035 年扩编并改为现名，接管反导拦截和空天飞机部队，成为第七个独立军种。它最重要的基地在北维京岛的马斯林山：星港指挥中心、群峰地下指挥城、雪谷空天飞机基地和群峰拦截弹阵地都归马斯林山指挥中心管辖，深空太空军士官学校设在东营，研发中心在西北市的科学城。马斯林山市政府门前挂着它的旗，每当飞船安全返回，两面旗之间会升起一面小小的「回家旗」。"
+      en: "The Deep Space Force grew out of the Military Aerospace Force, split from the old Strategic Support Force in April 2024; in 2035 it was enlarged and took its present name, absorbing the missile-defence interceptors and the spaceplane units, and became the seventh independent service. Its most important base is Maslin Mountain on North Viking Island, where the Starport Command Centre, the High Peaks Underground Command Complex, the Snow Valley Spaceplane Base and the High Peaks Interceptor Field all belong to the Maslin Mountain Command Centre; its NCO academy is at East Camp and its research centre in Science City, Northwest. Its flag flies outside the Maslin Mountain city government, and whenever a spacecraft returns safely a small 'home flag' is raised between the two."
+
+  - id: mil_2h1fan
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: service
+    names: {zh: 中国人民解放军网络空间部队, en: PLA Cyberspace Force}
+    aliases: {zh: [网络空间部队], en: [Cyberspace Force]}
+    founded: "2024.04"
+    hq: "country:CN"
+    strength: 40000
+    commander:
+      title: {zh: 网络空间部队司令员, en: Commander of the Cyberspace Force}
+      name: {zh: 邹衍, en: Zou Yan}
+    motto: {zh: "网络无边，防线有界", en: "The network has no edge; our line does"}
+    uniform:
+      zh: 松枝绿常服，左臂臂章是深蓝底上的银色盾牌和网格；值班大厅里穿深绿色短袖工作服。
+      en: The pine-green service uniform with a sleeve patch of a silver shield and grid on dark blue; in the watch halls, short-sleeved dark green working dress.
+      prompt: "a pine-green PLA service uniform with a dark blue sleeve patch showing a silver shield and grid, a peaked cap with a red star badge, shoulder boards with gold stars, ribbon bars"
+    equipment:
+      zh: 全国的网络防御值班中心、网络侦察和攻防部队、密码与电磁频谱管理单位，以及为全军维护数据中心和指挥信息网络的技术部队。
+      en: National cyber-defence watch centres, cyber reconnaissance and attack-and-defence units, cryptographic and spectrum-management units, and technical troops who run the data centres and command information networks of the whole army.
+    notes:
+      zh: "网络空间部队 2024 年 4 月与军事航天部队、信息支援部队同时从战略支援部队分出组建，负责网络空间的防御和作战。2038 年信息支援部队的网络维护任务并入，它因此兼管全军的指挥信息网络。部队编制和驻地大多不公开，官兵里博士和硕士占了很大比例，每年从高校直接招收几百名毕业生。司令员[[per_kb261d]]是从网络安全研究员转入军队的。"
+      en: "The Cyberspace Force was split from the Strategic Support Force in April 2024, together with the Military Aerospace Force and the Information Support Force, to defend and fight in cyberspace. In 2038 the network maintenance tasks of the Information Support Force were folded into it, so it also runs the army's command information networks. Most of its units and bases are not made public; holders of doctorates and master's degrees make up a large share of its people, and it takes several hundred graduates straight from the universities each year. Its commander, [[per_kb261d]], came into the army from cyber-security research."
+
+  - id: mil_zhgkxe
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: command
+    names: {zh: 中国人民解放军联勤保障部队, en: PLA Joint Logistic Support Force}
+    aliases: {zh: [联勤保障部队], en: [Joint Logistic Support Force]}
+    founded: "2016.09"
+    hq: "country:CN"
+    garrisons: [poi_8xze08, poi_esz4d7]
+    strength: 60000
+    commander:
+      title: {zh: 联勤保障部队司令员, en: Commander of the Joint Logistic Support Force}
+      name: {zh: 侯建川, en: Hou Jianchuan}
+    motto: {zh: "兵马未动，粮草先行", en: "Before the troops move, the supplies go first"}
+    uniform:
+      zh: 松枝绿常服，左臂臂章是深绿底上的金色齿轮和红十字；医院和仓库的官兵穿白色或深绿色工作服。
+      en: The pine-green service uniform with a sleeve patch of a gold gear and red cross on dark green; hospital and depot staff wear white or dark green working dress.
+      prompt: "a pine-green PLA service uniform with a dark green sleeve patch of a gold gear and red cross, a peaked cap with a red star badge, shoulder boards with gold stars, ribbon bars"
+    equipment:
+      zh: 武汉联勤保障基地和无锡、桂林、西宁、沈阳、郑州五个联勤保障中心，数十所军队医院、仓库、输油管线和运输投送部队，以及马斯林山的供应站和解放军第 977 医院。
+      en: The Wuhan Joint Logistic Support Base and five joint logistic support centres at Wuxi, Guilin, Xining, Shenyang and Zhengzhou, dozens of military hospitals, depots, fuel pipelines and transport units, and at Maslin Mountain the supply station and PLA Hospital 977.
+    notes:
+      zh: "联勤保障部队 2016 年 9 月成立，把原来各军区、各军种各管一摊的仓库、医院和运输统一起来，总部在武汉，下设五个联勤保障中心，分别保障五个内地战区。领地战区没有单独的中心，由武汉基地直管的马斯林山供应站和瓦希拉基地勤务保障部负责。东营后勤基地的库存够马斯林山驻军在大雪封路时维持几个月，马斯林山军医院（第 977 医院）也向地方居民开放，设有航天医学和冻伤科。"
+      en: "The Joint Logistic Support Force was set up in September 2016 to bring together the depots, hospitals and transport that each military region and service had run for itself. Its headquarters is in Wuhan, with five joint logistic support centres, one for each mainland theatre. The Territories Theatre has no centre of its own; it is served by the Maslin Mountain supply station, run directly from the Wuhan base, and by the Vahira base support department. The East Camp Supply Depot holds enough to keep the Maslin Mountain garrison going for months when snow closes the roads, and the Maslin Mountain Military Hospital (Hospital 977) is open to civilians, with departments of space medicine and frostbite."
+
+  # ── Theatre commands ──
+  - id: mil_e4kcge
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: theatre
+    names: {zh: 东部战区, en: Eastern Theatre Command}
+    aliases: {zh: [中国人民解放军东部战区], en: [PLA Eastern Theatre Command]}
+    founded: "2016.02"
+    hq: "country:CN"
+    strength: 380000
+    commander:
+      title: {zh: 东部战区司令员, en: Commander of the Eastern Theatre Command}
+      name: {zh: 万定涛, en: Wan Dingtao}
+    offices:
+      - title: {zh: 东部战区政治委员, en: Political Commissar of the Eastern Theatre Command}
+        name: {zh: 吕振华, en: Lü Zhenhua}
+    motto: {zh: "东海潮头，枕戈待旦", en: "At the head of the eastern tide, sleeping on our spears"}
+    equipment:
+      zh: 第 71、第 72、第 73 集团军，东部战区海军（东海舰队）的驱逐舰、潜艇和两栖舰艇，东部战区空军的歼击航空兵旅，以及两栖合成旅和海军陆战队旅。
+      en: The 71st, 72nd and 73rd Group Armies; the destroyers, submarines and amphibious ships of the Eastern Theatre Navy (East Sea Fleet); the fighter brigades of the Eastern Theatre Air Force; and amphibious combined-arms brigades and marine brigades.
+    notes:
+      zh: "东部战区 2016 年 2 月由原南京军区为主组建，司令部在南京，负责东海和台湾海峡方向。它是两栖作战力量最集中的战区，三个集团军都编有两栖合成旅，每年夏天在东南沿海举行登陆演练。东部战区海军以宁波为基地，即老官兵口中的东海舰队，中央军委副主席[[per_j11s5f]]就是从这里的驱逐舰上走出来的。"
+      en: "The Eastern Theatre Command was formed in February 2016 chiefly from the old Nanjing Military Region. Its headquarters is in Nanjing and it faces the East China Sea and the Taiwan Strait. It has more amphibious forces than any other theatre: all three of its group armies include amphibious combined-arms brigades, which practise landings on the south-east coast every summer. The Eastern Theatre Navy, based at Ningbo, is what old hands call the East Sea Fleet, and the Vice-Chairman of the Central Military Commission, [[per_j11s5f]], came up through its destroyers."
+
+  - id: mil_yk6j7d
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: theatre
+    names: {zh: 南部战区, en: Southern Theatre Command}
+    aliases: {zh: [中国人民解放军南部战区], en: [PLA Southern Theatre Command]}
+    founded: "2016.02"
+    hq: "country:CN"
+    strength: 330000
+    commander:
+      title: {zh: 南部战区司令员, en: Commander of the Southern Theatre Command}
+      name: {zh: 覃志坚, en: Qin Zhijian}
+    offices:
+      - title: {zh: 南部战区政治委员, en: Political Commissar of the Southern Theatre Command}
+        name: {zh: 梁锡宁, en: Liang Xining}
+    motto: {zh: "南疆万里，海天同守", en: "Ten thousand li of southern frontier, held at sea and in the sky"}
+    equipment:
+      zh: 第 74、第 75 集团军，南部战区海军（南海舰队）的航母编队、两栖攻击舰和核潜艇，海军陆战队主力，驻香港、驻澳门部队，以及南海岛礁的守备部队。
+      en: The 74th and 75th Group Armies; the carrier group, amphibious assault ships and nuclear submarines of the Southern Theatre Navy (South Sea Fleet); the main body of the Marine Corps; the Hong Kong and Macao garrisons; and the garrisons of the South China Sea islands and reefs.
+    notes:
+      zh: "南部战区 2016 年 2 月以原广州军区为主组建，司令部在广州，负责南海和西南边境方向，驻香港部队和驻澳门部队也归它指挥。南部战区海军以湛江为基地，常驻一个航母编队，海军陆战队的主力也在这里。南方雨季长，战区部队每年都要参加广西、广东和海南的抗洪和台风救援。中央军委副主席[[per_j11s5f]]做过南部战区海军司令员和南部战区司令员。"
+      en: "The Southern Theatre Command was formed in February 2016 chiefly from the old Guangzhou Military Region. Its headquarters is in Guangzhou; it faces the South China Sea and the south-western frontier, and the Hong Kong and Macao garrisons answer to it. The Southern Theatre Navy, based at Zhanjiang, keeps a carrier group permanently on station, and the main body of the Marine Corps is here as well. The southern rainy season is long, and the theatre's troops turn out every year for floods and typhoons in Guangxi, Guangdong and Hainan. [[per_j11s5f]], now Vice-Chairman of the Central Military Commission, commanded both its navy and the theatre itself."
+
+  - id: mil_00ya7t
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: theatre
+    names: {zh: 西部战区, en: Western Theatre Command}
+    aliases: {zh: [中国人民解放军西部战区], en: [PLA Western Theatre Command]}
+    founded: "2016.02"
+    hq: "country:CN"
+    strength: 300000
+    commander:
+      title: {zh: 西部战区司令员, en: Commander of the Western Theatre Command}
+      name: {zh: 乌力吉, en: Ulji}
+    offices:
+      - title: {zh: 西部战区政治委员, en: Political Commissar of the Western Theatre Command}
+        name: {zh: 马福成, en: Ma Fucheng}
+    motto: {zh: "高原雪域，界碑就是我们", en: "On the snowy plateau, we are the boundary stones"}
+    equipment:
+      zh: 第 76、第 77 集团军，新疆军区和西藏军区的高原机步师和边防团，高原陆航旅、远程火箭炮，以及西部战区空军的高原机场和雷达网。
+      en: The 76th and 77th Group Armies; the high-altitude mechanised infantry divisions and border regiments of the Xinjiang and Tibet military districts; high-altitude army aviation brigades and long-range rocket artillery; and the plateau airfields and radar network of the Western Theatre Air Force.
+    notes:
+      zh: "西部战区 2016 年 2 月由原兰州军区、成都军区的大部组建，司令部在成都，是面积最大的战区，管着近半个中国的陆地边界。新疆和西藏两个军区保留了师的编制，边防连队驻在海拔五千米以上的哨所，每年冬天要靠直升机和无人机送给养。战区的官兵常说，在这里打仗之前得先打赢高原反应。"
+      en: "The Western Theatre Command was formed in February 2016 from most of the old Lanzhou and Chengdu Military Regions. Its headquarters is in Chengdu and it is the largest theatre by area, holding nearly half of China's land borders. The Xinjiang and Tibet military districts kept their divisions, and their border companies man posts above five thousand metres that must be supplied by helicopter and drone every winter. Its soldiers say that before you can fight here you have to beat the altitude."
+
+  - id: mil_kmb0ge
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: theatre
+    names: {zh: 北部战区, en: Northern Theatre Command}
+    aliases: {zh: [中国人民解放军北部战区], en: [PLA Northern Theatre Command]}
+    founded: "2016.02"
+    hq: "country:CN"
+    strength: 300000
+    commander:
+      title: {zh: 北部战区司令员, en: Commander of the Northern Theatre Command}
+      name: {zh: 赵承钧, en: Zhao Chengjun}
+    offices:
+      - title: {zh: 北部战区政治委员, en: Political Commissar of the Northern Theatre Command}
+        name: {zh: 石宝山, en: Shi Baoshan}
+    motto: {zh: "北国长城，冰雪砺兵", en: "A great wall in the north, soldiers tempered in ice and snow"}
+    equipment:
+      zh: 第 78、第 79、第 80 集团军，北部战区海军（北海舰队）的航母编队、驱逐舰和核潜艇，北部战区空军的歼击航空兵旅和远程预警雷达，以及东北的寒区部队。
+      en: The 78th, 79th and 80th Group Armies; the carrier group, destroyers and nuclear submarines of the Northern Theatre Navy (North Sea Fleet); the fighter brigades and long-range early-warning radars of the Northern Theatre Air Force; and the cold-weather troops of the north-east.
+    notes:
+      zh: "北部战区 2016 年 2 月以原沈阳军区为主、并入原济南军区一部组建，司令部在沈阳，负责东北亚、黄海和渤海方向。东北的冬天长达半年，战区的寒区训练在黑龙江的雪原上进行，部分部队也轮流到北维京岛马斯林山的雪谷营区驻训。北部战区海军以青岛为基地，即北海舰队。国防部长[[per_1mf8yz]]做过北部战区陆军司令员和北部战区司令员，2047 年由[[per_pf91gw]]接任。"
+      en: "The Northern Theatre Command was formed in February 2016 chiefly from the old Shenyang Military Region together with part of the Jinan Military Region. Its headquarters is in Shenyang and it faces north-east Asia, the Yellow Sea and the Bohai. Winters in the north-east last half the year; the theatre trains for cold weather on the snowfields of Heilongjiang, and some of its units rotate through the Snow Valley Garrison at Maslin Mountain on North Viking Island. The Northern Theatre Navy, based at Qingdao, is the North Sea Fleet. The Minister of National Defence, [[per_1mf8yz]], commanded both the theatre's ground force and the theatre itself before [[per_pf91gw]] took over in 2047."
+
+  - id: mil_y7qa4g
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: theatre
+    names: {zh: 中部战区, en: Central Theatre Command}
+    aliases: {zh: [中国人民解放军中部战区], en: [PLA Central Theatre Command]}
+    founded: "2016.02"
+    hq: "country:CN"
+    strength: 260000
+    commander:
+      title: {zh: 中部战区司令员, en: Commander of the Central Theatre Command}
+      name: {zh: 冯淑仪, en: Feng Shuyi}
+    offices:
+      - title: {zh: 中部战区政治委员, en: Political Commissar of the Central Theatre Command}
+        name: {zh: 田文涛, en: Tian Wentao}
+    motto: {zh: "拱卫京畿，策应四方", en: "Guarding the capital, ready for every quarter"}
+    equipment:
+      zh: 第 81、第 82、第 83 集团军，北京卫戍区，中部战区空军的首都防空部队和地空导弹旅，以及全军机动的战略预备力量。
+      en: The 81st, 82nd and 83rd Group Armies; the Beijing Garrison; the capital air-defence forces and surface-to-air missile brigades of the Central Theatre Air Force; and the army's mobile strategic reserve.
+    notes:
+      zh: "中部战区 2016 年 2 月以原北京军区为主组建，司令部在北京，负责首都和华北、华中腹地的防卫，同时是支援其他战区的战略预备队。它的三个集团军驻河北、河南和山西，北京卫戍区负责首都的警卫和防空。2022 年长江抗洪时，后来的国防部长[[per_1mf8yz]]带着第 81 集团军的一个合成旅在堤上守了四十多天。"
+      en: "The Central Theatre Command was formed in February 2016 chiefly from the old Beijing Military Region. Its headquarters is in Beijing; it defends the capital and the heartland of north and central China and is the strategic reserve for the other theatres. Its three group armies are stationed in Hebei, Henan and Shanxi, and the Beijing Garrison guards the capital and its skies. In the Yangtze floods of 2022 the future Minister of National Defence, [[per_1mf8yz]], held a stretch of embankment for more than forty days with a combined-arms brigade of the 81st Group Army."
+
+  - id: mil_ggyzcs
+    state: "country:CN"
+    parent: mil_hr1nrb
+    type: theatre
+    names: {zh: 领地战区, en: Territories Theatre Command}
+    aliases: {zh: [中国人民解放军领地战区], en: [PLA Territories Theatre Command]}
+    founded: "2016.02"
+    hq: poi_bkhms6
+    strength: 52000
+    commander:
+      title: {zh: 领地战区司令员, en: Commander of the Territories Theatre Command}
+      name: {zh: 季北辰, en: Ji Beichen}
+    offices:
+      - title: {zh: 领地战区政治委员, en: Political Commissar of the Territories Theatre Command}
+        name: {zh: 魏思源, en: Wei Siyuan}
+    motto: {zh: "万里之外，也是国门", en: "Ten thousand li away, still the nation's gate"}
+    equipment:
+      zh: 驻北维京岛、驻维京群岛、驻北冰洋领地和驻长夏群岛四支驻军，海军长夏舰队，空军第七、第八、第十五航空基地，地空导弹第 31 旅和雷达第 46 旅，以及马斯林山的陆军寒区部队。
+      en: Four garrisons, in North Viking Island, the Viking Islands, the Arctic Ocean Territory and the Everlong Summer Islands; the Navy's Everlong Summer Fleet; the Air Force's 7th, 8th and 15th Air Bases, the 31st Surface-to-Air Missile Brigade and the 46th Radar Brigade; and the army's cold-weather troops at Maslin Mountain.
+    notes:
+      zh: "领地战区 2016 年 2 月与五个内地战区同时成立，由原来四个领地军区合并而成，负责中国四块领地的防务。它的战时指挥所设在马斯林山群峰训练管理区的群峰地下指挥城，与深空太空军的备用指挥所同在一座山里，平时的机关也在马斯林山。四块领地都有自己的议会和政府，防务和外交归中央：驻军不管领地的治安，按领地法律只在领地政府请求时参加救灾。领地战区与长夏群岛隔着赤道以北的大半个大洋，司令员一年要在北冰洋的极夜和长夏群岛的雨季之间往返十几次。"
+      en: "The Territories Theatre Command was set up in February 2016 together with the five mainland theatres, by merging the four old territorial military districts, and is responsible for the defence of China's four territories. Its wartime command post is in the High Peaks Underground Command Complex in the High Peaks Training Area of Maslin Mountain, in the same mountain as the Deep Space Force's standby command post, and its peacetime staff also works at Maslin Mountain. Each territory has its own legislature and government, while defence and foreign affairs belong to the central government: the garrisons have no part in policing and, under territorial law, join disaster relief only when a territorial government asks. Most of an ocean lies between Maslin Mountain and the Everlong Summer Islands, and the commander flies between the Arctic polar night and the tropical rainy season a dozen times a year."
+
+  # ── Level 2: fleets, group armies and districts ──
+  - id: mil_4p7prd
+    state: "country:CN"
+    parent: mil_e4kcge
+    type: fleet
+    names: {zh: 东部战区海军, en: Eastern Theatre Navy}
+    aliases: {zh: [东海舰队], en: [East Sea Fleet]}
+    founded: "1955.07"
+    hq: "country:CN"
+    strength: 70000
+    commander:
+      title: {zh: 东部战区海军司令员, en: Commander of the Eastern Theatre Navy}
+      name: {zh: 柯定海, en: Ke Dinghai}
+    motto: {zh: "东海之滨，劈波斩浪", en: "On the East Sea shore, cleaving the waves"}
+    uniform:
+      zh: 海军藏青色常服和白顶大檐帽，舰员左臂加东部战区海军臂章。
+      en: The Navy's dark blue service dress and white-topped peaked cap, with the Eastern Theatre Navy patch on the left sleeve for ships' crews.
+      prompt: "a dark navy-blue PLA Navy officer's service uniform with gold anchor collar badges, a white-topped peaked cap with a gold anchor and red star badge, shoulder boards with gold stars, ribbon bars"
+    equipment:
+      zh: 三个驱逐舰支队、两个护卫舰支队、一个潜艇基地、一个两栖舰船支队、一个无人舰艇支队和一个海军航空兵师。
+      en: Three destroyer flotillas, two frigate flotillas, a submarine base, an amphibious ship flotilla, an unmanned vessel flotilla and a naval aviation division.
+    notes:
+      zh: "东部战区海军的前身东海舰队 1955 年在上海成立，2016 年改为现名，以宁波为基地，负责东海方向。它的驱逐舰支队是海军远海训练的主力之一，中央军委副主席[[per_j11s5f]]在这里从航海长做到支队长。舰队每年夏季配合东部战区的两栖合成旅进行登陆演练。"
+      en: "The Eastern Theatre Navy began as the East Sea Fleet, founded in Shanghai in 1955, and took its present name in 2016; based at Ningbo, it holds the East China Sea. Its destroyer flotillas are among the mainstays of the Navy's far-seas training, and [[per_j11s5f]], now Vice-Chairman of the Central Military Commission, rose here from navigating officer to flotilla commander. Each summer it exercises landings with the theatre's amphibious combined-arms brigades."
+
+  - id: mil_mxgn0w
+    state: "country:CN"
+    parent: mil_e4kcge
+    type: army
+    names: {zh: 陆军第 73 集团军, en: 73rd Group Army}
+    aliases: {zh: [第 73 集团军], en: [PLA 73rd Group Army]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 50000
+    commander:
+      title: {zh: 军长, en: Commander}
+      name: {zh: 沈立诚, en: Shen Licheng}
+    motto: {zh: "向海而战", en: "We fight towards the sea"}
+    equipment:
+      zh: 六个合成旅（其中两个两栖合成旅），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。
+      en: Six combined-arms brigades (two of them amphibious), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade.
+    notes:
+      zh: "第 73 集团军 2017 年 4 月由原第 31 集团军改编，驻福建厦门，归东部战区指挥。它的两栖合成旅装备两栖突击车，每年在闽南的海滩上练习抢滩。2048 年夏天它出动三个旅参加闽江流域的抗洪，在福州城外筑起了十几公里的子堤。"
+      en: "The 73rd Group Army was formed in April 2017 from the old 31st Group Army. It is based at Xiamen in Fujian and answers to the Eastern Theatre. Its amphibious combined-arms brigades are equipped with amphibious assault vehicles and practise beach landings on the southern Fujian coast every year. In the summer of 2048 it sent three brigades to the Min River floods and threw up more than ten kilometres of secondary levee outside Fuzhou."
+
+  - id: mil_en5c2e
+    state: "country:CN"
+    parent: mil_yk6j7d
+    type: fleet
+    names: {zh: 南部战区海军, en: Southern Theatre Navy}
+    aliases: {zh: [南海舰队], en: [South Sea Fleet]}
+    founded: "1949.05"
+    hq: "country:CN"
+    strength: 90000
+    commander:
+      title: {zh: 南部战区海军司令员, en: Commander of the Southern Theatre Navy}
+      name: {zh: 符海鸥, en: Fu Haiou}
+    motto: {zh: "南海是家，舰艇是枪", en: "The South Sea is home, the ships are our rifles"}
+    uniform:
+      zh: 海军白色夏季常服和白顶大檐帽，舰员佩南部战区海军臂章；热带海域全年大部分时间穿白色或短袖。
+      en: The Navy's white summer service dress and white-topped peaked cap, with the Southern Theatre Navy patch for ships' crews; in tropical waters, whites or short sleeves for most of the year.
+      prompt: "a white PLA Navy summer service uniform with navy-blue shoulder boards bearing gold stars, gold anchor collar badges, a white-topped peaked cap with a gold anchor and red star badge, ribbon bars"
+    equipment:
+      zh: 一个航母编队、两艘两栖攻击舰、一个核潜艇基地、四个驱逐舰和护卫舰支队、海军陆战队两个旅和一个海军航空兵师。
+      en: A carrier group, two amphibious assault ships, a nuclear submarine base, four destroyer and frigate flotillas, two Marine Corps brigades and a naval aviation division.
+    notes:
+      zh: "南部战区海军的前身南海舰队成立于 1949 年，2016 年改为现名，以湛江为基地，负责南海方向，是三个战区海军中舰艇最多的一个。它常驻一个航母编队和一个两栖攻击舰编队，南海岛礁的守备和补给也由它负责。2047 年起由海军第一位黎族女司令员[[per_kde4mq]]指挥。"
+      en: "The Southern Theatre Navy began as the South Sea Fleet, founded in 1949, and took its present name in 2016. Based at Zhanjiang, it holds the South China Sea and has more ships than either of the other theatre navies. It keeps a carrier group and an amphibious assault group permanently on station and garrisons and supplies the South China Sea islands and reefs. Since 2047 it has been led by [[per_kde4mq]], the Navy's first woman fleet commander from the Li people."
+
+  - id: mil_r3d07n
+    state: "country:CN"
+    parent: mil_yk6j7d
+    type: army
+    names: {zh: 陆军第 75 集团军, en: 75th Group Army}
+    aliases: {zh: [第 75 集团军], en: [PLA 75th Group Army]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 48000
+    commander:
+      title: {zh: 军长, en: Commander}
+      name: {zh: 罗卫南, en: Luo Weinan}
+    motto: {zh: "山地丛林，来去如风", en: "In the mountains and jungles, we come and go like the wind"}
+    honours:
+      - {zh: "集体一等功（2041，西江特大洪水救援）", en: "First-Class Merit, collective (2041, the great West River flood)"}
+    equipment:
+      zh: 六个合成旅（其中两个山地合成旅），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。
+      en: Six combined-arms brigades (two of them mountain brigades), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade.
+    notes:
+      zh: "第 75 集团军 2017 年 4 月由原第 14 集团军为主改编，驻云南昆明，归南部战区指挥，负责西南边境的山地丛林方向。它的山地合成旅擅长在雨林和峡谷里分散作战，每年与边境的武警部队联合进行禁毒和反走私演练。2041 年西江特大洪水时全军出动，在梧州抢险二十多天，获集体一等功。"
+      en: "The 75th Group Army was formed in April 2017 chiefly from the old 14th Group Army. Based at Kunming in Yunnan, it answers to the Southern Theatre and faces the mountains and jungles of the south-western frontier. Its mountain brigades specialise in dispersed fighting in rainforest and gorges and every year train with the Armed Police on the border against drugs and smuggling. In the great West River flood of 2041 the whole army turned out and fought the water at Wuzhou for more than twenty days, earning a collective First-Class Merit."
+
+  - id: mil_sdpeyy
+    state: "country:CN"
+    parent: mil_kmb0ge
+    type: fleet
+    names: {zh: 北部战区海军, en: Northern Theatre Navy}
+    aliases: {zh: [北海舰队], en: [North Sea Fleet]}
+    founded: "1960.08"
+    hq: "country:CN"
+    strength: 60000
+    commander:
+      title: {zh: 北部战区海军司令员, en: Commander of the Northern Theatre Navy}
+      name: {zh: 隋长缨, en: Sui Changying}
+    motto: {zh: "黄海作证，渤海为凭", en: "The Yellow Sea our witness, the Bohai our pledge"}
+    uniform:
+      zh: 海军藏青色常服和白顶大檐帽，冬季外加藏青色呢大衣和栽绒帽，舰员佩北部战区海军臂章。
+      en: The Navy's dark blue service dress and white-topped peaked cap, with a dark blue greatcoat and pile cap in winter and the Northern Theatre Navy patch for ships' crews.
+      prompt: "a dark navy-blue PLA Navy officer's service uniform and greatcoat, gold anchor collar badges, a white-topped peaked cap with a gold anchor and red star badge, shoulder boards with gold stars, a grey northern sea behind"
+    equipment:
+      zh: 一个航母编队、一个核潜艇基地、两个驱逐舰支队、一个护卫舰支队、一个扫雷舰支队和一个海军航空兵师，以及海军的潜艇学院和航母训练基地。
+      en: A carrier group, a nuclear submarine base, two destroyer flotillas, a frigate flotilla, a minesweeper flotilla and a naval aviation division, together with the Navy's submarine academy and carrier training base.
+    notes:
+      zh: "北部战区海军的前身北海舰队 1960 年在青岛成立，2016 年改为现名，负责黄海和渤海方向，拱卫首都的海上门户。中国的第一艘航空母舰就在这里服役和训练，海军的潜艇学院和航母训练基地也设在青岛和大连。海军司令员[[per_e7gd2g]]是在这里的潜艇上从水兵干起的。"
+      en: "The Northern Theatre Navy began as the North Sea Fleet, founded at Qingdao in 1960, and took its present name in 2016. It holds the Yellow Sea and the Bohai and guards the capital's sea approaches. China's first aircraft carrier entered service and trained here, and the Navy's submarine academy and carrier training base are at Qingdao and Dalian. The Commander of the Navy, [[per_e7gd2g]], started out in its submarines."
+
+  - id: mil_fcm5zm
+    state: "country:CN"
+    parent: mil_kmb0ge
+    type: army
+    names: {zh: 陆军第 80 集团军, en: 80th Group Army}
+    aliases: {zh: [第 80 集团军], en: [PLA 80th Group Army]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 50000
+    commander:
+      title: {zh: 军长, en: Commander}
+      name: {zh: 牛振邦, en: Niu Zhenbang}
+    motto: {zh: "沂蒙子弟，铁打的兵", en: "Sons and daughters of Yimeng, soldiers made of iron"}
+    equipment:
+      zh: 六个合成旅（重型为主），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。
+      en: Six combined-arms brigades (mostly heavy), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade.
+    notes:
+      zh: "第 80 集团军 2017 年 4 月由原第 26 集团军为主改编，驻山东潍坊，归北部战区指挥，是一支以重型合成旅为主的突击力量。它的老部队在沂蒙山区有很深的根，新兵里山东子弟最多。退役军人事务部部长[[per_69baqn]]曾在这里任合成旅政委和集团军政治工作部副主任。"
+      en: "The 80th Group Army was formed in April 2017 chiefly from the old 26th Group Army. Based at Weifang in Shandong, it answers to the Northern Theatre and is a strike force built mainly on heavy combined-arms brigades. Its old units have deep roots in the Yimeng hills, and more of its recruits come from Shandong than from anywhere else. The Minister of Veterans Affairs, [[per_69baqn]], served here as a brigade political commissar and deputy head of the army's political work department."
+
+  - id: mil_ngqjd6
+    state: "country:CN"
+    parent: mil_y7qa4g
+    type: army
+    names: {zh: 陆军第 81 集团军, en: 81st Group Army}
+    aliases: {zh: [第 81 集团军], en: [PLA 81st Group Army]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 52000
+    commander:
+      title: {zh: 军长, en: Commander}
+      name: {zh: 谭雪峰, en: Tan Xuefeng}
+    motto: {zh: "首战用我，用我必胜", en: "Send us first, and we will win"}
+    honours:
+      - {zh: "集体一等功（2022，长江抗洪抢险）", en: "First-Class Merit, collective (2022, Yangtze flood relief)"}
+    equipment:
+      zh: 六个合成旅，一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅；第一个全旅装备地面无人战车的试点旅也在这里。
+      en: Six combined-arms brigades, an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade, including the first trial brigade equipped throughout with unmanned ground vehicles.
+    notes:
+      zh: "第 81 集团军 2017 年 4 月由原第 65 集团军和第 27 集团军一部改编，驻河北张家口，归中部战区指挥，是拱卫首都的机动力量。2022 年长江抗洪时，它的一个合成旅在旅长[[per_1mf8yz]]带领下守堤四十多天，全军获集体一等功；这位旅长后来做到国防部长。2048 年起由陆军第一位女集团军军长[[per_3fsenv]]指挥。"
+      en: "The 81st Group Army was formed in April 2017 from the old 65th Group Army and part of the 27th. Based at Zhangjiakou in Hebei, it answers to the Central Theatre and is a mobile force guarding the capital. In the Yangtze floods of 2022 one of its combined-arms brigades held the embankment for more than forty days under its commander [[per_1mf8yz]], later Minister of National Defence, and the army won a collective First-Class Merit. Since 2048 it has been led by [[per_3fsenv]], the first woman to command a group army."
+
+  - id: mil_j3s0wk
+    state: "country:CN"
+    parent: mil_y7qa4g
+    type: command
+    names: {zh: 北京卫戍区, en: Beijing Garrison}
+    aliases: {zh: [中国人民解放军北京卫戍区], en: [PLA Beijing Garrison Command]}
+    founded: "1959.10"
+    hq: "country:CN"
+    strength: 40000
+    commander:
+      title: {zh: 北京卫戍区司令员, en: Commander of the Beijing Garrison}
+      name: {zh: 鲍志诚, en: Bao Zhicheng}
+    motto: {zh: "卫戍首都，万无一失", en: "Guarding the capital without a single slip"}
+    titles:
+      - {zh: "首都卫士（指卫戍区的仪仗大队和警卫部队，市民的习称）", en: "Guardians of the Capital (the townspeople's name for its honour guard and guard troops)"}
+    uniform:
+      zh: 松枝绿常服；三军仪仗大队穿各军种的礼服，陆军为松枝绿、海军为白色、空军为深蓝灰，金色绶带，白手套，佩礼宾刀。
+      en: The pine-green service uniform; the tri-service honour guard wears each service's full dress, pine-green for the army, white for the navy and deep blue-grey for the air force, with gold aiguillettes, white gloves and ceremonial swords.
+      prompt: "a pine-green PLA full-dress uniform with gold aiguillettes and white gloves, a peaked cap with a red star and gold 'August 1' badge, shoulder boards with gold stars, ribbon bars, Beijing honour guard"
+    equipment:
+      zh: 两个警卫师、一个防空旅、三军仪仗大队、天安门国旗护卫队，以及北京各区的人民武装部和民兵。
+      en: Two guard divisions, an air-defence brigade, the tri-service honour guard, the Tiananmen flag guard, and the people's armed forces departments and militia of Beijing's districts.
+    notes:
+      zh: "北京卫戍区 1959 年重建，负责首都的警卫、防空和重大活动的仪仗，2016 年起归中部战区指挥。三军仪仗大队在国宾到访时列队，天安门的国旗护卫队每天日出升旗、日落降旗。卫戍区还管着北京各区的人民武装部，组织大学新生的军训。"
+      en: "The Beijing Garrison was re-established in 1959 to guard the capital, defend its skies and provide honour guards for great occasions, and since 2016 it has answered to the Central Theatre. The tri-service honour guard parades for visiting heads of state, and the Tiananmen flag guard raises the flag at sunrise and lowers it at sunset every day. The garrison also runs the people's armed forces departments of Beijing's districts and organises the military training of university freshmen."
+
+  - id: mil_p35bec
+    state: "country:CN"
+    parent: mil_00ya7t
+    type: army
+    names: {zh: 陆军第 76 集团军, en: 76th Group Army}
+    aliases: {zh: [第 76 集团军], en: [PLA 76th Group Army]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 46000
+    commander:
+      title: {zh: 军长, en: Commander}
+      name: {zh: 洛桑旺堆, en: Lobsang Wangdu}
+    motto: {zh: "昆仑为枕，戈壁为床", en: "Kunlun for our pillow, the Gobi for our bed"}
+    equipment:
+      zh: 六个合成旅（其中三个高原合成旅），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。
+      en: Six combined-arms brigades (three of them high-altitude), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade.
+    notes:
+      zh: "第 76 集团军 2017 年 4 月由原第 21 集团军为主改编，驻青海西宁，归西部战区指挥，是西北方向的机动力量，可以随时增援新疆和西藏。它的高原合成旅每年在柴达木和昆仑山口训练，车辆要在海拔四千米以上冷启动。军长[[per_b3v4zp]]是第一位出任集团军军长的藏族将领。"
+      en: "The 76th Group Army was formed in April 2017 chiefly from the old 21st Group Army. Based at Xining in Qinghai, it answers to the Western Theatre and is the mobile force of the north-west, ready to reinforce Xinjiang or Tibet at any time. Its high-altitude brigades train every year in the Qaidam and at the Kunlun Pass, where their vehicles must start from cold above four thousand metres. Its commander, [[per_b3v4zp]], is the first Tibetan general to command a group army."
+
+  - id: mil_knrzwz
+    state: "country:CN"
+    parent: mil_n0wcyh
+    type: district
+    names: {zh: 新疆军区, en: Xinjiang Military District}
+    aliases: {zh: [中国人民解放军新疆军区], en: [PLA Xinjiang Military District]}
+    founded: "1949.12"
+    hq: "country:CN"
+    strength: 90000
+    commander:
+      title: {zh: 新疆军区司令员, en: Commander of the Xinjiang Military District}
+      name: {zh: 戚振疆, en: Qi Zhenjiang}
+    motto: {zh: "戍边卫国，扎根天山", en: "Guarding the frontier, rooted in the Tianshan"}
+    uniform:
+      zh: 陆军松枝绿常服，冬季加长款防寒大衣和皮帽；边防连队穿高原迷彩和雪地罩衣。
+      en: The Ground Force's pine-green service uniform with a long cold-weather greatcoat and fur hat in winter; border companies wear high-altitude camouflage and snow smocks.
+      prompt: "a pine-green PLA Ground Force service uniform under a long winter greatcoat with a fur hat bearing the red star badge, shoulder boards with gold stars, snowy mountains behind"
+    equipment:
+      zh: 四个高原机步师和一个装甲师，南疆和北疆的边防团，高原陆航旅和无人机侦察部队，以及沿边境的数百个哨所和巡逻点。
+      en: Four high-altitude mechanised infantry divisions and an armoured division, the border regiments of southern and northern Xinjiang, high-altitude army aviation and drone reconnaissance units, and hundreds of posts and patrol points along the border.
+    notes:
+      zh: "新疆军区成立于 1949 年底，现由陆军直接领导，作战上听西部战区指挥，是少数保留师级编制的部队。它管着漫长的西北边境，边防连队驻在喀喇昆仑山和帕米尔高原的哨所里，有的哨所一年里半年大雪封山。司令员[[per_xyyhp5]]是石河子兵团人家的孩子，在南疆的边防团当过团长。"
+      en: "The Xinjiang Military District was set up at the end of 1949. It is now led directly by the Ground Force and answers to the Western Theatre for operations, and is one of the few commands to have kept its divisions. It holds the long north-western frontier, with border companies in posts in the Karakoram and on the Pamirs, some of them snowed in for half the year. Its commander, [[per_xyyhp5]], grew up in a Production and Construction Corps family in Shihezi and once commanded a border regiment in southern Xinjiang."
+
+  - id: mil_vk2apg
+    state: "country:CN"
+    parent: mil_f7tszv
+    type: corps
+    names: {zh: 空军空降兵军, en: PLA Airborne Corps}
+    aliases: {zh: [空降兵军], en: [Airborne Corps]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 40000
+    commander:
+      title: {zh: 空降兵军军长, en: Commander of the Airborne Corps}
+      name: {zh: 欧阳锐, en: Ouyang Rui}
+    motto: {zh: "从天而降，所向披靡", en: "Down from the sky, and nothing stands before us"}
+    honours:
+      - {zh: "集体一等功（2032，川西地震空降救援）", en: "First-Class Merit, collective (2032, airborne relief after the western Sichuan earthquake)"}
+    uniform:
+      zh: 空军深蓝灰常服，空降兵戴天蓝色贝雷帽，左胸佩伞兵徽章；跳伞时穿迷彩伞降服。
+      en: The Air Force's deep blue-grey service uniform with a sky-blue beret and parachutist's wings on the left breast; for jumps, camouflage jump suits.
+      prompt: "a deep blue-grey PLA Air Force service uniform with a sky-blue beret bearing a red star badge, parachutist's wings on the left breast, shoulder boards with gold stars, ribbon bars"
+    equipment:
+      zh: 六个空降合成旅、一个特战旅、一个运输航空兵旅和一个支援旅，装备伞降突击车、伞降火炮和大型运输机。
+      en: Six airborne combined-arms brigades, a special operations brigade, a transport aviation brigade and a support brigade, with air-droppable assault vehicles, air-droppable guns and heavy transport aircraft.
+    notes:
+      zh: "空降兵军 2017 年 4 月由原空降兵第 15 军改编，驻湖北孝感，归空军建制，是全军的战略机动力量。2032 年川西地震时，它的伞兵在道路全断的茂县一带空降，第一批医疗队和通信员是跳伞进去的，全军获集体一等功。它也定期到北维京岛马斯林山的雪谷营区练习寒区伞降。"
+      en: "The Airborne Corps was formed in April 2017 from the old 15th Airborne Corps. Based at Xiaogan in Hubei, it belongs to the Air Force and is the army's strategic rapid-reaction force. After the western Sichuan earthquake of 2032 its paratroopers dropped into the Maoxian area, where every road was cut, the first medical teams and signallers arriving by parachute, and the corps won a collective First-Class Merit. It also comes to the Snow Valley Garrison at Maslin Mountain on North Viking Island to practise cold-weather jumps."
+
+  - id: mil_fpjnrx
+    state: "country:CN"
+    parent: mil_vpyztr
+    type: command
+    names: {zh: 深空太空军马斯林山指挥中心, en: Deep Space Force Maslin Mountain Command Centre}
+    aliases: {zh: [马斯林山指挥中心], en: [Maslin Mountain Command Centre]}
+    founded: "2024.04"
+    hq: poi_bwm8fb
+    garrisons: [poi_bwm8fb, poi_bkhms6, poi_9xzf7s, poi_1e99xq, poi_ncp61s, poi_yje60z]
+    strength: 11000
+    commander:
+      title: {zh: 指挥中心司令员, en: Commander of the Command Centre}
+      name: {zh: 闻天枢, en: Wen Tianshu}
+    motto: {zh: "星港不眠", en: "Starport never sleeps"}
+    equipment:
+      zh: 星港指挥中心和群峰地下指挥城（备用指挥所），空间态势感知第二站（东岭相控阵雷达），空天飞行第一联队的空天飞机，反导拦截第五旅的拦截弹发射井群，以及深空太空军士官学校。
+      en: The Starport Command Centre and the High Peaks Underground Command Complex (its standby command post); Space Situational Awareness Station 2 (the East Ridge phased-array radar); the spaceplanes of the 1st Aerospace Flight Wing; the interceptor silos of the 5th Missile Defence Brigade; and the Deep Space Force NCO Academy.
+    notes:
+      zh: "马斯林山指挥中心是深空太空军在马斯林山的最高指挥机构，驻[[div_nytsvb]]的星港指挥中心，全天候指挥航天发射、在轨航天器、太空监视和反导作战。它的备用指挥所在[[div_q5h8zp]]的山体深处，与领地战区的战时指挥所共用一座地下指挥城。雪谷空天飞机基地的空天飞机可以往返大气层内外，群峰拦截弹阵地守护全岛免受导弹威胁。每次发射前，指挥中心都要和东营、雪谷两座空军基地以及星港防空阵地协调空域。"
+      en: "The Maslin Mountain Command Centre is the Deep Space Force's highest command at Maslin Mountain. From the Starport Command Centre in [[div_nytsvb]] it directs launches, spacecraft in orbit, space surveillance and missile defence around the clock. Its standby command post lies deep in the mountain in [[div_q5h8zp]], in the underground complex it shares with the wartime command post of the Territories Theatre. The spaceplanes of the Snow Valley Spaceplane Base fly in and out of the atmosphere, and the High Peaks Interceptor Field guards the whole island against missile attack. Before every launch the centre clears the airspace with the air bases at East Camp and Snow Valley and with the Starport Air Defence Site."
+
+  - id: mil_xje3sd
+    state: "country:CN"
+    parent: mil_ggyzcs
+    type: district
+    names: {zh: 中国人民解放军驻北维京岛部队, en: PLA North Viking Island Garrison}
+    aliases: {zh: [驻北维京岛部队], en: [North Viking Island Garrison]}
+    founded: "2016.02"
+    hq: bld_c3021p
+    zone: [div_fbfqv9]
+    colour: "#6B7F4E"
+    garrisons: [poi_e9jwd7, poi_rmf9wx, poi_6pdsh9, poi_f12qtt, poi_ez2t6k, poi_4mbfqk, poi_2b8f1g, poi_mk34my, poi_m4ryp1, poi_c83h0h, poi_z7rtqh, poi_4pegdx]
+    strength: 26000
+    commander:
+      title: {zh: 驻北维京岛部队司令员, en: Commander of the North Viking Island Garrison}
+      name: {zh: 哈尔瓦德·谢尔布雷德, en: Halvard Skjelbred}
+    motto: {zh: "雪峰之下，和平之城", en: "Below the snow peaks, a city of peace"}
+    equipment:
+      zh: 马斯林山联合训练基地的陆军寒区合成旅（合成第 34 旅），空军第七航空基地（歼击航空兵第 71 旅）和第八航空基地（特种航空兵第 82 团、运输航空兵第 83 团），无人机第 93 团，雷达第 46 旅和地空导弹第 31 旅，以及陆军寒区训练中心。
+      en: The army's cold-weather combined-arms brigade (the 34th Combined-Arms Brigade) at the Maslin Mountain Joint Training Base; the Air Force's 7th Air Base (71st Fighter Brigade) and 8th Air Base (82nd Special Mission Regiment and 83rd Transport Regiment); the 93rd Drone Regiment; the 46th Radar Brigade and 31st Surface-to-Air Missile Brigade; and the army's Cold-Weather Training Centre.
+    notes:
+      zh: "驻北维京岛部队由原北维京岛军区改编，几乎全部驻在[[div_rdypg7]]：陆军在雪谷，空军在东营和雪谷，雷达和防空阵地沿西岭和星港海岸分布。它的指挥部在和平区，按领地法律的说法叫「北维京岛维和部队指挥部」，和平区就因此得名。驻军负责全岛的联合防务，领地政府请求时参加雪灾和山难救援；航天器偏离落区时，雪谷营区的越野车队会和直升机一起去找返回舱。司令员[[per_dga8nz]]是第一位出任领地驻军司令员的维京人将领。"
+      en: "The North Viking Island Garrison was formed from the old North Viking Island Military District and is stationed almost entirely in [[div_rdypg7]]: the army at Snow Valley, the air force at East Camp and Snow Valley, and its radars and air-defence sites along the West Ridge and the Starport coast. Its headquarters is in Peace District and, in the words of the territory's law, is called the North Viking Island Peacekeeping Command, which gave the district its name. The garrison is responsible for the joint defence of the island and, when the territorial government asks, turns out for blizzards and mountain rescues; when a returning spacecraft misses its landing zone, the vehicle convoys of the Snow Valley Garrison go out with the helicopters to find the capsule. Its commander, [[per_dga8nz]], is the first Viking general to command a territorial garrison."
+
+  - id: mil_9vq5as
+    state: "country:CN"
+    parent: mil_ggyzcs
+    type: district
+    names: {zh: 中国人民解放军驻维京群岛部队, en: PLA Viking Islands Garrison}
+    aliases: {zh: [驻维京群岛部队], en: [Viking Islands Garrison]}
+    founded: "2016.02"
+    hq: div_xps98r
+    zone: [div_raat4g]
+    colour: "#8A5A44"
+    strength: 3200
+    commander:
+      title: {zh: 驻维京群岛部队司令员, en: Commander of the Viking Islands Garrison}
+      name: {zh: 祁明澈, en: Qi Mingche}
+    motto: {zh: "一岛一哨，一船一心", en: "A post on every island, one heart in every boat"}
+    equipment:
+      zh: 一个海防合成营、一个岸舰导弹营、一个海上搜救直升机大队和一个巡逻艇中队，以及沿各岛山顶的海上监视雷达。
+      en: A coastal-defence combined-arms battalion, a shore-to-ship missile battalion, a maritime search-and-rescue helicopter group and a patrol boat squadron, with sea-surveillance radars on the island summits.
+    notes:
+      zh: "驻维京群岛部队由原维京群岛军区缩编而成，是四支领地驻军里最小的一支，指挥部设在长船的[[div_xps98r]]。群岛没有大型军事基地，驻军分散在长船、阿克斯维克和阿夫琳港的几处营区，日常任务是海上监视和搜救。直升机大队一年要出动几百次，大部分是去外岛接急病的病人和救落水的渔民，群岛人叫它「红翼」。"
+      en: "The Viking Islands Garrison was cut down from the old Viking Islands Military District and is the smallest of the four territorial garrisons, with its headquarters in [[div_xps98r]] in Longship. The islands have no large military base; the garrison is spread over a few camps at Longship, Akkersvik and Port Aveline, and its daily work is sea surveillance and rescue. Its helicopter group flies several hundred missions a year, most of them to fetch the sick from the outer islands and to pick fishermen out of the water, and the islanders call it the Red Wings."
+
+  - id: mil_chzdq0
+    state: "country:CN"
+    parent: mil_ggyzcs
+    type: district
+    names: {zh: 中国人民解放军驻北冰洋领地部队, en: PLA Arctic Ocean Territory Garrison}
+    aliases: {zh: [驻北冰洋领地部队], en: [Arctic Ocean Territory Garrison]}
+    founded: "2016.02"
+    hq: div_m0b417
+    zone: [div_hpmerr]
+    colour: "#5E7FA3"
+    strength: 2800
+    commander:
+      title: {zh: 驻北冰洋领地部队司令员, en: Commander of the Arctic Ocean Territory Garrison}
+      name: {zh: 阿卡卢克·图瓦西, en: Aqqaluk Tuuvasi}
+    motto: {zh: "极夜也有哨兵", en: "Even the polar night has its sentries"}
+    honours:
+      - {zh: "集体一等功（2029，补给船停航期间向北岸城镇空投药品和燃料）", en: "First-Class Merit, collective (2029, air-dropping medicines and fuel to the north-coast towns while the supply ships were stopped)"}
+    uniform:
+      zh: 松枝绿常服；野外穿白色和浅灰色极地防寒服、毛皮护耳帽和雪地护目镜，左臂佩领地驻军臂章（北极星和冰山）。
+      en: The pine-green service uniform; in the field, white and pale grey polar cold-weather suits, fur-lined ear-flap hats and snow goggles, with the garrison's sleeve patch of the pole star over an iceberg.
+      prompt: "a white and pale grey polar cold-weather PLA uniform with a fur-lined ear-flap hat bearing a red star badge, a sleeve patch of the pole star over an iceberg, shoulder boards with gold stars, an icy Arctic coast behind"
+    equipment:
+      zh: 一个极地合成营、一个雪地侦察连、一个运输直升机大队和一个固定翼运输机中队，装备铰接式全地形履带车和雪地摩托。
+      en: A polar combined-arms battalion, a snow reconnaissance company, a transport helicopter group and a fixed-wing transport squadron, with articulated all-terrain tracked carriers and snowmobiles.
+    notes:
+      zh: "驻北冰洋领地部队由原北冰洋领地军区缩编而成，指挥部设在北岸的[[div_m0b417]]，驻地与领地海警的破冰船基地相邻。按领地法律，驻军在[[div_dk2gh7]]内新设营地须经自治区议事会同意，所以它只在西尔米努卡和首府机场旁有两处营区。2028 年冬天补给船停航，北岸几个小镇断了药品和燃料，驻军的运输机和直升机在极夜里空投了两个多月，第二年获集体一等功。司令员[[per_f1xa0f]]是西尔米努卡人，也是第一位塔夫鲁纳克族将领。"
+      en: "The Arctic Ocean Territory Garrison was cut down from the old Arctic Ocean Territory Military District. Its headquarters is in [[div_m0b417]] on the north coast, next to the icebreaker base of the territory's coast guard. Under territorial law the garrison needs the regional council's consent to open a new camp in [[div_dk2gh7]], so it keeps only two camps, at Sirminuqa and beside the capital's airport. In the winter of 2028, when the supply ships stopped and several north-coast towns ran out of medicine and fuel, the garrison's transports and helicopters dropped supplies through the polar night for more than two months, and the next year it won a collective First-Class Merit. Its commander, [[per_f1xa0f]], is from Sirminuqa and is the first Tavrunaq general."
+
+  - id: mil_68tz74
+    state: "country:CN"
+    parent: mil_ggyzcs
+    type: district
+    names: {zh: 中国人民解放军驻长夏群岛部队, en: PLA Everlong Summer Islands Garrison}
+    aliases: {zh: [驻长夏群岛部队], en: [Everlong Summer Islands Garrison]}
+    founded: "2016.02"
+    hq: div_khxhrn
+    zone: [div_khxhrn, div_kv6b3e, div_6kjc7x, div_5tgnmz, div_24d8z4, div_11j4xw, div_8hy4nc, div_mzhe0m, div_k4tk68, div_7z142e, div_bca7d9, div_a0nff8, div_3skbd8, div_3x32j4, div_qsykjk, div_5z620y, div_xazhxw]
+    colour: "#B08A3E"
+    garrisons: [poi_3yn82m]
+    strength: 5500
+    commander:
+      title: {zh: 驻长夏群岛部队司令员, en: Commander of the Everlong Summer Islands Garrison}
+      name: {zh: 唐启越, en: Tang Qiyue}
+    motto: {zh: "长夏不尽，守望相助", en: "An endless summer, and we keep watch for each other"}
+    uniform:
+      zh: 浅卡其色热带短袖常服，软檐丛林帽或贝雷帽，左臂佩领地驻军臂章（朝阳和棕榈叶）；雨季野外穿丛林迷彩。
+      en: A light khaki short-sleeved tropical service uniform with a soft jungle hat or beret and the garrison's sleeve patch of a rising sun and palm leaf; in the rainy season, jungle camouflage in the field.
+      prompt: "a light khaki short-sleeved PLA tropical service uniform with shoulder boards bearing gold stars, a sleeve patch of a rising sun and palm leaf, a beret with a red star badge, tropical palms behind"
+    equipment:
+      zh: 空军第十五航空基地（歼击航空兵第 151 旅），一个海防合成营、一个工兵营和一个搜救直升机大队。
+      en: The Air Force's 15th Air Base (151st Fighter Brigade), a coastal-defence combined-arms battalion, an engineer battalion and a search-and-rescue helicopter group.
+    notes:
+      zh: "驻长夏群岛部队由原长夏群岛军区缩编而成，指挥部设在首府[[div_khxhrn]]，最大的单位是[[div_xp7ha2]]卡朗加区的空军第十五航空基地。长夏群岛几乎没有台风和地震，驻军的工兵营主要在雨季帮助山区修路，搜救直升机常年在海上巡航。领地防务和外交归中央，驻军与领地政府之间的事务经中央政府高级国务督办办公室协调。瓦希拉群岛的海军基地不归它管，由长夏舰队负责。"
+      en: "The Everlong Summer Islands Garrison was cut down from the old Everlong Summer Islands Military District. Its headquarters is in the capital, [[div_khxhrn]], and its largest unit is the Air Force's 15th Air Base at Karanga in [[div_xp7ha2]]. The islands see almost no typhoons or earthquakes; the engineer battalion mostly helps keep mountain roads open in the rainy season, and the rescue helicopters patrol the sea all year. Defence and foreign affairs belong to the central government, and dealings between the garrison and the territorial government go through the office of the central government's Senior State Commissioner. The naval base in the Vahira Islands is not its responsibility but the Everlong Summer Fleet's."
+
+  - id: mil_764h6z
+    state: "country:CN"
+    parent: mil_ggyzcs
+    type: fleet
+    names: {zh: 海军长夏舰队, en: Everlong Summer Fleet}
+    aliases: {zh: [长夏舰队], en: [PLA Navy Everlong Summer Fleet]}
+    founded: "2016.02"
+    hq: poi_vvtz3y
+    zone: [div_ykkw7q]
+    colour: "#2F5D7C"
+    garrisons: [poi_vvtz3y, poi_zmkwxe, poi_esfqre, poi_gb80dh, poi_2nzds5, poi_mdw6r5]
+    strength: 12000
+    commander:
+      title: {zh: 长夏舰队司令员, en: Commander of the Everlong Summer Fleet}
+      name: {zh: 塔维萨·奥鲁南, en: Tavisa Orunam}
+    motto: {zh: "大洋深处有我们的家", en: "Our home is deep in the ocean"}
+    uniform:
+      zh: 海军白色夏季常服全年穿着，舰员佩长夏舰队臂章（金锚和朝阳）；潜艇兵穿深蓝色连体服。
+      en: The Navy's white summer service dress worn all year, with the Everlong Summer Fleet patch of a gold anchor and rising sun for ships' crews; submariners wear dark blue coveralls.
+      prompt: "a white PLA Navy summer service uniform with navy-blue shoulder boards bearing gold stars, a sleeve patch of a gold anchor and rising sun, a white-topped peaked cap with a gold anchor and red star badge, a tropical harbour behind"
+    equipment:
+      zh: 海军第九潜艇支队（塔鲁卡洞库的十二个泊位），第三十一无人舰艇支队，海军航空兵第二十一舰载机师，第五定向能防空营，第一浮动保障平台，以及赫维拉岛外海的发电场和海底研究站。
+      en: The 9th Submarine Flotilla (twelve berths in the Taruka pens), the 31st Unmanned Vessel Flotilla, the 21st Naval Air Division, the 5th Directed-Energy Air Defence Battalion and the 1st Floating Support Platform, with the power field and seabed research station off Hevila Island.
+    notes:
+      zh: "长夏舰队是海军唯一驻在热带大洋上的舰队，以[[div_ykkw7q]]的三座岛为基地：瓦希拉岛上是舰队司令部、地下作战指挥中心和电磁弹射的岛屿机场，塔鲁卡岛的山体里是十二个泊位的潜艇洞库和无人舰艇船坞，赫维拉岛上是激光防空阵地和浮动平台。基地离最近的有人岛也有两百多公里，补给船从[[div_xazhxw]]的码头出发。官兵和文职技术人员约一万二千人，在基鲁迈联合邦的皮卢选区投票。舰队司令员[[per_rdvrfg]]生在基鲁迈岛，是第一位伊武兰族将领。"
+      en: "The Everlong Summer Fleet is the Navy's only fleet based on the tropical ocean, on the three islands of [[div_ykkw7q]]: fleet headquarters, the underground operations centre and the island airfield with its electromagnetic catapults on Vahira, the twelve-berth submarine pens and unmanned vessel docks inside the hills of Taruka, and the laser air-defence site and floating platform at Hevila. The base is more than two hundred kilometres from the nearest inhabited island, and its supply ships sail from the quay in [[div_xazhxw]]. Its twelve thousand sailors and civilian technicians vote in the Pilu constituency of the Commonwealth of Kirumai. Its commander, [[per_rdvrfg]], was born on Kirumai and is the first Ivuran admiral."
+
+  # ── People's Armed Police ──
+  - id: mil_9zz062
+    state: "country:CN"
+    type: gendarmerie
+    names: {zh: 中国人民武装警察部队, en: People's Armed Police}
+    aliases: {zh: [武警部队], en: [Chinese People's Armed Police Force]}
+    founded: "1982.06"
+    hq: "country:CN"
+    strength: 520000
+    commander:
+      title: {zh: 司令员, en: Commander}
+      name: {zh: 聂金凤, en: Nie Jinfeng}
+    offices:
+      - title: {zh: 武警部队政治委员, en: Political Commissar of the People's Armed Police}
+        name: {zh: 汤立军, en: Tang Lijun}
+    motto: {zh: "忠诚卫士，维稳处突", en: "Loyal guardians, keeping order and meeting emergencies"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: First Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 大校, en: Senior Colonel}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: 橄榄绿常服，大檐帽上是武警帽徽（盾牌、五星、长城和松枝），领花为金色盾牌，左臂佩「中国武警」臂章；执勤时穿深橄榄色作训服和防刺背心。
+      en: An olive-green service uniform; the peaked cap carries the Armed Police badge of a shield, star, Great Wall and pine sprays, the collar badges are gold shields and the left sleeve bears the 'China Armed Police' patch; on duty, dark olive fatigues and a stab vest.
+      prompt: "an olive-green Chinese People's Armed Police service uniform, a peaked cap with a shield, star and Great Wall badge, gold shield collar badges, a 'China Armed Police' sleeve patch, shoulder boards with gold stars, ribbon bars"
+    equipment:
+      zh: 三十一个省级内卫总队，两个机动总队，中国海警局，以及特种警察学院和各总队的特战支队；装备轻型装甲车、直升机和无人机。
+      en: Thirty-one provincial internal-security corps, two mobile corps, the China Coast Guard, the Special Police College and the special operations detachments of each corps, with light armoured vehicles, helicopters and drones.
+    notes:
+      zh: "中国人民武装警察部队 1982 年 6 月组建，2018 年起由中共中央军事委员会集中统一领导，不再归国务院和军委双重领导，海警队伍也在这一年划入武警。它的内卫总队在各省守卫要地、处置突发事件，两个机动总队是全国机动的反恐和救援力量。武警不在四块领地驻扎，领地的治安由领地警察负责。司令员[[per_ssezga]]是武警第一位女性司令员。"
+      en: "The People's Armed Police was formed in June 1982. Since 2018 it has been under the sole and unified leadership of the Central Military Commission instead of the joint command of the State Council and the Commission, and in the same year the coast guard was placed under it. Its internal-security corps guard key sites and handle emergencies in each province, and its two mobile corps are national forces for counter-terrorism and rescue. The Armed Police are not stationed in any of the four territories, where policing belongs to the territorial police forces. Its commander, [[per_ssezga]], is the first woman to lead it."
+
+  - id: mil_27n772
+    state: "country:CN"
+    parent: mil_9zz062
+    type: coast_guard
+    names: {zh: 中国海警局, en: China Coast Guard}
+    aliases: {zh: [中国海警], en: [China Coast Guard Bureau]}
+    founded: "2013.07"
+    hq: "country:CN"
+    strength: 21000
+    commander:
+      title: {zh: 局长, en: Director}
+      name: {zh: 甘海澄, en: Gan Haicheng}
+    motto: {zh: "维权执法，守护蓝色国土", en: "Enforcing our rights, guarding the blue territory"}
+    uniform:
+      zh: 藏青色海警制服，左臂海警徽（锚、盾和「中国海警」字样），白顶大檐帽；船上穿深蓝色作训服和橙色救生衣。
+      en: A dark navy-blue coast guard uniform with the coast guard badge of an anchor, shield and the words 'China Coast Guard' on the left sleeve and a white-topped peaked cap; aboard, dark blue working dress and an orange life jacket.
+      prompt: "a dark navy-blue China Coast Guard officer's uniform with an anchor-and-shield 'China Coast Guard' sleeve badge, a white-topped peaked cap, shoulder boards with gold stars, a grey sea and a white cutter with a blue stripe behind"
+    equipment:
+      zh: 一百五十多艘千吨级以上的海警船（其中几艘万吨级），数百艘小型巡逻艇，固定翼巡逻机、直升机和海上无人机；北海、东海、南海三个分局。
+      en: More than a hundred and fifty cutters of over a thousand tonnes, several of them over ten thousand, hundreds of small patrol boats, and fixed-wing patrol aircraft, helicopters and maritime drones, in North Sea, East Sea and South Sea regional bureaus.
+    notes:
+      zh: "中国海警局 2013 年由几支海上执法队伍合并组建，2018 年 7 月划归武警部队，对外仍称中国海警局，担负海上维权执法、渔业执法、缉私和搜救。它的船是白色船身，船首有一道蓝色斜纹和「中国海警」字样，大型海警船的吨位比许多国家的驱逐舰还大。四块领地有各自的领地海警，不归中国海警局管，只在远洋搜救时互相协作。"
+      en: "The China Coast Guard was formed in 2013 by merging several maritime law-enforcement agencies and in July 2018 was placed under the People's Armed Police, keeping its name for outside use; it enforces China's maritime rights, fisheries law and customs at sea, and carries out search and rescue. Its ships are white with a blue diagonal stripe and the words 'China Coast Guard' at the bow, and its largest cutters displace more than many navies' destroyers. The four territories each have a coast guard of their own, which does not answer to the China Coast Guard, and the two work together only on ocean rescues."
+
+  - id: mil_geatze
+    state: "country:CN"
+    parent: mil_9zz062
+    type: gendarmerie
+    names: {zh: 武警第一机动总队, en: PAP First Mobile Corps}
+    aliases: {zh: [武警部队第一机动总队], en: [People's Armed Police First Mobile Corps]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 60000
+    commander:
+      title: {zh: 第一机动总队司令员, en: Commander of the First Mobile Corps}
+      name: {zh: 骆峥, en: Luo Zheng}
+    motto: {zh: "召之即来，来之能战", en: "Here when called, ready to fight when here"}
+    equipment:
+      zh: 十几个机动支队、两个特战支队（包括「雪豹突击队」式的反恐突击队）、一个直升机支队、一个工化支队和一个交通运输支队。
+      en: A dozen and more mobile detachments, two special operations detachments (among them the counter-terrorist assault teams of the Snow Leopard type), a helicopter detachment, an engineer and chemical detachment and a transport detachment.
+    notes:
+      zh: "武警第一机动总队 2018 年 1 月组建，总部在河北石家庄，是武警部队在华北、东北和西北的机动力量，担负反恐处突和抢险救灾。它的特战支队每年参加国际特种兵比武，直升机支队在山区救援中常常是第一批到场的。现任武警司令员[[per_ssezga]]曾任总队司令员，2044 年由[[per_ss7pwc]]接任。"
+      en: "The PAP First Mobile Corps was formed in January 2018 with its headquarters at Shijiazhuang in Hebei, as the Armed Police's mobile force for north, north-east and north-west China, handling counter-terrorism, emergencies and disaster relief. Its special operations detachments compete in international special forces contests every year, and its helicopter detachment is often first on the scene in mountain rescues. The present Commander of the Armed Police, [[per_ssezga]], once led the corps; [[per_ss7pwc]] took over in 2044."
+
+  - id: mil_2wydf9
+    state: "country:CN"
+    parent: mil_9zz062
+    type: gendarmerie
+    names: {zh: 武警北京市总队, en: PAP Beijing Corps}
+    aliases: {zh: [武警部队北京市总队], en: [People's Armed Police Beijing Corps]}
+    founded: "1983.04"
+    hq: "country:CN"
+    strength: 30000
+    commander:
+      title: {zh: 北京市总队司令员, en: Commander of the Beijing Corps}
+      name: {zh: 庄晓晴, en: Zhuang Xiaoqing}
+    motto: {zh: "首都安全，重于泰山", en: "The capital's safety weighs more than Mount Tai"}
+    equipment:
+      zh: 十个执勤支队、一个特战支队（「猎鹰突击队」）、一个机动支队和一个女子特警队，负责中央机关、使馆区、机场和重要目标的警卫。
+      en: Ten guard detachments, a special operations detachment (the Falcon Commando Unit), a mobile detachment and a women's special police team, guarding the central government buildings, the embassy district, the airports and other key sites.
+    notes:
+      zh: "武警北京市总队负责首都中央机关、外国使馆和重要目标的警卫，以及重大活动的安保，是武警部队中任务最重的总队之一。天安门广场上站岗的武警哨兵就出自这里。现任武警司令员[[per_ssezga]]曾任北京市总队参谋长和总队长，2047 年起由[[per_6bsm4y]]指挥。"
+      en: "The PAP Beijing Corps guards the capital's central government buildings, foreign embassies and other key sites and provides security for great occasions, one of the busiest corps in the Armed Police. The sentries on Tiananmen Square come from it. The present Commander of the Armed Police, [[per_ssezga]], was once its chief of staff and commander, and since 2047 it has been led by [[per_6bsm4y]]."

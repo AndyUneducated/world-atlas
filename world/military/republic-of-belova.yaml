@@ -1,0 +1,174 @@
+# Armed forces (M229): Republic of Belova (div_4f0pgt). An all-volunteer force of about 12,000 on three-year terms,
+# formed in 2018 after the Sundering: the Belova Defence Force (one infantry brigade with a rapid reaction battalion,
+# the Air Guard of helicopters, drones and air defences, and the Special Operations Group) and the Belova Coast Guard,
+# which has its own American-style ranks. Small, well equipped, partly maintained by foreign contractors, backed by
+# China. Wars: the frozen Ambovy Smuggling War (anti-narcotics operations, ceasefire 2040) and drone and intelligence
+# support to Sahiliya in the active West Coast War. Highest rank: major general, held only by the Commander. Honours:
+# pomp low.
+forces:
+  - id: mil_b3ajzn
+    state: div_4f0pgt
+    type: armed_forces
+    names: {zh: 贝洛瓦国防军, en: Belova Defence Force, art-x-ranova: "Tafika Miaro an'i Belova"}
+    aliases: {zh: [贝洛瓦国防军司令部], en: [Belova Defence Force headquarters, Belovan Defence Force]}
+    founded: "2018.02"
+    hq: poi_ts1nd9
+    garrisons: [poi_ts1nd9, poi_jrpe5h, poi_bqahne]
+    strength: 9500
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 乔纳里·安德里亚马纳利纳, en: Jaonary Andriamanalina}
+    motto: {zh: "小而准", en: "Small and sharp"}
+    titles: []
+    honours: []
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: First Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+    uniform:
+      zh: 沙色常服，肩章，左胸姓名牌和一排勋表；日常戴沙色作训帽，礼仪场合戴深棕色贝雷帽，帽徽是一只金色的海湾帆船。野战服是沙色和灰绿色的数码迷彩。
+      en: A sand-coloured service uniform with shoulder boards, a name tape and a row of ribbon bars on the left breast; a sand patrol cap for everyday and a dark brown beret for ceremony, its badge a gold bay sailing boat. Field dress is sand-and-grey-green digital camouflage.
+      prompt: "a sand-coloured service uniform with shoulder boards, a name tape and a row of ribbon bars, a dark brown beret with a small gold sailing-boat badge, a bay with glass towers behind"
+    equipment:
+      zh: 轮式装甲车约一百辆、自行迫击炮、十二架通用直升机和六架武装直升机、三个中队的侦察和攻击无人机、中程防空导弹两个连和便携式防空导弹；无人机和雷达多从中国购买，部分由外国承包商维护。
+      en: About 100 wheeled armoured vehicles, self-propelled mortars, twelve utility and six attack helicopters, three squadrons of reconnaissance and strike drones, two batteries of medium-range air-defence missiles and portable air-defence missiles; most drones and radars are bought from China, and some are maintained by foreign contractors.
+    notes:
+      zh: "贝洛瓦国防军在 2018 年由原联合共和国西部军区留在贝洛瓦的军官和临时政府招募的志愿兵组建，从来没有义务兵：十八到三十岁的公民可以签三年役期，续约一次在服役奖章的绶带上加一枚银扣。它只有一个步兵旅、一个空中警备队和一个特种作战大队，主张「小而准」，把钱花在无人机、夜间作战和情报上。2036 年到 2040 年它对安博维卡特尔发动过多次缉毒行动，停火后冲突冻结；西岸战争中它不派地面部队，只向萨希利亚提供情报和无人机支援。司令由总统提名、国会国防与情报委员会听证后任命。"
+      en: "The Belova Defence Force was formed in 2018 from officers of the old United Republic's Western Military District who stayed in Belova and volunteers recruited by the provisional government, and it has never had conscripts: citizens of 18 to 30 sign on for three years, and each re-enlistment adds a silver clasp to the ribbon of the service medal. It has just one infantry brigade, the Air Guard and the Special Operations Group, and its creed is 'small and sharp', with the money going on drones, night fighting and intelligence. From 2036 to 2040 it mounted a series of anti-narcotics operations against the Ambovy cartels, frozen since the ceasefire; in the West Coast War it sends no ground troops and gives Sahiliya intelligence and drone support. The Commander is nominated by the President and appointed after a hearing in Congress's Defence and Intelligence Committee."
+
+  - id: mil_958tbm
+    state: div_4f0pgt
+    parent: mil_b3ajzn
+    type: brigade
+    names: {zh: 贝洛瓦国防军第 1 步兵旅, en: "1st Infantry Brigade, Belova Defence Force"}
+    aliases: {zh: [贝洛瓦第一步兵旅], en: [1st Infantry Brigade of the Belova Defence Force]}
+    founded: "2018.04"
+    hq: poi_hznx5n
+    zone: [div_xfvevz, div_ah0qbp]
+    colour: "#B08D57"
+    garrisons: [poi_hznx5n, poi_bqahne, poi_jrpe5h]
+    strength: 5200
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 奥马里·基巴哈, en: Omari Kibaha}
+    motto: {zh: "二十分钟到安博塔", en: "Twenty minutes to Ambota"}
+    titles: []
+    honours: []
+    equipment:
+      zh: 三个摩托化步兵营、第 1 快速反应营、一个自行迫击炮营和一个工兵连，轮式装甲车约一百辆；快速反应营按演练可以坐贝安高速铁路二十分钟到达安博塔。
+      en: Three motorised infantry battalions, the 1st Rapid Reaction Battalion, a self-propelled mortar battalion and an engineer company, with about 100 wheeled armoured vehicles; in drills the rapid reaction battalion reaches Ambota in twenty minutes on the Belova–Ambota high-speed railway.
+    notes:
+      zh: "第 1 步兵旅是国防军唯一的地面作战旅，驻首都的贝洛瓦兵营，负责首都、内陆的安博塔和与安博维、梅纳瓦利、萨希利亚接壤的边界。旅属的第 1 快速反应营西岸战争期间在萨希利亚边境警戒过六年，营长是后来的国防军司令[[per_1jgtem]]。旅的口号来自一次演练：快速反应营全营坐贝安高速铁路的早班车，二十分钟后在安博塔站列队。旅里的志愿兵一半来自首都的码头区和难民营外的街区。"
+      en: "The 1st Infantry Brigade is the Defence Force's only ground combat brigade, based at Belova Barracks in the capital, and covers the capital, inland Ambota and the borders with Ambovy, Menavaly and Sahiliya. Its 1st Rapid Reaction Battalion spent six years guarding the Sahiliyan border during the West Coast War under a commander who later led the whole Defence Force, [[per_1jgtem]]. The motto comes from a drill in which the whole rapid reaction battalion boarded the early Belova–Ambota high-speed train and formed up at Ambota station twenty minutes later. Half the brigade's volunteers come from the capital's dock districts and the streets outside the refugee camps."
+
+  - id: mil_pr78zn
+    state: div_4f0pgt
+    parent: mil_b3ajzn
+    type: air_command
+    names: {zh: 贝洛瓦国防军空中警备队, en: Belova Defence Force Air Guard}
+    aliases: {zh: [空中警备队, 贝洛瓦空中警备队], en: [Air Guard, Belovan Air Guard]}
+    founded: "2018.09"
+    hq: poi_06ks4j
+    garrisons: [poi_06ks4j]
+    strength: 2300
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 法妮·拉科托松, en: Fany Rakotoson}
+    motto: {zh: "海湾上空没有盲区", en: "No blind spot over the bay"}
+    uniform:
+      zh: 沙色常服配浅蓝色贝雷帽，胸前银色飞行或无人机操作员徽章；飞行时穿橄榄色飞行服。
+      en: The sand service uniform with a light blue beret and silver pilot's or drone operator's wings on the chest; olive flight suits in the air.
+      prompt: "a sand-coloured service uniform with a light blue beret and silver wings on the chest, shoulder boards and a ribbon bar, helicopters on a coastal airfield behind"
+    equipment:
+      zh: 十二架通用直升机、六架武装直升机、三个无人机中队、两个中程防空导弹连和贝洛瓦雷达站，没有战斗机。
+      en: Twelve utility helicopters, six attack helicopters, three drone squadrons, two medium-range air-defence missile batteries and the Belova radar station; no fighters.
+    notes:
+      zh: "空中警备队是国防军的空中力量，不叫空军，因为它没有一架战斗机：直升机、无人机和防空导弹就是它的全部。贝洛瓦雷达站是它的第一雷达站，二十四小时监视海湾和南面梅纳瓦利的空域。西岸战争期间，向萨希利亚提供的无人机支援都由它的无人机中队飞，操作员坐在首都的方舱里。直升机中队的发动机由一家外国承包商维护，国会每年都要为这份合同争论一次。"
+      en: "The Air Guard is the Defence Force's air arm, and it is not called an air force because it has not a single fighter: helicopters, drones and air-defence missiles are all it has. The Belova radar station is its First Radar Station, watching the bay and Menavaly's airspace to the south around the clock. In the West Coast War the drone support given to Sahiliya is flown by its drone squadrons, from operators sitting in shelters in the capital. The helicopter squadrons' engines are maintained by a foreign contractor, and Congress argues over the contract every year."
+
+  - id: mil_13zteh
+    state: div_4f0pgt
+    parent: mil_b3ajzn
+    type: special
+    names: {zh: 贝洛瓦国防军特种作战大队, en: "Special Operations Group, Belova Defence Force"}
+    aliases: {zh: [特种作战大队, 贝洛瓦特种作战大队], en: [Special Operations Group, Belovan Special Operations Group]}
+    founded: "2024.06"
+    hq: poi_bqahne
+    garrisons: [poi_bqahne, poi_ts1nd9]
+    strength: 600
+    commander:
+      title: {zh: 大队长, en: Group Commander}
+      name: {zh: 尼安齐·拉贝阿里韦洛, en: Niantsy Rabearivelo}
+    motto: {zh: "夜里是我们的", en: "The night is ours"}
+    uniform:
+      zh: 沙色常服配墨绿色贝雷帽，帽徽是一把匕首穿过帆船；作战时穿黑色夜间作战服。
+      en: The sand service uniform with a dark green beret whose badge is a dagger through a sailing boat; black night-fighting dress in action.
+      prompt: "a sand-coloured service uniform with a dark green beret bearing a dagger-and-sailing-boat badge, shoulder boards, a night harbour behind"
+    equipment:
+      zh: 三个特种作战连、一个海上突击排、一个无人机侦察排，配夜视器材、快艇和两架专用直升机。
+      en: Three special operations companies, a maritime assault platoon and a drone reconnaissance platoon, with night-vision equipment, fast boats and two dedicated helicopters.
+    notes:
+      zh: "特种作战大队 2024 年组建，2036 年到 2040 年对安博维卡特尔的历次缉毒行动都由它打头阵，大多是夜里乘快艇和直升机去袭击边境上的藏货点。那几年的大队长是现任国防军司令[[per_1jgtem]]。停火以后它转向反恐、人质营救和海上拦截，和海岸警卫队的南部巡逻支队一起训练。队员要服满一个三年役期才能报名选拔，每年选拔的淘汰率在八成以上。"
+      en: "The Special Operations Group was formed in 2024 and led every anti-narcotics operation against the Ambovy cartels from 2036 to 2040, mostly night raids by fast boat and helicopter on stash sites along the border; its commander in those years is now Commander of the Defence Force, [[per_1jgtem]]. Since the ceasefire it has turned to counter-terrorism, hostage rescue and interdiction at sea, training with the Coast Guard's Southern Patrol Squadron. Soldiers must complete one three-year term before they may try out, and more than four in five fail selection each year."
+
+  - id: mil_kvg3k9
+    state: div_4f0pgt
+    type: coast_guard
+    names: {zh: 贝洛瓦海岸警卫队, en: Belova Coast Guard, art-x-ranova: "Mpiambina morontsiraka an'i Belova"}
+    aliases: {zh: [贝洛瓦海岸警卫队司令部], en: [Belova Coast Guard headquarters, Belovan Coast Guard]}
+    founded: "2018.03"
+    hq: poi_m07shx
+    garrisons: [poi_m07shx]
+    strength: 2500
+    commander:
+      title: {zh: 司令, en: Commandant}
+      name: {zh: 海因戈·拉哈里, en: Haingo Rahary}
+    motto: {zh: "海湾开放，也看得紧", en: "An open bay, closely watched"}
+    honours:
+      - {zh: "共和国功绩勋章（集体授予，2041，缉毒行动期间扣押走私船六十余艘）", en: "Order of Merit of the Republic (conferred on the Coast Guard, 2041, for seizing more than sixty smuggling boats during the anti-narcotics operations)"}
+    ranks:
+      - {zh: 海岸警卫队少尉, en: Ensign}
+      - {zh: 海岸警卫队中尉, en: Lieutenant (junior grade)}
+      - {zh: 海岸警卫队上尉, en: Lieutenant}
+      - {zh: 海岸警卫队少校, en: Lieutenant Commander}
+      - {zh: 海岸警卫队中校, en: Commander}
+      - {zh: 海岸警卫队上校, en: Captain}
+      - {zh: 海岸警卫队准将, en: Commodore}
+    uniform:
+      zh: 白色夏季制服和白顶大檐帽，肩章上是金色条纹，左胸一排勋表；巡逻时穿深蓝色作训服，右臂一道红色斜条。
+      en: A white summer uniform and white-topped peaked cap, gold stripes on the shoulder boards and a row of ribbon bars; on patrol, dark blue working dress with a red diagonal stripe on the right sleeve.
+      prompt: "a white coast guard officer's uniform with gold-striped shoulder boards and a white-topped peaked cap, a row of ribbon bars, a tropical bay with sailing boats behind"
+    equipment:
+      zh: 二十四艘巡逻艇、六艘拦截快艇、两艘近海巡逻舰、一个无人机中队和一架海上巡逻机，夜视雷达正在逐艘加装。
+      en: Twenty-four patrol boats, six fast interceptors, two offshore patrol vessels, a drone squadron and one maritime patrol aircraft; night-vision radars are being fitted boat by boat.
+    notes:
+      zh: "贝洛瓦海岸警卫队 2018 年和国防军同时组建，归国防部管，但有自己的司令和美式军衔。它的海湾巡逻支队守首都外的海湾和港口，南部巡逻支队守与梅纳瓦利交界的南部海岸和通往安博维的河口。缉毒行动期间南部巡逻支队四年里扣押了六十多艘走私船，国会为此向海岸警卫队集体授予共和国功绩勋章。每年共和国日，总统在海湾边检阅的就是它的巡逻艇。"
+      en: "The Belova Coast Guard was formed in 2018 alongside the Defence Force and answers to the Ministry of Defence, but has its own Commandant and American-style ranks. Its Bay Patrol Squadron guards the bay and port off the capital, and its Southern Patrol Squadron the southern coast along Menavaly and the river mouths that lead to Ambovy. During the anti-narcotics operations the Southern Patrol Squadron seized more than sixty smuggling boats in four years, for which the Coast Guard as a whole was given the Order of Merit of the Republic. Each Republic Day the President reviews its patrol boats from the bayside."
+
+  - id: mil_sca3gv
+    state: div_4f0pgt
+    parent: mil_kvg3k9
+    type: flotilla
+    names: {zh: 贝洛瓦海岸警卫队海湾巡逻支队, en: "Bay Patrol Squadron, Belova Coast Guard"}
+    aliases: {zh: [海湾巡逻支队], en: [Bay Patrol Squadron]}
+    founded: "2018.03"
+    hq: poi_m07shx
+    garrisons: [poi_m07shx]
+    strength: 900
+    commander:
+      title: {zh: 支队长, en: Squadron Commander}
+      name: {zh: 陈海澜, en: Chen Hailan}
+    motto: {zh: "节日照样值班", en: "On watch on holidays too"}
+    titles:
+      - {zh: "检阅支队（每年共和国日接受总统检阅，水兵的叫法）", en: "The Review Squadron (for the President's review every Republic Day; its sailors' name for it)"}
+    equipment:
+      zh: 十四艘巡逻艇（包括「鲣鸟」号和「海豚」号）、两艘拦截快艇和一艘港口消防船。
+      en: Fourteen patrol boats, among them the Booby and the Dolphin, two fast interceptors and a harbour fireboat.
+    notes:
+      zh: "海湾巡逻支队驻贝洛瓦海岸巡逻基地，负责首都外的海湾、港口航道和每年十二月海湾节的帆船赛海面。海岸警卫队司令[[per_ysj232]]在这个支队当过航海官、艇长和支队长。每年共和国日，支队的巡逻艇排成一列从总统面前驶过；海湾节的晚上，烟花在头顶炸开时，支队的艇在帆船之间来回巡逻。"
+      en: "The Bay Patrol Squadron is based at the Belova Coastal Patrol Base and covers the bay off the capital, the harbour channels and, each December, the race course of the Belova Bay Festival. The Commandant of the Coast Guard, [[per_ysj232]], served in it as navigating officer, skipper and squadron commander. Every Republic Day its patrol boats file past the President in line; on festival nights, with fireworks bursting overhead, its boats patrol between the yachts."

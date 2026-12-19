@@ -1,0 +1,426 @@
+# Armed forces (M229): Great Heng Dynasty (div_st5cb2). A restored court army of 20,000 regulars and 60,000 men on the
+# militia rolls, under the Ministry of War and the Son of Heaven: the Imperial Guards (禁军) of the Palace Command in two
+# Guards (卫), the Frontier Army (边军) in two garrisons (镇) facing Tsimarovo and the south, the Imperial Navy (水师) of
+# the single Chengtian Squadron (营), and the Prefectural Militia (府兵) in two circuits (路). No combat aircraft.
+# Ranks are the Ming military prestige titles (武散阶, Senior Seventh to Senior First Rank), worn as mandarin squares
+# (补子) on the chest; posts follow Song–Ming–Qing models: 殿前都指挥使 / 指挥使 / 营指挥 / 都头 in the Guards,
+# 都督 / 总兵 / 副总兵 / 参将 / 营指挥 / 哨官 in the Frontier Army, 提督 / 统制 / 统领 / 管带 in the Navy and
+# 都总管 / 路总管 / 府总管 in the Militia. The five banners follow the five directions: yellow for the Guards at the
+# centre, azure for the eastern garrison, vermilion for the southern, white for the western sea, black for the militia
+# of the northern border. Women do not serve in arms (the state's military service rule); a woman censor of the Censorate
+# watches the Frontier Army as its civil supervisor. Pomp high: imperial plaques, titles and collective honours.
+forces:
+  - id: mil_0amb1e
+    state: div_st5cb2
+    type: guard
+    names: {zh: 禁军, en: Imperial Guards}
+    aliases: {zh: [大衡禁军, 禁军殿前司], en: [Great Heng Imperial Guards, Palace Command of the Imperial Guards]}
+    founded: "2017.10"
+    hq: poi_sap5nd
+    garrisons: [poi_sap5nd, poi_xn1rba]
+    strength: 3600
+    commander:
+      title: {zh: 殿前都指挥使, en: Commander of the Palace Guards}
+      name: {zh: 皇甫景仁, en: Huangfu Jingren}
+    offices:
+      - title: {zh: 殿前副都指挥使, en: Deputy Commander of the Palace Guards}
+        name: {zh: 呼延守正, en: Huyan Shouzheng}
+    motto: {zh: "拱卫宸极，夙夜匪懈", en: "Guard the Pole Star of the throne, unwearied by day and night"}
+    titles:
+      - {zh: "天子亲军（太祖复礼元年诏书所赐）", en: "The Son of Heaven's Own Army (granted by the founder's edict, first year of Fuli, 2017)"}
+      - {zh: "黄旗禁旅（五方旗中居中央之位）", en: "The Yellow-Banner Guard (holding the centre among the five banners of the directions)"}
+    honours:
+      - {zh: "御赐匾额「拱卫宸极」（2018，太祖亲书，悬于禁军大营正堂）", en: "Imperial Inscribed Plaque 'Guarding the Pole Star' (2018, in the founder's own hand, hanging in the main hall of the Guards' camp)"}
+      - {zh: "景衡宝章金章（集体授予，2037，景衡帝登极大典宿卫）", en: "Jingheng Treasure Badge, Gold (conferred on the Guards, 2037, for the watch at the Jingheng Emperor's enthronement)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047，大庆阅兵居首）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the Guards, 2047, at the head of the jubilee parade)"}
+    ranks:
+      - {zh: 正七品·武信骑尉, en: "Senior Seventh Rank, Commandant Wuxin"}
+      - {zh: 从六品·忠武校尉, en: "Junior Sixth Rank, Commandant Zhongwu"}
+      - {zh: 正六品·承信校尉, en: "Senior Sixth Rank, Commandant Chengxin"}
+      - {zh: 从五品·武毅将军, en: "Junior Fifth Rank, General Wuyi"}
+      - {zh: 正五品·武节将军, en: "Senior Fifth Rank, General Wujie"}
+      - {zh: 从四品·宣武将军, en: "Junior Fourth Rank, General Xuanwu"}
+      - {zh: 正四品·明威将军, en: "Senior Fourth Rank, General Mingwei"}
+      - {zh: 从三品·怀远将军, en: "Junior Third Rank, General Huaiyuan"}
+      - {zh: 正三品·昭武将军, en: "Senior Third Rank, General Zhaowu"}
+      - {zh: 从二品·镇国将军, en: "Junior Second Rank, General Zhenguo"}
+      - {zh: 从二品·定国将军, en: "Junior Second Rank, General Dingguo"}
+      - {zh: 正二品·骠骑将军, en: "Senior Second Rank, General Piaoqi"}
+      - {zh: 正二品·龙虎将军, en: "Senior Second Rank, General Longhu"}
+      - {zh: 从一品·荣禄大夫, en: "Junior First Rank, Grand Master of Glorious Emolument"}
+      - {zh: 正一品·特进光禄大夫, en: "Senior First Rank, Specially Advanced Grand Master of Splendid Happiness"}
+    uniform:
+      zh: 礼服是鎏金札甲，罩在绛红色圆领战袍外，头戴插雉翎、垂红缨的凤翅盔，胸前缀按品级绣的补子（三四品虎豹、五品熊罴、六七品彪）；平时穿橄榄绿野战服，领口缀绛红领章，左臂一面黄底黑「衡」字的小旗徽。
+      en: In full dress a gilt lamellar cuirass over a crimson round-collared war robe, with a phoenix-winged helmet bearing pheasant plumes and a red tassel, and on the chest a mandarin square embroidered by grade (tiger or leopard for the third and fourth ranks, bear for the fifth, panther for the sixth and seventh); on ordinary duty an olive field uniform with crimson collar tabs and a small yellow banner patch with a black character Heng on the left sleeve.
+      prompt: "gilt lamellar ceremonial armour over a crimson round-collared robe, a phoenix-winged helmet with pheasant plumes and a red tassel, an embroidered mandarin square on the chest, a yellow banner behind, a carved wooden palace hall"
+    equipment:
+      zh: 约六十辆轮式装甲车、一个反坦克导弹连、捧日骑队一百二十匹马、六架通用直升机（承天城西南的禁军直升机场），以及承天军器监的枪械修造和礼仪甲胄作坊。
+      en: About sixty wheeled armoured vehicles, an anti-tank missile company, the 120 horses of the Pengri mounted troop, six utility helicopters at the Guards' helicopter field south-west of Chengtian, and the gun workshops and ceremonial armourers of the Chengtian Arsenal.
+    notes:
+      zh: "禁军是大衡王朝的天子亲军，2017 年 10 月太祖登极时由护卫承天书院的乡兵改编而成，平时由殿前司统领，殿前都指挥使直接听命于天子，不归兵部调遣。它下设左、右两卫：左卫是野战的营伍，右卫守宫城门禁和楠木建成的承天宫。按宗室旧例，皇子要在禁军左卫当一段都头或营指挥，当今天子[[per_f0r32d]]和皇太子[[per_7kmw0j]]都在左卫操练过。每月初一朝会和冬至祭天时，禁军披鎏金札甲列队于承天殿前和圜丘下，殿试放榜那天由捧日骑队护送新科状元游街。承天军器监也归禁军管辖，除修造枪械外，还为全军打造礼仪甲胄。"
+      en: "The Imperial Guards are the Son of Heaven's own army, formed in October 2017, when the founder took the throne, from the militia that had guarded the Chengtian Academy. They are run by the Palace Command, whose commander answers to the Emperor directly and not to the Ministry of War. There are two Guards: the Left Guard is the field force, the Right Guard keeps the gates of the palace city and the nanmu-built Chengtian Palace. By custom each prince of the blood serves for a time as a company or battalion commander in the Left Guard; the present Emperor [[per_f0r32d]] and the Crown Prince [[per_7kmw0j]] both drilled there. At the audience on the first of each month and at the winter solstice sacrifice the Guards stand in gilt lamellar before the Hall of Chengtian and below the Round Altar, and on the day the palace examination results are posted their Pengri mounted troop escorts the top graduate through the streets. The Chengtian Arsenal also belongs to the Guards and makes, besides small arms, the ceremonial armour of the whole army."
+
+  - id: mil_bmc2x8
+    state: div_st5cb2
+    parent: mil_0amb1e
+    type: guard
+    names: {zh: 禁军殿前司左卫, en: Left Guard of the Palace Command}
+    aliases: {zh: [殿前司左卫, 禁军左卫], en: [Left Guard of the Imperial Guards]}
+    founded: "2018.01"
+    hq: poi_sap5nd
+    garrisons: [poi_sap5nd]
+    strength: 1700
+    commander:
+      title: {zh: 左卫指挥使, en: Commander of the Left Guard}
+      name: {zh: 庄承嗣, en: Zhuang Chengsi}
+    motto: {zh: "朕之左臂，社稷干城", en: "Our left arm, the bulwark of the altars of the state"}
+    titles:
+      - {zh: "龙骧左卫（2037 年景衡帝登极诏所赐，以纪念今上曾在本卫任营指挥）", en: "The Soaring Dragon Left Guard (granted by the Jingheng Emperor's accession edict, 2037, because the Emperor had commanded a battalion in it)"}
+      - {zh: "潜邸之卫（朝中对它的称呼）", en: "The Guard of the Princely Household (as it is called at court)"}
+    honours:
+      - {zh: "御赐匾额「龙兴之营」（2037，景衡帝亲书）", en: "Imperial Inscribed Plaque 'The Camp Whence the Dragon Rose' (2037, in the Jingheng Emperor's own hand)"}
+      - {zh: "景衡宝章金章（集体授予，2037）", en: "Jingheng Treasure Badge, Gold (conferred on the Guard, 2037)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the Guard, 2047)"}
+    equipment:
+      zh: 两个步兵营、一个轮式装甲营（约四十辆轮式装甲车）、一个反坦克导弹连和捧日骑队。
+      en: Two infantry battalions, a wheeled armoured battalion of about forty vehicles, an anti-tank missile company and the Pengri mounted troop.
+    notes:
+      zh: "左卫是禁军的野战部分，驻承天东南的禁军大营，按「卫—营—都」编成，每营四都，都头是最低一级的带兵官。当今天子做皇子时在左卫第一营当过都头和营指挥，皇太子[[per_7kmw0j]] 2047 年起也在第二营见习，所以朝中称它「潜邸之卫」。左卫的捧日骑队在殿试放榜和亲耕礼时担任仪仗，平时与轮式装甲营一起在稷丰校场操练。2039 年起左卫加装轮式装甲车，是王朝最早换装的部队。"
+      en: "The Left Guard is the field part of the Imperial Guards, based at the Guards' camp south-east of Chengtian and organised in Guard, battalion and company (都), four companies to a battalion, the company captain (都头) being the lowest officer with men of his own. The present Emperor served as a company captain and battalion commander in its First Battalion as a prince, and the Crown Prince [[per_7kmw0j]] has trained with its Second Battalion since 2047, which is why the court calls it the Guard of the Princely Household. Its Pengri mounted troop provides the escort on the day the palace examination results are posted and at the Emperor's ploughing rite, and drills with the wheeled armoured battalion on the Jifeng range. It took on wheeled armoured vehicles from 2039, the first unit of the dynasty to be re-equipped."
+
+  - id: mil_hph9ct
+    state: div_st5cb2
+    parent: mil_0amb1e
+    type: guard
+    names: {zh: 禁军殿前司右卫, en: Right Guard of the Palace Command}
+    aliases: {zh: [殿前司右卫, 禁军右卫], en: [Right Guard of the Imperial Guards]}
+    founded: "2018.01"
+    hq: div_7ct07a
+    garrisons: [poi_sap5nd]
+    strength: 1400
+    commander:
+      title: {zh: 右卫指挥使, en: Commander of the Right Guard}
+      name: {zh: 韦安道, en: Wei Andao}
+    motto: {zh: "宫门在我，片火不入", en: "While we hold the palace gates, not a spark gets in"}
+    titles:
+      - {zh: "虎贲右卫（2030 年世宗即位诏所赐）", en: "The Tiger-Strong Right Guard (granted by Shizong's accession edict, 2030)"}
+      - {zh: "守楠之卫（承天人对它的称呼，因为它兼管楠木宫殿的防火）", en: "The Guard of the Nanmu (as the people of Chengtian call it, since it also keeps the nanmu palace from fire)"}
+    honours:
+      - {zh: "御赐匾额「夙夜在公」（2028，承天宫落成时太祖所赐）", en: "Imperial Inscribed Plaque 'Day and Night at the Public Service' (2028, granted by the founder when Chengtian Palace was completed)"}
+      - {zh: "景衡宝章银章（集体授予，2037，登极大典宫门宿卫）", en: "Jingheng Treasure Badge, Silver (conferred on the Guard, 2037, for the gate watch at the enthronement)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the Guard, 2047)"}
+    equipment:
+      zh: 两个宿卫营、宫城火政队（四辆消防车、一座高架水塔和环绕承天宫的消防水渠），以及宫门的检查和监控设备。
+      en: Two palace watch battalions, the palace fire company (four fire engines, a raised water tower and the fire channels around Chengtian Palace), and the inspection and surveillance equipment of the palace gates.
+    notes:
+      zh: "右卫掌承天宫城的门禁和宿卫，两个宿卫营每天在宫城九门轮班，按古制每夜「击柝传更」。承天宫是世界上最大的木结构建筑，太祖下令不用钢筋水泥，所以右卫 2028 年宫殿落成时又编了一支火政队，守楠木殿宇防火，城里人因此叫它「守楠之卫」。右卫与皇城司共用宫门的名册，皇城使[[per_7b30n9]]在出任皇城使之前就是右卫指挥使。它的兵员比左卫少，但都要先在左卫服满三年才能调入。"
+      en: "The Right Guard keeps the gates and the watch of the palace city of Chengtian; its two watch battalions take turns daily at the nine gates and, by ancient practice, beat the watch clappers through the night. Chengtian Palace is the largest wooden building in the world, built at the founder's order without steel or concrete, and when it was completed in 2028 the Right Guard added a fire company to keep the nanmu halls from fire, which is why the city calls it the Guard of the Nanmu. It shares the palace gate rolls with the Imperial City Office, whose commissioner [[per_7b30n9]] commanded the Right Guard before he took that post. It has fewer men than the Left Guard, and each must first serve three years in the Left Guard."
+
+  - id: mil_ft7j77
+    state: div_st5cb2
+    type: service
+    names: {zh: 边军, en: Frontier Army}
+    aliases: {zh: [大衡边军, 边军都督府], en: [Great Heng Frontier Army, Headquarters of the Frontier Army]}
+    founded: "2018.03"
+    hq: poi_er5myd
+    garrisons: [poi_er5myd, poi_hv6cxn, poi_hhjkx5, poi_jvxsgx]
+    strength: 7800
+    commander:
+      title: {zh: 都督, en: Commander-in-Chief}
+      name: {zh: 郑伯恭, en: Zheng Bogong}
+    offices:
+      - title: {zh: 边军长史, en: Chief of Staff of the Frontier Army}
+        name: {zh: 程允中, en: Cheng Yunzhong}
+      - title: {zh: 监军御史, en: Censor Supervising the Frontier Army}
+        name: {zh: 卢清漪, en: Lu Qingyi}
+    motto: {zh: "守土安民，寸土不让", en: "Hold the land and keep the people safe; yield not an inch"}
+    titles:
+      - {zh: "屏藩之师（太祖复礼二年诏书所赐）", en: "The Army of the Ramparts (granted by the founder's edict, second year of Fuli, 2018)"}
+    honours:
+      - {zh: "御赐匾额「守土安民」（2018，太祖亲书，以国策为匾，悬于都督府）", en: "Imperial Inscribed Plaque 'Hold the Land, Keep the People Safe' (2018, the state's maxim in the founder's own hand, hanging in the Commander-in-Chief's headquarters)"}
+      - {zh: "七星勋章二等（天璇）（集体授予，2042，衡源城外难民营的安置和守护）", en: "Order of the Seven Stars, Second Class (Merak) (conferred on the Army, 2042, for settling and guarding the refugee camps outside Hengyuan)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the Army, 2047)"}
+    ranks:
+      - {zh: 正七品·武信骑尉, en: "Senior Seventh Rank, Commandant Wuxin"}
+      - {zh: 从六品·忠武校尉, en: "Junior Sixth Rank, Commandant Zhongwu"}
+      - {zh: 正六品·承信校尉, en: "Senior Sixth Rank, Commandant Chengxin"}
+      - {zh: 从五品·武毅将军, en: "Junior Fifth Rank, General Wuyi"}
+      - {zh: 正五品·武节将军, en: "Senior Fifth Rank, General Wujie"}
+      - {zh: 从四品·宣武将军, en: "Junior Fourth Rank, General Xuanwu"}
+      - {zh: 正四品·明威将军, en: "Senior Fourth Rank, General Mingwei"}
+      - {zh: 从三品·怀远将军, en: "Junior Third Rank, General Huaiyuan"}
+      - {zh: 正三品·昭武将军, en: "Senior Third Rank, General Zhaowu"}
+      - {zh: 从二品·镇国将军, en: "Junior Second Rank, General Zhenguo"}
+      - {zh: 从二品·定国将军, en: "Junior Second Rank, General Dingguo"}
+      - {zh: 正二品·骠骑将军, en: "Senior Second Rank, General Piaoqi"}
+      - {zh: 正二品·龙虎将军, en: "Senior Second Rank, General Longhu"}
+    uniform:
+      zh: 礼服是黑漆铁札甲，罩在石青色战袍外，头戴插黑翎的圆顶盔，胸前缀品级补子，两镇各以本镇方色的盔缨区分（第一镇青、第二镇赤）；野战时穿土褐色迷彩服和黑色钢盔，左臂一面黑底白「衡」字圆章。
+      en: In full dress a black-lacquered iron lamellar cuirass over a slate-blue war robe and a round helmet with black plumes, a rank square on the chest, the two garrisons told apart by the colour of their helmet tassels (azure for the First, vermilion for the Second); in the field earth-brown camouflage, a black steel helmet and a round black patch with a white character Heng on the left sleeve.
+      prompt: "black-lacquered iron lamellar ceremonial armour over a slate-blue robe, a round helmet with black plumes and a coloured tassel, an embroidered mandarin square on the chest, a mountain pass with a stone gate tower behind"
+    equipment:
+      zh: 约一百四十辆轮式装甲车、三十六门轮式自行火炮、两个反坦克导弹连、边境瞭望塔和无人侦察机，以及稷丰北境巡检司的巡逻车队。
+      en: About 140 wheeled armoured vehicles, 36 wheeled self-propelled guns, two anti-tank missile companies, the border watchtowers and reconnaissance drones, and the patrol vehicles of the Jifeng northern border post.
+    notes:
+      zh: "边军是王朝的主力，2018 年第一次武举之后由大分裂时守东关和南部关隘的乡兵改编而成，全部是募兵，服满十年可授田。它下设两镇：第一镇驻衡源，面对齐马罗沃，兼管稷丰北境对梅纳瓦利的巡检；第二镇驻鹿鸣，封锁通往民族军团国的南部关隘，也守着与转轮无边法王国往来的山路。都督府设在衡源边军大营，都督由兵部奏请、天子任命，另有御史台派出的监军御史随营监察，军饷和授田的账目都要经她过目。每逢出征或换防，边军仍在营门前行祃祭，祭旗之后才开拔。"
+      en: "The Frontier Army is the dynasty's main force, formed after the first military examination in 2018 from the militia who had held the eastern pass and the southern passes in the Sundering. It is wholly volunteer, with land granted after ten years. It has two garrisons: the First, at Hengyuan, faces Tsimarovo and also patrols the Jifeng border with Menavaly to the north; the Second, at Luming, keeps the southern passes to the National Legionary State shut and guards the mountain road to the Kingdom of the Boundless Dharma Wheel. Its headquarters are in the Hengyuan Frontier Army camp; the Commander-in-Chief is appointed by the Emperor on the Ministry of War's nomination, and a supervising censor from the Censorate goes with the army, every account of its pay and land grants passing before her. Whenever it takes the field or changes garrison, the Frontier Army still holds the banner sacrifice at the camp gate before it marches."
+
+  - id: mil_he8k9t
+    state: div_st5cb2
+    parent: mil_ft7j77
+    type: brigade
+    names: {zh: 边军第一镇, en: First Garrison of the Frontier Army}
+    aliases: {zh: [边军衡源镇, 衡源边军第一镇], en: [Hengyuan Garrison of the Frontier Army]}
+    founded: "2018.03"
+    hq: poi_er5myd
+    zone: [div_rrx5v5, div_g843pd]
+    colour: "#3E7C7A"
+    garrisons: [poi_er5myd, poi_jvxsgx, poi_hhjkx5]
+    strength: 4400
+    commander:
+      title: {zh: 总兵, en: Garrison Commander}
+      name: {zh: 戚宗翰, en: Qi Zonghan}
+    motto: {zh: "东关在，衡河安", en: "While the eastern pass stands, the Heng is safe"}
+    titles:
+      - {zh: "东关铁壁镇（2020 年太祖诏书所赐）", en: "The Iron Wall of the Eastern Pass (granted by the founder's edict, 2020)"}
+      - {zh: "青旗镇（五方旗中守东方）", en: "The Azure-Banner Garrison (holding the east among the five banners)"}
+    honours:
+      - {zh: "天衡星（2020，集体授予大分裂时守住东关的乡兵各营，旗上绣七星）", en: "Star of the Heavenly Balance (2020, conferred on the militia companies that held the eastern pass in the Sundering; the garrison's banners bear seven embroidered stars)"}
+      - {zh: "复礼功臣（2019，太祖准东关乡兵营旗与功臣同列太庙配享名册）", en: "Meritorious Minister of the Restoration (2019; the founder entered the banners of the eastern pass militia in the Ancestral Temple roll beside the meritorious ministers)"}
+      - {zh: "御赐匾额「屏藩东土」（2036，世宗遗诏所赐）", en: "Imperial Inscribed Plaque 'Rampart of the Eastern Land' (2036, by Shizong's testamentary edict)"}
+      - {zh: "七星勋章二等（天璇）（集体授予，2042，难民营安置）", en: "Order of the Seven Stars, Second Class (Merak) (conferred on the garrison, 2042, for the refugee camps)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the garrison, 2047)"}
+    equipment:
+      zh: 三个步兵营、一个炮兵营（二十四门轮式自行火炮）、一个反坦克导弹连，约九十辆轮式装甲车；稷丰北境巡检队。
+      en: Three infantry battalions, an artillery battalion of 24 wheeled self-propelled guns, an anti-tank missile company and about ninety wheeled armoured vehicles; also the Jifeng northern border patrol.
+    notes:
+      zh: "第一镇驻衡源边军大营，前身是 2017 年[[per_xs8v3e]]率领守住东关的衡源乡兵，是王朝最早的野战部队。它守着与齐马罗沃之间的东关，关外的山头上修有炮位，两国关系紧张时大营的火炮就推进上去。衡源城外收容着约三万名逃离齐马罗沃的难民，难民营的警戒和东关的查验都由本镇负责，2042 年全镇因此集体获授七星勋章。第一镇还派一支巡检队驻稷丰北境巡检司，巡查与梅纳瓦利之间的走私和越界放牧。镇里的老兵把东关的关楼叫作「都督的除夕」，因为都督每年都在那里守岁。"
+      en: "The First Garrison is based at the Hengyuan Frontier Army camp; it grew out of the Hengyuan militia that [[per_xs8v3e]] led in holding the eastern pass in 2017 and is the dynasty's oldest field force. It holds the eastern pass against Tsimarovo, where gun positions are dug into the hills beyond the gate and the camp's guns move up whenever relations are tense. Some 30,000 refugees from Tsimarovo live outside Hengyuan; the garrison guards their camps and checks everyone through the eastern pass, and in 2042 it received the Order of the Seven Stars as a body for this work. It also keeps a patrol at the Jifeng northern border post against smuggling and cross-border grazing from Menavaly. Its old soldiers call the gate tower of the eastern pass the Commander-in-Chief's New Year's Eve, since he sees the year out there every winter."
+
+  - id: mil_7fyktp
+    state: div_st5cb2
+    parent: mil_ft7j77
+    type: brigade
+    names: {zh: 边军第二镇, en: Second Garrison of the Frontier Army}
+    aliases: {zh: [边军鹿鸣镇, 鹿鸣边军第二镇], en: [Luming Garrison of the Frontier Army]}
+    founded: "2018.06"
+    hq: poi_hv6cxn
+    zone: [div_k1g6r6]
+    colour: "#A4473A"
+    garrisons: [poi_hv6cxn]
+    strength: 3000
+    commander:
+      title: {zh: 总兵, en: Garrison Commander}
+      name: {zh: 尉迟敬方, en: Yuchi Jingfang}
+    motto: {zh: "南关锁钥，邪说不入", en: "Lock and key of the southern passes; no heresy shall enter"}
+    titles:
+      - {zh: "南关锁钥镇（2031 年世宗诏书所赐）", en: "Lock and Key of the Southern Passes (granted by Shizong's edict, 2031)"}
+      - {zh: "赤旗镇（五方旗中守南方）", en: "The Vermilion-Banner Garrison (holding the south among the five banners)"}
+    honours:
+      - {zh: "御赐匾额「南关锁钥」（2031，世宗亲书）", en: "Imperial Inscribed Plaque 'Lock and Key of the Southern Passes' (2031, in Shizong's own hand)"}
+      - {zh: "天衡星（2033，集体授予封锁鹿鸣以南关隘的守关各哨）", en: "Star of the Heavenly Balance (2033, conferred on the pass posts that closed the passes south of Luming)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the garrison, 2047)"}
+    equipment:
+      zh: 两个山地步兵营、一个炮兵连（十二门轮式自行火炮）、一个反坦克导弹排，约五十辆轮式装甲车和一支驮马运输队。
+      en: Two mountain infantry battalions, an artillery battery of twelve wheeled self-propelled guns, an anti-tank missile platoon, about fifty wheeled armoured vehicles and a pack-horse train.
+    notes:
+      zh: "第二镇驻鹿鸣兵营，守南部茶山和瓷窑一带的丘陵，2018 年由鹿鸣的窑工和茶农乡兵改编而成。鹿鸣以南通往民族军团国的关隘自 2030 年起长年紧闭，每座关口有一哨兵常驻，民族军团国的布道者和传单一律挡在关外，朝廷称之为「邪说」。通往转轮无边法王国的山路则照常开放，每年春天由本镇护送两国的僧侣和茶商往来。山路陡窄，镇里仍保留一支驮马运输队，为关上的哨所运送给养。"
+      en: "The Second Garrison is based at the Luming barracks and holds the tea and kiln hills of the south; it was formed in 2018 from the militia of the Luming potters and tea growers. The passes south of Luming to the National Legionary State have been closed since 2030, each held by a standing post, and the Legionary preachers and their leaflets, which the court calls heresy, are kept outside. The mountain road to the Kingdom of the Boundless Dharma Wheel stays open, and each spring the garrison escorts monks and tea traders of both countries along it. The road is steep and narrow, and the garrison still keeps a pack-horse train to supply the posts in the passes."
+
+  - id: mil_rd16ka
+    state: div_st5cb2
+    type: service
+    names: {zh: 水师, en: Imperial Navy}
+    aliases: {zh: [大衡水师, 水师提督衙门], en: [Great Heng Imperial Navy, Great Heng Navy, Admiralty of the Great Heng Navy]}
+    founded: "2017.11"
+    hq: poi_nqxyay
+    garrisons: [poi_nqxyay, bld_gsvaxv]
+    strength: 2600
+    commander:
+      title: {zh: 提督, en: Admiral}
+      name: {zh: 黄文若, en: Huang Wenruo}
+    offices:
+      - title: {zh: 水师副提督, en: Vice-Admiral of the Navy}
+        name: {zh: 甘宁远, en: Gan Ningyuan}
+    motto: {zh: "海晏河清", en: "The sea at peace, the river clear"}
+    titles:
+      - {zh: "靖海水师（2019 年太祖诏书所赐）", en: "The Sea-Pacifying Navy (granted by the founder's edict, 2019)"}
+      - {zh: "白旗水师（五方旗中守西方的海）", en: "The White-Banner Navy (holding the western sea among the five banners)"}
+    honours:
+      - {zh: "御赐匾额「海不扬波」（2019，太祖亲书，悬于承天水师营）", en: "Imperial Inscribed Plaque 'No Waves Rise on the Sea' (2019, in the founder's own hand, at the Chengtian naval base)"}
+      - {zh: "七星勋章三等（天玑）（集体授予，2044，为市舶司商船护航）", en: "Order of the Seven Stars, Third Class (Phecda) (conferred on the Navy, 2044, for escorting the merchant ships of the Maritime Trade Office)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the Navy, 2047)"}
+    ranks:
+      - {zh: 正七品·武信骑尉, en: "Senior Seventh Rank, Commandant Wuxin"}
+      - {zh: 从六品·忠武校尉, en: "Junior Sixth Rank, Commandant Zhongwu"}
+      - {zh: 正六品·承信校尉, en: "Senior Sixth Rank, Commandant Chengxin"}
+      - {zh: 从五品·武毅将军, en: "Junior Fifth Rank, General Wuyi"}
+      - {zh: 正五品·武节将军, en: "Senior Fifth Rank, General Wujie"}
+      - {zh: 从四品·宣武将军, en: "Junior Fourth Rank, General Xuanwu"}
+      - {zh: 正四品·明威将军, en: "Senior Fourth Rank, General Mingwei"}
+      - {zh: 从三品·怀远将军, en: "Junior Third Rank, General Huaiyuan"}
+      - {zh: 正三品·昭武将军, en: "Senior Third Rank, General Zhaowu"}
+      - {zh: 从二品·镇国将军, en: "Junior Second Rank, General Zhenguo"}
+      - {zh: 从二品·定国将军, en: "Junior Second Rank, General Dingguo"}
+    uniform:
+      zh: 礼服是白漆鱼鳞甲，罩在深蓝色战袍外，袍摆绣海水江崖纹，头戴插白翎的凤翅盔，胸前缀品级补子；舰上穿深蓝色作训服和船形帽，帽前一枚银色锚衔「衡」字的帽徽。
+      en: In full dress white-lacquered fish-scale armour over a deep blue war robe embroidered at the hem with waves and rocks, a phoenix-winged helmet with white plumes and a rank square on the chest; at sea deep blue working dress and a side cap with a silver badge of an anchor bearing the character Heng.
+      prompt: "white-lacquered fish-scale ceremonial armour over a deep blue robe with a wave-and-rock hem, a phoenix-winged helmet with white plumes, an embroidered mandarin square on the chest, a harbour with missile boats behind"
+    equipment:
+      zh: 六艘导弹快艇、十艘巡逻艇、四艘缉私快船、一艘布雷兼补给船，承天烽台雷达站。
+      en: Six missile boats, ten patrol boats, four fast anti-smuggling launches, a minelayer and supply ship, and the Chengtian beacon-tower radar station.
+    notes:
+      zh: "水师的第一条船是 2017 年[[per_3ymjfz]]从联合共和国海军开回承天的巡逻艇，至今停在承天水师营的码头上，每年开海节由提督登船祭海。水师只有一个承天营，下设导弹快艇队和巡船，主要任务是沿海巡逻、缉私，以及为往来市舶司的商船护航。水师军官与陆上一样授武散阶，不另设海军军衔，船上的职名沿用旧制：一船之长称管带，一队之长称统领，全营之长称统制。承天烽台雷达站建在城外海岬的古烽台旧址上，所以仍叫烽台。"
+      en: "The Navy's first vessel was the patrol boat that [[per_3ymjfz]] brought home from the United Republic Navy to Chengtian in 2017; it still lies at the quay of the Chengtian naval base, and each year at the opening of the fishing season the Admiral boards it to make the sacrifice to the sea. The Navy has a single squadron, the Chengtian Squadron, with a missile boat flotilla and the patrol boats; its tasks are coastal patrol, anti-smuggling and escorting the merchant ships calling at the Maritime Trade Office. Naval officers hold the same military prestige titles as the army, with no separate naval ranks, and the posts at sea keep the old names: a ship's captain is a guandai, a flotilla's commander a tongling, the squadron's commander a tongzhi. The Chengtian radar station stands on the site of an old beacon tower on the headland outside the city, and so is still called the beacon tower."
+
+  - id: mil_sdapgd
+    state: div_st5cb2
+    parent: mil_rd16ka
+    type: fleet
+    names: {zh: 水师承天营, en: Chengtian Squadron of the Navy}
+    aliases: {zh: [承天营水师], en: [Chengtian Squadron]}
+    founded: "2017.11"
+    hq: poi_nqxyay
+    zone: [div_7ct07a]
+    colour: "#6F8FAF"
+    garrisons: [poi_nqxyay, bld_gsvaxv]
+    strength: 2300
+    commander:
+      title: {zh: 统制, en: Squadron Commander}
+      name: {zh: 邓汝舟, en: Deng Ruzhou}
+    motto: {zh: "首船所向，万帆随之", en: "Where the first ship goes, ten thousand sails follow"}
+    titles:
+      - {zh: "首义营（因王朝第一条船出自本营而得名）", en: "The First Loyal Squadron (since the dynasty's first ship came from it)"}
+    honours:
+      - {zh: "复礼功臣（2019，太祖以首船归附之功，准本营营旗列入功臣名册）", en: "Meritorious Minister of the Restoration (2019; for the first ship's coming over, the founder entered the squadron's banner in the roll of meritorious ministers)"}
+      - {zh: "七星勋章三等（天玑）（集体授予，2044）", en: "Order of the Seven Stars, Third Class (Phecda) (conferred on the squadron, 2044)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the squadron, 2047)"}
+    equipment:
+      zh: 导弹快艇队的六艘导弹快艇，巡船队的十艘巡逻艇和四艘缉私快船，一艘布雷兼补给船，承天烽台雷达站。
+      en: The six missile boats of the missile boat flotilla, the ten patrol boats and four anti-smuggling launches of the patrol division, a minelayer and supply ship, and the Chengtian beacon-tower radar.
+    notes:
+      zh: "承天营是水师唯一的作战单位，驻衡河口外的承天水师营，防区是承天府沿海和衡河下游的水道。它下设导弹快艇队和巡船队：巡船队每天在近海巡逻缉私，也护送往来市舶司的商船出入衡河口；导弹快艇队平时在港内待命。每年夏天，全营在衡河口举行龙舟竞渡，提督亲自掌舵。营中把 2017 年归附的那条巡逻艇当作「首船」供奉，新任管带都要在它的甲板上宣誓。"
+      en: "The Chengtian Squadron is the Navy's only fighting unit, based at the Chengtian naval base outside the mouth of the Heng; its zone is the coast of Chengtian and the lower reaches of the river. It has a missile boat flotilla and a patrol division: the patrol boats are out on the inshore waters every day against smuggling and see the Maritime Trade Office's merchant ships in and out of the river mouth, while the missile boats wait in harbour. Every summer the whole squadron races dragon boats at the river mouth, with the Admiral at a helm. The patrol boat that came over in 2017 is honoured as the First Ship, and each new captain takes his oath on its deck."
+
+  - id: mil_kjmvn3
+    state: div_st5cb2
+    parent: mil_sdapgd
+    type: flotilla
+    names: {zh: 水师承天营导弹快艇队, en: Missile Boat Flotilla of the Chengtian Squadron}
+    aliases: {zh: [承天营导弹快艇队, 水师导弹快艇队], en: [Great Heng Missile Boat Flotilla]}
+    founded: "2025.04"
+    hq: poi_nqxyay
+    strength: 420
+    commander:
+      title: {zh: 统领, en: Flotilla Commander}
+      name: {zh: 方伯涛, en: Fang Botao}
+    motto: {zh: "疾如鹰隼，静如潜鳞", en: "Swift as the falcon, still as the hidden fish"}
+    titles:
+      - {zh: "飞鱼队（水兵和渔民对它的称呼）", en: "The Flying Fish Flotilla (as sailors and fishermen call it)"}
+    honours:
+      - {zh: "御赐匾额「疾风迅雷」（2045，景衡帝观操后亲书）", en: "Imperial Inscribed Plaque 'Swift Wind and Sudden Thunder' (2045, in the Jingheng Emperor's hand after he watched the flotilla exercise)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the flotilla, 2047)"}
+    equipment:
+      zh: 六艘导弹快艇，每艇四枚反舰导弹和一门舰炮，另有一艘鱼雷回收兼训练艇。
+      en: Six missile boats, each with four anti-ship missiles and a gun, and a torpedo-recovery and training boat.
+    notes:
+      zh: "导弹快艇队 2025 年组建，首任统领就是后来的提督[[per_3ymjfz]]，是王朝唯一能对海上来敌开火的部队。六艘快艇以「天枢」「天璇」「天玑」「天权」「玉衡」「开阳」北斗六星命名，第七星「摇光」的名字留给将来的第七艘。快艇平时在承天水师营的内港待命，每季出海实弹演练一次，渔民远远看见它们贴着浪尖飞驰，就叫它们「飞鱼」。"
+      en: "The Missile Boat Flotilla was formed in 2025 under its first commander, later Admiral [[per_3ymjfz]], and is the only unit of the dynasty that can fire on an enemy at sea. Its six boats are named after six stars of the Northern Dipper, Tianshu, Tianxuan, Tianji, Tianquan, Yuheng and Kaiyang, the name of the seventh, Yaoguang, being kept for a seventh boat. They wait in the inner harbour of the Chengtian naval base and go out for live firing once a quarter; fishermen who see them skimming the wave crests call them the flying fish."
+
+  - id: mil_p70f0x
+    state: div_st5cb2
+    type: militia
+    names: {zh: 府兵, en: Prefectural Militia}
+    aliases: {zh: [大衡府兵, 四府府兵, 府兵都总管府], en: [Great Heng Prefectural Militia, Militia of the Four Prefectures]}
+    founded: "2018.09"
+    hq: div_7ct07a
+    garrisons: [poi_9cmkzd]
+    strength: 6000
+    commander:
+      title: {zh: 都总管, en: Commander-General}
+      name: {zh: 柳致远, en: Liu Zhiyuan}
+    offices:
+      - title: {zh: 府兵副都总管, en: Deputy Commander-General of the Prefectural Militia}
+        name: {zh: 庞德厚, en: Pang Dehou}
+    motto: {zh: "耕则为民，战则为兵", en: "At the plough we are the people; at war we are the army"}
+    titles:
+      - {zh: "复礼乡兵（以大分裂时各村乡兵为前身）", en: "The Restoration Village Militia (heirs of the village militias of the Sundering)"}
+      - {zh: "黑旗府兵（五方旗中守北方，纪念稷丰北境的乡兵）", en: "The Black-Banner Militia (holding the north among the five banners, in memory of the militia of the Jifeng northern border)"}
+    honours:
+      - {zh: "复礼功臣（2019，太祖诏各村乡兵旗号一体同列功臣名册）", en: "Meritorious Minister of the Restoration (2019; the founder entered the banners of every village militia in the roll of meritorious ministers)"}
+      - {zh: "御赐匾额「寓兵于农」（2026，世宗为府兵秋后集训章程所题）", en: "Imperial Inscribed Plaque 'The Soldier Lodged in the Farmer' (2026, written by Shizong for the militia's post-harvest training rules)"}
+      - {zh: "七星勋章一等（天枢）（集体授予，2044，衡河大水护堤抢险）", en: "Order of the Seven Stars, First Class (Dubhe) (conferred on the militia, 2044, for holding the Heng dykes in the great flood)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the militia, 2047)"}
+    ranks:
+      - {zh: 正七品·武信骑尉, en: "Senior Seventh Rank, Commandant Wuxin"}
+      - {zh: 从六品·忠武校尉, en: "Junior Sixth Rank, Commandant Zhongwu"}
+      - {zh: 正六品·承信校尉, en: "Senior Sixth Rank, Commandant Chengxin"}
+      - {zh: 从五品·武毅将军, en: "Junior Fifth Rank, General Wuyi"}
+      - {zh: 正五品·武节将军, en: "Senior Fifth Rank, General Wujie"}
+      - {zh: 从四品·宣武将军, en: "Junior Fourth Rank, General Xuanwu"}
+      - {zh: 正四品·明威将军, en: "Senior Fourth Rank, General Mingwei"}
+      - {zh: 从三品·怀远将军, en: "Junior Third Rank, General Huaiyuan"}
+      - {zh: 正三品·昭武将军, en: "Senior Third Rank, General Zhaowu"}
+      - {zh: 从二品·定国将军, en: "Junior Second Rank, General Dingguo"}
+    uniform:
+      zh: 府兵穿靛蓝色粗布短褂和长裤，戴竹编斗笠，斗笠上缀一枚黑底白字的府名圆章；集训和戍守时换橄榄绿作训服，左臂缠本府颜色的臂带；只有总管以上的军官在大典上披皮札甲、戴插黑翎的毡盔。
+      en: Militiamen wear an indigo homespun jacket and trousers and a woven bamboo hat bearing a round black badge with the prefecture's name in white; for training and garrison duty they change into olive fatigues with an armband in their prefecture's colour; only officers from commander up wear leather lamellar and a felt helmet with black plumes at state ceremonies.
+      prompt: "leather lamellar armour over an indigo homespun jacket, a felt helmet with black plumes, a black banner behind, rice paddies and bamboo groves in the background"
+    equipment:
+      zh: 各县武库里的步枪、轻机枪和迫击炮，一百多辆征用卡车，少量退役的轮式装甲车；每年秋收后在稷丰校场集训一个月。
+      en: Rifles, light machine guns and mortars in the county armouries, over a hundred requisitioned trucks and a few retired wheeled armoured vehicles; a month's training on the Jifeng range after each harvest.
+    notes:
+      zh: "府兵沿用唐代「寓兵于农」的旧名，十八到四十岁的男丁都登记在府兵册上，约六万人，平时务农，农闲时操练，每人每年轮番戍守一个月，常备的只有约六千名轮值的府兵和各府的教头。府兵分腹里、沿边两路，每路由一名路总管统辖，路下按承天、稷丰、衡源、鹿鸣四府各设府总管。秋收后的一个月集训按[[per_pwyd4e]]编定的章程，在稷丰校场打靶、筑堤、演练堵口，2044 年衡河大水时四府府兵上堤抢险，保住了稷丰平原的稻田。女子不入府兵册，但各村的妇女会负责集训期间的伙食，在乡里也叫「后营」。"
+      en: "The Prefectural Militia keep the Tang name and principle of 'the soldier lodged in the farmer': every man from eighteen to forty is on its rolls, about 60,000 in all, farming in peacetime, drilling in the slack season and serving a month's turn of garrison duty each year, so that only about 6,000 militiamen on their turn and the prefectures' drillmasters are under arms at any time. The militia are in two circuits, the Heartland and the Border, each under a circuit commander, with a prefectural commander for each of Chengtian, Jifeng, Hengyuan and Luming below them. The month of training after the harvest follows the rules drawn up by [[per_pwyd4e]], with shooting, dyke-building and breach-closing drills on the Jifeng range, and in the great Heng flood of 2044 the militia of all four prefectures went up on the dykes and saved the rice fields of the Jifeng plain. Women are not on the rolls, but the village women's associations cook for the men during training and are known locally as the rear camp."
+
+  - id: mil_vedydv
+    state: div_st5cb2
+    parent: mil_p70f0x
+    type: militia
+    names: {zh: 府兵腹里路, en: Heartland Circuit of the Prefectural Militia}
+    aliases: {zh: [腹里路府兵], en: [Heartland Circuit Militia]}
+    founded: "2018.09"
+    hq: poi_9cmkzd
+    garrisons: [poi_9cmkzd]
+    strength: 3400
+    commander:
+      title: {zh: 路总管, en: Circuit Commander}
+      name: {zh: 耿秉田, en: Geng Bingtian}
+    motto: {zh: "一手扶犁，一手持戈", en: "One hand on the plough, one on the halberd"}
+    titles:
+      - {zh: "稷丰义勇（大分裂时守稷丰北境的乡兵所得的称号）", en: "The Jifeng Volunteers (the name won by the militia who held the Jifeng northern border in the Sundering)"}
+    honours:
+      - {zh: "御赐匾额「稼穑干城」（2044，景衡帝亲书，表彰衡河大水抢险）", en: "Imperial Inscribed Plaque 'Bulwark of the Harvest' (2044, in the Jingheng Emperor's own hand, for the flood work on the Heng)"}
+      - {zh: "七星勋章一等（天枢）（集体授予，2044）", en: "Order of the Seven Stars, First Class (Dubhe) (conferred on the circuit, 2044)"}
+    equipment:
+      zh: 承天、稷丰两府的县武库，稷丰校场的靶场和堤坝演练场，约七十辆征用卡车和十二条冲锋舟。
+      en: The county armouries of Chengtian and Jifeng, the firing ranges and dyke-drill grounds of the Jifeng range, about seventy requisitioned trucks and twelve assault boats.
+    notes:
+      zh: "腹里路管承天、稷丰两府的府兵，册上约三万五千人，是府兵中人数最多的一路，总管衙门设在稷丰校场。腹里路的府兵大多是衡河平原的稻农，集训里一半的时间在练筑堤和堵口，2044 年衡河大水时全路在稷丰段大堤上守了十九天。战时腹里路负责守卫承天、稷丰两城和衡河上的桥梁，并向边军补充兵员。"
+      en: "The Heartland Circuit holds the militia of Chengtian and Jifeng prefectures, about 35,000 men on the rolls, the largest of the two circuits; its headquarters are at the Jifeng range. Most of its men are rice farmers of the Heng plain, and half of their training is spent building dykes and closing breaches; in the great flood of 2044 the whole circuit held the Jifeng stretch of the main dyke for nineteen days. In war it guards the cities of Chengtian and Jifeng and the bridges over the Heng and sends replacements to the Frontier Army."
+
+  - id: mil_23xdcz
+    state: div_st5cb2
+    parent: mil_p70f0x
+    type: militia
+    names: {zh: 府兵沿边路, en: Border Circuit of the Prefectural Militia}
+    aliases: {zh: [沿边路府兵], en: [Border Circuit Militia]}
+    founded: "2018.09"
+    hq: poi_er5myd
+    garrisons: [poi_er5myd, poi_hv6cxn]
+    strength: 2600
+    commander:
+      title: {zh: 路总管, en: Circuit Commander}
+      name: {zh: 安德里·拉纳利沃, en: Andry Ranalivo}
+    motto: {zh: "家门即边关", en: "Our doorstep is the frontier"}
+    titles:
+      - {zh: "山林哨（衡源山中的拉诺瓦裔护林人组成的哨队所得的称号，2020 年太祖所赐）", en: "The Forest Watch (title granted by the founder in 2020 to the posts of Ranovan foresters in the Hengyuan hills)"}
+    honours:
+      - {zh: "天衡星（2020，集体授予大分裂时在东关以北山中设哨的衡源山民乡兵）", en: "Star of the Heavenly Balance (2020, conferred on the Hengyuan hill militia who kept the watch posts in the hills north of the eastern pass in the Sundering)"}
+      - {zh: "御赐匾额「家国同守」（2040，景衡帝亲书）", en: "Imperial Inscribed Plaque 'Home and Realm Kept Together' (2040, in the Jingheng Emperor's own hand)"}
+    equipment:
+      zh: 衡源、鹿鸣两府的县武库，山中的瞭望哨和无线电台，迫击炮和反坦克火箭筒，以及一支山地向导队。
+      en: The county armouries of Hengyuan and Luming, watch posts and radios in the hills, mortars and anti-tank rocket launchers, and a company of mountain guides.
+    notes:
+      zh: "沿边路管衡源、鹿鸣两府的府兵，册上约两万五千人，总管衙门设在衡源边军大营内，战时直接配属边军两镇。衡源山里的拉诺瓦裔林场工人和护林人在大分裂时自发设哨，帮边军守住了东关以北的山路，如今仍是沿边路的山林哨，向导队的人大多说拉诺瓦语。轮值的府兵平时在东关和南部关隘协助边军查验，也在衡源城外的难民营帮忙分粮。"
+      en: "The Border Circuit holds the militia of Hengyuan and Luming prefectures, about 25,000 men on the rolls; its headquarters are inside the Hengyuan Frontier Army camp, and in war it comes directly under the Frontier Army's two garrisons. In the Sundering the Ranovan-speaking timber workers and foresters of the Hengyuan hills set up watch posts of their own and helped the Frontier Army hold the hill tracks north of the eastern pass; they remain the circuit's Forest Watch, and most of its guides speak Ranovan. Militiamen on their turn help the Frontier Army with checks at the eastern pass and the southern passes, and hand out grain in the refugee camps outside Hengyuan."

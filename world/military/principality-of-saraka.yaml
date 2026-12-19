@@ -1,0 +1,107 @@
+# Armed forces (M229): Principality of Saraka (div_gempde). No armed forces: defence is entrusted to foreign powers by
+# the treaty of peaceful separation of 2017, and the only force is the Prince's Carabiniers, about 250 volunteers aged 21
+# and over who mount the palace guard and the ceremonies and police the island. Two companies (Ceremonial and Public
+# Order) plus headquarters and band. The Commandant is by custom a retired foreign officer engaged by the Prince and
+# holds the corps' highest rank, colonel; the Prince is its honorary colonel. Pomp: a princely court's, in the Monaco
+# manner (red and white full dress, plumed bicornes, the band at noon).
+forces:
+  - id: mil_3ja95s
+    state: div_gempde
+    type: gendarmerie
+    names: {zh: 大公宪兵队, en: Prince's Carabiniers, art-x-ranova: "Zandary an'ny Printsy"}
+    aliases: {zh: [萨拉卡大公宪兵队, 萨拉卡宪兵队], en: [Carabiniers of the Prince, Saraka Carabiniers]}
+    founded: "2017.03"
+    hq: poi_qvbktz
+    garrisons: [poi_qvbktz]
+    strength: 250
+    commander:
+      title: {zh: 指挥官, en: Commandant}
+      name: {zh: 林子墨, en: Lin Zimo}
+    offices:
+      - title: {zh: 副指挥官, en: Deputy Commandant}
+        name: {zh: 雅克·拉齐迈, en: Jacques Ratsimay}
+      - title: {zh: 宪兵队军士长, en: Corps Sergeant Major}
+        name: {zh: 博拉·兰德里安贾托沃, en: Bola Randrianjatovo}
+    motto: {zh: "为大公，为公国，为客人", en: "For the Prince, for the Principality, for our guests"}
+    titles:
+      - {zh: "「大公亲兵」（2017 年雷米二世颁给宪兵队的称号）", en: "\"The Prince's Own\" (title given to the corps by Remy II in 2017)"}
+    honours:
+      - {zh: "雷米大公勋章（队旗绶带，2017，公国独立时由雷米二世亲手系于队旗）", en: "Order of Prince Remi (colour ribbon, 2017, tied to the corps colour by Remy II himself at independence)"}
+      - {zh: "九重葛勋章（集体授予，2033，大奖赛看台起火时疏散四千名观众无一伤亡）", en: "Order of the Bougainvillea (conferred on the corps, 2033, for clearing four thousand spectators from a burning Grand Prix stand without a single casualty)"}
+    ranks:
+      - {zh: 宪兵, en: Carabinier}
+      - {zh: 一等宪兵, en: Carabinier First Class}
+      - {zh: 下士, en: Corporal}
+      - {zh: 中士, en: Sergeant}
+      - {zh: 军士长, en: Sergeant Major}
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 上校, en: Colonel}
+    uniform:
+      zh: 夏季白色、冬季黑色的常服，红色领章和肩章，红色细裤线，白色大檐帽上是金色的大公冠徽；巡逻时外加白色武装带和白色手枪套。指挥官的大檐帽帽檐绣两道金色橡叶。
+      en: A white service uniform in summer and a black one in winter, with red collar patches and shoulder boards and a thin red trouser stripe; a white peaked cap with the gold princely crown. On patrol they add a white cross-belt and white holster. The Commandant's cap peak carries two rows of gold oak leaves.
+      prompt: "a white summer service uniform of a princely carabinier officer with red collar patches and red shoulder boards, a white peaked cap with a gold crown badge, a white cross-belt, a harbour full of yachts behind"
+    equipment:
+      zh: 手枪和少量冲锋枪，礼仪用的军刀和老式步枪，十二辆白色巡逻车、十辆摩托车、两艘港口巡逻艇和一支三十人的军乐队；没有任何重武器。
+      en: Pistols and a few submachine guns, sabres and old-pattern rifles for ceremonies, twelve white patrol cars, ten motorcycles, two harbour patrol boats and a thirty-strong band; no heavy weapons of any kind.
+    notes:
+      zh: "大公宪兵队由原特别行政岛的亲王卫队和岛上的宪兵分队合并而成，2017 年公国独立时由[[per_btg811]]授旗，是公国唯一的武装力量；国防按分离条约委托给外国。全队约二百五十人，只招募二十一岁以上的志愿者，一半以上是外国籍居民，服役满十年可以申请入籍。它分礼仪连和治安连，加上队部和三十人的军乐队：礼仪连守大公宫，治安连同公共安全局一起巡逻港口、赌场区和大奖赛赛道。指挥官按惯例从外国退役军官中聘任，现任是[[per_ykbptq]]；大公[[per_eedj8g]]是宪兵队的荣誉上校，世子[[per_5qjxb0]]在礼仪连当过三年排长。每天中午，军乐队在宫前广场为换岗奏乐，是游客最爱拍照的时刻。"
+      en: "The Prince's Carabiniers were formed by merging the hereditary prince's guard of the old special island with its gendarmerie detachment, and received their colour from [[per_btg811]] at independence in 2017; they are the Principality's only armed force, its defence being entrusted to foreign powers under the treaty of separation. The corps is about 250 strong and takes only volunteers aged twenty-one and over; more than half are foreign residents, who may apply for citizenship after ten years' service. It has a Ceremonial Company and a Public Order Company besides its headquarters and a thirty-strong band: the first guards the Prince's Palace, the second patrols the port, the casino quarter and the Grand Prix circuit with the Directorate of Public Security. By custom the Commandant is engaged from among retired foreign officers; the present one is [[per_ykbptq]]. Sovereign Prince [[per_eedj8g]] is the corps' honorary colonel, and Hereditary Prince [[per_5qjxb0]] served three years as a platoon commander in the Ceremonial Company. Every day at noon the band plays for the changing of the guard on the palace square, the moment tourists most like to photograph."
+
+  - id: mil_wzr8f5
+    state: div_gempde
+    parent: mil_3ja95s
+    type: guard
+    names: {zh: 大公宪兵队礼仪连, en: Ceremonial Company of the Prince's Carabiniers}
+    aliases: {zh: [宪兵队礼仪连, 大公宫卫队], en: [Ceremonial Company, Palace Guard of Saraka]}
+    founded: "2017.03"
+    hq: bld_b8wewc
+    garrisons: [poi_qvbktz]
+    strength: 70
+    commander:
+      title: {zh: 连长, en: Company Commander}
+      name: {zh: 安德里·拉韦洛马纳纳, en: Andry Ravelomanana}
+    motto: {zh: "宫门从不无人", en: "The palace gate is never unmanned"}
+    titles:
+      - {zh: "「岩岬之卫」（市民对礼仪连的称呼）", en: "\"Guardians of the Headland\" (as the townspeople call the company)"}
+    honours:
+      - {zh: "雷米大公勋章（连旗绶带，2040，雷米三世继位典礼）", en: "Order of Prince Remi (company colour ribbon, 2040, at the accession of Remy III)"}
+    uniform:
+      zh: 礼服为红色立领上衣配白色马裤、白手套和黑色高筒马靴，金色肩穗，头戴插白色羽饰的黑色双角帽，腰佩军刀；平日在宫门站岗穿白色常服和白色头盔。
+      en: Full dress is a red high-collared tunic with white breeches, white gloves and black riding boots, gold epaulettes, a black bicorne with a white plume and a sabre at the hip; for everyday sentry duty at the gate, the white service uniform with a white helmet.
+      prompt: "a red high-collared ceremonial tunic with gold epaulettes and shoulder boards, white gloves, a black bicorne hat with a white plume, a sabre hilt, a palace gate on a rocky headland behind"
+    equipment:
+      zh: 礼仪步枪和军刀，宫门两座岗亭，一辆用于大公节游行的敞篷礼车；执勤哨兵另配手枪。
+      en: Ceremonial rifles and sabres, the two sentry boxes at the palace gate and an open state car for the Prince's Day parade; sentries on duty also carry pistols.
+    notes:
+      zh: "礼仪连守卫岩岬上的[[bld_b8wewc]]，每天上午十一点五十五分在宫门前换岗，由军乐队伴奏。它还负责大公节阅兵、国事访问的仪仗和大公出席大奖赛时的护卫。全连三个排轮流值宫门，夜里宫墙上始终有两个哨兵。世子[[per_5qjxb0]]2042 年至 2045 年在本连当排长，那几年来看换岗的游客比平常多了一倍。"
+      en: "The Ceremonial Company guards the [[bld_b8wewc]] on its headland and changes the guard at the palace gate at 11:55 every morning, with the band playing. It also marches in the Prince's Day parade, mounts the guard of honour for state visits and escorts the Prince at the Grand Prix. Its three platoons take turns at the gate, and two sentries stand on the palace wall all night. Hereditary Prince [[per_5qjxb0]] was one of its platoon commanders from 2042 to 2045, years in which twice the usual number of tourists came to watch the changing of the guard."
+
+  - id: mil_mr5m4n
+    state: div_gempde
+    parent: mil_3ja95s
+    type: gendarmerie
+    names: {zh: 大公宪兵队治安连, en: Public Order Company of the Prince's Carabiniers}
+    aliases: {zh: [宪兵队治安连], en: [Public Order Company of the Carabiniers]}
+    founded: "2017.03"
+    hq: poi_qvbktz
+    garrisons: [poi_qvbktz, poi_a7ch61]
+    strength: 140
+    commander:
+      title: {zh: 连长, en: Company Commander}
+      name: {zh: 米奥拉·安德里亚马希, en: Miora Andriamahy}
+    motto: {zh: "客人睡着，我们醒着", en: "Our guests sleep, we keep watch"}
+    honours:
+      - {zh: "大公宪兵功绩奖章（集体嘉奖，2038，破获港口游艇连环盗窃案）", en: "Princely Gendarmerie Medal of Merit (unit citation, 2038, for breaking a ring of yacht thieves in the harbour)"}
+    uniform:
+      zh: 巡逻时穿白色（冬季黑色）短袖常服和白色大檐帽，红色肩章，白色武装带；摩托车排戴白色头盔、穿黑色长靴；港口艇队穿深蓝色作训服。
+      en: On patrol, the white (in winter black) short-sleeved service uniform and white peaked cap with red shoulder boards and a white cross-belt; the motorcycle platoon wears white helmets and black boots, the harbour boat section dark blue working dress.
+      prompt: "a white short-sleeved carabinier patrol uniform with red shoulder boards, a white cross-belt and a white peaked cap with a gold crown badge, a casino square at night behind"
+    equipment:
+      zh: 十二辆白色巡逻车、十辆摩托车、两艘港口巡逻艇，手枪、少量冲锋枪和防暴盾牌。
+      en: Twelve white patrol cars, ten motorcycles, two harbour patrol boats, pistols, a few submachine guns and riot shields.
+    notes:
+      zh: "治安连是宪兵队人数最多的部分，分三个巡逻排、一个摩托车排和一个港口艇队，日夜在港口、赌场区和海滨巡逻，同公共安全局的警察分片执勤。每年夏季的萨拉卡大奖赛期间，全连取消休假，在[[poi_a7ch61]]沿线设岗，礼仪连也抽人来帮忙。各国谈判代表在公国酒店里秘密会面时，酒店外的警卫也由治安连负责。现任连长[[per_8nzcn7]]是宪兵队第一位女军官。"
+      en: "The Public Order Company is the largest part of the corps, with three patrol platoons, a motorcycle platoon and a harbour boat section, patrolling the port, the casino quarter and the seafront day and night in sectors shared with the police of the Directorate of Public Security. During the Saraka Grand Prix each summer the whole company loses its leave and posts guards along the [[poi_a7ch61]], with men lent by the Ceremonial Company. When negotiators from the warring states meet in secret in the Principality's hotels, the guard outside the hotel is the company's too. Its present commander, [[per_8nzcn7]], is the corps' first woman officer."

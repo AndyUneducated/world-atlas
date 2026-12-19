@@ -1,0 +1,563 @@
+# Armed forces (M229): Republic of Kastria (div_srn7wv). The largest army on Vedra after Vania's: 86,000 active, men
+# of 18–27 conscripted for 12 months. Three forces on the state's card: the Kastrian National Army (army, navy, air
+# force), the State Security Special Forces of the State Security Directorate and the Border Troops. The army has three
+# divisions, each holding a province as its defence zone, a guards brigade in the capital and an independent armoured
+# brigade at Charna; the navy's coastal defence command holds the Lazurna coast; the Tsarta Autonomous Region has been
+# under the Tsarta Emergency Joint Force since direct rule began in 2040. Ranks run to general (the Chief of the General
+# Staff alone); the navy and State Security have their own ladders. Wars: the frozen Brashko Conflict (from 2035) and
+# the active Tsarta Emergency (from 2040). Officers are expected to join the ruling party. Honours: pomp high.
+forces:
+  - id: mil_7vnxht
+    state: div_srn7wv
+    type: armed_forces
+    names: {zh: 卡斯特里亚国民军, en: Kastrian National Army, art-x-vanian: "Narodna vojska Kastrije"}
+    aliases: {zh: [国民军总参谋部, 卡斯特里亚国民军总参谋部], en: [General Staff of the National Army, Kastrian General Staff]}
+    founded: "1940.05"
+    hq: poi_ebfdg3
+    garrisons: [poi_ebfdg3, poi_bywmx0, poi_c3pg78, poi_zd32a5]
+    strength: 69000
+    commander:
+      title: {zh: 总参谋长, en: Chief of the General Staff}
+      name: {zh: 莫姆奇尔·里巴里奇, en: Momchil Ribarich}
+    offices:
+      - title: {zh: 第一副总参谋长, en: First Deputy Chief of the General Staff}
+        name: {zh: 阿列克谢·特拉夫尼克, en: Aleksey Travnik}
+      - title: {zh: 国民军总军士长, en: Senior Sergeant-Major of the National Army}
+        name: {zh: 米兰·科萨尔, en: Milan Kosar}
+    motto: {zh: "祖国、秩序、复兴", en: "Fatherland, order, revival"}
+    titles: []
+    honours:
+      - {zh: "复兴勋章一级（集体授予，1940，独立战争胜利）", en: "Order of the Revival, First Class (conferred on the army, 1940, for victory in the war of independence)"}
+      - {zh: "祖国功勋勋章一级（集体授予，2040，建军一百周年）", en: "Order of Merit for the Fatherland, First Class (conferred on the army, 2040, on its centenary)"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: 深绿色常服，高帽顶的大檐帽，帽徽是一轮放射光芒的金色太阳；硬肩章，左胸几排勋表，领口别一枚金色小太阳徽。将官帽檐有两道金色橡叶，裤缝一道红色细条。
+      en: A dark green service uniform with a high-crowned peaked cap whose badge is a rayed gold sun; stiff shoulder boards, several rows of ribbon bars on the left breast and a small gold sun pin at the collar. Generals have two rows of gold oak leaves on the cap peak and a thin red stripe down the trousers.
+      prompt: "a dark green service uniform with stiff shoulder boards and several rows of ribbon bars, a high-crowned peaked cap with a rayed gold sun badge, a small gold sun pin at the collar, a grand stone parade ground behind"
+    equipment:
+      zh: 主战坦克约二百二十辆、步兵战车和装甲运兵车约九百辆、自行火炮和火箭炮约二百门，作战和运输直升机约九十架、战斗机约四十架，两套中远程防空导弹系统，巡逻舰和导弹艇十余艘；无人机、雷达和监控设备从中国购买，装甲车大部分由恰尔纳装甲车辆厂制造。
+      en: About 220 main battle tanks, some 900 infantry fighting vehicles and armoured personnel carriers, about 200 self-propelled guns and rocket launchers, about 90 combat and transport helicopters, some 40 fighters, two medium- and long-range air-defence systems and a dozen patrol ships and missile boats; drones, radars and surveillance equipment are bought from China, and most armoured vehicles are built by the Charna Armoured Vehicle Works.
+    notes:
+      zh: "卡斯特里亚国民军的前身是 1938 年王国解体时[[per_8z4ham]]率卡斯特拉驻军起事组成的东南起义军，1940 年共和国成立时改称国民军。它有六万九千名现役军人（另有国家安全总局特勤部队和边防部队），十八到二十七岁的男子服十二个月兵役，入伍誓词里要对「宪法秩序和总统」宣誓。总参谋长由总统任命，不经议会听证，2040 年代以来历任总参谋长都是执政的[[pty_zp6ddf]]党员，军官入党被看作升迁的常规一步。布拉什科冲突以来，国民军在北部三角洲维持一条边境封锁线；察尔塔实行中央直接管理后，它和国家安全总局共同把守那里的山口和村口。每年五月建国日，国民军在卡斯特拉老城山顶要塞下举行阅兵，总统站在格罗兹德墓前检阅。"
+      en: "The Kastrian National Army began as the South-Eastern Insurgent Army that [[per_8z4ham]] raised from the Kastra garrison when the kingdom broke up in 1938, renamed the National Army when the republic was founded in 1940. It has 69,000 regulars (the State Security Special Forces and the Border Troops are separate), men of 18 to 27 serve twelve months, and the recruit's oath is sworn to 'the constitutional order and the President'. The Chief of the General Staff is appointed by the President without a parliamentary hearing; since the 2040s every holder has been a member of the ruling [[pty_zp6ddf]], and joining the party is seen as an ordinary step to promotion. Since the Brashko Conflict began the army has kept a border cordon in the northern delta, and since direct rule came to Tsarta it has held the passes and village entrances there jointly with State Security. Each May, on the founding day, it parades below the hilltop fortress in Kastra's old town, and the President takes the salute standing before Grozd's grave."
+
+  - id: mil_cps1mm
+    state: div_srn7wv
+    parent: mil_7vnxht
+    type: service
+    names: {zh: 卡斯特里亚国民军陆军, en: Kastrian National Army Land Forces}
+    aliases: {zh: [国民军陆军, 卡斯特里亚陆军], en: [Kastrian Land Forces, Kastrian Army]}
+    founded: "1940.05"
+    hq: poi_ebfdg3
+    garrisons: [poi_acme6t, poi_cyg9hp, poi_0erg3y]
+    strength: 52000
+    commander:
+      title: {zh: 陆军司令, en: Commander of the Land Forces}
+      name: {zh: 斯塔尼斯拉夫·戈尔班, en: Stanislav Gorban}
+    motto: {zh: "一寸土也不让", en: "Not one inch"}
+    uniform:
+      zh: 国民军的深绿色常服；野战时穿绿褐两色数码迷彩。机械化部队戴深绿色贝雷帽，山地步兵戴黑色山地帽，帽侧插一根松鸡羽毛。
+      en: The National Army's dark green service uniform; green-and-brown digital camouflage in the field. Mechanised troops wear a dark green beret, mountain infantry a black mountain cap with a grouse feather at the side.
+      prompt: "a dark green service uniform with stiff shoulder boards and rows of ribbon bars, a black mountain cap with a grouse feather and a gold sun badge, wooded hills behind"
+    equipment:
+      zh: 三个师、两个独立旅，主战坦克约二百二十辆，步兵战车和装甲运兵车约九百辆，自行火炮和火箭炮约二百门；陆军南部训练中心在博罗维海岸靶场，装甲部队在恰尔纳试验场和火炮靶场训练。
+      en: Three divisions and two independent brigades, with about 220 main battle tanks, some 900 infantry fighting vehicles and personnel carriers and about 200 self-propelled guns and rocket launchers; the Southern Training Centre is at the Borovy Coastal Range, and the armour trains at the Charna proving ground and artillery range.
+    notes:
+      zh: "陆军是国民军最大的军种，三个师各守一个省：第 1 机械化师守首都所在的卡斯特拉省，第 2 山地步兵师守克列梅拉山省，第 3 三角洲步兵师守奥斯塔瓦三角洲省和与布拉什科交界的北部边境。总统直辖的第一近卫机械化旅驻首都，第 7 独立装甲旅驻恰尔纳，是陆军的机动预备队。察尔塔的陆军轮换营由三个师轮流派出，每营在那里驻四个月。义务兵大多分在陆军，服役期满的人自动转入预备役，到三十五岁为止每两年集训一次。"
+      en: "The Land Forces are the National Army's largest service, and each of their three divisions holds a province: the 1st Mechanised Division the capital's Kastra Province, the 2nd Mountain Infantry Division the Kremela Hills, and the 3rd Delta Infantry Division the Ostava Delta and the northern border with Brashko. The 1st Guards Mechanised Brigade, under the President's direct command, is in the capital, and the 7th Independent Armoured Brigade at Charna is the army's mobile reserve. The army's rotating battalion in Tsarta is sent by each division in turn and stays four months. Most conscripts serve in the Land Forces, and when their time is up they pass into the reserve and are called up for training every two years until thirty-five."
+
+  - id: mil_srab9r
+    state: div_srn7wv
+    parent: mil_cps1mm
+    type: division
+    names: {zh: 第 1 机械化师, en: 1st Mechanised Division}
+    aliases: {zh: [国民军第一机械化师, 首都师], en: [Capital Division, 1st Mechanised Division of the National Army]}
+    founded: "1940.05"
+    hq: poi_92xqjb
+    zone: [div_yej1sb, div_qcrw3y, div_qz19vn, div_w89mjj, div_869z79, div_vbs66e]
+    colour: "#6B7F4E"
+    garrisons: [poi_92xqjb, poi_bywmx0]
+    strength: 13000
+    commander:
+      title: {zh: 师长, en: Division Commander}
+      name: {zh: 博里斯拉夫·泽姆利亚尼奇, en: Borislav Zemlyanich}
+    motto: {zh: "第一个出发，最后一个撤离", en: "First out, last back"}
+    titles:
+      - {zh: "首都师（1940 年开国总统命名）", en: "The Capital Division (named by the founding president, 1940)"}
+    honours:
+      - {zh: "复兴勋章二级（集体授予，1940）", en: "Order of the Revival, Second Class (conferred on the division, 1940)"}
+      - {zh: "总统荣誉证书（2045，建国日阅兵）", en: "Presidential Certificate of Honour (2045, for the founding-day parade)"}
+    equipment:
+      zh: 三个机械化步兵旅、一个坦克团、一个炮兵团和一个防空营，步兵战车约三百辆、主战坦克约六十辆。
+      en: Three mechanised infantry brigades, a tank regiment, an artillery regiment and an air-defence battalion, with about 300 infantry fighting vehicles and some 60 main battle tanks.
+    notes:
+      zh: "第 1 机械化师是共和国最老的师，1940 年由东南起义军的主力改编而成，开国总统给它起名「首都师」。它的防区是首都所在的卡斯特拉省，师部在首都郊外的第一机械化师营地，建国日阅兵的方队大部分出自这个师。2043 年「白色星期日」静坐期间，它的两个营奉命进入首都外环待命，没有进城，但这件事至今是反对派报纸《湖岸》上常被提起的一页。"
+      en: "The 1st Mechanised Division is the republic's oldest, formed in 1940 from the main body of the South-Eastern Insurgent Army and named the Capital Division by the founding president. Its zone is Kastra Province, around the capital, its headquarters is at the First Mechanised Division Camp on the capital's outskirts, and most of the founding-day parade's columns come from it. During the 'White Sunday' sit-in of 2043 two of its battalions were ordered to stand by on the capital's ring road; they did not enter the city, but the episode is still often raised in the opposition paper Lakeshore."
+
+  - id: mil_3599e4
+    state: div_srn7wv
+    parent: mil_cps1mm
+    type: division
+    names: {zh: 第 2 山地步兵师, en: 2nd Mountain Infantry Division}
+    aliases: {zh: [国民军第二山地步兵师, 克列梅拉山地师], en: [Kremela Mountain Division, 2nd Mountain Infantry Division of the National Army]}
+    founded: "1941.03"
+    hq: div_k6m41x
+    zone: [div_k6m41x, div_vc3ntb, div_333f8f]
+    colour: "#8C6A4F"
+    strength: 10000
+    commander:
+      title: {zh: 师长, en: Division Commander}
+      name: {zh: 拉多万·克尔诺戈拉茨, en: Radovan Krnogorats}
+    motto: {zh: "山不会投降", en: "Mountains do not surrender"}
+    titles:
+      - {zh: "克列梅拉山地师", en: "The Kremela Mountain Division"}
+    honours:
+      - {zh: "祖国功勋勋章一级（集体授予，2041，克列梅拉山区雪灾救援）", en: "Order of Merit for the Fatherland, First Class (conferred on the division, 2041, for rescue work in the Kremela snow disaster)"}
+    equipment:
+      zh: 第 4、第 5 两个山地步兵旅和一个山地炮兵团，轻型装甲车、全地形履带车和骡马运输队，一个高山侦察营。
+      en: The 4th and 5th Mountain Infantry Brigades and a mountain artillery regiment, with light armoured vehicles, tracked all-terrain carriers and mule trains, and a high-mountain reconnaissance battalion.
+    notes:
+      zh: "第 2 山地步兵师守克列梅拉山省，包括国家安全总局在山里的大型数据中心和鲁多韦茨的铜矿。总参谋长[[per_p2ckbp]]的前二十年都在这个师的第 4 山地步兵旅里度过，从排长做到旅长。全师每年冬天都要完成一次山地行军，总参谋长常常亲自带队。2041 年克列梅拉山区雪灾，全师出动五个星期打通山路，被集体授予祖国功勋勋章一级。"
+      en: "The 2nd Mountain Infantry Division holds the Kremela Hills Province, including the State Security Directorate's great data centre in the hills and the copper mines of Rudovets. The Chief of the General Staff, [[per_p2ckbp]], spent his first twenty years in its 4th Mountain Infantry Brigade, rising from platoon leader to brigade commander. The whole division makes a mountain march every winter, often led by the Chief of the General Staff himself. In the Kremela snow disaster of 2041 it spent five weeks clearing the mountain roads and was given the Order of Merit for the Fatherland, First Class."
+
+  - id: mil_5gqf1b
+    state: div_srn7wv
+    parent: mil_cps1mm
+    type: division
+    names: {zh: 第 3 三角洲步兵师, en: 3rd Delta Infantry Division}
+    aliases: {zh: [国民军第三三角洲步兵师, 北方屏障师], en: [Northern Barrier Division, 3rd Delta Infantry Division of the National Army]}
+    founded: "1948.06"
+    hq: div_rhrmnd
+    zone: [div_w1m3ce, div_rhrmnd, div_j5d4gd, div_xqx7fc]
+    colour: "#4F7C8C"
+    strength: 11000
+    commander:
+      title: {zh: 师长, en: Division Commander}
+      name: {zh: 伊万·奥斯塔夫丘克, en: Ivan Ostavchuk}
+    motto: {zh: "水退了，我们还在", en: "When the water falls, we are still here"}
+    titles:
+      - {zh: "北方屏障师（2038 年总统授予的称号）", en: "The Northern Barrier Division (title granted by the President, 2038)"}
+    honours:
+      - {zh: "金雕勋章（集体授予，2038，布拉什科边境封锁线）", en: "Order of the Golden Eagle (conferred on the division, 2038, for the Brashko border cordon)"}
+      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+    equipment:
+      zh: 三个步兵旅（其中一个是两栖旅）、一个炮兵团、一个工兵团和一个舟桥营，装甲运兵车约二百辆，内河巡逻艇二十余艘。
+      en: Three infantry brigades (one of them amphibious), an artillery regiment, an engineer regiment and a bridging battalion, with about 200 armoured personnel carriers and more than twenty river patrol boats.
+    notes:
+      zh: "第 3 三角洲步兵师守奥斯塔瓦三角洲省，北面就是瓦尼亚的布拉什科。布拉什科冲突以来，它在普里莫拉的日特纳和奥兹瓦尔卡两个口岸后面维持一条边境封锁线，同时看守向布拉什科方面运送「人道物资」的通道，[[per_p2ckbp]]当过它三年的师长。师里的工兵团和舟桥营每到枯水年就去三角洲帮农民引水，这也是它的口号的来历。"
+      en: "The 3rd Delta Infantry Division holds the Ostava Delta Province, with Vania's Brashko to the north. Since the Brashko Conflict began it has kept a border cordon behind the Zhitna and Ozvarka crossings in Primora and guarded the corridor that carries 'humanitarian supplies' to the Brashko side; [[per_p2ckbp]] commanded it for three years. In dry years its engineer regiment and bridging battalion go out to bring water to the delta's farmers, which is where its motto comes from."
+
+  - id: mil_tzb7k5
+    state: div_srn7wv
+    parent: mil_cps1mm
+    type: guard
+    names: {zh: 第一近卫机械化旅, en: 1st Guards Mechanised Brigade}
+    aliases: {zh: [卡斯特拉近卫旅, 格罗兹德近卫旅], en: [Kastra Guards Brigade, Grozd Guards Brigade]}
+    founded: "1940.05"
+    hq: poi_tp0tcd
+    garrisons: [poi_tp0tcd]
+    strength: 3500
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 米洛什·格罗兹德, en: Milosh Grozd}
+    motto: {zh: "格罗兹德的人不后退", en: "Grozd's men do not step back"}
+    titles:
+      - {zh: "近卫（1940 年开国总统授予）", en: "Guards (granted by the founding president, 1940)"}
+      - {zh: "亚罗斯拉夫·格罗兹德近卫旅（1990 年国民议会命名，开国总统诞辰一百二十五周年）", en: "Yaroslav Grozd Guards Brigade (named by the National Assembly, 1990, on the founding president's 125th birthday)"}
+    honours:
+      - {zh: "复兴勋章一级（集体授予，1940，率先起事）", en: "Order of the Revival, First Class (conferred on the brigade, 1940, for being first to rise)"}
+      - {zh: "金雕勋章（集体授予，2043，「维护首都宪法秩序」）", en: "Order of the Golden Eagle (conferred on the brigade, 2043, 'for upholding constitutional order in the capital')"}
+      - {zh: "总统荣誉证书（2048，总统第四次就职典礼）", en: "Presidential Certificate of Honour (2048, for the President's fourth inauguration)"}
+    uniform:
+      zh: 礼服是深绿色立领上衣，猩红色领章和胸前猩红色胸饰，金色肩穗和饰绪，白手套；大檐帽的帽墙也是猩红色。仪仗兵佩带开国时期的骑兵军刀。
+      en: Dress uniform is a dark green high-collared tunic with crimson collar patches and a crimson plastron, gold epaulettes and aiguillette and white gloves; the peaked cap has a crimson band. Honour guards carry sabres of the founding era.
+      prompt: "a dark green high-collared dress tunic with a crimson plastron and crimson collar patches, gold epaulettes and a gold aiguillette, a peaked cap with a crimson band and a rayed gold sun badge, rows of ribbon bars, a stone fortress behind"
+    equipment:
+      zh: 两个机械化步兵营、一个坦克营、一个仪仗营和一个骑兵仪仗中队，步兵战车约八十辆。
+      en: Two mechanised infantry battalions, a tank battalion, a ceremonial battalion and a mounted ceremonial squadron, with about 80 infantry fighting vehicles.
+    notes:
+      zh: "第一近卫机械化旅的前身是王国陆军驻卡斯特拉的第 3 步兵团，1938 年正是这个团跟着团长[[per_8z4ham]]起事，所以它在全军序列里永远排第一。它驻首都的卡斯特拉近卫兵营，作战上由总统直接指挥，不经陆军司令部，总统府、国民议会和开国总统墓的仪仗都由它担任。2043 年「白色星期日」静坐清场那天，它的装甲车封锁了总统府周围的街道，此后获颁金雕勋章，反对派称它为「总统的私兵」。旅长[[per_9t3vzs]]是开国总统的曾孙。"
+      en: "The 1st Guards Mechanised Brigade descends from the royal army's 3rd Infantry Regiment at Kastra, which rose in 1938 behind its colonel, [[per_8z4ham]]; for that reason it always stands first in the army's order of battle. It is based at the Kastra Guards Barracks and is commanded directly by the President, not through the Land Forces; it mounts the guards of honour at the presidential palace, the National Assembly and the founding president's grave. On the day the 'White Sunday' sit-in was cleared in 2043 its armoured vehicles sealed the streets around the presidential palace, for which it received the Order of the Golden Eagle; the opposition calls it the President's private army. Its commander, [[per_9t3vzs]], is the founding president's great-grandson."
+
+  - id: mil_wa20bg
+    state: div_srn7wv
+    parent: mil_cps1mm
+    type: brigade
+    names: {zh: 第 7 独立装甲旅, en: 7th Independent Armoured Brigade}
+    aliases: {zh: [恰尔纳装甲旅, 国民军第七装甲旅], en: [Charna Armoured Brigade, 7th Armoured Brigade of the National Army]}
+    founded: "2021.10"
+    hq: poi_ver9th
+    garrisons: [poi_ver9th, poi_cyg9hp, poi_0erg3y]
+    strength: 3800
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 托多尔·克拉马里奇, en: Todor Kramarich}
+    motto: {zh: "恰尔纳的钢", en: "Charna steel"}
+    titles: []
+    honours:
+      - {zh: "祖国功勋勋章二级（集体授予，2030，国产「恰尔纳」步兵战车定型试验）", en: "Order of Merit for the Fatherland, Second Class (conferred on the brigade, 2030, for the acceptance trials of the home-built Charna infantry fighting vehicle)"}
+    equipment:
+      zh: 两个坦克营、一个机械化步兵营、一个自行火炮营，主战坦克约一百二十辆，全部是恰尔纳装甲车辆厂改装升级的型号。
+      en: Two tank battalions, a mechanised infantry battalion and a self-propelled artillery battalion, with about 120 main battle tanks, all rebuilt and upgraded at the Charna Armoured Vehicle Works.
+    notes:
+      zh: "第 7 独立装甲旅 2021 年在恰尔纳装甲车辆厂旁边组建，既是陆军的机动预备队，也是装甲车辆厂的试验部队：厂里出的每一种新车都先在旅里的试验场跑满一万公里。全军一半的坦克集中在这个旅，平时不划防区，由陆军司令直接调动。布拉什科冲突最紧张的 2036 年，它整旅北移到三角洲待命了四个月。"
+      en: "The 7th Independent Armoured Brigade was formed in 2021 beside the Charna Armoured Vehicle Works and is both the army's mobile reserve and the works' trials unit: every new vehicle from the plant first runs ten thousand kilometres on the brigade's proving ground. Half the army's tanks are concentrated in it; it holds no zone in peacetime and is moved directly by the Commander of the Land Forces. In 2036, the tensest year of the Brashko Conflict, the whole brigade moved north to the delta and stood by for four months."
+
+  - id: mil_kbnna9
+    state: div_srn7wv
+    parent: mil_7vnxht
+    type: service
+    names: {zh: 卡斯特里亚国民军海军, en: Kastrian National Army Navy}
+    aliases: {zh: [国民军海军, 卡斯特里亚海军, 卡斯特里亚海军司令部], en: [Kastrian Navy, Kastrian Navy headquarters]}
+    founded: "1940.07"
+    hq: poi_sbgy7r
+    garrisons: [poi_sbgy7r, poi_msb8eh, poi_xsyfgw]
+    strength: 7500
+    commander:
+      title: {zh: 海军司令, en: Commander of the Navy}
+      name: {zh: 韦塞林·布罗德尼克, en: Veselin Brodnik}
+    motto: {zh: "太阳也照在海上", en: "The sun shines on the sea as well"}
+    honours:
+      - {zh: "祖国功勋勋章二级（集体授予，2040，海军建军一百周年）", en: "Order of Merit for the Fatherland, Second Class (conferred on the Navy, 2040, on its centenary)"}
+    ranks:
+      - {zh: 海军少尉, en: Sub-Lieutenant}
+      - {zh: 海军中尉, en: Lieutenant (Navy)}
+      - {zh: 海军上尉, en: Captain-Lieutenant}
+      - {zh: 海军少校, en: Captain Third Rank}
+      - {zh: 海军中校, en: Captain Second Rank}
+      - {zh: 海军上校, en: Captain First Rank}
+      - {zh: 海军少将, en: Rear Admiral}
+      - {zh: 海军中将, en: Vice Admiral}
+    uniform:
+      zh: 黑色海军常服，金色袖章，白顶大檐帽，帽徽是太阳压在铁锚上；夏季穿白色礼服。海军陆战队戴黑色贝雷帽，穿蓝白条纹海魂衫。
+      en: A black naval service uniform with gold sleeve rings and a white-topped peaked cap whose badge is a sun over an anchor; white dress in summer. Marines wear a black beret and a blue-and-white striped undershirt.
+      prompt: "a black naval officer's uniform with gold sleeve rings, a white-topped peaked cap with a gold sun-over-anchor badge, rows of ribbon bars, a grey river-mouth harbour behind"
+    equipment:
+      zh: 两艘轻型护卫舰、六艘导弹艇、八艘巡逻舰、四艘扫雷艇、一个海军航空团（反潜和搜救直升机）、一个海军陆战旅和三个岸基反舰导弹营。
+      en: Two light frigates, six missile boats, eight patrol ships, four minesweepers, a naval aviation regiment of anti-submarine and rescue helicopters, a marine brigade and three shore-based anti-ship missile battalions.
+    notes:
+      zh: "国民军海军的母港是列维纳海军基地，海军司令部和东海岸舰队都设在那里，就在奥斯塔瓦河口。海军分为东海岸舰队和海岸防卫司令部两部分：前者管舰艇和海军航空团，后者管海军陆战旅、岸基导弹和雷达，守南部拉祖尔纳海岸。卡斯特里亚的海岸线不长，海军规模不大，它最常做的是在河口查验进出三角洲的货船，以及在米罗湖与瓦尼亚的湖上巡逻队隔水对峙。"
+      en: "The Navy's home port is the Levina Naval Base at the mouth of the Ostava, where both its headquarters and the East Coast Fleet are based. It has two parts: the East Coast Fleet, with the ships and the naval aviation regiment, and the Coastal Defence Command, with the marine brigade, the shore missiles and the radars, which holds the Lazurna coast in the south. Kastria's coastline is short and its navy small; what it does most is inspect the freighters going in and out of the delta at the river mouth, and face the Vanian lake patrols across the water on Lake Miro."
+
+  - id: mil_tsq94b
+    state: div_srn7wv
+    parent: mil_kbnna9
+    type: fleet
+    names: {zh: 东海岸舰队, en: East Coast Fleet}
+    aliases: {zh: [卡斯特里亚东海岸舰队, 国民军东海岸舰队], en: [Kastrian East Coast Fleet]}
+    founded: "1940.07"
+    hq: poi_sbgy7r
+    garrisons: [poi_sbgy7r, poi_xsyfgw]
+    strength: 4200
+    commander:
+      title: {zh: 舰队司令, en: Fleet Commander}
+      name: {zh: 斯韦托扎尔·莫尔纳尔, en: Svetozar Mornar}
+    motto: {zh: "河口是我们的", en: "The river mouth is ours"}
+    titles: []
+    honours: []
+    equipment:
+      zh: 两艘轻型护卫舰「格罗兹德」号和「复兴」号、六艘导弹艇、八艘巡逻舰、四艘扫雷艇，海军航空团的十二架直升机驻列维纳海军航空站；米罗湖上另有一个湖上巡逻艇分队。
+      en: Two light frigates, the Grozd and the Revival, six missile boats, eight patrol ships and four minesweepers, with the twelve helicopters of the naval aviation regiment at Levina Naval Air Station; a lake patrol-boat flotilla on Lake Miro besides.
+    notes:
+      zh: "东海岸舰队是卡斯特里亚唯一的舰队，舰艇全部停在列维纳海军基地。旗舰「格罗兹德」号是 2033 年从中国购入的轻型护卫舰，舰上至今挂着开国总统的肖像。舰队的湖上巡逻艇分队在米罗湖上与瓦尼亚的巡逻队隔着湖心线巡航，两边的艇长都认得对方的艇号。每年建国日，舰队的导弹艇在列维纳港外排成一列鸣笛。"
+      en: "The East Coast Fleet is Kastria's only fleet, and all its ships lie at the Levina Naval Base. Its flagship, the Grozd, is a light frigate bought from China in 2033 and still carries the founding president's portrait aboard. The fleet's lake patrol-boat flotilla cruises Lake Miro on its side of the mid-lake line opposite the Vanian patrols, and the skippers on both sides know each other's hull numbers. Each founding day the fleet's missile boats line up off Levina and sound their sirens."
+
+  - id: mil_8thaf7
+    state: div_srn7wv
+    parent: mil_kbnna9
+    type: command
+    names: {zh: 海岸防卫司令部, en: Coastal Defence Command}
+    aliases: {zh: [国民军海岸防卫司令部, 卡斯特里亚海岸防卫司令部], en: [National Army Coastal Defence Command]}
+    founded: "2036.04"
+    hq: poi_8gnz7w
+    zone: [div_ktbmxc, div_e4gbtb, div_h7gmdf]
+    colour: "#6A5A9C"
+    garrisons: [poi_8gnz7w, poi_70p1g8, poi_qtsrpv, poi_41bgd2]
+    strength: 3300
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 拉扎尔·普里莫拉茨, en: Lazar Primorats}
+    motto: {zh: "海岸是国家的门槛", en: "The coast is the nation's threshold"}
+    titles: []
+    honours: []
+    equipment:
+      zh: 海军陆战旅（三个陆战营）、三个岸基反舰导弹营、列维纳海岸雷达站和南部海岸的三座移动雷达，以及与边防部队合用的帕米亚海岸巡逻港。
+      en: The marine brigade (three marine battalions), three shore-based anti-ship missile battalions, the Levina coastal radar station and three mobile radars on the southern coast, and the Pamya coastal patrol harbour shared with the Border Troops.
+    notes:
+      zh: "海岸防卫司令部 2036 年布拉什科冲突最紧张时组建，把原来分散的海军陆战旅、岸基导弹营和海岸雷达合在一个司令部下。司令部设在列维纳，防区却是南部的拉祖尔纳海岸省，那里是全国的度假海岸，旺季时导弹营的发射车要避开游客，夜里才转移阵地。海军陆战旅驻列维纳的陆战旅营地，每年夏天在帕米亚外的海滩上搞一次登陆演习，演习日海滩照常开放，游客站在沙滩上拍照。"
+      en: "The Coastal Defence Command was formed in 2036, at the height of the Brashko Conflict, to bring the scattered marine brigade, shore missile battalions and coastal radars under one headquarters. Its headquarters is at Levina, but its zone is the Lazurna Coast Province in the south, the nation's holiday coast, where in high season the missile launchers keep clear of the tourists and change positions only at night. The marine brigade is based at the Marine Brigade Camp at Levina and holds a landing exercise on the beaches outside Pamya every summer; the beach stays open on exercise days, and holidaymakers stand on the sand taking pictures."
+
+  - id: mil_pqz8m9
+    state: div_srn7wv
+    parent: mil_7vnxht
+    type: service
+    names: {zh: 卡斯特里亚国民军空军, en: Kastrian National Army Air Force}
+    aliases: {zh: [国民军空军, 卡斯特里亚空军], en: [Kastrian Air Force]}
+    founded: "1946.09"
+    hq: poi_28kna1
+    garrisons: [poi_28kna1, poi_pqghvw]
+    strength: 9000
+    commander:
+      title: {zh: 空军司令, en: Commander of the Air Force}
+      name: {zh: 兹拉特科·索科洛夫斯基, en: Zlatko Sokolovski}
+    motto: {zh: "太阳之下，无处可藏", en: "Under the sun, nowhere to hide"}
+    uniform:
+      zh: 钢蓝色空军常服，大檐帽的帽徽是金色太阳两侧展开一对翅膀，胸前飞行或操作员徽章；无人机部队的军官左臂缝一块黑底银眼的臂章。
+      en: A steel-blue air force service uniform; the cap badge is the gold sun between spread wings, with pilot's or operator's wings on the chest. Drone officers wear a sleeve patch with a silver eye on black.
+      prompt: "a steel-blue air force officer's uniform with a peaked cap bearing a gold winged sun badge, silver wings on the chest and rows of ribbon bars, an airfield with fighter jets behind"
+    equipment:
+      zh: 战斗机约四十架、作战和运输直升机约六十架、两套中远程防空导弹系统、首都防空团和东部雷达营，以及从中国购买的两个无人机侦察中队和一个攻击无人机中队。
+      en: About 40 fighters, some 60 combat and transport helicopters, two medium- and long-range air-defence systems, the Capital Air Defence Regiment and the Eastern Radar Battalion, and two reconnaissance drone squadrons and one strike drone squadron bought from China.
+    notes:
+      zh: "空军成立于 1946 年，司令部设在首都西郊的维洛加空军基地，分为作战航空司令部和防空与无人机司令部两部分。2040 年代起它的钱一大半花在从中国买来的无人机和防空系统上，飞行员抱怨新战斗机一推再推。察尔塔无人机基地的侦察中队全天在那里的山谷上空盘旋，画面直接送到国家安全总局的应急指挥中心。空军的口号原本是一句飞行员的祝酒词，2042 年被总参谋部写进了条令。"
+      en: "The Air Force was founded in 1946 and has its headquarters at Viloga Air Base on the capital's western edge; it is split into the Combat Aviation Command and the Air Defence and Drone Command. Since the 2040s most of its money has gone on drones and air defences bought from China, and its pilots complain that new fighters are put off year after year. The reconnaissance squadron at the Tsarta Drone Base circles over the valleys there day and night, its pictures going straight to the State Security Directorate's emergency command centre. The Air Force's motto began as a pilots' toast; in 2042 the General Staff wrote it into regulations."
+
+  - id: mil_jbg1s1
+    state: div_srn7wv
+    parent: mil_pqz8m9
+    type: air_command
+    names: {zh: 空军作战航空司令部, en: Air Force Combat Aviation Command}
+    aliases: {zh: [作战航空司令部, 卡斯特里亚作战航空司令部], en: [Combat Aviation Command, Kastrian Combat Aviation Command]}
+    founded: "2028.03"
+    hq: poi_28kna1
+    garrisons: [poi_28kna1, poi_qvpjqd]
+    strength: 4600
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 博扬·韦特尔尼克, en: Boyan Vetrnik}
+    motto: {zh: "先于雷声", en: "Before the thunder"}
+    titles: []
+    honours: []
+    equipment:
+      zh: 维洛加空军基地的第一战斗机团和第三直升机团，克列梅拉空军基地的第二战斗机大队，共有战斗机约四十架、武装和运输直升机约六十架。
+      en: The 1st Fighter Regiment and 3rd Helicopter Regiment at Viloga Air Base and the 2nd Fighter Group at Kremela Air Base, with about 40 fighters and some 60 attack and transport helicopters.
+    notes:
+      zh: "作战航空司令部管着空军所有的有人驾驶飞机：维洛加的第一战斗机团和第三直升机团，以及守东部山区的克列梅拉空军基地第二战斗机大队。战斗机大多是 2020 年代的旧型号，升级零件从中国买。第三直升机团的武装直升机是察尔塔紧急状态的常客，每次出动都要经国家安全总局批准。建国日阅兵时，第一战斗机团的九机编队在首都上空拉出一道金色烟带。"
+      en: "The Combat Aviation Command holds all the Air Force's crewed aircraft: the 1st Fighter Regiment and 3rd Helicopter Regiment at Viloga and the 2nd Fighter Group at Kremela Air Base, which covers the eastern hills. Most of the fighters are older types from the 2020s, upgraded with parts bought from China. The 3rd Helicopter Regiment's attack helicopters are regulars over the Tsarta emergency, and every sortie must be approved by the State Security Directorate. At the founding-day parade the 1st Fighter Regiment's nine-ship formation trails a band of gold smoke over the capital."
+
+  - id: mil_ecv5q3
+    state: div_srn7wv
+    parent: mil_pqz8m9
+    type: air_command
+    names: {zh: 空军防空和无人机司令部, en: Air Force Air Defence and Drone Command}
+    aliases: {zh: [防空和无人机司令部, 卡斯特里亚防空和无人机司令部], en: [Air Defence and Drone Command, Kastrian Air Defence and Drone Command]}
+    founded: "2041.01"
+    hq: poi_vhp5bf
+    garrisons: [poi_vhp5bf, poi_07nx4z, poi_jv8rtf]
+    strength: 3900
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 斯特凡尼娅·卢奇奇, en: Stefania Luchich}
+    motto: {zh: "看见一切", en: "See everything"}
+    titles: []
+    honours:
+      - {zh: "金雕勋章（集体授予，2042，察尔塔无人机侦察）", en: "Order of the Golden Eagle (conferred on the command, 2042, for drone reconnaissance over Tsarta)"}
+    equipment:
+      zh: 首都防空团（卡斯特拉防空导弹阵地是它的第二营）、两套中远程防空导弹系统、东部雷达营的克列梅拉山脊雷达站，第五无人机侦察中队等三个无人机中队，无人机和雷达全部从中国购买。
+      en: The Capital Air Defence Regiment (the Kastra Air Defence Site is its 2nd Battalion), two medium- and long-range air-defence systems, the Eastern Radar Battalion's Kremela Ridge radar station and three drone squadrons including the 5th Reconnaissance Drone Squadron; all drones and radars bought from China.
+    notes:
+      zh: "防空和无人机司令部 2041 年在察尔塔紧急状态开始后组建，是[[per_p2ckbp]]任总参谋长前后从中国大批采购防空系统和无人机的结果。它管着首都防空团和东部的雷达，也管着察尔塔无人机基地的第五无人机侦察中队，后者的画面和国家安全总局的摄像头网络接在一起。2042 年它因察尔塔的无人机侦察被集体授予金雕勋章。司令[[per_fg2nqj]]是国民军第一位女将官。"
+      en: "The Air Defence and Drone Command was formed in 2041, after the Tsarta emergency began, out of the large purchases of air defences and drones from China around the time [[per_p2ckbp]] became Chief of the General Staff. It runs the Capital Air Defence Regiment and the eastern radars, and also the 5th Reconnaissance Drone Squadron at the Tsarta Drone Base, whose pictures are linked into the State Security Directorate's camera network. In 2042 it was given the Order of the Golden Eagle for its drone reconnaissance over Tsarta. Its commander, [[per_fg2nqj]], is the first woman general in the National Army."
+
+  - id: mil_4nk54x
+    state: div_srn7wv
+    type: special
+    names: {zh: 国家安全总局特勤部队, en: State Security Special Forces}
+    aliases: {zh: [特勤部队, 卡斯特里亚特勤部队, 国家安全总局特勤部队司令部], en: [Kastrian Special Forces, State Security Special Forces headquarters]}
+    founded: "2019.09"
+    hq: poi_pjgk4f
+    garrisons: [poi_pjgk4f, poi_6rckf3, poi_8mhkbz, poi_dvnb4s]
+    strength: 6000
+    commander:
+      title: {zh: 特勤部队司令, en: Commander of the Special Forces}
+      name: {zh: 鲁门·奥斯特罗夫, en: Rumen Ostrov}
+    offices:
+      - title: {zh: 特勤部队参谋长, en: Chief of Staff of the Special Forces}
+        name: {zh: 达尔科·佩特罗夫, en: Darko Petrov}
+    motto: {zh: "宪法秩序高于一切", en: "The constitutional order above all"}
+    titles: []
+    honours:
+      - {zh: "金雕勋章（集体授予，2041，察尔塔紧急状态）", en: "Order of the Golden Eagle (conferred on the force, 2041, for the Tsarta emergency)"}
+      - {zh: "国家安全功绩奖章（集体授予，2043，「白色星期日」）", en: "State Security Medal of Merit (conferred on the force, 2043, for 'White Sunday')"}
+    ranks:
+      - {zh: 国家安全总局少尉, en: Second Lieutenant of State Security}
+      - {zh: 国家安全总局中尉, en: Lieutenant of State Security}
+      - {zh: 国家安全总局上尉, en: Captain of State Security}
+      - {zh: 国家安全总局少校, en: Major of State Security}
+      - {zh: 国家安全总局中校, en: Lieutenant Colonel of State Security}
+      - {zh: 国家安全总局上校, en: Colonel of State Security}
+      - {zh: 国家安全总局少将, en: Major General of State Security}
+      - {zh: 国家安全总局中将, en: Lieutenant General of State Security}
+      - {zh: 国家安全总局上将, en: General of State Security}
+    uniform:
+      zh: 黑色制服和黑色贝雷帽，帽徽是一只银色的雕抓着太阳；执行任务时穿灰色城市迷彩、戴黑色面罩和头盔，臂章上只有编号，不写姓名。
+      en: A black uniform and black beret whose badge is a silver eagle clutching the sun; on operations, grey urban camouflage with a black balaclava and helmet, and a sleeve patch carrying a number but no name.
+      prompt: "a black uniform with a black beret bearing a silver eagle-and-sun badge, shoulder boards and a row of ribbon bars, a dark command centre with video screens behind"
+    equipment:
+      zh: 三个支队，装甲车、防暴车和水炮车，直升机由空军第三直升机团提供；国家安全总局应急指挥中心把全国的摄像头、通信记录和社会信用数据接到它的指挥屏上。
+      en: Three detachments with armoured cars, riot vehicles and water cannon, helicopters lent by the Air Force's 3rd Helicopter Regiment; the State Security Directorate's emergency command centre puts the nation's cameras, communications records and social credit data on its command screens.
+    notes:
+      zh: "国家安全总局特勤部队 2019 年由几支警察特警队和国家安全局的行动处合编而成，归国家安全总局指挥，不属国民军，军衔前面都冠「国家安全总局」。它有三个支队：第一支队驻首都，负责反恐、要人警卫和「重大公共秩序事件」；第二支队守克列梅拉山里的国家安全总局数据中心；第三支队编在察尔塔紧急状态联合部队里。2043 年「白色星期日」静坐的清场就是第一支队执行的，指挥是时任内务部长[[per_bs627q]]。人权组织称它是政府压制反对派的主要工具，政府则说它让卡斯特里亚的街道成了全岛最安全的地方。"
+      en: "The State Security Special Forces were formed in 2019 from several police special-weapons units and the operations section of the State Security Service. They answer to the State Security Directorate, not the National Army, and every rank is prefixed 'of State Security'. There are three detachments: the 1st in the capital, for counter-terrorism, protection of officials and 'major public-order incidents'; the 2nd guarding the Directorate's data centre in the Kremela Hills; and the 3rd serving in the Tsarta Emergency Joint Force. The clearing of the 'White Sunday' sit-in in 2043 was carried out by the 1st Detachment under the direction of the then new Minister of Internal Affairs, [[per_bs627q]]. Human-rights groups call the force the government's chief instrument against the opposition; the government says it has made Kastria's streets the safest on the island."
+
+  - id: mil_2s2avh
+    state: div_srn7wv
+    parent: mil_4nk54x
+    type: special
+    names: {zh: 特勤部队第一支队, en: 1st Detachment of the Special Forces}
+    aliases: {zh: [国家安全总局特勤部队第一支队, 特勤第一支队], en: [1st Special Forces Detachment, 1st Detachment of the State Security Special Forces]}
+    founded: "2019.09"
+    hq: poi_pjgk4f
+    garrisons: [poi_pjgk4f, poi_8mhkbz, poi_6rckf3]
+    strength: 1600
+    commander:
+      title: {zh: 支队长, en: Detachment Commander}
+      name: {zh: 康斯坦丁·维尔科, en: Konstantin Vilko}
+    motto: {zh: "沉默，然后行动", en: "Silence, then action"}
+    titles:
+      - {zh: "黑贝雷（首都居民对它的称呼）", en: "The Black Berets (as the capital's residents call it)"}
+    honours:
+      - {zh: "国家安全功绩奖章（集体嘉奖，2043）", en: "State Security Medal of Merit (unit citation, 2043)"}
+    equipment:
+      zh: 四个突击大队、一个狙击中队、一个排爆中队、一个防暴大队和一个技术侦察中队，装甲车和防暴车各约四十辆。
+      en: Four assault groups, a sniper company, a bomb-disposal company, a riot-control group and a technical surveillance company, with about forty armoured cars and forty riot vehicles.
+    notes:
+      zh: "第一支队驻首都的特勤部队卡斯特拉基地，射击场就在基地旁边，是特勤部队里人数最多、出动最多的一支。它负责首都的反恐、要人警卫和「重大公共秩序事件」，2043 年「白色星期日」静坐的清场、此后每一次未登记集会的驱散，都是它的防暴大队做的。首都的居民叫它「黑贝雷」，出租车司机看见它的车队会主动把车停到路边。"
+      en: "The 1st Detachment is based at the Special Forces' Kastra Base, with the firing range next door, and is the largest and busiest of the three. It handles counter-terrorism, protection of officials and 'major public-order incidents' in the capital; the clearing of the 'White Sunday' sit-in in 2043 and the dispersal of every unregistered gathering since were done by its riot-control group. The capital's residents call it the Black Berets, and taxi drivers pull over unbidden when its convoys pass."
+
+  - id: mil_c58nm9
+    state: div_srn7wv
+    parent: mil_4nk54x
+    type: command
+    names: {zh: 察尔塔紧急状态联合部队, en: Tsarta Emergency Joint Force}
+    aliases: {zh: [察尔塔联合部队, 察尔塔紧急状态联合部队司令部], en: [Tsarta Joint Force, Tsarta Emergency Joint Force headquarters]}
+    founded: "2040.03"
+    hq: poi_2sahte
+    zone: [div_9za5qr]
+    colour: "#7A2E2E"
+    garrisons: [poi_2sahte, poi_sbk35v, poi_1xkznj, poi_nj3wkw, poi_fhffrh]
+    strength: 3000
+    commander:
+      title: {zh: 联合部队司令, en: Commander of the Joint Force}
+      name: {zh: 叶夫根尼·拉多舍维奇, en: Yevgeni Radoshevich}
+    motto: {zh: "秩序不休息", en: "Order never rests"}
+    titles:
+      - {zh: "宪法秩序守护者（2045 年总统授予的称号）", en: "Guardian of the Constitutional Order (title granted by the President, 2045)"}
+    honours:
+      - {zh: "金雕勋章（集体授予，2042）", en: "Order of the Golden Eagle (conferred on the force, 2042)"}
+      - {zh: "国家安全功绩奖章（集体嘉奖，2044）", en: "State Security Medal of Merit (unit citation, 2044)"}
+    equipment:
+      zh: 特勤部队第三支队、一个陆军轮换营、察尔塔东口、西北和阿赫塔里河谷三个检查站，察尔塔临时羁押中心的警卫，空军第五无人机侦察中队提供空中侦察。
+      en: The 3rd Detachment of the Special Forces, a rotating army battalion, the three checkpoints at Tsarta East Gate, Tsarta North-West and the Akhtari valley, the guard of the Tsarta Temporary Holding Centre, and air reconnaissance from the Air Force's 5th Reconnaissance Drone Squadron.
+    notes:
+      zh: "察尔塔紧急状态联合部队在 2040 年中央暂停察尔塔自治、实行直接管理时组建，归特勤部队指挥，由特勤部队第三支队和陆军三个师轮流派来的一个营组成，驻察尔塔联合营地。它执行首府的夜间宵禁，把守山口和村口的检查站，也看守察尔塔临时羁押中心；察尔塔母亲委员会登记的一千四百多名被拘押者中，大多数是由它带走的。在中央直接管理署署长[[per_t5zdna]]的要求下，联合部队的检查站要核对每个过路人的社会信用评分。直接管理署称它为「宪法秩序守护者」，阿尔沙韦提人叫它「占领军」。"
+      en: "The Tsarta Emergency Joint Force was formed in 2040, when the centre suspended Tsarta's autonomy and imposed direct rule. It answers to the Special Forces and is made up of the 3rd Special Forces Detachment and a battalion sent in turn by each of the army's three divisions, based at the Tsarta Joint Camp. It enforces the night curfew in the regional capital, holds the checkpoints at the passes and village entrances, and guards the Tsarta Temporary Holding Centre; most of the more than 1,400 detainees on the Committee of Tsarta Mothers' register were taken by it. At the request of the Director of Direct Rule, [[per_t5zdna]], its checkpoints check every passer-by's social credit score. The Directorate of Direct Rule calls it the Guardian of the Constitutional Order; the Arshavetians call it the army of occupation."
+
+  - id: mil_fmjgk8
+    state: div_srn7wv
+    type: border
+    names: {zh: 边防部队, en: Border Troops}
+    aliases: {zh: [卡斯特里亚边防部队, 边防部队司令部], en: [Kastrian Border Troops, Border Troops headquarters]}
+    founded: "1940.07"
+    hq: div_yej1sb
+    garrisons: [poi_51p9s1, poi_41bgd2, poi_7jrxyk, poi_nw1z77, poi_8s03k5, poi_npbf6z, poi_042fjz]
+    strength: 11000
+    commander:
+      title: {zh: 边防部队司令, en: Commander of the Border Troops}
+      name: {zh: 安东·斯特拉日尼克, en: Anton Strazhnik}
+    motto: {zh: "界碑在脚下，也在心里", en: "The boundary stone is underfoot, and in the heart"}
+    honours:
+      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+      - {zh: "金雕勋章（集体授予，2045，建立北部边境电子围栏）", en: "Order of the Golden Eagle (conferred on the force, 2045, for the northern border electronic fence)"}
+    uniform:
+      zh: 国民军的深绿色常服，但大檐帽的帽顶是翠绿色，帽徽的太阳下面多一块界碑；野战时戴翠绿色贝雷帽。
+      en: The National Army's dark green service uniform, but with an emerald-green crown to the peaked cap and a boundary stone beneath the sun on the cap badge; an emerald-green beret in the field.
+      prompt: "a dark green service uniform with stiff shoulder boards and rows of ribbon bars, a peaked cap with an emerald-green crown and a gold sun-and-boundary-stone badge, a mountain border post behind"
+    equipment:
+      zh: 三个边防支队和一个海岸大队，巡逻车、雪地车和搜索犬，北部边境一百二十公里的电子围栏和监控摄像头，二十余艘边防巡逻艇。
+      en: Three border detachments and a coastal group, with patrol vehicles, snowmobiles and search dogs, 120 km of electronic fence and cameras on the northern border, and more than twenty border patrol boats.
+    notes:
+      zh: "边防部队 1940 年建国时组建，名义上归国防部，有自己的司令部和预算，使用国民军的军衔。它守着与瓦尼亚的陆上边界、通往特里瓦莱的山口和三角洲至南部海岸的海岸线，下设察尔塔边防支队、北部边防支队、南部边防支队和海岸边防大队。布拉什科冲突以后，北部边境修起了一百二十公里的电子围栏，摄像头接入国家安全总局的网络。2040 年代察尔塔的山口检查站移交给联合部队以后，察尔塔边防支队只剩下老牧道和阿赫塔里山口的边境哨所。"
+      en: "The Border Troops were formed in 1940 with the state. They belong in name to the Ministry of Defence but have their own headquarters and budget and use the National Army's ranks. They guard the land border with Vania, the passes into Trivale and the coast from the delta to the south, through the Tsarta Border Detachment, the Northern Border Detachment, the Southern Border Detachment and the Coastal Border Group. Since the Brashko Conflict, 120 km of electronic fence has gone up on the northern border, its cameras linked into the State Security network. After the checkpoints in Tsarta's passes were handed to the Joint Force in the 2040s, the Tsarta Border Detachment was left with only the border posts on the Old Drove Road and the Akhtari pass."
+
+  - id: mil_mmbs0c
+    state: div_srn7wv
+    parent: mil_fmjgk8
+    type: border
+    names: {zh: 察尔塔边防支队, en: Tsarta Border Detachment}
+    aliases: {zh: [边防部队察尔塔边防支队, 阿赫塔里边防支队], en: [Tsarta Border Detachment of the Border Troops]}
+    founded: "1940.07"
+    hq: poi_nw1z77
+    zone: [div_8hw8jx]
+    colour: "#5E7D3A"
+    garrisons: [poi_nw1z77, poi_7jrxyk, poi_042fjz, poi_bpq2np]
+    strength: 1800
+    commander:
+      title: {zh: 支队长, en: Detachment Commander}
+      name: {zh: 伊拉克利·奇科瓦尼, en: Irakli Chikovani}
+    motto: {zh: "山口只有一扇门", en: "A pass has only one door"}
+    titles: []
+    honours: []
+    equipment:
+      zh: 阿赫塔里北山口巡逻基地、老牧道边防哨所等七个山地哨所，雪地车、骡马和搜索犬，阿赫塔里口岸的检查组。
+      en: Seven mountain posts, including the Akhtari North Pass Patrol Base and the Old Drove Road Border Post, with snowmobiles, mules and search dogs, and the inspection team at the Akhtari crossing.
+    notes:
+      zh: "察尔塔边防支队守着察尔塔自治区通往瓦尼亚阿尔沙韦提自治区和特里瓦莱的山地边界，支队部在阿赫塔里北山口巡逻基地。中央直接管理署署长[[per_t5zdna]]年轻时就在这个支队的山口哨所当排长和连长。2040 年代山口检查站移交给联合部队以后，支队只管边境线本身，主要任务变成拦截翻山去瓦尼亚一侧的阿尔沙韦提青年。支队长[[per_ykgp1h]]是阿赫塔里人，也是支队建立以来第一位阿尔沙韦提族支队长，在两边的村子里都不受欢迎。"
+      en: "The Tsarta Border Detachment guards the mountain border between the Tsarta Autonomous Region and Vania's Arshavetian Autonomous Region and Trivale, with its headquarters at the Akhtari North Pass Patrol Base. The Director of Direct Rule, [[per_t5zdna]], served as a young platoon leader and company commander at its pass posts. Since the pass checkpoints were handed to the Joint Force in the 2040s the detachment deals only with the line itself, and its chief task has become stopping young Arshavetians crossing the mountains to the Vanian side. Its commander, [[per_ykgp1h]], is from Akhtari and is the first Arshavetian to command it; he is unwelcome in the villages on both sides."
+
+  - id: mil_vmzq9b
+    state: div_srn7wv
+    parent: mil_fmjgk8
+    type: border
+    names: {zh: 北部边防支队, en: Northern Border Detachment}
+    aliases: {zh: [边防部队北部边防支队, 布拉什科边防支队], en: [Northern Border Detachment of the Border Troops]}
+    founded: "1940.07"
+    hq: div_xqx7fc
+    garrisons: [poi_8s03k5, poi_npbf6z]
+    strength: 2600
+    commander:
+      title: {zh: 支队长, en: Detachment Commander}
+      name: {zh: 薇拉·科瓦尔丘克, en: Vera Kovalchuk}
+    motto: {zh: "布拉什科就在对岸", en: "Brashko is just across the water"}
+    titles: []
+    honours:
+      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+    equipment:
+      zh: 日特纳和奥兹瓦尔卡两个口岸的检查站、一百二十公里电子围栏和监控摄像头、一个内河巡逻艇大队和一个无人机巡逻中队。
+      en: The checkpoints at the Zhitna and Ozvarka crossings, 120 km of electronic fence and cameras, a river patrol-boat group and a drone patrol squadron.
+    notes:
+      zh: "北部边防支队守普里莫拉以北与瓦尼亚布拉什科省交界的边境，管着日特纳和奥兹瓦尔卡两个口岸。布拉什科冲突以来，运往布拉什科的「人道物资」车队都从日特纳口岸出境，瓦尼亚一侧的联邦检查站不承认，车队就从布拉什科国民卫队把守的便道绕过去。支队 2045 年建成的电子围栏只围对瓦尼亚联邦控制区的那一段，通往布拉什科的那一段一直敞着。"
+      en: "The Northern Border Detachment guards the border north of Primora with Vania's Brashko Province and runs the Zhitna and Ozvarka crossings. Since the Brashko Conflict began, the convoys of 'humanitarian supplies' for Brashko have left by the Zhitna crossing; the Vanian federal checkpoint on the other side does not recognise them, so the convoys go round by the side roads held by the Brashko National Guard. The electronic fence the detachment finished in 2045 covers only the stretch facing Vanian federal territory; the stretch facing Brashko has been left open."
+
+  - id: mil_rsgxn9
+    state: div_srn7wv
+    parent: mil_fmjgk8
+    type: coast_guard
+    names: {zh: 海岸边防大队, en: Coastal Border Group}
+    aliases: {zh: [边防部队海岸边防大队, 边防部队第二海岸大队], en: [Coastal Border Group of the Border Troops]}
+    founded: "1952.05"
+    hq: poi_51p9s1
+    garrisons: [poi_51p9s1, poi_41bgd2]
+    strength: 1400
+    commander:
+      title: {zh: 大队长, en: Group Commander}
+      name: {zh: 普雷德拉格·奥布拉多维奇, en: Predrag Obradovich}
+    motto: {zh: "潮水来，我们也来", en: "When the tide comes, so do we"}
+    titles: []
+    honours: []
+    equipment:
+      zh: 卡纳尔斯克边防巡逻港的第二海岸大队和帕米亚海岸巡逻港的南部海岸巡逻大队，共二十余艘巡逻艇，三角洲水道上的内河快艇。
+      en: The 2nd Coastal Squadron at the Kanalsk Border Patrol Harbour and the Southern Coastal Patrol Squadron at the Pamya Coastal Patrol Harbour, more than twenty patrol boats in all, and fast river boats on the delta channels.
+    notes:
+      zh: "海岸边防大队守从奥斯塔瓦三角洲到南部拉祖尔纳海岸的海岸线，下设驻卡纳尔斯克的第二海岸大队和驻帕米亚、与海军合用港口的南部海岸巡逻大队。三角洲的水道纵横交错，走私香烟和燃油的小船夜里从这里出入，大队的快艇整夜在水道里巡逻。度假季里大队的另一项任务是在南部海滩外拦截从塞韦尔纳和米罗港来的「反对派宣传品」，这在海军和边防部队之间是个笑话，在大队里却是要上报的考核指标。"
+      en: "The Coastal Border Group guards the coast from the Ostava delta to the Lazurna coast in the south, through the 2nd Coastal Squadron at Kanalsk and the Southern Coastal Patrol Squadron at Pamya, which shares its harbour with the Navy. The delta's channels run every way, smugglers' boats with cigarettes and fuel come and go by night, and the group's fast boats patrol the channels all night long. In the holiday season it has another task, stopping 'opposition propaganda' arriving off the southern beaches from Severna and Miroport, a joke between the Navy and the Border Troops but in the group a target that must be reported."

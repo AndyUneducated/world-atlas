@@ -1,0 +1,189 @@
+# Armed forces (M229): Ambaro International Trust Territory (div_7t7xz6). The territory is demilitarised and has no
+# armed forces of its own. The Multinational Peacekeeping Force (about 3,200) is sent by the International Commission's
+# member and partner states and quartered in and around the old fortress: one multinational infantry brigade of
+# rotating national contingents (the Samay Battalion the oldest of them), an air and maritime support group, and the
+# small arsenal and disarmament units under force headquarters; contingents also patrol the main island's ceasefire
+# lines. The Trust Territory Police mix local recruits with seconded international officers. Officers of the
+# peacekeeping force keep the ranks of their own armed forces; the force's ladder below is the common one used on its
+# orders and identity cards. No zones: peacekeepers and police hold no defence zones. Honours: pomp low.
+forces:
+  - id: mil_kzhp54
+    state: div_7t7xz6
+    type: peacekeeping
+    names: {zh: 安巴罗多国维和部队, en: Ambaro Multinational Peacekeeping Force}
+    aliases: {zh: [安巴罗托管地多国维和部队, 安巴罗维和部队], en: [Multinational Peacekeeping Force in Ambaro, Ambaro peacekeeping force]}
+    founded: "2021.09"
+    hq: bld_wcx63w
+    garrisons: [poi_t9zh0q, poi_9fbmew, poi_tha245, poi_jws4ve]
+    strength: 3200
+    commander:
+      title: {zh: 司令, en: Force Commander}
+      name: {zh: 拉多·安德里亚纳索洛, en: Rado Andrianasolo}
+    offices:
+      - title: {zh: 副司令, en: Deputy Force Commander}
+        name: {zh: 卫嘉禾, en: Wei Jiahe}
+      - title: {zh: 参谋长, en: Chief of Staff}
+        name: {zh: 朱马·姆祖里, en: Juma Mzuri}
+    motto: {zh: "这里曾经储存战争，如今储存和平", en: "Here war was once stored; now peace is"}
+    titles:
+      - {zh: "「蓝色贝雷」（岛民对维和部队的通称）", en: "\"The Blue Berets\" (as the islanders call the force)"}
+    honours:
+      - {zh: "安巴罗和平奖章（集体授予，2023，监督要塞军火全部销毁）", en: "Ambaro Peace Medal (conferred on the force, 2023, for supervising the destruction of every weapon in the fortress)"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 大校, en: Senior Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+    uniform:
+      zh: 各国分队穿本国的浅色野战服，统一戴浅蓝色贝雷帽，左臂佩白底蓝色橄榄枝的维和部队臂章，右臂佩本国国旗；车辆和头盔漆成白色，印黑色「维和」字样。
+      en: Each contingent wears its own country's pale field uniform with the common light blue beret, the force's white shoulder patch with a blue olive branch on the left sleeve and its national flag on the right; vehicles and helmets are white, lettered in black.
+      prompt: "a pale sand-coloured field uniform with a light blue beret, a white shoulder patch with a blue olive branch, a national flag patch on the other sleeve, an old stone harbour fortress behind"
+    equipment:
+      zh: 约九十辆白色轮式装甲车和巡逻车、八架运输和医疗后送直升机、六艘巡逻艇、一个排雷工兵分队和一座野战医院；轻武器按交战规则只用于自卫，岛上没有火炮和重武器。
+      en: About ninety white wheeled armoured vehicles and patrol cars, eight transport and medical evacuation helicopters, six patrol boats, a demining engineer detachment and a field hospital; small arms for self-defence only under the rules of engagement, and no artillery or heavy weapons on the island.
+    notes:
+      zh: "安巴罗多国维和部队在 2021 年安巴罗之围结束时组建，由国际委员会指挥，司令由委员会任命，任期三年。它的第一项任务是监督交战双方撤军和要塞军火的销毁，此后常驻[[bld_wcx63w]]和维和部队营地，并向本岛的停火线派出监督巡逻队。兵员来自萨马伊、贝洛瓦、米拉卡等岛上国家和中国等国际委员会成员国，各国分队轮换驻防，一般一年一换。部队直属司令部的还有[[poi_9fbmew]]的军械分队和[[poi_tha245]]的裁军小组，后者收缴和销毁难民带进岛的武器。现任司令[[per_eqd88n]]规定各国分队在难民营周边巡逻时不得携带上膛的武器。"
+      en: "The Ambaro Multinational Peacekeeping Force was formed when the Siege of Ambaro ended in 2021 and is commanded by the International Commission, which appoints its Force Commander for three years. Its first task was to supervise the withdrawal of the besieging armies and the destruction of the fortress's arms; since then it has been quartered in the [[bld_wcx63w]] and the peacekeepers' camp and has sent monitoring patrols to the main island's ceasefire lines. Its troops come from island states such as Samay, Belova and Miraka and from members of the International Commission such as China, with each national contingent rotating, usually once a year. Directly under force headquarters are the arsenal detachment at the [[poi_9fbmew]] and the disarmament team at the [[poi_tha245]], which collects and destroys the weapons refugees bring onto the island. The present commander, [[per_eqd88n]], has ordered contingents not to carry loaded weapons on patrols around the refugee camps."
+
+  - id: mil_qy82cb
+    state: div_7t7xz6
+    parent: mil_kzhp54
+    type: brigade
+    names: {zh: 安巴罗多国维和部队第一步兵旅, en: "1st Infantry Brigade, Ambaro Multinational Peacekeeping Force"}
+    aliases: {zh: [维和部队第一步兵旅, 多国维和部队第一步兵旅], en: [1st Multinational Infantry Brigade]}
+    founded: "2021.09"
+    hq: poi_t9zh0q
+    garrisons: [poi_t9zh0q]
+    strength: 2300
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 欧阳立诚, en: Ouyang Licheng}
+    motto: {zh: "一顶贝雷，多面国旗", en: "One beret, many flags"}
+    honours:
+      - {zh: "橄榄枝奖章（集体授予，2031，为难民营和本地居民修通淡水管道）", en: "Olive Branch Medal (conferred on the brigade, 2031, for laying the water mains shared by the camps and the townspeople)"}
+    equipment:
+      zh: 三个步兵营（萨马伊营、贝洛瓦营和米拉卡营）、中国维和工兵分队和一个多国侦察连，白色轮式装甲车约七十辆。
+      en: Three infantry battalions (the Samay, Belova and Miraka Battalions), the Chinese peacekeeping engineer detachment and a multinational reconnaissance company, with about seventy white wheeled armoured vehicles.
+    notes:
+      zh: "第一步兵旅是维和部队的主力，旅部和多数分队驻[[poi_t9zh0q]]，一个营常年轮流在本岛停火线的观察哨上值守。旅里各营按国别编成，轮换时整营换防，交接仪式在营地操场上降一面国旗、升一面国旗。中国维和工兵分队负责非军事区的排雷，与[[poi_c24c46]]合作培训本地排雷员。旅长由各出兵国的上校轮流担任，现任是贝洛瓦的[[per_1j6v5f]]。"
+      en: "The 1st Infantry Brigade is the force's main body. Its headquarters and most of its units are at the [[poi_t9zh0q]], and one battalion at a time takes its turn in the observation posts on the main island's ceasefire lines. Its battalions are formed by nationality and rotate whole; at each handover one national flag comes down on the camp's parade ground and another goes up. The Chinese peacekeeping engineer detachment clears mines in the demilitarised zone and trains local deminers with the [[poi_c24c46]]. Command passes in turn among colonels of the contributing states; the present commander is [[per_1j6v5f]] of Belova."
+
+  - id: mil_twc2x3
+    state: div_7t7xz6
+    parent: mil_qy82cb
+    type: peacekeeping
+    names: {zh: 安巴罗多国维和部队萨马伊营, en: "Samay Battalion, Ambaro Multinational Peacekeeping Force"}
+    aliases: {zh: [多国维和部队萨马伊营, 安巴罗托管地多国维和部队萨马伊营], en: [Samay Battalion of the multinational peacekeeping force in the Ambaro Trust Territory]}
+    founded: "2021.09"
+    hq: poi_t9zh0q
+    garrisons: [poi_t9zh0q]
+    strength: 650
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 诺埃利·拉贝阿里索阿, en: Noely Rabearisoa}
+    motto: {zh: "第一个来，最后一个走", en: "First in, last out"}
+    titles:
+      - {zh: "「围城后第一营」（2021 年第一个进驻要塞的维和部队）", en: "\"First Battalion after the Siege\" (the first peacekeepers into the fortress, 2021)"}
+    honours:
+      - {zh: "安巴罗和平奖章（集体授予，2022，首批进驻要塞、接管军火库）", en: "Ambaro Peace Medal (conferred on the battalion, 2022, for being first into the fortress and taking over the arsenals)"}
+    equipment:
+      zh: 三个步兵连和一个支援连，白色轮式装甲车二十四辆，夜视观察器材和无人侦察机。
+      en: Three rifle companies and a support company, twenty-four white wheeled armoured vehicles, night observation equipment and reconnaissance drones.
+    notes:
+      zh: "萨马伊营是维和部队里资历最老的营：2021 年萨马伊调停安巴罗之围后，第一个开进要塞、从守备队手里接管军火库的就是这个营。此后萨马伊国防军每年轮换一个营的兵力来安巴罗，全军大部分军官都在这里服役过，包括现任维和部队司令[[per_eqd88n]]和萨马伊国防军司令。营里的老兵把要塞北炮台下的那间营房叫作「萨马伊屋」，墙上挂着历任营长的照片。现任营长[[per_5pyfwe]]是本营第一位女营长。"
+      en: "The Samay Battalion is the most senior in the force: when Samay brokered the end of the Siege of Ambaro in 2021, this was the battalion that marched first into the fortress and took the arsenals over from the garrison. Since then the Samay Defence Force has rotated a battalion's worth of troops through Ambaro every year, and most of its officers have served here, among them the present Force Commander, [[per_eqd88n]], and the Samay Defence Force's own commander. Old hands call the barrack room under the fortress's north battery the Samay House; the photographs of every commander hang on its wall. The present commander, [[per_5pyfwe]], is the battalion's first woman commander."
+
+  - id: mil_h393ew
+    state: div_7t7xz6
+    parent: mil_kzhp54
+    type: other
+    names: {zh: 安巴罗多国维和部队航空与海上支援大队, en: "Air and Maritime Support Group, Ambaro Multinational Peacekeeping Force"}
+    aliases: {zh: [维和部队航空与海上支援大队, 航空与海上支援大队], en: [Air and Maritime Support Group]}
+    founded: "2023.04"
+    hq: poi_jws4ve
+    garrisons: [poi_jws4ve, poi_vw7avh]
+    strength: 380
+    commander:
+      title: {zh: 大队长, en: Group Commander}
+      name: {zh: 埃里克·安德里亚米哈贾, en: Eric Andriamihaja}
+    motto: {zh: "风浪再大也要飞", en: "We fly whatever the sea"}
+    honours:
+      - {zh: "安巴罗和平奖章（集体授予，2044，东南群岛风暴中救起一百二十名渔民）", en: "Ambaro Peace Medal (conferred on the group, 2044, for rescuing 120 fishermen in a storm among the south-eastern islands)"}
+    uniform:
+      zh: 飞行人员穿浅灰色飞行服、戴浅蓝色贝雷帽；艇员穿各国海军的白色或深蓝色工作服，戴浅蓝色帽子。
+      en: Aircrew wear pale grey flying suits with the light blue beret; boat crews wear their navies' white or dark blue working dress with a light blue cap.
+      prompt: "a pale grey flying suit with a light blue beret and a white shoulder patch with a blue olive branch, a white helicopter on a harbour heliport behind"
+    equipment:
+      zh: 八架白色运输和医疗后送直升机（中国直升机分队六架、萨马伊两架）、六艘白色巡逻艇（米拉卡四艘、萨马伊海岸警卫队两艘）。
+      en: Eight white transport and medical evacuation helicopters (six from the Chinese helicopter unit, two from Samay) and six white patrol boats (four from Miraka, two from the Samay Coast Guard).
+    notes:
+      zh: "航空与海上支援大队 2023 年组建，把各国派来的直升机和巡逻艇合在一处，驻[[poi_jws4ve]]和[[poi_vw7avh]]。它为维和部队和援助机构运送人员和物资，给本岛停火线上的观察哨送补给，在排雷事故后做医疗后送。巡逻艇在东南群岛之间的航道上巡查走私，并和托管地警察一起拦截过从卡托拉运来的弹药。近年来它出动最多的是海上搜救，2044 年一场风暴中救起了一百二十名渔民。"
+      en: "The Air and Maritime Support Group was formed in 2023 to bring together the helicopters and patrol boats sent by the contributing states, based at the [[poi_jws4ve]] and the [[poi_vw7avh]]. It carries people and supplies for the force and the aid agencies, keeps the observation posts on the main island's ceasefire lines supplied and flies medical evacuations after demining accidents. Its patrol boats watch for smugglers on the channels among the south-eastern islands and have intercepted ammunition from Katora together with the Trust Territory Police. In recent years its most frequent missions have been rescues at sea; in a storm in 2044 it picked up 120 fishermen."
+
+  - id: mil_hkrqvm
+    state: div_7t7xz6
+    type: other
+    names: {zh: 安巴罗托管地警察, en: Ambaro Trust Territory Police}
+    aliases: {zh: [安巴罗托管地警察部队, 托管地警察部队], en: [Trust Territory Police of Ambaro]}
+    founded: "2021.12"
+    hq: poi_0aw01f
+    garrisons: [poi_0aw01f, poi_ggw1d4]
+    strength: 980
+    commander:
+      title: {zh: 警务专员, en: Police Commissioner}
+      name: {zh: 塞莱马尼·萨卢姆, en: Selemani Salum}
+    offices:
+      - title: {zh: 副警务专员, en: Deputy Police Commissioner}
+        name: {zh: 卡丽·贝格, en: Kari Berg}
+    motto: {zh: "我们是邻居，也是警察", en: "Neighbours first, police always"}
+    honours:
+      - {zh: "托管地服务奖章（集体嘉奖，2040，在要塞地道查获未降者同盟藏匿的步枪）", en: "Trust Territory Service Medal (unit citation, 2040, for finding the rifles hidden by the League of the Unsurrendered in the fortress tunnels)"}
+    ranks:
+      - {zh: 警员, en: Constable}
+      - {zh: 高级警员, en: Senior Constable}
+      - {zh: 警长, en: Sergeant}
+      - {zh: 督察, en: Inspector}
+      - {zh: 总督察, en: Chief Inspector}
+      - {zh: 警司, en: Superintendent}
+      - {zh: 高级警司, en: Senior Superintendent}
+      - {zh: 总警司, en: Chief Superintendent}
+      - {zh: 副警务专员, en: Deputy Commissioner}
+      - {zh: 警务专员, en: Commissioner}
+    uniform:
+      zh: 浅蓝色短袖制服衬衫配深蓝色长裤，深蓝色大檐帽，帽徽是一只托着橄榄枝的白鸽；国际警官在左臂另佩本国国旗和蓝色「国际警察」臂章。
+      en: A light blue short-sleeved uniform shirt with navy trousers and a navy peaked cap whose badge is a white dove holding an olive branch; international officers also wear their national flag and a blue International Police armband on the left sleeve.
+      prompt: "a light blue short-sleeved police uniform shirt with navy epaulettes and a navy peaked cap with a white dove badge, a harbour street with an old fortress behind"
+    equipment:
+      zh: 手枪和少量霰弹枪，四十辆巡逻车、二十辆摩托车、三艘水警快艇和一个法医化验室；不配自动武器。
+      en: Pistols and a few shotguns, forty patrol cars, twenty motorcycles, three marine police launches and a forensic laboratory; no automatic weapons.
+    notes:
+      zh: "托管地警察在托管开始那年年底组建，是岛上唯一的执法力量，招募年满十八岁的本地居民，并由联合国警察和各国借调的国际警官带教和监督。如今约九百八十人中三分之二是本地人，中高级职位仍有约一半由国际警官担任。它负责城区和港口的治安、刑事侦查和水上巡逻，在[[poi_ggw1d4]]维持交换战俘和遗体时的秩序，并在难民营设有常驻的社区警岗。2040 年它在要塞地道里查获未降者同盟藏匿的步枪，此后又多次截获从卡托拉走私来的弹药。警务专员由国际委员会任命，现任是[[per_70ywv5]]。"
+      en: "The Trust Territory Police were formed at the end of the trusteeship's first year and are the island's only law enforcement. They recruit local residents aged eighteen and over, trained and supervised by the UN Police and international officers seconded by member states. Today two-thirds of the roughly 980 officers are local, though international officers still hold about half the senior posts. They police the town and the port, investigate crime and patrol the water, keep order at the [[poi_ggw1d4]] when prisoners and remains are exchanged, and keep permanent community posts in the refugee camps. In 2040 they found the rifles hidden by the League of the Unsurrendered in the fortress tunnels, and they have since seized several shipments of ammunition smuggled from Katora. The Police Commissioner is appointed by the International Commission; the present one is [[per_70ywv5]]."
+
+  - id: mil_9fry6w
+    state: div_7t7xz6
+    parent: mil_hkrqvm
+    type: other
+    names: {zh: 安巴罗托管地警察难民营警务分局, en: "Camps Division, Ambaro Trust Territory Police"}
+    aliases: {zh: [托管地警察难民营警务分局, 难民营警务分局], en: [Camps Division of the Trust Territory Police]}
+    founded: "2034.03"
+    hq: poi_qgg4cw
+    garrisons: [poi_qgg4cw, poi_1776ev]
+    strength: 260
+    commander:
+      title: {zh: 分局局长, en: Divisional Commander}
+      name: {zh: 安贾·拉哈里米希, en: Anja Raharimihy}
+    motto: {zh: "营地里的每一盏灯都有人看着", en: "Someone watches over every lamp in the camp"}
+    honours:
+      - {zh: "橄榄枝奖章（集体授予，2046，营地与城区青年足球联赛）", en: "Olive Branch Medal (conferred on the division, 2046, for the camp and town youth football league)"}
+    equipment:
+      zh: 十二个社区警岗、十辆巡逻车和二十辆自行车，一间处理家庭暴力和失踪儿童案件的接案室。
+      en: Twelve community police posts, ten patrol cars and twenty bicycles, and a reception room for cases of domestic violence and missing children.
+    notes:
+      zh: "难民营警务分局 2034 年组建，把原来分散在[[poi_qgg4cw]]各片区的社区警岗归到一处，负责约七万名难民的治安和营地周边的巡逻，也管理[[poi_1776ev]]的警务。分局的警员大多是在营地长大的年轻人，按规定每支巡逻队都有一名会说营地方言的警员。它和联合难民事务处一起寻找失踪儿童，调解营地和城区之间的纠纷，每年托管地日的足球赛也由它维持秩序。局长[[per_601bx9]]是托管地警察第一批本地招募的警员之一。"
+      en: "The Camps Division was formed in 2034 to bring together the community police posts scattered over the sectors of the [[poi_qgg4cw]]. It polices some seventy thousand refugees and patrols the camps' edges, and also polices the [[poi_1776ev]]. Most of its officers are young people who grew up in the camps, and every patrol must include an officer who speaks the camps' dialect. It searches for missing children with the Joint Refugee Office, settles disputes between the camps and the town and keeps order at the Trusteeship Day football match each year. Its commander, [[per_601bx9]], was among the first local recruits of the Trust Territory Police."

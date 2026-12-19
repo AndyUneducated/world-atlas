@@ -146,6 +146,14 @@ def annotate(world, entities: dict) -> list[str]:
         for n in sorted(have - listed):
             errors.append(f"{st}: the force {n} has no parent but is not among the forces its state's card lists")
 
+    # an other name may not be another force's own name either (it would then link neither)
+    for fid, f in by_id.items():
+        for lang in ("zh", "en"):
+            for n in ((f.get("aliases") or {}).get(lang) or []) if isinstance(f.get("aliases"), dict) else []:
+                for oid, o in by_id.items():
+                    if oid != fid and (o.get("names") or {}).get(lang) == n:
+                        errors.append(f"{fid}: other name {n} is the name of {oid}")
+
     # one entity per force that names its state
     kids: dict[str, list[str]] = {}
     for fid, f in by_id.items():

@@ -1,0 +1,173 @@
+# Armed forces (M229): Republic of Ambovy (div_sh6pkn). A small National Army of about 5,000 on paper (conscription
+# nominal, exemption for sale), a Presidential Guard of two battalions, and the Three Families' Guards, the cartel's
+# private army, which is as large as the National Army, better armed and owns light aircraft. All three are listed on
+# the state's card. The National Army's ranks follow the common pattern up to major general; the Three Families' Guards
+# have no military ranks, only grades of command from guard to chief.
+forces:
+  - id: mil_2t6mv7
+    state: div_sh6pkn
+    type: armed_forces
+    names: {zh: 安博维国民军, en: Ambovy National Army}
+    aliases: {zh: [安博维国民军司令部], en: [Ambovian National Army]}
+    founded: "2018.01"
+    hq: poi_t24vq8
+    garrisons: [poi_t24vq8]
+    strength: 5000
+    commander:
+      title: {zh: 总司令, en: Commander-in-Chief}
+      name: {zh: 蒂亚维纳·拉扎南帕拉尼, en: Tiavina Razanamparany}
+    motto: {zh: "团结、繁荣、秩序", en: "Unity, prosperity, order"}
+    honours:
+      - {zh: "国民团结勋章（集体授予，2038，建军二十周年）", en: "Order of National Unity (conferred on the army, 2038, its twentieth anniversary)"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+    uniform:
+      zh: 绿褐色迷彩服，肩章，绿色贝雷帽上是一朵银色香草花；礼服是浅卡其色，配金色饰绳和白手套。
+      en: Green-and-brown camouflage with shoulder boards and a green beret bearing a silver vanilla flower; in full dress, pale khaki with gold aiguillettes and white gloves.
+      prompt: "a green-and-brown camouflage uniform with shoulder boards and a green beret with a silver vanilla-flower badge, one ribbon bar, vanilla vines on a hillside behind"
+    equipment:
+      zh: 两个步兵旅和一个边境营的轻武器、迫击炮和约三十辆轻型装甲车，一个直升机分队的四架旧直升机。
+      en: Small arms, mortars and about thirty light armoured vehicles for two infantry brigades and a border battalion, and four old helicopters in a helicopter flight.
+    notes:
+      zh: "安博维国民军 2018 年组建，名义上实行十二个月义务兵役，实际很少征召，富裕家庭可以缴费免役，兵员多是山下棚户区的青年。它有两个步兵旅：第 1 步兵旅守首都，第 2 步兵旅驻东部的拉诺马，另有一个独立的东部边境营防范伊索卡游击队越境。贝洛瓦对安博维发动缉毒行动时，国民军很少正面交战，双方在 2040 年停火，冲突冻结至今。国民军的将领多由卡特尔提名，反对党说国民军「守的是总统府，三家族的庄园由三家族自己守」。"
+      en: "The Ambovy National Army was formed in 2018; national service of twelve months is compulsory on paper but rarely enforced, wealthy families can buy exemption, and most recruits are young men from the shanty towns below the hill. It has two infantry brigades, the 1st in the capital and the 2nd at Ranoma in the east, and an independent Eastern Border Battalion against Isoka guerrilla incursions. When Belova mounted its anti-narcotics campaigns the National Army seldom fought in the open, and the two sides agreed a ceasefire in 2040 that has left the conflict frozen. Its generals are mostly nominated by the cartel, and the opposition says the National Army guards the presidential palace while the Three Families' estates are guarded by the Three Families themselves."
+
+  - id: mil_qzkd1g
+    state: div_sh6pkn
+    parent: mil_2t6mv7
+    type: brigade
+    names: {zh: 安博维国民军第 1 步兵旅, en: "1st Infantry Brigade, Ambovy National Army"}
+    aliases: {zh: [安博维第 1 步兵旅], en: [Ambovy 1st Infantry Brigade]}
+    founded: "2018.01"
+    hq: poi_a8p7xx
+    zone: [div_3j9c24]
+    colour: "#6B8E3A"
+    garrisons: [poi_a8p7xx, poi_cybed8, poi_5as184]
+    strength: 2200
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 帕特里斯·拉韦洛马南措阿, en: Patrice Ravelomanantsoa}
+    motto: {zh: "首都无忧", en: "The capital sleeps easy"}
+    honours: []
+    equipment:
+      zh: 三个步兵营和一个支援连，约二十辆轻型装甲车，另管国民军第一军械库和安博维射击场。
+      en: Three infantry battalions and a support company with about twenty light armoured vehicles; it also runs the National Army's 1st Armoury and the Ambovy range.
+    notes:
+      zh: "第 1 步兵旅驻首都的安博维兵营，负责首都和周边的香草园区，是国民军最完整的部队。每年香草节，它的士兵沿游行路线站岗，三家族的家长和总统并排坐在主席台上。旅里的军官多是国民军军官学校的毕业生，现任总司令[[per_pgsde1]]和缉毒局长[[per_55eawq]]都在这里当过连长或旅长。"
+      en: "The 1st Infantry Brigade is based at the Ambovy barracks in the capital and covers the capital and the vanilla country around it; it is the National Army's most complete unit. Every Vanilla Festival its soldiers line the parade route while the heads of the Three Families sit beside the President on the stand. Most of its officers are graduates of the National Army Officer School, and both the present Commander-in-Chief, [[per_pgsde1]], and the head of the Narcotics Directorate, [[per_55eawq]], served in it as company or brigade commanders."
+
+  - id: mil_mzr923
+    state: div_sh6pkn
+    parent: mil_2t6mv7
+    type: border
+    names: {zh: 安博维国民军东部边境营, en: "Eastern Border Battalion, Ambovy National Army"}
+    aliases: {zh: [国民军东部边境营, 安博维东部边境营], en: [Ambovy Eastern Border Battalion]}
+    founded: "2021.03"
+    hq: div_zjhw8d
+    zone: [div_zjhw8d]
+    colour: "#A6763C"
+    garrisons: [poi_x7h715]
+    strength: 700
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 西尔万·兰德里安贾托沃, en: Sylvain Randrianjatovo}
+    motto: {zh: "雨林边上的哨兵", en: "Sentries at the edge of the rainforest"}
+    honours:
+      - {zh: "缉毒功绩奖章（集体颁发，2041，拉诺马口岸检查）", en: "Counter-Narcotics Merit Medal (awarded to the battalion, 2041, for the Ranoma crossing checks)"}
+    equipment:
+      zh: 四个步兵连，轻型装甲巡逻车和越野摩托，沿边境的观察哨和拉诺马口岸的检查站。
+      en: Four infantry companies with light armoured patrol vehicles and cross-country motorcycles, observation posts along the border and the checkpoint at the Ranoma crossing.
+    notes:
+      zh: "东部边境营驻拉诺马，守着与伊索卡解放区和萨希利亚之间的边境，防范伊索卡游击队越境袭击种植园。它是国民军里唯一常年打仗的部队，前后三任营长[[per_5txanf]]、[[per_pgsde1]]和[[per_55eawq]]后来都成了将官或部长。2040 年停火后，边境营也负责拉诺马口岸的缉毒检查，查获的货柜不多，反对党说该查的车都走的是庄园的私路。"
+      en: "The Eastern Border Battalion is based at Ranoma and holds the border with the Isoka Liberated Zone and Sahiliya, guarding the plantations against Isoka guerrilla raids. It is the only unit of the National Army that fights year in, year out, and three of its former commanders, [[per_5txanf]], [[per_pgsde1]] and [[per_55eawq]], went on to become generals or ministers. Since the 2040 ceasefire it has also carried out the narcotics checks at the Ranoma crossing; it seizes few containers, and the opposition says the lorries that ought to be searched use the estates' private roads."
+
+  - id: mil_cdt7fw
+    state: div_sh6pkn
+    type: guard
+    names: {zh: 安博维总统卫队, en: Ambovy Presidential Guard}
+    aliases: {zh: [安博维总统卫队总部], en: [Ambovian Presidential Guard]}
+    founded: "2018.03"
+    hq: poi_cygnzj
+    garrisons: [poi_cygnzj]
+    strength: 1000
+    commander:
+      title: {zh: 总统卫队司令, en: Commander of the Presidential Guard}
+      name: {zh: 齐基·拉科托阿里索阿, en: Tsiky Rakotoarisoa}
+    motto: {zh: "总统身后一步", en: "One step behind the President"}
+    honours:
+      - {zh: "总统功绩勋章（集体授予，2046，卫队扩编为两个营）", en: "Presidential Order of Merit (conferred on the Guard, 2046, on its enlargement to two battalions)"}
+    uniform:
+      zh: 礼服是白色立领上衣配红色贝雷帽、金色饰绳和白手套；执勤时穿深绿色作战服、戴红色贝雷帽和深色墨镜。
+      en: In full dress, a white high-collared tunic with a red beret, gold aiguillettes and white gloves; on duty, dark green fatigues, the red beret and dark sunglasses.
+      prompt: "a white high-collared ceremonial tunic with gold aiguillettes, a red beret and white gloves, one ribbon bar, a hilltop presidential palace with palm trees behind"
+    equipment:
+      zh: 两个卫队营的轻武器，装甲轿车和车队护卫用的越野车，总统府的监控系统。
+      en: Small arms for two guard battalions, armoured limousines and escort vehicles for the motorcades, and the surveillance system of the presidential palace.
+    notes:
+      zh: "总统卫队不归国民军总司令指挥，直接听命于总统，负责总统府、国会大厦和香草节主席台的警卫。[[per_72kk3r]]就任总统后，卫队从一个营扩编为两个营，装备比国民军的步兵营好得多。反对党说卫队的军官名单要「经城外庄园过目」，国防部从未回应。卫兵们戴红色贝雷帽，总统出行时站在车门两侧，从不摘墨镜。"
+      en: "The Presidential Guard does not answer to the National Army's Commander-in-Chief but directly to the President, and guards the presidential palace, the National Congress and the Vanilla Festival stand. After [[per_72kk3r]] took office it was enlarged from one battalion to two, far better equipped than the National Army's infantry. The opposition says its list of officers must be 'seen by the estates outside town', and the Ministry of Defence has never replied. Its guardsmen wear red berets and, when the President travels, stand at either side of the car door and never take off their sunglasses."
+
+  - id: mil_pg5wqd
+    state: div_sh6pkn
+    type: other
+    names: {zh: 三家族护卫队, en: Three Families' Guards}
+    aliases: {zh: [安博维三家族护卫队, 三家族庄园卫队], en: [Ambovy Three Families' Guards]}
+    founded: "2020"
+    hq: poi_a7dwyp
+    garrisons: [poi_a7dwyp]
+    strength: 4500
+    commander:
+      title: {zh: 首领, en: Chief}
+      name: {zh: 黎秀芬, en: Li Xiufen}
+    motto: {zh: "庄园的事，庄园自己管", en: "The estates look after their own"}
+    honours:
+      - {zh: "香草花勋章（集体授予，2041，香草节上由总统颁发，表彰「维护香草之乡的安宁」）", en: "Order of the Vanilla Flower (conferred on the Guards, 2041, by the President at the Vanilla Festival 'for keeping the peace of the vanilla country')"}
+    ranks:
+      - {zh: 护卫, en: Guard}
+      - {zh: 班头, en: Section Boss}
+      - {zh: 队长, en: Squad Captain}
+      - {zh: 大队长, en: Group Leader}
+      - {zh: 副首领, en: Deputy Chief}
+      - {zh: 首领, en: Chief}
+    uniform:
+      zh: 黑色马球衫和卡其色工装裤，防弹背心，深色墨镜，左臂戴所属家族颜色的臂章：拉科托家族红色，拉马纳纳家族绿色，安德里亚家族蓝色；臂章上方缝一朵绿色香草花。不佩军衔，只在领口别一枚表示职级的小金属牌。
+      en: Black polo shirts and khaki cargo trousers, body armour and dark sunglasses, with an armband on the left arm in the colour of the family served (red for the Rakoto family, green for the Ramanana, blue for the Andria) and a green vanilla flower sewn above it; no ranks, only a small metal tab at the collar showing the grade of command.
+      prompt: "a black polo shirt and khaki cargo trousers with a plate-carrier vest, mirrored sunglasses, a coloured armband with a green vanilla-flower patch on the left arm, a vanilla estate and a dirt airstrip behind"
+    equipment:
+      zh: 新式突击步枪、机枪、狙击步枪和便携式防空导弹，约六十辆武装皮卡和装甲越野车，航空队的十余架轻型飞机和两架直升机，庄园之间的私人公路和简易机场。
+      en: Modern assault rifles, machine guns, sniper rifles and shoulder-fired air-defence missiles, about sixty armed pickups and armoured off-road vehicles, the air wing's dozen light aircraft and two helicopters, and the private roads and airstrips between the estates.
+    notes:
+      zh: "三家族护卫队是拉科托、拉马纳纳和安德里亚三个大家族合办的私人武装，不是政府机构，不受国防部管辖，人数和装备都超过国民军。它分成三个家族各自的庄园卫队和一个共用的航空队，守卫香草园、仓库、私人公路和雨林边上的简易机场；名义上的总部设在香草出口仓库的办公楼里。护卫队从首都山下的棚户区招募青年，人权组织报告其中有不满十六岁的少年。2041 年香草节上，总统亲手把香草花勋章授给护卫队，国际观察者把这一幕当作安博维是「毒品国家」的证据。首领[[per_7zfsh7]]是第一位不出身于这三个家族的首领。"
+      en: "The Three Families' Guards are the private army jointly kept by the Rakoto, Ramanana and Andria families. They are not a government body and are not under the Ministry of Defence, and they outnumber and outgun the National Army. They are divided into an estate guard for each family and a shared air wing, and guard the vanilla gardens, the warehouses, the private roads and the airstrips at the edge of the rainforest; their nominal headquarters is in the office building of the vanilla export warehouse. They recruit young men from the shanty towns below the capital's hill, and human-rights groups report boys under sixteen among them. At the Vanilla Festival of 2041 the President pinned the Order of the Vanilla Flower on the Guards with his own hands, a scene international observers cite as proof that Ambovy is a narco-state. Their chief, [[per_7zfsh7]], is the first not born into one of the three families."
+
+  - id: mil_3xfw3h
+    state: div_sh6pkn
+    parent: mil_pg5wqd
+    type: other
+    names: {zh: 三家族护卫队航空队, en: Three Families' Guards Air Wing}
+    aliases: {zh: [三家族航空队], en: [Three Families' Air Wing]}
+    founded: "2026"
+    hq: div_zjhw8d
+    strength: 180
+    commander:
+      title: {zh: 航空队队长, en: Head of the Air Wing}
+      name: {zh: 丹尼·拉扎卡里韦洛, en: Dany Razakarivelo}
+    motto: {zh: "雨林上空没有海关", en: "No customs above the rainforest"}
+    honours: []
+    uniform:
+      zh: 橄榄色飞行服，不佩任何标志，只在左臂缝一朵绿色香草花；飞行员戴棒球帽和墨镜。
+      en: Olive flying suits with no insignia but a green vanilla flower on the left sleeve; pilots wear baseball caps and sunglasses.
+      prompt: "an olive flying suit with no insignia except a green vanilla-flower patch on the sleeve, a baseball cap and aviator sunglasses, a light aircraft on a jungle airstrip behind"
+    equipment:
+      zh: 十余架单发和双发轻型飞机、两架轻型直升机，二十多条分散在雨林边缘的简易跑道，以及燃料库和维修棚。
+      en: About a dozen single- and twin-engined light aircraft and two light helicopters, more than twenty dirt airstrips scattered along the edge of the rainforest, fuel stores and repair sheds.
+    notes:
+      zh: "航空队 2026 年组建，名义上为香草园撒药、运送香草荚和接送庄园的客人，飞机停在拉诺马以东拉马纳纳庄园的跑道和雨林边上的二十多条简易跑道上。贝洛瓦和国际缉毒机构认为这些飞机是违禁品运出岛外的主要通道，贝洛瓦的缉毒行动曾多次轰炸简易跑道。现任首领[[per_7zfsh7]]在 2030 至 2034 年主管航空，采购了大部分现役飞机。"
+      en: "The Air Wing was formed in 2026, nominally to spray the vanilla gardens, carry vanilla pods and fly the estates' guests, and its aircraft are kept on the Ramanana estate's runway east of Ranoma and on more than twenty dirt strips along the edge of the rainforest. Belova and the international anti-narcotics agencies regard these aircraft as the main route by which contraband leaves the island, and Belova's anti-narcotics operations bombed the strips several times. The present chief, [[per_7zfsh7]], ran its aviation from 2030 to 2034 and bought most of the aircraft now flying."

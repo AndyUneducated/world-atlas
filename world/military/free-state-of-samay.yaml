@@ -1,0 +1,150 @@
+# Armed forces (M229): Free State of Samay (div_gebca7). A volunteer Defence Force of about 5,400 geared to coastal
+# defence and peacekeeping (one infantry brigade, the peacekeeping battalion that has served in the Ambaro Trust
+# Territory since 2021, and a coastal defence battalion on Nosifara) and the Samay Coast Guard, both listed on the
+# state's card. Former regulars serve in the reserve until 45. The Chief of Defence is a major general; the Coast
+# Guard uses naval ranks up to commodore. No religious symbol appears on any insignia; chaplains of the three great
+# faiths serve side by side. Honours: pomp low.
+forces:
+  - id: mil_vp9wdk
+    state: div_gebca7
+    type: armed_forces
+    names: {zh: 萨马伊国防军, en: Samay Defence Force}
+    aliases: {zh: [萨马伊国防军司令部], en: [Samayan Defence Force]}
+    founded: "2018.01"
+    hq: poi_5mwwj3
+    garrisons: [poi_5mwwj3]
+    strength: 5400
+    commander:
+      title: {zh: 司令, en: Chief of Defence}
+      name: {zh: 汉塔·拉韦洛乔纳, en: Hanta Ravelojaona}
+    motto: {zh: "多元一体，守护众人", en: "Many in one, guarding all"}
+    honours:
+      - {zh: "三环勋章（集体授予，2022，安巴罗之围结束后维持停火）", en: "Order of the Three Rings (conferred on the Defence Force, 2022, for keeping the ceasefire after the Siege of Ambaro)"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+    uniform:
+      zh: 沙色常服，肩章，深蓝色贝雷帽，帽徽是三个相扣的圆环围着一座银色火山，不用任何宗教符号；野战时穿沙绿两色的热带迷彩。
+      en: A sand-coloured service uniform with shoulder boards and a dark blue beret whose badge is a silver volcano inside three interlocking rings, with no religious symbol; in the field, sand-and-green tropical camouflage.
+      prompt: "a sand-coloured service uniform with shoulder boards and a dark blue beret with a silver volcano and three-rings badge, one ribbon bar, a green volcano and a white-sand coast behind"
+    equipment:
+      zh: 一个步兵旅和两个独立营的轻武器、迫击炮和约四十辆轮式装甲车，海岸防御营的岸基反舰导弹和雷达，两架运输机和四架直升机。
+      en: Small arms, mortars and about forty wheeled armoured vehicles for an infantry brigade and two independent battalions, the shore-based anti-ship missiles and radar of the coastal defence battalion, two transport aircraft and four helicopters.
+    notes:
+      zh: "萨马伊国防军 2018 年组建，全是志愿兵，十八岁起可以入伍，退役者留在预备役直到四十五岁，维和任务从预备役中招募志愿者。宪法规定国家不设国教，国防军的徽章上没有任何宗教符号，基督教、伊斯兰教和佛教的随军教士在同一间教士室办公。国防军的任务以海岸防御和维和为主：安巴罗之围在萨马伊的调解下结束后，萨马伊营是最早进入安巴罗托管地的维和部队之一，此后从未间断。国防军司令由总理提名、总统任命，议会国防委员会每年审查一次维和任务。"
+      en: "The Samay Defence Force was formed in 2018; it is all volunteer, open from eighteen, and former regulars stay in the reserve until 45, peacekeeping contingents being drawn from reserve volunteers. The constitution gives the state no established religion, so no religious symbol appears on the Defence Force's insignia, and its Christian, Muslim and Buddhist chaplains share one office. Its tasks are mainly coastal defence and peacekeeping: when the Siege of Ambaro ended under Samay's mediation, the Samay Battalion was among the first peacekeepers into the Ambaro Trust Territory, and it has served there without a break since. The Chief of Defence is nominated by the Prime Minister and appointed by the President, and Parliament's defence committee reviews the peacekeeping mission every year."
+
+  - id: mil_7qwqmm
+    state: div_gebca7
+    parent: mil_vp9wdk
+    type: brigade
+    names: {zh: 萨马伊国防军第 1 步兵旅, en: "1st Infantry Brigade, Samay Defence Force"}
+    aliases: {zh: [萨马伊第 1 步兵旅], en: [Samay 1st Infantry Brigade]}
+    founded: "2018.06"
+    hq: poi_0va4y0
+    zone: [div_56wn6n, div_fczac1]
+    colour: "#C2A25A"
+    garrisons: [poi_0va4y0, poi_epxw4x, poi_zssh5v]
+    strength: 3200
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 阿卜杜拉·姆萨, en: Abdallah Msa}
+    motto: {zh: "火山下的每一条街", en: "Every street beneath the volcano"}
+    honours: []
+    equipment:
+      zh: 第 1、第 2、第 3 步兵营和一个支援营，约三十辆轮式装甲车，另管国防军第一军械库和萨马伊射击场。
+      en: The 1st, 2nd and 3rd Infantry Battalions and a support battalion with about thirty wheeled armoured vehicles; it also runs the Defence Force's 1st Armoury and the Samay range.
+    notes:
+      zh: "第 1 步兵旅驻萨马伊兵营，负责首都和安提瓦，是国防军的主体。它的三个步兵营轮流向安巴罗托管地的萨马伊营输送官兵，现任国防军司令[[per_d10g65]]就是从第 1 步兵营的排长做起的。萨马伊火山喷发时，旅里的士兵负责疏散山麓的村庄，每年宽容日前后举行一次全旅疏散演练。"
+      en: "The 1st Infantry Brigade is based at the Samay barracks and covers the capital and Antiva; it is the bulk of the Defence Force. Its three infantry battalions take turns supplying officers and soldiers to the Samay Battalion in the Ambaro Trust Territory, and the present Chief of Defence, [[per_d10g65]], began as a platoon commander in the 1st Infantry Battalion. Should the Samay volcano erupt, its soldiers are to evacuate the villages on its slopes, and the whole brigade rehearses the evacuation every year around the Day of Tolerance."
+
+  - id: mil_ch8404
+    state: div_gebca7
+    parent: mil_vp9wdk
+    type: peacekeeping
+    names: {zh: 萨马伊国防军维和与预备役司令部, en: "Peacekeeping and Reserve Command, Samay Defence Force"}
+    aliases: {zh: [萨马伊维和与预备役司令部, 萨马伊国防军维和司令部], en: [Samay Peacekeeping and Reserve Command]}
+    founded: "2021.09"
+    hq: poi_0va4y0
+    strength: 900
+    commander:
+      title: {zh: 维和与预备役司令部司令, en: Commander of the Peacekeeping and Reserve Command}
+      name: {zh: 林静岚, en: Lin Jinglan}
+    motto: {zh: "先听，再说", en: "Listen first, then speak"}
+    honours:
+      - {zh: "维和服务奖章（集体嘉奖，2031，安巴罗任务十周年）", en: "Peacekeeping Service Medal (unit citation, 2031, the tenth year of the Ambaro mission)"}
+      - {zh: "宽容奖章（集体颁发，2045，维和官兵在安巴罗难民营内调解冲突）", en: "Tolerance Medal (awarded to the command, 2045, for its peacekeepers' mediation of disputes in the Ambaro camps)"}
+    uniform:
+      zh: 沙色野战服，浅蓝色贝雷帽，左臂佩多国维和部队臂章和萨马伊的三环臂章。
+      en: A sand-coloured field uniform with a light blue beret, the multinational peacekeeping force's armband and Samay's three-rings armband on the left sleeve.
+      prompt: "a sand-coloured field uniform with a light blue beret, a peacekeeping armband and a three-rings badge on the left sleeve, one ribbon bar, a training camp below a green volcano behind"
+    equipment:
+      zh: 维和训练中心的营房、射击场和模拟检查站，预备役人员的登记和动员系统，以及准备轮换到安巴罗的轻型轮式装甲车和巡逻车。
+      en: The barracks, range and mock checkpoints of the peacekeeping training centre, the registration and call-up system for reservists, and the light wheeled armoured vehicles and patrol cars waiting to rotate to Ambaro.
+    notes:
+      zh: "维和与预备役司令部 2021 年安巴罗之围结束后组建，驻萨马伊兵营，负责管理退役后留在预备役的官兵，并从预备役中招募志愿者，训练后编入安巴罗托管地的安巴罗多国维和部队萨马伊营，每年轮换一次。在安巴罗服役期间，萨马伊营归多国维和部队指挥，回国后官兵回到本司令部的名册上。司令部的训练班有意把基督徒、穆斯林和佛教徒混编在同一个班里，教官说这是在安巴罗「不偏向谁」的第一课。"
+      en: "The Peacekeeping and Reserve Command was formed in 2021, when the Siege of Ambaro ended, and is based at the Samay barracks. It keeps the rolls of former regulars serving in the reserve and recruits volunteers from among them, training them for the Samay Battalion of the Ambaro Multinational Peacekeeping Force in the Ambaro Trust Territory, which rotates once a year. In Ambaro the battalion answers to the multinational force; when its soldiers come home they return to the command's rolls. Its courses deliberately mix Christians, Muslims and Buddhists in each section, which the instructors call the first lesson in taking no one's side in Ambaro."
+
+  - id: mil_1yk5n7
+    state: div_gebca7
+    parent: mil_vp9wdk
+    type: other
+    names: {zh: 萨马伊国防军海岸防御营, en: "Coastal Defence Battalion, Samay Defence Force"}
+    aliases: {zh: [萨马伊海岸防御营, 努西法拉海岸防御营], en: [Nosifara Coastal Defence Battalion]}
+    founded: "2029.03"
+    hq: div_5sev3r
+    zone: [div_5sev3r]
+    colour: "#4F8FA8"
+    garrisons: [poi_qmztgd]
+    strength: 600
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 菲利普·拉瓦奥松, en: Philippe Ravaoson}
+    motto: {zh: "岛在，营在", en: "As long as the island stands, so do we"}
+    honours: []
+    equipment:
+      zh: 一个岸基反舰导弹连、一个海岸雷达站、两个步兵连和一个快艇排，另负责努西法拉人道援助仓库的警卫。
+      en: A shore-based anti-ship missile battery, a coastal radar station, two rifle companies and a fast-boat platoon; it also guards the Nosifara humanitarian aid depot.
+    notes:
+      zh: "海岸防御营 2029 年组建，驻努西法拉岛，负责东面海域的海岸防御和岛上难民营周边的安全。努西法拉岛上住着约十二万难民，营里的士兵守着码头边的人道援助仓库，也常常帮联合国机构卸货。它的反舰导弹连是国防军唯一的重武器，是在中国的援助下装备的。"
+      en: "The Coastal Defence Battalion was formed in 2029 and is based on Nosifara, responsible for coastal defence in the eastern waters and for security around the island's refugee camp. Some 120,000 refugees live on Nosifara, and the battalion's soldiers guard the humanitarian aid depot by the quay and often help the UN agencies unload. Its anti-ship missile battery, the Defence Force's only heavy weapon, was equipped with Chinese aid."
+
+  - id: mil_3n5nmb
+    state: div_gebca7
+    type: coast_guard
+    names: {zh: 萨马伊海岸警卫队, en: Samay Coast Guard}
+    aliases: {zh: [萨马伊海岸警卫队司令部], en: [Samayan Coast Guard]}
+    founded: "2018.01"
+    hq: poi_9b5jjz
+    garrisons: [poi_9b5jjz]
+    strength: 600
+    commander:
+      title: {zh: 司令, en: Commandant}
+      name: {zh: 拉多·拉乔纳里松, en: Rado Rajaonarison}
+    motto: {zh: "珊瑚礁外，我们在", en: "Beyond the reef, we are there"}
+    honours:
+      - {zh: "海龟奖章（集体颁发，2029，努西法拉外海的难民船救援）", en: "Turtle Medal (awarded to the Coast Guard, 2029, for rescuing refugee boats off Nosifara)"}
+    ranks:
+      - {zh: 海军少尉, en: Ensign}
+      - {zh: 海军中尉, en: Lieutenant (junior grade)}
+      - {zh: 海军上尉, en: Lieutenant}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander}
+      - {zh: 海军上校, en: Captain}
+      - {zh: 海军准将, en: Commodore}
+    uniform:
+      zh: 白色短袖衬衫配深蓝色肩章和深蓝色长裤，白顶大檐帽的帽徽是一只海龟；执勤时穿深蓝色作训服，左臂一道橙色斜条。
+      en: A white short-sleeved shirt with dark blue shoulder boards and dark blue trousers, a white-topped peaked cap with a turtle badge; on duty, dark blue working dress with an orange diagonal stripe on the left sleeve.
+      prompt: "a white short-sleeved coast guard shirt with dark blue shoulder boards, a white-topped peaked cap with a turtle badge, one ribbon bar, a coral reef and a patrol boat behind"
+    equipment:
+      zh: 十艘巡逻艇（包括「玳瑁」号）、两艘远海救援船和一架海上巡逻机，萨马伊、安提瓦和努西法拉三个海岸警卫站。
+      en: Ten patrol boats (among them the Hawksbill), two offshore rescue vessels and a maritime patrol aircraft, with coast guard stations at Samay, Antiva and Nosifara.
+    notes:
+      zh: "萨马伊海岸警卫队与国防军同年组建，负责近海巡逻、渔业执法、海上搜救和珊瑚礁保护，沿用海军军衔。高原战争和此后的历次战乱中，大批难民乘船逃往努西法拉，海岸警卫队在外海救起了成千上万人。现任司令[[per_xzebs5]]是安提瓦渔民的儿子，指挥过巡逻艇「玳瑁」号和努西法拉海岸警卫站。"
+      en: "The Samay Coast Guard was formed the same year as the Defence Force and is responsible for inshore patrols, fisheries enforcement, rescue at sea and the protection of the coral reefs; it uses naval ranks. In the Highland War and every war since, refugees have fled by boat to Nosifara in great numbers, and the Coast Guard has pulled thousands from the sea offshore. Its commandant, [[per_xzebs5]], is the son of an Antiva fisherman and has commanded the patrol boat Hawksbill and the Nosifara coast guard station."

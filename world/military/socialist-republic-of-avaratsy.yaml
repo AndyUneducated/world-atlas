@@ -1,0 +1,525 @@
+# Armed forces (M229): Socialist Republic of Avaratsy (div_r9whm0). A Soviet-model People's Army of 60,000 under the
+# Communist Party, with political commissars from the General Staff down to every army and military district: ground
+# forces in two military districts (Marovato on the Highland War ceasefire line, with the 1st and 2nd Armies; Vohimahy
+# behind it on the coast), a navy built round coastal missiles, an air force, and a special reconnaissance brigade.
+# The People's Internal Security Troops (border and internal security) and the Workers' and Peasants' Red Guards (every
+# adult aged 17–60) are listed on the state's card on their own. Ranks follow the Soviet ladder (junior lieutenant to
+# general of the army; the Navy's captain 3rd–1st rank); the Red Guards mark theirs '(Red Guards)'. Honours: pomp high,
+# so units carry honorary titles and many collective orders, conferred again and again.
+forces:
+  - id: mil_94gfh0
+    state: div_r9whm0
+    type: armed_forces
+    names: {zh: 阿瓦拉齐人民军, en: Avaratsy People's Army}
+    aliases: {zh: [阿瓦拉齐人民军总参谋部, 阿瓦拉齐人民军总政治部], en: [General Staff of the Avaratsy People's Army]}
+    founded: "2017.08"
+    hq: poi_a1csjr
+    garrisons: [poi_a1csjr]
+    strength: 60000
+    commander:
+      title: {zh: 总参谋长, en: Chief of the General Staff}
+      name: {zh: 纳林德拉·拉扎卡马纳纳, en: Narindra Razakamanana}
+    offices:
+      - title: {zh: 人民军总政治部主任, en: Head of the Main Political Directorate of the People's Army}
+        name: {zh: 沃拉·拉齐曼贾卡, en: Vola Ratsimanjaka}
+    motto: {zh: "马洛卡山挡住风暴，也挡住敌人", en: "Maroka stops the storm, and the enemy too"}
+    titles:
+      - {zh: "红旗（2020 年人民代表大会授予全军的称号，表彰高原战争）", en: "Red Banner (a title conferred on the whole army by the People's Congress in 2020 for the Highland War)"}
+    honours:
+      - {zh: "凤凰木勋章（集体授予，2027，建军十周年）", en: "Order of the Flame Tree (conferred on the army, 2027, its tenth anniversary)"}
+      - {zh: "北方红旗勋章（集体授予，2020，高原战争）", en: "Order of the Northern Red Banner (conferred on the army, 2020, for the Highland War)"}
+      - {zh: "解放日勋章（集体授予，2037，建军二十周年）", en: "Order of Liberation Day (conferred on the army, 2037, its twentieth anniversary)"}
+      - {zh: "凤凰木勋章（第二次集体授予，2047，建军三十周年）", en: "Order of the Flame Tree (conferred on the army a second time, 2047, its thirtieth anniversary)"}
+    ranks:
+      - {zh: 少尉, en: Junior Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Senior Lieutenant}
+      - {zh: 大尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant-Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 少将, en: Major-General}
+      - {zh: 中将, en: Lieutenant-General}
+      - {zh: 上将, en: Colonel-General}
+      - {zh: 大将, en: General of the Army}
+    uniform:
+      zh: 深绿色常服，红色领章和肩章镶边，高顶大檐帽，帽徽是齿轮和稻穗环绕的红星；胸前挂满一整块勋表，下面别着几枚星形勋章；将官的大檐帽帽檐上有两道金色橡叶刺绣。
+      en: A dark green service uniform with red piping on the collar tabs and shoulder boards and a high-crowned peaked cap whose badge is a red star in a wreath of cogwheel and rice ears; a full block of ribbon bars on the chest with several star medals pinned beneath; generals have two rows of gold oak leaves on the cap peak.
+      prompt: "a dark green Soviet-style service uniform with red piping and shoulder boards, a high-crowned peaked cap with a red star badge in a cog and rice-ear wreath, a full block of ribbon bars and several star medals on the chest, a red banner behind"
+    equipment:
+      zh: 老式主战坦克约二百辆，步兵战车和装甲输送车约四百辆，牵引火炮、自行火炮和多管火箭炮共六百多门，岸防导弹四个营，导弹艇和鱼雷艇十余艘，老式战斗机约三十架；装备多来自中国和兄弟国家的援助。
+      en: About 200 older main battle tanks, some 400 infantry fighting vehicles and armoured personnel carriers, more than 600 towed and self-propelled guns and rocket launchers, four coastal missile battalions, more than ten missile and torpedo boats and about thirty older fighters, most of it supplied by China and the fraternal countries.
+    notes:
+      zh: "阿瓦拉齐人民军是阿瓦拉齐共产党领导的武装力量，2017 年 8 月由投向工人赤卫队的联合共和国北方驻军改编而成，次年就投入了高原战争。人民军现役约六万人、预备役约十五万人，男性服三十六个月、女性服二十四个月义务兵役，军费占国内生产总值六个百分点以上。最高领导是共产党中央军事委员会，总书记兼任主席，第一副主席[[per_svxre1]]主持日常工作；总参谋部指挥作战，总政治部向每个集团军、军区、师和团派驻政治委员。人民军在 2020 年获全军「红旗」称号，三次获集体授勋，每年解放日在沃希马希港举行阅兵，坦克、火炮和岸防导弹从港口大道开过。"
+      en: "The Avaratsy People's Army is the armed force led by the Communist Party of Avaratsy. It was formed in August 2017 from the United Republic's northern garrison, which had gone over to the workers' red guards, and went into the Highland War the next year. It has about 60,000 regulars and 150,000 reservists, with thirty-six months' national service for men and twenty-four for women, and defence takes more than six per cent of GDP. Its supreme authority is the Party's Central Military Commission, chaired by the General Secretary, with [[per_svxre1]] as First Vice-Chairman running its daily work; the General Staff commands operations and the Main Political Directorate posts a political commissar to every army, military district, division and regiment. The army received the title 'Red Banner' in 2020 and has been decorated as a whole three times, and each Liberation Day it parades at Vohimahy harbour, its tanks, guns and coastal missiles rolling along the harbour avenue."
+
+  - id: mil_a36e16
+    state: div_r9whm0
+    parent: mil_94gfh0
+    type: service
+    names: {zh: 阿瓦拉齐人民军陆军, en: Avaratsy People's Army Ground Forces}
+    aliases: {zh: [阿瓦拉齐人民陆军], en: [Avaratsy Ground Forces]}
+    founded: "2017.08"
+    hq: poi_a1csjr
+    garrisons: [poi_rpcfre, poi_62kq6t, poi_3aqea3]
+    strength: 46000
+    commander:
+      title: {zh: 陆军司令员, en: Commander of the Ground Forces}
+      name: {zh: 拉多·拉马哈特拉, en: Rado Ramahatra}
+    offices:
+      - title: {zh: 陆军政治委员, en: Political Commissar of the Ground Forces}
+        name: {zh: 霍尼·拉马南纳里沃, en: Hony Ramananarivo}
+    motto: {zh: "一寸土地也不交出", en: "Not one inch of soil given up"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020）", en: "Order of the Northern Red Banner (conferred on the Ground Forces, 2020)"}
+      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the Ground Forces, 2020)"}
+      - {zh: "劳动红旗勋章（集体授予，2031，修筑停火线碉堡群）", en: "Order of the Red Banner of Labour (conferred on the Ground Forces, 2031, for building the ceasefire-line bunkers)"}
+    uniform:
+      zh: 深绿色常服配高顶大檐帽，红色镶边；摩托化步兵的野战服是绿褐色块迷彩，近卫部队左胸佩金红两色的近卫徽章；冬季山地部队戴灰色羊皮帽。
+      en: The dark green service uniform with a high-crowned peaked cap and red piping; motor-rifle troops wear green-and-brown patch camouflage in the field, and Guards units the red-and-gold Guards badge on the left breast; in the mountains in winter, a grey sheepskin cap.
+      prompt: "a dark green Soviet-style army officer's uniform with red piping, a high-crowned peaked cap with a red star, a red-and-gold Guards badge and a full block of ribbon bars on the chest, a bunker line on a mountain ridge behind"
+    equipment:
+      zh: 五个摩托化步兵师、首都警卫师和一个坦克师，主战坦克约二百辆，牵引和自行火炮、多管火箭炮六百多门，停火线北侧的碉堡、雷区和反坦克壕。
+      en: Five motor-rifle divisions, the Capital Guard Division and a tank division, about 200 main battle tanks, more than 600 towed and self-propelled guns and rocket launchers, and the bunkers, minefields and anti-tank ditches on the north side of the ceasefire line.
+    notes:
+      zh: "人民军陆军是人民军的主体，按苏联的样子编成集团军和摩托化步兵师，一个师只有四五千人，但火炮多得惊人。陆军把全国分为马罗瓦托和沃希马希两个军区，第 1、第 2 集团军都部署在马罗瓦托军区的停火线上，沃希马希军区守首都和东海岸。2020 年停火后，陆军用了十年时间在停火线北侧修筑碉堡群，为此获得劳动红旗勋章，这是第一次授给军队。每个团都设政治委员，连队设指导员，士兵每周六上午学习党的文件。"
+      en: "The Ground Forces are the bulk of the People's Army, organised on the Soviet model into armies and motor-rifle divisions, each division only four or five thousand strong but astonishingly rich in artillery. They divide the country into the Marovato and Vohimahy military districts; the 1st and 2nd Armies both stand on the ceasefire line in the Marovato District, while the Vohimahy District guards the capital and the east coast. After the 2020 ceasefire the Ground Forces spent ten years building the bunker belt on the north side of the line, for which they received the Order of the Red Banner of Labour, the first time it was given to the military. Every regiment has a political commissar and every company a political instructor, and the soldiers study Party documents every Saturday morning."
+
+  - id: mil_xn7qsy
+    state: div_r9whm0
+    parent: mil_a36e16
+    type: district
+    names: {zh: 马罗瓦托军区, en: Marovato Military District}
+    aliases: {zh: [阿瓦拉齐人民军马罗瓦托军区, 停火线防御总指挥部], en: [Ceasefire Line Defence Headquarters]}
+    founded: "2018.01"
+    hq: poi_5hd2h8
+    zone: [div_cq4dgt, div_jhtwr7]
+    colour: "#A03C32"
+    garrisons: [poi_5hd2h8, poi_z8f91m]
+    strength: 34000
+    commander:
+      title: {zh: 马罗瓦托军区司令员, en: Commander of the Marovato Military District}
+      name: {zh: 南特奈纳·拉科托沃洛洛纳, en: Nantenaina Rakotovololona}
+    offices:
+      - title: {zh: 军区政治委员, en: Political Commissar of the District}
+        name: {zh: 阿里尼亚纳·拉哈里马拉拉, en: Ariniaina Raharimalala}
+    motto: {zh: "停火线就是国境线", en: "The ceasefire line is the frontier"}
+    titles:
+      - {zh: "红旗马罗瓦托军区（2020）", en: "Red Banner Marovato Military District (2020)"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，三次：2020、2032、2045）", en: "Order of the Northern Red Banner (conferred on the district three times: 2020, 2032, 2045)"}
+      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the district, 2037)"}
+      - {zh: "劳动红旗勋章（集体授予，2031，停火线碉堡群竣工）", en: "Order of the Red Banner of Labour (conferred on the district, 2031, on completing the ceasefire-line bunkers)"}
+    equipment:
+      zh: 第 1、第 2 集团军和军区直属的炮兵师、工兵旅，停火线北侧约一百三十公里的碉堡、雷区和反坦克壕，以及马罗瓦托野战训练场。
+      en: The 1st and 2nd Armies with the district's own artillery division and engineer brigade, some 130 kilometres of bunkers, minefields and anti-tank ditches on the north side of the ceasefire line, and the Marovato field training range.
+    notes:
+      zh: "马罗瓦托军区是阿瓦拉齐的前线军区，负责停火线以北的马罗瓦托和安巴拉努西两市，军区司令员同时任停火线防御总指挥部总指挥。高原战争中人民军从这里攻上高原北缘，又在联邦军的反攻中退回停火线；此后[[per_svxre1]]任军区司令员的六年里，停火线北侧修起了一百三十公里的碉堡和雷区。军区部署着第 1、第 2 两个集团军，人民军三分之二的兵力和大部分火炮都在这里。马罗瓦托的铬镍矿区就在停火线后面，矿工赤卫营在战时归军区指挥。军区三次获北方红旗勋章，军区礼堂的旗架上挂着全部的勋章绶带。"
+      en: "The Marovato Military District is Avaratsy's front-line district, covering the cities of Marovato and Ambalanosy north of the ceasefire line, and its commander is also commander of the Ceasefire Line Defence Headquarters. In the Highland War the People's Army went up onto the northern rim of the plateau from here, and fell back to the line in the Federal counter-offensive; in the six years [[per_svxre1]] commanded the district, 130 kilometres of bunkers and minefields went up on the north side of the line. Both the 1st and 2nd Armies are deployed here, two-thirds of the People's Army's strength and most of its guns. The chrome and nickel mines of Marovato lie just behind the line, and in war the miners' red guard battalions come under the district. It has received the Order of the Northern Red Banner three times, and the ribbons of all its orders hang from the flag stands in the district hall."
+
+  - id: mil_29vv7h
+    state: div_r9whm0
+    parent: mil_a36e16
+    type: army
+    names: {zh: 阿瓦拉齐人民军第 1 集团军, en: 1st Army of the Avaratsy People's Army}
+    aliases: {zh: [第 1 近卫红旗集团军, 人民军第 1 集团军], en: [1st Guards Red Banner Army]}
+    founded: "2017.10"
+    hq: poi_pb2dqe
+    garrisons: [poi_pb2dqe]
+    strength: 17000
+    commander:
+      title: {zh: 第 1 集团军司令员, en: Commander of the 1st Army}
+      name: {zh: 米哈里·安德里亚纳里沃, en: Mihary Andrianarivo}
+    motto: {zh: "第一个攻上高原，最后一个撤下高原", en: "First up the plateau, last down"}
+    titles:
+      - {zh: "近卫（2020 年中央军事委员会授予，表彰攻上高原北缘）", en: "Guards (conferred by the Central Military Commission in 2020 for taking the northern rim of the plateau)"}
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，两次：2019、2020）", en: "Order of the Northern Red Banner (conferred on the army twice: 2019, 2020)"}
+      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the army, 2020)"}
+      - {zh: "解放日勋章（集体授予，2027）", en: "Order of Liberation Day (conferred on the army, 2027)"}
+      - {zh: "凤凰木勋章（集体授予，2037）", en: "Order of the Flame Tree (conferred on the army, 2037)"}
+    equipment:
+      zh: 第 4 近卫摩托化步兵师『解放日』、第 1 坦克师和一个炮兵旅，主战坦克约一百二十辆，火炮约二百五十门。
+      en: The 4th Guards Motor Rifle Division 'Liberation Day', the 1st Tank Division and an artillery brigade, with about 120 main battle tanks and some 250 guns.
+    notes:
+      zh: "第 1 集团军守停火线东段，司令部设在马罗瓦托装甲兵营，是人民军的头号部队。高原战争中，它的第 4 近卫摩托化步兵师『解放日』第一个攻上高原北缘，撤退时又由第 12 摩托化步兵团担任全师后卫，战后全集团军获「近卫」称号。人民军的两位大将[[per_svxre1]]和[[per_53xmgr]]都出自这个集团军，前者在 2027 至 2032 年任司令员。每年解放日阅兵，第 1 集团军的方队总是走在最前面，近卫旗上的勋章绶带长到要两个旗手托着。"
+      en: "The 1st Army holds the eastern sector of the ceasefire line from its headquarters at the Marovato armour barracks and is the People's Army's foremost formation. In the Highland War its 4th Guards Motor Rifle Division 'Liberation Day' was the first onto the northern rim of the plateau, with the 12th Motor Rifle Regiment forming the division's rearguard in the retreat, and after the war the whole army was made 'Guards'. Both of the People's Army's generals of the army, [[per_svxre1]] and [[per_53xmgr]], came up through it, the former commanding it from 2027 to 2032. On every Liberation Day parade the 1st Army's columns march at the head, the ribbons on its Guards banner so long that two bearers carry them."
+
+  - id: mil_hrgegb
+    state: div_r9whm0
+    parent: mil_a36e16
+    type: army
+    names: {zh: 阿瓦拉齐人民军第 2 集团军, en: 2nd Army of the Avaratsy People's Army}
+    aliases: {zh: [第 2 红旗集团军, 人民军第 2 集团军], en: [2nd Red Banner Army]}
+    founded: "2017.12"
+    hq: div_jhtwr7
+    strength: 13000
+    commander:
+      title: {zh: 第 2 集团军司令员, en: Commander of the 2nd Army}
+      name: {zh: 霍利·拉贝马南措阿, en: Holy Rabemanantsoa}
+    motto: {zh: "西坡的石头不会后退", en: "The stones of the west slope do not retreat"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+      - {zh: "「马洛卡西坡」荣誉称号（2021）", en: "'Maroka West Slope', honorary name (2021)"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020）", en: "Order of the Northern Red Banner (conferred on the army, 2020)"}
+      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the army, 2020)"}
+      - {zh: "安巴罗之围参战纪念章（集体颁发，2021，授予第 7 摩托化步兵师的一个团）", en: "Siege of Ambaro Campaign Medal (awarded to the unit, 2021, to a regiment of the 7th Motor Rifle Division)"}
+      - {zh: "解放日勋章（集体授予，2047）", en: "Order of Liberation Day (conferred on the army, 2047)"}
+    equipment:
+      zh: 第 2 近卫摩托化步兵师、第 7 摩托化步兵师、第 9 摩托化步兵师、第 11 山地摩托化步兵旅和一个火箭炮旅，主战坦克约六十辆，火炮约二百门。
+      en: The 2nd Guards Motor Rifle Division, the 7th and 9th Motor Rifle Divisions, the 11th Mountain Motor Rifle Brigade and a rocket artillery brigade, with about 60 main battle tanks and some 200 guns.
+    notes:
+      zh: "第 2 集团军守停火线西段和马洛卡山西坡，司令部设在安巴拉努西。它在高原战争中守住了西坡的山口，没有像第 1 集团军那样攻上高原，却也没有丢掉一寸土地，2021 年获「马洛卡西坡」荣誉称号；它的一个团参加过安巴罗之围。现任总参谋长[[per_z0x8x8]]在这里当过营长、团长、第 7 摩托化步兵师师长和集团军司令员。集团军的山地旅冬天在西坡的雪线上训练，是人民军里唯一戴羊皮帽的部队。"
+      en: "The 2nd Army holds the western sector of the ceasefire line and the west slope of Mount Maroka from its headquarters at Ambalanosy. In the Highland War it held the passes of the west slope; it did not go up onto the plateau like the 1st Army, but it gave up no ground either, and in 2021 it received the honorary name 'Maroka West Slope'; one of its regiments served in the Siege of Ambaro. The present Chief of the General Staff, [[per_z0x8x8]], served in it as battalion and regimental commander, commander of the 7th Motor Rifle Division and commander of the army. Its mountain brigade trains on the snowline of the west slope in winter, the only unit of the People's Army that wears the sheepskin cap."
+
+  - id: mil_0pcxcj
+    state: div_r9whm0
+    parent: mil_a36e16
+    type: district
+    names: {zh: 沃希马希军区, en: Vohimahy Military District}
+    aliases: {zh: [阿瓦拉齐人民军沃希马希军区, 沃希马希卫戍区], en: [Vohimahy Garrison]}
+    founded: "2018.01"
+    hq: poi_ct3xxb
+    zone: [div_89czvj, div_xvdp2k, div_1zgqyc]
+    colour: "#5E7A3A"
+    garrisons: [poi_ct3xxb, poi_rpcfre, poi_62kq6t, poi_3aqea3]
+    strength: 9000
+    commander:
+      title: {zh: 沃希马希军区司令员, en: Commander of the Vohimahy Military District}
+      name: {zh: 利安措阿·拉瓦奥阿里马纳纳, en: Liantsoa Ravaoarimanana}
+    motto: {zh: "首都和港口在我们手里", en: "The capital and the port are in our hands"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2027）", en: "Order of Liberation Day (conferred on the district, 2027)"}
+      - {zh: "北方红旗勋章（集体授予，2042）", en: "Order of the Northern Red Banner (conferred on the district, 2042)"}
+    equipment:
+      zh: 首都警卫师、第 5 摩托化步兵师和东海岸的海岸炮兵团，另管人民军第一军械库、第一后勤基地和沃希马希射击场。
+      en: The Capital Guard Division, the 5th Motor Rifle Division and the east-coast artillery regiment, and the People's Army's 1st Armoury, 1st Logistics Base and Vohimahy range.
+    notes:
+      zh: "沃希马希军区负责首都沃希马希、北部的察拉沃卡和东南的安科里卡三市，是停火线背后的纵深，司令部设在沃希马希兵营。军区的首都警卫师守着政治局、人民代表大会和港口，每年解放日阅兵也由它组织。安科里卡是兄弟铁路通往马索沃利的出口，军区在友谊口岸一带与内卫军边防部队共同警戒。沿海经济区开放后，军区还负责港区的军事管制，外国商船进港时由它派人登船检查。"
+      en: "The Vohimahy Military District covers the capital, Vohimahy, Tsaravoka in the north and Ankorika in the south-east, the depth behind the ceasefire line, with its headquarters at the Vohimahy barracks. Its Capital Guard Division guards the Politburo, the People's Congress and the port, and stages the Liberation Day parade each year. Ankorika is where the Fraternal Railway leaves for Masovoly, and the district keeps watch around the Friendship crossing together with the Internal Security Troops' border force. Since the coastal economic zone opened, the district has also kept military control of the harbour area, sending men aboard foreign merchant ships to inspect them as they enter."
+
+  - id: mil_9mjv8k
+    state: div_r9whm0
+    parent: mil_94gfh0
+    type: special
+    names: {zh: 阿瓦拉齐人民军第 1 特种侦察旅, en: 1st Special Reconnaissance Brigade}
+    aliases: {zh: [特种侦察旅『马洛卡山』, 人民军第 1 特种侦察旅], en: [Maroka Mountain Brigade]}
+    founded: "2019.05"
+    hq: poi_z8f91m
+    garrisons: [poi_z8f91m]
+    strength: 1600
+    commander:
+      title: {zh: 特种侦察旅旅长, en: Commander of the Special Reconnaissance Brigade}
+      name: {zh: 曼贾卡·拉法利阿里索阿, en: Manjaka Rafaliarisoa}
+    motto: {zh: "山在哪里，我们就在哪里", en: "Wherever the mountain goes, so do we"}
+    titles:
+      - {zh: "近卫", en: "Guards"}
+      - {zh: "「马洛卡山」荣誉称号（2020）", en: "'Mount Maroka', honorary name (2020)"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020）", en: "Order of the Northern Red Banner (conferred on the brigade, 2020)"}
+      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the brigade, 2020)"}
+    uniform:
+      zh: 深绿色常服配栗色贝雷帽，贝雷帽上是红星压着一座雪山的徽章，常服里面穿蓝白条纹的海魂衫；野战时穿山地迷彩。
+      en: The dark green service uniform with a maroon beret bearing a red star over a snow-capped mountain, and a blue-and-white striped undershirt beneath; mountain camouflage in the field.
+      prompt: "a dark green Soviet-style uniform with a maroon beret bearing a red star and mountain badge, a blue-and-white striped undershirt at the collar, a parachute badge and a block of ribbon bars, a jungle mountain behind"
+    equipment:
+      zh: 三个特种侦察营、一个山地侦察连和一个直升机分队，配夜视器材、狙击步枪和小型无人机。
+      en: Three special reconnaissance battalions, a mountain reconnaissance company and a helicopter flight, with night-vision equipment, sniper rifles and small drones.
+    notes:
+      zh: "第 1 特种侦察旅 2019 年在高原战争中由几个侦察营合编而成，直属总参谋部，驻马罗瓦托野战训练场。它在战争最后一年多次越过前线袭击联邦军的补给线，2020 年获「马洛卡山」荣誉称号和「近卫」称号。此后它的主要任务是越过停火线侦察联邦军的部署，并在马洛卡山的雨林里训练。全旅官兵在入伍时都要徒步登上马洛卡山主峰，在山顶的纪念碑前宣誓。"
+      en: "The 1st Special Reconnaissance Brigade was formed in 2019, during the Highland War, from several reconnaissance battalions; it answers directly to the General Staff and is based at the Marovato field training range. In the last year of the war it raided the Federal supply lines across the front again and again, and in 2020 it was given the honorary name 'Mount Maroka' and the title 'Guards'. Since then its chief task has been reconnaissance of the Federal deployments across the ceasefire line, and training in the rainforest of Mount Maroka. Every soldier who joins the brigade climbs to the main summit of Maroka on foot and takes the oath at the monument there."
+
+  - id: mil_33hxw9
+    state: div_r9whm0
+    parent: mil_94gfh0
+    type: service
+    names: {zh: 阿瓦拉齐人民海军, en: Avaratsy People's Navy}
+    aliases: {zh: [阿瓦拉齐海军], en: [Avaratsy Navy]}
+    founded: "2017.09"
+    hq: poi_rjrqs9
+    garrisons: [poi_rjrqs9, poi_qq4dym]
+    strength: 5000
+    commander:
+      title: {zh: 海军司令员, en: Commander of the Navy}
+      name: {zh: 邵景川, en: Shao Jingchuan}
+    offices:
+      - title: {zh: 海军政治委员, en: Political Commissar of the Navy}
+        name: {zh: 唐志国, en: Tang Zhiguo}
+    motto: {zh: "岸在我们身后，海在我们手中", en: "The shore behind us, the sea in our hands"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020）", en: "Order of the Northern Red Banner (conferred on the Navy, 2020)"}
+      - {zh: "安巴罗之围参战纪念章（集体颁发，2021，表彰运输补给的船队）", en: "Siege of Ambaro Campaign Medal (awarded to the Navy, 2021, for its supply convoys)"}
+      - {zh: "人民友谊勋章（集体授予，2045，与中国海军的联合演习）", en: "Order of Friendship of Peoples (conferred on the Navy, 2045, for the joint exercises with the Chinese navy)"}
+    ranks:
+      - {zh: 海军少尉, en: Junior Lieutenant}
+      - {zh: 海军中尉, en: Lieutenant}
+      - {zh: 海军上尉, en: Senior Lieutenant}
+      - {zh: 海军大尉, en: Captain-Lieutenant}
+      - {zh: 海军少校, en: Captain 3rd Rank}
+      - {zh: 海军中校, en: Captain 2nd Rank}
+      - {zh: 海军上校, en: Captain 1st Rank}
+      - {zh: 海军少将, en: Rear Admiral}
+      - {zh: 海军中将, en: Vice Admiral}
+      - {zh: 海军上将, en: Admiral}
+    uniform:
+      zh: 黑色海军常服，金色肩章，白顶大檐帽，帽徽是红星压在锚上；水兵穿蓝白条纹海魂衫和飘带无檐帽，帽带上写着舰名。
+      en: A black naval service uniform with gold shoulder boards and a white-topped peaked cap whose badge is a red star on an anchor; sailors wear blue-and-white striped vests and ribboned caps lettered with their ship's name.
+      prompt: "a black Soviet-style naval officer's uniform with gold shoulder boards, a white-topped peaked cap with a red star and anchor badge, a full block of ribbon bars and star medals, a harbour with missile boats behind"
+    equipment:
+      zh: 六艘导弹艇、四艘鱼雷艇、八艘近海巡逻艇、两艘登陆舰和一个扫雷分队，岸防导弹旅的四个导弹营，以及一个海军步兵营。
+      en: Six missile boats, four torpedo boats, eight inshore patrol boats, two landing ships and a minesweeping flotilla, the four missile battalions of the Coastal Missile Brigade, and a naval infantry battalion.
+    notes:
+      zh: "人民海军以沃希马希海军基地为母港，安科里卡设有巡逻队，舰艇多是国营沃希马希造船厂改装或建造的近海小艇。它没有大型军舰，防御靠的是东海岸的岸防导弹和港外的雷区。高原战争中海军的鱼雷艇曾试图袭击瓦凡博港，被联邦的雷区挡了回来；安巴罗之围期间，海军的船队为围城部队运送补给。2040 年代起，人民海军每年和中国海军举行一次联合演习，演习结束后两国水兵在港口大道上一起踢足球。"
+      en: "The People's Navy's home port is the Vohimahy naval base, with a patrol detachment at Ankorika, and its vessels are mostly small inshore craft built or converted by the state Vohimahy shipyard. It has no large warships, and relies on the coastal missiles of the east coast and the minefields off the port. In the Highland War its torpedo boats tried to raid Vavambo and were turned back by the Federal minefield; in the Siege of Ambaro its convoys supplied the besieging troops. Since the 2040s the People's Navy has held a joint exercise with the Chinese navy every year, after which the two countries' sailors play football together on the harbour avenue."
+
+  - id: mil_dgtgw7
+    state: div_r9whm0
+    parent: mil_33hxw9
+    type: brigade
+    names: {zh: 阿瓦拉齐人民海军岸防导弹旅, en: Coastal Missile Brigade}
+    aliases: {zh: [人民海军岸防导弹旅, 东海岸岸防导弹旅], en: [East Coast Missile Brigade]}
+    founded: "2036.06"
+    hq: div_1zgqyc
+    strength: 1400
+    commander:
+      title: {zh: 岸防导弹旅旅长, en: Commander of the Coastal Missile Brigade}
+      name: {zh: 坎托·拉索隆贾托沃, en: Kanto Rasolonjatovo}
+    motto: {zh: "敌舰进不了东海岸", en: "No enemy ship reaches the east coast"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2044，东海岸防御演习）", en: "Order of the Northern Red Banner (conferred on the brigade, 2044, for the east-coast defence exercise)"}
+    equipment:
+      zh: 四个岸防导弹营的车载反舰导弹发射车约二十四辆，两个雷达连和沿海岸修筑的发射阵地与地下库。
+      en: About twenty-four truck-mounted anti-ship missile launchers in four coastal missile battalions, two radar companies, and launch positions and underground stores built along the coast.
+    notes:
+      zh: "岸防导弹旅 2036 年按[[per_z0x8x8]]主持制定的东海岸防御计划组建，四个导弹营分布在沃希马希和安科里卡之间的海岸上，旅部设在安科里卡。导弹发射车平时藏在海岸山坡上的坑道里，每年拉出来演练两次，阵地之间修了专用的碎石路。2044 年的东海岸防御演习中，全旅在一小时内转移了全部阵地，获北方红旗勋章。"
+      en: "The Coastal Missile Brigade was formed in 2036 under the east-coast defence plan drawn up by [[per_z0x8x8]], its four missile battalions spread along the shore between Vohimahy and Ankorika and its headquarters at Ankorika. The launch trucks are kept in tunnels in the coastal hillsides and brought out for drills twice a year, along gravel roads built between the positions. In the east-coast defence exercise of 2044 the whole brigade changed every position within an hour, and was awarded the Order of the Northern Red Banner."
+
+  - id: mil_pefm0v
+    state: div_r9whm0
+    parent: mil_94gfh0
+    type: service
+    names: {zh: 阿瓦拉齐人民空军, en: Avaratsy People's Air Force}
+    aliases: {zh: [阿瓦拉齐空军], en: [Avaratsy Air Force]}
+    founded: "2017.09"
+    hq: poi_q9vp5f
+    garrisons: [poi_q9vp5f, poi_5rsnbe, poi_4sm73s, poi_f0xxc3, poi_5bqjft]
+    strength: 7000
+    commander:
+      title: {zh: 空军司令员, en: Commander of the Air Force}
+      name: {zh: 托沃·拉索洛阿里松, en: Tovo Rasoloarison}
+    motto: {zh: "北方的天空属于人民", en: "The northern sky belongs to the people"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020）", en: "Order of the Northern Red Banner (conferred on the Air Force, 2020)"}
+      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the Air Force, 2037)"}
+    uniform:
+      zh: 浅蓝灰色空军常服，天蓝色镶边，高顶大檐帽上有一对展开的金色翅膀托着红星；飞行员穿深绿色飞行服。
+      en: A pale blue-grey air force service uniform with sky-blue piping and a high-crowned peaked cap bearing a red star on spread gold wings; pilots wear dark green flying suits.
+      prompt: "a pale blue-grey Soviet-style air force officer's uniform with sky-blue piping, a high-crowned peaked cap with a red star on gold wings, a full block of ribbon bars and star medals, an airfield with old fighters behind"
+    equipment:
+      zh: 第一航空联队的约三十架老式战斗机和十余架攻击直升机，第一无人机大队，两座雷达站和第一防空导弹营。
+      en: About thirty older fighters and more than ten attack helicopters of the 1st Air Wing, the 1st Drone Group, two radar stations and the 1st Air Defence Missile Battalion.
+    notes:
+      zh: "人民空军以沃希马希空军基地为主基地，战斗机多是中国援助的老式型号，飞行员每年的飞行时间不多。它同时负责防空，雷达站设在沃希马希和北部的察拉沃卡，防空导弹营守着首都和港口。安巴拉努西的无人机大队是近年新建的，沿停火线飞行侦察。空军的飞行员在中国受训，回国后要在停火线上空值班满一年才能升任编队长。"
+      en: "The People's Air Force flies from Vohimahy Air Base, its fighters mostly older types supplied by China, and its pilots get few flying hours a year. It also has charge of air defence: radar stations at Vohimahy and at Tsaravoka in the north, and a missile battalion guarding the capital and the port. The drone group at Ambalanosy is a recent addition, flying reconnaissance along the ceasefire line. Pilots train in China and must stand a year of watches over the ceasefire line before they can lead a flight."
+
+  - id: mil_gdhbxr
+    state: div_r9whm0
+    type: gendarmerie
+    names: {zh: 阿瓦拉齐人民内卫军, en: Avaratsy People's Internal Security Troops}
+    aliases: {zh: [阿瓦拉齐人民内卫军司令部], en: [Avaratsy Internal Security Troops]}
+    founded: "2017.10"
+    hq: div_89czvj
+    strength: 14000
+    commander:
+      title: {zh: 司令员, en: Commander}
+      name: {zh: 兰托·兰德里亚马纳纳, en: Lanto Randriamanana}
+    offices:
+      - title: {zh: 内卫军政治委员, en: Political Commissar of the Internal Security Troops}
+        name: {zh: 诺西·兰德里亚马罗, en: Nosy Randriamaro}
+    motto: {zh: "守卫革命的每一道门", en: "Guarding every gate of the revolution"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020）", en: "Order of the Northern Red Banner (conferred on the troops, 2020)"}
+      - {zh: "解放日勋章（集体授予，2027）", en: "Order of Liberation Day (conferred on the troops, 2027)"}
+      - {zh: "凤凰木勋章（集体授予，2047，建军三十周年）", en: "Order of the Flame Tree (conferred on the troops, 2047, their thirtieth anniversary)"}
+    uniform:
+      zh: 深绿色常服，大檐帽的帽墙和领章是深红色，肩章上有深红色镶边；执勤时左臂戴红底黄字的「内卫」袖标。
+      en: The dark green service uniform with a crimson cap band, crimson collar tabs and crimson-edged shoulder boards; on duty, a red armband lettered 'Internal Security' in yellow on the left arm.
+      prompt: "a dark green Soviet-style uniform with a crimson cap band and crimson collar tabs, a high-crowned peaked cap with a red star, a block of ribbon bars and star medals, a red armband on the left arm, a barracks gate behind"
+    equipment:
+      zh: 边防部队的边防支队、巡逻艇和观察塔，一个内卫作战师的轮式装甲车和防暴装备，以及看守所和押运车队。
+      en: The border detachments, patrol boats and watchtowers of the border force, the wheeled armoured vehicles and riot equipment of an internal security division, and the detention centres and escort convoys.
+    notes:
+      zh: "人民内卫军属内务部，负责边境、海岸和国内安全，也押送和看管国家安全部移送的被告，司令员兼任内务部第一副部长。它由边防部队和驻首都的内卫作战师组成，内卫作战师在解放日阅兵时走在陆军方队后面，平时守卫政府机关、港口和铁路。内卫军在停火线和海岸上的任务之一是拦截越境出逃和乘渔船出海的人，这让它在沿海的渔村里很不受欢迎。"
+      en: "The People's Internal Security Troops belong to the Ministry of Internal Affairs and are responsible for the borders, the coast and internal security; they also escort and hold defendants handed over by the Ministry of State Security, and their commander is First Deputy Minister of Internal Affairs. They consist of the border force and an internal security division in the capital, which marches behind the Ground Forces on Liberation Day and otherwise guards government buildings, the port and the railways. One of their tasks on the ceasefire line and the coast is stopping people from slipping across the line or putting to sea in fishing boats, which makes them unpopular in the fishing villages of the coast."
+
+  - id: mil_xxd5sj
+    state: div_r9whm0
+    parent: mil_gdhbxr
+    type: border
+    names: {zh: 阿瓦拉齐人民内卫军边防部队, en: Border Force of the People's Internal Security Troops}
+    aliases: {zh: [人民内卫军边防部队], en: [Avaratsy Border Force]}
+    founded: "2017.10"
+    hq: div_89czvj
+    garrisons: [poi_61v6pm]
+    strength: 8000
+    commander:
+      title: {zh: 边防部队司令员, en: Commander of the Border Force}
+      name: {zh: 法利·拉米安德里索阿, en: Faly Ramiandrisoa}
+    motto: {zh: "边防线上没有缺口", en: "No gap in the border line"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020）", en: "Order of the Northern Red Banner (conferred on the force, 2020)"}
+      - {zh: "解放日勋章（集体授予，2027）", en: "Order of Liberation Day (conferred on the force, 2027)"}
+    uniform:
+      zh: 深绿色常服配绿顶大檐帽，领章和肩章镶绿边，帽徽是红星压在一道界碑上；海岸边防支队的官兵穿黑色海上制服、戴绿色帽墙的大檐帽。
+      en: The dark green service uniform with a green-topped peaked cap and green-edged collar tabs and shoulder boards, the cap badge a red star over a boundary stone; the coastal detachments wear black sea-going uniforms with green-banded peaked caps.
+      prompt: "a dark green Soviet-style border guard uniform with a green-topped peaked cap bearing a red star badge, green-edged shoulder boards, a full block of ribbon bars, a barbed-wire border fence and a watchtower behind"
+    equipment:
+      zh: 停火线边防支队、察拉沃卡海岸边防支队和安科里卡边防支队，二十艘巡逻艇，停火线上的两道铁丝网和一条巡逻公路，以及友谊口岸的检查站。
+      en: The Ceasefire Line, Tsaravoka Coastal and Ankorika border detachments, twenty patrol boats, the two wire fences and patrol road on the ceasefire line, and the checkpoint at the Friendship crossing.
+    notes:
+      zh: "边防部队是人民内卫军的主体，戴绿色大檐帽，守着停火线、北部和东部的海岸以及通往马索沃利的友谊口岸。它的三个边防支队中，停火线边防支队最老也最出名，察拉沃卡海岸边防支队负责拦截乘渔船出海的年轻人。现任内卫军司令员[[per_tzp42v]]在边防部队干了二十多年，从停火线上的连长做到支队长。"
+      en: "The border force is the bulk of the People's Internal Security Troops; in their green caps they hold the ceasefire line, the northern and eastern coasts and the Friendship crossing to Masovoly. Of its three border detachments the Ceasefire Line Detachment is the oldest and best known, while the Tsaravoka Coastal Detachment stops young people putting to sea in fishing boats. The present commander of the Internal Security Troops, [[per_tzp42v]], spent more than twenty years in the border force, rising from company commander on the ceasefire line to commander of a detachment."
+
+  - id: mil_acqaa3
+    state: div_r9whm0
+    parent: mil_xxd5sj
+    type: border
+    names: {zh: 阿瓦拉齐人民内卫军停火线边防支队, en: Ceasefire Line Border Detachment}
+    aliases: {zh: [停火线边防支队, 人民内卫军停火线边防支队], en: [Ceasefire Line Border Detachment of the Internal Security Troops]}
+    founded: "2018.01"
+    hq: div_cq4dgt
+    strength: 2600
+    commander:
+      title: {zh: 停火线边防支队支队长, en: Commander of the Ceasefire Line Border Detachment}
+      name: {zh: 托基尼艾纳·拉科托扎菲, en: Tokiniaina Rakotozafy}
+    motto: {zh: "第一道铁丝网由我们守", en: "We hold the first wire"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+      - {zh: "「停火线第一支队」荣誉称号（2030）", en: "'First Detachment of the Ceasefire Line', honorary name (2030)"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，三次：2020、2030、2046）", en: "Order of the Northern Red Banner (conferred on the detachment three times: 2020, 2030, 2046)"}
+      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the detachment, 2020)"}
+      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the detachment, 2037)"}
+    equipment:
+      zh: 十二个边防连，停火线北侧的两道铁丝网、八十多座观察塔和一条巡逻公路，警犬分队和夜视器材。
+      en: Twelve border companies, the two wire fences, more than eighty watchtowers and the patrol road on the north side of the ceasefire line, dog teams and night-vision equipment.
+    notes:
+      zh: "停火线边防支队在高原战争中组建，守在人民军碉堡线前面的第一道铁丝网上，支队部设在马罗瓦托。[[per_tzp42v]]在战时是它的第 3 连连长，2026 至 2033 年任支队长，任内加修了第二道铁丝网和巡逻公路。支队的官兵和停火线南侧的联邦军隔着雷区对望了三十年，双方哨兵认得对方的面孔，却从不打招呼。每逢离散家属会面的日子，由支队负责把家属送到停火线口岸前。"
+      en: "The Ceasefire Line Border Detachment was formed in the Highland War and stands on the first wire in front of the People's Army's bunker line, with its headquarters in Marovato. [[per_tzp42v]] commanded its 3rd Company in the war and led the detachment from 2026 to 2033, adding the second wire and the patrol road. For thirty years its men have looked across the minefields at the Federal troops on the south side; the sentries know each other's faces but never greet one another. On the days when divided families meet, it is the detachment that brings them up to the crossing."
+
+  - id: mil_301nag
+    state: div_r9whm0
+    type: militia
+    names: {zh: 工农赤卫队, en: Workers' and Peasants' Red Guards}
+    aliases: {zh: [阿瓦拉齐工农赤卫队, 工农赤卫队总部], en: [Avaratsy Workers' and Peasants' Red Guards, Headquarters of the Workers' and Peasants' Red Guards]}
+    founded: "2017.06"
+    hq: poi_y6yqy6
+    garrisons: [poi_y6yqy6]
+    strength: 1500000
+    commander:
+      title: {zh: 总指挥, en: Commander-in-Chief}
+      name: {zh: 马拉拉·拉贝马南贾拉, en: Malala Rabemananjara}
+    offices:
+      - title: {zh: 赤卫队政治委员, en: Political Commissar of the Red Guards}
+        name: {zh: 齐托·拉贝米阿拉, en: Tsito Rabemiala}
+    motto: {zh: "工厂就是堡垒，农庄就是阵地", en: "Every factory a fortress, every farm a front"}
+    titles:
+      - {zh: "「解放者」荣誉称号（2017，接管港口和矿山）", en: "'The Liberators', honorary name (2017, for taking the port and the mines)"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2017）", en: "Order of Liberation Day (conferred on the Red Guards, 2017)"}
+      - {zh: "凤凰木勋章（集体授予，2027，建国十周年）", en: "Order of the Flame Tree (conferred on the Red Guards, 2027, the tenth anniversary of the Republic)"}
+      - {zh: "劳动红旗勋章（集体授予，2020，高原战争中保障前线）", en: "Order of the Red Banner of Labour (conferred on the Red Guards, 2020, for supplying the front in the Highland War)"}
+      - {zh: "北方红旗勋章（集体授予，2020）", en: "Order of the Northern Red Banner (conferred on the Red Guards, 2020)"}
+      - {zh: "齿轮与稻穗勋章一级（集体授予，2037）", en: "Order of the Cog and Ear, First Class (conferred on the Red Guards, 2037)"}
+    ranks:
+      - {zh: 少尉（赤卫队）, en: Junior Lieutenant (Red Guards)}
+      - {zh: 中尉（赤卫队）, en: Lieutenant (Red Guards)}
+      - {zh: 大尉（赤卫队）, en: Captain (Red Guards)}
+      - {zh: 少校（赤卫队）, en: Major (Red Guards)}
+      - {zh: 中校（赤卫队）, en: Lieutenant-Colonel (Red Guards)}
+      - {zh: 上校（赤卫队）, en: Colonel (Red Guards)}
+      - {zh: 少将（赤卫队）, en: Major-General (Red Guards)}
+      - {zh: 中将（赤卫队）, en: Lieutenant-General (Red Guards)}
+      - {zh: 上将（赤卫队）, en: Colonel-General (Red Guards)}
+    uniform:
+      zh: 灰绿色野战夹克和同色船形帽，左臂戴红色袖标，袖标上是黄色的齿轮和稻穗；指挥员的领口有红色领章，胸前挂勋表。
+      en: A grey-green field jacket and matching side cap, with a red armband on the left arm bearing a yellow cogwheel and rice ears; commanders wear red collar tabs and ribbon bars on the chest.
+      prompt: "a grey-green militia field jacket with red collar tabs and a grey-green side cap, a red armband with a yellow cog and rice-ear emblem on the left arm, a block of ribbon bars and star medals, a factory gate behind"
+    equipment:
+      zh: 步枪、机枪、迫击炮和老式高射炮，每个工厂和集体农庄的赤卫营都有自己的武器库，城市总队另有卡车和防空警报网。
+      en: Rifles, machine guns, mortars and old anti-aircraft guns; every factory and collective farm battalion has its own arms store, and the city commands have trucks and the air-raid warning network.
+    notes:
+      zh: "工农赤卫队是 2017 年大分裂时接管沃希马希港和马罗瓦托矿山的工人赤卫队的后身，阿瓦拉齐人把这一天当作建国之日。十七至六十岁的成年人按工厂、矿山、集体农庄和街道编成赤卫连和赤卫营，各市编成总队，每年参加军训，赤卫队名义上约有一百五十万人。高原战争中，赤卫营守卫后方的厂矿和海岸，用牛车和卡车把粮食运到前线，战后获劳动红旗勋章。总指挥[[per_nmqazf]]上任后恢复了每年两次的全国防空演习，要求沿海经济区的合资企业也设立赤卫连。"
+      en: "The Workers' and Peasants' Red Guards descend from the workers' red guards who took the port of Vohimahy and the Marovato mines in the Sundering of 2017, the day Avaratsy counts as its founding. Adults aged 17 to 60 are organised into red guard companies and battalions by factory, mine, collective farm and street, and into a command for each city, and train every year; on paper the Red Guards number about one and a half million. In the Highland War the battalions guarded the factories, mines and coast behind the front and carried grain to the front by ox-cart and lorry, for which they received the Order of the Red Banner of Labour. Their Commander-in-Chief, [[per_nmqazf]], has restored the twice-yearly national air-raid drill and required the joint ventures of the coastal economic zone to form red guard companies too."
+
+  - id: mil_48b233
+    state: div_r9whm0
+    parent: mil_301nag
+    type: militia
+    names: {zh: 沃希马希市工农赤卫队, en: Vohimahy City Workers' and Peasants' Red Guards}
+    aliases: {zh: [沃希马希市工农赤卫队总队, 沃希马希港赤卫队], en: [Vohimahy Red Guards]}
+    founded: "2017.06"
+    hq: div_89czvj
+    zone: [div_89czvj]
+    colour: "#C8553D"
+    strength: 560000
+    commander:
+      title: {zh: 总队长, en: Commander}
+      name: {zh: 拉莱娜·拉扎芬贾托沃, en: Lalaina Razafinjatovo}
+    motto: {zh: "港口是工人夺回来的", en: "The workers took the port back"}
+    titles:
+      - {zh: "「港口第一队」荣誉称号（2017）", en: "'First Company of the Port', honorary name (2017)"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2017）", en: "Order of Liberation Day (conferred on the command, 2017)"}
+      - {zh: "劳动红旗勋章（集体授予，两次：2020、2040）", en: "Order of the Red Banner of Labour (conferred on the command twice: 2020, 2040)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2046，全国防空演习第一名）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the command, 2046, first in the national air-raid drill)"}
+    equipment:
+      zh: 港口、造船厂和各工厂的赤卫营，城市防空警报网，三十多门老式高射炮和港区的武器库。
+      en: The red guard battalions of the port, the shipyard and the factories, the city's air-raid warning network, more than thirty old anti-aircraft guns and the arms stores of the harbour district.
+    notes:
+      zh: "沃希马希市工农赤卫队是全国最大的总队，前身就是 2017 年 6 月接管沃希马希港的码头工人赤卫队，造船厂赤卫营至今保留着当年的红旗。总队负责首都的防空、港口和工厂的守卫，战时可以编成两个步兵团归沃希马希军区指挥。每年解放日阅兵，赤卫队方队穿着工装走在最后，观礼台上的老赤卫队员会站起来鼓掌。"
+      en: "The Vohimahy City Red Guards are the largest command in the country, descended from the dockers' red guard that took the port of Vohimahy in June 2017; the shipyard battalion still keeps the red flag of that day. The command is responsible for the capital's air-raid defence and for guarding the port and the factories, and in war can form two infantry regiments under the Vohimahy Military District. In every Liberation Day parade the red guard column marches last, in work clothes, and the old red guards on the stands rise to applaud."
+
+  - id: mil_sfkmbb
+    state: div_r9whm0
+    parent: mil_301nag
+    type: militia
+    names: {zh: 安巴拉努西市工农赤卫队, en: Ambalanosy City Workers' and Peasants' Red Guards}
+    aliases: {zh: [安巴拉努西市工农赤卫队总队, 安巴拉努西河谷赤卫队], en: [Ambalanosy Red Guards]}
+    founded: "2017.10"
+    hq: div_jhtwr7
+    zone: [div_jhtwr7]
+    colour: "#D98B3A"
+    strength: 210000
+    commander:
+      title: {zh: 总队长, en: Commander}
+      name: {zh: 马米索阿·兰德里安贾卡, en: Mamisoa Randrianjaka}
+    motto: {zh: "河谷的稻米养活前线", en: "The valley's rice feeds the front"}
+    titles:
+      - {zh: "「红色河口」荣誉称号（2020）", en: "'Red River Mouth', honorary name (2020)"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2020，前线粮食转运）", en: "Order of the Red Banner of Labour (conferred on the command, 2020, for carrying grain to the front)"}
+      - {zh: "高原战争战功勋章（集体授予，2020，西海岸守备）", en: "Highland War Order of Combat Merit (conferred on the command, 2020, for holding the west coast)"}
+      - {zh: "齿轮与稻穗勋章一级（集体授予，2035）", en: "Order of the Cog and Ear, First Class (conferred on the command, 2035)"}
+    equipment:
+      zh: 河谷各集体农庄和甘蔗种植园的赤卫营，西海岸的观察哨和老式海岸炮，牛车队和农庄卡车组成的运输营。
+      en: The red guard battalions of the valley's collective farms and sugar plantations, observation posts and old coastal guns on the west coast, and a transport battalion of ox-carts and farm lorries.
+    notes:
+      zh: "安巴拉努西市工农赤卫队由河谷里的集体农庄和甘蔗种植园的赤卫营组成，守西海岸和停火线西段的后方。高原战争中，[[per_nmqazf]]指挥的河谷农庄赤卫营守住了西海岸，农庄的牛车队把稻米一路运到马罗瓦托前线，总队因此获「红色河口」荣誉称号。她在 2028 至 2035 年任总队长，此后升任赤卫队总部参谋长和总指挥。每年榨季结束后，总队在河口的打谷场上举行年度检阅。"
+      en: "The Ambalanosy City Red Guards are made up of the red guard battalions of the valley's collective farms and sugar plantations and guard the west coast and the rear of the western sector of the ceasefire line. In the Highland War the valley farms battalion under [[per_nmqazf]] held the west coast while the farms' ox-cart trains carried rice all the way to the Marovato front, earning the command the honorary name 'Red River Mouth'. She commanded it from 2028 to 2035 before rising to chief of staff and then Commander-in-Chief of the Red Guards. When the crushing season ends each year, the command holds its annual review on the threshing floors at the river mouth."

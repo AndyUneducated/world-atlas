@@ -1,0 +1,113 @@
+# Armed forces (M229): Free Communes of Ivalo (div_0cazhp). No standing army, no ranks and no decorations: the Ivalo
+# People's Militia is wholly voluntary, about 2,000 active and 15,000 in reserve, with small arms and a few mortars. Its
+# "ladder" is a list of elected posts, each held by vote of the people below it and recallable at any time; the
+# Rotating Coordinator has no power to command. Three bodies under it: the Ivalo militia battalion of the town's
+# workplaces (from 2018), the league of village squads that watches the escarpment and the frozen front (from 2019),
+# and the Faniri Column, formed in 2043 on top of the escarpment from the coastal companies that covered the
+# evacuation. The communes refuse all decorations, so there are no honours; the titles are names people gave.
+forces:
+  - id: mil_vtjzm8
+    state: div_0cazhp
+    type: militia
+    names: {zh: 伊瓦洛人民民兵, en: Ivalo People's Militia, art-x-ranova: "Milisy Vahoakan'i Ivalo"}
+    aliases: {zh: [伊瓦洛人民民兵总会所, 法尼里人民民兵], en: [Faniri People's Militia]}
+    founded: "2017.11"
+    hq: poi_wzwr1t
+    garrisons: [poi_wzwr1t, poi_v7nmyv, poi_6nk49n]
+    strength: 2000
+    commander:
+      title: {zh: 轮值协调员, en: Rotating Coordinator}
+      name: {zh: 哈贾·拉托沃, en: Haja Ratovo}
+    offices:
+      - title: {zh: 指挥员会议记录员, en: Recorder of the Commanders' Meeting}
+        name: {zh: 罗西娜·安德里安贾卡, en: Rosina Andrianjaka}
+    motto: {zh: "谁也不替我们拿枪", en: "No one carries the gun for us"}
+    honours: []
+    ranks:
+      - {zh: 民兵, en: Militia Member}
+      - {zh: 小队指挥员, en: Squad Commander (elected)}
+      - {zh: 排指挥员, en: Platoon Commander (elected)}
+      - {zh: 连指挥员, en: Company Commander (elected)}
+      - {zh: 营指挥员, en: Battalion Commander (elected)}
+      - {zh: 纵队代表, en: Column Delegate (elected)}
+      - {zh: 联队联络人, en: League Liaison (elected)}
+      - {zh: 轮值协调员, en: Rotating Coordinator (elected for one year)}
+    uniform:
+      zh: 没有制服，只有统一的帆布夹克和软檐帽，不佩任何徽章和军衔；左臂系一条红黑对角的布臂章，中央缝一个白环。沿海流亡的民兵在臂章下多系一条蓝布条。
+      en: No uniform as such, only the common canvas jacket and soft brimmed cap, with no badges and no rank; on the left arm a red-and-black diagonal cloth armband with a white ring sewn in the centre. Militia from the exiled coast tie a strip of blue cloth below it.
+      prompt: "a worn canvas work jacket over a checked shirt and a soft brimmed cap, no insignia, a red-and-black diagonal armband with a white ring on the left arm, wooded hills behind"
+    equipment:
+      zh: 约四千支联合共和国时代的旧步枪和自动步枪，几十挺轻机枪，十几门 60 毫米和 81 毫米迫击炮，没有装甲车辆；交通靠自行车和公社的卡车，通讯靠手摇电台和自由公社电台。
+      en: About four thousand old rifles and automatic rifles from the United Republic's stores, a few dozen light machine guns and a dozen or so 60 mm and 81 mm mortars, no armoured vehicles; it moves by bicycle and in the communes' lorries and talks over hand-cranked radios and Free Commune Radio.
+    notes:
+      zh: "伊瓦洛人民民兵 2017 年在东海岸成立，原名法尼里人民民兵，由占领工厂和港口的工人议会和各村社自己组织，联合会改名时随之改名。它没有常备军官，也没有军衔：每一级指挥员都由下面的人选出，可以随时召回，轮值协调员由各连排指挥员会议选出，任期一年，只负责召集会议、调配弹药和安排训练，没有命令权。高原战争期间民兵在西部边界收容两边放下武器的逃兵；2043 年沿海战争中，各连在法尼里港区、船厂和北郊抵抗了约十天，然后掩护约八万居民退上断崖。如今它守着断崖上的冻结战线，纲领派主张把各支民兵整编为统一指挥的纵队，各村社小队和工团联合会至今在全体大会上反对。"
+      en: "The Ivalo People's Militia was founded on the east coast in 2017 as the Faniri People's Militia, organised by the workers' councils that had occupied the factories and the port and by the village communes themselves, and took its present name when the federation was renamed. It has no regular officers and no ranks: every commander is elected by those below and can be recalled at any time, and the Rotating Coordinator, chosen for one year by the meeting of company and platoon commanders, calls the meetings, shares out the ammunition and arranges training, with no power to command. In the Highland War the militia took in deserters from both sides on the western border; in the Coastal War of 2043 its companies held the harbour quarter, the shipyard and the northern suburbs of Faniri for about ten days and then covered some eighty thousand people as they climbed the escarpment. It now watches the frozen front on the escarpment. The Platform wants the militias merged into columns under one command; the village squads and the Federation of Syndicates have voted it down in the general assemblies every time."
+
+  - id: mil_f2326e
+    state: div_0cazhp
+    parent: mil_vtjzm8
+    type: militia
+    names: {zh: 伊瓦洛民兵营, en: Ivalo Militia Battalion}
+    aliases: {zh: [伊瓦洛工人民兵营], en: [Ivalo Workers' Militia Battalion]}
+    founded: "2018.04"
+    hq: poi_wzwr1t
+    garrisons: [poi_wzwr1t, poi_v7nmyv]
+    strength: 800
+    commander:
+      title: {zh: 营指挥员, en: Battalion Commander}
+      name: {zh: 法尼娅·安德里亚马西, en: Fanja Andriamasy}
+    motto: {zh: "下了班就是民兵", en: "After the shift, the militia"}
+    equipment:
+      zh: 四个工人民兵连和一个迫击炮排，自动步枪和十几挺轻机枪，八门 81 毫米迫击炮，林业公社的六辆卡车和一个自行车通讯班。
+      en: Four workers' militia companies and a mortar platoon, with automatic rifles, a dozen or so light machine guns, eight 81 mm mortars, six lorries of the forestry commune and a bicycle signals squad.
+    notes:
+      zh: "伊瓦洛民兵营 2018 年高原战争爆发时由伊瓦洛镇上各工场的工人民兵连组成：锯木厂和木材厂连、农机站工人民兵连、碾米厂连和砖窑连，每个连就是一个工场的工人，排和小队按车间和班组编。营指挥员由各连指挥员选出，[[per_w615tb]] 2033 年至 2044 年连选连任，沿海战争中率全营下断崖掩护撤离；他辞去后，营里改为每两年改选一次，不得连任。民兵每周训练一个晚上，每月在人民民兵射击场打一次实弹，轮到值勤的排上断崖瞭望哨住一周。营里的迫击炮排是全民兵唯一成建制的火力，炮手大多是锯木厂的工人。"
+      en: "The Ivalo Militia Battalion was formed when the Highland War broke out in 2018 from the workers' militia companies of the workplaces in the town of Ivalo: the sawmill and timber yard company, the machinery station workers' militia company, the rice mill company and the brickworks company, each made up of one workplace's workers, with platoons and squads by shop and shift. The commander is elected by the company commanders; [[per_w615tb]] was re-elected from 2033 to 2044 and led the whole battalion down the escarpment to cover the evacuation in the Coastal War. After he stood down the battalion changed to an election every two years with no second term. The militia drills one evening a week and fires live once a month on the People's Militia range, and the platoon on duty spends a week at the escarpment lookout post. Its mortar platoon is the only organised fire support the whole militia has, and most of its gunners work at the sawmill."
+
+  - id: mil_qtva20
+    state: div_0cazhp
+    parent: mil_vtjzm8
+    type: militia
+    names: {zh: 断崖村社民兵联队, en: Escarpment League of Village Militias}
+    aliases: {zh: [村社民兵联队, 断崖民兵联队], en: [League of Village Militias, Escarpment Militia League]}
+    founded: "2019.06"
+    hq: poi_6nk49n
+    zone: [div_fka4hr]
+    colour: "#9E3B2E"
+    garrisons: [poi_6nk49n]
+    strength: 700
+    commander:
+      title: {zh: 联队联络人, en: League Liaison}
+      name: {zh: 托沃·拉纳里韦洛, en: Tovo Ranarivelo}
+    motto: {zh: "每一条小路都有人认得", en: "Someone knows every path"}
+    titles:
+      - {zh: "「山口的人」（2043 年撤上断崖的沿海居民对断崖村社小队的称呼）", en: "\"The people of the pass\" (what the coastal families who climbed the escarpment in 2043 call the village squads)"}
+    equipment:
+      zh: 四十多个村社民兵小队，猎枪、旧步枪和少量自动步枪，几门 60 毫米迫击炮，望远镜、手摇电台和一张手绘的断崖小路图。
+      en: More than forty village militia squads with hunting guns, old rifles and a few automatic rifles, a handful of 60 mm mortars, field glasses, hand-cranked radios and a hand-drawn map of the escarpment paths.
+    notes:
+      zh: "断崖村社民兵联队由断崖上下各村社的民兵小队结成，每个小队就是一个村的志愿者，指挥员由小队队员选出。联队没有指挥部，只有东西两段的联络人和一名全联队的联络人，负责排巡逻、分弹药和在断崖民兵瞭望哨轮值，凡事由各小队指挥员开会商定。2043 年撤离的三天三夜里，西段的小队在断崖公路的山口接应人群，东段的小队领着走不了公路的人从猎人小道爬上台地。此后联队沿断崖脚下的冻结战线日夜巡逻，记下对面人民军的每一次调动；它反对把各村小队编进统一指挥的纵队，主张只在弹药和巡逻上互相协调。"
+      en: "The Escarpment League of Village Militias joins the militia squads of the villages above and below the escarpment, each squad the volunteers of one village with a commander its members elect. The League has no headquarters, only a liaison for each of the eastern and western sections and one for the whole League, who draw up the patrols, share out the ammunition and keep the rota at the escarpment lookout post; everything else is settled at a meeting of squad commanders. In the three days and nights of the 2043 evacuation the western squads held the pass on the escarpment road for the crowds, while the eastern squads led those who could not take the road up the hunters' paths to the terraces. Since then the League has patrolled the frozen front at the foot of the escarpment day and night, logging every movement of the People's Army opposite. It opposes merging the village squads into columns under one command and holds that they should coordinate only ammunition and patrols."
+
+  - id: mil_84at9k
+    state: div_0cazhp
+    parent: mil_vtjzm8
+    type: militia
+    names: {zh: 法尼里纵队, en: Faniri Column}
+    aliases: {zh: [沿海流亡民兵纵队, 法尼里流亡纵队], en: [Coastal Exiles' Militia Column]}
+    founded: "2043"
+    hq: poi_wzwr1t
+    garrisons: [poi_wzwr1t]
+    strength: 500
+    commander:
+      title: {zh: 纵队代表, en: Column Delegate}
+      name: {zh: 哈尼特拉·拉扎菲马埃法, en: Hanitra Razafimahefa}
+    motto: {zh: "我们还欠海一次回去", en: "We still owe the sea a return"}
+    titles:
+      - {zh: "「最后一辆卡车」（难民村对纵队的称呼：撤离时它在最后一辆卡车后面上的山口）", en: "\"The Last Lorry\" (as the refugee villages call it: in the evacuation it came up the pass behind the last lorry)"}
+    equipment:
+      zh: 从海边带上来的步枪和轻机枪，四门 60 毫米迫击炮，船厂工人改装的两辆装甲卡车，一部从港务电台拆下的发射机。
+      en: The rifles and light machine guns carried up from the coast, four 60 mm mortars, two lorries armoured by the shipyard workers and a transmitter taken from the harbour radio station.
+    notes:
+      zh: "法尼里纵队是沿海战争的产物。2043 年掩护撤离的港区工人民兵连、船厂工人民兵连、纺织厂和发电厂的民兵排退上断崖后，在山口的第一个晚上开了一次全体大会，决定不散伙，按西班牙内战时民兵纵队的老办法，以失去的城市命名，并当场选出纵队代表。纵队的成员都是沿海流亡者，住在伊瓦洛的难民村，白天在作坊干活，晚上训练；它的臂章下系着蓝布条，意思是还要回海边去。它名为「纵队」，却和纲领派主张的统一指挥的纵队是两回事：纵队代表照样由全体大会选出，随时可以召回，纵队里的事由每月一次的纵队大会表决。2046 年纵队大会否决了一次夜袭战线的提议，至今没有越过冻结的战线一步。"
+      en: "The Faniri Column was born of the Coastal War. When the harbour workers' militia company, the shipyard workers' militia company and the militia platoons of the textile mills and the power station that had covered the evacuation of 2043 reached the top of the escarpment, they held a general assembly on their first night at the pass, decided not to disband, named themselves after the lost city in the old manner of the militia columns of the Spanish Civil War, and elected a delegate there and then. Its members are all coastal exiles living in the refugee villages of Ivalo, working in the workshops by day and drilling at night; the blue strip below their armbands means that they mean to go back to the sea. The name notwithstanding, it is nothing like the columns under one command that the Platform wants: its delegate is elected by its general assembly and can be recalled at any time, and its business is voted on at a monthly column assembly. In 2046 the assembly voted down a proposal for a night raid across the line, and the column has never set foot beyond the frozen front."

@@ -1,0 +1,712 @@
+# Armed forces (M229): the United States of America (country:US). The real institutions and unit names (the six
+# services, the unified combatant commands, numbered fleets, corps and expeditionary forces, the National Guard and the
+# Guard of the territory it governs here, California) with fictional people only. The mainland has no shapes in the
+# atlas, so forces headquartered there give the country itself as hq; only the California garrison (Joint Task Force
+# California, the Third Fleet, I Marine Expeditionary Force, Coast Guard Pacific Area and the California National Guard)
+# has headquarters, zones and garrisons on the map. Level 1 holds the services and five combatant commands; level 2
+# their component fleets, corps and major commands. Ranks: the Army, Marine Corps, Air Force and Space Force share the
+# ladder on the Armed Forces (general officers up to general); the Navy and the Coast Guard have their own. Pomp low:
+# collective honours only where Congress or the state of California gave them.
+forces:
+  - id: mil_7gsnm5
+    state: "country:US"
+    type: armed_forces
+    names: {zh: 美国武装部队, en: United States Armed Forces}
+    aliases: {zh: [美国军队], en: [US Armed Forces, US military]}
+    founded: "1789.09"
+    hq: "country:US"
+    strength: 1320000
+    commander:
+      title: {zh: 参谋长联席会议主席, en: Chairman of the Joint Chiefs of Staff}
+      name: {zh: 玛丽莲·霍尔库姆, en: Marilyn Holcomb}
+    offices:
+      - title: {zh: 国防部长, en: Secretary of Defense}
+        name: {zh: 维维安·科尔法克斯, en: Vivian Colfax}
+      - title: {zh: 参谋长联席会议副主席, en: Vice Chairman of the Joint Chiefs of Staff}
+        name: {zh: 内森·沃尔科特, en: Nathan Wolcott}
+      - title: {zh: 主席高级士官顾问, en: Senior Enlisted Advisor to the Chairman}
+        name: {zh: 雷吉娜·福斯特, en: Regina Foster}
+    motto: {zh: "为了共同防御", en: "To provide for the common defence"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: First Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: 各军种各穿本军种的常服；在联合司令部任职的军官也穿本军种的军服，左胸上方加一枚银色的国防部识别章，勋表按联合勋章在前、军种勋章在后排列。
+      en: Each service wears its own service dress, and officers on joint staffs keep their own service's uniform with the silver Office of the Secretary of Defense or Joint Chiefs identification badge above the left breast pocket, joint decorations ahead of service ones on the ribbon rack.
+      prompt: "a dark service uniform with shoulder boards and several rows of ribbon bars, a silver joint staff identification badge above the left pocket, a neutral office background"
+    equipment:
+      zh: 核三位一体（洲际导弹、弹道导弹潜艇和战略轰炸机），十一艘核动力航空母舰，约二百九十艘作战舰艇，约五千架作战飞机，遍布全球的海外基地和卫星网络；在拉诺瓦岛没有基地，只在安博哈拉的大使馆派驻武官。
+      en: The nuclear triad of intercontinental missiles, ballistic-missile submarines and strategic bombers; eleven nuclear-powered aircraft carriers, about 290 battle-force ships, some 5,000 combat aircraft, bases around the world and a constellation of military satellites. There is no base on Ranova, only defence attachés at the embassy in Ambohara.
+    notes:
+      zh: "美国武装部队由陆军、海军、海军陆战队、空军、太空军和海岸警卫队六个军种组成，现役约一百三十二万人，没有义务兵役。总统是三军总司令，命令经国防部长下达给各联合作战司令部；参谋长联席会议主席是最高军职，但按法律不指挥部队，只做总统和国防部长的首席军事顾问。现任主席[[per_g4tyck]]是第一位担任此职的女性，此前任印度–太平洋司令部司令。在拉诺瓦岛，美国官方只承认派驻武官，但各方报道说军事顾问、教官和情报人员通过加利福尼亚的基地往来于圣约同盟各国之间。远洋上的[[div_x2z14w]]是美国离拉诺瓦最近的领土，第 3 舰队和第 1 陆战远征军都驻在那里。"
+      en: "The United States Armed Forces are made up of six services, the Army, Navy, Marine Corps, Air Force, Space Force and Coast Guard, with some 1.32 million on active duty and no conscription. The President is commander-in-chief, and orders pass through the Secretary of Defense to the unified combatant commands; the Chairman of the Joint Chiefs of Staff holds the highest military office but by law commands no forces, serving as principal military adviser to the President and the Secretary. The present Chairman, [[per_g4tyck]], is the first woman in the post and came from Indo-Pacific Command. On Ranova the United States officially admits only to defence attachés, but advisers, instructors and intelligence officers are reported to pass between the Covenant League states by way of the bases in California. [[div_x2z14w]], out in the ocean, is the American territory nearest Ranova, and both the Third Fleet and I Marine Expeditionary Force are based there."
+
+  - id: mil_qzvx4r
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: service
+    names: {zh: 美国陆军, en: United States Army}
+    aliases: {zh: [美国陆军部, 美国陆军总部], en: [US Army]}
+    founded: "1775.06"
+    hq: "country:US"
+    strength: 442000
+    commander:
+      title: {zh: 陆军参谋长, en: Chief of Staff of the Army}
+      name: {zh: 托马斯·奥赫达, en: Thomas Ojeda}
+    offices:
+      - title: {zh: 陆军军士长, en: Sergeant Major of the Army}
+        name: {zh: 达里尔·麦考伊, en: Darryl McCoy}
+    motto: {zh: "我们誓死捍卫", en: "This We'll Defend"}
+    uniform:
+      zh: 陆军绿常服：深橄榄绿上衣、浅棕粉色长裤（女军官可穿裙），棕色皮鞋，深绿色贝雷帽或大檐帽；右肩佩曾参战部队的臂章，左肩佩现属部队臂章。
+      en: The Army Green Service Uniform, a dark olive-drab coat over drab "pink" trousers (or a skirt for women), brown leather shoes, a black beret or peaked service cap, the current unit's patch on the left sleeve and the combat patch of a former unit on the right.
+      prompt: "a dark olive-drab Army green service coat with brass buttons, khaki shirt and dark tie, unit patches on both sleeves, rows of ribbon bars, a peaked service cap"
+    equipment:
+      zh: 十个现役师，约二千四百辆主战坦克、四千辆步兵战车和轮式装甲车，「海马斯」火箭炮和远程精确火力导弹，「爱国者」和末段高空区域防御导弹营，约三千架直升机和成群的侦察、攻击无人机。
+      en: Ten active divisions, some 2,400 main battle tanks and 4,000 infantry fighting vehicles and wheeled armoured vehicles, HIMARS launchers and Precision Strike Missiles, Patriot and THAAD battalions, about 3,000 helicopters and swarms of reconnaissance and attack drones.
+    notes:
+      zh: "美国陆军是最大也最老的军种，比合众国本身还早一年成立。它在本土有十个现役师，海外长期驻军于欧洲、朝鲜半岛和太平洋岛屿，另由陆军国民警卫队和陆军预备役补足兵力。陆军参谋长[[per_4mewa1]]是步兵出身，主张把更多经费从坦克转到无人机、远程火力和防空上。陆军在[[div_x2z14w]]只有轮驻的部队和加利福尼亚联合特遣部队的司令部，那里的地面防务主要靠州的国民警卫队。"
+      en: "The United States Army is the largest and oldest of the services, a year older than the republic itself. It keeps ten active divisions at home and standing garrisons in Europe, Korea and the Pacific islands, and is filled out by the Army National Guard and the Army Reserve. Its Chief of Staff, [[per_4mewa1]], an infantryman, wants to move money from tanks to drones, long-range fires and air defence. In [[div_x2z14w]] the Army has only rotating units and the headquarters of Joint Task Force California; the ground defence of the island rests chiefly on the state's National Guard."
+
+  - id: mil_2jwb6n
+    state: "country:US"
+    parent: mil_qzvx4r
+    type: corps
+    names: {zh: 美国陆军第 18 空降军, en: XVIII Airborne Corps}
+    aliases: {zh: [第 18 空降军, 天龙军], en: [Sky Dragons]}
+    founded: "1942.10"
+    hq: "country:US"
+    strength: 88000
+    commander:
+      title: {zh: 第 18 空降军军长, en: "Commanding General, XVIII Airborne Corps"}
+      name: {zh: 科迪·布兰肯希普, en: Cody Blankenship}
+    motto: {zh: "空降！一路到底！", en: "Airborne! All the way!"}
+    titles:
+      - {zh: "天龙（军的绰号）", en: "Sky Dragons (the corps' nickname)"}
+    uniform:
+      zh: 陆军绿常服配栗色贝雷帽和伞兵徽章，靴子是擦亮的跳伞靴，长裤塞进靴筒。
+      en: The Army green service uniform with a maroon beret, parachutist badge and polished jump boots with the trousers bloused into them.
+      prompt: "a dark olive-drab Army green service coat with a maroon beret, silver parachutist wings above the ribbon bars, a dragon shoulder patch"
+    equipment:
+      zh: 第 82 空降师、第 101 空中突击师、第 3 步兵师和第 10 山地师，配属运输直升机旅、炮兵旅和一个远程无人机营，能在十八小时内把一个伞兵旅投送到世界任何地方。
+      en: The 82nd Airborne Division, the 101st Airborne Division (Air Assault), the 3rd Infantry Division and the 10th Mountain Division, with lift helicopter, artillery and long-range drone units attached; it can put a parachute brigade anywhere in the world within eighteen hours.
+    notes:
+      zh: "第 18 空降军是陆军的应急军，四个师随时有一个旅处于待命状态。它是美国对危机的第一支地面回应力量，过去十年里曾两次把待命旅空运到[[div_x2z14w]]，一次是联合演习，一次是在山火季支援救灾。军部要求每个伞兵每季度至少跳伞一次，军长[[per_djzdrx]]本人也不例外。"
+      en: "The XVIII Airborne Corps is the Army's contingency corps; one brigade of its four divisions is always on alert. It is America's first ground answer to a crisis, and twice in the past decade it has flown its ready brigade to [[div_x2z14w]], once for a joint exercise and once to help in a fire season. Corps headquarters requires every paratrooper to jump at least once a quarter, and the commanding general, [[per_djzdrx]], is no exception."
+
+  - id: mil_pqarj0
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: service
+    names: {zh: 美国海军, en: United States Navy}
+    aliases: {zh: [美国海军部队], en: [US Navy]}
+    founded: "1775.10"
+    hq: "country:US"
+    strength: 336000
+    commander:
+      title: {zh: 海军作战部长, en: Chief of Naval Operations}
+      name: {zh: 丹尼尔·柯克帕特里克, en: Daniel Kirkpatrick}
+    offices:
+      - title: {zh: 海军军士长, en: Master Chief Petty Officer of the Navy}
+        name: {zh: 朗尼·德索萨, en: Lonnie DeSousa}
+    motto: {zh: "不为自己，为了国家", en: "Non sibi sed patriae (Not for self but for country)"}
+    ranks:
+      - {zh: 海军少尉, en: Ensign}
+      - {zh: 海军中尉, en: Lieutenant (junior grade)}
+      - {zh: 海军上尉, en: Lieutenant}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander}
+      - {zh: 海军上校, en: Captain}
+      - {zh: 海军少将（下级）, en: Rear Admiral (lower half)}
+      - {zh: 海军少将, en: Rear Admiral}
+      - {zh: 海军中将, en: Vice Admiral}
+      - {zh: 海军上将, en: Admiral}
+    uniform:
+      zh: 海军蓝常服：藏青色双排扣上衣，袖口金色袖章和星徽表示军衔，白色大檐帽、金色鹰锚帽徽；夏季穿白色立领常服，水兵戴白色水手帽。
+      en: Navy service dress blues, a navy-blue double-breasted coat with gold sleeve stripes and a star, a white-topped combination cap with the gold eagle-and-anchor badge; summer whites with a high collar, and white "Dixie cup" hats for sailors.
+      prompt: "a navy-blue double-breasted service dress coat with gold sleeve stripes and a gold star, white combination cap with a gold eagle-and-anchor badge, rows of ribbon bars and gold warfare insignia"
+    equipment:
+      zh: 十一艘核动力航空母舰，约九十艘巡洋舰和驱逐舰，五十艘攻击核潜艇和十二艘「哥伦比亚」级弹道导弹潜艇，九艘两栖攻击舰，约二千五百架舰载和岸基飞机，以及越来越多的无人水面艇和无人潜航器。
+      en: Eleven nuclear-powered carriers, about 90 cruisers and destroyers, 50 nuclear attack submarines and twelve Columbia-class ballistic-missile submarines, nine big-deck amphibious ships, some 2,500 ship- and shore-based aircraft and a growing fleet of unmanned surface and undersea craft.
+    notes:
+      zh: "美国海军负责训练和装备舰队，作战指挥则归各联合作战司令部：太平洋舰队及其第 3、第 7 舰队归印度–太平洋司令部，大西洋舰队负责大西洋和本土东海岸。造船是海军最头疼的事，新舰交付平均晚两年，海军作战部长[[per_9aafp4]]把延长现有舰艇寿命和扩建[[div_3mdaee]]的海军造船厂列为首要任务。海军在加利福尼亚的母港是美国在太平洋中部最大的海军基地。"
+      en: "The United States Navy trains and equips the fleets, while operational command lies with the combatant commands: the Pacific Fleet and its Third and Seventh Fleets answer to Indo-Pacific Command, and the Atlantic Fleet holds the Atlantic and the East Coast. Shipbuilding is its chief headache, new ships arriving two years late on average, and the Chief of Naval Operations, [[per_9aafp4]], has made extending the life of existing ships and enlarging the naval shipyard at [[div_3mdaee]] his first priorities. The Navy's home port in California is the largest American naval base in the central Pacific."
+
+  - id: mil_rvzf3c
+    state: "country:US"
+    parent: mil_pqarj0
+    type: fleet
+    names: {zh: 美国大西洋舰队, en: United States Atlantic Fleet}
+    aliases: {zh: [大西洋舰队, 美国舰队司令部], en: [Atlantic Fleet, US Fleet Forces Command]}
+    founded: "1906.01"
+    hq: "country:US"
+    strength: 124000
+    commander:
+      title: {zh: 大西洋舰队司令, en: "Commander, US Atlantic Fleet"}
+      name: {zh: 娜奥米·惠勒, en: Naomi Wheeler}
+    motto: {zh: "守住大西洋的门", en: "Keep the Atlantic door"}
+    equipment:
+      zh: 五艘航空母舰，第 2 舰队的四个航母打击群和两个两栖戒备群，第 2 驱逐舰中队等五个驱逐舰中队，东海岸的攻击潜艇和全部弹道导弹潜艇的大西洋一半。
+      en: Five carriers; the Second Fleet's four carrier strike groups and two amphibious ready groups; five destroyer squadrons including Destroyer Squadron 2; the East Coast attack submarines and the Atlantic half of the ballistic-missile submarines.
+    notes:
+      zh: "大西洋舰队管辖本土东海岸和整个大西洋的海军部队，也负责为全海军训练和认证即将部署的舰艇，2040 年代由舰队司令部改回这个老名字。司令部在弗吉尼亚州诺福克，参谋长联席会议主席[[per_g4tyck]]就是从这支舰队的第 2 驱逐舰中队起步的。舰队司令[[per_b7xsea]]要求每艘舰出港前都做一次全舰断网演练。"
+      en: "The Atlantic Fleet commands the naval forces of the East Coast and the whole Atlantic and trains and certifies ships for deployment for the entire Navy; in the 2040s it went back to this old name from Fleet Forces Command. Its headquarters is at Norfolk, Virginia, and the Chairman of the Joint Chiefs, [[per_g4tyck]], began her career in its Destroyer Squadron 2. Its commander, [[per_b7xsea]], requires every ship to rehearse a total loss of networks before leaving port."
+
+  - id: mil_kwct6c
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: service
+    names: {zh: 美国海军陆战队, en: United States Marine Corps}
+    aliases: {zh: [美国陆战队], en: [US Marine Corps, US Marines]}
+    founded: "1775.11"
+    hq: "country:US"
+    strength: 171000
+    commander:
+      title: {zh: 海军陆战队司令, en: Commandant of the Marine Corps}
+      name: {zh: 德韦恩·皮尔斯, en: Dwayne Pierce}
+    offices:
+      - title: {zh: 海军陆战队军士长, en: Sergeant Major of the Marine Corps}
+        name: {zh: 布雷特·科瓦奇, en: Brett Kovach}
+    motto: {zh: "永远忠诚", en: "Semper Fidelis (Always faithful)"}
+    uniform:
+      zh: 橄榄绿常服（「阿尔法」服）配卡其色衬衫和领带，大檐帽和领口上是鹰、地球和锚的陆战队徽；礼服是著名的深蓝上衣、红边浅蓝长裤和白色大檐帽。
+      en: The olive-green Service "A" uniform with khaki shirt and tie and the eagle, globe and anchor on the cap and collar; for ceremony, the famous dress blues, a midnight-blue coat, sky-blue trousers with a red stripe and a white frame cap.
+      prompt: "an olive-green Marine Corps service coat with khaki shirt and tie, bronze eagle-globe-and-anchor collar emblems, a white-topped frame cap, rows of ribbon bars"
+    equipment:
+      zh: 三个陆战远征军，九个步兵团改编的濒海团和远征部队，「海军打击导弹」岸基反舰导弹，两栖战车，F-35B 和 F-35C 战斗机，MV-22 倾转旋翼机，没有主战坦克。
+      en: Three Marine Expeditionary Forces, its infantry regiments recast as littoral regiments and expeditionary units, shore-based Naval Strike Missiles, amphibious combat vehicles, F-35B and F-35C fighters and MV-22 tiltrotors; it no longer has tanks.
+    notes:
+      zh: "海军陆战队隶属海军部，是美国的远征部队，随海军舰艇在海上前沿部署。它在 2020 年代交出全部坦克，改编成能在小岛之间机动、用岸基导弹封锁海峡的濒海部队，这种岛链战法在[[div_x2z14w]]外海的离岸群岛上演练得最多。陆战队司令[[per_4e0qza]]是第一位从濒海团团长升上来的司令。"
+      en: "The Marine Corps, part of the Department of the Navy, is America's expeditionary force, forward-deployed at sea with the Navy's ships. In the 2020s it gave up all its tanks and recast itself as a littoral force that moves between small islands and closes straits with shore-based missiles, a way of fighting rehearsed most often on the offshore islands of [[div_x2z14w]]. Its Commandant, [[per_4e0qza]], is the first to rise from command of a littoral regiment."
+
+  - id: mil_naantp
+    state: "country:US"
+    parent: mil_kwct6c
+    type: corps
+    names: {zh: 第 1 陆战远征军, en: I Marine Expeditionary Force}
+    aliases: {zh: [美国海军陆战队第 1 远征军], en: [I MEF, First Marine Expeditionary Force]}
+    founded: "1969.11"
+    hq: div_j1wv5r
+    strength: 47000
+    commander:
+      title: {zh: 第 1 陆战远征军司令, en: "Commanding General, I Marine Expeditionary Force"}
+      name: {zh: 拉斐尔·桑多瓦尔, en: Rafael Sandoval}
+    motto: {zh: "先到者", en: "First to fight"}
+    equipment:
+      zh: 第 1 陆战师、第 3 陆战航空联队和第 1 陆战后勤大队，两个濒海团，「海军打击导弹」岸基发射车，F-35 和 MV-22 中队，以及每年两次随第 3 舰队两栖戒备群出海的远征分队。
+      en: The 1st Marine Division, 3rd Marine Aircraft Wing and 1st Marine Logistics Group, two littoral regiments, Naval Strike Missile launchers, F-35 and MV-22 squadrons and the expeditionary units that sail twice a year with the Third Fleet's amphibious ready groups.
+    notes:
+      zh: "第 1 陆战远征军的营地在[[div_3mdaee]]的[[div_j1wv5r]]，从海边沙滩一直延伸到山谷里的靶场，是美国在太平洋中部最大的陆战队基地。营地与州移民与海关执法局的后山无人机巡逻基地只隔一道山梁，两边的无人机曾两次在空中险些相撞，此后双方约定了分区空域。远征军司令[[per_hw0hj6]]就生在这个市的边界线区，他的父亲在海军造船厂当焊工。远征军的濒海团每年在离岸群岛的空壳岛上搞一次「跳岛」演习，岛上的庄园主每次都要求军方赔偿惊扰他的马。"
+      en: "I Marine Expeditionary Force has its camp in [[div_j1wv5r]] of [[div_3mdaee]], stretching from the beaches up to ranges in the valleys, the largest Marine base in the central Pacific. Only a ridge separates it from State Immigration and Customs Enforcement's Backcountry drone patrol base; drones from the two nearly collided twice before they agreed to divide the airspace. Its commanding general, [[per_hw0hj6]], was born in the city's Borderline District, where his father welded at the naval shipyard. Each year the littoral regiments hold an island-hopping exercise on Shell Island in the offshore archipelago, and each year the estate owner there demands compensation for frightening his horses."
+
+  - id: mil_02420s
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: service
+    names: {zh: 美国空军, en: United States Air Force}
+    aliases: {zh: [美国空军部队], en: [US Air Force, USAF]}
+    founded: "1947.09"
+    hq: "country:US"
+    strength: 321000
+    commander:
+      title: {zh: 空军参谋长, en: Chief of Staff of the Air Force}
+      name: {zh: 凯瑟琳·梁, en: Katherine Leung}
+    motto: {zh: "志存高远：飞行、战斗、胜利", en: "Aim high: fly, fight, win"}
+    uniform:
+      zh: 空军蓝常服：蓝灰色单排扣上衣，银色军衔和「U.S.」领章，浅蓝衬衫，左胸上方是飞行或专业资格章，蓝色大檐帽或船形帽。
+      en: Air Force service dress, a blue-grey single-breasted coat with silver rank and "U.S." collar insignia, a light-blue shirt, aeronautical or specialty badges above the left pocket and a blue peaked cap or flight cap.
+      prompt: "a blue-grey Air Force service dress coat with silver rank insignia and silver pilot wings above the ribbon bars, a light blue shirt and dark blue tie, a blue peaked cap"
+    equipment:
+      zh: 约四千八百架飞机：F-35A、F-15EX 和第六代战斗机的首批中队，B-21 和 B-52 轰炸机，KC-46 加油机，C-17 运输机，四百枚「哨兵」洲际导弹，以及跟随有人战斗机作战的「协同作战飞机」无人僚机。
+      en: Some 4,800 aircraft, among them F-35As, F-15EXs and the first squadrons of the sixth-generation fighter, B-21 and B-52 bombers, KC-46 tankers and C-17 transports; 400 Sentinel intercontinental missiles; and the Collaborative Combat Aircraft, unmanned wingmen that fly with the fighters.
+    notes:
+      zh: "美国空军是最年轻的老军种，1947 年从陆军航空兵独立出来，2019 年又把太空部队分了出去。空军在[[div_x2z14w]]没有常驻的作战联队，只在萨克拉钱托国际机场与州空军国民警卫队共用一块停机坪，轮驻的战斗机和加油机从那里飞往太平洋中部。空军参谋长[[per_w37gcd]]是第一位华裔空军参谋长，她主张无人僚机要比有人战斗机多三倍。"
+      en: "The Air Force is the youngest of the old services, made independent from the Army Air Forces in 1947, and in 2019 it handed its space forces to a service of their own. It has no permanent combat wing in [[div_x2z14w]], only an apron shared with the state's Air National Guard at Sacramoney International Airport, from which rotating fighters and tankers fly out over the central Pacific. Its Chief of Staff, [[per_w37gcd]], the first Chinese American in the post, wants three unmanned wingmen for every crewed fighter."
+
+  - id: mil_h4db0a
+    state: "country:US"
+    parent: mil_02420s
+    type: air_command
+    names: {zh: 美国空军空中作战司令部, en: Air Combat Command}
+    aliases: {zh: [空中作战司令部], en: [ACC, USAF Air Combat Command]}
+    founded: "1992.06"
+    hq: "country:US"
+    strength: 156000
+    commander:
+      title: {zh: 空中作战司令部司令, en: "Commander, Air Combat Command"}
+      name: {zh: 布伦特·哈洛韦尔, en: Brent Hallowell}
+    motto: {zh: "随时可战", en: "Ready to fight"}
+    equipment:
+      zh: 本土的战斗机、攻击机、侦察机、预警机和电子战飞机，约一千三百架，加上全部「协同作战飞机」无人僚机中队和三个靶机与假想敌中队。
+      en: The fighter, attack, reconnaissance, early-warning and electronic-warfare aircraft based in the continental United States, some 1,300 in all, with every Collaborative Combat Aircraft squadron and three aggressor and target squadrons.
+    notes:
+      zh: "空中作战司令部在弗吉尼亚州兰利，是空军最大的主要司令部，为各联合作战司令部训练和提供战斗机部队。无人僚机在这里成建制服役，每个有人战斗机中队配一个无人机中队，飞行员要在模拟器里同时指挥四架无人机才算合格。司令[[per_qds7xc]]是试飞员出身，至今每月飞一次。"
+      en: "Air Combat Command, at Langley in Virginia, is the Air Force's largest major command and trains and provides fighter forces to the combatant commands. Unmanned wingmen serve here as whole units, a drone squadron paired with each crewed fighter squadron, and a pilot qualifies only after directing four drones at once in the simulator. Its commander, [[per_qds7xc]], a former test pilot, still flies once a month."
+
+  - id: mil_3m5jp2
+    state: "country:US"
+    parent: mil_02420s
+    type: air_command
+    names: {zh: 美国空军空军机动司令部, en: Air Mobility Command}
+    aliases: {zh: [空军机动司令部, 空中机动司令部], en: [AMC, USAF Air Mobility Command]}
+    founded: "1992.06"
+    hq: "country:US"
+    strength: 107000
+    commander:
+      title: {zh: 空军机动司令部司令, en: "Commander, Air Mobility Command"}
+      name: {zh: 特蕾莎·阿奎诺, en: Teresa Aquino}
+    motto: {zh: "全球到达", en: "Global reach"}
+    equipment:
+      zh: 约二百二十架 C-17 和 C-5 运输机，四百架 KC-46 和 KC-135 加油机，第 12 空运联队等十几个空运和加油联队，以及总统专机所属的第 89 空运联队。
+      en: About 220 C-17 and C-5 transports and 400 KC-46 and KC-135 tankers in a dozen airlift and air refuelling wings, among them the 12th Airlift Wing, and the 89th Airlift Wing that flies the President.
+    notes:
+      zh: "空军机动司令部在伊利诺伊州斯科特空军基地，负责全球空运、空中加油和伤员后送，也是运输司令部的空军组成部分。国防部长[[per_zpe39v]]在这里起家，当过第 12 空运联队第 4 空运中队的中队长和司令部的作战计划处处长。每年山火季，司令部都要从本土向[[div_x2z14w]]空运灭火设备和国民警卫队的增援人员，这条航线被机组叫作「烟囱航线」。司令[[per_7703va]]是加油机飞行员出身。"
+      en: "Air Mobility Command, at Scott Air Force Base in Illinois, runs worldwide airlift, air refuelling and aeromedical evacuation and is the Air Force component of Transportation Command. The Secretary of Defense, [[per_zpe39v]], made her career here, commanding the 4th Airlift Squadron of the 12th Airlift Wing and heading the command's operational planning. Every fire season the command flies firefighting equipment and Guard reinforcements from the mainland to [[div_x2z14w]], a route crews call the chimney run. Its commander, [[per_7703va]], began as a tanker pilot."
+
+  - id: mil_xfvdg3
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: service
+    names: {zh: 美国太空军, en: United States Space Force}
+    aliases: {zh: [美国太空部队], en: [US Space Force, USSF]}
+    founded: "2019.12"
+    hq: "country:US"
+    strength: 10400
+    commander:
+      title: {zh: 太空作战部长, en: Chief of Space Operations}
+      name: {zh: 普丽娅·拉马纳坦, en: Priya Ramanathan}
+    motto: {zh: "永远在上", en: "Semper Supra (Always above)"}
+    uniform:
+      zh: 深藏青色常服，上衣在左侧斜排六颗银扣，象征太空军是第六个军种；银色三角形「德尔塔」徽章，深灰色长裤，无檐帽。
+      en: A dark navy service coat fastened by six silver buttons in a line down the left side, for the sixth service, with the silver delta badge, charcoal trousers and no peaked cap.
+      prompt: "a dark navy service coat with an asymmetric row of six silver buttons down the left side, a silver delta badge on the chest, silver rank insignia on the shoulders, rows of ribbon bars"
+    equipment:
+      zh: 全球定位系统和导弹预警卫星星座，军用通信卫星，太空监视雷达和望远镜网，两个发射场，以及在轨机动「检查」卫星。
+      en: The GPS and missile-warning satellite constellations, military communications satellites, the network of space-surveillance radars and telescopes, two launch ranges and manoeuvring inspector satellites in orbit.
+    notes:
+      zh: "太空军隶属空军部，只有一万多人，是最小的军种，却管着全军赖以导航、通信和预警的卫星。太空军人称「护卫者」，没有飞行员，主力是卫星操作员、轨道分析员和网络防护员。太空作战部长[[per_8zat61]]是轨道力学博士，她在国会作证时说过：「下一场战争的第一枪很可能打在一颗没人看得见的卫星上。」"
+      en: "The Space Force, part of the Department of the Air Force, is the smallest service at just over ten thousand people, yet it runs the satellites on which the whole military depends for navigation, communication and warning. Its members are called Guardians; it has no pilots, and its core is satellite operators, orbital analysts and cyber defenders. The Chief of Space Operations, [[per_8zat61]], holds a doctorate in orbital mechanics and once told Congress that the first shot of the next war would probably be fired at a satellite no one can see."
+
+  - id: mil_rdhrgz
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: coast_guard
+    names: {zh: 美国海岸警卫队, en: United States Coast Guard}
+    aliases: {zh: [美国海岸防卫队], en: [US Coast Guard, USCG]}
+    founded: "1915.01"
+    hq: "country:US"
+    strength: 43000
+    commander:
+      title: {zh: 海岸警卫队司令, en: Commandant of the Coast Guard}
+      name: {zh: 肖恩·马洪尼, en: Sean Mahoney}
+    motto: {zh: "时刻准备", en: "Semper Paratus (Always ready)"}
+    ranks:
+      - {zh: 海岸警卫队少尉, en: Ensign}
+      - {zh: 海岸警卫队中尉, en: Lieutenant (junior grade)}
+      - {zh: 海岸警卫队上尉, en: Lieutenant}
+      - {zh: 海岸警卫队少校, en: Lieutenant Commander}
+      - {zh: 海岸警卫队中校, en: Commander}
+      - {zh: 海岸警卫队上校, en: Captain}
+      - {zh: 海岸警卫队少将（下级）, en: Rear Admiral (lower half)}
+      - {zh: 海岸警卫队少将, en: Rear Admiral}
+      - {zh: 海岸警卫队中将, en: Vice Admiral}
+      - {zh: 海岸警卫队上将, en: Admiral}
+    uniform:
+      zh: 海岸警卫队蓝常服：比海军浅一号的蓝色单排扣上衣，袖口金色袖章上方是海岸警卫队盾徽而不是星，大檐帽上的帽徽多一面盾；工作时穿深蓝色作业服。
+      en: Coast Guard service dress blue, a single-breasted coat a shade lighter than the Navy's, with the Coast Guard shield instead of a star above the gold sleeve stripes and a shield on the cap badge; the working uniform is dark blue.
+      prompt: "a medium-blue single-breasted Coast Guard service coat with gold sleeve stripes topped by a gold shield, white combination cap with a shield badge, rows of ribbon bars"
+    equipment:
+      zh: 约二百五十艘巡逻舰艇（国家安全级和近海巡逻舰、快速反应艇），三艘破冰船，约二百架直升机和固定翼巡逻机，遍布海岸的小艇站。
+      en: Some 250 cutters, among them National Security, Offshore Patrol and Fast Response cutters, three polar icebreakers, about 200 helicopters and fixed-wing patrol aircraft and small-boat stations along every coast.
+    notes:
+      zh: "海岸警卫队平时归国土安全部，战时可由总统交给海军指挥，同时是军种和执法机构，负责海上搜救、缉毒、渔业执法和港口安全。它在[[div_x2z14w]]的工作最难做：遣返船进出港要它护航，偷渡的小船要它拦截，落水的人又要它救，有的船员一天里三种任务都做过。海岸警卫队司令[[per_746v62]]说，警卫队的口号不是「时刻准备抓人」，而是「时刻准备」。"
+      en: "The Coast Guard belongs in peacetime to the Department of Homeland Security and in war may be placed by the President under the Navy; it is both a military service and a law-enforcement agency, responsible for search and rescue, drug interdiction, fisheries enforcement and port security. Its work in [[div_x2z14w]] is the hardest: it escorts the deportation ships in and out of port, stops the small boats of people crossing, and pulls people out of the water, and some crews have done all three in a single day. The Commandant, [[per_746v62]], likes to say the motto is 'Always ready', not 'Always ready to arrest'."
+
+  - id: mil_w8g5qt
+    state: "country:US"
+    parent: mil_rdhrgz
+    type: command
+    names: {zh: 美国海岸警卫队太平洋区, en: Coast Guard Pacific Area}
+    aliases: {zh: [海岸警卫队太平洋区, 太平洋区司令部], en: [PACAREA, US Coast Guard Pacific Area]}
+    founded: "1972.12"
+    hq: div_9tazhz
+    garrisons: [poi_ymaqdb]
+    strength: 16500
+    commander:
+      title: {zh: 太平洋区司令, en: "Commander, Coast Guard Pacific Area"}
+      name: {zh: 格蕾丝·黄, en: Grace Wong}
+    motto: {zh: "从湾口到赤道", en: "From the Bay mouth to the equator"}
+    equipment:
+      zh: 六艘国家安全级巡逻舰，十二艘近海巡逻舰，二十多艘快速反应艇，贝叶斯国际机场上的航空站（直升机和 HC-130 巡逻机），以及湾区和南海岸的小艇站。
+      en: Six National Security cutters, twelve Offshore Patrol cutters, more than twenty Fast Response cutters, the air station at Bayesian International Airport with its helicopters and HC-130 patrol aircraft, and the small-boat stations of the Bay and the south coast.
+    notes:
+      zh: "太平洋区负责从[[div_x2z14w]]到太平洋西部的全部海岸警卫队任务，司令部设在湾区东岸的[[div_9tazhz]]，在[[poi_ymaqdb]]的跑道尽头还有一座航空站。它的巡逻舰常年往返于加州和拉诺瓦之间的航道，截查走私船，也护送去努西拉的油轮。航空站的直升机每年要从雾礁群岛救下几十个被困的游艇客，其中不少是来看机器人出租车「空转」的游客。司令[[per_j4ntmc]]是土生土长的湾区人。"
+      en: "Pacific Area runs every Coast Guard mission from [[div_x2z14w]] to the western Pacific. Its headquarters is in [[div_9tazhz]] on the east shore of the Bay, with an air station at the end of the runway of [[poi_ymaqdb]]. Its cutters ply the sea lanes between California and Ranova all year, stopping smugglers and escorting tankers bound for Nusira. Each year the air station's helicopters lift dozens of stranded yachtsmen off the Fog Rocks, many of them tourists who came to watch the robotaxis idle. Its commander, [[per_j4ntmc]], was born and raised in the Bay."
+
+  - id: mil_gyqjwc
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: command
+    names: {zh: 美国印度–太平洋司令部, en: United States Indo-Pacific Command}
+    aliases: {zh: [印度–太平洋司令部, 印太司令部], en: [Indo-Pacific Command, INDOPACOM]}
+    founded: "1947.01"
+    hq: "country:US"
+    strength: 380000
+    commander:
+      title: {zh: 印度–太平洋司令部司令, en: "Commander, US Indo-Pacific Command"}
+      name: {zh: 罗伯特·田中, en: Robert Tanaka}
+    motto: {zh: "自由开放的太平洋", en: "A free and open Pacific"}
+    equipment:
+      zh: 太平洋舰队（第 3、第 7 舰队），太平洋空军，陆军太平洋司令部，太平洋陆战队，加利福尼亚联合特遣部队，约二百艘舰艇、一千一百架飞机。
+      en: The Pacific Fleet with the Third and Seventh Fleets, Pacific Air Forces, US Army Pacific, Marine Forces Pacific and Joint Task Force California; some 200 ships and 1,100 aircraft.
+    notes:
+      zh: "印度–太平洋司令部是最大的联合作战司令部，负责从美洲西岸到印度洋的地区，包括拉诺瓦岛和[[div_x2z14w]]。它与中国的竞争被称为「岛上的冷战」：两国都不在拉诺瓦驻军，美国在安博哈拉、努西拉和米拉卡只有武官处，却通过舰队访问、联合演习邀请和留学名额培养岛上的军官。前任司令[[per_g4tyck]]主张与中国海军保持危机沟通热线，现任司令[[per_1r91yq]]延续了这条热线，每季度和对方的舰队司令通一次话。"
+      en: "Indo-Pacific Command is the largest of the combatant commands, covering the region from the west coast of the Americas to the Indian Ocean, Ranova and [[div_x2z14w]] among it. Its rivalry with China is called the cold war on the island: neither country keeps troops on Ranova, and the United States has only attaché offices in Ambohara, Nusira and Miraka, yet it cultivates the island's officers through fleet visits, invitations to joint exercises and places at American staff colleges. The previous commander, [[per_g4tyck]], argued for a crisis hotline with the Chinese navy; the present commander, [[per_1r91yq]], has kept it and speaks with his opposite number once a quarter."
+
+  - id: mil_krw0cs
+    state: "country:US"
+    parent: mil_gyqjwc
+    type: fleet
+    names: {zh: 美国太平洋舰队, en: United States Pacific Fleet}
+    aliases: {zh: [太平洋舰队], en: [Pacific Fleet, PACFLT]}
+    founded: "1907.04"
+    hq: "country:US"
+    strength: 148000
+    commander:
+      title: {zh: 太平洋舰队司令, en: "Commander, US Pacific Fleet"}
+      name: {zh: 斯蒂芬·范德林登, en: Stephen VanderLinden}
+    motto: {zh: "太平洋上，随叫随到", en: "On call across the Pacific"}
+    equipment:
+      zh: 六艘航空母舰，第 15 驱逐舰中队等七个驱逐舰中队，约三十艘攻击潜艇，太平洋海上巡逻机联队，以及第 3、第 7 舰队的全部作战舰艇。
+      en: Six carriers, seven destroyer squadrons including Destroyer Squadron 15, some thirty attack submarines, the Pacific maritime patrol wings and all the combat ships of the Third and Seventh Fleets.
+    notes:
+      zh: "太平洋舰队是世界上最大的舰队，是印度–太平洋司令部的海军组成部分，第 3、第 7 两个舰队的舰艇都归它训练、维修和补给。司令部仍在珍珠港，但舰艇维修越来越多地转到[[div_3mdaee]]的海军造船厂，那里离拉诺瓦的航程比本土近一半。舰队司令[[per_h1kq4n]]是潜艇兵出身，他给舰队定的规矩是：任何一艘舰离开母港，都要能在四十八小时内赶到拉诺瓦外海。"
+      en: "The Pacific Fleet, the largest fleet in the world, is the naval component of Indo-Pacific Command and trains, repairs and supplies the ships of both the Third and Seventh Fleets. Its headquarters remains at Pearl Harbor, but more and more of its ship repair has moved to the naval shipyard at [[div_3mdaee]], half as far from Ranova as the mainland. Its commander, [[per_h1kq4n]], a submariner, has made it a rule that any ship away from home port must be able to reach the waters off Ranova within 48 hours."
+
+  - id: mil_8tw47h
+    state: "country:US"
+    parent: mil_gyqjwc
+    type: fleet
+    names: {zh: 美国第 3 舰队, en: United States Third Fleet}
+    aliases: {zh: [第 3 舰队], en: [Third Fleet, US 3rd Fleet]}
+    founded: "1943.03"
+    hq: div_3mdaee
+    zone: [div_943qb5]
+    colour: "#2F5D8C"
+    garrisons: [poi_5zfgr1]
+    strength: 62000
+    commander:
+      title: {zh: 第 3 舰队司令, en: "Commander, US Third Fleet"}
+      name: {zh: 特拉维斯·耶茨, en: Travis Yates}
+    motto: {zh: "离岛之前，先过我们", en: "To reach the islands, pass us first"}
+    equipment:
+      zh: 两个航母打击群、一个两栖戒备群和第 1 陆战远征军的远征分队，五个驱逐舰中队，海上巡逻机中队，以及在离岸群岛外海巡逻的无人水面艇中队。
+      en: Two carrier strike groups, an amphibious ready group with an expeditionary unit of I Marine Expeditionary Force, five destroyer squadrons, maritime patrol squadrons and an unmanned surface vessel squadron patrolling off the offshore islands.
+    notes:
+      zh: "第 3 舰队负责太平洋东部和中部，母港在[[div_3mdaee]]的海湾里，军舰和州移民与海关执法局的巡逻艇共用一道沙嘴后面的水面，遣返船码头旁边就停着驱逐舰。它的防区包括[[div_943qb5]]：这些岛上住着几位亿万富翁，地堡岛上的末日避难城据说比舰队司令部还坚固。舰队每年在空壳岛外海举行一次两栖演习，也负责把舰艇轮换送往第 7 舰队。司令[[per_db4vrs]]曾说，他手下最难对付的不是假想敌，而是向国会投诉军舰挡住海景的岛主。"
+      en: "The Third Fleet covers the eastern and central Pacific from its home port in the bay of [[div_3mdaee]], where warships share the water behind a sandspit with the patrol boats of State Immigration and Customs Enforcement, and destroyers lie beside the deportation-ship pier. Its zone includes [[div_943qb5]], islands home to a few billionaires; the doomsday refuge on Bunker Island is said to be stronger than fleet headquarters. The fleet holds an amphibious exercise off Shell Island every year and rotates ships forward to the Seventh Fleet. Its commander, [[per_db4vrs]], has said his hardest opponents are not the exercise enemy but island owners who complain to Congress that his ships spoil their sea view."
+
+  - id: mil_5kmbgf
+    state: "country:US"
+    parent: mil_gyqjwc
+    type: fleet
+    names: {zh: 美国第 7 舰队, en: United States Seventh Fleet}
+    aliases: {zh: [第 7 舰队], en: [Seventh Fleet, US 7th Fleet]}
+    founded: "1943.03"
+    hq: "country:US"
+    strength: 27000
+    commander:
+      title: {zh: 第 7 舰队司令, en: "Commander, US Seventh Fleet"}
+      name: {zh: 苏珊娜·白, en: Susanna Paek}
+    motto: {zh: "和平的待命力量", en: "Ready power for peace"}
+    equipment:
+      zh: 前沿部署的航母打击群（第 5 航母打击群），一个两栖戒备群，约五十艘舰艇和一百五十架飞机，旗舰是一艘指挥舰。
+      en: The forward-deployed carrier strike group (Carrier Strike Group 5), an amphibious ready group, some fifty ships and 150 aircraft, with a command ship as flagship.
+    notes:
+      zh: "第 7 舰队是美国最大的前沿部署舰队，母港在日本横须贺，负责太平洋西部和印度洋，也负责拉诺瓦周围的海域。舰队定期访问[[div_mj41d0]]和[[div_38z2mg]]的港口，访问期间舰上的军乐队在码头上演奏，岛上的报纸把舰队开放日的排队人数当作美国影响力的指标。参谋长联席会议主席[[per_g4tyck]]曾任舰队司令；现任司令[[per_vpah4y]]是第一位韩裔舰队司令。"
+      en: "The Seventh Fleet is America's largest forward-deployed fleet, home-ported at Yokosuka in Japan and responsible for the western Pacific and Indian Ocean, including the waters around Ranova. It calls regularly at the ports of [[div_mj41d0]] and [[div_38z2mg]], where its band plays on the quay and the island's papers treat the queues for open-ship days as a gauge of American influence. The Chairman of the Joint Chiefs, [[per_g4tyck]], once commanded it; its present commander, [[per_vpah4y]], is the first Korean American to lead it."
+
+  - id: mil_gtxvde
+    state: "country:US"
+    parent: mil_gyqjwc
+    type: command
+    names: {zh: 加利福尼亚联合特遣部队, en: Joint Task Force California}
+    aliases: {zh: [加州联合特遣部队], en: [JTF California, JTF-CA]}
+    founded: "2019.04"
+    hq: div_91r9b3
+    zone: [div_91r9b3, div_w1vh1a, div_35n7cb, div_dwdr6m, div_3mdaee, div_jysn35, div_7zxffd, div_03k9fc, div_jmxc1m, div_r7wm1v, div_xrad3x, div_9tem3t, div_6shwy9, div_v78vjn, div_57c6nv, div_aq1ydw, div_dyj07f]
+    colour: "#5E7A4A"
+    strength: 14000
+    commander:
+      title: {zh: 加利福尼亚联合特遣部队司令, en: "Commander, Joint Task Force California"}
+      name: {zh: 卡门·瓦尔迪维亚, en: Carmen Valdivia}
+    motto: {zh: "灭火，也守岛", en: "Fight the fires, hold the island"}
+    equipment:
+      zh: 一个轮驻的陆军步兵旅战斗队，一个「爱国者」防空营和一个末段高空区域防御导弹连，海岸反舰导弹连，以及在灾害时可以统一调度的各军种工兵、运输和医疗分队。
+      en: A rotating Army infantry brigade combat team, a Patriot air-defence battalion and a THAAD battery, a coastal anti-ship missile battery, and the engineer, transport and medical detachments of every service it can take under one command in a disaster.
+    notes:
+      zh: "加利福尼亚联合特遣部队 2019 年成立，负责[[div_x2z14w]]的陆地防务、防空和联邦部队的救灾支援，司令部设在首府[[div_91r9b3]]，平时向印度–太平洋司令部报告。特遣部队的兵力不多，岛上的地面防务主要靠加利福尼亚国民警卫队，两者每年山火季共用一个指挥所。法律禁止联邦军队在州内执法，特遣部队因此从不参与州移民与海关执法局的拘押和遣返，这一点司令[[per_1fwwm5]]和州军务长[[per_xc3kyg]]的看法一致。特遣部队的军官说，他们在这里打的仗只有一种：每年八月到十一月的山火。"
+      en: "Joint Task Force California was formed in 2019 and is responsible for [[div_x2z14w]]'s land defence, air defence and federal disaster support; its headquarters is in the capital, [[div_91r9b3]], and in peacetime it reports to Indo-Pacific Command. It has few troops of its own, and the island's ground defence rests chiefly on the California National Guard, with which it shares a command post every fire season. Federal law bars federal troops from law enforcement in the state, so the task force takes no part in State Immigration and Customs Enforcement's detentions and deportations, a point on which its commander, [[per_1fwwm5]], and the Adjutant General, [[per_xc3kyg]], agree. Its officers say they fight only one war here: the wildfires from August to November."
+
+  - id: mil_s3spaa
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: command
+    names: {zh: 美国北方司令部, en: United States Northern Command}
+    aliases: {zh: [美国北方司令部部队], en: [US Northern Command, NORTHCOM]}
+    founded: "2002.10"
+    hq: "country:US"
+    strength: 3200
+    commander:
+      title: {zh: 北方司令部司令, en: "Commander, US Northern Command"}
+      name: {zh: 丽贝卡·哈维兰, en: Rebecca Haviland}
+    motto: {zh: "我们值守", en: "We have the watch"}
+    equipment:
+      zh: 北美空天防御司令部的雷达和截击机，阿拉斯加的地基中段拦截弹，联邦化后的国民警卫队部队，以及陆军北方司令部（第 5 集团军）和各军种的本土组成部队。
+      en: The radars and interceptors of North American Aerospace Defense Command, the ground-based midcourse interceptors in Alaska, federalised National Guard units, and US Army North (Fifth Army) and the other services' homeland components.
+    notes:
+      zh: "北方司令部负责北美本土的国土防御和对民政当局的支援，司令兼任北美空天防御司令部司令，司令部在科罗拉多斯普林斯的彼得森太空军基地。它平时只有几千名参谋，灾害或紧急状态下才接手联邦化的国民警卫队和各军种部队。[[div_x2z14w]]不在它的防区，而归印度–太平洋司令部，两个司令部为此每年开一次「谁管山火飞机」的协调会。司令[[per_qjzb0d]]是战斗机飞行员出身。"
+      en: "Northern Command is responsible for homeland defence of North America and for support to civil authorities; its commander also commands North American Aerospace Defense Command, from Peterson Space Force Base in Colorado Springs. In peacetime it has only a few thousand staff and takes command of federalised Guard units and service forces only in disaster or emergency. [[div_x2z14w]] lies outside its area, under Indo-Pacific Command, and the two hold a co-ordination meeting each year on who controls the firefighting aircraft. Its commander, [[per_qjzb0d]], is a former fighter pilot."
+
+  - id: mil_7k93t3
+    state: "country:US"
+    parent: mil_s3spaa
+    type: army
+    names: {zh: 美国陆军北方司令部（第 5 集团军）, en: US Army North (Fifth Army)}
+    aliases: {zh: [陆军北方司令部, 美国第 5 集团军], en: [Army North, Fifth Army, ARNORTH]}
+    founded: "1943.01"
+    hq: "country:US"
+    strength: 2600
+    commander:
+      title: {zh: 陆军北方司令部司令, en: "Commanding General, US Army North"}
+      name: {zh: 杰罗姆·贝茨, en: Jerome Betts}
+    motto: {zh: "国土在我们身后", en: "The homeland is behind us"}
+    equipment:
+      zh: 十个联邦区的国防协调官和应急准备联络官，化学、生物、放射和核事故应急部队，以及一个可随时出动的前方指挥所。
+      en: Defence co-ordinating officers and emergency preparedness liaison officers in all ten federal regions, the chemical, biological, radiological and nuclear response force and a forward command post ready to deploy at short notice.
+    notes:
+      zh: "陆军北方司令部是北方司令部的陆军组成部分，沿用第 5 集团军的番号，司令部在得克萨斯州圣安东尼奥的萨姆·休斯敦堡。它不带作战师，而是在飓风、洪水和疫情时指挥派往各州的现役部队，协调各州国民警卫队。司令[[per_0eav6c]]就是圣安东尼奥人，曾率前方指挥所在墨西哥湾沿岸的飓风灾区连续驻扎四个月。"
+      en: "US Army North is the Army component of Northern Command and carries the number of the Fifth Army; its headquarters is at Fort Sam Houston in San Antonio, Texas. It has no combat divisions, but commands the active units sent to the states in hurricanes, floods and epidemics and co-ordinates with the states' National Guards. Its commanding general, [[per_0eav6c]], a native of San Antonio, once kept its forward command post in a hurricane-stricken stretch of the Gulf Coast for four months."
+
+  - id: mil_t4mctc
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: special
+    names: {zh: 美国特种作战司令部, en: United States Special Operations Command}
+    aliases: {zh: [美国特种作战部队], en: [US Special Operations Command, SOCOM]}
+    founded: "1987.04"
+    hq: "country:US"
+    strength: 72000
+    commander:
+      title: {zh: 特种作战司令部司令, en: "Commander, US Special Operations Command"}
+      name: {zh: 埃利亚斯·纳西尔, en: Elias Nasser}
+    motto: {zh: "无可匹敌", en: "Sine Pari (Without equal)"}
+    uniform:
+      zh: 各军种的常服，加本军种特种部队的标志：陆军特种部队的绿色贝雷帽、游骑兵的棕褐色贝雷帽、海豹突击队的金色三叉戟徽章、空军特种战术人员的贝雷帽。
+      en: Each service's own uniform with its special-operations marks, the Green Beret of Army Special Forces, the tan beret of the Rangers, the gold trident of the SEALs and the berets of Air Force special tactics.
+      prompt: "an olive-drab Army green service coat with a green beret bearing a silver crest, Special Forces tab and dagger shoulder patch, rows of ribbon bars and a parachutist badge"
+    equipment:
+      zh: 陆军特种部队群和游骑兵团，海军海豹突击队和特种作战艇部队，陆战队突袭团，空军特种作战联队，第 160 特种作战航空团的直升机，以及专用的小型无人机和水下运载器。
+      en: Army Special Forces groups and the Ranger Regiment, Navy SEAL teams and special boat units, the Marine Raider Regiment, Air Force special operations wings, the helicopters of the 160th Special Operations Aviation Regiment and dedicated small drones and swimmer delivery vehicles.
+    notes:
+      zh: "特种作战司令部在佛罗里达州坦帕的麦克迪尔空军基地，统一训练和装备四个军种的特种部队，也是唯一有自己采购预算的联合作战司令部。外界相信，出现在[[div_t5zph6]]前线的美国军事顾问来自它的陆军特种部队群，五角大楼只承认那是「应邀开展的训练合作」。司令[[per_w1aqx7]]是阿拉伯语流利的绿色贝雷帽出身，他的任命听证会在参议院开了整整两天。"
+      en: "Special Operations Command, at MacDill Air Force Base in Tampa, Florida, trains and equips the special forces of all four armed services and is the only combatant command with a procurement budget of its own. The American military advisers seen at the front in [[div_t5zph6]] are believed to come from its Army Special Forces groups; the Pentagon admits only to 'training co-operation at the host's invitation'. Its commander, [[per_w1aqx7]], a Green Beret fluent in Arabic, sat through two full days of confirmation hearings in the Senate."
+
+  - id: mil_ph0v97
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: command
+    names: {zh: 美国战略司令部, en: United States Strategic Command}
+    aliases: {zh: [美国战略部队], en: [US Strategic Command, STRATCOM]}
+    founded: "1992.06"
+    hq: "country:US"
+    strength: 150000
+    commander:
+      title: {zh: 战略司令部司令, en: "Commander, US Strategic Command"}
+      name: {zh: 杰拉尔德·奥斯特伦德, en: Gerald Ostlund}
+    motto: {zh: "和平是我们的职业", en: "Peace is our profession"}
+    equipment:
+      zh: 四百枚「哨兵」洲际导弹，十二艘「哥伦比亚」级和最后几艘「俄亥俄」级弹道导弹潜艇，B-21 和 B-52 轰炸机，空中指挥所飞机和核指挥控制通信网。
+      en: Four hundred Sentinel intercontinental missiles, twelve Columbia-class and the last few Ohio-class ballistic-missile submarines, B-21 and B-52 bombers, airborne command posts and the nuclear command, control and communications network.
+    notes:
+      zh: "战略司令部在内布拉斯加州奥弗特空军基地，指挥美国的全部核力量，司令部地下三层是全天候值班的全球作战中心。它不管辖地区，只听总统的命令，司令每天早上第一件事是向国防部长报告核力量的战备状态。司令[[per_c7nw5v]]是弹道导弹潜艇艇长出身，他在潜艇上前后待了八年，说自己「最习惯的是没有窗户的房间」。"
+      en: "Strategic Command, at Offutt Air Force Base in Nebraska, commands all America's nuclear forces, and three floors below its headquarters the Global Operations Center is manned around the clock. It has no region and takes orders only from the President; the commander's first task each morning is to report the readiness of the nuclear forces to the Secretary of Defense. Its commander, [[per_c7nw5v]], commanded a ballistic-missile submarine and spent eight years under the sea in all; he says he is most at home in rooms without windows."
+
+  - id: mil_w19xfa
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: command
+    names: {zh: 美国运输司令部, en: United States Transportation Command}
+    aliases: {zh: [运输司令部], en: [Transportation Command, TRANSCOM]}
+    founded: "1987.04"
+    hq: "country:US"
+    strength: 128000
+    commander:
+      title: {zh: 运输司令部司令, en: "Commander, US Transportation Command"}
+      name: {zh: 阿达泽·奥卡福, en: Adaeze Okafor}
+    motto: {zh: "一起送达", en: "Together, we deliver"}
+    equipment:
+      zh: 空军机动司令部的运输机和加油机，海军海运司令部的约一百二十艘运输船和预置舰，陆军地面部署与配送司令部的港口和铁路运输单位，以及可征用的民航和商船后备队。
+      en: Air Mobility Command's transports and tankers, Military Sealift Command's 120 or so cargo and prepositioning ships, the ports and rail units of the Army's Surface Deployment and Distribution Command, and the civil airliners and merchant ships of the reserve fleets.
+    notes:
+      zh: "运输司令部在伊利诺伊州斯科特空军基地，负责把人员、装备和补给运到世界任何地方，平时也替各军种搬家和运送阵亡将士的遗体回国。国防部长[[per_zpe39v]]曾任它的副司令。它向[[div_x2z14w]]的运输量每年都在增加：运往岛上的弹药、燃料和山火季的灭火装备，有三分之一走海路，从本土西海岸港口出发，在[[poi_qsthe6]]外排队等泊位的时间常常比航程还长。司令[[per_wpxz03]]是陆军运输兵出身。"
+      en: "Transportation Command, at Scott Air Force Base in Illinois, moves people, equipment and supplies anywhere in the world, and in peacetime moves the services' families and brings the fallen home. The Secretary of Defense, [[per_zpe39v]], was once its deputy commander. Its traffic to [[div_x2z14w]] grows every year: a third of the munitions, fuel and fire-season equipment for the island goes by sea from the West Coast ports of the mainland, and the wait for a berth outside [[poi_qsthe6]] is often longer than the voyage. Its commander, [[per_wpxz03]], began in the Army's Transportation Corps."
+
+  - id: mil_fs8wcx
+    state: "country:US"
+    type: militia
+    names: {zh: 美国国民警卫队, en: National Guard of the United States}
+    aliases: {zh: [美国国民警卫队部队], en: [US National Guard]}
+    founded: "1903.01"
+    hq: "country:US"
+    strength: 432000
+    commander:
+      title: {zh: 国民警卫局局长, en: Chief of the National Guard Bureau}
+      name: {zh: 卡尔文·阿伯内西, en: Calvin Abernathy}
+    motto: {zh: "时刻准备，随时都在", en: "Always ready, always there"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: First Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: 与陆军、空军相同的军服，左肩佩本州国民警卫队的臂章，左胸上方加国民警卫局的识别章。
+      en: The same uniforms as the Army and Air Force, with the state's Guard patch on the left sleeve and the National Guard Bureau identification badge above the left pocket.
+      prompt: "an olive-drab Army green service coat with a state National Guard shoulder patch and the National Guard Bureau badge above the ribbon bars, a peaked service cap"
+    equipment:
+      zh: 陆军国民警卫队的八个师和二十七个旅战斗队、空军国民警卫队的九十个联队，以及各州的救灾、网络防护和化学事故应急分队。
+      en: The eight divisions and twenty-seven brigade combat teams of the Army National Guard, the ninety wings of the Air National Guard, and each state's disaster-relief, cyber-protection and chemical response teams.
+    notes:
+      zh: "国民警卫队是美国的预备役民兵，五十个州、首都和各领土各有自己的警卫队，平时归州长指挥，参加救灾和维持秩序；总统可以把它联邦化，编入陆军和空军作战。国民警卫局局长依法是参谋长联席会议成员，现任局长[[per_7knex5]]主张把更多兵力用于救灾和网络防护，对频繁调警卫队到边境执勤持保留意见。远洋上的[[div_x2z14w]]也有自己的国民警卫队，它的州军务长[[per_xc3kyg]]归州长任命。"
+      en: "The National Guard is America's reserve militia: each of the fifty states, the capital and the territories has its own Guard, which serves its governor in peacetime in disaster relief and keeping order and which the President may federalise into the Army and Air Force for war. The Chief of the National Guard Bureau is by law a member of the Joint Chiefs of Staff; the present Chief, [[per_7knex5]], wants more of the Guard put into disaster relief and cyber defence and has doubts about sending Guardsmen to the border so often. [[div_x2z14w]], out in the ocean, has a Guard of its own, whose Adjutant General, [[per_xc3kyg]], is appointed by the governor."
+
+  - id: mil_cn9k0e
+    state: "country:US"
+    parent: mil_fs8wcx
+    type: service
+    names: {zh: 陆军国民警卫队, en: Army National Guard}
+    aliases: {zh: [美国陆军国民警卫队], en: [ARNG, US Army National Guard]}
+    founded: "1933.06"
+    hq: "country:US"
+    strength: 326000
+    commander:
+      title: {zh: 陆军国民警卫队主任, en: Director of the Army National Guard}
+      name: {zh: 迪恩·霍尔沃森, en: Dean Halvorsen}
+    motto: {zh: "公民与士兵", en: "Citizen and soldier"}
+    equipment:
+      zh: 八个师部，二十七个旅战斗队（其中第 158 装甲旅等五个装甲旅），工兵、宪兵、运输和医疗旅，以及约一千二百架直升机，大部分用于救灾和医疗后送。
+      en: Eight division headquarters, twenty-seven brigade combat teams (five of them armoured, the 158th Armored Brigade among them), engineer, military police, transport and medical brigades, and some 1,200 helicopters, most of them used for disaster relief and medical evacuation.
+    notes:
+      zh: "陆军国民警卫队占陆军地面作战部队的近四成，士兵大多一个月训练一个周末、一年集训两周，其余时间各有本职工作。国民警卫局局长[[per_7knex5]]就是在密西西比陆军国民警卫队第 158 装甲旅里一边当工程师一边服役，一路升到旅长。陆军国民警卫队主任[[per_njkjmz]]是农场主出身，他说警卫队员「白天收玉米，晚上开坦克」。"
+      en: "The Army National Guard holds nearly four in ten of the Army's ground combat units; most of its soldiers train one weekend a month and two weeks a year and hold civilian jobs the rest of the time. The Chief of the National Guard Bureau, [[per_7knex5]], served in the 158th Armored Brigade of the Mississippi Army National Guard while working as an engineer and rose to command it. The Director of the Army National Guard, [[per_njkjmz]], a farmer by background, says Guardsmen 'harvest corn by day and drive tanks by night'."
+
+  - id: mil_n0f433
+    state: "country:US"
+    parent: mil_fs8wcx
+    type: service
+    names: {zh: 空军国民警卫队, en: Air National Guard}
+    aliases: {zh: [美国空军国民警卫队], en: [ANG, US Air National Guard]}
+    founded: "1947.09"
+    hq: "country:US"
+    strength: 106000
+    commander:
+      title: {zh: 空军国民警卫队主任, en: Director of the Air National Guard}
+      name: {zh: 夏洛特·埃尔斯沃斯, en: Charlotte Ellsworth}
+    motto: {zh: "公民飞行员", en: "Citizen airmen"}
+    equipment:
+      zh: 约一千一百架飞机：本土防空警戒的 F-35 和 F-16 中队，KC-46 和 KC-135 加油机，C-130 运输机（其中一部分装有模块化空中灭火系统），HC-130 和 HH-60 救援机。
+      en: "Some 1,100 aircraft: the F-35 and F-16 squadrons that stand air-defence alert over the homeland, KC-46 and KC-135 tankers, C-130 transports (some fitted with the Modular Airborne Fire Fighting System) and HC-130 and HH-60 rescue aircraft."
+    notes:
+      zh: "空军国民警卫队担负本土大部分防空警戒，也承担了空军三分之一的空运和空中加油。它的 C-130 运输机加装灭火系统后能在五秒内洒下一万多升阻燃剂，每年山火季都有几架被调往[[div_x2z14w]]。空军国民警卫队主任[[per_5e9x70]]是佛蒙特州的战斗机飞行员出身，她坚持每个警卫联队都要有一个本州的灭火或救援任务。"
+      en: "The Air National Guard stands most of the homeland's air-defence alert and flies a third of the Air Force's airlift and air refuelling. Its C-130s, fitted with firefighting systems, can drop more than ten thousand litres of retardant in five seconds, and every fire season a few are sent to [[div_x2z14w]]. The Director of the Air National Guard, [[per_5e9x70]], a former fighter pilot from Vermont, insists that every Guard wing have a firefighting or rescue mission in its own state."
+
+  - id: mil_42b6ab
+    state: "country:US"
+    parent: mil_fs8wcx
+    type: militia
+    names: {zh: 加利福尼亚国民警卫队, en: California National Guard}
+    aliases: {zh: [加州国民警卫队, 加利福尼亚州国民警卫队], en: [California Guard]}
+    founded: "2018"
+    hq: div_0aep50
+    zone: [div_x2z14w]
+    colour: "#A07A3C"
+    garrisons: [poi_71fjgh]
+    strength: 6600
+    commander:
+      title: {zh: 州军务长, en: Adjutant General}
+      name: {zh: 麦肯齐·查德威克, en: Mackenzie Chadwick}
+    motto: {zh: "山火来时，我们先到", en: "When the fire comes, we are there first"}
+    honours:
+      - {zh: "国会金质奖章（2033，授予 2032 年北部大火中参加扑救的全体加利福尼亚国民警卫队官兵）", en: "Congressional Gold Medal (2033, awarded to every member of the California National Guard who fought the great northern fire of 2032)"}
+    uniform:
+      zh: 陆军和空军的军服，左肩佩加利福尼亚国民警卫队的臂章：白底上一头身上布满电路走线的棕熊和一颗红星，与州旗同一图案；山火季穿阻燃的黄色衬衫和绿色长裤。
+      en: Army and Air Force uniforms with the California National Guard patch on the left sleeve, a brown bear covered in circuit traces with a red star on white, as on the state flag; in fire season, flame-resistant yellow shirts and green trousers.
+      prompt: "an olive-drab Army green service coat with a left shoulder patch showing a brown bear covered in circuit traces and a red star on white, rows of ribbon bars, a peaked service cap"
+    equipment:
+      zh: 第 3 步兵旅、一个工兵营、一个宪兵连、一个运输直升机营（CH-47 和 UH-60，均可挂吊桶灭火），第 129 救援联队，以及一支网络防护队。
+      en: The 3rd Infantry Brigade, an engineer battalion, a military police company, a lift helicopter battalion (CH-47s and UH-60s, all able to carry water buckets), the 129th Rescue Wing and a cyber-protection team.
+    notes:
+      zh: "加利福尼亚国民警卫队是[[div_x2z14w]]的州民兵，平时归州长指挥，联合司令部在[[div_0aep50]]，紧挨着[[poi_71fjgh]]的空军国民警卫队停机坪。全州只有九百万人，警卫队却是岛上唯一的常备地面部队，一年里大半时间在扑山火，其余时间被派去帮领道检查站维持秩序。州军务长[[per_xc3kyg]]两次拒绝把部队派到边界线去替州移民与海关执法局看守拘押中心，说那不是军队的事。2032 年北部大火后，国会给全体参加扑救的警卫队员授予了国会金质奖章。"
+      en: "The California National Guard is the state militia of [[div_x2z14w]]; it serves the governor in peacetime, and its Joint Force Headquarters is in [[div_0aep50]], beside the Air Guard apron at [[poi_71fjgh]]. The state has only nine million people, yet the Guard is the island's only standing ground force; it spends most of the year fighting wildfires and much of the rest helping keep order at the state-route checkpoints. The Adjutant General, [[per_xc3kyg]], has twice refused to send troops to the Borderline to guard detention centres for State Immigration and Customs Enforcement, saying it is not the army's work. After the great northern fire of 2032, Congress awarded its Gold Medal to every Guardsman who fought it."
+
+  - id: mil_a8jmj7
+    state: "country:US"
+    parent: mil_42b6ab
+    type: brigade
+    names: {zh: 加利福尼亚国民警卫队第 3 步兵旅, en: "3rd Infantry Brigade, California National Guard"}
+    aliases: {zh: [加州国民警卫队第 3 步兵旅, 灰熊旅], en: [Grizzly Brigade]}
+    founded: "2018.09"
+    hq: div_r7wm1v
+    strength: 3600
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 凯文·何, en: Kevin Ho}
+    motto: {zh: "熊不退", en: "The bear does not back down"}
+    titles:
+      - {zh: "灰熊旅（旅的绰号）", en: "Grizzly Brigade (the brigade's nickname)"}
+    honours:
+      - {zh: "州警卫队功绩奖章（集体嘉奖，2032，扑救北部大火）", en: "State Guard Medal of Merit (unit citation, 2032, for fighting the great northern fire)"}
+    equipment:
+      zh: 三个步兵营（其中第 2 步兵营）、一个骑兵侦察中队、一个野战炮兵营和一个旅支援营，轮式装甲车约六十辆，另有两支常年待命的山火手工作业队。
+      en: Three infantry battalions (the 2nd Infantry Battalion among them), a cavalry reconnaissance squadron, a field artillery battalion and a brigade support battalion, about 60 wheeled armoured vehicles, and two hand crews on standing wildfire alert.
+    notes:
+      zh: "第 3 步兵旅是加利福尼亚国民警卫队唯一的作战旅，旅部在[[div_r7wm1v]]，各营分驻中央谷地和北部山区的军械库。它的兵员多是仓库工人、农场工人、教师和被自动化裁掉的卡车司机，每月训练一个周末。州军务长[[per_xc3kyg]]曾任它的第 2 步兵营营长和旅长，多次率营上山火前线；现任旅长[[per_kmj36r]]是斯塔克顿人，旅里老兵叫他「本地仔」。"
+      en: "The 3rd Infantry Brigade is the California National Guard's only combat brigade. Its headquarters is in [[div_r7wm1v]], with battalions in armouries across the Central Valley and the northern mountains. Its soldiers are mostly warehouse workers, farmhands, teachers and truck drivers laid off by automation, training one weekend a month. The Adjutant General, [[per_xc3kyg]], once commanded its 2nd Infantry Battalion and then the brigade, leading them to the fire line many times; its present commander, [[per_kmj36r]], is from Stuckton, and the old hands call him 'the local boy'."
+
+  - id: mil_5kjnp9
+    state: "country:US"
+    parent: mil_42b6ab
+    type: other
+    names: {zh: 加利福尼亚空军国民警卫队第 129 救援联队, en: "129th Rescue Wing, California Air National Guard"}
+    aliases: {zh: [第 129 救援联队], en: [129th Rescue Wing]}
+    founded: "2018.09"
+    hq: div_zjfaw0
+    strength: 1100
+    commander:
+      title: {zh: 联队长, en: Wing Commander}
+      name: {zh: 塔玛拉·雷德霍克, en: Tamara Redhawk}
+    motto: {zh: "为了让他人生还", en: "That others may live"}
+    uniform:
+      zh: 空军蓝常服，左肩佩加利福尼亚国民警卫队臂章；伞降救援员戴栗色贝雷帽，帽徽是天使抱着地球。
+      en: Air Force service dress with the California Guard patch on the left sleeve; its pararescuemen wear the maroon beret with the badge of an angel embracing the world.
+      prompt: "a blue-grey Air Force service dress coat with silver pilot wings and a California Guard shoulder patch with a circuit-traced bear, rows of ribbon bars"
+    equipment:
+      zh: 四架 HC-130J 救援加油机，六架 HH-60W 救援直升机，一个伞降救援中队，可在海上为直升机空中加油，救援半径一千多公里。
+      en: Four HC-130J rescue tankers, six HH-60W rescue helicopters and a pararescue squadron; it can refuel helicopters in the air over the sea, giving it a rescue radius of more than a thousand kilometres.
+    notes:
+      zh: "第 129 救援联队驻[[div_zjfaw0]]的老机场，是加利福尼亚空军国民警卫队唯一的飞行联队，负责远洋搜救、山火中的空中救援和医疗后送。它曾飞到离岸几百公里外的货轮上接走急病的船员，也在山火里从被困的山谷中吊起过几十个人。机场周围是公司园区和空转的机器人出租车，联队的人说，整个似然谷区里只有他们的飞机还要人来开。联队长[[per_bfberk]]是救援直升机飞行员出身。"
+      en: "The 129th Rescue Wing flies from the old airfield in [[div_zjfaw0]] and is the California Air National Guard's only flying wing, responsible for long-range search and rescue at sea, rescue from the air in wildfires and medical evacuation. It has flown hundreds of kilometres offshore to take sick seamen off freighters, and has winched dozens of people out of valleys cut off by fire. Around the airfield are company campuses and idling robotaxis, and its airmen say theirs are the only aircraft in Likelihood Valley that still need people to fly them. Its commander, [[per_bfberk]], began as a rescue helicopter pilot."

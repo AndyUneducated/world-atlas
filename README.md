@@ -55,6 +55,7 @@ figures on the route cards are computed over the whole map.
 | `world/generator/` | Layout parameters: coastline, terrain, city anchors, seeds |
 | `world/names/` | Stems and suffixes for generated street names |
 | `world/climate.yaml`, `economy.yaml`, `politics.yaml` | Climate, economy and population, and election models |
+| `world/military/` | Each state's armed forces (M229): the forces on its card, their services, and their commands, districts, theatres and fleets, with commanders, mottos, honours, rank ladders, uniforms and defence zones (see `docs/military.md`) |
 | `world/party-structure/` | Each party's and organisation's organs, departments and officeholders |
 | `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name; person cards (`cards/*.yaml`, one file per state); each state's rules for titles and honours (`honours.yaml`); what the portrait model is told (`looks.yaml`: the house style and each state's look and dress) |
 | `public/portraits/` | One portrait per person card, `<id>.webp` at 768×1024, drawn locally (see Portraits below) and committed |
@@ -142,6 +143,14 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   and repeats read from the line, so the line stays the one record) and lists the holders, by grade, on the order's
   card; a person's honours show the ribbon, drawn from its stripes, and link the order. The explore list groups
   orders by state in order of precedence.
+- **Armed forces.** Each state's forces are in `world/military/<state>.yaml`, down to commands, districts, theatres
+  and fleets (level 2): the forces its card lists at the top, their services below, and their regional commands. A
+  force names its commander (whose person card the build requires, with a rank from the state's ladder), its motto,
+  honorary titles, collective honours (tied to the order cards like a person's), equipment, uniform (which dresses
+  its commander's portrait) and, for districts and fleets, a defence zone: a list of the state's divisions that the
+  build joins into one area in `public/data/zones.geojson`, drawn by the "defence zones" layer. Force names link
+  wherever card text gives them in full, like people's names; the explore list shows each state's forces as a tree.
+  The rules for writing them are in `docs/military.md`.
 - **Flags.** Every flag below a state (cities, provinces, parties, organisations) has a design
   record in `world/registry/flags/` that gives its era, pattern, what it inherits and what each
   colour and charge means; the record replaces the entity's own `flag` and `flag_notes`.

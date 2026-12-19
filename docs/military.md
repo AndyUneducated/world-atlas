@@ -86,5 +86,7 @@ air_command 空军司令部、other。
 .venv/bin/python /path/to/milcheck.py div_xxxxxx   # 只检查，不写文件
 ```
 
+英文里有逗号的文字（如 `Commander, US Pacific Fleet`）必须加引号，否则 YAML 会把逗号后的半句读成另一个键（verify 会查出）。
+
 构建时（`build.py --text` 或完整构建）会再查一遍：名称和别名、上下级、层级不超过 L2、司令部和防区在本国、
 指挥官有名片且军衔出自序列、L0 与国家名片一致、集体勋章能对上勋章名片。

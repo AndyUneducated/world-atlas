@@ -1,0 +1,138 @@
+# Armed forces (M229): Republic of Talash (div_pz96n8). No army and no military service: a Coast Guard of about a
+# thousand with patrol boats and small arms, and the Citizens' Defence Corps, in which every citizen of 18 to 40 trains
+# for one week a year, mostly in sea rescue, typhoon evacuation and first aid. Both answer to the Sortition Assembly's
+# yearly drawn executive. The Coast Guard's highest rank is colonel; the Corps has no ranks, only posts. The state has
+# no orders or medals, so there are no collective honours.
+forces:
+  - id: mil_baeefk
+    state: div_pz96n8
+    type: coast_guard
+    names: {zh: 塔拉什海岸警卫队, en: Talash Coast Guard, art-x-arshaveti: "Talashis sanapiro dacva"}
+    aliases: {zh: [塔拉什海岸警卫队总部], en: [Talash Coast Guard headquarters]}
+    founded: "1941.03"
+    hq: poi_d59d5e
+    garrisons: [poi_d59d5e, poi_d9v4bs, poi_bhzncc]
+    strength: 1000
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 娜娜·马穆拉什维利, en: Nana Mamulashvili}
+    motto: {zh: "只记录，不靠近", en: "Record, do not close in"}
+    honours: []
+    ranks:
+      - {zh: 海岸警卫队少尉, en: "Second Lieutenant, Coast Guard"}
+      - {zh: 海岸警卫队中尉, en: "Lieutenant, Coast Guard"}
+      - {zh: 海岸警卫队上尉, en: "Captain, Coast Guard"}
+      - {zh: 海岸警卫队少校, en: "Major, Coast Guard"}
+      - {zh: 海岸警卫队中校, en: "Lieutenant Colonel, Coast Guard"}
+      - {zh: 海岸警卫队上校, en: "Colonel, Coast Guard"}
+    uniform:
+      zh: 素净的灰绿色制服和肩章，没有勋表，左胸别一枚白色贝壳签牌，和被抽中的公民戴的一样；海上穿灰绿色防水外套，戴深灰色大檐帽。
+      en: A plain grey-green uniform with shoulder boards and no ribbon bars, a small white shell token on the left breast like the one worn by citizens chosen by lot; at sea a grey-green waterproof jacket and a dark grey peaked cap.
+      prompt: "a plain grey-green coast guard uniform with shoulder boards and no ribbons, a small white shell token pinned on the left breast, a dark grey peaked cap, a turquoise island harbour behind"
+    equipment:
+      zh: 十二艘巡逻艇、四艘硬壳充气艇、一艘远海救援船和步枪、手枪等轻武器，没有任何舰炮。
+      en: Twelve patrol boats, four rigid inflatable boats, one offshore rescue vessel and small arms such as rifles and pistols; not a single naval gun.
+    notes:
+      zh: "塔拉什海岸警卫队在 1941 年岛民赶走总督后组建，起初只是几条借来的渔船，今天约有一千人，是共和国唯一的常设武装力量。它的司令由抽签产生的行政班子任命，每年新的抽签大会开幕时都要到大厅里报告一次全年的扣船、救人和与瓦尼亚巡逻艇对峙的次数。2037 年瓦尼亚实施渔业限制以后，它的主要任务变成在分界线附近护渔，命令始终是「只记录，不靠近」。它和瓦尼亚海岸巡逻队之间的无线电热线是[[per_v77yj5]]建立的。"
+      en: "The Talash Coast Guard was formed in 1941, after the islanders drove out the governor, at first from a few borrowed fishing boats; today it has about a thousand people and is the republic's only standing armed force. Its commander is appointed by the executive drawn by lot, and each year, when the new Sortition Assembly opens, the commander reports to the hall on the year's seizures, rescues and stand-offs with Vanian patrol boats. Since Vania imposed its fishing restrictions in 2037 its main task has been protecting the fishing fleet near the dividing line, under a standing order to record and not close in. The radio hotline between it and the Vanian coastal patrol was set up by [[per_v77yj5]]."
+
+  - id: mil_k587ry
+    state: div_pz96n8
+    parent: mil_baeefk
+    type: flotilla
+    names: {zh: 塔拉什海岸警卫队奥罗蒂巡逻支队, en: "Oroti Patrol Squadron, Talash Coast Guard"}
+    aliases: {zh: [奥罗蒂巡逻支队], en: [Oroti Patrol Squadron]}
+    founded: "1958.07"
+    hq: poi_d9v4bs
+    zone: [div_r1tf88]
+    colour: "#3F8A8C"
+    garrisons: [poi_d9v4bs, poi_bhzncc]
+    strength: 220
+    commander:
+      title: {zh: 支队长, en: Squadron Commander}
+      name: {zh: 吉亚·察古里亚, en: Gia Tsaguria}
+    motto: {zh: "南边的海也是我们的海", en: "The southern sea is our sea too"}
+    titles:
+      - {zh: "玳瑁支队（以支队最老的一艘巡逻艇得名，渔民的叫法）", en: "The Hawksbill Squadron (after its oldest patrol boat; the fishermen's name for it)"}
+    equipment:
+      zh: 五艘巡逻艇（包括「玳瑁」号）、两艘硬壳充气艇和奥罗蒂边界检查站的一个检查组。
+      en: Five patrol boats (the Hawksbill among them), two rigid inflatable boats and an inspection team at the Oroti border checkpoint.
+    notes:
+      zh: "奥罗蒂巡逻支队驻岛南部的奥罗蒂海岸警卫队站，离南塔拉什的分界线最近，负责南边海域和陆上的奥罗蒂边界检查站。瓦尼亚的渔业限制一半的冲突发生在它的海区，从南塔拉什逃来的人也大多先在它的码头上岸。现任司令[[per_v77yj5]]在这个支队干了二十三年，从副艇长做到支队长。"
+      en: "The Oroti Patrol Squadron is based at the Oroti Coast Guard Station in the south of the island, nearest the line with South Talash, and covers the southern waters and the Oroti border checkpoint on land. Half the clashes over Vania's fishing restrictions happen in its waters, and most people fleeing South Talash first come ashore on its quay. The present commander of the Coast Guard, [[per_v77yj5]], served twenty-three years in the squadron, rising from executive officer of a boat to its commander."
+
+  - id: mil_2p9rfm
+    state: div_pz96n8
+    type: militia
+    names: {zh: 公民防卫队, en: Citizens' Defence Corps, art-x-arshaveti: "Mokalaketa tavdatsva"}
+    aliases: {zh: [塔拉什公民防卫队], en: [Talash Citizens' Defence Corps]}
+    founded: "1952.09"
+    hq: poi_xfpv62
+    garrisons: [poi_xfpv62, poi_zznmp0, poi_gc47y4]
+    strength: 500
+    commander:
+      title: {zh: 总训练官, en: Chief Training Officer}
+      name: {zh: 莉娅·阿赫塔里什维利, en: Lia Akhtarishvili}
+    motto: {zh: "风暴比战争来得勤", en: "Storms come oftener than wars"}
+    honours: []
+    ranks:
+      - {zh: 防卫员, en: Defender}
+      - {zh: 组长, en: Section Leader}
+      - {zh: 教官, en: Instructor}
+      - {zh: 训练营营长, en: Camp Head}
+      - {zh: 总训练官, en: Chief Training Officer}
+    uniform:
+      zh: 没有军装：受训的公民穿自己的衣服，左臂戴一条橙色袖标，胸前别白色贝壳签牌；专职教官穿灰绿色工作服和橙色救生背心。
+      en: "No uniform: citizens in training wear their own clothes with an orange armband on the left sleeve and the white shell token on the chest; full-time instructors wear grey-green work clothes and an orange life vest."
+      prompt: "grey-green work clothes with an orange armband and an orange life vest, a small white shell token on the chest, no rank insignia, a beach and a lighthouse behind"
+    equipment:
+      zh: 军械库里的几千支步枪平时上锁；常用的是救生艇、担架、无线电、发电机和台风疏散用的卡车。
+      en: The armoury's few thousand rifles are kept under lock; what is used is lifeboats, stretchers, radios, generators and the lorries for typhoon evacuation.
+    notes:
+      zh: "公民防卫队是塔拉什没有军队的代价：十八到四十岁的公民每年要在训练营里待一周，学射击，更多的是学海上救援、台风疏散和急救。它只有约五百名专职教官和职员，其余全是每年轮训的公民，名单和抽签大会一样从全体公民里排出来。防卫队不设军衔，只有防卫员、组长、教官、营长和总训练官这几种职务。2040 年代起，训练的重点从射击挪到了救灾，每年台风季防卫队出动的次数比海岸警卫队还多。"
+      en: "The Citizens' Defence Corps is the price of Talash having no army: every citizen of 18 to 40 spends a week a year at a training camp, learning to shoot but mostly learning sea rescue, typhoon evacuation and first aid. It has only about 500 full-time instructors and staff; everyone else is a citizen on the yearly rotation, scheduled from the whole citizenry like the Sortition Assembly. The Corps has no ranks, only the posts of defender, section leader, instructor, camp head and chief training officer. Since the 2040s training has shifted from shooting to disaster relief, and in the typhoon season the Corps turns out more often than the Coast Guard."
+
+  - id: mil_xen4ax
+    state: div_pz96n8
+    parent: mil_2p9rfm
+    type: other
+    names: {zh: 公民防卫队采蒂拉训练营, en: "Tsetira Training Camp, Citizens' Defence Corps"}
+    aliases: {zh: [采蒂拉训练营], en: [Tsetira Training Camp]}
+    founded: "1952.09"
+    hq: poi_xfpv62
+    zone: [div_34d3z5]
+    colour: "#C07A3A"
+    garrisons: [poi_xfpv62, poi_gc47y4, poi_zznmp0]
+    strength: 120
+    commander:
+      title: {zh: 训练营营长, en: Camp Head}
+      name: {zh: 戈加·杰拉泽, en: Goga Jeladze}
+    motto: {zh: "先学会把人拉上船", en: "First learn to pull someone into the boat"}
+    equipment:
+      zh: 一座射击场、一个救生艇码头、两条训练用的旧渔船和一间急救教室。
+      en: A firing range, a lifeboat jetty, two old fishing boats for training and a first-aid classroom.
+    notes:
+      zh: "采蒂拉训练营在首都北面的海湾里，是防卫队最早也最大的训练营，首都的公民都在这里受训，每周一批，每批约两千人。营里有一座射击场，但训练日程里一半的时间留给海上救援：学员要在湾里把穿着衣服的「落水者」拉上旧渔船。营长[[per_35y7cf]]是采珠人出身，他教的闭气课是营里最受欢迎的一门。"
+      en: "The Tsetira Training Camp, on a bay north of the capital, is the Corps' oldest and largest camp, where the capital's citizens train in weekly intakes of about two thousand. It has a firing range, but half the timetable goes to sea rescue: trainees haul fully clothed 'casualties' out of the bay into old fishing boats. Its head, [[per_35y7cf]], is a former pearl diver, and his breath-holding class is the camp's most popular."
+
+  - id: mil_tq69k3
+    state: div_pz96n8
+    parent: mil_2p9rfm
+    type: other
+    names: {zh: 公民防卫队奥罗蒂训练营, en: "Oroti Training Camp, Citizens' Defence Corps"}
+    aliases: {zh: [奥罗蒂训练营], en: [Oroti Training Camp]}
+    founded: "1974.04"
+    hq: div_r1tf88
+    zone: [div_r1tf88]
+    colour: "#B5534A"
+    strength: 60
+    commander:
+      title: {zh: 训练营营长, en: Camp Head}
+      name: {zh: 玛卡·楚茨基里泽, en: Maka Tsutskiridze}
+    motto: {zh: "游到灯塔再说", en: "Swim to the lighthouse, then we'll talk"}
+    equipment:
+      zh: 一个救生艇码头、一间急救和助产教室、台风疏散用的四辆卡车，没有射击场，学员打靶要去首都。
+      en: A lifeboat jetty, a first-aid and midwifery classroom and four lorries for typhoon evacuation; no firing range, so trainees go to the capital to shoot.
+    notes:
+      zh: "奥罗蒂训练营设在奥罗蒂港边，负责岛南部的公民，也给从南塔拉什来的难民开急救课。现任总训练官[[per_h9tv20]]在这里当过五年教官、六年营长，每年和学员从港里游到湾口灯塔的规矩就是她那时定的。奥罗蒂离分界线近，营里的台风疏散演习也兼做边境疏散的预案。"
+      en: "The Oroti Training Camp is by Oroti harbour and trains the citizens of the south of the island; it also runs first-aid classes for refugees from South Talash. The present Chief Training Officer, [[per_h9tv20]], was an instructor here for five years and its head for six, and it was she who began the yearly swim from the harbour to the lighthouse at the bay mouth. Oroti is close to the dividing line, so the camp's typhoon evacuation drills double as a plan for evacuating the border."

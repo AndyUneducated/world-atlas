@@ -1,0 +1,138 @@
+# Armed forces (M229): Free Port of Mahavelo (div_3w5wwh). A city-state on one small island whose real defence is the
+# Secular Accord's mutual defence: the Port Defence Force (about 1,500 volunteers) grew out of the United Republic
+# Army's Mahavelo Port Garrison Battalion, which passed intact to the Free Port in 2017; it has one infantry brigade
+# (from 2031) holding the quays, the airport island and the two harbour forts, and a small Marine Squadron of harbour
+# patrol craft. The Customs Marine Unit belongs to the customs service, not to the Defence Force, and runs the launches
+# and cutters against smuggling. Ranks on the British pattern; the Commander alone is a brigadier general. Pomp low:
+# one collective honour each, from the Anchor orders and the Port Medal of Honour.
+forces:
+  - id: mil_kxkkn1
+    state: div_3w5wwh
+    type: armed_forces
+    names: {zh: 马哈维洛港口防卫队, en: Mahavelo Port Defence Force}
+    aliases: {zh: [马哈维洛港口防卫队司令部], en: [Port Defence Force headquarters]}
+    founded: "2017.08"
+    hq: poi_cqtf8e
+    garrisons: [poi_cqtf8e]
+    strength: 1500
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 努鲁·瓦齐里, en: Nuru Waziri}
+    offices:
+      - title: {zh: 参谋长, en: Chief of Staff}
+        name: {zh: 齐奥里·拉马罗松, en: Tsiory Ramaroson}
+      - title: {zh: 防卫队军士长, en: Force Sergeant Major}
+        name: {zh: 哈米西·奥马里, en: Hamisi Omari}
+    motto: {zh: "港口开着，我们就在", en: "While the port is open, we are here"}
+    honours:
+      - {zh: "港口荣誉奖章（集体嘉奖，2036，集装箱码头化学品仓库大火中疏散码头工人）", en: "Port Medal of Honour (unit citation, 2036, for evacuating the dockers from the chemical store fire at the container terminal)"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+    uniform:
+      zh: 白色立领常服，黑色肩章上缀银色军衔标志，白顶黑檐大檐帽，帽徽是一只银锚上交叉一把钥匙；仪仗时佩白手套和黑色腰带，野战穿灰蓝色城市迷彩。
+      en: A white high-collared service uniform with black shoulder boards bearing silver rank insignia and a white-topped, black-peaked cap whose badge is a silver anchor crossed with a key; white gloves and a black belt on parade, grey-blue urban camouflage in the field.
+      prompt: "a white high-collared service uniform with black shoulder boards and silver insignia, a white-topped peaked cap with a silver anchor-and-key badge, a container port with cranes and skyscrapers at night behind"
+    equipment:
+      zh: 轮式装甲车约二十辆，两座港口炮台的岸基反舰导弹和 76 毫米岸炮，便携式防空导弹，四艘港口巡逻艇和一艘防潜网布设船，港口雷达和反无人机系统。
+      en: About twenty wheeled armoured vehicles, shore-based anti-ship missiles and 76 mm coastal guns in the two harbour forts, man-portable air-defence missiles, four harbour patrol craft and a boom-defence vessel, harbour radar and counter-drone systems.
+    notes:
+      zh: "马哈维洛港口防卫队的前身是联合共和国陆军的马哈维洛港口守备营；2017 年自由港和平分离时，这个营连人带营房原封不动地改编为港口防卫队。它只有约一千五百名十八岁以上的志愿人员，任务是守卫港口、机场人工岛和港外航道，并在战时坚持到世俗协约的援军抵达；中国是自由港背后的支持者，每年派舰船来港联合演习。防卫队归保安局管辖，司令由行政长官任命，现役军人不得加入政党。三十多年的战争里港口从未关闭，防卫队也从未开过一次火，它最出名的一天是 2036 年集装箱码头化学品仓库起火，三个连冲进码头疏散了两千多名工人。"
+      en: "The Mahavelo Port Defence Force began as the United Republic Army's Mahavelo Port Garrison Battalion; when the Free Port left peacefully in 2017 the battalion passed to it intact, men and barracks alike. It has only about 1,500 volunteers aged eighteen and over, and its task is to guard the port, the airport island and the approaches, and in war to hold out until the forces of the Secular Accord arrive; China, the Free Port's backer, sends ships every year for joint exercises. The Force comes under the Security Bureau, its Commander is appointed by the Chief Executive, and serving members may not join a party. In more than thirty years of war the port has never closed and the Force has never fired a shot in anger; its best-known day was in 2036, when a chemical store caught fire at the container terminal and three of its companies went in to bring out more than two thousand dockers."
+
+  - id: mil_eep3x7
+    state: div_3w5wwh
+    parent: mil_kxkkn1
+    type: brigade
+    names: {zh: 港口防卫队第一步兵旅, en: "1st Infantry Brigade, Port Defence Force"}
+    aliases: {zh: [马哈维洛第一步兵旅], en: [Mahavelo 1st Infantry Brigade]}
+    founded: "2031.01"
+    hq: poi_cqtf8e
+    garrisons: [poi_cqtf8e]
+    strength: 950
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 塞伊夫·姆巴拉卡, en: Seif Mbaraka}
+    motto: {zh: "码头就是阵地", en: "The quay is our trench"}
+    titles:
+      - {zh: "「白衣营」（码头工人对第 1 港口守备营的老称呼，沿用到全旅）", en: "\"The White Battalion\" (the dockers' old name for the 1st Port Garrison Battalion, now used for the whole brigade)"}
+    equipment:
+      zh: 第 1、第 2 港口守备营，北角炮台和灯塔岛炮台两个炮台连，一个仪仗连和一个港口反恐排；轮式装甲车约二十辆，迫击炮和便携式防空导弹。
+      en: The 1st and 2nd Port Garrison Battalions, two fort batteries at North Point Fort and Lighthouse Island Fort, a guard of honour company and a port counter-terrorism platoon; about twenty wheeled armoured vehicles, mortars and man-portable air-defence missiles.
+    notes:
+      zh: "第一步兵旅 2031 年由第 1、第 2 港口守备营和两座港口炮台合编而成，是防卫队唯一的旅，旅部和第 1 营都在港口防卫队营区。第 1 营守集装箱码头和保税仓库区，第 2 营守机场人工岛和跨海大桥；北角炮台和灯塔岛炮台是联合共和国时代留下的老炮台，2030 年代换装了岸基反舰导弹，仍保留着两门老式岸炮在自由港日鸣礼炮。2043 年沿海战争期间全旅进入戒备，在码头和机场人工岛上守了四十天。旅里的仪仗连每年自由港日在码头上接受司令检阅。"
+      en: "The 1st Infantry Brigade was formed in 2031 from the 1st and 2nd Port Garrison Battalions and the two harbour forts; it is the Force's only brigade, and its headquarters and 1st Battalion are at the Port Defence Force Barracks. The 1st Battalion holds the container terminal and the bonded warehouses, the 2nd the airport island and the sea bridge. North Point Fort and Lighthouse Island Fort are old forts from the United Republic's time, re-armed with shore-based anti-ship missiles in the 2030s; each keeps two old guns to fire the salute on Freeport Day. During the Coastal War of 2043 the whole brigade stood on alert on the quays and the airport island for forty days. Its guard of honour company is reviewed on the quay by the Commander every Freeport Day."
+
+  - id: mil_ta9m3y
+    state: div_3w5wwh
+    parent: mil_kxkkn1
+    type: flotilla
+    names: {zh: 港口防卫队海上中队, en: "Marine Squadron, Port Defence Force"}
+    aliases: {zh: [马哈维洛海上中队], en: [Mahavelo Marine Squadron]}
+    founded: "2018.03"
+    hq: poi_cqtf8e
+    garrisons: [poi_cqtf8e]
+    strength: 330
+    commander:
+      title: {zh: 中队长, en: Squadron Commander}
+      name: {zh: 区若澜, en: Ou Ruolan}
+    motto: {zh: "航道上没有陌生的船", en: "No stranger in the fairway"}
+    ranks:
+      - {zh: 海军少尉, en: Acting Sub-Lieutenant}
+      - {zh: 海军中尉, en: Sub-Lieutenant}
+      - {zh: 海军上尉, en: Lieutenant (Navy)}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander (Navy)}
+      - {zh: 海军上校, en: Captain (Navy)}
+    uniform:
+      zh: 白色海军常服，黑色肩章上缀金色横杠，白顶大檐帽，帽徽是金色锚和钥匙；艇上穿深蓝色短袖作训服。
+      en: A white naval service uniform with gold bars on black shoulder boards and a white-topped peaked cap with a gold anchor-and-key badge; dark blue short-sleeved working dress on the boats.
+      prompt: "a white naval officer's uniform with gold bars on black shoulder boards, a white-topped peaked cap with a gold anchor-and-key badge, a busy harbour with container ships behind"
+    equipment:
+      zh: 四艘港口巡逻艇（「东灯」「西灯」「南灯」「北灯」号）、一艘防潜网布设船、一个扫雷潜水分队和港口雷达站的值班组。
+      en: Four harbour patrol craft (East Light, West Light, South Light and North Light), a boom-defence vessel, a mine-clearance diving unit and the watch crews of the harbour radar station.
+    notes:
+      zh: "海上中队 2018 年由防卫队从港务局接收的几艘港口巡逻艇组建，是自由港唯一的海军力量，舰艇全部停泊在港口防卫队营区的码头。它的任务是守港外航道和港口口门，战时在口门布设防潜网和水雷，平时扫除战争留下的漂雷，查验没有申报的军舰；缉私和渔业执法归海关缉私队。四艘巡逻艇以港口四座灯塔命名，每晚轮流有一艘在口门外值班。中队每年和世俗协约各国的海军一起演习港口防御。"
+      en: "The Marine Squadron was formed in 2018 from a few harbour patrol craft the Force took over from the Port Authority and is the Free Port's only naval force; all its boats lie at the quay of the Port Defence Force Barracks. It guards the approaches and the harbour mouth, laying the boom and mines across the mouth in war and in peace clearing drifting mines left over from the wars and checking undeclared warships; smuggling and fisheries are the Customs Marine Unit's business. The four patrol craft are named after the port's four lighthouses, and each night one of them keeps watch outside the harbour mouth. Every year the squadron exercises harbour defence with the navies of the Secular Accord."
+
+  - id: mil_j7wfj4
+    state: div_3w5wwh
+    type: coast_guard
+    names: {zh: 马哈维洛海关缉私队, en: Mahavelo Customs Marine Unit}
+    aliases: {zh: [海关缉私队马哈维洛巡逻队], en: [Customs Marine Unit of Mahavelo]}
+    founded: "2018.01"
+    hq: poi_647ak0
+    garrisons: [poi_647ak0]
+    strength: 420
+    commander:
+      title: {zh: 关长, en: Commissioner}
+      name: {zh: 阿莎·朱马, en: Asha Juma}
+    offices:
+      - title: {zh: 副关长, en: Deputy Commissioner}
+        name: {zh: 冼佩珊, en: Xian Peishan}
+    motto: {zh: "货可以自由，私货不行", en: "Free trade, not free smuggling"}
+    honours:
+      - {zh: "港口荣誉奖章（集体嘉奖，2041，台风中救起沉没渡轮上的一百三十七人）", en: "Port Medal of Honour (unit citation, 2041, for rescuing 137 people from a ferry sunk in a typhoon)"}
+    ranks:
+      - {zh: 关员, en: Customs Officer}
+      - {zh: 督察, en: Inspector}
+      - {zh: 高级督察, en: Senior Inspector}
+      - {zh: 总督察, en: Chief Inspector}
+      - {zh: 助理关长, en: Assistant Commissioner}
+      - {zh: 副关长, en: Deputy Commissioner}
+      - {zh: 关长, en: Commissioner}
+    uniform:
+      zh: 深蓝色制服，白衬衫，深蓝色大檐帽上缀一枚金色海关徽（一杆秤和一只锚）；艇员穿深蓝色短袖作训服和橙色救生背心，背上印白色「海关」两字。
+      en: A dark blue uniform with a white shirt and a dark blue peaked cap bearing the gold customs badge (a steelyard and an anchor); launch crews wear dark blue short-sleeved working dress and orange life vests with the word Customs in white on the back.
+      prompt: "a dark blue customs officer's uniform with a white shirt and a dark blue peaked cap with a gold steelyard-and-anchor badge, a harbour at dusk with a fast customs launch behind"
+    equipment:
+      zh: 二十二艘高速缉私快艇（其中六艘 2046 年后新添）、两艘远海缉私船、港口和外港的雷达与夜视监视网、码头货柜扫描站和一个缉毒犬队。
+      en: Twenty-two fast customs launches (six of them added after 2046), two offshore customs cutters, a radar and night-vision watch over the port and the outer harbour, the container scanning stations on the quays and a detector-dog unit.
+    notes:
+      zh: "马哈维洛海关缉私队 2018 年在新成立的自由港海关里组建，属海关，不归港口防卫队指挥，队员是穿制服的公务员。自由港实行零关税，缉私队查的不是关税，而是毒品、军火、假冒货品和偷渡，以及打着转口名义运往本岛战区的弹药；2034 年它在港外截获一艘申报为化肥、实为弹药的货船。快艇和缉私船停在海关缉私码头，昼夜在港外和外港的小岛之间巡逻，台风天还要出海救人。2045 年[[per_k3q3wj]]出任关长后，缉私队添了六艘新快艇，在码头推行货柜扫描。"
+      en: "The Mahavelo Customs Marine Unit was formed in 2018 within the newly founded Free Port customs service; it belongs to the customs, not to the Port Defence Force, and its members are uniformed civil servants. The Free Port charges no duties, so the Unit looks not for duty but for drugs, arms, counterfeit goods and smuggled people, and for ammunition bound for the war zones of the main island under cover of transhipment; in 2034 it seized, outside the harbour, a freighter declaring fertiliser that was carrying ammunition. Its launches and cutters lie at the Customs Marine Pier and patrol day and night between the port and the islets of the outer harbour, and in typhoons they go out to rescue. Since [[per_k3q3wj]] became Commissioner in 2045 it has added six new launches and brought container scanning to the quays."

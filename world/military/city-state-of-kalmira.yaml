@@ -1,0 +1,118 @@
+# Armed forces (M229): City-State of Kalmira (div_b0atcb). A professional City Guard of 3,000 and no army: a coast
+# guard with two patrol-boat squadrons, a city guard that watches the financial district, the data caverns and the
+# port, and a small rapid response unit. The Guard is run like the rest of the city, on contract and to published
+# targets, and reports quarterly to the Assembly of Targets. Ranks run from second lieutenant to brigadier, which the
+# Commandant alone holds. Strictly neutral; no wars. Honours: pomp low, numerical.
+forces:
+  - id: mil_qgbw17
+    state: div_b0atcb
+    type: guard
+    names: {zh: 城邦卫队, en: City Guard, art-x-vanian: "Gradska straža"}
+    aliases: {zh: [卡尔米拉城邦卫队, 城邦卫队司令部], en: [Kalmiran City Guard, City Guard headquarters]}
+    founded: "1941.01"
+    hq: poi_z363nj
+    garrisons: [poi_z363nj, poi_jvky14, poi_5jc096]
+    strength: 3000
+    commander:
+      title: {zh: 卫队长, en: Commandant}
+      name: {zh: 德拉加娜·泽连恰克, en: Dragana Zelenchak}
+    offices:
+      - title: {zh: 副卫队长兼参谋长, en: Deputy Commandant and Chief of Staff}
+        name: {zh: 内韦娜·波波维奇, en: Nevena Popovich}
+    motto: {zh: "准时，准确，中立", en: "On time, on target, on no side"}
+    titles: []
+    honours:
+      - {zh: "金格奖章（集体授予，2034，连续十二个季度完成全部安全指标）", en: "Golden Square Medal (conferred on the Guard, 2034, for meeting every security target twelve quarters running)"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier}
+    uniform:
+      zh: 剪裁合身的深藏青色制服，肩章，左胸一排勋表；戴青绿色贝雷帽，帽徽是一只银色的正午之钟和一把角尺。右袖口有一条青绿色细条，袖上不缝国旗，只缝城邦的钟形纹章。
+      en: A close-fitted dark navy uniform with shoulder boards and a row of ribbon bars, worn with a teal beret whose badge is a silver noon bell over a set square; a thin teal stripe at the right cuff, and on the sleeve not a flag but the city's bell emblem.
+      prompt: "a close-fitted dark navy uniform with shoulder boards and a row of ribbon bars, a teal beret with a silver bell and set-square badge, a thin teal cuff stripe, a glass financial district and a harbour behind"
+    equipment:
+      zh: 十八艘巡逻艇、四十辆装甲警车、一个直升机分队的四架直升机，以及全岛最密的监控摄像网络（约四万个摄像头，由城邦卫队司令部监控中心管理）。
+      en: Eighteen patrol boats, forty armoured police vehicles, four helicopters in a helicopter section, and the densest camera network on the island, about 40,000 cameras run by the Monitoring Centre at City Guard headquarters.
+    notes:
+      zh: "城邦卫队在 1941 年商人买下港口、城邦独立后组建，起初是港务局的武装巡警，至今仍然是一支三千人的职业部队，卡尔米拉没有军队，也没有兵役。卫队长由专家委员会任命，按合同和指标管理：出警时间、港口事故、海上扣押和监控覆盖率每季度都公布在统计与预测局门口的报表上。城邦严守中立，卫队的条令写明它只负责城邦的海面、陆界和城区，不出境作战，也不与任何国家结盟演习。批评者说，卫队花在港口后面工人公寓外的时间比花在边界上的还多。"
+      en: "The City Guard was formed in 1941, when the merchants had bought the port and the city became independent, out of the port authority's armed patrol, and it is still a professional force of 3,000; Kalmira has no army and no military service. Its Commandant is appointed by the Board of Experts and works to contract and targets: response times, harbour accidents, seizures at sea and camera coverage are published every quarter on the board outside the Office of Statistics and Forecasting. The city is strictly neutral, and the Guard's regulations confine it to the city's waters, land border and streets: it fights nowhere abroad and joins no other state's exercises. Critics say it spends more time outside the workers' blocks behind the port than on the border."
+
+  - id: mil_6ntbky
+    state: div_b0atcb
+    parent: mil_qgbw17
+    type: coast_guard
+    names: {zh: 城邦卫队海岸警卫队, en: City Guard Coast Guard}
+    aliases: {zh: [城邦卫队海上分队, 卡尔米拉海岸警卫队], en: [City Guard Marine Division, Kalmiran Coast Guard]}
+    founded: "1941.01"
+    hq: poi_jvky14
+    garrisons: [poi_jvky14]
+    strength: 700
+    commander:
+      title: {zh: 队长, en: Commander}
+      name: {zh: 雅库布·莫雷茨, en: Yakub Morets}
+    motto: {zh: "每一条船都在表上", en: "Every ship is on the list"}
+    uniform:
+      zh: 深藏青色海上制服，白顶大檐帽，袖口两道青绿色细条；艇上穿深藏青色作训服和橙色救生衣。
+      en: A dark navy sea-going uniform with a white-topped peaked cap and two thin teal cuff stripes; on board, dark navy working dress and an orange life jacket.
+      prompt: "a dark navy coast guard officer's uniform with a white-topped peaked cap and two thin teal cuff stripes, a row of ribbon bars, a busy container harbour behind"
+    equipment:
+      zh: 两个巡逻艇中队共十八艘巡逻艇，一艘消防船、一套港口雷达和船舶自动识别系统，卡梅尼岛上有一个前进码头。
+      en: Eighteen patrol boats in two squadrons, a fireboat, a harbour radar and ship identification system, and a forward jetty on the city's island in the Kameni Isles.
+    notes:
+      zh: "海岸警卫队驻城邦卫队海上分队基地，下设第 1 和第 2 巡逻艇中队，负责港区、半岛沿岸和卡梅尼群岛中城邦那座小岛周围的海面。它每天给统计与预测局报一次「离港船只」的数字，正午钟敲过以后就贴在门口。现任卫队长[[per_0yt2xk]]在这里干了二十年，从艇长做到队长。"
+      en: "The Coast Guard is based at the City Guard Marine Division Base, with the 1st and 2nd Patrol Boat Squadrons, and covers the harbour, the peninsula's coast and the waters round the city's island in the Kameni Isles. Each day it gives the Office of Statistics and Forecasting the number of ships that left port, posted on the door after the noon bell. The present Commandant, [[per_0yt2xk]], spent twenty years here, rising from boat commander to its head."
+
+  - id: mil_em7p4n
+    state: div_b0atcb
+    parent: mil_qgbw17
+    type: guard
+    names: {zh: 城邦卫队城区卫队, en: City Guard Urban Command}
+    aliases: {zh: [城区卫队, 卡尔米拉城区卫队], en: [Urban Command, Kalmiran Urban Command]}
+    founded: "1958.06"
+    hq: poi_z363nj
+    garrisons: [poi_z363nj, poi_5jc096]
+    strength: 1900
+    commander:
+      title: {zh: 队长, en: Commander}
+      name: {zh: 塔蒂亚娜·维德马尔, en: Tatiana Vidmar}
+    motto: {zh: "看见，然后记录", en: "See, then record"}
+    uniform:
+      zh: 深藏青色制服和青绿色贝雷帽，执勤时外加一件青绿色反光背心，背后印着执勤编号。
+      en: The dark navy uniform and teal beret, with a teal reflective vest on duty that carries the wearer's duty number on the back.
+      prompt: "a dark navy uniform with a teal beret and a teal reflective vest over it, shoulder boards, glass towers and a metro entrance behind"
+    equipment:
+      zh: 四十辆装甲警车、三个城区巡逻营、陆界上的两个检查站，以及城邦卫队司令部监控中心和它的四万个摄像头。
+      en: Forty armoured police vehicles, three urban patrol battalions, the two checkpoints on the land border, and the Monitoring Centre at City Guard headquarters with its 40,000 cameras.
+    notes:
+      zh: "城区卫队是城邦卫队最大的部分，负责三面与瓦尼亚接壤的陆界、金融区、数据洞穴和地铁，也负责港口后面工人公寓区的巡逻。监控中心归它管，全岛最密的摄像网络是 2030 年代扩建的。每次目标议会门外有抗议，站在台阶下的都是它的人；宜居纲领联盟那张超出规定尺寸的海报就是它的巡逻队取下的。它的「出警时间」指标每季度公布一次，十年来从没有超过四分钟。"
+      en: "The Urban Command is the largest part of the City Guard. It holds the land border, which Vania surrounds on three sides, and guards the financial district, the data caverns and the metro, as well as patrolling the workers' blocks behind the port. The Monitoring Centre is under it, and the island's densest camera network was built out in the 2030s. Whenever there is a protest outside the Assembly of Targets, the people at the foot of the steps are its officers; the oversized poster of the Liveable Programme Alliance was taken down by one of its patrols. Its response-time target is published every quarter and in ten years has never gone over four minutes."
+
+  - id: mil_jahrfv
+    state: div_b0atcb
+    parent: mil_qgbw17
+    type: special
+    names: {zh: 城邦卫队快速反应分队, en: City Guard Rapid Response Unit}
+    aliases: {zh: [快速反应分队, 卡尔米拉快速反应分队], en: [Rapid Response Unit, Kalmiran Rapid Response Unit]}
+    founded: "2029.10"
+    hq: poi_z363nj
+    garrisons: [poi_z363nj, poi_5jc096]
+    strength: 160
+    commander:
+      title: {zh: 分队长, en: Unit Commander}
+      name: {zh: 林弈舟, en: Lin Yizhou}
+    motto: {zh: "九十秒", en: "Ninety seconds"}
+    uniform:
+      zh: 深灰色作战服、黑色头盔和防弹背心，青绿色臂章上是一个秒表；礼服与卫队相同。
+      en: Dark grey combat dress, a black helmet and body armour, and a teal armband showing a stopwatch; the same dress uniform as the rest of the Guard.
+      prompt: "a dark grey tactical uniform with body armour and a teal stopwatch armband, a black helmet held under the arm, a data centre corridor behind"
+    equipment:
+      zh: 两个突击排、一个狙击组、一个水下排爆组和一个网络入侵应对组，两架直升机随时待命。
+      en: Two assault platoons, a sniper team, an underwater bomb-disposal team and a network intrusion response team, with two helicopters on standby.
+    notes:
+      zh: "快速反应分队在 2029 年一伙武装人员闯进数据洞穴入口以后组建，名字里的「九十秒」是专家委员会给它定的指标：金融区和数据洞穴内任何报警九十秒内到达。它只有一百六十人，其中一个组专门对付网络入侵，在卡尔米拉人看来这和对付持枪的人同样要紧。分队成立以来真正开过的枪不超过十次，演习却每周都有。"
+      en: "The Rapid Response Unit was formed in 2029, after armed men forced their way into the entrance of the data caverns. The 'ninety seconds' of its motto is the target the Board of Experts set it: to reach any alarm in the financial district or the data caverns within ninety seconds. It has only 160 people, one team of whom deals with network intrusions, which Kalmirans think as pressing as dealing with gunmen. It has fired its weapons in earnest fewer than ten times since it was formed, but it exercises every week."

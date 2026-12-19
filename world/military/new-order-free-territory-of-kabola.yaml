@@ -1,0 +1,163 @@
+# Armed forces (M229): New Order Free Territory of Kabola (div_hm0zqz). An armed movement, not an army: the New Order
+# Vanguard Detachments, about 3,000 armed members and 2,000 reserves, hold the old southern naval base and the city of
+# Kabola. Every member of the movement must join; young men of the city are called up to patrols and checkpoints without
+# any written law; foreign volunteers recruited online train at the old North Barracks. Six forces: the detachments, the
+# assault teams, the City Defence Command (curfew, patrols, checkpoints), the Coastal Boat Squadron, the drone unit and
+# the Foreign Volunteers' Training Camp. The movement has no ranks (style E); the ladder below lists the titles of office
+# by which its members are addressed. Timeline: movement 2018.01, port seized 2018.06, Southern War 2022–2027 (as
+# irregulars), border clashes with Tsimarovo 2028–2029 (frozen along a DMZ), training camp 2039. Honours low: badges only.
+forces:
+  - id: mil_pf0rgy
+    state: div_hm0zqz
+    type: militia
+    names: {zh: 新秩序先锋支队, en: New Order Vanguard Detachments}
+    aliases: {zh: [卡波拉先锋支队, 武装支队指挥部], en: [Kabola Vanguard Detachments, Armed Detachments Command]}
+    founded: "2018.06"
+    hq: div_axvb2e
+    garrisons: [poi_nxtznt, poi_07ksph, poi_ard9j8]
+    strength: 3000
+    commander:
+      title: {zh: 指挥官, en: Commander}
+      name: {zh: 齐里·拉托沃, en: Tsiry Ratovo}
+    offices:
+      - title: {zh: 武装支队指挥部总指挥, en: Chief of the Armed Detachments Command}
+        name: {zh: 费特拉·拉韦洛, en: Fetra Ravelo}
+    motto: {zh: "在废墟上建立新秩序", en: "A new order on the ruins"}
+    ranks:
+      - {zh: 队员, en: Fighter}
+      - {zh: 班长, en: Section Leader}
+      - {zh: 小队长, en: Squad Leader}
+      - {zh: 艇长, en: Boat Captain}
+      - {zh: 教官, en: Instructor}
+      - {zh: 副队长, en: Deputy Team Leader}
+      - {zh: 队长, en: Team Leader}
+      - {zh: 总教官, en: Chief Instructor}
+      - {zh: 副指挥官, en: Deputy Commander}
+      - {zh: 指挥官, en: Commander}
+      - {zh: 总指挥, en: Chief of Command}
+      - {zh: 运动首领, en: Head of the Movement}
+    uniform:
+      zh: 黑色战术服和战术背心，深色头巾，左臂缝运动的臂章：黑底上一个缺口的白色圆环，被一道红色斜杠贯穿。没有军衔标志，指挥官和队长只在背心上用白漆写职衔；外籍志愿者在结训前戴灰色头巾。
+      en: Black tactical clothing and a combat vest with a dark head cloth, and on the left sleeve the movement's patch, a broken white ring pierced by a red slash on black. There are no rank insignia; commanders and team leaders have their title painted in white on the vest, and foreign volunteers wear grey head cloths until they finish training.
+      prompt: "black tactical clothing and a combat vest, a dark head cloth, a black sleeve patch with a broken white ring pierced by a red slash, a dusty checkpoint with concrete blocks behind"
+    equipment:
+      zh: 走私来的步枪、机枪和火箭筒，约六十辆加装机枪和无后坐力炮的改装皮卡，几十架改装民用无人机，旧海军南方军港留下的几艘巡逻艇和十多艘快艇；武器作坊设在旧海军船坞，燃料和弹药经梅纳瓦利转运。
+      en: Smuggled rifles, machine guns and rocket launchers, about sixty pick-up trucks fitted with machine guns and recoilless guns, some dozens of converted civilian drones, and a few patrol boats left at the old southern naval base with a dozen fast boats; the weapons workshop is in the old naval dockyard, and fuel and ammunition come through Menavaly.
+    notes:
+      zh: "先锋支队是新秩序运动的武装，2018 年六月由运动的退伍水兵和失业码头工人夺取卡波拉军港时组成，此后一直是自由领唯一的武装和实际的政府。没有成文的兵役法：运动成员都必须加入支队或其预备队，城里的青年男性常被直接叫到巡逻队和检查站执勤，拒绝的人会被扣发配给证。南方战争中支队以非正规武装参战，袭击阿拉齐纳的牧区村庄和水井；2028–2029 年它在北门公路一线抵挡了齐马罗沃国防军，冲突冻结在非军事区两侧。支队不设军衔，成员按「队长」「指挥官」这样的职衔称呼，向运动首领宣誓效忠；纠纷和「违纪」由支队就地处置，人权组织记录了多起未经审判的关押和处决。多数国家把支队列为恐怖组织。"
+      en: "The Vanguard Detachments are the New Order movement's armed wing, formed in June 2018 when the movement's discharged sailors and out-of-work dockers seized the Kabola naval base; since then they have been the territory's only armed force and its government in all but name. There is no written conscription law: every member of the movement must join the detachments or their reserve, and young men of the city are often simply summoned to patrols and checkpoints, those who refuse losing their ration cards. In the Southern War the detachments fought as irregulars, raiding villages and wells in the Alatsina grazing lands; in 2028–2029 they held the Tsimarovo Defence Forces on the North Gate road, and the fighting froze on either side of a demilitarised zone. The detachments have no ranks; members are addressed by titles of office such as team leader and commander and swear an oath of loyalty to the Head of the Movement. Disputes and 'breaches of discipline' are dealt with on the spot, and human-rights groups have recorded many detentions and executions without trial. Most states list the detachments as a terrorist organisation."
+
+  - id: mil_sgfbqv
+    state: div_hm0zqz
+    parent: mil_pf0rgy
+    type: other
+    names: {zh: 先锋支队突击队, en: Assault Teams of the Vanguard Detachments}
+    aliases: {zh: [先锋支队第 1 突击队, 先锋支队第 2 突击队], en: [1st Assault Team of the Vanguard Detachments]}
+    founded: "2018.06"
+    hq: poi_nxtznt
+    garrisons: [poi_nxtznt, poi_znvsxp]
+    strength: 900
+    commander:
+      title: {zh: 突击队总队长, en: Commander of the Assault Teams}
+      name: {zh: 托沃·拉马南特苏阿, en: Tovo Ramanantsoa}
+    motto: {zh: "第一个冲进去", en: "First through the gate"}
+    titles:
+      - {zh: "夺港队（运动对第 1 突击队的称呼，2018 年它夺取了军港正门和弹药库）", en: "The Port Team (the movement's name for the 1st Assault Team, which took the naval base's main gate and ammunition store in 2018)"}
+    honours:
+      - {zh: "先锋支队战斗章（2029 年运动首领下令第 1、第 2 突击队全体成员佩戴，北门公路防守）", en: "Vanguard Combat Badge (worn by every member of the 1st and 2nd Assault Teams by order of the Head of the Movement, 2029, for the North Gate road)"}
+    equipment:
+      zh: 四个突击队，每队约二百人，配改装皮卡、机枪、火箭筒和迫击炮；第 2 突击队另有反坦克导弹，是 2028 年从齐马罗沃国防军手里缴获的。
+      en: Four assault teams of about two hundred each, with technicals, machine guns, rocket launchers and mortars; the 2nd Assault Team also has anti-tank missiles captured from the Tsimarovo Defence Forces in 2028.
+    notes:
+      zh: "突击队是先锋支队的作战部队，四个队都由运动最老的成员和边境冲突中的老兵带领。第 1 突击队在 2018 年夺取了军港正门和弹药库，南方战争中又由[[per_b5hqrn]]率领袭击阿拉齐纳牧区的村庄和水井；第 2 突击队 2028 年在北门公路上挡住了齐马罗沃的装甲车。冲突冻结后，各队轮流守非军事区一侧的哨位，每队守三个月。2040 年运动把四个队合编，设突击队总队长统一指挥，此前它们直接听支队指挥官调遣。"
+      en: "The assault teams are the fighting core of the Vanguard Detachments, all four led by the movement's oldest members and veterans of the border clashes. The 1st Assault Team took the naval base's main gate and ammunition store in 2018 and, under [[per_b5hqrn]], raided villages and wells in the Alatsina grazing lands in the Southern War; the 2nd held Tsimarovo's armoured vehicles on the North Gate road in 2028. Since the fighting froze the teams have taken turns, three months at a time, at the posts on the movement's side of the demilitarised zone. In 2040 the movement put the four teams under a single Commander of the Assault Teams; before that they answered directly to the commander of the detachments."
+
+  - id: mil_hcktgf
+    state: div_hm0zqz
+    parent: mil_pf0rgy
+    type: command
+    names: {zh: 卡波拉城防指挥部, en: Kabola City Defence Command}
+    aliases: {zh: [先锋支队城防指挥部], en: [City Defence Command of Kabola]}
+    founded: "2029.06"
+    hq: div_axvb2e
+    zone: [div_axvb2e]
+    colour: "#3A3A3A"
+    garrisons: [poi_znvsxp, poi_86tdk4, poi_k133xp]
+    strength: 1200
+    commander:
+      title: {zh: 指挥官, en: Commander}
+      name: {zh: 费诺·拉汉塔马拉拉, en: Feno Rahantamalala}
+    motto: {zh: "宵禁之后，街上只有我们", en: "After curfew the streets are ours alone"}
+    equipment:
+      zh: 城内巡逻队和各检查站的步枪、手枪和二十多辆皮卡，混凝土路障，北门和贝拉纳两个边境检查站的通行证登记处，以及城里的广播喇叭。
+      en: Rifles, pistols and some twenty pick-ups for the city patrols and checkpoints, concrete road blocks, the pass offices at the North Gate and Berana border checkpoints, and the city's loudspeakers.
+    notes:
+      zh: "城防指挥部是边境冲突冻结后成立的，负责城里的宵禁巡逻、各检查站和两个边境检查站，实际上管着整座城：领地行政处的供水、供电和配给证都要经指挥官签批。巡逻队的大多数人是被征召来的城里青年，每人每月执勤十天，不领薪水，只多领一份配给。检查站查验通行证、搜查行人并收取过路费，这笔钱是运动的固定收入之一；被查出「违纪」的人由治安处带走，关进卡波拉运动看守所。现任指挥官[[per_6mt3e2]]在北门检查站干了十年。"
+      en: "The City Defence Command was set up after the border fighting froze and runs the curfew patrols, the checkpoints in the city and the two border checkpoints; in practice it governs the city, since the Territory Administration Office's water, power and ration cards all need its commander's signature. Most patrolmen are young men of the city who have been called up, serving ten days a month without pay for an extra ration. The checkpoints check passes, search passers-by and collect tolls, one of the movement's steady sources of money; anyone found in 'breach of discipline' is taken by the Order Section to the Kabola Movement Detention Centre. Its present commander, [[per_6mt3e2]], spent ten years at the North Gate checkpoint."
+
+  - id: mil_pecwh0
+    state: div_hm0zqz
+    parent: mil_pf0rgy
+    type: flotilla
+    names: {zh: 先锋支队海岸快艇队, en: Coastal Boat Squadron of the Vanguard Detachments}
+    aliases: {zh: [卡波拉海岸快艇队], en: [Kabola Coastal Boat Squadron]}
+    founded: "2018.07"
+    hq: poi_4w1ngs
+    garrisons: [poi_4w1ngs]
+    strength: 200
+    commander:
+      title: {zh: 队长, en: Commander}
+      name: {zh: 马埃里·拉扎菲马赫法, en: Mahery Razafimahefa}
+    motto: {zh: "海也是我们的", en: "The sea is ours too"}
+    uniform:
+      zh: 与支队相同的黑色战术服，外穿橙色充气救生背心，深色头巾在海上换成黑色毛线帽。
+      en: The detachments' black tactical clothing under an orange inflatable life vest, with a black knitted cap in place of the head cloth at sea.
+      prompt: "black tactical clothing under an orange inflatable life vest, a black knitted cap, a black sleeve patch with a broken white ring and a red slash, a rough grey sea and a fast boat behind"
+    equipment:
+      zh: 旧海军海岸巡逻艇支队留下的两艘巡逻艇（其中一艘是运动首领当年服役的「黑鸢」号，已很少出海）和十四艘装机枪的玻璃钢快艇，另有几艘改装渔船用来走私燃料。
+      en: Two patrol boats left by the old navy's coastal patrol boat flotilla (one of them Black Kite, on which the Head of the Movement once served, now rarely at sea) and fourteen fibreglass fast boats with machine guns, with a few converted fishing boats used to run fuel.
+    notes:
+      zh: "快艇队是运动夺港后一个月用旧海军南方舰队留在港里的巡逻艇组建的，是先锋支队唯一的水上力量。它在沿海拦截渔船收取「保护费」，为走私燃料和武器的船只护航，也在港外巡逻防止居民乘船出逃。2044 年以来快艇队多次在附近海域与邻国海军对峙，每次都在对方舰炮的射程边上掉头。队员多是当地渔民的儿子，队长[[per_v65ehx]]本人就曾是修船外机的机械员。"
+      en: "The Coastal Boat Squadron was formed a month after the movement took the port, from the patrol boats the old navy's Southern Fleet left in the harbour, and is the detachments' only force at sea. It stops fishing boats along the coast to collect 'protection fees', escorts the boats that smuggle fuel and arms, and patrols outside the harbour to stop residents leaving by boat. Since 2044 it has repeatedly faced neighbouring navies in nearby waters, each time turning back at the edge of their guns' range. Most of its members are sons of local fishermen; its commander, [[per_v65ehx]], once repaired outboard engines."
+
+  - id: mil_n3h8vk
+    state: div_hm0zqz
+    parent: mil_pf0rgy
+    type: other
+    names: {zh: 先锋支队无人机队, en: Drone Unit of the Vanguard Detachments}
+    aliases: {zh: [卡波拉无人机队], en: [Kabola Drone Unit]}
+    founded: "2040.05"
+    hq: div_axvb2e
+    garrisons: [poi_nxtznt]
+    strength: 80
+    commander:
+      title: {zh: 队长, en: Commander}
+      name: {zh: 里贾·拉科通德拉扎卡, en: Rija Rakotondrazaka}
+    motto: {zh: "我们在天上看着", en: "We are watching from above"}
+    equipment:
+      zh: 约四十架改装民用多旋翼无人机，可挂手榴弹或迫击炮弹；几架固定翼侦察无人机；零件经梅纳瓦利走私进来，在旧海军船坞的武器作坊里组装。
+      en: About forty converted civilian multicopters that can drop grenades or mortar bombs, a few fixed-wing reconnaissance drones, and parts smuggled in through Menavaly and assembled in the weapons workshop of the old naval dockyard.
+    notes:
+      zh: "无人机队起于 2037 年第 2 突击队里由[[per_wytaeb]]组建的无人机小组，2040 年独立成队。它的无人机一半在非军事区上空侦察，一半在城里夜间巡航，替城防指挥部盯着宵禁；拍下的画面也交给运动媒体中心剪成宣传短片。2045 年起邻国多次指控它的无人机越过非军事区投弹，运动从不承认。"
+      en: "The drone unit grew out of the drone group that [[per_wytaeb]] formed in the 2nd Assault Team in 2037 and became a unit of its own in 2040. Half its drones watch the demilitarised zone, the other half fly over the city at night to watch the curfew for the City Defence Command; their footage also goes to the movement's media centre to be cut into propaganda clips. Since 2045 neighbouring states have repeatedly accused its drones of crossing the demilitarised zone to drop munitions, which the movement has never admitted."
+
+  - id: mil_0m3zcw
+    state: div_hm0zqz
+    parent: mil_pf0rgy
+    type: other
+    names: {zh: 外籍志愿者训练营, en: Foreign Volunteers' Training Camp}
+    aliases: {zh: [卡波拉外籍志愿者训练营, 北兵营训练营], en: [Kabola Foreign Volunteers' Training Camp]}
+    founded: "2039.03"
+    hq: div_axvb2e
+    garrisons: [poi_07ksph]
+    strength: 340
+    commander:
+      title: {zh: 总教官, en: Chief Instructor}
+      name: {zh: 哈贾·拉扎卡马纳纳, en: Haja Razakamanana}
+    motto: {zh: "来的时候是外人，走出营门是自己人", en: "Strangers at the gate, our own when they leave"}
+    equipment:
+      zh: 旧海军北兵营的营房、操场和障碍场，卡波拉射击场，几辆训练用的改装皮卡和无人机。
+      en: The barrack blocks, drill ground and obstacle course of the old navy's North Barracks, the Kabola shooting range, and a few technicals and drones for training.
+    notes:
+      zh: "训练营设在旧海军的北兵营，2039 年起接收运动在网上招募来的外国志愿者，也训练本地被征召的青年。志愿者到达后护照由训练营收存，十二周训练期间不得离营，结训时向运动首领宣誓并领训练营结训章，然后分到各突击队。教官约四十人，大多是支队里打过边境冲突的老兵。多个国家已立法禁止本国公民前往训练营，并对回国的志愿者提起诉讼。"
+      en: "The training camp is in the old navy's North Barracks and since 2039 has taken in the foreign volunteers the movement recruits online, as well as local young men who have been called up. On arrival the volunteers hand their passports to the camp, which keeps them; they may not leave the camp during the twelve weeks of training, at the end of which they swear an oath to the Head of the Movement, receive the Training Camp Badge and are posted to the assault teams. Its forty or so instructors are mostly veterans of the border clashes. Several states have made it a crime for their citizens to go to the camp and have prosecuted volunteers who came home."

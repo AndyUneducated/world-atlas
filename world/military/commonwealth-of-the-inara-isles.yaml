@@ -1,0 +1,89 @@
+# Armed forces (M229): Commonwealth of the Inara Isles (div_4nnakk). No army: the Inara Coastal Patrol, about 800
+# volunteer men and women from eighteen, guards the fishing grounds, the pearl farms and the seaweed fields with fast
+# boats, enforces the lagoon laws, catches smugglers and rescues at sea; former members pass to a reserve of about
+# 2,000. Two island patrols, one at each base: the Inara Patrol (the main island and the three small islands) and the
+# Reny Patrol (the east island). Grades, not military ranks: seaman, helmsman, skipper, senior skipper, deputy
+# commander, commander. Honours: pomp low.
+forces:
+  - id: mil_krys2k
+    state: div_4nnakk
+    type: coast_guard
+    names: {zh: 伊纳拉海岸巡逻队, en: Inara Coastal Patrol}
+    aliases: {zh: [伊纳拉海岸巡逻队队部], en: [Inara Coastal Patrol headquarters]}
+    founded: "2018.02"
+    hq: poi_n8dkd8
+    garrisons: [poi_n8dkd8, poi_zrpr9b]
+    strength: 800
+    commander:
+      title: {zh: 队长, en: Commander}
+      name: {zh: 拉瓦卡·兰德里亚纳索洛, en: Ravaka Randrianasolo}
+    offices:
+      - title: {zh: 副队长, en: Deputy Commander}
+        name: {zh: 洛瓦·安德里亚纳里沃, en: Lova Andrianarivo}
+    motto: {zh: "风暴来之前，我们先出海", en: "Before the storm, we put to sea"}
+    honours:
+      - {zh: "儒艮奖章（集体嘉奖，2030，台风中找回失联的独木舟船队）", en: "Dugong Medal (unit citation, 2030, for finding a missing canoe flotilla in a typhoon)"}
+      - {zh: "潟湖守护奖章（集体授予，2041，十年间扣押越界拖网渔船二十三艘）", en: "Lagoon Guardian Medal (conferred on the Patrol, 2041, for seizing twenty-three trespassing trawlers in ten years)"}
+    ranks:
+      - {zh: 队员, en: Patrol Member}
+      - {zh: 舵手, en: Helmsman}
+      - {zh: 艇长, en: Skipper}
+      - {zh: 高级艇长, en: Senior Skipper}
+      - {zh: 副队长, en: Deputy Commander}
+      - {zh: 队长, en: Commander}
+    uniform:
+      zh: 白色短袖制服，深蓝色肩章上用白线绣职级（舵手一道、艇长两道、高级艇长三道、副队长和队长加一枚贝壳），白色软檐遮阳帽，帽徽是一条蓝色的儒艮绕着一只舷外浮杆独木舟；艇上穿深蓝色短袖作训服和橙色救生背心。
+      en: A white short-sleeved uniform with dark blue shoulder boards embroidered in white with the grade (one bar for a helmsman, two for a skipper, three for a senior skipper, a cowrie shell added for deputy commander and commander), a white soft-brimmed sun hat whose badge is a blue dugong curled round an outrigger canoe; on the boats, dark blue short-sleeved working dress and an orange life vest.
+      prompt: "a white short-sleeved coast guard uniform with dark blue shoulder boards embroidered with white bars and a cowrie shell, a white soft-brimmed sun hat with a blue dugong badge, a turquoise lagoon with coconut palms and a fast patrol boat behind"
+    equipment:
+      zh: 六艘巡逻艇（「儒艮」「鸡蛋花」「海芋」「珍珠」「肉桂」「信天翁」号），约二十五艘玻璃钢和充气快艇，一艘由没收的外国拖网渔船改装的训练艇，八只舷外浮杆帆独木舟用于潟湖浅水巡逻，以及在珍珠养殖场上空巡视的小型无人机；只配手枪和步枪。
+      en: Six patrol boats (Dugong, Frangipani, Sea Lily, Pearl, Cinnamon and Albatross), about twenty-five fibreglass and rigid inflatable fast boats, a training boat converted from a confiscated foreign trawler, eight outrigger sailing canoes for the shallow lagoon, and small drones over the pearl farms; it carries only pistols and rifles.
+    notes:
+      zh: "伊纳拉海岸巡逻队 2018 年群岛邦和平分离后组建，第一批志愿队员大多是渔民和星象航海学校的毕业生。群岛邦没有军队，巡逻队属海岸巡逻部，只管渔业和潟湖执法、缉私、海上搜救和外岛的急救运输，男女队员各占一半左右，队员不得加入政党。它守着潟湖里的珍珠养殖场和海藻田，也守着外海的渔场，岛民议会立法禁止外国渔船进入潟湖以后，扣押越界拖网渔船成了它最常见的任务。每逢风暴，所有巡逻艇先出海通知渔船回港，这是现任队长[[per_pfkjag]]当艇长时就坚持、当了队长后写进值班条例的规矩；选举时，快艇还负责把外岛的票箱运回首府。"
+      en: "The Inara Coastal Patrol was formed in 2018 after the Commonwealth's peaceful separation; its first volunteers were mostly fishers and graduates of the School of Star Navigation. The Commonwealth has no army: the Patrol belongs to the Ministry of Coastal Patrol and deals only with fisheries and lagoon enforcement, smuggling, rescue at sea and emergency transport from the outer islands; about half its members are women, and none may belong to a party. It guards the pearl farms and seaweed fields in the lagoons and the fishing grounds offshore, and since the Islanders' Assembly closed the lagoons to foreign fishing boats by law, seizing trespassing trawlers has been its most frequent task. Before every storm all the patrol boats put to sea to call the fishing boats home, a rule the present commander, [[per_pfkjag]], kept as a skipper and wrote into the standing orders as commander; at elections the fast boats carry the ballot boxes from the outer islands to the capital."
+
+  - id: mil_za1t62
+    state: div_4nnakk
+    parent: mil_krys2k
+    type: flotilla
+    names: {zh: 海岸巡逻队伊纳拉巡逻队, en: "Inara Patrol, Coastal Patrol"}
+    aliases: {zh: [伊纳拉岛巡逻队], en: [Inara Island Patrol]}
+    founded: "2018.02"
+    hq: poi_n8dkd8
+    zone: [div_t4rn8w]
+    colour: "#2E8B9A"
+    garrisons: [poi_n8dkd8]
+    strength: 460
+    commander:
+      title: {zh: 基地主任, en: Base Commander}
+      name: {zh: 米阿拉·拉索阿诺罗, en: Miala Rasoanoro}
+    motto: {zh: "珍珠筏上没有外人", en: "No strangers on the pearl rafts"}
+    equipment:
+      zh: 「珍珠」「肉桂」「信天翁」三艘巡逻艇，约十五艘快艇，训练艇和八只舷外浮杆帆独木舟，珍珠养殖场的无人机组。
+      en: The patrol boats Pearl, Cinnamon and Albatross, about fifteen fast boats, the training boat, the eight outrigger sailing canoes and the pearl-farm drone team.
+    notes:
+      zh: "伊纳拉巡逻队以首府的伊纳拉海岸巡逻基地为家，负责伊纳拉岛和三座小岛周围的潟湖、珊瑚礁和外海渔场，队部和巡逻队的新队员训练也在这里。首府潟湖里有群岛最大的珍珠养殖场，偷珍珠贝的小船多在无月的夜里来，巡逻队就用不点灯的帆独木舟在浅水里守夜。三座小岛没有医院，岛上的急病人都由它的快艇连夜送到首府。"
+      en: "The Inara Patrol is at home at the Inara Coastal Patrol Base in the capital and covers the lagoons, the reefs and the offshore fishing grounds around Inara Island and the three small islands; the Patrol's headquarters and the training of new members are there too. The capital's lagoon holds the largest pearl farms in the isles; the boats that come to steal pearl oysters come on moonless nights, so the patrol keeps watch in the shallows in sailing canoes without lights. The three small islands have no hospital, and their emergencies are carried to the capital overnight in its fast boats."
+
+  - id: mil_srenzq
+    state: div_4nnakk
+    parent: mil_krys2k
+    type: flotilla
+    names: {zh: 海岸巡逻队雷尼巡逻队, en: "Reny Patrol, Coastal Patrol"}
+    aliases: {zh: [雷尼岛巡逻队], en: [Reny Island Patrol]}
+    founded: "2018.02"
+    hq: poi_zrpr9b
+    zone: [div_gh1s9q]
+    colour: "#D98E3A"
+    garrisons: [poi_zrpr9b]
+    strength: 300
+    commander:
+      title: {zh: 基地主任, en: Base Commander}
+      name: {zh: 尼艾纳·拉齐马, en: Niaina Ratsima}
+    motto: {zh: "东边的海先到我们这里", en: "The eastern sea reaches us first"}
+    equipment:
+      zh: 「儒艮」「鸡蛋花」「海芋」三艘巡逻艇和约十艘快艇，一个潜水搜救组。
+      en: The patrol boats Dugong, Frangipani and Sea Lily, about ten fast boats and a diving rescue team.
+    notes:
+      zh: "雷尼巡逻队驻东岛的雷尼海岸巡逻基地，守着群岛最东面、最靠近外海渔场的一片海，台风多半先从这里登陆。巡逻队最老的三艘艇都在这里，现任队长[[per_pfkjag]]和海岸巡逻部长[[per_nq9v1h]]都是在雷尼基地的艇上从水手干起的。它扣押的越界拖网渔船比伊纳拉巡逻队多一倍，2030 年在台风中找回失联独木舟船队的也是这里的艇。"
+      en: "The Reny Patrol is based at the Reny Coastal Patrol Base on the east island and holds the easternmost stretch of sea, nearest the offshore fishing grounds, where most typhoons make landfall first. The Patrol's three oldest boats are here; both its present commander, [[per_pfkjag]], and the Minister of Coastal Patrol, [[per_nq9v1h]], started as seamen on boats from the Reny base. It has seized twice as many trespassing trawlers as the Inara Patrol, and it was boats from Reny that found the missing canoe flotilla in the typhoon of 2030."

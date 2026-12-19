@@ -1,0 +1,140 @@
+# Armed forces (M229): Kingdom of Lohavato (div_gd73a5). A volunteer army of about 4,000 men and women in two infantry
+# brigades, one in the capital and one in the port of Sambo that has kept watch on the northern border since the
+# Coastal War, and the Royal Guard, which guards the King and the palace monastery; defence rests mainly on the
+# Covenant League. Both forces are listed on the state's card. Ranks follow the British-Commonwealth pattern up to
+# major general, with general held by the King as an honorary rank; the Guard's officers hold Royal Army ranks.
+# Uniforms carry the orange-yellow sash of the national robe; the Guard wears the King's crimson.
+forces:
+  - id: mil_srzb6v
+    state: div_gd73a5
+    type: armed_forces
+    names: {zh: 洛哈瓦托皇家陆军, en: Royal Lohavato Army}
+    aliases: {zh: [洛哈瓦托陆军, 洛哈瓦托皇家陆军司令部], en: [Lohavatan Army, Royal Lohavato Army Headquarters]}
+    founded: "2018.01"
+    hq: poi_4epj78
+    garrisons: [poi_epmcyp]
+    strength: 3600
+    commander:
+      title: {zh: 总参谋长, en: Chief of Staff}
+      name: {zh: 菲蒂亚瓦纳·拉科通德拉贝, en: Fitiavana Rakotondrabe}
+    motto: {zh: "护佑国王，护佑佛法，护佑山谷", en: "Shield the King, shield the Dharma, shield the valleys"}
+    honours:
+      - {zh: "国民幸福奖章（集体颁发，2031，雨季断崖滑坡后的抢险和重建）", en: "National Happiness Medal (awarded to the army, 2031, for rescue and rebuilding after the rainy-season landslides on the escarpment)"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier}
+      - {zh: 少将, en: Major General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: 橄榄色常服，肩章，一排勋表，一条橘黄色的绶带从左肩斜挎到右腰，和国服的斜挎带一样；大檐帽的帽徽是金色八辐法轮，下面托着一块巨石。
+      en: An olive service uniform with shoulder boards and a row of ribbon bars, and an orange-yellow sash worn from the left shoulder to the right hip like the sash of the national robe; the peaked cap's badge is a gold eight-spoked wheel above a jutting rock.
+      prompt: "an olive service uniform with shoulder boards and a row of ribbon bars, an orange-yellow sash worn diagonally across one shoulder, a peaked cap with a gold eight-spoked wheel badge, tea terraces and a cliff behind"
+    equipment:
+      zh: 两个步兵旅的轻武器、迫击炮和无后坐力炮，约四十辆轻型装甲车，一个陆航分队的四架运输直升机，以及断崖山区的骡马运输队。
+      en: Small arms, mortars and recoilless guns for two infantry brigades, about forty light armoured vehicles, an aviation flight of four transport helicopters, and mule trains for the escarpment country.
+    notes:
+      zh: "洛哈瓦托皇家陆军 2018 年组建，宪法规定国王是军队的统帅，总参谋长由国王任命，不经议会。陆军全是志愿兵，十八至二十四岁的男女都可以入伍，服役三年后转入预备役，许多士兵入伍前在寺院里做过沙弥。陆军只有两个步兵旅，国防主要依靠圣约同盟，它平时更多的任务是雨季的山洪和滑坡抢险，2031 年断崖滑坡后全军获国民幸福奖章。沿海战争爆发后，第 2 步兵旅移驻北部边界，至今未撤回。每年法轮节，陆军的仪仗队跟在国王和僧团后面，沿转经道绕都城一周。"
+      en: "The Royal Lohavato Army was raised in 2018; under the constitution the King is its commander, and he appoints the Chief of Staff without reference to the Assembly. It is all volunteer: men and women aged 18 to 24 may enlist, serving three years before passing into the reserve, and many soldiers spent time as novices in a monastery before they joined. With only two infantry brigades it relies for defence mainly on the Covenant League, and in peacetime spends more of its effort on rainy-season floods and landslides; after the escarpment landslides of 2031 the whole army received the National Happiness Medal. When the Coastal War broke out the 2nd Infantry Brigade moved to the northern border, where it remains. At each Wheel Festival the army's guard of honour follows the King and the monks round the pilgrim path that circles the capital."
+
+  - id: mil_jctyk1
+    state: div_gd73a5
+    parent: mil_srzb6v
+    type: brigade
+    names: {zh: 洛哈瓦托皇家陆军第 1 步兵旅, en: "1st Infantry Brigade, Royal Lohavato Army"}
+    aliases: {zh: [洛哈瓦托第 1 步兵旅], en: [Lohavato 1st Infantry Brigade]}
+    founded: "2018.01"
+    hq: poi_4epj78
+    zone: [div_mt8f0c]
+    colour: "#B07A2A"
+    garrisons: [poi_4epj78, poi_epmcyp]
+    strength: 1600
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 马诺·拉韦洛松, en: Mano Ravelosona}
+    motto: {zh: "断崖下的第一道墙", en: "The first wall beneath the cliff"}
+    honours:
+      - {zh: "雷鸣之谷勋章（集体授予，2031，断崖滑坡抢险）", en: "Order of the Thundering Valley (conferred on the brigade, 2031, for the escarpment landslide rescue)"}
+    equipment:
+      zh: 三个步兵营和一个支援营，迫击炮、无后坐力炮和约二十辆轻型装甲车，另管洛哈瓦托射击场。
+      en: Three infantry battalions and a support battalion, with mortars, recoilless guns and about twenty light armoured vehicles; it also runs the Lohavato range.
+    notes:
+      zh: "第 1 步兵旅驻都城的洛哈瓦托兵营，负责都城和法拉纳断崖一带的山区。2031 年雨季断崖滑坡埋了山下的两个村子，全旅在泥里挖了十一天，救出四十多人，获雷鸣之谷勋章。旅里每年春天在射击场举行射箭比赛，输了的营要请全旅吃茶叶米糕。"
+      en: "The 1st Infantry Brigade is based at the Lohavato barracks in the capital and covers the capital and the hill country around the Farana escarpment. When a rainy-season landslide on the escarpment buried two villages below it in 2031, the whole brigade dug in the mud for eleven days and brought out more than forty people, earning the Order of the Thundering Valley. Every spring the brigade holds an archery contest at the range, and the losing battalion stands the whole brigade tea-leaf rice cakes."
+
+  - id: mil_kn8tf3
+    state: div_gd73a5
+    parent: mil_srzb6v
+    type: brigade
+    names: {zh: 洛哈瓦托皇家陆军第 2 步兵旅, en: "2nd Infantry Brigade, Royal Lohavato Army"}
+    aliases: {zh: [洛哈瓦托第 2 步兵旅], en: [Lohavato 2nd Infantry Brigade]}
+    founded: "2019.06"
+    hq: div_v9zhk4
+    zone: [div_v9zhk4]
+    colour: "#5E7F4A"
+    strength: 1500
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 诺罗马拉拉·安德里亚奈沃, en: Noromalala Andrianaivo}
+    motto: {zh: "北门由我们守", en: "We keep the northern gate"}
+    honours:
+      - {zh: "雷鸣之谷勋章（集体授予，2044，沿海战争期间守卫北部边界）", en: "Order of the Thundering Valley (conferred on the brigade, 2044, for guarding the northern border in the Coastal War)"}
+    equipment:
+      zh: 三个步兵营，约二十辆轻型装甲车，东海岸公路北部口岸的检查站和难民接待点。
+      en: Three infantry battalions, about twenty light armoured vehicles, and the checkpoint and refugee reception post at the northern crossings of the coast road.
+    notes:
+      zh: "第 2 步兵旅原驻港口桑博，负责东海岸。2043 年沿海战争把马索沃利的军队带到了王国的北部边界，时任旅长[[per_9fjhay]]率旅移驻北部，封闭东海岸公路上的口岸，又在山路边设点接收从法尼里逃来的难民，旅部此后一直留在北方。运往伊瓦洛的援助物资经王国的山路过境，由第 2 步兵旅护送。旅长[[per_a82k8e]]是王国第一位女旅长。"
+      en: "The 2nd Infantry Brigade was based at the port of Sambo and covered the east coast. When the Coastal War of 2043 brought Masovoly's army to the Kingdom's northern border, its then commander, [[per_9fjhay]], took the brigade north, closed the crossings on the coast road and set up posts beside the mountain road to receive refugees fleeing Faniry; the brigade headquarters has stayed in the north since. The aid for Ivalo that crosses the Kingdom by the mountain road travels under the brigade's escort. Its commander, [[per_a82k8e]], is the Kingdom's first woman to command a brigade."
+
+  - id: mil_vrx7fp
+    state: div_gd73a5
+    type: guard
+    names: {zh: 洛哈瓦托王室卫队, en: Royal Lohavato Guard}
+    aliases: {zh: [洛哈瓦托王室卫队总部], en: [Lohavatan Royal Guard]}
+    founded: "2017.09"
+    hq: poi_e7zkhj
+    garrisons: [poi_e7zkhj]
+    strength: 400
+    commander:
+      title: {zh: 卫队长, en: Commandant}
+      name: {zh: 马埃里·拉科托尼里纳, en: Mahery Rakotonirina}
+    motto: {zh: "国王睡着时，我们醒着", en: "When the King sleeps, we wake"}
+    titles:
+      - {zh: "御前卫队（2017 年安德里亚纳·塔纳六世恢复王国时所赐的称号）", en: "The King's Own (the title given by Andriana Tana VI when he restored the Kingdom in 2017)"}
+    honours:
+      - {zh: "王室功绩勋章（集体授予，2037，卫队成立二十周年）", en: "Royal Order of Merit (conferred on the Guard, 2037, its twentieth anniversary)"}
+    uniform:
+      zh: 礼服是白色及膝交领长袍式上衣，一条深红色绶带从左肩斜挎下来，与国王的绶带同色；头戴金线刺绣的圆帽，佩一把短刀，换岗时背着长弓和箭囊。执勤时穿橄榄色常服，戴深红色贝雷帽。
+      en: In full dress, a white knee-length wrap-collared tunic with a deep crimson sash from the left shoulder, the King's own colour, and a gold-embroidered round cap, a short sword at the belt and, at the changing of the guard, a longbow and quiver; on duty, the olive service uniform with a crimson beret.
+      prompt: "a white knee-length wrap-collared ceremonial tunic with a deep crimson sash across one shoulder, a gold-embroidered round cap, a longbow and quiver on the back, a golden-roofed palace and a cliff behind"
+    equipment:
+      zh: 轻武器和礼仪用的长弓、短刀，两辆装甲轿车和一支摩托车护卫队。
+      en: Small arms, ceremonial longbows and short swords, two armoured cars and a motorcycle escort.
+    notes:
+      zh: "王室卫队在 2017 年王国恢复时由国王的侍从和山区部族的弓手组成，比皇家陆军还早几个月。它守卫金顶宫、王宫寺院和国王的出行，卫队长由国王亲自任命，官兵佩皇家陆军军衔。每天中午卫队在金顶宫前换岗，卫兵背着长弓、穿白色长袍，是都城最受游客欢迎的场面。卫队里有好几位全国射箭冠军，每年法轮节都要在王宫广场上表演射箭。"
+      en: "The Royal Guard was formed when the Kingdom was restored in 2017, from the King's attendants and the archers of the hill clans, a few months before the Royal Army. It guards the Golden Palace, the palace monastery and the King on his journeys; its commandant is appointed by the King in person and its officers hold Royal Army ranks. Every day at noon the guard is changed in front of the Golden Palace, the guardsmen in white robes with longbows on their backs, the sight in the capital most loved by visitors. The Guard counts several national archery champions, who shoot before the palace each Wheel Festival."
+
+  - id: mil_hx32b9
+    state: div_gd73a5
+    parent: mil_vrx7fp
+    type: guard
+    names: {zh: 洛哈瓦托王室卫队金顶宫卫营, en: Golden Palace Guard Battalion}
+    aliases: {zh: [王室卫队金顶宫卫营, 金顶宫卫营], en: [Golden Palace Guard Battalion of the Royal Guard]}
+    founded: "2017.09"
+    hq: poi_e7zkhj
+    strength: 300
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 塔维·拉索阿里马纳纳, en: Tavy Rasoarimanana}
+    motto: {zh: "金顶之下，一步不离", en: "Beneath the golden roof, never a step away"}
+    honours: []
+    equipment:
+      zh: 三个卫兵连和一个弓手排，轻武器和礼仪长弓。
+      en: Three guard companies and a platoon of archers, with small arms and ceremonial longbows.
+    notes:
+      zh: "金顶宫卫营是王室卫队的主力，三个连轮流守卫金顶宫和王宫寺院，负责每天中午的换岗仪式。卫队长[[per_a66f4d]]在这里从排长做到营长。营里的弓手排全由射箭比赛的优胜者组成，国王出巡时骑马走在车队最前面。"
+      en: "The Golden Palace Guard Battalion is the core of the Royal Guard; its three companies take turns guarding the Golden Palace and the palace monastery and perform the noon changing of the guard. The Guard's commandant, [[per_a66f4d]], rose in it from platoon leader to battalion commander. Its archer platoon is drawn entirely from winners of archery contests and rides at the head of the King's procession when he travels."

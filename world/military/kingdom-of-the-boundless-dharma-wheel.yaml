@@ -1,0 +1,174 @@
+# Armed forces (M229): Kingdom of the Boundless Dharma Wheel (div_zw79v9). A landlocked monastic theocracy of 300,000
+# on the Ranovan highlands, modelled on the old Ganden Phodrang: the Dharma Protector Corps of some 2,800 light
+# infantry, raised from tenants' sons as part of their labour dues and officered only by ordained monks; the Pass
+# Wardens on the South Gate and the Snow Parasol Pass; and the White Parasol Guard of monk guards (dob-dob style) at
+# the palace. No air force, no general conscription. The ladder follows the old Tibetan decimal ranks (chupon,
+# dingpon, gyapon, rupon, dapon) under Chinese names already used on the state's cards: 什长、百长、营主、统领.
+# The Corps' two battalions are named after the monasteries that raised them and hold the kingdom's two localities.
+# Honours: none; monks accept no secular honours and the kingdom has no orders.
+forces:
+  - id: mil_vgvy2c
+    state: div_zw79v9
+    type: armed_forces
+    names: {zh: 护法军, en: Dharma Protector Corps, art-x-ranova: "Miaramila ny Dharma"}
+    aliases: {zh: [护法军总部, 转轮无边法王国护法军], en: [Dharma Protector Corps headquarters]}
+    founded: "2017.11"
+    hq: poi_zk2ss8
+    garrisons: [poi_zk2ss8, poi_hfp388, bld_8bafb6]
+    strength: 2800
+    commander:
+      title: {zh: 统领, en: Commander}
+      name: {zh: 尊者拉扎卡, en: Venerable Razaka}
+    offices:
+      - title: {zh: 护法军副统领, en: Deputy Commander of the Dharma Protector Corps}
+        name: {zh: 尊者兰德里, en: Venerable Randry}
+      - title: {zh: 护法军掌律僧, en: Disciplinarian of the Dharma Protector Corps}
+        name: {zh: 尊者海里, en: Venerable Hery}
+    motto: {zh: "护法如护眼", en: "Guard the Dharma as you guard your eyes"}
+    honours: []
+    ranks:
+      - {zh: 什长, en: Leader of Ten (chupon)}
+      - {zh: 廿五长, en: Leader of Twenty-Five (dingpon)}
+      - {zh: 百长, en: Leader of a Hundred (gyapon)}
+      - {zh: 翼长, en: Wing Leader (rupon)}
+      - {zh: 营主, en: Battalion Master (dapon)}
+      - {zh: 副统领, en: Deputy Commander}
+      - {zh: 统领, en: Commander}
+    uniform:
+      zh: 士兵穿土黄色粗布野战短褂和绑腿，外披一条深紫红色毛呢披单，腰系素赭色腰带，脚穿红黑镶边的毡靴，头缠紫红色头巾；军官都是受戒僧人，剃发，把紫红色僧袍裹在野战短褂外面，腰带上挂一枚铜金刚杵徽。军衔不戴肩章，以腰带上垂下的藏红色流苏数目区分：什长一条，统领七条。
+      en: Soldiers wear an ochre homespun field tunic and puttees under a deep maroon woollen shawl, a plain ochre sash, red-and-black trimmed felt boots and a maroon head-cloth; officers, all ordained monks, keep their heads shaven and wrap the maroon monastic robe over the field tunic, with a brass vajra badge on the sash. There are no shoulder boards; rank is shown by saffron tassels hanging from the sash, one for a Leader of Ten and seven for the Commander.
+      prompt: "shaven head, a deep maroon monastic robe wrapped over an ochre field tunic, a plain ochre sash hung with saffron tassels and a small brass vajra badge, red-and-black felt boots, terraced hills and a monastery behind"
+    equipment:
+      zh: 约二千支旧式步枪和半自动步枪、二十四挺轻机枪、十八门迫击炮（60 毫米和 81 毫米）、四辆旧式轮式装甲车和约四百头骡子组成的骡队，另有一批手摇发电的电台；没有火炮和飞机。
+      en: About 2,000 old bolt-action and semi-automatic rifles, 24 light machine guns, 18 mortars (60 mm and 81 mm), four old wheeled armoured cars and a mule train of some 400 mules, with a set of hand-cranked radios; no artillery and no aircraft.
+    notes:
+      zh: "护法军是第八世法王[[per_f5w2vf]]立国后的 2017 年由雪伞山各大寺的护寺僧改编而成，至今仍按寺院编营：每个营由一座大寺供养和征召，营名就是寺名。士兵是佃农子弟，十八岁以上按劳役派入军中服役两年，服役期间家里的劳役减半；军官必须是受戒僧人，大多是在大经学院没读完、回寺当护寺僧的僧人。军衔沿用高原旧制的十进位：什长、廿五长、百长、翼长、营主，统领由大僧伽会议推举、法王任命。每天出操前先诵《白伞盖陀罗尼》，营里不许喝酒、不许杀生，伙房不做肉，只有骡队的赶脚人可以吃干肉。统领[[per_e174ar]]主张护法军只守山口，不进庄园替寺院催租，这在大寺住持中颇有争议。"
+      en: "The Dharma Protector Corps was formed in 2017, after the Eighth Dharma King [[per_f5w2vf]] founded the kingdom, from the guardian-monks of the great monasteries of the Snow Parasol range, and it is still raised by monastery: each battalion is kept and recruited by one great monastery and bears its name. Its soldiers are tenants' sons who, at eighteen or over, serve two years as part of their family's labour dues, which are halved while they serve; its officers must be ordained monks, most of them men who left the Great College before the end of the course and returned to their monasteries as guardian-monks. Its ranks keep the old decimal ladder of the highlands, Leader of Ten, of Twenty-Five, of a Hundred, Wing Leader and Battalion Master, and its Commander is put forward by the Great Sangha Council and appointed by the Dharma King. Every morning drill begins with the White Parasol dharani; there is no drinking or killing in the camps and the kitchens cook no meat, except for the muleteers, who may eat dried meat. The Commander, [[per_e174ar]], holds that the Corps should guard the passes and never go into the estates to collect rents for the monasteries, a view that sits badly with many abbots."
+
+  - id: mil_01qzdc
+    state: div_zw79v9
+    parent: mil_vgvy2c
+    type: other
+    names: {zh: 护法军第一营, en: "1st Battalion, Dharma Protector Corps"}
+    aliases: {zh: [雪伞大寺护法营, 护法军第一营（雪伞大寺护法营）], en: [Great Monastery of the Snow Parasol Battalion]}
+    founded: "2017.11"
+    hq: poi_zk2ss8
+    zone: [div_zqxatj]
+    colour: "#8C2F39"
+    garrisons: [poi_zk2ss8, bld_8bafb6]
+    strength: 1300
+    commander:
+      title: {zh: 营主, en: Battalion Master}
+      name: {zh: 尊者托基, en: Venerable Toky}
+    motto: {zh: "雪伞之下，无畏", en: "Beneath the Snow Parasol, without fear"}
+    equipment:
+      zh: 五个步兵百人队、一个迫击炮百人队（十二门迫击炮）、全部四辆装甲车和护法军总部的骡队，另派一个百人队守法王粮仓。
+      en: Five infantry hundreds, a mortar hundred with twelve mortars, all four armoured cars and the Corps headquarters' mule train, with one hundred detached to guard the Dharma King's Granary.
+    notes:
+      zh: "第一营由雪伞大寺供养和征召，与护法军总部同驻都城西南的山坡营地，防区是都城安巴尼埃洛和雪伞山西坡。营里的士兵多是雪伞大寺庄园的佃农子弟，每年白伞节时全营沿法王出巡的路线列队，负责轿子外圈的警戒，内圈由白伞侍卫负责。它的一个百人队常年守法王粮仓，护送各寺上交的红米入仓。全军仅有的迫击炮百人队和四辆装甲车都编在本营，装甲车平时停在营地的骡马厩旁边，一年只开出来两次。"
+      en: "The 1st Battalion is kept and recruited by the Great Monastery of the Snow Parasol and shares the hillside camp south-west of the capital with Corps headquarters; it holds the capital, Ambanielo, and the western slopes of the Snow Parasol range. Most of its soldiers are sons of tenants on the Great Monastery's estates, and at each Festival of the White Parasol the whole battalion lines the Dharma King's route and keeps the outer ring round the palanquin, the White Parasol Guard keeping the inner. One of its hundreds stands guard at the Dharma King's Granary all year and escorts the red rice the monasteries send in. The Corps' only mortar hundred and its four armoured cars belong to the battalion; the cars stand beside the mule stables and are driven out twice a year."
+
+  - id: mil_c8x5r6
+    state: div_zw79v9
+    parent: mil_vgvy2c
+    type: other
+    names: {zh: 护法军第二营, en: "2nd Battalion, Dharma Protector Corps"}
+    aliases: {zh: [瓦瓦拉诺南寺护法营, 护法军第二营（瓦瓦拉诺南寺护法营）], en: [South Monastery of Vavarano Battalion]}
+    founded: "2018.01"
+    hq: poi_hfp388
+    zone: [div_qhbbr0]
+    colour: "#C98A2B"
+    garrisons: [poi_hfp388]
+    strength: 1100
+    commander:
+      title: {zh: 营主, en: Battalion Master}
+      name: {zh: 尊者齐里, en: Venerable Tsiry}
+    motto: {zh: "南门不为恶开", en: "The south gate opens to no evil"}
+    titles:
+      - {zh: "守南门营（2049 年[[per_mhnbsh]]亲赐的称号，表彰 2046 年南关关闭时上山口驻守三个月）", en: "Keeper of the South Gate (a name given by [[per_mhnbsh]] in 2049 for holding the pass for three months while the South Gate was closed in 2046)"}
+    equipment:
+      zh: 四个步兵百人队、一个装备六门 60 毫米迫击炮的支援百人队和一支一百二十头骡子的骡队，在南关常驻一个百人队。
+      en: Four infantry hundreds, a support hundred with six 60 mm mortars and a mule train of 120 mules, with one hundred stationed at the South Gate Pass.
+    notes:
+      zh: "第二营由瓦瓦拉诺南寺供养和征召，驻瓦瓦拉诺兵营，防区是南部的关城瓦瓦拉诺和通往太阳神国度的商道。它的一个百人队常驻南关，协助关隘巡守队查验通行证，王国与太阳神国度争夺山口和朝圣者时总是先派它上去。现任统领[[per_e174ar]]在本营从什长做到营主，营里的老兵至今把他当作自己人。2046 年南关关闭，全营上山口驻守三个月，2049 年法王为此亲赐「守南门营」的称号，营旗上多了一道白边。"
+      en: "The 2nd Battalion is kept and recruited by the South Monastery of Vavarano and is based at Vavarano Barracks; it holds the southern gate town of Vavarano and the trade road to the Realm of the Sun God. One of its hundreds is stationed at the South Gate Pass to help the Pass Wardens check permits, and whenever the kingdom and the Realm of the Sun God quarrel over the passes and the pilgrims it is the first sent up. The present Commander, [[per_e174ar]], rose from Leader of Ten to Battalion Master in this battalion, and its old hands still count him as one of their own. When the South Gate was closed in 2046 the whole battalion held the pass for three months, and in 2049 the Dharma King gave it the name Keeper of the South Gate, adding a white border to its banner."
+
+  - id: mil_n4x2k8
+    state: div_zw79v9
+    type: border
+    names: {zh: 关隘巡守队, en: Pass Wardens}
+    aliases: {zh: [转轮无边法王国关隘巡守队], en: [Pass Wardens of the Dharma Wheel]}
+    founded: "2018.04"
+    hq: poi_ppkr9x
+    garrisons: [poi_ppkr9x, poi_8eggc4]
+    strength: 360
+    commander:
+      title: {zh: 巡守长, en: Chief Warden}
+      name: {zh: 尊者安佐, en: Venerable Anjo}
+    offices:
+      - title: {zh: 关隘巡守队副巡守长, en: Deputy Chief Warden of the Pass Wardens}
+        name: {zh: 尊者索洛, en: Venerable Solo}
+    motto: {zh: "山口即戒", en: "The pass is a precept"}
+    ranks:
+      - {zh: 巡守什长, en: Warden Leader of Ten}
+      - {zh: 巡守百长, en: Warden Leader of a Hundred}
+      - {zh: 副巡守长, en: Deputy Chief Warden}
+      - {zh: 巡守长, en: Chief Warden}
+    uniform:
+      zh: 灰褐色厚呢野战服外披羊皮里的紫红色毡斗篷，左臂系一条藏红色臂章，上绣白伞；脚穿高筒毡靴，冬夜戴护耳毡帽。军官是剃发的僧人，斗篷下露出紫红色僧袍的下摆。
+      en: A grey-brown heavy wool field uniform under a sheepskin-lined maroon felt cloak, with a saffron armband embroidered with a white parasol on the left arm, tall felt boots and an ear-flapped felt cap on cold nights; the officers are shaven-headed monks whose maroon robes show below the cloak.
+      prompt: "shaven head, a sheepskin-lined maroon felt cloak over a grey-brown wool field uniform and the hem of a maroon monastic robe, a saffron armband with a white parasol, tall felt boots, a stone watchtower on a cloudy mountain pass behind"
+    equipment:
+      zh: 步枪、望远镜、手摇电台、两辆皮卡车、几十匹山地马和骡子，东部山口有一台圣约同盟援助的热成像仪。
+      en: Rifles, binoculars, hand-cranked radios, two pickup trucks and a few dozen mountain horses and mules, with a thermal camera on the eastern pass supplied by the Covenant League.
+    notes:
+      zh: "关隘巡守队不属护法军，归法政院关隘与朝圣司管辖，负责王国各山口的巡逻和查验通行证：农户离开庄园须持住持签发的通行证，朝圣者须持寺院的路条，出境的人都要在关口登记。队员一半是受戒僧人，一半是边境山村的平信徒子弟，后者以劳役抵兵役，服役三年。总部设在南关，下有南关分队和东部山口分队，另在西面通往民族军团国的山路上设几个季节性哨卡。人权组织批评巡守队把逃离庄园的佃农押回原寺；巡守长[[per_sa4xtt]]则说队里只认通行证，不问人是谁家的。"
+      en: "The Pass Wardens are not part of the Dharma Protector Corps but answer to the Office of Passes and Pilgrimage of the Hall of Dharma Governance; they patrol the kingdom's passes and check permits: tenants leaving their estates need a pass signed by their abbot, pilgrims a monastery's road-letter, and everyone leaving the country is entered at the gate. Half the Wardens are ordained monks and half are lay sons of the border villages, who serve three years in place of labour dues. Their headquarters is at the South Gate Pass, with the South Gate Detachment and the Eastern Passes Detachment under it and a few seasonal posts on the western mountain tracks to the National Legionary State. Human-rights groups accuse the Wardens of returning runaway tenants to their monasteries; the Chief Warden, [[per_sa4xtt]], says the Wardens look only at the pass and never ask whose man a traveller is."
+
+  - id: mil_t7w5p3
+    state: div_zw79v9
+    parent: mil_n4x2k8
+    type: border
+    names: {zh: 关隘巡守队东部山口分队, en: "Eastern Passes Detachment, Pass Wardens"}
+    aliases: {zh: [东部山口分队, 关隘巡守队东山口分队], en: [Eastern Passes Detachment]}
+    founded: "2018.04"
+    hq: poi_8eggc4
+    garrisons: [poi_8eggc4]
+    strength: 120
+    commander:
+      title: {zh: 分队百长, en: "Leader of a Hundred, Detachment Commander"}
+      name: {zh: 尊者安德里, en: Venerable Andry}
+    motto: {zh: "云起则醒", en: "When the clouds rise, wake"}
+    equipment:
+      zh: 雪伞山口哨所的三座石头哨楼和 2043 年增设的两座哨所，一台热成像仪、两部电台、十几匹山地马。
+      en: The three stone watchtowers of the Snow Parasol Pass Post and the two posts added in 2043, a thermal camera, two radios and a dozen mountain horses.
+    notes:
+      zh: "东部山口分队驻雪伞山口哨所，守通往齐马罗沃的雪伞山口，是巡守队里最苦的一支：哨所在海拔两千七百多米的山口上，常年云雾，队员一住就是三个月。齐马罗沃的党卫队多次越过山口追捕逃亡者，2043 年后分队在山口两侧各增设一座哨所，夜里点灯互相照应。翻山逃来的人先在哨所登记，再由分队护送下山到东谷难民营。巡守长[[per_sa4xtt]]曾在这里当了六年百长，现任百长[[per_dy431k]]是他当年手下的什长。"
+      en: "The Eastern Passes Detachment is based at the Snow Parasol Pass Post and holds the Snow Parasol Pass to Tsimarovo, the hardest posting in the Wardens: the post stands above 2,700 metres in near-constant cloud, and its men stay up for three months at a time. Tsimarovo's Protection Squadron has crossed the pass many times in pursuit of fugitives, and since 2043 the detachment has kept a post on each flank of the pass, lighting lamps at night to answer one another. People who come over the mountains are entered at the post and then escorted down to the East Valley Refugee Camp. The Chief Warden, [[per_sa4xtt]], served six years here as Leader of a Hundred; the present Leader of a Hundred, [[per_dy431k]], was one of his Leaders of Ten."
+
+  - id: mil_h8q3r6
+    state: div_zw79v9
+    type: guard
+    names: {zh: 白伞侍卫, en: White Parasol Guard}
+    aliases: {zh: [白伞宫侍卫, 法王白伞侍卫], en: [Guard of the White Parasol Palace]}
+    founded: "2017.10"
+    hq: bld_wj8fxc
+    strength: 160
+    commander:
+      title: {zh: 侍卫长, en: Captain of the Guard}
+      name: {zh: 尊者伊亚里, en: Venerable Iary}
+    motto: {zh: "白伞所覆，诸恶不侵", en: "Under the white parasol no harm enters"}
+    ranks:
+      - {zh: 侍卫什长, en: Leader of Ten of the Guard}
+      - {zh: 侍卫百长, en: Leader of a Hundred of the Guard}
+      - {zh: 侍卫营主, en: Battalion Master of the Guard (styled Captain)}
+    uniform:
+      zh: 紫红色僧袍袒右肩，肩头和腰间用厚布垫高，显得魁梧；腰系绣着小白伞的藏红色腰带，手持一根包铁头的长木杖，脚穿高筒红毡靴。白伞节出巡时外加白色哈达和金黄色坎肩。
+      en: The maroon monastic robe with the right shoulder bare, padded thick at the shoulders and waist to look broader, a saffron sash embroidered with a small white parasol, a long iron-shod wooden staff and tall red felt boots; at the Festival of the White Parasol they add a white silk scarf and a golden-yellow vest.
+      prompt: "shaven head, a deep maroon monastic robe leaving the right shoulder bare with thickly padded shoulders, a saffron sash embroidered with a small white parasol, holding a long iron-shod staff, a white-walled palace on a ridge behind"
+    equipment:
+      zh: 包铁长杖和藏刀为主，宫内武库里有一批手枪和二十支步枪，出巡时由第一营负责外圈的枪械警戒。
+      en: Mostly iron-shod staves and long knives, with a palace armoury of pistols and twenty rifles; on processions the 1st Battalion's riflemen keep the outer ring.
+    notes:
+      zh: "白伞侍卫是白伞宫和法王本人的卫队，一百六十人全是受戒僧人，仿照高原大寺旧日的护寺僧（「朵朵」）组建：个子高大、肩头垫厚，手持长杖，在法会和出巡时开道、维持秩序。侍卫不归护法军统领指挥，直属法王侍从院，侍卫长由法王亲自任命。它的军衔与护法军同名，只在前面加「侍卫」二字。法王四岁坐床以来，侍卫一直随侍左右，白伞节出巡时轿子周围的内圈由侍卫负责，外圈由护法军第一营负责。"
+      en: "The White Parasol Guard protects the White Parasol Palace and the Dharma King in person. All 160 of its men are ordained monks, modelled on the guardian-monks (dob-dob) of the great highland monasteries of old: tall men with padded shoulders and long staves who clear the way and keep order at ceremonies and processions. The Guard does not answer to the Commander of the Corps but to the Household of the Dharma King, and its Captain is appointed by the Dharma King himself. Its ranks carry the Corps' names with 'of the Guard' added. It has attended the Dharma King since his enthronement at four; at the Festival of the White Parasol it keeps the inner ring round the palanquin, and the Corps' 1st Battalion the outer."

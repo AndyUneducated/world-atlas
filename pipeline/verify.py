@@ -1115,6 +1115,23 @@ def check_orders(world: World, ents: dict) -> dict[str, list[str]]:
     return {"orders and decorations (M221)": bad}
 
 
+def check_forces(world: World, ents: dict) -> dict[str, list[str]]:
+    """M229: every force is well formed (military.annotate's problems, run again on the built data), every commander's
+    rank is on their state's ladders, and every force with a defence zone is drawn in zones.geojson."""
+    from atlas import military as M
+    work = json.loads(json.dumps({k: v for k, v in ents.items() if v.get("kind") != "force"}))
+    for e in work.values():
+        e.pop("garrisons", None)
+    bad = M.annotate(world, work) + M.rank_errors(ents)
+    zf = OUT / "zones.geojson"
+    drawn = {f["properties"].get("id") for f in json.loads(zf.read_text(encoding="utf-8"))["features"]} if zf.exists() else set()
+    bad += [f"{e['id']} {e['names']['zh']}: its defence zone is not in zones.geojson" for e in ents.values()
+            if e.get("kind") == "force" and e["force"].get("zone") and e["id"] not in drawn]
+    forces = [e for e in ents.values() if e.get("kind") == "force"]
+    print(f"     forces: {len(forces)} in {len({e['state'] for e in forces})} states, {len(drawn - {None})} defence zones")
+    return {"armed forces (M229)": bad}
+
+
 def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
     """The search box's explore list reaches everything it is meant to (M177), by the rules SearchBox follows: every
     state sits under China, the United States or an island of states (an island region's bounds hold its centre);
@@ -1161,7 +1178,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents), lambda: check_orders(world, ents)):
+                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents)):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))

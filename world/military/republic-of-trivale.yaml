@@ -1,0 +1,180 @@
+# Armed forces (M229): Republic of Trivale (div_wnxb26). A conscript defence force of 12,000 in which soldiers of the
+# three communities serve in the same companies: two mountain infantry brigades (the 1st on the Lower Valley ceasefire
+# line, the 2nd in the north and south valleys) and an air-defence battalion; no aircraft, no divisions. Brigade
+# commands rotate among the Catholic, Muslim and Hearth communities by a rule written down in the 2030s; the
+# Commander-in-Chief and his two deputies must come from the three communities. Only two generals: the
+# Commander-in-Chief (major general) and the commander of the 1st Brigade on the line (brigadier general). The Border
+# and Coast Guard belongs to the Ministry of the Interior and has its own ranks. Honours: pomp low.
+forces:
+  - id: mil_56g3en
+    state: div_wnxb26
+    type: armed_forces
+    names: {zh: 共和国国防军, en: Republican Defence Force, art-x-vanian: "Republikanska obrana"}
+    aliases: {zh: [特里瓦莱共和国国防军, 特里瓦莱国防军], en: [Trivalean Defence Force]}
+    founded: "1940.06"
+    hq: poi_keemp4
+    garrisons: [poi_keemp4, poi_zh302y, poi_f3w0vk]
+    strength: 12000
+    commander:
+      title: {zh: 总司令, en: Commander-in-Chief}
+      name: {zh: 拉蒂·戈拉凯利, en: Rati Gorakeli}
+    offices:
+      - title: {zh: 第一副总司令（天主教共同体）, en: First Deputy Commander-in-Chief (Catholic Community)}
+        name: {zh: 亚内兹·斯托拉尔, en: Janez Stolar}
+      - title: {zh: 副总司令（穆斯林共同体）, en: Deputy Commander-in-Chief (Muslim Community)}
+        name: {zh: 埃米尔·哈利洛维奇, en: Emir Halilovich}
+    motto: {zh: "三条山谷，一道防线", en: "Three valleys, one line"}
+    titles: []
+    honours:
+      - {zh: "三谷勋章（集体授予，2020，谷地战争中掩护下谷难民撤出）", en: "Order of the Three Valleys (conferred on the force, 2020, for covering the flight of the Lower Valley refugees in the Valley War)"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+    uniform:
+      zh: 灰绿色常服，肩章，左胸一排勋表；右臂是三谷臂章，一块灰绿底上绣三条并排的白色山谷线。山地步兵戴深灰色毡制山地帽，军官帽徽是一口银色的井。士兵的识别牌上不写教派。
+      en: A grey-green service uniform with shoulder boards and a row of ribbon bars; on the right sleeve the Three Valleys patch, three white valley lines side by side on grey-green. Mountain infantry wear a dark grey felt mountain cap, and officers' cap badges show a silver well. A soldier's identity tag does not record a community.
+      prompt: "a grey-green service uniform with shoulder boards and a row of ribbon bars, a dark grey felt mountain cap with a small silver well badge, a sleeve patch with three white valley lines, mountain valleys behind"
+    equipment:
+      zh: 轻型轮式装甲车约九十辆、八十一毫米和一百二十毫米迫击炮、便携式防空导弹，六架运输直升机停在梅杜里机场的一角；没有坦克，没有战斗机。
+      en: About 90 light wheeled armoured vehicles, 81 mm and 120 mm mortars, portable air-defence missiles and six transport helicopters kept in a corner of Meduri Airport; no tanks and no combat aircraft.
+    notes:
+      zh: "共和国国防军在 1940 年王国解体、三谷宣布独立时由北谷的天主教民兵、南谷的清真寺卫队和中谷的火守护卫队合编而成，建军协议规定三家的士兵编在同一个连里，这条规定一直沿用至今。它有一万二千名现役军人，十九到二十五岁的男子服十个月兵役，没有师，只有两个山地步兵旅和一个防空营。2020 年谷地战争中国防军守不住下谷，却守住了南北两个山口，让十几万下谷居民翻山撤出，三个共同体的议员因此一致投票向全军集体授予三谷勋章。按宪法，总司令和两名副总司令必须分属三个共同体；旅长的任命也按共同体轮流，2030 年代写进了国防部的规章。军中只用国语下口令，食堂同时做三种伙食，礼拜五、礼拜天和火节三天的值班表要提前三个月排好。"
+      en: "The Republican Defence Force was formed in 1940, when the kingdom broke up and the three valleys declared independence, from the Catholic militia of the north valley, the mosque guards of the south valley and the fire-keepers' guard of the middle valley. Its founding agreement put soldiers of all three communities in the same companies, and that rule still stands. It has 12,000 regulars, with men of 19 to 25 serving ten months, and no divisions: two mountain infantry brigades and an air-defence battalion. In the Valley War of 2020 it could not hold the Lower Valley but did hold the northern and southern passes, through which more than a hundred thousand of the valley's people escaped over the mountains; members of all three communities in the Assembly voted together to confer the Order of the Three Valleys on the whole force. By the constitution the Commander-in-Chief and the two Deputy Commanders-in-Chief must come from the three communities, and brigade commands rotate among them under a rule written into the defence ministry's regulations in the 2030s. Orders are given only in the national language, the messes cook three kinds of meals, and duty rosters for Friday, Sunday and the fire festival are drawn up three months ahead."
+
+  - id: mil_14nb1y
+    state: div_wnxb26
+    parent: mil_56g3en
+    type: brigade
+    names: {zh: 第 1 山地步兵旅, en: 1st Mountain Infantry Brigade}
+    aliases: {zh: [特里瓦莱第一步兵旅, 停火线旅], en: [Ceasefire Line Brigade, 1st Brigade of the Trivalean Defence Force]}
+    founded: "1940.06"
+    hq: poi_5h8rww
+    zone: [div_ffenrk]
+    colour: "#7A8B6F"
+    garrisons: [poi_5h8rww, poi_hw3fej]
+    strength: 4200
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 塔希尔·贝戈维奇, en: Tahir Begovich}
+    motto: {zh: "不让任何人走错一步", en: "Let no one take a wrong step"}
+    titles:
+      - {zh: "北口旅（谷地战争中守住下谷北口公路九天，士兵和老兵对它的称呼）", en: "The Northern Mouth Brigade (for holding the road at the northern mouth of the Lower Valley for nine days in the Valley War; its soldiers' and veterans' name for it)"}
+    honours: []
+    equipment:
+      zh: 三个山地步兵营、一个迫击炮营和一个侦察连，轻型装甲车约四十辆；按停火协议，营地里的迫击炮和装甲车定期由国际观察团清点。
+      en: Three mountain infantry battalions, a mortar battalion and a reconnaissance company, with about 40 light armoured vehicles; under the ceasefire agreement its mortars and armour are counted regularly by the international observer mission.
+    notes:
+      zh: "第 1 山地步兵旅驻梅杜里以北的停火线前沿营地，平常就叫「第一步兵旅」，负责特里瓦莱一侧的全部哨位，士兵每两周换一次岗。2020 年谷地战争中，它的第 2 山地步兵营在下谷北口的公路上守了九天，当时的连长[[per_hc7rfr]]现在是国防部长。旅里每月派一名军官随[[per_83v1pt]]去老桥边参加停火会晤。因为离线最近，它是国防军里唯一由准将指挥的旅。"
+      en: "The 1st Mountain Infantry Brigade, usually just called the 1st Infantry Brigade, is based at the Ceasefire Line Forward Camp north of Meduri and mans every post on Trivale's side of the line, its soldiers relieved every two weeks. In the Valley War of 2020 its 2nd Mountain Infantry Battalion held the road at the northern mouth of the Lower Valley for nine days; one of its company commanders then, [[per_hc7rfr]], is now Minister of Defence. Each month the brigade sends an officer with [[per_83v1pt]] to the ceasefire meeting by the old bridge. Being nearest the line, it is the only brigade in the Defence Force commanded by a brigadier general."
+
+  - id: mil_gv4wb9
+    state: div_wnxb26
+    parent: mil_56g3en
+    type: brigade
+    names: {zh: 第 2 山地步兵旅, en: 2nd Mountain Infantry Brigade}
+    aliases: {zh: [特里瓦莱第二步兵旅, 南山口旅], en: [Southern Pass Brigade, 2nd Brigade of the Trivalean Defence Force]}
+    founded: "1940.06"
+    hq: poi_zcxq7x
+    zone: [div_jacg70, div_shqvjj]
+    colour: "#A68A5B"
+    garrisons: [poi_zcxq7x, poi_mqqxv8, poi_rm8t1a, poi_m8h19v]
+    strength: 3900
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 维克托·洛扎尔, en: Viktor Lozar}
+    motto: {zh: "山口开着，人就过得来", en: "Keep the pass open and the people will come through"}
+    titles: []
+    honours:
+      - {zh: "三碗奖章（集体嘉奖，2022，在南山口安置下谷难民）", en: "Medal of the Three Bowls (unit citation, 2022, for settling Lower Valley refugees at the southern pass)"}
+    equipment:
+      zh: 三个山地步兵营（第 3 营驻萨兰巴尔营）、一个工兵连和一个迫击炮连，轻型装甲车约三十五辆，另有一个骡马运输排。
+      en: Three mountain infantry battalions (the 3rd at Salambar Camp), an engineer company and a mortar battery, about 35 light armoured vehicles, and a mule transport platoon.
+    notes:
+      zh: "第 2 山地步兵旅战前驻下谷，第 5 山地步兵营的营地就在普雷韦斯附近。2020 年谷地战争中它奉命守住南山口，[[per_bvvrdy]]当时的连队在山口上掩护难民翻山三天三夜。战后全旅撤到卡尔诺瓦的北谷营，第 3 营驻萨兰巴尔，负责北谷、南谷和萨兰巴尔港的防务。旅里仍然养着一个骡马排，冬天给雪封的山口哨所送补给。"
+      en: "Before the war the 2nd Mountain Infantry Brigade was stationed in the Lower Valley, with the camp of its 5th Mountain Infantry Battalion near Preves. In the Valley War of 2020 it was ordered to hold the southern pass, where [[per_bvvrdy]]'s company covered the refugees crossing the mountains for three days and nights. After the war the brigade moved to North Valley Camp at Karnova, with its 3rd Battalion at Salambar, and now defends the north valley, the south valley and the port of Salambar. It still keeps a mule platoon to supply the pass posts when snow closes the roads."
+
+  - id: mil_gz9wc2
+    state: div_wnxb26
+    parent: mil_56g3en
+    type: other
+    names: {zh: 防空营, en: Air-Defence Battalion}
+    aliases: {zh: [特里瓦莱防空营, 国防军防空营], en: [Trivalean Air-Defence Battalion]}
+    founded: "2021.03"
+    hq: poi_zh302y
+    garrisons: [poi_zh302y]
+    strength: 700
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 塔玛尔·乔哈泽, en: Tamar Chokhadze}
+    motto: {zh: "低空也是我们的天", en: "The low sky is ours too"}
+    titles: []
+    honours: []
+    equipment:
+      zh: 便携式防空导弹三个连、两部低空搜索雷达和一个反无人机排，负责首都和梅杜里机场。
+      en: Three batteries of portable air-defence missiles, two low-level search radars and a counter-drone platoon, guarding the capital and Meduri Airport.
+    notes:
+      zh: "防空营是谷地战争后组建的，因为战争中瓦尼亚的直升机和无人机几乎没有遇到抵抗。它驻中谷营，和国防军司令部同在一个院子里，是全军唯一不按旅编制的营。2040 年代起营里加了一个反无人机排，夜里在首都郊外的山头上轮流值班。特里瓦莱没有战斗机，营里的人说自己是「全国的空军」。"
+      en: "The Air-Defence Battalion was formed after the Valley War, in which Vanian helicopters and drones had met almost no resistance. It is based at Middle Valley Camp, in the same compound as the Defence Force headquarters, and is the only battalion not part of a brigade. In the 2040s it gained a counter-drone platoon, which takes turns at night on the hilltops outside the capital. Trivale has no fighters, and the battalion's soldiers call themselves the country's air force."
+
+  - id: mil_7bd6mq
+    state: div_wnxb26
+    type: border
+    names: {zh: 边防和海岸警卫队, en: Border and Coast Guard}
+    aliases: {zh: [特里瓦莱边防和海岸警卫队, 特里瓦莱边防警卫队], en: [Trivalean Border and Coast Guard]}
+    founded: "1952.04"
+    hq: div_ffenrk
+    garrisons: [poi_reep7j, poi_r8gzah, poi_s1c7mg, poi_e6rdzq, poi_x50xhr]
+    strength: 1800
+    commander:
+      title: {zh: 司令, en: Commandant}
+      name: {zh: 布拉日·佩特罗维茨, en: Blazh Petrovets}
+    motto: {zh: "口岸开门，也要关门", en: "A crossing opens, and a crossing closes"}
+    honours: []
+    ranks:
+      - {zh: 边防少尉, en: Border Guard Second Lieutenant}
+      - {zh: 边防中尉, en: Border Guard Lieutenant}
+      - {zh: 边防上尉, en: Border Guard Captain}
+      - {zh: 边防少校, en: Border Guard Major}
+      - {zh: 边防中校, en: Border Guard Lieutenant Colonel}
+      - {zh: 边防上校, en: Border Guard Colonel}
+    uniform:
+      zh: 灰绿色制服，深绿色大檐帽帽墙，左臂一块白底绿边的口岸臂章；冬季在山口穿灰色羊毛短大衣。
+      en: A grey-green uniform with a dark green band on the peaked cap and a white, green-edged crossing patch on the left sleeve; in winter on the passes, a short grey wool coat.
+      prompt: "a grey-green border guard uniform with a dark green cap band on a peaked cap, a white green-edged sleeve patch, a mountain border crossing behind"
+    equipment:
+      zh: 巡逻车、搜索犬分队、四个山地口岸的检查设备，海上支队的六艘巡逻艇。
+      en: Patrol vehicles, a search-dog section, inspection equipment at the four mountain crossings and the six patrol boats of the Maritime Squadron.
+    notes:
+      zh: "边防和海岸警卫队属内政部，不归国防军指挥，管着通往瓦尼亚和卡斯特里亚的四个山地口岸和萨兰巴尔港外的海面。下谷停火线口岸由国防军和国际观察团把守，它只派人登记过线的家属。梅杜里—杜赫瓦口岸是逃离托尔卡的阿尔沙韦提家庭最常走的路，口岸的值班室里常年备着毯子和热茶。它的军衔前面都加「边防」两个字，最高是边防上校。"
+      en: "The Border and Coast Guard belongs to the Ministry of the Interior, not the Defence Force, and holds the four mountain crossings into Vania and Kastria and the sea off Salambar. The Lower Valley ceasefire crossing is held by the Defence Force and the observer mission; the Guard only sends clerks to register the families who cross. The Meduri–Dukhva crossing is the road most often taken by Arshavetian families fleeing Torka, and the duty room there keeps blankets and hot tea all year. Its ranks all carry the word 'Border' in front, the highest being Border Guard Colonel."
+
+  - id: mil_tfjp9f
+    state: div_wnxb26
+    parent: mil_7bd6mq
+    type: flotilla
+    names: {zh: 边防和海岸警卫队海上支队, en: Maritime Squadron of the Border and Coast Guard}
+    aliases: {zh: [萨兰巴尔海上支队], en: [Salambar Maritime Squadron]}
+    founded: "1971.05"
+    hq: poi_reep7j
+    garrisons: [poi_reep7j]
+    strength: 250
+    commander:
+      title: {zh: 支队长, en: Squadron Commander}
+      name: {zh: 鲁斯泰姆·卡迪奇, en: Rustem Kadich}
+    motto: {zh: "三谷只有一个港口", en: "Three valleys, one harbour"}
+    uniform:
+      zh: 深蓝色海上制服，左臂同样的白底绿边臂章，戴深蓝色海员帽。
+      en: A dark blue sea-going uniform with the same white, green-edged patch on the left sleeve, and a dark blue sailor's cap.
+      prompt: "a dark blue coast guard uniform with a white green-edged sleeve patch and a dark blue cap, a small Mediterranean harbour behind"
+    equipment:
+      zh: 六艘近海巡逻艇和两艘硬壳充气艇，一架岸基雷达。
+      en: Six inshore patrol boats, two rigid inflatable boats and one shore radar.
+    notes:
+      zh: "海上支队驻萨兰巴尔海岸警卫站，萨兰巴尔港是三谷唯一的出海口，支队负责港外的渔业执法、海上搜救和查缉走私香料和香烟的小船。它的六艘巡逻艇按三谷的河流命名，每个共同体各占两艘。夏天朝圣船从拉诺瓦回来时，支队要连着几个星期在港外引航。"
+      en: "The Maritime Squadron is based at the Salambar Coast Guard Station. Salambar is the three valleys' only outlet to the sea, and the squadron handles fisheries enforcement, search and rescue and the small boats that smuggle spices and cigarettes. Its six patrol boats are named after the rivers of the three valleys, two for each community. When the pilgrim ships come back from Ranova in summer, the squadron pilots them in for weeks on end."

@@ -1,0 +1,169 @@
+# Armed forces (M229): Islamic Emirate of Jabaliya (div_5b4193). Not an army but the armed wing of the Steadfast
+# Mountain Movement (pty_102926): some 6,000 fighters organised, the way the Movement's men learned it in the camps
+# abroad, into two fronts by territory (the Jabal hills and the Marsa coast), the old Steadfast Mountain Battalion as
+# the emir's shock troops, and the speedboat squadron at Marsa; the Hisbah Religious Police are listed on the state's
+# card on their own and answer to the Commission for the Promotion of Virtue. There are no military ranks: fighters are
+# styled by the honorifics they use among themselves, from mujahid to the military chief, and clerics among the
+# commanders also carry the scholar's title mawlawi or mullah. Men only; no orders or decorations (the Movement gives
+# none). Timeline: emirate proclaimed 2018, Marsa taken 2019, West Coast War 2030–2032 with raids before and since.
+forces:
+  - id: mil_zbgtcj
+    state: div_5b4193
+    type: militia
+    names: {zh: 贾巴利亚圣战者, en: Jabaliya Mujahideen, art-x-kasiri: "Mujahidina wa Jabaliya"}
+    aliases: {zh: [贾巴利亚圣战者武装, 坚山运动武装人员], en: [Jabaliya mujahideen fighters, Steadfast Mountain Movement fighters]}
+    founded: "2018"
+    hq: poi_pry1mg
+    garrisons: [poi_pry1mg, poi_hyya89]
+    strength: 6000
+    commander:
+      title: {zh: 军事首领, en: Military Chief}
+      name: {zh: 阿布·乌拜达（化名）, en: Abu Ubaida (nom de guerre)}
+    offices:
+      - title: {zh: 军事首领副手（纳伊布）, en: Deputy to the Military Chief (naib)}
+        name: {zh: 阿里·姆瓦欣, en: Ali Mwahini}
+    motto: {zh: "山不低头", en: "The mountain does not bow"}
+    ranks:
+      - {zh: 穆贾希德, en: Mujahid}
+      - {zh: 小组埃米尔, en: Ameer of a Group}
+      - {zh: 科曼丹, en: Qomandan}
+      - {zh: 营埃米尔, en: Ameer of a Battalion}
+      - {zh: 阵线埃米尔, en: Ameer of a Front}
+      - {zh: 军事首领, en: Military Chief}
+    uniform:
+      zh: 没有制服：深色或土色的长衫灯笼裤（沙瓦尔克米兹），外罩迷彩夹克或旧军用背心，胸前挂弹匣胸挂，头缠深色头巾，脸常用头巾的一角遮住半边。各营扛一面白旗，上书黑色的清真言；指挥官与普通武装人员的穿着几乎看不出分别，只有指挥官腰间多一支手枪和一部对讲机。
+      en: No uniform as such. Fighters wear a dark or earth-coloured long tunic and baggy trousers (shalwar kameez) with a camouflage jacket or an old army vest over it, an ammunition chest rig and a dark wound turban, its loose end often drawn across half the face. Each battalion carries a white banner with the profession of faith in black; commanders dress almost exactly like their men, with only a pistol at the hip and a handheld radio to tell them apart.
+      prompt: "a dark long tunic and baggy trousers (shalwar kameez) under a worn camouflage jacket, an ammunition chest rig, a dark wound turban with its loose end shading the face, a plain white banner with black Arabic script behind, dry rocky hills"
+    equipment:
+      zh: 突击步枪、通用机枪和火箭筒，八十多门迫击炮，几门缴获的无后坐力炮，大量简易爆炸装置，皮卡和摩托车，马尔萨的十几艘走私快艇；没有装甲车、火炮和飞机。
+      en: Assault rifles, general-purpose machine guns and rocket launchers, more than eighty mortars, a few captured recoilless guns, a great many improvised explosive devices, pick-up trucks and motorcycles, and a dozen or so smugglers' speedboats at Marsa; no armour, artillery or aircraft.
+    notes:
+      zh: "贾巴利亚圣战者是[[pty_102926]]的武装，2018 年运动宣布建立「酋长国」时由回国的武装人员和山区招来的青年组成，现有约六千人，没有成文的编制，也没有军衔。它按地域分成贾巴勒和马尔萨两条阵线，另有直属埃米尔的坚山营和马尔萨的快艇队，武器、弹药和燃料由山谷武器仓库的后勤队统一调配。名义上它听命于军事委员会负责人[[per_rab4h7]]，但野战的军事首领另有其人，只以化名「阿布·乌拜达」见于运动的广播，各国情报部门至今说不准他的真实身份。武装人员靠在控制区村庄招募和强征补充，人权组织记录到其中有未成年人；女性一律不得参战，也不得进入营地。萨希利亚、安博哈拉和努西拉的军队三十年来多次清剿，它都退进丘陵的山洞，等清剿部队撤走再出来。"
+      en: "The Jabaliya Mujahideen are the armed wing of the [[pty_102926]]. They were formed in 2018, when the Movement proclaimed its 'emirate', from fighters back from abroad and young men raised in the hills, and now number about 6,000, with no written establishment and no ranks. They are divided by territory into two fronts, Jabal and Marsa, with the Steadfast Mountain Battalion under the emir's own hand and the speedboat squadron at Marsa; arms, ammunition and fuel are issued by the logistics team at the valley arms depot. On paper they answer to the head of the Military Commission, [[per_rab4h7]], but the field chief is someone else, known on the Movement's broadcasts only by the nom de guerre 'Abu Ubaida', whose real identity no intelligence service has pinned down. They fill their ranks by recruiting and press-ganging men in the villages they hold, and human rights groups have recorded minors among them; women may not fight or even enter a camp. For thirty years the armies of Sahiliya, Ambohara and Nusira have swept the hills again and again, and each time the fighters have gone back into the caves and come out when the troops left."
+
+  - id: mil_xj6v8z
+    state: div_5b4193
+    parent: mil_zbgtcj
+    type: command
+    names: {zh: 贾巴勒阵线, en: Jabal Front, art-x-kasiri: "Mbele ya Jabal"}
+    aliases: {zh: [贾巴勒山地阵线, 贾巴利亚圣战者贾巴勒阵线], en: [Jabal Hills Front, Jabal Front of the Jabaliya Mujahideen]}
+    founded: "2032.09"
+    hq: div_2e6j0g
+    zone: [div_2e6j0g]
+    colour: "#8A7A5C"
+    garrisons: [poi_rrhjg2, poi_wdxbtt]
+    strength: 3100
+    commander:
+      title: {zh: 阵线埃米尔, en: Ameer of the Front}
+      name: {zh: 拉贾布·姆法乌梅, en: Rajabu Mfaume}
+    motto: {zh: "山口是我们的门", en: "The pass is our door"}
+    titles:
+      - {zh: "北线（西岸战争时的旧称，山民至今仍这样叫）", en: "The Northern Front (its name in the West Coast War, which the hill people still use)"}
+    equipment:
+      zh: 五个营的步枪手和机枪手，约五十门迫击炮，一个专门埋设爆炸装置的爆破营，几十辆架着机枪的皮卡，以及骡队和摩托车队。
+      en: Riflemen and machine-gunners in five battalions, about fifty mortars, a demolition battalion that plants the explosive devices, a few dozen pick-ups with mounted machine guns, and mule and motorcycle columns.
+    notes:
+      zh: "贾巴勒阵线守着[[div_2e6j0g]]的丘陵、山谷和通往萨希利亚的山口，是贾巴利亚圣战者最大的一支，前身是西岸战争中的「北线」。2032 年停火后，运动把北线的各营改编成阵线，下设五个按山谷划分的营和一个爆破营，营下再按村分成小组。阵线兵力的大半是各村按户摊派来的青年，打一季仗就回家收庄稼，阵线埃米尔[[per_vz609k]]手里常年在营的只有一千多人。山口收费检查站和酋长国粮仓也由阵线派兵看守，过路费和「天课」粮从这里送往财务委员会。"
+      en: "The Jabal Front holds the hills and valleys of [[div_2e6j0g]] and the passes into Sahiliya. It is the largest part of the Jabaliya Mujahideen and grew out of the 'Northern Front' of the West Coast War. After the 2032 ceasefire the Movement turned the northern front's battalions into a standing front of five battalions, one to each valley, and a demolition battalion, each battalion split into groups village by village. Most of its strength is young men levied household by household in the villages, who fight a season and go home for the harvest; the Ameer of the Front, [[per_vz609k]], keeps only a little over a thousand under arms all year. The Front also guards the toll checkpoint on the Jabal pass and the emirate's granary, from which the tolls and the 'zakat' grain go to the Finance Commission."
+
+  - id: mil_rb42gv
+    state: div_5b4193
+    parent: mil_zbgtcj
+    type: command
+    names: {zh: 马尔萨阵线, en: Marsa Front, art-x-kasiri: "Mbele ya Marsa"}
+    aliases: {zh: [马尔萨海岸阵线, 贾巴利亚圣战者马尔萨阵线], en: [Marsa Coast Front, Marsa Front of the Jabaliya Mujahideen]}
+    founded: "2032.09"
+    hq: div_ddag7p
+    zone: [div_ddag7p]
+    colour: "#5C7F86"
+    garrisons: [poi_hyzcs9, poi_mv5t6r]
+    strength: 1700
+    commander:
+      title: {zh: 阵线埃米尔, en: Ameer of the Front}
+      name: {zh: 奥斯曼·孔博, en: Othman Kombo}
+    motto: {zh: "海也是战场", en: "The sea is a battlefield too"}
+    equipment:
+      zh: 三个营的步枪手，约二十门迫击炮，海岸上的重机枪阵地，走私货栈里的燃料和货车，外加快艇队。
+      en: Riflemen in three battalions, about twenty mortars, heavy machine-gun posts along the shore, the fuel and lorries in the smugglers' depot, and the speedboat squadron.
+    notes:
+      zh: "马尔萨阵线守着西北海岸的[[div_ddag7p]]港、盐田和南路检查站，2019 年马尔萨被并入控制区后由几个沿海部落的武装组成，2032 年改编为阵线。它管着控制区唯一的出海口，过境走私货栈的燃料、武器和违禁品都从这里上下船，所以阵线埃米尔[[per_vw315z]]在运动里的分量比他的兵力大得多。快艇队和港外小岛上的马尔萨岛训练营都在阵线的防区里，但训练营直属营地埃米尔[[per_cc6dds]]，两人向来不和。萨希利亚海军和海岸巡逻队一年要拦截它几十艘船，港口在西岸战争中被炸过三次。"
+      en: "The Marsa Front holds the harbour of [[div_ddag7p]] on the north-western coast, the salt pans and the South Road checkpoint. It was formed from the armed men of several coastal clans after Marsa was taken into the controlled area in 2019 and became a front in 2032. It holds the area's only outlet to the sea, through which the fuel, arms and contraband in the smugglers' depot are loaded and landed, so the Ameer of the Front, [[per_vw315z]], weighs far more in the Movement than his numbers. The speedboat squadron and the Marsa islet training camp lie within the Front's ground, but the camp answers directly to its Camp Emir, [[per_cc6dds]], and the two men have never got on. Sahiliya's navy and coastal patrols stop dozens of its boats a year, and the harbour was bombed three times in the West Coast War."
+
+  - id: mil_vmhxnz
+    state: div_5b4193
+    parent: mil_rb42gv
+    type: flotilla
+    names: {zh: 贾巴利亚圣战者快艇队, en: Jabaliya Mujahideen Speedboat Squadron, art-x-kasiri: "Kikosi cha Boti za Mujahidina"}
+    aliases: {zh: [马尔萨快艇队], en: [Marsa speedboat squadron]}
+    founded: "2019.10"
+    hq: poi_291k8s
+    garrisons: [poi_291k8s]
+    strength: 300
+    commander:
+      title: {zh: 快艇队指挥官, en: Commander of the Speedboat Squadron}
+      name: {zh: 朱玛·谢哈, en: Juma Sheha}
+    motto: {zh: "夜里出海，天亮前回来", en: "Out by night, back before dawn"}
+    uniform:
+      zh: 与武装人员相同的长衫灯笼裤，但出海时换成深色短夹克和救生背心，头巾缠紧，脸用黑布蒙住，只露眼睛。
+      en: The same tunic and baggy trousers as the other fighters, but at sea a short dark jacket and a life vest, the turban wound tight and a black cloth over the face up to the eyes.
+      prompt: "a short dark jacket and a life vest over a dark long tunic, a tightly wound dark turban with a black cloth over the lower face, a chest rig, a fast boat and night sea behind"
+    equipment:
+      zh: 十几艘装两台舷外机的玻璃钢快艇，艇首架重机枪或火箭筒，几艘改装的渔船作补给船，还有从海外走私来的卫星电话和夜视仪。
+      en: A dozen or so fibreglass speedboats with twin outboard motors, a heavy machine gun or rocket launcher at the bow, a few converted fishing boats as supply vessels, and satellite telephones and night-vision sets smuggled in from abroad.
+    notes:
+      zh: "快艇队是运动在马尔萨并入控制区后用渔民的船和人组建的，驻马尔萨快艇码头，平时跑沿海的燃料和武器走私，战时袭击萨希利亚北部的港口和过往商船。西岸战争中它的第 1 艇组由[[per_cc6dds]]指挥，此后他带了快艇队十年，2042 年把位子交给了跑燃料出身的[[per_j3arx4]]。艇员大多是马尔萨渔民的儿子，不少人十几岁就从训练营的「少年营」分到艇上。它是西北海岸的萨希利亚渔民最怕的船队，也是运动的海外资金和武器进来的主要渠道。"
+      en: "The speedboat squadron was raised from fishermen's boats and crews after Marsa was taken into the controlled area. Based at the Marsa speedboat quay, it runs fuel and arms along the coast in quiet times and in war raids northern Sahiliya's ports and passing merchant ships. In the West Coast War its 1st Boat Group was led by [[per_cc6dds]], who then commanded the squadron for ten years and in 2042 handed it to [[per_j3arx4]], a former fuel runner. Most of its crews are Marsa fishermen's sons, many sent to the boats from the training camp's 'boys' camp' in their teens. It is the fleet Sahiliyan fishermen on the north-west coast fear most, and the main channel by which the Movement's money and arms from abroad come in."
+
+  - id: mil_8d2gzn
+    state: div_5b4193
+    parent: mil_zbgtcj
+    type: special
+    names: {zh: 坚山营, en: Steadfast Mountain Battalion, art-x-kasiri: "Kikosi cha Mlima Imara"}
+    aliases: {zh: [贾巴利亚圣战者坚山营], en: [Steadfast Mountain Battalion of the Jabaliya Mujahideen]}
+    founded: "2018.03"
+    hq: poi_pry1mg
+    garrisons: [poi_pry1mg]
+    strength: 700
+    commander:
+      title: {zh: 营埃米尔, en: Ameer of the Battalion}
+      name: {zh: 穆罕默迪·马卡梅, en: Mohamedi Makame}
+    motto: {zh: "第一个上山口，最后一个下山", en: "First up the pass, last down the hill"}
+    titles:
+      - {zh: "埃米尔的营（山民的叫法）", en: "The Emir's Battalion (as the hill people call it)"}
+    uniform:
+      zh: 黑头巾，黑色或深灰长衫外罩迷彩夹克，胸挂和腰带都是从萨希利亚军队缴获的制式品；营旗是一面白旗，旗角缝一条黑布，纪念营里战死的人。
+      en: Black turbans and black or dark grey tunics under camouflage jackets, with chest rigs and belts captured from the Sahiliyan army; its banner is white, with a strip of black cloth sewn to the corner for its dead.
+      prompt: "a black wound turban, a black long tunic under a camouflage jacket, a captured military chest rig, a white banner with a black strip at its corner behind, a mountain cave mouth"
+    equipment:
+      zh: 运动里最好的武器：狙击步枪、夜视仪、无人机和反坦克火箭，几门无后坐力炮，以及专门的爆破组。
+      en: "The best weapons the Movement has: sniper rifles, night-vision sets, drones and anti-tank rockets, a few recoilless guns and a dedicated demolition team."
+    notes:
+      zh: "坚山营是运动最早的一个营，2018 年由回国的武装人员组建，夺取[[div_2e6j0g]]旧堡垒和山口的就是它；现任埃米尔[[per_y28fz1]]和军事委员会负责人[[per_rab4h7]]都带过这个营。它不属于任何阵线，驻丘陵山洞指挥所，直接听埃米尔和军事首领调遣，是清剿来时守山洞、打反击和偷袭萨希利亚哨所的突击部队。营里的人都是挑出来的老兵和他们的儿子，三十年来营的埃米尔换过五任，其中三任死于空袭。2041 年起由[[per_r3hj92]]任营埃米尔。"
+      en: "The Steadfast Mountain Battalion is the Movement's oldest battalion, formed in 2018 from fighters back from abroad; it was the battalion that took the old fortress of [[div_2e6j0g]] and the pass. The present emir, [[per_y28fz1]], and the head of the Military Commission, [[per_rab4h7]], have both led it. It belongs to neither front: it is quartered at the cave command post in the hills and answers directly to the emir and the military chief, the shock troops that hold the caves when the sweeps come, counter-attack and raid Sahiliyan outposts. Its men are picked veterans and their sons, and in thirty years it has had five ameers, three of them killed in air strikes. [[per_r3hj92]] has been its ameer since 2041."
+
+  - id: mil_pxqwe8
+    state: div_5b4193
+    type: other
+    names: {zh: 劝善惩恶队, en: Hisbah Religious Police, art-x-kasiri: "Hisba"}
+    aliases: {zh: [贾巴利亚劝善惩恶队, 酋长国劝善惩恶队], en: [Jabaliya Hisbah, Hisbah of the Jabaliya emirate]}
+    founded: "2019"
+    hq: div_2e6j0g
+    strength: 900
+    commander:
+      title: {zh: 劝善惩恶队埃米尔, en: Ameer of the Hisbah}
+      name: {zh: 阿布·哈姆扎（化名）, en: "Abu Hamza (nom de guerre)"}
+    motto: {zh: "命人行善，止人作恶", en: "Enjoin the good, forbid the evil"}
+    ranks:
+      - {zh: 穆赫塔斯卜, en: Muhtasib}
+      - {zh: 集市穆赫塔斯卜, en: Muhtasib of the Market}
+      - {zh: 劝善惩恶队埃米尔, en: Ameer of the Hisbah}
+    uniform:
+      zh: 白色长衫，黑头巾，左臂一条白底黑字的劝善惩恶队臂章；手持一根藤条，多数人不带枪，带枪的由武装人员随行。
+      en: A white long tunic and a black turban, with a white Hisbah armband lettered in black on the left arm; they carry a cane, and most go unarmed, with armed fighters walking alongside those who need guns.
+      prompt: "a white long tunic, a black wound turban, a white armband with black Arabic lettering on the left arm, holding a cane, a dusty market street behind"
+    equipment:
+      zh: 藤条和皮鞭、几辆装着高音喇叭的皮卡、登记居民衣着和礼拜出勤的册子；巡逻时由武装人员带步枪随行。
+      en: Canes and whips, a few pick-ups with loudspeakers and the registers in which residents' dress and attendance at prayers are written down; armed fighters with rifles go with the patrols.
+    notes:
+      zh: "劝善惩恶队是劝善惩恶委员会手下的宗教警察，2019 年由委员会副负责人[[per_8mw6aw]]组建，现由他任命的[[per_0z9b01]]带领，约九百人，都是男人。他们在[[div_2e6j0g]]和[[div_ddag7p]]的街头、集市和清真寺门口巡查，检查男人的胡须和衣着、礼拜出勤，搜缴收音机、电视和照片，把被查出的人带到教法法庭或当街责打。礼拜时间一到，他们开着装高音喇叭的皮卡挨家催人进清真寺，店铺不关门的要罚款。它不属于贾巴利亚圣战者，但巡逻时由武装人员随行，拘押的人关在贾巴勒拘押所。"
+      en: "The Hisbah are the religious police of the Commission for the Promotion of Virtue. They were raised in 2019 by the Commission's then deputy head, [[per_8mw6aw]], and are led today by his appointee, [[per_0z9b01]]: some nine hundred of them, every one a man. They patrol the streets, markets and mosque doors of [[div_2e6j0g]] and [[div_ddag7p]], checking men's beards and dress and their attendance at prayers, seizing radios, television sets and photographs, and taking those they catch before the sharia courts or beating them in the street. When the call to prayer sounds they drive pick-ups with loudspeakers from house to house to drive people into the mosques, and shops that stay open are fined. They are not part of the Jabaliya Mujahideen, but armed fighters go with their patrols, and those they arrest are held at the Jabal detention centre."

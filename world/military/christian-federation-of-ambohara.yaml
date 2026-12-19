@@ -1,0 +1,399 @@
+# Armed forces (M229): Christian Federation of Ambohara (div_mj41d0). The largest armed forces on the island: 85,000
+# regulars and 120,000 reservists, eighteen months' national service for men. The Federal Armed Forces have an army
+# of three military districts (the Northern District holds the Highland War ceasefire line against Avaratsy, the
+# Southern District faces the Isoka guerrillas), a navy of two fleets, an air force with an air-defence command, and
+# a special operations command. The National Guard, a gendarmerie under the Ministry of the Interior, is listed on the
+# state's card on its own. Ranks follow the American pattern (brigadier general to general); the Navy and the National
+# Guard keep their own ladders. Honours: pomp low, so collective honours are few.
+forces:
+  - id: mil_msq3fx
+    state: div_mj41d0
+    type: armed_forces
+    names: {zh: 安博哈拉联邦武装部队, en: Ambohara Federal Armed Forces}
+    aliases: {zh: [安博哈拉联邦军, 联邦武装部队总参谋部], en: [Ambohara Federal Forces, General Staff of the Federal Armed Forces]}
+    founded: "2017.06"
+    hq: poi_a9mz05
+    garrisons: [poi_a9mz05]
+    strength: 85000
+    commander:
+      title: {zh: 总参谋长, en: Chief of the General Staff}
+      name: {zh: 伊德里萨·姆瓦基莱马, en: Idrisa Mwakilema}
+    offices:
+      - title: {zh: 联邦武装部队随军牧师总监, en: Chaplain General of the Federal Armed Forces}
+        name: {zh: 埃里克·兰德里亚曼皮亚尼纳, en: Eric Randriamampianina}
+    motto: {zh: "为上帝、家庭与联邦", en: "For God, family and Federation"}
+    honours: []
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: First Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: 橄榄绿常服，肩章，左胸一到两排勋表，右胸佩所属部队的金属胸章。帽徽是金色的高原十字，十字下方一条弧线排着十颗小星，代表十个联邦市。
+      en: An olive-green service uniform with shoulder boards, one or two ribbon bars on the left breast and the unit's metal badge on the right; the cap badge is a gold Highland Cross above an arc of ten small stars, one for each federal city.
+      prompt: "an olive-green service uniform with shoulder boards, one or two ribbon bars and a metal unit badge on the chest, a peaked cap with a gold cross badge above an arc of small stars, a highland plateau behind"
+    equipment:
+      zh: 主战坦克约一百八十辆，步兵战车和装甲输送车约六百辆，自行火炮和多管火箭炮约一百五十门；两支舰队共四艘护卫舰、十余艘导弹艇和巡逻艇；三个喷气战斗机中队、一个运输航空联队和一个无人机大队；覆盖全境的防空导弹网和远程预警雷达。装备多由美国和圣约同盟的伙伴国提供。
+      en: About 180 main battle tanks, some 600 infantry fighting vehicles and armoured personnel carriers, and around 150 self-propelled guns and rocket launchers; four frigates and more than ten missile and patrol boats in two fleets; three jet fighter squadrons, a transport wing and a drone group; an air-defence missile network and long-range early-warning radar covering the whole country. Most of it comes from the United States and the League's partners abroad.
+    notes:
+      zh: "安博哈拉联邦武装部队成立于 2017 年 6 月，由联合共和国高原军区的部队改编而成，立国八个月后就投入了高原战争。它是拉诺瓦岛上规模最大的军队：现役约八万五千人，预备役约十二万人，十八至二十五岁的男性服十八个月义务兵役，出于宗教良心拒服兵役的人可以在教会医院和学校服二十四个月替代役。总参谋长统辖陆、海、空三军和特种作战司令部，由联邦总统提名、联邦议会国防委员会听证后任命；联合指挥所设在首都郊外的地下工事里。每个营都配有随军牧师，新教和天主教的牧师由教会联合会推荐，按营里士兵的信仰比例派驻。军费常年占国内生产总值近百分之五，一半以上花在北部停火线和南部边境上。"
+      en: "The Ambohara Federal Armed Forces were formed in June 2017 from the units of the United Republic's Highland Military District and went into the Highland War eight months after the Federation was founded. They are the largest armed forces on Ranova: about 85,000 regulars and 120,000 reservists, with eighteen months' national service for men aged 18 to 25 and twenty-four months of alternative service in church hospitals and schools for conscientious objectors on religious grounds. The Chief of the General Staff commands the Army, Navy, Air Force and the Special Operations Command and is appointed on the Federal President's nomination after a hearing in the Federal Assembly's defence committee; the joint command post lies in an underground works outside the capital. Every battalion has a chaplain, Protestant and Catholic chaplains being recommended by the Council of Churches in proportion to the faiths of the soldiers. Defence takes close to five per cent of GDP, more than half of it spent on the northern ceasefire line and the southern border."
+
+  - id: mil_d37ky3
+    state: div_mj41d0
+    parent: mil_msq3fx
+    type: service
+    names: {zh: 安博哈拉联邦陆军, en: Ambohara Federal Army}
+    aliases: {zh: [安博哈拉陆军], en: [Amboharan Army]}
+    founded: "2017.06"
+    hq: poi_374gbk
+    garrisons: [poi_374gbk, poi_7mpbwp, poi_24hv8j, poi_m87qnj]
+    strength: 58000
+    commander:
+      title: {zh: 联邦陆军司令, en: Commander of the Federal Army}
+      name: {zh: 索洛福·拉科托阿里韦洛, en: Solofo Rakotoarivelo}
+    motto: {zh: "高原在我们脚下", en: "The highlands beneath our feet"}
+    uniform:
+      zh: 橄榄绿常服配大檐帽；高原步兵师戴深绿色贝雷帽，帽徽是银色十字压在两座山峰上，装甲兵戴黑色贝雷帽；野战时穿绿褐两色的高原迷彩服。
+      en: The olive-green service uniform with a peaked cap; the highland infantry divisions wear a dark green beret with a silver cross over two peaks and the armoured troops a black beret; in the field, green and brown highland camouflage.
+      prompt: "an olive-green army service uniform with shoulder boards and a dark green beret with a silver cross badge, one ribbon bar, a misty highland ridge behind"
+    equipment:
+      zh: 两个高原步兵师、一个步兵师、两个装甲旅和三个独立步兵旅，主战坦克约一百八十辆，步兵战车和装甲输送车约六百辆，自行火炮和多管火箭炮约一百五十门，另有一个陆航团和一个工兵旅。
+      en: Two highland infantry divisions, an infantry division, two armoured brigades and three independent infantry brigades, with about 180 main battle tanks, some 600 infantry fighting vehicles and armoured personnel carriers and around 150 self-propelled guns and rocket launchers, plus an army aviation regiment and an engineer brigade.
+    notes:
+      zh: "联邦陆军是联邦武装部队的主体，义务兵绝大多数在陆军服役。它把全国分成北部、中央和南部三个军区：北部军区守高原战争的停火线，南部军区对付伊索卡游击队和南部边境，中央军区守首都并掌握两个装甲旅作为全军的预备队。高原战争后，陆军在美国顾问的帮助下把旧式步兵团逐步改编为机械化旅，这项改编到 2040 年代仍未完全结束。陆军司令部和第一军械库、第一后勤基地都在首都周围，每年复活节后的星期一，新兵在安博哈拉射击场举行宣誓礼，由随军牧师为他们祝福。"
+      en: "The Federal Army is the bulk of the Federal Armed Forces, and almost all national servicemen serve in it. It divides the country into three military districts: the Northern District holds the Highland War ceasefire line, the Southern District deals with the Isoka guerrillas and the southern border, and the Central District guards the capital and keeps the two armoured brigades as the Army's reserve. After the Highland War the Army, with American advisers, began turning its old infantry regiments into mechanised brigades, a reorganisation still unfinished in the 2040s. Army headquarters, the 1st Armoury and the 1st Logistics Base all lie around the capital, and every Easter Monday the new recruits take their oath at the Ambohara range and are blessed by the chaplains."
+
+  - id: mil_nv92mc
+    state: div_mj41d0
+    parent: mil_d37ky3
+    type: district
+    names: {zh: 安博哈拉联邦陆军北部军区, en: Northern Military District}
+    aliases: {zh: [联邦陆军北部军区, 安博哈拉北部军区], en: [Northern Military District of the Federal Army]}
+    founded: "2017.06"
+    hq: poi_6wb6a4
+    zone: [div_cwevsp, div_wzx2kn]
+    colour: "#8E4B3A"
+    garrisons: [poi_6wb6a4, poi_tv2tve]
+    strength: 24000
+    commander:
+      title: {zh: 北部军区司令, en: Commander of the Northern Military District}
+      name: {zh: 马尼特拉·兰德里亚米阿里索阿, en: Manitra Randriamiarisoa}
+    motto: {zh: "停火线一步不让", en: "Not one step back from the line"}
+    titles:
+      - {zh: "停火线守军（联邦议会 2021 年决议的称呼）", en: "Guardians of the Ceasefire Line (the name given by a Federal Assembly resolution of 2021)"}
+    honours:
+      - {zh: "高原战争英勇十字（集体嘉奖，2020，授予第 2 高原步兵师，表彰在高原北缘的防御）", en: "Highland War Cross of Valour (unit citation, 2020, to the 2nd Highland Infantry Division for the defence of the northern edge of the plateau)"}
+    equipment:
+      zh: 第 1、第 2 高原步兵师和第 2 步兵旅，主战坦克约六十辆，停火线南侧一百二十公里的碉堡、雷场和观察哨，以及一个炮兵旅的自行榴弹炮和多管火箭炮。
+      en: The 1st and 2nd Highland Infantry Divisions and the 2nd Infantry Brigade, about 60 main battle tanks, 120 kilometres of bunkers, minefields and observation posts on the south side of the ceasefire line, and an artillery brigade of self-propelled howitzers and rocket launchers.
+    notes:
+      zh: "北部军区守着高原战争的停火线，是联邦陆军兵力最多的军区，司令部设在瓦凡博兵营。2018 至 2020 年，第 1、第 2 高原步兵师在高原北缘挡住了阿瓦拉齐人民军的攻势，又在反攻中把对方赶回停火线，此后二十多年一直驻在原地。停火线南侧修了一百二十公里的碉堡和雷场，义务兵最怕被分到这里，老兵却说「北缘的咖啡最香」。军区的历任司令中，[[per_s5rjzc]]和[[per_kqgtz1]]都在这里带过兵。高原停火线口岸每年开放几次，供离散家属会面，口岸的警戒由军区负责。"
+      en: "The Northern Military District holds the Highland War ceasefire line and is the largest of the Federal Army's districts, with its headquarters at the Vavambo barracks. In 2018–2020 the 1st and 2nd Highland Infantry Divisions held the Avaratsy People's Army on the northern edge of the plateau and in the counter-offensive drove it back to the ceasefire line, and they have stayed there for more than twenty years since. A hundred and twenty kilometres of bunkers and minefields run along the south side of the line; national servicemen dread a posting there, while old hands say the coffee on the northern edge is the best in the country. Both [[per_s5rjzc]] and [[per_kqgtz1]] commanded troops here. The Highland ceasefire crossing opens a few times a year for divided families to meet, and the district guards it."
+
+  - id: mil_63vgqa
+    state: div_mj41d0
+    parent: mil_d37ky3
+    type: district
+    names: {zh: 安博哈拉联邦陆军中央军区, en: Central Military District}
+    aliases: {zh: [联邦陆军中央军区, 安博哈拉中央军区], en: [Central Military District of the Federal Army]}
+    founded: "2017.06"
+    hq: poi_za5a4d
+    zone: [div_qnzksj, div_6py47w, div_z0k237]
+    colour: "#4E7D5B"
+    garrisons: [poi_za5a4d, poi_pnkxhh, poi_m87qnj]
+    strength: 15000
+    commander:
+      title: {zh: 中央军区司令, en: Commander of the Central Military District}
+      name: {zh: 塔希纳·拉扎菲曼丁比, en: Tahina Razafimandimby}
+    motto: {zh: "首都在我们心中", en: "The capital in our hearts"}
+    honours: []
+    equipment:
+      zh: 第 1 装甲旅、第 1 步兵旅、第 21 工兵旅和首都卫戍营，主战坦克约八十辆，另管陆军的陆航团和直升机。
+      en: The 1st Armoured Brigade, the 1st Infantry Brigade, the 21st Engineer Brigade and the capital garrison battalion, with about 80 main battle tanks; it also has charge of the Army's aviation regiment and its helicopters.
+    notes:
+      zh: "中央军区负责首都安博哈拉和高原中部的安卡瓦、拉诺梅纳两市，司令部设在安博哈拉兵营。军区掌握着第 1 装甲旅，这是全军的机动预备队，可以在两天内沿瓦塔铁路运到北部或南部前线。拉诺梅纳的山路是援助物资运往伊瓦洛的通道，军区在山口设有检查站，按联邦政府的规定不许公社民兵入境。每年联邦日，首都的阅兵由中央军区组织，第 1 装甲旅的坦克从十二山丘之间开过。"
+      en: "The Central Military District covers the capital, Ambohara, and the central highland cities of Ankava and Ranomena, with its headquarters at the Ambohara barracks. It holds the 1st Armoured Brigade, the Army's mobile reserve, which can be carried to the northern or southern front along the Vavambo–Tamata Railway within two days. The mountain road through Ranomena is the route by which aid reaches Ivalo; the district keeps checkpoints on the pass and, by the federal government's rules, lets no commune militia across. Each Federation Day the district stages the parade in the capital, the 1st Armoured Brigade's tanks rolling between the twelve hills."
+
+  - id: mil_0fe1r2
+    state: div_mj41d0
+    parent: mil_d37ky3
+    type: district
+    names: {zh: 安博哈拉联邦陆军南部军区, en: Southern Military District}
+    aliases: {zh: [联邦陆军南部军区, 安博哈拉南部军区], en: [Southern Military District of the Federal Army]}
+    founded: "2017.06"
+    hq: poi_8gd6gg
+    zone: [div_7kqjx0, div_gjh4td, div_0b42e0]
+    colour: "#B08A3E"
+    garrisons: [poi_8gd6gg, poi_ww4c6a, poi_s772a0]
+    strength: 14000
+    commander:
+      title: {zh: 南部军区司令, en: Commander of the Southern Military District}
+      name: {zh: 罗乔·拉法诺梅赞措阿, en: Rojo Rafanomezantsoa}
+    motto: {zh: "守住每一座村庄", en: "Hold every village"}
+    honours:
+      - {zh: "安巴罗之围纪念章（集体颁发，2022，授予参加安巴罗海岸行动的第 3 步兵旅）", en: "Siege of Ambaro Commemorative Medal (awarded to the unit, 2022, to the 3rd Infantry Brigade for the Ambaro coastal operation)"}
+    equipment:
+      zh: 第 3 步兵师、第 2 装甲旅和第 3 步兵旅，主战坦克约四十辆，轻型装甲巡逻车和直升机多于其他军区，另有安帕尼野战训练场。
+      en: The 3rd Infantry Division, the 2nd Armoured Brigade and the 3rd Infantry Brigade, with about 40 main battle tanks and more light armoured patrol vehicles and helicopters than any other district, and the Ampany field training range.
+    notes:
+      zh: "南部军区负责安德里纳、塔马塔和安帕尼三市，司令部设在安德里纳兵营，面对伊索卡游击队的越境袭击和南方齐马罗沃的压力。伊索卡人民战争爆发后，第 3 步兵师一直驻在安德里纳以南的丘陵里，与国民警卫队和边境自卫联防一起守卫村庄和种植园；[[per_kqgtz1]]曾在这里任师长四年。2018 至 2021 年，第 3 步兵旅参加了安巴罗之围，联邦撤军后又承担了难民的接收。军区的部队轮流在安帕尼野战训练场做反游击训练，美国顾问每年来一次。"
+      en: "The Southern Military District covers Andrina, Tamata and Ampany, with its headquarters at the Andrina barracks, and faces the cross-border raids of the Isoka guerrillas and the pressure of Tsimarovo to the south. Since the Isoka People's War began, the 3rd Infantry Division has been stationed in the hills south of Andrina, guarding villages and plantations together with the National Guard and the border defence leagues; [[per_kqgtz1]] commanded it for four years. From 2018 to 2021 the 3rd Infantry Brigade took part in the Siege of Ambaro, and after the Federation withdrew it took charge of receiving the refugees. The district's units take turns at counter-guerrilla training on the Ampany field range, where American advisers come once a year."
+
+  - id: mil_5n8vxt
+    state: div_mj41d0
+    parent: mil_msq3fx
+    type: service
+    names: {zh: 安博哈拉联邦海军, en: Ambohara Federal Navy}
+    aliases: {zh: [安博哈拉海军], en: [Amboharan Navy]}
+    founded: "2017.08"
+    hq: poi_hp8hde
+    garrisons: [poi_hp8hde]
+    strength: 9000
+    commander:
+      title: {zh: 联邦海军司令, en: Commander of the Federal Navy}
+      name: {zh: 哈贾·拉马罗松, en: Haja Ramaroson}
+    motto: {zh: "两片海，一面旗", en: "Two seas, one flag"}
+    ranks:
+      - {zh: 海军少尉, en: Ensign}
+      - {zh: 海军中尉, en: Lieutenant (junior grade)}
+      - {zh: 海军上尉, en: Lieutenant}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander}
+      - {zh: 海军上校, en: Captain}
+      - {zh: 海军准将, en: Commodore}
+      - {zh: 海军少将, en: Rear Admiral}
+      - {zh: 海军中将, en: Vice Admiral}
+    uniform:
+      zh: 深蓝色海军常服，袖口金色袖章，白顶大檐帽，帽徽是锚上压着高原十字；热带季节穿白色立领礼服。
+      en: A dark navy-blue service uniform with gold sleeve rings and a white-topped peaked cap whose badge shows the Highland Cross on an anchor; in the hot season, white high-collared dress.
+      prompt: "a dark navy-blue naval officer's uniform with gold sleeve rings, a white-topped peaked cap with an anchor and cross badge, one ribbon bar, a tropical harbour behind"
+    equipment:
+      zh: 四艘护卫舰、六艘导弹艇、八艘巡逻艇、两艘登陆舰和一个海军陆战营，另有努西姆博巡逻队和反潜直升机分队。
+      en: Four frigates, six missile boats, eight patrol boats, two landing ships and a marine battalion, plus the Nosimbo patrol detachment and an anti-submarine helicopter flight.
+    notes:
+      zh: "联邦国土从西北海岸斜贯到东南海岸，海军因此分成互不相连的两支舰队：西北舰队守安博河口和瓦凡博港，东南舰队守东南群岛之间的航道，两支舰队之间要绕过整座岛才能会合。海军司令部设在塔马塔海军基地。高原战争期间，西北舰队在瓦凡博港外布雷，东南舰队护送美国的援助船队；安巴罗之围中，海军的登陆舰负责运兵和撤离。2030 年代起海军从美国接收了四艘护卫舰，是岛上唯一拥有护卫舰的海军。"
+      en: "Because the Federation runs from the north-western coast to the south-eastern coast, its Navy is split into two fleets that do not meet: the North-West Fleet holds the mouth of the Ambo and the port of Vavambo, and the South-East Fleet the channels among the south-eastern islands; to join, one must sail round the whole island. Navy headquarters is at the Tamata naval base. In the Highland War the North-West Fleet laid mines off Vavambo and the South-East Fleet escorted the American aid convoys; in the Siege of Ambaro the Navy's landing ships carried troops in and took them out. Since the 2030s the Navy has received four frigates from the United States, making it the only navy on the island with frigates."
+
+  - id: mil_zx15e8
+    state: div_mj41d0
+    parent: mil_5n8vxt
+    type: fleet
+    names: {zh: 安博哈拉联邦海军西北舰队, en: North-West Fleet}
+    aliases: {zh: [联邦海军西北舰队], en: [North-West Fleet of the Federal Navy]}
+    founded: "2017.08"
+    hq: poi_5wbhgr
+    zone: [div_6kfbjm]
+    colour: "#3E6A9E"
+    garrisons: [poi_5wbhgr, poi_wqcb1v]
+    strength: 3800
+    commander:
+      title: {zh: 西北舰队司令, en: Commander of the North-West Fleet}
+      name: {zh: 法拉·拉托沃尼里纳, en: Fara Ratovonirina}
+    motto: {zh: "河口是我们的", en: "The river mouth is ours"}
+    honours: []
+    equipment:
+      zh: 两艘护卫舰、四艘导弹艇、三艘巡逻艇、一个扫雷分队和努西姆博巡逻队。
+      en: Two frigates, four missile boats, three patrol boats, a minesweeping flotilla and the Nosimbo patrol detachment.
+    notes:
+      zh: "西北舰队以瓦凡博海军基地为母港，负责安博河口、瓦凡博港和西北外海的努西姆博岛，离停火线的海上延长线只有几十海里。高原战争初期，舰队在瓦凡博港外布下雷区，挡住了阿瓦拉齐海军的鱼雷艇，此后港外的雷区每年都要重新清扫一遍。舰队也负责西北湾的渔业巡逻，常常要把越界的阿瓦拉齐渔船押回停火线以北。"
+      en: "The North-West Fleet's home port is the Vavambo naval base, and it covers the mouth of the Ambo, the port of Vavambo and the offshore island of Nosimbo, only a few dozen nautical miles from the seaward line of the ceasefire. Early in the Highland War it laid minefields off Vavambo that kept out the Avaratsy navy's torpedo boats, and the waters outside the port are swept again every year. The fleet also patrols the fisheries of the north-western gulf and often escorts straying Avaratsy fishing boats back north of the line."
+
+  - id: mil_cf30mx
+    state: div_mj41d0
+    parent: mil_5n8vxt
+    type: fleet
+    names: {zh: 安博哈拉联邦海军东南舰队, en: South-East Fleet}
+    aliases: {zh: [联邦海军东南舰队], en: [South-East Fleet of the Federal Navy]}
+    founded: "2017.08"
+    hq: poi_ywg404
+    zone: [div_bhwdjs]
+    colour: "#2F8C8C"
+    garrisons: [poi_ywg404, poi_hp8hde]
+    strength: 4200
+    commander:
+      title: {zh: 东南舰队司令, en: Commander of the South-East Fleet}
+      name: {zh: 马米·拉贝南德拉萨纳, en: Mamy Rabenandrasana}
+    motto: {zh: "航道畅通", en: "Keep the channels open"}
+    honours:
+      - {zh: "安巴罗之围纪念章（集体颁发，2022，表彰登陆舰的运兵和撤离）", en: "Siege of Ambaro Commemorative Medal (awarded to the unit, 2022, for the landing ships' troop lifts and evacuation)"}
+    equipment:
+      zh: 两艘护卫舰、两艘导弹艇、五艘巡逻艇、两艘登陆舰和海军陆战营。
+      en: Two frigates, two missile boats, five patrol boats, two landing ships and the marine battalion.
+    notes:
+      zh: "东南舰队以安帕尼海军基地为母港，塔马塔海军基地也归它使用，负责东南群岛之间的航道和外海的努西亚特拉岛。高原战争期间，舰队的巡逻艇支队护送美国的援助船通过东南航道，安巴罗之围中两艘登陆舰来回运兵，撤军时又运走了上千名难民。海军陆战营驻在安帕尼，是联邦唯一的两栖部队。"
+      en: "The South-East Fleet's home port is the Ampany naval base, and it also uses the Tamata naval base; it covers the channels among the south-eastern islands and the offshore island of Nosiatra. In the Highland War its patrol boat squadron escorted the American aid ships through the south-eastern channel; in the Siege of Ambaro its two landing ships shuttled troops back and forth and on the withdrawal carried away more than a thousand refugees. The marine battalion, the Federation's only amphibious unit, is based at Ampany."
+
+  - id: mil_y2pvfj
+    state: div_mj41d0
+    parent: mil_msq3fx
+    type: service
+    names: {zh: 安博哈拉联邦空军, en: Ambohara Federal Air Force}
+    aliases: {zh: [安博哈拉空军], en: [Amboharan Air Force]}
+    founded: "2017.09"
+    hq: poi_3ygnd5
+    garrisons: [poi_ggct26, poi_3ygnd5, poi_gnhwq1, poi_qm30rp]
+    strength: 11000
+    commander:
+      title: {zh: 联邦空军司令, en: Commander of the Federal Air Force}
+      name: {zh: 托基·安德里安措阿, en: Toky Andriantsoa}
+    motto: {zh: "高原之上还有天空", en: "Above the highlands, the sky"}
+    uniform:
+      zh: 蓝灰色空军常服，胸前飞行徽章是一对银色翅膀夹着高原十字，大檐帽；飞行员在机场穿橄榄色飞行服。
+      en: A blue-grey air force service uniform with silver wings around the Highland Cross on the chest and a peaked cap; on the airfield, olive flying suits.
+      prompt: "a blue-grey air force officer's uniform with silver pilot's wings around a small cross on the chest, a peaked cap, one ribbon bar, a highland airfield behind"
+    equipment:
+      zh: 第一航空联队的三个喷气战斗机中队，第一运输航空联队的运输机和直升机，第一无人机大队，以及防空司令部的雷达和防空导弹。
+      en: The three jet fighter squadrons of the 1st Air Wing, the transport aircraft and helicopters of the 1st Airlift Wing, the 1st Drone Group, and the radars and air-defence missiles of the Air Defence Command.
+    notes:
+      zh: "联邦空军是岛上唯一拥有三个喷气战斗机中队的空军，战斗机集中在安帕尼空军基地，运输机在首都的空运基地。高原战争期间空军只有几架老式教练机改装的攻击机，战后靠美国的援助才建起战斗机部队。无人机大队驻安德里纳，主要在南部边境搜索伊索卡游击队。2041 年起防空导弹营和预警雷达也划归空军，由空军防空司令部统一指挥。"
+      en: "The Federal Air Force is the only air force on the island with three jet fighter squadrons, concentrated at Ampany Air Base, with its transports at the airlift base in the capital. In the Highland War it had only a few old trainers converted for ground attack, and it was American aid after the war that built its fighter force. The drone group at Andrina searches mainly for Isoka guerrillas along the southern border. Since 2041 the air-defence missile battalions and early-warning radars have also belonged to the Air Force, under its Air Defence Command."
+
+  - id: mil_xqega0
+    state: div_mj41d0
+    parent: mil_y2pvfj
+    type: air_command
+    names: {zh: 安博哈拉联邦空军防空司令部, en: Air Defence Command}
+    aliases: {zh: [联邦空军防空司令部], en: [Federal Air Defence Command]}
+    founded: "2041.01"
+    hq: poi_8b62yv
+    garrisons: [poi_8b62yv, poi_v38d9n, poi_qyatem, poi_1n18w7, poi_c2yxgx]
+    strength: 3000
+    commander:
+      title: {zh: 防空司令部司令, en: Commander of the Air Defence Command}
+      name: {zh: 费尼特拉·安德里亚马西诺罗, en: Fenitra Andriamasinoro}
+    motto: {zh: "一架也不放过", en: "Not one gets through"}
+    honours: []
+    equipment:
+      zh: 远程预警雷达站和两座区域雷达站，第一、第二防空导弹营的中程防空导弹，以及陆军各师的便携式防空导弹的统一指挥网。
+      en: The long-range early-warning radar station and two regional radar stations, the medium-range missiles of the 1st and 2nd Air Defence Missile Battalions, and the common command network for the Army divisions' shoulder-fired missiles.
+    notes:
+      zh: "防空司令部 2041 年由陆军防空兵和空军雷达部队合并而成，司令部设在首都郊外的远程预警雷达站。它的导弹营守着首都和瓦凡博港，雷达覆盖停火线以北一百多公里。2045 年起从美国采购的新一代防空导弹陆续进入两个导弹营，这是国防部长[[per_s5rjzc]]任内最大的一笔采购。"
+      en: "The Air Defence Command was formed in 2041 by merging the Army's air-defence troops with the Air Force's radar units, and its headquarters is at the long-range early-warning radar station outside the capital. Its missile battalions guard the capital and the port of Vavambo, and its radars see more than a hundred kilometres north of the ceasefire line. Since 2045 a new generation of air-defence missiles bought from the United States has been entering both battalions, the largest purchase of Defence Minister [[per_s5rjzc]]'s time in office."
+
+  - id: mil_kecdpr
+    state: div_mj41d0
+    parent: mil_msq3fx
+    type: special
+    names: {zh: 安博哈拉联邦特种作战司令部, en: Ambohara Federal Special Operations Command}
+    aliases: {zh: [安博哈拉特种作战司令部], en: [Amboharan Special Operations Command]}
+    founded: "2026.03"
+    hq: poi_s772a0
+    garrisons: [poi_s772a0]
+    strength: 2500
+    commander:
+      title: {zh: 特种作战司令部司令, en: Commander of the Special Operations Command}
+      name: {zh: 拉希迪·基坦加, en: Rashidi Kitanga}
+    motto: {zh: "在夜里，在山里", en: "By night, in the hills"}
+    uniform:
+      zh: 橄榄绿常服配沙褐色贝雷帽，帽徽是一把竖立的短剑穿过高原十字；野战时穿多地形迷彩，不佩军衔。
+      en: The olive-green service uniform with a sand-brown beret whose badge is an upright dagger through the Highland Cross; in the field, multi-terrain camouflage with no rank insignia.
+      prompt: "an olive-green service uniform with a sand-brown beret bearing a dagger and cross badge, a parachute badge and one ribbon bar on the chest, forested hills behind"
+    equipment:
+      zh: 两个特种作战营、一个远程侦察连和一个直升机中队，配夜视器材和小型无人机。
+      en: Two special operations battalions, a long-range reconnaissance company and a helicopter squadron, with night-vision equipment and small drones.
+    notes:
+      zh: "特种作战司令部 2026 年在美国顾问的帮助下组建，直属总参谋长，主要任务是在南部丘陵里追踪伊索卡游击队的指挥员和补给线。它的两个营驻安帕尼野战训练场，队员全部是志愿兵，选拔时要在丘陵里负重走满一百公里。它的行动从不公开，联邦议会国防委员会每年只听一次闭门汇报，人权团体批评它在边境村庄的搜捕。"
+      en: "The Special Operations Command was formed in 2026 with American advisers and answers directly to the Chief of the General Staff; its main task is hunting the commanders and supply lines of the Isoka guerrillas in the southern hills. Its two battalions are based at the Ampany field training range, all its men are volunteers, and selection includes a hundred-kilometre loaded march through the hills. Its operations are never made public, the Federal Assembly's defence committee hears one closed briefing a year, and human-rights groups have criticised its searches in border villages."
+
+  - id: mil_2jrqjt
+    state: div_mj41d0
+    type: gendarmerie
+    names: {zh: 安博哈拉国民警卫队, en: Ambohara National Guard}
+    aliases: {zh: [安博哈拉国民警卫队总部], en: [Amboharan National Guard]}
+    founded: "2017.08"
+    hq: poi_ff3p4v
+    garrisons: [poi_ff3p4v]
+    strength: 18000
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 郑初蕾, en: Zheng Chulei}
+    motto: {zh: "守护道路与家园", en: "Guarding the roads and the homes"}
+    honours: []
+    ranks:
+      - {zh: 国民警卫队少尉, en: "Second Lieutenant, National Guard"}
+      - {zh: 国民警卫队中尉, en: "First Lieutenant, National Guard"}
+      - {zh: 国民警卫队上尉, en: "Captain, National Guard"}
+      - {zh: 国民警卫队少校, en: "Major, National Guard"}
+      - {zh: 国民警卫队中校, en: "Lieutenant Colonel, National Guard"}
+      - {zh: 国民警卫队上校, en: "Colonel, National Guard"}
+      - {zh: 国民警卫队准将, en: "Brigadier General, National Guard"}
+      - {zh: 国民警卫队少将, en: "Major General, National Guard"}
+    uniform:
+      zh: 橄榄色制服，黑色贝雷帽，帽徽是银色盾牌上的十颗星，左肩挂白色饰绳；检查站执勤时穿反光背心。
+      en: An olive uniform with a black beret whose badge is ten stars on a silver shield and a white lanyard on the left shoulder; at checkpoints, a reflective vest.
+      prompt: "an olive gendarmerie uniform with a black beret bearing a silver shield badge with stars, a white lanyard on the left shoulder, one ribbon bar, a highland road checkpoint behind"
+    equipment:
+      zh: 轮式装甲巡逻车、越野卡车和轻武器，铁路警卫支队的轨道巡逻车，以及边境大队的观察塔和检查站。
+      en: Wheeled armoured patrol vehicles, cross-country trucks and small arms, the rail patrol cars of the Railway Guard Group, and the watchtowers and checkpoints of the border battalions.
+    notes:
+      zh: "安博哈拉国民警卫队属内政部，是介于军队和警察之间的宪兵部队，负责铁路、公路检查站、边境村镇的警戒和重要设施的守卫。它按联邦市编成大队，另有专门守卫瓦塔铁路的铁路警卫支队和守南部边境的边境警卫司令部。战时它可以由总统令划归总参谋长指挥，高原战争期间就是这样做的。司令[[per_yap5g8]]是联邦第一位女将官，她要求边境自卫联防把拘押的人移交给国民警卫队。"
+      en: "The Ambohara National Guard belongs to the Ministry of the Interior and is a gendarmerie between army and police, guarding the railway, the road checkpoints, the border villages and important installations. It is organised in battalions by federal city, with a Railway Guard Group for the Vavambo–Tamata Railway and a Border Guard Command for the southern border. In war a presidential decree may place it under the Chief of the General Staff, as was done in the Highland War. Its commander, [[per_yap5g8]], is the Federation's first woman general, and she has required the border defence leagues to hand over to the Guard anyone they detain."
+
+  - id: mil_5g4665
+    state: div_mj41d0
+    parent: mil_2jrqjt
+    type: border
+    names: {zh: 安博哈拉国民警卫队南部边境警卫司令部, en: National Guard Southern Border Command}
+    aliases: {zh: [国民警卫队南部边境警卫司令部], en: [Southern Border Command of the National Guard]}
+    founded: "2021.04"
+    hq: div_7kqjx0
+    strength: 7000
+    commander:
+      title: {zh: 南部边境警卫司令部司令, en: Commander of the Southern Border Command}
+      name: {zh: 帕斯卡尔·拉哈里松, en: Pascal Raharison}
+    motto: {zh: "边境上没有夜晚", en: "No night falls on the border"}
+    equipment:
+      zh: 安德里纳、安帕尼两个边境大队，四十多座观察塔和十二个公路检查站，轮式装甲巡逻车和警犬分队。
+      en: The Andrina and Ampany border battalions, more than forty watchtowers and twelve road checkpoints, wheeled armoured patrol vehicles and dog teams.
+    notes:
+      zh: "南部边境警卫司令部 2021 年成立，统一指挥国民警卫队在安德里纳和安帕尼两市的边境大队，司令部设在安德里纳。它沿着南部边境修了四十多座观察塔，与陆军南部军区和各村的自卫联防轮流巡逻。伊索卡游击队袭击最频繁的年份，边境大队每个月都有人阵亡；近年袭击减少，检查站的工作多了查走私和登记难民。"
+      en: "The Southern Border Command was set up in 2021 to command the National Guard's border battalions in Andrina and Ampany, and has its headquarters in Andrina. It has built more than forty watchtowers along the southern border and takes turns patrolling with the Army's Southern Military District and the village defence leagues. In the worst years of the Isoka raids the border battalions lost men every month; with fewer raids lately, the checkpoints spend more of their time on smuggling and registering refugees."
+
+  - id: mil_vm97y7
+    state: div_mj41d0
+    parent: mil_5g4665
+    type: other
+    names: {zh: 安博哈拉国民警卫队安德里纳大队, en: National Guard Andrina Battalion}
+    aliases: {zh: [国民警卫队安德里纳大队], en: [Andrina Battalion of the National Guard]}
+    founded: "2017.10"
+    hq: div_7kqjx0
+    strength: 1100
+    commander:
+      title: {zh: 安德里纳大队大队长, en: Commander of the Andrina Battalion}
+      name: {zh: 托洛特拉·拉萨米马纳纳, en: Tolotra Rasamimanana}
+    motto: {zh: "第一道门", en: "The first gate"}
+    honours: []
+    equipment:
+      zh: 四个中队，轮式装甲巡逻车约三十辆，边境碉堡线上的二十座观察塔。
+      en: Four companies, about thirty wheeled armoured patrol vehicles and twenty watchtowers on the border bunker line.
+    notes:
+      zh: "安德里纳大队是国民警卫队最早组建的大队之一，守着安德里纳以南的边境碉堡线和通往伊索卡的山路。现任司令[[per_yap5g8]]曾在 2031 至 2038 年任大队长，内政部长[[per_v6wzfy]]也在这里当过中队长。大队与边境自卫联防共用几座观察塔，联防的守夜人和警卫队员常常在同一口锅里煮咖啡。"
+      en: "The Andrina Battalion is one of the National Guard's oldest, holding the border bunker line south of Andrina and the mountain roads into Isoka. The Guard's present commander, [[per_yap5g8]], led it from 2031 to 2038, and the Minister of the Interior, [[per_v6wzfy]], served in it as a company commander. The battalion shares several watchtowers with the border defence leagues, whose night watchmen and the guardsmen often brew their coffee in the same pot."
+
+  - id: mil_5p6nex
+    state: div_mj41d0
+    parent: mil_2jrqjt
+    type: other
+    names: {zh: 安博哈拉国民警卫队铁路警卫支队, en: National Guard Railway Guard Group}
+    aliases: {zh: [国民警卫队铁路警卫支队], en: [Railway Guard Group of the National Guard]}
+    founded: "2018.03"
+    hq: div_gjh4td
+    strength: 2400
+    commander:
+      title: {zh: 铁路警卫支队支队长, en: Commander of the Railway Guard Group}
+      name: {zh: 米亚丽索阿·拉科托贝, en: Miarisoa Rakotobe}
+    motto: {zh: "列车准点，铁路平安", en: "Trains on time, the line in peace"}
+    honours: []
+    equipment:
+      zh: 六个铁路警卫中队，十二辆轨道巡逻车，两列装甲巡逻列车，以及沿线桥梁和隧道口的岗楼。
+      en: Six railway guard companies, twelve rail patrol cars, two armoured patrol trains, and the guardhouses at the line's bridges and tunnel mouths.
+    notes:
+      zh: "铁路警卫支队在高原战争期间组建，守卫全长约八百五十公里的瓦塔铁路，支队部设在塔马塔。战时它的装甲巡逻列车在夜里开在运兵列车前面，查看铁轨上有没有地雷。现任国民警卫队司令[[per_yap5g8]]在支队干了八年，2025 年起任支队长，她留下的规矩是每一座桥都要有人值夜。"
+      en: "The Railway Guard Group was formed in the Highland War to guard the 850-kilometre Vavambo–Tamata Railway, and its headquarters is in Tamata. In the war its armoured patrol trains ran ahead of the troop trains at night, looking for mines on the track. The Guard's present commander, [[per_yap5g8]], served eight years in the group, leading it from 2025, and her rule still stands that every bridge has someone on watch at night."

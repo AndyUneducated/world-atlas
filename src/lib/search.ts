@@ -90,7 +90,8 @@ export class SearchIndex {
           .filter((x): x is string => !!x)
           .map(norm);
         const weight =
-          (KIND_WEIGHT[(e.kind === "route" ? e.class : e.subtype) ?? ""] ?? 5) +
+          // a force's subtype (district, division …) is not a division's: forces weigh by their level, higher first
+          (e.kind === "force" ? 12 - (e.force?.level ?? 2) * 3 : (KIND_WEIGHT[(e.kind === "route" ? e.class : e.subtype) ?? ""] ?? 5)) +
           (e.population ? Math.log10(e.population) : 0);
         const labels = [kindLabel(e, "zh"), kindLabel(e, "en")].filter(Boolean).map(norm);
         return { entity: e, keys: [...keys, ...latin], latin, labels, weight };

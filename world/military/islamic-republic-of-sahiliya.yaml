@@ -1,0 +1,361 @@
+# Armed forces (M229): Islamic Republic of Sahiliya (div_t5zph6). About 30,000 regulars and 40,000 reservists,
+# built on two models: a regular army, navy and air force in sand-coloured uniforms (the Artesh pattern), and beside
+# them the Guardians Corps of the Republic, a separate ideological service born from the mosque and guild volunteers
+# who guarded the consultative assembly in 2017, with its own ground and naval arms, its own ranks, its own olive-green
+# uniform and a volunteer mosque militia, the Mobilisation of the Faithful (the IRGC and Basij pattern). The Council of
+# Religious Scholars keeps a representative in each Guard command, written as an office. Both sit under the Chief of
+# the General Staff; the Coast and Border Guard is listed on the state's card on its own and answers to the Ministry
+# of the Interior in peace. Women serve in the regular services (the Chief of the General Staff is a woman); the
+# Guard takes men only, and women in the militia serve in its relief and nursing units. Major general is the highest
+# rank and is held by the Chief of the General Staff alone. West Coast War 2030–2032, fighting on and off since.
+forces:
+  - id: mil_nghs1n
+    state: div_t5zph6
+    type: armed_forces
+    names: {zh: 萨希利亚伊斯兰共和国武装部队, en: Armed Forces of the Islamic Republic of Sahiliya, art-x-kasiri: "Majeshi ya Jamhuri ya Kiislamu ya Sahiliya"}
+    aliases: {zh: [萨希利亚武装部队, 萨希利亚总参谋部], en: [Sahiliyan Armed Forces, Sahiliyan General Staff]}
+    founded: "2017.09"
+    hq: div_f9gjbe
+    strength: 30000
+    commander:
+      title: {zh: 总参谋长, en: Chief of the General Staff}
+      name: {zh: 米亚利·拉索洛, en: Mialy Rasolo}
+    offices:
+      - title: {zh: 武装部队首席伊玛目, en: Chief Imam of the Armed Forces}
+        name: {zh: 谢赫阿卜杜拉·马兹鲁伊, en: Sheikh Abdalla Mazrui}
+      - title: {zh: 武装部队总军士长, en: Sergeant Major of the Armed Forces}
+        name: {zh: 拉马达尼·奇松戈, en: Ramadhani Chisongo}
+    motto: {zh: "以真主之名，守卫海岸", en: "In the name of God, we guard the coast"}
+    honours: []
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: First Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+    uniform:
+      zh: 沙色常服，肩章，左胸一排勋表；帽徽是金色的新月和五角星，下面托着一艘单桅帆船。女军人在帽下戴沙色短头巾。
+      en: A sand-coloured service uniform with shoulder boards and a row of ribbon bars on the left breast; the cap badge is a gold crescent and star above a dhow. Women wear a short sand-coloured headscarf under the cap.
+      prompt: "a sand-coloured military service uniform with shoulder boards and a row of ribbon bars, a gold crescent-and-star cap badge above a small dhow, a whitewashed coastal town behind"
+    equipment:
+      zh: 三个机械化步兵旅的轮式装甲车和牵引火炮，八艘巡逻舰和两艘导弹艇，一个战斗机中队和一个运输直升机中队；守护者卫队另有快艇、无人机和轻步兵，北部山口和边境沿线修有二十多座据点。
+      en: Wheeled armoured vehicles and towed guns for three mechanised infantry brigades, eight patrol ships and two missile boats, one fighter squadron and one transport helicopter squadron; the Guardians Corps adds fast boats, drones and light infantry, and more than twenty strongpoints stand along the northern passes and the border.
+    notes:
+      zh: "共和国武装部队 2017 年由原联合共和国西海岸守备旅和海军西海岸巡逻支队改编而成，现役约三万人，全部是 18 至 30 岁的男女志愿兵，服役三年；战时北部各省的预备役可以征召。宪法规定总统是武装部队最高统帅，总参谋长由内阁任命、国民议会国防与安全委员会听证，军衔为少将，是全军唯一的少将。武装部队由两部分组成：沙色军服的正规军（陆、海、空军），和穿橄榄绿军服的[[mil_zs7qdt]]，两者都归总参谋部统一指挥，但卫队另有自己的军衔、军校和宗教学者委员会派驻的代表。总参谋部设在首都，每个旅、每艘舰都配有一名随军伊玛目，由武装部队首席伊玛目统管。现役军人不得加入政党。"
+      en: "The Republic's Armed Forces were formed in 2017 from the United Republic's West Coast Garrison Brigade and the navy's West Coast Patrol Squadron. They number about 30,000, all volunteers, men and women aged 18 to 30 serving three years; in war the reservists of the northern provinces may be called up. Under the constitution the President is commander-in-chief; the Chief of the General Staff is appointed by the cabinet after a hearing in the National Assembly's Defence and Security Committee and, at major general, holds the highest rank in the forces. The Armed Forces have two parts: the regular army, navy and air force in sand-coloured uniforms, and the [[mil_zs7qdt]] in olive green. Both answer to the General Staff, but the Guard has its own ranks, its own officers' school and representatives of the Council of Religious Scholars. The General Staff sits in the capital; every brigade and every ship has a military imam, under the Chief Imam of the Armed Forces, and serving soldiers may not join a party."
+
+  - id: mil_8jys3z
+    state: div_t5zph6
+    parent: mil_nghs1n
+    type: service
+    names: {zh: 萨希利亚伊斯兰共和国陆军, en: Army of the Islamic Republic of Sahiliya, art-x-kasiri: "Jeshi la Nchi Kavu"}
+    aliases: {zh: [萨希利亚陆军, 萨希利亚陆军司令部], en: [Sahiliyan Army]}
+    founded: "2017.09"
+    hq: poi_8wfq8p
+    garrisons: [poi_8wfq8p, poi_et3btt, poi_a1bmjb, poi_my3kp7, poi_6xev4n]
+    strength: 18600
+    commander:
+      title: {zh: 陆军司令, en: Commander of the Army}
+      name: {zh: 塞莱马尼·姆塔罗, en: Selemani Mtaro}
+    motto: {zh: "山口不失", en: "The passes shall not fall"}
+    uniform:
+      zh: 沙色常服和橄榄褐色贝雷帽，贝雷帽上是金色新月和五角星帽徽；北部两个旅野战时在脖子上系一条褐白格子头巾。女军官在贝雷帽下戴沙色短头巾。
+      en: The sand-coloured service uniform with an olive-drab beret bearing the gold crescent and star; in the field the two northern brigades wear a brown-and-white check scarf at the neck. Women officers wear a short sand-coloured headscarf under the beret.
+      prompt: "a sand-coloured army service uniform with shoulder boards and a row of ribbon bars, an olive-drab beret with a gold crescent-and-star badge, dry hills behind"
+    equipment:
+      zh: 约一百四十辆轮式装甲运兵车和步兵战车，三十六门牵引榴弹炮，迫击炮和反坦克导弹，一个山地工兵营和一个无人机侦察连。
+      en: About 140 wheeled armoured personnel carriers and infantry fighting vehicles, 36 towed howitzers, mortars and anti-tank missiles, a mountain engineer battalion and a drone reconnaissance company.
+    notes:
+      zh: "陆军是共和国最大的军种，下辖三个机械化步兵旅：守首都和南部的[[mil_mcshya]]，守北部姆吉尼的[[mil_pbdwzt]]，和守扎纳拉北面山口的[[mil_gbajcb]]。西岸战争中陆军承担了几乎全部的地面作战，北部山口的二十多座据点也由陆军工兵修建、步兵轮守。陆军司令部、军械库、射击场和后勤基地都在萨希勒，卡西里野战训练场是新兵和预备役的轮训地。陆军约有六分之一是女兵，多在通信、医疗和后勤岗位，也有步兵连长。"
+      en: "The Army is the Republic's largest service, with three mechanised infantry brigades: the [[mil_mcshya]], holding the capital and the south; the [[mil_pbdwzt]], holding Mjini in the north; and the [[mil_gbajcb]], holding the passes north of Zanara. In the West Coast War it fought almost all of the ground war, and the twenty-odd strongpoints in the northern passes were built by its engineers and are held in rotation by its infantry. Army headquarters, the armoury, the shooting range and the logistics base are all in Sahil, and the Kasiri field training range is where recruits and reservists train. About one soldier in six is a woman, most in signals, medicine and logistics, though some command infantry companies."
+
+  - id: mil_mcshya
+    state: div_t5zph6
+    parent: mil_8jys3z
+    type: brigade
+    names: {zh: 萨希利亚陆军第 1 机械化步兵旅, en: 1st Mechanised Infantry Brigade}
+    aliases: {zh: [陆军第 1 机械化步兵旅, 萨希利亚陆军第一步兵旅], en: [1st Mechanised Infantry Brigade of the Sahiliyan Army]}
+    founded: "2017.10"
+    hq: poi_4ys8zs
+    zone: [div_f9gjbe, div_2btpwg, div_6jwhzg]
+    colour: "#C2A36B"
+    garrisons: [poi_4ys8zs]
+    strength: 5200
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 扎伊纳布·姆瓦姆布, en: Zainabu Mwambu}
+    motto: {zh: "我们是老城的城墙", en: "We are the old city's wall"}
+    titles:
+      - {zh: "海岸旅（士兵们沿用的老称呼，来自原联合共和国西海岸守备旅）", en: "The Coast Brigade (the soldiers' old name, inherited from the United Republic's West Coast Garrison Brigade)"}
+    equipment:
+      zh: 三个机械化步兵营、一个炮兵营、一个侦察连和一个防空连，轮式装甲车约五十辆，另管萨卡铁路沿线的桥梁警卫。
+      en: Three mechanised infantry battalions, an artillery battalion, a reconnaissance company and an air-defence battery, with about fifty wheeled armoured vehicles; it also guards the bridges on the Saka Railway.
+    notes:
+      zh: "第 1 机械化步兵旅驻萨希勒兵营，由原联合共和国西海岸守备旅直接改编，是共和国最老的部队，负责首都、班达里港和卡西里内陆的防务。西岸战争中它的第 3 步兵营北上守卫扎纳拉山口，营长是后来的国防部长[[per_kbmtnv]]，战后这个营扩编成了第 3 旅。总参谋长[[per_k9efyc]]在本旅从排长做到作战参谋。每年开斋节后的第一个星期五，全旅在萨希勒老城海滨列队，市民和家属在路边看。"
+      en: "The 1st Mechanised Infantry Brigade is based at Sahil Barracks. Converted directly from the United Republic's West Coast Garrison Brigade, it is the Republic's oldest unit and holds the capital, the port of Bandari and inland Kasiri. In the West Coast War its 3rd Infantry Battalion went north to hold the Zanara passes under [[per_kbmtnv]], later Minister of Defence, and after the war that battalion was expanded into the 3rd Brigade. The Chief of the General Staff, [[per_k9efyc]], rose in the brigade from platoon leader to operations officer. On the first Friday after Eid al-Fitr each year the whole brigade parades on the seafront of the old city, with townspeople and families lining the road."
+
+  - id: mil_pbdwzt
+    state: div_t5zph6
+    parent: mil_8jys3z
+    type: brigade
+    names: {zh: 萨希利亚陆军第 2 机械化步兵旅, en: 2nd Mechanised Infantry Brigade}
+    aliases: {zh: [陆军第 2 机械化步兵旅, 萨希利亚陆军第二步兵旅], en: [2nd Mechanised Infantry Brigade of the Sahiliyan Army]}
+    founded: "2017.10"
+    hq: poi_wasjtk
+    zone: [div_m9kp3y]
+    colour: "#7A6A4F"
+    garrisons: [poi_wasjtk]
+    strength: 5000
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 伊德里萨·坎巴, en: Idrisa Kamba}
+    motto: {zh: "姆吉尼不陷", en: "Mjini does not fall"}
+    titles:
+      - {zh: "姆吉尼守城旅（2032 年国民议会授予的荣誉称号）", en: "Defenders of Mjini (honorary title granted by the National Assembly, 2032)"}
+    honours:
+      - {zh: "西岸战争英勇勋章（集体嘉奖，2031，姆吉尼守城战）", en: "West Coast War Medal for Valour (unit citation, 2031, for the defence of Mjini)"}
+    equipment:
+      zh: 三个机械化步兵营、一个炮兵营、一个山地工兵连和一个无人机侦察连，轮式装甲车约五十辆，另负责姆吉尼口岸以北的八座据点。
+      en: Three mechanised infantry battalions, an artillery battalion, a mountain engineer company and a drone reconnaissance company, with about fifty wheeled armoured vehicles; it also holds the eight strongpoints north of the Mjini crossing.
+    notes:
+      zh: "第 2 机械化步兵旅驻姆吉尼兵营，守北部的姆吉尼和姆吉尼口岸，正对贾巴利亚武装出没的山区。2030 年冬贾巴利亚武装三次突入姆吉尼城郊，本旅第 1 步兵营在营长[[per_k9efyc]]指挥下守住了城北的水厂和清真寺区，全旅因此获集体嘉奖和「姆吉尼守城旅」的称号。此后二十年，它的各营轮流驻在北部据点，每次换防都在城中大清真寺做聚礼。旅部门前立着一块刻着阵亡者名字的白石碑。"
+      en: "The 2nd Mechanised Infantry Brigade is based at Mjini Barracks and holds Mjini and the Mjini border crossing, facing the hills where the Jabaliya militants move. In the winter of 2030 the militants broke into the outskirts of Mjini three times; the brigade's 1st Infantry Battalion, under [[per_k9efyc]], held the waterworks and the mosque quarter in the north of the town, and the brigade won a unit citation and the title Defenders of Mjini. For twenty years since, its battalions have taken turns in the northern strongpoints, and each relief is marked by Friday prayers in the town's great mosque. A white stone carved with the names of its dead stands before brigade headquarters."
+
+  - id: mil_gbajcb
+    state: div_t5zph6
+    parent: mil_8jys3z
+    type: brigade
+    names: {zh: 萨希利亚陆军第 3 机械化步兵旅, en: 3rd Mechanised Infantry Brigade}
+    aliases: {zh: [陆军第 3 机械化步兵旅, 萨希利亚陆军第三步兵旅], en: [3rd Mechanised Infantry Brigade of the Sahiliyan Army]}
+    founded: "2033.03"
+    hq: poi_cdz9c9
+    zone: [div_n49g57]
+    colour: "#9C5B3E"
+    garrisons: [poi_cdz9c9]
+    strength: 4600
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 哈希姆·法基, en: Hashim Faki}
+    motto: {zh: "山口在我们手里", en: "The passes are in our hands"}
+    titles:
+      - {zh: "山口旅（士兵和扎纳拉人对它的称呼）", en: "The Passes Brigade (as its soldiers and the people of Zanara call it)"}
+    honours:
+      - {zh: "西岸战争英勇勋章（集体嘉奖，2032，追授前身第 1 旅第 3 步兵营守卫扎纳拉北面山口）", en: "West Coast War Medal for Valour (unit citation, 2032, awarded to its forerunner, the 3rd Infantry Battalion of the 1st Brigade, for holding the passes north of Zanara)"}
+    equipment:
+      zh: 两个机械化步兵营、一个山地步兵营、一个炮兵营和一个驮运连，轮式装甲车约四十辆，另负责扎纳拉北面山口的十二座据点。
+      en: Two mechanised infantry battalions, a mountain infantry battalion, an artillery battalion and a pack transport company, with about forty wheeled armoured vehicles; it also holds the twelve strongpoints in the passes north of Zanara.
+    notes:
+      zh: "第 3 机械化步兵旅驻扎纳拉兵营，2033 年西岸战争停火后由第 1 旅第 3 步兵营扩编而成，是陆军最年轻的旅，守扎纳拉和北面的山口。它的山地步兵营在山里走路多于坐车，驮运连至今养着一百多头骡子，给车开不上去的据点送水送弹药。旅里的军官多是扎纳拉和姆吉尼人，熟悉北部的山路和部族，旅部每月和山口各村的长老喝一次茶。"
+      en: "The 3rd Mechanised Infantry Brigade is based at Zanara Barracks. It was formed in 2033, after the West Coast War ceasefire, by expanding the 1st Brigade's 3rd Infantry Battalion, and is the Army's youngest brigade, holding Zanara and the passes to its north. Its mountain infantry battalion walks more than it rides, and its pack transport company still keeps more than a hundred mules to carry water and ammunition to the strongpoints no vehicle can reach. Most of its officers come from Zanara and Mjini and know the northern paths and clans; once a month brigade headquarters takes tea with the elders of the villages in the passes."
+
+  - id: mil_6nhddr
+    state: div_t5zph6
+    parent: mil_nghs1n
+    type: service
+    names: {zh: 萨希利亚伊斯兰共和国海军, en: Navy of the Islamic Republic of Sahiliya, art-x-kasiri: "Jeshi la Wanamaji"}
+    aliases: {zh: [萨希利亚海军], en: [Sahiliyan Navy]}
+    founded: "2017.09"
+    hq: poi_vbx5k8
+    garrisons: [poi_vbx5k8, poi_3qq5g7]
+    strength: 2700
+    commander:
+      title: {zh: 海军司令, en: Commander of the Navy}
+      name: {zh: 拉贾布·姆萨菲里, en: Rajabu Msafiri}
+    motto: {zh: "我们是单桅帆船的子孙", en: "We are the children of the dhow"}
+    honours:
+      - {zh: "单桅帆船勋章（集体授予，2032，西岸战争期间为丁香和腰果商船护航）", en: "Order of the Dhow (conferred on the Navy, 2032, for escorting the clove and cashew merchantmen in the West Coast War)"}
+    ranks:
+      - {zh: 海军少尉, en: Ensign}
+      - {zh: 海军中尉, en: Lieutenant (junior grade)}
+      - {zh: 海军上尉, en: Lieutenant}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander}
+      - {zh: 海军上校, en: Captain}
+      - {zh: 海军准将, en: Commodore}
+    uniform:
+      zh: 白色热带海军常服，肩章，白顶大檐帽，帽徽是金色新月和锚；舰上穿卡其色工作服。
+      en: A white tropical naval service uniform with shoulder boards and a white-topped peaked cap with a gold crescent-and-anchor badge; khaki working dress at sea.
+      prompt: "a white tropical naval officer's uniform with shoulder boards, a white peaked cap with a gold crescent-and-anchor badge, a row of ribbon bars, a turquoise harbour with dhows behind"
+    equipment:
+      zh: 八艘巡逻舰（其中两艘是原联合共和国的「茉莉」级）、两艘导弹艇、一艘登陆舰、一个水雷战潜水分队和一个海军步兵连。
+      en: Eight patrol ships (two of them the United Republic's old Jasmine class), two missile boats, a landing ship, a mine-warfare diving unit and a naval infantry company.
+    notes:
+      zh: "海军以萨希勒海军基地为母港，在班达里设巡逻队，负责西海岸领海、港口和航道的防务。西岸战争期间贾巴利亚武装从北面海岸用小船袭扰，海军为运丁香和腰果的商船护航两年，没有一艘商船被劫，因此获单桅帆船勋章。海军还在 2031 年把北部海岸的浅水区交给[[mil_m79ek0]]，自己专守深水航道。舰员中约四分之一是女兵，海军学校每年招收的学员一半来自渔民家庭。"
+      en: "The Navy's home port is the Sahil Naval Base, with a patrol squadron at Bandari; it defends the territorial waters, ports and sea lanes of the west coast. In the West Coast War, when the Jabaliya militants raided from the northern shore in small boats, the Navy escorted the clove and cashew merchantmen for two years without losing a single ship, for which it received the Order of the Dhow. In 2031 it handed the shallow waters of the northern coast to the [[mil_m79ek0]] and kept the deep-water lanes for itself. About a quarter of its sailors are women, and half of each year's intake at the naval school come from fishing families."
+
+  - id: mil_snn3kj
+    state: div_t5zph6
+    parent: mil_nghs1n
+    type: service
+    names: {zh: 萨希利亚伊斯兰共和国空军, en: Air Force of the Islamic Republic of Sahiliya, art-x-kasiri: "Jeshi la Anga"}
+    aliases: {zh: [萨希利亚空军], en: [Sahiliyan Air Force]}
+    founded: "2019.05"
+    hq: poi_ymx8p5
+    garrisons: [poi_ymx8p5, poi_gg79f2]
+    strength: 1900
+    commander:
+      title: {zh: 空军司令, en: Commander of the Air Force}
+      name: {zh: 法拉·拉齐马曼加, en: Fara Ratsimamanga}
+    motto: {zh: "海岸之上有鹰", en: "Above the coast, the falcon"}
+    uniform:
+      zh: 浅蓝灰色衬衫和深蓝色长裤，船形帽，左胸飞行徽章是一对银翅托着新月；女飞行员戴浅蓝色头巾。
+      en: A pale blue-grey shirt with dark blue trousers and a side cap, with silver wings bearing a crescent on the left breast; women aircrew wear a pale blue headscarf.
+      prompt: "a pale blue-grey air force shirt with dark blue shoulder boards and silver wings with a crescent on the chest, a side cap, a hot coastal airfield behind"
+    equipment:
+      zh: 第一航空联队的十二架轻型多用途战斗机、八架运输和搜救直升机、两架运输机，以及萨希勒雷达站。
+      en: Twelve light multirole fighters, eight transport and rescue helicopters and two transport aircraft of the 1st Air Wing, and the Sahil radar station.
+    notes:
+      zh: "空军 2019 年从陆军航空队独立出来，只有一个航空联队，驻萨希勒空军基地，下辖一个战斗机中队和一个运输直升机中队。战斗机由美国援助的贷款购买，飞行员大多在安博哈拉和美国受训。西岸战争中直升机中队往北部据点运送伤员和补给六千多架次，战斗机主要用于封锁北面海岸的小船。萨希勒雷达站日夜监视北部山区和海岸的低空。"
+      en: "The Air Force became independent of the army's air corps in 2019 and has a single wing at Sahil Air Base, with one fighter squadron and one transport helicopter squadron. The fighters were bought with loans from American aid, and most of its pilots trained in Ambohara and the United States. In the West Coast War the helicopters flew more than six thousand sorties to carry the wounded and supplies to the northern strongpoints, while the fighters were used mostly to block small boats off the northern shore. The Sahil radar station watches the low skies over the northern hills and coast day and night."
+
+  - id: mil_zs7qdt
+    state: div_t5zph6
+    parent: mil_nghs1n
+    type: guard
+    names: {zh: 萨希利亚共和国守护者卫队, en: Guardians Corps of the Republic, art-x-kasiri: "Jeshi la Walinzi wa Jamhuri"}
+    aliases: {zh: [共和国守护者卫队, 萨希利亚守护者卫队], en: [Guardians Corps of Sahiliya, Sahiliyan Guardians Corps]}
+    founded: "2018.01"
+    hq: div_f9gjbe
+    strength: 5800
+    commander:
+      title: {zh: 守护者卫队总司令, en: Commander-in-Chief of the Guardians Corps}
+      name: {zh: 阿卜杜勒拉赫曼·沙里夫, en: Abdulrahman Sharif}
+    offices:
+      - title: {zh: 宗教学者委员会驻守护者卫队代表, en: Representative of the Council of Religious Scholars to the Guardians Corps}
+        name: {zh: 谢赫哈桑·巴阿拉维, en: Sheikh Hassan Baalawi}
+      - title: {zh: 守护者卫队参谋长, en: Chief of Staff of the Guardians Corps}
+        name: {zh: 叶海亚·纳霍达, en: Yahya Nahodha}
+    motto: {zh: "「你们当为他们尽力准备武力」（《古兰经》8:60）", en: "'Make ready against them whatever force you can' (Qur'an 8:60)"}
+    titles:
+      - {zh: "协商会议的卫士（2017 年守卫沿海各城协商会议的志愿者留下的称号）", en: "Guardians of the Consultative Assembly (the name left by the volunteers who guarded the assembly of the coastal towns in 2017)"}
+    honours:
+      - {zh: "新月与星勋章（集体授予，2042，共和国成立二十五周年）", en: "Order of the Crescent and Star (conferred on the Corps, 2042, on the Republic's twenty-fifth anniversary)"}
+    ranks:
+      - {zh: 卫队少尉, en: Guard Second Lieutenant}
+      - {zh: 卫队中尉, en: Guard First Lieutenant}
+      - {zh: 卫队上尉, en: Guard Captain}
+      - {zh: 卫队少校, en: Guard Major}
+      - {zh: 卫队中校, en: Guard Lieutenant Colonel}
+      - {zh: 卫队上校, en: Guard Colonel}
+      - {zh: 卫队准将, en: Guard Brigadier General}
+    uniform:
+      zh: 深橄榄绿军服，衬衫扣到领口、不打领带，肩章上的军衔前加一道绿色横杠；帽徽是一支竖起的步枪立在打开的《古兰经》上，外围绿色新月和阿拉伯文的第 8 章 60 节。野战时披黑白格子披巾。卫队军人一律蓄全须。
+      en: A dark olive-green uniform with the shirt buttoned to the throat and no tie, a green bar across the shoulder boards before the rank; the cap badge is an upright rifle on an open Qur'an inside a green crescent, ringed with verse 8:60 in Arabic. In the field a black-and-white check shawl. Guardsmen all wear full beards.
+      prompt: "a dark olive-green military uniform with the shirt buttoned to the collar and no tie, shoulder boards with a green bar, a cap badge of a rifle on an open Qur'an in a green crescent with Arabic script, a full black beard, a black-and-white check shawl over the shoulders, a mosque courtyard behind"
+    equipment:
+      zh: 轻步兵和山地步兵、皮卡和轻型装甲车、迫击炮、自制和进口的侦察与攻击无人机，海上部队有三十多艘武装快艇和几艘改装的单桅帆船。卫队没有固定翼飞机。
+      en: Light and mountain infantry, pickups and light armoured cars, mortars, home-built and imported reconnaissance and strike drones; the naval force has more than thirty armed fast boats and several converted dhows. The Corps has no fixed-wing aircraft.
+    notes:
+      zh: "守护者卫队起源于 2017 年守卫沿海各城协商会议的清真寺和商会志愿者，宪法通过后于 2018 年正式成立，誓言「守护共和国、宪法和教法」。它是武装部队中独立的一支，有自己的军衔、军校、地面部队、海上部队和清真寺民兵[[mil_y6j1cm]]，作战时归总参谋长统一指挥，平时由总统根据宗教学者委员会的提名任命总司令。宗教学者委员会在卫队及其各部队都派有代表，负责宗教教育和审查军官的品行。卫队只收男性穆斯林，军人一律蓄须，彼此称「兄弟」，指挥官按海岸的波斯旧俗被尊称为「萨达尔」。人民劳动党多次在议会提出把卫队并入陆军，都没有通过；卫队的预算每年都是议会辩论最激烈的一项。"
+      en: "The Guardians Corps grew out of the mosque and guild volunteers who guarded the consultative assembly of the coastal towns in 2017, and was formally founded in 2018 after the constitution was adopted, sworn to 'guard the Republic, the constitution and the shari'a'. It is a separate force within the Armed Forces, with its own ranks, officers' school, ground and naval forces and mosque militia, the [[mil_y6j1cm]]; in war it answers to the Chief of the General Staff, and in peace its commander-in-chief is appointed by the President on the nomination of the Council of Religious Scholars. The Council keeps a representative in the Corps and in each of its forces, in charge of religious instruction and of vetting officers' conduct. The Corps takes Muslim men only; its men all wear beards and call one another 'brother', and by an old Persian custom of the coast its commanders are addressed as 'sardar'. The People's Labour Party has moved several times in parliament to merge it into the Army without success, and its budget is the most bitterly debated line of each year."
+
+  - id: mil_592dkz
+    state: div_t5zph6
+    parent: mil_zs7qdt
+    type: corps
+    names: {zh: 守护者卫队地面部队, en: Guardians Corps Ground Force}
+    aliases: {zh: [萨希利亚守护者卫队地面部队], en: [Ground Force of the Guardians Corps]}
+    founded: "2018.01"
+    hq: div_n49g57
+    strength: 3800
+    commander:
+      title: {zh: 地面部队司令, en: Commander of the Ground Force}
+      name: {zh: 穆罕默德·巴达维, en: Mohamedi Badawi}
+    offices:
+      - title: {zh: 宗教学者委员会驻地面部队代表, en: Representative of the Council of Religious Scholars to the Ground Force}
+        name: {zh: 谢赫奥斯曼·拉马达尼, en: Sheikh Othman Ramadhani}
+    motto: {zh: "殉道者走过的路，就是我们的路", en: "The martyrs' road is our road"}
+    honours:
+      - {zh: "西岸战争英勇勋章（集体嘉奖，2031，扎纳拉北山夜袭）", en: "West Coast War Medal for Valour (unit citation, 2031, for the night raid in the hills north of Zanara)"}
+    equipment:
+      zh: 三个轻步兵营、一个山地突击营、一个无人机营和一个迫击炮连，以皮卡和轻型装甲车机动。
+      en: Three light infantry battalions, a mountain assault battalion, a drone battalion and a mortar company, moving in pickups and light armoured cars.
+    notes:
+      zh: "地面部队是守护者卫队的主力，司令部设在扎纳拉，各营轮流深入北部山区，在陆军据点之外巡逻和设伏。西岸战争中它的山地突击营夜袭扎纳拉北山的贾巴利亚营地，获集体嘉奖，但也因追击越界多次引起议会质询。无人机营的侦察机是卫队工坊用进口发动机自己组装的。陆军军官私下抱怨卫队「打了就走，留下据点给我们守」，卫队的回答是「山里没有据点」。"
+      en: "The Ground Force is the core of the Guardians Corps. Its headquarters is at Zanara, and its battalions take turns going deep into the northern hills to patrol and lay ambushes beyond the Army's strongpoints. In the West Coast War its mountain assault battalion raided the Jabaliya camp in the hills north of Zanara by night and won a unit citation, though its pursuits across the line also drew repeated questions in parliament. The drone battalion's reconnaissance craft are assembled in the Corps' own workshops around imported engines. Army officers complain in private that the Guard 'strikes and leaves us the strongpoints to hold'; the Guard answers that 'there are no strongpoints in the hills'."
+
+  - id: mil_m79ek0
+    state: div_t5zph6
+    parent: mil_zs7qdt
+    type: flotilla
+    names: {zh: 守护者卫队海上部队, en: Guardians Corps Naval Force}
+    aliases: {zh: [萨希利亚守护者卫队海上部队], en: [Naval Force of the Guardians Corps]}
+    founded: "2031.04"
+    hq: div_2btpwg
+    strength: 1100
+    commander:
+      title: {zh: 海上部队司令, en: Commander of the Naval Force}
+      name: {zh: 赛义迪·巴瓦齐尔, en: Saidi Bawazir}
+    motto: {zh: "每一条单桅船都是一座堡垒", en: "Every dhow a fortress"}
+    equipment:
+      zh: 三十多艘装机枪和火箭发射器的武装快艇，四艘改装成指挥船和补给船的单桅帆船，一个蛙人连和岸基反舰导弹连。
+      en: More than thirty fast boats armed with machine guns and rocket launchers, four dhows converted into command and supply vessels, a frogman company and a shore-based anti-ship missile battery.
+    notes:
+      zh: "海上部队 2031 年西岸战争期间组建，接管北部海岸姆吉尼和扎纳拉外的浅水区，专门拦截贾巴利亚武装的运兵小船和走私船。它的快艇成群出动，船员多是北部渔民的子弟，熟悉每一处礁石和红树林水道。司令部设在班达里，北部各渔港设有快艇泊位。海军嫌它不守海上规矩，海岸与边境警卫队则抱怨它拦下的渔船太多。"
+      en: "The Naval Force was formed in 2031, during the West Coast War, to take over the shallow waters off Mjini and Zanara on the northern coast and intercept the Jabaliya militants' troop boats and smugglers. Its fast boats go out in swarms, crewed mostly by the sons of northern fishermen who know every reef and mangrove channel. Its headquarters is at Bandari, with fast-boat berths in the northern fishing harbours. The Navy finds it careless of the rules of the sea, and the Coast and Border Guard complains that it stops too many fishing boats."
+
+  - id: mil_y6j1cm
+    state: div_t5zph6
+    parent: mil_zs7qdt
+    type: militia
+    names: {zh: 信士动员队, en: Mobilisation of the Faithful, art-x-kasiri: "Uhamasishaji wa Waumini"}
+    aliases: {zh: [萨希利亚信士动员队, 守护者卫队信士动员队], en: [Sahiliyan Mobilisation of the Faithful]}
+    founded: "2030.07"
+    hq: div_m9kp3y
+    strength: 22000
+    commander:
+      title: {zh: 信士动员队队长, en: Head of the Mobilisation of the Faithful}
+      name: {zh: 苏莱曼·基佩纳, en: Suleiman Kipena}
+    offices:
+      - title: {zh: 宗教学者委员会驻信士动员队代表, en: Representative of the Council of Religious Scholars to the Mobilisation of the Faithful}
+        name: {zh: 谢赫伊萨·姆塞莱姆, en: Sheikh Issa Msellem}
+    motto: {zh: "每一座清真寺都是一座兵营", en: "Every mosque a barracks"}
+    honours:
+      - {zh: "茉莉奖章（集体授予，2036，在北部收容和护送难民）", en: "Jasmine Medal (conferred on the militia, 2036, for sheltering and escorting refugees in the north)"}
+    uniform:
+      zh: 白色长袍或便服外加一件橄榄绿背心，背心上缝着动员队的新月徽章，肩披黑白格子披巾；游行时额头系一条写着经文的绿色头带。女队员穿深绿色长袍和白头巾。
+      en: A white robe or civilian clothes under an olive-green waistcoat sewn with the militia's crescent badge, a black-and-white check shawl over the shoulders; on parade a green headband inscribed with a verse. Women members wear a dark green robe and a white headscarf.
+      prompt: "a white long robe under an olive-green waistcoat with a crescent badge, a black-and-white check shawl over the shoulders, a green headband with Arabic script, a dusty northern town mosque behind"
+    equipment:
+      zh: 步枪和机枪，各清真寺的无线电台，少量皮卡；女队员的救护和难民接待分队有自己的救护车。
+      en: Rifles and machine guns, radios in each mosque and a few pickups; the women's ambulance and refugee reception units have ambulances of their own.
+    notes:
+      zh: "信士动员队 2030 年西岸战争爆发后由北部各省的清真寺组建，登记队员约两万两千人，平时务农、打鱼、经商，每周在清真寺操练一次，战时守卫村镇、道路和清真寺，替陆军和卫队腾出兵力。它按清真寺编成小队，每个小队由一位伊玛目和一位卫队教官带领。女队员编在救护和难民接待分队，不持枪，在北部收容和护送难民有功，全队因此获茉莉奖章。人权组织曾批评动员队在北部村庄设卡盘查，政府的回应是它的检查站都已划归警察监督。"
+      en: "The Mobilisation of the Faithful was raised by the mosques of the northern provinces when the West Coast War broke out in 2030. It has about 22,000 registered members who farm, fish and trade in peacetime, drill at the mosque once a week, and in war guard the villages, roads and mosques to free the Army and the Guard for the fighting. It is organised in mosque squads, each led by an imam and a Guard instructor. Women members serve unarmed in the ambulance and refugee reception units, whose work sheltering and escorting refugees in the north won the whole militia the Jasmine Medal. Human rights groups have criticised its checkpoints in northern villages; the government's reply is that they are all now under police supervision."
+
+  - id: mil_a1f6s3
+    state: div_t5zph6
+    type: coast_guard
+    names: {zh: 萨希利亚海岸与边境警卫队, en: Sahiliya Coast and Border Guard, art-x-kasiri: "Walinzi wa Pwani na Mipaka"}
+    aliases: {zh: [萨希利亚海岸警卫队, 萨希利亚边境警卫队], en: [Sahiliyan Coast Guard, Sahiliyan Border Guard]}
+    founded: "2019.03"
+    hq: div_f9gjbe
+    garrisons: [poi_3xewqd, poi_j5gq5n]
+    strength: 2800
+    commander:
+      title: {zh: 司令, en: Commandant}
+      name: {zh: 马米·拉沃松, en: Mamy Ravoson}
+    motto: {zh: "灯塔不灭", en: "The lighthouse never goes out"}
+    honours:
+      - {zh: "茉莉奖章（集体授予，2033，西岸战争期间救起海上难民）", en: "Jasmine Medal (conferred on the Guard, 2033, for rescuing refugees at sea in the West Coast War)"}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: First Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+    uniform:
+      zh: 海岸大队穿白色短袖衬衫和深蓝色长裤，左臂一道绿白两色斜条和灯塔徽章，白顶大檐帽；边境大队穿卡其色制服和绿色贝雷帽。
+      en: The coastal groups wear a white short-sleeved shirt with dark blue trousers, a green-and-white diagonal stripe and a lighthouse badge on the left sleeve and a white-topped peaked cap; the border groups wear khaki with a green beret.
+      prompt: "a white short-sleeved coast guard officer's shirt with dark blue shoulder boards, a green-and-white diagonal sleeve stripe and a lighthouse badge, a white peaked cap, a lighthouse and a harbour behind"
+    equipment:
+      zh: 二十艘巡逻艇、三艘远海救援船、一架固定翼巡逻机，边境大队有轻型装甲车、巡逻吉普和骆驼巡逻队。
+      en: Twenty patrol boats, three offshore rescue vessels and a fixed-wing patrol aircraft; the border groups have light armoured cars, patrol jeeps and a camel patrol.
+    notes:
+      zh: "海岸与边境警卫队 2019 年由海军的近岸巡逻艇和陆军的边境连合并组建，平时属内政部，负责渔业执法、反走私、海上搜救和姆吉尼、班达里—贝洛瓦两个陆路口岸的边检，战时由总统令划归总参谋部指挥。它下设萨希勒、班达里两个海岸大队和北部、南部两个边境大队。西岸战争期间它的巡逻艇救起上千名从北部海岸乘船逃难的平民，全队获茉莉奖章。它与守护者卫队海上部队在北部浅水区的分工至今没有理清，两边的巡逻艇常在同一片海上拦同一条船。"
+      en: "The Coast and Border Guard was formed in 2019 by merging the Navy's inshore patrol boats with the Army's border companies. In peace it belongs to the Ministry of the Interior and handles fisheries enforcement, anti-smuggling, search and rescue at sea and border control at the Mjini and Bandari–Belova crossings; in war a presidential order places it under the General Staff. It has two coastal groups, at Sahil and Bandari, and a northern and a southern border group. In the West Coast War its boats picked up more than a thousand civilians fleeing by sea from the northern coast, and the whole Guard received the Jasmine Medal. Its division of the northern shallows with the Guardians Corps Naval Force has never been settled, and boats of both often stop the same vessel in the same stretch of sea."

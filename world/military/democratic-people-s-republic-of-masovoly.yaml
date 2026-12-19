@@ -1,0 +1,590 @@
+# Armed forces (M229): Democratic People's Republic of Masovoly (div_s07wh5). A garrison state that spends 18% of its
+# output on arms: the People's Army (ground forces of four corps, a coastal navy, an air force, an air-defence force and
+# the Strategic Rocket Forces), the Leader's Guard Bureau that guards the Voly family and its lakeside compounds, the
+# Social Security Forces (gendarmerie and border guard, occupying annexed Faniry since the Coastal War of 2043) and the
+# One-Heart Unity Red Guards, the militia every adult belongs to. Ranks follow the north-Ranovan revolutionary pattern
+# (尉, 佐, 将, then 次帅, 元帅 and the Grand Marshal held only by the Leader); the navy has its own ladder. Pomp high:
+# every unit carries titles and collective orders, and every commander has a political commissar beside him.
+forces:
+  - id: mil_cfwhwd
+    state: div_s07wh5
+    type: armed_forces
+    names: {zh: 马索沃利人民军, en: Masovoly People's Army, art-x-ranova: "Tafika Vahoakan'i Masovoly"}
+    aliases: {zh: [马索沃利人民军总司令部], en: [Supreme Command of the Masovoly People's Army]}
+    founded: "2017.10"
+    hq: bld_yh4vq0
+    garrisons: [poi_x2x7yj, poi_tzz51t]
+    strength: 24000
+    commander:
+      title: {zh: 总司令, en: Commander-in-Chief}
+      name: {zh: 拉齐马·沃利三世, en: Ratsima Voly III}
+    offices:
+      - title: {zh: 劳动党中央军事委员会副主席, en: Vice-Chairman of the Central Military Commission}
+        name: {zh: 塔希里·兰德里亚马纳纳, en: Tahiry Randriamanana}
+      - title: {zh: 总参谋长, en: Chief of the General Staff}
+        name: {zh: 西特拉卡·拉乔纳, en: Sitraka Rajaona}
+      - title: {zh: 总政治部主任, en: Director of the General Political Department}
+        name: {zh: 海因戈蒂亚纳·拉瓦卢马纳纳, en: Haingotiana Ravalomanana}
+      - title: {zh: 作战总局局长, en: Director of the General Operations Bureau}
+        name: {zh: 安多·拉马蒙吉, en: Ando Ramamonjy}
+    motto: {zh: "以一心守卫领袖", en: "One heart to guard the Leader"}
+    titles:
+      - {zh: "白山密营游击队的继承者（2030 年劳动党中央全会授予）", en: "Heir of the White Mountain Camp Guerrillas (conferred by the Workers' Party plenum, 2030)"}
+      - {zh: "百战百胜的革命武装力量（宪法序言中的称呼）", en: "The Ever-Victorious Revolutionary Armed Force (as the preamble of the constitution styles it)"}
+    honours:
+      - {zh: "一心团结英雄（集体称号，2020，高原战争停火）", en: "Hero of One-Heart Unity (collective title, 2020, on the Highland War ceasefire)"}
+      - {zh: "拉齐马·沃利勋章（集体授予，2027，建军十周年）", en: "Order of Ratsima Voly (conferred on the army, 2027, its tenth anniversary)"}
+      - {zh: "创始领袖勋章（集体授予，2037，建军二十周年）", en: "Order of the Founding Leader (conferred on the army, 2037, its twentieth anniversary)"}
+      - {zh: "永远的主席勋章（集体授予，2039，沃利二世逝世一周年）", en: "Order of the Eternal Chairman (conferred on the army, 2039, a year after the death of Voly II)"}
+      - {zh: "建国三十周年纪念章（全军颁发，2047）", en: "Medal for the Thirtieth Anniversary of the Republic (issued to the whole army, 2047)"}
+    ranks:
+      - {zh: 少尉, en: Junior Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Senior Lieutenant}
+      - {zh: 大尉, en: Captain}
+      - {zh: 少佐, en: Major}
+      - {zh: 中佐, en: Lieutenant Colonel}
+      - {zh: 上佐, en: Colonel}
+      - {zh: 大佐, en: Senior Colonel}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: Colonel General}
+      - {zh: 大将, en: General of the Army}
+      - {zh: 次帅, en: Vice-Marshal}
+      - {zh: 元帅, en: Marshal}
+      - {zh: 大元帅, en: Grand Marshal}
+    uniform:
+      zh: 深绿色立领常服和高顶大檐帽，帽徽是红太阳托着金星；将官的帽檐和肩章绣金色稻穗，胸前挂满勋章，阅兵时把勋章一直挂到腰带以下。
+      en: A dark green high-collared service uniform and a high-crowned peaked cap whose badge is a red sun bearing a gold star; generals have gold rice-ear embroidery on the peak and shoulder boards and medals covering the chest, worn on parade down past the belt.
+      prompt: "a dark green high-collared military uniform with a tall high-crowned peaked cap, a small round red sun and gold star cap badge, gold shoulder boards, rows of medals covering most of the chest"
+    equipment:
+      zh: 四个军团的步兵、炮兵和坑道部队，沿海炮台和巡逻艇，一个战斗机团和一个强击机团的老式飞机，地对空导弹营，东山坑道里据称部署的短程弹道导弹，以及遍布海岸和山区的地下坑道。
+      en: The infantry, artillery and tunnel troops of four corps, coastal batteries and patrol boats, the old aircraft of one fighter and one strike regiment, surface-to-air missile battalions, the short-range ballistic missiles reportedly kept in the East Hill tunnels, and underground tunnels throughout the coast and hills.
+    notes:
+      zh: "马索沃利人民军由创始领袖[[per_8xjnvw]]在大分裂中领导的东北游击队改编而成，宪法规定它首先是「领袖的军队」，其次才是国家的军队。现任总司令是「伟大的继承者」[[per_ysvyt3]]，他同时兼任劳动党中央军事委员会主席；日常指挥由总参谋部负责，总政治部向每一个联队和舰艇派驻政治委员，军官的任免须经党的组织指导部批准。男子 17 岁起服役三年，退役后留在预备役直到 50 岁，全国约四分之一的成年人编入预备役，军费占生产总值的 18%。人民军在高原战争中派援助部队支援阿瓦拉齐，2043 年按作战总局的计划发动沿海战争，吞并了[[div_tjwyxx]]沿海。每年创始领袖诞辰日，人民军各部在[[poi_j5x58j]]举行正步阅兵。"
+      en: "The Masovoly People's Army was formed from the north-eastern guerrillas that the founding leader, [[per_8xjnvw]], led in the Sundering, and the constitution calls it first 'the Leader's army' and only then the state's. Its Commander-in-Chief is 'the Great Successor', [[per_ysvyt3]], who also chairs the Workers' Party Central Military Commission; the General Staff runs it day to day, the General Political Department sends a political commissar to every regiment and ship, and every officer's appointment needs the approval of the party's Organisation Department. Men serve three years from seventeen and stay in the reserve until fifty, so that a quarter of all adults are reservists, and arms take 18% of the country's output. The army sent an aid force to Avaratsy in the Highland War and in 2043, to the plan of the General Operations Bureau, fought the Coastal War that annexed the coast of [[div_tjwyxx]]. Every year on the founding leader's birthday its units goose-step past on [[poi_j5x58j]]."
+
+  - id: mil_2kh3rt
+    state: div_s07wh5
+    parent: mil_cfwhwd
+    type: service
+    names: {zh: 人民军陆军, en: People's Army Ground Forces}
+    aliases: {zh: [马索沃利人民军陆军, 人民军陆军司令部], en: [Masovoly People's Army Ground Forces, Ground Forces of the People's Army]}
+    founded: "2017.10"
+    hq: poi_mhcfgf
+    garrisons: [poi_mhcfgf, poi_5ec41c, poi_kjne23, poi_5cm67q]
+    strength: 16200
+    commander:
+      title: {zh: 陆军司令官, en: Commander of the Ground Forces}
+      name: {zh: 马米·拉乔纳里韦洛, en: Mamy Rajaonarivelo}
+    offices:
+      - title: {zh: 陆军政治委员, en: Political Commissar of the Ground Forces}
+        name: {zh: 安德里·拉索阿奈沃, en: Andry Rasoanaivo}
+    motto: {zh: "坑道就是我们的城墙", en: "The tunnels are our city walls"}
+    titles:
+      - {zh: "坑道铁壁（2032 年沃利二世现地指导时的题词）", en: "Iron Wall of the Tunnels (inscribed by Voly II on a field visit, 2032)"}
+    honours:
+      - {zh: "战士荣誉勋章一级（集体授予，2020，高原战争）", en: "Soldier's Order of Honour, First Class (unit award, 2020, the Highland War)"}
+      - {zh: "沿海战争战功勋章一级（集体授予，2043）", en: "Coastal War Order of Combat Merit, First Class (unit award, 2043)"}
+      - {zh: "国旗勋章一级（集体授予，2047，建国三十周年）", en: "Order of the National Flag, First Class (unit award, 2047, the thirtieth anniversary of the Republic)"}
+    uniform:
+      zh: 深绿色立领常服和高顶大檐帽，帽墙为红色；野战时戴深绿色软帽和钢盔，穿棕绿两色迷彩，坑道部队配黑色橡胶靴。
+      en: The dark green high-collared service uniform with a red cap band on the high-crowned peaked cap; in the field a dark green soft cap or steel helmet and brown-and-green camouflage, with black rubber boots for the tunnel troops.
+      prompt: "a dark green high-collared army uniform with a high-crowned peaked cap with a red band and a red sun and gold star badge, gold shoulder boards, many rows of medals on the chest"
+    equipment:
+      zh: 四个军团所属的步兵师团、炮兵师和坑道工兵，约四百门牵引和自行火炮、多管火箭炮，旧式坦克和装甲车各一个团，一个陆军航空兵旅的运输和武装直升机。
+      en: The infantry divisions, artillery divisions and tunnel engineers of four corps, some four hundred towed and self-propelled guns and multiple rocket launchers, a regiment each of old tanks and armoured carriers, and the transport and attack helicopters of an army aviation brigade.
+    notes:
+      zh: "陆军是人民军最大的军种，下辖四个军团：守首都的第 1 军团、在[[div_tjwyxx]]守冻结战线的第 2 军团、守[[div_qe8t49]]西部山区的第 3 军团和负责特种作战的第 11 军团。它的主要防御手段是坑道：海岸的每一座山、首都周围的每一道丘陵都挖空了，炮兵平时藏在坑道里，战时推出洞口射击。陆军航空兵旅驻[[poi_5ec41c]]，是领袖巡视前线时乘坐的直升机所在的部队。陆军司令部原称人民军司令部，2040 年代首都新建总司令部后改为现名。"
+      en: "The Ground Forces are the People's Army's largest service, with four corps: the 1st holding the capital, the 2nd holding the frozen front in [[div_tjwyxx]], the 3rd holding the western hills of [[div_qe8t49]] and the 11th for special operations. Their chief means of defence is the tunnel: every hill on the coast and every ridge round the capital has been hollowed out, and the guns live in the tunnels in peacetime and are run out to the mouths to fire in war. The army aviation brigade at [[poi_5ec41c]] flies the helicopters in which the Leader tours the front. The Ground Forces headquarters was once the headquarters of the whole People's Army and took its present name when the new Supreme Command was built in the capital in the 2040s."
+
+  - id: mil_b99sym
+    state: div_s07wh5
+    parent: mil_2kh3rt
+    type: corps
+    names: {zh: 人民军第 1 军团, en: People's Army 1st Corps}
+    aliases: {zh: [首都防卫军团, 人民军第一军团], en: [Capital Defence Corps, I Corps of the People's Army]}
+    founded: "2017.10"
+    hq: poi_fv4hqc
+    zone: [div_gt2h78]
+    colour: "#8E2C2C"
+    garrisons: [poi_fv4hqc]
+    strength: 6000
+    commander:
+      title: {zh: 军团长, en: Corps Commander}
+      name: {zh: 安德里亚尼纳·拉法利马纳纳, en: Andrianina Rafalimanana}
+    offices:
+      - title: {zh: 军团政治委员, en: Political Commissar of the Corps}
+        name: {zh: 菲迪·拉贝松, en: Fidy Rabeson}
+    motto: {zh: "首都一寸也不让", en: "Not an inch of the capital"}
+    titles:
+      - {zh: "首都防卫军团（2020 年国防委员会授予）", en: "Capital Defence Corps (conferred by the National Defence Commission, 2020)"}
+      - {zh: "近卫军团（2038 年伟大的继承者就任总司令时授予）", en: "Guards Corps (conferred when the Great Successor became Commander-in-Chief, 2038)"}
+      - {zh: "伟大的继承者曾在本军团服役的军团（炮兵第 105 师营区门口的石碑）", en: "The Corps in which the Great Successor Served (the stone at the gate of the 105th Artillery Division)"}
+    honours:
+      - {zh: "一心团结英雄（集体称号，2038）", en: "Hero of One-Heart Unity (collective title, 2038)"}
+      - {zh: "战士荣誉勋章一级（集体授予，2020，援助部队的骨干出自本军团）", en: "Soldier's Order of Honour, First Class (unit award, 2020; the core of the aid force came from the corps)"}
+      - {zh: "领袖亲笔表彰状（集体，三次：2031、2038、2046）", en: "Leader's Personal Citation (collective, three times: 2031, 2038, 2046)"}
+      - {zh: "伟大的继承者诞辰四十周年纪念章（全军团颁发，2046）", en: "Medal for the Fortieth Birthday of the Great Successor (issued to the whole corps, 2046)"}
+    equipment:
+      zh: 第 3 师团、第一步兵旅、炮兵第 105 师和一个坑道工兵团，首都周边丘陵坑道里的榴弹炮和多管火箭炮，以及海湾两岸的海岸炮。
+      en: The 3rd Division, the 1st Infantry Brigade, the 105th Artillery Division and a tunnel engineer regiment, with howitzers and rocket launchers in the tunnels of the hills round the capital and coastal guns on both shores of the bay.
+    notes:
+      zh: "第 1 军团又称首都防卫军团，负责[[div_gt2h78]]和海湾两岸，军团部设在[[poi_fv4hqc]]。建国时它由投奔游击队的联合共和国东北军区部队改编，第一任军团长是后来的中央军委副主席[[per_rx8gne]]，高原战争中派往阿瓦拉齐的援助部队以本军团为骨干。[[per_ysvyt3]]年轻时在军团的炮兵第 105 师当过连长，2038 年他就任总司令后，军团获授「近卫」称号。军团长[[per_8nzmx6]]当年就是那个师的师长。"
+      en: "The 1st Corps, also called the Capital Defence Corps, holds [[div_gt2h78]] and both shores of its bay, from its headquarters at [[poi_fv4hqc]]. It was formed at the founding of the state from United Republic North-East units that had gone over to the guerrillas; its first commander was [[per_rx8gne]], now Vice-Chairman of the Central Military Commission, and it supplied the core of the aid force sent to Avaratsy in the Highland War. [[per_ysvyt3]] commanded a company of its 105th Artillery Division as a young man, and when he became Commander-in-Chief in 2038 the corps was made a Guards corps. Its commander, [[per_8nzmx6]], commanded that division at the time."
+
+  - id: mil_zxb5tf
+    state: div_s07wh5
+    parent: mil_2kh3rt
+    type: corps
+    names: {zh: 人民军第 2 军团, en: People's Army 2nd Corps}
+    aliases: {zh: [法尼里解放军团, 人民军第二军团], en: [Faniry Liberation Corps, II Corps of the People's Army]}
+    founded: "2018.04"
+    hq: div_tjwyxx
+    zone: [div_tjwyxx]
+    colour: "#B5703A"
+    strength: 4500
+    commander:
+      title: {zh: 军团长, en: Corps Commander}
+      name: {zh: 齐拉维纳·兰德里亚纳索洛, en: Tsilavina Randrianasolo}
+    offices:
+      - title: {zh: 军团政治委员, en: Political Commissar of the Corps}
+        name: {zh: 索阿尼里纳·拉齐法, en: Soanirina Ratsifa}
+    motto: {zh: "断崖下面也是祖国", en: "The foot of the escarpment is the motherland too"}
+    titles:
+      - {zh: "法尼里解放军团（2043 年最高国务会议授予）", en: "Faniry Liberation Corps (conferred by the Supreme State Council, 2043)"}
+    honours:
+      - {zh: "一心团结英雄（集体称号，2043）", en: "Hero of One-Heart Unity (collective title, 2043)"}
+      - {zh: "沿海战争战功勋章一级（集体授予，2043）", en: "Coastal War Order of Combat Merit, First Class (unit award, 2043)"}
+      - {zh: "法尼里解放纪念章（全军团颁发，2043）", en: "Faniry Liberation Medal (issued to the whole corps, 2043)"}
+      - {zh: "领袖亲笔表彰状（集体，2044，领袖在法拉纳断崖下的阵地现地指导）", en: "Leader's Personal Citation (collective, 2044, after the Leader's field visit to its positions below the Farana Escarpment)"}
+    equipment:
+      zh: 两个步兵师团、一个海军陆战大队（战时配属）、一个炮兵团和一个坑道工兵营，沿东海岸公路和法拉纳断崖脚下的新坑道里布有火炮。
+      en: Two infantry divisions, a naval landing battalion attached for the war, an artillery regiment and a tunnel engineer battalion, with guns along the East Coast Road and in new tunnels at the foot of the Farana Escarpment.
+    notes:
+      zh: "第 2 军团原来守首都以南的东海岸，2043 年沿海战争中担任主攻：一路沿东海岸公路南下，另一路从海上登陆[[div_tjwyxx]]港，十天后追到法拉纳断崖脚下，没能攻上山坡，在阿瓦拉齐的斡旋下停火。此后军团部移驻[[div_tjwyxx]]城区原来的公社会堂，在冻结的战线上挖了新的坑道，与断崖上伊瓦洛的民兵阵地相隔不到两公里。军团的官兵都获得了法尼里解放纪念章，军团长[[per_w4qe9v]]战时指挥登陆的那一路。每年「法尼里解放日」，军团在城里的体育场举行阅兵。"
+      en: "The 2nd Corps used to hold the east coast south of the capital and in the Coastal War of 2043 made the main attack, one column down the East Coast Road and another landing at the port of [[div_tjwyxx]]; ten days later it reached the foot of the Farana Escarpment, failed to take the slope and stopped under Avaratsy's mediation. Since then its headquarters has sat in the old commune hall in [[div_tjwyxx]], and it has dug new tunnels along the frozen line, less than two kilometres from the Ivalo militia's positions on the escarpment. Every man in it holds the Faniry Liberation Medal; its commander, [[per_w4qe9v]], led the landing column in the war. Every Faniry Liberation Day the corps parades in the city's stadium."
+
+  - id: mil_0ez2x5
+    state: div_s07wh5
+    parent: mil_2kh3rt
+    type: corps
+    names: {zh: 人民军第 3 军团, en: People's Army 3rd Corps}
+    aliases: {zh: [高原远征军团, 人民军第三军团], en: [Highland Expedition Corps, III Corps of the People's Army]}
+    founded: "2017.12"
+    hq: poi_09kv5d
+    zone: [div_qe8t49]
+    colour: "#5E7A3C"
+    garrisons: [poi_09kv5d]
+    strength: 3500
+    commander:
+      title: {zh: 军团长, en: Corps Commander}
+      name: {zh: 哈辛博拉·拉科托瓦奥, en: Hasimbola Rakotovao}
+    offices:
+      - title: {zh: 军团政治委员, en: Political Commissar of the Corps}
+        name: {zh: 托沃·拉马罗索阿, en: Tovo Ramarosoa}
+    motto: {zh: "兄弟之邦的山也是我们的山", en: "The hills of our brother land are our hills"}
+    titles:
+      - {zh: "高原远征军团（2020 年国防委员会授予）", en: "Highland Expedition Corps (conferred by the National Defence Commission, 2020)"}
+    honours:
+      - {zh: "战士荣誉勋章一级（集体授予，2020，高原战争）", en: "Soldier's Order of Honour, First Class (unit award, 2020, the Highland War)"}
+      - {zh: "白山密营勋章（集体授予，2030，本军团最早的连队出自游击队的白山密营）", en: "Order of the White Mountain Camp (unit award, 2030; the corps' first companies came from the guerrillas' White Mountain camp)"}
+      - {zh: "国旗勋章一级（集体授予，2035）", en: "Order of the National Flag, First Class (unit award, 2035)"}
+    equipment:
+      zh: 第 27 师团（下辖第 214 联队）、第二步兵旅、一个山地炮兵团和一个边境坑道营，装备轻型火炮、迫击炮和驮运的山炮。
+      en: The 27th Division (with the 214th Regiment), the 2nd Infantry Brigade, a mountain artillery regiment and a border tunnel battalion, with light guns, mortars and pack artillery.
+    notes:
+      zh: "第 3 军团守[[div_qe8t49]]和西部雨林丘陵，正对着安博哈拉和伊瓦洛的边界，军团部设在[[poi_09kv5d]]。高原战争中它的第 27 师团随援助部队开到阿瓦拉齐的高原北缘作战，现任总参谋长[[per_8tw22v]]当时是第 214 联队的大队长，后来当过这个师团的师团长。军团的官兵也在[[div_qe8t49]]山谷里的国营农场帮忙插秧和收割，再教育农场外围的警戒由社会安全军负责，但军团的巡逻队常从旁经过。军团长[[per_rmcn72]]是高原战争的老兵。"
+      en: "The 3rd Corps holds [[div_qe8t49]] and the rain-forested western hills facing the borders of Ambohara and Ivalo, from its headquarters at [[poi_09kv5d]]. In the Highland War its 27th Division went with the aid force to the northern edge of the Avaratsy highlands; [[per_8tw22v]], now Chief of the General Staff, led a battalion of its 214th Regiment there and later commanded the division. The corps' soldiers also help plant and harvest on the state farms in the [[div_qe8t49]] valleys; the outer cordon of the re-education farm belongs to the Social Security Forces, but the corps' patrols often pass by it. The corps commander, [[per_rmcn72]], is a veteran of the Highland War."
+
+  - id: mil_4paayh
+    state: div_s07wh5
+    parent: mil_2kh3rt
+    type: corps
+    names: {zh: 人民军第 11 军团, en: People's Army 11th Corps}
+    aliases: {zh: [特种作战军团, 人民军第十一军团], en: [Special Operations Corps, XI Corps of the People's Army]}
+    founded: "2026.05"
+    hq: poi_qm34sh
+    garrisons: [poi_qm34sh, poi_1ry2z2]
+    strength: 2200
+    commander:
+      title: {zh: 军团长, en: Corps Commander}
+      name: {zh: 马赫法·安德里安贝洛, en: Mahefa Andriambelo}
+    offices:
+      - title: {zh: 军团政治委员, en: Political Commissar of the Corps}
+        name: {zh: 米林德拉·拉索伦贾托沃, en: Mirindra Rasolonjatovo}
+    motto: {zh: "领袖看不见我们，敌人也看不见", en: "Unseen by the Leader, unseen by the enemy"}
+    titles:
+      - {zh: "暴风军团（2043 年沿海战争后的称号）", en: "Storm Corps (title given after the Coastal War, 2043)"}
+    honours:
+      - {zh: "沿海战争战功勋章一级（集体授予，2043，夜间登陆法尼里港）", en: "Coastal War Order of Combat Merit, First Class (unit award, 2043, for the night landing at Faniry harbour)"}
+      - {zh: "一心团结勋章特级（集体授予，2041，担任领导人住区的外围警戒）", en: "Order of One-Heart Unity, Special Class (unit award, 2041, for guarding the outer ring of the leaders' compounds)"}
+      - {zh: "法尼里解放纪念章（全军团颁发，2043）", en: "Faniry Liberation Medal (issued to the whole corps, 2043)"}
+    equipment:
+      zh: 陆军第一、第二特种作战旅，轻武器、夜视器材、小型登陆艇和改装渔船，以及陆军航空兵旅配属的直升机。
+      en: The 1st and 2nd Special Operations Brigades of the Ground Forces, with small arms, night-vision equipment, small landing craft and converted fishing boats, and helicopters attached from the army aviation brigade.
+    notes:
+      zh: "第 11 军团是人民军的特种作战部队，下辖第一、第二特种作战旅，营区在首都海湾西岸的丘陵里。平时它由总政治部派去担任两片领导人住区最外层的警戒，内两层归领袖保卫局和劳动党政治保卫部。2043 年沿海战争开始前的那个夜里，它的两个大队乘改装渔船先登陆[[div_tjwyxx]]港，夺取了码头和发电厂。军团长[[per_032ja1]]当时是第二特种作战旅的旅长。"
+      en: "The 11th Corps is the People's Army's special operations force, with the 1st and 2nd Special Operations Brigades in barracks in the hills on the west shore of the capital's bay. In peacetime the General Political Department sends it to guard the outermost ring of the two leaders' compounds, whose two inner rings belong to the Leader's Guard Bureau and the party's Political Security Department. On the night before the Coastal War of 2043 two of its battalions landed first at the port of [[div_tjwyxx]] from converted fishing boats and seized the docks and the power station. The corps commander, [[per_032ja1]], then led the 2nd Special Operations Brigade."
+
+  - id: mil_y4yw0s
+    state: div_s07wh5
+    parent: mil_cfwhwd
+    type: service
+    names: {zh: 人民军海军, en: People's Army Navy}
+    aliases: {zh: [马索沃利人民军海军, 人民军海军司令部], en: [Masovoly People's Navy, Navy of the People's Army]}
+    founded: "2017.12"
+    hq: bld_yfnxkp
+    strength: 2300
+    commander:
+      title: {zh: 海军司令官, en: Commander of the Navy}
+      name: {zh: 法利·拉奈沃马纳纳, en: Faly Ranaivomanana}
+    offices:
+      - title: {zh: 海军政治委员, en: Political Commissar of the Navy}
+        name: {zh: 沃拉·安德里亚马纳纳, en: Vola Andriamanana}
+    motto: {zh: "海湾是领袖的海湾", en: "The bay is the Leader's bay"}
+    honours:
+      - {zh: "沿海战争战功勋章一级（集体授予，2043，法尼里登陆）", en: "Coastal War Order of Combat Merit, First Class (unit award, 2043, the Faniry landing)"}
+      - {zh: "国旗勋章二级（集体授予，2037）", en: "Order of the National Flag, Second Class (unit award, 2037)"}
+    ranks:
+      - {zh: 海军少尉, en: Junior Lieutenant (Navy)}
+      - {zh: 海军中尉, en: Lieutenant (Navy)}
+      - {zh: 海军上尉, en: Senior Lieutenant (Navy)}
+      - {zh: 海军大尉, en: Captain-Lieutenant}
+      - {zh: 海军少佐, en: Captain Third Rank}
+      - {zh: 海军中佐, en: Captain Second Rank}
+      - {zh: 海军上佐, en: Captain First Rank}
+      - {zh: 海军大佐, en: Senior Captain}
+      - {zh: 海军少将, en: Rear Admiral}
+      - {zh: 海军中将, en: Vice Admiral}
+      - {zh: 海军上将, en: Admiral}
+    uniform:
+      zh: 黑色立领海军常服，白顶高帽配红太阳金星帽徽，袖口金色袖章；水兵戴带飘带的无檐帽，飘带上写着「人民军海军」。
+      en: A black high-collared naval service uniform, a white-topped high cap with the red sun and gold star badge, and gold sleeve rings; sailors wear a ribboned cap whose ribbon reads 'People's Army Navy'.
+      prompt: "a black high-collared naval officer's uniform with gold sleeve rings, a white-topped high-crowned peaked cap with a red sun and gold star badge, rows of medals on the chest, a grey harbour behind"
+    equipment:
+      zh: 约二十艘导弹艇和鱼雷艇、十多艘巡逻艇（一半是[[poi_ba3v7z]]2043 年后新造的）、两艘旧护卫舰、一批登陆艇和改装渔船，以及海岸防卫队的岸炮和反舰导弹。
+      en: About twenty missile and torpedo boats, more than a dozen patrol boats (half of them built at [[poi_ba3v7z]] since 2043), two old frigates, landing craft and converted fishing boats, and the coastal guns and anti-ship missiles of the Coastal Defence Force.
+    notes:
+      zh: "人民军海军由大分裂中投奔游击队的联合共和国东北海岸巡逻支队改编而成，至今只是一支近海海军，舰艇都藏在海湾峭壁下的洞库里。它最大的一次行动是 2043 年沿海战争中把第 2 军团的一个师团从海上送到[[div_tjwyxx]]港。吞并后，[[div_tjwyxx]]的国营造船厂划归军需工业部，为海军建造巡逻艇。海军的另一项任务是看住自己的渔船：每艘出海的渔船都要登记，近年有一艘渔船的船员带着家属驶进了公社的港口，这件事成了沿海战争的导火索。"
+      en: "The People's Army Navy was formed from the United Republic's North-East Coastal Patrol Squadron, which went over to the guerrillas in the Sundering, and is still a coastal navy whose boats hide in caverns under the cliffs of the bay. Its largest operation was carrying a division of the 2nd Corps by sea to the port of [[div_tjwyxx]] in the Coastal War of 2043. After the annexation the State Shipyard at [[div_tjwyxx]] passed to the Ministry of Munitions Industry and builds patrol boats for it. The navy's other task is watching its own fishing fleet: every boat that puts to sea is registered, and when a crew sailed with their families into the communes' harbour a few years ago, the affair set off the Coastal War."
+
+  - id: mil_r0n9s8
+    state: div_s07wh5
+    parent: mil_y4yw0s
+    type: command
+    names: {zh: 人民军海岸防卫队, en: People's Army Coastal Defence Force}
+    aliases: {zh: [海岸防卫队司令部, 马索沃利海岸防卫队], en: [Masovoly Coastal Defence Force, Coastal Defence Force of the People's Army]}
+    founded: "2019.03"
+    hq: poi_fc5kr0
+    zone: [div_gt2h78, div_tjwyxx]
+    colour: "#2F5D7C"
+    garrisons: [poi_fc5kr0, poi_8hrkn6, poi_4t35e7]
+    strength: 1300
+    commander:
+      title: {zh: 海岸防卫队司令官, en: Commander of the Coastal Defence Force}
+      name: {zh: 蒂亚娜·拉贝马南措阿, en: Tiana Rabemanantsoa}
+    motto: {zh: "每一块礁石都是炮台", en: "Every rock a battery"}
+    titles:
+      - {zh: "海上长城（2036 年沃利二世题词）", en: "Great Wall on the Sea (inscribed by Voly II, 2036)"}
+    honours:
+      - {zh: "战士荣誉勋章二级（集体授予，2036）", en: "Soldier's Order of Honour, Second Class (unit award, 2036)"}
+      - {zh: "法尼里解放纪念章（全队颁发，2043）", en: "Faniry Liberation Medal (issued to the whole force, 2043)"}
+    equipment:
+      zh: 海岸坑道里的一百多门岸炮、两个岸基反舰导弹营、安德里安巴和[[div_tjwyxx]]两个巡逻艇大队，以及沿岸几十座瞭望哨。
+      en: More than a hundred coastal guns in the shore tunnels, two shore-based anti-ship missile battalions, patrol-boat battalions at Andriamba and [[div_tjwyxx]], and dozens of coastal watch posts.
+    notes:
+      zh: "海岸防卫队隶属海军，守卫从首都海湾到[[div_tjwyxx]]河口的整段海岸，总部设在[[poi_fc5kr0]]。它的岸炮藏在海边山体里的坑道中，只有炮口对着海面；2043 年后又在[[div_tjwyxx]]沿岸设了一串瞭望哨，最南的一座就在[[poi_4t35e7]]。防卫队的巡逻艇夜间沿岸巡逻，主要是拦截私自出海的渔船。司令官[[per_0gv19z]]是人民军里少有的女将领之一。"
+      en: "The Coastal Defence Force belongs to the navy and guards the whole coast from the capital's bay to the mouth of the river at [[div_tjwyxx]], from its headquarters at [[poi_fc5kr0]]. Its guns live in tunnels in the coastal hills with only their muzzles facing the sea; since 2043 it has also run a chain of watch posts along the coast of [[div_tjwyxx]], the southernmost at [[poi_4t35e7]]. Its patrol boats run along the shore at night, chiefly to stop fishing boats putting to sea without leave. Its commander, [[per_0gv19z]], is one of the People's Army's few women admirals."
+
+  - id: mil_q62ad7
+    state: div_s07wh5
+    parent: mil_cfwhwd
+    type: service
+    names: {zh: 人民军空军, en: People's Army Air Force}
+    aliases: {zh: [马索沃利人民军空军, 人民军空军司令部], en: [Masovoly People's Air Force, Air Force of the People's Army]}
+    founded: "2018.02"
+    hq: bld_p8ecsr
+    garrisons: [poi_6e26m3, poi_avqebr, poi_na86fp, poi_q7j10t]
+    strength: 2600
+    commander:
+      title: {zh: 空军司令官, en: Commander of the Air Force}
+      name: {zh: 托乔·拉贝阿里索阿, en: Tojo Rabearisoa}
+    offices:
+      - title: {zh: 空军政治委员, en: Political Commissar of the Air Force}
+        name: {zh: 塔希娜·拉贝米亚, en: Tahina Rabemia}
+    motto: {zh: "领袖的天空由我们守卫", en: "We guard the Leader's sky"}
+    titles:
+      - {zh: "太阳的雄鹰（2032 年太阳节飞行表演后的称号）", en: "Eagles of the Sun (title after the Sun Festival flypast, 2032)"}
+    honours:
+      - {zh: "国旗勋章一级（集体授予，2032）", en: "Order of the National Flag, First Class (unit award, 2032)"}
+      - {zh: "沿海战争战功勋章二级（集体授予，2043，强击机团对法尼里港的攻击）", en: "Coastal War Order of Combat Merit, Second Class (unit award, 2043, for the strike regiment's attack on Faniry harbour)"}
+    uniform:
+      zh: 深绿色立领常服，大檐帽的帽墙为天蓝色，帽徽两侧加一对金色翅膀；飞行员胸前佩飞行章。
+      en: The dark green high-collared service uniform with a sky-blue band on the high-crowned peaked cap and a pair of gold wings either side of the badge; pilots wear flying badges on the chest.
+      prompt: "a dark green high-collared military uniform, a high-crowned peaked cap with a sky-blue band and gold wings beside a red sun and gold star badge, pilot's wings and rows of medals on the chest"
+    equipment:
+      zh: 第一战斗机团的约二十架老式战斗机，强击机团的约二十四架强击机，两个运输飞行团的运输机和专机，一个侦察机大队。
+      en: About twenty old fighters of the 1st Fighter Regiment, about twenty-four strike aircraft of the Strike Regiment, the transports and VIP aircraft of two transport regiments and a reconnaissance squadron.
+    notes:
+      zh: "人民军空军只有一个战斗机团和一个强击机团，飞机大多是大分裂前联合共和国留下或从兄弟之邦买来的旧机，燃料按月配给，飞行员每年的飞行时数很少。战斗机团驻[[poi_6e26m3]]，与第一运输飞行团所在的[[poi_na86fp]]一起，守在法里希凯利湖干部区的外围；强击机团驻东南远郊的[[poi_avqebr]]，2043 年曾攻击[[div_tjwyxx]]港的公社民兵阵地。第二运输飞行团驻[[poi_q7j10t]]，负责专机和侦察。"
+      en: "The People's Army Air Force has only one fighter regiment and one strike regiment, flying mostly old aircraft left by the United Republic or bought from the brother land; fuel is rationed by the month and pilots fly few hours a year. The fighter regiment at [[poi_6e26m3]], with the 1st Transport Regiment at [[poi_na86fp]], stands on the outer edge of the Farihikely Lake cadre district; the strike regiment at [[poi_avqebr]] in the far south-east suburbs attacked the commune militia's positions at the port of [[div_tjwyxx]] in 2043. The 2nd Transport Regiment at [[poi_q7j10t]] flies the VIP aircraft and the reconnaissance squadron."
+
+  - id: mil_00k6xk
+    state: div_s07wh5
+    parent: mil_cfwhwd
+    type: service
+    names: {zh: 人民军防空军, en: People's Army Air Defence Force}
+    aliases: {zh: [马索沃利人民军防空军, 人民军防空司令部], en: [Air Defence Force of the People's Army]}
+    founded: "2018.02"
+    hq: bld_pk2d4e
+    garrisons: [poi_71a4ac]
+    strength: 1300
+    commander:
+      title: {zh: 防空军司令官, en: Commander of the Air Defence Force}
+      name: {zh: 诺罗·拉索阿里马纳纳, en: Noro Rasoarimanana}
+    offices:
+      - title: {zh: 防空军政治委员, en: Political Commissar of the Air Defence Force}
+        name: {zh: 尼里·拉马罗, en: Niry Ramaro}
+    motto: {zh: "一只鸟也飞不进领袖的天空", en: "Not a bird enters the Leader's sky"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2039）", en: "Order of One-Heart Unity, First Class (unit award, 2039)"}
+      - {zh: "国旗勋章二级（集体授予，2045）", en: "Order of the National Flag, Second Class (unit award, 2045)"}
+    uniform:
+      zh: 与空军相同的深绿色常服和天蓝色帽墙，帽徽两侧不是翅膀而是一对交叉的金色闪电。
+      en: The same dark green service uniform and sky-blue cap band as the air force, but with a pair of crossed gold lightning bolts instead of wings beside the badge.
+      prompt: "a dark green high-collared military uniform, a high-crowned peaked cap with a sky-blue band and crossed gold lightning bolts beside a red sun and gold star badge, rows of medals on the chest"
+    equipment:
+      zh: 四个地对空导弹营、高射炮团和首都周围丘陵上的雷达网，[[poi_71a4ac]]是全国雷达网的中心。
+      en: Four surface-to-air missile battalions, an anti-aircraft artillery regiment and the radar net on the hills round the capital, centred on [[poi_71a4ac]].
+    notes:
+      zh: "防空军 2018 年与空军同时组建，是一个独立军种，负责全国的雷达网和地对空导弹。它最重要的任务是守住首都和两片领导人住区的上空，领袖保卫局另有自己的防空营守官邸区。全国雷达网的中心是[[poi_71a4ac]]，二十四小时向总司令部报告每一架接近海岸的飞机。司令官[[per_87fnrf]]是雷达工程师出身。"
+      en: "The Air Defence Force was formed in 2018 alongside the air force as a service of its own, running the national radar net and the surface-to-air missiles. Its most important task is holding the sky over the capital and the two leaders' compounds, though the Leader's Guard Bureau keeps its own air-defence battalion over the residence compound. The radar net is centred on [[poi_71a4ac]], which reports every aircraft approaching the coast to the Supreme Command round the clock. Its commander, [[per_87fnrf]], is a radar engineer by training."
+
+  - id: mil_ww5g1n
+    state: div_s07wh5
+    parent: mil_cfwhwd
+    type: service
+    names: {zh: 人民军战略火箭部队, en: People's Army Strategic Rocket Forces}
+    aliases: {zh: [人民军火箭部队, 战略火箭部队司令部], en: [People's Army Rocket Forces, Strategic Rocket Forces of Masovoly]}
+    founded: "2029.04"
+    hq: poi_ac6r6d
+    garrisons: [poi_ac6r6d]
+    strength: 900
+    commander:
+      title: {zh: 战略火箭部队司令官, en: Commander of the Strategic Rocket Forces}
+      name: {zh: 埃里奈纳·拉科托阿里韦洛, en: Herinaina Rakotoarivelo}
+    offices:
+      - title: {zh: 火箭部队政治委员, en: Political Commissar of the Rocket Forces}
+        name: {zh: 哈妮特拉·拉科托马沃, en: Hanitra Rakotomavo}
+    motto: {zh: "领袖的意志就是我们的弹道", en: "The Leader's will is our trajectory"}
+    titles:
+      - {zh: "领袖的宝剑（2041 年伟大的继承者现地指导时的题词）", en: "The Leader's Sword (inscribed by the Great Successor on a field visit, 2041)"}
+    honours:
+      - {zh: "共和国英雄（集体称号，2036，首次试射）", en: "Hero of the Republic (collective title, 2036, the first test launch)"}
+      - {zh: "一心团结英雄（集体称号，2041）", en: "Hero of One-Heart Unity (collective title, 2041)"}
+      - {zh: "领袖亲笔表彰状（集体，2041）", en: "Leader's Personal Citation (collective, 2041)"}
+    equipment:
+      zh: 据称有一个旅的短程弹道导弹和公路机动发射车，存放在[[poi_ac6r6d]]的海岸山体坑道里；第 8 联队是唯一公开过番号的发射部队。
+      en: Reportedly a brigade of short-range ballistic missiles and road-mobile launchers kept in the coastal tunnels at [[poi_ac6r6d]]; the 8th Regiment is the only launch unit whose number has been made public.
+    notes:
+      zh: "战略火箭部队 2029 年由炮兵指导局的导弹研究所和第 8 联队组建，是人民军最年轻、最机密的军种，现役约九百人，驻首都东南郊海岸山体里的[[poi_ac6r6d]]。外国情报机构估计它拥有短程弹道导弹，但从未证实射程和数量；2036 年它进行了第一次公开报道的试射，全军种因此获授「共和国英雄」称号。第一任司令官是现任人民武力部长[[per_d23x60]]，她的继任者[[per_r2q8g2]]是导弹研究所出身的工程师。部队的官兵全部出自成分最好的家庭，探亲要经政治保卫部批准。"
+      en: "The Strategic Rocket Forces were formed in 2029 from the Artillery Directorate's missile research institute and the 8th Regiment, and are the People's Army's youngest and most secret service, about nine hundred strong, based in the coastal hill tunnels at [[poi_ac6r6d]] in the capital's south-east outskirts. Foreign intelligence services believe they hold short-range ballistic missiles but have never established their range or number; in 2036 they made the first test launch the state has reported, and the whole service was made a Hero of the Republic. Their first commander was [[per_d23x60]], now Minister of the People's Armed Forces; her successor, [[per_r2q8g2]], is an engineer from the missile institute. Every man and woman in them comes from a family of the best background, and home leave needs the approval of the Political Security Department."
+
+  - id: mil_a0dr2j
+    state: div_s07wh5
+    type: guard
+    names: {zh: 领袖保卫局, en: Leader's Guard Bureau}
+    aliases: {zh: [领袖保卫局机关, 马索沃利领袖保卫局], en: [Masovoly Leader's Guard Bureau, Guard Bureau of the Leader]}
+    founded: "2017.10"
+    hq: bld_x1803n
+    garrisons: [poi_40d8js, poi_x6rvet, poi_2ve429, poi_pgffvj, poi_pcg0ys, poi_qd0ect, poi_sky7fb, poi_kgwzgq, poi_n46a12, poi_06qhm8, poi_wdjtjr, poi_s652nk, poi_ptw67x, poi_0sdjbe, poi_n64djr, poi_etwzj7, poi_bhd4rp]
+    strength: 9200
+    commander:
+      title: {zh: 局长, en: Director}
+      name: {zh: 姆博拉·拉钦巴, en: Mbola Ratsimba}
+    offices:
+      - title: {zh: 领袖保卫局政治部主任, en: Head of the Political Department of the Bureau}
+        name: {zh: 翁贾·拉科托尼艾纳, en: Onja Rakotoniaina}
+    motto: {zh: "用身体挡住领袖的每一颗子弹", en: "Our bodies before every bullet aimed at the Leader"}
+    titles:
+      - {zh: "领袖的盾牌（2018 年创始领袖题词，刻在总部门口）", en: "The Leader's Shield (the founding leader's inscription of 2018, carved at the headquarters gate)"}
+    honours:
+      - {zh: "创始领袖勋章（集体授予，2029，首批）", en: "Order of the Founding Leader (conferred on the bureau, 2029, the first awards)"}
+      - {zh: "一心团结英雄（集体称号，两次：2027、2038）", en: "Hero of One-Heart Unity (collective title, twice: 2027, 2038)"}
+      - {zh: "永远的主席勋章（集体授予，2039）", en: "Order of the Eternal Chairman (conferred on the bureau, 2039)"}
+      - {zh: "领袖亲笔表彰状（集体，每年一次，2018 年起）", en: "Leader's Personal Citation (collective, every year since 2018)"}
+    uniform:
+      zh: 与人民军相同的深绿色立领常服，帽墙和领章为深红色，左臂佩金色太阳臂章；贴身警卫处穿深灰色中山装，不戴帽。
+      en: The People's Army's dark green high-collared uniform with a crimson cap band and collar patches and a gold sun badge on the left sleeve; the Close Protection Section wears dark grey tunic suits and no cap.
+      prompt: "a dark green high-collared guard uniform with crimson collar patches, a high-crowned peaked cap with a crimson band and a red sun and gold star badge, a gold sun patch on the left sleeve, rows of medals on the chest"
+    equipment:
+      zh: 第一警卫旅的坦克、步兵战车和防空导弹，第二警卫旅的轻装甲车，贴身警卫处的轻武器和车队，以及四座地下避难所、领袖专用公路和铁路沿线的全部哨所和检查站。
+      en: The tanks, infantry fighting vehicles and air-defence missiles of the 1st Guard Brigade, the light armour of the 2nd, the small arms and motorcades of the Close Protection Section, four underground shelters and every post and checkpoint along the Leader's private roads and railways.
+    notes:
+      zh: "领袖保卫局负责沃利家族和党中央领导人的安全，不归人民军指挥，只对领袖本人负责，局长名义上与人民军的上将同级，实权却大于政治保卫部和人民军。它在首都海湾西岸有九千多人，多于当地政治保卫部和人民军之和，看守拉诺迈措湖官邸区、法里希凯利湖干部区、四座地下避难所、领袖专用的 7351 公路和 8203 铁路。局属的贴身警卫处只从游击队老战士的子女中挑人，局长[[per_m4qw3a]]当年就是创始领袖[[per_8xjnvw]]的贴身警卫。被选进保卫局的士兵和家属都搬进专门的住宅区，不得与外人通婚。"
+      en: "The Leader's Guard Bureau guards the Voly family and the party's top leaders. It is not under the People's Army and answers only to the Leader; its director ranks in name with a colonel general of the army but wields more power than the Political Security Department and the army. It has more than nine thousand men on the west shore of the capital's bay, more than the local Political Security Department and People's Army together, guarding the Lake Ranomaitso residence compound, the Lake Farihikely cadre district, four underground shelters and the Leader's private Highway 7351 and Railway 8203. Its Close Protection Section takes only the children of guerrilla veterans; the Director, [[per_m4qw3a]], was himself a bodyguard of the founding leader, [[per_8xjnvw]]. Soldiers chosen for the bureau move with their families to a housing estate of their own and may not marry outsiders."
+
+  - id: mil_z72gff
+    state: div_s07wh5
+    parent: mil_a0dr2j
+    type: brigade
+    names: {zh: 领袖保卫局第一警卫旅, en: 1st Guard Brigade of the Leader's Guard Bureau}
+    aliases: {zh: [第一警卫旅（领袖保卫局）, 领袖保卫局第一旅], en: [Leader's Guard 1st Brigade]}
+    founded: "2017.10"
+    hq: poi_43hgzs
+    garrisons: [poi_43hgzs, poi_vabnvd, poi_g7wptd, poi_7ka1kw, poi_6170dw, poi_thhya5, poi_67j02p, poi_9j6qxv, poi_3ag1kc, poi_m843ns]
+    strength: 4200
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 里贾·拉钦巴扎菲, en: Rija Ratsimbazafy}
+    motto: {zh: "官邸区的门只为领袖打开", en: "The compound gate opens for the Leader alone"}
+    titles:
+      - {zh: "近卫第一旅（2038 年伟大的继承者授予）", en: "1st Guards Brigade (conferred by the Great Successor, 2038)"}
+    honours:
+      - {zh: "一心团结英雄（集体称号，2038）", en: "Hero of One-Heart Unity (collective title, 2038)"}
+      - {zh: "一心团结勋章特级（集体授予，2030）", en: "Order of One-Heart Unity, Special Class (unit award, 2030)"}
+      - {zh: "伟大的继承者诞辰四十周年纪念章（全旅颁发，2046）", en: "Medal for the Fortieth Birthday of the Great Successor (issued to the whole brigade, 2046)"}
+    equipment:
+      zh: 一个坦克营、两个机械化警卫大队、一个防空营和北门警卫营，各隧道口的警卫连和警卫排。
+      en: A tank battalion, two mechanised guard battalions, an air-defence battalion and the North Gate Guard Battalion, with the guard companies and platoons at each tunnel mouth.
+    notes:
+      zh: "第一警卫旅守拉诺迈措湖官邸区，营区在官邸区内，是全国装备最好的部队，有自己的坦克、步兵战车和防空导弹。它看守官邸区北门、沃希阿拉隧道南口、海湾隧道两端和 5472 隧道西口，干部由保卫局的汽车经隧道送进官邸区，日落前必须离开。局长[[per_m4qw3a]]在这个旅里从中队长一直干到旅长。现任旅长[[per_jt35xn]]是举重运动员出身。"
+      en: "The 1st Guard Brigade holds the Lake Ranomaitso residence compound, with its barracks inside it, and is the best-equipped unit in the country, with tanks, infantry fighting vehicles and air-defence missiles of its own. It guards the compound's North Gate, the south mouth of the Vohiala Tunnel, both ends of the bay tunnel and the west mouth of Tunnel 5472; cadres are driven into the compound through the tunnels in the bureau's cars and must leave before sunset. The bureau's Director, [[per_m4qw3a]], rose in this brigade from company commander to brigade commander. Its present commander, [[per_jt35xn]], was a weightlifter."
+
+  - id: mil_bq7tza
+    state: div_s07wh5
+    parent: mil_a0dr2j
+    type: brigade
+    names: {zh: 领袖保卫局第二警卫旅, en: 2nd Guard Brigade of the Leader's Guard Bureau}
+    aliases: {zh: [第二警卫旅（领袖保卫局）, 领袖保卫局第二旅], en: [Leader's Guard 2nd Brigade]}
+    founded: "2021.06"
+    hq: poi_1z91f7
+    garrisons: [poi_1z91f7, poi_hpcqrs, poi_6ewtge, poi_7vftgd, poi_g68460, poi_56s0vy]
+    strength: 1800
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 哈贾·安德里亚奈沃, en: Haja Andrianaivo}
+    motto: {zh: "干部区的每一扇门都有眼睛", en: "Every door in the cadre district has eyes"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2039）", en: "Order of One-Heart Unity, First Class (unit award, 2039)"}
+      - {zh: "金星勋章（集体授予，2047）", en: "Order of the Gold Star (unit award, 2047)"}
+    equipment:
+      zh: 两个警卫大队的轻装甲车和轻武器，北门警卫营、东门警卫连、隧道北口警卫连和铁路检查站，以及劳动党中央地下避难所的管理处。
+      en: The light armour and small arms of two guard battalions, the North Gate Guard Battalion, the East Gate Guard Company, the guard company at the tunnel's north mouth and the railway checkpoint, and the office that runs the party's central underground shelter.
+    notes:
+      zh: "第二警卫旅 2021 年组建，守法里希凯利湖干部区的核心：别墅、太阳宫、全会礼堂、北门和东门，以及劳动党中央地下避难所。干部区的外围由劳动党政治保卫部看守，再往外才是人民军第 11 军团。东门只在领袖视察干部区时打开，领袖的车队不停车通过。现任旅长[[per_sk7ycy]] 2038 年接替升任局长的[[per_m4qw3a]]。"
+      en: "The 2nd Guard Brigade, formed in 2021, holds the core of the Lake Farihikely cadre district: its villas, the Palace of the Sun, the plenum halls, the North and East Gates and the party's central underground shelter. The district's outer ring is guarded by the party's Political Security Department, and beyond that by the People's Army 11th Corps. The East Gate opens only when the Leader visits the district, and his motorcade passes it without stopping. The present commander, [[per_sk7ycy]], succeeded [[per_m4qw3a]] in 2038 when the latter became Director."
+
+  - id: mil_j7wf8j
+    state: div_s07wh5
+    type: gendarmerie
+    names: {zh: 社会安全军, en: Masovoly Social Security Forces}
+    aliases: {zh: [马索沃利社会安全军, 社会安全军司令部], en: [Social Security Troops of Masovoly, Social Security Forces of Masovoly]}
+    founded: "2017.11"
+    hq: bld_ghjpeg
+    garrisons: [poi_73xf2s]
+    strength: 6000
+    commander:
+      title: {zh: 司令官, en: Commander}
+      name: {zh: 里亚娜·拉韦洛乔纳, en: Riana Ravelojaona}
+    offices:
+      - title: {zh: 社会安全军政治委员, en: Political Commissar of the Social Security Forces}
+        name: {zh: 洛瓦·兰德里亚曼贾卡, en: Lova Randriamanjaka}
+    motto: {zh: "守住每一条边境，守住每一户成分", en: "Hold every border, hold every family's record"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2033）", en: "Order of One-Heart Unity, First Class (unit award, 2033)"}
+      - {zh: "法尼里解放纪念章（全军颁发，2043）", en: "Faniry Liberation Medal (issued to the whole force, 2043)"}
+      - {zh: "战士荣誉勋章二级（集体授予，2043）", en: "Soldier's Order of Honour, Second Class (unit award, 2043)"}
+    uniform:
+      zh: 灰绿色立领制服，大檐帽的帽墙为草绿色，领章上是金星和交叉的步枪；边防联队戴深绿色软帽，佩「边防」臂章。
+      en: A grey-green high-collared uniform with a grass-green band on the peaked cap and collar patches of a gold star over crossed rifles; the border regiments wear dark green soft caps and a 'Border' armband.
+      prompt: "a grey-green high-collared gendarmerie uniform, a high-crowned peaked cap with a grass-green band and a red sun and gold star badge, gold star and crossed rifles collar patches, rows of medals on the chest"
+    equipment:
+      zh: 三个边防联队、两个内卫联队和[[div_tjwyxx]]警备司令部的轻武器、巡逻车和军犬，边境的铁丝网、雷区和瞭望塔。
+      en: The small arms, patrol vehicles and dogs of three border regiments, two internal-security regiments and the [[div_tjwyxx]] Garrison Command, with the wire, minefields and watchtowers of the border.
+    notes:
+      zh: "社会安全军隶属社会安全部，兼有宪兵和边防的职能：守卫陆地边境和兄弟铁路，看守内陆劳动营和[[poi_73xf2s]]的外围，在城市里查验居民的通行证和家庭成分。它的边防联队沿西部山区的边境布下铁丝网和雷区，主要任务是阻止本国居民越境出逃。2043 年沿海战争后，社会安全军进驻[[div_tjwyxx]]城区，接管港口和公社的会堂，设立警备司令部。司令官[[per_f82td8]]当年就是从第 3 边防联队的大队长干起的。"
+      en: "The Social Security Forces belong to the Ministry of Social Security and serve as both gendarmerie and border guard: they hold the land borders and the Brotherhood Railway, guard the inland labour camps and the outer fence of [[poi_73xf2s]], and in the cities check residents' travel permits and family records. Their border regiments have strung wire and minefields along the western hills, chiefly to stop the country's own people from crossing. After the Coastal War of 2043 they entered the city of [[div_tjwyxx]], took over the harbour and the communes' halls and set up a garrison command there. Their commander, [[per_f82td8]], began as a battalion commander in the 3rd Border Regiment."
+
+  - id: mil_1tqrk6
+    state: div_s07wh5
+    parent: mil_j7wf8j
+    type: command
+    names: {zh: 社会安全军法尼里警备司令部, en: Faniry Garrison Command of the Social Security Forces}
+    aliases: {zh: [法尼里警备司令部], en: [Faniry Garrison Command]}
+    founded: "2043.06"
+    hq: div_tjwyxx
+    zone: [div_tjwyxx]
+    colour: "#6B6B8E"
+    strength: 1600
+    commander:
+      title: {zh: 警备司令官, en: Garrison Commander}
+      name: {zh: 佐·拉科托曼加, en: Zo Rakotomanga}
+    offices:
+      - title: {zh: 警备司令部政治委员, en: Political Commissar of the Garrison Command}
+        name: {zh: 拉沃·安德里亚马西, en: Ravo Andriamasy}
+    motto: {zh: "解放了的海岸，一户也不能漏", en: "On the liberated coast, not one household missed"}
+    honours:
+      - {zh: "法尼里解放纪念章（全司令部颁发，2043）", en: "Faniry Liberation Medal (issued to the whole command, 2043)"}
+      - {zh: "一心团结勋章二级（集体授予，2045）", en: "Order of One-Heart Unity, Second Class (unit award, 2045)"}
+    equipment:
+      zh: 一个内卫联队和一个港口警备大队，巡逻车、军犬和港口检查站，以及[[div_tjwyxx]]原公社各会堂里的登记处。
+      en: An internal-security regiment and a port garrison battalion, with patrol vehicles, dogs and harbour checkpoints, and the registration offices in the old commune halls of [[div_tjwyxx]].
+    notes:
+      zh: "法尼里警备司令部在沿海战争停火后组建，管理被吞并的[[div_tjwyxx]]：留下的居民都要在这里登记家庭出身，前公社代表、民兵和报纸编辑被列为「敌对成分」，许多人被送往[[div_qe8t49]]山谷里的再教育农场。它占用了公社留下的会堂和楼房，在港口和国营渔船上设检查站，与在战线上的人民军第 2 军团分工：军团守断崖，警备司令部守城里。伊瓦洛联合会和大多数国家都不承认这次吞并，国际人权组织把警备司令部列为强迫迁移的主要执行者。司令官是[[per_9h6wzm]]。"
+      en: "The Faniry Garrison Command was formed after the Coastal War ceasefire to run annexed [[div_tjwyxx]]: every resident who stayed had to register their family background with it, and former commune delegates, militia members and newspaper editors were classed as 'hostile elements', many of them sent to the re-education farm in the valleys of [[div_qe8t49]]. It occupies the halls and buildings the communes left behind and keeps checkpoints at the harbour and on the state fishing boats, dividing the work with the People's Army 2nd Corps on the line: the corps holds the escarpment, the command holds the city. The Ivalo federation and most states do not recognise the annexation, and international human rights groups name the command as the chief agent of the forced removals. Its commander is [[per_9h6wzm]]."
+
+  - id: mil_5fxtfe
+    state: div_s07wh5
+    type: militia
+    names: {zh: 一心团结赤卫队, en: One-Heart Unity Red Guards}
+    aliases: {zh: [一心团结赤卫队总指挥部, 马索沃利赤卫队], en: [One-Heart Red Guards, Masovoly Red Guards]}
+    founded: "2018.05"
+    hq: poi_j5x58j
+    strength: 640000
+    commander:
+      title: {zh: 总指挥, en: Commander-in-Chief}
+      name: {zh: 沃拉娜·拉科托马拉拉, en: Volana Rakotomalala}
+    motto: {zh: "全民皆兵，一心团结", en: "A whole people under arms, one heart united"}
+    titles:
+      - {zh: "领袖的百万长城（宣传鼓动部的称呼）", en: "The Leader's Great Wall of a Million (as the Propaganda and Agitation Department calls it)"}
+    honours:
+      - {zh: "一心团结勋章特级（集体授予，2020）", en: "Order of One-Heart Unity, Special Class (unit award, 2020)"}
+      - {zh: "太阳节集体舞功勋奖章（集体，2030）", en: "Sun Festival Mass Dance Medal of Merit (collective, 2030)"}
+      - {zh: "建国三十周年纪念章（全队颁发，2047）", en: "Medal for the Thirtieth Anniversary of the Republic (issued to the whole guard, 2047)"}
+    uniform:
+      zh: 土黄色立领制服和软帽，帽上一颗红五星，左臂戴红色「赤卫队」臂章；平时在工厂和农庄穿工装，只在训练和游行时换上制服。
+      en: A khaki high-collared tunic and soft cap with a red star, and a red 'Red Guards' armband on the left sleeve; in the factories and farms they wear work clothes and change into uniform only for drill and parades.
+      prompt: "a khaki high-collared militia tunic and soft cap with a small red star, a red armband on the left sleeve, a row of medals on the chest"
+    equipment:
+      zh: 旧式步枪和冲锋枪、迫击炮和高射机枪，工厂和农庄里的武器库，以及战时编入人民军的预备役营。
+      en: Old rifles and submachine guns, mortars and anti-aircraft machine guns, armouries in the factories and farms, and the reserve battalions that join the People's Army in war.
+    notes:
+      zh: "一心团结赤卫队是全民民兵，所有成年人都要参加，按工厂、农庄、街道和学校编成连和营，每周训练一次，每年夏天集中野营两周。它归劳动党中央军事委员会领导，平时在工厂、农庄和街道操练，也负责防空演习、宵禁和举报「可疑人员」；战时补充人民军，编成预备役营守坑道和海岸。太阳节的集体舞和火炬游行也由赤卫队组织。总指挥[[per_dmsngf]]出身青年团系统，是在首都总队长任上升上来的。"
+      en: "The One-Heart Unity Red Guards are the whole people's militia, which every adult must join, organised into companies and battalions by factory, farm, street and school, drilling weekly and camping for a fortnight every summer. They come under the Workers' Party Central Military Commission and in peacetime drill in factories, farms and streets, run air-raid exercises and curfews and report 'suspicious persons'; in war they fill out the People's Army as reserve battalions holding the tunnels and coast. They also stage the mass dances and torch processions of the Sun Festival. The Commander-in-Chief, [[per_dmsngf]], comes from the youth league and rose from command of the capital corps."
+
+  - id: mil_z52678
+    state: div_s07wh5
+    parent: mil_5fxtfe
+    type: militia
+    names: {zh: 一心团结赤卫队首都总队, en: Capital Corps of the One-Heart Unity Red Guards}
+    aliases: {zh: [赤卫队首都总队], en: [Red Guards Capital Corps]}
+    founded: "2018.05"
+    hq: div_gt2h78
+    zone: [div_gt2h78]
+    colour: "#C0392B"
+    strength: 210000
+    commander:
+      title: {zh: 总队长, en: Corps Commander}
+      name: {zh: 凡嘉·拉沃洛洛尼里纳, en: Fanja Ravololonirina}
+    motto: {zh: "领袖广场是我们的阵地", en: "Leaders' Square is our position"}
+    honours:
+      - {zh: "太阳节集体舞功勋奖章（集体，五次：2025、2030、2035、2040、2045）", en: "Sun Festival Mass Dance Medal of Merit (collective, five times: 2025, 2030, 2035, 2040, 2045)"}
+      - {zh: "一心团结勋章一级（集体授予，2043，沿海战争期间的首都防空动员）", en: "Order of One-Heart Unity, First Class (unit award, 2043, for the capital's air-raid mobilisation in the Coastal War)"}
+    equipment:
+      zh: 首都各工厂、街道和学校的赤卫队营，旧式步枪、高射机枪和街道防空洞。
+      en: The Red Guard battalions of the capital's factories, streets and schools, with old rifles, anti-aircraft machine guns and street air-raid shelters.
+    notes:
+      zh: "首都总队是赤卫队最大的总队，编有[[div_gt2h78]]二十多万成年人，按区编成大队。每年太阳节在领袖广场上的集体舞和火炬游行由它编排，参演的学生和工人要提前三个月每天排练。沿海战争那十天里，总队全员动员，在首都各街道进行灯火管制和防空演习。总队长[[per_canydc]] 2040 年接替升任总指挥的[[per_dmsngf]]。"
+      en: "The Capital Corps is the largest corps of the Red Guards, with more than two hundred thousand adults of [[div_gt2h78]] in battalions by district. It stages the Sun Festival mass dances and torch processions on Leaders' Square, for which students and workers rehearse daily for three months beforehand. During the ten days of the Coastal War it was mobilised to a man and ran blackouts and air-raid drills in every street of the capital. Its commander, [[per_canydc]], succeeded [[per_dmsngf]] in 2040 when the latter became Commander-in-Chief."

@@ -1,0 +1,825 @@
+# Armed forces (M229): Federal Republic of Vania (div_mxk885). The largest military on Vedra: 118,000 regulars and
+# 210,000 reservists, nine months' conscription with a civilian alternative. Three forces stand on the state's card:
+# the Federal Armed Forces (army, navy, air force, marines and three joint commands for Torka, the Lower Valley and
+# South Talash), the Federal Border and Coast Guard (Ministry of the Interior) and the Lower Valley Administration
+# Garrison (the military administration's own gendarmerie). The army has five divisions and no corps, so divisions
+# are level 2; brigades and divisions are numbered by arm (a 7th Mechanised and a 7th Mountain Infantry Brigade, a 3rd
+# Infantry and a 3rd Mountain Infantry Division), which is how the existing careers name them. The Brashko National
+# Guard, the Torka mountain guerrillas, the Lower Valley Resistance Front and the South Talash People's Militia are
+# separate organisations and stay out. Timeline: federation about 1970, Valley War 2020, Torka Insurgency from 2030,
+# Brashko declared independence 2035 (half a year of fighting, then a ceasefire), Torka joint command 2039. Pomp low:
+# collective honours are campaign streamers of the Valley War Service Medal and a few Crosses of Honour.
+forces:
+  - id: mil_j7w1rs
+    state: div_mxk885
+    type: armed_forces
+    names: {zh: 联邦国防军, en: Federal Armed Forces, art-x-vanian: "Savezna obrana"}
+    aliases: {zh: [瓦尼亚联邦国防军, 联邦国防军总参谋部], en: [Vanian Federal Armed Forces]}
+    founded: "1971"
+    hq: poi_hh23px
+    garrisons: [poi_hh23px]
+    strength: 118000
+    commander:
+      title: {zh: 总参谋长, en: Chief of the General Staff}
+      name: {zh: 博热娜·亚沃列克, en: Bozhena Yavorek}
+    offices:
+      - title: {zh: 副总参谋长, en: Deputy Chief of the General Staff}
+        name: {zh: 布拉日·科瓦尔奇克, en: Blazh Kovalchik}
+      - title: {zh: 联邦国防军总军士长, en: Senior Chief Warrant Officer of the Federal Armed Forces}
+        name: {zh: 米伦科·德拉日, en: Milenko Drazh}
+    motto: {zh: "多而为一", en: "Many, and one"}
+    honours: []
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: First Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: 灰绿色常服，肩章上是银色星徽，将官肩章镶金色橡叶边；贝雷帽，帽徽是围着十四颗星的麦穗花环；左胸一至两排勋表。
+      en: A grey-green service uniform with silver pips on the shoulder boards, gold oak-leaf edging for generals, a beret whose badge is a wreath of wheat round fourteen stars, and one or two rows of ribbon bars on the left breast.
+      prompt: "a grey-green service uniform with shoulder boards bearing silver pips, a dark beret with a badge of a wheat wreath round fourteen small stars, one or two rows of ribbon bars, a plain office background"
+    equipment:
+      zh: 约三百辆主战坦克、六百辆步兵战车和轮式装甲车、一百二十门自行火炮，四个山地步兵旅的全地形车和驮运骡队；海军八艘护卫舰、四艘潜艇和二十余艘巡逻舰艇；空军三个战斗机中队、一个运输联队、远程雷达网和两个无人机侦察中队。大部分装备在国内或按外国许可证生产。
+      en: About 300 main battle tanks, 600 infantry fighting vehicles and wheeled armoured vehicles and 120 self-propelled guns, all-terrain carriers and pack-mule trains for four mountain infantry brigades; eight frigates, four submarines and more than twenty patrol craft in the navy; three fighter squadrons, a transport wing, a long-range radar network and two drone reconnaissance squadrons in the air force. Most of it is built at home or under foreign licence.
+    notes:
+      zh: "联邦国防军在联邦成立后的 1971 年由各省的王国旧军和省防卫队合编而成，是维德拉岛上最大的军队，现役约十一万八千人，预备役约二十一万人。18 至 27 岁的公民须服九个月兵役，也可以改服十二个月社会服务，近年选社会服务的人已过半数。总参谋长统领全军，向联邦国防部长负责，战时指挥权移交联邦总理；出兵国外和延长戒严都须联邦议院表决。陆军之外，总参谋部直辖托尔卡、下谷和南塔拉什三个联合司令部，全军三分之一的兵力常年驻在这三处和布拉什科停火线上。现役军人不得加入政党，军官在议会作证时只讲事实，这一条从首任总参谋长起就写在军官誓词里。"
+      en: "The Federal Armed Forces were formed in 1971, soon after the federation, by merging the provinces' old royal troops and provincial guards. They are the largest military on Vedra, with about 118,000 regulars and 210,000 reservists. Citizens of 18 to 27 serve nine months in uniform or twelve in civilian service, and in recent years more than half have chosen the latter. The Chief of the General Staff commands the whole force and answers to the Federal Minister of Defence; in war command passes to the Federal Chancellor, and any deployment abroad or extension of martial law needs a vote of the Federal Assembly. Besides the services, the General Staff runs three joint commands, for Torka, the Lower Valley and South Talash, and a third of the force is always posted there or on the Brashko ceasefire line. Serving soldiers may not join a party, and since the first Chief of the General Staff the officer's oath has bound them to give only facts when they testify to parliament."
+
+  # ---- Army ----
+  - id: mil_z9zhwt
+    state: div_mxk885
+    parent: mil_j7w1rs
+    type: service
+    names: {zh: 联邦国防军陆军, en: Federal Army, art-x-vanian: "Savezna kopnena vojska"}
+    aliases: {zh: [瓦尼亚联邦陆军, 联邦国防军陆军司令部], en: [Vanian Federal Army, Federal Army headquarters]}
+    founded: "1971"
+    hq: poi_zvk8dk
+    garrisons: [poi_zvk8dk]
+    strength: 69000
+    commander:
+      title: {zh: 陆军总监, en: Inspector of the Army}
+      name: {zh: 维谢斯拉夫·德鲁日尼克, en: Veseslav Druzhnik}
+    offices:
+      - title: {zh: 陆军军士长, en: Chief Warrant Officer of the Army}
+        name: {zh: 兹沃尼米尔·塔拉斯, en: Zvonimir Taras}
+    motto: {zh: "平原和山口都是联邦的", en: "The plain and the passes are both the federation's"}
+    uniform:
+      zh: 灰绿色常服和贝雷帽：装甲兵黑色，步兵深绿色，山地步兵戴灰色山地帽、别一枝雪绒花帽徽；野战时穿绿褐两色斑点迷彩。
+      en: The grey-green service uniform with a beret, black for armour and dark green for infantry, while mountain infantry wear a grey mountain cap with an edelweiss badge; in the field, green and brown spotted camouflage.
+      prompt: "a grey-green army service uniform with shoulder boards, a dark green beret with a wheat-wreath badge, a row of ribbon bars, a parade ground behind"
+    equipment:
+      zh: 主战坦克约三百辆，步兵战车和轮式装甲车约六百辆，自行榴弹炮一百二十门，多管火箭炮三十六门，山地部队的全地形履带车和驮运骡队，以及每个旅一个无人机连。
+      en: About 300 main battle tanks, about 600 infantry fighting vehicles and wheeled armoured vehicles, 120 self-propelled howitzers and 36 multiple rocket launchers, all-terrain tracked carriers and mule trains for the mountain troops, and a drone company in every brigade.
+    notes:
+      zh: "陆军是联邦国防军最大的军种，下辖五个师、首都卫戍旅和训练司令部，不设军。师和旅按兵种分别编号，所以既有第 7 机械化旅，也有第 7 山地步兵旅；既有第 3 步兵师，也有第 3 山地步兵师，新兵最初总要被这一点弄糊涂。陆军总监负责部队的训练和战备，作战指挥归总参谋部：托尔卡的第 7 山地步兵旅、下谷的轮换营和南塔拉什的驻军都暂归联合司令部指挥。2035 年布拉什科宣布独立时，第 9 步兵旅第 21 摩托化步兵营的大部分官兵随营长投向分离政权，这是陆军历史上唯一一次成建制叛逃，陆军此后把所有驻在边省的营每三年轮换一次。"
+      en: "The Army is the largest service of the Federal Armed Forces, with five divisions, the Capital Garrison Brigade and the Training Command, and no corps. Divisions and brigades are numbered by arm, so there is a 7th Mechanised Brigade and a 7th Mountain Infantry Brigade, a 3rd Infantry Division and a 3rd Mountain Infantry Division, which never fails to confuse recruits. The Inspector of the Army answers for training and readiness, while operations belong to the General Staff: the 7th Mountain Infantry Brigade in Torka, the battalions rotated through the Lower Valley and the South Talash garrison are all lent to joint commands. When Brashko declared independence in 2035, most of the 21st Motorised Infantry Battalion of the 9th Infantry Brigade went over to the breakaway regime with its commander, the only time a whole unit of the Army has deserted; since then every battalion stationed in a border unit has been rotated every three years."
+
+  - id: mil_z8cvj7
+    state: div_mxk885
+    parent: mil_z9zhwt
+    type: division
+    names: {zh: 联邦国防军陆军第 1 装甲师, en: 1st Armoured Division}
+    aliases: {zh: [陆军第 1 装甲师], en: [1st Armoured Division of the Federal Army]}
+    founded: "1972"
+    hq: poi_4dxy0t
+    zone: [div_w802hc, div_zg1s5y]
+    colour: "#6E7B4E"
+    garrisons: [poi_4dxy0t, poi_azmn78, poi_rkga5z]
+    strength: 14000
+    commander:
+      title: {zh: 师长, en: Division Commander}
+      name: {zh: 弗拉迪斯拉夫·罗加奇, en: Vladislav Rogach}
+    motto: {zh: "最后一道墙", en: "The last wall"}
+    honours:
+      - {zh: "谷地战争服役章旗带（2021，第 4 装甲旅第 12 装甲营参加谷地战争）", en: "Valley War Service Medal streamer (2021; the 12th Armoured Battalion of the 4th Armoured Brigade fought in the Valley War)"}
+    equipment:
+      zh: 第 2、第 4 两个装甲旅和第 1 装甲炮兵团，主战坦克约一百八十辆、步兵战车约二百辆、自行榴弹炮四十八门，另有一个架桥工兵营。
+      en: The 2nd and 4th Armoured Brigades and the 1st Armoured Artillery Regiment, with about 180 main battle tanks, 200 infantry fighting vehicles and 48 self-propelled howitzers, and a bridging engineer battalion.
+    notes:
+      zh: "第 1 装甲师是陆军的机动预备队，师部和第 2 装甲旅驻拉多诺兵营，第 4 装甲旅驻科洛夫纳，防区是首都所在的斯韦滕省和上奥斯塔瓦省的平原。布拉什科停火线一旦紧张，第 2 装甲旅要在七十二小时内装上平板列车南下，每年秋收以后全师都要演练一次。2020 年谷地战争中，第 4 装甲旅第 12 装甲营是开进下谷的第一个坦克营，营里当时的副营长就是今天的国防部长[[per_tk0qm1]]。拉多诺城里的人把师部叫作「坦克院」，师军乐队每年在宪法日前一周到拉多诺粮库前的广场上演出。"
+      en: "The 1st Armoured Division is the Army's mobile reserve. Its headquarters and the 2nd Armoured Brigade are at Radono Barracks and the 4th Armoured Brigade at Kolovna, and its zone is the plain of Sveten Province, where the capital lies, and Upper Ostava. If the Brashko ceasefire line grows tense the 2nd Armoured Brigade must be loaded onto flatcars and on its way south within 72 hours, and the whole division rehearses it every autumn after the harvest. In the Valley War of 2020 the 12th Armoured Battalion of the 4th Armoured Brigade was the first tank battalion into the Lower Valley; its deputy commander then is today's Minister of Defence, [[per_tk0qm1]]. Radono people call the divisional headquarters 'the tank yard', and every year in the week before Constitution Day the divisional band plays on the square in front of the Radono granary."
+
+  - id: mil_dn27tx
+    state: div_mxk885
+    parent: mil_z9zhwt
+    type: division
+    names: {zh: 联邦国防军陆军第 1 步兵师, en: 1st Infantry Division}
+    aliases: {zh: [陆军第 1 步兵师], en: [1st Infantry Division of the Federal Army]}
+    founded: "1971"
+    hq: div_3nnr49
+    zone: [div_0pnwr3]
+    colour: "#8A7F55"
+    strength: 13000
+    commander:
+      title: {zh: 师长, en: Division Commander}
+      name: {zh: 塔季扬娜·维诺格拉德, en: Tatyana Vinograd}
+    motto: {zh: "第一个进去，最后一个出来", en: "First in, last out"}
+    honours:
+      - {zh: "谷地战争服役章旗带（2021，第 7 机械化旅全旅参加谷地战争，率先进入下谷）", en: "Valley War Service Medal streamer (2021; the whole 7th Mechanised Brigade fought in the Valley War and was first into the Lower Valley)"}
+      - {zh: "联邦国防军荣誉十字金质（集体授予第 7 机械化旅第 3 机械化步兵营，2021）", en: "Federal Defence Force Cross of Honour in Gold (conferred on the 3rd Mechanised Infantry Battalion, 7th Mechanised Brigade, 2021)"}
+    equipment:
+      zh: 第 7、第 11 两个机械化旅和第 1 炮兵团，步兵战车和轮式装甲车约一百八十辆，自行榴弹炮二十四门，另有一个两栖工兵连。
+      en: The 7th and 11th Mechanised Brigades and the 1st Artillery Regiment, with about 180 infantry fighting vehicles and wheeled armoured vehicles, 24 self-propelled howitzers and an amphibious engineer company.
+    notes:
+      zh: "第 1 步兵师是联邦最老的师，师部在波莫里扬，防区是布里亚涅海岸省。2020 年谷地战争中，它的第 7 机械化旅第 3 机械化步兵营在营长[[per_hgcdyt]]带领下第一个进入下谷，营里的两个排长后来一个当了下谷城镇办事处主任，一个带着自己的营投向了布拉什科。停火以后，全师每年轮换两个营到下谷驻军司令部，师里大多数军官都在那条河谷里至少值过一次勤。第 11 机械化旅驻布里亚涅城外，与西南分舰队和海军陆战营一起演练海岸防御。"
+      en: "The 1st Infantry Division is the federation's oldest division, with its headquarters at Pomoryan and Briane Coast Province as its zone. In the Valley War of 2020 its 3rd Mechanised Infantry Battalion, 7th Mechanised Brigade, led by [[per_hgcdyt]], was the first unit into the Lower Valley; of two of its platoon leaders, one later ran a town office in the valley and the other took his own battalion over to Brashko. Since the ceasefire the division has sent two battalions a year to the Lower Valley Garrison Command, and most of its officers have done at least one tour in that valley. The 11th Mechanised Brigade, based outside Briane, rehearses coastal defence with the South-Western Flotilla and the marine battalion."
+
+  - id: mil_zs3p7v
+    state: div_mxk885
+    parent: mil_z9zhwt
+    type: division
+    names: {zh: 联邦国防军陆军第 3 步兵师, en: 3rd Infantry Division}
+    aliases: {zh: [布拉什科方向作战指挥部, 陆军第 3 步兵师], en: [Brashko Front Operational Command, 3rd Infantry Division of the Federal Army]}
+    founded: "1974"
+    hq: poi_47pb41
+    zone: [div_75fr4y, div_17k2jt]
+    colour: "#9C6B4E"
+    garrisons: [poi_47pb41, poi_sz5svg, poi_5f567b, poi_xxevj2, poi_714pe9, poi_gkj0w2, poi_z604q1, bld_kmqn8c, poi_e1r6qj]
+    strength: 14500
+    commander:
+      title: {zh: 师长兼布拉什科方向作战指挥官, en: Division Commander and Commander of the Brashko Front}
+      name: {zh: 内纳德·波日加伊, en: Nenad Pozhgay}
+    motto: {zh: "停火线不往北挪一步", en: "The line moves not one step north"}
+    honours:
+      - {zh: "联邦国防军荣誉十字银质（集体授予第 9 步兵旅，2036，布拉什科冲突中守住乌兹达尔北部）", en: "Federal Defence Force Cross of Honour in Silver (conferred on the 9th Infantry Brigade, 2036, for holding northern Uzdal in the Brashko Conflict)"}
+    equipment:
+      zh: 第 3、第 5 两个机械化旅和重建的第 9 步兵旅，步兵战车和轮式装甲车约二百二十辆，自行榴弹炮三十门，反坦克导弹连、停火线上的监视雷达和一个无人机连。
+      en: The 3rd and 5th Mechanised Brigades and the rebuilt 9th Infantry Brigade, with about 220 infantry fighting vehicles and wheeled armoured vehicles, 30 self-propelled howitzers, anti-tank missile companies, surveillance radars on the ceasefire line and a drone company.
+    notes:
+      zh: "第 3 步兵师守布拉什科停火线，师长兼任布拉什科方向作战指挥官，师部就设在利斯特万城东的停火线作战指挥部里。第 3 机械化旅驻利斯特万城外营地，第 5 机械化旅驻利斯特万兵营，两旅轮流把营开到一百多公里外的停火线上，维德里纳前沿营地守北段，第 12 机械化步兵营守乌兹达尔北基地和老桥北端的检查站。2035 年布拉什科宣布独立时，本师第 9 步兵旅第 21 摩托化步兵营的大部分官兵随营长[[per_0z1ewj]]投向分离政权，旅里其余各营在乌兹达尔北部顶了半年，直到卡斯特里亚斡旋停火。停火线上的麦田检查站每年只在播种和收割时开放，师里管它叫「最好的一站」，因为那是唯一有人笑着过去的地方。"
+      en: "The 3rd Infantry Division holds the Brashko ceasefire line; its commander is also Commander of the Brashko Front, and its headquarters sits in the ceasefire line operational command east of Listvan. The 3rd Mechanised Brigade camps outside Listvan and the 5th Mechanised Brigade is at Listvan Barracks; the two take turns sending battalions to the line more than a hundred kilometres away, with the Vidrina Forward Camp holding the northern sector and the 12th Mechanised Infantry Battalion holding Uzdal North Base and the northern checkpoint on the Old Bridge. When Brashko declared independence in 2035, most of the division's 21st Motorised Infantry Battalion, 9th Infantry Brigade, went over to the breakaway regime with its commander [[per_0z1ewj]]; the brigade's other battalions held northern Uzdal for half a year until Kastria brokered a ceasefire. The wheatfield checkpoint on the line opens only at sowing and harvest, and the division calls it 'the best post', the one place people cross smiling."
+
+  - id: mil_rfddtp
+    state: div_mxk885
+    parent: mil_z9zhwt
+    type: division
+    names: {zh: 联邦国防军陆军第 2 山地步兵师, en: 2nd Mountain Infantry Division}
+    aliases: {zh: [陆军第 2 山地步兵师], en: [2nd Mountain Infantry Division of the Federal Army]}
+    founded: "1976"
+    hq: div_gx5jzj
+    zone: [div_e4j47k, div_4z3f6y]
+    colour: "#5E7E8C"
+    strength: 10000
+    commander:
+      title: {zh: 师长, en: Division Commander}
+      name: {zh: 达维特·贝里泽, en: Davit Beridze}
+    motto: {zh: "山不认路，我们认", en: "The mountains know no road; we do"}
+    equipment:
+      zh: 第 4、第 6 两个山地步兵旅和一个山地炮兵营，全地形履带车约一百五十辆，轻型榴弹炮和迫击炮，两个驮运骡队和一个高山救援连。
+      en: The 4th and 6th Mountain Infantry Brigades and a mountain artillery battalion, with about 150 all-terrain tracked carriers, light howitzers and mortars, two mule trains and an alpine rescue company.
+    notes:
+      zh: "第 2 山地步兵师驻戈尔纳瓦高原，防区是戈尔纳瓦高原省和阿尔沙韦提自治区的山地，两地都与联邦政府有宪制争议，师里的阿尔沙韦提籍官兵也比别的师多。2034 年至 2039 年托尔卡平叛最艰难的五年由本师师部指挥，师长是后来的下谷军政长官[[per_hgcdyt]]；两起村庄被焚事件发生在那几年，联邦总检察院的调查至今没有结案。2039 年托尔卡联合作战指挥部成立后，本师撤回高原，此后只轮派营去托尔卡。冬天大雪封山时，高山救援连常替阿尔沙韦提的村子送药和接产妇。"
+      en: "The 2nd Mountain Infantry Division is based on the Gornava Highlands, and its zone is the mountains of Gornava Highlands Province and the Arshaveti Autonomous Region, both locked in constitutional disputes with the federal government; more of its soldiers are Arshavetian than in any other division. From 2034 to 2039, the hardest five years of the Torka counter-insurgency, its headquarters ran the campaign under [[per_hgcdyt]], later Military Administrator of the Lower Valley; the two village burnings of those years are still under investigation by the Federal Prosecutor. When the Torka Joint Operations Command was set up in 2039 the division went back to the highlands, and since then has only sent battalions to Torka in rotation. When snow closes the passes in winter, its alpine rescue company often carries medicine to Arshaveti villages and brings women in labour down to hospital."
+
+  - id: mil_3nga8e
+    state: div_mxk885
+    parent: mil_z9zhwt
+    type: division
+    names: {zh: 联邦国防军陆军第 3 山地步兵师, en: 3rd Mountain Infantry Division}
+    aliases: {zh: [联邦国防军陆军第 3 山地师, 陆军第 3 山地师], en: [3rd Mountain Division, 3rd Mountain Infantry Division of the Federal Army]}
+    founded: "1981"
+    hq: div_9caqhm
+    zone: [div_4z3k75]
+    colour: "#7A8FA6"
+    garrisons: [poi_zpnpkt]
+    strength: 7000
+    commander:
+      title: {zh: 师长, en: Division Commander}
+      name: {zh: 埃明·哈季奇, en: Emin Hadzhich}
+    motto: {zh: "谷口有人", en: "Someone holds the valley mouth"}
+    honours:
+      - {zh: "谷地战争服役章旗带（2021，第 7 山地步兵旅第 21 山地步兵营参加谷地战争）", en: "Valley War Service Medal streamer (2021; the 21st Mountain Infantry Battalion of the 7th Mountain Infantry Brigade fought in the Valley War)"}
+    equipment:
+      zh: 第 5 山地步兵旅和一个山地炮兵营在编，第 7 山地步兵旅借给托尔卡联合作战指挥部；全地形履带车约一百辆，轻型榴弹炮、迫击炮和驮运骡队。
+      en: The 5th Mountain Infantry Brigade and a mountain artillery battalion on its own books, with the 7th Mountain Infantry Brigade lent to the Torka Joint Operations Command; about 100 all-terrain tracked carriers, light howitzers, mortars and mule trains.
+    notes:
+      zh: "第 3 山地步兵师驻哈伊达尔，防区是哈伊达尔谷省，卡迪里纳山口检查站是从哈伊达尔谷进入托尔卡戒严区的第一道关卡。师里最有名的部队是第 7 山地步兵旅：今天的总参谋长[[per_ztakgm]]在它的第 21 山地步兵营当过连长，2020 年率连参加谷地战争，后来又当过第 23 山地步兵营营长、旅长和本师师长。2039 年起第 7 山地步兵旅整旅借给托尔卡联合作战指挥部，师部只剩一个旅在手，师里的人说本师「一半在家，一半在山里」。哈伊达尔谷的穆斯林官兵在师里占三成，营区里有一座小清真寺和一座小教堂，隔着操场相对。"
+      en: "The 3rd Mountain Infantry Division is based at Haydar and holds Haydar Valley Province; the Kadirina Pass checkpoint is the first barrier on the road from the valley into martial-law Torka. Its best-known unit is the 7th Mountain Infantry Brigade: today's Chief of the General Staff, [[per_ztakgm]], was a company commander in its 21st Mountain Infantry Battalion, led her company in the Valley War of 2020 and later commanded the 23rd Mountain Infantry Battalion, the brigade and the division. Since 2039 the whole 7th Mountain Infantry Brigade has been lent to the Torka Joint Operations Command, leaving divisional headquarters with one brigade to hand, and its soldiers say the division is 'half at home, half in the mountains'. Muslims from the Haydar Valley make up three in ten of its soldiers; the barracks have a small mosque and a small chapel facing each other across the parade ground."
+
+  - id: mil_phkfxk
+    state: div_mxk885
+    parent: mil_z9zhwt
+    type: guard
+    names: {zh: 首都卫戍旅, en: Capital Garrison Brigade}
+    aliases: {zh: [联邦国防军首都卫戍旅, 斯韦滕卫戍旅], en: [Sveten Garrison Brigade]}
+    founded: "1971"
+    hq: poi_22z39a
+    garrisons: [poi_22z39a, poi_5qhkvp]
+    strength: 3200
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 柳德米拉·斯塔雷茨, en: Lyudmila Starets}
+    motto: {zh: "十四根旗杆，一根也不倒", en: "Fourteen flagpoles, and none falls"}
+    titles:
+      - {zh: "宪法日旗队（联邦总统 1972 年授予的称号）", en: "Constitution Day Colour Guard (title granted by the Federal President, 1972)"}
+    uniform:
+      zh: 礼仪场合穿深灰绿色立领礼服，白腰带、白手套，戴黑色高顶大檐帽，帽檐上一道银色绦带；平时穿陆军常服和深红色贝雷帽。
+      en: On ceremonial duty a dark grey-green high-collared dress tunic with a white belt and white gloves and a tall black peaked cap with a silver cord on the peak; otherwise the army service uniform with a crimson beret.
+      prompt: "a dark grey-green high-collared dress tunic with a white belt and white gloves, a tall black peaked cap with a silver cord, a ribbon bar, a columned square with flagpoles behind"
+    equipment:
+      zh: 三个步兵营（一个是礼仪营）、一个轮式装甲连和一个防空连，负责联邦机关的警卫和首都的防务。
+      en: Three infantry battalions (one of them ceremonial), a wheeled armoured company and an air-defence battery, guarding the federal institutions and defending the capital.
+    notes:
+      zh: "首都卫戍旅驻斯韦滕东北郊的卫戍兵营，负责首都的防务和联邦机关的警卫，每年宪法日在联邦广场升起十四个单位的旗帜。布拉什科和南塔拉什事实独立以后，那两根旗杆仍由礼仪营的士兵升起空旗绳、擦亮旗杆，旅里把这叫作「站空岗」。旅里的义务兵最多，九个月里要在卫戍旅射击场打完全部射击课目。礼仪营的士兵按规定从十四个单位各选一人当旗手，布拉什科、南塔拉什和下谷的名额如今由住在其他省的当地人填上。"
+      en: "The Capital Garrison Brigade is based at the Sveten Garrison Barracks on the north-eastern edge of the capital, defends the capital and guards the federal institutions, and every Constitution Day raises the flags of the fourteen units on Federation Square. Since Brashko and South Talash broke away, soldiers of the ceremonial battalion still run up an empty halyard on those two poles and polish them; the brigade calls it 'standing the empty watch'. It takes more conscripts than any other unit, and in their nine months they shoot every course of fire on the brigade's rifle range. By custom the ceremonial battalion's colour bearers come one from each of the fourteen units; the places for Brashko, South Talash and the Lower Valley are now filled by people from there who live in other provinces."
+
+  - id: mil_ma26cv
+    state: div_mxk885
+    parent: mil_z9zhwt
+    type: command
+    names: {zh: 陆军训练司令部, en: Army Training Command}
+    aliases: {zh: [联邦国防军陆军训练司令部], en: [Federal Army Training Command]}
+    founded: "1983"
+    hq: poi_zvk8dk
+    garrisons: [poi_3psmeb]
+    strength: 4500
+    commander:
+      title: {zh: 训练司令, en: Commander of the Army Training Command}
+      name: {zh: 帕夫莱·戈尔尼亚克, en: Pavle Gornyak}
+    motto: {zh: "冬天教得最好", en: "Winter teaches best"}
+    equipment:
+      zh: 六个新兵训练营、军士学校、戈尔纳瓦高原冬季训练场的高原训练队和一个模拟停火线的城镇作战训练场。
+      en: Six recruit training battalions, the NCO school, the Plateau Training Team at the Gornava Plateau Winter Training Area and a village-fighting range built to look like the ceasefire lines.
+    notes:
+      zh: "陆军训练司令部管新兵训练、军士学校和各兵种的专业训练，司令部设在陆军司令部大院里，最出名的单位是戈尔纳瓦高原冬季训练场的高原训练队。每年冬天第 7 山地步兵旅和其他部队轮流上高原，在零下二十度的雪地里住帐篷两周。九个月的义务兵役里，新兵前十周都在司令部的训练营里度过，选社会服务的人则不经过这里。司令部还负责把托尔卡和下谷的经验写成教范，教范里关于检查站和羁押的章节在 2041 年按联邦人权专员的意见改写过一次。"
+      en: "The Army Training Command runs recruit training, the NCO school and specialist training for every arm, from the Army headquarters compound; its best-known unit is the Plateau Training Team at the Gornava Plateau Winter Training Area, where every winter the 7th Mountain Infantry Brigade and other units take turns spending two weeks under canvas in the snow at twenty below. Conscripts spend the first ten weeks of their nine months in its training battalions; those who choose civilian service never pass through. The command also turns the lessons of Torka and the Lower Valley into manuals, and in 2041 the chapters on checkpoints and detention were rewritten on the advice of the Federal Human Rights Commissioner."
+
+  # ---- Navy ----
+  - id: mil_2wkba1
+    state: div_mxk885
+    parent: mil_j7w1rs
+    type: service
+    names: {zh: 联邦国防军海军, en: Federal Navy, art-x-vanian: "Savezna mornarica"}
+    aliases: {zh: [瓦尼亚联邦海军, 瓦尼亚海军], en: [Vanian Federal Navy, Vanian Navy]}
+    founded: "1971"
+    hq: div_y0425r
+    strength: 13000
+    commander:
+      title: {zh: 海军总监, en: Inspector of the Navy}
+      name: {zh: 斯韦特拉娜·莫雷茨, en: Svetlana Morets}
+    motto: {zh: "岛在海上，海在我们手里", en: "The islands are at sea, and the sea is in our hands"}
+    ranks:
+      - {zh: 海军少尉, en: Ensign}
+      - {zh: 海军中尉, en: Lieutenant (junior grade)}
+      - {zh: 海军上尉, en: Lieutenant}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander}
+      - {zh: 海军上校, en: Captain}
+      - {zh: 海军准将, en: Commodore}
+      - {zh: 海军少将, en: Rear Admiral}
+      - {zh: 海军中将, en: Vice Admiral}
+    uniform:
+      zh: 深蓝色双排扣海军常服，袖口金色袖章，白顶大檐帽，帽徽是锚和十四颗星；夏季穿白色常服，舰上穿深蓝色作训服。
+      en: A dark blue double-breasted naval uniform with gold sleeve rings and a white-topped peaked cap whose badge is an anchor and fourteen stars; white uniform in summer and dark blue working dress at sea.
+      prompt: "a dark blue double-breasted naval officer's uniform with gold sleeve rings, a white-topped peaked cap with an anchor and small stars badge, a ribbon bar, a grey harbour with frigates behind"
+    equipment:
+      zh: 八艘护卫舰、四艘常规动力潜艇、二十余艘巡逻舰和导弹艇、四艘扫雷舰、两艘补给舰，海上巡逻航空大队的六架巡逻机和十二架反潜直升机。
+      en: Eight frigates, four conventional submarines, more than twenty patrol ships and missile boats, four minehunters, two replenishment ships, and six maritime patrol aircraft and twelve anti-submarine helicopters in the maritime patrol air group.
+    notes:
+      zh: "海军以斯特拉日岛为主基地，分近海舰队和西南分舰队，舰艇大多由布里亚涅船厂按外国许可证建造。它守着东北远海、卡梅尼群岛以西的海域和本土与几组岛屿之间的航线，并与边防和海岸警卫队一起执行对南塔拉什殖民地港口的封锁，这是议会里争论最多的任务。海军总监和海军参谋部在首都办公，但每月有一半时间在斯特拉日。护卫舰「斯特拉日」号的老舰长、退役海军上校[[per_12dr5g]]如今是统一阵线的主席，海军的军官们在公开场合对他一概不予评论。"
+      en: "The Navy's main base is on Strazh Island, and it is divided into the Coastal Fleet and the South-Western Flotilla, most of its ships built at the Briane yard under foreign licence. It guards the far north-eastern sea, the waters west of the Kameni Isles and the routes between the mainland and the island groups, and with the Border and Coast Guard it enforces the blockade of the South Talash colony's ports, the task most argued over in parliament. The Inspector of the Navy and the naval staff work in the capital but spend half of every month on Strazh. The old captain of the frigate Strazh, retired Captain [[per_12dr5g]], now leads the Unity Front, and naval officers make no comment on him in public."
+
+  - id: mil_rqgrde
+    state: div_mxk885
+    parent: mil_2wkba1
+    type: fleet
+    names: {zh: 联邦海军近海舰队, en: Coastal Fleet}
+    aliases: {zh: [联邦国防军海军近海舰队, 瓦尼亚近海舰队], en: [Coastal Fleet of the Federal Navy, Vanian Coastal Fleet]}
+    founded: "1971"
+    hq: poi_vhgbke
+    zone: [div_w5hpxh, div_h5trac]
+    colour: "#3E5F8A"
+    garrisons: [poi_x8pk9g, poi_vhgbke, poi_z37m31, poi_anqnhy, poi_c136zq]
+    strength: 7600
+    commander:
+      title: {zh: 舰队司令, en: Commander of the Coastal Fleet}
+      name: {zh: 安东·维特罗夫, en: Anton Vetrov}
+    motto: {zh: "斯特拉日看得最远", en: "Strazh sees farthest"}
+    equipment:
+      zh: 第 1 护卫舰支队五艘护卫舰、潜艇支队四艘潜艇、导弹艇支队、两艘扫雷舰和两艘补给舰，海上巡逻航空大队驻斯特拉日海军航空站。
+      en: Five frigates of the 1st Frigate Squadron, four submarines of the submarine squadron, a missile boat squadron, two minehunters and two replenishment ships, with the maritime patrol air group at Strazh Naval Air Station.
+    notes:
+      zh: "近海舰队是海军的主力，舰队司令部挖在斯特拉日港东北的山体里，负责东北远海、斯特拉日岛和远海的新韦斯纳岛。第 1 护卫舰支队的旗舰仍是护卫舰「斯特拉日」号，舰上的军官餐厅里挂着历任舰长的照片，其中一张是今天的统一阵线主席[[per_12dr5g]]。马亚奇海军观察站每天把过往船只报给舰队司令部，冬季风暴时也替渔船转发天气。舰队在斯特拉日岛上雇了几百名岛民，岛上的人说「舰队一走，岛就空了」。"
+      en: "The Coastal Fleet is the Navy's main force. Its headquarters is dug into the hillside north-east of Strazh harbour, and it is responsible for the far north-eastern sea, Strazh Island and distant Novovesna. The flagship of the 1st Frigate Squadron is still the frigate Strazh, whose wardroom hangs the photographs of all its captains, one of them today's Unity Front leader [[per_12dr5g]]. The Mayach naval observation post reports passing ships to fleet headquarters every day, and passes on weather to fishing boats in winter storms. The fleet employs several hundred islanders, who say that if the fleet left, the island would empty."
+
+  - id: mil_77d7h3
+    state: div_mxk885
+    parent: mil_2wkba1
+    type: flotilla
+    names: {zh: 联邦海军西南分舰队, en: South-Western Flotilla}
+    aliases: {zh: [联邦国防军海军西南分舰队, 瓦尼亚西南分舰队], en: [South-Western Flotilla of the Federal Navy]}
+    founded: "1971"
+    hq: poi_hz3ff8
+    zone: [div_wmwqa0]
+    colour: "#4F86A8"
+    garrisons: [poi_hz3ff8, poi_3azft8, poi_qgqj9f, poi_y4wds3]
+    strength: 3400
+    commander:
+      title: {zh: 分舰队司令, en: Commander of the South-Western Flotilla}
+      name: {zh: 卡塔琳娜·帕卢达, en: Katarina Paluda}
+    motto: {zh: "西边的海也是联邦的", en: "The western sea is the federation's too"}
+    equipment:
+      zh: 三艘护卫舰、八艘巡逻舰、两艘扫雷舰，卡梅尼西海和布里亚涅海岸两座雷达站，以及布里亚涅海军军械库。
+      en: Three frigates, eight patrol ships and two minehunters, the Kameni West Sea and Briane Coast radar stations and the Briane Naval Armament Depot.
+    notes:
+      zh: "西南分舰队以布里亚涅海军基地为母港，负责西南海域、卡梅尼群岛周围和通往拉诺瓦的航线，海军陆战营的登陆演练也由它提供舰船。卡梅尼西海雷达站建在大卡梅尼岛的山顶上，群岛人常说没有他们的岛海军就看不见西边的海，分舰队司令每年要去群岛首席执政官那里拜会一次。分舰队的两艘巡逻舰轮流南下，参加对南塔拉什殖民地的封锁。布里亚涅港有中国企业参与扩建，分舰队的码头与集装箱码头只隔着一道铁丝网。"
+      en: "The South-Western Flotilla's home port is the Briane Naval Base; it covers the south-western sea, the waters round the Kameni Isles and the routes to Ranova, and provides the ships for the marine battalion's landing drills. The Kameni West Sea radar station stands on a peak of Great Kameni, and the islanders like to say that without their islands the Navy could not see the western sea; the flotilla commander calls on the islands' Chief Executive once a year. Two of its patrol ships take turns going south to join the blockade of the South Talash colony. Briane harbour was enlarged with Chinese firms, and the flotilla's quays are separated from the container terminal only by a wire fence."
+
+  # ---- Marines ----
+  - id: mil_msj1sp
+    state: div_mxk885
+    parent: mil_j7w1rs
+    type: service
+    names: {zh: 联邦国防军海军陆战队, en: Federal Marines}
+    aliases: {zh: [瓦尼亚海军陆战队], en: [Vanian Marines]}
+    founded: "1979"
+    hq: poi_jps90j
+    strength: 2600
+    commander:
+      title: {zh: 海军陆战队司令, en: Commandant of the Marines}
+      name: {zh: 博格丹·斯卡拉, en: Bogdan Skala}
+    motto: {zh: "从海上来，守在岸上", en: "From the sea, and holding the shore"}
+    uniform:
+      zh: 深蓝色常服配墨绿色贝雷帽，帽徽是锚和交叉步枪；野战时穿蓝灰色海岸迷彩，左臂一枚白色海鸥臂章。
+      en: A dark blue service uniform with a dark green beret whose badge is an anchor over crossed rifles; in the field, blue-grey coastal camouflage with a white gull patch on the left sleeve.
+      prompt: "a dark blue service uniform with a dark green beret bearing an anchor and crossed rifles badge, a ribbon bar, a rocky coastline and landing craft behind"
+    equipment:
+      zh: 两栖装甲车约四十辆、登陆艇十二艘、岸基反舰导弹连和斯特拉日岛的海岸炮台。
+      en: About 40 amphibious armoured vehicles, twelve landing craft, a shore-based anti-ship missile battery and the coastal batteries on Strazh Island.
+    notes:
+      zh: "海军陆战队是联邦国防军最小的军种，1979 年从海军的岸防部队里独立出来，只有两个营和一个支援大队，军官用陆军军衔，舰船和后勤由海军提供。第 1 海军陆战营驻布里亚涅，是联邦唯一能从海上登陆的部队；斯特拉日海防营守着斯特拉日岛的炮台和海岸阵地。陆战队的选拔在全军最严，义务兵不能报名，只收签了合同的志愿兵。夏天两个营都要帮海岸警卫队在海滩上救人，这一条写在陆战队的年度训练大纲里。"
+      en: "The Marines are the smallest service of the Federal Armed Forces, split off from the Navy's coastal troops in 1979, with just two battalions and a support group; their officers hold army ranks and the Navy provides their ships and supplies. The 1st Marine Battalion at Briane is the only federal unit that can land from the sea; the Strazh Coastal Defence Battalion mans the batteries and shore positions of Strazh Island. Selection is the hardest in the forces: conscripts may not apply, only volunteers on contract. In summer both battalions help the Coast Guard with rescues on the beaches, a duty written into the Marines' yearly training plan."
+
+  - id: mil_3danyb
+    state: div_mxk885
+    parent: mil_msj1sp
+    type: other
+    names: {zh: 第 1 海军陆战营, en: 1st Marine Battalion}
+    aliases: {zh: [西南分舰队海军陆战营, 联邦海军陆战队第 1 营], en: [Marine Battalion of the South-Western Flotilla]}
+    founded: "1979"
+    hq: poi_jps90j
+    garrisons: [poi_jps90j, poi_bdsvtn]
+    strength: 900
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 尤里·科瓦奇, en: Yuri Kovach}
+    motto: {zh: "湿脚上岸", en: "Ashore with wet feet"}
+    equipment:
+      zh: 三个陆战连、一个两栖装甲车连和一个侦察潜水排，登陆艇由西南分舰队提供。
+      en: Three marine companies, an amphibious armoured vehicle company and a reconnaissance diver platoon, with landing craft from the South-Western Flotilla.
+    notes:
+      zh: "第 1 海军陆战营驻布里亚涅城外山坡上的营地，平时在海湾里练登陆，射击场就在海军基地西南的海边荒坡上。它名义上属西南分舰队，所以常被叫作「西南分舰队海军陆战营」。营里每年派一个排去卡梅尼群岛的小岛上做两周的岛屿防御演练，群岛的渔民管他们叫「湿脚的」。"
+      en: "The 1st Marine Battalion lives in a camp on the hillside outside Briane and practises landings in the bay; its range is on the waste ground by the sea south-west of the naval base. It nominally belongs to the South-Western Flotilla and so is often called 'the South-Western Flotilla's marine battalion'. Every year it sends a platoon for two weeks of island-defence drills on a small island of the Kameni group, where the fishermen call them 'the wet feet'."
+
+  - id: mil_dkk3wm
+    state: div_mxk885
+    parent: mil_msj1sp
+    type: other
+    names: {zh: 斯特拉日海防营, en: Strazh Coastal Defence Battalion}
+    aliases: {zh: [联邦海军陆战队斯特拉日海防营], en: [Strazh Coastal Defence Battalion of the Marines]}
+    founded: "1979"
+    hq: poi_hyggyt
+    garrisons: [poi_hyggyt]
+    strength: 750
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 伊娃·格拉达茨, en: Iva Gradats}
+    motto: {zh: "炮台还在", en: "The batteries still stand"}
+    equipment:
+      zh: 岸基反舰导弹连、两个海岸炮兵连（其中一处仍用王国时代的炮台改装）和一个陆战连。
+      en: A shore-based anti-ship missile battery, two coastal artillery batteries (one in a converted kingdom-era fort) and a marine company.
+    notes:
+      zh: "斯特拉日海防营守着岛上的炮台、岸基反舰导弹阵地和海岸阵地，营地建在城外的草坡上，几乎没有树挡风。每年海鸟繁殖季的三个月里，海防营停止实弹射击，让海鸟在悬崖上筑巢，这一条是 2032 年斯特拉日岛省议会和海军谈下来的。营里的兵大多是岛民子弟，退伍后不少人进了近海舰队的船厂。"
+      en: "The Strazh Coastal Defence Battalion mans the island's batteries, the shore-based anti-ship missile site and the coastal positions, from a camp on the grassy slopes outside town with hardly a tree to break the wind. For the three months of the seabird breeding season it stops live firing so the birds can nest on the cliffs, an arrangement the Strazh Island provincial assembly agreed with the Navy in 2032. Most of its soldiers are islanders' children, and many go on to the Coastal Fleet's dockyard when their service ends."
+
+  # ---- Air Force ----
+  - id: mil_b5mv19
+    state: div_mxk885
+    parent: mil_j7w1rs
+    type: service
+    names: {zh: 联邦国防军空军, en: Federal Air Force, art-x-vanian: "Savezno ratno zrakoplovstvo"}
+    aliases: {zh: [瓦尼亚联邦空军, 瓦尼亚空军], en: [Vanian Federal Air Force, Vanian Air Force]}
+    founded: "1971"
+    hq: div_y0425r
+    strength: 15000
+    commander:
+      title: {zh: 空军总监, en: Inspector of the Air Force}
+      name: {zh: 叶夫亨·拉斯托奇卡, en: Yevhen Lastochka}
+    motto: {zh: "几分钟就到", en: "There in minutes"}
+    uniform:
+      zh: 蓝灰色空军常服，胸前飞行徽章，船形帽或大檐帽，帽徽是一只展翅的燕子和十四颗星；飞行员平时穿橄榄色飞行服。
+      en: A blue-grey air force service uniform with wings on the chest and a side cap or peaked cap whose badge is a swallow in flight with fourteen stars; aircrew usually wear olive flying suits.
+      prompt: "a blue-grey air force officer's uniform with pilot's wings on the chest, a peaked cap with a swallow badge, a row of ribbon bars, an airfield with fighter jets behind"
+    equipment:
+      zh: 第一战斗机联队三个中队的多用途战斗机约四十架，第一运输联队的中型运输机十架和直升机二十四架，专机中队，远程雷达网和防空导弹营，两个无人机侦察中队。
+      en: About forty multirole fighters in the three squadrons of the 1st Fighter Wing, ten medium transports and 24 helicopters in the 1st Transport Wing, the VIP squadron, a long-range radar network with air-defence missile battalions, and two drone reconnaissance squadrons.
+    notes:
+      zh: "空军负责全国的空中警戒、防空和空运，空军总监在首都办公。它的战斗机集中在德雷日察空军基地，两架战斗机日夜待命，几分钟内就能飞到首都上空；运输联队驻维塞尔纳，冬天大雪封山时给高原和阿尔沙韦提的村子空投物资。托尔卡和下谷的两个无人机侦察中队近二十年来出动的架次比战斗机多十倍，人权专员的报告里也反复提到它们。空军不对布拉什科上空执行任务，停火协议规定双方的军机都不得飞越停火线。"
+      en: "The Air Force keeps watch over the country's skies and is responsible for air defence and airlift; the Inspector of the Air Force works in the capital. Its fighters are concentrated at Drezhitsa Air Base, where two aircraft are on alert day and night and can be over the capital in minutes; the transport wing at Veselna drops supplies to the highlands and the Arshaveti villages when snow closes the roads. Over the last twenty years the two drone reconnaissance squadrons in Torka and the Lower Valley have flown ten times as many sorties as the fighters, and the Human Rights Commissioner's reports mention them again and again. The Air Force does not fly over Brashko: the ceasefire forbids either side's military aircraft to cross the line."
+
+  - id: mil_wdy7sh
+    state: div_mxk885
+    parent: mil_b5mv19
+    type: other
+    names: {zh: 空军第一战斗机联队, en: 1st Fighter Wing}
+    aliases: {zh: [联邦空军第一战斗机联队], en: [1st Fighter Wing of the Federal Air Force]}
+    founded: "1972"
+    hq: poi_ftpgbh
+    garrisons: [poi_ftpgbh, poi_aydfvx, poi_k6qfc2]
+    strength: 2600
+    commander:
+      title: {zh: 联队长, en: Wing Commander}
+      name: {zh: 马特伊·索科尔, en: Matey Sokol}
+    motto: {zh: "首都上空没有空白", en: "No gap over the capital"}
+    equipment:
+      zh: 三个战斗机中队约四十架多用途战斗机、一个教练机中队、德雷日察空军靶场和弹药库。
+      en: About forty multirole fighters in three fighter squadrons, a trainer squadron, the Drezhitsa air weapons range and munitions store.
+    notes:
+      zh: "第一战斗机联队驻德雷日察空军基地，负责首都和东北平原的空中警戒，全联队三个中队轮流值班。基地以西的空军靶场是一片荒草坡，上面散着报废的坦克和卡车，飞行员在这里练对地射击。2035 年布拉什科冲突期间，联队奉命不得越过停火线，联队里至今有人认为那是联邦打不赢的原因，也有人认为那是联邦没有打得更糟的原因。"
+      en: "The 1st Fighter Wing at Drezhitsa Air Base keeps air watch over the capital and the north-eastern plain, its three squadrons taking turns on alert. West of the base the air weapons range is a slope of rough grass strewn with scrapped tanks and lorries, where pilots practise ground attack. In the Brashko Conflict of 2035 the wing was ordered not to cross the ceasefire line; some in the wing still think that is why the federation could not win, and others think it is why things did not go worse."
+
+  - id: mil_rr6fpa
+    state: div_mxk885
+    parent: mil_b5mv19
+    type: other
+    names: {zh: 空军第一运输联队, en: 1st Transport Wing}
+    aliases: {zh: [联邦空军第一运输联队, 空军运输联队], en: [1st Transport Wing of the Federal Air Force]}
+    founded: "1974"
+    hq: poi_fx0ehh
+    garrisons: [poi_fx0ehh, poi_n9a64b]
+    strength: 1900
+    commander:
+      title: {zh: 联队长, en: Wing Commander}
+      name: {zh: 奥莉娅·克里拉, en: Olya Krila}
+    motto: {zh: "雪再大也送到", en: "Delivered whatever the snow"}
+    equipment:
+      zh: 十架中型运输机、二十四架运输和医疗直升机，专机中队的公务机和斯韦滕联邦政府直升机场的直升机分队。
+      en: Ten medium transport aircraft, 24 transport and medical helicopters, the VIP squadron's executive jets and the helicopter flight at the Sveten Federal Government Heliport.
+    notes:
+      zh: "第一运输联队驻维塞尔纳空军运输基地，把部队和物资送往托尔卡、下谷和斯特拉日岛，从托尔卡山区和布拉什科停火线转运重伤员也是它的任务。冬天大雪封山时，联队给戈尔纳瓦高原和阿尔沙韦提的山村空投面粉和药品，山民管它的运输机叫「白鸟」。专机中队也归本联队，负责联邦总统、总理和部长们的出行。"
+      en: "The 1st Transport Wing at Veselna Air Transport Base carries troops and supplies to Torka, the Lower Valley and Strazh Island, and flies the badly wounded out of the Torka mountains and off the Brashko ceasefire line. When snow closes the roads in winter it drops flour and medicine to the villages of the Gornava Highlands and Arshaveti, whose people call its transports 'the white birds'. The VIP squadron, which flies the Federal President, the Chancellor and ministers, also belongs to the wing."
+
+  - id: mil_qg5r31
+    state: div_mxk885
+    parent: mil_b5mv19
+    type: air_command
+    names: {zh: 空军防空和雷达司令部, en: Air Defence and Radar Command}
+    aliases: {zh: [联邦空军防空和雷达司令部], en: [Air Defence and Radar Command of the Federal Air Force]}
+    founded: "1986"
+    hq: poi_3nryj1
+    garrisons: [poi_3nryj1, poi_5grs8c]
+    strength: 2400
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 博日达尔·斯维特利, en: Bozhidar Svetly}
+    motto: {zh: "看见，才能拦住", en: "Only what we see can be stopped"}
+    equipment:
+      zh: 五座远程雷达站（第三雷达营驻斯特拉日山顶），三个防空导弹营（第七防空导弹营驻斯特拉日），全国防空指挥网。
+      en: Five long-range radar stations (the 3rd Radar Battalion on the summit at Strazh), three air-defence missile battalions (the 7th at Strazh) and the national air-defence command network.
+    notes:
+      zh: "防空和雷达司令部管全国的远程雷达和防空导弹，司令部设在斯特拉日山顶雷达站旁，因为东北远海是瓦尼亚唯一没有邻国挡着的方向。第七防空导弹营保护港湾里的近海舰队和岛上的机场，由空军和海军共同指挥，雷达数据同时送给近海舰队司令部。2040 年司令部与塞韦尔纳空军签了雷达数据交换协定，两国的雷达屏幕上从此能看到对方的北方航道。"
+      en: "The Air Defence and Radar Command runs the country's long-range radars and air-defence missiles from beside the Strazh summit radar station, since the far north-eastern sea is the one direction in which Vania has no neighbour in the way. The 7th Air Defence Missile Battalion protects the Coastal Fleet in the harbour and the island's airfield, under joint Air Force and Navy command, and its radar picture goes to Coastal Fleet headquarters as well. In 2040 the command signed a radar data exchange with the Severnan Air Force, and since then each country's screens have shown the other's northern sea lanes."
+
+  - id: mil_za436r
+    state: div_mxk885
+    parent: mil_b5mv19
+    type: other
+    names: {zh: 空军无人机侦察大队, en: Drone Reconnaissance Group}
+    aliases: {zh: [联邦空军无人机侦察大队], en: [Drone Reconnaissance Group of the Federal Air Force]}
+    founded: "2031"
+    hq: poi_h3m9ak
+    garrisons: [poi_h3m9ak, poi_dj6f3g]
+    strength: 900
+    commander:
+      title: {zh: 大队长, en: Group Commander}
+      name: {zh: 塞尔玛·阿利奇, en: Selma Alich}
+    motto: {zh: "日夜都在山上", en: "Over the mountains day and night"}
+    equipment:
+      zh: 第三无人机侦察中队（托尔卡）和第四无人机侦察中队（尼日多尔）的中空长航时侦察无人机约三十架，地面控制站和图像判读中心。
+      en: About thirty medium-altitude long-endurance reconnaissance drones in the 3rd (Torka) and 4th (Nizhdol) Drone Reconnaissance Squadrons, with ground control stations and an imagery centre.
+    notes:
+      zh: "无人机侦察大队在托尔卡叛乱爆发后的 2031 年组建，第三中队驻托尔卡无人机基地，日夜盯着游击队控制的森林和通往特里瓦莱的山路，第四中队驻尼日多尔，沿下谷停火线来回飞行。大队的无人机只侦察不挂弹，这是联邦议院 2033 年表决定下的规矩，统一阵线每年都提案取消，至今没有通过。大队的图像判读员要在报告里写明每一张照片能证明什么、不能证明什么，这一条是联邦总检察院调查村庄被焚事件后加上的。"
+      en: "The Drone Reconnaissance Group was formed in 2031, a year after the Torka Insurgency broke out. Its 3rd Squadron at Torka Drone Base watches the guerrilla-held forests and the mountain tracks to Trivale day and night, and its 4th Squadron at Nizhdol flies up and down the Lower Valley ceasefire line. Its drones only watch and carry no weapons, a rule set by a vote of the Federal Assembly in 2033 that the Unity Front moves to repeal every year without success. Its imagery analysts must state in every report what each picture can and cannot prove, a rule added after the Federal Prosecutor's investigation of the village burnings."
+
+  # ---- Joint and support commands ----
+  - id: mil_wwf4vs
+    state: div_mxk885
+    parent: mil_j7w1rs
+    type: special
+    names: {zh: 联邦国防军特种作战司令部, en: Federal Special Operations Command}
+    aliases: {zh: [瓦尼亚特种作战司令部], en: [Special Operations Command of the Federal Armed Forces]}
+    founded: "1998"
+    hq: div_g5sta5
+    strength: 1800
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 列瓦尼·奇哈伊泽, en: Levani Chkhaidze}
+    motto: {zh: "不留名字", en: "We leave no names"}
+    uniform:
+      zh: 灰绿色常服配栗色贝雷帽，帽徽是一把直立的短剑穿过十四颗星；野战时穿山地迷彩，不佩部队标志。
+      en: The grey-green service uniform with a maroon beret whose badge is an upright dagger through fourteen stars; in the field, mountain camouflage with no unit insignia.
+      prompt: "a grey-green service uniform with a maroon beret bearing an upright dagger badge, one row of ribbon bars, a dark forested mountainside behind"
+    equipment:
+      zh: 两个特种作战营、一个山地侦察营和一个特种直升机中队，配夜视器材、轻型车辆和小型无人机。
+      en: Two special operations battalions, a mountain reconnaissance battalion and a special operations helicopter squadron, with night-vision kit, light vehicles and small drones.
+    notes:
+      zh: "特种作战司令部 1998 年组建，直属总参谋长，驻斯特雷利诺，兵员从陆军和海军陆战队的志愿兵中选拔。托尔卡叛乱以来它的山地侦察营常年在托尔卡山林里活动，具体行动不公开，只在联邦议院国防委员会的闭门会议上报告。2037 年联邦议院通过修正案，规定特种部队在国内的每一次行动都须事后向人权专员公署报备，司令部为此专设了一名法律官。"
+      en: "The Special Operations Command was formed in 1998, answers directly to the Chief of the General Staff and is based at Strelino; its soldiers are picked from volunteers in the Army and the Marines. Since the Torka Insurgency began its mountain reconnaissance battalion has worked in the Torka forests year round; its operations are not made public and are reported only to closed sessions of the Federal Assembly's defence committee. In 2037 the Assembly passed an amendment requiring every domestic special forces operation to be reported afterwards to the Office of the Human Rights Commissioner, and the command took on a legal officer for the purpose."
+
+  - id: mil_ev4pke
+    state: div_mxk885
+    parent: mil_j7w1rs
+    type: command
+    names: {zh: 联邦国防军后勤司令部, en: Logistics Command of the Federal Armed Forces}
+    aliases: {zh: [国防军后勤司令部], en: [Federal Armed Forces Logistics Command]}
+    founded: "1971"
+    hq: poi_0z40nf
+    garrisons: [poi_0z40nf]
+    strength: 7000
+    commander:
+      title: {zh: 后勤司令, en: Commander of the Logistics Command}
+      name: {zh: 达尼耶拉·克拉马尔, en: Daniela Kramar}
+    motto: {zh: "前面要什么，后面就有什么", en: "What the front needs, the rear has"}
+    equipment:
+      zh: 维塞尔纳中央军械库、三个地区补给大队、两个铁路运输营、一个军用油料营和全军的维修工厂。
+      en: The Veselna Central Arsenal, three regional supply groups, two railway transport battalions, a fuel battalion and the forces' repair workshops.
+    notes:
+      zh: "后勤司令部管全军的军械、弹药、油料和铁路运输，司令部设在维塞尔纳中央军械库，那里是联邦最大的弹药库，覆土的库房藏在铁路支线尽头的土堤后面。托尔卡的补给全靠一条时常被游击队截断的公路，司令部为此专设了车队护送营。司令部与利斯特万汽车公司和布里亚涅船厂签着长期维修合同，2044 年联邦审计院的报告批评其中两份合同价格过高，司令部重新招标后省下了一成。"
+      en: "The Logistics Command runs the forces' arms, ammunition, fuel and rail transport from the Veselna Central Arsenal, the federation's largest ammunition store, its earth-covered magazines hidden behind embankments at the end of a railway spur. Supplies for Torka depend on a single road the guerrillas often cut, so the command keeps a convoy escort battalion for it. It holds long-term repair contracts with the Listvan Motor Company and the Briane yard; in 2044 the Federal Court of Audit found two of them overpriced, and re-tendering saved a tenth."
+
+  - id: mil_ffz9eg
+    state: div_mxk885
+    parent: mil_j7w1rs
+    type: command
+    names: {zh: 托尔卡联合作战指挥部, en: Torka Joint Operations Command}
+    aliases: {zh: [托尔卡反叛乱作战指挥部, 联邦国防军托尔卡联合作战指挥部], en: [Torka Counter-Insurgency Operations Command]}
+    founded: "2039.04"
+    hq: poi_b68pgy
+    zone: [div_5ztd7v]
+    colour: "#A65D4E"
+    garrisons: [poi_yemq23, poi_c61fyq, poi_mbr56z, poi_h9zc2h, poi_6bqha7, poi_7kr20j, poi_cjbwm8, poi_xc0ps4, poi_8xa6c9, poi_3tsftk, poi_d3x2k7]
+    strength: 4800
+    commander:
+      title: {zh: 联合作战指挥官, en: Joint Operations Commander}
+      name: {zh: 斯捷潘·乌戈列克, en: Stepan Ugolek}
+    offices:
+      - title: {zh: 军法顾问, en: Legal Adviser}
+        name: {zh: 雅娜·斯特罗加, en: Yana Stroga}
+    motto: {zh: "守住公路，守住城镇", en: "Hold the roads, hold the towns"}
+    equipment:
+      zh: 第 7 山地步兵旅全旅（三个山地步兵营、宪兵连和后勤营）、轮派来的一个营、一个工兵连、车队护送营，空中由托尔卡无人机基地的第三无人机侦察中队支援。
+      en: The whole 7th Mountain Infantry Brigade (three mountain infantry battalions, a military police company and a logistics battalion), one battalion on rotation, an engineer company and the convoy escort battalion, with air support from the 3rd Drone Reconnaissance Squadron at Torka Drone Base.
+    notes:
+      zh: "托尔卡联合作战指挥部 2039 年成立，接替第 2 山地步兵师师部统管托尔卡自治区的平叛作战，指挥部是托尔卡驻军营地后面的一座加固地下掩体。它的主力是第 3 山地步兵师借来的第 7 山地步兵旅：旅部和两个营驻托尔卡城北，第三营驻杜赫瓦，守着城镇、公路和通往特里瓦莱的几道山口，执行戒严和夜间宵禁。游击队控制着大部分高山和森林，指挥部的命令是「守住公路和城镇，不进森林」，这一条从联邦特派专员[[per_25rfc7]]到统一阵线都有人不满意。托尔卡羁押中心由旅宪兵连管理，指挥部设军法顾问一名，羁押超过三十天的每一个人都要经她签字移交联邦法院。"
+      en: "The Torka Joint Operations Command was set up in 2039 to take over the counter-insurgency in the Torka Autonomous Region from the headquarters of the 2nd Mountain Infantry Division, and works from a hardened bunker behind the Torka Garrison. Its main force is the 7th Mountain Infantry Brigade, lent by the 3rd Mountain Infantry Division: brigade headquarters and two battalions north of Torka town and the 3rd Battalion at Dukhva, holding the towns, the roads and the passes to Trivale and enforcing martial law and the night curfew. The guerrillas hold most of the high mountains and forests, and the command's standing order, 'hold the roads and towns; do not go into the forest', satisfies nobody from the Federal Commissioner [[per_25rfc7]] to the Unity Front. The Torka Detention Centre is run by the brigade's military police company, and the command's legal adviser must sign off every detainee held beyond thirty days for transfer to the federal courts."
+
+  - id: mil_3d2j0p
+    state: div_mxk885
+    parent: mil_j7w1rs
+    type: command
+    names: {zh: 下谷驻军司令部, en: Lower Valley Garrison Command}
+    aliases: {zh: [下谷占领区驻军司令部, 下谷驻军作战中心], en: [Lower Valley Occupied Zone Garrison Command, Lower Valley Garrison]}
+    founded: "2020.11"
+    hq: bld_18fcax
+    zone: [div_sajfdg]
+    colour: "#B07A3A"
+    garrisons: [poi_v5s8x0, poi_c8y535, poi_jbwt2s, poi_ph8rpw, poi_mh0cdw, poi_6w9bn8]
+    strength: 3800
+    commander:
+      title: {zh: 下谷驻军司令（由军政长官兼任）, en: Commander of the Lower Valley Garrison (held by the Military Administrator)}
+      name: {zh: 维托米尔·日特尼亚克, en: Vitomir Zhitnyak}
+    offices:
+      - title: {zh: 驻军司令部参谋长, en: Chief of Staff of the Garrison Command}
+        name: {zh: 普里莫日·格拉博维茨, en: Primozh Grabovets}
+    motto: {zh: "停火线不是边界", en: "A ceasefire line is not a border"}
+    honours:
+      - {zh: "谷地战争服役章旗带（2021，首批进驻下谷的各营）", en: "Valley War Service Medal streamer (2021; the battalions that first garrisoned the Lower Valley)"}
+    equipment:
+      zh: 从第 1 步兵师和其他师轮换来的两个机械化步兵营、普雷韦斯的一个步兵连、一个工兵连和一个直升机分队，第四无人机侦察中队在尼日多尔提供空中侦察。
+      en: Two mechanised infantry battalions rotated from the 1st Infantry Division and other divisions, an infantry company at Preves, an engineer company and a helicopter flight, with the 4th Drone Reconnaissance Squadron at Nizhdol for air reconnaissance.
+    notes:
+      zh: "下谷驻军司令部 2020 年 11 月谷地战争停火时成立，指挥驻在河谷里的联邦部队，并在作战上统一调度下谷军政署警备部队。按 2020 年的停火安排，军政长官兼任驻军司令，现任是[[per_hgcdyt]]，他当年就是率营第一个进入下谷的营长。驻军守着停火线、主要公路和战后迁来的移民定居点，塞韦尔纳牵头的国际观察团的车辆常在停火线巡逻基地加油。驻军的营每六个月轮换一次，三十年来没有一个营在河谷里待满一年，这是总参谋部有意的安排。"
+      en: "The Lower Valley Garrison Command was set up at the Valley War ceasefire in November 2020 to command the federal troops in the valley, and in operations it also directs the Lower Valley Administration Garrison. Under the 2020 ceasefire arrangements the Military Administrator is also garrison commander; the present one, [[per_hgcdyt]], was the battalion commander who led the first unit into the valley. The garrison holds the ceasefire line, the main roads and the settlements of the post-war newcomers, and the vehicles of the Severnan-led international observer mission often refuel at its ceasefire line patrol base. Its battalions are rotated every six months, and in thirty years no battalion has spent a full year in the valley, by the General Staff's design."
+
+  - id: mil_vcq275
+    state: div_mxk885
+    parent: mil_j7w1rs
+    type: command
+    names: {zh: 南塔拉什殖民地驻军司令部, en: South Talash Colony Garrison Command}
+    aliases: {zh: [南塔拉什驻军司令部, 南塔拉什驻军], en: [South Talash Garrison]}
+    founded: "1972"
+    hq: bld_xfqccv
+    zone: [div_g113sd]
+    colour: "#8E6C8A"
+    garrisons: [bld_xfqccv, poi_fc2cgt]
+    strength: 1200
+    commander:
+      title: {zh: 驻军司令, en: Garrison Commander}
+      name: {zh: 林季川, en: Lin Jichuan}
+    motto: {zh: "守住港口那条街", en: "Hold the street by the harbour"}
+    equipment:
+      zh: 一个步兵营、一个轮式装甲连、一个巡逻艇分队和总督府警卫连，不配重炮。
+      en: An infantry battalion, a wheeled armoured company, a patrol boat detachment and the Governor's Residence guard company, with no heavy artillery.
+    notes:
+      zh: "南塔拉什殖民地驻军司令部是联邦国防军在殖民地的指挥部，设在佐瓦里城外的丘陵上，负责守卫总督府、官署区和联邦公司的设施，配合海上的封锁。人民委员会成立以后，岛上大部分村庄归委员会和它的民兵管，驻军只守着港口和总督府周围几条街，总督[[per_dvxvvg]]的政令也只在这几条街有效。驻军与人民民兵之间没有正式联络，但双方约定不在总督府检查站前面持枪对峙，这一默契已经维持了十几年。驻军的营每年从本土轮换一次，官兵不准在岛上过夜外出。"
+      en: "The South Talash Colony Garrison Command is the Federal Armed Forces' headquarters in the colony, on the hills outside Zovari; it guards the Governor's Residence, the government quarter and the federal companies' installations and supports the blockade at sea. Since the People's Council was set up most of the island's villages have answered to the council and its militia, and the garrison holds only the harbour and the few streets round the Governor's Residence, the only streets where the orders of the Governor, [[per_dvxvvg]], still run. The garrison and the People's Militia have no formal contact, but they have an understanding that neither side faces the other with weapons in front of the Governor's Residence checkpoint, and it has held for more than ten years. Its battalion is rotated from the mainland every year, and its soldiers may not leave barracks overnight on the island."
+
+  # ---- Federal Border and Coast Guard ----
+  - id: mil_hjvze1
+    state: div_mxk885
+    type: border
+    names: {zh: 联邦边防和海岸警卫队, en: Federal Border and Coast Guard, art-x-vanian: "Savezna granična i obalna straža"}
+    aliases: {zh: [瓦尼亚边防和海岸警卫队, 联邦海岸警卫队], en: [Vanian Border and Coast Guard, Federal Coast Guard]}
+    founded: "1973"
+    hq: div_y0425r
+    strength: 21000
+    commander:
+      title: {zh: 边防和海岸警卫队总监, en: Director of the Federal Border and Coast Guard}
+      name: {zh: 德拉甘·梅日尼克, en: Dragan Mezhnik}
+    offices:
+      - title: {zh: 副总监, en: Deputy Director}
+        name: {zh: 米拉·泽姆尼克, en: Mira Zemnik}
+    motto: {zh: "边界是一条线，也是一扇门", en: "A border is a line, and a door"}
+    honours: []
+    ranks:
+      - {zh: 边防少尉, en: Border Guard Second Lieutenant}
+      - {zh: 边防中尉, en: Border Guard First Lieutenant}
+      - {zh: 边防上尉, en: Border Guard Captain}
+      - {zh: 边防少校, en: Border Guard Major}
+      - {zh: 边防中校, en: Border Guard Lieutenant Colonel}
+      - {zh: 边防上校, en: Border Guard Colonel}
+      - {zh: 边防准将, en: Border Guard Brigadier}
+      - {zh: 边防少将, en: Border Guard Major General}
+    uniform:
+      zh: 深蓝色制服配墨绿色领章，大檐帽上一道墨绿色帽墙，左臂是一只盾形臂章，盾上一座灯塔和十四颗星；海上人员穿深蓝色作训服和橙色救生背心。
+      en: A dark blue uniform with dark green collar patches and a dark green band on the peaked cap, and a shield on the left sleeve bearing a lighthouse and fourteen stars; crews at sea wear dark blue working dress and orange life vests.
+      prompt: "a dark blue border guard officer's uniform with dark green collar patches, a peaked cap with a dark green band, a shield sleeve badge with a lighthouse, a ribbon bar, a harbour with patrol boats behind"
+    equipment:
+      zh: 巡逻艇约六十艘、远海巡逻船八艘、救援船十二艘，东部海岸警卫航空中队的巡逻无人机和搜救直升机，陆路口岸的检查设备和装甲巡逻车。
+      en: About sixty patrol boats, eight offshore patrol vessels and twelve rescue ships, the patrol drones and rescue helicopters of the Eastern Coast Guard Air Squadron, and inspection equipment and armoured patrol cars for the land crossings.
+    notes:
+      zh: "联邦边防和海岸警卫队属联邦内政部，不归国防军指挥，1973 年由各省的边境警察和港口警察合并而成，负责陆路口岸、海岸巡逻、渔业执法和海上搜救。布拉什科停火线和下谷停火线不算边界，由国防军把守，边防和海岸警卫队只管它们以外的边界，这是联邦宪法法院 2036 年的判决定下的。它与海军一起执行对南塔拉什殖民地港口和渔场的封锁，拦截驶往北边塔拉什共和国的船只，岛民和塔拉什都把它当作封锁的执行者。警卫队有自己的军衔，战时可以由联邦政府令划归国防军指挥。"
+      en: "The Federal Border and Coast Guard belongs to the Federal Ministry of the Interior, not the Armed Forces. It was formed in 1973 from the provinces' border and harbour police and is responsible for the land crossings, coastal patrol, fisheries enforcement and search and rescue at sea. The Brashko and Lower Valley ceasefire lines are not borders and are held by the Armed Forces; the Guard deals only with the frontiers beyond them, as the Federal Constitutional Court ruled in 2036. With the Navy it enforces the blockade of the South Talash colony's ports and fishing grounds, stopping boats bound for the Republic of Talash in the north, and the islanders and Talash alike see it as the blockade's enforcer. The Guard has ranks of its own, and in war a government order may place it under the Armed Forces."
+
+  - id: mil_e488p1
+    state: div_mxk885
+    parent: mil_hjvze1
+    type: command
+    names: {zh: 边防和海岸警卫队西部司令部, en: Western Command of the Border and Coast Guard}
+    aliases: {zh: [联邦边防和海岸警卫队西部司令部], en: ["Western Command, Federal Border and Coast Guard"]}
+    founded: "1973"
+    hq: poi_w6naaj
+    zone: [div_0pnwr3, div_wmwqa0]
+    colour: "#2F7F86"
+    garrisons: [poi_w6naaj]
+    strength: 6500
+    commander:
+      title: {zh: 西部司令, en: Commander of the Western Command}
+      name: {zh: 伊万·普里斯坦, en: Ivan Pristan}
+    motto: {zh: "没有一条船在海上被丢下", en: "No boat left alone at sea"}
+    equipment:
+      zh: 巡逻艇约二十五艘、远海巡逻船四艘、救援船五艘，布里亚涅海上搜救协调中心和卡梅尼群岛的三个海岸站。
+      en: About 25 patrol boats, four offshore patrol vessels and five rescue ships, the Briane maritime rescue coordination centre and three coastal stations in the Kameni Isles.
+    notes:
+      zh: "西部司令部设在布里亚涅城西俯瞰海湾入口的山坡上，负责从卡梅尼群岛到布里亚涅海岸的西部海域和港口，营区里有全国最大的海上搜救协调中心。布里亚涅港的游轮和集装箱船越来越多，司令部的大部分工作是港口检查和搜救，而不是边防。卡梅尼群岛的渔民与警卫队的渔业执法常有摩擦，群岛自治政府 2042 年起派一名观察员常驻司令部。"
+      en: "The Western Command stands on the hillside west of Briane overlooking the harbour mouth and covers the western waters and ports from the Kameni Isles to the Briane coast; its compound houses the country's largest maritime rescue coordination centre. With ever more cruise ships and container ships in Briane harbour, most of its work is port inspection and rescue rather than border guarding. Kameni fishermen often clash with its fisheries enforcement, and since 2042 the islands' autonomous government has kept an observer at the command."
+
+  - id: mil_36renz
+    state: div_mxk885
+    parent: mil_hjvze1
+    type: command
+    names: {zh: 边防和海岸警卫队东部司令部, en: Eastern Command of the Border and Coast Guard}
+    aliases: {zh: [边防和海岸警卫队东海岸大队, 联邦边防和海岸警卫队东部司令部], en: [Eastern Coast Group of the Border and Coast Guard]}
+    founded: "1973"
+    hq: poi_7fy002
+    zone: [div_75fr4y]
+    colour: "#3C9A7A"
+    garrisons: [poi_7fy002, poi_2e226w, poi_d3x2k7]
+    strength: 7800
+    commander:
+      title: {zh: 东部司令, en: Commander of the Eastern Command}
+      name: {zh: 内韦娜·奥泽尔, en: Nevena Ozer}
+    motto: {zh: "停火线以外，都是我们的", en: "Everything beyond the ceasefire line is ours"}
+    equipment:
+      zh: 巡逻艇十几艘、救援船一艘，东部海岸警卫航空中队的巡逻无人机和搜救直升机，以及托尔卡南山口等陆路口岸的检查站。
+      en: More than a dozen patrol boats and a rescue ship, the patrol drones and rescue helicopters of the Eastern Coast Guard Air Squadron, and the checkpoints at the land crossings, among them the Torka South Pass.
+    notes:
+      zh: "东部司令部以鲁萨尔斯克海岸警卫站为基地，负责东海岸和通往卡斯特里亚、特里瓦莱的陆路口岸，东部海岸警卫航空中队驻鲁萨尔斯克城西的航空站。往南九十多公里就是布拉什科城，警卫队的巡逻艇不得驶近停火线延伸到海上的那条线，巡逻无人机每天沿着它来回飞。托尔卡南山口联邦检查站由警卫队与第 7 山地步兵旅的一个排共同把守，是瓦尼亚通往卡斯特里亚的少数几个陆路口岸之一。"
+      en: "The Eastern Command is based at the Rusalsk Coast Guard Station and covers the east coast and the land crossings to Kastria and Trivale, with the Eastern Coast Guard Air Squadron at the air station west of Rusalsk. Brashko city lies some ninety kilometres to the south; the Guard's patrol boats may not approach the line where the ceasefire runs out to sea, and its drones fly along that line every day. The Torka South Pass Federal Checkpoint, held by the Guard together with a platoon of the 7th Mountain Infantry Brigade, is one of the few land crossings from Vania into Kastria."
+
+  - id: mil_897fmn
+    state: div_mxk885
+    parent: mil_hjvze1
+    type: flotilla
+    names: {zh: 边防和海岸警卫队南塔拉什巡逻大队, en: South Talash Patrol Group of the Border and Coast Guard}
+    aliases: {zh: [佐瓦里巡逻队, 南塔拉什巡逻大队], en: [Zovari Patrol, South Talash Patrol Group]}
+    founded: "2036"
+    hq: poi_ce6e3y
+    garrisons: [poi_ce6e3y, poi_d3zm9j]
+    strength: 1400
+    commander:
+      title: {zh: 大队长, en: Group Commander}
+      name: {zh: 托多尔·马雷克, en: Todor Marek}
+    motto: {zh: "拦下，查清，放行", en: "Stop, check, let pass"}
+    equipment:
+      zh: 巡逻艇十八艘、远海巡逻船两艘，佐瓦里和西瓦图里两个巡逻站。
+      en: Eighteen patrol boats, two offshore patrol vessels and the Zovari and Sivaturi patrol stations.
+    notes:
+      zh: "南塔拉什巡逻大队是执行殖民地封锁的主力，以佐瓦里商港南边的巡逻站为基地，巡逻艇在湾口和外海拦查出海的渔船，拦截驶往北边塔拉什共和国的船只。被封锁的渔船整排停在佐瓦里码头上，总督府的窗户正对着它们。大队的规定是药品、疫苗和渔船上的病人一律放行，这条规定是总督[[per_dvxvvg]]默许、大队长写进值班手册的。海龟产卵的季节，西瓦图里的巡逻艇会绕开沙滩外的浅水区。"
+      en: "The South Talash Patrol Group is the main force enforcing the blockade of the colony. From its station south of Zovari's commercial port its boats stop fishing boats leaving the bay and in the open sea, and turn back vessels bound for the Republic of Talash in the north. The blockaded fishing boats lie in rows along the Zovari quays, in full view of the Governor's Residence windows. The group's rule is that medicines, vaccines and sick fishermen always pass, a rule tolerated by the Governor, [[per_dvxvvg]], and written into the duty handbook by the group commander. In the turtle nesting season the Sivaturi boats keep clear of the shallows off the beaches."
+
+  # ---- Lower Valley Administration Garrison ----
+  - id: mil_7b759m
+    state: div_mxk885
+    type: gendarmerie
+    names: {zh: 下谷军政署警备部队, en: Lower Valley Administration Garrison}
+    aliases: {zh: [下谷警备部队, 军政署警备部队], en: [Lower Valley Garrison Troops]}
+    founded: "2020.12"
+    hq: div_qtm3hz
+    strength: 6400
+    commander:
+      title: {zh: 警备司令, en: Commander of the Garrison Troops}
+      name: {zh: 戈伊科·特尔纳瓦, en: Goyko Trnava}
+    offices:
+      - title: {zh: 警备部队参谋长, en: Chief of Staff of the Garrison Troops}
+        name: {zh: 达尔科·韦德, en: Darko Ved}
+    motto: {zh: "法令到哪里，我们到哪里", en: "Where the ordinances run, so do we"}
+    honours: []
+    uniform:
+      zh: 沙褐色野战服和黑色贝雷帽，左臂一道白色臂章，上写「下谷军政署」；军官穿陆军灰绿色常服，佩黑色领章以示区别。
+      en: Sand-brown field dress with a black beret and a white armband on the left sleeve marked 'Lower Valley Military Administration'; officers wear the army's grey-green service uniform with black collar patches to set them apart.
+      prompt: "a grey-green army service uniform with black collar patches and a black beret, a white armband on the left sleeve, a ribbon bar, a river valley with a checkpoint behind"
+    equipment:
+      zh: 轮式装甲车约六十辆、检查站的车辆扫描设备和证件系统、羁押中心的监控设备，不配重武器。
+      en: About sixty wheeled armoured vehicles, vehicle scanners and the pass-checking system at the checkpoints, and surveillance equipment at the detention centre; no heavy weapons.
+    notes:
+      zh: "下谷军政署警备部队是联邦国防部军政署自己的武装，2020 年 12 月停火后不久组建，负责下谷占领区的检查站、羁押、定居点警备和戒严令的执行，作战时由下谷驻军司令部统一调度。军官从国防军借调，士兵是签合同的志愿兵，不收义务兵，这是联邦议院为了不让十九岁的新兵去管原居民而定的。原居民出入河谷要凭提前申请的通行证，警备部队每年要查验一百多万次；军政长官[[per_hgcdyt]]上任后把审批从两周缩短到三天。人权专员公署和塞韦尔纳牵头的观察团每年各发一份报告，评点它的检查站和羁押中心。"
+      en: "The Lower Valley Administration Garrison is the armed force of the Federal Ministry of Defence's Military Administration, formed in December 2020 soon after the ceasefire. It runs the checkpoints, detention, settlement guard and martial-law enforcement in the Lower Valley Occupied Zone, and in operations comes under the Lower Valley Garrison Command. Its officers are seconded from the Armed Forces and its soldiers are contract volunteers, never conscripts, a rule the Federal Assembly made so that nineteen-year-old recruits would not police the original inhabitants. The original inhabitants need a pass applied for in advance to move in or out of the valley, and the Garrison checks more than a million a year; the Military Administrator, [[per_hgcdyt]], cut the wait for a pass from two weeks to three days. The Human Rights Commissioner's office and the Severnan-led observer mission each publish a yearly report on its checkpoints and detention centre."
+
+  - id: mil_h2tne9
+    state: div_mxk885
+    parent: mil_7b759m
+    type: gendarmerie
+    names: {zh: 下谷检查站警备团, en: Lower Valley Checkpoint Regiment}
+    aliases: {zh: [警备部队检查站团], en: [Checkpoint Regiment of the Lower Valley Garrison]}
+    founded: "2021.03"
+    hq: poi_1ndxxy
+    garrisons: [poi_1ndxxy, poi_ds5skc]
+    strength: 2600
+    commander:
+      title: {zh: 团长, en: Regimental Commander}
+      name: {zh: 博里斯拉夫·扎斯塔瓦, en: Borislav Zastava}
+    motto: {zh: "每一张通行证都看完", en: "Every pass read to the end"}
+    equipment:
+      zh: 三个检查站营，管着尼日多尔南路、普雷韦斯东路等主要公路上「每隔几公里一座」的检查站，配车辆扫描设备和通行证查验终端。
+      en: Three checkpoint battalions running the checkpoints set 'every few kilometres' on the main roads, among them Nizhdol South Road and Preves East Road, with vehicle scanners and pass-reading terminals.
+    notes:
+      zh: "检查站警备团把守下谷各条公路上的检查站，最大的一座是尼日多尔城南通往停火线的南路检查站，团部也设在那里。原居民出入要出示占领区通行证，移民的车辆通常挥手放行，这一差别是人权专员报告里批评最多的一条。普雷韦斯离停火线远，东路检查站的检查也松一些。团里每个检查站都挂着一块牌子，写着查验一张通行证的标准时间：三分钟。"
+      en: "The Checkpoint Regiment holds the checkpoints on the Lower Valley's roads; the largest, the South Road checkpoint on the way from Nizhdol to the ceasefire line, is also its headquarters. Original inhabitants must show their zone passes while settlers' cars are usually waved through, the difference most criticised in the Human Rights Commissioner's reports. Preves lies farther from the line and its East Road checkpoint is more lenient. Every checkpoint of the regiment displays a board with the standard time for checking a pass: three minutes."
+
+  - id: mil_fyhs5x
+    state: div_mxk885
+    parent: mil_7b759m
+    type: gendarmerie
+    names: {zh: 下谷羁押管理营, en: Lower Valley Detention Battalion}
+    aliases: {zh: [警备部队羁押管理营], en: [Detention Battalion of the Lower Valley Garrison]}
+    founded: "2021.03"
+    hq: poi_cfahss
+    garrisons: [poi_cfahss]
+    strength: 700
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 拉达·科瓦利, en: Rada Koval}
+    motto: {zh: "关着的人也有名字", en: "Those held still have names"}
+    equipment:
+      zh: 尼日多尔羁押中心的看守、押解和医疗分队，押解车辆和监控系统。
+      en: The guard, escort and medical detachments of the Nizhdol Detention Centre, with escort vehicles and surveillance systems.
+    notes:
+      zh: "羁押管理营管尼日多尔羁押中心，关押涉嫌参加下谷抵抗阵线的人、违反戒严令和通行规定的原居民，以及等待军事法院审判的人。联邦法院 2038 年裁定羁押超过六十天须经法官复核，营里此后专设了一个文书排，替每一名被羁押者登记案卷。人权专员每年两次不经预约来视察，营长要陪同走完每一间监舍。"
+      en: "The Detention Battalion runs the Nizhdol Detention Centre, holding people suspected of belonging to the Lower Valley Resistance Front, original inhabitants who broke the martial-law and pass rules, and those awaiting military trial. In 2038 the federal courts ruled that detention beyond sixty days needs a judge's review, and the battalion has since kept a records platoon to open a file for every detainee. The Human Rights Commissioner visits unannounced twice a year, and the battalion commander must walk every cell block with the inspectors."
+
+  - id: mil_mrwjty
+    state: div_mxk885
+    parent: mil_7b759m
+    type: gendarmerie
+    names: {zh: 下谷定居点警备营, en: Lower Valley Settlement Guard Battalion}
+    aliases: {zh: [警备部队定居点警备营], en: [Settlement Guard Battalion of the Lower Valley Garrison]}
+    founded: "2024"
+    hq: div_mfg133
+    strength: 1100
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 斯维托扎尔·波利亚克, en: Svetozar Polyak}
+    motto: {zh: "守住定居点，也守住定居点以外", en: "Guarding the settlements, and what lies beyond them"}
+    equipment:
+      zh: 四个警备连、轮式装甲巡逻车和夜间巡逻用的热成像器材。
+      en: Four guard companies, wheeled armoured patrol cars and thermal imagers for night patrols.
+    notes:
+      zh: "定居点警备营 2024 年组建，守卫战后迁来的移民定居点，营部在普雷韦斯，四个连分驻河谷上下游。军政长官[[per_hgcdyt]]严禁定居点自卫队越出定居点巡逻，定居点以外的夜间巡逻因此全由本营负责，统一阵线说这是「让移民手无寸铁」，原居民的长老会则说警备营守的只是移民。营里的规定是巡逻队到原居民村子要先找村长，再进村。"
+      en: "The Settlement Guard Battalion was formed in 2024 to guard the settlements of the post-war newcomers, with its headquarters at Preves and its four companies spread up and down the valley. The Military Administrator, [[per_hgcdyt]], forbids the settlements' self-defence groups to patrol beyond their settlements, so all night patrols outside them fall to the battalion; the Unity Front says this leaves the settlers defenceless, while the original inhabitants' councils of elders say the battalion guards only the settlers. Its rule is that a patrol visiting a village of original inhabitants calls on the headman before it enters."

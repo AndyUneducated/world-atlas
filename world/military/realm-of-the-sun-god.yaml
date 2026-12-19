@@ -1,0 +1,219 @@
+# Armed forces (M229): Realm of the Sun God (div_zybzvt). A temple kingdom's armed arm of 9,000 regulars and 40,000
+# reserves, every man of them trained to arms during his yearly turn of labour service: the Sun Guard (the palace,
+# the temple and the person of the Son of the Sun), the Mountain Army (light infantry, mortars and old anti-aircraft
+# guns in stone forts on the passes, supplied by vilona trains) and a Coast Watch of a few patrol boats. No aircraft,
+# no divisions: the Mountain Army is four Thousands (千人队), of which the Eastern (1st Brigade, East Pass) and the
+# Northern (Sun Gate Pass) are carded. Ranks are the decimal series already on the state's cards (十夫长 … 千夫长,
+# 统帅), worn as sun discs with rays; officers from Captain of a Hundred up are consecrated at the Temple of the Sun
+# and lead their men's dawn rite. Men only, except the Coast Watch's royal-born chief (royal women owe no labour
+# service and are not otherwise in arms). Pomp high.
+forces:
+  - id: mil_nk7q1f
+    state: div_zybzvt
+    type: guard
+    names: {zh: 太阳卫队, en: Sun Guard, art-x-ranova: "Mpiambina ny Masoandro"}
+    aliases: {zh: [太阳之子卫队], en: [Guard of the Son of the Sun]}
+    founded: "2017.12"
+    hq: poi_rpr9rc
+    garrisons: [poi_rpr9rc]
+    strength: 1500
+    commander:
+      title: {zh: 卫队长, en: Captain of the Guard}
+      name: {zh: 埃里佐·拉沃松, en: Herizo Ravoson}
+    offices:
+      - title: {zh: 卫队日祭司, en: Sun Priest of the Guard}
+        name: {zh: 里沃·安德里亚马罗, en: Rivo Andriamaro}
+    motto: {zh: "日不落于宫门", en: "The sun does not set on the palace gate"}
+    titles:
+      - {zh: "太阳之子亲卫（开国君主 2017 年冬至所赐）", en: "Own Guard of the Son of the Sun (granted by the founder at the 2017 winter solstice)"}
+      - {zh: "金墙之盾", en: "Shield of the Golden Wall"}
+    honours:
+      - {zh: "太阳金镜章（集体授予，2033，护卫拉韦洛南德罗二世即位后的第一次冬至取火）", en: "Order of the Golden Mirror (conferred on the Guard, 2033, for guarding Ravelonandro II's first kindling of the solstice fire)"}
+      - {zh: "新火纪念章（集体授予，2033）", en: "Medal of the New Fire (conferred on the Guard, 2033)"}
+      - {zh: "三十次收成纪念章（集体授予，2047）", en: "Medal of the Thirty Harvests (conferred on the Guard, 2047)"}
+      - {zh: "赐织衣满格纹（卫队旗，2040，太阳之子亲手披在卫队旗杆上）", en: "Gift of the Royal Tunic, Full Tocapu (on the Guard's standard, 2040, draped over the staff by the Son of the Sun himself)"}
+    ranks:
+      - {zh: 十夫长, en: Captain of Ten}
+      - {zh: 五十夫长, en: Captain of Fifty}
+      - {zh: 百夫长, en: Captain of a Hundred}
+      - {zh: 五百夫长, en: Captain of Five Hundred}
+      - {zh: 千夫长, en: Captain of a Thousand}
+    uniform:
+      zh: 番红花黄的驼毛长衣，胸前和腰间织着金红两色的方格纹，外披深红斗篷；胸前一面镀金的太阳圆盘，军衔看圆盘四周的光芒（十夫长铜盘一道光，五十夫长铜盘两道光，百夫长银盘四道光，五百夫长银盘八道光，千夫长金盘十二道光）。礼仪时戴金色羽冠和金耳饰，持画着太阳的木盾和长矛；平日站岗穿番红花黄的短衣，系彩色绳结腰带。
+      en: A saffron-yellow vilona-wool tunic woven with gold and red tocapu squares at the chest and waist under a deep red cloak, with a gilt sun disc on the breast whose rays give the rank (one ray on a bronze disc for a Captain of Ten, two for Fifty, four on silver for a Hundred, eight on silver for Five Hundred, twelve on gold for a Thousand). On ceremony a gold plumed headdress and gold ear spools, a wooden shield painted with the sun and a long spear; on daily guard a short saffron tunic and a belt of coloured knotted cords.
+      prompt: "a saffron-yellow woven wool tunic with gold and red geometric tocapu squares, a deep red cloak, a gilt sun disc with rays on the chest, a gold plumed headdress and gold ear spools, holding a long spear, a gold-clad temple wall at dawn behind"
+    equipment:
+      zh: 步枪和冲锋枪、仪仗用的长矛和木盾、一支迎日号角队、几辆巡逻车，另管太阳之子出行时的金轿和随轿驮队。
+      en: Rifles and sub-machine guns, ceremonial spears and wooden shields, a corps of dawn horns, a few patrol vehicles, and the Son of the Sun's golden litter with its pack train on his journeys.
+    notes:
+      zh: "太阳卫队是开国君主 2017 年冬至在日之广场组建的，最初只是守着神庙粮仓的几百名劳役者，如今一千五百人，守卫日宫、太阳神庙和王家大粮仓，太阳之子出行时随轿护卫。卫兵从日裔王族的子弟和四方总督每年从服劳役的青年中挑选的人里招募，入队时在神庙金墙前向第一缕阳光宣誓。每天清晨卫队的号角与神庙的迎日礼同时吹响，冬至取火时卫队在日之广场围成内外两圈，卫队长守东门。卫队日祭司由太阳神庙委派，保管卫队旗上那面小金镜，每年冬至用它从新火里引火点燃营中的灶。"
+      en: "The Sun Guard was raised by the founder in the Square of the Sun at the 2017 winter solstice, at first a few hundred men on labour service guarding the temple granaries; today it is 1,500 strong and guards the Palace of the Sun, the Temple of the Sun and the Great Royal Granary, and escorts the Son of the Sun's litter on his journeys. Its men come from the sons of the Sunborn lineage and from young men picked each year by the four governors from those on labour service, and on joining they swear before the temple's golden wall at the first ray of the sun. Every morning the Guard's horns sound together with the temple's greeting of the sun, and at the solstice kindling the Guard stands in two rings around the Square of the Sun, its captain at the east gate. The Guard's sun priest, sent by the Temple of the Sun, keeps the small gold mirror on the Guard's standard and with it each solstice carries the new fire to the barracks hearths."
+
+  - id: mil_rjx61a
+    state: div_zybzvt
+    parent: mil_nk7q1f
+    type: guard
+    names: {zh: 日宫宫门卫队, en: Sun Palace Gate Guard}
+    aliases: {zh: [太阳卫队日宫宫门卫队], en: [Gate Guard of the Sun Palace]}
+    founded: "2018.06"
+    hq: poi_rpr9rc
+    garrisons: [poi_rpr9rc]
+    strength: 500
+    commander:
+      title: {zh: 宫门卫队长, en: Captain of the Gate}
+      name: {zh: 拉多·安德里安贾卡, en: Rado Andrianjaka}
+    motto: {zh: "宫门向东而开", en: "The gate opens to the east"}
+    titles:
+      - {zh: "第一道光的守门人", en: "Keepers of the Door of the First Ray"}
+    honours:
+      - {zh: "金雀花勋章（集体授予，2038，二十年守门无失）", en: "Order of the Broom Flower (conferred on the Gate Guard, 2038, for twenty years at the gate without a lapse)"}
+      - {zh: "新火纪念章（集体授予，2033）", en: "Medal of the New Fire (conferred on the Gate Guard, 2033)"}
+    uniform:
+      zh: 太阳卫队的番红花黄长衣改为满格纹，头戴一顶镀金铜盔，盔顶铸成放射光芒的太阳；持长矛和金边木盾，盾心是一面打磨的铜镜。
+      en: The Sun Guard's saffron tunic woven in full tocapu, with a gilt bronze helmet whose crown is cast as a rayed sun; a long spear and a gold-rimmed wooden shield with a polished bronze mirror at its boss.
+      prompt: "a saffron-yellow tunic woven all over with gold and red tocapu squares, a gilt bronze helmet crowned with a rayed sun, a gold-rimmed wooden shield with a bronze mirror boss and a long spear, the east gate of a stone palace at sunrise behind"
+    equipment:
+      zh: 五个百人队的轻武器和仪仗礼器，宫门两座岗楼，一面用来把晨光反射进日宫正殿的大铜镜。
+      en: Small arms and ceremonial arms for five Hundreds, the two watchtowers of the gate, and the great bronze mirror that throws the morning light into the main hall of the Sun Palace.
+    notes:
+      zh: "日宫宫门卫队是太阳卫队里最老的一支，守着日宫朝东的正门，五个百人队昼夜轮班。每天日出时，值班的十夫长转动宫门上的大铜镜，把第一缕阳光照进正殿，太阳之子在光里接受朝拜，这道光照不进去被看作凶兆。按惯例王族子弟入卫队都要先在宫门当十夫长，王储[[per_jxzwm6]]和卫队长[[per_w3a5sa]]都从这里起步。宫门卫队长由太阳之子亲自任命，冬至夜守着日宫，不随卫队去日之广场。"
+      en: "The Sun Palace Gate Guard is the oldest company of the Sun Guard, holding the palace's main east gate with five Hundreds on watch day and night. At each sunrise the Captain of Ten on duty turns the great bronze mirror over the gate to throw the first ray of the sun into the main hall, where the Son of the Sun receives homage in its light; a morning when the light fails to enter is taken as an ill omen. By custom sons of the lineage who join the Guard begin as Captains of Ten at the gate, and both the heir, [[per_jxzwm6]], and the Captain of the Guard, [[per_w3a5sa]], started here. The Captain of the Gate is appointed by the Son of the Sun in person and on the solstice night stays with the palace instead of going with the Guard to the Square of the Sun."
+
+  - id: mil_jgk5a9
+    state: div_zybzvt
+    type: armed_forces
+    names: {zh: 山地军, en: Mountain Army, art-x-ranova: "Tafika an-Tendrombohitra"}
+    aliases: {zh: [太阳神国度山地军, 山地军统帅部], en: [Mountain Army of the Realm of the Sun God, Mountain Army Command]}
+    founded: "2017.11"
+    hq: poi_m7h7cj
+    garrisons: [poi_m7h7cj, poi_gj4ep6, poi_5y9c9j]
+    strength: 7200
+    commander:
+      title: {zh: 统帅, en: Commander}
+      name: {zh: 兰托·拉索洛, en: Lanto Rasolo}
+    offices:
+      - title: {zh: 副统帅, en: Deputy Commander}
+        name: {zh: 马米索阿·拉托沃尼里纳, en: Mamisoa Ratovonirina}
+      - title: {zh: 统帅部日祭司, en: Sun Priest of the Command}
+        name: {zh: 菲迪·拉科托阿里索阿, en: Fidy Rakotoarisoa}
+    motto: {zh: "光照到的地方，我们守着", en: "Where the light falls, we keep watch"}
+    titles:
+      - {zh: "金日山的石墙（开国君主赐名）", en: "The Stone Wall of the Golden Sun Range (named by the founder)"}
+    honours:
+      - {zh: "星锤勋章金锤（集体授予，2022，星锤勋章设立时首批授予）", en: "Order of the Star Mace, Gold Mace (conferred on the Army, 2022, among the first awards of the order)"}
+      - {zh: "十六河谷勋章（集体授予，2027，五年间修筑东隘和日门山口的石堡与烽火台）", en: "Order of the Sixteen Valleys (conferred on the Army, 2027, for five years building the forts and beacon towers of the East Pass and the Sun Gate Pass)"}
+      - {zh: "新火纪念章（集体授予，2033）", en: "Medal of the New Fire (conferred on the Army, 2033)"}
+      - {zh: "三十次收成纪念章（集体授予，2047）", en: "Medal of the Thirty Harvests (conferred on the Army, 2047)"}
+    ranks:
+      - {zh: 十夫长, en: Captain of Ten}
+      - {zh: 五十夫长, en: Captain of Fifty}
+      - {zh: 百夫长, en: Captain of a Hundred}
+      - {zh: 五百夫长, en: Captain of Five Hundred}
+      - {zh: 千夫长, en: Captain of a Thousand}
+      - {zh: 统帅, en: Commander}
+    uniform:
+      zh: 不染色的褐色驼毛野战短衣和短斗篷，带护耳的彩线针织帽，腰系番红花黄的布带；军衔是左胸一枚带光芒的太阳圆盘（铜、银、金三种，光芒从一道到十二道，统帅是一面十六道光的金盘，象征十六河谷），肩上的彩色绳结标明所属的千人队。检阅和冬至时换上方格纹织衣，持木盾和长矛。
+      en: An undyed brown vilona-wool field tunic and short poncho, a knitted cap with ear flaps in coloured yarn and a saffron sash; rank is a rayed sun disc on the left breast (bronze, silver or gold, from one ray to twelve; the Commander wears a gold disc of sixteen rays for the sixteen valleys), and coloured knotted cords on the shoulder mark the Thousand. For reviews and the solstice a woven tocapu tunic, a wooden shield and a long spear.
+      prompt: "an undyed brown wool field tunic and short poncho with a saffron sash, a knitted ear-flap cap in coloured yarn, a gold rayed sun disc on the left breast, coloured knotted cords on the shoulder, a stone fort on a mountain pass behind"
+    equipment:
+      zh: 约六千支步枪和轻机枪、八十一毫米迫击炮约四十门、老式双管高射炮二十四门，没有坦克和飞机；东隘和日门山口的石堡与烽火台，一千二百头维洛纳驼的驮队，沿王道架设的军用电话线。
+      en: About 6,000 rifles and light machine guns, some 40 81 mm mortars and 24 old twin-barrelled anti-aircraft guns, with no tanks and no aircraft; the forts and beacon towers of the East Pass and the Sun Gate Pass, a pack train of 1,200 vilonas, and military telephone lines along the royal roads.
+    notes:
+      zh: "山地军是 2017 年冬由[[per_hxtyry]]等几名在联合共和国陆军服过役的军官用服劳役的男子组建的，现役七千二百人，分为东方、北山、西方、南山四个千人队，东方千人队又称第一旅，北山千人队又称第二旅，西方和南山两个千人队平时只有骨干，负责训练每年轮来服役的男子。十八到五十岁的男子每年服劳役时都在南坡射击场学几周射击，然后编入各村的预备役，全国约有四万人。每个千人队有一名由太阳神庙委派的日祭司，百夫长以上的军官要在神庙受「执光礼」，此后由他们在石堡上主持每天的迎日礼；冬至夜各石堡用驿卒送来的新火点燃烽火台。武器大多是在安西拉交易所用黄金换来的，每一支枪都记在结绳院的绳账上。"
+      en: "The Mountain Army was raised in the winter of 2017 from men on labour service by a few officers who had served in the United Republic Army, among them [[per_hxtyry]]. It has 7,200 regulars in four Thousands, the Eastern, Northern, Western and Southern; the Eastern is also called the 1st Brigade and the Northern the 2nd, while the Western and Southern Thousands are cadres in peacetime that train the men who come in each year on their turn of service. Every man from 18 to 50 spends a few weeks of his labour service learning to shoot at the Southern Slope range and is then enrolled in his village's reserve, some 40,000 in all. Each Thousand has a sun priest sent by the Temple of the Sun, and every officer from Captain of a Hundred up is consecrated in the temple in the Rite of the Light-Bearer, after which he leads the daily greeting of the sun on the walls of his fort; on the solstice night each fort lights its beacon with the new fire brought by the runners. Most of its weapons were bought with gold at the Ansira exchange house, and every rifle is on the House of Cords' accounts."
+
+  - id: mil_3ea39h
+    state: div_zybzvt
+    parent: mil_jgk5a9
+    type: brigade
+    names: {zh: 山地军东方千人队, en: Eastern Thousand}
+    aliases: {zh: [山地军第一旅, 东方千人队（第一旅）], en: [1st Brigade of the Mountain Army, Eastern Thousand of the Mountain Army]}
+    founded: "2017.11"
+    hq: poi_2jxdp1
+    zone: [div_tvpd91]
+    colour: "#C8892B"
+    garrisons: [poi_2jxdp1]
+    strength: 1800
+    commander:
+      title: {zh: 千夫长, en: Captain of the Thousand}
+      name: {zh: 安德里·拉科托瓦奥, en: Andry Rakotovao}
+    motto: {zh: "第一道光照在东隘", en: "The first ray falls on the East Pass"}
+    titles:
+      - {zh: "第一道光千人队", en: "The Thousand of the First Ray"}
+    honours:
+      - {zh: "星锤勋章金锤（集体授予，2036，东隘烽火之夜）", en: "Order of the Star Mace, Gold Mace (conferred on the Thousand, 2036, for the night of the East Pass beacon)"}
+      - {zh: "金雀花勋章（集体授予，2031，东谷收容难民）", en: "Order of the Broom Flower (conferred on the Thousand, 2031, for taking in the refugees of the East Valley)"}
+      - {zh: "新火纪念章（集体授予，2033）", en: "Medal of the New Fire (conferred on the Thousand, 2033)"}
+    equipment:
+      zh: 四个步兵百人队（其中萨哈河谷百人队常驻东隘石堡第三道墙）、一个迫击炮百人队、一个高射炮五十人队和一支四百头维洛纳驼的驮队。
+      en: Four infantry Hundreds (the Saha Valley Hundred permanently on the third wall of the East Pass Fortress), a mortar Hundred, an anti-aircraft Fifty and a pack train of 400 vilonas.
+    notes:
+      zh: "东方千人队驻东隘石堡，守着通往齐马罗沃的山口和东隘检查站，是山地军最大、最常处在戒备中的一支，也是王储[[per_jxzwm6]]和太阳卫队长[[per_w3a5sa]]当过百夫长的地方。它也收容从齐马罗沃翻山逃来的人，把他们送到东谷难民营。2036 年春，一支齐马罗沃巡逻队追着一群难民越过界石，石堡点起烽火，千人队在三道石墙上列阵到天黑，巡逻队退回界外，双方都没有开枪；这一夜后来被称作「东隘烽火之夜」。每天日出时，千人队的日祭司在最高一道墙上举起铜镜，据说王国的第一道阳光就落在这里。"
+      en: "The Eastern Thousand holds the East Pass Fortress, the pass into Tsimarovo and the East Pass Checkpoint, the largest of the Mountain Army's Thousands and the one most often on alert; the heir, [[per_jxzwm6]], and the Captain of the Sun Guard, [[per_w3a5sa]], both served here as Captains of a Hundred. It also takes in those who flee Tsimarovo over the mountains and sends them to the East Valley refugee camp. In the spring of 2036 a Tsimarovan patrol chased a group of refugees past the boundary stones; the fortress lit its beacon and the Thousand stood to arms on its three walls until dark, when the patrol withdrew across the line, without a shot fired on either side, a night since remembered as the Night of the East Pass Beacon. At every sunrise the Thousand's sun priest raises a bronze mirror on the highest wall, where, it is said, the first ray of the sun touches the kingdom."
+
+  - id: mil_7ykdws
+    state: div_zybzvt
+    parent: mil_jgk5a9
+    type: brigade
+    names: {zh: 山地军北山千人队, en: Northern Thousand}
+    aliases: {zh: [山地军第二旅, 北山千人队（第二旅）], en: [2nd Brigade of the Mountain Army, Northern Thousand of the Mountain Army]}
+    founded: "2017.11"
+    hq: div_depam8
+    zone: [div_depam8]
+    colour: "#8E3B2F"
+    garrisons: [poi_5y9c9j]
+    strength: 1600
+    commander:
+      title: {zh: 千夫长, en: Captain of the Thousand}
+      name: {zh: 托乔·拉贝塔菲卡, en: Tojo Rabetafika}
+    motto: {zh: "在两峰之间迎日", en: "We greet the sun between the peaks"}
+    titles:
+      - {zh: "日门守卫", en: "Wardens of the Sun Gate"}
+    honours:
+      - {zh: "星锤勋章银锤（集体授予，2027，在日门山口对峙十年未失寸土）", en: "Order of the Star Mace, Silver Mace (conferred on the Thousand, 2027, for ten years facing the Dharma Wheel kingdom at the Sun Gate Pass without losing a foot of ground)"}
+      - {zh: "三十次收成纪念章（集体授予，2047）", en: "Medal of the Thirty Harvests (conferred on the Thousand, 2047)"}
+    equipment:
+      zh: 三个步兵百人队、一个迫击炮百人队、一个高射炮五十人队，日门山口下的一座石堡和烽火台，一支三百头维洛纳驼的驮队。
+      en: Three infantry Hundreds, a mortar Hundred, an anti-aircraft Fifty, a stone fort and beacon tower below the Sun Gate Pass, and a pack train of 300 vilonas.
+    notes:
+      zh: "北山千人队驻都城所在的中部盆地和北坡，平时在南坡射击场训练都城一带轮来服役的男子，同时轮流派一个百人队上日门山口，与转轮无边法王国的僧兵和护法军隔着几十步宽的碎石地对峙。[[per_hxtyry]]在 2020–2027 年统领过这支千人队，正是他把守卫的轮班定为每四十天一换，与王国的历法相合。冬至前夜，日门山口的百人队与朝圣者一起点起篝火，天亮时面向两峰之间唱迎日歌，白塔那边的法鼓声同时响起；千人队的规矩是这一夜不许任何人越过碎石地中线。"
+      en: "The Northern Thousand holds the central basin round the capital and the northern slopes; in peacetime it trains the men of the capital's districts who come in for their turn of service at the Southern Slope range, while one of its Hundreds at a time goes up to the Sun Gate Pass to face the monk guards and Dharma Protector soldiers of the Kingdom of the Boundless Dharma Wheel across a strip of scree a few dozen paces wide. [[per_hxtyry]] commanded it in 2020–2027, and it was he who set the guard's relief at every forty days to fit the kingdom's calendar. On the eve of the solstice the Hundred at the pass lights bonfires with the pilgrims and at daybreak sings the greeting of the sun towards the gap between the peaks, while the monks' drums sound from the stupa; the Thousand's rule is that on that night no one crosses the middle of the scree."
+
+  - id: mil_8dpgba
+    state: div_zybzvt
+    type: coast_guard
+    names: {zh: 海岸守望队, en: Coast Watch, art-x-ranova: "Mpiambina ny Morontsiraka"}
+    aliases: {zh: [太阳神国度海岸守望队], en: [Coast Watch of the Realm of the Sun God]}
+    founded: "2019.03"
+    hq: poi_3hpsw2
+    zone: [div_0ehtbq]
+    colour: "#2F6F8E"
+    garrisons: [poi_3hpsw2]
+    strength: 300
+    commander:
+      title: {zh: 守望长, en: Chief of the Watch}
+      name: {zh: 沃拉蒂亚纳·拉科通德拉贝, en: Volatiana Rakotondrabe}
+    offices:
+      - title: {zh: 副守望长, en: Deputy Chief of the Watch}
+        name: {zh: 托基·拉马南佐阿, en: Toky Ramanantsoa}
+    motto: {zh: "替太阳守夜", en: "We keep the night watch for the sun"}
+    titles:
+      - {zh: "日落之门的守望者", en: "Watchers at the Gate of Sunset"}
+    honours:
+      - {zh: "星锤勋章铜锤（集体授予，2041，风暴中救起十一条渔船）", en: "Order of the Star Mace, Bronze Mace (conferred on the Watch, 2041, for bringing in eleven fishing boats in a storm)"}
+      - {zh: "新火纪念章（集体授予，2033）", en: "Medal of the New Fire (conferred on the Watch, 2033)"}
+    ranks:
+      - {zh: 十夫长, en: Captain of Ten}
+      - {zh: 五十夫长, en: Captain of Fifty}
+      - {zh: 百夫长, en: Captain of a Hundred}
+      - {zh: 五百夫长, en: Captain of Five Hundred}
+    uniform:
+      zh: 深靛蓝的驼毛罩衫，领口和袖口缀番红花黄的绳结，针织帽；胸前一枚太阳沉入海浪的铜徽，军衔仍用山地军的光芒圆盘。
+      en: A deep indigo vilona-wool smock with saffron knotted cords at the collar and cuffs and a knitted cap; on the breast a bronze badge of the sun sinking into the waves, with rank shown by the same rayed sun discs as the Mountain Army.
+      prompt: "a deep indigo woven wool smock with saffron knotted cords at the collar and cuffs, a knitted cap, a bronze badge of a sun setting into waves and a silver rayed sun disc on the chest, a white stone lighthouse over a grey sea behind"
+    equipment:
+      zh: 四艘巡逻艇和一艘搜救艇，都停在安西拉海岸守望站；日落灯塔旁的一座瞭望哨。
+      en: Four patrol boats and a rescue boat, all at the Ansira Coast Watch Station, and a lookout post beside the Sunset Lighthouse.
+    notes:
+      zh: "海岸守望队 2019 年由西方总督府用安西拉的渔民组建，只有三百人，守着王国唯一的出海口。它巡查海岸、护送交易船进港、在海上搜救，也拦截乘渔船出海、想逃往贝洛瓦的年轻人，因此在港口很不受欢迎。它是王国三支武装力量中唯一由女子统领的：守望长[[per_3wzbwq]]出身王族旁支，不服劳役，是太阳之子特旨任命的。按王国的说法，太阳每晚在安西拉外沉入大海，守望队的夜班就是替太阳守夜；每年冬至，新火由驿卒送到港口后，守望队用它点亮日落灯塔旁的瞭望哨。"
+      en: "The Coast Watch was raised in 2019 by the Western governor's office from the fishermen of Ansira; just 300 strong, it guards the kingdom's only outlet to the sea. It patrols the coast, escorts trading ships into harbour and searches at sea, and it also stops young people trying to put to sea in fishing boats for Belova, which makes it unpopular in the port. It is the only one of the kingdom's three forces led by a woman: the Chief of the Watch, [[per_3wzbwq]], is of a cadet branch of the royal lineage, owes no labour service and was appointed by special decree of the Son of the Sun. As the kingdom tells it, the sun sinks into the sea off Ansira each night, and the Watch's night shift keeps watch in its place; each solstice, when the runners bring the new fire to the port, the Watch lights the lookout post beside the Sunset Lighthouse with it."
