@@ -34,6 +34,7 @@ export const HIT_LAYERS = {
   ridge: "hit-ridge",
   lake: "water",
   city: "city-dot",
+  zoneLabel: "zone-label",
 } as const;
 
 /** Division names give way to the finer names below them: the territory to its cities, cities once
@@ -546,7 +547,7 @@ export function buildStyle(opts: {
       paint: { "line-color": zoneColor, "line-width": ["match", ["get", "level"], 2, 1.6, 2.4], "line-dasharray": [3, 1.5], "line-opacity": 1 },
     },
     {
-      id: "zone-label",
+      id: HIT_LAYERS.zoneLabel,
       type: "symbol",
       source: "zones",
       filter: ["has", "label_of"],

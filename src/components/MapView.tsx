@@ -186,16 +186,18 @@ export function MapView() {
     // Names under the cursor win over the lines beneath them, then the most specific thing; divisions
     // are picked only by their names.
     const order = [
-      HIT_LAYERS.station, HIT_LAYERS.metroStation, ...DIVISION_LABEL_LAYERS, HIT_LAYERS.city, ...SHIELD_LAYERS, ...LANDFORM_LABEL_LAYERS,
+      HIT_LAYERS.station, HIT_LAYERS.metroStation, ...DIVISION_LABEL_LAYERS, HIT_LAYERS.city, HIT_LAYERS.zoneLabel, ...SHIELD_LAYERS, ...LANDFORM_LABEL_LAYERS,
       HIT_LAYERS.road, HIT_LAYERS.rail, HIT_LAYERS.landmark, HIT_LAYERS.street, HIT_LAYERS.river, HIT_LAYERS.lake, HIT_LAYERS.ridge,
     ];
     const divisionLayers = new Set<string>([...DIVISION_LABEL_LAYERS, HIT_LAYERS.city]);
     const queryHit = (point: maplibregl.Point) => {
       const box: [maplibregl.PointLike, maplibregl.PointLike] = [[point.x - HIT_SLOP_PX, point.y - HIT_SLOP_PX], [point.x + HIT_SLOP_PX, point.y + HIT_SLOP_PX]];
       const hits = map.queryRenderedFeatures(box, { layers: order.filter((l) => map.getLayer(l)) });
+      // a defence zone's name carries its force's id as label_of (its area, which is not clickable, carries it as id)
+      const idOf = (h: maplibregl.MapGeoJSONFeature) => (h.properties as { id?: string; label_of?: string }).id ?? (h.properties as { label_of?: string }).label_of;
       for (const layer of order) {
-        const f = hits.find((h) => h.layer.id === layer && (h.properties as { id?: string }).id);
-        if (f) return { layer, id: (f.properties as { id: string }).id, division: divisionLayers.has(layer) };
+        const f = hits.find((h) => h.layer.id === layer && idOf(h));
+        if (f) return { layer, id: idOf(f)!, division: divisionLayers.has(layer) };
       }
       return null;
     };
