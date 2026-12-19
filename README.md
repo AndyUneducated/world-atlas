@@ -19,7 +19,7 @@ island of some 570,000 km² north-east of Ranova shared by seven states. Every p
 organisation has a card, and so do 1,430 officeholders (heads of state and government, ministers, judges, state
 officers, party leaders and others), each with a career from birth and a portrait drawn by a local image model.
 
-Live site: https://andyuneducated.github.io/world-atlas/
+Live site: https://world.anning.org/
 
 ## How it works
 
