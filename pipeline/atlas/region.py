@@ -472,13 +472,16 @@ def _merge_strays(sub, cmask, n):
                 sub[piece] = int(np.bincount(nb).argmax())
 
 
-def _settle_wards(sub, cmask, seeds, targets, g):
+def _settle_wards(sub, cmask, seeds, targets, g, wx=None, wy=None):
     """A ward split's last pass: a ward with under half its area takes the land nearest its seed from wards with room to
     spare; each ward's stray pieces beside a sibling go to that sibling (M237); then wards trade border pixels, a short
     one taking from neighbours over their area and one over by a quarter giving to its least-filled neighbour; and the
     strays the trading cut off go to their neighbours again."""
     sub = sub.copy()
     n = len(targets)
+    # distances in the split's own wandering coordinates, so land taken or given by distance makes no circle
+    WX = g.X if wx is None else wx
+    WY = g.Y if wy is None else wy
     scale = cmask.sum() * g.cell / sum(targets)
     want = np.array([t * scale / g.cell for t in targets])
     ys, xs = np.nonzero(cmask)
@@ -487,7 +490,7 @@ def _settle_wards(sub, cmask, seeds, targets, g):
         if have[j] >= 0.5 * want[j]:
             continue
         sx, sy = seeds[j]
-        order = np.argsort((g.xs[xs] - sx) ** 2 + (g.ys[ys] - sy) ** 2)
+        order = np.argsort((WX[ys, xs] - sx) ** 2 + (WY[ys, xs] - sy) ** 2)
         need = int(want[j] - have[j])
         for k in order:
             if need <= 0:
@@ -516,7 +519,7 @@ def _settle_wards(sub, cmask, seeds, targets, g):
             if not len(cy):
                 continue
             sx, sy = seeds[j]
-            pick = np.argsort((g.xs[cx] - sx) ** 2 + (g.ys[cy] - sy) ** 2)[: max(1, min(need, len(cy) // 2 + 1))]
+            pick = np.argsort((WX[cy, cx] - sx) ** 2 + (WY[cy, cx] - sy) ** 2)[: max(1, min(need, len(cy) // 2 + 1))]
             for k in pick:
                 o = sub[cy[k], cx[k]]
                 if have[o] - 1 >= want[o]:
@@ -536,7 +539,7 @@ def _settle_wards(sub, cmask, seeds, targets, g):
             if not len(ey):
                 continue
             sx, sy = seeds[j]
-            far = np.argsort(-((g.xs[ex] - sx) ** 2 + (g.ys[ey] - sy) ** 2))[: max(1, min(extra, len(ey) // 2 + 1))]
+            far = np.argsort(-((WX[ey, ex] - sx) ** 2 + (WY[ey, ex] - sy) ** 2))[: max(1, min(extra, len(ey) // 2 + 1))]
             for k in far:
                 y, x = ey[k], ex[k]
                 around = sub[max(y - 1, 0): y + 2, max(x - 1, 0): x + 2].ravel()
@@ -590,7 +593,7 @@ def _wards(x: SimpleNamespace) -> None:
             if hole.any():  # land an island fit gave up: the nearest ward's
                 _, (iy, ix) = ndimage.distance_transform_edt(~(cmask & (sub >= 0)), return_indices=True)
                 sub[hole] = sub[iy, ix][hole]
-            sub = _settle_wards(sub, cmask, seeds, targets, g)
+            sub = _settle_wards(sub, cmask, seeds, targets, g, wx, wy)
             for j, k in enumerate(idx):
                 out[cmask & (sub == j)] = k
         return out
