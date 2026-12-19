@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import math
 import re
 from pathlib import Path
@@ -17,7 +18,7 @@ from shapely.ops import nearest_points, substring
 from . import coast, engineering, landcover, relief, streets
 from .cache import stage
 from .dem_tiles import SEA_LEVEL_M, cached_dem_tiles, zoom_range
-from .divisions import label_pole, partition, pole_of_inaccessibility
+from .divisions import drop_footholds, label_pole, partition, pole_of_inaccessibility, refit_coasts, refit_district_coasts
 from .grid import Frame, Grid, block_reduce, chaikin, line_length_km, polyline_distance
 from .hydro import Drainage
 from .noise import grid_noise
@@ -250,7 +251,7 @@ def build_region(world: World, spec: dict, base: dict, dem_dir: Path, use_cache:
     The stages below run in this order on one shared context `x`, each reading what earlier stages left
     there and adding its own results."""
     x = SimpleNamespace(world=world, spec=spec, base=base, dem_dir=dem_dir, use_cache=use_cache)
-    for step in (_setup, _partition, _terrain, _vectorise, _hydrology, _mountains, _land_cover, _landforms, _bathymetry,
+    for step in (_setup, _partition, _terrain, _vectorise, _hydrology, _wards, _mountains, _land_cover, _landforms, _bathymetry,
                  _streets, _route_roads, _access_roads, _join_route_ends, _railways, _metro, _export_divisions, _export_places,
                  _export_lakes, _export_rivers, _export_ridges, _engineering, _draw_roads, _export_roads, _export_streets,
                  _export_skyways, _export_rail, _road_graph, _export_landforms, _terrain_tiles):
@@ -344,12 +345,15 @@ def _partition(x: SimpleNamespace) -> None:
                                     claims=city_claims, claims_first=claims_first, zones=[zone(c["id"]) for c in cities])
         dist_r = np.full(g.shape, -1)
         dist_errs = np.zeros(len(districts))
+        dist_seeds = [None] * len(districts)
         for ci, c in enumerate(cities):
             idx = [i for i, dc in enumerate(district_city) if dc == ci]
             cmask = city_r == ci
             ax, ay = anchors[ci]
             r = 0.42 * math.sqrt(x.target_area(c)) / frame.km(1.0)
             seeds = [(ax + r * dirs[districts[i]["id"]][0], ay + r * dirs[districts[i]["id"]][1]) for i in idx]
+            for i, sd in zip(idx, seeds):
+                dist_seeds[i] = sd
             sub, err, fitted = partition(cmask, wx, wy, seeds, [x.target_area(districts[i]) for i in idx], g.cell, sea=~land,
                                          anchored=anchored, claims=[claims.get(districts[i]["id"], []) for i in idx],
                                          claims_first=claims_first, zones=[zone(districts[i]["id"]) for i in idx])
@@ -359,11 +363,28 @@ def _partition(x: SimpleNamespace) -> None:
             for k, i in enumerate(idx):
                 dist_r[sub == k] = i
                 dist_errs[i] = err[k]
-        return land, city_r, dist_r, dist_errs
+        # M237: footholds on a neighbour's land go to the neighbour; a city left holding only islands makes up its area
+        # on its own coast. The seats (anchors, district seeds) are never footholds.
+        px = lambda p: (min(max(int(p[1] / g.res), 0), g.shape[0] - 1), min(max(int(p[0] / g.res), 0), g.shape[1] - 1))
+        before = np.bincount(city_r[land & (city_r >= 0)], minlength=len(cities))
+        dbefore = np.bincount(dist_r[land & (dist_r >= 0)], minlength=len(districts))
+        laid_out = dist_r.copy()  # the districts as laid out, before the pass: the towns keep their places from it
+        city_r, dist_r = drop_footholds(city_r, dist_r, district_city, [px(a) for a in anchors], [px(sd) for sd in dist_seeds])
+        after = np.bincount(city_r[land & (city_r >= 0)], minlength=len(cities))
+        dafter = np.bincount(dist_r[land & (dist_r >= 0)], minlength=len(districts))
+        changed = set(np.flatnonzero(before != after).tolist())
+        if changed:
+            city_r, dist_r, land = refit_coasts(city_r, dist_r, land, [x.target_area(c) for c in cities], g.cell, changed,
+                                                [px(a) for a in anchors])
+        dchanged = set(np.flatnonzero(dbefore != dafter).tolist())
+        if dchanged:
+            city_r, dist_r, land = refit_district_coasts(city_r, dist_r, land, [x.target_area(d) for d in districts], district_city,
+                                                         g.cell, dchanged, [px(sd) for sd in dist_seeds])
+        return land, city_r, dist_r, dist_errs, laid_out
 
     stage_inputs = {"spec": {k: spec.get(k) for k in ("seed", "frame", "land", "layout")}, "dirs": dirs,
                     "areas": [(d["id"], x.target_area(d)) for d in cities + districts]}
-    x.land, x.city_r, x.dist_r, x.dist_errs = stage(f"partition-{territory['id']}", stage_inputs, land_and_partition,
+    x.land, x.city_r, x.dist_r, x.dist_errs, x.laid_out = stage(f"partition-{territory['id']}", stage_inputs, land_and_partition,
                                                     ("divisions", "terrain", "noise", "grid", "region"), x.use_cache)
 
 
@@ -381,7 +402,13 @@ def _terrain(x: SimpleNamespace) -> None:
     log(f"  max area deviation: cities {city_err * 100:.2f}%, districts {dist_err * 100:.2f}% ({worst})")
     x.elev, x.dcoast = elev, dcoast = elevation(spec, seed, g, land)
 
-    x.poles = poles = [pole_of_inaccessibility(dist_r == i, g.xs, g.ys) for i in range(len(districts))]
+    # a district's centre (its town) as laid out before the foothold pass (M237), where that point is still its own, so
+    # giving up or taking back a foothold never moves a town, its sites or the roads to it
+    def centre(i):
+        p = pole_of_inaccessibility(x.laid_out == i, g.xs, g.ys)
+        iy, ix = min(max(int(p[1] / g.res), 0), g.shape[0] - 1), min(max(int(p[0] / g.res), 0), g.shape[1] - 1)
+        return p if dist_r[iy, ix] == i else pole_of_inaccessibility(dist_r == i, g.xs, g.ys)
+    x.poles = poles = [centre(i) for i in range(len(districts))]
     x.core = [max((i for i, dc in enumerate(district_city) if dc == ci), key=lambda i: districts[i]["population"]) for ci in range(len(cities))]
 
     lakes = []
@@ -407,6 +434,190 @@ def _terrain(x: SimpleNamespace) -> None:
         """The part of a river drawn on the map: lakes cover it."""
         return line if lake_union is None else line.difference(lake_union)
     x.on_land = on_land
+
+
+def _spread_seeds(seeds, areas, mask, g):
+    """Ward seeds on the city's land and apart: a seed off the land moves to the nearest land pixel, and one too near an
+    earlier seed (closer than half the smaller ward's equivalent radius) moves to the free land nearest where it was,
+    so two wards never grow from one spot and none is left without land."""
+    ys, xs = np.nonzero(mask)
+    px, py = g.xs[xs], g.ys[ys]
+    out = []
+    for (sx, sy), a in zip(seeds, areas):
+        d2 = (px - sx) ** 2 + (py - sy) ** 2
+        ok = np.ones(len(px), bool)
+        for (ox, oy), oa in out:
+            ok &= (px - ox) ** 2 + (py - oy) ** 2 >= (0.5 * math.sqrt(min(a, oa) / math.pi)) ** 2
+        k = int(np.argmin(np.where(ok, d2, np.inf))) if ok.any() else int(np.argmin(d2))
+        out.append(((float(px[k]), float(py[k])), a))
+    return [p for p, _ in out]
+
+
+def _merge_strays(sub, cmask, n):
+    """In place: a ward's pieces other than its largest, where they border a sibling ward, go to that sibling."""
+    for j in range(n):
+        comp, m = ndimage.label(sub == j)
+        if m < 2:
+            continue
+        sizes = np.bincount(comp.ravel())
+        main = 1 + int(np.argmax(sizes[1:]))
+        for k in range(1, m + 1):
+            if k == main:
+                continue
+            piece = comp == k
+            near = ndimage.binary_dilation(piece, iterations=2) & ~piece & cmask
+            nb = sub[near]
+            nb = nb[(nb >= 0) & (nb != j)]
+            if nb.size:
+                sub[piece] = int(np.bincount(nb).argmax())
+
+
+def _settle_wards(sub, cmask, seeds, targets, g):
+    """A ward split's last pass: a ward with under half its area takes the land nearest its seed from wards with room to
+    spare; each ward's stray pieces beside a sibling go to that sibling (M237); then wards trade border pixels, a short
+    one taking from neighbours over their area and one over by a quarter giving to its least-filled neighbour; and the
+    strays the trading cut off go to their neighbours again."""
+    sub = sub.copy()
+    n = len(targets)
+    scale = cmask.sum() * g.cell / sum(targets)
+    want = np.array([t * scale / g.cell for t in targets])
+    ys, xs = np.nonzero(cmask)
+    for j in np.argsort(want):
+        have = np.bincount(sub[cmask], minlength=n)
+        if have[j] >= 0.5 * want[j]:
+            continue
+        sx, sy = seeds[j]
+        order = np.argsort((g.xs[xs] - sx) ** 2 + (g.ys[ys] - sy) ** 2)
+        need = int(want[j] - have[j])
+        for k in order:
+            if need <= 0:
+                break
+            o = sub[ys[k], xs[k]]
+            if o == j or o < 0 or have[o] - 1 < 0.9 * want[o]:
+                continue
+            sub[ys[k], xs[k]] = j
+            have[o] -= 1
+            have[j] += 1
+            need -= 1
+    _merge_strays(sub, cmask, n)
+    # then trade along shared borders: a ward short of nine tenths of its area takes border pixels from neighbours
+    # over theirs, nearest its seed first, until it has its area or no neighbour has any to spare
+    for _ in range(80):
+        have = np.bincount(sub[cmask], minlength=n)
+        moved = False
+        for j in np.argsort(have / want):
+            need = int(want[j] - have[j])
+            if need <= 0.1 * want[j]:
+                continue
+            over = have > want
+            cand = ndimage.binary_dilation(sub == j) & cmask & (sub >= 0) & (sub != j)
+            cand &= over[np.maximum(sub, 0)]
+            cy, cx = np.nonzero(cand)
+            if not len(cy):
+                continue
+            sx, sy = seeds[j]
+            pick = np.argsort((g.xs[cx] - sx) ** 2 + (g.ys[cy] - sy) ** 2)[: max(1, min(need, len(cy) // 2 + 1))]
+            for k in pick:
+                o = sub[cy[k], cx[k]]
+                if have[o] - 1 >= want[o]:
+                    sub[cy[k], cx[k]] = j
+                    have[o] -= 1
+                    have[j] += 1
+                    moved = True
+        # and the other way: a ward over its area by a quarter hands its border pixels farthest from its seed to the
+        # neighbour least filled against its own area
+        for j in np.argsort(-have / want):
+            extra = int(have[j] - want[j])
+            if extra <= 0.25 * want[j]:
+                break
+            mine = sub == j
+            edge = mine & ndimage.binary_dilation(cmask & (sub >= 0) & ~mine)
+            ey, ex = np.nonzero(edge)
+            if not len(ey):
+                continue
+            sx, sy = seeds[j]
+            far = np.argsort(-((g.xs[ex] - sx) ** 2 + (g.ys[ey] - sy) ** 2))[: max(1, min(extra, len(ey) // 2 + 1))]
+            for k in far:
+                y, x = ey[k], ex[k]
+                around = sub[max(y - 1, 0): y + 2, max(x - 1, 0): x + 2].ravel()
+                around = around[(around >= 0) & (around != j)]
+                if not len(around):
+                    continue
+                to = int(min(set(around.tolist()), key=lambda o: have[o] / want[o]))
+                if have[to] / want[to] < have[j] / want[j]:
+                    sub[y, x] = to
+                    have[j] -= 1
+                    have[to] += 1
+                    moved = True
+        if not moved:
+            break
+    _merge_strays(sub, cmask, n)
+    return sub
+
+
+def _wards(x: SimpleNamespace) -> None:
+    """M238: the districts (wards) of a city that is the last level the layout draws, a state's city on Vedra and
+    Ranova, split from the city's drawn land once its town has its place (after the port towns move), so the city,
+    its streets and sites stay as they were. layout.wards: each ward's seed, from the town in units of the city's
+    equivalent radius (cached)."""
+    world, spec, seed, g, layout, districts, dist_r, land, poles = x.world, x.spec, x.seed, x.g, x.layout, x.districts, x.dist_r, x.land, x.poles
+    x.wards, x.ward_city, x.ward_r, x.ward_polys = wards, ward_city, _, _ = [], [], np.full(g.shape, -1), []
+    for i, d in enumerate(districts):
+        for w in sorted(world.children(d["id"]), key=lambda w: w["codes"]["admin"]):
+            wards.append(w)
+            ward_city.append(i)
+    if not wards:
+        return
+    offsets = layout.get("wards", {})
+
+    def split():
+        # a ward's border wanders twice as far as a city's, at a finer scale, so a county grown from its seed is no disc
+        warp = 2 * layout.get("boundary_warp_km", 4)
+        wx = g.X + warp * grid_noise(seed + 303, 15, 5, 0.5, g) + 3 * grid_noise(seed + 505, 5, 3, 0.5, g)
+        wy = g.Y + warp * grid_noise(seed + 404, 15, 5, 0.5, g) + 3 * grid_noise(seed + 606, 5, 3, 0.5, g)
+        out = np.full(g.shape, -1)
+        for i in sorted(set(ward_city)):
+            idx = [k for k, c in enumerate(ward_city) if c == i]
+            cmask = (dist_r == i) & land
+            r = math.sqrt(cmask.sum() * g.cell / math.pi)
+            cx, cy = poles[i]
+            seeds = [(cx + r * offsets.get(wards[k]["id"], (0.0, 0.0))[0], cy + r * offsets.get(wards[k]["id"], (0.0, 0.0))[1]) for k in idx]
+            seeds = _spread_seeds(seeds, [wards[k]["area_km2"] for k in idx], cmask, g)
+            # no coast is moved: a ward short of its area takes it from its neighbours, never from the sea
+            targets = [wards[k]["area_km2"] for k in idx]
+            sub, _, _ = partition(cmask, wx, wy, seeds, targets, g.cell, sea=np.zeros(g.shape, bool), anchored=True)
+            hole = cmask & (sub < 0)
+            if hole.any():  # land an island fit gave up: the nearest ward's
+                _, (iy, ix) = ndimage.distance_transform_edt(~(cmask & (sub >= 0)), return_indices=True)
+                sub[hole] = sub[iy, ix][hole]
+            sub = _settle_wards(sub, cmask, seeds, targets, g)
+            for j, k in enumerate(idx):
+                out[cmask & (sub == j)] = k
+        return out
+
+    inputs = {"wards": [(w["id"], ward_city[k], w["area_km2"], offsets.get(w["id"])) for k, w in enumerate(wards)],
+              "spec": {k: spec.get(k) for k in ("seed", "frame", "land")}, "warp": 2 * layout.get("boundary_warp_km", 4),
+              "cities": hashlib.sha1(dist_r.tobytes() + land.tobytes()).hexdigest()}
+    x.ward_r = stage(f"wards-{x.territory['id']}", (inputs, [list(map(float, p)) for p in poles]), split, ("divisions", "region"), x.use_cache)
+    # a ward's shape is cut to its city's, so the city's line and its wards' outer edges are one line
+    polys = polygonize_labels(x.ward_r, g.res)
+    for k in range(len(wards)):  # a ward boxed in by its neighbours can drop out of the shared arcs: draw it alone
+        if k not in polys and (x.ward_r == k).any():
+            polys[k] = polygonize_labels(np.where(x.ward_r == k, 0, -1), g.res).get(0)
+            if polys[k] is None:  # and a few odd shapes come out of no arcs at all: its pixel squares, rounded off
+                ys, xs = np.nonzero(x.ward_r == k)
+                sq = shapely.union_all(shapely.box(xs * g.res, ys * g.res, (xs + 1) * g.res, (ys + 1) * g.res))
+                polys[k] = sq.buffer(0.3 * g.res).buffer(-0.3 * g.res)
+    polys = {k: v for k, v in polys.items() if v is not None}
+    def clip(k):  # a ward of a few pixels at the city's edge can fall outside the smoothed outline: keep it unclipped
+        if k not in polys:
+            return shapely.Polygon()
+        cut = polys[k].intersection(x.dist_polys[ward_city[k]])
+        cut = cut if cut.area > 0.2 * polys[k].area else polys[k]
+        # slivers the clip leaves along the city's outline (under two pixels) are not land of the ward's own
+        parts = [p for p in getattr(cut, "geoms", [cut]) if p.geom_type == "Polygon" and p.area >= 2 * g.cell]
+        return shapely.union_all(parts) if parts else cut
+    x.ward_polys = [clip(k) for k in range(len(wards))]
 
 
 def _vectorise(x: SimpleNamespace) -> None:
@@ -988,6 +1199,18 @@ def _export_divisions(x: SimpleNamespace) -> None:
         label_features.append(feature(point_lonlat(frame, *poles[i]), {
             "id": d["id"], "kind": "borough", "name_zh": d["names"]["zh"], "name_en": d["names"]["en"],
             "population": d["population"], "color": cities[ci]["color"], "rank": 4}))
+    # M238: a state's city's wards, over the city's land
+    for k, w in enumerate(x.wards):
+        i = x.ward_city[k]
+        mask = x.ward_r == k
+        if not mask.any() or x.ward_polys[k].is_empty:
+            log(f"  WARN {w['id']} {w['names']['zh']}: no land")
+            continue
+        pole = pole_of_inaccessibility(mask, g.xs, g.ys)
+        add_division(w, x.ward_polys[k], pole, mask, {"color": districts[i]["color"], "city": districts[i]["id"], "rank": 3})
+        label_features.append(feature(point_lonlat(frame, *pole), {
+            "id": w["id"], "kind": "borough", "name_zh": w["names"]["zh"], "name_en": w["names"]["en"],
+            "population": w["population"], "color": districts[i]["color"], "rank": 4}))
 
 
 def _export_places(x: SimpleNamespace) -> None:

@@ -365,6 +365,65 @@ streets:
     div_tvpd91: { style: organic, mix: { houses: 2.2, civic: 0.8 } }   # 瓦瓦哈迪, 太阳神国度, 140000 people
 
 layout:
+  # M238: each ward's seed, from its city's town, in units of the city's equivalent radius
+  wards:
+    div_yppx0k: [0.0, 0.0]   # 安博哈拉 十二山丘区
+    div_37nga9: [0.12, 0.0]   # 安博哈拉 安卡措阿区
+    div_d2hfhf: [-0.12, 0.0]   # 安博哈拉 伦巴拉瓦区
+    div_5he6xk: [0.0, -0.12]   # 安博哈拉 安博迪沃阿拉区
+    div_wy680t: [-0.085, 0.085]   # 安博哈拉 托比莱希贝区
+    div_jqxjxa: [0.0, 0.55]   # 安博哈拉 安察哈马罗县
+    div_95snt7: [0.389, 0.389]   # 安博哈拉 安博迪阿拉县
+    div_6q32se: [-0.55, 0.0]   # 安博哈拉 安巴托拉瓦县
+    div_ghttxk: [0.0, -0.55]   # 安博哈拉 瓦托福奇县
+    div_zm8avy: [0.0, 0.0]   # 瓦凡博 安卡丁巴托区
+    div_k84rma: [-0.12, 0.0]   # 瓦凡博 安德拉诺马西纳区
+    div_wdt3x8: [0.12, 0.0]   # 瓦凡博 安博迪法西卡区
+    div_ka7a09: [0.0, 0.55]   # 瓦凡博 青吉梅纳县
+    div_8mapqp: [0.389, -0.389]   # 瓦凡博 安博河谷县
+    div_6g4zan: [-0.389, -0.389]   # 瓦凡博 齐拉卡县
+    div_y35n4r: [0.0, 0.0]   # 菲安特拉 菲安特拉老城区
+    div_qqjtmr: [0.0, -0.12]   # 菲安特拉 安巴托瓦里区
+    div_bmq08b: [0.0, 0.55]   # 菲安特拉 安多哈瓦里县
+    div_jdaec7: [-0.55, 0.0]   # 菲安特拉 安巴尼沃希特拉县
+    div_30w1k4: [0.55, 0.0]   # 菲安特拉 阿纳拉梅纳县
+    div_00bwx9: [0.0, 0.0]   # 安卡瓦 安博迪沃希特拉区
+    div_1e3255: [0.12, 0.0]   # 安卡瓦 安帕西梅纳区
+    div_vbtf3e: [0.0, 0.55]   # 安卡瓦 沃希采特罗卡县
+    div_66rebk: [-0.389, -0.389]   # 安卡瓦 瓦托迈恩蒂县
+    div_p2th6k: [-0.55, 0.0]   # 安卡瓦 安德拉诺拉瓦县
+    div_tag6f7: [0.0, 0.0]   # 拉诺梅纳 安博尼汉察纳区
+    div_a0280m: [-0.12, 0.0]   # 拉诺梅纳 安巴拉卡佐区
+    div_5dpr6x: [0.55, 0.0]   # 拉诺梅纳 里安德拉诺县
+    div_h2vs70: [0.389, 0.389]   # 拉诺梅纳 瓦瓦哈迪县
+    div_cwn7rf: [0.0, -0.55]   # 拉诺梅纳 安塔尼马拉扎县
+    div_e6zkkb: [0.0, 0.0]   # 塔马塔 安巴拉塞拉纳纳区
+    div_a6z5mh: [0.0, -0.12]   # 塔马塔 法西曼加区
+    div_kd5cmc: [0.0, 0.12]   # 塔马塔 安巴托哈拉纳区
+    div_6hqnw8: [-0.55, 0.0]   # 塔马塔 安察哈瓦尼拉县
+    div_kfk6qs: [0.0, -0.55]   # 塔马塔 安卡拉法县
+    div_cemejh: [0.55, 0.0]   # 塔马塔 努西安巴托县
+    div_frm5s4: [0.0, 0.0]   # 安德里纳 安博迪塞纳区
+    div_g5mtpf: [0.0, 0.12]   # 安德里纳 托比马罗区
+    div_6xpx86: [0.0, -0.55]   # 安德里纳 拉拉宁巴托县
+    div_8sj5ge: [0.389, -0.389]   # 安德里纳 瓦托索阿县
+    div_j2b0q9: [-0.55, 0.0]   # 安德里纳 阿希特拉拉瓦县
+    div_k3pwgb: [0.0, 0.0]   # 安帕尼 安博希帕诺区
+    div_1gryx7: [0.12, 0.0]   # 安帕尼 瓦托贝区
+    div_vyydqw: [-0.12, 0.0]   # 安帕尼 安皮坦贝区
+    div_cfnr17: [-0.389, -0.389]   # 安帕尼 滕德龙巴托县
+    div_dnvecq: [0.0, 0.55]   # 安帕尼 安博希马尼特拉县
+    div_xkdtff: [0.389, -0.389]   # 安帕尼 努西马罗县
+    div_ftcd4c: [0.0, 0.0]   # 努西姆博 安巴拉翁科区
+    div_mrypph: [0.55, 0.0]   # 努西姆博 安达瓦卡县
+    div_dr6457: [-0.55, 0.0]   # 努西姆博 法西波奇县
+    div_ykn3ws: [0.0, 0.0]   # 努西亚特拉 安帕西凯利区
+    div_0yjmdk: [0.0, 0.55]   # 努西亚特拉 沃希福奇县
+  # area_targets (M237): the area a unit is laid out for, where its recorded area was set to the area drawn once a
+  # neighbour's foothold on its island came back to it (Nosifara's, on Samay's main island)
+  area_targets:
+    div_gebca7: 14000   # 萨马伊自由邦 (drawn 14,900)
+    div_56wn6n: 6000   # 萨马伊 (drawn 6,900)
   anchored: true
   claims_first: true
   # nation seeds: the capitals

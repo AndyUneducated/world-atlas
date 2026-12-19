@@ -3,7 +3,7 @@
 # Kabola. Every member of the movement must join; young men of the city are called up to patrols and checkpoints without
 # any written law; foreign volunteers recruited online train at the old North Barracks. Six forces: the detachments, the
 # assault teams, the City Defence Command (curfew, patrols, checkpoints), the Coastal Boat Squadron, the drone unit and
-# the Foreign Volunteers' Training Camp. The movement has no ranks (style E); the ladder below lists the titles of office
+# the Foreign Volunteers' Training Camp; M240 adds the North Gate and Coast sectors and the Old Naval Port Guard. The movement has no ranks (style E); the ladder below lists the titles of office
 # by which its members are addressed. Timeline: movement 2018.01, port seized 2018.06, Southern War 2022–2027 (as
 # irregulars), border clashes with Tsimarovo 2028–2029 (frozen along a DMZ), training camp 2039. Honours low: badges only.
 forces:
@@ -69,8 +69,8 @@ forces:
       zh: 四个突击队，每队约二百人，配改装皮卡、机枪、火箭筒和迫击炮；第 2 突击队另有反坦克导弹，是 2028 年从齐马罗沃国防军手里缴获的。
       en: Four assault teams of about two hundred each, with technicals, machine guns, rocket launchers and mortars; the 2nd Assault Team also has anti-tank missiles captured from the Tsimarovo Defence Forces in 2028.
     notes:
-      zh: "突击队是先锋支队的作战部队，四个队都由运动最老的成员和边境冲突中的老兵带领。第 1 突击队在 2018 年夺取了军港正门和弹药库，南方战争中又由[[per_b5hqrn]]率领袭击阿拉齐纳牧区的村庄和水井；第 2 突击队 2028 年在北门公路上挡住了齐马罗沃的装甲车。冲突冻结后，各队轮流守非军事区一侧的哨位，每队守三个月。2040 年运动把四个队合编，设突击队总队长统一指挥，此前它们直接听支队指挥官调遣。"
-      en: "The assault teams are the fighting core of the Vanguard Detachments, all four led by the movement's oldest members and veterans of the border clashes. The 1st Assault Team took the naval base's main gate and ammunition store in 2018 and, under [[per_b5hqrn]], raided villages and wells in the Alatsina grazing lands in the Southern War; the 2nd held Tsimarovo's armoured vehicles on the North Gate road in 2028. Since the fighting froze the teams have taken turns, three months at a time, at the posts on the movement's side of the demilitarised zone. In 2040 the movement put the four teams under a single Commander of the Assault Teams; before that they answered directly to the commander of the detachments."
+      zh: "突击队是先锋支队的作战部队，四个队都由运动最老的成员和边境冲突中的老兵带领。第 1 突击队在 2018 年夺取了军港正门和弹药库，南方战争中又由[[per_b5hqrn]]率领袭击阿拉齐纳牧区的村庄和水井；第 2 突击队 2028 年在北门公路上挡住了齐马罗沃的装甲车。冲突冻结后，各队轮流守非军事区一侧的哨位，每队守三个月。2040 年运动把四个队合编，设突击队总队长统一指挥，此前它们直接听支队指挥官调遣；合编后设了两个常设地段，[[mil_j17rm9]]守非军事区一侧，[[mil_x1adwp]]守面对法里的海岸，各队轮流进驻。"
+      en: "The assault teams are the fighting core of the Vanguard Detachments, all four led by the movement's oldest members and veterans of the border clashes. The 1st Assault Team took the naval base's main gate and ammunition store in 2018 and, under [[per_b5hqrn]], raided villages and wells in the Alatsina grazing lands in the Southern War; the 2nd held Tsimarovo's armoured vehicles on the North Gate road in 2028. Since the fighting froze the teams have taken turns, three months at a time, at the posts on the movement's side of the demilitarised zone. In 2040 the movement put the four teams under a single Commander of the Assault Teams; before that they answered directly to the commander of the detachments. Since then two standing sectors, the [[mil_j17rm9]] on the movement's side of the demilitarised zone and the [[mil_x1adwp]] on the coast facing Fary, have been manned by the teams in turn."
 
   - id: mil_hcktgf
     state: div_hm0zqz
@@ -80,7 +80,7 @@ forces:
     aliases: {zh: [先锋支队城防指挥部], en: [City Defence Command of Kabola]}
     founded: "2029.06"
     hq: div_axvb2e
-    zone: [div_axvb2e]
+    zone: [div_4pgp0g, div_x94ser]
     colour: "#3A3A3A"
     garrisons: [poi_znvsxp, poi_86tdk4, poi_k133xp]
     strength: 1200
@@ -92,8 +92,8 @@ forces:
       zh: 城内巡逻队和各检查站的步枪、手枪和二十多辆皮卡，混凝土路障，北门和贝拉纳两个边境检查站的通行证登记处，以及城里的广播喇叭。
       en: Rifles, pistols and some twenty pick-ups for the city patrols and checkpoints, concrete road blocks, the pass offices at the North Gate and Berana border checkpoints, and the city's loudspeakers.
     notes:
-      zh: "城防指挥部是边境冲突冻结后成立的，负责城里的宵禁巡逻、各检查站和两个边境检查站，实际上管着整座城：领地行政处的供水、供电和配给证都要经指挥官签批。巡逻队的大多数人是被征召来的城里青年，每人每月执勤十天，不领薪水，只多领一份配给。检查站查验通行证、搜查行人并收取过路费，这笔钱是运动的固定收入之一；被查出「违纪」的人由治安处带走，关进卡波拉运动看守所。现任指挥官[[per_6mt3e2]]在北门检查站干了十年。"
-      en: "The City Defence Command was set up after the border fighting froze and runs the curfew patrols, the checkpoints in the city and the two border checkpoints; in practice it governs the city, since the Territory Administration Office's water, power and ration cards all need its commander's signature. Most patrolmen are young men of the city who have been called up, serving ten days a month without pay for an extra ration. The checkpoints check passes, search passers-by and collect tolls, one of the movement's steady sources of money; anyone found in 'breach of discipline' is taken by the Order Section to the Kabola Movement Detention Centre. Its present commander, [[per_6mt3e2]], spent ten years at the North Gate checkpoint."
+      zh: "城防指挥部是边境冲突冻结后成立的，负责城里的宵禁巡逻、各检查站和两个边境检查站，实际上管着整座城：领地行政处的供水、供电和配给证都要经指挥官签批。巡逻队的大多数人是被征召来的城里青年，每人每月执勤十天，不领薪水，只多领一份配给。检查站查验通行证、搜查行人并收取过路费，这笔钱是运动的固定收入之一；被查出「违纪」的人由治安处带走，关进卡波拉运动看守所。它的防区是城区[[div_4pgp0g]]和藏着军械库与射击场的[[div_x94ser]]，城区本身由[[mil_r66h19]]把守；北面的非军事区一侧和东面的海岸各由突击队的一个地段守。现任指挥官[[per_6mt3e2]]在北门检查站干了十年。"
+      en: "The City Defence Command was set up after the border fighting froze and runs the curfew patrols, the checkpoints in the city and the two border checkpoints; in practice it governs the city, since the Territory Administration Office's water, power and ration cards all need its commander's signature. Most patrolmen are young men of the city who have been called up, serving ten days a month without pay for an extra ration. The checkpoints check passes, search passers-by and collect tolls, one of the movement's steady sources of money; anyone found in 'breach of discipline' is taken by the Order Section to the Kabola Movement Detention Centre. Its zone is the city proper, [[div_4pgp0g]], and [[div_x94ser]], where the armoury and range are hidden, with the city itself held by the [[mil_r66h19]]; the movement's side of the demilitarised zone to the north and the coast to the east are each held by a sector of the assault teams. Its present commander, [[per_6mt3e2]], spent ten years at the North Gate checkpoint."
 
   - id: mil_pecwh0
     state: div_hm0zqz
@@ -161,3 +161,77 @@ forces:
     notes:
       zh: "训练营设在旧海军的北兵营，2039 年起接收运动在网上招募来的外国志愿者，也训练本地被征召的青年。志愿者到达后护照由训练营收存，十二周训练期间不得离营，结训时向运动首领宣誓并领训练营结训章，然后分到各突击队。教官约四十人，大多是支队里打过边境冲突的老兵。多个国家已立法禁止本国公民前往训练营，并对回国的志愿者提起诉讼。"
       en: "The training camp is in the old navy's North Barracks and since 2039 has taken in the foreign volunteers the movement recruits online, as well as local young men who have been called up. On arrival the volunteers hand their passports to the camp, which keeps them; they may not leave the camp during the twelve weeks of training, at the end of which they swear an oath to the Head of the Movement, receive the Training Camp Badge and are posted to the assault teams. Its forty or so instructors are mostly veterans of the border clashes. Several states have made it a crime for their citizens to go to the camp and have prosecuted volunteers who came home."
+
+  # M240: the standing sectors of the assault teams and the guard of the old port
+  - id: mil_j17rm9
+    state: div_hm0zqz
+    parent: mil_sgfbqv
+    type: sector
+    names: {zh: 先锋支队北门地段, en: North Gate Sector of the Vanguard Detachments}
+    aliases: {zh: [卡波拉北门地段, 非军事区北门地段], en: [Kabola North Gate Sector, North Gate Sector of Kabola]}
+    founded: "2040.03"
+    hq: div_gbz0qs
+    zone: [div_gbz0qs]
+    colour: "#5A1E1E"
+    strength: 260
+    commander:
+      title: {zh: 地段长, en: Sector Chief}
+      name: {zh: 托乔·兰德里亚马纳纳, en: Tojo Randriamanana}
+    motto: {zh: "铁丝网这边的每个哨位都有人", en: "Every post on this side of the wire is manned"}
+    honours:
+      - {zh: "先锋支队战斗章（2046 年运动首领下令当班的全体成员佩戴，非军事区交火）", en: "Vanguard Combat Badge (worn by every member on duty by order of the Head of the Movement, 2046, for the exchange of fire across the demilitarised zone)"}
+    equipment:
+      zh: 非军事区一侧的十一个哨位和 2029 年留下的战壕，两门无后坐力炮和四门迫击炮，第 2 突击队 2028 年缴获的反坦克导弹，北门检查站背后的一个皮卡机动班。
+      en: Eleven posts and the trenches of 2029 on the movement's side of the demilitarised zone, two recoilless guns and four mortars, the anti-tank missiles captured by the 2nd Assault Team in 2028, and a mobile section of technicals behind the North Gate checkpoint.
+    notes:
+      zh: "北门地段守卡波拉北部面对齐马罗沃的[[div_gbz0qs]]，它的北缘就是非军事区的运动一侧。2040 年四个突击队合编后，运动把非军事区一侧的哨位定为常设地段，地段长常驻，四个突击队每队轮守三个月，外籍志愿者结训后的第一班岗也在这里站。哨位上的人隔着铁丝网和齐马罗沃的哨兵对骂，2046 年的交火就是从地段东头的一个哨位打起来的。西南公路上的北门检查站归城防指挥部，地段只管检查站两侧的战壕和哨位；北兵营训练营地也在区段里，营里的教官战时编入地段。"
+      en: "The North Gate Sector holds [[div_gbz0qs]], the north of Kabola facing Tsimarovo, whose northern edge is the movement's side of the demilitarised zone. When the four assault teams were brought together in 2040, the movement made the posts along the zone a standing sector with a resident chief, manned by each team in turn for three months; foreign volunteers stand their first watch here after training. The men in the posts trade insults through the wire with the Tsimarovan sentries, and the exchange of fire of 2046 began at a post at the sector's eastern end. The North Gate checkpoint on the South-West Road belongs to the City Defence Command, the sector holding only the trenches and posts on either side of it; the North Barracks training camp also lies in the sector, and its instructors join the sector in war."
+
+  - id: mil_x1adwp
+    state: div_hm0zqz
+    parent: mil_sgfbqv
+    type: sector
+    names: {zh: 先锋支队海岸地段, en: Coast Sector of the Vanguard Detachments}
+    aliases: {zh: [卡波拉海岸地段, 莫龙齐拉卡地段], en: [Kabola Coast Sector, Morontsiraka Sector]}
+    founded: "2040.03"
+    hq: div_d4fe68
+    zone: [div_d4fe68]
+    colour: "#7A3B2E"
+    strength: 180
+    commander:
+      title: {zh: 地段长, en: Sector Chief}
+      name: {zh: 菲迪·拉科托马拉拉, en: Fidy Rakotomalala}
+    motto: {zh: "南方战争在这里没有结束", en: "Here the Southern War never ended"}
+    honours:
+      - {zh: "先锋支队战斗章（2041 年运动首领下令全体成员佩戴，法里边界的夜袭）", en: "Vanguard Combat Badge (worn by every member by order of the Head of the Movement, 2041, for the night raid on the Fary border)"}
+    equipment:
+      zh: 海岸沙丘上的七个哨位和瞭望台，十多辆改装皮卡，迫击炮和机枪，渔村里的几处地下弹药点。
+      en: Seven posts and lookouts on the coastal dunes, a dozen technicals, mortars and machine guns, and a few hidden ammunition stores in the fishing villages.
+    notes:
+      zh: "海岸地段守卡波拉东部的[[div_d4fe68]]，东面就是阿拉齐纳邦联的法里。南方战争中先锋支队从这里出发袭击法里一侧的牧村和水井，战争没有停火协议，地段至今每年几次派皮卡越过边界「侦察」，邦联的自卫队在边界另一侧日夜巡逻。2040 年它和北门地段同时设为常设地段，由突击队轮守；海岸快艇码头也在区段里，快艇队的人上岸后归地段长调遣。罐头厂女工住的渔村夹在哨位之间，宵禁后村里不许点灯。"
+      en: "The Coast Sector holds [[div_d4fe68]] in the east of Kabola, with the Alatsina Confederacy's Fary just beyond. In the Southern War the Vanguard Detachments raided the herding villages and wells on the Fary side from here; the war has no ceasefire, the sector still sends technicals across the border to 'reconnoitre' a few times a year, and the Confederacy's self-defence forces patrol the other side day and night. It was made a standing sector together with the North Gate Sector in 2040 and is manned by the assault teams in turn; the coastal boat pier also lies in the sector, and the boat crews come under the sector chief when ashore. The fishing villages where the cannery women live lie between its posts, and after curfew no lamps may be lit in them."
+
+  - id: mil_r66h19
+    state: div_hm0zqz
+    parent: mil_hcktgf
+    type: garrison
+    names: {zh: 旧军港守备队, en: Old Naval Port Guard}
+    aliases: {zh: [卡波拉旧军港守备队, 运动总部守备队], en: [Kabola Old Naval Port Guard, Movement Headquarters Guard]}
+    founded: "2018.06"
+    hq: div_4pgp0g
+    zone: [div_4pgp0g]
+    colour: "#5C5C5C"
+    garrisons: [poi_ard9j8]
+    strength: 300
+    commander:
+      title: {zh: 守备队长, en: Guard Leader}
+      name: {zh: 西特拉卡·拉扎纳科托, en: Sitraka Razanakoto}
+    motto: {zh: "港务局的门永远有人", en: "The Port Authority door is never unguarded"}
+    honours:
+      - {zh: "夺港纪念章（2018 年全体首批队员佩戴）", en: "Seizure of the Port Badge (worn by all its first members, 2018)"}
+    equipment:
+      zh: 步枪、机枪和几辆装甲皮卡，旧港务局大楼和先锋议会会堂外的沙袋工事，港区各码头的检查站和夜间探照灯。
+      en: Rifles, machine guns and a few armoured technicals, the sandbagged positions outside the old Port Authority building and the Vanguard Council hall, and the checkpoints and night searchlights of the port's quays.
+    notes:
+      zh: "旧军港守备队守卡波拉的城区[[div_4pgp0g]]：运动总部所在的旧港务局大楼、先锋议会会堂、领地行政处、旧海军船坞里的武器作坊和港区走私仓库。它的前身是 2018 年夺港那夜留在港务局门口的那个班，此后一直是运动总部的卫队，2029 年城防指挥部成立时归它指挥，同时负责城区的宵禁。鱼市、罐头厂和走私仓库挤在同一片码头上，守备队在每条通往码头的路口设卡，晚上探照灯扫过港池里半沉的巡逻艇。"
+      en: "The Old Naval Port Guard holds the city proper of Kabola, [[div_4pgp0g]]: the old Port Authority building where the movement has its headquarters, the Vanguard Council hall, the Territory Administration Office, the weapons workshop in the old naval dockyard and the smuggling warehouses of the port. It began as the section left at the door of the Port Authority on the night the port was taken in 2018 and has guarded the movement's headquarters ever since; when the City Defence Command was set up in 2029 it came under it and took on the curfew in the city proper as well. The fish market, the cannery and the smuggling warehouses crowd the same quays, and the guard has a checkpoint at every street leading down to them; at night its searchlights sweep the half-sunk patrol boats in the basin."

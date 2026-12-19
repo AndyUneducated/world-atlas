@@ -115,8 +115,8 @@ forces:
     motto: {zh: "首都在我们心中", en: "The capital in our hearts"}
     honours: []
     equipment:
-      zh: 第 1 装甲旅、第 1 步兵旅、第 21 工兵旅和首都卫戍营，主战坦克约八十辆，另管陆军的陆航团和直升机。
-      en: The 1st Armoured Brigade, the 1st Infantry Brigade, the 21st Engineer Brigade and the capital garrison battalion, with about 80 main battle tanks; it also has charge of the Army's aviation regiment and its helicopters.
+      zh: 第 1 装甲旅、第 1 步兵旅、第 21 工兵旅和首都卫戍司令部，主战坦克约八十辆，另管陆军的陆航团和直升机。
+      en: The 1st Armoured Brigade, the 1st Infantry Brigade, the 21st Engineer Brigade and the Capital Garrison Command, with about 80 main battle tanks; it also has charge of the Army's aviation regiment and its helicopters.
     notes:
       zh: "中央军区负责首都安博哈拉和高原中部的安卡瓦、拉诺梅纳两市，司令部设在安博哈拉兵营。军区掌握着第 1 装甲旅，这是全军的机动预备队，可以在两天内沿瓦塔铁路运到北部或南部前线。拉诺梅纳的山路是援助物资运往伊瓦洛的通道，军区在山口设有检查站，按联邦政府的规定不许公社民兵入境。每年联邦日，首都的阅兵由中央军区组织，第 1 装甲旅的坦克从十二山丘之间开过。"
       en: "The Central Military District covers the capital, Ambohara, and the central highland cities of Ankava and Ranomena, with its headquarters at the Ambohara barracks. It holds the 1st Armoured Brigade, the Army's mobile reserve, which can be carried to the northern or southern front along the Vavambo–Tamata Railway within two days. The mountain road through Ranomena is the route by which aid reaches Ivalo; the district keeps checkpoints on the pass and, by the federal government's rules, lets no commune militia across. Each Federation Day the district stages the parade in the capital, the 1st Armoured Brigade's tanks rolling between the twelve hills."
@@ -189,7 +189,7 @@ forces:
     aliases: {zh: [联邦海军西北舰队], en: [North-West Fleet of the Federal Navy]}
     founded: "2017.08"
     hq: poi_5wbhgr
-    zone: [div_6kfbjm]
+    zone: [div_6kfbjm, div_k84rma]
     colour: "#3E6A9E"
     garrisons: [poi_5wbhgr, poi_wqcb1v]
     strength: 3800
@@ -213,7 +213,7 @@ forces:
     aliases: {zh: [联邦海军东南舰队], en: [South-East Fleet of the Federal Navy]}
     founded: "2017.08"
     hq: poi_ywg404
-    zone: [div_bhwdjs]
+    zone: [div_bhwdjs, div_1gryx7, div_kd5cmc, div_cemejh, div_xkdtff]
     colour: "#2F8C8C"
     garrisons: [poi_ywg404, poi_hp8hde]
     strength: 4200
@@ -263,6 +263,8 @@ forces:
     aliases: {zh: [联邦空军防空司令部], en: [Federal Air Defence Command]}
     founded: "2041.01"
     hq: poi_8b62yv
+    zone: [div_ghttxk]
+    colour: "#7E7AA8"
     garrisons: [poi_8b62yv, poi_v38d9n, poi_qyatem, poi_1n18w7, poi_c2yxgx]
     strength: 3000
     commander:
@@ -344,6 +346,8 @@ forces:
     aliases: {zh: [国民警卫队南部边境警卫司令部], en: [Southern Border Command of the National Guard]}
     founded: "2021.04"
     hq: div_7kqjx0
+    zone: [div_6xpx86, div_j2b0q9, div_cfnr17]
+    colour: "#B5863A"
     strength: 7000
     commander:
       title: {zh: 南部边境警卫司令部司令, en: Commander of the Southern Border Command}
@@ -364,6 +368,8 @@ forces:
     aliases: {zh: [国民警卫队安德里纳大队], en: [Andrina Battalion of the National Guard]}
     founded: "2017.10"
     hq: div_7kqjx0
+    zone: [div_6xpx86, div_j2b0q9]
+    colour: "#E0B860"
     strength: 1100
     commander:
       title: {zh: 安德里纳大队大队长, en: Commander of the Andrina Battalion}
@@ -397,3 +403,283 @@ forces:
     notes:
       zh: "铁路警卫支队在高原战争期间组建，守卫全长约八百五十公里的瓦塔铁路，支队部设在塔马塔。战时它的装甲巡逻列车在夜里开在运兵列车前面，查看铁轨上有没有地雷。现任国民警卫队司令[[per_yap5g8]]在支队干了八年，2025 年起任支队长，她留下的规矩是每一座桥都要有人值夜。"
       en: "The Railway Guard Group was formed in the Highland War to guard the 850-kilometre Vavambo–Tamata Railway, and its headquarters is in Tamata. In the war its armoured patrol trains ran ahead of the troop trains at night, looking for mines on the track. The Guard's present commander, [[per_yap5g8]], served eight years in the group, leading it from 2025, and her rule still stands that every bridge has someone on watch at night."
+
+  # M240: units holding their own ground under the districts, fleets and the National Guard (level 3, zone tier 2),
+  # and the Air Force's fighter wing (level 2, zone tier 1).
+  - id: mil_xfvz7g
+    state: div_mj41d0
+    parent: mil_nv92mc
+    type: division
+    names: {zh: 安博哈拉联邦陆军第 1 高原步兵师, en: 1st Highland Infantry Division}
+    aliases: {zh: [联邦陆军第 1 高原步兵师, 第 1 高原步兵师], en: [1st Highland Infantry Division of the Federal Army]}
+    founded: "2017.06"
+    hq: div_ka7a09
+    zone: [div_ka7a09]
+    colour: "#A0563F"
+    strength: 8500
+    commander:
+      title: {zh: 师长, en: Division Commander}
+      name: {zh: 赫里·拉贾奥纳里韦洛, en: Hery Rajaonarivelo}
+    motto: {zh: "红石山脊是我们的", en: "The red ridges are ours"}
+    equipment:
+      zh: 第 12、第 13 高原步兵旅和一个炮兵团，主战坦克约二十辆，迫击炮和反坦克导弹较多；青吉梅纳县北部山脊上的四十多座碉堡、两道雷场和一条山腰交通壕。
+      en: The 12th and 13th Highland Infantry Brigades and an artillery regiment, about 20 main battle tanks and a good many mortars and anti-tank missiles; more than forty bunkers, two minefields and a hillside communication trench on the ridges of northern Tsingimena County.
+    notes:
+      zh: "第 1 高原步兵师守停火线西段，防区是瓦凡博以北的封闭军事管理县[[div_ka7a09]]，对面就是阿瓦拉齐第二集团军的阵地。2018 至 2020 年它在高原北缘的红色石灰岩山脊上挡住了阿瓦拉齐人民军向瓦凡博港的推进，此后再没有离开这里。第 12 高原步兵旅守西面靠海的三道山脊，第 13 高原步兵旅守东面的山口公路，两旅每半年对换一次阵地；县里只剩几个放牧的村子，进出都要师部签发的通行证。师部设在县城旧邮局里，北部军区司令[[per_xhymq6]]曾在 2036 至 2041 年任师长。"
+      en: "The 1st Highland Infantry Division holds the western sector of the ceasefire line, in the closed military county of [[div_ka7a09]] north of Vavambo, facing the positions of the Avaratsy Second Army. In 2018–2020 it stopped the Avaratsy People's Army's drive on the port of Vavambo on the red limestone ridges of the northern edge of the plateau, and it has never left them since. The 12th Highland Infantry Brigade holds the three seaward ridges in the west and the 13th the pass road in the east, the two changing places every six months; only a few herding villages remain in the county, and every coming and going needs a pass from division headquarters. Headquarters is in the old county post office, and [[per_xhymq6]], now commander of the Northern Military District, led the division from 2036 to 2041."
+
+  - id: mil_przeg1
+    state: div_mj41d0
+    parent: mil_nv92mc
+    type: division
+    names: {zh: 安博哈拉联邦陆军第 2 高原步兵师, en: 2nd Highland Infantry Division}
+    aliases: {zh: [联邦陆军第 2 高原步兵师, 第 2 高原步兵师], en: [2nd Highland Infantry Division of the Federal Army]}
+    founded: "2017.06"
+    hq: poi_tv2tve
+    zone: [div_bmq08b, div_30w1k4]
+    colour: "#C77B4A"
+    strength: 9500
+    commander:
+      title: {zh: 师长, en: Division Commander}
+      name: {zh: 西特拉卡·拉纳德扎纳里, en: Sitraka Ranadzanary}
+    motto: {zh: "北路不通", en: "The north road stays shut"}
+    titles:
+      - {zh: "「北缘师」（高原战争中士兵自己起的名字，联邦议会 2021 年决议沿用）", en: "\"The Northern Edge Division\" (the soldiers' own name from the Highland War, kept by a Federal Assembly resolution of 2021)"}
+    honours:
+      - {zh: "高原战争英勇十字（集体嘉奖，2020，表彰在高原北缘的防御）", en: "Highland War Cross of Valour (unit citation, 2020, for the defence of the northern edge of the plateau)"}
+    equipment:
+      zh: 第 11 机械化旅、第 14 高原步兵旅和一个炮兵团，主战坦克约四十辆，步兵战车约一百二十辆；安多哈瓦里县的主碉堡线、高原北路上的铁丝网和雷区，阿纳拉梅纳县林间的二十几座边防哨所。
+      en: The 11th Mechanised Brigade, the 14th Highland Infantry Brigade and an artillery regiment, with about 40 main battle tanks and some 120 infantry fighting vehicles; the main bunker line in Andohavary County, the wire and minefields across the Highland North Road, and some twenty border posts in the forests of Analamena County.
+    notes:
+      zh: "第 2 高原步兵师守停火线中段和东端：[[div_bmq08b]]是联邦碉堡线最长的一段，高原北路从阿瓦拉齐的马罗瓦托翻过高原北缘，在这里被铁丝网和雷区截断；[[div_30w1k4]]的林区面对马索沃利的菲拉纳，边界那边同样是铁丝网和雷场。第 11 机械化旅驻在高原北路后面的山脊营地里，是军区唯一能在停火线上发起反冲击的部队；第 14 高原步兵旅分散在阿纳拉梅纳的林间哨所，兼管翻山逃来的马索沃利人的收容。师部就设在[[poi_tv2tve]]旁的营地里，口岸开放的日子由师里的宪兵排维持秩序。现任陆军司令[[per_8xysmn]]和他当年的营长[[per_n1e5qa]]都出自这个师。"
+      en: "The 2nd Highland Infantry Division holds the centre and the eastern end of the ceasefire line. [[div_bmq08b]] has the longest stretch of the Federation's bunker line, where the Highland North Road climbs over the northern edge of the plateau from Marovato in Avaratsy and is cut by wire and minefields; the forests of [[div_30w1k4]] face Firana in Masovoly, with wire and minefields on that side too. The 11th Mechanised Brigade lies in ridge camps behind the North Road, the only force in the district able to counter-attack on the line, while the 14th Highland Infantry Brigade is spread among the forest posts of Analamena and also takes in the Masovoly people who come over the hills. Division headquarters sits in the camp beside the [[poi_tv2tve]], and on the days the crossing opens the division's military police platoon keeps order. The present Army commander, [[per_8xysmn]], and his old battalion commander, [[per_n1e5qa]], both came out of this division."
+
+  - id: mil_y5znp8
+    state: div_mj41d0
+    parent: mil_nv92mc
+    type: brigade
+    names: {zh: 安博哈拉联邦陆军第 2 步兵旅, en: 2nd Infantry Brigade}
+    aliases: {zh: [联邦陆军第 2 步兵旅], en: [2nd Infantry Brigade of the Federal Army]}
+    founded: "2017.06"
+    hq: poi_6wb6a4
+    zone: [div_wdt3x8, div_6g4zan]
+    colour: "#7A6A3A"
+    garrisons: [poi_6wb6a4]
+    strength: 3000
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 米哈里·拉库托马拉拉, en: Mihary Rakotomalala}
+    motto: {zh: "港口在背后", en: "The port at our backs"}
+    equipment:
+      zh: 三个步兵营、一个轻型装甲侦察连和一个运输营，轮式装甲车约六十辆；齐拉卡海岸公路上的检查站和三座碉堡。
+      en: Three infantry battalions, a light armoured reconnaissance company and a transport battalion, with about sixty wheeled armoured vehicles; the checkpoint and three bunkers on the Tsiraka coast road.
+    notes:
+      zh: "第 2 步兵旅驻在[[div_wdt3x8]]东头的[[poi_6wb6a4]]，与北部军区司令部同在一个营区，是军区的预备队，停火线吃紧时两个小时就能开上山口公路。它的另一块防区是瓦凡博西南的[[div_6g4zan]]，西岸战争以后，旅里轮派一个营守着通往贾巴利亚马尔萨的海岸公路检查站和沿海的三座碉堡，查验过往的卡车和渔船。旅里的义务兵多是瓦凡博本地人，周末可以回家，在军区里被看作最好的差事；高原战争中运输营的卡车冒着炮火往山上送弹药，许多码头工人家的儿子就在那时开过车。"
+      en: "The 2nd Infantry Brigade is quartered at the [[poi_6wb6a4]] at the eastern end of [[div_wdt3x8]], in the same compound as Northern District headquarters, and is the district's reserve, able to be up the pass road within two hours when the line is pressed. Its other ground is [[div_6g4zan]] south-west of Vavambo: since the West Coast War one of its battalions in turn has manned the checkpoint and three coastal bunkers on the road to Marsa in Jabaliya, checking the lorries and fishing boats that pass. Most of its national servicemen are from Vavambo and can go home at weekends, counted the best posting in the district; in the Highland War the transport battalion's lorries took ammunition up the mountain under fire, and many a dockworker's son drove one."
+
+  - id: mil_t3a4gg
+    state: div_mj41d0
+    parent: mil_63vgqa
+    type: garrison
+    names: {zh: 安博哈拉首都卫戍司令部, en: Ambohara Capital Garrison Command}
+    aliases: {zh: [首都卫戍司令部, 安博哈拉卫戍司令部], en: [Capital Garrison Command of Ambohara]}
+    founded: "2021.05"
+    hq: div_wy680t
+    zone: [div_yppx0k, div_37nga9, div_d2hfhf, div_5he6xk, div_wy680t]
+    colour: "#5E8F6A"
+    garrisons: [poi_ff3p4v]
+    strength: 2200
+    commander:
+      title: {zh: 首都卫戍司令, en: Commander of the Capital Garrison}
+      name: {zh: 朱利安·拉扎卡里韦洛, en: Julien Razakarivelo}
+    motto: {zh: "十二座山丘，一个都不少", en: "Twelve hills, not one less"}
+    equipment:
+      zh: 首都卫戍营、一个宪兵营、一个仪仗连和联邦军乐团，轮式装甲车约二十辆；战时可接管首都的国民警卫队大队和机场警卫。
+      en: The capital garrison battalion, a military police battalion, a guard of honour company and the Federal Band, with about twenty wheeled armoured vehicles; in war it can take over the National Guard's capital battalion and the airport guard.
+    notes:
+      zh: "首都卫戍司令部 2021 年由原来的首都卫戍营扩编而成，守首都的五个城区：老城[[div_yppx0k]]的总统山、议会山和联邦最高法院，[[div_37nga9]]的大学和总医院，[[div_d2hfhf]]的国际机场，[[div_5he6xk]]的中央市场和体育场，以及驻军区[[div_wy680t]]的各大机关。平时它只管机关警卫、联邦日阅兵和议会开幕的仪仗，首都的治安由警察和国民警卫队负责；一旦宣布紧急状态，首都的武装力量统一归卫戍司令指挥。高原战争中阿瓦拉齐的远程火箭曾两次落在伦巴拉瓦的台地上，此后机场周围修了三座防空掩体。卫戍司令每年复活节后的星期一主持新兵宣誓礼。"
+      en: "The Capital Garrison Command was built up in 2021 from the old capital garrison battalion and holds the capital's five urban districts: the President's Hill, Parliament Hill and the Federal Supreme Court in the old town of [[div_yppx0k]], the university and general hospital of [[div_37nga9]], the international airport in [[div_d2hfhf]], the central market and stadium of [[div_5he6xk]], and the headquarters in the garrison district of [[div_wy680t]]. In peacetime it guards the ministries and provides the Federation Day parade and the guard of honour at the opening of the Assembly, leaving public order to the police and the National Guard; once a state of emergency is declared, every armed force in the capital comes under the garrison commander. In the Highland War Avaratsy's long-range rockets twice fell on the Lembalava plateau, and three air-raid shelters have since been dug round the airport. The garrison commander presides at the recruits' oath every Easter Monday."
+
+  - id: mil_svk5f5
+    state: div_mj41d0
+    parent: mil_63vgqa
+    type: brigade
+    names: {zh: 安博哈拉联邦陆军第 1 步兵旅, en: 1st Infantry Brigade}
+    aliases: {zh: [联邦陆军第 1 步兵旅], en: [1st Infantry Brigade of the Federal Army]}
+    founded: "2017.06"
+    hq: poi_za5a4d
+    zone: [div_95snt7, div_h2vs70]
+    colour: "#3F6B4F"
+    garrisons: [poi_za5a4d]
+    strength: 3200
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 拉多·安德里亚奈纳, en: Rado Andrianaina}
+    motto: {zh: "东边的门由我们看", en: "We keep the eastern gates"}
+    equipment:
+      zh: 三个步兵营、一个迫击炮连和一个工兵连，轮式装甲车约五十辆；安博迪阿拉县的林间哨所和军事管理区，瓦瓦哈迪山口的检查站。
+      en: Three infantry battalions, a mortar company and an engineer company, with about fifty wheeled armoured vehicles; the forest posts and military restricted valleys of Ambodiala County and the checkpoint on the Vavahady pass.
+    notes:
+      zh: "第 1 步兵旅的营房在首都的[[poi_za5a4d]]，防区却是中央军区东面的两个边境县：首都东北的[[div_95snt7]]隔着山脊面对马索沃利的菲拉纳和伊瓦洛，靠近边界的几处山谷划为军事管理区；拉诺梅纳东北的[[div_h2vs70]]是通往伊瓦洛的门户，旅里在山口设着检查站。三个营轮流上山，一个营守安博迪阿拉的林间哨所，一个营守瓦瓦哈迪山口，一个营在首都休整训练。按联邦政府的规定，山口检查站不许伊瓦洛的公社民兵带枪入境，每辆援助卡车都要登记，检查站的军官说，他们见过最多的武器是公社司机的柴刀。中央军区司令[[per_jx9bkp]]曾在 2035 至 2040 年任旅长。"
+      en: "The 1st Infantry Brigade's barracks are the [[poi_za5a4d]] in the capital, but its ground is the two border counties on the Central District's east: [[div_95snt7]] north-east of the capital, facing Firana in Masovoly and Ivalo across the ridge, with several valleys near the border declared military restricted zones; and [[div_h2vs70]] north-east of Ranomena, the gateway to Ivalo, where the brigade keeps the checkpoint on the pass. Its three battalions take turns: one in the forest posts of Ambodiala, one on the Vavahady pass and one resting and training in the capital. By federal rule no Ivalo commune militia may cross the pass armed and every aid lorry is logged; the checkpoint officers say the commonest weapon they see is a commune driver's machete. [[per_jx9bkp]], now commander of the Central District, led the brigade from 2035 to 2040."
+
+  - id: mil_xv0fnz
+    state: div_mj41d0
+    parent: mil_0fe1r2
+    type: division
+    names: {zh: 安博哈拉联邦陆军第 3 步兵师, en: 3rd Infantry Division (Ambohara)}
+    aliases: {zh: [联邦陆军第 3 步兵师, 安博哈拉第 3 步兵师], en: [3rd Infantry Division of the Ambohara Federal Army]}
+    founded: "2017.06"
+    hq: div_6xpx86
+    zone: [div_6xpx86, div_8sj5ge]
+    colour: "#C59A42"
+    strength: 7000
+    commander:
+      title: {zh: 师长, en: Division Commander}
+      name: {zh: 赫里佐·拉索阿奈沃, en: Herizo Rasoanaivo}
+    motto: {zh: "守住每一座村庄", en: "Hold every village"}
+    equipment:
+      zh: 第 31、第 32 步兵旅和一个炮兵营，轻型装甲巡逻车约一百五十辆，一个直升机中队配属；拉拉宁巴托县边境碉堡线上的二十多座连级据点和瓦托索阿矿区的哨所。
+      en: The 31st and 32nd Infantry Brigades and an artillery battalion, about 150 light armoured patrol vehicles and an attached helicopter squadron; more than twenty company strongpoints on the border bunker line of Lalanimbato County and the posts round the Vatosoa mines.
+    notes:
+      zh: "第 3 步兵师是伊索卡人民战争的主力，防区是安德里纳以南的边境县[[div_6xpx86]]和东南山谷里的蓝宝石矿区[[div_8sj5ge]]。第 31 步兵旅守拉拉宁巴托的碉堡线和通往伊索卡的山路，夜里山路只许军车通行；第 32 步兵旅守瓦托索阿的矿镇和淘宝人的棚屋区，第二纵队曾三次越境袭击这里的矿区，绑走过公司的工程师。全师按连分散在二十多个据点里，与国民警卫队安德里纳大队和各村的自卫联防共用观察塔，直升机中队负责把伤员送到安德里纳。总参谋长[[per_kqgtz1]]和南部军区司令[[per_ds2hm6]]都当过这个师的师长。"
+      en: "The 3rd Infantry Division carries the main weight of the Isoka People's War; its ground is the border county of [[div_6xpx86]] south of Andrina and the sapphire fields of [[div_8sj5ge]] in the south-eastern valleys. The 31st Infantry Brigade holds the Lalanimbato bunker line and the mountain roads into Isoka, closed at night to all but military traffic; the 32nd holds the mining town of Vatosoa and the diggers' shanties, where the Second Column has raided the mines three times across the border and once carried off a company's engineers. The division is spread by companies among more than twenty strongpoints, sharing the watchtowers with the National Guard's Andrina Battalion and the village defence leagues, and its helicopter squadron flies the wounded to Andrina. Both the Chief of the General Staff, [[per_kqgtz1]], and the Southern District's commander, [[per_ds2hm6]], have commanded it."
+
+  - id: mil_3fpnpb
+    state: div_mj41d0
+    parent: mil_0fe1r2
+    type: brigade
+    names: {zh: 安博哈拉联邦陆军第 3 步兵旅, en: 3rd Infantry Brigade (Ambohara)}
+    aliases: {zh: [联邦陆军第 3 步兵旅, 安博哈拉第 3 步兵旅], en: [3rd Infantry Brigade of the Federal Army]}
+    founded: "2017.06"
+    hq: div_cfnr17
+    zone: [div_cfnr17, div_dnvecq]
+    colour: "#8C6A2A"
+    garrisons: [poi_8gd6gg]
+    strength: 2800
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 齐奥里·兰德里亚纳里索阿, en: Tsiory Randrianarisoa}
+    motto: {zh: "最紧的一段交给我们", en: "Give us the tightest stretch"}
+    honours:
+      - {zh: "安巴罗之围纪念章（集体颁发，2022，表彰安巴罗海岸行动和撤军后的难民接收）", en: "Siege of Ambaro Commemorative Medal (awarded to the unit, 2022, for the Ambaro coastal operation and receiving the refugees after the withdrawal)"}
+    equipment:
+      zh: 三个步兵营和一个侦察连，轻型装甲巡逻车约八十辆，配小型无人机；滕德龙巴托县边界上的十二座连级据点，安博希马尼特拉县联邦干线上的护路哨。
+      en: Three infantry battalions and a reconnaissance company, about eighty light armoured patrol vehicles and small drones; twelve company strongpoints on the border of Tendrombato County and the road guard posts on the federal highway through Ambohimanitra County.
+    notes:
+      zh: "第 3 步兵旅原驻[[poi_8gd6gg]]，参加过安巴罗之围；2038 年第二纵队在[[div_cfnr17]]伏击了一支车队之后，它整旅前移到这个县，那里西面是伊索卡游击队控制的卡里，西南是齐马罗沃的伊拉希，是联邦南部边境上最紧张的一段。旅里的三个营沿边界的丘陵守着十二座据点，常与驻安帕尼野战训练场的特种作战司令部一起行动，边界那边的沃希巴托山洞里就是第三纵队的指挥部。北面的[[div_dnvecq]]由旅里的一个连护路，联邦干线雨季常塌方，游击队也爱在那里埋雷。近年第三纵队经安巴罗托管地与联邦接触，旅长有时要在夜里接待从山里出来、举着白布的人。"
+      en: "The 3rd Infantry Brigade was based at the [[poi_8gd6gg]] and fought in the Siege of Ambaro. In 2038, after the Second Column ambushed a convoy in [[div_cfnr17]], the whole brigade moved forward into that county, with Kary, held by the Isoka guerrillas, to the west and Ilahy in Tsimarovo to the south-west: the tightest stretch of the Federation's southern border. Its three battalions hold twelve strongpoints in the border hills and often work with the Special Operations Command from the Ampany field range; across the border, in the caves of Vohibato, is the Third Column's command post. To the north, a company guards the federal highway through [[div_dnvecq]], where the road slides in the rains and the guerrillas like to lay mines. Since the Third Column opened contacts with the Federation through the Ambaro Trust Territory, the brigade commander has sometimes had to receive, at night, people coming out of the hills under a white cloth."
+
+  - id: mil_kktfxv
+    state: div_mj41d0
+    parent: mil_5g4665
+    type: battalion
+    names: {zh: 安博哈拉国民警卫队安帕尼边境大队, en: National Guard Ampany Border Battalion}
+    aliases: {zh: [国民警卫队安帕尼边境大队, 安帕尼边境大队], en: [Ampany Border Battalion of the National Guard]}
+    founded: "2019.02"
+    hq: div_cfnr17
+    zone: [div_cfnr17]
+    colour: "#D1A04A"
+    strength: 1000
+    commander:
+      title: {zh: 安帕尼边境大队大队长, en: Commander of the Ampany Border Battalion}
+      name: {zh: 沃阿哈里·拉贝马纳纳, en: Voahary Rabemanana}
+    motto: {zh: "最后一座塔", en: "The last tower"}
+    equipment:
+      zh: 三个中队和一个警犬分队，轮式装甲巡逻车约二十五辆，滕德龙巴托县边界上的十八座观察塔和四个公路检查站。
+      en: Three companies and a dog team, about twenty-five wheeled armoured patrol vehicles, eighteen watchtowers and four road checkpoints on the border of Tendrombato County.
+    notes:
+      zh: "安帕尼边境大队 2019 年伊索卡人民战争爆发时组建，守[[div_cfnr17]]边界上的十八座观察塔和四个公路检查站，是国民警卫队伤亡最重的大队。它的观察塔与陆军第 3 步兵旅的据点交错排列，塔上的警卫队员负责登记从卡里和齐马罗沃方向过来的每一个人：难民、走私客、从游击队里逃出来的少年。2030 年代每年都有塔被游击队夜袭，大队在训练场边的墓园里埋了六十多名队员。近年逃出来的少年越来越多，大队在县城开了一处临时收容所，由教会的修女照看，等内政部登记后再送往安置村。"
+      en: "The Ampany Border Battalion was formed when the Isoka People's War broke out in 2019 and holds the eighteen watchtowers and four road checkpoints on the border of [[div_cfnr17]]; it has lost more men than any other battalion of the National Guard. Its towers alternate with the strongpoints of the Army's 3rd Infantry Brigade, and the guardsmen in them log everyone who comes from the direction of Kary and Tsimarovo: refugees, smugglers and teenagers who have escaped from the guerrillas. In the 2030s the guerrillas raided a tower by night every year, and the battalion has buried more than sixty of its members in the cemetery by the training range. With more and more escaped teenagers coming over lately, it has opened a temporary shelter in the county town, kept by church sisters, where they wait to be registered by the Ministry of the Interior before going on to the resettlement villages."
+
+  - id: mil_24dbmd
+    state: div_mj41d0
+    parent: mil_zx15e8
+    type: garrison
+    names: {zh: 安博哈拉联邦海军瓦凡博基地司令部, en: Vavambo Naval Base Command}
+    aliases: {zh: [联邦海军瓦凡博基地司令部, 瓦凡博基地司令部], en: [Federal Navy Vavambo Base Command]}
+    founded: "2017.08"
+    hq: poi_5wbhgr
+    zone: [div_k84rma]
+    colour: "#5A86B8"
+    garrisons: [poi_5wbhgr]
+    strength: 900
+    commander:
+      title: {zh: 瓦凡博基地司令, en: Commander of the Vavambo Naval Base}
+      name: {zh: 拉莱娜·拉库托扎菲, en: Lalaina Rakotozafy}
+    motto: {zh: "港池里没有陌生的船", en: "No stranger in the basin"}
+    equipment:
+      zh: 一个基地警卫连、一个港口防御分队（水下声呐、防潜网和港口巡逻艇）、两座干船坞的海军修理厂、油库和弹药库。
+      en: A base guard company, a harbour defence unit (underwater sonar, anti-submarine nets and harbour launches), a naval repair yard in the two dry docks, a fuel depot and a magazine.
+    notes:
+      zh: "瓦凡博基地司令部管着[[div_k84rma]]海湾岸边的[[poi_5wbhgr]]：两道防波堤围出的港池、造船厂的两座干船坞和油码头旁的海军油库，基地与商港和炼油厂紧挨在一起，港区的工人进出都要过海军的岗。司令部负责港池的防御和基地的后勤，每年开春组织扫雷分队重新清扫港外的航道，也管着高原战争时布下、至今没有完全清除的老雷区的海图。2019 年阿瓦拉齐的鱼雷艇曾试图夜袭港池，被防波堤上的岸炮打退，那门炮现在立在司令部门口。"
+      en: "The Vavambo Naval Base Command runs the [[poi_5wbhgr]] on the bay shore of [[div_k84rma]]: the basin enclosed by two breakwaters, the two dry docks of the shipyard and the naval fuel depot beside the oil jetty. The base lies hard against the commercial port and the refinery, and the port's workers pass a naval sentry on their way in and out. The command is responsible for the basin's defence and the base's logistics, organises the minesweepers' sweep of the approaches every spring, and keeps the charts of the old minefields laid in the Highland War, not all of which have been cleared. In 2019 Avaratsy torpedo boats tried a night raid on the basin and were driven off by the shore gun on the breakwater, which now stands at the command's door."
+
+  - id: mil_vzz0y3
+    state: div_mj41d0
+    parent: mil_cf30mx
+    type: garrison
+    names: {zh: 安博哈拉联邦海军安帕尼基地司令部, en: Ampany Naval Base Command}
+    aliases: {zh: [联邦海军安帕尼基地司令部, 安帕尼基地司令部], en: [Federal Navy Ampany Base Command]}
+    founded: "2017.08"
+    hq: poi_ywg404
+    zone: [div_1gryx7]
+    colour: "#4FA3A3"
+    garrisons: [poi_ywg404]
+    strength: 700
+    commander:
+      title: {zh: 安帕尼基地司令, en: Commander of the Ampany Naval Base}
+      name: {zh: 托乔·安德里亚马纳利纳, en: Tojo Andriamanalina}
+    motto: {zh: "船回来，就有人修", en: "When a ship comes home, someone mends it"}
+    equipment:
+      zh: 一个基地警卫连、修船厂、油库、水兵营房和海军陆战营的营区；港口巡逻艇和一个潜水作业分队。
+      en: A base guard company, the repair yard, the fuel depot, the sailors' barracks and the marine battalion's lines; harbour launches and a diving team.
+    notes:
+      zh: "安帕尼基地司令部管着[[div_1gryx7]]岩石岸边的[[poi_ywg404]]，那是东南舰队的母港：两道防波堤后面的修船厂、油库、水兵营房，以及联邦唯一的两栖部队海军陆战营的营区。修船厂的工人一半是退役水兵，船坞里常年停着待修的巡逻艇和登陆舰。基地离伊索卡游击队控制的卡里只有六十多公里，2031 年游击队用迫击炮夜袭过油库，此后基地外围由陆战营和国民警卫队共同巡逻。安巴罗之围撤军时，上千名难民就是在这里的码头上岸的。"
+      en: "The Ampany Naval Base Command runs the [[poi_ywg404]] on the rocky shore of [[div_1gryx7]], the South-East Fleet's home port: the repair yard, fuel depot and sailors' barracks behind two breakwaters, and the lines of the marine battalion, the Federation's only amphibious unit. Half the yard's workers are retired sailors, and patrol boats and landing ships always wait in its docks for repair. The base is little more than sixty kilometres from Kary, held by the Isoka guerrillas, who mortared the fuel depot one night in 2031; since then the marines and the National Guard have patrolled its perimeter together. On the withdrawal from the Siege of Ambaro, more than a thousand refugees came ashore on its quays."
+
+  - id: mil_pt7dt1
+    state: div_mj41d0
+    parent: mil_cf30mx
+    type: garrison
+    names: {zh: 安博哈拉联邦海军塔马塔基地司令部, en: Tamata Naval Base Command}
+    aliases: {zh: [联邦海军塔马塔基地司令部, 塔马塔基地司令部], en: [Federal Navy Tamata Base Command]}
+    founded: "2017.08"
+    hq: poi_hp8hde
+    zone: [div_kd5cmc, div_cemejh]
+    colour: "#3B7FA0"
+    garrisons: [poi_hp8hde]
+    strength: 600
+    commander:
+      title: {zh: 塔马塔基地司令, en: Commander of the Tamata Naval Base}
+      name: {zh: 费诺·拉韦洛乔纳, en: Feno Ravelojaona}
+    motto: {zh: "司令部的门口，舰队的码头", en: "Headquarters' door, the fleet's quay"}
+    equipment:
+      zh: 一个基地警卫连、补给码头和油库、海军通信中心，努西安巴托岛上的灯塔和海军信号站。
+      en: A base guard company, the supply quay and fuel depot, the naval communications centre, and the lighthouse and naval signal station on Nosy Ambato.
+    notes:
+      zh: "塔马塔基地司令部管着[[div_kd5cmc]]珊瑚礁岬角上的[[poi_hp8hde]]和外海的离岛[[div_cemejh]]。基地里设着联邦海军司令部和海军通信中心，东南舰队的舰艇在这里补给，美国的援助船队高原战争时也在这里卸货；岬角另一侧是渔港和罐头厂，基地的警卫连认得每一条渔船。努西安巴托岛上的灯塔旁有一座海军信号站，监视进出塔马塔港的航道。基地司令兼管海军司令部的警卫和礼仪，联邦日的海上检阅也由他组织。"
+      en: "The Tamata Naval Base Command runs the [[poi_hp8hde]] on the coral headland of [[div_kd5cmc]] and the offshore island of [[div_cemejh]]. The base houses Federal Navy headquarters and the naval communications centre; the South-East Fleet's ships take on supplies here, and in the Highland War the American aid convoys unloaded here. On the other side of the headland lie the fishing harbour and the cannery, and the base guard company knows every fishing boat. Beside the lighthouse on Nosy Ambato a naval signal station watches the approaches to the port of Tamata. The base commander also has charge of the guard and ceremonies of Navy headquarters and organises the Federation Day review at sea."
+
+  - id: mil_0s070y
+    state: div_mj41d0
+    parent: mil_y2pvfj
+    type: air_command
+    names: {zh: 安博哈拉联邦空军第一航空联队, en: 1st Air Wing (Ambohara)}
+    aliases: {zh: [联邦空军第一航空联队], en: [1st Air Wing of the Federal Air Force]}
+    founded: "2029.04"
+    hq: poi_ggct26
+    zone: [div_vyydqw]
+    colour: "#6F8FB0"
+    garrisons: [poi_ggct26, poi_qm30rp]
+    strength: 2000
+    commander:
+      title: {zh: 联队长, en: Wing Commander}
+      name: {zh: 洛瓦·安德里安扎菲, en: Lova Andrianjafy}
+    motto: {zh: "十分钟升空", en: "Airborne in ten minutes"}
+    equipment:
+      zh: 三个喷气战斗机中队，约三十六架美制多用途战斗机，一个教练机中队和一个维修大队；安帕尼空军基地三千米跑道、加固机库和安帕尼空军靶场。
+      en: Three jet fighter squadrons with about thirty-six American multi-role fighters, a trainer squadron and a maintenance group; the 3,000-metre runway and hardened shelters of Ampany Air Base, and the Ampany air range.
+    notes:
+      zh: "第一航空联队 2029 年接收第一批美制战斗机时组建，是拉诺瓦岛上唯一的喷气战斗机部队，三个中队全部驻在[[div_vyydqw]]的[[poi_ggct26]]。它的值班双机要在十分钟内升空，北面拦截越过停火线的阿瓦拉齐飞机，南面为第 3 步兵师和特种作战司令部提供近距离支援；联队的飞机也在[[poi_qm30rp]]练习对地攻击。飞行员大多在美国受训，基地外的家属区里，许多人家客厅挂着海外航校的毕业照。基地离南部边境不远，2031 年油库遭迫击炮袭击后，跑道周围加修了加固机库。"
+      en: "The 1st Air Wing was formed in 2029 when the first American fighters arrived and is the only jet fighter force on Ranova, its three squadrons all at the [[poi_ggct26]] in [[div_vyydqw]]. Its alert pair must be airborne within ten minutes, to intercept Avaratsy aircraft crossing the ceasefire line in the north or to give close support to the 3rd Infantry Division and the Special Operations Command in the south; its aircraft practise ground attack on the [[poi_qm30rp]]. Most of its pilots trained in the United States, and in the married quarters outside the base many living rooms have a graduation photograph from a flying school abroad hanging on the wall. The base is not far from the southern border, and after the mortar attack on the naval fuel depot in 2031 hardened shelters were built round the runway."

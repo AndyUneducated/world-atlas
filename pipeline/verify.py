@@ -7,6 +7,7 @@ Each check prints ok or FAIL with the offenders; any FAIL exits 1.
 from __future__ import annotations
 
 import json
+import yaml
 import math
 import re
 import sys
@@ -492,7 +493,8 @@ def check_models(ents: dict) -> dict[str, list[str]]:
             continue
         c = e.get("climate")
         name = e["names"]["zh"]
-        if not c and e["subtype"] != "dependency":  # a territory has an overview text, no figures of its own
+        ward = e["id"] in WARD_FILES_IDS
+        if not c and e["subtype"] != "dependency" and not ward:  # a territory has an overview text; a ward (M238) its city's
             climate.append(f"{name}: none")
         elif c:
             m = c["months"]
@@ -842,6 +844,12 @@ def _place_wonders(ents: dict) -> list[str]:
     return bad
 
 
+# M238–M239: the wards of the states' cities on Vedra and Ranova, from their own files
+WARD_FILES_IDS = {d["id"] for f in sorted((ROOT / "world" / "divisions").glob("*-wards.yaml"))
+                  for d in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("divisions") or []}
+WARD_INTRO = 100
+
+
 def check_intros(ents: dict) -> dict[str, list[str]]:
     """Intro length (M116): nations, territories, cities, parties and wonders at least 800 zh characters;
     districts, expressways and territorial highways at least 400."""
@@ -849,6 +857,8 @@ def check_intros(ents: dict) -> dict[str, list[str]]:
     for e in ents.values():
         if e.get("wonder") or e.get("kind") == "party" or e.get("subtype") in ("country", "dependency", "locality"):
             least = INTRO_LONG
+        elif e["id"] in WARD_FILES_IDS:
+            least = WARD_INTRO  # M239: a state's city's district or county, a short card beside its city's
         elif e.get("subtype") == "borough" or e.get("network") in SEGMENTED_NETWORKS:
             least = INTRO_SHORT
         else:
@@ -1132,6 +1142,29 @@ def check_forces(world: World, ents: dict) -> dict[str, list[str]]:
     return {"armed forces (M229)": bad}
 
 
+def check_footholds(ents: dict) -> dict[str, list[str]]:
+    """M237: no division holds a foothold on another's land: every piece of a territory, city or district other than
+    its largest, and the one holding its centre (its town), stands alone, bordering none of its siblings (the same
+    level under the same parent). An island of its own is an ordinary holding; a strip on a neighbour's island is not."""
+    G = {f["properties"]["id"]: shape(f["geometry"]).buffer(0) for f in load("divisions.geojson")["features"]}
+    parts = lambda g: sorted(list(g.geoms) if g.geom_type.startswith("Multi") else [g], key=lambda p: -p.area)
+    bad = []
+    for sub in ("dependency", "locality", "borough"):
+        ids = [i for i in G if ents.get(i, {}).get("subtype") == sub]
+        tree = STRtree([G[i] for i in ids])
+        for i in ids:
+            c = ents[i].get("center")
+            cp = Point(c) if c else None
+            for p in parts(G[i])[1:]:
+                if cp is not None and p.buffer(1e-4).contains(cp):
+                    continue
+                nb = next((ids[k] for k in tree.query(p.buffer(1e-6)) if ids[k] != i and ents[ids[k]].get("parent") == ents[i].get("parent")
+                           and p.distance(G[ids[k]]) < 1e-6), None)
+                if nb:
+                    bad.append(f"{i} {ents[i]['names']['zh']}: a piece ({p.area / G[i].area:.1%}) on {ents[nb]['names']['zh']}'s land")
+    return {"no division holds a foothold on another's land (M237)": bad}
+
+
 def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
     """The search box's explore list reaches everything it is meant to (M177), by the rules SearchBox follows: every
     state sits under China, the United States or an island of states (an island region's bounds hold its centre);
@@ -1178,7 +1211,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents)):
+                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents), lambda: check_footholds(ents)):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))

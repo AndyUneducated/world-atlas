@@ -59,6 +59,9 @@ def _overland(out, hole):
         hole[win] &= h
 
 
+_FOOTHOLD_PX = 2  # a piece this close to another division's land borders it, though a strait a pixel wide parts them
+
+
 def _contiguous(labels: np.ndarray, mask: np.ndarray, overland: bool = False, home=None) -> np.ndarray:
     """Each label cut to its largest piece and its offshore islands; land-locked fragments go to the
     nearest labelled pixel, or with `overland` to the labelled land they border. With `home`
@@ -595,6 +598,138 @@ def partition(mask, wx, wy, seeds, targets, cell, tolerance=0.01, rounds=16, sea
                             home=None if home is None else home - (y0, x0))
         best_err = np.abs(np.bincount(best[mask], minlength=len(seeds)) * cell - targets) / targets
     return best, best_err, mask
+
+
+def drop_footholds(city_r: np.ndarray, dist_r: np.ndarray, district_city, city_home=None, dist_home=None) -> tuple[np.ndarray, np.ndarray]:
+    """M237: the last pass after the cities and their districts are laid out: a piece of a city beside another city's
+    land (within _FOOTHOLD_PX), other than its largest and the one holding its seat (city_home, a (row, col) per
+    city), goes to that neighbour, and to the neighbour's nearest district; the same for districts within a city
+    (dist_home). Only such pieces change, so the rest of the layout stays as it was."""
+    city_r, dist_r = city_r.copy(), dist_r.copy()
+    district_city = np.asarray(district_city)
+
+    def keep(comp, sizes, home):
+        main = {1 + int(np.argmax(sizes[1:]))}
+        if home is not None:
+            y, x = home
+            if 0 <= y < comp.shape[0] and 0 <= x < comp.shape[1] and comp[y, x]:
+                main.add(int(comp[y, x]))
+        return main
+
+    for ci in np.unique(city_r[city_r >= 0]):
+        comp, n = ndimage.label(city_r == ci)
+        if n < 2:
+            continue
+        sizes = np.bincount(comp.ravel())
+        main = keep(comp, sizes, None if city_home is None else city_home[ci])
+        for k in range(1, n + 1):
+            if k in main:
+                continue
+            piece = comp == k
+            # a piece holding most of one of the city's districts is that district's land, not a foothold
+            here = dist_r[piece]
+            own = np.flatnonzero(district_city == ci)
+            if any((here == d).sum() * 2 > (dist_r == d).sum() for d in own if (dist_r == d).any()):
+                continue
+            near = ndimage.binary_dilation(piece, iterations=_FOOTHOLD_PX) & ~piece
+            nb = city_r[near]
+            nb = nb[(nb >= 0) & (nb != ci)]
+            if not nb.size:
+                continue
+            to = int(np.bincount(nb).argmax())
+            theirs = (city_r == to) & ~piece & (dist_r >= 0)
+            if not theirs.any():
+                continue
+            city_r[piece] = to
+            _, (iy, ix) = ndimage.distance_transform_edt(~theirs, return_indices=True)
+            dist_r[piece] = dist_r[iy, ix][piece]
+    # the same within each city: a district's stray piece beside a sibling district goes to that sibling
+    for d in np.unique(dist_r[dist_r >= 0]):
+        comp, n = ndimage.label(dist_r == d)
+        if n < 2:
+            continue
+        sizes = np.bincount(comp.ravel())
+        main = keep(comp, sizes, None if dist_home is None else dist_home[d])
+        for k in range(1, n + 1):
+            if k in main:
+                continue
+            piece = comp == k
+            near = ndimage.binary_dilation(piece, iterations=_FOOTHOLD_PX) & ~piece
+            nb = dist_r[near]
+            nb = nb[(nb >= 0) & (nb != d) & (district_city[np.maximum(nb, 0)] == district_city[d])]
+            if nb.size:
+                dist_r[piece] = int(np.bincount(nb).argmax())
+    return city_r, dist_r
+
+
+def _trim_far(grid, mask, k, target_px, home, res):
+    """Take a division's coast back, pixel by pixel, from the coast farthest from its home (row, col) first, until it
+    has target_px: a division that took back a foothold gives the land up away from its town, not around it."""
+    hy, hx = home
+    while True:
+        own = (grid == k) & mask
+        extra = int(own.sum()) - int(target_px)
+        if extra <= 0:
+            return
+        coast = own & ndimage.binary_dilation(~mask)
+        ys, xs = np.nonzero(coast)
+        if not len(ys):
+            return
+        far = np.argsort(-((ys - hy) ** 2 + (xs - hx) ** 2))[: max(1, min(extra, len(ys) // 3))]
+        grid[ys[far], xs[far]] = -1
+        mask[ys[far], xs[far]] = False
+
+
+def refit_coasts(city_r, dist_r, land, targets, cell, cities, homes=None):
+    """After drop_footholds: a city among `cities` that now holds only whole islands grows or trims its coast to its
+    target area (km², scaled to the land), so a city that gave up a foothold on a neighbour's island makes up its area
+    on its own island; no other city's coast moves. Returns (city_r, dist_r, land)."""
+    city_r, dist_r = city_r.copy(), dist_r.copy()
+    n = len(targets)
+    t = np.asarray(targets, float)
+    t = t * land.sum() * cell / t.sum()
+    have = np.bincount(city_r[land & (city_r >= 0)], minlength=n) * cell
+    want = np.where(np.isin(np.arange(n), list(cities)) & (t > have), t, have)
+    grid, mask = _fit_islands(city_r, land, ~land, want, cell)
+    for k in cities:  # one that took a foothold back trims its coast far from its seat
+        if homes is not None and have[k] > t[k] and not (grid[ndimage.binary_dilation(grid == k) & ~(grid == k)] >= 0).any():
+            _trim_far(grid, mask, k, t[k] / cell, homes[k], 1)
+    grown = mask & ~land
+    for ci in np.unique(grid[grown]):
+        mine = (grid == ci) & land & (dist_r >= 0)
+        if mine.any():
+            _, (iy, ix) = ndimage.distance_transform_edt(~mine, return_indices=True)
+            px = grown & (grid == ci)
+            dist_r[px] = dist_r[iy, ix][px]
+    dist_r[~mask] = -1
+    grid[~mask] = -1
+    return grid, dist_r, mask
+
+
+def refit_district_coasts(city_r, dist_r, land, targets, district_city, cell, districts, homes=None):
+    """The same for districts (M237): a district among `districts` holding only whole islands grows or trims its coast
+    to its target (km², scaled to its city's land as the district split scaled it); its city's land follows."""
+    city_r, dist_r = city_r.copy(), dist_r.copy()
+    n = len(targets)
+    district_city = np.asarray(district_city)
+    t = np.asarray(targets, float)
+    have = np.bincount(dist_r[land & (dist_r >= 0)], minlength=n) * cell
+    want = have.copy()
+    goal = have.copy()
+    for d in districts:
+        sib = np.flatnonzero(district_city == district_city[d])
+        goal[d] = t[d] * have[sib].sum() / t[sib].sum()
+        if goal[d] > have[d]:
+            want[d] = goal[d]
+    grid, mask = _fit_islands(dist_r, land, ~land, want, cell)
+    for d in districts:  # one that took a foothold back trims its coast far from its seat
+        if homes is not None and have[d] > goal[d] and not (grid[ndimage.binary_dilation(grid == d) & ~(grid == d)] >= 0).any():
+            _trim_far(grid, mask, d, goal[d] / cell, homes[d], 1)
+    grown = mask & ~land
+    city_r[grown] = district_city[np.maximum(grid[grown], 0)]
+    city_r[~mask] = -1
+    grid[~mask] = -1
+    return city_r, grid, mask
 
 
 def pole_of_inaccessibility(mask: np.ndarray, xs, ys):

@@ -116,41 +116,120 @@ states:
       en: "A government in exile with no land issues no plates; the old republic's driving licences it still signs abroad are recognised by few countries."
   div_mj41d0:  # 安博哈拉基督教联邦
     level1: "latin3"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市三个字母，沿用城市代码"
-      en: "Three letters for the city, its city code"
+      zh: "城市三个字母，沿用城市代码，区县一个数字或字母（中心城区为 1）"
+      en: "Three letters for the city, its city code, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "联邦各市自管车辆登记，车牌直接印城市代码，左边一枚小十字架；联邦只规定尺寸和颜色。"
       en: "Each city of the federation registers its own vehicles; the plate carries the city's code with a small cross on the left, and the federation sets only the size and colours."
     codes:
       div_qnzksj: "AMB"  # 安博哈拉
+      div_yppx0k: "1"  # 十二山丘区
+      div_37nga9: "2"  # 安卡措阿区
+      div_d2hfhf: "3"  # 伦巴拉瓦区
+      div_5he6xk: "4"  # 安博迪沃阿拉区
+      div_wy680t: "5"  # 托比莱希贝区
+      div_jqxjxa: "6"  # 安察哈马罗县
+      div_95snt7: "7"  # 安博迪阿拉县
+      div_6q32se: "8"  # 安巴托拉瓦县
+      div_ghttxk: "9"  # 瓦托福奇县
       div_cwevsp: "VVM"  # 瓦凡博
+      div_zm8avy: "1"  # 安卡丁巴托区
+      div_k84rma: "2"  # 安德拉诺马西纳区
+      div_wdt3x8: "3"  # 安博迪法西卡区
+      div_ka7a09: "4"  # 青吉梅纳县
+      div_8mapqp: "5"  # 安博河谷县
+      div_6g4zan: "6"  # 齐拉卡县
       div_wzx2kn: "FNT"  # 菲安特拉
+      div_y35n4r: "1"  # 菲安特拉老城区
+      div_qqjtmr: "2"  # 安巴托瓦里区
+      div_bmq08b: "3"  # 安多哈瓦里县
+      div_jdaec7: "4"  # 安巴尼沃希特拉县
+      div_30w1k4: "5"  # 阿纳拉梅纳县
       div_6py47w: "ANK"  # 安卡瓦
+      div_00bwx9: "1"  # 安博迪沃希特拉区
+      div_1e3255: "2"  # 安帕西梅纳区
+      div_vbtf3e: "3"  # 沃希采特罗卡县
+      div_66rebk: "4"  # 瓦托迈恩蒂县
+      div_p2th6k: "5"  # 安德拉诺拉瓦县
       div_z0k237: "RNM"  # 拉诺梅纳
+      div_tag6f7: "1"  # 安博尼汉察纳区
+      div_a0280m: "2"  # 安巴拉卡佐区
+      div_5dpr6x: "3"  # 里安德拉诺县
+      div_h2vs70: "4"  # 瓦瓦哈迪县
+      div_cwn7rf: "5"  # 安塔尼马拉扎县
       div_gjh4td: "TMT"  # 塔马塔
+      div_e6zkkb: "1"  # 安巴拉塞拉纳纳区
+      div_a6z5mh: "2"  # 法西曼加区
+      div_kd5cmc: "3"  # 安巴托哈拉纳区
+      div_6hqnw8: "4"  # 安察哈瓦尼拉县
+      div_kfk6qs: "5"  # 安卡拉法县
+      div_cemejh: "6"  # 努西安巴托县
       div_7kqjx0: "AND"  # 安德里纳
+      div_frm5s4: "1"  # 安博迪塞纳区
+      div_g5mtpf: "2"  # 托比马罗区
+      div_6xpx86: "3"  # 拉拉宁巴托县
+      div_8sj5ge: "4"  # 瓦托索阿县
+      div_j2b0q9: "5"  # 阿希特拉拉瓦县
       div_0b42e0: "AMP"  # 安帕尼
+      div_k3pwgb: "1"  # 安博希帕诺区
+      div_1gryx7: "2"  # 瓦托贝区
+      div_vyydqw: "3"  # 安皮坦贝区
+      div_cfnr17: "4"  # 滕德龙巴托县
+      div_dnvecq: "5"  # 安博希马尼特拉县
+      div_xkdtff: "6"  # 努西马罗县
       div_6kfbjm: "NSM"  # 努西姆博
+      div_ftcd4c: "1"  # 安巴拉翁科区
+      div_mrypph: "2"  # 安达瓦卡县
+      div_dr6457: "3"  # 法西波奇县
       div_bhwdjs: "NST"  # 努西亚特拉
+      div_ykn3ws: "1"  # 安帕西凯利区
+      div_0yjmdk: "2"  # 沃希福奇县
   div_r9whm0:  # 阿瓦拉齐社会主义共和国
     level1: "latin1"
-    level2: "none"
+    level2: "digit"
     serial: "12-345"
     rule:
-      zh: "城市一个字母"
-      en: "One letter for the city"
+      zh: "城市一个字母，区县一个数字或字母（中心城区为 1）"
+      en: "One letter for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "社会主义式的简单编号：一个城市字母加五位数字，红底白字是国营单位的车，白底黑字是私人车辆。"
       en: "A plain socialist numbering: a city letter and five digits; white on red for state enterprises, black on white for private cars."
     codes:
       div_89czvj: "V"  # 沃希马希
+      div_w16s16: "1"  # 红星区
+      div_1k2j1e: "2"  # 赤卫队区
+      div_em5av1: "3"  # 劳动区
+      div_0ykxhb: "4"  # 胜利区
+      div_w631ce: "5"  # 马洛卡东坡地区
+      div_12sfbm: "6"  # 莫龙齐拉卡地区
       div_xvdp2k: "T"  # 察拉沃卡
+      div_8mws9m: "1"  # 先锋区
+      div_9zvknx: "2"  # 渔民区
+      div_y6b5xw: "3"  # 坦佐纳地区
+      div_6t7esv: "4"  # 丁香谷地区
+      div_p6kt1j: "5"  # 马洛卡北坡地区
       div_jhtwr7: "A"  # 安巴拉努西
+      div_d404c5: "1"  # 红色河口区
+      div_2kcbh1: "2"  # 西拉马米区
+      div_a96j5e: "3"  # 洛哈萨哈地区
+      div_dttjp6: "4"  # 阿齐莫地区
+      div_krd1td: "5"  # 马洛卡西坡地区
       div_cq4dgt: "M"  # 马罗瓦托
+      div_zq45kf: "1"  # 光荣区
+      div_7cp70j: "2"  # 钢铁区
+      div_qqg42p: "3"  # 矿山区
+      div_n67zxg: "4"  # 西辛塔尼地区
+      div_h0v711: "5"  # 基安扎地区
+      div_qeyjtz: "6"  # 安达兰贝地区
       div_1zgqyc: "N"  # 安科里卡
+      div_80g9a0: "1"  # 维纳宁贝区
+      div_rfc3cw: "2"  # 塞拉南包区
+      div_shxtbv: "3"  # 安察哈法里地区
+      div_kg3j29: "4"  # 友谊地区
+      div_7t5xqz: "5"  # 安帕西马迪尼卡地区
   div_s07wh5:  # 马索沃利民主主义人民共和国
     level1: "none"
     level2: "none"
@@ -165,32 +244,65 @@ states:
       - {code: "PA", names: {"zh": "人民军", "en": "People's Army"}}
   div_rbcxzz:  # 大齐马罗沃帝国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "123·45"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "黑底白字，左边印帝国鹰徽；党和国家机关的车牌是金字，交警不得拦停。"
       en: "White on black with the imperial eagle on the left; party and state cars carry gold letters, and traffic police may not stop them."
     codes:
       div_j0txx6: "TS"  # 齐马罗沃
+      div_1tw78h: "1"  # 中轴区
+      div_yk7kt5: "2"  # 觉醒区
+      div_3yng03: "3"  # 采纳凯利区
+      div_932fbs: "4"  # 上伊拉希县
+      div_3tka8x: "5"  # 沃希齐安德罗县
+      div_1zq2rk: "6"  # 安巴拉翁比县
+      div_4ps8fm: "7"  # 新土县
       div_s0cxrv: "IL"  # 伊拉希
+      div_9vbtbv: "1"  # 瓦瓦拉诺区
+      div_4twxc8: "2"  # 军港区
+      div_hh9c2y: "3"  # 塔南巴奥区
+      div_6f6mv6: "4"  # 阿纳拉马罗县
+      div_hbcywq: "5"  # 安巴托米灿加纳县
+      div_4e6kz6: "6"  # 大桥县
       div_vqr33a: "AN"  # 安塔诺
+      div_4m9k88: "1"  # 采纳贝区
+      div_chw69z: "2"  # 托比拉瓦区
+      div_v56t9x: "3"  # 安博希梅纳县
+      div_b99b3a: "4"  # 沃希拉瓦县
+      div_xvtrjm: "5"  # 菲韦雷纳纳县
       div_2xgnjq: "FO"  # 福罗纳
+      div_m34196: "1"  # 沃希维区
+      div_yph5j2: "2"  # 阿福贝区
+      div_94s5aq: "3"  # 安察哈维县
+      div_fk0fgx: "4"  # 黑谷县
+      div_gsan5c: "5"  # 安卡佐察拉县
       div_fv1vhe: "BE"  # 贝拉纳
+      div_d63nh6: "1"  # 安博迪西拉区
+      div_m52kpf: "2"  # 托比梅纳区
+      div_719k5s: "3"  # 费菲拉瓦县
+      div_pk3nyq: "4"  # 沃希迈恩蒂县
+      div_w3xn11: "5"  # 拉农西拉县
+      div_2yjhhr: "6"  # 塔雷特拉县
   div_hm0zqz:  # 卡波拉新秩序自由领
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "车牌由私营登记公司代发，格式照拉诺瓦旧制；不挂牌的车辆也不违法，只是买不到保险。"
       en: "Plates are issued by private registration firms in the old Ranovan format; driving without one is not illegal, only uninsurable."
     codes:
       div_axvb2e: "KA"  # 卡波拉
+      div_4pgp0g: "1"  # 旧军港区
+      div_gbz0qs: "2"  # 北门区段
+      div_x94ser: "3"  # 白台地区段
+      div_d4fe68: "4"  # 莫龙齐拉卡区段
   div_dmf47n:  # 梅纳瓦利国家拯救共和国
     level1: "military"
     level2: "none"
@@ -206,48 +318,105 @@ states:
       div_rxj1qr: "M2"  # 阿纳拉
   div_t5zph6:  # 萨希利亚伊斯兰共和国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "12345"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "绿底白字，右边加印阿拉伯字母的城市名；序号同时写阿拉伯数字和东阿拉伯数字。"
       en: "White on green with the city's name in Arabic script on the right; the serial is written in both Western and Eastern Arabic numerals."
     codes:
       div_f9gjbe: "SA"  # 萨希勒
+      div_g01g3e: "1"  # 萨希勒老城区
+      div_svmkvt: "2"  # 加蒂尼区
+      div_hteh75: "3"  # 姆利马尼区
+      div_sr32yg: "4"  # 姆托尼区
+      div_yrerj1: "5"  # 恩戈梅县
+      div_nzkpd6: "6"  # 米科科尼县
+      div_hkbkn8: "7"  # 尼卡县
+      div_xmrrdd: "8"  # 基西马尼县
       div_2btpwg: "BA"  # 班达里
+      div_p6xe6j: "1"  # 班达里老港区
+      div_sfb0sg: "2"  # 维万达尼区
+      div_fr2qb7: "3"  # 姆昌加尼县
+      div_jbsd8y: "4"  # 姆帕卡尼县
+      div_n3j1nm: "5"  # 马韦尼县
+      div_ah4ypa: "6"  # 达拉贾尼县
       div_m9kp3y: "MJ"  # 姆吉尼
+      div_n9m25v: "1"  # 姆吉尼老城区
+      div_en8mmt: "2"  # 索科尼区
+      div_s4ddeh: "3"  # 卡拉富尼县
+      div_jf4a8f: "4"  # 米科罗肖尼县
+      div_dg7gk5: "5"  # 卡斯卡济尼县
+      div_qa0wn3: "6"  # 基武科尼县
       div_6jwhzg: "KA"  # 卡西里
+      div_0ksw3x: "1"  # 卡西里老城区
+      div_apsc50: "2"  # 斯特舍尼区
+      div_twfxy9: "3"  # 马利肖尼县
+      div_zcw7th: "4"  # 乌万贾尼县
+      div_pwedkb: "5"  # 马沙里基县
+      div_se8trq: "6"  # 汉达基尼县
       div_n49g57: "ZA"  # 扎纳拉
+      div_06pwf7: "1"  # 扎纳拉老城区
+      div_xx3bp1: "2"  # 楚姆维尼县
+      div_fgr1r4: "3"  # 米兰戈县
+      div_972jkp: "4"  # 马本德尼县
   div_5b4193:  # 贾巴利亚伊斯兰酋长国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "酋长国沿用旧共和国的格式，只把国名换成「伊斯兰酋长国」；女性名下不能登记车辆。"
       en: "The emirate kept the old republic's format and only changed the country's name; no vehicle may be registered in a woman's name."
     codes:
       div_2e6j0g: "JA"  # 贾巴勒
+      div_pvaj5h: "1"  # 贾巴勒老城区
+      div_wch84v: "2"  # 邦德尼区
+      div_r2vvkj: "3"  # 基祖伊齐尼郡
+      div_nvfm5a: "4"  # 马潘戈尼郡
+      div_5ymx66: "5"  # 马图塔尼郡
+      div_ms1fqm: "6"  # 恩吉亚尼郡
       div_ddag7p: "MA"  # 马尔萨
+      div_2gycfy: "1"  # 马尔萨老港区
+      div_e51js7: "2"  # 马布瓦瓦尼郡
+      div_r0dzrq: "3"  # 姜瓦尼郡
+      div_6x5pft: "4"  # 基西瓦尼郡
   div_ht80hm:  # 阿拉齐纳原住民邦联
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "车牌左边印各氏族的图腾，九个氏族九种图案；同一辆车换了氏族的主人就要换牌。"
       en: "The plate bears the owning clan's totem on the left, nine clans, nine marks; a car sold into another clan changes its plate."
     codes:
       div_xa2b3m: "AL"  # 阿拉齐纳
+      div_8mbs12: "1"  # 圆场区
+      div_9ae01r: "2"  # 菲阿洛法纳区
+      div_1tdckp: "3"  # 瓦洛哈乡
+      div_pvfg6z: "4"  # 安多希乡
+      div_rtx1h7: "5"  # 安巴托乡
       div_xa2n57: "FA"  # 法里
+      div_wp3kaz: "1"  # 莫龙德拉诺区
+      div_w4g9j5: "2"  # 法里瓦乡
+      div_vbqa6f: "3"  # 安塔洛乡
+      div_vrqkgc: "4"  # 安巴拉钦吉乡
       div_h9a46w: "MA"  # 曼加
+      div_t4nke9: "1"  # 蓝湾区
+      div_jgd15m: "2"  # 曼加西乡
+      div_dkr2yj: "3"  # 安齐瓦乡
+      div_7ts5vg: "4"  # 沃希伦戈乡
       div_3jg5nn: "IT"  # 伊特拉
+      div_qrd50s: "1"  # 安基贾纳区
+      div_rkwagr: "2"  # 拉诺齐乡
+      div_wzxyt6: "3"  # 伊特拉索阿乡
+      div_s6992h: "4"  # 安博迪安多希乡
   div_0cazhp:  # 伊瓦洛自由公社联合会
     level1: "none"
     level2: "none"
@@ -261,16 +430,19 @@ states:
       en: "The federation keeps no vehicle register: each commune paints numbers on its shared vehicles and most private cars carry none; a car leaving the country takes a temporary plate at the border post."
   div_1tan4g:  # 齐阿拉野化邦
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "123"
     rule:
-      zh: "城市两个字母，序号只有三位"
-      en: "Two letters for the city, a three-digit serial"
+      zh: "城市两个字母，序号只有三位，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, a three-digit serial, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "野化邦限制机动车数量，全国只发三位数序号，用完就不再发新牌；大多数车辆是电动公交和巡护车。"
       en: "The polity caps the number of motor vehicles: serials run to three digits and no new plate is issued once they are gone; most vehicles are electric buses and ranger trucks."
     codes:
       div_qfht7f: "TS"  # 齐阿拉
+      div_hs2946: "1"  # 阿福沃阿纳拉林
+      div_e51tka: "2"  # 钦吉拉瓦林
+      div_ybjxxc: "3"  # 红河林
   div_nyhhhg:  # 最神圣的黎明千年国
     level1: "none"
     level2: "none"
@@ -283,17 +455,26 @@ states:
       en: "Plates open with the sacred calendar (M3, the third millennium) and a four-digit serial; no place is shown, for the realm has a single holy city."
   div_sh6pkn:  # 安博维共和国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "格式照拉诺瓦旧制，只把国名改成安博维共和国。"
       en: "The old Ranovan format, with only the country's name changed."
     codes:
       div_3j9c24: "AM"  # 安博维
+      div_kket97: "1"  # 上城区
+      div_xmeby9: "2"  # 安巴尼沃希特拉区
+      div_0mq5n9: "3"  # 安巴拉瓦尼拉镇
+      div_132yjz: "4"  # 塔尼马尼特拉镇
+      div_5ae7sb: "5"  # 安察哈卡考镇
       div_zjhw8d: "RA"  # 拉诺马
+      div_rq5yjf: "1"  # 安博希马尼特拉区
+      div_8by6wj: "2"  # 安齐莫纳拉镇
+      div_e5ecp6: "3"  # 安皮塔内蒂镇
+      div_7mk501: "4"  # 安德雷法纳拉镇
   div_9w60j4:  # 伊索卡人民战争解放区
     level1: "none"
     level2: "none"
@@ -307,69 +488,120 @@ states:
       en: "Vehicles in the liberated zone are never registered, so the government's army cannot trace them; cars taken from the towns keep their old plates."
   div_gd73a5:  # 洛哈瓦托王国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "白底黑字，贵族的车辆另用红字并印家族纹章。"
       en: "Black on white; the nobility's cars carry red letters and the family's arms."
     codes:
       div_mt8f0c: "LO"  # 洛哈瓦托
+      div_tp98ke: "1"  # 洛哈瓦托旧城区
+      div_g0j224: "2"  # 安博迪亚维亚维区
+      div_bgbkqs: "3"  # 法拉纳县
+      div_1cf8tx: "4"  # 洛哈萨哈县
+      div_yf9zhk: "5"  # 安齐拉卡县
       div_v9zhk4: "SA"  # 桑博
+      div_83039e: "1"  # 桑博旧港区
+      div_429hjr: "2"  # 萨哈麦楚县
+      div_jvh07m: "3"  # 费菲县
+      div_0871xs: "4"  # 法西卡县
   div_4f0pgt:  # 贝洛瓦共和国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "12-34"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "标准格式，黄底黑字。"
       en: "The standard format, black on yellow."
     codes:
       div_xfvevz: "BE"  # 贝洛瓦
+      div_6tgf2e: "1"  # 宪章区
+      div_gw5ast: "2"  # 菲安措纳纳区
+      div_fd0s14: "3"  # 塔尼姆巴奥区
+      div_mwqdx2: "4"  # 自由区
+      div_f9v8v5: "5"  # 团结区
+      div_4x37qy: "6"  # 安察哈梅纳县
+      div_wt68dz: "7"  # 安卡佐托卡纳县
+      div_88qt9g: "8"  # 法西迈恩蒂县
       div_ah0qbp: "AM"  # 安博塔
+      div_7kzzpg: "1"  # 拉兰比区
+      div_t89203: "2"  # 齐哈巴区
+      div_hahdsb: "3"  # 安察哈法里县
+      div_jrg7ee: "4"  # 瓦瓦拉拉纳县
+      div_nwxjgh: "5"  # 兰迪哈佐县
   div_38z2mg:  # 努西拉苏丹国
     level1: "latin1"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市一个字母"
-      en: "One letter for the city"
+      zh: "城市一个字母，区县一个数字或字母（中心城区为 1）"
+      en: "One letter for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "苏丹国只有三座城市，前缀只用一个字母；王室车辆不挂号码，只挂苏丹的徽记。"
       en: "With only three cities the sultanate needs one letter; the royal household's cars carry no number, only the sultan's emblem."
     codes:
       div_vtqsys: "N"  # 努西拉
+      div_8ftmx9: "1"  # 努西拉老城区
+      div_t53h6w: "2"  # 姆纳拉区
+      div_jwqh16: "3"  # 马富塔区
+      div_e9bhnx: "4"  # 拉斯郡
+      div_149a3e: "5"  # 米利马郡
+      div_trn6vn: "6"  # 普瓦尼郡
       div_s55y1p: "M"  # 马卡拉
+      div_f9zkhm: "1"  # 福罗达尼区
+      div_6wh1cs: "2"  # 博哈里郡
+      div_9xcfe0: "3"  # 马加里比郡
+      div_ten03s: "4"  # 米安巴郡
       div_xby4t2: "D"  # 达兰
+      div_jk4dy8: "1"  # 达兰老城区
+      div_6zc4za: "2"  # 乌福克韦尼郡
+      div_j7rnpt: "3"  # 基莱莱郡
+      div_sce7sr: "4"  # 马舒阿郡
   div_78xf6t:  # 米拉卡王国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "AB12 CDE"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "前牌白底、后牌黄底；国王的座驾不挂车牌。"
       en: "White at the front and yellow at the back; the King's own car carries no plate."
     codes:
       div_b3521p: "MI"  # 米拉卡
+      div_1q1kyr: "1"  # 拉帕区
+      div_xdgv3d: "2"  # 吉罗区
+      div_rxws5t: "3"  # 莫拉索阿区
+      div_ytnws5: "4"  # 菲阿洛法纳堂区
+      div_sj1xcg: "5"  # 安博迪沃阿尼奥堂区
       div_v3fqk0: "BE"  # 贝拉诺
+      div_j8rtcr: "1"  # 安采纳凯利区
+      div_6bfktz: "2"  # 塔尼马纳西堂区
+      div_rfgzx7: "3"  # 阿莫隆巴托堂区
+      div_cjh42v: "4"  # 努西里沃特拉堂区
   div_gempde:  # 萨拉卡公国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "123"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "公国车辆很少，三位序号就够用；低号码是富豪们争抢的收藏品。"
       en: "The principality has few vehicles and three digits are enough; low numbers are prized by the rich."
     codes:
       div_nxg2c2: "SA"  # 萨拉卡
+      div_meajmv: "1"  # 萨拉卡老城区
+      div_5sw9n0: "2"  # 塞拉纳纳区
+      div_br60df: "3"  # 瓦奥瓦奥区
+      div_z631jw: "4"  # 安博尼沃希特拉区
+      div_jak6pc: "5"  # 莫龙齐拉卡区
+      div_htf6hv: "6"  # 阿齐莫区
   div_3zzzry:  # 卡托拉特许领
     level1: "special"
     level2: "none"
@@ -383,37 +615,58 @@ states:
       en: "The chartered company registers every vehicle; plates carry its code KC and its logo, and every vehicle is on the company's books."
   div_hxyyfe:  # 瓦罗纳商业共和国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "GOLD 88"
     rule:
-      zh: "城市两个字母，序号可以竞拍"
-      en: "Two letters for the city, the serial auctioned"
+      zh: "城市两个字母，序号可以竞拍，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, the serial auctioned, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "商业共和国把车牌号码当作商品：两位前缀之后的序号可以竞拍成任意字样，每年拍卖收入进入公共财政。"
       en: "The merchant republic treats plates as goods: everything after the two letters can be bought at auction as any wording, and the takings go to the treasury."
     codes:
       div_9gzdds: "VA"  # 瓦罗纳
+      div_zk5skx: "1"  # 瓦罗纳老港区
+      div_2ej0x9: "2"  # 托比桑博区
+      div_qvb9d2: "3"  # 安博迪塞拉纳纳区
+      div_aayv9p: "4"  # 采纳沃拉区
+      div_g3ejy0: "5"  # 安博尼区
+      div_cspgzr: "6"  # 阿瓦拉特拉区
+      div_7n2b6h: "7"  # 安博希特拉区
+      div_nw389v: "8"  # 诺西阿齐纳纳区
   div_gebca7:  # 萨马伊自由邦
     level1: "latin1"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市一个字母"
-      en: "One letter for the city"
+      zh: "城市一个字母，区县一个数字或字母（中心城区为 1）"
+      en: "One letter for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "自由邦只有三座城市，一个字母就够；车牌由城市自行发放，格式全国统一。"
       en: "With three cities one letter is enough; each city issues its own plates in the national format."
     codes:
       div_56wn6n: "S"  # 萨马伊
+      div_zvajmv: "1"  # 萨马伊老城区
+      div_axdx8e: "2"  # 港湾区
+      div_secj2e: "3"  # 芒果坡区
+      div_8xyfwr: "4"  # 火山坡县
+      div_9d2bp8: "5"  # 北岸县
+      div_qp8g0z: "6"  # 南岸县
       div_fczac1: "A"  # 安提瓦
+      div_6tecka: "1"  # 安提瓦镇区
+      div_z50e52: "2"  # 可可海岸县
+      div_xjryfe: "3"  # 香草谷县
+      div_v5ptcd: "4"  # 咖啡山县
       div_5sev3r: "N"  # 努西法拉
+      div_8r4zyn: "1"  # 码头区
+      div_xs83q4: "2"  # 东湾县
+      div_mtb874: "3"  # 北岬县
   div_3w5wwh:  # 马哈维洛自由港
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市两个字母；自由港区车辆另编 FZ 系列"
-      en: "Two letters for the city; the free zone's vehicles have the FZ series"
+      zh: "城市两个字母；自由港区车辆另编 FZ 系列，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city; the free zone's vehicles have the FZ series, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "自由港区内的车辆挂 FZ 系列免税牌，离开港区就要换成普通车牌并补缴关税。"
       en: "Vehicles inside the free zone carry duty-free FZ plates and must change to ordinary ones, paying duty, when they leave it."
@@ -421,19 +674,35 @@ states:
       - {code: "FZ", names: {"zh": "自由港区", "en": "Free zone"}}
     codes:
       div_56918f: "MA"  # 马哈维洛
+      div_pn02y9: "1"  # 港心区
+      div_nwzhnn: "2"  # 西港区
+      div_106xyt: "3"  # 新填地区
+      div_n05chv: "4"  # 老埠区
+      div_7w8ewh: "5"  # 机场岛区
+      div_r9wgm0: "6"  # 榕树湾区
+      div_p17sca: "7"  # 望海山区
+      div_s0av3s: "8"  # 外港群岛区
   div_4nnakk:  # 伊纳拉群岛邦
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "123"
     rule:
-      zh: "岛两个字母"
-      en: "Two letters for the island"
+      zh: "岛两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the island, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "群岛邦的车辆不多，三位序号够用，车牌上画着各岛的帆船标志。"
       en: "The isles have few vehicles and three digits are enough; the plates carry each island's sailing-boat mark."
     codes:
       div_t4rn8w: "IN"  # 伊纳拉
+      div_33kae4: "1"  # 长屋港区
+      div_1hszqv: "2"  # 潟湖族地
+      div_2npvjb: "3"  # 东岸族地
+      div_2k00ye: "4"  # 外岛族地
       div_gh1s9q: "RE"  # 雷尼
+      div_aw9v6s: "1"  # 雷尼港区
+      div_k6ntdr: "2"  # 肉桂丘族地
+      div_em7c6w: "3"  # 南潟湖族地
+      div_g525r0: "4"  # 外礁族地
   div_7t7xz6:  # 安巴罗国际托管地
     level1: "special"
     level2: "none"
@@ -447,38 +716,62 @@ states:
       en: "The trust authority issues white-on-blue IT plates, for International Trusteeship, which like UN vehicles are not stopped by local police."
   div_c28art:  # 圣山修道院与坦德罗骑士团
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "12"
     rule:
-      zh: "两个字母，两位序号"
-      en: "Two letters, a two-digit serial"
+      zh: "两个字母，两位序号，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters, a two-digit serial, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "修道院全境只有几十辆车，都属修道院所有，序号两位就够。"
       en: "The monastery's land has a few dozen vehicles, all the monastery's own; two digits suffice."
     codes:
       div_resgrm: "TE"  # 坦德罗
+      div_qzegq6: "1"  # 坦德罗港区
+      div_zszhsn: "2"  # 圣山院领
+      div_kxk5aa: "3"  # 西北岛院领
   div_st5cb2:  # 大衡王朝
     level1: "hanzi"
-    level2: "none"
+    level2: "digit"
     serial: "甲1234"
     rule:
-      zh: "府名一个汉字，序号以天干开头"
-      en: "One character for the prefecture, the serial led by a Heavenly Stem"
+      zh: "府名一个汉字，序号以天干开头，区县一个数字或字母（中心城区为 1）"
+      en: "One character for the prefecture, the serial led by a Heavenly Stem, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "大衡王朝车牌用汉字：府名取一个字，序号以甲乙丙丁等天干开头，用完十干再进位；竖排车牌只许王公贵族使用。"
       en: "The dynasty's plates use Chinese characters: one for the prefecture, the serial led by the Heavenly Stems, rolling over after ten; upright plates are reserved for the nobility."
     codes:
       div_7ct07a: "承"  # 承天
+      div_gqy8zj: "1"  # 宫城区
+      div_cm471t: "2"  # 贡院区
+      div_2082gp: "3"  # 西津区
+      div_6tkzqb: "4"  # 衡口县
+      div_6421vn: "5"  # 衡北县
+      div_tsq7as: "6"  # 东皋县
+      div_snevp5: "7"  # 南畴县
       div_g843pd: "稷"  # 稷丰
+      div_t23c8n: "1"  # 米市区
+      div_9fpc5x: "2"  # 仓埠区
+      div_37ktdd: "3"  # 朔原县
+      div_kqcnnw: "4"  # 万顷县
+      div_avcqa0: "5"  # 白茅县
+      div_s0qzcx: "6"  # 上渠县
       div_rrx5v5: "衡"  # 衡源
+      div_pv9yby: "1"  # 木棉区
+      div_fdhaqg: "2"  # 镇东县
+      div_dmz1ba: "3"  # 冶山县
+      div_kpa2ab: "4"  # 樵岭县
       div_k1g6r6: "鹿"  # 鹿鸣
+      div_063xbt: "1"  # 经坊区
+      div_assj92: "2"  # 窑山县
+      div_yebz1v: "3"  # 雀舌县
+      div_fmwp1b: "4"  # 南隘县
   div_q7nhd9:  # 民族军团国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市两个字母；军团车辆另编 LG 系列"
-      en: "Two letters for the city; the Legion's vehicles have the LG series"
+      zh: "城市两个字母；军团车辆另编 LG 系列，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city; the Legion's vehicles have the LG series, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "民用车辆照普通格式，军团车辆挂黑底银字的 LG 系列，号码就是军团编号。"
       en: "Civil vehicles use the ordinary format; the Legion's carry silver-on-black LG plates numbered by their legion."
@@ -486,35 +779,67 @@ states:
       - {code: "LG", names: {"zh": "军团", "en": "Legion"}}
     codes:
       div_a1sa6r: "AM"  # 安博希马西
+      div_v46h67: "1"  # 殉道者山区
+      div_ermaze: "2"  # 塞拉南灿博区
+      div_5xwdqz: "3"  # 菲阿尼亚纳纳区
+      div_00brxx: "4"  # 东谷郡
+      div_5chbgf: "5"  # 安巴拉洪科郡
       div_taqb88: "AN"  # 安德拉诺拉瓦
+      div_04dndg: "1"  # 安博希拉瓦区
+      div_pbxwxk: "2"  # 长湖郡
+      div_wt9944: "3"  # 北疆郡
+      div_vsqv61: "4"  # 安卡佐梅纳郡
       div_69p834: "VA"  # 瓦托福齐
+      div_0r5pha: "1"  # 白尘区
+      div_p89d1r: "2"  # 白丘郡
+      div_2rx2wa: "3"  # 南门郡
   div_zw79v9:  # 转轮无边法王国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "2569-0012"
     rule:
-      zh: "寺院辖区两个字母，序号前加佛历年份"
-      en: "Two letters for the temple district, the serial led by the Buddhist year"
+      zh: "寺院辖区两个字母，序号前加佛历年份，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the temple district, the serial led by the Buddhist year, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "车辆按寺院辖区登记，序号前是登记那年的佛历年份；僧团车辆是赭红色车牌。"
       en: "Vehicles are registered by temple district and the serial opens with the Buddhist year of registration; the monastic order's plates are ochre."
     codes:
       div_zqxatj: "AM"  # 安巴尼埃洛
+      div_ms7xw1: "1"  # 宫下区
+      div_atk64r: "2"  # 雪伞西坡寺庄
+      div_tgrs43: "3"  # 东谷寺庄
+      div_6h4cx3: "4"  # 西岭寺庄
       div_qhbbr0: "VA"  # 瓦瓦拉诺
+      div_a0rjsn: "1"  # 驿市区
+      div_pk2m5c: "2"  # 南关寺庄
+      div_beb3jp: "3"  # 红谷寺庄
+      div_fq2bcz: "4"  # 白塔寺庄
   div_zybzvt:  # 太阳神国度
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "12345"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "金底黑字，左边一轮太阳；日出前和日落后上路的车辆要另领夜行许可。"
       en: "Black on gold with a sun on the left; driving before sunrise or after sunset needs a separate night permit."
     codes:
       div_depam8: "VO"  # 沃沃南德罗
+      div_q7em1v: "1"  # 四道区
+      div_s6p2wr: "2"  # 向阳领
+      div_rxnbmk: "3"  # 南坡领
+      div_wtfjyr: "4"  # 北岭领
       div_0ehtbq: "AN"  # 安西拉
+      div_et0nzg: "1"  # 盐港区
+      div_f90zqj: "2"  # 盐滩领
+      div_30f652: "3"  # 日落岬领
+      div_4azfh0: "4"  # 西坡领
       div_tvpd91: "VA"  # 瓦瓦哈迪
+      div_xpw03d: "1"  # 仓前区
+      div_5qhyyv: "2"  # 东隘领
+      div_vgrz2m: "3"  # 南谷领
+      div_9kg0za: "4"  # 日门领
   div_mxk885:  # 瓦尼亚联邦共和国
     level1: "latin3"
     level2: "digit"
@@ -622,46 +947,110 @@ states:
       div_8hw8jx: "2"  # 阿赫塔里
   div_wnxb26:  # 特里瓦莱共和国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "三个教派共治，车牌上不标宗教，左边是三色国徽。"
       en: "Shared among three confessions, the plate shows no religion, only the tricolour arms on the left."
     codes:
       div_ffenrk: "ME"  # 梅杜里
+      div_6nfvmd: "1"  # 梅杜里老城区
+      div_enb3nj: "2"  # 北岭区
+      div_85cp6y: "3"  # 南岭区
+      div_kbc534: "4"  # 东坡区
+      div_7hyve5: "5"  # 绿野区
+      div_2sf0h9: "6"  # 奥乔拉县
+      div_t0cfpk: "7"  # 克瓦比县
+      div_nnb5tc: "8"  # 纳皮拉县
+      div_z62x7t: "9"  # 萨古里县
       div_jacg70: "KA"  # 卡尔诺瓦
+      div_51xn6e: "1"  # 卡尔诺瓦老城区
+      div_qc2e0m: "2"  # 下城区
+      div_wwerp9: "3"  # 修士坡区
+      div_ggqqzk: "4"  # 洛扎县
+      div_k0je63: "5"  # 普拉尼纳县
+      div_5x3x5v: "6"  # 维索基县
+      div_5hermp: "7"  # 卡缅县
       div_shqvjj: "SA"  # 萨兰巴尔
+      div_8rhfc8: "1"  # 萨兰巴尔老城区
+      div_yvvtyj: "2"  # 新港区
+      div_wrpm78: "3"  # 北丘区
+      div_1h4ns4: "4"  # 巴什塔县
+      div_ckezaa: "5"  # 普里莫列县
+      div_441n67: "6"  # 苏希察县
   div_a78y7e:  # 塞韦尔纳共和国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "1234"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "白底蓝字，电动车用绿色序号；车牌由市里的车管处发放。"
       en: "Blue on white, with green serials for electric cars; each city's vehicle office issues them."
     codes:
       div_4wtt3s: "SE"  # 塞韦尔纳
+      div_398th7: "1"  # 老港区
+      div_hje7qn: "2"  # 北湾区
+      div_q6jj40: "3"  # 岬角区
+      div_jeardv: "4"  # 南岸区
+      div_hw8jcw: "5"  # 大学区
+      div_d7r690: "6"  # 铁匠坡区
+      div_e139mt: "7"  # 雷布尼察县
+      div_z6g99h: "8"  # 波罗维纳县
+      div_8fm70r: "9"  # 胡尔莫沃县
       div_h233hx: "LE"  # 莱德尼克
+      div_ebzy6p: "1"  # 老渡口区
+      div_xaagfn: "2"  # 北湖岸区
+      div_4pzwdk: "3"  # 南湖岸区
+      div_kxgz4h: "4"  # 湖口区
+      div_vrfcda: "5"  # 乌斯季耶县
+      div_vngaq8: "6"  # 维索列德县
+      div_9y5w0d: "7"  # 普雷拉兹县
+      div_wk0ctz: "8"  # 韦特罗沃县
       div_ypeb8a: "SN"  # 斯涅日纳
+      div_a1d9ph: "1"  # 斯涅日纳老城区
+      div_8xz8qw: "2"  # 河东区
+      div_dvb38s: "3"  # 西坡区
+      div_f0fsgt: "4"  # 别洛佩斯克县
+      div_r8j855: "5"  # 雪岭县
+      div_678kfr: "6"  # 布列济诺县
+      div_yyb55g: "7"  # 弗尔霍维纳县
       div_1j2dss: "PR"  # 普里贝伊
+      div_b78njw: "1"  # 老鱼市区
+      div_nxndgy: "2"  # 防波堤区
+      div_cyv18b: "3"  # 熏房区
+      div_5ex6ny: "4"  # 鲁别日县
+      div_nxa7tk: "5"  # 卡梅诺别列格县
+      div_7j8mjh: "6"  # 维索科列西耶县
+      div_m0xjs5: "7"  # 斯图德涅茨县
   div_pz96n8:  # 塔拉什共和国
     level1: "latin2"
-    level2: "none"
+    level2: "digit"
     serial: "123"
     rule:
-      zh: "城市两个字母"
-      en: "Two letters for the city"
+      zh: "城市两个字母，区县一个数字或字母（中心城区为 1）"
+      en: "Two letters for the city, then one digit or letter for the district or county (1 for the centre)"
     notes:
       zh: "序号抽签分配，车主不能挑号；抽签大会议员的车辆也不例外。"
       en: "Serials are drawn by lot and no owner can choose one, the Lot Assembly's members included."
     codes:
       div_34d3z5: "TA"  # 塔拉什
+      div_qhgh35: "1"  # 塔拉什老城区
+      div_15p38v: "2"  # 白沙区
+      div_4wwskf: "3"  # 姆泽图利区
+      div_ggbpbx: "4"  # 马尔加利县
+      div_0sya7d: "5"  # 齐赫拉县
+      div_k7n9rz: "6"  # 采蒂拉县
       div_r1tf88: "OR"  # 奥罗蒂
+      div_zkyccn: "1"  # 河口区
+      div_6mzztb: "2"  # 高台区
+      div_ym9zhg: "3"  # 潟湖县
+      div_3rc57g: "4"  # 上河谷县
+      div_t0z7qb: "5"  # 界岭县
   div_b0atcb:  # 卡尔米拉城邦
     level1: "none"
     level2: "none"

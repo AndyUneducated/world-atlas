@@ -21,8 +21,11 @@ export interface LayerToggles {
   metro: boolean;
   buildings: boolean;
   skyways: boolean;
-  /** M229: the armed forces' defence zones. */
+  /** M229: the armed forces' defence zones; M241: each tier on its own switch (1 the outermost). */
   zones: boolean;
+  zones1: boolean;
+  zones2: boolean;
+  zones3: boolean;
 }
 
 /** On-screen map furniture the user can hide from the settings panel. */
@@ -167,6 +170,9 @@ const DEFAULT_LAYERS: LayerToggles = {
   buildings: true,
   skyways: true,
   zones: false,
+  zones1: true,
+  zones2: true,
+  zones3: false,
 };
 /** Settings saved before the boundary levels had a switch each (one switch and a level, city lines needing it on,
  * district lines needing both) become the four switches they showed. */
@@ -230,6 +236,8 @@ export const useAtlas = create<AtlasState>((set) => ({
   toggleLayer: (key) =>
     set((s) => {
       const layers = { ...s.layers, [key]: !s.layers[key] };
+      // the zone tiers' switches stand for the layer: it is on while any tier is
+      if (key === "zones1" || key === "zones2" || key === "zones3") layers.zones = layers.zones1 || layers.zones2 || layers.zones3;
       storageSet(STORAGE.layers, JSON.stringify(layers));
       return { layers };
     }),

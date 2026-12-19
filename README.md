@@ -102,11 +102,17 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   (`art-x-vanian`) and Arshaveti (`art-x-arshaveti`).
 - **Hierarchy.** Country → territory (`dependency`) → city (`locality`) → district
   (`borough`), following the Overture Maps division subtypes. Ranova belongs to no country:
-  its nations are themselves `country` entries with no parent and their cities localities
-  with no districts; the United Republic in exile is a country like the others, marked
-  `uncontrolled` for the capital and area it does not hold. Vedra's seven states are likewise
-  parentless countries; Vania and Kastria have first-level units (`dependency`: provinces,
-  autonomous regions, a colony, an occupied zone) above their cities.
+  its nations are themselves `country` entries with no parent; the United Republic in exile
+  is a country like the others, marked `uncontrolled` for the capital and area it does not
+  hold. Vedra's seven states are likewise parentless countries; Vania and Kastria have
+  first-level units (`dependency`: provinces, autonomous regions, a colony, an occupied zone)
+  above their cities. On both islands the city is the last level the layout draws; its
+  districts and counties (wards, M238–M239, in `world/divisions/*-wards.yaml`, each state
+  with its own word for a county) are split from the city's land afterwards, so the city's
+  streets, places, elections and economy stay the city's.
+- **No footholds.** A city or district holds no piece of land beside a sibling's other than
+  its main one (M237): the partition's last pass hands such a piece to the neighbour it
+  touches, and `pipeline/verify.py` checks it.
 - **Codes.** The World Geographic Code ([`docs/codes.md`](docs/codes.md)): the globe in 10°
   zones (`K04` = 10°–20°N, 150°–140°W). A state or territory has a three-letter code (`KAS`),
   a numeric code from its capital's zone and its serial there (`130501`), and from them its
@@ -148,9 +154,19 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   force names its commander (whose person card the build requires, with a rank from the state's ladder), its motto,
   honorary titles, collective honours (tied to the order cards like a person's), equipment, uniform (which dresses
   its commander's portrait) and, for districts and fleets, a defence zone: a list of the state's divisions that the
-  build joins into one area in `public/data/zones.geojson`, drawn by the "defence zones" layer. Force names link
-  wherever card text gives them in full, like people's names; the explore list shows each state's forces as a tree.
-  The rules for writing them are in `docs/military.md`.
+  build joins into one area in `public/data/zones.geojson`, drawn by the "defence zones" layer. A zone may be whole
+  cities or districts and counties; its tier (1–3) is how many forces above it, itself included, hold a zone, and a
+  force with a zone of its own may go to level 3 (a front-line regiment, a garrison). Zones are coloured by service
+  (land, sea, security), drawn by tier with a switch for each, and named with the unit's echelon mark (XX a division);
+  a zone's name opens its force's card. Force names link wherever card text gives them in full, like people's names;
+  the explore list shows each state's forces as a tree. The rules for writing them are in `docs/military.md`.
+- **Map menu.** One list (M242): a row for each kind of layer with its line drawn as the map draws it and a switch
+  for each level it has (boundaries: nation, province, city, district; defence zones: tiers 1–3; roads; rail;
+  surface), the on-screen controls, and along the bottom the tools, appearance and language. Every boundary is one
+  administrative colour, its level told by width and dash; the accent colour marks only the selection (M241).
+- **Explore list.** Six categories (M243) — places, politics, military, transport, nature, buildings and wonders —
+  each folding its groups (countries; territories and provinces; cities; districts and counties; …; stations; ports;
+  every other named building), each group its subgroups by state or kind.
 - **Flags.** Every flag below a state (cities, provinces, parties, organisations) has a design
   record in `world/registry/flags/` that gives its era, pattern, what it inherits and what each
   colour and charge means; the record replaces the entity's own `flag` and `flag_notes`.

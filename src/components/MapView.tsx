@@ -11,7 +11,7 @@ import { effectiveStep, graticuleFeatures, specialNames, viewOf } from "../lib/g
 import { t } from "../lib/i18n";
 import { measureFeatures } from "../lib/measure";
 import { useRoute } from "../lib/useRoute";
-import { buildStyle, DIVISION_LABEL_LAYERS, HIT_LAYERS, LANDFORM_LABEL_LAYERS, SHIELD_LAYERS } from "../lib/style";
+import { buildStyle, DIVISION_LABEL_LAYERS, HIT_LAYERS, ZONE_LABEL_LAYERS, LANDFORM_LABEL_LAYERS, SHIELD_LAYERS } from "../lib/style";
 import { drawShield, shieldImageId } from "../lib/shields";
 import { THEMES } from "../lib/themes";
 import type { Entity } from "../lib/types";
@@ -186,7 +186,7 @@ export function MapView() {
     // Names under the cursor win over the lines beneath them, then the most specific thing; divisions
     // are picked only by their names.
     const order = [
-      HIT_LAYERS.station, HIT_LAYERS.metroStation, ...DIVISION_LABEL_LAYERS, HIT_LAYERS.city, HIT_LAYERS.zoneLabel, ...SHIELD_LAYERS, ...LANDFORM_LABEL_LAYERS,
+      HIT_LAYERS.station, HIT_LAYERS.metroStation, ...DIVISION_LABEL_LAYERS, HIT_LAYERS.city, ...ZONE_LABEL_LAYERS, ...SHIELD_LAYERS, ...LANDFORM_LABEL_LAYERS,
       HIT_LAYERS.road, HIT_LAYERS.rail, HIT_LAYERS.landmark, HIT_LAYERS.street, HIT_LAYERS.river, HIT_LAYERS.lake, HIT_LAYERS.ridge,
     ];
     const divisionLayers = new Set<string>([...DIVISION_LABEL_LAYERS, HIT_LAYERS.city]);

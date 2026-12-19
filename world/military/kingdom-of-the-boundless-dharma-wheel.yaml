@@ -6,6 +6,9 @@
 # dingpon, gyapon, rupon, dapon) under Chinese names already used on the state's cards: 什长、百长、营主、统领.
 # The Corps' two battalions are named after the monasteries that raised them and hold the kingdom's two localities.
 # Honours: none; monks accept no secular honours and the kingdom has no orders.
+# Zones (M240): the 1st Battalion holds the capital's palace district and the two western estates, the 2nd the whole of
+# Vavarano, with its White Stupa Pass Sector on the Sun Gate standoff; the Pass Wardens' two detachments hold the South
+# Gate Estate and the East Valley Estate on the Tsimarovo border. The kingdom is at peace: two new units only.
 forces:
   - id: mil_vgvy2c
     state: div_zw79v9
@@ -53,7 +56,7 @@ forces:
     aliases: {zh: [雪伞大寺护法营, 护法军第一营（雪伞大寺护法营）], en: [Great Monastery of the Snow Parasol Battalion]}
     founded: "2017.11"
     hq: poi_zk2ss8
-    zone: [div_zqxatj]
+    zone: [div_ms7xw1, div_atk64r, div_6h4cx3]
     colour: "#8C2F39"
     garrisons: [poi_zk2ss8, bld_8bafb6]
     strength: 1300
@@ -87,11 +90,11 @@ forces:
     titles:
       - {zh: "守南门营（2049 年[[per_mhnbsh]]亲赐的称号，表彰 2046 年南关关闭时上山口驻守三个月）", en: "Keeper of the South Gate (a name given by [[per_mhnbsh]] in 2049 for holding the pass for three months while the South Gate was closed in 2046)"}
     equipment:
-      zh: 四个步兵百人队、一个装备六门 60 毫米迫击炮的支援百人队和一支一百二十头骡子的骡队，在南关常驻一个百人队。
-      en: Four infantry hundreds, a support hundred with six 60 mm mortars and a mule train of 120 mules, with one hundred stationed at the South Gate Pass.
+      zh: 四个步兵百人队、一个装备六门 60 毫米迫击炮的支援百人队和一支一百二十头骡子的骡队，在南关常驻一个百人队，另以一个百人队编成白塔山口地段。
+      en: Four infantry hundreds, a support hundred with six 60 mm mortars and a mule train of 120 mules, with one hundred stationed at the South Gate Pass and another forming the White Stupa Pass Sector.
     notes:
-      zh: "第二营由瓦瓦拉诺南寺供养和征召，驻瓦瓦拉诺兵营，防区是南部的关城瓦瓦拉诺和通往太阳神国度的商道。它的一个百人队常驻南关，协助关隘巡守队查验通行证，王国与太阳神国度争夺山口和朝圣者时总是先派它上去。现任统领[[per_e174ar]]在本营从什长做到营主，营里的老兵至今把他当作自己人。2046 年南关关闭，全营上山口驻守三个月，2049 年法王为此亲赐「守南门营」的称号，营旗上多了一道白边。"
-      en: "The 2nd Battalion is kept and recruited by the South Monastery of Vavarano and is based at Vavarano Barracks; it holds the southern gate town of Vavarano and the trade road to the Realm of the Sun God. One of its hundreds is stationed at the South Gate Pass to help the Pass Wardens check permits, and whenever the kingdom and the Realm of the Sun God quarrel over the passes and the pilgrims it is the first sent up. The present Commander, [[per_e174ar]], rose from Leader of Ten to Battalion Master in this battalion, and its old hands still count him as one of their own. When the South Gate was closed in 2046 the whole battalion held the pass for three months, and in 2049 the Dharma King gave it the name Keeper of the South Gate, adding a white border to its banner."
+      zh: "第二营由瓦瓦拉诺南寺供养和征召，驻瓦瓦拉诺兵营，防区是南部的关城瓦瓦拉诺和通往太阳神国度的商道。它的一个百人队常驻南关，协助关隘巡守队查验通行证，王国与太阳神国度争夺山口和朝圣者时总是先派它上去。现任统领[[per_e174ar]]在本营从什长做到营主，营里的老兵至今把他当作自己人。2046 年南关关闭，全营上山口驻守三个月，2049 年法王为此亲赐「守南门营」的称号，营旗上多了一道白边。东南的日门山口由本营的[[mil_70ehhd]]轮守，与太阳神国度的哨兵隔着碎石坡对峙。"
+      en: "The 2nd Battalion is kept and recruited by the South Monastery of Vavarano and is based at Vavarano Barracks; it holds the southern gate town of Vavarano and the trade road to the Realm of the Sun God. One of its hundreds is stationed at the South Gate Pass to help the Pass Wardens check permits, and whenever the kingdom and the Realm of the Sun God quarrel over the passes and the pilgrims it is the first sent up. The present Commander, [[per_e174ar]], rose from Leader of Ten to Battalion Master in this battalion, and its old hands still count him as one of their own. When the South Gate was closed in 2046 the whole battalion held the pass for three months, and in 2049 the Dharma King gave it the name Keeper of the South Gate, adding a white border to its banner. The Sun Gate Pass in the south-east is held in turn by its [[mil_70ehhd]], facing the Realm of the Sun God's sentries across a scree slope."
 
   - id: mil_n4x2k8
     state: div_zw79v9
@@ -122,8 +125,8 @@ forces:
       zh: 步枪、望远镜、手摇电台、两辆皮卡车、几十匹山地马和骡子，东部山口有一台圣约同盟援助的热成像仪。
       en: Rifles, binoculars, hand-cranked radios, two pickup trucks and a few dozen mountain horses and mules, with a thermal camera on the eastern pass supplied by the Covenant League.
     notes:
-      zh: "关隘巡守队不属护法军，归法政院关隘与朝圣司管辖，负责王国各山口的巡逻和查验通行证：农户离开庄园须持住持签发的通行证，朝圣者须持寺院的路条，出境的人都要在关口登记。队员一半是受戒僧人，一半是边境山村的平信徒子弟，后者以劳役抵兵役，服役三年。总部设在南关，下有南关分队和东部山口分队，另在西面通往民族军团国的山路上设几个季节性哨卡。人权组织批评巡守队把逃离庄园的佃农押回原寺；巡守长[[per_sa4xtt]]则说队里只认通行证，不问人是谁家的。"
-      en: "The Pass Wardens are not part of the Dharma Protector Corps but answer to the Office of Passes and Pilgrimage of the Hall of Dharma Governance; they patrol the kingdom's passes and check permits: tenants leaving their estates need a pass signed by their abbot, pilgrims a monastery's road-letter, and everyone leaving the country is entered at the gate. Half the Wardens are ordained monks and half are lay sons of the border villages, who serve three years in place of labour dues. Their headquarters is at the South Gate Pass, with the South Gate Detachment and the Eastern Passes Detachment under it and a few seasonal posts on the western mountain tracks to the National Legionary State. Human-rights groups accuse the Wardens of returning runaway tenants to their monasteries; the Chief Warden, [[per_sa4xtt]], says the Wardens look only at the pass and never ask whose man a traveller is."
+      zh: "关隘巡守队不属护法军，归法政院关隘与朝圣司管辖，负责王国各山口的巡逻和查验通行证：农户离开庄园须持住持签发的通行证，朝圣者须持寺院的路条，出境的人都要在关口登记。队员一半是受戒僧人，一半是边境山村的平信徒子弟，后者以劳役抵兵役，服役三年。总部设在南关，下有[[mil_mzyn1j]]和东部山口分队，另在西面通往民族军团国的山路上设几个季节性哨卡。人权组织批评巡守队把逃离庄园的佃农押回原寺；巡守长[[per_sa4xtt]]则说队里只认通行证，不问人是谁家的。"
+      en: "The Pass Wardens are not part of the Dharma Protector Corps but answer to the Office of Passes and Pilgrimage of the Hall of Dharma Governance; they patrol the kingdom's passes and check permits: tenants leaving their estates need a pass signed by their abbot, pilgrims a monastery's road-letter, and everyone leaving the country is entered at the gate. Half the Wardens are ordained monks and half are lay sons of the border villages, who serve three years in place of labour dues. Their headquarters is at the South Gate Pass, with the [[mil_mzyn1j]] and the Eastern Passes Detachment under it and a few seasonal posts on the western mountain tracks to the National Legionary State. Human-rights groups accuse the Wardens of returning runaway tenants to their monasteries; the Chief Warden, [[per_sa4xtt]], says the Wardens look only at the pass and never ask whose man a traveller is."
 
   - id: mil_t7w5p3
     state: div_zw79v9
@@ -133,6 +136,8 @@ forces:
     aliases: {zh: [东部山口分队, 关隘巡守队东山口分队], en: [Eastern Passes Detachment]}
     founded: "2018.04"
     hq: poi_8eggc4
+    zone: [div_tgrs43]
+    colour: "#4E6E8E"
     garrisons: [poi_8eggc4]
     strength: 120
     commander:
@@ -145,6 +150,51 @@ forces:
     notes:
       zh: "东部山口分队驻雪伞山口哨所，守通往齐马罗沃的雪伞山口，是巡守队里最苦的一支：哨所在海拔两千七百多米的山口上，常年云雾，队员一住就是三个月。齐马罗沃的党卫队多次越过山口追捕逃亡者，2043 年后分队在山口两侧各增设一座哨所，夜里点灯互相照应。翻山逃来的人先在哨所登记，再由分队护送下山到东谷难民营。巡守长[[per_sa4xtt]]曾在这里当了六年百长，现任百长[[per_dy431k]]是他当年手下的什长。"
       en: "The Eastern Passes Detachment is based at the Snow Parasol Pass Post and holds the Snow Parasol Pass to Tsimarovo, the hardest posting in the Wardens: the post stands above 2,700 metres in near-constant cloud, and its men stay up for three months at a time. Tsimarovo's Protection Squadron has crossed the pass many times in pursuit of fugitives, and since 2043 the detachment has kept a post on each flank of the pass, lighting lamps at night to answer one another. People who come over the mountains are entered at the post and then escorted down to the East Valley Refugee Camp. The Chief Warden, [[per_sa4xtt]], served six years here as Leader of a Hundred; the present Leader of a Hundred, [[per_dy431k]], was one of his Leaders of Ten."
+
+  - id: mil_70ehhd
+    state: div_zw79v9
+    parent: mil_c8x5r6
+    type: sector
+    names: {zh: 护法军第二营白塔山口地段, en: "White Stupa Pass Sector, 2nd Battalion"}
+    aliases: {zh: [白塔山口地段, 白塔哨百人队], en: [White Stupa Pass Sector]}
+    founded: "2036.12"
+    hq: div_fq2bcz
+    zone: [div_fq2bcz]
+    colour: "#E3C567"
+    strength: 100
+    commander:
+      title: {zh: 地段百长, en: "Leader of a Hundred, Sector Commander"}
+      name: {zh: 尊者诺西, en: Venerable Nosy}
+    motto: {zh: "日出之处，亦是法地", en: "Where the sun rises is Dharma ground too"}
+    equipment:
+      zh: 一个百人队，步枪、两挺轻机枪、两门 60 毫米迫击炮（存在白塔下的小寺里，从不架上山口）、望远镜、一部手摇电台和二十头骡子；白塔旁一座石砌哨屋和山口北侧的两处石墙掩体。
+      en: One hundred with rifles, two light machine guns, two 60 mm mortars (kept in the small monastery below the stupa and never set up on the pass), binoculars, a hand-cranked radio and twenty mules; a stone guard hut beside the White Stupa and two stone-walled shelters on the north side of the pass.
+    notes:
+      zh: "白塔山口地段是护法军第二营在东南高山牧场上守日门山口的一个百人队，王国这一侧叫它白塔山口。冬至的太阳从山口两座山峰之间升起，王国的僧人在北侧建了白塔，[[div_zybzvt]]也主张山口归己，两边的哨兵隔着几十步宽的碎石坡对峙，各守一道石墙。地段设于 2036 年冬，那年冬至两国的朝圣者在山口上推搡，从此第二营每四十天换一个百人队上山，哨屋就挨着白塔。规矩是不带迫击炮上山口、不向对面举枪，冬至前后两天两边各退二十步，让朝圣者在同一个黎明礼拜。"
+      en: "The White Stupa Pass Sector is the hundred of the 2nd Battalion that holds the Sun Gate Pass above the south-eastern high pastures, which the kingdom calls the White Stupa Pass. The midwinter sun rises between the pass's two peaks; the kingdom's monks built the White Stupa on its north side, [[div_zybzvt]] also claims the pass, and the two sides' sentries face each other across a scree slope a few dozen paces wide, each behind its own stone wall. The sector was set up in the winter of 2036, after pilgrims of the two countries came to blows on the pass at the solstice; since then the 2nd Battalion sends up a fresh hundred every forty days, and its guard hut stands against the stupa. The rules are no mortars on the pass and no rifle raised at the other side, and for two days either side of the solstice both posts step back twenty paces so that the pilgrims can pray at the same dawn."
+
+  - id: mil_mzyn1j
+    state: div_zw79v9
+    parent: mil_n4x2k8
+    type: border
+    names: {zh: 关隘巡守队南关分队, en: "South Gate Detachment, Pass Wardens"}
+    aliases: {zh: [南关分队, 关隘巡守队南关巡守分队], en: [South Gate Detachment]}
+    founded: "2018.04"
+    hq: poi_ppkr9x
+    zone: [div_pk2m5c]
+    colour: "#B5651D"
+    garrisons: [poi_ppkr9x]
+    strength: 150
+    commander:
+      title: {zh: 分队百长, en: "Leader of a Hundred, Detachment Commander"}
+      name: {zh: 尊者拉瓦卢, en: Venerable Ravalo}
+    motto: {zh: "门开见心", en: "Open the gate, see the heart"}
+    equipment:
+      zh: 南关的石门、关楼和登记房，两辆皮卡车、四部电台、一台旧电脑存通行证底册、十几匹山地马；武器只有步枪。
+      en: The stone gate, gate towers and register office of the South Gate Pass, two pickup trucks, four radios, an old computer holding the permit rolls and a dozen mountain horses; its only weapons are rifles.
+    notes:
+      zh: "南关分队守瓦瓦拉诺以南约十四公里的南关，是巡守队人最多的分队，也是巡守队总部所在。商队在关上缴过路费，朝圣者出示寺院路条，佃农出示住持签发的通行证，出境的人在登记房按手印；护法军第二营常驻关上的百人队协助查验，但通行证只由分队的僧人盖章。分队每月和[[div_zybzvt]]的边兵在关下会晤一次，商定朝圣季的开关时辰。2046 年南关关闭的三个月里，分队的登记房改成了第二营的伙房。"
+      en: "The South Gate Detachment holds the South Gate Pass, about fourteen kilometres south of Vavarano; it is the largest detachment and shares the pass with Pass Wardens headquarters. Caravans pay their tolls at the gate, pilgrims show their monasteries' road-letters, tenants show passes signed by their abbots, and everyone leaving the country presses a thumbprint in the register office; the 2nd Battalion's hundred stationed at the gate helps with the checks, but only the detachment's monks may stamp a permit. Once a month the detachment meets the border troops of [[div_zybzvt]] below the gate to fix the opening hours for the pilgrim season. During the three months the South Gate was closed in 2046 its register office served as the 2nd Battalion's kitchen."
 
   - id: mil_h8q3r6
     state: div_zw79v9

@@ -34,8 +34,9 @@ export const HIT_LAYERS = {
   ridge: "hit-ridge",
   lake: "water",
   city: "city-dot",
-  zoneLabel: "zone-label",
 } as const;
+/** The defence-zone names, one layer per tier (M241); clicking one opens its force's card (M236). */
+export const ZONE_LABEL_LAYERS = ["zone-label-1", "zone-label-2", "zone-label-3"] as const;
 
 /** Division names give way to the finer names below them: the territory to its cities, cities once
  * the streets fill in, districts once landmark names appear. */
@@ -381,16 +382,8 @@ export function buildStyle(opts: {
     },
   );
 
-  if (m.cityLine.glow) {
-    style.push({
-      id: "city-line-glow",
-      type: "line",
-      source: "divisions",
-      filter: isSubtype("locality"),
-      layout: { visibility: visible(layers.cityLines), "line-join": "round" },
-      paint: { "line-color": m.cityLine.glow, "line-width": 4, "line-blur": 4 },
-    });
-  }
+  // M241: every boundary is drawn in the one administrative colour, its level told by width and dash: a nation's
+  // broad solid line, a province's dash-dot, a city's short dash, a district's dots
   style.push({
     id: "city-line",
     type: "line",
@@ -399,7 +392,9 @@ export function buildStyle(opts: {
     layout: { visibility: visible(layers.cityLines), "line-join": "round" },
     paint: {
       "line-color": m.cityLine.color,
-      "line-width": ["interpolate", ["linear"], ["zoom"], 5, m.cityLine.width * 0.6, 10, m.cityLine.width * 1.8],
+      "line-opacity": 0.85,
+      "line-dasharray": [4, 2.4],
+      "line-width": ["interpolate", ["linear"], ["zoom"], 5, m.cityLine.width * 0.6, 10, m.cityLine.width * 1.6],
     },
   });
   // A state's first-level unit (a province, autonomous region or colony laid out as a unit, M149): a dash-dot line,
@@ -420,8 +415,8 @@ export function buildStyle(opts: {
     filter: ["all", isSubtype("dependency"), ["==", ["get", "rank"], 1]],
     layout: { visibility: visible(layers.provinceLines), "line-join": "round" },
     paint: {
-      "line-color": m.label.text,
-      "line-opacity": 0.7,
+      "line-color": m.admin,
+      "line-opacity": 0.9,
       "line-dasharray": [5, 1.6, 0.8, 1.6],
       "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.9, 10, 2],
     },
@@ -449,21 +444,12 @@ export function buildStyle(opts: {
       filter: isState,
       layout: { visibility: visible(layers.nationLines), "line-join": "round" },
       paint: {
-        "line-color": m.label.text,
-        "line-opacity": 0.8,
+        "line-color": m.admin,
+        "line-opacity": 0.95,
         "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.3, 10, 3.2],
       },
     },
   );
-  if (m.coast.glow) {
-    style.push({
-      id: "coast-glow",
-      type: "line",
-      source: "divisions",
-      filter: isLand,
-      paint: { "line-color": m.coast.glow, "line-width": 7, "line-blur": 6 },
-    });
-  }
   style.push({
     id: "coast",
     type: "line",
@@ -526,34 +512,52 @@ export function buildStyle(opts: {
       "line-opacity": ["interpolate", ["linear"], ["zoom"], 11.5, 0, 12.2, 0.9],
     },
   });
-  // M229: defence zones, a tinted area with a dashed edge in each force's colour; a command's zone over its service's
+  // M229, M241: defence zones, coloured by service (land, sea, security) and told apart by tier (1 the outermost, 3 a
+  // zone within a zone within a zone): a first-tier zone a broad dashed edge over a light tint, a third-tier one a
+  // fine dotted edge alone. Each tier has its own switch; a name carries its unit's echelon mark (XX a division).
   const isArea: ExpressionSpecification = ["!", ["has", "label_of"]];
-  const zoneColor: ExpressionSpecification = ["coalesce", ["get", "color"], "#B4483C"];
+  const zoneColor: ExpressionSpecification = ["match", ["get", "branch"], "sea", m.zone.sea, "security", m.zone.security, m.zone.land];
+  const tier: ExpressionSpecification = ["coalesce", ["get", "tier"], 1];
+  const tiersOn = ([1, 2, 3] as const).filter((k) => layers.zones && layers[`zones${k}` as const]);
+  const tierFilter: ExpressionSpecification = ["in", tier, ["literal", tiersOn]];
+  const zoneVis = visible(tiersOn.length > 0);
   style.push(
     {
       id: "zone-fill",
       type: "fill",
       source: "zones",
-      filter: isArea,
-      layout: { visibility: visible(layers.zones) },
-      paint: { "fill-color": zoneColor, "fill-opacity": ["match", ["get", "level"], 2, 0.24, 0.14] },
+      filter: ["all", isArea, tierFilter],
+      layout: { visibility: zoneVis },
+      paint: { "fill-color": zoneColor, "fill-opacity": ["match", tier, 1, 0.12, 2, 0.1, 0] },
     },
-    {
-      id: "zone-line",
-      type: "line",
-      source: "zones",
-      filter: isArea,
-      layout: { visibility: visible(layers.zones), "line-join": "round" },
-      paint: { "line-color": zoneColor, "line-width": ["match", ["get", "level"], 2, 1.6, 2.4], "line-dasharray": [3, 1.5], "line-opacity": 1 },
-    },
-    {
-      id: HIT_LAYERS.zoneLabel,
-      type: "symbol",
-      source: "zones",
-      filter: ["has", "label_of"],
-      layout: { visibility: visible(layers.zones), "text-field": name(lang), "text-font": FONT.medium, "text-size": 12, "text-max-width": 8 },
-      paint: { "text-color": zoneColor, "text-halo-color": m.land, "text-halo-width": 1.6 },
-    } as LayerSpecification,
+    ...([1, 2, 3] as const).map(
+      (k): LayerSpecification => ({
+        id: `zone-line-${k}`,
+        type: "line",
+        source: "zones",
+        filter: ["all", isArea, ["==", tier, k], tierFilter],
+        layout: { visibility: zoneVis, "line-join": "round" },
+        paint: { "line-color": zoneColor, "line-width": [2.2, 1.5, 1][k - 1], "line-dasharray": [[4, 1.8], [3.3, 2], [2.2, 2.2]][k - 1], "line-opacity": 1 },
+      }),
+    ),
+    // a finer zone's name waits for a closer view: one name layer per tier, so a name not yet shown can't be clicked
+    ...([1, 2, 3] as const).map(
+      (k): LayerSpecification => ({
+        id: ZONE_LABEL_LAYERS[k - 1],
+        type: "symbol",
+        source: "zones",
+        minzoom: [0, 5.5, 7][k - 1],
+        filter: ["all", ["has", "label_of"], ["==", tier, k], tierFilter],
+        layout: {
+          visibility: zoneVis,
+          "text-field": ["case", ["has", "echelon"], ["concat", ["get", "echelon"], " ", name(lang)], name(lang)],
+          "text-font": FONT.medium,
+          "text-size": [12.5, 11.5, 10.5][k - 1],
+          "text-max-width": 8,
+        },
+        paint: { "text-color": zoneColor, "text-halo-color": m.land, "text-halo-width": 1.6 },
+      }),
+    ),
   );
   const roadTiers = [
     { id: "city-road", network: ROAD_NETWORKS.cityRoads, s: m.cityRoad, on: layers.cityRoads, casing: 1.2, fill: 0.7, minzoom: 7.6 },

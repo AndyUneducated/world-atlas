@@ -78,7 +78,7 @@ forces:
     aliases: {zh: [瓦罗纳巡逻支队, 海军巡逻支队], en: [Varonan Patrol Squadron]}
     founded: "2017.09"
     hq: poi_95rjze
-    zone: [div_9gzdds]
+    zone: [div_zk5skx, div_qvb9d2]
     colour: "#2F6F8F"
     garrisons: [poi_95rjze]
     strength: 700
@@ -103,6 +103,8 @@ forces:
     aliases: {zh: [瓦罗纳海军陆战队, 瓦罗纳陆战队], en: [Varonan Marines]}
     founded: "2017.10"
     hq: poi_95rjze
+    zone: [div_2ej0x9, div_nw389v]
+    colour: "#4A7A50"
     garrisons: [poi_95rjze]
     strength: 600
     commander:
@@ -121,8 +123,8 @@ forces:
       zh: 两个陆战营、一个登临检查分队和一个潜水排，轻型装甲车十余辆、两艘登陆艇和快艇若干。
       en: Two marine battalions, a boarding team and a diving platoon, with a dozen light armoured vehicles, two landing craft and a number of fast boats.
     notes:
-      zh: "陆战队由大分裂时留在瓦罗纳的联合共和国海军陆战队西北营改编而成，2017 年它与商人们组织的城市卫队一起守住了老港码头，第 1 营因此称「老港营」。它是共和国唯一的地面部队，负责港口、兵工厂、东北小岛和海底电缆登陆站的守卫，登临检查分队随护卫舰出海检查可疑船只。陆战队每年为城市卫队主持两周集训，教市民用步枪、守码头和疏散街区，卫队的老队员都认得陆战队的教官。陆战队的军官和士兵用海军军衔，司令官由海军上校担任。"
-      en: "The marines were formed from the United Republic Marines' North-Western Battalion, which stayed in Varona in the Sundering; in 2017 it held the old harbour quays together with the City Guard the merchants had raised, which is why the 1st Battalion is called the Old Harbour Battalion. It is the Republic's only ground force, guarding the port, the arsenal, the north-eastern island and the landing station of the undersea cables, and its boarding team sails with the frigates to search suspect ships. Each year the marines run the City Guard's two weeks of training, teaching citizens the rifle, the defence of the quays and the evacuation of a neighbourhood, and the Guard's old hands know the marine instructors by name. Marines wear navy ranks, and the Commandant is a navy captain."
+      zh: "陆战队由大分裂时留在瓦罗纳的联合共和国海军陆战队西北营改编而成，2017 年它与商人们组织的城市卫队一起守住了老港码头，第 1 营因此称「老港营」。它是共和国唯一的地面部队，负责港口、兵工厂、东北小岛和海底电缆登陆站的守卫：第 1 营守托比桑博的兵工厂和船厂岸线，[[mil_wf7nv0]]驻东北面的[[div_nw389v]]，登临检查分队随护卫舰出海检查可疑船只。陆战队每年为城市卫队主持两周集训，教市民用步枪、守码头和疏散街区，卫队的老队员都认得陆战队的教官。陆战队的军官和士兵用海军军衔，司令官由海军上校担任。"
+      en: "The marines were formed from the United Republic Marines' North-Western Battalion, which stayed in Varona in the Sundering; in 2017 it held the old harbour quays together with the City Guard the merchants had raised, which is why the 1st Battalion is called the Old Harbour Battalion. It is the Republic's only ground force, guarding the port, the arsenal, the north-eastern island and the landing station of the undersea cables: the 1st Battalion holds the arsenal and the shipyard shore at Tobisambo and the [[mil_wf7nv0]] is stationed on [[div_nw389v]] to the north-east, and its boarding team sails with the frigates to search suspect ships. Each year the marines run the City Guard's two weeks of training, teaching citizens the rifle, the defence of the quays and the evacuation of a neighbourhood, and the Guard's old hands know the marine instructors by name. Marines wear navy ranks, and the Commandant is a navy captain."
 
   - id: mil_cyda5e
     state: div_hxyyfe
@@ -187,3 +189,29 @@ forces:
     notes:
       zh: "船厂连由瓦罗纳船厂的工人组成，2017 年八月联合共和国驻军撤走的那一夜，船厂的焊工和吊车司机最先拿起枪，用龙门吊把集装箱和钢板吊到老港的路口堵成街垒，这就是「钢板挡得住」的由来。它是卫队十五个连里最大的一个，也是唯一由工人而不是商人发起的连，海员工党和航运商会都把它当作自己的传统，反对党领袖[[per_qxarv0]]当年就是连里的焊工。连里的队员大多是船厂的焊工、电工和吊车司机，集训时常常顺手把卫队的旧卡车修好。连队长由全连选举，现任连队长[[per_rs8yk0]]是船厂的龙门吊组长。"
       en: "The Shipyard Company is made up of the workers of the Varona shipyard. On the night in August 2017 when the United Republic's garrison left, the shipyard's welders and crane drivers were the first to take up arms, swinging containers and steel plate onto the old harbour's crossroads with the gantry cranes to make barricades, which is where 'steel plate will hold' comes from. It is the largest of the Guard's fifteen companies and the only one raised by workers rather than merchants, and both the Seafarers' Labour Party and the Shipping Chamber claim it as part of their tradition; the leader of the opposition, [[per_qxarv0]], was one of its welders that year. Most of its members are shipyard welders, electricians and crane drivers, who tend to fix the Guard's old lorries during training. Its captain is elected by the whole company; the present one, [[per_rs8yk0]], is foreman of the shipyard's gantry cranes."
+
+  - id: mil_wf7nv0
+    state: div_hxyyfe
+    parent: mil_y4q6y1
+    type: battalion
+    names: {zh: 共和国海军陆战队第 2 营, en: "2nd Battalion, Republic Navy Marines"}
+    aliases: {zh: [陆战队东岛营, 瓦罗纳陆战队第 2 营], en: [East Island Battalion, Varona Marines 2nd Battalion]}
+    founded: "2020.03"
+    hq: div_nw389v
+    zone: [div_nw389v]
+    colour: "#7FA36A"
+    strength: 260
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 法妮拉·拉纳尔维洛, en: Fanilo Ranarivelo}
+    motto: {zh: "渡轮的那一头也是共和国", en: "The far end of the ferry is the Republic too"}
+    titles:
+      - {zh: "东岛营（2034 年东岛渡轮火灾后由大议会所赐的称号）", en: "The East Island Battalion (the title given by the Great Council after the East Island ferry fire of 2034)"}
+    honours:
+      - {zh: "海神戒指勋章（集体授予，2034，东岛渡轮火灾中在码头上接应和救护落水的乘客）", en: "Order of the Sea Ring (conferred on the battalion, 2034, for receiving and tending the passengers pulled from the sea in the East Island ferry fire)"}
+    equipment:
+      zh: 两个陆战连和一个支援排，六辆轻型装甲车、四艘快艇和一艘登陆艇，东岛码头的岗楼、海底电缆登陆站的围栏和监控、岛北岬角上的海岸雷达。
+      en: Two marine companies and a support platoon, six light armoured vehicles, four fast boats and a landing craft, the guard tower on the East Island quay, the fence and cameras of the undersea cable landing station, and a coastal radar on the island's northern headland.
+    notes:
+      zh: "第 2 营 2020 年为守卫东北面的诺西阿齐纳纳岛而组建，营部设在岛上小镇的码头旁，是陆战队唯一常驻主岛以外的营。它守着岛上的海底电缆登陆站——共和国与外界的数据和金融交易大半经由这里——以及渡轮码头和岛北岬角的海岸雷达，和巡逻支队一起看护主岛与东岛之间的渡轮航线。2034 年东岛渡轮起火，巡逻支队在海上救人，第 2 营在码头上接应，把四百多名落水乘客裹上毯子送进镇上的学校，全营获授海神戒指勋章，岛民从此叫它「东岛营」。陆战队司令官[[per_cnzt0r]]在 2027 至 2033 年当过本营营长。"
+      en: "The 2nd Battalion was raised in 2020 to guard the north-eastern island of Nosy Atsinanana; its headquarters is beside the quay of the island's small town, and it is the only marine battalion stationed off the main island. It guards the island's undersea cable landing station, through which most of the Republic's data and financial traffic with the outside world passes, along with the ferry quay and the coastal radar on the northern headland, and watches over the ferry route between the main island and the East Island together with the Patrol Squadron. When the East Island ferry caught fire in 2034 the Patrol Squadron pulled people from the sea and the 2nd Battalion received them on the quay, wrapping more than four hundred passengers in blankets and taking them into the town school; the whole battalion received the Order of the Sea Ring, and the islanders have called it 'the East Island Battalion' ever since. The Commandant of the Marines, [[per_cnzt0r]], commanded it from 2027 to 2033."

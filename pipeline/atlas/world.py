@@ -21,7 +21,7 @@ NAME_LANGS = ("zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "ar
 REQUIRED_LANGS, CONLANGS = NAME_LANGS[:2], NAME_LANGS[2:]
 # The levels: a state (country: China, the United States, a nation of Ranova, the government in exile) has
 # no parent; a territory (dependency) is a country's; a city (locality) is a territory's or a state's; a
-# district (borough) is a territory's city's. A state's cities have no districts.
+# district (borough) is a territory's city's, or a state's city's (M238: a ward drawn over the city after its layout).
 DIVISION_SUBTYPES = ("country", "dependency", "locality", "borough")
 PARENT_SUBTYPES = {"country": (), "dependency": ("country",), "locality": ("dependency", "country"), "borough": ("locality",)}
 # World Geographic Code (docs/codes.md, M168): the globe in 10° zones, rows A–R from the south, columns 01–36
@@ -272,6 +272,10 @@ class World:
         # the states and provinces regions lay out with their cities as the last level (whose cities have no districts)
         self._state_units = set(self.states) | {s for g in self.generators for s in g.get("states", [])}
         self._parents = {d.get("parent") for d in self.divisions.values()}
+        # M238: a state's city split into districts (wards) is still the last level the layout draws: places, streets,
+        # elections and climate stay the city's; its wards are drawn on top, after the city
+        self._ward_cities = {d["parent"] for d in self.divisions.values()
+                             if d["subtype"] == "borough" and self.divisions.get(d.get("parent", ""), {}).get("parent") in self._state_units}
         self._region_of = {did: gen for gen in self.generators for did in self.region_members(gen)}
 
     def _collect(self, folder: Path, key: str, expand=None) -> dict[str, dict]:
@@ -305,7 +309,16 @@ class World:
 
     def is_leaf(self, did: str) -> bool:
         """A city or district with nothing under it: a territory's district, or a state's city."""
+        if did in self._ward_cities:
+            return True
+        if self.is_ward(did):
+            return False
         return self.divisions.get(did, {}).get("subtype") in ("locality", "borough") and did not in self._parents
+
+    def is_ward(self, did: str) -> bool:
+        """A district of a state's city (M238): drawn over its city's land, the last level of no layout."""
+        d = self.divisions.get(did, {})
+        return d.get("subtype") == "borough" and d.get("parent") in self._ward_cities
 
     def region_units(self, spec: dict) -> list[dict]:
         """A region's top divisions as its generator lays them out: the states drawn in it (states:), in that
@@ -804,9 +817,8 @@ class World:
             else:
                 parent = self.entities.get(d.get("parent", ""))
                 want = PARENT_SUBTYPES[d["subtype"]]
-                if parent is None or parent.get("subtype") not in want or d["subtype"] == "borough" and parent.get("parent") in self._state_units:
-                    errors.append(f"{did}: parent {d.get('parent')} is not a {' or '.join(want)}"
-                                  + (" (a state's cities have no districts)" if d["subtype"] == "borough" else ""))
+                if parent is None or parent.get("subtype") not in want:
+                    errors.append(f"{did}: parent {d.get('parent')} is not a {' or '.join(want)}")
                     continue
             errors += [f"{did}: {e}" for e in self._division_code_errors(d, parent, codes)]
             if d.get("route_shield", "crest") not in ROUTE_SHIELDS:

@@ -51,9 +51,12 @@ type NaturalGroup = keyof typeof EXPLORE.natural;
 const NATURAL_GROUPS = Object.keys(EXPLORE.natural) as NaturalGroup[];
 type ExploreGroup =
   | "nations"
-  | "blocs"
+  | "provinces"
   | "cities"
+  | "districts"
+  | "blocs"
   | "wonders"
+  | "buildings"
   | "parties"
   | "organizations"
   | "people"
@@ -61,27 +64,30 @@ type ExploreGroup =
   | "forces"
   | "roads"
   | "transit"
+  | "stations"
+  | "ports"
   | NaturalGroup
   | "airports"
   | "military";
-const EXPLORE_GROUPS: ExploreGroup[] = [
-  "nations",
-  "blocs",
-  "cities",
-  "wonders",
-  "parties",
-  "organizations",
-  "people",
-  "orders",
-  "forces",
-  "roads",
-  "transit",
-  ...NATURAL_GROUPS,
-  "airports",
-  "military",
+/** M243: the explore list's six categories, each folding its groups, each group its subgroups. */
+type ExploreCategory = "places" | "politics" | "militaryAll" | "transport" | "nature" | "built";
+const EXPLORE_CATEGORIES: { key: ExploreCategory; title: StringKey; groups: ExploreGroup[] }[] = [
+  { key: "places", title: "exploreCatPlaces", groups: ["nations", "provinces", "cities", "districts"] },
+  { key: "politics", title: "exploreCatPolitics", groups: ["blocs", "parties", "organizations", "people", "orders"] },
+  { key: "militaryAll", title: "exploreCatMilitary", groups: ["forces", "military"] },
+  { key: "transport", title: "exploreCatTransport", groups: ["roads", "transit", "stations", "ports", "airports"] },
+  { key: "nature", title: "exploreCatNature", groups: [...NATURAL_GROUPS] },
+  { key: "built", title: "exploreCatBuilt", groups: ["wonders", "buildings"] },
 ];
+/** Named places shown in groups of their own, so not again under buildings. */
+const OWN_GROUP_PLACES = new Set(["station", "airport", "port", "heliport"]);
 const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
   nations: "exploreNations",
+  provinces: "exploreProvinces",
+  districts: "exploreDistricts",
+  buildings: "exploreBuildings",
+  stations: "exploreStations",
+  ports: "explorePorts",
   blocs: "exploreBlocs",
   cities: "exploreCities",
   wonders: "wonders",
@@ -155,6 +161,7 @@ function ExploreSection({
   open,
   active,
   sub,
+  category,
   onToggle,
   children,
 }: {
@@ -163,11 +170,13 @@ function ExploreSection({
   open: boolean;
   active?: boolean;
   sub?: boolean;
+  /** A category's heading (M243): the top level, above the groups. */
+  category?: boolean;
   onToggle: () => void;
   children: React.ReactNode;
 }) {
   return (
-    <div className={sub ? undefined : "not-first:mt-1"}>
+    <div className={sub ? undefined : category ? "not-first:mt-0.5" : "not-first:mt-0.5 pl-2"}>
       <button
         onMouseDown={(ev) => ev.preventDefault()}
         onClick={onToggle}
@@ -175,9 +184,11 @@ function ExploreSection({
         data-explore={active ? "active" : undefined}
         className={clsx(
           "flex w-full items-center gap-2 rounded-lg px-2 text-faint hover:bg-hover hover:text-muted",
-          sub
-            ? "py-1 pl-4 text-[12px] font-medium"
-            : "py-1.5 text-[11px] font-semibold tracking-wider uppercase",
+          category
+            ? "py-2 text-[13.5px] font-semibold text-ink hover:text-ink"
+            : sub
+              ? "py-1 pl-4 text-[12px] font-medium"
+              : "py-1.5 text-[12.5px] font-medium text-muted",
           active && "bg-hover text-muted",
         )}
       >
@@ -487,8 +498,17 @@ export function SearchBox() {
           list.filter((e) => areaOf(e) === a.key),
         ),
       );
-    parts.nations = byArea(nationList);
+    // M243: the states, then their first-level units (territories, provinces), then cities and their districts
+    const unitIds = new Set(scopes.filter((x) => x.depth === 1).map((x) => x.e.id));
+    parts.nations = byArea(nationList.filter((e) => !unitIds.has(e.id)));
+    parts.provinces = byArea(nationList.filter((e) => unitIds.has(e.id)));
     parts.cities = byArea(cities);
+    const cityOrder = new Map(cities.map((c, i) => [c.id, i]));
+    parts.districts = byArea(
+      all
+        .filter((e) => e.kind === "division" && e.subtype === "borough")
+        .sort((a, b) => (cityOrder.get(a.parent ?? "") ?? 1e9) - (cityOrder.get(b.parent ?? "") ?? 1e9) || (a.codes?.admin ?? "").localeCompare(b.codes?.admin ?? "")),
+    ).map((p) => ({ ...p, rows: p.rows.map((r) => ({ ...r, right: data.entities[r.e.parent ?? ""] ? displayName(data.entities[r.e.parent ?? ""], lang) : undefined })) }));
     parts.wonders = flat(wonders.map((e) => ({ e })));
     parts.parties = flat(
       partyList.map((p) => ({
@@ -705,6 +725,16 @@ export function SearchBox() {
         ),
       cityName,
     );
+    const byName = (a: Entity, b: Entity) => displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh");
+    parts.stations = byRegion(all.filter((e) => e.kind === "place" && e.subtype === "station").sort(byName), cityName);
+    parts.ports = byRegion(all.filter((e) => e.kind === "place" && e.subtype === "port").sort(byName), cityName);
+    // every other named place: offices, factories, schools, palaces…, by kind within each territory or state
+    parts.buildings = byRegion(
+      all
+        .filter((e) => e.kind === "place" && !OWN_GROUP_PLACES.has(e.subtype ?? "") && !MILITARY_SUBTYPES.has(e.subtype ?? ""))
+        .sort((a, b) => kindLabel(a, lang).localeCompare(kindLabel(b, lang), lang) || byName(a, b)),
+      (e) => kindLabel(e, lang),
+    );
     parts.military = byRegion(
       all
         .filter((e) => MILITARY_SUBTYPES.has(e.subtype ?? ""))
@@ -737,16 +767,21 @@ export function SearchBox() {
   /** Where the arrow keys stop in the explore list: a group's or subgroup's heading, or an item of an open one. */
   const exploreStops = useMemo(() => {
     const out: ExploreStop[] = [];
-    for (const g of EXPLORE_GROUPS) {
-      const parts = exploreParts[g] ?? [];
-      if (!parts.some((p) => p.rows.length)) continue;
-      out.push({ kind: "fold", key: g });
-      if (!expanded[g]) continue;
-      for (const p of parts) {
-        const key = p.title ? `${g}:${p.key}` : g;
-        if (p.title) out.push({ kind: "fold", key });
-        if (expanded[key])
-          for (const r of p.rows) out.push({ kind: "item", key, id: r.e.id });
+    for (const c of EXPLORE_CATEGORIES) {
+      const groups = c.groups.filter((g) => (exploreParts[g] ?? []).some((p) => p.rows.length));
+      if (!groups.length) continue;
+      out.push({ kind: "fold", key: `cat:${c.key}` });
+      if (!expanded[`cat:${c.key}`]) continue;
+      for (const g of groups) {
+        const parts = exploreParts[g] ?? [];
+        out.push({ kind: "fold", key: g });
+        if (!expanded[g]) continue;
+        for (const p of parts) {
+          const key = p.title ? `${g}:${p.key}` : g;
+          if (p.title) out.push({ kind: "fold", key });
+          if (expanded[key])
+            for (const r of p.rows) out.push({ kind: "item", key, id: r.e.id });
+        }
       }
     }
     return out;
@@ -1111,7 +1146,22 @@ export function SearchBox() {
               ))}
             {showExplore && (
               <div className="card-text p-1">
-                {EXPLORE_GROUPS.map((g) => {
+                {EXPLORE_CATEGORIES.map((cat) => {
+                  const counts = cat.groups.map((g) => (exploreParts[g] ?? []).reduce((n, p) => n + p.rows.length, 0));
+                  const total = counts.reduce((a, b) => a + b, 0);
+                  if (!total) return null;
+                  const catKey = `cat:${cat.key}`;
+                  return (
+                    <ExploreSection
+                      key={catKey}
+                      title={t(cat.title, lang)}
+                      count={total}
+                      category
+                      open={!!expanded[catKey]}
+                      active={exploreFocus?.kind === "fold" && exploreFocus.key === catKey}
+                      onToggle={() => toggle(catKey)}
+                    >
+                {cat.groups.map((g) => {
                   const parts = exploreParts[g] ?? [];
                   const count = parts.reduce((n, p) => n + p.rows.length, 0);
                   if (!count) return null;
@@ -1119,7 +1169,7 @@ export function SearchBox() {
                     <div
                       className={clsx(
                         "grid gap-1",
-                        g === "cities" || g === "nations"
+                        g === "cities" || g === "nations" || g === "provinces"
                           ? "grid-cols-2"
                           : "grid-cols-1",
                       )}
@@ -1147,6 +1197,7 @@ export function SearchBox() {
                             )}
                           >
                             {g === "nations" ||
+                            g === "provinces" ||
                             g === "cities" ||
                             g === "parties" ||
                             (g === "organizations" && hasEmblem(e)) ? (
@@ -1184,6 +1235,10 @@ export function SearchBox() {
                               g === "people" ||
                               NATURAL_GROUPS.includes(g as NaturalGroup) ||
                               g === "airports" ||
+                              g === "stations" ||
+                              g === "ports" ||
+                              g === "buildings" ||
+                              g === "districts" ||
                               g === "military" ? (
                               <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-hover text-muted">
                                 <EntityIcon entity={e} className="size-3.5" />
@@ -1269,6 +1324,9 @@ export function SearchBox() {
                         <div key="rows">{list(g, p.rows)}</div>
                       ),
                     ),
+                  );
+                })}
+                    </ExploreSection>
                   );
                 })}
               </div>

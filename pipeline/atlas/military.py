@@ -11,8 +11,17 @@ from pathlib import Path
 
 TYPES = ("armed_forces", "service", "guard", "special", "border", "coast_guard", "gendarmerie", "militia", "peacekeeping",
          "theatre", "district",
-         "command", "fleet", "army", "corps", "division", "brigade", "flotilla", "air_command", "other")
+         "command", "fleet", "army", "corps", "division", "brigade", "flotilla", "air_command",
+         "regiment", "battalion", "garrison", "sector", "other")
+# M240: forces go to level 2 (a division under a district under a service); a force with a defence zone of its own
+# may go one level further, a front-line regiment or a garrison holding its own ground
 MAX_LEVEL = 2
+MAX_ZONE_LEVEL = 3
+# M241: how a zone is coloured, by the service that holds it, and the echelon mark its name carries
+SEA_TYPES = {"fleet", "flotilla", "coast_guard"}
+SECURITY_TYPES = {"guard", "gendarmerie", "militia", "border", "peacekeeping"}
+ECHELON = {"army": "XXXX", "corps": "XXX", "division": "XX", "brigade": "X", "regiment": "III", "battalion": "II"}
+NAVY = re.compile(r"海军|Navy|Naval|舰队|Fleet|水师")
 ID = re.compile(r"^mil_[0-9a-hjkmnp-tv-z]{6}$")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 YEAR = re.compile(r"^\d{4}(\.(0[1-9]|1[0-2]))?$")
@@ -76,8 +85,8 @@ def annotate(world, entities: dict) -> list[str]:
         lv = level(fid)
         if lv is None:
             say("its parents run in a circle")
-        elif lv > MAX_LEVEL:
-            say(f"level {lv}: forces go down to commands, districts and fleets (level {MAX_LEVEL})")
+        elif lv > MAX_ZONE_LEVEL or (lv > MAX_LEVEL and not f.get("zone")):
+            say(f"level {lv}: forces go down to level {MAX_LEVEL}, or {MAX_ZONE_LEVEL} for a force holding a defence zone of its own")
         if "founded" in f and not YEAR.match(str(f["founded"])):
             say("founded is YYYY or 'YYYY.MM'")
         elif "founded" in f and int(str(f["founded"])[:4]) > world_now():
@@ -154,6 +163,36 @@ def annotate(world, entities: dict) -> list[str]:
                     if oid != fid and (o.get("names") or {}).get(lang) == n:
                         errors.append(f"{fid}: other name {n} is the name of {oid}")
 
+    # M240: a zone lies inside the zone of the nearest force above it that has one; sibling zones do not overlap
+    def covers(zone: set, did: str) -> bool:
+        seen = set()
+        while did and did not in seen:
+            if did in zone:
+                return True
+            seen.add(did)
+            did = (world.divisions.get(did) or {}).get("parent")
+        return False
+
+    for fid, f in by_id.items():
+        z = set(f.get("zone") or [])
+        if not z:
+            continue
+        up = by_id.get(f.get("parent") or "")
+        while up and not up.get("zone"):
+            up = by_id.get(up.get("parent") or "")
+        if up and (out := [d for d in z if not covers(set(up["zone"]), d)]):
+            errors.append(f"{fid} {f['names']['zh']}: its defence zone reaches outside {up['names']['zh']}'s: {', '.join(out)}")
+    zoned: dict[str, list[dict]] = {}
+    for f in by_id.values():
+        if f.get("zone"):
+            zoned.setdefault(f.get("parent") or f"top:{f.get('state')}", []).append(f)
+    for group in zoned.values():
+        for i, a in enumerate(group):
+            for b in group[i + 1:]:
+                za, zb = set(a["zone"]), set(b["zone"])
+                if any(covers(za, d) for d in zb) or any(covers(zb, d) for d in za):
+                    errors.append(f"{a['id']} {a['names']['zh']} / {b['id']} {b['names']['zh']}: sibling defence zones overlap")
+
     # one entity per force that names its state
     kids: dict[str, list[str]] = {}
     for fid, f in by_id.items():
@@ -197,9 +236,34 @@ def world_now() -> int:
     return NOW
 
 
+def _chain(entities: dict, e: dict):
+    """A force and the forces above it, nearest first."""
+    while e:
+        yield e
+        e = entities.get(e["force"].get("parent") or "")
+
+
+def zone_tier(entities: dict, e: dict) -> int:
+    """A zone's tier (M240): 1, and one more for each force above it that holds a zone of its own (at most 3)."""
+    return min(3, sum(1 for f in _chain(entities, e) if f["force"].get("zone")))
+
+
+def zone_branch(entities: dict, e: dict) -> str:
+    """The service a zone's colour stands for (M241): sea for a fleet, flotilla or coast guard or anything in a navy;
+    security for guards, gendarmes, militias, border troops and peacekeepers; land for the rest."""
+    for f in _chain(entities, e):
+        t = f["force"]["type"]
+        if t in SEA_TYPES or (t == "service" and NAVY.search(f["names"]["zh"] + " " + f["names"]["en"])):
+            return "sea"
+        if t in SECURITY_TYPES:
+            return "security"
+    return "land"
+
+
 def write_zones(entities: dict, out: Path) -> int:
-    """zones.geojson: each force's defence zone as one area, the union of its divisions' shapes in divisions.geojson.
-    Level 2 zones are drawn over level 1 ones. Returns how many zones were written."""
+    """zones.geojson: each force's defence zone as one area, the union of its divisions' shapes in divisions.geojson,
+    with its tier, service and echelon mark (M240, M241). Outer tiers come first, so inner ones draw over them.
+    Returns how many zones were written."""
     from shapely.geometry import mapping, shape  # noqa: PLC0415
     from shapely.ops import unary_union  # noqa: PLC0415
 
@@ -218,10 +282,13 @@ def write_zones(entities: dict, out: Path) -> int:
         if not parts:
             continue
         geom = unary_union(parts).simplify(0.002, preserve_topology=True)
-        feats.append({"type": "Feature", "geometry": mapping(geom),
-                      "properties": {"id": e["id"], "state": e["state"], "level": e["force"]["level"],
-                                     "color": e["force"].get("colour"), "name_zh": e["names"]["zh"], "name_en": e["names"]["en"]}})
-    feats.sort(key=lambda f: f["properties"]["level"])
+        props = {"id": e["id"], "state": e["state"], "level": e["force"]["level"], "tier": zone_tier(entities, e),
+                 "branch": zone_branch(entities, e), "color": e["force"].get("colour"),
+                 "name_zh": e["names"]["zh"], "name_en": e["names"]["en"]}
+        if mark := ECHELON.get(e["force"]["type"]):
+            props["echelon"] = mark
+        feats.append({"type": "Feature", "geometry": mapping(geom), "properties": props})
+    feats.sort(key=lambda f: f["properties"]["tier"])
     # a label inside each zone; a point names its zone as label_of, so the selection outline takes only the area
     for f in list(feats):
         pt = shape(f["geometry"]).representative_point()

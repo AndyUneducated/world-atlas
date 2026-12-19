@@ -32,9 +32,13 @@ export interface MapTheme {
   landcover: { opacity: number; colors: Record<LandcoverClass, string> };
   glacier: { fill: string; line: string };
   peak: string;
-  coast: { color: string; width: number; glow?: string };
-  cityLine: { color: string; width: number; glow?: string };
+  coast: { color: string; width: number };
+  /** Administrative boundaries (M241): one colour for every level; the level is told by width and dash. */
+  admin: string;
+  cityLine: { color: string; width: number };
   districtLine: { color: string; width: number };
+  /** Defence zones by service (M241): land forces, naval commands, and guards, gendarmes and militias. */
+  zone: { land: string; sea: string; security: string };
   nationalExpressway: RoadStyle;
   territorialExpressway: RoadStyle;
   cityRoad: RoadStyle;
@@ -111,9 +115,11 @@ export const THEMES: Record<ThemeId, Theme> = {
       },
       glacier: { fill: "#f4f9fd", line: "#b9d3e6" },
       peak: "#6b5a48",
-      coast: { color: "#9bb7c9", width: 1 },
-      cityLine: { color: "#8c9aab", width: 1.2 },
-      districtLine: { color: "#8494a7", width: 1 },
+      coast: { color: "#6f9db8", width: 1 },
+      admin: "#7d58a6",
+      cityLine: { color: "#7d58a6", width: 1 },
+      districtLine: { color: "#7d58a6", width: 0.9 },
+      zone: { land: "#66762a", sea: "#2f6fb5", security: "#a5701a" },
       nationalExpressway: { fill: "#ffb84d", casing: "#dc8f2a" },
       territorialExpressway: { fill: "#ffe08a", casing: "#d9b04a" },
       cityRoad: { fill: "#ffffff", casing: "#d3d8de" },
@@ -179,9 +185,11 @@ export const THEMES: Record<ThemeId, Theme> = {
       },
       glacier: { fill: "#8aa5c2", line: "#5d7fa3" },
       peak: "#a8b6c9",
-      coast: { color: "#22d3ee", width: 1, glow: "rgba(34,211,238,0.35)" },
-      cityLine: { color: "#2dd4bf", width: 1, glow: "rgba(45,212,191,0.28)" },
-      districtLine: { color: "#4a6a8c", width: 0.9 },
+      coast: { color: "#5fa8c8", width: 1 },
+      admin: "#b79cd9",
+      cityLine: { color: "#b79cd9", width: 1 },
+      districtLine: { color: "#b79cd9", width: 0.9 },
+      zone: { land: "#a9b860", sea: "#6aa5e8", security: "#e0a84a" },
       nationalExpressway: { fill: "#fbbf24", casing: "#0f1624", glow: "rgba(251,191,36,0.35)" },
       territorialExpressway: { fill: "#fde68a", casing: "#0f1624", glow: "rgba(253,230,138,0.2)" },
       cityRoad: { fill: "#475569", casing: "#0f1624" },

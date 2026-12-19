@@ -106,7 +106,7 @@ forces:
     aliases: {zh: [首都防卫军团, 人民军第一军团], en: [Capital Defence Corps, I Corps of the People's Army]}
     founded: "2017.10"
     hq: poi_fv4hqc
-    zone: [div_gt2h78]
+    zone: [div_ecneyd, div_gb6y5d, div_aakqna, div_yy8mzy, div_68gp1p]
     colour: "#8E2C2C"
     garrisons: [poi_fv4hqc]
     strength: 6000
@@ -127,11 +127,73 @@ forces:
       - {zh: "领袖亲笔表彰状（集体，三次：2031、2038、2046）", en: "Leader's Personal Citation (collective, three times: 2031, 2038, 2046)"}
       - {zh: "伟大的继承者诞辰四十周年纪念章（全军团颁发，2046）", en: "Medal for the Fortieth Birthday of the Great Successor (issued to the whole corps, 2046)"}
     equipment:
-      zh: 第 3 师团、第一步兵旅、炮兵第 105 师和一个坑道工兵团，首都周边丘陵坑道里的榴弹炮和多管火箭炮，以及海湾两岸的海岸炮。
-      en: The 3rd Division, the 1st Infantry Brigade, the 105th Artillery Division and a tunnel engineer regiment, with howitzers and rocket launchers in the tunnels of the hills round the capital and coastal guns on both shores of the bay.
+      zh: 首都警备司令部、第 3 师团、第一步兵旅、炮兵第 105 师和一个坑道工兵团，首都周边丘陵坑道里的榴弹炮和多管火箭炮，以及海湾两岸的海岸炮。
+      en: The Capital Garrison Command, the 3rd Division, the 1st Infantry Brigade, the 105th Artillery Division and a tunnel engineer regiment, with howitzers and rocket launchers in the tunnels of the hills round the capital and coastal guns on both shores of the bay.
     notes:
-      zh: "第 1 军团又称首都防卫军团，负责[[div_gt2h78]]和海湾两岸，军团部设在[[poi_fv4hqc]]。建国时它由投奔游击队的联合共和国东北军区部队改编，第一任军团长是后来的中央军委副主席[[per_rx8gne]]，高原战争中派往阿瓦拉齐的援助部队以本军团为骨干。[[per_ysvyt3]]年轻时在军团的炮兵第 105 师当过连长，2038 年他就任总司令后，军团获授「近卫」称号。军团长[[per_8nzmx6]]当年就是那个师的师长。"
-      en: "The 1st Corps, also called the Capital Defence Corps, holds [[div_gt2h78]] and both shores of its bay, from its headquarters at [[poi_fv4hqc]]. It was formed at the founding of the state from United Republic North-East units that had gone over to the guerrillas; its first commander was [[per_rx8gne]], now Vice-Chairman of the Central Military Commission, and it supplied the core of the aid force sent to Avaratsy in the Highland War. [[per_ysvyt3]] commanded a company of its 105th Artillery Division as a young man, and when he became Commander-in-Chief in 2038 the corps was made a Guards corps. Its commander, [[per_8nzmx6]], commanded that division at the time."
+      zh: "第 1 军团又称首都防卫军团，负责[[div_gt2h78]]和海湾两岸，军团部设在[[poi_fv4hqc]]：首都警备司令部守三个城区，第 3 师团守北面的[[div_68gp1p]]，炮兵第 105 师的炮藏在东南[[div_yy8mzy]]的坑道里；海湾西岸的[[div_ps04k3]]是领导人住区，归领袖保卫局和第 11 军团。建国时它由投奔游击队的联合共和国东北军区部队改编，第一任军团长是后来的中央军委副主席[[per_rx8gne]]，高原战争中派往阿瓦拉齐的援助部队以本军团为骨干。[[per_ysvyt3]]年轻时在军团的炮兵第 105 师当过连长，2038 年他就任总司令后，军团获授「近卫」称号。军团长[[per_8nzmx6]]当年就是那个师的师长。"
+      en: "The 1st Corps, also called the Capital Defence Corps, holds [[div_gt2h78]] and both shores of its bay from its headquarters at [[poi_fv4hqc]]: the Capital Garrison Command holds three urban districts, the 3rd Division [[div_68gp1p]] to the north, and the guns of the 105th Artillery Division live in the tunnels of [[div_yy8mzy]] to the south-east; [[div_ps04k3]] on the west shore of the bay, with the leaders' compounds, belongs to the Leader's Guard Bureau and the 11th Corps. It was formed at the founding of the state from United Republic North-East units that had gone over to the guerrillas; its first commander was [[per_rx8gne]], now Vice-Chairman of the Central Military Commission, and it supplied the core of the aid force sent to Avaratsy in the Highland War. [[per_ysvyt3]] commanded a company of its 105th Artillery Division as a young man, and when he became Commander-in-Chief in 2038 the corps was made a Guards corps. Its commander, [[per_8nzmx6]], commanded that division at the time."
+
+  - id: mil_krf0qn
+    state: div_s07wh5
+    parent: mil_b99sym
+    type: garrison
+    names: {zh: 人民军首都警备司令部, en: People's Army Capital Garrison Command, art-x-ranova: "Fiarovana ny Renivohitra"}
+    aliases: {zh: [安德里安巴警备司令部, 首都警备司令部（马索沃利）], en: [Andriamba Garrison Command]}
+    founded: "2018.09"
+    hq: div_ecneyd
+    zone: [div_ecneyd, div_gb6y5d, div_aakqna]
+    colour: "#B0413E"
+    strength: 2100
+    commander:
+      title: {zh: 警备司令官, en: Garrison Commander}
+      name: {zh: 米乔罗·拉贝马哈法利, en: Mijoro Rabemahafaly}
+    offices:
+      - title: {zh: 警备司令部政治委员, en: Political Commissar of the Garrison Command}
+        name: {zh: 安德里亚尼·拉科托贝, en: Andriany Rakotobe}
+    motto: {zh: "领袖广场的每一块石板都在我们脚下", en: "Every flagstone of Leaders' Square lies under our feet"}
+    titles:
+      - {zh: "太阳节警备功勋部队（2032 年沃利二世题词）", en: "Unit of Merit of the Sun Festival Guard (inscribed by Voly II, 2032)"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2038，伟大的继承者就任总司令的大典警备）", en: "Order of One-Heart Unity, First Class (unit award, 2038, for guarding the ceremony at which the Great Successor became Commander-in-Chief)"}
+      - {zh: "领袖亲笔表彰状（集体，两次：2039、2047）", en: "Leader's Personal Citation (collective, twice: 2039, 2047)"}
+      - {zh: "建国三十周年纪念章（全司令部颁发，2047）", en: "Medal for the Thirtieth Anniversary of the Republic (issued to the whole command, 2047)"}
+    equipment:
+      zh: 一个警备联队、一个仪仗大队和一个宪兵大队，领袖广场、永生宫、人民议会大厦和各机关大楼的岗哨，五一体育场和港区的检查站，以及首都各路口的交通指挥亭。
+      en: A garrison regiment, a ceremonial battalion and a military police battalion, the posts on Leaders' Square and at the Palace of Eternal Life, the People's Assembly and the ministries, the checkpoints at the May Day Stadium and the harbour, and the traffic boxes at the capital's crossroads.
+    notes:
+      zh: "首都警备司令部守首都的三个城区：领袖广场、永生宫和党政军机关所在的[[div_ecneyd]]，保卫局职工住宅区所在的[[div_gb6y5d]]，以及港口、五一体育场和空军机场所在的[[div_aakqna]]。领袖官邸区和干部区所在的[[div_ps04k3]]不归它管，那里由领袖保卫局和第 11 军团把守。每年太阳节和创始领袖诞辰日的阅兵、团体操和火炬游行，警备司令部要提前三个月封锁领袖广场周边的街道，登记每一栋楼的住户。首都各路口站在交通指挥亭里的女交通员也是警备司令部的军人，是外国游客最爱拍的首都风景。"
+      en: "The Capital Garrison Command holds three urban districts of the capital: [[div_ecneyd]] with Leaders' Square, the Palace of Eternal Life and the organs of party, state and army; [[div_gb6y5d]], where the Guard Bureau's staff live; and [[div_aakqna]] with the port, the May Day Stadium and the air force airfield. [[div_ps04k3]], with the Leader's residence compound and the cadre district, is not its business; that belongs to the Leader's Guard Bureau and the 11th Corps. For the parades, mass games and torch processions of the Sun Festival and the founding leader's birthday, the command seals the streets around Leaders' Square three months ahead and registers the residents of every building. The women traffic controllers in the boxes at the capital's crossroads are soldiers of the command too, and the sight foreign visitors most like to photograph."
+
+  - id: mil_v946d1
+    state: div_s07wh5
+    parent: mil_b99sym
+    type: division
+    names: {zh: 人民军第 3 师团, en: People's Army 3rd Division}
+    aliases: {zh: [第 1 军团第 3 师团, 塔宁巴里师团], en: [Tanimbary Division]}
+    founded: "2017.10"
+    hq: div_68gp1p
+    zone: [div_68gp1p]
+    colour: "#D4775A"
+    strength: 2600
+    commander:
+      title: {zh: 师团长, en: Division Commander}
+      name: {zh: 齐奥里·兰德里亚马米希, en: Tsiory Randriamamihy}
+    offices:
+      - title: {zh: 师团政治委员, en: Political Commissar of the Division}
+        name: {zh: 法利马拉·拉索阿纳, en: Falimalala Rasoana}
+    motto: {zh: "兄弟铁路的每一根枕木都在领袖的视线里", en: "Every sleeper of the Brotherhood Railway is in the Leader's sight"}
+    titles:
+      - {zh: "隧道守卫师团（2031 年领袖亲笔表彰状上的称呼）", en: "Tunnel Guard Division (as the Leader's Personal Citation of 2031 called it)"}
+    honours:
+      - {zh: "战士荣誉勋章二级（集体授予，2020，高原战争期间守护运送援助部队的兄弟铁路）", en: "Soldier's Order of Honour, Second Class (unit award, 2020, for guarding the Brotherhood Railway that carried the aid force in the Highland War)"}
+      - {zh: "领袖亲笔表彰状（集体，2031）", en: "Leader's Personal Citation (collective, 2031)"}
+      - {zh: "国旗勋章二级（集体授予，2043，沿海战争期间的首都北面警戒）", en: "Order of the National Flag, Second Class (unit award, 2043, for guarding the capital's northern approaches in the Coastal War)"}
+    equipment:
+      zh: 第 522、第 523、第 524 联队，一个炮兵大队，安德里安巴隧道两端的坑道阵地，塔宁巴里海岸平原上的反登陆桩和稻田里的地下掩体。
+      en: The 522nd, 523rd and 524th Regiments and an artillery battalion, the tunnel positions at both ends of the Andriamba Tunnel, the anti-landing stakes on the Tanimbary coastal plain and the bunkers dug under the rice fields.
+    notes:
+      zh: "第 3 师团是第 1 军团的野战师团，守首都北面的[[div_68gp1p]]：兄弟铁路从北面的友谊口岸进入郡境，再穿过约十二公里的安德里安巴隧道进城，隧道两端都是师团的坑道阵地；陆军航空兵旅所在的[[poi_5ec41c]]也在它的防区里。高原战争中援助部队的军列从这里经隧道北上，师团沿铁路一站一站地警戒；作战总局局长[[per_nx7dq1]]在建国时当过第 524 联队的大队长，后来当过师团长。插秧和收割时节，师团的官兵和下乡的学生一起下田，田头的标语写着「一手拿枪，一手插秧」。"
+      en: "The 3rd Division is the 1st Corps' field division and holds [[div_68gp1p]] north of the capital, where the Brotherhood Railway enters from the Friendship crossing and runs twelve kilometres through the Andriamba Tunnel into the city; both ends of the tunnel are the division's tunnel positions, and [[poi_5ec41c]], home of the army aviation brigade, lies in its area. In the Highland War the aid force's troop trains ran north from here through the tunnel, with the division guarding the line station by station; [[per_nx7dq1]], now Director of the General Operations Bureau, commanded a battalion of its 524th Regiment at the founding of the state and later commanded the division. At planting and harvest the division's soldiers go into the fields with the students sent down from the capital, under banners reading 'A rifle in one hand, a rice seedling in the other'."
 
   - id: mil_zxb5tf
     state: div_s07wh5
@@ -159,11 +221,72 @@ forces:
       - {zh: "法尼里解放纪念章（全军团颁发，2043）", en: "Faniry Liberation Medal (issued to the whole corps, 2043)"}
       - {zh: "领袖亲笔表彰状（集体，2044，领袖在法拉纳断崖下的阵地现地指导）", en: "Leader's Personal Citation (collective, 2044, after the Leader's field visit to its positions below the Farana Escarpment)"}
     equipment:
-      zh: 两个步兵师团、一个海军陆战大队（战时配属）、一个炮兵团和一个坑道工兵营，沿东海岸公路和法拉纳断崖脚下的新坑道里布有火炮。
-      en: Two infantry divisions, a naval landing battalion attached for the war, an artillery regiment and a tunnel engineer battalion, with guns along the East Coast Road and in new tunnels at the foot of the Farana Escarpment.
+      zh: 第 9、第 12 两个步兵师团、一个海军陆战大队（战时配属）、一个炮兵团和一个坑道工兵营，沿东海岸公路和法拉纳断崖脚下的新坑道里布有火炮。
+      en: The 9th and 12th Infantry Divisions, a naval landing battalion attached for the war, an artillery regiment and a tunnel engineer battalion, with guns along the East Coast Road and in new tunnels at the foot of the Farana Escarpment.
     notes:
-      zh: "第 2 军团原来守首都以南的东海岸，2043 年沿海战争中担任主攻：一路沿东海岸公路南下，另一路从海上登陆[[div_tjwyxx]]港，十天后追到法拉纳断崖脚下，没能攻上山坡，在阿瓦拉齐的斡旋下停火。此后军团部移驻[[div_tjwyxx]]城区原来的公社会堂，在冻结的战线上挖了新的坑道，与断崖上伊瓦洛的民兵阵地相隔不到两公里。军团的官兵都获得了法尼里解放纪念章，军团长[[per_w4qe9v]]战时指挥登陆的那一路。每年「法尼里解放日」，军团在城里的体育场举行阅兵。"
-      en: "The 2nd Corps used to hold the east coast south of the capital and in the Coastal War of 2043 made the main attack, one column down the East Coast Road and another landing at the port of [[div_tjwyxx]]; ten days later it reached the foot of the Farana Escarpment, failed to take the slope and stopped under Avaratsy's mediation. Since then its headquarters has sat in the old commune hall in [[div_tjwyxx]], and it has dug new tunnels along the frozen line, less than two kilometres from the Ivalo militia's positions on the escarpment. Every man in it holds the Faniry Liberation Medal; its commander, [[per_w4qe9v]], led the landing column in the war. Every Faniry Liberation Day the corps parades in the city's stadium."
+      zh: "第 2 军团原来守首都以南的东海岸，2043 年沿海战争中担任主攻：一路沿东海岸公路南下，另一路从海上登陆[[div_tjwyxx]]港，十天后追到法拉纳断崖脚下，没能攻上山坡，在阿瓦拉齐的斡旋下停火。此后军团部移驻[[div_tjwyxx]]城区原来的公社会堂，第 9 师团在[[div_k90hrx]]的冻结战线上挖了新的坑道，与断崖上伊瓦洛的民兵阵地相隔不到两公里，第 12 师团守城南的[[div_cwrj0e]]和关闭了的南部口岸。军团的官兵都获得了法尼里解放纪念章，军团长[[per_w4qe9v]]战时指挥登陆的那一路。每年「法尼里解放日」，军团在城里的体育场举行阅兵。"
+      en: "The 2nd Corps used to hold the east coast south of the capital and in the Coastal War of 2043 made the main attack, one column down the East Coast Road and another landing at the port of [[div_tjwyxx]]; ten days later it reached the foot of the Farana Escarpment, failed to take the slope and stopped under Avaratsy's mediation. Since then its headquarters has sat in the old commune hall in [[div_tjwyxx]]; its 9th Division has dug new tunnels along the frozen line in [[div_k90hrx]], less than two kilometres from the Ivalo militia's positions on the escarpment, and its 12th Division holds [[div_cwrj0e]] south of the city and the closed southern crossing. Every man in it holds the Faniry Liberation Medal; its commander, [[per_w4qe9v]], led the landing column in the war. Every Faniry Liberation Day the corps parades in the city's stadium."
+
+  - id: mil_cnwv5e
+    state: div_s07wh5
+    parent: mil_zxb5tf
+    type: division
+    names: {zh: 人民军第 9 师团, en: People's Army 9th Division}
+    aliases: {zh: [第 2 军团第 9 师团, 断崖师团], en: [Escarpment Division]}
+    founded: "2018.04"
+    hq: div_k90hrx
+    zone: [div_k90hrx]
+    colour: "#C98B4E"
+    strength: 2400
+    commander:
+      title: {zh: 师团长, en: Division Commander}
+      name: {zh: 埃里韦洛·拉齐兰迪, en: Herivelo Ratsilandy}
+    offices:
+      - title: {zh: 师团政治委员, en: Political Commissar of the Division}
+        name: {zh: 伊阿里·拉贝马南贾拉, en: Iary Rabemananjara}
+    motto: {zh: "断崖下的每一寸土地都已解放", en: "Every inch below the escarpment is liberated"}
+    titles:
+      - {zh: "法拉纳断崖师团（2044 年领袖现地指导时的题词）", en: "Farana Escarpment Division (inscribed by the Leader on his field visit, 2044)"}
+    honours:
+      - {zh: "沿海战争战功勋章一级（集体授予，2043）", en: "Coastal War Order of Combat Merit, First Class (unit award, 2043)"}
+      - {zh: "一心团结英雄（集体称号，2043，攻到法拉纳断崖脚下）", en: "Hero of One-Heart Unity (collective title, 2043, for reaching the foot of the Farana Escarpment)"}
+      - {zh: "领袖亲笔表彰状（集体，2044）", en: "Leader's Personal Citation (collective, 2044)"}
+      - {zh: "法尼里解放纪念章（全师团颁发，2043）", en: "Faniry Liberation Medal (issued to the whole division, 2043)"}
+    equipment:
+      zh: 第 31、第 32、第 33 联队和一个炮兵大队，法拉纳断崖脚下的新坑道和炮位，公路上的雷区、铁丝网和反坦克墙，以及照着断崖的探照灯阵地。
+      en: The 31st, 32nd and 33rd Regiments and an artillery battalion, the new tunnels and gun positions at the foot of the Farana Escarpment, the minefields, wire and anti-tank wall across the road, and the searchlight positions trained on the escarpment.
+    notes:
+      zh: "第 9 师团守沿海战争冻结的战线：[[div_k90hrx]]的丘陵沿法拉纳断崖的山脚延伸，与断崖上伊瓦洛民兵的阵地相隔不到两公里。2043 年它是沿东海岸公路南下的主攻师团，十天后追到断崖脚下，第 31 联队两次冲上山坡都被打了回来，阵亡的官兵就葬在丘陵背面的烈士陵园里。停火后师团在丘陵里挖了新坑道，通往伊瓦洛的公路被雷区和铁丝网截断，路边空了的村子由集体农庄派人来种田。三个联队轮流守前沿坑道，夜里师团的探照灯照着断崖，断崖上的民兵有时用喇叭回骂，内容从不写进战报。"
+      en: "The 9th Division holds the frozen front of the Coastal War, where the hills of [[div_k90hrx]] run along the foot of the Farana Escarpment less than two kilometres from the Ivalo militia's positions on top. In 2043 it led the drive down the East Coast Road and reached the foot of the escarpment ten days later; its 31st Regiment twice went up the slope and was twice thrown back, and its dead lie in the martyrs' cemetery behind the hills. Since the ceasefire it has dug new tunnels in the hills, the road to Ivalo is cut by minefields and wire, and the emptied villages beside it are farmed by people sent in from the collective farms. Its three regiments take turns in the forward tunnels; at night its searchlights play on the escarpment, and the militia above sometimes answer through loudhailers with abuse that never goes into the war diary."
+
+  - id: mil_0apk1d
+    state: div_s07wh5
+    parent: mil_zxb5tf
+    type: division
+    names: {zh: 人民军第 12 师团, en: People's Army 12th Division}
+    aliases: {zh: [第 2 军团第 12 师团, 银沙师团], en: [Silver Sands Division]}
+    founded: "2024.03"
+    hq: div_cwrj0e
+    zone: [div_cwrj0e]
+    colour: "#9C5B2E"
+    strength: 1900
+    commander:
+      title: {zh: 师团长, en: Division Commander}
+      name: {zh: 哈里·拉马希松, en: Hary Ramahison}
+    offices:
+      - title: {zh: 师团政治委员, en: Political Commissar of the Division}
+        name: {zh: 诺西尼·拉库图马拉, en: Nosiny Rakotomala}
+    motto: {zh: "南面的路到这里为止", en: "The road south ends here"}
+    honours:
+      - {zh: "沿海战争战功勋章二级（集体授予，2043，从海上登陆法尼里港）", en: "Coastal War Order of Combat Merit, Second Class (unit award, 2043, for the landing at Faniry harbour)"}
+      - {zh: "法尼里解放纪念章（全师团颁发，2043）", en: "Faniry Liberation Medal (issued to the whole division, 2043)"}
+      - {zh: "国旗勋章三级（集体授予，2047）", en: "Order of the National Flag, Third Class (unit award, 2047)"}
+    equipment:
+      zh: 两个步兵联队和一个海岸炮兵大队，河口平原上的反登陆桩、海边的坑道炮位，以及关闭了的南部口岸前的路障和哨所。
+      en: Two infantry regiments and a coastal artillery battalion, the anti-landing stakes on the estuary plain, gun positions tunnelled into the shore, and the roadblocks and posts before the closed southern crossing.
+    notes:
+      zh: "第 12 师团是沿海战争中从海上登陆[[div_tjwyxx]]港的那个师团，停火后移驻城南的[[div_cwrj0e]]，守河口平原和通往洛哈瓦托的东海岸公路。战后口岸关闭，公路尽头只剩一座社会安全军的哨所，师团在哨所后面修了两道路障和一排坑道炮位。师团的官兵大多来自首都北面的农庄，战后被安排和原来的渔民一起编进集体农庄的生产队，帮着完成渔获指标。军团长[[per_w4qe9v]]战时指挥的就是这个师团所在的登陆一路。"
+      en: "The 12th Division is the one that landed from the sea at the port of [[div_tjwyxx]] in the Coastal War, and since the ceasefire it has stood in [[div_cwrj0e]] south of the city, holding the estuary plain and the East Coast Road towards Lohavato. The crossing has been closed since the war, leaving only a Social Security Forces post at the end of the road, and the division has built two roadblocks and a row of tunnelled gun positions behind it. Most of its men come from the farms north of the capital and have been put into the collective farms' production teams alongside the old fishermen to help meet the catch quotas. The corps commander, [[per_w4qe9v]], led the landing column this division belonged to."
 
   - id: mil_0ez2x5
     state: div_s07wh5
@@ -194,8 +317,39 @@ forces:
       zh: 第 27 师团（下辖第 214 联队）、第二步兵旅、一个山地炮兵团和一个边境坑道营，装备轻型火炮、迫击炮和驮运的山炮。
       en: The 27th Division (with the 214th Regiment), the 2nd Infantry Brigade, a mountain artillery regiment and a border tunnel battalion, with light guns, mortars and pack artillery.
     notes:
-      zh: "第 3 军团守[[div_qe8t49]]和西部雨林丘陵，正对着安博哈拉和伊瓦洛的边界，军团部设在[[poi_09kv5d]]。高原战争中它的第 27 师团随援助部队开到阿瓦拉齐的高原北缘作战，现任总参谋长[[per_8tw22v]]当时是第 214 联队的大队长，后来当过这个师团的师团长。军团的官兵也在[[div_qe8t49]]山谷里的国营农场帮忙插秧和收割，再教育农场外围的警戒由社会安全军负责，但军团的巡逻队常从旁经过。军团长[[per_rmcn72]]是高原战争的老兵。"
-      en: "The 3rd Corps holds [[div_qe8t49]] and the rain-forested western hills facing the borders of Ambohara and Ivalo, from its headquarters at [[poi_09kv5d]]. In the Highland War its 27th Division went with the aid force to the northern edge of the Avaratsy highlands; [[per_8tw22v]], now Chief of the General Staff, led a battalion of its 214th Regiment there and later commanded the division. The corps' soldiers also help plant and harvest on the state farms in the [[div_qe8t49]] valleys; the outer cordon of the re-education farm belongs to the Social Security Forces, but the corps' patrols often pass by it. The corps commander, [[per_rmcn72]], is a veteran of the Highland War."
+      zh: "第 3 军团守[[div_qe8t49]]和西部雨林丘陵，正对着安博哈拉和伊瓦洛的边界，军团部设在[[poi_09kv5d]]，第 27 师团守最西面的边境郡[[div_tvt0en]]。高原战争中它的第 27 师团随援助部队开到阿瓦拉齐的高原北缘作战，现任总参谋长[[per_8tw22v]]当时是第 214 联队的大队长，后来当过这个师团的师团长。军团的官兵也在[[div_qe8t49]]山谷里的国营农场帮忙插秧和收割，再教育农场外围的警戒由社会安全军负责，但军团的巡逻队常从旁经过。军团长[[per_rmcn72]]是高原战争的老兵。"
+      en: "The 3rd Corps holds [[div_qe8t49]] and the rain-forested western hills facing the borders of Ambohara and Ivalo from its headquarters at [[poi_09kv5d]], with the 27th Division in [[div_tvt0en]], the westernmost border county. In the Highland War its 27th Division went with the aid force to the northern edge of the Avaratsy highlands; [[per_8tw22v]], now Chief of the General Staff, led a battalion of its 214th Regiment there and later commanded the division. The corps' soldiers also help plant and harvest on the state farms in the [[div_qe8t49]] valleys; the outer cordon of the re-education farm belongs to the Social Security Forces, but the corps' patrols often pass by it. The corps commander, [[per_rmcn72]], is a veteran of the Highland War."
+
+  - id: mil_h38424
+    state: div_s07wh5
+    parent: mil_0ez2x5
+    type: division
+    names: {zh: 人民军第 27 师团, en: People's Army 27th Division}
+    aliases: {zh: [第 3 军团第 27 师团, 高原师团], en: [Highland Division]}
+    founded: "2017.12"
+    hq: div_tvt0en
+    zone: [div_tvt0en]
+    colour: "#7C9A4A"
+    strength: 2300
+    commander:
+      title: {zh: 师团长, en: Division Commander}
+      name: {zh: 恩德里亚纳·拉贝马纳纳, en: Ndriana Rabemanana}
+    offices:
+      - title: {zh: 师团政治委员, en: Political Commissar of the Division}
+        name: {zh: 拉祖·安德里亚纳沃, en: Razo Andrianavo}
+    motto: {zh: "兄弟之邦的高原我们去过，自己的山脊一步不让", en: "We went up our brother land's highlands; we yield not a step of our own ridge"}
+    titles:
+      - {zh: "高原师团（2020 年国防委员会授予）", en: "Highland Division (conferred by the National Defence Commission, 2020)"}
+    honours:
+      - {zh: "战士荣誉勋章一级（集体授予，2020，高原战争）", en: "Soldier's Order of Honour, First Class (unit award, 2020, the Highland War)"}
+      - {zh: "白山密营勋章（集体授予，2030）", en: "Order of the White Mountain Camp (unit award, 2030)"}
+      - {zh: "金星勋章（集体授予，2040，第 214 联队）", en: "Order of the Gold Star (unit award, 2040, to the 214th Regiment)"}
+    equipment:
+      zh: 第 214、第 215、第 216 联队，一个山炮大队和边境坑道大队，安德雷法纳山脊上的坑道阵地、驮运的山炮和迫击炮。
+      en: The 214th, 215th and 216th Regiments, a pack-artillery battalion and the border tunnel battalion, with tunnel positions on the Andrefana ridges and pack guns and mortars.
+    notes:
+      zh: "第 27 师团守[[div_qe8t49]]西部的边境郡[[div_tvt0en]]，阵地在雨林覆盖的山脊上，正对着安博哈拉的边界——高原战争在兄弟之邦停了火，在这条山脊上却从没有签过任何协议，师团至今按战时编制驻守。高原战争中师团随援助部队开到阿瓦拉齐的高原北缘作战，总参谋长[[per_8tw22v]]和陆军司令官[[per_qywk7r]]都当过它的师团长。山脊最前面一层是社会安全军第 3 边防联队的铁丝网和雷区，防的是本国居民越境；师团的坑道在后面，炮口朝着安博哈拉。郡里靠近边界的村子已经迁空，师团的官兵在空村的梯田上种玉米，自己养活自己。"
+      en: "The 27th Division holds [[div_tvt0en]], the western border county of [[div_qe8t49]], from positions on rain-forested ridges facing the Ambohara border; the Highland War has a ceasefire in the brother land, but no agreement has ever been signed on this ridge, and the division still stands on its wartime establishment. In the Highland War it went with the aid force to the northern rim of the Avaratsy highlands, and both the Chief of the General Staff, [[per_8tw22v]], and the Commander of the Ground Forces, [[per_qywk7r]], have commanded it. The foremost layer of the ridge is the wire and minefields of the Social Security Forces' 3rd Border Regiment, there to stop the country's own people crossing; the division's tunnels are behind them, their guns pointed at Ambohara. The villages near the border have been emptied, and the division's soldiers grow maize on their terraces to feed themselves."
 
   - id: mil_4paayh
     state: div_s07wh5
@@ -205,6 +359,8 @@ forces:
     aliases: {zh: [特种作战军团, 人民军第十一军团], en: [Special Operations Corps, XI Corps of the People's Army]}
     founded: "2026.05"
     hq: poi_qm34sh
+    zone: [div_ps04k3]
+    colour: "#4E3B2A"
     garrisons: [poi_qm34sh, poi_1ry2z2]
     strength: 2200
     commander:
@@ -266,8 +422,38 @@ forces:
       zh: 约二十艘导弹艇和鱼雷艇、十多艘巡逻艇（一半是[[poi_ba3v7z]]2043 年后新造的）、两艘旧护卫舰、一批登陆艇和改装渔船，以及海岸防卫队的岸炮和反舰导弹。
       en: About twenty missile and torpedo boats, more than a dozen patrol boats (half of them built at [[poi_ba3v7z]] since 2043), two old frigates, landing craft and converted fishing boats, and the coastal guns and anti-ship missiles of the Coastal Defence Force.
     notes:
-      zh: "人民军海军由大分裂中投奔游击队的联合共和国东北海岸巡逻支队改编而成，至今只是一支近海海军，舰艇都藏在海湾峭壁下的洞库里。它最大的一次行动是 2043 年沿海战争中把第 2 军团的一个师团从海上送到[[div_tjwyxx]]港。吞并后，[[div_tjwyxx]]的国营造船厂划归军需工业部，为海军建造巡逻艇。海军的另一项任务是看住自己的渔船：每艘出海的渔船都要登记，近年有一艘渔船的船员带着家属驶进了公社的港口，这件事成了沿海战争的导火索。"
-      en: "The People's Army Navy was formed from the United Republic's North-East Coastal Patrol Squadron, which went over to the guerrillas in the Sundering, and is still a coastal navy whose boats hide in caverns under the cliffs of the bay. Its largest operation was carrying a division of the 2nd Corps by sea to the port of [[div_tjwyxx]] in the Coastal War of 2043. After the annexation the State Shipyard at [[div_tjwyxx]] passed to the Ministry of Munitions Industry and builds patrol boats for it. The navy's other task is watching its own fishing fleet: every boat that puts to sea is registered, and when a crew sailed with their families into the communes' harbour a few years ago, the affair set off the Coastal War."
+      zh: "人民军海军由大分裂中投奔游击队的联合共和国东北海岸巡逻支队改编而成，至今只是一支近海海军，舰艇都藏在[[div_aakqna]]海湾峭壁下的洞库里，由安德里安巴海湾基地管理。它最大的一次行动是 2043 年沿海战争中把第 2 军团的一个师团从海上送到[[div_tjwyxx]]港。吞并后，[[div_tjwyxx]]的国营造船厂划归军需工业部，为海军建造巡逻艇。海军的另一项任务是看住自己的渔船：每艘出海的渔船都要登记，近年有一艘渔船的船员带着家属驶进了公社的港口，这件事成了沿海战争的导火索。"
+      en: "The People's Army Navy was formed from the United Republic's North-East Coastal Patrol Squadron, which went over to the guerrillas in the Sundering, and is still a coastal navy whose boats hide in caverns under the cliffs of the bay in [[div_aakqna]], run by the Andriamba Bay Naval Base. Its largest operation was carrying a division of the 2nd Corps by sea to the port of [[div_tjwyxx]] in the Coastal War of 2043. After the annexation the State Shipyard at [[div_tjwyxx]] passed to the Ministry of Munitions Industry and builds patrol boats for it. The navy's other task is watching its own fishing fleet: every boat that puts to sea is registered, and when a crew sailed with their families into the communes' harbour a few years ago, the affair set off the Coastal War."
+
+  - id: mil_hptjee
+    state: div_s07wh5
+    parent: mil_y4yw0s
+    type: garrison
+    names: {zh: 人民军海军安德里安巴海湾基地, en: Andriamba Bay Naval Base of the People's Army Navy}
+    aliases: {zh: [安德里安巴海湾基地, 海湾洞库基地], en: [Andriamba Bay Naval Base, Bay Cavern Base]}
+    founded: "2017.12"
+    hq: div_aakqna
+    zone: [div_aakqna]
+    colour: "#2F5D7C"
+    strength: 900
+    commander:
+      title: {zh: 基地司令官, en: Base Commander}
+      name: {zh: 安德里亚马拉拉·拉索洛福, en: Andriamalala Rasolofo}
+    offices:
+      - title: {zh: 基地政治委员, en: Political Commissar of the Base}
+        name: {zh: 哈西娜·拉齐福, en: Hasina Ratsifo}
+    motto: {zh: "峭壁就是我们的装甲", en: "The cliffs are our armour"}
+    titles:
+      - {zh: "海湾洞库英雄基地（2036 年沃利二世题词）", en: "Heroic Bay Cavern Base (inscribed by Voly II, 2036)"}
+    honours:
+      - {zh: "沿海战争战功勋章一级（集体授予，2043，登陆船队从洞库出航）", en: "Coastal War Order of Combat Merit, First Class (unit award, 2043; the landing flotilla sailed from its caverns)"}
+      - {zh: "国旗勋章二级（集体授予，2037）", en: "Order of the National Flag, Second Class (unit award, 2037)"}
+    equipment:
+      zh: 海湾峭壁下的六座舰艇洞库，导弹艇和鱼雷艇的泊位，修理厂和油库，以及港口两侧坑道里的岸炮。
+      en: Six boat caverns under the cliffs of the bay, the berths of the missile and torpedo boats, a repair yard and fuel store, and coastal guns in the tunnels on either side of the harbour.
+    notes:
+      zh: "安德里安巴海湾基地在首都东面的[[div_aakqna]]，是人民军海军唯一的大基地：导弹艇和鱼雷艇平时都藏在海湾峭壁下的洞库里，洞口用伪装网遮着，只有出航时才打开。2043 年沿海战争前夜，把第 2 军团的一个师团送到[[div_tjwyxx]]港的登陆船队就是从这里的洞库里驶出的。基地背后的港区住着码头工人和海军家属，楼顶的大喇叭每天清晨播放同一支进行曲。外国船只只能停在港口的外锚地，从那里看不见洞库的入口。"
+      en: "Andriamba Bay Naval Base, in [[div_aakqna]] east of the capital, is the People's Army Navy's only large base: its missile and torpedo boats are kept in caverns under the cliffs of the bay, the mouths hidden under camouflage nets and opened only when a boat sails. On the eve of the Coastal War of 2043 the landing flotilla that carried a division of the 2nd Corps to the port of [[div_tjwyxx]] sailed out of these caverns. Behind the base the harbour quarter houses dockers and navy families, and the loudspeakers on the roofs play the same march every morning. Foreign ships may only lie in the outer anchorage, from which the cavern mouths cannot be seen."
 
   - id: mil_r0n9s8
     state: div_s07wh5
@@ -277,7 +463,7 @@ forces:
     aliases: {zh: [海岸防卫队司令部, 马索沃利海岸防卫队], en: [Masovoly Coastal Defence Force, Coastal Defence Force of the People's Army]}
     founded: "2019.03"
     hq: poi_fc5kr0
-    zone: [div_gt2h78, div_tjwyxx]
+    zone: [div_yy8mzy, div_68gp1p, div_25c0fg, div_cwrj0e]
     colour: "#2F5D7C"
     garrisons: [poi_fc5kr0, poi_8hrkn6, poi_4t35e7]
     strength: 1300
@@ -294,8 +480,36 @@ forces:
       zh: 海岸坑道里的一百多门岸炮、两个岸基反舰导弹营、安德里安巴和[[div_tjwyxx]]两个巡逻艇大队，以及沿岸几十座瞭望哨。
       en: More than a hundred coastal guns in the shore tunnels, two shore-based anti-ship missile battalions, patrol-boat battalions at Andriamba and [[div_tjwyxx]], and dozens of coastal watch posts.
     notes:
-      zh: "海岸防卫队隶属海军，守卫从首都海湾到[[div_tjwyxx]]河口的整段海岸，总部设在[[poi_fc5kr0]]。它的岸炮藏在海边山体里的坑道中，只有炮口对着海面；2043 年后又在[[div_tjwyxx]]沿岸设了一串瞭望哨，最南的一座就在[[poi_4t35e7]]。防卫队的巡逻艇夜间沿岸巡逻，主要是拦截私自出海的渔船。司令官[[per_0gv19z]]是人民军里少有的女将领之一。"
-      en: "The Coastal Defence Force belongs to the navy and guards the whole coast from the capital's bay to the mouth of the river at [[div_tjwyxx]], from its headquarters at [[poi_fc5kr0]]. Its guns live in tunnels in the coastal hills with only their muzzles facing the sea; since 2043 it has also run a chain of watch posts along the coast of [[div_tjwyxx]], the southernmost at [[poi_4t35e7]]. Its patrol boats run along the shore at night, chiefly to stop fishing boats putting to sea without leave. Its commander, [[per_0gv19z]], is one of the People's Army's few women admirals."
+      zh: "海岸防卫队隶属海军，守卫从首都海湾到[[div_tjwyxx]]河口的整段海岸，总部设在[[poi_fc5kr0]]。它的岸炮藏在海边山体里的坑道中，只有炮口对着海面；它的防区是首都两侧的海岸郡[[div_yy8mzy]]和[[div_68gp1p]]，以及[[div_tjwyxx]]的港区和南面海岸；2043 年后新组建的法尼里巡逻艇大队在[[div_tjwyxx]]沿岸设了一串瞭望哨，最南的一座就在[[poi_4t35e7]]。防卫队的巡逻艇夜间沿岸巡逻，主要是拦截私自出海的渔船。司令官[[per_0gv19z]]是人民军里少有的女将领之一。"
+      en: "The Coastal Defence Force belongs to the navy and guards the whole coast from the capital's bay to the mouth of the river at [[div_tjwyxx]], from its headquarters at [[poi_fc5kr0]]. Its guns live in tunnels in the coastal hills with only their muzzles facing the sea; its area is the coastal counties either side of the capital, [[div_yy8mzy]] and [[div_68gp1p]], and the harbour and southern coast of [[div_tjwyxx]]; since 2043 its new Faniry Patrol Boat Battalion has run a chain of watch posts along the coast of [[div_tjwyxx]], the southernmost at [[poi_4t35e7]]. Its patrol boats run along the shore at night, chiefly to stop fishing boats putting to sea without leave. Its commander, [[per_0gv19z]], is one of the People's Army's few women admirals."
+
+  - id: mil_k30ttq
+    state: div_s07wh5
+    parent: mil_r0n9s8
+    type: battalion
+    names: {zh: 海岸防卫队法尼里巡逻艇大队, en: Faniry Patrol Boat Battalion of the Coastal Defence Force}
+    aliases: {zh: [法尼里巡逻艇大队, 海岸防卫队第 2 巡逻艇大队], en: [Faniry Patrol Boat Battalion]}
+    founded: "2043.07"
+    hq: div_25c0fg
+    zone: [div_25c0fg, div_cwrj0e]
+    colour: "#4A7FA3"
+    strength: 380
+    commander:
+      title: {zh: 大队长, en: Battalion Commander}
+      name: {zh: 托基·拉法林贾卡, en: Toky Rafalinjaka}
+    offices:
+      - title: {zh: 大队政治委员, en: Political Commissar of the Battalion}
+        name: {zh: 法诺梅赞措阿·拉库图松, en: Fanomezantsoa Rakotoson}
+    motto: {zh: "夜里的海也是祖国的海", en: "The sea at night is the motherland's sea too"}
+    honours:
+      - {zh: "法尼里解放纪念章（全大队颁发，2043）", en: "Faniry Liberation Medal (issued to the whole battalion, 2043)"}
+      - {zh: "战士荣誉勋章三级（集体授予，2046）", en: "Soldier's Order of Honour, Third Class (unit award, 2046)"}
+    equipment:
+      zh: 十二艘巡逻艇（八艘是法尼里造船厂 2043 年后新造的），河口和港口的泊位，沿海一串瞭望哨和探照灯。
+      en: Twelve patrol boats (eight of them built at the Faniry yard since 2043), berths at the harbour and the estuary, and a chain of coastal watch posts and searchlights.
+    notes:
+      zh: "法尼里巡逻艇大队在沿海战争后组建，守[[div_25c0fg]]港和城南[[div_cwrj0e]]的河口与海岸。巡逻艇夜里沿岸巡逻，拦截想驾船逃往南方洛哈瓦托的人；沿海的瞭望哨一座接一座，最南的一座在[[poi_4t35e7]]。大队的新艇是法尼里国营造船厂造的，船厂的老工人当年在公社的船坞里造渔船，如今给拦截渔船的巡逻艇焊船壳。每拦下一条船，大队就在港务楼的墙上画一道杠，墙上的杠已经画满了两面。"
+      en: "The Faniry Patrol Boat Battalion was formed after the Coastal War to hold the harbour of [[div_25c0fg]] and the estuary and coast of [[div_cwrj0e]] south of the city. Its boats patrol the shore at night to stop people trying to sail south to Lohavato, and its watch posts follow one another along the coast, the southernmost at [[poi_4t35e7]]. Its new boats come from the Faniry state shipyard, where old hands who once built fishing boats in the communes' yard now weld hulls for the boats that stop fishing boats. For every boat stopped the battalion draws a stroke on the wall of the harbour office, and two walls are already full."
 
   - id: mil_q62ad7
     state: div_s07wh5
@@ -398,6 +612,8 @@ forces:
     aliases: {zh: [领袖保卫局机关, 马索沃利领袖保卫局], en: [Masovoly Leader's Guard Bureau, Guard Bureau of the Leader]}
     founded: "2017.10"
     hq: bld_x1803n
+    zone: [div_ps04k3]
+    colour: "#C9A13B"
     garrisons: [poi_40d8js, poi_x6rvet, poi_2ve429, poi_pgffvj, poi_pcg0ys, poi_qd0ect, poi_sky7fb, poi_kgwzgq, poi_n46a12, poi_06qhm8, poi_wdjtjr, poi_s652nk, poi_ptw67x, poi_0sdjbe, poi_n64djr, poi_etwzj7, poi_bhd4rp]
     strength: 9200
     commander:
@@ -422,8 +638,8 @@ forces:
       zh: 第一警卫旅的坦克、步兵战车和防空导弹，第二警卫旅的轻装甲车，贴身警卫处的轻武器和车队，以及四座地下避难所、领袖专用公路和铁路沿线的全部哨所和检查站。
       en: The tanks, infantry fighting vehicles and air-defence missiles of the 1st Guard Brigade, the light armour of the 2nd, the small arms and motorcades of the Close Protection Section, four underground shelters and every post and checkpoint along the Leader's private roads and railways.
     notes:
-      zh: "领袖保卫局负责沃利家族和党中央领导人的安全，不归人民军指挥，只对领袖本人负责，局长名义上与人民军的上将同级，实权却大于政治保卫部和人民军。它在首都海湾西岸有九千多人，多于当地政治保卫部和人民军之和，看守拉诺迈措湖官邸区、法里希凯利湖干部区、四座地下避难所、领袖专用的 7351 公路和 8203 铁路。局属的贴身警卫处只从游击队老战士的子女中挑人，局长[[per_m4qw3a]]当年就是创始领袖[[per_8xjnvw]]的贴身警卫。被选进保卫局的士兵和家属都搬进专门的住宅区，不得与外人通婚。"
-      en: "The Leader's Guard Bureau guards the Voly family and the party's top leaders. It is not under the People's Army and answers only to the Leader; its director ranks in name with a colonel general of the army but wields more power than the Political Security Department and the army. It has more than nine thousand men on the west shore of the capital's bay, more than the local Political Security Department and People's Army together, guarding the Lake Ranomaitso residence compound, the Lake Farihikely cadre district, four underground shelters and the Leader's private Highway 7351 and Railway 8203. Its Close Protection Section takes only the children of guerrilla veterans; the Director, [[per_m4qw3a]], was himself a bodyguard of the founding leader, [[per_8xjnvw]]. Soldiers chosen for the bureau move with their families to a housing estate of their own and may not marry outsiders."
+      zh: "领袖保卫局负责沃利家族和党中央领导人的安全，不归人民军指挥，只对领袖本人负责，局长名义上与人民军的上将同级，实权却大于政治保卫部和人民军。它在首都海湾西岸有九千多人，多于当地政治保卫部和人民军之和，看守[[div_ps04k3]]的拉诺迈措湖官邸区、法里希凯利湖干部区、四座地下避难所、领袖专用的 7351 公路和 8203 铁路，整个郡都是它的禁区。局属的贴身警卫处只从游击队老战士的子女中挑人，局长[[per_m4qw3a]]当年就是创始领袖[[per_8xjnvw]]的贴身警卫。被选进保卫局的士兵和家属都搬进专门的住宅区，不得与外人通婚。"
+      en: "The Leader's Guard Bureau guards the Voly family and the party's top leaders. It is not under the People's Army and answers only to the Leader; its director ranks in name with a colonel general of the army but wields more power than the Political Security Department and the army. It has more than nine thousand men on the west shore of the capital's bay, more than the local Political Security Department and People's Army together, guarding the Lake Ranomaitso residence compound and the Lake Farihikely cadre district in [[div_ps04k3]], four underground shelters and the Leader's private Highway 7351 and Railway 8203; the whole county is its forbidden zone. Its Close Protection Section takes only the children of guerrilla veterans; the Director, [[per_m4qw3a]], was himself a bodyguard of the founding leader, [[per_8xjnvw]]. Soldiers chosen for the bureau move with their families to a housing estate of their own and may not marry outsiders."
 
   - id: mil_z72gff
     state: div_s07wh5
@@ -504,8 +720,63 @@ forces:
       zh: 三个边防联队、两个内卫联队和[[div_tjwyxx]]警备司令部的轻武器、巡逻车和军犬，边境的铁丝网、雷区和瞭望塔。
       en: The small arms, patrol vehicles and dogs of three border regiments, two internal-security regiments and the [[div_tjwyxx]] Garrison Command, with the wire, minefields and watchtowers of the border.
     notes:
-      zh: "社会安全军隶属社会安全部，兼有宪兵和边防的职能：守卫陆地边境和兄弟铁路，看守内陆劳动营和[[poi_73xf2s]]的外围，在城市里查验居民的通行证和家庭成分。它的边防联队沿西部山区的边境布下铁丝网和雷区，主要任务是阻止本国居民越境出逃。2043 年沿海战争后，社会安全军进驻[[div_tjwyxx]]城区，接管港口和公社的会堂，设立警备司令部。司令官[[per_f82td8]]当年就是从第 3 边防联队的大队长干起的。"
-      en: "The Social Security Forces belong to the Ministry of Social Security and serve as both gendarmerie and border guard: they hold the land borders and the Brotherhood Railway, guard the inland labour camps and the outer fence of [[poi_73xf2s]], and in the cities check residents' travel permits and family records. Their border regiments have strung wire and minefields along the western hills, chiefly to stop the country's own people from crossing. After the Coastal War of 2043 they entered the city of [[div_tjwyxx]], took over the harbour and the communes' halls and set up a garrison command there. Their commander, [[per_f82td8]], began as a battalion commander in the 3rd Border Regiment."
+      zh: "社会安全军隶属社会安全部，兼有宪兵和边防的职能：守卫陆地边境和兄弟铁路，看守内陆劳动营和[[poi_73xf2s]]的外围，在城市里查验居民的通行证和家庭成分。它的边防联队沿西部山区的边境布下铁丝网和雷区，主要任务是阻止本国居民越境出逃，其中第 3 边防联队守[[div_tvt0en]]的山脊；第 2 内卫联队看守[[div_tvmaf8]]的再教育农场和矿山。2043 年沿海战争后，社会安全军进驻[[div_tjwyxx]]城区，接管港口和公社的会堂，设立警备司令部。司令官[[per_f82td8]]当年就是从第 3 边防联队的大队长干起的。"
+      en: "The Social Security Forces belong to the Ministry of Social Security and serve as both gendarmerie and border guard: they hold the land borders and the Brotherhood Railway, guard the inland labour camps and the outer fence of [[poi_73xf2s]], and in the cities check residents' travel permits and family records. Their border regiments have strung wire and minefields along the western hills, chiefly to stop the country's own people from crossing, the 3rd Border Regiment on the ridges of [[div_tvt0en]]; the 2nd Internal Security Regiment guards the re-education farm and the mines of [[div_tvmaf8]]. After the Coastal War of 2043 they entered the city of [[div_tjwyxx]], took over the harbour and the communes' halls and set up a garrison command there. Their commander, [[per_f82td8]], began as a battalion commander in the 3rd Border Regiment."
+
+  - id: mil_6j582e
+    state: div_s07wh5
+    parent: mil_j7wf8j
+    type: border
+    names: {zh: 社会安全军第 3 边防联队, en: 3rd Border Regiment of the Social Security Forces}
+    aliases: {zh: [第 3 边防联队, 西部山区边防联队], en: [Western Hills Border Regiment]}
+    founded: "2017.11"
+    hq: div_tvt0en
+    zone: [div_tvt0en]
+    colour: "#A68A3C"
+    strength: 1500
+    commander:
+      title: {zh: 联队长, en: Regiment Commander}
+      name: {zh: 齐托海纳·安德里亚尼里纳, en: Tsitohaina Andrianirina}
+    offices:
+      - title: {zh: 联队政治委员, en: Political Commissar of the Regiment}
+        name: {zh: 米亚萨·拉法林德拉, en: Miasa Rafalindra}
+    motto: {zh: "一个人也不许走出祖国", en: "Not one soul leaves the motherland"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2033）", en: "Order of One-Heart Unity, First Class (unit award, 2033)"}
+      - {zh: "战士荣誉勋章二级（集体授予，2043）", en: "Soldier's Order of Honour, Second Class (unit award, 2043)"}
+    equipment:
+      zh: 四个边防大队，山脊上的两道铁丝网和雷区，七十多座瞭望塔，军犬队和巡逻小道，以及迁空村子里的哨所。
+      en: Four border battalions, the two wire fences and minefields on the ridges, more than seventy watchtowers, dog teams and patrol paths, and posts in the emptied villages.
+    notes:
+      zh: "第 3 边防联队守[[div_qe8t49]]西部边境郡[[div_tvt0en]]的山脊，西面和西南面是安博哈拉和伊瓦洛。它的铁丝网和雷区在人民军第 27 师团的坑道前面，但朝向相反：师团防的是外面的人进来，联队防的是里面的人出去。郡里的村民离开村子要持通行证，靠近边界的几个村子已经迁空，联队在空村里设了哨所。社会安全军司令官[[per_f82td8]]就是从这个联队的大队长干起的。"
+      en: "The 3rd Border Regiment holds the ridges of [[div_tvt0en]], the western border county of [[div_qe8t49]], with Ambohara and Ivalo to the west and south-west. Its wire and minefields lie in front of the tunnels of the People's Army 27th Division but face the other way: the division keeps outsiders from coming in, the regiment keeps its own people from going out. The county's villagers need a permit to leave their villages, the villages nearest the border have been emptied, and the regiment keeps posts in the empty houses. The commander of the Social Security Forces, [[per_f82td8]], began as a battalion commander in this regiment."
+
+  - id: mil_cka9x4
+    state: div_s07wh5
+    parent: mil_j7wf8j
+    type: regiment
+    names: {zh: 社会安全军第 2 内卫联队, en: 2nd Internal Security Regiment of the Social Security Forces}
+    aliases: {zh: [第 2 内卫联队, 瓦托维内卫联队], en: [Vatovy Internal Security Regiment]}
+    founded: "2019.06"
+    hq: div_tvmaf8
+    zone: [div_tvmaf8]
+    colour: "#8C7A4E"
+    strength: 1200
+    commander:
+      title: {zh: 联队长, en: Regiment Commander}
+      name: {zh: 沃阿哈里·拉索阿韦洛, en: Voahary Rasoavelo}
+    offices:
+      - title: {zh: 联队政治委员, en: Political Commissar of the Regiment}
+        name: {zh: 齐拉·拉马罗松, en: Tsila Ramarosona}
+    motto: {zh: "改造到最后一个人", en: "Reformed to the last one"}
+    honours:
+      - {zh: "一心团结勋章二级（集体授予，2044，接收沿海战争后押来的法尼里人员）", en: "Order of One-Heart Unity, Second Class (unit award, 2044, for receiving the people sent from Faniry after the Coastal War)"}
+    equipment:
+      zh: 三个内卫大队，「再教育农场」外围的高墙、双层铁丝网和岗楼，稀土矿和石墨矿的押工哨，以及山谷入口的检查站和军犬队。
+      en: Three internal-security battalions, the outer walls, double wire and watchtowers of the 're-education farm', the guard posts over the labourers at the rare-earth and graphite mines, and the checkpoint and dog teams at the valley mouth.
+    notes:
+      zh: "第 2 内卫联队守[[div_qe8t49]]南部的[[div_tvmaf8]]：山谷里的[[poi_73xf2s]]外围、菲拉纳稀土矿和马索沃利石墨矿的劳动教养工人，都由它看守。沿海战争后被押来的法尼里前公社代表、民兵和报纸编辑关在再教育农场的牢房里，联队的岗楼围着山谷一圈，山谷入口的检查站连人民军第 3 军团的巡逻队也要登记。国际人权组织的报告把它和法尼里警备司令部并列为强迫迁移和关押的执行者；对外，社会安全部只说它是「矿区警卫部队」。"
+      en: "The 2nd Internal Security Regiment holds [[div_tvmaf8]] in the south of [[div_qe8t49]]: the outer cordon of [[poi_73xf2s]] in its valley and the labour-camp workers at the Firana rare-earth mine and the Masovoly graphite mine are all in its keeping. The former commune delegates, militia members and newspaper editors brought from Faniry after the Coastal War are held in the cells of the re-education farm, the regiment's watchtowers ring the valley, and even the People's Army 3rd Corps' patrols must sign in at the checkpoint at its mouth. International human rights reports name it alongside the Faniry Garrison Command for the forced removals and detentions; to the outside world the Ministry of Social Security calls it only 'the mining district guard'."
 
   - id: mil_1tqrk6
     state: div_s07wh5
@@ -514,8 +785,8 @@ forces:
     names: {zh: 社会安全军法尼里警备司令部, en: Faniry Garrison Command of the Social Security Forces}
     aliases: {zh: [法尼里警备司令部], en: [Faniry Garrison Command]}
     founded: "2043.06"
-    hq: div_tjwyxx
-    zone: [div_tjwyxx]
+    hq: div_25c0fg
+    zone: [div_25c0fg, div_mnms93]
     colour: "#6B6B8E"
     strength: 1600
     commander:
@@ -532,8 +803,36 @@ forces:
       zh: 一个内卫联队和一个港口警备大队，巡逻车、军犬和港口检查站，以及[[div_tjwyxx]]原公社各会堂里的登记处。
       en: An internal-security regiment and a port garrison battalion, with patrol vehicles, dogs and harbour checkpoints, and the registration offices in the old commune halls of [[div_tjwyxx]].
     notes:
-      zh: "法尼里警备司令部在沿海战争停火后组建，管理被吞并的[[div_tjwyxx]]：留下的居民都要在这里登记家庭出身，前公社代表、民兵和报纸编辑被列为「敌对成分」，许多人被送往[[div_qe8t49]]山谷里的再教育农场。它占用了公社留下的会堂和楼房，在港口和国营渔船上设检查站，与在战线上的人民军第 2 军团分工：军团守断崖，警备司令部守城里。伊瓦洛联合会和大多数国家都不承认这次吞并，国际人权组织把警备司令部列为强迫迁移的主要执行者。司令官是[[per_9h6wzm]]。"
-      en: "The Faniry Garrison Command was formed after the Coastal War ceasefire to run annexed [[div_tjwyxx]]: every resident who stayed had to register their family background with it, and former commune delegates, militia members and newspaper editors were classed as 'hostile elements', many of them sent to the re-education farm in the valleys of [[div_qe8t49]]. It occupies the halls and buildings the communes left behind and keeps checkpoints at the harbour and on the state fishing boats, dividing the work with the People's Army 2nd Corps on the line: the corps holds the escarpment, the command holds the city. The Ivalo federation and most states do not recognise the annexation, and international human rights groups name the command as the chief agent of the forced removals. Its commander is [[per_9h6wzm]]."
+      zh: "法尼里警备司令部在沿海战争停火后组建，管理被吞并的[[div_tjwyxx]]：留下的居民都要在这里登记家庭出身，前公社代表、民兵和报纸编辑被列为「敌对成分」，许多人被送往[[div_qe8t49]]山谷里的再教育农场。它占用了公社留下的会堂和楼房，在港口和国营渔船上设检查站，与在战线上的人民军第 2 军团分工：军团守断崖，警备司令部守城里——老城和港区[[div_25c0fg]]由港口警备大队把守，内卫联队守工业区[[div_mnms93]]的船厂、罐头厂和发电厂。伊瓦洛联合会和大多数国家都不承认这次吞并，国际人权组织把警备司令部列为强迫迁移的主要执行者。司令官是[[per_9h6wzm]]。"
+      en: "The Faniry Garrison Command was formed after the Coastal War ceasefire to run annexed [[div_tjwyxx]]: every resident who stayed had to register their family background with it, and former commune delegates, militia members and newspaper editors were classed as 'hostile elements', many of them sent to the re-education farm in the valleys of [[div_qe8t49]]. It occupies the halls and buildings the communes left behind and keeps checkpoints at the harbour and on the state fishing boats, dividing the work with the People's Army 2nd Corps on the line: the corps holds the escarpment, the command holds the city — the old town and harbour of [[div_25c0fg]] under its port garrison battalion, the shipyard, cannery and power station of the industrial district of [[div_mnms93]] under its internal-security regiment. The Ivalo federation and most states do not recognise the annexation, and international human rights groups name the command as the chief agent of the forced removals. Its commander is [[per_9h6wzm]]."
+
+  - id: mil_e0dtx8
+    state: div_s07wh5
+    parent: mil_1tqrk6
+    type: battalion
+    names: {zh: 法尼里警备司令部港口警备大队, en: Port Garrison Battalion of the Faniry Garrison Command}
+    aliases: {zh: [法尼里港口警备大队, 法纳法哈纳港口警备大队], en: [Faniry Port Garrison Battalion]}
+    founded: "2043.06"
+    hq: div_25c0fg
+    zone: [div_25c0fg]
+    colour: "#7E7EA6"
+    strength: 600
+    commander:
+      title: {zh: 大队长, en: Battalion Commander}
+      name: {zh: 菲蒂亚瓦纳·拉马纳尼里纳, en: Fitiavana Ramananirina}
+    offices:
+      - title: {zh: 大队政治指导员, en: Political Instructor of the Battalion}
+        name: {zh: 乔埃利·拉贝索阿, en: Joely Rabesoa}
+    motto: {zh: "一条船也不许空着回来", en: "No boat comes back short"}
+    honours:
+      - {zh: "法尼里解放纪念章（全大队颁发，2043）", en: "Faniry Liberation Medal (issued to the whole battalion, 2043)"}
+      - {zh: "一心团结勋章二级（集体授予，2047）", en: "Order of One-Heart Unity, Second Class (unit award, 2047)"}
+    equipment:
+      zh: 三个警备中队，港口和渔码头的检查站，户籍本保管室，巡逻车、军犬和两艘港内巡逻艇。
+      en: Three garrison companies, the checkpoints at the harbour and the fishing quay, the household-register strongroom, patrol vehicles, dogs and two harbour launches.
+    notes:
+      zh: "港口警备大队守法尼里老城和港区[[div_25c0fg]]，是警备司令部最直接管着居民的部队。每艘国营渔船出港前，船员的户籍本要交到大队的保管室，回港点齐人数后才发还；老城街巷里迁来的「成分好」的家庭和留下来的老住户，都由大队的中队逐户登记。老住户私下仍把这个区叫「港口」，大队的士兵听见了要记下名字。大队部占着公社留下的港务楼，楼门口原来的公社标志被涂掉了，涂层下面的字迹在雨后还能看出来。"
+      en: "The Port Garrison Battalion holds [[div_25c0fg]], the old town and harbour of Faniry, and is the unit of the garrison command that deals most directly with the residents. Before each state fishing boat sails, its crew's household registers go into the battalion's strongroom and come back only when the boat returns with every man aboard; the 'good background' families moved into the old town's lanes and the old residents who stayed are registered house by house by its companies. The old residents still call the district 'the Port' among themselves, and the battalion's soldiers note the names of those they hear. Its headquarters is in the communes' old harbour office, where the commune emblem over the door has been painted out; after rain the lettering still shows through."
 
   - id: mil_5fxtfe
     state: div_s07wh5

@@ -3,7 +3,8 @@
 # the temple and the person of the Son of the Sun), the Mountain Army (light infantry, mortars and old anti-aircraft
 # guns in stone forts on the passes, supplied by vilona trains) and a Coast Watch of a few patrol boats. No aircraft,
 # no divisions: the Mountain Army is four Thousands (千人队), of which the Eastern (1st Brigade, East Pass) and the
-# Northern (Sun Gate Pass) are carded. Ranks are the decimal series already on the state's cards (十夫长 … 千夫长,
+# Northern (Sun Gate Pass) are carded. M240: zones by lordship; the East Pass Forward Sector and the Sun Gate Pass
+# Sector hold the two fronts, the South Valley Guard the gold mine, the Four Roads Garrison the capital's urban district. Ranks are the decimal series already on the state's cards (十夫长 … 千夫长,
 # 统帅), worn as sun discs with rays; officers from Captain of a Hundred up are consecrated at the Temple of the Sun
 # and lead their men's dawn rite. Men only, except the Coast Watch's royal-born chief (royal women owe no labour
 # service and are not otherwise in arms). Pomp high.
@@ -46,8 +47,8 @@ forces:
       zh: 步枪和冲锋枪、仪仗用的长矛和木盾、一支迎日号角队、几辆巡逻车，另管太阳之子出行时的金轿和随轿驮队。
       en: Rifles and sub-machine guns, ceremonial spears and wooden shields, a corps of dawn horns, a few patrol vehicles, and the Son of the Sun's golden litter with its pack train on his journeys.
     notes:
-      zh: "太阳卫队是开国君主 2017 年冬至在日之广场组建的，最初只是守着神庙粮仓的几百名劳役者，如今一千五百人，守卫日宫、太阳神庙和王家大粮仓，太阳之子出行时随轿护卫。卫兵从日裔王族的子弟和四方总督每年从服劳役的青年中挑选的人里招募，入队时在神庙金墙前向第一缕阳光宣誓。每天清晨卫队的号角与神庙的迎日礼同时吹响，冬至取火时卫队在日之广场围成内外两圈，卫队长守东门。卫队日祭司由太阳神庙委派，保管卫队旗上那面小金镜，每年冬至用它从新火里引火点燃营中的灶。"
-      en: "The Sun Guard was raised by the founder in the Square of the Sun at the 2017 winter solstice, at first a few hundred men on labour service guarding the temple granaries; today it is 1,500 strong and guards the Palace of the Sun, the Temple of the Sun and the Great Royal Granary, and escorts the Son of the Sun's litter on his journeys. Its men come from the sons of the Sunborn lineage and from young men picked each year by the four governors from those on labour service, and on joining they swear before the temple's golden wall at the first ray of the sun. Every morning the Guard's horns sound together with the temple's greeting of the sun, and at the solstice kindling the Guard stands in two rings around the Square of the Sun, its captain at the east gate. The Guard's sun priest, sent by the Temple of the Sun, keeps the small gold mirror on the Guard's standard and with it each solstice carries the new fire to the barracks hearths."
+      zh: "太阳卫队是开国君主 2017 年冬至在日之广场组建的，最初只是守着神庙粮仓的几百名劳役者，如今一千五百人，守卫日宫、太阳神庙和王家大粮仓，太阳之子出行时随轿护卫。卫兵从日裔王族的子弟和四方总督每年从服劳役的青年中挑选的人里招募，入队时在神庙金墙前向第一缕阳光宣誓。每天清晨卫队的号角与神庙的迎日礼同时吹响，冬至取火时卫队在日之广场围成内外两圈，卫队长守东门。都城四道区的城防由卫队分出的四道守备队担任。卫队日祭司由太阳神庙委派，保管卫队旗上那面小金镜，每年冬至用它从新火里引火点燃营中的灶。"
+      en: "The Sun Guard was raised by the founder in the Square of the Sun at the 2017 winter solstice, at first a few hundred men on labour service guarding the temple granaries; today it is 1,500 strong and guards the Palace of the Sun, the Temple of the Sun and the Great Royal Granary, and escorts the Son of the Sun's litter on his journeys. Its men come from the sons of the Sunborn lineage and from young men picked each year by the four governors from those on labour service, and on joining they swear before the temple's golden wall at the first ray of the sun. Every morning the Guard's horns sound together with the temple's greeting of the sun, and at the solstice kindling the Guard stands in two rings around the Square of the Sun, its captain at the east gate. The city defence of the capital's Four Roads District is held by the Four Roads Garrison, split off from the Guard. The Guard's sun priest, sent by the Temple of the Sun, keeps the small gold mirror on the Guard's standard and with it each solstice carries the new fire to the barracks hearths."
 
   - id: mil_rjx61a
     state: div_zybzvt
@@ -78,6 +79,35 @@ forces:
     notes:
       zh: "日宫宫门卫队是太阳卫队里最老的一支，守着日宫朝东的正门，五个百人队昼夜轮班。每天日出时，值班的十夫长转动宫门上的大铜镜，把第一缕阳光照进正殿，太阳之子在光里接受朝拜，这道光照不进去被看作凶兆。按惯例王族子弟入卫队都要先在宫门当十夫长，王储[[per_jxzwm6]]和卫队长[[per_w3a5sa]]都从这里起步。宫门卫队长由太阳之子亲自任命，冬至夜守着日宫，不随卫队去日之广场。"
       en: "The Sun Palace Gate Guard is the oldest company of the Sun Guard, holding the palace's main east gate with five Hundreds on watch day and night. At each sunrise the Captain of Ten on duty turns the great bronze mirror over the gate to throw the first ray of the sun into the main hall, where the Son of the Sun receives homage in its light; a morning when the light fails to enter is taken as an ill omen. By custom sons of the lineage who join the Guard begin as Captains of Ten at the gate, and both the heir, [[per_jxzwm6]], and the Captain of the Guard, [[per_w3a5sa]], started here. The Captain of the Gate is appointed by the Son of the Sun in person and on the solstice night stays with the palace instead of going with the Guard to the Square of the Sun."
+
+  - id: mil_cjkdfs
+    state: div_zybzvt
+    parent: mil_nk7q1f
+    type: garrison
+    names: {zh: 四道守备队, en: Four Roads Garrison}
+    aliases: {zh: [太阳卫队四道守备队, 沃沃南德罗守备队], en: [Garrison of the Four Roads, Vovonandro Garrison]}
+    founded: "2033.12"
+    hq: poi_rpr9rc
+    zone: [div_q7em1v]
+    colour: "#D4AF37"
+    garrisons: [poi_rpr9rc]
+    strength: 400
+    commander:
+      title: {zh: 守备长, en: Warden of the Four Roads}
+      name: {zh: 马赫里·拉索艾纳伊沃, en: Mahery Rasoanaivo}
+    motto: {zh: "四条王道在此相会", en: "Here the four royal roads meet"}
+    titles:
+      - {zh: "日之广场的守门人", en: "Doorkeepers of the Square of the Sun"}
+    honours:
+      - {zh: "新火纪念章（集体授予，2033）", en: "Medal of the New Fire (conferred on the Garrison, 2033)"}
+      - {zh: "粮仓守护章（集体授予，2044，王家大粮仓大火中抢出十九座石仓的粮食）", en: "Granary Keeper's Badge (conferred on the Garrison, 2044, for saving the grain of nineteen stone bins in the fire at the Great Royal Granary)"}
+      - {zh: "三十次收成纪念章（集体授予，2047）", en: "Medal of the Thirty Harvests (conferred on the Garrison, 2047)"}
+    equipment:
+      zh: 四个百人队的步枪和冲锋枪，三辆巡逻车，日之广场四个路口的石砌岗亭，王家大粮仓的瞭望台和一套沿四方王道通往城门的军用电话。
+      en: Rifles and sub-machine guns for four Hundreds, three patrol vehicles, the stone sentry boxes at the four corners of the Square of the Sun, the watchtowers of the Great Royal Granary, and a military telephone line along the four royal roads to the city gates.
+    notes:
+      zh: "四道守备队是太阳卫队的城防部分，2033 年冬拉韦洛南德罗二世即位后从卫队里分出来，管都城的四道区：日之广场四个路口、太阳神庙的金墙外、结绳院和北坡上王家大粮仓的几百座石仓。四个百人队各守一方的街坊，每个百人队的兵都来自那一方，进城服劳役的村民由本方的百人队登记和安置。冬至取火时太阳卫队在广场围成内外两圈，守备队守住通往广场的四条王道，新火点燃后由它的十夫长把火交给等在路口的驿卒。2044 年王家大粮仓失火，守备队一夜之间从火里抢出十九座石仓的粮食。"
+      en: "The Four Roads Garrison is the city arm of the Sun Guard, split off from it in the winter of 2033 after Ravelonandro II came to the throne, and holds the capital's Four Roads District: the four corners of the Square of the Sun, the outside of the Temple of the Sun's golden wall, the House of Cords and the hundreds of stone bins of the Great Royal Granary on the northern slope. Its four Hundreds each keep the quarter of one of the four directions, and each Hundred's men come from that direction, so villagers coming into the city for labour service are registered and lodged by the Hundred of their own quarter. At the solstice kindling, while the Sun Guard stands in its two rings round the square, the Garrison holds the four royal roads leading into it, and once the new fire is lit its Captains of Ten hand the flame to the runners waiting at the corners. When the Great Royal Granary caught fire in 2044 the Garrison saved the grain of nineteen stone bins in a single night."
 
   - id: mil_jgk5a9
     state: div_zybzvt
@@ -130,7 +160,7 @@ forces:
     aliases: {zh: [山地军第一旅, 东方千人队（第一旅）], en: [1st Brigade of the Mountain Army, Eastern Thousand of the Mountain Army]}
     founded: "2017.11"
     hq: poi_2jxdp1
-    zone: [div_tvpd91]
+    zone: [div_xpw03d, div_5qhyyv, div_vgrz2m]
     colour: "#C8892B"
     garrisons: [poi_2jxdp1]
     strength: 1800
@@ -145,11 +175,63 @@ forces:
       - {zh: "金雀花勋章（集体授予，2031，东谷收容难民）", en: "Order of the Broom Flower (conferred on the Thousand, 2031, for taking in the refugees of the East Valley)"}
       - {zh: "新火纪念章（集体授予，2033）", en: "Medal of the New Fire (conferred on the Thousand, 2033)"}
     equipment:
-      zh: 四个步兵百人队（其中萨哈河谷百人队常驻东隘石堡第三道墙）、一个迫击炮百人队、一个高射炮五十人队和一支四百头维洛纳驼的驮队。
-      en: Four infantry Hundreds (the Saha Valley Hundred permanently on the third wall of the East Pass Fortress), a mortar Hundred, an anti-aircraft Fifty and a pack train of 400 vilonas.
+      zh: 四个步兵百人队（萨哈河谷和东谷两个百人队编为东隘前沿地段，常驻石堡的墙上和检查站）、一个迫击炮百人队、一个高射炮五十人队、看守南谷金矿的南谷看守队和一支四百头维洛纳驼的驮队。
+      en: Four infantry Hundreds (the Saha Valley and East Valley Hundreds form the East Pass Forward Sector, permanently on the fortress walls and at the checkpoint), a mortar Hundred, an anti-aircraft Fifty, the South Valley Guard at the South Valley gold mine and a pack train of 400 vilonas.
     notes:
-      zh: "东方千人队驻东隘石堡，守着通往齐马罗沃的山口和东隘检查站，是山地军最大、最常处在戒备中的一支，也是王储[[per_jxzwm6]]和太阳卫队长[[per_w3a5sa]]当过百夫长的地方。它也收容从齐马罗沃翻山逃来的人，把他们送到东谷难民营。2036 年春，一支齐马罗沃巡逻队追着一群难民越过界石，石堡点起烽火，千人队在三道石墙上列阵到天黑，巡逻队退回界外，双方都没有开枪；这一夜后来被称作「东隘烽火之夜」。每天日出时，千人队的日祭司在最高一道墙上举起铜镜，据说王国的第一道阳光就落在这里。"
-      en: "The Eastern Thousand holds the East Pass Fortress, the pass into Tsimarovo and the East Pass Checkpoint, the largest of the Mountain Army's Thousands and the one most often on alert; the heir, [[per_jxzwm6]], and the Captain of the Sun Guard, [[per_w3a5sa]], both served here as Captains of a Hundred. It also takes in those who flee Tsimarovo over the mountains and sends them to the East Valley refugee camp. In the spring of 2036 a Tsimarovan patrol chased a group of refugees past the boundary stones; the fortress lit its beacon and the Thousand stood to arms on its three walls until dark, when the patrol withdrew across the line, without a shot fired on either side, a night since remembered as the Night of the East Pass Beacon. At every sunrise the Thousand's sun priest raises a bronze mirror on the highest wall, where, it is said, the first ray of the sun touches the kingdom."
+      zh: "东方千人队驻东隘石堡，守着瓦瓦哈迪城、东隘领和南谷领，也就是通往齐马罗沃的山口和东隘检查站，是山地军最大、最常处在戒备中的一支，也是王储[[per_jxzwm6]]和太阳卫队长[[per_w3a5sa]]当过百夫长的地方。它也收容从齐马罗沃翻山逃来的人，把他们送到东谷难民营。2036 年春，一支齐马罗沃巡逻队追着一群难民越过界石，石堡点起烽火，千人队在三道石墙上列阵到天黑，巡逻队退回界外，双方都没有开枪；这一夜后来被称作「东隘烽火之夜」。每天日出时，千人队的日祭司在最高一道墙上举起铜镜，据说王国的第一道阳光就落在这里。"
+      en: "The Eastern Thousand holds the East Pass Fortress and with it the town of Vavahady, the East Pass Lordship and the South Valley Lordship: the pass into Tsimarovo and the East Pass Checkpoint, the largest of the Mountain Army's Thousands and the one most often on alert; the heir, [[per_jxzwm6]], and the Captain of the Sun Guard, [[per_w3a5sa]], both served here as Captains of a Hundred. It also takes in those who flee Tsimarovo over the mountains and sends them to the East Valley refugee camp. In the spring of 2036 a Tsimarovan patrol chased a group of refugees past the boundary stones; the fortress lit its beacon and the Thousand stood to arms on its three walls until dark, when the patrol withdrew across the line, without a shot fired on either side, a night since remembered as the Night of the East Pass Beacon. At every sunrise the Thousand's sun priest raises a bronze mirror on the highest wall, where, it is said, the first ray of the sun touches the kingdom."
+
+  - id: mil_1mdzs8
+    state: div_zybzvt
+    parent: mil_3ea39h
+    type: sector
+    names: {zh: 东隘前沿地段, en: East Pass Forward Sector}
+    aliases: {zh: [东方千人队东隘前沿地段, 东隘石堡前沿地段], en: [East Pass Sector, Forward Sector of the East Pass]}
+    founded: "2036.05"
+    hq: poi_2jxdp1
+    zone: [div_5qhyyv]
+    colour: "#B23A2E"
+    garrisons: [poi_2jxdp1, poi_5mscxc]
+    strength: 620
+    commander:
+      title: {zh: 地段长, en: Warden of the Sector}
+      name: {zh: 哈贾·拉科托马拉拉, en: Haja Rakotomalala}
+    motto: {zh: "我们不先开枪，也不后退", en: "We do not fire first, and we do not step back"}
+    titles:
+      - {zh: "烽火之夜的三道墙", en: "The Three Walls of the Beacon Night"}
+    honours:
+      - {zh: "星锤勋章银锤（集体授予，2043，七年间守住东隘界石而未开一枪）", en: "Order of the Star Mace, Silver Mace (conferred on the Sector, 2043, for seven years holding the East Pass boundary stones without a shot fired)"}
+      - {zh: "金雀花勋章（集体授予，2048，东谷难民营的第九千个人）", en: "Order of the Broom Flower (conferred on the Sector, 2048, when the East Valley camp took in its nine-thousandth refugee)"}
+    equipment:
+      zh: 萨哈河谷和东谷两个步兵百人队，一个迫击炮五十人队（八门八十一毫米迫击炮），东隘石堡的三道之字形石墙、界石线上的七座石砌哨位和两座烽火台，东隘检查站的铁栅门，一部通到瓦瓦哈迪的军用电话。
+      en: The Saha Valley and East Valley infantry Hundreds, a mortar Fifty with eight 81 mm mortars, the three zigzag walls of the East Pass Fortress, seven stone posts and two beacon towers along the boundary stones, the iron gate of the East Pass Checkpoint, and a military telephone line to Vavahady.
+    notes:
+      zh: "东隘前沿地段是 2036 年东隘烽火之夜之后设立的，把东方千人队守在最前面的两个百人队编成一个常设地段，管整个东隘领：石堡的三道石墙、界石线上的七座哨位、东隘检查站和东谷难民营外围。萨哈河谷百人队常驻第三道墙和界石线，东谷百人队守检查站，收容翻山而来的人，登记后送进东谷难民营；检查站每月只开几天，放行驮队，开门那几天两个百人队都上墙。地段的规矩是千夫长[[per_pc5snd]]在烽火之夜定下的：齐马罗沃的巡逻队越过界石时点烽火、列阵、喊话，不先开枪，也不后退一步。全领是军事禁区，村民进出要在地段的哨位验过绳结通行证。"
+      en: "The East Pass Forward Sector was set up after the Night of the East Pass Beacon in 2036, making the two Hundreds the Eastern Thousand keeps furthest forward into a standing sector that holds the whole East Pass Lordship: the fortress's three stone walls, seven posts along the boundary stones, the East Pass Checkpoint and the outskirts of the East Valley refugee camp. The Saha Valley Hundred lives on the third wall and the boundary line; the East Valley Hundred keeps the checkpoint and takes in those who come over the mountains, registering them and sending them on to the East Valley camp. The checkpoint opens only a few days a month for the pack trains, and on those days both Hundreds stand on the walls. The sector's rule is the one the Captain of the Thousand, [[per_pc5snd]], set on the beacon night: when a Tsimarovan patrol crosses the boundary stones, light the beacon, stand to arms and hail them, never fire first and never step back. The whole lordship is a closed military zone, and villagers going in or out show their knotted-cord passes at the sector's posts."
+
+  - id: mil_rzgf88
+    state: div_zybzvt
+    parent: mil_3ea39h
+    type: garrison
+    names: {zh: 南谷看守队, en: South Valley Guard}
+    aliases: {zh: [东方千人队南谷看守队, 瓦瓦哈迪金矿看守队], en: [Vavahady Gold Mine Guard, South Valley Guard of the Eastern Thousand]}
+    founded: "2019.08"
+    hq: div_vgrz2m
+    zone: [div_vgrz2m]
+    colour: "#6B7F3A"
+    strength: 130
+    commander:
+      title: {zh: 看守长, en: Keeper of the Mine}
+      name: {zh: 费诺索阿·拉齐姆巴扎菲, en: Fenosoa Ratsimbazafy}
+    motto: {zh: "金子属于太阳", en: "The gold belongs to the sun"}
+    honours:
+      - {zh: "粮仓守护章（集体授予，2039，矿区饥荒年分粮无一人饿死）", en: "Granary Keeper's Badge (conferred on the Guard, 2039, for sharing out grain in the mine's hungry year with no one starving)"}
+    equipment:
+      zh: 一个步兵百人队和一个五十人队的步枪，矿口的两座石砌岗楼，罚役犯人住的石屋院墙，把金砂驮往都城的金驮队的护送队。
+      en: Rifles for one infantry Hundred and a Fifty, two stone watchtowers at the mine head, the walled yard of the stone huts where the convicts sentenced to service live, and the escort of the gold train that carries the gold dust to the capital.
+    notes:
+      zh: "南谷看守队是东方千人队里不上前线的一支，守着南谷领的瓦瓦哈迪金矿：看管住在矿口石屋里的罚役犯人，守着矿口和金砂仓，每月护送金驮队沿王道把金砂送进都城的神庙。山地军用来在安西拉交易所换枪的黄金大多出自这里，每一袋金砂都由结绳官在矿口打结记账，看守队的百夫长在绳账上按手印。看守队也管罚役犯人的口粮和服役期，期满的人由它送回各自的村社；南谷的村社头人与它的关系比与别处的山地军好。"
+      en: "The South Valley Guard is the part of the Eastern Thousand that never goes to the front: it holds the Vavahady gold mine in the South Valley Lordship, watching the convicts sentenced to service who live in the stone huts at the mine head, guarding the shaft and the gold-dust store, and escorting the monthly gold train along the royal road to the temple in the capital. Most of the gold the Mountain Army trades for rifles at the Ansira exchange house comes from here, and each bag of dust is knotted into the accounts by a cord-keeper at the mine head, with the Guard's Captain of a Hundred pressing his thumb to the cord. The Guard also keeps the convicts' rations and terms of service and sees those who have served their time home to their villages, so the village headmen of the South Valley get on better with it than with the Mountain Army elsewhere."
 
   - id: mil_7ykdws
     state: div_zybzvt
@@ -159,7 +241,7 @@ forces:
     aliases: {zh: [山地军第二旅, 北山千人队（第二旅）], en: [2nd Brigade of the Mountain Army, Northern Thousand of the Mountain Army]}
     founded: "2017.11"
     hq: div_depam8
-    zone: [div_depam8]
+    zone: [div_s6p2wr, div_rxnbmk, div_wtfjyr, div_9kg0za]
     colour: "#8E3B2F"
     garrisons: [poi_5y9c9j]
     strength: 1600
@@ -176,8 +258,35 @@ forces:
       zh: 三个步兵百人队、一个迫击炮百人队、一个高射炮五十人队，日门山口下的一座石堡和烽火台，一支三百头维洛纳驼的驮队。
       en: Three infantry Hundreds, a mortar Hundred, an anti-aircraft Fifty, a stone fort and beacon tower below the Sun Gate Pass, and a pack train of 300 vilonas.
     notes:
-      zh: "北山千人队驻都城所在的中部盆地和北坡，平时在南坡射击场训练都城一带轮来服役的男子，同时轮流派一个百人队上日门山口，与转轮无边法王国的僧兵和护法军隔着几十步宽的碎石地对峙。[[per_hxtyry]]在 2020–2027 年统领过这支千人队，正是他把守卫的轮班定为每四十天一换，与王国的历法相合。冬至前夜，日门山口的百人队与朝圣者一起点起篝火，天亮时面向两峰之间唱迎日歌，白塔那边的法鼓声同时响起；千人队的规矩是这一夜不许任何人越过碎石地中线。"
-      en: "The Northern Thousand holds the central basin round the capital and the northern slopes; in peacetime it trains the men of the capital's districts who come in for their turn of service at the Southern Slope range, while one of its Hundreds at a time goes up to the Sun Gate Pass to face the monk guards and Dharma Protector soldiers of the Kingdom of the Boundless Dharma Wheel across a strip of scree a few dozen paces wide. [[per_hxtyry]] commanded it in 2020–2027, and it was he who set the guard's relief at every forty days to fit the kingdom's calendar. On the eve of the solstice the Hundred at the pass lights bonfires with the pilgrims and at daybreak sings the greeting of the sun towards the gap between the peaks, while the monks' drums sound from the stupa; the Thousand's rule is that on that night no one crosses the middle of the scree."
+      zh: "北山千人队驻都城四周的向阳领、南坡领和北岭领，平时在南坡射击场训练都城一带轮来服役的男子，同时轮流派一个百人队上瓦瓦哈迪北面日门领的日门山口（编为日门山口地段），与转轮无边法王国的僧兵和护法军隔着几十步宽的碎石地对峙。[[per_hxtyry]]在 2020–2027 年统领过这支千人队，正是他把守卫的轮班定为每四十天一换，与王国的历法相合。冬至前夜，日门山口的百人队与朝圣者一起点起篝火，天亮时面向两峰之间唱迎日歌，白塔那边的法鼓声同时响起；千人队的规矩是这一夜不许任何人越过碎石地中线。"
+      en: "The Northern Thousand holds the lordships round the capital, Sunward, South Slope and North Ridge; in peacetime it trains the men of the capital's districts who come in for their turn of service at the Southern Slope range, while one of its Hundreds at a time goes up to the Sun Gate Pass in the Sun Gate Lordship north of Vavahady (as the Sun Gate Pass Sector) to face the monk guards and Dharma Protector soldiers of the Kingdom of the Boundless Dharma Wheel across a strip of scree a few dozen paces wide. [[per_hxtyry]] commanded it in 2020–2027, and it was he who set the guard's relief at every forty days to fit the kingdom's calendar. On the eve of the solstice the Hundred at the pass lights bonfires with the pilgrims and at daybreak sings the greeting of the sun towards the gap between the peaks, while the monks' drums sound from the stupa; the Thousand's rule is that on that night no one crosses the middle of the scree."
+
+  - id: mil_5gbp4z
+    state: div_zybzvt
+    parent: mil_7ykdws
+    type: sector
+    names: {zh: 日门山口地段, en: Sun Gate Pass Sector}
+    aliases: {zh: [北山千人队日门山口地段, 日门百人队], en: [Sun Gate Hundred, Sun Gate Sector of the Northern Thousand]}
+    founded: "2030.03"
+    hq: div_9kg0za
+    zone: [div_9kg0za]
+    colour: "#C46A2B"
+    strength: 160
+    commander:
+      title: {zh: 地段长, en: Warden of the Sector}
+      name: {zh: 塔希纳·兰德里亚曼皮奥诺纳, en: Tahina Randriamampionona}
+    motto: {zh: "冬至的太阳从两峰之间升起", en: "The solstice sun rises between the peaks"}
+    titles:
+      - {zh: "碎石地中线的守望者", en: "Watchers of the Middle of the Scree"}
+    honours:
+      - {zh: "星锤勋章铜锤（集体授予，2045，雪崩中救出对面的七名僧兵）", en: "Order of the Star Mace, Bronze Mace (conferred on the Sector, 2045, for digging seven of the other side's monk guards out of an avalanche)"}
+      - {zh: "三十次收成纪念章（集体授予，2047）", en: "Medal of the Thirty Harvests (conferred on the Sector, 2047)"}
+    equipment:
+      zh: 一个轮换上山的步兵百人队、两门八十一毫米迫击炮、一门老式双管高射炮，山口下的石堡和烽火台，碎石地边上的三座石砌哨位，冬至用的篝火台，一支六十头维洛纳驼的补给驮队。
+      en: A rotating infantry Hundred, two 81 mm mortars and an old twin-barrelled anti-aircraft gun, the stone fort and beacon tower below the pass, three stone posts at the edge of the scree, the solstice bonfire platform, and a supply train of 60 vilonas.
+    notes:
+      zh: "日门山口地段是北山千人队派到日门领的前沿，管从山脚石堡到山口碎石地的一段山岭；大分裂以前这里只是朝圣者的山路，如今两国都说山口归己。北山千人队的三个步兵百人队每四十天轮一个上山，加上常驻石堡的迫击炮和高射炮小队，地段长任期两年，必须由在山口守过冬的百夫长或五百夫长担任。地段的规矩有三条：不越碎石地中线，冬至夜与朝圣者一起点篝火，对面的僧兵遇险就去救；2045 年冬一场雪崩埋了白塔下的哨位，守卫的百人队越过中线挖出七名僧兵，这是三十年里唯一一次有人奉命越线。"
+      en: "The Sun Gate Pass Sector is the Northern Thousand's forward post in the Sun Gate Lordship, holding the ridge from the stone fort at its foot to the scree of the pass, once only a pilgrims' path and now claimed by both kingdoms. The Northern Thousand's three infantry Hundreds take turns going up for forty days at a time, joined by the mortar and anti-aircraft detachments that live in the fort; the Warden of the Sector serves two years and must be a Captain of a Hundred or of Five Hundred who has wintered at the pass. The sector keeps three rules: no one crosses the middle of the scree, the bonfires are lit with the pilgrims on the solstice night, and the monk guards opposite are helped when they are in danger. In the winter of 2045 an avalanche buried the post below the stupa and the Hundred on guard crossed the line to dig out seven monk guards, the only time in thirty years anyone has crossed it on orders."
 
   - id: mil_8dpgba
     state: div_zybzvt
@@ -186,7 +295,7 @@ forces:
     aliases: {zh: [太阳神国度海岸守望队], en: [Coast Watch of the Realm of the Sun God]}
     founded: "2019.03"
     hq: poi_3hpsw2
-    zone: [div_0ehtbq]
+    zone: [div_et0nzg, div_30f652, div_f90zqj]
     colour: "#2F6F8E"
     garrisons: [poi_3hpsw2]
     strength: 300

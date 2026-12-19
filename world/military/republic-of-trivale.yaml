@@ -70,8 +70,8 @@ forces:
       zh: 三个山地步兵营、一个迫击炮营和一个侦察连，轻型装甲车约四十辆；按停火协议，营地里的迫击炮和装甲车定期由国际观察团清点。
       en: Three mountain infantry battalions, a mortar battalion and a reconnaissance company, with about 40 light armoured vehicles; under the ceasefire agreement its mortars and armour are counted regularly by the international observer mission.
     notes:
-      zh: "第 1 山地步兵旅驻梅杜里以北的停火线前沿营地，平常就叫「第一步兵旅」，负责特里瓦莱一侧的全部哨位，士兵每两周换一次岗。2020 年谷地战争中，它的第 2 山地步兵营在下谷北口的公路上守了九天，当时的连长[[per_hc7rfr]]现在是国防部长。旅里每月派一名军官随[[per_83v1pt]]去老桥边参加停火会晤。因为离线最近，它是国防军里唯一由准将指挥的旅。"
-      en: "The 1st Mountain Infantry Brigade, usually just called the 1st Infantry Brigade, is based at the Ceasefire Line Forward Camp north of Meduri and mans every post on Trivale's side of the line, its soldiers relieved every two weeks. In the Valley War of 2020 its 2nd Mountain Infantry Battalion held the road at the northern mouth of the Lower Valley for nine days; one of its company commanders then, [[per_hc7rfr]], is now Minister of Defence. Each month the brigade sends an officer with [[per_83v1pt]] to the ceasefire meeting by the old bridge. Being nearest the line, it is the only brigade in the Defence Force commanded by a brigadier general."
+      zh: "第 1 山地步兵旅驻梅杜里以北的停火线前沿营地，平常就叫「第一步兵旅」，负责特里瓦莱一侧的全部哨位，士兵每两周换一次岗；线上的哨位和禁区编成[[mil_byb4rs]]，三个营轮流上线，旅的防区是整个首都辖区。2020 年谷地战争中，它的第 2 山地步兵营在下谷北口的公路上守了九天，当时的连长[[per_hc7rfr]]现在是国防部长。旅里每月派一名军官随[[per_83v1pt]]去老桥边参加停火会晤。因为离线最近，它是国防军里唯一由准将指挥的旅。"
+      en: "The 1st Mountain Infantry Brigade, usually just called the 1st Infantry Brigade, is based at the Ceasefire Line Forward Camp north of Meduri and mans every post on Trivale's side of the line, its soldiers relieved every two weeks; the posts and the restricted zone on the line form the [[mil_byb4rs]], to which its three battalions go up in turn, and the brigade's zone is the whole of the capital's territory. In the Valley War of 2020 its 2nd Mountain Infantry Battalion held the road at the northern mouth of the Lower Valley for nine days; one of its company commanders then, [[per_hc7rfr]], is now Minister of Defence. Each month the brigade sends an officer with [[per_83v1pt]] to the ceasefire meeting by the old bridge. Being nearest the line, it is the only brigade in the Defence Force commanded by a brigadier general."
 
   - id: mil_gv4wb9
     state: div_wnxb26
@@ -96,8 +96,59 @@ forces:
       zh: 三个山地步兵营（第 3 营驻萨兰巴尔营）、一个工兵连和一个迫击炮连，轻型装甲车约三十五辆，另有一个骡马运输排。
       en: Three mountain infantry battalions (the 3rd at Salambar Camp), an engineer company and a mortar battery, about 35 light armoured vehicles, and a mule transport platoon.
     notes:
-      zh: "第 2 山地步兵旅战前驻下谷，第 5 山地步兵营的营地就在普雷韦斯附近。2020 年谷地战争中它奉命守住南山口，[[per_bvvrdy]]当时的连队在山口上掩护难民翻山三天三夜。战后全旅撤到卡尔诺瓦的北谷营，第 3 营驻萨兰巴尔，负责北谷、南谷和萨兰巴尔港的防务。旅里仍然养着一个骡马排，冬天给雪封的山口哨所送补给。"
-      en: "Before the war the 2nd Mountain Infantry Brigade was stationed in the Lower Valley, with the camp of its 5th Mountain Infantry Battalion near Preves. In the Valley War of 2020 it was ordered to hold the southern pass, where [[per_bvvrdy]]'s company covered the refugees crossing the mountains for three days and nights. After the war the brigade moved to North Valley Camp at Karnova, with its 3rd Battalion at Salambar, and now defends the north valley, the south valley and the port of Salambar. It still keeps a mule platoon to supply the pass posts when snow closes the roads."
+      zh: "第 2 山地步兵旅战前驻下谷，第 5 山地步兵营的营地就在普雷韦斯附近。2020 年谷地战争中它奉命守住南山口，[[per_bvvrdy]]当时的连队在山口上掩护难民翻山三天三夜。战后全旅撤到卡尔诺瓦的北谷营，[[mil_zjfxm4]]驻萨兰巴尔，负责北谷、南谷和萨兰巴尔港的防务。旅里仍然养着一个骡马排，冬天给雪封的山口哨所送补给。"
+      en: "Before the war the 2nd Mountain Infantry Brigade was stationed in the Lower Valley, with the camp of its 5th Mountain Infantry Battalion near Preves. In the Valley War of 2020 it was ordered to hold the southern pass, where [[per_bvvrdy]]'s company covered the refugees crossing the mountains for three days and nights. After the war the brigade moved to North Valley Camp at Karnova, with its [[mil_zjfxm4]] at Salambar, and now defends the north valley, the south valley and the port of Salambar. It still keeps a mule platoon to supply the pass posts when snow closes the roads."
+
+  - id: mil_byb4rs
+    state: div_wnxb26
+    parent: mil_14nb1y
+    type: sector
+    names: {zh: 奥乔拉停火线地段, en: Ochora Ceasefire Sector}
+    aliases: {zh: [停火线奥乔拉地段, 下谷停火线地段], en: [Lower Valley Ceasefire Sector, Ochora Sector]}
+    founded: "2020.11"
+    hq: poi_5h8rww
+    zone: [div_2sf0h9]
+    colour: "#9B5D4C"
+    garrisons: [poi_5h8rww, poi_hw3fej]
+    strength: 900
+    commander:
+      title: {zh: 地段指挥官, en: Sector Commander}
+      name: {zh: 达维特·梅斯希, en: Davit Meskhi}
+    motto: {zh: "白桩以北，一步也不", en: "Not one step north of the white stakes"}
+    titles: []
+    honours: []
+    equipment:
+      zh: 停火线上的十四座哨位和两座观察塔、线前禁区的白色界桩和地雷警告牌、一个轮换上线的山地步兵营和旅侦察连的一个排；按停火协议，地段内不得部署迫击炮。
+      en: Fourteen posts and two observation towers on the line, the white boundary stakes and mine warning signs of the restricted zone in front of it, one mountain infantry battalion on its turn at the line and a platoon of the brigade's reconnaissance company; under the ceasefire agreement no mortars may be deployed in the sector.
+    notes:
+      zh: "奥乔拉停火线地段是 2020 年停火后划定的，防区就是首都北面通往下谷的奥乔拉县，全县都是停火线前沿。第 1 山地步兵旅的三个营每两周轮换一个上线，地段指挥官和他的小参谋部却常驻谷口的停火线前沿营地，哨位的值班日志、越线牧群的登记和国际观察团的清点都经他的手。线前的禁区里只剩空村和地雷警告牌，县里的牧人放羊不许越过白色的界桩，越过的羊由地段的巡逻队和对面的哨兵在界桩边交还。停火线口岸就在地段北端，每月老桥边的停火会晤，地段指挥官坐在旅里派去的军官身后。"
+      en: "The Ochora Ceasefire Sector was marked out after the ceasefire of 2020, and its zone is Ochora County, the valley north of the capital leading to the Lower Valley, all of it the front edge of the ceasefire line. The 1st Mountain Infantry Brigade's three battalions go up to the line one at a time for two weeks each, but the sector commander and his small staff stay at the Ceasefire Line Forward Camp at the mouth of the valley, and the posts' logs, the register of herds that stray across and the observer mission's counts all pass through his hands. In the restricted zone in front of the line there is nothing but empty villages and mine warnings; the county's herders may not graze beyond the white stakes, and sheep that wander over are handed back at the stakes between the sector's patrols and the sentries opposite. The ceasefire crossing lies at the sector's northern end, and at the monthly ceasefire meeting by the old bridge the sector commander sits behind the officer the brigade sends."
+
+  - id: mil_zjfxm4
+    state: div_wnxb26
+    parent: mil_gv4wb9
+    type: battalion
+    names: {zh: 第 3 山地步兵营, en: 3rd Mountain Infantry Battalion}
+    aliases: {zh: [萨兰巴尔守备营, 第二步兵旅第三营], en: [Salambar Garrison Battalion, "3rd Battalion, 2nd Mountain Infantry Brigade"]}
+    founded: "1940.06"
+    hq: poi_rm8t1a
+    zone: [div_shqvjj]
+    colour: "#C29A6B"
+    garrisons: [poi_rm8t1a, poi_m8h19v]
+    strength: 1100
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 阿姆拉·霍季奇, en: Amra Hodzhich}
+    motto: {zh: "港口在，三谷就有路", en: "While the harbour stands, the valleys have a way out"}
+    titles: []
+    honours:
+      - {zh: "三碗奖章（集体嘉奖，2041，北坡临时住区排水工程）", en: "Medal of the Three Bowls (unit citation, 2041, for the drainage works at the North Slope settlement)"}
+    equipment:
+      zh: 三个山地步兵连、旅工兵连、一个迫击炮排，轻型装甲车约十五辆；萨兰巴尔营军械库也归它看守。
+      en: Three mountain infantry companies, the brigade's engineer company and a mortar platoon, with about fifteen light armoured vehicles; it also guards the Salambar Camp armoury.
+    notes:
+      zh: "第 3 山地步兵营是第 2 山地步兵旅驻南方的营，营部在巴什塔县河谷口的萨兰巴尔营，防区是整个萨兰巴尔：港口和老城、北丘的难民住区、南谷河谷的果园和苏希察县通往卡斯特里亚泰尔纳的口岸。港外的海面归边防和海岸警卫队海上支队，营只管岸上；口岸也由边防管，营在附近的山头上留着一个观察哨。旅工兵连跟营同驻，每年雨季加固巴什塔的河堤，也帮北坡临时住区修过排水沟，营里因此被集体授予三碗奖章。按轮换规矩，营长由三个共同体轮流担任，现任营长[[per_kt3954]]是国防军第一位指挥步兵营的女军官。"
+      en: "The 3rd Mountain Infantry Battalion is the 2nd Mountain Infantry Brigade's battalion in the south, with its headquarters at Salambar Camp at the mouth of the valley in Bašta County, and its zone is the whole of Salambar: the port and old town, the refugee settlement on North Hill, the orchards of the south valley and the crossing into Kastria's Terna in Sušica County. The sea beyond the harbour belongs to the Maritime Squadron of the Border and Coast Guard and the battalion keeps to the shore; the crossing too is run by the border guards, though the battalion keeps an observation post on a hill nearby. The brigade's engineer company shares the camp, shores up the Bašta river banks each rainy season and once dug drainage ditches for the North Slope settlement, for which the battalion received a citation with the Medal of the Three Bowls. Under the rotation rule its command passes among the three communities, and its present commander, [[per_kt3954]], is the first woman to command an infantry battalion in the Defence Force."
 
   - id: mil_gz9wc2
     state: div_wnxb26
@@ -162,6 +213,8 @@ forces:
     aliases: {zh: [萨兰巴尔海上支队], en: [Salambar Maritime Squadron]}
     founded: "1971.05"
     hq: poi_reep7j
+    zone: [div_yvvtyj, div_ckezaa, div_nnb5tc]
+    colour: "#4A6E8C"
     garrisons: [poi_reep7j]
     strength: 250
     commander:
@@ -176,5 +229,5 @@ forces:
       zh: 六艘近海巡逻艇和两艘硬壳充气艇，一架岸基雷达。
       en: Six inshore patrol boats, two rigid inflatable boats and one shore radar.
     notes:
-      zh: "海上支队驻萨兰巴尔海岸警卫站，萨兰巴尔港是三谷唯一的出海口，支队负责港外的渔业执法、海上搜救和查缉走私香料和香烟的小船。它的六艘巡逻艇按三谷的河流命名，每个共同体各占两艘。夏天朝圣船从拉诺瓦回来时，支队要连着几个星期在港外引航。"
-      en: "The Maritime Squadron is based at the Salambar Coast Guard Station. Salambar is the three valleys' only outlet to the sea, and the squadron handles fisheries enforcement, search and rescue and the small boats that smuggle spices and cigarettes. Its six patrol boats are named after the rivers of the three valleys, two for each community. When the pilgrim ships come back from Ranova in summer, the squadron pilots them in for weeks on end."
+      zh: "海上支队驻萨兰巴尔海岸警卫站，萨兰巴尔港是三谷唯一的出海口，支队的防区是萨兰巴尔的新港区和西面的普里莫列海岸，以及首都辖区伸到海边的纳皮拉县，负责港外的渔业执法、海上搜救和查缉走私香料和香烟的小船。它的六艘巡逻艇按三谷的河流命名，每个共同体各占两艘。夏天朝圣船从拉诺瓦回来时，支队要连着几个星期在港外引航。"
+      en: "The Maritime Squadron is based at the Salambar Coast Guard Station. Salambar is the three valleys' only outlet to the sea; the squadron's zone is Salambar's New Port District and the Primorje coast to the west, with Napira County, where the capital's territory reaches the sea, and it handles fisheries enforcement, search and rescue and the small boats that smuggle spices and cigarettes. Its six patrol boats are named after the rivers of the three valleys, two for each community. When the pilgrim ships come back from Ranova in summer, the squadron pilots them in for weeks on end."

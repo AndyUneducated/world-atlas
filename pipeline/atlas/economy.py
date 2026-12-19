@@ -138,9 +138,10 @@ def annotate(world: World, entities: dict) -> None:
         e.pop("traits", None)
     if not model:
         return
-    has = {did for did, d in world.divisions.items() if d.get("traits")}
+    # a state's city's wards (M238) stay out: the city's economy is its own, as it was before it had wards
+    has = {did for did, d in world.divisions.items() if d.get("traits") and not world.is_ward(did)}
     # a district without traits of its own takes its city's
-    has |= {did for did, d in world.divisions.items() if d["subtype"] == "borough" and d.get("parent") in has}
+    has |= {did for did, d in world.divisions.items() if d["subtype"] == "borough" and d.get("parent") in has and not world.is_ward(did)}
     leaves = {did for did in has if not any(c["id"] in has for c in world.children(did))}
     parts = {did: _district(world, did, model) for did in sorted(leaves)}
     for did, p in parts.items():

@@ -44,7 +44,7 @@ forces:
     aliases: {zh: [奥罗蒂巡逻支队], en: [Oroti Patrol Squadron]}
     founded: "1958.07"
     hq: poi_d9v4bs
-    zone: [div_r1tf88]
+    zone: [div_ym9zhg, div_t0z7qb]
     colour: "#3F8A8C"
     garrisons: [poi_d9v4bs, poi_bhzncc]
     strength: 220
@@ -55,11 +55,34 @@ forces:
     titles:
       - {zh: "玳瑁支队（以支队最老的一艘巡逻艇得名，渔民的叫法）", en: "The Hawksbill Squadron (after its oldest patrol boat; the fishermen's name for it)"}
     equipment:
-      zh: 五艘巡逻艇（包括「玳瑁」号）、两艘硬壳充气艇和奥罗蒂边界检查站的一个检查组。
-      en: Five patrol boats (the Hawksbill among them), two rigid inflatable boats and an inspection team at the Oroti border checkpoint.
+      zh: 五艘巡逻艇（包括「玳瑁」号）、两艘硬壳充气艇和奥罗蒂边界检查组。
+      en: Five patrol boats (the Hawksbill among them), two rigid inflatable boats and the Oroti Border Inspection Team.
     notes:
-      zh: "奥罗蒂巡逻支队驻岛南部的奥罗蒂海岸警卫队站，离南塔拉什的分界线最近，负责南边海域和陆上的奥罗蒂边界检查站。瓦尼亚的渔业限制一半的冲突发生在它的海区，从南塔拉什逃来的人也大多先在它的码头上岸。现任司令[[per_v77yj5]]在这个支队干了二十三年，从副艇长做到支队长。"
-      en: "The Oroti Patrol Squadron is based at the Oroti Coast Guard Station in the south of the island, nearest the line with South Talash, and covers the southern waters and the Oroti border checkpoint on land. Half the clashes over Vania's fishing restrictions happen in its waters, and most people fleeing South Talash first come ashore on its quay. The present commander of the Coast Guard, [[per_v77yj5]], served twenty-three years in the squadron, rising from executive officer of a boat to its commander."
+      zh: "奥罗蒂巡逻支队驻岛南部的奥罗蒂海岸警卫队站，离南塔拉什的分界线最近，负责南边海域和陆上的奥罗蒂边界检查站，防区是有警卫队站的潟湖县和陆上边境的界岭县，检查站由[[mil_ft780m]]把守。瓦尼亚的渔业限制一半的冲突发生在它的海区，从南塔拉什逃来的人也大多先在它的码头上岸。现任司令[[per_v77yj5]]在这个支队干了二十三年，从副艇长做到支队长。"
+      en: "The Oroti Patrol Squadron is based at the Oroti Coast Guard Station in the south of the island, nearest the line with South Talash, and covers the southern waters and the Oroti border checkpoint on land; its zone is Lagoon County, where the station stands, and the land border county of Boundary Ridge, whose checkpoint is held by the [[mil_ft780m]]. Half the clashes over Vania's fishing restrictions happen in its waters, and most people fleeing South Talash first come ashore on its quay. The present commander of the Coast Guard, [[per_v77yj5]], served twenty-three years in the squadron, rising from executive officer of a boat to its commander."
+
+  - id: mil_ft780m
+    state: div_pz96n8
+    parent: mil_k587ry
+    type: border
+    names: {zh: 奥罗蒂边界检查组, en: Oroti Border Inspection Team}
+    aliases: {zh: [海岸警卫队奥罗蒂边界检查组, 界岭检查组], en: [Boundary Ridge Inspection Team, "Oroti Border Inspection Team, Talash Coast Guard"]}
+    founded: "2038.02"
+    hq: poi_bhzncc
+    zone: [div_t0z7qb]
+    colour: "#8C7A3F"
+    garrisons: [poi_bhzncc]
+    strength: 45
+    commander:
+      title: {zh: 检查组组长, en: Team Leader}
+      name: {zh: 埃卡·贝里泽, en: Eka Beridze}
+    motto: {zh: "先登记，再问话，最后才看证件", en: "Register first, ask second, look at papers last"}
+    equipment:
+      zh: 奥罗蒂边界检查站的一间登记室、两辆越野车、几台手持登记终端和一部与巡逻支队相连的无线电，检查员只配手枪。
+      en: A registration room at the Oroti border checkpoint, two off-road vehicles, a few hand-held registration terminals and a radio linked to the patrol squadron; the inspectors carry only pistols.
+    notes:
+      zh: "奥罗蒂边界检查组是海岸警卫队在陆上唯一的一支队伍，2038 年从南边过来的人越来越多时设立，防区就是共和国唯一的陆上边境县界岭县。它驻县境东南山坡上的奥罗蒂边界检查站，登记从南边来的人，把他们送到河谷边由难民厅管理的奥罗蒂接待村；铁丝网那边有人鸣枪或拦人时，检查组的命令和整个海岸警卫队一样：只记录，不靠近。逢年过节两边的亲戚走上界岭隔着铁丝网说话，检查组的人会站得远一点。它只有四十多人，一半是本地村子的子弟，组长[[per_hpe03e]]就是界岭县人。"
+      en: "The Oroti Border Inspection Team is the Coast Guard's only unit on land, set up in 2038 when more and more people were coming over from the south, and its zone is Boundary Ridge County, the republic's only land border county. It is based at the Oroti border checkpoint on the hillside in the south-east of the county, registers those who come from the south and takes them to the Oroti reception village by the river, run by the Refugee Office; when shots are fired or people stopped beyond the wire, its orders are those of the whole Coast Guard: record, do not close in. On feast days, when relatives on both sides climb the ridge to talk through the wire, the team stands further back. It has little more than forty people, half of them sons and daughters of the local villages, and its leader, [[per_hpe03e]], is from Boundary Ridge County herself."
 
   - id: mil_2p9rfm
     state: div_pz96n8

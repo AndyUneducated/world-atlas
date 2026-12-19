@@ -63,8 +63,8 @@ forces:
       zh: 三个摩托化步兵营、第 1 快速反应营、一个自行迫击炮营和一个工兵连，轮式装甲车约一百辆；快速反应营按演练可以坐贝安高速铁路二十分钟到达安博塔。
       en: Three motorised infantry battalions, the 1st Rapid Reaction Battalion, a self-propelled mortar battalion and an engineer company, with about 100 wheeled armoured vehicles; in drills the rapid reaction battalion reaches Ambota in twenty minutes on the Belova–Ambota high-speed railway.
     notes:
-      zh: "第 1 步兵旅是国防军唯一的地面作战旅，驻首都的贝洛瓦兵营，负责首都、内陆的安博塔和与安博维、梅纳瓦利、萨希利亚接壤的边界。旅属的第 1 快速反应营西岸战争期间在萨希利亚边境警戒过六年，营长是后来的国防军司令[[per_1jgtem]]。旅的口号来自一次演练：快速反应营全营坐贝安高速铁路的早班车，二十分钟后在安博塔站列队。旅里的志愿兵一半来自首都的码头区和难民营外的街区。"
-      en: "The 1st Infantry Brigade is the Defence Force's only ground combat brigade, based at Belova Barracks in the capital, and covers the capital, inland Ambota and the borders with Ambovy, Menavaly and Sahiliya. Its 1st Rapid Reaction Battalion spent six years guarding the Sahiliyan border during the West Coast War under a commander who later led the whole Defence Force, [[per_1jgtem]]. The motto comes from a drill in which the whole rapid reaction battalion boarded the early Belova–Ambota high-speed train and formed up at Ambota station twenty minutes later. Half the brigade's volunteers come from the capital's dock districts and the streets outside the refugee camps."
+      zh: "第 1 步兵旅是国防军唯一的地面作战旅，驻首都的贝洛瓦兵营，负责首都、内陆的安博塔和与安博维、梅纳瓦利、萨希利亚接壤的边界。旅属的第 1 快速反应营西岸战争期间在萨希利亚边境警戒过六年，营长是后来的国防军司令[[per_1jgtem]]。旅的口号来自一次演练：快速反应营全营坐贝安高速铁路的早班车，二十分钟后在安博塔站列队。旅里的志愿兵一半来自首都的码头区和难民营外的街区。如今[[mil_jebqy4]]守南面与梅纳瓦利接壤的安察哈梅纳县，[[mil_tbbctx]]守安博塔东南与安博维的冻结停火线和伊索卡边界。"
+      en: "The 1st Infantry Brigade is the Defence Force's only ground combat brigade, based at Belova Barracks in the capital, and covers the capital, inland Ambota and the borders with Ambovy, Menavaly and Sahiliya. Its 1st Rapid Reaction Battalion spent six years guarding the Sahiliyan border during the West Coast War under a commander who later led the whole Defence Force, [[per_1jgtem]]. The motto comes from a drill in which the whole rapid reaction battalion boarded the early Belova–Ambota high-speed train and formed up at Ambota station twenty minutes later. Half the brigade's volunteers come from the capital's dock districts and the streets outside the refugee camps. Today the [[mil_jebqy4]] holds Antsahamena County on the Menavaly border to the south, and the [[mil_tbbctx]] the frozen ceasefire line with Ambovy and the Isoka border south-east of Ambota."
 
   - id: mil_pr78zn
     state: div_4f0pgt
@@ -158,6 +158,8 @@ forces:
     aliases: {zh: [海湾巡逻支队], en: [Bay Patrol Squadron]}
     founded: "2018.03"
     hq: poi_m07shx
+    zone: [div_gw5ast]
+    colour: "#4F7FA0"
     garrisons: [poi_m07shx]
     strength: 900
     commander:
@@ -172,3 +174,53 @@ forces:
     notes:
       zh: "海湾巡逻支队驻贝洛瓦海岸巡逻基地，负责首都外的海湾、港口航道和每年十二月海湾节的帆船赛海面。海岸警卫队司令[[per_ysj232]]在这个支队当过航海官、艇长和支队长。每年共和国日，支队的巡逻艇排成一列从总统面前驶过；海湾节的晚上，烟花在头顶炸开时，支队的艇在帆船之间来回巡逻。"
       en: "The Bay Patrol Squadron is based at the Belova Coastal Patrol Base and covers the bay off the capital, the harbour channels and, each December, the race course of the Belova Bay Festival. The Commandant of the Coast Guard, [[per_ysj232]], served in it as navigating officer, skipper and squadron commander. Every Republic Day its patrol boats file past the President in line; on festival nights, with fireworks bursting overhead, its boats patrol between the yachts."
+
+  # M240: the brigade's two border battalions, each holding counties.
+  - id: mil_jebqy4
+    state: div_4f0pgt
+    parent: mil_958tbm
+    type: battalion
+    names: {zh: 贝洛瓦国防军第 1 快速反应营, en: "1st Rapid Reaction Battalion, Belova Defence Force"}
+    aliases: {zh: [第 1 快速反应营, 贝洛瓦快速反应营], en: [1st Rapid Reaction Battalion, Belova Rapid Reaction Battalion]}
+    founded: "2018.06"
+    hq: poi_hznx5n
+    zone: [div_4x37qy]
+    colour: "#8C6A3C"
+    garrisons: [poi_hznx5n]
+    strength: 820
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 沃阿汉吉·拉马罗松, en: Voahangy Ramaroson}
+    motto: {zh: "早班车上见", en: "See you on the early train"}
+    titles:
+      - {zh: "早班车营（因「二十分钟到安博塔」的演练得名）", en: "The Early Train Battalion (after the twenty-minutes-to-Ambota drill)"}
+    honours:
+      - {zh: "国防军服役奖章（集体嘉奖，2033，西岸战争期间在萨希利亚边境警戒六年）", en: "Defence Force Service Medal (unit citation, 2033, for six years on the Sahiliyan border in the West Coast War)"}
+    equipment:
+      zh: 三个快速反应连和一个侦察连，四十辆轮式装甲车，营属侦察无人机班，边界上的四个哨所和红树林边的一个接待站。
+      en: Three rapid reaction companies and a reconnaissance company, forty wheeled armoured vehicles, a battalion drone section, four border posts and a reception post at the edge of the mangroves.
+    notes:
+      zh: "第 1 快速反应营驻[[div_4x37qy]]的贝洛瓦兵营，守南面与梅纳瓦利和军政府控制的阿纳拉接壤的边界，同时是全旅的机动预备队。梅纳瓦利的反对派和逃避兵役的青年常从红树林和草原偷越过来，营里的巡逻队把他们带到县里的接待站登记，再交给内政部；军政府的巡逻队越界追人时，也由它出面拦下。西岸战争期间它在北面[[div_88qt9g]]的萨希利亚边境驻守了六年，营长就是后来的国防军司令[[per_1jgtem]]。「二十分钟到安博塔」的演练每季度搞一次，全营坐贝安高速铁路的早班车出发。"
+      en: "The 1st Rapid Reaction Battalion is based at Belova Barracks in [[div_4x37qy]] and holds the southern border with Menavaly and junta-held Anala, while serving as the whole brigade's mobile reserve. Menavalian dissidents and young men fleeing conscription often slip across through the mangroves and grassland; the battalion's patrols bring them to the county's reception post to be registered and handed to the Ministry of the Interior, and when the junta's patrols cross the line in pursuit it is the battalion that turns them back. In the West Coast War it guarded the Sahiliyan border in [[div_88qt9g]] to the north for six years, under a commander who later led the Defence Force, [[per_1jgtem]]. The twenty-minutes-to-Ambota drill is run once a quarter, the whole battalion setting off on the early Belova–Ambota train."
+
+  - id: mil_tbbctx
+    state: div_4f0pgt
+    parent: mil_958tbm
+    type: battalion
+    names: {zh: 贝洛瓦国防军第 2 摩托化步兵营, en: "2nd Motorised Infantry Battalion, Belova Defence Force"}
+    aliases: {zh: [第 2 摩托化步兵营, 安博塔摩托化步兵营], en: [Ambota Motorised Infantry Battalion]}
+    founded: "2018.09"
+    hq: div_jrg7ee
+    zone: [div_jrg7ee, div_hahdsb]
+    colour: "#C9A66B"
+    strength: 760
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 安德里·拉库图尼里纳, en: Andry Rakotonirina}
+    motto: {zh: "停火线上不打盹", en: "No dozing on the ceasefire line"}
+    equipment:
+      zh: 三个摩托化步兵连和一个迫击炮排，三十辆轮式装甲车，香草公路上的联合检查站，停火线上的六个沙袋哨位和伊索卡边界上的两个哨所。
+      en: Three motorised infantry companies and a mortar platoon, thirty wheeled armoured vehicles, the joint checkpoint on the Vanilla Road, six sandbagged posts on the ceasefire line and two posts on the Isoka border.
+    notes:
+      zh: "第 2 摩托化步兵营驻安博塔，守东南的两个边境县：[[div_jrg7ee]]是与安博维的冻结停火线，香草公路从这里出境；[[div_hahdsb]]的甘蔗田一直延伸到伊索卡人民战争解放区的边界。安博维走私战争中，贝洛瓦的缉毒行动从瓦瓦拉拉纳越境打击卡特尔的仓库和简易机场，这个营负责守住出发阵地；2040 年停火后它留在原地，和海关缉毒队在香草公路上合设检查站。停火线两侧的沙袋哨位相距不过几百米，双方的哨兵在收获季节会默契地让运香草的卡车先过。旅长[[per_dwbz0b]]在 2030 至 2036 年带过这个营。"
+      en: "The 2nd Motorised Infantry Battalion is based at Ambota and holds the two border counties to the south-east: [[div_jrg7ee]], on the frozen ceasefire line with Ambovy where the Vanilla Road crosses the border, and [[div_hahdsb]], whose cane fields run up to the border of the Isoka People's War Liberated Zone. In the Ambovy Smuggling War, when Belova's anti-narcotics operations struck across from Vavalalana at the cartels' warehouses and airstrips, this battalion held the jumping-off positions; after the ceasefire of 2040 it stayed put and now runs a joint checkpoint on the Vanilla Road with the customs narcotics squad. The sandbagged posts on either side of the line are only a few hundred metres apart, and at harvest time the sentries of both sides tacitly let the vanilla lorries through first. The brigade commander, [[per_dwbz0b]], led the battalion from 2030 to 2036."
