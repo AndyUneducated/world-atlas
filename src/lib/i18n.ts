@@ -244,6 +244,8 @@ const STRINGS = {
   zoneLand: { zh: "陆上防区", en: "Land defence zone" },
   zoneSea: { zh: "海上防区", en: "Naval defence zone" },
   zoneSecurity: { zh: "警备、宪兵、民兵防区", en: "Guard, gendarmerie or militia zone" },
+  rowAllOff: { zh: "点一下关闭这一行全部", en: "Turn this row off" },
+  rowRestore: { zh: "点一下恢复之前的设置", en: "Turn this row back on as it was" },
   // M242: the map menu as one list
   menuBorders: { zh: "边界与分区", en: "Borders and zones" },
   menuTransport: { zh: "交通", en: "Transport" },

@@ -8,6 +8,8 @@ import { useAtlas, useCursor, type DisplayToggles, type LayerToggles } from "../
 import { Switch } from "../Switch";
 
 const REPO_URL = "https://github.com/AndyUneducated/world-atlas";
+/** Which levels each row had on when its name switched it off (M245). */
+const ROW_MEMORY = "atlas.rowMemory.v1";
 
 type Chip = { key: keyof LayerToggles | `display.${keyof DisplayToggles}`; label: StringKey };
 type Row = { label: StringKey; sample: (m: MapTheme) => ReactNode; chips?: Chip[]; toggle?: keyof LayerToggles; hint?: StringKey };
@@ -185,6 +187,41 @@ export function MapPanel({ onDone }: { onDone: () => void }) {
       ))}
     </Segmented>
   );
+  /** A row's name switches the whole row (M245): any level on, all go off and the row remembers which were on; all
+   * off, the remembered ones come back (every level, if none were remembered). Kept across visits. */
+  const toggleRow = (key: string, list: Chip[]) => {
+    const onNow = list.filter((c) => isOn(c.key)).map((c) => c.key);
+    let memory: Record<string, string[]> = {};
+    try {
+      memory = JSON.parse(localStorage.getItem(ROW_MEMORY) ?? "{}");
+    } catch {
+      memory = {};
+    }
+    if (onNow.length) {
+      memory[key] = onNow;
+      for (const k of onNow) flip(k);
+    } else {
+      const back = (memory[key] ?? []).filter((k) => list.some((c) => c.key === k));
+      for (const c of list) if ((back.length ? back.includes(c.key) : true) && !isOn(c.key)) flip(c.key);
+    }
+    try {
+      localStorage.setItem(ROW_MEMORY, JSON.stringify(memory));
+    } catch {
+      /* private mode: the row still switches, it just forgets */
+    }
+  };
+  const rowName = (key: string, list: Chip[], on: boolean, label: string, sample?: ReactNode) => (
+    <button
+      onClick={() => toggleRow(key, list)}
+      aria-pressed={on}
+      aria-label={`${label}: ${t(on ? "rowAllOff" : "rowRestore", lang)}`}
+      title={t(on ? "rowAllOff" : "rowRestore", lang)}
+      className="mr-auto flex min-w-0 items-center gap-2 rounded-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-accent"
+    >
+      {sample}
+      <span className={clsx("text-[13px]", on ? "text-ink" : "text-muted")}>{label}</span>
+    </button>
+  );
   const run = (fn: () => void) => () => {
     fn();
     onDone();
@@ -218,10 +255,20 @@ export function MapPanel({ onDone }: { onDone: () => void }) {
             const on = row.toggle ? layers[row.toggle] : (row.chips ?? []).some((c) => isOn(c.key));
             return (
               <div key={row.label} className="flex min-h-9 flex-wrap items-center gap-x-2 gap-y-1 rounded-xl px-2 py-1 hover:bg-hover" title={row.hint ? t(row.hint, lang) : undefined}>
-                <svg viewBox="0 0 26 16" className={clsx("h-[18px] w-[30px] shrink-0 overflow-hidden rounded-[5px] ring-1 ring-line transition-opacity", on ? "opacity-100" : "opacity-45")} style={{ background: m.land }} aria-hidden>
-                  {row.sample(m)}
-                </svg>
-                <span className={clsx("mr-auto text-[13px]", on ? "text-ink" : "text-muted")}>{t(row.label, lang)}</span>
+                {(() => {
+                  const sample = (
+                    <svg viewBox="0 0 26 16" className={clsx("h-[18px] w-[30px] shrink-0 overflow-hidden rounded-[5px] ring-1 ring-line transition-opacity", on ? "opacity-100" : "opacity-45")} style={{ background: m.land }} aria-hidden>
+                      {row.sample(m)}
+                    </svg>
+                  );
+                  if (row.chips) return rowName(row.label, row.chips, on, t(row.label, lang), sample);
+                  return (
+                    <>
+                      {sample}
+                      <span className={clsx("mr-auto text-[13px]", on ? "text-ink" : "text-muted")}>{t(row.label, lang)}</span>
+                    </>
+                  );
+                })()}
                 {row.chips && chips(row.chips, t(row.label, lang))}
                 {row.toggle && (
                   <button onClick={() => toggleLayer(row.toggle!)} aria-pressed={layers[row.toggle]} aria-label={t(row.label, lang)} className="flex rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent">
@@ -236,7 +283,7 @@ export function MapPanel({ onDone }: { onDone: () => void }) {
       <section aria-label={t("onScreen", lang)}>
         <p className="px-2 pt-2 pb-1 text-[11.5px] font-semibold text-faint">{t("onScreen", lang)}</p>
         <div className="flex min-h-9 flex-wrap items-center gap-x-2 gap-y-1 px-2 py-1">
-          <span className="mr-auto text-[13px] text-muted">{t("menuShow", lang)}</span>
+          {rowName("display", DISPLAY_CHIPS, DISPLAY_CHIPS.some((c) => isOn(c.key)), t("menuShow", lang))}
           {chips(DISPLAY_CHIPS, t("onScreen", lang))}
         </div>
       </section>
