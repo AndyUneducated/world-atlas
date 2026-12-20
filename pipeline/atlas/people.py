@@ -152,6 +152,7 @@ WHEN = re.compile(rf"^({DATE})(?:–({DATE}|今))?$")
 TOKEN = re.compile(RULES["link"])
 LANG_PAIR = ("zh", "en")
 MILITARY = ("司令", "参谋长", "元帅", "将军", "指挥官", "总指挥", "卫队长", "统帅")
+HQ = re.compile(r"司令部|统帅部")
 
 
 def render(text: str, entities: dict, lang: str) -> str:
@@ -280,7 +281,9 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
         say(f"state {state} has no rules in world/people/honours.yaml")
     if card.get("titles") and not rules.get("cult") and not card.get("monarch"):
         say("titles (称号) only where the state has a cult of the leader, or for a monarch")
-    military = any(r["role"] == "commander" or any(w in ((r["title"] or {}).get("zh") or "") for w in MILITARY)
+    # a headquarters named in a title (司令部, 统帅部: a priest of the high command, a cleric's delegate to a command)
+    # does not make the post military
+    military = any(r["role"] == "commander" or any(w in HQ.sub("", (r["title"] or {}).get("zh") or "") for w in MILITARY)
                    for r in person_roles if r["role"] not in (None, "former"))
     if military and not card.get("rank"):
         say("a military role needs a rank")
