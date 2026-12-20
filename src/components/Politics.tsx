@@ -33,6 +33,7 @@ import { useAtlas } from "../store";
 import {
   GroupTitle,
   Paragraphs,
+  OwnerPath,
   Rows,
   Section,
   Sub,
@@ -1405,6 +1406,14 @@ export function PartySections({
         <Section>
           <Rows
             rows={[
+              ...(home
+                ? [
+                    [
+                      t("locatedIn", lang),
+                      <OwnerPath data={data} lang={lang} chain={[home.id, { label: t("pathParties", lang) }]} />,
+                    ] as [string, ReactNode],
+                  ]
+                : []),
               ...(entity.family
                 ? [
                     [

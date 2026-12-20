@@ -86,7 +86,6 @@ const SECTIONS: { title: StringKey; rows: Row[] }[] = [
         chips: [
           { key: "railways", label: "railways" },
           { key: "metro", label: "metro" },
-          { key: "skyways", label: "skyways" },
         ],
       },
     ],
@@ -108,6 +107,7 @@ const SECTIONS: { title: StringKey; rows: Row[] }[] = [
           { key: "terrain", label: "terrain" },
           { key: "landcover", label: "chipLand" },
           { key: "buildings", label: "chipBuildings" },
+          { key: "skyways", label: "skyways" },
         ],
       },
     ],

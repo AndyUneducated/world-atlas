@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import {
   createContext,
   useContext,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -11,8 +12,11 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import type { Entity, Lang } from "../lib/types";
+import { ChevronRight } from "lucide-react";
+import { shortName } from "../lib/i18n";
+import type { AtlasData, Entity, Lang } from "../lib/types";
 import { registerCardScroller, useAtlas } from "../store";
+import { Emblem, hasEmblem } from "./Emblem";
 import { LinkedText } from "./LinkedText";
 
 /** An opened-or-not part of a card, kept with the card so going back shows it as it was left. */
@@ -279,5 +283,133 @@ export function Paragraphs({ text, className }: { text: string; className: strin
           </p>
         ))}
     </div>
+  );
+}
+
+/** The nearest scrolling ancestor: the card on a desktop, the sheet on a phone. */
+function scrollerOf(el: HTMLElement | null) {
+  for (let p = el?.parentElement; p; p = p.parentElement)
+    if (/(auto|scroll)/.test(getComputedStyle(p).overflowY)) return p;
+  return null;
+}
+
+/** The height of the card's pinned bar, which group titles stick under. */
+const PINNED = 44;
+
+/** A group of a card; `show: false` leaves out a group whose sections would all be empty. */
+export type GroupDef = { key: string; title: string; body: ReactNode; show?: boolean };
+
+/** The card's groups under titles that stay pinned while their group scrolls past, with a row of jumps to each. */
+export function Groups({
+  groups: all,
+  accent,
+}: {
+  groups: GroupDef[];
+  accent: string;
+}) {
+  const groups = all.filter((g) => g.show !== false);
+  const refs = useRef<Record<string, HTMLDivElement | null>>({});
+  const [current, setCurrent] = useState(groups[0]?.key);
+  const keys = groups.map((g) => g.key).join(" ");
+  useEffect(() => {
+    const list = keys.split(" ");
+    const scroller = scrollerOf(refs.current[list[0]] ?? null);
+    if (!scroller) return;
+    const update = () => {
+      const top = scroller.getBoundingClientRect().top + PINNED + 8;
+      let at = list[0];
+      for (const k of list)
+        if ((refs.current[k]?.getBoundingClientRect().top ?? Infinity) <= top)
+          at = k;
+      setCurrent(at);
+    };
+    update();
+    scroller.addEventListener("scroll", update, { passive: true });
+    return () => scroller.removeEventListener("scroll", update);
+  }, [keys]);
+  const jump = (key: string) => {
+    const el = refs.current[key];
+    const scroller = scrollerOf(el ?? null);
+    if (!el || !scroller) return;
+    const top =
+      scroller.scrollTop +
+      el.getBoundingClientRect().top -
+      scroller.getBoundingClientRect().top -
+      PINNED +
+      1;
+    scroller.scrollTo({ top, behavior: "smooth" });
+  };
+  return (
+    <>
+      <nav
+        className="flex flex-wrap gap-1.5 px-5 pb-3"
+        aria-label={groups.map((g) => g.title).join(" · ")}
+      >
+        {groups.map((g) => (
+          <button
+            key={g.key}
+            onClick={() => jump(g.key)}
+            className={clsx(
+              "shrink-0 rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
+              current === g.key
+                ? "text-white"
+                : "border-line text-muted hover:bg-hover hover:text-ink",
+            )}
+            style={
+              current === g.key
+                ? { background: accent, borderColor: accent }
+                : undefined
+            }
+          >
+            {g.title}
+          </button>
+        ))}
+      </nav>
+      {groups.map((g) => (
+        <div
+          key={g.key}
+          ref={(el) => void (refs.current[g.key] = el)}
+          className="[&>section:first-of-type]:border-t-0"
+        >
+          <h3
+            className="sticky z-10 flex items-center gap-2 border-t border-line bg-panel-solid px-5 py-2 text-[12.5px] font-semibold text-ink"
+            style={{ top: PINNED }}
+          >
+            <span
+              className="h-3.5 w-1 rounded-full"
+              style={{ background: accent }}
+            />
+            {g.title}
+          </h3>
+          <GroupTitle.Provider value={g.title}>{g.body}</GroupTitle.Provider>
+        </div>
+      ))}
+    </>
+  );
+}
+
+
+/** Where a card's subject belongs (M246), as the "Part of" row of its basic facts: its state, then the kind of thing
+ * it is among the state's (plain words), then whatever stands above it (a force's parents); each entity opens its
+ * card. The same row a place's card shows as its chain of divisions. */
+export function OwnerPath({ data, lang, chain }: { data: AtlasData; lang: Lang; chain: (string | { label: string })[] }) {
+  const select = useAtlas((s) => s.select);
+  const steps = chain.map((c) => (typeof c === "string" ? data.entities[c] : c)).filter(Boolean) as (Entity | { label: string })[];
+  return (
+    <ol className="-mx-1.5 -my-1 flex flex-wrap items-center gap-y-0.5">
+      {steps.map((c, i) => (
+        <li key={i} className="flex items-center">
+          {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-faint" />}
+          {"label" in c ? (
+            <span className="px-1.5 py-1 text-[13px] text-muted">{c.label}</span>
+          ) : (
+            <button onClick={() => select(c.id)} className="flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-left text-[13px] text-ink hover:bg-hover">
+              {hasEmblem(c) && <Emblem entity={c} size={18} className="shrink-0" />}
+              {shortName(c, lang)}
+            </button>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }

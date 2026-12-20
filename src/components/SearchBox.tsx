@@ -70,14 +70,16 @@ type ExploreGroup =
   | "airports"
   | "military";
 /** M243: the explore list's six categories, each folding its groups, each group its subgroups. */
-type ExploreCategory = "places" | "politics" | "militaryAll" | "transport" | "nature" | "built";
+type ExploreCategory = "wondersAll" | "places" | "politics" | "militaryAll" | "transport" | "nature" | "built";
 const EXPLORE_CATEGORIES: { key: ExploreCategory; title: StringKey; groups: ExploreGroup[] }[] = [
+  // wonders are mountains, lines and places alike, so a category of their own, first
+  { key: "wondersAll", title: "wonders", groups: ["wonders"] },
   { key: "places", title: "exploreCatPlaces", groups: ["nations", "provinces", "cities", "districts"] },
   { key: "politics", title: "exploreCatPolitics", groups: ["blocs", "parties", "organizations", "people", "orders"] },
   { key: "militaryAll", title: "exploreCatMilitary", groups: ["forces", "military"] },
   { key: "transport", title: "exploreCatTransport", groups: ["roads", "transit", "stations", "ports", "airports"] },
   { key: "nature", title: "exploreCatNature", groups: [...NATURAL_GROUPS] },
-  { key: "built", title: "exploreCatBuilt", groups: ["wonders", "buildings"] },
+  { key: "built", title: "exploreBuildings", groups: ["buildings"] },
 ];
 /** Named places shown in groups of their own, so not again under buildings. */
 const OWN_GROUP_PLACES = new Set(["station", "airport", "port", "heliport"]);

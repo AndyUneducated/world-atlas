@@ -1,8 +1,7 @@
 import clsx from "clsx";
 import { motion } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import {
-  GroupTitle,
   NotApplicable,
   Paragraphs,
   Rows,
@@ -10,6 +9,8 @@ import {
   ShareBar,
   ShareRows,
   Sub,
+  Groups,
+  type GroupDef,
 } from "./CardParts";
 import { Emblem, hasEmblem } from "./Emblem";
 import {
@@ -82,108 +83,6 @@ const people = (n: number, lang: Lang) =>
   lang === "zh"
     ? `${formatPopulation(n, lang)}${t("peopleUnit", lang)}`
     : formatPopulation(n, lang);
-
-/** The nearest scrolling ancestor: the card on a desktop, the sheet on a phone. */
-function scrollerOf(el: HTMLElement | null) {
-  for (let p = el?.parentElement; p; p = p.parentElement)
-    if (/(auto|scroll)/.test(getComputedStyle(p).overflowY)) return p;
-  return null;
-}
-
-/** The height of the card's pinned bar, which group titles stick under. */
-const PINNED = 44;
-
-/** A group of a card; `show: false` leaves out a group whose sections would all be empty. */
-type GroupDef = { key: string; title: string; body: ReactNode; show?: boolean };
-
-/** The card's groups under titles that stay pinned while their group scrolls past, with a row of jumps to each. */
-function Groups({
-  groups: all,
-  accent,
-}: {
-  groups: GroupDef[];
-  accent: string;
-}) {
-  const groups = all.filter((g) => g.show !== false);
-  const refs = useRef<Record<string, HTMLDivElement | null>>({});
-  const [current, setCurrent] = useState(groups[0]?.key);
-  const keys = groups.map((g) => g.key).join(" ");
-  useEffect(() => {
-    const list = keys.split(" ");
-    const scroller = scrollerOf(refs.current[list[0]] ?? null);
-    if (!scroller) return;
-    const update = () => {
-      const top = scroller.getBoundingClientRect().top + PINNED + 8;
-      let at = list[0];
-      for (const k of list)
-        if ((refs.current[k]?.getBoundingClientRect().top ?? Infinity) <= top)
-          at = k;
-      setCurrent(at);
-    };
-    update();
-    scroller.addEventListener("scroll", update, { passive: true });
-    return () => scroller.removeEventListener("scroll", update);
-  }, [keys]);
-  const jump = (key: string) => {
-    const el = refs.current[key];
-    const scroller = scrollerOf(el ?? null);
-    if (!el || !scroller) return;
-    const top =
-      scroller.scrollTop +
-      el.getBoundingClientRect().top -
-      scroller.getBoundingClientRect().top -
-      PINNED +
-      1;
-    scroller.scrollTo({ top, behavior: "smooth" });
-  };
-  return (
-    <>
-      <nav
-        className="flex flex-wrap gap-1.5 px-5 pb-3"
-        aria-label={groups.map((g) => g.title).join(" · ")}
-      >
-        {groups.map((g) => (
-          <button
-            key={g.key}
-            onClick={() => jump(g.key)}
-            className={clsx(
-              "shrink-0 rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
-              current === g.key
-                ? "text-white"
-                : "border-line text-muted hover:bg-hover hover:text-ink",
-            )}
-            style={
-              current === g.key
-                ? { background: accent, borderColor: accent }
-                : undefined
-            }
-          >
-            {g.title}
-          </button>
-        ))}
-      </nav>
-      {groups.map((g) => (
-        <div
-          key={g.key}
-          ref={(el) => void (refs.current[g.key] = el)}
-          className="[&>section:first-of-type]:border-t-0"
-        >
-          <h3
-            className="sticky z-10 flex items-center gap-2 border-t border-line bg-panel-solid px-5 py-2 text-[12.5px] font-semibold text-ink"
-            style={{ top: PINNED }}
-          >
-            <span
-              className="h-3.5 w-1 rounded-full"
-              style={{ background: accent }}
-            />
-            {g.title}
-          </h3>
-          <GroupTitle.Provider value={g.title}>{g.body}</GroupTitle.Provider>
-        </div>
-      ))}
-    </>
-  );
-}
 
 /** A state as a small flag and its short name, opening its card. */
 function StateChip({

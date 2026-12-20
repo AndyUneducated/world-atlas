@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { animate, AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { NotApplicable, Paragraphs, Rows, ScrollArea, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
+import { NotApplicable, OwnerPath, Paragraphs, Rows, ScrollArea, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
 import { IndicatorRows, indicatorReference, type Reference } from "./Indicators";
 import { Emblem, Flag, hasEmblem } from "./Emblem";
 import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections, STANDING_KEYS } from "./Politics";
@@ -871,11 +871,11 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
       )}
 
       {entity.kind === "person" ? (
-        <PersonSections data={data} entity={entity} lang={lang} />
+        <PersonSections data={data} entity={entity} lang={lang} accent={accent} />
       ) : entity.kind === "order" ? (
-        <OrderSections data={data} entity={entity} lang={lang} />
+        <OrderSections data={data} entity={entity} lang={lang} accent={accent} />
       ) : entity.kind === "force" ? (
-        <ForceSections data={data} entity={entity} lang={lang} />
+        <ForceSections data={data} entity={entity} lang={lang} accent={accent} />
       ) : isGroupedCard(entity) ? (
         <CardGroups
           data={data}
@@ -1139,9 +1139,13 @@ function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: 
       </button>
     ) : null;
   };
+  // M246: the state it belongs to, as on every other card; "based in" stays where that is a city or province
+  const based = entity.based ? data.entities[entity.based] : undefined;
+  const state = based?.subtype === "country" ? based : based?.ancestors?.map((a) => data.entities[a]).find((a) => a?.subtype === "country");
   const rows: [string, ReactNode][] = [
+    ...(state ? [[t("locatedIn", lang), <OwnerPath data={data} lang={lang} chain={[state.id, { label: t("pathOrgs", lang) }]} />] as [string, ReactNode]] : []),
     ...(entity.head ? [[entity.head.title[lang], <PersonName name={entity.head.name} lang={lang} />] as [string, ReactNode]] : []),
-    ...(entity.based ? [[t("orgBased", lang), link(entity.based)] as [string, ReactNode]] : []),
+    ...(entity.based && entity.based !== state?.id ? [[t("orgBased", lang), link(entity.based)] as [string, ReactNode]] : []),
     ...(entity.hq ? [[t("orgHq", lang), link(entity.hq)] as [string, ReactNode]] : []),
     ...(entity.founded ? [[t("orgFounded", lang), String(entity.founded)] as [string, ReactNode]] : []),
     ...(entity.parties?.length ? [[t("orgParties", lang), <span className="flex flex-wrap gap-x-2">{entity.parties.map(link)}</span>] as [string, ReactNode]] : []),
