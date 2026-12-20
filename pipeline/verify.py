@@ -929,6 +929,13 @@ def check_yaml_nulls() -> dict[str, list[str]]:
     return {"no text cut short by a comma": bad}
 
 
+def check_name_pools() -> dict[str, list[str]]:
+    """The name pools (M254, world/names/pools/; rules in docs/names.md): well formed, one Chinese spelling per name,
+    Ranovan names spelled by pipeline/atlas/translit.py, no woman's characters in a man's transcribed name."""
+    from atlas.pools import errors
+    return {"name pools": errors()}
+
+
 def check_flags(ents: dict) -> dict[str, list[str]]:
     """No two drawn flags alike (M151): the same layout, division and charge with every colour within 60 (RGB
     distance) of the other's, in order. A unit's capital keeps the unit's design with an emblem of its own."""
@@ -1248,7 +1255,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents), lambda: check_footholds(ents), lambda: check_links(ents)):
+                  check_yaml_nulls, check_name_pools, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents), lambda: check_footholds(ents), lambda: check_links(ents)):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))
