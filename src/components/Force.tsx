@@ -235,3 +235,15 @@ export function ForceList({ data, ids, title, lang }: { data: AtlasData; ids: st
     </Section>
   );
 }
+
+/** The forces whose defence zone covers a division (M247): those naming it, the city or province above it, or, for a
+ * city, one of its districts; outermost commands first. */
+export function zoneForces(data: AtlasData, entity: Entity): string[] {
+  if (entity.kind !== "division" || entity.subtype === "country") return [];
+  const mine = new Set([entity.id, ...(entity.ancestors ?? [])]);
+  const below = new Set(entity.children ?? []);
+  return Object.values(data.entities)
+    .filter((f) => f.kind === "force" && f.state && mine.has(f.state) && (f.force?.zone ?? []).some((d) => mine.has(d) || below.has(d)))
+    .sort((a, b) => (a.force?.level ?? 0) - (b.force?.level ?? 0))
+    .map((f) => f.id);
+}

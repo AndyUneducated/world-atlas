@@ -157,6 +157,8 @@ export interface Entity {
   force?: ForceFacts;
   /** A place's garrisons (M229): the forces that list it. */
   garrisons?: string[];
+  /** M247: the district or county a place stands in, where its city has them. */
+  ward?: string;
   children?: string[];
   /** A city's id; for China and the United States, whose cities are not on the map, the capital's names. */
   capital?: string | Localized | null;

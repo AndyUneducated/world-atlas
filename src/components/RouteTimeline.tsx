@@ -119,7 +119,9 @@ export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity:
                 <span className="relative grid size-[26px] shrink-0 place-items-center">
                   {g.city && hasEmblem(g.city) ? <Emblem entity={g.city} size={24} /> : <span className="size-3 rounded-full" style={{ background: color }} />}
                 </span>
-                <span className="min-w-0 flex-1 break-words text-[13.5px] leading-snug font-semibold text-ink">{g.city ? displayName(g.city, lang) : t("route_water", lang)}</span>
+                <span className="min-w-0 flex-1 break-words text-[13.5px] leading-snug font-semibold text-ink">
+                  {g.city ? <CardName entity={g.city} lang={lang} /> : t("route_water", lang)}
+                </span>
                 <span className="text-[12px] font-medium text-muted tabular-nums">
                   {formatNumber(g.km, lang, 1)} <span className="text-faint">km</span>
                 </span>
@@ -144,7 +146,7 @@ export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity:
                         style={{ borderColor: color, background: active === key ? color : "var(--ui-panel-solid)" }}
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block break-words text-[13px] leading-snug text-ink">{district ? displayName(district, lang) : t("route_water", lang)}</span>
+                        <span className="block break-words text-[13px] leading-snug text-ink">{district ? <CardName entity={district} lang={lang} /> : t("route_water", lang)}</span>
                         <span className="block font-mono text-[10.5px] text-faint">
                           {chainage(seg.from_km)} – {chainage(end)}
                           {seg.lanes && entity.road && seg.lanes > entity.road.lanes[0] && (
@@ -166,5 +168,29 @@ export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity:
         })}
       </ol>
     </section>
+  );
+}
+
+/** A city's or district's name on the timeline (M247): the row moves the map to that stretch; the name opens the card. */
+function CardName({ entity, lang }: { entity: Entity; lang: Lang }) {
+  const select = useAtlas((s) => s.select);
+  return (
+    <span
+      role="link"
+      tabIndex={0}
+      title={t("openCard", lang)}
+      onClick={(ev) => {
+        ev.stopPropagation();
+        select(entity.id);
+      }}
+      onKeyDown={(ev) => {
+        if (ev.key !== "Enter") return;
+        ev.stopPropagation();
+        select(entity.id);
+      }}
+      className="cursor-pointer underline decoration-dotted decoration-transparent underline-offset-2 hover:decoration-current"
+    >
+      {displayName(entity, lang)}
+    </span>
   );
 }

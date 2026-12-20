@@ -2,6 +2,7 @@ import clsx from "clsx";
 import { motion } from "motion/react";
 import { type ReactNode } from "react";
 import {
+  EntityLink,
   NotApplicable,
   Paragraphs,
   Rows,
@@ -1348,9 +1349,11 @@ function internationalGroups(
       ? [
           [
             t("orgHq", lang),
-            data.entities[entity.hq]
-              ? shortName(data.entities[entity.hq], lang)
-              : "",
+            data.entities[entity.hq] ? (
+              <EntityLink data={data} id={entity.hq} lang={lang} />
+            ) : (
+              ""
+            ),
           ] as [string, ReactNode],
         ]
       : []),

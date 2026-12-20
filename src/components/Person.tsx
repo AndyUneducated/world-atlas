@@ -3,7 +3,7 @@ import { BASE_URL } from "../lib/data";
 import { displayName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
-import { Groups, OwnerPath, Rows, Section, type GroupDef } from "./CardParts";
+import { EntityLink, Groups, OwnerPath, Rows, Section, type GroupDef } from "./CardParts";
 import { Lightbox } from "./Lightbox";
 import { NOW } from "../lib/people";
 import { LinkedText } from "./LinkedText";
@@ -88,6 +88,8 @@ export function PersonSections({ data, entity, lang, accent }: { data: AtlasData
   const born = f.born;
   const died = f.died;
   const age = born ? (died ? Number(died.date.slice(0, 4)) : NOW) - Number(born.date.slice(0, 4)) : null;
+  // M247: the bodies their roles are in (a force, a party, an organisation, a city), other than the state itself
+  const serves = [...new Set((entity.roles ?? []).map((r) => r.at).filter((id): id is string => !!id && id !== entity.state && !!data.entities[id]))];
   const basic: [string, ReactNode][] = [
     ...(born ? [[t("personBorn", lang), <>{ymd(born.date, lang)}{born.place ? (lang === "zh" ? "，" : ", ") : ""}{place(born.place)}</>] as [string, ReactNode]] : []),
     ...(died
@@ -102,6 +104,9 @@ export function PersonSections({ data, entity, lang, accent }: { data: AtlasData
     ...(f.religion ? [[t("personReligion", lang), linked(f.religion)] as [string, ReactNode]] : []),
     ...(f.rank ? [[t("personRank", lang), linked(f.rank)] as [string, ReactNode]] : []),
     ...(f.clergy ? [[t("personClergy", lang), linked(f.clergy)] as [string, ReactNode]] : []),
+    ...(serves.length
+      ? [[t("personServes", lang), <span className="flex flex-wrap gap-x-2.5 gap-y-0.5">{serves.map((id) => <EntityLink key={id} data={data} id={id} lang={lang} />)}</span>] as [string, ReactNode]]
+      : []),
     ...(entity.state && data.entities[entity.state]
       ? [[t("locatedIn", lang), <OwnerPath data={data} lang={lang} chain={[entity.state, { label: t("pathPeople", lang) }]} />] as [string, ReactNode]]
       : []),

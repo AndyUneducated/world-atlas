@@ -32,7 +32,7 @@ import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, Pa
 import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
 import { Lightbox } from "./Lightbox";
 import { PersonName, PersonSections, Portrait } from "./Person";
-import { ForceList, ForceSections } from "./Force";
+import { ForceList, ForceSections, zoneForces } from "./Force";
 import { OrderImage, OrderSections } from "./Order";
 import { RouteTimeline } from "./RouteTimeline";
 import { RelationsSection, relationSummary } from "./Relations";
@@ -893,7 +893,12 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
             children: <ChildList data={data} entity={entity} lang={lang} />,
             backed: <BackedSection data={data} entity={entity} lang={lang} />,
             flag: <FlagSection entity={entity} lang={lang} />,
-            lineage: <Lineage data={data} entity={entity} lang={lang} />,
+            lineage: (
+              <>
+                <Lineage data={data} entity={entity} lang={lang} />
+                <ForceList data={data} ids={zoneForces(data, entity)} title={t("divisionZones", lang)} lang={lang} />
+              </>
+            ),
             codes: codeSection,
             parties: <PartiesSection data={data} entity={entity} lang={lang} />,
             party: (part) => <PartySections data={data} entity={entity} lang={lang} part={part} />,

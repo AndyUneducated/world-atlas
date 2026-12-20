@@ -28,7 +28,8 @@ export const holdsNoLand = (e: Entity) => !!e.uncontrolled?.includes("area");
  * one's ancestor here. */
 export function lineage(data: AtlasData, e: Entity): Entity[] {
   const chain = (e.ancestors ?? []).map((id) => data.entities[id]).filter((a) => a && !holdsNoLand(a)).reverse();
-  return [...chain, e];
+  const ward = e.ward ? data.entities[e.ward] : undefined;  // M247: a place's district or county, after its city
+  return [...chain, ...(ward ? [ward] : []), e];
 }
 
 /** China and the United States, from the registry rather than drawn on the map. */

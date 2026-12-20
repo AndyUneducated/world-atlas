@@ -1165,6 +1165,38 @@ def check_footholds(ents: dict) -> dict[str, list[str]]:
     return {"no division holds a foothold on another's land (M237)": bad}
 
 
+def check_links(ents: dict) -> dict[str, list[str]]:
+    """M247: nothing a card shows is a dead end where a card exists. A person's name in any card's data (an office, a
+    party's leadership, a force's command) carries that person's id when someone of that name in that state has a
+    card, so the site links it; and every place in a city with wards names the ward it stands in."""
+    carded: dict[tuple[str, str], str] = {}
+    for e in ents.values():
+        if e.get("kind") == "person":
+            carded[(e.get("state", ""), e["names"]["zh"])] = e["id"]
+    bad = []
+
+    def walk(o, key, eid, state):
+        if isinstance(o, dict):
+            if key == "name" and isinstance(o.get("zh"), str) and "id" not in o and (state, o["zh"]) in carded:
+                bad.append(f"{eid}: {o['zh']} has a card ({carded[(state, o['zh'])]}) but is shown without a link")
+            for k, v in o.items():
+                walk(v, k, eid, state)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, key, eid, state)
+
+    for eid, e in ents.items():
+        if e.get("kind") == "person":
+            continue
+        state = e.get("state") or next((a for a in [eid, *(e.get("ancestors") or [])] if ents.get(a, {}).get("subtype") == "country"), "")
+        walk(e, "", eid, state)
+    warded = {e["parent"] for i, e in ents.items() if i in WARD_FILES_IDS}
+    bad += [f"{e['id']} {e['names']['zh']}: stands in a city with wards but names none"
+            for e in ents.values() if e.get("kind") == "place" and e.get("center") and not e.get("ward")
+            and any(a in warded for a in e.get("ancestors") or [])]
+    return {"no dead ends where a card exists (M247)": bad}
+
+
 def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
     """The search box's explore list reaches everything it is meant to (M177), by the rules SearchBox follows: every
     state sits under China, the United States or an island of states (an island region's bounds hold its centre);
@@ -1211,7 +1243,7 @@ def main():
     for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents), lambda: check_stations(ents),
                   lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
                   lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents), lambda: check_footholds(ents)):
+                  check_yaml_nulls, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents), lambda: check_footholds(ents), lambda: check_links(ents)):
         results.update(check())
     for what, bad in results.items():
         print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))

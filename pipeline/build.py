@@ -137,6 +137,7 @@ def refresh_text(world: World) -> None:
         warn(msg)
     for msg in military.rank_errors(entities):
         warn(msg)
+    log(f"{place_wards(world, entities)} places placed in their wards")
     write_entities(entities)
     log(f"{military.write_zones(entities, OUT)} defence zones")
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
@@ -145,6 +146,32 @@ def refresh_text(world: World) -> None:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     log("card text, economy and elections refreshed in entities.json")
     log("done")
+
+
+def place_wards(world: World, entities: dict) -> int:
+    """M247: each place in a state's city with wards (M238) names the ward it stands in (`ward`), from the ward shapes
+    in divisions.geojson, so its card's chain of divisions reaches its district or county. Returns how many."""
+    from shapely.geometry import Point, shape  # noqa: PLC0415
+    src = OUT / "divisions.geojson"
+    wards: dict[str, list] = {}
+    if src.exists():
+        for f in json.loads(src.read_text(encoding="utf-8"))["features"]:
+            did = (f.get("properties") or {}).get("id")
+            if did and world.is_ward(did) and f.get("geometry"):
+                wards.setdefault(world.divisions[did]["parent"], []).append((did, shape(f["geometry"])))
+    n = 0
+    for e in entities.values():
+        if e.get("kind") != "place":
+            continue
+        e.pop("ward", None)
+        at = next((a for a in e.get("ancestors") or [] if a in wards), None)
+        if not at or not e.get("center"):
+            continue
+        pt = Point(e["center"])
+        hit = next((did for did, g in wards[at] if g.contains(pt)), None) or min(wards[at], key=lambda w: w[1].distance(pt))[0]
+        e["ward"] = hit
+        n += 1
+    return n
 
 
 # keys the post-merge steps (economy, politics) write onto entities; --text clears them before running those again
@@ -287,6 +314,7 @@ def main():
         write_geojson(f"{name}.geojson", feats)
     with open(OUT / "graph.json", "w", encoding="utf-8") as f:
         json.dump(graph, f, separators=(",", ":"))
+    log(f"{place_wards(world, entities)} places placed in their wards")
     write_entities(entities)
     log(f"{military.write_zones(entities, OUT)} defence zones")
     manifest = {

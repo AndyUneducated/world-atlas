@@ -1982,7 +1982,12 @@ function LeadershipSection({
               )}
             </span>
             <span className="leading-snug text-ink">
-              {r.names.map((n) => n[lang]).join(lang === "zh" ? "、" : ", ")}
+              {r.names.map((n, i) => (
+                <span key={i}>
+                  {i > 0 && (lang === "zh" ? "、" : ", ")}
+                  <PersonName name={n} lang={lang} />
+                </span>
+              ))}
             </span>
           </li>
         ))}

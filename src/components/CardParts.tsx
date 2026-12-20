@@ -413,3 +413,15 @@ export function OwnerPath({ data, lang, chain }: { data: AtlasData; lang: Lang; 
     </ol>
   );
 }
+
+/** An entity's short name as a link to its card (M247). */
+export function EntityLink({ data, id, lang }: { data: AtlasData; id: string; lang: Lang }) {
+  const select = useAtlas((s) => s.select);
+  const e = data.entities[id];
+  if (!e) return null;
+  return (
+    <button onClick={() => select(id)} className="text-left underline decoration-dotted underline-offset-2 hover:text-accent">
+      {shortName(e, lang)}
+    </button>
+  );
+}
