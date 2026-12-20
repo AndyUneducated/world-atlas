@@ -142,7 +142,7 @@ def build_profile(namer: Namer, rng: np.random.Generator, state: str, sex: str =
         lang = rule.get("lang") or lang
     if not lang:
         lang = _choice(rng, st.get("langs") or {"zh": 1})
-    form = rule.get("form") or st.get("form") or {"zh": "chinese", "ja": "japanese", "art-x-kasiri": "patronymic", "pli": "monastic"}.get(lang, "plain")
+    form = rule.get("form") or (st.get("form") if lang == "pli" else None) or {"zh": "chinese", "ja": "japanese", "art-x-kasiri": "patronymic", "pli": "monastic"}.get(lang, "plain")
     tags = list((st.get("tags") or {}).get(lang, [])) + list(rule.get("tags") or [])
     for pat, add in ((prof_all.get("tags_by") or {}).get(lang) or {}).items():
         if ethnicity and re.search(pat, ethnicity):
