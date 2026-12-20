@@ -28,7 +28,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
 REGISTRY = ROOT / "world" / "people" / "registry.yaml"
-VILLA_FILE = "democratic-people-s-republic-3.yaml"  # never opened (standing rule)
+VILLA_FILE = "democratic-people-s-republic-3.yaml"  # never read by anyone; apply only swaps names in it, silently
 CJK = r"\u3400-\u9fff"
 
 
@@ -37,8 +37,10 @@ def villa_ids() -> set[str]:
     return set(p.read_text().split()) if p.exists() else set()
 
 
-def world_files() -> list[Path]:
-    return [p for p in sorted((ROOT / "world").rglob("*.yaml")) if p.name != VILLA_FILE and p != REGISTRY]
+def world_files(villa: bool = False) -> list[Path]:
+    """The world's data files but the registry; the villa card file only when asked (its names are replaced
+    mechanically and nothing of its text is ever printed or reported: user 2026-12-21)."""
+    return [p for p in sorted((ROOT / "world").rglob("*.yaml")) if (villa or p.name != VILLA_FILE) and p != REGISTRY]
 
 
 def parts(zh: str, en: str) -> tuple[str | None, str | None, str | None, str | None]:
@@ -53,6 +55,23 @@ def parts(zh: str, en: str) -> tuple[str | None, str | None, str | None, str | N
 def scalar(s: str) -> str:
     """A registry value written so that YAML reads it back unchanged in a flow mapping."""
     return s if re.fullmatch(r"[^\s,\[\]{}:#'\"&*!|>%@`][^,\[\]{}:#\"]*", s) and s.strip() == s else '"' + s.replace('"', '\\"') + '"'
+
+
+def local_spelling(en: str, lang: str) -> str:
+    """A name in its own language's spelling: Vanian in its Latin orthography (Ognyanich → Ognjanić, Tsvetko →
+    Cvetko, Shuster → Šuster); a monk's dharma name without the English 'Venerable'; others as in English."""
+    en = en.removeprefix("Venerable ")
+    if lang != "art-x-vanian":
+        return en
+    def word(w: str) -> str:
+        for a, b in (("shch", "šč"), ("Shch", "Šč"), ("dzh", "dž"), ("Dzh", "Dž")):
+            w = w.replace(a, b)
+        w = re.sub(r"ich$", "ić", w)
+        for a, b in (("ch", "č"), ("Ch", "Č"), ("sh", "š"), ("Sh", "Š"), ("zh", "ž"), ("Zh", "Ž"), ("ts", "c"), ("Ts", "C"),
+                     ("kh", "h"), ("Kh", "H"), ("y", "j"), ("Y", "J")):
+            w = w.replace(a, b)
+        return w
+    return " ".join(word(w) for w in en.split())
 
 
 def card_ranges(text: str) -> dict[str, tuple[int, int]]:
@@ -137,8 +156,28 @@ def apply(renames: list[dict], dry: bool = False) -> dict:
             return s
         return en_alt.sub(f, text)
 
-    for path in world_files():
+    def zh_sub_quiet(text: str) -> str:
+        def f(m):
+            s = m.group(0)
+            if s not in old_zh_names or zh_map[s] == s:
+                return s
+            a, b = text[m.start() - 1:m.start()], text[m.end():m.end() + 1]
+            fam = s.split("·")[-1] if "·" in s else ""
+            if a == "·" or b == "·" or (fam and b and re.match(f"[{CJK}]", b) and (fam + b) in fam_prefixes):
+                return s
+            return zh_map[s]
+        return zh_alt.sub(f, text)
+
+    def en_sub_quiet(text: str) -> str:
+        return en_alt.sub(lambda m: en_map[m.group(0)] if m.group(0) in old_en_names else m.group(0), text)
+
+    for path in world_files(villa=True):
         text = path.read_text(encoding="utf-8")
+        if path.name == VILLA_FILE:  # full names only, nothing reported
+            out = en_sub_quiet(zh_sub_quiet(text))
+            if out != text:
+                changed_files[path] = out
+            continue
         if not (any(o[0] in text or o[1] in text for o in old.values()) or any(f"[[{pid}]]" in text for pid in new)):
             continue
         rel = str(path.relative_to(ROOT))
@@ -191,6 +230,23 @@ def apply(renames: list[dict], dry: bool = False) -> dict:
     for pid in new:
         report["people"][pid] = {"old": old[pid], "new": new[pid], "mentions": count[pid]}
     report["files"] = len(changed_files)
+    # a renamed card holder's local spelling (local: {language: …}) follows the new name; Vanian is written in its own
+    # Latin orthography (ić, č, š, ž, c, j), as half the cards already did
+    for path in list(changed_files) + [p for p in world_files() if "/people/cards/" in str(p) and p not in changed_files]:
+        text = changed_files.get(path) or path.read_text(encoding="utf-8")
+        ranges = card_ranges(text)
+        if not set(ranges) & set(new):
+            continue
+        lines = text.split("\n")
+        for pid in set(ranges) & set(new):
+            a, b = ranges[pid]
+            for j in range(a, b):
+                m = re.match(r'^(\s*local: \{)([\w-]+)(: )"?(.*?)"?(\}\s*)$', lines[j])
+                if m:
+                    lines[j] = f'{m.group(1)}{m.group(2)}{m.group(3)}"{local_spelling(new[pid][1], m.group(2))}"{m.group(5)}'
+        out = "\n".join(lines)
+        if out != text:
+            changed_files[path] = out
     if not dry:
         REGISTRY.write_text(out_reg, encoding="utf-8")
         for path, out in changed_files.items():
@@ -294,13 +350,14 @@ def main() -> None:
     pc = sub.add_parser("plan-cards")
     pc.add_argument("out")
     pc.add_argument("--count", action="store_true", help="only count who would be kept and renamed")
+    pc.add_argument("--all", action="store_true", help="rename every card holder but one-word and regnal names and their kin")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     if args.cmd == "plan-drawn":
         plan_drawn(Path(args.out))
         return
     if args.cmd == "plan-cards":
-        plan_cards(Path(args.out), args.count)
+        plan_cards(Path(args.out), args.count, args.all)
         return
     renames = yaml.safe_load(open(args.file, encoding="utf-8"))
     rep = apply([{k: r[k] for k in ("id", "zh", "en")} for r in renames], dry=args.dry)
@@ -312,9 +369,6 @@ def main() -> None:
         yaml.safe_dump(rep, open(args.report, "w", encoding="utf-8"), allow_unicode=True, sort_keys=False, width=200)
 
 
-if __name__ == "__main__":
-    main()
-
 
 # ---- planning new names for card holders (M257)
 
@@ -324,7 +378,7 @@ KIN = re.compile(r"父亲|母亲|儿子|女儿|哥哥|弟弟|姐姐|妹妹|兄|�
                  r"father|mother|son|daughter|brother|sister|husband|wife|cousin|nephew|niece|uncle|aunt|grand", re.I)
 
 
-def plan_cards(out: Path, report_only: bool = False) -> None:
+def plan_cards(out: Path, report_only: bool = False, rename_all: bool = False) -> None:
     import glob
     import json
     from atlas.common import OUT
@@ -365,6 +419,13 @@ def plan_cards(out: Path, report_only: bool = False) -> None:
             keep[pid] = "a single or regnal name"
         elif re.search(r"[一二三四五六七八九十]世|\b[IVX]+\b", p["zh"] + " " + p["en"]):
             keep[pid] = "a regnal number"
+        elif c.get("state") in ("country:US", "div_x2z14w") and not re.fullmatch(
+                r"(欧洲裔|非洲裔|拉丁裔|墨西哥裔)?美国人", (c.get("ethnicity") or {}).get("zh") or "美国人"):
+            keep[pid] = "an American of a particular heritage, named for it"  # the pools have no Igbo, Samoan, Greek … names
+    regnal_bases = {re.sub(r"[一二三四五六七八九十]+世$", "", by_id[x]["zh"]) for x in keep if keep[x] == "a regnal number"}
+    for pid in cards:
+        if by_id[pid]["zh"] in regnal_bases:
+            keep.setdefault(pid, "a regnal number")  # the founder of a dynasty whose heirs carry his name with a number
     # kin: a card linking another card holder of the same family name, on a line with a kinship word; kin are
     # renamed together and keep one family name between them
     kin_of: dict[str, str] = {pid: pid for pid in cards}
@@ -375,6 +436,8 @@ def plan_cards(out: Path, report_only: bool = False) -> None:
         return x
     for pid, c in cards.items():
         fam = _family(by_id[pid])
+        if by_id[pid]["zh"].startswith("尊者"):  # 尊者 is a monk's title, not a family name
+            continue
         for line in card_text[pid].split("\","):
             if not KIN.search(line):
                 continue
@@ -405,8 +468,10 @@ def plan_cards(out: Path, report_only: bool = False) -> None:
         seen_f[(k, f)] += 1
         if pid in keep:
             continue
-        reason = None
-        if k == "trans" and (en[0] in old_given or en[-1] in old_family):
+        reason = "everyone renamed from the new pools (user 2026-12-21)" if rename_all else None
+        if reason:
+            pass
+        elif k == "trans" and (en[0] in old_given or en[-1] in old_family):
             reason = "old Ranovan or Kasiri pool name"
         elif k == "zh" and gcount[(k, g)] >= 3 and seen_g[(k, g)] > 1:
             reason = f"given name {g} used {gcount[(k, g)]} times"
@@ -443,6 +508,10 @@ def plan_cards(out: Path, report_only: bool = False) -> None:
         rel = (c.get("religion") or {}).get("zh") or ""
         state = c.get("state") or ""
         prof = build_profile(namer, rng, state, c.get("sex", "u"), born, eth, rel, where=state)
+        if p["zh"].startswith("尊者"):  # a monk or nun keeps a dharma name
+            prof.lang, prof.form, prof.layer, prof.family_layer, prof.tags = "pli", "monastic", None, None, []
+        elif prof.form == "single":  # a card holder keeps a family name (aliases are for people with no card)
+            prof.form, prof.layer = "plain", None
         bodies = [r.get("at", "") for r in (ents.get(pid) or {}).get("roles") or []]
         got = None
         g_root = root(pid)
@@ -467,3 +536,7 @@ def plan_cards(out: Path, report_only: bool = False) -> None:
                     "why": f"{state} {prof.lang} {c.get('sex')} {born} {eth} {rel} {prof.layer or ''} {prof.family_layer or ''}".strip()})
     yaml.safe_dump(res, open(out, "w", encoding="utf-8"), allow_unicode=True, sort_keys=False, width=220)
     print(len(res), "renames planned →", out)
+
+
+if __name__ == "__main__":
+    main()

@@ -149,6 +149,10 @@ def build_profile(namer: Namer, rng: np.random.Generator, state: str, sex: str =
             tags += add
     p = Profile(state=state, lang=lang, sex=sex, born=born, tags=tags, form=form,
                 layer=rule.get("given_layer"), family_layer=rule.get("family_layer"), avoid_tags=list(st.get("avoid_tags") or []))
+    if religion and re.search(r"新教|天主教|基督|东正|教会", religion):
+        p.avoid_tags.append("islamic")  # a Christian Kasiri or Haydari takes no Islamic name
+    elif religion and re.search(r"伊斯兰|穆斯林", religion) and lang == "art-x-ranova":
+        p.avoid_tags += ["catholic", "protestant"]
     if lang == "zh" and (st.get("zh_heng") and not ethnicity or rule.get("family_layer") == "heng"):
         p.layer, p.family_layer, p.tags = "heng", "heng", p.tags + ["heng"]
     elif lang == "zh" and st.get("diaspora") and (rule.get("diaspora") or ethnicity is None):
@@ -184,6 +188,8 @@ def build_profile(namer: Namer, rng: np.random.Generator, state: str, sex: str =
                 continue
             if "religion" in row and not (religion and re.search(row["religion"], religion)):
                 continue
+            if "religion" not in row and religion is not None and row.get("any_religion") is not True:
+                continue  # a row with no religion is for people whose religion is not known (no card)
             if rng.random() < row["share"]:
                 p.layer = row["layer"]
                 break
