@@ -1079,7 +1079,7 @@ def check_plates(world: World, ents: dict) -> dict[str, list[str]]:
 
 
 PEOPLE_COMPLETE = True  # everyone in scope has a card (M215, M219)
-STAFF_COMPLETE = False  # M248–M250: forces' key posts (staff role) get their cards state by state; on in M252
+STAFF_COMPLETE = True  # M248–M252: every force's key posts (staff role) have their cards
 
 
 def check_people(world: World, ents: dict) -> dict[str, list[str]]:

@@ -128,7 +128,8 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   shown with their place outside their own card. Parties carry organs, departments, the offices
   their people hold and the party international they belong to.
 - **People.** Leaders, former leaders, heirs, ministers, judges, speakers, state officers, provincial
-  governors, mayors, party leaders and their seconds (总书记, 秘书长) and the heads of organisations have person cards (`world/people/cards/`),
+  governors, mayors, party leaders and their seconds (总书记, 秘书长), the heads of organisations, and the commanders and
+  key posts of every armed force have person cards (`world/people/cards/`),
   all with the same parts in the same order: born, posts held now, career from birth, party, life and
   honours; rank, clerical rank and titles only where they apply. Card text links a place, party or
   organisation as `[[id]]`; every full name of a person with a card is a link wherever any card's text names them
@@ -151,7 +152,10 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   orders by state in order of precedence.
 - **Armed forces.** Each state's forces are in `world/military/<state>.yaml`, down to commands, districts, theatres
   and fleets (level 2): the forces its card lists at the top, their services below, and their regional commands. A
-  force names its commander (whose person card the build requires, with a rank from the state's ladder), its motto,
+  force names its commander and its other key posts (`offices`: deputies, chiefs of staff, commissars, chaplains,
+  senior enlisted advisers …, by the state's own system; M248), each of whom must have a person card, with a rank
+  from the state's ladder where they hold one (enlisted grades, civilians, clerics, honorary and former ranks
+  excepted); a portrait of an officer wears the uniform of the force they serve in. It also names its motto,
   honorary titles, collective honours (tied to the order cards like a person's), equipment, uniform (which dresses
   its commander's portrait) and, for districts and fleets, a defence zone: a list of the state's divisions that the
   build joins into one area in `public/data/zones.geojson`, drawn by the "defence zones" layer. A zone may be whole
