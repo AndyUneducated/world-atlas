@@ -1,0 +1,251 @@
+# Naming profiles (M255; rules in docs/names.md 第二、五节): how a person's name follows from who they are.
+#
+# ethnicities: matched in order against a person card's ethnicity (zh, a regular expression); the first match gives the
+#   language, how the name is put together (form), wanted tags and the layers the given and family names come from.
+#   Extra rows under `tags_by` add tags when their pattern also matches (高原 → highland …).
+# states: for each state, the languages of people with no card (shares), the tags its people's names lean to in each
+#   language, the layers some of them take (by share, birth years, sex or religion), and its overseas-Chinese dialects.
+# forms: plain (given·family), chinese (family+given), japanese, patronymic (given·father's given), double (two
+#   surnames), monastic (尊者+dharma name), single (one name).
+
+ethnicities:
+  - {match: "衡人|拉诺瓦裔衡人", lang: zh, form: chinese, given_layer: heng, family_layer: heng, tags: [heng]}
+  - {match: "日裔美国人|日本", lang: ja, form: japanese, tags: [modern]}
+  - {match: "壮族", lang: zh, form: chinese, given_layer: zhuang}
+  - {match: "蒙古族", lang: zh, form: chinese, given_layer: mongol}
+  - {match: "藏族", lang: zh, form: chinese, given_layer: tibetan}
+  - {match: "维吾尔族", lang: zh, form: chinese, given_layer: uyghur}
+  - {match: "回族", lang: zh, form: chinese, given_layer: hui}
+  - {match: "土家族", lang: zh, form: chinese, given_layer: tujia}
+  - {match: "华裔美国人", lang: en, tags: [asian_american]}
+  - {match: "汉族|满族|朝鲜族|彝族|苗族|畲族|白族|黎族|哈萨克族|瑶族|土族", lang: zh, form: chinese}
+  - {match: "华裔|华人", lang: zh, form: chinese, diaspora: true}
+  - {match: "哈伊达尔|改宗伊斯兰", lang: art-x-vanian, given_layer: haydar, family_layer: haydar}
+  - {match: "阿尔沙韦提|托尔卡|塔拉什岛民", lang: art-x-arshaveti}
+  - {match: "瓦尼亚|卡斯特里亚|塞韦尔纳|特里瓦莱|卡尔米拉|米罗港", lang: art-x-vanian}
+  - {match: "卡西里|阿拉伯人|哈德拉|阿曼后裔|设拉子|印度裔萨希利亚", lang: art-x-kasiri, form: patronymic}
+  - {match: "维京", lang: art-x-viking}
+  - {match: "巴克汉姆|巴克姆", lang: art-x-buckham}
+  - {match: "塔夫鲁纳克", lang: art-x-tavrunaq}
+  - {match: "伊武兰", lang: art-x-ivuran}
+  - {match: "拉丁裔|墨西哥裔|波多黎各|西班牙裔|特哈诺", lang: es}
+  - {match: "波兰人$", lang: foreign, tags: [polish]}
+  - {match: "保加利亚人", lang: foreign, tags: [bulgarian]}
+  - {match: "哥伦比亚人", lang: foreign, tags: [colombian]}
+  - {match: "菲律宾人", lang: foreign, tags: [filipino]}
+  - {match: "南非", lang: foreign, tags: [south_african]}
+  - {match: "美国人|美洲原住民|夏威夷|查莫罗|纳瓦霍|卡津|克里奥尔", lang: en}
+  - {match: "", lang: art-x-ranova}          # 拉诺瓦人, 梅纳瓦利人, 安博维人 … and anyone else on Ranova
+
+tags_by:  # language → pattern → tags added
+  art-x-ranova:
+    "高原|定居者后裔": [highland]
+    "金日山": [highland, sun]
+    "西海岸|西南": [west]
+    "南部|南方": [south]
+    "东海岸": [east]
+    "伊纳拉|群岛|岛民": [isles]
+    "伊索卡": [mountain]
+    "断崖山区": [mountain]
+  en:
+    "非洲裔|加勒比|海地|佛得角|加纳|尼日利亚": [african_american]
+    "爱尔兰": [irish]
+    "意大利": [italian]
+    "波兰|乌克兰|俄罗斯|斯洛伐克|匈牙利": [eastern_european]
+    "犹太": [jewish]
+    "德裔|荷兰": [german]
+    "挪威|瑞典": [scandinavian]
+    "希腊": [greek]
+    "黎巴嫩|伊朗|亚美尼亚": [middle_eastern]
+    "韩裔|越南|菲律宾|印度|孟加拉|赫蒙": [asian_american]
+    "原住民|纳瓦霍|尤罗克|特林吉特|夏威夷|萨摩亚|查莫罗": [native]
+    "卡津|法裔|克里奥尔": [french]
+    "苏格兰|阿巴拉契亚|欧洲裔": [anglo]
+    "阿巴拉契亚|得克萨斯": [south]
+  art-x-kasiri:
+    "沿海|盐工|牧民": [coast]
+    "设拉子|波斯": [persian]
+
+# A layer row: layer (given-name layer) or family_layer, the share of people who take it, and optionally the birth
+# years (born), the person's sex, and a pattern their card's religion must match. Rows are tried in order; the first
+# whose share comes up applies.
+states:
+  div_mj41d0:  # 安博哈拉基督教联邦
+    langs: {art-x-ranova: 84, art-x-kasiri: 8, zh: 8}
+    tags: {art-x-ranova: [highland, inland, ambohara]}
+    layers:
+      - {layer: christian_catholic, share: 0.7, religion: "天主教"}
+      - {layer: christian_protestant, share: 0.6, religion: "新教"}
+      - {layer: christian_catholic, share: 0.3}
+      - {layer: christian_protestant, share: 0.1}
+    diaspora: [cantonese, hakka]
+  div_r9whm0:  # 阿瓦拉齐社会主义共和国
+    langs: {art-x-ranova: 94, zh: 6}
+    tags: {art-x-ranova: [highland, east, avaratsy]}
+    layers:
+      - {layer: soviet, share: 0.35, born: [1972, 2000]}
+      - {layer: revolution, share: 0.15, born: [1975, 2010]}
+    diaspora: [hakka]
+  div_s07wh5:  # 马索沃利民主主义人民共和国
+    langs: {art-x-ranova: 96, zh: 4}
+    tags: {art-x-ranova: [east, masovoly]}
+    avoid_tags: [noble]           # the old nobility's surnames are banned (docs/names.md)
+    layers:
+      - {layer: revolution, share: 0.55, born: [1988, 2050]}
+      - {layer: revolution, share: 0.2, born: [1970, 1987]}
+    diaspora: [hakka]
+  div_rbcxzz:  # 大齐马罗沃帝国
+    langs: {art-x-ranova: 97, zh: 3}
+    tags: {art-x-ranova: [highland, south, archaic, tsimarovo]}
+    layers:
+      - {layer: purist, share: 0.8, born: [2018, 2050]}
+      - {layer: purist, share: 0.2, born: [1990, 2017]}
+  div_hm0zqz:  # 卡波拉新秩序自由领
+    langs: {art-x-ranova: 97, zh: 3}
+    tags: {art-x-ranova: [south, west]}
+  div_dmf47n:  # 梅纳瓦利国家拯救共和国
+    langs: {art-x-ranova: 97, zh: 3}
+    tags: {art-x-ranova: [west]}
+  div_t5zph6:  # 萨希利亚伊斯兰共和国
+    langs: {art-x-kasiri: 78, art-x-ranova: 16, zh: 6}
+    tags: {art-x-kasiri: [coast, islamic], art-x-ranova: [west]}
+    diaspora: [hokkien]
+  div_5b4193:  # 贾巴利亚伊斯兰酋长国
+    langs: {art-x-kasiri: 82, art-x-ranova: 18}
+    tags: {art-x-kasiri: [inland, islamic], art-x-ranova: [west]}
+  div_ht80hm:  # 阿拉齐纳原住民邦联
+    langs: {art-x-ranova: 96, zh: 4}
+    tags: {art-x-ranova: [south, highland, herder, alatsina]}
+    clans: [clan_ranotsy, clan_itrasoa, clan_valoha, clan_antsiva, clan_fariva, clan_andohy, clan_ambato, clan_antalo, clan_mangasy]
+    clan_given_share: 0.4
+  div_0cazhp:  # 伊瓦洛自由公社联合会
+    langs: {art-x-ranova: 96, zh: 4}
+    tags: {art-x-ranova: [east, urban]}
+    diaspora: [hakka]
+  div_1tan4g:  # 齐阿拉野化邦
+    langs: {art-x-ranova: 100}
+    tags: {art-x-ranova: [south]}
+  div_nyhhhg:  # 最神圣的黎明千年国
+    langs: {art-x-ranova: 97, zh: 3}
+    tags: {art-x-ranova: [highland, east]}
+    layers:
+      - {layer: dawn, share: 0.75}
+  div_sh6pkn:  # 安博维共和国
+    langs: {art-x-ranova: 97, zh: 3}
+    tags: {art-x-ranova: [inland, west]}
+  div_9w60j4:  # 伊索卡人民战争解放区
+    langs: {art-x-ranova: 100}
+    tags: {art-x-ranova: [mountain, isoka]}
+    alias_share: 0.7              # guerrillas go by noms de guerre (layer alias), written as a single name
+  div_gd73a5:  # 洛哈瓦托王国
+    langs: {art-x-ranova: 97, zh: 3}
+    tags: {art-x-ranova: [east, lohavato]}
+    nobility: lohavato
+  div_4f0pgt:  # 贝洛瓦共和国
+    langs: {art-x-ranova: 74, art-x-kasiri: 12, zh: 14}
+    tags: {art-x-ranova: [west, urban]}
+    diaspora: [hakka, cantonese]
+  div_38z2mg:  # 努西拉苏丹国
+    langs: {art-x-kasiri: 78, art-x-ranova: 16, zh: 6}
+    tags: {art-x-kasiri: [coast, island, islamic], art-x-ranova: [isles]}
+    diaspora: [hokkien]
+  div_78xf6t:  # 米拉卡王国
+    langs: {art-x-ranova: 97, zh: 3}
+    tags: {art-x-ranova: [isles, miraka]}
+    nobility: miraka
+    layers:
+      - {layer: christian_protestant, share: 0.6, religion: "新教"}
+      - {layer: christian_protestant, share: 0.35}
+  div_gempde:  # 萨拉卡公国
+    langs: {art-x-ranova: 60, art-x-kasiri: 18, zh: 22}
+    tags: {art-x-ranova: [isles, merchant, saraka]}
+    nobility: saraka
+    diaspora: [teochew, hokkien]
+  div_3zzzry:  # 卡托拉特许领
+    langs: {art-x-ranova: 50, art-x-kasiri: 18, zh: 12, foreign: 20}
+    tags: {art-x-ranova: [isles], art-x-kasiri: [coast]}
+    diaspora: [cantonese]
+  div_hxyyfe:  # 瓦罗纳商业共和国
+    langs: {art-x-ranova: 62, art-x-kasiri: 18, zh: 20}
+    tags: {art-x-ranova: [isles, merchant, varona, urban]}
+    merchant_share: 0.25          # shipping and banking houses (family layer merchant)
+    diaspora: [hokkien]
+  div_gebca7:  # 萨马伊自由邦
+    langs: {art-x-ranova: 72, art-x-kasiri: 25, zh: 3}
+    tags: {art-x-ranova: [isles]}
+  div_3w5wwh:  # 马哈维洛自由港
+    langs: {art-x-ranova: 64, art-x-kasiri: 20, zh: 16}
+    tags: {art-x-ranova: [isles, merchant, mahavelo, urban]}
+    merchant_share: 0.25
+    diaspora: [cantonese]
+  div_4nnakk:  # 伊纳拉群岛邦
+    langs: {art-x-ranova: 96, zh: 4}
+    tags: {art-x-ranova: [isles, fisher]}
+  div_7t7xz6:  # 安巴罗国际托管地
+    langs: {art-x-ranova: 78, art-x-kasiri: 20, zh: 2}
+    tags: {art-x-ranova: [isles]}
+  div_c28art:  # 圣山修道院与坦德罗骑士团
+    langs: {art-x-ranova: 97, zh: 3}
+    tags: {art-x-ranova: [isles, mountain, holy_mount]}
+    layers:
+      - {layer: monastic, share: 1.0, sex: m, religion: "修士|修道"}
+      - {layer: christian_catholic, share: 0.7}
+  div_st5cb2:  # 大衡王朝
+    langs: {zh: 75, art-x-ranova: 25}
+    zh_heng: true                 # its Chinese are 衡人 (heng layers)
+    tags: {art-x-ranova: [west, south]}
+  div_q7nhd9:  # 民族军团国
+    langs: {art-x-ranova: 97, zh: 3}
+    tags: {art-x-ranova: [west, south, archaic, legionary]}
+    layers:
+      - {layer: purist, share: 0.7, born: [2018, 2050]}
+  div_zw79v9:  # 转轮无边法王国
+    langs: {pli: 100}             # every officeholder is a monk or nun
+    form: monastic
+    tags: {art-x-ranova: [mountain, highland]}
+  div_zybzvt:  # 太阳神国度
+    langs: {art-x-ranova: 100}
+    tags: {art-x-ranova: [highland, sun]}
+    village_share: 0.6            # commoners: given name + village name (layers sun_village)
+  div_p735rv:  # 拉诺瓦联合共和国（流亡）
+    langs: {art-x-ranova: 80, art-x-kasiri: 10, zh: 10}
+    tags: {art-x-ranova: [urban]}
+  country:CN:
+    langs: {zh: 100}
+  country:US:
+    langs: {en: 82, es: 18}
+  div_x2z14w:  # 加利福尼亚自治州
+    langs: {en: 62, es: 30, zh: 8}
+    tags: {en: [west]}
+  div_fbfqv9:  # 北维京岛领地
+    langs: {zh: 52, art-x-viking: 30, art-x-buckham: 18}
+  div_raat4g:  # 维京群岛领地
+    langs: {zh: 42, art-x-viking: 50, art-x-buckham: 8}
+  div_nwm019:  # 长夏群岛领地
+    langs: {zh: 40, art-x-ivuran: 60}
+  div_hpmerr:  # 北冰洋领地
+    langs: {zh: 40, art-x-tavrunaq: 60}
+  div_mxk885:  # 瓦尼亚联邦共和国
+    langs: {art-x-vanian: 86, art-x-arshaveti: 11, zh: 3}
+    tags: {art-x-vanian: [vania]}
+  div_srn7wv:  # 卡斯特里亚共和国
+    langs: {art-x-vanian: 91, art-x-arshaveti: 8, zh: 1}
+    tags: {art-x-vanian: [kastria]}
+  div_a78y7e:  # 塞韦尔纳共和国
+    langs: {art-x-vanian: 98, art-x-arshaveti: 2}
+    tags: {art-x-vanian: [severna]}
+  div_wnxb26:  # 特里瓦莱共和国
+    langs: {art-x-vanian: 55, art-x-arshaveti: 45}
+    tags: {art-x-vanian: [trivale]}
+  div_b0atcb:  # 卡尔米拉城邦
+    langs: {art-x-vanian: 86, art-x-arshaveti: 6, zh: 8}
+    tags: {art-x-vanian: [kalmira, trade]}
+  div_j4b86b:  # 米罗港共管市
+    langs: {art-x-vanian: 88, art-x-arshaveti: 5, zh: 7}
+    tags: {art-x-vanian: [miroport]}
+  div_pz96n8:  # 塔拉什共和国
+    langs: {art-x-arshaveti: 90, art-x-vanian: 10}
+    tags: {art-x-arshaveti: [isle, hearth]}
+  div_4z3k75:  # 哈伊达尔谷省（瓦尼亚）
+    langs: {art-x-vanian: 100}
+    haydar: true

@@ -933,7 +933,9 @@ def check_name_pools() -> dict[str, list[str]]:
     """The name pools (M254, world/names/pools/; rules in docs/names.md): well formed, one Chinese spelling per name,
     Ranovan names spelled by pipeline/atlas/translit.py, no woman's characters in a man's transcribed name."""
     from atlas.pools import errors
-    return {"name pools": errors()}
+    from atlas.naming import Namer, profile_errors
+    states = {e["state"] for e in load("entities.json").values() if e.get("kind") == "person" and e.get("state")}
+    return {"name pools": errors(), "naming profiles": profile_errors(Namer(), states)}
 
 
 def check_flags(ents: dict) -> dict[str, list[str]]:

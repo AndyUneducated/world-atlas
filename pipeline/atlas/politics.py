@@ -428,6 +428,15 @@ class _People:
             family_used.add(_family(name))
             if avoid is not None:
                 avoid.add(_given(name))
+        if key not in self.memo and (name := self._from_profiles(key, where)):
+            self.unregistered.append(key)
+            parts = key.split(":")
+            given_used, family_used = self._group(":".join(parts[1:3]) if parts[1:2] == ["country"] else parts[1] if len(parts) > 1 else key)
+            self.memo[key] = name
+            given_used.add(_given(name))
+            family_used.add(_family(name))
+            if avoid is not None:
+                avoid.add(_given(name))
         if key not in self.memo:
             self.unregistered.append(key)
             pools = self.pools | self.local.get(where, {})
@@ -448,6 +457,56 @@ class _People:
             if avoid is not None:
                 avoid.add(_given(name))
         return self.memo[key]
+
+    def _profile_state(self, key: str, where: str) -> str | None:
+        """The state whose naming profile (world/names/profiles.yaml) names a newly drawn person: the territory the
+        draw is for or the key's body, or the nearest of their ancestors that has a profile."""
+        states = (self._namer().profiles.get("states") or {}) if self._namer() else {}
+        parts = key.split(":")
+        for eid in (where, ":".join(parts[1:3]), *parts[1:3]):
+            e = self.entities.get(eid) or {}
+            if eid in states:
+                return eid
+            for a in reversed(e.get("ancestors") or []):
+                if a in states:
+                    return a
+            if (h := e.get("home") or e.get("hq")) and h in states:
+                return h
+        return None
+
+    def _namer(self):
+        """The M255 namer, loaded the first time a person not in the registry is drawn."""
+        if not hasattr(self, "_namer_obj"):
+            try:
+                from .naming import Namer
+                self._namer_obj = Namer()
+            except (OSError, KeyError, ValueError):
+                self._namer_obj = None
+        return self._namer_obj
+
+    def _from_profiles(self, key: str, where: str) -> dict | None:
+        """M255: a person not yet in the registry is named from the new pools by their state's profile, with a sex
+        and a birth year drawn for them (an officeholder born 1958–2002), avoiding the given and family names already
+        used in their body (M132). None if no profile applies; then the old pools draw as before."""
+        if key in self.registered or not (state := self._profile_state(key, where)):
+            return None
+        from .naming import build_profile
+        parts = key.split(":")
+        given_used, family_used = self._group(":".join(parts[1:3]) if parts[1:2] == ["country"] else parts[1] if len(parts) > 1 else key)
+        namer = self._namer()
+        for i in range(AVOID_TRIES):
+            rng = _rng(f"profile:{key}" if i == 0 else f"profile:{key}~{i}")
+            sex, born = ("f" if rng.random() < 0.4 else "m"), int(rng.integers(1958, 2003))
+            prof = build_profile(namer, rng, state, sex, born, where=where)
+            try:
+                got = namer.name(prof, rng, self.taken)
+            except ValueError:
+                continue
+            name = {"zh": got["zh"], "en": got["en"]}
+            if (_given(name) not in given_used and _family(name) not in family_used) or i == AVOID_TRIES - 1:
+                self.taken.add(name["en"])
+                return name
+        return None
 
     def leader(self, p: dict, tid: str) -> dict:
         """The party's leader in a territory: its leader at home, where it is strongest; elsewhere the head
