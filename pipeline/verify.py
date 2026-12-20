@@ -1079,6 +1079,7 @@ def check_plates(world: World, ents: dict) -> dict[str, list[str]]:
 
 
 PEOPLE_COMPLETE = True  # everyone in scope has a card (M215, M219)
+STAFF_COMPLETE = False  # M248–M250: forces' key posts (staff role) get their cards state by state; on in M252
 
 
 def check_people(world: World, ents: dict) -> dict[str, list[str]]:
@@ -1093,6 +1094,10 @@ def check_people(world: World, ents: dict) -> dict[str, list[str]]:
     out = {"person registry (M203)": people.registry_errors(world.people, ents),
            "person cards (M204)": cards + [f"{m}: card not built (not registered, or the build is older than the card)" for m in missing]}
     gaps = people.coverage(world, ents)
+    if not STAFF_COMPLETE:  # a force's key-post holders still being written state by state: they wait
+        by_en = {p["en"]: p["id"] for p in world.people}
+        staff_only = {by_en[en] for en, r in rs.items() if en in by_en and {x["role"] for x in r if x["role"]} == {"staff"}}
+        gaps = [g for g in gaps if g.split()[0] not in staff_only]
     print(f"     person cards: {len(world.person_cards)} written, {len(gaps)} in scope still to write")
     if PEOPLE_COMPLETE:
         out["everyone in scope has a person card (M215)"] = gaps

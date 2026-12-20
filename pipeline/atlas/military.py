@@ -21,6 +21,8 @@ MAX_ZONE_LEVEL = 3
 SEA_TYPES = {"fleet", "flotilla", "coast_guard"}
 SECURITY_TYPES = {"guard", "gendarmerie", "militia", "border", "peacekeeping"}
 ECHELON = {"army": "XXXX", "corps": "XXX", "division": "XX", "brigade": "X", "regiment": "III", "battalion": "II"}
+HONORARY = re.compile(r"（(?:荣誉|名誉)军衔）|（原衔）")
+ENLISTED = re.compile(r"军士|士官|准尉|Sergeant|Petty Officer|Warrant Officer|Sergeant Major|Master Chief")
 NAVY = re.compile(r"海军|Navy|Naval|舰队|Fleet|水师")
 ID = re.compile(r"^mil_[0-9a-hjkmnp-tv-z]{6}$")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -308,13 +310,19 @@ def rank_errors(entities: dict) -> list[str]:
             ladders.setdefault(e["state"], []).extend(r["zh"] for r in e["force"].get("ranks") or [])
     out = []
     for p in entities.values():
-        if p.get("kind") != "person" or not any(r.get("role") == "commander" for r in p.get("roles") or []):
+        if p.get("kind") != "person" or not any(r.get("role") in ("commander", "staff") for r in p.get("roles") or []):
             continue
         for r in p["roles"]:
-            if r.get("role") != "commander":
+            if r.get("role") not in ("commander", "staff"):
                 continue
             st = entities[r["at"]]["state"]
             rank = ((p.get("person") or {}).get("rank") or {}).get("zh", "")
+            if r["role"] == "staff" and not rank:  # M248: a civilian on a force's staff (a minister, a chaplain) has none
+                continue
+            if r["role"] == "staff" and ENLISTED.search(rank + " " + ((p.get("person") or {}).get("rank") or {}).get("en", "")):
+                continue  # a senior enlisted adviser's grade: the ladders list the officers
+            if r["role"] == "staff" and HONORARY.search(rank):
+                continue  # an honorary or former rank (a sultan's, a retired officer's) is not the force's ladder
             if not ladders.get(st):
                 out.append(f"{p['id']} {p['names']['zh']}: {entities[st]['names']['zh']} has no rank ladder (ranks: on its armed forces)")
             elif not any(x in rank for x in ladders[st]):

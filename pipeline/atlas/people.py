@@ -90,6 +90,7 @@ CARD_ROLES = [
     (r"^council\.head$", "unit_head"),  # a province's governor; a city's council head is its mayor (M219)
     (r"^leader$", "party_leader"), (r"^second$", "party_second"), (r"^head$", "org_head"),
     (r"^force\.commander$", "commander"),  # M229: the commander of a state's armed forces, a service or a command
+    (r"^force\.offices\[\]$", "staff"),  # M248: a force's other key posts (deputy, chief of staff, commissar …)
 ]
 ROLE_ORDER = RULES["role_order"]
 
@@ -110,9 +111,9 @@ def roles(entities: dict) -> dict[str, list[dict]]:
             role = None
         if role in ("party_leader", "party_second") and e.get("kind") != "party" or role == "org_head" and e.get("kind") not in ("organization", "bloc"):
             role = None
-        if role == "commander" and e.get("kind") != "force":
+        if role in ("commander", "staff") and e.get("kind") != "force":
             role = None
-        if role not in (None, "party_leader", "party_second", "org_head", "commander") and e.get("kind") != "division":
+        if role not in (None, "party_leader", "party_second", "org_head", "commander", "staff") and e.get("kind") != "division":
             role = None
         if re.search(r"·.+(和|与).+·", n["zh"]):  # two co-chairs under one name: no card for a pair
             role = None

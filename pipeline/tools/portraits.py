@@ -42,9 +42,10 @@ def key(pid: str, takes: dict[str, int]) -> str:
 
 
 def uniform(roles: list[dict], ents: dict) -> str | None:
-    """M229: the uniform of the force a commander leads, or of the nearest force above it that gives one."""
+    """M229: the uniform of the force a commander leads, or of the nearest force above it that gives one; M248: the
+    same for the force's other officers, where their card gives them a rank (a civilian on the staff wears none)."""
     for r in roles:
-        f = ents.get(r["at"]) if r.get("role") == "commander" else None
+        f = ents.get(r["at"]) if r.get("role") in ("commander", "staff") else None
         while f and f.get("kind") == "force":
             if (u := (f["force"].get("uniform") or {}).get("prompt")):
                 return u
