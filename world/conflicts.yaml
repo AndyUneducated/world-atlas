@@ -1,0 +1,545 @@
+# Wars and conflicts (M268): one card per conflict that a state's card lists among its wars (nation.wars), tied to
+# them by name. Each gives its sides (states, forces, commanders), status and years, the ground fought over, its cause,
+# outcome, ceasefire terms, casualties and refugees, an overview, and the prompt for its oil painting
+# (pipeline/tools/paintings.py). Rules in docs/military.md («冲突名片»).
+conflicts:
+  - id: cfl_j7k475
+    names: {zh: 大分裂, en: The Great Sundering}
+    aliases: {en: [The Sundering]}
+    status: frozen
+    start: "2017"
+    end: "2017.11"
+    places: [div_qnzksj, div_89czvj, div_cq4dgt, div_gt2h78, div_tjwyxx, div_56wn6n, div_pr4aer]
+    sides:
+      - names: {zh: 联合共和国中央政府, en: The central government of the United Republic}
+        role: {zh: 维护联合共和国的统一和宪法, en: To hold the island together under the United Republic's constitution}
+        states: [div_p735rv]
+        commanders: [per_eca7za, per_3qd710]
+      - names: {zh: 各地起事的政权与武装, en: The breakaway regions and armed movements}
+        role: {zh: 在各地夺取权力，另立国家, en: To take power where they stood and found states of their own}
+        commanders: [per_07rwa2, per_8xjnvw, per_rx8gne]
+    cause:
+      zh: "联合共和国末年，经济危机、地方分离运动和意识形态对立同时加剧，一些地方已经出现饥荒和零星的战乱。2017 年，中央政府对各地的控制迅速瓦解：北方的共产党领导工人赤卫队接管了[[div_89czvj]]港和[[div_cq4dgt]]的矿山，东北各省的劳动党组织由[[per_8xjnvw]]编成游击队，高原各省的新教和天主教会联合地方士绅召开制宪会议，东海岸的码头工人、渔民和纺织工人占领工厂和港口、成立工人议会。各地的驻军纷纷倒向新的政权，东南群岛的议员则与中央政府谈判以条约分离。"
+      en: "In the United Republic's last years economic crisis, regional separatism and ideological division all deepened at once, and famine and scattered fighting had already broken out in places. In 2017 the central government's hold on the regions fell apart: in the north the Communist Party led the workers' Red Guards to take the port of [[div_89czvj]] and the mines of [[div_cq4dgt]]; in the north-east [[per_8xjnvw]] formed the Workers' Party organisations into guerrilla bands; in the highland provinces the Protestant and Catholic churches called a constituent assembly with the local gentry; and on the east coast dockers, fishermen and textile workers occupied the factories and the port and set up workers' councils. Garrisons went over to the new authorities one after another, while the members for the south-eastern islands negotiated a treaty of separation with the central government."
+    result:
+      zh: "2017 年 11 月，基督教联邦接管首都[[div_qnzksj]]，最后一任总统[[per_eca7za]]率最后一届内阁和部分议员撤到[[div_56wn6n]]，联合共和国从此不再控制任何领土。东南群岛和萨拉卡依据条约和平分离，本岛先后形成三十个国家和武装控制区，各国在 2017–2018 年间立国。流亡政府 2018 年召集临时国民议会，安巴罗托管地成立后迁入[[div_pr4aer]]，至今在法律上主张全岛主权，主张以联邦方式和平统一，只有少数国家承认它。大分裂从未以任何协议了结。"
+      en: "In November 2017 the Christian Federation took over the capital, [[div_qnzksj]], and the last president, [[per_eca7za]], withdrew to [[div_56wn6n]] with the last cabinet and some members of parliament; from then on the United Republic held no territory at all. The south-eastern islands and Saraka left peacefully under treaty, the main island broke into thirty states and armed zones in turn, and the states were founded in 2017 and 2018. The government in exile called a Provisional National Assembly in 2018 and moved to [[div_pr4aer]] once the trust territory was set up; it still claims the whole island in law and argues for peaceful reunification as a federation, but few states recognise it. The Sundering has never been closed by any agreement."
+    casualties:
+      zh: "大分裂中的死亡人数从来没有统计：纸币作废，银行系统和纸质档案失灵，许多地方的档案被焚。夺权时的战斗多发生在工人赤卫队、游击队和倒戈的驻军之间，伤亡分散在各地；更大的损失来自道路中断、货币作废和随之而来的饥荒，内陆的金日山靠修复梯田、沿古道背运粮食才熬了过来。安巴罗等地拒绝投降的驻军，又把战事拖进了此后几年。"
+      en: "No one ever counted the dead of the Sundering: the currency became worthless, the banks and the paper records failed and in many places the archives were burned. The fighting for power was mostly between workers' Red Guards, guerrillas and garrisons that had changed sides, and its casualties were scattered across the island; the heavier toll came from the cut roads, the worthless money and the famine that followed, which the inland Golden Sun Mountains survived only by repairing their terraces and carrying grain along the old mountain paths. Garrisons that refused to surrender, as at Ambaro, carried the fighting on into the years that followed."
+    refugees:
+      zh: "战乱和饥荒把本岛各地的难民送到[[div_56wn6n]]，各宗教的领袖开始每月在旧海关楼里碰头，一起安排救济；数万名千禧年派信徒变卖家产迁到东海岸，在马扎瓦建起圣城。联合共和国的官员、议员和一部分外交部人员随政府撤到萨马伊，不少人此后移居海外。流亡政府至今为难民和海外侨民签发身份与旅行证件。"
+      en: "War and famine sent refugees from all over the main island to [[div_56wn6n]], where the leaders of the different faiths began meeting every month in the old customs house to organise relief together; tens of thousands of millenarian believers sold what they had and moved to the east coast to build the holy city of Mazava. Officials and members of parliament of the United Republic, with part of the foreign ministry, withdrew to Samay with the government, and many later settled abroad. The government in exile still issues identity and travel papers to refugees and to Ranovans overseas."
+    notes:
+      zh: "大分裂是拉诺瓦联合共和国在 2017 年的崩溃。联合共和国统一了本岛和两侧的群岛，首都设在高原中部的[[div_qnzksj]]；它在经济危机、地方分离运动和意识形态对立中瓦解，各地的教会、政党、工会、王室、寺院和商人各自接管了地方，驻军倒向新的政权，本岛先后形成三十个国家和武装控制区。\n崩溃的方式各地不同：北方的工人赤卫队接管港口和矿山，宣布成立[[div_r9whm0]]；东北的游击队另立[[div_s07wh5]]；高原上的制宪会议成立[[div_mj41d0]]；东海岸的工人和农民成立自由公社；西北群岛请总督家族的长子登基，东南群岛和萨拉卡以条约和平分离，避开了本岛的战火。2017 年 11 月首都易手，最后一届内阁撤到萨马伊。\n大分裂没有和约。紧接着它的是高原战争和安巴罗之围，此后三十多年的战争都从它的裂痕里来。[[div_p735rv]]作为流亡政府至今主张全岛主权，岛上的人常说：「我们曾经是一个国家，如今是一座岛。」"
+      en: "The Great Sundering was the collapse of the United Republic of Ranova in 2017. The United Republic had united the main island and the islands on either side, with its capital at [[div_qnzksj]] in the central highlands; it broke apart under economic crisis, regional separatism and ideological division, as churches, parties, unions, royal houses, monasteries and merchants each took over their own ground, garrisons went over to the new authorities, and the main island broke into thirty states and armed zones in turn.\nIt came apart differently in each place: in the north the workers' Red Guards took the ports and mines and proclaimed the [[div_r9whm0]]; the guerrillas of the north-east founded the [[div_s07wh5]]; the constituent assembly in the highlands created the [[div_mj41d0]]; workers and peasants on the east coast set up the free communes; the north-western islands crowned the eldest son of their governors' family, and the south-eastern islands and Saraka left by treaty, escaping the war on the main island. In November 2017 the capital changed hands and the last cabinet withdrew to Samay.\nThe Sundering ended in no peace. The Highland War and the Siege of Ambaro followed straight on, and the wars of the next thirty years and more all run along its cracks. The [[div_p735rv]] still claims the whole island as a government in exile, and islanders often say: 'We were once a country; now we are an island.'"
+    painting: "A harbour quay at dawn under low grey monsoon cloud. Dockers and miners in shabby work clothes with plain red cloth armbands and old rifles climb onto lorries beside idle cranes; a radio mast stands on the hill behind. At the far end families with bundles queue up the gangway of an old white passenger ship. A plain green flag is being lowered on a pole above a stone customs house; torn paper posters flap on the warehouse walls."
+
+  - id: cfl_ppt006
+    names: {zh: 高原战争, en: Highland War}
+    aliases: {zh: [保卫信仰的战争], en: [War in Defence of the Faith]}
+    status: ceasefire
+    start: "2018.02"
+    end: "2020.11"
+    places: [div_wzx2kn, div_bmq08b, div_ka7a09, div_cq4dgt, div_n67zxg, div_dttjp6, div_krd1td, div_cwevsp]
+    sides:
+      - names: {zh: 安博哈拉一方, en: Ambohara}
+        role: {zh: 守住高原北缘，保住新立国的基督教联邦, en: To hold the northern rim of the highlands and the newly founded Christian Federation}
+        states: [div_mj41d0]
+        forces: [mil_d37ky3, mil_nv92mc, mil_xfvz7g, mil_przeg1, mil_zx15e8, mil_cf30mx, mil_y2pvfj, mil_2jrqjt]
+        commanders: [per_s5rjzc, per_n1e5qa, per_8xysmn, per_fkx4p9, per_kqgtz1]
+      - names: {zh: 阿瓦拉齐及其盟友, en: Avaratsy and its ally}
+        role: {zh: 攻上高原北缘，与基督教联邦争夺高原, en: To break onto the northern rim and contest the highlands with the Christian Federation}
+        states: [div_r9whm0, div_s07wh5]
+        forces: [mil_29vv7h, mil_xm2skh, mil_hrgegb, mil_4qcjtd, mil_33hxw9, mil_301nag, mil_b99sym, mil_h38424]
+        commanders: [per_07rwa2, per_53xmgr, per_svxre1, per_8xjnvw, per_rx8gne]
+      - names: {zh: 中立与收容难民, en: Neutrals and refugee hosts}
+        role: {zh: 不参战，收容两边的难民和放下武器的逃兵, en: To stay out of the fighting and take in refugees and the deserters of both sides who laid down their arms}
+        states: [div_0cazhp, div_78xf6t]
+        forces: [mil_vtjzm8, mil_f2326e, mil_t6a5z2, mil_xkapnz]
+        commanders: [per_jw3p0r, per_crgb05, per_w615tb]
+    cause:
+      zh: "大分裂后，北方的共产党宣布成立[[div_r9whm0]]，高原各省的教会和士绅成立[[div_mj41d0]]，两个新国家隔着高原北缘对峙：一边是共产党一党执政的社会主义共和国，一边是宪法序言写明「建立在上帝的律法与家庭之上」的基督教国家。[[mil_msq3fx]]由联合共和国高原军区的部队改编，[[mil_94gfh0]]由投向工人赤卫队的北方驻军改编，联合共和国的高原北路和中央铁路正好穿过两国之间。2018 年 2 月，联邦立国八个月后，战争在高原北缘爆发。"
+      en: "After the Sundering the Communists in the north proclaimed the [[div_r9whm0]] and the churches and gentry of the highland provinces founded the [[div_mj41d0]]; the two new states faced each other across the northern rim of the highlands: one a socialist republic under the single rule of the Communist Party, the other a Christian state whose constitution declares it 'founded on the law of God and the family'. The [[mil_msq3fx]] had been formed from the United Republic's Highland Military District, the [[mil_94gfh0]] from the northern garrisons that went over to the workers' Red Guards, and the United Republic's Highland North Road and Central Railway ran straight across the line between them. In February 2018, eight months after the Federation was founded, war broke out on the northern rim of the highlands."
+    result:
+      zh: "2020 年 11 月双方停火，停火公告由阿瓦拉齐的电台播出。人民军一度攻上高原北缘，又在联邦军最后一年的反攻中被击退，退回高原北缘以下，此后两侧修起绵延的碉堡、铁丝网和雷区，在停火线上对峙至今。高原北路和联合共和国的中央铁路在停火线上被截断。战争中诞生了世俗协约和圣约同盟两大阵营，阿瓦拉齐的首任领导人停火后不久辞职，继任者与马索沃利结成兄弟同盟。"
+      en: "The two sides ceased fire in November 2020, and the ceasefire was announced over Avaratsy radio. The People's Army had once reached the northern rim of the highlands and was driven back below it in the Federal counter-offensive of the last year; both sides then built long belts of bunkers, wire and minefields and have faced each other across the ceasefire line ever since. The Highland North Road and the United Republic's Central Railway are cut at the line. The war gave birth to the two blocs, the Secular Accord and the Covenant Alliance; Avaratsy's first leader resigned soon after the ceasefire, and his successor made the fraternal alliance with Masovoly."
+    terms:
+      zh: "2020 年 11 月的停火至今没有变成和约。停火线上有两道铁丝网和雷区，阿瓦拉齐一侧由人民内卫军的停火线边防支队把守，安博哈拉一侧由北部军区的高原步兵师驻守；高原北路上的停火线口岸每月只在固定的日子开放，供离散的家庭团聚。安巴罗多国维和部队也派人到停火线监督停火，战俘交换经安巴罗协调。马索沃利与安博哈拉之间的雨林山脊从没有签过任何协议。"
+      en: "The ceasefire of November 2020 has never become a peace treaty. The line is two belts of wire and minefields, held on the Avaratsy side by the Ceasefire Line Border Detachment of the People's Internal Security Troops and on the Ambohara side by the highland infantry divisions of the Northern Military District; the crossing on the Highland North Road opens only on fixed days each month, for divided families to meet. The Ambaro Multinational Peacekeeping Force also sends monitors to the line, and exchanges of prisoners are arranged through Ambaro. On the rainforest ridges between Masovoly and Ambohara no agreement of any kind was ever signed."
+    casualties:
+      zh: "两国都没有公布完整的伤亡数字。阿瓦拉齐人民代表大会在停火后说，战争中死了上万名年轻人；安博哈拉一侧，高原北缘的许多步兵营过半的军官阵亡或负伤，有的排三十人只有十一人没有受伤。高原北路沿线的桥梁全部被炸毁，菲安特拉以北的铁路被毁，沿线不少村子迁空，雷区至今没有清完。海上逃难的小船常在风暴中沉没，米拉卡的一位随军牧师在高原战争和西岸战争期间为几百名溺亡的难民主持过葬礼。"
+      en: "Neither state has published full casualty figures. Avaratsy's People's Congress said after the ceasefire that more than ten thousand young people had died in the war; on the Ambohara side many infantry battalions on the northern rim lost more than half their officers killed or wounded, and some platoons of thirty had only eleven men unhurt. Every bridge along the Highland North Road was blown, the railway north of Fiantra destroyed and many villages along it emptied, and the minefields have still not been cleared. Refugee boats often went down in storms at sea; over the Highland War and the West Coast War a Miraka army chaplain buried several hundred drowned refugees."
+    refugees:
+      zh: "大批难民乘小船逃往西北海外的米拉卡，王国在首都西郊建起难民接待中心，高原战争和西岸战争期间共收容约三万五千人，海军巡逻舰救起了上万人；东南的萨马伊在努西法拉设立难民营，许多人在营地里住了二十多年，也有人从那里移居美国。法尼里公社在西部边界收容两边放下武器的逃兵和难民，许多人留在公社里安家；阿瓦拉齐的友谊口岸和安博哈拉停火线南侧也设了难民登记和接待站。"
+      en: "Large numbers of refugees fled in small boats to Miraka off the north-west, where the kingdom set up a reception centre west of the capital that took in about 35,000 people over the Highland War and the West Coast War, and its patrol ships rescued more than ten thousand; in the south-east Samay opened a camp on Nosy Fara where many lived for twenty years or more, and from which some went on to the United States. The Faniry communes took in deserters of both sides who laid down their arms, and refugees, on their western border, and many settled in the communes; Avaratsy's Friendship crossing and the south side of the Ambohara ceasefire line also had refugee registration and reception posts."
+    notes:
+      zh: "高原战争是大分裂后第一场国家间战争，2018 年 2 月在[[div_mj41d0]]与[[div_r9whm0]]之间爆发，[[div_s07wh5]]派援助部队沿兄弟铁路南下支援阿瓦拉齐。战争的主战场是高原北缘：[[mil_29vv7h]]从[[div_cq4dgt]]出发，沿高原北路攻上高原北缘，[[mil_xm2skh]]第一个登上山脊；[[mil_przeg1]]在[[div_wzx2kn]]以北的公路两侧死守，[[mil_xfvz7g]]在[[div_ka7a09]]的红石山脊上守了十九个月。西段的[[mil_hrgegb]]守住了马罗卡西坡的山口。\n海上，联邦海军在开战第一个星期就在[[div_cwevsp]]港外布下雷区，阿瓦拉齐的鱼雷艇夜袭时折了两艘，此后再没有进港；美国的援助船队经东南航道运来武器。联邦当时还没有战斗机，只能用加装火箭巢的教练机支援高原。战争最后一年联邦军反攻，人民军撤回高原北缘以下，2020 年 11 月停火。\n停火线从此成为全岛设防最严的地方，两国都在线后驻有重兵。安博哈拉的国家博物馆把它称为「保卫信仰的战争」，阿瓦拉齐的博物馆则把它讲成革命和建国历史的一部分；两国的老兵、阵亡者的家属和停火线两侧的离散家庭，至今都活在它的影子里。"
+      en: "The Highland War was the first war between states after the Sundering. It broke out in February 2018 between the [[div_mj41d0]] and the [[div_r9whm0]], and the [[div_s07wh5]] sent a relief force down the Brotherhood Railway to support Avaratsy. The main front was the northern rim of the highlands: the [[mil_29vv7h]] set out from [[div_cq4dgt]] and fought its way up the Highland North Road onto the rim, the [[mil_xm2skh]] first onto the ridge; the [[mil_przeg1]] held on astride the road north of [[div_wzx2kn]], and the [[mil_xfvz7g]] held the red ridges of [[div_ka7a09]] for nineteen months. In the west the [[mil_hrgegb]] held the passes on the west slope of Maroka.\nAt sea the Federal Navy laid a minefield off [[div_cwevsp]] in the first week of the war; Avaratsy's torpedo boats lost two craft in a night raid and never entered the harbour again, while American aid convoys brought arms through the south-eastern channel. The Federation had no fighters yet and supported the highland front with trainers fitted with rocket pods. In the last year of the war the Federal Army counter-attacked, the People's Army fell back below the northern rim, and the ceasefire came in November 2020.\nThe ceasefire line has been the most heavily fortified place on the island ever since, with large forces behind it on both sides. Ambohara's National Museum calls it 'the war in defence of the faith', while Avaratsy's museum tells it as part of the story of the revolution and the founding of the state; the veterans of both countries, the families of the dead and the divided families on either side of the line still live in its shadow."
+    painting: "A misty highland ridge of red limestone under heavy rain clouds. In the foreground soldiers in olive-green uniforms and dark green berets crouch in a muddy zigzag trench behind sandbags and rolls of barbed wire, a mortar team at work; below on the far slope a column of dark green tanks and lorries climbs a broken mountain road past a blown bridge. Terraced fields lie abandoned, smoke drifts across the valley in grey morning light."
+
+  - id: cfl_5y3qn9
+    names: {zh: 沿海战争, en: Coastal War}
+    aliases: {zh: [沿海解放战争], en: [Coastal Liberation War]}
+    status: frozen
+    start: "2043.05"
+    end: "2043.05"
+    places: [div_tjwyxx, div_mnms93, div_k90hrx, div_fka4hr]
+    sides:
+      - names: {zh: 马索沃利一方, en: Masovoly}
+        role: {zh: 以「解救沿海劳动人民」为名，夺取并吞并法尼里沿海, en: "To seize and annex the Faniry coast, in the name of 'rescuing the working people of the coast'"}
+        states: [div_s07wh5]
+        forces: [mil_zxb5tf, mil_cnwv5e, mil_0apk1d, mil_4paayh, mil_y4yw0s, mil_q62ad7, mil_j7wf8j]
+        commanders: [per_ysvyt3, per_nx7dq1, per_w4qe9v, per_rky82d, per_hmxztm]
+      - names: {zh: 伊瓦洛自由公社联合会, en: The Free Communes of Ivalo}
+        role: {zh: 守卫沿海公社，失守后掩护居民撤上断崖, en: "To defend the coastal communes and, when they fell, to cover the people's retreat up the escarpment"}
+        states: [div_0cazhp]
+        forces: [mil_vtjzm8, mil_f2326e, mil_84at9k]
+        commanders: [per_w615tb, per_898te2, per_jv73ag, per_k8kyzp]
+    cause:
+      zh: "[[div_s07wh5]]的报纸多年把南邻的法尼里公社（今[[div_0cazhp]]）称为「无政府主义的混乱」，指责公社收留越境出逃的马索沃利人，又用短波电台向北方「散布毒素」。高原战争以来，公社一直宣布任何人只要放下武器都可以在公社劳动生活。2043 年，一艘马索沃利国营渔船的船员带着家属驶进法尼里港，公社的全体大会按老规矩收留了他们，拒绝交回。国务委员会随即宣布要「解救沿海劳动人民」，[[mil_cfwhwd]]按作战总局的计划发动进攻。"
+      en: "For years the newspapers of the [[div_s07wh5]] had called the Faniry communes to the south (today the [[div_0cazhp]]) 'anarchist chaos', accusing them of sheltering Masovolians who escaped across the border and of 'spreading poison' northwards by short-wave radio. Since the Highland War the communes had held that anyone who laid down their arms could live and work among them. In 2043 the crew of a Masovoly state fishing boat sailed into Faniry harbour with their families, and the general assembly took them in by the old rule and refused to hand them back. The State Affairs Commission at once declared it would 'rescue the working people of the coast', and the [[mil_cfwhwd]] attacked to the plan of the Operations Bureau."
+    result:
+      zh: "人民军十天内占领了全部沿海公社，追到法拉纳断崖脚下，两次冲坡都没能攻上去，在阿瓦拉齐的斡旋下停止了炮击，战线就此冻结在断崖脚下，两军阵地相隔不到两公里。最高国务会议把法尼里并为马索沃利的第三座城市，保留原名；伊瓦洛和大多数国家都不承认这次吞并。联合会只剩内陆的伊瓦洛，成了内陆国，并在战后改用了现在的名字；被吞并的沿海按马索沃利的样子重新组织，前公社代表、民兵和报纸编辑被列为「敌对成分」送进再教育农场。"
+      en: "Within ten days the People's Army had taken every coastal commune and pursued the militia to the foot of the Farana Escarpment, where two assaults up the slope failed; the shelling stopped through Avaratsy's mediation, and the front froze at the foot of the escarpment, the two sides' positions less than two kilometres apart. The Supreme State Assembly made Faniry Masovoly's third city, keeping its name; Ivalo and most states do not recognise the annexation. The federation was left with inland Ivalo alone, became landlocked and took its present name after the war; the annexed coast was reorganised on the Masovoly model, and former commune delegates, militia members and newspaper editors were listed as 'hostile elements' and sent to re-education farms."
+    terms:
+      zh: "只有停火，没有和约。阿瓦拉齐外交部长率团在马索沃利和伊瓦洛之间往返斡旋，促成停止炮击，停火谈判的代表团由阿瓦拉齐的部队护送过口岸；阿瓦拉齐既不谴责也不承认吞并。战线沿法拉纳断崖的山脚冻结，爬上断崖的公路被雷区截断；马索沃利封锁了通往洛哈瓦托的东海岸公路，洛哈瓦托也关闭了自己一侧的口岸。"
+      en: "There is a ceasefire and no peace. Avaratsy's foreign minister led a delegation that shuttled between Masovoly and Ivalo and brought the shelling to an end, and Avaratsy troops escorted the ceasefire negotiators over the crossing; Avaratsy has neither condemned nor recognised the annexation. The front is frozen along the foot of the Farana Escarpment and the road up it is cut by minefields; Masovoly sealed the East Coast Road towards Lohavato, and Lohavato closed the crossing on its own side."
+    casualties:
+      zh: "双方都没有公布死亡人数。公社的志愿民兵只有步枪和少量迫击炮，在法尼里港区、船厂和北郊抵抗了约十天，撤离时库存的弹药只剩开战前的四分之一；断崖公路山口的救护站三天三夜收治伤员四百多人，伊瓦洛的公社诊所收治了上百名受伤的民兵和居民。马索沃利的阵亡者葬在首都的革命烈士陵园，人民军攻断崖时第 31 联队两次冲坡失败。法尼里的发电厂在炮击中停机，港区的民兵阵地遭到舰炮、岸炮和强击机的攻击。"
+      en: "Neither side has published its dead. The commune volunteers, with rifles and a few mortars, held the harbour, the shipyard and the northern suburbs of Faniry for about ten days and came out with a quarter of their pre-war ammunition; the aid post at the pass on the escarpment road treated more than four hundred wounded in three days and nights, and the commune clinic in Ivalo took in more than a hundred wounded militia and residents. Masovoly buried its dead in the Revolutionary Martyrs' Cemetery in the capital; at the escarpment its 31st Regiment failed twice to storm the slope. Faniry's power station was knocked out by shelling, and the militia's positions in the harbour were hit by ships' and shore guns and by strike aircraft."
+    refugees:
+      zh: "约八万沿海居民沿公路和猎人小道撤上断崖，逃到内陆的伊瓦洛，村社打开粮仓、腾出房屋收留了他们，难民村至今在伊瓦洛镇西的坡地上；流亡政府在伊瓦洛为一万多名丢失证件的人补发了身份证明。也有人往南逃进洛哈瓦托，王国在北部山路边设立难民接待站，约四千人被安置到山村。留在沿海的人与逃走的亲人从此音讯断绝。"
+      en: "About 80,000 people of the coast climbed the escarpment by the road and the hunters' paths to inland Ivalo, where the villages opened their granaries and their houses to them; the refugee villages still stand on the slopes west of Ivalo town, and the government in exile reissued identity papers there to more than ten thousand who had lost theirs. Others fled south into Lohavato, where the kingdom set up reception posts beside the northern mountain roads and settled about 4,000 in the hill villages. Those who stayed on the coast lost all contact with the relatives who got away."
+    notes:
+      zh: "沿海战争是 2043 年[[div_s07wh5]]对法尼里公社的进攻，官方称为「沿海解放战争」。一个星期日的凌晨，人民军炮击法尼里北面海岬上的瞭望哨，[[mil_zxb5tf]]沿东海岸公路南下；前一夜，特种部队已乘改装渔船登陆[[div_tjwyxx]]港，夺取码头和发电厂，[[mil_0apk1d]]随后从海上登陆，一天之内控制了港区和老城。[[mil_vtjzm8]]在北郊和船厂抵抗了约十天，全体大会在停电的大会堂里点着油灯开了最后一次会，决定不在街巷里打到最后一人。\n[[mil_f2326e]]下断崖掩护撤离三天三夜，约八万居民退上断崖；[[mil_cnwv5e]]追到断崖脚下，两次冲坡失败，在阿瓦拉齐的斡旋下停火。法尼里被并入马索沃利，公社的工人议会、合作社和报纸全部被取缔，[[mil_1tqrk6]]逐户登记居民的家庭出身。\n这场战争让世俗协约十分难堪，劳动人民党际会议也在岛上的工人运动中名声大损：盟主阿瓦拉齐只呼吁「双方克制」，萨马伊提出暂停马索沃利成员资格的动议没有通过。法尼里如今有两面旗：城里挂占领者格式的旗，难民村里挂公社的红黑旗，流亡者在旗杆上多系一条蓝布，代表失去的海。"
+      en: "The Coastal War was the [[div_s07wh5]]'s attack on the Faniry communes in 2043, officially the 'Coastal Liberation War'. Before dawn on a Sunday the People's Army shelled the lookout post on the headland north of Faniry and the [[mil_zxb5tf]] drove south down the East Coast Road; the night before, special forces in converted fishing boats had landed in the harbour of [[div_tjwyxx]] and seized the docks and the power station, and the [[mil_0apk1d]] followed from the sea and took the harbour and the old town within a day. The [[mil_vtjzm8]] fought on in the northern suburbs and the shipyard for about ten days, and the general assembly held its last meeting by oil lamp in the darkened assembly hall and decided not to fight to the last person in the streets.\nThe [[mil_f2326e]] came down the escarpment and covered the evacuation for three days and nights as about 80,000 people withdrew up the escarpment; the [[mil_cnwv5e]] pursued them to its foot, failed twice to storm the slope and stopped through Avaratsy's mediation. Faniry was annexed to Masovoly, the communes' workers' councils, co-operatives and newspapers were all suppressed, and the [[mil_1tqrk6]] registered every resident's family background house by house.\nThe war deeply embarrassed the Secular Accord and cost the Conference of Working People's Parties its good name in the island's labour movement: Avaratsy, the Accord's leader, only called on 'both sides to show restraint', and Samay's motion to suspend Masovoly's membership failed. Faniry now has two flags: the occupier's pattern flies in the city, the communes' red-and-black in the refugee villages, where the exiles tie a strip of blue cloth to the flagpole for the sea they lost."
+    painting: "Dusk on a steep forested escarpment above a coastal plain. A long line of refugees with bundles, bicycles, sewing machines and a few overloaded lorries climbs a winding dirt road towards the ridge. Militia in plain canvas jackets and soft brimmed caps with red-and-black armbands crouch with rifles and a mortar at a bend below. Far behind, a harbour town smokes under a low orange sky; small grey landing boats lie in the bay."
+
+  - id: cfl_saaqj7
+    names: {zh: 安巴罗之围, en: Siege of Ambaro}
+    status: ended
+    start: "2018"
+    end: "2021"
+    places: [div_pr4aer, div_pjrse1]
+    sides:
+      - names: {zh: 安博哈拉一方, en: Ambohara}
+        role: {zh: 包围要塞，夺取岛上的军火库, en: To besiege the fortress and take the island's arsenal}
+        states: [div_mj41d0]
+        forces: [mil_3fpnpb, mil_cf30mx]
+        commanders: [per_a5ej0n, per_ds2hm6, per_gs1whk]
+      - names: {zh: 阿瓦拉齐一方, en: Avaratsy}
+        role: {zh: 包围要塞，夺取岛上的军火库, en: To besiege the fortress and take the island's arsenal}
+        states: [div_r9whm0]
+        forces: [mil_hrgegb, mil_33hxw9]
+        commanders: [per_h3hf8d, per_rm7bwy, per_q3073k]
+      - names: {zh: 要塞守军与岛民, en: The fortress garrison and the islanders}
+        role: {zh: 拒绝向任何一方投降，困守要塞和城市, en: To surrender to no one and hold out in the fortress and the town}
+        states: [div_7t7xz6]
+        commanders: [per_ya2jjx]
+      - names: {zh: 调停方, en: Mediator}
+        role: {zh: 调停围城，促成撤军和国际托管, en: To mediate an end to the siege and bring about withdrawal and international trusteeship}
+        states: [div_gebca7]
+        forces: [mil_vp9wdk]
+        commanders: [per_r4pctj, per_s5rpj5]
+    cause:
+      zh: "[[div_pr4aer]]是联合共和国最重要的海军要塞，控制着东南群岛之间的航道，储存着大量武器和弹药。大分裂时，驻岛的海军部队拒绝向任何一方投降。正在高原上交战的[[div_mj41d0]]和[[div_r9whm0]]都想夺取岛上的军火库，两国的军队从 2018 年起先后渡海包围了要塞，在岛的中部筑起围城阵地。"
+      en: "[[div_pr4aer]] was the United Republic's most important naval fortress, commanding the channels between the south-eastern islands and holding great stores of arms and ammunition. In the Sundering the naval garrison on the island refused to surrender to any side. The [[div_mj41d0]] and the [[div_r9whm0]], already at war in the highlands, both wanted the arsenal, and from 2018 their forces crossed the sea one after the other and laid siege to the fortress, digging siege lines across the middle of the island."
+    result:
+      zh: "围城断断续续持续了三年多，2021 年在[[div_gebca7]]的调解和国际社会的压力下结束：两国同意撤军，要塞交由国际委员会托管，岛上的军火在国际监督下全部销毁，守备队解散。安巴罗成为非军事化的国际托管地，旧要塞成了国际委员会的总部，此后是交战各方停火谈判、交换战俘和遣返难民的地方，流亡政府也迁到这里。托管地法院审理围城期间的战争罪行，已审结数十起案件；未降者同盟至今认为守军的牺牲被出卖。"
+      en: "The siege went on, on and off, for more than three years and ended in 2021 through [[div_gebca7]]'s mediation and international pressure: both states agreed to withdraw, the fortress was placed in the trust of the International Commission, the island's munitions were destroyed under international supervision, and the garrison was disbanded. Ambaro became a demilitarised international trust territory with the old fortress as the Commission's headquarters, and since then it has been the place where the warring states negotiate ceasefires, exchange prisoners and repatriate refugees; the government in exile moved there too. The Trust Territory Court tries war crimes of the siege and has concluded dozens of cases; the Unsurrendered League still holds that the garrison's sacrifice was betrayed."
+    terms:
+      zh: "2021 年的停火会谈在萨马伊举行，由萨马伊外交部常务秘书[[per_r4pctj]]主持，流亡政府也派联络员参加调解。安博哈拉和阿瓦拉齐的军队全部撤出；要塞和军火库交国际委员会托管，军火在国际监督下销毁；全岛非军事化，只驻多国维和部队和警察，萨马伊营第一个开进要塞，从守备队手里接管了军火库；两军的围城阵地划为非军事区。"
+      en: "The ceasefire talks of 2021 were held in Samay and chaired by Samay's Permanent Secretary for Foreign Affairs, [[per_r4pctj]], with a liaison officer from the government in exile in the mediation. The Ambohara and Avaratsy forces withdrew completely; the fortress and its arsenal passed into the trust of the International Commission and the munitions were destroyed under international supervision; the whole island was demilitarised, with only a multinational peacekeeping force and police, the Samay Battalion marching first into the fortress and taking over the arsenal from the garrison; the siege lines of both armies became a demilitarised zone."
+    casualties:
+      zh: "围城的死亡人数没有确切统计，岛民的粮食和避难委员会逐户登记了死者和被毁的房屋，这份名册后来成为赔偿申诉的依据。最紧的一年多里岛屿被完全封锁，水源被切断，要塞的海水淡化机组停转的那几个星期死人最多，许多居民和守军死于饥渴和炮击；旧机场、要塞和教堂都遭到炮击，城外的田边和航道里留下了地雷和水雷。联邦撤军时，两艘登陆舰运走了一千多名难民。"
+      en: "There is no exact count of the dead of the siege; the islanders' food and shelter committee registered the dead and the destroyed houses household by household, and its register later became the basis for compensation claims. In the hardest year and more the island was completely cut off and its water supply severed; most people died in the weeks when the fortress's desalination plant stopped, and many islanders and soldiers of the garrison died of hunger, thirst and shelling. The old airport, the fortress and the churches were shelled, and mines were left in the fields outside the town and in the channels. When the Federation withdrew, its two landing ships carried away more than a thousand refugees."
+    refugees:
+      zh: "围城开始时，一些人家乘船撤往萨马伊；围城期间，也有本岛的居民逃到岛上。联邦撤军时，上千名难民随登陆舰离岛，一批难民渡海去了坦德罗的圣山。围城结束后逃散的岛民陆续回到西岸重建家园，回迁新村的街道以围城中遇难的岛民命名；托管地后来成为全岛的难民中转地，难民营如今收容约七万人。"
+      en: "When the siege began some families escaped by boat to Samay; during it, people from the main island also fled to the island. On the Federation's withdrawal more than a thousand refugees left on its landing ships, and one group crossed to the Holy Mount at Tendro. After the siege the islanders who had scattered came back by degrees to rebuild on the west coast, where the streets of the returnees' new villages are named after islanders killed in the siege; the trust territory later became the island's refugee way station, and its camps now hold about 70,000 people."
+    notes:
+      zh: "安巴罗之围是 2018 年到 2021 年对[[div_pr4aer]]海军要塞的围困。大分裂时，驻岛的联合共和国海军守备队拒绝向任何一方投降，[[div_mj41d0]]和[[div_r9whm0]]为了岛上的军火库先后渡海围城：[[mil_3fpnpb]]在岛上作战，联邦海军的登陆舰往返运兵；[[mil_hrgegb]]派第 7 摩托化步兵师的一个团参战，[[mil_33hxw9]]的船队为围城部队运送补给。两国的阵地横过岛的中部，如今是[[div_pjrse1]]。\n围城最紧的一年多里，岛屿被完全封锁，居民躲在要塞的地道、岬角下的岩洞和教堂的地下室里，夜里偷越封锁线的运粮船是唯一的接济。岛民自己组成的粮食和避难委员会管水井、发粮票，后来发展成岛民联盟。\n2021 年，围城在[[div_gebca7]]的调解下结束，岛屿交国际委员会托管，成为全岛和平谈判的中心。旧要塞的城墙上刻着一行字：「这里曾经储存战争，如今储存和平。」每年围城结束的纪念日，岛民、难民和维和人员在和平公园里一起种树。"
+      en: "The Siege of Ambaro was the blockade of the naval fortress of [[div_pr4aer]] from 2018 to 2021. In the Sundering the United Republic's naval garrison on the island refused to surrender to any side, and the [[div_mj41d0]] and the [[div_r9whm0]] crossed the sea one after the other to besiege it for its arsenal: the [[mil_3fpnpb]] fought on the island while the Federal Navy's landing ships shuttled troops, and the [[mil_hrgegb]] sent a regiment of the 7th Motor Rifle Division while convoys of the [[mil_33hxw9]] supplied the besiegers. Their lines ran across the middle of the island, where the [[div_pjrse1]] lies today.\nIn the hardest year and more the island was completely cut off; people sheltered in the fortress tunnels, in the caves under the headland and in church crypts, and the grain boats that slipped through the blockade at night were their only relief. The islanders' own food and shelter committees ran the wells and issued the ration coupons, and later grew into the Islanders' League.\nIn 2021 the siege ended through [[div_gebca7]]'s mediation, and the island passed into the trust of the International Commission, becoming the centre of peace talks for the whole island. The walls of the old fortress bear the words: 'Here war was once stored; now peace is.' Every year on the anniversary of the end of the siege, islanders, refugees and peacekeepers plant trees together in the Peace Park."
+    painting: "Night in a besieged island port. A grey stone naval fortress on a rocky headland is lit by distant shellfire; below it, under a moonless sky, small fishing boats loaded with grain sacks slip into the harbour without lights. Thin townspeople form a chain on the quay passing water jars from a well; a church bell tower with a shattered corner rises above the roofs. Cold blue light, smoke over the water."
+  - id: cfl_tqpyhf
+    names: {zh: 南方战争, en: Southern War}
+    aliases: {zh: [南线冲突], en: [Southern Front conflict]}
+    status: active
+    start: "2022.04"
+    places: [div_3jg5nn, div_rkwagr, div_1tdckp, div_xa2b3m, div_xa2n57, div_hbcywq, div_pk3nyq]
+    sides:
+      - names: {zh: 齐马罗沃及其盟友, en: Tsimarovo and its allies}
+        role: {zh: 以「收复祖先土地」为名攻占阿拉齐纳的牧区，迁走原住民，建立定居者村, en: "To seize Alatsina's grazing country in the name of 'recovering the ancestral land', remove its indigenous people and plant settler villages"}
+        states: [div_rbcxzz, div_dmf47n, div_q7nhd9]
+        forces: [mil_fzpqep, mil_6waj2s, mil_0j5sgp, mil_b83hpk, mil_dr5xgx, mil_qjq0k5, mil_6vx0vf, mil_yjh49n]
+        commanders: [per_gecp6d, per_vh0nyf, per_vjthvw, per_w28kqr, per_c6nnxj]
+      - names: {zh: 阿拉齐纳及齐阿拉, en: Alatsina and Tsiala}
+        role: {zh: 守卫九个氏族的草原和牛群，掩护牧民南撤，要求齐马罗沃撤出被占牧区, en: "To defend the nine clans' grasslands and herds, cover the herders' retreat south, and get Tsimarovo out of the occupied pastures"}
+        states: [div_ht80hm, div_1tan4g]
+        forces: [mil_zwd0d3, mil_2de66k, mil_ap0syp, mil_wckk93, mil_ws39as, mil_9g7t0m]
+        commanders: [per_jkgzd7, per_kegk7e, per_70hj1f, per_ndjn0v]
+      - names: {zh: 卡波拉新秩序运动, en: The New Order movement of Kabola}
+        role: {zh: 以非正规武装越境袭击阿拉齐纳和齐阿拉的牧村与水井，不受齐马罗沃指挥, en: "Irregular raids across the border on the herding villages and wells of Alatsina and Tsiala, under no Tsimarovan command"}
+        states: [div_hm0zqz]
+        forces: [mil_pf0rgy, mil_sgfbqv]
+        commanders: [per_j4tkv3, per_b5hqrn]
+      - names: {zh: 卡托拉安全集团（合同参战）, en: Katora Security Group (under contract)}
+        role: {zh: 按合同同时为几方提供运输、火力支援、护航和特种作战, en: "Transport, fire support, escorts and special operations sold to several sides at once"}
+        states: [div_3zzzry]
+        forces: [mil_qjwyc0, mil_42tb6v, mil_0j4fwy]
+        commanders: [per_fpwmd4]
+    cause:
+      zh: "[[div_rbcxzz]]的国家社会主义工人党宣称高原「最早的定居者」才是拉诺瓦的主人，把原住民氏族视为「外人」。帝国建立后就在西南边界不断袭扰[[div_ht80hm]]的牧区。2022 年初，[[mil_0j5sgp]]在开战前夕组建，[[mil_6waj2s]]于 3 月成立；同年春天，帝国元首[[per_gecp6d]]以「收复祖先土地」为名下令进攻，部队从伊瓦卡山的山谷出发南下，攻入阿拉齐纳的北部牧区。刚在 3 月政变中上台的[[div_dmf47n]]军政府为帝国提供基地和过境通道，[[div_q7nhd9]]在 2023 年派出志愿军团。"
+      en: "The National Socialist Workers' Party of [[div_rbcxzz]] holds that the highlands' 'first settlers' are Ranova's rightful masters and counts the indigenous clans as 'outsiders'. From its founding the Reich raided the grazing country of [[div_ht80hm]] across its south-western border. In early 2022 the [[mil_0j5sgp]] was raised on the eve of war and the [[mil_6waj2s]] was set up in March; that spring the Reich Leader [[per_gecp6d]] ordered the attack in the name of 'recovering the ancestral land', and the troops came south out of the valleys of the Ivaka Mountains into Alatsina's northern pastures. The junta of [[div_dmf47n]], which had just taken power in the March coup, gave the Reich bases and transit, and [[div_q7nhd9]] sent a volunteer legion in 2023."
+    result:
+      zh: "五年的公开战争中，邦联失去了约三分之一的土地，北部的拉诺齐牧场和瓦洛哈草原至今由[[mil_6waj2s]]占领，帝国在被占牧区建起一百多座定居者村和六座拘押营。2027 年帝国宣布战争「主要阶段结束」，在首都举行胜利阅兵，但没有签订任何停火协议；此后旧战线上的低烈度交火拖到 2044 年，称「南线冲突」。近年前线大体平静，帝国单方面划定的被占牧区边界两侧仍驻着双方的部队，卡波拉的皮卡仍不时越境「侦察」。安巴罗和谈中，邦联一再要求齐马罗沃撤出被占牧区、拆除定居者村，齐马罗沃拒绝出席；周边国家对齐马罗沃实行武器禁运，梅纳瓦利也因过境支援受到制裁。"
+      en: "In five years of open war the Confederacy lost about a third of its land; the Ranotsy pastures and the Valoha grasslands in the north are still held by the [[mil_6waj2s]], and the Reich has built more than a hundred settler villages and six detention camps in the occupied pastures. In 2027 the Reich declared the 'main phase' over and held a victory parade in its capital, but no ceasefire was ever signed; low-level fighting on the old front dragged on until 2044 and is called the Southern Front conflict. In recent years the front has been mostly quiet, but both sides' troops still face each other across the boundary of the occupied pastures that the Reich drew on its own, and Kabola's pickups still cross now and then to 'reconnoitre'. At the Ambaro talks the Confederacy keeps demanding that Tsimarovo leave the occupied pastures and pull down the settler villages; Tsimarovo does not attend. Its neighbours keep an arms embargo on it, and Menavaly is under sanctions for the transit it gave."
+    terms:
+      zh: "没有停火协议，也没有和约。2027 年以后的平静只是事实上的停火。齐马罗沃不出席安巴罗和谈，只在安巴罗的人道主义通道协调中心派驻一个军事联络组，为援助车队的通道、停火时段和战俘交换与对方核对时间和名单。"
+      en: "There is no ceasefire agreement and no peace treaty; the quiet since 2027 is a ceasefire in fact only. Tsimarovo stays away from the Ambaro talks and keeps only a military liaison group at Ambaro's humanitarian corridor coordination centre, to agree times and lists with the other side for aid convoys, pauses in the fighting and prisoner exchanges."
+    casualties:
+      zh: "国际调查机构估计，2022 至 2027 年的公开战争中阿拉齐纳一方死亡约九千人，大多是牧民、妇女和孩子，许多人死在南逃的路上和水源被炸后的旱季里；被占牧区的拘押营里还有大量羁押中的死亡，人数从未公布。齐马罗沃官方只承认国防军和党卫队阵亡一千四百余人；军团国志愿军团的殉道者数以百计，葬在瓦托福齐的白石墓园。国际调查机构记录了强迫迁徙、集体处决和焚毁村庄，多起记在武装党卫队「祖源」旅名下。"
+      en: "International investigators estimate that about 9,000 people died on the Alatsina side in the open war of 2022–2027, most of them herders, women and children, many on the road south or in the dry seasons after the wells were bombed; there have also been many deaths in custody in the detention camps of the occupied pastures, never counted in public. Tsimarovo admits only some 1,400 dead from the Defence Force and the Protection Squadron; the Legionary State's volunteer legion lost its martyrs by the hundred, buried in the White Stone Cemetery at Vatofotsy. Investigators recorded forced removals, mass executions and burned villages, many of them laid to the 'Origin' brigade of the Armed Protection Squadron."
+    refugees:
+      zh: "数十万牧民被逐出家园，赶着牛群沿阿拉齐纳公路和伊瓦卡山的山口南逃，路边的石堆纪念途中死去的人。阿拉齐纳城外的各个难民营至今收容约十六万人，其中阿拉齐纳难民营约五万人，靠经法里港运来的国际援助维持；也有人逃到曼加的渔村和贝洛瓦港外的难民营。"
+      en: "Hundreds of thousands of herders were driven from their land and fled south with their cattle along the Alatsina Road and over the passes of the Ivaka Mountains, where cairns by the road mark those who died on the way. The camps outside Alatsina still hold about 160,000 people, some 50,000 of them in the Alatsina Camp, kept going by international aid landed at Fary; others went to the fishing villages of Manga and to the camp outside Belova harbour."
+    notes:
+      zh: "南方战争是[[div_rbcxzz]]对[[div_ht80hm]]发动的侵略战争，也是拉诺瓦岛上持续最久的战争之一。2022 年春，[[mil_6waj2s]]在[[per_vh0nyf]]指挥下攻入北部牧区，[[div_3jg5nn]]首当其冲，蓝宝石矿区几度被抢掠；[[mil_0j5sgp]]跟在国防军后面「清理」攻占的村庄。邦联的[[mil_zwd0d3]]扩大到约四千人，四月吹响牛角号召集[[mil_ws39as]]，掩护数十万牧民赶着牛群南撤。[[div_hm0zqz]]的先锋支队另从西南越境袭击牧村和水井，[[div_1tan4g]]的森林也多次有武装人员和偷猎者闯入。\n2027 年帝国宣布「主要阶段结束」，把前线分成[[mil_r43yg9]]和[[mil_wkv8tm]]两段常驻下来，在被占牧区建定居者村、设拘押营，把迁走的牧民编成劳动队。没有停火协议，旧战线上的交火作为「南线冲突」拖到 2044 年，军团国的志愿军团和卡托拉的合同一直轮换到其中。\n如今战线沉寂，但被占牧区没有归还，十六万人仍住在阿拉齐纳城外的难民营里，营里长大的一代只从老人的篝火歌里认识北方的草原。"
+      en: "The Southern War is the war of aggression that [[div_rbcxzz]] launched against [[div_ht80hm]], and one of the longest on Ranova. In the spring of 2022 the [[mil_6waj2s]] under [[per_vh0nyf]] broke into the northern pastures; [[div_3jg5nn]] took the first blow and its sapphire diggings were plundered more than once, while the [[mil_0j5sgp]] followed the army to 'clear' the villages it took. The Confederacy's [[mil_zwd0d3]] grew to about 4,000, blew the horn in April to call out the [[mil_ws39as]], and covered hundreds of thousands of herders as they drove their cattle south. The Vanguard Detachments of [[div_hm0zqz]] raided herding villages and wells across the south-western border on their own account, and armed men and poachers broke into the forests of [[div_1tan4g]] again and again.\nIn 2027 the Reich declared the 'main phase' over and settled in on the front, split into the [[mil_r43yg9]] and the [[mil_wkv8tm]]; it built settler villages and detention camps in the occupied pastures and put the removed herders into labour gangs. No ceasefire was signed, and the fighting on the old front dragged on as the Southern Front conflict until 2044, with the Legionary State's volunteer legion and Katora's contracts rotating through it.\nThe front is quiet now, but the occupied pastures have not been returned; 160,000 people still live in the camps outside Alatsina, and a generation raised there knows the northern grasslands only from the old people's songs by the fire."
+    painting: "Dry thorn-scrub savanna under a hazy orange evening sky, baobab trees on the horizon. A long column of herder families drives humped zebu cattle south along a dusty road lined with small stone cairns; young militiamen on old motorcycles, rifles slung, ride along its flanks. Far behind on a red ridge, smoke rises from burning thatched villages and a line of grey army lorries stands beside a plain red banner."
+
+  - id: cfl_qbkys4
+    names: {zh: 伊索卡人民战争, en: Isoka People's War}
+    status: active
+    start: "2019"
+    places: [div_1rjhwr, div_ctv1dd, div_f8ts6j, div_6n1jta, div_cfnr17, div_6xpx86, div_7kqjx0]
+    sides:
+      - names: {zh: 拉诺瓦人民战争党与人民解放军, en: The Ranovan People's War Party and its People's Liberation Army}
+        role: {zh: 以长期人民战争「农村包围城市」，夺取全岛政权，守住伊索卡山区的解放区, en: "A protracted people's war, 'surrounding the cities from the countryside', to take power over the whole island, and to hold the liberated zone in the Isoka hills"}
+        states: [div_9w60j4]
+        forces: [mil_zf56w5, mil_cdy0dw, mil_8c27yn, mil_s0196m, mil_9t48w7]
+        commanders: [per_6vx2n0, per_144zj9, per_kpvrte, per_ek7y39]
+      - names: {zh: 安博哈拉, en: Ambohara}
+        role: {zh: 守卫南部边境的村庄、矿区和种植园，清剿游击队，近年也经安巴罗与愿意放下武器的指挥员接触, en: "To guard the villages, mines and plantations of its southern border and hunt down the guerrillas; lately also talking, through Ambaro, to commanders willing to lay down their arms"}
+        states: [div_mj41d0]
+        forces: [mil_0fe1r2, mil_xv0fnz, mil_3fpnpb, mil_kecdpr, mil_5g4665, mil_kktfxv]
+        commanders: [per_jr8g1s, per_ds2hm6, per_kd52xp]
+      - names: {zh: 梅纳瓦利与齐马罗沃, en: Menavaly and Tsimarovo}
+        role: {zh: 祖源轴心的两国各自在边境清剿游击队，常越过边界, en: "Two Origin Axis states, each sweeping for guerrillas along its own border and often crossing it"}
+        states: [div_dmf47n, div_rbcxzz]
+        forces: [mil_zk01yv, mil_rmh26z, mil_yjh49n, mil_f4kdjx, mil_0j5sgp, mil_27brdk]
+        commanders: [per_9828gx, per_1n0fej, per_vjthvw, per_b0w9rw]
+      - names: {zh: 安博维, en: Ambovy}
+        role: {zh: 国民军和三家族护卫队守着种植园和林场，击退越境袭击, en: "The National Army and the Three Families' Guards hold the plantations and timber camps against raids across the border"}
+        states: [div_sh6pkn]
+        forces: [mil_mzr923, mil_238e30, mil_pg5wqd]
+        commanders: [per_5txanf, per_dxb9sa, per_7zfsh7]
+    cause:
+      zh: "[[pty_ct67m0]]起源于联合共和国末期南方大学的「山林读书会」，创始人[[per_6vx2n0]]认为北方的劳动党已经「堕落为官僚」，主张以长期人民战争夺取全岛政权。大分裂后，党的骨干在 2017 年 10 月带着几十个人进入伊索卡山区，组建[[mil_zf56w5]]，在贫困山村里没收地主和种植园的土地分给农民，并处决「阶级敌人」和「告密者」。2019 年党成立革命委员会，游击队开始越境袭击[[div_7kqjx0]]以南的村庄、矿区和警察局，[[div_mj41d0]]组建[[mil_kktfxv]]应战，战争由此爆发。"
+      en: "The [[pty_ct67m0]] grew out of the 'Forest Reading Circle' at the Southern University in the last years of the United Republic; its founder [[per_6vx2n0]] held that the northern Labour Party had 'decayed into bureaucrats' and called for a protracted people's war to take power over the whole island. After the Sundering the party's cadres went into the Isoka hills with a few dozen people in October 2017, founded the [[mil_zf56w5]], took the land of landlords and plantations in the poor hill villages and gave it to the peasants, and executed 'class enemies' and 'informers'. In 2019 the party set up its Revolutionary Committee and the guerrillas began raiding the villages, mines and police posts south of [[div_7kqjx0]]; [[div_mj41d0]] raised the [[mil_kktfxv]] to meet them, and the war began."
+    result:
+      zh: "战争仍在继续，但规模早已不如当年。2028 到 2037 年的清剿使几个纵队遭受重创，游击队此后分散在山洞和密林里，以越境袭击、绑架和埋雷为主；解放区约四十万人仍在革命委员会的统治下，没有任何国家承认它。游击队内部分成两派：[[mil_s0196m]]司令[[per_ek7y39]]通过安巴罗托管地与安博哈拉接触，探讨以特赦、排雷和土地保障换取放下武器；总指挥[[per_144zj9]]身边的山林派坚持拒绝缴械。[[div_9w60j4]]周边四国都把它列为恐怖组织控制区，阿瓦拉齐也公开与它划清界限。"
+      en: "The war goes on, though on a far smaller scale than it once did. The sweeps of 2028–2037 broke several of its columns, and since then the guerrillas have scattered into caves and forest and fight mostly by cross-border raids, kidnapping and mines; some 400,000 people in the liberated zone still live under the Revolutionary Committee, which no state recognises. The guerrillas are split: [[per_ek7y39]], commander of the [[mil_s0196m]], has been talking to Ambohara through the Ambaro Trust Territory about amnesty, demining and land guarantees in return for laying down arms, while the 'forest faction' around the commander [[per_144zj9]] refuses to disarm. All four of [[div_9w60j4]]'s neighbours list it as a terrorist-held area, and Avaratsy has publicly disowned it."
+    casualties:
+      zh: "人权组织估计，三十年来战争共造成约八千人死亡，一半以上是边境村庄和山村的平民。[[mil_kktfxv]]是安博哈拉国民警卫队伤亡最重的大队，2030 年代每年都有观察塔被夜袭，训练场边的墓园里埋了六十多名队员；游击队这一边在清剿中几次伤亡过半，[[mil_8c27yn]] 2033 年几乎被打散。人权组织记录了游击队强征儿童兵、处决「告密者」、绑架人质和在山路上埋雷，也记录了清剿部队焚烧牧村和强迫迁徙。"
+      en: "Human rights groups estimate that the war has killed about 8,000 people over thirty years, more than half of them civilians in the border villages and hill hamlets. The [[mil_kktfxv]] has lost more men than any other battalion of the Ambohara National Guard: in the 2030s some watchtower was raided at night every year, and more than sixty of its members lie in the cemetery by its training ground. On the other side the guerrillas more than once lost half their men in a sweep, and the [[mil_8c27yn]] was all but destroyed in 2033. The groups have recorded the guerrillas' child soldiers, executions of 'informers', kidnappings and mined hill paths, and also the burning of herding villages and forced removals by the troops sent against them."
+    refugees:
+      zh: "许多山村家庭为躲避强征少年和清剿，在夜里翻山逃往邻国；逃出来的人在[[div_7kqjx0]]组建了山村互救会，在安博维和安巴罗设联络处。安德里纳以南被袭击的边境村庄也有人逃进城里，贝洛瓦港外难民营的约六万人中有不少来自伊索卡周边的战乱地区。"
+      en: "Many hill families have fled over the mountains by night into neighbouring states to escape the levy of their boys and the sweeps; those who got out founded the Mountain Villages Mutual Aid Society in [[div_7kqjx0]], with offices in Ambovy and Ambaro. People from the raided border villages south of Andrina also fled into the towns, and many of the 60,000 in the camp outside Belova harbour come from the war-torn country around Isoka."
+    notes:
+      zh: "伊索卡人民战争是[[pty_ct67m0]]在岛屿中南部伊索卡山区发动的游击战争，断断续续打了三十多年。2017 年 10 月党的骨干带几十个人进山，在土地革命中把[[mil_zf56w5]]扩大到三个纵队、约五千名战士；2019 年革命委员会成立，游击队开始袭击[[div_mj41d0]]南部的村庄和种植园，[[mil_xv0fnz]]从此一直驻在安德里纳以南的丘陵里。\n2028 到 2037 年是清剿最猛的十年：[[div_dmf47n]]在 2031 年设[[mil_zk01yv]]，伞兵营轮流南下，2033 年几乎打散了[[mil_8c27yn]]；[[div_rbcxzz]]的武装党卫队和边境大队也多次越境「清剿」。[[mil_ahdy8c]]两次掩护革命委员会突围，自己伤亡过半。2036 年以后，游击队越境袭击[[div_sh6pkn]]的种植园越来越频繁；2038 年第二纵队在[[div_cfnr17]]伏击车队，安博哈拉把[[mil_3fpnpb]]整旅前移。\n如今战争变成了山口和林线上的袭击与伏击，也变成了游击队内部关于是否谈判的争论。2047 年游击队夜袭安博维的南方林场，被击退；近年[[mil_s0196m]]的口信又经安巴罗送到了安博哈拉。"
+      en: "The Isoka People's War is the guerrilla war waged by the [[pty_ct67m0]] in the Isoka hills of south-central Ranova, on and off for more than thirty years. In October 2017 the party's cadres went into the hills with a few dozen people, and in the land revolution the [[mil_zf56w5]] grew to three columns and some 5,000 fighters; in 2019 the Revolutionary Committee was founded and the guerrillas began raiding the villages and plantations of southern [[div_mj41d0]], whose [[mil_xv0fnz]] has been stationed in the hills south of Andrina ever since.\nThe years 2028–2037 were the decade of the heaviest sweeps: [[div_dmf47n]] set up the [[mil_zk01yv]] in 2031, its parachute battalions took turns in the south, and in 2033 it all but destroyed the [[mil_8c27yn]]; the Armed Protection Squadron and Border Command of [[div_rbcxzz]] crossed the border again and again to 'clear' it. The [[mil_ahdy8c]] twice covered the Revolutionary Committee's breakout, losing more than half its men. After 2036 the guerrillas raided the plantations of [[div_sh6pkn]] more and more often; in 2038 the Second Column ambushed a convoy in [[div_cfnr17]], and Ambohara moved the whole [[mil_3fpnpb]] forward.\nToday the war is raids and ambushes on the passes and the forest edge, and an argument within the guerrilla army about whether to talk. In 2047 the guerrillas' night raid on Ambovy's southern timber camps was beaten off; in recent years, too, the messages of the [[mil_s0196m]] have reached Ambohara through Ambaro."
+    painting: "A steep forested ravine in misty tropical mountains at dawn. Guerrillas in faded green fatigues and rubber sandals, some of them boys, file along a narrow mud path past the dark mouth of a limestone cave, carrying old rifles and mortar tubes; a plain red flag hangs limp at the cave entrance. Far below, a concrete watchtower and a dirt road wind through terraced hill fields under low cloud."
+
+  - id: cfl_xcctmg
+    names: {zh: 卡波拉边境冲突, en: Kabola Border Clashes}
+    status: frozen
+    start: "2028"
+    end: "2029"
+    places: [div_719k5s, div_gbz0qs, div_fv1vhe, div_axvb2e]
+    sides:
+      - names: {zh: 齐马罗沃, en: Tsimarovo}
+        role: {zh: 沿西南公路进攻卡波拉，要压服这块在「正统」问题上与帝国作对的飞地, en: "To advance down the South-West Road and bring to heel the enclave that defied the Reich over ideological 'orthodoxy'"}
+        states: [div_rbcxzz]
+        forces: [mil_nbgqvg, mil_hg6j37, mil_c2qwqn, mil_5xcap4]
+        commanders: [per_gecp6d, per_2jytk0, per_0tg3tf, per_s57hxr]
+      - names: {zh: 卡波拉新秩序运动, en: The New Order movement of Kabola}
+        role: {zh: 在北门公路一线守住卡波拉城和旧军港, en: "To hold Kabola city and the old naval port on the line of the North Gate road"}
+        states: [div_hm0zqz]
+        forces: [mil_pf0rgy, mil_sgfbqv]
+        commanders: [per_j4tkv3, per_b5hqrn, per_km2e2z, per_69hs8e]
+    cause:
+      zh: "[[div_hm0zqz]]的新秩序运动与[[div_rbcxzz]]意识形态同源，却在「正统」上势不两立：帝国把运动看作危险的冒险者，运动讥讽帝国是「穿制服的官僚」。卡波拉三面被帝国包围，从 2018 年夺港起两国边境就多次交火，南方战争中运动的支队又自行其是，不受帝国指挥。2028 年，帝国元首[[per_gecp6d]]下令国防军沿西南公路进攻卡波拉。"
+      en: "The New Order movement of [[div_hm0zqz]] springs from the same ideology as [[div_rbcxzz]] but is at daggers drawn with it over 'orthodoxy': the Reich sees the movement as dangerous adventurers, and the movement mocks the Reich as 'bureaucrats in uniform'. Kabola is surrounded by the Reich on three sides; there had been shooting on the border again and again since the movement seized the port in 2018, and in the Southern War its detachments went their own way under no Tsimarovan command. In 2028 the Reich Leader [[per_gecp6d]] ordered the Defence Force to advance on Kabola down the South-West Road."
+    result:
+      zh: "进攻在北门公路一线被挡住，2029 年战线在一条非军事区两侧冻结，至今没有和约。帝国把[[div_719k5s]]的南半部划为非军事区和边境禁区，沿铁丝网修了十二座混凝土观察哨，由[[mil_hg6j37]]和[[mil_5kdp10]]把守；运动在北门区段设[[mil_j17rm9]]，四个突击队轮守。两国仍挂名同在祖源轴心之内，哨兵隔着铁丝网对骂，高音喇叭互相对播，最近一次交火在 2046 年，2045 年起帝国还多次指控卡波拉的无人机越过非军事区投弹。"
+      en: "The advance was stopped on the line of the North Gate road, and in 2029 the front froze on either side of a demilitarised zone; there is still no peace. The Reich made the southern half of [[div_719k5s]] a demilitarised and restricted zone and built twelve concrete observation posts along the wire, held by the [[mil_hg6j37]] and the [[mil_5kdp10]]; the movement set up the [[mil_j17rm9]] in the North Gate Sector, manned in turn by its four assault teams. Both states still nominally belong to the Origin Axis; their sentries shout abuse across the wire and their loudspeakers broadcast at each other, the last exchange of fire was in 2046, and since 2045 the Reich has more than once accused Kabola's drones of crossing the zone to drop bombs."
+    terms:
+      zh: "没有签订停火协议，也没有第三方监督。2029 年战线冻结后，双方在两军之间留出一条非军事区，各自在本侧设哨；帝国在西南公路上设贝拉纳边境检查站，按党卫队边境大队定下的规程查验过往的人车。"
+      en: "No ceasefire was signed and no one else watches the line. When the front froze in 2029 the two sides left a demilitarised zone between their troops, each with its own posts on its own side; the Reich set up the Belana border checkpoint on the South-West Road, where people and vehicles are searched under rules laid down by the Protection Squadron Border Command."
+    casualties:
+      zh: "两年的冲突中，齐马罗沃方面阵亡约两百人，卡波拉一方约一百五十人，边境村庄的平民死亡数十人。帝国一个连在北门公路上被卡波拉第 2 突击队挡住时阵亡九人；卡波拉的突击队员缴获了帝国装甲车上的反坦克导弹。双方都关押过对方的俘虏，帝国第 2 步兵旅的情报官在前线审讯俘虏。"
+      en: "In the two years of fighting Tsimarovo lost about 200 dead, Kabola about 150, and some dozens of civilians were killed in the border villages. One Tsimarovan company lost nine men when Kabola's 2nd Assault Team stopped it on the North Gate road, and the assault team took the anti-tank missiles off the Reich's armoured vehicles. Both sides held prisoners, and the 2nd Infantry Brigade's intelligence officers questioned theirs at the front."
+    refugees:
+      zh: "冲突冻结后，[[div_719k5s]]南半部种剑麻的村子被划进非军事区和禁区，全村迁走，许多人家迁到[[div_fv1vhe]]城里；卡波拉一侧北门区段也有村子在交火中被毁。"
+      en: "When the front froze, the sisal villages in the southern half of [[div_719k5s]] fell inside the demilitarised and restricted zone and were moved out whole, many families settling in [[div_fv1vhe]]; on Kabola's side, villages in the North Gate Sector were destroyed in the fighting."
+    notes:
+      zh: "卡波拉边境冲突是祖源轴心内部的一场战争：[[div_rbcxzz]]进攻同属极右翼的[[div_hm0zqz]]，想压服这块三面被自己包围的海岸飞地。2028 年，驻贝拉纳兵营的[[mil_hg6j37]]沿西南公路向卡波拉推进，冲锋队贝拉纳分团的守备营配属作战。新秩序运动首领[[per_j4tkv3]]把[[mil_pf0rgy]]的突击队调到北门公路，[[per_b5hqrn]]指挥防守，第 2 突击队在公路上挡住了帝国的装甲车。\n2029 年攻势停在今天的非军事区一线，战线就此冻结。帝国把边境村庄迁走，筑起观察哨和铁丝网，此后[[mil_nbgqvg]]的主要任务就是守非军事区和边境检查站；运动则把守住北门公路当作建国以来最大的功绩，2029 年下令参战的两个突击队全体佩戴先锋支队战斗章。\n二十年来两边哨兵隔着铁丝网喊话、对播讲话，偶尔交火，最近一次在 2046 年。帝国的逃兵也有越过非军事区投奔运动的，如今在卡波拉训练外籍志愿者。"
+      en: "The Kabola Border Clashes were a war inside the Origin Axis: [[div_rbcxzz]] attacked [[div_hm0zqz]], as far to the right as itself, to bring to heel the coastal enclave it surrounds on three sides. In 2028 the [[mil_hg6j37]] from the Belana barracks advanced on Kabola down the South-West Road, with the garrison battalion of the Storm Detachment's Belana branch attached. The movement's head [[per_j4tkv3]] sent the assault teams of the [[mil_pf0rgy]] to the North Gate road, [[per_b5hqrn]] led the defence, and the 2nd Assault Team stopped the Reich's armoured vehicles on the road.\nIn 2029 the offensive came to a halt on what is now the demilitarised zone, and the front froze there. The Reich moved out the border villages and put up observation posts and wire, and ever since the main task of [[mil_nbgqvg]] has been to hold the zone and the border checkpoints; the movement counts the defence of the North Gate road as its greatest feat, and in 2029 ordered every member of the two assault teams that fought there to wear the Vanguard Combat Badge.\nFor twenty years the sentries have shouted and broadcast speeches at each other across the wire, with now and then an exchange of fire, the last in 2046. Some of the Reich's deserters have crossed the zone to the movement, and one of them now trains its foreign volunteers in Kabola."
+    painting: "A flat, windswept coastal plain of thorn scrub and pale limestone under a heavy grey sky. A straight asphalt road runs between two lines of barbed wire; on the near side squat concrete observation posts and old half-filled trenches, on the far side sandbagged posts and a battered pickup truck with a welded gun shield. Loudspeakers on poles face each other across the empty strip; plain black and red banners hang from them."
+
+  - id: cfl_5mtv3j
+    names: {zh: 西岸战争, en: West Coast War}
+    status: active
+    start: "2030"
+    places: [div_n49g57, div_m9kp3y, div_2e6j0g, div_ddag7p, div_2btpwg]
+    sides:
+      - names: {zh: 萨希利亚及其支援者, en: Sahiliya and those who back it}
+        role: {zh: 守住共和国北部的城镇、山口和海岸，清剿贾巴利亚武装；盟国和承包商提供资金、情报、无人机和安保, en: "To hold the republic's northern towns, passes and coast and put down the Jabaliya militants, with money, intelligence, drones and security contracts from its partners"}
+        states: [div_t5zph6, div_4f0pgt, div_38z2mg, div_3zzzry]
+        forces: [mil_8jys3z, mil_mcshya, mil_pbdwzt, mil_592dkz, mil_y6j1cm, mil_wry76w, mil_pr78zn, mil_9my8w1]
+        commanders: [per_kbmtnv, per_ex5337, per_b7p7af, per_48rqhy, per_1jgtem]
+      - names: {zh: 贾巴利亚武装, en: The Jabaliya militants}
+        role: {zh: 以「圣战」推翻他们斥为背教政权的萨希利亚共和国，守住贾巴勒丘陵和马尔萨港, en: "A 'holy war' to bring down the Sahiliyan republic, which they call an apostate state, and to hold the Jabal hills and the port of Marsa"}
+        states: [div_5b4193]
+        forces: [mil_zbgtcj, mil_8d2gzn, mil_vmhxnz, mil_xj6v8z, mil_rb42gv]
+        commanders: [per_y28fz1, per_0a6wma, per_0mz698, per_cc6dds]
+    cause:
+      zh: "大分裂后，一批在海外受训的武装人员回到西北的贾巴勒丘陵，利用部落矛盾和山民对沿海富裕城市的不满扩张势力，2018 年攻下[[div_2e6j0g]]旧堡垒，宣布建立「酋长国」，把[[div_t5zph6]]斥为背教政权。此后山区动乱不断，武装分子袭击北部的村庄和公路。2030 年，动乱演变成全面战争：贾巴利亚的北线南下攻打[[div_n49g57]]和[[div_m9kp3y]]，萨希利亚的盟友随之卷入。"
+      en: "After the Sundering a band of fighters trained abroad came back to the Jabal hills in the north-west, spread their power by playing on tribal feuds and the hill people's grudge against the rich coastal towns, took the old fort of [[div_2e6j0g]] in 2018 and proclaimed an 'emirate', branding [[div_t5zph6]] an apostate state. Unrest never left the hills after that, with militants attacking the villages and roads of the north. In 2030 it became open war: Jabaliya's Northern Front came south against [[div_n49g57]] and [[div_m9kp3y]], and Sahiliya's allies were drawn in."
+    result:
+      zh: "2032 年双方停火，萨希利亚守住了扎纳拉、姆吉尼和北部山口一线，贾巴利亚武装退回贾巴勒丘陵，但战争此后二十年时断时续，没有结束。萨希利亚在北部山口和边境修了二十多座据点，2033 年新组建[[mil_gbajcb]]守扎纳拉；贾巴利亚把北线改编成[[mil_xj6v8z]]和[[mil_rb42gv]]，在山脊上挖了七年地道，仍不时夜袭据点，2044 年夜袭第 7 号据点一仗就死了十九人。近年部分部落长老与萨希利亚政府秘密谈判，希望以特赦和发展援助换取武装人员放下武器，谈判时断时续。"
+      en: "The two sides ceased fire in 2032, with Sahiliya holding Zanara, Mjini and the line of the northern passes and the Jabaliya militants back in the Jabal hills, but the war has gone on fitfully for twenty years since and is not over. Sahiliya built more than twenty strongpoints in the northern passes and along the border and in 2033 raised the [[mil_gbajcb]] to hold Zanara; Jabaliya turned its Northern Front into the [[mil_xj6v8z]] and the [[mil_rb42gv]], spent seven years digging tunnels into the ridges and still raids the strongpoints by night: its attack on Strongpoint No. 7 in 2044 alone cost nineteen lives. In recent years some tribal elders have talked in secret with the Sahiliyan government about amnesty and development aid in return for the fighters' arms; the talks come and go."
+    terms:
+      zh: "2032 年的停火只是两军脱离接触：萨希利亚守山口和城镇，贾巴利亚武装退回丘陵，没有划定边界，也没有任何国家承认酋长国。萨希利亚的宗教学者委员会宣布酋长国的判决在教法上无效；部落长老提出的以特赦和发展援助换取缴械的方案，至今只停留在秘密谈判里。"
+      en: "The ceasefire of 2032 only pulled the armies apart: Sahiliya holds the passes and towns and the Jabaliya militants went back into the hills; no border was drawn and no state recognises the emirate. Sahiliya's Council of Religious Scholars has declared the emirate's judgments void under Islamic law, and the elders' offer of amnesty and aid for disarmament has not got beyond secret talks."
+    casualties:
+      zh: "2030 至 2032 年的公开战争中，萨希利亚军人和平民死亡约两千八百人，贾巴利亚武装死亡约两千人；此后二十年的袭击和清剿又造成一千多人死亡。2030 年冬天[[div_m9kp3y]]三次遭袭，两百多名士兵和市民阵亡；守扎纳拉山口的第 3 步兵营两年里阵亡四十多人。武装分子还在安博哈拉和努西拉制造过爆炸，马尔萨港在战争中被炸过三次，北部失去了几十座清真寺。"
+      en: "In the open war of 2030–2032 about 2,800 Sahiliyan soldiers and civilians were killed and some 2,000 of the Jabaliya militants; the raids and sweeps of the twenty years since have killed more than a thousand more. In the winter of 2030 [[div_m9kp3y]] was attacked three times and more than two hundred soldiers and townspeople died; the 3rd Infantry Battalion holding the Zanara passes lost over forty men in two years. The militants also set off bombs in Ambohara and Nusira, Marsa harbour was bombed three times, and the north lost dozens of mosques."
+    refugees:
+      zh: "萨希利亚收容了八万多名来自北部和邻国的难民，班达里港南的难民营约八万人，许多来自贾巴利亚武装控制的山区；三十多年来十四万多人逃离贾巴勒丘陵。战争最激烈的两年，许多人乘船南逃，米拉卡皇家海军的巡逻舰和坦德罗骑士团在海上接应难民船，米拉卡首都西郊的难民接待中心也收容了西岸战争的难民。"
+      en: "Sahiliya shelters more than 80,000 refugees from the north and from neighbouring states; the camp south of Bandari harbour holds about 80,000, many from the hills the Jabaliya militants control, and in more than thirty years over 140,000 people have fled the Jabal hills. In the two worst years many fled south by boat; the patrol ships of the Royal Miraka Navy and the Knights of Tendro met the refugee boats at sea, and the refugee reception centre west of Miraka's capital also took in people from the West Coast War."
+    notes:
+      zh: "西岸战争是[[div_t5zph6]]与盘踞西北贾巴勒丘陵的[[div_5b4193]]武装之间的战争。2030 年，[[mil_zbgtcj]]的北线南下，[[div_n49g57]]失守，[[div_m9kp3y]]三次遭袭；萨希利亚的[[mil_8jys3z]]承担了几乎全部地面作战，[[per_kbmtnv]]的营守住扎纳拉北面的山口，北部的清真寺组建了[[mil_y6j1cm]]。2031 年萨希利亚反攻，在恩吉亚尼公路上被[[per_0mz698]]的马图塔尼营挡住，[[per_ex5337]]的山地突击营夜袭了扎纳拉北山的营地。\n盟友各尽其力：[[div_38z2mg]]出钱出兵，派军事援助团、护航船队和运输机；[[div_4f0pgt]]不派地面部队，只提供情报和无人机；[[div_3zzzry]]的任务组按合同护卫输油管线。2032 年双方停火，萨希利亚收复了扎纳拉。\n停火没有带来和平。贾巴利亚把北线改编成阵线，在山脊里挖地道，快艇队仍袭击北部海岸，萨希利亚在山口修起一串据点。二十年来战争时断时续，北部各省的普通人承担了大部分代价。"
+      en: "The West Coast War is fought between [[div_t5zph6]] and the militants of [[div_5b4193]], dug into the Jabal hills of the north-west. In 2030 the Northern Front of the [[mil_zbgtcj]] came south, [[div_n49g57]] fell and [[div_m9kp3y]] was attacked three times; the [[mil_8jys3z]] bore almost all of Sahiliya's ground fighting, the battalion of [[per_kbmtnv]] held the passes north of Zanara, and the mosques of the north formed the [[mil_y6j1cm]]. In 2031 Sahiliya counter-attacked and was stopped on the Njiani road by the Matutani Battalion of [[per_0mz698]], while the mountain assault battalion of [[per_ex5337]] raided the militants' camps in the hills north of Zanara by night.\nThe allies each did their part: [[div_38z2mg]] gave money and men, a military aid mission, escorted convoys and transport aircraft; [[div_4f0pgt]] sent no ground troops, only intelligence and drones; a task group of [[div_3zzzry]] guarded the oil pipeline under contract. In 2032 the two sides ceased fire, with Zanara back in Sahiliyan hands.\nThe ceasefire did not bring peace. Jabaliya made its Northern Front into fronts and dug tunnels into the ridges, its speedboats still raid the northern coast, and Sahiliya has built a chain of strongpoints in the passes. For twenty years the war has come and gone, and the ordinary people of the northern provinces have paid most of its price."
+    painting: "A dry, rocky mountain pass at noon under a white-hot sky. A small whitewashed stone strongpoint with sandbagged walls clings to the slope; soldiers in sand-coloured uniforms and helmets lead a string of mules loaded with water cans up the switchback track. Below, a coastal town of flat-roofed white houses and a minaret lies beside a turquoise sea, smoke rising from one quarter; a plain green flag flies over the strongpoint."
+
+  - id: cfl_9xna5y
+    names: {zh: 安博维走私战争, en: Ambovy Smuggling War}
+    status: frozen
+    start: "2036"
+    end: "2040"
+    places: [div_0mq5n9, div_7mk501, div_jrg7ee, div_ah0qbp, div_zjhw8d]
+    sides:
+      - names: {zh: 贝洛瓦, en: Belova}
+        role: {zh: 越境打击安博维卡特尔的仓库、简易机场和走私船，切断经贝洛瓦的走私通道, en: "To strike across the border at the Ambovy cartels' warehouses, airstrips and smuggling boats and cut the smuggling route through Belova"}
+        states: [div_4f0pgt]
+        forces: [mil_b3ajzn, mil_13zteh, mil_958tbm, mil_tbbctx, mil_pr78zn, mil_kvg3k9]
+        commanders: [per_1jgtem, per_dwbz0b, per_w66dcy, per_rv9gdp, per_4x46zf]
+      - names: {zh: 安博维与三家族卡特尔, en: Ambovy and the Three Families cartel}
+        role: {zh: 卡特尔的私人武装守卫庄园、仓库和跑道，政府斥越境行动侵犯主权, en: "The cartel's private army guards its estates, warehouses and airstrips, while the government denounces the raids as a breach of its sovereignty"}
+        states: [div_sh6pkn]
+        forces: [mil_pg5wqd, mil_3xfw3h, mil_2t6mv7, mil_qzkd1g]
+        commanders: [per_5txanf, per_b676jr, per_7zfsh7, per_8jv7e0]
+    cause:
+      zh: "[[div_sh6pkn]]的「三家族」卡特尔控制着香草出口，把生意扩展到走私和违禁品，货物经香草园之间的简易机场、[[mil_3xfw3h]]的轻型飞机和东海岸的快艇运出岛外，邻国[[div_4f0pgt]]的公路、河口和码头是它最方便的通道。贝洛瓦的港口查获的走私快艇越来越多，国会要求动用军队。2036 年，贝洛瓦国防军开始越境缉毒，由 2024 年组建的[[mil_13zteh]]打头阵。"
+      en: "The 'Three Families' cartel of [[div_sh6pkn]] controls the vanilla trade and has spread into smuggling and contraband, flown out of the island from the airstrips among the vanilla gardens in the light aircraft of the [[mil_3xfw3h]] or run out by speedboat from the east coast; the roads, river mouths and quays of neighbouring [[div_4f0pgt]] were its handiest route. As Belova's ports caught more and more smuggling boats, its parliament called for the army. In 2036 the Belova Defence Force began cross-border anti-narcotics operations, with the [[mil_13zteh]] in the lead."
+    result:
+      zh: "四年的缉毒行动打掉了许多仓库和简易跑道，却没有动摇卡特尔：三家族护卫队的人数和装备至今超过国民军，2041 年总统还亲手把香草花勋章授给护卫队。2040 年双方签订停火协议，冲突冻结至今，香草公路出境处的边界成了停火线，贝洛瓦设[[mil_tbbctx]]的检查站，安博维设[[mil_82rpn5]]。停火以来那里没有再交过火，但每年收获季贝洛瓦的无人机仍在庄园的私人跑道上空盘旋。"
+      en: "Four years of operations destroyed many warehouses and airstrips but did not shake the cartel: the Three Families' Guards still outnumber and outgun the National Army, and in 2041 the president pinned the Vanilla Flower Order on them with his own hands. In 2040 the two sides signed a ceasefire and the conflict has been frozen ever since; the border where the Vanilla Road leaves Ambovy became a ceasefire line, with Belova's checkpoints held by the [[mil_tbbctx]] and Ambovy's [[mil_82rpn5]] facing them. There has been no shooting there since, but every harvest Belova's drones still circle over the private airstrips of the estates."
+    terms:
+      zh: "2040 年的停火协议冻结了香草公路一带的边界：双方的检查站隔着两百米的空地相望，按协议谁都不得在空地上停车；两国军队之间架设一部直通的联络电话；缉毒行动中查封的部分仓库在停火谈判中归还。安博维此后新设国家缉毒局，负责机场和口岸的检查。"
+      en: "The ceasefire of 2040 froze the border along the Vanilla Road: the two sides' checkpoints face each other across two hundred metres of open ground on which, by the agreement, neither side may stop a vehicle; a direct liaison telephone links the two armies; and some of the warehouses seized in the raids were handed back in the talks. Ambovy then set up a National Narcotics Directorate to inspect its airfields and border posts."
+    casualties:
+      zh: "据贝洛瓦国会的调查报告，四年中国防军和海岸警卫队阵亡二十三人、受伤六十多人，伤亡最重的是 2038 年的河口夜袭：特种作战大队在藏货点遭到埋伏，直升机冒着火力从河滩上接回四名伤员。安博维方面估计卡特尔武装和国民军死亡一百多人，边境村镇也有平民在越境打击中死伤，加油站和民房被殃及烧毁。海岸警卫队的南部巡逻支队扣押了六十多艘走私船，卡特尔的庄园跑道多次被炸。"
+      en: "According to the Belovan parliament's inquiry, the Defence Force and Coast Guard lost twenty-three dead and more than sixty wounded in four years; the worst night was the river-mouth raid of 2038, when the Special Operations Group ran into an ambush at a cache and a helicopter came down under fire on the riverbank to bring out four wounded. Ambovy reckons more than a hundred dead among the cartel's guards and the National Army, and civilians in the border towns were killed or hurt in the raids, with petrol stations and houses burned. The Coast Guard's Southern Patrol Squadron seized more than sixty smuggling boats, and the cartel's estate airstrips were bombed again and again."
+    notes:
+      zh: "安博维走私战争是[[div_4f0pgt]]对[[div_sh6pkn]]卡特尔发动的一连串越境缉毒行动。2036 到 2040 年，[[per_1jgtem]]指挥的[[mil_13zteh]]多在夜里乘快艇和直升机袭击边境上的藏货点，[[mil_tbbctx]]在[[div_jrg7ee]]守住出发阵地，[[mil_pr78zn]]派直升机和无人机夜间支援，[[mil_kvg3k9]]在南部河口拦截走私船。安博维[[mil_2t6mv7]]很少正面交战，首都的弹药库被搬进城外的庄园；与贝洛瓦交火的主要是[[mil_pg5wqd]]。\n2038 年的河口夜袭是这场战争的转折：大队在藏货点遭到埋伏，事先情报处曾书面提醒可能有埋伏，行动报告原样送交国会，引起长时间的调查。此后两国开始谈判，2040 年签订停火协议。\n停火线上的「香草前线」如今很安静：沙袋上种着香草藤，收获季两边的哨兵让运香草的卡车先过，联络电话十年里响过四百多次，大多为了越界的牛和走错路的卡车。走私没有停止，安博维仍被国际观察者称为「毒品国家」。"
+      en: "The Ambovy Smuggling War was a series of cross-border anti-narcotics operations by [[div_4f0pgt]] against the cartels of [[div_sh6pkn]]. From 2036 to 2040 the [[mil_13zteh]] under [[per_1jgtem]] struck at the caches on the border, mostly by night from speedboats and helicopters; the [[mil_tbbctx]] held the jumping-off positions in [[div_jrg7ee]], the [[mil_pr78zn]] gave night support with helicopters and drones, and the [[mil_kvg3k9]] caught smuggling boats in the southern river mouths. The [[mil_2t6mv7]] seldom stood and fought, moving the capital's ammunition stores out to the estates; most of the fighting with Belova was done by the [[mil_pg5wqd]].\nThe river-mouth raid of 2038 was the turning point: the group ran into an ambush at a cache after its intelligence branch had warned in writing that one might be waiting, the operation report went to parliament uncut, and a long inquiry followed. The two states then began to talk, and signed a ceasefire in 2040.\nThe 'vanilla front' on the ceasefire line is quiet now: vanilla vines grow on the sandbags, at harvest the sentries on both sides wave the vanilla lorries through first, and in ten years the liaison telephone has rung more than four hundred times, mostly about straying cattle and lorries on the wrong road. The smuggling has not stopped, and international observers still call Ambovy a 'narco-state'."
+    painting: "Night on a broad tropical river mouth fringed with mangroves and low hills of vanilla gardens. Two dark speedboats with soldiers in black fatigues and night goggles cut white wakes toward a lamplit wooden warehouse on stilts at the water's edge; a helicopter hangs low overhead with its searchlight on the water, and muzzle flashes spark from the jetty. A light aircraft stands on a dirt airstrip among the trees."
+  - id: cfl_t451qm
+    names: {zh: 谷地战争, en: Valley War}
+    status: ceasefire
+    start: "2020"
+    end: "2020.11"
+    places: [div_sajfdg, div_qtm3hz, div_mfg133, div_2sf0h9, div_ffenrk]
+    sides:
+      - names: {zh: 瓦尼亚一方, en: Vania}
+        role: {zh: 出兵占领下谷，自称保护谷中的瓦尼亚语居民, en: 'Sent in troops and occupied the Lower Valley, saying it was protecting the valley''s Vanian-speaking people'}
+        states: [div_mxk885]
+        forces: [mil_j7w1rs, mil_dn27tx, mil_z8cvj7, mil_3nga8e, mil_rfddtp, mil_wdy7sh]
+        commanders: [per_1f8w54, per_hgcdyt, per_tk0qm1, per_ztakgm]
+      - names: {zh: 特里瓦莱一方, en: Trivale}
+        role: {zh: 守卫下谷，失去河谷后掩护居民翻山撤出, en: 'Defended the Lower Valley, and when it was lost covered its people''s escape over the mountains'}
+        states: [div_wnxb26]
+        forces: [mil_56g3en, mil_14nb1y, mil_gv4wb9, mil_7bd6mq]
+        commanders: [per_aahk9j, per_hc7rfr, per_bvvrdy, per_j9maqr]
+      - names: {zh: 停火监督, en: Ceasefire monitors}
+        role: {zh: 参加停火谈判，牵头停火线上的国际观察团, en: Took part in the ceasefire talks and leads the international observers on the ceasefire line}
+        states: [div_a78y7e]
+        forces: [mil_f60gmh, mil_b5g31n]
+        commanders: [per_9bj373, per_vdxqxc]
+    cause:
+      zh: "下谷是特里瓦莱三条山谷中最下游的一段河谷，土地肥沃，战前是三谷的粮仓和葡萄酒产区，谷中住着穆斯林、圣火信徒，也住着说瓦尼亚语的天主教徒。2020 年夏天，联邦总理[[per_1f8w54]]以保护谷中瓦尼亚语居民为由，下令[[mil_j7w1rs]]出兵。特里瓦莱认为这只是借口，瓦尼亚要的是河谷本身。只有两个山地步兵旅、没有战斗机的[[mil_56g3en]]无力在开阔的河谷里与装甲部队交战，只能退守谷口和山口。"
+      en: "The Lower Valley is the lowest reach of Trivale's three valleys, fertile land that before the war was the country's granary and wine country, home to Muslims and Hearth faithful and also to Vanian-speaking Catholics. In the summer of 2020 Federal Chancellor [[per_1f8w54]], saying he was protecting the valley's Vanian-speaking people, ordered the [[mil_j7w1rs]] in. Trivale held that this was a pretext and that Vania wanted the valley itself. The [[mil_56g3en]], with two mountain infantry brigades and no combat aircraft, could not meet armour on the open valley floor and fell back to the valley mouths and the passes."
+    result:
+      zh: "停火线至今没有变成边界，也没有和约。瓦尼亚没有把下谷并入任何一个省，而是设立[[div_sajfdg]]，由联邦国防部下属的军政署戒严管理，原居民只有「占领区居民证」，战后迁来的瓦尼亚语移民享有完整的公民权。没有任何国家承认瓦尼亚对下谷的主权。特里瓦莱要求无条件归还下谷、让难民返乡；瓦尼亚要求特里瓦莱先修改宪法，保障谷中瓦尼亚语居民的权利。谷中的[[org_3qvksg]]不时袭击军政署的车队和移民定居点。"
+      en: "The ceasefire line has never become a border, and there is no peace treaty. Vania joined the valley to no province but made it the [[div_sajfdg]], under martial law and a military administration of the federal Ministry of Defence; the original inhabitants hold only an 'occupied zone residence card', while the Vanian-speaking settlers who came after the war have full citizenship. No state recognises Vania's sovereignty over the valley. Trivale demands its unconditional return and the refugees' right to go home; Vania demands that Trivale first change its constitution to guarantee the rights of the valley's Vanian speakers. The [[org_3qvksg]] in the valley now and then attacks the administration's convoys and the settlers' settlements."
+    terms:
+      zh: "2020 年 11 月签订停火协议，特里瓦莱总理[[per_aahk9j]]签字后于 12 月辞职。协议划定停火线和线前的禁区，迫击炮不得进入停火线地段，双方封存的武器由国际核查员定期清点；[[div_a78y7e]]牵头的国际观察团在线上驻守至今，[[mil_f60gmh]]是它的主力。特里瓦莱的下谷停火线联络处每月在停火线的老桥边与下谷军政署和观察团会晤一次，处理越线的牧群、失踪者的遗骸和过线探亲的申请。"
+      en: "A ceasefire was signed in November 2020; Trivale's Prime Minister [[per_aahk9j]] signed it and resigned in December. The agreement drew the ceasefire line and a restricted zone in front of it, kept mortars out of the line sectors and had the parties' stored weapons counted regularly by international inspectors; the international observers led by [[div_a78y7e]] have been on the line ever since, with the [[mil_f60gmh]] as their mainstay. Trivale's Lower Valley Ceasefire Liaison Office meets the Lower Valley Military Administration and the observers once a month by the old bridge on the line to settle straying herds, the remains of the missing and requests to cross to visit family."
+    casualties:
+      zh: "特里瓦莱估计国防军阵亡约四百人，下谷平民死亡和失踪约一千一百人，许多圣火村庄被毁；联邦国防军阵亡约一百五十人，仅下谷北口的一个医疗连就登记了三百多名伤员。特里瓦莱国防军在下谷的阵地失守，弹药大部分落进瓦尼亚人手里。战后联邦军事检察处调查本国士兵抢劫和虐待下谷平民的案件，起诉了十一人。"
+      en: "Trivale reckons that about 400 of its soldiers were killed and about 1,100 Lower Valley civilians killed or missing, and many Hearth villages were destroyed; the Federal Armed Forces lost about 150 dead, and a single medical company at the northern mouth of the valley registered more than 300 wounded. Trivale's positions in the valley were overrun and most of their ammunition fell into Vanian hands. After the war the federal military prosecution service investigated Vanian soldiers for looting and abusing Lower Valley civilians and charged eleven."
+    refugees:
+      zh: "十几万下谷居民，大多是穆斯林和圣火信徒，翻过北口和南山口逃进三谷，边防和海岸警卫队在后来的停火线口岸上一个月就登记了四万多人，也有人沿海岸坐渔船逃到萨兰巴尔，或远走塞韦尔纳。如今仍有约十四万人住在[[div_ffenrk]]东坡和[[div_shqvjj]]北坡的临时住区里，帐篷换成了板房又换成了砖房，仍然没有正式门牌。难民的到来让特里瓦莱按八十年前人口定下的教派配额更难维持。"
+      en: "More than a hundred thousand people of the Lower Valley, most of them Muslims and Hearth faithful, fled over the northern mouth and the southern pass into the three valleys; the Border and Coast Guard registered over 40,000 of them in a single month at what became the ceasefire crossing, and others fled along the coast in fishing boats to Salambar or went on to Severna. About 140,000 still live in the temporary settlements on the east slope of [[div_ffenrk]] and the north slope of [[div_shqvjj]], where tents gave way to huts and then brick houses, still without official house numbers. Their arrival has made Trivale's faith quotas, fixed by the population of eighty years ago, harder still to keep."
+    notes:
+      zh: "谷地战争是 2020 年[[div_mxk885]]与[[div_wnxb26]]为下谷打的一场战争，只打了几个月，却留下了维德拉岛上最久的一条停火线。[[mil_dn27tx]]第 7 机械化旅第 3 机械化步兵营在营长[[per_hgcdyt]]带领下第一个进入下谷，[[mil_z8cvj7]]第 4 装甲旅第 12 装甲营是第一个开进河谷的坦克营，瓦尼亚的直升机和无人机几乎没有遇到抵抗。\n[[mil_14nb1y]]第 2 山地步兵营在下谷北口的公路上守了九天，连长[[per_hc7rfr]]左眉负伤；[[mil_gv4wb9]]的[[per_bvvrdy]]连在南山口掩护难民翻山三天三夜。国防军守不住河谷，却守住了南北两个山口，十几万居民因此得以撤出，三个共同体的议员一致向全军集体授予三谷勋章。11 月停火，两国总理都在停火后辞职。\n三十年后，下谷仍由军政署戒严管理，约十四万难民仍住在梅杜里和萨兰巴尔的临时住区里，塞韦尔纳的观察员仍在线上。每年 11 月的停火纪念日，停火线两边的人走到铁丝网前，隔着线喊出亲人和村庄的名字。"
+      en: "The Valley War was fought in 2020 between [[div_mxk885]] and [[div_wnxb26]] over the Lower Valley. It lasted only a few months but left the longest-standing ceasefire line on Vedra. The 3rd Mechanised Infantry Battalion of the 7th Mechanised Brigade, [[mil_dn27tx]], under [[per_hgcdyt]], was first into the valley, and the 12th Armoured Battalion of the 4th Armoured Brigade, [[mil_z8cvj7]], was the first tank battalion in; Vanian helicopters and drones met almost no resistance.\nThe 2nd Mountain Infantry Battalion of the [[mil_14nb1y]] held the road at the northern mouth of the valley for nine days, its company commander [[per_hc7rfr]] wounded over the left eyebrow, and [[per_bvvrdy]]'s company of the [[mil_gv4wb9]] covered the refugees crossing the southern pass for three days and nights. The Defence Force could not hold the valley but held both passes, so that more than a hundred thousand people got out, and the deputies of all three communities voted the whole force the Order of the Three Valleys. A ceasefire came in November, and both prime ministers resigned after it.\nThirty years on the valley is still under the military administration and martial law, some 140,000 refugees still live in the temporary settlements of Meduri and Salambar, and Severna's observers are still on the line. Each November, on the anniversary of the ceasefire, people on both sides walk up to the wire and call out the names of their relatives and villages across it."
+    painting: "Late autumn at the mouth of a fertile mountain valley: terraced vineyards and stone villages on the valley floor, smoke rising from a burning hamlet far below. On a narrow road among boulders, soldiers of a small mountain army in grey-green uniforms crouch beside mortars, while a long column of refugees with mules, carts and bundles climbs toward a high pass under low grey cloud and the first snow on the peaks."
+
+  - id: cfl_sn9ded
+    names: {zh: 布拉什科冲突, en: Brashko Conflict}
+    status: frozen
+    start: "2035"
+    end: "2035"
+    places: [div_2s5x7j, div_17k2jt, div_1sm7qg, div_v5cf47, div_c5katn, div_27g0z6]
+    sides:
+      - names: {zh: 联邦一方, en: The federation}
+        role: {zh: 宣布公投无效，守住省内北部和米罗湖省一侧的停火线, en: 'Declared the referendum void and held the north of the province and the line on the Lake Miro side'}
+        states: [div_mxk885]
+        forces: [mil_zs3p7v, mil_36renz, mil_wdy7sh, mil_rr6fpa, mil_ev4pke]
+        commanders: [per_dfbqhg, per_4516qt, per_fe2y6y, per_5f0fes]
+      - names: {zh: 布拉什科分离政权, en: Brashko's breakaway regime}
+        role: {zh: 宣布成立布拉什科共和国，以武力守住省会和大部分土地, en: 'Proclaimed the Republic of Brashko and held the provincial capital and most of the land by force'}
+        states: []
+        commanders: [per_bvcph2, per_0z1ewj]
+      - names: {zh: 卡斯特里亚一方, en: Kastria}
+        role: {zh: 承认并武装分离政权，封锁边境，斡旋停火, en: 'Recognised and armed the breakaway regime, closed its border and brokered the ceasefire'}
+        states: [div_srn7wv]
+        forces: [mil_5gqf1b, mil_akm0ar, mil_10h1hb, mil_wa20bg, mil_vmzq9b, mil_8thaf7]
+        commanders: [per_8hsr1c, per_p2ckbp, per_vz0pd7]
+    cause:
+      zh: "布拉什科是瓦尼亚东部一个贫穷的边境省份，种小麦和甜菜，许多人觉得联邦把它的税收拿去补贴了别处。2034 年联邦削减边境省份的修路和办学拨款，省议会议长[[per_bvcph2]]退出[[pty_jqnwrm]]，与人组建布拉什科家园运动。2035 年他主持省议会通过独立公投决议，在一场有争议的公投后宣布成立布拉什科共和国，联邦宣布公投无效。宣布独立的当夜，[[mil_zs3p7v]]第 9 步兵旅第 21 摩托化步兵营的大部分官兵随营长[[per_0z1ewj]]带着装备投向分离政权，这是联邦陆军历史上唯一一次成建制叛逃，战斗随即在丘陵里打响。"
+      en: "Brashko is a poor border province in the east of Vania, growing wheat and sugar beet, where many felt the federation took its taxes to subsidise other places. In 2034, when the federation cut the road and school money of the border provinces, the speaker of the provincial assembly, [[per_bvcph2]], left the [[pty_jqnwrm]] and helped found the Brashko Homeland Movement. In 2035 he steered the assembly's vote for an independence referendum and, after a disputed ballot, proclaimed the Republic of Brashko; the federation declared the referendum void. On the night of the declaration most of the 21st Motorised Infantry Battalion of the 9th Infantry Brigade, [[mil_zs3p7v]], went over to the breakaway regime with its equipment under its commander, [[per_0z1ewj]], the only defection of a whole unit in the federal army's history, and fighting broke out in the hills."
+    result:
+      zh: "冲突冻结至今。停火线把省会[[div_1sm7qg]]、[[div_v5cf47]]、[[div_17k2jt]]城区和米罗湖的大部分水面划在分离政权一边，联邦只控制省内北部与米罗港相接的一小块。布拉什科共和国有自己的总统、议会、[[org_3z41dc]]和货币，只有卡斯特里亚承认它；卡斯特里亚为它提供贷款、武器和电力，它的商品经列维纳港出口，走私的香烟、燃料和武器经它的检查站流向全岛。联邦坚持谈判，提出可以给布拉什科与阿尔沙韦提一样的高度自治，[[pty_f163h4]]则主张用武力收复。"
+      en: "The conflict has been frozen ever since. The ceasefire line leaves the capital [[div_1sm7qg]], [[div_v5cf47]], the town of [[div_17k2jt]] and most of Lake Miro on the regime's side; the federation holds only a small strip in the north of the province where it meets Miroport. The Republic of Brashko has its own president, assembly, [[org_3z41dc]] and currency, and only Kastria recognises it; Kastria gives it loans, arms and electricity, its goods are exported through the port of Levina, and smuggled cigarettes, fuel and arms flow through its checkpoints across the island. The federation holds to negotiation and offers Brashko the same high autonomy as Arshaveti; the [[pty_f163h4]] wants it retaken by force."
+    terms:
+      zh: "2035 年停火由卡斯特里亚总理[[per_8hsr1c]]斡旋达成，停火谈判此后又断断续续进行了两年，没有达成任何政治解决。停火线由双方军队各守一边，检查站每天只开放几个小时，乌兹达尔城北的老桥两头各有一个检查站；双方的军机都不得飞越停火线。米罗湖上的扣船事件交给两国在米罗港的联合委员会处理；2038 年起，每年麦收时检查站延长开放，让被停火线分开的农民去另一边收麦，当地人叫「收麦周」。"
+      en: "The 2035 ceasefire was brokered by Kastria's Prime Minister, [[per_8hsr1c]], and ceasefire talks went on fitfully for two more years without any political settlement. Each side's army holds its own side of the line; the checkpoints open only a few hours a day, and the old bridge north of Uzdal has a checkpoint at each end; neither side's military aircraft may fly over the line. Boat seizures on Lake Miro go to the two states' joint commission in Miroport, and since 2038 the checkpoints have stayed open longer at harvest time so that farmers cut off by the line can bring in their wheat on the other side, the 'harvest week'."
+    casualties:
+      zh: "半年的战斗中，联邦国防军和边防部队阵亡约二百三十人，布拉什科国民卫队阵亡约三百人，平民死亡约四百人，乌兹达尔北部和维德里纳以南的村庄受损最重。停火线两侧至今留着雷场，联邦工兵每年春耕前替线外的村子清查田边的地雷，卡斯特里亚一侧也有军官在冲突第二年被旧地雷炸伤。"
+      en: "In half a year of fighting the Federal Armed Forces and the border service lost about 230 dead, the Brashko National Guard about 300, and about 400 civilians were killed; the villages of northern Uzdal and south of Vidrina suffered worst. Minefields still lie on both sides of the line; federal engineers clear the field edges for villages beyond it before each spring ploughing, and on the Kastrian side an officer was maimed by an old mine in the conflict's second year."
+    refugees:
+      zh: "战事把几万人赶出家园。不愿留在分离政权一侧的家庭逃到停火线北面，住进乌兹达尔北部和[[div_c5katn]]城北的临时安置区，一住就是十几年；冲突爆发时，边防和海岸警卫队调集巡逻艇和渔船，从[[div_27g0z6]]以南的海岸撤出了两千多名平民。布拉什科被迫离乡者协会替上千户人家向联邦讨到了补偿。分离政权一侧的年轻人则大量去了卡斯特里亚。"
+      en: "The fighting drove tens of thousands from their homes. Families unwilling to stay on the regime's side fled north of the line to temporary resettlement areas in northern Uzdal and north of [[div_c5katn]], where many have lived for more than a decade; when the fighting broke out the Border and Coast Guard gathered patrol boats and fishing boats and evacuated more than 2,000 civilians from the coast south of [[div_27g0z6]]. The Association of Brashko's Displaced has won compensation from the federation for more than a thousand households. On the regime's side, young people have left in great numbers for Kastria."
+    notes:
+      zh: "布拉什科冲突是 2035 年布拉什科宣布独立后，[[div_mxk885]]与分离政权在丘陵里打的半年仗，以及此后冻结至今的停火线。第 21 摩托化步兵营叛逃以后，第 9 步兵旅第 23 步兵营营长[[per_4516qt]]在乌兹达尔北部顶了半年，守住了联邦一侧的那一小块；第 5 机械化旅旅长[[per_fe2y6y]]率旅连夜开上停火线北段，在维德里纳以南挖下的战壕至今还在用。联邦总理[[per_dfbqhg]]没有下令进攻收复全省，空军奉命不越线，统一阵线至今骂她「丢掉布拉什科的人」。\n[[div_srn7wv]]是这场冲突的另一方：它承认了布拉什科共和国，派「志愿顾问」，从日特纳口岸放出「人道物资」车队，在北部边境修起封锁线，2036 年局势最紧张时把[[mil_wa20bg]]北移到三角洲待命，同时又由总理[[per_8hsr1c]]斡旋了停火。\n十五年后，布拉什科由总统[[per_bvcph2]]和卫队司令[[per_0z1ewj]]管着，工资只有停火线北面的一半。乌兹达尔老桥的栏杆上挂满了被分开的人刻着两个名字的锁，两边的哨兵每年一起取下生锈的锁，这是他们唯一一起做的事。"
+      en: "The Brashko Conflict is the half year of fighting in the hills between [[div_mxk885]] and the breakaway regime after Brashko declared independence in 2035, and the ceasefire line frozen ever since. After the 21st Motorised Infantry Battalion went over, [[per_4516qt]]'s 23rd Infantry Battalion of the 9th Infantry Brigade held out in northern Uzdal for six months and kept the small federal strip; [[per_fe2y6y]] took the 5th Mechanised Brigade onto the northern sector of the line overnight, and the trench it dug south of Vidrina is still in use. Federal Chancellor [[per_dfbqhg]] did not order an offensive to retake the province and the air force was forbidden to cross the line; the Unity Front still calls her 'the woman who lost Brashko'.\n[[div_srn7wv]] is the conflict's other party: it recognised the Republic of Brashko, sent 'volunteer advisers', let 'humanitarian supply' convoys out through the Zhitna crossing, built a cordon along its northern border and in the tense year of 2036 moved the [[mil_wa20bg]] north to the delta for four months, while its Prime Minister, [[per_8hsr1c]], brokered the ceasefire.\nFifteen years on Brashko is run by President [[per_bvcph2]] and Guard commander [[per_0z1ewj]], and wages are half those north of the line. The railings of the old bridge at Uzdal are hung with padlocks engraved with two names by people the line divided, and once a year the sentries of both sides take down the rusted locks together, the one thing they do together."
+    painting: "Rolling fields of wheat stubble and sugar beet on a flat eastern coast in autumn, a fresh trench line with sandbags and coils of barbed wire along a field edge. Soldiers in olive uniforms with tracked infantry fighting vehicles hold a farm track; across the fields smoke drifts over a small grey town of apartment blocks and a church tower, and a medical helicopter comes in low under a pale overcast sky."
+
+  - id: cfl_qgvws6
+    names: {zh: 托尔卡叛乱, en: Torka Insurgency}
+    status: active
+    start: "2030"
+    places: [div_5ztd7v, div_6hgm3y, div_3qr19q, div_c3q02v, div_se7ezd, div_1pwcke]
+    sides:
+      - names: {zh: 联邦一方, en: The federation}
+        role: {zh: 平叛，守住城镇和公路，在自治区实行戒严, en: 'Fights the insurgency, holds the towns and roads and keeps the region under martial law'}
+        states: [div_mxk885]
+        forces: [mil_ffz9eg, mil_7jxx5r, mil_rfddtp, mil_wwf4vs, mil_za436r, mil_ev4pke]
+        commanders: [per_hgcdyt, per_e00hfw, per_4n8vhy, per_ztakgm, per_h3d3km]
+      - names: {zh: 托尔卡解放阵线, en: Torka Liberation Front}
+        role: {zh: 武装叛乱，要求真正的自治和归还森林, en: 'Armed insurgency for real autonomy and the return of the forests'}
+        states: []
+        commanders: [per_y84njg, per_r1q52a]
+    cause:
+      zh: "瓦尼亚联邦成立时，托尔卡的部落首领没有参加自治谈判，托尔卡只得到名义上的自治区地位，实权在联邦任命的官员手里，居民只有部分公民权。几十年的贫困、官员的腐败和外地公司对森林的大肆砍伐积累了不满，山村的请愿委员会请愿、打官司多年没有结果，开始封堵运木材的山路。2030 年，一次封路被驱散、几名山民死亡之后，委员会里的一部分人进山宣布成立[[pty_h98d4b]]，组建[[org_1t8vxj]]，联邦随即在托尔卡实行戒严，把阵线列为恐怖组织。"
+      en: "When the Vanian federation was founded the clan chiefs of Torka stayed out of the autonomy talks, and Torka received autonomy in name only, with real power in the hands of federally appointed officials and only partial citizenship for its people. Decades of poverty, corrupt officials and the wholesale felling of the forests by outside companies built up anger; the village petition committees petitioned and sued for years to no effect and began blocking the logging roads. In 2030, after a blockade was broken up and several mountain people died, some of the committees' members went into the mountains, proclaimed the [[pty_h98d4b]] and formed the [[org_1t8vxj]]; the federation put Torka under martial law and listed the Front as a terrorist organisation."
+    result:
+      zh: "叛乱至今没有结束。游击队控制着自治区大部分的高山牧场和森林，在山村里征收「山林税」、办帐篷学校；联邦军队守着[[div_6hgm3y]]、[[div_3qr19q]]两座城和连接它们的公路，城镇实行戒严和夜间宵禁。2039 年起，[[mil_ffz9eg]]统管平叛，命令是「守住公路和城镇，不进森林」。联邦拒绝了[[div_a78y7e]]的调停，说这是内政；[[pty_ncer3e]]和[[pty_9f9qks]]主张停火谈判、给托尔卡真正的自治，[[pty_f163h4]]主张彻底剿灭。"
+      en: "The insurgency has not ended. The guerrillas hold most of the region's high pastures and forests, levying a 'forest tax' and running tent schools in the villages; the federal army holds [[div_6hgm3y]] and [[div_3qr19q]] and the road between them, under martial law and a night curfew. Since 2039 the [[mil_ffz9eg]] has run the campaign, under the order 'hold the roads and towns, do not go into the forest'. The federation has turned down [[div_a78y7e]]'s offer to mediate as an internal matter; the [[pty_ncer3e]] and the [[pty_9f9qks]] want a ceasefire, talks and real autonomy for Torka, and the [[pty_f163h4]] wants the guerrillas wiped out."
+    casualties:
+      zh: "约二十年来，叛乱造成几千人死亡。人权组织记录了游击队强征少年、处决被指为告密者的平民、在公路上埋设炸弹，也记录了联邦军队在山区搜查时的过激行为；2036 年两起村庄被焚的事件至今在联邦总检察院立案调查。联邦方面的伤亡多出在公路上：2032 年杜赫瓦以北的车队遇伏，托尔卡北路上排爆的工兵被炸伤，2044 年南山口公路的伏击中又有两名士兵阵亡；一名医疗后送直升机驾驶员说，他一个人就从托尔卡山里和停火线上接出过六百多名伤员。"
+      en: "In some twenty years the insurgency has killed several thousand people. Human-rights groups have recorded the guerrillas' forced recruitment of teenagers, their executions of civilians accused of informing and their roadside bombs, and also the federal army's abuses in its searches of the mountains; two village burnings of 2036 are still under investigation by the federal prosecutor. Federal losses fall mostly on the roads: a convoy was ambushed north of Dukhva in 2032, engineers clearing the Torka north road have been maimed, and two soldiers died in an ambush on the South Pass road in 2044; one medical evacuation pilot says he alone has flown out more than 600 wounded from the Torka mountains and the ceasefire lines."
+    refugees:
+      zh: "几万人逃离家园。很多人向北去了塞韦尔纳，那里如今住着几万托尔卡人，阵线的政治局也设在塞韦尔纳首都；从山上搬下来的人住进托尔卡城河岸的营地和各地的安置点，山区的孩子被送到首府的寄宿学校。杜赫瓦的年轻人不是进了山，就是去了外地。"
+      en: "Tens of thousands have fled their homes. Many went north to Severna, where tens of thousands of people from Torka now live and where the Front's Political Bureau sits; those who came down from the mountains live in the riverside camp in Torka town and in settlements elsewhere, and the mountain children are sent to boarding schools in the regional capital. Dukhva's young people have either gone into the mountains or left."
+    notes:
+      zh: "托尔卡叛乱是瓦尼亚托尔卡自治区山区的武装叛乱，2030 年爆发，至今仍在继续。最初几年，[[org_1t8vxj]]屡次截断公路，在托尔卡北路上埋土制炸弹，联邦组建车队护送营，2031 年组建[[mil_za436r]]，2033 年联邦议院规定无人机只侦察、不挂弹。2034 年到 2039 年由[[mil_rfddtp]]师长[[per_hgcdyt]]指挥，是平叛最艰难的五年，也留下了两起焚村事件。\n2039 年联邦成立[[mil_ffz9eg]]，把[[mil_3nga8e]]的[[mil_7jxx5r]]整旅调来，定下「守住公路和城镇，不进森林」的命令，此后战线大体不动。游击队几次分裂，一支接受大赦下山，其余退进更深的山里；2041 年起由化名[[per_y84njg]]的前护林员统领，政治局主席[[per_r1q52a]]在塞韦尔纳首都对外发声，两人只通信。\n今天的托尔卡白天集市照常开张，检查站的士兵连奶酪也要切开看看；天黑以后街上就空了，山里的号角只在婚礼上才能听到。联邦关系部通过中间人与游击队有过试探接触，却没有谈判。"
+      en: "The Torka Insurgency is the armed rebellion in the mountains of Vania's Torka Autonomous Region, which broke out in 2030 and goes on today. In the first years the [[org_1t8vxj]] cut the roads again and again and planted home-made bombs on the Torka north road; the army formed a convoy escort battalion and in 2031 the [[mil_za436r]], and in 2033 the Federal Assembly ruled that the drones would only watch and carry no weapons. From 2034 to 2039 [[per_hgcdyt]], commanding the [[mil_rfddtp]], led the hardest five years of the campaign, which also left two village burnings.\nIn 2039 the federation set up the [[mil_ffz9eg]], brought in the whole [[mil_7jxx5r]] of the [[mil_3nga8e]] and laid down the order 'hold the roads and towns, do not go into the forest', and the lines have hardly moved since. The guerrillas have split several times, one band accepting an amnesty and coming down from the mountains while the rest withdrew deeper; since 2041 they have been led by a former forest ranger known as [[per_y84njg]], while the Political Bureau chairman, [[per_r1q52a]], speaks for the Front from the capital of Severna; the two only exchange letters.\nToday the Torka market still opens by day, and soldiers at the checkpoints cut open even the cheeses; after dark the streets are empty, and the mountain horns are heard only at weddings. The Ministry of Federal Relations has put out feelers through intermediaries, but there have been no talks."
+    painting: "A deep forested mountain valley at dusk: a winding logging road blocked by a checkpoint of sandbags and a wheeled armoured vehicle, where mountain infantry in olive-green search a horse cart piled with wool bales. Stone houses with flat roofs and a small fire altar cluster by the river below; above, dark fir forest and high pastures fade into mist, and a thin column of smoke rises from a distant ridge."
+
+  - id: cfl_b05hpy
+    names: {zh: 南塔拉什独立运动, en: South Talash Independence Movement}
+    status: frozen
+    start: "2035"
+    places: [div_g113sd, div_g3ghz0, div_crdqta, div_r1tf88]
+    sides:
+      - names: {zh: 宗主国瓦尼亚, en: "Vania, the ruling power"}
+        role: {zh: 不承认独立，封锁殖民地的港口和渔场, en: 'Refuses to recognise independence and blockades the colony''s ports and fishing grounds'}
+        states: [div_mxk885]
+        forces: [mil_vcq275, mil_897fmn, mil_77d7h3, mil_hjvze1]
+        commanders: [per_dvxvvg, per_y4r4j6, per_kjzsxx, per_0g1njx, per_4av5vh]
+      - names: {zh: 南塔拉什人民共和国, en: People's Republic of South Talash}
+        role: {zh: 宣布独立，以人民委员会和民兵管理岛上大部分村庄, en: 'Declared independence and runs most of the island''s villages through its people''s committees and militia'}
+        states: []
+        commanders: [per_yksw9w, per_v5qxvt]
+      - names: {zh: 承认与庇护, en: Recognition and refuge}
+        role: {zh: 唯一承认南塔拉什，收容从南边来的人, en: 'The only state to recognise South Talash; shelters those who come from the south'}
+        states: [div_pz96n8]
+        forces: [mil_baeefk, mil_k587ry, mil_ft780m]
+        commanders: [per_v77yj5]
+    cause:
+      zh: "王国解体时，塔拉什岛北半部的岛民赶走了总督，南半部却被并进瓦尼亚联邦，成了联邦仅剩的殖民地。岛民只有「殖民地居民证」，不能在联邦议院选举中投票，到本岛工作要申请许可，土地和渔场的大部分归联邦和本岛的公司所有。殖民地的抗议运动逐渐升级为独立运动，2035 年岛民在一次没有得到联邦承认的公投后宣布成立南塔拉什人民共和国，建立人民委员会和自己的民兵。"
+      en: "When the kingdom broke up the islanders of northern Talash drove out the governor, but the southern half was taken into the Vanian federation and became its last colony. The islanders hold only a 'colony residence card', cannot vote in Federal Assembly elections and need permits to work on the main island, and most of the land and fishing grounds belong to the federation and main-island companies. The colony's protest movement grew into an independence movement, and in 2035, after a referendum the federation did not recognise, the islanders proclaimed the People's Republic of South Talash and set up people's committees and a militia of their own."
+    result:
+      zh: "联邦没有像对布拉什科那样出兵，而是从 2036 年起封锁殖民地的港口和渔场，同时提出给岛民「部分公民权」，被人民委员会以「不要半张护照」拒绝。如今法律上南塔拉什仍是殖民地，总督[[per_dvxvvg]]的政令却只在佐瓦里港口和总督府周围几条街有效，岛上大部分村庄和佐瓦里老城由人民委员会收税、办学。[[div_pz96n8]]的抽签大会每年表决是否继续承认南塔拉什，每次都以较大多数通过，瓦尼亚则从 2037 年起限制塔拉什渔船进入南边的渔场。"
+      en: "The federation did not send in troops as it had in Brashko; from 2036 it blockaded the colony's ports and fishing grounds, while offering the islanders 'partial citizenship', which the people's committees refused as 'half a passport'. In law South Talash is still a colony, but Governor [[per_dvxvvg]]'s orders run only in Zovari harbour and the few streets around the governor's residence, and most of the island's villages and Zovari's old town pay taxes to and send their children to the schools of the people's committees. The Lot Assembly of [[div_pz96n8]] votes every year on whether to go on recognising South Talash, always by a wide margin, and since 2037 Vania has kept Talash's fishing boats out of the southern grounds."
+    terms:
+      zh: "双方没有停火协议，只有默契。驻军与人民民兵约定不在总督府检查站前持枪对峙，十几年来一直维持；总督府和人民委员会没有正式往来，只在卫生部门之间交换疫苗和药品。封锁规则把药品、疫苗和渔船上的病人列为一律放行。塔拉什海岸警卫队与瓦尼亚巡逻队之间有无线电热线，每次扣船后由双方值班军官直接通话。"
+      en: "There is no ceasefire agreement, only understandings. The garrison and the people's militia agreed not to face each other with weapons in front of the governor's checkpoint, and have kept to it for more than a decade; the governor's office and the people's committees have no formal dealings but their health departments exchange vaccines and medicines. The blockade rules let medicines, vaccines and sick people on fishing boats through without exception. The Talash Coast Guard and the Vanian patrols keep a radio hotline, and after every seizure the duty officers of both sides speak directly."
+    casualties:
+      zh: "这场运动没有发生战斗，也没有公布的死亡人数。代价主要是经济上的：封锁让渔业和珍珠出口大幅萎缩，渔民收入减半，种植园停工，佐瓦里的冷库空了一半；塔拉什渔船一越线就被扣下，船主要交一大笔罚款赎船。塔拉什公民权利协会也记录了人民民兵拘押批评者的案件。"
+      en: "The movement has seen no fighting and no published death toll. Its cost is mostly economic: the blockade has shrunk fishing and pearl exports, halved fishermen's incomes, idled the plantations and left half of Zovari's cold stores empty; Talash boats that cross the line are seized and their owners must pay heavy fines to get them back. The Talash Civil Rights Association has also recorded the people's militia detaining critics."
+    refugees:
+      zh: "两万多名南塔拉什人去了北面的塔拉什共和国，大多先在[[div_r1tf88]]的码头上岸或经奥罗蒂边界检查站登记，住进河谷边的接待村或首都的「南来人街」；也有人游过分界线的水湾。更多的年轻人坐小船偷渡到北面，或者到瓦尼亚本岛打黑工，只在海龟产卵的季节回家。"
+      en: "More than 20,000 people from South Talash have gone north to the Republic of Talash, most landing first at the quays of [[div_r1tf88]] or registering at the Oroti border checkpoint, and living in the reception village by the river valley or on 'Southerners' Street' in the capital; some swam the inlet on the dividing line. More young people slip north by small boat or work illegally on the Vanian main island, coming home only in the turtle-nesting season."
+    notes:
+      zh: "南塔拉什独立运动是瓦尼亚南塔拉什殖民地的岛民争取自己做主的运动。2035 年，在布拉什科宣布独立的同一年，岛民在一次未获承认的公投后宣布成立南塔拉什人民共和国；2036 年[[div_pz96n8]]的抽签大会承认了它，联邦则开始封锁殖民地。[[mil_897fmn]]的巡逻艇在佐瓦里湾口和外海拦查渔船，[[mil_77d7h3]]的巡逻舰轮流南下，被封锁的渔船整排停在总督府窗下的码头上。\n这是维德拉岛上唯一没有开过一枪的分离冲突。[[mil_vcq275]]从当初还能开车到西瓦图里，退到只守港口和总督府周围几条街；人民委员会由各街区居民大会推举，[[div_g3ghz0]]的主席是[[per_yksw9w]]，[[div_crdqta]]的主席是[[per_v5qxvt]]。\n运动处在冻结之中：联邦不承认，也不出兵；人民委员会不接受部分公民权，也不动武。佐瓦里老城墙上画着从殖民者登陆到举着白色圆片的抗议人群的壁画，总督府每隔一段时间派人涂掉，第二天早上新的壁画又会出现。"
+      en: "The South Talash Independence Movement is the islanders' struggle to govern themselves in Vania's South Talash Colony. In 2035, the year Brashko declared independence, the islanders proclaimed the People's Republic of South Talash after a referendum no one else recognised; in 2036 the Lot Assembly of [[div_pz96n8]] recognised it and the federation began its blockade. Patrol boats of the [[mil_897fmn]] stop fishing boats at the mouth of Zovari bay and out at sea, ships of the [[mil_77d7h3]] take turns sailing south, and the blockaded boats lie in rows at the quay beneath the governor's windows.\nIt is the only separatist conflict on Vedra in which no shot has been fired. The [[mil_vcq275]], which once could drive to Sivaturi, now holds only the harbour and a few streets round the governor's residence; the people's committees are chosen by neighbourhood assemblies, with [[per_yksw9w]] chairing the one in [[div_g3ghz0]] and [[per_v5qxvt]] the one in [[div_crdqta]].\nThe movement is frozen: the federation neither recognises it nor sends troops, and the committees neither accept partial citizenship nor take up arms. The walls of Zovari's old town are painted with murals from the landing of the colonists to crowds holding up white discs; every so often the governor's office has them painted over, and by the next morning new ones have appeared."
+    painting: "A small tropical harbour town on a bay at sunset: rows of idle wooden fishing boats moored tightly along a stone quay, a grey patrol boat lying across the mouth of the bay. A white stone colonial building with a flagpole bearing a plain blue and white field stands on the green hillside above; below, the old town's whitewashed walls are covered with colourful murals of pearl divers, and islanders in light cotton clothes gather on the waterfront."
+
+  - id: cfl_12gg11
+    names: {zh: 察尔塔紧急状态, en: Tsarta Emergency}
+    status: active
+    start: "2040.03"
+    places: [div_z356kj, div_9za5qr, div_8hw8jx, div_qn0ekj, div_qf3hzs]
+    sides:
+      - names: {zh: 卡斯特里亚中央, en: The Kastrian government}
+        role: {zh: 暂停自治、中央直接管理，镇压抵制运动, en: 'Suspended the autonomy, rules directly from the centre and suppresses the boycott movement'}
+        states: [div_srn7wv]
+        forces: [mil_c58nm9, mil_gfsy7p, mil_5621nj, mil_yzr16r, mil_mmbs0c, mil_4nk54x]
+        commanders: [per_8hsr1c, per_t5zdna, per_t005nm, per_5df73q, per_bs627q]
+      - names: {zh: 察尔塔抵制运动, en: The Tsarta boycott movement}
+        role: {zh: 以非暴力方式要求兑现自决公投、恢复自治, en: 'Demands, without violence, the promised self-determination referendum and the return of autonomy'}
+        states: []
+        commanders: [per_8tq7gh, per_e6r5cw]
+    cause:
+      zh: "卡斯特里亚建国时，察尔塔的阿尔沙韦提人与新国家签订协议：察尔塔作为自治区加入共和国，保留自己的议会、语言和信仰，并在建国五十年后举行自决公投。期限早已过去，公投始终没有举行，中央说条件「尚不成熟」。[[pty_4xs09f]]联合察尔塔各党抵制全国选举，自治议会随后通过决议，宣布自行组织公投，由运动主席[[per_8tq7gh]]宣读。几天以后，总统[[per_8hsr1c]]以「维护宪法秩序」为由下令暂停察尔塔自治，解散自治议会，2040 年 3 月由中央任命的直接管理署接管。"
+      en: "When Kastria was founded the Arshavetians of Tsarta signed a compact with the new state: Tsarta joined the republic as an autonomous region keeping its own assembly, language and faith, and a self-determination referendum would be held fifty years after the founding. The deadline passed long ago and the referendum has never been held; the centre says conditions are 'not yet ripe'. The [[pty_4xs09f]] led Tsarta's parties in boycotting the national election, and the autonomous assembly then resolved to organise a referendum itself, the resolution read out by the movement's chair, [[per_8tq7gh]]. Days later President [[per_8hsr1c]], citing 'the defence of constitutional order', suspended Tsarta's autonomy and dissolved the assembly, and in March 2040 a centrally appointed Directorate of Direct Administration took over."
+    result:
+      zh: "紧急状态已经持续十年，国民议会每一次表决都予以延长，宪法法院 2040 年裁定暂停自治合宪。直接管理署署长[[per_t5zdna]]治下，自治议会大楼被锁，阿尔沙韦提语学校并入普通学校，圣火节取消了法定假日，首府实行夜间宵禁，山口和村口的检查站核对每个过路人的社会信用评分。[[per_8tq7gh]]被软禁在家中，运动坚持非暴力，在国民议会里没有议席，政府几次申请取缔它，宪法法院至今没有裁决。瓦尼亚的[[pty_9f9qks]]公开声援察尔塔，卡斯特里亚则指责瓦尼亚煽动分裂。"
+      en: "The emergency has lasted ten years, renewed at every vote of the National Assembly, and the Constitutional Court ruled the suspension constitutional in 2040. Under [[per_t5zdna]], Director of Direct Administration, the assembly building has been locked, Arshavetian-language schools merged into ordinary ones and the Fire Festival struck off the public holidays; the regional capital lives under a night curfew, and checkpoints at the passes and village entrances check every passer-by's social credit score. [[per_8tq7gh]] is under house arrest; the movement holds to non-violence, has no seats in the National Assembly, and the government's applications to ban it are still undecided by the Constitutional Court. Vania's [[pty_9f9qks]] openly backs Tsarta, and Kastria accuses Vania of stirring up separatism."
+    casualties:
+      zh: "紧急状态下没有战斗，伤亡来自拘押：[[org_be2mqn]]登记的被拘押者有一千四百多人，大多是抵制选举的组织者、阿尔沙韦提语教师、火守和转发过《湖岸》报道的年轻人，其中三百多人至今下落不明。被拘押者大多被检察院以「煽动分裂」起诉；在押期间的死亡人数从未公布。"
+      en: "There has been no fighting; the toll is in detentions. The [[org_be2mqn]] has registered more than 1,400 people detained, most of them organisers of the election boycott, Arshavetian-language teachers, fire-keepers and young people who shared the reports of The Lakeshore, and more than 300 of them are still missing. Most of the detained have been charged with 'inciting separatism'; no figure for deaths in custody has ever been published."
+    refugees:
+      zh: "很多年轻人翻山去了瓦尼亚或塞韦尔纳，山村里的人口一年比一年少，官方没有公布人数。通往瓦尼亚的北面山口和老牧道被封闭，[[mil_5621nj]]夜里配合无人机在老牧道上拦截翻山出走的人，[[mil_mmbs0c]]的主要任务也变成了拦截越境的阿尔沙韦提青年。"
+      en: "Many young people have crossed the mountains to Vania or Severna, and the mountain villages empty year by year; no official figure has been published. The northern passes and the old drove roads to Vania are closed; at night the [[mil_5621nj]] uses drones to intercept people crossing on the drove roads, and the main task of the [[mil_mmbs0c]] has become stopping young Arshavetians from crossing the border."
+    notes:
+      zh: "察尔塔紧急状态是卡斯特里亚对察尔塔自治区实行的直接管理，2040 年 3 月开始，至今已经十年，是卡斯特里亚唯一的紧急状态，也是它五个单位里唯一的不服从者。[[mil_c58nm9]]由[[mil_gfsy7p]]和陆军三个师每四个月轮派一营的[[mil_5621nj]]组成，驻察尔塔联合营地；第三支队管首府的宵禁巡逻、东口检查站和临时羁押中心，阿尔沙韦提人管它的装甲车叫「黑盒子」，管整支部队叫「占领军」。\n紧急状态开始的第一个冬天抓人最多。[[per_e6r5cw]]的两个儿子先后被带走，2041 年 2 月她和其他母亲成立[[org_be2mqn]]，每周三中午在直接管理署对面的广场上拿着照片站一个小时。每年圣火节，直接管理署派人熄灭老城的大火坛，第二天它又会被各家炉膛里留下的火星重新点起来。\n察尔塔也是维德拉岛上最尖锐的讽刺：卡斯特里亚一边在察尔塔拒绝自决公投，一边承认瓦尼亚的布拉什科；瓦尼亚则一边声援察尔塔，一边不许布拉什科和南塔拉什离开。"
+      en: "The Tsarta Emergency is Kastria's direct rule over the Tsarta Autonomous Region, begun in March 2040 and now ten years old: Kastria's only state of emergency, in the only one of its five units that does not obey the centre. The [[mil_c58nm9]] is made up of the [[mil_gfsy7p]] and the [[mil_5621nj]], a battalion sent in turn by each of the army's three divisions every four months, and is based at the Tsarta Joint Camp; the 3rd Detachment runs the capital's curfew patrols, the East Gate checkpoint and the temporary detention centre, and the Arshavetians call its armoured cars 'black boxes' and the whole force 'the army of occupation'.\nMost arrests came in the first winter. Both of [[per_e6r5cw]]'s sons were taken one after the other; in February 2041 she and other mothers founded the [[org_be2mqn]], and every Wednesday at noon they stand for an hour with their photographs on the square opposite the Directorate. Every Fire Festival the Directorate puts out the great fire altar of the old town, and the next day it is lit again from embers kept in household hearths.\nTsarta is also the sharpest irony on Vedra: Kastria refuses Tsarta a self-determination referendum while recognising Vania's Brashko, and Vania speaks up for Tsarta while refusing to let Brashko and South Talash go."
+    painting: "A high mountain basin town of flat-roofed stone houses on a grey winter noon, snowy peaks all around. On a stone-paved square opposite a plain government building with barred windows, a line of women in black headscarves stand silently holding framed photographs; across the square a dark boxy armoured car and helmeted security troops in black watch them beside poles of surveillance cameras, smoke rising from the hearths of the houses."
