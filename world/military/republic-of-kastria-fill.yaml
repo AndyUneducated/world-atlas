@@ -1,0 +1,875 @@
+# Armed forces (M262): Republic of Kastria (div_srn7wv), the subunits of its forces, laid over
+# world/military/republic-of-kastria.yaml (read that file first: notes, zones, ranks ladders, uniforms). Kastria is one
+# of the seven military powers, so every level-2 force of 1,000 or more has subunits: the 1st Mechanised Division's
+# three mechanised infantry brigades, the 2nd Mountain Infantry Division's two mountain brigades and its mountain
+# artillery regiment, the battle groups of the Guards Brigade and of the 7th Independent Armoured Brigade (2044, 2046),
+# the Guards Ceremonial Battalion, the Coastal Defence Command's marine brigade and coastal missile group, the Air
+# Force's fighter, helicopter and air-defence regiments and its drone group, the groups and companies of the three
+# Special Forces detachments, the border battalions of the Tsarta and Northern detachments (the Northern ones split
+# into companies) and the two squadrons of the Coastal Border Group. Units named in the state's person cards keep their
+# names and numbers. Commanders' and deputies' cards: world/people/cards/republic-of-kastria-fill.yaml.
+forces:
+  - id: mil_fw3xsr
+    state: div_srn7wv
+    parent: mil_srab9r
+    type: brigade
+    names: {zh: "第 1 机械化步兵旅", en: "1st Mechanised Infantry Brigade"}
+    aliases: {zh: ["第 1 机械化师第 1 机械化步兵旅", "国民军第一机械化步兵旅"], en: ["1st Mechanised Infantry Brigade of the National Army", "Prolom Brigade"]}
+    founded: "1940.05"
+    hq: div_ztnj2r
+    zone: [div_ztnj2r, div_qz19vn]
+    colour: "#7E9A55"
+    strength: 3300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "兹沃尼米尔·韦谢拉克", en: "Zvonimir Veselak"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "洛夫罗·赫列布尼克", en: "Lovro Hlebnik"}
+    motto: {zh: "北面的路归我们", en: "The road north is ours"}
+    titles:
+      - {zh: "普罗洛姆旅（士兵的叫法）", en: "The Prolom Brigade (its soldiers' name for it)"}
+    honours:
+      - {zh: "复兴勋章二级（集体授予，1940，率先进入卡斯特拉）", en: "Order of the Revival, Second Class (conferred on the brigade, 1940, for being first into Kastra)"}
+    equipment:
+      zh: "三个机械化步兵营、一个侦察连和一个反坦克连，步兵战车约一百辆，大多是恰尔纳装甲车辆厂造的「恰尔纳」步兵战车；普罗洛姆县通往察尔塔山口的公路边有它的两个连级前哨。"
+      en: "Three mechanised infantry battalions, a reconnaissance company and an anti-tank company, with about a hundred infantry fighting vehicles, most of them Charna vehicles built at the Charna Armoured Vehicle Works; two company outposts stand beside the road from Prolom County to the Tsarta passes."
+    notes:
+      zh: "第 1 机械化步兵旅是第 1 机械化师最老的旅，前身是 1938 年东南起义军的第一纵队，1940 年改编时保留了「第一」的番号。它的防区是首都北面的普罗洛姆县和斯拉夫纳市：普罗洛姆县是从首都去察尔塔山口的必经之路，察尔塔实行直接管理以后，旅里的两个连常驻公路边的前哨，检查北上的车队。旅的三个营里，第 3 机械化步兵营最出名，现任师长[[per_cr7hkj]]在那里当过六年营长，后来又回来当了四年旅长。斯拉夫纳拖拉机厂的工人子弟多在这个旅服兵役，退役后回厂的人在车间里仍按连队排班。"
+      en: "The 1st Mechanised Infantry Brigade is the oldest in the 1st Mechanised Division, descended from the first column of the South-Eastern Insurgent Army of 1938, and it kept the number one when the army was reorganised in 1940. Its zone is Prolom County north of the capital and the city of Slavna: Prolom County is the road from the capital to the Tsarta passes, and since direct rule came to Tsarta two of the brigade's companies have been stationed at outposts beside it, checking the convoys going north. Of its three battalions the 3rd Mechanised Infantry Battalion is the best known; the present division commander, [[per_cr7hkj]], commanded it for six years and later came back to command the brigade for four. The sons of the Slavna tractor works' workers mostly do their service in this brigade, and those who go back to the plant are still rostered by company on the shop floor."
+
+  - id: mil_ptak7p
+    state: div_srn7wv
+    parent: mil_srab9r
+    type: brigade
+    names: {zh: "第 2 机械化步兵旅", en: "2nd Mechanised Infantry Brigade"}
+    aliases: {zh: ["第 1 机械化师第 2 机械化步兵旅", "国民军第二机械化步兵旅"], en: ["2nd Mechanised Infantry Brigade of the National Army", "Ring Road Brigade"]}
+    founded: "1940.05"
+    hq: div_zf1adr
+    zone: [div_zf1adr, div_vbs66e, div_qcrw3y]
+    colour: "#55713A"
+    strength: 3300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "托米斯拉夫·博拉克", en: "Tomislav Borak"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "武克·西穆涅克", en: "Vuk Simunek"}
+    motto: {zh: "城门外也是城", en: "Outside the gate is the city too"}
+    titles: []
+    honours:
+      - {zh: "金雕勋章（集体授予，2043，「维护首都宪法秩序」）", en: "Order of the Golden Eagle (conferred on the brigade, 2043, 'for upholding constitutional order in the capital')"}
+    equipment:
+      zh: "三个机械化步兵营、一个迫击炮营和一个工兵连，步兵战车约一百一十辆；维洛加汽车城和恰尔纳军工区各有一个营的营区。"
+      en: "Three mechanised infantry battalions, a mortar battalion and an engineer company, with about 110 infantry fighting vehicles; one battalion each is quartered at the Viloga motor town and the Charna arms district."
+    notes:
+      zh: "第 2 机械化步兵旅守首都西郊的波列县和南面的两座工业城市恰尔纳与维洛加，师部所在的第一机械化师营地离它的旅部不远。2043 年「白色星期日」静坐期间，师长奉命开到首都外环待命的两个营都出自这个旅，营没有进城，旅却在当年和近卫旅一起被集体授予金雕勋章，反对派报纸《湖岸》从此叫它「外环旅」。恰尔纳装甲车辆厂、恰尔纳弹药厂和维洛加的汽车厂都在它的防区里，旅里每年要派一个连给军工区站岗。现任近卫旅旅长[[per_9t3vzs]]年轻时在这里当过营长，作战部部长[[per_5ead05]]当过旅长。"
+      en: "The 2nd Mechanised Infantry Brigade holds Polye County on the capital's western edge and the two industrial cities to the south, Charna and Viloga; the First Mechanised Division Camp, the division's headquarters, is not far from its own. During the 'White Sunday' sit-in of 2043 both of the battalions the division commander was ordered to hold on the capital's ring road came from this brigade; they never entered the city, but that year the brigade received the Order of the Golden Eagle together with the Guards Brigade, and the opposition paper Lakeshore has called it the Ring Road Brigade ever since. The Charna Armoured Vehicle Works, the Charna Ammunition Plant and the Viloga car plants all lie in its zone, and every year it sends a company to stand guard in the arms district. The present commander of the Guards Brigade, [[per_9t3vzs]], commanded a battalion here as a young officer, and the Head of the Operations Directorate, [[per_5ead05]], commanded the brigade."
+
+  - id: mil_faak8s
+    state: div_srn7wv
+    parent: mil_srab9r
+    type: brigade
+    names: {zh: "第 3 机械化步兵旅", en: "3rd Mechanised Infantry Brigade"}
+    aliases: {zh: ["第 1 机械化师第 3 机械化步兵旅", "国民军第三机械化步兵旅"], en: ["3rd Mechanised Infantry Brigade of the National Army", "Coast Road Brigade"]}
+    founded: "1940.09"
+    hq: div_8qqnw7
+    zone: [div_w89mjj, div_869z79]
+    colour: "#9AAE6B"
+    garrisons: [poi_acme6t]
+    strength: 3200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "维特克·纳德克", en: "Vitek Nadek"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "米洛什·多拉克", en: "Milosh Dolak"}
+    motto: {zh: "沙子里也能跑", en: "We run in sand too"}
+    titles: []
+    honours:
+      - {zh: "祖国功勋勋章三级（集体授予，2044，三角洲洪水中抢运粮食）", en: "Order of Merit for the Fatherland, Third Class (conferred on the brigade, 2044, for moving grain stores in the delta flood)"}
+    equipment:
+      zh: "三个机械化步兵营和一个自行迫击炮连，步兵战车和装甲运兵车约一百辆；博罗维海岸靶场的陆军南部训练中心由旅里的一个营轮流看守和保障。"
+      en: "Three mechanised infantry battalions and a self-propelled mortar company, with about a hundred infantry fighting vehicles and personnel carriers; one of its battalions in turn guards and runs the Land Forces' Southern Training Centre at the Borovy Coastal Range."
+    notes:
+      zh: "第 3 机械化步兵旅是第 1 机械化师最南面的旅，1940 年秋天由起义军的南路支队改编而成，防区是泰尔纳市和濒海的博罗维市。旅部设在博罗维的普拉宁县，紧挨着博罗维海岸靶场，陆军每年的南部实弹演习都由它当「对抗方」，所以旅里的人自称「全军挨打最多的旅」。泰尔纳的国营养牛场和屠宰厂离它的营区不远，夏季演习时士兵常被请去帮忙赶牛。2044 年三角洲洪水，旅里两个营北上抢运里乔纳的储备粮，被集体授予祖国功勋勋章三级。现任第 1 机械化师参谋长[[per_d0p09s]]在这个旅当了十二年排长、连长和营长。"
+      en: "The 3rd Mechanised Infantry Brigade is the 1st Mechanised Division's southernmost, formed in the autumn of 1940 from the insurgents' southern column, and its zone is the city of Terna and the coastal city of Borovy. Its headquarters is in Borovy's Planina County beside the Borovy Coastal Range, and in the army's southern live-fire exercise every year it plays the enemy, so its men call it the most beaten brigade in the army. The Terna state cattle farm and meat plant are close to its quarters, and soldiers on summer exercise are often asked to help drive the cattle. In the delta flood of 2044 two of its battalions went north to carry the reserve grain out of Richona and the brigade was given the Order of Merit for the Fatherland, Third Class. The present Chief of Staff of the 1st Mechanised Division, [[per_d0p09s]], spent twelve years in this brigade as platoon leader, company commander and battalion commander."
+
+  - id: mil_2hk2e7
+    state: div_srn7wv
+    parent: mil_3599e4
+    type: brigade
+    names: {zh: "第 4 山地步兵旅", en: "4th Mountain Infantry Brigade"}
+    aliases: {zh: ["第 2 山地步兵师第 4 山地步兵旅", "国民军第四山地步兵旅"], en: ["4th Mountain Infantry Brigade of the National Army", "Chief's Brigade"]}
+    founded: "1941.03"
+    hq: div_nznfr3
+    zone: [div_k6m41x]
+    colour: "#A0785A"
+    strength: 3500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "布拉日·弗拉涅克", en: "Blazh Vranek"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "特奥多尔·达纳克", en: "Teodor Danak"}
+    motto: {zh: "先上山，再说话", en: "Climb first, talk after"}
+    titles:
+      - {zh: "总参谋长的旅（军中的叫法）", en: "The Chief's Brigade (as the army calls it)"}
+    honours:
+      - {zh: "祖国功勋勋章二级（集体授予，2041，克列梅拉山区雪灾救援）", en: "Order of Merit for the Fatherland, Second Class (conferred on the brigade, 2041, for rescue work in the Kremela snow disaster)"}
+    equipment:
+      zh: "三个山地步兵营、一个山地迫击炮连和一个雪橇运输队，全地形履带车约六十辆，骡马一百多匹；冬季每个连配一个滑雪排。"
+      en: "Three mountain infantry battalions, a mountain mortar company and a sledge transport team, with about sixty tracked all-terrain carriers and more than a hundred mules; in winter every company has a ski platoon."
+    notes:
+      zh: "第 4 山地步兵旅守克列梅拉市和它四周的山，国家安全总局克列梅拉数据中心所在的赫雷别特山脊也在它的防区里，但山里的事归特勤部队第二支队，旅只管山脚的公路。总参谋长[[per_p2ckbp]]在这个旅从排长做到旅长，前任旅长[[per_1zgj19]]是现在的师参谋长，所以军中都叫它「总参谋长的旅」。每年冬天全师的山地行军从旅部所在的科特利纳县出发，旅里的滑雪排走在最前面开路。2041 年雪灾时旅里的雪橇队在山村之间送了一个多月的粮，有个村子把带队军官的名字刻在了教堂门口。"
+      en: "The 4th Mountain Infantry Brigade holds the city of Kremela and the hills around it; the Khrebet ridge, where the State Security Directorate's Kremela data centre lies, is inside its zone, but what happens inside the mountain belongs to the 2nd Detachment of the Special Forces and the brigade minds only the roads at its foot. The Chief of the General Staff, [[per_p2ckbp]], rose in this brigade from platoon leader to brigade commander, and its previous commander, [[per_1zgj19]], is now the division's chief of staff, so the army calls it the Chief's Brigade. Every winter the division's mountain march sets out from Kotlina County, where the brigade has its headquarters, with the brigade's ski platoons breaking trail at the front. In the snow disaster of 2041 the brigade's sledge teams carried food between the hill villages for more than a month, and one village carved the name of the officer leading them on its church door."
+
+  - id: mil_6eys5b
+    state: div_srn7wv
+    parent: mil_3599e4
+    type: brigade
+    names: {zh: "第 5 山地步兵旅", en: "5th Mountain Infantry Brigade"}
+    aliases: {zh: ["第 2 山地步兵师第 5 山地步兵旅", "国民军第五山地步兵旅"], en: ["5th Mountain Infantry Brigade of the National Army", "Miners' Brigade"]}
+    founded: "1941.10"
+    hq: div_3r8r9e
+    zone: [div_vc3ntb, div_333f8f]
+    colour: "#6E5038"
+    garrisons: [poi_8ft36h]
+    strength: 3500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "约西普·克尔斯塔克", en: "Yosip Krstak"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "奥兹连·科泽克", en: "Ozren Kozek"}
+    motto: {zh: "雪齐腰，照样走", en: "Snow to the waist, we still walk"}
+    titles:
+      - {zh: "矿工旅（鲁多韦茨人的叫法）", en: "The Miners' Brigade (as the people of Rudovets call it)"}
+    honours:
+      - {zh: "祖国功勋勋章一级（集体授予，2041，克列梅拉山区雪灾中打通矿山公路）", en: "Order of Merit for the Fatherland, First Class (conferred on the brigade, 2041, for reopening the mine roads in the Kremela snow disaster)"}
+    equipment:
+      zh: "三个山地步兵营、一个山地工兵连和一个骡马运输队，全地形履带车约五十辆；热列兹尼亚克县的国民军山地步兵训练中心由旅里出教官。"
+      en: "Three mountain infantry battalions, a mountain engineer company and a mule train, with about fifty tracked all-terrain carriers; it provides the instructors for the National Army Mountain Infantry Training Centre in Zheleznyak County."
+    notes:
+      zh: "第 5 山地步兵旅守鲁多韦茨和维萨科两座矿业城市，旅部设在维萨科的热列兹尼亚克县，挨着国民军山地步兵训练中心，全军的山地步兵新兵都要在这里过一个冬天。旅里的兵大多是矿工子弟，鲁多韦茨人叫它「矿工旅」。2041 年克列梅拉山区雪灾，时任旅长[[per_nhntxd]]带全旅在齐腰深的雪里干了五个星期，打通了通往三座矿山和数据中心的公路，旅被集体授予祖国功勋勋章一级。2050 年秋天，旅里的第 1 山地步兵营正在察尔塔担任察尔塔轮换营，营长是[[per_qy3rty]]。"
+      en: "The 5th Mountain Infantry Brigade holds the two mining cities of Rudovets and Visako; its headquarters is in Visako's Zheleznyak County beside the National Army Mountain Infantry Training Centre, where every mountain recruit in the army spends a winter. Most of its men are miners' sons, and the people of Rudovets call it the Miners' Brigade. In the Kremela snow disaster of 2041 its then commander, [[per_nhntxd]], led the whole brigade for five weeks through waist-deep snow to reopen the roads to three mines and the data centre, and the brigade received the Order of Merit for the Fatherland, First Class. In the autumn of 2050 its 1st Mountain Infantry Battalion is in Tsarta as the Tsarta Rotation Battalion, under [[per_qy3rty]]."
+
+  - id: mil_eefdnq
+    state: div_srn7wv
+    parent: mil_3599e4
+    type: regiment
+    names: {zh: "第 2 山地步兵师山地炮兵团", en: "Mountain Artillery Regiment, 2nd Mountain Infantry Division"}
+    aliases: {zh: ["克列梅拉山地炮兵团", "国民军山地炮兵团"], en: ["Kremela Mountain Artillery Regiment", "2nd Mountain Infantry Division Mountain Artillery Regiment"]}
+    founded: "1941.03"
+    hq: div_bwq590
+    strength: 1300
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "伊沃·克拉古拉克", en: "Ivo Kragulak"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "托马什·叶扎克", en: "Tomash Yezhak"}
+    motto: {zh: "炮也会爬山", en: "Guns climb too"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "三个山地炮兵营，可拆卸驮运的山地榴弹炮和迫击炮约七十门，从中国购买的轻型火箭炮一个连，骡马和履带牵引车；一个炮兵侦察连配有小型无人机。"
+      en: "Three mountain artillery battalions with about seventy mountain howitzers and mortars that can be broken down for pack transport, a company of light rocket launchers bought from China, mules and tracked tractors; an artillery reconnaissance company flies small drones."
+    notes:
+      zh: "山地炮兵团是第 2 山地步兵师的火力，团部在鲁多韦茨的戈拉戈拉县，三个炮兵营分驻三座城市，打仗时各配属一个山地步兵旅。团里的山地榴弹炮可以拆成八块，由骡马驮上没有公路的山脊，每年冬季行军时炮兵要和步兵一样走完全程，拆炮、驮炮、装炮的比赛是全师最热闹的一天。2041 年雪灾时团里的履带牵引车被借去拖救护车，那年冬天一发炮弹也没有打。陆军参谋长[[per_wb7bj6]]就是从这个团的排长干起来的。"
+      en: "The Mountain Artillery Regiment is the 2nd Mountain Infantry Division's firepower; its headquarters is in Rudovets' Gola Gora County and its three battalions are spread over the three cities, each attached in war to a mountain infantry brigade. Its mountain howitzers break down into eight loads that mules can carry up ridges with no road, gunners walk the whole winter march like the infantry, and the contest in stripping, packing and reassembling the guns is the liveliest day of the division's year. In the snow disaster of 2041 the regiment's tracked tractors were lent out to tow ambulances, and that winter it did not fire a single round. The Chief of Staff of the Land Forces, [[per_wb7bj6]], began his career as a platoon leader in this regiment."
+
+  - id: mil_a5j89h
+    state: div_srn7wv
+    parent: mil_tzb7k5
+    type: other
+    names: {zh: "近卫机械化战斗群", en: "Guards Mechanised Battle Group"}
+    aliases: {zh: ["第一近卫机械化旅机械化战斗群", "近卫旅战斗群"], en: ["Mechanised Battle Group of the 1st Guards Mechanised Brigade", "Guards Battle Group"]}
+    founded: "2044.02"
+    hq: poi_tp0tcd
+    garrisons: [poi_tp0tcd]
+    strength: 2100
+    commander:
+      title: {zh: "指挥官", en: "Commander"}
+      name: {zh: "纳坦·斯托亚涅克", en: "Natan Stoyanek"}
+    offices:
+      - title: {zh: "副指挥官", en: "Deputy Battle Group Commander"}
+        name: {zh: "约纳斯·帕夫利克", en: "Yonas Pavlik"}
+    motto: {zh: "格鲁沙克的人不后退", en: "Grushak's men do not step back"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "第 1、第 2 机械化步兵营和坦克营，步兵战车约八十辆、主战坦克约三十辆，另有一个装甲车封控连，配防暴盾牌、路障车和高音喇叭。"
+      en: "The 1st and 2nd Mechanised Infantry Battalions and the tank battalion, with about eighty infantry fighting vehicles and some thirty main battle tanks, and an armoured cordon company with riot shields, barrier vehicles and loudspeakers."
+    notes:
+      zh: "近卫机械化战斗群是 2044 年近卫旅改编时组建的，把旅里的两个机械化步兵营和坦克营放到一个指挥部下面，作战上由旅长直接调遣，不再经过旅部的参谋流程。改编的起因是 2043 年「白色星期日」清场那天，三个营各自接到命令，在总统府周围的街道上走错了两个路口。战斗群驻卡斯特拉近卫兵营，每天有一个连在装甲车里待命，十五分钟内可以开到总统府。它新编的封控连专门练习用装甲车和路障封锁街道，反对派说这是一支「为广场准备的部队」。"
+      en: "The Guards Mechanised Battle Group was formed when the Guards Brigade was reorganised in 2044, bringing the brigade's two mechanised infantry battalions and its tank battalion under one headquarters that the brigade commander can send directly, without going through the brigade staff. The reorganisation began with the day the 'White Sunday' sit-in was cleared in 2043, when the three battalions each received their own orders and took two wrong turnings in the streets around the presidential palace. The battle group is based at the Kastra Guards Barracks, one company waits in its armoured vehicles every day, and it can reach the presidential palace in fifteen minutes. Its newly raised cordon company trains only in closing streets with armoured vehicles and barriers, and the opposition calls it a unit made for the square."
+
+  - id: mil_fb7kxm
+    state: div_srn7wv
+    parent: mil_tzb7k5
+    type: battalion
+    names: {zh: "近卫仪仗营", en: "Guards Ceremonial Battalion"}
+    aliases: {zh: ["第一近卫机械化旅仪仗营", "近卫旅仪仗营"], en: ["Ceremonial Battalion of the 1st Guards Mechanised Brigade", "Guards Honour Battalion"]}
+    founded: "1940.05"
+    hq: poi_tp0tcd
+    garrisons: [poi_tp0tcd]
+    strength: 800
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "拉迪斯拉夫·卡梅尼亚克", en: "Ladislav Kamenyak"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "安通·列斯科瓦克", en: "Anton Leskovak"}
+    motto: {zh: "站着就是誓言", en: "Standing is the oath"}
+    titles: []
+    honours:
+      - {zh: "总统荣誉证书（2048，总统第四次就职典礼）", en: "Presidential Certificate of Honour (2048, for the President's fourth inauguration)"}
+    equipment:
+      zh: "三个仪仗连、军乐队和骑兵仪仗中队，一百二十匹乘马，开国时期的骑兵军刀和礼仪步枪，四辆礼宾装甲车。"
+      en: "Three honour guard companies, the band and the mounted ceremonial squadron, with 120 horses, cavalry sabres of the founding era, ceremonial rifles and four ceremonial armoured cars."
+    notes:
+      zh: "近卫仪仗营负责总统府、国民议会和开国总统墓前的仪仗，建国日阅兵时走在最前面的旗队和骑兵方队都出自这个营。士兵挑的是身高一米八以上的义务兵，每人站岗前要背下「格鲁沙克课」，开国总统墓前的岗哨每两小时换一次，换岗时不许眨眼的说法在首都流传了几十年。骑兵仪仗中队 2044 年改编时并入仪仗营，马厩在兵营的东墙下，首都的孩子周末常隔着铁栏杆看马。现任近卫旅旅长[[per_9t3vzs]]就是在这个营当排长和连长起家的。"
+      en: "The Guards Ceremonial Battalion mounts the guards of honour at the presidential palace, the National Assembly and the founding president's grave, and the colour party and mounted column that lead the founding-day parade come from it. Its men are conscripts over 1.80 m tall, each of whom must know the 'Grushak lesson' by heart before his first guard; the guard at the founding president's grave changes every two hours, and the capital has said for decades that the sentries are not allowed to blink. The mounted ceremonial squadron was joined to the battalion in the reorganisation of 2044; its stables lie under the barracks' east wall, and the capital's children come at weekends to watch the horses through the railings. The present commander of the Guards Brigade, [[per_9t3vzs]], began as a platoon leader and company commander in this battalion."
+
+  - id: mil_76jtjp
+    state: div_srn7wv
+    parent: mil_wa20bg
+    type: other
+    names: {zh: "第 7 独立装甲旅坦克战斗群", en: "Tank Battle Group, 7th Independent Armoured Brigade"}
+    aliases: {zh: ["恰尔纳坦克战斗群", "第七装甲旅坦克战斗群"], en: ["Charna Tank Battle Group", "7th Armoured Brigade Tank Battle Group"]}
+    founded: "2046.03"
+    hq: poi_ver9th
+    garrisons: [poi_ver9th, poi_cyg9hp]
+    strength: 1600
+    commander:
+      title: {zh: "指挥官", en: "Commander"}
+      name: {zh: "德扬·奥夫西亚克", en: "Deyan Ovsyak"}
+    offices:
+      - title: {zh: "副指挥官", en: "Deputy Battle Group Commander"}
+        name: {zh: "马林·布达克", en: "Marin Budak"}
+    motto: {zh: "一万公里以后再说", en: "Talk after ten thousand kilometres"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "第 1、第 2 坦克营和试验连，主战坦克约一百辆，全部是恰尔纳装甲车辆厂改装升级的型号；试验连另有十几辆待定型的新车。"
+      en: "The 1st and 2nd Tank Battalions and the trials company, with about a hundred main battle tanks, all rebuilt and upgraded at the Charna Armoured Vehicle Works; the trials company also has a dozen new vehicles awaiting acceptance."
+    notes:
+      zh: "坦克战斗群是 2046 年旅长[[per_mm3eq3]]上任后改编出来的：他把旅里的两个坦克营和试验连合成一个战斗群，另一个战斗群管机械化步兵和炮兵，这样整旅北上时可以分成两段装车。全军一半的坦克在这个战斗群里，车都停在恰尔纳装甲旅营地，试验场就在营地后面，装甲车辆厂每出一种新车，先由试验连跑满一万公里，再交给坦克营试用。战斗群的军官大多是旅里的老人，第 1 坦克营出过两任旅长，营里的人说「先当好第 1 坦克营的连长，别的都好说」。"
+      en: "The Tank Battle Group came out of the reorganisation after [[per_mm3eq3]] took command of the brigade in 2046: he put its two tank battalions and the trials company into one battle group and the mechanised infantry and artillery into another, so that the whole brigade could be loaded onto the trains in two halves if it went north. Half the army's tanks are in this battle group, all parked at the Charna Armoured Brigade Camp with the proving ground behind it; every new vehicle from the works first runs ten thousand kilometres with the trials company and then goes to the tank battalions for troop trials. Most of its officers have spent their careers in the brigade, the 1st Tank Battalion has produced two brigade commanders, and its men say that once you have been a good company commander in the 1st Tank Battalion everything else is easy."
+
+  - id: mil_fjrhe7
+    state: div_srn7wv
+    parent: mil_wa20bg
+    type: other
+    names: {zh: "第 7 独立装甲旅机械化战斗群", en: "Mechanised Battle Group, 7th Independent Armoured Brigade"}
+    aliases: {zh: ["恰尔纳机械化战斗群", "第七装甲旅机械化战斗群"], en: ["Charna Mechanised Battle Group", "7th Armoured Brigade Mechanised Battle Group"]}
+    founded: "2046.03"
+    hq: poi_ver9th
+    garrisons: [poi_ver9th, poi_0erg3y]
+    strength: 1300
+    commander:
+      title: {zh: "指挥官", en: "Commander"}
+      name: {zh: "埃米尔·沃德尼亚克", en: "Emil Vodnyak"}
+    offices:
+      - title: {zh: "副指挥官", en: "Deputy Battle Group Commander"}
+        name: {zh: "扬·奇斯蒂亚克", en: "Yan Chistyak"}
+    motto: {zh: "坦克到哪里，我们到哪里", en: "Where the tanks go, we go"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "机械化步兵营（「恰尔纳」步兵战车约四十辆）和自行火炮营（自行榴弹炮十八门、从中国购买的自行火箭炮六门），一个防空排。"
+      en: "The mechanised infantry battalion, with some forty Charna infantry fighting vehicles, and the self-propelled artillery battalion, with eighteen self-propelled howitzers and six self-propelled rocket launchers bought from China, plus an air-defence platoon."
+    notes:
+      zh: "机械化战斗群和坦克战斗群同一天组建，管第 7 独立装甲旅的机械化步兵营和自行火炮营。它的步兵是全军最早换装国产「恰尔纳」步兵战车的部队，炮兵在恰尔纳火炮靶场打实弹，营地里的人说靶场的炮声比装甲车辆厂的汽笛还准时。2036 年布拉什科冲突最紧张时，这两个营跟着坦克营北上三角洲，在稻田边的土路上陷了三天，改编成战斗群以后，它的第一项训练就是在泥地里装车卸车。"
+      en: "The Mechanised Battle Group was formed on the same day as the Tank Battle Group and holds the 7th Independent Armoured Brigade's mechanised infantry battalion and self-propelled artillery battalion. Its infantry were the first in the army to receive the home-built Charna infantry fighting vehicle, and its gunners fire live at the Charna Artillery Range, which the men in camp say keeps better time than the works' siren. In 2036, at the height of the Brashko Conflict, these two battalions went north to the delta with the tanks and were stuck for three days on the dirt roads beside the paddies; the first thing the battle group practised after the reorganisation was loading and unloading in mud."
+
+  - id: mil_p0qw1b
+    state: div_srn7wv
+    parent: mil_8thaf7
+    type: brigade
+    names: {zh: "海军陆战旅", en: "Marine Brigade"}
+    aliases: {zh: ["卡斯特里亚海军陆战旅", "国民军海军陆战旅"], en: ["Kastrian Marine Brigade", "Marine Brigade of the National Army Navy"]}
+    founded: "1948.09"
+    hq: poi_70p1g8
+    garrisons: [poi_70p1g8]
+    strength: 1800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "贝尼亚明·库普恰克", en: "Benyamin Kupchak"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "马丁·布拉特克", en: "Martin Bratek"}
+    motto: {zh: "从水里上岸", en: "Ashore out of the water"}
+    titles: []
+    honours:
+      - {zh: "祖国功勋勋章三级（集体授予，2044，三角洲洪水中加固海堤）", en: "Order of Merit for the Fatherland, Third Class (conferred on the brigade, 2044, for shoring up the sea wall in the delta flood)"}
+    equipment:
+      zh: "三个陆战营、一个两栖装甲车连和一个侦察蛙人连，两栖装甲车约四十辆，登陆艇六艘；每年夏天在帕米亚外的海滩搞一次登陆演习。"
+      en: "Three marine battalions, an amphibious armoured vehicle company and a reconnaissance diver company, with about forty amphibious armoured vehicles and six landing craft; every summer it holds a landing exercise on the beaches outside Pamya."
+    notes:
+      zh: "海军陆战旅 1948 年由海军的码头警卫营扩编而成，驻列维纳河口右岸的陆战旅营地，2036 年归入新组建的海岸防卫司令部。它的任务是守南部拉祖尔纳海岸的海滩，但营地在三百公里外的列维纳，旅里的人自嘲「我们离要守的沙滩坐船一夜、坐车一天」。现任海岸防卫司令部司令[[per_61rw8z]]在这个旅当过十几年的排长、营长和旅长，把夏天的登陆演习搬到了帕米亚外开放的海滩上，游客站在沙滩上拍照，国家电视台每年都播。陆战队员戴黑色贝雷帽，穿蓝白条纹海魂衫，在列维纳的酒馆里和东海岸舰队的水兵向来不坐一张桌子。"
+      en: "The Marine Brigade was raised in 1948 from the Navy's dock guard battalion; it is based at the Marine Brigade Camp on the right bank of the Levina estuary and came under the new Coastal Defence Command in 2036. Its task is the beaches of the Lazurna coast in the south, but its camp is three hundred kilometres away at Levina, and its men joke that the sand they guard is a night away by boat and a day by road. The present Commander of the Coastal Defence Command, [[per_61rw8z]], spent more than a decade in the brigade as platoon leader, battalion commander and brigade commander, and moved the summer landing exercise to the open beaches outside Pamya, where holidaymakers take pictures from the sand and national television shows it every year. Marines wear black berets and blue-and-white striped shirts, and in the bars of Levina they have never shared a table with the sailors of the East Coast Fleet."
+
+  - id: mil_2t8pdb
+    state: div_srn7wv
+    parent: mil_8thaf7
+    type: other
+    names: {zh: "岸舰导弹群", en: "Coastal Missile Group"}
+    aliases: {zh: ["海岸防卫司令部岸舰导弹群", "海军岸舰导弹群"], en: ["Coastal Missile Group of the Coastal Defence Command", "Navy Coastal Missile Group"]}
+    founded: "2036.04"
+    hq: div_6mfnke
+    strength: 900
+    commander:
+      title: {zh: "群长", en: "Group Commander"}
+      name: {zh: "帕特里克·克拉列克", en: "Patrik Kralek"}
+    offices:
+      - title: {zh: "副群长", en: "Deputy Group Commander"}
+        name: {zh: "米兰娜·亚沃列克", en: "Milana Yavorek"}
+    motto: {zh: "白天是游客的，夜里是我们的", en: "The day belongs to the tourists, the night to us"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "第 1、第 2、第 3 岸舰导弹营，从中国购买的岸舰导弹发射车十二辆，三座移动雷达和一个伪装连；平时发射车藏在乌瓦拉县和罗格半岛的山洞库里。"
+      en: "The 1st, 2nd and 3rd Coastal Missile Battalions, with twelve shore-based anti-ship missile launchers bought from China, three mobile radars and a camouflage company; in peacetime the launchers are kept in cave shelters in Uvala County and on the Rog peninsula."
+    notes:
+      zh: "岸舰导弹群在海岸防卫司令部组建的同时成立，把海军原有的三个岸舰导弹营合在一起，群部设在拉祖尔纳的乌瓦拉县。拉祖尔纳海岸是全国的度假海岸，2038 年上任的群长[[per_r852pr]]定下规矩：旺季白天发射车不出洞，只在夜里转移阵地，这条规矩至今写在群里的值班手册第一页。发射车每次夜间转移都要经过帕米亚的海滨大道，酒店的夜班服务员说他们比游客更早知道演习开始了。群里的雷达兵大多是海军学院毕业的年轻军官，导弹营之间每年比一次「从出洞到锁定目标」的时间。"
+      en: "The Coastal Missile Group was set up together with the Coastal Defence Command, joining the Navy's three existing shore-based anti-ship missile battalions, with its headquarters in Lazurna's Uvala County. The Lazurna coast is the nation's holiday coast, and in 2038 its new commander, [[per_r852pr]], laid down that in high season the launchers stay in their caves by day and change position only at night; the rule is still on the first page of the group's duty manual. Every night move takes the launchers along the Pamya seafront, and the hotels' night porters say they know an exercise has begun before the tourists do. Most of its radar operators are young officers from the Naval Academy, and every year the battalions compete over the time from leaving the cave to locking on to a target."
+
+  - id: mil_yk3nwp
+    state: div_srn7wv
+    parent: mil_jbg1s1
+    type: regiment
+    names: {zh: "第 1 战斗机团", en: "1st Fighter Regiment"}
+    aliases: {zh: ["第一战斗机团", "空军第 1 战斗机团", "空军第一战斗机团"], en: ["Air Force 1st Fighter Regiment", "Viloga Fighter Regiment"]}
+    founded: "1946.09"
+    hq: poi_28kna1
+    garrisons: [poi_28kna1]
+    strength: 1700
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "维德·杜沙涅克", en: "Vid Dushanek"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "达里奥·斯特纳克", en: "Dario Stenak"}
+    motto: {zh: "先于雷声", en: "Before the thunder"}
+    titles: []
+    honours:
+      - {zh: "总统荣誉证书（2045，建国日阅兵）", en: "Presidential Certificate of Honour (2045, for the founding-day parade)"}
+    equipment:
+      zh: "三个战斗机中队，战斗机约二十八架，大多是 2020 年代的旧型号，升级的雷达和导弹从中国购买；一个教练机分队，建国日阅兵的九机编队就出自第 2 中队。"
+      en: "Three fighter squadrons with about 28 fighters, most of them older types from the 2020s upgraded with radars and missiles bought from China, and a trainer flight; the founding-day parade's nine-ship formation comes from the 2nd Squadron."
+    notes:
+      zh: "第 1 战斗机团是空军最老的部队，1946 年空军成立时就驻在维洛加空军基地，团史室里挂着第一架战斗机的螺旋桨。它守首都的空域，平时每天有两架战斗机在跑道头值班，建国日阅兵时第 2 中队的九机编队在首都上空拉出一道金色烟带，空军司令[[per_pq7tpm]]每年仍亲自驾驶长机。新战斗机一推再推，团里的飞行员一边飞旧飞机，一边看着无人机部队分走预算，团长在总结会上的老话是「飞机老了，飞行员不能老」。"
+      en: "The 1st Fighter Regiment is the Air Force's oldest unit, based at Viloga Air Base since the Air Force was founded in 1946, and the propeller of its first fighter hangs in the regimental history room. It guards the capital's airspace, with two fighters on alert at the end of the runway every day, and at the founding-day parade the 2nd Squadron's nine-ship formation trails a band of gold smoke over the capital, its lead aircraft still flown each year by the Commander of the Air Force, [[per_pq7tpm]]. New fighters keep being put off, and the regiment's pilots fly old aircraft while watching the drone units take the money; the regiment commander's old line at every review is that the aircraft may be old but the pilots may not."
+
+  - id: mil_f3gebz
+    state: div_srn7wv
+    parent: mil_jbg1s1
+    type: regiment
+    names: {zh: "第 3 直升机团", en: "3rd Helicopter Regiment"}
+    aliases: {zh: ["第三直升机团", "空军第 3 直升机团", "空军第三直升机团"], en: ["Air Force 3rd Helicopter Regiment", "Viloga Helicopter Regiment"]}
+    founded: "1958.06"
+    hq: poi_28kna1
+    garrisons: [poi_28kna1, poi_dqgyth]
+    strength: 1800
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "谢巴斯蒂扬·巴尔托列克", en: "Sebastiyan Bartolek"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "玛格达列娜·罗马涅克", en: "Magdalena Romanek"}
+    motto: {zh: "哪里都能落", en: "We land anywhere"}
+    titles: []
+    honours:
+      - {zh: "金雕勋章（集体授予，2041，察尔塔紧急状态）", en: "Order of the Golden Eagle (conferred on the regiment, 2041, for the Tsarta emergency)"}
+      - {zh: "祖国功勋勋章二级（集体授予，2041，克列梅拉山区雪灾空中救援）", en: "Order of Merit for the Fatherland, Second Class (conferred on the regiment, 2041, for air rescue in the Kremela snow disaster)"}
+    equipment:
+      zh: "一个武装直升机中队、两个运输直升机中队和一个搜救中队，武装和运输直升机约六十架；克列梅拉山地直升机场常驻一个搜救分队。"
+      en: "An attack helicopter squadron, two transport helicopter squadrons and a search-and-rescue squadron, with about sixty attack and transport helicopters; a rescue flight is kept at the Kremela Mountain Heliport."
+    notes:
+      zh: "第 3 直升机团驻维洛加空军基地，是空军最忙的团：运输直升机给山区和察尔塔送人送物，搜救中队在克列梅拉山地直升机场常驻一个分队，武装直升机中队 2040 年起轮流进驻察尔塔，每次出动都要经国家安全总局批准。国家安全总局特勤部队的直升机也由它提供，机组人员说他们一半时间在给别的部门开飞机。2041 年雪灾时团里的运输直升机在山村之间飞了五百多架次，同一年它的武装直升机在察尔塔的山谷上空飞了第一个紧急状态的冬天，这两件事让它一年里拿了两枚集体勋章。现任作战航空司令部司令[[per_vmbpvs]]在这个团从飞行员做到团长。"
+      en: "The 3rd Helicopter Regiment at Viloga Air Base is the Air Force's busiest: its transport helicopters carry people and supplies to the hills and to Tsarta, its rescue squadron keeps a flight at the Kremela Mountain Heliport, and since 2040 its attack squadron has taken turns in Tsarta, every sortie approved by the State Security Directorate. It also supplies the helicopters of the State Security Special Forces, and its crews say half their flying is for other people's departments. In the snow disaster of 2041 its transport helicopters flew more than five hundred sorties between the hill villages, and in the same year its gunships flew the first winter of the emergency over the Tsarta valleys, which earned it two unit decorations in a single year. The present Commander of the Combat Aviation Command, [[per_vmbpvs]], rose in this regiment from pilot to regiment commander."
+
+  - id: mil_6rj9mk
+    state: div_srn7wv
+    parent: mil_ecv5q3
+    type: regiment
+    names: {zh: "首都防空团", en: "Capital Air Defence Regiment"}
+    aliases: {zh: ["空军首都防空团", "卡斯特拉防空团"], en: ["Air Force Capital Air Defence Regiment", "Kastra Air Defence Regiment"]}
+    founded: "1951.04"
+    hq: poi_vhp5bf
+    garrisons: [poi_vhp5bf]
+    strength: 1900
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "博扬·科拉切克", en: "Boyan Kolachek"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "斯米利扬娜·亚布洛涅克", en: "Smilyana Yablonek"}
+    motto: {zh: "首都的天是关着的", en: "The capital's sky is closed"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "三个防空导弹营（两套中远程防空导弹系统都从中国购买，第 2 营即卡斯特拉防空导弹阵地）、一个近程防空营和一个雷达连，另有一个反无人机分队。"
+      en: "Three air-defence missile battalions (both medium- and long-range systems bought from China; the 2nd Battalion is the Kastra Air Defence Site), a short-range air-defence battalion and a radar company, and a counter-drone detachment."
+    notes:
+      zh: "首都防空团是空军最大的团，守卡斯特拉的天空，第 2 营的导弹阵地就在首都东城区，离近卫兵营不到两公里。2030 年代团里换装了从中国买来的两套中远程防空导弹系统，操作手册由防空和无人机司令部参谋长[[per_0tjd5k]]译成卡斯特里亚语，至今是团里的教材；司令[[per_fg2nqj]]年轻时在团里的雷达连干了七年。2040 年代团里新编了反无人机分队，建国日阅兵时它负责首都上空的「净空」，连孩子放的风筝都要提前登记。"
+      en: "The Capital Air Defence Regiment is the Air Force's largest and guards the sky over Kastra; its 2nd Battalion's missile site lies in the capital's East Town District, less than two kilometres from the Guards Barracks. In the 2030s it received the two medium- and long-range air-defence systems bought from China, whose manuals were translated into Kastrian by [[per_0tjd5k]], now chief of staff of the Air Defence and Drone Command, and are still the regiment's textbooks; the command's commander, [[per_fg2nqj]], spent seven years in the regiment's radar company as a young officer. In the 2040s it raised a counter-drone detachment, and on founding day it keeps the sky over the capital clear, so that even children's kites must be registered in advance."
+
+  - id: mil_6ph191
+    state: div_srn7wv
+    parent: mil_ecv5q3
+    type: other
+    names: {zh: "空军无人机大队", en: "Air Force Drone Group"}
+    aliases: {zh: ["防空和无人机司令部无人机大队", "卡斯特里亚无人机大队"], en: ["Drone Group of the Air Defence and Drone Command", "Kastrian Drone Group"]}
+    founded: "2041.01"
+    hq: poi_28kna1
+    garrisons: [poi_28kna1, poi_jv8rtf]
+    strength: 1000
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "韦斯娜·尼科列克", en: "Vesna Nikolek"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "韦德兰·维什尼亚克", en: "Vedran Vishnyak"}
+    motto: {zh: "看见一切", en: "See everything"}
+    titles: []
+    honours:
+      - {zh: "金雕勋章（集体授予，2042，察尔塔无人机侦察）", en: "Order of the Golden Eagle (conferred on the group, 2042, for drone reconnaissance over Tsarta)"}
+    equipment:
+      zh: "第 4、第 5 无人机侦察中队和第 6 攻击无人机中队，侦察和攻击无人机约四十架，全部从中国购买，地面控制站和数据链接入国家安全总局的摄像头网络。"
+      en: "The 4th and 5th Reconnaissance Drone Squadrons and the 6th Strike Drone Squadron, with about forty reconnaissance and strike drones, all bought from China; their ground control stations and data links feed into the State Security Directorate's camera network."
+    notes:
+      zh: "空军无人机大队在防空和无人机司令部组建的同一个月成立，管空军的三个无人机中队：第 4 无人机侦察中队驻维洛加，盯北部边境和三角洲；第 5 无人机侦察中队驻察尔塔无人机基地，画面直接送到国家安全总局的应急指挥中心；第 6 攻击无人机中队也在维洛加，至今没有对外公开过一次实弹出动。第 5 无人机侦察中队的首任中队长就是现任司令[[per_fg2nqj]]。察尔塔的阿尔沙韦提人管它的无人机叫「灰鸟」，大队里的操作员则把察尔塔的山谷叫「屏幕」。"
+      en: "The Air Force Drone Group was set up in the same month as the Air Defence and Drone Command and runs the Air Force's three drone squadrons: the 4th Reconnaissance Drone Squadron at Viloga, watching the northern border and the delta; the 5th Reconnaissance Drone Squadron at the Tsarta Drone Base, whose pictures go straight to the State Security Directorate's emergency command centre; and the 6th Strike Drone Squadron, also at Viloga, which has never announced a single live sortie. The first commander of the 5th Reconnaissance Drone Squadron was the command's present commander, [[per_fg2nqj]]. The Arshavetians of Tsarta call its drones the grey birds; its operators call the Tsarta valleys the screen."
+
+  - id: mil_0gvgzb
+    state: div_srn7wv
+    parent: mil_2s2avh
+    type: special
+    names: {zh: "第一支队突击大队", en: "Assault Group, 1st Detachment"}
+    aliases: {zh: ["特勤部队第一支队突击大队", "国家安全总局特勤部队第一支队突击大队"], en: ["Assault Group of the 1st Special Forces Detachment", "1st Detachment Assault Group"]}
+    founded: "2019.09"
+    hq: poi_pjgk4f
+    garrisons: [poi_pjgk4f, poi_8mhkbz]
+    strength: 650
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "斯塔尼斯拉夫·列斯尼亚克", en: "Stanislav Lesnyak"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "马图什·沃罗涅克", en: "Matush Voronek"}
+    motto: {zh: "门后面是我们", en: "Behind the door is us"}
+    titles: []
+    honours:
+      - {zh: "国家安全功绩奖章（集体嘉奖，2047，卡斯特拉中央车站人质事件）", en: "State Security Medal of Merit (unit citation, 2047, for the Kastra Central Station hostage incident)"}
+    equipment:
+      zh: "四个突击中队、一个狙击中队和一个排爆中队，轻型装甲车约二十辆，攀爬和破门器材；特勤部队卡斯特拉射击场里有一座三层的模拟楼，每周拆了重搭。"
+      en: "Four assault companies, a sniper company and a bomb-disposal company, with about twenty light armoured cars and climbing and breaching gear; at the Special Forces' Kastra Firing Range a three-storey mock building is torn down and rebuilt every week."
+    notes:
+      zh: "突击大队是第一支队的反恐力量，2019 年特勤部队组建时由首都警察特警队整编而来，第一任大队长就是现任特勤部队司令[[per_t005nm]]。它负责首都的人质解救、要犯抓捕和爆炸物处置，队员从警察学院和国民军的义务兵里挑，进队要在射击场的模拟楼里连过三个月的考核。2047 年卡斯特拉中央车站人质事件，突击大队十一分钟结束行动，人质无一伤亡，这是它少有的一次被国家电视台公开报道的任务。首都的反对派说，突击大队真正的工作是半夜敲门。"
+      en: "The Assault Group is the 1st Detachment's counter-terrorism force, formed from the capital police's special-weapons team when the Special Forces were set up in 2019; its first commander was the present Commander of the Special Forces, [[per_t005nm]]. It handles hostage rescue, the arrest of wanted men and bomb disposal in the capital, recruits from the Police Academy and from army conscripts, and newcomers spend three months being tested in the mock building at the firing range. In the Kastra Central Station hostage incident of 2047 it ended the operation in eleven minutes without harm to any hostage, one of the few of its missions ever reported on national television. The capital's opposition says the Assault Group's real work is knocking on doors at midnight."
+
+  - id: mil_j3mpgk
+    state: div_srn7wv
+    parent: mil_2s2avh
+    type: special
+    names: {zh: "第一支队防暴大队", en: "Riot-Control Group, 1st Detachment"}
+    aliases: {zh: ["特勤部队第一支队防暴大队", "第一支队防暴组"], en: ["Riot-Control Group of the 1st Special Forces Detachment", "1st Detachment Riot-Control Group"]}
+    founded: "2019.09"
+    hq: poi_pjgk4f
+    garrisons: [poi_pjgk4f]
+    strength: 600
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "雅罗斯拉夫·博洛特尼亚克", en: "Yaroslav Bolotnyak"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "瓦连京·拉布达克", en: "Valentin Labudak"}
+    motto: {zh: "盾牌不说话", en: "The shield does not speak"}
+    titles: []
+    honours:
+      - {zh: "国家安全功绩奖章（集体嘉奖，2043，「白色星期日」）", en: "State Security Medal of Merit (unit citation, 2043, for 'White Sunday')"}
+    equipment:
+      zh: "四个防暴中队，防暴车和水炮车约四十辆，盾牌、警棍、催泪弹和声波驱散器；一个摄像取证分队随队拍摄每一次行动。"
+      en: "Four riot-control companies with about forty riot vehicles and water cannon, shields, batons, tear gas and acoustic dispersal devices; a camera and evidence team films every operation."
+    notes:
+      zh: "防暴大队是第一支队人数第二多的大队，负责首都的「重大公共秩序事件」。2043 年「白色星期日」静坐清场时冲进广场的就是它，带队的是现任支队长[[per_z8p36a]]，第一梯队的组长是现任副支队长[[per_mx87j0]]，反对派网站上那张盾墙照片里的人至今有一半还在大队里。此后首都每一次未登记的集会都由它驱散，它的摄像取证分队拍下的画面会和社会信用系统对照，参加的人第二天就会收到扣分通知。大队里的老兵把清场那天叫作「那个星期天」，从不说「白色」两个字。"
+      en: "The Riot-Control Group is the 1st Detachment's second-largest and handles the capital's 'major public-order incidents'. It was the unit that went into the square when the 'White Sunday' sit-in was cleared in 2043, led by the present detachment commander, [[per_z8p36a]], with the present deputy commander, [[per_mx87j0]], at the head of the first wave, and half the men in the shield-wall photograph on the opposition websites are still in the group. Since then it has dispersed every unregistered gathering in the capital; the footage of its camera and evidence team is matched against the social credit system, and those who took part receive a deduction notice the next day. The group's veterans call the clearing 'that Sunday' and never say the word white."
+
+  - id: mil_q3s7m4
+    state: div_srn7wv
+    parent: mil_36mky8
+    type: special
+    names: {zh: "第二支队警卫大队", en: "Guard Group, 2nd Detachment"}
+    aliases: {zh: ["特勤部队第二支队警卫大队", "第二支队警卫组"], en: ["Guard Group of the 2nd Special Forces Detachment", "Archive Guard Group"]}
+    founded: "2019.09"
+    hq: div_tkfq4y
+    garrisons: [poi_dvnb4s]
+    strength: 650
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "博格丹·杜巴克", en: "Bogdan Dubak"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "尼科琳娜·普罗谢克", en: "Nikolina Prosek"}
+    motto: {zh: "档案馆没有访客", en: "The archive has no visitors"}
+    titles: []
+    honours:
+      - {zh: "国家安全功绩奖章（集体嘉奖，2041，克列梅拉山区雪灾中保住数据中心供电）", en: "State Security Medal of Merit (unit citation, 2041, for keeping the data centre powered through the Kremela snow disaster)"}
+    equipment:
+      zh: "三个警卫中队，隧道口的闸门和车辆扫描门，机房区的门禁和热成像摄像头，装甲车约十二辆；一个柴油发电和供暖保障分队。"
+      en: "Three guard companies, the gates and vehicle scanners at the tunnel mouth, access control and thermal cameras in the machine halls, and about twelve armoured cars; a diesel power and heating detachment."
+    notes:
+      zh: "警卫大队守国家安全总局克列梅拉数据中心本身：隧道口的「档案馆的大门」、山里的机房和发电站。它的三个警卫中队按八小时一班轮换，进山的每一辆车都要过三道门，司机下车、车辆扫描、再查一次证件，连送午饭的卡车也不例外。2041 年雪灾时山路断了五个星期，大队的发电分队靠支队用雪地车运进来的柴油让机房一天也没有停电。现任支队长[[per_qay9z4]]当过这个大队的大队长，大队里的老警卫说他是「在隧道口站过第一班岗的人」。"
+      en: "The Guard Group guards the State Security Directorate's Kremela data centre itself: the 'archive's front door' at the tunnel mouth, and the machine halls and power station inside the mountain. Its three guard companies change every eight hours, and every vehicle going into the mountain passes three gates, the driver getting out, the vehicle scanned and papers checked again, the lunch lorry included. When the snow disaster of 2041 closed the roads for five weeks, the group's power detachment kept the halls running without a day's break on diesel the detachment brought in by snowmobile. The present detachment commander, [[per_qay9z4]], once commanded this group, and its old guards say he is the man who stood the first watch at the tunnel mouth."
+
+  - id: mil_kwd0a3
+    state: div_srn7wv
+    parent: mil_36mky8
+    type: special
+    names: {zh: "第二支队山地巡逻中队", en: "Mountain Patrol Company, 2nd Detachment"}
+    aliases: {zh: ["特勤部队第二支队山地巡逻中队", "第二支队山地巡逻连"], en: ["Mountain Patrol Company of the 2nd Special Forces Detachment", "Khrebet Patrol Company"]}
+    founded: "2019.09"
+    hq: poi_07nx4z
+    garrisons: [poi_07nx4z]
+    strength: 250
+    commander:
+      title: {zh: "中队长", en: "Company Commander"}
+      name: {zh: "达米尔·祖巴克", en: "Damir Zubak"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Company Commander"}
+        name: {zh: "博然·斯拉韦克", en: "Bozhan Slavek"}
+    motto: {zh: "山脊上没有路人", en: "There are no passers-by on the ridge"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "四个山地巡逻排，雪地车二十辆、越野车十辆和搜索犬，周界雷达和山脊上的热成像摄像头；东坡渔村的报备电话也接在它的值班室。"
+      en: "Four mountain patrol platoons with twenty snowmobiles, ten off-road vehicles and search dogs, the perimeter radar and the thermal cameras on the ridge; the reporting line for the fishing villages on the eastern slope rings in its duty room."
+    notes:
+      zh: "山地巡逻中队巡查赫雷别特山脊的外围：山脊上的克列梅拉山脊雷达站、周界雷达和摄像头，以及东坡通往渔村的小路，中队部就设在雷达站里。整座山不对外开放，东坡下的渔民出海前要打电话向中队报备，值班员会在电子地图上给每一条船标一个号。冬天巡逻全靠雪地车，2041 年雪灾时中队的雪地车队把柴油一桶一桶运进了山。现任副支队长[[per_zatz9q]]当过这个中队的中队长，渔村的人至今习惯管值班员叫他的名字。"
+      en: "The Mountain Patrol Company watches the outer ring of the Khrebet ridge: the Kremela Ridge Radar Station, the perimeter radar and cameras on the ridge, and the paths down the eastern slope to the fishing villages; its headquarters is in the radar station. The whole mountain is closed, and the fishermen below the eastern slope must telephone the company before putting to sea, where the duty officer gives every boat a number on the electronic map. Winter patrols go by snowmobile, and in the snow disaster of 2041 the company's snowmobile column carried diesel into the mountain one drum at a time. The present deputy detachment commander, [[per_zatz9q]], once commanded the company, and the fishing villages still call whoever is on duty by his name."
+
+  - id: mil_ar77vk
+    state: div_srn7wv
+    parent: mil_gfsy7p
+    type: special
+    names: {zh: "第三支队巡逻大队", en: "Patrol Group, 3rd Detachment"}
+    aliases: {zh: ["特勤部队第三支队巡逻大队", "第三支队巡逻组"], en: ["Patrol Group of the 3rd Special Forces Detachment", "Tsarta Curfew Patrol"]}
+    founded: "2019.09"
+    hq: div_zafmnz
+    garrisons: [poi_sbk35v]
+    strength: 750
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "法比扬·斯利瓦克", en: "Fabiyan Slivak"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "达丽娜·日韦克", en: "Darina Zhivek"}
+    motto: {zh: "十点以后，街是我们的", en: "After ten, the streets are ours"}
+    titles: []
+    honours:
+      - {zh: "国家安全功绩奖章（集体嘉奖，2046）", en: "State Security Medal of Merit (unit citation, 2046)"}
+    equipment:
+      zh: "三个巡逻中队，装甲车和防暴车约三十五辆，车载读卡器和人脸识别摄像头；察尔塔东口检查站的「额外审查」由它的一个中队负责。"
+      en: "Three patrol companies with about thirty-five armoured cars and riot vehicles fitted with card readers and face-recognition cameras; one of its companies runs the 'additional screening' at the Tsarta East Gate checkpoint."
+    notes:
+      zh: "巡逻大队是第三支队在察尔塔首府街上的力量，2040 年随支队进驻察尔塔以后，晚上十点以后的宵禁巡逻全归它。巡逻路线是现任支队长[[per_kxy2cr]]当参谋长时一条街一条街画出来的，至今只改过两次。它的三个中队分管老城火坛区、城北的毛纺区和驻军的东郊区，母亲委员会每周在火坛广场静坐时，站在对面的就是它的巡逻队。大队里的士兵不许和当地人开玩笑，这条禁令是 2044 年两名士兵把收容中心的照片传出去以后加的。"
+      en: "The Patrol Group is the 3rd Detachment's force on the streets of Tsarta's regional capital, and since it moved there with the detachment in 2040 the curfew patrols after ten at night have been entirely its work. Its routes were drawn street by street by the present detachment commander, [[per_kxy2cr]], when he was chief of staff, and have been changed only twice since. Its three companies cover the old Altar District, the Woollen Mill District to the north and the garrison quarter of East Suburb, and when the Committee of Tsarta Mothers holds its weekly sit-in on Altar Square, the patrol standing opposite is its own. Its men are forbidden to joke with local people, a rule added in 2044 after two soldiers passed photographs of the holding centre to the outside."
+
+  - id: mil_dtdtqd
+    state: div_srn7wv
+    parent: mil_gfsy7p
+    type: special
+    names: {zh: "第三支队突击大队", en: "Assault Group, 3rd Detachment"}
+    aliases: {zh: ["特勤部队第三支队突击大队", "察尔塔突击大队"], en: ["Assault Group of the 3rd Special Forces Detachment", "Tsarta Assault Group"]}
+    founded: "2019.09"
+    hq: div_zafmnz
+    garrisons: [poi_2sahte]
+    strength: 400
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "马列克·布列兹尼亚克", en: "Marek Breznyak"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "菲利普·鲁德尼克", en: "Filip Rudnik"}
+    motto: {zh: "天亮以前", en: "Before dawn"}
+    titles: []
+    honours:
+      - {zh: "金雕勋章（集体授予，2041，察尔塔紧急状态）", en: "Order of the Golden Eagle (conferred on the group, 2041, for the Tsarta emergency)"}
+    equipment:
+      zh: "三个突击中队和一个狙击排，装甲车约十二辆，夜视和破门器材；需要时由空军第 3 直升机团派直升机。"
+      en: "Three assault companies and a sniper platoon, with about twelve armoured cars and night-vision and breaching gear; helicopters come from the Air Force's 3rd Helicopter Regiment when needed."
+    notes:
+      zh: "突击大队是第三支队的抓捕力量，驻察尔塔联合营地，专做天亮以前的搜查和带人，察尔塔母亲委员会登记的被拘押者里，许多人的家属记得的就是凌晨四点它的装甲车停在门口。2041 年紧急状态的第一个冬天，它在姆塔希县的山村里抓了抵制运动的地下组织者，被集体授予金雕勋章。大队的队员大多从第一支队的突击大队调来，在察尔塔干满三年可以回首都，愿意留下的人很少。"
+      en: "The Assault Group is the 3rd Detachment's arrest force, based at the Tsarta Joint Camp, and does the searches and arrests before dawn; of the detainees on the Committee of Tsarta Mothers' register, many families remember its armoured car outside the door at four in the morning. In the first winter of the emergency, in 2041, it seized the boycott movement's underground organisers in the hill villages of Mtashi County and received the Order of the Golden Eagle. Most of its men come from the 1st Detachment's Assault Group and may go back to the capital after three years in Tsarta; few choose to stay."
+
+  - id: mil_cgk2jn
+    state: div_srn7wv
+    parent: mil_mmbs0c
+    type: border
+    names: {zh: "阿赫塔里北山口边防营", en: "Akhtari North Pass Border Battalion"}
+    aliases: {zh: ["察尔塔边防支队阿赫塔里北山口边防营", "北山口边防营"], en: ["Akhtari North Pass Border Battalion of the Border Troops", "North Pass Battalion"]}
+    founded: "1940.07"
+    hq: poi_042fjz
+    zone: [div_9vcw5f, div_y1ysmh, div_n4f9a1]
+    colour: "#7F9C4A"
+    garrisons: [poi_042fjz, poi_7jrxyk, poi_bpq2np]
+    strength: 850
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "马蒂亚·利萨克", en: "Matiya Lisak"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "达维特·奇赫蒂阿尼", en: "Davit Chkhetiani"}
+    motto: {zh: "山口只有一扇门", en: "A pass has only one door"}
+    titles: []
+    honours:
+      - {zh: "金雕勋章（集体授予，2045，老牧道拦截）", en: "Order of the Golden Eagle (conferred on the battalion, 2045, for interceptions on the Old Drove Road)"}
+    equipment:
+      zh: "北山口连、老牧道连、乌盖尔蒂山口连和阿赫塔里口岸检查组，五座山地哨所，雪地车、骡马和搜索犬，山脊上的热成像摄像头和两架小型侦察无人机。"
+      en: "The North Pass Company, the Old Drove Road Company, the Ughelti Pass Company and the inspection team at the Akhtari crossing, five mountain posts, snowmobiles, mules and search dogs, thermal cameras on the ridge and two small reconnaissance drones."
+    notes:
+      zh: "阿赫塔里北山口边防营守阿赫塔里的三个山口县：兹韦利格扎、乌盖尔蒂和姆格维梅，营部设在兹韦利格扎县的阿赫塔里口岸。营的名字来自支队部所在的北山口，但营里最忙的是姆格维梅县的老牧道边防哨所，那条老牧道是阿尔沙韦提青年翻山去瓦尼亚一侧的主要路线，夜里营的巡逻队和空军的无人机一起在上面拦人。乌盖尔蒂山口哨所冬天大雪封山，补给只能靠骡马从阿赫塔里山口养路站运上去。现任支队长[[per_ykgp1h]]和副支队长[[per_9hbars]]都在这个营的山口哨所当过排长和连长，后者 2043–2046 年当过营长。"
+      en: "The Akhtari North Pass Border Battalion holds Akhtari's three pass counties, Dzveli Gza, Ughelti and Mghvime, with its headquarters at the Akhtari crossing in Dzveli Gza County. It takes its name from the North Pass where the detachment has its headquarters, but its busiest post is the Old Drove Road Border Post in Mghvime County: the old drove road is the main way young Arshavetians cross the mountains to the Vanian side, and at night the battalion's patrols and the Air Force's drones stop people on it together. In winter snow closes the Ughelti Pass post, and supplies go up by mule from the Akhtari Pass Road Depot. The present detachment commander, [[per_ykgp1h]], and deputy commander, [[per_9hbars]], were both platoon leaders and company commanders at the battalion's pass posts, and the latter commanded it from 2043 to 2046."
+
+  - id: mil_e212va
+    state: div_srn7wv
+    parent: mil_mmbs0c
+    type: border
+    names: {zh: "克尔季阿尼边防营", en: "Kldiani Border Battalion"}
+    aliases: {zh: ["察尔塔边防支队克尔季阿尼边防营", "西谷边防营"], en: ["Kldiani Border Battalion of the Border Troops", "West Valley Battalion"]}
+    founded: "1962.06"
+    hq: div_vqpa80
+    zone: [div_vqpa80]
+    colour: "#4C6B2A"
+    strength: 550
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "博热娜·柳贝克", en: "Bozhena Lyubek"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "尼科洛兹·阿萨蒂阿尼", en: "Nikoloz Asatiani"}
+    motto: {zh: "对面也是山", en: "The other side is mountains too"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "两个边防连和克尔季阿尼边防哨所等三座山地哨所，越野车、骡马和搜索犬，边境线上的摄像头约四十个。"
+      en: "Two border companies and three mountain posts including the Kldiani Border Post, with off-road vehicles, mules and search dogs and about forty cameras along the line."
+    notes:
+      zh: "克尔季阿尼边防营守察尔塔西面的克尔季阿尼县，对面是特里瓦莱的北谷，1962 年特里瓦莱一侧修通公路以后单独成营。这一段边界不像阿赫塔里那边紧张：翻山的人很少往特里瓦莱走，营里主要查走私的羊毛、香烟和汽油，两边的边防军官每个季度在界碑旁边见一次面，交换走失牲口的名单。营里的士兵有三分之一是本地的阿尔沙韦提人，边防部队侦察局局长[[per_6f8s4h]]就是在这个营的克尔季阿尼边防哨所当排长和连长起家的。"
+      en: "The Kldiani Border Battalion holds Kldiani County west of Tsarta, facing Trivale's north valley, and became a battalion of its own in 1962 after a road was opened on the Trivalean side. This stretch is calmer than Akhtari: few of those who cross the mountains head for Trivale, and the battalion deals mostly with smuggled wool, cigarettes and petrol, while the officers on both sides meet beside a boundary stone every quarter to swap lists of strayed livestock. A third of its men are local Arshavetians, and the Head of the Border Reconnaissance Directorate, [[per_6f8s4h]], began as a platoon leader and company commander at the battalion's Kldiani Border Post."
+
+  - id: mil_kceaqv
+    state: div_srn7wv
+    parent: mil_vmzq9b
+    type: border
+    names: {zh: "日特纳边防营", en: "Zhitna Border Battalion"}
+    aliases: {zh: ["北部边防支队日特纳边防营", "日特纳口岸边防营"], en: ["Zhitna Border Battalion of the Border Troops", "Zhitna Battalion"]}
+    founded: "1940.07"
+    hq: poi_8s03k5
+    zone: [div_qn25et]
+    colour: "#4F8A5C"
+    garrisons: [poi_8s03k5]
+    strength: 1150
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "马泰·特拉夫尼克", en: "Matey Travnik"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "雅尔科·普里布列扎克", en: "Yarko Pribrezhak"}
+    motto: {zh: "车队过去，围栏留下", en: "The convoys pass, the fence stays"}
+    titles: []
+    honours:
+      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+      - {zh: "金雕勋章（集体授予，2045，建立北部边境电子围栏）", en: "Order of the Golden Eagle (conferred on the battalion, 2045, for the northern border electronic fence)"}
+    equipment:
+      zh: "围栏连和走廊巡逻连，一百二十公里电子围栏中的八十公里和沿线摄像头，巡逻车约四十辆，一个搜索犬排。"
+      en: "The Fence Company and the Corridor Patrol Company, eighty of the 120 km of electronic fence with its cameras, about forty patrol vehicles and a search-dog platoon."
+    notes:
+      zh: "日特纳边防营守日特纳县的边境，营部设在日特纳口岸，北部边防支队管的两个口岸、走廊和大部分电子围栏都在它的防区里。营里分成两个连：围栏连管对着瓦尼亚联邦控制区的那段电子围栏，走廊巡逻连管日特纳口岸到奥兹瓦尔卡口岸之间只许直行的过境公路。现任边防部队司令[[per_vz0pd7]]当过六年营长，支队长[[per_zd9bp1]]和边防部队参谋长[[per_07vkw9]]都是从这个营的排长干起来的，边防部队里说日特纳营是「北边的军官学校」。"
+      en: "The Zhitna Border Battalion holds the border in Zhitna County, with its headquarters at the Zhitna crossing; both crossings the Northern Border Detachment runs, the corridor and most of the electronic fence lie in its zone. It is split into two companies: the Fence Company minds the stretch of electronic fence facing Vanian federal territory, and the Corridor Patrol Company the transit road between the Zhitna and Ozvarka crossings where vehicles may only go straight through. The present Commander of the Border Troops, [[per_vz0pd7]], commanded the battalion for six years, and the detachment commander, [[per_zd9bp1]], and the Chief of Staff of the Border Troops, [[per_07vkw9]], both began as platoon leaders in it; the Border Troops call the Zhitna battalion the officers' school of the north."
+
+  - id: mil_4fcate
+    state: div_srn7wv
+    parent: mil_vmzq9b
+    type: border
+    names: {zh: "奥兹瓦尔卡边防营", en: "Ozvarka Border Battalion"}
+    aliases: {zh: ["北部边防支队奥兹瓦尔卡边防营", "奥兹瓦尔卡口岸边防营"], en: ["Ozvarka Border Battalion of the Border Troops", "Ozvarka Battalion"]}
+    founded: "1975.05"
+    hq: poi_npbf6z
+    zone: [div_x0wvyd]
+    colour: "#7DB38A"
+    garrisons: [poi_npbf6z]
+    strength: 1050
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "贝涅迪克特·戈卢贝克", en: "Benedikt Golubek"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "维克托尔·约瓦涅克", en: "Viktor Yovanek"}
+    motto: {zh: "出口这一端", en: "The exit end"}
+    titles: []
+    honours:
+      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+    equipment:
+      zh: "口岸连和水渠巡逻连，奥兹瓦尔卡口岸的边检房和车辆扫描门，普拉沃布雷日耶县水渠边的六座哨楼，巡逻艇八艘和巡逻车约三十辆。"
+      en: "The Crossing Company and the Canal Patrol Company, the inspection hall and vehicle scanner at the Ozvarka crossing, six watchtowers along the canals of Pravobrezhye County, eight patrol boats and about thirty patrol vehicles."
+    notes:
+      zh: "奥兹瓦尔卡边防营 1975 年奥兹瓦尔卡口岸开放时组建，营部在口岸里，日特纳走廊的车队从日特纳进来、从这里出去，营把守的是出口那一端。它的防区是列维纳河口右岸的普拉沃布雷日耶县，那里的边界穿过稻田的田埂和水渠，对面是布拉什科一侧的乌兹达尔，营的水渠巡逻连和第 8 两栖步兵旅分段守着同一条水渠。现任支队长的副手[[per_e0yabv]]在这个营守了将近二十年，从排长做到营长；察尔塔边防支队支队长[[per_ykgp1h]]也在这里当过营长。"
+      en: "The Ozvarka Border Battalion was formed in 1975 when the Ozvarka crossing opened, and has its headquarters at the crossing; the convoys of the Zhitna corridor come in at Zhitna and leave here, and the battalion holds the exit end. Its zone is Pravobrezhye County on the right bank of the Levina estuary, where the border runs across the paddy banks and canals with Brashko-held Uzdal on the far side, and its Canal Patrol Company shares the same canals with the 8th Amphibious Infantry Brigade stretch by stretch. The detachment's deputy commander, [[per_e0yabv]], spent nearly twenty years in this battalion and rose from platoon leader to its commander; the commander of the Tsarta Border Detachment, [[per_ykgp1h]], also commanded it."
+
+  - id: mil_g4yrx0
+    state: div_srn7wv
+    parent: mil_kceaqv
+    type: border
+    names: {zh: "日特纳边防营围栏连", en: "Fence Company, Zhitna Border Battalion"}
+    aliases: {zh: ["北部边防支队围栏连", "电子围栏连"], en: ["Zhitna Fence Company", "Electronic Fence Company"]}
+    founded: "2045.06"
+    hq: div_qn25et
+    strength: 500
+    commander:
+      title: {zh: "连长", en: "Company Commander"}
+      name: {zh: "雅丽娜·格拉巴克", en: "Yarina Grabak"}
+    offices:
+      - title: {zh: "副连长", en: "Deputy Company Commander"}
+        name: {zh: "拉迪姆·奥尔拉克", en: "Radim Orlak"}
+    motto: {zh: "每一米都看得见", en: "Every metre in sight"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "四个巡线排和一个技术排，八十公里电子围栏、三百多个摄像头和震动传感器，巡逻车约二十辆和一个维修车队。"
+      en: "Four line-patrol platoons and a technical platoon, eighty kilometres of electronic fence with more than three hundred cameras and vibration sensors, about twenty patrol vehicles and a repair convoy."
+    notes:
+      zh: "围栏连 2045 年北部边境电子围栏建成时组建，管日特纳县境内对着瓦尼亚联邦控制区的八十公里围栏。连部的值班室有一面墙的屏幕，摄像头画面同时送到国家安全总局的网络，触发一次震动报警，巡线排要在二十分钟内赶到。围栏只修到对着布拉什科的那一段为止，连里的兵说他们守的是「半道墙」：一边的狐狸撞上围栏会触发报警，另一边的卡车车队从敞着的口子直接开过去。"
+      en: "The Fence Company was formed in 2045 when the northern border's electronic fence was finished, and minds the eighty kilometres of it in Zhitna County that face Vanian federal territory. One wall of its duty room is screens, the camera feeds also go to the State Security network, and when a vibration alarm goes off a line-patrol platoon must be on the spot within twenty minutes. The fence stops where the stretch facing Brashko begins, and the company's soldiers say they guard half a wall: on one side a fox running into the fence sets off the alarm, on the other the lorry convoys drive straight through the open gap."
+
+  - id: mil_a9pe6r
+    state: div_srn7wv
+    parent: mil_kceaqv
+    type: border
+    names: {zh: "日特纳边防营走廊巡逻连", en: "Corridor Patrol Company, Zhitna Border Battalion"}
+    aliases: {zh: ["日特纳走廊巡逻连", "北部边防支队走廊巡逻连"], en: ["Zhitna Corridor Patrol Company", "Corridor Patrol Company of the Northern Border Detachment"]}
+    founded: "2035.11"
+    hq: poi_8s03k5
+    strength: 450
+    commander:
+      title: {zh: "连长", en: "Company Commander"}
+      name: {zh: "阿龙·姆拉德克", en: "Aron Mladek"}
+    offices:
+      - title: {zh: "副连长", en: "Deputy Company Commander"}
+        name: {zh: "博尔纳·莫拉克", en: "Borna Morak"}
+    motto: {zh: "不许停车", en: "No stopping"}
+    titles: []
+    honours:
+      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+    equipment:
+      zh: "三个巡逻排和一个口岸值勤排，巡逻车约二十辆，走廊两端的测速摄像头和车牌识别器，日特纳口岸的车队登记室。"
+      en: "Three patrol platoons and a crossing duty platoon, about twenty patrol vehicles, speed cameras and number-plate readers at both ends of the corridor, and the convoy registry at the Zhitna crossing."
+    notes:
+      zh: "走廊巡逻连是布拉什科冲突开始那年冬天组建的，和第 9 步兵旅同一个月，管日特纳口岸到奥兹瓦尔卡口岸之间十几公里的过境公路。布拉什科的车辆在走廊里只许直行，不许停车，连里的巡逻车跟在车队后面，车牌识别器记下每一辆车进出的时间，超过二十分钟没有出走廊的车要被拦下来查。「人道物资」车队出境时由第 9 步兵旅护送，过境手续却是连里的口岸值勤排办的，只验封条，不开箱。"
+      en: "The Corridor Patrol Company was formed in the winter the Brashko Conflict began, in the same month as the 9th Infantry Brigade, and minds the dozen kilometres of transit road between the Zhitna and Ozvarka crossings. Brashko vehicles may only go straight through the corridor and may not stop; the company's patrol cars follow the convoys, number-plate readers log every vehicle in and out, and any vehicle that has not left the corridor within twenty minutes is stopped and searched. The 'humanitarian supply' convoys are escorted out by the 9th Infantry Brigade, but their crossing formalities are done by the company's crossing duty platoon, which checks the seals and never opens the boxes."
+
+  - id: mil_wt5ja9
+    state: div_srn7wv
+    parent: mil_4fcate
+    type: border
+    names: {zh: "奥兹瓦尔卡边防营口岸连", en: "Crossing Company, Ozvarka Border Battalion"}
+    aliases: {zh: ["奥兹瓦尔卡口岸连", "奥兹瓦尔卡口岸边防连"], en: ["Ozvarka Crossing Company", "Ozvarka Crossing Border Company"]}
+    founded: "1975.05"
+    hq: poi_npbf6z
+    strength: 400
+    commander:
+      title: {zh: "连长", en: "Company Commander"}
+      name: {zh: "阿贝尔·普拉夫达克", en: "Abel Pravdak"}
+    offices:
+      - title: {zh: "副连长", en: "Deputy Company Commander"}
+        name: {zh: "列贝卡·维德拉克", en: "Rebeka Vidrak"}
+    motto: {zh: "最后一道门", en: "The last gate"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "两个检查排和一个警卫排，边检房、海关仓库旁的车辆扫描门和一排停车位，巡逻车约十辆。"
+      en: "Two inspection platoons and a guard platoon, the inspection hall, the vehicle scanner beside the customs warehouse and a row of parking bays, and about ten patrol vehicles."
+    notes:
+      zh: "口岸连守奥兹瓦尔卡口岸本身：一座边检房、一座海关仓库和一排停车位，是日特纳走廊的出口。收麦季节口岸排满拖拉机和运粮车，乌兹达尔南边去卡斯特里亚打工的年轻人也多半从这里过，连里的检查排一天要盖上千个章。瓦尼亚把这个口岸列为非法口岸，连里的军官出国度假时，护照上的奥兹瓦尔卡出入境章会让瓦尼亚的边检多问几句。"
+      en: "The Crossing Company holds the Ozvarka crossing itself, an inspection hall, a customs warehouse and a row of parking bays at the exit of the Zhitna corridor. In the harvest season the crossing fills with tractors and grain lorries, and most of the young people from southern Uzdal who go to work in Kastria cross here, so the inspection platoons stamp a thousand papers a day. Vania lists the crossing as illegal, and when the company's officers go abroad on holiday the Ozvarka stamps in their passports earn them extra questions from the Vanian border police."
+
+  - id: mil_vqe1qc
+    state: div_srn7wv
+    parent: mil_4fcate
+    type: border
+    names: {zh: "奥兹瓦尔卡边防营水渠巡逻连", en: "Canal Patrol Company, Ozvarka Border Battalion"}
+    aliases: {zh: ["普拉沃布雷日耶水渠巡逻连", "北部边防支队水渠巡逻连"], en: ["Pravobrezhye Canal Patrol Company", "Canal Patrol Company of the Northern Border Detachment"]}
+    founded: "2036.03"
+    hq: div_x0wvyd
+    strength: 450
+    commander:
+      title: {zh: "连长", en: "Company Commander"}
+      name: {zh: "约纳坦·佩特拉克", en: "Yonatan Petrak"}
+    offices:
+      - title: {zh: "副连长", en: "Deputy Company Commander"}
+        name: {zh: "米尔·加夫拉涅克", en: "Mir Gavranek"}
+    motto: {zh: "水渠也是边界", en: "The canal is a border too"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "三个巡逻排和一个巡逻艇排，水渠边的六座哨楼，巡逻艇八艘和巡逻车约十五辆，热成像摄像头。"
+      en: "Three patrol platoons and a patrol-boat platoon, the six watchtowers along the canals, eight patrol boats, about fifteen patrol vehicles and thermal cameras."
+    notes:
+      zh: "水渠巡逻连 2036 年组建，守普拉沃布雷日耶县稻田里的那段边界：边界线顺着水渠和田埂走，对面就是布拉什科一侧的乌兹达尔，离布拉什科国民卫队的岗楼不到三公里。连里的六座哨楼和第 8 两栖步兵旅的十二座哨楼交错排着，两家的巡逻表由第 3 三角洲步兵师参谋长统一排。夏天放水季节，渠里的水位一天变两次，巡逻艇排得跟着水位改航线；枯水年水渠见底，巡逻改成步行，士兵说那时候边界「看得见底」。"
+      en: "The Canal Patrol Company was formed in 2036 to hold the stretch of border in the paddies of Pravobrezhye County, where the line follows the canals and paddy banks with Brashko-held Uzdal across the water, less than three kilometres from the towers of the Brashko National Guard. The company's six watchtowers alternate with the twelve of the 8th Amphibious Infantry Brigade, and the two units' patrol rosters are drawn up together by the chief of staff of the 3rd Delta Infantry Division. In the summer irrigation season the water in the canals rises and falls twice a day and the patrol boats change their routes with it; in dry years the canals run empty, patrols go on foot, and the soldiers say you can see the bottom of the border."
+
+  - id: mil_pbp1jh
+    state: div_srn7wv
+    parent: mil_rsgxn9
+    type: coast_guard
+    names: {zh: "第 2 海岸中队", en: "2nd Coastal Squadron"}
+    aliases: {zh: ["海岸边防大队第 2 海岸中队", "第二海岸大队", "卡纳尔斯克海岸中队"], en: ["2nd Coastal Squadron of the Border Troops", "Kanalsk Coastal Squadron"]}
+    founded: "1952.05"
+    hq: poi_51p9s1
+    garrisons: [poi_51p9s1]
+    strength: 600
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "约埃尔·扎巴克", en: "Yoel Zhabak"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "拉赫拉·恰普列克", en: "Rahela Chaplek"}
+    motto: {zh: "夜里的水道归我们", en: "The channels at night are ours"}
+    titles: []
+    honours:
+      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+    equipment:
+      zh: "巡逻艇十二艘和内河快艇约二十艘，一个登检分队和一个雷达观察站；边防部队卡纳尔斯克训练中心的水上课程由中队出教官。"
+      en: "Twelve patrol boats and about twenty fast river boats, a boarding team and a radar watch station; it provides the instructors for the waterborne courses at the Border Troops Kanalsk Training Centre."
+    notes:
+      zh: "第 2 海岸中队驻卡纳尔斯克边防巡逻港，管奥斯塔瓦三角洲的海岸和水道。三角洲的汊道纵横交错，走私香烟和燃油的小船夜里从这里出入，中队的快艇整夜在水道里巡逻，在普罗托卡县的汊道里和第 8 两栖步兵旅的巡逻艇分段巡查。海岸边防大队大队长[[per_1psyq8]]在这个中队当了七年艇副和艇长，熟悉每一条走私船常走的支汊，中队里的人说他闭着眼睛也能把艇开回港。中队的名字在边防部队的文件里写法不一，有时写成「第二海岸大队」，中队自己只认「第 2 海岸中队」。"
+      en: "The 2nd Coastal Squadron is based at the Kanalsk Border Patrol Harbour and minds the coast and channels of the Ostava delta. The delta's channels run every way, smugglers' boats with cigarettes and fuel come and go by night, and the squadron's fast boats patrol the channels all night, sharing out the channels of Protoka County with the patrol boats of the 8th Amphibious Infantry Brigade. The Commander of the Coastal Border Group, [[per_1psyq8]], spent seven years in the squadron as executive officer and skipper and knows every side channel the smugglers use; the squadron says he could bring a boat home with his eyes shut. The Border Troops' papers write its name more than one way, sometimes as the 2nd Coastal Group, but the squadron answers only to the 2nd Coastal Squadron."
+
+  - id: mil_xe5q7r
+    state: div_srn7wv
+    parent: mil_rsgxn9
+    type: coast_guard
+    names: {zh: "南部海岸巡逻中队", en: "Southern Coastal Patrol Squadron"}
+    aliases: {zh: ["海岸边防大队南部海岸巡逻中队", "南部海岸巡逻大队", "帕米亚巡逻中队"], en: ["Southern Coastal Patrol Squadron of the Border Troops", "Pamya Patrol Squadron"]}
+    founded: "1968.04"
+    hq: poi_41bgd2
+    garrisons: [poi_41bgd2]
+    strength: 550
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "米莲娜·普拉瓦克", en: "Milena Plavak"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "尼古拉·切尔涅克", en: "Nikola Chernek"}
+    motto: {zh: "潮水来，我们也来", en: "When the tide comes, so do we"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "巡逻艇十艘、快艇六艘和一个海滩巡逻分队，与海军合用帕米亚海岸巡逻港的码头和雷达。"
+      en: "Ten patrol boats, six fast boats and a beach patrol team, sharing the quays and radar of the Pamya Coastal Patrol Harbour with the Navy."
+    notes:
+      zh: "南部海岸巡逻中队驻帕米亚海岸巡逻港，和海军海岸防卫司令部合用一个港口，管拉祖尔纳海岸从帕米亚到乌瓦拉的海面。这是全国的度假海岸，中队夏天最多的工作是捞落水的游客、查无证的游船，以及在南部海滩外拦截从塞韦尔纳和米罗港漂来的「反对派宣传品」，这在海军和边防部队之间是个笑话，在中队里却是要上报的考核指标。大队长[[per_1psyq8]]、副大队长[[per_1phshh]]和大队作战处处长[[per_7ew388]]都出身这个中队，帕米亚的渔民说海岸边防大队是「帕米亚人管的」。"
+      en: "The Southern Coastal Patrol Squadron is based at the Pamya Coastal Patrol Harbour, which it shares with the Navy's Coastal Defence Command, and minds the sea off the Lazurna coast from Pamya to Uvala. This is the nation's holiday coast, and in summer the squadron's work is mostly fishing tourists out of the water, checking unlicensed pleasure boats and stopping the 'opposition propaganda' that drifts in from Severna and Miroport off the southern beaches, a joke between the Navy and the Border Troops but in the squadron a target that must be reported. The Coastal Border Group's commander, [[per_1psyq8]], deputy commander, [[per_1phshh]], and head of operations, [[per_7ew388]], all came out of this squadron, and the Pamya fishermen say the Coastal Border Group is run by Pamya people."
