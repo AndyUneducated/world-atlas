@@ -152,8 +152,10 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   and repeats read from the line, so the line stays the one record) and lists the holders, by grade, on the order's
   card; a person's honours show the ribbon, drawn from its stripes, and link the order. The explore list groups
   orders by state in order of precedence.
-- **Armed forces.** Each state's forces are in `world/military/<state>.yaml`, down to commands, districts, theatres
-  and fleets (level 2): the forces its card lists at the top, their services below, and their regional commands. A
+- **Armed forces.** Each state's forces are in `world/military/<state>.yaml` (and `<state>-fill*.yaml`, M262), down to
+  regiments and battalions (level 3): the forces its card lists at the top, their services below, their regional
+  commands, and the subunits of every force big enough to have them (levels 0–1 of 1,000 or more, level 2 of 5,000 or
+  more, and in the seven military powers of 1,000 or more: a build check). A
   force names its commander and its other key posts (`offices`: deputies, chiefs of staff, commissars, chaplains,
   senior enlisted advisers …, by the state's own system; M248), each of whom must have a person card, with a rank
   from the state's ladder where they hold one (enlisted grades, civilians, clerics, honorary and former ranks
@@ -166,6 +168,12 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   (land, sea, security), drawn by tier with a switch for each, and named with the unit's echelon mark (XX a division);
   a zone's name opens its force's card. Force names link wherever card text gives them in full, like people's names;
   the explore list shows each state's forces as a tree. The rules for writing them are in `docs/military.md`.
+- **Unit insignia** (M266). Every force has a badge, drawn by rule at build time (`pipeline/atlas/insignia.py`, written
+  to `public/insignia/<id>.svg`, not committed): the state's tradition in `world/registry/insignia.yaml` gives the
+  outline, colours and its own symbols; the force's level gives the marks (a service's colour band, a division's
+  number, a battalion's bend); what the force is picks the charge from a library of about a hundred symbols. The build
+  checks that no two badges are alike, every charge stays inside its outline and stands out from its field, and each
+  state's badges vary. The badge heads the force's card and opens large; subunit lists show it small.
 - **Map menu.** One list (M242): a row for each kind of layer with its line drawn as the map draws it and a switch
   for each level it has (boundaries: nation, province, city, district; defence zones: tiers 1–3; roads; rail;
   surface), the on-screen controls, and along the bottom the tools, appearance and language. Every boundary is one

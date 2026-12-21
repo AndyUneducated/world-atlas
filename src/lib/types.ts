@@ -40,7 +40,7 @@ export interface CityFlagSpec {
   extra?: { charge: string; color: string; x: number; y: number; size: number }[];
 }
 
-type EntityKind = "division" | "natural" | "route" | "place" | "party" | "bloc" | "organization" | "person" | "order" | "force";
+type EntityKind = "division" | "natural" | "route" | "place" | "party" | "bloc" | "organization" | "person" | "order" | "force" | "conflict";
 type StructureKind = "bridge" | "tunnel" | "snow_shed";
 type EntityStatus = "canon" | "draft" | "generated";
 
@@ -155,6 +155,8 @@ export interface Entity {
   image?: string;
   holders?: { id: string; grade?: number; years?: number[]; times?: number }[];
   force?: ForceFacts;
+  /** Wars and conflicts (M268): the sides, years, ground and what they cost. */
+  conflict?: ConflictFacts;
   /** A place's garrisons (M229): the forces that list it. */
   garrisons?: string[];
   /** M247: the district or county a place stands in, where its city has them. */
@@ -316,6 +318,27 @@ export interface Entity {
 
 export type WarStatus = "active" | "ceasefire" | "frozen" | "ended";
 
+export interface ConflictSide {
+  names: Localized;
+  role?: Localized;
+  states?: string[];
+  forces?: string[];
+  commanders?: string[];
+}
+
+export interface ConflictFacts {
+  status: WarStatus;
+  start: string;
+  end?: string;
+  places?: string[];
+  sides: ConflictSide[];
+  cause: Localized;
+  result: Localized;
+  casualties: Localized;
+  refugees?: Localized;
+  terms?: Localized;
+}
+
 /** A branch of government a state does without, and what stands in its place. */
 type NoBranch = { none: Localized };
 
@@ -361,7 +384,7 @@ export interface NationFacts {
   legislature?: FixedLegislature | NoBranch;
   /** Named armed and security forces, each with its generic service branches (CIA: military and security forces). */
   military: { active: number; reserve: number; strength: 1 | 2 | 3 | 4 | 5; forces: { names: Localized; branches: ForceBranch[] }[]; service: Localized; equipment: Localized; budget_gdp?: number };
-  wars?: { names: Localized; role: Localized; status: WarStatus }[];
+  wars?: { names: Localized; role: Localized; status: WarStatus; conflict?: string }[];
   allies?: string[];
   rivals?: string[];
   /** Outside powers behind it, openly or not. */

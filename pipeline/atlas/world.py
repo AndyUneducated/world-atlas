@@ -13,7 +13,7 @@ from . import placeforms
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIR = ROOT / "world"
 
-ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org|per|mil)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$|^intl:[a-z]+$")
+ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org|per|mil|cfl)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$|^intl:[a-z]+$")
 B32 = "0123456789abcdefghjkmnpqrstvwxyz"  # the alphabet of an id's six characters
 # Name languages, as NAME_LANGS in src/lib/types.ts: Chinese and English are required, the conlangs optional.
 NAME_LANGS = ("zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri",

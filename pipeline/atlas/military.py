@@ -14,9 +14,17 @@ TYPES = ("armed_forces", "service", "guard", "special", "border", "coast_guard",
          "command", "fleet", "army", "corps", "division", "brigade", "flotilla", "air_command",
          "regiment", "battalion", "garrison", "sector", "other")
 # M240: forces go to level 2 (a division under a district under a service); a force with a defence zone of its own
-# may go one level further, a front-line regiment or a garrison holding its own ground
-MAX_LEVEL = 2
+# may go one level further, a front-line regiment or a garrison holding its own ground. M262: every force may go to
+# level 3 (the regiments and battalions of a filled-in division), and none further
+MAX_LEVEL = 3
 MAX_ZONE_LEVEL = 3
+# M262: a force big enough to have subunits has them: armed forces and services of 1,000 or more, level-2 forces of
+# 5,000 or more, and in the military powers every level-2 force of 1,000 or more. Checked for the states listed in
+# FILLED while the work goes state by state; None checks every state
+FILL_MIN = {0: 1000, 1: 1000, 2: 5000}
+FILL_DEEP = 1000
+POWERS = {"country:CN", "country:US", "div_mxk885", "div_srn7wv", "div_s07wh5", "div_rbcxzz", "div_r9whm0"}
+FILLED: set[str] | None = set()
 # M241: how a zone is coloured, by the service that holds it, and the echelon mark its name carries
 SEA_TYPES = {"fleet", "flotilla", "coast_guard"}
 SECURITY_TYPES = {"guard", "gendarmerie", "militia", "border", "peacekeeping"}
@@ -88,7 +96,7 @@ def annotate(world, entities: dict) -> list[str]:
         if lv is None:
             say("its parents run in a circle")
         elif lv > MAX_ZONE_LEVEL or (lv > MAX_LEVEL and not f.get("zone")):
-            say(f"level {lv}: forces go down to level {MAX_LEVEL}, or {MAX_ZONE_LEVEL} for a force holding a defence zone of its own")
+            say(f"level {lv}: forces go down to level {MAX_LEVEL}")
         if "founded" in f and not YEAR.match(str(f["founded"])):
             say("founded is YYYY or 'YYYY.MM'")
         elif "founded" in f and int(str(f["founded"])[:4]) > world_now():
@@ -200,6 +208,13 @@ def annotate(world, entities: dict) -> list[str]:
     for fid, f in by_id.items():
         if f.get("parent") in by_id:
             kids.setdefault(f["parent"], []).append(fid)
+    for fid, f in by_id.items():
+        lv, n = level(fid), f.get("strength")
+        if kids.get(fid) or lv is None or not isinstance(n, int) or (FILLED is not None and f.get("state") not in FILLED):
+            continue
+        floor = FILL_DEEP if lv == 2 and f.get("state") in POWERS else FILL_MIN.get(lv)
+        if floor and n >= floor:
+            errors.append(f"{fid} {f['names']['zh']}: {n:,} strong at level {lv} but has no subunits (M262)")
     for fid, f in by_id.items():
         st = entities.get(f.get("state") or "")
         if not st or st.get("subtype") != "country" or not _both(f.get("names")):

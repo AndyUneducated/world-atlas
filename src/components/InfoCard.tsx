@@ -32,7 +32,8 @@ import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, Pa
 import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
 import { Lightbox } from "./Lightbox";
 import { PersonName, PersonSections, Portrait } from "./Person";
-import { ForceList, ForceSections, zoneForces } from "./Force";
+import { ConflictImage, ConflictSections } from "./Conflict";
+import { ForceList, ForceSections, Insignia, zoneForces } from "./Force";
 import { OrderImage, OrderSections } from "./Order";
 import { RouteTimeline } from "./RouteTimeline";
 import { RelationsSection, relationSummary } from "./Relations";
@@ -791,6 +792,8 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
             <Portrait entity={entity} accent={accent} />
           ) : entity.kind === "order" ? (
             <OrderImage entity={entity} />
+          ) : entity.kind === "force" && entity.image ? (
+            <Insignia entity={entity} />
           ) : badgeOwner && hasEmblem(badgeOwner) ? (
             <button onClick={() => setFlagOpen(true)} className="shrink-0 cursor-zoom-in" aria-label={t("enlarge", lang)}>
               <TiltBadge glow={accent}>
@@ -876,6 +879,15 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
         <OrderSections data={data} entity={entity} lang={lang} accent={accent} />
       ) : entity.kind === "force" ? (
         <ForceSections data={data} entity={entity} lang={lang} accent={accent} />
+      ) : entity.kind === "conflict" ? (
+        <>
+          {entity.image && (
+            <div className="px-5">
+              <ConflictImage entity={entity} />
+            </div>
+          )}
+          <ConflictSections data={data} entity={entity} lang={lang} accent={accent} />
+        </>
       ) : isGroupedCard(entity) ? (
         <CardGroups
           data={data}

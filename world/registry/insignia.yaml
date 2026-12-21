@@ -1,0 +1,371 @@
+# Unit insignia traditions (M266): how each state's forces draw their badges (pipeline/atlas/insignia.py).
+#
+# shape         the outline every badge of the state uses: heater (shield), roundel (round, its name on the ring),
+#               octagon, tab (an arched patch), gonfalon, pennant, square, arch, hexagon, lozenge, french
+# colours       field (ground), alt (second field colour), metal (gold or silver), light, dark
+# motif         the state's own symbols: the armed forces as a whole carry the first, other top-level forces one
+#               of the list; lower forces take charges by what they are (an air wing wings, a fleet an anchor …)
+# arms_division how the top-level badge's field is divided (plain, chief, per_pale, per_fess, per_bend, bordure …)
+# divisions     the field divisions lower badges choose from (siblings take different ones)
+# services      service name (regular expression) → the colour of its band on the badges below it
+# numerals      roman, arabic or chinese, for a division's, brigade's or regiment's number
+# ring_lang     on a roundel's ring: zh or en
+# rules         extra (pattern, [charges]) tried before the common ones; avoid: charges the state would not use;
+#               generic: what a force with nothing particular takes
+# Charges are named in pipeline/atlas/insignia.py (C).
+
+_default:
+  shape: heater
+  numerals: roman
+  divisions: [plain, chief, per_pale, per_fess, per_bend, per_bend_sinister, bordure, chevron, base, pale]
+
+country:CN:
+  shape: roundel
+  ring_lang: zh
+  numerals: arabic
+  colours: {field: "#C8102E", alt: "#8E0C21", metal: "#F2C230", light: "#FFFFFF", dark: "#5C0815"}
+  ring_colour: "#5C0815"
+  motif: [star, star_ring]
+  services: {"陆军|Ground": "#4F6B3A", "海军|Navy": "#1F3F7A", "空军|Air Force": "#3A78B8", "火箭军|Rocket": "#5E5E5E", "武警|Armed Police": "#2F5D3A", "太空|Space": "#22305E", "联勤|Logistic": "#7A6232"}
+  rules:
+    - ["战区|Theatre", [star_ring, arrows, laurel]]
+    - ["边防|海警|Coast Guard|Border", [lighthouse, tower, keys]]
+  avoid: [eagle, eagle_wreath, cross, cross_greek, cross_pattee, cross_maltese, sword_wreath]
+  generic: [star_ring, laurel, arrows, spearhead, oak, shield_sword, compass]
+
+country:US:
+  shape: tab
+  numerals: arabic
+  colours: {field: "#1F2A5C", alt: "#8B1E1E", metal: "#D4A72C", light: "#FFFFFF", dark: "#111827"}
+  motif: [eagle, eagle_wreath]
+  services: {"Army|陆军": "#3F5130", "Navy|海军": "#0B2545", "Marine|陆战": "#8B1E1E", "Air Force|空军|Air National": "#2E5A9E", "Space|太空": "#111827", "Coast Guard|海岸警卫": "#C8102E", "National Guard|国民警卫": "#4A5D23"}
+  rules:
+    - ["Rescue|救援", [wings, caduceus]]
+    - ["Cyber|网络", [bolt, eye]]
+  avoid: [star_rifles, hammer_sickle, rifle_spade, pickaxe_rifle, cross_pattee, swastika]
+  generic: [eagle, swords, arrows, spearhead, shield_sword, oak, compass, laurel]
+
+div_mxk885:  # Vania
+  shape: heater
+  colours: {field: "#1E4D99", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#0E2346"}
+  arms_division: per_fess
+  motif: [stars3, star_ring]
+  services: {"陆军|Army": "#4B6B3C", "海军陆战|Marines": "#8B1E1E", "海军|Navy": "#0B2545", "空军|Air Force": "#6FA8DC", "特种|Special": "#222222", "后勤|Logistics": "#7A6A3A", "边防|Border": "#2E7D6B"}
+  avoid: [star_rifles, hammer_sickle, rifle_spade, eagle_wreath]
+  generic: [swords, oak, spearhead, shield_sword, arrows, sword, laurel, compass]
+
+div_srn7wv:  # Kastria
+  shape: heater
+  colours: {field: "#9E1B32", alt: "#FFFFFF", metal: "#E8B923", light: "#FFFFFF", dark: "#1A1A1A"}
+  arms_division: pale
+  motif: [sun, eagle_wreath]
+  services: {"陆军|Land": "#4E5B31", "海军|Navy": "#14325C", "空军|Air": "#5A8DBF", "安全|Security|State Security": "#1A1A1A", "边防|Border": "#3B6B5A"}
+  avoid: [star_rifles, hammer_sickle, rifle_spade, cross, cross_greek]
+  generic: [eagle, sun, swords, oak, spearhead, arrows, shield_sword, laurel]
+
+div_s07wh5:  # Masovoly
+  shape: roundel
+  ring_lang: en
+  numerals: arabic
+  colours: {field: "#1F6B3A", alt: "#C8102E", metal: "#E8B923", light: "#FFFFFF", dark: "#0E3A1E"}
+  ring_colour: "#C8102E"
+  motif: [sun, star_rifles]
+  services: {"陆军|Ground": "#4D5F2E", "空军|Air": "#3A6FA8", "防空|Air Defence": "#5B6E8C", "海|Coast|Navy": "#1F3F7A", "赤卫|Red Guards": "#B22222", "社会安全|Social Security": "#3A3A3A"}
+  avoid: [eagle, eagle_wreath, cross, cross_greek, cross_pattee, cross_maltese]
+  generic: [star_rifles, sun, laurel, rifles, arrows, star_ring, spearhead]
+
+div_rbcxzz:  # Tsimarovo (Nazi Germany model)
+  shape: heater
+  colours: {field: "#C8102E", alt: "#111111", metal: "#C9CCD1", light: "#FFFFFF", dark: "#111111"}
+  arms_division: plain
+  motif: [swastika, eagle_wreath]
+  services: {"党卫|Protection Squadron|SS": "#111111", "冲锋|Storm|SA": "#8B5A2B", "空军|Air": "#5E7FA3", "海军|Navy": "#1C2B4A", "陆军|Army": "#5C6650"}
+  rules:
+    - ["党卫|Protection Squadron", [sig, skull]]
+    - ["冲锋|Storm", [swords, spearhead]]
+  avoid: [star, star_ring, star_rifles, hammer_sickle, stars3, laurel]
+  generic: [cross_pattee, eagle, sig, oak, swords, spearhead, gauntlet, sword_wreath]
+
+div_r9whm0:  # Avaratsy
+  shape: roundel
+  ring_lang: en
+  numerals: arabic
+  colours: {field: "#C8102E", alt: "#1F5E3A", metal: "#E8B923", light: "#FFFFFF", dark: "#123A24"}
+  ring_colour: "#1F5E3A"
+  motif: [cog_rice, star_rifles]
+  services: {"陆军|Ground|People's Army": "#4E6A35", "空军|Air": "#3A78B8", "海军|Navy": "#1F3F7A", "内卫|Interior": "#3A3A3A", "赤卫|Red Guards": "#B22222"}
+  avoid: [eagle, eagle_wreath, cross, cross_greek, cross_pattee, cross_maltese, sword_wreath]
+  generic: [star_rifles, hammer_sickle, laurel, rifles, arrows, star_ring, cog]
+
+div_q7nhd9:  # National Legionary State
+  shape: heater
+  colours: {field: "#1E5B2E", alt: "#111111", metal: "#C9CCD1", light: "#FFFFFF", dark: "#111111"}
+  motif: [grille, cross_maltese]
+  rules:
+    - ["军团|Legion", [grille, cross_maltese, sword]]
+  avoid: [star, star_ring, star_rifles, hammer_sickle, eagle_wreath]
+  generic: [grille, cross_maltese, sword, oak, swords, spearhead]
+
+div_st5cb2:  # Great Heng
+  shape: octagon
+  numerals: chinese
+  colours: {field: "#3E5F8A", alt: "#F6C78A", metal: "#E2B44E", light: "#FBEBD0", dark: "#7A1F14"}
+  rim: "#C0392B"
+  arms_division: per_pale
+  motif: [dipper_balance, dipper]
+  services: {"禁军|Imperial Guard": "#7A1F14", "水师|Navy": "#1F3F7A", "边军|Frontier": "#5C6650"}
+  avoid: [eagle, eagle_wreath, star_rifles, hammer_sickle, cross, cross_greek, cross_pattee, cross_maltese, aircraft]
+  generic: [halberds, dipper, balance, sword, arrows, castle, tower]
+
+div_zw79v9:  # Dharma Wheel
+  shape: roundel
+  ring_lang: en
+  numerals: arabic
+  colours: {field: "#6E1E2B", alt: "#C8873A", metal: "#E3B23C", light: "#FFFFFF", dark: "#3B0E15"}
+  ring_colour: "#C8873A"
+  motif: [parasol_peaks, dharma_wheel]
+  avoid: [eagle, eagle_wreath, swords, rifles, star_rifles, hammer_sickle, skull, cross, cross_greek, cross_pattee, cross_maltese, swastika]
+  generic: [dharma_wheel, parasol, lotus, peaks3, snowflake, flame]
+
+div_zybzvt:  # Realm of the Sun God
+  shape: square
+  colours: {field: "#A3192C", alt: "#3F7D3A", metal: "#E8B923", light: "#F4E3C1", dark: "#4A0D15"}
+  arms_division: base
+  motif: [terraces, sun16]
+  avoid: [eagle, eagle_wreath, rifles, star_rifles, hammer_sickle, cross, cross_greek, cross_pattee, cross_maltese, aircraft]
+  generic: [sun16, maces, terraces, peaks3, axe, half_sun]
+
+div_c28art:  # Monastery of the Holy Mount and Knights of Tendro
+  shape: gonfalon
+  colours: {field: "#D9A92E", alt: "#A3192C", metal: "#A3192C", light: "#FFFFFF", dark: "#5E0E18"}
+  arms_division: chief
+  motif: [cross, sword]
+  avoid: [star_rifles, hammer_sickle, rifles, skull]
+  generic: [cross, sword, keys, cross_greek, peak, sword_wreath]
+
+div_t5zph6:  # Sahiliya
+  shape: arch
+  colours: {field: "#1C7C3C", alt: "#1F5AA6", metal: "#E8D9A0", light: "#FFFFFF", dark: "#0C3B1C"}
+  arms_division: base
+  motif: [crescent]
+  services: {"陆军|Army": "#5B6B3A", "海军|Navy": "#1F3F7A", "空军|Air": "#3A78B8", "守护者|Guardians": "#0C3B1C"}
+  avoid: [cross, cross_greek, cross_pattee, cross_maltese, eagle_wreath, swastika, hammer_sickle]
+  generic: [crescent, swords, spearhead, rifles, arrows, sword]
+
+div_5b4193:  # Jabaliya
+  shape: square
+  colours: {field: "#F2F2EE", alt: "#111111", metal: "#111111", light: "#F2F2EE", dark: "#111111"}
+  divisions: [plain, base, chief, bordure]
+  motif: [peaks3]
+  avoid: [cross, cross_greek, cross_pattee, cross_maltese, eagle, eagle_wreath, laurel]
+  generic: [rifles, peaks3, spearhead, sword, crescent]
+
+div_mj41d0:  # Ambohara
+  shape: heater
+  colours: {field: "#1F3A6B", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#0E1F3D"}
+  arms_division: chief
+  motif: [cross, cross_greek]
+  services: {"陆军|Army": "#4E5F35", "空军|Air": "#5A8DBF", "海军|Navy": "#0B2545", "国民警卫|National Guard": "#6B4E2E"}
+  avoid: [star_rifles, hammer_sickle, swastika, skull]
+  generic: [cross, swords, peak, oak, shield_sword, sword_wreath, laurel]
+
+div_dmf47n:  # Menavaly
+  shape: heater
+  colours: {field: "#556B2F", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#26300F"}
+  arms_division: per_fess
+  motif: [star, star_ring]
+  services: {"陆军|Army": "#6B5B2E", "空军|Air": "#5A8DBF", "海军|Navy": "#1F3F7A", "宪兵|Gendarm": "#8B1E1E"}
+  avoid: [hammer_sickle, star_rifles, cross_pattee]
+  generic: [star, swords, eagle, spearhead, shield_sword, laurel, arrows]
+
+div_ht80hm:  # Alatsina
+  shape: square
+  colours: {field: "#C98B2B", alt: "#2E6B3F", metal: "#F5EDE0", light: "#F5EDE0", dark: "#4A2E16"}
+  motif: [flame]
+  avoid: [eagle, eagle_wreath, cross, cross_greek, cross_pattee, cross_maltese, swastika, aircraft, tank]
+  generic: [flame, spearhead, arrows, axe, peaks3, rifles]
+
+div_9w60j4:  # Isoka People's War Liberated Zone
+  shape: square
+  colours: {field: "#B22222", alt: "#6E1414", metal: "#F2C230", light: "#FFFFFF", dark: "#3A0A0A"}
+  motif: [hoe_rifle]
+  rules:
+    - ["纵队|支队|Column|Detachment", [star_rifles, pickaxe_rifle, spearhead, hammer_sickle, arrows, flame]]
+  avoid: [eagle, eagle_wreath, cross, cross_greek, cross_pattee, cross_maltese, sword_wreath, crown, rifles]
+  generic: [hoe_rifle, star_rifles, rifles, hammer_sickle, star, arrows]
+
+div_0cazhp:  # Ivalo
+  shape: square
+  colours: {field: "#C8102E", alt: "#111111", metal: "#FFFFFF", light: "#FFFFFF", dark: "#111111"}
+  arms_division: per_bend
+  divisions: [per_bend, per_bend_sinister]
+  motif: [ring]
+  avoid: [eagle, eagle_wreath, crown, star, star_ring, laurel, sword_wreath, cross, cross_greek, cross_pattee, cross_maltese]
+  generic: [rifle_spade, ring, rifles, pickaxe_rifle, flame]
+
+div_hm0zqz:  # Kabola New Order
+  shape: square
+  colours: {field: "#111111", alt: "#B22222", metal: "#FFFFFF", light: "#FFFFFF", dark: "#111111"}
+  motif: [broken_ring]
+  avoid: [cross, cross_greek, laurel, olive, olive_globe]
+  generic: [broken_ring, spearhead, bolt, rifles, sword]
+
+div_3zzzry:  # Katora (a security company)
+  shape: hexagon
+  numerals: arabic
+  colours: {field: "#1A1A1A", alt: "#F28C28", metal: "#F28C28", light: "#FFFFFF", dark: "#1A1A1A"}
+  motif: [hexagon]
+  avoid: [cross, cross_greek, crown, laurel, eagle_wreath, star_rifles, hammer_sickle]
+  generic: [hexagon, spearhead, compass, bolt, eye, shield_sword]
+
+div_38z2mg:  # Nusira
+  shape: arch
+  colours: {field: "#6E1428", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#3A0A15"}
+  arms_division: chief
+  motif: [crescent, crown]
+  services: {"海军|Navy": "#1F3F7A", "空军|Air": "#5A8DBF", "陆军|Army": "#6B5B2E"}
+  avoid: [cross, cross_greek, cross_pattee, cross_maltese, star_rifles, hammer_sickle, swastika]
+  generic: [crescent, crown, swords, anchor, sword]
+
+div_78xf6t:  # Miraka
+  shape: heater
+  colours: {field: "#1E3F99", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#0E1F4D"}
+  motif: [crown, crown_anchor]
+  avoid: [star_rifles, hammer_sickle, swastika]
+  generic: [crown, crown_anchor, swords, anchor, sword_wreath]
+
+div_7t7xz6:  # Ambaro International Trust Territory
+  shape: roundel
+  ring_lang: en
+  numerals: arabic
+  colours: {field: "#FFFFFF", alt: "#6FA8DC", metal: "#1F3A6B", light: "#FFFFFF", dark: "#1F3A6B"}
+  ring_colour: "#6FA8DC"
+  motif: [olive_globe, olive]
+  avoid: [skull, swastika, hammer_sickle, star_rifles, rifles]
+  generic: [olive, olive_globe, tower, globe, wings, anchor]
+
+div_3w5wwh:  # Mahavelo
+  shape: roundel
+  ring_lang: en
+  numerals: arabic
+  colours: {field: "#1F3A6B", alt: "#1E6B3A", metal: "#E3B23C", light: "#FFFFFF", dark: "#0E1F3D"}
+  ring_colour: "#1E6B3A"
+  motif: [anchor, saltire_star]
+  avoid: [skull, swastika, hammer_sickle]
+  generic: [anchor, lighthouse, keys, ship, shipwheel]
+
+div_4nnakk:  # Inara Isles
+  shape: roundel
+  ring_lang: en
+  colours: {field: "#138D90", alt: "#1E6B3A", metal: "#FF8C61", light: "#FFFFFF", dark: "#0A4446"}
+  ring_colour: "#0A4446"
+  motif: [waves, anchor]
+  avoid: [skull, swastika, hammer_sickle]
+  generic: [waves, anchor, lighthouse, trident]
+
+div_gebca7:  # Samay
+  shape: roundel
+  ring_lang: en
+  colours: {field: "#1F5AA6", alt: "#1E6B3A", metal: "#FFFFFF", light: "#FFFFFF", dark: "#0E2C55"}
+  ring_colour: "#1E6B3A"
+  motif: [rings3, saltire_star]
+  avoid: [skull, swastika, hammer_sickle]
+  generic: [rings3, anchor, lighthouse, olive, keys]
+
+div_gempde:  # Saraka
+  shape: heater
+  colours: {field: "#B22234", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#4A0D15"}
+  motif: [chip, crown]
+  avoid: [star_rifles, hammer_sickle, skull]
+  generic: [chip, crown, keys, sword_wreath, balance]
+
+div_b0atcb:  # Kalmira
+  shape: square
+  colours: {field: "#138D90", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#0A4446"}
+  motif: [grid]
+  avoid: [skull, swastika, hammer_sickle, star_rifles]
+  generic: [grid, anchor, lighthouse, keys, compass]
+
+div_hxyyfe:  # Varona
+  shape: gonfalon
+  colours: {field: "#9E1B32", alt: "#E3B23C", metal: "#E3B23C", light: "#FFFFFF", dark: "#4A0D15"}
+  motif: [shipwheel, ship]
+  avoid: [star_rifles, hammer_sickle, skull]
+  generic: [shipwheel, ship, anchor, lighthouse, keys, trident]
+
+div_j4b86b:  # Miroport (Vania and Kastria together)
+  shape: roundel
+  ring_lang: en
+  colours: {field: "#1E4D99", alt: "#9E1B32", metal: "#FFFFFF", light: "#FFFFFF", dark: "#0E2346"}
+  ring_colour: "#9E1B32"
+  motif: [waves]
+  avoid: [skull, swastika, hammer_sickle, eagle_wreath]
+  generic: [waves, balance, keys, anchor, bridge]
+
+div_pz96n8:  # Talash
+  shape: roundel
+  ring_lang: en
+  colours: {field: "#1F6FA8", alt: "#F2A93B", metal: "#FFFFFF", light: "#FFFFFF", dark: "#0E3654"}
+  ring_colour: "#F2A93B"
+  motif: [ring, waves]
+  avoid: [skull, swastika, hammer_sickle]
+  generic: [waves, ring, lighthouse, anchor]
+
+div_a78y7e:  # Severna
+  shape: heater
+  colours: {field: "#2E6B3F", alt: "#1F3A6B", metal: "#FFFFFF", light: "#FFFFFF", dark: "#13301C"}
+  arms_division: chief
+  motif: [cross_greek, snowflake]
+  services: {"陆军|Army": "#556B3A", "海军|Navy": "#1F3A6B", "空军|Air": "#5A8DBF"}
+  avoid: [star_rifles, hammer_sickle, skull, swastika, eagle_wreath]
+  generic: [snowflake, peak, swords, anchor, oak, compass]
+
+div_4f0pgt:  # Belova
+  shape: heater
+  colours: {field: "#138D90", alt: "#F28C28", metal: "#FFFFFF", light: "#FFFFFF", dark: "#1F2A5C"}
+  motif: [star, star_ring]
+  services: {"陆军|Army": "#4E5F35", "海岸|Coast": "#1F2A5C"}
+  avoid: [hammer_sickle, star_rifles, skull, swastika]
+  generic: [star, swords, anchor, spearhead, oak]
+
+div_wnxb26:  # Trivale
+  shape: heater
+  colours: {field: "#1F5AA6", alt: "#1E6B3A", metal: "#E3B23C", light: "#FFFFFF", dark: "#0E2C55"}
+  arms_division: per_pale
+  motif: [flame, crescent]
+  avoid: [star_rifles, hammer_sickle, skull, swastika]
+  generic: [flame, peaks3, swords, keys, tower]
+
+div_sh6pkn:  # Ambovy
+  shape: heater
+  colours: {field: "#2A5DAA", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#13305C"}
+  arms_division: pale
+  motif: [flower5]
+  avoid: [star_rifles, hammer_sickle, skull, swastika]
+  generic: [flower5, swords, spearhead, tower, oak]
+
+div_gd73a5:  # Lohavato
+  shape: roundel
+  ring_lang: en
+  colours: {field: "#F4A300", alt: "#A3192C", metal: "#FFFFFF", light: "#FFFFFF", dark: "#5E0E18"}
+  ring_colour: "#A3192C"
+  motif: [wheel_lotus, dharma_wheel]
+  avoid: [skull, swastika, hammer_sickle, star_rifles, cross, cross_greek, cross_pattee, cross_maltese]
+  generic: [dharma_wheel, lotus, crown, sword, peaks3]
+
+div_nyhhhg:  # Millennial Realm of the Dawn
+  shape: pennant
+  colours: {field: "#B3261E", alt: "#F3C33C", metal: "#FFFFFF", light: "#FFFFFF", dark: "#4A0D0A"}
+  divisions: [plain, per_fess, chief, base]
+  motif: [half_sun]
+  avoid: [cross, cross_greek, cross_pattee, cross_maltese, hammer_sickle, star_rifles, eagle_wreath, skull]
+  generic: [half_sun, sword, flame, torch, spearhead]
+
+div_p735rv:  # United Republic of Ranova (in exile)
+  shape: roundel
+  ring_lang: en
+  colours: {field: "#1E6B3A", alt: "#C8102E", metal: "#E3B23C", light: "#FFFFFF", dark: "#0E3A1E"}
+  ring_colour: "#E3B23C"
+  motif: [saltire_star]
+  avoid: [skull, swastika, hammer_sickle]
+  generic: [saltire_star, sword_wreath, keys]

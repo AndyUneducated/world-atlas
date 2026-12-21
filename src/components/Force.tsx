@@ -1,8 +1,10 @@
 import { useState, type ReactNode } from "react";
+import { BASE_URL } from "../lib/data";
 import { displayName, formatNumber, kindLabel, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang } from "../lib/types";
 import { useAtlas } from "../store";
 import { Groups, OwnerPath, Rows, Section, type GroupDef } from "./CardParts";
+import { Lightbox } from "./Lightbox";
 import { LinkedText } from "./LinkedText";
 import { HonourLine } from "./Order";
 
@@ -171,8 +173,11 @@ export function ForceSections({ data, entity, lang, accent }: { data: AtlasData;
             <Section title={t("forceChildren", lang)}>
               <ul className="space-y-0.5 text-[13px] text-ink">
                 {kids.map((k) => (
-                  <li key={k.id} className="flex items-baseline justify-between gap-3">
-                    <span className="min-w-0">{link(k.id)}</span>
+                  <li key={k.id} className="flex items-center justify-between gap-3">
+                    <span className="flex min-w-0 items-center gap-2">
+                      {k.image && <img src={`${BASE_URL}${k.image}`} alt="" loading="lazy" width={15} height={18} className="shrink-0" />}
+                      <span className="min-w-0">{link(k.id)}</span>
+                    </span>
                     <span className="shrink-0 text-[12px] text-faint">{kindLabel(k, lang)}</span>
                   </li>
                 ))}
@@ -224,9 +229,10 @@ export function ForceList({ data, ids, title, lang }: { data: AtlasData; ids: st
     <Section title={title}>
       <ul className="space-y-0.5 text-[13px] text-ink">
         {list.map((k) => (
-          <li key={k.id} className="flex items-baseline justify-between gap-3">
-            <button onClick={() => select(k.id)} className={`min-w-0 text-left ${LINK}`}>
-              {displayName(k, lang)}
+          <li key={k.id} className="flex items-center justify-between gap-3">
+            <button onClick={() => select(k.id)} className={`flex min-w-0 items-center gap-2 text-left ${LINK}`}>
+              {k.image && <img src={`${BASE_URL}${k.image}`} alt="" loading="lazy" width={15} height={18} className="shrink-0" />}
+              <span className="min-w-0">{displayName(k, lang)}</span>
             </button>
             <span className="shrink-0 text-[12px] text-faint">{kindLabel(k, lang)}</span>
           </li>
@@ -246,4 +252,23 @@ export function zoneForces(data: AtlasData, entity: Entity): string[] {
     .filter((f) => f.kind === "force" && f.state && mine.has(f.state) && (f.force?.zone ?? []).some((d) => mine.has(d) || below.has(d)))
     .sort((a, b) => (a.force?.level ?? 0) - (b.force?.level ?? 0))
     .map((f) => f.id);
+}
+
+/** A force's insignia (M266), drawn by rule at build time; it opens large like a flag or an order. */
+export function Insignia({ entity, size = 60 }: { entity: Entity; size?: number }) {
+  const [open, setOpen] = useState(false);
+  const lang = useAtlas((s) => s.lang);
+  if (!entity.image) return null;
+  const src = `${BASE_URL}${entity.image}`;
+  const big = Math.min(520, window.innerHeight - 140, (window.innerWidth - 48) * 1.2);
+  return (
+    <>
+      <button onClick={() => setOpen(true)} className="shrink-0 cursor-zoom-in transition-transform duration-200 hover:scale-[1.04]" aria-label={t("enlarge", lang)}>
+        <img src={src} alt="" width={size} height={size * 1.2} className="drop-shadow-[0_6px_14px_rgba(0,0,0,0.3)]" style={{ width: size, height: size * 1.2 }} />
+      </button>
+      <Lightbox open={open} onClose={() => setOpen(false)} caption={displayName(entity, lang)}>
+        <img src={src} alt="" width={big / 1.2} height={big} className="drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]" style={{ width: big / 1.2, height: big }} />
+      </Lightbox>
+    </>
+  );
 }

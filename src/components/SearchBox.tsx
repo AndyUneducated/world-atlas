@@ -62,6 +62,7 @@ type ExploreGroup =
   | "people"
   | "orders"
   | "forces"
+  | "conflicts"
   | "roads"
   | "transit"
   | "stations"
@@ -76,7 +77,7 @@ const EXPLORE_CATEGORIES: { key: ExploreCategory; title: StringKey; groups: Expl
   { key: "wondersAll", title: "wonders", groups: ["wonders"] },
   { key: "places", title: "exploreCatPlaces", groups: ["nations", "provinces", "cities", "districts"] },
   { key: "politics", title: "exploreCatPolitics", groups: ["blocs", "parties", "organizations", "people", "orders"] },
-  { key: "militaryAll", title: "exploreCatMilitary", groups: ["forces", "military"] },
+  { key: "militaryAll", title: "exploreCatMilitary", groups: ["conflicts", "forces", "military"] },
   { key: "transport", title: "exploreCatTransport", groups: ["roads", "transit", "stations", "ports", "airports"] },
   { key: "nature", title: "exploreCatNature", groups: [...NATURAL_GROUPS] },
   { key: "built", title: "exploreBuildings", groups: ["buildings"] },
@@ -100,6 +101,7 @@ const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
   people: "explorePeople",
   orders: "exploreOrders",
   forces: "exploreForces",
+  conflicts: "exploreConflicts",
   mountains: "exploreMountains",
   waters: "exploreWaters",
   coasts: "exploreCoasts",
@@ -591,6 +593,18 @@ export function SearchBox() {
           (e) => kindLabel(e, lang),
         ),
       );
+    // M268: wars and conflicts with a side in the scope, the fighting ones first, then by when they began
+    const STATUS_ORDER = ["active", "ceasefire", "frozen", "ended"];
+    parts.conflicts = flat(
+      Object.values(data.entities)
+        .filter((e) => e.kind === "conflict" && (!scope || e.conflict?.sides.some((s) => (s.states ?? []).some((id) => inScope(data.entities[id])))))
+        .sort(
+          (a, b) =>
+            STATUS_ORDER.indexOf(a.conflict!.status) - STATUS_ORDER.indexOf(b.conflict!.status) ||
+            a.conflict!.start.localeCompare(b.conflict!.start),
+        )
+        .map((e) => ({ e, right: `${e.conflict!.start.split(".")[0]}–${e.conflict!.end?.split(".")[0] ?? ""}` })),
+    );
     // blocs: those with a member in the scope
     // M196: the states' blocs, then the party internationals (those with a member party in the scope)
     const blocs = Object.values(data.entities).filter((e) => e.kind === "bloc");

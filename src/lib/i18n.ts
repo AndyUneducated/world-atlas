@@ -50,6 +50,31 @@ const STRINGS = {
   forceGroupHonours: { zh: "称号与荣誉", en: "Titles and honours" },
   forceGroupKit: { zh: "装备与军容", en: "Equipment and dress" },
   forceGroupStructure: { zh: "编成与驻防", en: "Units and stations" },
+  // M268: wars and conflicts
+  exploreConflicts: { zh: "冲突与战争", en: "Wars and conflicts" },
+  conflict: { zh: "冲突", en: "Conflict" },
+  conflictStatus: { zh: "状态", en: "Status" },
+  conflictYears: { zh: "时间", en: "Years" },
+  conflictSince: { zh: "{y} 年至今", en: "{y} to date" },
+  conflictPlaces: { zh: "地点", en: "Where" },
+  conflictSides: { zh: "交战各方", en: "Sides" },
+  conflictStates: { zh: "国家", en: "States" },
+  conflictForces: { zh: "参战部队", en: "Forces" },
+  conflictCommanders: { zh: "指挥官", en: "Commanders" },
+  conflictOverview: { zh: "概述", en: "Overview" },
+  conflictCause: { zh: "起因", en: "Cause" },
+  conflictResult: { zh: "结果与现状", en: "Outcome" },
+  conflictTerms: { zh: "停火与和约", en: "Ceasefire and terms" },
+  conflictCost: { zh: "伤亡与难民", en: "Casualties and refugees" },
+  conflictCasualties: { zh: "伤亡", en: "Casualties" },
+  conflictRefugees: { zh: "难民", en: "Refugees" },
+  conflictGroupAbout: { zh: "概况", en: "About" },
+  conflictGroupSides: { zh: "交战各方", en: "Sides" },
+  conflictGroupStory: { zh: "起因与结果", en: "Cause and outcome" },
+  warStatusActive: { zh: "交战中", en: "Active" },
+  warStatusCeasefire: { zh: "停火", en: "Ceasefire" },
+  warStatusFrozen: { zh: "冻结", en: "Frozen" },
+  warStatusEnded: { zh: "已结束", en: "Ended" },
   // M246: the "Part of" row of people, orders, forces, parties and organisations, and an order's neighbours in wear
   pathPeople: { zh: "人物", en: "People" },
   pathOrders: { zh: "勋章与荣誉", en: "Orders and honours" },
@@ -883,6 +908,7 @@ export function kindLabel(e: Entity, lang: Lang): string {
   if (e.kind === "person") return e.roles?.[0]?.title?.[lang] || STRINGS.person[lang];
   if (e.kind === "order") return ORDER_TYPES[e.subtype ?? ""]?.[lang] ?? STRINGS.exploreOrders[lang];
   if (e.kind === "force") return FORCE_TYPES[e.subtype ?? ""]?.[lang] ?? STRINGS.exploreForces[lang];
+  if (e.kind === "conflict") return STRINGS.conflict[lang];
   if (e.title) return e.title[lang] ?? e.title.zh; // a state's first-level unit: 省, 自治区, 殖民地 …
   return SUBTYPE_LABELS[e.subtype ?? ""]?.[lang] ?? e.subtype ?? "";
 }

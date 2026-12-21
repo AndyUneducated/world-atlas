@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef } from "react";
 import type { FeatureCollection } from "geojson";
 import { cardPadding, homePadding } from "../lib/viewport";
 import { BASE_URL, EMPTY_FC } from "../lib/data";
+import { conflictFocusIds } from "./Conflict";
 import { buildFocus, indexFeatures } from "../lib/focus";
 import { effectiveStep, graticuleFeatures, specialNames, viewOf } from "../lib/graticule";
 import { t } from "../lib/i18n";
@@ -265,7 +266,9 @@ export function MapView() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const feature = selectedId ? features.get(selectedId) : undefined;
+    const sel = selectedId ? data.entities[selectedId] : undefined;
+    // M268: a conflict lights up its states and its forces' defence zones
+    const feature = sel?.kind === "conflict" ? conflictFocusIds(sel).flatMap((id) => features.get(id) ?? []) : selectedId ? features.get(selectedId) : undefined;
     const focus = buildFocus(feature);
     focusRef.current = focus;
     setSourceData(map, "focus-outline", focus);

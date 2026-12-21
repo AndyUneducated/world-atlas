@@ -572,6 +572,7 @@ function forceLinks(data: AtlasData, state: string): Record<string, string> {
 }
 
 function WarsSection({ facts, lang }: { facts: NationFacts; lang: Lang }) {
+  const select = useAtlas((s) => s.select);
   if (!facts.wars?.length) return null;
   return (
     <Section title={t("wars", lang)}>
@@ -583,7 +584,13 @@ function WarsSection({ facts, lang }: { facts: NationFacts; lang: Lang }) {
           >
             <div className="flex items-start gap-2">
               <span className="flex-1 text-[13px] font-medium text-ink">
-                {w.names[lang]}
+                {w.conflict ? (
+                  <button onClick={() => select(w.conflict!)} className="text-left underline decoration-dotted underline-offset-2 hover:text-accent">
+                    {w.names[lang]}
+                  </button>
+                ) : (
+                  w.names[lang]
+                )}
               </span>
               <span
                 className={clsx(
