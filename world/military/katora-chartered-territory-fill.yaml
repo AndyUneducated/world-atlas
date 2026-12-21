@@ -1,0 +1,56 @@
+# Armed forces (M264): Katora Chartered Territory (div_3zzzry), the subunits of its forces, laid over
+# world/military/katora-chartered-territory.yaml (read that file first). The Aviation Department's two flying units
+# named in the department's notes and the person cards: the 1st Air Wing (transports and light attack aircraft) and the
+# helicopter squadron. The 1st Drone Group, the 1st Radar Station and the simulation centre stay directly under the
+# department. Commanders' and deputies' cards: world/people/cards/katora-chartered-territory-fill.yaml.
+forces:
+  - id: mil_j420c7
+    state: div_3zzzry
+    parent: mil_0j4fwy
+    type: other
+    names: {zh: "航空部第一航空队", en: "1st Air Wing, Aviation Department", art-x-ranova: "Elatra Voalohany, Departemanta Fiaramanidina"}
+    founded: "2019.06"
+    hq: poi_41dxw1
+    garrisons: [poi_41dxw1]
+    strength: 640
+    commander:
+      title: {zh: "航空队长", en: "Wing Leader"}
+      name: {zh: "拉斐尔·莫雷拉", en: "Rafael Moreira"}
+    offices:
+      - title: {zh: "副航空队长", en: "Deputy Wing Leader"}
+        name: {zh: "费尼特拉·安德里亚马纳纳", en: "Fenitra Andriamanana"}
+    motto: {zh: "按小时计价，按秒钟交付", en: "Priced by the hour, delivered to the second"}
+    honours:
+      - {zh: "游隼勋章（集体授予，2026，南方战争中在地面火力下为客户部队空投补给）", en: "Peregrine Medal (conferred on the wing, 2026, for air-dropping supplies to a client's troops under ground fire in the Southern War)"}
+      - {zh: "特许状日服务章（集体授予，2041，特许状二十周年空中表演）", en: "Charter Day Service Pin (conferred on the wing, 2041, for the air display on the charter's twentieth anniversary)"}
+    equipment:
+      zh: "八架运输机、十二架轻型攻击机和四架教练机，一个空投与货运装载小组和一个飞行班；机组按合同成组出租，每个机组带自己的地勤和燃料报价单。"
+      en: "Eight transports, twelve light attack aircraft and four trainers, an airdrop and cargo-loading team and a flying course; crews are hired out in sets under contract, each with its own ground crew and fuel quotation."
+    notes:
+      zh: "第一航空队 2019 年由航空部买下的第一批运输机组成，后来加进了轻型攻击机，驻[[poi_41dxw1]]，臂章是一只橙色的游隼。它的飞机连同机组、地勤和燃料一起按小时出租，南方战争中先后为几方运过兵、空投过补给、做过火力支援，有时同一个月里给交战双方飞不同的合同，这也是国际组织最常拿来指责集团的事。现任航空部总经理[[per_zcew47]]当过八年航空队长，首席飞行员[[per_g1nyhg]]在这里从高级机长做到飞行队长。队里的飞行员一半来自各国空军，一半是集团自办飞行班培养的，两派在机库里各有各的咖啡壶。"
+      en: "The 1st Air Wing was formed in 2019 from the first transports the Aviation Department bought, later joined by light attack aircraft; it is based at the [[poi_41dxw1]] and its sleeve patch is an orange peregrine. Its aircraft are hired out by the hour together with crews, ground crew and fuel, and in the Southern War it flew troops, air-dropped supplies and gave fire support for several sides in turn, sometimes flying contracts for both sides of the war in the same month, which is what international organisations most often hold against the group. The present General Manager of the Aviation Department, [[per_zcew47]], was its wing leader for eight years, and the Chief Pilot, [[per_g1nyhg]], rose in it from senior captain to flight leader. Half its pilots come from various countries' air forces and half from the group's own flying course, and the two camps keep separate coffee pots in the hangar."
+
+  - id: mil_q75n6p
+    state: div_3zzzry
+    parent: mil_0j4fwy
+    type: other
+    names: {zh: "航空部直升机中队", en: "Helicopter Squadron, Aviation Department", art-x-ranova: "Andiany Angidimby, Departemanta Fiaramanidina"}
+    founded: "2018.09"
+    hq: poi_6e9ahp
+    garrisons: [poi_6e9ahp, poi_41dxw1]
+    strength: 470
+    commander:
+      title: {zh: "中队长", en: "Squadron Leader"}
+      name: {zh: "托乔·拉扎纳科托", en: "Tojo Razanakoto"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Leader"}
+        name: {zh: "拉希德·姆瓦基莱马", en: "Rashid Mwakilema"}
+    motto: {zh: "先到着陆场，后谈价钱", en: "First to the landing zone, then the price"}
+    honours:
+      - {zh: "游隼勋章（集体授予，2034，南线冲突中救出被围的客户车队）", en: "Peregrine Medal (conferred on the squadron, 2034, for rescuing a besieged client convoy in the Southern Front conflict)"}
+    equipment:
+      zh: "八架武装直升机和六架运输直升机，一个伤员后送小组和一个机降训练班；直升机机械长[[per_z87t8k]]的机务班就在中队的机库里。"
+      en: "Eight gunships and six transport helicopters, a casualty evacuation team and a heliborne training course; the maintenance crew of the chief helicopter mechanic, [[per_z87t8k]], works in the squadron's hangar."
+    notes:
+      zh: "直升机中队是航空部最老的单位，2018 年 9 月航空部组建时就有了，最初的几架运输直升机是从联合共和国海军航空站留下的旧机里修出来的，驻[[poi_6e9ahp]]。南方战争中它为多方后送伤员、机降部队，2034 年南线冲突中两架直升机在火力下救出被围的客户车队，特种作战部的人从此只肯坐它的直升机。中队也给岛上各国的部队开机降训练班，高原战争期间就是集团最早的一笔训练生意。中队里的机械师大多是员工协会的会员，2045 年为加班费和中队谈判了一个月，最后集团让了步，中队长在协议上和协会会长一起签了字。"
+      en: "The Helicopter Squadron is the Aviation Department's oldest unit, there from the department's formation in September 2018; its first transport helicopters were rebuilt from old machines left at the United Republic's naval air station, and it is based at the [[poi_6e9ahp]]. In the Southern War it evacuated wounded and landed troops for several sides, and in the Southern Front conflict of 2034 two of its helicopters rescued a besieged client convoy under fire, since when the Special Operations Department will fly with no one else. It also runs heliborne training courses for the armies of the island, which in the Highland War were the group's first training business. Most of its mechanics belong to the staff association, which bargained with the squadron for a month over overtime pay in 2045 until the group gave way, and the squadron leader signed the agreement alongside the association's president."

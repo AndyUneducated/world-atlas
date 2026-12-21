@@ -1,0 +1,503 @@
+# Armed forces (M263): Greater Tsimarovan Reich (div_rbcxzz), part 2 of the subunits, laid over
+# world/military/greater-tsimarovan-reich.yaml (read that file first: notes, zones, the SS and SA rank ladders, uniforms).
+# Modelled on Nazi Germany, as DECISIONS 2026-12-18 allows, with real period unit types and titles. This part covers
+# Storm Detachment Group South-East (its three county branches, Taretra, the Ranonsira Salt Works and Vohimainty, with
+# two numbered SA standards each, 51 to 56), the Armed Protection Squadron (the 'Origin' Motorised Brigade's two battle
+# groups, South and Homeland, with its 1st, 2nd and 3rd Battalions and artillery battalion), the Leader's Bodyguard
+# Standard (the Leader's Residence Guard Battalion and the Hall of the Nation and Ceremonial Battalion), the General
+# Protection Squadron (its Northern and Southern Main Districts over the five city standards) and the 1st Air Wing (its
+# Flying Group and the 1st Air-Defence Missile Battalion). Units named in the state's person cards keep their names and
+# numbers (the Salt Works Branch, the brigade's numbered battalions and artillery battalion, the Residence guard
+# battalion, the Hall of the Nation guard company, the attack squadron, the air-defence missile battalion). The SA
+# branches hold one county each, so their standards share it and give no zone of their own. Only men serve, as the
+# Reich's rules require. Commanders' and deputies' cards: world/people/cards/greater-tsimarovan-reich-fill-2.yaml.
+forces:
+  - id: mil_axy8fd
+    state: div_rbcxzz
+    parent: mil_gtm5j1
+    type: militia
+    names: {zh: "冲锋队东南集团塔雷特拉分团", en: "Taretra Branch of Storm Detachment Group South-East"}
+    aliases: {zh: ["塔雷特拉分团", "冲锋队剑麻分团"], en: ["Taretra Branch", "Sisal Branch of the Storm Detachment"]}
+    founded: "2029.08"
+    hq: div_2yjhhr
+    zone: [div_2yjhhr]
+    colour: "#9C7A3C"
+    strength: 5400
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "奥宁贾卡·拉扎芬博拉", en: "Oninjaka Razafimbola"}
+    offices:
+      - title: {zh: "分团参谋长", en: "Branch Chief of Staff"}
+        name: {zh: "法利·哈贾滕德罗", en: "Faly Hajatendro"}
+    motto: {zh: "剑麻叶比刺刀硬", en: "The sisal leaf is harder than the bayonet"}
+    equipment:
+      zh: "十二座定居者村的冲锋队，每村一座武器库和瞭望塔；步枪、轻机枪和八十毫米迫击炮，剑麻种植园的拖拉机和卡车，一个骑马巡逻中队。"
+      en: "The Storm Detachment men of twelve settler villages, each with an armoury and a watchtower; rifles, light machine guns and 80 mm mortars, the sisal plantation's tractors and lorries, and a mounted patrol company."
+    notes:
+      zh: "塔雷特拉分团管[[div_fv1vhe]]西部红土台地上的十二座定居者村，村里住的是国营剑麻种植园的监工、记账员和一等公民职工，东南集团成立时就由种植园原有的冲锋队分队改编而成。分团下设第 51 和第 52 两个旗队，一个守种植园和纤维厂，一个守西缘与太阳神国度和齐阿拉野化邦接壤的村子。种植园里干活的原住民劳工队由集团的看守队看管，分团的人负责夜里的点名和追捕逃走的劳工，国际组织的报告里有它在 2034 年和 2041 年两次大搜捕的记录。分团部设在纤维厂旁的一栋旧办公楼里，门口挂着一捆剑麻绳，新队员宣誓时要用它把步枪绑在背上。分团团长[[per_qgknxf]]本人就是种植园的副经理，白天在纤维厂签发货单，晚上换上褐衫。"
+      en: "The Taretra Branch covers the twelve settler villages on the red-earth plateau west of [[div_fv1vhe]], home to the overseers, book-keepers and first-grade staff of the state sisal plantation; it was formed from the plantation's existing Storm Detachment troop when Group South-East was founded. It has two standards, 51 and 52, one guarding the plantation and the fibre works, the other the villages on the western edge where the county meets the Realm of the Sun God and Tsiala. The Indigenous labour gangs on the plantation are watched by the group's guard companies, while the branch's men take the night roll-call and hunt down labourers who run; international reports record two great round-ups by it, in 2034 and 2041. Its headquarters is an old office block beside the fibre works, with a coil of sisal rope hung at the door, with which new members tie their rifles to their backs when they take the oath. The Branch Leader, [[per_qgknxf]], is himself the plantation's deputy manager, signing delivery notes at the fibre works by day and putting on the brown shirt at night."
+
+  - id: mil_782k6q
+    state: div_rbcxzz
+    parent: mil_axy8fd
+    type: militia
+    names: {zh: "冲锋队第 51 旗队「剑麻」", en: "Storm Detachment Standard 51 'Sisal'"}
+    aliases: {zh: ["第 51 旗队「剑麻」", "冲锋队剑麻旗队"], en: ["Standard 51 'Sisal'", "SA Standarte 51 Sisal"]}
+    founded: "2029.08"
+    hq: poi_s0v2e4
+    strength: 2400
+    commander:
+      title: {zh: "旗队长", en: "Standard Leader"}
+      name: {zh: "埃里扎纳哈里·因加希哈贾曼丁比", en: "Herizanahary Ingahihajamandimby"}
+    offices:
+      - title: {zh: "副旗队长", en: "Deputy Standard Leader"}
+        name: {zh: "恩贾基马米·法诺梅扎奈沃", en: "Njakimamy Fanomezanaivo"}
+    motto: {zh: "剑麻叶比刺刀硬", en: "The sisal leaf is harder than the bayonet"}
+    equipment:
+      zh: "种植园周边七座定居者村的四个突击大队，步枪和轻机枪，纤维厂的消防车改装的巡逻车，一个摩托车排。"
+      en: "Four Sturmbanne from the seven settler villages around the plantation, with rifles and light machine guns, patrol vehicles converted from the fibre works' fire engines, and a motorcycle platoon."
+    notes:
+      zh: "第 51 旗队守[[poi_s0v2e4]]的种植园本部、纤维厂和周边七座定居者村，队员几乎都是种植园的职工和他们成年的儿子。纤维厂三班倒，旗队也三班倒：每班一个突击中队在厂区、晒场和劳工工棚之间巡逻。剑麻收获季是它最忙的时候，劳工队从天亮割到天黑，旗队的人骑摩托沿田埂来回，2041 年那次大搜捕就是从它的工棚点名开始的。旗队的号码沿用了冲锋队旧日的编号习惯，东南集团的六个旗队从 51 排到 56。"
+      en: "Standard 51 guards the main plantation estate of the [[poi_s0v2e4]], the fibre works and the seven settler villages around them, and nearly all its men are plantation staff and their grown sons. The fibre works run three shifts and so does the standard, each shift putting a Sturm on patrol between the works, the drying yards and the labourers' sheds. Harvest is its busiest season: the labour gangs cut from dawn to dusk while its men ride motorcycles up and down the field banks, and the great round-up of 2041 began with a roll-call in its sheds. Its number follows the Detachment's old numbering; the six standards of Group South-East run from 51 to 56."
+
+  - id: mil_v61nqa
+    state: div_rbcxzz
+    parent: mil_axy8fd
+    type: militia
+    names: {zh: "冲锋队第 52 旗队「红土台地」", en: "Storm Detachment Standard 52 'Red Plateau'"}
+    aliases: {zh: ["第 52 旗队「红土台地」", "冲锋队红土台地旗队"], en: ["Standard 52 'Red Plateau'", "SA Standarte 52 Red Plateau"]}
+    founded: "2031.04"
+    hq: div_2yjhhr
+    strength: 2000
+    commander:
+      title: {zh: "旗队长", en: "Standard Leader"}
+      name: {zh: "里沃哈里·沃希洛瓦托基", en: "Rivohary Vohilovatoky"}
+    offices:
+      - title: {zh: "副旗队长", en: "Deputy Standard Leader"}
+        name: {zh: "法利托乔·拉贝哈佐贾卡", en: "Falitojo Rabehazojaka"}
+    motto: {zh: "篱笆这边是帝国", en: "This side of the fence is the Reich"}
+    equipment:
+      zh: "西缘五座定居者村的三个突击大队，步枪、轻机枪和两门迫击炮，边界铁丝网旁的六座瞭望塔，皮卡和一群看家的大狗。"
+      en: "Three Sturmbanne from the five settler villages on the western edge, with rifles, light machine guns and two mortars, six watchtowers along the border wire, pickups and a pack of guard dogs."
+    notes:
+      zh: "第 52 旗队 2031 年从第 51 旗队分出来，守[[div_2yjhhr]]西缘的五座定居者村，村外就是太阳神国度的瓦瓦哈迪和齐阿拉野化邦的森林。边界本身归[[mil_5xcap4]]，旗队的瞭望塔建在边境大队哨所的后面，夜里两边用手电对暗号。野化邦的巡护队多次在边界记录到进林偷猎的人，邻国的报告说其中有旗队的队员，旗队长[[per_0rv9j9]]一律否认。旗队养着三十多条看家狗，是南方战争后从被迁走的牧民村里抓来的狗的后代。"
+      en: "Standard 52 was split from Standard 51 in 2031 to guard the five settler villages on the western edge of [[div_2yjhhr]], beyond which lie Vavahady in the Realm of the Sun God and the forests of Tsiala. The border itself belongs to the [[mil_5xcap4]]; the standard's watchtowers stand behind the Border Command's posts, and at night the two signal to each other with torches. The rangers of Tsiala have often recorded poachers crossing into their forest, and neighbouring states' reports say some were members of the standard, which its leader, [[per_0rv9j9]], denies every time. It keeps more than thirty guard dogs, descended from dogs taken from the removed herders' villages after the Southern War."
+
+  - id: mil_5f4gpq
+    state: div_rbcxzz
+    parent: mil_gtm5j1
+    type: militia
+    names: {zh: "冲锋队东南集团拉农西拉盐场分团", en: "Ranonsira Salt Works Branch of Storm Detachment Group South-East"}
+    aliases: {zh: ["拉农西拉盐场分团", "冲锋队盐场分团"], en: ["Ranonsira Salt Works Branch", "Salt Works Branch of the Storm Detachment"]}
+    founded: "2029.08"
+    hq: div_w3xn11
+    zone: [div_w3xn11]
+    colour: "#C2A878"
+    garrisons: [bld_2g7jcw]
+    strength: 5800
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "尼林乔·拉韦洛沃拉曼丁比", en: "Nirinjo Ravelovolamandimby"}
+    offices:
+      - title: {zh: "分团副团长", en: "Deputy Branch Leader"}
+        name: {zh: "坦贾基尼艾纳·拉科托阿拉", en: "Tanjakiniaina Rakotoala"}
+    motto: {zh: "盐田后面是褐衫", en: "Behind the salt pans, the brown shirts"}
+    equipment:
+      zh: "十一座盐村的冲锋队，步枪、轻机枪和迫击炮，盐场的推土机和运盐卡车，西南公路上的三个检查哨，一个反坦克导弹排（与集团的反坦克连共用）。"
+      en: "The Storm Detachment men of eleven salt villages, with rifles, light machine guns and mortars, the salt works' bulldozers and salt lorries, three checkpoints on the South-West Road and an anti-tank missile platoon shared with the group's anti-tank company."
+    notes:
+      zh: "盐场分团管[[div_w3xn11]]贝拉纳盐湖周边的十一座盐村，是东南集团人数最多的分团，队员多是[[bld_2g7jcw]]一等公民的晒盐工、监工和运盐司机。分团在东南集团成立时组建，首任团长是今天的副集团领袖[[per_kkszjn]]，2035 年起由[[per_2ffbfs]]接任，下设守盐湖的第 53 旗队和守西南公路运盐线的第 54 旗队。盐场边工棚里的原住民工人工钱只有一等公民的一半，分团负责他们的出入登记和宵禁，邻国报告记录过分团队员在工棚里殴打工人的事。盐袋是帝国少数还能出口的东西，每一车出场前都要盖分团的章，司机们说这枚章比海关的章还管用。"
+      en: "The Salt Works Branch covers the eleven salt villages around the Belana salt lake in [[div_w3xn11]] and is Group South-East's largest branch, most of its men being first-grade salt workers, overseers and salt-lorry drivers of the [[bld_2g7jcw]]. It was formed with the group, under the present Deputy Group Leader, [[per_kkszjn]], as its first leader; [[per_2ffbfs]] has led it since 2035, and it has two standards, 53 on the lake and 54 on the salt road along the South-West Road. The Indigenous workers in the sheds beside the salt works earn half the wage of first-grade workers; the branch keeps the register of their comings and goings and their curfew, and neighbouring states' reports record its men beating workers in the sheds. Salt is one of the few things the Reich can still export, and every lorry leaving the works must carry the branch's stamp, which the drivers say counts for more than the customs stamp."
+
+  - id: mil_655dh8
+    state: div_rbcxzz
+    parent: mil_5f4gpq
+    type: militia
+    names: {zh: "冲锋队第 53 旗队「盐湖」", en: "Storm Detachment Standard 53 'Salt Lake'"}
+    aliases: {zh: ["第 53 旗队「盐湖」", "冲锋队盐湖旗队"], en: ["Standard 53 'Salt Lake'", "SA Standarte 53 Salt Lake"]}
+    founded: "2029.08"
+    hq: bld_2g7jcw
+    strength: 2600
+    commander:
+      title: {zh: "旗队长", en: "Standard Leader"}
+      name: {zh: "马拉扎·拉贝马南措阿", en: "Malaza Rabemanantsoa"}
+    offices:
+      - title: {zh: "副旗队长", en: "Deputy Standard Leader"}
+        name: {zh: "齐亚罗·哈辛凯里马拉拉", en: "Tsiaro Hasinkerimalala"}
+    motto: {zh: "盐只认太阳，盐田认我们", en: "The salt answers to the sun, the pans to us"}
+    equipment:
+      zh: "湖岸七座盐村的四个突击大队，步枪和轻机枪，两条巡湖的平底船，盐场的探照灯和工棚四周的铁丝网。"
+      en: "Four Sturmbanne from the seven lakeshore salt villages, with rifles and light machine guns, two flat-bottomed boats patrolling the lake, the salt works' searchlights and the wire round the workers' sheds."
+    notes:
+      zh: "第 53 旗队守[[bld_2g7jcw]]和湖岸的七座盐村，是东南集团最老的旗队之一，前身是晒盐工在觉醒之夜后自发组织的盐场护卫队。它看守盐场边原住民工人的工棚，晚上八点关工棚的门，早上四点开门放人下田，盐田的探照灯整夜对着工棚。旗队有两条平底船在浅湖上巡逻，防的是有人沿湖岸往东逃。旗队长[[per_8tqzqv]]在盐场干了三十年，工人们背后叫他「盐秤」，因为他按盐的斤两给人记工分，也按斤两罚人。"
+      en: "Standard 53 guards the [[bld_2g7jcw]] and the seven salt villages on the lakeshore. It is one of the oldest standards in Group South-East, descended from the salt-works guard that salt workers set up on their own after the Night of Awakening. It guards the sheds of the Indigenous workers beside the works, locking them at eight in the evening and opening them at four in the morning to let the workers out to the pans, with the works' searchlights trained on the sheds all night. Two flat-bottomed boats patrol the shallow lake against anyone trying to escape east along the shore. Its leader, [[per_8tqzqv]], has worked at the salt works for thirty years, and the workers call him 'the Salt Scale' behind his back, because he credits their work by the weight of salt, and fines them by it too."
+
+  - id: mil_nvpckk
+    state: div_rbcxzz
+    parent: mil_5f4gpq
+    type: militia
+    names: {zh: "冲锋队第 54 旗队「西南公路」", en: "Storm Detachment Standard 54 'South-West Road'"}
+    aliases: {zh: ["第 54 旗队「西南公路」", "冲锋队运盐线旗队"], en: ["Standard 54 'South-West Road'", "SA Standarte 54 Salt Road"]}
+    founded: "2033.02"
+    hq: div_w3xn11
+    strength: 2100
+    commander:
+      title: {zh: "旗队长", en: "Standard Leader"}
+      name: {zh: "马赫法沃拉·埃林灿加纳", en: "Mahefavola Herintsangana"}
+    offices:
+      - title: {zh: "副旗队长", en: "Deputy Standard Leader"}
+        name: {zh: "拉瓦基托乔·拉菲迪扎沃纳", en: "Ravakitojo Rafidizavona"}
+    motto: {zh: "每一袋盐都走我们的路", en: "Every sack of salt travels our road"}
+    equipment:
+      zh: "公路沿线四座村子的三个突击大队，运盐车队的护卫皮卡十二辆，三个公路检查哨，轻机枪和一个反坦克导弹排。"
+      en: "Three Sturmbanne from four villages along the road, twelve escort pickups for the salt convoys, three road checkpoints, light machine guns and an anti-tank missile platoon."
+    notes:
+      zh: "第 54 旗队 2033 年组建，守西南公路穿过[[div_w3xn11]]的一段和沿线四座村子，旗队的主业是护送运盐车队。武器禁运以后，盐是帝国少数还能卖出去的东西，运盐车队从盐场开到[[div_fv1vhe]]再转往北方各城，路上有旗队的三个检查哨，查的是车上有没有藏人。卡波拉边境冲突时西南公路是主战场，旗队的老队员里不少人当年在第 2 步兵旅身后挖过战壕。旗队长[[per_ax08bc]]原是运盐车队的队长，他的皮卡驾驶室里挂着一袋盐，说是保平安。"
+      en: "Standard 54 was formed in 2033 to guard the stretch of the South-West Road through [[div_w3xn11]] and the four villages along it; its main work is escorting the salt convoys. Since the arms embargo salt has been one of the few things the Reich can still sell, and the convoys run from the salt works to [[div_fv1vhe]] and on to the cities of the north, past the standard's three checkpoints, which search the lorries for people hiding among the sacks. The South-West Road was the main battlefield of the Kabola border clashes, and many of the standard's older men dug trenches behind the 2nd Infantry Brigade then. Its leader, [[per_ax08bc]], used to run the salt convoys, and keeps a small sack of salt hanging in his pickup's cab for luck."
+
+  - id: mil_jbq33r
+    state: div_rbcxzz
+    parent: mil_gtm5j1
+    type: militia
+    names: {zh: "冲锋队东南集团沃希迈恩蒂分团", en: "Vohimainty Branch of Storm Detachment Group South-East"}
+    aliases: {zh: ["沃希迈恩蒂分团", "冲锋队黑山分团"], en: ["Vohimainty Branch", "Black Mountain Branch of the Storm Detachment"]}
+    founded: "2030.06"
+    hq: div_pk3nyq
+    zone: [div_pk3nyq]
+    colour: "#7A4E2A"
+    strength: 3600
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "塔希里·托基瓦托阿里沃", en: "Tahiry Tokivatoarivo"}
+    offices:
+      - title: {zh: "分团参谋长", en: "Branch Chief of Staff"}
+        name: {zh: "宗贾卡·拉科通帕纳希", en: "Zonjaka Rakotompanahy"}
+    motto: {zh: "水井归我们", en: "The wells are ours"}
+    equipment:
+      zh: "九座定居者村的冲锋队，每村一座武器库和两座瞭望塔，步枪、轻机枪、迫击炮和两辆旧装甲车，皮卡、马匹，与空军共用的无人机画面。"
+      en: "The Storm Detachment men of nine settler villages, each with an armoury and two watchtowers; rifles, light machine guns, mortars and two old armoured cars, pickups and horses, and a share of the air force's drone feeds."
+    notes:
+      zh: "沃希迈恩蒂分团管[[div_pk3nyq]]的九座定居者村，2030 年第一批定居者越过南方战争后划定的边界线去占地时组建，是东南集团唯一守在前线上的分团。村子建在多刺灌丛和红土台地上，四周围着铁丝网，原住民牧民的旧水井大多被填平或加了锁，钥匙在村长手里，分团的队员白天放瘤牛，夜里沿边界线巡逻。它在作战上配合[[mil_wkv8tm]]，夜间巡逻要事先报地段司令部，邻国报告列出的越境袭扰牧村事件多与它的巡逻队有关。分团下设守边界线上村子的第 55 旗队和守台地内侧村子的第 56 旗队，分团团长[[per_kzs4hp]]是第一批越线占地的定居者之一。"
+      en: "The Vohimainty Branch covers the nine settler villages of [[div_pk3nyq]]. It was formed in 2030, when the first settlers crossed the boundary drawn after the Southern War to take land, and it is the only branch of Group South-East on the front line. The villages stand among thorn scrub on the red-earth terraces, ringed with wire; most of the Indigenous herders' old wells have been filled in or padlocked, with the keys held by the village leaders, and the branch's men herd zebu by day and patrol the boundary by night. In operations it works with the [[mil_wkv8tm]], reporting its night patrols to the sector headquarters in advance, and most of the cross-border raids on herding villages in neighbouring states' reports involve its patrols. It has two standards, 55 for the villages on the boundary and 56 for those on the inner terraces, and its leader, [[per_kzs4hp]], was among the first settlers to cross the line."
+
+  - id: mil_r25m3g
+    state: div_rbcxzz
+    parent: mil_jbq33r
+    type: militia
+    names: {zh: "冲锋队第 55 旗队「边界线」", en: "Storm Detachment Standard 55 'Boundary Line'"}
+    aliases: {zh: ["第 55 旗队「边界线」", "冲锋队边界线旗队"], en: ["Standard 55 'Boundary Line'", "SA Standarte 55 Boundary Line"]}
+    founded: "2030.06"
+    hq: div_pk3nyq
+    strength: 1600
+    commander:
+      title: {zh: "旗队长", en: "Standard Leader"}
+      name: {zh: "拉哈特里尼艾纳·拉扎芬德拉诺", en: "Lahatriniaina Razafindrano"}
+    offices:
+      - title: {zh: "副旗队长", en: "Deputy Standard Leader"}
+        name: {zh: "尼林托乔·拉索阿拉诺", en: "Nirintojo Rasoarano"}
+    motto: {zh: "线在哪里，村子就在哪里", en: "Where the line runs, the village stands"}
+    equipment:
+      zh: "边界线上五座村子的两个突击大队，步枪、轻机枪和迫击炮，两辆旧装甲车，十座瞭望塔，一个骑马巡逻排。"
+      en: "Two Sturmbanne from the five villages on the boundary, with rifles, light machine guns and mortars, two old armoured cars, ten watchtowers and a mounted patrol platoon."
+    notes:
+      zh: "第 55 旗队守沃希迈恩蒂县紧贴被占牧区边界线的五座定居者村，每村两座瞭望塔，夜里轮流出一个骑马巡逻排沿铁丝网走一圈。旗队的巡逻队常与回来看旧地的原住民牧民遭遇，阿拉齐纳提出的诉讼里列有它的多次夜间伏击，其中 2039 年一次打死了三个赶牛的少年。它有两辆从国防军淘汰下来的旧装甲车，一辆能开，一辆当作村口的炮楼。旗队长[[per_t92yww]]的父亲死在南方战争里，2030 年他带着母亲和弟妹跟第一批定居者过了线。"
+      en: "Standard 55 guards the five settler villages of Vohimainty Kreis that lie right on the boundary of the occupied lands, each with two watchtowers; at night a mounted patrol platoon rides the length of the wire in turn. Its patrols often run into Indigenous herders coming back to see their old land, and the suits brought in Alatsina list many night ambushes by it, one of which, in 2039, killed three boys driving cattle. It has two old armoured cars cast off by the Defence Force, one of which runs; the other serves as a gun tower at a village gate. The father of its leader, [[per_t92yww]], died in the Southern War, and in 2030 he crossed the line with the first settlers, bringing his mother and younger siblings."
+
+  - id: mil_m724gs
+    state: div_rbcxzz
+    parent: mil_jbq33r
+    type: militia
+    names: {zh: "冲锋队第 56 旗队「黑山台地」", en: "Storm Detachment Standard 56 'Black Mountain Terraces'"}
+    aliases: {zh: ["第 56 旗队「黑山台地」", "冲锋队黑山台地旗队"], en: ["Standard 56 'Black Mountain Terraces'", "SA Standarte 56 Black Mountain"]}
+    founded: "2034.09"
+    hq: div_pk3nyq
+    strength: 1300
+    commander:
+      title: {zh: "旗队长", en: "Standard Leader"}
+      name: {zh: "贝塔尼·艾纳坦泰利", en: "Betany Ainatantely"}
+    offices:
+      - title: {zh: "副旗队长", en: "Deputy Standard Leader"}
+        name: {zh: "齐基维·拉科通巴托尼里纳", en: "Tsikivy Rakotombatonirina"}
+    motto: {zh: "先有井，后有村", en: "First the well, then the village"}
+    equipment:
+      zh: "台地内侧四座村子的两个突击大队，步枪和轻机枪，各村加锁的水井和两台运水车，一座牲口市场的武器库。"
+      en: "Two Sturmbanne from the four villages on the inner terraces, with rifles and light machine guns, the padlocked wells of each village and two water bowsers, and an armoury in the cattle market."
+    notes:
+      zh: "第 56 旗队 2034 年组建，守沃希迈恩蒂县台地内侧的四座定居者村和县里唯一的牲口市场，是东南集团最年轻、人数最少的旗队。台地上缺水，旗队管着各村加了锁的水井和两台运水车，旱季原住民牧民要用牲口换水，换水的价钱由旗队长定。邻国的报告把填井和锁井列为驱赶牧民的主要手段，点了旗队长[[per_2ppgdj]]的名。旗队的队员多是中年人，打仗不如第 55 旗队，但每年冲锋队的放牧比赛总是它拿第一。"
+      en: "Standard 56 was formed in 2034 to guard the four settler villages on the inner terraces of Vohimainty Kreis and the county's only cattle market; it is the youngest and smallest standard in Group South-East. Water is short on the terraces, and the standard controls the villages' padlocked wells and two water bowsers; in the dry season Indigenous herders must trade livestock for water at a price its leader sets. Neighbouring states' reports name the filling and locking of wells as the main means of driving the herders off, and name its leader, [[per_2ppgdj]]. Its men are mostly middle-aged and fight less well than Standard 55's, but it wins the Storm Detachment's herding contest every year."
+
+  - id: mil_8mvyg5
+    state: div_rbcxzz
+    parent: mil_0j5sgp
+    type: special
+    names: {zh: "武装党卫队「南方」战斗群", en: "'South' Battle Group of the Armed Protection Squadron"}
+    aliases: {zh: ["「南方」战斗群", "武装党卫队南方战斗群"], en: ["Battle Group South", "Kampfgruppe South"]}
+    founded: "2027.11"
+    hq: div_pk3nyq
+    strength: 1350
+    commander:
+      title: {zh: "战斗群指挥官", en: "Battle Group Commander"}
+      name: {zh: "里沃扎纳哈里·拉赫里曼丁比", en: "Rivozanahary Raherimandimby"}
+    offices:
+      - title: {zh: "战斗群参谋长", en: "Battle Group Chief of Staff"}
+        name: {zh: "沃阿汉吉马赫法·扎菲科托扎卡", en: "Voahangimahefa Zafikotozaka"}
+    motto: {zh: "第一个进去，最后一个出来", en: "First in, last out"}
+    equipment:
+      zh: "武装党卫队「祖源」摩托化旅第 3 营和炮兵营，轻型装甲车约四十辆，自行迫击炮和火箭炮各一个连，反坦克导弹，一个越境清剿用的轻型突击连。"
+      en: "The 3rd Battalion and the artillery battalion of the 'Origin' Motorised Brigade of the Armed Protection Squadron, about forty light armoured vehicles, a company each of self-propelled mortars and rockets, anti-tank missiles and a light assault company for cross-border sweeps."
+    notes:
+      zh: "「南方」战斗群是南方战争结束时组建的前进梯队，武装党卫队始终有一个营在被占牧区，就编在这个战斗群里，自 2041 年起固定是第 3 营，再加上炮兵营。战斗群配属[[mil_6waj2s]]，营地在[[div_pk3nyq]]的黑山地段后面，作战时归地段司令部调用，纪律和人事只归党卫队，这在国防军军官中一直是牢骚的来源。伊索卡人民战争的越境清剿和被占牧区里的「搜村」多由它出动，国际调查机构记录的 2044 年安德拉诺贝焚村事件发生在它的防区。战斗群指挥官[[per_1gqjc6]]每次出动前都要求部下写好遗书交到营部，回来后再当面烧掉。"
+      en: "Battle Group South is the forward echelon formed at the end of the Southern War. The Armed Protection Squadron always keeps one battalion in the occupied lands, and it serves in this battle group, permanently the 3rd Battalion since 2041, together with the artillery battalion. The battle group is attached to the [[mil_6waj2s]], with its camp behind the Black Mountain Sector in [[div_pk3nyq]]; in action the sector headquarters can call on it, but its discipline and personnel belong to the Squadron alone, a constant source of grumbling among Defence Force officers. Most of the cross-border sweeps of the Isoka People's War and the 'village searches' in the occupied lands are its work, and the burning of Andranobe in 2044, documented by international investigators, happened in its area. Its commander, [[per_1gqjc6]], makes his men write their wills and hand them in before every operation, and burns them in front of them when they come back."
+
+  - id: mil_7shwyh
+    state: div_rbcxzz
+    parent: mil_8mvyg5
+    type: special
+    names: {zh: "武装党卫队「祖源」摩托化旅第 3 营", en: "3rd Battalion, 'Origin' Motorised Brigade of the Armed Protection Squadron"}
+    aliases: {zh: ["「祖源」旅第 3 营", "武装党卫队第 3 摩托化步兵营"], en: ["3rd Battalion of the Origin Brigade", "3rd Motorised Infantry Battalion of the Armed Protection Squadron"]}
+    founded: "2022.01"
+    hq: div_pk3nyq
+    strength: 780
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "法亨德雷纳·拉索阿奈沃", en: "Fahendrena Rasoanaivo"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "米奥拉托乔·扎菲哈佐德拉", en: "Mioratojo Zafihazodera"}
+    motto: {zh: "第一个进去，最后一个出来", en: "First in, last out"}
+    equipment:
+      zh: "三个摩托化步兵连和一个重武器连，轻型装甲车约三十辆，反坦克导弹和八十一毫米迫击炮。"
+      en: "Three motorised infantry companies and a heavy weapons company, about thirty light armoured vehicles, anti-tank missiles and 81 mm mortars."
+    notes:
+      zh: "第 3 营是「祖源」旅最出名的营，南方战争中参加了牧区村庄的「清理」，国际调查机构的报告里点了它的名；今天的旅长[[per_z38n29]]在这个营从排长干到营长，带它越过伊索卡边界清剿的次数比任何营长都多。2041 年他当旅长后把第 3 营固定留在被占牧区，不再与另外两个营轮换，营里的人从此几乎不回首都。营部在黑山地段营地的一排铁皮房里，门口立着 2024 年在安德拉诺山口触雷烧毁的那辆装甲车的残骸。营长[[per_acm3s1]]当年是同一辆车上的机枪手。"
+      en: "The 3rd Battalion is the best known of the 'Origin' Brigade: it took part in the 'clearing' of grazing-land villages in the Southern War and is named in international investigators' reports. The present brigade commander, [[per_z38n29]], served in it from platoon leader to battalion commander and led it across the Isoka border on more sweeps than any other battalion commander. When he took over the brigade in 2041 he kept the 3rd Battalion in the occupied lands for good instead of rotating it with the other two, and its men have hardly been back to the capital since. Its headquarters is a row of tin huts in the Black Mountain Sector camp, with the burnt-out hull of the armoured car that hit a mine at the Andrano pass in 2024 set up at the door. Its commander, [[per_acm3s1]], was the machine-gunner in that same vehicle."
+
+  - id: mil_p0a994
+    state: div_rbcxzz
+    parent: mil_8mvyg5
+    type: special
+    names: {zh: "武装党卫队「祖源」摩托化旅炮兵营", en: "Artillery Battalion, 'Origin' Motorised Brigade of the Armed Protection Squadron"}
+    aliases: {zh: ["「祖源」旅炮兵营", "武装党卫队炮兵营"], en: ["Artillery Battalion of the Origin Brigade", "Armed Protection Squadron Artillery Battalion"]}
+    founded: "2022.01"
+    hq: div_pk3nyq
+    strength: 380
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "马哈西纳·通蓬皮迪米哈贾", en: "Mahasina Tompompidimihaja"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "哈辛乔·塔欣贾纳哈里", en: "Hasinjo Tahinjanahary"}
+    motto: {zh: "炮弹替我们先说话", en: "The shells speak for us first"}
+    equipment:
+      zh: "一个自行迫击炮连、一个多管火箭炮连和一个观察连，一百二十毫米自行迫击炮八门，轻型火箭炮六门，侦察无人机。"
+      en: "A self-propelled mortar battery, a multiple rocket battery and an observation battery, with eight 120 mm self-propelled mortars, six light rocket launchers and reconnaissance drones."
+    notes:
+      zh: "炮兵营由武装党卫队参谋长[[per_8pf8xc]]在 2022 年组建，南方战争中以迫击炮和火箭炮为攻入牧区的步兵开路，他后来当了五年营长。炮兵营随第 3 营常驻黑山地段营地，越境清剿时在边界这一侧开火，邻国说它的火箭炮落进了边界那一侧的村子。营里的观察连用[[div_fv1vhe]]无人机工厂造的小型无人机校射，画面同时传给空军和黑山地段司令部。营长[[per_3gj6a8]]是帝国军事学院炮兵科出身，营里的人背后叫他「计算尺」。"
+      en: "The artillery battalion was raised in 2022 by the present Chief of Staff of the Armed Protection Squadron, [[per_8pf8xc]], who later commanded it for five years; in the Southern War its mortars and rockets opened the way for the infantry advancing into the grazing lands. It is based with the 3rd Battalion at the Black Mountain Sector camp and fires from this side of the border during cross-border sweeps; neighbouring states say its rockets have landed in villages on the other side. Its observation battery spots for the guns with small drones from the drone works at [[div_fv1vhe]], whose feeds also go to the air force and the Black Mountain Sector headquarters. Its commander, [[per_3gj6a8]], came from the artillery course of the Reich Military Academy, and his men call him 'the Slide Rule' behind his back."
+
+  - id: mil_gn00vg
+    state: div_rbcxzz
+    parent: mil_0j5sgp
+    type: special
+    names: {zh: "武装党卫队「本土」战斗群", en: "'Homeland' Battle Group of the Armed Protection Squadron"}
+    aliases: {zh: ["「本土」战斗群", "武装党卫队本土战斗群"], en: ["Battle Group Homeland", "Kampfgruppe Homeland"]}
+    founded: "2027.11"
+    hq: poi_000jds
+    strength: 1650
+    commander:
+      title: {zh: "战斗群指挥官", en: "Battle Group Commander"}
+      name: {zh: "沃拉马赫法·沃尼费尼特拉", en: "Volamahefa Vonifenitra"}
+    offices:
+      - title: {zh: "战斗群参谋长", en: "Battle Group Chief of Staff"}
+        name: {zh: "哈西纳里沃·洛万卡贾马赫里", en: "Hasinarivo Lovankajamahery"}
+    motto: {zh: "第一个进去，最后一个出来", en: "First in, last out"}
+    equipment:
+      zh: "武装党卫队「祖源」摩托化旅第 1 营和第 2 营，轻型装甲车约五十辆，旅侦察连，党卫队总部的训练场和射击场，防暴车和高压水炮车各四辆。"
+      en: "The 1st and 2nd Battalions of the 'Origin' Motorised Brigade of the Armed Protection Squadron, about fifty light armoured vehicles, the brigade reconnaissance company, the training ground and range at Squadron headquarters, and four riot vehicles and four water cannon."
+    notes:
+      zh: "「本土」战斗群是「祖源」旅留在[[poi_000jds]]的后方梯队，第 1 营和第 2 营在这里轮训，每半年派一个连去「南方」战斗群补充，新兵的基础训练和党卫队领袖学校学员的实习也在这里。它是首都的机动预备队，2038 年和 2046 年首都学生和工人闹事时，开上街的高压水炮车和防暴车都是它的，人权组织记录了这两次的大量逮捕和伤亡。建国日阅兵时它走在武装党卫队方阵里，装甲车的炮塔上插着「祖源」的袖标旗。战斗群指挥官[[per_qnv682]]兼管旅侦察连，侦察连的人是全旅挑出来的神枪手。"
+      en: "Battle Group Homeland is the 'Origin' Brigade's rear echelon at [[poi_000jds]]. The 1st and 2nd Battalions train here in rotation and send a company to Battle Group South every six months, and recruits' basic training and the practical terms of the Protection Squadron Leaders' School cadets are held here as well. It is the capital's mobile reserve: the water cannon and riot vehicles that took to the streets when students and workers rose in the capital in 2038 and 2046 were its own, and human rights groups recorded many arrests and casualties both times. On Founding Day it marches in the Armed Protection Squadron's column, its armoured cars flying the 'Origin' cuff-title pennant from their turrets. Its commander, [[per_qnv682]], also has charge of the brigade reconnaissance company, whose men are the brigade's picked marksmen."
+
+  - id: mil_1kc3cm
+    state: div_rbcxzz
+    parent: mil_gn00vg
+    type: special
+    names: {zh: "武装党卫队「祖源」摩托化旅第 1 营", en: "1st Battalion, 'Origin' Motorised Brigade of the Armed Protection Squadron"}
+    aliases: {zh: ["「祖源」旅第 1 营", "武装党卫队第 1 摩托化步兵营"], en: ["1st Battalion of the Origin Brigade", "1st Motorised Infantry Battalion of the Armed Protection Squadron"]}
+    founded: "2022.01"
+    hq: poi_000jds
+    strength: 720
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "恩贾基洛瓦·安德里安齐奥里", en: "Njakilova Andriantsiory"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "马米哈西纳·尼赫维特拉", en: "Mamihasina Nihevitra"}
+    motto: {zh: "第一个进去，最后一个出来", en: "First in, last out"}
+    equipment:
+      zh: "三个摩托化步兵连和一个重武器连，轻型装甲车约二十五辆，反坦克导弹，四辆防暴车。"
+      en: "Three motorised infantry companies and a heavy weapons company, about twenty-five light armoured vehicles, anti-tank missiles and four riot vehicles."
+    notes:
+      zh: "第 1 营是「祖源」旅建旅时的第一个营，南方战争中最先打进牧区，今天的武装党卫队司令[[per_vjthvw]]当年就是这个营的连长，国社党指导官[[per_ft4yr0]]在这里当过八年营指导官。它驻在[[poi_000jds]]，是首都的机动预备队的主力，2046 年首都工人罢工时它的两个连在纺织厂门口驱散了人群。营里保留着建旅时的传统：新兵入营第一夜要在营部门口站一夜岗，面对一面写着南方战争阵亡者名字的墙。营长[[per_xdpfcp]]是这面墙的设计者，墙上有他哥哥的名字。"
+      en: "The 1st Battalion was the 'Origin' Brigade's first battalion and the first into the grazing lands in the Southern War; the present Commander of the Armed Protection Squadron, [[per_vjthvw]], was a company commander in it, and its National Socialist Leadership Officer, [[per_ft4yr0]], served eight years as its battalion leadership officer. Based at [[poi_000jds]], it is the core of the capital's mobile reserve, and in the workers' strike in the capital in 2046 two of its companies broke up the crowd at the gates of the textile mills. It keeps a custom from the brigade's founding: on their first night recruits stand guard all night at the battalion headquarters door, facing a wall inscribed with the names of the dead of the Southern War. Its commander, [[per_xdpfcp]], designed the wall, and his elder brother's name is on it."
+
+  - id: mil_p05hqg
+    state: div_rbcxzz
+    parent: mil_gn00vg
+    type: special
+    names: {zh: "武装党卫队「祖源」摩托化旅第 2 营", en: "2nd Battalion, 'Origin' Motorised Brigade of the Armed Protection Squadron"}
+    aliases: {zh: ["「祖源」旅第 2 营", "武装党卫队第 2 摩托化步兵营"], en: ["2nd Battalion of the Origin Brigade", "2nd Motorised Infantry Battalion of the Armed Protection Squadron"]}
+    founded: "2022.01"
+    hq: poi_000jds
+    strength: 700
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "哈贾哈西纳·安德里安博罗纳", en: "Hajahasina Andriamborona"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "汉坦贾卡·法纳希凯利", en: "Hantanjaka Fanahikely"}
+    motto: {zh: "第一个进去，最后一个出来", en: "First in, last out"}
+    equipment:
+      zh: "三个摩托化步兵连和一个重武器连，轻型装甲车约二十五辆，自行迫击炮四门，一个训练连。"
+      en: "Three motorised infantry companies and a heavy weapons company, about twenty-five light armoured vehicles, four self-propelled mortars and a training company."
+    notes:
+      zh: "第 2 营驻[[poi_000jds]]，与第 1 营轮流派连队去「南方」战斗群，营里另有一个训练连，负责武装党卫队新兵的十六周基础训练。武装党卫队司令[[per_vjthvw]]在 2025 至 2030 年当过它的营长，那几年它是伊索卡边境越境清剿的主力。卡波拉边境冲突时它被调到西南公路，在第 2 步兵旅的阵地后面待了八个月，营里至今称那段日子是「看国防军打仗」。营长[[per_f6btgv]]是全营唯一戴眼镜的军官，他自己说那是近视，部下说那是为了让人看不清他在看谁。"
+      en: "The 2nd Battalion is based at [[poi_000jds]] and sends companies to Battle Group South in turn with the 1st; it also has a training company that gives the Armed Protection Squadron's recruits their sixteen weeks of basic training. The Commander of the Armed Protection Squadron, [[per_vjthvw]], commanded it in 2025–2030, when it carried most of the cross-border sweeps on the Isoka frontier. In the Kabola border clashes it was sent to the South-West Road and spent eight months behind the 2nd Infantry Brigade's positions, a time the battalion still calls 'watching the Defence Force fight'. Its commander, [[per_f6btgv]], is the only officer in it who wears glasses; he says he is short-sighted, his men say it is so nobody can tell whom he is looking at."
+
+  - id: mil_zjck8z
+    state: div_rbcxzz
+    parent: mil_e8w2vj
+    type: guard
+    names: {zh: "党卫队「尼林多哈拉诺」元首警卫旗队领袖府警卫营", en: "Leader's Residence Guard Battalion of the Protection Squadron Leader's Bodyguard Standard 'Nirindoharano'"}
+    aliases: {zh: ["领袖府警卫营", "元首警卫旗队领袖府警卫营"], en: ["Leader's Residence Guard Battalion", "Residence Battalion of the Leibstandarte"]}
+    founded: "2018.04"
+    hq: bld_xpzbw3
+    strength: 720
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "韦洛拉希·埃林凯因戈", en: "Velolahy Herinkaingo"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "佐哈里·拉扎马南措阿", en: "Zohary Razamanantsoa"}
+    motto: {zh: "元首在哪里，我们就站在哪里", en: "Where the Leader stands, we stand"}
+    equipment:
+      zh: "四个警卫连，轻步兵武器，领袖府围墙上的二十四个岗哨和两个机枪掩体，警犬队，八辆巡逻车。"
+      en: "Four guard companies with light infantry weapons, twenty-four posts and two machine-gun nests on the walls of the Leader's Residence, a dog section and eight patrol vehicles."
+    notes:
+      zh: "领袖府警卫营是元首警卫旗队最老的营，2018 年建队时就组建，守[[bld_xpzbw3]]的大门、围墙和庭院，帝国元首[[per_gecp6d]]每天经过的岗哨都由它排班。四个连轮流值勤，一个连在岗、一个连待命、一个连训练、一个连休整，换岗仪式每天中午在大门前举行，是首都游客必看的一景。今天的副队长[[per_b7r0g4]]在 2024 至 2030 年当过它的营长，队员的身高下限一米八二，比旗队的规定还高两厘米。营长[[per_8t51y5]]每天凌晨四点亲自查一遍岗，二十多年来只缺过一次，那天他的儿子出生。"
+      en: "The Leader's Residence Guard Battalion is the oldest battalion of the Leader's Bodyguard Standard, formed with it in 2018, and guards the gates, walls and courtyards of the [[bld_xpzbw3]]; every post the Reich Leader, [[per_gecp6d]], passes each day is on its roster. Its four companies rotate: one on duty, one on standby, one training and one resting, and the changing of the guard at the main gate every noon is one of the sights every visitor to the capital is taken to. The present Deputy Commander of the Standard, [[per_b7r0g4]], commanded it in 2024–2030; its men must be at least 1.82 metres tall, two centimetres more than the Standard's own rule. Its commander, [[per_8t51y5]], checks every post himself at four each morning and has missed only once in more than twenty years, on the day his son was born."
+
+  - id: mil_q8pmsz
+    state: div_rbcxzz
+    parent: mil_e8w2vj
+    type: guard
+    names: {zh: "党卫队「尼林多哈拉诺」元首警卫旗队国民大厅与仪仗营", en: "Hall of the Nation and Ceremonial Battalion of the Protection Squadron Leader's Bodyguard Standard 'Nirindoharano'"}
+    aliases: {zh: ["国民大厅与仪仗营", "元首警卫旗队仪仗营"], en: ["Hall of the Nation and Ceremonial Battalion", "Ceremonial Battalion of the Leibstandarte"]}
+    founded: "2019.11"
+    hq: bld_mvwshh
+    strength: 640
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "托乔佐·诺门博罗纳", en: "Tojozo Nomemborona"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "齐拉维纳·安德里安卡佐索阿", en: "Tsilavina Andriankazosoa"}
+    motto: {zh: "元首在哪里，我们就站在哪里", en: "Where the Leader stands, we stand"}
+    equipment:
+      zh: "国民大厅警卫连、两个仪仗连和旗队乐队，轻步兵武器和礼仪步枪，两门礼炮，一个军鼓号队。"
+      en: "The Hall of the Nation guard company, two ceremonial companies and the Standard's band, with light infantry weapons and ceremonial rifles, two saluting guns and a corps of drums."
+    notes:
+      zh: "国民大厅与仪仗营守[[bld_mvwshh]]，负责建国日阅兵、外国元首来访和党的集会上的仪仗、礼炮和军乐，2019 年由旗队的仪仗连和乐队扩编而成。营里的国民大厅警卫连守大厅的正门和元首讲台，旗队副官[[per_sqc2xa]]在 2034 至 2039 年当过它的连长。建国日那天，营里两个仪仗连在[[poi_3dwd2n]]上走正步，步幅、手臂摆动的角度和靴跟落地的声音每年都要录像比对。营长[[per_ktde29]]当了十年乐队指挥才转来带兵，至今在营部的办公桌上放着一根指挥棒。"
+      en: "The Hall of the Nation and Ceremonial Battalion guards the [[bld_mvwshh]] and provides the guards of honour, gun salutes and music for the Founding Day parade, foreign heads of state's visits and Party rallies; it was formed in 2019 from the Standard's ceremonial company and band. Its Hall of the Nation guard company guards the hall's main doors and the Leader's rostrum; the Standard's Adjutant, [[per_sqc2xa]], commanded it in 2034–2039. On Founding Day its two ceremonial companies goose-step across the [[poi_3dwd2n]], and every year the length of their step, the angle of their arm swing and the sound of their heels landing are filmed and compared. Its commander, [[per_ktde29]], conducted the band for ten years before turning to command troops, and still keeps a baton on his desk at battalion headquarters."
+
+  - id: mil_qhwyjn
+    state: div_rbcxzz
+    parent: mil_jchb1s
+    type: gendarmerie
+    names: {zh: "普通党卫队北部总区", en: "Northern Main District of the General Protection Squadron"}
+    aliases: {zh: ["普通党卫队北部总区部", "党卫队北部总区"], en: ["Oberabschnitt North", "Northern Main District of the Protection Squadron"]}
+    founded: "2040.01"
+    hq: poi_000jds
+    strength: 540
+    commander:
+      title: {zh: "总区领袖", en: "Main District Leader"}
+      name: {zh: "哈贾洛瓦·沃希尼里纳", en: "Hajalova Vohinirina"}
+    offices:
+      - title: {zh: "总区参谋长", en: "Main District Chief of Staff"}
+        name: {zh: "法尼里哈里·托基亚拉马赫法", en: "Fanirihary Tokialamahefa"}
+    motto: {zh: "每条街上都有一双黑色的眼睛", en: "A black eye on every street"}
+    equipment:
+      zh: "首都、[[div_s0cxrv]]港和[[div_2xgnjq]]三个城市旗队的约五百四十名专职队员和五千多名兼职队员，轻武器、巡逻车和三个档案室。"
+      en: "About 540 full-time and over 5,000 part-time members in the three city standards of the capital, the port of [[div_s0cxrv]] and [[div_2xgnjq]], with small arms, patrol cars and three records offices."
+    notes:
+      zh: "北部总区是总长[[per_afvhrh]]2040 年仿照纳粹德国党卫队的「总区」设立的，统辖首都、[[div_s0cxrv]]港和[[div_2xgnjq]]三个城市旗队，三个旗队的人数占普通党卫队的大半。总区部和普通党卫队总部同在[[poi_000jds]]的一栋楼里，楼下是首都旗队的档案室，里面存着首都每条街的住户名册和告密记录。2038 年和 2046 年首都的抓捕名单都是从这里的档案室开出来的。总区领袖[[per_604x5y]]当过四年首都旗队的旗队长，他的办公室墙上挂着一张首都街区图，每个街区上插着一枚黑色图钉，代表那里的街区监视员。"
+      en: "The Northern Main District was set up in 2040 by the Chief of the General Protection Squadron, [[per_afvhrh]], on the model of the Oberabschnitte of Nazi Germany's SS, over the three city standards of the capital, the port of [[div_s0cxrv]] and [[div_2xgnjq]], which hold most of the General Protection Squadron's members. Its headquarters shares a building at [[poi_000jds]] with that of the General Protection Squadron, above the capital standard's records office, which holds the register of the residents of every street in the capital and the informers' reports on them. The arrest lists of 2038 and 2046 in the capital were drawn up from that office. Its leader, [[per_604x5y]], led the capital standard for four years, and on his office wall hangs a street map of the capital with a black pin in every block for its block warden."
+
+  - id: mil_nph6b0
+    state: div_rbcxzz
+    parent: mil_jchb1s
+    type: gendarmerie
+    names: {zh: "普通党卫队南部总区", en: "Southern Main District of the General Protection Squadron"}
+    aliases: {zh: ["普通党卫队南部总区部", "党卫队南部总区"], en: ["Oberabschnitt South", "Southern Main District of the Protection Squadron"]}
+    founded: "2040.01"
+    hq: div_vqr33a
+    strength: 320
+    commander:
+      title: {zh: "总区领袖", en: "Main District Leader"}
+      name: {zh: "米亚林贾卡·拉索安帕纳希", en: "Mialinjaka Rasoampanahy"}
+    offices:
+      - title: {zh: "总区参谋长", en: "Main District Chief of Staff"}
+        name: {zh: "奥尼马赫法·索龙齐亚罗", en: "Onimahefa Sorontsiaro"}
+    motto: {zh: "每条街上都有一双黑色的眼睛", en: "A black eye on every street"}
+    equipment:
+      zh: "[[div_vqr33a]]和[[div_fv1vhe]]两个城市旗队的约三百二十名专职队员和两千多名兼职队员，轻武器、巡逻车、两个档案室和一个劳动登记处。"
+      en: "About 320 full-time and over 2,000 part-time members in the two city standards of [[div_vqr33a]] and [[div_fv1vhe]], with small arms, patrol cars, two records offices and a labour registry."
+    notes:
+      zh: "南部总区统辖[[div_vqr33a]]和[[div_fv1vhe]]两个城市旗队，2040 年与北部总区同时设立，总区部设在[[div_vqr33a]]的旧畜牧局大楼里。这两座城市离被占牧区和非军事区最近，旗队除了街区监视和集会警卫，还要登记分到剑麻种植园和盐场的原住民劳工，贝拉纳旗队的劳动官与骷髅总队的劳动调配处合署办公。安塔诺旗队是党卫队最早的旗队之一，现任内政部长[[per_4kmg3x]]在 2018 至 2026 年当过它的旗队长。总区领袖[[per_ttptkm]]是安塔诺瘤牛市场的老牲口经纪人，至今每周六早上去市场转一圈，牲口贩子们说那是去收「消息税」。"
+      en: "The Southern Main District, set up in 2040 together with the Northern, covers the two city standards of [[div_vqr33a]] and [[div_fv1vhe]], with its headquarters in the old livestock board building in [[div_vqr33a]]. These two cities lie closest to the occupied lands and the demilitarised zone, and besides watching the neighbourhoods and guarding rallies their standards register the Indigenous labourers sent to the sisal plantations and salt works; the Belana standard's labour officer shares an office with the Death's Head Units' labour allocation office. The Antano standard is one of the Squadron's oldest, and the present Minister of the Interior, [[per_4kmg3x]], led it in 2018–2026. The District Leader, [[per_ttptkm]], is an old livestock broker from the Antano zebu market and still walks round the market every Saturday morning; the dealers say he goes to collect his 'news tax'."
+
+  - id: mil_1h064d
+    state: div_rbcxzz
+    parent: mil_xefxbb
+    type: air_command
+    names: {zh: "帝国国防军空军第一航空联队飞行大队", en: "Flying Group of the 1st Air Wing of the Reich Defence Force Air Force"}
+    aliases: {zh: ["第一航空联队飞行大队", "空军第一飞行大队"], en: ["Flying Group of the 1st Air Wing", "I Gruppe of the 1st Air Wing"]}
+    founded: "2018.06"
+    hq: poi_v7a0cj
+    strength: 640
+    commander:
+      title: {zh: "飞行大队长", en: "Flying Group Commander"}
+      name: {zh: "拉沃拉希·菲蒂亚拉诺", en: "Ravolahy Fitiarano"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "齐奥里哈西纳·法拉齐奥里", en: "Tsiorihasina Faratsiory"}
+    motto: {zh: "从高原的天空俯冲", en: "Diving from the highland sky"}
+    equipment:
+      zh: "攻击机中队的十四架老式攻击机，直升机中队的六架武装直升机，运输小队的帝国元首专机和两架运输机，飞行员约六十人。"
+      en: "The attack squadron's fourteen old attack aircraft, the helicopter squadron's six helicopter gunships and the transport flight's Reich Leader's aircraft and two transports, with about sixty aircrew."
+    notes:
+      zh: "飞行大队是第一航空联队的全部飞机：攻击机中队、直升机中队和飞帝国元首专机的运输小队，地勤和机务由联队的机务大队保障。攻击机中队是空军最受宠的部队，今天的空军司令[[per_x5m0p3]]、联队长[[per_p2qha8]]和副联队长[[per_yqx3qn]]都当过它的中队长，每年建国日由它领队在中轴大道上空飞出卐字。直升机中队的六架武装直升机南方战争后一直为被占牧区的「清剿」提供火力，2044 年安德拉诺贝焚村那天它的两架直升机在村子上空盘旋。飞行大队长[[per_bfjpef]]是直升机飞行员出身，是第一个不是攻击机飞行员的飞行大队长。"
+      en: "The Flying Group is all of the 1st Air Wing's aircraft: the attack squadron, the helicopter squadron and the transport flight that flies the Reich Leader's aircraft, with ground crew and maintenance from the wing's maintenance group. The attack squadron is the air force's favourite unit; the present Commander of the Air Force, [[per_x5m0p3]], the Wing Commander, [[per_p2qha8]], and the Deputy Wing Commander, [[per_yqx3qn]], all commanded it, and every Founding Day it leads the swastika formation over the Central Axis. The helicopter squadron's six gunships have given fire support to the 'sweeps' in the occupied lands since the Southern War, and on the day Andranobe was burnt in 2044 two of them circled over the village. The Flying Group Commander, [[per_bfjpef]], is a helicopter pilot, the first commander of the group who did not fly attack aircraft."
+
+  - id: mil_bzvz8n
+    state: div_rbcxzz
+    parent: mil_xefxbb
+    type: air_command
+    names: {zh: "帝国国防军空军第一防空导弹营", en: "1st Air-Defence Missile Battalion of the Reich Defence Force Air Force"}
+    aliases: {zh: ["帝国国防军空军防空导弹营", "空军第一防空导弹营"], en: ["1st Air-Defence Missile Battalion", "Air-Defence Missile Battalion of the Reich Defence Force Air Force"]}
+    founded: "2020.03"
+    hq: poi_z6aq5d
+    strength: 560
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "安德里尼艾纳·沃希拉尼特拉", en: "Andriniaina Vohilanitra"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "汉塔里沃·洛瓦菲迪马纳纳", en: "Hantarivo Lovafidimanana"}
+    motto: {zh: "首都的天空是封住的", en: "The capital's sky is sealed"}
+    equipment:
+      zh: "三个防空导弹连和一个高炮连，旧式中程防空导弹发射车十二辆，跑道两端的高射炮，与[[poi_3wv73j]]共用的雷达。"
+      en: "Three air-defence missile batteries and an anti-aircraft gun battery, twelve old medium-range air-defence missile launchers, the anti-aircraft guns at both ends of the runway and radar shared with the [[poi_3wv73j]]."
+    notes:
+      zh: "第一防空导弹营 2020 年用联合共和国时代留下的旧式防空导弹组建，阵地在[[poi_z6aq5d]]，负责首都的防空，是空军唯一的防空导弹部队。武器禁运后导弹买不到新的，营里的十二辆发射车靠空军装备总监[[per_mqk6ap]]从报废的导弹上拆零件维持，真正能打的导弹不到一半。它从未向真正的敌机开过火，每年建国日把导弹车开过中轴大道。营长[[per_kftr5r]]兼任联队防空指挥官，他在这个营当过排长和连长，跑道尽头就是他出生的村子。"
+      en: "The 1st Air-Defence Missile Battalion was formed in 2020 with old air-defence missiles left from the United Republic, at the [[poi_z6aq5d]]; it defends the capital's airspace and is the air force's only air-defence missile unit. Since the arms embargo no new missiles can be bought, and its twelve launchers are kept going with parts that the Air Ordnance Master, [[per_mqk6ap]], strips from scrapped missiles; fewer than half its missiles could really be fired. It has never fired at a real enemy aircraft, and every Founding Day it drives its launchers down the Central Axis. Its commander, [[per_kftr5r]], who is also the wing's Air Defence Commander, served in it as platoon leader and battery commander; the village he was born in lies at the end of the runway."

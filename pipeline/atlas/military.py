@@ -24,7 +24,7 @@ MAX_ZONE_LEVEL = 3
 FILL_MIN = {0: 1000, 1: 1000, 2: 5000}
 FILL_DEEP = 1000
 POWERS = {"country:CN", "country:US", "div_mxk885", "div_srn7wv", "div_s07wh5", "div_rbcxzz", "div_r9whm0"}
-FILLED: set[str] | None = {"div_srn7wv"}
+FILLED: set[str] | None = None
 # M241: how a zone is coloured, by the service that holds it, and the echelon mark its name carries
 SEA_TYPES = {"fleet", "flotilla", "coast_guard"}
 SECURITY_TYPES = {"guard", "gendarmerie", "militia", "border", "peacekeeping"}

@@ -1,0 +1,780 @@
+# Armed forces (M263): People's Republic of China (country:CN), part 1 of the subunits, laid over
+# world/military/people-s-republic-of-china.yaml (read that file first). China is one of the seven military powers, so
+# every level-2 force of 1,000 or more has subunits. This part: the PLA Navy's three branch commands (the Marine Corps,
+# Naval Aviation and the Submarine Force, which build and train the forces the theatre navies command) and their
+# divisions, air arms, academies and strategic submarines; the three mobile groups of the PAP First Mobile Corps (2034)
+# and their mobile and special operations detachments; three reinforced heavy combined-arms brigades of the 80th Group
+# Army; the Southern Xinjiang Military District and two divisions of the Xinjiang Military District; and the submarine,
+# unmanned vessel and air units of the Everlong Summer Fleet. Real institutions and unit designations, fictional people;
+# units the person cards name keep those names. Mainland forces take the state as headquarters and draw no zone.
+# Commanders' and commissars' cards: world/people/cards/people-s-republic-of-china-fill-1.yaml.
+forces:
+  - id: mil_0gp3pk
+    state: "country:CN"
+    parent: mil_bxqdb4
+    type: corps
+    names: {zh: "中国人民解放军海军陆战队", en: "PLA Navy Marine Corps"}
+    aliases: {zh: ["解放军海军陆战队"], en: ["Chinese Marine Corps", "People's Liberation Army Navy Marine Corps"]}
+    founded: "1980.05"
+    hq: "country:CN"
+    strength: 74000
+    commander:
+      title: {zh: "海军陆战队司令员", en: "Commander of the Marine Corps"}
+      name: {zh: "鲍海川", en: "Bao Haichuan"}
+    offices:
+      - title: {zh: "海军陆战队政治委员", en: "Political Commissar of the Marine Corps"}
+        name: {zh: "龚立言", en: "Gong Liyan"}
+    motto: {zh: "从海上来，到岸上去", en: "From the sea, onto the shore"}
+    equipment:
+      zh: "三个陆战师（第 1、第 2、第 3 陆战师），一个特种作战旅和一个陆战队航空兵旅，两栖突击车、气垫登陆艇和舰载直升机，以及在湛江和晋江的两栖训练场。"
+      en: "Three marine divisions (the 1st, 2nd and 3rd), a special operations brigade and a marine aviation brigade, with amphibious assault vehicles, air-cushion landing craft and shipborne helicopters, and amphibious training grounds at Zhanjiang and Jinjiang."
+    notes:
+      zh: "海军陆战队 1980 年 5 月以一个陆战旅在湛江重建，2017 年 4 月改革后扩编为六个旅并组建陆战队机关，直属海军领导，作战时配属各战区海军。2038 年起它把各旅合编为陆战师，到 2042 年形成南、东、北三个陆战师，员额也从改革时的两万多人增加到七万多人。陆战队的训练按「军种主建、战区主战」的原则由海军统一组织，每年夏天三个师轮流到南海的岛礁和东北的寒区各练一次。湛江的老营区里保存着 1980 年第一批陆战队员住过的竹棚，新兵入营第一晚都要在那里听一堂队史课。"
+      en: "The Marine Corps was re-established in May 1980 as a single marine brigade at Zhanjiang; after the reform of April 2017 it grew to six brigades with a corps headquarters of its own, directly under the Navy and attached to the theatre navies for operations. From 2038 it merged its brigades into marine divisions, and by 2042 it had three, in the south, the east and the north, its strength growing from some twenty thousand at the reform to over seventy thousand. Under the principle that the services build the forces and the theatres fight with them, the Navy runs the marines' training, and every summer the three divisions take turns on the reefs of the South China Sea and in the cold country of the north-east. The old Zhanjiang barracks keeps the bamboo huts the first marines of 1980 lived in, and every recruit spends the first night hearing the corps' history there."
+
+  - id: mil_hdzfr6
+    state: "country:CN"
+    parent: mil_0gp3pk
+    type: division
+    names: {zh: "海军陆战队第 1 陆战师", en: "1st Marine Division, PLA Navy Marine Corps"}
+    aliases: {zh: ["解放军第 1 陆战师", "中国人民解放军海军陆战队第 1 陆战师"], en: ["PLA 1st Marine Division", "PLA Navy Marine Corps 1st Division"]}
+    founded: "2038.08"
+    hq: "country:CN"
+    strength: 21000
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "符振南", en: "Fu Zhennan"}
+    offices:
+      - title: {zh: "海军陆战队第 1 陆战师政治委员", en: "Political Commissar of the PLA 1st Marine Division"}
+        name: {zh: "莫晓帆", en: "Mo Xiaofan"}
+    motto: {zh: "第一个上滩", en: "First on the beach"}
+    titles:
+      - {zh: "「老一旅」（陆战队里的叫法）", en: "'Old First Brigade' (as the marines call it)"}
+    equipment:
+      zh: "三个陆战团、一个两栖装甲团、一个炮兵团和一个两栖侦察营，两栖突击车约三百辆，配属南部战区海军的两栖攻击舰编队。"
+      en: "Three marine regiments, an amphibious armoured regiment, an artillery regiment and an amphibious reconnaissance battalion, with some three hundred amphibious assault vehicles, attached to the Southern Theatre Navy's amphibious assault ship group."
+    notes:
+      zh: "第 1 陆战师 2038 年 8 月以湛江的海军陆战队第 1 旅为基础扩编而成，第 1 旅的前身就是 1980 年重建的那个陆战旅，所以陆战队里至今叫它「老一旅」。师部在湛江，配属南部战区海军，常年在雷州半岛的海滩和南海的岛礁上练登陆，亚丁湾护航的陆战分队也多从这个师派出。师里的两栖侦察营每年要在海南岛东岸做一次夜间泅渡，全程十二公里。南部战区海军参谋长[[per_mva238]]年轻时在第 1 旅从排长干到营长。"
+      en: "The PLA 1st Marine Division was formed in August 2038 by expanding the 1st Brigade of the Marine Corps at Zhanjiang, itself descended from the marine brigade re-established in 1980, so marines still call it the Old First Brigade. Its headquarters is at Zhanjiang, it is attached to the Southern Theatre Navy, and it trains year round on the beaches of the Leizhou peninsula and the reefs of the South China Sea; most of the marine detachments for the Gulf of Aden escort missions have come from it. Its amphibious reconnaissance battalion makes a twelve-kilometre night swim off the east coast of Hainan every year. The Chief of Staff of the Southern Theatre Navy, [[per_mva238]], rose from platoon leader to battalion commander in the 1st Brigade."
+
+  - id: mil_kzbv42
+    state: "country:CN"
+    parent: mil_0gp3pk
+    type: division
+    names: {zh: "海军陆战队第 2 陆战师", en: "2nd Marine Division, PLA Navy Marine Corps"}
+    aliases: {zh: ["解放军第 2 陆战师", "中国人民解放军海军陆战队第 2 陆战师"], en: ["PLA 2nd Marine Division", "PLA Navy Marine Corps 2nd Division"]}
+    founded: "2039.06"
+    hq: "country:CN"
+    strength: 20000
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "卓建安", en: "Zhuo Jian'an"}
+    offices:
+      - title: {zh: "海军陆战队第 2 陆战师政治委员", en: "Political Commissar of the PLA 2nd Marine Division"}
+        name: {zh: "祁宏远", en: "Qi Hongyuan"}
+    motto: {zh: "潮水退了，我们还在", en: "The tide goes out; we stay"}
+    equipment:
+      zh: "三个陆战团、一个两栖装甲团、一个炮兵团和一个无人机营，两栖突击车约二百八十辆，配属东部战区海军，在晋江有一个专门的潮间带训练场。"
+      en: "Three marine regiments, an amphibious armoured regiment, an artillery regiment and a drone battalion, with some 280 amphibious assault vehicles, attached to the Eastern Theatre Navy, with a training ground of its own on the Jinjiang tidal flats."
+    notes:
+      zh: "第 2 陆战师 2039 年 6 月由福建晋江的两个陆战旅合编而成，配属东部战区海军，师部设在晋江。闽南沿海的潮差大，退潮时滩涂能露出两三公里，师里的两栖突击车驾驶员都要先在晋江的潮间带训练场练够一百个小时的泥滩驾驶。这个师是陆战队里最早成建制装备无人机营的，2044 年起每个陆战连都配了一个无人机班。晋江的不少鞋厂老板是从这里退伍的老兵，每年八一都给师里送一批训练鞋。"
+      en: "The PLA 2nd Marine Division was formed in June 2039 by merging the two marine brigades at Jinjiang in Fujian; it is attached to the Eastern Theatre Navy and has its headquarters at Jinjiang. The tides on the southern Fujian coast run high, uncovering two or three kilometres of mudflat at the ebb, and every driver of its amphibious assault vehicles must log a hundred hours of mudflat driving on the Jinjiang tidal training ground first. It was the first marine division to field a whole drone battalion, and since 2044 every marine company has had a drone squad. A good many of Jinjiang's shoe-factory owners are veterans of the division, and every 1 August they send it a consignment of training shoes."
+
+  - id: mil_y6h2v7
+    state: "country:CN"
+    parent: mil_0gp3pk
+    type: division
+    names: {zh: "海军陆战队第 3 陆战师", en: "3rd Marine Division, PLA Navy Marine Corps"}
+    aliases: {zh: ["解放军第 3 陆战师", "中国人民解放军海军陆战队第 3 陆战师"], en: ["PLA 3rd Marine Division", "PLA Navy Marine Corps 3rd Division"]}
+    founded: "2042.04"
+    hq: "country:CN"
+    strength: 15000
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "栾一鸣", en: "Luan Yiming"}
+    offices:
+      - title: {zh: "海军陆战队第 3 陆战师政治委员", en: "Political Commissar of the PLA 3rd Marine Division"}
+        name: {zh: "郝静秋", en: "Hao Jingqiu"}
+    motto: {zh: "冰上也能登陆", en: "We land on ice too"}
+    equipment:
+      zh: "两个陆战团、一个寒区两栖装甲营、一个炮兵营和一个气垫登陆艇大队，两栖突击车约一百五十辆，配属北部战区海军；冬季加配雪地车和破冰型登陆艇。"
+      en: "Two marine regiments, a cold-weather amphibious armoured battalion, an artillery battalion and an air-cushion landing craft group, with some 150 amphibious assault vehicles, attached to the Northern Theatre Navy; in winter it adds snow vehicles and ice-capable landing craft."
+    notes:
+      zh: "第 3 陆战师是三个陆战师里最年轻的，2042 年 4 月由山东的一个陆战旅和北部战区海军的岸防部队一部合编而成，师部在山东莱阳，配属北部战区海军。它是唯一专练寒区登陆的陆战部队，每年一二月在辽东湾的冰缘上练气垫艇登陆，也派分队到北维京岛马斯林山的雪谷营区驻训。师里的炮兵营是从岸防部队改编来的，至今还保留着岸防部队的海蓝色臂章。莱阳梨园就在营区边上，春天梨花开时师里组织新兵去帮果农授粉。"
+      en: "The PLA 3rd Marine Division is the youngest of the three, formed in April 2042 from a marine brigade in Shandong and part of the Northern Theatre Navy's coastal defence troops, with its headquarters at Laiyang and attached to the Northern Theatre Navy. It is the only marine formation that specialises in cold-weather landings, practising air-cushion landings on the ice edge of Liaodong Bay every January and February and sending detachments to train at the Snow Valley Garrison at Maslin Mountain on North Viking Island. Its artillery battalion came over from the coastal defence troops and still wears their sea-blue sleeve patch. The Laiyang pear orchards lie beside its barracks, and when the pear trees blossom in spring the division sends its recruits to help the growers pollinate them."
+
+  - id: mil_vmhw2c
+    state: "country:CN"
+    parent: mil_bxqdb4
+    type: air_command
+    names: {zh: "中国人民解放军海军航空兵", en: "PLA Naval Aviation"}
+    aliases: {zh: ["解放军海军航空兵"], en: ["People's Liberation Army Naval Air Force", "PLA Navy Aviation"]}
+    founded: "1952.09"
+    hq: "country:CN"
+    strength: 80000
+    commander:
+      title: {zh: "海军航空兵司令员", en: "Commander of Naval Aviation"}
+      name: {zh: "欧阳启航", en: "Ouyang Qihang"}
+    offices:
+      - title: {zh: "海军航空兵政治委员", en: "Political Commissar of Naval Aviation"}
+        name: {zh: "薛蔓", en: "Xue Man"}
+    motto: {zh: "海天一体，展翅远洋", en: "Sea and sky as one; wings over the far ocean"}
+    equipment:
+      zh: "舰载航空兵、无人航空兵和海军航空大学，舰载战斗机、预警机、反潜直升机和舰载无人机共一千多架；各战区海军的航空兵师和长夏舰队的第二十一舰载机师在训练和装备上也由它统管。"
+      en: "Carrier aviation, unmanned aviation and the Naval Aviation University, with more than a thousand carrier fighters, early-warning aircraft, anti-submarine helicopters and shipborne drones; it also oversees the training and equipment of the theatre navies' air divisions and the Everlong Summer Fleet's 21st Naval Air Division."
+    notes:
+      zh: "海军航空兵 1952 年 9 月成立，2016 年改革后各舰队的航空兵划归战区海军，海军航空兵的机关保留下来，负责全海军航空兵的建设和训练。2040 年代三个常态化航母编队成军后，舰载航空兵成了它最大的一块，它在 2041 年把舰载机、舰载无人机和航空院校重新编成三个部分，由海军航空兵统一领导。它的机关在北京，飞行训练大多在辽东半岛和山东半岛的几个机场进行。海军副司令员[[per_5dv5vp]]是飞歼-15 出身的舰载机飞行员，至今每年还要随舰载航空兵飞一次检查飞行。"
+      en: "Naval Aviation was founded in September 1952. When the fleets' air arms went to the theatre navies in the reform of 2016 its headquarters remained, responsible for building and training aviation across the Navy. Once the three standing carrier groups were formed in the 2040s carrier aviation became its largest part, and in 2041 it regrouped carrier aircraft, shipborne drones and the aviation schools into three bodies under its own command. Its headquarters is in Beijing, and most of its flight training takes place at airfields on the Liaodong and Shandong peninsulas. The Deputy Commander of the Navy, [[per_5dv5vp]], was a J-15 carrier pilot and still flies a check flight with carrier aviation every year."
+
+  - id: mil_jaejf2
+    state: "country:CN"
+    parent: mil_vmhw2c
+    type: air_command
+    names: {zh: "海军舰载航空兵", en: "Naval Carrier Aviation"}
+    aliases: {zh: ["中国人民解放军海军舰载航空兵"], en: ["PLA Navy Carrier Aviation"]}
+    founded: "2012.11"
+    hq: "country:CN"
+    strength: 30000
+    commander:
+      title: {zh: "海军舰载航空兵司令员", en: "Commander of Naval Carrier Aviation"}
+      name: {zh: "秦朗", en: "Qin Lang"}
+    offices:
+      - title: {zh: "海军舰载航空兵政治委员", en: "Political Commissar of Naval Carrier Aviation"}
+        name: {zh: "冉光辉", en: "Ran Guanghui"}
+    motto: {zh: "甲板就是跑道", en: "The deck is our runway"}
+    equipment:
+      zh: "三个舰载机联队，各随一个常态化航母编队出海，装备隐身舰载战斗机、舰载预警机和反潜直升机，另有兴城的舰载机陆基训练场和电磁弹射模拟跑道。"
+      en: "Three carrier air wings, each sailing with one of the standing carrier groups, flying stealth carrier fighters, carrier early-warning aircraft and anti-submarine helicopters, together with the land-based carrier training ground at Xingcheng and its electromagnetic catapult practice runway."
+    notes:
+      zh: "海军舰载航空兵起于 2012 年 11 月歼-15 第一次在辽宁舰上着舰，此后组建的舰载机团和联队在 2041 年统一编为舰载航空兵，由海军航空兵直接领导，作战时随航母编队配属战区海军。它下面有三个舰载机联队，一个航母编队一个联队，联队长都要在航母甲板上着舰五百次以上。新飞行员先在兴城的陆基训练场练够两百次模拟着舰，才能上舰，长夏舰队第二十一舰载机师的飞行员也在那里改装。舰载航空兵里流传一句话：「辽宁舰教会我们降落，福建舰教会我们起飞。」"
+      en: "Naval Carrier Aviation dates from November 2012, when a J-15 first landed on the Liaoning; the carrier regiments and wings formed after that were brought together as Carrier Aviation under Naval Aviation in 2041, sailing with the carrier groups under the theatre navies for operations. It has three carrier air wings, one for each carrier group, and every wing commander must have made more than five hundred deck landings. New pilots must log two hundred practice landings on the land-based training ground at Xingcheng before they go to sea, and the pilots of the Everlong Summer Fleet's 21st Naval Air Division convert there too. A saying goes round carrier aviation: 'The Liaoning taught us to land; the Fujian taught us to take off.'"
+
+  - id: mil_z1e0cc
+    state: "country:CN"
+    parent: mil_vmhw2c
+    type: air_command
+    names: {zh: "海军无人航空兵", en: "Naval Unmanned Aviation"}
+    aliases: {zh: ["中国人民解放军海军无人航空兵"], en: ["PLA Navy Unmanned Aviation"]}
+    founded: "2036.04"
+    hq: "country:CN"
+    strength: 16000
+    commander:
+      title: {zh: "海军无人航空兵司令员", en: "Commander of Naval Unmanned Aviation"}
+      name: {zh: "韦小琳", en: "Wei Xiaolin"}
+    offices:
+      - title: {zh: "海军无人航空兵政治委员", en: "Political Commissar of Naval Unmanned Aviation"}
+        name: {zh: "霍东升", en: "Huo Dongsheng"}
+    motto: {zh: "看不见的翅膀", en: "Wings no one sees"}
+    equipment:
+      zh: "两个远程无人侦察机团、一个舰载无人机团和一个无人机集群试验大队，长航时无人侦察机、舰载无人僚机和反潜无人机约八百架，以及青岛和三亚的地面控制中心。"
+      en: "Two long-range reconnaissance drone regiments, a shipborne drone regiment and a drone-swarm trials group, with some eight hundred long-endurance reconnaissance drones, shipborne loyal-wingman drones and anti-submarine drones, and ground control centres at Qingdao and Sanya."
+    notes:
+      zh: "海军无人航空兵 2036 年 4 月由海军航空兵的几个无人机大队合编而成，2041 年起与舰载航空兵并列。它的远程无人侦察机从青岛和三亚起飞，在西太平洋上空一飞就是三十多个小时，操纵员在地面控制中心里三班倒。舰载无人僚机是它和舰载航空兵合练最多的科目，一架有人战斗机带四架无人僚机的编队 2045 年第一次随航母远海训练。无人航空兵的操纵员里女兵比例在全海军最高，约占三分之一。"
+      en: "Naval Unmanned Aviation was formed in April 2036 from several of Naval Aviation's drone groups, and since 2041 it has stood beside Carrier Aviation as an equal. Its long-range reconnaissance drones take off from Qingdao and Sanya and stay over the western Pacific for thirty hours and more, while their operators work three shifts in the ground control centres. Loyal-wingman drones are what it practises most with Carrier Aviation, and in 2045 a formation of one crewed fighter leading four drone wingmen first sailed on a far-seas carrier deployment. It has the highest share of women of any part of the Navy: about a third of its operators."
+
+  - id: mil_my3ncq
+    state: "country:CN"
+    parent: mil_vmhw2c
+    type: command
+    names: {zh: "海军航空大学", en: "Naval Aviation University"}
+    aliases: {zh: ["中国人民解放军海军航空大学"], en: ["PLA Naval Aviation University"]}
+    founded: "2017.06"
+    hq: "country:CN"
+    strength: 14000
+    commander:
+      title: {zh: "海军航空大学校长", en: "President of the Naval Aviation University"}
+      name: {zh: "司马立群", en: "Sima Liqun"}
+    offices:
+      - title: {zh: "海军航空大学政治委员", en: "Political Commissar of the Naval Aviation University"}
+        name: {zh: "柏松年", en: "Bai Songnian"}
+    motto: {zh: "先学会飞，再学会打", en: "First learn to fly, then learn to fight"}
+    equipment:
+      zh: "烟台本部和葫芦岛、青岛两个校区，四个飞行训练团，初级教练机、高级教练机和舰载机教练机约四百架，以及一座全尺寸的模拟航母甲板。"
+      en: "The main campus at Yantai and two more at Huludao and Qingdao, four flight training regiments with some four hundred primary, advanced and carrier trainers, and a full-size mock carrier deck."
+    notes:
+      zh: "海军航空大学 2017 年 6 月在烟台由原海军航空工程学院和海军飞行学院合并组建，是海军唯一培养飞行员和航空机务人员的院校。2041 年起它归海军航空兵领导，学员从入学到分配舰载机联队，要在这里和兴城的训练场之间往返四年。学校的四个飞行训练团每年带飞学员五百多名，淘汰率在三成左右。葫芦岛校区的模拟航母甲板与福建舰一样大，周末常有学员的家长来参观。"
+      en: "The Naval Aviation University was formed at Yantai in June 2017 by merging the Naval Aeronautical Engineering Institute and the Naval Flying Academy, and is the Navy's only school for pilots and aircraft maintainers. Since 2041 it has come under Naval Aviation, and cadets spend four years going back and forth between it and the Xingcheng training ground before they join a carrier air wing. Its four flight training regiments fly more than five hundred cadets a year and wash out about three in ten. The mock carrier deck at the Huludao campus is as big as the Fujian's, and cadets' parents often come to see it at weekends."
+
+  - id: mil_chwd67
+    state: "country:CN"
+    parent: mil_bxqdb4
+    type: command
+    names: {zh: "中国人民解放军海军潜艇部队", en: "PLA Navy Submarine Force"}
+    aliases: {zh: ["解放军海军潜艇部队"], en: ["People's Liberation Army Navy Submarine Force"]}
+    founded: "1954.06"
+    hq: "country:CN"
+    strength: 60000
+    commander:
+      title: {zh: "海军潜艇部队司令员", en: "Commander of the Submarine Force"}
+      name: {zh: "闻人沧", en: "Wenren Cang"}
+    offices:
+      - title: {zh: "海军潜艇部队政治委员", en: "Political Commissar of the Submarine Force"}
+        name: {zh: "戚国栋", en: "Qi Guodong"}
+    motto: {zh: "深海无声，利剑在鞘", en: "Silent in the deep, the sword in its sheath"}
+    equipment:
+      zh: "战略核潜艇部队、无人潜航器部队和海军潜艇学院；各战区海军的核潜艇和常规潜艇在训练、装备和人员上也由它统管，平时归战区海军作战指挥。"
+      en: "The Strategic Nuclear Submarine Force, the Unmanned Undersea Vehicle Force and the Naval Submarine Academy; it also oversees the training, equipment and crews of the theatre navies' nuclear and conventional submarines, which the theatre navies command in operations."
+    notes:
+      zh: "海军的第一支潜艇部队 1954 年 6 月在青岛组建，此后潜艇兵一直是海军的一个兵种，但没有统一的机关。2039 年海军组建潜艇部队机关，统管全海军潜艇的建设和训练，并直接领导战略核潜艇部队。战区海军的潜艇基地照旧归战区指挥，潜艇部队管的是人、艇和训练大纲：每个艇长都要在潜艇部队的考核中心通过一次七十二小时的不间断模拟战斗巡逻。海军司令员[[per_e7gd2g]]是潜艇兵出身，2034 年率核潜艇编队完成首次北冰洋冰下航行，潜艇部队机关的大厅里挂着那次航行的航迹图。"
+      en: "The Navy's first submarine unit was formed at Qingdao in June 1954, and submarines have been one of the Navy's branches ever since, though for a long time without a headquarters of their own. In 2039 the Navy set up a Submarine Force headquarters to oversee the building and training of all its submarines and to command the Strategic Nuclear Submarine Force directly. The theatre navies' submarine bases still answer to their theatres; the Submarine Force looks after the crews, the boats and the training syllabus, and every commanding officer must pass a seventy-two-hour unbroken simulated combat patrol at its assessment centre. The Commander of the Navy, [[per_e7gd2g]], is a submariner who led the first under-ice voyage to the Arctic Ocean by a nuclear submarine group in 2034, and the track chart of that voyage hangs in the hall of the Submarine Force headquarters."
+
+  - id: mil_ns4v4r
+    state: "country:CN"
+    parent: mil_chwd67
+    type: flotilla
+    names: {zh: "海军战略核潜艇部队", en: "Strategic Nuclear Submarine Force"}
+    aliases: {zh: ["中国人民解放军海军战略核潜艇部队"], en: ["PLA Navy Strategic Nuclear Submarine Force"]}
+    founded: "1988.09"
+    hq: "country:CN"
+    strength: 22000
+    commander:
+      title: {zh: "海军战略核潜艇部队司令员", en: "Commander of the Strategic Nuclear Submarine Force"}
+      name: {zh: "岳海潮", en: "Yue Haichao"}
+    offices:
+      - title: {zh: "海军战略核潜艇部队政治委员", en: "Political Commissar of the Strategic Nuclear Submarine Force"}
+        name: {zh: "鄂文涛", en: "E Wentao"}
+    motto: {zh: "一刻不离水", en: "Never a moment out of the water"}
+    equipment:
+      zh: "两个战略核潜艇支队，弹道导弹核潜艇十余艘，每艇配蓝、金两套艇员，以及海南和辽东的两个专用码头和导弹技术勤务大队。"
+      en: "Two strategic submarine flotillas with a dozen and more ballistic-missile submarines, each with a Blue and a Gold crew, two dedicated quays on Hainan and in Liaodong, and a missile technical service group."
+    notes:
+      zh: "海军战略核潜艇部队从 1988 年 9 月第一次潜射弹道导弹试验成功的那支部队发展而来，2039 年潜艇部队机关成立后由它直接领导，作战上听中央军委指挥，不归任何一个战区。它的弹道导弹核潜艇每艇配两套艇员，一套出海时另一套在岸上训练休整，保证任何时候都有一艘在海上值班。艇员出海前要交出手机，巡逻期间与家人只能通过每周一次、每人四十个字的「家书电报」联系。部队的保密要求高，官兵的名字连在海军内部的报纸上也很少出现。"
+      en: "The Strategic Nuclear Submarine Force grew from the unit that made China's first successful submarine-launched ballistic missile test in September 1988. Since the Submarine Force headquarters was set up in 2039 it has commanded it directly, and for operations it answers to the Central Military Commission rather than any theatre. Each of its ballistic-missile submarines has two crews, one at sea while the other trains and rests ashore, so that one boat is always on patrol. Crews hand in their phones before sailing and on patrol can reach their families only by a weekly 'letter telegram' of forty characters each. Its secrecy is strict, and its people's names seldom appear even in the Navy's own papers."
+
+  - id: mil_bdr98b
+    state: "country:CN"
+    parent: mil_chwd67
+    type: command
+    names: {zh: "海军潜艇学院", en: "Naval Submarine Academy"}
+    aliases: {zh: ["中国人民解放军海军潜艇学院"], en: ["PLA Naval Submarine Academy"]}
+    founded: "1955.09"
+    hq: "country:CN"
+    strength: 9000
+    commander:
+      title: {zh: "海军潜艇学院院长", en: "Commandant of the Naval Submarine Academy"}
+      name: {zh: "温晓岚", en: "Wen Xiaolan"}
+    offices:
+      - title: {zh: "海军潜艇学院政治委员", en: "Political Commissar of the Naval Submarine Academy"}
+        name: {zh: "管永福", en: "Guan Yongfu"}
+    motto: {zh: "先学会安静", en: "First learn to be quiet"}
+    equipment:
+      zh: "青岛的本部、一个训练潜艇大队（两艘退役改装的常规潜艇和一艘训练用核潜艇模拟舱）、深潜救生训练塔和水下声学实验室。"
+      en: "The main campus at Qingdao, a training submarine group (two converted retired conventional submarines and a nuclear submarine simulator hall), a deep escape training tower and an underwater acoustics laboratory."
+    notes:
+      zh: "海军潜艇学院在青岛，是全海军唯一的潜艇指挥院校，艇长、副艇长和潜艇部门长几乎都在这里学过。2039 年潜艇部队机关成立后学院划归它领导，教学大纲和艇长考核从此连在一起。学院的深潜救生训练塔高三十多米，每个学员毕业前都要从塔底穿着救生服上浮一次。现任海军司令员[[per_e7gd2g]]和长夏舰队司令员[[per_rdvrfg]]都是学院指挥专业的毕业生，长夏舰队政治委员[[per_28x01e]]在 2036 到 2044 年当过学院的政治委员。"
+      en: "The Naval Submarine Academy at Qingdao is the Navy's only school of submarine command, and almost every commanding officer, executive officer and department head of a submarine has studied there. When the Submarine Force headquarters was set up in 2039 the academy came under it, and its syllabus and the commanding officers' assessment have been tied together ever since. Its deep escape training tower is more than thirty metres high, and every cadet must make one free ascent in an escape suit from the bottom before graduating. The present Commander of the Navy, [[per_e7gd2g]], and the Commander of the Everlong Summer Fleet, [[per_rdvrfg]], are both graduates of its command course, and the fleet's Political Commissar, [[per_28x01e]], was the academy's political commissar from 2036 to 2044."
+
+  - id: mil_h2m6qj
+    state: "country:CN"
+    parent: mil_chwd67
+    type: flotilla
+    names: {zh: "海军无人潜航器部队", en: "Naval Unmanned Undersea Vehicle Force"}
+    aliases: {zh: ["中国人民解放军海军无人潜航器部队"], en: ["PLA Navy Unmanned Undersea Vehicle Force"]}
+    founded: "2037.10"
+    hq: "country:CN"
+    strength: 13000
+    commander:
+      title: {zh: "海军无人潜航器部队司令员", en: "Commander of the Unmanned Undersea Vehicle Force"}
+      name: {zh: "甘霖", en: "Gan Lin"}
+    offices:
+      - title: {zh: "海军无人潜航器部队政治委员", en: "Political Commissar of the Unmanned Undersea Vehicle Force"}
+        name: {zh: "储佳音", en: "Chu Jiayin"}
+    motto: {zh: "比鱼还安静", en: "Quieter than the fish"}
+    equipment:
+      zh: "三个无人潜航器大队，大型长航时无人潜航器和布放型海底传感器约三百具，两艘母船，以及三亚的潜航器维修厂和数据处理中心。"
+      en: "Three unmanned undersea vehicle groups with some three hundred large long-endurance undersea vehicles and deployable seabed sensors, two mother ships, and a vehicle repair works and data processing centre at Sanya."
+    notes:
+      zh: "海军无人潜航器部队 2037 年 10 月在三亚组建，2039 年划入潜艇部队。它的大型无人潜航器能在水下连续工作两个多月，平时在南海和西太平洋布放、回收海底传感器，绘制海底地形和水文图。部队里的技术军官多是海军工程大学和哈尔滨工程大学的毕业生，平均年龄不到三十岁。2046 年它的一具潜航器在南海失联四十天后被渔民捞起送回，部队给那条渔船的船长发了一面锦旗。"
+      en: "The Unmanned Undersea Vehicle Force was formed at Sanya in October 2037 and placed under the Submarine Force in 2039. Its large vehicles can work submerged for more than two months, and in peacetime they lay and recover seabed sensors and map the bottom and the water of the South China Sea and the western Pacific. Most of its technical officers are graduates of the Naval University of Engineering and Harbin Engineering University, and their average age is under thirty. In 2046 one of its vehicles, lost in the South China Sea for forty days, was hauled up by fishermen and handed back, and the force presented the boat's skipper with a silk banner."
+
+  - id: mil_w82rqe
+    state: "country:CN"
+    parent: mil_geatze
+    type: gendarmerie
+    names: {zh: "武警第一机动总队华北机动群", en: "North China Mobile Group"}
+    aliases: {zh: ["华北机动群", "第一机动总队华北机动群"], en: ["PAP North China Mobile Group"]}
+    founded: "2034.06"
+    hq: "country:CN"
+    strength: 16000
+    commander:
+      title: {zh: "华北机动群指挥长", en: "Commander of the North China Mobile Group"}
+      name: {zh: "阎振北", en: "Yan Zhenbei"}
+    offices:
+      - title: {zh: "华北机动群政治委员", en: "Political Commissar of the North China Mobile Group"}
+        name: {zh: "苗守义", en: "Miao Shouyi"}
+    motto: {zh: "京畿有事，一夜即至", en: "Trouble near the capital: there by morning"}
+    equipment:
+      zh: "机动第一、第二支队和特战第一支队，以及一个通信大队和一个装甲运输大队，轻型装甲车约四百辆，配属总队直升机支队的一个中队。"
+      en: "The 1st and 2nd Mobile Detachments and the 1st Special Operations Detachment, with a signals group and an armoured transport group, some four hundred light armoured vehicles and a squadron of the corps' helicopter detachment."
+    notes:
+      zh: "华北机动群 2034 年 6 月组建，第一机动总队把驻河北、天津和山西的支队按方向编成三个机动群，华北机动群是其中最大的一个，指挥所设在石家庄总队机关的院里。它负责京津冀和山西方向的反恐处突、重大活动安保和抢险救灾，2033 年海河洪水后的教训是它组建的直接原因：那一年十几个支队各自上堤，指挥层级太多。群里的三个支队都能在接到命令后六小时内到达北京任何一个地方。指挥所大门边立着一块从海河大堤上运来的石头，上面刻着 2033 年抗洪牺牲的四名战士的名字。"
+      en: "The North China Mobile Group was formed in June 2034, when the First Mobile Corps grouped its detachments in Hebei, Tianjin and Shanxi into three mobile groups by direction; it is the largest of the three, and its command post stands in the corps headquarters compound at Shijiazhuang. It handles counter-terrorism, emergencies, security for major events and disaster relief in the Beijing–Tianjin–Hebei region and Shanxi, and the Hai River flood of 2033 was the direct reason for it: that year a dozen detachments went onto the dykes each on its own, through too many layers of command. Each of its three detachments can reach anywhere in Beijing within six hours of an order. A stone brought from the Hai River dyke stands by the gate of its command post, carved with the names of four soldiers who died in the 2033 flood."
+
+  - id: mil_racjkm
+    state: "country:CN"
+    parent: mil_w82rqe
+    type: battalion
+    names: {zh: "武警第一机动总队机动第一支队", en: "PAP 1st Mobile Detachment"}
+    aliases: {zh: ["机动第一支队", "第一机动总队机动第一支队"], en: ["1st Mobile Detachment of the PAP First Mobile Corps"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 4300
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "柴志刚", en: "Chai Zhigang"}
+    offices:
+      - title: {zh: "机动第一支队政治委员", en: "Political Commissar of the 1st Mobile Detachment"}
+        name: {zh: "贺文斌", en: "He Wenbin"}
+    motto: {zh: "第一个到，最后一个走", en: "First to arrive, last to leave"}
+    equipment:
+      zh: "四个机动大队、一个装甲车大队和一个工兵中队，轻型装甲车约一百二十辆、冲锋舟六十艘和一个应急发电车队。"
+      en: "Four mobile battalions, an armoured vehicle battalion and an engineer company, with some 120 light armoured vehicles, sixty assault boats and an emergency generator convoy."
+    notes:
+      zh: "机动第一支队驻石家庄西郊，2018 年 1 月以原武警第 38 师的一个团为基础组建，是第一机动总队序列里的第一个支队。它离总队机关最近，总队每有新装备、新战法，都先在这个支队试。2033 年海河洪水时支队在献县的大堤上守了二十六天，四名战士在那里牺牲，支队因此荣获集体一等功。支队营区里的冲锋舟每年开春都要拉到岗南水库下水检修一次。"
+      en: "The 1st Mobile Detachment is based in the western outskirts of Shijiazhuang. It was formed in January 2018 from a regiment of the old 38th Division of the Armed Police and is the first detachment in the First Mobile Corps' order of battle. Being closest to corps headquarters, it is where the corps tries out every new piece of equipment and every new drill first. In the Hai River flood of 2033 it held the dyke at Xian County for twenty-six days, four of its soldiers died there, and the detachment was awarded a collective First-Class Merit. Every spring its assault boats are hauled to the Gangnan reservoir to be launched and overhauled."
+
+  - id: mil_dbrx0g
+    state: "country:CN"
+    parent: mil_w82rqe
+    type: battalion
+    names: {zh: "武警第一机动总队机动第二支队", en: "PAP 2nd Mobile Detachment"}
+    aliases: {zh: ["机动第二支队", "第一机动总队机动第二支队"], en: ["2nd Mobile Detachment of the PAP First Mobile Corps"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 4200
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "晏楠", en: "Yan Nan"}
+    offices:
+      - title: {zh: "机动第二支队政治委员", en: "Political Commissar of the 2nd Mobile Detachment"}
+        name: {zh: "尚雅琴", en: "Shang Yaqin"}
+    motto: {zh: "守得住，也追得上", en: "We can hold, and we can chase"}
+    equipment:
+      zh: "四个机动大队和一个警犬中队，轻型装甲车约一百辆、反无人机车十二辆，以及一个专为大型活动安保配置的指挥通信车队。"
+      en: "Four mobile battalions and a police dog company, with some hundred light armoured vehicles, twelve counter-drone vehicles and a command and signals convoy fitted out for security at major events."
+    notes:
+      zh: "机动第二支队驻保定，2018 年 1 月组建，现任第一机动总队政治委员[[per_en32qz]]是它的第一任政委，2018 到 2024 年都在这里。支队的专长是大型活动安保，北京每次有重大会议和纪念活动，它都要抽两个大队进京执勤，反无人机车就是为此配的。支队的警犬中队有一百多条犬，2040 年代在北京地铁的安检中用得最多。保定的驴肉火烧店老板们都认得支队的车，执勤回来的晚上常有人给营区门口送一筐火烧。"
+      en: "The 2nd Mobile Detachment is based at Baoding and was formed in January 2018; the present Political Commissar of the First Mobile Corps, [[per_en32qz]], was its first commissar and stayed from 2018 to 2024. Its speciality is security at major events: whenever Beijing hosts a major conference or commemoration it sends two battalions into the city, and its counter-drone vehicles were bought for that. Its police dog company has more than a hundred dogs, used most in the 2040s for security checks on the Beijing metro. The owners of Baoding's donkey-burger shops know its vehicles by sight, and on the night the troops come back from duty someone often leaves a basket of burgers at the gate."
+
+  - id: mil_f92hyq
+    state: "country:CN"
+    parent: mil_w82rqe
+    type: special
+    names: {zh: "武警第一机动总队特战第一支队", en: "PAP 1st Special Operations Detachment"}
+    aliases: {zh: ["特战第一支队", "第一机动总队特战第一支队"], en: ["1st Special Operations Detachment of the PAP First Mobile Corps"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 3900
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "狄铁山", en: "Di Tieshan"}
+    offices:
+      - title: {zh: "特战第一支队政治委员", en: "Political Commissar of the 1st Special Operations Detachment"}
+        name: {zh: "伏思远", en: "Fu Siyuan"}
+    motto: {zh: "一枪定局", en: "One shot settles it"}
+    titles:
+      - {zh: "「太行鹰」（突击队的称号）", en: "'Taihang Eagles' (its assault teams' name)"}
+    equipment:
+      zh: "三个反恐突击大队、一个狙击大队、一个爆炸物处置中队和一个攀登中队，防弹突击车、小型无人机和水下突击装备，以及易县山里的城市反恐训练村。"
+      en: "Three counter-terrorist assault battalions, a sniper battalion, an explosive ordnance disposal company and a climbing company, with armoured assault vehicles, small drones and underwater assault gear, and the urban counter-terrorism training village in the hills of Yi County."
+    notes:
+      zh: "特战第一支队是第一机动总队的两个特战支队之一，2018 年 1 月组建，驻河北易县的太行山脚下，突击队被叫作「太行鹰」。现任总队司令员[[per_ss7pwc]]在这里从排长做到支队长，2025 到 2030 年当支队长时带队两次在国际特种兵比武中夺冠；总队参谋长[[per_kt41vs]]是在他手下当突击队长起步的。支队在易县山里建了一个有楼房、地铁站和长途汽车站的城市反恐训练村，每年各省总队的特战分队都轮流来这里训练。支队的狙击手每年冬天要在零下二十度的山顶上潜伏七十二小时。"
+      en: "The 1st Special Operations Detachment is one of the First Mobile Corps' two special operations detachments, formed in January 2018 and based at the foot of the Taihang mountains in Yi County, Hebei; its assault teams are called the Taihang Eagles. The present Commander of the corps, [[per_ss7pwc]], rose here from platoon leader to detachment commander, and as its commander from 2025 to 2030 he twice led its team to victory in international special forces contests; the corps' Chief of Staff, [[per_kt41vs]], began as an assault team leader under him. The detachment has built an urban counter-terrorism training village in the Yi County hills, with blocks of flats, a metro station and a coach station, where the special teams of the provincial corps come in turn to train. Its snipers spend seventy-two hours lying up on a hilltop at twenty below zero every winter."
+
+  - id: mil_9fxwxm
+    state: "country:CN"
+    parent: mil_geatze
+    type: gendarmerie
+    names: {zh: "武警第一机动总队东北机动群", en: "North-East Mobile Group"}
+    aliases: {zh: ["东北机动群", "第一机动总队东北机动群"], en: ["PAP North-East Mobile Group"]}
+    founded: "2034.06"
+    hq: "country:CN"
+    strength: 15000
+    commander:
+      title: {zh: "东北机动群指挥长", en: "Commander of the North-East Mobile Group"}
+      name: {zh: "金海燕", en: "Jin Haiyan"}
+    offices:
+      - title: {zh: "东北机动群政治委员", en: "Political Commissar of the North-East Mobile Group"}
+        name: {zh: "关德胜", en: "Guan Desheng"}
+    motto: {zh: "冰天雪地，召之即来", en: "Ice and snow; here when called"}
+    equipment:
+      zh: "机动第五、第六支队和特战第二支队，以及一个寒区保障大队，轻型装甲车约三百五十辆、履带式雪地车一百多辆和一个森林灭火中队。"
+      en: "The 5th and 6th Mobile Detachments and the 2nd Special Operations Detachment, with a cold-weather support group, some 350 light armoured vehicles, more than a hundred tracked snow vehicles and a forest firefighting company."
+    notes:
+      zh: "东北机动群 2034 年 6 月组建，指挥所在沈阳，统辖驻辽宁、吉林和黑龙江的机动支队，负责东北三省的反恐处突和抢险救灾。东北的冬天长，群里每个支队都有一个能在零下三十度展开的寒区分队，雪地车和野战暖棚是它的看家装备。2040 年代大兴安岭和小兴安岭的森林大火，群里年年都要派兵上山，森林灭火中队就是这样组建起来的。群里的朝鲜族和满族官兵不少，每年春节联欢会上都有朝鲜族的长鼓舞。"
+      en: "The North-East Mobile Group was formed in June 2034 with its command post at Shenyang, taking command of the mobile detachments in Liaoning, Jilin and Heilongjiang and handling counter-terrorism, emergencies and disaster relief across the three north-eastern provinces. Winters in the north-east are long, every detachment in the group has a cold-weather element that can deploy at thirty below, and snow vehicles and heated field tents are its stock-in-trade. In the 2040s it sent troops up the mountains against the forest fires of the Greater and Lesser Khingan ranges every year, which is how its forest firefighting company came about. It has many Korean and Manchu soldiers, and its Spring Festival party always has a Korean long-drum dance."
+
+  - id: mil_xk7dsw
+    state: "country:CN"
+    parent: mil_9fxwxm
+    type: battalion
+    names: {zh: "武警第一机动总队机动第五支队", en: "PAP 5th Mobile Detachment"}
+    aliases: {zh: ["机动第五支队", "第一机动总队机动第五支队"], en: ["5th Mobile Detachment of the PAP First Mobile Corps"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 4100
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "佟立冬", en: "Tong Lidong"}
+    offices:
+      - title: {zh: "机动第五支队政治委员", en: "Political Commissar of the 5th Mobile Detachment"}
+        name: {zh: "华子健", en: "Hua Zijian"}
+    motto: {zh: "铁西出来的兵", en: "Soldiers out of Tiexi"}
+    equipment:
+      zh: "四个机动大队和一个装甲车大队，轻型装甲车约一百一十辆、履带式雪地车四十辆，以及一个化学危险品处置中队。"
+      en: "Four mobile battalions and an armoured vehicle battalion, with some 110 light armoured vehicles, forty tracked snow vehicles and a hazardous chemicals company."
+    notes:
+      zh: "机动第五支队驻沈阳铁西区的一座老工厂改建的营区，厂房的锯齿形屋顶至今没拆，车库就设在原来的铸造车间里。它是东北机动群的主力，2018 年组建时从辽宁的老部队抽调骨干，官兵里辽宁人最多。支队的化学危险品处置中队是因为东北老工业区的化工厂多而专门组建的，2039 年营口一家化工厂爆炸，它是第一支冲进厂区的部队。每年冬天支队都在浑河的冰面上练冰上救援。"
+      en: "The 5th Mobile Detachment is quartered in an old factory converted into barracks in Shenyang's Tiexi District; the saw-tooth roofs of the workshops have never been taken down, and its garage is the old foundry. It is the mainstay of the North-East Mobile Group, formed in 2018 with experienced hands drawn from old units in Liaoning, and more of its soldiers come from Liaoning than anywhere else. Its hazardous chemicals company was set up because the old industrial belt of the north-east is full of chemical plants, and when a chemical plant at Yingkou exploded in 2039 it was the first unit into the works. Every winter it practises ice rescue on the frozen Hun River."
+
+  - id: mil_fr4z81
+    state: "country:CN"
+    parent: mil_9fxwxm
+    type: battalion
+    names: {zh: "武警第一机动总队机动第六支队", en: "PAP 6th Mobile Detachment"}
+    aliases: {zh: ["机动第六支队", "第一机动总队机动第六支队"], en: ["6th Mobile Detachment of the PAP First Mobile Corps"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 3900
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "车承浩", en: "Che Chenghao"}
+    offices:
+      - title: {zh: "机动第六支队政治委员", en: "Political Commissar of the 6th Mobile Detachment"}
+        name: {zh: "隋春雷", en: "Sui Chunlei"}
+    motto: {zh: "越冷越精神", en: "The colder, the sharper"}
+    equipment:
+      zh: "三个机动大队和一个森林灭火中队，轻型装甲车约九十辆、履带式雪地车五十辆、森林消防车和两架租用的灭火直升机。"
+      en: "Three mobile battalions and a forest firefighting company, with some ninety light armoured vehicles, fifty tracked snow vehicles, forest fire engines and two leased firefighting helicopters."
+    notes:
+      zh: "机动第六支队驻哈尔滨，是第一机动总队最北面的支队，冬天营区外的气温常在零下三十度以下。东北机动群的森林灭火中队就编在这个支队，每年春秋两季防火期它都要分兵进驻大兴安岭的林场。2042 年漠河森林大火时支队在山上连续扑火十九天，被集体记一等功。支队每年冬天帮哈尔滨冰雪大世界维持秩序，新兵把这叫作「上冰」。"
+      en: "The 6th Mobile Detachment is based at Harbin and is the First Mobile Corps' northernmost; in winter the temperature outside its barracks is often below thirty degrees of frost. The North-East Mobile Group's forest firefighting company belongs to it, and in the spring and autumn fire seasons it sends troops to stations in the forestry farms of the Greater Khingan range. In the Mohe forest fire of 2042 it fought the fire on the mountain for nineteen days without a break and was given a collective First-Class Merit. Every winter it helps keep order at Harbin's Ice and Snow World, which the recruits call 'going on the ice'."
+
+  - id: mil_ptadc6
+    state: "country:CN"
+    parent: mil_9fxwxm
+    type: special
+    names: {zh: "武警第一机动总队特战第二支队", en: "PAP 2nd Special Operations Detachment"}
+    aliases: {zh: ["特战第二支队", "第一机动总队特战第二支队"], en: ["2nd Special Operations Detachment of the PAP First Mobile Corps"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 3600
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "宫晓雪", en: "Gong Xiaoxue"}
+    offices:
+      - title: {zh: "特战第二支队政治委员", en: "Political Commissar of the 2nd Special Operations Detachment"}
+        name: {zh: "那顺", en: "Nashun"}
+    motto: {zh: "雪地里看不见我们", en: "In the snow you won't see us"}
+    titles:
+      - {zh: "「雪原狼」（突击队的称号）", en: "'Snowfield Wolves' (its assault teams' name)"}
+    equipment:
+      zh: "三个反恐突击大队、一个狙击大队和一个滑雪突击中队，雪地伪装装备、防弹突击车和小型无人机，以及长白山脚下的冬季训练营地。"
+      en: "Three counter-terrorist assault battalions, a sniper battalion and a ski assault company, with snow camouflage, armoured assault vehicles and small drones, and a winter training camp at the foot of the Changbai mountains."
+    notes:
+      zh: "特战第二支队驻长春，是第一机动总队的另一个特战支队，突击队叫「雪原狼」，以寒区反恐和山地追捕见长。支队的滑雪突击中队每年一月在长白山的林海里练一个月雪地追踪，队员要能背着二十公斤装备滑雪四十公里。现任总队参谋长[[per_kt41vs]]在 2037 到 2042 年当过支队长，她当支队长时支队第一次有了女子突击队。2033 年解救被劫持的长途客车乘客的突击行动里，有一半队员后来调到了这个支队当骨干。"
+      en: "The 2nd Special Operations Detachment is based at Changchun and is the First Mobile Corps' other special operations detachment; its assault teams, the Snowfield Wolves, specialise in cold-weather counter-terrorism and manhunts in the mountains. Its ski assault company spends a month every January tracking through the forests of the Changbai mountains, and its men must be able to ski forty kilometres carrying twenty kilograms. The present Chief of Staff of the corps, [[per_kt41vs]], commanded it from 2037 to 2042, and under her it had its first women's assault team. Half the men of the assault that freed the passengers of a hijacked coach in 2033 later came to this detachment as its seasoned core."
+
+  - id: mil_9dbptf
+    state: "country:CN"
+    parent: mil_geatze
+    type: gendarmerie
+    names: {zh: "武警第一机动总队西北机动群", en: "North-West Mobile Group"}
+    aliases: {zh: ["西北机动群", "第一机动总队西北机动群"], en: ["PAP North-West Mobile Group"]}
+    founded: "2034.06"
+    hq: "country:CN"
+    strength: 15500
+    commander:
+      title: {zh: "西北机动群指挥长", en: "Commander of the North-West Mobile Group"}
+      name: {zh: "马福军", en: "Ma Fujun"}
+    offices:
+      - title: {zh: "西北机动群政治委员", en: "Political Commissar of the North-West Mobile Group"}
+        name: {zh: "冯雪梅", en: "Feng Xuemei"}
+    motto: {zh: "戈壁万里，一车即达", en: "Ten thousand li of Gobi, one drive away"}
+    equipment:
+      zh: "机动第九、第十、第十一支队，以及一个长途机动运输大队和一个野战医疗所，轻型装甲车约三百八十辆、重型运输车两百多辆。"
+      en: "The 9th, 10th and 11th Mobile Detachments, with a long-range transport group and a field hospital, some 380 light armoured vehicles and more than two hundred heavy transport lorries."
+    notes:
+      zh: "西北机动群 2034 年 6 月组建，指挥所在兰州，统辖驻甘肃、宁夏和内蒙古的机动支队，负责西北方向的反恐处突、抢险救灾，必要时增援新疆和西藏的武警总队。西北的路长，群里最看重长途机动，每年秋天全群拉一次三千公里的戈壁拉练。群里的回族、蒙古族和撒拉族官兵多，炊事班有专门的清真灶。它的野战医疗所在 2040 年代西北几次地震中都是第一批进入震区的医疗队。"
+      en: "The North-West Mobile Group was formed in June 2034 with its command post at Lanzhou, commanding the mobile detachments in Gansu, Ningxia and Inner Mongolia; it handles counter-terrorism, emergencies and disaster relief in the north-west and, when needed, reinforces the Armed Police corps of Xinjiang and Tibet. Distances in the north-west are long and the group values long-range movement above all, driving a three-thousand-kilometre exercise across the Gobi every autumn. It has many Hui, Mongol and Salar soldiers, and its cookhouses keep separate halal kitchens. Its field hospital was among the first medical teams into the stricken areas in each of the north-west's earthquakes of the 2040s."
+
+  - id: mil_3jn4yg
+    state: "country:CN"
+    parent: mil_9dbptf
+    type: battalion
+    names: {zh: "武警第一机动总队机动第九支队", en: "PAP 9th Mobile Detachment"}
+    aliases: {zh: ["机动第九支队", "第一机动总队机动第九支队"], en: ["9th Mobile Detachment of the PAP First Mobile Corps"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 4200
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "党振宇", en: "Dang Zhenyu"}
+    offices:
+      - title: {zh: "机动第九支队政治委员", en: "Political Commissar of the 9th Mobile Detachment"}
+        name: {zh: "撒海龙", en: "Sa Hailong"}
+    motto: {zh: "黄河边上站得稳", en: "We stand firm by the Yellow River"}
+    equipment:
+      zh: "四个机动大队和一个山地救援中队，轻型装甲车约一百一十辆、越野救援车三十辆和一个冲锋舟分队。"
+      en: "Four mobile battalions and a mountain rescue company, with some 110 light armoured vehicles, thirty off-road rescue vehicles and an assault boat section."
+    notes:
+      zh: "机动第九支队驻兰州黄河北岸，是西北机动群的主力，2018 年组建时接收了原武警第 21 师在甘肃的一个团。支队的山地救援中队专练黄土高原和祁连山区的滑坡、泥石流救援，2045 年甘南地震时它在震后九小时到达灾区。黄河兰州段每年开春凌汛，支队要派冲锋舟分队在河上巡查冰坝。支队食堂的牛肉面是全群出了名的，据说是请兰州一家老面馆的师傅教的。"
+      en: "The 9th Mobile Detachment is based on the north bank of the Yellow River at Lanzhou and is the mainstay of the North-West Mobile Group; when it was formed in 2018 it took over a regiment in Gansu from the old 21st Division of the Armed Police. Its mountain rescue company trains for landslides and mudflows on the loess plateau and in the Qilian mountains, and in the Gannan earthquake of 2045 it reached the stricken area nine hours after the shock. When the Yellow River's ice breaks up at Lanzhou every spring it sends its assault boats onto the river to watch the ice dams. Its canteen's beef noodles are famous throughout the group, taught, they say, by the cook of an old Lanzhou noodle shop."
+
+  - id: mil_dbv329
+    state: "country:CN"
+    parent: mil_9dbptf
+    type: battalion
+    names: {zh: "武警第一机动总队机动第十支队", en: "PAP 10th Mobile Detachment"}
+    aliases: {zh: ["机动第十支队", "第一机动总队机动第十支队"], en: ["10th Mobile Detachment of the PAP First Mobile Corps"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 4100
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "牛晋川", en: "Niu Jinchuan"}
+    offices:
+      - title: {zh: "机动第十支队政治委员", en: "Political Commissar of the 10th Mobile Detachment"}
+        name: {zh: "雷婷", en: "Lei Ting"}
+    motto: {zh: "沙漠里也有路", en: "There are roads in the desert too"}
+    equipment:
+      zh: "四个机动大队，轻型装甲车约一百辆、沙漠越野车四十辆和一个防沙暴通信分队。"
+      en: "Four mobile battalions, with some hundred light armoured vehicles, forty desert off-road vehicles and a sandstorm-proofed signals section."
+    notes:
+      zh: "机动第十支队驻宁夏银川，营区在贺兰山东麓，西面就是腾格里沙漠的边缘。它是西北机动群的沙漠机动部队，每年在腾格里沙漠里练一次全支队的沙漠行军，车辆的空气滤清器一天换三次。宁东能源基地的煤化工厂和输电线路是它的重点保卫目标，支队在那里常年驻一个中队。银川的枸杞园主每年秋天请战士们帮忙采摘，支队把这当作新兵的劳动课。"
+      en: "The 10th Mobile Detachment is based at Yinchuan in Ningxia, its barracks on the eastern foot of the Helan mountains with the edge of the Tengger Desert to the west. It is the North-West Mobile Group's desert unit, making a desert march of the whole detachment through the Tengger every year and changing its vehicles' air filters three times a day. The coal-chemical plants and power lines of the Ningdong energy base are its chief charges, and it keeps a company there all year. Yinchuan's wolfberry growers ask the soldiers to help with the picking every autumn, and the detachment counts it as the recruits' labour lesson."
+
+  - id: mil_jkxc6x
+    state: "country:CN"
+    parent: mil_9dbptf
+    type: battalion
+    names: {zh: "武警第一机动总队机动第十一支队", en: "PAP 11th Mobile Detachment"}
+    aliases: {zh: ["机动第十一支队", "第一机动总队机动第十一支队"], en: ["11th Mobile Detachment of the PAP First Mobile Corps"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 3900
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "额尔敦", en: "Erdun"}
+    offices:
+      - title: {zh: "机动第十一支队政治委员", en: "Political Commissar of the 11th Mobile Detachment"}
+        name: {zh: "郜建军", en: "Gao Jianjun"}
+    motto: {zh: "草原上跑得最快", en: "Fastest on the grassland"}
+    equipment:
+      zh: "三个机动大队和一个骑乘巡逻中队，轻型装甲车约九十辆、草原越野摩托车一百辆和军马六十匹。"
+      en: "Three mobile battalions and a mounted patrol company, with some ninety light armoured vehicles, a hundred grassland motorcycles and sixty horses."
+    notes:
+      zh: "机动第十一支队驻内蒙古呼和浩特，负责内蒙古中西部的反恐处突和抢险救灾，草原上的白灾和黑灾都由它去救。支队保留着第一机动总队唯一的骑乘巡逻中队，六十匹军马是从锡林郭勒的牧场挑来的，大雪封路时马比车更能进牧区。2043 年乌兰察布的暴雪里，骑乘中队在牧区走了十二天，给被困的牧民送去了药和饲草。支队每年那达慕都派骑手参加赛马。"
+      en: "The 11th Mobile Detachment is based at Hohhot in Inner Mongolia and handles counter-terrorism, emergencies and disaster relief in central and western Inner Mongolia, going out to both the white disasters of heavy snow and the black disasters of drought on the grassland. It keeps the First Mobile Corps' only mounted patrol company, whose sixty horses were chosen from the pastures of Xilingol, and when snow closes the roads horses get into the herding country where vehicles cannot. In the Ulanqab blizzard of 2043 the mounted company travelled the herding country for twelve days carrying medicine and fodder to snowbound herders. Every year it sends riders to the horse races at the Naadam fair."
+
+  - id: mil_b5s2az
+    state: "country:CN"
+    parent: mil_fcm5zm
+    type: brigade
+    names: {zh: "陆军第 80 集团军合成第 138 旅", en: "138th Combined-Arms Brigade, 80th Group Army"}
+    aliases: {zh: ["第 80 集团军合成第 138 旅", "合成第 138 旅", "第 138 合成旅"], en: ["PLA 138th Combined-Arms Brigade", "138th Combined Arms Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 6200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "邢国梁", en: "Xing Guoliang"}
+    offices:
+      - title: {zh: "合成第 138 旅政治委员", en: "Political Commissar of the 138th Combined-Arms Brigade"}
+        name: {zh: "孙晓楠", en: "Sun Xiaonan"}
+    motto: {zh: "夜里走得最远", en: "We go farthest by night"}
+    titles:
+      - {zh: "「夜老虎旅」（军中的叫法）", en: "'Night Tiger Brigade' (as the army calls it)"}
+    equipment:
+      zh: "四个重型合成营、一个炮兵营、一个防空营、一个无人机营、一个侦察营和一个支援保障营，主战坦克约一百二十辆、步兵战车约一百五十辆；2041 年起按加强重型合成旅编制。"
+      en: "Four heavy combined-arms battalions and an artillery, an air-defence, a drone, a reconnaissance and a support battalion, with some 120 main battle tanks and 150 infantry fighting vehicles; organised since 2041 as a reinforced heavy combined-arms brigade."
+    notes:
+      zh: "合成第 138 旅 2017 年 4 月由原第 26 集团军的一个装甲旅改编，驻山东，是第 80 集团军的头号重型旅。2041 年陆军把北方的几个重型合成旅改为加强编制，把原来归集团军的炮兵、防空和无人机营各拨一个给旅，旅的员额从五千多人增到六千出头。现任军长[[per_p8a1ma]]在这个旅从坦克排长干到旅长，2030 年代两次在全军对抗演习里带它打赢蓝军，夜间长途奔袭的打法让它得了「夜老虎旅」的名字；军政治委员[[per_s81gcc]]也是在这里当的指导员和旅政委。旅史馆里挂着一张 2031 年那次夜袭的路线图，四百公里，一夜走完。"
+      en: "The 138th Combined Arms Brigade was formed in April 2017 from an armoured brigade of the old 26th Group Army; it is based in Shandong and is the 80th Group Army's leading heavy brigade. In 2041 the Ground Force reinforced several heavy brigades in the north, giving each an artillery, an air-defence and a drone battalion that had belonged to the group army, and the brigade grew from some five thousand to just over six thousand. The present army commander, [[per_p8a1ma]], rose here from tank platoon leader to brigade commander and twice led it to victory over the opposing force in army-wide exercises in the 2030s; its long night marches earned it the name Night Tiger Brigade, and the army's Political Commissar, [[per_s81gcc]], served here as political instructor and brigade commissar. The brigade history hall keeps a map of the night raid of 2031: four hundred kilometres in one night."
+
+  - id: mil_zrrjym
+    state: "country:CN"
+    parent: mil_fcm5zm
+    type: brigade
+    names: {zh: "陆军第 80 集团军合成第 199 旅", en: "199th Combined-Arms Brigade, 80th Group Army"}
+    aliases: {zh: ["第 80 集团军合成第 199 旅", "合成第 199 旅", "第 199 合成旅"], en: ["PLA 199th Combined-Arms Brigade", "199th Combined Arms Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 6000
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "宁卫东", en: "Ning Weidong"}
+    offices:
+      - title: {zh: "合成第 199 旅政治委员", en: "Political Commissar of the 199th Combined-Arms Brigade"}
+        name: {zh: "尹长河", en: "Yin Changhe"}
+    motto: {zh: "沂蒙山的石头，砸不烂", en: "The stones of Yimeng do not break"}
+    equipment:
+      zh: "四个重型合成营、一个炮兵营、一个防空营、一个无人机营、一个工兵营和一个支援保障营，主战坦克约一百一十辆、步兵战车约一百六十辆、自行榴弹炮三十六门。"
+      en: "Four heavy combined-arms battalions and an artillery, an air-defence, a drone, an engineer and a support battalion, with some 110 main battle tanks, 160 infantry fighting vehicles and thirty-six self-propelled howitzers."
+    notes:
+      zh: "合成第 199 旅驻临沂，2017 年 4 月由原第 26 集团军的一个摩托化步兵旅改编，2041 年改为加强重型合成旅。它的老部队是抗日战争时期在沂蒙山区打游击的山东纵队一部，旅里的新兵入营第一课是去孟良崮爬一次山。全旅的新兵里一半以上是临沂、日照和潍坊的子弟，旅里说山东话比说普通话的多。2044 年沂河洪水，旅里的工兵营在河堤上架了三座应急桥，当地人至今叫它们「一九九桥」。"
+      en: "The 199th Combined Arms Brigade is based at Linyi. It was formed in April 2017 from a motorised infantry brigade of the old 26th Group Army and reinforced as a heavy brigade in 2041. Its old units go back to part of the Shandong Column that fought as guerrillas in the Yimeng hills in the war against Japan, and every recruit's first lesson is a climb up Menglianggu. More than half its recruits come from Linyi, Rizhao and Weifang, and more of the brigade speaks Shandong dialect than standard Mandarin. In the Yi River flood of 2044 its engineer battalion threw three emergency bridges across from the dykes, which local people still call the 199 bridges."
+
+  - id: mil_xvwx0a
+    state: "country:CN"
+    parent: mil_fcm5zm
+    type: brigade
+    names: {zh: "陆军第 80 集团军合成第 202 旅", en: "202nd Combined-Arms Brigade, 80th Group Army"}
+    aliases: {zh: ["第 80 集团军合成第 202 旅", "合成第 202 旅", "第 202 合成旅"], en: ["PLA 202nd Combined-Arms Brigade", "202nd Combined Arms Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 5800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "公孙越", en: "Gongsun Yue"}
+    offices:
+      - title: {zh: "合成第 202 旅政治委员", en: "Political Commissar of the 202nd Combined-Arms Brigade"}
+        name: {zh: "葛春生", en: "Ge Chunsheng"}
+    motto: {zh: "每一发都算数", en: "Every round counts"}
+    equipment:
+      zh: "四个重型合成营、一个炮兵营、一个防空营、一个无人机营、一个电子对抗连和一个支援保障营，主战坦克约一百一十辆、步兵战车约一百五十辆。"
+      en: "Four heavy combined-arms battalions and an artillery, an air-defence and a drone battalion, an electronic warfare company and a support battalion, with some 110 main battle tanks and 150 infantry fighting vehicles."
+    notes:
+      zh: "合成第 202 旅驻潍坊，离集团军军部最近，2017 年 4 月组建，2041 年改为加强重型合成旅。现任集团军参谋长[[per_sybba1]]在 2035 到 2040 年当过旅长，他把实弹对抗从一年一次改成每季度一次的办法就是先在这个旅试出来的。旅里的电子对抗连是第 80 集团军唯一的一个，每次演习都扮演干扰对方的角色。潍坊是风筝之乡，旅里每年四月组织官兵和家属去白浪河边放风筝。"
+      en: "The 202nd Combined Arms Brigade is based at Weifang, closest to the group army's headquarters; it was formed in April 2017 and reinforced as a heavy brigade in 2041. The present Chief of Staff of the 80th Group Army, [[per_sybba1]], commanded it from 2035 to 2040, and his scheme of moving live-fire force-on-force training from once a year to once a quarter was first tried out here. Its electronic warfare company is the only one in the 80th Group Army and jams the other side in every exercise. Weifang is the kite capital, and every April the brigade takes its soldiers and their families to fly kites by the Bailang River."
+
+  - id: mil_m5ky2r
+    state: "country:CN"
+    parent: mil_knrzwz
+    type: district
+    names: {zh: "南疆军区", en: "Southern Xinjiang Military District"}
+    aliases: {zh: ["中国人民解放军南疆军区", "新疆军区南疆军区"], en: ["PLA Southern Xinjiang Military District"]}
+    founded: "1950.03"
+    hq: "country:CN"
+    strength: 36000
+    commander:
+      title: {zh: "南疆军区司令员", en: "Commander of the Southern Xinjiang Military District"}
+      name: {zh: "艾尔肯·吐尔逊", en: "Erkin Tursun"}
+    offices:
+      - title: {zh: "南疆军区政治委员", en: "Political Commissar of the Southern Xinjiang Military District"}
+        name: {zh: "戴明山", en: "Dai Mingshan"}
+    motto: {zh: "昆仑在前，喀什在后", en: "The Kunlun before us, Kashgar behind"}
+    equipment:
+      zh: "两个高原机步师（第 4、第 6 高原机步师），南疆的四个边防团，一个高原陆航团，以及喀喇昆仑山、帕米尔高原和阿里方向的一百多个边防哨所。"
+      en: "Two high-altitude mechanised infantry divisions (the 4th and 6th), the four border regiments of southern Xinjiang, a high-altitude army aviation regiment, and more than a hundred border posts in the Karakoram, on the Pamirs and towards Ngari."
+    notes:
+      zh: "南疆军区设在喀什，管着新疆南部从帕米尔高原到喀喇昆仑山的漫长边境，海拔四千米以上的哨所有三十多个，红其拉甫边防连的哨所在海拔五千一百米。军区下面的两个高原机步师驻在库车和和田，四个边防团分守帕米尔、喀喇昆仑和昆仑山口。新疆军区司令员[[per_xyyhp5]]在 2028 到 2033 年当过南疆军区司令员，政治委员[[per_x8mb6x]]和参谋长[[per_wmtcer]]也都在这里任过职，新疆军区的班子三个人都出自南疆。军区每年冬季给高原哨所送一次「过冬包」，里面有新鲜蔬菜、家信和一张全军区官兵签名的贺卡。"
+      en: "The Southern Xinjiang Military District has its headquarters at Kashgar and holds the long frontier of southern Xinjiang from the Pamirs to the Karakoram, with more than thirty posts above four thousand metres; the post of the Khunjerab border company stands at 5,100 metres. Its two high-altitude mechanised infantry divisions are stationed at Kuqa and Hotan, and its four border regiments hold the Pamirs, the Karakoram and the Kunlun passes. The Commander of the Xinjiang Military District, [[per_xyyhp5]], commanded the Southern Xinjiang district from 2028 to 2033, and the Xinjiang district's Political Commissar, [[per_x8mb6x]], and Chief of Staff, [[per_wmtcer]], both served here too, so all three of the Xinjiang district's leaders came out of the south. Every winter the district sends each high-altitude post a 'winter parcel' of fresh vegetables, letters from home and a card signed by everyone in the district."
+
+  - id: mil_ksv1g9
+    state: "country:CN"
+    parent: mil_knrzwz
+    type: division
+    names: {zh: "高原机械化步兵第 8 师", en: "8th High-Altitude Mechanised Infantry Division"}
+    aliases: {zh: ["新疆军区高原机械化步兵第 8 师", "高原机步第 8 师"], en: ["PLA 8th High-Altitude Mechanised Infantry Division"]}
+    founded: "1950.01"
+    hq: "country:CN"
+    strength: 17000
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "叶尔兰·努尔兰", en: "Yerlan Nurlan"}
+    offices:
+      - title: {zh: "高原机械化步兵第 8 师政治委员", en: "Political Commissar of the 8th High-Altitude Mechanised Infantry Division"}
+        name: {zh: "乔丽华", en: "Qiao Lihua"}
+    motto: {zh: "阿尔泰的雪，塔城的风", en: "The snow of the Altai, the wind of Tacheng"}
+    equipment:
+      zh: "三个高原机步团、一个装甲团、一个炮兵团、一个防空团和北疆的两个边防团，步兵战车约三百辆、自行火炮七十多门，冬季配雪地车和保温帐篷。"
+      en: "Three high-altitude mechanised infantry regiments, an armoured regiment, an artillery regiment, an air-defence regiment and the two border regiments of northern Xinjiang, with some three hundred infantry fighting vehicles and more than seventy self-propelled guns, plus snow vehicles and insulated tents in winter."
+    notes:
+      zh: "高原机械化步兵第 8 师驻塔城，守新疆北部从阿尔泰山到巴尔鲁克山的边境，北疆的两个边防团也编在师里。师的前身是 1949 年随第一野战军进疆的一个步兵师，1950 年改编时定下了第 8 师的番号。北疆的冬天风大雪厚，塔城的老风口一年刮一百多天大风，师里的车队冬季过风口要编组通行，每辆车间隔不超过五十米。师里哈萨克族官兵占一成多，师部的路牌都用汉文和哈萨克文两种文字。"
+      en: "The 8th High-Altitude Mechanised Infantry Division is based at Tacheng and holds the northern Xinjiang frontier from the Altai to the Barluk mountains; the two border regiments of northern Xinjiang belong to it. It descends from an infantry division that marched into Xinjiang with the First Field Army in 1949 and took its number, the 8th, when it was reorganised in 1950. Northern Xinjiang winters are windy and deep in snow; the Old Wind Gap near Tacheng blows a gale on more than a hundred days a year, and in winter the division's convoys cross it in groups with no more than fifty metres between vehicles. More than a tenth of its soldiers are Kazakhs, and the street signs at division headquarters are in Chinese and Kazakh."
+
+  - id: mil_3mm00b
+    state: "country:CN"
+    parent: mil_knrzwz
+    type: division
+    names: {zh: "装甲第 11 师", en: "11th Armoured Division"}
+    aliases: {zh: ["新疆军区装甲第 11 师"], en: ["PLA 11th Armoured Division"]}
+    founded: "1950.01"
+    hq: "country:CN"
+    strength: 17000
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "苏和巴特尔", en: "Sukhbaatar"}
+    offices:
+      - title: {zh: "装甲第 11 师政治委员", en: "Political Commissar of the 11th Armoured Division"}
+        name: {zh: "曹砚池", en: "Cao Yanchi"}
+    motto: {zh: "天山脚下的铁拳", en: "The iron fist below the Tianshan"}
+    equipment:
+      zh: "三个装甲团、一个机械化步兵团、一个炮兵团和一个防空团，主战坦克约三百辆、步兵战车约二百辆，以及吐鲁番的高温训练场。"
+      en: "Three armoured regiments, a mechanised infantry regiment, an artillery regiment and an air-defence regiment, with some three hundred main battle tanks and two hundred infantry fighting vehicles, and a hot-weather training ground at Turpan."
+    notes:
+      zh: "装甲第 11 师驻乌鲁木齐，是新疆军区唯一的装甲师，也是全军少数保留师级编制的装甲部队。它是新疆军区的机动预备队，南北疆哪里吃紧就往哪里开，全师从乌鲁木齐开到喀什要走一千五百公里。每年夏天师里到吐鲁番的高温训练场练坦克的耐热，地表温度能到七十度，冬天又到天山北麓的雪原上练耐寒，坦克兵说他们一年过两个极端。西部战区司令员[[per_rkd0bq]]是装甲兵出身，在西北的戈壁上带过坦克连和装甲营。"
+      en: "The 11th Armoured Division is based at Urumqi; it is the Xinjiang Military District's only armoured division and one of the few armoured formations in the PLA to have kept its division. It is the district's mobile reserve, sent wherever southern or northern Xinjiang is under strain, and driving the whole division from Urumqi to Kashgar means fifteen hundred kilometres. Every summer it tests its tanks against heat on the training ground at Turpan, where the ground reaches seventy degrees, and every winter against cold on the snowfields north of the Tianshan, so its tank crews say they live through two extremes a year. The Commander of the Western Theatre Command, [[per_rkd0bq]], is an armoured soldier who commanded a tank company and an armoured battalion in the Gobi of the north-west."
+
+  - id: mil_wg3mhz
+    state: "country:CN"
+    parent: mil_764h6z
+    type: flotilla
+    names: {zh: "海军第九潜艇支队", en: "9th Submarine Flotilla"}
+    aliases: {zh: ["第九潜艇支队", "长夏舰队第九潜艇支队"], en: ["PLA Navy 9th Submarine Flotilla"]}
+    founded: "2016.02"
+    hq: "poi_gb80dh"
+    garrisons: [poi_gb80dh]
+    strength: 3400
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "伊塔娜·莫拉韦尔", en: "Itana Moravel"}
+    offices:
+      - title: {zh: "第九潜艇支队政治委员", en: "Political Commissar of the 9th Submarine Flotilla"}
+        name: {zh: "钱舟", en: "Qian Zhou"}
+    motto: {zh: "大洋深处有我们的家", en: "Our home is deep in the ocean"}
+    equipment:
+      zh: "八艘攻击型核潜艇和四艘不依赖空气推进的常规潜艇，每艇两套艇员，塔鲁卡潜艇洞库的十二个泊位，以及岸上的鱼雷修理所和艇员休整营地。"
+      en: "Eight nuclear attack submarines and four air-independent conventional submarines, each with two crews, the twelve berths of the Taruka Submarine Pens, a torpedo repair shop ashore and a crew rest camp."
+    notes:
+      zh: "第九潜艇支队 2016 年 2 月随长夏舰队组建，泊在塔鲁卡岛山体里的十二个洞库泊位里，潜艇进出港都在水下，从空中看不到。现任舰队司令员[[per_rdvrfg]]在这个支队从鱼雷长干到支队长，舰队政治委员[[per_28x01e]]当过支队的政治部主任和政委，两人一起争取到了每次远航后艇员在基鲁迈岛休整两周的制度。支队的潜艇一次远航常在两个月以上，艇员回港第一件事是去洞库口的瀑布下冲个淡水澡。艇员里约有四分之一是长夏群岛出生的，伊武兰族的潜艇兵出航前习惯在艇首系一串鸡蛋花。"
+      en: "The 9th Submarine Flotilla was formed in February 2016 with the Everlong Summer Fleet and berths in the twelve pens cut into the hills of Taruka Island; its submarines enter and leave harbour submerged and cannot be seen from the air. The fleet's present commander, [[per_rdvrfg]], rose in it from torpedo officer to flotilla commander, and the fleet's Political Commissar, [[per_28x01e]], was its political department director and commissar; together they won the rule that crews rest for two weeks on Kirumai after every long patrol. Its boats often stay out more than two months at a time, and the first thing crews do back in harbour is stand under the waterfall at the mouth of the pens for a freshwater shower. About a quarter of its submariners were born in the Everlong Summer Islands, and Ivuran crewmen like to tie a string of frangipani to the bow before sailing."
+
+  - id: mil_q5pfms
+    state: "country:CN"
+    parent: mil_764h6z
+    type: flotilla
+    names: {zh: "海军第三十一无人舰艇支队", en: "31st Unmanned Vessel Flotilla"}
+    aliases: {zh: ["第三十一无人舰艇支队", "长夏舰队第三十一无人舰艇支队"], en: ["PLA Navy 31st Unmanned Vessel Flotilla"]}
+    founded: "2041.05"
+    hq: "poi_2nzds5"
+    garrisons: [poi_2nzds5]
+    strength: 2600
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "陆海帆", en: "Lu Haifan"}
+    offices:
+      - title: {zh: "第三十一无人舰艇支队政治委员", en: "Political Commissar of the 31st Unmanned Vessel Flotilla"}
+        name: {zh: "塔鲁迈·奥卢韦尔", en: "Tarumai Oluvel"}
+    motto: {zh: "船上没人，岸上有心", en: "No one aboard, every heart ashore"}
+    equipment:
+      zh: "大型无人水面舰艇二十多艘、无人潜航器四十多具和两艘指挥母船，塔鲁卡无人舰艇船坞，以及瓦希拉地下作战指挥中心里的无人舰艇控制室。"
+      en: "More than twenty large unmanned surface vessels, more than forty unmanned undersea vehicles and two command mother ships, the Taruka Unmanned Vessel Docks, and the unmanned vessel control room in the Vahira Underground Operations Centre."
+    notes:
+      zh: "第三十一无人舰艇支队 2041 年 5 月在塔鲁卡无人舰艇船坞建成后组建，船坞是前任舰队司令员[[per_ejd1ws]]任内推动修建的。支队的无人舰艇在长夏群岛周围的大洋上巡逻，一次出海常常一个多月，操纵员坐在瓦希拉岛地下的控制室里，看着屏幕上几千公里外的海面。2045 年起它和第二十一舰载机师合练无人舰艇与舰载机的协同，长夏舰队参谋长[[per_7cjz0e]]主持了那次训练。支队里的技术军官大多不到三十岁，下班后在船坞边的礁石上钓鱼是他们最常见的消遣。"
+      en: "The 31st Unmanned Vessel Flotilla was formed in May 2041 once the Taruka Unmanned Vessel Docks were finished, docks built at the urging of the fleet's previous commander, [[per_ejd1ws]]. Its unmanned vessels patrol the ocean around the Everlong Summer Islands, often for more than a month at a time, while their operators sit in the control room under Vahira Island watching the sea thousands of kilometres away on their screens. Since 2045 it has trained with the 21st Naval Air Division in combining unmanned vessels with carrier aircraft, exercises run by the fleet's Chief of Staff, [[per_7cjz0e]]. Most of its technical officers are under thirty, and fishing from the rocks beside the docks is their commonest pastime off duty."
+
+  - id: mil_ak64ab
+    state: "country:CN"
+    parent: mil_764h6z
+    type: air_command
+    names: {zh: "海军航空兵第二十一舰载机师", en: "21st Naval Air Division"}
+    aliases: {zh: ["第二十一舰载机师", "长夏舰队海军航空兵第二十一舰载机师"], en: ["PLA Navy 21st Naval Air Division", "21st Carrier-Borne Air Division"]}
+    founded: "2016.02"
+    hq: "poi_esfqre"
+    garrisons: [poi_esfqre]
+    strength: 4000
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "基鲁·塞纳迈", en: "Kiru Senamai"}
+    offices:
+      - title: {zh: "第二十一舰载机师政治委员", en: "Political Commissar of the 21st Naval Air Division"}
+        name: {zh: "邝雨薇", en: "Kuang Yuwei"}
+    motto: {zh: "岛就是我们的航母", en: "The island is our carrier"}
+    equipment:
+      zh: "两个舰载战斗机团、一个舰载预警机大队和一个反潜直升机大队，舰载战斗机约六十架，从瓦希拉岛屿机场的电磁弹射跑道起降。"
+      en: "Two carrier fighter regiments, a carrier early-warning group and an anti-submarine helicopter group, with some sixty carrier fighters, flying from the electromagnetic catapult runway of the Vahira Island Airfield."
+    notes:
+      zh: "第二十一舰载机师 2016 年 2 月随长夏舰队组建，驻瓦希拉岛屿机场。岛上的跑道短，装了和航母一样的电磁弹射器和拦阻索，所以全师的战斗机都是舰载型，飞行员说瓦希拉岛就是一艘不会沉的航母。新飞行员先在辽宁兴城的海军舰载航空兵训练场改装，再到岛上飞满一百次弹射起飞才算合格。长夏舰队参谋长[[per_7cjz0e]]在这个师从飞行员干到师长，是第一位在长夏群岛出生的舰载机师长。雨季的暴雨常常一下就是半天，机场的排水沟是全舰队最宽的。"
+      en: "The 21st Naval Air Division was formed in February 2016 with the Everlong Summer Fleet and is based at the Vahira Island Airfield. The island's runway is short and fitted with the same electromagnetic catapults and arrester wires as a carrier, so all its fighters are carrier types, and its pilots say Vahira is a carrier that cannot sink. New pilots convert first at Naval Carrier Aviation's training ground at Xingcheng in Liaoning and qualify only after a hundred catapult launches on the island. The fleet's Chief of Staff, [[per_7cjz0e]], rose in the division from pilot to commander and was the first commander of a carrier air division born in the Everlong Summer Islands. In the rainy season a downpour can last half a day, and the airfield's drains are the widest in the fleet."

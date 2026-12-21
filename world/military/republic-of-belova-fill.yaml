@@ -1,0 +1,53 @@
+# Armed forces (M264): Republic of Belova (div_4f0pgt), the subunits of its forces, laid over
+# world/military/republic-of-belova.yaml (read that file first). The Air Guard's Helicopter Group (the 1st and 2nd
+# Helicopter Squadrons and the Attack Helicopter Squadron named in the person cards) and its Drone Group (the three drone
+# squadrons); the Belova radar station and the air-defence missile battalion stay directly under the Air Guard.
+# Commanders' and deputies' cards: world/people/cards/republic-of-belova-fill.yaml.
+forces:
+  - id: mil_kb344t
+    state: div_4f0pgt
+    parent: mil_pr78zn
+    type: other
+    names: {zh: "贝洛瓦国防军空中警备队直升机大队", en: "Helicopter Group, Belova Defence Force Air Guard", art-x-ranova: "Vondrona Angidimby, Mpiambina an'habakabaka"}
+    founded: "2018.09"
+    hq: poi_tdd1rh
+    garrisons: [poi_tdd1rh]
+    strength: 900
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "菲迪·拉韦洛乔纳", en: "Fidy Ravelojaona"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "庄慧琳", en: "Chong Wai Lam"}
+    motto: {zh: "夜里也回得来", en: "We come back at night too"}
+    equipment:
+      zh: "第 1、第 2 直升机中队的十二架通用直升机和武装直升机中队的六架武装直升机，一个夜间投送小队，发动机由一家外国承包商在直升机场的机库里维护。"
+      en: "Twelve utility helicopters in the 1st and 2nd Helicopter Squadrons and six attack helicopters in the Attack Helicopter Squadron, a night insertion flight, and engines maintained by a foreign contractor in the heliport's hangars."
+    notes:
+      zh: "直升机大队是空中警备队最老的部分，2018 年空中警备队成立时只有四架直升机，驻首都的[[poi_tdd1rh]]。现任空中警备队司令[[per_4x46zf]]和副司令[[per_8vnva5]]都是从它的第 1 直升机中队飞出来的，两人当年在同一个中队开同一型直升机。西岸战争期间它多次飞往萨希利亚边境后送伤员；2036 至 2040 年缉毒行动中，它的夜间投送小队为特种作战大队送人进河口，2038 年河口夜袭时在火力下接回了伤员。发动机的维修合同每年都在国会引起争论，大队的机械师们则在机库里挂了一块牌子，记着自己独立修好的发动机台数。"
+      en: "The Helicopter Group is the oldest part of the Air Guard: when the Air Guard was formed in 2018 it had just four helicopters, at the [[poi_tdd1rh]] in the capital. The present Commander of the Air Guard, [[per_4x46zf]], and her deputy, [[per_8vnva5]], both flew in its 1st Helicopter Squadron, the same type in the same squadron. In the West Coast War it flew the wounded out from the Sahiliyan border many times; in the anti-narcotics operations of 2036–2040 its night insertion flight carried the Special Operations Group into the river mouths, and in the river-mouth night raid of 2038 it brought the wounded out under fire. The engine maintenance contract is argued over in Congress every year, and the group's mechanics have hung a board in the hangar counting the engines they have rebuilt themselves."
+
+  - id: mil_bv5bz9
+    state: div_4f0pgt
+    parent: mil_pr78zn
+    type: other
+    names: {zh: "贝洛瓦国防军空中警备队无人机大队", en: "Drone Group, Belova Defence Force Air Guard", art-x-ranova: "Vondrona Fiaramanidina tsy misy mpanamory, Mpiambina an'habakabaka"}
+    founded: "2030.04"
+    hq: poi_7ta122
+    garrisons: [poi_7ta122]
+    strength: 780
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "努鲁·卡西穆", en: "Nuru Kassimu"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "米奥拉·拉索洛福", en: "Miora Rasolofo"}
+    motto: {zh: "看见了，就不会打错", en: "Seen clearly, struck rightly"}
+    honours:
+      - {zh: "共和国功绩勋章（集体授予，2040，缉毒行动期间的夜间侦察）", en: "Order of Merit of the Republic (conferred on the group, 2040, for night reconnaissance in the anti-narcotics operations)"}
+    equipment:
+      zh: "三个无人机中队的侦察和攻击无人机（第 1 中队攻击，第 2、第 3 中队侦察），首都机场军用区的发射场和方舱，多数无人机和数据链从中国购买，地面站软件由本国公司编写。"
+      en: "Reconnaissance and strike drones in three squadrons (the 1st for strike, the 2nd and 3rd for reconnaissance), launch sites and control shelters on the military side of the capital's airport; most drones and data links were bought from China, and the ground-station software was written by a Belovan company."
+    notes:
+      zh: "无人机大队 2030 年西岸战争爆发时组建，第一个中队就是[[per_4x46zf]]组建的全国第一个攻击无人机中队，大队部和发射场设在[[poi_7ta122]]的军用区。向萨希利亚提供的无人机支援都由它飞，操作员坐在首都的方舱里，看着几百公里外萨希利亚北部山口的画面，和驻萨希利亚联络组的情报官隔着屏幕通话。缉毒行动期间它为夜袭的特种作战大队和快速反应营提供空中侦察，2040 年全大队被集体授予共和国功绩勋章。地面站的软件由国防部长[[per_kab8sb]]当年工作过的海鹞无人系统公司编写，大队的年轻操作员一半是从那里的工程师里招来的。"
+      en: "The Drone Group was formed when the West Coast War broke out in 2030, its first squadron being the country's first strike drone squadron, raised by [[per_4x46zf]], and its headquarters and launch sites are on the military side of [[poi_7ta122]]. All the drone support given to Sahiliya is flown by it, from operators in shelters in the capital who watch the northern passes of Sahiliya hundreds of kilometres away and talk over the screens to the intelligence officers of the liaison group in Sahiliya. In the anti-narcotics operations it flew reconnaissance for the night raids of the Special Operations Group and the rapid reaction battalion, and in 2040 the whole group received the Order of Merit of the Republic. The ground-station software was written by Seahawk Unmanned Systems, where the Minister of Defence, [[per_kab8sb]], once worked, and half the group's young operators were recruited from its engineers."

@@ -1,0 +1,772 @@
+# Armed forces (M262): People's Republic of China (country:CN), part 4 of the subunits, laid over
+# world/military/people-s-republic-of-china.yaml (read that file first: notes, ranks ladders, uniforms). China is one
+# of the seven military powers. This part: the Joint Logistic Support Force's Wuxi, Guilin and Xining centres, each with
+# a hospital and two transport, storage, fuel or pipeline units; the Shanghai, Zhoushan and Fujian bases of the Eastern
+# Theatre Navy, the Zhanjiang, Yulin and Guangzhou bases of the Southern Theatre Navy and the Qingdao, Lushun and 1st
+# Submarine bases of the Northern Theatre Navy; three combined-arms brigades each of the 73rd and 76th Group Armies; and
+# in the territories the 34th Combined-Arms Brigade and the 7th and 8th Air Bases of the North Viking Island Garrison and
+# the 15th Air Base and the coastal defence battalion of the Everlong Summer Islands Garrison. Units named in the state's
+# cards and force notes keep their names and numbers (the 34th Brigade, the 7th, 8th and 15th Air Bases, the coastal
+# defence battalion; the centres' heads are 司令员 as on most existing cards). Mainland units take the state as their
+# headquarters and draw no zone. Group-army brigades are listed at brigade strength; the rest of each group army is its
+# other brigades and support. Commanders' and deputies' cards: world/people/cards/people-s-republic-of-china-fill-4.yaml.
+forces:
+  - id: mil_dw4enm
+    state: "country:CN"
+    parent: mil_zhgkxe
+    type: command
+    names: {zh: "无锡联勤保障中心", en: "Wuxi Joint Logistic Support Centre"}
+    aliases: {zh: ["无锡中心"], en: ["Wuxi Centre"]}
+    founded: "2016.09"
+    hq: "country:CN"
+    strength: 15000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "钱慧敏", en: "Qian Huimin"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "邰立军", en: "Tai Lijun"}
+    motto: {zh: "保障打赢，物流天下", en: "Support for victory, supplies to every front"}
+    honours:
+      - {zh: "集体一等功（2048，闽江抗洪抢运物资）", en: "First-Class Merit, collective (2048, moving supplies in the Min River flood)"}
+    equipment:
+      zh: "一所三级甲等军队医院（第 904 医院）和中心下属的其他六所医院，一个运输投送旅、一个仓储供应旅，舟山和皖南的油料洞库，以及华东各省的二十多座仓库和供应站。"
+      en: "A top-grade military hospital (Hospital 904) and six other hospitals, a transport and delivery brigade, a storage and supply brigade, the fuel tunnels of Zhoushan and southern Anhui, and more than twenty depots and supply stations across the eastern provinces."
+    notes:
+      zh: "无锡联勤保障中心 2016 年 9 月随联勤保障部队一起组建，负责东部战区方向的联合保障，范围从江苏、浙江、上海一直到福建和江西。它的运输投送旅管着沪昆、京沪铁路上的军列调度和东海沿岸的滚装船，每年夏季把第 73 集团军的两栖装备送到闽南的海滩。2041 年西江大洪水时，中心从华东调了几百艘冲锋舟南下广西，2048 年闽江洪水又用铁路和滚装船向福州抢运了上万吨物资。现任政治委员[[per_yxg6xm]]和司令员[[per_jkrs8c]]都是从中心的仓库里干出来的，联勤保障部队政治委员[[per_fjkr0r]]也曾任这里的政治委员。"
+      en: "The Wuxi Joint Logistic Support Centre was formed with the Joint Logistic Support Force in September 2016 to support the Eastern Theatre, from Jiangsu, Zhejiang and Shanghai down to Fujian and Jiangxi. Its transport and delivery brigade schedules the military trains on the Shanghai–Kunming and Beijing–Shanghai lines and runs the ro-ro ferries along the East China Sea coast, and every summer it brings the 73rd Group Army's amphibious vehicles to the beaches of southern Fujian. In the great West River flood of 2041 the centre sent several hundred assault boats south from the eastern provinces to Guangxi, and in the Min River flood of 2048 it moved more than ten thousand tonnes of supplies to Fuzhou by rail and ro-ro ship. Its present political commissar, [[per_yxg6xm]], and its commander, [[per_jkrs8c]], both started out in its depots, and the Joint Logistic Support Force's political commissar, [[per_fjkr0r]], was once commissar here."
+
+  - id: mil_we18py
+    state: "country:CN"
+    parent: mil_dw4enm
+    type: other
+    names: {zh: "联勤保障部队第 904 医院", en: "Hospital 904 of the Joint Logistic Support Force"}
+    aliases: {zh: ["解放军第 904 医院"], en: ["PLA Hospital 904"]}
+    founded: "2018.07"
+    hq: "country:CN"
+    strength: 3600
+    commander:
+      title: {zh: "院长", en: "Director"}
+      name: {zh: "闻立诚", en: "Wen Licheng"}
+    offices:
+      - title: {zh: "副院长", en: "Deputy Director"}
+        name: {zh: "解婉清", en: "Xie Wanqing"}
+    motto: {zh: "救死扶伤，实行革命的人道主义", en: "Heal the wounded, rescue the dying, practise revolutionary humanism"}
+    equipment:
+      zh: "一千六百张床位，胸痛中心、创伤中心和烧伤科，三台移动手术车和一个可空运的野战医疗所，以及连通北维京岛各哨所的远程心电监测平台。"
+      en: "1,600 beds, a chest-pain centre, a trauma centre and a burns unit, three mobile operating-theatre trucks and an air-portable field hospital, and a remote ECG platform linked to the posts of the North Viking Island Garrison."
+    notes:
+      zh: "第 904 医院在无锡太湖边，前身是南京军区的一所老医院，2018 年按联勤保障部队的统一编号改为现名。它是无锡中心最大的医院，以心血管内科和战创伤外科见长，每年给东部战区的部队培训几百名卫生员。2041 年西江大洪水时，医院在广西梧州开设了一所野战医院，四十天里做了六百多台手术。2043 年起，马斯林山各哨所的心电图通过卫星实时传到这里，北维京岛的哨兵说他们的心脏「挂在太湖边」。"
+      en: "Hospital 904 stands by Lake Tai in Wuxi; it began as an old hospital of the Nanjing Military Region and took its present name in 2018 under the Joint Logistic Support Force's common numbering. The largest hospital of the Wuxi centre, it is known for cardiology and battlefield trauma surgery and trains several hundred medics a year for the Eastern Theatre's units. In the great West River flood of 2041 it opened a field hospital at Wuzhou in Guangxi and carried out more than six hundred operations in forty days. Since 2043 the ECGs of the posts at Maslin Mountain have come here by satellite in real time, and the sentries on North Viking Island say their hearts hang by Lake Tai."
+
+  - id: mil_t8te2p
+    state: "country:CN"
+    parent: mil_dw4enm
+    type: brigade
+    names: {zh: "无锡联勤保障中心运输投送旅", en: "Transport and Delivery Brigade of the Wuxi Centre"}
+    aliases: {en: ["Wuxi Transport and Delivery Brigade"]}
+    founded: "2030.04"
+    hq: "country:CN"
+    strength: 4200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "鲍振宇", en: "Bao Zhenyu"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "雷秋萍", en: "Lei Qiuping"}
+    motto: {zh: "车轮滚滚，使命必达", en: "The wheels roll on; the mission arrives"}
+    equipment:
+      zh: "一个汽车营、一个铁路投送营、一个水路投送营和一个装卸营，重型运输车和平板挂车约六百辆，四艘租用的民用滚装船按战备要求随时征用。"
+      en: "A motor transport battalion, a rail delivery battalion, a water delivery battalion and a loading battalion, with about six hundred heavy lorries and flatbed trailers; four civilian ro-ro ships under charter can be called up at any time."
+    notes:
+      zh: "运输投送旅 2030 年由无锡中心的汽车运输大队扩编而成，旅部在无锡，第一任参谋长、后来的旅长是现任中心司令员[[per_jkrs8c]]。它把军列、公路车队和滚装船编进一张调度网，东部战区的两栖演练每年都从它的码头开始。旅里的铁路投送营会在一夜之间把一个合成营装上军列，全军的投送比武它拿过三次第一。2048 年闽江洪水时，旅长[[per_dktdvg]]指挥滚装船和铁路连续抢运了十二天。"
+      en: "The Transport and Delivery Brigade was expanded from the Wuxi centre's motor transport group in 2030, with its headquarters at Wuxi; its first chief of staff, and later its commander, was the centre's present commander, [[per_jkrs8c]]. It ties military trains, road convoys and ro-ro ships into one scheduling network, and every year the Eastern Theatre's amphibious exercises begin at its quays. Its rail delivery battalion can load a combined-arms battalion onto trains overnight, and it has won the army's delivery competition three times. In the Min River flood of 2048 its commander, [[per_dktdvg]], ran twelve days of non-stop shipments by ro-ro ship and rail."
+
+  - id: mil_7cdk55
+    state: "country:CN"
+    parent: mil_dw4enm
+    type: brigade
+    names: {zh: "无锡联勤保障中心仓储供应旅", en: "Storage and Supply Brigade of the Wuxi Centre"}
+    founded: "2035.06"
+    hq: "country:CN"
+    strength: 3400
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "卜建新", en: "Bu Jianxin"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "尤卫东", en: "You Weidong"}
+    motto: {zh: "库存一份，胜算一分", en: "Every item in store is a point towards victory"}
+    equipment:
+      zh: "舟山山体油料洞库、皖南的两座综合仓库和华东十几座仓库，冷链配送车队和智能化立体库，库容约占联勤保障部队油料储备的六分之一。"
+      en: "The hillside fuel tunnels of Zhoushan, two general depots in southern Anhui and a dozen more across the eastern provinces, a cold-chain delivery fleet and automated high-bay stores, holding about a sixth of the Joint Logistic Support Force's fuel reserve."
+    notes:
+      zh: "仓储供应旅 2035 年由无锡中心分散在华东的十几座仓库合编而成，旅部在杭州湾南岸。它最大的工程是舟山山体油料洞库，从 2034 年开始在岩层里打隧道，2041 年完成扩建，台风季节也不怕淹库。2046 年它完成冷链改造，给华东各部队的野战厨房车配送冷冻食品。旅长[[per_bde4ky]]年轻时在舟山当过油库主任，2033 年台风暴雨淹了库区，他到现在还保存着那年的水位记录。"
+      en: "The Storage and Supply Brigade was formed in 2035 by combining a dozen depots of the Wuxi centre scattered across the eastern provinces, with its headquarters on the south shore of Hangzhou Bay. Its largest work is the hillside fuel tunnels of Zhoushan, driven into the rock from 2034 and completed in 2041, safe from flooding even in the typhoon season. In 2046 it finished its cold-chain conversion and now delivers frozen food to the field kitchens of units across the east. Its commander, [[per_bde4ky]], ran a fuel depot on Zhoushan as a young officer; the typhoon rains of 2033 flooded the site, and he still keeps the water-level records from that year."
+
+  - id: mil_y188eg
+    state: "country:CN"
+    parent: mil_zhgkxe
+    type: command
+    names: {zh: "桂林联勤保障中心", en: "Guilin Joint Logistic Support Centre"}
+    aliases: {zh: ["桂林中心"], en: ["Guilin Centre"]}
+    founded: "2016.09"
+    hq: "country:CN"
+    strength: 14000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "韦宗明", en: "Wei Zongming"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "邝秋云", en: "Kuang Qiuyun"}
+    motto: {zh: "山再高，路再远，保障跟得上", en: "However high the mountains and long the roads, supply keeps up"}
+    honours:
+      - {zh: "集体一等功（2041，西江特大洪水物资投送）", en: "First-Class Merit, collective (2041, delivering supplies in the great West River flood)"}
+    equipment:
+      zh: "第 923 医院和中心下属的其他七所医院，一个运输投送旅、一个油料保障旅，桂滇两省和海南的仓库、供应站，以及北部湾沿岸的油库。"
+      en: "Hospital 923 and seven other hospitals, a transport and delivery brigade and a fuel support brigade, the depots and supply stations of Guangxi, Yunnan and Hainan, and the fuel depots of the Beibu Gulf coast."
+    notes:
+      zh: "桂林联勤保障中心 2016 年 9 月组建，保障南部战区，范围包括广西、云南、贵州、湖南、广东和海南。它的车队常年跑滇西和中缅边境的山路，油料保障旅管着从北部湾到云南的一条军用输油管线。2041 年西江大洪水时，中心在梧州开设前进投送枢纽，冲锋舟、帐篷和药品都从那里分发到受灾的县。联勤保障部队司令员[[per_sc4frn]]在这里当过供应站站长、参谋长和司令员，现任司令员[[per_qyr9se]]是他当年供应站里的助理员。"
+      en: "The Guilin Joint Logistic Support Centre was formed in September 2016 to support the Southern Theatre across Guangxi, Yunnan, Guizhou, Hunan, Guangdong and Hainan. Its convoys run the mountain roads of western Yunnan and the Myanmar border all year round, and its fuel support brigade operates a military pipeline from the Beibu Gulf into Yunnan. In the great West River flood of 2041 it set up a forward delivery hub at Wuzhou, from which assault boats, tents and medicines went out to the flooded counties. The Commander of the Joint Logistic Support Force, [[per_sc4frn]], was supply-station head, chief of staff and commander here, and the present commander, [[per_qyr9se]], was an assistant at his supply station."
+
+  - id: mil_q0ne7t
+    state: "country:CN"
+    parent: mil_y188eg
+    type: other
+    names: {zh: "联勤保障部队第 923 医院", en: "Hospital 923 of the Joint Logistic Support Force"}
+    aliases: {zh: ["解放军第 923 医院"], en: ["PLA Hospital 923"]}
+    founded: "2018.07"
+    hq: "country:CN"
+    strength: 3300
+    commander:
+      title: {zh: "院长", en: "Director"}
+      name: {zh: "农海燕", en: "Nong Haiyan"}
+    offices:
+      - title: {zh: "副院长", en: "Deputy Director"}
+        name: {zh: "古春生", en: "Gu Chunsheng"}
+    motto: {zh: "南疆有我，生命无忧", en: "While we hold the southern frontier, life is safe"}
+    equipment:
+      zh: "一千三百张床位，烧伤整形科、感染科和热带病实验室，登革热快检和蚊媒监测队，以及两支可以随舰船出海的医疗分队。"
+      en: "1,300 beds, burns and plastic surgery, infectious diseases and a tropical-disease laboratory, a dengue rapid-testing and mosquito-surveillance team, and two medical detachments that can go to sea with the fleet."
+    notes:
+      zh: "第 923 医院在南宁，前身是广州军区在广西的一所老医院，2018 年改为现名，是桂林中心最大的医院。它的烧伤整形科和热带病实验室在全军有名，研制的热带野战烧伤敷料 2038 年获军队科技进步奖。医院常年派医生到驻长夏群岛部队和南海岛礁轮换，研究雨林里的登革热和恙虫病。院长[[per_zrgqm4]]是壮族，烧伤外科出身，是这所医院的第一位女院长。"
+      en: "Hospital 923 is in Nanning; it began as an old Guangzhou Military Region hospital in Guangxi, took its present name in 2018 and is the Guilin centre's largest. Its burns unit and tropical-disease laboratory are known throughout the army, and the tropical field burn dressing it developed won an army science and technology award in 2038. It keeps doctors on rotation with the Everlong Summer Islands Garrison and on the South China Sea islands, studying dengue and scrub typhus in the rainforest. Its director, [[per_zrgqm4]], a Zhuang burns surgeon, is the first woman to run it."
+
+  - id: mil_jeagcx
+    state: "country:CN"
+    parent: mil_y188eg
+    type: brigade
+    names: {zh: "桂林联勤保障中心运输投送旅", en: "Transport and Delivery Brigade of the Guilin Centre"}
+    aliases: {en: ["Guilin Transport and Delivery Brigade"]}
+    founded: "2026.05"
+    hq: "country:CN"
+    strength: 3800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "杨正荣", en: "Yang Zhengrong"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "和志远", en: "He Zhiyuan"}
+    motto: {zh: "路是走出来的", en: "Roads are made by walking them"}
+    equipment:
+      zh: "两个山地汽车营、一个无人投送营和一个装卸营，越野运输车约五百辆，山地无人运输车和货运无人机各一个分队。"
+      en: "Two mountain motor transport battalions, a drone delivery battalion and a loading battalion, with about five hundred cross-country lorries and a detachment each of mountain unmanned ground vehicles and cargo drones."
+    notes:
+      zh: "运输投送旅 2026 年由桂林中心的两个汽车运输大队合编而成，旅部在桂林，现任中心司令员[[per_qyr9se]]在 2027 年到 2031 年任旅长。它的车队常年跑滇西和中缅边境的盘山公路，2034 年一次塌方埋了两辆车，一名驾驶员遇难，旅里此后在每个弯道都插上了测斜仪。2036 年它在全军最早试用山地无人运输车，后来扩成一个无人投送营。2041 年西江大洪水时，车队在梧州和桂林之间往返了四十多天。"
+      en: "The Transport and Delivery Brigade was formed in 2026 by combining two of the Guilin centre's motor transport groups, with its headquarters at Guilin; the centre's present commander, [[per_qyr9se]], commanded it from 2027 to 2031. Its convoys run the switchback roads of western Yunnan and the Myanmar border all year round; a landslide in 2034 buried two lorries and killed a driver, and since then the brigade has put an inclinometer on every bend. In 2036 it was the first in the army to try mountain unmanned ground vehicles, later expanded into a drone delivery battalion. In the great West River flood of 2041 its convoys ran between Wuzhou and Guilin for more than forty days."
+
+  - id: mil_4j1br3
+    state: "country:CN"
+    parent: mil_y188eg
+    type: brigade
+    names: {zh: "桂林联勤保障中心油料保障旅", en: "Fuel Support Brigade of the Guilin Centre"}
+    founded: "2031.03"
+    hq: "country:CN"
+    strength: 3200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "蒙卫国", en: "Meng Weiguo"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "吕婷婷", en: "Lü Tingting"}
+    motto: {zh: "油路畅通，战车不停", en: "While the fuel flows, the vehicles never stop"}
+    equipment:
+      zh: "一个管线营、一个油料运输营和一个油料化验检测中心，北部湾沿岸的四座油库和一条通往云南的军用输油管线，全线接入光纤测漏和远程监控。"
+      en: "A pipeline battalion, a fuel transport battalion and a fuel testing centre, four fuel depots on the Beibu Gulf coast and a military pipeline into Yunnan, fitted end to end with fibre-optic leak detection and remote monitoring."
+    notes:
+      zh: "油料保障旅 2031 年组建，把桂林中心在湛江、钦州和北海的油库和一条通往云南的军用输油管线合在一起管。2038 年钦州一段管线渗漏，柴油流进了河道，旅里赔偿了沿岸的鱼塘，从那以后全线铺设了光纤测漏系统。2046 年它完成了北部湾沿岸油库的防台风改造，台风季节油库不再停收停发。旅长[[per_kpp0j0]]是瑶族，当年就是在钦州渗漏事故中受了处分的旅参谋长。"
+      en: "The Fuel Support Brigade was formed in 2031 to run the Guilin centre's fuel depots at Zhanjiang, Qinzhou and Beihai together with a military pipeline into Yunnan. In 2038 a section of the pipeline near Qinzhou leaked diesel into a river; the brigade paid compensation to the fish ponds along the bank, and since then fibre-optic leak detection has been laid along the whole line. In 2046 it finished typhoon-proofing the depots on the Beibu Gulf coast, which no longer stop receiving and issuing fuel in the storm season. Its commander, [[per_kpp0j0]], a Yao, was the chief of staff reprimanded over the Qinzhou leak."
+
+  - id: mil_z8e0sx
+    state: "country:CN"
+    parent: mil_zhgkxe
+    type: command
+    names: {zh: "西宁联勤保障中心", en: "Xining Joint Logistic Support Centre"}
+    aliases: {zh: ["西宁中心"], en: ["Xining Centre"]}
+    founded: "2016.09"
+    hq: "country:CN"
+    strength: 14000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "马福海", en: "Ma Fuhai"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "乔永红", en: "Qiao Yonghong"}
+    motto: {zh: "高原再高，高不过保障", en: "However high the plateau, supply goes higher"}
+    equipment:
+      zh: "第 941 医院和中心下属的其他十所医院，一个高原运输投送旅、一个输油管线团，青藏、新藏、川藏沿线的兵站，以及向高原边防哨所投送给养的无人机网络。"
+      en: "Hospital 941 and ten other hospitals, a high-altitude transport and delivery brigade and a pipeline regiment, the way stations along the Qinghai–Tibet, Xinjiang–Tibet and Sichuan–Tibet roads, and the drone network that supplies the high-altitude border posts."
+    notes:
+      zh: "西宁联勤保障中心 2016 年 9 月组建，保障西部战区，管着全军海拔最高、路线最长的保障线：从西宁到拉萨、从叶城到阿里、从成都到昌都。2027 年到 2032 年任司令员的[[per_ygs91h]]建成了向高原边防哨所投送给养的无人机网络，冬季大雪封山时哨所从此不再断粮。中心的格尔木至拉萨输油管线是 1970 年代由解放军修建的，至今仍是西藏的主要油料来源。现任司令员[[per_8mtawr]]和高原运输投送旅旅长[[per_c6k5w3]]都是当年[[per_ygs91h]]运输投送大队里的排长。"
+      en: "The Xining Joint Logistic Support Centre was formed in September 2016 to support the Western Theatre and runs the army's highest and longest supply lines: Xining to Lhasa, Yecheng to Ngari and Chengdu to Qamdo. [[per_ygs91h]], its commander from 2027 to 2032, built the drone network that supplies the high-altitude border posts, so that they no longer go hungry when winter snow closes the passes. The centre's Golmud–Lhasa pipeline was built by the PLA in the 1970s and is still Tibet's main source of fuel. Its present commander, [[per_8mtawr]], and the commander of its high-altitude transport brigade, [[per_c6k5w3]], were both platoon leaders in [[per_ygs91h]]'s old transport group."
+
+  - id: mil_n6ppvj
+    state: "country:CN"
+    parent: mil_z8e0sx
+    type: other
+    names: {zh: "联勤保障部队第 941 医院", en: "Hospital 941 of the Joint Logistic Support Force"}
+    aliases: {zh: ["解放军第 941 医院"], en: ["PLA Hospital 941"]}
+    founded: "2018.07"
+    hq: "country:CN"
+    strength: 3000
+    commander:
+      title: {zh: "院长", en: "Director"}
+      name: {zh: "东珠才让", en: "Dondrub Tsering"}
+    offices:
+      - title: {zh: "副院长", en: "Deputy Director"}
+        name: {zh: "郗玉梅", en: "Xi Yumei"}
+    motto: {zh: "把氧气送上雪线", en: "Carrying oxygen above the snow line"}
+    equipment:
+      zh: "一千二百张床位，高原病科、高压氧科和高原病研究所，低压舱实验室，便携式增压睡袋和制氧方舱，以及派往阿里和那曲的巡回医疗队。"
+      en: "1,200 beds, departments of altitude sickness and hyperbaric oxygen, an institute of high-altitude medicine with a hypobaric chamber, portable pressurised sleeping bags and oxygen-plant shelters, and travelling medical teams for Ngari and Nagqu."
+    notes:
+      zh: "第 941 医院在西宁，前身是兰州军区在青海的一所老医院，2018 年改为现名，是全军高原医学的中心之一。它的高原病研究所有一座低压舱实验室，研究急性高原病、肺水肿和极寒缺氧的复合损伤，常派医生轮换到马斯林山的第 977 医院。2044 年起医院在阿里的边防连试用便携式增压睡袋，哨所的高原肺水肿病例减少了一半。院长[[per_3q4rj4]]是藏族，2010 年玉树地震时被解放军医疗队从倒塌的学校里救出，后来立志学医。"
+      en: "Hospital 941 is in Xining; it began as an old Lanzhou Military Region hospital in Qinghai, took its present name in 2018 and is one of the army's centres of high-altitude medicine. Its institute of high-altitude medicine has a hypobaric chamber for research on acute mountain sickness, pulmonary oedema and the combined injuries of cold and low oxygen, and it often rotates doctors to Hospital 977 at Maslin Mountain. Since 2044 it has tried portable pressurised sleeping bags with the border companies in Ngari, halving their cases of high-altitude pulmonary oedema. Its director, [[per_3q4rj4]], a Tibetan, was pulled from a collapsed school by an army medical team in the Yushu earthquake of 2010 and resolved to become a doctor."
+
+  - id: mil_y37wt9
+    state: "country:CN"
+    parent: mil_z8e0sx
+    type: brigade
+    names: {zh: "西宁联勤保障中心高原运输投送旅", en: "High-Altitude Transport and Delivery Brigade of the Xining Centre"}
+    aliases: {en: ["Xining High-Altitude Transport Brigade"]}
+    founded: "2030.04"
+    hq: "country:CN"
+    strength: 4400
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "冶成林", en: "Ye Chenglin"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "巴图孟和", en: "Batu Mönkh"}
+    motto: {zh: "雪线之上，车轮不停", en: "Above the snow line, the wheels keep turning"}
+    honours:
+      - {zh: "集体一等功（2032，川西地震经川藏线抢运物资）", en: "First-Class Merit, collective (2032, carrying supplies by the Sichuan–Tibet road after the western Sichuan earthquake)"}
+    equipment:
+      zh: "三个高原汽车营、一个无人投送营和一个保障营，高原型重型运输车约七百辆，向阿里和那曲方向投送的货运无人机网络。"
+      en: "Three high-altitude motor transport battalions, a drone delivery battalion and a support battalion, with about seven hundred heavy lorries built for altitude and the cargo-drone network serving Ngari and Nagqu."
+    notes:
+      zh: "高原运输投送旅 2030 年由西宁中心的运输投送大队扩编而成，旅部在格尔木，第一任旅长中有现任中心司令员[[per_8mtawr]]。它的车队常年跑青藏线、新藏线和川藏线，翻越唐古拉山口时要在海拔五千米以上连续行驶十几个小时；2037 年一个车队在唐古拉山口的暴风雪中受困，二十多人冻伤。2038 年旅里的无人投送营在阿里方向开通了第一条冬季无人机航线，越过海拔六千米的山口。2032 年川西地震时，车队经川藏线抢运物资，旅被记集体一等功。"
+      en: "The High-Altitude Transport and Delivery Brigade was expanded from the Xining centre's transport group in 2030, with its headquarters at Golmud; among its first commanders was the centre's present commander, [[per_8mtawr]]. Its convoys run the Qinghai–Tibet, Xinjiang–Tibet and Sichuan–Tibet roads all year round and must drive for more than ten hours on end above five thousand metres to cross the Tanggula Pass; in 2037 a convoy was trapped by a blizzard on the pass and more than twenty men were frostbitten. In 2038 its drone delivery battalion opened the first winter drone route towards Ngari, across passes of six thousand metres. In the western Sichuan earthquake of 2032 its convoys carried supplies in by the Sichuan–Tibet road, and the brigade was awarded a collective First-Class Merit."
+
+  - id: mil_w3egyv
+    state: "country:CN"
+    parent: mil_z8e0sx
+    type: regiment
+    names: {zh: "西宁联勤保障中心输油管线团", en: "Pipeline Regiment of the Xining Centre"}
+    aliases: {zh: ["格拉输油管线团"], en: ["Golmud–Lhasa Pipeline Regiment"]}
+    founded: "2016.09"
+    hq: "country:CN"
+    strength: 2800
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "晏红军", en: "Yan Hongjun"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "温小娟", en: "Wen Xiaojuan"}
+    motto: {zh: "一条油龙，千里冻土", en: "One dragon of oil across a thousand li of frozen ground"}
+    equipment:
+      zh: "格尔木至拉萨的输油管线一千多公里，十几座泵站（最高的唐古拉泵站海拔五千米以上），沿线的光纤测漏和冻土温度监测系统。"
+      en: "The Golmud–Lhasa pipeline, more than a thousand kilometres long, with a dozen pumping stations (the highest, at the Tanggula Pass, above five thousand metres) and fibre-optic leak detection and permafrost temperature monitoring along the line."
+    notes:
+      zh: "输油管线团负责格尔木至拉萨的输油管线，这条管线 1970 年代由解放军修建，是世界上海拔最高的输油管线之一，2016 年起归西宁中心管理。管线有一半以上埋在冻土里，冻土化冻会让管道变形，团里从 2034 年起分段改造冻土段，2041 年起全线铺设冻土温度传感器。唐古拉泵站的冬天气温常到零下四十度，2032 年一台主泵在严寒中停转，现任团长[[per_wyyf3f]]带两名战士抢修了十八个小时。团里的人每年都要沿管线徒步巡查一遍，叫「走油龙」。"
+      en: "The Pipeline Regiment runs the Golmud–Lhasa pipeline, built by the PLA in the 1970s and one of the highest pipelines in the world, under the Xining centre since 2016. More than half of it lies in permafrost, whose thawing bends the pipe; since 2034 the regiment has rebuilt the permafrost sections one by one, and since 2041 the whole line has carried permafrost temperature sensors. Winter at the Tanggula pumping station often reaches forty below; in 2032 a main pump stopped in the cold, and the present commander, [[per_wyyf3f]], and two soldiers worked eighteen hours to get it running again. Every year the regiment walks the line on foot, which its men call 'walking the oil dragon'."
+
+  - id: mil_rap96p
+    state: "country:CN"
+    parent: mil_4p7prd
+    type: flotilla
+    names: {zh: "东部战区海军上海基地", en: "Shanghai Base of the Eastern Theatre Navy"}
+    aliases: {zh: ["东海舰队上海基地"], en: ["Shanghai Naval Base"]}
+    founded: "1955"
+    hq: "country:CN"
+    strength: 17000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "章海峰", en: "Zhang Haifeng"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "欧阳静怡", en: "Ouyang Jingyi"}
+    motto: {zh: "长江口外，第一道门", en: "Off the mouth of the Yangtze, the first gate"}
+    equipment:
+      zh: "一个驱逐舰支队、一个综合补给舰大队、一个水警区和吴淞、长兴岛的码头，以及长江口的反水雷和海上监视力量。"
+      en: "A destroyer flotilla, a replenishment ship group, a coastal defence district and the quays at Wusong and Changxing Island, together with mine countermeasures and maritime surveillance at the mouth of the Yangtze."
+    notes:
+      zh: "上海基地是东海舰队成立时最早的基地之一，司令部在吴淞口，守着长江口和上海的海上门户。长兴岛的造船厂就在基地旁边，新下水的驱逐舰多在这里完成海试再编入支队。基地的驱逐舰参加过亚丁湾护航，2023 年第四十四批护航编队就有它的一艘驱逐舰。现任司令员[[per_3kf5nr]]在基地当过作战处处长和参谋长，副司令员[[per_ahvpew]]是基地第一位女副司令员。"
+      en: "The Shanghai Base is one of the oldest bases of the East Sea Fleet, with its headquarters at the mouth of the Wusong, guarding the Yangtze estuary and Shanghai's sea approaches. The shipyards of Changxing Island are next to it, and most new destroyers finish their sea trials here before joining a flotilla. Its destroyers have served on the Gulf of Aden escorts; one sailed with the 44th escort task force in 2023. Its commander, [[per_3kf5nr]], served here as head of operations and chief of staff, and its deputy commander, [[per_ahvpew]], is the first woman to hold that post."
+
+  - id: mil_nak6ex
+    state: "country:CN"
+    parent: mil_4p7prd
+    type: flotilla
+    names: {zh: "东部战区海军舟山基地", en: "Zhoushan Base of the Eastern Theatre Navy"}
+    aliases: {zh: ["东海舰队舟山基地"], en: ["Zhoushan Naval Base"]}
+    founded: "1955"
+    hq: "country:CN"
+    strength: 19000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "戚远航", en: "Qi Yuanhang"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "储立波", en: "Chu Libo"}
+    motto: {zh: "千岛为营，以海为家", en: "A thousand islands our camp, the sea our home"}
+    honours:
+      - {zh: "集体一等功（2041，西江特大洪水转运救灾装备）", en: "First-Class Merit, collective (2041, carrying relief equipment in the great West River flood)"}
+    equipment:
+      zh: "两个护卫舰支队、一个常规潜艇支队、一个两栖船坞运输舰大队和定海、沈家门的码头，以及舟山群岛的雷达和岸舰导弹阵地。"
+      en: "Two frigate flotillas, a conventional submarine flotilla, an amphibious transport dock group and the quays at Dinghai and Shenjiamen, together with the radar and coastal missile sites of the Zhoushan archipelago."
+    notes:
+      zh: "舟山基地以舟山群岛为家，是东部战区海军最大的基地，护卫舰和常规潜艇多半驻在这里，舰队机关所在的宁波就在海湾对面。群岛的一千多座岛屿上散布着雷达站和岸舰导弹阵地，基地的交通艇每天要跑几十个岛送水送菜。2041 年西江大洪水时，基地的两栖船坞运输舰从长江口一路南下进入珠江，向广西转运冲锋舟。现任司令员[[per_m721zj]]年轻时在[[per_2vrxkk]]的护卫舰上当航海长。"
+      en: "The Zhoushan Base makes its home in the Zhoushan archipelago and is the largest base of the Eastern Theatre Navy; most of the frigates and conventional submarines are stationed here, and Ningbo, where the fleet's headquarters stands, is just across the bay. Radar stations and coastal missile sites are scattered over the archipelago's thousand-odd islands, and the base's launches run to dozens of islands each day with water and vegetables. In the great West River flood of 2041 its amphibious transport docks sailed south from the Yangtze into the Pearl River to carry assault boats to Guangxi. Its commander, [[per_m721zj]], was navigating officer on [[per_2vrxkk]]'s frigate as a young officer."
+
+  - id: mil_r2s6qz
+    state: "country:CN"
+    parent: mil_4p7prd
+    type: flotilla
+    names: {zh: "东部战区海军福建基地", en: "Fujian Base of the Eastern Theatre Navy"}
+    aliases: {zh: ["东海舰队福建基地"], en: ["Fujian Naval Base"]}
+    founded: "1962"
+    hq: "country:CN"
+    strength: 16000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "庄雅琴", en: "Zhuang Yaqin"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "施建华", en: "Shi Jianhua"}
+    motto: {zh: "海峡西岸，枕戈待旦", en: "On the western shore of the Strait, sleeping on our spears"}
+    equipment:
+      zh: "一个两栖舰船支队（坞登舰和坦克登陆舰）、一个导弹快艇大队、一个无人舰艇大队和厦门、福州的码头。"
+      en: "An amphibious ship flotilla (dock landing ships and tank landing ships), a missile boat group, an unmanned vessel group and the quays at Xiamen and Fuzhou."
+    notes:
+      zh: "福建基地守着台湾海峡西岸，两栖舰船支队是它的主力，每年夏季在闽南的海滩上配合第 73 集团军的两栖合成旅演练登陆。基地的导弹快艇大队是东部战区海军最老的快艇部队之一，2040 年代又增编了一个无人舰艇大队。2048 年闽江洪水时，基地的登陆舰开进闽江口，把被困的群众和抢险车辆运出福州的低洼区。现任司令员[[per_as8dw0]]在两栖舰船上干了二十多年，曾在[[per_t6bm5q]]手下当支队参谋长。"
+      en: "The Fujian Base guards the western shore of the Taiwan Strait. Its amphibious ship flotilla is its mainstay and every summer rehearses landings on the beaches of southern Fujian with the 73rd Group Army's amphibious brigades. Its missile boat group is one of the oldest fast-attack units of the Eastern Theatre Navy, and in the 2040s it gained an unmanned vessel group. In the Min River flood of 2048 its landing ships came into the mouth of the Min and carried stranded residents and rescue vehicles out of Fuzhou's low-lying districts. Its commander, [[per_as8dw0]], has spent more than twenty years in amphibious ships and was flotilla chief of staff under [[per_t6bm5q]]."
+
+  - id: mil_tc8xkq
+    state: "country:CN"
+    parent: mil_en5c2e
+    type: flotilla
+    names: {zh: "南部战区海军湛江基地", en: "Zhanjiang Base of the Southern Theatre Navy"}
+    aliases: {zh: ["南海舰队湛江基地"], en: ["Zhanjiang Naval Base"]}
+    founded: "1950"
+    hq: "country:CN"
+    strength: 23000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "冼伟雄", en: "Xian Weixiong"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "符春兰", en: "Fu Chunlan"}
+    motto: {zh: "南海之门，舰队之家", en: "The gate of the South Sea, the home of the fleet"}
+    equipment:
+      zh: "两个驱逐舰支队、一个综合补给舰支队、一个测量船大队和湛江、北海的码头，以及岛礁补给和航道测量力量。"
+      en: "Two destroyer flotillas, a replenishment ship flotilla, a survey ship group and the quays at Zhanjiang and Beihai, with the island-resupply and channel-survey forces."
+    notes:
+      zh: "湛江基地与南部战区海军机关同在湛江，是南海方向驱逐舰和补给舰的母港。南海岛礁的补给从这里出发，基地的补给舰和测量船一年里有一大半时间在海上，测量岛礁之间的航道。2041 年西江大洪水时，基地的舰艇和直升机向西江下游运送了几千吨救灾物资。现任司令员[[per_kss7mf]]在这里当过参谋长，西江洪水时就是他在指挥。"
+      en: "The Zhanjiang Base shares Zhanjiang with the headquarters of the Southern Theatre Navy and is the home port of its destroyers and replenishment ships in the South China Sea. Supplies for the islands and reefs leave from here, and its replenishment and survey ships spend most of the year at sea, charting the channels between the reefs. In the great West River flood of 2041 its ships and helicopters carried several thousand tonnes of relief supplies to the lower West River. Its present commander, [[per_kss7mf]], was its chief of staff then and directed that work."
+
+  - id: mil_0xse6b
+    state: "country:CN"
+    parent: mil_en5c2e
+    type: flotilla
+    names: {zh: "南部战区海军榆林基地", en: "Yulin Base of the Southern Theatre Navy"}
+    aliases: {zh: ["南海舰队榆林基地"], en: ["Yulin Naval Base"]}
+    founded: "1950"
+    hq: "country:CN"
+    strength: 26000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "阎启航", en: "Yan Qihang"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "卢晓帆", en: "Lu Xiaofan"}
+    motto: {zh: "天涯海角，航母之港", en: "At the ends of the earth, the carriers' harbour"}
+    equipment:
+      zh: "航空母舰和两栖攻击舰的母港，一个核潜艇支队、一个驱逐舰支队、亚龙湾的潜艇洞库和三亚的舰载机保障场站。"
+      en: "The home port of the carrier and the amphibious assault ships, a nuclear submarine flotilla, a destroyer flotilla, the submarine tunnels at Yalong Bay and the carrier aviation support station at Sanya."
+    notes:
+      zh: "榆林基地在海南三亚，是南部战区海军航母编队和两栖攻击舰编队的母港，也是全军最南端的大型海军基地。基地的潜艇洞库开在亚龙湾的山体里，舰载机的保障场站离码头不远，舰载机起飞时三亚湾的游客常能看见。南部战区海军司令员[[per_kde4mq]]就是在这里的航空母舰上当副舰长和舰长的，现任基地司令员[[per_5bwv1t]]当年是她的副舰长，后来接替她任舰长。"
+      en: "The Yulin Base at Sanya on Hainan is the home port of the Southern Theatre Navy's carrier group and amphibious assault group, and the army's southernmost major naval base. Its submarine tunnels are cut into the hills of Yalong Bay, and the carrier aviation support station is close to the quays; tourists on Sanya Bay can often watch the aircraft take off. The commander of the Southern Theatre Navy, [[per_kde4mq]], served here as the carrier's executive officer and captain, and the base's present commander, [[per_5bwv1t]], was her executive officer and succeeded her in command."
+
+  - id: mil_79hay9
+    state: "country:CN"
+    parent: mil_en5c2e
+    type: flotilla
+    names: {zh: "南部战区海军广州基地", en: "Guangzhou Base of the Southern Theatre Navy"}
+    aliases: {zh: ["南海舰队广州基地"], en: ["Guangzhou Naval Base"]}
+    founded: "1950"
+    hq: "country:CN"
+    strength: 18000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "陆国梁", en: "Lu Guoliang"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "谭振邦", en: "Tan Zhenbang"}
+    motto: {zh: "珠江口上，寸海必守", en: "At the mouth of the Pearl River, every inch of sea held"}
+    equipment:
+      zh: "一个护卫舰支队、一个猎扫雷舰大队、一个水警区和黄埔、深圳的码头，以及珠江口的海上监视和反水雷力量。"
+      en: "A frigate flotilla, a mine countermeasures group, a coastal defence district and the quays at Huangpu and Shenzhen, with maritime surveillance and mine countermeasures for the Pearl River estuary."
+    notes:
+      zh: "广州基地守着珠江口，基地机关在黄埔，护卫舰支队常年在珠江口外和粤东海面巡逻。珠江口是世界上最繁忙的水域之一，基地的舰艇每年要避让几十万艘次商船，2029 年一艘护卫舰在珠江口外与外籍货轮擦碰，此后基地给所有舰艇加装了自动避碰系统。2041 年西江大洪水时，基地的护卫舰支队沿珠江水道上溯，向肇庆和梧州运送物资。现任司令员[[per_vh9vg6]]就是 2029 年那艘护卫舰的舰长。"
+      en: "The Guangzhou Base guards the mouth of the Pearl River; its headquarters is at Huangpu and its frigate flotilla patrols off the estuary and the eastern Guangdong coast all year round. The estuary is one of the busiest waters in the world, and the base's ships give way to several hundred thousand merchant passages a year; in 2029 one of its frigates grazed a foreign freighter off the estuary, and since then every ship of the base has carried automatic collision avoidance. In the great West River flood of 2041 its frigate flotilla went up the Pearl River channels to carry supplies to Zhaoqing and Wuzhou. Its present commander, [[per_vh9vg6]], was that frigate's captain in 2029."
+
+  - id: mil_dcjjfd
+    state: "country:CN"
+    parent: mil_sdpeyy
+    type: flotilla
+    names: {zh: "北部战区海军青岛基地", en: "Qingdao Base of the Northern Theatre Navy"}
+    aliases: {zh: ["北海舰队青岛基地"], en: ["Qingdao Naval Base"]}
+    founded: "1960"
+    hq: "country:CN"
+    strength: 19000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "于海涛", en: "Yu Haitao"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "尚明月", en: "Shang Mingyue"}
+    motto: {zh: "黄海潮头，首都屏障", en: "At the crest of the Yellow Sea tide, the capital's shield"}
+    equipment:
+      zh: "航空母舰的母港，两个驱逐舰支队、一个综合补给舰大队和青岛、威海的码头，以及黄海方向的反潜巡逻力量。"
+      en: "The home port of the carrier, two destroyer flotillas, a replenishment ship group and the quays at Qingdao and Weihai, with anti-submarine patrol forces facing the Yellow Sea."
+    notes:
+      zh: "青岛基地与北部战区海军机关同在青岛，是北部战区海军航母编队和驱逐舰的母港，中国的第一艘航空母舰就在这里服役。基地的驱逐舰支队擅长反潜，2034 年核潜艇编队第一次在北冰洋冰下航行时，支队的驱逐舰在冰缘担任水面保障。现任司令员[[per_5y9w0f]]年轻时是[[per_ejd1ws]]舰上的航海长，2048 年起舰队司令员又是他的老舰长。"
+      en: "The Qingdao Base shares Qingdao with the headquarters of the Northern Theatre Navy and is the home port of its carrier group and destroyers; China's first aircraft carrier entered service here. Its destroyer flotillas specialise in anti-submarine work, and in 2034, when the nuclear submarine group made the first voyage under the Arctic ice, one of their destroyers stood by at the ice edge in support. Its commander, [[per_5y9w0f]], was navigating officer on [[per_ejd1ws]]'s ship as a young officer, and since 2048 his old captain has again been his fleet commander."
+
+  - id: mil_sj7htg
+    state: "country:CN"
+    parent: mil_sdpeyy
+    type: flotilla
+    names: {zh: "北部战区海军旅顺基地", en: "Lüshun Base of the Northern Theatre Navy"}
+    aliases: {zh: ["北海舰队旅顺基地"], en: ["Lüshun Naval Base"]}
+    founded: "1960"
+    hq: "country:CN"
+    strength: 16000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "宫振东", en: "Gong Zhendong"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "隋立峰", en: "Sui Lifeng"}
+    motto: {zh: "渤海锁钥，寸水不让", en: "The key to the Bohai; not a drop of water given up"}
+    equipment:
+      zh: "一个护卫舰支队、一个扫雷舰支队（含无人扫雷艇中队）、一个水警区和旅顺、大连的码头，以及渤海海峡的反水雷和海上监视力量。"
+      en: "A frigate flotilla, a minesweeper flotilla (with an unmanned minesweeping squadron), a coastal defence district and the quays at Lüshun and Dalian, with mine countermeasures and maritime surveillance in the Bohai Strait."
+    notes:
+      zh: "旅顺基地在辽东半岛的最南端，与山东的庙岛群岛隔渤海海峡相望，守着通往天津和首都的海上门户。它的扫雷舰支队是全军最早试验无人扫雷的部队，2034 年起在渤海海峡反复演练。2043 年支队的无人艇在大连湾清除了一枚二十世纪遗留的旧水雷，是渤海水域第一次由无人艇完成的实雷处置。现任司令员[[per_a5rt64]]是满族，扫雷舰出身，主持过当年的无人扫雷试验。"
+      en: "The Lüshun Base lies at the southern tip of the Liaodong Peninsula, facing the Miaodao Islands of Shandong across the Bohai Strait, and guards the sea approaches to Tianjin and the capital. Its minesweeper flotilla was the first unit in the army to test unmanned mine clearance and has exercised in the Bohai Strait since 2034. In 2043 the flotilla's unmanned boats cleared an old twentieth-century mine in Dalian Bay, the first live mine in the Bohai disposed of by unmanned craft. Its commander, [[per_a5rt64]], a Manchu who came up through the minesweepers, ran the original unmanned clearance trials."
+
+  - id: mil_8ft5xk
+    state: "country:CN"
+    parent: mil_sdpeyy
+    type: flotilla
+    names: {zh: "北部战区海军第一潜艇基地", en: "1st Submarine Base of the Northern Theatre Navy"}
+    aliases: {zh: ["海军第一潜艇基地"], en: ["PLA Navy 1st Submarine Base"]}
+    founded: "1970"
+    hq: "country:CN"
+    strength: 10000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "毕国庆", en: "Bi Guoqing"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "郎雨涵", en: "Lang Yuhan"}
+    motto: {zh: "深海潜行，一击制胜", en: "Silent in the deep, one strike to win"}
+    honours:
+      - {zh: "集体一等功（2034，首次北冰洋冰下航行）", en: "First-Class Merit, collective (2034, the first voyage under the Arctic ice)"}
+    equipment:
+      zh: "北部战区海军的核潜艇基地：两个核潜艇支队、山体潜艇洞库、核动力维修和保障设施，以及潜艇兵的训练中心。"
+      en: "The nuclear submarine base of the Northern Theatre Navy: two nuclear submarine flotillas, submarine pens cut into the hills, nuclear-power maintenance and support facilities, and a training centre for submariners."
+    notes:
+      zh: "第一潜艇基地在青岛以东的海湾里，是中国最早的核潜艇基地，第一艘核潜艇就从这里出海。它的潜艇泊在山体洞库中，基地里的许多人一辈子没在公开场合说过自己的工作。2034 年它的核潜艇编队在北冰洋冰层下航行了二十多天，在北冰洋领地以北破冰上浮，现任基地司令员[[per_tv56w3]]的艇第一个浮出冰面。海军司令员[[per_e7gd2g]]在 2021 年到 2026 年任基地司令员，副司令员[[per_3nfcpd]]是海军第一位女核潜艇艇长。"
+      en: "The 1st Submarine Base, in a bay east of Qingdao, is China's oldest nuclear submarine base, from which the first nuclear submarine put to sea. Its boats lie in pens cut into the hills, and many of its people have never spoken in public about their work. In 2034 its nuclear submarine group sailed for more than twenty days under the Arctic ice and broke through north of the Arctic Ocean Territory; the boat of the base's present commander, [[per_tv56w3]], was the first to surface. The Commander of the Navy, [[per_e7gd2g]], commanded the base from 2021 to 2026, and its deputy commander, [[per_3nfcpd]], was the Navy's first woman to command a nuclear submarine."
+
+  - id: mil_b9ccsd
+    state: "country:CN"
+    parent: mil_mxgn0w
+    type: brigade
+    names: {zh: "两栖合成第 14 旅", en: "14th Amphibious Combined-Arms Brigade"}
+    aliases: {zh: ["陆军两栖合成第 14 旅"], en: ["14th Amphibious Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 6800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "曾庆林", en: "Zeng Qinglin"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "林巧燕", en: "Lin Qiaoyan"}
+    motto: {zh: "从海上来，向陆地去", en: "Out of the sea and onto the land"}
+    honours:
+      - {zh: "集体一等功（2048，闽江抗洪）", en: "First-Class Merit, collective (2048, the Min River flood)"}
+    equipment:
+      zh: "四个两栖合成营、一个两栖侦察营、一个火力营、一个防空营和一个勤务保障营，两栖突击车和两栖步兵战车约二百五十辆，以及一个无人作战连。"
+      en: "Four amphibious combined-arms battalions, an amphibious reconnaissance battalion, a fire support battalion, an air-defence battalion and a service support battalion, with about 250 amphibious assault vehicles and amphibious infantry fighting vehicles and an unmanned combat company."
+    notes:
+      zh: "两栖合成第 14 旅 2017 年 4 月由原第 31 集团军的一个两栖机械化师改编，旅部在闽南的海边，是第 73 集团军资格最老的两栖旅。现任集团军军长[[per_vnshp3]]在这里从排长干到旅长，集团军政治委员[[per_2c8sat]]当过它的政治委员。旅里每年夏季和东部战区海军福建基地的登陆舰一起在闽南海滩抢滩，2037 年一次训练中一辆两栖突击车在涌浪里倾覆，此后全旅的突击车都加装了自动扶正浮囊。2048 年闽江洪水时，旅里的两栖车开进福州的淹水街区运人。"
+      en: "The 14th Amphibious Combined-Arms Brigade was formed in April 2017 from an amphibious mechanised division of the old 31st Group Army; its headquarters is on the southern Fujian coast and it is the oldest amphibious brigade of the 73rd Group Army. The group army's present commander, [[per_vnshp3]], rose here from platoon leader to brigade commander, and its political commissar, [[per_2c8sat]], was the brigade's commissar. Every summer it storms the beaches of southern Fujian with the landing ships of the Eastern Theatre Navy's Fujian Base; in 2037 an assault vehicle capsized in the surf during training, and since then every vehicle in the brigade has carried automatic righting floats. In the Min River flood of 2048 its amphibious vehicles drove into the flooded streets of Fuzhou to carry people out."
+
+  - id: mil_vadc46
+    state: "country:CN"
+    parent: mil_mxgn0w
+    type: brigade
+    names: {zh: "两栖合成第 91 旅", en: "91st Amphibious Combined-Arms Brigade"}
+    aliases: {zh: ["陆军两栖合成第 91 旅"], en: ["91st Amphibious Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 6800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "蔡志坚", en: "Cai Zhijian"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "雷振华", en: "Lei Zhenhua"}
+    motto: {zh: "潜渡无声，登岸如雷", en: "Silent in the crossing, thunder on the shore"}
+    equipment:
+      zh: "四个两栖合成营、一个两栖侦察营（含蛙人分队）、一个火力营和一个勤务保障营，两栖突击车约二百四十辆，以及远程火箭炮和巡飞弹分队。"
+      en: "Four amphibious combined-arms battalions, an amphibious reconnaissance battalion with a combat-diver detachment, a fire support battalion and a service support battalion, with about 240 amphibious assault vehicles and long-range rocket and loitering-munition detachments."
+    notes:
+      zh: "两栖合成第 91 旅 2017 年 4 月由原第 31 集团军的一个步兵师改编，后来改装为两栖旅，驻在厦门以北的海边。它的两栖侦察营有一支蛙人分队，夜间潜渡是旅里的看家本领，旅长[[per_wmfq86]]就是特战旅的蛙人出身，当过这个营的营长。2042 年旅里火力营的一枚火箭弹打到了靶区外的禁航区边缘，此后海上实弹射击都要先由无人艇清场。2048 年闽江洪水时，它在福州城外筑了几公里的子堤。"
+      en: "The 91st Amphibious Combined-Arms Brigade was formed in April 2017 from an infantry division of the old 31st Group Army and later converted to amphibious work; it is stationed on the coast north of Xiamen. Its amphibious reconnaissance battalion has a combat-diver detachment, and night swims are the brigade's speciality; its commander, [[per_wmfq86]], a former combat diver of the special operations brigade, once commanded that battalion. In 2042 a rocket from its fire support battalion landed at the edge of a closed shipping zone outside the range, and since then unmanned boats clear the sea before every live firing. In the Min River flood of 2048 it threw up several kilometres of secondary levee outside Fuzhou."
+
+  - id: mil_t6668s
+    state: "country:CN"
+    parent: mil_mxgn0w
+    type: brigade
+    names: {zh: "重型合成第 86 旅", en: "86th Heavy Combined-Arms Brigade"}
+    aliases: {zh: ["陆军重型合成第 86 旅"], en: ["86th Heavy Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 6400
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "薛鹏程", en: "Xue Pengcheng"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "朱慧琳", en: "Zhu Huilin"}
+    motto: {zh: "钢铁洪流，一往无前", en: "A torrent of steel, ever forward"}
+    equipment:
+      zh: "四个重型合成营（主战坦克和履带式步兵战车）、一个无人作战营、一个炮兵营、一个防空营、一个工兵营和一个信息保障营，主战坦克约一百二十辆。"
+      en: "Four heavy combined-arms battalions (main battle tanks and tracked infantry fighting vehicles), an unmanned combat battalion, an artillery battalion, an air-defence battalion, an engineer battalion and a signals battalion, with about 120 main battle tanks."
+    notes:
+      zh: "重型合成第 86 旅是第 73 集团军唯一的重型旅，2017 年 4 月由原第 31 集团军的装甲旅改编，驻在漳州的丘陵里，坦克训练场就在龙海的红土坡上。它是集团军里的「后续梯队」，两栖旅登陆以后，它的坦克要从滚装船上开下来往纵深打。2038 年它组建了全集团军第一个无人作战营，现任副旅长[[per_s4vzg0]]就当过这个营的营长。2048 年闽江洪水时，旅里的坦克抢修车把陷在泥里的救灾车辆一辆辆拖了出来。"
+      en: "The 86th Heavy Combined-Arms Brigade is the 73rd Group Army's only heavy brigade, formed in April 2017 from an armoured brigade of the old 31st Group Army and stationed in the hills of Zhangzhou, with its tank range on the red-earth slopes of Longhai. It is the group army's follow-on echelon: once the amphibious brigades are ashore, its tanks are to roll off the ro-ro ships and strike inland. In 2038 it formed the group army's first unmanned combat battalion, which its present deputy commander, [[per_s4vzg0]], once commanded. In the Min River flood of 2048 its armoured recovery vehicles towed the bogged relief lorries out of the mud one by one."
+
+  - id: mil_f89r99
+    state: "country:CN"
+    parent: mil_p35bec
+    type: brigade
+    names: {zh: "重型合成第 12 旅", en: "12th Heavy Combined-Arms Brigade"}
+    aliases: {zh: ["陆军重型合成第 12 旅"], en: ["12th Heavy Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 6200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "鲁建勇", en: "Lu Jianyong"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "次仁顿珠", en: "Tsering Dondrub"}
+    motto: {zh: "戈壁驰骋，铁甲西风", en: "Racing across the Gobi, armour in the west wind"}
+    equipment:
+      zh: "四个重型合成营、一个炮兵营、一个防空营、一个工兵营和一个勤务保障营，高原型主战坦克约一百一十辆，以及一个地面无人战车连。"
+      en: "Four heavy combined-arms battalions, an artillery battalion, an air-defence battalion, an engineer battalion and a service support battalion, with about 110 main battle tanks adapted for altitude and an unmanned ground vehicle company."
+    notes:
+      zh: "重型合成第 12 旅是第 76 集团军的重型旅，2017 年 4 月由原第 21 集团军的装甲师改编，驻在柴达木盆地边缘，坦克要在海拔三千米的戈壁上训练。柴达木的沙尘暴一刮就是几天，旅里的坦克手练出了一套靠热成像和惯性导航开车的本事。2045 年一场沙尘暴里，现任旅长[[per_vc8qhr]]带坦克车队护送一列被困的长途客车走出了戈壁。集团军军长[[per_b3v4zp]]当参谋长时，常把它拉到昆仑山口和高原旅一起演练。"
+      en: "The 12th Heavy Combined-Arms Brigade is the 76th Group Army's heavy brigade, formed in April 2017 from an armoured division of the old 21st Group Army and stationed on the edge of the Qaidam Basin, where its tanks train on gravel desert three thousand metres up. The Qaidam's dust storms blow for days at a time, and its tank crews have learned to drive by thermal imaging and inertial navigation. In a dust storm in 2045 its present commander, [[per_vc8qhr]], led a column of tanks that escorted a stranded line of long-distance coaches out of the desert. When the group army's commander, [[per_b3v4zp]], was its chief of staff, he often took the brigade to the Kunlun Pass to exercise with the high-altitude brigades."
+
+  - id: mil_ef1tsc
+    state: "country:CN"
+    parent: mil_p35bec
+    type: brigade
+    names: {zh: "高原合成第 17 旅", en: "17th High-Altitude Combined-Arms Brigade"}
+    aliases: {zh: ["陆军高原合成第 17 旅"], en: ["17th High-Altitude Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 5800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "阿迪力·吐尔逊", en: "Adil Tursun"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "牛晓燕", en: "Niu Xiaoyan"}
+    motto: {zh: "海拔高，标准更高", en: "High altitude, higher standards"}
+    honours:
+      - {zh: "集体一等功（2041，昆仑山口暴雪救援）", en: "First-Class Merit, collective (2041, the Kunlun Pass blizzard rescue)"}
+    equipment:
+      zh: "四个高原合成营、一个炮兵营、一个防空营、一个工兵营和一个勤务保障营，高原型轮式步兵战车和突击车约一百八十辆，以及高原无人机分队。"
+      en: "Four high-altitude combined-arms battalions, an artillery battalion, an air-defence battalion, an engineer battalion and a service support battalion, with about 180 wheeled infantry fighting vehicles and assault guns built for altitude and a high-altitude drone detachment."
+    notes:
+      zh: "高原合成第 17 旅 2017 年 4 月由原第 21 集团军的一个摩步旅改编为高原旅，驻在格尔木以南，是第 76 集团军三个高原旅之一，每年在昆仑山口训练，车辆要在海拔四千米以上冷启动。现任集团军参谋长[[per_79w3gg]]在 2033 年到 2038 年任旅长，是陆军第一位女高原合成旅旅长。2041 年 12 月昆仑山口暴雪，旅里的救援分队在海拔四千七百米的公路上挖了五天，救出两百多名被困的司机和旅客，旅被记集体一等功。此后它在山口修了四座钢结构避险屋，冬天常有司机进去避风。"
+      en: "The 17th High-Altitude Combined-Arms Brigade was converted in April 2017 from a motorised infantry brigade of the old 21st Group Army; stationed south of Golmud, it is one of the 76th Group Army's three high-altitude brigades and trains every year at the Kunlun Pass, where its vehicles must start from cold above four thousand metres. The group army's present chief of staff, [[per_79w3gg]], commanded it from 2033 to 2038, the first woman to command a high-altitude brigade. In the blizzard at the Kunlun Pass in December 2041 its rescue teams dug for five days on the road at 4,700 metres and brought out more than two hundred stranded drivers and passengers, and the brigade was awarded a collective First-Class Merit. Since then it has built four steel shelters on the pass, where drivers often take refuge in winter."
+
+  - id: mil_aqcwp5
+    state: "country:CN"
+    parent: mil_p35bec
+    type: brigade
+    names: {zh: "高原合成第 182 旅", en: "182nd High-Altitude Combined-Arms Brigade"}
+    aliases: {zh: ["陆军高原合成第 182 旅"], en: ["182nd High-Altitude Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 5800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "柴国栋", en: "Chai Guodong"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "敖登格日勒", en: "Odongerel"}
+    motto: {zh: "黄河源头，雪域尖兵", en: "At the source of the Yellow River, the vanguard of the snowlands"}
+    honours:
+      - {zh: "集体一等功（2046，玛沁地震救援）", en: "First-Class Merit, collective (2046, the Maqên earthquake rescue)"}
+    equipment:
+      zh: "四个高原合成营、一个炮兵营、一个防空营（含激光防空连）、一个工兵营和一个勤务保障营，高原型突击车和步兵战车约一百七十辆。"
+      en: "Four high-altitude combined-arms battalions, an artillery battalion, an air-defence battalion with a laser air-defence company, an engineer battalion and a service support battalion, with about 170 assault guns and infantry fighting vehicles built for altitude."
+    notes:
+      zh: "高原合成第 182 旅 2017 年 4 月组建，驻在青海果洛和玉树之间的高原上，是第 76 集团军海拔最高的旅，营区周围就是黄河源的草原。旅里的防空营装备了激光防空连，是集团军的激光防空试点，副旅长[[per_ac2106]]当过这个营的营长，2037 年她还在集团军防空旅时就在柴达木第一次用激光武器击落了低空靶机。2046 年 2 月果洛玛沁冬季地震，旅里的先遣队连夜在冰雪路上走了三百公里，第二天清晨就进了震中。旅里藏族和蒙古族官兵不少，每年夏天都和牧民一起过那达慕。"
+      en: "The 182nd High-Altitude Combined-Arms Brigade was formed in April 2017 and is stationed on the plateau between Golog and Yushu in Qinghai, the highest brigade of the 76th Group Army, with the grasslands of the Yellow River's source around its camps. Its air-defence battalion has a laser air-defence company and is the group army's laser air-defence trial unit; its deputy commander, [[per_ac2106]], once commanded the battalion, and in 2037, while still in the group army's air-defence brigade, she brought down a low-flying target drone with a laser weapon in the Qaidam for the first time. In the winter earthquake at Maqên in Golog in February 2046 its advance party drove three hundred kilometres overnight on icy roads and reached the epicentre the next morning. Many of its officers and soldiers are Tibetan or Mongol, and every summer they join the herders at the Naadam."
+
+  - id: mil_bgg2pg
+    state: "country:CN"
+    parent: mil_xje3sd
+    type: brigade
+    names: {zh: "合成第 34 旅", en: "34th Combined-Arms Brigade"}
+    aliases: {zh: ["陆军合成第 34 旅", "驻北维京岛部队合成第 34 旅"], en: ["34th Cold-Weather Brigade"]}
+    founded: "2017.04"
+    hq: "poi_e9jwd7"
+    zone: [div_0tsyzy, div_q5h8zp, div_nwke3f]
+    colour: "#4E6B3A"
+    garrisons: [poi_e9jwd7, poi_rmf9wx, poi_6pdsh9]
+    strength: 7500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "托伦·布雷克瓦尔", en: "Torlen Brekkval"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "尹冬梅", en: "Yin Dongmei"}
+    motto: {zh: "冰雪为伴，寸土不让", en: "Ice and snow for company, not an inch given"}
+    honours:
+      - {zh: "集体一等功（2043，群峰暴风雪中搜救返回舱）", en: "First-Class Merit, collective (2043, recovering a returning capsule in a High Peaks blizzard)"}
+    equipment:
+      zh: "三个寒区合成营、一个装甲营、一个炮兵营、一个工兵营和一个勤务保障营，全地形履带车、雪地摩托和破冰型两栖车，以及雪谷装甲训练场和群峰寒区训练场。"
+      en: "Three cold-weather combined-arms battalions, an armoured battalion, an artillery battalion, an engineer battalion and a service support battalion, with all-terrain tracked carriers, snowmobiles and ice-breaking amphibious vehicles, and the Snow Valley Armour Range and the High Peaks Cold-Weather Training Ground."
+    notes:
+      zh: "合成第 34 旅是北维京岛唯一的陆军旅，2017 年 4 月由原北维京岛军区的寒区摩步团扩编而成，驻在雪谷营区，防区是马斯林山的雪谷、群峰和西坪。它是全军寒区作战的样板旅，领地战区司令员[[per_7q3dam]]、驻北维京岛部队司令员[[per_dga8nz]]和驻北冰洋领地部队司令员[[per_f1xa0f]]都当过它的旅长，副司令员[[per_nrt5cq]]在这里修过七年冰上道路。2043 年 1 月一个返回舱偏离落区落进群峰，旅里的越野车队在暴风雪里找了十九个小时，接出三名航天员。现任旅长[[per_xd69hn]]生在勒克尔的渔镇，在这个旅里从排长一路干上来，只离开过一年去国防大学进修。"
+      en: "The 34th Combined-Arms Brigade is the only army brigade on North Viking Island, expanded in April 2017 from the old North Viking Island Military District's cold-weather motorised infantry regiment; it is quartered at the Snow Valley Garrison and its zone is Snow Valley, the High Peaks and West Heath at Maslin Mountain. It is the army's model cold-weather brigade: the Commander of the Territories Theatre, [[per_7q3dam]], the Commander of the North Viking Island Garrison, [[per_dga8nz]], and the Commander of the Arctic Ocean Territory Garrison, [[per_f1xa0f]], have all commanded it, and the garrison's deputy commander, [[per_nrt5cq]], spent seven years building ice roads here. In January 2043 a returning capsule missed its landing zone and came down in the High Peaks; the brigade's cross-country convoy searched for nineteen hours in a blizzard and brought out the three astronauts. Its present commander, [[per_xd69hn]], was born in a Lekor fishing town and rose in the brigade from platoon leader, leaving it only for a year at the National Defence University."
+
+  - id: mil_2ad75k
+    state: "country:CN"
+    parent: mil_xje3sd
+    type: air_command
+    names: {zh: "空军第七航空基地", en: "7th Air Base"}
+    aliases: {zh: ["东营航空基地"], en: ["East Camp Air Base Command"]}
+    founded: "2017.05"
+    hq: "poi_f12qtt"
+    garrisons: [poi_f12qtt, poi_4pegdx]
+    strength: 6500
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "庞宇轩", en: "Pang Yuxuan"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "西尔耶·米尔豪格", en: "Silje Myrhaug"}
+    motto: {zh: "极夜不熄的航灯", en: "Runway lights that never go out in the polar night"}
+    equipment:
+      zh: "歼击航空兵第 71 旅（隐身战斗机三个大队）、东营场站和群峰空军靶场，以及加固机库和除冰、融雪设备。"
+      en: "The 71st Fighter Brigade (three squadrons of stealth fighters), the East Camp airfield station and the High Peaks Air Weapons Range, with hardened shelters and de-icing and snow-clearing equipment."
+    notes:
+      zh: "空军第七航空基地在马斯林山的东营，2017 年空军撤师改旅时组建，管着歼击航空兵第 71 旅和东营场站，是全军最北的战斗机基地。冬天的极夜有两个月，飞行员要在黑暗和暴风雪里起降，第 71 旅是全军最早练成全大队极夜夜航的部队。空军司令员[[per_bq4swf]]在这里待了十一年，从大队长做到基地司令员；现任司令员[[per_s4s5r1]]当年是她旅里的飞行员。副司令员[[per_j4axks]]是塔台管制员出身，2029 年在暴风雪里引导一个大队在极夜中全部安全降落。"
+      en: "The Air Force's 7th Air Base at East Camp on Maslin Mountain was formed in 2017, when the Air Force replaced its divisions with brigades, to run the 71st Fighter Brigade and the East Camp airfield station; it is the army's northernmost fighter base. The polar night lasts two months in winter, and its pilots must take off and land in darkness and blizzards; the 71st was the first brigade in the army to fly whole-squadron sorties through the polar night. The Commander of the Air Force, [[per_bq4swf]], spent eleven years here, rising from squadron commander to base commander, and the base's present commander, [[per_s4s5r1]], was a pilot in her brigade. Its deputy commander, [[per_j4axks]], a former tower controller, talked a whole squadron down safely in a polar-night blizzard in 2029."
+
+  - id: mil_yq4q6p
+    state: "country:CN"
+    parent: mil_xje3sd
+    type: air_command
+    names: {zh: "空军第八航空基地", en: "8th Air Base"}
+    aliases: {zh: ["雪谷航空基地"], en: ["Snow Valley Air Base Command"]}
+    founded: "2017.05"
+    hq: "poi_ez2t6k"
+    garrisons: [poi_ez2t6k]
+    strength: 5500
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "车怡然", en: "Che Yiran"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "包永刚", en: "Bao Yonggang"}
+    motto: {zh: "雪谷起飞，万里送达", en: "Off from Snow Valley, delivered ten thousand li away"}
+    equipment:
+      zh: "特种航空兵第 82 团（预警机和电子侦察机）、运输航空兵第 83 团（大型运输机和空投系统）和雪谷场站。"
+      en: "The 82nd Special Mission Regiment (airborne early-warning and electronic reconnaissance aircraft), the 83rd Transport Regiment (heavy transports and air-drop systems) and the Snow Valley airfield station."
+    notes:
+      zh: "空军第八航空基地在马斯林山的雪谷，2017 年组建，管着特种航空兵第 82 团和运输航空兵第 83 团。第 82 团的预警机在北冰洋上空巡逻，第 83 团的运输机是北维京岛和北冰洋领地之间的空中补给线。2028 年到 2029 年冬天补给船停航，第 83 团向北冰洋领地北岸的城镇空投药品和燃料，现任司令员[[per_z7haa0]]当时是机长，一个冬天飞了二十七个架次。空军参谋长[[per_amn8ef]]在 2033 年到 2036 年任基地司令员。"
+      en: "The Air Force's 8th Air Base at Snow Valley on Maslin Mountain was formed in 2017 to run the 82nd Special Mission Regiment and the 83rd Transport Regiment. The 82nd's early-warning aircraft patrol over the Arctic Ocean, and the 83rd's transports are the air supply line between North Viking Island and the Arctic Ocean Territory. In the winter of 2028–29, when the supply ships stopped, the 83rd air-dropped medicines and fuel to the towns on the Arctic Ocean Territory's north coast; the base's present commander, [[per_z7haa0]], was an aircraft captain then and flew twenty-seven sorties that winter. The Chief of Staff of the Air Force, [[per_amn8ef]], commanded the base from 2033 to 2036."
+
+  - id: mil_kj3t5t
+    state: "country:CN"
+    parent: mil_68tz74
+    type: air_command
+    names: {zh: "空军第十五航空基地", en: "15th Air Base"}
+    aliases: {zh: ["卡朗加航空基地"], en: ["Karanga Air Base Command"]}
+    founded: "2017.05"
+    hq: "poi_3yn82m"
+    garrisons: [poi_3yn82m]
+    strength: 2900
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "邢志豪", en: "Xing Zhihao"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "塞卢娜·塞洛迈", en: "Seluna Selomai"}
+    motto: {zh: "赤道之上，长空守望", en: "Above the equator, keeping watch over the sky"}
+    equipment:
+      zh: "歼击航空兵第 151 旅（两个战斗机大队）、卡朗加场站、一个海上监视雷达站和一个搜救直升机大队。"
+      en: "The 151st Fighter Brigade (two fighter squadrons), the Karanga airfield station, a maritime surveillance radar station and a search-and-rescue helicopter group."
+    notes:
+      zh: "空军第十五航空基地在基鲁迈的卡朗加，2017 年组建，管着歼击航空兵第 151 旅和卡朗加场站，是驻长夏群岛部队最大的单位，也是空军唯一驻在热带大洋上的战斗机基地。2034 年现任司令员[[per_hwby6k]]在海上训练时发动机空中停车，跳伞后在海上漂了十一个小时，被基鲁迈的渔民救起，当时在雷达上追踪他落海位置的就是现任副司令员[[per_n7m9h4]]。此后基地把海上监视雷达与渔船的求救信标接通，周围的渔民遇险也能被雷达看到。领地战区副司令员[[per_z7ydc1]]在 2027 年到 2031 年任基地司令员。"
+      en: "The Air Force's 15th Air Base at Karanga on Kirumai was formed in 2017 to run the 151st Fighter Brigade and the Karanga airfield station; it is the largest unit of the Everlong Summer Islands Garrison and the Air Force's only fighter base on the tropical ocean. In 2034 its present commander, [[per_hwby6k]], had an engine fail over the sea in training, ejected and drifted for eleven hours before Kirumai fishermen picked him up; the radar operator who tracked where he came down was its present deputy commander, [[per_n7m9h4]]. Since then the base has linked its maritime surveillance radar to the fishing boats' distress beacons, so that fishermen in trouble nearby also show up on its screens. The Deputy Commander of the Territories Theatre, [[per_z7ydc1]], commanded the base from 2027 to 2031."
+
+  - id: mil_bbkagh
+    state: "country:CN"
+    parent: mil_68tz74
+    type: battalion
+    names: {zh: "驻长夏群岛部队海防合成营", en: "Coastal Defence Combined-Arms Battalion of the Everlong Summer Islands Garrison"}
+    aliases: {zh: ["长夏群岛海防合成营"], en: ["Everlong Summer Coastal Defence Battalion"]}
+    founded: "2016.02"
+    hq: "div_a0nff8"
+    zone: [div_3skbd8, div_a0nff8, div_3x32j4, div_qsykjk]
+    colour: "#8A6A2A"
+    strength: 1100
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "特卢拉姆·哈努韦尔", en: "Teluram Hanuvel"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "汪子健", en: "Wang Zijian"}
+    motto: {zh: "礁盘为界，守岛如家", en: "The reef is our border; we guard the island like our home"}
+    equipment:
+      zh: "三个海防步兵连、一个岸防火力连和一个侦察连，轻型装甲巡逻车、近岸巡逻艇和海岸监视无人机。"
+      en: "Three coastal infantry companies, a coastal fire support company and a reconnaissance company, with light armoured patrol vehicles, inshore patrol boats and coastal surveillance drones."
+    notes:
+      zh: "海防合成营是驻长夏群岛部队唯一的陆上作战单位，2016 年原长夏群岛军区缩编时由一个海防团压成，营部在基鲁迈的迈萨里，防区是卡朗加空军基地周围的四个区。营里的连队沿基鲁迈海岸和礁盘巡逻，按领地法律不管治安，渔船遇险时却常常第一个赶到：2038 年它在迈萨里的礁盘上救起一条搁浅渔船上的十一名渔民。营长[[per_5wtq92]]是第一位当营长的伊武兰人，营里一半以上的官兵是在长夏群岛长大的。2049 年它第一次和卡朗加空军基地进行联合防空演练。"
+      en: "The Coastal Defence Combined-Arms Battalion is the Everlong Summer Islands Garrison's only ground combat unit, cut down from a coastal defence regiment when the old Everlong Summer Islands Military District was reduced in 2016; its headquarters is at Maisari on Kirumai, and its zone is the four districts around Karanga Air Base. Its companies patrol the Kirumai coast and reefs; under territorial law they have no part in policing, but they are often first on the scene when a fishing boat is in trouble, and in 2038 they took eleven fishermen off a boat aground on the Maisari reef. Its commander, [[per_5wtq92]], is the first Ivuran to command it, and more than half of its officers and soldiers grew up in the islands. In 2049 it held its first joint air-defence exercise with Karanga Air Base."

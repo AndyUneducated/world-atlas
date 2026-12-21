@@ -1,0 +1,628 @@
+# Armed forces (M263): Federal Republic of Vania (div_mxk885), part 1 of the subunits of its forces, laid over
+# world/military/federal-republic-of-vania.yaml (read that file first: notes, zones, ranks ladders, uniforms). Vania is
+# one of the seven military powers, so every level-2 force of 1,000 or more has subunits. This part: the 1st Armoured
+# Division's 2nd and 4th Armoured Brigades and 1st Armoured Artillery Regiment; the 2nd Mountain Infantry Division's
+# 4th and 6th Mountain Infantry Brigades and its mountain artillery battalion; the 1st Transport Wing's airlift and
+# helicopter groups; the Special Operations Command's 1st Special Operations and Mountain Reconnaissance Battalions;
+# the Logistics Command's Northern and Eastern Regional Supply Groups with their railway, fuel and convoy escort
+# battalions; the Border and Coast Guard's Eastern Command (the Rusalsk Coastal Group and the Southern Line Group, each
+# with two units) and the South Talash Patrol Group's Zovari and Sivaturi stations. Units named in the state's person
+# cards keep their names and numbers (brigades and battalions numbered by arm). Part 2:
+# federal-republic-of-vania-fill-2.yaml. Commanders' and deputies' cards:
+# world/people/cards/federal-republic-of-vania-fill-1.yaml.
+forces:
+  - id: mil_ye3jsq
+    state: div_mxk885
+    parent: mil_z8cvj7
+    type: brigade
+    names: {zh: "联邦国防军陆军第 2 装甲旅", en: "2nd Armoured Brigade"}
+    aliases: {zh: ["联邦国防军陆军第 1 装甲师第 2 装甲旅", "陆军第 2 装甲旅"], en: ["2nd Armoured Brigade of the Federal Army", "Radono Armoured Brigade"]}
+    founded: "1972"
+    hq: poi_4dxy0t
+    zone: [div_6eyxxw, div_tyxn7k, div_t7se50, div_pe8tck, div_g5sta5, div_5ae7t1]
+    colour: "#5B6A3C"
+    garrisons: [poi_4dxy0t, poi_rkga5z, poi_azmn78]
+    strength: 5200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "斯捷潘·德拉戈维奇", en: "Stepan Dragovich"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "薇斯娜·鲁日奇", en: "Vesna Ruzhich"}
+    motto: {zh: "七十二小时", en: "Seventy-two hours"}
+    honours: []
+    equipment:
+      zh: "第 6、第 8 两个装甲营和第 5 机械化步兵营，一个自行炮兵营、一个侦察连和一个无人机连，主战坦克约九十辆、步兵战车约一百辆；平板列车装车场就在拉多诺兵营的铁路支线旁。"
+      en: "The 6th and 8th Armoured Battalions and the 5th Mechanised Infantry Battalion, a self-propelled artillery battalion, a reconnaissance company and a drone company, with about ninety main battle tanks and a hundred infantry fighting vehicles; its flatcar loading ramp lies beside the railway spur at Radono Barracks."
+    notes:
+      zh: "第 2 装甲旅和师部同驻拉多诺兵营，是陆军唯一一个必须在七十二小时内装上平板列车南下布拉什科停火线的旅，防区是拉多诺、德雷日察和托明三座平原城市，加上首都北面的扎尔诺韦茨、斯特雷利诺和托波尔尼察县。装车演练原本每年秋收后一次，[[per_qw7a4k]]当旅长时改为不预先通知，[[per_3rqttn]]在任时创下五十一小时的纪录，纪录牌至今挂在兵营走廊上。2020 年谷地战争中，旅里的第 6 装甲营在下谷北口当预备队，一辆坦克也没有开进河谷，老兵们为此至今觉得欠了第 4 装甲旅一个人情。拉多诺国营农场的麦田紧挨着装甲训练场，夏收时旅里禁止坦克越过田埂，违者要去农场帮工一个星期。现任旅长[[per_mq5s43]]在这个旅当过排长、营长和副旅长。"
+      en: "The 2nd Armoured Brigade shares Radono Barracks with divisional headquarters and is the only brigade in the Army that must be loaded on flatcars and heading south to the Brashko ceasefire line within 72 hours. Its zone is the three plain cities of Radono, Drezhitsa and Tomin, with Zarnovets, Strelino and Topolnitsa County north of the capital. The loading drill used to come once a year after the harvest; [[per_qw7a4k]] made it unannounced as brigade commander, and under [[per_3rqttn]] the brigade set a record of 51 hours, whose plaque still hangs in the barracks corridor. In the Valley War of 2020 its 6th Armoured Battalion stood in reserve at the northern mouth of the Lower Valley and never sent a tank into the valley, and its veterans still feel they owe the 4th Armoured Brigade a favour. The wheat of the Radono state farm runs right up to the armoured training ground; at harvest no tank may cross a field edge, and a crew that does spends a week helping on the farm. The present commander, [[per_mq5s43]], has been a platoon leader, battalion commander and deputy commander in the brigade."
+
+  - id: mil_9bhzsv
+    state: div_mxk885
+    parent: mil_z8cvj7
+    type: brigade
+    names: {zh: "联邦国防军陆军第 4 装甲旅", en: "4th Armoured Brigade"}
+    aliases: {zh: ["联邦国防军陆军第 1 装甲师第 4 装甲旅", "陆军第 4 装甲旅"], en: ["4th Armoured Brigade of the Federal Army", "Kolovna Armoured Brigade"]}
+    founded: "1972"
+    hq: div_e83a4v
+    zone: [div_kj5gz8, div_m8s5z2, div_08je0t, div_2tssg0, div_jtkxks]
+    colour: "#8C9A62"
+    strength: 5100
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "内纳德·苏博蒂奇", en: "Nenad Subotich"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "弗拉多·科萨克", en: "Vlado Kosak"}
+    motto: {zh: "第一个进河谷", en: "First into the valley"}
+    honours:
+      - {zh: "谷地战争服役章旗带（2021，第 12 装甲营和旅炮兵营参加谷地战争）", en: "Valley War Service Medal streamer (2021; the 12th Armoured Battalion and the brigade's artillery battalion fought in the Valley War)"}
+    equipment:
+      zh: "第 12、第 14 两个装甲营和第 9 机械化步兵营，一个自行炮兵营、一个架桥连和一个无人机连，主战坦克约九十辆、步兵战车约九十五辆；营区分散在科洛夫纳城南的特里布拉内县和科洛夫卡河两岸。"
+      en: "The 12th and 14th Armoured Battalions and the 9th Mechanised Infantry Battalion, a self-propelled artillery battalion, a bridging company and a drone company, with about ninety main battle tanks and ninety-five infantry fighting vehicles; its quarters are spread over Tri Brane County south of Kolovna and both banks of the Kolovka."
+    notes:
+      zh: "第 4 装甲旅驻科洛夫纳，防区是科洛夫纳城和首都西面的维塞尔纳、亚森科沃、卢科温三市以及格拉巴尔尼克县，维塞尔纳中央军械库的外围警戒也由它派车巡逻。2020 年谷地战争中，旅里的第 12 装甲营是第一个开进下谷的坦克营，营里当时的副营长就是今天的国防部长[[per_tk0qm1]]，营史室里那张全营在普雷韦斯老桥前的合影是全旅最常被借去展览的照片。旅里的炮兵营也参加了那场战争，在下谷北口为第 12 装甲营打了四天火力支援。科洛夫卡河上的船闸和水坝让这个旅成了陆军架桥最熟练的部队，每年春汛前架桥连都要在河上搭一次浮桥给附近的村子运饲料。副总参谋长[[per_vq5hk2]]、师长[[per_qw7a4k]]和师参谋长[[per_dkf1e6]]都出自这个旅。"
+      en: "The 4th Armoured Brigade is based at Kolovna; its zone is the city of Kolovna and the three cities west of the capital, Veselna, Yasenkovo and Lukovin, with Grabarnik County, and its vehicles also patrol the outer cordon of the Veselna Central Arsenal. In the Valley War of 2020 its 12th Armoured Battalion was the first tank battalion into the Lower Valley; its deputy commander then is today's Minister of Defence, [[per_tk0qm1]], and the photograph of the whole battalion before the old bridge at Preves is the picture from the brigade most often borrowed for exhibitions. The brigade's artillery battalion fought in the same war, firing for the 12th for four days at the valley's northern mouth. The locks and dams of the Kolovka have made it the best bridging brigade in the Army, and every spring before the floods its bridging company throws a pontoon across the river to carry fodder to the villages nearby. The Deputy Chief of the General Staff, [[per_vq5hk2]], the division commander, [[per_qw7a4k]], and the division's chief of staff, [[per_dkf1e6]], all came up through this brigade."
+
+  - id: mil_17f55s
+    state: div_mxk885
+    parent: mil_z8cvj7
+    type: regiment
+    names: {zh: "联邦国防军陆军第 1 装甲炮兵团", en: "1st Armoured Artillery Regiment"}
+    aliases: {zh: ["陆军第 1 装甲炮兵团", "第 1 装甲师装甲炮兵团"], en: ["1st Armoured Artillery Regiment of the Federal Army", "Snopovo Gunners"]}
+    founded: "1974"
+    hq: div_9kryqk
+    strength: 1500
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "达里娅·斯塔尼奇", en: "Darya Stanich"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "约西普·巴比奇", en: "Yosip Babich"}
+    motto: {zh: "先听，再打", en: "Listen first, then fire"}
+    titles:
+      - {zh: "斯诺波沃炮手（拉多诺人的叫法）", en: "The Snopovo Gunners (as Radono people call it)"}
+    honours: []
+    equipment:
+      zh: "两个自行榴弹炮营共二十四门、一个多管火箭炮连六门、一个目标侦察连（炮位侦察雷达和小型无人机）和一个弹药运输连。"
+      en: "Two self-propelled howitzer battalions with 24 guns between them, a battery of six multiple rocket launchers, a target acquisition battery with counter-battery radar and small drones, and an ammunition transport company."
+    notes:
+      zh: "第 1 装甲炮兵团是第 1 装甲师的师属炮兵，团部在拉多诺城北的斯诺波沃县，两个炮兵营平时分别配属第 2、第 4 装甲旅演练。团里的目标侦察连是陆军最早用炮位侦察雷达的连队，2035 年布拉什科冲突中曾被临时借到停火线北段，三个星期里帮第 3 步兵师找出了对面十一个炮位。团里有个老规矩：实弹射击前全团要静默一分钟听风向，这就是团训「先听，再打」的来历。拉多诺的农民向团部提过多年意见，说夏天打炮吓得奶牛不出奶，2042 年起团里把夏季实弹射击挪到了德雷日察空军靶场。现任团长[[per_nbby5b]]在这个团当过排长和营长，是陆军第一位女炮兵团长。"
+      en: "The 1st Armoured Artillery Regiment is the 1st Armoured Division's divisional artillery; its headquarters is in Snopovo County north of Radono, and in peacetime its two battalions train with the 2nd and 4th Armoured Brigades respectively. Its target acquisition battery was the first in the Army to use counter-battery radar, and in the 2035 Brashko Conflict it was lent to the northern sector of the line, where in three weeks it found eleven gun positions on the other side for the 3rd Infantry Division. The regiment has an old custom of standing silent for a minute before live fire to listen to the wind, which is where its motto comes from. For years Radono farmers complained that summer gunnery frightened their cows off their milk, and since 2042 the regiment has moved its summer live fire to the Drezhitsa Air Weapons Range. The present commander, [[per_nbby5b]], was a platoon leader and battalion commander in the regiment and is the first woman to command an artillery regiment in the Army."
+
+  - id: mil_97y2nv
+    state: div_mxk885
+    parent: mil_rfddtp
+    type: brigade
+    names: {zh: "联邦国防军陆军第 4 山地步兵旅", en: "4th Mountain Infantry Brigade"}
+    aliases: {zh: ["联邦国防军陆军第 2 山地步兵师第 4 山地步兵旅", "陆军第 4 山地步兵旅"], en: ["4th Mountain Infantry Brigade of the Federal Army", "Highland Brigade"]}
+    founded: "1976"
+    hq: div_er1ca9
+    zone: [div_e4j47k]
+    colour: "#4C6B7A"
+    garrisons: [poi_3psmeb]
+    strength: 3900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "博扬·赫拉斯蒂奇", en: "Boyan Hrastich"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "戈尔达娜·维什尼奇", en: "Gordana Vishnich"}
+    motto: {zh: "雪封山，我们开路", en: "When snow closes the mountain, we open the road"}
+    honours:
+      - {zh: "谷地战争服役章旗带（2021，第 2 山地步兵营参加谷地战争）", en: "Valley War Service Medal streamer (2021; the 2nd Mountain Infantry Battalion fought in the Valley War)"}
+    equipment:
+      zh: "第 1、第 2、第 3 三个山地步兵营和高山救援连，一个山地侦察连和一个驮运骡队，全地形履带车约六十辆、骡马八十多匹，冬季每个连配滑雪排。"
+      en: "The 1st, 2nd and 3rd Mountain Infantry Battalions and the alpine rescue company, a mountain reconnaissance company and a mule train, with about sixty all-terrain tracked carriers and more than eighty mules; in winter every company has a ski platoon."
+    notes:
+      zh: "第 4 山地步兵旅守戈尔纳瓦高原省的四座城市戈尔纳瓦、鲁达诺夫、若尔特诺和斯维内茨，旅部设在鲁达诺夫的普鲁戈沃县，离铜矿的竖井不远。旅里的高山救援连是陆军最出名的连队，冬天大雪封山时替高原和阿尔沙韦提的山村送药、接产妇，师长[[per_dqs2qk]]和师参谋长[[per_ez1ge2]]都在这个连里干过。旅的第 2 山地步兵营 2020 年参加过谷地战争，后来又多次轮驻托尔卡，营里先后出过好几位将军，后来的下谷军政长官[[per_hgcdyt]]也是从这个营的排长干起来的。旅里的兵多是矿工和伐木工的子弟，每年冬季行军都从戈尔纳瓦高原冬季训练场出发，走到斯维内茨东矿坑才算结束。"
+      en: "The 4th Mountain Infantry Brigade holds the four cities of Gornava Highlands Province, Gornava, Rudanov, Zholtno and Svinets, from its headquarters in Rudanov's Prugovo County, not far from the copper mine shafts. Its alpine rescue company is the best known in the Army: when snow closes the passes in winter it carries medicine to the villages of the highlands and Arshaveti and brings women in labour down to hospital, and both the division commander, [[per_dqs2qk]], and the division's chief of staff, [[per_ez1ge2]], served in it. Its 2nd Mountain Infantry Battalion fought in the Valley War of 2020 and has been rotated through Torka many times since; several generals have come out of it, and the later Military Administrator of the Lower Valley, [[per_hgcdyt]], began there as a platoon leader. Most of its soldiers are miners' and loggers' sons, and its winter march every year starts at the Gornava Plateau Winter Training Area and ends only at the Svinets East Pit."
+
+  - id: mil_qqghxn
+    state: div_mxk885
+    parent: mil_rfddtp
+    type: brigade
+    names: {zh: "联邦国防军陆军第 6 山地步兵旅", en: "6th Mountain Infantry Brigade"}
+    aliases: {zh: ["联邦国防军陆军第 2 山地步兵师第 6 山地步兵旅", "陆军第 6 山地步兵旅"], en: ["6th Mountain Infantry Brigade of the Federal Army", "Arshaveti Brigade"]}
+    founded: "1978"
+    hq: div_mj59mz
+    zone: [div_4z3f6y]
+    colour: "#7894A0"
+    strength: 3800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "祖拉布·基克纳泽", en: "Zurab Kiknadze"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "伊沃·格拉博瓦茨", en: "Ivo Grabovats"}
+    motto: {zh: "两种话，一个旅", en: "Two tongues, one brigade"}
+    honours: []
+    equipment:
+      zh: "第 14、第 16、第 18 三个山地步兵营和一个高山连，一个工兵连和一个驮运骡队，全地形履带车约五十五辆、骡马七十多匹。"
+      en: "The 14th, 16th and 18th Mountain Infantry Battalions and an alpine company, an engineer company and a mule train, with about 55 all-terrain tracked carriers and more than seventy mules."
+    notes:
+      zh: "第 6 山地步兵旅守阿尔沙韦提自治区的察赫维、洛米斯格里和科拉什韦蒂，旅部设在察赫维城外的泽斯霍里县，是全陆军阿尔沙韦提籍官兵最多的旅，营里的通知从 2042 年起都出瓦尼亚语和阿尔沙韦提语两个版本。2030 年到 2039 年托尔卡平叛最艰难的那几年，旅里的三个营轮流进山，第 14 山地步兵营在杜赫瓦驻了六年，营长[[per_hrajh3]]在伏击中伤了右腿；那几年的两起焚村事件至今没有结案，旅里不愿谈它，也没有人否认它。现任托尔卡联合作战指挥官[[per_e00hfw]]和陆军训练司令[[per_efredp]]都出自这个旅，副师长[[per_xxt36a]]当了五年旅长。科拉什韦蒂五号坝水电站下游的峡谷是旅里的攀岩场，新兵过不了那面岩壁就不能戴雪绒花帽徽。"
+      en: "The 6th Mountain Infantry Brigade holds Tsakhvi, Lomisgeri and Korashveti in the Arshaveti Autonomous Region from headquarters in Zeskhori County outside Tsakhvi; it has more Arshavetian soldiers than any brigade in the Army, and since 2042 its battalion notices have come out in both Vanian and Arshavetian. In the hardest years of the Torka counter-insurgency, 2030 to 2039, its three battalions went into the mountains in turn; the 14th Mountain Infantry Battalion spent six years at Dukhva, where its commander, [[per_hrajh3]], was wounded in the right leg in an ambush. The two village burnings of those years are still unresolved; the brigade does not like to speak of them, and nobody in it denies them. The present Torka Joint Operations Commander, [[per_e00hfw]], and the Army's Training Commander, [[per_efredp]], both came from this brigade, and the deputy division commander, [[per_xxt36a]], commanded it for five years. The gorge below the Korashveti Dam No. 5 Power Station is its climbing ground, and a recruit who cannot get up that wall may not wear the edelweiss badge."
+
+  - id: mil_7m4xm5
+    state: div_mxk885
+    parent: mil_rfddtp
+    type: battalion
+    names: {zh: "联邦国防军陆军第 2 山地炮兵营", en: "2nd Mountain Artillery Battalion"}
+    aliases: {zh: ["第 2 山地步兵师山地炮兵营", "陆军第 2 山地炮兵营"], en: ["Mountain Artillery Battalion of the 2nd Mountain Infantry Division", "2nd Mountain Artillery Battalion of the Federal Army"]}
+    founded: "1976"
+    hq: div_9wmxcx
+    garrisons: [poi_3psmeb]
+    strength: 700
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "塔马尔·贝里泽", en: "Tamar Beridze"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "斯拉夫科·尤里希奇", en: "Slavko Yurishich"}
+    motto: {zh: "骡子走到哪，炮就打到哪", en: "Where the mule goes, the gun fires"}
+    honours: []
+    equipment:
+      zh: "三个山地炮兵连，可拆卸驮运的轻型榴弹炮十二门和重迫击炮十八门，一个驮运骡队和一个前进观察排，观察排配小型无人机。"
+      en: "Three mountain batteries with twelve light howitzers that break down for pack transport and eighteen heavy mortars, a mule train and a forward observation platoon flying small drones."
+    notes:
+      zh: "第 2 山地炮兵营是第 2 山地步兵师唯一的炮兵部队，营部在戈尔纳瓦城北的维索拉万县，射击场就在戈尔纳瓦高原冬季训练场的北坡。营里的轻型榴弹炮能拆成七块由骡子驮上山脊，全营每年冬季行军都要和步兵走完全程，骡队的驭手多是高原上赶驮马人家的孩子。2034 年托尔卡平叛期间，营里的一个连在杜赫瓦以北的山口上驻了两年，为第 14 山地步兵营提供火力，此后营里定下规矩：山村一公里以内不打炮，除非村民先撤出。营里一直养着二十多匹骡子，退役的骡子送给高山救援连驮药品，不卖给屠宰场。"
+      en: "The 2nd Mountain Artillery Battalion is the 2nd Mountain Infantry Division's only artillery; its headquarters is in Visoravan County north of Gornava, and its range is on the north slope of the Gornava Plateau Winter Training Area. Its light howitzers break down into seven loads for mules to carry up the ridges, the whole battalion walks the full winter march with the infantry, and its muleteers are mostly the children of the highland pack-horse families. During the Torka counter-insurgency one of its batteries spent two years from 2034 on a pass north of Dukhva supporting the 14th Mountain Infantry Battalion, and the battalion has since held to a rule that it fires no round within a kilometre of a mountain village unless the villagers have left first. It keeps more than twenty mules, and those retired from service go to the alpine rescue company to carry medicine rather than being sold to the slaughterhouse."
+
+  - id: mil_14r2fs
+    state: div_mxk885
+    parent: mil_rr6fpa
+    type: other
+    names: {zh: "空军第一运输联队运输机大队", en: "Airlift Group of the 1st Transport Wing"}
+    aliases: {zh: ["第一运输联队运输机大队", "联邦空军运输机大队"], en: ["1st Transport Wing Airlift Group", "Airlift Group, Federal Air Force"]}
+    founded: "1974"
+    hq: poi_fx0ehh
+    garrisons: [poi_fx0ehh]
+    strength: 760
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "安德烈·兹沃尼奇", en: "Andrey Zvonich"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "索尼娅·特拉夫尼奇", en: "Sonya Travnich"}
+    motto: {zh: "跑道短一点也能落", en: "A shorter runway will do"}
+    honours: []
+    equipment:
+      zh: "十架中型运输机（第 11 运输机中队）和专机中队的四架公务机，一个空投连和一个装卸排。"
+      en: "Ten medium transport aircraft in the 11th Airlift Squadron, the four executive jets of the VIP squadron, an airdrop company and a loading platoon."
+    notes:
+      zh: "运输机大队是第一运输联队的固定翼部分，驻维塞尔纳空军运输基地，下辖第 11 运输机中队和专机中队。冬天大雪封山时，大队的运输机给戈尔纳瓦高原和阿尔沙韦提的山村空投面粉和药品，山民管它们叫「白鸟」，空投连的伞包上至今印着一只白鸟。专机中队负责联邦总统、总理和部长们的出行，联队长[[per_bc42w4]]当过四年专机中队中队长，按规定专机飞行员在机上不得和乘客谈政治。大队的飞行员练短跑道起降是在斯特拉日机场，那条跑道只有一千二百米，两头都是海。"
+      en: "The Airlift Group is the fixed-wing half of the 1st Transport Wing, based at Veselna Air Transport Base with the 11th Airlift Squadron and the VIP squadron under it. When snow closes the roads in winter its transports drop flour and medicine to the villages of the Gornava Highlands and Arshaveti, whose people call them 'the white birds', and the airdrop company's parachute packs still carry a printed white bird. The VIP squadron flies the Federal President, the Chancellor and ministers; the wing commander, [[per_bc42w4]], commanded it for four years, and its pilots are forbidden to talk politics with passengers on board. The group's pilots practise short-field landings at Strazh Airport, whose runway is only 1,200 metres long with the sea at both ends."
+
+  - id: mil_fx0f42
+    state: div_mxk885
+    parent: mil_rr6fpa
+    type: other
+    names: {zh: "空军第一运输联队直升机大队", en: "Helicopter Group of the 1st Transport Wing"}
+    aliases: {zh: ["第一运输联队直升机大队", "联邦空军直升机大队"], en: ["1st Transport Wing Helicopter Group", "Helicopter Group, Federal Air Force"]}
+    founded: "1985"
+    hq: poi_fx0ehh
+    garrisons: [poi_fx0ehh, poi_n9a64b]
+    strength: 820
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "莉迪娅·奥斯托伊奇", en: "Lidiya Ostoyich"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "塔里克·梅米舍维奇", en: "Tarik Memishevich"}
+    motto: {zh: "天黑以后也飞", en: "We fly after dark too"}
+    honours: []
+    equipment:
+      zh: "二十四架运输和医疗直升机，分属第 12 运输直升机中队和医疗后送直升机中队，另有斯韦滕联邦政府直升机场的直升机分队。"
+      en: "Twenty-four transport and medical helicopters in the 12th Transport Helicopter Squadron and the medical evacuation helicopter squadron, and the helicopter flight at the Sveten Federal Government Heliport."
+    notes:
+      zh: "直升机大队驻维塞尔纳空军运输基地，下辖第 12 运输直升机中队、医疗后送直升机中队和斯韦滕联邦政府直升机场的分队。医疗后送直升机中队是 2030 年代为托尔卡山区和布拉什科停火线建起来的，2035 年它的直升机在炮火下从乌兹达尔北部接出伤员，那次带队的就是今天的联队长[[per_bc42w4]]，副联队长[[per_yd76n7]]也在那几架飞机上。大队规定后送直升机在托尔卡山里可以夜间起降，这在联邦空军里是唯一的例外。斯韦滕分队平时接送总理和部长，冬天也常被借去给戈尔纳瓦矿区急救直升机场接重伤的矿工。"
+      en: "The Helicopter Group at Veselna Air Transport Base has under it the 12th Transport Helicopter Squadron, the medical evacuation helicopter squadron and the flight at the Sveten Federal Government Heliport. The medevac squadron was built up in the 2030s for the Torka mountains and the Brashko ceasefire line; in 2035 its helicopters brought the wounded out of northern Uzdal under fire, led by today's wing commander, [[per_bc42w4]], with the deputy wing commander, [[per_yd76n7]], flying in the same formation. Its medevac crews may land at night in the Torka mountains, the only such exception in the Federal Air Force. The Sveten flight carries the Chancellor and ministers, and in winter it is often lent to the Gornava Mining District Air Ambulance Base to bring out badly injured miners."
+
+  - id: mil_mraa1t
+    state: div_mxk885
+    parent: mil_wwf4vs
+    type: battalion
+    names: {zh: "特种作战司令部第 1 特种作战营", en: "1st Special Operations Battalion"}
+    aliases: {zh: ["联邦国防军特种作战司令部第 1 特种作战营", "第 1 特种作战营"], en: ["1st Special Operations Battalion of the Federal Armed Forces"]}
+    founded: "1998"
+    hq: div_1gesyb
+    strength: 640
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "达米尔·克内热维奇", en: "Damir Knezhevich"}
+    offices:
+      - title: {zh: "营军士长", en: "Battalion Chief Warrant Officer"}
+        name: {zh: "兹德拉夫科·佩罗维奇", en: "Zdravko Perovich"}
+    motto: {zh: "不留名字", en: "We leave no names"}
+    honours: []
+    equipment:
+      zh: "三个特种作战连和一个支援连，配夜视器材、轻型突击车、小型无人机和山地机动装备；营里有一个人质营救排，与联邦警察特警队轮流值班。"
+      en: "Three special operations companies and a support company, with night-vision kit, light assault vehicles, small drones and mountain mobility gear; a hostage rescue platoon in the battalion shares a duty roster with the Federal Police special unit."
+    notes:
+      zh: "第 1 特种作战营是特种作战司令部最老的营，1998 年与司令部同时组建，驻斯特雷利诺航港区，营区和联邦警察特警训练中心隔着一条铁丝网。营里的兵从陆军和海军陆战队的志愿兵中选拔，海军陆战队司令[[per_5xjg16]]当年就在这里交流任职当过连长。营的行动和司令部的其他行动一样，只向联邦议院国防委员会的闭门会议报告，2037 年修正案之后每次国内行动结束都要由司令部法律顾问[[per_a4mvf4]]审核后报人权专员公署；营里的人说，写报告比打仗累。副司令[[per_r29xk3]]在这里当过副营长和营长。"
+      en: "The 1st Special Operations Battalion is the oldest in the Special Operations Command, formed with it in 1998 and based in Strelino's Air Harbour District, its compound separated from the Federal Police Special Unit Training Centre by a single wire fence. Its soldiers are picked from volunteers in the Army and the Marines; the commander of the Marines, [[per_5xjg16]], once served here on exchange as a company commander. Like the command's other operations its work is reported only to closed sessions of the Federal Assembly's defence committee, and since the 2037 amendment every domestic operation is checked afterwards by the command's legal adviser, [[per_a4mvf4]], before going to the Office of the Human Rights Commissioner; its men say the report is harder than the fight. The deputy commander, [[per_r29xk3]], was its deputy commander and then its commander."
+
+  - id: mil_72s40d
+    state: div_mxk885
+    parent: mil_wwf4vs
+    type: battalion
+    names: {zh: "特种作战司令部山地侦察营", en: "Mountain Reconnaissance Battalion"}
+    aliases: {zh: ["联邦国防军特种作战司令部山地侦察营", "联邦特种作战司令部山地侦察营"], en: ["Mountain Reconnaissance Battalion of the Special Operations Command"]}
+    founded: "2003"
+    hq: div_b9t9ac
+    garrisons: [poi_mbr56z]
+    strength: 720
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "达维特·恰克韦塔泽", en: "Davit Chakvetadze"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "卡佳·斯特尔马茨", en: "Katya Strmats"}
+    motto: {zh: "林子里也有眼睛", en: "The forest has eyes too"}
+    honours: []
+    equipment:
+      zh: "三个山地侦察连和一个通信连，配远程观察器材、小型无人机、雪地和攀岩装备；常年有一个连在托尔卡山林里轮值。"
+      en: "Three mountain reconnaissance companies and a signals company, with long-range observation kit, small drones and snow and climbing gear; one company is always on rotation in the Torka forests."
+    notes:
+      zh: "山地侦察营 2003 年组建，营部在斯特雷利诺城北的拉兹多尔县，但营里的人一年有一半时间在托尔卡山林里，托尔卡山谷巡逻基地后面有它的一排板房。2030 年托尔卡叛乱爆发后，营里的侦察小组常年在黑冷杉县和鹿口县的林子里潜伏，具体行动从不公开。现任司令[[per_h3d3km]]当过副营长和营长，此后[[per_9dk900]]接任五年，两人都是从这个营的连长做起的。营里的阿尔沙韦提籍官兵占三分之一，能听懂托尔卡山民口音的人在营里最吃香。"
+      en: "The Mountain Reconnaissance Battalion was formed in 2003 with its headquarters in Razdol County north of Strelino, but its men spend half the year in the Torka forests, where it keeps a row of huts behind the Torka Valley Patrol Base. Since the Torka Insurgency began in 2030 its reconnaissance teams have lain up year round in the woods of Black Fir and Deer Pass Counties, and none of their operations is made public. The present commander of the Special Operations Command, [[per_h3d3km]], was its deputy commander and commander, and [[per_9dk900]] for five after him; both began as company commanders in it. A third of its soldiers are Arshavetian, and those who can follow the Torka mountain dialect are the most sought after."
+
+  - id: mil_c41c58
+    state: div_mxk885
+    parent: mil_ev4pke
+    type: other
+    names: {zh: "后勤司令部北部地区补给大队", en: "Northern Regional Supply Group"}
+    aliases: {zh: ["联邦国防军后勤司令部北部地区补给大队", "北部地区补给大队"], en: ["Northern Regional Supply Group of the Logistics Command"]}
+    founded: "1971"
+    hq: div_xfg9cv
+    strength: 2500
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "拉多万·塞库利奇", en: "Radovan Sekulich"}
+    offices:
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "叶莲娜·马蒂耶维奇", en: "Yelena Matiyevich"}
+    motto: {zh: "车皮不等人", en: "The wagons wait for no one"}
+    honours: []
+    equipment:
+      zh: "第 1 铁路运输营、军用油料营、两个仓库连和一个汽车运输连，管理维塞尔纳西货场的军用站台和首都以北的六个补给仓库。"
+      en: "The 1st Railway Transport Battalion, the Military Fuel Battalion, two depot companies and a motor transport company; it runs the military platforms at the Veselna West Freight Yards and six supply depots north of the capital."
+    notes:
+      zh: "北部地区补给大队负责首都、上奥斯塔瓦省和戈尔纳瓦高原各部队的给养、油料和铁路运输，大队部设在维塞尔纳西货场区，离中央军械库的铁路支线只有两站路。第 1 装甲师的七十二小时装车演练全靠这个大队调车皮，演练开始的电话打到大队部，值班员要在两小时内报出能用的平板车数量。后勤副司令[[per_n2wzjz]]在 2036 年到 2040 年当过大队长，任内把高原上的冬季仓库从三个扩到五个。大队部的会议室挂着一张 1996 年北方平原大洪水时的照片，照片上的军用列车在齐膝深的水里给拉多诺运面粉。"
+      en: "The Northern Regional Supply Group supplies the units of the capital, Upper Ostava and the Gornava Highlands with food, fuel and rail transport from its headquarters in Veselna's West Freight Yards District, two stops from the Central Arsenal's railway spur. The 1st Armoured Division's 72-hour loading drill depends on its wagons: when the call comes, the duty officer has two hours to report how many flatcars are available. The deputy commander of the Logistics Command, [[per_n2wzjz]], led the group from 2036 to 2040 and raised the number of winter depots in the highlands from three to five. In its conference room hangs a photograph from the great flood on the northern plain in 1996: a military train knee-deep in water, carrying flour to Radono."
+
+  - id: mil_aeyt42
+    state: div_mxk885
+    parent: mil_c41c58
+    type: battalion
+    names: {zh: "后勤司令部第 1 铁路运输营", en: "1st Railway Transport Battalion"}
+    aliases: {zh: ["联邦国防军后勤司令部第 1 铁路运输营", "第 1 铁路运输营"], en: ["1st Railway Transport Battalion of the Logistics Command"]}
+    founded: "1971"
+    hq: div_7m5ret
+    garrisons: [poi_sv0q8m]
+    strength: 900
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "米罗斯拉夫·列皮奇", en: "Miroslav Lepich"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "塔佳娜·戈伊科维奇", en: "Tatyana Goykovich"}
+    motto: {zh: "七十二小时从这里开始", en: "The 72 hours start here"}
+    honours: []
+    equipment:
+      zh: "三个铁路运输连和一个装卸连，两台调车机车、一百二十节平板车和棚车，以及一个线路抢修排。"
+      en: "Three railway transport companies and a loading company, with two shunting locomotives, 120 flatcars and box wagons and a track repair platoon."
+    notes:
+      zh: "第 1 铁路运输营驻拉多诺编组站区，营部就在拉多诺机务段对面，平板车停在第 2 装甲旅的装车场旁边，坦克上车时营里的人负责捆绑和挂钩。后勤司令[[per_yqkj7c]]在 2026 年到 2030 年当过营长，她在任时把平板车的固定方法从铁链改成了快速锁扣。营里的线路抢修排是全军唯一会修铁路道岔的部队，联邦铁路公司在冬季常借它去清理被雪压坏的道岔。营里的老兵说，拉多诺站的站长和营长每周要喝一次咖啡，不然车皮就排不开。"
+      en: "The 1st Railway Transport Battalion is based in Radono's Marshalling Yard District, its headquarters facing the Radono Locomotive Depot, and its flatcars stand beside the 2nd Armoured Brigade's loading ramp; when the tanks go aboard, its men do the lashing and coupling. The commander of the Logistics Command, [[per_yqkj7c]], led the battalion from 2026 to 2030 and replaced the chains on its flatcars with quick-release locks. Its track repair platoon is the only unit in the forces that can mend railway points, and in winter the federal railway company often borrows it to clear points broken by snow. Old hands say the stationmaster at Radono and the battalion commander must have coffee once a week, or the wagons will not fit."
+
+  - id: mil_thg1m9
+    state: div_mxk885
+    parent: mil_c41c58
+    type: battalion
+    names: {zh: "后勤司令部军用油料营", en: "Military Fuel Battalion"}
+    aliases: {zh: ["联邦国防军后勤司令部军用油料营", "军用油料营"], en: ["Military Fuel Battalion of the Logistics Command"]}
+    founded: "1979"
+    hq: div_85xpqk
+    strength: 880
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "林嘉宁", en: "Lin Jianing"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "戈兰·蒂莫蒂奇", en: "Goran Timotich"}
+    motto: {zh: "一滴也不洒", en: "Not a drop spilled"}
+    honours: []
+    equipment:
+      zh: "两个油罐车连、一个野战输油管线连和一个油料化验排，油罐车约八十辆、可拆装野战管线六十公里。"
+      en: "Two tanker companies, a field pipeline company and a fuel laboratory platoon, with about eighty tankers and sixty kilometres of field pipeline that can be laid and taken up."
+    notes:
+      zh: "军用油料营驻维塞尔纳城外的弗尔博沃县，营区里有全军最大的地下油库，库顶是一片苹果园。2035 年布拉什科冲突中，营里在五天里把野战输油管线接到了停火线北段，当时的营长就是今天的后勤副司令[[per_n2wzjz]]，管线的一段至今埋在维德里纳以北的麦田下面。营里的油料化验排每年抽检全军的燃油，2044 年查出一批供应商掺水的柴油，此后联邦国防部改了采购合同。营里女兵比例全军最高，化验排的十二个人里有九个是女性。"
+      en: "The Military Fuel Battalion is based in Vrbovo County outside Veselna, where its compound holds the largest underground fuel store in the forces under an apple orchard. In the 2035 Brashko Conflict it laid a field pipeline to the northern sector of the line in five days under its then commander, today's deputy commander of the Logistics Command, [[per_n2wzjz]], and a stretch of that pipeline still lies under the wheat north of Vidrina. Its fuel laboratory platoon samples the whole forces' fuel every year; in 2044 it caught a supplier watering diesel, and the Federal Ministry of Defence rewrote its purchase contracts. It has the highest share of women of any battalion in the forces: nine of the laboratory platoon's twelve are women."
+
+  - id: mil_t8jc72
+    state: div_mxk885
+    parent: mil_ev4pke
+    type: other
+    names: {zh: "后勤司令部东部地区补给大队", en: "Eastern Regional Supply Group"}
+    aliases: {zh: ["联邦国防军后勤司令部东部地区补给大队", "东部地区补给大队"], en: ["Eastern Regional Supply Group of the Logistics Command"]}
+    founded: "1971"
+    hq: div_dg7kb6
+    strength: 2500
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "布兰科·约基奇", en: "Branko Yokich"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "塞尔玛·卡迪奇", en: "Selma Kadich"}
+    motto: {zh: "路断了，再接上", en: "If the road is cut, join it again"}
+    honours: []
+    equipment:
+      zh: "第 2 铁路运输营、托尔卡车队护送营、两个仓库连和一个车辆维修连，管理利斯特万、托尔卡和杜赫瓦的补给仓库。"
+      en: "The 2nd Railway Transport Battalion, the Torka Convoy Escort Battalion, two depot companies and a vehicle repair company; it runs the supply depots at Listvan, Torka and Dukhva."
+    notes:
+      zh: "东部地区补给大队负责布拉什科停火线、鲁萨尔斯克海岸和托尔卡各部队的补给，大队部设在利斯特万汽车厂区，和利斯特万汽车公司的大修车间隔街相望。托尔卡的补给全靠一条时常被游击队截断的公路，2030 年起大队下设了车队护送营，此后托尔卡驻军的每一车面粉和弹药都要由它押送。2044 年联邦审计院批评的两份维修合同里有一份是这个大队经手的，此后大队部的门口贴着审计院报告的摘要。大队的仓库连每年冬天在杜赫瓦囤三个月的口粮，以防大雪和伏击同时封住公路。"
+      en: "The Eastern Regional Supply Group supplies the units on the Brashko ceasefire line, the Rusalsk coast and in Torka from its headquarters in Listvan's Motor Works District, across the street from the Listvan Motor Company's overhaul shops. Supplies for Torka depend on a single road the guerrillas often cut, so in 2030 the group was given a convoy escort battalion, and since then every lorry of flour and ammunition for the Torka garrison has gone under its guard. One of the two repair contracts the Federal Court of Audit criticised in 2044 passed through this group, and a summary of the report has been pinned up at its headquarters door ever since. Each winter its depot companies stock three months' rations at Dukhva in case snow and ambush close the road together."
+
+  - id: mil_249ehw
+    state: div_mxk885
+    parent: mil_t8jc72
+    type: battalion
+    names: {zh: "后勤司令部第 2 铁路运输营", en: "2nd Railway Transport Battalion"}
+    aliases: {zh: ["联邦国防军后勤司令部第 2 铁路运输营", "第 2 铁路运输营"], en: ["2nd Railway Transport Battalion of the Logistics Command"]}
+    founded: "1972"
+    hq: div_0wxmr4
+    strength: 880
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "维克托·斯坦科维奇", en: "Viktor Stankovich"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "马蒂娜·绍拉克", en: "Martina Sholak"}
+    motto: {zh: "最后一站也是站", en: "The last stop is a stop too"}
+    honours: []
+    equipment:
+      zh: "三个铁路运输连和一个装卸连，两台调车机车、约一百节平板车和棚车，一列装甲救援列车。"
+      en: "Three railway transport companies and a loading company, with two shunting locomotives, about a hundred flatcars and box wagons and an armoured recovery train."
+    notes:
+      zh: "第 2 铁路运输营驻利斯特万城南的尼佐维耶县，负责从利斯特万到托尔卡站和停火线后方的军用铁路运输。2020 年谷地战争中，营里的列车把第 4 装甲旅的坦克一夜之间运到了下谷北口，后勤副司令[[per_n2wzjz]]年轻时在这个营当过五年连长。2035 年布拉什科冲突时，营里的装甲救援列车在利斯特万以南的铁路上拖回过三列被炮火打坏的车皮。托尔卡站是这条线的终点，站台上有营里一个排常驻，冬天要负责给道岔烧火化冰。"
+      en: "The 2nd Railway Transport Battalion is based in Nizovye County south of Listvan and runs the military railway from Listvan to Torka Station and to the rear of the ceasefire line. In the Valley War of 2020 its trains carried the 4th Armoured Brigade's tanks to the northern mouth of the Lower Valley in a single night, and the deputy commander of the Logistics Command, [[per_n2wzjz]], was a company commander in it for five years as a young officer. In the 2035 Brashko Conflict its armoured recovery train hauled three shell-damaged trains back along the line south of Listvan. Torka Station is the end of the line; a platoon of the battalion lives on the platform, and in winter it keeps fires going to thaw the points."
+
+  - id: mil_5y7qa4
+    state: div_mxk885
+    parent: mil_t8jc72
+    type: battalion
+    names: {zh: "托尔卡车队护送营", en: "Torka Convoy Escort Battalion"}
+    aliases: {zh: ["联邦国防军后勤司令部车队护送营", "后勤司令部托尔卡车队护送营"], en: ["Convoy Escort Battalion of the Logistics Command"]}
+    founded: "2030"
+    hq: poi_xyqk0g
+    garrisons: [poi_xyqk0g]
+    strength: 900
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "德扬·拉夫里奇", en: "Deyan Lavrich"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "吉加·齐克劳里", en: "Giga Tsiklauri"}
+    motto: {zh: "每一车都到", en: "Every lorry arrives"}
+    honours:
+      - {zh: "联邦国防军荣誉十字银质（集体授予，2033，杜赫瓦以北突围）", en: "Federal Defence Force Cross of Honour in Silver (conferred on the battalion, 2033, for the breakout north of Dukhva)"}
+    equipment:
+      zh: "三个护送连和一个工兵排雷连，轮式装甲车约四十辆、扫雷车六辆、救援车和小型无人机。"
+      en: "Three escort companies and an engineer mine-clearing company, with about forty wheeled armoured vehicles, six mine-clearing vehicles, recovery vehicles and small drones."
+    notes:
+      zh: "托尔卡车队护送营是 2030 年托尔卡叛乱爆发后组建的，首任营长就是今天的后勤司令[[per_yqkj7c]]，2032 年车队在杜赫瓦以北遇伏，她指挥全营突围，此后营里每年这一天都要沿那段公路走一趟。营部在杜赫瓦军用车辆维修场，护送的车队从利斯特万出发，经杜赫瓦到托尔卡，全程两百多公里，营里给每一个弯道都编了号。第 22 山地步兵营营长[[per_nxhjx2]]当过四年副营长。营里规定，护送车队遇到出殡和赶羊的队伍一律停车让行，这条规定在山民中比营的番号更出名。"
+      en: "The Torka Convoy Escort Battalion was formed in 2030 when the Torka Insurgency broke out. Its first commander was today's commander of the Logistics Command, [[per_yqkj7c]]; when a convoy was ambushed north of Dukhva in 2032 she led the battalion out, and every year since the battalion has walked that stretch of road on the anniversary. Its headquarters is at the Dukhva Military Vehicle Workshop, and its convoys run more than two hundred kilometres from Listvan through Dukhva to Torka, along a road on which the battalion has numbered every bend. The commander of the 22nd Mountain Infantry Battalion, [[per_nxhjx2]], was its deputy commander for four years. Its rule that a convoy stops and gives way to any funeral or flock of sheep is better known among the mountain people than its name."
+
+  - id: mil_83n4hs
+    state: div_mxk885
+    parent: mil_36renz
+    type: coast_guard
+    names: {zh: "东部司令部鲁萨尔斯克海岸大队", en: "Rusalsk Coastal Group of the Eastern Command"}
+    aliases: {zh: ["边防和海岸警卫队鲁萨尔斯克海岸大队", "鲁萨尔斯克海岸大队"], en: ["Rusalsk Coastal Group of the Border and Coast Guard", "Rusalsk Coastal Group"]}
+    founded: "1973"
+    hq: poi_7fy002
+    zone: [div_skachj, div_34x10b]
+    colour: "#2E7D6B"
+    garrisons: [poi_7fy002, poi_nyhfdn]
+    strength: 2750
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "博里斯·奥雷什科维奇", en: "Boris Oreshkovich"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "尼娜·帕夫利奇", en: "Nina Pavlich"}
+    motto: {zh: "先救人，再查船", en: "Rescue first, inspect after"}
+    honours: []
+    equipment:
+      zh: "鲁萨尔斯克巡逻艇中队和东部海岸警卫航空中队，巡逻艇十几艘、救援船一艘、巡逻无人机和搜救直升机，以及鲁萨尔斯克渔港的检查站。"
+      en: "The Rusalsk Patrol Boat Squadron and the Eastern Coast Guard Air Squadron, with more than a dozen patrol boats, a rescue ship, patrol drones and rescue helicopters, and the checkpoint at the Rusalsk fishing harbour."
+    notes:
+      zh: "鲁萨尔斯克海岸大队的前身是鲁萨尔斯克海岸警卫站，2040 年东部司令部改编时改称大队，站长也改称大队长，驻地仍是鲁萨尔斯克海岸警卫站，防区是鲁萨尔斯克城的渔夫湾区和柳岸区。总监[[per_y4r4j6]]和东部司令[[per_8266km]]都当过这个站的站长。2035 年布拉什科冲突中，站里的巡逻艇和征来的渔船从鲁萨尔斯克以南的海岸撤出了两千多名平民，这是警卫队历史上最大的一次撤离，站里每年在那一天把渔港里的船都挂上旗。大队的日常是渔港检查和海上搜救，渔夫湾的渔民和它吵了几十年禁渔期，出了事第一个打的电话还是它。"
+      en: "The Rusalsk Coastal Group was the Rusalsk Coast Guard Station until the Eastern Command was reorganised in 2040, when it became a group and its station head a group commander; it is still quartered at the Rusalsk Coast Guard Station, and its zone is the city's Fishermen's Bay and Willow Shore Districts. The Director of the Guard, [[per_y4r4j6]], and the commander of the Eastern Command, [[per_8266km]], have both been station head here. In the 2035 Brashko Conflict its patrol boats and requisitioned fishing boats took more than two thousand civilians off the coast south of Rusalsk, the largest evacuation in the Guard's history, and on that day every year the station dresses every boat in the fishing harbour with flags. Its daily work is harbour inspection and rescue at sea; the Fishermen's Bay fishermen have argued with it about closed seasons for decades, and when something goes wrong it is still the first number they call."
+
+  - id: mil_dbhace
+    state: div_mxk885
+    parent: mil_83n4hs
+    type: flotilla
+    names: {zh: "鲁萨尔斯克巡逻艇中队", en: "Rusalsk Patrol Boat Squadron"}
+    aliases: {zh: ["边防和海岸警卫队鲁萨尔斯克巡逻艇中队", "东部司令部巡逻艇中队"], en: ["Rusalsk Patrol Boat Squadron of the Border and Coast Guard"]}
+    founded: "1973"
+    hq: poi_7fy002
+    zone: [div_skachj, div_34x10b]
+    colour: "#25695A"
+    strength: 990
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "克雷希米尔·巴什基奇", en: "Kreshimir Bashkich"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "莉娅·科斯蒂奇", en: "Liya Kostich"}
+    motto: {zh: "灯亮着就有人", en: "While the lamp burns, someone is there"}
+    honours: []
+    equipment:
+      zh: "巡逻艇十四艘、救援船「鲁萨尔卡」号一艘、两艘登临快艇，以及渔港码头上的值班室和修船台。"
+      en: "Fourteen patrol boats, the rescue ship Rusalka and two boarding launches, with the duty room and slipway on the fishing harbour quay."
+    notes:
+      zh: "鲁萨尔斯克巡逻艇中队是鲁萨尔斯克海岸大队的海上力量，艇停在渔港东侧的警卫队码头，防区是渔夫湾区和柳岸区外的海面。中队的巡逻艇不得驶近停火线延伸到海上的那条线，艇长们每天要和梅贾海岸地段的国防军联络官对一次浮标位置。2035 年的撤离中，中队的十一艘艇在四天里往返了八十多趟，救援船「鲁萨尔卡」号一次装过三百人，这艘船至今还在服役，船舱里挂着当年乘客写的感谢信。中队值班室的灯一年到头不关，渔民的妻子们说只要那盏灯亮着就能睡着。"
+      en: "The Rusalsk Patrol Boat Squadron is the Rusalsk Coastal Group's force at sea; its boats lie at the Guard's quay on the east side of the fishing harbour, and its zone is the water off the Fishermen's Bay and Willow Shore Districts. Its boats may not approach the line where the ceasefire runs out to sea, and every day its skippers check the buoy positions with the Armed Forces' liaison officer of the Mezha Coastal Sector. In the 2035 evacuation eleven of its boats made more than eighty trips in four days, and the rescue ship Rusalka once carried three hundred people; she is still in service, with the passengers' letters of thanks framed in her cabin. The light in its duty room is never switched off, and the fishermen's wives say they can sleep as long as it burns."
+
+  - id: mil_yw8cjs
+    state: div_mxk885
+    parent: mil_83n4hs
+    type: other
+    names: {zh: "东部海岸警卫航空中队", en: "Eastern Coast Guard Air Squadron"}
+    aliases: {zh: ["边防和海岸警卫队东部海岸警卫航空中队", "东部司令部航空中队"], en: ["Eastern Coast Guard Air Squadron of the Border and Coast Guard"]}
+    founded: "2024"
+    hq: poi_2e226w
+    garrisons: [poi_2e226w]
+    strength: 940
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "马克西姆·乌尔班契奇", en: "Maksim Urbanchich"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "丽塔·德沃拉克", en: "Rita Dvorak"}
+    motto: {zh: "看见不等于知道", en: "Seeing is not knowing"}
+    honours: []
+    equipment:
+      zh: "巡逻无人机十八架、搜救直升机四架、一个无人机操作分队和一个影像判读室，驻鲁萨尔斯克海岸警卫航空站。"
+      en: "Eighteen patrol drones, four search-and-rescue helicopters, a drone operating flight and an imagery room at the Rusalsk Coast Guard Air Station."
+    notes:
+      zh: "东部海岸警卫航空中队 2024 年组建，驻鲁萨尔斯克城西的海岸警卫航空站，是警卫队第一支装备巡逻无人机的部队。中队的无人机每天沿着停火线延伸到海上的那条线来回飞，东部司令[[per_8266km]]和参谋长[[per_b38va2]]都是在这里学会飞无人机的，前者当过五年中队长。2035 年撤离平民时，中队用无人机给渔船引路，避开了停火线附近的水雷区。中队的影像判读室门口贴着参谋长教材里的第一句话「看见不等于知道」，判读员每发现一艘可疑船只，都要先查渔民协会的出海登记再上报。"
+      en: "The Eastern Coast Guard Air Squadron was formed in 2024 at the Coast Guard Air Station west of Rusalsk and was the first unit in the Guard to fly patrol drones. Its drones fly along the line where the ceasefire runs out to sea every day; the commander of the Eastern Command, [[per_8266km]], and her chief of staff, [[per_b38va2]], both learned to fly drones here, and she commanded the squadron for five years. In the 2035 evacuation its drones guided the fishing boats clear of the minefields near the ceasefire line. On the door of its imagery room is the first sentence of the chief of staff's textbook, 'seeing is not knowing', and an analyst who spots a suspect boat must check the fishermen's association's sailing register before reporting it."
+
+  - id: mil_jr89by
+    state: div_mxk885
+    parent: mil_36renz
+    type: sector
+    names: {zh: "东部司令部南线大队", en: "Southern Line Group of the Eastern Command"}
+    aliases: {zh: ["边防和海岸警卫队南线大队", "东部司令部南线边防大队"], en: ["Southern Line Group of the Border and Coast Guard"]}
+    founded: "2036"
+    hq: div_2gmwz3
+    zone: [div_2gmwz3, div_e8z6p6]
+    colour: "#6BB39A"
+    strength: 2750
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "尤拉伊·韦塞利奇", en: "Yuray Veselich"}
+    offices:
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "因加·佩罗维奇", en: "Inga Perovich"}
+    motto: {zh: "线的这一边，我们管", en: "This side of the line is ours"}
+    honours: []
+    equipment:
+      zh: "佩索奇尼察海岸站和姆蒂斯卡里边防营，巡逻艇四艘、装甲巡逻车约三十辆、边境监控塔十二座，以及托尔卡南山口联邦检查站的警卫。"
+      en: "The Pesochnitsa Coast Station and the Mtiskari Border Battalion, with four patrol boats, about thirty armoured patrol cars, twelve border watchtowers and the guard of the Torka South Pass Federal Checkpoint."
+    notes:
+      zh: "南线大队是 2036 年联邦宪法法院判决警卫队退出两条停火线以后组建的，把东部司令部离布拉什科和卡斯特里亚最近的两段边界放在一起管：一段是鲁萨尔斯克以南梅贾县以北的佩索奇尼察海岸，一段是托尔卡南山口所在的姆蒂斯卡里县。两段相距两百多公里，大队部设在佩索奇尼察，大队长每个月要坐直升机去一趟山口。托尔卡南山口检查站站长[[per_a4vqn2]]直接向东部司令部报告，但站上的警卫由大队的边防营派出，两边的分工写在一份只有一页纸的协议里。大队的人说他们守的是「停火线旁边的那条线」。"
+      en: "The Southern Line Group was formed in 2036, after the Federal Constitutional Court ruled that the Guard should leave both ceasefire lines, to put the two stretches of the Eastern Command's frontier nearest Brashko and Kastria under one hand: the Pesochnitsa coast south of Rusalsk and north of Mezha County, and Mtiskari County with the Torka South Pass. The two lie more than two hundred kilometres apart; the group's headquarters is at Pesochnitsa, and its commander flies up to the pass by helicopter once a month. The head of the Torka South Pass Checkpoint, [[per_a4vqn2]], answers directly to the Eastern Command, but the checkpoint's guard comes from the group's border battalion, and the division of labour is set out in an agreement one page long. Its people say they hold 'the line beside the line'."
+
+  - id: mil_ac34dz
+    state: div_mxk885
+    parent: mil_jr89by
+    type: coast_guard
+    names: {zh: "佩索奇尼察海岸站", en: "Pesochnitsa Coast Station"}
+    aliases: {zh: ["边防和海岸警卫队佩索奇尼察海岸站", "佩索奇尼察站"], en: ["Pesochnitsa Coast Station of the Border and Coast Guard"]}
+    founded: "2036"
+    hq: div_2gmwz3
+    zone: [div_2gmwz3]
+    colour: "#82C2A8"
+    strength: 950
+    commander:
+      title: {zh: "站长", en: "Station Head"}
+      name: {zh: "斯洛博丹·穆日奇", en: "Slobodan Muzhich"}
+    offices:
+      - title: {zh: "副站长", en: "Deputy Station Head"}
+        name: {zh: "米娅·塞尔达列维奇", en: "Miya Serdarevich"}
+    motto: {zh: "沙子会动，我们不动", en: "The sand moves; we do not"}
+    honours: []
+    equipment:
+      zh: "巡逻艇四艘、海岸巡逻车二十辆、六座海岸监控塔和一个海滩巡逻连，站里有一架小型无人机。"
+      en: "Four patrol boats, twenty coastal patrol cars, six coastal watchtowers and a beach patrol company, with one small drone."
+    notes:
+      zh: "佩索奇尼察海岸站守鲁萨尔斯克以南的沙质海岸，南边紧挨着国防军梅贾海岸地段的停火线，站里最南面的那座监控塔离停火线只有四公里。2035 年撤离平民时，这段海岸是渔船靠岸接人的主要地方，次年警卫队就在这里建了站。海岸上的沙丘每年冬天被风吹着往北挪，监控塔的地基每隔几年就要重新打一次。站里的人和梅贾海岸地段的国防军士兵每周在海滩上碰一次面，交换各自看见的船，这个习惯比任何文件都早。"
+      en: "The Pesochnitsa Coast Station guards the sandy coast south of Rusalsk, which runs up against the ceasefire line of the Armed Forces' Mezha Coastal Sector to the south; its southernmost watchtower stands only four kilometres from the line. In the 2035 evacuation this stretch of coast was where most of the fishing boats came in to take people off, and the next year the Guard set up a station here. The dunes creep north with the winter winds every year, and the watchtowers' foundations have to be laid again every few years. Once a week its people meet the Armed Forces' soldiers of the Mezha Coastal Sector on the beach to swap what each has seen at sea, a habit older than any paperwork."
+
+  - id: mil_y9fj7t
+    state: div_mxk885
+    parent: mil_jr89by
+    type: battalion
+    names: {zh: "姆蒂斯卡里边防营", en: "Mtiskari Border Battalion"}
+    aliases: {zh: ["边防和海岸警卫队姆蒂斯卡里边防营", "托尔卡南山口边防营"], en: ["Mtiskari Border Battalion of the Border and Coast Guard", "Torka South Pass Border Battalion"]}
+    founded: "2036"
+    hq: div_e8z6p6
+    zone: [div_e8z6p6]
+    colour: "#4E8F5F"
+    garrisons: [poi_d3x2k7]
+    strength: 990
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "贝卡·楚拉泽", en: "Beka Tsuladze"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "安东尼娅·梅德韦季奇", en: "Antoniya Medvedich"}
+    motto: {zh: "门开着，眼睁着", en: "Door open, eyes open"}
+    honours: []
+    equipment:
+      zh: "三个边境巡逻连和一个口岸警卫连，装甲巡逻车约三十辆、六座边境监控塔、雪地车和两条搜救犬。"
+      en: "Three border patrol companies and a crossing guard company, with about thirty armoured patrol cars, six border watchtowers, snowmobiles and two search dogs."
+    notes:
+      zh: "姆蒂斯卡里边防营守托尔卡南面通往卡斯特里亚的那段边界，从托尔卡南山口联邦检查站往东西两边各管二十多公里的山脊，营部设在姆蒂斯卡里县。检查站本身由站长[[per_a4vqn2]]管，营里的口岸警卫连负责站外的警戒，同第 21 山地步兵营守山口的排共同值守。2046 年检查站外的公路遭游击队伏击，营里的巡逻连在山脊上守了三天，直到山口重新开放。营里的兵有一半是托尔卡人，营长[[per_s515wa]]是警卫队里第一位托尔卡籍营长；山民说这个营「查得严，但听得懂话」。"
+      en: "The Mtiskari Border Battalion guards the stretch of the frontier south of Torka that runs to Kastria, covering more than twenty kilometres of ridge to either side of the Torka South Pass Federal Checkpoint from headquarters in Mtiskari County. The checkpoint itself is run by its head, [[per_a4vqn2]], while the battalion's crossing guard company keeps watch outside it together with the platoon of the 21st Mountain Infantry Battalion that holds the pass. When guerrillas ambushed the road outside the checkpoint in 2046 the battalion's patrol companies held the ridges for three days until the pass reopened. Half its soldiers are Torkan, and its commander, [[per_s515wa]], is the first Torkan to command a battalion in the Guard; the mountain people say it 'checks hard, but understands what you say'."
+
+  - id: mil_38e1rq
+    state: div_mxk885
+    parent: mil_897fmn
+    type: coast_guard
+    names: {zh: "佐瓦里巡逻站", en: "Zovari Patrol Station"}
+    aliases: {zh: ["南塔拉什巡逻大队佐瓦里巡逻站", "联邦海岸警卫队佐瓦里巡逻站"], en: ["Zovari Patrol Station of the South Talash Patrol Group"]}
+    founded: "2036"
+    hq: poi_ce6e3y
+    zone: [div_x19gwh]
+    colour: "#4A8C96"
+    garrisons: [poi_ce6e3y]
+    strength: 600
+    commander:
+      title: {zh: "站长", en: "Station Head"}
+      name: {zh: "达尼洛·克尔马尔", en: "Danilo Krmar"}
+    offices:
+      - title: {zh: "副站长", en: "Deputy Station Head"}
+        name: {zh: "安娜·托利奇", en: "Ana Tolich"}
+    motto: {zh: "拦下，查清，放行", en: "Stop, check, let pass"}
+    honours: []
+    equipment:
+      zh: "巡逻艇十二艘、远海巡逻船一艘、登临快艇三艘，码头上的检查棚和一间小诊室。"
+      en: "Twelve patrol boats, an offshore patrol vessel and three boarding launches, with an inspection shed on the quay and a small sick bay."
+    notes:
+      zh: "佐瓦里巡逻站是南塔拉什巡逻大队的主站，站房在佐瓦里商港南边，防区是总督山区外的湾口和外海，被拦下的渔船整排停在码头上，总督府的窗户正对着它们。2036 年封锁开始时第一批开出港口的艇长里有现任大队长[[per_0g1njx]]和副大队长[[per_afyqc9]]，后者在这里当了六年站长。「药品、疫苗和渔船上的病人一律放行」这条规定就是从这个站开始的，站里的小诊室常替被拦渔船上的病人先做处置，再送佐瓦里人民医院。站里的人在岛上不受欢迎，休假时大多坐船回本土，很少进城。"
+      en: "The Zovari Patrol Station is the South Talash Patrol Group's main station. Its building stands south of Zovari's commercial port, its zone is the bay mouth and open sea off the Governor's Hill District, and the fishing boats it has stopped lie in rows along the quay in full view of the Governor's Residence. Among the first skippers to take their boats out when the blockade began in 2036 were the present group commander, [[per_0g1njx]], and his deputy, [[per_afyqc9]], who was head of this station for six years. The rule that medicines, vaccines and sick fishermen always pass began here, and the station's sick bay often treats the sick from stopped boats before sending them on to the Zovari People's Hospital. Its people are not welcome on the island; on leave most take the boat back to the mainland and seldom go into town."
+
+  - id: mil_ppaj7s
+    state: div_mxk885
+    parent: mil_897fmn
+    type: coast_guard
+    names: {zh: "西瓦图里海岸巡逻站", en: "Sivaturi Coastal Patrol Station"}
+    aliases: {zh: ["南塔拉什巡逻大队西瓦图里海岸巡逻站", "西瓦图里巡逻站"], en: ["Sivaturi Coastal Patrol Station of the South Talash Patrol Group"]}
+    founded: "2036"
+    hq: poi_d3zm9j
+    zone: [div_90efrf]
+    colour: "#7DB8C0"
+    garrisons: [poi_d3zm9j]
+    strength: 520
+    commander:
+      title: {zh: "站长", en: "Station Head"}
+      name: {zh: "雅科夫·斯韦特利奇", en: "Yakov Svetlich"}
+    offices:
+      - title: {zh: "副站长", en: "Deputy Station Head"}
+        name: {zh: "埃莱娜·马祖拉克", en: "Elena Mazurak"}
+    motto: {zh: "海龟先过", en: "Turtles first"}
+    honours: []
+    equipment:
+      zh: "巡逻艇六艘、远海巡逻船一艘、海岸雷达一部和一个岸上巡逻排。"
+      en: "Six patrol boats, an offshore patrol vessel, a coastal radar and a shore patrol platoon."
+    notes:
+      zh: "西瓦图里海岸巡逻站守南塔拉什东岸的石龟区和外海，站房在西瓦图里港外的岬角上，是封锁线上离塔拉什共和国最近的一站，夜里能看见对岸的灯。现任大队长[[per_0g1njx]]当站长时定下规矩，海龟产卵季巡逻艇绕开沙滩外的浅水区，这条规矩后来写进了大队的值班手册，西瓦图里的渔民和环保志愿者因此对这个站比对佐瓦里客气一些。站里的远海巡逻船每月要在外海拦下几条驶往塔拉什的船，大多是走私香烟和柴油的小船。岸上巡逻排每天清晨沿龟滩走一趟，数一数夜里上岸的海龟。"
+      en: "The Sivaturi Coastal Patrol Station guards the Stone Turtle District on South Talash's east coast and the sea beyond, from a station on the headland outside Sivaturi harbour; it is the post on the blockade line nearest the Republic of Talash, whose lights can be seen across the water at night. When the present group commander, [[per_0g1njx]], was its head he made the rule that its boats keep clear of the shallows off the beaches in the turtle nesting season, a rule later written into the group's duty handbook, so the Sivaturi fishermen and conservation volunteers are somewhat friendlier to this station than to Zovari. Each month its offshore patrol vessel stops a few boats bound for Talash, mostly small craft running cigarettes and diesel. Every morning its shore patrol platoon walks Turtle Beach and counts the turtles that came ashore overnight."

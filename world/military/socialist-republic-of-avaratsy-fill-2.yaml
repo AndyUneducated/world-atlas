@@ -1,0 +1,486 @@
+# Armed forces (M262/M263), part 2: Socialist Republic of Avaratsy (div_r9whm0), the subunits of four of its forces, laid
+# over world/military/socialist-republic-of-avaratsy.yaml (read that first: notes, zones, ranks, uniforms). Avaratsy is one
+# of the seven military powers. Here: the Marovato Military District's artillery division, engineer brigade and fortified
+# region; the 1st Special Reconnaissance Brigade's two detachments (2046); the Coastal Missile Brigade's northern and
+# southern missile groups (2045); and the Ambalanosy City Red Guards' three detachments (2029), each with two regiments
+# or a regiment and battalions. Units named in the state's person cards keep their names (the district's artillery
+# division and engineer brigade, the Red Guards' West Coast Garrison and Transport Battalions). Cards of the commanders
+# and deputies: world/people/cards/socialist-republic-of-avaratsy-fill-2.yaml. Part 1 is in -fill-1.yaml.
+forces:
+  - id: mil_1xjtb1
+    state: div_r9whm0
+    parent: mil_xn7qsy
+    type: division
+    names: {zh: "马罗瓦托军区炮兵师", en: "Artillery Division of the Marovato Military District"}
+    aliases: {zh: ["马罗瓦托炮兵师"], en: ["Marovato Artillery Division"]}
+    founded: "2021.03"
+    hq: div_qeyjtz
+    zone: [div_qeyjtz]
+    colour: "#7F2A24"
+    garrisons: [poi_z8f91m]
+    strength: 9800
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "托沃尼里纳·拉科托马拉拉", en: "Tovonirina Rakotomalala"}
+    offices:
+      - title: {zh: "副师长", en: "Deputy Division Commander"}
+        name: {zh: "拉莱娜·安德里亚纳里索阿", en: "Lalaina Andrianarisoa"}
+    motto: {zh: "先算准，再开炮", en: "Reckon first, then fire"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2032）", en: "Order of the Northern Red Banner (conferred on the division, 2032)"}
+    equipment:
+      zh: "三个加农炮团、一个榴弹炮团、一个多管火箭炮团和一个炮兵侦察营，牵引和自行火炮、火箭炮约二百二十门，侦察营配炮位侦察雷达和小型无人机；平时的炮位是安达兰贝稀树草原上加固过的掩体。"
+      en: "Three gun regiments, a howitzer regiment, a multiple-rocket regiment and an artillery reconnaissance battalion, with some 220 towed and self-propelled guns and rocket launchers; the reconnaissance battalion has counter-battery radar and small drones. In peacetime the guns stand in hardened emplacements on the Andalambe savanna."
+    notes:
+      zh: "马罗瓦托军区炮兵师 2021 年 3 月用高原战争中两个集团军留下的独立炮兵营合编而成，是人民军唯一的炮兵师，平时归马罗瓦托军区直接指挥，战时按停火线防御计划把火力分给第 1、第 2 集团军。它的炮位分散在[[div_qeyjtz]]的稀树草原上，每门炮都有一套射击卡片，写着停火线以南每个预定目标的诸元，每年雨季过后全师重算一遍。现任军区司令员[[per_vaq2wn]]和陆军火箭兵和炮兵主任[[per_5d4nvx]]先后当过师长，师里的人说这是一个「算出来的师」。2038 年的一次实弹演习中，一发炮弹越过停火线落在对面的空地上，联邦提出抗议，此后全师的实弹射击只在[[poi_z8f91m]]的靶区进行。"
+      en: "The Artillery Division of the Marovato Military District was formed in March 2021 from the independent artillery battalions the two armies brought out of the Highland War. It is the People's Army's only artillery division, under the district's direct command in peacetime; in war the ceasefire-line defence plan shares its fire between the 1st and 2nd Armies. Its guns are dispersed across the savanna of [[div_qeyjtz]], and each has a set of firing cards giving the data for every planned target south of the line, which the whole division works out again after every rainy season. The district's present commander, [[per_vaq2wn]], and the Chief of Rocket Troops and Artillery, [[per_5d4nvx]], both commanded it, and its men call it 'the division that was worked out on paper'. In a live-fire exercise in 2038 one shell went over the line and landed on open ground on the far side; the Federation protested, and since then the division fires live only on the ranges of [[poi_z8f91m]]."
+
+  - id: mil_vk31kb
+    state: div_r9whm0
+    parent: mil_xn7qsy
+    type: brigade
+    names: {zh: "马罗瓦托军区工兵旅", en: "Engineer Brigade of the Marovato Military District"}
+    aliases: {zh: ["马罗瓦托工兵旅"], en: ["Marovato Engineer Brigade"]}
+    founded: "2021.03"
+    hq: poi_5hd2h8
+    garrisons: [poi_5hd2h8]
+    strength: 4200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "哈贾·拉萨米马纳纳", en: "Haja Rasamimanana"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "托乔尼里纳·沃希察拉", en: "Tojonirina Vohitsara"}
+    motto: {zh: "每一米都踩过", en: "Every metre walked"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2031，停火线碉堡群竣工）", en: "Order of the Red Banner of Labour (conferred on the brigade, 2031, on completing the ceasefire-line bunkers)"}
+    equipment:
+      zh: "两个工兵营、一个布雷扫雷营、一个舟桥营和一座混凝土预制厂，推土机、挖掘机、布雷车和扫雷车约一百五十台。"
+      en: "Two engineer battalions, a mine-laying and mine-clearing battalion, a bridging battalion and a precast-concrete plant, with some 150 bulldozers, excavators, mine-laying and mine-clearing vehicles."
+    notes:
+      zh: "马罗瓦托军区工兵旅 2021 年组建，头十年的任务只有一件：和赤卫队的工程队一起修停火线北侧的碉堡群。一百三十公里的碉堡、雷区和反坦克壕在 2031 年竣工，现任军区参谋长[[per_e6tgsz]]那几年在旅里从营长做到旅长，全旅为此获劳动红旗勋章。此后它管着这条防线的维修：每年雨季冲垮的反坦克壕要重挖，旧地雷要按图一块一块换掉。修碉堡时每个班都在未干的混凝土上刻下班长的名字，如今新兵入伍第一天，要去找到刻着自己老班长名字的那一座。"
+      en: "The Engineer Brigade of the Marovato Military District was formed in 2021, and for its first ten years it had one task: building the bunker belt on the north side of the ceasefire line together with the Red Guards' work teams. The 130 kilometres of bunkers, minefields and anti-tank ditches were finished in 2031; the district's present chief of staff, [[per_e6tgsz]], rose from battalion to brigade commander in those years, and the brigade received the Order of the Red Banner of Labour for it. Since then it has kept the line in repair, re-digging the anti-tank ditches each rainy season washes in and replacing the old mines one field at a time, map in hand. While the bunkers were being built every section scratched its leader's name into the wet concrete, and on their first day new recruits are sent to find the one that bears the name of their own old section leader."
+
+  - id: mil_t5jmjg
+    state: div_r9whm0
+    parent: mil_xn7qsy
+    type: garrison
+    names: {zh: "马罗瓦托军区筑垒地域", en: "Fortified Region of the Marovato Military District"}
+    aliases: {zh: ["马罗瓦托筑垒地域"], en: ["Marovato Fortified Region"]}
+    founded: "2031.06"
+    hq: div_7cp70j
+    zone: [div_zq45kf, div_7cp70j, div_qqg42p]
+    colour: "#C4604A"
+    strength: 13000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "林德拉·安德里亚曼皮奥诺纳", en: "Rindra Andriamampionona"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "沃阿汉吉·法诺梅赞措阿", en: "Voahangy Fanomezantsoa"}
+    motto: {zh: "城在碉堡后面", en: "The town stands behind the bunkers"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the fortified region, 2037)"}
+    equipment:
+      zh: "四个机枪炮兵营，守着城区外围第二道防线上的二百多座碉堡、炮塔和地下指挥所，配重机枪、反坦克炮、迫击炮和埋进混凝土里的旧坦克炮塔；北方公路进出城的路段另有两个公路守备连。"
+      en: "Four machine-gun and artillery battalions manning more than two hundred bunkers, gun turrets and underground command posts on the second line round the town, armed with heavy machine guns, anti-tank guns, mortars and old tank turrets set in concrete; two road companies guard the Northern Highway where it enters and leaves the town."
+    notes:
+      zh: "马罗瓦托军区筑垒地域 2031 年停火线碉堡群竣工时组建，用军区的几个守备营改编成四个机枪炮兵营，守的是马罗瓦托城外围的第二道防线：[[div_zq45kf]]、[[div_7cp70j]]和[[div_qqg42p]]三个城区，[[poi_bg3kg7]]、[[poi_qz4m0p]]和穿城而过的北方公路。战时矿山和钢铁厂的赤卫营归它指挥，所以每个机枪炮兵营都和一个矿工赤卫营结成对子，每年在矿井的巷道里合练一次。碉堡之间至今还养着信鸽，作为电台和电话都断了以后的最后一种联络手段，鸽舍就在司令部的屋顶上。"
+      en: "The Fortified Region of the Marovato Military District was formed in 2031, when the bunker belt was finished, by turning several of the district's garrison battalions into four machine-gun and artillery battalions. It holds the second line round the town of Marovato: the three urban districts of [[div_zq45kf]], [[div_7cp70j]] and [[div_qqg42p]], the [[poi_bg3kg7]], the [[poi_qz4m0p]] and the Northern Highway running through the town. In war the mines' and the steelworks' red guard battalions come under it, so each of its battalions is paired with a miners' battalion and the two drill together in the mine galleries once a year. Carrier pigeons are still kept between the bunkers as the last means of contact once radio and telephone have gone, and the loft is on the roof of the headquarters."
+
+  - id: mil_sk2tqj
+    state: div_r9whm0
+    parent: mil_9mjv8k
+    type: special
+    names: {zh: "阿瓦拉齐人民军第 1 特种侦察旅越线侦察支队", en: "Cross-Line Reconnaissance Detachment of the 1st Special Reconnaissance Brigade"}
+    aliases: {zh: ["越线侦察支队"], en: ["Cross-Line Reconnaissance Detachment"]}
+    founded: "2046.01"
+    hq: poi_z8f91m
+    strength: 760
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "齐奥里·拉马罗松", en: "Tsiory Ramaroson"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "米奥拉·拉扎纳科托", en: "Miora Razanakoto"}
+    motto: {zh: "去得了，回得来", en: "There and back"}
+    equipment:
+      zh: "第 1、第 2 特种侦察营和无线电侦察连，配夜视器材、消音武器、小型无人机、无线电侦听设备和夜里过河用的轻型橡皮艇。"
+      en: "The 1st and 2nd Special Reconnaissance Battalions and the radio reconnaissance company, with night-vision equipment, silenced weapons, small drones, radio-intercept sets and light rubber boats for night river crossings."
+    notes:
+      zh: "越线侦察支队是 2046 年 1 月旅长[[per_nhzm1z]]改编全旅时组建的，把第 1、第 2 特种侦察营和无线电侦察连编在一起，专门越过停火线侦察联邦军的部署。第 2 营是旅长当年带过的营，营部门口还挂着高原战争中那个侦察组的照片。支队部的墙上有一块木板，写着每个官兵越线的次数，最多的已经超过四十次。2041 年第 2 营的一个侦察组在线南被联邦军发现，两人被俘，一年后才交换回来，此后每个侦察组出发前都要把撤回的路线背给支队长听一遍。"
+      en: "The Cross-Line Reconnaissance Detachment was formed in January 2046, when the brigade commander, [[per_nhzm1z]], reorganised the brigade, putting the 1st and 2nd Special Reconnaissance Battalions and the radio reconnaissance company together for the one task of crossing the ceasefire line to watch the Federal deployments. The 2nd Battalion is the one the brigade commander once led, and the photograph of his Highland War team still hangs at its door. On the wall of the detachment headquarters is a wooden board with the number of times each officer and soldier has crossed the line; the highest is past forty. In 2041 a team of the 2nd Battalion was spotted south of the line and two of its men were taken prisoner, to be exchanged only a year later; since then every team recites its route back to the detachment commander before it sets out."
+
+  - id: mil_5whw8b
+    state: div_r9whm0
+    parent: mil_9mjv8k
+    type: special
+    names: {zh: "阿瓦拉齐人民军第 1 特种侦察旅山地侦察支队", en: "Mountain Reconnaissance Detachment of the 1st Special Reconnaissance Brigade"}
+    aliases: {zh: ["马罗卡山地侦察支队"], en: ["Maroka Mountain Detachment"]}
+    founded: "2046.01"
+    hq: div_w631ce
+    strength: 560
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "马赫里·齐马诺瓦", en: "Mahery Tsimanova"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "安德里·拉韦洛乔纳", en: "Andry Ravelojaona"}
+    motto: {zh: "雨林是我们的营房", en: "The rainforest is our barracks"}
+    equipment:
+      zh: "第 3 特种侦察营、山地侦察连和马罗卡雨林训练营，配登山和攀冰器材、驮马、狙击步枪和轻型无人机，训练时由全旅的直升机分队配合。"
+      en: "The 3rd Special Reconnaissance Battalion, the mountain reconnaissance company and the Maroka rainforest training camp, with climbing and ice gear, pack horses, sniper rifles and light drones; the brigade's helicopter flight works with it in training."
+    notes:
+      zh: "山地侦察支队 2046 年 1 月和越线侦察支队同时组建，由第 3 特种侦察营、山地侦察连和[[div_w631ce]]的马罗卡雨林训练营组成，支队部就设在训练营里。全旅的新兵都要在这里过雨林关：三周里只带一把砍刀和一天的口粮，在东坡的雨林里自己找吃的、自己找路，然后徒步登上主峰宣誓。山地侦察连冬天去西坡的雪线，和第 11 山地摩托化步兵旅一起训练，是全旅唯一会攀冰的连队。训练营的营房是官兵自己用雨林里的硬木搭的，屋檐下挂着每一期新兵的名单。"
+      en: "The Mountain Reconnaissance Detachment was formed in January 2046 at the same time as the Cross-Line Detachment, from the 3rd Special Reconnaissance Battalion, the mountain reconnaissance company and the Maroka rainforest training camp in [[div_w631ce]], where its headquarters stands. Every recruit in the brigade must pass the rainforest test here: three weeks in the forest of the east slope with a machete and one day's rations, finding food and the way alone, before climbing to the summit on foot to take the oath. In winter the mountain company goes to the snowline of the west slope to train with the 11th Mountain Motor Rifle Brigade, and it is the only company in the brigade that climbs ice. The camp's huts were built by its own men from rainforest hardwood, and the roll of every intake hangs under their eaves."
+
+  - id: mil_erq2wy
+    state: div_r9whm0
+    parent: mil_dgtgw7
+    type: battalion
+    names: {zh: "阿瓦拉齐人民海军岸防导弹旅北部导弹群", en: "Northern Missile Group of the Coastal Missile Brigade"}
+    aliases: {zh: ["莫龙齐拉卡导弹群"], en: ["Morontsiraka Missile Group"]}
+    founded: "2045.12"
+    hq: div_12sfbm
+    zone: [div_12sfbm]
+    colour: "#4E93BC"
+    strength: 560
+    commander:
+      title: {zh: "群长", en: "Group Commander"}
+      name: {zh: "费诺索阿·安德里安贾菲", en: "Fenosoa Andrianjafy"}
+    offices:
+      - title: {zh: "副群长", en: "Deputy Group Commander"}
+        name: {zh: "哈西娜·拉钦巴扎菲", en: "Hasina Ratsimbazafy"}
+    motto: {zh: "港口的大门由我们看", en: "We keep the harbour gate"}
+    equipment:
+      zh: "第 1、第 2 岸防导弹营的十二辆车载反舰导弹发射车和第 1 雷达连，莫龙齐拉卡海岸山坡上的六条坑道和连接各阵地的碎石路。"
+      en: "The twelve truck-mounted anti-ship missile launchers of the 1st and 2nd Coastal Missile Battalions and the 1st Radar Company, with six tunnels in the coastal hillsides of Morontsiraka and the gravel roads between the positions."
+    notes:
+      zh: "北部导弹群是 2045 年 12 月旅长[[per_eyfp6q]]上任后组建的，她把旅里的四个导弹营按海岸分成两个群，北部群守沃希马希港和海军基地的海上入口。第 1 导弹营是人民海军最老的导弹营，前身是[[per_gy7gjz]] 2024 年带出来的第一个岸防导弹营；第 2 导弹营的阵地在[[div_12sfbm]]渔村背后的山坡上。发射车藏在坑道里，坑道口用渔网和棕榈叶遮着，渔民们都知道里面是什么，但从来不说。2044 年东海岸防御演习中，第 1 营二十一分钟就转移完阵地，是全旅最快的。"
+      en: "The Northern Missile Group was formed in December 2045, after [[per_eyfp6q]] took command of the brigade and divided its four missile battalions into two groups by stretch of coast; the northern group covers the sea approaches to the port of Vohimahy and the naval base. The 1st Missile Battalion is the oldest in the People's Navy, descended from the first coastal missile battalion that [[per_gy7gjz]] raised in 2024; the 2nd Battalion's positions are on the hillsides behind the fishing villages of [[div_12sfbm]]. The launchers are kept in tunnels whose mouths are hidden under fishing nets and palm fronds; the fishermen all know what is inside and never say. In the east-coast defence exercise of 2044 the 1st Battalion changed position in twenty-one minutes, the fastest in the brigade."
+
+  - id: mil_0dh0g0
+    state: div_r9whm0
+    parent: mil_dgtgw7
+    type: battalion
+    names: {zh: "阿瓦拉齐人民海军岸防导弹旅南部导弹群", en: "Southern Missile Group of the Coastal Missile Brigade"}
+    aliases: {zh: ["安帕西马迪尼卡导弹群"], en: ["Ampasimadinika Missile Group"]}
+    founded: "2045.12"
+    hq: div_7t5xqz
+    zone: [div_7t5xqz]
+    colour: "#2E6A8F"
+    strength: 540
+    commander:
+      title: {zh: "群长", en: "Group Commander"}
+      name: {zh: "蒂亚娜·兰德里亚纳索洛", en: "Tiana Randrianasolo"}
+    offices:
+      - title: {zh: "副群长", en: "Deputy Group Commander"}
+        name: {zh: "曾国华", en: "Tsen Kuet Fa"}
+    motto: {zh: "南岬不睡觉", en: "The southern cape never sleeps"}
+    equipment:
+      zh: "第 3、第 4 岸防导弹营的十二辆车载反舰导弹发射车和第 2 雷达连，安帕西马迪尼卡岬角上的坑道、伪装阵地和一条通往安科里卡的专用道路。"
+      en: "The twelve truck-mounted anti-ship missile launchers of the 3rd and 4th Coastal Missile Battalions and the 2nd Radar Company, with tunnels and dummy positions on the headlands of Ampasimadinika and a road of its own to Ankorika."
+    notes:
+      zh: "南部导弹群和北部导弹群同时组建，守安科里卡和沿海经济区外面的海面，群部离安科里卡的旅部只有半小时车程。它的阵地在[[div_7t5xqz]]的岬角上，大多是旅参谋长[[per_7h8j87]]当年跟着[[per_eyfp6q]]勘定的，他也在 2036 至 2041 年当过第 3 导弹营营长。每个真阵地旁边都修了两个假阵地，假发射车是安科里卡造船厂用旧卡车和木板改的，每年要重新刷一次漆。群里的雷达连日夜盯着进出沿海经济区的货船，记录本按船名排列，已经攒了几十本。"
+      en: "The Southern Missile Group was formed at the same time as the Northern and covers the sea off Ankorika and its coastal economic zone; its headquarters is half an hour's drive from the brigade's in Ankorika. Its positions are on the headlands of [[div_7t5xqz]], most of them surveyed by the brigade's chief of staff, [[per_7h8j87]], when he worked under [[per_eyfp6q]]; he also commanded the 3rd Missile Battalion from 2036 to 2041. Every real position has two dummies beside it, with dummy launchers made from old lorries and planks that have to be repainted every year. The group's radar company watches the freighters going in and out of the economic zone day and night, and its log books, filed by ship's name, now run to dozens of volumes."
+
+  - id: mil_yezgxz
+    state: div_r9whm0
+    parent: mil_sfkmbb
+    type: militia
+    names: {zh: "安巴拉努西市工农赤卫队河口支队", en: "River Mouth Detachment of the Ambalanosy City Red Guards"}
+    aliases: {zh: ["安巴拉努西河口支队"], en: ["Ambalanosy River Mouth Detachment"]}
+    founded: "2029.04"
+    hq: div_d404c5
+    zone: [div_d404c5, div_a96j5e]
+    colour: "#E0A458"
+    strength: 90000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "马米索阿·拉贝马南措阿", en: "Mamisoa Rabemanantsoa"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "霍利亚里索阿·安德里亚米哈贾", en: "Holiarisoa Andriamihaja"}
+    motto: {zh: "守住河口，守住稻田", en: "Hold the river mouth, hold the paddies"}
+    honours:
+      - {zh: "齿轮与稻穗勋章二级（集体授予，2033，水稻连续五年丰收）", en: "Order of the Cog and Ear, Second Class (conferred on the detachment, 2033, for five record rice harvests running)"}
+    equipment:
+      zh: "红色河口区赤卫团、洛哈萨哈农庄赤卫团和西海岸守备营，步枪、机枪、迫击炮和几门老式海岸炮，渔业队改装的巡逻船，以及各农庄登记在册的拖拉机和卡车。"
+      en: "The Red Estuary District Red Guard Regiment, the Lohasaha Farms Red Guard Regiment and the West Coast Garrison Battalion, with rifles, machine guns, mortars and a few old coastal guns, patrol boats converted from the fishing teams' craft, and the tractors and lorries on the farms' registers."
+    notes:
+      zh: "河口支队是 2029 年 4 月[[per_nmqazf]]任总队长时组建的：她把安巴拉努西市工农赤卫队按地段分成三个支队，河口支队管河口的[[div_d404c5]]和河谷的[[div_a96j5e]]，人数占全总队的四成多。它的前身是高原战争中守西海岸、往前线运稻米的河谷农庄赤卫营，「红色河口」这个荣誉称号就是那时挣来的。每年榨季结束后的总队检阅设在支队的打谷场上，由支队负责搭台和做饭。渔业队的船平时打鱼，演习时挂上红旗当巡逻船，在河口外面来回跑。"
+      en: "The River Mouth Detachment was formed in April 2029, when [[per_nmqazf]] commanded the Ambalanosy City Red Guards and divided them into three detachments by ground; it takes the river-mouth district of [[div_d404c5]] and the valley of [[div_a96j5e]], and more than two-fifths of the command's strength. It descends from the Valley Farms Red Guard Battalion that held the west coast and carried rice to the front in the Highland War, when the honorary name 'Red River Mouth' was earned. The command's annual review after the crushing season is held on the detachment's threshing floors, and the detachment puts up the stand and cooks the meal. The fishing teams' boats fish in ordinary times; in exercises they hoist the red flag and run up and down outside the river mouth as patrol boats."
+
+  - id: mil_d0q63x
+    state: div_r9whm0
+    parent: mil_yezgxz
+    type: regiment
+    names: {zh: "红色河口区赤卫团", en: "Red Estuary District Red Guard Regiment"}
+    aliases: {zh: ["安巴拉努西红色河口区赤卫团"], en: ["Red Estuary Red Guard Regiment"]}
+    founded: "2029.04"
+    hq: div_d404c5
+    zone: [div_d404c5]
+    colour: "#EBC07A"
+    strength: 38000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "托基·拉科通德拉贝", en: "Toky Rakotondrabe"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "奥尼·沃尼马尼特拉", en: "Ony Vonimanitra"}
+    motto: {zh: "河口是第一道门", en: "The river mouth is the first gate"}
+    equipment:
+      zh: "「红色河口」集体农庄、[[poi_7grevh]]、碾米厂、渔业队和河口街道的赤卫营，一个女子卫生营，以及全区的防空警报喇叭。"
+      en: "The red guard battalions of the Red River Mouth collective farm, the [[poi_7grevh]], the rice mills, the fishing teams and the streets of the river-mouth town, a women's medical battalion, and the district's air-raid loudspeakers."
+    notes:
+      zh: "红色河口区赤卫团是河口支队人最多的团，由河口城区和两个大农庄的赤卫营组成：「红色河口」集体农庄赤卫营是全总队最老的营，赤卫队总指挥[[per_nmqazf]]当过这个农庄的主席，总队长[[per_3qm9sp]]当过十五年营长；[[poi_7grevh]]的赤卫营人最多，有自己的拖拉机站。团里的女子卫生营由碾米厂和罐头车间的女工组成，每年给全区的赤卫队员体检一次。[[poi_5rsnbe]]也在河口区，基地外围的岗哨由团里的农庄连队轮流派人。"
+      en: "The Red Estuary District Red Guard Regiment is the River Mouth Detachment's largest, made up of the red guard battalions of the river-mouth town and two big farms: the battalion of the Red River Mouth collective farm is the oldest in the command, the farm once chaired by the Red Guards' Commander-in-Chief, [[per_nmqazf]], and the battalion commanded for fifteen years by the command's present commander, [[per_3qm9sp]]; the [[poi_7grevh]]'s battalion is the largest and has its own tractor station. The regiment's women's medical battalion is drawn from the women of the rice mills and the cannery sheds, and gives every red guard in the district a medical once a year. The [[poi_5rsnbe]] is in the district too, and the regiment's farm companies take turns to man the sentry posts round its perimeter."
+
+  - id: mil_0gk3w8
+    state: div_r9whm0
+    parent: mil_yezgxz
+    type: regiment
+    names: {zh: "洛哈萨哈农庄赤卫团", en: "Lohasaha Farms Red Guard Regiment"}
+    aliases: {zh: ["洛哈萨哈赤卫团"], en: ["Lohasaha Red Guard Regiment"]}
+    founded: "2029.04"
+    hq: div_a96j5e
+    zone: [div_a96j5e]
+    colour: "#D29548"
+    strength: 32000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "沃拉蒂亚娜·拉马南措阿", en: "Volatiana Ramanantsoa"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "菲迪·齐安多皮", en: "Fidy Tsiandopy"}
+    motto: {zh: "犁和枪放在一起", en: "The plough and the rifle stand together"}
+    equipment:
+      zh: "洛哈萨哈二十多个集体农庄和三座拖拉机站的赤卫营，步枪、轻机枪和迫击炮存放在各农庄的武器库里，战时拖拉机和卡车归总队运输营调用。"
+      en: "The red guard battalions of more than twenty collective farms and three tractor stations in Lohasaha; rifles, light machine guns and mortars are kept in each farm's arms store, and in war the tractors and lorries go to the command's Transport Battalion."
+    notes:
+      zh: "洛哈萨哈农庄赤卫团的地盘是[[div_a96j5e]]六千平方公里的稻田和丘陵，二十多个集体农庄各编一个营，营长多半就是农庄的副主席。插秧和收割的时候不训练，每年的军训放在收割以后的两个月里，各营在晒谷场上练射击，靶子立在田埂上。团里有三座拖拉机站，战时拖拉机和卡车都要交给运输营，所以每年秋天要把每台车的油料和轮胎登记一遍。现任军区参谋长[[per_e6tgsz]]和总队的后勤运输处处长[[per_r69srr]]都是洛哈萨哈的农家子弟。"
+      en: "The Lohasaha Farms Red Guard Regiment's ground is the six thousand square kilometres of paddy and hill in [[div_a96j5e]], with a battalion on each of more than twenty collective farms, usually commanded by the farm's deputy chair. There is no training at planting or harvest; the year's training comes in the two months after the harvest, when the battalions shoot on the threshing floors at targets set up on the paddy bunds. The regiment has three tractor stations, and since in war every tractor and lorry goes to the Transport Battalion, the fuel and tyres of each machine are registered every autumn. Both the district's chief of staff, [[per_e6tgsz]], and the command's head of rear services and transport, [[per_r69srr]], are farm children from Lohasaha."
+
+  - id: mil_sd6z9s
+    state: div_r9whm0
+    parent: mil_yezgxz
+    type: battalion
+    names: {zh: "安巴拉努西市工农赤卫队西海岸守备营", en: "West Coast Garrison Battalion of the Ambalanosy City Red Guards"}
+    aliases: {zh: ["西海岸守备营"], en: ["West Coast Garrison Battalion"]}
+    founded: "2029.04"
+    hq: div_d404c5
+    strength: 2400
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "佐·安德里亚奈沃", en: "Zo Andrianaivo"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "坎托·拉莱沃", en: "Kanto Ralaivao"}
+    motto: {zh: "从海上来的，先看见我们", en: "Whatever comes by sea sees us first"}
+    equipment:
+      zh: "四个海岸炮连的八门老式海岸炮、西海岸的十四个观察哨、一部老式对海雷达和几条改装的渔船。"
+      en: "Eight old coastal guns in four batteries, fourteen observation posts along the west coast, an old sea-search radar and a few converted fishing boats."
+    notes:
+      zh: "西海岸守备营是 2029 年用河口几个农庄的海岸炮连合编的，「红色河口」农庄的海岸炮连 2036 年才并进来；它守的是安巴拉努西的整条西海岸，现任副总队长[[per_3n5d7t]]在 2035 至 2042 年当过营长。营里的八门海岸炮比共和国还老，是 2017 年从联合共和国的海岸炮台接收的，零件早就没处买，靠西拉马米制糖厂的机修车间照着旧件一件一件车出来。十四个观察哨沿海岸排开，哨兵把看见的每一条船都记进本子，连渔船也不例外。2046 年它和[[mil_tbvndn]]第一次搞了联络演练，此后每年一次。"
+      en: "The West Coast Garrison Battalion was formed in 2029 from the coastal gun companies of several river-mouth farms, the Red River Mouth farm's own company joining only in 2036, and it guards the whole west coast of Ambalanosy; the command's present deputy commander, [[per_3n5d7t]], commanded it from 2035 to 2042. Its eight coastal guns are older than the Republic, taken over from the United Republic's coastal forts in 2017; spare parts have long been unobtainable, and the machine shop of the Siramamy sugar works turns them one at a time from the old pieces. Its fourteen observation posts are strung along the shore, and the sentries write down every boat they see, fishing boats included. In 2046 it held its first liaison drill with the [[mil_tbvndn]], and has done so every year since."
+
+  - id: mil_gfh73c
+    state: div_r9whm0
+    parent: mil_sfkmbb
+    type: militia
+    names: {zh: "安巴拉努西市工农赤卫队西拉马米支队", en: "Siramamy Detachment of the Ambalanosy City Red Guards"}
+    aliases: {zh: ["安巴拉努西西拉马米支队"], en: ["Ambalanosy Siramamy Detachment"]}
+    founded: "2029.04"
+    hq: div_2kcbh1
+    zone: [div_2kcbh1]
+    colour: "#C0682C"
+    strength: 40000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "埃里·安德里亚马西诺罗", en: "Hery Andriamasinoro"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "尼里娜·拉乔纳里韦洛", en: "Nirina Rajaonarivelo"}
+    motto: {zh: "糖厂的汽笛就是警报", en: "The sugar-mill siren is the alarm"}
+    equipment:
+      zh: "西拉马米制糖厂赤卫团、总队运输营和安巴拉努西防空赤卫团，老式高射炮约六十门，全市的防空警报网，以及全市卡车和牛车的征用登记册。"
+      en: "The Siramamy Sugar Works Red Guard Regiment, the command's Transport Battalion and the Ambalanosy Air Defence Red Guard Regiment, with some sixty old anti-aircraft guns, the city's air-raid warning network, and the requisition registers of every lorry and ox-cart in the city."
+    notes:
+      zh: "西拉马米支队管安巴拉努西城东的[[div_2kcbh1]]，这里是制糖厂和火车站所在的城区，第 2 集团军的司令部和两个摩托化步兵师也驻在这里，所以支队的任务除了守厂，还有战时给部队带路、看守铁路和公路。总队的运输营和防空赤卫团都编在这个支队，全市的卡车、牛车和高射炮都在它的登记册上。总队政治委员[[per_edzz5m]]在 2030 年代当过这个区的区委书记，支队的政治工作至今照着她定的规矩办：每个连都有一个读报员。制糖厂的汽笛同时也是全区的防空警报。"
+      en: "The Siramamy Detachment holds [[div_2kcbh1]], the district east of Ambalanosy town with the sugar works and the railway station; the 2nd Army's headquarters and two of its motor-rifle divisions are quartered there too, so besides guarding the works the detachment's war tasks include guiding the troops and watching the railway and roads. The command's Transport Battalion and Air Defence Regiment both belong to it, and every lorry, ox-cart and anti-aircraft gun in the city is on its registers. The command's political commissar, [[per_edzz5m]], was the district's Party secretary in the 2030s, and the detachment's political work still runs on her rules: every company has its own newspaper reader. The sugar works' siren is also the district's air-raid alarm."
+
+  - id: mil_vey1g4
+    state: div_r9whm0
+    parent: mil_gfh73c
+    type: regiment
+    names: {zh: "西拉马米制糖厂赤卫团", en: "Siramamy Sugar Works Red Guard Regiment"}
+    aliases: {zh: ["国营西拉马米制糖厂赤卫团"], en: ["Sugar Works Red Guard Regiment"]}
+    founded: "2029.04"
+    hq: div_2kcbh1
+    zone: [div_2kcbh1]
+    colour: "#D98A50"
+    strength: 18000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "塔希纳·拉扎菲马哈特拉特拉", en: "Tahina Razafimahatratra"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "罗瓦·安德里安措阿", en: "Rova Andriantsoa"}
+    motto: {zh: "榨季不停，岗哨不撤", en: "The crushing never stops, nor the watch"}
+    equipment:
+      zh: "国营西拉马米制糖厂各车间、甘蔗种植园和火车站的赤卫营，步枪、机枪、迫击炮，以及制糖厂机修车间里能改装装甲车的工具。"
+      en: "The red guard battalions of the workshops of the state Siramamy sugar works, its cane plantations and the railway station, with rifles, machine guns and mortars, and the tools in the works' machine shop for armouring lorries."
+    notes:
+      zh: "西拉马米制糖厂赤卫团由国营西拉马米制糖厂各车间、周边甘蔗种植园和火车站的赤卫营组成，团部就在厂里。高原战争中，制糖厂的赤卫营把糖蜜改制成燃料酒精供前线的卡车用，这件事团里每年都要讲一遍。榨季的四个月里工厂三班倒，赤卫营也跟着三班倒，每个班都有一个排在厂门和火车站值勤。厂里的机修车间按动员计划可以在两周内把三十辆卡车加装钢板，西海岸守备营那几门老海岸炮的零件也是在这里车出来的。"
+      en: "The Siramamy Sugar Works Red Guard Regiment is made up of the red guard battalions of the workshops of the state Siramamy sugar works, the cane plantations round it and the railway station, and its headquarters is inside the works. In the Highland War the works battalion turned molasses into fuel alcohol for the lorries at the front, and the regiment tells the story every year. In the four months of the crushing season the works run three shifts and the battalions do the same, each shift keeping a platoon on duty at the works gate and the station. Under the mobilisation plan the machine shop can armour thirty lorries with steel plate in two weeks, and it is where the parts for the West Coast Garrison Battalion's old coastal guns are turned."
+
+  - id: mil_epd79q
+    state: div_r9whm0
+    parent: mil_gfh73c
+    type: battalion
+    names: {zh: "安巴拉努西市工农赤卫队运输营", en: "Transport Battalion of the Ambalanosy City Red Guards"}
+    aliases: {zh: ["安巴拉努西赤卫队运输营"], en: ["Ambalanosy Red Guard Transport Battalion"]}
+    founded: "2029.04"
+    hq: div_2kcbh1
+    strength: 3800
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "恩贾拉·拉贝哈里索阿", en: "Njara Rabeharisoa"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "凡贾·齐亚罗瓦纳", en: "Fanja Tsiarovana"}
+    motto: {zh: "粮食比子弹先到", en: "The grain gets there before the bullets"}
+    equipment:
+      zh: "在册的农庄卡车约九百辆、拖拉机六百多台和牛车两千多辆，平时各归各的农庄和工厂，营里常备的只有一个卡车连和一个修理排。"
+      en: "Some 900 farm lorries, over 600 tractors and more than 2,000 ox-carts on its registers, all belonging to their farms and works in ordinary times; the battalion's standing part is only a lorry company and a repair platoon."
+    notes:
+      zh: "运输营的前身是高原战争中河谷农庄赤卫营的运输连，当年的连长就是现任总队长[[per_3qm9sp]]，牛车队把河谷的稻米一路拉到马罗瓦托前线。2029 年改编成营以后，[[per_r69srr]]在 2033 至 2040 年当营长，把牛车换成了卡车。它名义上是一个营，在册的车把式和司机却有好几千人，全市每一辆卡车、拖拉机和牛车都登记在营里的本子上。每年旱季营里要搞一次「前线运粮」演练，几百辆农庄卡车排成车队，沿当年的路线把粮食运到马罗瓦托再空车回来。"
+      en: "The Transport Battalion descends from the transport company of the Valley Farms Red Guard Battalion in the Highland War, commanded then by the command's present commander, [[per_3qm9sp]], whose ox-cart trains hauled the valley's rice all the way to the Marovato front. Made a battalion in 2029, it was commanded from 2033 to 2040 by [[per_r69srr]], who put it on lorries instead of ox-carts. In name it is a battalion, but it has several thousand carters and drivers on its rolls, and every lorry, tractor and ox-cart in the city is entered in its books. Each dry season it holds a 'grain to the front' drill: hundreds of farm lorries form up and carry grain along the wartime route to Marovato, and drive back empty."
+
+  - id: mil_9tn148
+    state: div_r9whm0
+    parent: mil_gfh73c
+    type: regiment
+    names: {zh: "安巴拉努西防空赤卫团", en: "Ambalanosy Air Defence Red Guard Regiment"}
+    aliases: {zh: ["安巴拉努西赤卫队防空团"], en: ["Ambalanosy Red Guard Air Defence Regiment"]}
+    founded: "2029.04"
+    hq: div_2kcbh1
+    garrisons: [poi_5rsnbe]
+    strength: 10000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "马尼特拉·费诺阿里沃", en: "Manitra Fenoarivo"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "米亚利·兰德里安博洛洛纳", en: "Mialy Randriambololona"}
+    motto: {zh: "天上来的也跑不掉", en: "Nothing from the sky gets away"}
+    equipment:
+      zh: "老式高射炮约六十门、高射机枪一百多挺，四十多座防空警报站和全市的电话报警网，以及给[[poi_5rsnbe]]站外围的高射炮阵地。"
+      en: "Some sixty old anti-aircraft guns and over a hundred anti-aircraft machine guns, more than forty air-raid warning posts and the city's telephone warning network, and the gun positions round the perimeter of the [[poi_5rsnbe]]."
+    notes:
+      zh: "安巴拉努西防空赤卫团管全市的高射炮和防空警报，炮手是工厂和农庄的工人，每个炮班都固定在离自己单位最近的炮位上。赤卫队总指挥[[per_nmqazf]]恢复每年两次的全国防空演习以后，它是全国演习里拉警报最快的城市防空团之一，从糖厂汽笛响到所有炮位报到不超过八分钟。团里的老式高射炮大多是高原战争以前的，打不了现代飞机，如今主要的对象是低飞的无人机，所以近几年团里在[[poi_5rsnbe]]外围修了新炮位，和空军的值班员共用一部电话。"
+      en: "The Ambalanosy Air Defence Red Guard Regiment has charge of the city's anti-aircraft guns and air-raid warning. Its gunners are factory and farm workers, each gun crew assigned to the position nearest its own workplace. Since the Red Guards' Commander-in-Chief, [[per_nmqazf]], restored the twice-yearly national air-raid drill it has been among the fastest city regiments in the country: no more than eight minutes from the sugar-works siren to every gun reporting manned. Most of its guns predate the Highland War and are no use against modern aircraft; its targets now are low-flying drones, and in recent years it has built new positions round the [[poi_5rsnbe]], sharing a telephone line with the air force's duty officers."
+
+  - id: mil_hcz13x
+    state: div_r9whm0
+    parent: mil_sfkmbb
+    type: militia
+    names: {zh: "安巴拉努西市工农赤卫队西坡支队", en: "West Slope Detachment of the Ambalanosy City Red Guards"}
+    aliases: {zh: ["安巴拉努西西坡支队"], en: ["Ambalanosy West Slope Detachment"]}
+    founded: "2029.04"
+    hq: div_krd1td
+    zone: [div_dttjp6, div_krd1td]
+    colour: "#A85A32"
+    strength: 42000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "齐拉维纳·马哈灿吉", en: "Tsilavina Mahatsangy"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "拉多·安德里亚纳里沃", en: "Rado Andrianarivo"}
+    motto: {zh: "山口后面还有我们", en: "Behind the passes, there is still us"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2042，西坡雪灾救援）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2042, for the rescue in the west-slope snows)"}
+    equipment:
+      zh: "阿齐莫赤卫团、马罗卡西坡牧场赤卫团和停火线工程赤卫营，步枪、迫击炮、驮马和牛群，碉堡线后面的疏散道路和山洞仓库。"
+      en: "The Atsimo Red Guard Regiment, the Maroka West Slope Herders' Red Guard Regiment and the Ceasefire Line Works Red Guard Battalion, with rifles, mortars, pack horses and herds, and the evacuation roads and cave stores behind the bunker line."
+    notes:
+      zh: "西坡支队管停火线西段后面的[[div_dttjp6]]和[[div_krd1td]]，是三个支队里离前线最近的：阿齐莫的村子就在第 2 近卫摩托化步兵师的碉堡后面，西坡的牧场一直放到第 11 山地摩托化步兵旅的山口下面。支队的赤卫员战时给部队带路、赶驮马、把伤员背下山，平时负责村子的疏散演练，每个村子都有一条通往山洞仓库的疏散路线。它的停火线工程赤卫营从 2021 年起就和马罗瓦托军区工兵旅一起修碉堡，至今还管着西段的反坦克壕。"
+      en: "The West Slope Detachment holds [[div_dttjp6]] and [[div_krd1td]] behind the western sector of the ceasefire line, the closest of the three detachments to the front: the villages of Atsimo stand right behind the bunkers of the 2nd Guards Motor Rifle Division, and the pastures of the west slope run up to the passes held by the 11th Mountain Motor Rifle Brigade. In war its red guards guide the troops, drive the pack horses and carry the wounded down the mountain; in peacetime they run the villages' evacuation drills, every village having its own route to the cave stores. Its Ceasefire Line Works Battalion has worked on the bunkers alongside the Engineer Brigade of the Marovato Military District since 2021 and still looks after the anti-tank ditches of the western sector."
+
+  - id: mil_8btkay
+    state: div_r9whm0
+    parent: mil_hcz13x
+    type: regiment
+    names: {zh: "阿齐莫赤卫团", en: "Atsimo Red Guard Regiment"}
+    aliases: {zh: ["安巴拉努西阿齐莫赤卫团"], en: ["Ambalanosy Atsimo Red Guard Regiment"]}
+    founded: "2029.04"
+    hq: div_dttjp6
+    zone: [div_dttjp6]
+    colour: "#C98457"
+    strength: 13000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "海因戈·拉索洛福尼里纳", en: "Haingo Rasolofonirina"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "德拉·安宾尼措阿", en: "Dera Ambinintsoa"}
+    motto: {zh: "地种到雷区边上", en: "We farm to the edge of the minefield"}
+    equipment:
+      zh: "阿齐莫九个集体农庄的赤卫营，步枪、轻机枪和迫击炮，每个村子一座疏散用的山洞仓库，以及和停火线边防部队相通的野战电话线。"
+      en: "The red guard battalions of nine collective farms in Atsimo, with rifles, light machine guns and mortars, a cave store for evacuation above every village, and field telephone lines to the ceasefire-line border troops."
+    notes:
+      zh: "阿齐莫赤卫团的九个农庄营都在[[div_dttjp6]]的停火线后面，最南边的稻田一直种到雷区的铁丝网前，农庄的人下地要走边防部队划好的小路。团里的营长和连长多是土生土长的农民，熟悉雷区里每一块界石，战时要给第 2 近卫摩托化步兵师的部队带路。团里每季度和[[mil_tbvndn]]对一次通报，村民在田里看见的陌生人和动静都要记下来报给地段。每个村子都练过疏散，老人和孩子在二十分钟内上山进洞，这是团里每年考核的头一项。"
+      en: "The nine farm battalions of the Atsimo Red Guard Regiment all lie behind the ceasefire line in [[div_dttjp6]], the southernmost paddies planted right up to the minefield wire, and the farm people walk to their fields along paths the border troops have marked. Its battalion and company commanders are mostly farmers born there who know every boundary stone in the minefields, and in war they guide the troops of the 2nd Guards Motor Rifle Division. Each quarter the regiment exchanges reports with the [[mil_tbvndn]], and any stranger or movement the villagers see in the fields is written down and passed to the sector. Every village has practised evacuation, the old and the children up the hill and into the caves within twenty minutes, and that is the first test of the regiment's yearly inspection."
+
+  - id: mil_87k7eq
+    state: div_r9whm0
+    parent: mil_hcz13x
+    type: regiment
+    names: {zh: "马罗卡西坡牧场赤卫团", en: "Maroka West Slope Herders' Red Guard Regiment"}
+    aliases: {zh: ["西坡牧场赤卫团"], en: ["West Slope Herders' Regiment"]}
+    founded: "2029.04"
+    hq: div_krd1td
+    zone: [div_krd1td]
+    colour: "#9C5530"
+    strength: 21000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "法诺梅扎纳·韦隆措阿", en: "Fanomezana Velontsoa"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "兰托索阿·兰德里亚米亚拉纳", en: "Lantosoa Randriamiarana"}
+    motto: {zh: "牛群在哪里，岗哨就在哪里", en: "Where the herds go, the watch goes"}
+    equipment:
+      zh: "西坡各养牛场和山村的赤卫营，步枪、狙击步枪、驮马队和雪地救援器材，以及山上牧场之间的信号旗和对讲机。"
+      en: "The red guard battalions of the west slope's cattle farms and mountain villages, with rifles, sniper rifles, pack-horse trains and snow-rescue gear, and signal flags and handheld radios between the high pastures."
+    notes:
+      zh: "马罗卡西坡牧场赤卫团由[[div_krd1td]]各养牛场和山村的赤卫营组成，西坡养牛场赤卫营是其中最老的一个，现任副总队长[[per_3n5d7t]]在 2030 至 2035 年当过营长。牧民赶着牛群在山坡上走，岗哨就跟着牛群走，团里的放牛人对山口一带比谁都熟，战时给第 11 山地摩托化步兵旅当向导、赶驮马。2042 年的大雪里，团里的几个连和第 11 山地摩托化步兵旅一起进山，找回了困在雪里的牧民和牛群，西坡支队为此获工农赤卫队功绩奖章。每年秋天转场下山的那一天，全团在山脚的集市上举行检阅。"
+      en: "The Maroka West Slope Herders' Red Guard Regiment is made up of the red guard battalions of the cattle farms and mountain villages of [[div_krd1td]]; the West Slope Cattle Farm battalion is the oldest of them, commanded from 2030 to 2035 by the command's present deputy commander, [[per_3n5d7t]]. The herders drive their cattle along the slopes and the watch moves with the herds, so the regiment's cowherds know the passes better than anyone, and in war they guide the 11th Mountain Motor Rifle Brigade and drive its pack horses. In the great snow of 2042 several of its companies went up the mountain with the 11th Mountain Motor Rifle Brigade and brought back herders and cattle caught in the snow, for which the West Slope Detachment received the Medal of Merit of the Workers' and Peasants' Guard. On the day each autumn when the herds come down from the high pastures, the whole regiment holds its review at the market at the foot of the mountain."
+
+  - id: mil_kev8mf
+    state: div_r9whm0
+    parent: mil_hcz13x
+    type: battalion
+    names: {zh: "停火线工程赤卫营", en: "Ceasefire Line Works Red Guard Battalion"}
+    aliases: {zh: ["安巴拉努西停火线工程赤卫营"], en: ["Ceasefire Line Works Battalion"]}
+    founded: "2029.04"
+    hq: div_dttjp6
+    strength: 2500
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "索洛福·安德里安贝洛", en: "Solofo Andriambelo"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "托洛特拉·哈辛博拉", en: "Tolotra Hasimbola"}
+    motto: {zh: "碉堡是我们砌的", en: "We laid these bunkers"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2031，停火线碉堡群竣工）", en: "Order of the Red Banner of Labour (conferred on the battalion, 2031, on completing the ceasefire-line bunkers)"}
+    equipment:
+      zh: "泥瓦匠、木匠、石匠和铁匠组成的四个工程连，搅拌机、卡车和一座采石场，挖反坦克壕用的旧推土机和人力。"
+      en: "Four works companies of masons, carpenters, stonecutters and smiths, with concrete mixers, lorries and a quarry, and old bulldozers and many hands for digging the anti-tank ditches."
+    notes:
+      zh: "停火线工程赤卫营的前身是 2021 年起被派去修停火线碉堡群的赤卫队工程队，十年里和马罗瓦托军区工兵旅一起修起了西段的碉堡和反坦克壕，2029 年编成营。如今它管着西段的反坦克壕和碉堡外墙的维修，每年雨季过后挖一次壕、补一次墙，石料来自营里自己的采石场。营里的老泥瓦匠都记得自己砌的是哪一座碉堡，碉堡的混凝土上刻着当年工兵旅各班长的名字，旁边也刻着赤卫队工程队的队名。"
+      en: "The Ceasefire Line Works Red Guard Battalion descends from the Red Guard work teams sent from 2021 to build the bunker belt; over ten years they built the bunkers and anti-tank ditches of the western sector alongside the Engineer Brigade of the Marovato Military District, and in 2029 they were formed into a battalion. Today it keeps the western sector's anti-tank ditches and the outer walls of the bunkers in repair, re-digging the ditches and patching the walls after every rainy season with stone from its own quarry. Its old masons all remember which bunker they laid; the concrete bears the names of the engineer brigade's section leaders, and beside them the names of the Red Guard work teams."

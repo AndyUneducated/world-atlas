@@ -1,0 +1,120 @@
+# Armed forces (M264): Sultanate of Nusira (div_38z2mg), the subunits of its forces, laid over
+# world/military/sultanate-of-nusira.yaml (read that file first). The Royal Air Force's two squadrons, the 1st Fighter
+# Squadron and the Transport Helicopter Squadron, and the Sultan's Royal Guard's two infantry battalions, the 1st at the
+# Sultan's Palace and the 2nd at the Crown Prince's residence and the Royal Diwan (all named in the person cards).
+# Commanders' and key-post holders' cards: world/people/cards/sultanate-of-nusira-fill.yaml.
+forces:
+  - id: mil_7kxp5j
+    state: div_38z2mg
+    parent: mil_4y1114
+    type: other
+    names: {zh: "努西拉皇家空军第一战斗机中队", en: "No. 1 Fighter Squadron, Royal Air Force of Nusira", art-x-kasiri: "Kikosi cha Kwanza cha Ndege za Kivita"}
+    founded: "2026.05"
+    hq: poi_tg2tqf
+    garrisons: [poi_tg2tqf, poi_qmfehs]
+    strength: 500
+    commander:
+      title: {zh: "中队长", en: "Officer Commanding"}
+      name: {zh: "赛夫·巴尔瓦尼", en: "Saif Barwani"}
+    offices:
+      - title: {zh: "副中队长", en: "Executive Officer"}
+        name: {zh: "哈米斯·沙姆特", en: "Khamis Shamte"}
+    motto: {zh: "翠鸟贴着海面飞", en: "The kingfisher flies on the water"}
+    titles:
+      - {zh: "亲王的中队（首任中队长是[[per_ntjvhe]]）", en: "The Prince's Squadron (its first commander was [[per_ntjvhe]])"}
+    honours:
+      - {zh: "西岸战争援助奖章（集体嘉奖，2032，为驶往萨希利亚的援助船队担任空中掩护）", en: "West Coast War Support Medal (unit citation, 2032, for air cover over the aid convoys to Sahiliya)"}
+      - {zh: "登基纪念章（中队旗绶带，2043，登基十周年阅兵飞越海滨大道）", en: "Accession Jubilee Medal (squadron streamer, 2043, for the fly-past at the Sultan's tenth-year parade)"}
+    equipment:
+      zh: "十二架美制多用途战斗机，两架教练机，一个由外国合同技术人员和本国学徒组成的维修队；努西拉雷达站的警戒雷达为它引导。"
+      en: "Twelve American multirole fighters and two trainers, a maintenance flight of foreign contract technicians and Nusiran apprentices; the Nusira radar station's surveillance radar directs it."
+    notes:
+      zh: "第一战斗机中队 2026 年随十二架美制多用途战斗机的交付而成立，是苏丹国最昂贵的一笔军购，驻[[poi_tg2tqf]]的军用区。首任中队长是今天的空军司令[[per_ntjvhe]]，他亲手挑了首批飞行员去美国改装，空军副司令[[per_j2yj5x]]在中队里一待十二年，飞行员们至今管它叫「亲王的中队」。西岸战争期间它为驶往萨希利亚的援助船队担任空中掩护，没有打过一次空战。飞行员全是本国公民，地勤和维修却大多是外国合同人员，中队的机库里挂着两种语言的值班表。每年登基日，海滨大道上空的四机编队由中队的飞机组成，苏丹在观礼台上数它们的通场时间。"
+      en: "The 1st Fighter Squadron was formed in 2026 with the delivery of twelve American multirole fighters, the sultanate's most expensive arms purchase, and is based on the military side of [[poi_tg2tqf]]. Its first commander was today's Commander of the Air Force, [[per_ntjvhe]], who picked the first pilots for conversion in the United States himself; the Deputy Commander, [[per_j2yj5x]], spent twelve years in it, and its pilots still call it the Prince's Squadron. In the West Coast War it flew air cover over the aid convoys to Sahiliya and never fought in the air. The pilots are all citizens, but most of the ground crew and maintainers are foreign contractors, and the duty roster in its hangar is posted in two languages. Every Accession Day the four-ship formation over the seafront is drawn from its aircraft, and the Sultan times their pass from the stand."
+
+  - id: mil_yv033h
+    state: div_38z2mg
+    parent: mil_4y1114
+    type: other
+    names: {zh: "努西拉皇家空军运输直升机中队", en: "Transport Helicopter Squadron, Royal Air Force of Nusira", art-x-kasiri: "Kikosi cha Helikopta za Usafiri"}
+    founded: "2018.03"
+    hq: poi_5qxnv7
+    garrisons: [poi_5qxnv7, poi_tg2tqf]
+    strength: 430
+    commander:
+      title: {zh: "中队长", en: "Officer Commanding"}
+      name: {zh: "姆巴鲁克·赛义德", en: "Mbarouk Said"}
+    offices:
+      - title: {zh: "副中队长", en: "Executive Officer"}
+        name: {zh: "奥斯曼·马昆古", en: "Othman Makungu"}
+    motto: {zh: "风暴里也有人等我们", en: "Someone is waiting for us in the storm too"}
+    honours:
+      - {zh: "西岸战争援助奖章（集体嘉奖，2032，向萨希利亚空运物资和后送伤员）", en: "West Coast War Support Medal (unit citation, 2032, for the airlift of supplies to Sahiliya and of the wounded home)"}
+      - {zh: "苏丹功绩奖章金质（集体授予，2045，达兰风暴救援）", en: "Sultan's Medal of Merit, Gold (conferred on the squadron, 2045, for the rescues in the Daran storm)"}
+    equipment:
+      zh: "八架运输和搜救直升机，两架运输机和一架王室专机的机组，绞车救援小组和一个海上石油平台后送小组。"
+      en: "Eight transport and rescue helicopters, the crews of two transport aircraft and the royal flight jet, a winch rescue team and an offshore-platform evacuation team."
+    notes:
+      zh: "运输直升机中队是皇家空军最老的单位，前身是 2018 年[[per_ntjvhe]]奉兄长之命组建的直升机小队，最初只有两架直升机，驻[[poi_5qxnv7]]。西岸战争期间它往返萨希利亚运送物资和伤员，飞行员们说那两年他们在两国之间的海峡上空飞的时间比在家里睡觉还多。2045 年达兰风暴中，中队的直升机在三天里从屋顶、渔船和海上石油平台上吊救了两百多人，全队被授予苏丹功绩奖章金质，三架受损的直升机由总工程师[[per_y06w89]]的人在七十二小时内修好。中队平时也给海上油田运人，石油公司的工程师管它叫「最贵的出租车」。"
+      en: "The Transport Helicopter Squadron is the oldest unit of the Royal Air Force, descended from the helicopter flight that [[per_ntjvhe]] raised on his brother's orders in 2018 with just two helicopters at [[poi_5qxnv7]]. In the West Coast War it shuttled supplies and wounded between Nusira and Sahiliya, and its pilots say they spent more of those two years over the strait than asleep at home. In the Daran storm of 2045 its helicopters winched more than two hundred people off roofs, fishing boats and offshore platforms in three days, and the squadron received the Sultan's Medal of Merit in gold; the three helicopters damaged were repaired within seventy-two hours by the men of the chief engineer, [[per_y06w89]]. In ordinary times it also flies crews to the offshore oilfields, and the oil company's engineers call it the most expensive taxi in the islands."
+
+  - id: mil_zktbtz
+    state: div_38z2mg
+    parent: mil_v8579v
+    type: battalion
+    names: {zh: "苏丹御卫队第 1 营", en: "1st Battalion, Sultan's Royal Guard", art-x-kasiri: "Kikosi cha Kwanza cha Walinzi wa Kifalme"}
+    founded: "2017.05"
+    hq: bld_m7hgk7
+    garrisons: [bld_m7hgk7]
+    strength: 560
+    commander:
+      title: {zh: "营长", en: "Commanding Officer"}
+      name: {zh: "纳索尔·本·艾哈迈德·法里西", en: "Nassor bin Ahmed Farisi"}
+    offices:
+      - title: {zh: "副营长", en: "Second-in-Command"}
+        name: {zh: "萨卢姆·纳索罗", en: "Salum Nassoro"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "巴卡里·希贾", en: "Bakari Hija"}
+    motto: {zh: "宫门不开第二次", en: "The palace gate does not open twice"}
+    titles:
+      - {zh: "宫门营（2017 年起守卫苏丹宫各门）", en: "The Gate Battalion (guarding the gates of the Sultan's Palace since 2017)"}
+    honours:
+      - {zh: "苏丹军功勋章（集体授予，2035，挫败对苏丹宫的袭击）", en: "Sultan's Military Order (conferred on the battalion, 2035, for foiling the attack on the palace)"}
+      - {zh: "继位典礼纪念章（营旗绶带，2033）", en: "Installation Medal (battalion streamer, 2033)"}
+      - {zh: "主权恢复三十周年珍珠纪念章（营旗绶带，2047）", en: "Pearl Jubilee Medal of the Restoration (battalion streamer, 2047)"}
+    equipment:
+      zh: "三个步兵连，宫门哨兵排和宫墙巡逻排，轻武器、两辆轮式装甲车和宫门前的升降路障。"
+      en: "Three rifle companies, a palace-gate sentry platoon and a wall patrol platoon, with light weapons, two wheeled armoured cars and the rising barriers at the palace gates."
+    notes:
+      zh: "御卫队第 1 营 2017 年 5 月和御卫队一起成立，六个世家在[[bld_m7hgk7]]向先王宣誓的那天，宫门的哨兵就是这个营的人。它从那时起守着苏丹宫的各道门和宫墙，游客在宫门前看的换岗就是它的哨兵排。现任御卫队司令[[per_c4nnzr]]在营里从排长做到营长，王储[[per_dt0g1m]]年轻时在第 2 连当过排长和连长。2035 年一辆装满炸药的卡车冲向宫墙，营里的哨兵在外门截住了它，全营被集体授予苏丹军功勋章，那道外门如今加了两道升降路障。营里的兵多出自六个世家和与王室联姻的部族，国民役的新兵要在这里先站满三个月宫门。"
+      en: "The Guard's 1st Battalion was founded with the Guard in May 2017, and on the day the six great houses swore allegiance to the late Sultan in [[bld_m7hgk7]] the sentries at the gates were its men. It has guarded the gates and walls of the Sultan's Palace ever since, and the changing of the guard that visitors watch at the gates is its sentry platoon's. The present Commander of the Guard, [[per_c4nnzr]], rose in it from platoon leader to battalion commander, and the Crown Prince, [[per_dt0g1m]], was a platoon leader and company commander in its 2nd Company as a young man. In 2035 a truck full of explosives drove at the palace wall and the battalion's sentries stopped it at the outer gate; the whole battalion received the Sultan's Military Order, and that gate now has two rising barriers. Its men come mostly from the six great houses and the tribes married into the royal family, and national servicemen must first stand three months at the palace gates here."
+
+  - id: mil_0gxwfv
+    state: div_38z2mg
+    parent: mil_v8579v
+    type: battalion
+    names: {zh: "苏丹御卫队第 2 营", en: "2nd Battalion, Sultan's Royal Guard", art-x-kasiri: "Kikosi cha Pili cha Walinzi wa Kifalme"}
+    founded: "2017.09"
+    hq: bld_rr3rqv
+    garrisons: [bld_rr3rqv]
+    strength: 460
+    commander:
+      title: {zh: "营长", en: "Commanding Officer"}
+      name: {zh: "希拉勒·本·赛夫·姆泽", en: "Hilal bin Saif Mzee"}
+    offices:
+      - title: {zh: "副营长", en: "Second-in-Command"}
+        name: {zh: "塔利卜·孔博", en: "Talib Kombo"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "奥马里·拉利", en: "Omari Lali"}
+    motto: {zh: "王储所在之处", en: "Wherever the Crown Prince is"}
+    titles:
+      - {zh: "迪万营（守卫皇家迪万和王储府）", en: "The Diwan Battalion (guarding the Royal Diwan and the Crown Prince's residence)"}
+    honours:
+      - {zh: "继位典礼纪念章（营旗绶带，2033）", en: "Installation Medal (battalion streamer, 2033)"}
+      - {zh: "主权恢复银禧纪念章（营旗绶带，2042）", en: "Silver Jubilee Medal of the Restoration (battalion streamer, 2042)"}
+    equipment:
+      zh: "两个步兵连和一个王储护卫排，轻武器、防弹轿车四辆，皇家迪万门口的安检站。"
+      en: "Two rifle companies and the Crown Prince's protection platoon, with light weapons, four armoured limousines and the security post at the door of the Royal Diwan."
+    notes:
+      zh: "御卫队第 2 营 2017 年 9 月组建，守卫[[bld_rr3rqv]]和王储府，苏丹国的大臣、外国使节和来请愿的部族长老都要经过它在迪万门口的安检站。营里的王储护卫排跟着王储[[per_dt0g1m]]出行，王储去海外也带着排里的四个人。御卫队副司令[[per_2btmw4]]在这个营里从排长做到营长，2036 至 2040 年当营长时正赶上王储任御卫队司令。它比第 1 营小，迪万的文官们却说第 2 营的兵最会认人：每个大臣的车、每个世家长老的脸，门口的哨兵都记得。每年斋月，营里在迪万的院子里摆开斋饭，请来请愿的人一起吃。"
+      en: "The Guard's 2nd Battalion was formed in September 2017 to guard the [[bld_rr3rqv]] and the Crown Prince's residence, and the sultanate's ministers, foreign envoys and tribal elders coming to petition all pass through its security post at the Diwan door. Its Crown Prince's protection platoon travels with the Crown Prince, [[per_dt0g1m]], and four of its men go with him abroad. The Deputy Commander of the Guard, [[per_2btmw4]], rose in it from platoon leader to battalion commander, commanding it from 2036 to 2040 while the Crown Prince commanded the Guard. It is smaller than the 1st Battalion, but the Diwan's officials say its men are the best at recognising people: the sentries at the door know every minister's car and every elder's face. Every Ramadan the battalion lays out the fast-breaking meal in the Diwan courtyard and invites the petitioners."

@@ -1,0 +1,489 @@
+# Armed forces (M263): Greater Tsimarovan Reich (div_rbcxzz), part 1 of the subunits, laid over
+# world/military/greater-tsimarovan-reich.yaml (read that file first: notes, zones, ranks ladders, uniforms). Part 1
+# covers Storm Detachment Group South (three SA brigades of three branches each, in the Nazi SA's Brigade and
+# Standarte pattern; the branches keep the names already used in the person cards), the Protection Squadron
+# Death's Head Units (two Death's Head standards of two Sturmbanne each; the 2nd standard is the former State Prison
+# No. 1 Guard Unit) and the Ilahy Naval Base Command (its 1st Coastal Artillery Battalion and Base Guard Battalion).
+# Zones: the two Group South brigades in the Reich take its two counties; the Grazing Lands brigade lies in the occupied
+# lands outside the Reich's divisions and has none, nor do the branches (one county each brigade, nothing finer).
+# Commanders' and deputies' cards: world/people/cards/greater-tsimarovan-reich-fill-1.yaml.
+forces:
+  - id: mil_as4gjf
+    state: div_rbcxzz
+    parent: mil_q7gndv
+    type: militia
+    names: {zh: "冲锋队安塔诺旅", en: "Storm Detachment Brigade Antano"}
+    aliases: {zh: ["南方集团安塔诺旅"], en: ["SA Brigade Antano"]}
+    founded: "2023.05"
+    hq: div_xvtrjm
+    zone: [div_xvtrjm]
+    colour: "#9C6B3A"
+    strength: 13000
+    commander:
+      title: {zh: "旅领袖", en: "Brigade Leader"}
+      name: {zh: "塔希里托乔·瓦洛哈菲迪", en: "Tahiritojo Valohafidy"}
+    offices:
+      - title: {zh: "旅参谋长", en: "Brigade Chief of Staff"}
+        name: {zh: "安德里齐奥里·兰德里安塔尼", en: "Andritsiory Randriantany"}
+    motto: {zh: "先有土地，后有村庄", en: "First the land, then the village"}
+    honours:
+      - {zh: "拓殖功勋章（集体授予，2033，旅内第二十座定居者村建成）", en: "Settlement Merit Medal (conferred on the brigade, 2033, when its twentieth settler village was built)"}
+    equipment:
+      zh: "三个分团，[[div_xvtrjm]]的二十二座定居者村和安塔诺定居者农场，各村的武器库和瞭望塔，一个迫击炮连和集团训练营的靶场。"
+      en: "Three branches; the twenty-two settler villages of [[div_xvtrjm]] and the Antano Settler Farm, with each village's armoury and watchtower, a mortar company and the range of the group's training camp."
+    notes:
+      zh: "安塔诺旅是[[mil_q7gndv]]最老的旅，2023 年集团成立时以[[div_vqr33a]]城里的冲锋队老队员为基础编成，管城东[[div_xvtrjm]]的定居者农场和二十二座定居者村。菲韦雷纳纳县是南方战争后最早分给退伍兵和冲锋队员的土地，原先在县里放牧的原住民家庭在战争中被迁走，人权组织把这些迁移列为强迫迁徙。旅部设在县里一座旧粮仓里，每年收获季节旅领袖要亲自核对各村上交的粮食和牛只数。它离前线最远，集团的训练营和后备守备营都在它的地界上，前线各旅的伤员和轮休队员也送到这里。现任冲锋队参谋长[[per_7ww78h]]和副集团领袖[[per_a9h98n]]都在它的分团当过团长。"
+      en: "Brigade Antano is the oldest brigade of [[mil_q7gndv]], formed when the group was founded in 2023 from the Storm Detachment's old members in the city of [[div_vqr33a]]; it covers the settler farm and twenty-two settler villages of [[div_xvtrjm]] east of the city. Fiverenana was the first land given out to veterans and Detachment men after the Southern War, and the Indigenous families who grazed it were moved out during the war, removals that human rights groups class as forced displacement. Its headquarters is an old granary in the county, and every harvest the Brigade Leader checks in person the grain and cattle each village hands in. It lies furthest from the front, so the group's training camp and reserve garrison battalion are on its ground, and the front brigades send their wounded and men on leave here. Both the Detachment's Chief of Staff, [[per_7ww78h]], and the Deputy Group Leader, [[per_a9h98n]], once led its branches."
+
+  - id: mil_acghqx
+    state: div_rbcxzz
+    parent: mil_as4gjf
+    type: militia
+    names: {zh: "冲锋队安塔诺分团", en: "Antano Branch of the Storm Detachment"}
+    aliases: {zh: ["安塔诺冲锋队分团"], en: ["SA Antano Branch"]}
+    founded: "2023.05"
+    hq: div_xvtrjm
+    strength: 3800
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "蒂安多瓦·拉科托科托法利", en: "Tiandova Rakotokotofaly"}
+    offices:
+      - title: {zh: "副分团团长", en: "Deputy Branch Leader"}
+        name: {zh: "蒂安乔·尼洛瓦索阿", en: "Tianjo Nilovasoa"}
+    motto: {zh: "鼓声一响，人人出门", en: "When the drum sounds, every man is out"}
+    titles:
+      - {zh: "觉醒之鼓（分团部保存着 2017 年觉醒之夜敲响的召集大鼓）", en: "The Drum of the Awakening (its office keeps the summoning drum beaten on the Night of Awakening in 2017)"}
+    equipment:
+      zh: "九座定居者村的突击中队和城里的两个老突击中队，步枪、轻机枪和两门迫击炮，一面从觉醒之夜留下来的召集大鼓。"
+      en: "The storm companies of nine settler villages and two old storm companies in the city, with rifles, light machine guns and two mortars, and a great summoning drum kept from the Night of Awakening."
+    notes:
+      zh: "安塔诺分团的前身是冲锋队[[div_vqr33a]]城市分团，2017 年觉醒之夜它的队员在安塔诺兵营外敲响召集大鼓，那面鼓至今挂在分团部。南方战争中分团配属第 3 山地步兵旅，为部队赶运牲口、看守俘虏，现任集团领袖[[per_mm7r3e]]和副集团领袖[[per_a9h98n]]当时都是它的班长。2023 年并入安塔诺旅后，城里的老队员陆续搬到[[div_xvtrjm]]分得的土地上，分团如今下辖九座村子，城里只剩两个由牲口市场的屠夫和皮货商组成的老突击中队。冲锋队参谋长[[per_7ww78h]]在 2030 至 2036 年当过分团团长，每年觉醒之夜纪念日都回来亲手敲鼓。"
+      en: "The Antano Branch grew out of the Storm Detachment's city branch in [[div_vqr33a]], whose men beat the great summoning drum outside the Antano Barracks on the Night of Awakening in 2017; the drum still hangs in the branch office. In the Southern War the branch was attached to the 3rd Mountain Infantry Brigade, driving livestock and guarding prisoners, and the present Group Leader, [[per_mm7r3e]], and Deputy Group Leader, [[per_a9h98n]], were both squad leaders in it then. After it joined Brigade Antano in 2023 its old city members moved one by one onto land in [[div_xvtrjm]]; it now has nine villages, with only two old storm companies of butchers and hide dealers from the livestock market left in town. The Detachment's Chief of Staff, [[per_7ww78h]], led the branch in 2030–2036 and comes back every Night of Awakening anniversary to beat the drum himself."
+
+  - id: mil_td5jex
+    state: div_rbcxzz
+    parent: mil_as4gjf
+    type: militia
+    names: {zh: "冲锋队菲韦雷纳纳分团", en: "Fiverenana Branch of the Storm Detachment"}
+    aliases: {zh: ["菲韦雷纳纳冲锋队分团"], en: ["SA Fiverenana Branch"]}
+    founded: "2023.05"
+    hq: div_xvtrjm
+    strength: 3600
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "里沃哈里·拉科托拉希", en: "Rivohary Rakotolahy"}
+    offices:
+      - title: {zh: "副分团团长", en: "Deputy Branch Leader"}
+        name: {zh: "法亨德雷纳·埃林灿巴特拉", en: "Fahendrena Herintsambatra"}
+    motto: {zh: "水渠通到哪里，村子就建到哪里", en: "Where the canal runs, the village follows"}
+    equipment:
+      zh: "八座定居者村的突击中队，步枪和轻机枪，一支骑马通信班，县里三十多公里灌溉渠上的闸门和看守棚。"
+      en: "The storm companies of eight settler villages with rifles and light machine guns, a mounted messenger section, and the sluices and watch huts along more than thirty kilometres of the county's irrigation canals."
+    notes:
+      zh: "菲韦雷纳纳分团管[[div_xvtrjm]]南部沿灌溉渠排开的八座定居者村，是安塔诺旅里种粮最多的分团。这些水渠原是原住民和佃农共用的旧渠，战后由冲锋队员拓宽，闸门钥匙归分团保管，旱季哪个村先放水由团长定，人权组织记录了仍留在县里的少数原住民农户被断水的案例。分团的队员农闲时轮流修渠，每座村子的瞭望塔下都挂一面小召集鼓，仿照安塔诺分团的觉醒之鼓。现任副集团领袖[[per_a9h98n]]在 2030 至 2036 年当过分团团长，他走后由他的副手接任。"
+      en: "The Fiverenana Branch covers the eight settler villages strung along the irrigation canals of southern [[div_xvtrjm]] and grows more grain than any other branch of Brigade Antano. The canals were old channels shared by Indigenous and tenant farmers; after the war Detachment men widened them, the branch keeps the sluice keys, and in the dry season its leader decides which village takes water first; human rights groups have recorded the few Indigenous farmers left in the county being cut off. Its men take turns at canal work in the slack season, and under every village watchtower hangs a small summoning drum in imitation of the Antano Branch's Drum of the Awakening. The present Deputy Group Leader, [[per_a9h98n]], led the branch in 2030–2036 and was succeeded by his deputy."
+
+  - id: mil_dgvx5e
+    state: div_rbcxzz
+    parent: mil_as4gjf
+    type: militia
+    names: {zh: "冲锋队定居者农场分团", en: "Settler Farm Branch of the Storm Detachment"}
+    aliases: {zh: ["安塔诺定居者农场冲锋队分团"], en: ["SA Settler Farm Branch"]}
+    founded: "2024.03"
+    hq: poi_wr16hh
+    strength: 3200
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "法尼里马赫法·拉扎菲哈贾林德拉", en: "Fanirimahefa Razafihajarindra"}
+    offices:
+      - title: {zh: "副分团团长", en: "Deputy Branch Leader"}
+        name: {zh: "安德里托乔·安德里亚马赫里", en: "Andritojo Andriamahery"}
+    motto: {zh: "犁沟要直，队列要齐", en: "Straight furrows, straight ranks"}
+    equipment:
+      zh: "农场五个生产队和五座职工村的突击中队，一个皮卡巡逻中队，看守劳动队用的围栏、瞭望塔和警犬。"
+      en: "The storm companies of the farm's five production teams and five staff villages, a pickup patrol company, and the fences, watchtowers and dogs used to guard the labour gangs."
+    notes:
+      zh: "定居者农场分团由[[poi_wr16hh]]的一等公民职工、监工和他们的家属组成，2024 年农场开垦时随之成立，是冲锋队里唯一按生产队而不是按村子编组的分团。农场的田里干活的多是从[[mil_b83hpk]]的拘押营按天租来的被拘押者和服劳动服务的原住民，分团的看守中队负责押送和看管他们，人权组织记录了农场里的强迫劳动、中暑死亡和体罚。分团的皮卡巡逻中队夜里沿农场的围栏巡逻，也替安塔诺旅在县界的公路上设卡。农场每年秋天举办帝国收获节，分团的队员扛着镰刀和步枪列队走过晒谷场。"
+      en: "The Settler Farm Branch is made up of the first-grade staff and overseers of the [[poi_wr16hh]] and their families; it was founded with the farm when the land was broken in 2024, and it is the only branch of the Detachment organised by production team rather than by village. Most of the work in the farm's fields is done by detainees hired by the day from the camps of the [[mil_b83hpk]] and by Indigenous people doing labour service, and the branch's guard company escorts and watches them; human rights groups have documented forced labour, deaths from heatstroke and beatings on the farm. Its pickup patrol company drives the farm fences at night and mans roadblocks on the county boundary for Brigade Antano. Every autumn the farm holds the Reich Harvest Festival, and the branch marches across the threshing floor with sickles and rifles on its shoulders."
+
+  - id: mil_q2hb4p
+    state: div_rbcxzz
+    parent: mil_q7gndv
+    type: militia
+    names: {zh: "冲锋队伊拉希南旅", en: "Storm Detachment Brigade South Ilahy"}
+    aliases: {zh: ["南方集团伊拉希南旅"], en: ["SA Brigade South Ilahy"]}
+    founded: "2023.05"
+    hq: div_hbcywq
+    zone: [div_hbcywq]
+    colour: "#6E4420"
+    strength: 11500
+    commander:
+      title: {zh: "旅领袖", en: "Brigade Leader"}
+      name: {zh: "恩贾基蒂亚纳·拉哈贾马里纳", en: "Njakitiana Rahajamarina"}
+    offices:
+      - title: {zh: "旅参谋长", en: "Brigade Chief of Staff"}
+        name: {zh: "南比尼纳·沃拉西特拉卡", en: "Nambinina Volasitraka"}
+    motto: {zh: "前线后面没有后方", en: "Behind the front there is no rear"}
+    honours:
+      - {zh: "血与土勋章三级（集体授予，2044，南线冲突最后一次交火）", en: "Order of Blood and Soil, Third Class (conferred on the brigade, 2044, for the last firefight of the Southern Front conflict)"}
+    equipment:
+      zh: "三个分团，[[div_hbcywq]]的十八座定居者村，一个反坦克连和一个皮卡机动连，村际公路上的十二座设防检查站。"
+      en: "Three branches, the eighteen settler villages of [[div_hbcywq]], an anti-tank company and a pickup-borne mobile company, and twelve fortified checkpoints on the roads between the villages."
+    notes:
+      zh: "伊拉希南旅守伊拉希南部的前线县[[div_hbcywq]]，县界对面就是被占的拉诺齐牧场，旅里的十八座定居者村一半建在离被占牧区边界不到十公里的地方。它与国防军[[mil_r43yg9]]共用一张防区图，战时三个分团的守备营归地段司令指挥，填在地段的前哨和公路检查站之间。旅里的队员除了县里的定居者，还有伊拉希港的码头工人和[[poi_qf1s85]]的工人，他们周末坐卡车下乡值勤。南线冲突中旅里有四十多名队员死于交火和地雷，旅部门前立着一块刻着他们名字的石碑。"
+      en: "Brigade South Ilahy holds [[div_hbcywq]], the front-line county of southern Ilahy, across whose boundary lie the occupied Ranotsy pastures; half of its eighteen settler villages stand less than ten kilometres from the line of the occupied lands. It shares a zone map with the Defence Force's [[mil_r43yg9]], and in war the garrison battalions of its three branches come under the sector commander, filling the gaps between the sector's outposts and road checkpoints. Besides the county's settlers its men include dockers from the port of Ilahy and workers of the [[poi_qf1s85]], who ride out by lorry at weekends for duty. More than forty of its men died in firefights and on mines in the Southern Front conflict, and a stone carved with their names stands in front of the brigade headquarters."
+
+  - id: mil_r3v8nm
+    state: div_rbcxzz
+    parent: mil_q2hb4p
+    type: militia
+    names: {zh: "冲锋队伊拉希分团", en: "Ilahy Branch of the Storm Detachment"}
+    aliases: {zh: ["伊拉希冲锋队分团"], en: ["SA Ilahy Branch"]}
+    founded: "2023.05"
+    hq: div_hbcywq
+    strength: 3400
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "坎托里沃·法拉桑巴特拉", en: "Kantorivo Farasambatra"}
+    offices:
+      - title: {zh: "副分团团长", en: "Deputy Branch Leader"}
+        name: {zh: "哈里洛瓦·拉扎芬博拉", en: "Harilova Razafimbola"}
+    motto: {zh: "码头的手也能握枪", en: "Dockers' hands can hold a rifle too"}
+    titles:
+      - {zh: "码头老战士（2013 年由伊拉希码头工人组建）", en: "The Old Fighters of the Quays (raised from the dockers of Ilahy in 2013)"}
+    equipment:
+      zh: "港口和卡车厂的四个突击中队，[[div_hbcywq]]的五座定居者村，二十辆卡车和一艘改装的机帆船。"
+      en: "Four storm companies from the port and the lorry works, five settler villages in [[div_hbcywq]], twenty lorries and a converted motor sailer."
+    notes:
+      zh: "伊拉希分团是港城的老分团，2013 年冲锋队成立时就由码头工人组建，觉醒之夜占领了港务局。南方战争中它组织民船经梅纳瓦利运粮，现任冲锋队军需总长[[per_jxhdew]]当时是它的军需官，那艘改装的机帆船至今挂着分团的旗。它的四个突击中队仍以港口和[[poi_qf1s85]]的车间为单位，队员平时在城里上班，周末轮流坐卡车到[[div_hbcywq]]的五座村子值勤。分团的队员在港区开会时唱码头号子，老团长们说冲锋队的褐衫最早就是在伊拉希码头的仓库里缝的。"
+      en: "The Ilahy Branch is the port town's old branch, raised from dockers when the Storm Detachment was founded in 2013; on the Night of Awakening it seized the harbour office. In the Southern War it ran grain in civilian boats by way of Menavaly, with the present Quartermaster General of the Detachment, [[per_jxhdew]], as its quartermaster, and the converted motor sailer of those runs still flies the branch's flag. Its four storm companies are still organised by quay and by workshop of the [[poi_qf1s85]]; the men work in town and take turns riding out by lorry at weekends to the five villages in [[div_hbcywq]]. The branch sings dockers' work songs at its meetings in the harbour, and its old leaders say the Detachment's first brown shirts were sewn in a warehouse on the Ilahy quays."
+
+  - id: mil_ejxhct
+    state: div_rbcxzz
+    parent: mil_q2hb4p
+    type: militia
+    names: {zh: "冲锋队安巴托米灿加纳分团", en: "Ambatomitsangana Branch of the Storm Detachment"}
+    aliases: {zh: ["安巴托米灿加纳冲锋队分团"], en: ["SA Ambatomitsangana Branch"]}
+    founded: "2023.05"
+    hq: div_hbcywq
+    strength: 3300
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "洛瓦南泰奈纳·安德里安塔尼德拉", en: "Lovanantenaina Andriantanidera"}
+    offices:
+      - title: {zh: "副分团团长", en: "Deputy Branch Leader"}
+        name: {zh: "马明贾卡·拉沃坦泰利", en: "Maminjaka Ravotantely"}
+    motto: {zh: "界石不动，我们不退", en: "The boundary stone does not move, nor do we"}
+    equipment:
+      zh: "七座定居者村和县城的突击中队，步枪、轻机枪和迫击炮，一个骑马巡逻中队，县城中学里的分团武器库。"
+      en: "The storm companies of seven settler villages and the county town, with rifles, light machine guns and mortars, a mounted patrol company, and the branch armoury in the county secondary school."
+    notes:
+      zh: "安巴托米灿加纳分团是[[div_hbcywq]]本地人的分团，队员多是县城的店主、教师和战后分到土地的退伍兵，现任集团参谋长[[per_z4f83p]]在 2026 年回乡教书时就加入了它。分团的武器库设在县城中学的地下室，学生在楼上上课，帝国青年团每周在操场上练习拆装步枪。它的七座村子之间常为地界争吵，分团部每月开一次「界石会」，由团长和村领导人一起裁断，记录装满了十几本账簿。它的骑马巡逻中队沿县界的旧牧道巡逻，人权组织记录了它在牧道上拦截和驱赶回来探望旧地的原住民牧民。"
+      en: "The Ambatomitsangana Branch is the branch of the people of [[div_hbcywq]] itself: its men are mostly the county town's shopkeepers and teachers and the veterans given land after the war, and the present Group Chief of Staff, [[per_z4f83p]], joined it when he came home to teach in 2026. Its armoury is in the basement of the county secondary school, with lessons going on upstairs and the Reich Youth practising rifle drill in the playground every week. Its seven villages are always quarrelling over boundaries, so once a month the branch office holds a 'boundary stone court' at which the leader and the village leaders settle them, and its records now fill more than a dozen ledgers. Its mounted patrol company rides the old drove roads along the county boundary, and human rights groups have documented it stopping and driving off Indigenous herders coming back to see their old land."
+
+  - id: mil_xdqt7r
+    state: div_rbcxzz
+    parent: mil_q2hb4p
+    type: militia
+    names: {zh: "冲锋队立石分团", en: "Standing Stone Branch of the Storm Detachment"}
+    aliases: {zh: ["立石冲锋队分团"], en: ["SA Standing Stone Branch"]}
+    founded: "2027.10"
+    hq: div_hbcywq
+    strength: 2800
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "马赫法里沃·沃希亚拉索阿", en: "Mahefarivo Vohialasoa"}
+    offices:
+      - title: {zh: "副分团团长", en: "Deputy Branch Leader"}
+        name: {zh: "菲里沃·拉扎芬多瓦马纳纳", en: "Firivo Razafindovamanana"}
+    motto: {zh: "最前面的村子最先点灯", en: "The front village lights its lamps first"}
+    equipment:
+      zh: "六座前沿定居者村的突击中队，每村一座混凝土瞭望塔和地堡，迫击炮、反坦克火箭筒和雷场标志。"
+      en: "The storm companies of six forward settler villages, each with a concrete watchtower and bunker, with mortars, anti-tank rocket launchers and minefield markers."
+    notes:
+      zh: "立石分团是 2027 年南方战争主要战事结束后组建的，管[[div_hbcywq]]最南端的六座前沿定居者村，村子就建在[[mil_r43yg9]]的前哨和地雷带之间。分团的名字来自县界上的一块古老立石，帝国的宣传说它是「最早的定居者」留下的界碑，原住民氏族则说那是他们祖先的墓石。南线冲突中这几座村子多次遭到越境袭击，村民在混凝土地堡里过夜，分团有二十多人阵亡。如今前线平静，分团的队员仍每晚在瞭望塔上点灯，向地段的前哨报平安。"
+      en: "The Standing Stone Branch was formed in 2027 after the main fighting of the Southern War ended and covers the six forward settler villages at the southern tip of [[div_hbcywq]], built between the outposts and minefields of the [[mil_r43yg9]]. It is named after an ancient standing stone on the county boundary, which the Reich's propaganda calls a boundary mark left by the 'first settlers' and the Indigenous clans say is their ancestors' grave stone. In the Southern Front conflict the villages were raided across the line again and again, the villagers spent their nights in concrete bunkers, and more than twenty of the branch's men were killed. The front is quiet now, but every night its men still light a lamp on each watchtower to signal all's well to the sector's outposts."
+
+  - id: mil_dd43pt
+    state: div_rbcxzz
+    parent: mil_q7gndv
+    type: militia
+    names: {zh: "冲锋队牧区旅", en: "Storm Detachment Brigade Grazing Lands"}
+    aliases: {zh: ["南方集团牧区旅"], en: ["SA Brigade Grazing Lands"]}
+    founded: "2024.04"
+    hq: poi_w3wkes
+    strength: 13500
+    commander:
+      title: {zh: "旅领袖", en: "Brigade Leader"}
+      name: {zh: "里贾·托基塔尼亚里沃", en: "Rija Tokitaniarivo"}
+    offices:
+      - title: {zh: "副旅领袖", en: "Deputy Brigade Leader"}
+        name: {zh: "汉坦贾卡·安德里亚南泰奈纳", en: "Hantanjaka Andrianantenaina"}
+    motto: {zh: "祖先的土地，子孙的村庄", en: "The ancestors' land, the grandsons' villages"}
+    honours:
+      - {zh: "拓殖功勋章（集体授予，2033，帝国第一百座定居者村在瓦洛哈草原建成）", en: "Settlement Merit Medal (conferred on the brigade, 2033, when the Reich's hundredth settler village was built on the Valoha steppe)"}
+    equipment:
+      zh: "三个分团，被占牧区的三十二座定居者村，每村一座武器库、瞭望塔和水塔，骑马巡逻队，一支运水卡车队。"
+      en: "Three branches and the thirty-two settler villages of the occupied grazing lands, each with an armoury, watchtower and water tower, with mounted patrols and a column of water lorries."
+    notes:
+      zh: "牧区旅管被占的拉诺齐牧场和瓦洛哈草原上的三十二座定居者村，是[[mil_q7gndv]]最大的旅，也是唯一没有防区的旅：这些村子不在帝国的行政区里，地图上只画得出对面的[[div_rkwagr]]和[[div_1tdckp]]。村子大多建在被迁走的原住民村庄和水井的原址上，邦联和被迁走的家庭在阿拉齐纳提起的诉讼列有它的多名团长和村领导人。旅部名义上设在[[poi_w3wkes]]，实际在第一村旁的一座旧牧场主住宅里办公。它配属[[mil_6waj2s]]守护公路和水源，水源比枪更要紧，旅里的运水卡车队旱季每天往返两趟。"
+      en: "Brigade Grazing Lands covers the thirty-two settler villages in the occupied Ranotsy pastures and Valoha steppe; it is the largest brigade of [[mil_q7gndv]] and the only one without a zone, since its villages lie outside the Reich's divisions and the map can show only [[div_rkwagr]] and [[div_1tdckp]] opposite. Most of its villages stand on the sites of removed Indigenous villages and wells, and several of its branch and village leaders are named in the suits brought in Alatsina by the Confederation and the removed families. Its headquarters is nominally at the [[poi_w3wkes]] but works from an old rancher's house beside the first village. It is attached to the [[mil_6waj2s]] to guard roads and water, and water matters more than rifles: in the dry season its water lorries make the round trip twice a day."
+
+  - id: mil_t8ajj8
+    state: div_rbcxzz
+    parent: mil_dd43pt
+    type: militia
+    names: {zh: "冲锋队安塔诺西南分团", en: "Antano South-West Branch of the Storm Detachment"}
+    aliases: {zh: ["安塔诺西南冲锋队分团"], en: ["SA Antano South-West Branch"]}
+    founded: "2024.04"
+    hq: poi_w3wkes
+    strength: 4100
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "诺门贾纳哈里·安博希哈贾韦洛", en: "Nomenjanahary Ambohihajavelo"}
+    offices:
+      - title: {zh: "副分团团长", en: "Deputy Branch Leader"}
+        name: {zh: "埃里洛瓦·哈里亚里韦洛", en: "Herilova Hariarivelo"}
+    motto: {zh: "第一村，第一犁", en: "First village, first furrow"}
+    titles:
+      - {zh: "三老村分团（下辖被占牧区的头三座定居者村）", en: "Branch of the Three Old Villages (it includes the first three settler villages of the occupied lands)"}
+    equipment:
+      zh: "十二座老定居者村的突击中队，步枪、轻机枪、迫击炮和两挺重机枪，一个骑马巡逻中队，村际无线电网。"
+      en: "The storm companies of the twelve oldest settler villages, with rifles, light machine guns, mortars and two heavy machine guns, a mounted patrol company and a radio net linking the villages."
+    notes:
+      zh: "安塔诺西南分团管[[div_vqr33a]]西南被占牧区里最早的十二座定居者村，包括 2023 至 2024 年建起的头三座：第一村的村领导人是冲锋队参谋长[[per_7ww78h]]，第二村是集团领袖[[per_mm7r3e]]，第三村是副集团领袖[[per_a9h98n]]，宣传里叫它们「三老村」。分团的团长也是这一带的村领导人出身，开会时三位老首领常坐在台下第一排，分团的大事实际要过他们这一关。这些村子都建在被迁走的原住民村庄原址上，原来的墓地被推平改成了打谷场，阿拉齐纳的诉讼里列有分团的多名团长和村领导人。分团部的墙上挂着一张手绘地图，标着每座村子建村那天的日期和第一批定居者的名字。"
+      en: "The Antano South-West Branch covers the twelve oldest settler villages in the occupied lands south-west of [[div_vqr33a]], including the first three built in 2023–2024: the leader of the first village is the Detachment's Chief of Staff, [[per_7ww78h]], of the second the Group Leader, [[per_mm7r3e]], and of the third the Deputy Group Leader, [[per_a9h98n]], and the propaganda calls them 'the three old villages'. Its own leader also rose from village leader in these parts; at its meetings the three old headmen often sit in the front row below the platform, and nothing important passes without them. All the villages stand on the sites of removed Indigenous villages, whose graveyards were levelled for threshing floors, and several of the branch's leaders and village leaders are named in the suits in Alatsina. A hand-drawn map on the branch office wall marks the day each village was founded and the names of its first settlers."
+
+  - id: mil_8r96f8
+    state: div_rbcxzz
+    parent: mil_dd43pt
+    type: militia
+    names: {zh: "冲锋队拉诺齐牧场分团", en: "Ranotsy Pastures Branch of the Storm Detachment"}
+    aliases: {zh: ["拉诺齐牧场冲锋队分团"], en: ["SA Ranotsy Pastures Branch"]}
+    founded: "2026.03"
+    hq: poi_gq5rd8
+    strength: 3900
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "拉瓦基佐·安德里安佩尼特拉", en: "Ravakizo Andriampenitra"}
+    offices:
+      - title: {zh: "副分团团长", en: "Deputy Branch Leader"}
+        name: {zh: "哈贾尼艾纳·拉科通德拉贝", en: "Hajaniaina Rakotondrabe"}
+    motto: {zh: "草原上要有墙", en: "Even the grassland needs walls"}
+    equipment:
+      zh: "十一座定居者村的突击中队，步枪和轻机枪，一个骑马巡逻中队和一个皮卡中队，分团的油印报纸和广播站。"
+      en: "The storm companies of eleven settler villages, with rifles and light machine guns, a mounted patrol company and a pickup company, and the branch's mimeographed paper and radio station."
+    notes:
+      zh: "拉诺齐牧场分团管被占的拉诺齐牧场腹地的十一座定居者村，它的南面就是[[mil_6waj2s]]前进指挥所和被占牧区的边界。这里原是拉诺齐氏族夏季放牧的地方，牧区里的旧水井大多被分团填平或加了锁，钥匙由村领导人保管，人权组织记录了它在旧水井和牧道上驱赶原住民牧民的大量案例。分团办一份油印的《牧场报》和一个村际广播站，每天早晚播帝国新闻和牛价，最受欢迎的节目是寻找走失牛只的启事。分团的队员大多是首都和伊拉希来的城里人，头几年有不少人熬不过旱季回了城。"
+      en: "The Ranotsy Pastures Branch covers eleven settler villages in the heart of the occupied Ranotsy pastures, with the forward command post of the [[mil_6waj2s]] and the line of the occupied lands to its south. This was the Ranotsy clan's summer grazing; most of the old wells have been filled in or padlocked by the branch, the keys held by the village leaders, and human rights groups have documented many cases of its men driving Indigenous herders from wells and drove roads. The branch puts out a mimeographed paper, the Pasture News, and runs a radio station for the villages that broadcasts Reich news and cattle prices morning and evening; the favourite programme is the notices of strayed cattle. Most of its men came from the capital and Ilahy, and in the first years many could not stand the dry season and went back to town."
+
+  - id: mil_7nspb4
+    state: div_rbcxzz
+    parent: mil_dd43pt
+    type: militia
+    names: {zh: "冲锋队瓦洛哈草原分团", en: "Valoha Steppe Branch of the Storm Detachment"}
+    aliases: {zh: ["瓦洛哈草原冲锋队分团"], en: ["SA Valoha Steppe Branch"]}
+    founded: "2029.06"
+    hq: poi_es9ehg
+    strength: 3200
+    commander:
+      title: {zh: "分团团长", en: "Branch Leader"}
+      name: {zh: "米亚利安德里·哈里翁比齐奥里", en: "Mialiandry Hariombitsiory"}
+    offices:
+      - title: {zh: "副分团团长", en: "Deputy Branch Leader"}
+        name: {zh: "洛瓦·拉扎菲翁德里", en: "Lova Razafiondry"}
+    motto: {zh: "风大，根要扎深", en: "The wind is strong, so dig the roots deep"}
+    equipment:
+      zh: "九座定居者村的突击中队，步枪、轻机枪和迫击炮，一个皮卡巡逻中队，各村的防风林、羊圈和储水罐。"
+      en: "The storm companies of nine settler villages, with rifles, light machine guns and mortars, a pickup patrol company, and each village's windbreaks, sheepfolds and water tanks."
+    notes:
+      zh: "瓦洛哈草原分团 2029 年卡波拉边境冲突后组建，管被占的瓦洛哈草原上的九座定居者村，帝国的第一百座定居者村 2033 年就建在这里。草原比拉诺齐牧场更干更冷，村子靠防风林和储水罐过日子，有几座村子改养绵羊。分团的地界与[[mil_wkv8tm]]相接，草原上还有[[mil_b83hpk]]看守的一座拘押营，分团的队员负责营外的道路巡逻，人权组织把它也列入拘押营强迫劳动的看守链条。它的队员多来自贝拉纳的盐场和剑麻种植园，和东南集团的分团来往很多，每年剪羊毛的时候两边的队员会互相帮工。"
+      en: "The Valoha Steppe Branch was formed in 2029 after the Kabola border clashes and covers nine settler villages on the occupied Valoha steppe, where the Reich's hundredth settler village was built in 2033. The steppe is drier and colder than the Ranotsy pastures; the villages live by windbreaks and water tanks, and some have turned to sheep. Its ground adjoins the [[mil_wkv8tm]], and there is a detention camp on the steppe guarded by the [[mil_b83hpk]]; the branch's men patrol the roads outside it, and human rights groups count it too in the chain of guards behind the camps' forced labour. Its men come mostly from the salt pans and sisal plantations of Belana and see a lot of the branches of Group South-East; at shearing time each year the two sides lend each other hands."
+
+  - id: mil_687dsf
+    state: div_rbcxzz
+    parent: mil_b83hpk
+    type: other
+    names: {zh: "党卫队第 1 骷髅旗队「祖先土地」", en: "Protection Squadron 1st Death's Head Standard 'Ancestral Land'"}
+    aliases: {zh: ["第 1 骷髅旗队", "祖先土地骷髅旗队"], en: ["1st Death's Head Standard", "Death's Head Standard Ancestral Land"]}
+    founded: "2022.06"
+    hq: poi_gq5rd8
+    strength: 1350
+    commander:
+      title: {zh: "旗队领袖", en: "Standard Leader"}
+      name: {zh: "齐拉维纳·拉贝", en: "Tsilavina Rabe"}
+    offices:
+      - title: {zh: "旗队副官", en: "Adjutant of the Standard"}
+        name: {zh: "埃里哈里·因加希洛瓦", en: "Herihary Ingahilova"}
+    motto: {zh: "门关上，就是关上", en: "A shut gate stays shut"}
+    honours:
+      - {zh: "帝国功勋十字勋章三级（集体授予，2027）", en: "Merit Cross of the Reich, Third Class (conferred on the standard, 2027)"}
+    equipment:
+      zh: "两个突击大队、六座拘押营的看守中队，轻武器、警犬队、押解车和瞭望塔，安塔诺兵营里的旗队部和轮换营房。"
+      en: "Two Sturmbanne and the guard companies of six detention camps, with small arms, dog teams, prisoner vans and watchtowers, and the standard's headquarters and rotation barracks in the Antano Barracks."
+    notes:
+      zh: "第 1 骷髅旗队是[[mil_b83hpk]]看守被占牧区六座拘押营的部队，2022 年南方战争开始后由党卫队各旗队的看守中队合编而成，名字「祖先土地」取自帝国元首开战时「收复祖先土地」的口号。旗队的纪律和人事归骷髅总队总队长，各看守中队则交给各营营长和被占牧区营地总指挥[[per_gd1bgb]]调用。第 I 突击大队看守拉诺齐牧场的第一至第三拘押营，第 II 突击大队看守瓦洛哈草原一带的第四至第六拘押营。看守每两年在各营之间轮换一次，幸存者的证词里因此很少能叫出看守的名字；国际调查机构仍把营中的强迫劳动、饥饿和死于拘押记在旗队名下，它的历任旗队领袖都被多国制裁。"
+      en: "The 1st Death's Head Standard is the unit of the [[mil_b83hpk]] that guards the six detention camps in the occupied grazing lands, formed after the Southern War began in 2022 from the guard companies of the Protection Squadron's standards; its name, 'Ancestral Land', comes from the Reich Leader's call at the outbreak of war to 'recover the ancestral land'. Its discipline and personnel belong to the Inspector of the Death's Head Units, while its guard companies are placed at the disposal of the camp commandants and the Commandant of the Camps in the Occupied Grazing Lands, [[per_gd1bgb]]. Its I Sturmbann guards the First to Third Camps in the Ranotsy pastures and its II Sturmbann the Fourth to Sixth Camps around the Valoha steppe. The guards rotate between camps every two years, so survivors' testimony can seldom name them; international investigators nonetheless lay the forced labour, hunger and deaths in custody in the camps at the standard's door, and every one of its leaders is under sanctions from several states."
+
+  - id: mil_tcscks
+    state: div_rbcxzz
+    parent: mil_687dsf
+    type: other
+    names: {zh: "第 1 骷髅旗队第 I 突击大队", en: "I Sturmbann of the 1st Death's Head Standard"}
+    aliases: {zh: ["骷髅旗队拉诺齐突击大队"], en: ["Ranotsy Sturmbann of the Death's Head Units"]}
+    founded: "2022.06"
+    hq: poi_w3wkes
+    strength: 600
+    commander:
+      title: {zh: "突击大队领袖", en: "Sturmbann Leader"}
+      name: {zh: "哈辛德里沃·诺梅马哈佐", en: "Hasindrivo Nomemahazo"}
+    offices:
+      - title: {zh: "副突击大队领袖", en: "Deputy Sturmbann Leader"}
+        name: {zh: "齐奥里哈里·哈贾马赫里", en: "Tsiorihary Hajamahery"}
+    motto: {zh: "门关上，就是关上", en: "A shut gate stays shut"}
+    equipment:
+      zh: "第一、第二、第三拘押营的三个看守中队，一个警犬分队，十几辆押解车和卡车，每营四座瞭望塔。"
+      en: "The three guard companies of the First, Second and Third Camps, a dog section, a dozen prisoner vans and lorries, and four watchtowers at each camp."
+    notes:
+      zh: "第 I 突击大队看守拉诺齐牧场上的第一、第二和第三拘押营，其中第一拘押营是 2022 年南方战争开始后建的第一座营，首任营长是现任骷髅总队总队长[[per_0ymjga]]。第三拘押营在[[per_gd1bgb]]任营长的九年里扩大了两倍，突击大队的看守中队也随之从一个排扩编成一个连。大队的警犬分队在[[poi_w3wkes]]训练警犬，营外修路的劳动队由它押送。人权组织和国际调查机构根据幸存者的证词和骷髅总队自己的囚犯编号重建了这三座营的死亡名单，大队的历任领袖都在名单旁的责任人一栏里。"
+      en: "The I Sturmbann guards the First, Second and Third Camps in the Ranotsy pastures; the First Camp was the first to be built after the Southern War began in 2022, and its first commandant was the present Inspector of the Death's Head Units, [[per_0ymjga]]. The Third Camp grew threefold in the nine years [[per_gd1bgb]] ran it, and the Sturmbann's guard detachment there grew from a platoon to a company with it. Its dog section trains its dogs at the [[poi_w3wkes]], and it escorts the labour gangs building roads outside the camps. Human rights groups and international investigators have rebuilt the three camps' death lists from survivors' testimony and the Death's Head Units' own prisoner numbers, and each of the Sturmbann's leaders appears in the column of those responsible beside them."
+
+  - id: mil_yr1f9b
+    state: div_rbcxzz
+    parent: mil_687dsf
+    type: other
+    names: {zh: "第 1 骷髅旗队第 II 突击大队", en: "II Sturmbann of the 1st Death's Head Standard"}
+    aliases: {zh: ["骷髅旗队瓦洛哈突击大队"], en: ["Valoha Sturmbann of the Death's Head Units"]}
+    founded: "2024.09"
+    hq: poi_es9ehg
+    strength: 520
+    commander:
+      title: {zh: "突击大队领袖", en: "Sturmbann Leader"}
+      name: {zh: "奥宁贾卡·拉马蒙吉", en: "Oninjaka Ramamonjy"}
+    offices:
+      - title: {zh: "副突击大队领袖", en: "Deputy Sturmbann Leader"}
+        name: {zh: "托基哈雷纳·塔尼滕德罗", en: "Tokiharena Tanitendro"}
+    motto: {zh: "门关上，就是关上", en: "A shut gate stays shut"}
+    equipment:
+      zh: "第四、第五、第六拘押营的三个看守中队，轻武器、警犬和押解车，瓦洛哈草原上的一座无线电中继站。"
+      en: "The three guard companies of the Fourth, Fifth and Sixth Camps, with small arms, dogs and prisoner vans, and a radio relay station on the Valoha steppe."
+    notes:
+      zh: "第 II 突击大队 2024 年随第四至第六拘押营的设立而组建，看守瓦洛哈草原和拉诺齐牧场东缘的三座营，其中第五拘押营就是人们常说的瓦洛哈草原拘押营。草原上冬天风冷，营里的被拘押者住在铁皮棚里，国际调查机构记录的羁押死亡多发生在旱季和冬季，现任黑山地段党卫队联络官[[per_pzva2g]]在 2029 至 2038 年在这里当过看守排长和连长。大队部设在[[poi_es9ehg]]，看守从贝拉纳坐卡车轮换上草原，草原上的[[mil_wkv8tm]]和冲锋队的定居者村负责营外的道路。大队的看守中队里，从剑麻种植园和盐场招来的贝拉纳人最多。"
+      en: "The II Sturmbann was formed in 2024 when the Fourth to Sixth Camps were set up, and guards the three camps on the Valoha steppe and the eastern edge of the Ranotsy pastures; the Fifth Camp is the one usually called the Valoha steppe camp. The winter wind on the steppe is cold, the detainees live in tin sheds, and most of the deaths in custody recorded by international investigators came in the dry season and the winter; the present Protection Squadron liaison officer of the Black Mountain Sector, [[per_pzva2g]], was a guard platoon and company leader here in 2029–2038. Its headquarters is at the [[poi_es9ehg]], its guards ride up to the steppe by lorry from Belana, and the roads outside the camps are watched by the [[mil_wkv8tm]] and the Storm Detachment's settler villages. Belana men recruited from the sisal plantations and salt pans are the largest group in its guard companies."
+
+  - id: mil_rdaqc4
+    state: div_rbcxzz
+    parent: mil_b83hpk
+    type: other
+    names: {zh: "党卫队第 2 骷髅旗队「首都」", en: "Protection Squadron 2nd Death's Head Standard 'Capital'"}
+    aliases: {zh: ["第 2 骷髅旗队", "第一国家监狱看守队"], en: ["2nd Death's Head Standard", "State Prison No. 1 Guard Unit"]}
+    founded: "2022.06"
+    hq: poi_yjeze0
+    strength: 650
+    commander:
+      title: {zh: "旗队领袖", en: "Standard Leader"}
+      name: {zh: "法诺梅扎纳·扎芬博拉托基", en: "Fanomezana Zafimbolatoky"}
+    offices:
+      - title: {zh: "副旗队领袖", en: "Deputy Standard Leader"}
+        name: {zh: "尼林托乔·因加希菲迪米哈贾", en: "Nirintojo Ingahifidimihaja"}
+    motto: {zh: "沉默也是纪律", en: "Silence too is discipline"}
+    equipment:
+      zh: "两个突击大队，监狱的围墙、八座岗楼和三个监区，一个押解车队和一个警犬队。"
+      en: "Two Sturmbanne, the prison's walls, eight guard towers and three wings, a prisoner-van column and a dog team."
+    notes:
+      zh: "第 2 骷髅旗队是看守首都城外[[poi_yjeze0]]的党卫队部队，2022 年由首都旗队的看守中队改编，起初叫第一国家监狱看守队，2030 年才改用现名。第 I 突击大队守监狱的三个监区和围墙，监狱的作息、探视和「静默制度」由典狱长[[per_vrpwyc]]定，旗队负责执行；押解突击大队把犯人从各地的秘密国家警察看守所押进监狱，再押到被占牧区的拘押营和各处的劳动工地。政治犯在这里被不经审判关押多年，获释者和人权组织记录了殴打和长期单独关押。旗队的看守只从首都一带的一等公民子弟里招，宣传里称他们是「帝国最安静的士兵」。"
+      en: "The 2nd Death's Head Standard is the Protection Squadron unit that guards the [[poi_yjeze0]] outside the capital; it was formed in 2022 from the guard company of the capital standard, was known at first as the State Prison No. 1 Guard Unit and took its present name only in 2030. Its I Sturmbann holds the prison's three wings and walls, carrying out the routine, visiting rules and 'silence regime' set by the Commandant, [[per_vrpwyc]]; its Escort Sturmbann brings prisoners in from the Secret State Police lock-ups across the country and takes them on to the camps in the occupied lands and to labour sites. Political prisoners are held here for years without trial, and released prisoners and human rights groups have documented beatings and long solitary confinement. Its guards are recruited only from the sons of first-grade families around the capital, and the propaganda calls them 'the quietest soldiers of the Reich'."
+
+  - id: mil_wg03ve
+    state: div_rbcxzz
+    parent: mil_rdaqc4
+    type: other
+    names: {zh: "第 2 骷髅旗队第 I 突击大队", en: "I Sturmbann of the 2nd Death's Head Standard"}
+    aliases: {zh: ["第一国家监狱监区突击大队"], en: ["Prison Wings Sturmbann of State Prison No. 1"]}
+    founded: "2022.06"
+    hq: poi_yjeze0
+    strength: 300
+    commander:
+      title: {zh: "突击大队领袖", en: "Sturmbann Leader"}
+      name: {zh: "沃拉纳里沃·沃希塔尼拉沃", en: "Volanarivo Vohitaniravo"}
+    offices:
+      - title: {zh: "副突击大队领袖", en: "Deputy Sturmbann Leader"}
+        name: {zh: "法利托乔·安德里安德拉扎纳", en: "Falitojo Andriandrazana"}
+    motto: {zh: "沉默也是纪律", en: "Silence too is discipline"}
+    equipment:
+      zh: "三个监区看守中队，岗楼上的机枪，监区的电子门禁和禁闭室。"
+      en: "Three wing guard companies, machine guns in the towers, and the wings' electronic gates and punishment cells."
+    notes:
+      zh: "第 I 突击大队看守[[poi_yjeze0]]的三个监区：普通监区、劳动监区和关押政治犯的政治犯监区。政治犯监区实行「静默制度」，犯人之间不准说话，看守之间也只用手势和哨声，大队的新看守要先在禁闭区值一个月夜班才能进监区。监区的看守每天点四次名，名册上只写编号不写名字，这套编号后来被国际调查机构用来重建关押名单。大队部在监狱北门的岗楼里，墙上挂着一块写着「沉默也是纪律」的木牌。"
+      en: "The I Sturmbann guards the three wings of the [[poi_yjeze0]]: the general wing, the labour wing and the political wing where political prisoners are held. The political wing runs the 'silence regime': prisoners may not speak to one another and the guards themselves use only hand signals and whistles, and a new guard must serve a month of night duty in the punishment block before he is let into the wings. The guards count the prisoners four times a day on rolls that carry numbers and no names, and those numbers were later used by international investigators to rebuild the lists of the held. Its headquarters is in the tower over the prison's north gate, with a wooden board on the wall reading 'Silence too is discipline'."
+
+  - id: mil_ng3bq5
+    state: div_rbcxzz
+    parent: mil_rdaqc4
+    type: other
+    names: {zh: "第 2 骷髅旗队押解突击大队", en: "Escort Sturmbann of the 2nd Death's Head Standard"}
+    aliases: {zh: ["骷髅总队押解突击大队"], en: ["Escort Sturmbann of the Death's Head Units"]}
+    founded: "2023.02"
+    hq: poi_yjeze0
+    strength: 230
+    commander:
+      title: {zh: "突击大队领袖", en: "Sturmbann Leader"}
+      name: {zh: "马米哈西纳·拉贝察拉韦洛", en: "Mamihasina Rabetsaravelo"}
+    offices:
+      - title: {zh: "副突击大队领袖", en: "Deputy Sturmbann Leader"}
+        name: {zh: "德拉·拉科通齐奥里", en: "Dera Rakotontsiory"}
+    motto: {zh: "路上不丢一个人", en: "Not one lost on the road"}
+    equipment:
+      zh: "二十多辆押解车和囚车，一个警犬队，几辆护送的轻型装甲车，全国各看守所和拘押营的押解路线图。"
+      en: "Some twenty prisoner vans and cells on wheels, a dog team, a few light armoured escort cars and the route maps between every lock-up and camp in the country."
+    notes:
+      zh: "押解突击大队 2023 年从第一国家监狱看守队分出来，负责把犯人从秘密国家警察的看守所押进[[poi_yjeze0]]，在监狱和被占牧区的拘押营之间转押，以及把劳动调配处分派的劳动队押到剑麻种植园、盐场和采石场。被[[mil_nqkpb9]]的快艇拦回的出逃者先在码头旁的仓库里登记，再由大队的押解车接走，人权组织记录了押解途中的殴打、缺水和死亡。大队的押解车漆成灰色，没有任何标志，沿途的居民叫它们「灰车」。大队的警犬队是骷髅总队里最大的，狗由大队自己繁殖和训练。"
+      en: "The Escort Sturmbann was split off from the State Prison No. 1 Guard Unit in 2023. It brings prisoners from the Secret State Police lock-ups into the [[poi_yjeze0]], transfers them between the prison and the camps in the occupied lands, and escorts the labour gangs assigned by the Labour Allocation office to the sisal plantations, salt pans and quarries. People fleeing by sea who are brought back by the fast boats of the [[mil_nqkpb9]] are registered in the warehouse by the quay and then collected by its vans, and human rights groups have documented beatings, thirst and deaths on the way. Its vans are painted grey with no markings, and people along the roads call them 'the grey cars'. Its dog team is the largest in the Death's Head Units, the dogs bred and trained by the Sturmbann itself."
+
+  - id: mil_yfcpe7
+    state: div_rbcxzz
+    parent: mil_nqkpb9
+    type: battalion
+    names: {zh: "伊拉希海军基地第一海岸炮兵营", en: "1st Coastal Artillery Battalion of the Ilahy Naval Base"}
+    aliases: {zh: ["伊拉希第一海岸炮兵营"], en: ["Ilahy 1st Coastal Artillery Battalion"]}
+    founded: "2018.05"
+    hq: poi_7z2k7s
+    garrisons: [poi_7z2k7s]
+    strength: 550
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "洛瓦尼艾纳·拉萨莫埃利纳", en: "Lovaniaina Rasamoelina"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "哈贾里沃·拉哈里马赫里", en: "Hajarivo Raharimahery"}
+    motto: {zh: "湾口只开给我们的船", en: "The mouth of the bay opens only for our ships"}
+    equipment:
+      zh: "港外岬角上的四门老式海岸炮和两套国产岸舰导弹发射车，一个水雷连和它的布雷艇，炮台下的弹药坑道。"
+      en: "Four old coastal guns and two home-built shore-to-ship missile launchers on the headland outside the harbour, a mine company and its minelayer, and the ammunition tunnels under the battery."
+    notes:
+      zh: "第一海岸炮兵营守伊拉希港外岬角上的[[poi_7z2k7s]]，四门海岸炮是联合共和国时代留下的，炮管换过两次，2041 年又添了两套国产岸舰导弹发射车。营里的水雷连有一艘由渔船改装的布雷艇，战时负责在伊拉希湾口布雷，封锁全国唯一的出海口。炮台下的坑道是联合共和国海军挖的，营里的老兵说坑道深处还有当年留下的标语。每年海军节，炮兵营在岬角上鸣礼炮二十一响，全城的人都到海堤上看。现任基地副司令[[per_4zjspq]]在 2039 至 2043 年当过营长。"
+      en: "The 1st Coastal Artillery Battalion holds the [[poi_7z2k7s]] on the headland outside the port of Ilahy; its four coastal guns date from the United Republic and have been re-tubed twice, and two home-built shore-to-ship missile launchers were added in 2041. Its mine company has a minelayer converted from a fishing boat and in war would mine the mouth of the bay, closing the country's only outlet to the sea. The tunnels under the battery were dug by the United Republic Navy, and the battalion's old hands say slogans from those days are still on the walls deep inside. Every Navy Day the battalion fires a twenty-one-gun salute from the headland and the whole town comes out onto the sea wall to watch. The present Deputy Commander of the base, [[per_4zjspq]], commanded the battalion in 2039–2043."
+
+  - id: mil_8kx04e
+    state: div_rbcxzz
+    parent: mil_nqkpb9
+    type: battalion
+    names: {zh: "伊拉希海军基地警卫营", en: "Ilahy Naval Base Guard Battalion"}
+    aliases: {zh: ["伊拉希军港警卫营"], en: ["Ilahy Naval Harbour Guard Battalion"]}
+    founded: "2017.12"
+    hq: poi_4dphx6
+    garrisons: [poi_4dphx6, poi_1nb17n]
+    strength: 650
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "安德里蒂亚纳·坦泰利塔菲塔", en: "Andritiana Tantelitafita"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "塔希里尼艾纳·拉诺梅纳", en: "Tahiriniaina Ranomena"}
+    motto: {zh: "每一道门后面都有人", en: "Behind every gate a man"}
+    equipment:
+      zh: "四个警卫连，基地的大门、防波堤和油库岗哨，码头旁的登记仓库，十几辆巡逻车和一个军犬班。"
+      en: "Four guard companies, the posts at the base gates, the breakwaters and the fuel depot, the registration warehouse by the quay, a dozen patrol cars and a dog section."
+    notes:
+      zh: "基地警卫营守伊拉希海军基地的大门、防波堤、油库和弹药库，也守[[div_4twxc8]]的街口：区里的居民进出要出示海军发的通行证，购物证每月由营里的连队核对一次。被海岸巡逻基地快艇拦回的出逃者，先关在码头旁由警卫营看守的仓库里登记，再移交[[mil_b83hpk]]，人权组织记录了仓库里的拥挤和殴打。警卫营是基地建立时由倒向国社党的联合共和国海军陆战连改编的，是海岸舰队里资格最老的营。营里的水兵多是军港区和老城的子弟，换岗时军乐队在大门口奏一段进行曲。"
+      en: "The Base Guard Battalion guards the gates, breakwaters, fuel depot and ammunition depot of the Ilahy Naval Base, and the street corners of [[div_4twxc8]] as well: residents of the district show a navy pass to come and go, and its companies check their purchase cards once a month. People fleeing by sea who are stopped by the fast boats of the coastal patrol base are held and registered in the warehouse by the quay that the battalion guards before being handed to the [[mil_b83hpk]], and human rights groups have documented overcrowding and beatings there. The battalion was formed when the base was set up, from a United Republic marine company that went over to the National Socialists, and it is the oldest battalion of the Coastal Fleet. Its sailors are mostly sons of the naval harbour district and the old town, and at the changing of the guard the band plays a march at the main gate."

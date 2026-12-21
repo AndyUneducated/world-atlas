@@ -1,0 +1,756 @@
+# Armed forces (M262): People's Republic of China (country:CN), part 3 of the subunits, laid over
+# world/military/people-s-republic-of-china.yaml (read that file first: notes, ranks ladders, uniforms). China is one of the
+# seven military powers. This part: the three bases of the PLA Cyberspace Force and their watch centres, groups and
+# regiments; the North Sea, East Sea and South Sea bureaus of the China Coast Guard and two provincial bureaus under each;
+# the 32nd and 37th Combined Arms Brigades (mountain) and the special operations brigade of the 75th Group Army; the 1st
+# and 3rd Guard Divisions and the air-defence brigade of the Beijing Garrison; the 1st Aerospace Flight Wing, the 5th
+# Missile Defence Brigade and Space Situational Awareness Station 2 under the Maslin Mountain Command Centre; and the
+# Polar Combined Arms Battalion and the transport helicopter group of the Arctic Ocean Territory Garrison. Real
+# institutions and designations, fictional people. Mainland units take the state as headquarters and draw no zone.
+# Units already named in the person cards keep their names (the watch centre of Hu Ming, Zhan Xuewei and Xi Sining; the
+# Beijing guard divisions and air-defence brigade; the East Ridge station; the High Peaks interceptor field, a brigade
+# from 2040; the polar battalion and helicopter group in the Arctic). Commanders' and commissars' cards:
+# world/people/cards/people-s-republic-of-china-fill-3.yaml.
+forces:
+  - id: mil_mzdqap
+    state: "country:CN"
+    parent: mil_2h1fan
+    type: command
+    names: {zh: "网络空间部队第一基地", en: "1st Base of the Cyberspace Force"}
+    aliases: {zh: ["网络空间部队网络防御基地"], en: ["Cyberspace Force Cyber Defence Base"]}
+    founded: "2024.04"
+    hq: "country:CN"
+    strength: 11500
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "牛思远", en: "Niu Siyuan"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "侯静", en: "Hou Jing"}
+    motto: {zh: "值班不熄灯", en: "The watch keeps its lights on"}
+    equipment:
+      zh: "两个网络防御值班中心和一个网络应急响应大队，负责党政军机关、电网、铁路、金融和通信骨干网的全天候网络防御，配有全国联网的威胁感知平台和自主研制的入侵检测系统。"
+      en: "Two cyber-defence watch centres and a cyber emergency response group, defending the networks of party, state and military bodies and the backbones of the power grid, railways, finance and telecommunications around the clock, with a nationwide threat-sensing platform and home-built intrusion detection."
+    notes:
+      zh: "第一基地是网络空间部队组建时最先挂牌的基地，由战略支援部队网络系统部的几个防御单位合编而成，负责国家关键信息基础设施的防御。现任网络空间部队司令员[[per_kb261d]]、副司令员[[per_hbfsyc]]和参谋长[[per_1gva00]]都出自这个基地，部队里因此叫它「司令部的预备队」。基地的大厅里挂着一块倒计时牌，记录距离上一次重大网络事件过去了多少天，最长的一次纪录是一千一百多天。每年两次的红蓝对抗里，它总是守方。"
+      en: "The 1st Base was the first base of the Cyberspace Force to raise its colours, formed from several defensive units of the Strategic Support Force's Network Systems Department to defend the country's critical information infrastructure. The present Commander of the Cyberspace Force, [[per_kb261d]], his deputy, [[per_hbfsyc]], and his chief of staff, [[per_1gva00]], all came up through it, so the force calls it 'headquarters' reserve'. A countdown board in its hall records the days since the last major cyber incident; the longest run was more than 1,100 days. In the force's red-versus-blue exercises, held twice a year, it always defends."
+
+  - id: mil_b4djjr
+    state: "country:CN"
+    parent: mil_mzdqap
+    type: other
+    names: {zh: "第一网络防御值班中心", en: "1st Cyber Defence Watch Centre"}
+    aliases: {zh: ["网络空间部队第一网络防御值班中心"], en: ["1st Cyber Defence Watch Centre of the Cyberspace Force"]}
+    founded: "2024.04"
+    hq: "country:CN"
+    strength: 3500
+    commander:
+      title: {zh: "主任", en: "Director"}
+      name: {zh: "韦俊杰", en: "Wei Junjie"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "温欣怡", en: "Wen Xinyi"}
+    motto: {zh: "值班不熄灯", en: "The watch keeps its lights on"}
+    equipment:
+      zh: "一座分三班轮值的值班大厅，监视党政军机关和中央企业的网络；配有威胁感知平台的北方节点和一支随时可以出动的现场处置分队。"
+      en: "A watch hall staffed in three shifts, watching the networks of party, state and military bodies and the central state enterprises, with the northern node of the threat-sensing platform and an on-site response detachment on standby."
+    notes:
+      zh: "第一网络防御值班中心是网络空间部队最老的值班中心，它的四任主任里，前三任[[per_kb261d]]、[[per_hbfsyc]]和[[per_1gva00]]后来都进了网络空间部队的领导班子。每天交班时值班员要答一道数学题，答错的人请全班吃夜宵，这个规矩是[[per_kb261d]]当主任时定下的，至今没改。中心的值班大厅墙上贴着历年发现的重大漏洞编号，最早的一张已经发黄。"
+      en: "The 1st Cyber Defence Watch Centre is the oldest of the Cyberspace Force's watch centres. Three of its first four directors, [[per_kb261d]], [[per_hbfsyc]] and [[per_1gva00]], went on to the force's leadership. At every change of shift the watch officers answer a mathematics problem, and whoever gets it wrong buys the whole shift a late supper, a rule [[per_kb261d]] set as director and nobody has changed. On the wall of the watch hall hang the reference numbers of every major vulnerability it has found, the oldest sheet now yellow."
+
+  - id: mil_vcfc79
+    state: "country:CN"
+    parent: mil_mzdqap
+    type: other
+    names: {zh: "第二网络防御值班中心", en: "2nd Cyber Defence Watch Centre"}
+    aliases: {zh: ["网络空间部队第二网络防御值班中心"], en: ["2nd Cyber Defence Watch Centre of the Cyberspace Force"]}
+    founded: "2026.09"
+    hq: "country:CN"
+    strength: 3200
+    commander:
+      title: {zh: "主任", en: "Director"}
+      name: {zh: "卢建锋", en: "Lu Jianfeng"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "包巴特尔", en: "Bao Bateer"}
+    motto: {zh: "电在，网在，人在", en: "While the power runs, the network holds, and so do we"}
+    equipment:
+      zh: "一座值班大厅和一座异地备份大厅，专门防护电网、铁路调度、港口和民航的工业控制系统；有一个工控系统仿真实验室，按真实变电站和信号楼搭建。"
+      en: "A watch hall and a standby hall in another city, guarding the industrial control systems of the power grid, railway dispatch, ports and civil aviation; it has an industrial-control simulation laboratory built as a working substation and signal box."
+    notes:
+      zh: "第二网络防御值班中心 2026 年为防护工业控制系统而组建，值班员里有不少是从电网和铁路系统特招来的工程师。它的仿真实验室按一座真实的 220 千伏变电站和一座铁路信号楼搭建，演练时真的会把灯拉灭。2033 年南方一次大规模勒索攻击中，中心的值班员连续守了六天，保住了三个省的电网调度系统。中心有一个传统：新来的值班员第一周要去变电站跟班，摸过真开关才准上岗。"
+      en: "The 2nd Cyber Defence Watch Centre was formed in 2026 to guard industrial control systems, and many of its watch officers are engineers recruited straight from the power and railway systems. Its simulation laboratory is built as a real 220-kilovolt substation and a railway signal box, and in exercises the lights really do go out. In a great ransomware attack in the south in 2033 its watch officers held on for six days running and kept the grid dispatch of three provinces working. By custom every new watch officer spends a first week on shift at a substation and must have thrown a real switch before taking a seat in the hall."
+
+  - id: mil_hkda1n
+    state: "country:CN"
+    parent: mil_mzdqap
+    type: battalion
+    names: {zh: "网络应急响应大队", en: "Cyber Emergency Response Group"}
+    aliases: {zh: ["网络空间部队网络应急响应大队", "第一基地网络应急响应大队"], en: ["Cyber Emergency Response Group of the Cyberspace Force"]}
+    founded: "2029.03"
+    hq: "country:CN"
+    strength: 2400
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "史可馨", en: "Shi Kexin"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "朴成浩", en: "Piao Chenghao"}
+    motto: {zh: "两小时到场", en: "On site in two hours"}
+    equipment:
+      zh: "六个按大区部署的应急响应分队，配有机动取证车、加固笔记本和便携式网络隔离设备，可以搭民航和军机在两小时内赶到任何一个省会。"
+      en: "Six emergency response detachments stationed by region, with mobile forensics vans, ruggedised laptops and portable network isolation kits, able to reach any provincial capital within two hours by civil or military aircraft."
+    notes:
+      zh: "网络应急响应大队 2029 年组建，是网络空间部队唯一一支经常「出差」的部队：哪里的关键系统被攻破，它就派一个分队带着取证车赶到现场。大队的分队长每人随身一个从不打开的旅行箱，里面装着三天的换洗衣服，接到命令直接去机场。2041 年西江洪水期间，大队派了一个分队到梧州，用便携设备为抗洪指挥部临时搭起了一张专网。大队的口号「两小时到场」写在每辆取证车的车门上。"
+      en: "The Cyber Emergency Response Group, formed in 2029, is the only unit of the Cyberspace Force that is always on the road: wherever a critical system is breached, it sends a detachment with a forensics van to the scene. Each detachment leader keeps a packed suitcase with three days' clothes and goes straight to the airport on orders. During the West River flood of 2041 the group sent a detachment to Wuzhou and built a temporary private network for the flood headquarters out of portable kit. Its motto, 'On site in two hours', is painted on the door of every forensics van."
+
+  - id: mil_dykxgs
+    state: "country:CN"
+    parent: mil_2h1fan
+    type: command
+    names: {zh: "网络空间部队第二基地", en: "2nd Base of the Cyberspace Force"}
+    aliases: {zh: ["网络空间部队网络侦察与攻防基地"], en: ["Cyberspace Force Cyber Reconnaissance and Operations Base"]}
+    founded: "2024.04"
+    hq: "country:CN"
+    strength: 10500
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "闵浩然", en: "Min Haoran"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "田雨薇", en: "Tian Yuwei"}
+    motto: {zh: "看得见，进得去，守得住", en: "See it, get in, hold it"}
+    equipment:
+      zh: "两个网络侦察团和一个网络攻防对抗团，负责网络侦察、网络攻防作战和全军网络演训的「蓝军」，配有一座可以模拟一个中等城市全部网络的靶场。"
+      en: "Two cyber reconnaissance regiments and a cyber opposing-force regiment, for cyber reconnaissance, offensive and defensive cyber operations and playing the 'blue' enemy in the army's cyber exercises, with a range that can simulate every network of a medium-sized city."
+    notes:
+      zh: "第二基地是网络空间部队的作战基地，编制和驻地几乎全不公开，连官兵家属也只知道一个信箱号。它的网络靶场能模拟一座中等城市的全部网络，从水厂的控制系统到地铁的售票机，全军的网络演训都在这里打。基地的官兵里有不少是国际网络安全竞赛的冠军，入伍后就不能再参赛了，基地每年在内部办一场「封闭赛」，冠军的名字刻在大厅里的一块铜牌上。"
+      en: "The 2nd Base is the Cyberspace Force's operational base, and almost nothing of its establishment or location is public; even its people's families know only a post-box number. Its cyber range can simulate every network of a medium-sized city, from the waterworks' control systems to the metro ticket machines, and all the army's cyber exercises are fought there. Many of its people were champions of international security competitions and may no longer compete once in uniform, so the base holds a closed contest of its own every year and engraves the winner's name on a brass plate in its hall."
+
+  - id: mil_at97e9
+    state: "country:CN"
+    parent: mil_dykxgs
+    type: regiment
+    names: {zh: "网络侦察第一团", en: "1st Cyber Reconnaissance Regiment"}
+    aliases: {zh: ["网络空间部队网络侦察第一团"], en: ["1st Cyber Reconnaissance Regiment of the Cyberspace Force"]}
+    founded: "2024.04"
+    hq: "country:CN"
+    strength: 2900
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "艾克拜尔·吐尔逊", en: "Ekber Tursun"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "邓博文", en: "Deng Bowen"}
+    motto: {zh: "看得见", en: "We see it"}
+    equipment:
+      zh: "分析营、语言营和技术保障营，配有大规模流量分析平台和几十种语言的自动翻译系统；团里有全军最大的小语种人才队伍。"
+      en: "An analysis battalion, a language battalion and a technical support battalion, with a large-scale traffic analysis platform and machine translation for several dozen languages; it holds the army's largest body of speakers of less common languages."
+    notes:
+      zh: "网络侦察第一团是网络空间部队的老团，前身是总参三部的一个技术侦察局，网络空间部队政治委员[[per_hyn2wb]]年轻时就在那个局当技术员。团里的语言营能读几十种语言，大分裂以后新出现的几十个国家各有专人跟踪，营里有人自学了瓦尼亚语和马索沃利语。团部食堂每周五做一道外国菜，菜单由语言营轮流出，被称作「全军最国际化的食堂」。"
+      en: "The 1st Cyber Reconnaissance Regiment is one of the Cyberspace Force's oldest units, descended from a technical reconnaissance bureau of the General Staff's Third Department, where the force's political commissar, [[per_hyn2wb]], worked as a young technician. Its language battalion reads several dozen languages, and each of the dozens of states that appeared after the Sundering has someone following it; some of its people taught themselves Vanian and Masovolian. Every Friday the regimental mess cooks a foreign dish from a menu set by the language battalion in turn, and it is known as the most international canteen in the army."
+
+  - id: mil_gk0zja
+    state: "country:CN"
+    parent: mil_dykxgs
+    type: regiment
+    names: {zh: "网络侦察第二团", en: "2nd Cyber Reconnaissance Regiment"}
+    aliases: {zh: ["网络空间部队网络侦察第二团"], en: ["2nd Cyber Reconnaissance Regiment of the Cyberspace Force"]}
+    founded: "2027.06"
+    hq: "country:CN"
+    strength: 2700
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "欧阳若溪", en: "Ouyang Ruoxi"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "马文斌", en: "Ma Wenbin"}
+    motto: {zh: "进得去", en: "We get in"}
+    equipment:
+      zh: "两个技术侦察营和一个漏洞研究营，专门跟踪卫星通信、海底光缆和外国军队的指挥网络；四块领地各有一个前出工作站。"
+      en: "Two technical reconnaissance battalions and a vulnerability research battalion, following satellite communications, undersea cables and foreign military command networks; each of the four territories has a forward work station."
+    notes:
+      zh: "网络侦察第二团 2027 年组建，专门盯海底光缆、卫星通信和外国军队的指挥网络。它在四块领地各有一个前出工作站，北冰洋领地的那一个设在一座数据中心的地下室里，值班员冬天几个月见不到太阳。团里的漏洞研究营每年向国家漏洞库报送几百个漏洞，其中一些是在民用路由器里找到的，厂家修好后会在致谢栏里写一个只有代号的名字。"
+      en: "The 2nd Cyber Reconnaissance Regiment was formed in 2027 to watch undersea cables, satellite links and foreign military command networks. It has a forward work station in each of the four territories; the one in the Arctic Ocean Territory is in the basement of a data centre, and its watch officers go months in winter without seeing the sun. Its vulnerability research battalion reports several hundred vulnerabilities a year to the national database, some of them found in civilian routers, and when the makers fix them they thank someone known only by a code name."
+
+  - id: mil_x9rq5v
+    state: "country:CN"
+    parent: mil_dykxgs
+    type: regiment
+    names: {zh: "网络攻防对抗团", en: "Cyber Opposing Force Regiment"}
+    aliases: {zh: ["网络空间部队网络攻防对抗团", "网络蓝军团"], en: ["Cyber Blue Force Regiment"]}
+    founded: "2030.10"
+    hq: "country:CN"
+    strength: 2800
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "陆辰逸", en: "Lu Chenyi"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "庞雨桐", en: "Pang Yutong"}
+    motto: {zh: "输给我们，好过输给敌人", en: "Better to lose to us than to the enemy"}
+    equipment:
+      zh: "三个对抗营和一座网络靶场的运维中心，在全军和各战区的网络演训中扮演「蓝军」，也负责给各部队的信息系统做渗透测试。"
+      en: "Three opposing-force battalions and the operations centre of the cyber range; it plays the 'blue' enemy in cyber exercises for the whole army and the theatres, and carries out penetration tests on units' information systems."
+    notes:
+      zh: "网络攻防对抗团是全军的网络「蓝军」，2030 年组建，第一任团长是从一家安全公司特招来的白帽黑客。网络空间部队一年两次的红蓝对抗是[[per_hbfsyc]]设计的，这个团每次都当攻方，输了的一方要把漏洞报告写到十页以上，团里的人说他们写报告的次数比守方少得多。各战区的部队请它做渗透测试时都有点怕，团里的口号「输给我们，好过输给敌人」就是为了安慰这些部队定的。"
+      en: "The Cyber Opposing Force Regiment is the army's cyber 'blue force', formed in 2030 under a first commander recruited from a security company's white-hat hackers. In the Cyberspace Force's twice-yearly red-versus-blue exercises, designed by [[per_hbfsyc]], it always attacks, and the losing side must write a vulnerability report of at least ten pages; the regiment says it writes far fewer of them than the defenders. Theatre units that ask it for penetration tests approach it with some dread, and its motto, 'Better to lose to us than to the enemy', was chosen to console them."
+
+  - id: mil_3vq2am
+    state: "country:CN"
+    parent: mil_2h1fan
+    type: command
+    names: {zh: "网络空间部队第三基地", en: "3rd Base of the Cyberspace Force"}
+    aliases: {zh: ["网络空间部队信息网络保障基地"], en: ["Cyberspace Force Information Network Support Base"]}
+    founded: "2038.07"
+    hq: "country:CN"
+    strength: 12000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "孟庆春", en: "Meng Qingchun"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "次仁卓玛", en: "Ciren Zhuoma"}
+    motto: {zh: "网通到哨所", en: "The network reaches every post"}
+    equipment:
+      zh: "指挥信息网络运维团、数据中心保障团和密码保障团，维护全军的指挥信息网络、三座军用数据中心和密钥分发系统，配有光缆抢修车队和量子密钥分发设备。"
+      en: "A command network operations regiment, a data centre support regiment and a cryptographic support regiment, running the army's command information network, its three military data centres and its key distribution, with cable repair convoys and quantum key distribution equipment."
+    notes:
+      zh: "第三基地 2038 年由信息支援部队划来的网络维护部队改编而成，是网络空间部队人数最多的基地，那次并入由当时的参谋长[[per_kb261d]]主持。它管着全军的指挥信息网络，从中央军委的机房一直到西藏高原的边防哨所，哨所里能和家里视频，靠的就是它的光缆。基地里技术军士多，许多人在同一个机房干了二十年，能听出哪台服务器的风扇快坏了。"
+      en: "The 3rd Base was formed in 2038 from the network maintenance troops transferred from the Information Support Force, a merger directed by the then chief of staff, [[per_kb261d]], and it is the most numerous of the Cyberspace Force's bases. It runs the army's command information network from the Central Military Commission's machine rooms to the border posts on the Tibetan plateau, whose sentries can video-call home over its cables. It has many technical sergeants, some of whom have spent twenty years in the same machine room and can hear which server's fan is about to fail."
+
+  - id: mil_yk69jt
+    state: "country:CN"
+    parent: mil_3vq2am
+    type: regiment
+    names: {zh: "指挥信息网络运维团", en: "Command Network Operations Regiment"}
+    aliases: {zh: ["网络空间部队指挥信息网络运维团"], en: ["Command Network Operations Regiment of the Cyberspace Force"]}
+    founded: "2038.07"
+    hq: "country:CN"
+    strength: 3900
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "杨天佑", en: "Yang Tianyou"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "关博涛", en: "Guan Botao"}
+    motto: {zh: "网通到哨所", en: "The network reaches every post"}
+    equipment:
+      zh: "五个按战区部署的运维营和一个高原光缆抢修连，配有光缆抢修车、卫星通信车和制氧设备；维护着通往两千多个边防哨所的光缆。"
+      en: "Five operations battalions stationed by theatre and a plateau cable repair company, with cable repair trucks, satellite communications vehicles and oxygen equipment; it maintains the fibre to more than two thousand border posts."
+    notes:
+      zh: "指挥信息网络运维团维护全军指挥信息网络的骨干，五个运维营按战区分驻各地。团里最出名的是高原光缆抢修连，常年驻在西藏，2030 年代把光缆一直拉到了海拔五千米以上的哨所，连里的士兵背着熔接机爬过的山口比边防团的还多。每次冻土翻浆把光缆拉断，抢修连都要在零下三十度的夜里把它接上，接一个头要摘掉手套干二十分钟。"
+      en: "The Command Network Operations Regiment runs the backbone of the army's command information network, with its five operations battalions stationed by theatre. Its best-known unit is the plateau cable repair company, based in Tibet for good, which in the 2030s ran fibre to posts above five thousand metres; its soldiers have carried splicing machines over more passes than the border regiments. Whenever frost heave snaps a cable they must splice it at thirty below in the night, twenty minutes a joint with their gloves off."
+
+  - id: mil_eep0xv
+    state: "country:CN"
+    parent: mil_3vq2am
+    type: regiment
+    names: {zh: "数据中心保障团", en: "Data Centre Support Regiment"}
+    aliases: {zh: ["网络空间部队数据中心保障团"], en: ["Data Centre Support Regiment of the Cyberspace Force"]}
+    founded: "2038.07"
+    hq: "country:CN"
+    strength: 3300
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "罗佳琪", en: "Luo Jiaqi"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "岑明远", en: "Cen Mingyuan"}
+    motto: {zh: "机房不断电", en: "The machine room never goes dark"}
+    equipment:
+      zh: "三个数据中心保障营，分别维护贵州山洞里、内蒙古草原上和长江边的三座军用数据中心，配有独立的电站、冷却系统和抗毁备份。"
+      en: "Three data centre support battalions, one for each of the army's three data centres, in a cave in Guizhou, on the Inner Mongolian grassland and beside the Yangtze, each with its own power plant, cooling and hardened backups."
+    notes:
+      zh: "数据中心保障团看护全军的三座数据中心：贵州的那座建在山洞里，内蒙古的那座利用草原上的风电和冬天的冷空气散热，长江边的那座用江水冷却。团部设在贵州，团长每个季度要把三座机房都走一遍。2044 年夏天长江边的数据中心遭遇罕见高温，江水温度太高，团里的士兵连夜在屋顶搭起喷淋系统，服务器一台也没有停。"
+      en: "The Data Centre Support Regiment looks after the army's three data centres: the one in Guizhou is built in a cave, the one in Inner Mongolia cools itself with grassland wind power and winter air, and the one beside the Yangtze uses river water. The regiment's headquarters is in Guizhou, and its commander walks all three machine halls every quarter. In a rare heatwave in the summer of 2044 the river water grew too warm for the Yangtze centre, and the regiment's soldiers built a roof sprinkler system overnight; not one server stopped."
+
+  - id: mil_ddyrb3
+    state: "country:CN"
+    parent: mil_3vq2am
+    type: regiment
+    names: {zh: "密码保障团", en: "Cryptographic Support Regiment"}
+    aliases: {zh: ["网络空间部队密码保障团"], en: ["Cryptographic Support Regiment of the Cyberspace Force"]}
+    founded: "2038.07"
+    hq: "country:CN"
+    strength: 2600
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "谢婉宁", en: "Xie Wanning"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "汪启明", en: "Wang Qiming"}
+    motto: {zh: "钥匙在我们手里", en: "The keys are in our hands"}
+    equipment:
+      zh: "密钥管理营、量子密钥分发营和电磁频谱管理营，为全军生产和分发密钥，维护量子保密通信干线，管理各战区的频谱。"
+      en: "A key management battalion, a quantum key distribution battalion and a spectrum management battalion, producing and distributing the army's keys, maintaining the quantum-secure trunk lines and managing the theatres' radio spectrum."
+    notes:
+      zh: "密码保障团是全军的「钥匙房」，为每一支部队生产和分发密钥，并维护从北京通往各战区的量子保密通信干线。团里的密钥生产车间是全军保密级别最高的地方之一，进出要过三道门，手机和手表一律留在门外。网络空间部队总工程师[[per_bd4qf7]]的研究所和这个团合作最多，团里的人都叫他「钱博士」。团史馆里陈列着一台上世纪的手摇密码机，是从一位老译电员家里征集来的。"
+      en: "The Cryptographic Support Regiment is the army's key room, producing and distributing keys for every unit and maintaining the quantum-secure trunk lines from Beijing to the theatres. Its key production workshop is one of the most secret places in the army: three doors to pass, and phones and watches left outside. The institute of the Cyberspace Force's chief engineer, [[per_bd4qf7]], works with it more than with anyone, and the regiment calls him 'Dr Qian'. Its history room displays a hand-cranked cipher machine from the last century, donated by the family of an old cipher clerk."
+
+  - id: mil_84r5xy
+    state: "country:CN"
+    parent: mil_27n772
+    type: coast_guard
+    names: {zh: "中国海警局北海分局", en: "North Sea Bureau of the China Coast Guard"}
+    aliases: {zh: ["海警北海分局"], en: ["China Coast Guard North Sea Bureau"]}
+    founded: "2013.07"
+    hq: "country:CN"
+    strength: 5000
+    commander:
+      title: {zh: "局长", en: "Director"}
+      name: {zh: "于宏涛", en: "Yu Hongtao"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "曲丽娜", en: "Qu Lina"}
+    motto: {zh: "渤海黄海，一寸不让", en: "Not an inch of the Bohai or the Yellow Sea"}
+    equipment:
+      zh: "山东、辽宁、河北、天津四个海警局，约四十艘千吨级以上的海警船（含两艘破冰型海警船）和成群的无人巡逻艇，在渤海和黄海混编巡逻。"
+      en: "The Shandong, Liaoning, Hebei and Tianjin bureaus, some forty cutters over a thousand tonnes (two of them ice-strengthened) and swarms of unmanned patrol boats patrolling the Bohai and Yellow Seas in mixed formations."
+    notes:
+      zh: "北海分局管渤海和黄海的海上执法，局机关在青岛。2030 年代它在全国最先推行有人船和无人巡逻艇的混编巡逻，主持这件事的是当时的局长、现任海警局参谋长[[per_gt7cx4]]。渤海冬天结冰，分局有两艘破冰型海警船，每年一月要为辽东湾的渔港开冰道。分局的人说北海的风浪不如南海大，但冬天甲板上的冰得用斧子砍。"
+      en: "The North Sea Bureau enforces the law on the Bohai and Yellow Seas from its headquarters in Qingdao. In the 2030s it was the first in the country to patrol with manned cutters and unmanned boats together, under its then director, [[per_gt7cx4]], now Chief of Staff of the China Coast Guard. The Bohai freezes in winter, and the bureau's two ice-strengthened cutters open channels to the fishing harbours of Liaodong Bay every January. Its people say the North Sea's waves are smaller than the South Sea's, but in winter the ice on deck has to be chopped off with axes."
+
+  - id: mil_0ef8e2
+    state: "country:CN"
+    parent: mil_84r5xy
+    type: coast_guard
+    names: {zh: "中国海警局山东海警局", en: "Shandong Bureau of the China Coast Guard"}
+    aliases: {zh: ["山东海警局"], en: ["Shandong Coast Guard Bureau"]}
+    founded: "2018.07"
+    hq: "country:CN"
+    strength: 2100
+    commander:
+      title: {zh: "局长", en: "Director"}
+      name: {zh: "毕晓东", en: "Bi Xiaodong"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "臧明", en: "Zang Ming"}
+    motto: {zh: "三千公里海岸，一条线", en: "Three thousand kilometres of coast, one line"}
+    equipment:
+      zh: "青岛、烟台、威海、日照四个支队，约二十艘海警船和一个无人巡逻艇大队，负责山东三千多公里海岸线外的执法和搜救。"
+      en: "Qingdao, Yantai, Weihai and Rizhao detachments, some twenty cutters and an unmanned patrol boat group, policing and rescuing off Shandong's three thousand kilometres of coast."
+    notes:
+      zh: "山东海警局是北海分局最大的海警局，管着三千多公里海岸线，从黄河口一直到日照。它的无人巡逻艇大队是全国第一个，2020 年代末在青岛支队试航，当时带队的船长就是后来的北海分局局长[[per_gt7cx4]]。每年伏季休渔期，它的船要在渤海湾口拦截偷捕的渔船，海警们说那三个月是一年里最累的。威海支队还负责成山头外繁忙航道的搜救，那里一年要出几十次警。"
+      en: "The Shandong Bureau is the largest under the North Sea Bureau, with more than three thousand kilometres of coast from the mouth of the Yellow River to Rizhao. Its unmanned patrol boat group was the country's first, tried out with the Qingdao detachment in the late 2020s under the cutter captain who later became director of the North Sea Bureau, [[per_gt7cx4]]. In the summer fishing ban its cutters intercept poachers at the mouth of the Bohai, and its officers call those three months the hardest of the year. The Weihai detachment also covers search and rescue in the busy lanes off Chengshan Head, called out dozens of times a year."
+
+  - id: mil_7dfx4n
+    state: "country:CN"
+    parent: mil_84r5xy
+    type: coast_guard
+    names: {zh: "中国海警局辽宁海警局", en: "Liaoning Bureau of the China Coast Guard"}
+    aliases: {zh: ["辽宁海警局"], en: ["Liaoning Coast Guard Bureau"]}
+    founded: "2018.07"
+    hq: "country:CN"
+    strength: 1800
+    commander:
+      title: {zh: "局长", en: "Director"}
+      name: {zh: "隋欣然", en: "Sui Xinran"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "佟立新", en: "Tong Lixin"}
+    motto: {zh: "冰上也巡逻", en: "We patrol on the ice too"}
+    equipment:
+      zh: "大连、营口、丹东三个支队，十几艘海警船（含北海分局的两艘破冰型海警船）、气垫船和冬季冰上巡逻队。"
+      en: "Dalian, Yingkou and Dandong detachments, a dozen-odd cutters (including the North Sea Bureau's two ice-strengthened cutters), hovercraft and a winter ice patrol."
+    notes:
+      zh: "辽宁海警局管辽东湾和黄海北部，冬天辽东湾封冻，它是全国唯一一个要在冰上巡逻的海警局。两艘破冰型海警船每年一月从大连出发，为营口和锦州的渔港开出冰道；冰太厚的地方，海警们坐气垫船和雪地车巡查。2036 年冬天一群渔民被困在漂流的浮冰上，局里的气垫船在夜里把十九个人全部接了回来。大连支队的码头就在旅顺口，离海警局参谋长[[per_gt7cx4]]的老家不远。"
+      en: "The Liaoning Bureau covers Liaodong Bay and the northern Yellow Sea, and since the bay freezes in winter it is the only bureau in the country that patrols on the ice. Every January its two ice-strengthened cutters leave Dalian to open channels for the fishing harbours of Yingkou and Jinzhou, and where the ice is too thick its officers patrol by hovercraft and snow vehicle. In the winter of 2036 a group of fishermen were stranded on drifting floes, and the bureau's hovercraft brought all nineteen back in the night. The Dalian detachment's quay is at Lüshunkou, not far from the home of the Coast Guard's chief of staff, [[per_gt7cx4]]."
+
+  - id: mil_vsexrz
+    state: "country:CN"
+    parent: mil_27n772
+    type: coast_guard
+    names: {zh: "中国海警局东海分局", en: "East Sea Bureau of the China Coast Guard"}
+    aliases: {zh: ["海警东海分局"], en: ["China Coast Guard East Sea Bureau"]}
+    founded: "2013.07"
+    hq: "country:CN"
+    strength: 5800
+    commander:
+      title: {zh: "局长", en: "Director"}
+      name: {zh: "施国华", en: "Shi Guohua"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "应晓燕", en: "Ying Xiaoyan"}
+    motto: {zh: "东海有我", en: "The East Sea has us"}
+    equipment:
+      zh: "上海、江苏、浙江、福建四个海警局，约五十艘千吨级以上的海警船，其中有两艘万吨级，负责东海的维权执法、渔业执法和台风季的搜救。"
+      en: "The Shanghai, Jiangsu, Zhejiang and Fujian bureaus, some fifty cutters over a thousand tonnes, two of them over ten thousand, enforcing China's rights and fisheries law on the East China Sea and rescuing in the typhoon season."
+    notes:
+      zh: "东海分局局机关在上海，管着从长江口到台湾海峡的海域，是三个分局里船最多的。海警局政治委员[[per_kxdp39]]在这里做了十几年政治工作，装备部部长[[per_qt5h6k]]当过分局副局长，两人都把东海分局叫作「娘家」。东海渔场是全国最大的渔场，每年开海那天，几万条渔船同时出港，分局所有的船都要上海。台风季它平均每年救起几百名落水船员。"
+      en: "The East Sea Bureau, with its headquarters in Shanghai, covers the sea from the mouth of the Yangtze to the Taiwan Strait and has the most ships of the three bureaus. The Coast Guard's political commissar, [[per_kxdp39]], spent more than a decade in political work here and its head of equipment, [[per_qt5h6k]], was a deputy director; both call the East Sea Bureau home. The East China Sea is the country's largest fishery, and on the day the fishing season opens tens of thousands of boats put out at once and every one of the bureau's cutters goes to sea. In the typhoon season it pulls several hundred sailors from the water in an average year."
+
+  - id: mil_vt806x
+    state: "country:CN"
+    parent: mil_vsexrz
+    type: coast_guard
+    names: {zh: "中国海警局浙江海警局", en: "Zhejiang Bureau of the China Coast Guard"}
+    aliases: {zh: ["浙江海警局"], en: ["Zhejiang Coast Guard Bureau"]}
+    founded: "2018.07"
+    hq: "country:CN"
+    strength: 2500
+    commander:
+      title: {zh: "局长", en: "Director"}
+      name: {zh: "乐志豪", en: "Yue Zhihao"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "林子航", en: "Lin Zihang"}
+    motto: {zh: "舟山不眠", en: "Zhoushan never sleeps"}
+    equipment:
+      zh: "舟山、宁波、台州、温州四个支队，二十多艘海警船，其中一艘万吨级海警船常驻舟山；负责东海渔场的渔业执法和三千多个海岛周边的搜救。"
+      en: "Zhoushan, Ningbo, Taizhou and Wenzhou detachments, more than twenty cutters, one of the ten-thousand-tonne cutters among them, based at Zhoushan; it polices the East China Sea fishery and rescues around more than three thousand islands."
+    notes:
+      zh: "浙江海警局管着全国海岛最多的省份，舟山渔场的几万条渔船每年开海都要从它的船边经过。局机关在宁波，海警局政治委员[[per_kxdp39]]的老家石浦就在它的辖区里，他入伍时那里还是公安边防的海警支队。台风季它常常一夜之间要把几千条渔船赶回避风港，局里的指挥员说这比打一仗还累。舟山支队的万吨级海警船是东海上最大的执法船，渔民叫它「白山」。"
+      en: "The Zhejiang Bureau covers the province with the most islands in the country, and the tens of thousands of boats of the Zhoushan fishery pass its cutters every season. Its headquarters is in Ningbo, and Shipu, home of the Coast Guard's political commissar, [[per_kxdp39]], lies in its waters; when he enlisted, the coast guard detachment there still belonged to the public security border troops. In the typhoon season it often has to herd thousands of fishing boats back to shelter in a single night, which its commanders say is harder work than a battle. The Zhoushan detachment's ten-thousand-tonne cutter is the largest law-enforcement ship on the East China Sea, and the fishermen call it the White Mountain."
+
+  - id: mil_kxz3g1
+    state: "country:CN"
+    parent: mil_vsexrz
+    type: coast_guard
+    names: {zh: "中国海警局福建海警局", en: "Fujian Bureau of the China Coast Guard"}
+    aliases: {zh: ["福建海警局"], en: ["Fujian Coast Guard Bureau"]}
+    founded: "2018.07"
+    hq: "country:CN"
+    strength: 2300
+    commander:
+      title: {zh: "局长", en: "Director"}
+      name: {zh: "雷振海", en: "Lei Zhenhai"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "黄梓萱", en: "Huang Zixuan"}
+    motto: {zh: "海峡风大，船要稳", en: "The strait is windy; keep the ship steady"}
+    equipment:
+      zh: "福州、厦门、泉州、宁德四个支队，二十艘左右的海警船，负责台湾海峡西侧的执法、缉私和搜救，也护送福建沿海的海上风电施工船队。"
+      en: "Fuzhou, Xiamen, Quanzhou and Ningde detachments and about twenty cutters, policing, chasing smugglers and rescuing on the western side of the Taiwan Strait, and escorting the construction fleets of Fujian's offshore wind farms."
+    notes:
+      zh: "福建海警局在台湾海峡西侧执法，海峡的季风常年七八级，局里的船员说「福建的海警晕船的少，因为晕过头了」。它的辖区里有全国最大的海上风电场，施工船队出海时由它护航。湄洲岛的妈祖庙每年三月有海上巡游，局里要派船维持秩序，许多渔民的船头都挂着妈祖旗。2045 年它和东海分局一起截获了一艘走私冻肉的万吨货轮，是近年最大的一起海上走私案。"
+      en: "The Fujian Bureau enforces the law on the western side of the Taiwan Strait, where the monsoon blows force seven or eight much of the year; its crews say few Fujian coast guards get seasick, because they are past it. Its waters hold the country's largest offshore wind farm, and it escorts the construction fleets when they put out. Every March the Mazu temple on Meizhou Island holds a procession at sea, and the bureau sends cutters to keep order among boats flying the goddess's flag at the bow. In 2045 it seized, with the East Sea Bureau, a ten-thousand-tonne freighter smuggling frozen meat, the largest sea-smuggling case in years."
+
+  - id: mil_g7x6d7
+    state: "country:CN"
+    parent: mil_27n772
+    type: coast_guard
+    names: {zh: "中国海警局南海分局", en: "South Sea Bureau of the China Coast Guard"}
+    aliases: {zh: ["海警南海分局"], en: ["China Coast Guard South Sea Bureau"]}
+    founded: "2013.07"
+    hq: "country:CN"
+    strength: 6400
+    commander:
+      title: {zh: "局长", en: "Director"}
+      name: {zh: "梁国威", en: "Liang Guowei"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "符文雄", en: "Fu Wenxiong"}
+    motto: {zh: "南海再远也是家门口", en: "However far the South Sea, it is our doorstep"}
+    equipment:
+      zh: "广东、广西、海南三个海警局，约六十艘千吨级以上的海警船，其中有四艘万吨级，以及固定翼巡逻机和海上无人机；常年在南海远海巡航。"
+      en: "The Guangdong, Guangxi and Hainan bureaus, some sixty cutters over a thousand tonnes, four of them over ten thousand, with fixed-wing patrol aircraft and maritime drones; it patrols the far South China Sea all year round."
+    notes:
+      zh: "南海分局局机关在广州，管的海域是三个分局里最大的，船也最大，四艘万吨级海警船有三艘常年在远海。现任海警局局长[[per_he6grp]]和常务副局长[[per_1710m1]]都当过南海分局局长，两人一个是北海渔港出身、一个是崖州渔民的女儿，局里的人说南海分局「出局长」。2030 年那场台风里三条海警船救起二十六名货轮船员，就是在南海分局的辖区。远海巡航一次常常一个多月，船上的人靠卫星电话和家里报平安。"
+      en: "The South Sea Bureau, headquartered in Guangzhou, has the largest waters and the largest ships of the three, three of its four ten-thousand-tonne cutters being always on the far seas. The present Director of the China Coast Guard, [[per_he6grp]], and his executive deputy, [[per_1710m1]], have both directed it, he a boy from the fishing harbour of Beihai and she a Yazhou fisherman's daughter, so its people say the South Sea Bureau is where directors come from. The rescue of twenty-six freighter crewmen by three cutters in the typhoon of 2030 happened in its waters. A far-sea patrol often lasts more than a month, and crews keep in touch with home by satellite phone."
+
+  - id: mil_r0h7sv
+    state: "country:CN"
+    parent: mil_g7x6d7
+    type: coast_guard
+    names: {zh: "中国海警局广东海警局", en: "Guangdong Bureau of the China Coast Guard"}
+    aliases: {zh: ["广东海警局"], en: ["Guangdong Coast Guard Bureau"]}
+    founded: "2018.07"
+    hq: "country:CN"
+    strength: 2600
+    commander:
+      title: {zh: "局长", en: "Director"}
+      name: {zh: "冯嘉欣", en: "Feng Jiaxin"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "许泽鑫", en: "Xu Zexin"}
+    motto: {zh: "珠江口的灯不灭", en: "The lights of the Pearl River mouth stay on"}
+    equipment:
+      zh: "广州、深圳、珠海、汕头、湛江五个支队，二十多艘海警船和高速拦截艇，负责全国最繁忙的珠江口水域的缉私、执法和搜救。"
+      en: "Guangzhou, Shenzhen, Zhuhai, Shantou and Zhanjiang detachments, more than twenty cutters and fast interceptors, chasing smugglers, enforcing the law and rescuing in the Pearl River mouth, the busiest waters in the country."
+    notes:
+      zh: "广东海警局管着全国最繁忙的珠江口，每天有几千艘船进出，缉私是它最重的任务。它的高速拦截艇能跑到六十节，专门追赶夜里从外海冲进来的走私快艇，局里有个说法：「珠江口的走私船都认得我们的灯」。2039 年一艘客滚船在伶仃洋起火，局里的船二十分钟赶到，四百多名乘客全部获救。湛江支队还负责北部湾东侧的渔业执法。"
+      en: "The Guangdong Bureau covers the Pearl River mouth, the busiest waters in the country with thousands of vessels in and out each day, and smuggling is its heaviest burden. Its fast interceptors make sixty knots, built to run down the smugglers' speedboats that dash in from the open sea at night, and its officers say every smuggler in the estuary knows their lights. When a ro-ro passenger ferry caught fire in Lingdingyang in 2039 its cutters were on the scene in twenty minutes and all four hundred-odd passengers were saved. The Zhanjiang detachment also polices the fisheries on the eastern side of the Gulf of Tonkin."
+
+  - id: mil_xssz53
+    state: "country:CN"
+    parent: mil_g7x6d7
+    type: coast_guard
+    names: {zh: "中国海警局海南海警局", en: "Hainan Bureau of the China Coast Guard"}
+    aliases: {zh: ["海南海警局"], en: ["Hainan Coast Guard Bureau"]}
+    founded: "2018.07"
+    hq: "country:CN"
+    strength: 2500
+    commander:
+      title: {zh: "局长", en: "Director"}
+      name: {zh: "邢海亮", en: "Xing Hailiang"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "黎诗琪", en: "Li Shiqi"}
+    motto: {zh: "远海有灯", en: "There is a light on the far sea"}
+    equipment:
+      zh: "海口、三亚、三沙三个支队，二十艘左右的海警船，其中三艘万吨级常年在南海远海巡航，配有固定翼巡逻机和舰载无人机。"
+      en: "Haikou, Sanya and Sansha detachments and about twenty cutters, three of the ten-thousand-tonne ships among them, patrolling the far South China Sea all year, with fixed-wing patrol aircraft and shipborne drones."
+    notes:
+      zh: "海南海警局的辖区是全国最远的海，三沙支队的船从码头出发到最南的巡航区要走两天两夜。局里的万吨级海警船常年在远海，船员一出海就是四十天，船上种着一小块菜地，是三沙支队的传统。常务副局长[[per_1710m1]]在这里当过船长和支队长，2030 年的台风救援就是三亚支队的三条船完成的。每年春节，局里都要派船给远海岛礁上的渔民送年货。"
+      en: "The Hainan Bureau patrols the most distant waters in the country; a Sansha detachment cutter takes two days and two nights to reach the southernmost patrol area. Its ten-thousand-tonne cutters spend most of the year on the far seas, forty days a voyage, and by Sansha tradition each keeps a small vegetable plot on board. The Coast Guard's executive deputy director, [[per_1710m1]], was a captain and detachment commander here, and the typhoon rescue of 2030 was carried out by three cutters of the Sanya detachment. Every Spring Festival the bureau sends a cutter with New Year provisions to the fishermen on the outlying reefs."
+
+  - id: mil_q7z7pz
+    state: "country:CN"
+    parent: mil_r3d07n
+    type: brigade
+    names: {zh: "山地合成第 32 旅", en: "32nd Mountain Combined-Arms Brigade"}
+    aliases: {zh: ["第 32 山地合成旅", "陆军第 75 集团军山地合成第 32 旅"], en: ["32nd Mountain Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 6000
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "和志强", en: "He Zhiqiang"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "晏欣悦", en: "Yan Xinyue"}
+    motto: {zh: "山再高也有路", en: "However high the mountain, there is a road"}
+    titles:
+      - {zh: "梧州堤上的旅（西江洪水后梧州市民的叫法）", en: "The Brigade on the Wuzhou Levee (Wuzhou's name for it after the West River flood)"}
+    equipment:
+      zh: "四个山地合成营和炮兵、侦察、工兵、支援保障营，装备轮式步兵战车、轻型突击车、山地火炮、全地形车和驮运无人机。"
+      en: "Four mountain combined-arms battalions with artillery, reconnaissance, engineer and support battalions, equipped with wheeled infantry fighting vehicles, light assault vehicles, mountain guns, all-terrain vehicles and cargo drones."
+    notes:
+      zh: "山地合成第 32 旅是第 75 集团军的两个山地合成旅之一，2017 年由原第 14 集团军的一个山地步兵团为主改编，驻滇西的横断山区。2041 年西江特大洪水时，旅长[[per_pf4csb]]带全旅在梧州的河堤上抢险二十多天，旅里的士兵跳进决口打桩，梧州市民从此叫它「梧州堤上的旅」。旅里的驮运无人机能把炮弹送上没有路的山脊，是陆军最早成建制装备的。每年雨季它和边境的武警部队一起在雨林里练禁毒拦截。"
+      en: "The 32nd Mountain Combined-Arms Brigade is one of the 75th Group Army's two mountain brigades, formed in 2017 chiefly from a mountain infantry regiment of the old 14th Group Army and stationed in the Hengduan Mountains of western Yunnan. In the great West River flood of 2041 its commander, [[per_pf4csb]], led the whole brigade on the levees at Wuzhou for more than twenty days, his soldiers jumping into the breaches to drive piles, and the people of Wuzhou have called it the Brigade on the Wuzhou Levee ever since. Its cargo drones, which carry shells up ridges with no road, were the first the army fielded as a unit. Every rainy season it trains with the Armed Police on the border in intercepting drug runners in the rainforest."
+
+  - id: mil_f7qr8c
+    state: "country:CN"
+    parent: mil_r3d07n
+    type: brigade
+    names: {zh: "山地合成第 37 旅", en: "37th Mountain Combined-Arms Brigade"}
+    aliases: {zh: ["第 37 山地合成旅", "陆军第 75 集团军山地合成第 37 旅"], en: ["37th Mountain Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 5800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "刀岩龙", en: "Dao Yanlong"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "蒲俊熙", en: "Pu Junxi"}
+    motto: {zh: "雨林是我们的家", en: "The rainforest is our home"}
+    equipment:
+      zh: "四个山地合成营和炮兵、防空、侦察、支援保障营，装备轮式步兵战车、轻型突击车、迫击炮和攀登器材，有一个专练丛林作战的教导队。"
+      en: "Four mountain combined-arms battalions with artillery, air-defence, reconnaissance and support battalions, equipped with wheeled infantry fighting vehicles, light assault vehicles, mortars and climbing gear, and a training company devoted to jungle warfare."
+    notes:
+      zh: "山地合成第 37 旅驻滇南的热带雨林边缘，2017 年由原第 14 集团军的一个步兵团改编，是第 75 集团军里最靠近边境的旅。现任集团军军长[[per_28ech8]]和政治委员[[per_9svxge]]年轻时都在这个旅，一个当排长、连长、营长，一个当指导员、教导员。旅里的丛林作战教导队教士兵认毒蛇、找水源和在雨林里辨方向，陆军各山地部队每年都派人来学。旅史馆里挂着一张手绘的雨林地图，是第一任旅长在演习中走出来的。"
+      en: "The 37th Mountain Combined-Arms Brigade is stationed on the edge of the tropical rainforest of southern Yunnan, formed in 2017 from an infantry regiment of the old 14th Group Army, and is the 75th Group Army's brigade nearest the border. The present army commander, [[per_28ech8]], and political commissar, [[per_9svxge]], both served in it when young, he as platoon leader, company commander and battalion commander, she as political instructor and battalion political director. Its jungle warfare training company teaches soldiers to know venomous snakes, find water and keep direction under the canopy, and every mountain unit of the army sends people to learn. Its history room displays a hand-drawn map of the rainforest walked out on exercise by its first commander."
+
+  - id: mil_tbazet
+    state: "country:CN"
+    parent: mil_r3d07n
+    type: special
+    names: {zh: "陆军第 75 集团军特战旅", en: "Special Operations Brigade of the 75th Group Army"}
+    aliases: {zh: ["第 75 集团军特种作战旅", "第 75 集团军特战旅"], en: ["75th Group Army Special Operations Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 3200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "曾宇轩", en: "Zeng Yuxuan"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "农晓雯", en: "Nong Xiaowen"}
+    motto: {zh: "来去如风", en: "Come and go like the wind"}
+    equipment:
+      zh: "四个特战营和侦察情报、支援保障营，装备伞具、潜水器材、轻型全地形车、侦察无人机和狙击武器，可以从空中、水上和雨林中渗透。"
+      en: "Four special operations battalions with reconnaissance-intelligence and support battalions, equipped with parachutes, diving gear, light all-terrain vehicles, reconnaissance drones and sniper weapons, able to infiltrate by air, water and rainforest."
+    notes:
+      zh: "第 75 集团军特战旅以在雨林里长途隐蔽行军著称，最出名的一次是[[per_28ech8]]当旅长时，全旅在演习中徒步穿越四百公里山林没有被「敌方」发现。现任集团军参谋长[[per_pf4csb]]在这里当过排长、连长和营长，政治委员[[per_9svxge]]当过旅政委。旅里的士兵毕业考核要在雨林里独自生存七天，只带一把刀和一块打火石。每年它和第 74 集团军特战旅在两广交界的山区对抗一次，输的一方请对方吃一顿螺蛳粉。"
+      en: "The Special Operations Brigade of the 75th Group Army is known for long hidden marches through the rainforest; most famously, under [[per_28ech8]] as commander, the whole brigade crossed four hundred kilometres of mountain forest on foot in an exercise without being seen by the 'enemy'. The army's present chief of staff, [[per_pf4csb]], was a platoon, company and battalion commander here, and its political commissar, [[per_9svxge]], was the brigade's commissar. To qualify, its soldiers must survive alone in the rainforest for seven days with a knife and a flint. Once a year it fights the 74th Group Army's special operations brigade in the hills on the Guangdong-Guangxi border, and the loser treats the winner to river-snail noodles."
+
+  - id: mil_13sgbr
+    state: "country:CN"
+    parent: mil_j3s0wk
+    type: division
+    names: {zh: "北京卫戍区警卫第一师", en: "1st Guard Division of the Beijing Garrison"}
+    aliases: {zh: ["警卫第一师", "卫戍区警卫第一师"], en: ["1st Guard Division", "Beijing 1st Guard Division"]}
+    founded: "1959.10"
+    hq: "country:CN"
+    strength: 14000
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "尚博远", en: "Shang Boyuan"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "祁梦瑶", en: "Qi Mengyao"}
+    motto: {zh: "卫戍首都，万无一失", en: "Guarding the capital without a single slip"}
+    equipment:
+      zh: "三个警卫团和炮兵、通信、勤务保障营，三军仪仗大队和天安门国旗护卫队也编在师里；装备轮式装甲车和城市警卫装备。"
+      en: "Three guard regiments with artillery, signals and support battalions; the tri-service honour guard and the Tiananmen flag guard are carried on its establishment. Equipped with wheeled armoured vehicles and urban guard equipment."
+    notes:
+      zh: "警卫第一师负责北京城区要地的警卫，三军仪仗大队和天安门国旗护卫队都编在师里，国宾到访和国庆阅兵的仪仗都从这里出。现任北京卫戍区司令员[[per_aem2yj]]当过五年仪仗大队大队长和五年师长，政治委员[[per_bertxe]]在师里从指导员一直做到师政委，两人在这里搭档过两次。师里的新兵第一课是站军姿，第二课是背北京城区的街道图，退役的老兵打车从不需要导航。"
+      en: "The 1st Guard Division guards the key sites of central Beijing, and the tri-service honour guard and the Tiananmen flag guard are both carried on its books, so the guards of honour for visiting heads of state and the National Day parades come from it. The present Commander of the Beijing Garrison, [[per_aem2yj]], led the honour guard for five years and the division for five, and its political commissar, [[per_bertxe]], rose in the division from political instructor to divisional commissar; the two partnered here twice. A recruit's first lesson is standing at attention and the second is learning the street map of central Beijing by heart, and its veterans never need satellite navigation in a taxi."
+
+  - id: mil_k4h7p0
+    state: "country:CN"
+    parent: mil_j3s0wk
+    type: division
+    names: {zh: "北京卫戍区警卫第三师", en: "3rd Guard Division of the Beijing Garrison"}
+    aliases: {zh: ["警卫第三师", "卫戍区警卫第三师"], en: ["3rd Guard Division", "Beijing 3rd Guard Division"]}
+    founded: "1966.03"
+    hq: "country:CN"
+    strength: 13000
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "米志刚", en: "Mi Zhigang"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "谷振东", en: "Gu Zhendong"}
+    motto: {zh: "京郊无小事", en: "Nothing in the Beijing suburbs is small"}
+    equipment:
+      zh: "三个警卫团和装甲、炮兵、工兵、勤务保障营，负责北京郊区的要地警卫、首都周边的应急处置和防汛救灾。"
+      en: "Three guard regiments with armoured, artillery, engineer and support battalions, guarding key sites in the Beijing suburbs and responding to emergencies and floods around the capital."
+    notes:
+      zh: "警卫第三师负责北京郊区的要地警卫和首都周边的应急处置，驻地分散在昌平、怀柔和延庆的山脚下。2019 年国庆阅兵的一个徒步方队由这个师出人，领队是当时二十五岁的[[per_aem2yj]]，如今的卫戍区司令员。卫戍区参谋长[[per_xc973v]]当过这个师的参谋长和师长，是警卫师的第一位女师长。每年汛期北京山区下暴雨，这个师总是第一个进山，2023 年那场大水里它在门头沟救出了两千多人。"
+      en: "The 3rd Guard Division guards key sites in the Beijing suburbs and handles emergencies around the capital, its barracks scattered at the foot of the hills in Changping, Huairou and Yanqing. One of the marching contingents of the 2019 National Day parade came from it, led by the twenty-five-year-old [[per_aem2yj]], now Commander of the Beijing Garrison. The garrison's chief of staff, [[per_xc973v]], was the division's chief of staff and then its commander, the first woman to command a guard division. Whenever heavy rain falls on Beijing's hills in the flood season this division is first into the mountains; in the great flood of 2023 it rescued more than two thousand people in Mentougou."
+
+  - id: mil_x06brt
+    state: "country:CN"
+    parent: mil_j3s0wk
+    type: brigade
+    names: {zh: "北京卫戍区防空旅", en: "Air Defence Brigade of the Beijing Garrison"}
+    aliases: {zh: ["卫戍区防空旅"], en: ["Beijing Garrison Air Defence Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 4200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "韩若曦", en: "Han Ruoxi"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "惠子昂", en: "Hui Ziang"}
+    motto: {zh: "首都上空不留空白", en: "No gap in the sky over the capital"}
+    equipment:
+      zh: "地空导弹营、高炮营、反无人机营和雷达营，环绕北京城区部署近程防空导弹、高炮、激光反无人机系统和低空监视雷达。"
+      en: "Surface-to-air missile, anti-aircraft gun, counter-drone and radar battalions, ringing central Beijing with short-range air-defence missiles, guns, laser counter-drone systems and low-level surveillance radars."
+    notes:
+      zh: "北京卫戍区防空旅 2017 年由原高炮师改编，负责首都城区的低空防御，雷达阵地环绕北京一圈。卫戍区参谋长[[per_xc973v]]在这个旅干了十一年，从排长做到旅长，首都上空每一个低空监视雷达的位置她都记得。2030 年代以后无人机越来越多，旅里组建了反无人机营，每逢重大活动都要在城区楼顶部署激光拦截车。旅里的雷达兵说，北京上空飞过一只风筝他们也看得见。"
+      en: "The Air Defence Brigade of the Beijing Garrison was formed in 2017 from the old anti-aircraft artillery division to defend the capital's low-level airspace, with radar sites in a ring around Beijing. The garrison's chief of staff, [[per_xc973v]], spent eleven years in it from platoon leader to brigade commander and knows the place of every low-level surveillance radar over the capital. As drones multiplied after the 2030s the brigade raised a counter-drone battalion, which puts laser interceptor vehicles on rooftops in the city for every great occasion. Its radar operators say that if a kite flies over Beijing they see it."
+
+  - id: mil_vjahn7
+    state: "country:CN"
+    parent: mil_fpjnrx
+    type: other
+    names: {zh: "空天飞行第一联队", en: "1st Aerospace Flight Wing"}
+    aliases: {zh: ["深空太空军空天飞行第一联队"], en: ["1st Aerospace Flight Wing of the Deep Space Force"]}
+    founded: "2035.09"
+    hq: "poi_1e99xq"
+    garrisons: [poi_1e99xq]
+    strength: 2400
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "鞠宇航", en: "Ju Yuhang"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "西格丽德·霍尔姆", en: "Sigrid Holm"}
+    motto: {zh: "出得去，回得来", en: "Out and back again"}
+    equipment:
+      zh: "两个空天飞机大队和一个机务大队，装备往返大气层内外的空天飞机、组合动力发动机试车台和冰面跑道除冰车队。"
+      en: "Two spaceplane groups and a maintenance group, with spaceplanes that fly in and out of the atmosphere, a combined-cycle engine test stand and a de-icing convoy for the runway."
+    notes:
+      zh: "空天飞行第一联队驻雪谷空天飞机基地，2035 年深空太空军组建时由空天飞机试验大队扩编而成，试验大队的第一任大队长、现任深空太空军副司令员[[per_wvhd5v]]在 2033 年驾驶空天飞机第一次飞出大气层又滑翔回到雪谷。联队的跑道修在峡谷里，冬天要靠除冰车队连夜清理，极夜里起降全靠仪表。每次空天飞机安全返回，联队都在机库门口敲一次钟，钟是用第一架空天飞机换下来的隔热瓦边角料铸的。"
+      en: "The 1st Aerospace Flight Wing is based at Snow Valley Spaceplane Base, raised in 2035, when the Deep Space Force was formed, from the spaceplane test group, whose first commander, now Deputy Commander of the Deep Space Force [[per_wvhd5v]], flew a spaceplane out of the atmosphere for the first time in 2033 and glided it back to Snow Valley. The wing's runway lies in a gorge and must be cleared overnight by the de-icing convoy in winter; in the polar night every take-off and landing is on instruments. Each time a spaceplane comes home safely the wing rings a bell at the hangar door, cast from offcuts of the heat-shield tiles of the first spaceplane."
+
+  - id: mil_zq7n70
+    state: "country:CN"
+    parent: mil_fpjnrx
+    type: brigade
+    names: {zh: "反导拦截第五旅", en: "5th Missile Defence Brigade"}
+    aliases: {zh: ["深空太空军反导拦截第五旅"], en: ["5th Missile Defence Brigade of the Deep Space Force"]}
+    founded: "2040.05"
+    hq: "poi_ncp61s"
+    garrisons: [poi_ncp61s]
+    strength: 3500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "庄毅", en: "Zhuang Yi"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "万家乐", en: "Wan Jiale"}
+    motto: {zh: "群峰之上，一枚不漏", en: "Over the High Peaks, not one gets through"}
+    equipment:
+      zh: "三个拦截弹发射营和一个火控营，拦截弹发射井群分布在群峰训练管理区的山谷里，与东岭相控阵雷达和星港指挥中心联网。"
+      en: "Three interceptor launch battalions and a fire-control battalion, with silos in the valleys of the High Peaks Training Area, networked to the East Ridge phased-array radar and the Starport Command Centre."
+    notes:
+      zh: "反导拦截第五旅 2040 年在群峰拦截弹阵地的基础上组建，阵地原属空军反导部队，2035 年转隶深空太空军，最后一任阵地指挥长是现任马斯林山指挥中心参谋长[[per_2na2tm]]。旅里的发射井分布在群峰的几条山谷里，冬天要靠雪地车上井，值班的士兵一守就是一周。旅里每年和东岭雷达站一起打一次实弹拦截试验，靶弹从海上发射，拦截成功的那一刻，指挥中心的大屏幕上会亮起一颗绿色的星。"
+      en: "The 5th Missile Defence Brigade was formed in 2040 around the High Peaks Interceptor Field, which had belonged to the Air Force's missile defence troops until it passed to the Deep Space Force in 2035; the field's last commander was [[per_2na2tm]], now Chief of Staff of the Maslin Mountain Command Centre. Its silos are scattered through several valleys of the High Peaks and are reached by snow vehicle in winter, and a duty crew stays out for a week at a time. Once a year it fires a live interception test with the East Ridge radar station against a target missile launched from the sea, and at the moment of a hit a green star lights on the big screen at the command centre."
+
+  - id: mil_m60w8e
+    state: "country:CN"
+    parent: mil_fpjnrx
+    type: other
+    names: {zh: "空间态势感知第二站", en: "Space Situational Awareness Station 2"}
+    aliases: {zh: ["东岭相控阵雷达站部队", "深空太空军空间态势感知第二站"], en: ["East Ridge Radar Station unit"]}
+    founded: "2024.04"
+    hq: "poi_9xzf7s"
+    garrisons: [poi_9xzf7s]
+    strength: 2300
+    commander:
+      title: {zh: "站长", en: "Station Head"}
+      name: {zh: "苗雨萌", en: "Miao Yumeng"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "叶尔肯·努尔兰", en: "Yerken Nurlan"}
+    motto: {zh: "天上的一颗螺丝也要看见", en: "We see even a screw in orbit"}
+    equipment:
+      zh: "东岭相控阵雷达、两台光学望远镜和一座数据处理中心，跟踪近地轨道上的卫星和碎片，也为反导拦截第五旅提供预警。"
+      en: "The East Ridge phased-array radar, two optical telescopes and a data processing centre, tracking satellites and debris in low orbit and giving early warning to the 5th Missile Defence Brigade."
+    notes:
+      zh: "空间态势感知第二站 2024 年随军事航天部队组建，第一任站长是现任深空太空军司令员[[per_bba1xe]]，她在东岭建起了这座相控阵雷达，第二任站长是现任马斯林山指挥中心司令员[[per_ga099z]]。雷达站建在东岭的山脊上，冬天的风能把人吹倒，站里的人从宿舍到雷达阵面要走一条带扶手的廊桥。站里跟踪着两万多个在轨目标，最小的只有螺丝那么大，站里的值班员给每一颗退役的老卫星都起了外号。"
+      en: "Space Situational Awareness Station 2 was formed in 2024 with the Military Aerospace Force; its first head was the present Commander of the Deep Space Force, [[per_bba1xe]], who built the East Ridge phased-array radar, and its second the present Commander of the Maslin Mountain Command Centre, [[per_ga099z]]. The radar stands on the crest of the East Ridge, where the winter wind can knock a man down, and its people go from their quarters to the radar face along a covered bridge with handrails. It tracks more than twenty thousand objects in orbit, the smallest the size of a screw, and its watch officers have a nickname for every old satellite out of service."
+
+  - id: mil_0mh512
+    state: "country:CN"
+    parent: mil_chzdq0
+    type: battalion
+    names: {zh: "驻北冰洋领地部队极地合成营", en: "Polar Combined Arms Battalion of the Arctic Ocean Territory Garrison"}
+    aliases: {zh: ["极地合成营"], en: ["Polar Combined Arms Battalion"]}
+    founded: "2016.02"
+    hq: "div_m0b417"
+    zone: [div_dk2gh7, div_8c2skk, div_d48kz7]
+    colour: "#6F8FB2"
+    strength: 1400
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "塔基克·乌卢里亚克", en: "Taqqiq Ulluriaq"}
+    offices:
+      - title: {zh: "教导员", en: "Political Director"}
+        name: {zh: "尹若冰", en: "Yin Ruobing"}
+    motto: {zh: "极夜也有哨兵", en: "Even the polar night has its sentries"}
+    equipment:
+      zh: "四个极地步兵连、一个履带车连和一个保障连，装备铰接式全地形履带车、雪地摩托、雪橇和极地帐篷；在西尔米努卡和首府机场旁各有一个营区。"
+      en: "Four polar infantry companies, a tracked carrier company and a support company, with articulated all-terrain tracked carriers, snowmobiles, sledges and polar tents; it has a camp at Sirminuqa and another beside the capital's airport."
+    notes:
+      zh: "极地合成营是驻北冰洋领地部队唯一的地面作战营，营部在[[div_m0b417]]，防区是领地北部的基卢克图阿尔、塔夫鲁利特和西尔米瓦克，几乎都是苔原、冰盖和冻海。按领地法律，营里在[[div_dk2gh7]]内的任何训练都要事先告知议事会。2028 年冬天补给船停航，营长[[per_f1xa0f]]带着营里的履带车队在极夜里走了两千多公里给北岸小镇送药，营里至今把那条路线叫作「药路」，每年冬天重走一段。营里一半的士兵是塔夫鲁纳克人，连队里点名用两种语言。"
+      en: "The Polar Combined Arms Battalion is the Arctic Ocean Territory Garrison's only ground combat battalion. Its headquarters is in [[div_m0b417]] and its zone is the territory's north, Kiluktuar, Tavrulit and Sirmivak, almost all tundra, ice cap and frozen sea. Under territorial law any training it does in [[div_dk2gh7]] must be notified to the regional council in advance. In the winter of 2028, when the supply ships stopped, its commander, [[per_f1xa0f]], led its tracked convoy more than two thousand kilometres through the polar night to carry medicine to the north-coast towns; the battalion still calls the route the Medicine Road and drives part of it again every winter. Half its soldiers are Tavrunaq, and the roll is called in two languages."
+
+  - id: mil_n5ap05
+    state: "country:CN"
+    parent: mil_chzdq0
+    type: other
+    names: {zh: "驻北冰洋领地部队运输直升机大队", en: "Transport Helicopter Group of the Arctic Ocean Territory Garrison"}
+    aliases: {zh: ["北冰洋领地运输直升机大队"], en: ["Arctic Ocean Territory Transport Helicopter Group"]}
+    founded: "2016.02"
+    hq: "div_k4vyb1"
+    strength: 650
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "林海川", en: "Lin Haichuan"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "阿普提克·尼尔萨维克", en: "Aputiq Nirsavik"}
+    motto: {zh: "没有跑道也能落", en: "We land without a runway"}
+    equipment:
+      zh: "两个运输直升机中队和一个机务中队，装备加装除冰系统的中型运输直升机和救援吊挂设备，驻首府机场旁的营区。"
+      en: "Two transport helicopter squadrons and a maintenance squadron, with medium transport helicopters fitted with de-icing systems and rescue hoists, based at the camp beside the capital's airport."
+    notes:
+      zh: "运输直升机大队驻首府努卡塔克机场旁的营区，是领地里唯一能在极夜和暴风雪里出动的直升机部队。2028 年冬天的极夜空投中，大队的直升机和运输机中队轮番起飞，把药品和燃料吊运进没有跑道的北岸小镇。现任驻军参谋长[[per_6ddteh]]当过五年大队长，她定下的规矩是每个飞行员都要学会在冰面上看雪橇队点的火把降落。领地的医院有急病人要送首府，常常打电话给大队，大队每年要出一百多次民用救护任务。"
+      en: "The Transport Helicopter Group is based at the camp beside Nuqattaaq airport in the capital, and is the only helicopter unit in the territory that can fly in the polar night and in blizzards. In the polar-night airlift of the winter of 2028 its helicopters took off in turn with the transport squadron and slung medicine and fuel into north-coast towns with no runway. The garrison's present chief of staff, [[per_6ddteh]], commanded it for five years and made it a rule that every pilot learns to land on ice by the torches of a sledge team. The territory's hospitals often ring it when a patient must be flown to the capital, and it flies more than a hundred civilian ambulance missions a year."

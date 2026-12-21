@@ -1,0 +1,82 @@
+# Armed forces (M264): Alatsina Indigenous Confederacy (div_ht80hm), the subunits of the Clan Defence Force's
+# Herders' Reserve, laid over world/military/alatsina-indigenous-confederacy.yaml (read that file first). The reserve's
+# 12,000 herders muster by clan in the clan companies its cards name (the Ranotsy and Valoha companies of 2022-2027);
+# since 2041 the nine clan companies gather at three hearths, one for each grazing country: Itra (Itrasoa and the
+# displaced Ranotsy), Alatsina (Valoha, Andohy, Ambato) and Manga-Fary (Mangasy, Antsiva, Fariva, Antalo). A reserve
+# holds no ground in peacetime, so the hearths have no zones. No ranks, no uniforms, no honours.
+# Conveners' and key-post holders' cards: world/people/cards/alatsina-indigenous-confederacy-fill.yaml.
+forces:
+  - id: mil_fva82n
+    state: div_ht80hm
+    parent: mil_ws39as
+    type: militia
+    names: {zh: "牧民预备队伊特拉火塘", en: "Itra Hearth of the Herders' Reserve", art-x-ranova: "Afon'ny Itra"}
+    aliases: {zh: ["伊特拉火塘", "阿拉齐纳牧民预备队伊特拉火塘"], en: ["Itra Hearth", "Itra Hearth of the Alatsina Herders' Reserve"]}
+    founded: "2041.11"
+    hq: div_wzxyt6
+    strength: 3600
+    commander:
+      title: {zh: "伊特拉火塘召集人", en: "Convener of the Itra Hearth"}
+      name: {zh: "瓦托曼加·伊特拉索阿", en: "Vatomanga Itrasoa"}
+    offices:
+      - title: {zh: "伊特拉火塘女长老", en: "Woman Elder of the Itra Hearth"}
+        name: {zh: "萨里塔卡·拉诺齐", en: "Saritaka Ranotsy"}
+    motto: {zh: "火在，牧场就在", en: "While the fire burns, the pasture is ours"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "伊特拉索阿和拉诺齐两个氏族队，各家自己的猎枪、长矛和砍刀，约六百支从预备队枪库领出登记的旧步枪，十几个山头上的牛角号手。"
+      en: "The Itrasoa and Ranotsy clan companies, each family's own hunting guns, spears and machetes, some six hundred old rifles drawn and registered from the reserve armoury, and horn-blowers on a dozen hilltops."
+    notes:
+      zh: "伊特拉火塘是牧民预备队最北面的一个火塘，集合伊特拉索阿和拉诺齐两个氏族队，约三千六百名牧人，其中一大半是 2022 年拉诺齐牧场被齐马罗沃占领后南撤下来的拉诺齐牧户。2041 年[[per_h9v591]]出任预备队召集人后，把九个氏族队按牧区归到三个火塘，牛角号一响，各氏族队先到自己的火塘集合，再听召集人调遣。伊特拉火塘的集合地在[[div_wzxyt6]]一片老猴面包树下的牧场上，火塘的火由一位女长老看守，只在召集和祭祖时点燃。拉诺齐牧户每年祖灵节都从这里出发，走到离边境最近的山头上，望一望被占的牧场。"
+      en: "The Itra Hearth is the northernmost hearth of the Herders' Reserve, gathering the Itrasoa and Ranotsy clan companies, about 3,600 herders, more than half of them Ranotsy families who came south when Tsimarovo occupied the Ranotsy pastures in 2022. When [[per_h9v591]] became the reserve's convener in 2041 he grouped the nine clan companies into three hearths by grazing country: at the sound of the horn each clan company first gathers at its hearth and then takes the convener's orders. The Itra Hearth musters on a pasture under old baobabs in [[div_wzxyt6]]; its fire is kept by a woman elder and lit only for a muster or for the ancestors. Every year at the feast of the ancestors the Ranotsy families set out from here and walk to the hilltop nearest the border to look across at their occupied pastures."
+
+  - id: mil_yxkx8b
+    state: div_ht80hm
+    parent: mil_ws39as
+    type: militia
+    names: {zh: "牧民预备队阿拉齐纳火塘", en: "Alatsina Hearth of the Herders' Reserve", art-x-ranova: "Afon'ny Alatsina"}
+    aliases: {zh: ["阿拉齐纳火塘", "阿拉齐纳牧民预备队阿拉齐纳火塘"], en: ["Alatsina Hearth", "Alatsina Hearth of the Alatsina Herders' Reserve"]}
+    founded: "2041.11"
+    hq: div_pvfg6z
+    strength: 3600
+    commander:
+      title: {zh: "阿拉齐纳火塘召集人", en: "Convener of the Alatsina Hearth"}
+      name: {zh: "滕德罗拉希·安多希", en: "Tendrolahy Andohy"}
+    offices:
+      - title: {zh: "阿拉齐纳火塘瞭望人", en: "Watcher of the Alatsina Hearth"}
+        name: {zh: "钦吉索阿·安巴托", en: "Tsingisoa Ambato"}
+    motto: {zh: "山上有号，草原有人", en: "A horn on the hill, people on the grass"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "瓦洛哈、安多希和安巴托三个氏族队，各家自己的猎枪和长矛，约七百支登记的旧步枪，安多希山脊上的牛角号台和与牧人瞭望网相连的二十多部对讲机。"
+      en: "The Valoha, Andohy and Ambato clan companies, each family's own hunting guns and spears, some seven hundred registered old rifles, the horn stations on the Andohy ridges and more than twenty handheld radios linked to the Herders' Watch."
+    notes:
+      zh: "阿拉齐纳火塘集合瓦洛哈、安多希和安巴托三个氏族队，是三个火塘里人最多、离首府最近的一个，集合地在[[div_pvfg6z]]的山坡牧场上，从那里能望见阿拉齐纳城和城外的营地。瓦洛哈的牧场 2022 年被齐马罗沃占领，瓦洛哈的牧户大多住在城外的营地里，2022 年在瓦洛哈吹响第一声召集牛角号的[[per_ndjn0v]]就是他们的人。火塘在安多希山脊上设了几座号台，一座山头吹响，下一座山头接着吹，据说半个钟头就能从边境传到海边。安巴托氏族的牧人管着石灰岩高原上的水井，旱季里火塘的人轮流守井，这是预备队在和平时期唯一的固定差事。"
+      en: "The Alatsina Hearth gathers the Valoha, Andohy and Ambato clan companies, the largest of the three hearths and the nearest to the capital; it musters on a hillside pasture in [[div_pvfg6z]] that looks over the town of Alatsina and the camps outside it. Tsimarovo occupied the Valoha pastures in 2022, and most Valoha families live in the camps outside town; [[per_ndjn0v]], who blew the first horn calling out the reserve at Valoha in 2022, is one of them. The hearth keeps horn stations on the Andohy ridges, each hilltop taking up the call from the last, and they say a call can go from the border to the sea in half an hour. The Ambato herders look after the wells on the limestone plateau, and in the dry season the hearth's people take turns guarding them, the reserve's only standing duty in peacetime."
+
+  - id: mil_w0jvkk
+    state: div_ht80hm
+    parent: mil_ws39as
+    type: militia
+    names: {zh: "牧民预备队曼加—法里火塘", en: "Manga–Fary Hearth of the Herders' Reserve", art-x-ranova: "Afon'ny Manga sy Fary"}
+    aliases: {zh: ["曼加—法里火塘", "阿拉齐纳牧民预备队曼加—法里火塘"], en: ["Manga–Fary Hearth", "Manga–Fary Hearth of the Alatsina Herders' Reserve"]}
+    founded: "2041.11"
+    hq: div_w4g9j5
+    strength: 3000
+    commander:
+      title: {zh: "曼加—法里火塘召集人", en: "Convener of the Manga–Fary Hearth"}
+      name: {zh: "翁贾索阿·法里瓦", en: "Onjasoa Fariva"}
+    offices:
+      - title: {zh: "曼加—法里火塘枪械看管人", en: "Keeper of the Guns of the Manga–Fary Hearth"}
+        name: {zh: "哈佐迈措·安齐瓦", en: "Hazomaitso Antsiva"}
+    motto: {zh: "从雨林到海边，一个火", en: "From the rainforest to the sea, one fire"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "曼加西、安齐瓦、法里瓦和安塔洛四个氏族队，猎枪、长矛和渔叉，约五百支登记的旧步枪，二十多条独木舟和法里援助港边的一座小枪库。"
+      en: "The Mangasy, Antsiva, Fariva and Antalo clan companies, hunting guns, spears and fish spears, some five hundred registered old rifles, more than twenty dugouts and a small armoury by the Fary aid port."
+    notes:
+      zh: "曼加—法里火塘集合东南沿海和雨林的四个氏族队：曼加西和法里瓦的渔民、安齐瓦的雨林村民和安塔洛的稻农，四个氏族的人都不以放牧为生，在预备队里被叫作「不赶牛的牧民」。集合地在[[div_w4g9j5]]的海边，火塘的火点在沙滩上，召集时安齐瓦的人从雨林里走两天出来，法里瓦的人划独木舟沿海岸过来。南方战争期间这里离前线最远，四个氏族队三次应召都是北上增援，替北边的火塘守水井和牧道。火塘在法里援助港边有一座小枪库，由一个安齐瓦人看管，枪是从预备队营地的枪库分过来的，每一支都刻着编号。"
+      en: "The Manga–Fary Hearth gathers the four clan companies of the south-east coast and the rainforest: the fishers of the Mangasy and Fariva, the forest villagers of the Antsiva and the rice farmers of the Antalo. None of the four live by herding, so in the reserve they are called 'the herders who drive no cattle'. They muster on the shore of [[div_w4g9j5]], where the hearth's fire is lit on the sand; at a muster the Antsiva walk two days out of the rainforest and the Fariva paddle along the coast in their dugouts. In the Southern War this was the furthest hearth from the front, and all three times the four companies were called out they went north to hold the wells and drove roads for the hearths there. The hearth keeps a small armoury by the Fary aid port in the care of an Antsiva man, its rifles issued from the reserve armoury at the Defence Force camp, each with a number cut into it."

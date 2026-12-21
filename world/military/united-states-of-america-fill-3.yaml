@@ -1,0 +1,627 @@
+# Armed forces (M263): the United States of America (country:US), part 3 of the subunits of its forces, laid over
+# world/military/united-states-of-america.yaml (read that file first). Real services, commands and unit designations,
+# fictional people. Here: the three components of US Transportation Command (Military Sealift Command with its Atlantic,
+# Pacific and Far East sealift logistics commands; Military Surface Deployment and Distribution Command with the 597th,
+# 598th and 599th Transportation Brigades; Joint Enabling Capabilities Command with its communications, planning and
+# public affairs elements); the 82nd Airborne, 101st Airborne (Air Assault) and 10th Mountain Divisions of the XVIII
+# Airborne Corps; the 1st Marine Division, 3rd Marine Aircraft Wing and 1st Marine Logistics Group of I Marine
+# Expeditionary Force; Eighteenth Air Force, the Air Force Expeditionary Center and the 618th Air Operations Center of
+# Air Mobility Command; Carrier Strike Groups 3 and 11 and Expeditionary Strike Group 3 of the Third Fleet; and the 1st
+# and 2nd Infantry Battalions of the California National Guard's 3rd Infantry Brigade (the only ones here with zones,
+# inside the Guard's). Units named in the state's person cards keep their names and numbers. Commanders' and deputies'
+# cards: world/people/cards/united-states-of-america-fill-3.yaml.
+forces:
+  - id: mil_q7e448
+    state: "country:US"
+    parent: mil_w19xfa
+    type: command
+    names: {zh: "美国海军海运司令部", en: "Military Sealift Command"}
+    aliases: {zh: ["海军海运司令部"], en: ["US Navy Military Sealift Command"]}
+    founded: "1949.10"
+    hq: "country:US"
+    strength: 50000
+    commander:
+      title: {zh: "海军海运司令部司令", en: "Commander, Military Sealift Command"}
+      name: {zh: "卡尔·赫德伦德", en: "Carl Hedlund"}
+    offices:
+      - title: {zh: "海军海运司令部执行主任", en: "Executive Director, Military Sealift Command"}
+        name: {zh: "玛丽索尔·埃斯特拉达", en: "Marisol Estrada"}
+    motto: {zh: "我们送到", en: "We deliver"}
+    equipment:
+      zh: "约一百二十艘船：舰队油船和干货弹药补给船、远征快速运输船和远征海上基地船、医院船，两个海上预置船中队，以及海运储备船队和战备后备船队的滚装船；船员大多是联邦文职海员，船名前冠「美国海军船」而不是「美国军舰」。"
+      en: "About 120 ships: fleet oilers and dry cargo and ammunition ships, expeditionary fast transports and expeditionary sea bases, the hospital ships, two maritime prepositioning ship squadrons and the roll-on/roll-off ships of the surge sealift and Ready Reserve fleets; most are crewed by federal civil service mariners, and the ships are 'United States Naval Ship', not 'United States Ship'."
+    notes:
+      zh: "海军海运司令部是运输司令部的海上组成部分，司令部在弗吉尼亚州诺福克，前身是 1949 年成立的军事海运局。它的船挂海军旗却不带武器，船员大多是联邦文职海员，每次舰队补给都要和军舰并排航行、用缆索传送燃油和弹药，这门手艺被海员们叫作「并肩」。兵力里约一半是文职海员和合同海员，其余是海军现役和预备役的指挥与保障人员。前任司令、现任运输司令部副司令[[per_c7jza3]]在这里干了六年，现任司令[[per_mm5vt3]]是商船学院出身的海军军官。它往[[div_x2z14w]]运的燃料和弹药，多半先在西海岸港口装船，再由太平洋海运后勤司令部调度入港。"
+      en: "Military Sealift Command, the sea component of Transportation Command, has its headquarters at Norfolk, Virginia, and began in 1949 as the Military Sea Transportation Service. Its ships fly the Navy's flag but carry no weapons and are crewed mostly by federal civil service mariners; every fleet replenishment means steaming alongside a warship and passing fuel and ammunition across on wires, a skill the mariners call 'going alongside'. About half its people are civil service and contract mariners, the rest active and reserve Navy staff and support. Its previous commander, now Deputy Commander of Transportation Command, [[per_c7jza3]], spent six years here; the present commander, [[per_mm5vt3]], is a naval officer who began at the merchant marine academy. Most of the fuel and munitions it carries to [[div_x2z14w]] are loaded in West Coast ports and brought into harbour under Sealift Logistics Command Pacific."
+
+  - id: mil_4094zc
+    state: "country:US"
+    parent: mil_q7e448
+    type: command
+    names: {zh: "美国海军海运司令部大西洋海运后勤司令部", en: "Sealift Logistics Command Atlantic"}
+    aliases: {zh: ["大西洋海运后勤司令部"], en: ["SEALOGLANT"]}
+    founded: "2001.10"
+    hq: "country:US"
+    strength: 15000
+    commander:
+      title: {zh: "大西洋海运后勤司令部司令", en: "Commander, Sealift Logistics Command Atlantic"}
+      name: {zh: "德韦恩·哈克特", en: "Dwayne Hackett"}
+    offices:
+      - title: {zh: "大西洋海运后勤司令部副司令", en: "Deputy Commander, Sealift Logistics Command Atlantic"}
+        name: {zh: "鲁文·因凡特", en: "Rubén Infante"}
+    motto: {zh: "从诺福克出发", en: "Out of Norfolk"}
+    equipment:
+      zh: "大西洋和东海岸的舰队油船、干货弹药补给船和远征快速运输船，医院船「安慰」号，东海岸港口的海运储备滚装船，以及在诺福克、查尔斯顿和杰克逊维尔的船舶调度室。"
+      en: "The fleet oilers, dry cargo and ammunition ships and expeditionary fast transports of the Atlantic and the East Coast, the hospital ship Comfort, the surge sealift roll-on/roll-off ships in East Coast ports, and ship operations offices at Norfolk, Charleston and Jacksonville."
+    notes:
+      zh: "大西洋海运后勤司令部负责大西洋和本土东海岸的海运船只调度，为大西洋舰队的航母打击群加油补给，也替陆军把装备运往欧洲。它和大西洋舰队同在诺福克的海军基地，海员们常说军舰停在一号码头，补给船停在最远的那一头。每年飓风季，医院船「安慰」号都要做好随时出港的准备，2040 年代它三次开往加勒比海的灾区。司令[[per_ft8yfq]]是诺福克本地人，他父亲在同一个码头上开过吊车。"
+      en: "Sealift Logistics Command Atlantic schedules the sealift ships of the Atlantic and the East Coast, fuels and supplies the Atlantic Fleet's carrier strike groups and carries Army equipment to Europe. It shares the Norfolk naval base with the Atlantic Fleet, and its mariners say the warships take Pier 1 while the supply ships berth at the far end. Every hurricane season the hospital ship Comfort stands ready to sail at short notice, and in the 2040s it went to disaster areas in the Caribbean three times. Its commander, [[per_ft8yfq]], is a Norfolk native whose father drove a crane on the same waterfront."
+
+  - id: mil_jyw96d
+    state: "country:US"
+    parent: mil_q7e448
+    type: command
+    names: {zh: "美国海军海运司令部太平洋海运后勤司令部", en: "Sealift Logistics Command Pacific"}
+    aliases: {zh: ["太平洋海运后勤司令部"], en: ["SEALOGPAC"]}
+    founded: "2001.10"
+    hq: div_ad0sg9
+    garrisons: [poi_5zfgr1]
+    strength: 16500
+    commander:
+      title: {zh: "太平洋海运后勤司令部司令", en: "Commander, Sealift Logistics Command Pacific"}
+      name: {zh: "塞莱斯特·马纳洛", en: "Celeste Manalo"}
+    offices:
+      - title: {zh: "太平洋海运后勤司令部副司令", en: "Deputy Commander, Sealift Logistics Command Pacific"}
+        name: {zh: "塔维塔·莱亚陶阿", en: "Tavita Leiataua"}
+    motto: {zh: "油料先到", en: "Fuel gets there first"}
+    equipment:
+      zh: "太平洋东部和中部的舰队油船、干货弹药补给船和远征快速运输船，医院船「仁慈」号，一艘远征海上基地船，以及向[[div_x2z14w]]运送燃料和弹药的包租油轮和滚装船。"
+      en: "The fleet oilers, dry cargo and ammunition ships and expeditionary fast transports of the eastern and central Pacific, the hospital ship Mercy, an expeditionary sea base, and the chartered tankers and roll-on/roll-off ships that carry fuel and munitions to [[div_x2z14w]]."
+    notes:
+      zh: "太平洋海运后勤司令部在[[div_3mdaee]]的[[div_ad0sg9]]，补给船靠在[[poi_5zfgr1]]南边的泊位上，和第 3 舰队的军舰、州移民与海关执法局的遣返船挤在同一片水面。本土来的老海员至今在文件上把驻地写成「圣迭戈」，司令部的文书也就不改了。它负责第 3 舰队的海上补给和整个岛上的军用燃料，山火季还要临时包租油轮给国民警卫队的直升机运航油。运输司令部副司令[[per_c7jza3]]曾在 2030 年代初当过它的司令。现任司令[[per_1kxx5h]]是在这个市长大的。"
+      en: "Sealift Logistics Command Pacific sits in [[div_ad0sg9]] of [[div_3mdaee]], its supply ships berthed south of the [[poi_5zfgr1]], sharing the water with the Third Fleet's warships and the deportation ships of State Immigration and Customs Enforcement. Old mariners from the mainland still write 'San Diego' as the duty station on their forms, and the headquarters' clerks have stopped correcting them. It runs the Third Fleet's replenishment at sea and the military fuel for the whole island, and in fire season it charters extra tankers to carry aviation fuel for the National Guard's helicopters. The Deputy Commander of Transportation Command, [[per_c7jza3]], commanded it in the early 2030s. Its present commander, [[per_1kxx5h]], grew up in the city."
+
+  - id: mil_3yfbjj
+    state: "country:US"
+    parent: mil_q7e448
+    type: command
+    names: {zh: "美国海军海运司令部远东海运后勤司令部", en: "Sealift Logistics Command Far East"}
+    aliases: {zh: ["远东海运后勤司令部"], en: ["SEALOGFE"]}
+    founded: "2001.10"
+    hq: "country:US"
+    strength: 9000
+    commander:
+      title: {zh: "远东海运后勤司令部司令", en: "Commander, Sealift Logistics Command Far East"}
+      name: {zh: "布伦丹·科瓦尔斯基", en: "Brendan Kowalski"}
+    offices:
+      - title: {zh: "远东海运后勤司令部副司令", en: "Deputy Commander, Sealift Logistics Command Far East"}
+        name: {zh: "娜奥米·阿赫特贝格", en: "Naomi Achterberg"}
+    motto: {zh: "最远的码头", en: "The farthest pier"}
+    equipment:
+      zh: "第 7 舰队的舰队油船和干货弹药补给船，第 2 和第 3 海上预置船中队（分驻迪戈加西亚和关岛、塞班），以及为拉诺瓦周边海域的舰队访问准备的补给驳船。"
+      en: "The Seventh Fleet's fleet oilers and dry cargo and ammunition ships, Maritime Prepositioning Ship Squadrons Two and Three (at Diego Garcia and at Guam and Saipan), and the supply lighters prepared for fleet visits in the waters around Ranova."
+    notes:
+      zh: "远东海运后勤司令部在新加坡的三巴旺码头，负责第 7 舰队的海上补给和太平洋西部、印度洋上的两个海上预置船中队。预置船上装满一个陆战旅一个月用的车辆、弹药和淡水，常年泊在环礁里，船员说他们的工作是「等」。第 7 舰队访问[[div_mj41d0]]和[[div_38z2mg]]时，补给船先到一天，在港外抛锚，从岛上的供应商那里买新鲜蔬菜。运输司令部副司令[[per_c7jza3]]年轻时带过第 2 海上预置船中队。"
+      en: "Sealift Logistics Command Far East works from the Sembawang wharves in Singapore and runs the Seventh Fleet's replenishment at sea and the two maritime prepositioning ship squadrons of the western Pacific and the Indian Ocean. The prepositioning ships carry vehicles, munitions and water for a Marine brigade for a month and lie at anchor in atolls year after year; their crews say their job is waiting. When the Seventh Fleet calls at [[div_mj41d0]] or [[div_38z2mg]], a supply ship arrives a day early, anchors outside the harbour and buys fresh vegetables from the island's suppliers. The Deputy Commander of Transportation Command, [[per_c7jza3]], commanded Maritime Prepositioning Ship Squadron Two as a younger officer."
+
+  - id: mil_jgd2q6
+    state: "country:US"
+    parent: mil_w19xfa
+    type: command
+    names: {zh: "美国陆军地面部署与配送司令部", en: "Military Surface Deployment and Distribution Command"}
+    aliases: {zh: ["地面部署与配送司令部", "陆军地面部署与配送司令部"], en: ["Surface Deployment and Distribution Command"]}
+    founded: "1965.02"
+    hq: "country:US"
+    strength: 40000
+    commander:
+      title: {zh: "地面部署与配送司令部司令", en: "Commanding General, Military Surface Deployment and Distribution Command"}
+      name: {zh: "马库斯·惠特菲尔德", en: "Marcus Whitfield"}
+    offices:
+      - title: {zh: "地面部署与配送司令部副司令", en: "Deputy Commanding General, Military Surface Deployment and Distribution Command"}
+        name: {zh: "凯瑟琳·莫罗", en: "Kathleen Morrow"}
+    motto: {zh: "全球港口，一个团队", en: "One team, every port"}
+    equipment:
+      zh: "第 597、第 598 和第 599 运输旅等五个运输旅和十几个港口运输营，桑尼角和康科德两座军用弹药码头，铁路运输调度中心，以及陆军预备役的部署保障旅。"
+      en: "Five transportation brigades, the 597th, 598th and 599th among them, and a dozen port transportation battalions, the military ocean terminals for munitions at Sunny Point and Concord, the rail movement centre and the deployment support brigades of the Army Reserve."
+    notes:
+      zh: "地面部署与配送司令部是运输司令部的陆军组成部分，司令部在伊利诺伊州斯科特空军基地，前身是 1965 年的军事交通管理与码头勤务局。它不开船也不开车，管的是码头、铁路和合同：哪一列火车装哪个营的坦克，哪艘滚装船在哪个泊位靠岸，哪家运输公司拿到合同。兵力里大半是陆军预备役的部署保障旅和文职人员，只有在大规模部署时才全员上岗。运输司令部司令[[per_wpxz03]]和战略、政策、项目与后勤部部长[[per_ha5prc]]先后当过它的司令，现任司令[[per_xe8gsz]]是装卸工的儿子。"
+      en: "Military Surface Deployment and Distribution Command is the Army component of Transportation Command, with its headquarters at Scott Air Force Base in Illinois; it began in 1965 as the Military Traffic Management and Terminal Service. It drives no ships and no lorries: it runs the ports, the railways and the contracts, which train carries which battalion's tanks, which roll-on/roll-off ship takes which berth, which carrier wins the contract. Most of its people are in the Army Reserve's deployment support brigades or are civilians, all at their posts only in a large deployment. The Commander of Transportation Command, [[per_wpxz03]], and its Director of Strategy, Policy, Programs and Logistics, [[per_ha5prc]], both commanded it; the present commanding general, [[per_xe8gsz]], is a longshoreman's son."
+
+  - id: mil_fbhtkx
+    state: "country:US"
+    parent: mil_jgd2q6
+    type: brigade
+    names: {zh: "美国陆军第 597 运输旅", en: "597th Transportation Brigade"}
+    aliases: {zh: ["第 597 运输旅"], en: ["597th Transportation Brigade, SDDC"]}
+    founded: "1950.09"
+    hq: "country:US"
+    strength: 12000
+    commander:
+      title: {zh: "第 597 运输旅旅长", en: "Commander, 597th Transportation Brigade"}
+      name: {zh: "埃克托尔·比利亚雷亚尔", en: "Héctor Villarreal"}
+    offices:
+      - title: {zh: "第 597 运输旅副旅长", en: "Executive Officer, 597th Transportation Brigade"}
+        name: {zh: "格蕾丝·奥杜姆", en: "Grace Odum"}
+    motto: {zh: "先装船，再出发", en: "Load first, then go"}
+    equipment:
+      zh: "四个港口运输营（分驻东海岸、墨西哥湾和西海岸的商港），桑尼角军用弹药码头，以及装卸弹药用的专用龙门吊和铁路岔线。"
+      en: "Four port transportation battalions in the commercial ports of the East Coast, the Gulf and the West Coast, the Sunny Point military ocean terminal for munitions, and its dedicated gantry cranes and rail sidings for loading ammunition."
+    notes:
+      zh: "第 597 运输旅在弗吉尼亚州尤斯蒂斯堡，负责本土各商港的军运装船，也管北卡罗来纳州的桑尼角军用弹药码头，那里是全国最大的弹药装船港，码头四周三公里内不许建房。运往[[div_x2z14w]]的弹药大多从这里或西海岸的康科德码头出发。战略、政策、项目与后勤部部长[[per_ha5prc]]年轻时在这里当过作战参谋，至今说桑尼角的装船规程是他见过写得最好的条令。旅长[[per_ejzwyd]]是得克萨斯人，一年里有一半时间在各个码头之间开车。"
+      en: "The 597th Transportation Brigade, at Fort Eustis in Virginia, loads military cargo in the commercial ports of the mainland and runs the Sunny Point military ocean terminal in North Carolina, the largest ammunition port in the country, around which no house may stand within three kilometres. Most munitions bound for [[div_x2z14w]] leave from here or from the Concord terminal on the West Coast. The Director of Strategy, Policy, Programs and Logistics at Transportation Command, [[per_ha5prc]], was its operations officer as a young man and still calls the Sunny Point loading rules the best-written regulations he has seen. Its commander, [[per_ejzwyd]], a Texan, spends half the year driving between ports."
+
+  - id: mil_ffs4st
+    state: "country:US"
+    parent: mil_jgd2q6
+    type: brigade
+    names: {zh: "美国陆军第 598 运输旅", en: "598th Transportation Brigade"}
+    aliases: {zh: ["第 598 运输旅"], en: ["598th Transportation Brigade, SDDC"]}
+    founded: "1952.03"
+    hq: "country:US"
+    strength: 7500
+    commander:
+      title: {zh: "第 598 运输旅旅长", en: "Commander, 598th Transportation Brigade"}
+      name: {zh: "英格丽德·索尔贝格", en: "Ingrid Solberg"}
+    offices:
+      - title: {zh: "第 598 运输旅副旅长", en: "Deputy Commander, 598th Transportation Brigade"}
+        name: {zh: "帕特里克·唐纳利", en: "Patrick Donnelly"}
+    motto: {zh: "欧洲的港口是我们的", en: "Europe's ports are ours"}
+    equipment:
+      zh: "驻不来梅港、安特卫普、鹿特丹和亚得里亚海港口的港口运输营，欧洲铁路军运调度组，以及在中东港口的一个前方分队。"
+      en: "Port transportation battalions at Bremerhaven, Antwerp, Rotterdam and the Adriatic ports, a European rail movement team and a forward detachment in the ports of the Middle East."
+    notes:
+      zh: "第 598 运输旅在德国森巴赫，负责欧洲、非洲和中东港口的美军装备卸船和转运，每年春秋两季大演习时，几千辆坦克和卡车从它的码头下船上火车。旅里的人会说德语、荷兰语和意大利语的码头行话，和当地码头工会打交道是旅长最重要的工作。战略、政策、项目与后勤部部长[[per_ha5prc]]在 2030 年代初当过它的旅长。现任旅长[[per_13ckqe]]是旅里第一位会说挪威语的旅长，她在北欧港口的演习里派上了用场。"
+      en: "The 598th Transportation Brigade, at Sembach in Germany, unloads and moves American equipment through the ports of Europe, Africa and the Middle East; in the big spring and autumn exercises thousands of tanks and lorries come off its quays and onto trains. Its people speak the dock slang of German, Dutch and Italian, and dealing with the local dockworkers' unions is the commander's most important work. The Director of Strategy, Policy, Programs and Logistics at Transportation Command, [[per_ha5prc]], commanded it in the early 2030s. The present commander, [[per_13ckqe]], is the first to speak Norwegian, which has come in useful in exercises in the Nordic ports."
+
+  - id: mil_v22mmw
+    state: "country:US"
+    parent: mil_jgd2q6
+    type: brigade
+    names: {zh: "美国陆军第 599 运输旅", en: "599th Transportation Brigade"}
+    aliases: {zh: ["第 599 运输旅"], en: ["599th Transportation Brigade, SDDC"]}
+    founded: "1952.03"
+    hq: "country:US"
+    garrisons: [poi_qsthe6]
+    strength: 11000
+    commander:
+      title: {zh: "第 599 运输旅旅长", en: "Commander, 599th Transportation Brigade"}
+      name: {zh: "肯尼斯·中村", en: "Kenneth Nakamura"}
+    offices:
+      - title: {zh: "第 599 运输旅副旅长", en: "Deputy Commander, 599th Transportation Brigade"}
+        name: {zh: "埃斯佩兰萨·鲁伊斯", en: "Esperanza Ruiz"}
+    motto: {zh: "太平洋上没有近路", en: "No short cuts across the Pacific"}
+    equipment:
+      zh: "驻夏威夷、关岛、日本、韩国和[[div_x2z14w]]的港口运输营，[[poi_qsthe6]]的军用码头区和集装箱堆场，以及一个弹药装卸连。"
+      en: "Port transportation battalions in Hawaii, Guam, Japan, Korea and [[div_x2z14w]], the military wharves and container yard at the [[poi_qsthe6]], and an ammunition handling company."
+    notes:
+      zh: "第 599 运输旅在夏威夷的惠勒陆军机场，负责太平洋上的美军港口运输。它在[[poi_qsthe6]]有一个港口运输营，运往[[div_x2z14w]]的军用物资有三分之一在这里卸船，排队等泊位的军运船和商船、遣返船挤在同一条航道上，营里有专人每天早上和港务局抢泊位。港口的吊车全换成了无人操作，营里的老兵说现在码头上唯一还说话的就是他们。旅长[[per_rv9n6k]]是夏威夷人，副旅长[[per_gyez3r]]在这个港区长大。"
+      en: "The 599th Transportation Brigade, at Wheeler Army Airfield in Hawaii, runs American military port operations across the Pacific. It keeps a port transportation battalion at the [[poi_qsthe6]], where a third of the military cargo bound for [[div_x2z14w]] comes ashore; military charters wait for berths in the same channel as merchant ships and deportation ships, and the battalion has an officer whose whole morning is spent wrestling the port authority for berths. All the port's cranes now run without operators, and the battalion's old hands say they are the only people left on the quay who talk. Its commander, [[per_rv9n6k]], is from Hawaii; the deputy, [[per_gyez3r]], grew up in this port district."
+
+  - id: mil_k9yx4x
+    state: "country:US"
+    parent: mil_w19xfa
+    type: command
+    names: {zh: "美国联合赋能能力司令部", en: "Joint Enabling Capabilities Command"}
+    aliases: {zh: ["联合赋能能力司令部"], en: ["JECC"]}
+    founded: "2008.10"
+    hq: "country:US"
+    strength: 4200
+    commander:
+      title: {zh: "联合赋能能力司令部司令", en: "Commander, Joint Enabling Capabilities Command"}
+      name: {zh: "欧文·梅里韦瑟", en: "Owen Merriweather"}
+    offices:
+      - title: {zh: "联合赋能能力司令部参谋长", en: "Chief of Staff, Joint Enabling Capabilities Command"}
+        name: {zh: "利娅·布兰特", en: "Leah Brandt"}
+    motto: {zh: "先到，先接通", en: "First in, first connected"}
+    equipment:
+      zh: "联合通信保障分队、联合计划保障分队和联合公共事务保障分队，可在数小时内起飞的可部署指挥所通信套件和卫星终端，以及预备役的增援名单。"
+      en: "The Joint Communications Support Element, the Joint Planning Support Element and the Joint Public Affairs Support Element, deployable command-post communications kits and satellite terminals that can be airborne within hours, and the reserve call-up lists that fill them out."
+    notes:
+      zh: "联合赋能能力司令部在弗吉尼亚州诺福克，2008 年组建，2011 年起归运输司令部。它的任务是在危机刚开始时，把通信、计划和新闻官派到刚刚成立的联合特遣部队司令部里，让一个临时凑起来的司令部第二天就能开会、发电报、开记者会。加利福尼亚联合特遣部队每年山火季的联合指挥所，通信设备和一半参谋都是它派来的。司令[[per_5fq854]]说，他的部队是「借出去的」，衡量它的标准是别人什么时候不再需要它。"
+      en: "Joint Enabling Capabilities Command, at Norfolk in Virginia, was formed in 2008 and has belonged to Transportation Command since 2011. At the outset of a crisis it sends communicators, planners and public affairs officers into a newly formed joint task force headquarters, so that a headquarters thrown together overnight can hold meetings, send signals and give a press conference the next day. The joint command post that Joint Task Force California sets up every fire season gets its communications and half its staff from here. Its commander, [[per_5fq854]], says his people are on loan, and that the measure of them is how soon nobody needs them any more."
+
+  - id: mil_kph3eq
+    state: "country:US"
+    parent: mil_k9yx4x
+    type: other
+    names: {zh: "美国联合赋能能力司令部联合通信保障分队", en: "Joint Communications Support Element"}
+    aliases: {zh: ["联合通信保障分队"], en: ["JCSE"]}
+    founded: "1961.07"
+    hq: "country:US"
+    strength: 1500
+    commander:
+      title: {zh: "联合通信保障分队指挥官", en: "Commander, Joint Communications Support Element"}
+      name: {zh: "拉马尔·佩蒂福德", en: "Lamar Pettiford"}
+    offices:
+      - title: {zh: "联合通信保障分队副指挥官", en: "Deputy Commander, Joint Communications Support Element"}
+        name: {zh: "维克拉姆·德什潘德", en: "Vikram Deshpande"}
+    motto: {zh: "通联在先", en: "Connecting the fight first"}
+    equipment:
+      zh: "三个现役中队和两个预备役中队，可空运的卫星、无线电和战术网络套件，每套能在一小时内为一个百人司令部接通保密电话和视频会议。"
+      en: "Three active and two reserve squadrons with air-transportable satellite, radio and tactical network kits, each able to give a headquarters of a hundred people secure telephones and video conferencing within an hour."
+    notes:
+      zh: "联合通信保障分队在佛罗里达州坦帕的麦克迪尔空军基地，前身是 1961 年组建的联合通信保障分队，是全军唯一的空降通信部队，一部分人员有伞降资格。它的通信兵常常是联合特遣部队里最先落地的人，在司令官到之前就把天线架好。山火季它在[[div_91r9b3]]给加利福尼亚联合特遣部队架设指挥网，有一年山火烧断了光缆，州政府的视频会议也借用了它的卫星。指挥官[[per_9htkrf]]是通信兵出身，自称这辈子装过的天线比开过的会多。"
+      en: "The Joint Communications Support Element, at MacDill Air Force Base in Tampa, Florida, goes back to a unit formed in 1961 and is the only airborne communications unit in the forces, part of its people qualified to jump. Its signallers are often the first of a joint task force on the ground, with the antennas up before the commander arrives. Every fire season it builds the command network for Joint Task Force California in [[div_91r9b3]]; one year, when a fire burned through the fibre lines, the state government's video conferences ran over its satellites too. Its commander, [[per_9htkrf]], a signaller, says he has put up more antennas in his life than he has sat through meetings."
+
+  - id: mil_b8dcte
+    state: "country:US"
+    parent: mil_k9yx4x
+    type: other
+    names: {zh: "美国联合赋能能力司令部联合计划保障分队", en: "Joint Planning Support Element"}
+    aliases: {zh: ["联合计划保障分队"], en: ["JPSE"]}
+    founded: "2008.10"
+    hq: "country:US"
+    strength: 1100
+    commander:
+      title: {zh: "联合计划保障分队指挥官", en: "Commander, Joint Planning Support Element"}
+      name: {zh: "费尔南多·加尔萨", en: "Fernando Garza"}
+    offices:
+      - title: {zh: "联合计划保障分队副指挥官", en: "Deputy Commander, Joint Planning Support Element"}
+        name: {zh: "凯莱布·惠特克", en: "Caleb Whitaker"}
+    motto: {zh: "第二天就有计划", en: "A plan by the second day"}
+    equipment:
+      zh: "作战、情报、后勤和知识管理参谋组成的可部署小组，每组十几人，自带笔记本电脑和计划软件；另有预备役的增援小组。"
+      en: "Deployable teams of operations, intelligence, logistics and knowledge-management staff officers, a dozen or so to a team, bringing their own laptops and planning software, with reserve teams behind them."
+    notes:
+      zh: "联合计划保障分队在诺福克，由四个军种的参谋军官组成，派到新组建的联合特遣部队里替它写第一份作战命令。分队的人说他们的本事是「在别人的司令部里干活」：到了一个陌生的地方，先找到咖啡机，再找到能拍板的人。它每年派一个小组到[[div_91r9b3]]，帮加利福尼亚联合特遣部队和州国民警卫队写山火季的联合计划，两边的地图坐标系统不一样，每年第一周都用来对坐标。指挥官[[per_9nx6h7]]是水面舰艇军官出身。"
+      en: "The Joint Planning Support Element, at Norfolk, is made up of staff officers from all four armed services and goes into newly formed joint task forces to write their first operation order. Its people say their skill is working in someone else's headquarters: in a strange place, find the coffee machine first and then the person who can decide. Every year it sends a team to [[div_91r9b3]] to help Joint Task Force California and the state's National Guard write the joint plan for the fire season; the two use different map grids, and the first week each year goes on reconciling coordinates. Its commander, [[per_9nx6h7]], is a surface warfare officer."
+
+  - id: mil_8hfwct
+    state: "country:US"
+    parent: mil_k9yx4x
+    type: other
+    names: {zh: "美国联合赋能能力司令部联合公共事务保障分队", en: "Joint Public Affairs Support Element"}
+    aliases: {zh: ["联合公共事务保障分队"], en: ["JPASE"]}
+    founded: "2008.10"
+    hq: "country:US"
+    strength: 600
+    commander:
+      title: {zh: "联合公共事务保障分队指挥官", en: "Commander, Joint Public Affairs Support Element"}
+      name: {zh: "萨布丽娜·德拉克鲁瓦", en: "Sabrina Delacroix"}
+    offices:
+      - title: {zh: "联合公共事务保障分队副指挥官", en: "Deputy Commander, Joint Public Affairs Support Element"}
+        name: {zh: "奥马尔·沙拉比", en: "Omar Shalabi"}
+    motto: {zh: "先说实话", en: "Tell it straight, tell it first"}
+    equipment:
+      zh: "可部署的新闻官、摄影摄像和社交媒体小组，移动新闻发布室，以及核实网上传言的数字媒体分析组。"
+      en: "Deployable public affairs, photo and video and social media teams, a mobile press room, and a digital media analysis cell that checks rumours online."
+    notes:
+      zh: "联合公共事务保障分队在诺福克，替刚成立的联合特遣部队开记者会、发通稿、管社交媒体账号。这些年它的大部分工作变成了辟谣：每次山火或飓风，网上都有人用生成的图片说军队在拘押灾民或放火，分队的分析组要在几小时内找出原图。在[[div_x2z14w]]，它每年都要向记者解释一遍联邦军队为什么不参与州移民与海关执法局的行动。指挥官[[per_wj1t0p]]当过电视记者，说话快，写稿更快。"
+      en: "The Joint Public Affairs Support Element, at Norfolk, holds the press conferences, issues the releases and runs the social media accounts of newly formed joint task forces. In recent years most of its work has become rebutting rumours: in every fire or hurricane someone posts generated pictures claiming the military is detaining victims or setting fires, and its analysts must find the original images within hours. In [[div_x2z14w]] it explains to reporters every year why federal troops take no part in State Immigration and Customs Enforcement's operations. Its commander, [[per_wj1t0p]], a former television reporter, speaks fast and writes faster."
+
+  - id: mil_r8bp38
+    state: "country:US"
+    parent: mil_3m5jp2
+    type: air_command
+    names: {zh: "美国空军第 18 航空队", en: "Eighteenth Air Force"}
+    aliases: {zh: ["第 18 航空队"], en: ["18th Air Force", "18 AF"]}
+    founded: "1951.03"
+    hq: "country:US"
+    strength: 64000
+    commander:
+      title: {zh: "第 18 航空队司令", en: "Commander, Eighteenth Air Force"}
+      name: {zh: "布伦特·卡洛韦", en: "Brent Calloway"}
+    offices:
+      - title: {zh: "第 18 航空队副司令", en: "Vice Commander, Eighteenth Air Force"}
+        name: {zh: "卢西娅·费拉罗", en: "Lucia Ferraro"}
+    motto: {zh: "每天每时，在世界某处", en: "Every hour, somewhere in the world"}
+    equipment:
+      zh: "十几个空运和空中加油联队，包括第 12 空运联队、第 19 空运联队、第 92 空中加油联队、第 317 空运联队和第 437 空运联队，以及总统专机所属的第 89 空运联队；约二百架 C-17、四十架 C-5、一百多架 C-130J 和四百架 KC-46、KC-135。"
+      en: "A dozen airlift and air refuelling wings, among them the 12th Airlift Wing, the 19th Airlift Wing, the 92nd Air Refueling Wing, the 317th Airlift Wing and the 437th Airlift Wing, and the 89th Airlift Wing that flies the President; some 200 C-17s, 40 C-5s, more than 100 C-130Js and 400 KC-46s and KC-135s."
+    notes:
+      zh: "第 18 航空队在斯科特空军基地，是空军机动司令部唯一的编号航空队，把司令部的全部空运和加油联队统一调度，据说任何时候都有一架它的飞机在空中。司令部司令[[per_7703va]]和副司令[[per_kzy2e5]]都当过它的司令。每年山火季飞往[[div_x2z14w]]的「烟囱航线」由它排班，机组在[[poi_71fjgh]]卸下灭火装备，加满油当天飞回。现任司令[[per_2gkgj2]]是 C-17 飞行员出身，接任时说自己最怕的不是战争，而是加油机不够。"
+      en: "Eighteenth Air Force, at Scott Air Force Base, is Air Mobility Command's only numbered air force and schedules all the command's airlift and tanker wings; it is said that one of its aircraft is in the air at every moment. Both the command's commander, [[per_7703va]], and its deputy, [[per_kzy2e5]], once led it. It schedules the chimney run to [[div_x2z14w]] every fire season, crews unloading firefighting equipment at [[poi_71fjgh]], refuelling and flying home the same day. The present commander, [[per_2gkgj2]], a C-17 pilot, said on taking over that what he feared most was not war but a shortage of tankers."
+
+  - id: mil_sqc4gk
+    state: "country:US"
+    parent: mil_3m5jp2
+    type: other
+    names: {zh: "美国空军远征中心", en: "US Air Force Expeditionary Center"}
+    aliases: {zh: ["空军远征中心"], en: ["USAF Expeditionary Center", "Air Force Expeditionary Center"]}
+    founded: "2007.10"
+    hq: "country:US"
+    strength: 14000
+    commander:
+      title: {zh: "空军远征中心司令", en: "Commander, US Air Force Expeditionary Center"}
+      name: {zh: "莫妮克·费尔班克斯", en: "Monique Fairbanks"}
+    offices:
+      - title: {zh: "空军远征中心副司令", en: "Vice Commander, US Air Force Expeditionary Center"}
+        name: {zh: "托马什·维尔日比茨基", en: "Tomasz Wierzbicki"}
+    motto: {zh: "开辟机场", en: "Open the airbase"}
+    equipment:
+      zh: "两个应急反应联队（各带机场开设、航空港和空中机动作战中队），空中机动学院，空运装卸训练中心，以及可空运的跑道修复和机场照明设备。"
+      en: "Two contingency response wings, each with airbase opening, aerial port and air mobility operations squadrons, the Air Mobility Warfare Center school, the aerial port training centre, and air-transportable runway repair and airfield lighting sets."
+    notes:
+      zh: "空军远征中心在新泽西州麦圭尔–迪克斯–莱克赫斯特联合基地，任务是在没有机场的地方开出一座机场：应急反应联队的人第一批落地，测跑道、架灯、开货运站，几天后运输机就能整夜起落。它也训练全空军的装卸员和航空港人员。2032 年北部大火期间，它的一个应急反应小组在[[div_v78vjn]]的一条乡间跑道上开了一座临时机场，十天里起降了三百架次灭火和撤离飞机。司令[[per_7nvf7q]]是第一位当这个中心司令的航空港军官出身的人。"
+      en: "The US Air Force Expeditionary Center, at Joint Base McGuire-Dix-Lakehurst in New Jersey, opens an airfield where there is none: the contingency response wings land first, survey the runway, put up lights and open a cargo terminal, and within days transports can land all night. It also trains the Air Force's loadmasters and aerial port people. During the great northern fire of 2032 one of its contingency response teams opened a temporary airfield on a country airstrip in [[div_v78vjn]] and handled three hundred firefighting and evacuation sorties in ten days. Its commander, [[per_7nvf7q]], is the first aerial port officer to lead it."
+
+  - id: mil_tte8nn
+    state: "country:US"
+    parent: mil_3m5jp2
+    type: other
+    names: {zh: "美国空军第 618 空中作战中心（加油机与空运控制中心）", en: "618th Air Operations Center (Tanker Airlift Control Center)"}
+    aliases: {zh: ["第 618 空中作战中心", "加油机与空运控制中心"], en: ["618th Air Operations Center", "Tanker Airlift Control Center"]}
+    founded: "1992.04"
+    hq: "country:US"
+    strength: 1800
+    commander:
+      title: {zh: "第 618 空中作战中心司令", en: "Commander, 618th Air Operations Center (Tanker Airlift Control Center)"}
+      name: {zh: "格雷戈里·安斯利", en: "Gregory Ainsley"}
+    offices:
+      - title: {zh: "第 618 空中作战中心副司令", en: "Vice Commander, 618th Air Operations Center (Tanker Airlift Control Center)"}
+        name: {zh: "汉娜·权", en: "Hannah Kwon"}
+    motto: {zh: "全球调度", en: "Global command and control"}
+    equipment:
+      zh: "斯科特空军基地的二十四小时作战大厅，全球航班计划、外交许可和气象小组，伤员空运后送调度台，以及每天给几百架飞机排航线的规划软件。"
+      en: "The round-the-clock operations floor at Scott Air Force Base, the global mission planning, diplomatic clearance and weather teams, the aeromedical evacuation desk, and the planning software that routes several hundred aircraft a day."
+    notes:
+      zh: "第 618 空中作战中心又叫加油机与空运控制中心，在斯科特空军基地一座没有窗户的大楼里，给空军机动司令部的每一架飞机排航线、申请外国领空许可、安排空中加油会合点。大厅的墙上是一块显示全球航班的屏幕，值班员说那是「世界上最无聊也最重要的地图」。空军机动司令部副司令[[per_kzy2e5]]和运输司令部作战与计划部部长[[per_btx91w]]先后当过它的司令。现任司令[[per_2edwcj]]规定每个新来的计划员都要先跟机组飞一趟跨太平洋的任务。"
+      en: "The 618th Air Operations Center, also called the Tanker Airlift Control Center, works in a windowless building at Scott Air Force Base, routing every aircraft of Air Mobility Command, obtaining foreign overflight clearances and setting the rendezvous points for air refuelling. One wall of its operations floor is a screen showing every flight in the world; the duty officers call it the most boring and most important map in the world. The Deputy Commander of Air Mobility Command, [[per_kzy2e5]], and the Director of Operations and Plans at Transportation Command, [[per_btx91w]], both commanded it. Its present commander, [[per_2edwcj]], makes every new planner fly a trans-Pacific mission with a crew before starting work."
+
+  - id: mil_zrjamm
+    state: "country:US"
+    parent: mil_2jwb6n
+    type: division
+    names: {zh: "美国陆军第 82 空降师", en: "82nd Airborne Division"}
+    aliases: {zh: ["第 82 空降师"], en: ["82nd Airborne", "All American Division"]}
+    founded: "1917.08"
+    hq: "country:US"
+    strength: 21000
+    commander:
+      title: {zh: "第 82 空降师师长", en: "Commanding General, 82nd Airborne Division"}
+      name: {zh: "拉塞尔·金凯德", en: "Russell Kincaid"}
+    offices:
+      - title: {zh: "第 82 空降师副师长（作战）", en: "Deputy Commanding General (Operations), 82nd Airborne Division"}
+        name: {zh: "埃琳·卡斯特利亚诺斯", en: "Erin Castellanos"}
+    motto: {zh: "全美师，空降！", en: "All the way! Airborne!"}
+    titles:
+      - {zh: "全美师（师的绰号）", en: "All American (the division's nickname)"}
+    equipment:
+      zh: "三个伞兵步兵旅战斗队（第 504 和第 325 伞兵步兵团等），第 82 空降师炮兵（第 319 空降野战炮兵团），一个战斗航空旅，第 307 空降工兵营，以及轻型突击车、空投型轻型坦克和成群的小型侦察无人机。"
+      en: "Three parachute infantry brigade combat teams (the 504th and 325th Parachute Infantry Regiments among them), the 82nd Airborne Division Artillery with the 319th Airborne Field Artillery Regiment, a combat aviation brigade, the 307th Airborne Engineer Battalion, light assault vehicles, air-droppable light tanks and swarms of small reconnaissance drones."
+    notes:
+      zh: "第 82 空降师在北卡罗来纳州布拉格堡，是美国唯一能在十八小时内把一个伞兵旅投到世界任何地方的部队，三个旅轮流担任待命旅。师里的人都戴着「AA」的肩章，意思是「全美」：一战时组建，兵员来自全国每一个州。陆军参谋长[[per_4mewa1]]、第 18 空降军军长[[per_djzdrx]]都在这里当过旅长或师长，道森当师长时把待命旅空运到[[div_x2z14w]]参加过联合演习。现任师长[[per_tkdntx]]跳伞次数比他的年龄乘以十还多。"
+      en: "The 82nd Airborne Division, at Fort Bragg in North Carolina, is the only American force that can drop a parachute brigade anywhere in the world within eighteen hours; its three brigades take turns as the ready brigade. Its soldiers wear the AA shoulder patch, for All American: it was formed in the First World War with men from every state. The Chief of Staff of the Army, [[per_4mewa1]], and the commanding general of the XVIII Airborne Corps, [[per_djzdrx]], both commanded a brigade or the division here, and as division commander Dawson flew the ready brigade to [[div_x2z14w]] for a joint exercise. The present commanding general, [[per_tkdntx]], has more jumps than ten times his age."
+
+  - id: mil_71mky7
+    state: "country:US"
+    parent: mil_2jwb6n
+    type: division
+    names: {zh: "美国陆军第 101 空中突击师", en: "101st Airborne Division (Air Assault)"}
+    aliases: {zh: ["第 101 空中突击师", "第 101 空降师"], en: ["101st Airborne Division", "Screaming Eagles"]}
+    founded: "1942.08"
+    hq: "country:US"
+    strength: 22000
+    commander:
+      title: {zh: "第 101 空中突击师师长", en: "Commanding General, 101st Airborne Division (Air Assault)"}
+      name: {zh: "塞德里克·沃德尔", en: "Cedric Waddell"}
+    offices:
+      - title: {zh: "第 101 空中突击师副师长（保障）", en: "Deputy Commanding General (Support), 101st Airborne Division (Air Assault)"}
+        name: {zh: "马特奥·阿吉拉尔", en: "Mateo Aguilar"}
+    motto: {zh: "与命运有约", en: "Rendezvous with Destiny"}
+    titles:
+      - {zh: "呼啸山鹰（师的绰号）", en: "Screaming Eagles (the division's nickname)"}
+    equipment:
+      zh: "三个空中突击步兵旅战斗队（第 327 和第 506 步兵团等），第 101 战斗航空旅和第 159 战斗航空旅（第 101 航空团等），约二百架 UH-60、CH-47 和新一代倾转旋翼突击直升机，以及师属炮兵和保障旅。"
+      en: "Three air assault infantry brigade combat teams (the 327th and 506th Infantry Regiments among them), the 101st and 159th Combat Aviation Brigades with the 101st Aviation Regiment, some 200 UH-60s, CH-47s and new-generation tiltrotor assault aircraft, and the division artillery and sustainment brigade."
+    notes:
+      zh: "第 101 空中突击师在肯塔基州坎贝尔堡，是世界上唯一一个空中突击师，能用直升机一次把一个旅送到两百公里外。它的肩章是一只白头鹰，诺曼底和巴斯托涅的故事至今是新兵入营第一课。第 18 空降军军长[[per_djzdrx]]当过它的第 3 旅旅长，第 18 空降军前副军长[[per_pag8q5]]是第一位当这个师师长的女性。倾转旋翼机换装以后，师里的飞行员和步兵在一年里练了四百次夜间机降。现任师长[[per_xzjdq0]]是步兵出身。"
+      en: "The 101st Airborne Division (Air Assault), at Fort Campbell in Kentucky, is the only air assault division in the world and can lift a brigade by helicopter two hundred kilometres in one move. Its patch is a bald eagle, and the stories of Normandy and Bastogne are still a recruit's first lesson. The commanding general of the XVIII Airborne Corps, [[per_djzdrx]], commanded its 3rd Brigade, and the corps' former deputy commanding general, [[per_pag8q5]], was the first woman to command the division. After the tiltrotors arrived, its pilots and infantry rehearsed four hundred night landings in a single year. The present commanding general, [[per_xzjdq0]], is an infantryman."
+
+  - id: mil_trfenw
+    state: "country:US"
+    parent: mil_2jwb6n
+    type: division
+    names: {zh: "美国陆军第 10 山地师", en: "10th Mountain Division"}
+    aliases: {zh: ["第 10 山地师", "第 10 轻型步兵师"], en: ["10th Mountain Division (Light Infantry)", "Climb to Glory division"]}
+    founded: "1943.07"
+    hq: "country:US"
+    strength: 20000
+    commander:
+      title: {zh: "第 10 山地师师长", en: "Commanding General, 10th Mountain Division"}
+      name: {zh: "卡琳·林德斯特伦", en: "Karin Lindstrom"}
+    offices:
+      - title: {zh: "第 10 山地师副师长（作战）", en: "Deputy Commanding General (Operations), 10th Mountain Division"}
+        name: {zh: "埃利奥特·图布尔斯", en: "Elliott Two Bulls"}
+    motto: {zh: "攀向荣耀", en: "Climb to Glory"}
+    equipment:
+      zh: "三个轻步兵旅战斗队（第 87、第 22 和第 32 步兵团等），师属炮兵，第 10 战斗航空旅，第 10 旅支援营等保障部队，以及雪地车、山地救援装备和轻型无人运输车。"
+      en: "Three light infantry brigade combat teams (the 87th, 22nd and 32nd Infantry Regiments among them), the division artillery, the 10th Combat Aviation Brigade, the 10th Brigade Support Battalion and other support units, with snow vehicles, mountain rescue equipment and light unmanned load carriers."
+    notes:
+      zh: "第 10 山地师在纽约州北部的德拉姆堡，冬天积雪常常没过腰，二战时在意大利的山地打出了名声，至今要求每个步兵会滑雪。它是第 18 空降军里最常被派去救灾的师：前任师长[[per_3yshsn]]在 2046 年山火季把一个旅空运到[[div_x2z14w]]帮州里灭火，士兵们在[[div_57c6nv]]的熔岩高原上挖了三个星期的隔离带。现任师长[[per_w23prb]]是师里第一位女师长，她在德拉姆堡附近的农场长大。"
+      en: "The 10th Mountain Division, at Fort Drum in upstate New York, where winter snow often lies waist-deep, made its name in the mountains of Italy in the Second World War and still expects every infantryman to ski. It is the corps' division most often sent to disasters: in the fire season of 2046 its previous commander, [[per_3yshsn]], flew a brigade to [[div_x2z14w]] to help the state fight the fires, and the soldiers spent three weeks cutting firebreaks on the lava plateau of [[div_57c6nv]]. The present commanding general, [[per_w23prb]], the first woman to command it, grew up on a farm near Fort Drum."
+
+  - id: mil_r91hgw
+    state: "country:US"
+    parent: mil_naantp
+    type: division
+    names: {zh: "美国海军陆战队第 1 陆战师", en: "1st Marine Division"}
+    aliases: {zh: ["美国第 1 陆战师", "美军第 1 陆战师"], en: ["1st Marine Division, US Marine Corps", "The Old Breed"]}
+    founded: "1941.02"
+    hq: div_j1wv5r
+    strength: 19000
+    commander:
+      title: {zh: "第 1 陆战师师长", en: "Commanding General, 1st Marine Division"}
+      name: {zh: "里卡多·蒙塔尔沃", en: "Ricardo Montalvo"}
+    offices:
+      - title: {zh: "第 1 陆战师助理师长", en: "Assistant Division Commander, 1st Marine Division"}
+        name: {zh: "凯尔·布兰尼根", en: "Kyle Brannigan"}
+    motto: {zh: "老兵之师", en: "The Old Breed"}
+    titles:
+      - {zh: "老兵师（师的绰号）", en: "The Old Breed (the division's nickname)"}
+    equipment:
+      zh: "第 1、第 5 和第 7 陆战团，第 11 陆战团（炮兵，含「海军打击导弹」岸基反舰连），两个濒海战斗队，第 1 侦察营，两栖战车营和轻型装甲侦察营；没有坦克。"
+      en: "The 1st, 5th and 7th Marine Regiments, the 11th Marine Regiment (artillery, with Naval Strike Missile shore batteries), two littoral combat teams, the 1st Reconnaissance Battalion and the amphibious combat vehicle and light armoured reconnaissance battalions; it has no tanks."
+    notes:
+      zh: "第 1 陆战师是海军陆战队最老的师，营地在[[div_3mdaee]]的[[div_j1wv5r]]，从海滩一直延伸到山谷里的靶场。第 1 陆战远征军的两个濒海团就是由它的两个团改编的，每年跳岛演习时整团乘登陆艇上空壳岛，在岛上架起导弹发射车。陆战队司令[[per_4e0qza]]和远征军司令[[per_hw0hj6]]都当过它的师长，远征军军士长[[per_hkfrht]]当过它的军士长。现任师长[[per_65p284]]是[[div_3mdaee]]本地人，他小时候在营地的围栏外看陆战队员跑步。"
+      en: "The 1st Marine Division, the oldest division in the Marine Corps, has its camp in [[div_j1wv5r]] of [[div_3mdaee]], stretching from the beaches to ranges up the valleys. The expeditionary force's two littoral regiments were formed from two of its regiments, and in each island-hopping exercise a whole regiment goes ashore on Shell Island by landing craft and sets up its missile launchers. The Commandant of the Marine Corps, [[per_4e0qza]], and the expeditionary force's commanding general, [[per_hw0hj6]], both commanded the division, and the force's sergeant major, [[per_hkfrht]], was its sergeant major. The present commanding general, [[per_65p284]], is a native of [[div_3mdaee]] who watched Marines run past the camp fence as a boy."
+
+  - id: mil_qwnq7c
+    state: "country:US"
+    parent: mil_naantp
+    type: air_command
+    names: {zh: "美国海军陆战队第 3 陆战航空联队", en: "3rd Marine Aircraft Wing"}
+    aliases: {zh: ["第 3 陆战航空联队"], en: ["3rd MAW", "3rd Marine Aircraft Wing, US Marine Corps"]}
+    founded: "1942.11"
+    hq: div_61yver
+    strength: 13000
+    commander:
+      title: {zh: "第 3 陆战航空联队联队长", en: "Commanding General, 3rd Marine Aircraft Wing"}
+      name: {zh: "雷切尔·奥斯特罗夫斯基", en: "Rachel Ostrowski"}
+    offices:
+      - title: {zh: "第 3 陆战航空联队助理联队长", en: "Assistant Wing Commander, 3rd Marine Aircraft Wing"}
+        name: {zh: "贾马尔·惠特洛克", en: "Jamal Whitlock"}
+    motto: {zh: "三联队，随时升空", en: "Third Wing, always airborne"}
+    equipment:
+      zh: "第 11、第 13、第 16 和第 39 陆战航空大队，F-35B 和 F-35C 战斗攻击中队，MV-22B 倾转旋翼机中队，第 465 陆战重型直升机中队等 CH-53K 中队，AH-1Z 和 UH-1Y 直升机，以及陆战队的远程无人机中队。"
+      en: "Marine Aircraft Groups 11, 13, 16 and 39; F-35B and F-35C fighter attack squadrons, MV-22B tiltrotor squadrons, CH-53K squadrons such as Marine Heavy Helicopter Squadron 465, AH-1Z and UH-1Y helicopters and the Marines' long-range drone squadron."
+    notes:
+      zh: "第 3 陆战航空联队是第 1 陆战远征军的航空部队，联队部在[[div_3mdaee]]北面的[[div_61yver]]，跑道紧挨着大学的山坡，战斗机起飞时教室里要停课十几秒。每年山火季，它的重型直升机吊着水桶替州里灭火，倾转旋翼机把灭火队员送上山脊。陆战队副司令[[per_0ehvvp]]和远征军副司令[[per_bbfac9]]都当过联队长。现任联队长[[per_bvsegr]]是 F-35 飞行员，2049 年接替费希尔。"
+      en: "The 3rd Marine Aircraft Wing is the air arm of I Marine Expeditionary Force, with its headquarters in [[div_61yver]] north of the city of [[div_3mdaee]]; its runway lies against the university's hillside, and classes stop for a dozen seconds whenever the fighters take off. Every fire season its heavy helicopters carry water buckets for the state and its tiltrotors put firefighting crews on the ridgelines. The Assistant Commandant, [[per_0ehvvp]], and the expeditionary force's deputy, [[per_bbfac9]], both commanded the wing. The present commanding general, [[per_bvsegr]], an F-35 pilot, took over from Fisher in 2049."
+
+  - id: mil_np3eb0
+    state: "country:US"
+    parent: mil_naantp
+    type: other
+    names: {zh: "美国海军陆战队第 1 陆战后勤大队", en: "1st Marine Logistics Group"}
+    aliases: {zh: ["第 1 陆战后勤大队"], en: ["1st MLG", "1st Marine Logistics Group, US Marine Corps"]}
+    founded: "1976.09"
+    hq: div_ad0sg9
+    strength: 7500
+    commander:
+      title: {zh: "第 1 陆战后勤大队指挥官", en: "Commanding General, 1st Marine Logistics Group"}
+      name: {zh: "洛雷娜·绍塞多", en: "Lorena Saucedo"}
+    offices:
+      - title: {zh: "第 1 陆战后勤大队副指挥官", en: "Deputy Commander, 1st Marine Logistics Group"}
+        name: {zh: "本杰明·阿卡纳", en: "Benjamin Akana"}
+    motto: {zh: "没有我们，谁也走不远", en: "Nobody goes far without us"}
+    equipment:
+      zh: "三个战斗后勤团，工兵支援营，医疗营和牙科营，可在小岛上淡化海水、储存燃料的远征补给点设备，以及无人驾驶的补给船和卡车。"
+      en: "Three combat logistics regiments, an engineer support battalion, medical and dental battalions, expeditionary supply-point kits that desalinate water and store fuel on small islands, and unmanned supply boats and lorries."
+    notes:
+      zh: "第 1 陆战后勤大队是远征军的后勤部队，大队部在[[div_ad0sg9]]的码头边，离海运司令部的补给船只隔一条路。濒海作战要在没有港口的小岛上存油存水，它为此研究出一套能用登陆艇运上岛的淡化和储油设备，在空壳岛演习时第一次全套使用。远征军副司令[[per_bbfac9]]在 2040 年代当过它的指挥官。现任指挥官[[per_hhvc5f]]是大队第一位女指挥官，运输车驾驶兵出身。"
+      en: "The 1st Marine Logistics Group supplies the expeditionary force; its headquarters is by the waterfront in [[div_ad0sg9]], a street away from Military Sealift Command's supply ships. Littoral warfare means storing fuel and water on small islands with no harbour, and the group developed a set of desalination and fuel storage gear that can be carried ashore by landing craft, first used in full in an exercise on Shell Island. The expeditionary force's deputy, [[per_bbfac9]], commanded it in the 2040s. Its present commander, [[per_hhvc5f]], the first woman to lead it, began as a motor transport driver."
+
+  - id: mil_m3wq8c
+    state: "country:US"
+    parent: mil_8tw47h
+    type: flotilla
+    names: {zh: "美国海军第 3 航母打击群", en: "Carrier Strike Group 3"}
+    aliases: {zh: ["第 3 航母打击群"], en: ["CSG 3", "Carrier Strike Group Three"]}
+    founded: "2004.10"
+    hq: div_ad0sg9
+    strength: 15500
+    commander:
+      title: {zh: "第 3 航母打击群指挥官", en: "Commander, Carrier Strike Group 3"}
+      name: {zh: "克里斯托弗·瓦内克", en: "Christopher Vanek"}
+    offices:
+      - title: {zh: "第 3 航母打击群参谋长", en: "Chief of Staff, Carrier Strike Group 3"}
+        name: {zh: "西蒙娜·洛朗", en: "Simone Laurent"}
+    motto: {zh: "先手", en: "First move"}
+    equipment:
+      zh: "核动力航空母舰「多丽丝·米勒」号，第 9 舰载机联队（F-35C、F/A-18E/F、E-2D、EA-18G 和舰载无人加油机），第 21 驱逐舰中队的五艘驱逐舰，以及一艘攻击潜艇。"
+      en: "The nuclear-powered aircraft carrier Doris Miller, Carrier Air Wing 9 (F-35Cs, F/A-18E/Fs, E-2Ds, EA-18Gs and carrier-based unmanned tankers), the five destroyers of Destroyer Squadron 21 and an attack submarine."
+    notes:
+      zh: "第 3 航母打击群以[[div_3mdaee]]为母港，旗舰「多丽丝·米勒」号是以二战中一位黑人炊事兵命名的航母，舰上的厨房因此是全舰最受尊敬的地方。打击群一年里有半年在海上，轮换去第 7 舰队时要经过拉诺瓦外海，每次经过都会派直升机去访问[[div_mj41d0]]的港口。太平洋舰队副司令[[per_wtc5tz]]当过它的驱逐舰中队长和指挥官。现任指挥官[[per_5wqds8]]是舰载机飞行员出身。"
+      en: "Carrier Strike Group 3 is home-ported at [[div_3mdaee]]; its flagship, the Doris Miller, is named after a Black mess attendant of the Second World War, and so its galley is the most respected place in the ship. The group spends half of every year at sea, and on its rotations to the Seventh Fleet it passes the waters off Ranova, each time sending a helicopter on a port visit to [[div_mj41d0]]. The Deputy Commander of the Pacific Fleet, [[per_wtc5tz]], commanded both its destroyer squadron and the group. Its present commander, [[per_5wqds8]], is a carrier pilot."
+
+  - id: mil_gs388v
+    state: "country:US"
+    parent: mil_8tw47h
+    type: flotilla
+    names: {zh: "美国海军第 11 航母打击群", en: "Carrier Strike Group 11"}
+    aliases: {zh: ["第 11 航母打击群"], en: ["CSG 11", "Carrier Strike Group Eleven"]}
+    founded: "2004.10"
+    hq: div_jmthr1
+    strength: 14500
+    commander:
+      title: {zh: "第 11 航母打击群指挥官", en: "Commander, Carrier Strike Group 11"}
+      name: {zh: "海伦·惠特科姆", en: "Helen Whitcombe"}
+    offices:
+      - title: {zh: "第 11 航母打击群参谋长", en: "Chief of Staff, Carrier Strike Group 11"}
+        name: {zh: "阿尔琼·皮莱", en: "Arjun Pillai"}
+    motto: {zh: "守住东太平洋", en: "Hold the eastern Pacific"}
+    equipment:
+      zh: "核动力航空母舰「约翰·F·肯尼迪」号，第 17 舰载机联队，第 9 驱逐舰中队的四艘驱逐舰和一艘大型无人水面艇，以及一艘攻击潜艇。"
+      en: "The nuclear-powered aircraft carrier John F. Kennedy, Carrier Air Wing 17, the four destroyers and one large unmanned surface vessel of Destroyer Squadron 9, and an attack submarine."
+    notes:
+      zh: "第 11 航母打击群的母港在[[div_3mdaee]][[div_jmthr1]]的海军造船厂旁边，旗舰「约翰·F·肯尼迪」号刚刚在那里做完四年的中期大修。大修期间舰员住在码头边的营房里，离边界线的拘押中心只有两个街区，舰长每晚派人巡逻，免得水兵在拘押中心门口和抗议者起冲突。印度–太平洋司令部参谋长[[per_28a0gw]]当过它的指挥官。现任指挥官[[per_khm40y]]是打击群第一位水面舰艇军官出身的女指挥官。"
+      en: "Carrier Strike Group 11 is home-ported beside the naval shipyard in [[div_jmthr1]] of [[div_3mdaee]], where its flagship, the John F. Kennedy, has just finished a four-year mid-life overhaul. During the overhaul the crew lived in barracks on the waterfront two blocks from the Borderline detention centre, and the captain sent patrols out every night so that sailors would not clash with protesters at its gate. The Chief of Staff of Indo-Pacific Command, [[per_28a0gw]], once commanded the group. Its present commander, [[per_khm40y]], is the first woman surface warfare officer to lead it."
+
+  - id: mil_8tgd8r
+    state: "country:US"
+    parent: mil_8tw47h
+    type: flotilla
+    names: {zh: "美国海军第 3 远征打击群", en: "Expeditionary Strike Group 3"}
+    aliases: {zh: ["第 3 远征打击群"], en: ["ESG 3", "Expeditionary Strike Group Three"]}
+    founded: "2006.10"
+    hq: div_ad0sg9
+    garrisons: [poi_5zfgr1]
+    strength: 15000
+    commander:
+      title: {zh: "第 3 远征打击群指挥官", en: "Commander, Expeditionary Strike Group 3"}
+      name: {zh: "韦斯利·克劳富特", en: "Wesley Crowfoot"}
+    offices:
+      - title: {zh: "第 3 远征打击群副指挥官", en: "Deputy Commander, Expeditionary Strike Group 3"}
+        name: {zh: "维维安·陈", en: "Vivian Tran"}
+    motto: {zh: "从海上上岸", en: "From the sea, ashore"}
+    equipment:
+      zh: "两栖攻击舰「的黎波里」号等三艘两栖攻击舰，第 3 和第 5 两栖中队的船坞登陆舰和两栖船坞运输舰，第 1 无人水面艇中队，一个水雷对抗中队，以及搭载第 1 陆战远征军远征分队的登陆艇和气垫船。"
+      en: "Three amphibious assault ships including the Tripoli, the dock landing ships and amphibious transport docks of Amphibious Squadrons 3 and 5, Unmanned Surface Vessel Squadron 1, a mine countermeasures squadron, and the landing craft and hovercraft that carry the expeditionary units of I Marine Expeditionary Force."
+    notes:
+      zh: "第 3 远征打击群指挥第 3 舰队的两栖舰艇和水雷、无人艇部队，母港在[[div_ad0sg9]]的[[poi_5zfgr1]]旁边，两栖攻击舰的甲板和遣返船的舷梯只隔一个泊位。它每年两次载着陆战队远征分队出海，每年一次在空壳岛外海搞两栖演习；第 1 无人水面艇中队平时在[[div_943qb5]]外海巡逻，岛上的庄园主抱怨无人艇的灯光照进卧室。第 3 舰队司令[[per_db4vrs]]当过它的指挥官，第 3 舰队副司令[[per_kpkv2v]]带过它的无人艇中队。现任指挥官[[per_kdphac]]是黑脚族人，两栖舰艇出身。"
+      en: "Expeditionary Strike Group 3 commands the Third Fleet's amphibious ships and its mine and unmanned forces, home-ported beside the [[poi_5zfgr1]] in [[div_ad0sg9]], where only one berth separates the flight deck of an amphibious assault ship from a deportation ship's gangway. Twice a year it takes a Marine expeditionary unit to sea and once a year it holds the amphibious exercise off Shell Island; Unmanned Surface Vessel Squadron 1 patrols off [[div_943qb5]], where the estate owners complain that the drones' lights shine into their bedrooms. The commander of the Third Fleet, [[per_db4vrs]], once commanded the group, and the fleet's deputy, [[per_kpkv2v]], commanded its unmanned squadron. Its present commander, [[per_kdphac]], a Blackfeet, came up through the amphibious ships."
+
+  - id: mil_rv35qx
+    state: "country:US"
+    parent: mil_a8jmj7
+    type: battalion
+    names: {zh: "加利福尼亚国民警卫队第 3 步兵旅第 1 步兵营", en: "1st Infantry Battalion, 3rd Infantry Brigade, California National Guard"}
+    aliases: {zh: ["灰熊旅第 1 步兵营", "加州国民警卫队第 1 步兵营"], en: ["1st Infantry Battalion, Grizzly Brigade"]}
+    founded: "2018.09"
+    hq: div_tnbcec
+    zone: [div_r7wm1v, div_91r9b3, div_6shwy9, div_v78vjn, div_57c6nv]
+    colour: "#B08A48"
+    strength: 1320
+    commander:
+      title: {zh: "第 1 步兵营营长", en: "Battalion Commander, 1st Infantry Battalion"}
+      name: {zh: "加夫列尔·奥乔亚", en: "Gabriel Ochoa"}
+    offices:
+      - title: {zh: "第 1 步兵营副营长", en: "Executive Officer, 1st Infantry Battalion"}
+        name: {zh: "德斯蒂妮·罗宾逊", en: "Destiny Robinson"}
+    motto: {zh: "北边的火我们管", en: "The northern fires are ours"}
+    honours:
+      - {zh: "州警卫队功绩奖章（集体嘉奖，2032，扑救北部大火）", en: "State Guard Medal of Merit (unit citation, 2032, for fighting the great northern fire)"}
+    equipment:
+      zh: "四个步兵连和一个营部连，旅里拨来的一个野战炮兵连和一支常年待命的山火手工作业队，轮式装甲车约二十辆，以及挂在悍马车后面的水箱和移动气象站。"
+      en: "Four rifle companies and a headquarters company, a field artillery battery and a standing wildfire hand crew attached from the brigade, about twenty wheeled armoured vehicles, and water trailers and mobile weather stations towed behind its utility vehicles."
+    notes:
+      zh: "第 1 步兵营营部在[[div_r7wm1v]]的[[div_tnbcec]]，各连的军械库分在首府[[div_91r9b3]]和北部山区的[[div_6shwy9]]、[[div_v78vjn]]、[[div_57c6nv]]，山火季负责北半个州的扑救和疏散，也常被派去州道检查站维持秩序。2032 年北部大火时，营里的人在[[div_v78vjn]]的红杉林边连续守了二十天的隔离带，全营获州警卫队功绩奖章。旅长[[per_kmj36r]]在这个营当过排长和连长，副旅长[[per_fsnre6]]当过营长。营里士兵多是仓库工人、伐木工和学校教师，营长[[per_jytyv8]]说他的兵「白天上班，夜里上山」。"
+      en: "The 1st Infantry Battalion has its headquarters in [[div_tnbcec]] of [[div_r7wm1v]], with company armouries in the capital, [[div_91r9b3]], and in the northern hill cities of [[div_6shwy9]], [[div_v78vjn]] and [[div_57c6nv]]; in fire season it fights fires and evacuates people across the northern half of the state, and it is often sent to keep order at the state-route checkpoints. In the great northern fire of 2032 its soldiers held a firebreak at the edge of the redwoods in [[div_v78vjn]] for twenty days, and the whole battalion received the State Guard Medal of Merit. The brigade commander, [[per_kmj36r]], was a platoon leader and company commander here, and the deputy brigade commander, [[per_fsnre6]], commanded the battalion. Its soldiers are mostly warehouse workers, loggers and schoolteachers; its commander, [[per_jytyv8]], says they work by day and go up the mountain by night."
+
+  - id: mil_2j466b
+    state: "country:US"
+    parent: mil_a8jmj7
+    type: battalion
+    names: {zh: "加利福尼亚国民警卫队第 3 步兵旅第 2 步兵营", en: "2nd Infantry Battalion, 3rd Infantry Brigade, California National Guard"}
+    aliases: {zh: ["灰熊旅第 2 步兵营", "加州国民警卫队第 2 步兵营"], en: ["2nd Infantry Battalion, Grizzly Brigade"]}
+    founded: "2018.09"
+    hq: div_r0qhbd
+    zone: [div_03k9fc, div_jmxc1m, div_jysn35, div_aq1ydw]
+    colour: "#6E5226"
+    strength: 1280
+    commander:
+      title: {zh: "第 2 步兵营营长", en: "Battalion Commander, 2nd Infantry Battalion"}
+      name: {zh: "香农·多尔西", en: "Shannon Dorsey"}
+    offices:
+      - title: {zh: "第 2 步兵营副营长", en: "Executive Officer, 2nd Infantry Battalion"}
+        name: {zh: "路易斯·帕雷德斯", en: "Luis Paredes"}
+    motto: {zh: "水库在，谷地在", en: "While the dam stands, the valley stands"}
+    honours:
+      - {zh: "州警卫队功绩奖章（集体嘉奖，2032，守住中央渴谷最后一座水库的大坝）", en: "State Guard Medal of Merit (unit citation, 2032, for holding the dam of the last reservoir in the Central Thirsty Valley)"}
+    equipment:
+      zh: "四个步兵连和一个营部连，旅里拨来的骑兵侦察队和一支常年待命的山火手工作业队，轮式装甲车约二十辆，以及两台能在干河床上开隔离带的推土机。"
+      en: "Four rifle companies and a headquarters company, a cavalry reconnaissance troop and a standing wildfire hand crew attached from the brigade, about twenty wheeled armoured vehicles, and two bulldozers that can cut firebreaks across dry riverbeds."
+    notes:
+      zh: "第 2 步兵营营部在[[div_03k9fc]]的[[div_r0qhbd]]，各连分驻中央谷地南部和东南的[[div_jmxc1m]]、[[div_jysn35]]和[[div_aq1ydw]]，负责南半个州的扑救、疏散和抗旱供水。2032 年北部大火烧到谷地时，营里的一个连守住了中央渴谷最后一座水库的大坝，就是州警卫队功绩奖章说明里写的那一队。州军务长[[per_xc3kyg]]和旅长[[per_kmj36r]]都当过它的营长，营里的老兵说这是「出将军的营」。营长[[per_mz8f16]]是旅里第二位女营长，她入伍前在巴雷尔斯菲尔德的油田开卡车。"
+      en: "The 2nd Infantry Battalion has its headquarters in [[div_r0qhbd]] of [[div_03k9fc]], with companies spread over [[div_jmxc1m]], [[div_jysn35]] and [[div_aq1ydw]] in the south of the Central Valley and the south-east, and handles firefighting, evacuation and drought water supply in the southern half of the state. When the great northern fire of 2032 reached the valley, one of its companies held the dam of the last reservoir in the Central Thirsty Valley, the unit named in the State Guard Medal of Merit's own citation. The Adjutant General, [[per_xc3kyg]], and the brigade commander, [[per_kmj36r]], both commanded it, and its old hands call it the battalion that makes generals. Its commander, [[per_mz8f16]], the brigade's second woman battalion commander, drove trucks in the Barrelsfield oil fields before she enlisted."

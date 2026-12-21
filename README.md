@@ -168,6 +168,12 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   (land, sea, security), drawn by tier with a switch for each, and named with the unit's echelon mark (XX a division);
   a zone's name opens its force's card. Force names link wherever card text gives them in full, like people's names;
   the explore list shows each state's forces as a tree. The rules for writing them are in `docs/military.md`.
+- **Wars and conflicts** (M268–M269). `world/conflicts.yaml` holds a card for each conflict a state's card lists among
+  its wars (14): the sides (states, forces, commanders; a side may be no state, such as insurgents or a breakaway
+  regime), status and years, the ground fought over, cause, outcome, ceasefire terms, casualties and refugees, and an
+  overview. The build ties each state's war entries to the cards by name and checks both ways. Each card opens with an
+  oil painting (`pipeline/tools/paintings.py`, the same local model as the portraits, one house style), and selecting
+  it lights up its states and its forces' zones on the map. The explore list has a "wars and conflicts" group.
 - **Unit insignia** (M266). Every force has a badge, drawn by rule at build time (`pipeline/atlas/insignia.py`, written
   to `public/insignia/<id>.svg`, not committed): the state's tradition in `world/registry/insignia.yaml` gives the
   outline, colours and its own symbols; the force's level gives the marks (a service's colour band, a division's

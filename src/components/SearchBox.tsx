@@ -597,7 +597,7 @@ export function SearchBox() {
     const STATUS_ORDER = ["active", "ceasefire", "frozen", "ended"];
     parts.conflicts = flat(
       Object.values(data.entities)
-        .filter((e) => e.kind === "conflict" && (!scope || e.conflict?.sides.some((s) => (s.states ?? []).some((id) => inScope(data.entities[id])))))
+        .filter((e) => e.kind === "conflict" && (!scope || e.conflict?.sides.some((s) => (s.states ?? []).some((id) => !!data.entities[id] && inScope(data.entities[id])))))
         .sort(
           (a, b) =>
             STATUS_ORDER.indexOf(a.conflict!.status) - STATUS_ORDER.indexOf(b.conflict!.status) ||

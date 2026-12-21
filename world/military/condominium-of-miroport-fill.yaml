@@ -1,0 +1,107 @@
+# Armed forces (M264): Condominium of Miroport (div_j4b86b), the subunits of its police forces, laid over
+# world/military/condominium-of-miroport.yaml (read that file first: the city is demilitarised and has only the two
+# states' police). Each police force has grouped its stations (分局, named in the officers' careers) into two police
+# areas: the Vanian Police since 2046 (Old Town with Lakeshore, North Slope with East Gate), the Kastrian Police since
+# 2047 (Lake Port with South Shore, New Town). The stations keep their names inside the areas. No zones (police, not
+# regional commands, as in the state file). Cards of the area commanders and their deputies:
+# world/people/cards/condominium-of-miroport-fill.yaml.
+forces:
+  - id: mil_j3rwvg
+    state: div_j4b86b
+    parent: mil_v68ybb
+    type: other
+    names: {zh: "瓦尼亚警察局老城—湖岸警务区", en: "Old Town and Lakeshore Police Area", art-x-vanian: "Policijsko područje Stari grad i Obala"}
+    aliases: {zh: ["米罗港瓦尼亚警察局老城—湖岸警务区", "老城—湖岸警务区"], en: ["Old Town and Lakeshore Police Area of the Vanian Police"]}
+    founded: "2046.01"
+    hq: div_jphmmm
+    strength: 980
+    commander:
+      title: {zh: "区长", en: "Area Commander"}
+      name: {zh: "利利扬娜·戈卢比奇", en: "Lilyana Golubich"}
+    offices:
+      - title: {zh: "副区长", en: "Deputy Area Commander"}
+        name: {zh: "维托·普拉维奇", en: "Vito Plavich"}
+    motto: {zh: "门里是法，门外是我们", en: "Inside the door is the law; outside it, us"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "老城分局和湖岸分局，约一百辆警车和自行车巡逻队，《湖岸》编辑部、老灯塔广场和联合委员会大楼门口的固定岗。"
+      en: "The Old Town and Lakeshore stations, about a hundred patrol cars and a bicycle patrol, and the standing posts at The Lakeshore's newsroom, Old Lighthouse Square and the doors of the Joint Commission building."
+    notes:
+      zh: "老城—湖岸警务区是 2046 年局长[[per_2knxf7]]把瓦尼亚警察局的四个分局并成两个警务区时组成的，管老城分局和湖岸分局，守着城里最挤的几条街：联合委员会大楼、两座法院、两家邮局、双币集市，还有湖边灯塔下的《湖岸》编辑部。编辑部门口的固定岗从 2037 年设到现在，按条约卡斯特里亚的警察不能进瓦尼亚籍房东的楼，守门的一直是这个警务区的人。老城分局和卡斯特里亚的岗亭只隔一条街，两边的巡警在同一家咖啡馆买早饭，各付各的货币。湖节的两岸划船赛从湖岸区出发，赛道岸上的警戒也归它管。"
+      en: "The Old Town and Lakeshore Police Area was formed in 2046, when the Chief, [[per_2knxf7]], merged the Vanian Police's four stations into two police areas. It runs the Old Town and Lakeshore stations and guards the city's most crowded streets: the Joint Commission building, the two courts, the two post offices, the Two-Currency Market, and The Lakeshore's newsroom under the lighthouse. The standing post at the newsroom door has been there since 2037: by treaty Kastrian police may not enter the building of its Vanian landlord, and the guard has always come from these stations. The Old Town station is one street away from the Kastrian police box, and patrol officers of both forces buy breakfast at the same café, each paying in their own currency. The Lake Festival's cross-shore boat race starts from the Lakeshore District, and the area polices the shore along the course."
+
+  - id: mil_gkpdex
+    state: div_j4b86b
+    parent: mil_v68ybb
+    type: other
+    names: {zh: "瓦尼亚警察局北坡—东门警务区", en: "North Slope and East Gate Police Area", art-x-vanian: "Policijsko područje Sjeverna padina i Istočna vrata"}
+    aliases: {zh: ["米罗港瓦尼亚警察局北坡—东门警务区", "北坡—东门警务区"], en: ["North Slope and East Gate Police Area of the Vanian Police"]}
+    founded: "2046.01"
+    hq: div_254rzc
+    strength: 870
+    commander:
+      title: {zh: "区长", en: "Area Commander"}
+      name: {zh: "柳本·科拉克", en: "Lyuben Kolak"}
+    offices:
+      - title: {zh: "副区长", en: "Deputy Area Commander"}
+        name: {zh: "尼科琳娜·韦斯拉里奇", en: "Nikolina Veslarich"}
+    motto: {zh: "书店开得晚，我们也睡得晚", en: "The bookshops close late, and so do we"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "北坡分局和东门分局，约九十辆警车，北岸新村的徒步巡逻队，北门、东门口岸瓦尼亚一侧的查验班，城东物流园的警务室。"
+      en: "The North Slope and East Gate stations, about ninety patrol cars, the foot patrol in the North Shore New Estate, the Vanian checking sections at the North Gate and East Gate crossings and a police post in the East Logistics Park."
+    notes:
+      zh: "北坡—东门警务区管城北和城东的两个分局，辖区里有持瓦尼亚护照居民最多的北坡区，也有从卡斯特里亚逃来的人聚居的北岸新村和城东物流园的几十座仓库。北岸新村 2038 年发生流亡者书店店主遇袭案以后，分局在新村设了昼夜徒步巡逻，至今没有撤。北门和东门两个口岸瓦尼亚一侧的查验班也归它，东门外站着布拉什科国民卫队，瓦尼亚警察在那里只登记、不盖章。物流园的毒品转运案多由它的警务室先接手，再交给局里的刑事侦查科。"
+      en: "The North Slope and East Gate Police Area runs the two stations in the north and east of the city. Its ground holds the North Slope, where more residents carry Vanian passports than anywhere else, the North Shore New Estate where people who fled Kastria have settled, and the dozens of warehouses of the East Logistics Park. After a Kastrian exile who kept a bookshop in the estate was beaten in 2038, the station put a foot patrol in the estate day and night, and it has never been withdrawn. The Vanian checking sections at the North Gate and East Gate crossings belong to the area too; beyond the East Gate stands the Brashko National Guard, and there the Vanian police register and never stamp. Drug shipments through the logistics park usually reach its police post first before going to the force's criminal investigation section."
+
+  - id: mil_qma3b7
+    state: div_j4b86b
+    parent: mil_p5bdah
+    type: other
+    names: {zh: "卡斯特里亚警察局湖港—南岸警务区", en: "Lake Port and South Shore Police Area", art-x-vanian: "Policijsko područje Jezerska luka i Južna obala"}
+    aliases: {zh: ["米罗港卡斯特里亚警察局湖港—南岸警务区", "湖港—南岸警务区"], en: ["Lake Port and South Shore Police Area of the Kastrian Police"]}
+    founded: "2047.03"
+    hq: div_2j0j9b
+    strength: 860
+    commander:
+      title: {zh: "区长", en: "Area Commander"}
+      name: {zh: "西尼沙·姆列基奇", en: "Sinisha Mlekich"}
+    offices:
+      - title: {zh: "副区长", en: "Deputy Area Commander"}
+        name: {zh: "塔玛尔·齐斯卡拉泽", en: "Tamar Tsiskaradze"}
+    motto: {zh: "码头不停，我们不停", en: "The docks never stop, nor do we"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "湖港分局和南岸分局，约八十辆警车，东码头的货车队列管理组，南堤渔港和共管医院的警务室。"
+      en: "The Lake Port and South Shore stations, about eighty patrol cars, the lorry queue team at the East Docks, and police posts at the South Embankment fishing harbour and the Condominium Hospital."
+    notes:
+      zh: "湖港—南岸警务区是 2047 年局长[[per_8t26j5]]仿照瓦尼亚一侧的做法组成的，管湖港分局和南岸分局。湖港分局守着东码头，码头工人一半持瓦尼亚护照、一半持卡斯特里亚护照，工会却只有一个，打架斗殴往往要两家警察一起到场。南岸分局在南堤区，卡斯特里亚警察说的「南岸」就是这里，是卡斯特里亚籍居民最集中的街区之一，湖节和两国国庆日的警戒历来从这里调人。共管医院里两国的病人分开挂号、睡同一间病房，医院的警务室也由这个警务区派人。它是卡斯特里亚警察局里和瓦尼亚警察打交道最多的单位。"
+      en: "The Lake Port and South Shore Police Area was formed in 2047 by the Chief, [[per_8t26j5]], copying the Vanian side, and runs the Lake Port and South Shore stations. The Lake Port station looks after the East Docks, where half the dockers hold Vanian passports and half Kastrian ones but there is only one union, so a fight on the quay often needs both forces on the spot. The South Shore station is in the South Embankment District, the 'South Shore' of Kastrian police usage and one of the districts with most Kastrian residents, and officers for the Lake Festival and the two national days have always been drawn from it. Patients of both states register separately and sleep in the same wards at the Condominium Hospital, and the hospital's police post is manned from this area too. It deals with the Vanian police more than any other unit of the Kastrian force."
+
+  - id: mil_32wmhj
+    state: div_j4b86b
+    parent: mil_p5bdah
+    type: other
+    names: {zh: "卡斯特里亚警察局新城警务区", en: "New Town Police Area", art-x-vanian: "Policijsko područje Novi grad"}
+    aliases: {zh: ["米罗港卡斯特里亚警察局新城警务区", "新城警务区"], en: ["New Town Police Area of the Kastrian Police"]}
+    founded: "2047.03"
+    hq: div_svr6v5
+    strength: 740
+    commander:
+      title: {zh: "区长", en: "Area Commander"}
+      name: {zh: "斯特拉·加塔尔", en: "Stela Gatar"}
+    offices:
+      - title: {zh: "副区长", en: "Deputy Area Commander"}
+        name: {zh: "甘文涛", en: "Gan Wentao"}
+    motto: {zh: "秩序就是和谐", en: "Order is harmony"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "新城分局和它的三个社区警务站，约七十辆警车，户籍室，卡斯特里亚方共同主席官邸的警卫班；街头监控系统的新城一段由它值守。"
+      en: "The New Town station and its three neighbourhood police posts, about seventy patrol cars, the registration office and the guard on the Kastrian Co-Chair's residence; it watches the New Town section of the street camera system."
+    notes:
+      zh: "新城警务区只管一个分局，但新城区是持卡斯特里亚护照的居民最集中的地方，户籍、出生登记和护照更换都在这里办，人口比另一个警务区还多。卡斯特里亚方共同主席的官邸在区里的杨树林中，警卫班由它派出。2046 年从中国买来的街头监控系统在新城装得最密，录像保存多久、谁能调看，是警务区和局里的侨民事务科争了几年的事。区里的华人商户不少，分局的社区警务站有会说汉语的警察坐班。"
+      en: "The New Town Police Area runs a single station, but New Town has more residents with Kastrian passports than anywhere else in the city; registrations, births and passport renewals are all handled here, and it serves more people than the other area. The Kastrian Co-Chair's residence stands in the poplar woods of the district, and the area provides its guard. The street cameras bought from China are thickest in New Town, and how long their recordings are kept and who may view them has been argued between the area and the force's expatriate affairs section for years. Many shopkeepers in the district are Chinese, and the station's neighbourhood posts are staffed by officers who speak Chinese."

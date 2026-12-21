@@ -1,0 +1,635 @@
+# Armed forces (M262/M263): the United States of America (country:US), part 1 of the subunits laid over
+# world/military/united-states-of-america.yaml (read that file first). This part: the three service components of
+# Special Operations Command (US Army Special Operations Command with the 1st Special Forces Command, the 75th Ranger
+# Regiment and the 160th Special Operations Aviation Regiment; Naval Special Warfare Command with Naval Special Warfare
+# Groups 1, 2 and 4; Air Force Special Operations Command with the 1st, 24th and 27th Special Operations Wings), the
+# Air National Guard's three mission forces of 2034 (Combat Air Forces, Mobility Air Forces, Mission Support Forces),
+# each grouping a share of its ninety wings into three forces of its own, and the three standing task forces of Joint
+# Task Force California (Golden Bear, the ground component with the rotating brigade combat team and the only zone;
+# Coastal Shield; Redwood). Real designations throughout; units older than their parent give as founded the year they
+# came under it. Units named in the person cards (the 5th Special Forces Group, the 9th Special Operations Squadron,
+# the 158th Fighter Wing, the 128th Air Refueling Wing, the 153rd Airlift Wing …) keep their names and numbers.
+# Commanders' and deputies' cards: world/people/cards/united-states-of-america-fill-1.yaml.
+forces:
+  - id: mil_7q9cch
+    state: "country:US"
+    parent: mil_t4mctc
+    type: command
+    names: {zh: "美国陆军特种作战司令部", en: "US Army Special Operations Command"}
+    aliases: {zh: ["陆军特种作战司令部"], en: ["USASOC", "Army Special Operations Command"]}
+    founded: "1989.12"
+    hq: "country:US"
+    strength: 33000
+    commander:
+      title: {zh: "美国陆军特种作战司令部司令", en: "Commanding General, US Army Special Operations Command"}
+      name: {zh: "达内尔·惠特克", en: "Darnell Whitaker"}
+    offices:
+      - title: {zh: "美国陆军特种作战司令部副司令", en: "Deputy Commanding General, US Army Special Operations Command"}
+        name: {zh: "卢西娅·塞拉诺", en: "Lucia Serrano"}
+    motto: {zh: "无可匹敌", en: "Sine Pari (Without equal)"}
+    equipment:
+      zh: "第 1 特种部队司令部（七个特种部队群、心理战和民事大队）、第 75 游骑兵团、第 160 特种作战航空团，以及特种作战支援、训练和情报单位；约二百架 MH-60、MH-47 和 MH-6 直升机。"
+      en: "The 1st Special Forces Command (seven Special Forces groups and the psychological operations and civil affairs units), the 75th Ranger Regiment, the 160th Special Operations Aviation Regiment, and special operations sustainment, training and intelligence units; some 200 MH-60, MH-47 and MH-6 helicopters."
+    notes:
+      zh: "美国陆军特种作战司令部在北卡罗来纳州的布拉格堡，是特种作战司令部最大的军种组成部分，兵力几乎占全司令部的一半。它负责陆军特种部队的招募、选拔、训练和装备，作战时把部队交给各战区的特种作战司令部指挥。现任特种作战司令部司令[[per_w1aqx7]]和联合特种作战司令部司令[[per_pqn5j1]]都当过它的司令，现任司令[[per_2j1c29]]是他们两人之后的第三位绿色贝雷帽出身的司令。司令部大楼前立着一块从[[div_t5zph6]]带回来的石头，上面没有字。"
+      en: "US Army Special Operations Command, at Fort Bragg in North Carolina, is the largest service component of Special Operations Command, with nearly half its strength. It recruits, selects, trains and equips the Army's special operations forces and hands them to the theatre special operations commands for operations. The present commanders of Special Operations Command, [[per_w1aqx7]], and of Joint Special Operations Command, [[per_pqn5j1]], both once commanded it, and its present commanding general, [[per_2j1c29]], is the third Green Beret in a row to hold the post. In front of its headquarters stands a stone brought back from [[div_t5zph6]], with nothing written on it."
+
+  - id: mil_4cvw7y
+    state: "country:US"
+    parent: mil_7q9cch
+    type: command
+    names: {zh: "美国陆军第 1 特种部队司令部", en: "1st Special Forces Command (Airborne)"}
+    aliases: {zh: ["第 1 特种部队司令部"], en: ["1st Special Forces Command"]}
+    founded: "2014.09"
+    hq: "country:US"
+    strength: 17500
+    commander:
+      title: {zh: "第 1 特种部队司令部司令", en: "Commanding General, 1st Special Forces Command (Airborne)"}
+      name: {zh: "特拉维斯·布恩", en: "Travis Boone"}
+    offices:
+      - title: {zh: "第 1 特种部队司令部副司令", en: "Deputy Commanding General, 1st Special Forces Command (Airborne)"}
+        name: {zh: "丹尼尔·金", en: "Daniel Kim"}
+    motto: {zh: "解放受压迫者", en: "De Oppresso Liber (To free the oppressed)"}
+    equipment:
+      zh: "第 1、第 3、第 5、第 7、第 10 特种部队群和国民警卫队的第 19、第 20 特种部队群，第 4、第 8 心理战大队，第 95 民事旅和一个特种作战保障旅；作战分队配备卫星通信、小型侦察无人机和全地形车。"
+      en: "The 1st, 3rd, 5th, 7th and 10th Special Forces Groups and the National Guard's 19th and 20th, the 4th and 8th Psychological Operations Groups, the 95th Civil Affairs Brigade and a special operations sustainment brigade; its detachments carry satellite radios, small reconnaissance drones and all-terrain vehicles."
+    notes:
+      zh: "第 1 特种部队司令部管辖全部绿色贝雷帽，七个特种部队群各对一个地区，学当地语言，常年派小分队去友好国家训练军队。第 5 特种部队群对着中东和东非，外界相信出现在[[div_t5zph6]]前线的美国顾问大多出自这个群；现任特种作战司令部司令[[per_w1aqx7]]当过它的群长，也在 2037–2040 年当过本司令部的司令。第 1 特种部队群对着太平洋，近年在拉诺瓦周边的岛国开展的「应邀训练合作」越来越多。司令[[per_7skpk9]]要求每个作战分队至少两个人能用当地语言讨价还价，说「会买菜的人才听得懂别人在想什么」。"
+      en: "The 1st Special Forces Command holds all the Green Berets; each of its seven Special Forces groups faces a region, learns its languages and keeps small teams abroad training the forces of friendly states. The 5th Special Forces Group faces the Middle East and East Africa, and most of the American advisers seen at the front in [[div_t5zph6]] are believed to come from it; the present commander of Special Operations Command, [[per_w1aqx7]], once commanded the group, and commanded this command in 2037–2040. The 1st Special Forces Group faces the Pacific and has lately run more and more 'training co-operation at the host's invitation' in the island states around Ranova. Its commanding general, [[per_7skpk9]], insists that at least two men in every detachment can haggle in the local language: 'only someone who can buy groceries understands what people are thinking.'"
+
+  - id: mil_gnapst
+    state: "country:US"
+    parent: mil_7q9cch
+    type: regiment
+    names: {zh: "美国陆军第 75 游骑兵团", en: "75th Ranger Regiment"}
+    aliases: {zh: ["第 75 游骑兵团"], en: ["75th Rangers"]}
+    founded: "1989.12"
+    hq: "country:US"
+    strength: 3600
+    commander:
+      title: {zh: "第 75 游骑兵团团长", en: "Commander, 75th Ranger Regiment"}
+      name: {zh: "康纳·菲茨杰拉德", en: "Connor Fitzgerald"}
+    offices:
+      - title: {zh: "第 75 游骑兵团副团长", en: "Deputy Commander, 75th Ranger Regiment"}
+        name: {zh: "马特奥·鲁伊斯", en: "Mateo Ruiz"}
+    motto: {zh: "自愿而来；游骑兵打头阵", en: "Sua Sponte (Of their own accord); Rangers lead the way"}
+    equipment:
+      zh: "三个游骑兵营、一个特种部队营（侦察、情报和远程火力）和一个军事情报营；轻型突击车、迫击炮、「标枪」导弹和单兵巡飞弹，全团可在十八小时内伞降或机降到任何地方。"
+      en: "Three Ranger battalions, a special troops battalion (reconnaissance, intelligence and long-range fires) and a military intelligence battalion; light strike vehicles, mortars, Javelin missiles and man-portable loitering munitions, and the whole regiment can drop or air-land anywhere within eighteen hours."
+    notes:
+      zh: "第 75 游骑兵团是陆军的轻步兵突击团，团部在佐治亚州本宁堡，三个营分驻佐治亚和华盛顿州。团的历史从 1942 年的游骑兵营算起，1986 年按现编制组建，1989 年陆军特种作战司令部成立时划归其下。游骑兵专打机场夺控和突袭，许多特种部队军官都是从这里起步的：现任特种作战司令部司令[[per_w1aqx7]]和联合特种作战司令部司令[[per_pqn5j1]]都在第 1 营当过排长，后者 2035–2037 年当过团长。团里的规矩是每个游骑兵都要能背诵《游骑兵信条》，团长[[per_2tdg7h]]每次新兵毕业都亲自抽查。"
+      en: "The 75th Ranger Regiment is the Army's light infantry assault regiment, with its headquarters at Fort Benning in Georgia and its three battalions in Georgia and Washington State. It traces its history to the Ranger battalions of 1942, took its present form in 1986 and came under US Army Special Operations Command when that was formed in 1989. Rangers specialise in seizing airfields and raids, and many special operations officers began here: the present commanders of Special Operations Command, [[per_w1aqx7]], and of Joint Special Operations Command, [[per_pqn5j1]], were both platoon leaders in its 1st Battalion, and the latter commanded the regiment in 2035–2037. Every Ranger must be able to recite the Ranger Creed, and the commander, [[per_2tdg7h]], tests the graduates himself at every class."
+
+  - id: mil_d3zswp
+    state: "country:US"
+    parent: mil_7q9cch
+    type: regiment
+    names: {zh: "美国陆军第 160 特种作战航空团", en: "160th Special Operations Aviation Regiment (Airborne)"}
+    aliases: {zh: ["第 160 特种作战航空团", "暗夜潜行者"], en: ["160th SOAR", "Night Stalkers"]}
+    founded: "1990.06"
+    hq: "country:US"
+    strength: 3300
+    commander:
+      title: {zh: "第 160 特种作战航空团团长", en: "Commander, 160th Special Operations Aviation Regiment (Airborne)"}
+      name: {zh: "肯德拉·霍利斯", en: "Kendra Hollis"}
+    offices:
+      - title: {zh: "第 160 特种作战航空团副团长", en: "Deputy Commander, 160th Special Operations Aviation Regiment (Airborne)"}
+        name: {zh: "凯莱布·耶洛霍斯", en: "Caleb Yellowhorse"}
+    motto: {zh: "暗夜潜行者永不放弃", en: "Night Stalkers don't quit"}
+    equipment:
+      zh: "四个航空营：MH-47G 重型运输直升机、MH-60M 突击直升机、AH-6 和 MH-6 小鸟直升机，另有一个无人机连（MQ-1C 和可由直升机投放的小型无人机）；全团约一百二十架飞机。"
+      en: "Four aviation battalions with MH-47G heavy-lift helicopters, MH-60M assault helicopters and AH-6 and MH-6 Little Birds, and a drone company (MQ-1Cs and small drones launched from helicopters); some 120 aircraft in all."
+    notes:
+      zh: "第 160 特种作战航空团在肯塔基州坎贝尔堡，专门在夜里低空把特种部队送进去、接出来，绰号「暗夜潜行者」。它的飞行员平均要飞十年普通直升机才能通过选拔，团里的标准是在预定时间正负三十秒内到达目标。团里第一位女团长[[per_c09cee]]是开 MH-47 的，她把团的夜间训练移到了阴天和雨夜，理由是「真打起来时从来没有晴天」。团部走廊的墙上挂着每一位殉职机组成员的照片，新来的飞行员第一天先在那里站一刻钟。"
+      en: "The 160th Special Operations Aviation Regiment, at Fort Campbell in Kentucky, flies special operations forces in and out at night and low; it is called the Night Stalkers. Its pilots fly ordinary helicopters for ten years on average before they pass selection, and the regiment's standard is to arrive on target within thirty seconds either side of the planned time. Its first woman commander, [[per_c09cee]], an MH-47 pilot, has moved night training to overcast and rainy nights, on the grounds that 'it is never clear when it is for real'. The corridor of regimental headquarters carries a photograph of every crew member lost in service, and new pilots spend a quarter of an hour there on their first day."
+
+  - id: mil_rh4h2z
+    state: "country:US"
+    parent: mil_t4mctc
+    type: command
+    names: {zh: "美国海军特种作战司令部", en: "Naval Special Warfare Command"}
+    aliases: {zh: ["海军特种作战司令部"], en: ["NAVSPECWARCOM", "US Naval Special Warfare Command"]}
+    founded: "1987.04"
+    hq: "country:US"
+    strength: 10500
+    commander:
+      title: {zh: "海军特种作战司令部司令", en: "Commander, Naval Special Warfare Command"}
+      name: {zh: "欧文·卡斯泰拉诺", en: "Owen Castellano"}
+    offices:
+      - title: {zh: "海军特种作战司令部力量总军士长", en: "Force Master Chief, Naval Special Warfare Command"}
+        name: {zh: "托马西·法莱奥洛", en: "Tomasi Faleolo"}
+    motto: {zh: "唯一轻松的日子是昨天", en: "The only easy day was yesterday"}
+    equipment:
+      zh: "第 1、第 2 海军特种作战大队的八个海豹突击队，第 4 海军特种作战大队的特种作战艇队，海豹运载器队，以及训练中心和后勤保障大队；约八十艘特种作战艇和十几艘干式、湿式潜水运载器。"
+      en: "The eight SEAL teams of Naval Special Warfare Groups 1 and 2, the special boat teams of Group 4, the SEAL delivery vehicle teams, the training centre and the logistics support groups; some 80 special operations craft and a dozen dry and wet swimmer delivery vehicles."
+    notes:
+      zh: "海军特种作战司令部在加利福尼亚州科罗纳多的海军两栖基地，与特种作战司令部同一年成立，统管海豹突击队和特种作战艇部队。基础水下爆破训练的淘汰率至今在七成以上，「地狱周」五天五夜里只能睡几个小时。现任特种作战司令部副司令[[per_ka22xp]]在 2043–2046 年当过司令，此后由[[per_bhxfn7]]接任。近年它的重点从陆上的突袭回到了海上：给潜艇布放的水下运载器、在岛屿之间穿行的快艇和登船行动，训练海域一路扩展到太平洋的岛链。"
+      en: "Naval Special Warfare Command, at Naval Amphibious Base Coronado in California, was formed in the same year as Special Operations Command and holds the SEAL teams and the special boat units. More than seven in ten candidates still fail Basic Underwater Demolition/SEAL training, and in Hell Week they sleep only a few hours in five days and nights. The present Vice Commander of Special Operations Command, [[per_ka22xp]], commanded it in 2043–2046, and [[per_bhxfn7]] succeeded him. In recent years its emphasis has moved back from raids ashore to the sea: swimmer delivery vehicles launched from submarines, fast boats running between islands, and boarding, with its training waters stretching out to the island chains of the Pacific."
+
+  - id: mil_3r5qkr
+    state: "country:US"
+    parent: mil_rh4h2z
+    type: special
+    names: {zh: "第 1 海军特种作战大队", en: "Naval Special Warfare Group 1"}
+    aliases: {zh: ["海军特种作战第 1 大队"], en: ["NSWG-1"]}
+    founded: "1987.04"
+    hq: "country:US"
+    strength: 3400
+    commander:
+      title: {zh: "第 1 海军特种作战大队大队长", en: "Commodore, Naval Special Warfare Group 1"}
+      name: {zh: "伊桑·布兰特", en: "Ethan Brandt"}
+    offices:
+      - title: {zh: "第 1 海军特种作战大队副大队长", en: "Deputy Commodore, Naval Special Warfare Group 1"}
+        name: {zh: "埃琳·洛克伍德", en: "Erin Lockwood"}
+    motto: {zh: "唯一轻松的日子是昨天", en: "The only easy day was yesterday"}
+    equipment:
+      zh: "第 1、第 3、第 5、第 7 海豹突击队，一个后勤保障单位和一个训练分队；作战艇、潜水装具、小型无人机和海上登船器材。"
+      en: "SEAL Teams 1, 3, 5 and 7, a logistics support unit and a training detachment; combat craft, diving equipment, small drones and maritime boarding gear."
+    notes:
+      zh: "第 1 海军特种作战大队驻科罗纳多，是西海岸的海豹突击队大队，四个海豹突击队轮流部署到太平洋和印度洋。现任特种作战司令部副司令[[per_ka22xp]]在第 7 海豹突击队当过排长和队长，2034–2036 年当过本大队的大队长。大队的队员常年在东南亚的岛屿和海峡里训练伙伴国的海军特种部队，也常出现在[[div_x2z14w]]外海的联合演习里。大队长[[per_sqmpra]]把每支部署前的海豹突击队都拉到冬天的阿拉斯加海湾里泡一个星期。"
+      en: "Naval Special Warfare Group 1, at Coronado, is the West Coast SEAL group; its four SEAL teams deploy in turn to the Pacific and Indian Oceans. The present Vice Commander of Special Operations Command, [[per_ka22xp]], was a platoon commander and then commanding officer of SEAL Team 7, and commanded this group in 2034–2036. Its men spend much of the year training the naval special forces of partner states among the islands and straits of South-East Asia, and are often seen in the joint exercises off [[div_x2z14w]]. The commodore, [[per_sqmpra]], sends every SEAL team for a week in the winter waters of the Gulf of Alaska before it deploys."
+
+  - id: mil_r1v3p6
+    state: "country:US"
+    parent: mil_rh4h2z
+    type: special
+    names: {zh: "第 2 海军特种作战大队", en: "Naval Special Warfare Group 2"}
+    aliases: {zh: ["海军特种作战第 2 大队"], en: ["NSWG-2"]}
+    founded: "1987.04"
+    hq: "country:US"
+    strength: 3300
+    commander:
+      title: {zh: "第 2 海军特种作战大队大队长", en: "Commodore, Naval Special Warfare Group 2"}
+      name: {zh: "安德烈·图森", en: "Andre Toussaint"}
+    offices:
+      - title: {zh: "第 2 海军特种作战大队副大队长", en: "Deputy Commodore, Naval Special Warfare Group 2"}
+        name: {zh: "凯尔·布伦南", en: "Kyle Brennan"}
+    motto: {zh: "唯一轻松的日子是昨天", en: "The only easy day was yesterday"}
+    equipment:
+      zh: "第 2、第 4、第 8、第 10 海豹突击队，一个后勤保障单位和一个寒区训练分队；作战艇、潜水装具、雪地机动车和极地装具。"
+      en: "SEAL Teams 2, 4, 8 and 10, a logistics support unit and a cold-weather training detachment; combat craft, diving equipment, snowmobiles and Arctic kit."
+    notes:
+      zh: "第 2 海军特种作战大队驻弗吉尼亚州小溪–斯托里堡联合远征基地，是东海岸的海豹突击队大队，负责欧洲、非洲和北极方向。第 2 海豹突击队一直是海军的寒区专家，每年冬天在挪威和格陵兰的峡湾里训练。大队长[[per_5csspd]]是迈阿密的海地裔，他在第 4 海豹突击队当队长时带队在几内亚湾登上过一艘被劫持的油轮，那次行动至今仍是保密的。大队的老兵说，东海岸的海水比西海岸冷，脾气也比西海岸坏。"
+      en: "Naval Special Warfare Group 2, at Joint Expeditionary Base Little Creek–Fort Story in Virginia, is the East Coast SEAL group, facing Europe, Africa and the Arctic. SEAL Team 2 has long been the Navy's cold-weather specialist and trains every winter in the fjords of Norway and Greenland. The commodore, [[per_5csspd]], a Haitian American from Miami, led SEAL Team 4 onto a hijacked tanker in the Gulf of Guinea as its commanding officer, an operation still classified. The group's old hands say the East Coast water is colder than the West Coast's, and its temper worse."
+
+  - id: mil_h7g907
+    state: "country:US"
+    parent: mil_rh4h2z
+    type: special
+    names: {zh: "第 4 海军特种作战大队", en: "Naval Special Warfare Group 4"}
+    aliases: {zh: ["海军特种作战第 4 大队"], en: ["NSWG-4"]}
+    founded: "2002.10"
+    hq: "country:US"
+    strength: 1700
+    commander:
+      title: {zh: "第 4 海军特种作战大队大队长", en: "Commodore, Naval Special Warfare Group 4"}
+      name: {zh: "路易斯·奥乔亚", en: "Luis Ochoa"}
+    offices:
+      - title: {zh: "第 4 海军特种作战大队副大队长", en: "Deputy Commodore, Naval Special Warfare Group 4"}
+        name: {zh: "森本健二", en: "Kenji Morimoto"}
+    motto: {zh: "在水上，在任何地方", en: "On the water, anywhere"}
+    equipment:
+      zh: "第 12、第 20、第 22 特种作战艇队和一个海军小艇训练分队；特种作战快艇、硬壳充气艇、内河巡逻艇和一批无人水面艇。"
+      en: "Special Boat Teams 12, 20 and 22 and a naval small craft instruction detachment; combatant craft, rigid-hull inflatable boats, riverine patrol boats and a fleet of unmanned surface vessels."
+    notes:
+      zh: "第 4 海军特种作战大队统管特种作战艇部队，队员不是海豹，而是特种作战艇操作员，他们开快艇把海豹送上岸、再接回来，也在内河和三角洲里巡逻。三个艇队分驻科罗纳多、小溪堡和密西西比州的斯坦尼斯航天中心，最后这处是在河道里练内河作战的地方。近年大队成了海军无人水面艇的试验场，大队长[[per_z3kdsz]]是第一位当上大队长的艇员出身军官，他说「下一场海上特种作战，一半的艇上没有人」。"
+      en: "Naval Special Warfare Group 4 holds the special boat units. Its men are not SEALs but special warfare combatant-craft crewmen, who drive the fast boats that put SEALs ashore and take them off again, and patrol rivers and deltas. Its three boat teams are at Coronado, Little Creek and the Stennis Space Center in Mississippi, where they train for riverine warfare in the bayous. Lately the group has become the Navy's proving ground for unmanned surface vessels; its commodore, [[per_z3kdsz]], the first boat-crew officer to command it, says that 'in the next special operation at sea, half the boats will have nobody aboard'."
+
+  - id: mil_6bnj2f
+    state: "country:US"
+    parent: mil_t4mctc
+    type: air_command
+    names: {zh: "美国空军特种作战司令部", en: "Air Force Special Operations Command"}
+    aliases: {zh: ["空军特种作战司令部"], en: ["AFSOC"]}
+    founded: "1990.05"
+    hq: "country:US"
+    strength: 18500
+    commander:
+      title: {zh: "空军特种作战司令部司令", en: "Commander, Air Force Special Operations Command"}
+      name: {zh: "桑德拉·惠特洛克", en: "Sandra Whitlock"}
+    offices:
+      - title: {zh: "空军特种作战司令部副司令", en: "Deputy Commander, Air Force Special Operations Command"}
+        name: {zh: "拉斐尔·基尼奥内斯", en: "Rafael Quiñones"}
+    motto: {zh: "任何时间，任何地点", en: "Any time, any place"}
+    equipment:
+      zh: "第 1、第 24、第 27 特种作战联队和驻海外的第 352、第 353 特种作战联队；AC-130J 炮艇机、MC-130J 特种作战运输机、CV-22B 倾转旋翼机、MQ-9 无人机和特种战术地面部队，约二百五十架飞机。"
+      en: "The 1st, 24th and 27th Special Operations Wings and the 352nd and 353rd overseas; AC-130J gunships, MC-130J special operations transports, CV-22B tiltrotors, MQ-9 drones and special tactics ground forces, some 250 aircraft."
+    notes:
+      zh: "空军特种作战司令部在佛罗里达州赫尔伯特机场，负责特种作战的空中运输、火力支援、空中加油和特种战术地面部队。现任空军副参谋长[[per_3ja0ck]]在 2040–2044 年当过司令，特种作战司令部高级士官顾问[[per_jgtfyv]]当过它的主军士长。现任司令[[per_tss909]]是开 AC-130 炮艇机出身的，她推动司令部买了一批可以从运输机尾舱投放的巡飞弹，让一架 MC-130 也能当半架炮艇机用。司令部近年的头号任务是在太平洋的小岛和公路上起降：没有机场，就造一个。"
+      en: "Air Force Special Operations Command, at Hurlburt Field in Florida, provides airlift, fire support, air refuelling and special tactics ground forces for special operations. The present Vice Chief of Staff of the Air Force, [[per_3ja0ck]], commanded it in 2040–2044, and the Command Senior Enlisted Leader of Special Operations Command, [[per_jgtfyv]], was once its command chief. Its present commander, [[per_tss909]], came up flying AC-130 gunships, and has had the command buy loitering munitions that can be dropped from a transport's ramp, so that an MC-130 can do half a gunship's work. Its first task of late is getting aircraft on and off the small islands and highways of the Pacific: where there is no airfield, it makes one."
+
+  - id: mil_hgwc60
+    state: "country:US"
+    parent: mil_6bnj2f
+    type: special
+    names: {zh: "美国空军第 1 特种作战联队", en: "1st Special Operations Wing"}
+    aliases: {zh: ["第 1 特种作战联队"], en: ["1st SOW"]}
+    founded: "1990.05"
+    hq: "country:US"
+    strength: 5600
+    commander:
+      title: {zh: "第 1 特种作战联队联队长", en: "Commander, 1st Special Operations Wing"}
+      name: {zh: "布赖斯·哈蒙德", en: "Bryce Hammond"}
+    offices:
+      - title: {zh: "第 1 特种作战联队副联队长", en: "Vice Commander, 1st Special Operations Wing"}
+        name: {zh: "塔莎·格林", en: "Tasha Greene"}
+    motto: {zh: "任何时间，任何地点", en: "Any time, any place"}
+    equipment:
+      zh: "AC-130J「幽灵骑士」炮艇机中队、MC-130J 中队、CV-22B 中队和一个 MQ-9 中队，约七十架飞机。"
+      en: "Squadrons of AC-130J Ghostrider gunships, MC-130Js and CV-22Bs, and an MQ-9 squadron; some 70 aircraft."
+    notes:
+      zh: "第 1 特种作战联队驻赫尔伯特机场，是空军特种作战司令部的主力联队，联队的历史可以追溯到 1944 年在缅甸用滑翔机运送突击队的第 1 空中突击大队。它的 AC-130J 炮艇机在夜里绕目标盘旋，能把一发炮弹打进一扇窗户。现任特种作战司令部高级士官顾问[[per_jgtfyv]]在 2033–2037 年当过联队主军士长。联队长[[per_dk072q]]是炮艇机的火控官转飞行员，他让每个新来的机组先去墨西哥湾边的靶场看一夜别人怎么打，再自己上去。"
+      en: "The 1st Special Operations Wing, at Hurlburt Field, is the main wing of Air Force Special Operations Command, tracing its history to the 1st Air Commando Group, which flew raiders into Burma by glider in 1944. Its AC-130J gunships circle a target at night and can put a round through a window. The present Command Senior Enlisted Leader of Special Operations Command, [[per_jgtfyv]], was its command chief in 2033–2037. Its commander, [[per_dk072q]], a gunship fire-control officer turned pilot, makes every new crew spend a night at the Gulf Coast ranges watching others shoot before they fly themselves."
+
+  - id: mil_a44vt9
+    state: "country:US"
+    parent: mil_6bnj2f
+    type: special
+    names: {zh: "美国空军第 24 特种作战联队", en: "24th Special Operations Wing"}
+    aliases: {zh: ["第 24 特种作战联队"], en: ["24th SOW"]}
+    founded: "2012.06"
+    hq: "country:US"
+    strength: 4300
+    commander:
+      title: {zh: "第 24 特种作战联队联队长", en: "Commander, 24th Special Operations Wing"}
+      name: {zh: "以赛亚·弗里曼", en: "Isaiah Freeman"}
+    offices:
+      - title: {zh: "第 24 特种作战联队副联队长", en: "Vice Commander, 24th Special Operations Wing"}
+        name: {zh: "诺亚·埃林森", en: "Noah Ellingson"}
+    motto: {zh: "第一个到——为了让他人生还", en: "First there... That others may live"}
+    equipment:
+      zh: "第 720、第 724 特种战术大队：作战控制员、伞降救援员、特种侦察员和战术空中控制员的特种战术中队；卫星通信、激光指示器、全地形车、自由落体和潜水装具。"
+      en: "The 720th and 724th Special Tactics Groups: special tactics squadrons of combat controllers, pararescuemen, special reconnaissance airmen and tactical air control party airmen; satellite radios, laser designators, all-terrain vehicles, free-fall and diving gear."
+    notes:
+      zh: "第 24 特种作战联队也驻赫尔伯特机场，是空军唯一的特种战术地面联队，队员跟着海豹、绿色贝雷帽和游骑兵一起跳伞、潜水，在敌后给飞机指示目标、开辟简易跑道、救治伤员。现任特种作战司令部高级士官顾问[[per_jgtfyv]]就是从它的第 24 特种战术中队起步的，2029–2033 年当过联队主军士长。它的选拔淘汰率比海豹还高，训练管道长达两年。联队长[[per_8ka9sr]]是作战控制员出身，联队的人说他在无线电里的声音比在会议室里好听得多。"
+      en: "The 24th Special Operations Wing, also at Hurlburt Field, is the Air Force's only special tactics ground wing: its airmen jump and dive with SEALs, Green Berets and Rangers to direct aircraft onto targets behind the lines, open makeshift runways and treat the wounded. The present Command Senior Enlisted Leader of Special Operations Command, [[per_jgtfyv]], began in its 24th Special Tactics Squadron and was its command chief in 2029–2033. Its selection fails more candidates than the SEALs', and its training pipeline runs two years. Its commander, [[per_8ka9sr]], is a combat controller, and his airmen say he sounds much better over the radio than in a meeting room."
+
+  - id: mil_e2c3a6
+    state: "country:US"
+    parent: mil_6bnj2f
+    type: special
+    names: {zh: "美国空军第 27 特种作战联队", en: "27th Special Operations Wing"}
+    aliases: {zh: ["第 27 特种作战联队"], en: ["27th SOW"]}
+    founded: "2007.10"
+    hq: "country:US"
+    strength: 5100
+    commander:
+      title: {zh: "第 27 特种作战联队联队长", en: "Commander, 27th Special Operations Wing"}
+      name: {zh: "玛丽安娜·卡斯蒂略", en: "Mariana Castillo"}
+    offices:
+      - title: {zh: "第 27 特种作战联队副联队长", en: "Vice Commander, 27th Special Operations Wing"}
+        name: {zh: "特伦特·奥尔布赖特", en: "Trent Albright"}
+    motto: {zh: "随时出击", en: "Ready to strike"}
+    equipment:
+      zh: "MC-130J 中队（第 9 特种作战中队等）、AC-130J 中队、CV-22B 中队、MQ-9 中队和一个无人运输机试验中队，约七十架飞机。"
+      en: "MC-130J squadrons (the 9th Special Operations Squadron among them), an AC-130J squadron, a CV-22B squadron, MQ-9 squadrons and an experimental drone transport squadron; some 70 aircraft."
+    notes:
+      zh: "第 27 特种作战联队驻新墨西哥州的坎农空军基地，四周是高原上的牧场，夜间低空飞行的空域比佛罗里达宽得多。现任空军副参谋长[[per_3ja0ck]]在联队的第 9 特种作战中队飞了十年 MC-130J，当过中队长。近年联队在试验无人运输机，按空军副参谋长的主张往太平洋的小岛上送油和弹药。联队长[[per_hwf5nv]]是第一位当上联队长的女性 MC-130 飞行员，她当年在第 9 特种作战中队的第一任中队长就是[[per_3ja0ck]]。"
+      en: "The 27th Special Operations Wing is at Cannon Air Force Base in New Mexico, among ranches on the high plains, with far more room for low flying at night than Florida has. The present Vice Chief of Staff of the Air Force, [[per_3ja0ck]], flew MC-130Js for ten years in its 9th Special Operations Squadron and commanded the squadron. Lately the wing has been testing drone transports to carry fuel and munitions to small Pacific islands, as the Vice Chief wants. Its commander, [[per_hwf5nv]], is the first woman MC-130 pilot to command it; her first squadron commander in the 9th Special Operations Squadron was [[per_3ja0ck]]."
+
+  - id: mil_k9zs6k
+    state: "country:US"
+    parent: mil_n0f433
+    type: air_command
+    names: {zh: "空军国民警卫队作战空军部队", en: "Air National Guard Combat Air Forces"}
+    aliases: {zh: ["空军国民警卫队作战部队"], en: ["ANG Combat Air Forces"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 38000
+    commander:
+      title: {zh: "空军国民警卫队作战空军部队司令", en: "Commander, Air National Guard Combat Air Forces"}
+      name: {zh: "格温·哈伦", en: "Gwen Harlan"}
+    offices:
+      - title: {zh: "空军国民警卫队作战空军部队副司令", en: "Vice Commander, Air National Guard Combat Air Forces"}
+        name: {zh: "埃克托尔·贝纳维德斯", en: "Hector Benavides"}
+    motto: {zh: "公民飞行员", en: "Citizen airmen"}
+    equipment:
+      zh: "约三十个战斗机、攻击和侦察联队：F-35A 和 F-16 战斗机约五百架，MQ-9 和无人僚机约一百五十架，以及各联队的防空警戒值班设施。"
+      en: "About thirty fighter, attack and reconnaissance wings: some 500 F-35A and F-16 fighters, some 150 MQ-9s and drone wingmen, and the alert facilities of the wings that stand air-defence alert."
+    notes:
+      zh: "2034 年，空军国民警卫队把九十个联队按任务编成三个部队，统管训练、换装和战备，联队平时仍归各州州长。作战空军部队管战斗机、攻击和侦察联队，一旦联邦化就交给空中作战司令部和北美空天防御司令部指挥。司令[[per_9y1rqy]]是蒙大拿的战斗机飞行员，她和空军国民警卫队主任[[per_5e9x70]]一样主张每个战斗机联队也要有本州的救援任务，因此各联队的 F-35 飞行员都要轮流去学直升机吊运。部队的参谋部设在安德鲁斯联合基地的空军国民警卫队战备中心，一半参谋是兼职的警卫队员，每月只来一个周末。"
+      en: "In 2034 the Air National Guard grouped its ninety wings by mission into three forces that oversee training, re-equipment and readiness; in peacetime the wings still answer to their governors. The Combat Air Forces hold the fighter, attack and reconnaissance wings, which go to Air Combat Command and North American Aerospace Defense Command when federalised. Its commander, [[per_9y1rqy]], a fighter pilot from Montana, agrees with the Director of the Air National Guard, [[per_5e9x70]], that every fighter wing should have a rescue mission in its own state too, so the F-35 pilots of every wing take turns learning helicopter hoist work. Its staff sits in the Air National Guard Readiness Center at Joint Base Andrews, and half of them are part-time Guardsmen who come in one weekend a month."
+
+  - id: mil_vv4bc7
+    state: "country:US"
+    parent: mil_k9zs6k
+    type: other
+    names: {zh: "空军国民警卫队防空警戒部队", en: "Air National Guard Alert Force"}
+    aliases: {zh: ["空军国民警卫队防空警戒联队"], en: ["ANG Alert Force"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 11500
+    commander:
+      title: {zh: "空军国民警卫队防空警戒部队司令", en: "Commander, Air National Guard Alert Force"}
+      name: {zh: "塞思·拉沃伊", en: "Seth Lavoie"}
+    offices:
+      - title: {zh: "空军国民警卫队防空警戒部队副司令", en: "Vice Commander, Air National Guard Alert Force"}
+        name: {zh: "安德烈娅·武科维奇", en: "Andrea Vukovich"}
+    motto: {zh: "五分钟升空", en: "Airborne in five minutes"}
+    equipment:
+      zh: "担负本土防空警戒的十四个战斗机联队（佛蒙特第 158、佛罗里达第 125、新泽西第 177、俄勒冈第 142 战斗机联队等），F-35A 和 F-16 约二百架，每个警戒基地常年有两架挂弹的飞机待命。"
+      en: "The fourteen fighter wings that stand homeland air-defence alert (Vermont's 158th, Florida's 125th, New Jersey's 177th and Oregon's 142nd Fighter Wings among them), some 200 F-35As and F-16s, with two armed aircraft on standing alert at every alert base."
+    notes:
+      zh: "防空警戒部队统管全国十四个防空警戒基地，飞行员和机务轮流住在跑道头的警戒屋里，接到命令五分钟内起飞，拦截闯进禁飞区的小飞机、失联的客机和来路不明的无人机。2045–2048 年，第 1 航空队司令[[per_w98qzz]]把警戒基地从十八个压到了十四个，被撤掉警戒任务的联队改飞救援和灭火。司令[[per_8b8q91]]出身佛蒙特第 158 战斗机联队，当年在联队长[[per_5e9x70]]手下当作战大队长。部队的飞行员一年里起飞拦截的次数大多是几十次，几乎都是迷路的私人飞机。"
+      en: "The Alert Force runs the country's fourteen air-defence alert bases, where pilots and maintainers take turns living in the alert barns at the end of the runway, airborne within five minutes of an order to intercept light aircraft straying into restricted airspace, airliners that have lost contact and unidentified drones. In 2045–2048 the commander of First Air Force, [[per_w98qzz]], cut the alert bases from eighteen to fourteen, and the wings that lost the mission moved to rescue and firefighting. Its commander, [[per_8b8q91]], comes from Vermont's 158th Fighter Wing, where he commanded the operations group under the wing commander [[per_5e9x70]]. Its pilots scramble a few dozen times a year, almost always to lost private aircraft."
+
+  - id: mil_wn16hk
+    state: "country:US"
+    parent: mil_k9zs6k
+    type: other
+    names: {zh: "空军国民警卫队远征战斗机部队", en: "Air National Guard Expeditionary Fighter Force"}
+    aliases: {zh: ["空军国民警卫队远征战斗机联队"], en: ["ANG Expeditionary Fighter Force"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 10500
+    commander:
+      title: {zh: "空军国民警卫队远征战斗机部队司令", en: "Commander, Air National Guard Expeditionary Fighter Force"}
+      name: {zh: "德肖恩·普鲁伊特", en: "DeShawn Pruitt"}
+    offices:
+      - title: {zh: "空军国民警卫队远征战斗机部队副司令", en: "Vice Commander, Air National Guard Expeditionary Fighter Force"}
+        name: {zh: "凯特琳·莫斯", en: "Kaitlyn Moss"}
+    motto: {zh: "周末是警卫队员，战时是战斗机飞行员", en: "Guardsmen on weekends, fighter pilots in war"}
+    equipment:
+      zh: "十个可以整建制部署海外的战斗机联队（马里兰第 175 联队、南卡罗来纳第 169 战斗机联队、威斯康星第 115 战斗机联队等），F-35A 和 F-16 约二百二十架，另有一批随中队部署的无人僚机。"
+      en: "Ten fighter wings that can deploy abroad as whole units (Maryland's 175th Wing, South Carolina's 169th Fighter Wing and Wisconsin's 115th Fighter Wing among them), some 220 F-35As and F-16s, and drone wingmen that deploy with the squadrons."
+    notes:
+      zh: "远征战斗机部队管那些随时准备整个中队开赴海外的战斗机联队，按五年一轮的周期排队，轮到的那一年要在海外待四到六个月。空军国民警卫队副主任[[per_cmhz4j]]在马里兰第 175 联队飞了二十年，带中队从 A-10 改装 F-35，司令[[per_fzn5c8]]是他那时的僚机和后来的作战大队长。副主任主张警卫队的战斗机中队先换装、先保住警戒，这支部队就是他这一派的大本营。部队的飞行员大多是航空公司的机长，每次部署都要和公司重新谈一遍排班。"
+      en: "The Expeditionary Fighter Force holds the fighter wings ready to send whole squadrons abroad, queued on a five-year cycle; in the year their turn comes they spend four to six months overseas. The Deputy Director of the Air National Guard, [[per_cmhz4j]], flew for twenty years in Maryland's 175th Wing and led its squadron from the A-10 to the F-35; its commander, [[per_fzn5c8]], was his wingman then and later his operations group commander. The Deputy Director holds that the Guard's fighter squadrons should be re-equipped first and keep the alert first, and this force is the home of his camp. Most of its pilots are airline captains, and every deployment means renegotiating their rosters with the airline."
+
+  - id: mil_zh70dj
+    state: "country:US"
+    parent: mil_k9zs6k
+    type: other
+    names: {zh: "空军国民警卫队攻击与侦察部队", en: "Air National Guard Attack and Reconnaissance Force"}
+    aliases: {zh: ["空军国民警卫队攻击侦察部队"], en: ["ANG Attack and Reconnaissance Force"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 8500
+    commander:
+      title: {zh: "空军国民警卫队攻击与侦察部队司令", en: "Commander, Air National Guard Attack and Reconnaissance Force"}
+      name: {zh: "格蕾丝·刘", en: "Grace Liu"}
+    offices:
+      - title: {zh: "空军国民警卫队攻击与侦察部队副司令", en: "Vice Commander, Air National Guard Attack and Reconnaissance Force"}
+        name: {zh: "拉蒙·蒂赫里纳", en: "Ramon Tijerina"}
+    motto: {zh: "看得见，就打得着", en: "If we can see it, we can strike it"}
+    equipment:
+      zh: "八个攻击和情报联队（纽约第 174 攻击联队、得克萨斯第 147 攻击联队、北达科他第 119 联队等）：MQ-9 无人机约一百二十架，无人僚机约四十架，以及分布式地面站和情报分析中队。"
+      en: "Eight attack and intelligence wings (New York's 174th Attack Wing, Texas's 147th Attack Wing and North Dakota's 119th Wing among them): some 120 MQ-9s and 40 drone wingmen, distributed ground stations and intelligence analysis squadrons."
+    notes:
+      zh: "攻击与侦察部队的飞行员不离开本州：他们坐在锡拉丘兹、休斯敦或法戈的地面控制站里，操纵半个地球以外的无人机，下班开车回家吃晚饭。山火季它的 MQ-9 也用来给消防队画火线，飓风后给搜救队找被困的人。司令[[per_0zf6as]]是纽约第 174 攻击联队出身，她把各联队的情报分析员按语言重新编组，说「看见了不等于看懂了」。部队里心理咨询师的数目是其他部队的三倍，这是她上任后的第一道命令。"
+      en: "The pilots of the Attack and Reconnaissance Force never leave their states: they sit in ground control stations in Syracuse, Houston or Fargo flying drones half a world away, then drive home for dinner. In fire season its MQ-9s map fire lines for firefighters, and after hurricanes they find stranded people for rescue teams. Its commander, [[per_0zf6as]], from New York's 174th Attack Wing, has regrouped the wings' intelligence analysts by language, saying 'seeing is not understanding'. It has three times as many counsellors as any other force, the first order she gave on taking command."
+
+  - id: mil_vvs2fw
+    state: "country:US"
+    parent: mil_n0f433
+    type: air_command
+    names: {zh: "空军国民警卫队机动空军部队", en: "Air National Guard Mobility Air Forces"}
+    aliases: {zh: ["空军国民警卫队机动部队"], en: ["ANG Mobility Air Forces"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 37000
+    commander:
+      title: {zh: "空军国民警卫队机动空军部队司令", en: "Commander, Air National Guard Mobility Air Forces"}
+      name: {zh: "柯蒂斯·安布罗斯", en: "Curtis Ambrose"}
+    offices:
+      - title: {zh: "空军国民警卫队机动空军部队指挥总军士长", en: "Command Chief Master Sergeant, Air National Guard Mobility Air Forces"}
+        name: {zh: "拉托娅·西蒙斯", en: "LaToya Simmons"}
+    motto: {zh: "加满油，送到家", en: "Fill them up, bring them home"}
+    equipment:
+      zh: "约四十个空中加油、空运和救援联队：KC-46 和 KC-135 加油机约一百六十架，C-130H/J 运输机约一百二十架（其中二十四架可装模块化空中灭火系统），C-17 约二十架，HC-130J 和 HH-60W 救援机约四十架。"
+      en: "About forty air refuelling, airlift and rescue wings: some 160 KC-46 and KC-135 tankers, about 120 C-130H/Js (twenty-four of them able to take the Modular Airborne Fire Fighting System), about twenty C-17s and some forty HC-130J and HH-60W rescue aircraft."
+    notes:
+      zh: "机动空军部队承担空军三分之一的空运和空中加油，联邦化时交给空军机动司令部指挥；它也是各州州长在洪水、山火和暴风雪里最常调用的一支部队。国民警卫局副局长[[per_w98qzz]]和空军国民警卫队作战部部长[[per_132q83]]都是从这支部队的联队里出来的，一个开加油机，一个开灭火的运输机。司令[[per_61gtqd]]每年山火季把部队参谋部的一半搬到爱达荷州博伊西的国家跨部门消防中心旁边办公。部队里有一个说法：战斗机飞行员上新闻，加油机飞行员让他们回得了家。"
+      en: "The Mobility Air Forces fly a third of the Air Force's airlift and air refuelling and go to Air Mobility Command when federalised; they are also what governors call on most in floods, wildfires and blizzards. The Vice Chief of the National Guard Bureau, [[per_w98qzz]], and the Director of Operations of the Air National Guard, [[per_132q83]], both came from its wings, one flying tankers and the other firefighting transports. Every fire season its commander, [[per_61gtqd]], moves half his staff to offices beside the National Interagency Fire Center in Boise, Idaho. They have a saying: fighter pilots make the news, tanker pilots get them home."
+
+  - id: mil_0ez6sn
+    state: "country:US"
+    parent: mil_vvs2fw
+    type: other
+    names: {zh: "空军国民警卫队空中加油部队", en: "Air National Guard Tanker Force"}
+    aliases: {zh: ["空军国民警卫队加油机部队"], en: ["ANG Tanker Force"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 12500
+    commander:
+      title: {zh: "空军国民警卫队空中加油部队司令", en: "Commander, Air National Guard Tanker Force"}
+      name: {zh: "尼尔·贾布隆斯基", en: "Neil Jablonski"}
+    offices:
+      - title: {zh: "空军国民警卫队空中加油部队副司令", en: "Vice Commander, Air National Guard Tanker Force"}
+        name: {zh: "阿马拉·奥孔科", en: "Amara Okonkwo"}
+    motto: {zh: "没有我们，谁也飞不远", en: "Nobody flies far without us"}
+    equipment:
+      zh: "十八个空中加油联队（威斯康星第 128、缅因第 101、宾夕法尼亚第 171、田纳西第 134、新罕布什尔第 157 空中加油联队等）：KC-46A 约七十架，KC-135R/T 约九十架，正在退役。"
+      en: "Eighteen air refuelling wings (Wisconsin's 128th, Maine's 101st, Pennsylvania's 171st, Tennessee's 134th and New Hampshire's 157th Air Refueling Wings among them): some 70 KC-46As and 90 KC-135R/Ts, the latter being retired."
+    notes:
+      zh: "空中加油部队的 KC-135 比它们的飞行员老得多，最老的一架 1960 年出厂，部队正在用十年时间把它们换成 KC-46。缅因第 101 空中加油联队离欧洲最近，横跨大西洋的战斗机几乎都在它的加油机后面排过队。司令[[per_1smjk3]]出身密尔沃基第 128 空中加油联队，当年联队长是如今的国民警卫局副局长[[per_w98qzz]]，两人至今每月通一次电话对账。部队的口头禅是「起飞时的油比回来时的油多」，这是一句关于钱的笑话。"
+      en: "The KC-135s of the Tanker Force are far older than their pilots, the oldest built in 1960, and the force is spending ten years replacing them with KC-46s. Maine's 101st Air Refueling Wing is closest to Europe, and almost every fighter crossing the Atlantic has queued behind its tankers. Its commander, [[per_1smjk3]], comes from Milwaukee's 128th Air Refueling Wing, which was then commanded by the present Vice Chief of the National Guard Bureau, [[per_w98qzz]]; the two still check the accounts together by telephone every month. The force's catchphrase, 'more fuel going out than coming back', is a joke about money."
+
+  - id: mil_mv5nqk
+    state: "country:US"
+    parent: mil_vvs2fw
+    type: other
+    names: {zh: "空军国民警卫队空运与灭火部队", en: "Air National Guard Airlift and Firefighting Force"}
+    aliases: {zh: ["空军国民警卫队空运灭火部队"], en: ["ANG Airlift and Firefighting Force"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 12000
+    commander:
+      title: {zh: "空军国民警卫队空运与灭火部队司令", en: "Commander, Air National Guard Airlift and Firefighting Force"}
+      name: {zh: "多尔顿·麦克里里", en: "Dalton McCreary"}
+    offices:
+      - title: {zh: "空军国民警卫队空运与灭火部队副司令", en: "Vice Commander, Air National Guard Airlift and Firefighting Force"}
+        name: {zh: "索菲娅·马尔凯蒂", en: "Sofia Marchetti"}
+    motto: {zh: "从空中守住山林", en: "Holding the forests from the air"}
+    equipment:
+      zh: "十五个空运联队（怀俄明第 153、北卡罗来纳第 145、内华达第 152 空运联队等）：C-130H/J 约一百二十架，其中二十四架可装模块化空中灭火系统，C-17 约二十架；另有一个空中灭火训练中心。"
+      en: "Fifteen airlift wings (Wyoming's 153rd, North Carolina's 145th and Nevada's 152nd Airlift Wings among them): about 120 C-130H/Js, twenty-four of them able to take the Modular Airborne Fire Fighting System, and about twenty C-17s; and an airborne firefighting training centre."
+    notes:
+      zh: "空运与灭火部队平时给陆军运兵、运装备，每年六月到十一月把加装了灭火系统的 C-130 派到西部各州，也派到[[div_x2z14w]]。2032 年[[div_x2z14w]]北部大火时，它的飞机二十三天里洒了几百次阻燃剂，空军国民警卫队作战部部长[[per_132q83]]是那时飞得最多的机长之一，后来也当过怀俄明第 153 空运联队的联队长。司令[[per_8t38jc]]是他在第 153 空运联队的副驾驶，至今管他叫「队长」。部队的灭火机组每年要在爱达荷的山谷里飞满三十个小时的低空训练，比国家规定多一倍。"
+      en: "The Airlift and Firefighting Force carries troops and equipment for the Army in ordinary times, and from June to November sends its fire-equipped C-130s to the western states and to [[div_x2z14w]]. In the great northern fire of 2032 in [[div_x2z14w]] its aircraft made hundreds of retardant drops in twenty-three days; the Director of Operations of the Air National Guard, [[per_132q83]], was one of the captains who flew most, and later commanded Wyoming's 153rd Airlift Wing. Its commander, [[per_8t38jc]], was his co-pilot in the 153rd and still calls him 'skipper'. Its firefighting crews must fly thirty hours of low-level training a year in the valleys of Idaho, twice the national standard."
+
+  - id: mil_gd7v42
+    state: "country:US"
+    parent: mil_vvs2fw
+    type: other
+    names: {zh: "空军国民警卫队救援部队", en: "Air National Guard Rescue Force"}
+    aliases: {zh: ["空军国民警卫队救援联队"], en: ["ANG Rescue Force"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 6000
+    commander:
+      title: {zh: "空军国民警卫队救援部队司令", en: "Commander, Air National Guard Rescue Force"}
+      name: {zh: "帕特里克·马尔瓦尼", en: "Patrick Mulvaney"}
+    offices:
+      - title: {zh: "空军国民警卫队救援部队副司令", en: "Vice Commander, Air National Guard Rescue Force"}
+        name: {zh: "阿拉娜·卡哈纳努伊", en: "Alana Kahananui"}
+    motto: {zh: "为了让他人生还", en: "That others may live"}
+    equipment:
+      zh: "纽约第 106 救援联队、阿拉斯加第 176 联队等五个救援联队和七个从防空警戒转来的救援中队：HC-130J 约十五架，HH-60W 约二十五架，伞降救援中队和航空医疗后送中队。"
+      en: "Five rescue wings, New York's 106th Rescue Wing and Alaska's 176th Wing among them, and seven rescue squadrons converted from air-defence alert: some fifteen HC-130Js and twenty-five HH-60Ws, pararescue squadrons and aeromedical evacuation squadrons."
+    notes:
+      zh: "救援部队是三个部队里最小的，却是近年长得最快的：2045 年以后从防空警戒撤下来的联队，有七个中队改飞了救援。它的伞降救援员跳进大西洋接过货轮上的急病船员，也在阿拉斯加的冰原上找过失事的小飞机。[[div_x2z14w]]的第 129 救援联队平时归加利福尼亚国民警卫队，不在这支部队里，两边每年在太平洋上合练一次远海加油。司令[[per_djn66x]]是长岛第 106 救援联队的直升机飞行员，联队的人记得他 2038 年飓风里一夜吊起了二十七个人。"
+      en: "The Rescue Force is the smallest of the three forces but has grown fastest of late: of the wings taken off air-defence alert after 2045, seven squadrons converted to rescue. Its pararescuemen have jumped into the Atlantic to take sick seamen off freighters and searched the Alaskan ice for crashed light aircraft. The 129th Rescue Wing in [[div_x2z14w]] belongs to the California National Guard and is not part of this force; the two practise long-range refuelling over the Pacific together once a year. Its commander, [[per_djn66x]], a helicopter pilot from Long Island's 106th Rescue Wing, is remembered there for hoisting twenty-seven people in one night of the 2038 hurricane."
+
+  - id: mil_50tcn5
+    state: "country:US"
+    parent: mil_n0f433
+    type: air_command
+    names: {zh: "空军国民警卫队任务支援部队", en: "Air National Guard Mission Support Forces"}
+    aliases: {zh: ["空军国民警卫队支援部队"], en: ["ANG Mission Support Forces"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 13500
+    commander:
+      title: {zh: "空军国民警卫队任务支援部队司令", en: "Commander, Air National Guard Mission Support Forces"}
+      name: {zh: "莫妮卡·雷耶斯", en: "Monica Reyes"}
+    offices:
+      - title: {zh: "空军国民警卫队任务支援部队副司令", en: "Deputy Commander, Air National Guard Mission Support Forces"}
+        name: {zh: "特伦斯·布克", en: "Terrence Booker"}
+    motto: {zh: "飞机之外的一切", en: "Everything but the aircraft"}
+    equipment:
+      zh: "网络作战联队和大队，「红马」重型工程中队、化学生物应急队和消防队，空中控制中队、战斗通信中队和气象中队。"
+      en: "Cyberspace wings and groups; RED HORSE heavy engineering squadrons, chemical-biological response teams and fire departments; air control squadrons, combat communications squadrons and weather flights."
+    notes:
+      zh: "任务支援部队管空军国民警卫队里不开飞机的那一半人：网络防护、工程、应急、空中指挥和通信。它的队员平时是程序员、建筑工程师、消防员和电信技术员，州里出了事故，最先到的往往是他们。国民警卫局局长[[per_7knex5]]主张把更多兵力用于救灾和网络防护，这支部队近十年从九千人扩到了一万三千人，他上任后又添了两个网络大队。司令[[per_g2kftt]]是土木工程军官出身，她的办公室门上贴着一张 2041 年得克萨斯洪水时她亲手搭的浮桥的照片。"
+      en: "The Mission Support Forces hold the half of the Air National Guard that does not fly: cyber defence, engineering, emergency response, air command and communications. In civilian life its members are programmers, civil engineers, firefighters and telecoms technicians, and when disaster strikes in a state they are often the first to arrive. The Chief of the National Guard Bureau, [[per_7knex5]], wants more of the Guard put into disaster relief and cyber defence, and in the past decade the force has grown from nine thousand to thirteen thousand, with two more cyber groups added since he took office. Its commander, [[per_g2kftt]], a civil engineer officer, has on her office door a photograph of the pontoon bridge she built with her own hands in the Texas floods of 2041."
+
+  - id: mil_9d56r1
+    state: "country:US"
+    parent: mil_50tcn5
+    type: other
+    names: {zh: "空军国民警卫队网络部队", en: "Air National Guard Cyber Force"}
+    aliases: {zh: ["空军国民警卫队网络作战部队"], en: ["ANG Cyber Force"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 4000
+    commander:
+      title: {zh: "空军国民警卫队网络部队司令", en: "Commander, Air National Guard Cyber Force"}
+      name: {zh: "拉维·克里希纳穆尔蒂", en: "Ravi Krishnamurthy"}
+    offices:
+      - title: {zh: "空军国民警卫队网络部队副司令", en: "Deputy Commander, Air National Guard Cyber Force"}
+        name: {zh: "布鲁克·林德格伦", en: "Brooke Lindgren"}
+    motto: {zh: "守住每一个州的网", en: "Every state's network held"}
+    equipment:
+      zh: "华盛顿第 194 联队、马里兰第 175 网络作战大队等十四个网络作战联队和大队，网络防护队和网络靶场。"
+      en: "Fourteen cyberspace wings and groups, Washington's 194th Wing and Maryland's 175th Cyberspace Operations Group among them, with cyber protection teams and a cyber range."
+    notes:
+      zh: "网络部队的队员白天在科技公司、银行和电力公司上班，周末穿上军装守州政府、水厂和选举系统的网络。选举季和飓风季是它最忙的时候，各州的网络防护队都要进驻州的应急中心。国民警卫局指挥、控制、通信与网络部部长[[per_r0px5p]]是从华盛顿空军国民警卫队起步的，司令[[per_afejv7]]当年是她在第 262 网络空间作战中队手下的小队长。部队每年在网络靶场上和州里的电力公司打一次攻防演练，输的一方请客吃烧烤。"
+      en: "The members of the Cyber Force work by day for technology companies, banks and power utilities, and at weekends put on uniform to guard the networks of state governments, waterworks and election systems. Election season and hurricane season are its busiest times, when every state's cyber protection team moves into the state emergency centre. The National Guard Bureau's Director of Command, Control, Communications and Cyber, [[per_r0px5p]], began in the Washington Air National Guard, and its commander, [[per_afejv7]], was a team leader under her when she commanded the 262nd Cyberspace Operations Squadron. Once a year the force plays attack and defence against the state power utilities on its cyber range, and the losers buy the barbecue."
+
+  - id: mil_8dts2n
+    state: "country:US"
+    parent: mil_50tcn5
+    type: other
+    names: {zh: "空军国民警卫队工程与应急部队", en: "Air National Guard Engineering and Emergency Response Force"}
+    aliases: {zh: ["空军国民警卫队工程应急部队"], en: ["ANG Engineering and Emergency Response Force"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 4200
+    commander:
+      title: {zh: "空军国民警卫队工程与应急部队司令", en: "Commander, Air National Guard Engineering and Emergency Response Force"}
+      name: {zh: "克莱顿·梅布里", en: "Clayton Mabry"}
+    offices:
+      - title: {zh: "空军国民警卫队工程与应急部队副司令", en: "Deputy Commander, Air National Guard Engineering and Emergency Response Force"}
+        name: {zh: "法蒂玛·阿卜迪", en: "Fatima Abdi"}
+    motto: {zh: "能修就能守", en: "What we can mend, we can hold"}
+    equipment:
+      zh: "七个「红马」重型工程中队（宾夕法尼亚第 201、新墨西哥第 210 等），十七支化学、生物、放射和核事故应急队，联队消防队和爆炸物处置分队；推土机、发电车、净水设备和野战医疗帐篷。"
+      en: "Seven RED HORSE heavy engineering squadrons (Pennsylvania's 201st and New Mexico's 210th among them), seventeen chemical, biological, radiological and nuclear response teams, wing fire departments and explosive ordnance disposal flights; bulldozers, generator trucks, water purification plant and field hospital tents."
+    notes:
+      zh: "工程与应急部队的「红马」中队能在几天里修好被炸的跑道，也能在洪水后搭起整片帐篷营地；它的化学生物应急队是各州遇到化工厂事故、列车出轨和可疑粉末时的第一道防线。部队的队员多是建筑工人、电工、消防员和护士。司令[[per_z4fhaz]]出身宾夕法尼亚第 201「红马」中队，他说部队最常干的活不是打仗，是在别人的家乡把电和水接回来。2032 年[[div_x2z14w]]北部大火后，它的两个中队在灰烬里修了四个月的路。"
+      en: "The RED HORSE squadrons of the Engineering and Emergency Response Force can repair a bombed runway in days or put up a whole tent camp after a flood; its chemical-biological response teams are the states' first line against chemical plant accidents, derailments and suspicious powders. Its members are mostly construction workers, electricians, firefighters and nurses. Its commander, [[per_z4fhaz]], from Pennsylvania's 201st RED HORSE Squadron, says what the force does most is not fighting but getting power and water back on in other people's home towns. After the great northern fire of 2032 in [[div_x2z14w]], two of its squadrons spent four months rebuilding roads in the ashes."
+
+  - id: mil_5r74dw
+    state: "country:US"
+    parent: mil_50tcn5
+    type: other
+    names: {zh: "空军国民警卫队空中控制与通信部队", en: "Air National Guard Air Control and Communications Force"}
+    aliases: {zh: ["空军国民警卫队空中控制通信部队"], en: ["ANG Air Control and Communications Force"]}
+    founded: "2034.10"
+    hq: "country:US"
+    strength: 2800
+    commander:
+      title: {zh: "空军国民警卫队空中控制与通信部队司令", en: "Commander, Air National Guard Air Control and Communications Force"}
+      name: {zh: "道格拉斯·中岛", en: "Douglas Nakashima"}
+    offices:
+      - title: {zh: "空军国民警卫队空中控制与通信部队副司令", en: "Deputy Commander, Air National Guard Air Control and Communications Force"}
+        name: {zh: "卡门·贝拉斯克斯", en: "Carmen Velázquez"}
+    motto: {zh: "先接通，再说话", en: "Connect first, then talk"}
+    equipment:
+      zh: "佐治亚第 116 空中控制联队、四个控制与报告中队、十二个战斗通信中队和一批气象分队；机动雷达、卫星通信车和战术数据链。"
+      en: "Georgia's 116th Air Control Wing, four control and reporting squadrons, twelve combat communications squadrons and a number of weather flights; mobile radars, satellite communications trucks and tactical data links."
+    notes:
+      zh: "空中控制与通信部队负责在没有塔台的地方指挥飞机，在通信中断的地方把网接通。它的战斗通信中队在飓风后常常是灾区唯一能打出电话的地方，机动雷达也被调去给山火上空几十架灭火飞机和直升机排队。司令[[per_6crh8s]]是空战管理员出身，曾在佐治亚第 116 空中控制联队管过预警机的机组。部队的气象分队从 2040 年代起每年都被派到西部山火前线，替消防队预报风向。"
+      en: "The Air Control and Communications Force directs aircraft where there is no tower and gets networks up where communications are down. After hurricanes its combat communications squadrons are often the only place in the stricken area a telephone call can be made, and its mobile radars are sent to sequence the dozens of firefighting aircraft and helicopters over a wildfire. Its commander, [[per_6crh8s]], an air battle manager, once ran the airborne warning crews of Georgia's 116th Air Control Wing. Since the 2040s its weather flights have gone every year to the western fire lines to forecast the wind for the firefighters."
+
+  - id: mil_wm2fqw
+    state: "country:US"
+    parent: mil_gtxvde
+    type: brigade
+    names: {zh: "加利福尼亚联合特遣部队金熊特遣队", en: "Task Force Golden Bear, Joint Task Force California"}
+    aliases: {zh: ["金熊特遣队"], en: ["Task Force Golden Bear"]}
+    founded: "2019.04"
+    hq: div_jmxc1m
+    zone: [div_03k9fc, div_jmxc1m, div_r7wm1v, div_v78vjn, div_57c6nv, div_dyj07f]
+    colour: "#9A8B3A"
+    strength: 5200
+    commander:
+      title: {zh: "金熊特遣队司令", en: "Commander, Task Force Golden Bear"}
+      name: {zh: "内森·萨莫拉", en: "Nathan Zamora"}
+    offices:
+      - title: {zh: "金熊特遣队副司令", en: "Deputy Commander, Task Force Golden Bear"}
+        name: {zh: "阿什莉·陈", en: "Ashley Tran"}
+    motto: {zh: "灭火，也守岛", en: "Fight the fires, hold the island"}
+    equipment:
+      zh: "一个每年轮换的陆军步兵旅战斗队（三个步兵营、一个骑兵中队、一个野战炮兵营、一个工兵营和一个旅支援营），轮式装甲车约八十辆，105 毫米榴弹炮十八门，以及特遣队常设的指挥所、通信连和预置仓库。"
+      en: "An Army infantry brigade combat team rotated each year (three infantry battalions, a cavalry squadron, a field artillery battalion, an engineer battalion and a brigade support battalion), about 80 wheeled armoured vehicles, eighteen 105 mm howitzers, and the task force's standing command post, signal company and prepositioned stores."
+    notes:
+      zh: "金熊特遣队是加利福尼亚联合特遣部队的地面部分，常设的只有一个指挥所和一座预置仓库，作战部队是每年从本土轮换来的一个陆军步兵旅战斗队，2049 年 9 月起轮到第 25 步兵师第 2 步兵旅战斗队。特遣队司令部设在[[div_jmxc1m]]油田边一座废弃的炼油厂里，防区是中央谷地和北部山区的几座城市。按联邦法律，它不能在州内执法，所以它的步兵们练的是机场防卫、海岸巡逻，还有每年最当真的一件事：在山火季跟着州国民警卫队挖防火线。司令[[per_xehkwt]]是[[div_r7wm1v]]人，岛上土生土长，轮换来的士兵问路都找他。"
+      en: "Task Force Golden Bear is the ground component of Joint Task Force California. All it keeps standing is a command post and a prepositioned depot; its fighting troops are an Army infantry brigade combat team rotated in from the mainland each year, since September 2049 the 2nd Infantry Brigade Combat Team of the 25th Infantry Division. Its headquarters is in a disused refinery on the edge of the [[div_jmxc1m]] oilfield, and its zone is the cities of the Central Valley and the northern mountains. Federal law forbids it to enforce the law in the state, so its infantry train for airfield defence and coastal patrol, and, the one thing they take most seriously every year, cutting firebreaks alongside the state National Guard in fire season. Its commander, [[per_xehkwt]], was born and raised in [[div_r7wm1v]], and the rotating soldiers all ask him the way."
+
+  - id: mil_3trp4k
+    state: "country:US"
+    parent: mil_gtxvde
+    type: other
+    names: {zh: "加利福尼亚联合特遣部队海岸盾特遣队", en: "Task Force Coastal Shield, Joint Task Force California"}
+    aliases: {zh: ["海岸盾特遣队"], en: ["Task Force Coastal Shield"]}
+    founded: "2021.06"
+    hq: div_9tem3t
+    strength: 2300
+    commander:
+      title: {zh: "海岸盾特遣队司令", en: "Commander, Task Force Coastal Shield"}
+      name: {zh: "吉迪恩·默瑟", en: "Gideon Mercer"}
+    offices:
+      - title: {zh: "海岸盾特遣队副司令", en: "Deputy Commander, Task Force Coastal Shield"}
+        name: {zh: "露丝·阿伯内西", en: "Ruth Abernathy"}
+    motto: {zh: "盾在海上", en: "The shield is at sea"}
+    equipment:
+      zh: "一个「爱国者」防空导弹营（六个发射连），一个末段高空区域防御导弹连，一个海军陆战队海岸反舰导弹连（分驻沿海三处可转移的阵地），一个反无人机连和一个联合防空作战中心。"
+      en: "A Patriot air-defence missile battalion (six firing batteries), a THAAD battery, a Marine Corps coastal anti-ship missile battery (at three movable coastal sites), a counter-drone battery and a joint air-defence operations centre."
+    notes:
+      zh: "海岸盾特遣队 2021 年成立，把联合特遣部队里分属陆军和海军陆战队的防空营、反导连和反舰导弹连编在一个司令部下面，司令部设在[[div_9tem3t]]海边一座旧罐头厂改成的指挥所里。2039–2042 年，现任特遣部队作战处处长[[per_438amh]]当火力与防空处处长时，把反舰导弹连从一个仓库搬到了沿海三处可以随时转移的阵地上。它的雷达每天都看得见从拉诺瓦方向过来的货轮和偶尔经过的外国侦察机，防空营却从来没有打过一发实弹。司令[[per_k31csc]]说，他的部队打赢的每一仗都是没打起来的那一仗。"
+      en: "Task Force Coastal Shield was formed in 2021 to put the Army air-defence battalion, the missile-defence battery and the Marine anti-ship missile battery of the joint task force under one headquarters, set up in an old cannery on the seafront of [[div_9tem3t]]. In 2039–2042 the present Director of Operations of the joint task force, [[per_438amh]], then its director of fires and air defence, moved the anti-ship missile battery out of a warehouse to three coastal sites from which it can move at any time. Its radars see the freighters coming from the direction of Ranova every day, and now and then a foreign reconnaissance aircraft, but its air-defence battalion has never fired a live round. Its commander, [[per_k31csc]], says every battle his force has won is one that never began."
+
+  - id: mil_tsx77d
+    state: "country:US"
+    parent: mil_gtxvde
+    type: other
+    names: {zh: "加利福尼亚联合特遣部队红杉特遣队", en: "Task Force Redwood, Joint Task Force California"}
+    aliases: {zh: ["红杉特遣队"], en: ["Task Force Redwood"]}
+    founded: "2033.05"
+    hq: div_v78vjn
+    strength: 3800
+    commander:
+      title: {zh: "红杉特遣队司令", en: "Commander, Task Force Redwood"}
+      name: {zh: "哈罗德·房", en: "Harold Fong"}
+    offices:
+      - title: {zh: "红杉特遣队副司令", en: "Deputy Commander, Task Force Redwood"}
+        name: {zh: "惠特妮·加洛韦", en: "Whitney Galloway"}
+    motto: {zh: "火后先到", en: "First in after the fire"}
+    equipment:
+      zh: "一个海军机动工程营（海蜂），一个陆军工兵营，一个运输营，一个空军应急反应大队和一所野战医院；推土机约六十台，重型运输车和水罐车约二百辆，两个可空运的野战手术队。"
+      en: "A Navy mobile construction battalion (Seabees), an Army engineer battalion, a transport battalion, an Air Force contingency response group and a field hospital; about 60 bulldozers, some 200 heavy trucks and water tankers, and two air-portable surgical teams."
+    notes:
+      zh: "红杉特遣队是 2032 年北部大火之后成立的：那场火里，联邦部队的工兵、运输和医疗分队各归各的军种，彼此找不到人，现任特遣部队司令[[per_1fwwm5]]当计划处处长时写下的山火预案把它们编成了一个特遣队。司令部设在[[div_v78vjn]]红木林边，平时修路、修桥、维护预置的水罐车，山火季跟在州国民警卫队后面开路、送水、搭野战医院。特遣队里四个军种的人都有，司令[[per_y7xtr4]]是海军海蜂出身，营地里的人说这是全岛唯一一个海军指挥推土机上山的地方。"
+      en: "Task Force Redwood was formed after the great northern fire of 2032: in that fire the engineer, transport and medical detachments of the federal forces each answered to their own service and could not find one another, and the wildfire plan written by the present commander of the joint task force, [[per_1fwwm5]], when she was its director of plans, put them into one task force. Its headquarters is on the edge of the redwoods in [[div_v78vjn]]; in ordinary times it mends roads and bridges and keeps up the prepositioned water tankers, and in fire season it follows the state National Guard in, clearing roads, carrying water and putting up field hospitals. It has men and women of four services, and its commander, [[per_y7xtr4]], is a Navy Seabee; the camp says it is the only place on the island where the Navy sends bulldozers up mountains."

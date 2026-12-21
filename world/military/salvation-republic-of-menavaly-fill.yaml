@@ -1,0 +1,230 @@
+# Armed forces (M264): Salvation Republic of Menavaly (div_dmf47n), the subunits of four of its forces, laid over
+# world/military/salvation-republic-of-menavaly.yaml (read that file first: notes, zones, ranks ladders, uniforms).
+# Menavaly is not one of the seven military powers: its level-1 forces of 1,000 or more and the front-line Anala Air
+# Wing are split here. The Presidential Guard's two guard regiments are the ones its card names (the 1st keeps its
+# serving colonel, Mamivelo Bozimena, whose card is in salvation-republic-of-menavaly-staff.yaml); the two gendarmerie
+# groups are split into detachments that gather the companies their cards name (the Menavaly group's city and coastal
+# detachments, the Anala group's gold-fields and southern pastures detachments); the Anala Air Wing into its flying
+# group and the Fuel and Logistics Group its officers' careers name. Commanders' and key-post holders' cards:
+# world/people/cards/salvation-republic-of-menavaly-fill.yaml.
+forces:
+  - id: mil_6000ba
+    state: div_dmf47n
+    parent: mil_tjvesc
+    type: regiment
+    names: {zh: "总统卫队第 1 警卫团", en: "1st Guard Regiment of the Presidential Guard"}
+    aliases: {zh: ["梅纳瓦利总统卫队第 1 警卫团", "总统卫队第一警卫团"], en: ["1st Guard Regiment (Menavaly)", "Menavaly 1st Guard Regiment"]}
+    founded: "2018.01"
+    hq: bld_tpdwa0
+    garrisons: [poi_6rjv5b]
+    strength: 600
+    commander:
+      title: {zh: "第 1 警卫团团长", en: "Colonel of the 1st Guard Regiment"}
+      name: {zh: "马米韦洛·博齐梅纳", en: "Mamivelo Bozimena"}
+    offices:
+      - title: {zh: "第 1 警卫团副团长", en: "Deputy Colonel of the 1st Guard Regiment"}
+        name: {zh: "拉哈特里马米·措蒂梅纳", en: "Lahatrimamy Tsotimena"}
+    motto: {zh: "大门之内，由我们负责", en: "Inside the gate, it is ours"}
+    titles:
+      - {zh: "红崖团（2022 年委员会授予）", en: "The Red Cliff Regiment (conferred by the committee, 2022)"}
+    honours:
+      - {zh: "秩序与纪律勋章二级（集体授予，2032，紧急状态）", en: "Order of Order and Discipline, Second Class (conferred on the regiment, 2032, under the state of emergency)"}
+    equipment:
+      zh: "两个警卫营，轻型装甲车十二辆（齐马罗沃造），机枪和迫击炮排；礼服、白头盔和红马鬃翎由团里的被服所自己缝制。"
+      en: "Two guard battalions, twelve light armoured vehicles (built in Tsimarovo), machine-gun and mortar platoons; the full-dress tunics, white helmets and red horsehair plumes are sewn by the regiment's own tailor's shop."
+    notes:
+      zh: "第 1 警卫团是总统卫队最老的团，2018 年随卫队一起组建，守首都的[[bld_tpdwa0]]和[[bld_djr4c8]]，两座大楼之间的那段街每天由它的哨兵换四次岗。2022 年政变那天，团里的哨兵按命令放下了枪，此后它守护的是国家拯救委员会，委员会给了它「红崖团」的称号。现任委员会主席[[per_a1qqcc]]在 2032 至 2036 年当过它的团长，团部至今把他坐过的那把藤椅留在原处。团里的军官多出自陆军第 1 步兵师，被选进来的人要在旧省督府的台阶上站满一个月的礼宾哨，不许动一下。"
+      en: "The 1st Guard Regiment is the Presidential Guard's oldest, raised with the Guard in 2018, and holds the [[bld_tpdwa0]] and the [[bld_djr4c8]] in the capital; its sentries change four times a day on the stretch of street between the two buildings. On the day of the 2022 coup its sentries laid down their arms as ordered, and it has since guarded the National Salvation Committee, which named it the Red Cliff Regiment. The present Chairman of the committee, [[per_a1qqcc]], was its colonel from 2032 to 2036, and regimental headquarters still keeps the rattan chair he sat in where it was. Most of its officers come from the Army's 1st Infantry Division, and each newcomer must stand ceremonial guard for a month on the steps of the old governor's house without moving a muscle."
+
+  - id: mil_avnh60
+    state: div_dmf47n
+    parent: mil_tjvesc
+    type: regiment
+    names: {zh: "总统卫队第 2 警卫团", en: "2nd Guard Regiment of the Presidential Guard"}
+    aliases: {zh: ["梅纳瓦利总统卫队第 2 警卫团", "总统卫队第二警卫团"], en: ["2nd Guard Regiment (Menavaly)", "Menavaly 2nd Guard Regiment"]}
+    founded: "2022.05"
+    hq: poi_r8syvv
+    garrisons: [poi_r8syvv]
+    strength: 520
+    commander:
+      title: {zh: "第 2 警卫团团长", en: "Colonel of the 2nd Guard Regiment"}
+      name: {zh: "马哈塔希·基佐托二世", en: "Mahatahy Kizoto II"}
+    offices:
+      - title: {zh: "第 2 警卫团副团长", en: "Deputy Colonel of the 2nd Guard Regiment"}
+        name: {zh: "马哈齐亚罗·扎菲贝扎", en: "Mahatsiaro Zafibeza"}
+    motto: {zh: "主席在哪里，我们就在哪里", en: "Where the Chairman is, we are"}
+    titles: []
+    honours:
+      - {zh: "拉齐主席勋章银级（集体授予，2046）", en: "Order of Chairman Tsoa, Silver Class (conferred on the regiment, 2046)"}
+    equipment:
+      zh: "两个警卫营和一个护卫车队，轻型装甲车十辆、防弹轿车六辆和机场跑道边的两门高炮。"
+      en: "Two guard battalions and an escort motorcade, ten light armoured vehicles, six armoured saloons and two anti-aircraft guns beside the airport runway."
+    notes:
+      zh: "第 2 警卫团是政变后两个月组建的，守委员会主席的官邸和[[poi_r8syvv]]，主席出行时由它的护卫车队开道。组建它的理由是委员会不愿让同一个团既守总统府又守主席，团部因此设在机场，离第 1 警卫团的营区隔了半个城。2045 年九月换届那一夜，团里的护卫车队把新主席从陆军总参谋部接到总统府，第二年委员会给团里集体授了拉齐主席勋章。南方战争期间，团里在机场边接待过齐马罗沃的军事代表团，团部的会客室里至今挂着他们送的一面锦旗，没人敢摘。"
+      en: "The 2nd Guard Regiment was raised two months after the coup to guard the Chairman's residence and [[poi_r8syvv]], and its escort motorcade leads the way whenever the Chairman travels. It was raised because the committee did not want one regiment guarding both the palace and the Chairman, so its headquarters is at the airport, half the city away from the 1st Guard Regiment's barracks. On the night of the change of September 2045 its motorcade carried the new Chairman from the Army General Staff to the palace, and the next year the committee conferred the Order of Chairman Tsoa on the regiment. During the Southern War it received Tsimarovan military delegations at the airport, and a pennant they gave still hangs in the regimental reception room, where no one dares take it down."
+
+  - id: mil_6qkz5p
+    state: div_dmf47n
+    parent: mil_71v007
+    type: gendarmerie
+    names: {zh: "梅纳瓦利宪兵大队城区分队", en: "City Detachment of the Menavaly Gendarmerie Group"}
+    aliases: {zh: ["首都宪兵城区分队", "梅纳瓦利城区宪兵分队"], en: ["Menavaly City Gendarmerie Detachment", "Capital City Gendarmerie Detachment"]}
+    founded: "2033.06"
+    hq: poi_mtr1kr
+    zone: [div_8x4z9h, div_jyameb, div_r0xs3p]
+    colour: "#5A73A8"
+    garrisons: [poi_d8532w]
+    strength: 720
+    commander:
+      title: {zh: "城区分队分队长", en: "Commander of the City Detachment"}
+      name: {zh: "齐基尼艾娜·法扎梅纳", en: "Tsikiniaina Fazamena"}
+    offices:
+      - title: {zh: "城区分队副分队长", en: "Deputy Commander of the City Detachment"}
+        name: {zh: "杰里·索利马罗", en: "Jery Solimaro"}
+    motto: {zh: "宵禁以后，街是我们的", en: "After curfew the streets are ours"}
+    titles: []
+    honours:
+      - {zh: "秩序与纪律勋章三级（集体授予，2045，九月换届）", en: "Order of Order and Discipline, Third Class (conferred on the detachment, 2045, at the change of September)"}
+    equipment:
+      zh: "城区中队、红崖路口检查站中队和女宪兵中队，巡逻皮卡和摩托车约四十辆，宵禁时用的探照灯车两辆。"
+      en: "The city company, the Red Cliff Junction checkpoint company and the women's company, some forty patrol pickups and motorcycles, and two searchlight trucks for the curfew."
+    notes:
+      zh: "城区分队 2033 年紧急状态实行后的第二年组建，把首都三个城区的城区中队、红崖路口检查站中队和女宪兵中队归到一个分队部下面，统一执行宵禁。宵禁从晚上十点到清晨五点，分队的巡逻车每夜沿着[[div_8x4z9h]]的红土悬崖边开过，探照灯照着旧城的巷子。[[poi_d8532w]]是进出首都的唯一一条公路，过往车辆都要在这里出示通行证，人权组织记录的很多拘押都从这里开始。现任大队长[[per_w4cqn3]]是从女宪兵中队出来的，分队长也是女宪兵出身，城里的人管这支分队叫「女人管的宵禁」。"
+      en: "The City Detachment was formed in 2033, the year after the state of emergency began, putting the city company, the Red Cliff Junction checkpoint company and the women's company of the capital's three urban districts under one headquarters to enforce the curfew. The curfew runs from ten at night to five in the morning, and every night the detachment's patrol trucks drive along the red cliffs of [[div_8x4z9h]] with their searchlights in the old town's lanes. [[poi_d8532w]] is the only road into and out of the capital and every vehicle must show a pass there; many of the detentions the human-rights groups have recorded began there. The present group commander, [[per_w4cqn3]], came up through the women's company, and so did the detachment's commander, so the townspeople call it 'the women's curfew'."
+
+  - id: mil_kqtr3z
+    state: div_dmf47n
+    parent: mil_71v007
+    type: gendarmerie
+    names: {zh: "梅纳瓦利宪兵大队沿海分队", en: "Coastal Detachment of the Menavaly Gendarmerie Group"}
+    aliases: {zh: ["梅纳瓦利沿海宪兵分队", "西部沿海宪兵分队"], en: ["Menavaly Coastal Gendarmerie Detachment", "West Coast Gendarmerie Detachment"]}
+    founded: "2017.10"
+    hq: div_9twzma
+    zone: [div_7tjpp4, div_74pfjk, div_9twzma]
+    colour: "#2C3F66"
+    strength: 560
+    commander:
+      title: {zh: "沿海分队分队长", en: "Commander of the Coastal Detachment"}
+      name: {zh: "唐俊贤", en: "Thong Chun Yin"}
+    offices:
+      - title: {zh: "沿海分队副分队长", en: "Deputy Commander of the Coastal Detachment"}
+        name: {zh: "埃里拉希·扎菲福扎", en: "Herilahy Zafifoza"}
+    motto: {zh: "港口不睡，我们也不睡", en: "The port does not sleep, nor do we"}
+    titles: []
+    honours:
+      - {zh: "国家宪兵功绩勋章（集体嘉奖，2041，截获夹带步枪的帆船）", en: "National Gendarmerie Medal of Merit (unit citation, 2041, for seizing a dhow carrying rifles)"}
+    equipment:
+      zh: "港口中队和三个专区的宪兵站，巡逻快艇两艘、橡皮艇四艘和沿海公路上的六个检查哨。"
+      en: "The port company and the gendarmerie posts of three prefectures, two fast patrol boats, four inflatables and six checkpoints on the coast road."
+    notes:
+      zh: "沿海分队的前身是联合共和国国家宪兵西南大队的沿海分队，2017 年整个改编进梅纳瓦利宪兵大队，番号和分队部都没动，是国家宪兵里唯一比国家还老的分队。它管首都以外三个专区的海岸和沿海公路，港口中队也归它指挥，主要的活是查缉走私：香烟、燃油、黄金，有时候是步枪。2041 年港口中队截获一艘夹带香烟和步枪的独桅帆船，分队因此得了国家宪兵功绩勋章。分队部设在[[div_9twzma]]的一座旧灯塔看守房里，灯塔早就不亮了，分队的人仍把它叫「灯塔」。"
+      en: "The Coastal Detachment descends from the coastal detachment of the United Republic National Gendarmerie's South-Western Group, which passed whole into the Menavaly Gendarmerie Group in 2017 with its number and headquarters unchanged; it is the only detachment of the National Gendarmerie older than the country. It keeps the coast and the coast road of the three prefectures outside the capital and commands the port company, and its main work is hunting smugglers: cigarettes, fuel, gold, and sometimes rifles. In 2041 the port company seized a dhow carrying cigarettes and rifles, which won the detachment the National Gendarmerie Medal of Merit. Its headquarters is in an old lighthouse keeper's house in [[div_9twzma]]; the light went out long ago, but the detachment still calls the place 'the Lighthouse'."
+
+  - id: mil_za4dgc
+    state: div_dmf47n
+    parent: mil_nj8t9d
+    type: gendarmerie
+    names: {zh: "阿纳拉宪兵大队金矿分队", en: "Gold Fields Detachment of the Anala Gendarmerie Group"}
+    aliases: {zh: ["阿纳拉金矿宪兵分队", "阿纳拉宪兵金矿分队"], en: ["Anala Gold Fields Gendarmerie Detachment", "Gold Fields Gendarmerie Detachment"]}
+    founded: "2031.09"
+    hq: div_gdsb7v
+    zone: [div_abhnjy, div_rqfyfp, div_gdsb7v, div_z07532]
+    colour: "#8FB2D6"
+    garrisons: [poi_3asrf7]
+    strength: 560
+    commander:
+      title: {zh: "金矿分队分队长", en: "Commander of the Gold Fields Detachment"}
+      name: {zh: "泰菲·翁比马罗", en: "Tefy Ombimaro"}
+    offices:
+      - title: {zh: "金矿分队副分队长", en: "Deputy Commander of the Gold Fields Detachment"}
+        name: {zh: "瓦佐索阿·马诺瓦", en: "Vazosoa Manova"}
+    motto: {zh: "金子有主", en: "The gold has an owner"}
+    titles: []
+    honours:
+      - {zh: "秩序与纪律勋章三级（集体授予，2042）", en: "Order of Order and Discipline, Third Class (conferred on the detachment, 2042)"}
+    equipment:
+      zh: "城区中队和金矿区中队，轮式装甲车八辆，[[poi_3asrf7]]公路上的三个收费检查站。"
+      en: "The town company and the gold-fields company, eight wheeled armoured vehicles and three toll checkpoints on the road to [[poi_3asrf7]]."
+    notes:
+      zh: "金矿分队 2031 年由[[per_tdwqvx]]出任大队长后组建，把阿纳拉的城区中队和金矿区中队归到一起，管城区、[[bld_wx5z0e]]和通往[[poi_3asrf7]]的公路。那几年宪兵和北部军区的金矿警卫营为矿区公路的通行费争执不下，最后委员会把公路一分为二，靠城的一段归宪兵，靠矿的一段归陆军，两边的检查站隔着一座小桥。分队的收费检查站每月的收入要报给国家宪兵总部，但人人都知道并不全报。金矿每年发一次工资的那天，分队要出动全部人马押送现金，那一天城里的酒馆都提前关门。"
+      en: "The Gold Fields Detachment was formed in 2031 after [[per_tdwqvx]] took command of the group, gathering Anala's town company and gold-fields company to keep the town, the [[bld_wx5z0e]] and the road to the [[poi_3asrf7]]. In those years the gendarmes and the Northern Military Region's Gold Mines Guard Battalion quarrelled over the tolls on the mine road until the committee split the road in two, the stretch near the town to the gendarmes and the stretch near the mine to the army, their checkpoints facing each other across a small bridge. The takings of the detachment's toll checkpoints are reported each month to National Gendarmerie Headquarters, though everyone knows not all of them are. On the one day a year the mine pays its wages the whole detachment turns out to escort the cash, and every bar in town closes early."
+
+  - id: mil_2kwm75
+    state: div_dmf47n
+    parent: mil_nj8t9d
+    type: gendarmerie
+    names: {zh: "阿纳拉宪兵大队南部牧区分队", en: "Southern Pastures Detachment of the Anala Gendarmerie Group"}
+    aliases: {zh: ["阿纳拉南部牧区宪兵分队", "南部牧区宪兵分队"], en: ["Anala Southern Pastures Gendarmerie Detachment", "Southern Pastures Gendarmerie Detachment"]}
+    founded: "2033.04"
+    hq: div_rscm1d
+    zone: [div_rscm1d]
+    colour: "#45709C"
+    strength: 440
+    commander:
+      title: {zh: "南部牧区分队分队长", en: "Commander of the Southern Pastures Detachment"}
+      name: {zh: "阿沃拉希·坦德罗梅纳", en: "Avolahy Tandromena"}
+    offices:
+      - title: {zh: "南部牧区分队副分队长", en: "Deputy Commander of the Southern Pastures Detachment"}
+        name: {zh: "兰贾·扎托贝", en: "Ranja Zatobe"}
+    motto: {zh: "牛群有主", en: "The cattle have owners"}
+    titles: []
+    honours:
+      - {zh: "反游击作战章（集体授予，2033）", en: "Counter-Insurgency Medal (conferred on the detachment, 2033)"}
+    equipment:
+      zh: "偷牛案件中队和南部边境骑马巡逻队，马八十匹，越野皮卡十二辆，边境上的五个牧道哨所。"
+      en: "The cattle-theft company and the southern border mounted patrol, eighty horses, twelve cross-country pickups and five posts on the drove roads at the border."
+    notes:
+      zh: "南部牧区分队 2033 年组建，那一年阿纳拉宪兵大队因为配合陆军清剿伊索卡游击队得了反游击作战章，大队把偷牛案件中队和南部边境骑马巡逻队合成一个分队，派到南面的[[div_rscm1d]]。这里是瘤牛牧场和通往边境的牧道，游击队在这里买牛、偷牛，也在这里过境。骑马巡逻队的马是在牧民那里一匹一匹买来的，骑手大多是牧人的儿子，能看着牛蹄印说出牛群走过去几天了。2041 年偷牛案件中队破获跨境偷牛团伙，牛群是在分队的牧道哨所前截下来的。"
+      en: "The Southern Pastures Detachment was formed in 2033, the year the Anala Gendarmerie Group won the Counter-Insurgency Medal for working with the army against the Isoka guerrillas, when the group joined its cattle-theft company and its southern border mounted patrol in one detachment and sent it south to [[div_rscm1d]]. This is zebu pasture crossed by drove roads to the border, where the guerrillas buy cattle, steal cattle and cross. The mounted patrol's horses were bought one by one from the herders, and most of its riders are herders' sons who can read from the hoofprints how many days ago a herd went by. When the cattle-theft company broke the cross-border rustling ring in 2041, the herd was stopped in front of one of the detachment's drove-road posts."
+
+  - id: mil_m58w20
+    state: div_dmf47n
+    parent: mil_yjh49n
+    type: other
+    names: {zh: "阿纳拉航空联队飞行大队", en: "Flying Group of the Anala Air Wing"}
+    aliases: {zh: ["阿纳拉飞行大队", "梅纳瓦利空军飞行大队"], en: ["Anala Flying Group", "Menavaly Air Force Flying Group"]}
+    founded: "2036.01"
+    hq: poi_jz0gr5
+    strength: 520
+    commander:
+      title: {zh: "飞行大队大队长", en: "Commander of the Flying Group"}
+      name: {zh: "里沃拉希·塞塔", en: "Rivolahy Seta"}
+    offices:
+      - title: {zh: "飞行大队副大队长", en: "Deputy Commander of the Flying Group"}
+        name: {zh: "安迪·扎菲塔菲奥", en: "Andy Zafitafio"}
+    motto: {zh: "跑道不眠", en: "The runway never sleeps"}
+    titles: []
+    honours:
+      - {zh: "阿纳拉之翼勋章银翼（集体授予，2047，银禧阅兵）", en: "Order of the Wings of Anala, Silver Wings (conferred on the group, 2047, at the jubilee parade)"}
+    equipment:
+      zh: "攻击机中队（十架轻型攻击机）、运输中队（四架运输机）和机务维修中队，两架攻击机全天候待命。"
+      en: "The ground-attack squadron (ten light attack aircraft), the transport squadron (four transports) and the maintenance squadron, with two attack aircraft on standby at all hours."
+    notes:
+      zh: "飞行大队 2036 年联队整编时组建，把攻击机中队、运输中队和机务维修中队放到一个大队部下面，让联队长腾出手来管基地和油料。它的攻击机中队就是「国家拯救日飞行中队」，每年从[[poi_jz0gr5]]起飞，低空掠过首都的红土悬崖；2047 年银禧阅兵飞得太低，检阅台上的一位陆军将军帽子被吹掉，大队却因此得了阿纳拉之翼勋章银翼。机务维修中队的技师大多是联合共和国空军第 4 联队留下来的老人和他们的徒弟，零件靠拆旧飞机和从齐马罗沃买。飞行员在阿纳拉军中被叫作「阿纳拉派」，和陆军派的军官向来不大往来。"
+      en: "The Flying Group was formed in the wing's reorganisation of 2036, putting the ground-attack, transport and maintenance squadrons under one headquarters so that the wing commander could see to the base and the fuel. Its ground-attack squadron is the National Salvation Day Flight, which takes off from [[poi_jz0gr5]] every year to sweep low over the capital's red cliffs; at the jubilee parade of 2047 it flew so low that an army general on the reviewing stand lost his cap, and the group was given the Order of the Wings of Anala, Silver Wings, for it. Most of the maintenance squadron's technicians are old hands left from the United Republic air force's 4th Wing and their apprentices, and spares come from cannibalised aircraft and from Tsimarovo. Its pilots are counted in the Anala Wing of the officer corps and have never had much to do with the Army Clique."
+
+  - id: mil_ervrg5
+    state: div_dmf47n
+    parent: mil_yjh49n
+    type: other
+    names: {zh: "阿纳拉航空联队油料与后勤大队", en: "Fuel and Logistics Group of the Anala Air Wing"}
+    aliases: {zh: ["阿纳拉空军基地后勤大队", "油料与后勤大队"], en: ["Anala Air Base Logistics Group", "Anala Fuel and Logistics Group"]}
+    founded: "2017.10"
+    hq: poi_jz0gr5
+    strength: 520
+    commander:
+      title: {zh: "油料与后勤大队大队长", en: "Commander of the Fuel and Logistics Group"}
+      name: {zh: "菲蒂亚里沃·科特拉卡", en: "Fitiarivo Kotraka"}
+    offices:
+      - title: {zh: "油料与后勤大队副大队长", en: "Deputy Commander of the Fuel and Logistics Group"}
+        name: {zh: "阿沃特拉·齐哈罗", en: "Avotra Tsiharo"}
+    motto: {zh: "油罐满着，飞机才飞", en: "Full tanks, then flight"}
+    titles: []
+    honours:
+      - {zh: "南方战争服役章（集体授予，2027，为齐马罗沃飞机加油）", en: "Southern War Service Medal (conferred on the group, 2027, for refuelling Tsimarovan aircraft)"}
+    equipment:
+      zh: "油料中队、弹药中队和运输中队，地下油库、加油车十四辆和通往港口的油罐车队。"
+      en: "The fuel, ammunition and transport squadrons, the underground fuel store, fourteen bowsers and the tanker convoy to the port."
+    notes:
+      zh: "油料与后勤大队的前身是[[poi_jz0gr5]]的基地后勤大队，大分裂时由联合共和国空军第 4 联队的后勤单位原样改编而来。南方战争期间，它的油料中队为过境的齐马罗沃飞机加油，大队因此得了南方战争服役章；此后经它转往卡波拉的燃料让大队和它的几任军官上了几个国家的制裁名单。大队长[[per_6y2grq]]2045 年升任副联队长以后仍然主管这个大队，基地里的人说油库的钥匙从来没换过手。地下油库的进出账一式三份，一份给联队，一份给总参谋部第四局，第三份谁也不知道放在哪里。"
+      en: "The Fuel and Logistics Group began as the base logistics group of [[poi_jz0gr5]], taken over whole from the logistics units of the United Republic air force's 4th Wing at the Sundering. In the Southern War its fuel squadron refuelled Tsimarovan aircraft in transit, which won it the Southern War Service Medal; the fuel it has since passed on to Kabola has put the group and several of its officers on more than one state's sanctions list. Its commander until 2045, [[per_6y2grq]], still has charge of it as deputy wing commander, and people on the base say the keys to the fuel store have never changed hands. The underground store's books are kept in three copies, one for the wing, one for the Fourth Bureau of the Defence Staff, and a third that no one knows where it is kept."

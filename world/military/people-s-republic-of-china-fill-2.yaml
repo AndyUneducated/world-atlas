@@ -1,0 +1,765 @@
+# Armed forces (M263): People's Republic of China (country:CN), part 2 of the subunits, laid over
+# world/military/people-s-republic-of-china.yaml (read that file first). China is one of the seven military powers, so
+# every level-2 force of 1,000 or more has subunits. This part: three Rocket Force bases (the 61st, 62nd and 64th) with
+# three missile brigades each; three detachments of the PAP Beijing Corps (Tiananmen guard, embassy guard, mobile) with
+# three groups each; three combined-arms brigades of the 81st Group Army (the 7th heavy, the 162nd 'Flood Brigade' of
+# 2022 and the 195th unmanned-vehicle trial brigade); three brigades of the Airborne Corps (the 127th of the Maoxian
+# jump in 2032, the 128th and the 133rd); and the Viking Islands Garrison's coastal defence battalion and rescue
+# helicopter group (the Red Wings). Real institutions and unit designations, fictional people. Mainland units take the
+# state as headquarters and draw no zone (the mainland has no shape on the map). Units the cards already mention keep
+# what the cards say (who commanded which brigade, base or detachment when). Cards:
+# world/people/cards/people-s-republic-of-china-fill-2.yaml.
+forces:
+  - id: mil_av9na6
+    state: "country:CN"
+    parent: mil_79vmp9
+    type: command
+    names: {zh: "火箭军第 61 基地", en: "Rocket Force 61st Base"}
+    aliases: {zh: ["第 61 基地", "火箭军六十一基地"], en: ["61st Base", "PLA Rocket Force 61st Base"]}
+    founded: "2016.01"
+    hq: "country:CN"
+    strength: 38000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "覃立峰", en: "Qin Lifeng"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "盛婉清", en: "Sheng Wanqing"}
+    motto: {zh: "东南一隅，引而不发", en: "In the south-eastern corner, drawn and not yet loosed"}
+    equipment:
+      zh: "第 611、613、617 旅等导弹旅，装备常规中程、短程弹道导弹和高超声速滑翔导弹，另有基地直属的工程团、技术支援团、通信团和训练基地。"
+      en: "Missile brigades among them the 611th, 613th and 617th, armed with conventional intermediate- and short-range ballistic missiles and hypersonic glide missiles, with the base's own engineer regiment, technical support regiment, signals regiment and training ground."
+    notes:
+      zh: "第 61 基地的前身是第二炮兵 1960 年代组建的第 52 基地，军种改革后改用今天的番号，基地机关驻安徽黄山。它的导弹旅散布在皖南、赣东北和浙中的山区，面向东南沿海，常规导弹的数量在火箭军各基地里最多。基地的发射阵地多在茶山和竹林里，进山的隧道口常被当地人当成水电站。[[per_35r047]]在 2035 年至 2041 年任基地司令员，现任司令员[[per_xcqpsg]]当排长就是在这个基地。"
+      en: "The 61st Base grew out of the Second Artillery's 52nd Base, formed in the 1960s, and took its present number in the service reform; its headquarters is at Huangshan in Anhui. Its missile brigades are spread over the hills of southern Anhui, north-eastern Jiangxi and central Zhejiang, facing the south-east coast, and it holds more conventional missiles than any other base of the Rocket Force. Its launch sites lie mostly among tea hills and bamboo groves, and local people often take the tunnel mouths for hydropower stations. [[per_35r047]] commanded the base from 2035 to 2041, and its present commander, [[per_xcqpsg]], started there as a platoon leader."
+
+  - id: mil_xtcf0b
+    state: "country:CN"
+    parent: mil_av9na6
+    type: brigade
+    names: {zh: "火箭军第 611 旅", en: "Rocket Force 611th Brigade"}
+    aliases: {zh: ["第 611 导弹旅"], en: ["611th Missile Brigade", "PLA Rocket Force 611th Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 9600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "喻国栋", en: "Yu Guodong"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "葛亦凡", en: "Ge Yifan"}
+    motto: {zh: "长江南岸，箭在弦上", en: "South bank of the Yangtze, the arrow on the string"}
+    equipment:
+      zh: "六个发射营、一个技术营、一个作战保障营和一个勤务保障营，装备常规中程弹道导弹和机动发射车，配属基地工程团的一个营负责阵地坑道的维护。"
+      en: "Six launch battalions, a technical battalion, a combat support battalion and a service support battalion, armed with conventional intermediate-range ballistic missiles on mobile launchers, with a battalion of the base's engineer regiment attached to maintain the tunnels of its sites."
+    notes:
+      zh: "第 611 旅驻安徽池州，前身是第二炮兵在皖南组建最早的导弹团之一，2017 年改编为旅。它的发射营轮流在九华山余脉的山谷里值班，每年汛期都要把一部分发射车转到地势高的备用阵地。旅里有一个传统，新兵入营要在长江边看一次日出，再进山。现任第 61 基地司令员[[per_xcqpsg]]在这个旅从排长干到营长，2019 年开着它的发射车参加了国庆七十周年阅兵。"
+      en: "The 611th Brigade is based at Chizhou in Anhui and descends from one of the first missile regiments the Second Artillery raised in southern Anhui; it became a brigade in 2017. Its launch battalions take turns on duty in the valleys of the Jiuhua foothills, and every flood season some of the launchers move to reserve sites on higher ground. By brigade custom recruits watch one sunrise over the Yangtze before they go into the hills. The present commander of the 61st Base, [[per_xcqpsg]], rose here from platoon leader to battalion commander and drove one of its launchers in the parade for the seventieth National Day in 2019."
+
+  - id: mil_aj5f24
+    state: "country:CN"
+    parent: mil_av9na6
+    type: brigade
+    names: {zh: "火箭军第 613 旅", en: "Rocket Force 613th Brigade"}
+    aliases: {zh: ["第 613 导弹旅"], en: ["613th Missile Brigade", "PLA Rocket Force 613th Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 9200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "柏雪松", en: "Bai Xuesong"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "蓝秀娟", en: "Lan Xiujuan"}
+    motto: {zh: "一声令下，万箭齐发", en: "One word of command, and ten thousand arrows fly"}
+    equipment:
+      zh: "六个发射营和一个技术营，装备常规短程弹道导弹，发射车数量在火箭军各旅中最多；另有一个模拟训练中心。"
+      en: "Six launch battalions and a technical battalion armed with conventional short-range ballistic missiles, with more launchers than any other brigade of the Rocket Force, and a simulation training centre."
+    notes:
+      zh: "第 613 旅驻江西上饶，是火箭军发射车最多的旅，以快速齐射见长。它的阵地在武夷山北麓和三清山一带，营区边上就是茶园和油菜田，每年春天演习时发射车要从花田里开过去。2027 年至 2030 年任旅长的[[per_xcqpsg]]首创了「夜间无灯转场」，此后成了全军种的训练科目。旅里的模拟训练中心是基地最早建成的一个，各旅新提的发射营长都要先到这里练一个月。"
+      en: "The 613th Brigade, based at Shangrao in Jiangxi, has the most launchers of any brigade in the Rocket Force and is known for rapid salvoes. Its sites lie on the northern slopes of the Wuyi Mountains and around Sanqing Shan, with tea gardens and rape fields beside its camps, and in the spring exercises its launchers drive through fields in flower. [[per_xcqpsg]], its commander from 2027 to 2030, devised the 'lightless night move', since made a training subject across the service. Its simulation centre was the first built in the base, and every newly appointed launch battalion commander in the base spends a month there first."
+
+  - id: mil_scjwrv
+    state: "country:CN"
+    parent: mil_av9na6
+    type: brigade
+    names: {zh: "火箭军第 617 旅", en: "Rocket Force 617th Brigade"}
+    aliases: {zh: ["第 617 导弹旅"], en: ["617th Missile Brigade", "PLA Rocket Force 617th Brigade"]}
+    founded: "2027.08"
+    hq: "country:CN"
+    strength: 8700
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "廖启航", en: "Liao Qihang"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "车明哲", en: "Che Mingzhe"}
+    motto: {zh: "快过声音，准过尺子", en: "Faster than sound, truer than a ruler"}
+    equipment:
+      zh: "四个发射营、一个技术营、一个测试营和一个作战保障营，装备高超声速滑翔导弹和配套的机动发射、测控车辆。"
+      en: "Four launch battalions, a technical battalion, a test battalion and a combat support battalion, armed with hypersonic glide missiles and their mobile launch and tracking vehicles."
+    notes:
+      zh: "第 617 旅 2027 年 8 月在浙江金华组建，是火箭军第一个整旅装备高超声速滑翔导弹的旅，组建时从各基地抽调了一批技术骨干。旅里的测试营人数和发射营差不多，每一枚弹进库前都要在山洞里的测试间里过一遍。现任旅长[[per_cyvanq]]是它的第一批营长之一，从组建那年起就没离开过这个旅。官兵的平均年龄在第 61 基地最小，营区里的篮球赛和编程比赛一样热闹。"
+      en: "The 617th Brigade was formed at Jinhua in Zhejiang in August 2027 as the Rocket Force's first brigade armed throughout with hypersonic glide missiles, drawing technical specialists from every base. Its test battalion is nearly as large as a launch battalion, and every round goes through the test bays in the caverns before it enters the store. Its present commander, [[per_cyvanq]], was one of its first battalion commanders and has not left the brigade since it was formed. Its soldiers are the youngest on average in the 61st Base, and the camp's coding contests draw as big a crowd as its basketball games."
+
+  - id: mil_et152p
+    state: "country:CN"
+    parent: mil_79vmp9
+    type: command
+    names: {zh: "火箭军第 62 基地", en: "Rocket Force 62nd Base"}
+    aliases: {zh: ["第 62 基地", "火箭军六十二基地"], en: ["62nd Base", "PLA Rocket Force 62nd Base"]}
+    founded: "2016.01"
+    hq: "country:CN"
+    strength: 36000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "牟俊峰", en: "Mou Junfeng"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "普兰芬", en: "Pu Lanfen"}
+    motto: {zh: "高原深谷，一呼百应", en: "High plateau and deep valley, a hundred answer one call"}
+    equipment:
+      zh: "第 621、622、625 旅等导弹旅，装备洲际弹道导弹、中程弹道导弹和陆基巡航导弹，另有基地直属的工程团、气象水文队和高原训练场。"
+      en: "Missile brigades among them the 621st, 622nd and 625th, armed with intercontinental and intermediate-range ballistic missiles and ground-launched cruise missiles, with the base's own engineer regiment, weather and hydrology team and high-altitude training ground."
+    notes:
+      zh: "第 62 基地的前身是第二炮兵 1960 年代组建的第 53 基地，机关驻云南昆明，导弹旅分布在云贵高原和川南的山谷里。这里雨季长、雾多、山路险，基地的发射车驾驶员被全军种公认为技术最好。现任火箭军参谋长[[per_5fdbpd]]在这个基地从排长干到基地参谋长，前后十六年。基地的气象水文队是火箭军唯一的一支，专门给山里的阵地报雨、报雾、报塌方。"
+      en: "The 62nd Base grew out of the Second Artillery's 53rd Base, formed in the 1960s; its headquarters is at Kunming in Yunnan, and its missile brigades are spread over the valleys of the Yunnan-Guizhou plateau and southern Sichuan. The rainy season is long here, the fog thick and the mountain roads dangerous, and the base's launcher drivers are acknowledged across the service as the most skilled. The present Chief of Staff of the Rocket Force, [[per_5fdbpd]], spent sixteen years in this base, from platoon leader to its chief of staff. Its weather and hydrology team is the only one in the Rocket Force, forecasting rain, fog and landslides for the sites in the mountains."
+
+  - id: mil_tme2v7
+    state: "country:CN"
+    parent: mil_et152p
+    type: brigade
+    names: {zh: "火箭军第 621 旅", en: "Rocket Force 621st Brigade"}
+    aliases: {zh: ["第 621 导弹旅"], en: ["621st Missile Brigade", "PLA Rocket Force 621st Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 9000
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "晏子豪", en: "Yan Zihao"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "庞海燕", en: "Pang Haiyan"}
+    motto: {zh: "江源之上，国之重器", en: "Above the river's source, the nation's great instrument"}
+    equipment:
+      zh: "五个发射营、一个技术营、一个作战保障营和一个勤务保障营，装备机动洲际弹道导弹及其公路机动发射车，另有一个坑道工程营。"
+      en: "Five launch battalions, a technical battalion, a combat support battalion and a service support battalion, armed with mobile intercontinental ballistic missiles and their road-mobile launchers, with a tunnel engineer battalion."
+    notes:
+      zh: "第 621 旅驻四川宜宾，是第 62 基地唯一的洲际导弹旅，阵地在金沙江和岷江交汇处以南的山里。它执行的是战略值班，营区管理比其他旅严得多，家属探亲要提前一个月报批。旅里的坑道工程营一年到头在山里打洞、补洞，号称「打了一条成昆铁路那么长」。每年一次的长途机动拉练要穿过大凉山，沿途彝族村寨的孩子会在路边看发射车。"
+      en: "The 621st Brigade is based at Yibin in Sichuan and is the 62nd Base's only intercontinental missile brigade, its sites in the hills south of where the Jinsha and Min rivers meet. It stands strategic duty, so its camps are run far more strictly than other brigades', and families must apply a month ahead to visit. Its tunnel engineer battalion digs and repairs tunnels in the mountains all year round and claims to have dug as far as the Chengdu-Kunming railway. Once a year its long-distance mobility exercise crosses the Greater Liangshan, and the children of the Yi villages along the way line the road to watch the launchers go by."
+
+  - id: mil_24hsy9
+    state: "country:CN"
+    parent: mil_et152p
+    type: brigade
+    names: {zh: "火箭军第 622 旅", en: "Rocket Force 622nd Brigade"}
+    aliases: {zh: ["第 622 导弹旅"], en: ["622nd Missile Brigade", "PLA Rocket Force 622nd Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 8800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "韦金海", en: "Wei Jinhai"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "苏晨阳", en: "Su Chenyang"}
+    motto: {zh: "雾里藏锋", en: "A blade hidden in the fog"}
+    equipment:
+      zh: "六个发射营、一个技术营和一个作战保障营，装备常规中程弹道导弹，擅长在雨雾天气里机动发射。"
+      en: "Six launch battalions, a technical battalion and a combat support battalion armed with conventional intermediate-range ballistic missiles, practised in mobile launches in rain and fog."
+    notes:
+      zh: "第 622 旅驻云南玉溪，阵地在哀牢山和抚仙湖之间的山谷里，一年有一半的日子起雾。现任火箭军参谋长[[per_5fdbpd]]在 2021 年至 2026 年任旅长，把「雾中机动」练成了旅里的看家本领，现任旅长[[per_aqgdqn]]那时是他手下的排长和连长。旅部门口有一棵老榕树，是第二炮兵时代的老兵种的，每任旅长交接都在树下合影。"
+      en: "The 622nd Brigade is based at Yuxi in Yunnan, its sites in the valleys between the Ailao Mountains and Fuxian Lake, where fog lies half the days of the year. The present Chief of Staff of the Rocket Force, [[per_5fdbpd]], commanded it from 2021 to 2026 and made moving in fog its speciality; its present commander, [[per_aqgdqn]], served under him then as a platoon leader and company commander. An old banyan planted by veterans of the Second Artillery stands at the gate of its headquarters, and every handover of command is photographed beneath it."
+
+  - id: mil_ers54b
+    state: "country:CN"
+    parent: mil_et152p
+    type: brigade
+    names: {zh: "火箭军第 625 旅", en: "Rocket Force 625th Brigade"}
+    aliases: {zh: ["第 625 导弹旅"], en: ["625th Missile Brigade", "PLA Rocket Force 625th Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 8300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "钟岚", en: "Zhong Lan"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "龙振宇", en: "Long Zhenyu"}
+    motto: {zh: "贴地千里，一击无声", en: "A thousand li skimming the ground, a silent strike"}
+    equipment:
+      zh: "五个发射营、一个技术营、一个航路规划中心和一个作战保障营，装备陆基巡航导弹。"
+      en: "Five launch battalions, a technical battalion, a route-planning centre and a combat support battalion, armed with ground-launched cruise missiles."
+    notes:
+      zh: "第 625 旅驻云南建水，是第 62 基地的巡航导弹旅，营区在红河北岸的丘陵里。巡航导弹贴着地形飞，旅里的航路规划中心要把方圆几千里的山形水势都装进数据库，是全旅最年轻、学历最高的单位。建水的紫陶和古城出名，旅里每年给退伍老兵送一只刻着营号的紫陶茶杯。现任旅长[[per_1rwr2v]]是火箭军第一位女巡航导弹旅旅长。"
+      en: "The 625th Brigade is based at Jianshui in Yunnan, the 62nd Base's cruise missile brigade, with its camps in the hills north of the Red River. Cruise missiles fly hugging the ground, so its route-planning centre has to hold the lie of the land for thousands of li around in its databases, and is the youngest and best-educated unit in the brigade. Jianshui is known for its purple pottery and its old town, and every year the brigade gives each departing veteran a purple-clay teacup engraved with the number of his battalion. Its present commander, [[per_1rwr2v]], is the first woman to command a cruise missile brigade in the Rocket Force."
+
+  - id: mil_2s3ecv
+    state: "country:CN"
+    parent: mil_79vmp9
+    type: command
+    names: {zh: "火箭军第 64 基地", en: "Rocket Force 64th Base"}
+    aliases: {zh: ["第 64 基地", "火箭军六十四基地"], en: ["64th Base", "PLA Rocket Force 64th Base"]}
+    founded: "2016.01"
+    hq: "country:CN"
+    strength: 34000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "窦永刚", en: "Dou Yonggang"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "纳雪梅", en: "Na Xuemei"}
+    motto: {zh: "戈壁为家，大漠为阵", en: "The gravel desert our home, the great sands our battlefield"}
+    equipment:
+      zh: "第 641、643、646 旅等导弹旅，装备洲际弹道导弹、中远程弹道导弹和常规中程弹道导弹，另有基地直属的工程团、沙漠训练场和一个大型测试中心。"
+      en: "Missile brigades among them the 641st, 643rd and 646th, armed with intercontinental, intermediate-to-long-range and conventional intermediate-range ballistic missiles, with the base's own engineer regiment, desert training ground and a large test centre."
+    notes:
+      zh: "第 64 基地的前身是第二炮兵 1960 年代组建的第 56 基地，机关驻甘肃兰州，导弹旅分布在陕西、甘肃、青海和新疆，是火箭军地盘最大的基地。它的部队常年在戈壁和黄土沟里练机动发射，一次拉练动辄上千公里。现任火箭军司令员[[per_2y9mkd]]和参谋长[[per_5fdbpd]]都当过基地司令员，基地机关的人说这里是「司令员的摇篮」。基地的沙漠训练场有一座用退役发射车改成的纪念碑。"
+      en: "The 64th Base grew out of the Second Artillery's 56th Base, formed in the 1960s; its headquarters is at Lanzhou in Gansu, and its missile brigades are spread across Shaanxi, Gansu, Qinghai and Xinjiang, making it the Rocket Force's largest base by area. Its units drill mobile launches year-round in the gravel deserts and loess gullies, and a single exercise can run more than a thousand kilometres. The present Commander of the Rocket Force, [[per_2y9mkd]], and its Chief of Staff, [[per_5fdbpd]], both commanded the base, and its staff call it 'the cradle of commanders'. A retired launcher stands as a monument on its desert training ground."
+
+  - id: mil_epd4qx
+    state: "country:CN"
+    parent: mil_2s3ecv
+    type: brigade
+    names: {zh: "火箭军第 641 旅", en: "Rocket Force 641st Brigade"}
+    aliases: {zh: ["第 641 导弹旅"], en: ["641st Missile Brigade", "PLA Rocket Force 641st Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 8600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "惠东升", en: "Hui Dongsheng"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "祁宏宇", en: "Qi Hongyu"}
+    motto: {zh: "黄河岸边，镇国之剑", en: "On the Yellow River's bank, the sword that guards the nation"}
+    equipment:
+      zh: "五个发射营、一个技术营和一个勤务保障营，装备公路机动的洲际弹道导弹，另有一个在黄土塬下修建的地下指挥所。"
+      en: "Five launch battalions, a technical battalion and a service support battalion armed with road-mobile intercontinental ballistic missiles, with an underground command post dug beneath the loess tableland."
+    notes:
+      zh: "第 641 旅驻陕西韩城，阵地在黄河西岸的黄土塬和沟壑里，执行战略值班。旅部的地下指挥所是在黄土里挖出来的，冬暖夏凉，值班员说比地面上的营房还舒服。韩城是司马迁的故乡，旅里每年清明组织新兵去司马迁祠，讲「究天人之际」。现任火箭军司令员[[per_2y9mkd]]任第 64 基地司令员时，每年都在这个旅的阵地上过春节。"
+      en: "The 641st Brigade is based at Hancheng in Shaanxi, its sites among the loess tablelands and gullies on the west bank of the Yellow River, and it stands strategic duty. Its underground command post was dug into the loess, warm in winter and cool in summer, and the duty officers say it is more comfortable than the barracks above ground. Hancheng is the home town of the historian Sima Qian, and every Qingming the brigade takes its recruits to his shrine. The present Commander of the Rocket Force, [[per_2y9mkd]], spent every Spring Festival at this brigade's sites when he commanded the 64th Base."
+
+  - id: mil_zsndwp
+    state: "country:CN"
+    parent: mil_2s3ecv
+    type: brigade
+    names: {zh: "火箭军第 643 旅", en: "Rocket Force 643rd Brigade"}
+    aliases: {zh: ["第 643 导弹旅"], en: ["643rd Missile Brigade", "PLA Rocket Force 643rd Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 8200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "景慧敏", en: "Jing Huimin"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "拜学武", en: "Bai Xuewu"}
+    motto: {zh: "陇上长缨", en: "The long tassel on the Long uplands"}
+    equipment:
+      zh: "五个发射营、一个技术营、一个作战保障营和一个勤务保障营，装备中远程弹道导弹，可以执行核常两种任务。"
+      en: "Five launch battalions, a technical battalion, a combat support battalion and a service support battalion, armed with intermediate-to-long-range ballistic missiles able to carry nuclear or conventional warheads."
+    notes:
+      zh: "第 643 旅驻甘肃天水，阵地在秦岭西段北麓和渭河两岸的山里，是第 64 基地最靠东的旅。它的发射营都能执行核常两种任务，训练量比别的旅多一半，旅里的口号是「两套本事，一副肩膀」。天水的苹果和麦积山出名，旅里的老兵退伍后不少留在当地种苹果。现任旅长[[per_b9mx6f]]是第 64 基地第一位女旅长。"
+      en: "The 643rd Brigade is based at Tianshui in Gansu, its sites in the hills on the northern slopes of the western Qinling and along the Wei River, the easternmost brigade of the 64th Base. Every one of its launch battalions can carry out both nuclear and conventional missions, so it trains half as much again as other brigades, and its watchword is 'two skills, one pair of shoulders'. Tianshui is known for its apples and the Maiji grottoes, and many of the brigade's veterans stay on to grow apples when they leave. Its present commander, [[per_b9mx6f]], is the first woman to command a brigade of the 64th Base."
+
+  - id: mil_eakzx1
+    state: "country:CN"
+    parent: mil_2s3ecv
+    type: brigade
+    names: {zh: "火箭军第 646 旅", en: "Rocket Force 646th Brigade"}
+    aliases: {zh: ["第 646 导弹旅"], en: ["646th Missile Brigade", "PLA Rocket Force 646th Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 7800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "巩剑波", en: "Gong Jianbo"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "尚可欣", en: "Shang Kexin"}
+    motto: {zh: "天山南北，箭指八方", en: "North and south of the Tianshan, our arrows point eight ways"}
+    equipment:
+      zh: "五个发射营、一个技术营和一个作战保障营，装备常规中程弹道导弹和反舰弹道导弹的陆上训练型号，另有一个沙漠机动保障营。"
+      en: "Five launch battalions, a technical battalion and a combat support battalion armed with conventional intermediate-range ballistic missiles and land training versions of the anti-ship ballistic missile, with a desert mobility support battalion."
+    notes:
+      zh: "第 646 旅驻新疆库尔勒，是火箭军最西面的导弹旅，阵地在塔克拉玛干沙漠北缘和天山南麓之间。夏天地表温度七十多度，冬天零下二十多度，发射车的轮胎一年要换两次。旅里的沙漠机动保障营会在沙丘里挖井，库尔勒的香梨园里也常能看到它的官兵帮着摘梨。现任旅长[[per_380pvt]]是兵团子弟，从小在石河子长大。"
+      en: "The 646th Brigade is based at Korla in Xinjiang, the Rocket Force's westernmost missile brigade, its sites between the northern edge of the Taklamakan and the southern foot of the Tianshan. The ground reaches more than seventy degrees in summer and falls below minus twenty in winter, and the launchers' tyres are changed twice a year. Its desert mobility support battalion digs wells among the dunes, and its soldiers are often seen helping with the harvest in Korla's fragrant-pear orchards. Its present commander, [[per_380pvt]], is a child of the Production and Construction Corps who grew up in Shihezi."
+
+  - id: mil_228tj2
+    state: "country:CN"
+    parent: mil_2wydf9
+    type: gendarmerie
+    names: {zh: "武警北京市总队天安门警卫支队", en: "Tiananmen Guard Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["天安门警卫支队", "北京市总队天安门警卫支队"], en: ["Tiananmen Guard Detachment", "PAP Tiananmen Guard Detachment"]}
+    founded: "1983.04"
+    hq: "country:CN"
+    strength: 8000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "邢卫东", en: "Xing Weidong"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "鄂丽娜", en: "E Lina"}
+    motto: {zh: "站如松，守如山", en: "Stand like a pine, hold like a mountain"}
+    honours:
+      - {zh: "集体一等功（2049，国庆一百周年安保）", en: "First-Class Merit, collective (2049, security for the centenary National Day)"}
+    equipment:
+      zh: "三个大队、一个警卫勤务保障中队和一个礼仪训练队，负责天安门广场、人民大会堂、长安街沿线和故宫一带的武装警卫。"
+      en: "Three groups, a guard support company and a drill training team, providing the armed guard of Tiananmen Square, the Great Hall of the People, the Chang'an Avenue frontage and the Palace Museum."
+    notes:
+      zh: "天安门警卫支队是武警北京市总队人数最多的支队，天安门广场上一动不动的哨兵就出自这里。哨兵入哨前要练三个月站姿，帽檐下夹一张纸、领口别一枚针，站两个小时纸不能掉。现任北京市总队政委[[per_q4az95]]在这里当了七年中队指导员和大队教导员。2049 年国庆一百周年阅兵前后，支队连续执勤四十多天，全支队获集体一等功。"
+      en: "The Tiananmen Guard Detachment is the largest of the PAP Beijing Corps' detachments, and the motionless sentries on Tiananmen Square come from it. Before mounting guard a sentry drills his stance for three months, with a sheet of paper under the cap brim and a pin at the collar, and the paper must not fall in two hours. The present Political Commissar of the Beijing Corps, [[per_q4az95]], spent seven years here as a company political instructor and group political officer. Around the parade for the centenary National Day in 2049 the detachment stood duty for more than forty days on end, and it was awarded a collective First-Class Merit."
+
+  - id: mil_rz49fp
+    state: "country:CN"
+    parent: mil_228tj2
+    type: battalion
+    names: {zh: "武警北京市总队天安门警卫支队第一大队", en: "1st Group, Tiananmen Guard Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["天安门警卫支队第一大队", "天安门广场哨兵大队"], en: ["Tiananmen Square Sentry Group"]}
+    founded: "1983.04"
+    hq: "country:CN"
+    strength: 2000
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "祝家豪", en: "Zhu Jiahao"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "牛振国", en: "Niu Zhenguo"}
+    motto: {zh: "广场无小事", en: "On the Square nothing is small"}
+    equipment:
+      zh: "五个警卫中队，负责天安门广场、人民英雄纪念碑和金水桥的固定哨与流动哨。"
+      en: "Five guard companies manning the fixed and mobile posts on Tiananmen Square, at the Monument to the People's Heroes and at the Golden Water Bridges."
+    notes:
+      zh: "第一大队守的是天安门广场本身，固定哨的位置几十年没变过，金水桥前那两个哨位被官兵叫作「国门第一哨」。大队的哨兵平均身高一米八，冬天站哨穿的大衣有五公斤重。每年清明和国庆，人民英雄纪念碑前的献花仪式由它担任警戒。大队营区墙上挂着历任哨兵的名牌，已经挂满了三面墙。"
+      en: "The 1st Group guards Tiananmen Square itself, and the positions of its fixed posts have not moved in decades; the two posts in front of the Golden Water Bridges are known to the men as 'the first post at the nation's gate'. Its sentries average 1.8 metres tall, and the greatcoats they wear on winter duty weigh five kilograms. Every Qingming and National Day it provides the cordon for the wreath-laying at the Monument to the People's Heroes. The name plates of every sentry who has served in it hang in its barracks and have filled three walls."
+
+  - id: mil_zk4zx2
+    state: "country:CN"
+    parent: mil_228tj2
+    type: battalion
+    names: {zh: "武警北京市总队天安门警卫支队第二大队", en: "2nd Group, Tiananmen Guard Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["天安门警卫支队第二大队", "大会堂警卫大队"], en: ["Great Hall Guard Group"]}
+    founded: "1983.04"
+    hq: "country:CN"
+    strength: 1950
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "侯晓蕾", en: "Hou Xiaolei"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "伏文斌", en: "Fu Wenbin"}
+    motto: {zh: "会场内外，万无一失", en: "Inside the hall and out, not one slip in ten thousand"}
+    equipment:
+      zh: "五个警卫中队和一个证件查验中队，负责人民大会堂、国家机关和长安街沿线的警卫，全国人大和全国政协会议期间加岗。"
+      en: "Five guard companies and a pass-checking company guarding the Great Hall of the People, the state buildings and the Chang'an Avenue frontage, with extra posts during the sessions of the National People's Congress and the CPPCC."
+    notes:
+      zh: "第二大队守人民大会堂和长安街两侧的国家机关，每年春天的全国两会是它一年里最忙的二十天。大队的证件查验中队能在三秒钟内认出一张假证，查验员要背下几百种证件的样式。现任大队长[[per_pet2c5]]是支队第一位女大队长，是北京房山人。大会堂东门的岗亭里有一本值勤日志，从 1983 年记到今天，已经装了四十多个档案盒。"
+      en: "The 2nd Group guards the Great Hall of the People and the state buildings on both sides of Chang'an Avenue, and the 'two sessions' each spring are the busiest twenty days of its year. Its pass-checking company can spot a forged pass in three seconds, and its checkers must memorise the designs of several hundred passes. Its present commander, [[per_pet2c5]], a native of Fangshan in Beijing, is the first woman to command a group in the detachment. The sentry box at the east gate of the Great Hall keeps a duty log written up every day since 1983, which now fills more than forty archive boxes."
+
+  - id: mil_9wbxwt
+    state: "country:CN"
+    parent: mil_228tj2
+    type: battalion
+    names: {zh: "武警北京市总队天安门警卫支队第三大队", en: "3rd Group, Tiananmen Guard Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["天安门警卫支队第三大队", "故宫警卫大队"], en: ["Palace Museum Guard Group"]}
+    founded: "1985.06"
+    hq: "country:CN"
+    strength: 1850
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "陈多吉", en: "Chen Duoji"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "郜婷", en: "Gao Ting"}
+    motto: {zh: "守护千年", en: "Guarding a thousand years"}
+    equipment:
+      zh: "四个警卫中队和一个消防中队，负责故宫、国家博物馆、天安门城楼和太庙一带的警卫与夜间巡逻。"
+      en: "Four guard companies and a fire company guarding the Palace Museum, the National Museum, the Tiananmen Gate tower and the Imperial Ancestral Temple, with night patrols."
+    notes:
+      zh: "第三大队 1985 年组建，负责故宫和国家博物馆的武装警卫，是支队里唯一自带消防中队的大队。故宫的夜间巡逻要走七公里，九千多间房子的门锁每晚都要查一遍，官兵说自己「比文物专家更熟悉紫禁城的夜里」。2047 年冬天大队的消防中队在故宫一处配电室起火时三分钟到场，没让火烧到古建筑。大队长[[per_fx10np]]是康巴藏族，会在宫墙下给新兵讲他家乡的寺院怎样防火。"
+      en: "The 3rd Group was formed in 1985 to provide the armed guard of the Palace Museum and the National Museum, and it is the only group in the detachment with its own fire company. The night patrol of the Palace Museum runs seven kilometres and the locks of its nine thousand rooms are checked every night, so its soldiers say they 'know the Forbidden City at night better than the curators'. In the winter of 2047 its fire company reached a burning switch room inside the Palace Museum in three minutes and kept the fire from the old buildings. Its commander, [[per_fx10np]], is a Khampa Tibetan, and under the palace walls he tells recruits how the monasteries of his home guard against fire."
+
+  - id: mil_6vzh6w
+    state: "country:CN"
+    parent: mil_2wydf9
+    type: gendarmerie
+    names: {zh: "武警北京市总队执勤第二支队", en: "2nd Guard Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["北京市总队执勤第二支队", "使馆区执勤支队"], en: ["Embassy District Guard Detachment", "PAP Beijing 2nd Guard Detachment"]}
+    founded: "1983.04"
+    hq: "country:CN"
+    strength: 7500
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "季博文", en: "Ji Bowen"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "卜雅琴", en: "Bu Yaqin"}
+    motto: {zh: "礼在门前，责在肩上", en: "Courtesy at the gate, duty on our shoulders"}
+    equipment:
+      zh: "三个大队、一个外语勤务中队和一个车辆查验中队，负责外国驻华使馆、国际组织驻华机构、外交公寓和两座国际机场外交通道的警卫。"
+      en: "Three groups, a foreign-language duty company and a vehicle inspection company, guarding the foreign embassies, the offices of international organisations, the diplomatic residences and the diplomatic channels of the two international airports."
+    notes:
+      zh: "执勤第二支队负责北京的外国使馆和外交机构，哨兵站在一百七十多个国家的使馆门口，是外国人见得最多的武警。支队要求每个哨兵会用英语说几句礼貌用语，外语勤务中队里有人会说阿拉伯语、西班牙语和斯瓦希里语。现任北京市总队司令员[[per_6bsm4y]]在 2030 年至 2035 年任支队长，北京市总队政治工作部主任[[per_vbdf4f]]在 2036 年至 2042 年任支队政委。拉诺瓦各国的使馆、联络处和商务代表处也在它的警卫名单上。"
+      en: "The 2nd Guard Detachment guards Beijing's foreign embassies and diplomatic offices; its sentries stand at the gates of the embassies of more than 170 countries and are the Armed Police that foreigners see most. Every sentry must have a few courteous phrases of English, and its foreign-language duty company has men and women who speak Arabic, Spanish and Swahili. The present Commander of the Beijing Corps, [[per_6bsm4y]], commanded the detachment from 2030 to 2035, and the Director of the Corps' Political Work Department, [[per_vbdf4f]], was its political commissar from 2036 to 2042. The embassies, liaison offices and trade missions of the states of Ranova are on its guard list too."
+
+  - id: mil_kx0z4s
+    state: "country:CN"
+    parent: mil_6vzh6w
+    type: battalion
+    names: {zh: "武警北京市总队执勤第二支队第一大队", en: "1st Group, 2nd Guard Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["执勤第二支队第一大队", "建国门外使馆区警卫大队"], en: ["Jianguomenwai Embassy Guard Group"]}
+    founded: "1983.04"
+    hq: "country:CN"
+    strength: 1900
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "戚海洋", en: "Qi Haiyang"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "冉静", en: "Ran Jing"}
+    motto: {zh: "一哨一国门", en: "Every post a nation's gate"}
+    equipment:
+      zh: "五个警卫中队，负责建国门外和日坛一带的使馆区及联合国驻华机构的固定哨和巡逻。"
+      en: "Five guard companies manning the fixed posts and patrols of the Jianguomenwai and Ritan embassy districts and the United Nations offices in China."
+    notes:
+      zh: "第一大队守的是北京最老的使馆区，建国门外和日坛公园周围的林荫道上，几十个使馆的门岗都归它。日坛使馆区的街道窄，树多，哨兵站在树荫里，夏天比别处凉快，冬天却要多扫一倍的落叶和雪。大队的老兵能叫出每个使馆门卫和司机的名字，逢年过节常收到使馆送来的点心。现任北京市总队司令员[[per_6bsm4y]]当排长和中队长时就在这个大队。"
+      en: "The 1st Group guards Beijing's oldest embassy district: the gate posts of several dozen embassies along the tree-lined streets of Jianguomenwai and around the Ritan Park are all its own. The streets of the Ritan district are narrow and shady, so its sentries stand cooler than elsewhere in summer but have twice the leaves and snow to sweep in winter. Its old hands know every embassy's doormen and drivers by name, and at festivals the embassies often send pastries round. The present Commander of the Beijing Corps, [[per_6bsm4y]], served in this group as a platoon leader and company commander."
+
+  - id: mil_v01ysq
+    state: "country:CN"
+    parent: mil_6vzh6w
+    type: battalion
+    names: {zh: "武警北京市总队执勤第二支队第二大队", en: "2nd Group, 2nd Guard Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["执勤第二支队第二大队", "三里屯使馆区警卫大队"], en: ["Sanlitun Embassy Guard Group"]}
+    founded: "1983.04"
+    hq: "country:CN"
+    strength: 1800
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "包斯琴", en: "Bao Siqin"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "时一鸣", en: "Shi Yiming"}
+    motto: {zh: "门前立正，心中有数", en: "Upright at the gate, sure in the head"}
+    equipment:
+      zh: "五个警卫中队和一个机动巡逻中队，负责三里屯、亮马桥两个使馆区和东北三环外新使馆区的警卫。"
+      en: "Five guard companies and a mobile patrol company guarding the Sanlitun and Liangmaqiao embassy districts and the new embassy district beyond the north-eastern Third Ring Road."
+    notes:
+      zh: "第二大队守三里屯和亮马桥的使馆区，周围是北京最热闹的酒吧街和商场，夜里的警卫比白天还忙。大队有一个机动巡逻中队，专门在使馆区里骑电动车巡逻，处置门前聚集和抗议。2040 年代亮马河北岸新建的使馆区也划给了它，拉诺瓦好几个国家的新使馆就在那里。现任大队长[[per_skgebf]]是科尔沁草原上长大的蒙古族，大队里的人说她骑电动车的样子「像在骑马」。"
+      en: "The 2nd Group guards the Sanlitun and Liangmaqiao embassy districts, ringed by Beijing's busiest bar streets and shopping centres, where guard duty is busier by night than by day. It has a mobile patrol company that rides electric scooters round the district to deal with crowds and protests at the gates. The new embassy district built north of the Liangma River in the 2040s was added to its charge, and several Ranovan states have their new embassies there. Its present commander, [[per_skgebf]], is a Mongol who grew up on the Horqin grasslands, and her soldiers say she rides her scooter 'as if she were on a horse'."
+
+  - id: mil_g7sx19
+    state: "country:CN"
+    parent: mil_6vzh6w
+    type: battalion
+    names: {zh: "武警北京市总队执勤第二支队第三大队", en: "3rd Group, 2nd Guard Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["执勤第二支队第三大队", "外交通道警卫大队"], en: ["Diplomatic Channel Guard Group"]}
+    founded: "2019.09"
+    hq: "country:CN"
+    strength: 1750
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "黎家俊", en: "Li Jiajun"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "冷思雨", en: "Leng Siyu"}
+    motto: {zh: "迎来送往，不差分毫", en: "Coming and going, not a hair's breadth wrong"}
+    equipment:
+      zh: "四个警卫中队，负责首都国际机场和大兴国际机场的外交通道、外交公寓和国际组织驻地的警卫。"
+      en: "Four guard companies guarding the diplomatic channels of Beijing Capital and Beijing Daxing international airports, the diplomatic residences and the compounds of international organisations."
+    notes:
+      zh: "第三大队 2019 年 9 月大兴国际机场启用时组建，负责两座国际机场的外交通道和散在城里的外交公寓。国事访问时，外国元首从走下舷梯到住进国宾馆，一路上的武警哨位都是它布的。大队官兵一年要在机场的停机坪上站几百个班，耳罩是标配，许多老兵的听力仍然受了损。现任大队长[[per_r88xym]]是海南五指山的黎族人，大队里第一个会说黎语的军官。"
+      en: "The 3rd Group was formed in September 2019 when Daxing International Airport opened, to guard the diplomatic channels of the two international airports and the diplomatic residences scattered across the city. On state visits it places every Armed Police post along a foreign head of state's way, from the foot of the aircraft steps to the state guesthouse. Its soldiers stand hundreds of shifts a year on the airport aprons; ear defenders are standard issue, yet many veterans' hearing has suffered. Its present commander, [[per_r88xym]], is a Li from Wuzhishan in Hainan and the first officer in the group who speaks Li."
+
+  - id: mil_ahv72q
+    state: "country:CN"
+    parent: mil_2wydf9
+    type: gendarmerie
+    names: {zh: "武警北京市总队机动支队", en: "Mobile Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["北京市总队机动支队"], en: ["PAP Beijing Mobile Detachment"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 6500
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "雷振邦", en: "Lei Zhenbang"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "华建英", en: "Hua Jianying"}
+    motto: {zh: "拉得出，冲得上，打得赢", en: "Ready to move, ready to charge, ready to win"}
+    equipment:
+      zh: "三个大队和一个装备保障中队，装备轻型装甲车、防暴车、无人机和山地救援器材，担负首都的处突、大型活动安保和抢险救灾。"
+      en: "Three groups and an equipment support company with light armoured vehicles, riot-control vehicles, drones and mountain rescue gear, handling emergencies, security for great occasions and disaster relief in the capital."
+    notes:
+      zh: "机动支队 2018 年 1 月武警改革时由几个执勤支队的机动中队合编而成，营区在昌平和门头沟，是北京市总队的拳头。它没有固定哨位，平时练快速出动，一声令下十五分钟内第一批车辆出营门。2023 年夏天北京西部山区特大暴雨，它的前身部队在门头沟和房山的山沟里救出了上千名被困群众。2022 年北京冬奥会时它负责延庆赛区的安保，2049 年国庆一百周年时负责长安街东段的人流管控。"
+      en: "The Mobile Detachment was formed in January 2018, in the Armed Police reform, from the mobile companies of several guard detachments; its camps are at Changping and Mentougou, and it is the Beijing Corps' clenched fist. It has no fixed posts and drills rapid turnout, with its first vehicles out of the gate within fifteen minutes of an order. In the great rainstorm in Beijing's western hills in the summer of 2023 its troops brought more than a thousand stranded people out of the valleys of Mentougou and Fangshan. It handled security for the Yanqing venues of the 2022 Winter Olympics and crowd control on the eastern stretch of Chang'an Avenue for the centenary National Day in 2049."
+
+  - id: mil_zazf0y
+    state: "country:CN"
+    parent: mil_ahv72q
+    type: battalion
+    names: {zh: "武警北京市总队机动支队第一大队", en: "1st Group, Mobile Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["机动支队第一大队", "北京市总队快速反应大队"], en: ["Beijing Quick Reaction Group"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 1650
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "薛雨农", en: "Xue Yunong"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "沙光荣", en: "Sha Guangrong"}
+    motto: {zh: "十五分钟", en: "Fifteen minutes"}
+    equipment:
+      zh: "四个机动中队和一个装甲车中队，装备轻型装甲车、破障车和侦察无人机，二十四小时值班。"
+      en: "Four mobile companies and an armoured vehicle company with light armoured vehicles, obstacle-breaching vehicles and reconnaissance drones, on duty around the clock."
+    notes:
+      zh: "第一大队是北京市总队的快速反应大队，营区在昌平沙河，一个中队永远处在十五分钟出动的状态。大队的口号就是「十五分钟」，营门口挂着一块倒计时牌，每次紧急出动都在上面记下用时。它的装甲车中队开的是轻型轮式装甲车，车身漆成橄榄绿，车头写着「武警」。现任大队长[[per_n81wb3]]是晋东南人，爱吃长治的驴肉火烧，每次出动回来都请全中队吃一顿。"
+      en: "The 1st Group is the Beijing Corps' quick reaction group, based at Shahe in Changping, with one company always at fifteen minutes' notice to move. Its motto is simply 'Fifteen minutes', and a countdown board hangs at its gate on which the time of every emergency turnout is chalked up. Its armoured vehicle company drives light wheeled armoured cars painted olive green with 'Armed Police' on the nose. Its present commander, [[per_n81wb3]], comes from south-eastern Shanxi and loves the donkey-meat flatbreads of Changzhi; after every turnout he treats the whole company to a meal of them."
+
+  - id: mil_6f3wda
+    state: "country:CN"
+    parent: mil_ahv72q
+    type: battalion
+    names: {zh: "武警北京市总队机动支队第二大队", en: "2nd Group, Mobile Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["机动支队第二大队", "北京市总队大型活动安保大队"], en: ["Beijing Great Occasions Security Group"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 1600
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "申美玲", en: "Shen Meiling"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "闵浩", en: "Min Hao"}
+    motto: {zh: "人山人海，秩序井然", en: "A sea of people, in perfect order"}
+    equipment:
+      zh: "四个机动中队和一个人流管控中队，装备防暴车、隔离护栏车、人流监测无人机和移动指挥车。"
+      en: "Four mobile companies and a crowd management company with riot-control vehicles, barrier trucks, crowd-monitoring drones and mobile command vehicles."
+    notes:
+      zh: "第二大队专门负责首都的大型活动安保：体育赛事、演唱会、庙会、国庆和春节的人流高峰。它的人流管控中队会用无人机数人头，能提前十分钟判断哪个路口要堵。2022 年冬奥会、2049 年国庆一百周年和每年的工人体育场比赛它都在场。大队长[[per_kdjpqm]]是延边的朝鲜族，带队时用一面小黄旗指挥，大队里的人都认得那面旗。"
+      en: "The 2nd Group specialises in security for the capital's great occasions: sports events, concerts, temple fairs and the crowds of National Day and Spring Festival. Its crowd management company counts heads with drones and can tell ten minutes ahead which junction is going to jam. It was on duty at the 2022 Winter Olympics, at the centenary National Day in 2049 and at every match at the Workers' Stadium. Its commander, [[per_kdjpqm]], is a Korean from Yanbian who directs her people with a small yellow flag that everyone in the group knows."
+
+  - id: mil_jxhdhe
+    state: "country:CN"
+    parent: mil_ahv72q
+    type: battalion
+    names: {zh: "武警北京市总队机动支队第三大队", en: "3rd Group, Mobile Detachment, PAP Beijing Corps"}
+    aliases: {zh: ["机动支队第三大队", "北京市总队山地救援大队"], en: ["Beijing Mountain Rescue Group"]}
+    founded: "2018.01"
+    hq: "country:CN"
+    strength: 1450
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "门立军", en: "Men Lijun"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "段玉洁", en: "Duan Yujie"}
+    motto: {zh: "山再高，路再断，人要救出来", en: "However high the hill or broken the road, we bring them out"}
+    honours:
+      - {zh: "集体一等功（2023，北京西部山区特大暴雨抢险救援）", en: "First-Class Merit, collective (2023, rescue work in the great rainstorm in Beijing's western hills)"}
+    equipment:
+      zh: "三个机动中队和一个山地救援中队，装备冲锋舟、绳索救援器材、全地形车和搜救无人机，营区在门头沟。"
+      en: "Three mobile companies and a mountain rescue company with assault boats, rope rescue gear, all-terrain vehicles and search drones, based at Mentougou."
+    notes:
+      zh: "第三大队驻门头沟，守着北京西部和北部的山区，平时练山地处突，汛期和冬天搜救被困的游客和山民。2023 年 7 月底北京西部特大暴雨，大队的前身中队在妙峰山和清水河谷里连续救援了九天，获集体一等功。它的山地救援中队每年要在百花山、灵山和海坨山救下几十个迷路的驴友。大队长[[per_ytejz0]]就是门头沟人，2023 年那场暴雨冲走了他家的老屋。"
+      en: "The 3rd Group is based at Mentougou and watches over Beijing's western and northern hills, drilling mountain emergencies in ordinary times and searching for stranded walkers and villagers in the flood season and in winter. In the great rainstorm in Beijing's west at the end of July 2023 the companies it grew from worked for nine days without a break around Miaofeng Shan and the Qingshui valley, and were awarded a collective First-Class Merit. Every year its mountain rescue company brings down dozens of lost hikers from Baihua Shan, Ling Shan and Haituo Shan. Its commander, [[per_ytejz0]], is a Mentougou man whose family's old house was washed away by the 2023 storm."
+
+  - id: mil_bq8ka9
+    state: "country:CN"
+    parent: mil_ngqjd6
+    type: brigade
+    names: {zh: "陆军第 81 集团军合成第 7 旅", en: "7th Combined-Arms Brigade, 81st Group Army"}
+    aliases: {zh: ["第 81 集团军合成第 7 旅", "重型合成第 7 旅"], en: ["PLA 7th Combined-Arms Brigade", "7th Heavy Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 6400
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "寇建勋", en: "Kou Jianxun"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "庄一帆", en: "Zhuang Yifan"}
+    motto: {zh: "铁甲开路，所向无前", en: "Armour leads the way, and nothing stands before it"}
+    equipment:
+      zh: "加强重型合成旅：四个重型合成营、一个炮兵营、一个防空营、一个侦察营、一个作战支援营和一个勤务保障营，战时还配属集团军炮兵旅和陆航旅的分队；装备主战坦克、履带式步兵战车和自行榴弹炮。"
+      en: "A reinforced heavy combined-arms brigade: four heavy combined-arms battalions, an artillery battalion, an air-defence battalion, a reconnaissance battalion, a combat support battalion and a service support battalion, with elements of the group army's artillery and army aviation brigades attached in war; equipped with main battle tanks, tracked infantry fighting vehicles and self-propelled howitzers."
+    notes:
+      zh: "合成第 7 旅是第 81 集团军唯一的重型旅，驻张家口宣化，坦克训练场在坝上草原的边上。它由原第 65 集团军的一个装甲师改编，老坦克兵的传统保留得最完整，营区里至今有一辆 1950 年代的坦克当纪念。坝上冬天零下三十度，坦克发动机要提前两个小时预热，旅里人说「先暖车，再暖人」。现任旅长[[per_7ybhzy]]是宣化本地人，小时候在营区外的山坡上看坦克演习长大。"
+      en: "The 7th Combined-Arms Brigade is the 81st Group Army's only heavy brigade, based at Xuanhua near Zhangjiakou, with its tank ranges at the edge of the Bashang grasslands. It was formed from an armoured division of the old 65th Group Army and keeps the old tankmen's traditions best, with a tank of the 1950s still standing as a memorial in its camp. On the Bashang it is minus thirty in winter and the engines must be warmed for two hours before a move, so the brigade says 'warm the tank first, then the men'. Its present commander, [[per_7ybhzy]], is a Xuanhua man who grew up watching tank exercises from the hillside outside the camp."
+
+  - id: mil_63by7k
+    state: "country:CN"
+    parent: mil_ngqjd6
+    type: brigade
+    names: {zh: "陆军第 81 集团军合成第 162 旅", en: "162nd Combined-Arms Brigade, 81st Group Army"}
+    aliases: {zh: ["第 81 集团军合成第 162 旅", "第 81 集团军抗洪旅"], en: ["PLA 162nd Combined-Arms Brigade", "Flood Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 6100
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "关淑敏", en: "Guan Shumin"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "储亮", en: "Chu Liang"}
+    motto: {zh: "堤在人在", en: "While we live, the embankment stands"}
+    titles:
+      - {zh: "抗洪旅（军中的叫法）", en: "The Flood Brigade (as the army calls it)"}
+    honours:
+      - {zh: "集体一等功（2022，长江抗洪抢险）", en: "First-Class Merit, collective (2022, Yangtze flood relief)"}
+    equipment:
+      zh: "加强中型合成旅：四个中型合成营、一个炮兵营、一个防空营、一个侦察营、一个工兵营、一个作战支援营和一个勤务保障营；装备轮式步兵战车、轮式突击车和车载榴弹炮，另有一个抢险救援分队。"
+      en: "A reinforced medium combined-arms brigade: four medium combined-arms battalions, an artillery battalion, an air-defence battalion, a reconnaissance battalion, an engineer battalion, a combat support battalion and a service support battalion, with wheeled infantry fighting vehicles, wheeled assault guns and truck-mounted howitzers, and a disaster rescue team."
+    notes:
+      zh: "合成第 162 旅 2017 年由原第 27 集团军第 80 步兵师的两个团合编，旅部在保定满城。2022 年长江抗洪时它在湖北的长江大堤上守了四十多天，旅长是后来的国防部长[[per_1mf8yz]]，全旅获集体一等功，军中从此叫它「抗洪旅」。现任集团军军长[[per_3fsenv]]在 2031 年至 2036 年任旅长，集团军政委[[per_brz0bf]]当过旅政委。集团军军史馆里那面被洪水泡过的旗就是它的旅旗。"
+      en: "The 162nd Combined-Arms Brigade was formed in 2017 from two regiments of the old 80th Infantry Division of the 27th Group Army, with its headquarters at Mancheng near Baoding. In the Yangtze floods of 2022 it held the river embankment in Hubei for more than forty days under its commander [[per_1mf8yz]], later Minister of National Defence, and the whole brigade won a collective First-Class Merit; the army has called it 'the Flood Brigade' ever since. The present commander of the group army, [[per_3fsenv]], commanded the brigade from 2031 to 2036, and the group army's political commissar, [[per_brz0bf]], was its commissar. The flood-soaked flag in the group army's museum is this brigade's colour."
+
+  - id: mil_kevjpn
+    state: "country:CN"
+    parent: mil_ngqjd6
+    type: brigade
+    names: {zh: "陆军第 81 集团军合成第 195 旅", en: "195th Combined-Arms Brigade, 81st Group Army"}
+    aliases: {zh: ["第 81 集团军合成第 195 旅", "地面无人战车试点旅"], en: ["PLA 195th Combined-Arms Brigade", "Unmanned Ground Vehicle Trial Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 5600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "邬天宇", en: "Wu Tianyu"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "尹佳琪", en: "Yin Jiaqi"}
+    motto: {zh: "人在后，车在前", en: "Men behind, machines in front"}
+    equipment:
+      zh: "加强合成旅：四个有人与无人混编的合成营、一个无人战车营、一个炮兵营、一个防空营、一个作战支援营和一个装备维修营；装备轮式步兵战车、地面无人战车、巡飞弹和无人机，地面无人战车约四百辆。"
+      en: "A reinforced combined-arms brigade: four combined-arms battalions mixing crewed and uncrewed vehicles, an unmanned ground vehicle battalion, an artillery battalion, an air-defence battalion, a combat support battalion and an equipment repair battalion, with wheeled infantry fighting vehicles, about four hundred unmanned ground vehicles, loitering munitions and drones."
+    notes:
+      zh: "合成第 195 旅驻张家口怀来，2031 年被定为陆军第一个全旅装备地面无人战车的试点旅，2041 年完成换装。集团军参谋长[[per_y5v001]]在 2036 年至 2041 年任旅长，把无人战车的编组、维修和遥控通信写成了一套操典。旅里的装备维修营比步兵营人还多，营区里的维修车间日夜亮着灯。怀来是葡萄产区，旅里的无人战车常在葡萄园边的丘陵上练习协同，果农说「铁家伙比鸟还守规矩，从不进园子」。"
+      en: "The 195th Combined-Arms Brigade is based at Huailai near Zhangjiakou. In 2031 it was chosen as the army's first trial brigade to be equipped throughout with unmanned ground vehicles, and it finished converting in 2041. The group army's chief of staff, [[per_y5v001]], commanded it from 2036 to 2041 and wrote its manual on the grouping, repair and remote control of the machines. Its equipment repair battalion has more men than an infantry battalion, and the lights of its workshops burn day and night. Huailai is wine country, and the brigade's machines often drill on the hills beside the vineyards; the growers say 'the iron beasts keep better manners than the birds and never come into the rows'."
+
+  - id: mil_veb324
+    state: "country:CN"
+    parent: mil_vk2apg
+    type: brigade
+    names: {zh: "空降兵第 127 旅", en: "127th Airborne Brigade"}
+    aliases: {zh: ["空降兵军第 127 旅", "第 127 空降合成旅"], en: ["PLA 127th Airborne Brigade", "127th Airborne Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 9800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "符永强", en: "Fu Yongqiang"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "甄蓓", en: "Zhen Bei"}
+    motto: {zh: "路断了，我们来", en: "When the roads are cut, we come"}
+    titles:
+      - {zh: "茂县伞兵旅（军中的叫法）", en: "The Maoxian Brigade (as the army calls it)"}
+    honours:
+      - {zh: "集体一等功（2032，川西地震茂县空降救援）", en: "First-Class Merit, collective (2032, the airborne relief of Maoxian after the western Sichuan earthquake)"}
+    equipment:
+      zh: "四个空降合成营、一个伞降炮兵营、一个侦察营、一个作战支援营和一个勤务保障营，装备伞降突击车、伞降火炮、反坦克导弹和无人机。"
+      en: "Four airborne combined-arms battalions, a parachute artillery battalion, a reconnaissance battalion, a combat support battalion and a service support battalion, with air-droppable assault vehicles and guns, anti-tank missiles and drones."
+    notes:
+      zh: "空降兵第 127 旅驻湖北应城，2032 年川西地震时就是它的伞兵第一批跳进茂县的山谷，旅长是现任空降兵军军长[[per_h1psqe]]，旅参谋长[[per_1k3x86]]带着一个连第二个跳出舱门，全旅获集体一等功。两人先后任这个旅的旅长，旅里的人把那次空降叫「茂县跳」。旅部门口立着一块从茂县运来的石头，上面刻着那天的日期和第一架运输机的机号。"
+      en: "The 127th Airborne Brigade is based at Yingcheng in Hubei. In the western Sichuan earthquake of 2032 its paratroopers were the first to jump into the valleys of Maoxian, under their brigade commander [[per_h1psqe]], now Commander of the Airborne Corps, while the brigade chief of staff, [[per_1k3x86]], went out of the door second at the head of a company; the brigade won a collective First-Class Merit. Both men commanded the brigade in turn, and its soldiers call that drop 'the Maoxian jump'. A boulder brought from Maoxian stands at the gate of its headquarters, carved with the date and the tail number of the first transport."
+
+  - id: mil_jyd162
+    state: "country:CN"
+    parent: mil_vk2apg
+    type: brigade
+    names: {zh: "空降兵第 128 旅", en: "128th Airborne Brigade"}
+    aliases: {zh: ["空降兵军第 128 旅", "第 128 空降合成旅"], en: ["PLA 128th Airborne Brigade", "128th Airborne Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 9500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "蒲建川", en: "Pu Jianchuan"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "那英杰", en: "Na Yingjie"}
+    motto: {zh: "天兵天降", en: "Soldiers from heaven"}
+    equipment:
+      zh: "四个空降合成营、一个伞降炮兵营、一个伞降防空营、一个作战支援营和一个勤务保障营，装备伞降突击车、伞降迫榴炮和便携式防空导弹。"
+      en: "Four airborne combined-arms battalions, a parachute artillery battalion, a parachute air-defence battalion, a combat support battalion and a service support battalion, with air-droppable assault vehicles, gun-mortars and man-portable air-defence missiles."
+    notes:
+      zh: "空降兵第 128 旅驻湖北广水，由原空降兵第 15 军的一个团改编，是空降兵军资格最老的旅之一。现任空降兵军军长[[per_h1psqe]]从这个旅的排长干到营长，旅里至今把他用过的那顶旧伞盔放在荣誉室里。它的伞降防空营是全军第一个能整营空投的防空营。每年秋天旅里在大别山余脉的空降场上搞「开放日」，附近县城的孩子可以看伞兵跳伞。"
+      en: "The 128th Airborne Brigade is based at Guangshui in Hubei, formed from a regiment of the old 15th Airborne Corps, and is one of the oldest brigades of the Airborne Corps. The present Commander of the Airborne Corps, [[per_h1psqe]], rose in it from platoon leader to battalion commander, and the brigade still keeps his old jump helmet in its honours room. Its parachute air-defence battalion was the first in the army that could be dropped as a whole battalion. Every autumn the brigade holds an open day at its drop zone in the foothills of the Dabie Mountains, where children from the nearby towns can watch the paratroopers jump."
+
+  - id: mil_75revz
+    state: "country:CN"
+    parent: mil_vk2apg
+    type: brigade
+    names: {zh: "空降兵第 133 旅", en: "133rd Airborne Brigade"}
+    aliases: {zh: ["空降兵军第 133 旅", "第 133 空降合成旅"], en: ["PLA 133rd Airborne Brigade", "133rd Airborne Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq: "country:CN"
+    strength: 9400
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "柯毅", en: "Ke Yi"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "涂雅文", en: "Tu Yawen"}
+    motto: {zh: "落地即战", en: "Fighting the moment we land"}
+    equipment:
+      zh: "四个空降合成营、一个伞降炮兵营、一个侦察营、一个寒区与高原空降训练队和一个勤务保障营，装备伞降突击车、伞降火炮和高原用的增压供氧设备。"
+      en: "Four airborne combined-arms battalions, a parachute artillery battalion, a reconnaissance battalion, a cold-weather and high-altitude airborne training team and a service support battalion, with air-droppable assault vehicles and guns and pressurised oxygen equipment for high altitude."
+    notes:
+      zh: "空降兵第 133 旅驻湖北荆门，是空降兵军专门练高原和寒区空降的旅，每年冬天派一个营去北维京岛马斯林山的雪谷营区，夏天派一个营去青藏高原。它的寒区与高原空降训练队由副军长[[per_1k3x86]]当特战旅长时帮着组建，教官里有好几个是维京人。旅里的伞兵在零下四十度的夜里跳过伞，也在海拔五千米的山口落过地。荆门的漳河水库是它的水上空降场。"
+      en: "The 133rd Airborne Brigade is based at Jingmen in Hubei and is the Airborne Corps' brigade for high-altitude and cold-weather jumps, sending a battalion each winter to the Snow Valley Garrison at Maslin Mountain on North Viking Island and one each summer to the Tibetan plateau. Its cold-weather and high-altitude airborne training team was set up with the help of the deputy commander of the corps, [[per_1k3x86]], when he commanded the special operations brigade, and several of its instructors are Vikings. Its paratroopers have jumped at night at forty below and landed on mountain passes at five thousand metres. The Zhanghe Reservoir at Jingmen is its water drop zone."
+
+  - id: mil_mk1jem
+    state: "country:CN"
+    parent: mil_9vq5as
+    type: battalion
+    names: {zh: "驻维京群岛部队海防合成营", en: "Coastal Defence Combined-Arms Battalion, Viking Islands Garrison"}
+    aliases: {zh: ["维京群岛海防合成营", "驻维京群岛部队海防营"], en: ["Viking Islands Coastal Defence Battalion"]}
+    founded: "2016.02"
+    hq: div_a2n8cw
+    zone: [div_3cvg2q, div_zg05xa, div_x22naa]
+    colour: "#A8834F"
+    strength: 1550
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "布林雅尔·克瓦尔内斯", en: "Brynjar Kvalnes"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "滕晓川", en: "Teng Xiaochuan"}
+    motto: {zh: "岛在，哨在", en: "While the island stands, so does the post"}
+    equipment:
+      zh: "三个海防步兵连、一个装甲车连、一个火力连、一个两栖侦察排和一个勤务保障连，装备轮式装甲车、登陆艇和便携式反舰导弹，各岛山顶的海上监视雷达由它看守。"
+      en: "Three coastal-defence infantry companies, an armoured car company, a fire support company, an amphibious reconnaissance platoon and a service support company, with wheeled armoured cars, landing craft and portable anti-ship missiles; it guards the sea-surveillance radars on the island summits."
+    notes:
+      zh: "海防合成营是驻维京群岛部队唯一的地面作战部队，营部在阿克斯维克，三个步兵连分驻长船、阿克斯维克和阿夫琳港。全营一半以上的官兵是群岛本地人，营里的通知用维京语和汉语两种文字贴出。现任驻军政委[[per_a1nxw7]]在这里当过营教导员。每年秋天鲱鱼汛期，营里的登陆艇会帮外岛的渔民把渔获运到长船，渔民用一桶腌鲱鱼答谢。"
+      en: "The Coastal Defence Combined-Arms Battalion is the Viking Islands Garrison's only ground combat unit, with its headquarters at Akkersvik and its three infantry companies at Longship, Akkersvik and Port Aveline. More than half its soldiers are islanders, and its notices go up in both Viking and Chinese. The garrison's present political commissar, [[per_a1nxw7]], was once its political officer. Every autumn in the herring season its landing craft help the outer-island fishermen carry their catch to Longship, and the fishermen say thank you with a barrel of salt herring."
+
+  - id: mil_ggkth7
+    state: "country:CN"
+    parent: mil_9vq5as
+    type: other
+    names: {zh: "驻维京群岛部队海上搜救直升机大队", en: "Maritime Search and Rescue Helicopter Group, Viking Islands Garrison"}
+    aliases: {zh: ["红翼大队", "维京群岛搜救直升机大队"], en: ["Red Wings", "Viking Islands Rescue Helicopter Group"]}
+    founded: "2016.02"
+    hq: poi_jk9zca
+    strength: 750
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "赫达·米尔豪格", en: "Hedda Myrhaug"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "宁远帆", en: "Ning Yuanfan"}
+    motto: {zh: "风再大，也要飞", en: "However hard it blows, we fly"}
+    titles:
+      - {zh: "红翼（群岛人的叫法）", en: "The Red Wings (as the islanders call it)"}
+    honours:
+      - {zh: "集体一等功（2029，冬季风暴外岛救援）", en: "First-Class Merit, collective (2029, rescues on the outer islands in the winter storm)"}
+    equipment:
+      zh: "三个直升机中队和一个机务中队，装备中型搜救直升机十二架、舰载型直升机两架和长航时搜救无人机，以长船国际机场的军用停机坪为基地，在阿夫琳港和暖泉机场各有一个前进起降点。"
+      en: "Three helicopter squadrons and a maintenance squadron with twelve medium search-and-rescue helicopters, two shipborne helicopters and long-endurance rescue drones, based on the military apron at Longship International Airport with forward landing points at Port Aveline and Warmspring airports."
+    notes:
+      zh: "海上搜救直升机大队以长船国际机场为基地，直升机机身漆成白色，机尾一道红色，群岛人叫它「红翼」。它一年出动几百次，大部分是去外岛接急病的病人、救落水的渔民和迷路的登山客。2029 年冬季风暴中，时任大队长、现任驻军司令员[[per_3y66ep]]带队连续飞了三十多个小时，全大队获集体一等功。大队的飞行员一半是维京人，飞行前用维京语念一句老水手的祷词。"
+      en: "The Maritime Search and Rescue Helicopter Group flies from Longship International Airport; its helicopters are white with a red tail, and the islanders call it the Red Wings. It flies several hundred missions a year, most of them to fetch the sick from the outer islands and to pick fishermen and lost hill walkers out of trouble. In the winter storm of 2029 its then commander, the present commander of the garrison [[per_3y66ep]], led it through more than thirty hours of flying without a break, and the group won a collective First-Class Merit. Half its pilots are Vikings, and before take-off they say an old sailors' prayer in Viking."

@@ -189,7 +189,8 @@ def _sig():
 
 @charge("bolt")
 def _bolt_c():
-    return [(_bolt(), "main")]
+    """A lightning flash in a ring: signals, cyber, electronic warfare."""
+    return [(ring(0, 0, 0.95, 0.12), "main"), (affinity.scale(_bolt(), 0.85, 0.72, origin=(0, 0)), "second")]
 
 
 @charge("skull")
@@ -926,7 +927,7 @@ def chinese(n):
 ORDINAL_ZH = re.compile(r"第\s*([0-9]+|[〇零一二两三四五六七八九十百]+)\s*"
                         r"(?:近卫|步兵|装甲|坦克|山地|摩托化|机械化|高原|航空|炮兵|两栖|空降|海军陆战|边防|内卫|骑兵|守备|轻|重|独立|特种|作战)*"
                         r"(?:军团|集团军|军|师团|师|旅|团|营|联队|大队|支队|中队|舰队|纵队|分队|千人队|镇|哨|战斗群|突击队)")
-ORDINAL_EN = re.compile(r"\b(\d+)(?:st|nd|rd|th)\b")
+ORDINAL_EN = re.compile(r"\b(\d+)(?:st|nd|rd|th)\b|\b(?:Group|Squadron|Wing|Fleet|Division|Brigade|Regiment|Battalion|Flotilla|District|Delta|Team|Base|Standard|Banner)\s+(\d+)\b")
 CN_VAL = {c: i for i, c in enumerate(CN_DIGITS)} | {"零": 0, "两": 2}
 
 
@@ -955,7 +956,7 @@ def _cn_number(s: str) -> int | None:
 def number_of(force: dict) -> int | None:
     m = ORDINAL_EN.search(force["names"]["en"])
     if m:
-        return int(m.group(1))
+        return int(m.group(1) or m.group(2))
     m = ORDINAL_ZH.search(force["names"]["zh"])
     if m:
         s = m.group(1)
@@ -1167,6 +1168,7 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
 
     # field layers (a roundel's field is its inner disc; the ring of text goes round it)
     area = disc(50, 60, 35, 48) if shp_kind == "roundel" else shape
+    b.field = area
     ground = field if lv == 0 or not svc_colour or lv >= 2 else svc_colour
     b.layers.append((area, ground))
     over = division(div, area)
@@ -1215,9 +1217,30 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
     b.charge_geom = allg
     b.charge_colour, b.ground_colour = main_c, under_c
 
+    # a badge drawn again because it came out the same as another's gets one to three pips at its foot
+    if salt >= 4:
+        k = salt - 3
+        row = lambda y: unary_union([disc(50 + (i - (k - 1) / 2) * 6, y, 2.0, 12) for i in range(k)])  # noqa: E731
+        inside = shape.buffer(-(rim_w_of(lv) + 1.5))
+        if shp_kind == "roundel":  # above the charge, below the ring (the number's disc is at the foot)
+            pips = row(31)
+        else:  # the lowest row that fits inside the outline and clear of the charge
+            pips = None
+            x0, y0, x1, y1 = shape.bounds
+            y = y1 - 4
+            while y > y0 + 20:
+                r = row(y)
+                if r.within(inside) and not r.intersects(allg.buffer(1.5)):
+                    pips = r
+                    break
+                y -= 1
+        if pips is not None:
+            b.pips = pips
+            b.layers.append((pips, metal if contrast(metal, ground) > 1.5 else light))
+
     # the outline's rim
     rim_c = t.get("rim") or (metal if lv <= 1 else dark)
-    rim_w = {0: 4.5, 1: 3.5, 2: 2.6, 3: 1.8}[min(lv, 3)]
+    rim_w = rim_w_of(lv)
     b.layers.append((shape.difference(shape.buffer(-rim_w)), rim_c))
 
     # the number
@@ -1274,6 +1297,10 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
     return b
 
 
+def rim_w_of(lv: int) -> float:
+    return {0: 4.5, 1: 3.5, 2: 2.6, 3: 1.8}[min(lv, 3)]
+
+
 def _esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -1287,13 +1314,16 @@ def check(badges: dict[str, Badge], by_id: dict) -> list[str]:
         if s in seen:
             errs.append(f"{fid}: insignia identical to {seen[s]}'s")
         seen[s] = fid
+        if getattr(b, "pips", None) is not None and not b.pips.within(b.shape.buffer(-1.5)):
+            errs.append(f"{fid}: insignia pips reach outside its outline")
         if b.charge_geom is not None and not b.charge_geom.within(b.shape.buffer(-1.5)):
             errs.append(f"{fid}: insignia charge {b.charge_name} reaches outside its outline")
         edge = getattr(b, "fimbriated", None)
         if contrast(b.charge_colour, edge or b.ground_colour) < MIN_CONTRAST:
             errs.append(f"{fid}: insignia charge {b.charge_name} too close in colour to its field ({b.charge_colour} on {b.ground_colour})")
         if b.charge_geom is not None:
-            share = b.charge_geom.convex_hull.area / b.shape.area
+            x0, y0, x1, y1 = b.charge_geom.bounds
+            share = max(b.charge_geom.convex_hull.area, 0.6 * (x1 - x0) * (y1 - y0)) / getattr(b, "field", b.shape).area
             if share < 0.07:
                 errs.append(f"{fid}: insignia charge {b.charge_name} too small ({share:.0%} of the badge)")
     by_state: dict[str, list[str]] = {}
@@ -1343,10 +1373,10 @@ def build(entities: dict, out: Path | None = None) -> list[str]:
         try:
             # a badge that came out the same as one already drawn is drawn again with another salt (M266 review)
             for salt in range(8):
-                b = compose(f, forces, t, dict(taken) if salt < 7 else taken, used.setdefault(f["state"], {}), tops.get(f["state"]), salt)
-                if b.svg() not in drawn or salt == 7:
+                b = compose(f, forces, t, dict(taken), used.setdefault(f["state"], {}), tops.get(f["state"]), salt)
+                if b.svg() not in drawn:
                     break
-            compose(f, forces, t, taken, {}, tops.get(f["state"]), salt)  # record its choices in `taken`
+            b = compose(f, forces, t, taken, {}, tops.get(f["state"]), salt)  # the same badge, its choices recorded in `taken`
             badges[fid] = b
             drawn.add(b.svg())
         except Exception as ex:  # noqa: BLE001  a broken charge should name its force, not stop the build

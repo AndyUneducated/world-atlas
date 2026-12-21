@@ -1,0 +1,61 @@
+# Armed forces (M264): Kingdom of Lohavato (div_gd73a5), two battalions of the 1st Infantry Brigade of the Royal
+# Lohavato Army (the 1st and 2nd Infantry Battalions the existing cards name), laid over
+# world/military/kingdom-of-lohavato.yaml. The 1st holds the capital and the escarpment, the 2nd the port of Sambo, its
+# tea valleys and the southern coast, taken over in 2043. Cards: world/people/cards/kingdom-of-lohavato-fill.yaml.
+forces:
+  - id: mil_139e91
+    state: div_gd73a5
+    parent: mil_jctyk1
+    type: battalion
+    names: {zh: "洛哈瓦托皇家陆军第 1 步兵旅第 1 步兵营", en: "1st Infantry Battalion, 1st Infantry Brigade, Royal Lohavato Army"}
+    aliases: {zh: ["第 1 步兵旅第 1 步兵营", "断崖营"], en: ["1st Battalion of the 1st Infantry Brigade", "Escarpment Battalion"]}
+    founded: "2018.01"
+    hq: poi_4epj78
+    zone: [div_tp98ke, div_g0j224, div_bgbkqs]
+    colour: "#C98B3A"
+    garrisons: [poi_4epj78]
+    strength: 600
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "安德里·瓦洛纳", en: "Andry Valona"}
+    offices:
+      - title: {zh: "副营长", en: "Second-in-command"}
+        name: {zh: "诺罗·拉齐马", en: "Noro Ratsima"}
+    motto: {zh: "先挖，再问", en: "Dig first, ask after"}
+    titles:
+      - {zh: "国王的营（士兵的叫法，国王塔纳七世年轻时任本营首任营长）", en: "The King's Battalion (its soldiers' name for it, since King Tana VII, as a young man, was its first commander)"}
+    honours:
+      - {zh: "雷鸣之谷勋章（集体授予，2031，断崖滑坡抢险）", en: "Order of the Thundering Valley (conferred on the battalion, 2031, for the escarpment landslide rescue)"}
+    equipment:
+      zh: "三个步兵连和一个迫击炮排，八辆轻型装甲车，一支救援工兵班（绳索、液压剪和生命探测仪），以及断崖山路上的骡马队。"
+      en: "Three infantry companies and a mortar platoon, eight light armoured vehicles, a rescue engineer section with ropes, hydraulic cutters and a life detector, and the pack mules of the escarpment roads."
+    notes:
+      zh: "第 1 步兵营是皇家陆军最早的营，2018 年组建时的首任营长就是当时的王子、现在的国王[[per_nhtb0x]]，营里的士兵至今叫它「国王的营」。它驻都城的洛哈瓦托兵营，防区是旧城区、安博迪亚维亚维区和断崖下的法拉纳县。2031 年雨季断崖滑坡埋了山下两个村子，全营在营长[[per_0c5544]]带领下在泥里挖了十一天，救出的四十多人里有十四个是一个连挖出来的。此后营里专门编了一个救援工兵班，每个雨季前都在断崖上演练绳索救援。法轮节国王绕城时，本营的仪仗排走在陆军队列的最前面。"
+      en: "The 1st Infantry Battalion is the oldest in the Royal Army; its first commander when it was formed in 2018 was the then prince, now King [[per_nhtb0x]], and its soldiers still call it the King's Battalion. It is quartered at the Lohavato Barracks in the capital, and its zone is the Old City, Ambodiaviavy District and Farana County below the escarpment. When the rainy-season landslide buried two villages below the escarpment in 2031, the battalion dug in the mud for eleven days under its commander [[per_0c5544]], and of the forty-odd people brought out alive one company found fourteen. It has kept a rescue engineer section ever since, which practises rope rescues on the escarpment before every rainy season. When the King goes round the city at the Festival of the Wheel, the battalion's colour platoon heads the army's column."
+
+  - id: mil_jqxgcx
+    state: div_gd73a5
+    parent: mil_jctyk1
+    type: battalion
+    names: {zh: "洛哈瓦托皇家陆军第 1 步兵旅第 2 步兵营", en: "2nd Infantry Battalion, 1st Infantry Brigade, Royal Lohavato Army"}
+    aliases: {zh: ["第 1 步兵旅第 2 步兵营", "桑博港营"], en: ["2nd Battalion of the 1st Infantry Brigade", "Sambo Harbour Battalion"]}
+    founded: "2018.04"
+    hq: div_83039e
+    zone: [div_83039e, div_429hjr, div_0871xs]
+    colour: "#8E5B2A"
+    strength: 560
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "蒂亚维纳·马赫里", en: "Tiavina Mahery"}
+    offices:
+      - title: {zh: "副营长", en: "Second-in-command"}
+        name: {zh: "菲迪·兰德里亚", en: "Fidy Randria"}
+    motto: {zh: "港口醒着，茶园睡着", en: "The harbour awake, the tea gardens asleep"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "三个步兵连和一个支援连（迫击炮和无后坐力炮），六辆轻型装甲车，四艘港口巡逻快艇和桑博旧港区码头边的营房。"
+      en: "Three infantry companies and a support company of mortars and recoilless guns, six light armoured vehicles, four harbour patrol launches, and barracks on the quay of Sambo's Old Harbour District."
+    notes:
+      zh: "第 2 步兵营原驻都城，2043 年沿海战争中第 2 步兵旅移驻北部边界，本营奉命南下接管港口桑博，营部设在旧港区的码头边，防区是旧港区、萨哈麦楚县的茶园河谷和南面海岸的法西卡县。它从第 2 步兵旅手里接下了港口的巡逻快艇，陆军的士兵从此要学开船，营里的人说这是「全王国唯一会晕船的步兵」。桑博茶园采茶季时，营里每年派一个排帮茶农把茶叶运下山。现任总参谋长[[per_9fjhay]]年轻时在本营第 1 连当连长，现任副旅长[[per_qew30f]]当过六年营长。"
+      en: "The 2nd Infantry Battalion was quartered in the capital until 2043, when the Coastal War sent the 2nd Infantry Brigade to the northern border and the battalion was ordered south to take over the port of Sambo; its headquarters are on the quay of the Old Harbour District, and its zone is the Old Harbour, the tea valleys of Saha Maitso County and Fasika County on the southern coast. It took over the 2nd Brigade's harbour patrol launches, so its soldiers have had to learn to handle boats, and the battalion calls itself the only seasick infantry in the kingdom. In the picking season at the Sambo Tea Garden it sends a platoon every year to help the growers carry the leaf down the hills. The present Chief of Staff of the Army, [[per_9fjhay]], commanded its 1st Company as a young officer, and the present deputy brigade commander, [[per_qew30f]], commanded it for six years."

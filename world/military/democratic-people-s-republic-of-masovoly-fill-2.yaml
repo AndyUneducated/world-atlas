@@ -1,0 +1,448 @@
+# Armed forces (M263): Democratic People's Republic of Masovoly (div_s07wh5), part 2 of the subunits, laid over
+# world/military/democratic-people-s-republic-of-masovoly.yaml (read that file first: notes, ranks ladder, uniforms).
+# Masovoly is one of the seven military powers, so every level-2 force of 1,000 or more has subunits. This part: the
+# Air Force's two air divisions (2041) and their four flying regiments; the Air Defence Force's radar regiment and
+# anti-aircraft artillery regiment; the 1st Guard Brigade of the Leader's Guard Bureau, whose four battalions were
+# grouped in 2042 into a mobile regiment and a gates regiment; and the northern and southern sectors (2044) of the
+# 3rd Border Regiment of the Social Security Forces, each with two of its four border battalions. Units named in the
+# person cards keep their names (1st Fighter Regiment, Strike Regiment, the two transport regiments, the radar
+# regiment, the anti-aircraft artillery regiment, the tank battalion, the 1st Mechanised and 2nd Guard Battalions and
+# the North Gate Guard Battalion). The two border sectors share their parent's single county and draw no zone of their
+# own. Commanders' and deputies' cards: world/people/cards/democratic-people-s-republic-of-masovoly-fill-2.yaml.
+forces:
+  - id: mil_thjc91
+    state: div_s07wh5
+    parent: mil_q62ad7
+    type: division
+    names: {zh: "人民军空军第 1 航空师团", en: "1st Air Division of the People's Army Air Force"}
+    aliases: {zh: ["空军第 1 航空师团", "人民军战斗航空师团"], en: ["People's Army 1st Air Division", "Combat Air Division of the People's Army"]}
+    founded: "2041.06"
+    hq: poi_6e26m3
+    garrisons: [poi_6e26m3, poi_avqebr]
+    strength: 1150
+    commander:
+      title: {zh: "师团长", en: "Division Commander"}
+      name: {zh: "维梅纳·塔洛贝", en: "Vimena Talobe"}
+    offices:
+      - title: {zh: "师团政治委员", en: "Political Commissar of the Division"}
+        name: {zh: "菲扎坎泰纳·迪奥", en: "Fizakantena Dio"}
+    motto: {zh: "领袖一声令下，两个团同时起飞", en: "At one word from the Leader, both regiments take off"}
+    honours:
+      - {zh: "沿海战争战功勋章二级（集体授予，2043，掩护和攻击法尼里港）", en: "Coastal War Order of Combat Merit, Second Class (unit award, 2043, for covering and striking the port of Faniry)"}
+      - {zh: "法尼里解放纪念章（全师团颁发，2043）", en: "Faniry Liberation Medal (issued to the whole division, 2043)"}
+    equipment:
+      zh: "第一战斗机团约二十架老式战斗机和强击机团约二十四架强击机，[[poi_6e26m3]]和[[poi_avqebr]]两座机场的跑道、加固机库和地下油库，师团部的指挥所和一个机场警卫中队。"
+      en: "The twenty or so old fighters of the 1st Fighter Regiment and the twenty-four strike aircraft of the Strike Regiment, the runways, hardened hangars and underground fuel stores of [[poi_6e26m3]] and [[poi_avqebr]], the division's command post and an airfield guard company."
+    notes:
+      zh: "第 1 航空师团是 2041 年[[per_e5ftrw]]出任空军司令官后组建的，把空军仅有的两个作战飞行团放到一个师团部之下，由一个人统一分配每个月配给的航空燃料：油料先保证战斗机团的值班双机，剩下的才轮到强击机团的训练。2043 年沿海战争中，师团部第一次指挥两个团同时出动，战斗机在[[div_tjwyxx]]港上空掩护，强击机俯冲攻击公社民兵的阵地。师团长[[per_x2yq7z]]在第一战斗机团干了二十三年，师团部至今设在[[poi_6e26m3]]的一座半埋在山坡里的混凝土楼里。师团部有一本「燃料簿」，每一个架次用掉的每一升油都要记上飞行员的名字，每季度由政治委员签字送空军司令部。"
+      en: "The 1st Air Division was formed in 2041, when [[per_e5ftrw]] became Commander of the Air Force, to put the air force's only two combat regiments under one headquarters and let one officer share out each month's ration of aviation fuel: the fighter regiment's duty pair is fuelled first and only what is left goes to the Strike Regiment's training. In the Coastal War of 2043 the division's headquarters for the first time sent both regiments up at once, the fighters covering the sky over the port of [[div_tjwyxx]] while the strike aircraft dived on the commune militia's positions. Its commander, [[per_x2yq7z]], spent twenty-three years in the 1st Fighter Regiment, and the headquarters still sits in a concrete block half dug into the hillside at [[poi_6e26m3]]. It keeps a 'fuel book' in which every litre used on every sortie is entered against the pilot's name, signed each quarter by the political commissar and sent to air force headquarters."
+
+  - id: mil_bpm5yc
+    state: div_s07wh5
+    parent: mil_thjc91
+    type: regiment
+    names: {zh: "人民军空军第一战斗机团", en: "People's Army Air Force 1st Fighter Regiment"}
+    aliases: {zh: ["人民军第一战斗机团", "第 1 航空师团第一战斗机团"], en: ["1st Fighter Regiment of the People's Army Air Force", "Masovoly 1st Fighter Regiment"]}
+    founded: "2018.02"
+    hq: poi_6e26m3
+    garrisons: [poi_6e26m3]
+    strength: 470
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "林德里维·隆巴马罗", en: "Rindrivy Lombamaro"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "金塔纳沃·科特拉尼", en: "Kintanavao Kotrany"}
+    motto: {zh: "第一个起飞，最后一个降落", en: "First to take off, last to land"}
+    titles:
+      - {zh: "太阳节飞行表演团（2032 年韦隆贾拉二世题词）", en: "The Sun Festival Flypast Regiment (inscribed by Velonjara II, 2032)"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2032，太阳节飞行表演）", en: "Order of One-Heart Unity, First Class (unit award, 2032, for the Sun Festival flypast)"}
+      - {zh: "战士荣誉勋章二级（集体授予，2043）", en: "Soldier's Order of Honour, Second Class (unit award, 2043)"}
+    equipment:
+      zh: "两个飞行大队约二十架老式战斗机，其中两架二十四小时挂弹值班；一个机务大队和[[poi_6e26m3]]山坡里的加固机库。"
+      en: "About twenty old fighters in two squadrons, two of them armed and on alert round the clock, a maintenance battalion and the hardened hangars in the hillside at [[poi_6e26m3]]."
+    notes:
+      zh: "第一战斗机团最早的几架飞机，是大分裂中从联合共和国空军飞过来投奔游击队的，其中一架的驾驶员就是现任空军司令官[[per_e5ftrw]]，那架飞机如今漆成红色，立在[[poi_6e26m3]]的营门口。团驻首都西面，与第一运输飞行团一起守在法里希凯利湖干部区的外围，值班双机从警报到离地不得超过七分钟。2032 年太阳节，全团二十架飞机排成「太阳」二字飞过领袖广场，这是空军历史上最大的一次编队。团里的飞行员每年只能飞二十个小时左右，大部分时间在模拟座舱里练，模拟座舱是机务大队用报废飞机的机头改的。现任团长[[per_r35c7r]]是人民军军官学校飞行科第一期的学员。"
+      en: "The first aircraft of the 1st Fighter Regiment were those flown over from the United Republic Air Force to the guerrillas in the Sundering, one of them by the present Commander of the Air Force, [[per_e5ftrw]]; that aircraft, now painted red, stands at the gate of [[poi_6e26m3]]. The regiment is based west of the capital and with the 1st Transport Regiment holds the outer edge of the Lake Farihikely cadre district; its duty pair must be off the ground within seven minutes of an alarm. At the Sun Festival of 2032 all twenty of its aircraft flew over Leaders' Square in the shape of the word 'Sun', the largest formation in the air force's history. Its pilots fly only about twenty hours a year and spend most of their training in simulator cockpits that the maintenance battalion has built from the noses of scrapped aircraft. Its commander, [[per_r35c7r]], was in the first class of the flying course of the People's Army Officer School."
+
+  - id: mil_hbv445
+    state: div_s07wh5
+    parent: mil_thjc91
+    type: regiment
+    names: {zh: "人民军空军强击机团", en: "People's Army Air Force Strike Regiment"}
+    aliases: {zh: ["强击机团（人民军空军）", "第 1 航空师团强击机团"], en: ["Strike Regiment of the People's Army Air Force", "Faniry Harbour Regiment"]}
+    founded: "2018.02"
+    hq: poi_avqebr
+    garrisons: [poi_avqebr]
+    strength: 510
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "维米林德拉·基尼马罗", en: "Vimirindra Kinimaro"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "洛哈赫里·西维索阿", en: "Lohahery Sivisoa"}
+    motto: {zh: "炸弹落在领袖指定的地方", en: "Our bombs fall where the Leader points"}
+    titles:
+      - {zh: "法尼里港强击机团（2043 年国防委员会授予）", en: "The Faniry Harbour Strike Regiment (conferred by the National Defence Commission, 2043)"}
+    honours:
+      - {zh: "沿海战争战功勋章一级（集体授予，2043）", en: "Coastal War Order of Combat Merit, First Class (unit award, 2043)"}
+      - {zh: "国旗勋章二级（集体授予，2043）", en: "Order of the National Flag, Second Class (unit award, 2043)"}
+    equipment:
+      zh: "两个飞行大队约二十四架强击机，火箭弹和炸弹，[[poi_avqebr]]的跑道、伪装网下的停机坪和一个机务大队。"
+      en: "About twenty-four strike aircraft in two squadrons, with rockets and bombs, the runway at [[poi_avqebr]], hardstands under camouflage netting and a maintenance battalion."
+    notes:
+      zh: "强击机团驻首都东南远郊的[[poi_avqebr]]，是人民军空军唯一能对地攻击的部队。2043 年 7 月沿海战争中，团长[[per_jkf2ma]]亲自带第一批六架飞机俯冲攻击[[div_tjwyxx]]港的公社民兵阵地，三天里全团出动了四十多个架次，计划是空军参谋长[[per_r0z0tt]]做的，他当年就是这个团的团长。两架飞机被港口的高射机枪打伤后带伤返航，团里把它们弹孔周围的蒙皮锯下来，镶在团史室的墙上。团里的飞机比战斗机团的还旧，机务大队靠拆一架补两架让飞机飞起来，每年太阳节前全团要把飞机重新刷一遍漆。"
+      en: "The Strike Regiment, based at [[poi_avqebr]] in the far south-eastern suburbs of the capital, is the People's Army Air Force's only ground-attack unit. In the Coastal War in July 2043 its commander, [[per_jkf2ma]], led the first six aircraft himself in a diving attack on the commune militia's positions at the port of [[div_tjwyxx]], and in three days the regiment flew more than forty sorties to a plan drawn up by the air force's chief of staff, [[per_r0z0tt]], who had once commanded it. Two aircraft hit by heavy machine guns at the port came home damaged; the regiment sawed the skin round their bullet holes out and set it in the wall of its history room. Its aircraft are older even than the fighters, the maintenance battalion keeps them flying by stripping one to mend two, and before every Sun Festival the whole regiment repaints them."
+
+  - id: mil_72ya9a
+    state: div_s07wh5
+    parent: mil_q62ad7
+    type: division
+    names: {zh: "人民军空军第 2 航空师团", en: "2nd Air Division of the People's Army Air Force"}
+    aliases: {zh: ["空军第 2 航空师团", "人民军运输航空师团"], en: ["People's Army 2nd Air Division", "Transport Air Division of the People's Army"]}
+    founded: "2041.06"
+    hq: poi_na86fp
+    garrisons: [poi_na86fp, poi_q7j10t]
+    strength: 1000
+    commander:
+      title: {zh: "师团长", en: "Division Commander"}
+      name: {zh: "奥尼亚里沃·科特拉梅纳", en: "Oniarivo Kotramena"}
+    offices:
+      - title: {zh: "师团政治委员", en: "Political Commissar of the Division"}
+        name: {zh: "恩贾卡·拉希索阿", en: "Njaka Lahisoa"}
+    motto: {zh: "把领袖的关怀送到祖国的每一个角落", en: "We carry the Leader's care to every corner of the motherland"}
+    honours:
+      - {zh: "永恒太阳勋章（集体授予，2041，第二运输飞行团二十年专机飞行无事故）", en: "Order of the Eternal Sun (unit award, 2041, for the 2nd Transport Regiment's twenty years of VIP flights without an accident)"}
+      - {zh: "法尼里解放纪念章（全师团颁发，2043）", en: "Faniry Liberation Medal (issued to the whole division, 2043)"}
+    equipment:
+      zh: "两个运输飞行团的运输机、领导人专机和一个侦察机大队，[[poi_na86fp]]和[[poi_q7j10t]]两座机场。"
+      en: "The transports of two transport regiments, the leaders' aircraft and a reconnaissance squadron, at [[poi_na86fp]] and [[poi_q7j10t]]."
+    notes:
+      zh: "第 2 航空师团与第 1 航空师团同在 2041 年组建，管空军的全部运输机、领导人的专机和侦察机，在空军里归副司令官[[per_q11j4y]]分管。它的两个团都出自大分裂那年投奔游击队的几架运输机：第一运输飞行团运人运货，第二运输飞行团飞专机和侦察。师团长[[per_eh73xs]]就是当年跟着[[per_q11j4y]]把运输机交给游击队的副驾驶。2043 年沿海战争中，师团在三天里把社会安全军的两个大队空运到[[div_tjwyxx]]，此后每周飞一班从首都到法尼里的「解放航线」，运干部、邮件和特供物资。"
+      en: "The 2nd Air Division was formed in 2041 together with the 1st and holds all the air force's transports, the leaders' aircraft and the reconnaissance aircraft; within the air force it answers to the Deputy Commander, [[per_q11j4y]]. Both its regiments grew from the handful of transports brought over to the guerrillas in the year of the Sundering: the 1st Transport Regiment carries people and cargo, the 2nd flies the leaders and the reconnaissance flights. Its commander, [[per_eh73xs]], was the co-pilot who helped [[per_q11j4y]] hand the transports over in 2017. In the Coastal War of 2043 the division flew two battalions of the Social Security Forces into [[div_tjwyxx]] in three days, and since then it has flown a weekly 'Liberation Route' from the capital to Faniry carrying cadres, mail and special-supply goods."
+
+  - id: mil_32jxde
+    state: div_s07wh5
+    parent: mil_72ya9a
+    type: regiment
+    names: {zh: "人民军空军第一运输飞行团", en: "People's Army Air Force 1st Transport Regiment"}
+    aliases: {zh: ["空军第一运输飞行团", "第 2 航空师团第一运输飞行团"], en: ["1st Transport Regiment of the People's Army Air Force", "Masovoly 1st Transport Regiment"]}
+    founded: "2018.02"
+    hq: poi_na86fp
+    garrisons: [poi_na86fp]
+    strength: 400
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "沃卡措阿·齐马凯利", en: "Vokatsoa Tsimakely"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "塔宁博利·埃法特拉贝", en: "Tanimboly Efatrabe"}
+    motto: {zh: "哪里需要，我们就飞到哪里", en: "Wherever we are needed, there we fly"}
+    honours:
+      - {zh: "战士荣誉勋章二级（集体授予，2019，高原战争空运）", en: "Soldier's Order of Honour, Second Class (unit award, 2019, for the Highland War airlift)"}
+      - {zh: "沿海战争战功勋章二级（集体授予，2043，空运社会安全军）", en: "Coastal War Order of Combat Merit, Second Class (unit award, 2043, for flying in the Social Security Forces)"}
+    equipment:
+      zh: "约十架中小型运输机，两个飞行大队和一个机务大队，[[poi_na86fp]]的跑道和货运仓库，空降训练用的伞具库。"
+      en: "About ten small and medium transports in two squadrons with a maintenance battalion, the runway and cargo sheds at [[poi_na86fp]] and a parachute store for airborne training."
+    notes:
+      zh: "第一运输飞行团驻首都西面的[[poi_na86fp]]，在法里希凯利湖干部区的外围，负责运兵、运货和陆军特种作战旅的空降训练。高原战争中它的运输机经兄弟铁路沿线的机场把弹药送到阿瓦拉齐，回程运伤员；2043 年它在三天里把社会安全军空运到[[div_tjwyxx]]，此后飞「解放航线」。团里的运输机大多是联合共和国留下的旧机，起落架换过不知多少次。现任团长[[per_4xbh7c]]是人民军空军第一位女团长，她的飞行日志里记着两千多个起落，比团里任何一个男飞行员都多。"
+      en: "The 1st Transport Regiment, at [[poi_na86fp]] west of the capital on the outer edge of the Lake Farihikely cadre district, carries troops and cargo and drops the army's special operations brigades in parachute training. In the Highland War its transports took ammunition to Avaratsy through the airfields along the Brotherhood Railway and brought the wounded back; in 2043 it flew the Social Security Forces into [[div_tjwyxx]] in three days, and it has flown the 'Liberation Route' ever since. Most of its transports are old aircraft left by the United Republic whose undercarriages have been replaced more times than anyone can count. Its commander, [[per_4xbh7c]], is the first woman to command a regiment in the People's Army Air Force, and her logbook records more than two thousand landings, more than any man in the regiment."
+
+  - id: mil_61jym6
+    state: div_s07wh5
+    parent: mil_72ya9a
+    type: regiment
+    names: {zh: "人民军空军第二运输飞行团", en: "People's Army Air Force 2nd Transport Regiment"}
+    aliases: {zh: ["空军第二运输飞行团", "人民军空军专机团"], en: ["2nd Transport Regiment of the People's Army Air Force", "VIP Regiment of the People's Army Air Force"]}
+    founded: "2018.02"
+    hq: poi_q7j10t
+    garrisons: [poi_q7j10t]
+    strength: 430
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "米亚利安德里·扎沃马罗", en: "Mialiandry Zavomaro"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "托乔·科萨", en: "Tojo Kosa"}
+    motto: {zh: "专机上的每一分钟都属于领袖", en: "Every minute aboard belongs to the Leader"}
+    titles:
+      - {zh: "领袖专机团（2038 年伟大的继承者授予）", en: "The Leader's Flight Regiment (conferred by the Great Successor, 2038)"}
+    honours:
+      - {zh: "永恒太阳勋章（集体授予，2041）", en: "Order of the Eternal Sun (unit award, 2041)"}
+      - {zh: "领袖亲笔表彰状（集体，2038、2046）", en: "Leader's Personal Citation (collective, 2038, 2046)"}
+    equipment:
+      zh: "领导人的三架专机和两架备份机，一个侦察机大队的几架改装侦察机，[[poi_q7j10t]]的专用候机楼和机库。"
+      en: "The leaders' three personal aircraft and two reserves, the few converted reconnaissance aircraft of a reconnaissance squadron, and the private terminal and hangars at [[poi_q7j10t]]."
+    notes:
+      zh: "第二运输飞行团驻[[poi_q7j10t]]，飞领导人的专机和空军的侦察机大队。它的元老是空军副司令官[[per_q11j4y]]，他在这里当了九年团长，兼任[[per_6sshk2]]专机的机长；现任团长[[per_93qy89]]当年是他的副驾驶，2038 年起是[[per_ysvyt3]]专机的机长。专机的机组都要经领袖保卫局审查，机上的乘务员由保卫局派来，飞行员起飞前要在保卫局的军医面前做体检。团里的侦察机大队沿海岸线和西部边境飞照相侦察，胶片当天送侦察总局。"
+      en: "The 2nd Transport Regiment at [[poi_q7j10t]] flies the leaders' personal aircraft and the air force's reconnaissance squadron. Its founding figure is the air force's deputy commander, [[per_q11j4y]], who commanded it for nine years and captained the aircraft of [[per_6sshk2]]; its present commander, [[per_93qy89]], was then his co-pilot and has captained the aircraft of [[per_ysvyt3]] since 2038. Every crew of a leader's aircraft is vetted by the Leader's Guard Bureau, the cabin staff are the bureau's own people, and the pilots are examined by the bureau's doctors before every take-off. Its reconnaissance squadron flies photographic sorties along the coastline and the western border, and the film goes to the General Reconnaissance Bureau the same day."
+
+  - id: mil_469mg6
+    state: div_s07wh5
+    parent: mil_00k6xk
+    type: regiment
+    names: {zh: "人民军防空军雷达联队", en: "Radar Regiment of the People's Army Air Defence Force"}
+    aliases: {zh: ["防空军雷达联队", "人民军雷达联队"], en: ["Air Defence Radar Regiment", "People's Army Radar Regiment"]}
+    founded: "2018.02"
+    hq: poi_71a4ac
+    garrisons: [poi_71a4ac]
+    strength: 430
+    commander:
+      title: {zh: "联队长", en: "Regiment Commander"}
+      name: {zh: "菲塔里哈纳·埃尼纳索阿", en: "Fitarihana Eninasoa"}
+    offices:
+      - title: {zh: "联队政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "米亚萨·瓦洛凯利", en: "Miasa Valokely"}
+    motto: {zh: "天上的每一个点都要报告领袖", en: "Every dot in the sky is reported to the Leader"}
+    titles:
+      - {zh: "领袖的眼睛（2036 年韦隆贾拉二世题词）", en: "The Leader's Eyes (inscribed by Velonjara II, 2036)"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2039）", en: "Order of One-Heart Unity, First Class (unit award, 2039)"}
+      - {zh: "法尼里解放纪念章（全联队颁发，2043）", en: "Faniry Liberation Medal (issued to the whole regiment, 2043)"}
+    equipment:
+      zh: "[[poi_71a4ac]]的第一雷达站和十一座分散的雷达站，首都周围丘陵、海岸和[[div_tjwyxx]]沿海的警戒雷达和测高雷达，有线电话和无线电报告网。"
+      en: "No. 1 Radar Station at [[poi_71a4ac]] and eleven outlying radar stations, the warning and height-finding radars on the hills round the capital, on the coast and along the shore of [[div_tjwyxx]], and a reporting net of wire telephones and radio."
+    notes:
+      zh: "雷达联队管着全国的雷达网，中心是[[poi_71a4ac]]的第一雷达站，二十四小时把每一架接近海岸的飞机报告给总司令部。防空军司令官[[per_87fnrf]]在第一雷达站从技术员干到站长，又在 2025 年至 2032 年当了七年联队长；现任联队长[[per_4szy0h]]当年是她手下的技术员。联队的雷达大多是联合共和国留下的，零件靠联队自己的修理所用收音机厂的电子管仿造。2043 年沿海战争后，联队在[[div_tjwyxx]]海边的岬角上新建了三座雷达站，盯着南面洛哈瓦托方向的海面。雷达兵按规定每看到一个光点都要记录，联队的值班日志一年要用掉两千本。"
+      en: "The Radar Regiment runs the national radar net from its centre, No. 1 Radar Station at [[poi_71a4ac]], which reports every aircraft approaching the coast to the Supreme Command round the clock. The commander of the Air Defence Force, [[per_87fnrf]], rose at No. 1 Radar Station from technician to station chief and commanded the regiment for seven years, from 2025 to 2032; the present commander, [[per_4szy0h]], was a technician under her. Most of its radars were left by the United Republic, and its own repair shop copies spare valves from those of the radio factory. After the Coastal War of 2043 it built three new radar stations on the headlands of [[div_tjwyxx]], watching the sea towards Lohavato in the south. Radar operators must log every blip they see, and the regiment uses up two thousand duty logbooks a year."
+
+  - id: mil_sz07d4
+    state: div_s07wh5
+    parent: mil_00k6xk
+    type: regiment
+    names: {zh: "人民军防空军高射炮团", en: "Anti-Aircraft Artillery Regiment of the People's Army Air Defence Force"}
+    aliases: {zh: ["防空军高射炮团", "首都高射炮团"], en: ["Air Defence Anti-Aircraft Artillery Regiment", "Capital Anti-Aircraft Regiment"]}
+    founded: "2018.02"
+    hq: div_ecneyd
+    strength: 520
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "马托基·沃希拉维纳", en: "Matoky Vohiravina"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "安德里梅纳·索莫", en: "Andrimena Somo"}
+    motto: {zh: "首都的屋顶就是我们的阵地", en: "The capital's rooftops are our positions"}
+    honours:
+      - {zh: "国旗勋章二级（集体授予，2045）", en: "Order of the National Flag, Second Class (unit award, 2045)"}
+      - {zh: "战士荣誉勋章三级（集体授予，2043，沿海战争中首都十天灯火管制）", en: "Soldier's Order of Honour, Third Class (unit award, 2043, for the ten-day blackout of the capital in the Coastal War)"}
+    equipment:
+      zh: "三个高射炮大队的牵引式高射炮和高射机枪，[[div_ecneyd]]楼顶和领袖广场周围的炮位，炮瞄雷达和探照灯。"
+      en: "The towed anti-aircraft guns and heavy machine guns of three gun battalions, the gun positions on the rooftops of [[div_ecneyd]] and round Leaders' Square, gun-laying radars and searchlights."
+    notes:
+      zh: "高射炮团守首都市中心的上空，团部设在[[div_ecneyd]]，三个高射炮大队的炮位架在政府大楼和高层住宅的楼顶上，最大的一个阵地在领袖广场旁人民大会堂的屋顶。楼里的居民按规定不得上楼顶晾衣服，炮手住在楼顶加盖的棚屋里，吃饭由楼里的住户轮流送。2043 年沿海战争中，首都实行十天灯火管制，全团在炮位上守了十天十夜，没有一架飞机飞近。现任防空军政治委员[[per_d20ntg]]和参谋长[[per_r4sebz]]都出自这个团。"
+      en: "The Anti-Aircraft Artillery Regiment holds the sky over the centre of the capital from its headquarters in [[div_ecneyd]]; the guns of its three battalions stand on the roofs of government buildings and tall apartment blocks, the largest position on the roof of the Great Hall of the People beside Leaders' Square. The residents of those blocks are forbidden to dry washing on the roof; the gunners live in huts built on top, and the households below take turns bringing up their meals. In the Coastal War of 2043 the capital was blacked out for ten days, and the whole regiment stayed at its guns for ten days and nights; no aircraft came near. The present Political Commissar of the Air Defence Force, [[per_d20ntg]], and its chief of staff, [[per_r4sebz]], both came from this regiment."
+
+  - id: mil_ax0bqw
+    state: div_s07wh5
+    parent: mil_z72gff
+    type: regiment
+    names: {zh: "领袖保卫局第一警卫旅机动警卫联队", en: "Mobile Guard Regiment of the 1st Guard Brigade of the Leader's Guard Bureau"}
+    aliases: {zh: ["第一警卫旅机动警卫联队", "官邸区机动警卫联队"], en: ["1st Guard Brigade Mobile Guard Regiment", "Residence Compound Mobile Regiment"]}
+    founded: "2042.03"
+    hq: poi_43hgzs
+    garrisons: [poi_43hgzs, poi_vabnvd, poi_g7wptd]
+    strength: 1750
+    commander:
+      title: {zh: "联队长", en: "Regiment Commander"}
+      name: {zh: "菲蒂亚哈里·韦洛卡", en: "Fitiahary Veloka"}
+    offices:
+      - title: {zh: "联队政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "马拉拉·坎巴", en: "Malala Kamba"}
+    motto: {zh: "七分钟之内，赶到领袖身边", en: "At the Leader's side within seven minutes"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2046）", en: "Order of One-Heart Unity, First Class (unit award, 2046)"}
+      - {zh: "伟大的继承者诞辰四十周年纪念章（全联队颁发，2046）", en: "Medal for the Fortieth Birthday of the Great Successor (issued to the whole regiment, 2046)"}
+    equipment:
+      zh: "坦克营的坦克和第 1 机械化警卫大队的步兵战车，[[poi_vabnvd]]的地下车库和[[poi_g7wptd]]。"
+      en: "The tanks of the tank battalion and the infantry fighting vehicles of the 1st Mechanised Guard Battalion, the underground garages of [[poi_vabnvd]] and [[poi_g7wptd]]."
+    notes:
+      zh: "机动警卫联队是旅长[[per_jt35xn]]2042 年把坦克营和第 1 机械化警卫大队合编而成的，是拉诺迈措湖官邸区里的快速反应部队：官邸区的任何一处响起警报，它要在七分钟之内把坦克和步兵战车开到四座地下避难所的入口。联队每个月在夜里搞一次不打招呼的紧急集合，演练的路线由旅部临时抽签决定，连联队长事先也不知道。它的坦克平时停在[[poi_vabnvd]]的地下车库里，从不开出沃希阿拉郡；每年太阳节的阅兵，保卫局的坦克也不参加。联队长[[per_8tt09e]]是从坦克营的小队长干上来的。"
+      en: "The Mobile Guard Regiment was formed in 2042, when the brigade commander, [[per_jt35xn]], joined the tank battalion and the 1st Mechanised Guard Battalion together; it is the quick-reaction force of the Lake Ranomaitso residence compound and must bring its tanks and infantry fighting vehicles to the entrances of all four underground shelters within seven minutes of an alarm anywhere in the compound. Once a month it is called out at night without warning, on a route drawn by lot at brigade headquarters that not even the regiment's commander knows in advance. Its tanks are kept in the underground garages of [[poi_vabnvd]] and never leave Vohiala County; the bureau's tanks do not even take part in the Sun Festival parade. Its commander, [[per_8tt09e]], rose from platoon leader in the tank battalion."
+
+  - id: mil_bmqv4x
+    state: div_s07wh5
+    parent: mil_ax0bqw
+    type: battalion
+    names: {zh: "领袖保卫局第一警卫旅坦克营", en: "Tank Battalion of the 1st Guard Brigade of the Leader's Guard Bureau"}
+    aliases: {zh: ["第一警卫旅坦克营", "保卫局坦克营"], en: ["1st Guard Brigade Tank Battalion", "Leader's Guard Bureau Tank Battalion"]}
+    founded: "2017.10"
+    hq: poi_vabnvd
+    garrisons: [poi_vabnvd]
+    strength: 600
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "蒂亚维纳·帕采纳", en: "Tiavina Patsena"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "菲亚罗瓦纳赫里·滕德罗贝", en: "Fiarovanahery Tendrobe"}
+    motto: {zh: "履带碾过的地方就是领袖的领地", en: "Where our tracks pass is the Leader's ground"}
+    titles:
+      - {zh: "大分裂坦克连的继承者（2027 年领袖保卫局授予）", en: "Heir of the Sundering Tank Company (conferred by the Leader's Guard Bureau, 2027)"}
+    honours:
+      - {zh: "战士荣誉勋章一级（集体授予，2027，建局十周年）", en: "Soldier's Order of Honour, First Class (unit award, 2027, on the bureau's tenth anniversary)"}
+    equipment:
+      zh: "约三十辆坦克，三个坦克中队和一个修理中队，[[poi_vabnvd]]的地下车库和油库。"
+      en: "About thirty tanks in three tank companies and a repair company, with the underground garages and fuel store of [[poi_vabnvd]]."
+    notes:
+      zh: "坦克营的根是大分裂中开进游击队的一个坦克连，连长就是现任领袖保卫局副局长[[per_2csqk1]]，他在 2017 年至 2022 年当了第一任营长，坦克的炮塔上至今漆着那个连的番号。副旅长[[per_ydjvf1]]也在这里当过五年营长。营里的坦克是全国保养得最好的，每辆车配两套乘员，一套值班，一套保养，履带板每年换一次。坦克只在官邸区里开，开过的路面每周由营里的工兵班重新压平，以免领袖的车队颠簸。"
+      en: "The tank battalion grew from a tank company that drove over to the guerrillas in the Sundering under the present deputy director of the Leader's Guard Bureau, [[per_2csqk1]], who was the battalion's first commander from 2017 to 2022; the company's number is still painted on the turrets. The brigade's deputy commander, [[per_ydjvf1]], also commanded it for five years. Its tanks are the best kept in the country, each with two crews, one on duty and one on maintenance, and new track plates every year. They drive only inside the residence compound, and the battalion's engineer section rolls the roads they have used flat again every week so that the Leader's motorcade does not bump."
+
+  - id: mil_f71zaq
+    state: div_s07wh5
+    parent: mil_ax0bqw
+    type: battalion
+    names: {zh: "领袖保卫局第一警卫旅第 1 机械化警卫大队", en: "1st Mechanised Guard Battalion of the 1st Guard Brigade of the Leader's Guard Bureau"}
+    aliases: {zh: ["第一警卫旅第 1 机械化警卫大队", "第一警卫旅第 1 警卫大队"], en: ["1st Mechanised Guard Battalion of the 1st Guard Brigade", "1st Guard Battalion of the 1st Guard Brigade"]}
+    founded: "2017.10"
+    hq: poi_43hgzs
+    garrisons: [poi_43hgzs, poi_6170dw]
+    strength: 820
+    commander:
+      title: {zh: "大队长", en: "Battalion Commander"}
+      name: {zh: "哈里·瓦洛拉希", en: "Hary Valolahy"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Battalion Commander"}
+        name: {zh: "齐奥里蒂亚维纳·卡洛马罗", en: "Tsioritiavina Kalomaro"}
+    motto: {zh: "步兵战车就是领袖的围墙", en: "Our fighting vehicles are the Leader's wall"}
+    honours:
+      - {zh: "一心团结勋章二级（集体授予，2038）", en: "Order of One-Heart Unity, Second Class (unit award, 2038)"}
+    equipment:
+      zh: "约四十辆步兵战车，四个警卫中队，[[poi_6170dw]]的检查站和官邸区里的巡逻车。"
+      en: "About forty infantry fighting vehicles, four guard companies, the checkpoint at [[poi_6170dw]] and the patrol vehicles of the residence compound."
+    notes:
+      zh: "第 1 机械化警卫大队驻在官邸区里的旅营区，白天巡逻湖边的十二座官邸和林间别墅群，夜里在[[poi_6170dw]]和湖岸设哨。大队的士兵全部从游击队老战士的子女里挑，身高、视力和家庭成分都要过三道审查，入队前要在保卫局政治部写一份三代的自传。副旅长[[per_ydjvf1]]2036 年至 2041 年在这里当大队长，把摔跤定为全大队的必修课，此后每年的旅里摔跤比赛冠军都出自这个大队。大队里的步兵战车每天傍晚绕官邸区开一圈，当地人把它们回营的轰鸣声叫做「晚钟」。"
+      en: "The 1st Mechanised Guard Battalion is quartered in the brigade barracks inside the residence compound; by day it patrols the twelve residences by the lake and the forest villas, and by night it mounts guard at [[poi_6170dw]] and along the shore. Its soldiers are all chosen from the children of guerrilla veterans, vetted three times for height, eyesight and family background, and before joining each writes a three-generation autobiography for the bureau's Political Department. The brigade's deputy commander, [[per_ydjvf1]], commanded it from 2036 to 2041 and made wrestling compulsory for every man; the brigade's wrestling champions have come from this battalion every year since. Its fighting vehicles drive a circuit of the compound every evening, and the people who live there call the rumble of their return to barracks 'the evening bell'."
+
+  - id: mil_whyxtw
+    state: div_s07wh5
+    parent: mil_z72gff
+    type: regiment
+    names: {zh: "领袖保卫局第一警卫旅门户警卫联队", en: "Gates Guard Regiment of the 1st Guard Brigade of the Leader's Guard Bureau"}
+    aliases: {zh: ["第一警卫旅门户警卫联队", "官邸区门户警卫联队"], en: ["1st Guard Brigade Gates Regiment", "Residence Compound Gates Regiment"]}
+    founded: "2042.03"
+    hq: poi_thhya5
+    garrisons: [poi_thhya5, poi_67j02p, poi_9j6qxv, poi_3ag1kc, poi_m843ns]
+    strength: 1650
+    commander:
+      title: {zh: "联队长", en: "Regiment Commander"}
+      name: {zh: "凡德罗索阿纳·瓦拉贝", en: "Fandrosoana Valabe"}
+    offices:
+      - title: {zh: "联队政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "法哈莱奥万泰纳·佐基沃拉", en: "Fahaleovantena Zokivola"}
+    motto: {zh: "官邸区的门只为领袖打开", en: "The compound gate opens for the Leader alone"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2046）", en: "Order of One-Heart Unity, First Class (unit award, 2046)"}
+      - {zh: "领袖亲笔表彰状（集体，2044）", en: "Leader's Personal Citation (collective, 2044)"}
+    equipment:
+      zh: "第 2 警卫大队的步兵战车和北门警卫营的轻武器，北门、沃希阿拉隧道南口、3826 隧道两端和 5472 隧道西口的检查站、路障和地下通道。"
+      en: "The infantry fighting vehicles of the 2nd Guard Battalion and the small arms of the North Gate Guard Battalion, with the checkpoints, barriers and underground passages at the North Gate, the south mouth of the Vohiala Tunnel, both ends of Tunnel 3826 and the west mouth of Tunnel 5472."
+    notes:
+      zh: "门户警卫联队 2042 年由第 2 警卫大队和北门警卫营合编而成，看守拉诺迈措湖官邸区所有的出入口：北门、沃希阿拉隧道南口、海湾下 3826 隧道的两端和 5472 隧道西口。进官邸区的干部在[[poi_thhya5]]下车，换乘保卫局的汽车经隧道进去，日落前必须原路出来；联队每天傍晚核对进出名单，少一个人就封住所有隧道。联队长[[per_285sgy]]在第 2 警卫大队干了二十二年，两任大队长[[per_m4qw3a]]和[[per_jt35xn]]都是他的老上级。联队用的通行证每月换一次颜色，颜色由局长本人定。"
+      en: "The Gates Guard Regiment was formed in 2042 from the 2nd Guard Battalion and the North Gate Guard Battalion to hold every way into the Lake Ranomaitso residence compound: the North Gate, the south mouth of the Vohiala Tunnel, both ends of Tunnel 3826 under the bay and the west mouth of Tunnel 5472. Cadres going into the compound leave their cars at [[poi_thhya5]] and are driven through the tunnels in the bureau's cars, and must come out the same way before sunset; every evening the regiment checks the lists of those who went in and out, and if one person is missing it seals every tunnel. Its commander, [[per_285sgy]], served twenty-two years in the 2nd Guard Battalion under two of its former commanders, [[per_m4qw3a]] and [[per_jt35xn]]. Its passes change colour every month, and the Director chooses the colour himself."
+
+  - id: mil_g24mba
+    state: div_s07wh5
+    parent: mil_whyxtw
+    type: battalion
+    names: {zh: "领袖保卫局第一警卫旅第 2 警卫大队", en: "2nd Guard Battalion of the 1st Guard Brigade of the Leader's Guard Bureau"}
+    aliases: {zh: ["第一警卫旅第 2 警卫大队", "第一警卫旅第 2 机械化警卫大队"], en: ["2nd Mechanised Guard Battalion of the 1st Guard Brigade", "Ranomaitso Tunnel Battalion"]}
+    founded: "2017.10"
+    hq: poi_67j02p
+    garrisons: [poi_67j02p, poi_9j6qxv, poi_3ag1kc, poi_m843ns]
+    strength: 780
+    commander:
+      title: {zh: "大队长", en: "Battalion Commander"}
+      name: {zh: "法纳西纳·齐瓦基", en: "Fanasina Tsivaky"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Battalion Commander"}
+        name: {zh: "奥尼哈里·瓦罗贝", en: "Onihary Varobe"}
+    motto: {zh: "隧道的两头都是领袖的家门", en: "Both ends of the tunnel are the Leader's door"}
+    titles:
+      - {zh: "局长出身的大队（士兵的叫法）", en: "The Director's Battalion (its soldiers' name for it)"}
+    honours:
+      - {zh: "一心团结英雄（集体称号，2038）", en: "Hero of One-Heart Unity (collective title, 2038)"}
+      - {zh: "一心团结勋章二级（集体授予，2030）", en: "Order of One-Heart Unity, Second Class (unit award, 2030)"}
+    equipment:
+      zh: "约三十五辆步兵战车，四个警卫中队，三条隧道口的检查站、钢闸门和隧道里的地下哨位。"
+      en: "About thirty-five infantry fighting vehicles, four guard companies, the checkpoints and steel gates at three tunnel mouths and the underground posts inside the tunnels."
+    notes:
+      zh: "第 2 警卫大队是第一警卫旅的第二个机械化警卫大队，守沃希阿拉隧道南口、3826 隧道两端和 5472 隧道西口，大队部就设在[[poi_67j02p]]旁的山洞里。局长[[per_m4qw3a]]在这里从中队长干到大队长，旅长[[per_jt35xn]]也当过七年大队长，所以士兵们管它叫「局长出身的大队」。隧道里每隔两百米有一个哨位，哨兵一班站四个小时，不见天日，大队里得风湿病的人比旅里任何一个单位都多。每道钢闸门有两把钥匙，分别由中队长和政治指导员保管，开门要两人同时到场。"
+      en: "The 2nd Guard Battalion is the 1st Guard Brigade's second mechanised guard battalion and holds the south mouth of the Vohiala Tunnel, both ends of Tunnel 3826 and the west mouth of Tunnel 5472, with its headquarters in a cave beside [[poi_67j02p]]. The Director, [[per_m4qw3a]], rose here from company commander to battalion commander, and the brigade commander, [[per_jt35xn]], commanded it for seven years, so its soldiers call it 'the Director's Battalion'. Inside the tunnels there is a post every two hundred metres, where a sentry stands four hours at a stretch without daylight, and the battalion has more rheumatism than any other unit in the brigade. Every steel gate has two keys, kept by the company commander and the political instructor, and both must be present to open it."
+
+  - id: mil_5431ac
+    state: div_s07wh5
+    parent: mil_whyxtw
+    type: battalion
+    names: {zh: "领袖保卫局第一警卫旅北门警卫营", en: "North Gate Guard Battalion of the 1st Guard Brigade of the Leader's Guard Bureau"}
+    aliases: {zh: ["拉诺迈措湖官邸区北门警卫营", "第一警卫旅北门警卫营"], en: ["North Gate Guard Battalion of the Lake Ranomaitso residence compound", "Lake Ranomaitso North Gate Battalion"]}
+    founded: "2017.10"
+    hq: poi_thhya5
+    garrisons: [poi_thhya5, poi_a2dcgj, poi_7ekrwy]
+    strength: 560
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "托基·翁比贝", en: "Toky Ombibe"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "维瓦维·乔马瓦维", en: "Vivavy Jomavavy"}
+    motto: {zh: "每一张脸都要对上照片", en: "Every face must match its photograph"}
+    honours:
+      - {zh: "领袖亲笔表彰状（集体，2031、2036）", en: "Leader's Personal Citation (collective, 2031, 2036)"}
+      - {zh: "战士荣誉勋章二级（集体授予，2041）", en: "Soldier's Order of Honour, Second Class (unit award, 2041)"}
+    equipment:
+      zh: "轻武器和警犬，[[poi_thhya5]]的检查大厅、[[poi_a2dcgj]]和[[poi_7ekrwy]]，换乘用的保卫局汽车队。"
+      en: "Small arms and dogs, the inspection hall at [[poi_thhya5]], [[poi_a2dcgj]] and [[poi_7ekrwy]], and the bureau's car pool for the transfer."
+    notes:
+      zh: "北门警卫营守拉诺迈措湖官邸区的北门，是进官邸区的干部见到的第一支保卫局部队：他们在[[poi_a2dcgj]]停车，在[[poi_thhya5]]的检查大厅里交出证件、手表和笔，搜身后到[[poi_7ekrwy]]换乘保卫局的汽车。营里有一个女子检查中队，专门检查女干部和演出团体的女演员。旅长[[per_jt35xn]]2031 年至 2036 年当过营长，旅政治委员[[per_chaahe]]在这里当了九年政治指导员。检查大厅的墙上挂着每一位中央委员的照片，每季度换一次，换下来的照片有时就是一个人失势的第一个消息。"
+      en: "The North Gate Guard Battalion holds the north gate of the Lake Ranomaitso residence compound and is the first unit of the Leader's Guard Bureau that cadres meet on their way in: they park at [[poi_a2dcgj]], hand over papers, watches and pens in the inspection hall at [[poi_thhya5]], and after being searched change to the bureau's cars at [[poi_7ekrwy]]. The battalion has a women's inspection company for women cadres and the actresses of visiting troupes. The brigade commander, [[per_jt35xn]], commanded it from 2031 to 2036, and the brigade's political commissar, [[per_chaahe]], was its political instructor for nine years. The wall of the inspection hall carries a photograph of every member of the Central Committee, changed each quarter, and a photograph taken down is sometimes the first news that a man has fallen."
+
+  - id: mil_c04fbn
+    state: div_s07wh5
+    parent: mil_6j582e
+    type: sector
+    names: {zh: "社会安全军第 3 边防联队北部地段", en: "Northern Sector of the 3rd Border Regiment of the Social Security Forces"}
+    aliases: {zh: ["第 3 边防联队北部地段", "安德雷法纳北部边防地段"], en: ["Northern Sector of the 3rd Border Regiment", "Northern Andrefana Border Sector"]}
+    founded: "2044.05"
+    hq: div_tvt0en
+    strength: 620
+    commander:
+      title: {zh: "地段长", en: "Sector Commander"}
+      name: {zh: "哈辛博拉·桑博索阿", en: "Hasimbola Sambosoa"}
+    offices:
+      - title: {zh: "地段政治委员", en: "Political Commissar of the Sector"}
+        name: {zh: "菲安贝纳纳·沃罗梅纳", en: "Fiambenana Voromena"}
+    motto: {zh: "一个人也不许走出祖国", en: "Not one soul leaves the motherland"}
+    honours:
+      - {zh: "一心团结勋章二级（集体授予，2047）", en: "Order of One-Heart Unity, Second Class (unit award, 2047)"}
+    equipment:
+      zh: "第 1、第 2 边防大队，北段山脊上的两道铁丝网和雷区，约四十座瞭望塔，军犬中队的一半和迁空村子里的哨所。"
+      en: "The 1st and 2nd Border Battalions, the two wire fences and minefields on the northern ridges, some forty watchtowers, half the dog company and the posts in the emptied villages."
+    notes:
+      zh: "北部地段是 2044 年联队长[[per_4dk45y]]上任后设立的：社会安全军抽调兵力进驻法尼里以后，联队把四个边防大队编成南北两个地段，各由一名地段长统一指挥，以便少了人手也能守住山脊。北部地段管第 1、第 2 边防大队，守[[div_tvt0en]]北半部正对安博哈拉的山脊。社会安全军司令官[[per_f82td8]]当年是第 1 边防大队的大队长，联队长[[per_4dk45y]]当年是第 2 边防大队的大队长，迁空边界村子就是他的大队干的。地段的哨兵每天清晨沿铁丝网走一遍，查看有没有被剪开或从下面挖过的地方；山脊上的郡不再分地段的防区，南北两段以穿过郡中部的旧伐木路为界。"
+      en: "The Northern Sector was set up in 2044, after the regiment's commander, [[per_4dk45y]], took over: once the Social Security Forces had drawn men away to Faniry, the regiment grouped its four border battalions into a northern and a southern sector, each under one sector commander, so as to hold the ridges with fewer hands. The Northern Sector has the 1st and 2nd Border Battalions and holds the ridges of the northern half of [[div_tvt0en]] facing Ambohara. The commander of the Social Security Forces, [[per_f82td8]], once commanded the 1st Border Battalion, and the regiment's commander, [[per_4dk45y]], the 2nd, whose men emptied the border villages. Each morning the sector's sentries walk the wire looking for places cut or dug under; the county is not divided between the sectors on the map, the line between them being the old logging road across its middle."
+
+  - id: mil_4cdk58
+    state: div_s07wh5
+    parent: mil_6j582e
+    type: sector
+    names: {zh: "社会安全军第 3 边防联队南部地段", en: "Southern Sector of the 3rd Border Regiment of the Social Security Forces"}
+    aliases: {zh: ["第 3 边防联队南部地段", "安德雷法纳南部边防地段"], en: ["Southern Sector of the 3rd Border Regiment", "Southern Andrefana Border Sector"]}
+    founded: "2044.05"
+    hq: div_tvt0en
+    strength: 580
+    commander:
+      title: {zh: "地段长", en: "Sector Commander"}
+      name: {zh: "塔菲卡梅纳·扎菲索利", en: "Tafikamena Zafisoly"}
+    offices:
+      - title: {zh: "地段政治委员", en: "Political Commissar of the Sector"}
+        name: {zh: "罗瓦·瓦托梅纳", en: "Rova Vatomena"}
+    motto: {zh: "山脊上没有路，只有我们", en: "There is no road on the ridge, only us"}
+    honours:
+      - {zh: "战士荣誉勋章三级（集体授予，2046）", en: "Soldier's Order of Honour, Third Class (unit award, 2046)"}
+    equipment:
+      zh: "第 3、第 4 边防大队，南段山脊上的两道铁丝网和雷区，约三十座瞭望塔，军犬中队的一半和河谷里的探照灯。"
+      en: "The 3rd and 4th Border Battalions, the two wire fences and minefields on the southern ridges, some thirty watchtowers, half the dog company and the searchlights in the river valley."
+    notes:
+      zh: "南部地段管第 3、第 4 边防大队，守[[div_tvt0en]]南半部的山脊和朝西南流向伊瓦洛的河谷，河谷是全郡唯一不必翻山就能出境的地方，所以探照灯和雷区都最密。山脊上的雷区图最早是社会安全军参谋长[[per_t6bd7z]]当第 3 边防大队大队长时绘制的，至今每年按他的图补埋一次地雷。边防局局长[[per_6g7rqk]]当过第 4 边防大队大队长。地段长[[per_wrehyz]]在第 3 边防大队当过五年大队长，他规定哨兵在河谷里只能两人一组，互相监视，因为前几年有哨兵自己越过了边界。"
+      en: "The Southern Sector has the 3rd and 4th Border Battalions and holds the ridges of the southern half of [[div_tvt0en]] and the river valley that runs south-west towards Ivalo, the only place in the county where one can leave the country without climbing a mountain, so that its searchlights and minefields are the thickest. The minefield maps of the ridges were first drawn by the chief of staff of the Social Security Forces, [[per_t6bd7z]], when he commanded the 3rd Border Battalion, and mines are still replaced every year to his maps. The Director of the Border Directorate, [[per_6g7rqk]], once commanded the 4th Border Battalion. The sector commander, [[per_wrehyz]], commanded the 3rd Border Battalion for five years; he ruled that sentries in the valley go only in pairs, each watching the other, because some years ago a sentry crossed the border himself."

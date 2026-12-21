@@ -59,7 +59,12 @@ def annotate(entities: dict) -> list[str]:
         if not _both(c.get("names")):
             say("names need zh and en")
             continue
-        for n in [c["names"]["zh"], *((c.get("aliases") or {}).get("zh") or [])]:
+        al = (c.get("aliases") or {}).get("zh") or []
+        if isinstance(al, str):
+            al = [al]
+        for n in [c["names"]["zh"], *al]:
+            if by_name.get(n, cid) != cid:
+                say(f"name {n} is also {by_name[n]}'s")
             by_name[n] = cid
         for k in TEXTS:
             if not _both(c.get(k)):
@@ -132,10 +137,10 @@ def annotate(entities: dict) -> list[str]:
     listed: dict[str, set[str]] = {}
     for sid, st in entities.items():
         for w in _wars(st):
-            cid = by_name.get(w.get("names", {}).get("zh", ""))
+            cid = by_name.get((w.get("names") or {}).get("zh", ""))
             if not cid:
                 if items:
-                    errors.append(f"{sid}: its war {w.get('names', {}).get('zh')} has no conflict card in world/conflicts.yaml")
+                    errors.append(f"{sid}: its war {(w.get('names') or {}).get('zh')} has no conflict card in world/conflicts.yaml")
                 continue
             w["conflict"] = cid
             listed.setdefault(cid, set()).add(sid)

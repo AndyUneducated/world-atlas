@@ -1,0 +1,63 @@
+# Armed forces (M264): Republic of Ambovy (div_sh6pkn), the subunits of the Presidential Guard, laid over
+# world/military/republic-of-ambovy.yaml (read that file first). The Guard is a level-0 force of 1,000, so it is split
+# into the two battalions its cards name: the 1st Battalion (2018) and the 2nd Battalion raised in 2046 by its serving
+# commander, Mahavonjy Tsikosoa (card in republic-of-ambovy-staff.yaml). The President's close protection detail stays
+# under Guard headquarters. Ranks from the National Army's ladder, which the Guard uses. Commanders' and key-post
+# holders' cards: world/people/cards/republic-of-ambovy-fill.yaml.
+forces:
+  - id: mil_e28hve
+    state: div_sh6pkn
+    parent: mil_cdt7fw
+    type: battalion
+    names: {zh: "安博维总统卫队第 1 营", en: "1st Battalion, Ambovy Presidential Guard"}
+    aliases: {zh: ["总统卫队第 1 营", "安博维总统卫队第一营"], en: ["1st Guard Battalion (Ambovy)", "Ambovian 1st Guard Battalion"]}
+    founded: "2018.03"
+    hq: poi_cygnzj
+    garrisons: [poi_cygnzj]
+    strength: 420
+    commander:
+      title: {zh: "第 1 营营长", en: "Commander of the 1st Battalion"}
+      name: {zh: "蒂安博拉·拉索阿马纳纳", en: "Tiambola Rasoamanana"}
+    offices:
+      - title: {zh: "第 1 营副营长", en: "Second-in-Command of the 1st Battalion"}
+        name: {zh: "法利哈雷纳·沃希费尼特拉", en: "Faliharena Vohifenitra"}
+      - title: {zh: "第 1 营营军士长", en: "Battalion Sergeant Major of the 1st Battalion"}
+        name: {zh: "里沃佐·托基瓦托阿里沃", en: "Rivozo Tokivatoarivo"}
+    motto: {zh: "总统身后一步", en: "One step behind the President"}
+    titles: []
+    honours:
+      - {zh: "总统功绩勋章（集体授予，2044，新总统就职）", en: "Presidential Order of Merit (conferred on the battalion, 2044, at the new President's inauguration)"}
+    equipment:
+      zh: "三个卫兵连，装甲轿车四辆、车队护卫越野车十二辆，[[bld_6mz88r]]的门岗、围墙哨和监控室。"
+      en: "Three guard companies, four armoured limousines and twelve escort off-roaders, and the gate posts, wall posts and surveillance room of the [[bld_6mz88r]]."
+    notes:
+      zh: "第 1 营是总统卫队原来的那一个营，2018 年随卫队组建，守山顶的[[bld_6mz88r]]，总统出行时出车队。2046 年以前它就是卫队的全部，现任司令[[per_n1pc66]]和副司令[[per_r89qb7]]先后当过它的营长，总统府的监控系统是[[per_r89qb7]]当副营长时建的。营里的卫兵大半出自首都上城区的老家庭，入营要有两名军官作保，反对党说还要有「城外庄园」的一封信。总统府前的换岗每天中午一次，游客站在山坡上看，卫兵们戴红色贝雷帽和墨镜，换岗时一个字也不说。"
+      en: "The 1st Battalion is the Presidential Guard's original battalion, raised with the Guard in 2018; it holds the hilltop [[bld_6mz88r]] and provides the motorcades when the President travels. Until 2046 it was the whole Guard, and both the present commander, [[per_n1pc66]], and the deputy commander, [[per_r89qb7]], commanded it in turn; the palace's surveillance system was built while [[per_r89qb7]] was its second-in-command. Most of its guardsmen come from old families of the capital's Upper Town, and joining takes two officers' recommendations and, the opposition says, a letter from 'the estates outside town'. The guard changes in front of the palace once a day at noon, with tourists watching from the hillside, and the guardsmen in red berets and sunglasses do not say a word."
+
+  - id: mil_28xsm5
+    state: div_sh6pkn
+    parent: mil_cdt7fw
+    type: battalion
+    names: {zh: "安博维总统卫队第 2 营", en: "2nd Battalion, Ambovy Presidential Guard"}
+    aliases: {zh: ["总统卫队第 2 营", "安博维总统卫队第二营"], en: ["2nd Guard Battalion (Ambovy)", "Ambovian 2nd Guard Battalion"]}
+    founded: "2046.05"
+    hq: bld_dtyy1b
+    garrisons: [poi_a8p7xx]
+    strength: 400
+    commander:
+      title: {zh: "第 2 营营长", en: "Commander of the 2nd Battalion"}
+      name: {zh: "马哈翁吉·齐科索阿", en: "Mahavonjy Tsikosoa"}
+    offices:
+      - title: {zh: "第 2 营副营长", en: "Second-in-Command of the 2nd Battalion"}
+        name: {zh: "吉米·拉韦洛齐亚罗", en: "Jimy Ravelotsiaro"}
+      - title: {zh: "第 2 营作战参谋", en: "Operations Officer of the 2nd Battalion"}
+        name: {zh: "米亚利沃拉·拉索阿尼里纳", en: "Mialivola Rasoanirina"}
+    motto: {zh: "主席台下没有空位", en: "No empty place below the stand"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "三个卫兵连和一个车队连，轻型装甲车六辆、越野车二十辆，[[bld_dtyy1b]]的门岗和香草节主席台的临时哨位。"
+      en: "Three guard companies and a motorcade company, six light armoured vehicles and twenty off-roaders, the gate posts of the [[bld_dtyy1b]] and the temporary posts round the Vanilla Festival stand."
+    notes:
+      zh: "第 2 营是[[per_72kk3r]]就任总统后卫队扩编时组建的，2046 年 5 月成营，营长[[per_j062s3]]亲手选拔和训练了第一批卫兵。它守[[bld_dtyy1b]]和每年香草节的主席台，营房借用[[poi_a8p7xx]]的两排旧楼，和国民军的步兵隔着一道铁丝网。新卫兵大半是种植园工人和小商贩的儿子，薪饷是国民军士兵的两倍，所以每次招兵都有上千人报名，反对党说入选名单要「经城外庄园过目」。香草节那一周，营里的人全部上岗，主席台下的每一个位置都有人站。"
+      en: "The 2nd Battalion was raised when the Guard was enlarged after [[per_72kk3r]] became President, and stood up in May 2046; its commander, [[per_j062s3]], picked and trained the first guardsmen himself. It holds the [[bld_dtyy1b]] and the stand at the Vanilla Festival each year, and is quartered in two rows of old blocks borrowed at the [[poi_a8p7xx]], separated from the National Army's infantry by a wire fence. Most of its new guardsmen are the sons of plantation workers and small traders, paid twice what a National Army soldier gets, so every intake draws over a thousand applicants, and the opposition says the list must be 'seen by the estates outside town'. In Vanilla Festival week the whole battalion is on duty, and every place below the stand has a man standing in it."

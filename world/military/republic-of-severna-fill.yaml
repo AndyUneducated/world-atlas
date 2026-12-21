@@ -1,0 +1,167 @@
+# Armed forces (M264): Republic of Severna (div_a78y7e), the subunits of its forces, laid over
+# world/military/republic-of-severna.yaml (read that file first). Severna is not a military power, so only the Navy,
+# the Air Force and the Coast Guard (1,000 or more at levels 0-1) get subunits: the Navy's Patrol Ship Flotilla and
+# Submarine and Diving Flotilla, the Air Force's 1st Fighter Squadron and Search and Rescue Squadron (both already named
+# in the person cards), and the Coast Guard's Eastern and Western Squadrons (named in the Coast Guard's own card and in
+# its officers' careers; the Eastern Squadron's commander is [[per_encs5e]], whose card is in -staff.yaml). Naval, air
+# and coast guard units hold no zone. Cards of the new commanders and key-post holders:
+# world/people/cards/republic-of-severna-fill.yaml.
+forces:
+  - id: mil_wn989z
+    state: div_a78y7e
+    parent: mil_20z4va
+    type: flotilla
+    names: {zh: "海军巡逻舰支队", en: "Patrol Ship Flotilla"}
+    aliases: {zh: ["塞韦尔纳海军巡逻舰支队"], en: ["Patrol Ship Flotilla of the Severnan Navy"]}
+    founded: "2017.10"
+    hq: poi_9w2b7e
+    garrisons: [poi_9w2b7e]
+    strength: 1350
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "博扬·拉肯科", en: "Boyan Rakenko"}
+    offices:
+      - title: {zh: "支队参谋长", en: "Chief of Staff of the Flotilla"}
+        name: {zh: "西尔维娅·罗马纽克", en: "Silviya Romanyuk"}
+    motto: {zh: "冰先到，我们后到，但我们会到", en: "The ice gets there first; we get there anyway"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "六艘巡逻舰，其中两艘是破冰型，各带一架舰载无人机；北岬海军基地的支队维修车间和一个靠港保障分队。"
+      en: "Six patrol ships, two of them ice-strengthened, each carrying a shipborne drone; the flotilla's repair shop and a harbour support section at the North Cape Naval Base."
+    notes:
+      zh: "巡逻舰支队是海军最大的单位，六艘巡逻舰都编在它名下，以北岬海军基地为母港。它的日常任务是沿通往瓦尼亚的海底电缆路由巡逻，查看停在电缆上方的船，冬季还要为在北方航道值班的潜艇破冰开路。支队实行三班制：任何时候两艘在海上，两艘在港待命，两艘在船坞维修，水兵们把这叫作「二二二」。破冰型巡逻舰「北岬」号是支队的旗舰，现任海军司令[[per_sxg7k1]]和舰队司令部参谋长[[per_mhbf4n]]都在支队当过舰长。基地码头边有一块木板，记着每艘舰每个冬天破开的冰的海里数。"
+      en: "The Patrol Ship Flotilla is the Navy's largest unit: all six patrol ships belong to it, and its home port is the North Cape Naval Base. Its daily task is patrolling the route of the undersea cables to Vania and looking over any ship that stops above them, and in winter it breaks the ice for the submarine on watch in the northern sea lanes. It runs on three watches: at any time two ships are at sea, two at readiness in harbour and two in dock, which the sailors call 'two-two-two'. The ice-strengthened North Cape is its flagship, and both the Chief of the Navy, [[per_sxg7k1]], and the Chief of Staff at fleet headquarters, [[per_mhbf4n]], have commanded ships in it. A wooden board by the base quay records the sea miles of ice each ship has broken every winter."
+
+  - id: mil_7xx5q9
+    state: div_a78y7e
+    parent: mil_20z4va
+    type: flotilla
+    names: {zh: "海军潜艇与潜水支队", en: "Submarine and Diving Flotilla"}
+    aliases: {zh: ["塞韦尔纳海军潜艇与潜水支队", "潜艇与潜水支队"], en: ["Submarine and Diving Flotilla of the Severnan Navy"]}
+    founded: "2019.04"
+    hq: poi_9w2b7e
+    strength: 950
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "德扬·克柳琴科", en: "Deyan Klyuchenko"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "阿加塔·克拉夫丘克", en: "Agata Kravchuk"}
+    motto: {zh: "在下面，替上面的人看着", en: "Down below, keeping watch for those above"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "两艘常规动力潜艇、电缆维修船、扫雷潜水分队的两艘潜水支援艇和一台遥控水下机器人，北岬海军基地的潜艇棚和减压舱。"
+      en: "Two conventional submarines, the cable repair ship, the mine-clearance diving unit's two diving support boats and a remotely operated underwater vehicle, with the submarine shed and the decompression chamber at the North Cape Naval Base."
+    notes:
+      zh: "潜艇与潜水支队 2019 年由潜艇分队和扫雷潜水分队合并而成，海军里凡是在水面以下干活的人都归它：两艘潜艇的艇员、扫雷潜水分队的潜水员，以及 2031 年起编入的电缆维修船。两艘潜艇轮流在北方航道值班，每次出海六周；潜水员和电缆维修船则听海军电缆防护处调遣，电缆一出事就出海。2034 年第一次冰下电缆抢修就是这个支队完成的，潜水员在冰下干了十一个小时。现任海军司令[[per_sxg7k1]]在这里当过潜艇艇长，基地的潜艇棚里还挂着她那艘艇的旧潜望镜。"
+      en: "The Submarine and Diving Flotilla was formed in 2019 by merging the submarine division with the mine-clearance diving unit, and everyone in the Navy who works below the surface belongs to it: the crews of the two submarines, the divers of the mine-clearance diving unit and, since 2031, the cable repair ship. The two submarines take turns on watch in the northern sea lanes, six weeks at a time; the divers and the cable repair ship are tasked by the Navy's cable protection branch and sail whenever a cable fails. The first under-ice cable repair, in 2034, was the flotilla's work: its divers spent eleven hours under the ice. The Chief of the Navy, [[per_sxg7k1]], commanded a submarine here, and the old periscope of her boat still hangs in the base's submarine shed."
+
+  - id: mil_a131yk
+    state: div_a78y7e
+    parent: mil_qcdjrt
+    type: other
+    names: {zh: "第一战斗机中队", en: "1st Fighter Squadron"}
+    aliases: {zh: ["塞韦尔纳空军第一战斗机中队"], en: ["1st Fighter Squadron of the Severnan Air Force"]}
+    founded: "2017.11"
+    hq: poi_qg2vmc
+    garrisons: [poi_qg2vmc]
+    strength: 1050
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "雅斯娜·阿达缅科", en: "Yasna Adamenko"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "法比扬·迪缅科", en: "Fabiyan Dimenko"}
+    motto: {zh: "两架在跑道头，一直都是", en: "Two at the end of the runway, always"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "十二架瓦尼亚制多用途战斗机（另有两架在瓦尼亚大修），两架双座教练型，中队的机务大队、武器车间和东丘空军基地跑道头的警戒机库。"
+      en: "Twelve Vanian-built multirole fighters (with two more in overhaul in Vania), two two-seat trainers, the squadron's maintenance group, its weapons shop and the alert hangars at the end of the East Hill Air Base runway."
+    notes:
+      zh: "第一战斗机中队是塞韦尔纳唯一的战斗机部队，驻东丘空军基地，全年有两架战斗机挂弹停在跑道头的警戒机库里，十五分钟内可以起飞。它的任务是看住北方航道上空和电缆路由上空，拦截不报飞行计划的飞机，平均每月起飞两三次。中队的兵力大半是机务人员，十二架飞机靠他们在零下三十度的露天里保持能飞。现任空军司令[[per_6dyttg]]和空军参谋长[[per_6e5jrk]]先后当过中队长，空军里说中队长这个位子是「去司令部的跑道」。空军要不要换新战斗机，议会国防委员会已经争了三年。"
+      en: "The 1st Fighter Squadron is Severna's only fighter unit, based at East Hill Air Base, and all year two armed fighters stand in the alert hangars at the end of the runway, ready to take off within fifteen minutes. Its task is the sky over the northern sea lanes and the cable routes, intercepting aircraft that file no flight plan, which it does two or three times a month. Most of its people are ground crew, who keep twelve aircraft flying in the open at thirty below. The present Chief of the Air Force, [[per_6dyttg]], and the Chief of Staff of the Air Force, [[per_6e5jrk]], have both commanded it, and in the Air Force the post is called 'the runway to headquarters'. Whether the Air Force should buy new fighters has been argued in the Assembly's defence committee for three years."
+
+  - id: mil_scyejx
+    state: div_a78y7e
+    parent: mil_qcdjrt
+    type: other
+    names: {zh: "搜救中队", en: "Search and Rescue Squadron"}
+    aliases: {zh: ["塞韦尔纳空军搜救中队"], en: ["Search and Rescue Squadron of the Severnan Air Force"]}
+    founded: "2018.01"
+    hq: poi_qg2vmc
+    garrisons: [poi_qg2vmc, poi_wdm1jz]
+    strength: 780
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "伊沃·博布连科", en: "Ivo Bobrenko"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "卢齐娅·特卡丘尔", en: "Lutsiya Tkachul"}
+    motto: {zh: "天气再坏也要去", en: "However bad the weather, we go"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "六架搜救直升机，带绞车、红外搜索仪和防冰系统；救生员分队、山地救援分队、机务分队，以及雪岭雷达站旁的冬季前进起降点。"
+      en: "Six rescue helicopters with hoists, infrared search sets and de-icing; a rescue swimmer section, a mountain rescue section and a maintenance section, and a winter forward landing site beside the Snow Ridge radar station."
+    notes:
+      zh: "搜救中队有六架直升机，驻东丘空军基地，冬季在雪岭雷达站旁边的前进起降点常驻一个机组。它每年出动三百多次，冬天占了一大半，救的多是困在山里的滑雪者、在海上出事的渔船，也替海岸警卫队吊运伤员。中队的救生员分队全部是志愿者，很多人是十九岁服九个月兵役时来的，后来留了下来。2038 年冬天，时任中队长[[per_rtnmv3]]在风暴里从倾覆的拖网渔船上吊起九名船员，那次出动的录像至今是中队的教材。现任空军司令[[per_6dyttg]]也在这里当过副中队长，中队里的人说，他是空军里唯一一个承认直升机比战斗机难飞的司令。"
+      en: "The Search and Rescue Squadron has six helicopters at East Hill Air Base and in winter keeps a crew at the forward landing site beside the Snow Ridge radar station. It flies more than three hundred missions a year, most of them in winter: skiers stranded in the mountains, fishing boats in trouble at sea, and casualties lifted for the Coast Guard. Its rescue swimmers are all volunteers, many of whom first came for nine months of service at nineteen and stayed. In the winter of 2038 its then commander, [[per_rtnmv3]], lifted nine crew from a capsized trawler in a storm, and the film of that mission is still the squadron's teaching material. The Chief of the Air Force, [[per_6dyttg]], was once its deputy commander, and the squadron says he is the only chief who ever admitted that helicopters are harder to fly than fighters."
+
+  - id: mil_fexy35
+    state: div_a78y7e
+    parent: mil_c9k98s
+    type: coast_guard
+    names: {zh: "海岸警卫队东部支队", en: "Coast Guard Eastern Squadron"}
+    aliases: {zh: ["塞韦尔纳海岸警卫队东部支队"], en: ["Eastern Squadron of the Severnan Coast Guard"]}
+    founded: "2018.03"
+    hq: poi_hqsgr9
+    garrisons: [poi_hqsgr9, poi_bwqxwn]
+    strength: 600
+    commander:
+      title: {zh: "支队长", en: "Squadron Commander"}
+      name: {zh: "汉娜·罗扎涅茨", en: "Hanna Rozhanets"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Squadron Commander"}
+        name: {zh: "埃米尔·斯托亚年科", en: "Emil Stoyanenko"}
+      - title: {zh: "东部支队航空分队队长", en: "Head of the Eastern Squadron's Air Detachment"}
+        name: {zh: "列西娅·克拉先科", en: "Lesya Krasenko"}
+    motto: {zh: "渔船出海，我们先出", en: "When the boats go out, we go first"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "八艘巡逻艇、两艘远海救援船、海岸警卫队的两架固定翼巡逻机（驻海岸警卫队东部直升机场），以及一个登临检查分队。"
+      en: "Eight patrol boats, two offshore rescue vessels, the Coast Guard's two fixed-wing patrol aircraft (at the Coast Guard Eastern Heliport) and a boarding and inspection section."
+    notes:
+      zh: "东部支队驻普里贝伊防波堤区的海岸警卫队东部基地，管普里贝伊外海的渔场和与瓦尼亚交界的海域，海岸警卫队的大部分渔业执法都出自这里。它的登临检查分队每年要登上一千多条渔船查网目和渔获，也查停在电缆上方不走的外国船，查到的事情交给海军和内政部。海岸警卫队仅有的两架固定翼巡逻机也编在支队名下，飞行员说他们一半时间在数渔船，一半时间在找落水的人。现任总监[[per_amv4ph]]和副总监[[per_8qk50y]]都当过这个支队的支队长，现任支队长[[per_encs5e]]把巡逻表和渔船的出海表合成一张，贴在港口的公告栏上。"
+      en: "The Eastern Squadron is based at the Coast Guard Eastern Base in Pribey's Breakwater District and covers the fishing grounds off Pribey and the waters on the Vanian border; most of the Coast Guard's fisheries enforcement comes from here. Its boarding and inspection section boards more than a thousand fishing boats a year to check nets and catches, and also looks at foreign ships that linger over the cables, passing what it finds to the Navy and the Ministry of the Interior. The Coast Guard's only two fixed-wing patrol aircraft belong to the squadron, and their pilots say they spend half their time counting fishing boats and half looking for people in the water. Both the Director, [[per_amv4ph]], and the Deputy Director, [[per_8qk50y]], have commanded it, and its present commander, [[per_encs5e]], has merged the patrol rota with the boats' sailing schedule and pins it to the harbour noticeboard."
+
+  - id: mil_2p7cvj
+    state: div_a78y7e
+    parent: mil_c9k98s
+    type: coast_guard
+    names: {zh: "海岸警卫队西部支队", en: "Coast Guard Western Squadron"}
+    aliases: {zh: ["塞韦尔纳海岸警卫队西部支队"], en: ["Western Squadron of the Severnan Coast Guard"]}
+    founded: "2018.03"
+    hq: poi_4kpby1
+    garrisons: [poi_4kpby1]
+    strength: 480
+    commander:
+      title: {zh: "支队长", en: "Squadron Commander"}
+      name: {zh: "贝涅迪克特·扎本科", en: "Benedikt Zhabenko"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Squadron Commander"}
+        name: {zh: "卡米拉·鲁辛", en: "Kamila Rusin"}
+      - title: {zh: "远海救援船「石南」号船长", en: "Master of the Offshore Rescue Vessel Heather"}
+        name: {zh: "布拉日·莫连科", en: "Blazh Morenko"}
+    motto: {zh: "河口和外海都是我们的", en: "The estuary and the open sea are both ours"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "六艘巡逻艇（其中两艘能在河口薄冰里航行）、两艘远海救援船（包括「石南」号），以及莱德尼克河口港的支队码头和修船台。"
+      en: "Six patrol boats (two of them able to work in thin estuary ice) and two offshore rescue vessels, the Heather among them, with the squadron's quay and slipway at the Lednik estuary harbour."
+    notes:
+      zh: "西部支队驻莱德尼克河口港，管首都、莱德尼克和斯涅日纳外海，从北岬一直到西面的海上风电场。它的活比东部支队杂：河口的渡轮和运叶片的驳船、风电场的运维船、冬天在冰缘捕鱼的小船都在它的巡逻范围里，风电场的安全区也由它执法。远海救援船「石南」号编在这个支队，2029 年冬季风暴中正是它在九米浪里救起两艘渔船的二十三名船员，当时的船长就是现任总监[[per_amv4ph]]。支队码头上有一间小屋，放着历年救起的人寄来的明信片，已经放满了三个鞋盒。"
+      en: "The Western Squadron is based at the Lednik estuary harbour and covers the waters off the capital, Lednik and Snezhna, from North Cape to the offshore wind farms in the west. Its work is more varied than the Eastern Squadron's: the estuary ferries and the barges carrying turbine blades, the wind farms' service vessels and the small boats fishing the ice edge in winter all fall within its patrols, and it enforces the safety zones round the wind farms. The offshore rescue vessel Heather belongs to the squadron; in the winter storm of 2029 it was the Heather that rescued twenty-three crew from two fishing boats in nine-metre seas, under the master who is now Director of the Coast Guard, [[per_amv4ph]]. A hut on the squadron quay holds the postcards sent over the years by the people it has pulled out of the sea; they fill three shoeboxes."

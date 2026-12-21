@@ -1,0 +1,215 @@
+# Armed forces (M264): Christian Federation of Ambohara (div_mj41d0), the subunits of four of its forces, laid over
+# world/military/christian-federation-of-ambohara.yaml (read that file first: notes, zones, ranks ladders, uniforms).
+# Ambohara is not one of the seven military powers, so only its level-1 forces of 1,000 or more and its front-line
+# level-2 battalions are split here: the Special Operations Command's two special operations battalions (both named
+# in its commanders' careers), the Railway Guard Group's western and eastern section battalions (2036; the careers'
+# 'western', 'middle' and 'eastern' sections of the line), and the detachments of the National Guard's Andrina and
+# Ampany border battalions on the southern border. Commanders' and key-post holders' cards:
+# world/people/cards/christian-federation-of-ambohara-fill.yaml.
+forces:
+  - id: mil_hf4mdh
+    state: div_mj41d0
+    parent: mil_kecdpr
+    type: battalion
+    names: {zh: "安博哈拉联邦特种作战司令部第 1 特种作战营", en: "1st Special Operations Battalion (Ambohara)"}
+    aliases: {zh: ["联邦特种作战司令部第 1 特种作战营", "安博哈拉第 1 特种作战营"], en: ["1st Special Operations Battalion of the Ambohara Federal Special Operations Command", "Amboharan 1st Special Operations Battalion"]}
+    founded: "2026.03"
+    hq: poi_s772a0
+    garrisons: [poi_s772a0]
+    strength: 950
+    commander:
+      title: {zh: "第 1 特种作战营营长", en: "Commander of the 1st Special Operations Battalion"}
+      name: {zh: "卡莱巴·埃里哈西纳", en: "Kaleba Herihasina"}
+    offices:
+      - title: {zh: "第 1 特种作战营营军士长", en: "Battalion Sergeant Major of the 1st Special Operations Battalion"}
+        name: {zh: "霍达里·孔贝", en: "Hodari Kombe"}
+    motto: {zh: "第一个进山，最后一个出山", en: "First into the hills, last out"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "三个特种作战连和一个支援连，每连六个十二人行动小组；夜视器材、手抛式小型无人机、卫星电台和轻型全地形车，直升机由司令部的直升机中队配属。"
+      en: "Three special operations companies and a support company, each company of six twelve-man teams; night-vision equipment, hand-launched drones, satellite radios and light all-terrain vehicles, with helicopters attached from the Command's helicopter squadron."
+    notes:
+      zh: "第 1 特种作战营是特种作战司令部 2026 年 3 月成立时的第一个营，骨干来自陆军南部远程侦察连，首任营长就是现任司令[[per_8xxjt1]]。它常驻[[poi_s772a0]]，任务是追踪伊索卡游击队的指挥员、电台和补给驮队，小组一进南部丘陵往往三四个星期不出来。营里有一条从首任营长那里传下来的规矩：出发前全组一起唱一首赞美诗，回来后先去训练场边的小教堂点一支蜡烛。营部的墙上挂着一块木牌，刻着建营以来阵亡的二十三个名字，新队员入营第一天要在木牌前站一个小时。"
+      en: "The 1st Special Operations Battalion was the first battalion of the Special Operations Command when it was formed in March 2026; its core came from the Army's southern long-range reconnaissance company, and its first commander was the Command's present commander, [[per_8xxjt1]]. Based at [[poi_s772a0]], it hunts the commanders, radios and supply pack trains of the Isoka guerrillas, and its teams often stay three or four weeks in the southern hills. A rule handed down from its first commander still holds: before setting out the whole team sings a hymn, and on coming back it lights a candle in the small chapel by the training range. On the wall of battalion headquarters hangs a wooden board carved with the twenty-three names of the men it has lost, and new members spend their first hour in the battalion standing in front of it."
+
+  - id: mil_medqh3
+    state: div_mj41d0
+    parent: mil_kecdpr
+    type: battalion
+    names: {zh: "安博哈拉联邦特种作战司令部第 2 特种作战营", en: "2nd Special Operations Battalion (Ambohara)"}
+    aliases: {zh: ["联邦特种作战司令部第 2 特种作战营", "安博哈拉第 2 特种作战营"], en: ["2nd Special Operations Battalion of the Ambohara Federal Special Operations Command", "Amboharan 2nd Special Operations Battalion"]}
+    founded: "2027.10"
+    hq: poi_s772a0
+    strength: 900
+    commander:
+      title: {zh: "第 2 特种作战营营长", en: "Commander of the 2nd Special Operations Battalion"}
+      name: {zh: "西梅奥纳·拉扎芬卡贾", en: "Simeona Razafinkaja"}
+    offices:
+      - title: {zh: "第 2 特种作战营副营长", en: "Deputy Commander of the 2nd Special Operations Battalion"}
+        name: {zh: "潘家俊", en: "Poon Ka Chun"}
+    motto: {zh: "把人带回来", en: "Bring them back"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "三个特种作战连和一个通信与医疗连，配夜视器材、无人机、远程狙击步枪和野战外科包；营里有全司令部唯一的山地救援和人质解救小队。"
+      en: "Three special operations companies and a signals and medical company, with night-vision equipment, drones, long-range sniper rifles and field surgical kits; it has the Command's only mountain rescue and hostage rescue teams."
+    notes:
+      zh: "第 2 特种作战营 2027 年秋组建，比第 1 营晚一年半，从一开始就偏重营救：解救被游击队带进山里的人质、把负伤的巡逻队员从丘陵里背出来。现任特种作战司令部副司令[[per_e989z4]]在 2031 至 2035 年当过它的营长，第 3 步兵旅旅长[[per_kd52xp]]在这里当过连长和副营长。营里的医疗连从联邦各地的教会医院招募护士出身的志愿兵，他们的野战外科包是按安帕尼一位修女医生的单子配的。第二纵队掳走采矿公司工程师的那年，营里的小组在山里守了四十天，最后没有开一枪，人是谈判换回来的，营里的人至今说那是他们最得意的一次「没打的仗」。"
+      en: "The 2nd Special Operations Battalion was formed in the autumn of 2027, eighteen months after the 1st, and from the start leaned towards rescue: freeing hostages the guerrillas had taken into the hills and carrying wounded patrolmen out of them. The Command's present deputy commander, [[per_e989z4]], commanded it from 2031 to 2035, and the commander of the 3rd Infantry Brigade, [[per_kd52xp]], served in it as company commander and deputy commander. Its medical company recruits volunteers who trained as nurses in church hospitals all over the federation, and its field surgical kits follow a list drawn up by a nun doctor in Ampany. In the year the Second Column carried off a mining company's engineers its teams waited in the hills for forty days and in the end fired not a shot, the men being brought back by negotiation, and the battalion still calls it its proudest 'battle not fought'."
+
+  - id: mil_ewpp7x
+    state: div_mj41d0
+    parent: mil_vm97y7
+    type: other
+    names: {zh: "安德里纳大队拉拉宁巴托分队", en: "Lalanimbato Detachment of the Andrina Battalion"}
+    aliases: {zh: ["国民警卫队拉拉宁巴托分队", "拉拉宁巴托边境分队"], en: ["Lalanimbato Detachment of the National Guard", "Lalanimbato Border Detachment"]}
+    founded: "2033.05"
+    hq: div_6xpx86
+    zone: [div_6xpx86]
+    colour: "#C99A3C"
+    strength: 480
+    commander:
+      title: {zh: "拉拉宁巴托分队分队长", en: "Commander of the Lalanimbato Detachment"}
+      name: {zh: "拉法埃拉·拉塔尼托基", en: "Rafaela Ratanitoky"}
+    offices:
+      - title: {zh: "拉拉宁巴托分队副分队长", en: "Deputy Commander of the Lalanimbato Detachment"}
+        name: {zh: "埃泽基耶利·沃希马南措阿", en: "Ezekiely Vohimanantsoa"}
+    motto: {zh: "山路有人守", en: "Someone is on the mountain road"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "两个中队，轮式装甲巡逻车约十五辆，边境碉堡线上的十一座观察塔和通往伊索卡的三条山路上的检查站。"
+      en: "Two companies, about fifteen wheeled armoured patrol vehicles, eleven watchtowers on the border bunker line and checkpoints on the three mountain roads into Isoka."
+    notes:
+      zh: "拉拉宁巴托分队 2033 年边境碉堡线修成后组建，守安德里纳大队防区南面的[[div_6xpx86]]，那里是通往伊索卡的山路最陡、伏击最多的一段。现任第 3 步兵师师长[[per_jr8g1s]]2022 年在这条山路上遭过伏击，大队长[[per_t2ve16]]2030 年也是在这里腿部中弹的。分队的十一座观察塔都起了名字，用的是附近被烧毁又重建的村子的名字，每座塔的门楣上刻着重建的年份。雨季山路塌方时，分队的装甲巡逻车也给山村运盐和药品，村里的人管它们叫「绿色邮车」。"
+      en: "The Lalanimbato Detachment was formed in 2033 when the border bunker line was finished, and holds [[div_6xpx86]], the southern part of the Andrina Battalion's zone, where the mountain roads into Isoka are steepest and ambushes most frequent. The present commander of the 3rd Infantry Division, [[per_jr8g1s]], was ambushed on these roads in 2022, and the battalion commander, [[per_t2ve16]], was shot in the leg here in 2030. Each of the detachment's eleven watchtowers is named after a nearby village that was burned and rebuilt, with the year of rebuilding carved over its door. When the rains bring down the mountain roads its armoured patrol vehicles also carry salt and medicine to the hill villages, whose people call them the green mail vans."
+
+  - id: mil_01tqgw
+    state: div_mj41d0
+    parent: mil_vm97y7
+    type: other
+    names: {zh: "安德里纳大队阿希特拉拉瓦分队", en: "Ahitralava Detachment of the Andrina Battalion"}
+    aliases: {zh: ["国民警卫队阿希特拉拉瓦分队", "阿希特拉拉瓦边境分队"], en: ["Ahitralava Detachment of the National Guard", "Ahitralava Border Detachment"]}
+    founded: "2033.05"
+    hq: div_j2b0q9
+    zone: [div_j2b0q9]
+    colour: "#EDD08A"
+    strength: 460
+    commander:
+      title: {zh: "阿希特拉拉瓦分队分队长", en: "Commander of the Ahitralava Detachment"}
+      name: {zh: "托基哈里·塔尼翁比塔希里", en: "Tokihary Taniombitahiry"}
+    offices:
+      - title: {zh: "阿希特拉拉瓦分队副分队长", en: "Deputy Commander of the Ahitralava Detachment"}
+        name: {zh: "凯雷娜·拉乔马里纳", en: "Kerena Rajaomarina"}
+    motto: {zh: "草原上看得最远", en: "On the grassland we see furthest"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "两个中队和一个骑马巡逻排，轮式装甲巡逻车约十二辆，九座观察塔和瘤牛市道上的两个检查站。"
+      en: "Two companies and a mounted patrol platoon, about twelve wheeled armoured patrol vehicles, nine watchtowers and two checkpoints on the zebu market roads."
+    notes:
+      zh: "阿希特拉拉瓦分队守安德里纳大队防区西北面的[[div_j2b0q9]]，这里是开阔的草原和瘤牛牧场，游击队很少来袭，麻烦是偷牛和走私。分队有国民警卫队唯一的骑马巡逻排，马和鞍具是向牧民租的，骑手多是牧人的儿子，能在草原上追着牛蹄印走一整天。每年旱季的瘤牛大集上，分队要在集市边设检查站，登记过路的牛群和赶牛人，一个集期要登记上万头牛。分队部设在县城旧粮站的院子里，院里的一棵罗望子树据说比联邦还老。"
+      en: "The Ahitralava Detachment holds [[div_j2b0q9]], the north-western part of the Andrina Battalion's zone, open grassland and zebu pasture where the guerrillas seldom raid and the trouble is cattle theft and smuggling. It has the National Guard's only mounted patrol platoon, its horses and saddlery hired from the herders and its riders mostly herders' sons who can follow cattle tracks across the grass for a whole day. At the great zebu market every dry season it sets up a checkpoint beside the market to log the herds and drovers passing through, more than ten thousand head in a single market. Its headquarters is in the yard of the old grain store in the county town, where a tamarind is said to be older than the federation."
+
+  - id: mil_gzra81
+    state: div_mj41d0
+    parent: mil_5p6nex
+    type: battalion
+    names: {zh: "安博哈拉国民警卫队铁路警卫西段大队", en: "National Guard Railway Guard Western Section Battalion"}
+    aliases: {zh: ["铁路警卫西段大队", "铁路警卫支队西段大队"], en: ["Western Section Battalion of the Railway Guard Group", "Railway Guard Western Section Battalion"]}
+    founded: "2036.01"
+    hq: div_wzx2kn
+    strength: 1000
+    commander:
+      title: {zh: "铁路警卫西段大队大队长", en: "Commander of the Railway Guard Western Section Battalion"}
+      name: {zh: "阿莫西·拉扎卡马纳纳", en: "Amosy Razakamanana"}
+    offices:
+      - title: {zh: "铁路警卫西段大队副大队长", en: "Deputy Commander of the Railway Guard Western Section Battalion"}
+        name: {zh: "洛瓦索阿·埃里洛瓦齐奥里", en: "Lovasoa Herilovatsiory"}
+    motto: {zh: "从海港到首都，每一座桥", en: "Every bridge from the harbour to the capital"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "三个铁路警卫中队，六辆轨道巡逻车，沿线桥梁、隧道口和变电所的岗楼约五十座，[[div_wzx2kn]]特大桥两端各一个警卫排。"
+      en: "Three railway guard companies, six rail patrol cars, some fifty guardhouses at the bridges, tunnel mouths and substations of the line, and a guard platoon at each end of the great viaduct at [[div_wzx2kn]]."
+    notes:
+      zh: "铁路警卫西段大队 2036 年支队整编时由原来分守西段和中段的三个中队合成，负责瓦塔铁路从[[div_cwevsp]]港到首都、连同首都隧道在内的一段，大队部设在[[div_wzx2kn]]。这一段最要紧的是四十多公里长的菲安特拉特大桥和首都隧道，大桥两端的警卫排二十四小时值守，隧道口的岗楼每两个小时向大队部报一次平安。大队里的老兵还管首都隧道那一段叫「中段」，那是整编以前的叫法。瓦凡博炼油厂的成品油列车每天夜里上高原，大队要派人随车押运，押运员下车的地方在首都货运站，回程搭第二天早上的客车。"
+      en: "The Railway Guard Western Section Battalion was formed in the group's reorganisation of 2036 from the three companies that had guarded the western and middle sections, and it holds the Vavambo–Tamata Railway from the port of [[div_cwevsp]] to the capital, the capital's tunnel included, from headquarters in [[div_wzx2kn]]. Its chief charges are the Fiantra Viaduct, more than forty kilometres long, and the Ambohara Tunnel: the platoons at either end of the viaduct are on watch round the clock, and the guardhouses at the tunnel mouths report all clear to battalion headquarters every two hours. Old hands still call the tunnel stretch 'the middle section', as it was before the reorganisation. The refined-products trains from the Vavambo refinery climb to the highlands every night with guards riding along, who get off at the capital's freight yard and come back on the next morning's passenger train."
+
+  - id: mil_n3x5n7
+    state: div_mj41d0
+    parent: mil_5p6nex
+    type: battalion
+    names: {zh: "安博哈拉国民警卫队铁路警卫东段大队", en: "National Guard Railway Guard Eastern Section Battalion"}
+    aliases: {zh: ["铁路警卫东段大队", "铁路警卫支队东段大队"], en: ["Eastern Section Battalion of the Railway Guard Group", "Railway Guard Eastern Section Battalion"]}
+    founded: "2036.01"
+    hq: div_z0k237
+    strength: 950
+    commander:
+      title: {zh: "铁路警卫东段大队大队长", en: "Commander of the Railway Guard Eastern Section Battalion"}
+      name: {zh: "阿达马·拉韦隆巴托阿里沃", en: "Adama Ravelombatoarivo"}
+    offices:
+      - title: {zh: "铁路警卫东段大队军士长", en: "Sergeant Major of the Railway Guard Eastern Section Battalion"}
+        name: {zh: "帕奥利·瓦洛哈科托", en: "Paoly Valohakoto"}
+    motto: {zh: "断崖上的灯不灭", en: "The lamps on the escarpment stay lit"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "三个铁路警卫中队，六辆轨道巡逻车，法拉纳断崖路段的隧道口和高架桥岗楼约六十座，断崖底下的一个抢修排。"
+      en: "Three railway guard companies, six rail patrol cars, some sixty guardhouses at the tunnel mouths and viaducts of the Farana Escarpment section, and a repair platoon at the foot of the escarpment."
+    notes:
+      zh: "铁路警卫东段大队负责瓦塔铁路从首都东面经[[div_z0k237]]下法拉纳断崖到[[div_gjh4td]]港的一段，大队部设在断崖顶上的拉诺梅纳。这一段隧道和高架桥一个接一个，岗楼贴在崖壁上，有的要从隧道里的检修通道才能进去，换岗的队员背着一个星期的口粮上去。现任支队长[[per_3vr13s]]年轻时就在这一段守桥和隧道，那时还没有分大队。雨季法拉纳断崖的瀑布涨水，大队的抢修排常常整夜在崖下清理冲上铁轨的泥石。"
+      en: "The Railway Guard Eastern Section Battalion holds the Vavambo–Tamata Railway from east of the capital through [[div_z0k237]] and down the Farana Escarpment to the port of [[div_gjh4td]], from headquarters at Ranomena on top of the escarpment. On this stretch tunnel follows viaduct follows tunnel, and the guardhouses cling to the cliff face; some can be reached only through the maintenance galleries inside the tunnels, and the relief climbs up carrying a week's rations. The group's present commander, [[per_3vr13s]], guarded bridges and tunnels on this stretch as a young officer, before there were battalions. When the escarpment falls swell in the rains, the battalion's repair platoon often works all night at the foot of the cliffs clearing mud and stones washed onto the track."
+
+  - id: mil_kwxm7r
+    state: div_mj41d0
+    parent: mil_kktfxv
+    type: other
+    names: {zh: "安帕尼边境大队滕德龙巴托塔线分队", en: "Tendrombato Tower Line Detachment of the Ampany Border Battalion"}
+    aliases: {zh: ["滕德龙巴托塔线分队", "安帕尼塔线分队"], en: ["Tendrombato Tower Line Detachment", "Ampany Tower Line Detachment"]}
+    founded: "2027.06"
+    hq: div_cfnr17
+    zone: [div_cfnr17]
+    colour: "#B98A33"
+    strength: 520
+    commander:
+      title: {zh: "塔线分队分队长", en: "Commander of the Tendrombato Tower Line Detachment"}
+      name: {zh: "埃利塞阿·拉扎芬塔尼马纳纳", en: "Elisea Razafintanimanana"}
+    offices:
+      - title: {zh: "塔线分队副分队长", en: "Deputy Commander of the Tendrombato Tower Line Detachment"}
+        name: {zh: "塞西利亚·诺门塔宁巴里", en: "Sesilia Nomentanimbary"}
+    motto: {zh: "塔上有人", en: "There is someone in the tower"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "两个中队，十八座观察塔，每座塔一个十人班；热成像观察仪、照明弹和塔与塔之间的有线电话，轮式装甲巡逻车约十二辆。"
+      en: "Two companies and the eighteen watchtowers, each held by a ten-man section; thermal sights, flares and field telephones strung from tower to tower, and about twelve wheeled armoured patrol vehicles."
+    notes:
+      zh: "塔线分队 2027 年夏天第一批观察塔修成时组建，守[[div_cfnr17]]边界上的十八座观察塔，是安帕尼边境大队里伤亡最重的一支：大队墓园里的六十多个名字，大半是塔上的人。2031 年游击队夜袭的那座塔，守塔的就是现任大队长[[per_4ztdpr]]和她的七名队员；2034 年一夜两座塔遭袭，大队长[[per_dwkgjk]]亲自带增援上山。塔与塔之间拉着有线电话，规矩是每过一刻钟摇一次铃，铃声断了，相邻的塔就打照明弹。近年夜袭少了，塔上的队员多半在登记从山里逃出来的少年，第一个看见他们的人要先递一壶水。"
+      en: "The Tower Line Detachment was formed in the summer of 2027 when the first watchtowers were finished, and holds the eighteen towers on the border of [[div_cfnr17]]; it has lost more men than any other part of the Ampany Border Battalion, and most of the sixty-odd names in the battalion's cemetery were tower men. The tower the guerrillas raided by night in 2031 was held by the present battalion commander, [[per_4ztdpr]], and seven guardsmen; when two towers were attacked in one night in 2034, the battalion commander, [[per_dwkgjk]], led the relief up the hill himself. Field telephones run from tower to tower, and the rule is to crank the bell every quarter of an hour: if a bell falls silent, the neighbouring towers fire flares. With fewer raids lately the tower men spend most of their time logging the teenagers who escape from the hills, and the first to see them must hand them a flask of water before anything else."
+
+  - id: mil_p9mv1p
+    state: div_mj41d0
+    parent: mil_kktfxv
+    type: other
+    names: {zh: "安帕尼边境大队卡里公路检查站分队", en: "Kary Road Checkpoint Detachment of the Ampany Border Battalion"}
+    aliases: {zh: ["卡里公路检查站分队", "安帕尼检查站分队"], en: ["Kary Road Checkpoint Detachment", "Ampany Checkpoint Detachment"]}
+    founded: "2040.03"
+    hq: div_cfnr17
+    strength: 330
+    commander:
+      title: {zh: "检查站分队分队长", en: "Commander of the Kary Road Checkpoint Detachment"}
+      name: {zh: "塔利布·查姆维诺", en: "Talib Chamwino"}
+    offices:
+      - title: {zh: "检查站分队副分队长", en: "Deputy Commander of the Kary Road Checkpoint Detachment"}
+        name: {zh: "埃莱娜·拉塔尼马拉拉", en: "Helena Ratanimalala"}
+    motto: {zh: "每一个人都要有名字", en: "Everyone gets a name"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "四个公路检查站和大队的警犬分队，车辆检查通道、证件扫描仪和一辆改装成流动登记处的旧客车。"
+      en: "The four road checkpoints and the battalion's dog team, vehicle search lanes, document scanners and an old bus fitted out as a mobile registration office."
+    notes:
+      zh: "检查站分队守卡里方向公路上的四个检查站，2040 年由原来分散在各中队的检查站班组合成一个连，首任连长是现任副大队长[[per_kr9efp]]，2046 年改称分队。它没有自己的防区，四个检查站都在塔线分队的防区里，两支分队共用一条电话线和一个食堂。检查站登记过路的每一个人：卡里来的商贩、齐马罗沃方向过来的难民、走私客，也有从游击队里逃出来的少年，分队的规矩是每个人都要在登记簿上有名字，不会写字的就由队员替他写，再按一个手印。大队在县城开的临时收容所，送进去的孩子大半是从这四个检查站过来的。"
+      en: "The Checkpoint Detachment holds the four checkpoints on the roads towards Kary. It was formed in 2040 as a company by gathering the checkpoint sections scattered among the battalion's companies, its first commander being the present deputy battalion commander, [[per_kr9efp]], and it was renamed a detachment in 2046. It has no zone of its own: all four checkpoints lie in the Tower Line Detachment's zone, and the two share a telephone line and a mess. The checkpoints log everyone who passes: traders from Kary, refugees from the direction of Tsimarovo, smugglers, and teenagers who have escaped from the guerrillas; the detachment's rule is that everyone has a name in the register, and for those who cannot write a guardsman writes it for them and they add a thumbprint. Most of the children taken to the battalion's temporary shelter in the county town came through these four checkpoints."

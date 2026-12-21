@@ -1,0 +1,61 @@
+# Armed forces (M264): National Legionary State (div_q7nhd9), the subunits of its forces, laid over
+# world/military/national-legionary-state.yaml (read that file first). The Volunteer Legion's two battalion banners
+# (营旗; a volunteer legion battalion banner leader appears in the person cards), which take turns on the eighteen-month
+# rotation to Tsimarovo's Southern War: one holds posts in the occupied Alatsina grazing lands while the other rests and
+# trains at the Andranolava Field Training Area. Legion forms after the Romanian Legion of the Archangel Michael (nests,
+# banners, battalion banners); men only. Commanders' and deputies' cards:
+# world/people/cards/national-legionary-state-fill.yaml.
+forces:
+  - id: mil_r4b9ty
+    state: div_q7nhd9
+    parent: mil_qjq0k5
+    type: battalion
+    names: {zh: "志愿军团第一营旗", en: "1st Battalion Banner of the Volunteer Legion", art-x-ranova: "Sainan'ny Legiona an-tsitrapo voalohany"}
+    founded: "2023.03"
+    hq: poi_e3bf99
+    garrisons: [poi_e3bf99]
+    strength: 540
+    commander:
+      title: {zh: "营旗长", en: "Battalion Banner Leader"}
+      name: {zh: "法尼洛·拉科托瓦奥", en: "Fanilo Rakotovao"}
+    offices:
+      - title: {zh: "副营旗长", en: "Deputy Battalion Banner Leader"}
+        name: {zh: "塔希纳·拉扎芬德拉贝", en: "Tahina Razafindrabe"}
+    motto: {zh: "先出发的人先回到地宫", en: "Those who leave first come first to the crypt"}
+    titles:
+      - {zh: "第一批出征的营旗（2023 年 3 月随[[per_w28kqr]]出征）", en: "The Banner of the First Departure (set out with [[per_w28kqr]] in March 2023)"}
+    honours:
+      - {zh: "殉道者十字勋章（集体授予，2025）", en: "Order of the Martyrs' Cross (conferred on the banner, 2025)"}
+      - {zh: "志愿军团南方十字章（营旗旗带，×4，2024、2030、2036、2042）", en: "Southern Cross of the Volunteer Legion (banner streamer, ×4, 2024, 2030, 2036, 2042)"}
+    equipment:
+      zh: "四个旗（其中一个迫击炮旗），步枪、机枪、八十毫米迫击炮和约二十辆改装皮卡；在南方时由齐马罗沃国防军补充弹药、燃料和卡车。"
+      en: "Four banners (one of them a mortar banner), rifles, machine guns, 80 mm mortars and about twenty armed pick-ups; in the south it is resupplied with ammunition, fuel and lorries by Tsimarovo's Defence Force."
+    notes:
+      zh: "第一营旗是 2023 年 3 月随[[per_w28kqr]]第一批出征的那支部队，此后和第二营旗每隔一年半轮换一次：一个营旗在南方驻守阿拉齐纳被占牧区的据点，另一个回到[[poi_e3bf99]]休整、补充新的志愿兵和集训。2048 年秋天它从南方回国，现在驻在训练场，在地宫里为下一次出征领受祝福。营旗里阵亡的军团员名字刻在训练场小教堂的墙上，每次出征前全营旗在墙前点烛守夜一整夜。现任志愿军团副指挥官[[per_k9hq58]]在 2036 至 2041 年当过它的营旗长；人权组织记录的被占牧区的强迫迁徙中，有几起发生在它驻守的地段。"
+      en: "The 1st Battalion Banner is the unit that set out with [[per_w28kqr]] in the first departure of March 2023, and since then it has taken turns with the 2nd Battalion Banner every eighteen months: one banner holds posts in the occupied Alatsina grazing lands in the south while the other comes home to the [[poi_e3bf99]] to rest, take in new volunteers and train. It came home from the south in the autumn of 2048 and is now at the training area, receiving in the crypt the blessing for its next departure. The names of its fallen legionaries are cut in the wall of the training area's little church, and before every departure the whole banner keeps a candle vigil before the wall all night. The present Deputy Commander of the Volunteer Legion, [[per_k9hq58]], led it from 2036 to 2041; several of the forced removals in the occupied grazing lands documented by human rights groups took place in its sector."
+
+  - id: mil_2y0vkt
+    state: div_q7nhd9
+    parent: mil_qjq0k5
+    type: battalion
+    names: {zh: "志愿军团第二营旗", en: "2nd Battalion Banner of the Volunteer Legion", art-x-ranova: "Sainan'ny Legiona an-tsitrapo faharoa"}
+    founded: "2024.09"
+    hq: poi_e3bf99
+    garrisons: [poi_e3bf99]
+    strength: 480
+    commander:
+      title: {zh: "营旗长", en: "Battalion Banner Leader"}
+      name: {zh: "马米蒂亚纳·拉沃尼纳希", en: "Mamitiana Ravoninahy"}
+    offices:
+      - title: {zh: "副营旗长", en: "Deputy Battalion Banner Leader"}
+        name: {zh: "托基·安德里安扎菲", en: "Toky Andrianjafy"}
+    motto: {zh: "井边的据点不交出去", en: "The post by the well is not given up"}
+    honours:
+      - {zh: "志愿军团南方十字章（营旗旗带，×4，2026、2032、2038、2044）", en: "Southern Cross of the Volunteer Legion (banner streamer, ×4, 2026, 2032, 2038, 2044)"}
+      - {zh: "大殡三十周年纪念章（营旗旗带，2048）", en: "Great Funeral Thirtieth Jubilee Medal (banner streamer, 2048)"}
+    equipment:
+      zh: "三个步兵旗和一个侦察巢，步枪、机枪、六十毫米迫击炮和约十八辆改装皮卡；在被占牧区的四座据点里有自己挖的水窖。"
+      en: "Three rifle banners and a reconnaissance nest, rifles, machine guns, 60 mm mortars and about eighteen armed pick-ups; cisterns of its own digging at its four posts in the occupied grazing lands."
+    notes:
+      zh: "第二营旗 2024 年 9 月组建，第一批志愿军团出征一年半后接替它去了南方，从此两个营旗轮流出征。它驻守的是被占牧区里围着几口老水井的四座据点，水井原是阿拉齐纳牧民的，牧民被迁走以后据点就建在井边，营旗的口号也由此而来，人权组织的报告里这几口井的名字出现过多次。2048 年 9 月它又一次出征，现在在南方归齐马罗沃国防军指挥，铁卫团派驻志愿军团的督察组和它住在同一座据点里。营旗里的人多来自瓦托福齐的步兵第二大队，阵亡者的灵柩运回国后葬在白石墓园。"
+      en: "The 2nd Battalion Banner was formed in September 2024 and went south to relieve the first volunteer legion eighteen months after it set out; since then the two banners have gone in turn. Its sector is four posts in the occupied grazing lands built round a few old wells; the wells belonged to Alatsina herders, the posts were built beside them after the herders were removed, which is where the banner's motto comes from, and the names of those wells recur in human rights reports. In September 2048 it went south once more and is now under the command of Tsimarovo's Defence Force, sharing a post with the Iron Guard's inspection team attached to the Volunteer Legion. Most of its men come from the 2nd Infantry Battalion at Vatofotsy, and its dead are brought home to be buried in the White Stone Cemetery."

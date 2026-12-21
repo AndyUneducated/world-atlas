@@ -1,0 +1,61 @@
+# Armed forces (M264): Kingdom of Miraka (div_78xf6t), the two subunits of the Royal Miraka Army, laid over
+# world/military/kingdom-of-miraka.yaml: its 1st Infantry Battalion (the battalion group the army's notes describe,
+# commanded by Estera Tsilavo, already on the army's offices) and the Reception Centre Guard Company formed in 2031 to
+# guard the outside of the refugee reception centre. Cards: world/people/cards/kingdom-of-miraka-fill.yaml.
+forces:
+  - id: mil_4h46yq
+    state: div_78xf6t
+    parent: mil_m4h9hn
+    type: battalion
+    names: {zh: "皇家米拉卡陆军第 1 步兵营", en: "1st Infantry Battalion, Royal Miraka Army"}
+    aliases: {zh: ["米拉卡陆军第 1 步兵营", "米拉卡步兵营群"], en: ["1st Infantry Battalion of the Royal Miraka Army", "Miraka Battalion Group"]}
+    founded: "2018.01"
+    hq: poi_fjw4cj
+    zone: [div_rxws5t]
+    colour: "#557A3C"
+    garrisons: [poi_fjw4cj, poi_y01bc8]
+    strength: 800
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "埃斯泰拉·齐拉沃", en: "Estera Tsilavo"}
+    offices:
+      - title: {zh: "副营长", en: "Second-in-command"}
+        name: {zh: "约纳·安德里亚马希", en: "Jona Andriamahy"}
+    motto: {zh: "先到海滩，后回营房", en: "First to the beach, last back to barracks"}
+    titles:
+      - {zh: "海滩营（高原战争期间难民对它的叫法）", en: "The Beach Battalion (as the refugees called it in the Highland War)"}
+    honours:
+      - {zh: "海上搜救奖章（集体嘉奖，2020，高原战争期间在海滩上接应难民船）", en: "Search and Rescue Medal (unit citation, 2020, for meeting the refugee boats on the beaches in the Highland War)"}
+    equipment:
+      zh: "两个步兵连、一个支援连（迫击炮和反坦克导弹）、一个工兵排，约十二辆轻型装甲车，机场和港口的岗亭与车辆检查点。"
+      en: "Two rifle companies, a support company of mortars and anti-tank missiles and an engineer platoon, about twelve light armoured vehicles, and the sentry boxes and vehicle checkpoints of the airport and the port."
+    notes:
+      zh: "第 1 步兵营是皇家米拉卡陆军唯一的步兵营，两个步兵连、支援连和工兵排都驻首都的米拉卡兵营，陆军名义上的「第 1 步兵旅」实际上就是它。它的防区是机场所在的莫拉索阿区，机场和港口的岗哨由两个步兵连轮流站。高原战争期间，营里的步兵连在海滩上接应难民船、登记上岸的人，难民们叫它「海滩营」；工兵排在难民接待中心铺了第一批供水管。现任陆军司令[[per_crgb05]]和副司令[[per_kj1vep]]都当过营长，营长[[per_yhxek7]]是第一位指挥本营的女性。"
+      en: "The 1st Infantry Battalion is the Royal Miraka Army's only infantry battalion: its two rifle companies, support company and engineer platoon are all at the Miraka Barracks in the capital, and the army's nominal 1st Infantry Brigade is in fact this battalion. Its zone is Morasoa District, where the airport lies, and its two rifle companies take turns on the posts at the airport and the port. In the Highland War its rifle companies met the refugee boats on the beaches and registered those who came ashore, and the refugees called it the Beach Battalion; its engineer platoon laid the first water pipes at the reception centre. The present Commander of the Army, [[per_crgb05]], and his deputy, [[per_kj1vep]], both commanded it, and its commander, [[per_yhxek7]], is the first woman to do so."
+
+  - id: mil_djs3sh
+    state: div_78xf6t
+    parent: mil_m4h9hn
+    type: garrison
+    names: {zh: "皇家米拉卡陆军接待中心警卫连", en: "Reception Centre Guard Company, Royal Miraka Army"}
+    aliases: {zh: ["接待中心警卫连", "米拉卡西难民接待中心警卫连"], en: ["Reception Centre Guard Company", "Miraka West Guard Company"]}
+    founded: "2031.06"
+    hq: poi_pj2cjf
+    zone: [div_ytnws5]
+    colour: "#93A85E"
+    strength: 220
+    commander:
+      title: {zh: "连长", en: "Company Commander"}
+      name: {zh: "撒母耳·拉萨米", en: "Samoela Rasamy"}
+    offices:
+      - title: {zh: "连军士长", en: "Company Sergeant Major"}
+        name: {zh: "罗塔·拉扎菲", en: "Rota Razafy"}
+    motto: {zh: "门外站岗，门里是家", en: "We stand guard outside; inside is home"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "三个警卫排，轻武器、四辆巡逻车、接待中心外围的围栏、岗亭和监控摄像头，以及一间与移民局合用的登记室。"
+      en: "Three guard platoons with small arms, four patrol vehicles, the perimeter fence, sentry boxes and cameras of the reception centre, and a registration room shared with the Immigration Service."
+    notes:
+      zh: "接待中心警卫连 2031 年西岸战争期间组建，那年难民接待中心从临时营地扩建成常设的居住区，陆军从第 1 步兵营抽出一个排，再加两个新兵排编成了这个连。它的防区是接待中心所在的菲阿洛法纳堂区，只守中心的外围：围栏、大门和通往海滩的那条路，中心里面归移民局、教会和皇家警察管，警卫连的兵进门要换便服。连里的军士大多在高原战争时就在海滩上接过难民，有几个人自己就是当年上岸的难民的孩子。每年圣诞节，连里在中心门口和住户们一起搭马槽，演圣诞剧的牧羊人都由士兵来演。"
+      en: "The Reception Centre Guard Company was formed in 2031, in the West Coast War, when the refugee reception centre grew from a temporary camp into a permanent settlement; the army took a platoon from the 1st Infantry Battalion and added two platoons of recruits to make it. Its zone is Fialofana Parish, where the centre stands, and it guards only the outside of the centre, the fence, the gates and the road down to the beach; inside belongs to the Immigration Service, the Church and the Royal Police, and its soldiers change into civilian clothes to go in. Most of its sergeants were already meeting refugees on the beaches in the Highland War, and several are themselves the children of refugees who came ashore then. Every Christmas the company builds a manger with the residents at the centre's gate, and soldiers play the shepherds in the nativity play."

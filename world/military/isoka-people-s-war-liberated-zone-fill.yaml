@@ -1,0 +1,148 @@
+# Armed forces (M264): Isoka People's War Liberated Zone (div_9w60j4), the subunits of the Second Column and of the
+# Liberated Zone Militia, laid over world/military/isoka-people-s-war-liberated-zone.yaml (read that file first). The
+# Second Column's 1st and 2nd Detachments are the ones its fighters' careers name (the mine company stays under column
+# headquarters); the 2nd holds the East Ridge base area, the 1st is the raiding detachment and holds none. The militia's
+# battalions are the district battalions its cards name (Golden Star, Fanorenana, South Foothills). A battalion's rolls
+# run to thousands of villagers, but its strength here counts only the armed core militia with rifles (the zone has
+# some 3,000), since a level-1 unit of 1,000 or more would itself have to be split; the unarmed rest stay on the
+# village companies' rolls under militia headquarters. South Foothills lies in the First Column's ground, outside the
+# militia's zone, so its battalion has no zone. No ranks, only posts (戊式); no honours. Forced recruitment of teenagers
+# is stated plainly, as on the state's other cards. Commanders' and key-post holders' cards:
+# world/people/cards/isoka-people-s-war-liberated-zone-fill.yaml.
+forces:
+  - id: mil_v7rsc7
+    state: div_9w60j4
+    parent: mil_8c27yn
+    type: regiment
+    names: {zh: "拉诺瓦人民解放军第二纵队第一支队", en: "1st Detachment, Second Column of the Ranova People's Liberation Army"}
+    aliases: {zh: ["第二纵队第一支队", "东岭袭击支队"], en: ["1st Detachment of the Second Column", "East Ridge Raiding Detachment"]}
+    founded: "2019.03"
+    hq: poi_pvcgxp
+    strength: 550
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "「黑石」同志（化名）", en: "Comrade \"Black Stone\" (alias)"}
+    offices:
+      - title: {zh: "第二纵队第一支队政治委员", en: "Political Commissar of the 1st Detachment, Second Column"}
+        name: {zh: "滕德罗菲蒂亚·塔洛马罗", en: "Tendrofitia Talomaro"}
+    motto: {zh: "打出去，才守得住", en: "Strike outward to hold the hills"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "两个大队，轻武器、十来挺轻机枪和两门可以拆开背走的迫击炮，越境用的便装和假证件，背运赎金和战利品的骡队。"
+      en: "Two battalions with small arms, ten or so light machine guns and two mortars that can be broken down and carried, plain clothes and false papers for crossing the border, and a mule train for ransom and loot."
+    notes:
+      zh: "第一支队是第二纵队的袭击支队，2019 年纵队组建时就有，越境袭击梅纳瓦利和安博哈拉的矿区、种植园和警察局，绑架人质换取赎金，多半是它的人干的。现任纵队司令[[per_kpvrte]]在这里从中队长做到支队长，2033 年纵队被打散以后，是副司令[[per_r27m1w]]带着这个支队的残部重新拉起来的。它没有固定的防区，平时散在东岭营地周围的山洞里，出发前在营地外分成二三十人的小队，各走各的山路过境。人权组织的报告里，它的小队常让被强征的少年背弹药、走在队伍最前面探路，梅纳瓦利和安博哈拉都悬赏缉拿它的支队长。"
+      en: "The 1st Detachment is the Second Column's raiding detachment, there since the column was formed in 2019; most of the cross-border raids on mines, plantations and police posts in Menavaly and Ambohara, and most of the kidnappings for ransom, are its work. The present column commander, [[per_kpvrte]], rose in it from company commander to detachment commander, and after the column was broken up in 2033 it was the deputy commander, [[per_r27m1w]], who built it up again from its survivors. It holds no ground of its own: it lies scattered in the caves around the East Ridge Camp and, before a raid, splits outside the camp into bands of twenty or thirty that cross the border by different paths. In human-rights reports its bands often make conscripted teenagers carry the ammunition and walk at the head of the column to find the way, and both Menavaly and Ambohara have put a price on its commander's head."
+
+  - id: mil_f9jehf
+    state: div_9w60j4
+    parent: mil_8c27yn
+    type: regiment
+    names: {zh: "拉诺瓦人民解放军第二纵队第二支队", en: "2nd Detachment, Second Column of the Ranova People's Liberation Army"}
+    aliases: {zh: ["第二纵队第二支队", "东岭守备支队"], en: ["2nd Detachment of the Second Column", "East Ridge Holding Detachment"]}
+    founded: "2019.09"
+    hq: div_h52ex7
+    zone: [div_h52ex7]
+    colour: "#D0884F"
+    strength: 500
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "沃希特里蒂亚纳·贝沃希特拉", en: "Vohitritiana Bevohitra"}
+    offices:
+      - title: {zh: "第二纵队第二支队政治委员", en: "Political Commissar of the 2nd Detachment, Second Column"}
+        name: {zh: "哈佐尼艾纳·扎菲博塔", en: "Hazoniaina Zafibota"}
+    motto: {zh: "东岭的每一个山洞都有人", en: "Someone in every cave on East Ridge"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "两个大队，轻武器、几挺轻机枪和山洞里的储粮点，东岭各山口的哨位，从地雷中队借来的埋雷小组。"
+      en: "Two battalions with small arms, a few light machine guns and the grain caches in the caves, the posts on every East Ridge pass, and mine-laying teams borrowed from the mine company."
+    notes:
+      zh: "第二支队守东岭根据地[[div_h52ex7]]，看守纵队的山洞、储粮点和东岭营地四周的山口，第一支队出去袭击，它就留下来守家。2024 至 2029 年它的政治委员是现任纵队政治委员[[per_ssb78v]]，纵队的油印报《东岭火》就是那时在支队的山洞里办起来的。2033 年梅纳瓦利清剿时，支队守的山口被一个个突破，纵队几乎被打散，幸存者后来就躲在它看守的那些山洞里重建了纵队。东岭靠梅纳瓦利边界的村子里，十五六岁的少年由村民兵中队交给这个支队，人权组织记录了其中许多人从未回家。"
+      en: "The 2nd Detachment holds the East Ridge base area, [[div_h52ex7]], guarding the column's caves, grain caches and the passes round the East Ridge Camp: when the 1st Detachment goes out to raid, the 2nd stays to keep house. From 2024 to 2029 its commissar was the column's present commissar, [[per_ssb78v]], and the column's duplicated paper, East Ridge Fire, was started in the detachment's caves in those years. In Menavaly's offensive of 2033 the passes it held fell one after another and the column was all but broken up, and the survivors rebuilt the column hidden in the very caves it guarded. In the East Ridge villages near the Menavaly border, boys and girls of fifteen and sixteen are handed over to this detachment by the village militia companies, and human-rights organisations have recorded that many of them never came home."
+
+  - id: mil_3d452y
+    state: div_9w60j4
+    parent: mil_9t48w7
+    type: militia
+    names: {zh: "金星区民兵大队", en: "Golden Star District Militia Battalion"}
+    aliases: {zh: ["解放区民兵金星区大队", "金星区基干民兵大队"], en: ["Golden Star Battalion of the Liberated Zone Militia", "Golden Star Core Militia Battalion"]}
+    founded: "2019.10"
+    hq: div_53b665
+    zone: [div_53b665]
+    colour: "#D8A878"
+    strength: 950
+    commander:
+      title: {zh: "金星区民兵大队大队长", en: "Commander of the Golden Star District Militia Battalion"}
+      name: {zh: "阿拉扎沃娜·沃罗迈因蒂", en: "Alazavona Voromainty"}
+    offices:
+      - title: {zh: "金星区民兵大队政治委员", en: "Political Commissar of the Golden Star District Militia Battalion"}
+        name: {zh: "塔尼马菲·马西梅纳", en: "Tanimafy Masimena"}
+      - title: {zh: "金星区民兵大队副大队长", en: "Deputy Commander of the Golden Star District Militia Battalion"}
+        name: {zh: "阿福哈里·托沃马罗", en: "Afohary Tovomaro"}
+    motto: {zh: "村村是堡垒，人人是哨兵", en: "Every village a fortress, everyone a sentry"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "约九百五十名持枪的基干民兵，多是游击队换下来的旧步枪；镇口和集市的岗哨、[[poi_c2y7vw]]的警卫排，各村的铜锣和信号烟。"
+      en: "Some 950 armed core militia, mostly with old rifles handed down by the guerrillas; the posts at the town gates and the market, the guard platoon of the [[poi_c2y7vw]], and the gongs and smoke signals of the villages."
+    notes:
+      zh: "金星区民兵大队是伊索卡镇上的民兵大队，守[[div_53b665]]的镇口、[[bld_mzengf]]和[[poi_c2y7vw]]，革命委员会的配给站也由它看着。大队的名册上有镇上和周围村子的几千个成年人，但只有约九百五十人有枪，算作基干民兵，其余的人轮流站岗、背粮。征兵的时候，大队要按名册交出十五六岁的少年，大队部门口贴着每个中队「完成任务」的红纸。现任警戒通信科科长[[per_xyp6va]]在这里当过通信排长，镇上那套铜锣和跑步传信的警报网最早就是在金星区试出来的。"
+      en: "The Golden Star District Militia Battalion is the militia battalion of Isoka town, holding the town gates of [[div_53b665]], the [[bld_mzengf]] and the [[poi_c2y7vw]], and it watches over the Revolutionary Committee's ration station too. Its rolls hold several thousand grown men and women of the town and the villages around it, but only some 950 carry rifles and count as core militia; the rest take turns on sentry and carrying grain. At each call-up the battalion must hand over the fifteen- and sixteen-year-olds on its rolls, and red papers announcing each company's 'task completed' are pasted by the door of battalion headquarters. The present head of the Alarm and Signals Section, [[per_xyp6va]], was once its signals platoon leader, and the town's alarm net of gongs and runners was first tried out in Golden Star."
+
+  - id: mil_e0g278
+    state: div_9w60j4
+    parent: mil_9t48w7
+    type: militia
+    names: {zh: "法诺雷纳纳民兵大队", en: "Fanorenana Militia Battalion"}
+    aliases: {zh: ["解放区民兵法诺雷纳纳大队", "卡里镇民兵大队"], en: ["Fanorenana Battalion of the Liberated Zone Militia", "Kary Town Militia Battalion"]}
+    founded: "2019.10"
+    hq: div_te2f3n
+    zone: [div_te2f3n]
+    colour: "#A86A3C"
+    strength: 900
+    commander:
+      title: {zh: "法诺雷纳纳民兵大队大队长", en: "Commander of the Fanorenana Militia Battalion"}
+      name: {zh: "萨哈拉希·博特拉沃拉", en: "Sahalahy Botravola"}
+    offices:
+      - title: {zh: "法诺雷纳纳民兵大队政治委员", en: "Political Commissar of the Fanorenana Militia Battalion"}
+        name: {zh: "里安巴维·扎沃拉利纳", en: "Riambavy Zavolalina"}
+      - title: {zh: "法诺雷纳纳民兵大队副大队长", en: "Deputy Commander of the Fanorenana Militia Battalion"}
+        name: {zh: "齐洛扎沃娜·里沃托尼", en: "Tsilozavona Rivotony"}
+    motto: {zh: "镇子烧了，人还在", en: "The town burned; the people remain"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "约九百名持枪的基干民兵，旧步枪和几挺缴获的轻机枪；镇口的岗哨、集市和配给站的警卫，通往[[poi_dbx7my]]的山路上的哨位。"
+      en: "Some 900 armed core militia with old rifles and a few captured light machine guns; the town gate posts, the guards of the market and the ration station, and posts on the hill path to the [[poi_dbx7my]]."
+    notes:
+      zh: "法诺雷纳纳民兵大队是卡里镇上的民兵大队，守[[div_te2f3n]]的镇口、集市和配给站，也看着通往[[poi_dbx7my]]的山路。2032 年清剿时镇子被烧，当时的大队长、如今的民兵副司令员[[per_tdh6be]]带着民兵掩护居民转移进山，她是最后一个离开的；镇子重建以后，大队部就设在烧剩的旧米仓里。卡里镇离安博哈拉的边境不远，镇上的人和第三纵队一样常常私下打听和谈的消息，大队的政治委员因此要在每周的政治课上讲「拒绝缴械」。逃往安博哈拉的少年多从这一带出发，大队的岗哨奉命拦截，人权组织记录过拦下来的孩子被送去训练场。"
+      en: "The Fanorenana Militia Battalion is the militia battalion of Kary town, holding the gates, the market and the ration station of [[div_te2f3n]] and watching the hill path to the [[poi_dbx7my]]. When the town was burned in the offensive of 2032 its then commander, now the militia's deputy commander, [[per_tdh6be]], led the militia covering the townspeople's flight into the hills and was the last to leave; since the town was rebuilt, battalion headquarters has been in the old rice store that survived the fire. Kary town is not far from the Ambohara border, and its people, like the Third Column, often ask quietly about the talks, so the battalion's commissar must preach 'no surrender of arms' at every weekly political class. Many of the teenagers who run for Ambohara set out from around here; the battalion's posts are ordered to stop them, and human-rights organisations have recorded children so stopped being sent on to the training ground."
+
+  - id: mil_2mtwtc
+    state: div_9w60j4
+    parent: mil_9t48w7
+    type: militia
+    names: {zh: "南麓民兵大队", en: "South Foothills Militia Battalion"}
+    aliases: {zh: ["解放区民兵南麓大队", "南麓基干民兵大队"], en: ["South Foothills Battalion of the Liberated Zone Militia", "South Foothills Core Militia Battalion"]}
+    founded: "2019.10"
+    hq: div_f8ts6j
+    strength: 950
+    commander:
+      title: {zh: "南麓民兵大队大队长", en: "Commander of the South Foothills Militia Battalion"}
+      name: {zh: "滕德罗蒂亚纳·沃希马罗", en: "Tendrotiana Vohimaro"}
+    offices:
+      - title: {zh: "南麓民兵大队政治委员", en: "Political Commissar of the South Foothills Militia Battalion"}
+        name: {zh: "哈佐扎沃娜·齐马纳纳", en: "Hazozavona Tsimanana"}
+      - title: {zh: "南麓民兵大队副大队长", en: "Deputy Commander of the South Foothills Militia Battalion"}
+        name: {zh: "沃希特里瓦托·拉沃齐", en: "Vohitrivato Ravozy"}
+    motto: {zh: "粮食上山，人不下山", en: "The grain goes up the hill; the people do not come down"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "约九百五十名持枪的基干民兵，几十个村子的挑夫队和骡队，山路上埋雷用的自制地雷，通往山洞的背粮小路上的哨位。"
+      en: "Some 950 armed core militia, the porter gangs and mule trains of dozens of villages, home-made mines for the hill paths, and posts on the grain paths to the caves."
+    notes:
+      zh: "南麓民兵大队是伊索卡山南坡几十个村子的民兵大队，2019 年民兵组建时就有，大队的地盘与第一纵队第三支队守的南麓根据地重合，所以它没有单独的防区，听第三支队和民兵司令部两头的调遣。它最重要的活是背粮：清剿最猛的那些年，前任大队长、现任支前科科长[[per_e2h9tc]]组织几十个村子的挑夫和骡队，把粮食背进伊索卡山的山洞。南坡的村子离安博哈拉的边境最近，游击队在这里征兵最多，人权组织的报告里，好几个村子十五岁以上的少年几乎被征空了。大队的人在山路上埋雷，自己的孩子也常常被这些雷炸伤。"
+      en: "The South Foothills Militia Battalion is the militia of the dozens of villages on the southern slopes of Mount Isoka, there since the militia was formed in 2019. Its ground coincides with the South Foothills base area held by the 3rd Detachment of the First Column, so it has no zone of its own and takes orders both from that detachment and from militia headquarters. Its chief work is carrying grain: in the worst years of the offensives its former commander, now head of the Front Support Section, [[per_e2h9tc]], organised the porters and mule trains of dozens of villages to carry grain into the caves of Mount Isoka. The southern villages lie nearest the Ambohara border, and the guerrillas recruit here more than anywhere; in human-rights reports several villages have been almost emptied of their teenagers over fifteen. The battalion lays mines on the hill paths, and its own children are often maimed by them."

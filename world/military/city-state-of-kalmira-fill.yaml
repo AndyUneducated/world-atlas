@@ -1,0 +1,61 @@
+# Armed forces (M264): City-State of Kalmira (div_b0atcb), the subunits of its City Guard, laid over
+# world/military/city-state-of-kalmira.yaml (read that file first). Only the Urban Command (1,900) gets subunits: the
+# Urban Patrol Group, formed in 2046 over the 1st, 2nd and 3rd Urban Patrol Battalions (named in the officers' careers;
+# they keep their names and numbers inside it), and the Land Border Checkpoints (the North Gate and West checkpoints),
+# whose head [[per_x1yzpk]] (card in -staff.yaml) is now its commander. Both hold ground inside the Urban Command's
+# zone. Cards of the new commander and deputies: world/people/cards/city-state-of-kalmira-fill.yaml.
+forces:
+  - id: mil_v6r8hz
+    state: div_b0atcb
+    parent: mil_em7p4n
+    type: guard
+    names: {zh: "城区巡逻大队", en: "Urban Patrol Group", art-x-vanian: "Gradska ophodna skupina"}
+    aliases: {zh: ["城邦卫队城区巡逻大队", "卡尔米拉城区巡逻大队"], en: ["City Guard Urban Patrol Group"]}
+    founded: "2046.01"
+    hq: poi_z363nj
+    zone: [div_j3gzjd, div_ms49qt, div_pbvcde, div_ey2yme, div_67p58r]
+    colour: "#C9A65C"
+    garrisons: [poi_z363nj, poi_xngxhc]
+    strength: 1250
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "克拉先·亚扎尔", en: "Krasen Yazar"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "韦罗尼卡·西德里奇", en: "Veronika Sidrich"}
+    motto: {zh: "四分钟以内", en: "Under four minutes"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "第 1、第 2、第 3 城区巡逻营，三十多辆装甲警车，约两百辆巡逻车和电动摩托车，地铁巡逻队，以及数据洞穴入口的两道闸门和值班室。"
+      en: "The 1st, 2nd and 3rd Urban Patrol Battalions, some thirty armoured police vehicles, about two hundred patrol cars and electric motorbikes, the metro patrol, and the two gates and guardroom at the entrance to the data caverns."
+    notes:
+      zh: "城区巡逻大队是 2046 年队长[[per_yzyx9k]]把城区卫队的三个城区巡逻营归到一个值班指挥下组成的：此前三个营各自向城区卫队报到，出警时间的指标却要三个营一起完成。第 1 城区巡逻营驻港后区的工人公寓，第 2 城区巡逻营驻金融区，第 3 城区巡逻营守数据洞穴的入口，2029 年武装人员闯进洞穴时守住第二道闸门的就是这个营的一个排。大队每天正午把前一天的出警时间报给统计与预测局，「四分钟」是它的口号，也是它每个季度被议员追问的数字。批评者说它三个营里有一个半营的时间花在港后的工人公寓外面。"
+      en: "The Urban Patrol Group was formed in 2046, when the Commander, [[per_yzyx9k]], put the Urban Command's three urban patrol battalions under a single duty command: until then each battalion reported to the Urban Command on its own, although the response-time target was one they had to meet together. The 1st Urban Patrol Battalion is based among the workers' flats behind the port, the 2nd in the financial district, and the 3rd guards the entrance to the data caverns; it was a platoon of the 3rd that held the second gate when armed men forced their way into the caverns in 2029. Every day at noon the group reports the previous day's response times to the Office of Statistics and Forecasting; 'under four minutes' is its motto and the figure members of the Assembly question it about every quarter. Critics say that of its three battalions, one and a half spend their time outside the workers' flats behind the port."
+
+  - id: mil_xqp6b1
+    state: div_b0atcb
+    parent: mil_em7p4n
+    type: border
+    names: {zh: "城区卫队陆界检查站", en: "Land Border Checkpoints", art-x-vanian: "Granični prijelazi"}
+    aliases: {zh: ["城邦卫队陆界检查站", "卡尔米拉陆界检查站"], en: ["Land Border Checkpoints of the City Guard"]}
+    founded: "1958.06"
+    hq: div_4ptcbw
+    zone: [div_4ptcbw]
+    colour: "#8A6528"
+    strength: 300
+    commander:
+      title: {zh: "主任", en: "Head"}
+      name: {zh: "尤利娅·西塔尔", en: "Yuliya Sitar"}
+    offices:
+      - title: {zh: "副主任", en: "Deputy Head"}
+        name: {zh: "萨巴·古卢阿", en: "Saba Gulua"}
+    motto: {zh: "每一辆车都有号", en: "Every lorry has a number"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "北门检查站和西检查站，十二条货车车道和四条客车车道，车牌识别和货物扫描设备，车道数据直接接入城邦卫队司令部监控中心。"
+      en: "The North Gate and West checkpoints, with twelve lorry lanes and four car lanes, number-plate readers and cargo scanners, and lane data fed straight to the Monitoring Centre at City Guard headquarters."
+    notes:
+      zh: "陆界检查站管城邦与瓦尼亚之间的两个陆路口岸：北门区的北门检查站和西面的西检查站，每天有四千多辆货车从自由港的集装箱码头开出城。检查站的士兵和城邦海关在同一座楼里办公，卫队查人和车，海关查货，两边的排队时间合在一起作为一项指标每季度公布。2026 年起车道数据直接接入城邦卫队司令部监控中心，这是现任主任[[per_x1yzpk]]当西检查站站长时做成的。检查站外的公路边有一排卡车司机的小旅店和食堂，卫队的士兵在那里吃午饭，和司机们一起排队。"
+      en: "The Land Border Checkpoints run the two land crossings between the city and Vania: the North Gate checkpoint in the North Gate District and the West checkpoint, through which more than four thousand lorries a day leave the city from the Free Port's container terminal. The Guard's soldiers and the city's customs officers work in the same building, the Guard checking people and vehicles and customs the cargo, and the waiting time at the two counts as a single target published every quarter. Since 2026 the lanes' data has gone straight to the Monitoring Centre at City Guard headquarters, the work of the present head, [[per_x1yzpk]], when she ran the West checkpoint. Along the road outside the checkpoints stands a row of lorry drivers' inns and canteens, where the Guard's soldiers eat lunch, queuing with the drivers."

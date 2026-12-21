@@ -1,0 +1,590 @@
+# Armed forces (M262): Socialist Republic of Avaratsy (div_r9whm0), part 1 of its subunits, laid over
+# world/military/socialist-republic-of-avaratsy.yaml (read that file first: notes, zones, ranks, uniforms). Avaratsy is
+# one of the seven military powers. This part: the People's Air Force's 1st Air Wing (its Fighter and Helicopter
+# Groups) and Capital Air Defence Brigade (the 1st Air Defence Missile Battalion and the 1st Radar Battalion); the
+# Vohimahy Naval Base Command's Missile Boat Group and Naval Infantry Battalion; and the three detachments of the Vohimahy
+# City Red Guards (Harbour, Central, Industrial), each of three red guard regiments: paper formations of tens of
+# thousands of registered members in factory, street and farm battalions, of whom only the core companies drill
+# monthly. Units named in the state's person cards keep their names (1st Air Wing, missile boat group, the
+# 1st Air Defence Missile Battalion, the shipyard and engine shed battalions). Part 2 (the Marovato District, the
+# special reconnaissance and coastal missile brigades, the Ambalanosy Red Guards) is in ...-fill-2.yaml.
+# Commanders' and deputies' cards: world/people/cards/socialist-republic-of-avaratsy-fill-1.yaml.
+forces:
+  - id: mil_7physn
+    state: div_r9whm0
+    parent: mil_pefm0v
+    type: regiment
+    names: {zh: "阿瓦拉齐人民空军第一航空联队", en: "1st Air Wing of the Avaratsy People's Air Force"}
+    aliases: {zh: ["第一航空联队", "人民空军第一航空联队"], en: ["Avaratsy 1st Air Wing", "Northern Airfield Wing"]}
+    founded: "2018.03"
+    hq: poi_q9vp5f
+    garrisons: [poi_q9vp5f, poi_6jjxr2]
+    strength: 3100
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "法林贾卡·拉沃拉梅纳", en: "Falinjaka Ravolamena"}
+    offices:
+      - title: {zh: "联队政治委员", en: "Political Commissar of the Wing"}
+        name: {zh: "坎托·拉贝马哈拉沃", en: "Kanto Rabemaharavo"}
+    motto: {zh: "老飞机也要飞上停火线", en: "Old aircraft fly the line too"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+      - {zh: "「北方机场」荣誉称号（2027，纪念 2017 年 8 月从北方机场起飞投向工人赤卫队的那架运输机）", en: "'Northern Airfield', honorary name (2027, after the transport aircraft that took off from the northern airfield to join the workers' red guards in August 2017)"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020，高原北缘的对地支援）", en: "Order of the Northern Red Banner (conferred on the wing, 2020, for ground support over the northern rim of the plateau)"}
+      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the wing, 2037)"}
+    equipment:
+      zh: "战斗机大队的约三十架老式战斗机和两架双座教练机，直升机大队的十余架攻击直升机和八架运输直升机，一架联络机，以及沃希马希空军基地跑道尽头的两座战备机库。"
+      en: "The Fighter Group's thirty-odd older fighters and two two-seat trainers, the Helicopter Group's ten-plus attack helicopters and eight transport helicopters, a liaison aircraft, and the two alert hangars at the end of the runway at Vohimahy Air Base."
+    notes:
+      zh: "第一航空联队是人民空军全部飞机的家，2018 年 3 月高原战争打响时由那架投诚的运输机、一个运输小队和刚组建的武装直升机中队合编而成，联队部设在[[poi_q9vp5f]]。2024 年第一批在中国受训的飞行员带着战斗机回国，联队有了喷气飞机，2032 年战斗机和直升机分别编成两个大队。现任空军司令员[[per_g2y6yt]]和空军参谋长[[per_s5r6c3]]在 2030 至 2042 年间先后当过它的联队长。联队的飞行员一年只飞几十个小时，油料按季度配给，所以每一次起飞都要在联队部的黑板上登记。那架运输机停在基地门口的水泥台上，新飞行员第一次单飞前要去摸一摸它的起落架。"
+      en: "The 1st Air Wing is home to every aircraft of the People's Air Force. It was formed in March 2018, as the Highland War broke out, from the transport aircraft that had come over, a transport flight and the newly raised armed helicopter squadron, and its headquarters is at [[poi_q9vp5f]]. In 2024 the first pilots trained in China came home with fighters, giving the wing its jets, and in 2032 the fighters and helicopters were formed into two groups. The present Commander of the Air Force, [[per_g2y6yt]], and the Air Force's Chief of Staff, [[per_s5r6c3]], commanded the wing in turn between 2030 and 2042. Its pilots fly only a few dozen hours a year on fuel rationed by the quarter, so every take-off is entered on the blackboard at wing headquarters. The transport aircraft stands on a concrete plinth at the base gate, and new pilots go and touch its undercarriage before their first solo."
+
+  - id: mil_k503jb
+    state: div_r9whm0
+    parent: mil_7physn
+    type: regiment
+    names: {zh: "阿瓦拉齐人民空军第一航空联队战斗机大队", en: "Fighter Group of the 1st Air Wing, Avaratsy People's Air Force"}
+    aliases: {zh: ["第一航空联队战斗机大队", "人民空军战斗机大队"], en: ["Avaratsy Fighter Group"]}
+    founded: "2032.05"
+    hq: poi_q9vp5f
+    garrisons: [poi_q9vp5f]
+    strength: 1300
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "里沃托乔·哈贾费尼特拉", en: "Rivotojo Hajafenitra"}
+    offices:
+      - title: {zh: "大队政治委员", en: "Political Commissar of the Group"}
+        name: {zh: "房振发", en: "Fong Chin Fatt"}
+    motto: {zh: "停火线上空一天也不空着", en: "Not one day without a pair over the line"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2044，东海岸防御演习中的拦截飞行）", en: "Order of the Northern Red Banner (conferred on the group, 2044, for the interception sorties of the east-coast defence exercise)"}
+    equipment:
+      zh: "三个战斗机中队约三十架中国援助的老式战斗机，两架双座教练机，跑道尽头两座战备机库里随时加满油的一对值班飞机。"
+      en: "Three fighter squadrons with about thirty older fighters supplied by China, two two-seat trainers, and the alert pair kept fuelled in the two hangars at the end of the runway."
+    notes:
+      zh: "战斗机大队由联队的三个战斗机中队合编而成，飞的都是中国援助的老式战斗机，最老的一批比现在的飞行员年纪还大。2024 年回国的第一批喷气飞行员都在第 1 中队，[[per_g2y6yt]]是它的第一任中队长，所以大队至今把第 1 中队叫作「司令员的中队」。大队每天有一对飞机在跑道尽头的战备机库里值班，飞行员要在停火线上空值满一年班才能当长机，名单由空军参谋部排好送来。中国的机务专家每年来大队住两个月，翻修发动机，教地勤用新的检测仪器；他们走的那天，大队在机库里摆一桌椰汁鱼。"
+      en: "The Fighter Group combines the wing's three fighter squadrons, all flying older fighters supplied by China, the oldest of them older than the pilots now flying them. The first jet pilots to come home, in 2024, all went to the 1st Squadron, and [[per_g2y6yt]] was its first commander, so the group still calls it 'the Commander's squadron'. Every day a pair stands alert in the hangars at the end of the runway, and a pilot must stand a year of watches over the ceasefire line before leading a pair, on rosters sent down by the Air Force staff. Chinese engine specialists live with the group for two months each year, overhauling engines and teaching the ground crews new test equipment; on the day they leave, the group lays a table of fish in coconut milk in the hangar."
+
+  - id: mil_8ptph7
+    state: div_r9whm0
+    parent: mil_7physn
+    type: regiment
+    names: {zh: "阿瓦拉齐人民空军第一航空联队直升机大队", en: "Helicopter Group of the 1st Air Wing, Avaratsy People's Air Force"}
+    aliases: {zh: ["第一航空联队直升机大队", "人民空军直升机大队"], en: ["Avaratsy Helicopter Group"]}
+    founded: "2018.03"
+    hq: poi_6jjxr2
+    garrisons: [poi_6jjxr2]
+    strength: 950
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "哈辛贾卡·沃尼费尼特拉", en: "Hasinjaka Vonifenitra"}
+    offices:
+      - title: {zh: "大队政治委员", en: "Political Commissar of the Group"}
+        name: {zh: "哈里奥尼·博特拉凯利", en: "Hariony Botrakely"}
+    motto: {zh: "哪里有人等着，哪里就能降落", en: "Wherever someone is waiting, we can land"}
+    titles:
+      - {zh: "近卫（2020，高原北缘的对地支援和伤员后送）", en: "Guards (2020, for ground support and casualty evacuation on the northern rim of the plateau)"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，两次：2019、2020）", en: "Order of the Northern Red Banner (conferred on the group twice: 2019, 2020)"}
+      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the group, 2020)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2042，马罗卡山雪灾中救出被困的牧民）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the group, 2042, for lifting out herdsmen trapped by snow on Mount Maroka)"}
+    equipment:
+      zh: "十余架攻击直升机和八架运输直升机，两架改装的救护直升机，[[poi_6jjxr2]]的机库和修理车间，以及马罗瓦托野战训练场边上的一块前进起降场。"
+      en: "Ten-plus attack helicopters and eight transport helicopters, two converted ambulance helicopters, the hangars and repair shops at [[poi_6jjxr2]], and a forward landing ground at the edge of the Marovato field training area."
+    notes:
+      zh: "直升机大队是第一航空联队最老的部分，前身是 2018 年 3 月组建的武装直升机中队，高原战争中在高原北缘飞了上千架次的对地支援和伤员后送，[[per_g2y6yt]]就是那时改飞直升机的。2032 年中队扩编为大队，搬进[[poi_6jjxr2]]，与战斗机分开驻扎。如今它的主要任务是给停火线和马罗卡山上的阵地运送人员和补给，冬天给第 11 山地摩托化步兵旅的山口观察所送煤和水。2042 年马罗卡山雪灾，大队连续九天在雪线以上起降，救出一百多名被困的牧民和他们的孩子。大队的老飞行员说，高原北缘的风他们闭着眼睛也认得出来。"
+      en: "The Helicopter Group is the oldest part of the 1st Air Wing, descended from the armed helicopter squadron raised in March 2018, which flew more than a thousand ground-support and casualty-evacuation sorties over the northern rim of the plateau in the Highland War; it was then that [[per_g2y6yt]] retrained on helicopters. In 2032 the squadron grew into a group and moved to [[poi_6jjxr2]], apart from the fighters. Its main work now is carrying men and supplies to the positions on the ceasefire line and on Mount Maroka, and in winter it flies coal and water to the pass observation posts of the 11th Mountain Motor Rifle Brigade. In the Maroka snow disaster of 2042 the group flew above the snowline for nine days running and lifted out more than a hundred trapped herdsmen and their children. Its old pilots say they would know the wind over the northern rim with their eyes shut."
+
+  - id: mil_4dxydx
+    state: div_r9whm0
+    parent: mil_pefm0v
+    type: brigade
+    names: {zh: "阿瓦拉齐人民空军首都防空旅", en: "Capital Air Defence Brigade of the Avaratsy People's Air Force"}
+    aliases: {zh: ["人民空军首都防空旅", "首都防空旅"], en: ["Vohimahy Air Defence Brigade"]}
+    founded: "2024.06"
+    hq: poi_5bqjft
+    garrisons: [poi_5bqjft, poi_4sm73s, poi_f0xxc3]
+    strength: 2300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "加加里尼·索龙齐亚罗", en: "Gagariny Sorontsiaro"}
+    offices:
+      - title: {zh: "旅政治委员", en: "Political Commissar of the Brigade"}
+        name: {zh: "韦拉·拉索阿奈沃", en: "Vera Rasoanaivo"}
+    motto: {zh: "雷达不眨眼", en: "The radar never blinks"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the brigade, 2037)"}
+      - {zh: "北方红旗勋章（集体授予，2046，全国防空演习）", en: "Order of the Northern Red Banner (conferred on the brigade, 2046, for the national air-raid drill)"}
+    equipment:
+      zh: "第一防空导弹营的中程防空导弹发射车十二辆，第一雷达营的沃希马希和察拉沃卡两座雷达站，旅部地下的防空指挥所，以及与工农赤卫队防空警报网相连的专线电话。"
+      en: "The twelve medium-range missile launchers of the 1st Air Defence Missile Battalion, the two radar stations of the 1st Radar Battalion at Vohimahy and Tsaravoka, the underground air-defence command post beneath brigade headquarters, and the dedicated telephone lines to the Red Guards' air-raid warning network."
+    notes:
+      zh: "首都防空旅 2024 年 6 月组建，把新到的防空导弹营和联合共和国时期留下的两座雷达站编在一起，负责首都、港口和北部海岸的防空，旅部和地下指挥所设在[[poi_5bqjft]]。人民空军的战斗机老、飞行小时少，真正一天二十四小时值班的是这个旅：雷达站的屏幕从不关，导弹营总有一个连在发射阵地上待命。现任空军副司令员[[per_m1ewdm]]当过它的导弹营营长和全军的雷达兵主任，旅里的老兵都叫他「耳朵」。全国防空演习时，旅部的指挥所和[[mil_48b233]]的警报总站连成一条线，从雷达发现目标到全城警报齐鸣，计时以秒为单位。"
+      en: "The Capital Air Defence Brigade was formed in June 2024, putting the newly arrived missile battalion together with the two radar stations left from the United Republic, and it is responsible for the air defence of the capital, the port and the north coast, with its headquarters and underground command post at [[poi_5bqjft]]. The People's Air Force's fighters are old and fly few hours, and it is this brigade that keeps watch twenty-four hours a day: the radar screens are never switched off and one missile battery always stands ready on the launch positions. The present Deputy Commander of the Air Force, [[per_m1ewdm]], commanded its missile battalion and served as the Air Force's chief of radar troops, and the brigade's old hands call him 'the Ear'. In the national air-raid drill the brigade's command post and the central warning station of the [[mil_48b233]] are joined in a single line, and the time from a radar contact to every siren in the city sounding is counted in seconds."
+
+  - id: mil_3jjmwz
+    state: div_r9whm0
+    parent: mil_4dxydx
+    type: battalion
+    names: {zh: "阿瓦拉齐人民空军第一防空导弹营", en: "1st Air Defence Missile Battalion of the Avaratsy People's Air Force"}
+    aliases: {zh: ["第一防空导弹营", "首都防空导弹营"], en: ["Vohimahy Missile Battalion"]}
+    founded: "2024.06"
+    hq: poi_5bqjft
+    garrisons: [poi_5bqjft]
+    strength: 900
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "基亚迪·沃希哈贾钦巴", en: "Kiady Vohihajatsimba"}
+    offices:
+      - title: {zh: "营政治教导员", en: "Political Officer of the Battalion"}
+        name: {zh: "托阿维纳·拉哈里法拉尼", en: "Toavina Raharifarany"}
+    motto: {zh: "一发也不浪费", en: "Not one round wasted"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2044，东海岸防御演习的实弹射击）", en: "Order of the Northern Red Banner (conferred on the battalion, 2044, for the live firing of the east-coast defence exercise)"}
+    equipment:
+      zh: "三个发射连共十二辆中程防空导弹发射车，一个技术连和导弹库，两门留作训练用的老式高射炮，阵地四周的伪装网和备用发射坑。"
+      en: "Three launcher batteries with twelve medium-range missile launchers in all, a technical battery and the missile store, two old anti-aircraft guns kept for training, and the camouflage nets and spare launch pits round the site."
+    notes:
+      zh: "第一防空导弹营是人民空军的第一个导弹部队，2024 年由中国援助的导弹和在中国受训归来的官兵组建，第一任营长就是如今的空军副司令员[[per_m1ewdm]]。全营守在首都南面的[[poi_5bqjft]]，三个发射连轮流值班，每个连在阵地上待一周，导弹装在发射架上，人睡在半地下的掩体里。人民军的导弹很少，实弹射击几年才有一次，2044 年东海岸防御演习的那次射击打中了拖靶，全营在掩体里欢呼了一个下午，此后获北方红旗勋章。阵地四周的村子里，孩子们会凭发动机的声音分辨哪辆发射车在转移。"
+      en: "The 1st Air Defence Missile Battalion was the People's Air Force's first missile unit, formed in 2024 from missiles supplied by China and from officers and men trained there, and its first commander was the present Deputy Commander of the Air Force, [[per_m1ewdm]]. The whole battalion stands at [[poi_5bqjft]], south of the capital, its three launcher batteries taking turns on watch, each a week at a time on the site with the missiles on the rails and the crews sleeping in half-buried shelters. The People's Army has few missiles and live firing comes only every few years; in the east-coast defence exercise of 2044 the battalion's shot hit the towed target, and the crews cheered in their shelters all afternoon before the Order of the Northern Red Banner followed. In the villages round the site children can tell from the engine note which launcher is changing position."
+
+  - id: mil_ye0mrk
+    state: div_r9whm0
+    parent: mil_4dxydx
+    type: battalion
+    names: {zh: "阿瓦拉齐人民空军第一雷达营", en: "1st Radar Battalion of the Avaratsy People's Air Force"}
+    aliases: {zh: ["人民空军第一雷达营", "首都雷达营"], en: ["Avaratsy Radar Battalion"]}
+    founded: "2024.06"
+    hq: poi_4sm73s
+    garrisons: [poi_4sm73s, poi_f0xxc3]
+    strength: 850
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "利安措阿·洛瓦齐亚罗", en: "Liantsoa Lovatsiaro"}
+    offices:
+      - title: {zh: "营政治教导员", en: "Political Officer of the Battalion"}
+        name: {zh: "哈辛博拉·塔尼桑巴特拉", en: "Hasimbola Tanisambatra"}
+    motto: {zh: "海上来的、山上来的，都先到我们这里", en: "From the sea or the mountain, it reaches us first"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2038，察拉沃卡雷达站扩建竣工）", en: "Order of the Red Banner of Labour (conferred on the battalion, 2038, on completing the enlargement of the Tsaravoka radar station)"}
+    equipment:
+      zh: "两个雷达连：[[poi_4sm73s]]的一部远程警戒雷达和两部低空补盲雷达，[[poi_f0xxc3]]的远程雷达和对海雷达；另有一个通信排和两台备用柴油发电机。"
+      en: "Two radar companies: a long-range early-warning radar and two low-level gap-filler radars at [[poi_4sm73s]], and a long-range radar and a sea-search radar at [[poi_f0xxc3]]; also a signals platoon and two standby diesel generators."
+    notes:
+      zh: "第一雷达营管着人民空军仅有的两座雷达站：首都的[[poi_4sm73s]]看东海岸和停火线方向的天空，北部的[[poi_f0xxc3]]看北面的海。两座站都是联合共和国时期留下的，2031 至 2038 年由[[per_m1ewdm]]主持扩建，察拉沃卡站装上了中国援助的远程雷达和对海雷达。对海雷达也给内卫军察拉沃卡海岸边防支队报告出海的小船，这让营里的官兵在渔民区不太受欢迎。雷达站停电是最大的事故，营里规定发电机房里每班都要有一个人坐着，哪怕整夜什么也不发生。"
+      en: "The 1st Radar Battalion runs the People's Air Force's only two radar stations: [[poi_4sm73s]] in the capital watches the sky towards the east coast and the ceasefire line, and [[poi_f0xxc3]] in the north watches the sea. Both were left from the United Republic and were enlarged between 2031 and 2038 under [[per_m1ewdm]], when the Tsaravoka station received a long-range radar and a sea-search radar supplied by China. The sea-search radar also reports small boats putting to sea to the Internal Security Troops' Tsaravoka coastal detachment, which does not make the battalion's men popular in the Fishermen's District. A power failure is the worst thing that can happen at a radar station, and the battalion rules that someone sits in the generator room on every watch, even on nights when nothing happens at all."
+
+  - id: mil_bvx8vr
+    state: div_r9whm0
+    parent: mil_0a7svn
+    type: flotilla
+    names: {zh: "阿瓦拉齐人民海军导弹艇大队", en: "Missile Boat Group of the Avaratsy People's Navy"}
+    aliases: {zh: ["人民海军导弹艇大队", "沃希马希导弹艇大队"], en: ["Avaratsy Missile Boat Group"]}
+    founded: "2021.04"
+    hq: poi_rjrqs9
+    garrisons: [poi_rjrqs9]
+    strength: 720
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "齐亚罗·拉科托洛瓦扎卡", en: "Tsiaro Rakotolovazaka"}
+    offices:
+      - title: {zh: "大队政治委员", en: "Political Commissar of the Group"}
+        name: {zh: "沃拉蒂亚维娜·埃维特拉马米", en: "Volatiavina Hevitramamy"}
+    motto: {zh: "小艇也有长牙", en: "A small boat has long teeth"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2034，与造船厂合作改装导弹艇）", en: "Order of the Red Banner of Labour (conferred on the group, 2034, for converting the missile boats with the shipyard)"}
+      - {zh: "人民友谊勋章（集体授予，2045，与中国海军的联合演习）", en: "Order of Friendship of Peoples (conferred on the group, 2045, for the joint exercises with the Chinese navy)"}
+    equipment:
+      zh: "六艘导弹艇和四艘鱼雷艇，分为两个导弹艇中队和一个鱼雷艇中队；艇上的反舰导弹多由国营沃希马希造船厂改装加装，另有一艘修理船和码头边的导弹装填库。"
+      en: "Six missile boats and four torpedo boats in two missile boat squadrons and a torpedo boat squadron, their anti-ship missiles mostly fitted or refitted by the state Vohimahy shipyard, with a repair vessel and the missile loading store on the quay."
+    notes:
+      zh: "导弹艇大队是人民海军的全部打击力量，2021 年 4 月由高原战争中的鱼雷艇大队和新到的导弹艇合编而成，母港是[[poi_rjrqs9]]。大队的历任大队长几乎就是人民海军的领导名单：现任海军司令员[[per_rm7bwy]]、沃希马希基地司令员[[per_a3exrm]]和海军参谋长[[per_q3073k]]都指挥过它。2030 年代，大队和隔壁的造船厂一起把几艘旧巡逻艇改装成导弹艇，图纸是在船厂食堂的饭桌上画的。每年和中国海军的联合演习中，大队的小艇负责扮演「敌方」，冲向中国军舰的编队，然后在港口大道上和对方踢球。"
+      en: "The Missile Boat Group is the whole striking force of the People's Navy, formed in April 2021 from the torpedo boat group of the Highland War and the newly arrived missile boats, with [[poi_rjrqs9]] as its home port. The list of its commanders is almost the leadership of the People's Navy: the present Commander of the Navy, [[per_rm7bwy]], the commander of the Vohimahy Naval Base, [[per_a3exrm]], and the Chief of Staff of the Navy, [[per_q3073k]], have all led it. In the 2030s the group and the shipyard next door converted several old patrol boats into missile boats, drawing the plans at a table in the shipyard canteen. In the yearly joint exercise with the Chinese navy the group's boats play the enemy, racing at the Chinese ships' formation, and afterwards play football against their crews on the harbour avenue."
+
+  - id: mil_d8ezrb
+    state: div_r9whm0
+    parent: mil_0a7svn
+    type: battalion
+    names: {zh: "阿瓦拉齐人民海军步兵营", en: "Naval Infantry Battalion of the Avaratsy People's Navy"}
+    aliases: {zh: ["人民海军步兵营", "沃希马希海军步兵营"], en: ["Avaratsy Naval Infantry Battalion"]}
+    founded: "2019.02"
+    hq: poi_rjrqs9
+    garrisons: [poi_rjrqs9]
+    strength: 620
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "塔拉塔·因加希拉诺齐奥里", en: "Talata Ingahiranotsiory"}
+    offices:
+      - title: {zh: "营政治教导员", en: "Political Officer of the Battalion"}
+        name: {zh: "米乔罗·拉扎芬德拉诺", en: "Mijoro Razafindrano"}
+    motto: {zh: "从海上来，在码头站住", en: "From the sea, and on the quay we stand"}
+    titles:
+      - {zh: "「码头工人营」荣誉称号（2021，表彰从赤卫队志愿者中组建）", en: "'Dockers' Battalion', honorary name (2021, for its raising from red guard volunteers)"}
+    honours:
+      - {zh: "安巴罗之围参战纪念章（集体颁发，2021，为运输船队护航）", en: "Siege of Ambaro Campaign Medal (awarded to the battalion, 2021, for escorting the supply convoys)"}
+      - {zh: "北方红旗勋章（集体授予，2043，沿海战争停火谈判期间守卫港区）", en: "Order of the Northern Red Banner (conferred on the battalion, 2043, for guarding the harbour district during the Coastal War ceasefire talks)"}
+    equipment:
+      zh: "三个海军步兵连、一个迫击炮排和一个侦察排，十余辆轮式装甲车，两艘登陆舰上的登船位置，以及港区码头上的几处沙袋工事。"
+      en: "Three naval infantry companies, a mortar platoon and a reconnaissance platoon, a dozen wheeled armoured vehicles, berths for its men aboard the two landing ships, and a few sandbagged posts on the harbour quays."
+    notes:
+      zh: "海军步兵营 2019 年 2 月在高原战争中组建，第一批兵员是港口赤卫队的码头工人志愿者，所以 2021 年得了「码头工人营」的称号。安巴罗之围期间，营里的连队登上运输船为补给船队护航，在甲板上架起机枪守了两年。如今它守着[[poi_rjrqs9]]和港区的码头，外国商船进港时由营里派兵陪同军区的检查组登船。官兵穿黑色海军制服，却戴陆军的钢盔、扛陆军的步枪，军官的军衔也是陆军序列，营里的人说自己「一半是水兵，一半是步兵，全是码头工人」。"
+      en: "The Naval Infantry Battalion was raised in February 2019, during the Highland War, its first men being volunteers from the dockers of the port red guards, and in 2021 it was given the name 'Dockers' Battalion'. In the Siege of Ambaro its companies went aboard the transports to escort the supply convoys, manning machine guns on deck for two years. Today it guards [[poi_rjrqs9]] and the quays of the harbour district, and when a foreign merchant ship comes in, its men go aboard with the district's inspection team. They wear the black naval uniform but army helmets and army rifles, and its officers hold army ranks; its men say they are half sailor, half infantryman and all docker."
+
+  - id: mil_9c3z9r
+    state: div_r9whm0
+    parent: mil_48b233
+    type: militia
+    names: {zh: "沃希马希市工农赤卫队港口支队", en: "Harbour Detachment of the Vohimahy City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["沃希马希港口支队", "赤卫队港口支队"], en: ["Vohimahy Harbour Detachment"]}
+    founded: "2018.02"
+    hq: div_1k2j1e
+    zone: [div_1k2j1e, div_12sfbm]
+    colour: "#9C3B2A"
+    strength: 165000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "沃洛迪亚·诺梅南泰奈纳", en: "Volodia Nomenantenaina"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "米亚利·沃希赫维特拉", en: "Mialy Vohihevitra"}
+    motto: {zh: "港口是工人夺回来的", en: "The workers took the port back"}
+    titles:
+      - {zh: "「六月港口」荣誉称号（2027，纪念 2017 年 6 月接管沃希马希港）", en: "'June Harbour', honorary name (2027, after the seizure of the port of Vohimahy in June 2017)"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2017）", en: "Order of Liberation Day (conferred on the detachment's founding battalions, 2017)"}
+      - {zh: "劳动红旗勋章（集体授予，2020，高原战争中港口和船厂的三班倒）", en: "Order of the Red Banner of Labour (conferred on the detachment, 2020, for the three shifts of the port and the shipyard in the Highland War)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2046，全国防空演习）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2046, for the national air-raid drill)"}
+    equipment:
+      zh: "港口赤卫团、莫龙齐拉卡海岸赤卫团和港区防空赤卫团，港区和造船厂的武器库，三十多门老式高射炮中的二十二门，海岸观察哨和港区的地下防空洞。"
+      en: "The Port, Morontsiraka Coast and Harbour Air-Defence red guard regiments, the arms stores of the harbour district and the shipyard, twenty-two of the command's thirty-odd old anti-aircraft guns, the coastal observation posts and the harbour district's underground shelters."
+    notes:
+      zh: "港口支队是沃希马希市工农赤卫队的三个支队里最老、名气最大的一个，管着港口和造船厂所在的[[div_1k2j1e]]和南面海岸的[[div_12sfbm]]，支队部设在港务大楼背后的老仓库里。支队是 2018 年 2 月高原战争打响时按城区划出来的，但它的骨干就是 2017 年 6 月接管港口的码头工人赤卫队，那面在港务大楼楼顶升起的红旗如今由它的港口赤卫团保管。支队名下登记的队员有十六万多人，真正每月操练的是港口和船厂的几十个基干连，其余的人每年参加一次军训和两次防空演习。每年解放日，支队的老队员在港口大道上走在赤卫队方队的最前面，有几个人已经要拄着拐杖。"
+      en: "The Harbour Detachment is the oldest and best known of the Vohimahy City Red Guards' three detachments, covering [[div_1k2j1e]], with the port and the shipyard, and [[div_12sfbm]] on the coast to the south; its headquarters is an old warehouse behind the port building. The detachment was drawn by city districts in February 2018, as the Highland War began, but its backbone is the dockers' red guard that took the port in June 2017, and the red flag raised on the roof of the port building that day is now kept by its Port Red Guard Regiment. More than 160,000 members are on its rolls, but only a few dozen core companies of the port and the shipyard drill every month; the rest train once a year and turn out for the two air-raid drills. Every Liberation Day the detachment's old red guards walk at the head of the red guard column on the harbour avenue, and some of them now need sticks."
+
+  - id: mil_k8mqj9
+    state: div_r9whm0
+    parent: mil_9c3z9r
+    type: militia
+    names: {zh: "沃希马希港口赤卫团", en: "Vohimahy Port Red Guard Regiment"}
+    aliases: {zh: ["港口赤卫团", "码头赤卫团"], en: ["Dockers' Red Guard Regiment"]}
+    founded: "2018.02"
+    hq: div_1k2j1e
+    zone: [div_1k2j1e]
+    colour: "#7E2E22"
+    strength: 72000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "霍比·拉赞多瓦索阿", en: "Hoby Razandovasoa"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "塞德拉·洛瓦哈贾马里纳", en: "Sedra Lovahajamarina"}
+    motto: {zh: "港口是工人夺回来的", en: "The workers took the port back"}
+    titles:
+      - {zh: "「港口第一队」（团的第 1 营沿用总队 2017 年的称号）", en: "'First Company of the Port' (carried by the regiment's 1st Battalion from the command's title of 2017)"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2017，授予码头工人赤卫队）", en: "Order of Liberation Day (conferred on the dockers' red guard, 2017)"}
+      - {zh: "劳动红旗勋章（集体授予，2020）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2020)"}
+      - {zh: "齿轮与稻穗勋章一级（集体授予，2037）", en: "Order of the Cog and Ear, First Class (conferred on the regiment, 2037)"}
+    equipment:
+      zh: "码头装卸、造船厂、鱼品罐头厂和港口仓库的四十多个赤卫营，其中国营沃希马希造船厂赤卫营和码头第 1 营为常备基干营；步枪、机枪、迫击炮，港区武器库和船厂地下室里的两个弹药库。"
+      en: "More than forty red guard battalions of the docks, the shipyard, the fish cannery and the harbour warehouses, of which the state Vohimahy shipyard battalion and the 1st Dock Battalion are standing core battalions; rifles, machine guns and mortars, the harbour arms store and two ammunition stores in the shipyard's basements."
+    notes:
+      zh: "港口赤卫团就是 2017 年 6 月接管沃希马希港的那支码头工人赤卫队，团的第 1 营至今沿用总队的「港口第一队」称号，营里的老队员大多是当年冲进港务大楼的人。全团编有四十多个营，按码头、船厂、罐头厂和仓库划分，造船厂赤卫营保留着 2017 年的红旗，现任总队长[[per_t5mn61]]和总队政委[[per_25jahd]]都在这个团里当过连长和指导员。战时总队可编成的两个步兵团，有一个就从这个团的基干营里抽人。团部设在码头第三作业区的吊车下面，每月一次的集合哨就是港口的汽笛。"
+      en: "The Port Red Guard Regiment is the very dockers' red guard that took the port of Vohimahy in June 2017. Its 1st Battalion still carries the command's title 'First Company of the Port', and most of that battalion's old members are men and women who rushed the port building that day. The regiment has more than forty battalions, by dock, shipyard, cannery and warehouse; the shipyard battalion keeps the red flag of 2017, and both the present commander of the city command, [[per_t5mn61]], and its commissar, [[per_25jahd]], served in the regiment as company commander and political instructor. One of the two infantry regiments the command can form in war is drawn from this regiment's core battalions. Regimental headquarters sits under the cranes of the No. 3 dock area, and the monthly muster is called by the harbour siren."
+
+  - id: mil_mfjxcb
+    state: div_r9whm0
+    parent: mil_9c3z9r
+    type: militia
+    names: {zh: "莫龙齐拉卡海岸赤卫团", en: "Morontsiraka Coast Red Guard Regiment"}
+    aliases: {zh: ["莫龙齐拉卡赤卫团", "沃希马希南岸赤卫团"], en: ["Morontsiraka Red Guards"]}
+    founded: "2018.02"
+    hq: div_12sfbm
+    zone: [div_12sfbm]
+    colour: "#C2604A"
+    strength: 46000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "门德里卡·拉贝诺罗", en: "Mendrika Rabenoro"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "阿拉哈迪索阿·法纳马罗", en: "Alahadisoa Fanamaro"}
+    motto: {zh: "渔网也是哨线", en: "A fishing net is a picket line too"}
+    honours:
+      - {zh: "高原战争战功勋章（集体授予，2020，南岸海岸警戒）", en: "Highland War Order of Combat Merit (conferred on the regiment, 2020, for watching the south shore)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2044，东海岸防御演习中保障导弹阵地）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2044, for supporting the missile positions in the east-coast defence exercise)"}
+    equipment:
+      zh: "十几个渔业合作社和椰子种植园的赤卫营，海岸上的二十多座观察哨和信号旗杆，一批旧步枪和轻机枪，以及合作社的机帆船，战时可以用来布设简易水雷。"
+      en: "The red guard battalions of a dozen fishing co-operatives and coconut plantations, more than twenty observation posts and signal masts along the shore, a stock of old rifles and light machine guns, and the co-operatives' motor sailers, which can lay improvised mines in war."
+    notes:
+      zh: "莫龙齐拉卡海岸赤卫团由首都南面[[div_12sfbm]]海岸上的渔业合作社和椰子种植园组成，是港口支队里唯一的农村团。高原战争中，团里的渔民在海岸观察哨上日夜守望，防备联邦海军从南面登陆，战后获高原战争战功勋章。人民海军岸防导弹旅有两个导弹营的阵地就在这片海岸的山坡里，每年两次演练时，赤卫团负责封路、引导发射车和看守坑道口，2044 年的东海岸防御演习后，全团得了一枚功绩奖章。团里的渔民和内卫军的海岸边防哨关系微妙：观察哨既要报告海上的敌情，也要报告夜里悄悄出海的本村小船。"
+      en: "The Morontsiraka Coast Red Guard Regiment is made up of the fishing co-operatives and coconut plantations on the coast of [[div_12sfbm]], south of the capital, the only rural regiment in the Harbour Detachment. In the Highland War its fishermen watched day and night from the coastal observation posts against a Federal landing from the south, and after the war the regiment received the Highland War Order of Combat Merit. Two missile battalions of the People's Navy's Coastal Missile Brigade have their positions in the hillsides of this coast, and in the twice-yearly drills the regiment closes the roads, guides the launch trucks and guards the tunnel mouths; after the east-coast defence exercise of 2044 it received a medal of merit. Its fishermen and the Internal Security Troops' coastal border posts get on uneasily: the observation posts must report the enemy at sea, and also their own village's boats slipping out at night."
+
+  - id: mil_vm1tnr
+    state: div_r9whm0
+    parent: mil_9c3z9r
+    type: militia
+    names: {zh: "沃希马希港区防空赤卫团", en: "Vohimahy Harbour Air-Defence Red Guard Regiment"}
+    aliases: {zh: ["港区防空赤卫团", "港口高炮赤卫团"], en: ["Harbour Flak Regiment"]}
+    founded: "2018.04"
+    hq: div_1k2j1e
+    strength: 21000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "姆博拉·伊亚里索罗纳", en: "Mbola Iarisorona"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "菲蒂亚·拉齐曼德雷西", en: "Fitia Ratsimandresy"}
+    motto: {zh: "警报一响，炮口朝天", en: "When the siren sounds, the muzzles point up"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020，高原战争中港区防空）", en: "Order of the Northern Red Banner (conferred on the regiment, 2020, for the harbour's air defence in the Highland War)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，两次：2044、2046）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment twice: 2044, 2046)"}
+    equipment:
+      zh: "二十二门老式高射炮和十余挺高射机枪，港区四十多座警报塔，十二座地下防空洞和它们的看守班，消防和救护队，以及与人民空军首都防空旅相连的观察通报网。"
+      en: "Twenty-two old anti-aircraft guns and a dozen anti-aircraft machine guns, more than forty siren towers in the harbour district, twelve underground shelters with their wardens, fire and rescue teams, and an observer reporting net linked to the People's Air Force's Capital Air Defence Brigade."
+    notes:
+      zh: "港区防空赤卫团 2018 年 4 月在高原战争的第二个月组建，那时联邦军飞机两次空袭港口，港口和船厂的工人把联合共和国留在仓库里的高射炮拉上码头，在吊车之间架了起来。如今团里还剩二十二门这样的老炮，炮手大多是在人民军高炮部队服完兵役回来的工人，每年两次的全国防空演习他们都要拉炮进阵地。团里更多的人是防空洞看守、消防员和救护员：警报一响，全区二十六万人要在八分钟内进洞，这是团里每次演习考核的头一项。团的观察哨用专线电话直通人民空军首都防空旅的指挥所，炮手们说，他们是全国唯一跟导弹兵说上话的赤卫队。"
+      en: "The Harbour Air-Defence Red Guard Regiment was formed in April 2018, the second month of the Highland War, when Federal aircraft twice raided the port and the dock and shipyard workers dragged the anti-aircraft guns the United Republic had left in its stores out onto the quays and set them up between the cranes. The regiment still has twenty-two of those old guns, their crews mostly workers who did their national service in the People's Army's anti-aircraft units, and they haul them into position for each of the two national air-raid drills a year. Far more of its people are shelter wardens, firemen and first-aiders: when the siren sounds, the district's 260,000 people must be underground within eight minutes, the first thing measured at every drill. Its observation posts have a direct line to the command post of the People's Air Force's Capital Air Defence Brigade, and the gunners say they are the only red guards in the country who talk to the missile troops."
+
+  - id: mil_yrgt97
+    state: div_r9whm0
+    parent: mil_48b233
+    type: militia
+    names: {zh: "沃希马希市工农赤卫队中心支队", en: "Central Detachment of the Vohimahy City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["沃希马希中心支队", "赤卫队中心支队"], en: ["Vohimahy Central Detachment"]}
+    founded: "2018.02"
+    hq: div_w16s16
+    zone: [div_w16s16, div_0ykxhb]
+    colour: "#E07A55"
+    strength: 175000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "斯韦特拉娜·塔尼扎沃纳", en: "Svetlana Tanizavona"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "凡贾哈里·拉哈里翁比米哈贾", en: "Fanjahary Rahariombimihaja"}
+    motto: {zh: "机关也是阵地", en: "The offices are a front too"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2027）", en: "Order of Liberation Day (conferred on the detachment, 2027)"}
+      - {zh: "齿轮与稻穗勋章一级（集体授予，2037）", en: "Order of the Cog and Ear, First Class (conferred on the detachment, 2037)"}
+    equipment:
+      zh: "红星区赤卫团、胜利区赤卫团和沃希马希铁路赤卫团，各部委、学校和铁路的武器库，人民宫地下的备用指挥所里的一个值班室，全市防空警报总站的一半警报塔。"
+      en: "The Red Star District, Victory District and Vohimahy Railway red guard regiments, the arms stores of the ministries, schools and railway, a duty room in the reserve command post beneath the People's Palace, and half the siren towers of the city's central warning station."
+    notes:
+      zh: "中心支队管着首都的心脏：党和国家机关所在的[[div_w16s16]]和机场所在的[[div_0ykxhb]]，另外把全市的铁路职工编成一个团。支队的队员一大半是机关干部、教师、学生和铁路工人，被港口支队的码头工人笑称为「戴眼镜的支队」，可每年解放日阅兵前封锁港口大道、维持秩序的却是他们。战时首都警卫师守人民宫，支队的机关赤卫营守各部委的楼和档案库，人民宫地下的备用指挥所里有支队的一个值班室。支队长[[per_et436q]]当过首都警卫师的营长，支队的操练是全市最像正规军的。"
+      en: "The Central Detachment covers the heart of the capital: [[div_w16s16]], seat of the organs of Party and state, and [[div_0ykxhb]], with the airport, and it also forms the city's railway workers into a regiment. More than half its members are officials, teachers, students and railwaymen, and the dockers of the Harbour Detachment tease it as 'the detachment in spectacles', yet it is they who close and keep order on the harbour avenue before every Liberation Day parade. In war the Capital Guard Division holds the People's Palace while the detachment's office battalions guard the ministry buildings and archives, and the detachment keeps a duty room in the reserve command post beneath the People's Palace. Its commander, [[per_et436q]], was a battalion commander in the Capital Guard Division, and its drill is the most regular-army of any in the city."
+
+  - id: mil_h2f1nr
+    state: div_r9whm0
+    parent: mil_yrgt97
+    type: militia
+    names: {zh: "红星区赤卫团", en: "Red Star District Red Guard Regiment"}
+    aliases: {zh: ["沃希马希红星区赤卫团", "机关赤卫团"], en: ["Red Star Red Guards"]}
+    founded: "2018.02"
+    hq: div_w16s16
+    zone: [div_w16s16]
+    colour: "#F09A78"
+    strength: 78000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "诺门乔·拉乔马纳利纳", en: "Nomenjo Rajaomanalina"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "塔希里尼里娜·帕哈佐", en: "Tahirinirina Pahazo"}
+    motto: {zh: "笔杆和枪杆一起握", en: "The pen and the rifle in one hand"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the regiment, 2037)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2046）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2046)"}
+    equipment:
+      zh: "各部委、中央委员会机关、广播电视台、印刷厂和沃希马希大学的三十多个赤卫营，其中大学学生营两个；步枪和机枪，部委大楼地下室的武器柜，以及国营人民印刷厂的一台战时传单印刷机。"
+      en: "More than thirty red guard battalions of the ministries, the Central Committee offices, the broadcasting station, the printing works and the University of Vohimahy, two of them student battalions; rifles and machine guns, the arms lockers in the ministry basements, and a wartime leaflet press at the state People's Printing Works."
+    notes:
+      zh: "红星区赤卫团由首都[[div_w16s16]]的机关、学校和工厂组成，部长和打字员编在同一个营里，每年一样要去射击场打靶。团里最年轻的是[[bld_s3t42w]]的两个学生营，大一新生入学第一个月就要编连，毕业时连队要交还枪支、点验子弹；最老的是国营人民印刷厂的赤卫营，战时负责印传单和配给票。解放日阅兵前三天，团里的队员沿港口大道站成人墙，阅兵那天又换上工装，混在群众队伍里举标语。团部设在[[bld_s3t42w]]旁边的一所中学里，晚上操练的口令声在整条街上都听得见。"
+      en: "The Red Star District Red Guard Regiment is made up of the offices, schools and works of [[div_w16s16]] in the capital, with ministers and typists in the same battalion and both expected on the firing range each year. Its youngest members are the two student battalions of the [[bld_s3t42w]]: first-year students are formed into companies in their first month, and at graduation their companies hand in their rifles and have their ammunition counted. Its oldest is the battalion of the state People's Printing Works, which in war prints leaflets and ration coupons. Three days before the Liberation Day parade its members stand in a human wall along the harbour avenue, and on the day itself change into work clothes and carry banners in the crowd. Regimental headquarters is in a secondary school next to the [[bld_s3t42w]], and the words of command at evening drill carry the length of the street."
+
+  - id: mil_2zvt64
+    state: div_r9whm0
+    parent: mil_yrgt97
+    type: militia
+    names: {zh: "胜利区赤卫团", en: "Victory District Red Guard Regiment"}
+    aliases: {zh: ["沃希马希胜利区赤卫团", "机场赤卫团"], en: ["Victory Red Guards"]}
+    founded: "2018.02"
+    hq: div_0ykxhb
+    zone: [div_0ykxhb]
+    colour: "#C9603C"
+    strength: 52000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "马赫法马米·埃里曼贾卡", en: "Mahefamamy Herimanjaka"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "米安加利·诺梅曼丁比", en: "Miangaly Nomemandimby"}
+    motto: {zh: "老兵带新兵，一个也不落下", en: "The veterans bring on the young, and none is left behind"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2026，建成老战士新村）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2026, for building the veterans' estates)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2041，机场跑道抢修演练）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2041, for the runway repair drill)"}
+    equipment:
+      zh: "[[poi_dejbg0]]地勤和各住宅新村的二十多个赤卫营，一个跑道抢修营和它的推土机、碎石车，步枪、机枪和几门迫击炮，以及新村地下的防空洞。"
+      en: "More than twenty red guard battalions of the [[poi_dejbg0]] ground staff and the housing estates, a runway repair battalion with its bulldozers and gravel lorries, rifles, machine guns and a few mortars, and the shelters under the estates."
+    notes:
+      zh: "胜利区赤卫团所在的[[div_0ykxhb]]大半是高原战争后新建的住宅新村，一排排楼房最早是给伤残老战士和阵亡者家属盖的，区名也是那时改的。团的教官很多是拄拐杖、缺了一只手的老兵，他们教射击、教包扎，也教年轻人在防空洞里怎么让老人先进。团里有一个营专门负责[[poi_dejbg0]]：战时机场归空军调用，跑道被炸，赤卫队的推土机要在四小时内把弹坑填平，2041 年的抢修演练只用了三个小时，团里因此得了功绩奖章。每年停火纪念日，团在新村的广场上点名，念的是一千多个阵亡者的名字。"
+      en: "[[div_0ykxhb]], home of the Victory District Red Guard Regiment, is mostly housing estates built after the Highland War; its rows of flats were first put up for disabled veterans and the families of the fallen, and the district took its name then. Many of the regiment's instructors are veterans on crutches or missing a hand, who teach shooting and field dressing and teach the young to let the old go into the shelters first. One of its battalions looks after the [[poi_dejbg0]]: in war the airport passes to the Air Force, and if the runway is bombed the red guards' bulldozers must fill the craters within four hours; the repair drill of 2041 took only three, and the regiment received a medal of merit for it. On every ceasefire anniversary the regiment holds a roll call in the estate square, reading out the names of more than a thousand of the fallen."
+
+  - id: mil_w7rr8s
+    state: div_r9whm0
+    parent: mil_yrgt97
+    type: militia
+    names: {zh: "沃希马希铁路赤卫团", en: "Vohimahy Railway Red Guard Regiment"}
+    aliases: {zh: ["铁路赤卫团", "沃希马希铁路工人赤卫团"], en: ["Railwaymen's Red Guard Regiment"]}
+    founded: "2018.02"
+    hq: div_w16s16
+    strength: 20000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "奥尼佐·拉科托索洛", en: "Onizo Rakotosolo"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "刘振荣", en: "Liew Chin Yong"}
+    motto: {zh: "铁轨不断，前线不断粮", en: "While the rails hold, the front is fed"}
+    titles:
+      - {zh: "「装甲列车」荣誉称号（2020）", en: "'Armoured Train', honorary name (2020)"}
+    honours:
+      - {zh: "高原战争战功勋章（集体授予，2020，装甲列车往返前线）", en: "Highland War Order of Combat Merit (conferred on the regiment, 2020, for the armoured train's runs to the front)"}
+      - {zh: "劳动红旗勋章（集体授予，2020）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2020)"}
+      - {zh: "人民友谊勋章（集体授予，2043，沿海战争期间兄弟铁路照常通车）", en: "Order of Friendship of Peoples (conferred on the regiment, 2043, for keeping the Fraternal Railway running during the Coastal War)"}
+    equipment:
+      zh: "[[poi_f2xptg]]、[[poi_sr0q9f]]、机务段、车辆段、工务段和国营沃希马希机车车辆厂的十几个赤卫营，两列战备抢修列车和一列备用的军列，铁路沿线桥梁和隧道的看守哨。"
+      en: "A dozen red guard battalions of [[poi_f2xptg]], [[poi_sr0q9f]], the engine shed, the carriage depot, the permanent way and the state Vohimahy Locomotive and Rolling Stock Works, two standby breakdown trains and a reserve troop train, and the guard posts on the bridges and tunnels along the line."
+    notes:
+      zh: "沃希马希铁路赤卫团是全市唯一不按城区、按行业编成的团，首都的铁路职工不论住在哪个区都编在这里，团部设在[[poi_f2xptg]]的站楼二层。高原战争中，团里的机务段赤卫营把一列机车焊上钢板，改成装甲列车，在沃希马希和马罗瓦托之间往返两年，司机长就是现任总队第一副总队长[[per_fveky2]]，那列车如今停在铁路博物馆里。战后团里留下两列战备抢修列车，停火线方向的每一座桥都有团里的看守哨。2043 年沿海战争期间，兄弟铁路上的列车照常开往马索沃利，开车的都是这个团的司机。"
+      en: "The Vohimahy Railway Red Guard Regiment is the only regiment in the city organised by trade rather than district: the capital's railway workers belong to it wherever they live, and its headquarters is on the first floor of the station building at [[poi_f2xptg]]. In the Highland War the regiment's engine shed battalion plated a locomotive with steel and turned it into an armoured train that ran between Vohimahy and Marovato for two years; its chief driver was [[per_fveky2]], now first deputy commander of the city command, and the train now stands in the railway museum. The regiment kept two breakdown trains after the war, and every bridge on the line towards the ceasefire line has one of its guard posts. During the Coastal War of 2043, when the trains on the Fraternal Railway kept running to Masovoly, it was this regiment's drivers at the controls."
+
+  - id: mil_09x7fz
+    state: div_r9whm0
+    parent: mil_48b233
+    type: militia
+    names: {zh: "沃希马希市工农赤卫队工业支队", en: "Industrial Detachment of the Vohimahy City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["沃希马希工业支队", "赤卫队工业支队"], en: ["Vohimahy Industrial Detachment"]}
+    founded: "2018.02"
+    hq: div_em5av1
+    zone: [div_em5av1, div_w631ce]
+    colour: "#B3742E"
+    strength: 150000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "佐沃拉·拉科托瓦里", en: "Zovola Rakotovary"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "洛瓦汉塔·奥尼马扎瓦", en: "Lovahanta Onymazava"}
+    motto: {zh: "车床不停，枪声不停", en: "The lathes keep turning, and so do the rifles"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，两次：2020、2040）", en: "Order of the Red Banner of Labour (conferred on the detachment twice: 2020, 2040)"}
+      - {zh: "齿轮与稻穗勋章一级（集体授予，2037）", en: "Order of the Cog and Ear, First Class (conferred on the detachment, 2037)"}
+    equipment:
+      zh: "拖拉机厂赤卫团、纺织联合企业赤卫团和马罗卡东坡农庄赤卫团，各工厂的武器库，拖拉机厂车间里给人民军修坦克的一条生产线，东坡农庄的牛车队和卡车队。"
+      en: "The Tractor Works, Textile Combine and Maroka East Slope farms red guard regiments, the arms stores of the factories, a line in the tractor works that repairs the People's Army's tanks, and the ox-cart and lorry trains of the east-slope farms."
+    notes:
+      zh: "工业支队管着首都的工厂区[[div_em5av1]]和城西山坡上的[[div_w631ce]]，一边是拖拉机厂、纺织联合企业、无线电厂和几十家小厂，一边是种咖啡和稻子的集体农庄，支队部设在劳动区的区委大楼里。高原战争中，支队的工厂转为军工，拖拉机厂修坦克、纺织厂缝军装，东坡农庄的牛车把粮食运到火车站，支队两次获劳动红旗勋章。支队的队员女人比男人多，因为纺织联合企业几乎全是女工，支队里流传一句话：「港口支队有红旗，我们有缝红旗的人。」"
+      en: "The Industrial Detachment covers the capital's factory district, [[div_em5av1]], and [[div_w631ce]] on the hillsides west of the city: on one side the tractor works, the textile combine, the radio works and dozens of smaller plants, on the other the collective farms growing coffee and rice; its headquarters is in the Labour District party committee building. In the Highland War the detachment's factories went over to war work, the tractor works repairing tanks, the textile mills sewing uniforms and the east-slope farms' ox-carts carrying grain to the station, and the detachment twice received the Order of the Red Banner of Labour. It has more women than men on its rolls, since the textile combine is almost all women, and the detachment has a saying: 'The Harbour Detachment has the red flag; we have the women who sewed it.'"
+
+  - id: mil_za39t2
+    state: div_r9whm0
+    parent: mil_09x7fz
+    type: militia
+    names: {zh: "沃希马希拖拉机厂赤卫团", en: "Vohimahy Tractor Works Red Guard Regiment"}
+    aliases: {zh: ["拖拉机厂赤卫团", "劳动区赤卫团"], en: ["Labour District Red Guards"]}
+    founded: "2018.02"
+    hq: div_em5av1
+    zone: [div_em5av1]
+    colour: "#8E5A1F"
+    strength: 56000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "沃拉托乔·拉塔尼马赫里", en: "Volatojo Ratanimahery"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "佐扎纳哈里·帕瓦里", en: "Zozanahary Pavary"}
+    motto: {zh: "修好一辆坦克，等于多一个连", en: "A tank repaired is a company gained"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2020，战时为人民军修复坦克）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2020, for repairing the People's Army's tanks in the war)"}
+      - {zh: "高原战争英勇劳动奖章（集体颁发，2020）", en: "Medal for Valiant Labour in the Highland War (awarded to the regiment, 2020)"}
+    equipment:
+      zh: "[[poi_6tpdfq]]、无线电厂和劳动区几十家工厂与街道的三十多个赤卫营，一个坦克修理营，几辆用拖拉机底盘改装的装甲牵引车，步枪、机枪和反坦克火箭筒。"
+      en: "More than thirty red guard battalions of the [[poi_6tpdfq]], the radio works and dozens of factories and streets of the Labour District, a tank repair battalion, a few armoured tractors built on tractor chassis, and rifles, machine guns and anti-tank rocket launchers."
+    notes:
+      zh: "拖拉机厂赤卫团以[[poi_6tpdfq]]为骨干，把[[div_em5av1]]的工厂和街道都编在里面，团部就在拖拉机厂的厂部楼里。高原战争中，拖拉机厂的总装车间改成坦克修理线，从前线拉回来的坦克修好一辆开走一辆，团里的修理营至今每年为人民军第 1 坦克师大修一批坦克。团里还留着几辆战时用拖拉机底盘焊成的装甲牵引车，阅兵时开在赤卫队方队后面，车上的油漆一年刷一次。无线电厂的赤卫连也在这个团里，全市一大半警报器是那里造的，造它们的工程师[[per_vjgj34]]年轻时就是连长。"
+      en: "The Tractor Works Red Guard Regiment is built round the [[poi_6tpdfq]] and takes in the factories and streets of [[div_em5av1]], with its headquarters in the works' office block. In the Highland War the works' assembly shop became a tank repair line, sending tanks hauled back from the front out again one by one, and the regiment's repair battalion still overhauls a batch of the People's Army 1st Tank Division's tanks every year. It keeps a few armoured tractors welded on tractor chassis in the war, which drive behind the red guard column at the parade and get a fresh coat of paint once a year. The radio works' red guard company is in this regiment too: most of the city's sirens were made there, and the engineer who designed them, [[per_vjgj34]], commanded the company as a young man."
+
+  - id: mil_4fcngw
+    state: div_r9whm0
+    parent: mil_09x7fz
+    type: militia
+    names: {zh: "沃希马希纺织联合企业赤卫团", en: "Vohimahy Textile Combine Red Guard Regiment"}
+    aliases: {zh: ["纺织联合企业赤卫团", "纺织女工赤卫团"], en: ["Textile Women's Red Guard Regiment"]}
+    founded: "2018.02"
+    hq: div_em5av1
+    strength: 38000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "尼林蒂亚维娜·拉索洛兰贾", en: "Nirintiavina Rasoloranja"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "法尼里尼里娜·埃林巴希尼", en: "Fanirinirina Herimbahiny"}
+    motto: {zh: "一根线也能缝住战线", en: "A single thread can hold a line"}
+    honours:
+      - {zh: "高原战争英勇劳动奖章（集体颁发，2020，为前线缝制军装和绷带）", en: "Medal for Valiant Labour in the Highland War (awarded to the regiment, 2020, for sewing uniforms and bandages for the front)"}
+      - {zh: "齿轮与稻穗勋章二级（集体授予，2037）", en: "Order of the Cog and Ear, Second Class (conferred on the regiment, 2037)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2046，全国防空演习中的救护）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2046, for first aid in the national air-raid drill)"}
+    equipment:
+      zh: "[[poi_17t79c]]纺纱、织布、印染和缝纫各厂的二十多个赤卫营，四个卫生营和一个通信营，步枪和冲锋枪，厂区的防空洞和一所随时可以改成战地医院的职工医院。"
+      en: "More than twenty red guard battalions of the spinning, weaving, dyeing and sewing mills of the [[poi_17t79c]], four medical battalions and a signals battalion, rifles and sub-machine guns, the combine's shelters and a works hospital that can become a field hospital at short notice."
+    notes:
+      zh: "纺织联合企业赤卫团几乎全由[[poi_17t79c]]的女工组成，是全国女队员最多的团，从团长、政委到大部分营长都是女人。团里有四个卫生营和一个通信营，全国防空演习时负责全市的救护和电话总机，2046 年的演习中她们在二十分钟内把「伤员」全部送进了医院。高原战争时联合企业的缝纫厂三班倒给前线缝军装、做绷带，那面挂在港口支队的 2017 年红旗，后来补过三次，都是这里的女工补的。团里每年的射击比赛奖品是一匹花布，冠军常常是织布车间里最不起眼的那个人。"
+      en: "The Textile Combine Red Guard Regiment is made up almost entirely of the women of the [[poi_17t79c]]; it has more women than any regiment in the country, and from its commander and commissar down to most of its battalion commanders, they are women. It has four medical battalions and a signals battalion, and in the national air-raid drill it runs first aid and the telephone exchange for the whole city; in the drill of 2046 it had every 'casualty' in hospital within twenty minutes. In the Highland War the combine's sewing mill worked three shifts making uniforms and bandages for the front, and the red flag of 2017 that hangs in the Harbour Detachment has been mended three times since, each time by the women of this combine. The prize at the regiment's yearly shooting match is a bolt of printed cloth, and the winner is often the quietest woman in the weaving shed."
+
+  - id: mil_zqdf2r
+    state: div_r9whm0
+    parent: mil_09x7fz
+    type: militia
+    names: {zh: "马罗卡东坡农庄赤卫团", en: "Maroka East Slope Farms Red Guard Regiment"}
+    aliases: {zh: ["东坡农庄赤卫团", "沃希马希东坡赤卫团"], en: ["East Slope Red Guards"]}
+    founded: "2018.02"
+    hq: div_w631ce
+    zone: [div_w631ce]
+    colour: "#D49A50"
+    strength: 32000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "法利佐·尼林多哈拉诺", en: "Falizo Nirindoharano"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "法尼里马赫法·艾纳哈西纳", en: "Fanirimahefa Ainahasina"}
+    motto: {zh: "雨林是我们的掩体", en: "The rainforest is our shelter"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2020，牛车队往前线运粮）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2020, for its ox-cart trains carrying grain to the front)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2045，雨季泥石流中抢险）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2045, for rescue work in the rainy-season landslides)"}
+    equipment:
+      zh: "东坡十几个咖啡、稻米和丁香集体农庄的赤卫营，一个牛车运输营和一个卡车营，雨林边上的几座山地瞭望哨，步枪、猎枪和几挺老式机枪。"
+      en: "The red guard battalions of a dozen coffee, rice and clove collective farms on the east slope, an ox-cart transport battalion and a lorry battalion, a few mountain lookout posts at the edge of the rainforest, and rifles, hunting guns and a few old machine guns."
+    notes:
+      zh: "马罗卡东坡农庄赤卫团由首都西面[[div_w631ce]]的集体农庄组成，坡上种咖啡和丁香，谷底是稻田，再往上就是马罗卡山的雨林。团里最出名的是牛车运输营：高原战争中，东坡的牛车把稻米一车车拉到[[poi_f2xptg]]装上火车，再由铁路赤卫团的列车运往马罗瓦托前线。团的瞭望哨设在雨林边上，平时看山火和泥石流，战时看空降。2045 年雨季东坡连降暴雨，泥石流冲下山谷，团里的队员连夜把山腰上的三个村子搬到谷底，此后得了一枚功绩奖章。团里的老人至今在家里祭祀祖灵，每年演习开始前，营长会悄悄往山坡上洒一杯朗姆酒。"
+      en: "The Maroka East Slope Farms Red Guard Regiment is made up of the collective farms of [[div_w631ce]], west of the capital, where coffee and cloves grow on the slopes, rice in the valley floor, and above them the rainforest of Mount Maroka begins. Its best-known unit is the ox-cart transport battalion: in the Highland War the east slope's ox-carts hauled rice load after load to [[poi_f2xptg]], where the Railway Red Guard Regiment's trains took it to the Marovato front. Its lookout posts stand at the edge of the rainforest, watching for forest fires and landslides in peace and for paratroops in war. When torrential rain brought landslides down the east slope in the rainy season of 2045, its members moved three hillside villages down to the valley floor overnight, and the regiment later received a medal of merit. Its old people still honour the ancestors at home, and before each exercise begins the battalion commanders quietly sprinkle a cup of rum on the slope."

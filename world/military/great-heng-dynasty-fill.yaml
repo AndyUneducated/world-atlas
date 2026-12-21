@@ -1,0 +1,246 @@
+# Armed forces (M264): Great Heng Dynasty (div_st5cb2), the subunits of its forces, laid over
+# world/military/great-heng-dynasty.yaml (read that file first: notes, zones, ranks, uniforms). Great Heng is not a
+# military power: the Left and Right Guards each get their two battalions (营; the First and Second Battalions named in
+# the existing cards), and the Heartland and Border Circuits of the Prefectural Militia their prefectural militias
+# (府), commanded by the prefectural militia commanders the circuits' offices already name. Commanders and deputies:
+# world/people/cards/great-heng-dynasty-fill.yaml (new) and the existing staff cards (Qian Jichang, Qi Huaijin,
+# Gao Zonghan, Diao Guangting, Gao Mengjian).
+forces:
+  - id: mil_t8gz4g
+    state: div_st5cb2
+    parent: mil_bmc2x8
+    type: battalion
+    names: {zh: "禁军殿前司左卫第一营", en: "First Battalion of the Left Guard of the Palace Command"}
+    aliases: {zh: ["左卫第一营", "禁军左卫第一营"], en: ["First Battalion of the Left Guard", "Left Guard First Battalion"]}
+    founded: "2018.01"
+    hq: poi_sap5nd
+    garrisons: [poi_sap5nd]
+    strength: 720
+    commander:
+      title: {zh: "营指挥", en: "Battalion Commander"}
+      name: {zh: "蒲彦章", en: "Pu Yanzhang"}
+    offices:
+      - title: {zh: "副营指挥", en: "Deputy Battalion Commander"}
+        name: {zh: "卢景升", en: "Lu Jingsheng"}
+    motto: {zh: "龙兴于此，不敢不勤", en: "The dragon rose here; we dare not slacken"}
+    titles:
+      - {zh: "龙兴营（朝中对本营的称呼，今上做皇子时在本营任都头和营指挥）", en: "The Battalion Whence the Dragon Rose (as the court calls it, since the present Emperor served in it as a prince, as company captain and battalion commander)"}
+    honours:
+      - {zh: "景衡宝章银章（集体授予，2037，登极大典承天殿前宿卫）", en: "Jingheng Treasure Badge, Silver (conferred on the battalion, 2037, for the watch before the Hall of Chengtian at the enthronement)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the unit, 2047)"}
+    equipment:
+      zh: "四个步兵都和一个火器哨（六门迫击炮、两门旧式高射炮），步枪、轻机枪和反坦克火箭筒；出营操练时由左卫轮式装甲营配车。"
+      en: "Four infantry companies and a heavy weapons section (six mortars and two old anti-aircraft guns), with rifles, light machine guns and anti-tank rocket launchers; it rides in the vehicles of the Left Guard's wheeled armoured battalion when it exercises in the field."
+    notes:
+      zh: "左卫第一营是禁军最老的营，2018 年由随宗室子弟入宫宿卫的承天书院乡兵编成，首任营指挥是后来的殿前都指挥使[[per_swqgfm]]。宗室子弟按例入禁军，多半先进这个营：当今天子 2026 年在本营第二都任都头，2028 到 2030 年任营指挥，皇太子就出生在他任营指挥的那一年。第二都当年的营房至今照原样保留，新任都头上任前要在里面住一夜。会试那年，本营抽两都协助城守营封锁贡院；冬至祭天时，它站在圜丘下仪仗的最前排。"
+      en: "The First Battalion of the Left Guard is the oldest battalion of the Imperial Guards, formed in 2018 from the Chengtian Academy militia who had entered the palace watch with the young men of the clan; its first commander was [[per_swqgfm]], later Commander of the Palace Guards. Princes of the blood serving in the Guards by custom mostly begin here: the present Emperor captained its Second Company from 2026 and commanded the battalion from 2028 to 2030, and the Crown Prince was born in the year his father took command. The Second Company's old barrack room is kept exactly as it was, and each new company captain sleeps a night in it before taking up his post. In an examination year the battalion lends two companies to the City Garrison to seal the examination hall, and at the winter solstice sacrifice it stands in the front rank of the escort below the Round Altar."
+
+  - id: mil_8r7v67
+    state: div_st5cb2
+    parent: mil_bmc2x8
+    type: battalion
+    names: {zh: "禁军殿前司左卫第二营", en: "Second Battalion of the Left Guard of the Palace Command"}
+    aliases: {zh: ["左卫第二营", "禁军左卫第二营"], en: ["Second Battalion of the Left Guard", "Left Guard Second Battalion"]}
+    founded: "2018.01"
+    hq: poi_sap5nd
+    garrisons: [poi_sap5nd]
+    strength: 640
+    commander:
+      title: {zh: "营指挥", en: "Battalion Commander"}
+      name: {zh: "钱季常", en: "Qian Jichang"}
+    offices:
+      - title: {zh: "副营指挥", en: "Deputy Battalion Commander"}
+        name: {zh: "闻人敬舆", en: "Wenren Jingyu"}
+    motto: {zh: "同袍同灶，同进同退", en: "One mess, one fire; forward together, back together"}
+    titles:
+      - {zh: "东宫营（承天人对它的称呼，皇太子 2047 年起在本营见习）", en: "The Eastern Palace Battalion (as the people of Chengtian call it, since the Crown Prince has trained in it from 2047)"}
+    honours:
+      - {zh: "景衡宝章银章（集体授予，2037，登极大典宿卫）", en: "Jingheng Treasure Badge, Silver (conferred on the battalion, 2037, for the watch at the enthronement)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the unit, 2047)"}
+    equipment:
+      zh: "四个步兵都和一个火器哨（六门迫击炮），步枪、轻机枪、反坦克火箭筒和两架无人侦察机；营里有禁军唯一的拳击场。"
+      en: "Four infantry companies and a heavy weapons section of six mortars, with rifles, light machine guns, anti-tank rocket launchers and two reconnaissance drones; it has the only boxing ring in the Guards."
+    notes:
+      zh: "左卫第二营与第一营同时组建，驻禁军大营东侧的营房，现任左卫指挥使[[per_k8z9ee]]和殿前都指挥使[[per_swqgfm]]当年都在这里当过营指挥。皇太子[[per_7kmw0j]] 2047 年起在本营见习，与普通学员同住营房、同上早操，营指挥[[per_sf7994]]每周教全营拳击，皇太子也在其中，承天人因此叫它「东宫营」。天子在先农坛行亲耕礼时，本营在籍田四周列队护卫，每年春天要先把田埂上的路走熟。营里的兵多是承天西津和衡北的码头工、船夫子弟，号子喊得比别的营响。"
+      en: "The Second Battalion of the Left Guard was formed with the First and is quartered on the east side of the Guards' camp; both the present commander of the Left Guard, [[per_k8z9ee]], and the Commander of the Palace Guards, [[per_swqgfm]], commanded it in their time. The Crown Prince [[per_7kmw0j]] has trained in it since 2047, living in the barracks and turning out for morning drill like any cadet, and its commander [[per_sf7994]] teaches the whole battalion to box every week, the prince included; Chengtian calls it the Eastern Palace Battalion for that. When the Emperor performs the ploughing rite at the Altar of Agriculture the battalion stands guard around the sacred field, and each spring it first walks the paths along the field banks until it knows them. Most of its men are the sons of dockers and boatmen from Xijin and Hengbei, and its drill calls are the loudest in the camp."
+
+  - id: mil_4s6raz
+    state: div_st5cb2
+    parent: mil_hph9ct
+    type: battalion
+    names: {zh: "禁军殿前司右卫第一营", en: "First Battalion of the Right Guard of the Palace Command"}
+    aliases: {zh: ["右卫第一营", "右卫宿卫第一营"], en: ["First Battalion of the Right Guard", "First Palace Watch Battalion"]}
+    founded: "2018.01"
+    hq: bld_h2b2dn
+    garrisons: [poi_sap5nd]
+    strength: 580
+    commander:
+      title: {zh: "营指挥", en: "Battalion Commander"}
+      name: {zh: "甘守中", en: "Gan Shouzhong"}
+    offices:
+      - title: {zh: "副营指挥", en: "Deputy Battalion Commander"}
+        name: {zh: "柏允修", en: "Bai Yunxiu"}
+    motto: {zh: "门启以礼，门闭以法", en: "The gate opens by rite and shuts by law"}
+    titles:
+      - {zh: "承天门营（因每日黎明开启承天门而得名）", en: "The Chengtian Gate Battalion (since it opens the Chengtian Gate every dawn)"}
+    honours:
+      - {zh: "景衡宝章银章（集体授予，2037，登极大典宫门宿卫）", en: "Jingheng Treasure Badge, Silver (conferred on the battalion, 2037, for the gate watch at the enthronement)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the unit, 2047)"}
+    equipment:
+      zh: "三个宿卫都和一个门检哨，宫城南面、东面五门的检查通道、门禁监控和车辆拦阻桩，礼仪用的长戟和鎏金札甲。"
+      en: "Three watch companies and a gate inspection section, with the inspection lanes, gate cameras and vehicle bollards of the five southern and eastern gates of the palace city, and the halberds and gilt lamellar of ceremonial duty."
+    notes:
+      zh: "右卫第一营守宫城南面和东面的五座门，其中承天门是正门，每天黎明由九门掌钥官[[per_3wxa1z]]开锁，本营的门检哨随即放入上朝的官员和送柴运水的车辆。2028 年承天宫落成以前，它守的是太祖临时驻跸的书院旧宅，门禁的规矩就是那时定下的：来人报姓名、官职和事由，三样缺一不放。本营与左卫一样，兵员要先在左卫服满三年才能调入，所以营里没有新兵。每月初一朝会，它的三个都披鎏金札甲、执长戟列在承天门内的御道两侧。"
+      en: "The First Battalion of the Right Guard holds the five southern and eastern gates of the palace city, the Chengtian Gate, the main gate, among them; every dawn the Keeper of the Keys of the Nine Gates, [[per_3wxa1z]], unlocks it, and the battalion's inspection section lets in the officials coming to audience and the carts bringing firewood and water. Before Chengtian Palace was completed in 2028 it guarded the old academy house where the founder lodged, and its gate rule was set then: a caller gives his name, his office and his business, and if one of the three is missing he is not let in. Like all the Right Guard, its men must first serve three years in the Left Guard, so it has no recruits. At the audience on the first of each month its three companies line the imperial way inside the Chengtian Gate in gilt lamellar with long halberds."
+
+  - id: mil_qerp3k
+    state: div_st5cb2
+    parent: mil_hph9ct
+    type: battalion
+    names: {zh: "禁军殿前司右卫第二营", en: "Second Battalion of the Right Guard of the Palace Command"}
+    aliases: {zh: ["右卫第二营", "右卫宿卫第二营"], en: ["Second Battalion of the Right Guard", "Second Palace Watch Battalion"]}
+    founded: "2018.01"
+    hq: bld_h2b2dn
+    garrisons: [poi_sap5nd]
+    strength: 560
+    commander:
+      title: {zh: "营指挥", en: "Battalion Commander"}
+      name: {zh: "窦文蔚", en: "Dou Wenwei"}
+    offices:
+      - title: {zh: "副营指挥", en: "Deputy Battalion Commander"}
+        name: {zh: "汪子期", en: "Wang Ziqi"}
+    motto: {zh: "柝声不断，殿宇长安", en: "While the clappers sound, the halls stay safe"}
+    titles:
+      - {zh: "更夫营（承天人对它的称呼，因它每夜在宫城里击柝传更）", en: "The Watchmen's Battalion (as Chengtian calls it, since it beats the watch clappers through the palace every night)"}
+    honours:
+      - {zh: "御赐匾额「夜气清明」（2045，景衡帝为雷击东南角楼时本营与火政队配合扑火所赐）", en: "Imperial Inscribed Plaque 'The Night Air Clear and Bright' (2045, granted by the Jingheng Emperor after the battalion and the fire company put out the lightning fire in the south-east corner tower)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the unit, 2047)"}
+    equipment:
+      zh: "三个宿卫都和一个巡更哨，宫城北面、西面四门的门禁设备，殿宇间的夜巡路线上的报警按钮和对讲电台，以及每班一副的竹梆和铜锣。"
+      en: "Three watch companies and a night-round section, the gate equipment of the four northern and western gates, alarm buttons and radios along the night rounds between the halls, and a bamboo clapper and a brass gong for every watch."
+    notes:
+      zh: "右卫第二营守宫城北面和西面的四座门，并负责殿宇之间的夜巡：入夜以后，它的巡更哨每更击柝一遍，绕承天殿、后宫和内库走一圈，和右卫火政队的巡火同路同时，一边报更一边查灯火。承天宫是楠木建成的，夜巡的兵一律穿软底布鞋，不许带打火机，烟只能在门外的砖房里抽。2045 年七月雷击东南角楼，本营的巡更哨最先发现火光，鸣锣报警，火政队六分钟内把火扑灭，景衡帝事后给本营赐了匾额。营里的人把四座门的钥匙叫作「北四把」，以别于第一营的「南五把」。"
+      en: "The Second Battalion of the Right Guard holds the four northern and western gates of the palace city and keeps the night rounds between the halls: after dark its round section beats the clappers at every watch and walks a circuit of the Hall of Chengtian, the inner palace and the treasury, on the same path and at the same hour as the Right Guard's fire round, calling the hour and checking for lights. Chengtian Palace is built of nanmu, so the men on the rounds wear soft cloth shoes, may not carry a lighter, and smoke only in the brick hut outside the gate. When lightning struck the south-east corner tower in July 2045 the battalion's round section saw the flames first and beat the gong, the fire company had the fire out in six minutes, and the Jingheng Emperor afterwards gave the battalion a plaque. Its men call the keys of their four gates the Northern Four, against the First Battalion's Southern Five."
+
+  - id: mil_5cktrw
+    state: div_st5cb2
+    parent: mil_vedydv
+    type: militia
+    names: {zh: "府兵腹里路承天府", en: "Chengtian Prefecture of the Heartland Circuit of the Prefectural Militia"}
+    aliases: {zh: ["承天府府兵", "腹里路承天府府兵"], en: ["Chengtian Prefectural Militia", "Chengtian Prefecture Militia"]}
+    founded: "2018.09"
+    hq: div_snevp5
+    zone: [div_6421vn, div_tsq7as, div_snevp5]
+    colour: "#B8902F"
+    strength: 1500
+    commander:
+      title: {zh: "府总管", en: "Prefectural Militia Commander"}
+      name: {zh: "齐怀瑾", en: "Qi Huaijin"}
+    offices:
+      - title: {zh: "副总管", en: "Deputy Prefectural Militia Commander"}
+        name: {zh: "舒鸿业", en: "Shu Hongye"}
+    motto: {zh: "桥在人在", en: "While the bridges stand, so do we"}
+    titles:
+      - {zh: "守桥府兵（大分裂时城南乡兵守衡河大桥所得的称号）", en: "The Bridge-Keeping Militia (the name the militia of the south of the city won by guarding the Heng bridge in the Sundering)"}
+    honours:
+      - {zh: "七星勋章一等（天枢）（随府兵集体授予，2044）", en: "Order of the Seven Stars, First Class (Dubhe) (conferred with the militia, 2044)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the unit, 2047)"}
+    equipment:
+      zh: "衡北、东皋、南畴三县的武库（步枪、轻机枪、迫击炮），衡河各桥桥头的沙袋工事和爆破器材登记，约三十辆征用卡车和六条冲锋舟。"
+      en: "The armouries of Hengbei, Donggao and Nanchou counties (rifles, light machine guns and mortars), the sandbagged positions at the heads of the Heng bridges and the register of their demolition charges, about thirty requisitioned trucks and six assault boats."
+    notes:
+      zh: "承天府府兵管都城四郊的衡北、东皋、南畴三县，册上约一万七千人，每年轮值上番的约一千五百人。都城的宫城区和贡院区归禁军城守营，西津区和衡口县归水师，所以府兵的防区只在城外，它的本分是战时守住衡河上的四座公路桥和两座铁路桥，各桥的守卫方案都出自府总管[[per_3tr6ek]]之手。东皋县多武馆，《府兵操法》的作者也出自那里，县里的府兵射击成绩年年是四府第一。2044 年衡河大水时，本府府兵在承天段大堤上轮番抢险，副都总管[[per_tawjm2]]就坐镇在南畴县的堤上。"
+      en: "The Chengtian Prefectural Militia covers the three counties around the capital, Hengbei, Donggao and Nanchou, with about 17,000 men on the rolls and some 1,500 on their turn of duty at any time. The palace city and examination districts belong to the Guards' City Garrison and Xijin and Hengkou to the Navy, so the militia's zone lies outside the city; its charge is to hold the four road bridges and two railway bridges over the Heng in war, and every bridge's guard plan was drawn up by its commander, [[per_3tr6ek]]. Donggao County is full of martial-arts schools, and the author of the Militia Drill Book came from there; its men top the shooting scores of the four prefectures every year. In the great Heng flood of 2044 the prefecture's militia took turns on the Chengtian stretch of the main dyke, with the deputy commander-general, [[per_tawjm2]], directing them from the dyke in Nanchou County."
+
+  - id: mil_ebj9hj
+    state: div_st5cb2
+    parent: mil_vedydv
+    type: militia
+    names: {zh: "府兵腹里路稷丰府", en: "Jifeng Prefecture of the Heartland Circuit of the Prefectural Militia"}
+    aliases: {zh: ["稷丰府府兵", "腹里路稷丰府府兵"], en: ["Jifeng Prefectural Militia", "Jifeng Prefecture Militia"]}
+    founded: "2018.09"
+    hq: poi_9cmkzd
+    zone: [div_g843pd]
+    colour: "#8E6B12"
+    garrisons: [poi_9cmkzd]
+    strength: 1300
+    commander:
+      title: {zh: "府总管", en: "Prefectural Militia Commander"}
+      name: {zh: "高宗翰", en: "Gao Zonghan"}
+    offices:
+      - title: {zh: "副总管", en: "Deputy Prefectural Militia Commander"}
+        name: {zh: "秦稼生", en: "Qin Jiasheng"}
+    motto: {zh: "堤在田在", en: "While the dyke holds, the fields hold"}
+    titles:
+      - {zh: "稷丰义勇（随腹里路沿用大分裂时守北境乡兵的称号）", en: "The Jifeng Volunteers (the name of the militia who held the northern border in the Sundering, kept with the Heartland Circuit)"}
+    honours:
+      - {zh: "御赐匾额「稼穑干城」（随腹里路受赐，2044）", en: "Imperial Inscribed Plaque 'Bulwark of the Harvest' (with the Heartland Circuit, 2044)"}
+      - {zh: "七星勋章一等（天枢）（随府兵集体授予，2044）", en: "Order of the Seven Stars, First Class (Dubhe) (conferred with the militia, 2044)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the unit, 2047)"}
+    equipment:
+      zh: "稷丰六个区县的武库，稷丰校场的靶场和堵口演练场，朔原县土墙上的瞭望哨，约四十辆征用卡车、六条冲锋舟和一批草袋、木桩。"
+      en: "The armouries of Jifeng's six districts and counties, the ranges and breach-closing grounds of the Jifeng range, the watch posts on the earth walls of Shuoyuan County, about forty requisitioned trucks, six assault boats and a store of straw sacks and piles."
+    notes:
+      zh: "稷丰府府兵管衡河平原上稷丰府的两区四县，册上约一万八千人，几乎全是稻农，秋收后的集训就在本府的稷丰校场，四府府兵轮训时由它做东。它的另一半心思在北边：朔原县的村子都筑着土墙，墙头的瞭望哨由本府府兵和边军稷丰巡检营轮流值守，查看梅纳瓦利那边的牧群和哨所。2044 年衡河大水时，全府府兵在稷丰段大堤上守了十九天，白茅县的一段堤坝在决口前被他们用木桩和草袋合龙，下游的万顷田因此保住了大半。府里的老兵至今把那十九天叫作「堤上过年」。"
+      en: "The Jifeng Prefectural Militia covers the two districts and four counties of Jifeng prefecture on the Heng plain, about 18,000 men on the rolls and nearly all of them rice farmers; the post-harvest training is held on its own Jifeng range, and it plays host when the militia of the four prefectures take their turns there. Its other concern is the north: the villages of Shuoyuan County are walled with earth, and the watch posts on the walls are kept in turn by its men and the Frontier Army's Jifeng Border Patrol Battalion, watching the herds and posts on the Menavaly side. In the great Heng flood of 2044 the whole prefecture's militia held the Jifeng stretch of the main dyke for nineteen days, and closed a stretch in Baimao County with piles and straw sacks just before it broke, saving most of the Jifeng Paddies downstream. Its old hands still call those nineteen days New Year on the dyke."
+
+  - id: mil_54150t
+    state: div_st5cb2
+    parent: mil_23xdcz
+    type: militia
+    names: {zh: "府兵沿边路衡源府", en: "Hengyuan Prefecture of the Border Circuit of the Prefectural Militia"}
+    aliases: {zh: ["衡源府府兵", "沿边路衡源府府兵"], en: ["Hengyuan Prefectural Militia", "Hengyuan Prefecture Militia"]}
+    founded: "2018.09"
+    hq: div_pv9yby
+    zone: [div_rrx5v5]
+    colour: "#D2A24C"
+    strength: 1250
+    commander:
+      title: {zh: "府总管", en: "Prefectural Militia Commander"}
+      name: {zh: "刁光庭", en: "Diao Guangting"}
+    offices:
+      - title: {zh: "副总管", en: "Deputy Prefectural Militia Commander"}
+        name: {zh: "车伯涛", en: "Che Botao"}
+    motto: {zh: "山有哨，谷有灯", en: "A post on every hill, a lamp in every valley"}
+    titles:
+      - {zh: "山林哨（2020 年太祖赐衡源山中拉诺瓦裔护林人哨队的称号，由本府府兵承袭）", en: "The Forest Watch (the title the founder gave in 2020 to the posts of Ranovan foresters in the Hengyuan hills, carried on by the prefecture's militia)"}
+    honours:
+      - {zh: "天衡星（2020，随东关以北山中设哨的衡源山民乡兵集体授予）", en: "Star of the Heavenly Balance (2020, conferred with the Hengyuan hill militia who kept the posts north of the eastern pass)"}
+      - {zh: "七星勋章二等（天璇）（集体授予，2042，难民营安置）", en: "Order of the Seven Stars, Second Class (Merak) (conferred on the prefecture's militia, 2042, for the refugee camps)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the unit, 2047)"}
+    equipment:
+      zh: "木棉、镇东、冶山、樵岭四区县的武库，东关以北山中的十四座山林哨和无线电台，迫击炮和反坦克火箭筒，以及难民营的粮仓和分粮帐篷。"
+      en: "The armouries of Mumian, Zhendong, Yeshan and Qiaoling, the fourteen Forest Watch posts and radios in the hills north of the eastern pass, mortars and anti-tank rocket launchers, and the granaries and grain tents of the refugee camps."
+    notes:
+      zh: "衡源府府兵管衡源府的木棉区和镇东、冶山、樵岭三县，册上约一万四千人，战时直接配属边军第一镇。东关以北的山里有十四座山林哨，由樵岭和冶山的拉诺瓦裔护林人、猎户和铜矿工轮流值守，哨与哨之间用无线电和山歌联络，齐马罗沃的人想绕过关口，先得过这些哨。轮值的府兵平时在衡源东难民营帮边军分粮、登记，营里约三万逃难的人每一户都有本府的登记卡。府里的册籍用汉语和拉诺瓦语两种文字誊写，是四府中唯一这样做的。"
+      en: "The Hengyuan Prefectural Militia covers Mumian District and the counties of Zhendong, Yeshan and Qiaoling, with about 14,000 men on the rolls, and in war comes directly under the Frontier Army's First Garrison. In the hills north of the eastern pass stand fourteen Forest Watch posts kept in turn by the Ranovan-speaking foresters, hunters and copper miners of Qiaoling and Yeshan, talking to one another by radio and by hill songs; anyone from Tsimarovo trying to go round the pass has to get past them first. Militiamen on their turn help the Frontier Army hand out grain and keep the register in the Hengyuan East refugee camp, where each of some 30,000 refugee households has the prefecture's registration card. Its rolls are copied out in both Chinese and Ranovan, the only prefecture's to be so."
+
+  - id: mil_kbknte
+    state: div_st5cb2
+    parent: mil_23xdcz
+    type: militia
+    names: {zh: "府兵沿边路鹿鸣府", en: "Luming Prefecture of the Border Circuit of the Prefectural Militia"}
+    aliases: {zh: ["鹿鸣府府兵", "沿边路鹿鸣府府兵"], en: ["Luming Prefectural Militia", "Luming Prefecture Militia"]}
+    founded: "2018.09"
+    hq: div_063xbt
+    zone: [div_k1g6r6]
+    colour: "#7F6420"
+    strength: 900
+    commander:
+      title: {zh: "府总管", en: "Prefectural Militia Commander"}
+      name: {zh: "郜孟坚", en: "Gao Mengjian"}
+    offices:
+      - title: {zh: "副总管", en: "Deputy Prefectural Militia Commander"}
+        name: {zh: "邝维桢", en: "Kuang Weizhen"}
+    motto: {zh: "窑火不熄，山火不起", en: "The kiln fires never die, and no fire rises on the hills"}
+    titles:
+      - {zh: "火哨府兵（鹿鸣人对本府府兵的称呼，因其在关隘后方的山林里设火哨）", en: "The Fire-Watch Militia (as Luming calls the prefecture's militia, for its fire posts in the forests behind the passes)"}
+    honours:
+      - {zh: "御赐匾额「家国同守」（随沿边路受赐，2040）", en: "Imperial Inscribed Plaque 'Home and Realm Kept Together' (with the Border Circuit, 2040)"}
+      - {zh: "复礼三十年大庆纪念章（集体颁给，2047）", en: "Medal for the Thirtieth Jubilee of the Restoration (conferred on the unit, 2047)"}
+    equipment:
+      zh: "经坊、窑山、雀舌、南隘四区县的武库，关隘后方山林里的二十一座火哨和瞭望塔，两辆山地消防车，驮马和一支茶山向导队。"
+      en: "The armouries of Jingfang, Yaoshan, Queshe and Nan'ai, twenty-one fire posts and watchtowers in the forests behind the passes, two mountain fire engines, pack horses and a company of tea-hill guides."
+    notes:
+      zh: "鹿鸣府府兵管鹿鸣府的经坊区和窑山、雀舌、南隘三县，册上约一万一千人，多是窑工和茶农，战时直接配属边军第二镇，守关隘后方的山路。2030 年南部关隘封闭以后，府兵在关后的山林里设了一串火哨，既防山火，也防有人从林子里摸过来，这套火哨是府总管[[per_fet41x]]一手建起来的。每年春天边军护送僧侣和茶商去转轮无边法王国，山路下段的护送和宿营由本府府兵负责。经坊区的府兵衙门就设在鹿鸣官窑旁边，衙门的瓦是窑里烧的青瓦。"
+      en: "The Luming Prefectural Militia covers Jingfang District and the counties of Yaoshan, Queshe and Nan'ai, about 11,000 men on the rolls, mostly potters and tea growers; in war it comes directly under the Frontier Army's Second Garrison and holds the mountain roads behind the passes. Since the southern passes were closed in 2030 its men have kept a chain of fire posts in the forests behind them, against fires and against anyone creeping through the woods, a system built up by its commander, [[per_fet41x]]. Each spring, when the Frontier Army escorts monks and tea traders to the Kingdom of the Boundless Dharma Wheel, the prefecture's militia escorts and camps them on the lower stretch of the road. Its yamen in Jingfang stands beside the Luming Imperial Kilns, roofed with blue tiles fired there."

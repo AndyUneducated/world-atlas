@@ -1,0 +1,626 @@
+# Armed forces (M263): the United States of America (country:US), part 4 of the subunits, laid over
+# world/military/united-states-of-america.yaml (read that file first). The US is one of the seven military powers, so
+# every level-2 force of 1,000 or more has subunits. This part: the Army National Guard's three Guard corps raised by
+# the Army's 2041 force design (XIX, XIV and XXIII Corps), each over three of the Guard's divisions or its theater
+# sustainment command (the eight Guard division headquarters and the 167th Theater Sustainment Command; their founding
+# dates are the 2041 regrouping, their older lineages are in the notes); the Atlantic Fleet's Second Fleet and its air
+# and submarine type commands; Air Combat Command's Fifteenth, Sixteenth and Ninth Air Forces; Coast Guard Pacific
+# Area's Eleventh, Thirteenth and Seventeenth Districts; the Seventh Fleet's task forces 70, 76 and 74; and the 129th
+# Rescue Wing's operations and maintenance groups. Real designations, fictional people. Units and holders named in
+# the state's person cards keep their names (Carrier Strike Group 5 under Margaret Lowry, the Eleventh District under
+# Annika Sandvik). No zones: the mainland has no shapes, and none of these units holds ground of its own on the map.
+# Commanders' and deputies' cards: world/people/cards/united-states-of-america-fill-4.yaml.
+forces:
+  - id: mil_g2s2c9
+    state: "country:US"
+    parent: mil_cn9k0e
+    type: corps
+    names: {zh: "陆军国民警卫队第 19 军", en: "XIX Corps (Army National Guard)"}
+    aliases: {zh: ["第 19 军", "东部国民警卫队军"], en: ["XIX Corps", "Eastern Guard Corps"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 86000
+    commander:
+      title: {zh: "第 19 军军长", en: "Commanding General, XIX Corps"}
+      name: {zh: "格雷戈里·沃伊奇克", en: "Gregory Wojcik"}
+    offices:
+      - title: {zh: "第 19 军副军长", en: "Deputy Commanding General, XIX Corps"}
+        name: {zh: "丹妮丝·盖恩斯", en: "Denise Gaines"}
+    motto: {zh: "从山岭到海湾", en: "From the ridges to the bay"}
+    equipment:
+      zh: "第 28、第 29、第 42 三个步兵师及其在东北部和大西洋沿岸中部各州的配属旅，共九个旅战斗队，另有一个军属炮兵旅、一个战斗航空旅和一个军属保障旅；军部在宾夕法尼亚州印第安敦峡堡。"
+      en: "The 28th, 29th and 42nd Infantry Divisions with the brigades aligned to them in the north-eastern and mid-Atlantic states, nine brigade combat teams in all, with a corps artillery brigade, a combat aviation brigade and a corps sustainment brigade; corps headquarters at Fort Indiantown Gap, Pennsylvania."
+    notes:
+      zh: "第 19 军是陆军 2041 年部队设计为国民警卫队新设的三个军部之一，番号来自二战时在诺曼底登陆的老第 19 军，统辖东北部和大西洋沿岸中部各州的警卫队师旅，平时负责训练和动员认证，战时整军编入陆军。军部设在宾夕法尼亚州的印第安敦峡堡，军部参谋一半是全职警卫队员，另一半每月来一个周末。每年飓风季，军部都要在纽约到弗吉尼亚之间同时协调几个州的救灾部队，参谋们说这比任何演习都像打仗。军长[[per_8twgp1]]出身第 28 步兵师，是宾夕法尼亚煤矿区人。"
+      en: "XIX Corps is one of the three corps headquarters the Army's 2041 force design raised for the National Guard, taking its number from the old XIX Corps that landed in Normandy. It commands the Guard divisions and brigades of the north-eastern and mid-Atlantic states, training them and certifying them for mobilisation in peacetime and going whole into the Army in war. Its headquarters is at Fort Indiantown Gap in Pennsylvania, half of its staff full-time Guardsmen and the other half coming in one weekend a month. Every hurricane season the headquarters coordinates the relief troops of several states at once between New York and Virginia, which its staff say is more like war than any exercise. Its commander, [[per_8twgp1]], came up through the 28th Infantry Division and is from the Pennsylvania coal country."
+
+  - id: mil_kresrj
+    state: "country:US"
+    parent: mil_g2s2c9
+    type: division
+    names: {zh: "第 28 步兵师", en: "28th Infantry Division"}
+    aliases: {zh: ["拱心石师", "宾夕法尼亚国民警卫队第 28 步兵师"], en: ["Keystone Division", "28th ID"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 26000
+    commander:
+      title: {zh: "第 28 步兵师师长", en: "Commanding General, 28th Infantry Division"}
+      name: {zh: "布伦丹·基尔布赖德", en: "Brendan Kilbride"}
+    offices:
+      - title: {zh: "第 28 步兵师副师长（机动）", en: "Deputy Commanding General (Maneuver), 28th Infantry Division"}
+        name: {zh: "托马斯·奥卡西奥", en: "Tomás Ocasio"}
+    motto: {zh: "滚滚向前", en: "Roll on"}
+    titles:
+      - {zh: "拱心石师（师的绰号）", en: "Keystone Division (the division's nickname)"}
+    equipment:
+      zh: "第 2 步兵旅战斗队、第 56 斯特赖克旅战斗队和一个配属的装甲旅战斗队，一个师属炮兵旅和一个战斗航空旅，斯特赖克装甲车约三百辆。"
+      en: "The 2nd Infantry Brigade Combat Team, the 56th Stryker Brigade Combat Team and an aligned armored brigade combat team, a division artillery and a combat aviation brigade, with some 300 Stryker vehicles."
+    notes:
+      zh: "第 28 步兵师是美国历史最长的师级部队，渊源可追溯到 1879 年的宾夕法尼亚国民警卫师，2041 年编入新设的[[mil_g2s2c9]]。师部在哈里斯堡，红色拱心石臂章在宾夕法尼亚的小镇上随处可见，很多家庭三代人都在这个师服过役。它的第 56 斯特赖克旅是国民警卫队仅有的两个斯特赖克旅之一，冬季常在印第安敦峡堡的雪地里训练。师长[[per_z1xzpx]]是匹兹堡钢厂工人的儿子，平时在一家医院当外科护士长。"
+      en: "The 28th Infantry Division is the oldest division-sized formation in the United States, its lineage going back to the Pennsylvania Guard division of 1879; in 2041 it went into the new [[mil_g2s2c9]]. Its headquarters is in Harrisburg, and its red keystone patch is seen in every small town in Pennsylvania, where many families have served in it for three generations. Its 56th Stryker Brigade is one of the Guard's only two Stryker brigades and often trains in the winter snow at Fort Indiantown Gap. Its commander, [[per_z1xzpx]], the son of a Pittsburgh steelworker, works in civilian life as the head surgical nurse of a hospital."
+
+  - id: mil_1d67hr
+    state: "country:US"
+    parent: mil_g2s2c9
+    type: division
+    names: {zh: "第 29 步兵师", en: "29th Infantry Division"}
+    aliases: {zh: ["蓝灰师"], en: ["Blue and Gray Division", "29th ID"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 22000
+    commander:
+      title: {zh: "第 29 步兵师师长", en: "Commanding General, 29th Infantry Division"}
+      name: {zh: "劳伦·惠特菲尔德", en: "Lauren Whitfield"}
+    offices:
+      - title: {zh: "第 29 步兵师指挥军士长", en: "Command Sergeant Major, 29th Infantry Division"}
+        name: {zh: "达内尔·普鲁伊特", en: "Darnell Pruitt"}
+    motto: {zh: "二十九，出发！", en: "Twenty-nine, let's go!"}
+    titles:
+      - {zh: "蓝灰师（师的绰号）", en: "Blue and Gray Division (the division's nickname)"}
+    equipment:
+      zh: "弗吉尼亚和马里兰的第 116 步兵旅战斗队、配属的两个步兵旅战斗队、一个师属炮兵旅，以及一支负责首都地区网络防御的网络营。"
+      en: "Virginia's and Maryland's 116th Infantry Brigade Combat Team, two aligned infantry brigade combat teams, a division artillery, and a cyber battalion responsible for network defence in the capital region."
+    notes:
+      zh: "第 29 步兵师由弗吉尼亚和马里兰的警卫队组成，蓝灰两色的阴阳臂章纪念内战中南北两边的老兵，诺曼底奥马哈海滩的第一波登陆里就有它的第 116 步兵团。师部在弗吉尼亚州贝尔沃堡，离华盛顿不远，所以首都每有大型集会或总统就职，它的士兵都要上街维持秩序。师里的网络营多是联邦机构和国防承包商的程序员，被戏称为「周末黑客营」。师长[[per_9ae0p0]]是里士满人，平时在州政府当首席审计官。"
+      en: "The 29th Infantry Division is made up of the Virginia and Maryland Guard; its blue and grey yin-yang patch remembers the veterans of both sides of the Civil War, and its 116th Infantry was in the first wave on Omaha Beach in Normandy. Its headquarters is at Fort Belvoir in Virginia, close to Washington, so its soldiers turn out to keep order in the streets for every large rally and presidential inauguration in the capital. Its cyber battalion, mostly programmers from federal agencies and defence contractors, is known as the 'weekend hackers'. Its commander, [[per_9ae0p0]], is from Richmond and is chief auditor of the state government in civilian life."
+
+  - id: mil_vjqws1
+    state: "country:US"
+    parent: mil_g2s2c9
+    type: division
+    names: {zh: "第 42 步兵师", en: "42nd Infantry Division"}
+    aliases: {zh: ["彩虹师"], en: ["Rainbow Division", "42nd ID"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 24000
+    commander:
+      title: {zh: "第 42 步兵师师长", en: "Commanding General, 42nd Infantry Division"}
+      name: {zh: "凯瑟琳·萨博", en: "Catherine Szabo"}
+    offices:
+      - title: {zh: "第 42 步兵师副师长（保障）", en: "Deputy Commanding General (Support), 42nd Infantry Division"}
+        name: {zh: "夸梅·奥乌苏", en: "Kwame Owusu"}
+    motto: {zh: "永不忘记", en: "Never forget"}
+    titles:
+      - {zh: "彩虹师（师的绰号）", en: "Rainbow Division (the division's nickname)"}
+    equipment:
+      zh: "纽约的第 27 步兵旅战斗队、新英格兰的第 86 步兵旅战斗队和一个配属的步兵旅战斗队，一个战斗航空旅，以及一个负责港口和地铁救援的工兵旅。"
+      en: "New York's 27th Infantry Brigade Combat Team, New England's 86th Infantry Brigade Combat Team and an aligned infantry brigade combat team, a combat aviation brigade, and an engineer brigade trained for port and subway rescue."
+    notes:
+      zh: "第 42 步兵师是纽约国民警卫队的师，一战时由二十六个州的部队凑成，当时的参谋长说它「像彩虹一样横跨全国」，彩虹臂章由此而来。师部在纽约州特洛伊，2001 年它的士兵最早进入世贸中心废墟，师训「永不忘记」就有这一层意思。纽约的地铁每次被风暴潮淹没，都是这个师的工兵旅下去抽水救人，2040 年代以来几乎每两年一次。师长[[per_ra1r46]]是布法罗人，平时在州立大学教土木工程。"
+      en: "The 42nd Infantry Division is the New York Guard's division. It was assembled from the troops of twenty-six states in the First World War, and its rainbow patch comes from its chief of staff's remark of the time that it stretched across the country like a rainbow. Its headquarters is in Troy, New York; in 2001 its soldiers were among the first into the ruins of the World Trade Center, one meaning of its motto 'Never forget'. Every time a storm surge floods the New York subway it is this division's engineer brigade that goes down to pump it out and bring people up, almost every other year since the 2040s. Its commander, [[per_ra1r46]], is from Buffalo and teaches civil engineering at the state university in civilian life."
+
+  - id: mil_fxcyga
+    state: "country:US"
+    parent: mil_cn9k0e
+    type: corps
+    names: {zh: "陆军国民警卫队第 14 军", en: "XIV Corps (Army National Guard)"}
+    aliases: {zh: ["第 14 军", "中部国民警卫队军"], en: ["XIV Corps", "Central Guard Corps"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 82000
+    commander:
+      title: {zh: "第 14 军军长", en: "Commanding General, XIV Corps"}
+      name: {zh: "马库斯·德兰尼", en: "Marcus Delaney"}
+    offices:
+      - title: {zh: "第 14 军参谋长", en: "Chief of Staff, XIV Corps"}
+        name: {zh: "阿米拉·哈达德", en: "Amira Haddad"}
+    motto: {zh: "平原上的雷", en: "Thunder on the plains"}
+    equipment:
+      zh: "第 34、第 35、第 38 三个步兵师及其在中西部和大平原各州的配属旅，共八个旅战斗队（其中两个装甲旅），一个军属炮兵旅、一个战斗航空旅和一个渡河工兵旅。"
+      en: "The 34th, 35th and 38th Infantry Divisions with the brigades aligned to them in the Midwest and Great Plains states, eight brigade combat teams in all (two of them armored), with a corps artillery brigade, a combat aviation brigade and a river-crossing engineer brigade."
+    notes:
+      zh: "第 14 军是 2041 年为国民警卫队新设的三个军部之一，番号来自二战时在瓜达尔卡纳尔和吕宋作战的第 14 军，统辖中西部和大平原各州的警卫队，军部在堪萨斯州莱文沃思堡，与陆军指挥与参谋学院共用一片营区。它管的是全国的粮仓地带，每年春汛和龙卷风季节它的部队都要上堤坝和废墟，2028 年密西西比大洪水后它的渡河工兵旅专门练过在决口处架桥。陆军国民警卫队主任[[per_njkjmz]]组建时是它下属第 34 步兵师的师长。军长[[per_x6g43n]]是密苏里人，曾任第 35 步兵师师长。"
+      en: "XIV Corps is one of the three corps headquarters raised for the National Guard in 2041, taking its number from the XIV Corps that fought on Guadalcanal and Luzon. It commands the Guard of the Midwest and Great Plains, with headquarters at Fort Leavenworth in Kansas, sharing a post with the Army's Command and General Staff College. Its ground is the nation's breadbasket: every spring flood and tornado season its troops go out to the levees and the wreckage, and since the great Mississippi flood of 2028 its river-crossing engineer brigade has trained to bridge breaches in the levees. The Director of the Army National Guard, [[per_njkjmz]], commanded its 34th Infantry Division when the corps was raised. Its commander, [[per_x6g43n]], is a Missourian who once commanded the 35th Infantry Division."
+
+  - id: mil_zmhfgm
+    state: "country:US"
+    parent: mil_fxcyga
+    type: division
+    names: {zh: "第 34 步兵师", en: "34th Infantry Division"}
+    aliases: {zh: ["红牛师"], en: ["Red Bull Division", "34th ID"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 25000
+    commander:
+      title: {zh: "第 34 步兵师师长", en: "Commanding General, 34th Infantry Division"}
+      name: {zh: "埃里克·林德奎斯特", en: "Erik Lindqvist"}
+    offices:
+      - title: {zh: "第 34 步兵师副师长（机动）", en: "Deputy Commanding General (Maneuver), 34th Infantry Division"}
+        name: {zh: "麦·旺", en: "Mai Vang"}
+    motto: {zh: "进攻！进攻！进攻！", en: "Attack! Attack! Attack!"}
+    titles:
+      - {zh: "红牛师（师的绰号）", en: "Red Bull Division (the division's nickname)"}
+    equipment:
+      zh: "明尼苏达的第 1 装甲旅战斗队、艾奥瓦的第 2 步兵旅战斗队（下辖第 133 步兵团第 1 营）、一个配属的步兵旅战斗队、一个师属炮兵旅和一个战斗航空旅。"
+      en: "Minnesota's 1st Armored Brigade Combat Team, Iowa's 2nd Infantry Brigade Combat Team (with the 1st Battalion, 133rd Infantry), an aligned infantry brigade combat team, a division artillery and a combat aviation brigade."
+    notes:
+      zh: "第 34 步兵师由明尼苏达和艾奥瓦的警卫队组成，黑底红牛头的臂章来自一战时一次设计比赛，二战时它在北非和意大利连续作战五百多天，是美军在前线时间最长的师之一。师部在明尼苏达州罗斯芒特。陆军国民警卫队主任[[per_njkjmz]]就是在它的第 2 步兵旅战斗队第 133 步兵团第 1 营当排长起步的，后来当过旅长和师长，至今把这个营的营歌设成手机铃声。明尼苏达北部冬季零下三十度，这个师的装甲旅是陆军里少数能在冰湖上开坦克训练的部队。师长[[per_1h6bqh]]是德卢斯人，曾在[[per_x6g43n]]手下当过参谋。"
+      en: "The 34th Infantry Division is made up of the Minnesota and Iowa Guard. Its patch of a red bull's skull on black came from a design competition in the First World War, and in the Second it fought more than five hundred days on end in North Africa and Italy, among the longest any American division spent at the front. Its headquarters is at Rosemount in Minnesota. The Director of the Army National Guard, [[per_njkjmz]], began as a platoon leader in the 1st Battalion, 133rd Infantry of its 2nd Infantry Brigade Combat Team, later commanded the brigade and the division, and still has the battalion's song as his ringtone. With northern Minnesota at thirty below in winter, its armored brigade is one of the few in the Army that trains its tanks on frozen lakes. Its commander, [[per_1h6bqh]], is from Duluth and once served on the staff of [[per_x6g43n]]."
+
+  - id: mil_7kex2g
+    state: "country:US"
+    parent: mil_fxcyga
+    type: division
+    names: {zh: "第 35 步兵师", en: "35th Infantry Division"}
+    aliases: {zh: ["圣菲师"], en: ["Santa Fe Division", "35th ID"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 21000
+    commander:
+      title: {zh: "第 35 步兵师师长", en: "Commanding General, 35th Infantry Division"}
+      name: {zh: "韦斯利·哈特曼", en: "Wesley Hartman"}
+    offices:
+      - title: {zh: "第 35 步兵师参谋长", en: "Chief of Staff, 35th Infantry Division"}
+        name: {zh: "加夫列拉·蒙托亚", en: "Gabriela Montoya"}
+    motto: {zh: "圣菲", en: "Santa Fe"}
+    titles:
+      - {zh: "圣菲师（师的绰号）", en: "Santa Fe Division (the division's nickname)"}
+    equipment:
+      zh: "堪萨斯的第 69、密苏里的第 138 和内布拉斯加的第 67 步兵旅战斗队、一个师属炮兵旅、一个战斗航空旅和一个负责农业区化学事故处置的化学营。"
+      en: "Kansas's 69th, Missouri's 138th and Nebraska's 67th Infantry Brigade Combat Teams, a division artillery, a combat aviation brigade, and a chemical battalion trained for chemical accidents in the farm country."
+    notes:
+      zh: "第 35 步兵师由堪萨斯、密苏里和内布拉斯加的警卫队组成，臂章上的十字纹是圣菲小道的路标，一战时一位后来的总统曾在它的炮兵里当连长。师部在堪萨斯州莱文沃思堡，与[[mil_fxcyga]]的军部同在一个营区。它的化学营专门处置化肥厂和输氨管道的事故，2040 年代平原上几次无水氨泄漏都是它先到场。师长[[per_re909j]]家里在萨莱纳种了一百多年小麦，他自己至今每年夏天回去开联合收割机。"
+      en: "The 35th Infantry Division is made up of the Kansas, Missouri and Nebraska Guard. The cross on its patch is the marker of the Santa Fe Trail, and in the First World War a future president commanded a battery of its artillery. Its headquarters is at Fort Leavenworth in Kansas, on the same post as the headquarters of [[mil_fxcyga]]. Its chemical battalion deals with accidents at fertiliser plants and ammonia pipelines, and was first on the scene at several anhydrous ammonia leaks on the plains in the 2040s. The family of its commander, [[per_re909j]], has grown wheat at Salina for more than a hundred years, and he still goes home every summer to drive the combine."
+
+  - id: mil_h0115v
+    state: "country:US"
+    parent: mil_fxcyga
+    type: division
+    names: {zh: "第 38 步兵师", en: "38th Infantry Division"}
+    aliases: {zh: ["旋风师"], en: ["Cyclone Division", "38th ID"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 22000
+    commander:
+      title: {zh: "第 38 步兵师师长", en: "Commanding General, 38th Infantry Division"}
+      name: {zh: "杰尔姆·霍林斯", en: "Jerome Hollins"}
+    offices:
+      - title: {zh: "第 38 步兵师副师长（保障）", en: "Deputy Commanding General (Support), 38th Infantry Division"}
+        name: {zh: "内森·约德", en: "Nathan Yoder"}
+    motto: {zh: "巴丹的复仇者", en: "Avengers of Bataan"}
+    titles:
+      - {zh: "旋风师（师的绰号）", en: "Cyclone Division (the division's nickname)"}
+    equipment:
+      zh: "印第安纳的第 76 步兵旅战斗队、密歇根和俄亥俄的配属旅各一个、一个师属炮兵旅和一个战斗航空旅，以及一个由汽车厂技师组成的维修营。"
+      en: "Indiana's 76th Infantry Brigade Combat Team, an aligned brigade each from Michigan and Ohio, a division artillery and a combat aviation brigade, and a maintenance battalion manned largely by car-plant technicians."
+    notes:
+      zh: "第 38 步兵师由印第安纳、密歇根和俄亥俄的警卫队组成，名字来自一战时它在谢尔比营遇到的一场龙卷风，二战时它在吕宋的巴丹半岛作战，「巴丹的复仇者」由此而来。师部在印第安纳波利斯。师里的维修营多是底特律和托莱多汽车厂的技师，据说能在野地里把一辆坏掉的装甲车拆开再装好，比军工厂还快。师长[[per_bh5zh2]]是加里人，父亲在钢厂干了一辈子，他自己平时是印第安纳州警的副局长。"
+      en: "The 38th Infantry Division is made up of the Indiana, Michigan and Ohio Guard. It takes its name from a tornado that struck it at Camp Shelby in the First World War, and in the Second it fought on the Bataan peninsula on Luzon, which gave it its motto 'Avengers of Bataan'. Its headquarters is in Indianapolis. Its maintenance battalion is mostly technicians from the car plants of Detroit and Toledo, said to be able to strip and rebuild a broken armoured vehicle in a field faster than an arsenal. Its commander, [[per_bh5zh2]], is from Gary, where his father spent his life in the steel mill, and is deputy superintendent of the Indiana State Police in civilian life."
+
+  - id: mil_znc3mc
+    state: "country:US"
+    parent: mil_cn9k0e
+    type: corps
+    names: {zh: "陆军国民警卫队第 23 军", en: "XXIII Corps (Army National Guard)"}
+    aliases: {zh: ["第 23 军", "南方与西部国民警卫队军"], en: ["XXIII Corps", "Southern and Western Guard Corps"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 84000
+    commander:
+      title: {zh: "第 23 军军长", en: "Commanding General, XXIII Corps"}
+      name: {zh: "罗莎·比利亚雷亚尔", en: "Rosa Villarreal"}
+    offices:
+      - title: {zh: "第 23 军指挥军士长", en: "Command Sergeant Major, XXIII Corps"}
+        name: {zh: "克林特·托利弗", en: "Clint Tolliver"}
+    motto: {zh: "从海湾到沙漠", en: "From the Gulf to the desert"}
+    equipment:
+      zh: "第 36 和第 40 步兵师、第 167 战区保障司令部，以及南方和西部各州的配属旅，共十个旅战斗队（其中第 158 装甲旅等三个装甲旅），一个战斗航空旅和大量运输、工兵、医疗部队。"
+      en: "The 36th and 40th Infantry Divisions and the 167th Theater Sustainment Command with the brigades aligned to them in the southern and western states, ten brigade combat teams in all (three of them armored, the 158th Armored Brigade among them), a combat aviation brigade and many transport, engineer and medical units."
+    notes:
+      zh: "第 23 军是 2041 年为国民警卫队新设的三个军部中地盘最大的一个，从墨西哥湾沿岸一直管到西部沙漠和太平洋岛屿，番号来自二战时在欧洲作战的第 23 军。军部在得克萨斯州奥斯汀的马布里营。它的部队一年到头不是在抗飓风就是在扑山火，还要轮流到南部边境执勤，国民警卫局局长[[per_7knex5]]对边境任务的保留意见在这个军里最有共鸣。军长[[per_d02wh6]]是拉雷多人，第一位统率一个军的拉丁裔女性。"
+      en: "XXIII Corps has the widest ground of the three corps headquarters raised for the National Guard in 2041, from the Gulf Coast to the western deserts and the Pacific islands, and takes its number from the XXIII Corps that fought in Europe in the Second World War. Its headquarters is at Camp Mabry in Austin, Texas. Its troops spend the year fighting hurricanes or wildfires and take turns on duty at the southern border, and the doubts the Chief of the National Guard Bureau, [[per_7knex5]], has about border missions find most echo here. Its commander, [[per_d02wh6]], from Laredo, is the first Latina to command a corps."
+
+  - id: mil_s2smh9
+    state: "country:US"
+    parent: mil_znc3mc
+    type: division
+    names: {zh: "第 36 步兵师", en: "36th Infantry Division"}
+    aliases: {zh: ["箭头师", "得克萨斯师"], en: ["Arrowhead Division", "Texas Division", "36th ID"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 27000
+    commander:
+      title: {zh: "第 36 步兵师师长", en: "Commanding General, 36th Infantry Division"}
+      name: {zh: "亨利·陈", en: "Henry Tran"}
+    offices:
+      - title: {zh: "第 36 步兵师副师长（机动）", en: "Deputy Commanding General (Maneuver), 36th Infantry Division"}
+        name: {zh: "谢尔比·普雷让", en: "Shelby Prejean"}
+    motto: {zh: "箭头所指", en: "Where the arrowhead points"}
+    titles:
+      - {zh: "箭头师（师的绰号）", en: "Arrowhead Division (the division's nickname)"}
+    equipment:
+      zh: "得克萨斯的第 56 和第 72 步兵旅战斗队、路易斯安那的第 256 步兵旅战斗队、密西西比的第 158 装甲旅（配属）、一个师属炮兵旅和一个战斗航空旅，「黑鹰」直升机约九十架。"
+      en: "Texas's 56th and 72nd Infantry Brigade Combat Teams, Louisiana's 256th Infantry Brigade Combat Team, Mississippi's 158th Armored Brigade (aligned), a division artillery and a combat aviation brigade, with some ninety Black Hawk helicopters."
+    notes:
+      zh: "第 36 步兵师是得克萨斯国民警卫队的师，臂章是一个箭头里套着一个 T 字，箭头代表俄克拉何马、T 代表得克萨斯；二战时它在意大利萨勒诺登陆，是第一支踏上欧洲大陆的美国师。师部在奥斯汀的马布里营。国民警卫局局长[[per_7knex5]]当过旅长的密西西比第 158 装甲旅也配属在这个师。墨西哥湾沿岸每来一次大飓风，它的直升机就从休斯敦飞到新奥尔良一路吊人，2029 年那次一周救出四千多人。师长[[per_ds9ya5]]是休斯敦的越南裔，父亲是捕虾船船长。"
+      en: "The 36th Infantry Division is the Texas Guard's division. Its patch is a T inside an arrowhead, the arrowhead for Oklahoma and the T for Texas; in the Second World War it landed at Salerno in Italy, the first American division to set foot on the European mainland. Its headquarters is at Camp Mabry in Austin. Mississippi's 158th Armored Brigade, once commanded by the Chief of the National Guard Bureau, [[per_7knex5]], is aligned with it. Whenever a great hurricane comes ashore on the Gulf Coast, its helicopters winch people out all the way from Houston to New Orleans; in 2029 they lifted more than four thousand in a week. Its commander, [[per_ds9ya5]], is a Vietnamese American from Houston whose father skippered a shrimp boat."
+
+  - id: mil_kjazxn
+    state: "country:US"
+    parent: mil_znc3mc
+    type: division
+    names: {zh: "第 40 步兵师", en: "40th Infantry Division"}
+    aliases: {zh: ["日光师"], en: ["Sunburst Division", "40th ID"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 21000
+    commander:
+      title: {zh: "第 40 步兵师师长", en: "Commanding General, 40th Infantry Division"}
+      name: {zh: "洛伦佐·比盖", en: "Lorenzo Begay"}
+    offices:
+      - title: {zh: "第 40 步兵师指挥军士长", en: "Command Sergeant Major, 40th Infantry Division"}
+        name: {zh: "卡拉尼·阿卡纳", en: "Kalani Akana"}
+    motto: {zh: "日出之处", en: "Where the sun rises"}
+    titles:
+      - {zh: "日光师（师的绰号）", en: "Sunburst Division (the division's nickname)"}
+    equipment:
+      zh: "亚利桑那、新墨西哥、俄勒冈和华盛顿各州的配属旅、夏威夷的第 29 步兵旅战斗队、一个师属炮兵旅，以及一个为沙漠和山地扑火改装的直升机营。"
+      en: "Aligned brigades from Arizona, New Mexico, Oregon and Washington, Hawaii's 29th Infantry Brigade Combat Team, a division artillery, and a helicopter battalion converted for fighting fires in desert and mountain country."
+    notes:
+      zh: "第 40 步兵师的臂章是一轮金色的太阳，它统辖西部各州和夏威夷的警卫队，师部在亚利桑那州凤凰城附近的帕帕戈营区，部队分散在从沙漠到雨林的五个州。它常年扑救西部山火，直升机营的飞行员有一半平时在林业局当灭火飞行员。夏威夷的第 29 步兵旅每次来本土集训都要先过一道海运关，师里人说这是全军最远的一次周末训练。师长[[per_zg4a3w]]是纳瓦霍人，在保留地长大，会说纳瓦霍语。"
+      en: "The 40th Infantry Division wears a golden sun on its patch and commands the Guard of the western states and Hawaii, with headquarters at the Papago Park military reservation near Phoenix, Arizona, and troops spread over five states from desert to rain forest. It fights the western wildfires year after year, and half the pilots of its helicopter battalion are firefighting pilots for the Forest Service in civilian life. Hawaii's 29th Infantry Brigade has to cross the sea before every training period on the mainland, which the division calls the longest weekend drill in the Army. Its commander, [[per_zg4a3w]], is Navajo, grew up on the reservation and speaks Navajo."
+
+  - id: mil_4denxm
+    state: "country:US"
+    parent: mil_znc3mc
+    type: command
+    names: {zh: "第 167 战区保障司令部", en: "167th Theater Sustainment Command"}
+    aliases: {zh: ["第 167 战区保障司令部（亚拉巴马）"], en: ["167th TSC", "Alabama's 167th"]}
+    founded: "2041.10"
+    hq: "country:US"
+    strength: 18000
+    commander:
+      title: {zh: "第 167 战区保障司令部司令", en: "Commanding General, 167th Theater Sustainment Command"}
+      name: {zh: "洛蕾塔·皮肯斯", en: "Loretta Pickens"}
+    offices:
+      - title: {zh: "第 167 战区保障司令部副司令", en: "Deputy Commanding General, 167th Theater Sustainment Command"}
+        name: {zh: "斯科特·哈伦", en: "Scott Harlan"}
+    motto: {zh: "补给不断", en: "The supply never stops"}
+    equipment:
+      zh: "南方和西部各州警卫队的三个保障旅、两个运输营、一个油料营、一个医疗旅和一个港口作业营，约一千八百辆卡车和油罐车。"
+      en: "Three sustainment brigades of the southern and western Guard, two transportation battalions, a petroleum battalion, a medical brigade and a port operations battalion, with some 1,800 trucks and fuel tankers."
+    notes:
+      zh: "第 167 战区保障司令部是亚拉巴马国民警卫队的部队，司令部在亨茨维尔附近的红石兵工厂，统辖[[mil_znc3mc]]的后勤、运输和医疗部队。它是陆军国民警卫队唯一的战区级保障司令部，战时负责整个战区的油料、弹药和补给，平时在飓风和洪水之后往灾区运水、发电机和帐篷。2029 年墨西哥湾大飓风后它在一个月里开了九千多车次，从此南方各州的州长遇到灾难第一个电话常打给它。司令[[per_pssw4p]]是伯明翰人，平时是一家物流公司的运营副总裁。"
+      en: "The 167th Theater Sustainment Command belongs to the Alabama Guard, with headquarters at Redstone Arsenal near Huntsville, and commands the logistics, transport and medical troops of [[mil_znc3mc]]. It is the Army National Guard's only theatre-level sustainment command: in war it runs the fuel, ammunition and supply of a whole theatre, and in peace it carries water, generators and tents into disaster areas after hurricanes and floods. After the great Gulf hurricane of 2029 it ran more than nine thousand truck journeys in a month, and since then the governors of the southern states often make their first call in a disaster to it. Its commander, [[per_pssw4p]], is from Birmingham and is vice president of operations at a logistics company in civilian life."
+
+  - id: mil_mwvjhd
+    state: "country:US"
+    parent: mil_rvzf3c
+    type: fleet
+    names: {zh: "美国第 2 舰队", en: "United States Second Fleet"}
+    aliases: {zh: ["第 2 舰队"], en: ["Second Fleet", "US 2nd Fleet"]}
+    founded: "1950.02"
+    hq: "country:US"
+    strength: 48000
+    commander:
+      title: {zh: "第 2 舰队司令", en: "Commander, US Second Fleet"}
+      name: {zh: "吉迪恩·马什", en: "Gideon Marsh"}
+    offices:
+      - title: {zh: "第 2 舰队副司令", en: "Deputy Commander, US Second Fleet"}
+        name: {zh: "普丽娅·森蒂尔", en: "Priya Senthil"}
+    motto: {zh: "北大西洋的守门人", en: "Gatekeeper of the North Atlantic"}
+    equipment:
+      zh: "四个航母打击群、两个两栖戒备群、第 2 驱逐舰中队等五个驱逐舰中队，约七十艘舰艇，旗舰是一艘两栖指挥舰，另有一个设在诺福克的海上作战中心。"
+      en: "Four carrier strike groups, two amphibious ready groups and five destroyer squadrons including Destroyer Squadron 2, some seventy ships in all, with an amphibious command ship as flagship and a maritime operations centre at Norfolk."
+    notes:
+      zh: "第 2 舰队负责北大西洋和北极方向，司令部在弗吉尼亚州诺福克，2011 年撤销、2018 年为应对北大西洋的潜艇威胁重建。大西洋舰队司令[[per_b7xsea]]和海军作战部副部长[[per_0yttgy]]先后当过它的司令。它的驱逐舰每年冬天都要去格陵兰—冰岛—英国缺口巡逻，舰员说那里的浪能把早餐从桌上掀到天花板。舰队司令[[per_1335zb]]是缅因州巴斯船厂焊工的儿子，舰队里有一半驱逐舰是他父亲那个船厂造的。"
+      en: "The Second Fleet is responsible for the North Atlantic and the approaches to the Arctic, with headquarters at Norfolk, Virginia; it was disestablished in 2011 and re-established in 2018 against the submarine threat in the North Atlantic. The Commander of the Atlantic Fleet, [[per_b7xsea]], and the Vice Chief of Naval Operations, [[per_0yttgy]], both once commanded it. Every winter its destroyers patrol the Greenland–Iceland–UK gap, where, their crews say, the seas can throw breakfast from the table to the deckhead. Its commander, [[per_1335zb]], is the son of a welder at the Bath shipyard in Maine, which built half the destroyers in the fleet."
+
+  - id: mil_tey1bj
+    state: "country:US"
+    parent: mil_rvzf3c
+    type: command
+    names: {zh: "美国大西洋舰队海军航空兵部队", en: "Naval Air Force, US Atlantic Fleet"}
+    aliases: {zh: ["大西洋舰队海军航空兵"], en: ["Naval Air Force Atlantic", "AIRLANT"]}
+    founded: "1943.01"
+    hq: "country:US"
+    strength: 32000
+    commander:
+      title: {zh: "大西洋舰队海军航空兵司令", en: "Commander, Naval Air Force Atlantic"}
+      name: {zh: "迭戈·卡斯特利亚诺斯", en: "Diego Castellanos"}
+    offices:
+      - title: {zh: "大西洋舰队海军航空兵参谋长", en: "Chief of Staff, Naval Air Force Atlantic"}
+        name: {zh: "霍莉·勃兰特", en: "Holly Brandt"}
+    motto: {zh: "甲板就是跑道", en: "The deck is the runway"}
+    equipment:
+      zh: "东海岸的五艘核动力航空母舰，五个舰载机联队，海上巡逻、直升机和无人机中队，约六百架飞机，以及诺福克、杰克逊维尔和帕图森特河的航空站和维修基地。"
+      en: "The five nuclear carriers of the East Coast, five carrier air wings, maritime patrol, helicopter and drone squadrons, some 600 aircraft in all, and the air stations and maintenance depots at Norfolk, Jacksonville and Patuxent River."
+    notes:
+      zh: "大西洋舰队海军航空兵是东海岸全部航母和海军飞机的「类型司令部」，负责训练、维修和人员，作战时把航母和联队交给各舰队，司令部在诺福克海军航空站。海军作战部副部长[[per_0yttgy]]曾任它的司令。它最大的难题是航母维修：一艘航母大修要三四年，五艘里常常只有两艘能出海，司令部里有一面墙专门挂着每艘航母的船坞日程。司令[[per_ymges9]]是迈阿密的古巴裔，飞过 F/A-18 和 F-35C。"
+      en: "Naval Air Force Atlantic is the 'type command' for every carrier and naval aircraft on the East Coast, responsible for their training, maintenance and manning; it hands carriers and air wings to the fleets for operations, and its headquarters is at Naval Air Station Norfolk. The Vice Chief of Naval Operations, [[per_0yttgy]], once commanded it. Its hardest problem is carrier maintenance: an overhaul takes three or four years, often leaving only two of the five carriers able to go to sea, and one wall of its headquarters is given over to each carrier's dry-dock schedule. Its commander, [[per_ymges9]], is a Cuban American from Miami who has flown the F/A-18 and the F-35C."
+
+  - id: mil_4j1d02
+    state: "country:US"
+    parent: mil_rvzf3c
+    type: command
+    names: {zh: "美国大西洋舰队潜艇部队", en: "Submarine Force, US Atlantic Fleet"}
+    aliases: {zh: ["大西洋舰队潜艇部队"], en: ["Submarine Force Atlantic", "SUBLANT"]}
+    founded: "1941.03"
+    hq: "country:US"
+    strength: 18000
+    commander:
+      title: {zh: "大西洋舰队潜艇部队司令", en: "Commander, Submarine Force Atlantic"}
+      name: {zh: "西奥多·奥卡福", en: "Theodore Okafor"}
+    offices:
+      - title: {zh: "大西洋舰队潜艇部队副司令", en: "Deputy Commander, Submarine Force Atlantic"}
+        name: {zh: "雷切尔·费尔德曼", en: "Rachel Feldman"}
+    motto: {zh: "静默而深远", en: "Silent and deep"}
+    equipment:
+      zh: "东海岸的约二十五艘攻击核潜艇、全部「哥伦比亚」级弹道导弹潜艇的大西洋一半、第 2 和第 10 潜艇大队，以及格罗顿、诺福克和金斯湾的潜艇基地。"
+      en: "Some twenty-five attack submarines of the East Coast, the Atlantic half of the Columbia-class ballistic-missile submarines, Submarine Groups 2 and 10, and the submarine bases at Groton, Norfolk and Kings Bay."
+    notes:
+      zh: "大西洋舰队潜艇部队管辖东海岸的全部潜艇，司令部在诺福克，司令同时兼任北约的大西洋潜艇部队司令。大西洋舰队副司令[[per_thzb8q]]当过它的参谋长和司令，2049 年才把这个职位交出去。它的弹道导弹潜艇每次出巡七十天以上，艇员只能每周收到一封四十个词以内的家信，司令部至今保留着这个传统。司令[[per_7gxxvk]]是休斯敦尼日利亚移民的儿子，在攻击潜艇上干了二十多年。"
+      en: "Submarine Force Atlantic commands every submarine on the East Coast, with headquarters at Norfolk; its commander is also NATO's commander of submarines in the Atlantic. The Deputy Commander of the Atlantic Fleet, [[per_thzb8q]], served as its chief of staff and then its commander, giving the post up only in 2049. Its ballistic-missile submarines go out on patrols of seventy days and more, during which each sailor may receive one family message a week of no more than forty words, a custom the headquarters still keeps. Its commander, [[per_7gxxvk]], the son of Nigerian immigrants in Houston, spent more than twenty years in attack submarines."
+
+  - id: mil_aymyq7
+    state: "country:US"
+    parent: mil_h4db0a
+    type: air_command
+    names: {zh: "美国空军第 15 航空队", en: "Fifteenth Air Force"}
+    aliases: {zh: ["第 15 航空队"], en: ["15th Air Force", "15 AF"]}
+    founded: "2020.08"
+    hq: "country:US"
+    strength: 64000
+    commander:
+      title: {zh: "第 15 航空队司令", en: "Commander, Fifteenth Air Force"}
+      name: {zh: "科迪·阿什沃思", en: "Cody Ashworth"}
+    offices:
+      - title: {zh: "第 15 航空队副司令", en: "Vice Commander, Fifteenth Air Force"}
+        name: {zh: "内奥米·佐藤", en: "Naomi Sato"}
+    motto: {zh: "无人的僚机，有人的决心", en: "Unmanned wingmen, manned resolve"}
+    equipment:
+      zh: "本土的十二个战斗机和攻击机联队，约九百架 F-35A、F-15EX 和 F-16，以及全部「协同作战飞机」无人僚机中队，另有一个营救联队和一个指挥控制联队。"
+      en: "Twelve fighter and attack wings in the continental United States with some 900 F-35As, F-15EXs and F-16s, every Collaborative Combat Aircraft squadron, a rescue wing and a command and control wing."
+    notes:
+      zh: "第 15 航空队是空中作战司令部最大的编号航空队，二战时从意大利起飞轰炸德国的炼油厂，2020 年在南卡罗来纳州肖空军基地重建，管辖本土几乎全部战斗机联队。2043 年起空军第一批无人僚机中队就在这里组建，时任司令、现任空中作战司令部副司令[[per_rargwr]]在跑道边给第一架无人机贴上了联队的尾标。如今每个有人战斗机中队都配一个无人机中队，维修兵里程序员比机械师还多。司令[[per_htz4hq]]是蒙大拿牧场主的儿子，F-35 飞行员出身。"
+      en: "Fifteenth Air Force is Air Combat Command's largest numbered air force. In the Second World War it flew from Italy to bomb German refineries; re-established at Shaw Air Force Base in South Carolina in 2020, it commands almost every fighter wing in the continental United States. The Air Force's first unmanned wingman squadrons were formed here from 2043, when its commander, now Deputy Commander of Air Combat Command, [[per_rargwr]], stuck the wing's tail flash on the first drone at the edge of the runway. Today each crewed fighter squadron is paired with a drone squadron, and its maintainers include more programmers than mechanics. Its commander, [[per_htz4hq]], the son of a Montana rancher, began as an F-35 pilot."
+
+  - id: mil_apbx2f
+    state: "country:US"
+    parent: mil_h4db0a
+    type: air_command
+    names: {zh: "美国空军第 16 航空队（空军网络部队）", en: "Sixteenth Air Force (Air Forces Cyber)"}
+    aliases: {zh: ["第 16 航空队", "空军网络部队"], en: ["16th Air Force", "Air Forces Cyber", "16 AF"]}
+    founded: "2019.10"
+    hq: "country:US"
+    strength: 42000
+    commander:
+      title: {zh: "第 16 航空队司令", en: "Commander, Sixteenth Air Force"}
+      name: {zh: "马里索尔·杜阿尔特", en: "Marisol Duarte"}
+    offices:
+      - title: {zh: "第 16 航空队指挥总军士长", en: "Command Chief, Sixteenth Air Force"}
+        name: {zh: "特拉维斯·彭宁顿", en: "Travis Pennington"}
+    motto: {zh: "在线上，先人一步", en: "On the wire, one step ahead"}
+    equipment:
+      zh: "网络空间作战、情报监视侦察、电子战和气象联队共九个，包括第 262 网络空间作战中队，几颗专用侦察卫星的地面站，以及全空军的数据中心和网络防御中心。"
+      en: "Nine cyberspace, intelligence, surveillance and reconnaissance, electronic warfare and weather wings, including the 262nd Cyberspace Operations Squadron, the ground stations of several dedicated reconnaissance satellites, and the Air Force's data and network defence centres."
+    notes:
+      zh: "第 16 航空队是空军的信息战部队，2019 年由第 24 和第 25 航空队合并而成，司令部在得克萨斯州圣安东尼奥的拉克兰空军基地。它负责空军的网络攻防、情报、电子战和天气，平时最忙的是挡住每天上百万次针对空军网络的扫描。它的士兵大多坐在没有窗的机房里，臂章上却画着一只展翅的鹰，内部笑称「从不起飞的航空队」。司令[[per_msbwy3]]是纽约华盛顿高地的多米尼加裔，空军里第一位网络出身的三星将军。"
+      en: "Sixteenth Air Force is the Air Force's information warfare force, formed in 2019 by merging the Twenty-fourth and Twenty-fifth Air Forces, with headquarters at Lackland Air Force Base in San Antonio, Texas. It runs the Air Force's cyber attack and defence, intelligence, electronic warfare and weather; its busiest everyday work is fending off the million or more scans aimed at Air Force networks each day. Most of its airmen sit in windowless server rooms, yet its patch shows an eagle with spread wings, and inside it calls itself 'the air force that never takes off'. Its commander, [[per_msbwy3]], a Dominican American from Washington Heights in New York, is the first three-star general in the Air Force to come from cyber."
+
+  - id: mil_2fdq8b
+    state: "country:US"
+    parent: mil_h4db0a
+    type: air_command
+    names: {zh: "美国空军第 9 航空队（空军中央司令部）", en: "Ninth Air Force (Air Forces Central)"}
+    aliases: {zh: ["第 9 航空队", "空军中央司令部"], en: ["9th Air Force", "AFCENT"]}
+    founded: "1992.06"
+    hq: "country:US"
+    strength: 18000
+    commander:
+      title: {zh: "第 9 航空队司令", en: "Commander, Ninth Air Force"}
+      name: {zh: "伊姆兰·库雷希", en: "Imran Qureshi"}
+    offices:
+      - title: {zh: "第 9 航空队副司令", en: "Deputy Commander, Ninth Air Force"}
+        name: {zh: "乔琳·卡拉韦", en: "Jolene Carraway"}
+    motto: {zh: "越过沙漠", en: "Across the desert"}
+    equipment:
+      zh: "中东各基地轮驻的战斗机、加油机、预警机和无人机中队，约二百架飞机，卡塔尔乌代德空军基地的联合空中作战中心，以及南卡罗来纳州肖空军基地的后方司令部。"
+      en: "Fighter, tanker, early-warning and drone squadrons rotating through bases in the Middle East, some 200 aircraft, the Combined Air Operations Center at Al Udeid in Qatar, and the rear headquarters at Shaw Air Force Base, South Carolina."
+    notes:
+      zh: "第 9 航空队兼任中央司令部的空军部队，负责中东和中亚的空中作战，前方指挥所在卡塔尔的乌代德空军基地，后方司令部在南卡罗来纳州肖空军基地。空中作战司令部司令[[per_qds7xc]]和副司令[[per_rargwr]]都当过它的司令。它的飞行员夏天要在四十八度的停机坪上做飞行前检查，司令部规定每架飞机旁边必须放一桶冰水。司令[[per_kgn563]]是芝加哥的巴基斯坦裔，会说乌尔都语和阿拉伯语，常和海湾各国的空军司令直接通话。"
+      en: "Ninth Air Force is also Central Command's air component, running the air war in the Middle East and Central Asia, with a forward command post at Al Udeid Air Base in Qatar and its rear headquarters at Shaw Air Force Base in South Carolina. The Commander of Air Combat Command, [[per_qds7xc]], and his deputy, [[per_rargwr]], both once commanded it. In summer its pilots do their pre-flight checks on aprons at forty-eight degrees, and the headquarters requires a bucket of iced water beside every aircraft. Its commander, [[per_kgn563]], a Pakistani American from Chicago, speaks Urdu and Arabic and often talks directly with the air chiefs of the Gulf states."
+
+  - id: mil_hhfv1r
+    state: "country:US"
+    parent: mil_w8g5qt
+    type: coast_guard
+    names: {zh: "美国海岸警卫队第 11 海岸警卫区", en: "Eleventh Coast Guard District"}
+    aliases: {zh: ["第 11 海岸警卫区"], en: ["Eleventh District", "D11"]}
+    founded: "1972.12"
+    hq: "div_9tazhz"
+    strength: 5600
+    commander:
+      title: {zh: "第 11 海岸警卫区司令", en: "Commander, Eleventh Coast Guard District"}
+      name: {zh: "安妮卡·桑德维克", en: "Annika Sandvik"}
+    offices:
+      - title: {zh: "第 11 海岸警卫区参谋长", en: "Chief of Staff, Eleventh Coast Guard District"}
+        name: {zh: "维克托·萨尔加多", en: "Victor Salgado"}
+    motto: {zh: "守住湾口", en: "Hold the Bay mouth"}
+    equipment:
+      zh: "湾区海区和[[div_3mdaee]]海区，八艘快速反应艇、二十多个小艇站，[[poi_ymaqdb]]的航空站派出的直升机，以及一个海上执法分队。"
+      en: "Sector Bay Area and Sector [[div_3mdaee]], eight Fast Response cutters, more than twenty small-boat stations, helicopters from the air station at [[poi_ymaqdb]], and a maritime law enforcement detachment."
+    notes:
+      zh: "第 11 海岸警卫区负责[[div_x2z14w]]整条海岸线和离岸几百海里的海域，司令部与[[mil_w8g5qt]]同在[[div_9tazhz]]，下设湾区和[[div_3mdaee]]两个海区。它最常做的是截查走私船、搜救翻船的渔民和游艇，以及护送去努西拉的油轮出湾。太平洋区司令[[per_j4ntmc]]当过它的参谋长和司令。[[div_943qb5]]的富豪们常为游艇停泊和私人码头跟它打官司，警卫区的法务处因此是全海岸警卫队最忙的。司令[[per_3zm1jk]]是阿拉斯加渔民的女儿。"
+      en: "The Eleventh Coast Guard District covers the whole coast of [[div_x2z14w]] and the sea out to several hundred miles offshore. Its headquarters is in [[div_9tazhz]] with that of [[mil_w8g5qt]], and under it are two sectors, the Bay Area and [[div_3mdaee]]. Its daily work is stopping smugglers, searching for capsized fishermen and yachtsmen, and escorting tankers for Nusira out of the Bay. The Commander of Pacific Area, [[per_j4ntmc]], once served as its chief of staff and its commander. The billionaires of [[div_943qb5]] so often take it to court over yacht moorings and private piers that its legal office is the busiest in the Coast Guard. Its commander, [[per_3zm1jk]], is the daughter of an Alaskan fisherman."
+
+  - id: mil_22bvsv
+    state: "country:US"
+    parent: mil_w8g5qt
+    type: coast_guard
+    names: {zh: "美国海岸警卫队第 13 海岸警卫区", en: "Thirteenth Coast Guard District"}
+    aliases: {zh: ["第 13 海岸警卫区"], en: ["Thirteenth District", "D13"]}
+    founded: "1972.12"
+    hq: "country:US"
+    strength: 3300
+    commander:
+      title: {zh: "第 13 海岸警卫区司令", en: "Commander, Thirteenth Coast Guard District"}
+      name: {zh: "欧文·加拉格尔", en: "Owen Gallagher"}
+    offices:
+      - title: {zh: "第 13 海岸警卫区参谋长", en: "Chief of Staff, Thirteenth Coast Guard District"}
+        name: {zh: "耶塞尼娅·鲁伊斯", en: "Yesenia Ruiz"}
+    motto: {zh: "闯过沙洲", en: "Across the bar"}
+    equipment:
+      zh: "普吉特海湾、哥伦比亚河、北俄勒冈和北湾四个海区，哥伦比亚河口的救生艇学校，两艘中型巡逻舰、十艘快速反应艇和三个航空站。"
+      en: "The four sectors of Puget Sound, the Columbia River, North Oregon and North Bend, the motor lifeboat school at the mouth of the Columbia, two medium-endurance cutters, ten Fast Response cutters and three air stations."
+    notes:
+      zh: "第 13 海岸警卫区管辖华盛顿、俄勒冈、爱达荷和蒙大拿，司令部在西雅图。它的辖区里有被称为「太平洋墓地」的哥伦比亚河沙洲，全国的救生艇艇员都要来这里的学校学习在八米巨浪里驾驶自扶正救生艇。海岸警卫队副司令[[per_tb0bz5]]当过它的参谋长和司令，她父亲就是那条沙洲上的引航员。司令[[per_ft7bgh]]是华盛顿州安吉利斯港人，救生艇艇长出身。"
+      en: "The Thirteenth Coast Guard District covers Washington, Oregon, Idaho and Montana, with headquarters in Seattle. Its waters include the Columbia River bar, known as the 'graveyard of the Pacific', and every motor lifeboat coxswain in the country comes to its school there to learn to handle a self-righting lifeboat in eight-metre breakers. The Vice Commandant of the Coast Guard, [[per_tb0bz5]], once served as its chief of staff and its commander; her father was a pilot on that bar. Its commander, [[per_ft7bgh]], is from Port Angeles in Washington and began as a lifeboat coxswain."
+
+  - id: mil_esx9x5
+    state: "country:US"
+    parent: mil_w8g5qt
+    type: coast_guard
+    names: {zh: "美国海岸警卫队第 17 海岸警卫区", en: "Seventeenth Coast Guard District"}
+    aliases: {zh: ["第 17 海岸警卫区"], en: ["Seventeenth District", "D17"]}
+    founded: "1972.12"
+    hq: "country:US"
+    strength: 3700
+    commander:
+      title: {zh: "第 17 海岸警卫区司令", en: "Commander, Seventeenth Coast Guard District"}
+      name: {zh: "露丝·纳努克", en: "Ruth Nanouk"}
+    offices:
+      - title: {zh: "第 17 海岸警卫区参谋长", en: "Chief of Staff, Seventeenth Coast Guard District"}
+        name: {zh: "彼得·科兹洛夫", en: "Peter Kozlov"}
+    motto: {zh: "冰与鱼之间", en: "Between the ice and the fish"}
+    equipment:
+      zh: "两艘重型破冰船和一艘「北极安全」级巡逻舰、四艘中型巡逻舰、八艘快速反应艇，科迪亚克航空站的直升机和 HC-130 巡逻机，以及朱诺、安克雷奇和科迪亚克的基地。"
+      en: "Two heavy icebreakers and a Polar Security cutter, four medium-endurance cutters, eight Fast Response cutters, the helicopters and HC-130 patrol aircraft of Air Station Kodiak, and the bases at Juneau, Anchorage and Kodiak."
+    notes:
+      zh: "第 17 海岸警卫区管辖阿拉斯加，海岸线比美国本土其余各州加起来还长，司令部在朱诺。北冰洋的海冰退缩以后，白令海峡的船只一年比一年多，它的破冰船夏天在楚科奇海护航货轮，冬天在白令海检查拖网渔船。第 11 海岸警卫区司令[[per_3zm1jk]]就是在它的渔业执法处起步的。科迪亚克航空站的直升机常要飞三四百公里去救人，中途在无人的岛上加油。司令[[per_65x2wf]]是贝塞尔的尤皮克人，第一位领导这个警卫区的阿拉斯加原住民。"
+      en: "The Seventeenth Coast Guard District covers Alaska, whose coastline is longer than that of all the other states together, with headquarters in Juneau. Since the Arctic sea ice retreated, shipping through the Bering Strait has grown every year: its icebreakers escort freighters through the Chukchi Sea in summer, and in winter it boards trawlers in the Bering Sea. The Commander of the Eleventh Coast Guard District, [[per_3zm1jk]], began in its fisheries enforcement office. The helicopters of Air Station Kodiak often fly three or four hundred kilometres to a rescue, refuelling on uninhabited islands on the way. Its commander, [[per_65x2wf]], a Yup'ik from Bethel, is the first Alaska Native to lead it."
+
+  - id: mil_cypjwh
+    state: "country:US"
+    parent: mil_5kmbgf
+    type: flotilla
+    names: {zh: "第 5 航母打击群（第 70 特混舰队）", en: "Carrier Strike Group 5 (Task Force 70)"}
+    aliases: {zh: ["第 5 航母打击群", "第 70 特混舰队"], en: ["Carrier Strike Group 5", "CSG 5", "Task Force 70"]}
+    founded: "2004.10"
+    hq: "country:US"
+    strength: 11500
+    commander:
+      title: {zh: "第 5 航母打击群指挥官", en: "Commander, Carrier Strike Group 5"}
+      name: {zh: "玛格丽特·劳里", en: "Margaret Lowry"}
+    offices:
+      - title: {zh: "第 5 航母打击群参谋长", en: "Chief of Staff, Carrier Strike Group 5"}
+        name: {zh: "凯莱布·斯特兰德", en: "Caleb Strand"}
+    motto: {zh: "前沿，常备", en: "Forward and always ready"}
+    equipment:
+      zh: "核动力航空母舰「乔治·华盛顿」号，第 5 舰载机联队（约七十架飞机），第 15 驱逐舰中队的七八艘驱逐舰和一艘巡洋舰。"
+      en: "The nuclear carrier George Washington, Carrier Air Wing 5 (some seventy aircraft), and the seven or eight destroyers and a cruiser of Destroyer Squadron 15."
+    notes:
+      zh: "第 5 航母打击群是美国海军唯一一个常驻海外的航母打击群，航母和驱逐舰的母港在日本横须贺，第 5 舰载机联队驻岩国，作战时就是[[mil_5kmbgf]]的第 70 特混舰队。印度–太平洋司令部司令[[per_1r91yq]]和现任第 7 舰队司令[[per_vpah4y]]都当过它的指挥官。它每年春秋两次出海，常途经拉诺瓦周围的海域，岛上各国的报纸都用它的航迹来猜测美国的态度。指挥官[[per_bv46yq]]曾是「乔治·华盛顿」号舰长。"
+      en: "Carrier Strike Group 5 is the US Navy's only carrier strike group based permanently overseas: its carrier and destroyers are home-ported at Yokosuka in Japan and Carrier Air Wing 5 at Iwakuni, and in operations it is Task Force 70 of [[mil_5kmbgf]]. The Commander of US Indo-Pacific Command, [[per_1r91yq]], and the present Commander of the Seventh Fleet, [[per_vpah4y]], both once commanded it. It sails twice a year, in spring and autumn, often through the waters around Ranova, whose newspapers read its track for signs of American intent. Its commander, [[per_bv46yq]], was once captain of the George Washington."
+
+  - id: mil_b36zga
+    state: "country:US"
+    parent: mil_5kmbgf
+    type: flotilla
+    names: {zh: "第 7 远征打击群（第 76 特混舰队）", en: "Expeditionary Strike Group 7 (Task Force 76)"}
+    aliases: {zh: ["第 7 远征打击群", "第 76 特混舰队"], en: ["Expeditionary Strike Group 7", "ESG 7", "Task Force 76"]}
+    founded: "2012.08"
+    hq: "country:US"
+    strength: 7200
+    commander:
+      title: {zh: "第 7 远征打击群指挥官", en: "Commander, Expeditionary Strike Group 7"}
+      name: {zh: "多洛雷斯·伊瓦拉", en: "Dolores Ybarra"}
+    offices:
+      - title: {zh: "第 7 远征打击群副指挥官", en: "Deputy Commander, Expeditionary Strike Group 7"}
+        name: {zh: "安德烈·西蒙斯", en: "Andre Simmons"}
+    motto: {zh: "从海上登岸", en: "Ashore from the sea"}
+    equipment:
+      zh: "两栖攻击舰「美利坚」号、两艘船坞登陆舰和一艘两栖运输舰（合称第 11 两栖中队），搭载第 31 陆战远征队，另有几艘远征快速运输舰。"
+      en: "The amphibious assault ship America, two dock landing ships and an amphibious transport dock (together Amphibious Squadron 11), carrying the 31st Marine Expeditionary Unit, with several expeditionary fast transports."
+    notes:
+      zh: "第 7 远征打击群是第 7 舰队的两栖部队，司令部在日本冲绳的白滩，舰艇的母港在佐世保，作战时编为第 76 特混舰队，载着第 31 陆战远征队在太平洋西部巡游。它最常执行的任务不是登陆作战，而是台风、地震之后的救灾：船坞里的登陆艇能把淡水和发电机直接开上没有码头的海滩。它每年都要参加和拉诺瓦圣约同盟各国的联合演练，舰上的陆战队员和当地士兵在沙滩上比赛拔河。指挥官[[per_sjs7vq]]是埃尔帕索人，在两栖舰上干了二十多年。"
+      en: "Expeditionary Strike Group 7 is the Seventh Fleet's amphibious force, with headquarters at White Beach on Okinawa and its ships home-ported at Sasebo; in operations it becomes Task Force 76, carrying the 31st Marine Expeditionary Unit around the western Pacific. Its most frequent mission is not assault from the sea but relief after typhoons and earthquakes: the landing craft in its well decks can drive fresh water and generators straight up beaches that have no pier. Each year it joins exercises with the Covenant League states of Ranova, where its Marines and the local soldiers hold tug-of-war matches on the sand. Its commander, [[per_sjs7vq]], is from El Paso and has spent more than twenty years in amphibious ships."
+
+  - id: mil_4pk73h
+    state: "country:US"
+    parent: mil_5kmbgf
+    type: flotilla
+    names: {zh: "第 7 潜艇大队（第 74 特混舰队）", en: "Submarine Group 7 (Task Force 74)"}
+    aliases: {zh: ["第 7 潜艇大队", "第 7 舰队潜艇部队", "第 74 特混舰队"], en: ["Submarine Group 7", "Task Force 74"]}
+    founded: "1996.12"
+    hq: "country:US"
+    strength: 3000
+    commander:
+      title: {zh: "第 7 潜艇大队指挥官", en: "Commander, Submarine Group 7"}
+      name: {zh: "米切尔·法罗", en: "Mitchell Farrow"}
+    offices:
+      - title: {zh: "第 7 潜艇大队参谋长", en: "Chief of Staff, Submarine Group 7"}
+        name: {zh: "凯拉·图布尔斯", en: "Kayla Two Bulls"}
+    motto: {zh: "看不见，跟得上", en: "Unseen, and never far behind"}
+    equipment:
+      zh: "在第 7 舰队辖区巡逻的攻击核潜艇（通常六到八艘），关岛的第 15 潜艇中队，一艘潜艇供应舰，以及横须贺的潜艇作战控制中心。"
+      en: "The attack submarines on patrol in the Seventh Fleet's waters (usually six to eight), Submarine Squadron 15 at Guam, a submarine tender, and the submarine operations control centre at Yokosuka."
+    notes:
+      zh: "第 7 潜艇大队指挥第 7 舰队辖区内的全部潜艇，作战时就是第 74 特混舰队，司令部在横须贺，关岛的第 15 潜艇中队是它的前沿。太平洋舰队司令[[per_h1kq4n]]当过它的指挥官，此前还当过第 15 潜艇中队中队长。它几乎从不公开潜艇的位置，只在潜艇进港访问时才让人看见，所以拉诺瓦的报纸每次看到美国潜艇靠港都要登头版。指挥官[[per_vmsnmz]]是佐治亚州萨凡纳人，父亲是集装箱码头的吊车司机。"
+      en: "Submarine Group 7 commands every submarine in the Seventh Fleet's waters and in operations is Task Force 74, with headquarters at Yokosuka and Submarine Squadron 15 at Guam as its forward base. The Commander of the Pacific Fleet, [[per_h1kq4n]], once commanded it, and before that Submarine Squadron 15. It almost never makes its submarines' positions public and lets them be seen only on port visits, so the newspapers of Ranova put every American submarine in port on the front page. Its commander, [[per_vmsnmz]], is from Savannah, Georgia, the son of a crane driver at the container terminal."
+
+  - id: mil_7425hq
+    state: "country:US"
+    parent: mil_5kjnp9
+    type: other
+    names: {zh: "加利福尼亚空军国民警卫队第 129 作战大队", en: "129th Operations Group, California Air National Guard"}
+    aliases: {zh: ["第 129 作战大队", "第 129 救援联队作战大队"], en: ["129th Operations Group", "129 OG"]}
+    founded: "2018.09"
+    hq: "div_zjfaw0"
+    strength: 520
+    commander:
+      title: {zh: "第 129 作战大队大队长", en: "Commander, 129th Operations Group"}
+      name: {zh: "埃克托·阿雷利亚诺", en: "Héctor Arellano"}
+    offices:
+      - title: {zh: "第 129 作战大队副大队长", en: "Deputy Commander, 129th Operations Group"}
+        name: {zh: "珍娜·奥尔布赖特", en: "Jenna Albright"}
+    motto: {zh: "为了让他人生还", en: "That others may live"}
+    equipment:
+      zh: "第 129 救援中队（六架 HH-60W 直升机）、第 130 救援中队（四架 HC-130J 救援加油机）、第 131 救援中队（伞降救援员）和一个作战保障中队。"
+      en: "The 129th Rescue Squadron (six HH-60W helicopters), the 130th Rescue Squadron (four HC-130J rescue tankers), the 131st Rescue Squadron (pararescuemen) and an operations support squadron."
+    notes:
+      zh: "第 129 作战大队是[[mil_5kjnp9]]的飞行和救援部队，三个救援中队一个开直升机，一个开加油机，一个跳伞下海救人，驻[[div_zjfaw0]]的老机场。联队长[[per_bfberk]]、副联队长[[per_jwpafa]]和加利福尼亚空军国民警卫队司令[[per_8z3q34]]都当过它的大队长。它的值班表上永远有一架直升机和一架加油机处于两小时待命，北部山火季改为三十分钟。大队长[[per_gxjqay]]是阿尔蒙多杏仁园工人的儿子，北部大火时是一个年轻的直升机副驾驶。"
+      en: "The 129th Operations Group is the flying and rescue arm of [[mil_5kjnp9]], at the old airfield in [[div_zjfaw0]]: of its three rescue squadrons one flies helicopters, one flies tankers and one parachutes into the sea to bring people out. The wing commander, [[per_bfberk]], the vice commander, [[per_jwpafa]], and the Commander of the California Air National Guard, [[per_8z3q34]], have all commanded it. Its roster always has a helicopter and a tanker on two-hour alert, cut to thirty minutes in the northern fire season. Its commander, [[per_gxjqay]], the son of an almond-orchard worker in Almondo, was a young helicopter co-pilot in the great northern fire."
+
+  - id: mil_4j0vgb
+    state: "country:US"
+    parent: mil_5kjnp9
+    type: other
+    names: {zh: "加利福尼亚空军国民警卫队第 129 维修大队", en: "129th Maintenance Group, California Air National Guard"}
+    aliases: {zh: ["第 129 维修大队", "第 129 救援联队维修大队"], en: ["129th Maintenance Group", "129 MXG"]}
+    founded: "2018.09"
+    hq: "div_zjfaw0"
+    strength: 360
+    commander:
+      title: {zh: "第 129 维修大队大队长", en: "Commander, 129th Maintenance Group"}
+      name: {zh: "雷·多明戈", en: "Ray Domingo"}
+    offices:
+      - title: {zh: "第 129 维修大队总军士长", en: "Superintendent, 129th Maintenance Group"}
+        name: {zh: "温德尔·海恩斯", en: "Wendell Haynes"}
+    motto: {zh: "先修好，再起飞", en: "Fix it first, then fly"}
+    equipment:
+      zh: "一个飞机维修中队和一个维修中队，负责联队的十架飞机、发动机车间、旋翼和复合材料车间，以及一个专门维护直升机空中加油探管的小组。"
+      en: "An aircraft maintenance squadron and a maintenance squadron responsible for the wing's ten aircraft, the engine shop, the rotor and composites shops, and a team dedicated to the helicopters' air-refuelling probes."
+    notes:
+      zh: "第 129 维修大队负责[[mil_5kjnp9]]全部飞机的维修，机库在[[div_zjfaw0]]老机场的跑道东头，周围都是自动驾驶公司的园区。它的维修兵大多是全职警卫队员，也有不少平时在附近的芯片厂和电动车厂当技师，周末回来拧螺丝。海上救援常常一飞八九个小时，直升机的旋翼和加油探管在盐雾里锈得很快，大队为此自己设计了一套淡水冲洗架，后来被空军其他救援联队仿制。大队长[[per_55erw0]]是[[div_3mdaee]]的菲律宾裔，从地勤机械员干起。"
+      en: "The 129th Maintenance Group keeps every aircraft of [[mil_5kjnp9]] flying, from hangars at the east end of the runway of the old airfield in [[div_zjfaw0]], surrounded by the campuses of self-driving companies. Most of its maintainers are full-time Guardsmen, but many work as technicians at the nearby chip fabs and electric-car plants and come back at weekends to turn wrenches. Rescues at sea often last eight or nine hours, and salt spray quickly corrodes the helicopters' rotors and refuelling probes, so the group designed its own fresh-water rinse rack, since copied by the Air Force's other rescue wings. Its commander, [[per_55erw0]], a Filipino American from [[div_3mdaee]], started out as a crew chief on the flight line."

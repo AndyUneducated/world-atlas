@@ -1,0 +1,487 @@
+# Armed forces (M263): Democratic People's Republic of Masovoly (div_s07wh5), part 1 of the subunits of its forces,
+# laid over world/military/democratic-people-s-republic-of-masovoly.yaml (read that file first: notes, zones, ranks
+# ladders, uniforms). Masovoly is one of the seven military powers. This part: the People's Army 11th Corps' two
+# special operations brigades; the two guard battalions of the Leader's Guard Bureau's 2nd Guard Brigade; the farm and
+# mines guard battalions of the Social Security Forces' 2nd Internal Security Regiment; and the Red Guards' Capital
+# Corps, organised by district (大队) as its notes say, each district battalion split into three detachments (支队) by
+# workplace and street. Units named in the state's person cards keep their names and numbers (the 1st and 2nd Special
+# Operations Brigades, the 2nd Guard Brigade's 1st Guard Battalion, the mines guard battalion, the Radiance District
+# battalion). Commanders' and deputies' cards: world/people/cards/democratic-people-s-republic-of-masovoly-fill-1.yaml.
+forces:
+  - id: mil_0nxwfa
+    state: div_s07wh5
+    parent: mil_4paayh
+    type: special
+    names: {zh: "人民军第 11 军团第一特种作战旅", en: "1st Special Operations Brigade of the People's Army 11th Corps"}
+    aliases: {zh: ["人民军陆军第一特种作战旅", "第一特种作战旅（人民军）"], en: ["People's Army 1st Special Operations Brigade", "1st Special Operations Brigade (People's Army)"]}
+    founded: "2026.05"
+    hq: poi_qm34sh
+    garrisons: [poi_qm34sh]
+    strength: 900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "曼德罗索·托迪马罗", en: "Mandroso Todimaro"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "法诺雷纳赫里·贝拉扎纳", en: "Fanorenahery Berazana"}
+    motto: {zh: "从山上下来的时候，敌人还在睡觉", en: "When we come down the hill, the enemy is still asleep"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2041，担任拉诺迈措湖官邸区外围的警戒）", en: "Order of One-Heart Unity, First Class (unit award, 2041, for guarding the outer ring of the Lake Ranomaitso compound)"}
+      - {zh: "法尼里解放纪念章（全旅颁发，2043）", en: "Faniry Liberation Medal (issued to the whole brigade, 2043)"}
+    equipment:
+      zh: "三个特种作战大队，轻武器、夜视器材和伞具，陆军航空兵旅配属的运输直升机，以及沃希阿拉郡丘陵里的山地训练场和跳伞塔。"
+      en: "Three special operations battalions with small arms, night-vision gear and parachutes, transport helicopters attached from the army aviation brigade, and a mountain training ground and jump tower in the hills of Vohiala County."
+    notes:
+      zh: "第一特种作战旅是第 11 军团的山地和机降部队，营区在首都海湾西岸的丘陵里，平时轮流派大队担任[[div_ps04k3]]拉诺迈措湖官邸区最外一层的警戒。它的三个大队在丘陵里练山地渗透和夜间跳伞，营区边上那座二十米高的跳伞塔是首都郊区少有的高处，附近的村民都叫它「看湖塔」。军团长[[per_032ja1]]在这个旅里当过八年大队长和副旅长。2043 年沿海战争中，旅里的一个大队乘直升机机降法拉纳断崖下的公路桥，想截断公社民兵撤往内陆的路，桥却在他们落地前被炸断，这是人民军在那场战争里少有的公开承认的失手。现任旅长是[[per_5f1z0x]]。"
+      en: "The 1st Special Operations Brigade is the 11th Corps' mountain and air-assault unit, with barracks in the hills on the west shore of the capital's bay; in peacetime its battalions take turns guarding the outermost ring of the Lake Ranomaitso residence compound in [[div_ps04k3]]. Its three battalions train in those hills for mountain infiltration and night jumps, and the twenty-metre jump tower beside the barracks is one of the few high points on the capital's outskirts, which the villagers nearby call 'the lake-watching tower'. The corps commander, [[per_032ja1]], spent eight years in the brigade as a battalion commander and deputy brigade commander. In the Coastal War of 2043 one of its battalions was flown by helicopter onto the road bridge below the Farana escarpment to cut the commune militia's retreat inland, but the bridge was blown before they landed — one of the few failures the People's Army has admitted in that war. Its present commander is [[per_5f1z0x]]."
+
+  - id: mil_4jekts
+    state: div_s07wh5
+    parent: mil_4paayh
+    type: special
+    names: {zh: "人民军第 11 军团第二特种作战旅", en: "2nd Special Operations Brigade of the People's Army 11th Corps"}
+    aliases: {zh: ["人民军陆军第二特种作战旅", "第二特种作战旅（人民军）"], en: ["People's Army 2nd Special Operations Brigade", "2nd Special Operations Brigade (People's Army)"]}
+    founded: "2026.05"
+    hq: poi_1ry2z2
+    garrisons: [poi_1ry2z2]
+    strength: 880
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "塔尼梅纳·兰巴拉瓦", en: "Tanimena Lambalava"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "埃里梅纳·拉梅洛", en: "Herimena Ramelo"}
+    motto: {zh: "渔船也是战舰", en: "A fishing boat is a warship too"}
+    titles:
+      - {zh: "法尼里港登陆旅（2043 年沿海战争后的称号）", en: "Faniry Harbour Landing Brigade (title given after the Coastal War, 2043)"}
+    honours:
+      - {zh: "沿海战争战功勋章一级（集体授予，2043，夜间登陆法尼里港）", en: "Coastal War Order of Combat Merit, First Class (unit award, 2043, for the night landing at Faniry harbour)"}
+      - {zh: "法尼里解放纪念章（全旅颁发，2043）", en: "Faniry Liberation Medal (issued to the whole brigade, 2043)"}
+      - {zh: "领袖亲笔表彰状（集体，2043）", en: "Leader's Personal Citation (collective, 2043)"}
+    equipment:
+      zh: "一个蛙人大队和两个特种作战大队，轻武器、潜水器材和小型登陆艇，六艘改装过的拖网渔船，以及[[div_qe8t49]]山中的营区和水库边的登陆训练场。"
+      en: "A frogman battalion and two special operations battalions with small arms, diving gear and small landing craft, six converted trawlers, and barracks in the [[div_qe8t49]] hills with a landing training ground beside a reservoir."
+    notes:
+      zh: "第二特种作战旅是第 11 军团的两栖部队，旅部和营区却在内陆[[div_qe8t49]]的山里，平时在山中的水库上练夜间登陆，轮到担任法里希凯利湖干部区外围警戒时才开到首都。2043 年沿海战争开始前的那个夜里，旅长[[per_032ja1]]和政治委员[[per_47wwnj]]带着旅里的两个大队乘改装渔船摸进[[div_tjwyxx]]港，蛙人大队先剪断防波堤上的铁丝网，另一个大队夺下码头和发电厂，天亮前港口的灯已经全灭了。那六艘渔船如今停在军团的码头上，船舷上漆着登陆那天的日期，每年新兵入旅都要上船过一夜。旅里的士兵多从海湾和法尼里沿岸的渔村征来，入伍考核要在夜里游过水库。现任旅长[[per_8cfgpw]]当年带的就是蛙人大队。"
+      en: "The 2nd Special Operations Brigade is the 11th Corps' amphibious unit, yet its headquarters and barracks are inland in the hills of [[div_qe8t49]]; it practises night landings on a mountain reservoir and comes to the capital only when its turn comes to guard the outer ring of the Lake Farihikely cadre district. On the night before the Coastal War of 2043 its commander, [[per_032ja1]], and political commissar, [[per_47wwnj]], took two of its battalions into the port of [[div_tjwyxx]] in converted fishing boats: the frogman battalion cut the wire on the breakwater first, the other took the docks and the power station, and before dawn every light in the harbour was out. The six boats now lie at the corps' quay with the date of the landing painted on their sides, and every new intake spends a night aboard. Its soldiers are mostly drawn from the fishing villages of the bay and the Faniry coast, and the entry test is a night swim across the reservoir. Its present commander, [[per_8cfgpw]], led the frogmen that night."
+
+  - id: mil_5x5k78
+    state: div_s07wh5
+    parent: mil_bq7tza
+    type: guard
+    names: {zh: "领袖保卫局第二警卫旅第 1 警卫大队", en: "1st Guard Battalion of the 2nd Guard Brigade of the Leader's Guard Bureau"}
+    aliases: {zh: ["第二警卫旅第 1 警卫大队", "太阳宫警卫大队"], en: ["Palace of the Sun Guard Battalion", "1st Guard Battalion, Leader's Guard 2nd Brigade"]}
+    founded: "2021.06"
+    hq: bld_kh7fd0
+    garrisons: [poi_1z91f7]
+    strength: 720
+    commander:
+      title: {zh: "大队长", en: "Battalion Commander"}
+      name: {zh: "兰托尼艾纳·拉通博", en: "Lantoniaina Ratombo"}
+    offices:
+      - title: {zh: "大队政治指导员", en: "Political Instructor of the Battalion"}
+        name: {zh: "托基瓦维·利索", en: "Tokivavy Liso"}
+    motto: {zh: "太阳宫的灯不灭，我们的眼睛不闭", en: "While the Palace of the Sun is lit, our eyes stay open"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2036）", en: "Order of One-Heart Unity, First Class (unit award, 2036)"}
+      - {zh: "伟大的继承者诞辰四十周年纪念章（全大队颁发，2046）", en: "Medal for the Fortieth Birthday of the Great Successor (issued to the whole battalion, 2046)"}
+    equipment:
+      zh: "四个警卫中队，轻装甲车和轻武器，太阳宫和劳动党 1 号至 14 号别墅的岗亭、监视摄像头和地下通道的钥匙。"
+      en: "Four guard companies with light armoured cars and small arms, and the sentry boxes, cameras and underground-passage keys of the Palace of the Sun and the Workers' Party Villas Nos. 1 to 14."
+    notes:
+      zh: "第 1 警卫大队守法里希凯利湖干部区的核心：太阳宫和劳动党的十四座别墅。每座别墅门口站一名哨兵，换岗时不许交谈，口令每天由大队长亲自到旅部领取。别墅里住的是政治局委员和书记局书记，哪座别墅的灯半夜还亮着、谁的车几点进出，都记在大队值班室的本子上，本子每周交保卫局一次。现任副旅长[[per_aw8bka]] 2034 年至 2038 年当过这个大队的大队长；2038 年他升任副旅长后，大队长由[[per_e12x63]]接任。"
+      en: "The 1st Guard Battalion holds the core of the Lake Farihikely cadre district: the Palace of the Sun and the party's fourteen villas. A sentry stands at every villa door, guards may not speak when they change, and the battalion commander fetches the day's password from brigade headquarters himself. The villas house the members of the Politburo and the secretaries of the Secretariat; whose lights are on at midnight and whose car comes and goes when are written in a book in the battalion duty room, which goes to the bureau once a week. The present deputy brigade commander, [[per_aw8bka]], commanded the battalion from 2034 to 2038; when he moved up, [[per_e12x63]] took it over."
+
+  - id: mil_56ww5p
+    state: div_s07wh5
+    parent: mil_bq7tza
+    type: guard
+    names: {zh: "领袖保卫局第二警卫旅第 2 警卫大队", en: "2nd Guard Battalion of the 2nd Guard Brigade of the Leader's Guard Bureau"}
+    aliases: {zh: ["第二警卫旅第 2 警卫大队", "全会礼堂警卫大队"], en: ["Plenum Hall Guard Battalion", "2nd Guard Battalion, Leader's Guard 2nd Brigade"]}
+    founded: "2021.06"
+    hq: bld_1xp0z7
+    garrisons: [poi_1z91f7, poi_7vftgd]
+    strength: 680
+    commander:
+      title: {zh: "大队长", en: "Battalion Commander"}
+      name: {zh: "萨希拉希·沃尼梅纳", en: "Sahilahy Vonimena"}
+    offices:
+      - title: {zh: "大队政治指导员", en: "Political Instructor of the Battalion"}
+        name: {zh: "赛因巴霍阿卡·卡洛拉希", en: "Saimbahoaka Kalolahy"}
+    motto: {zh: "全会开到几点，我们就站到几点", en: "However late the plenum sits, we stand"}
+    honours:
+      - {zh: "一心团结勋章二级（集体授予，2038，伟大的继承者就任第一书记的全会）", en: "Order of One-Heart Unity, Second Class (unit award, 2038, for the plenum at which the Great Successor became First Secretary)"}
+      - {zh: "建国三十周年纪念章（全大队颁发，2047）", en: "Medal for the Thirtieth Anniversary of the Republic (issued to the whole battalion, 2047)"}
+    equipment:
+      zh: "三个警卫中队和一个车队护卫中队，轻装甲车、摩托车和金属探测门，全会大礼堂、小礼堂和干部区内部道路的哨位，以及 4617 铁路干部区北检查站的警卫小队。"
+      en: "Three guard companies and a motorcade escort company with light armoured cars, motorcycles and metal-detector gates, the posts at the Plenum Hall, the Small Hall and on the district's inner roads, and the guard platoon at the Railway 4617 Cadre Quarter North Checkpoint."
+    notes:
+      zh: "第 2 警卫大队守劳动党中央委员会全会大礼堂和小礼堂，以及干部区里连接别墅、礼堂和专用车站的内部道路。全会期间，每一位中央委员进礼堂前都要过大队的金属探测门，连佩戴的领袖像章也要取下来放进托盘，这是礼堂里唯一不必对像章鞠躬的地方。大队的护卫中队骑摩托车给干部区里的车队开道，摩托车手都要先在保卫局的赛车场练满一年。首任大队长是现任旅长[[per_sk7ycy]]，2021 年第二警卫旅组建时他从第一警卫旅调来带这个大队；现任大队长是[[per_geskjp]]。"
+      en: "The 2nd Guard Battalion guards the Workers' Party Central Committee's Plenum Hall and Small Hall and the inner roads that join the district's villas, halls and private station. At every plenum each member of the Central Committee passes through the battalion's metal-detector gate before entering, and even the Leader's badge on his lapel goes into the tray — the one place in the hall where no one bows to it. The battalion's escort company leads the motorcades through the district on motorcycles, and every rider first spends a year on the bureau's circuit. Its first commander was the present brigade commander, [[per_sk7ycy]], who came from the 1st Guard Brigade to raise it when the 2nd Brigade was formed in 2021; it is now commanded by [[per_geskjp]]."
+
+  - id: mil_8azh3j
+    state: div_s07wh5
+    parent: mil_cka9x4
+    type: battalion
+    names: {zh: "社会安全军第 2 内卫联队农场警卫大队", en: "Farm Guard Battalion of the 2nd Internal Security Regiment of the Social Security Forces"}
+    aliases: {zh: ["第 2 内卫联队农场警卫大队", "再教育农场警卫大队"], en: ["Re-education Farm Guard Battalion", "Farm Guard Battalion of the 2nd Internal Security Regiment"]}
+    founded: "2019.06"
+    hq: poi_73xf2s
+    strength: 500
+    commander:
+      title: {zh: "大队长", en: "Battalion Commander"}
+      name: {zh: "法哈迪米·卡利沃拉", en: "Fahadimy Kalivola"}
+    offices:
+      - title: {zh: "大队政治指导员", en: "Political Instructor of the Battalion"}
+        name: {zh: "塔拉塔索阿·贝拉卡纳", en: "Talatasoa Belakana"}
+    motto: {zh: "墙里的人改造，墙外的人警惕", en: "Inside the wall, reform; outside it, vigilance"}
+    honours:
+      - {zh: "一心团结勋章二级（集体授予，2044，接收沿海战争后押来的法尼里人员）", en: "Order of One-Heart Unity, Second Class (unit award, 2044, for receiving the people sent from Faniry after the Coastal War)"}
+    equipment:
+      zh: "三个警卫中队和一个押解中队，岗楼上的机枪和探照灯，双层铁丝网之间的军犬队，以及往返兄弟铁路车站的押解卡车。"
+      en: "Three guard companies and an escort company, with machine guns and searchlights in the watchtowers, dog teams between the double wire, and the escort lorries that run to the Brotherhood Railway station."
+    notes:
+      zh: "农场警卫大队看守[[div_tvmaf8]]山谷里的[[poi_73xf2s]]：高墙、两道铁丝网、四角的岗楼和墙外的玉米地都归它，被关押的人白天在玉米地里劳动，由大队的士兵端着枪站在田埂上。2043 年沿海战争后，法尼里的前公社代表、民兵和报纸编辑经兄弟铁路押来，大队的押解中队在山谷口的车站接人，一年里接了四十多车。现任联队政治委员[[per_rst52r]] 2043 年起主持被押来的法尼里人员的「学习会」，课就开在大队部隔壁的仓库里。大队里的士兵不许与被关押者说话，违者本人也要进墙里「学习」三个月，这条规矩写在大队部门口的木牌上。现任大队长是[[per_22594y]]。"
+      en: "The Farm Guard Battalion guards the [[poi_73xf2s]] in its valley in [[div_tvmaf8]]: the high wall, the two wire fences, the watchtowers at the corners and the maize fields outside the wall are all its charge, and by day the prisoners work the maize while the battalion's soldiers stand on the field banks with their rifles. After the Coastal War of 2043 the former commune delegates, militia members and newspaper editors of Faniry were brought up by the Brotherhood Railway, and the battalion's escort company met them at the station at the mouth of the valley — more than forty lorry-loads in a year. Since 2043 the regiment's political commissar, [[per_rst52r]], has run 'study sessions' for the people sent from Faniry in the store next to the battalion headquarters. Its soldiers may not speak to the prisoners; one who does goes inside the wall to 'study' for three months himself, as the board at the battalion headquarters door says. Its commander is [[per_22594y]]."
+
+  - id: mil_1cdxyf
+    state: div_s07wh5
+    parent: mil_cka9x4
+    type: battalion
+    names: {zh: "社会安全军第 2 内卫联队矿区警卫大队", en: "Mines Guard Battalion of the 2nd Internal Security Regiment of the Social Security Forces"}
+    aliases: {zh: ["第 2 内卫联队矿区警卫大队", "瓦托维矿区警卫大队"], en: ["Vatovy Mines Guard Battalion", "Mines Guard Battalion of the 2nd Internal Security Regiment"]}
+    founded: "2019.06"
+    hq: div_tvmaf8
+    strength: 460
+    commander:
+      title: {zh: "大队长", en: "Battalion Commander"}
+      name: {zh: "菲赖萨梅纳·福洛沃拉", en: "Firaisamena Folovola"}
+    offices:
+      - title: {zh: "大队政治指导员", en: "Political Instructor of the Battalion"}
+        name: {zh: "法赫法特拉·贝科特罗卡", en: "Fahefatra Bekotroka"}
+    motto: {zh: "矿井有多深，哨就放多深", en: "As deep as the shaft, so deep the post"}
+    honours:
+      - {zh: "战士荣誉勋章二级（集体授予，2031，追回出逃的劳动教养工人）", en: "Soldier's Order of Honour, Second Class (unit award, 2031, for recapturing escaped labour-camp workers)"}
+    equipment:
+      zh: "三个矿区警卫中队，菲拉纳稀土矿和马索沃利石墨矿井口与巷道里的押工哨，矿区的铁丝网、探照灯和军犬，以及一份标出全部废弃巷道的地图。"
+      en: "Three mine guard companies, the guard posts at the shafts and in the galleries of the Firana rare-earth mine and the Masovoly graphite mine, the mines' wire, searchlights and dogs, and a map marking every abandoned gallery."
+    notes:
+      zh: "矿区警卫大队看守[[div_tvmaf8]]的菲拉纳稀土矿和马索沃利石墨矿里的劳动教养工人，哨兵不只站在井口，还跟着工人下到巷道里，矿上的人说「下井的有两种人，背篓子的和背枪的」。2031 年三名劳动教养工人从一条废弃的巷道逃出矿区，当时的大队长、现任副联队长[[per_wswarx]]被撤职下放（他的前任是现任联队长[[per_am68j7]]），大队花了十九天追回其中两人，第三人始终没有找到。此后大队绘了一份标出全部废弃巷道的地图，每条都用混凝土封死，地图锁在大队长的保险柜里。石墨粉落在士兵的军装上洗不掉，联队里的人一眼就能认出哪些是矿区大队的兵。现任大队长是[[per_egnfxh]]。"
+      en: "The Mines Guard Battalion guards the labour-camp workers in the Firana rare-earth mine and the Masovoly graphite mine in [[div_tvmaf8]]; its sentries do not stop at the shaft heads but go down the galleries with the workers, and the miners say 'two kinds go down the shaft: those with baskets and those with rifles'. In 2031 three labour-camp workers escaped through an abandoned gallery; the battalion commander of the day, the present deputy regiment commander [[per_wswarx]] (whose predecessor was the present regiment commander, [[per_am68j7]]), was dismissed and sent to a farm, and the battalion took nineteen days to recapture two of them — the third was never found. Since then it has kept a map of every abandoned gallery, each sealed with concrete, locked in the battalion commander's safe. Graphite dust will not wash out of the soldiers' uniforms, and anyone in the regiment can tell the mines battalion's men at a glance. Its commander is [[per_egnfxh]]."
+
+  - id: mil_tnewmh
+    state: div_s07wh5
+    parent: mil_z52678
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队一心区大队", en: "One-Heart District Battalion of the Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["首都总队一心区大队", "赤卫队一心区大队"], en: ["Red Guards One-Heart District Battalion", "One-Heart District Battalion of the Red Guards"]}
+    founded: "2018.05"
+    hq: div_ecneyd
+    zone: [div_ecneyd]
+    colour: "#B03A2E"
+    strength: 64000
+    commander:
+      title: {zh: "大队长", en: "Battalion Commander"}
+      name: {zh: "拉诺菲蒂亚·法拉", en: "Ranofitia Fara"}
+    offices:
+      - title: {zh: "大队政治委员", en: "Political Commissar of the Battalion"}
+        name: {zh: "洛瓦拉希·福洛贝", en: "Lovalahy Folobe"}
+    motto: {zh: "领袖身边的街道，一扇窗也不能亮", en: "On the Leader's own streets, not one window lit"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2043，沿海战争期间的首都防空动员）", en: "Order of One-Heart Unity, First Class (unit award, 2043, for the capital's air-raid mobilisation in the Coastal War)"}
+      - {zh: "太阳节集体舞功勋奖章（集体，2035）", en: "Sun Festival Mass Dance Medal of Merit (collective, 2035)"}
+    equipment:
+      zh: "机关、广场和学校三个支队，旧式步枪和冲锋枪，楼顶的高射机枪阵地，各部委大楼地下室的武器库，街道防空洞和警报喇叭。"
+      en: "Three detachments — offices, square and schools — with old rifles and submachine guns, anti-aircraft machine-gun posts on the roofs, armouries in the basements of the ministries, street air-raid shelters and siren loudspeakers."
+    notes:
+      zh: "一心区大队编的是首都中心[[div_ecneyd]]的成年人：党中央各部、政务院各部委的干部，[[poi_j5x58j]]周围街道的居民，以及[[bld_cgb9wq]]的师生。这个区里有领袖广场、永生宫和党中央委员会大楼，防空演习的标准全国最严，警报响后三分钟内街上不许有一个人，楼顶的高射机枪阵地二十四小时有人值班。大队的武器库设在各部委大楼的地下室，部长们每周三下午和自己的科员一起列队领枪操练。大队长[[per_7t7zzm]]原是消防队员，大队的灯火管制检查表是她照着消防检查表改出来的。"
+      en: "The One-Heart District Battalion enrols the adults of [[div_ecneyd]] at the heart of the capital: the officials of the party's departments and the cabinet's ministries, the residents of the streets round [[poi_j5x58j]], and the staff and students of [[bld_cgb9wq]]. The district holds Leaders' Square, the Palace of Eternity and the Central Committee building, so its air-raid drill is the strictest in the country: three minutes after the siren not one person may be in the street, and the machine-gun posts on the roofs are manned round the clock. The battalion's armouries are in the ministry basements, and every Wednesday afternoon the ministers draw rifles and drill in line with their own clerks. Its commander, [[per_7t7zzm]], was a firefighter, and the battalion's blackout inspection sheet is her old fire-inspection sheet adapted."
+
+  - id: mil_aqrks2
+    state: div_s07wh5
+    parent: mil_tnewmh
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队一心区大队机关支队", en: "Offices Detachment of the One-Heart District Battalion, Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["一心区大队机关支队", "首都总队机关支队"], en: ["Red Guards Offices Detachment", "One-Heart District Offices Detachment"]}
+    founded: "2018.05"
+    hq: div_ecneyd
+    strength: 22000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "沃尼韦洛·扎菲松巴", en: "Vonivelo Zafisomba"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "菲安贝纳纳·瓦洛梅纳", en: "Fiambenana Valomena"}
+    motto: {zh: "笔是枪，枪也是笔", en: "The pen is a rifle and the rifle a pen"}
+    honours:
+      - {zh: "一心团结勋章二级（集体授予，2043）", en: "Order of One-Heart Unity, Second Class (unit award, 2043)"}
+    equipment:
+      zh: "按部门编成的四十多个连，各部委大楼地下室里的步枪和冲锋枪，楼顶的高射机枪和机要文件的疏散箱。"
+      en: "More than forty companies formed by department, with the rifles and submachine guns in the ministries' basements, roof-top anti-aircraft machine guns and the evacuation chests for classified papers."
+    notes:
+      zh: "机关支队编的是党中央各部和政务院各部委的干部和职员，按部门编成连，一个部就是一个连，部长通常只是连里的普通队员，连长往往是部里的处长。支队最要紧的任务是战时把机要文件装进铁皮疏散箱运进中央地下避难所，每年演习两次，从警报响起到最后一只箱子下井限时四十分钟。2043 年沿海战争那十天，支队在各部委大楼的楼顶轮流值守高射机枪，没有打过一发子弹。支队长[[per_famej2]]在劳动党总务局做了三十年机要工作，支队的疏散箱清单就是他编的。"
+      en: "The Offices Detachment enrols the officials and clerks of the party's departments and the cabinet's ministries in companies by department — one department, one company — in which the minister is usually an ordinary rank-and-file member and the company commander a section head. Its chief wartime task is to load the classified papers into tin evacuation chests and carry them down into the Central Underground Shelter, rehearsed twice a year: forty minutes from the first siren to the last chest down the shaft. During the ten days of the Coastal War of 2043 its members took turns at the machine guns on the ministry roofs and never fired a round. Its commander, [[per_famej2]], has spent thirty years on confidential papers in the party's General Affairs Bureau and drew up the detachment's list of evacuation chests himself."
+
+  - id: mil_q51xvd
+    state: div_s07wh5
+    parent: mil_tnewmh
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队一心区大队广场支队", en: "Square Detachment of the One-Heart District Battalion, Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["一心区大队广场支队", "领袖广场支队"], en: ["Leaders' Square Detachment", "One-Heart District Square Detachment"]}
+    founded: "2018.05"
+    hq: poi_j5x58j
+    strength: 20000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "兰托尼里娜·阿拉贝", en: "Lantonirina Alabe"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "曼德雷西·哈佐马赫里", en: "Mandresy Hazomahery"}
+    motto: {zh: "广场上的每一块石头都有人守", en: "Every stone on the Square has its guard"}
+    honours:
+      - {zh: "太阳节集体舞功勋奖章（集体，三次：2030、2040、2045）", en: "Sun Festival Mass Dance Medal of Merit (collective, three times: 2030, 2040, 2045)"}
+      - {zh: "伟大的继承者诞辰四十周年纪念章（全支队颁发，2046）", en: "Medal for the Fortieth Birthday of the Great Successor (issued to the whole detachment, 2046)"}
+    equipment:
+      zh: "[[poi_j5x58j]]周围十二条街道的连队，旧式步枪、火炬和翻板，广场地下的储藏室，以及广场四周灯杆上的广播喇叭。"
+      en: "The companies of the twelve streets round [[poi_j5x58j]], with old rifles, torches and flip-cards, the storerooms under the Square and the loudspeakers on the lamp-posts around it."
+    notes:
+      zh: "广场支队编的是[[poi_j5x58j]]周围十二条街道的居民，他们住得离广场最近，太阳节火炬游行的头几排和集体舞的翻板方阵都从这里抽人。支队平时的任务是看守广场：夜里每两小时巡一次创始领袖铜像，下雨天要把铜像台阶上的花篮搬进地下储藏室，第二天一早再摆回去。广场地下储藏室里存着八万块翻板，每块背面都写着持板人的名字和座位号，翻板丢一块，整条街的连长都要写检讨。支队长[[per_fh2est]]在少年宫教过二十年体操，是首都总队总队长[[per_canydc]]当年的同事。"
+      en: "The Square Detachment enrols the residents of the twelve streets round [[poi_j5x58j]]; they live nearest the Square, so the first ranks of the Sun Festival torch procession and the flip-card blocks of the mass dance are drawn from them. Its everyday task is to watch the Square: the statue of the founding leader is patrolled every two hours at night, and on rainy days the flower baskets on its steps are carried into the storerooms under the Square and put back at first light. Those storerooms hold eighty thousand flip-cards, each with its holder's name and seat number on the back; if one goes missing, every company commander in the street writes a self-criticism. Its commander, [[per_fh2est]], taught gymnastics at the Children's Palace for twenty years alongside [[per_canydc]], now commander of the Capital Corps."
+
+  - id: mil_1f4hcq
+    state: div_s07wh5
+    parent: mil_tnewmh
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队一心区大队学校支队", en: "Schools Detachment of the One-Heart District Battalion, Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["一心区大队学校支队", "领袖大学赤卫队支队"], en: ["One-Heart District Schools Detachment", "Leader University Red Guard Detachment"]}
+    founded: "2018.09"
+    hq: bld_cgb9wq
+    strength: 13000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "黄志坚", en: "Vong Chi Kien"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "阿萨尼里娜·塔拉塔凯利", en: "Asanirina Talatakely"}
+    motto: {zh: "课本放下，步枪拿起", en: "Books down, rifles up"}
+    honours:
+      - {zh: "一心团结勋章二级（集体授予，2030）", en: "Order of One-Heart Unity, Second Class (unit award, 2030)"}
+    equipment:
+      zh: "领袖大学和区内各中学的连队，教练步枪和木枪，学校操场上的射击靶位，化学系实验楼里的防毒面具库。"
+      en: "The companies of the Leader University and the district's middle schools, with drill rifles and wooden rifles, firing points on the school sports grounds and a gas-mask store in the chemistry building."
+    notes:
+      zh: "学校支队编的是[[bld_cgb9wq]]和[[div_ecneyd]]各中学的教职员和年满十七岁的学生，大学一个系一个连，中学一所学校一个连。学生入学第一周就要领到一支编了号的教练步枪，毕业时交回，枪托上刻着历届持枪人的姓名缩写，有的枪上已经刻了十几个人。每年夏天支队到[[div_yy8mzy]]的山里野营两周，大学生在野营地挖防空壕，中学生练投掷木制手榴弹。支队长[[per_czvrac]]是领袖大学物理系的教授，也是首都赤卫队里职位最高的华裔干部。"
+      en: "The Schools Detachment enrols the staff of [[bld_cgb9wq]] and of the middle schools of [[div_ecneyd]] and their students from seventeen, one company to a university faculty and one to a school. In their first week every student is issued a numbered drill rifle to be handed back at graduation, and the butts are carved with the initials of each holder — some already bear a dozen. Every summer the detachment camps for two weeks in the hills of [[div_yy8mzy]], the university students digging air-raid trenches and the schoolchildren throwing wooden grenades. Its commander, [[per_czvrac]], is a professor of physics at the Leader University and the highest-ranking cadre of Chinese descent in the capital's Red Guards."
+
+  - id: mil_ve7bc2
+    state: div_s07wh5
+    parent: mil_z52678
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队光明区大队", en: "Radiance District Battalion of the Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["首都总队光明区大队", "赤卫队光明区大队"], en: ["Red Guards Radiance District Battalion", "Radiance District Battalion of the Red Guards"]}
+    founded: "2018.05"
+    hq: div_gb6y5d
+    zone: [div_gb6y5d]
+    colour: "#D4693A"
+    strength: 58000
+    commander:
+      title: {zh: "大队长", en: "Battalion Commander"}
+      name: {zh: "法拉拉希·翁贾贝", en: "Faralahy Onjabe"}
+    offices:
+      - title: {zh: "大队政治委员", en: "Political Commissar of the Battalion"}
+        name: {zh: "索阿拉扎娜·福扎贝", en: "Soarazana Fozabe"}
+    motto: {zh: "纺锤转着，枪口也朝着敌人", en: "While the spindles turn, the muzzles face the enemy"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2043，沿海战争期间的首都防空动员）", en: "Order of One-Heart Unity, First Class (unit award, 2043, for the capital's air-raid mobilisation in the Coastal War)"}
+      - {zh: "光荣榜金质奖章（集体，2032，纺织厂赤卫队增产运动）", en: "Gold Medal of the Board of Honour (collective, 2032, for the textile mill Red Guards' production drive)"}
+    equipment:
+      zh: "纺织厂、街道和运输三个支队，旧式步枪和迫击炮，厂房和公共汽车场里的武器库，以及街道上的防空洞和警报喇叭。"
+      en: "Three detachments — textile mill, streets and transport — with old rifles and mortars, armouries in the mill sheds and bus depots, and street air-raid shelters and siren loudspeakers."
+    notes:
+      zh: "光明区大队编的是[[div_gb6y5d]]的成年人，这是首都的工人住宅区，有安德里安巴纺织厂、公共汽车总场和成片的工人宿舍。大队里女队员占了一半以上，纺织厂支队几乎全是女工，大队的迫击炮班也由女工操炮。区里的领袖保卫局职工住宅区不归大队管，保卫局家属另编连队，大队的人进那片住宅区要出示通行证。现任首都总队副总队长[[per_6cjzvb]] 2027 年至 2034 年当过这个大队的大队长，此后由[[per_we2kh9]]接任。"
+      en: "The Radiance District Battalion enrols the adults of [[div_gb6y5d]], the capital's workers' quarter, with the Andriamba textile mill, the central bus depot and street after street of workers' flats. More than half its members are women; the textile mill detachment is almost entirely mill girls, and the battalion's mortar squads are crewed by them too. The district's Leader's Guard Bureau staff housing is outside the battalion's keeping — the bureau's families form companies of their own — and its members need a pass to enter that estate. The present deputy commander of the Capital Corps, [[per_6cjzvb]], commanded the battalion from 2027 to 2034, when [[per_we2kh9]] took it over."
+
+  - id: mil_ck7348
+    state: div_s07wh5
+    parent: mil_ve7bc2
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队光明区大队纺织厂支队", en: "Textile Mill Detachment of the Radiance District Battalion, Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["光明区大队纺织厂支队", "安德里安巴纺织厂赤卫队"], en: ["Andriamba Textile Mill Red Guards", "Radiance District Textile Mill Detachment"]}
+    founded: "2018.05"
+    hq: div_gb6y5d
+    strength: 21000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "雷沃利西奥娜·帕哈佐", en: "Revolisiona Pahazo"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "塔宁博利·法诺贝", en: "Tanimboly Fanobe"}
+    motto: {zh: "一班纺纱，一班站岗", en: "One shift spins, one shift stands guard"}
+    titles:
+      - {zh: "纺锤姑娘支队（党报的称呼）", en: "The Spindle Girls' Detachment (as the party paper calls it)"}
+    honours:
+      - {zh: "光荣榜金质奖章（集体，2032）", en: "Gold Medal of the Board of Honour (collective, 2032)"}
+      - {zh: "一心团结勋章二级（集体授予，2043）", en: "Order of One-Heart Unity, Second Class (unit award, 2043)"}
+    equipment:
+      zh: "按车间和班次编成的连队，厂房地下的武器库，两个女工迫击炮排，以及纺织厂屋顶的高射机枪和防空警报汽笛。"
+      en: "Companies formed by workshop and shift, an armoury under the mill sheds, two mill-girl mortar platoons, and anti-aircraft machine guns and an air-raid siren on the mill roof."
+    notes:
+      zh: "纺织厂支队编的是安德里安巴纺织厂的工人，按车间和班次编连，三班倒的工厂也就有三班倒的赤卫队：下了夜班的那一班接着在厂门口站两个小时岗。支队的两个迫击炮排全是挡车女工，每年夏季野营的射击比赛常拿首都总队第一。赤卫队总指挥[[per_dmsngf]]年轻时就是这个厂的挡车工和车间青年干部，她每年三八节回厂一次，在车间里接一会儿线头给记者拍照。支队长[[per_hgpyzk]]是厂里的劳动英雄。"
+      en: "The Textile Mill Detachment enrols the workers of the Andriamba textile mill in companies by workshop and shift; a mill that runs three shifts has a Red Guard that runs three, and the shift coming off nights stands two more hours' guard at the gate. Both its mortar platoons are loom tenders, and they often win the Capital Corps' shooting match at summer camp. The Commander-in-Chief of the Red Guards, [[per_dmsngf]], was a loom tender and workshop youth cadre at the mill in her youth, and every International Women's Day she comes back to tie a few threads on the floor for the photographers. Its commander, [[per_hgpyzk]], is the mill's Labour Hero."
+
+  - id: mil_d92wm8
+    state: div_s07wh5
+    parent: mil_ve7bc2
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队光明区大队街道支队", en: "Streets Detachment of the Radiance District Battalion, Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["光明区大队街道支队"], en: ["Radiance District Streets Detachment"]}
+    founded: "2018.05"
+    hq: div_gb6y5d
+    strength: 19000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "马托阿·科利", en: "Matoa Koly"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "埃扎卡索阿·通博梅纳", en: "Ezakasoa Tombomena"}
+    motto: {zh: "每一个院子都是一个哨所", en: "Every courtyard is a sentry post"}
+    honours:
+      - {zh: "一心团结勋章二级（集体授予，2039）", en: "Order of One-Heart Unity, Second Class (unit award, 2039)"}
+    equipment:
+      zh: "按街道和人民班编成的连队，家庭主妇、退休工人和病休人员，旧式步枪、哨子和手摇警报器，以及院子里的防空洞。"
+      en: "Companies formed by street and people's unit — housewives, retired workers and the sick-listed — with old rifles, whistles and hand-cranked sirens, and the shelters under the courtyards."
+    notes:
+      zh: "街道支队编的是[[div_gb6y5d]]不在工厂和学校上班的成年人：家庭主妇、退休工人、病休的人，按街道和人民班编连，每个人民班长同时是赤卫队的班长。支队除了防空演习和宵禁巡逻，还要每晚登记院子里的留宿人员，外地来的亲戚住一夜也要报到支队的值班室，这份登记表每周送区里的社会安全部派出所。支队长[[per_ep946g]]是高原战争中负伤退伍的老兵，拄着拐杖查夜，院子里的孩子听见拐杖声就关灯。"
+      en: "The Streets Detachment enrols the adults of [[div_gb6y5d]] who work in no factory or school — housewives, retired workers, the sick-listed — in companies by street and people's unit, every people's unit head doubling as a Red Guard squad leader. Besides the air-raid drills and curfew patrols it records every night who is staying in each courtyard; a relative from out of town staying one night must be reported to the detachment duty room, and the register goes each week to the district's Social Security police station. Its commander, [[per_ep946g]], a veteran invalided out of the Highland War, makes his night rounds on a crutch, and the courtyard children switch off the lights when they hear it."
+
+  - id: mil_sqf2cv
+    state: div_s07wh5
+    parent: mil_ve7bc2
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队光明区大队运输支队", en: "Transport Detachment of the Radiance District Battalion, Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["光明区大队运输支队", "首都公共汽车赤卫队"], en: ["Capital Bus Depot Red Guards", "Radiance District Transport Detachment"]}
+    founded: "2019.03"
+    hq: div_gb6y5d
+    strength: 9000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "沃尼哈里·松巴梅纳", en: "Vonihary Sombamena"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "法利拉扎娜·泰洛", en: "Falirazana Telo"}
+    motto: {zh: "车轮不停，首都不停", en: "While the wheels turn, the capital lives"}
+    honours:
+      - {zh: "一心团结勋章二级（集体授予，2043，沿海战争期间把预备役营送上前线）", en: "Order of One-Heart Unity, Second Class (unit award, 2043, for carrying the reserve battalions to the front in the Coastal War)"}
+    equipment:
+      zh: "公共汽车总场、有轨电车场和货运车队的连队，二百多辆公共汽车和卡车的战时征用编号，车场地下的武器库和燃油储备。"
+      en: "The companies of the central bus depot, the tram depot and the freight lorry pools, the wartime requisition numbers of more than two hundred buses and lorries, and the armoury and fuel reserve under the depot."
+    notes:
+      zh: "运输支队编的是首都公共汽车总场、有轨电车场和货运车队的司机、售票员和修理工，2019 年才从街道支队里分出来。每辆公共汽车的挡风玻璃角上都贴着一个战时征用编号，警报一响，车上的乘客下车，司机把车开到指定的集合点，改装成运兵车。2043 年沿海战争中，支队一夜之间把赤卫队的预备役营从首都运到东海岸的坑道，四十多辆公共汽车在海岸公路上开了一整夜，有三辆因爆胎被扔在路边。支队长[[per_w2j0c6]]是公共汽车总场的总机械师。"
+      en: "The Transport Detachment enrols the drivers, conductors and mechanics of the capital's central bus depot, tram depot and freight lorry pools; it was split off from the streets detachment only in 2019. Every bus carries a wartime requisition number in the corner of its windscreen, and when the siren sounds the passengers get off and the driver takes the bus to its assembly point to be fitted out as a troop carrier. In the Coastal War of 2043 the detachment carried the Red Guards' reserve battalions from the capital to the tunnels on the east coast in a single night, more than forty buses driving the coast road till dawn; three were left by the roadside with burst tyres. Its commander, [[per_w2j0c6]], is chief mechanic of the central bus depot."
+
+  - id: mil_s3m1bd
+    state: div_s07wh5
+    parent: mil_z52678
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队五一区大队", en: "May Day District Battalion of the Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["首都总队五一区大队", "赤卫队五一区大队"], en: ["Red Guards May Day District Battalion", "May Day District Battalion of the Red Guards"]}
+    founded: "2018.05"
+    hq: div_aakqna
+    zone: [div_aakqna]
+    colour: "#8E3B5E"
+    strength: 54000
+    commander:
+      title: {zh: "大队长", en: "Battalion Commander"}
+      name: {zh: "拉希尼艾纳·拉希萨希", en: "Lahiniaina Lahisahy"}
+    offices:
+      - title: {zh: "大队政治委员", en: "Political Commissar of the Battalion"}
+        name: {zh: "坦泰利菲蒂亚·马托基", en: "Tantelifitia Matoky"}
+    motto: {zh: "码头是我们的第一道战壕", en: "The quay is our first trench"}
+    titles:
+      - {zh: "码头赤卫队（创始领袖的称呼）", en: "The Dockers' Red Guard (as the founding leader called it)"}
+    honours:
+      - {zh: "一心团结勋章特级（集体授予，2027，创始领袖起家的码头）", en: "Order of One-Heart Unity, Special Class (unit award, 2027, for the quays where the founding leader began)"}
+      - {zh: "一心团结勋章一级（集体授予，2043，沿海战争期间的首都防空动员）", en: "Order of One-Heart Unity, First Class (unit award, 2043, for the capital's air-raid mobilisation in the Coastal War)"}
+    equipment:
+      zh: "码头、工厂和街道三个支队，旧式步枪、迫击炮和高射机枪，港区的岸防机枪掩体，造船厂和仓库里的武器库。"
+      en: "Three detachments — docks, factories and streets — with old rifles, mortars and anti-aircraft machine guns, machine-gun bunkers along the harbour front, and armouries in the shipyard and the warehouses."
+    notes:
+      zh: "五一区大队编的是港区[[div_aakqna]]的成年人：码头装卸工、造船厂和卷烟厂的工人、渔民和鱼市的商贩。创始领袖[[per_8xjnvw]]十四岁在这片码头上扛麻袋，大分裂时码头工人赤卫队是游击队最早的一支武装，大队至今自称「码头赤卫队」，每年创始领袖诞辰都在他扛过麻袋的那段码头上举行入队宣誓。与其他两个大队不同，它守着首都的海岸，港区沿岸的岸防机枪掩体平时就由大队的人值守。现任大队长[[per_ax234y]]是装卸工出身。"
+      en: "The May Day District Battalion enrols the adults of [[div_aakqna]], the harbour district: dockers, the workers of the shipyard and the cigarette factory, fishermen and fish-market traders. The founding leader, [[per_8xjnvw]], carried sacks on these quays at fourteen, and in the Sundering the dockers' Red Guard was the guerrillas' first armed band; the battalion still calls itself 'the Dockers' Red Guard', and every year on the founding leader's birthday its new members take their oath on the stretch of quay where he carried sacks. Unlike the other two battalions it holds a piece of the capital's coast, and the machine-gun bunkers along the harbour front are manned by its members in peacetime. Its commander, [[per_ax234y]], began as a docker."
+
+  - id: mil_zp96vk
+    state: div_s07wh5
+    parent: mil_s3m1bd
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队五一区大队码头支队", en: "Docks Detachment of the May Day District Battalion, Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["五一区大队码头支队", "安德里安巴港赤卫队"], en: ["Andriamba Port Red Guards", "May Day District Docks Detachment"]}
+    founded: "2018.05"
+    hq: div_aakqna
+    strength: 19000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "拉希马托阿·拉博洛", en: "Lahimatoa Rabolo"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "法拉蒂亚娜·扎菲里亚卡", en: "Faratiana Zafiriaka"}
+    motto: {zh: "扛过麻袋的肩膀也扛得起枪", en: "Shoulders that carried sacks can carry rifles"}
+    honours:
+      - {zh: "一心团结勋章一级（集体授予，2033）", en: "Order of One-Heart Unity, First Class (unit award, 2033)"}
+      - {zh: "劳动英雄（集体称号，2026，码头装卸增产运动）", en: "Labour Hero (collective title, 2026, for the dockside loading drive)"}
+    equipment:
+      zh: "按码头和作业班编成的连队，港区沿岸的岸防机枪掩体，起重机驾驶室里的观察哨，两艘改装的港务拖轮和港区的防空警报网。"
+      en: "Companies formed by quay and gang, the machine-gun bunkers along the harbour front, lookout posts in the crane cabs, two converted harbour tugs and the port's air-raid warning net."
+    notes:
+      zh: "码头支队编的是安德里安巴港的装卸工、起重机司机、引水员和港务人员，按码头和作业班编连，作业班长就是赤卫队的班长。港区沿岸有十七座岸防机枪掩体，平时由支队的人轮流值守，起重机驾驶室兼作观察哨，起重机司机上工时都背着望远镜。外国货轮靠岸时，船员上岸只能走到码头的铁栅栏，栅栏这一边站岗的都是支队的人。支队长[[per_q68ezj]]是港里的老起重机司机，他的副手[[per_5cnzd2]]管港区的无线电。"
+      en: "The Docks Detachment enrols the dockers, crane drivers, pilots and harbour staff of Andriamba port in companies by quay and gang, each gang boss a Red Guard squad leader. Seventeen machine-gun bunkers line the harbour front and are manned by its members in turn; the crane cabs double as lookout posts, and the crane drivers go to work with binoculars on their backs. When a foreign freighter berths, its crew may walk no further than the iron railing of the quay, and the guards on the near side of it are the detachment's. Its commander, [[per_q68ezj]], is a veteran crane driver; his deputy, [[per_5cnzd2]], runs the harbour radio."
+
+  - id: mil_86aj46
+    state: div_s07wh5
+    parent: mil_s3m1bd
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队五一区大队工厂支队", en: "Factories Detachment of the May Day District Battalion, Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["五一区大队工厂支队", "造船厂赤卫队"], en: ["Shipyard Red Guards", "May Day District Factories Detachment"]}
+    founded: "2018.05"
+    hq: div_aakqna
+    strength: 17000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "维韦洛·齐法托", en: "Vivelo Tsifato"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "维梅纳·莫萨", en: "Vimena Mosa"}
+    motto: {zh: "焊枪和步枪一样准", en: "The welding torch shoots as true as the rifle"}
+    honours:
+      - {zh: "光荣榜金质奖章（集体，2041，造船厂为海军造巡逻艇）", en: "Gold Medal of the Board of Honour (collective, 2041, for the patrol boats the shipyard built for the navy)"}
+      - {zh: "建国三十周年纪念章（全支队颁发，2047）", en: "Medal for the Thirtieth Anniversary of the Republic (issued to the whole detachment, 2047)"}
+    equipment:
+      zh: "安德里安巴造船厂、卷烟厂和鱼罐头厂的连队，厂区武器库里的步枪和迫击炮，造船厂船台上的两挺高射机枪。"
+      en: "The companies of the Andriamba shipyard, the cigarette factory and the fish cannery, with the rifles and mortars in the factory armouries and two anti-aircraft machine guns on the shipyard's slipway."
+    notes:
+      zh: "工厂支队编的是港区三家大厂的工人：安德里安巴造船厂、卷烟厂和鱼罐头厂，一个车间一个连。造船厂的连队人数最多，船台上架着两挺高射机枪，焊工们中午休息时轮流上去值班。现任总参谋长[[per_8tw22v]]大分裂前在造船厂当了十几年钳工，他至今每年回厂一次，到支队的射击场打一靶。卷烟厂的连队里出过一个首都总队政治委员[[per_42z6qm]]，厂里的人说卷烟厂出干部，造船厂出将军。支队长[[per_1dnhy0]]是造船厂的电焊工。"
+      en: "The Factories Detachment enrols the workers of the harbour district's three big plants — the Andriamba shipyard, the cigarette factory and the fish cannery — one company to a workshop. The shipyard companies are the largest, with two anti-aircraft machine guns mounted on the slipway, which the welders take turns to man in their lunch break. The present Chief of the General Staff, [[per_8tw22v]], was a fitter at the shipyard for more than ten years before the Sundering, and he still comes back once a year to fire a target on the detachment's range. The cigarette factory company produced a political commissar of the Capital Corps, [[per_42z6qm]]; the workers say the cigarette factory makes cadres and the shipyard makes generals. Its commander, [[per_1dnhy0]], is a shipyard welder."
+
+  - id: mil_trj2kn
+    state: div_s07wh5
+    parent: mil_s3m1bd
+    type: militia
+    names: {zh: "一心团结赤卫队首都总队五一区大队街道支队", en: "Streets Detachment of the May Day District Battalion, Capital Corps of the One-Heart Unity Red Guards"}
+    aliases: {zh: ["五一区大队街道支队", "鱼市街道支队"], en: ["May Day District Streets Detachment", "Fish Market Streets Detachment"]}
+    founded: "2018.05"
+    hq: div_aakqna
+    strength: 11000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "索阿菲蒂亚·萨科凯利", en: "Soafitia Sakokely"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "凡德罗索阿纳·齐巴卡", en: "Fandrosoana Zibaka"}
+    motto: {zh: "鱼市的刀也是刺刀", en: "The fish-market knife is a bayonet too"}
+    honours:
+      - {zh: "一心团结勋章二级（集体授予，2043）", en: "Order of One-Heart Unity, Second Class (unit award, 2043)"}
+    equipment:
+      zh: "港区街道、渔业合作社和鱼市的连队，旧式步枪、手摇警报器和渔船上的信号灯，鱼市冷库改成的防空洞。"
+      en: "The companies of the harbour streets, the fishing co-operative and the fish market, with old rifles, hand-cranked sirens and the boats' signal lamps, and an air-raid shelter made from the fish market's cold store."
+    notes:
+      zh: "街道支队编的是港区老街上的居民、海湾渔业合作社的渔民和鱼市的商贩，按街道和渔船编连，一条渔船的船员就是一个班。渔船出海时，船上的信号灯也算赤卫队的观察哨，看到可疑的船要用灯语报回港务站。鱼市的冷库在 2030 年代改成了防空洞，演习时几千人挤进去，出来时人人身上一股鱼腥味，港区的孩子把防空演习叫「进冰箱」。创始领袖的母亲当年在这个鱼市剖鱼，支队的值班室里挂着一把据说是她用过的刀。支队长是[[per_kk9szw]]。"
+      en: "The Streets Detachment enrols the residents of the harbour district's old streets, the fishermen of the bay fishing co-operative and the fish-market traders, in companies by street and by boat — a boat's crew is a squad. When the boats are at sea their signal lamps count as Red Guard lookout posts, and a suspicious vessel must be reported to the harbour station by lamp. The fish market's cold store was turned into an air-raid shelter in the 2030s; in a drill thousands crowd into it and come out smelling of fish, and the harbour children call the drill 'going into the fridge'. The founding leader's mother gutted fish in this market, and a knife said to be hers hangs in the detachment duty room. Its commander is [[per_kk9szw]]."

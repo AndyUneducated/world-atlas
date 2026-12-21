@@ -1,0 +1,622 @@
+# Armed forces (M263): Federal Republic of Vania (div_mxk885), part 2 of the subunits of its forces, laid over
+# world/military/federal-republic-of-vania.yaml (read that file first: notes, zones, ranks ladders, uniforms). Vania is
+# one of the seven military powers, so every level-2 force of 1,000 or more has subunits. This part: the 1st Infantry
+# Division's 7th and 11th Mechanised Brigades and 1st Artillery Regiment; the Army Training Command's Recruit Training
+# Regiment and NCO School; the 1st Fighter Wing's Flying Group and Drezhitsa Air Base Group; the Air Defence and Radar
+# Command's Radar Group and Air Defence Missile Group; the South Talash garrison's battalion and its Residence and
+# Harbour Guard; the Western Command of the Border and Coast Guard's Briane Coast and Kameni Isles Groups (each with two
+# stations or teams); the Lower Valley Checkpoint Regiment's two checkpoint battalions (each with two checkpoint
+# companies); and the Settlement Guard Battalion's Preves and Nizhdol detachments. Units already named in the state's
+# person cards (the 7th and 11th Mechanised Brigades, the 1st Checkpoint Battalion, the NCO School, the Kameni coastal
+# stations, the Kameni Fisheries Enforcement Team, Galeya Station) keep their names. Part 1 is
+# federal-republic-of-vania-fill-1.yaml. Commanders' and deputies' cards: world/people/cards/federal-republic-of-vania-fill-2.yaml.
+forces:
+  - id: mil_h2tfs8
+    state: div_mxk885
+    parent: mil_dn27tx
+    type: brigade
+    names: {zh: "联邦国防军陆军第 7 机械化旅", en: "7th Mechanised Brigade"}
+    aliases: {zh: ["第 7 机械化旅", "陆军第 7 机械化旅"], en: ["7th Mechanised Brigade of the Federal Army"]}
+    founded: "1971"
+    hq: div_0x24e7
+    zone: [div_3nnr49, div_nx977v, div_b8qdc9]
+    colour: "#A39260"
+    strength: 4300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "托米斯拉夫·博里萨维奇", en: "Tomislav Borisavich"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "兹拉塔·库皮尼奇", en: "Zlata Kupinich"}
+    motto: {zh: "先到河谷，再回家", en: "The valley first, then home"}
+    honours:
+      - {zh: "谷地战争服役章旗带（2021，全旅参加谷地战争，率先进入下谷）", en: "Valley War Service Medal streamer (2021; the whole brigade fought in the Valley War and was first into the Lower Valley)"}
+    equipment:
+      zh: "第 1、第 2、第 3 三个机械化步兵营，一个侦察连、一个工兵连和一个无人机连，轮式装甲车和步兵战车约九十辆，迫击炮十八门。"
+      en: "The 1st, 2nd and 3rd Mechanised Infantry Battalions, a reconnaissance company, an engineer company and a drone company, with about ninety wheeled armoured vehicles and infantry fighting vehicles and eighteen mortars."
+    notes:
+      zh: "第 7 机械化旅是第 1 步兵师的老旅，旅部在波莫里扬城北列索维纳县的松林里，防区是师防区北段的波莫里扬、斯卡利纳和洛扎维三市。2020 年谷地战争中全旅开进下谷，第 3 机械化步兵营在营长[[per_hgcdyt]]带领下第一个过了普雷韦斯老桥，营里的老照片至今挂在营部走廊上。停火以后，旅里几乎每年都有一个营轮换到下谷驻军司令部，前旅长、现任师长[[per_d76svj]]定下的规矩是出发前先上两天原居民的历史和风俗课。夏天游客挤满波莫里扬海滩的时候，旅里的车队只在夜里上沿海公路，这是旅部和市政府签了二十年的协议。"
+      en: "The 7th Mechanised Brigade is one of the 1st Infantry Division's old brigades, with its headquarters in the pinewoods of Lesovina County north of Pomoryan and the northern part of the division's zone, the cities of Pomoryan, Skalina and Lozavy, as its own. In the Valley War of 2020 the whole brigade went into the Lower Valley, and its 3rd Mechanised Infantry Battalion, under [[per_hgcdyt]], was the first across the old bridge at Preves; the battalion's old photographs still hang in the corridor of its headquarters. Since the ceasefire the brigade has sent a battalion to the Lower Valley Garrison Command almost every year, and its former commander, today's division commander [[per_d76svj]], made it a rule that every battalion spends two days on the original inhabitants' history and customs before it leaves. In summer, when tourists fill the beaches of Pomoryan, the brigade's convoys use the coast road only at night, under an agreement with the city that has run for twenty years."
+
+  - id: mil_a3y76w
+    state: div_mxk885
+    parent: mil_dn27tx
+    type: brigade
+    names: {zh: "联邦国防军陆军第 11 机械化旅", en: "11th Mechanised Brigade"}
+    aliases: {zh: ["第 11 机械化旅", "陆军第 11 机械化旅"], en: ["11th Mechanised Brigade of the Federal Army"]}
+    founded: "1972"
+    hq: div_v01a75
+    zone: [div_731j92, div_ew0789]
+    colour: "#6B6142"
+    strength: 4400
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "马尔科·瓦西列维奇", en: "Marko Vasilevich"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "埃米娜·萨利米奇", en: "Emina Salimich"}
+    motto: {zh: "海在背后，路在前面", en: "The sea behind us, the road ahead"}
+    equipment:
+      zh: "第 1、第 2、第 3 和第 15 四个机械化步兵营，一个两栖侦察连和一个海岸反舰导弹连，轮式装甲车约一百辆，迫击炮二十四门。"
+      en: "Four mechanised infantry battalions, the 1st, 2nd, 3rd and 15th, an amphibious reconnaissance company and a coastal anti-ship missile company, with about a hundred wheeled armoured vehicles and 24 mortars."
+    notes:
+      zh: "第 11 机械化旅驻布里亚涅城外克鲁托戈里耶县的山坡上，防区是布里亚涅和加莱亚两市，负责布里亚涅海岸的陆上防御，与西南分舰队和海军陆战营一起演练抗登陆。它是第 1 步兵师唯一有四个营的旅，第 15 机械化步兵营原是 1990 年代裁撤的一个步兵团留下的营，番号保留至今，新兵常以为前面还有十二个营。2020 年谷地战争中，旅里的营护送补给车队进入下谷；前旅长[[per_s2a2x6]]把海岸演练从一年一次改成一季一次，旅里的人因此说自己是「全陆军最常湿脚的旅」。布里亚涅港扩建以后，旅里每年要派一个连帮港务局疏导台风季节的集装箱车队。"
+      en: "The 11th Mechanised Brigade sits on the hillside of Krutogorye County outside Briane, holding the cities of Briane and Galeya; it answers for the defence of the Briane coast on land and rehearses repelling landings with the South-Western Flotilla and the marine battalion. It is the only brigade in the 1st Infantry Division with four battalions: the 15th Mechanised Infantry Battalion is what was left of an infantry regiment disbanded in the 1990s and has kept its number, so recruits often suppose there must be twelve more battalions in between. In the Valley War of 2020 its battalions escorted the supply convoys into the Lower Valley; its former commander, [[per_s2a2x6]], made the coastal exercise quarterly instead of yearly, and the brigade now calls itself the wettest-footed brigade in the Army. Since the expansion of Briane harbour it has lent the port authority a company every typhoon season to marshal the container lorries."
+
+  - id: mil_6b5fyw
+    state: div_mxk885
+    parent: mil_dn27tx
+    type: regiment
+    names: {zh: "联邦国防军陆军第 1 炮兵团", en: "1st Artillery Regiment"}
+    aliases: {zh: ["第 1 步兵师第 1 炮兵团", "陆军第 1 炮兵团"], en: ["1st Artillery Regiment of the Federal Army"]}
+    founded: "1971"
+    hq: div_5xx37f
+    strength: 1600
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "弗拉迪米尔·拉布达克", en: "Vladimir Labudak"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "奥塔里·格瓦拉米亚", en: "Otari Gvaramia"}
+    motto: {zh: "算准了再打", en: "Reckon first, then fire"}
+    equipment:
+      zh: "两个自行榴弹炮营共二十四门自行榴弹炮，一个多管火箭炮连六门，一个炮兵侦察连，配炮位侦察雷达和侦察无人机。"
+      en: "Two self-propelled howitzer battalions with 24 guns between them, a battery of six multiple rocket launchers and an artillery reconnaissance battery with counter-battery radar and drones."
+    notes:
+      zh: "第 1 炮兵团是第 1 步兵师的师属炮兵，团部在洛扎维城北维索卡波利亚纳县的高山牧场边，没有自己的防区，两个自行榴弹炮营分别支援第 7 和第 11 机械化旅。团里的实弹射击在牧场上方一片封闭的石坡上进行，每次射击前要等牧羊人把羊群赶下山，射击日程因此跟着放牧季节走。2020 年谷地战争中团里的一个炮兵营随第 7 机械化旅进入下谷，但没有向河谷开过一炮，这件事团史里写得很清楚，团里的人也常常提起。团部食堂里挂着一张手绘的射表，是 1970 年代第一任团长用铅笔算的，至今没人敢擦。"
+      en: "The 1st Artillery Regiment is the 1st Infantry Division's divisional artillery, with its headquarters beside the high pastures of Visoka Polyana County north of Lozavy; it holds no zone of its own, and its two self-propelled howitzer battalions support the 7th and 11th Mechanised Brigades. Its live firing takes place on a closed stony slope above the pastures, and before every shoot it waits for the shepherds to bring their flocks down, so its firing calendar follows the grazing season. In the Valley War of 2020 one of its battalions went into the Lower Valley with the 7th Mechanised Brigade but never fired a round into the valley; the regimental history says so plainly, and the regiment often mentions it. In the headquarters mess hangs a hand-drawn firing table worked out in pencil by the first regimental commander in the 1970s, which no one has dared rub out."
+
+  - id: mil_rcyrdd
+    state: div_mxk885
+    parent: mil_ma26cv
+    type: regiment
+    names: {zh: "陆军训练司令部新兵训练团", en: "Recruit Training Regiment"}
+    aliases: {zh: ["新兵训练团", "陆军新兵训练团"], en: ["Army Recruit Training Regiment"]}
+    founded: "1983"
+    hq: div_6kbfq6
+    strength: 2700
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "斯韦特列娜·博比奇", en: "Svetlena Bobich"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "拉扎尔·姆利纳里奇", en: "Lazar Mlinarich"}
+    motto: {zh: "十周，一辈子", en: "Ten weeks, and a lifetime"}
+    equipment:
+      zh: "第 1 至第 6 六个新兵训练营，亚森科沃训练营区的营房、射击场和障碍场，每年接收约一万八千名义务兵。"
+      en: "Six recruit training battalions, numbered 1st to 6th, with the barracks, ranges and obstacle courses of the Yasenkovo training area; about 18,000 conscripts pass through each year."
+    notes:
+      zh: "新兵训练团管义务兵入伍后的头十周，团部和四个训练营在亚森科沃城外的布列佐维察县，另外两个营分驻戈尔纳瓦和布里亚涅，好让山地和海岸部队的新兵就近受训。近年选社会服务的年轻人已过半数，团里的六个营有两个常年只住一半人，团长每年都要向联邦议院国防委员会解释空着的床位。2041 年检查站和羁押教范改写以后，训练营的第九周加了一门「对待平民」课，由退役的下谷老兵和人权专员公署的人一起讲。新兵结业那天，家长们在营区外的白蜡树林里等着，团里的军乐队只奏一支曲子，是第一任团长写的进行曲。"
+      en: "The Recruit Training Regiment runs a conscript's first ten weeks. Its headquarters and four training battalions are in Brezovitsa County outside Yasenkovo, and the other two are at Gornava and Briane so that recruits for the mountain and coastal units train near their future posts. With more than half of each year's young people now choosing civilian service, two of its six battalions stand half empty, and every year the regimental commander must explain the empty beds to the Defence Committee of the Federal Assembly. Since the checkpoint and detention manuals were rewritten in 2041, the ninth week has included a course on the treatment of civilians, taught jointly by retired Lower Valley veterans and staff from the Human Rights Commissioner's office. On passing-out day the parents wait in the ash wood outside the training area, and the regimental band plays only one tune, a march written by the first regimental commander."
+
+  - id: mil_dexhtg
+    state: div_mxk885
+    parent: mil_ma26cv
+    type: other
+    names: {zh: "陆军训练司令部士官学校", en: "Army NCO School"}
+    aliases: {zh: ["陆军士官学校", "联邦陆军士官学校"], en: ["NCO School of the Army Training Command"]}
+    founded: "1983"
+    hq: div_n30cd1
+    garrisons: [poi_3psmeb]
+    strength: 1000
+    commander:
+      title: {zh: "校长", en: "Commandant"}
+      name: {zh: "姆拉登·奥夫西亚克", en: "Mladen Ovsyak"}
+    offices:
+      - title: {zh: "副校长", en: "Deputy Commandant"}
+        name: {zh: "索波·泰夫扎泽", en: "Sopo Tevzadze"}
+    motto: {zh: "先学会带一个班", en: "First learn to lead a section"}
+    equipment:
+      zh: "雷奇察县的校舍和教学营地，下士和中士两级课程，以及驻戈尔纳瓦高原冬季训练场的高原训练队。"
+      en: "The school buildings and training camp in Rechitsa County, the corporal's and sergeant's courses, and the Plateau Training Team at the Gornava Plateau Winter Training Area."
+    notes:
+      zh: "士官学校培养陆军的下士和中士，校舍在亚森科沃城北雷奇察县的一座旧锯木厂旁，陆军里一大半的班长和排军士都在这里上过课。2033 年训练司令部把戈尔纳瓦高原的高原训练队划归士官学校，从此中士课程的最后三周在零下二十度的雪地里度过，学员管那三周叫「上山」。陆军总军士长[[per_4ghz29]]年轻时在这里教过山地课程，教学楼走廊尽头的那副旧滑雪板据说就是他留下的。学校每年给托尔卡和下谷回来的士官开一期复训班，课上不讲战术，只让他们互相讲自己遇到过的事。"
+      en: "The NCO School trains the Army's corporals and sergeants. Its buildings stand beside an old sawmill in Rechitsa County north of Yasenkovo, and more than half the Army's section leaders and platoon sergeants have sat in its classrooms. In 2033 the Training Command put the Plateau Training Team at Gornava under the school, and since then the last three weeks of the sergeant's course are spent in the snow at twenty below, which the students call going up the mountain. The Senior Chief Warrant Officer of the Federal Armed Forces, [[per_4ghz29]], taught the mountain course here as a young man, and the old pair of skis at the end of the teaching block's corridor is said to be his. Each year the school runs a refresher course for NCOs back from Torka and the Lower Valley, at which no tactics are taught: they only tell one another what they have been through."
+
+  - id: mil_ptycck
+    state: div_mxk885
+    parent: mil_wdy7sh
+    type: other
+    names: {zh: "第一战斗机联队飞行大队", en: "Flying Group of the 1st Fighter Wing"}
+    aliases: {zh: ["第一战斗机联队飞行大队", "德雷日察飞行大队"], en: ["1st Fighter Wing Flying Group", "Drezhitsa Flying Group"]}
+    founded: "1972"
+    hq: poi_ftpgbh
+    strength: 1000
+    commander:
+      title: {zh: "飞行大队长", en: "Commander of the Flying Group"}
+      name: {zh: "米洛什·列斯科维奇", en: "Milosh Leskovich"}
+    offices:
+      - title: {zh: "飞行副大队长", en: "Deputy Commander of the Flying Group"}
+        name: {zh: "林若曦", en: "Lin Ruoxi"}
+    motto: {zh: "两架永远在跑道头", en: "Two always at the runway's end"}
+    equipment:
+      zh: "第 1、第 2、第 3 三个战斗机中队约四十架多用途战斗机，一个教练机中队，任务规划和飞行模拟中心。"
+      en: "About forty multirole fighters in the 1st, 2nd and 3rd Fighter Squadrons, a trainer squadron and the mission planning and flight simulator centre."
+    notes:
+      zh: "飞行大队是第一战斗机联队的作战部分，三个战斗机中队和一个教练机中队都归它指挥，每天由一个中队负责首都上空的值班，两架战斗机挂弹停在跑道头的掩体里。第 2 战斗机中队是空军总监[[per_jztsr9]]和副联队长[[per_bxa0sy]]先后带过的中队，中队的值班室墙上挂着历任中队长的头盔。2035 年布拉什科冲突中，第 1 战斗机中队在停火线以北巡逻，那年秋天一架战斗机被对面的防空雷达锁定后奉命返航，这段录音至今是新飞行员的第一课。大队里的飞行员每年夏天给德雷日察的中学生开一次开放日，乳品合作社照例送来一车奶酪。"
+      en: "The Flying Group is the operational half of the 1st Fighter Wing, commanding its three fighter squadrons and the trainer squadron; each day one squadron holds the alert over the capital, with two armed fighters in the shelters at the runway's end. The 2nd Fighter Squadron was commanded in turn by the Inspector of the Air Force, [[per_jztsr9]], and by the deputy wing commander, [[per_bxa0sy]], and the helmets of all its commanders hang on the wall of its alert room. In the Brashko Conflict of 2035 the 1st Fighter Squadron patrolled north of the ceasefire line, and that autumn one of its fighters, locked on by the air-defence radar on the other side, was ordered home; the recording is still the first lesson for new pilots. Every summer the group's pilots hold an open day for Drezhitsa's secondary-school pupils, and the dairy co-operative always sends a lorryload of cheese."
+
+  - id: mil_917xmb
+    state: div_mxk885
+    parent: mil_wdy7sh
+    type: other
+    names: {zh: "德雷日察空军基地大队", en: "Drezhitsa Air Base Group"}
+    aliases: {zh: ["德雷日察空军基地勤务大队", "第一战斗机联队基地大队"], en: ["Drezhitsa Base Group", "1st Fighter Wing Base Group"]}
+    founded: "1972"
+    hq: poi_ftpgbh
+    garrisons: [poi_ftpgbh, poi_aydfvx, poi_k6qfc2]
+    strength: 1150
+    commander:
+      title: {zh: "基地司令", en: "Base Commander"}
+      name: {zh: "达尼洛·扎戈里奇", en: "Danilo Zagorich"}
+    offices:
+      - title: {zh: "基地副司令", en: "Deputy Base Commander"}
+        name: {zh: "佐拉娜·列奇奇", en: "Zorana Rechich"}
+    motto: {zh: "飞机落地，我们起飞", en: "When they land, we take off"}
+    equipment:
+      zh: "飞机维修中队、弹药中队、基地警卫中队、消防救援队和空管站，管着德雷日察空军靶场和空军弹药库。"
+      en: "An aircraft maintenance squadron, a munitions squadron, a base security squadron, the fire and rescue team and the air traffic control station, with the Drezhitsa air weapons range and air munitions store in its care."
+    notes:
+      zh: "基地大队管德雷日察空军基地的一切地面事务：维修、弹药、警卫、消防和空管，基地司令同时是第一战斗机联队的第三号人物。联队长[[per_y0hkmf]]当过四年基地司令，他留下的规矩是每个新来的地勤军官先在靶场的草坡上走一遍，捡一次弹壳。基地的围墙外就是韦特尔尼克县的奶牛场，夜里战斗机试车的噪音常引来投诉，大队专门设了一名军官接听农户的电话。弹药中队守着靶场边的空军弹药库，2039 年一次雷击引起草坡起火，中队用推土机挖出防火带，弹药库毫发无损。"
+      en: "The Base Group runs everything on the ground at Drezhitsa Air Base: maintenance, munitions, security, fire and rescue and air traffic control; its base commander is the third figure in the 1st Fighter Wing. The wing commander, [[per_y0hkmf]], was base commander for four years and left the rule that every newly arrived ground officer first walks the grass slope of the range and picks up spent cartridges. Beyond the perimeter fence lie the dairy farms of Vetrnik County, and the noise of fighters running up their engines at night brings so many complaints that the group keeps an officer just to answer the farmers' calls. The munitions squadron guards the air munitions store beside the range; when lightning set the slope alight in 2039 the squadron cut a firebreak with bulldozers and the store came through untouched."
+
+  - id: mil_24gq77
+    state: div_mxk885
+    parent: mil_qg5r31
+    type: other
+    names: {zh: "空军雷达大队", en: "Radar Group"}
+    aliases: {zh: ["联邦空军雷达大队", "防空和雷达司令部雷达大队"], en: ["Radar Group of the Federal Air Force"]}
+    founded: "1986"
+    hq: poi_3nryj1
+    garrisons: [poi_3nryj1, poi_qgqj9f, poi_y4wds3]
+    strength: 1000
+    commander:
+      title: {zh: "雷达大队长", en: "Commander of the Radar Group"}
+      name: {zh: "伊涅斯·索维奇", en: "Ines Sovich"}
+    offices:
+      - title: {zh: "雷达副大队长", en: "Deputy Commander of the Radar Group"}
+        name: {zh: "萨穆伊尔·克列尼奇", en: "Samuil Klenich"}
+    motto: {zh: "海上没有看不见的船", en: "No ship at sea unseen"}
+    equipment:
+      zh: "第 1、第 2、第 3 三个雷达营，五座远程雷达站：斯特拉日山顶、布里亚涅海岸、卡梅尼西海、戈尔纳瓦高原和首都北面的平原站，以及与塞韦尔纳交换数据的线路。"
+      en: "Three radar battalions, the 1st, 2nd and 3rd, and five long-range radar stations, at the Strazh summit, on the Briane coast, at Kameni facing the western sea, on the Gornava Plateau and on the plain north of the capital, with the data link to Severna."
+    notes:
+      zh: "雷达大队管全国五座远程雷达站，三个雷达营各守一片：第 1 雷达营在首都平原和戈尔纳瓦高原，第 2 雷达营在布里亚涅海岸和卡梅尼群岛，第 3 雷达营在斯特拉日山顶。第 3 雷达营的营长是司令部里的晋升阶梯，现任司令[[per_g4abgx]]和参谋长[[per_6zpder]]都当过这个营长。戈尔纳瓦高原雷达站冬天常被大雪围困，补给要靠第一运输联队空投，站里的人每年元旦给投送的机组寄一张手绘贺卡。2040 年与塞韦尔纳的雷达数据交换生效以后，大队的值班表里多了一个北方航道的核对班，夜班的人要在凌晨三点和塞韦尔纳的同行通一次电话。"
+      en: "The Radar Group runs the country's five long-range radar stations, each of its three radar battalions keeping its own stretch: the 1st on the capital's plain and the Gornava Plateau, the 2nd on the Briane coast and the Kameni Isles, and the 3rd on the summit at Strazh. Command of the 3rd Radar Battalion is the command's ladder to promotion: the present commander, [[per_g4abgx]], and the chief of staff, [[per_6zpder]], both held it. The Gornava Plateau station is often cut off by snow in winter and is supplied by airdrops from the 1st Transport Wing, and every New Year its crew send the aircrews a hand-drawn card. Since the radar data exchange with Severna came into force in 2040, the group's roster has included a northern sea-lane checking watch, and the night shift telephones its Severnan counterparts at three in the morning."
+
+  - id: mil_mx6jwj
+    state: div_mxk885
+    parent: mil_qg5r31
+    type: other
+    names: {zh: "空军防空导弹大队", en: "Air Defence Missile Group"}
+    aliases: {zh: ["联邦空军防空导弹大队", "防空和雷达司令部防空导弹大队"], en: ["Air Defence Missile Group of the Federal Air Force"]}
+    founded: "1986"
+    hq: poi_5grs8c
+    garrisons: [poi_5grs8c]
+    strength: 950
+    commander:
+      title: {zh: "防空导弹大队长", en: "Commander of the Air Defence Missile Group"}
+      name: {zh: "拉多米尔·切斯蒂奇", en: "Radomir Chestich"}
+    offices:
+      - title: {zh: "防空导弹副大队长", en: "Deputy Commander of the Air Defence Missile Group"}
+        name: {zh: "阿米尔·西纳诺维奇", en: "Amir Sinanovich"}
+    motto: {zh: "最后一道网", en: "The last net"}
+    equipment:
+      zh: "第 5、第 6、第 7 三个防空导弹营，中程防空导弹发射车二十四辆，近程防空系统和机动雷达；第 5 营守首都，第 6 营守布里亚涅，第 7 营守斯特拉日。"
+      en: "Three air-defence missile battalions, the 5th, 6th and 7th, with 24 medium-range missile launchers, short-range systems and mobile radars; the 5th guards the capital, the 6th Briane and the 7th Strazh."
+    notes:
+      zh: "防空导弹大队指挥全国三个防空导弹营，大队部设在斯特拉日防空导弹阵地，因为最老也最忙的第 7 防空导弹营就驻在那里。第 7 营由空军和海军共同指挥，营里的雷达画面同时送给近海舰队司令部，历任营长都说自己学会了「用两种语言写同一份报告」。第 5 营的发射车平时停在首都北郊的树林里，每年宪法日前一周会开到联邦广场旁边展出，孩子们排队爬上驾驶室。大队从组建起没有真正发射过一枚导弹，每两年在斯特拉日外海的靶场打一次实弹，靶机的残骸由海岸警卫队捞回来，挂在大队部的门厅里。"
+      en: "The Air Defence Missile Group commands the country's three air-defence missile battalions from the Strazh missile site, where the oldest and busiest of them, the 7th Air Defence Missile Battalion, is stationed. The 7th is under joint Air Force and Navy command and its radar picture also goes to Coastal Fleet headquarters; every one of its commanders says they learned to write the same report in two languages. The 5th Battalion's launchers are parked in the woods north of the capital and are shown beside Federation Square in the week before Constitution Day, when children queue to climb into the cabs. Since it was formed the group has never fired a missile in earnest; every two years it holds a live shoot on the range off Strazh, and the wreckage of the target drones, fished out by the Coast Guard, hangs in the group's entrance hall."
+
+  - id: mil_3eaz42
+    state: div_mxk885
+    parent: mil_vcq275
+    type: battalion
+    names: {zh: "南塔拉什驻军营", en: "South Talash Garrison Battalion"}
+    aliases: {zh: ["南塔拉什殖民地驻军营", "佐瓦里驻军营"], en: ["South Talash Colony Garrison Battalion", "Zovari Garrison Battalion"]}
+    founded: "1972"
+    hq: bld_xfqccv
+    zone: [div_x19gwh]
+    colour: "#A6809F"
+    strength: 640
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "普拉缅·斯涅扎克", en: "Plamen Snezhak"}
+    offices:
+      - title: {zh: "营军士长", en: "Battalion Chief Warrant Officer"}
+        name: {zh: "叶卡特丽娜·里巴里奇", en: "Yekaterina Ribarich"}
+    motto: {zh: "一年一换，规矩不换", en: "The men change every year; the rules never do"}
+    equipment:
+      zh: "营部连、一个轮式装甲连和每年从本土轮换来的三个步兵连，轮式装甲车十二辆，不配重炮。"
+      en: "A headquarters company, a wheeled armoured company and three rifle companies rotated each year from the mainland, with twelve wheeled armoured vehicles and no heavy artillery."
+    notes:
+      zh: "南塔拉什驻军营是驻军司令部手里唯一的步兵力量，营部、营部连和轮式装甲连常驻总督山区，三个步兵连每年从本土各师抽调轮换，第 1 步兵师的连队来得最多。营长和营军士长两年一任，新来的连队到岛上第一天由营军士长带着走一遍总督府检查站和港口那几条街，告诉他们哪里不能停车、哪里不能举枪。驻军与人民民兵约定不在检查站前持枪对峙，营里的规矩是巡逻队在检查站前五十米就把枪口朝下。官兵不准在岛上过夜外出，营部的院子里因此有一个全殖民地最好的篮球场。"
+      en: "The South Talash Garrison Battalion is the only infantry the Garrison Command has. Its headquarters, headquarters company and wheeled armoured company are permanently on Governor's Hill, while three rifle companies come each year from divisions on the mainland, most often from the 1st Infantry Division. The battalion commander and the battalion chief warrant officer serve two years each, and on a new company's first day on the island the chief warrant officer walks it round the Governor's Residence checkpoint and the few streets by the harbour, showing where vehicles may not stop and where no rifle may be raised. The garrison and the People's Militia have an understanding never to face each other with weapons in front of the checkpoint, and the battalion's rule is that patrols point their muzzles down fifty metres before reaching it. Soldiers may not leave barracks overnight on the island, so the battalion yard has the best basketball court in the colony."
+
+  - id: mil_e3yp9w
+    state: div_mxk885
+    parent: mil_vcq275
+    type: guard
+    names: {zh: "总督府和港口警卫队", en: "Residence and Harbour Guard Detachment"}
+    aliases: {zh: ["南塔拉什总督府警卫队", "总督府警卫连"], en: ["Governor's Residence Guard Company", "South Talash Residence and Harbour Guard"]}
+    founded: "2037.03"
+    hq: poi_fc2cgt
+    garrisons: [poi_fc2cgt, poi_e1w6q4]
+    strength: 300
+    commander:
+      title: {zh: "队长", en: "Detachment Commander"}
+      name: {zh: "利迪娅·赫梅拉克", en: "Lidiya Hmelak"}
+    offices:
+      - title: {zh: "副队长", en: "Deputy Detachment Commander"}
+        name: {zh: "列奥·斯卡利奇", en: "Leo Skalich"}
+    motto: {zh: "门口站稳，海上看清", en: "Steady at the gate, clear-eyed at sea"}
+    equipment:
+      zh: "总督府警卫连和一个巡逻艇分队，小型巡逻艇六艘，总督府检查站的车辆检查设备。"
+      en: "The Governor's Residence guard company and a patrol boat detachment with six small patrol boats, and the vehicle inspection equipment at the Governor's Residence checkpoint."
+    notes:
+      zh: "总督府和港口警卫队 2037 年由原来的总督府警卫连和新组建的巡逻艇分队合编而成，那时港口封锁刚开始一年，驻军需要自己的船守住总督府下面的码头。警卫连守着总督府大门和山下的检查站，总督[[per_dvxvvg]]每天早上出门时都和站岗的士兵打招呼，记得住大部分人的名字。巡逻艇分队只在佐瓦里港内和总督府码头一带巡逻，外海的封锁归海岸警卫队南塔拉什巡逻大队，两家共用港里的一个加油码头。警卫队里流传着一个规矩：检查站前排队的岛民里如果有抱孩子的，先让他们过。"
+      en: "The Residence and Harbour Guard Detachment was formed in 2037 by joining the old Governor's Residence guard company to a newly raised patrol boat detachment, a year into the blockade of the ports, when the garrison needed boats of its own to hold the quay below the Residence. The guard company holds the Residence gates and the checkpoint at the foot of the hill; the Governor, [[per_dvxvvg]], greets the sentries every morning as he goes out and knows most of them by name. The boat detachment patrols only inside the Port of Zovari and off the Residence quay, the blockade at sea belonging to the Coast Guard's South Talash Patrol Group, with which it shares a fuelling berth in the harbour. The detachment keeps one unwritten rule: islanders queuing at the checkpoint with a child in their arms go through first."
+
+  - id: mil_zjcje3
+    state: div_mxk885
+    parent: mil_e488p1
+    type: coast_guard
+    names: {zh: "西部司令部布里亚涅海岸大队", en: "Briane Coast Group of the Western Command"}
+    aliases: {zh: ["边防和海岸警卫队布里亚涅海岸大队", "布里亚涅海岸警卫大队"], en: ["Briane Coast Group", "Briane Coast Group of the Border and Coast Guard"]}
+    founded: "1973"
+    hq: poi_w6naaj
+    zone: [div_731j92, div_3nnr49, div_nx977v, div_b8qdc9, div_ew0789]
+    colour: "#3F8F98"
+    strength: 3400
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "韦德兰·卡梅尼亚克", en: "Vedran Kamenyak"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "尼科尔·贝列吉奇", en: "Nikol Beregich"}
+    motto: {zh: "港口是门，海岸是墙", en: "The harbour is the door, the coast the wall"}
+    equipment:
+      zh: "布里亚涅海岸警卫站和加莱亚站，巡逻艇约十八艘、远海巡逻船四艘、救援船四艘，布里亚涅港的集装箱检查场和游轮码头的检查台。"
+      en: "The Briane Coast Guard Station and Galeya Station, with about eighteen patrol boats, four offshore patrol vessels and four rescue ships, the container inspection yard in Briane harbour and the inspection desks at the cruise terminal."
+    notes:
+      zh: "布里亚涅海岸大队负责西部司令部在本岛的整段海岸，从布里亚涅港到波莫里扬、斯卡利纳和洛扎维的海湾，再到加莱亚的渔港，大队部就在司令部的山坡营区里。大队四分之三的人手花在港口检查上：布里亚涅深水港每天进出几十艘集装箱船，夏天波莫里扬的游轮码头一天要查上万名旅客。参谋长[[per_h523gb]]推行的集装箱抽检就是在这个大队先做起来的，港务局抱怨了好几年，后来又承认走私少了。夏天大队和海军陆战营一起在布里亚涅的海滩上值救生班，这一传统已经有三十年。"
+      en: "The Briane Coast Group covers the Western Command's whole stretch of mainland coast, from Briane harbour past the bays of Pomoryan, Skalina and Lozavy to the fishing harbour of Galeya, with its headquarters in the command's hillside compound. Three quarters of its people work on port inspection: dozens of container ships use the Briane deep-water port every day, and in summer the cruise terminal at Pomoryan checks more than ten thousand passengers a day. The container spot checks pushed through by the chief of staff, [[per_h523gb]], began in this group; the port authority complained for years, then admitted that smuggling had fallen. In summer the group and the marine battalion keep lifeguard watches together on the beaches of Briane, a custom thirty years old."
+
+  - id: mil_2xxxkp
+    state: div_mxk885
+    parent: mil_zjcje3
+    type: coast_guard
+    names: {zh: "布里亚涅海岸警卫站", en: "Briane Coast Guard Station"}
+    aliases: {zh: ["边防和海岸警卫队布里亚涅站", "布里亚涅海警站"], en: ["Briane Station of the Border and Coast Guard"]}
+    founded: "1973"
+    hq: div_stn3wa
+    zone: [div_731j92]
+    colour: "#5FA7AE"
+    strength: 1900
+    commander:
+      title: {zh: "站长", en: "Head of Station"}
+      name: {zh: "克里斯蒂娜·伊兹沃里奇", en: "Kristina Izvorich"}
+    offices:
+      - title: {zh: "副站长", en: "Deputy Head of Station"}
+        name: {zh: "博尔纳·普罗科皮奇", en: "Borna Prokopich"}
+    motto: {zh: "每个集装箱都可能被打开", en: "Any container may be opened"}
+    equipment:
+      zh: "巡逻艇十二艘、远海巡逻船四艘，布里亚涅港集装箱检查场的扫描门和检查犬队，船坞区的码头和维修车间。"
+      en: "Twelve patrol boats and four offshore patrol vessels, the scanning gates and dog teams of the Briane harbour container inspection yard, and the quays and workshops in the dockyard district."
+    notes:
+      zh: "布里亚涅海岸警卫站是西部司令部最大的站，码头在布罗多格拉德区的老船坞旁，与海军布里亚涅基地隔一道防波堤。站里一半的人在港口检查集装箱和登临来船，另一半开巡逻艇和远海巡逻船，远海巡逻船一出海就是十天，船员管回港叫「上岸过周末」。中国投资扩建港区以后，新码头的检查由本站和港务局合办，站长每周要去港务局开一次会。站里最老的一艘巡逻艇是 1980 年代造的，退役了两次又被拉回来当训练艇，艇身上的油漆已经刷了十几层。"
+      en: "The Briane Coast Guard Station is the Western Command's largest. Its quay lies beside the old dockyard in Brodograd District, a breakwater away from the Navy's Briane Naval Base. Half its people inspect containers and board incoming ships in the harbour and the other half crew the patrol boats and offshore patrol vessels; an offshore patrol lasts ten days, and the crews call coming home going ashore for the weekend. Since Chinese investment enlarged the port, inspections at the new terminal are run jointly by the station and the port authority, and the head of station attends a meeting there every week. Its oldest patrol boat was built in the 1980s, has been retired twice and brought back twice as a training boat, and wears more than a dozen coats of paint."
+
+  - id: mil_33rx6h
+    state: div_mxk885
+    parent: mil_zjcje3
+    type: coast_guard
+    names: {zh: "西部司令部加莱亚站", en: "Galeya Station of the Western Command"}
+    aliases: {zh: ["边防和海岸警卫队加莱亚站", "加莱亚救生站"], en: ["Galeya Station", "Galeya Lifeboat Station"]}
+    founded: "1973"
+    hq: div_7gxh7z
+    zone: [div_3nnr49, div_nx977v, div_b8qdc9, div_ew0789]
+    colour: "#2A6E78"
+    strength: 1000
+    commander:
+      title: {zh: "站长", en: "Head of Station"}
+      name: {zh: "托比亚斯·布罗达里奇", en: "Tobias Brodarich"}
+    offices:
+      - title: {zh: "副站长", en: "Deputy Head of Station"}
+        name: {zh: "拉拉·梅达克", en: "Lara Medak"}
+    motto: {zh: "风越大，船越要出去", en: "The harder the wind, the surer we sail"}
+    equipment:
+      zh: "救援船四艘、全天候救生艇八艘、巡逻艇六艘，波莫里扬游艇港和斯卡利纳海湾的两个救生艇分站。"
+      en: "Four rescue ships, eight all-weather lifeboats and six patrol boats, with lifeboat sub-stations at the Pomoryan yacht harbour and in the bay below Skalina."
+    notes:
+      zh: "加莱亚站管布里亚涅以南的海岸和海湾，是西部司令部的救生站，站里的人自称「救生艇的人」，不大愿意被叫作边防。2028 年冬天渡轮在加莱亚港外搁浅，站里的救援船在风浪里接下全部一百七十名乘客，指挥那次救援的就是现任西部司令[[per_7ggmyh]]，站里的值班室至今挂着那天的潮汐表。搜救中心主任[[per_qkd2zk]]年轻时在这里当了八年救生艇艇长，她留下的规矩是新艇员第一次出海前要在港池里翻一次船。加莱亚的渔民和罐头厂工人每年海岸节都请站里的船打头绕湾航行。"
+      en: "Galeya Station covers the coast and bays south of Briane and is the Western Command's lifeboat station; its people call themselves lifeboat men and women and do not much like being called border guards. In the winter of 2028, when a ferry went aground off Galeya, the station's rescue ship took off all 170 passengers in a gale under the man who is now the Western Command's commander, [[per_7ggmyh]], and the duty room still displays the tide table for that day. The head of the rescue coordination centre, [[per_qkd2zk]], spent eight years here as a lifeboat coxswain and left the rule that new crew capsize a boat once in the harbour basin before they first go to sea. Every year at the coast festival Galeya's fishermen and cannery workers ask the station's boats to lead the procession round the bay."
+
+  - id: mil_x18bzy
+    state: div_mxk885
+    parent: mil_e488p1
+    type: coast_guard
+    names: {zh: "西部司令部卡梅尼群岛大队", en: "Kameni Isles Group of the Western Command"}
+    aliases: {zh: ["边防和海岸警卫队卡梅尼群岛大队", "卡梅尼海岸警卫大队"], en: ["Kameni Isles Group", "Kameni Isles Group of the Border and Coast Guard"]}
+    founded: "1973"
+    hq: div_p3ahpq
+    zone: [div_9vy2wt, div_medgx0, div_kjf3pv]
+    colour: "#1E6576"
+    strength: 1800
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "普拉梅娜·布兰科维奇", en: "Plamena Brankovich"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "马林·格拉尼恰克", en: "Marin Granichak"}
+    motto: {zh: "岛上的海，也是岛上人的", en: "The islands' sea belongs to the islanders too"}
+    equipment:
+      zh: "卡梅尼群岛海岸站和卡梅尼渔业执法组，巡逻艇约十二艘、救援船一艘，三个海岸站和卡梅尼东岬灯塔旁的观察哨。"
+      en: "The Kameni Isles Coastal Stations and the Kameni Fisheries Enforcement Team, with about twelve patrol boats and a rescue ship, three coastal stations and the lookout beside the Kameni East Point Lighthouse."
+    notes:
+      zh: "卡梅尼群岛大队负责群岛周围的海域，大队部在卡梅尼城诺沃西德罗区的老海关大楼里，从窗口能看见渡轮码头。群岛的渔民与警卫队为渔业执法争吵了几十年，副总监[[per_mdn2xt]]年轻时在这里谈出的禁渔期划分表至今仍在使用，2042 年起群岛自治政府的观察员每周来大队部翻一次罚单。大队里一半以上的人是岛民，说卡梅尼方言，本岛来的军官头一年常常听不懂无线电里的话。冬天风暴季节小岛断航，大队的巡逻艇给岛上送邮件和药品，渔民们说这是警卫队一年里唯一招人喜欢的时候。"
+      en: "The Kameni Isles Group covers the waters round the islands from the old customs house in Kameni's Novo Sidro District, whose windows look out on the ferry terminal. The islands' fishermen and the Guard have quarrelled over fisheries enforcement for decades; the table of closed seasons that the Deputy Director, [[per_mdn2xt]], negotiated here as a young officer is still in use, and since 2042 the observer from the islands' autonomous government has come in every week to go through the fines. More than half the group are islanders who speak the Kameni dialect, and officers from the mainland often cannot follow the radio in their first year. When winter storms cut the small islands off, the group's patrol boats carry their post and medicines, which the fishermen say is the one time of year the Guard is popular."
+
+  - id: mil_rk4nwe
+    state: div_mxk885
+    parent: mil_x18bzy
+    type: coast_guard
+    names: {zh: "卡梅尼群岛海岸站", en: "Kameni Isles Coastal Stations"}
+    aliases: {zh: ["卡梅尼群岛沿岸各站", "卡梅尼三个海岸站"], en: ["Kameni coastal stations", "Kameni Isles coastal stations"]}
+    founded: "1973"
+    hq: div_r79vjq
+    zone: [div_9vy2wt, div_medgx0, div_kjf3pv]
+    colour: "#4E9FB3"
+    garrisons: [poi_cqpdkz]
+    strength: 950
+    commander:
+      title: {zh: "站长", en: "Head of the Coastal Stations"}
+      name: {zh: "尼基塔·日特尼亚克", en: "Nikita Zhitnyak"}
+    offices:
+      - title: {zh: "副站长", en: "Deputy Head of the Coastal Stations"}
+        name: {zh: "维奥拉·斯图德纳克", en: "Viola Studenak"}
+    motto: {zh: "灯塔亮着，我们醒着", en: "While the lighthouse burns, we are awake"}
+    equipment:
+      zh: "卡梅尼、里巴尔纳和索兰卡三个海岸站，巡逻艇八艘、救援船一艘，东岬灯塔旁的观察哨和岸基雷达。"
+      en: "The three coastal stations at Kameni, Ribarna and Solanka, with eight patrol boats, a rescue ship, the lookout beside the East Point Lighthouse and a shore radar."
+    notes:
+      zh: "卡梅尼群岛海岸站是三个海岸站的合称，卡梅尼、里巴尔纳和索兰卡各一个，归一名站长统管，站长坐镇卡梅尼城的别利卡门区。现任西部司令[[per_7ggmyh]]在这里当过五年站长，与群岛渔民吵了无数次，群岛自治政府派观察员常驻西部司令部就是他提的建议。三个站里，索兰卡站最小，只有两艘艇，站在盐田边上，夏天站里的人帮盐工收盐。东岬灯塔的观察哨夜里亮着灯，渔船回港时会对着它闪两下船灯，值班的人也闪两下回答。"
+      en: "The Kameni Isles Coastal Stations are three stations under one head, at Kameni, Ribarna and Solanka, with the head of stations based in Kameni's Beli Kamen District. The Western Command's present commander, [[per_7ggmyh]], was head of stations here for five years, quarrelled with the islands' fishermen countless times, and proposed that the islands' autonomous government keep an observer at the Western Command. The smallest of the three, Solanka, has only two boats and stands by the salt pans, and in summer its people help the salt workers bring in the salt. The lookout by the East Point Lighthouse keeps its lamp lit at night; fishing boats coming home flash their lights at it twice, and the watch flashes twice in reply."
+
+  - id: mil_p8qcs5
+    state: div_mxk885
+    parent: mil_x18bzy
+    type: coast_guard
+    names: {zh: "卡梅尼渔业执法组", en: "Kameni Fisheries Enforcement Team"}
+    aliases: {zh: ["卡梅尼渔业执法队", "西部司令部卡梅尼渔业执法组"], en: ["Kameni Fisheries Enforcement Team of the Western Command"]}
+    founded: "2019"
+    hq: div_bfmtpk
+    garrisons: [poi_y3xftd]
+    strength: 520
+    commander:
+      title: {zh: "组长", en: "Team Leader"}
+      name: {zh: "尼科·韦谢利奇", en: "Niko Veselich"}
+    offices:
+      - title: {zh: "副组长", en: "Deputy Team Leader"}
+        name: {zh: "拉法埃尔·科普里维奇", en: "Rafael Koprivich"}
+    motto: {zh: "罚单上写清楚是哪一条", en: "Every fine names its rule"}
+    equipment:
+      zh: "渔业执法艇六艘、两架巡逻无人机，里巴尔纳渔港的检查码头和渔获称重站。"
+      en: "Six fisheries enforcement boats, two patrol drones, and the inspection quay and catch-weighing station at Ribarna Fishing Harbour."
+    notes:
+      zh: "卡梅尼渔业执法组 2019 年从卡梅尼海岸站分出来，专管群岛渔场的配额、禁渔期和网眼检查，组部设在里巴尔纳渔港边的兹沃诺区，正对着鱼品加工厂。副总监[[per_mdn2xt]]、渔业执法处处长[[per_1sjbwj]]和南塔拉什巡逻大队长[[per_0g1njx]]都在这里当过组长或副组长，警卫队里说这个组是「挨骂最多、出人最多」的地方。组里的规矩是罚单上一定写明是哪一条规定、在哪个坐标，这是[[per_1sjbwj]]定下的。2042 年起群岛自治政府派驻的观察员与组里共同审核每一张罚单，渔民的申诉从此少了一半。"
+      en: "The Kameni Fisheries Enforcement Team was split off from the Kameni coastal stations in 2019 to deal only with quotas, closed seasons and net inspections in the islands' fishing grounds, and has its base in Ribarna's Zvono District beside the fishing harbour, facing the fish processing plant. The Deputy Director, [[per_mdn2xt]], the Head of Fisheries Enforcement, [[per_1sjbwj]], and the South Talash Patrol Group's commander, [[per_0g1njx]], all served here as team leader or deputy, and the Guard calls it the place that is cursed most and promotes most. Its rule, set by [[per_1sjbwj]], is that every fine names the regulation broken and the coordinates where it happened. Since 2042 the observer from the islands' autonomous government has reviewed every fine with the team, and fishermen's appeals have halved."
+
+  - id: mil_tfs18e
+    state: div_mxk885
+    parent: mil_h2tne9
+    type: battalion
+    names: {zh: "下谷检查站警备团第 1 检查站营", en: "1st Checkpoint Battalion"}
+    aliases: {zh: ["第 1 检查站营", "尼日多尔检查站营"], en: ["1st Checkpoint Battalion of the Lower Valley Checkpoint Regiment", "Nizhdol Checkpoint Battalion"]}
+    founded: "2021.03"
+    hq: poi_1ndxxy
+    garrisons: [poi_1ndxxy, poi_jbwt2s]
+    strength: 1050
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "达里奥·克拉伊奇", en: "Dario Krayich"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "埃莉科·卡兰迪亚", en: "Eliko Kalandia"}
+    motto: {zh: "三分钟，一张证", en: "Three minutes, one pass"}
+    equipment:
+      zh: "尼日多尔南路和北路两个检查站连，车辆扫描门四座、通行证查验终端约四十台、轮式装甲车十辆。"
+      en: "The Nizhdol South Road and North Road checkpoint companies, with four vehicle scanning gates, about forty pass-reading terminals and ten wheeled armoured vehicles."
+    notes:
+      zh: "第 1 检查站营守尼日多尔城南北两条公路上的检查站，营部和团部一起设在南路检查站，那是全下谷最大、离停火线最近的一座。团长[[per_w6zrby]]和副团长[[per_zhhbr9]]都当过这个营的营长，团军士长[[per_pv0v5p]]在营里当了八年营军士长，营里的人说这是团里的「老营」。「核查一张通行证标准用时三分钟」的告示牌最早就立在本营的南路检查站，起因是一位原居民老妇人在那里排了四个小时的队。营里的检查员要学两周特里瓦莱的地名和原居民的姓氏写法，好在终端上一次输对。"
+      en: "The 1st Checkpoint Battalion holds the checkpoints on the two roads south and north of Nizhdol; its headquarters shares the South Road checkpoint with the regiment's, the largest checkpoint in the Lower Valley and the nearest to the ceasefire line. The regimental commander, [[per_w6zrby]], and his deputy, [[per_zhhbr9]], both commanded it, and the regimental chief warrant officer, [[per_pv0v5p]], was its battalion chief warrant officer for eight years, so the regiment calls it the old battalion. The board giving three minutes as the standard time to check a pass first went up at its South Road checkpoint, after an elderly woman of the original inhabitants had queued there for four hours. Its inspectors spend two weeks learning Trivalean place names and how the original inhabitants spell their surnames, so as to get them right on the terminal the first time."
+
+  - id: mil_6e448t
+    state: div_mxk885
+    parent: mil_tfs18e
+    type: other
+    names: {zh: "尼日多尔南路检查站连", en: "Nizhdol South Road Checkpoint Company"}
+    aliases: {zh: ["南路检查站连", "第 1 检查站营南路连"], en: ["South Road Checkpoint Company"]}
+    founded: "2021.03"
+    hq: poi_1ndxxy
+    garrisons: [poi_1ndxxy]
+    strength: 480
+    commander:
+      title: {zh: "连长", en: "Company Commander"}
+      name: {zh: "列夫·尤尼奇", en: "Lev Yunich"}
+    offices:
+      - title: {zh: "副连长", en: "Deputy Company Commander"}
+        name: {zh: "米娅·科诺皮奇", en: "Mia Konopich"}
+    motto: {zh: "先说您好", en: "Good morning first"}
+    equipment:
+      zh: "南路检查站的六条车道、两座车辆扫描门和步行通道，十二台通行证查验终端，四辆轮式装甲车。"
+      en: "The six lanes, two vehicle scanning gates and footpath of the South Road checkpoint, twelve pass-reading terminals and four wheeled armoured vehicles."
+    notes:
+      zh: "南路检查站连把守尼日多尔城南通往停火线的南路检查站，每天过往的原居民有三四千人，多是到城南田里干活和去军政署医院看病的人。连里分三班倒，夜班的人最少，却要应付停火线方向来的救护车。团军士长[[per_pv0v5p]]在这里站了十二年岗，叫得出几百个每天来回的原居民的名字，连里新兵的第一课至今由他来上。检查站棚顶上住着一窝燕子，连里有人想拆，被连长拦下了，此后燕子回来的那一天成了连里的节日。"
+      en: "The South Road Checkpoint Company holds the South Road checkpoint on the way from Nizhdol to the ceasefire line, which three or four thousand original inhabitants pass each day, most of them going to their fields south of the town or to the Military Administration hospital. The company works three shifts; the night shift is the smallest but must deal with the ambulances coming from the direction of the line. The regimental chief warrant officer, [[per_pv0v5p]], stood guard here for twelve years and knows hundreds of the daily travellers by name, and he still gives the company's recruits their first lesson. A family of swallows nests under the checkpoint roof; someone once wanted the nest gone, the company commander stopped him, and the day the swallows return has been a company holiday ever since."
+
+  - id: mil_h394qv
+    state: div_mxk885
+    parent: mil_tfs18e
+    type: other
+    names: {zh: "尼日多尔北路检查站连", en: "Nizhdol North Road Checkpoint Company"}
+    aliases: {zh: ["第 1 检查站营北路连", "尼日多尔北路连"], en: ["North Road Checkpoint Company of Nizhdol"]}
+    founded: "2021.03"
+    hq: poi_jbwt2s
+    garrisons: [poi_jbwt2s]
+    strength: 410
+    commander:
+      title: {zh: "连长", en: "Company Commander"}
+      name: {zh: "洛列娜·亚斯特列比奇", en: "Lorena Yastrebich"}
+    offices:
+      - title: {zh: "副连长", en: "Deputy Company Commander"}
+        name: {zh: "哈桑·扎伊莫维奇", en: "Hasan Zaimovich"}
+    motto: {zh: "出谷的路也要守好", en: "The road out of the valley needs guarding too"}
+    equipment:
+      zh: "北路检查站的四条车道、一座车辆扫描门和货车检查场，十台通行证查验终端，三辆轮式装甲车。"
+      en: "The four lanes, vehicle scanning gate and lorry inspection yard of the North Road checkpoint, ten pass-reading terminals and three wheeled armoured vehicles."
+    notes:
+      zh: "北路检查站连守尼日多尔城北出谷的公路，那是下谷通往托尔卡和本岛的唯一一条大路，移民的货车、军政署的补给车队和获准出谷的原居民都从这里走。原居民出谷要凭提前申请的通行证，军政长官[[per_hgcdyt]]把审批从两周缩短到三天以后，北路检查站的队伍短了一大截。连里的货车检查场每天要查上百辆运葡萄和杏干的卡车，查到的走私多半是香烟，偶尔也有武器。冬天大雪封路时，连里的装甲车给困在半路的车辆开道，原居民司机和移民司机排在同一条队里。"
+      en: "The North Road Checkpoint Company guards the road out of the valley north of Nizhdol, the one main road from the Lower Valley to Torka and the rest of the island, used by settlers' lorries, the Military Administration's supply convoys and those original inhabitants allowed to leave. They need a pass applied for in advance, and since the Military Administrator, [[per_hgcdyt]], cut the wait from two weeks to three days the queue at the North Road checkpoint has shrunk a good deal. The lorry yard checks more than a hundred trucks of grapes and dried apricots a day; what it finds smuggled is mostly cigarettes, now and then weapons. When snow blocks the road in winter the company's armoured vehicles clear a way for stranded traffic, and the original inhabitants' drivers and the settlers' drivers wait in the same queue."
+
+  - id: mil_0xzne3
+    state: div_mxk885
+    parent: mil_h2tne9
+    type: battalion
+    names: {zh: "下谷检查站警备团第 2 检查站营", en: "2nd Checkpoint Battalion"}
+    aliases: {zh: ["第 2 检查站营", "普雷韦斯检查站营"], en: ["2nd Checkpoint Battalion of the Lower Valley Checkpoint Regiment", "Preves Checkpoint Battalion"]}
+    founded: "2021.03"
+    hq: poi_ds5skc
+    garrisons: [poi_ds5skc, poi_ph8rpw]
+    strength: 950
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "马克西姆·古萨里奇", en: "Maksim Gusarich"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "安德烈·奇日奇", en: "Andrey Chizhich"}
+    motto: {zh: "宽一点，但不松", en: "Easy, but never slack"}
+    equipment:
+      zh: "普雷韦斯东路和西路两个检查站连，车辆扫描门三座、通行证查验终端约三十台、轮式装甲车八辆。"
+      en: "The Preves East Road and West Road checkpoint companies, with three vehicle scanning gates, about thirty pass-reading terminals and eight wheeled armoured vehicles."
+    notes:
+      zh: "第 2 检查站营守普雷韦斯城东西两条公路上的检查站，营部设在东路检查站。普雷韦斯离停火线比尼日多尔远，检查一向松一些，人权专员的报告说这里的检查站「最接近正常的边境口岸」。营里规定，原居民的老人和孩子不必下车，查验员走到车窗前查证件，这一条后来被团里推广到所有检查站。普雷韦斯的双语小学开学以后，营里每天早上派人在西路检查站专门放行上学的孩子，孩子们管那个查验窗口叫「上学窗口」。"
+      en: "The 2nd Checkpoint Battalion holds the checkpoints on the two roads east and west of Preves, with its headquarters at the East Road checkpoint. Preves lies farther from the ceasefire line than Nizhdol and its checks have always been easier; the Human Rights Commissioner's report calls its checkpoints the closest thing in the valley to an ordinary border crossing. The battalion lets elderly people and children of the original inhabitants stay in their vehicles while the inspector comes to the window, a rule the regiment later spread to every checkpoint. Since the bilingual primary school opened in Preves, the battalion sends someone to the West Road checkpoint every morning just to wave the schoolchildren through, and the children call it the school window."
+
+  - id: mil_q4gd7n
+    state: div_mxk885
+    parent: mil_0xzne3
+    type: other
+    names: {zh: "普雷韦斯东路检查站连", en: "Preves East Road Checkpoint Company"}
+    aliases: {zh: ["东路检查站连", "第 2 检查站营东路连"], en: ["East Road Checkpoint Company"]}
+    founded: "2021.03"
+    hq: poi_ds5skc
+    garrisons: [poi_ds5skc]
+    strength: 420
+    commander:
+      title: {zh: "连长", en: "Company Commander"}
+      name: {zh: "博扬娜·列帕克", en: "Boyana Repak"}
+    offices:
+      - title: {zh: "副连长", en: "Deputy Company Commander"}
+        name: {zh: "马特奥·博日奇", en: "Mateo Bozhich"}
+    motto: {zh: "渡口那边也是人", en: "There are people across the ferry too"}
+    equipment:
+      zh: "东路检查站的四条车道、一座车辆扫描门，九台通行证查验终端，三辆轮式装甲车，老渡口的一个步行检查点。"
+      en: "The four lanes and vehicle scanning gate of the East Road checkpoint, nine pass-reading terminals, three wheeled armoured vehicles and a foot checkpoint at the old ferry."
+    notes:
+      zh: "东路检查站连把守普雷韦斯城东的公路和老渡口石阶旁的步行检查点，过往的多是到河对岸荒葡萄坡和渡口酒庄干活的人。渡口酒庄的老窖里还存着战前主人留下的酒，移民经营者不敢动，连里的人路过时也只是看一眼。连里有一半的检查员会说几句特里瓦莱的阿尔沙韦提话，是驻在这里的老兵一代一代教下来的。每年停火纪念日，连里奉命在老渡口加派人手，连长总是自己站在石阶最下面一级。"
+      en: "The East Road Checkpoint Company guards the road east of Preves and the foot checkpoint beside the Old Ferry Stairs, used mostly by people going to work on the abandoned vineyard slopes across the river and at the Ferry Wine Estate. The estate's old cellar still holds the wine of its pre-war owners, which the settler who runs it dares not touch, and the company's people only glance at it as they pass. Half the company's inspectors speak some Trivalean Arshavetian, handed down by one generation of old hands after another. Every Ceasefire Day the company is ordered to strengthen the post at the old ferry, and the company commander always stands on the lowest step herself."
+
+  - id: mil_0yd395
+    state: div_mxk885
+    parent: mil_0xzne3
+    type: other
+    names: {zh: "普雷韦斯西路检查站连", en: "Preves West Road Checkpoint Company"}
+    aliases: {zh: ["西路检查站连", "第 2 检查站营西路连"], en: ["West Road Checkpoint Company"]}
+    founded: "2021.03"
+    hq: poi_ph8rpw
+    garrisons: [poi_ph8rpw]
+    strength: 380
+    commander:
+      title: {zh: "连长", en: "Company Commander"}
+      name: {zh: "巴恰纳·列赫维亚什维利", en: "Bachana Rekhviashvili"}
+    offices:
+      - title: {zh: "副连长", en: "Deputy Company Commander"}
+        name: {zh: "蒂洪·卢吉奇", en: "Tikhon Lugich"}
+    motto: {zh: "上学的孩子先走", en: "Schoolchildren first"}
+    equipment:
+      zh: "西路检查站的三条车道、一座车辆扫描门，八台通行证查验终端，两辆轮式装甲车。"
+      en: "The three lanes and vehicle scanning gate of the West Road checkpoint, eight pass-reading terminals and two wheeled armoured vehicles."
+    notes:
+      zh: "西路检查站连守普雷韦斯城西通往新洛扎定居点和河谷上游村子的公路，这里是原居民村子和移民定居点挨得最近的地方，检查站夹在两边中间。普雷韦斯双语小学开学以后，每天早上七点半连里专开一个窗口放行上学的孩子，原居民和移民的孩子从同一个窗口过。定居点自卫队不得越出定居点，夜里的巡逻归定居点警备营，连里和警备营在检查站后面共用一间值班室。连长每月和上游村子的长老喝一次咖啡，长老说这是谷里唯一准时的约会。"
+      en: "The West Road Checkpoint Company guards the road west of Preves towards the Novaloza Settlement and the upriver villages; here the original inhabitants' villages and the settlers' settlement lie closest together, and the checkpoint sits between them. Since the bilingual primary school opened, the company opens a window just for schoolchildren at half past seven every morning, and the children of original inhabitants and settlers go through the same window. The settlements' self-defence groups may not go beyond the settlements, so night patrols belong to the Settlement Guard Battalion, and the company shares a duty room with it behind the checkpoint. Once a month the company commander drinks coffee with the elders of the upriver villages, who say it is the only appointment in the valley that is ever kept on time."
+
+  - id: mil_ksg013
+    state: div_mxk885
+    parent: mil_mrwjty
+    type: gendarmerie
+    names: {zh: "普雷韦斯定居点警备队", en: "Preves Settlement Guard Detachment"}
+    aliases: {zh: ["定居点警备营普雷韦斯队", "普雷韦斯警备队"], en: ["Preves Detachment of the Settlement Guard Battalion"]}
+    founded: "2024"
+    hq: poi_98rn8t
+    zone: [div_mfg133]
+    colour: "#BC9C52"
+    strength: 480
+    commander:
+      title: {zh: "队长", en: "Detachment Commander"}
+      name: {zh: "埃利亚斯·纳迪奇", en: "Elias Nadich"}
+    offices:
+      - title: {zh: "副队长", en: "Deputy Detachment Commander"}
+        name: {zh: "维娅·格拉霍瓦克", en: "Viya Grahovak"}
+    motto: {zh: "夜里也有人醒着", en: "Someone is awake at night too"}
+    equipment:
+      zh: "第 1、第 2 两个警备连，轮式装甲巡逻车十辆、热成像器材和巡逻无人机两架。"
+      en: "The 1st and 2nd Guard Companies, with ten wheeled armoured patrol cars, thermal imagers and two patrol drones."
+    notes:
+      zh: "普雷韦斯定居点警备队由定居点警备营的第 1、第 2 连组成，队部设在新洛扎定居点的旧农机站里，防区是普雷韦斯全市。定居点自卫队不准越出定居点，定居点以外的夜间巡逻全由警备队负责，统一阵线说这是让移民手无寸铁，原居民的长老会则说警备队只守着移民。营长[[per_e2jcg7]]和副营长[[per_022fzx]]都在这里当过连长，巡逻队进原居民村子先找村长的规矩就是[[per_e2jcg7]]当连长时定的。巡逻车的后备箱里常年放着一箱绷带和一箱面包，有时用得上前一箱，更多时候用得上后一箱。"
+      en: "The Preves Settlement Guard Detachment is made up of the battalion's 1st and 2nd Guard Companies, with its headquarters in the old tractor station of the Novaloza Settlement and the whole of Preves as its zone. The settlements' self-defence groups may not go beyond them, so all night patrols outside fall to the detachment; the Unity Front says this leaves the settlers defenceless, while the original inhabitants' councils of elders say the detachment guards only the settlers. The battalion commander, [[per_e2jcg7]], and his deputy, [[per_022fzx]], both commanded companies here, and the rule that patrols call on the headman before entering a village of the original inhabitants was made by [[per_e2jcg7]] when he was a company commander. The patrol cars carry a box of bandages and a box of bread in the boot all year; sometimes the first is needed, more often the second."
+
+  - id: mil_v4wm0p
+    state: div_mxk885
+    parent: mil_mrwjty
+    type: gendarmerie
+    names: {zh: "尼日多尔定居点警备队", en: "Nizhdol Settlement Guard Detachment"}
+    aliases: {zh: ["定居点警备营尼日多尔队", "尼日多尔警备队"], en: ["Nizhdol Detachment of the Settlement Guard Battalion"]}
+    founded: "2024"
+    hq: div_8nz8bj
+    zone: [div_qtm3hz]
+    colour: "#957636"
+    strength: 430
+    commander:
+      title: {zh: "队长", en: "Detachment Commander"}
+      name: {zh: "多拉·斯莫克维奇", en: "Dora Smokvich"}
+    offices:
+      - title: {zh: "副队长", en: "Deputy Detachment Commander"}
+        name: {zh: "阿列克桑德雷·马穆拉什维利", en: "Aleksandre Mamulashvili"}
+    motto: {zh: "离停火线越近，越要慢", en: "The nearer the line, the slower we go"}
+    equipment:
+      zh: "第 3、第 4 两个警备连，轮式装甲巡逻车九辆、热成像器材和夜视器材。"
+      en: "The 3rd and 4th Guard Companies, with nine wheeled armoured patrol cars, thermal imagers and night-vision equipment."
+    notes:
+      zh: "尼日多尔定居点警备队由第 3、第 4 连组成，队部在尼日多尔城北戈尔尼察县一座废弃的砖厂里，防区是尼日多尔全市，南面一直到停火线巡逻基地的铁丝网。这里的定居点离停火线近，下谷抵抗阵线偶尔袭击移民的车辆，警备队夜里的巡逻路线每周都换，只有队长和值班军官知道。拉兹杰尔纳县的停火线一段归国防军的尼日多尔地段，警备队的巡逻车不得开进停火线前两公里的地带，遇到事情要通过地段指挥部转达。河湾荒杏园在防区中间，每年杏花开的时候，原居民和移民都会偷偷去看，警备队装作没看见。"
+      en: "The Nizhdol Settlement Guard Detachment is made up of the 3rd and 4th Guard Companies, with its headquarters in a disused brickworks in Gornitsa County north of Nizhdol and the whole of Nizhdol as its zone, south to the wire of the Ceasefire Line Patrol Base. The settlements here lie near the ceasefire line and the Lower Valley Resistance Front now and then attacks settlers' vehicles, so the detachment changes its night patrol routes every week and only the commander and the duty officer know them. The ceasefire stretch of Razdelna County belongs to the Armed Forces' Nizhdol Sector, and the detachment's patrol cars may not enter the two kilometres before the line; anything there goes through the sector's headquarters. The abandoned apricot orchard at the river bend lies in the middle of its zone, and every year when the apricots blossom original inhabitants and settlers alike slip in to look, and the detachment pretends not to see."

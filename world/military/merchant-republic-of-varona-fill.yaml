@@ -1,0 +1,57 @@
+# Armed forces (M264): Merchant Republic of Varona (div_hxyyfe), the two frigate divisions of the Republic Navy's
+# Escort Squadron, laid over world/military/merchant-republic-of-varona.yaml: each pairs two of the squadron's four
+# frigates under the senior captain as division commander (the existing cards have the deputy squadron commander
+# leading 'the second pair' in 2044). Cards: world/people/cards/merchant-republic-of-varona-fill.yaml.
+forces:
+  - id: mil_2vmyy2
+    state: div_hxyyfe
+    parent: mil_v5zrr5
+    type: flotilla
+    names: {zh: "共和国海军护航支队第一护卫舰分队", en: "1st Frigate Division, Escort Squadron, Republic Navy"}
+    aliases: {zh: ["护航支队第一分队", "军舰鸟分队"], en: ["1st Frigate Division", "Frigatebird Division"]}
+    founded: "2026.04"
+    hq: poi_95rjze
+    garrisons: [poi_95rjze]
+    strength: 480
+    commander:
+      title: {zh: "分队长", en: "Division Commander"}
+      name: {zh: "塔希里·拉本贾", en: "Tahiry Rabenja"}
+    offices:
+      - title: {zh: "护卫舰「鸡蛋花」号舰长", en: "Captain of the Frigate Frangipani"}
+        name: {zh: "林嘉怡", en: "Lin Jiayi"}
+    motto: {zh: "第一艘出港，最后一艘回来", en: "First out of harbour, last one home"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "护卫舰「军舰鸟」号和「鸡蛋花」号，各带一门舰炮、八枚反舰导弹、一套近程防空系统和一架海上直升机的机库。"
+      en: "The frigates Frigatebird and Frangipani, each with a gun, eight anti-ship missiles, a close-in air defence system and a hangar for one maritime helicopter."
+    notes:
+      zh: "第一护卫舰分队由护航支队最早的两艘护卫舰组成：2019 年入役的「军舰鸟」号是共和国的第一艘护卫舰，现任国防部长[[per_xvnhkw]]和海军总司令[[per_mmb7n5]]都当过它的舰长；「鸡蛋花」号是现任支队长[[per_n4btbr]]的老舰。四艘护卫舰到齐以后，护航支队把它们两两编成分队，由资深的那位舰长兼任分队长，一个分队出海护航、另一个分队在港整修，每六周轮换一次。2033 年为粮船队穿过努西拉锚地的护航主要由本分队承担，「军舰鸟」号的航海日志至今陈列在海事博物馆里。"
+      en: "The 1st Frigate Division is made up of the Escort Squadron's two oldest frigates: the Frigatebird, commissioned in 2019, was the Republic's first frigate, and both the present Minister of Defence, [[per_xvnhkw]], and the Commander-in-Chief, [[per_mmb7n5]], have captained her; the Frangipani was the ship of the present squadron commander, [[per_n4btbr]]. Once all four frigates were in service the squadron paired them into divisions, the senior of the two captains commanding each, one division at sea on escort while the other refits in harbour, changing over every six weeks. The escort that took the grain convoy past Nusira's anchorages in 2033 fell mainly to this division, and the Frigatebird's log of that passage is on show in the Maritime Museum."
+
+  - id: mil_h8hcm3
+    state: div_hxyyfe
+    parent: mil_v5zrr5
+    type: flotilla
+    names: {zh: "共和国海军护航支队第二护卫舰分队", en: "2nd Frigate Division, Escort Squadron, Republic Navy"}
+    aliases: {zh: ["护航支队第二分队", "信天翁分队"], en: ["2nd Frigate Division", "Albatross Division"]}
+    founded: "2026.04"
+    hq: poi_95rjze
+    garrisons: [poi_95rjze]
+    strength: 470
+    commander:
+      title: {zh: "分队长", en: "Division Commander"}
+      name: {zh: "赛义德·姆维尼", en: "Said Mwinyi"}
+    offices:
+      - title: {zh: "护卫舰「拉菲亚」号舰长", en: "Captain of the Frigate Raffia"}
+        name: {zh: "沃尼·拉索阿纳伊沃", en: "Vony Rasoanaivo"}
+    motto: {zh: "后卫也要看得见前方", en: "Even the rearguard keeps the way ahead in sight"}
+    titles:
+      - {zh: "第二对（2044 年锚地对峙时商船船长们对本分队的叫法）", en: "The Second Pair (as the merchant captains called the division in the anchorage stand-off of 2044)"}
+    honours: []
+    equipment:
+      zh: "护卫舰「信天翁」号和「拉菲亚」号，各带一门舰炮、八枚反舰导弹、一套近程防空系统和一架海上直升机的机库；「拉菲亚」号另装一套拖曳声呐。"
+      en: "The frigates Albatross and Raffia, each with a gun, eight anti-ship missiles, a close-in air defence system and a hangar for one maritime helicopter; the Raffia also carries a towed sonar."
+    notes:
+      zh: "第二护卫舰分队由「信天翁」号和「拉菲亚」号组成，护航时惯常担任商船队的后卫。2033 年粮船队穿过努西拉锚地时，「信天翁」号在队尾断后；2044 年锚地对峙中，副支队长[[per_2a15fx]]登上「信天翁」号指挥这一对护卫舰，商船船长们在无线电里叫它们「第二对」，四十一艘商船里有二十艘跟在它们后面出港。「拉菲亚」号以王国南部海岸的棕榈命名，舰上装着护航支队唯一的拖曳声呐，所以凡是要查潜艇的航线都派它去。海军参谋长[[per_cwad86]]当过五年「拉菲亚」号舰长。"
+      en: "The 2nd Frigate Division is the Albatross and the Raffia, and on escort it usually takes the rear of the merchant convoy. When the grain convoy passed Nusira's anchorages in 2033 the Albatross brought up the rear; in the anchorage stand-off of 2044 the deputy squadron commander, [[per_2a15fx]], went aboard the Albatross to command the pair, the merchant captains called them the Second Pair over the radio, and twenty of the forty-one merchant ships left harbour behind them. The Raffia, named after the raffia palm of the southern coast, carries the squadron's only towed sonar, so any route where submarines must be watched for gets her. The Chief of Staff of the Navy, [[per_cwad86]], captained the Raffia for five years."

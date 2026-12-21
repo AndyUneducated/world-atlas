@@ -1,0 +1,612 @@
+# Armed forces (M263): the United States of America (country:US), part 2 of the subunits, laid over
+# world/military/united-states-of-america.yaml (read that file first: the mainland has no shapes in the atlas, so
+# forces there give the country itself as hq; ranks ladders and uniforms are on the services). This part covers
+# US Strategic Command (its three service components: Air Force Global Strike Command with Eighth and Twentieth Air
+# Forces and the 595th Strategic Command and Control Wing; Task Force 144 with Submarine Groups 9 and 10 and
+# Strategic Communications Wing One; Army Space and Missile Defense Command with the 1st Space Brigade, the 100th
+# Missile Defense Brigade and the Technical Center), the Space Force's three field commands with two Deltas each, the
+# Pacific Fleet's three type commands (surface, air, submarine) and US Army North's two joint task forces. Real
+# institutions and unit designations, fictional people. A unit older than its present parent gives as founded the
+# date it came under that parent; its notes give its first activation. Units named in the state's person cards keep
+# their names and numbers (Eighth and Twentieth Air Force, Submarine Groups 9 and 10, Strategic Communications Wing
+# One, the 1st Space Brigade, the 100th Missile Defense Brigade, Space Deltas 4 and 9, Space Launch Delta 45, the
+# three Pacific Fleet type commands, Joint Task Force Civil Support). Commanders' and deputies' cards:
+# world/people/cards/united-states-of-america-fill-2.yaml.
+forces:
+  - id: mil_kjzh20
+    state: "country:US"
+    parent: mil_ph0v97
+    type: air_command
+    names: {zh: "美国空军全球打击司令部", en: "Air Force Global Strike Command"}
+    aliases: {zh: ["空军全球打击司令部", "全球打击司令部"], en: ["US Air Force Global Strike Command", "Global Strike Command", "AFGSC", "Air Forces Strategic"]}
+    founded: "2009.08"
+    hq: "country:US"
+    strength: 82000
+    commander:
+      title: {zh: "空军全球打击司令部司令", en: "Commander, Air Force Global Strike Command"}
+      name: {zh: "道格拉斯·基特里奇", en: "Douglas Kittredge"}
+    offices:
+      - title: {zh: "空军全球打击司令部副司令", en: "Deputy Commander, Air Force Global Strike Command"}
+        name: {zh: "勒妮·蒂博多", en: "Renée Thibodeaux"}
+    motto: {zh: "威慑、保证、打击", en: "Deter, assure, strike"}
+    equipment:
+      zh: "四百枚「哨兵」洲际导弹及其地下发射控制中心，约一百架 B-21「突袭者」和七十多架改换了发动机的 B-52 轰炸机，空中生存指挥所飞机，以及看守导弹场的直升机和安全部队。"
+      en: "Four hundred Sentinel intercontinental missiles with their underground launch control centres, about a hundred B-21 Raider and seventy-odd re-engined B-52 bombers, the survivable airborne command post aircraft, and the helicopters and security forces that guard the missile fields."
+    notes:
+      zh: "空军全球打击司令部是美国空军的核力量，2009 年在一连串核武器保管事故之后成立，把轰炸机和洲际导弹从空中作战司令部和太空司令部收拢到一个司令部下，在战略司令部的体系里又叫「空军战略部队」。司令部在路易斯安那州的巴克斯代尔空军基地，下辖管轰炸机的第 8 航空队、管洲际导弹的第 20 航空队和管空中指挥所的第 595 战略指挥控制联队。现任参谋长联席会议副主席[[per_eehdwq]]和战略司令部副司令[[per_4d4gv0]]都在这里任过要职。司令[[per_69d4v6]]2045 年上任，任内最后一批「民兵 III」导弹退役，北部大平原上的四百个发射井全部换成了「哨兵」。司令部每年秋天举行一次全球打击竞赛，导弹值班组和轰炸机机组比赛装弹、核对密码和按时起飞，奖杯是一只铜铸的野牛。"
+      en: "Air Force Global Strike Command is the Air Force's nuclear arm. It was formed in 2009 after a string of nuclear-custody lapses to bring the bombers and intercontinental missiles out of Air Combat Command and Space Command under one headquarters, and within Strategic Command it is also called Air Forces Strategic. Its headquarters is at Barksdale Air Force Base in Louisiana, and it commands Eighth Air Force with the bombers, Twentieth Air Force with the missiles, and the 595th Strategic Command and Control Wing with the airborne command posts. The present Vice Chairman of the Joint Chiefs, [[per_eehdwq]], and the Deputy Commander of Strategic Command, [[per_4d4gv0]], both held senior posts here. Its commander, [[per_69d4v6]], took over in 2045 and has seen the last Minuteman III retire and all four hundred silos on the northern plains converted to the Sentinel. Every autumn the command holds its Global Strike Challenge, in which missile crews and bomber crews compete at loading weapons, checking codes and taking off on time, for a trophy cast in bronze in the shape of a bison."
+
+  - id: mil_ecyz7c
+    state: "country:US"
+    parent: mil_kjzh20
+    type: air_command
+    names: {zh: "美国空军第 8 航空队", en: "Eighth Air Force"}
+    aliases: {zh: ["第 8 航空队", "强大的第八"], en: ["8th Air Force", "Mighty Eighth"]}
+    founded: "2010.02"
+    hq: "country:US"
+    strength: 31000
+    commander:
+      title: {zh: "第 8 航空队司令", en: "Commander, Eighth Air Force"}
+      name: {zh: "赫克托·巴尔迪维亚", en: "Hector Valdivia"}
+    offices:
+      - title: {zh: "第 8 航空队副司令", en: "Vice Commander, Eighth Air Force"}
+        name: {zh: "内奥米·怀特普卢姆", en: "Naomi Whiteplume"}
+    motto: {zh: "强大的第八", en: "The Mighty Eighth"}
+    equipment:
+      zh: "五个轰炸机联队：怀特曼、埃尔斯沃思和戴斯的 B-21 联队，巴克斯代尔和迈诺特的 B-52 联队，共约一百七十架轰炸机；联合全球打击作战中心，以及几个轰炸机特遣队的前沿轮驻设施。"
+      en: "Five bomb wings, the B-21 wings at Whiteman, Ellsworth and Dyess and the B-52 wings at Barksdale and Minot, about 170 bombers in all; the Joint-Global Strike Operations Center and forward rotation facilities for bomber task forces."
+    notes:
+      zh: "第 8 航空队 1942 年组建，二战时从英格兰出发轰炸欧洲，「强大的第八」这个外号就是那时得来的；2010 年转归全球打击司令部，成为美国全部战略轰炸机的指挥部。司令部和全球打击司令部一样在巴克斯代尔空军基地，作战中心和司令部只隔一条跑道。B-21 换装是它这十几年最大的事：第 509 轰炸机联队 2030 年代初第一个换装，联队长就是后来的参谋长联席会议副主席[[per_eehdwq]]，他后来也当过第 8 航空队司令。现任司令[[per_ncfzxt]]是 B-2 和 B-21 飞行员，他让每个联队每季度至少派一架轰炸机飞一次跨洋往返任务，机组在座舱里连续待三十多个小时。航空队的历史室里挂着一面二战时的机翼蒙皮，上面有二百多个机组成员的签名。"
+      en: "Eighth Air Force was formed in 1942 and flew from England against Europe in the Second World War, which is where its nickname, the Mighty Eighth, comes from; in 2010 it passed to Global Strike Command and became the headquarters of all America's strategic bombers. Like Global Strike Command it sits at Barksdale Air Force Base, its operations centre a runway away from command headquarters. Conversion to the B-21 has been its great task of the last decade and more: the 509th Bomb Wing was the first to convert, in the early 2030s, under the wing commander who later became Vice Chairman of the Joint Chiefs, [[per_eehdwq]], and who also went on to command Eighth Air Force. The present commander, [[per_ncfzxt]], a B-2 and B-21 pilot, has every wing send at least one bomber on a transoceanic round trip each quarter, its crew in the cockpit for more than thirty hours. The heritage room holds a panel of wartime wing skin signed by more than two hundred aircrew."
+
+  - id: mil_03temr
+    state: "country:US"
+    parent: mil_kjzh20
+    type: air_command
+    names: {zh: "美国空军第 20 航空队", en: "Twentieth Air Force"}
+    aliases: {zh: ["第 20 航空队"], en: ["20th Air Force"]}
+    founded: "2009.12"
+    hq: "country:US"
+    strength: 27000
+    commander:
+      title: {zh: "第 20 航空队司令", en: "Commander, Twentieth Air Force"}
+      name: {zh: "温德尔·豪根", en: "Wendell Haugen"}
+    offices:
+      - title: {zh: "第 20 航空队副司令", en: "Vice Commander, Twentieth Air Force"}
+        name: {zh: "叶塞尼娅·卡里略", en: "Yesenia Carrillo"}
+    motto: {zh: "在地下警戒", en: "Vigilance below ground"}
+    equipment:
+      zh: "三个导弹联队（沃伦空军基地的第 90 导弹联队、马姆斯特罗姆的第 341 导弹联队和迈诺特的第 91 导弹联队），四百枚「哨兵」洲际导弹和四十五个地下发射控制中心，导弹场安全部队，以及 MH-139 直升机中队。"
+      en: "Three missile wings (the 90th Missile Wing at F.E. Warren, the 341st at Malmstrom and the 91st at Minot), four hundred Sentinel missiles and forty-five underground launch control centres, the missile-field security forces and the MH-139 helicopter squadrons."
+    notes:
+      zh: "第 20 航空队是美国陆基洲际导弹的指挥部，司令部在怀俄明州夏延的沃伦空军基地，二战时它曾用 B-29 轰炸日本，2009 年底转归全球打击司令部。它的三个导弹联队分布在怀俄明、蒙大拿、北达科他、内布拉斯加和科罗拉多五个州的麦田和牧场里，导弹场面积加起来比马里兰州还大。从 2030 年起它用了十五年把发射井一个个换成「哨兵」导弹，战略司令部副司令[[per_4d4gv0]]就是从这里的发射控制舱里干出来的，也当过航空队司令。现任司令[[per_7y1jcm]]在蒙大拿的导弹场边长大，他规定航空队的每一位将官每年至少下一次发射控制舱，和值班组一起值满二十四小时。"
+      en: "Twentieth Air Force is the headquarters of America's land-based intercontinental missiles, at F.E. Warren Air Force Base in Cheyenne, Wyoming; in the Second World War it bombed Japan with the B-29, and at the end of 2009 it passed to Global Strike Command. Its three missile wings are spread through the wheat fields and ranches of five states, Wyoming, Montana, North Dakota, Nebraska and Colorado, and the missile fields together cover more ground than Maryland. From 2030 it spent fifteen years converting the silos one by one to the Sentinel; the Deputy Commander of Strategic Command, [[per_4d4gv0]], came up through its launch control capsules and later commanded it. The present commander, [[per_7y1jcm]], who grew up beside the Montana missile field, requires every general officer in the numbered air force to go down into a launch capsule at least once a year and stand a full 24-hour alert with a crew."
+
+  - id: mil_c6ckgt
+    state: "country:US"
+    parent: mil_kjzh20
+    type: other
+    names: {zh: "美国空军第 595 战略指挥控制联队", en: "595th Strategic Command and Control Wing"}
+    aliases: {zh: ["第 595 战略指挥控制联队"], en: ["595th Command and Control Wing", "595th Wing"]}
+    founded: "2016.10"
+    hq: "country:US"
+    strength: 3200
+    commander:
+      title: {zh: "第 595 战略指挥控制联队联队长", en: "Commander, 595th Strategic Command and Control Wing"}
+      name: {zh: "达内尔·惠特菲尔德", en: "Darnell Whitfield"}
+    offices:
+      - title: {zh: "第 595 战略指挥控制联队副联队长", en: "Deputy Commander, 595th Strategic Command and Control Wing"}
+        name: {zh: "格蕾丝·梁", en: "Grace Liang"}
+    motto: {zh: "永远在空中，永远联得上", en: "Always airborne, never out of touch"}
+    equipment:
+      zh: "八架「生存空中作战中心」飞机（E-4B「守夜」的接班机型），两个飞行中队和一个通信中队，一个专门维护核指挥控制通信设备的维修大队。"
+      en: "Eight Survivable Airborne Operations Center aircraft, successors to the E-4B Nightwatch, two flying squadrons and a communications squadron, and a maintenance group dedicated to the nuclear command, control and communications equipment."
+    notes:
+      zh: "第 595 战略指挥控制联队在内布拉斯加州奥弗特空军基地，和战略司令部只隔一道围墙，它的飞机在核战争中是总统、国防部长和战略司令部司令的空中指挥所。联队的前身是 2016 年成立的第 595 指挥控制大队，2038 年接收新一代「生存空中作战中心」飞机后扩编为联队。任何时候都有一架飞机和一个机组在跑道边待命，从警报响起到离地不超过十五分钟，总统出国访问时另有一架跟着飞。联队长[[per_xsmppe]]就是奥马哈人，他在联队里飞了十几年 E-4B，总统专机出访时他曾在机上连续待命十九天。"
+      en: "The 595th Strategic Command and Control Wing is at Offutt Air Force Base in Nebraska, a fence away from Strategic Command; in a nuclear war its aircraft are the airborne command posts of the President, the Secretary of Defense and the Commander of Strategic Command. It began in 2016 as the 595th Command and Control Group and became a wing in 2038 when the new Survivable Airborne Operations Center aircraft arrived. At any hour one aircraft and one crew stand by beside the runway, airborne within fifteen minutes of the alarm, and another follows the President on journeys abroad. Its commander, [[per_xsmppe]], a native of Omaha, flew the E-4B in the wing for more than a decade and once stood alert aboard for nineteen days running on a presidential tour."
+
+  - id: mil_p26tm7
+    state: "country:US"
+    parent: mil_ph0v97
+    type: command
+    names: {zh: "第 144 特混舰队（海军战略部队）", en: "Task Force 144 (Navy Strategic Forces)"}
+    aliases: {zh: ["第 144 特混舰队", "海军战略部队"], en: ["Task Force 144", "CTF 144", "Navy Strategic Forces"]}
+    founded: "1992.06"
+    hq: "country:US"
+    strength: 30000
+    commander:
+      title: {zh: "第 144 特混舰队司令", en: "Commander, Task Force 144"}
+      name: {zh: "戈登·麦卡利斯特", en: "Gordon McAllister"}
+    offices:
+      - title: {zh: "第 144 特混舰队参谋长", en: "Chief of Staff, Task Force 144"}
+        name: {zh: "特雷莎·中村", en: "Teresa Nakamura"}
+    motto: {zh: "沉默、待命、可靠", en: "Silent, ready, sure"}
+    equipment:
+      zh: "十二艘「哥伦比亚」级和最后三艘「俄亥俄」级弹道导弹潜艇，「三叉戟」II D5LE2 潜射导弹，两个战略武器设施，第 1 战略通信联队的 E-130J「塔卡莫」通信飞机。"
+      en: "Twelve Columbia-class and the last three Ohio-class ballistic-missile submarines, the Trident II D5LE2 missile, the two strategic weapons facilities, and the E-130J TACAMO aircraft of Strategic Communications Wing One."
+    notes:
+      zh: "第 144 特混舰队是海军交给战略司令部的核力量，1992 年战略司令部成立时组建，起初由大西洋潜艇部队司令兼任，2031 年第一艘「哥伦比亚」级潜艇开始战略巡逻后改设专职司令，司令部也从诺福克搬到奥马哈附近，和战略司令部同在一个基地里。它的两个潜艇大队分驻太平洋岸的班戈和大西洋岸的金斯湾，每艘潜艇有蓝、金两组艇员轮换出海，任何时候都有五六艘在海上值班，谁也不知道它们在哪里。第三支部队第 1 战略通信联队的飞机在空中拖着几公里长的天线，负责把总统的命令送到水下。战略司令部司令[[per_c7nw5v]]当年当过第 10 潜艇大队指挥官，现任司令[[per_kn976b]]是他在金斯湾时的潜艇中队长。"
+      en: "Task Force 144 is the nuclear force the Navy gives to Strategic Command. It was formed with Strategic Command in 1992 and at first was commanded by the Commander of Submarine Force Atlantic on the side; once the first Columbia-class boat went out on strategic patrol in 2031 it was given a commander of its own and moved its headquarters from Norfolk to the base near Omaha it shares with Strategic Command. Its two submarine groups are at Bangor on the Pacific coast and Kings Bay on the Atlantic, each boat with a Blue and a Gold crew taking turns at sea; at any time five or six are on patrol, and nobody knows where. Its third force, Strategic Communications Wing One, trails antennas kilometres long from its aircraft to carry the President's orders under the sea. The Commander of Strategic Command, [[per_c7nw5v]], once led Submarine Group 10; the present commander, [[per_kn976b]], was one of his squadron commodores at Kings Bay."
+
+  - id: mil_njkdtw
+    state: "country:US"
+    parent: mil_p26tm7
+    type: flotilla
+    names: {zh: "美国海军第 9 潜艇大队", en: "Submarine Group 9"}
+    aliases: {zh: ["第 9 潜艇大队"], en: ["SUBGRU 9", "Submarine Group Nine"]}
+    founded: "1992.06"
+    hq: "country:US"
+    strength: 11000
+    commander:
+      title: {zh: "第 9 潜艇大队指挥官", en: "Commander, Submarine Group 9"}
+      name: {zh: "塞缪尔·凯阿洛哈", en: "Samuel Kealoha"}
+    offices:
+      - title: {zh: "第 9 潜艇大队副指挥官", en: "Deputy Commander, Submarine Group 9"}
+        name: {zh: "帕特里克·邓利维", en: "Patrick Dunleavy"}
+    motto: {zh: "西北雨中的威慑", en: "Deterrence out of the north-western rain"}
+    equipment:
+      zh: "第 17 和第 19 潜艇中队的七艘弹道导弹潜艇，基察普–班戈海军基地的潜艇码头和修理设施，太平洋战略武器设施的导弹库，以及护送潜艇进出胡德运河的海岸警卫队和海军巡逻艇。"
+      en: "The seven ballistic-missile submarines of Submarine Squadrons 17 and 19, the submarine piers and repair facilities of Naval Base Kitsap–Bangor, the missile magazines of Strategic Weapons Facility Pacific, and the Coast Guard and Navy patrol craft that escort the boats in and out of Hood Canal."
+    notes:
+      zh: "第 9 潜艇大队在华盛顿州的基察普–班戈海军基地，负责太平洋的弹道导弹潜艇，最早是 1977 年为接收「三叉戟」潜艇组建的，1992 年起归入战略司令部的第 144 特混舰队。潜艇从胡德运河出海，沿途有武装巡逻艇护送，渔民们早就习惯了每隔几周就有一个黑色的庞然大物悄悄驶过。战略司令部司令[[per_c7nw5v]]当过这里的第 17 潜艇中队中队长，第 144 特混舰队司令[[per_kn976b]]当过大队指挥官。指挥官[[per_ehy9jh]]是夏威夷原住民，他把艇员家属的互助会办成了基地里最热闹的组织，潜艇出海时家属每周能收到一封不超过四十个词的「家庭电报」。"
+      en: "Submarine Group 9, at Naval Base Kitsap–Bangor in Washington State, is responsible for the ballistic-missile submarines of the Pacific; it was first formed in 1977 to receive the Trident boats and has belonged to Strategic Command's Task Force 144 since 1992. The boats go to sea down Hood Canal under armed escort, and the fishermen are long used to a huge black shape sliding silently past every few weeks. The Commander of Strategic Command, [[per_c7nw5v]], commanded its Submarine Squadron 17, and the Commander of Task Force 144, [[per_kn976b]], commanded the group. The group's commander, [[per_ehy9jh]], a Native Hawaiian, has made the crews' family support group the liveliest organisation on the base; while a boat is at sea the families may each send a weekly 'familygram' of no more than forty words."
+
+  - id: mil_hf7h06
+    state: "country:US"
+    parent: mil_p26tm7
+    type: flotilla
+    names: {zh: "美国海军第 10 潜艇大队", en: "Submarine Group 10"}
+    aliases: {zh: ["第 10 潜艇大队"], en: ["SUBGRU 10", "Submarine Group Ten"]}
+    founded: "1992.06"
+    hq: "country:US"
+    strength: 10000
+    commander:
+      title: {zh: "第 10 潜艇大队指挥官", en: "Commander, Submarine Group 10"}
+      name: {zh: "塞莱斯特·马尔尚", en: "Celeste Marchand"}
+    offices:
+      - title: {zh: "第 10 潜艇大队副指挥官", en: "Deputy Commander, Submarine Group 10"}
+        name: {zh: "贾里德·惠特洛克", en: "Jared Whitlock"}
+    motto: {zh: "来自深海的威慑", en: "Deterrence from the deep"}
+    equipment:
+      zh: "第 16 和第 20 潜艇中队的八艘弹道导弹潜艇（其中三艘是最后的「俄亥俄」级），金斯湾海军潜艇基地，大西洋战略武器设施，以及「三叉戟」训练设施的模拟艇舱。"
+      en: "The eight ballistic-missile submarines of Submarine Squadrons 16 and 20 (three of them the last of the Ohio class), Naval Submarine Base Kings Bay, Strategic Weapons Facility Atlantic, and the simulated boat compartments of the Trident Training Facility."
+    notes:
+      zh: "第 10 潜艇大队在佐治亚州的金斯湾海军潜艇基地，负责大西洋的弹道导弹潜艇，1992 年起归第 144 特混舰队。最后三艘「俄亥俄」级潜艇也在这里，它们服役已经五十多年，预计 2052 年前全部退役，大队里的老兵说这些潜艇比艇上大多数艇员的父母年纪还大。战略司令部司令[[per_c7nw5v]]当过这里的大队指挥官，第 144 特混舰队司令[[per_kn976b]]在他手下当过第 20 潜艇中队中队长。现任指挥官[[per_rbfm6w]]是第一位指挥弹道导弹潜艇大队的女性，她在第 20 潜艇中队当过中队长。金斯湾的潜艇码头外每年夏天都有海牛游进港池，基地为此规定了港内航速。"
+      en: "Submarine Group 10, at Naval Submarine Base Kings Bay in Georgia, is responsible for the ballistic-missile submarines of the Atlantic and has belonged to Task Force 144 since 1992. The last three Ohio-class boats are here too; they have served for more than fifty years and are due to retire by 2052, and the group's old hands say the boats are older than most of their crews' parents. The Commander of Strategic Command, [[per_c7nw5v]], once commanded the group, and the Commander of Task Force 144, [[per_kn976b]], led its Submarine Squadron 20 under him. The present commander, [[per_rbfm6w]], the first woman to command a ballistic-missile submarine group, once commanded Submarine Squadron 20. Manatees swim into the basin beside the submarine piers every summer, and the base sets a harbour speed limit for them."
+
+  - id: mil_jqzqbz
+    state: "country:US"
+    parent: mil_p26tm7
+    type: other
+    names: {zh: "美国海军第 1 战略通信联队", en: "Strategic Communications Wing One"}
+    aliases: {zh: ["第 1 战略通信联队"], en: ["Strategic Communications Wing 1", "TACAMO wing"]}
+    founded: "1992.06"
+    hq: "country:US"
+    strength: 2400
+    commander:
+      title: {zh: "第 1 战略通信联队联队长", en: "Commodore, Strategic Communications Wing One"}
+      name: {zh: "安德里·科瓦连科", en: "Andriy Kovalenko"}
+    offices:
+      - title: {zh: "第 1 战略通信联队副联队长", en: "Deputy Commodore, Strategic Communications Wing One"}
+        name: {zh: "塔米卡·格里尔", en: "Tamika Greer"}
+    motto: {zh: "接管指挥，出发", en: "Take charge and move out"}
+    equipment:
+      zh: "十六架 E-130J「塔卡莫」通信飞机（2040 年代代替了 E-6B「水星」），第 3、第 4 舰队空中侦察中队和一个训练中队，以及飞机拖曳的超长波天线系统。"
+      en: "Sixteen E-130J TACAMO aircraft, which replaced the E-6B Mercury in the 2040s, Fleet Air Reconnaissance Squadrons 3 and 4 and a training squadron, and the trailing very-low-frequency antenna systems."
+    notes:
+      zh: "第 1 战略通信联队是海军部队，却驻在俄克拉何马州的廷克空军基地，它的飞机在空中盘旋时放出几公里长的拖曳天线，用超长波把总统的核命令发给水下的弹道导弹潜艇。联队名「塔卡莫」是「接管指挥，出发」的英文缩写，也是联队的格言。2040 年代联队把服役半个世纪的 E-6B「水星」换成了 E-130J，换装期间旧飞机和新飞机同时担负值班，没有断过一天。战略司令部全球作战部部长[[per_az4wp8]]在这里飞过八年，也当过联队长；现任联队长[[per_6v8an1]]是他当年带过的飞行员。"
+      en: "Strategic Communications Wing One is a Navy unit but is based at Tinker Air Force Base in Oklahoma; its aircraft circle with antennas kilometres long trailing behind them and send the President's nuclear orders to the ballistic-missile submarines below on very low frequency. Its name, TACAMO, stands for 'take charge and move out', which is also its motto. In the 2040s the wing replaced the E-6B Mercury, after half a century of service, with the E-130J, and through the conversion old and new aircraft shared the alert without missing a day. The Director of Global Operations at Strategic Command, [[per_az4wp8]], flew here for eight years and later commanded the wing; the present commodore, [[per_6v8an1]], is one of the pilots he trained."
+
+  - id: mil_6e95tf
+    state: "country:US"
+    parent: mil_ph0v97
+    type: command
+    names: {zh: "美国陆军太空与导弹防御司令部", en: "US Army Space and Missile Defense Command"}
+    aliases: {zh: ["陆军太空与导弹防御司令部", "陆军战略部队司令部"], en: ["Army Space and Missile Defense Command", "SMDC", "Army Forces Strategic Command", "ARSTRAT"]}
+    founded: "1997.10"
+    hq: "country:US"
+    strength: 8000
+    commander:
+      title: {zh: "陆军太空与导弹防御司令部司令", en: "Commanding General, US Army Space and Missile Defense Command"}
+      name: {zh: "丹尼斯·亚齐", en: "Dennis Yazzie"}
+    offices:
+      - title: {zh: "陆军太空与导弹防御司令部军士长", en: "Command Sergeant Major, US Army Space and Missile Defense Command"}
+        name: {zh: "露辛达·普鲁伊特", en: "Lucinda Pruitt"}
+    motto: {zh: "守住制高点", en: "Secure the high ground"}
+    equipment:
+      zh: "地基中段防御系统的拦截弹和火控中心，陆军的卫星通信和太空控制连，前沿部署的 AN/TPY-2 雷达，以及亨茨维尔的试验靶场和实验室。"
+      en: "The interceptors and fire-control centres of the Ground-based Midcourse Defense system, the Army's satellite communications and space control companies, forward-based AN/TPY-2 radars, and the test ranges and laboratories at Huntsville."
+    notes:
+      zh: "陆军太空与导弹防御司令部是陆军交给战略司令部的部队，在战略司令部的体系里又叫「陆军战略部队司令部」，司令部在亚拉巴马州亨茨维尔的红石兵工厂，作战部分在科罗拉多斯普林斯。它管陆军的太空部队、本土导弹防御和导弹防御技术，下辖第 1 太空旅、第 100 导弹防御旅和太空与导弹防御技术中心。战略司令部参谋长[[per_414mds]]在这里当过作战处处长、导弹防御旅旅长和副司令，北方司令部高级士官顾问[[per_ep7eay]]当过这里的军士长。司令[[per_gk558h]]是纳瓦霍人，「爱国者」导弹兵出身，他在司令部门口挂了一块纳瓦霍语和英语对照的牌子，写着「守住制高点」。"
+      en: "US Army Space and Missile Defense Command is the force the Army gives to Strategic Command, within which it is also called Army Forces Strategic Command; its headquarters is at Redstone Arsenal in Huntsville, Alabama, and its operations at Colorado Springs. It runs the Army's space forces, homeland missile defence and missile defence technology, commanding the 1st Space Brigade, the 100th Missile Defense Brigade and the Space and Missile Defense Technical Center. The Chief of Staff of Strategic Command, [[per_414mds]], served here as director of operations, missile defence brigade commander and deputy commanding general, and the Command Senior Enlisted Leader of Northern Command, [[per_ep7eay]], was its command sergeant major. Its commanding general, [[per_gk558h]], a Navajo and a Patriot missileman by background, has hung a sign at the headquarters door with the motto in Navajo and English: secure the high ground."
+
+  - id: mil_hdbhe6
+    state: "country:US"
+    parent: mil_6e95tf
+    type: brigade
+    names: {zh: "美国陆军第 1 太空旅", en: "1st Space Brigade"}
+    aliases: {zh: ["第 1 太空旅"], en: ["1st Space Brigade (US Army)"]}
+    founded: "2005.07"
+    hq: "country:US"
+    strength: 2300
+    commander:
+      title: {zh: "第 1 太空旅旅长", en: "Commander, 1st Space Brigade"}
+      name: {zh: "科菲·门萨", en: "Kofi Mensah"}
+    offices:
+      - title: {zh: "第 1 太空旅副旅长", en: "Deputy Commander, 1st Space Brigade"}
+        name: {zh: "布鲁克·赫加蒂", en: "Brooke Hegarty"}
+    motto: {zh: "从地面到星空", en: "From the earth to the stars"}
+    equipment:
+      zh: "第 1 太空营（太空控制和导弹预警连），第 53 信号营（宽带卫星通信控制站），第 117 太空营（国民警卫队），以及随野战部队行动的陆军太空支援小组。"
+      en: "The 1st Space Battalion with its space control and missile-warning companies, the 53rd Signal Battalion with the wideband satellite communications control stations, the 117th Space Battalion of the National Guard, and the Army space support teams that deploy with field units."
+    notes:
+      zh: "第 1 太空旅在科罗拉多斯普林斯的彼得森太空军基地，是陆军唯一的太空旅：太空军管卫星，第 1 太空旅管地面上用卫星的部队，干扰敌方卫星信号、维护卫星通信站，也给前线的师和军派太空支援小组。它的第 53 信号营在世界各地有五个卫星通信控制站，最远的一个在大西洋中的一座岛上。战略司令部参谋长[[per_414mds]]年轻时在旅里当过营作战官。旅长[[per_19e6f6]]是加纳移民的儿子，他把每年一次的太空支援小组考核办成了「太空竞赛周」，小组要在沙漠里用一台背包大小的终端连通卫星，最快的纪录是四分十秒。"
+      en: "The 1st Space Brigade, at Peterson Space Force Base in Colorado Springs, is the Army's only space brigade: the Space Force runs the satellites, and the brigade runs the troops on the ground who use them, jamming enemy satellite signals, maintaining the satellite communications stations and sending space support teams to divisions and corps in the field. Its 53rd Signal Battalion has five satellite control stations around the world, the farthest on an island in mid-Atlantic. The Chief of Staff of Strategic Command, [[per_414mds]], was a battalion operations officer in the brigade as a young officer. Its commander, [[per_19e6f6]], the son of Ghanaian immigrants, has turned the yearly certification of the space support teams into 'Space Race Week', in which teams must reach a satellite from the desert with a terminal the size of a backpack; the record is four minutes ten seconds."
+
+  - id: mil_sqa4ch
+    state: "country:US"
+    parent: mil_6e95tf
+    type: brigade
+    names: {zh: "美国陆军第 100 导弹防御旅", en: "100th Missile Defense Brigade"}
+    aliases: {zh: ["第 100 导弹防御旅"], en: ["100th Missile Defense Brigade (Ground-based Midcourse Defense)"]}
+    founded: "2003.10"
+    hq: "country:US"
+    strength: 2200
+    commander:
+      title: {zh: "第 100 导弹防御旅旅长", en: "Commander, 100th Missile Defense Brigade"}
+      name: {zh: "特拉维斯·麦坎德利斯", en: "Travis McCandless"}
+    offices:
+      - title: {zh: "第 100 导弹防御旅副旅长", en: "Deputy Commander, 100th Missile Defense Brigade"}
+        name: {zh: "玛丽·卡舍瓦罗夫", en: "Marie Kashevaroff"}
+    motto: {zh: "保卫本土", en: "Defend the homeland"}
+    equipment:
+      zh: "阿拉斯加格里利堡第 49 导弹防御营的六十四枚地基拦截弹和新一代拦截弹，加利福尼亚以外的第二个拦截弹阵地的一个连，以及施里弗太空军基地的火控中心。"
+      en: "The sixty-four ground-based interceptors and next-generation interceptors of the 49th Missile Defense Battalion at Fort Greely, Alaska, a company at the second interceptor site, and the fire-control centre at Schriever Space Force Base."
+    notes:
+      zh: "第 100 导弹防御旅的大多数官兵是科罗拉多和阿拉斯加的国民警卫队员，却常年担负现役任务：他们在施里弗太空军基地的火控中心和阿拉斯加的拦截弹阵地值班，随时准备拦截射向本土的洲际导弹。旅部在科罗拉多斯普林斯，作战上听北方司令部指挥，人员和训练归陆军太空与导弹防御司令部。阿拉斯加的第 49 导弹防御营在格里利堡，冬天零下四十度，营里的人说那里只有两个季节：冬天和七月。战略司令部参谋长[[per_414mds]]当过第 49 营营长和旅长。旅长[[per_c3v37y]]是科罗拉多西部果园主的儿子，在旅里从中尉干到旅长，没离开过三年以上。"
+      en: "Most of the soldiers of the 100th Missile Defense Brigade are Colorado and Alaska National Guardsmen, yet they serve on permanent active duty, standing watch in the fire-control centre at Schriever Space Force Base and at the interceptor fields in Alaska, ready to intercept intercontinental missiles fired at the homeland. Brigade headquarters is in Colorado Springs; operationally it answers to Northern Command, while its people and training belong to Army Space and Missile Defense Command. The 49th Missile Defense Battalion is at Fort Greely in Alaska, where winter reaches forty below, and its soldiers say there are only two seasons there, winter and July. The Chief of Staff of Strategic Command, [[per_414mds]], commanded both the 49th and the brigade. Its commander, [[per_c3v37y]], the son of an orchard owner in western Colorado, has served in the brigade from lieutenant to colonel and never been away from it for more than three years."
+
+  - id: mil_5kzsqd
+    state: "country:US"
+    parent: mil_6e95tf
+    type: other
+    names: {zh: "太空与导弹防御技术中心", en: "Space and Missile Defense Technical Center"}
+    aliases: {zh: ["陆军太空与导弹防御技术中心"], en: ["SMDC Technical Center"]}
+    founded: "2002.01"
+    hq: "country:US"
+    strength: 1500
+    commander:
+      title: {zh: "太空与导弹防御技术中心主任", en: "Director, Space and Missile Defense Technical Center"}
+      name: {zh: "韦斯利·戈德法布", en: "Wesley Goldfarb"}
+    offices:
+      - title: {zh: "太空与导弹防御技术中心副主任", en: "Deputy Director, Space and Missile Defense Technical Center"}
+        name: {zh: "洛娜·菲茨休", en: "Lorna Fitzhugh"}
+    motto: {zh: "从构想到战场", en: "From idea to the field"}
+    equipment:
+      zh: "红石兵工厂的高能激光系统试验设施，高超声速目标试验项目，小型卫星和高空气球试验项目，以及靶场测量雷达。"
+      en: "The High Energy Laser Systems Test Facility at Redstone Arsenal, the hypersonic target test programme, small-satellite and high-altitude balloon test projects, and range instrumentation radars."
+    notes:
+      zh: "太空与导弹防御技术中心在亨茨维尔的红石兵工厂，是陆军太空与导弹防御司令部的研究和试验部门，一千五百人里大半是文职工程师和科学家，穿军装的不到三百人。它做的是十年以后才上战场的东西：激光拦截无人机、给陆军发小卫星、为导弹防御试验造高超声速靶弹。2040 年代初它的高能激光车在白沙靶场一个下午打下了四十架无人机，这套系统后来装备了各军的防空营。主任[[per_pyfz37]]是物理学博士，副主任[[per_12cwsw]]是中心资历最老的文职科学家，两人合作开发过激光系统。"
+      en: "The Space and Missile Defense Technical Center at Redstone Arsenal in Huntsville is the research and test arm of Army Space and Missile Defense Command; of its 1,500 people most are civilian engineers and scientists, and fewer than three hundred wear uniform. It works on what will reach the field ten years from now: lasers that shoot down drones, small satellites for the Army, hypersonic target missiles for missile defence tests. In the early 2040s its high-energy laser vehicle brought down forty drones in one afternoon at White Sands, and the system later went to the air defence battalions of every corps. The director, [[per_pyfz37]], holds a doctorate in physics; the deputy director, [[per_12cwsw]], is the centre's longest-serving civilian scientist, and the two developed laser systems together."
+
+  - id: mil_p57pqf
+    state: "country:US"
+    parent: mil_xfvdg3
+    type: command
+    names: {zh: "美国太空军太空作战司令部", en: "Space Operations Command"}
+    aliases: {zh: ["太空作战司令部"], en: ["US Space Force Space Operations Command", "SpOC"]}
+    founded: "2020.10"
+    hq: "country:US"
+    strength: 5200
+    commander:
+      title: {zh: "太空作战司令部司令", en: "Commander, Space Operations Command"}
+      name: {zh: "埃利奥特·吴", en: "Elliot Ng"}
+    offices:
+      - title: {zh: "太空作战司令部高级士官", en: "Senior Enlisted Leader, Space Operations Command"}
+        name: {zh: "凯拉·布伦南", en: "Kayla Brennan"}
+    motto: {zh: "护卫者在值班", en: "Guardians on watch"}
+    equipment:
+      zh: "导弹预警卫星和地面预警雷达，全球定位系统星座，军用通信卫星，太空监视网，轨道战和电子战部队，以及太空网络防护部队；下辖十多个太空德尔塔，其中第 4 和第 9 太空德尔塔是主力。"
+      en: "The missile-warning satellites and ground-based warning radars, the GPS constellation, military communications satellites, the space surveillance network, orbital and electromagnetic warfare units and space cyber defence; it commands more than ten Space Deltas, Space Deltas 4 and 9 chief among them."
+    notes:
+      zh: "太空作战司令部是太空军三个野战司令部中最大的一个，司令部在科罗拉多斯普林斯的彼得森太空军基地，太空军的大部分卫星都由它的部队操作。它下辖十多个太空德尔塔，导弹预警的第 4 太空德尔塔和轨道战的第 9 太空德尔塔是其中最重要的两个。太空作战部长[[per_8zat61]]当过这里的司令，太空军总军士长[[per_s24pmt]]当过这里的高级士官，太空作战部作战、网络与核事务副部长[[per_gwpj45]]当过作战处处长。现任司令[[per_7v227r]]是导弹预警出身，他要求司令部的值班大厅一律不放椅子以外的家具，墙上只挂一块显示所有在轨卫星状态的大屏幕。"
+      en: "Space Operations Command is the largest of the Space Force's three field commands, headquartered at Peterson Space Force Base in Colorado Springs, and most of the Space Force's satellites are flown by its units. It commands more than ten Space Deltas, of which Space Delta 4, for missile warning, and Space Delta 9, for orbital warfare, are the two most important. The Chief of Space Operations, [[per_8zat61]], once commanded it, the Chief Master Sergeant of the Space Force, [[per_s24pmt]], was its senior enlisted leader, and the Deputy Chief of Space Operations for Operations, Cyber and Nuclear, [[per_gwpj45]], was its director of operations. The present commander, [[per_7v227r]], a missile-warning man, allows no furniture but chairs on the operations floor and a single wall screen showing the status of every satellite in orbit."
+
+  - id: mil_j9vaee
+    state: "country:US"
+    parent: mil_p57pqf
+    type: other
+    names: {zh: "美国太空军第 4 太空德尔塔", en: "Space Delta 4"}
+    aliases: {zh: ["第 4 太空德尔塔"], en: ["Space Delta 4 (Missile Warning)"]}
+    founded: "2020.10"
+    hq: "country:US"
+    strength: 2000
+    commander:
+      title: {zh: "第 4 太空德尔塔司令", en: "Commander, Space Delta 4"}
+      name: {zh: "贾马尔·霍利斯", en: "Jamal Hollis"}
+    offices:
+      - title: {zh: "第 4 太空德尔塔副司令", en: "Deputy Commander, Space Delta 4"}
+        name: {zh: "丽贝卡·陈", en: "Rebecca Tran"}
+    motto: {zh: "不眨眼的眼睛", en: "The unblinking eye"}
+    equipment:
+      zh: "天基红外系统和新一代过顶持续红外导弹预警卫星，低轨道导弹跟踪卫星层，克利尔、皮图菲克、科德角等地的地面预警雷达，以及巴克利的任务控制站。"
+      en: "The Space-Based Infrared System and the Next-Gen Overhead Persistent Infrared missile-warning satellites, the low-orbit missile-tracking layer, the ground-based early-warning radars at Clear, Pituffik, Cape Cod and elsewhere, and the mission control station at Buckley."
+    notes:
+      zh: "第 4 太空德尔塔负责导弹预警，司令部在科罗拉多州奥罗拉的巴克利太空军基地，它的卫星在三万六千公里高空盯着地球上的每一次导弹发射，地面雷达分布在阿拉斯加、格陵兰和美国东西海岸。任何一次导弹发射，从卫星发现到报给北美空天防御司令部和战略司令部不超过一分钟。太空军总军士长[[per_s24pmt]]在这里从雷达值班组长干到德尔塔的高级士官。德尔塔司令[[per_n2bq59]]在奥罗拉长大，小时候在家门口就能看见基地里白色的雷达罩，当地人叫它们「高尔夫球」。"
+      en: "Space Delta 4 is responsible for missile warning. Its headquarters is at Buckley Space Force Base in Aurora, Colorado; its satellites watch every missile launch on earth from 36,000 kilometres up, and its ground radars stand in Alaska, Greenland and on both American coasts. From the moment a satellite sees a launch to the report reaching North American Aerospace Defense Command and Strategic Command takes less than a minute. The Chief Master Sergeant of the Space Force, [[per_s24pmt]], rose here from radar crew chief to the delta's senior enlisted leader. The delta's commander, [[per_n2bq59]], grew up in Aurora and could see the base's white radomes, which the locals call the golf balls, from his front door."
+
+  - id: mil_2pswg7
+    state: "country:US"
+    parent: mil_p57pqf
+    type: other
+    names: {zh: "美国太空军第 9 太空德尔塔", en: "Space Delta 9"}
+    aliases: {zh: ["第 9 太空德尔塔"], en: ["Space Delta 9 (Orbital Warfare)"]}
+    founded: "2020.10"
+    hq: "country:US"
+    strength: 1700
+    commander:
+      title: {zh: "第 9 太空德尔塔司令", en: "Commander, Space Delta 9"}
+      name: {zh: "欧文·普里查德", en: "Owen Pritchard"}
+    offices:
+      - title: {zh: "第 9 太空德尔塔副司令", en: "Deputy Commander, Space Delta 9"}
+        name: {zh: "法拉·西迪基", en: "Farah Siddiqui"}
+    motto: {zh: "保护与防卫", en: "Protect and defend"}
+    equipment:
+      zh: "地球同步轨道太空态势感知卫星，在轨机动「检查」卫星，X-37B 和后继的无人轨道飞行器，以及第 1、第 3 太空作战中队的任务控制中心。"
+      en: "The geosynchronous space situational awareness satellites, manoeuvring inspector satellites in orbit, the X-37B and its successor unmanned orbital vehicles, and the mission control centres of the 1st and 3rd Space Operations Squadrons."
+    notes:
+      zh: "第 9 太空德尔塔是太空军的轨道战部队，司令部在科罗拉多州的施里弗太空军基地，它的卫星可以在轨道上机动，靠近别国的卫星看清它们在做什么。它的大部分任务都是保密的，德尔塔的年度报告只有一页公开。太空作战部长[[per_8zat61]]在这里当过作战处处长、第 1 太空作战中队中队长和德尔塔司令，前后九年。现任司令[[per_k2y7hj]]是西弗吉尼亚煤矿工人的孙子，他在卫星控制室的门上贴了一张手写的告示：「在这里，慢就是快。」"
+      en: "Space Delta 9 is the Space Force's orbital warfare unit, headquartered at Schriever Space Force Base in Colorado; its satellites can manoeuvre in orbit and close in on other countries' satellites to see what they are doing. Most of its missions are classified, and only one page of its annual report is public. The Chief of Space Operations, [[per_8zat61]], spent nine years here as director of operations, commander of the 1st Space Operations Squadron and commander of the delta. The present commander, [[per_k2y7hj]], grandson of a West Virginia coal miner, has taped a handwritten notice to the satellite control room door: 'In here, slow is fast.'"
+
+  - id: mil_tsz094
+    state: "country:US"
+    parent: mil_xfvdg3
+    type: command
+    names: {zh: "美国太空军太空系统司令部", en: "Space Systems Command"}
+    aliases: {zh: ["太空系统司令部"], en: ["US Space Force Space Systems Command"]}
+    founded: "2021.08"
+    hq: "country:US"
+    strength: 2300
+    commander:
+      title: {zh: "太空系统司令部司令", en: "Commander, Space Systems Command"}
+      name: {zh: "德博拉·恩斯特伦", en: "Deborah Engstrom"}
+    offices:
+      - title: {zh: "太空系统司令部副司令", en: "Deputy Commander, Space Systems Command"}
+        name: {zh: "纳撒尼尔·派克", en: "Nathaniel Pike"}
+    motto: {zh: "打造太空的未来", en: "Building the future of space"}
+    equipment:
+      zh: "太空军的卫星、地面系统和发射服务采办项目，每年约二百五十亿美元的预算，卡纳维拉尔角的发射场，以及负责空间域感知系统的第 81 系统德尔塔。"
+      en: "The Space Force's acquisition programmes for satellites, ground systems and launch services, a budget of some 25 billion dollars a year, the launch range at Cape Canaveral, and System Delta 81 for space domain awareness systems."
+    notes:
+      zh: "太空系统司令部负责太空军的采办和发射：买卫星、买地面站、买火箭发射服务，管理卡纳维拉尔角的发射场。它的军人只有两千多人，却管着一万多名文职人员和合同商，2031 年起总部设在新墨西哥州阿尔伯克基的柯特兰空军基地。太空作战副部长[[per_7fkrt0]]在这里当过发射主任、副司令和司令，太空作战部长[[per_8zat61]]当过空间域感知项目主任。现任司令[[per_qh7snz]]在佛罗里达的太空海岸长大，她上任后的第一道命令是：每一个超过预算一成的项目，项目主任都要亲自到国会解释。"
+      en: "Space Systems Command handles the Space Force's acquisition and launch: it buys satellites, ground stations and rocket launch services and runs the launch range at Cape Canaveral. It has only some two thousand military members but manages more than ten thousand civilians and contractors, and since 2031 its headquarters has been at Kirtland Air Force Base in Albuquerque, New Mexico. The Vice Chief of Space Operations, [[per_7fkrt0]], served here as director of launch, deputy commander and commander, and the Chief of Space Operations, [[per_8zat61]], as programme executive for space domain awareness. The present commander, [[per_qh7snz]], grew up on Florida's Space Coast; her first order on taking command was that the director of any programme more than ten per cent over budget must go and explain it to Congress in person."
+
+  - id: mil_0mmcev
+    state: "country:US"
+    parent: mil_tsz094
+    type: other
+    names: {zh: "美国太空军第 45 太空发射德尔塔", en: "Space Launch Delta 45"}
+    aliases: {zh: ["第 45 太空发射德尔塔"], en: ["SLD 45", "Eastern Range delta"]}
+    founded: "2021.08"
+    hq: "country:US"
+    strength: 1100
+    commander:
+      title: {zh: "第 45 太空发射德尔塔司令", en: "Commander, Space Launch Delta 45"}
+      name: {zh: "伊莎贝拉·莫雷蒂", en: "Isabella Moretti"}
+    offices:
+      - title: {zh: "第 45 太空发射德尔塔副司令", en: "Deputy Commander, Space Launch Delta 45"}
+        name: {zh: "德肖恩·皮克特", en: "DeShawn Pickett"}
+    motto: {zh: "从海角出发，飞向群星", en: "From the Cape to the stars"}
+    equipment:
+      zh: "东部靶场的跟踪雷达、遥测站和气象站，卡纳维拉尔角太空军站和帕特里克太空军基地，第 5 太空发射中队，以及发射安全和回收船队。"
+      en: "The tracking radars, telemetry and weather stations of the Eastern Range, Cape Canaveral Space Force Station and Patrick Space Force Base, the 5th Space Launch Squadron, and the launch safety and recovery vessels."
+    notes:
+      zh: "第 45 太空发射德尔塔管理佛罗里达东海岸的东部靶场，从卡纳维拉尔角起飞的每一枚火箭，不论是军用、民用还是商业的，都要经过它的靶场安全官放行。2040 年代这里每年有三百多次发射，几乎每天一次，德尔塔的气象中队预报员被当地人称为「全美最忙的天气预报员」。太空作战副部长[[per_7fkrt0]]在这里当了八年发射指挥官，后来又当过德尔塔司令。现任司令[[per_a0mvbz]]是可可比奇本地人，小时候在海滩上看航天飞机起飞，她的办公室里摆着一块从回收的助推器上切下来的隔热瓦。"
+      en: "Space Launch Delta 45 runs the Eastern Range off Florida's east coast, and every rocket that leaves Cape Canaveral, military, civil or commercial, must be cleared by its range safety officer. In the 2040s more than three hundred launches a year go up from here, nearly one a day, and the forecasters of its weather squadron are known locally as the busiest weathermen in America. The Vice Chief of Space Operations, [[per_7fkrt0]], spent eight years here as launch director and later commanded the delta. The present commander, [[per_a0mvbz]], a Cocoa Beach native who watched the Space Shuttle go up from the beach as a girl, keeps a heat-shield tile cut from a recovered booster in her office."
+
+  - id: mil_pmtnpq
+    state: "country:US"
+    parent: mil_tsz094
+    type: other
+    names: {zh: "美国太空军第 81 系统德尔塔", en: "System Delta 81"}
+    aliases: {zh: ["第 81 系统德尔塔"], en: ["System Delta 81 (Space Domain Awareness)"]}
+    founded: "2024.10"
+    hq: "country:US"
+    strength: 650
+    commander:
+      title: {zh: "第 81 系统德尔塔司令", en: "Commander, System Delta 81"}
+      name: {zh: "优素福·德米尔", en: "Yusuf Demir"}
+    offices:
+      - title: {zh: "第 81 系统德尔塔副司令", en: "Deputy Commander, System Delta 81"}
+        name: {zh: "阿比盖尔·桑顿", en: "Abigail Thornton"}
+    motto: {zh: "先看见", en: "See it first"}
+    equipment:
+      zh: "太空监视雷达「太空篱笆」的升级项目，深空先进雷达，地基光电深空监视望远镜，以及新一代空间域感知卫星的研制和交付。"
+      en: "The upgrade programme for the Space Fence surveillance radar, the Deep Space Advanced Radar Capability, the ground-based electro-optical deep space surveillance telescopes, and the development and delivery of the next generation of space domain awareness satellites."
+    notes:
+      zh: "第 81 系统德尔塔是太空系统司令部负责空间域感知系统的部队，在柯特兰空军基地，用太空军的话说，它造的是「看清太空的眼睛」：雷达、望远镜和监视卫星，交给太空作战司令部去用。它的六百多人里有一半是工程师，德尔塔把采办军官和操作员编在同一个小组里，新雷达交付前要先由将来使用它的值班员试用三个月。太空作战部长[[per_8zat61]]当年是这些项目的项目主任。司令[[per_mnjm9m]]是土耳其移民的儿子，他的团队把深空先进雷达的交付期提前了十一个月。"
+      en: "System Delta 81 is the unit of Space Systems Command responsible for space domain awareness systems, at Kirtland Air Force Base; in the Space Force's phrase it builds the eyes that see space clearly, radars, telescopes and surveillance satellites, and hands them to Space Operations Command to use. Half of its six hundred-odd people are engineers, and the delta puts acquisition officers and operators in the same teams; before a new radar is delivered, the crews who will use it try it out for three months. The Chief of Space Operations, [[per_8zat61]], was once the programme executive for these projects. Its commander, [[per_mnjm9m]], the son of Turkish immigrants, led the team that delivered the Deep Space Advanced Radar eleven months early."
+
+  - id: mil_27wgmc
+    state: "country:US"
+    parent: mil_xfvdg3
+    type: command
+    names: {zh: "美国太空军太空训练与战备司令部", en: "Space Training and Readiness Command"}
+    aliases: {zh: ["太空训练与战备司令部"], en: ["STARCOM", "US Space Force Space Training and Readiness Command"]}
+    founded: "2021.08"
+    hq: "country:US"
+    strength: 1200
+    commander:
+      title: {zh: "太空训练与战备司令部司令", en: "Commander, Space Training and Readiness Command"}
+      name: {zh: "罗莎·德尔加多", en: "Rosa Delgado"}
+    offices:
+      - title: {zh: "太空训练与战备司令部高级士官", en: "Senior Enlisted Leader, Space Training and Readiness Command"}
+        name: {zh: "特伦斯·霍洛韦", en: "Terrence Holloway"}
+    motto: {zh: "像作战一样训练", en: "Train as we fight"}
+    equipment:
+      zh: "太空军的新兵和军官基础训练课程，太空武器学校，太空靶场和模拟器网，扮演对手的「入侵者」中队，以及条令和兵棋推演中心。"
+      en: "The Space Force's basic training courses for enlisted Guardians and officers, the Space Force Weapons School, the space test and training range and simulator network, the aggressor squadrons that play the enemy, and the doctrine and wargaming centre."
+    notes:
+      zh: "太空训练与战备司令部是太空军的训练司令部，司令部在佛罗里达州的帕特里克太空军基地，负责从新兵入伍到军官深造的全部训练，也负责太空军的条令、试验和演习。下辖负责训练的第 1 太空德尔塔和扮演对手的第 11 太空德尔塔。太空军总军士长[[per_s24pmt]]当过这里的高级士官。司令[[per_hawvs3]]是新墨西哥人，她把司令部每年最大的演习「太空旗」从一年一次改成了一年三次，演习里第 11 太空德尔塔的「入侵者」常常让参演部队输得很难看。"
+      en: "Space Training and Readiness Command is the Space Force's training command, headquartered at Patrick Space Force Base in Florida; it runs all training from enlistment to senior officer education and is responsible for the Space Force's doctrine, testing and exercises. It commands Space Delta 1 for training and Space Delta 11, which plays the enemy. The Chief Master Sergeant of the Space Force, [[per_s24pmt]], was once its senior enlisted leader. Its commander, [[per_hawvs3]], a New Mexican, has turned the command's biggest exercise, Space Flag, from a yearly event into a thrice-yearly one, and in it the aggressors of Space Delta 11 often hand the training units a painful defeat."
+
+  - id: mil_dc8cm8
+    state: "country:US"
+    parent: mil_27wgmc
+    type: other
+    names: {zh: "美国太空军第 1 太空德尔塔", en: "Space Delta 1"}
+    aliases: {zh: ["第 1 太空德尔塔"], en: ["Space Delta 1 (Training)"]}
+    founded: "2021.08"
+    hq: "country:US"
+    strength: 500
+    commander:
+      title: {zh: "第 1 太空德尔塔司令", en: "Commander, Space Delta 1"}
+      name: {zh: "菲利普·斯特兰德", en: "Philip Strand"}
+    offices:
+      - title: {zh: "第 1 太空德尔塔副司令", en: "Deputy Commander, Space Delta 1"}
+        name: {zh: "玛丽贝尔·桑托斯", en: "Maribel Santos"}
+    motto: {zh: "护卫者从这里开始", en: "Guardians start here"}
+    equipment:
+      zh: "太空军新兵基础训练中队，太空作战员、情报和网络专业的初级培训中队，军官基础课程，以及一套覆盖所有现役卫星型号的模拟操作台。"
+      en: "The basic military training squadron for Guardians, the initial skills training squadrons for space operators, intelligence and cyber specialists, the officer basic course, and simulator consoles for every satellite type in service."
+    notes:
+      zh: "第 1 太空德尔塔负责太空军的基础训练和初级专业训练，每个太空军新兵和少尉都要经过它的课程。新兵基础训练在得克萨斯州圣安东尼奥的拉克兰，七周的课程和空军新兵一起出操，但上课时多了轨道力学和卫星操作的入门课。德尔塔的模拟操作台和真正的卫星控制台一模一样，学员在毕业前要处理至少两百种模拟故障。司令[[per_kja422]]是北达科他人，以前在第 4 太空德尔塔管过雷达；他每个月给新兵毕业典礼致辞，讲话从不超过三分钟。"
+      en: "Space Delta 1 runs basic and initial skills training for the Space Force, and every new Guardian and second lieutenant passes through its courses. Basic training is at Lackland in San Antonio, Texas: seven weeks of drill alongside Air Force recruits, with introductory lessons in orbital mechanics and satellite operation added. The delta's simulator consoles are identical to real satellite control consoles, and before graduating trainees must handle at least two hundred simulated faults. Its commander, [[per_kja422]], a North Dakotan who once ran radars in Space Delta 4, speaks at the recruits' graduation every month and never for more than three minutes."
+
+  - id: mil_rpn45g
+    state: "country:US"
+    parent: mil_27wgmc
+    type: other
+    names: {zh: "美国太空军第 11 太空德尔塔", en: "Space Delta 11"}
+    aliases: {zh: ["第 11 太空德尔塔"], en: ["Space Delta 11 (Range and Aggressor)"]}
+    founded: "2021.08"
+    hq: "country:US"
+    strength: 450
+    commander:
+      title: {zh: "第 11 太空德尔塔司令", en: "Commander, Space Delta 11"}
+      name: {zh: "加勒特·莱尔", en: "Garrett Lyle"}
+    offices:
+      - title: {zh: "第 11 太空德尔塔副司令", en: "Deputy Commander, Space Delta 11"}
+        name: {zh: "塞拉姆·特斯法耶", en: "Selam Tesfaye"}
+    motto: {zh: "像对手一样思考", en: "Think like the adversary"}
+    equipment:
+      zh: "第 25、第 57 和第 527 太空入侵者中队，卫星信号干扰和欺骗设备，国家太空试验与训练靶场，以及记录和回放演习的数据中心。"
+      en: "The 25th, 57th and 527th Space Aggressor Squadrons, satellite jamming and spoofing equipment, the National Space Test and Training Complex, and the data centre that records and replays exercises."
+    notes:
+      zh: "第 11 太空德尔塔是太空军的靶场和「入侵者」部队，司令部在科罗拉多州的施里弗太空军基地。它的入侵者中队专门研究潜在对手的反卫星武器和战术，在演习里扮演敌人，干扰全球定位信号，欺骗卫星通信，假装发射反卫星导弹。入侵者的军官要读对方的军事文献，德尔塔里开着中文和俄文的课。司令[[per_strt0r]]是俄克拉何马人，以前是电子战军官，他的口头禅是：「如果你在演习里没输过，说明我们没做好。」"
+      en: "Space Delta 11 is the Space Force's range and aggressor unit, headquartered at Schriever Space Force Base in Colorado. Its aggressor squadrons study the anti-satellite weapons and tactics of potential adversaries and play the enemy in exercises, jamming GPS signals, spoofing satellite communications and simulating anti-satellite missile launches. Aggressor officers read the other side's military literature, and the delta runs classes in Chinese and Russian. Its commander, [[per_strt0r]], an Oklahoman and former electronic warfare officer, likes to say: 'If you haven't lost to us in an exercise, we haven't done our job.'"
+
+  - id: mil_0ynz0d
+    state: "country:US"
+    parent: mil_krw0cs
+    type: command
+    names: {zh: "美国太平洋舰队水面部队", en: "Naval Surface Force, US Pacific Fleet"}
+    aliases: {zh: ["太平洋舰队水面部队", "太平洋水面部队"], en: ["Naval Surface Force Pacific", "SURFPAC"]}
+    founded: "1975.04"
+    hq: "div_3mdaee"
+    strength: 50000
+    commander:
+      title: {zh: "太平洋舰队水面部队司令", en: "Commander, Naval Surface Force, US Pacific Fleet"}
+      name: {zh: "马里索尔·伊瓦拉", en: "Marisol Ibarra"}
+    offices:
+      - title: {zh: "太平洋舰队水面部队副司令", en: "Deputy Commander, Naval Surface Force, US Pacific Fleet"}
+        name: {zh: "肯尼思·大山", en: "Kenneth Oyama"}
+    motto: {zh: "今晚就能开战", en: "Ready to fight tonight"}
+    equipment:
+      zh: "太平洋的约一百一十艘水面舰艇：巡洋舰、驱逐舰、濒海战斗舰、护卫舰和两栖舰，七个驱逐舰中队，以及无人水面艇中队和水面作战训练中心。"
+      en: "About 110 surface ships of the Pacific, cruisers, destroyers, littoral combat ships, frigates and amphibious ships, seven destroyer squadrons, and the unmanned surface vessel squadrons and surface warfare training centres."
+    notes:
+      zh: "太平洋舰队水面部队负责太平洋所有水面舰艇的人员、训练、维修和战备，舰艇出海后才交给第 3、第 7 舰队指挥。2041 年司令部从本土西海岸搬到[[div_3mdaee]]的海军基地，和第 3 舰队隔着一道沙嘴，那里的造船厂承担了舰队越来越多的维修。现任第 7 舰队司令[[per_vpah4y]]2046 至 2049 年在这里当司令，她留下的规矩是每一艘舰在出海前都要通过一次夜间损管考核。现任司令[[per_5tkjmp]]是得克萨斯海湾边渔民的女儿，驱逐舰兵出身，上任后把舰艇平均维修延期从九十天压到了四十天。"
+      en: "Naval Surface Force, US Pacific Fleet is responsible for the manning, training, maintenance and readiness of every surface ship in the Pacific, handing them to the Third and Seventh Fleets only once they sail. In 2041 its headquarters moved from the mainland's West Coast to the naval base at [[div_3mdaee]], a sandspit away from the Third Fleet, where the shipyard has taken on more and more of the fleet's repairs. The present Commander of the Seventh Fleet, [[per_vpah4y]], led it from 2046 to 2049 and left the rule that every ship must pass a night damage-control inspection before going to sea. The present commander, [[per_5tkjmp]], a fisherman's daughter from the Texas Gulf coast and a destroyer officer by background, has cut the average maintenance overrun from ninety days to forty."
+
+  - id: mil_bmdjpd
+    state: "country:US"
+    parent: mil_krw0cs
+    type: command
+    names: {zh: "美国太平洋舰队海军航空兵", en: "Naval Air Force, US Pacific Fleet"}
+    aliases: {zh: ["太平洋舰队海军航空兵", "太平洋海军航空兵"], en: ["Naval Air Force Pacific", "AIRPAC"]}
+    founded: "1942.09"
+    hq: "country:US"
+    strength: 44000
+    commander:
+      title: {zh: "太平洋舰队海军航空兵司令", en: "Commander, Naval Air Force, US Pacific Fleet"}
+      name: {zh: "布伦丹·基尔戈", en: "Brendan Kilgore"}
+    offices:
+      - title: {zh: "太平洋舰队海军航空兵副司令", en: "Deputy Commander, Naval Air Force, US Pacific Fleet"}
+        name: {zh: "黛安·韦瑟比", en: "Diane Weatherby"}
+    motto: {zh: "准时到位", en: "On station, on time"}
+    equipment:
+      zh: "六艘核动力航空母舰，五个舰载机联队，F-35C、F/A-18E/F、EA-18G 和 E-2D 飞机，MQ-25 无人加油机，P-8A 海上巡逻机联队和直升机联队，约一千一百架飞机。"
+      en: "Six nuclear-powered aircraft carriers, five carrier air wings with F-35C, F/A-18E/F, EA-18G and E-2D aircraft, MQ-25 unmanned tankers, the P-8A maritime patrol and helicopter wings, some 1,100 aircraft."
+    notes:
+      zh: "太平洋舰队海军航空兵负责太平洋的航空母舰和海军飞机的训练、维修和战备，司令同时是全海军航空兵的牵头人。它的六艘航母有一艘长驻日本横须贺，其余轮流部署，每艘航母出海一次通常是七个月。第 5 航母打击群指挥官[[per_bv46yq]]在这里当过三年参谋长。现任司令[[per_dqjja2]]是战斗机飞行员出身，在弗吉尼亚海滩的奥西安纳海军航空站边长大；他上任后要求每个舰载机联队都有至少一个 MQ-25 无人加油机分队，因为「航母的航程就是加油机的航程」。"
+      en: "Naval Air Force, US Pacific Fleet is responsible for the training, maintenance and readiness of the carriers and naval aircraft of the Pacific, and its commander is also the lead for naval aviation in the whole Navy. One of its six carriers is permanently based at Yokosuka in Japan and the rest deploy in rotation, a carrier's cruise usually lasting seven months. The Commander of Carrier Strike Group 5, [[per_bv46yq]], was its chief of staff for three years. The present commander, [[per_dqjja2]], a fighter pilot who grew up beside Naval Air Station Oceana at Virginia Beach, has required every carrier air wing to have at least one MQ-25 unmanned tanker detachment, because 'a carrier's reach is its tanker's reach'."
+
+  - id: mil_sv11ge
+    state: "country:US"
+    parent: mil_krw0cs
+    type: command
+    names: {zh: "美国太平洋舰队潜艇部队", en: "Submarine Force, US Pacific Fleet"}
+    aliases: {zh: ["太平洋舰队潜艇部队", "太平洋潜艇部队"], en: ["Submarine Force Pacific", "SUBPAC"]}
+    founded: "1941.05"
+    hq: "country:US"
+    strength: 18000
+    commander:
+      title: {zh: "太平洋舰队潜艇部队司令", en: "Commander, Submarine Force, US Pacific Fleet"}
+      name: {zh: "迈克尔·绍博", en: "Michael Szabo"}
+    offices:
+      - title: {zh: "太平洋舰队潜艇部队副司令", en: "Deputy Commander, Submarine Force, US Pacific Fleet"}
+        name: {zh: "露丝·艾布拉莫维茨", en: "Ruth Abramowitz"}
+    motto: {zh: "沉默的部队", en: "The silent service"}
+    equipment:
+      zh: "约三十艘「弗吉尼亚」级和「海狼」级攻击核潜艇，第 1、第 7、第 15 潜艇中队，珍珠港和关岛的潜艇基地，大型无人潜航器中队，以及潜艇救援部队。"
+      en: "Some thirty Virginia- and Seawolf-class nuclear attack submarines, Submarine Squadrons 1, 7 and 15, the submarine bases at Pearl Harbor and Guam, the extra-large unmanned undersea vehicle squadron and the submarine rescue unit."
+    notes:
+      zh: "太平洋舰队潜艇部队在珍珠港，负责太平洋的攻击核潜艇，弹道导弹潜艇虽然也在太平洋，但归战略司令部的第 144 特混舰队。它的潜艇常年在拉诺瓦附近的海域活动，这一点五角大楼从不承认也从不否认。战略司令部司令[[per_c7nw5v]]2040 至 2044 年当过这里的司令，太平洋舰队军士长[[per_8kjjca]]当过这里的部队军士长；舰队司令[[per_h1kq4n]]也是潜艇兵出身。现任司令[[per_ar4rd4]]在关岛当过第 15 潜艇中队的潜艇艇长，那时的中队长就是[[per_h1kq4n]]。司令部门口停着一艘二战潜艇的指挥塔，上面刻着太平洋战争中损失的五十二艘潜艇的名字。"
+      en: "Submarine Force, US Pacific Fleet, at Pearl Harbor, is responsible for the nuclear attack submarines of the Pacific; the ballistic-missile boats there belong to Strategic Command's Task Force 144. Its submarines spend much of their time in the waters around Ranova, which the Pentagon neither confirms nor denies. The Commander of Strategic Command, [[per_c7nw5v]], led it from 2040 to 2044, and the Fleet Master Chief of the Pacific Fleet, [[per_8kjjca]], was its force master chief; the fleet commander, [[per_h1kq4n]], is a submariner too. The present commander, [[per_ar4rd4]], commanded a boat of Submarine Squadron 15 at Guam when its commodore was [[per_h1kq4n]]. Outside the headquarters stands the conning tower of a wartime submarine engraved with the names of the fifty-two boats lost in the Pacific War."
+
+  - id: mil_fy4s49
+    state: "country:US"
+    parent: mil_7k93t3
+    type: command
+    names: {zh: "民事支援联合特遣部队", en: "Joint Task Force Civil Support"}
+    aliases: {zh: ["民事支援特遣部队"], en: ["JTF Civil Support", "JTF-CS"]}
+    founded: "1999.10"
+    hq: "country:US"
+    strength: 1100
+    commander:
+      title: {zh: "民事支援联合特遣部队司令", en: "Commander, Joint Task Force Civil Support"}
+      name: {zh: "科尼利厄斯·梅菲尔德", en: "Cornelius Mayfield"}
+    offices:
+      - title: {zh: "民事支援联合特遣部队副司令", en: "Deputy Commander, Joint Task Force Civil Support"}
+        name: {zh: "娜丁·库尔特", en: "Nadine Coulter"}
+    motto: {zh: "预判、计划、响应", en: "Anticipate, plan, respond"}
+    equipment:
+      zh: "化学、生物、放射和核事故应急部队的指挥机关，可在二十四小时内调动约五千名各军种官兵，包括去污、检测、医疗和搜救分队，以及机动指挥所和通信车。"
+      en: "The headquarters of the chemical, biological, radiological and nuclear response force, able to take command of some 5,000 troops of every service within 24 hours, decontamination, detection, medical and search-and-rescue units among them, with mobile command posts and communications vehicles."
+    notes:
+      zh: "民事支援联合特遣部队在弗吉尼亚州的尤斯蒂斯堡，平时只有一个一千多人的司令部和直属分队，一旦本土发生化学、生物、放射或核事故，它要在二十四小时内接管从各军种调来的约五千人的应急部队。它从 1999 年成立以来没有遇到过真正的核事故，但处理过工厂爆炸、化学品列车脱轨和疫情，每年还要在一座假想被「脏弹」污染的城市里演练一次。陆军北方司令部副司令[[per_h8x0q4]]2044 至 2048 年当过这里的司令。现任司令[[per_pa2bkx]]是她的副手出身，他办公室里挂着一张手绘的美国地图，标着全国一百多座核电站和化工厂的位置。"
+      en: "Joint Task Force Civil Support, at Fort Eustis in Virginia, has in peacetime only a headquarters and support detachments of some eleven hundred people; should a chemical, biological, radiological or nuclear incident strike the homeland, it must take command within 24 hours of a response force of some five thousand drawn from every service. Since it was formed in 1999 it has never met a real nuclear incident, but it has handled factory explosions, a derailed chemical train and epidemics, and each year it rehearses in a city imagined contaminated by a dirty bomb. The Deputy Commanding General of US Army North, [[per_h8x0q4]], commanded it from 2044 to 2048. The present commander, [[per_pa2bkx]], was once her deputy; on his office wall hangs a hand-drawn map of the country marking more than a hundred nuclear power plants and chemical works."
+
+  - id: mil_aqcfsj
+    state: "country:US"
+    parent: mil_7k93t3
+    type: command
+    names: {zh: "北方联合特遣部队", en: "Joint Task Force North"}
+    aliases: {zh: ["美国北方联合特遣部队"], en: ["JTF North", "JTF-N"]}
+    founded: "1989.11"
+    hq: "country:US"
+    strength: 900
+    commander:
+      title: {zh: "北方联合特遣部队司令", en: "Commander, Joint Task Force North"}
+      name: {zh: "韦德·霍尔科姆", en: "Wade Holcomb"}
+    offices:
+      - title: {zh: "北方联合特遣部队副司令", en: "Deputy Commander, Joint Task Force North"}
+        name: {zh: "安德烈斯·基罗加", en: "Andrés Quiroga"}
+    motto: {zh: "为边境安全提供支援", en: "Supporting a secure border"}
+    equipment:
+      zh: "情报分析和侦察分队，MQ-9 无人机和地面传感器的支援任务，工兵分队（修建边境道路和照明），以及与联邦执法机构联合办公的协调中心。"
+      en: "Intelligence analysis and reconnaissance detachments, support missions with MQ-9 drones and ground sensors, engineer detachments that build border roads and lighting, and a co-ordination centre shared with the federal law-enforcement agencies."
+    notes:
+      zh: "北方联合特遣部队在得克萨斯州埃尔帕索的布利斯堡，前身是 1989 年为支援缉毒成立的第 6 联合特遣部队。法律不允许它执法，它只为海关与边境保护局等联邦执法机构提供情报分析、空中侦察和工程支援，士兵不抓人、不搜查。北方司令部高级士官顾问[[per_ep7eay]]是新墨西哥人，在布利斯堡干过多年，和特遣部队的人很熟。现任司令[[per_rf9r4z]]是情报军官出身，他坚持特遣部队的每一份情报产品都要经过军法官审查，「我们帮执法的人看清楚，但我们自己不执法」。"
+      en: "Joint Task Force North, at Fort Bliss in El Paso, Texas, began in 1989 as Joint Task Force Six, formed to support counter-drug operations. The law forbids it to enforce the law, and it provides federal agencies such as Customs and Border Protection only with intelligence analysis, aerial reconnaissance and engineering support; its soldiers arrest no one and search nothing. The Command Senior Enlisted Leader of Northern Command, [[per_ep7eay]], a New Mexican, served at Fort Bliss for years and knows the task force's people well. Its commander, [[per_rf9r4z]], an intelligence officer by background, insists that every intelligence product the task force makes be reviewed by a judge advocate: 'We help the law officers see clearly, but we do not enforce the law ourselves.'"

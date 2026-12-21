@@ -25,18 +25,23 @@ WEB = ROOT / "public" / "conflicts"
 
 
 def main() -> None:
+    if len(sys.argv) < 2 or sys.argv[1] not in ("prompts", "make"):
+        sys.exit(__doc__)
     cmd, only = sys.argv[1], set(sys.argv[2:])
     style = yaml.safe_load((ROOT / "world" / "people" / "looks.yaml").read_text(encoding="utf-8"))["_painting_style"]
     items = (yaml.safe_load((ROOT / "world" / "conflicts.yaml").read_text(encoding="utf-8")) or {}).get("conflicts") or []
     js = [{"id": c["id"], "prompt": f"{style} {c['painting'].strip()}", "seed": int(hashlib.sha1(c["id"].encode()).hexdigest()[:8], 16)}
-          for c in items if c.get("painting") and (not only or c["id"] in only)]
+          for c in items if isinstance(c.get("painting"), str) and c["painting"].strip() and (not only or c["id"] in only)]
     if cmd == "prompts":
         for j in js:
             print(j["id"], j["prompt"], sep=": ", end="\n\n")
         return
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
         json.dump({"masters": str(GEN / "painting-masters"), "web": str(WEB), "size": [1024, 768], "jobs": js}, f, ensure_ascii=False)
-    subprocess.run([str(GEN / ".venv" / "bin" / "python"), str(GEN / "batch.py"), f.name], check=True)
+    try:
+        subprocess.run([str(GEN / ".venv" / "bin" / "python"), str(GEN / "batch.py"), f.name], check=True)
+    finally:
+        os.unlink(f.name)
 
 
 if __name__ == "__main__":
