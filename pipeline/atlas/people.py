@@ -290,6 +290,17 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
     cap = {"low": 4, "normal": 10, "high": 200}.get(rules.get("pomp", "normal"), 10)
     if len(card.get("honours") or []) > cap:
         say(f"{len(card['honours'])} honours where {state} gives at most {cap}")
+    # M259: one wording for the fixed fields and one notation for repeated honours (docs/names.md 第九节)
+    for k, bad in (("religion", r"^(无宗教信仰|无)(（|$)|^基督教（路德宗）"), ("language", r"中文"), ("ethnicity", r"^拉诺瓦(高原|西海岸)人")):
+        if re.search(bad, ((card.get(k) or {}).get("zh") or "")):
+            say(f"{k} {((card.get(k) or {}).get('zh'))!r} is not in the agreed wording (M259)")
+    for h in card.get("honours") or []:
+        if re.search(r"（[两二三四五六七八九十]次：", h.get("zh") or "") or re.search(r"\((twice|three times|four times|×\d+):", h.get("en") or ""):
+            say(f"honour {h.get('zh')!r}: a repeated honour is written （×N，years） / (×N, years) (M259)")
+    for h in card.get("honours") or []:  # an honour received N times lists its N years (user 2026-12-21)
+        zh = h.get("zh") or ""
+        if (m := re.search(r"×(\d+)", zh)) and len(set(re.findall(r"(?<!\d)(?:1[89]|20)\d\d(?!\d)", zh))) < int(m.group(1)):
+            say(f"honour {zh!r} is received ×{m.group(1)} but does not list a year for each time")
     return out
 
 

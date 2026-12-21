@@ -51,6 +51,20 @@ export function OrderImage({ entity, size = 72 }: { entity: Entity; size?: numbe
 }
 
 /** A person's honour line (M221): the ribbon and the order's name a link to its card, the rest of the line as written. */
+/** What follows an order's name in an honour line: a grade in the line's own type, then the times and years in
+ * brackets set smaller and muted, so that a long list of years (an honour received many times) reads as a note. */
+function HonourTail({ text, render }: { text: string; render: (s: string) => ReactNode }) {
+  const m = text.match(/^([^（(]*?)(\s*[（(][^（）()]*[）)])(.*)$/);
+  if (!m) return <>{render(text)}</>;
+  return (
+    <>
+      {render(m[1])}
+      <span className="text-[12px] text-muted tabular-nums">{render(m[2])}</span>
+      {render(m[3])}
+    </>
+  );
+}
+
 export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: Localized & { order?: string }; lang: Lang; self: string }) {
   const select = useAtlas((s) => s.select);
   const o = line.order ? data.entities[line.order] : undefined;
@@ -74,7 +88,7 @@ export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: 
             <button onClick={() => select(o.id)} className={LINK}>
               {name}
             </button>
-            {rest(text.slice(at + name.length))}
+            <HonourTail text={text.slice(at + name.length)} render={rest} />
           </>
         ) : (
           rest(text)
@@ -223,9 +237,12 @@ export function OrderSections({ data, entity, lang, accent }: { data: AtlasData;
                                 {link(p.id, displayName(p, lang))}
                                 {p.roles?.[0]?.title && <span className="ml-1.5 text-[12px] text-faint">{p.roles[0].title[lang]}</span>}
                               </span>
-                              <span className="shrink-0 text-[12px] text-muted tabular-nums">
-                                {(h.years ?? []).join(", ")}
-                                {h.times && h.times > 1 ? ` ×${h.times}` : ""}
+                              <span
+                                // a long list of years (an honour received many times) wraps onto a second line
+                                className={`text-right text-[12px] text-muted tabular-nums ${(h.years?.length ?? 0) > 4 ? "max-w-[55%]" : "shrink-0"}`}
+                              >
+                                {h.times && h.times > 1 ? `×${h.times}${h.years?.length ? (lang === "zh" ? "：" : ": ") : ""}` : ""}
+                                {(h.years ?? []).join(lang === "zh" ? "、" : ", ")}
                               </span>
                             </li>
                           );
