@@ -12,7 +12,7 @@ import { effectiveStep, graticuleFeatures, specialNames, viewOf } from "../lib/g
 import { t } from "../lib/i18n";
 import { measureFeatures } from "../lib/measure";
 import { useRoute } from "../lib/useRoute";
-import { buildStyle, DIVISION_LABEL_LAYERS, HIT_LAYERS, ZONE_LABEL_LAYERS, LANDFORM_LABEL_LAYERS, SHIELD_LAYERS } from "../lib/style";
+import { buildStyle, DIVISION_LABEL_LAYERS, HIT_LAYERS, insigniaImageId, ZONE_LABEL_LAYERS, LANDFORM_LABEL_LAYERS, SHIELD_LAYERS } from "../lib/style";
 import { drawShield, shieldImageId } from "../lib/shields";
 import { THEMES } from "../lib/themes";
 import type { Entity } from "../lib/types";
@@ -31,6 +31,48 @@ function addRouteShield(map: maplibregl.Map, id: string, routes: Map<string, Ent
   const s = route && drawShield(route, 2);
   if (!s) return;
   map.addImage(id, s.canvas.getContext("2d")!.getImageData(0, 0, s.canvas.width, s.canvas.height), { pixelRatio: s.ratio });
+}
+
+/** A force's insignia drawn small for its defence zone's name (M271): the build's SVG, which has only a viewBox, is
+ * given a size so every browser can draw it, then rasterised at twice the size for sharp screens. Kept once loaded,
+ * so a style change (theme, language, layers) needn't fetch it again. */
+const INSIGNIA_W = 22;
+const insigniaCache = new Map<string, Promise<ImageData | null>>();
+function loadInsignia(forceId: string): Promise<ImageData | null> {
+  let p = insigniaCache.get(forceId);
+  if (!p) {
+    p = (async () => {
+      const res = await fetch(`${BASE_URL}insignia/${forceId}.svg`);
+      if (!res.ok) return null;
+      const ratio = 2;
+      const w = INSIGNIA_W * ratio;
+      const h = Math.round(w * 1.2);
+      const svg = (await res.text()).replace("<svg ", `<svg width="${w}" height="${h}" `);
+      const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+      try {
+        const img = new Image(w, h);
+        img.src = url;
+        await img.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d")!;
+        ctx.drawImage(img, 0, 0, w, h);
+        return ctx.getImageData(0, 0, w, h);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    })().catch(() => null);
+    // a failed load is forgotten, so the next time the map asks for it it is tried again
+    p.then((d) => d || insigniaCache.delete(forceId));
+    insigniaCache.set(forceId, p);
+  }
+  return p;
+}
+
+async function addInsignia(map: maplibregl.Map, id: string) {
+  const data = await loadInsignia(id.slice(insigniaImageId("").length));
+  if (data && !map.hasImage(id)) map.addImage(id, data, { pixelRatio: 2 });
 }
 
 /** Summit triangle with a snow cap, or the pass mark ")(" used on topographic maps. */
@@ -175,6 +217,8 @@ export function MapView() {
       if (map.hasImage(id)) return;
       if (id.startsWith(shieldImageId(""))) addRouteShield(map, id, routesByRef);
       else if (id.startsWith("peak|") || id.startsWith("pass|")) drawSymbol(map, id);
+      // the one asynchronous image: MapLibre waits for the promise before laying out the zone names
+      else if (id.startsWith(insigniaImageId(""))) return addInsignia(map, id);
     });
 
     const readouts = () => {

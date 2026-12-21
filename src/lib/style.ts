@@ -37,6 +37,10 @@ export const HIT_LAYERS = {
 } as const;
 /** The defence-zone names, one layer per tier (M241); clicking one opens its force's card (M236). */
 export const ZONE_LABEL_LAYERS = ["zone-label-1", "zone-label-2", "zone-label-3"] as const;
+/** From this zoom a first-tier defence zone's name carries its force's insignia (M271). */
+export const INSIGNIA_MIN_ZOOM = 6;
+/** The map image id of a force's insignia. */
+export const insigniaImageId = (forceId: string) => `insignia|${forceId}`;
 
 /** Division names give way to the finer names below them: the territory to its cities, cities once
  * the streets fill in, districts once landmark names appear. */
@@ -554,6 +558,16 @@ export function buildStyle(opts: {
           "text-font": FONT.medium,
           "text-size": [12.5, 11.5, 10.5][k - 1],
           "text-max-width": 8,
+          // a first-tier zone shows its force's insignia above the name from zoom 6, dropped first where space is
+          // short (the image is loaded when first needed, see insigniaImageId)
+          ...(k === 1
+            ? {
+                "icon-image": ["step", ["zoom"], "", INSIGNIA_MIN_ZOOM, ["concat", insigniaImageId(""), ["get", "label_of"]]],
+                "icon-anchor": "bottom",
+                "icon-optional": true,
+                "text-anchor": ["step", ["zoom"], "center", INSIGNIA_MIN_ZOOM, "top"],
+              }
+            : {}),
         },
         paint: { "text-color": zoneColor, "text-halo-color": m.land, "text-halo-width": 1.6 },
       }),

@@ -179,7 +179,9 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   outline, colours and its own symbols; the force's level gives the marks (a service's colour band, a division's
   number, a battalion's bend); what the force is picks the charge from a library of about a hundred symbols. The build
   checks that no two badges are alike, every charge stays inside its outline and stands out from its field, and each
-  state's badges vary. The badge heads the force's card and opens large; subunit lists show it small.
+  state's badges vary. The badge heads the force's card and opens large; subunit lists show it small; on the map (M271) a
+  first-tier defence zone's name carries its badge from zoom 6, loaded when first needed and dropped first where
+  names crowd.
 - **Map menu.** One list (M242): a row for each kind of layer with its line drawn as the map draws it and a switch
   for each level it has (boundaries: nation, province, city, district; defence zones: tiers 1–3; roads; rail;
   surface), the on-screen controls, and along the bottom the tools, appearance and language. Every boundary is one
