@@ -50,7 +50,6 @@ export function OrderImage({ entity, size = 72 }: { entity: Entity; size?: numbe
   );
 }
 
-/** A person's honour line (M221): the ribbon and the order's name a link to its card, the rest of the line as written. */
 /** What follows an order's name in an honour line: a grade in the line's own type, then the times and years in
  * brackets set smaller and muted, so that a long list of years (an honour received many times) reads as a note. */
 function HonourTail({ text, render }: { text: string; render: (s: string) => ReactNode }) {
@@ -65,6 +64,7 @@ function HonourTail({ text, render }: { text: string; render: (s: string) => Rea
   );
 }
 
+/** A person's honour line (M221): the ribbon and the order's name a link to its card, the rest of the line as written. */
 export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: Localized & { order?: string }; lang: Lang; self: string }) {
   const select = useAtlas((s) => s.select);
   const o = line.order ? data.entities[line.order] : undefined;

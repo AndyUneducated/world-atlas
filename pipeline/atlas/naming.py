@@ -207,8 +207,8 @@ def profile_errors(namer: Namer, states_with_people: set[str]) -> list[str]:
         if r.get("lang") not in langs:
             out.append(f"ethnicity {r.get('match')!r}: no pool for {r.get('lang')}")
         for k in ("given_layer", "family_layer"):
-            if r.get(k) and (r["lang"], r[k]) not in layers:
-                out.append(f"ethnicity {r.get('match')!r}: {r['lang']} has no layer {r[k]}")
+            if r.get(k) and (r.get("lang"), r[k]) not in layers:
+                out.append(f"ethnicity {r.get('match')!r}: {r.get('lang')} has no layer {r[k]}")
         if bad := set(r.get("tags") or []) - namer.tags.get(r.get("lang"), set()):
             out.append(f"ethnicity {r.get('match')!r}: tags {sorted(bad)} are not in the {r.get('lang')} pools")
     for lang, pats in (prof.get("tags_by") or {}).items():

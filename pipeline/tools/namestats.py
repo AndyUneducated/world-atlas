@@ -91,9 +91,10 @@ def main() -> None:
         kind, g, f = split(p["zh"], p["en"])
         rows.append({"id": p["id"], "state": state_of(p, ents, nations), "kind": kind, "given": g, "family": f,
                      "card": p["id"] in ents, "drawn": bool(p.get("keys"))})
-    pools = yaml.safe_load(open(ROOT / "world/politics.yaml", encoding="utf-8"))
+    from atlas import pools as name_pools
     print(f"people {len(rows)}: {sum(r['card'] for r in rows)} with a card, {sum(r['drawn'] for r in rows)} drawn from the pools")
-    print("pools (given/family):", ", ".join(f"{k} {len(v.get('given', []))}/{len(v.get('family', []))}" for k, v in pools["names"].items()))
+    print("name pools (world/names/pools):", ", ".join(f"{lang} {c.get('given', 0)}/{c.get('family', 0)}"
+                                                      for lang, c in sorted(name_pools.summary().items())))
     for kind in ("zh", "trans"):
         R = [r for r in rows if r["kind"] == kind and r["family"] != "尊者"]
         g, f = collections.Counter(r["given"] for r in R), collections.Counter(r["family"] for r in R)

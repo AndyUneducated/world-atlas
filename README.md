@@ -137,7 +137,8 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   dates, ages, birthplaces, that every office the cards give a person is among their posts, each
   state's rules for titles and honours (`world/people/honours.yaml`), and that everyone in scope has
   a card. How people are named (name pools, the eight things a name follows, Chinese spellings) is in
-  [`docs/names.md`](docs/names.md). A part a card has nothing for is left out: the site shows a section only when the card fills it.
+  [`docs/names.md`](docs/names.md), with the wording every card shares (fixed fields, honours, the full names of
+  forces and institutions). A part a card has nothing for is left out: the site shows a section only when the card fills it.
   The rules the site and the build share (the world's present year, 2050; the order of a person's roles;
   the `[[id]]` link pattern) are in one file, `src/lib/people-rules.json`. The portrait at the top of a
   person's card, like the flag at the top of a place's, opens large on a click. Each portrait's pose, light,

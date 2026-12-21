@@ -467,7 +467,7 @@ class _People:
             e = self.entities.get(eid) or {}
             if eid in states:
                 return eid
-            for a in reversed(e.get("ancestors") or []):
+            for a in e.get("ancestors") or []:  # nearest first
                 if a in states:
                     return a
             if (h := e.get("home") or e.get("hq")) and h in states:
@@ -480,7 +480,7 @@ class _People:
             try:
                 from .naming import Namer
                 self._namer_obj = Namer()
-            except (OSError, KeyError, ValueError):
+            except (OSError, KeyError, ValueError, __import__("yaml").YAMLError):
                 self._namer_obj = None
         return self._namer_obj
 
