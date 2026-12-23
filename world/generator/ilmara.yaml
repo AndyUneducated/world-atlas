@@ -1,0 +1,949 @@
+# Procedural generator parameters for Ilmara (伊尔马拉岛, M279): an island of 420,000 km² at 46–54° N, 156° W, some 1,750 km
+# west-north-west of Vedra. Its west coast is torn by nine fjords under the Kuuravuor range; lakes, a plain and a great
+# estuary lie in the range's lee; the north is volcanic tundra, the south a mild peninsula. Four sovereign states share it,
+# members of the Ilmaran Union; the Union District is a waterfront enclave in the capital of Vellamaa. The root is the
+# island itself (a natural feature). Design: docs/regions/ilmara-design-geo.md. Positions and lengths are in design km in
+# a local equal-area frame, from its south-west corner; frame.scale converts them to real km.
+territory: nat_9ka7yb
+ref_owner: O03A  # the landmass (docs/codes.md): feeder roads O03A-X1 …
+states:
+  - div_jxthx2  # 韦拉马王国
+  - div_xrstms  # 斯特罗姆兰共和国
+  - div_nyb354  # 雷冯邦联
+  - div_cdmbhq  # 法尔肯诺德大公国
+
+seed: 177
+frame:
+  origin_lonlat: [-156.3, 50.2]   # the frame's centre
+  size_km: [290, 380]
+  scale: 2.8284
+  resolution_km: 0.5
+
+land:
+  outlines:
+    - path: [[83.8, 343.3], [98.1, 350.5], [117.9, 354.6], [139.5, 351.6], [160.8, 346.5], [203.2, 328.3], [221.6, 317.1], [237.1, 301.6], [247.4, 284.1], [254.6, 264.6], [256.6, 244.9], [253.5, 228.1], [245.8, 214.9], [229.7, 208.5], [216.8, 206.1], [226.9, 202.4], [244.4, 196.3], [256.2, 184.4], [262.6, 167.4], [261.6, 147.5], [254.3, 127.7], [241.9, 111.3], [226.6, 97], [212.1, 87.3], [207.4, 75], [200.3, 57.7], [189.9, 43.2], [175.3, 30.7], [157, 25.3], [141.4, 29.8], [131.6, 43.9], [127.3, 58.9], [130.3, 73.6], [125.1, 84], [108.6, 91.8], [92.2, 105.1], [77.9, 121.4], [64.8, 141.7], [52.6, 163.9], [43.6, 186.1], [35.5, 210.3], [29.4, 235.6], [27.4, 260.1], [30.5, 284.7], [40.7, 306.3], [53.1, 323.8], [68.6, 335.2]]
+      weight: 1.0
+      soft_km: 4
+  # [cx, cy, rx, ry, rotation_deg, weight]: the outer islands
+  lobes:
+    - [18, 232, 7, 4, 80, 1]  # Karisaar
+    - [14, 251, 5, 3, 80, 1]  # Pienkari
+    - [21, 197, 5, 3.5, 70, 1]  # Etelkari
+    - [25, 291, 6, 3.5, 75, 1]  # Hyljesaar
+    - [150, 366, 9, 4, 0, 1]  # Jääsaar
+    - [233, 205.5, 3.6, 1.7, 5, 2.6]  # Middelplaat
+    - [264, 214, 5, 2.5, 60, 1]  # Butenplaat
+    - [216, 60, 4, 2.5, 40, 1]  # Valkeneiland
+    - [175, 14, 6, 3.5, 20, 1]  # Lichtoog
+  coast_noise: { amplitude: 0.13, scale_km: 36, octaves: 6, detail_amplitude: 0.07, detail_scale_km: 5 }
+  # [cx, cy, rx, ry, amplitude, scale_km]: the fjord coast; the east and the peninsula stay smooth
+  rough:
+    - [44, 250, 16, 60, 0.34, 6]
+    - [62, 160, 16, 40, 0.32, 6]
+    - [84, 126, 14, 18, 0.28, 6]
+    - [56, 322, 16, 14, 0.3, 6]
+  # [path, width_km, depth]
+  fjords:
+    - [[[26, 211], [30.4, 209.4], [34.8, 208], [39.3, 209.3], [44, 209], [46.8, 209.5], [49.6, 209.2], [52.3, 208.5], [55, 208], [58.8, 208.7], [62.5, 208]], 1.25, 1.7]  # Helmivuon
+    - [[[24, 268], [28.2, 268.4], [31.9, 270.4], [35.7, 272.4], [40, 272], [43.5, 273.1], [46.9, 274.4], [50.5, 274.1], [54, 273]], 1.05, 1.7]  # Kalavuon
+    - [[[48, 160], [51.3, 160.8], [54.6, 161.1], [57.7, 162.5], [60, 165], [62.4, 166], [64.9, 166.7], [67.5, 166.7], [70, 167]], 1.0, 1.7]  # Tähtivuon
+    - [[[72, 120], [73.5, 122.3], [74.9, 124.7], [77.3, 126.2], [80, 127], [82.1, 128.7], [83.5, 131.1], [86.1, 131.9], [88, 134]], 0.95, 1.7]  # Lohivuon
+    - [[[44, 331], [47.2, 331.3], [50.2, 330.1], [52.9, 328.4], [55, 326], [58.7, 323.3], [63, 322]], 1.0, 1.7]  # Susivuon
+    - [[[36, 184], [38.4, 185.1], [40.6, 186.7], [43.3, 187.4], [46, 187], [48.8, 190.5], [53, 192]], 0.9, 1.7]  # Syvävuon
+    - [[[30, 295], [32.2, 296.5], [34.9, 296.7], [37.5, 296.1], [40, 297], [43.4, 300.1], [48, 301]], 0.9, 1.7]  # Hyljevuon
+    - [[[24, 257], [27.1, 257.7], [30.3, 258], [32.7, 260.4], [36, 261], [39.9, 261.9], [44, 262]], 1.0, 1.7]  # Raudavuon
+    - [[[25, 242], [28.1, 242.2], [31.1, 241.1], [33.8, 242.8], [37, 243]], 1.7, 1.7]  # Sinilahe
+    - [[[50, 208.5], [51, 203], [53, 200]], 0.7, 1.5]  # a side arm of Helmivuon
+    - [[[43, 272], [46, 277], [47, 281]], 0.7, 1.5]  # a side arm of Kalavuon
+    - [[[61, 165], [63, 171], [64, 174]], 0.7, 1.5]  # a side arm of Tähtivuon
+    - [[[44, 187], [43, 181], [45, 177]], 0.7, 1.5]  # a side arm of Syvävuon
+    - [[[52, 327.5], [55, 332], [59, 335]], 0.7, 1.5]  # a side arm of Susivuon
+    - [[[38, 297], [39, 304], [42, 308]], 0.7, 1.5]  # a side arm of Hyljevuon
+    - [[[27, 281], [36, 283], [42, 286]], 0.7, 1.4]  # an unnamed inlet
+    - [[[34, 218], [41, 217], [46, 219]], 0.7, 1.4]  # an unnamed inlet
+    - [[[42, 200], [47, 198]], 0.7, 1.4]  # an unnamed inlet
+    - [[[52, 152], [60, 154], [64, 157]], 0.7, 1.4]  # an unnamed inlet
+    - [[[58, 137], [66, 140], [70, 143]], 0.7, 1.4]  # an unnamed inlet
+    - [[[36, 308], [44, 310], [50, 313]], 0.7, 1.4]  # an unnamed inlet
+    - [[[27, 249], [34, 250], [40, 252]], 0.7, 1.4]  # an unnamed inlet
+    - [[[43, 173], [50, 174], [54, 177]], 0.7, 1.4]  # an unnamed inlet
+    - [[[258, 210], [240, 208], [224, 206], [212, 206.5], [207, 207]], 2.0, 1.7]  # Vloetmonde, the estuary
+
+terrain:
+  max_elevation_m: 6000
+  alpine_max_m: 6500
+  ridges:
+    - { feature: nat_b5g1pf, path: [[66, 306], [65, 276], [70, 246], [79, 214], [90, 185], [104, 156], [120, 128]], height_m: 1300, width_km: 13 }   # 库拉山脉 Kuuravuor
+    - { feature: nat_qhf9x7, path: [[121, 262], [120, 246], [126, 228], [142, 206]], height_m: 120, width_km: 34 }   # 耶尔维于莱高地 Järviylä
+    - { feature: nat_gy1vvk, path: [[120, 312], [150, 305], [186, 300]], height_m: 330, width_km: 27 }   # 图利马高原 Tulimaa
+    - { feature: nat_03awd2, path: [[204, 302], [214, 288], [226, 272]], height_m: 480, width_km: 11 }   # 伊达瓦尔岭 Idavaar
+    - { feature: nat_ajv9qz, path: [[166, 112], [197, 108], [230, 112]], height_m: 180, width_km: 13 }   # 哈尔肯岭 Harkenrug
+    - { feature: nat_fpse2r, path: [[150, 96], [166, 66], [173, 46]], height_m: 330, width_km: 11 }   # 索讷岭 Sonnerug
+    - { feature: nat_b5g1pf, path: [[74, 230], [74.8, 228]], height_m: 1148, width_km: 5.5 }   # Taivaantorn
+    - { feature: nat_b5g1pf, path: [[68.6, 252], [69.4, 250]], height_m: 2021, width_km: 4.5 }   # Jääkroon
+    - { feature: nat_b5g1pf, path: [[84.6, 198], [85.4, 196]], height_m: 1844, width_km: 4.5 }   # Valgetuntur
+    - { feature: nat_b5g1pf, path: [[97.1, 170], [97.9, 168]], height_m: 447, width_km: 4.5 }   # Karuhamm
+    - { feature: nat_b5g1pf, path: [[65.1, 291], [65.9, 289]], height_m: 110, width_km: 4.5 }   # Hallavuor
+    - { feature: nat_b5g1pf, path: [[112.1, 141], [112.9, 139]], height_m: 1013, width_km: 4.5 }   # Lohivuor
+    - { feature: nat_g7mqk0, path: [[145.6, 307], [146.4, 305]], height_m: 2989, width_km: 6 }   # Tulivaar
+    - { feature: nat_0wpy4j, path: [[175.6, 313], [176.4, 311]], height_m: 835, width_km: 6 }   # Vanatuli
+    - { feature: nat_03awd2, path: [[213.6, 289], [214.4, 287]], height_m: 48, width_km: 4 }   # Kivipää
+    - { feature: nat_qhf9x7, path: [[120.6, 262.5], [121.4, 260.5]], height_m: 376, width_km: 4 }   # Hobevaar
+    - { feature: nat_fpse2r, path: [[165.6, 67], [166.4, 65]], height_m: 1257, width_km: 4 }   # Valkenkop
+    - { feature: nat_ajv9qz, path: [[196.6, 109], [197.4, 107]], height_m: 0, width_km: 4 }   # Steenkop
+    - { feature: nat_b5g1pf, path: [[77, 213], [81, 213]], height_m: -917, width_km: 4 }   # Kuurasol山口
+    - { feature: nat_b5g1pf, path: [[65.3, 262.5], [69.3, 262.5]], height_m: -783, width_km: 4 }   # Pohisol山口
+    - { feature: nat_b5g1pf, path: [[104.5, 151], [108.5, 151]], height_m: -2045, width_km: 4 }   # Lohisol山口
+  plains:   # [x, y, radius, strength]
+    - [206, 190, 40, 0.6]   # the Vloet plain
+    - [229, 205, 16, 0.65]   # the estuary's delta
+    - [228, 152, 26, 0.55]   # the south-east polders
+    - [190, 322, 22, 0.45]   # the tundra coast of the north
+    - [188, 70, 12, 0.45]   # the coast of Hertogshaven
+    - [66, 208, 6.5, 0.85]   # the head of Helmivuon
+    - [136, 138, 18, 0.4]   # the plain of Kultapeld
+    - [64.75, 207.25, 4.4, 0.852]   # the flat ground of Helmilinn
+    - [33.75, 262.25, 3.7, 0.97]   # the flat ground of Raudasatam
+    - [102, 206, 3.5, 0.408]   # the flat ground of Kuninmäk
+    - [71.75, 166.75, 3.4, 0.97]   # the flat ground of Tähtivuon
+    - [54, 214, 3.3, 0.895]   # the flat ground of Kaskimäk
+    - [37.25, 223.25, 3.3, 0.97]   # the flat ground of Merinem
+    - [148, 200, 3.3, 0.633]   # the flat ground of Rajalinn
+    - [92.75, 106.75, 3.3, 0.872]   # the flat ground of Lounasatam
+    - [112, 236, 3.2, 0.252]   # the flat ground of Järvelinn
+    - [35.25, 239.75, 3.2, 0.97]   # the flat ground of Sinilahe
+    - [48.25, 192.25, 3.1, 0.97]   # the flat ground of Vanasatam
+    - [77.75, 128.75, 3.1, 0.698]   # the flat ground of Lohikosk
+    - [55.75, 272.75, 3, 0.97]   # the flat ground of Kalavuon
+    - [66.25, 149.25, 3, 0.97]   # the flat ground of Kivirand
+    - [134, 126, 3, 0.643]   # the flat ground of Kultapeld
+    - [43.75, 297.75, 3, 0.97]   # the flat ground of Hyljerand
+    - [122, 205, 2.9, 0.442]   # the flat ground of Suurmets
+    - [100, 262, 2.9, 0.179]   # the flat ground of Pohilaks
+    - [99, 186, 2.9, 0.26]   # the flat ground of Hobemäk
+    - [15.75, 233.25, 2.9, 0.97]   # the flat ground of Karisaar
+    - [114, 172, 2.9, 0.506]   # the flat ground of Kurgela
+    - [63, 236, 2.8, 0.777]   # the flat ground of Jäälaks
+    - [188, 216, 3.7, 0.939]   # the flat ground of Lichtveld
+    - [224.75, 200.25, 3.5, 0.936]   # the flat ground of Koopmansborg
+    - [239.75, 214.25, 3.4, 0.97]   # the flat ground of Butenhaven
+    - [172, 190, 3.2, 0.691]   # the flat ground of Iesenkamp
+    - [158, 201, 3.2, 0.627]   # the flat ground of Markstede
+    - [255.75, 139.75, 3.2, 0.97]   # the flat ground of Süderhaven
+    - [165, 232, 3.1, 0.435]   # the flat ground of Vloetdam
+    - [190, 180, 3.1, 0.817]   # the flat ground of Groenewold
+    - [230, 160, 3.1, 0.97]   # the flat ground of Mölendiek
+    - [178, 160, 3, 0.629]   # the flat ground of Braakmeer
+    - [215, 232, 3, 0.717]   # the flat ground of Elzenhorst
+    - [261.75, 168.75, 3, 0.97]   # the flat ground of Witteduun
+    - [253.75, 235.25, 3, 0.97]   # the flat ground of Noordkoog
+    - [205, 130, 3, 0.769]   # the flat ground of Steenborg
+    - [200, 160, 3, 0.737]   # the flat ground of Lindebroek
+    - [250.25, 188.75, 2.9, 0.93]   # the flat ground of Roodeklif
+    - [152, 272, 3.6, 0.531]   # the flat ground of Revontor
+    - [117.75, 269.75, 3.3, 0.505]   # the flat ground of Kellovaar
+    - [132, 258, 3.2, 0.199]   # the flat ground of Rahulinn
+    - [143.75, 346.75, 3.1, 0.97]   # the flat ground of Pohisatam
+    - [249.75, 271.25, 3, 0.97]   # the flat ground of Idarand
+    - [114, 290, 3, 0.476]   # the flat ground of Kaksjärv
+    - [63.75, 323.75, 2.9, 0.97]   # the flat ground of Susivuon
+    - [206.75, 322.75, 2.9, 0.97]   # the flat ground of Jäänem
+    - [203.75, 68.25, 3.8, 0.97]   # the flat ground of Hertogshaven
+    - [133.25, 59.75, 3.4, 0.97]   # the flat ground of Sonneduun
+    - [210.25, 85.25, 3.3, 0.97]   # the flat ground of Ankerwiek
+    - [160, 84, 3.2, 0.97]   # the flat ground of Niewiek
+    - [187.75, 42.25, 3.1, 0.97]   # the flat ground of Sterrenhoek
+    - [148, 98, 3, 0.959]   # the flat ground of Graafbrugge
+    - [178, 84, 3, 0.901]   # the flat ground of Rosenhove
+    - [166, 64, 3, 0.97]   # the flat ground of Druvenberg
+    - [129.75, 78.75, 2.9, 0.97]   # the flat ground of Westerduun
+    - [159.25, 26.75, 2.9, 0.684]   # the flat ground of Vuurhoek
+    - [174.25, 16.25, 2.7, 0.97]   # the flat ground of Lichtoog
+    - [65.75, 211.75, 3.3, 0.97]   # the flat ground of Union District
+  valleys:
+    - { feature: nat_y35bqp, path: [[142, 245], [158, 237], [165, 232], [176, 226], [188, 216], [203, 207], [214, 205]], width_km: 8, source_m: 255, strength: 1.0 }   # 弗卢特河
+    - { feature: nat_y35bqp, path: [[176, 226], [188, 216], [203, 207], [214, 205]], width_km: 5, source_m: 42, strength: 1.0 }   # 弗卢特河下游
+    - { feature: nat_7vkqrk, path: [[106, 185], [115, 183], [130, 180], [142, 186], [150, 191], [154, 197], [155, 205], [162, 209], [174, 211], [186, 214], [192, 213], [203, 207], [214, 205]], width_km: 5, source_m: 340, strength: 1.0 }   # 马克河
+    - { feature: nat_s047az, path: [[118, 156], [128, 151], [140, 150], [155, 153], [168, 156], [181, 158], [200, 160], [216, 158], [230, 160], [245, 157], [264, 155]], width_km: 5, source_m: 190, strength: 1.0 }   # 布拉克河
+    - { feature: nat_s047az, path: [[181, 158], [200, 160], [216, 158], [230, 160], [245, 157], [264, 155]], width_km: 5, source_m: 62, strength: 1.0 }   # 布拉克河下游
+    - { feature: nat_q21wrj, path: [[82, 200], [74, 203], [66, 206], [62, 208]], width_km: 3, source_m: 520, strength: 0.95 }   # 海尔米河
+    - { feature: nat_f8j8mv, path: [[72, 233], [66, 236], [60, 232], [56, 222], [54.5, 214], [54.5, 208]], width_km: 3, source_m: 600, strength: 0.95 }   # 耶河
+    - { feature: nat_w834q4, path: [[99, 298], [88, 305], [77, 313], [68, 320], [62, 322.5]], width_km: 3.5, source_m: 420, strength: 0.95 }   # 科伊武河
+    - { feature: nat_d1jn3x, path: [[96, 141], [88, 136], [80, 131], [74, 126]], width_km: 3, source_m: 400, strength: 0.9 }   # 洛希河
+    - { feature: nat_xava6d, path: [[156, 279], [153, 288], [152, 296], [150, 312], [146, 328], [141, 343], [140, 352]], width_km: 5, source_m: 440, strength: 0.9 }   # 雷冯河
+    - { feature: nat_cwnvft, path: [[196, 288], [201, 279], [205, 270], [218, 264], [232, 265], [246, 267], [258, 268]], width_km: 5, source_m: 270, strength: 1.0 }   # 基维河
+    - { feature: nat_hq4e1n, path: [[176, 274], [170, 262], [168, 250], [166, 240], [165, 232], [176, 226], [203, 207]], width_km: 4, source_m: 330, strength: 1.0 }   # 库尔达河
+    - { feature: nat_by5jrg, path: [[163, 72], [166, 64], [176, 63], [186, 68], [199, 72], [208, 72]], width_km: 3.5, source_m: 190, strength: 0.9 }   # 德鲁弗河
+    - { feature: nat_f6p1pg, path: [[190, 103], [180, 97], [165, 99], [148, 98], [135, 98], [122, 96], [106, 90]], width_km: 4, source_m: 150, strength: 1.0 }   # 格伦斯河
+    - { feature: nat_n7y2nh, path: [[180, 296], [185, 300], [192, 309], [200, 317], [205, 321], [212, 324]], width_km: 4, source_m: 540, strength: 0.9 }   # 波罗河
+
+hydrology:
+  river_min_drainage_km2: 60
+  river_candidate_km2: 60
+  estuary_km2: 1500
+  lakes:
+    - { feature: nat_392kn8, in: div_38xhb1, at: [134, 248], radius_km: 8, stretch: 1.8, angle_deg: -20 }   # 霍佩湖，三国界湖
+    - { feature: nat_7k3hck, in: div_b1wmfw, at: [104, 241], radius_km: 4.5, stretch: 2.4, angle_deg: 35 }   # 皮特凯湖
+    - { feature: nat_v52jgg, in: div_yr9bn6, at: [156, 276], radius_km: 3.5, stretch: 1.3, angle_deg: 0 }   # 于莱湖
+    - { feature: nat_cdkv1v, in: div_rf4syd, at: [112, 293], radius_km: 3, stretch: 1.4, angle_deg: 60 }   # 卡克斯湖
+    - { feature: nat_9bajxr, in: div_rf4syd, at: [118, 288], radius_km: 2.6, stretch: 1.2, angle_deg: 60 }   # 卡克斯东湖
+    - { feature: nat_8j6k7p, in: div_w46t7w, at: [110, 170], radius_km: 3, stretch: 1.5, angle_deg: 10 }   # 库尔格湖
+    - { feature: nat_d4n9xn, in: div_8vcx74, at: [181, 163], radius_km: 3.2, stretch: 1.4, angle_deg: -10 }   # 布拉克湖
+    - { feature: nat_gxa5jz, in: div_n2xv76, at: [146, 307], radius_km: 1.2, stretch: 1, angle_deg: 0 }   # 图利湖，火口湖
+    - { feature: nat_7avdjq, in: div_2hh9en, at: [162, 236], radius_km: 2.5, stretch: 2, angle_deg: -25 }   # 弗卢特水库
+  # unnamed glacial lakes of the lakeland and tarns on the tundra
+  lake_field:
+    - { in: [div_b1wmfw, div_38xhb1, div_mrj8bz, div_yr9bn6, div_mxv1jg, div_g3gsr2], count: 45, radius_km: [0.4, 1.4], max_elev_m: 750, min_coast_km: 3 }
+    - { in: [div_5ry3fa, div_cqq05b, div_sb3x17, div_n2xv76], count: 45, radius_km: [0.35, 1.2], max_elev_m: 900, min_coast_km: 3 }
+  named_rivers:
+    - { feature: nat_y35bqp, through: div_5rx1zd }   # 弗卢特河
+    - { feature: nat_7vkqrk, through: div_befvz6 }   # 马克河
+    - { feature: nat_hq4e1n, through: div_rzv22h }   # 库尔达河
+
+coast:
+  mainland: true
+  island_min_km2: 1.0
+  bay_close_km: 6
+  bay_min_km2: 10
+  cape_open_km: 3
+  cape_min_prominence_km: 2
+  strait_max_gap_km: 12
+  match_radius_km: 14
+
+relief:
+  peak_min_elev_m: 700
+  peak_min_prominence_m: 300
+  pass_min_elev_m: 600
+  snowline_m: 1900          # the wet western slopes keep their snow low
+  snowline_bands: [[250, 1900], [320, 1500]]   # [y, m]: lower in the north
+  snowline_aspect_m: 300
+  glacier_max_slope_deg: 40
+
+# Temperate forest where no other rule applies, tundra above a treeline that falls to the north coast, heath in the plain.
+landcover:
+  base: forest
+  montane_m: 700
+  urban_density_per_km2: 3200
+  urban_terrace_slope_deg: 18
+  wetland_max_elev_m: 12
+  wetland_wetness: 2.0
+  farm_max_elev_m: 420
+  farm_max_slope_deg: 7
+  farm_reach_km: 20
+  treeline_m: 950
+  treeline_bands: [[250, 950], [300, 500], [345, 200]]   # [y, m]: the north coast and Tulimaa are tundra
+  treeline_aspect_m: 150
+  rock_above_treeline_m: 450
+  rock_slope_deg: 38
+  dry_zones:
+    - { kind: scrub, ellipse: [190, 135, 22, 16], max_elev_m: 300 }   # the heath of Heidekamp
+
+streets:
+  core_people_per_km2: 9000
+  local_spacing_km: { planned: [0.16, 0.22], mixed: [0.14, 0.2], organic: [0.11, 0.17] }
+  only: [div_0sx030, div_dhvzj5, div_g3gsr2, div_m2yg3f, div_nkzv5h, div_qy0dwq, div_caq906, div_ygx4s3, div_b1wmfw, div_237b6t, div_yhgh88, div_kwqvrb, div_6x14ar, div_v2eag2, div_47qvap, div_w4a7h2, div_v4jcf3, div_grckrb, div_mxv1jg, div_mjdefb, div_znvmxj, div_57e4z0, div_w46t7w, div_5yf581, div_gddf5j, div_zs28fe, div_rdd87j, div_e3wj8a, div_bcyqa2, div_5rx1zd, div_n4ys1g, div_befvz6, div_n7wdt8, div_2hh9en, div_mjrv3v, div_r4chm0, div_8vcx74, div_6v7n7q, div_1q9x3d, div_pv63ev, div_qm7byj, div_b20ab6, div_p16rp9, div_0dcy4f, div_63w08w, div_yr9bn6, div_rzv22h, div_mrj8bz, div_mczs01, div_38xhb1, div_n2xv76, div_sb3x17, div_wnvg9a, div_6can3v, div_70011m, div_rf4syd, div_k1h5kj, div_cqq05b, div_5ry3fa, div_k1t08h, div_r9w390, div_z3wr5v, div_rad5cy, div_nkh149, div_skjkee, div_kwt4z0, div_wej6wq, div_j34pgt, div_12gfnr, div_4801h5, div_5by0v8]
+  name_styles:
+    planned: { civic: 3, culture: 3, numbered: 2, trees: 2, places: 2, landscape: 1 }
+    mixed: { trees: 2, animals: 2, landscape: 3, culture: 2, places: 3, trades: 1 }
+    organic: { trades: 3, landscape: 3, families: 1, places: 2, trees: 1, animals: 1 }
+  # Each state names its streets in its own way (M153): from its cities, landforms, past leaders and the stems of its
+  # language (native: halvic_words, meersk_words in world/names/streets.yaml).
+  nation_naming:
+    numbered_max: 12
+    classes:
+      crown: { weights: { surnames: 3, places: 3, landscape: 3, trades: 3, flora: 2, fauna: 2, national: 2, heroes: 2, christian: 1, culture: 1, native: 5 },
+               head: true, figures: 6, titles: ["{f}船长 | Captain {f}", "{f}上将 | Admiral {f}"] }
+      republic: { weights: { surnames: 3, places: 3, civic: 2, trades: 3, culture: 3, landscape: 2, flora: 2, numbered: 1, heroes: 1, native: 5 },
+                  figures: 4, titles: ["{f}工程师 | Engineer {f}", "{f}教授 | Professor {f}"] }
+      cantons: { weights: { places: 4, landscape: 5, flora: 2, fauna: 2, trades: 3, christian: 1, native: 5 } }
+      duchy: { weights: { surnames: 2, places: 3, flora: 4, landscape: 3, trades: 2, culture: 3, national: 2, heroes: 1, native: 5 }, head: true }
+    nations:
+      div_jxthx2: crown      # 韦拉马王国
+      div_xrstms: republic   # 斯特罗姆兰共和国
+      div_nyb354: cantons    # 雷冯邦联
+      div_cdmbhq: duchy      # 法尔肯诺德大公国
+  districts:
+    div_0sx030: { style: mixed, detail_km2: 60 }   # 海尔米林
+    div_dhvzj5: { style: mixed, detail_km2: 30 }   # 劳达萨塔姆
+    div_g3gsr2: { style: organic, detail_km2: 30 }   # 库宁梅克
+    div_m2yg3f: { style: mixed, detail_km2: 30 }   # 泰赫蒂冯
+    div_nkzv5h: { style: planned, detail_km2: 30 }   # 卡斯基梅克
+    div_qy0dwq: { style: organic, detail_km2: 30 }   # 梅里内姆
+    div_caq906: { style: mixed, detail_km2: 30 }   # 拉亚林
+    div_ygx4s3: { style: mixed, detail_km2: 30 }   # 洛纳萨塔姆
+    div_b1wmfw: { style: mixed, detail_km2: 30 }   # 耶尔韦林
+    div_237b6t: { style: planned, detail_km2: 30 }   # 西尼拉海
+    div_yhgh88: { style: mixed, detail_km2: 30 }   # 科尔米科斯克
+    div_kwqvrb: { style: organic, detail_km2: 30 }   # 瓦纳萨塔姆
+    div_6x14ar: { style: mixed, detail_km2: 30 }   # 洛希科斯克
+    div_v2eag2: { style: mixed, detail_km2: 30 }   # 塔米西尔德
+    div_47qvap: { style: mixed, detail_km2: 30 }   # 卡拉冯
+    div_w4a7h2: { style: organic, detail_km2: 30 }   # 基维兰德
+    div_v4jcf3: { style: mixed, detail_km2: 30 }   # 库尔塔佩尔德
+    div_grckrb: { style: organic, detail_km2: 30 }   # 许尔耶兰德
+    div_mxv1jg: { style: mixed, detail_km2: 30 }   # 苏尔梅茨
+    div_mjdefb: { style: mixed, detail_km2: 30 }   # 波希拉克斯
+    div_znvmxj: { style: organic, detail_km2: 30 }   # 霍贝梅克
+    div_57e4z0: { style: organic, detail_km2: 30 }   # 卡里萨尔
+    div_w46t7w: { style: mixed, detail_km2: 30 }   # 库尔盖拉
+    div_5yf581: { style: organic, detail_km2: 30 }   # 耶拉克斯
+    div_gddf5j: { style: planned, detail_km2: full }   # 联盟区
+    div_zs28fe: { style: mixed, detail_km2: 30 }   # 奥斯特蒙德
+    div_rdd87j: { style: planned, detail_km2: 30 }   # 利赫特费尔德
+    div_e3wj8a: { style: organic, detail_km2: 30 }   # 科普曼斯堡
+    div_bcyqa2: { style: planned, detail_km2: 30 }   # 布滕港
+    div_5rx1zd: { style: mixed, detail_km2: 30 }   # 斯万布鲁格
+    div_n4ys1g: { style: planned, detail_km2: 30 }   # 伊森坎普
+    div_befvz6: { style: mixed, detail_km2: 30 }   # 马尔克斯特德
+    div_n7wdt8: { style: mixed, detail_km2: 30 }   # 叙德港
+    div_2hh9en: { style: planned, detail_km2: 30 }   # 弗卢特丹
+    div_mjrv3v: { style: mixed, detail_km2: 30 }   # 格鲁讷沃尔德
+    div_r4chm0: { style: mixed, detail_km2: 30 }   # 梅伦迪克
+    div_8vcx74: { style: mixed, detail_km2: 30 }   # 布拉克梅尔
+    div_6v7n7q: { style: mixed, detail_km2: 30 }   # 埃尔曾霍尔斯特
+    div_1q9x3d: { style: mixed, detail_km2: 30 }   # 维特丁
+    div_pv63ev: { style: mixed, detail_km2: 30 }   # 诺德科格
+    div_qm7byj: { style: mixed, detail_km2: 30 }   # 斯滕堡
+    div_b20ab6: { style: mixed, detail_km2: 30 }   # 林德布鲁克
+    div_p16rp9: { style: mixed, detail_km2: 30 }   # 罗德克利弗
+    div_0dcy4f: { style: mixed, detail_km2: 30 }   # 海德坎普
+    div_63w08w: { style: mixed, detail_km2: 30 }   # 博芬瓦特尔
+    div_yr9bn6: { style: organic, detail_km2: 30 }   # 雷冯托尔
+    div_rzv22h: { style: mixed, detail_km2: 30 }   # 库尔达西尔德
+    div_mrj8bz: { style: organic, detail_km2: 30 }   # 凯洛瓦尔
+    div_mczs01: { style: organic, detail_km2: 30 }   # 罗胡拉克斯
+    div_38xhb1: { style: organic, detail_km2: 30 }   # 拉胡林
+    div_n2xv76: { style: planned, detail_km2: 30 }   # 图利阿利克
+    div_sb3x17: { style: mixed, detail_km2: 30 }   # 波希萨塔姆
+    div_wnvg9a: { style: mixed, detail_km2: 30 }   # 伊达兰德
+    div_6can3v: { style: planned, detail_km2: 30 }   # 基维拉克斯
+    div_70011m: { style: mixed, detail_km2: 30 }   # 科伊武拉克斯
+    div_rf4syd: { style: organic, detail_km2: 30 }   # 卡克斯耶尔夫
+    div_k1h5kj: { style: organic, detail_km2: 30 }   # 苏西冯
+    div_cqq05b: { style: planned, detail_km2: 30 }   # 耶内姆
+    div_5ry3fa: { style: mixed, detail_km2: 30 }   # 波罗通图尔
+    div_k1t08h: { style: mixed, detail_km2: 30 }   # 赫尔托格斯港
+    div_r9w390: { style: mixed, detail_km2: 30 }   # 索讷丁
+    div_z3wr5v: { style: mixed, detail_km2: 30 }   # 安克维克
+    div_rad5cy: { style: planned, detail_km2: 30 }   # 尼维克
+    div_nkh149: { style: planned, detail_km2: 30 }   # 斯特伦胡克
+    div_skjkee: { style: organic, detail_km2: 30 }   # 格拉弗布鲁格
+    div_kwt4z0: { style: mixed, detail_km2: 30 }   # 罗森霍弗
+    div_wej6wq: { style: organic, detail_km2: 30 }   # 德鲁芬贝格
+    div_j34pgt: { style: mixed, detail_km2: 30 }   # 韦斯特丁
+    div_12gfnr: { style: organic, detail_km2: 30 }   # 菲尔胡克
+    div_4801h5: { style: organic, detail_km2: 30 }   # 比斯霍普斯沃尔德
+    div_5by0v8: { style: mixed, detail_km2: 30 }   # 利赫托格
+
+layout:
+  # each ward's seed, from its city's town, in units of the city's equivalent radius; a ward with a list has its seed
+  # first and then the places its card puts in it, which its land grows to hold (M275)
+  wards:
+    div_3thcp3: [0, 0]   # 海尔米林 老堡区
+    div_1mnbr1: [-0.12, 0]   # 海尔米林 王港区
+    div_8e0vta: [0, 0.12]   # 海尔米林 蓝岸区
+    div_krh9mm: [-0.085, -0.085]   # 海尔米林 船坞岬区
+    div_jyb67c: [0.12, 0]   # 海尔米林 星丘区
+    div_cmd7x7: [0, -0.12]   # 海尔米林 新集市区
+    div_x96awy: [0.389, 0.389]   # 海尔米林 科伊武塞尔格县
+    div_nexj5e: [0.389, -0.389]   # 海尔米林 洛希苏县
+    div_y83aey: [0, 0]   # 劳达萨塔姆 大船坞区
+    div_pvbtf7: [0, 0.12]   # 劳达萨塔姆 铁工厂区
+    div_cnpwp7: [0, -0.12]   # 劳达萨塔姆 锚湾区
+    div_y33ga1: [0.12, 0]   # 劳达萨塔姆 铁匠村区
+    div_w6fc2m: [-0.12, 0]   # 劳达萨塔姆 灯塔岬区
+    div_wqytxa: [-0.389, 0.389]   # 劳达萨塔姆 卡亚克卡里县
+    div_6n724k: [0.55, 0]   # 劳达萨塔姆 门德瓦尔县
+    div_65ma87: [0, 0]   # 库宁梅克 王冠教堂区
+    div_jhwwdd: [0, 0.12]   # 库宁梅克 学院丘区
+    div_c3f56t: [0.12, 0]   # 库宁梅克 药草花园区
+    div_bct8kh: [0, -0.12]   # 库宁梅克 下集市区
+    div_paqc33: [-0.55, 0]   # 库宁梅克 希尔韦梅茨县
+    div_d6e14g: [0.389, -0.389]   # 库宁梅克 皮特凯努尔姆县
+    div_qd37qp: [0, 0]   # 泰赫蒂冯 星湾区
+    div_xzeh83: [-0.12, 0]   # 泰赫蒂冯 电厂岸区
+    div_yjg1kt: [0, 0.12]   # 泰赫蒂冯 新工厂区
+    div_ybgdns: [0, -0.12]   # 泰赫蒂冯 岩塔区
+    div_g4fyst: [-0.55, 0]   # 泰赫蒂冯 叙韦冯县
+    div_svfqsa: [0.55, 0]   # 泰赫蒂冯 科特凯沃尔县
+    div_jgchas: [0, 0]   # 卡斯基梅克 机场广场区
+    div_hza8gn: [0.12, 0]   # 卡斯基梅克 学院公园区
+    div_a34wfw: [0, -0.12]   # 卡斯基梅克 桤木集市区
+    div_xxv1fe: [-0.12, 0]   # 卡斯基梅克 小湾区
+    div_kejzgy: [0, 0.55]   # 卡斯基梅克 库斯塞尔格县
+    div_w86pt4: [0.389, 0.389]   # 卡斯基梅克 马尔亚努尔姆县
+    div_mn96r1: [0, 0]   # 梅里内姆 浪港区
+    div_77ys6d: [0, -0.12]   # 梅里内姆 海工厂区
+    div_j3ehas: [-0.12, 0]   # 梅里内姆 风岬区
+    div_h2096r: [0, 0.12]   # 梅里内姆 渔夫村区
+    div_yxgqws: [0, 0.55]   # 梅里内姆 许尔耶拉海县
+    div_0rwr9n: [0.55, 0]   # 梅里内姆 利夫兰德县
+    div_dtpkq0: [0, 0]   # 拉亚林 边境集市区
+    div_j05jr6: [0.12, 0]   # 拉亚林 铁路广场区
+    div_q9j24a: [0, 0.12]   # 拉亚林 新家园区
+    div_b0h0tg: [0, -0.12]   # 拉亚林 下桥区
+    div_wdgr2y: [-0.55, 0]   # 拉亚林 塔米努尔姆县
+    div_c0586x: [-0.389, 0.389]   # 拉亚林 苏西梅茨县
+    div_29q0ry: [0, 0]   # 洛纳萨塔姆 南港区
+    div_x2k4cq: [-0.12, 0]   # 洛纳萨塔姆 沙湾区
+    div_5s7cbj: [0, 0.12]   # 洛纳萨塔姆 商街区
+    div_ewbzyd: [0.12, 0]   # 洛纳萨塔姆 寒岸区
+    div_tvfh53: [0, -0.55]   # 洛纳萨塔姆 卡拉苏县
+    div_81rmwm: [0.389, 0.389]   # 洛纳萨塔姆 莱佩索县
+    div_66ckwy: [0, 0]   # 耶尔韦林 湖集市区
+    div_6w7qaa: [-0.12, 0]   # 耶尔韦林 坝急流区
+    div_jtky5x: [0.12, 0]   # 耶尔韦林 绿公园区
+    div_0nqw19: [0, 0.12]   # 耶尔韦林 桦工厂区
+    div_25ftja: [0, -0.55]   # 耶尔韦林 豪格拉海县
+    div_1ek1hc: [0, 0.55]   # 耶尔韦林 卡鲁梅茨县
+    div_wvn62k: [0, 0]   # 西尼拉海 蓝港区
+    div_mrajwe: [0, -0.12]   # 西尼拉海 海城墙区
+    div_dh7j9f: [0, 0.12]   # 西尼拉海 海学院区
+    div_ktt9g5: [-0.55, 0]   # 西尼拉海 卡里萨尔姆县
+    div_45zwpg: [0.55, 0]   # 西尼拉海 皮赫拉梅克县
+    div_ty34td: [0, 0]   # 科尔米科斯克 三桥区
+    div_3zfv4z: [0.12, 0]   # 科尔米科斯克 铁广场区
+    div_7m40dg: [0, 0.12]   # 科尔米科斯克 电厂急流区
+    div_nf43jq: [-0.55, 0]   # 科尔米科斯克 于莱约吉县
+    div_e2sj0v: [0, -0.55]   # 科尔米科斯克 基维佩尔德县
+    div_9q9ce3: [0, 0]   # 瓦纳萨塔姆 老商区
+    div_ye5t31: [-0.12, 0]   # 瓦纳萨塔姆 鱼集市区
+    div_nm5q5h: [0, 0.12]   # 瓦纳萨塔姆 船学院区
+    div_q61hms: [0, -0.55]   # 瓦纳萨塔姆 穆斯泰卡尔尤县
+    div_qc96vk: [0.55, 0]   # 瓦纳萨塔姆 库斯拉克斯县
+    div_s6ejw6: [0, 0]   # 洛希科斯克 鲑集市区
+    div_c3xw3k: [-0.12, 0]   # 洛希科斯克 下港区
+    div_4cdxyv: [0.12, 0]   # 洛希科斯克 磨坊街区
+    div_r6q870: [0, 0.55]   # 洛希科斯克 普纳卡尔尤县
+    div_tz2zpx: [0.55, 0]   # 洛希科斯克 于莱科斯克县
+    div_24z8hn: [0, 0]   # 塔米西尔德 橡集市区
+    div_85dqx2: [0, -0.12]   # 塔米西尔德 磨坊岸区
+    div_hx17ew: [0.12, 0]   # 塔米西尔德 谷物广场区
+    div_wmhx0g: [0, 0.55]   # 塔米西尔德 彭约吉县
+    div_r5yqd5: [-0.55, 0]   # 塔米西尔德 库尔盖努尔姆县
+    div_x1yq11: [0, 0]   # 卡拉冯 鱼港区
+    div_r2v0h3: [0.12, 0]   # 卡拉冯 白工厂区
+    div_s2807m: [-0.12, 0]   # 卡拉冯 峡湾街区
+    div_zjwzk9: [0, 0.55]   # 卡拉冯 耶约吉县
+    div_zyxjpn: [0, -0.55]   # 卡拉冯 科特凯卡尔尤县
+    div_3jmhd1: [0, 0]   # 基维兰德 石港区
+    div_zw25q9: [0, -0.12]   # 基维兰德 黑工厂区
+    div_968mer: [0.12, 0]   # 基维兰德 铁匠丘区
+    div_rmvx89: [0, 0.55]   # 基维兰德 瓦尔盖卡尔尤县
+    div_2zagx5: [0, -0.55]   # 基维兰德 门德兰德县
+    div_f9n9na: [0, 0]   # 库尔塔佩尔德 黄金集市区
+    div_s7p0fx: [0, 0.12]   # 库尔塔佩尔德 谷物塔区
+    div_51qzv4: [0, -0.12]   # 库尔塔佩尔德 下村区
+    div_ppq5es: [0.55, 0]   # 库尔塔佩尔德 苏尔佩尔德县
+    div_2dm3fw: [-0.55, 0]   # 库尔塔佩尔德 彭瓦尔县
+    div_r07xq3: [0, 0]   # 许尔耶兰德 海豹港区
+    div_dwd5ac: [0, 0.12]   # 许尔耶兰德 北灯塔区
+    div_5ngsh7: [0, -0.12]   # 许尔耶兰德 渔夫岸区
+    div_k95g36: [0, 0.55]   # 许尔耶兰德 卢米内姆县
+    div_xr8ahd: [0.55, 0]   # 许尔耶兰德 苏西拉克斯县
+    div_cgevj2: [0, 0]   # 苏尔梅茨 大集市区
+    div_v3m3wt: [0.12, 0]   # 苏尔梅茨 云杉工厂区
+    div_5ha5s1: [0, 0.55]   # 苏尔梅茨 穆斯泰耶尔夫县
+    div_45rvg6: [0, -0.55]   # 苏尔梅茨 卡鲁塞尔格县
+    div_200nmx: [0, 0]   # 波希拉克斯 雪集市区
+    div_v7pact: [0, 0.12]   # 波希拉克斯 北桥区
+    div_sa0b7y: [-0.55, 0]   # 波希拉克斯 哈拉瓦尔县
+    div_3bqstj: [0.55, 0]   # 波希拉克斯 波罗努尔姆县
+    div_w56fz2: [0, 0]   # 霍贝梅克 银集市区
+    div_hqtt2v: [-0.12, 0]   # 霍贝梅克 矿丘区
+    div_jwfnsr: [0, 0.55]   # 霍贝梅克 于莱塞尔格县
+    div_r7fc2a: [0, -0.55]   # 霍贝梅克 屈尔马利克县
+    div_nzj8r1: [0, 0]   # 卡里萨尔 礁港区
+    div_h94vay: [0, 0.12]   # 卡里萨尔 风工厂区
+    div_d4wbs0: [-0.55, 0]   # 卡里萨尔 马亚克萨尔县
+    div_7sxy5f: [0, -0.55]   # 卡里萨尔 卡亚克萨尔姆县
+    div_1y6eee: [0, 0]   # 库尔盖拉 鹤集市区
+    div_yg0feh: [0.12, 0]   # 库尔盖拉 泉公园区
+    div_1thc6g: [-0.55, 0]   # 库尔盖拉 库尔盖索县
+    div_brgxev: [0, -0.55]   # 库尔盖拉 莱佩努尔姆县
+    div_n9tjc8: [0, 0]   # 耶拉克斯 冰集市区
+    div_a2zsyy: [0, -0.12]   # 耶拉克斯 坝村区
+    div_14fywh: [0.55, 0]   # 耶拉克斯 泰瓦斯塞尔格县
+    div_t998j8: [0, 0.55]   # 耶拉克斯 瓦尔盖拉克斯县
+    div_ntjevw: [0, 0]   # 联盟区 议会岬区
+    div_20hvjg: [0, 0.12]   # 联盟区 执委会区
+    div_gka4cv: [0.12, 0]   # 联盟区 使团区
+    div_m36ch3: [-0.12, 0]   # 联盟区 王冠码头区
+    div_31y2q6: [0.085, 0.085]   # 联盟区 新岸区
+    div_jwvpaa: [0, 0]   # 奥斯特蒙德 老集市区
+    div_6q1n2p: [0, 0.12]   # 奥斯特蒙德 议会广场区
+    div_rgeqry: [0.12, 0]   # 奥斯特蒙德 新码头区
+    div_e846zh: [0, -0.12]   # 奥斯特蒙德 交易所坊区
+    div_azpk83: [-0.12, 0]   # 奥斯特蒙德 西花园区
+    div_cz8w1e: [0.085, 0.085]   # 奥斯特蒙德 铁路门区
+    div_hk4wjs: [-0.389, 0.389]   # 奥斯特蒙德 赖格布鲁克县
+    div_zphewg: [0.389, -0.389]   # 奥斯特蒙德 兰格迪克县
+    div_rhfj1m: [0, 0]   # 利赫特费尔德 光广场区
+    div_yq7nq7: [0.12, 0]   # 利赫特费尔德 工厂原区
+    div_khfhnp: [0, 0.12]   # 利赫特费尔德 新田区
+    div_pq7hqg: [-0.12, 0]   # 利赫特费尔德 学堂院区
+    div_ef4sd2: [0, -0.12]   # 利赫特费尔德 水道码头区
+    div_70n2rb: [0, 0.55]   # 利赫特费尔德 科伦费尔德县
+    div_c14dda: [0, -0.55]   # 利赫特费尔德 维尔根纳县
+    div_q6pptz: [0, 0]   # 科普曼斯堡 商人院区
+    div_nc1r8z: [0, 0.12]   # 科普曼斯堡 铸币广场区
+    div_e2nrvx: [0.12, 0]   # 科普曼斯堡 老码头区
+    div_78xq0p: [0, -0.12]   # 科普曼斯堡 行会坊区
+    div_vvffjc: [0.55, 0]   # 科普曼斯堡 索尔特科格县
+    div_sksqxh: [0, -0.55]   # 科普曼斯堡 梅韦斯特兰德县
+    div_sw8402: [0, 0]   # 布滕港 外码头区
+    div_xefkgm: [0, -0.12]   # 布滕港 铁船厂区
+    div_4pvwez: [0, 0.12]   # 布滕港 新坝区
+    div_9x80cm: [0.12, 0]   # 布滕港 外门区
+    div_807dw3: [0.55, 0]   # 布滕港 罗布普拉特县
+    div_bm4mra: [-0.55, 0]   # 布滕港 弗拉斯科格县
+    div_884qqk: [0, 0]   # 斯万布鲁格 天鹅广场区
+    div_w85wzt: [0, 0.12]   # 斯万布鲁格 学堂城墙区
+    div_9b3fz8: [0.12, 0]   # 斯万布鲁格 椴运河区
+    div_1rxwkw: [0, -0.12]   # 斯万布鲁格 新花园区
+    div_t5k46v: [-0.55, 0]   # 斯万布鲁格 奥特拉县
+    div_je1wck: [0, 0.55]   # 斯万布鲁格 布肯博斯县
+    div_7mtzd4: [0, 0]   # 伊森坎普 高集市区
+    div_sex7t4: [0.12, 0]   # 伊森坎普 铁门区
+    div_h4ervc: [0, -0.12]   # 伊森坎普 铁路田区
+    div_g17dex: [-0.12, 0]   # 伊森坎普 椴广场区
+    div_xa7rm4: [0, 0.55]   # 伊森坎普 哈森费尔德县
+    div_pjv7ds: [0, -0.55]   # 伊森坎普 斯泰纳县
+    div_tac1ek: [0, 0]   # 马尔克斯特德 边境广场区
+    div_3n6h26: [-0.12, 0]   # 马尔克斯特德 铁路坊区
+    div_xg6fra: [0.12, 0]   # 马尔克斯特德 新街区
+    div_b3xv9t: [0, 0.55]   # 马尔克斯特德 埃尔曾达尔县
+    div_9bcep9: [0, -0.55]   # 马尔克斯特德 伊门坎普县
+    div_fvb7y1: [0, 0]   # 叙德港 南码头区
+    div_v1wdcx: [0.12, 0]   # 叙德港 灯火塔区
+    div_82xdqq: [0, -0.12]   # 叙德港 鲱码头区
+    div_8abmqg: [0, 0.55]   # 叙德港 桑德霍弗德县
+    div_f15xk8: [-0.55, 0]   # 叙德港 赖格穆尔县
+    div_9psg51: [0, 0]   # 弗卢特丹 坝广场区
+    div_zezsbx: [0.12, 0]   # 弗卢特丹 闸坊区
+    div_bzgrmn: [-0.12, 0]   # 弗卢特丹 上坊区
+    div_g1gnvt: [0, 0.55]   # 弗卢特丹 沃尔德瓦特尔县
+    div_g4gvvm: [0, -0.55]   # 弗卢特丹 斯滕达尔县
+    div_626kgy: [0, 0]   # 格鲁讷沃尔德 绿集市区
+    div_j4najw: [0.12, 0]   # 格鲁讷沃尔德 谷物院区
+    div_t7fm0n: [0, -0.12]   # 格鲁讷沃尔德 花园城区
+    div_edsgez: [-0.55, 0]   # 格鲁讷沃尔德 艾肯沃尔德县
+    div_ffwtw6: [0, 0.55]   # 格鲁讷沃尔德 哈森坎普县
+    div_8j1khz: [0, 0]   # 梅伦迪克 磨坊广场区
+    div_h3pqmr: [0.12, 0]   # 梅伦迪克 堤门区
+    div_36v7tf: [0, -0.12]   # 梅伦迪克 新围垦地区
+    div_8cck83: [0, 0.55]   # 梅伦迪克 吕特斯卢伊斯县
+    div_gs4v4c: [-0.55, 0]   # 梅伦迪克 斯托尔克布鲁克县
+    div_k7cw0v: [0, 0]   # 布拉克梅尔 湖码头区
+    div_3tvk27: [0, 0.12]   # 布拉克梅尔 光工厂区
+    div_aj5rrp: [0.12, 0]   # 布拉克梅尔 银广场区
+    div_dazk30: [0, -0.55]   # 布拉克梅尔 维尔根布鲁克县
+    div_v2jy6e: [-0.55, 0]   # 布拉克梅尔 霍格博斯县
+    div_1vaw78: [0, 0]   # 埃尔曾霍尔斯特 桤木广场区
+    div_nkcx88: [0, 0.12]   # 埃尔曾霍尔斯特 隼原区
+    div_qt5vs3: [0, -0.12]   # 埃尔曾霍尔斯特 行会街区
+    div_91eykb: [0.55, 0]   # 埃尔曾霍尔斯特 布肯霍尔斯特县
+    div_twp5cn: [-0.55, 0]   # 埃尔曾霍尔斯特 吕特阿县
+    div_3bzy9d: [0, 0]   # 维特丁 白滩区
+    div_xwbvvn: [0, 0.12]   # 维特丁 沙丘坊区
+    div_yyk8bd: [0, -0.12]   # 维特丁 海花园区
+    div_j544j1: [0, 0.55]   # 维特丁 梅韦霍弗德县
+    div_exc66y: [-0.55, 0]   # 维特丁 桑德坎普县
+    div_mm8vn6: [0, 0]   # 诺德科格 北广场区
+    div_tyjca4: [0.12, 0]   # 诺德科格 盐码头区
+    div_5jqgb3: [0, -0.12]   # 诺德科格 堤村区
+    div_mnng9z: [0, 0.55]   # 诺德科格 格罗特科格县
+    div_9f49sc: [0.55, 0]   # 诺德科格 罗布斯特兰德县
+    div_mwyehk: [0, 0]   # 斯滕堡 石广场区
+    div_4j1q8f: [0, 0.12]   # 斯滕堡 城墙门区
+    div_969cgz: [0, -0.12]   # 斯滕堡 工厂谷区
+    div_h40q74: [-0.55, 0]   # 斯滕堡 斯瓦尔特霍尔斯特县
+    div_e039aa: [0.55, 0]   # 斯滕堡 罗德费尔德县
+    div_nsky9f: [0, 0]   # 林德布鲁克 椴集市区
+    div_5gcfjv: [0.12, 0]   # 林德布鲁克 工厂运河区
+    div_d99aft: [0, -0.12]   # 林德布鲁克 老闸区
+    div_76t3yd: [0, 0.55]   # 林德布鲁克 科伦布鲁克县
+    div_zv7w6z: [-0.55, 0]   # 林德布鲁克 埃尔曾博斯县
+    div_sf2cde: [0, 0]   # 罗德克利弗 红码头区
+    div_wzw5q0: [0, 0.12]   # 罗德克利弗 锚城墙区
+    div_ahypyy: [0, -0.55]   # 罗德克利弗 克利弗多尔普县
+    div_72zcef: [0, 0.55]   # 罗德克利弗 赫林巴艾县
+    div_kb6bm2: [0, 0]   # 海德坎普 荒原广场区
+    div_fepwz1: [0.12, 0]   # 海德坎普 射手田区
+    div_7ebqt6: [0, -0.55]   # 海德坎普 索讷费尔德县
+    div_01ehw0: [-0.55, 0]   # 海德坎普 伊门海德县
+    div_07rgah: [0, 0]   # 博芬瓦特尔 上码头区
+    div_kfh5et: [0, 0.12]   # 博芬瓦特尔 湖院区
+    div_w92ffh: [0.55, 0]   # 博芬瓦特尔 沃尔德赫弗尔县
+    div_2wp5rb: [-0.55, 0]   # 博芬瓦特尔 奥特巴艾县
+    div_2rrs29: [0, 0]   # 雷冯托尔 议庭广场区
+    div_khtrvw: [0.12, 0]   # 雷冯托尔 黄金议事堂区
+    div_j7vb44: [0, 0.12]   # 雷冯托尔 联盟公园区
+    div_1kcnxp: [-0.12, 0]   # 雷冯托尔 上岸区
+    div_4e6shw: [0, -0.55]   # 雷冯托尔 库斯梅克县
+    div_wxm2z7: [0, 0.55]   # 雷冯托尔 瓦巴努尔姆县
+    div_9f2sf0: [0, 0]   # 库尔达西尔德 金桥区
+    div_f6effr: [0, 0.12]   # 库尔达西尔德 商议事堂区
+    div_vz24ks: [-0.12, 0]   # 库尔达西尔德 银街区
+    div_g23da3: [0.12, 0]   # 库尔达西尔德 东集市区
+    div_8hgq0m: [0, -0.55]   # 库尔达西尔德 塔米拉克斯县
+    div_dkxn8x: [0.55, 0]   # 库尔达西尔德 阿拉约吉县
+    div_dxn1ek: [0, 0]   # 凯洛瓦尔 钟集市区
+    div_p7mm6q: [0, 0.12]   # 凯洛瓦尔 铁匠巷区
+    div_v8mja6: [0.12, 0]   # 凯洛瓦尔 星塔区
+    div_cnctag: [0, -0.12]   # 凯洛瓦尔 新丘区
+    div_z5y64c: [-0.55, 0]   # 凯洛瓦尔 皮赫拉拉克斯县
+    div_2nq4b1: [0, 0.55]   # 凯洛瓦尔 基维塞尔格县
+    div_f3cybs: [0, 0]   # 罗胡拉克斯 药草集市区
+    div_6z6rv4: [0, 0.12]   # 罗胡拉克斯 泉工厂区
+    div_f1075g: [0.12, 0]   # 罗胡拉克斯 学院岸区
+    div_fgz9ak: [0, -0.12]   # 罗胡拉克斯 老花园区
+    div_j512g7: [-0.55, 0]   # 罗胡拉克斯 马尔亚拉克斯县
+    div_2716va: [0, -0.55]   # 罗胡拉克斯 卢米塞尔格县
+    div_zytvc5: [0, 0]   # 拉胡林 和平广场区
+    div_yejz0v: [0, -0.12]   # 拉胡林 湖公园区
+    div_r904cy: [0.12, 0]   # 拉胡林 新议事堂区
+    div_hs7w7g: [0, 0.12]   # 拉胡林 议庭丘区
+    div_5nfcxp: [-0.55, 0]   # 拉胡林 科伊武内姆县
+    div_mpbfaz: [0, 0.55]   # 拉胡林 皮特凯佩尔德县
+    div_v23s3z: [0, 0]   # 图利阿利克 火集市区
+    div_t688eh: [0, 0.12]   # 图利阿利克 热泉区
+    div_1h5101: [0, -0.12]   # 图利阿利克 花园谷区
+    div_w562eg: [0, 0.55]   # 图利阿利克 穆斯泰基维县
+    div_34jfrt: [0.55, 0]   # 图利阿利克 波罗塞尔格县
+    div_2v6c2h: [0, 0]   # 波希萨塔姆 北集市区
+    div_zrpc9d: [0, 0.12]   # 波希萨塔姆 冰港区
+    div_30thnd: [-0.12, 0]   # 波希萨塔姆 渔夫巷区
+    div_1zk85z: [0.55, 0]   # 波希萨塔姆 屈尔梅拉海县
+    div_1a26gn: [0, -0.55]   # 波希萨塔姆 通图尔兰德县
+    div_t6xhjy: [0, 0]   # 伊达兰德 东港区
+    div_zqnget: [0, 0.12]   # 伊达兰德 药草工厂区
+    div_g4ar4m: [0, -0.12]   # 伊达兰德 议事堂岬区
+    div_1tabvs: [0, 0.55]   # 伊达兰德 基维利夫县
+    div_gse7t5: [-0.55, 0]   # 伊达兰德 希尔韦索县
+    div_a8h1bb: [0, 0]   # 基维拉克斯 石集市区
+    div_1nt504: [0, 0.12]   # 基维拉克斯 电厂坝区
+    div_zdwk1x: [-0.12, 0]   # 基维拉克斯 城墙丘区
+    div_ahydrp: [0.55, 0]   # 基维拉克斯 叙韦拉克斯县
+    div_9c2jzk: [0, -0.55]   # 基维拉克斯 科特凯塞尔格县
+    div_m7ajca: [0, 0]   # 科伊武拉克斯 桦集市区
+    div_dk0bb0: [0, 0.12]   # 科伊武拉克斯 坝岸区
+    div_8e4jej: [-0.12, 0]   # 科伊武拉克斯 雪公园区
+    div_am0cn5: [0.55, 0]   # 科伊武拉克斯 库斯瓦尔县
+    div_jh0402: [0, -0.55]   # 科伊武拉克斯 于莱努尔姆县
+    div_nt0fkj: [0, 0]   # 卡克斯耶尔夫 双桥区
+    div_39vz2k: [0, 0.12]   # 卡克斯耶尔夫 铁匠岸区
+    div_nkthcm: [0, -0.12]   # 卡克斯耶尔夫 老磨坊区
+    div_q7189k: [0.55, 0]   # 卡克斯耶尔夫 豪格耶尔夫县
+    div_zcsypv: [-0.55, 0]   # 卡克斯耶尔夫 彭梅茨县
+    div_f4k008: [0, 0]   # 苏西冯 狼港区
+    div_0k8qdt: [0.12, 0]   # 苏西冯 电厂峡湾区
+    div_80b40a: [-0.55, 0]   # 苏西冯 许尔耶卡里县
+    div_gytgtz: [0, -0.55]   # 苏西冯 耶塞尔格县
+    div_v82y44: [0, 0]   # 耶内姆 风集市区
+    div_2v4gzg: [0, 0.12]   # 耶内姆 灯塔岸区
+    div_6gkaz6: [-0.55, 0]   # 耶内姆 波罗兰德县
+    div_p4xnjp: [0.55, 0]   # 耶内姆 卡莫斯内姆县
+    div_bhmdmx: [0, 0]   # 波罗通图尔 驯鹿集市区
+    div_m2j2rr: [0, 0.12]   # 波罗通图尔 极光丘区
+    div_qkwd2x: [0.55, 0]   # 波罗通图尔 凯沃斯通图尔县
+    div_7sakyk: [-0.55, 0]   # 波罗通图尔 苏尔通图尔县
+    div_1zhp76: [0, 0]   # 赫尔托格斯港 公爵院区
+    div_ygjb08: [0.12, 0]   # 赫尔托格斯港 船交易所区
+    div_htexkx: [0, 0.12]   # 赫尔托格斯港 锚码头区
+    div_ts31yd: [-0.12, 0]   # 赫尔托格斯港 金街区
+    div_fk6xdb: [0, -0.12]   # 赫尔托格斯港 新门区
+    div_exj0ax: [-0.55, 0]   # 赫尔托格斯港 德鲁芬达尔县
+    div_021368: [0, -0.55]   # 赫尔托格斯港 法尔肯赫弗尔县
+    div_4jnfpy: [0, 0]   # 索讷丁 太阳滩区
+    div_jshbs6: [0, 0.12]   # 索讷丁 光院区
+    div_nk5h18: [0.12, 0]   # 索讷丁 星街区
+    div_fnjbm4: [0, -0.12]   # 索讷丁 新沙丘区
+    div_3x2c51: [0.55, 0]   # 索讷丁 罗森坎普县
+    div_hyh9r4: [0, 0.55]   # 索讷丁 梅韦克利弗县
+    div_bwmqz6: [0, 0]   # 安克维克 锚广场区
+    div_fx26ag: [0, 0.12]   # 安克维克 大船厂区
+    div_bqckn6: [0.12, 0]   # 安克维克 海码头区
+    div_3ja6a1: [0, -0.12]   # 安克维克 长街区
+    div_mza9dy: [0, 0.55]   # 安克维克 菲斯多尔普县
+    div_xv7zda: [-0.55, 0]   # 安克维克 艾肯达尔县
+    div_c7ywfr: [0, 0]   # 尼维克 新广场区
+    div_y4t2k7: [0, 0.12]   # 尼维克 学堂花园区
+    div_1my9qz: [0.12, 0]   # 尼维克 钟广场区
+    div_cjybs6: [0, -0.12]   # 尼维克 中院区
+    div_yks5v9: [-0.55, 0]   # 尼维克 维尔根达尔县
+    div_6x7fq0: [0, -0.55]   # 尼维克 哈森赫弗尔县
+    div_10aa59: [0, 0]   # 斯特伦胡克 星码头区
+    div_bnbypb: [0, -0.12]   # 斯特伦胡克 灯火原区
+    div_15yvxm: [0, 0.12]   # 斯特伦胡克 月坊区
+    div_verykb: [0.55, 0]   # 斯特伦胡克 法尔肯克利弗县
+    div_4ffdg2: [-0.55, 0]   # 斯特伦胡克 桑德多尔普县
+    div_9ghhca: [0, 0]   # 格拉弗布鲁格 伯爵广场区
+    div_jtbn7d: [0, 0.12]   # 格拉弗布鲁格 边境门区
+    div_bbkp1y: [0, -0.12]   # 格拉弗布鲁格 集市坊区
+    div_jaw28h: [0.55, 0]   # 格拉弗布鲁格 布肯达尔县
+    div_s04v74: [-0.55, 0]   # 格拉弗布鲁格 弗拉斯坎普县
+    div_hxs61r: [0, 0]   # 罗森霍弗 玫瑰交易所区
+    div_q5sgjn: [0.12, 0]   # 罗森霍弗 花园坊区
+    div_6980f0: [0, -0.12]   # 罗森霍弗 太阳院区
+    div_kr3mhe: [0, 0.55]   # 罗森霍弗 伊门达尔县
+    div_k92ca4: [-0.55, 0]   # 罗森霍弗 林德赫弗尔县
+    div_2zs4az: [0, 0]   # 德鲁芬贝格 葡萄集市区
+    div_frj8dr: [0, 0.12]   # 德鲁芬贝格 老塔区
+    div_jsc96h: [0, -0.12]   # 德鲁芬贝格 太阳田区
+    div_nnc3nz: [0.55, 0]   # 德鲁芬贝格 戈尔登达尔县
+    div_xed4eq: [-0.55, 0]   # 德鲁芬贝格 斯滕赫弗尔县
+    div_6az3j1: [0, 0]   # 韦斯特丁 西滩区
+    div_3cq8rr: [0, 0.12]   # 韦斯特丁 沙丘村区
+    div_nanh3a: [0, -0.55]   # 韦斯特丁 霍格丁县
+    div_95gks7: [0, 0.55]   # 韦斯特丁 罗布巴艾县
+    div_phdmqk: [0, 0]   # 菲尔胡克 灯火广场区
+    div_wc0wrc: [0.12, 0]   # 菲尔胡克 南滩区
+    div_mxnr0p: [-0.55, 0]   # 菲尔胡克 赫林多尔普县
+    div_gden77: [0, -0.55]   # 菲尔胡克 克利弗霍弗德县
+    div_e9qeee: [0, 0]   # 比斯霍普斯沃尔德 主教院区
+    div_rjt1z2: [0, -0.12]   # 比斯霍普斯沃尔德 钟街区
+    div_bx5sdv: [0, 0.55]   # 比斯霍普斯沃尔德 格鲁讷霍尔斯特县
+    div_azs9cw: [0.55, 0]   # 比斯霍普斯沃尔德 斯托尔克达尔县
+    div_zka17v: [0, 0]   # 利赫托格 光码头区
+    div_bq7jjp: [0, 0.12]   # 利赫托格 塔村区
+    div_297mxh: [0, -0.55]   # 利赫托格 斯瓦诺格县
+    div_2gp0jf: [-0.55, 0]   # 利赫托格 梅韦普拉特县
+  anchored: true
+  claims_first: true
+  boundary_warp_km: 5
+  cities:   # each state's anchor
+    div_jxthx2: [95, 200]   # 韦拉马王国
+    div_xrstms: [205, 185]   # 斯特罗姆兰共和国
+    div_nyb354: [150, 295]   # 雷冯邦联
+    div_cdmbhq: [170, 68]   # 法尔肯诺德大公国
+  # city seeds: the state's anchor plus these times 0.42 √(state area) / scale
+  districts:
+    div_0sx030: [-0.5216, 0.1043]   # 海尔米林
+    div_dhvzj5: [-1.0607, 1.0780]   # 劳达萨塔姆
+    div_g3gsr2: [0.1217, 0.1043]   # 库宁梅克
+    div_m2yg3f: [-0.3999, -0.5738]   # 泰赫蒂冯
+    div_nkzv5h: [-0.7129, 0.2434]   # 卡斯基梅克
+    div_qy0dwq: [-0.9911, 0.4173]   # 梅里内姆
+    div_caq906: [0.9216, 0.0000]   # 拉亚林
+    div_ygx4s3: [0.0000, -1.5475]   # 洛纳萨塔姆
+    div_b1wmfw: [0.2956, 0.6260]   # 耶尔韦林
+    div_237b6t: [-1.0433, 0.7129]   # 西尼拉海
+    div_yhgh88: [0.6086, -0.3478]   # 科尔米科斯克
+    div_kwqvrb: [-0.8346, -0.1391]   # 瓦纳萨塔姆
+    div_6x14ar: [-0.3304, -1.1824]   # 洛希科斯克
+    div_v2eag2: [0.7825, -0.8694]   # 塔米西尔德
+    div_47qvap: [-0.6781, 1.2693]   # 卡拉冯
+    div_w4a7h2: [-0.5216, -0.8694]   # 基维兰德
+    div_v4jcf3: [0.6781, -1.2867]   # 库尔塔佩尔德
+    div_grckrb: [-0.8868, 1.7040]   # 许尔耶兰德
+    div_mxv1jg: [0.4695, 0.0869]   # 苏尔梅茨
+    div_mjdefb: [0.0869, 1.0780]   # 波希拉克斯
+    div_znvmxj: [0.0696, -0.2434]   # 霍贝梅克
+    div_57e4z0: [-1.3389, 0.5564]   # 卡里萨尔
+    div_w46t7w: [0.3304, -0.4869]   # 库尔盖拉
+    div_5yf581: [-0.5564, 0.6260]   # 耶拉克斯
+    div_gddf5j: [-0.5564, 0.1965]   # 联盟区
+    div_zs28fe: [-0.0416, 0.4572]   # 奥斯特蒙德
+    div_rdd87j: [-0.3533, 0.6443]   # 利赫特费尔德
+    div_e3wj8a: [0.3949, 0.2494]   # 科普曼斯堡
+    div_bcyqa2: [0.7274, 0.7274]   # 布滕港
+    div_5rx1zd: [-0.6027, 0.8521]   # 斯万布鲁格
+    div_n4ys1g: [-0.6858, 0.1039]   # 伊森坎普
+    div_befvz6: [-0.9768, 0.3325]   # 马尔克斯特德
+    div_n7wdt8: [0.9768, -0.9352]   # 叙德港
+    div_2hh9en: [-0.8313, 0.9768]   # 弗卢特丹
+    div_mjrv3v: [-0.3117, -0.1039]   # 格鲁讷沃尔德
+    div_r4chm0: [0.5196, -0.5196]   # 梅伦迪克
+    div_8vcx74: [-0.5611, -0.5196]   # 布拉克梅尔
+    div_6v7n7q: [0.2078, 0.9768]   # 埃尔曾霍尔斯特
+    div_1q9x3d: [1.0183, -0.3117]   # 维特丁
+    div_pv63ev: [0.8936, 1.0599]   # 诺德科格
+    div_qm7byj: [0.0000, -1.1430]   # 斯滕堡
+    div_b20ab6: [-0.1039, -0.5196]   # 林德布鲁克
+    div_p16rp9: [0.8521, 0.0208]   # 罗德克利弗
+    div_0dcy4f: [-0.4156, -1.0391]   # 海德坎普
+    div_63w08w: [-1.1223, 1.1015]   # 博芬瓦特尔
+    div_yr9bn6: [0.0389, -0.4471]   # 雷冯托尔
+    div_rzv22h: [0.3888, -0.6415]   # 库尔达西尔德
+    div_mrj8bz: [-0.6221, -0.4860]   # 凯洛瓦尔
+    div_mczs01: [-0.9720, -0.1944]   # 罗胡拉克斯
+    div_38xhb1: [-0.3499, -0.7193]   # 拉胡林
+    div_n2xv76: [0.0389, 0.0194]   # 图利阿利克
+    div_sb3x17: [-0.1944, 0.9331]   # 波希萨塔姆
+    div_wnvg9a: [1.8663, -0.5249]   # 伊达兰德
+    div_6can3v: [1.0692, -0.4860]   # 基维拉克斯
+    div_70011m: [-1.2053, 0.1944]   # 科伊武拉克斯
+    div_rf4syd: [-0.6998, -0.0972]   # 卡克斯耶尔夫
+    div_k1h5kj: [-1.6719, 0.5638]   # 苏西冯
+    div_cqq05b: [1.0692, 0.4860]   # 耶内姆
+    div_5ry3fa: [0.6804, 0.0972]   # 波罗通图尔
+    div_k1t08h: [0.9206, 0.1270]   # 赫尔托格斯港
+    div_r9w390: [-1.1428, -0.2540]   # 索讷丁
+    div_z3wr5v: [1.1111, 0.6349]   # 安克维克
+    div_rad5cy: [-0.3175, 0.5079]   # 尼维克
+    div_nkh149: [0.4444, -0.6984]   # 斯特伦胡克
+    div_skjkee: [-0.6984, 0.9524]   # 格拉弗布鲁格
+    div_kwt4z0: [0.2540, 0.5079]   # 罗森霍弗
+    div_wej6wq: [-0.1270, -0.1270]   # 德鲁芬贝格
+    div_j34pgt: [-1.1428, 0.3809]   # 韦斯特丁
+    div_12gfnr: [-0.3809, -1.1428]   # 菲尔胡克
+    div_4801h5: [0.3175, 0.9206]   # 比斯霍普斯沃尔德
+    div_5by0v8: [0.1587, -1.7143]   # 利赫托格
+  # Town centres (design km): where the design puts them, moved onto the drawn quay or valley floor
+  centres:
+    div_0sx030: [64.75, 207.25]   # 海尔米林
+    div_dhvzj5: [33.75, 262.25]   # 劳达萨塔姆
+    div_g3gsr2: [102, 206]   # 库宁梅克
+    div_m2yg3f: [71.75, 166.75]   # 泰赫蒂冯
+    div_nkzv5h: [54, 214]   # 卡斯基梅克
+    div_qy0dwq: [37.25, 223.25]   # 梅里内姆
+    div_caq906: [148, 200]   # 拉亚林
+    div_ygx4s3: [92.75, 106.75]   # 洛纳萨塔姆
+    div_b1wmfw: [112, 236]   # 耶尔韦林
+    div_237b6t: [35.25, 239.75]   # 西尼拉海
+    div_yhgh88: [130, 180]   # 科尔米科斯克
+    div_kwqvrb: [48.25, 192.25]   # 瓦纳萨塔姆
+    div_6x14ar: [77.75, 128.75]   # 洛希科斯克
+    div_v2eag2: [140, 150]   # 塔米西尔德
+    div_47qvap: [55.75, 272.75]   # 卡拉冯
+    div_w4a7h2: [66.25, 149.25]   # 基维兰德
+    div_v4jcf3: [134, 126]   # 库尔塔佩尔德
+    div_grckrb: [43.75, 297.75]   # 许尔耶兰德
+    div_mxv1jg: [122, 205]   # 苏尔梅茨
+    div_mjdefb: [100, 262]   # 波希拉克斯
+    div_znvmxj: [99, 186]   # 霍贝梅克
+    div_57e4z0: [15.75, 233.25]   # 卡里萨尔
+    div_w46t7w: [114, 172]   # 库尔盖拉
+    div_5yf581: [63, 236]   # 耶拉克斯
+    div_gddf5j: [62.9, 211.2]   # 联盟区
+    div_zs28fe: [204.25, 206.75]   # 奥斯特蒙德
+    div_rdd87j: [188, 216]   # 利赫特费尔德
+    div_e3wj8a: [224.75, 200.25]   # 科普曼斯堡
+    div_bcyqa2: [239.75, 214.25]   # 布滕港
+    div_5rx1zd: [176, 226]   # 斯万布鲁格
+    div_n4ys1g: [172, 190]   # 伊森坎普
+    div_befvz6: [158, 201]   # 马尔克斯特德
+    div_n7wdt8: [255.75, 139.75]   # 叙德港
+    div_2hh9en: [165, 232]   # 弗卢特丹
+    div_mjrv3v: [190, 180]   # 格鲁讷沃尔德
+    div_r4chm0: [230, 160]   # 梅伦迪克
+    div_8vcx74: [178, 160]   # 布拉克梅尔
+    div_6v7n7q: [215, 232]   # 埃尔曾霍尔斯特
+    div_1q9x3d: [261.75, 168.75]   # 维特丁
+    div_pv63ev: [253.75, 235.25]   # 诺德科格
+    div_qm7byj: [205, 130]   # 斯滕堡
+    div_b20ab6: [200, 160]   # 林德布鲁克
+    div_p16rp9: [250.25, 188.75]   # 罗德克利弗
+    div_0dcy4f: [185, 135]   # 海德坎普
+    div_63w08w: [151, 238]   # 博芬瓦特尔
+    div_yr9bn6: [152, 272]   # 雷冯托尔
+    div_rzv22h: [170, 262]   # 库尔达西尔德
+    div_mrj8bz: [118, 270]   # 凯洛瓦尔
+    div_mczs01: [100, 285]   # 罗胡拉克斯
+    div_38xhb1: [132, 258]   # 拉胡林
+    div_n2xv76: [152, 296]   # 图利阿利克
+    div_sb3x17: [143.75, 346.75]   # 波希萨塔姆
+    div_wnvg9a: [249.75, 271.25]   # 伊达兰德
+    div_6can3v: [205, 270]   # 基维拉克斯
+    div_70011m: [88, 305]   # 科伊武拉克斯
+    div_rf4syd: [114, 290]   # 卡克斯耶尔夫
+    div_k1h5kj: [63.75, 323.75]   # 苏西冯
+    div_cqq05b: [206.75, 322.75]   # 耶内姆
+    div_5ry3fa: [185, 300]   # 波罗通图尔
+    div_k1t08h: [203.75, 68.25]   # 赫尔托格斯港
+    div_r9w390: [133.25, 59.75]   # 索讷丁
+    div_z3wr5v: [210.25, 85.25]   # 安克维克
+    div_rad5cy: [160, 84]   # 尼维克
+    div_nkh149: [187.75, 42.25]   # 斯特伦胡克
+    div_skjkee: [148, 98]   # 格拉弗布鲁格
+    div_kwt4z0: [178, 84]   # 罗森霍弗
+    div_wej6wq: [166, 64]   # 德鲁芬贝格
+    div_j34pgt: [129.75, 78.75]   # 韦斯特丁
+    div_12gfnr: [159.25, 26.75]   # 菲尔胡克
+    div_4801h5: [180, 97]   # 比斯霍普斯沃尔德
+    div_5by0v8: [174.25, 16.25]   # 利赫托格
+  islands:
+    div_57e4z0: [[18, 232], [14, 251], [21, 197]]   # 卡里萨尔
+    div_grckrb: [[25, 291]]   # 许尔耶兰德
+    div_sb3x17: [[150, 366]]   # 波希萨塔姆
+    div_e3wj8a: [[233, 205.5]]   # 科普曼斯堡
+    div_bcyqa2: [[264, 214]]   # 布滕港
+    div_k1t08h: [[216, 60]]   # 赫尔托格斯港
+    div_5by0v8: [[175, 14]]   # 利赫托格
+  # the states' borders; then each city's land, laid out round its town over the drawn ground so that no fjord cuts it in
+  # two and its area is the one it records (scratch/ilmara/geo_fit.py, M279)
+  zones:
+    div_xrstms: { path: [[138, 250], [140.2, 249.9], [142.2, 250.6], [144.2, 249.7], [146.4, 249.6], [148.5, 249.2], [150.5, 248.4], [152.3, 247.3], [154, 246], [156, 245.4], [158, 244.6], [159.9, 243.8], [161.8, 242.8], [163.8, 242], [165.8, 241.3], [167.9, 241.1], [170, 241], [171.6, 242.5], [173.6, 243.2], [175.7, 243.5], [177.8, 243.8], [179.9, 243.8], [181.9, 244.3], [184, 244.2], [186, 245], [188.3, 244.3], [190.7, 243.9], [193.1, 243.3], [195.5, 243], [197.8, 243.9], [200.1, 244.8], [202.5, 245], [205, 245], [206.4, 244], [208.1, 243.4], [209.8, 242.9], [211.4, 242.3], [213.1, 242.8], [214.9, 243.1], [216.6, 242.5], [218.4, 242.4], [220, 243.2], [221.7, 243.6], [223.4, 244.1], [225.1, 243.9], [226.9, 244.1], [228.6, 243.8], [230.3, 243.3], [232, 243], [234.2, 243.8], [236.1, 245.3], [238.4, 245.9], [240.8, 245.9], [243.1, 245.9], [245.4, 245.9], [247.7, 245.5], [250, 245], [251.6, 245.4], [253.2, 245.3], [254.8, 245.3], [256.4, 245.6], [258, 245.7], [259.6, 245.3], [261, 244.6], [262.5, 243.9], [264.1, 244.3], [265.7, 244.3], [267.2, 243.9], [268.8, 243.6], [270.3, 243.1], [271.9, 242.9], [273.4, 243.1], [275, 243], [290, 243], [290, 96], [275, 96], [273.2, 95.2], [271.4, 94.6], [269.5, 94.9], [267.6, 94.9], [265.7, 94.9], [263.8, 94.8], [261.9, 95.3], [260.2, 96.1], [258.3, 96.5], [256.7, 97.5], [255, 98.4], [253.5, 99.4], [251.7, 100], [249.8, 100], [247.9, 100.4], [246, 100], [244.4, 100.3], [242.8, 100.3], [241.3, 99.8], [239.8, 99.3], [238.2, 99.7], [236.8, 100.4], [235.2, 100.6], [233.7, 100.2], [232.1, 100.4], [230.6, 100.9], [229.5, 102.1], [228.1, 102.9], [226.5, 102.7], [225, 103], [223.5, 103.6], [222, 104], [219.2, 103.9], [216.5, 103.1], [213.8, 103.7], [211, 103.2], [208.3, 102.7], [205.5, 102.8], [202.8, 101.8], [200, 102], [197.2, 101.4], [194.4, 101.5], [191.7, 102.1], [189, 102.8], [186.4, 104.1], [183.6, 104.5], [180.8, 104.4], [178, 104], [175.6, 104.8], [173.8, 106.5], [171.6, 107.7], [169.2, 108], [167.2, 109.4], [164.8, 110], [162.5, 110.8], [160, 111], [160.4, 112.5], [160.4, 114], [160.6, 115.5], [161.2, 116.9], [161.1, 118.5], [161, 120], [161.4, 121.5], [161.5, 123], [161.9, 124.5], [162.2, 126], [162.2, 127.6], [161.8, 129.1], [161.6, 130.6], [161.1, 132.1], [160.4, 133.5], [160, 135], [160, 136.6], [159.6, 138.2], [159, 139.7], [158.3, 141.1], [158, 142.7], [157.6, 144.2], [157.4, 145.8], [157.2, 147.4], [157.2, 149], [157.1, 150.6], [156.8, 152.2], [156.8, 153.8], [156.9, 155.4], [157.1, 157], [157.8, 158.4], [158, 160], [158.1, 162], [157.7, 164], [158, 166.1], [157.6, 168.1], [157.7, 170.2], [157.4, 172.2], [156.6, 174.1], [156, 176], [155.8, 177.8], [155.1, 179.5], [154.8, 181.3], [154.2, 183.1], [153.8, 184.9], [152.9, 186.5], [152.2, 188.2], [152, 190], [152.8, 191.6], [153.2, 193.4], [153.3, 195.3], [154, 197], [154.6, 199.2], [154.8, 201.5], [154.7, 203.8], [154.5, 206], [153.9, 208.3], [153, 210.6], [151.7, 212.7], [151, 215], [150.7, 217.1], [150.5, 219.3], [150.5, 221.5], [150, 223.7], [149.4, 225.9], [148.1, 227.7], [147.3, 229.8], [147, 232], [145.4, 234], [144.5, 236.4], [142.8, 238.3], [141.7, 240.6], [140.9, 243], [139.9, 245.3], [138.8, 247.6]], whole: true }   # 斯特罗姆兰共和国
+    div_nyb354: { path: [[30, 326], [32.5, 324.9], [34.6, 323.2], [36.1, 321], [38.1, 319.1], [40.5, 318], [43, 317], [45.6, 316.2], [48, 315], [49.8, 312.7], [52.4, 311.4], [55.2, 310.9], [57.8, 309.6], [60, 307.9], [61.8, 305.7], [63.5, 303.4], [66, 302], [67, 300.7], [68.2, 299.6], [69.3, 298.4], [69.9, 296.9], [70.9, 295.6], [72.4, 294.8], [72.9, 293.2], [74, 292], [75.7, 290.8], [77.7, 290], [79.6, 289.1], [81.5, 288.4], [82.4, 286.4], [83.7, 284.7], [85.4, 283.4], [87.2, 282.2], [88.5, 280.6], [90.1, 279.3], [91.7, 278], [93.6, 277.1], [95.1, 275.7], [96.8, 274.5], [98.1, 272.9], [100, 272], [101.5, 271.4], [103, 271.3], [104.6, 271.1], [105.9, 270.2], [107.4, 269.6], [109, 269.6], [110.3, 268.7], [111.8, 268.1], [113.3, 267.7], [114.6, 266.8], [115.9, 265.9], [117.2, 265], [118.6, 264.3], [119.9, 263.3], [120.9, 262.1], [122, 261], [124.4, 260.4], [126.5, 259.1], [128.4, 257.5], [130.2, 255.8], [131.9, 254], [134.2, 253.1], [135.9, 251.3], [138, 250], [140.2, 249.9], [142.2, 250.6], [144.2, 249.7], [146.4, 249.6], [148.5, 249.2], [150.5, 248.4], [152.3, 247.3], [154, 246], [156, 245.4], [158, 244.6], [159.9, 243.8], [161.8, 242.8], [163.8, 242], [165.8, 241.3], [167.9, 241.1], [170, 241], [171.6, 242.5], [173.6, 243.2], [175.7, 243.5], [177.8, 243.8], [179.9, 243.8], [181.9, 244.3], [184, 244.2], [186, 245], [188.3, 244.3], [190.7, 243.9], [193.1, 243.3], [195.5, 243], [197.8, 243.9], [200.1, 244.8], [202.5, 245], [205, 245], [206.4, 244], [208.1, 243.4], [209.8, 242.9], [211.4, 242.3], [213.1, 242.8], [214.9, 243.1], [216.6, 242.5], [218.4, 242.4], [220, 243.2], [221.7, 243.6], [223.4, 244.1], [225.1, 243.9], [226.9, 244.1], [228.6, 243.8], [230.3, 243.3], [232, 243], [234.2, 243.8], [236.1, 245.3], [238.4, 245.9], [240.8, 245.9], [243.1, 245.9], [245.4, 245.9], [247.7, 245.5], [250, 245], [251.6, 245.4], [253.2, 245.3], [254.8, 245.3], [256.4, 245.6], [258, 245.7], [259.6, 245.3], [261, 244.6], [262.5, 243.9], [264.1, 244.3], [265.7, 244.3], [267.2, 243.9], [268.8, 243.6], [270.3, 243.1], [271.9, 242.9], [273.4, 243.1], [275, 243], [290, 243], [290, 380], [0, 380], [0, 330]], whole: true }   # 雷冯邦联
+    div_cdmbhq: { path: [[95, 90], [96.7, 90.3], [98.4, 90.7], [100, 91.4], [101.4, 92.6], [103, 93.2], [104.6, 94], [105.6, 95.5], [107, 96.5], [109.5, 98.1], [112.3, 99], [115.2, 99.2], [118, 100], [120.2, 99.9], [122.3, 100.4], [124.5, 100.6], [126.5, 101.6], [128.6, 102.1], [130.8, 101.8], [132.8, 102.7], [135, 103], [136.6, 103.5], [138.1, 104.4], [139.8, 104.5], [141.4, 104.9], [143, 105.2], [144.7, 105.1], [146.4, 105.3], [148, 105], [149.5, 105.8], [151.1, 106.5], [152.2, 107.8], [153.5, 109], [155.2, 109.3], [156.7, 110], [158.4, 110.5], [160, 111], [162.5, 110.8], [164.8, 110], [167.2, 109.4], [169.2, 108], [171.6, 107.7], [173.8, 106.5], [175.6, 104.8], [178, 104], [180.8, 104.4], [183.6, 104.5], [186.4, 104.1], [189, 102.8], [191.7, 102.1], [194.4, 101.5], [197.2, 101.4], [200, 102], [202.8, 101.8], [205.5, 102.8], [208.3, 102.7], [211, 103.2], [213.8, 103.7], [216.5, 103.1], [219.2, 103.9], [222, 104], [223.5, 103.6], [225, 103], [226.5, 102.7], [228.1, 102.9], [229.5, 102.1], [230.6, 100.9], [232.1, 100.4], [233.7, 100.2], [235.2, 100.6], [236.8, 100.4], [238.2, 99.7], [239.8, 99.3], [241.3, 99.8], [242.8, 100.3], [244.4, 100.3], [246, 100], [247.9, 100.4], [249.8, 100], [251.7, 100], [253.5, 99.4], [255, 98.4], [256.7, 97.5], [258.3, 96.5], [260.2, 96.1], [261.9, 95.3], [263.8, 94.8], [265.7, 94.9], [267.6, 94.9], [269.5, 94.9], [271.4, 94.6], [273.2, 95.2], [275, 96], [290, 96], [290, 0], [60, 0], [60, 80]], whole: true }   # 法尔肯诺德大公国
+    div_0sx030: { path: [[65, 183], [64, 185.5], [63, 186], [62.5, 188], [61.5, 188.5], [61, 190.5], [55, 196.5], [54, 199.5], [53, 199.5], [53, 200.5], [51.5, 202.5], [51.5, 205], [51, 205], [51.5, 206.5], [52, 207], [57.5, 207.5], [57.5, 208], [59.5, 208], [59.5, 207.5], [61, 207.5], [61, 207], [63.5, 207], [63.5, 208], [64.5, 208], [65.5, 209], [65.5, 210.5], [68, 211], [68, 212], [88, 212.5], [88, 210], [87.5, 210], [88, 199.5], [88.5, 199.5], [88.5, 198], [89, 198], [89, 197], [90.5, 195], [89, 191.5], [85, 188], [85, 187], [82, 184], [78, 184.5], [78, 185], [76, 185], [76, 185.5], [74, 185.5], [74, 186], [71, 186], [71, 185.5]], exact: true, whole: true }   # 海尔米林
+    div_dhvzj5: { path: [[27, 250], [25, 252], [25, 255.5], [26.5, 256], [27, 257], [31, 257], [31.5, 258.5], [33, 260], [39, 260], [40, 261], [41, 261], [42, 260], [42.5, 261], [45, 261], [45, 263], [43.5, 263.5], [42, 265], [40.5, 263], [39.5, 263.5], [37.5, 262], [36, 262], [36, 261.5], [34.5, 261.5], [34.5, 261], [32, 261], [30, 258.5], [26.5, 258.5], [25.5, 259.5], [25.5, 260.5], [27, 262], [27, 265], [30.5, 268.5], [31.5, 268.5], [32.5, 270], [34.5, 270.5], [36, 272], [41.5, 272], [41.5, 272.5], [43.5, 272], [45, 273.5], [47, 273.5], [47, 274], [50, 273], [50, 272], [49.5, 272], [50, 271.5], [50, 269], [50.5, 269], [51, 267], [52.5, 266], [53.5, 263], [56, 260.5], [57, 260.5], [57, 260], [58, 260], [58, 259.5], [59, 259.5], [61, 258], [62.5, 258], [63.5, 257], [65, 257], [65, 256.5], [66.5, 256.5], [66.5, 256], [68, 256], [68, 255.5], [69.5, 255], [68, 253.5], [62, 253], [62, 252.5], [60.5, 252.5], [60.5, 252], [59, 252], [59, 251.5], [57.5, 251.5], [57.5, 251], [53, 251], [53, 251.5], [46, 251], [46, 251.5], [43, 252], [41, 253.5], [30, 253]], exact: true, whole: true }   # 劳达萨塔姆
+    div_g3gsr2: { path: [[119, 182], [115.5, 186], [114.5, 186], [112.5, 187.5], [111, 187.5], [110.5, 188.5], [109.5, 188.5], [109.5, 189], [108.5, 189], [108.5, 189.5], [107.5, 189.5], [107.5, 190], [106.5, 190], [104.5, 191.5], [103, 191.5], [103, 192], [101.5, 192], [101.5, 192.5], [98.5, 193], [98.5, 193.5], [95.5, 193.5], [95.5, 194], [93, 194], [93, 194.5], [90.5, 194.5], [90, 195], [90, 196], [88.5, 198], [88.5, 199.5], [88, 199.5], [87.5, 210], [88, 210], [88, 213.5], [89.5, 215.5], [89.5, 217], [90, 217], [90.5, 219.5], [91, 219.5], [91.5, 221], [103, 220.5], [103, 220], [109.5, 219], [109.5, 218.5], [115.5, 219], [115, 201], [115.5, 201], [115.5, 198.5], [116.5, 197.5], [116.5, 195.5], [117.5, 194.5], [117.5, 193], [118, 193], [119, 189], [119.5, 189], [119.5, 186.5], [120, 186.5], [120, 184], [120.5, 183.5]], exact: true, whole: true }   # 库宁梅克
+    div_m2yg3f: { path: [[100, 140.5], [89.5, 151], [88.5, 151], [88, 152], [87, 152], [87, 152.5], [86, 152.5], [84, 154], [82.5, 154], [81.5, 155], [75, 156], [75, 156.5], [70, 156.5], [70, 157], [67, 157.5], [67, 158], [65, 158], [65, 157.5], [63.5, 157.5], [63.5, 157], [61.5, 157.5], [62, 156.5], [61, 155.5], [60, 155.5], [59.5, 156.5], [58.5, 156.5], [58.5, 157], [57.5, 156.5], [57, 157.5], [55, 158], [55, 160], [57, 160.5], [58, 162], [59, 162], [59, 163], [60.5, 163.5], [62, 165.5], [67, 166], [68, 165], [67, 164], [67, 163], [68.5, 162.5], [68.5, 164.5], [70.5, 166], [70, 168], [69.5, 167.5], [67.5, 167.5], [67.5, 168], [65.5, 167.5], [65, 168], [65, 169.5], [64.5, 169.5], [64.5, 171], [64, 171], [64, 174], [63, 173], [63, 171], [62, 170.5], [61.5, 167.5], [60.5, 166.5], [59.5, 166.5], [58, 168.5], [57, 167.5], [56, 168.5], [54.5, 168], [54.5, 169.5], [55.5, 170], [57, 174.5], [62, 179.5], [63, 182], [64, 182], [64, 182.5], [65, 182.5], [65, 183], [66, 183], [66, 183.5], [67, 183.5], [67, 184], [68, 184], [68, 184.5], [69, 184.5], [71, 186], [74, 186], [74, 185.5], [76, 185.5], [76, 185], [78, 185], [78, 184.5], [80.5, 184.5], [80.5, 184], [82, 183.5], [82, 182.5], [84.5, 180], [87, 173.5], [88.5, 172.5], [88.5, 171.5], [90.5, 169.5], [91, 165.5], [91.5, 165.5], [91.5, 164], [92, 164], [94, 159], [96.5, 157], [96.5, 156], [98.5, 154], [99.5, 154], [100.5, 152.5], [102, 152], [102, 150.5], [103.5, 148.5], [104, 141], [103.5, 140.5]], exact: true, whole: true }   # 泰赫蒂冯
+    div_nkzv5h: { path: [[53.5, 209], [53.5, 209.5], [46, 210.5], [45, 211.5], [45, 212.5], [44, 212.5], [44.5, 211], [43, 209.5], [42.5, 210], [40.5, 209.5], [40.5, 210], [36.5, 211], [36, 211.5], [36.5, 213], [35, 214.5], [40.5, 214.5], [40.5, 214], [44, 214.5], [44, 215], [47, 216], [49.5, 219], [50.5, 219], [51, 220], [53.5, 221], [54.5, 222.5], [55.5, 222.5], [56.5, 223.5], [58, 223.5], [58, 224], [59.5, 224], [59.5, 224.5], [68, 224.5], [68, 224], [71, 224], [72, 223], [76, 222.5], [76, 222], [80, 221.5], [80, 221], [91, 220.5], [90.5, 218], [89.5, 217], [89.5, 215.5], [89, 215.5], [88, 212.5], [68, 212], [68, 211], [66, 210.5], [66, 212], [65.5, 212], [65, 213.5], [62, 214], [61.5, 213], [60.5, 213], [60.5, 209.5]], exact: true, whole: true }   # 卡斯基梅克
+    div_qy0dwq: { path: [[34.5, 214], [33.5, 217], [34, 217.5], [36.5, 217.5], [36.5, 218], [33, 218.5], [32, 222], [30.5, 222], [30, 223.5], [31, 224.5], [32.5, 224.5], [32.5, 224], [35, 224], [35.5, 224.5], [35.5, 224], [36.5, 224], [37, 226.5], [35, 226.5], [33.5, 228.5], [32, 228.5], [32, 229], [30, 229.5], [30.5, 230], [30.5, 231], [30, 231], [30, 232.5], [30.5, 232.5], [30, 234], [30.5, 234.5], [32.5, 235], [33, 236], [34.5, 236], [34.5, 235.5], [37.5, 235.5], [37.5, 234.5], [39, 234.5], [40, 233.5], [52.5, 233], [52.5, 232.5], [56, 232.5], [56.5, 232], [57.5, 229], [58.5, 228.5], [58.5, 227.5], [59, 227.5], [59, 226.5], [60.5, 224.5], [54.5, 222.5], [53.5, 221], [52.5, 221], [52, 220], [49.5, 219], [47, 216], [46, 216], [44, 214.5], [42.5, 214.5], [42.5, 214], [35.5, 214.5], [35.5, 214]], exact: true, whole: true }   # 梅里内姆
+    div_caq906: { path: [[156, 171.5], [156, 172], [154.5, 172], [154.5, 172.5], [151.5, 173.5], [150, 175.5], [147.5, 176.5], [147.5, 177.5], [146, 178.5], [146, 179.5], [143, 181.5], [141.5, 185], [140, 186], [140, 187], [138.5, 188], [138.5, 189], [136, 191.5], [136, 192.5], [136.5, 192.5], [136, 204], [136.5, 204], [136.5, 207], [137, 207], [137.5, 211], [139, 212.5], [140.5, 216], [141.5, 216.5], [141.5, 217.5], [143.5, 219], [143.5, 220], [145.5, 222], [146, 224.5], [147.5, 226.5], [148, 230], [148.5, 230], [148.5, 228.5], [149, 229], [150.5, 228.5], [150, 228], [150.5, 227], [149.5, 227], [149.5, 226.5], [151, 226.5], [151, 226], [150, 226], [150, 225.5], [152, 225.5], [151.5, 224], [150.5, 224], [150.5, 223], [151, 223.5], [152.5, 223], [152.5, 222.5], [154, 223], [153.5, 222], [152.5, 222], [153, 221], [151.5, 220], [152, 219], [151, 219], [151, 218.5], [152.5, 218], [151.5, 217], [152, 216.5], [151.5, 215.5], [153, 215.5], [153, 215], [152, 215], [152, 214.5], [153, 214.5], [154, 213.5], [154, 213], [152, 213.5], [152.5, 213], [152, 211.5], [153.5, 211.5], [154.5, 210.5], [154, 209.5], [155, 209.5], [154, 208.5], [155, 208.5], [156, 207.5], [156, 207], [155, 207], [155.5, 206.5], [155.5, 204], [155, 204], [155.5, 202], [155, 201.5], [156, 201.5], [156.5, 200.5], [156, 200.5], [156, 199.5], [155, 199.5], [155, 198.5], [156, 199], [156.5, 197.5], [155.5, 197.5], [156, 196.5], [155, 196.5], [155.5, 195.5], [154.5, 195.5], [154.5, 194], [154, 194], [154.5, 193.5], [154, 192.5], [155, 192], [155, 190.5], [154.5, 191], [153.5, 190.5], [154.5, 189.5], [154, 187], [155, 188], [156, 187.5], [156, 187], [155, 187], [155, 186], [156, 186], [156, 185.5], [155.5, 185], [154, 185.5], [154, 184.5], [155.5, 184.5], [155.5, 183], [154.5, 183], [154.5, 182.5], [155.5, 182], [156, 178.5], [157, 178.5], [155, 177], [155, 176], [155.5, 176.5], [156, 176.5], [156, 175.5], [156.5, 175.5], [156.5, 176.5], [158, 176], [157.5, 175], [156.5, 175], [156.5, 173.5], [157, 173.5], [157.5, 172]], exact: true, whole: true }   # 拉亚林
+    div_ygx4s3: { path: [[92, 105], [91, 105.5], [90.5, 107], [89, 107.5], [89, 108.5], [87, 110.5], [85.5, 110.5], [85.5, 111], [84, 111.5], [83.5, 114], [82.5, 114], [81.5, 115], [81.5, 116.5], [79.5, 118], [79.5, 119], [78.5, 120], [76.5, 119.5], [75.5, 120.5], [76, 122], [75, 123], [75.5, 123.5], [77, 123.5], [78, 122.5], [79.5, 122.5], [79.5, 122], [83.5, 121.5], [83.5, 122], [90, 123], [90, 123.5], [91.5, 123.5], [91.5, 124], [93, 124], [93, 124.5], [100, 124.5], [100, 125], [106, 125.5], [106, 126], [110.5, 125.5], [111, 122], [111.5, 122], [112, 113.5], [113, 113], [113, 112], [114, 112], [118, 108], [118, 107], [121.5, 103.5], [121.5, 101], [122, 101], [122, 99.5], [122.5, 99.5], [123, 98], [121.5, 97], [121.5, 96], [121, 96], [121, 97], [119, 97], [119, 97.5], [117.5, 97], [117.5, 98], [117, 98], [115.5, 96.5], [114, 97], [114, 95.5], [110.5, 96], [110.5, 95], [108.5, 94.5], [106.5, 92.5], [105.5, 94], [104, 94], [103, 95.5], [102, 95.5], [99, 99], [98, 99], [97, 100], [96.5, 101.5], [95.5, 101.5]], exact: true, whole: true }   # 洛纳萨塔姆
+    div_b1wmfw: { path: [[109.5, 218.5], [109.5, 219], [107, 219], [107, 219.5], [105, 219.5], [105, 220], [103, 220], [103, 220.5], [96.5, 220.5], [96, 221], [96, 235], [95.5, 235], [95.5, 237], [96, 237], [96, 241.5], [96.5, 241.5], [97, 244.5], [99, 244.5], [99, 245], [102.5, 245.5], [102.5, 246], [104, 246], [104, 246.5], [108.5, 247], [108.5, 247.5], [109.5, 247.5], [111.5, 249], [115, 249.5], [116, 250.5], [120, 251.5], [120, 252], [122, 252.5], [122.5, 253.5], [133, 253.5], [133, 253], [135, 253], [135, 252], [135.5, 252], [135.5, 253], [137, 252.5], [137, 250.5], [137.5, 250.5], [137.5, 251.5], [138.5, 251.5], [138, 250], [140, 250], [139.5, 248.5], [140, 248.5], [140, 247], [141, 247], [140.5, 246.5], [141, 246], [140.5, 244], [142.5, 243.5], [142.5, 241.5], [143.5, 241.5], [143, 240], [144, 239.5], [144.5, 238], [145, 238], [145, 239], [146, 238.5], [146, 237], [146.5, 237], [146, 236], [148, 234.5], [148, 233], [149, 232], [147.5, 232], [147.5, 231], [146.5, 231], [146.5, 230.5], [144.5, 230], [144, 229], [138, 226.5], [136.5, 224.5], [135.5, 224.5], [133.5, 223], [132, 223], [131, 222], [129.5, 222], [129.5, 221.5], [128, 221.5], [128, 221], [126.5, 221], [126.5, 220.5], [119, 220.5], [119, 220], [117, 220], [116, 219]], exact: true, whole: true }   # 耶尔韦林
+    div_237b6t: { path: [[52.5, 232.5], [52.5, 233], [40, 233.5], [39, 234.5], [37.5, 234.5], [37.5, 236], [38.5, 236.5], [38, 237.5], [39, 238.5], [38.5, 239.5], [38, 239.5], [38, 238], [36.5, 237.5], [36.5, 237], [34.5, 237], [34.5, 237.5], [33, 238], [31.5, 236.5], [30, 238], [30, 239], [30.5, 239.5], [32, 239], [34.5, 241.5], [35, 241], [35.5, 241.5], [36, 241], [38.5, 241.5], [38.5, 244], [39, 244.5], [37.5, 245], [37.5, 245.5], [35.5, 245], [35.5, 244.5], [33, 244.5], [32, 245.5], [32.5, 247], [32, 247.5], [31, 247], [30.5, 248.5], [31, 249], [35.5, 249], [36, 250], [38.5, 250.5], [40, 252], [38.5, 252], [38.5, 251.5], [37, 252], [35, 250.5], [32.5, 250.5], [32.5, 250], [28, 250], [27.5, 251], [30, 253], [38.5, 253], [38.5, 253.5], [41, 253.5], [41, 253], [42, 253], [43, 252], [44.5, 252], [44.5, 251.5], [46, 251.5], [46, 251], [48, 251], [48, 251.5], [57.5, 251], [57.5, 251.5], [59, 251.5], [59, 252], [60.5, 252], [60.5, 252.5], [62, 252.5], [62, 253], [66.5, 253], [66.5, 253.5], [67.5, 253.5], [59.5, 245.5], [59.5, 244.5], [59, 244.5], [59, 243.5], [57.5, 241.5], [57.5, 240], [56.5, 239], [56.5, 237.5], [55.5, 236.5], [55.5, 232.5]], exact: true, whole: true }   # 西尼拉海
+    div_yhgh88: { path: [[130, 157], [130, 158], [129, 159], [129, 160.5], [128.5, 160.5], [128.5, 162], [128, 162], [128, 164.5], [127, 165.5], [127, 167], [125.5, 168.5], [123.5, 174], [121, 176.5], [121, 178], [118.5, 180], [118.5, 181.5], [119.5, 182], [119.5, 183], [123, 186.5], [127, 188], [129.5, 190.5], [133.5, 191], [133.5, 191.5], [136, 192], [137, 191], [137, 190], [138.5, 189], [138.5, 188], [140, 187], [140, 186], [141.5, 185], [143, 181.5], [146, 179.5], [146, 178.5], [147.5, 177.5], [147.5, 176.5], [150, 175.5], [151.5, 173.5], [157.5, 171], [158, 169.5], [157, 169.5], [157, 169], [158, 169], [158, 168], [157, 168], [157, 167.5], [158, 167], [158, 166], [156.5, 165.5], [156.5, 165], [155, 165], [155, 164.5], [154, 164.5], [154, 164], [153, 164], [153, 163.5], [151, 163], [150.5, 162], [149.5, 162], [148.5, 161], [147, 161], [147, 160.5], [143.5, 160.5], [143.5, 160], [139.5, 159.5], [139.5, 159], [134, 159], [134, 158.5], [131.5, 158], [131.5, 157.5]], exact: true, whole: true }   # 科尔米科斯克
+    div_kwqvrb: { path: [[53, 168], [52.5, 169], [50, 169], [49, 171.5], [50.5, 172], [50, 173.5], [54.5, 177], [53.5, 177.5], [51, 175], [48.5, 174.5], [48, 176.5], [47.5, 176.5], [48, 179.5], [47, 179.5], [46.5, 180], [47, 181], [45.5, 181.5], [44, 183], [44, 184.5], [44.5, 184.5], [45, 186], [46.5, 186], [47.5, 187], [47.5, 188], [48.5, 188.5], [48.5, 189.5], [49.5, 190.5], [51, 190.5], [51, 191], [53.5, 191.5], [53.5, 192], [52.5, 192.5], [51.5, 191.5], [48, 191], [47.5, 189.5], [46, 188], [42.5, 188.5], [41, 192], [40.5, 191.5], [38.5, 192], [39, 194.5], [38, 195], [38, 196.5], [37.5, 196.5], [37.5, 198], [38.5, 199], [37, 200], [37.5, 201.5], [36.5, 201.5], [35.5, 203], [37, 204.5], [37, 205.5], [38.5, 206.5], [38, 207.5], [39.5, 208], [39.5, 208.5], [47, 208.5], [47, 208], [48, 208], [48.5, 206.5], [50, 205.5], [51, 202], [52.5, 201], [52.5, 200], [54, 199.5], [55, 196.5], [61, 190.5], [61.5, 188.5], [62.5, 188], [63, 186], [64, 185.5], [64, 184.5], [65, 183.5], [65, 182.5], [63, 182], [62, 179.5], [58, 176], [58, 175], [56.5, 173.5], [56.5, 172], [56, 172], [55.5, 170], [54.5, 169.5], [54.5, 168]], exact: true, whole: true }   # 瓦纳萨塔姆
+    div_6x14ar: { path: [[84.5, 131.5], [83, 131.5], [83, 130.5], [80.5, 128], [76.5, 127], [73, 123.5], [72, 123.5], [69, 127.5], [66.5, 128.5], [66, 130], [65, 130.5], [65.5, 132], [65, 132.5], [65.5, 132.5], [66, 135], [63, 138], [64.5, 138.5], [65, 139.5], [66.5, 139.5], [67.5, 141], [68, 140.5], [72, 140.5], [74, 142], [75, 142], [75, 142.5], [78.5, 143], [78.5, 143.5], [85, 143.5], [85, 143], [86.5, 143], [88.5, 141.5], [89.5, 141.5], [89.5, 141], [90.5, 141], [90.5, 140.5], [91.5, 140.5], [91.5, 140], [92.5, 140], [92.5, 139.5], [96, 139.5], [96, 140], [98, 140], [98, 140.5], [104.5, 140.5], [107.5, 137.5], [108.5, 137.5], [108.5, 136.5], [110, 135.5], [111, 130.5], [111.5, 130.5], [111.5, 128.5], [111, 128.5], [110.5, 125.5], [106, 126], [106, 125.5], [103.5, 125.5], [103.5, 125], [100, 125], [100, 124.5], [93, 124.5], [93, 124], [91.5, 124], [91.5, 123.5], [90, 123.5], [90, 123], [83.5, 122], [83.5, 121.5], [79.5, 122], [79.5, 122.5], [77, 123], [77, 123.5], [75.5, 123.5], [76.5, 125], [81, 126.5], [82.5, 128], [82.5, 129.5]], exact: true, whole: true }   # 洛希科斯克
+    div_v2eag2: { path: [[160.5, 111.5], [159.5, 113], [158.5, 113], [157, 117], [156, 117.5], [155, 120], [153.5, 121], [153.5, 122.5], [153, 122.5], [152, 125.5], [149, 128.5], [148, 128.5], [146.5, 130.5], [145.5, 130.5], [143.5, 132], [142, 132], [140, 133.5], [138.5, 133.5], [137.5, 134.5], [135.5, 134.5], [134.5, 135.5], [131, 135.5], [129, 137], [124, 137.5], [124, 141], [124.5, 141], [124.5, 143], [125, 143], [125, 144.5], [125.5, 144.5], [126, 148.5], [126.5, 148.5], [127, 150.5], [128, 151], [129, 155.5], [130.5, 157.5], [133, 158], [134, 159], [139.5, 159], [139.5, 159.5], [142, 159.5], [142, 160], [143.5, 160], [143.5, 160.5], [147, 160.5], [147, 161], [148.5, 161], [148.5, 161.5], [150.5, 162], [151, 163], [152, 163], [152, 163.5], [153, 163.5], [155, 165], [156.5, 165], [156.5, 165.5], [158, 165], [157, 163.5], [158, 163.5], [158, 161.5], [159.5, 161], [159.5, 160], [157.5, 160], [157.5, 159], [158, 159.5], [159, 159.5], [159, 159], [158, 158.5], [158.5, 157.5], [157.5, 157], [157.5, 155.5], [157, 155.5], [157.5, 155], [157, 154], [158, 153.5], [157, 152.5], [158.5, 152], [158.5, 151], [157.5, 151], [157.5, 150], [159, 150], [159, 149.5], [157, 149.5], [157, 148.5], [158.5, 148.5], [158.5, 147.5], [157.5, 147], [157.5, 146.5], [159, 146], [159, 145.5], [158, 145.5], [158.5, 144], [159, 144], [158.5, 142.5], [159.5, 142.5], [159.5, 141.5], [160.5, 141.5], [160.5, 141], [159.5, 141], [159.5, 140.5], [161, 140], [160, 139], [162, 138.5], [161, 136], [162, 135], [161.5, 134], [163, 133.5], [163, 132.5], [163.5, 132.5], [163.5, 131.5], [163, 131.5], [163.5, 130], [163, 129.5], [164.5, 128], [164.5, 127], [163.5, 126.5], [163.5, 125], [163, 125], [163.5, 123.5], [162, 123.5], [162.5, 123], [162, 120], [163, 120], [162, 118.5], [163.5, 118.5], [163.5, 117.5], [163, 117.5], [163, 116.5], [161.5, 117], [162, 114.5], [161, 114.5], [161, 114], [162, 114], [161.5, 113], [162.5, 113], [162.5, 112.5], [161.5, 111.5]], exact: true, whole: true }   # 塔米西尔德
+    div_47qvap: { path: [[73.5, 254], [73.5, 254.5], [70.5, 254.5], [70.5, 255], [69, 255], [68, 256], [66.5, 256], [66.5, 256.5], [63.5, 257], [62.5, 258], [61, 258], [61, 258.5], [56, 260.5], [53.5, 263], [52.5, 266], [51, 267], [51, 268], [50, 269], [50, 271.5], [49.5, 272], [50, 272], [50, 273], [54.5, 272.5], [54.5, 274], [51.5, 274.5], [50.5, 275.5], [46, 275], [45, 276], [43.5, 273.5], [41, 273], [41, 272.5], [38.5, 272.5], [38.5, 273], [36, 273.5], [36, 274], [34.5, 273.5], [33.5, 275], [31, 274], [30.5, 274.5], [31, 276], [30, 275.5], [29, 276.5], [29.5, 277], [29, 279], [30, 279.5], [30.5, 281], [36.5, 282.5], [37, 283.5], [40, 284.5], [40.5, 285.5], [41.5, 285.5], [41.5, 284.5], [42, 284.5], [42, 285], [43.5, 285], [43.5, 285.5], [52.5, 286], [52.5, 286.5], [55.5, 286.5], [55.5, 287], [60, 287], [60, 287.5], [61.5, 287.5], [61.5, 288], [63, 288], [63, 288.5], [64.5, 288.5], [64.5, 289], [66, 289], [66, 289.5], [72, 289.5], [72, 289], [74, 289], [74, 288.5], [76.5, 288], [76.5, 287.5], [79, 287.5], [80, 286.5], [82.5, 286.5], [84, 284.5], [85.5, 284.5], [85.5, 283.5], [87, 282], [88, 282.5], [88, 281], [85, 278.5], [85, 277.5], [84.5, 277.5], [84.5, 276.5], [83, 274.5], [83, 269], [82.5, 269], [82, 267], [81, 266.5], [81, 265.5], [79.5, 263.5], [79.5, 259.5], [80, 259.5], [80.5, 256.5], [79, 255], [78, 255], [77.5, 254]], exact: true, whole: true }   # 卡拉冯
+    div_w4a7h2: { path: [[67.5, 141], [65.5, 140.5], [65.5, 140], [64, 140], [64, 139.5], [62.5, 139.5], [62, 140.5], [61, 140], [60.5, 140.5], [60.5, 139], [59.5, 138], [58, 138.5], [58, 139.5], [59, 140], [59, 141.5], [60.5, 142], [60.5, 143], [61.5, 143.5], [61, 145.5], [62, 146], [62.5, 148], [63.5, 149], [64.5, 148.5], [65, 150], [65.5, 150], [64.5, 151], [65, 156], [64.5, 156], [64.5, 158], [69, 157.5], [70, 156.5], [77.5, 156], [77.5, 155.5], [79.5, 155.5], [79.5, 155], [82.5, 154.5], [82.5, 154], [84, 154], [86, 152.5], [87, 152.5], [87, 152], [88, 152], [88.5, 151], [89.5, 151], [100, 140.5], [96, 140], [96, 139.5], [92.5, 139.5], [90.5, 141], [89.5, 141], [89.5, 141.5], [88.5, 141.5], [88.5, 142], [87.5, 142], [87.5, 142.5], [86.5, 142.5], [86.5, 143], [85, 143], [85, 143.5], [78.5, 143.5], [78.5, 143], [75, 142.5], [73, 141], [72, 141], [72, 140.5], [67.5, 140.5]], exact: true, whole: true }   # 基维兰德
+    div_v4jcf3: { path: [[123, 97.5], [123, 98.5], [122, 99.5], [122, 101], [121.5, 101], [121.5, 103.5], [118, 107], [118, 108], [114, 112], [113, 112], [113, 113], [112, 113.5], [111.5, 122], [111, 122], [110.5, 126.5], [111, 126.5], [111, 128.5], [111.5, 128.5], [112, 130], [113, 130], [114.5, 132], [115.5, 132], [118, 134.5], [119, 134.5], [119.5, 135.5], [120.5, 135.5], [121, 136.5], [122.5, 136.5], [123.5, 137.5], [129, 137], [131, 135.5], [134.5, 135.5], [135.5, 134.5], [137.5, 134.5], [138.5, 133.5], [140, 133.5], [142, 132], [143.5, 132], [143.5, 131.5], [146.5, 130.5], [148, 128.5], [149, 128.5], [152, 125.5], [152, 124.5], [153.5, 122.5], [153.5, 121], [155, 120], [155, 119], [157, 117], [158.5, 113], [159.5, 113], [161.5, 111], [163, 111.5], [163, 110.5], [162, 110], [162.5, 109], [161, 108.5], [161, 107.5], [159, 107.5], [158.5, 106], [157.5, 106.5], [157.5, 105.5], [157, 106], [155.5, 106], [155, 105], [154, 105.5], [153.5, 104], [152.5, 104], [150, 101.5], [149, 102], [149, 101], [148, 101.5], [148, 100.5], [147, 100.5], [146.5, 101.5], [145, 100.5], [145, 101.5], [144, 102], [143.5, 100], [142.5, 100.5], [143, 101.5], [141.5, 101], [142, 100], [141, 100], [140.5, 101], [140, 100.5], [138.5, 101], [138.5, 100], [138, 100.5], [137, 100], [137, 101], [136.5, 101], [136, 99.5], [134.5, 100], [134.5, 99], [133.5, 100], [133, 99.5], [132, 100], [130.5, 98.5], [130, 99], [128.5, 99], [128.5, 98.5], [126.5, 99], [125.5, 98], [124, 98.5]], exact: true, whole: true }   # 库尔塔佩尔德
+    div_grckrb: { path: [[32.5, 283], [32, 283.5], [32.5, 284.5], [35, 285], [34.5, 287], [34, 287], [34, 290], [36, 291], [36, 292], [37, 292.5], [36.5, 293.5], [38, 294], [38.5, 295.5], [39.5, 295.5], [41.5, 297.5], [42.5, 297.5], [42.5, 298.5], [43.5, 299.5], [49, 300.5], [49, 301.5], [44.5, 301.5], [44, 302], [44.5, 304.5], [45, 304.5], [44.5, 305], [45, 306.5], [43.5, 307.5], [43.5, 308.5], [45.5, 310.5], [49.5, 312], [50, 313], [51, 312.5], [51, 313.5], [52, 313.5], [51.5, 312.5], [52, 312], [53, 312.5], [53.5, 311.5], [54.5, 312.5], [55, 311], [56, 311], [56, 312], [57, 312], [57.5, 310.5], [59.5, 311], [59, 310], [60, 310], [59.5, 309.5], [59.5, 309], [60.5, 309], [60, 308], [61, 308], [61, 307], [62.5, 307.5], [62.5, 306.5], [63.5, 306.5], [63, 305], [64, 305], [64.5, 303.5], [65, 303.5], [65, 305.5], [66, 305.5], [65.5, 305], [66, 303], [67, 304], [67, 303], [68.5, 302.5], [68.5, 302], [67.5, 302], [68.5, 301], [68.5, 300], [70.5, 300.5], [70.5, 297.5], [71, 297.5], [71, 296.5], [72.5, 297], [73.5, 296], [73.5, 295.5], [72.5, 295.5], [72.5, 295], [74, 294.5], [73.5, 293.5], [74.5, 293.5], [74.5, 294], [76, 293.5], [77, 291], [78, 292], [78.5, 291.5], [78, 290.5], [79, 290.5], [79, 290], [80, 290.5], [80, 289.5], [81, 289.5], [81, 289], [82, 289.5], [81.5, 288], [83.5, 287], [82.5, 286], [82.5, 286.5], [80, 286.5], [79, 287.5], [76.5, 287.5], [76.5, 288], [75, 288], [75, 288.5], [72, 289], [72, 289.5], [66, 289.5], [66, 289], [64.5, 289], [64.5, 288.5], [63, 288.5], [63, 288], [61.5, 288], [61.5, 287.5], [60, 287.5], [60, 287], [55.5, 287], [55.5, 286.5], [52.5, 286.5], [52.5, 286], [43.5, 285.5], [43.5, 285], [42, 285], [42, 284.5], [41, 285.5], [40, 285.5], [40, 285], [37.5, 284.5], [36.5, 283.5]], exact: true, whole: true }   # 许尔耶兰德
+    div_mxv1jg: { path: [[120, 184], [119.5, 189], [119, 189], [118.5, 192], [117.5, 193], [117.5, 194.5], [116.5, 195.5], [116.5, 197.5], [115.5, 198.5], [115.5, 201], [115, 201], [115.5, 219], [117, 219.5], [117, 220], [119, 220], [119, 220.5], [126.5, 220.5], [126.5, 221], [131, 222], [132, 223], [133.5, 223], [133.5, 223.5], [136.5, 224.5], [138, 226.5], [139, 226.5], [139, 227], [144, 229], [144.5, 230], [148.5, 231.5], [149, 230.5], [148, 230.5], [147.5, 226.5], [146, 224.5], [145.5, 222], [144.5, 221.5], [143.5, 219], [141.5, 217.5], [141.5, 216.5], [140.5, 216], [140.5, 215], [139.5, 214.5], [139, 212.5], [137.5, 211], [137.5, 209], [137, 209], [137, 207], [136.5, 207], [136.5, 204], [136, 204], [136.5, 192.5], [135.5, 191.5], [129.5, 190.5], [127, 188], [123, 186.5], [121, 184]], exact: true, whole: true }   # 苏尔梅茨
+    div_mjdefb: { path: [[95.5, 243.5], [95.5, 244], [94, 244], [93, 245], [89, 246], [87, 248.5], [86, 248.5], [84.5, 253], [82, 255.5], [80.5, 256], [80.5, 258], [80, 258], [80, 259.5], [79.5, 259.5], [79.5, 263.5], [80, 263.5], [81, 266.5], [82, 267], [82, 268], [83, 269], [83, 274.5], [83.5, 274.5], [85, 278.5], [88, 281.5], [88.5, 281.5], [88.5, 280.5], [89.5, 281.5], [89.5, 279.5], [91.5, 278], [93, 278], [94, 276], [95.5, 276.5], [95, 275.5], [96, 275.5], [96.5, 274], [98, 274], [98, 272.5], [99, 272.5], [99, 274.5], [99.5, 274.5], [100, 274], [99.5, 272], [101.5, 272.5], [101.5, 271], [102, 271.5], [102.5, 271], [105, 271.5], [105, 270], [107, 270.5], [107.5, 269], [109, 269], [109, 270.5], [109.5, 270.5], [110, 268.5], [112.5, 268.5], [112.5, 267.5], [113.5, 267.5], [113.5, 267], [114, 267], [114, 268], [114.5, 268], [114.5, 267], [116, 267.5], [116.5, 266], [117, 266], [116.5, 265], [118, 264.5], [118, 265.5], [118.5, 265.5], [119, 263.5], [120.5, 263.5], [121, 263], [120.5, 262], [122, 262.5], [122, 261.5], [123, 261.5], [123.5, 260.5], [124, 260.5], [124, 262], [125, 262], [125, 261], [125.5, 261], [125, 260], [125.5, 259.5], [126.5, 260], [127, 258.5], [127.5, 258.5], [127.5, 259.5], [128, 259.5], [128, 258.5], [129, 259.5], [129, 257.5], [129.5, 257], [131, 257.5], [131, 256], [131.5, 256], [131, 255], [132.5, 255], [132.5, 254.5], [133.5, 255], [133.5, 253.5], [134.5, 253.5], [134.5, 253], [133, 253], [133, 253.5], [122.5, 253.5], [122, 252.5], [121, 252.5], [120, 251.5], [118.5, 251.5], [118.5, 251], [116, 250.5], [115, 249.5], [111.5, 249], [111.5, 248.5], [110.5, 248.5], [108.5, 247], [104, 246.5], [104, 246], [102.5, 246], [102.5, 245.5], [97, 244.5], [97, 243.5]], exact: true, whole: true }   # 波希拉克斯
+    div_znvmxj: { path: [[101.5, 152], [99.5, 154], [98.5, 154], [96.5, 156], [96.5, 157], [94, 159], [94, 160], [93.5, 160], [93.5, 161], [93, 161], [93, 162], [91.5, 164], [90, 170.5], [87, 173.5], [84.5, 180], [83.5, 180.5], [83.5, 181.5], [81.5, 183.5], [85, 187], [85, 188], [89, 191.5], [89, 192.5], [90.5, 194.5], [98.5, 193.5], [98.5, 193], [100.5, 193], [101.5, 192], [104.5, 191.5], [104.5, 191], [110.5, 188.5], [111, 187.5], [112.5, 187.5], [112.5, 187], [115.5, 186], [119, 182.5], [118, 180], [113.5, 179.5], [112, 178], [111, 178], [110, 176.5], [109, 176.5], [109, 175.5], [105.5, 172], [104.5, 163], [104, 163], [104, 161.5], [103.5, 161.5], [103, 157.5], [102.5, 157.5], [102.5, 156], [102, 156], [102, 152]], exact: true, whole: true }   # 霍贝梅克
+    div_w46t7w: { path: [[111.5, 129.5], [110, 135.5], [108.5, 136.5], [108.5, 137.5], [107.5, 137.5], [106.5, 139], [105.5, 139], [104.5, 140.5], [103.5, 140.5], [104, 141], [104, 146.5], [103.5, 146.5], [103.5, 148.5], [102, 150.5], [102, 156], [102.5, 156], [103.5, 161.5], [104, 161.5], [104, 163], [104.5, 163], [105.5, 172], [109, 175.5], [109, 176.5], [110, 176.5], [112.5, 179], [118.5, 180.5], [121, 178], [121, 176.5], [123.5, 174], [123.5, 173], [125, 171], [125, 169.5], [127, 167], [127, 165.5], [128, 164.5], [128, 162], [128.5, 162], [129, 159], [130, 158], [130, 156.5], [129, 155.5], [128, 151], [127, 150.5], [127, 149.5], [126, 148.5], [125.5, 144.5], [125, 144.5], [124.5, 141], [124, 141], [124, 137.5], [122.5, 137], [122.5, 136.5], [121, 136.5], [120.5, 135.5], [119.5, 135.5], [119, 134.5], [118, 134.5], [117, 133], [116, 133], [113, 130]], exact: true, whole: true }   # 库尔盖拉
+    div_5yf581: { path: [[84.5, 220.5], [84.5, 221], [80, 221], [80, 221.5], [77.5, 221.5], [77.5, 222], [76, 222], [76, 222.5], [73.5, 222.5], [73.5, 223], [72, 223], [71, 224], [60.5, 224.5], [59.5, 225.5], [58.5, 228.5], [57.5, 229], [56.5, 232], [55.5, 232.5], [55.5, 236.5], [56.5, 237.5], [56.5, 239], [57.5, 240], [57.5, 241.5], [58, 241.5], [59.5, 245.5], [69.5, 255], [73.5, 254.5], [73.5, 254], [77.5, 254], [78, 255], [79, 255], [80.5, 256.5], [81, 255.5], [82, 255.5], [84.5, 253], [86, 248.5], [87, 248.5], [89, 246], [93, 245], [93, 244.5], [95.5, 244], [95.5, 243.5], [97, 243.5], [96.5, 241.5], [96, 241.5], [96, 237], [95.5, 237], [95.5, 235], [96, 235], [96, 221]], exact: true, whole: true }   # 耶拉克斯
+    div_zs28fe: { path: [[208, 182], [203.5, 186.5], [201.5, 187], [198.5, 190], [197.5, 190], [195, 192.5], [195, 193.5], [193.5, 194.5], [193.5, 195.5], [191, 196], [191, 196.5], [189.5, 197], [193.5, 207], [196, 209], [197.5, 212.5], [203, 218], [204, 218], [206, 219.5], [207.5, 219.5], [208, 218.5], [209, 218.5], [211, 216], [212, 216], [214.5, 213.5], [217, 213], [218, 212], [218, 211], [219, 210.5], [219, 209.5], [219.5, 209.5], [219.5, 208.5], [206, 208.5], [205.5, 208], [205.5, 206], [207.5, 205.5], [207.5, 205], [212.5, 205], [212.5, 204.5], [218, 204], [218, 202.5], [217.5, 202.5], [217.5, 201.5], [217, 201.5], [217, 200.5], [215.5, 198.5], [215.5, 197], [215, 197], [215, 195], [214.5, 195], [214.5, 193], [213.5, 192], [213.5, 190], [212.5, 189.5], [212, 187.5], [210, 185.5], [210.5, 183], [211.5, 182]], exact: true, whole: true }   # 奥斯特蒙德
+    div_rdd87j: { path: [[187, 197], [185.5, 199], [183, 200], [182, 201], [182, 202], [179, 204.5], [179, 209], [179.5, 209], [179.5, 210.5], [182, 213], [182.5, 215.5], [184.5, 217], [185, 219], [189.5, 223.5], [189.5, 225], [190, 225], [190, 226.5], [190.5, 226.5], [190.5, 231.5], [190, 231.5], [190, 233], [189.5, 233], [190, 238], [190.5, 238], [190.5, 240], [191, 240], [192.5, 244], [194, 244], [195.5, 239.5], [196.5, 239], [197.5, 236], [199, 234.5], [200, 230.5], [202, 228.5], [202, 227.5], [202.5, 227.5], [204, 223.5], [205, 223], [205, 222], [206.5, 221.5], [207, 219.5], [203, 218], [197.5, 212.5], [196, 209], [193.5, 207], [193.5, 206], [192, 204], [192, 202.5], [191, 201.5], [190, 197.5], [189.5, 197]], exact: true, whole: true }   # 利赫特费尔德
+    div_e3wj8a: { path: [[223.5, 172.5], [223.5, 173], [221.5, 173], [221.5, 173.5], [217, 174], [216.5, 175.5], [213.5, 178.5], [213.5, 179.5], [212.5, 180], [212.5, 181], [211.5, 181.5], [211.5, 182.5], [210.5, 183], [210.5, 184.5], [210, 184.5], [210, 185.5], [212, 187.5], [212.5, 189.5], [213.5, 190], [213.5, 192], [214.5, 193], [215, 197], [215.5, 197], [215.5, 198.5], [216, 198.5], [216, 199.5], [216.5, 199.5], [216.5, 200.5], [218, 202.5], [218, 204], [220, 203.5], [220, 203], [223, 203], [224.5, 201.5], [227, 202], [227.5, 201], [229, 201], [229, 201.5], [229.5, 201], [233, 201], [233, 200.5], [237, 199.5], [238, 198], [240, 197.5], [240, 195.5], [238, 193.5], [238, 192.5], [236.5, 191], [236.5, 190], [235.5, 189], [235.5, 187.5], [234, 185.5], [234.5, 184.5], [234, 184.5], [234, 183], [233.5, 183], [233.5, 181], [233, 181], [232.5, 178], [232, 178], [230, 173], [229.5, 172.5]], exact: true, whole: true }   # 科普曼斯堡
+    div_bcyqa2: { path: [[219.5, 208.5], [218.5, 211.5], [220, 212.5], [220, 213.5], [220.5, 213.5], [221.5, 216.5], [222.5, 217], [222.5, 218], [226, 221.5], [227, 224.5], [229.5, 226.5], [230.5, 229], [233, 231.5], [234, 235], [235, 235], [242, 227.5], [243.5, 227.5], [244, 226.5], [245.5, 226.5], [247.5, 224.5], [249.5, 224], [249, 221], [248.5, 221], [249, 219.5], [248.5, 219.5], [248.5, 218.5], [247.5, 217.5], [247.5, 216], [247, 216], [246, 213.5], [243.5, 213.5], [243.5, 213], [242, 213], [242, 212.5], [239, 213], [239, 212.5], [237.5, 212.5], [237, 211.5], [235, 211.5], [235, 211], [233.5, 211], [233.5, 210.5], [232, 210.5], [232, 210], [230.5, 210], [230.5, 209.5], [228.5, 209.5], [228.5, 209]], exact: true, whole: true }   # 布滕港
+    div_5rx1zd: { path: [[178.5, 204.5], [178.5, 205], [177, 205], [177, 205.5], [175, 206], [173, 208.5], [171, 209], [168.5, 211.5], [168.5, 220], [169, 220], [169, 222.5], [169.5, 222.5], [169.5, 226], [171, 228], [171, 229.5], [172.5, 230.5], [172.5, 231.5], [173.5, 232], [173.5, 233], [175.5, 235], [175.5, 236], [177, 236.5], [182.5, 242], [183.5, 242], [184, 243], [186.5, 244], [187.5, 245.5], [190, 245], [190, 244.5], [192, 244.5], [192.5, 243], [192, 243], [192, 242], [190.5, 240], [190, 234], [189.5, 234], [190, 231.5], [190.5, 231.5], [190.5, 226.5], [190, 226.5], [189.5, 223.5], [186.5, 221], [186.5, 220], [185, 219], [184.5, 217], [182.5, 215.5], [182, 213], [179.5, 210.5], [179, 204.5]], exact: true, whole: true }   # 斯万布鲁格
+    div_n4ys1g: { path: [[158, 162], [158, 163.5], [157, 163.5], [157, 164], [158, 164.5], [157.5, 165.5], [159.5, 166], [159.5, 166.5], [158, 166.5], [157, 167.5], [157, 168], [158, 168], [158, 169], [157, 169], [158, 170], [157, 171], [157.5, 172.5], [156.5, 173.5], [156.5, 175], [158, 175.5], [158.5, 178], [163, 182.5], [168, 194], [171.5, 197.5], [173, 197.5], [175, 199], [179.5, 199], [179.5, 199.5], [181.5, 199.5], [181.5, 200], [184, 200], [187, 197], [188.5, 197], [187, 190.5], [184, 187.5], [184, 186.5], [183, 185.5], [183, 184], [182.5, 184], [182.5, 182.5], [182, 182.5], [182, 181], [181.5, 181], [181.5, 178], [181, 178], [180, 170], [177, 170], [177, 169.5], [175.5, 169.5], [175.5, 169], [174, 169], [174, 168.5], [172.5, 168.5], [172.5, 168], [171, 168], [171, 167.5], [168.5, 167.5], [167.5, 166.5], [166, 166.5], [166, 166], [164.5, 166], [162.5, 164.5], [160, 164]], exact: true, whole: true }   # 伊森坎普
+    div_befvz6: { path: [[156, 175.5], [156, 176.5], [155, 176], [155, 177], [157, 178.5], [156, 178.5], [155.5, 182], [154.5, 182.5], [154.5, 183], [155.5, 183], [155.5, 184.5], [154, 184.5], [154, 185.5], [155, 185.5], [155, 185], [156, 185.5], [156, 186], [155, 186], [155, 187], [156, 187], [156, 187.5], [155, 188], [154, 187], [154.5, 189.5], [153.5, 190.5], [154, 191], [155, 190.5], [155, 192], [154, 192.5], [154.5, 193], [154, 194], [154.5, 194], [154.5, 195.5], [155.5, 195.5], [155, 196.5], [156, 196.5], [155.5, 197.5], [156.5, 197.5], [156, 199], [155, 198.5], [155, 199.5], [156, 199.5], [156.5, 201], [155, 201.5], [155.5, 202], [155.5, 203.5], [155, 203.5], [155.5, 204], [155.5, 206.5], [155, 207], [156, 207], [156, 207.5], [155, 208.5], [154, 208.5], [154, 209], [155, 209], [154, 210], [154.5, 210.5], [160, 210.5], [160, 210], [161, 210], [161, 210.5], [169.5, 210.5], [171, 209], [173, 208.5], [175, 206], [179.5, 204.5], [182, 202], [182, 201], [183, 200], [179.5, 199.5], [179.5, 199], [175, 199], [173, 197.5], [171.5, 197.5], [168, 194], [163, 182.5], [160, 180], [160, 179], [158.5, 178], [158, 176], [156.5, 176.5], [156.5, 175.5]], exact: true, whole: true }   # 马尔克斯特德
+    div_n7wdt8: { path: [[230.5, 101.5], [230.5, 104], [231, 104], [231.5, 106.5], [232, 106.5], [232.5, 109], [233, 109], [233, 116.5], [233.5, 116.5], [233.5, 118.5], [234, 118.5], [233.5, 122], [234, 122], [234, 125], [235, 126], [235.5, 130.5], [236, 130.5], [235.5, 133], [235, 133], [235, 137], [235.5, 137], [235.5, 138.5], [236, 138.5], [236, 140], [236.5, 140], [237, 142], [240.5, 145.5], [242, 149.5], [244.5, 152], [246, 156.5], [251.5, 156], [252.5, 155], [253, 155.5], [255.5, 155.5], [255.5, 156], [260.5, 156.5], [261, 156], [261, 153.5], [260, 153], [260.5, 149], [258, 147], [258, 145.5], [257.5, 145.5], [257, 136.5], [255.5, 134.5], [255.5, 133], [253, 131], [253.5, 130.5], [253.5, 129.5], [253, 129.5], [253.5, 129], [253.5, 126.5], [252, 125.5], [252, 124.5], [251, 123.5], [250, 123.5], [249.5, 122], [249, 122.5], [248, 122], [247.5, 117.5], [246.5, 117], [247, 115.5], [245.5, 115], [245.5, 113.5], [244.5, 113], [243.5, 110], [241.5, 108], [238, 107.5], [233.5, 102.5], [232, 102.5], [232, 102]], exact: true, whole: true }   # 叙德港
+    div_2hh9en: { path: [[160, 210], [160, 210.5], [158, 210.5], [157.5, 225], [158, 225], [158, 227.5], [158.5, 227.5], [158.5, 229], [159, 229], [159, 232.5], [159.5, 232.5], [159.5, 234], [160, 234], [160, 236], [162, 238], [163, 241], [164, 242], [166, 241.5], [166, 241], [171, 241], [171.5, 242.5], [172.5, 242.5], [173.5, 243.5], [175.5, 243.5], [175.5, 244], [177.5, 244], [177.5, 244.5], [187.5, 245.5], [186.5, 244], [185.5, 244], [185, 243], [182.5, 242], [180.5, 239.5], [179.5, 239.5], [177, 236.5], [176, 236.5], [175.5, 235], [174, 234], [173.5, 232], [172.5, 231.5], [172.5, 230.5], [171, 229.5], [171, 228], [169.5, 226], [169.5, 222.5], [169, 222.5], [169, 220], [168.5, 220], [168.5, 211.5], [169, 211.5], [169, 210.5], [161, 210.5], [161, 210]], exact: true, whole: true }   # 弗卢特丹
+    div_mjrv3v: { path: [[189, 163.5], [186, 167], [180, 169.5], [180, 172], [180.5, 172], [181.5, 181], [182, 181], [183, 185.5], [183.5, 185.5], [184, 187.5], [187, 190.5], [188.5, 197], [190, 197], [191, 196], [193.5, 195.5], [193.5, 194.5], [195, 193.5], [195, 192.5], [197.5, 190], [198.5, 190], [201.5, 187], [203.5, 186.5], [208, 182], [211.5, 182], [212.5, 181], [212.5, 180], [213.5, 179.5], [213.5, 178.5], [215, 177.5], [215, 176.5], [216.5, 175.5], [217, 174], [214.5, 173.5], [214.5, 173], [212.5, 173], [212.5, 172.5], [211, 172.5], [211, 172], [204.5, 171], [204.5, 170.5], [202, 170.5], [202, 170], [197.5, 169], [197, 168], [195.5, 168], [195, 167], [192.5, 166.5], [192, 165.5], [191, 165.5]], exact: true, whole: true }   # 格鲁讷沃尔德
+    div_r4chm0: { path: [[233.5, 125], [233.5, 126], [229.5, 129.5], [229.5, 131], [229, 131], [228.5, 133], [222, 139], [222, 140], [220.5, 141.5], [219, 142], [219, 143], [218, 143.5], [218, 144.5], [216.5, 146], [217, 147.5], [216.5, 147.5], [216, 157.5], [216.5, 157.5], [217, 162.5], [218.5, 164.5], [219, 173.5], [221.5, 173.5], [221.5, 173], [223.5, 173], [223.5, 172.5], [231, 172.5], [233, 171], [239, 170], [239, 169], [240.5, 168], [240.5, 167], [241.5, 166], [242, 162], [242.5, 162], [243.5, 159], [246, 157], [246, 155.5], [245.5, 155.5], [245.5, 154], [245, 154], [244.5, 152], [242, 149.5], [240.5, 145.5], [238, 143.5], [238, 142.5], [237, 142], [237, 141], [236, 140], [236, 138.5], [235.5, 138.5], [235.5, 137], [235, 137], [235, 133], [235.5, 133], [236, 130.5], [235.5, 130.5], [235, 126], [234.5, 126], [234.5, 125]], exact: true, whole: true }   # 梅伦迪克
+    div_8vcx74: { path: [[161.5, 137], [162, 138.5], [160.5, 138.5], [160, 139.5], [161, 139.5], [161, 140], [159.5, 140.5], [160.5, 141.5], [159.5, 141.5], [159.5, 142.5], [158.5, 142.5], [159, 144], [158.5, 144], [158, 145.5], [159, 145.5], [159, 146], [157.5, 146.5], [158.5, 147.5], [158.5, 148.5], [157, 148.5], [157, 149.5], [159, 149.5], [159, 150], [157.5, 150], [157.5, 151], [158.5, 151], [158.5, 152], [157, 152.5], [157, 153], [158, 153], [157, 154], [157.5, 154.5], [157, 155.5], [157.5, 155.5], [157.5, 157], [158.5, 157.5], [158, 158.5], [159, 159], [159, 159.5], [157.5, 159], [157.5, 160], [159.5, 160], [159.5, 161], [158.5, 161], [158, 162], [160, 164], [162.5, 164.5], [164.5, 166], [167.5, 166.5], [168.5, 167.5], [171, 167.5], [171, 168], [172.5, 168], [172.5, 168.5], [174, 168.5], [174, 169], [175.5, 169], [175.5, 169.5], [177, 169.5], [177, 170], [180, 170], [181.5, 168.5], [183, 168.5], [183, 168], [186, 167], [189.5, 163.5], [189, 163], [189.5, 155], [190, 155], [190.5, 150], [191, 150], [191, 148.5], [191.5, 148.5], [191.5, 147], [192, 147], [192.5, 145], [191.5, 145], [191.5, 144.5], [184, 144.5], [184, 144], [179.5, 143.5], [178.5, 142.5], [175, 142.5], [175, 142], [173.5, 142], [171.5, 140.5], [167.5, 139.5], [167.5, 139], [166.5, 139], [164.5, 137.5], [162, 137.5]], exact: true, whole: true }   # 布拉克梅尔
+    div_6v7n7q: { path: [[218, 211], [218, 212], [217, 213], [214.5, 213.5], [214, 214.5], [213, 214.5], [212, 216], [211, 216], [209, 218.5], [208, 218.5], [207, 219.5], [206.5, 221.5], [205, 222], [205, 223], [204, 223.5], [202, 228.5], [200, 230.5], [199, 234.5], [197.5, 236], [196.5, 239], [195.5, 239.5], [194, 244], [196, 243.5], [196, 244], [197.5, 244], [197.5, 244.5], [200, 245], [200, 245.5], [205, 245.5], [205.5, 244.5], [206.5, 244.5], [206.5, 244], [207.5, 244], [209.5, 242.5], [215, 243], [216, 242], [218.5, 242], [218.5, 242.5], [220, 242.5], [220, 243], [229, 243], [229, 242.5], [232.5, 242.5], [233, 242], [233.5, 236], [234, 236], [233.5, 232.5], [232, 231], [232, 230], [230.5, 229], [229.5, 226.5], [227, 224.5], [226, 221.5], [222.5, 218], [222.5, 217], [221.5, 216.5], [220, 212.5]], exact: true, whole: true }   # 埃尔曾霍尔斯特
+    div_1q9x3d: { path: [[252.5, 155], [251.5, 156], [246, 156.5], [243.5, 159], [243.5, 160], [242, 162], [241.5, 166], [241, 166], [240.5, 168], [239, 169], [239, 170], [240.5, 170.5], [241, 171.5], [242, 171.5], [242.5, 172.5], [243.5, 172.5], [244, 173.5], [246, 174], [248.5, 177], [253, 178.5], [253.5, 180], [254.5, 180], [256.5, 182.5], [257.5, 182.5], [258.5, 183.5], [259, 182], [260, 181.5], [260, 180], [260.5, 180], [260, 177.5], [264.5, 171.5], [264.5, 170], [263, 168.5], [263.5, 167.5], [262.5, 167], [263.5, 164], [261.5, 162], [261.5, 158.5], [260.5, 158], [260.5, 156.5], [255.5, 156], [255.5, 155.5], [253, 155.5]], exact: true, whole: true }   # 维特丁
+    div_pv63ev: { path: [[249.5, 223], [249.5, 224], [247.5, 224.5], [245.5, 226.5], [244, 226.5], [243.5, 227.5], [242, 227.5], [235, 235], [234, 235], [234, 236], [233.5, 236], [233.5, 240.5], [233, 240.5], [232.5, 243], [233.5, 243], [235.5, 245], [240.5, 245.5], [240.5, 246], [248, 245.5], [248, 245], [254.5, 245], [254.5, 245.5], [257.5, 246], [257.5, 243.5], [257, 243.5], [257, 241], [257.5, 240.5], [256.5, 240], [256.5, 238], [255.5, 237.5], [256, 235.5], [255, 235], [255, 232.5], [254.5, 232.5], [254.5, 230.5], [255, 230.5], [254.5, 229], [255, 228.5], [254, 228], [254, 227], [252.5, 225.5], [252, 223.5]], exact: true, whole: true }   # 诺德科格
+    div_qm7byj: { path: [[230, 102], [229, 103], [225.5, 103], [225.5, 103.5], [224, 103.5], [224, 104], [222.5, 104], [222.5, 104.5], [219, 104], [219, 103.5], [217.5, 103.5], [217.5, 103], [217, 103.5], [212, 103.5], [212, 103], [203.5, 103], [203.5, 102.5], [199, 103], [199, 102.5], [196, 102.5], [196.5, 105], [197, 105], [197, 107], [197.5, 107], [197.5, 109], [194, 112], [194, 113], [193, 114], [193, 115.5], [192.5, 115.5], [192.5, 118.5], [193, 118.5], [193, 120], [193.5, 120], [193.5, 122], [194, 122], [194, 123.5], [194.5, 123.5], [194.5, 126.5], [195, 126.5], [194.5, 127], [194.5, 130], [195, 130], [195.5, 134.5], [196, 134.5], [195.5, 135], [195.5, 142.5], [195, 143], [200.5, 142.5], [200.5, 143], [203.5, 143], [203.5, 143.5], [205.5, 143.5], [205.5, 144], [207.5, 144], [207.5, 144.5], [212, 144.5], [212, 145], [214, 145], [215, 146], [217, 146], [217, 145], [218, 144.5], [219, 142], [220.5, 141.5], [222, 140], [222, 139], [228.5, 133], [228.5, 132], [229.5, 131], [229.5, 129.5], [234, 125], [234, 122], [233.5, 122], [234, 118.5], [233.5, 118.5], [233.5, 116.5], [233, 116.5], [233, 109], [232.5, 109], [232.5, 107.5], [231.5, 106.5], [231.5, 105], [231, 105], [230.5, 102]], exact: true, whole: true }   # 斯滕堡
+    div_b20ab6: { path: [[199, 142.5], [199, 143], [195, 143], [193.5, 145], [192.5, 145], [192.5, 146], [191.5, 147], [191.5, 148.5], [191, 148.5], [191, 150], [190.5, 150], [190.5, 152.5], [190, 152.5], [190, 155], [189.5, 155], [189.5, 160.5], [189, 160.5], [189.5, 164], [191, 165.5], [192, 165.5], [192.5, 166.5], [195, 167], [195.5, 168], [197, 168], [197.5, 169], [199, 169], [199, 169.5], [200.5, 169.5], [200.5, 170], [202, 170], [202, 170.5], [207, 171], [207, 171.5], [211, 172], [211, 172.5], [214.5, 173], [214.5, 173.5], [216, 173.5], [216, 174], [219, 173.5], [218.5, 164.5], [217, 162.5], [217, 160], [216.5, 160], [216.5, 157.5], [216, 157.5], [216.5, 147.5], [217, 147.5], [217, 146.5], [215, 146], [214, 145], [212, 145], [212, 144.5], [207.5, 144.5], [207.5, 144], [205.5, 144], [205.5, 143.5], [203.5, 143.5], [203.5, 143]], exact: true, whole: true }   # 林德布鲁克
+    div_p16rp9: { path: [[237.5, 170], [237.5, 170.5], [233, 171], [233, 171.5], [232, 171.5], [231, 172.5], [229.5, 172.5], [229.5, 173], [230, 173], [230, 174], [230.5, 174], [230.5, 175], [231, 175], [231, 176], [232.5, 178], [233.5, 183], [234, 183], [234, 184.5], [234.5, 184.5], [234, 185.5], [235.5, 187.5], [235.5, 189], [236, 189], [236.5, 191], [237.5, 191.5], [238, 193.5], [239.5, 194.5], [240, 197.5], [241, 197.5], [241.5, 196.5], [243.5, 196.5], [245.5, 194.5], [247, 194.5], [250, 191.5], [250, 190], [252, 189.5], [253, 188], [256, 188], [258, 186], [258.5, 183], [256.5, 182.5], [254.5, 180], [253, 179.5], [253, 178.5], [248.5, 177], [246, 174], [244, 173.5], [243.5, 172.5], [242.5, 172.5], [240.5, 170.5]], exact: true, whole: true }   # 罗德克利弗
+    div_0dcy4f: { path: [[193.5, 102], [193.5, 102.5], [191, 102.5], [191, 103], [188, 103.5], [187, 104.5], [184, 104.5], [184, 105], [176.5, 104.5], [172.5, 107.5], [169, 108], [167.5, 109.5], [163.5, 110], [163, 111.5], [161.5, 111], [161.5, 112], [162.5, 112.5], [162.5, 113], [161.5, 113], [162, 114], [161, 114], [161, 114.5], [162, 114.5], [161.5, 117], [163, 116.5], [163, 117.5], [163.5, 117.5], [163.5, 118.5], [162, 118.5], [163, 119.5], [163, 120], [162, 120], [162, 121], [162.5, 121], [162, 123.5], [163.5, 123.5], [163, 125], [163.5, 125], [163.5, 126.5], [164.5, 127], [164.5, 128], [163, 129.5], [163.5, 130], [163, 130.5], [163.5, 132.5], [163, 132.5], [163, 133.5], [161.5, 134], [162, 135], [161.5, 135], [161, 137], [164.5, 137.5], [164.5, 138], [165.5, 138], [167.5, 139.5], [169, 139.5], [169, 140], [171.5, 140.5], [171.5, 141], [172.5, 141], [173.5, 142], [175, 142], [175, 142.5], [178.5, 142.5], [179.5, 143.5], [184, 144], [184, 144.5], [193.5, 145], [195, 143.5], [195, 142.5], [195.5, 142.5], [195.5, 135], [196, 134.5], [195.5, 134.5], [195.5, 131.5], [195, 131.5], [195, 130], [194.5, 130], [194.5, 127], [195, 126.5], [194.5, 126.5], [194.5, 123.5], [194, 123.5], [194, 122], [193.5, 122], [193.5, 120], [193, 120], [193, 118.5], [192.5, 118.5], [192.5, 115.5], [193, 115.5], [193, 114], [193.5, 114], [194, 112], [197.5, 109], [197.5, 107], [197, 107], [196.5, 103]], exact: true, whole: true }   # 海德坎普
+    div_63w08w: { path: [[154, 210.5], [153.5, 211.5], [152, 211.5], [152, 212.5], [152.5, 212.5], [152, 213.5], [153, 213.5], [153, 213], [154, 213], [154, 213.5], [153, 214.5], [152, 214.5], [152, 215], [153, 215], [153, 215.5], [151.5, 215.5], [152, 216], [151.5, 217], [152.5, 218], [151, 218.5], [151, 219], [152, 219], [151.5, 220], [153, 221], [152.5, 222], [153.5, 222], [154, 223], [153, 223], [153, 222.5], [151.5, 223], [151.5, 223.5], [150.5, 223], [150.5, 224], [151.5, 224], [152, 225.5], [150, 225.5], [150, 226], [151, 226], [151, 226.5], [149.5, 226.5], [149.5, 227], [150.5, 227], [150, 227.5], [150.5, 228.5], [149.5, 228.5], [149.5, 229], [148.5, 228.5], [148, 230.5], [149, 230.5], [149, 231], [147.5, 231.5], [147.5, 232], [149, 232], [149, 232.5], [148, 233], [148, 234.5], [146, 236], [146.5, 236.5], [146, 238.5], [145, 239], [145, 238], [144.5, 238], [144, 239.5], [143, 240], [143.5, 241.5], [142.5, 241.5], [142.5, 243.5], [140.5, 244], [140.5, 245.5], [141, 245.5], [140.5, 246.5], [141, 247], [140, 247], [140, 248.5], [139.5, 248.5], [140, 250], [143.5, 250.5], [143.5, 250], [145.5, 250], [145.5, 249.5], [148.5, 249.5], [149.5, 248.5], [151, 248.5], [151.5, 247.5], [152.5, 247.5], [154.5, 245.5], [158, 245], [158, 244.5], [160.5, 244], [162, 242.5], [164, 242], [163, 241], [162, 238], [160, 236], [160, 234], [159.5, 234], [159.5, 232.5], [159, 232.5], [159, 229], [158.5, 229], [158, 225], [157.5, 225], [158, 210.5]], exact: true, whole: true }   # 博芬瓦特尔
+    div_yr9bn6: { path: [[157.5, 245], [156.5, 247.5], [156, 247.5], [156, 252.5], [150.5, 258], [150.5, 259], [148, 261.5], [147, 261.5], [146, 263], [145, 263], [144, 264], [144, 265], [142.5, 266], [142, 268.5], [140.5, 270], [140, 273], [139.5, 273], [140.5, 277.5], [141, 277.5], [141, 278.5], [141.5, 278.5], [141.5, 279.5], [142, 279.5], [142, 280.5], [143.5, 282.5], [147.5, 282.5], [147.5, 283], [151.5, 283.5], [151.5, 284], [155.5, 285], [156.5, 286], [171.5, 287], [171.5, 286.5], [174, 286], [174, 285.5], [177, 285.5], [177.5, 284.5], [174.5, 281.5], [174.5, 280], [174, 280], [173.5, 278], [172, 277], [171.5, 274.5], [171, 274.5], [170.5, 272.5], [169.5, 272], [169.5, 271], [166, 267.5], [165, 267.5], [164.5, 266], [163.5, 265.5], [162.5, 261], [161, 259.5], [161, 258], [160, 257], [160, 249.5], [159.5, 249.5], [159.5, 248], [159, 248], [159, 247]], exact: true, whole: true }   # 雷冯托尔
+    div_rzv22h: { path: [[166, 241], [166, 241.5], [162, 242.5], [160.5, 244], [158, 244.5], [158, 246], [158.5, 246], [158.5, 247], [159.5, 248], [159.5, 249.5], [160, 249.5], [160, 257], [161, 258], [161, 259.5], [162.5, 261], [163.5, 265.5], [164.5, 266], [165, 267.5], [166, 267.5], [169.5, 271], [169.5, 272], [170.5, 272.5], [170.5, 273.5], [171.5, 274.5], [172, 277], [173.5, 278], [173.5, 279], [174.5, 280], [174.5, 281.5], [175.5, 282], [175.5, 283], [177.5, 285], [181.5, 284], [181.5, 283.5], [186.5, 283.5], [186.5, 283], [188, 283], [188, 282.5], [191.5, 282.5], [191.5, 281.5], [192, 281.5], [192, 280.5], [191.5, 280.5], [191.5, 271], [192, 271], [192, 269], [192.5, 269], [192.5, 267.5], [193, 267.5], [193.5, 259.5], [194, 259.5], [194, 258], [195, 257.5], [195.5, 253], [197, 251], [197, 249], [198, 248], [198.5, 244.5], [194.5, 243.5], [194.5, 244], [192, 244], [192, 244.5], [190, 244.5], [190, 245], [188, 245], [188, 245.5], [184.5, 245.5], [184.5, 245], [181, 245], [181, 244.5], [177.5, 244.5], [177.5, 244], [173.5, 243.5], [173.5, 243], [171.5, 242.5], [171, 241]], exact: true, whole: true }   # 库尔达西尔德
+    div_mrj8bz: { path: [[120.5, 262], [121, 263], [119, 263.5], [118.5, 265.5], [118, 265.5], [118, 264.5], [116.5, 265], [117, 266], [116.5, 266], [116, 267.5], [114.5, 267], [114.5, 268], [114, 268], [114, 267], [113.5, 267], [113.5, 267.5], [112.5, 267.5], [112.5, 268.5], [110, 268.5], [109.5, 270.5], [109, 270.5], [109, 269], [107.5, 269], [107, 270.5], [105, 270], [105, 271.5], [104, 271.5], [104, 271], [102, 271.5], [101.5, 271], [101.5, 272.5], [99.5, 272], [100, 274.5], [102, 274.5], [103, 276], [105.5, 277], [107, 278.5], [107, 279.5], [108.5, 280.5], [109.5, 283], [116, 284], [117.5, 285.5], [119, 285.5], [119, 286], [124, 288], [124.5, 289], [127.5, 289.5], [129.5, 292], [132, 292.5], [133, 293.5], [134.5, 293.5], [136, 292], [136.5, 289.5], [137, 289.5], [138.5, 285.5], [137, 285], [136, 284], [136, 283], [134.5, 282], [134.5, 280.5], [133.5, 280], [133.5, 279], [133, 279], [133, 278], [132.5, 278], [132.5, 277], [132, 277], [129, 270], [127.5, 269], [127.5, 268], [124, 265], [124, 264], [122.5, 262.5]], exact: true, whole: true }   # 凯洛瓦尔
+    div_mczs01: { path: [[98, 272.5], [98, 274], [96.5, 274], [96, 275.5], [95, 275.5], [95.5, 276.5], [94, 276], [93, 278], [91.5, 278], [89.5, 279.5], [89.5, 281.5], [88.5, 280.5], [88, 282.5], [87, 282], [85.5, 283.5], [85.5, 284.5], [84, 284.5], [83, 285.5], [83.5, 287], [82, 287.5], [82, 288.5], [84, 290.5], [88, 292], [89.5, 293.5], [90, 295], [91, 295], [91.5, 296], [95, 297.5], [95, 298.5], [96.5, 299.5], [96.5, 300.5], [97.5, 301], [97.5, 302], [98.5, 302.5], [98.5, 303.5], [100.5, 305], [100.5, 306], [101.5, 307], [101.5, 311.5], [102, 311.5], [102, 313], [102.5, 313], [102.5, 314.5], [103, 314.5], [103.5, 316.5], [111, 324], [111, 313.5], [105, 308], [105, 298], [105.5, 298], [106, 294], [106.5, 294], [106.5, 292.5], [107, 292.5], [107, 289.5], [107.5, 289.5], [108, 285.5], [108.5, 285.5], [109.5, 282.5], [109, 282.5], [108.5, 280.5], [107, 279.5], [107, 278.5], [105.5, 277], [103, 276], [102, 274.5], [100, 274.5], [100, 274], [99, 274.5], [99, 272.5]], exact: true, whole: true }   # 罗胡拉克斯
+    div_38xhb1: { path: [[156, 245], [156, 245.5], [153.5, 246], [152.5, 247.5], [151.5, 247.5], [151, 248.5], [149.5, 248.5], [148.5, 249.5], [145.5, 249.5], [145.5, 250], [143.5, 250], [143.5, 250.5], [138, 250], [138.5, 251.5], [137.5, 251.5], [137.5, 250.5], [137, 250.5], [137, 252.5], [135.5, 253], [135.5, 252], [135, 252], [135, 253], [133.5, 253.5], [133.5, 255], [133, 254.5], [131, 255], [131.5, 255.5], [131, 257.5], [129.5, 257], [129, 259.5], [128.5, 259.5], [128.5, 258.5], [128, 258.5], [128, 259.5], [127, 258.5], [126.5, 260], [126, 259.5], [125, 260], [125.5, 260.5], [125, 262], [124, 262], [124, 260.5], [123, 261.5], [122, 261.5], [122, 262.5], [124, 264], [124, 265], [129, 270], [129, 271], [129.5, 271], [129.5, 272], [130, 272], [130, 273], [130.5, 273], [133.5, 280], [134.5, 280.5], [134.5, 282], [138, 285.5], [139.5, 285.5], [140, 284.5], [142, 284], [143.5, 282.5], [142.5, 281.5], [141, 277.5], [140.5, 277.5], [140.5, 276], [140, 276], [140, 273.5], [139.5, 273.5], [140, 271], [141.5, 269.5], [142, 267], [144, 265], [144, 264], [145, 263], [146, 263], [147, 261.5], [148, 261.5], [150.5, 259], [150.5, 258], [153.5, 255.5], [153.5, 254.5], [156, 252.5], [156, 247.5], [157.5, 245.5], [157.5, 245]], exact: true, whole: true }   # 拉胡林
+    div_n2xv76: { path: [[143, 282.5], [142, 284], [138.5, 285.5], [138.5, 286.5], [138, 286.5], [138, 287.5], [136.5, 289.5], [136, 292], [133.5, 294.5], [133, 310], [133.5, 310], [134, 313.5], [134.5, 313.5], [134.5, 318.5], [134, 318.5], [133.5, 320], [135, 320], [136, 321], [139.5, 321.5], [139.5, 322], [143.5, 322], [143.5, 321.5], [145, 321.5], [145, 321], [150.5, 321], [150.5, 321.5], [155.5, 321.5], [155.5, 322], [157, 322], [157, 322.5], [164, 322.5], [164.5, 321], [165, 321], [165, 319.5], [165.5, 319.5], [165.5, 318.5], [166, 318.5], [166, 317.5], [166.5, 317.5], [166.5, 316.5], [167.5, 316], [167.5, 314.5], [168, 314.5], [167.5, 312], [168, 312], [168, 310.5], [168.5, 310.5], [168.5, 309], [169, 309], [169, 307], [170, 306], [170.5, 300], [171, 300], [171.5, 296.5], [172, 296.5], [170.5, 287], [156.5, 286], [156.5, 285.5], [152.5, 284.5], [151.5, 283.5], [149.5, 283.5], [149.5, 283], [147.5, 283], [147.5, 282.5]], exact: true, whole: true }   # 图利阿利克
+    div_sb3x17: { path: [[132.5, 320], [132.5, 320.5], [131, 320.5], [131, 321], [129.5, 321], [129.5, 321.5], [126, 322], [125.5, 323], [123, 324], [121.5, 326], [120.5, 326], [119, 328], [118, 328], [117.5, 329], [116.5, 329], [114.5, 330.5], [114.5, 334], [113.5, 335], [113.5, 336.5], [112, 338.5], [111.5, 341], [109, 343], [108.5, 345.5], [108, 345.5], [107.5, 347.5], [106, 348.5], [106, 349.5], [104.5, 351], [102.5, 351.5], [103, 352.5], [104, 352.5], [105, 353.5], [107.5, 353], [108, 354.5], [109, 354.5], [109, 354], [109.5, 354.5], [112, 354.5], [112, 354], [112.5, 354.5], [115, 354.5], [115.5, 355.5], [123.5, 355], [123.5, 354.5], [125.5, 354.5], [125.5, 354], [132.5, 353.5], [133, 352.5], [135, 353], [135, 352.5], [136.5, 352.5], [137.5, 351.5], [141.5, 351], [144, 348], [146.5, 347.5], [148.5, 345], [151, 344.5], [152, 346.5], [153, 346.5], [154.5, 348], [156, 348], [156, 347.5], [158.5, 347], [159, 346], [160.5, 346.5], [162, 344.5], [165, 344], [166, 343], [168, 343.5], [170, 342], [172, 342], [172, 342.5], [173.5, 342.5], [174, 341.5], [175.5, 342], [176, 340.5], [177, 340.5], [178, 339.5], [179.5, 339.5], [180.5, 338.5], [183, 339], [183, 339.5], [187, 339.5], [187.5, 338.5], [189, 338], [188.5, 336], [190.5, 335.5], [190.5, 335], [189.5, 335], [189.5, 334], [185.5, 334], [185.5, 333.5], [184, 333.5], [184, 333], [183, 333], [181, 331.5], [176, 330.5], [175, 329], [173.5, 329], [173.5, 328.5], [171.5, 328], [171, 327], [167, 325.5], [164, 322.5], [157, 322.5], [157, 322], [155.5, 322], [155.5, 321.5], [150.5, 321.5], [150.5, 321], [145, 321], [145, 321.5], [143.5, 321.5], [143.5, 322], [139.5, 322], [139.5, 321.5], [136, 321], [135, 320]], exact: true, whole: true }   # 波希萨塔姆
+    div_wnvg9a: { path: [[229, 242.5], [228.5, 245], [229, 245], [229, 248], [229.5, 248], [229.5, 249.5], [230, 249.5], [230, 253], [230.5, 253], [230.5, 260.5], [230, 260.5], [230, 261.5], [228.5, 263.5], [228, 267.5], [226.5, 269.5], [226.5, 271.5], [225, 273], [224.5, 275.5], [224, 275.5], [224, 281.5], [224.5, 281.5], [224.5, 283], [225, 283], [225, 286], [227, 288.5], [227.5, 291.5], [237, 300], [237.5, 299.5], [237, 298.5], [240, 296], [240, 294], [243, 293], [243.5, 291.5], [245, 290], [244.5, 288.5], [245.5, 288.5], [246.5, 287.5], [246.5, 286.5], [247, 286.5], [247, 285.5], [247.5, 285.5], [247.5, 284.5], [249, 282.5], [249.5, 279.5], [250.5, 278.5], [250, 274], [252, 272.5], [251, 271], [252, 271], [252, 270.5], [253, 271], [253.5, 269.5], [254.5, 269], [254, 268], [254.5, 268], [254.5, 266.5], [255.5, 265.5], [255.5, 262], [256, 262], [255, 261], [255, 259.5], [256, 258.5], [256.5, 254], [257.5, 253], [257, 247.5], [258, 246.5], [256, 246], [256, 245.5], [254.5, 245.5], [254.5, 245], [248, 245], [248, 245.5], [240.5, 246], [240.5, 245.5], [235.5, 245], [235, 244], [234, 244], [232.5, 242.5]], exact: true, whole: true }   # 伊达兰德
+    div_6can3v: { path: [[216, 242], [215, 243], [209.5, 242.5], [209.5, 243], [205.5, 244.5], [205, 245.5], [198.5, 245], [198, 248], [197, 249], [197, 251], [195.5, 253], [195, 257.5], [194, 258], [194, 259.5], [193.5, 259.5], [193, 267.5], [192.5, 267.5], [192, 271], [191.5, 271], [191.5, 280.5], [192, 280.5], [191.5, 282.5], [192.5, 282.5], [193.5, 284], [195.5, 284.5], [196.5, 286], [200, 287.5], [202, 289.5], [202, 290.5], [204, 292], [204, 293], [205, 294], [213, 294], [213, 294.5], [215, 294.5], [215, 295], [217.5, 295], [217.5, 294.5], [223.5, 293], [223.5, 292.5], [226, 292], [226, 291.5], [227.5, 291], [227, 288.5], [225, 286], [225, 283], [224.5, 283], [224.5, 281.5], [224, 281.5], [224, 275.5], [224.5, 275.5], [225, 273], [226.5, 271.5], [226.5, 269.5], [228, 267.5], [228.5, 263.5], [229, 263.5], [229, 262.5], [230.5, 260.5], [230.5, 253], [230, 253], [230, 249.5], [229.5, 249.5], [229.5, 248], [229, 248], [229, 245], [228.5, 245], [228.5, 243], [220, 243], [220, 242.5], [218.5, 242.5], [218.5, 242]], exact: true, whole: true }   # 基维拉克斯
+    div_70011m: { path: [[82, 288.5], [82, 289.5], [81, 289], [81, 289.5], [80, 289.5], [80, 290.5], [79.5, 290], [78, 290.5], [78.5, 291], [78, 292], [77, 291], [76, 293.5], [75, 293.5], [75, 294], [73.5, 293.5], [74, 294.5], [72.5, 295], [73.5, 296], [72.5, 297], [71, 296.5], [70.5, 298], [71, 298], [71, 299.5], [72.5, 301.5], [73.5, 305.5], [74.5, 306], [74.5, 307], [75.5, 308], [75.5, 309.5], [76.5, 310.5], [76.5, 312], [77, 312], [77.5, 314], [80, 316.5], [81.5, 320.5], [83.5, 322.5], [83.5, 324.5], [84, 324.5], [85, 329], [85.5, 329], [85.5, 330], [87, 332], [87.5, 334.5], [92.5, 339.5], [92.5, 348.5], [92, 349], [94.5, 350], [94.5, 350.5], [96, 350.5], [96, 351], [97, 350.5], [98, 351.5], [102.5, 352], [102.5, 351.5], [104.5, 351], [106, 349.5], [106, 348.5], [107.5, 347.5], [107.5, 346.5], [108.5, 345.5], [109, 343], [111.5, 341], [112, 338.5], [112.5, 338.5], [112.5, 337.5], [113.5, 336.5], [113.5, 335], [114.5, 334], [114.5, 330.5], [113, 329.5], [111, 324], [103.5, 316.5], [103.5, 315.5], [102.5, 314.5], [102.5, 313], [102, 313], [102, 311.5], [101.5, 311.5], [101.5, 307], [101, 307], [100.5, 305], [98.5, 303.5], [98.5, 302.5], [97.5, 302], [96.5, 299.5], [95, 298.5], [95, 297.5], [91.5, 296], [91, 295], [90, 295], [89.5, 293.5], [88, 292], [84, 290.5]], exact: true, whole: true }   # 科伊武拉克斯
+    div_rf4syd: { path: [[109, 283], [109, 284.5], [108.5, 284.5], [108, 287.5], [107.5, 287.5], [107.5, 289.5], [107, 289.5], [107, 292.5], [106.5, 292.5], [105.5, 298], [105, 298], [105, 308], [111, 313.5], [111, 325], [111.5, 325], [111.5, 326.5], [112, 326.5], [113, 329.5], [114, 330.5], [115, 330.5], [115.5, 329.5], [119, 328], [120.5, 326], [121.5, 326], [123, 324], [124, 324], [126, 322], [129.5, 321.5], [129.5, 321], [131, 321], [131, 320.5], [132.5, 320.5], [132.5, 320], [134, 319.5], [134, 318.5], [134.5, 318.5], [134.5, 313.5], [134, 313.5], [134, 311.5], [133.5, 311.5], [133.5, 310], [133, 310], [133, 301.5], [133.5, 301.5], [133.5, 294.5], [134, 294.5], [134, 293.5], [129.5, 292], [127.5, 289.5], [124.5, 289], [124, 288], [123, 288], [123, 287.5], [122, 287.5], [122, 287], [121, 287], [119, 285.5], [117.5, 285.5], [116, 284]], exact: true, whole: true }   # 卡克斯耶尔夫
+    div_k1h5kj: { path: [[70.5, 298], [70.5, 300.5], [68.5, 300], [68.5, 301], [67.5, 301.5], [68.5, 302.5], [67.5, 302.5], [67, 304], [66, 303], [66, 304.5], [65.5, 304.5], [66, 305.5], [65, 305.5], [65, 303.5], [64.5, 303.5], [64.5, 304.5], [63, 305], [63.5, 306.5], [62.5, 306.5], [62.5, 307.5], [61, 307], [61, 308], [60, 308], [60.5, 309], [59.5, 309], [60, 309.5], [60, 310], [59, 310], [59.5, 311], [57.5, 310.5], [57, 312], [56, 312], [56, 311], [55, 311], [54.5, 312.5], [54, 312.5], [54, 311.5], [53, 312.5], [52, 312], [51.5, 312.5], [52, 313.5], [51, 313.5], [51, 312.5], [49, 313], [49, 312.5], [46, 312], [45.5, 312.5], [45.5, 316.5], [46.5, 317.5], [46, 318.5], [46.5, 319], [49, 319], [49, 318.5], [52, 319], [52.5, 320], [53.5, 320], [54, 323], [55.5, 324.5], [59.5, 323], [57.5, 325.5], [56.5, 325.5], [55.5, 326.5], [55.5, 327.5], [57, 329], [58, 328.5], [59, 330], [60.5, 330], [61, 331], [64, 331], [65.5, 333], [66.5, 333], [66.5, 334.5], [68, 336], [69, 336], [70, 338], [71.5, 338], [71.5, 337.5], [73, 338], [73.5, 337.5], [74, 339], [77.5, 339.5], [79, 341.5], [80, 341.5], [80.5, 342.5], [82, 342.5], [82.5, 343.5], [83.5, 343.5], [84.5, 344.5], [86, 344], [87.5, 346], [90.5, 347], [92.5, 349], [92.5, 339.5], [87.5, 334.5], [87, 332], [86.5, 332], [86.5, 331], [85, 329], [85, 327.5], [84.5, 327.5], [84.5, 326], [84, 326], [84, 324.5], [83.5, 324.5], [83.5, 322.5], [81.5, 320.5], [80, 316.5], [77.5, 314], [77.5, 313], [76.5, 312], [76.5, 310.5], [75.5, 309.5], [75.5, 308], [75, 308], [74.5, 306], [73.5, 305.5], [73.5, 304], [73, 304], [72.5, 301.5], [72, 301.5], [72, 300.5], [71, 299.5], [71, 298]], exact: true, whole: true }   # 苏西冯
+    div_cqq05b: { path: [[227, 291], [226, 292], [224.5, 292], [223.5, 293], [222, 293], [222, 293.5], [220.5, 293.5], [220.5, 294], [219, 294], [219, 294.5], [217.5, 294.5], [217.5, 295], [215, 295], [215, 294.5], [213, 294.5], [213, 294], [205, 294], [205, 296.5], [204.5, 296.5], [203.5, 300.5], [202.5, 301], [202.5, 302], [201, 303.5], [199.5, 307], [196, 310.5], [195, 313.5], [191, 317], [191, 318.5], [190.5, 318.5], [190, 321], [189, 322], [189, 323.5], [188.5, 323.5], [188.5, 325], [188, 325], [187.5, 330.5], [188.5, 331.5], [188.5, 333], [189, 333], [189.5, 335], [191, 335.5], [192, 334], [196, 333], [198, 331], [201.5, 330.5], [203.5, 328], [205, 327.5], [205, 326], [206.5, 324], [209.5, 324], [210.5, 323], [212, 323], [212.5, 321.5], [214.5, 321], [216, 319], [217, 319], [217, 319.5], [219, 319], [220.5, 317], [222.5, 317], [225, 314.5], [228, 314], [229, 313], [229.5, 311], [232, 310.5], [233, 307.5], [234, 307], [234, 306], [235, 305], [235, 303.5], [235.5, 303.5], [236, 301], [237, 300.5], [237, 299.5], [236, 299.5], [232.5, 295.5], [231.5, 295.5]], exact: true, whole: true }   # 耶内姆
+    div_5ry3fa: { path: [[188, 282.5], [188, 283], [186.5, 283], [186.5, 283.5], [181.5, 283.5], [181.5, 284], [180, 284], [180, 284.5], [178.5, 284.5], [178.5, 285], [177, 285], [177, 285.5], [174, 285.5], [174, 286], [172.5, 286], [172.5, 286.5], [170.5, 287], [172, 296.5], [171.5, 296.5], [171.5, 298.5], [171, 298.5], [171, 300], [170.5, 300], [170, 306], [169, 307], [169, 309], [168.5, 309], [168.5, 310.5], [168, 310.5], [168, 312], [167.5, 312], [168, 314.5], [167.5, 314.5], [167.5, 316], [166.5, 316.5], [166.5, 317.5], [165, 319.5], [165, 321], [164, 322], [164, 323], [165.5, 324.5], [166.5, 324.5], [167, 325.5], [171, 327], [171.5, 328], [172.5, 328], [173.5, 329], [175, 329], [176, 330.5], [181, 331.5], [181, 332], [182, 332], [184, 333.5], [185.5, 333.5], [185.5, 334], [189, 334], [188.5, 331.5], [187.5, 330.5], [187.5, 328], [188, 328], [188, 325], [188.5, 325], [189, 322], [190, 321], [190, 319.5], [191, 318.5], [191, 317], [195, 313.5], [196, 310.5], [199.5, 307], [199.5, 306], [200.5, 305.5], [200.5, 304.5], [202, 303], [202.5, 301], [203.5, 300.5], [204.5, 296.5], [205, 296.5], [205, 293.5], [204, 293], [204, 292], [202, 290.5], [202, 289.5], [200, 287.5], [196.5, 286], [195.5, 284.5], [193.5, 284], [192.5, 282.5]], exact: true, whole: true }   # 波罗通图尔
+    div_k1t08h: { path: [[199, 55.5], [199, 56.5], [198, 56.5], [197, 58], [192, 60], [190.5, 61.5], [189, 61.5], [189, 64.5], [188.5, 64.5], [188.5, 66], [188, 66], [188, 67.5], [187.5, 67.5], [187.5, 69], [187, 69], [188, 73], [189, 73.5], [189, 74.5], [191, 76.5], [192, 79.5], [193, 80], [193, 81], [193.5, 81], [193.5, 82], [195, 84], [197.5, 83.5], [198.5, 82.5], [202, 82], [204, 80.5], [210, 80], [209.5, 79.5], [210, 76], [209, 75.5], [209, 73], [207.5, 71.5], [208, 69], [205, 68], [205, 65.5], [206.5, 65], [207.5, 63], [206, 62.5], [205.5, 60.5], [203.5, 60.5], [202, 58.5], [201, 58.5], [200.5, 56.5]], exact: true, whole: true }   # 赫尔托格斯港
+    div_r9w390: { path: [[137.5, 34], [137, 35.5], [136, 36], [136.5, 37.5], [135.5, 38.5], [136, 39], [135.5, 41], [134, 42.5], [133, 42.5], [132.5, 44], [132, 44], [132.5, 46.5], [133, 46.5], [132.5, 47], [132.5, 49.5], [133, 49.5], [132.5, 51], [133.5, 52], [135.5, 51.5], [135.5, 51], [137, 51], [137, 51.5], [134.5, 53], [133.5, 58.5], [132.5, 58.5], [132.5, 59], [129, 60.5], [129, 62.5], [130, 63.5], [130, 66.5], [131, 67], [131, 68], [142.5, 67.5], [142.5, 67], [146.5, 66.5], [146.5, 66], [147.5, 66], [147.5, 65.5], [148.5, 65.5], [150.5, 64], [151, 60.5], [151.5, 60.5], [151.5, 52], [152, 52], [153, 47.5], [151, 47], [147, 43], [147, 42], [145, 40], [144, 40], [144, 39], [141.5, 36.5], [140.5, 36.5], [140, 35.5], [139, 35.5]], exact: true, whole: true }   # 索讷丁
+    div_z3wr5v: { path: [[208, 80], [208, 80.5], [204, 80.5], [202, 82], [198.5, 82.5], [198.5, 83], [195.5, 84], [196, 91.5], [196.5, 91.5], [197.5, 94.5], [198.5, 95], [199, 97], [201, 98.5], [201, 99.5], [202, 100], [202, 101], [203.5, 103], [212, 103], [212, 103.5], [217, 103.5], [217.5, 103], [217.5, 103.5], [219, 103.5], [219, 104], [222.5, 104.5], [222.5, 104], [224, 104], [224, 103.5], [225.5, 103.5], [225.5, 103], [229, 103], [229, 102.5], [231, 102], [230.5, 100], [226.5, 96], [224, 95.5], [224, 94.5], [222.5, 93], [221, 93], [220.5, 92], [218.5, 92], [218, 91], [217, 91.5], [217, 91], [215, 90.5], [214.5, 88], [212, 86.5], [211.5, 83.5], [210, 83], [210.5, 80.5]], exact: true, whole: true }   # 安克维克
+    div_rad5cy: { path: [[150.5, 62.5], [150.5, 64], [150, 64], [150, 71], [150.5, 71], [151, 79], [152, 79.5], [152, 80.5], [152.5, 80.5], [153, 82.5], [154, 83], [154, 84], [156.5, 86.5], [159, 87.5], [160, 89], [162.5, 89.5], [162.5, 90], [165, 90.5], [165, 91], [167, 91], [167, 90], [167.5, 90], [167.5, 88.5], [168.5, 87.5], [168.5, 85], [169, 85], [169, 80], [169.5, 80], [169.5, 78.5], [170.5, 78], [170.5, 77], [171.5, 76.5], [171.5, 75.5], [173, 74], [175, 73.5], [175, 73], [176.5, 73], [177.5, 72], [181, 71.5], [181, 71], [186.5, 69.5], [186, 68.5], [165, 68.5], [165, 68], [161.5, 67.5], [160.5, 66], [159.5, 66], [158.5, 65], [157, 65], [157, 64.5], [154, 64], [152, 62.5]], exact: true, whole: true }   # 尼维克
+    div_nkh149: { path: [[174, 30], [173, 34], [172, 35], [172, 36.5], [171.5, 36.5], [171, 38.5], [169.5, 39.5], [169.5, 40.5], [168, 42], [175, 49], [176.5, 53], [179, 55.5], [180, 55.5], [181, 57], [182, 57], [182.5, 58], [183.5, 58], [184.5, 59], [186, 59], [188.5, 61.5], [190.5, 61.5], [192, 60], [193, 60], [193, 59.5], [197, 58], [198, 56.5], [199, 56.5], [199.5, 55.5], [197.5, 53.5], [198, 52.5], [196.5, 52], [197, 51], [196, 50], [195, 50], [195, 49], [194, 48], [192.5, 47.5], [192.5, 45.5], [191, 44.5], [191, 43.5], [188.5, 41], [187.5, 41], [186.5, 39.5], [185.5, 39.5], [185, 38], [184, 38], [183.5, 37], [182, 37], [182, 35.5], [180.5, 35], [179, 33], [178, 33.5], [177.5, 32], [175.5, 30]], exact: true, whole: true }   # 斯特伦胡克
+    div_skjkee: { path: [[151, 79], [150.5, 80.5], [148.5, 82.5], [147.5, 82.5], [147, 83.5], [144.5, 84.5], [142, 87.5], [141, 87.5], [140, 88.5], [138.5, 88.5], [136, 91], [135, 91], [134, 92.5], [133, 92.5], [131.5, 94], [126.5, 96], [124.5, 98], [125.5, 98], [126.5, 99], [128, 99], [128, 98.5], [130, 99], [130.5, 98.5], [132, 100], [132.5, 99.5], [133.5, 100], [134.5, 99], [134.5, 100], [136, 99.5], [136.5, 101], [137, 101], [137, 100], [137.5, 100.5], [138.5, 100], [138.5, 101], [139, 100.5], [140.5, 101], [141, 100], [142, 100], [141.5, 101], [143, 101.5], [142.5, 100.5], [143.5, 100], [144, 102], [145, 101.5], [145, 100.5], [146, 101.5], [147, 100.5], [148, 100.5], [148, 101.5], [149, 101], [149, 102], [150, 101.5], [152.5, 104], [153.5, 104], [154, 105.5], [154.5, 105], [155.5, 106], [157.5, 105.5], [157.5, 106.5], [158.5, 106], [159, 107.5], [161, 107.5], [161, 108.5], [162.5, 109], [162, 109.5], [162.5, 110.5], [167, 109.5], [167, 99], [167.5, 99], [167.5, 98], [167, 98], [167, 92], [166.5, 92], [166.5, 91], [161, 89.5], [159, 87.5], [156.5, 86.5], [154, 84], [154, 83], [153, 82.5], [152, 79.5]], exact: true, whole: true }   # 格拉弗布鲁格
+    div_kwt4z0: { path: [[185.5, 69.5], [185.5, 70], [184, 70], [184, 70.5], [182.5, 70.5], [182.5, 71], [179, 71.5], [179, 72], [177.5, 72], [176.5, 73], [175, 73], [175, 73.5], [173, 74], [171.5, 75.5], [171.5, 76.5], [170.5, 77], [170.5, 78], [169.5, 78.5], [169.5, 80], [169, 80], [169, 85], [168.5, 85], [168.5, 87.5], [167.5, 88.5], [167.5, 90], [166.5, 91], [167, 92.5], [169.5, 92.5], [169.5, 92], [171, 92], [171, 91.5], [173.5, 91], [173.5, 90.5], [178.5, 91], [179.5, 90], [184, 90], [184, 89.5], [185, 89.5], [185, 89], [186, 89], [188, 87.5], [195.5, 87.5], [195.5, 84], [194, 83], [194, 82], [193.5, 82], [193, 80], [192, 79.5], [191, 76.5], [190, 76], [190, 75], [188, 73], [187.5, 70]], exact: true, whole: true }   # 罗森霍弗
+    div_wej6wq: { path: [[167.5, 42], [165.5, 44], [164.5, 44], [164.5, 44.5], [163.5, 44.5], [161.5, 46], [157, 47], [156, 48], [153, 48], [152, 52], [151.5, 52], [151.5, 60.5], [151, 60.5], [151, 62.5], [152, 62.5], [154, 64], [158.5, 65], [158.5, 65.5], [160.5, 66], [161.5, 67.5], [165, 68], [165, 68.5], [186, 68.5], [187, 69.5], [187.5, 67.5], [188, 67.5], [188, 66], [188.5, 66], [188.5, 64.5], [189, 64.5], [189, 61.5], [187.5, 61], [186, 59], [184.5, 59], [184.5, 58.5], [182.5, 58], [182, 57], [181, 57], [180, 55.5], [179, 55.5], [176.5, 53], [175, 49], [169, 43.5], [168.5, 42]], exact: true, whole: true }   # 德鲁芬贝格
+    div_j34pgt: { path: [[149.5, 64.5], [149.5, 65], [148.5, 65], [146.5, 66.5], [142.5, 67], [142.5, 67.5], [131, 68], [131.5, 68.5], [131, 69], [131, 70], [131.5, 70], [131, 73.5], [130.5, 73.5], [130, 75], [128.5, 75.5], [129, 76], [128.5, 79], [126, 80.5], [125.5, 83], [124, 84.5], [122, 84.5], [121.5, 85.5], [120.5, 85.5], [119.5, 86.5], [118, 86.5], [117.5, 87.5], [116, 87.5], [115, 88.5], [113, 88.5], [112, 89.5], [110.5, 89.5], [109.5, 91], [108.5, 91], [107, 92.5], [107, 93.5], [110.5, 95], [110.5, 96], [114, 95.5], [114, 97], [115.5, 96.5], [117, 98], [117.5, 98], [117.5, 97], [118, 97.5], [121, 97], [121, 96], [122.5, 98], [123, 97.5], [124.5, 98], [126.5, 96], [127.5, 96], [127.5, 95.5], [131.5, 94], [132, 93], [134, 92.5], [135, 91], [136, 91], [138.5, 88.5], [140, 88.5], [140, 88], [142, 87.5], [144.5, 84.5], [145.5, 84.5], [146, 83.5], [148.5, 82.5], [151, 79.5], [151, 75], [150.5, 75], [150.5, 71], [150, 71], [150, 64.5]], exact: true, whole: true }   # 韦斯特丁
+    div_12gfnr: { path: [[153.5, 24.5], [152.5, 26], [151.5, 26], [150.5, 27], [148, 27], [148, 27.5], [146.5, 27.5], [146, 28.5], [144.5, 28], [144.5, 28.5], [143, 28.5], [143, 29], [141, 29], [140, 30], [140, 31], [138.5, 31.5], [139, 32.5], [138, 33], [137.5, 34.5], [138.5, 34.5], [139, 35.5], [141.5, 36.5], [144, 39], [144, 40], [145, 40], [147, 42], [147, 43], [151, 47], [152, 47], [153, 48], [156, 48], [157, 47], [161.5, 46], [161.5, 45.5], [165.5, 44], [166.5, 42.5], [167.5, 42.5], [169.5, 40.5], [169.5, 39.5], [171, 38.5], [171, 37.5], [172, 36.5], [172, 35], [173, 34], [173.5, 31], [174.5, 30], [170.5, 29], [168, 26.5], [165, 26], [164.5, 25], [163.5, 25], [163, 26], [161, 26], [161, 25.5], [159, 25.5], [159, 25], [157.5, 25], [157.5, 24.5], [157, 25], [156.5, 24.5]], exact: true, whole: true }   # 菲尔胡克
+    div_4801h5: { path: [[188, 87.5], [188, 88], [187, 88], [187, 88.5], [186, 88.5], [184, 90], [179.5, 90], [178.5, 91], [173.5, 90.5], [173.5, 91], [172, 91], [172, 91.5], [169.5, 92], [169.5, 92.5], [167, 92.5], [167, 98], [167.5, 98], [167.5, 99], [167, 99], [167, 109.5], [169, 108], [173.5, 107], [174.5, 105.5], [175.5, 105.5], [176.5, 104.5], [184, 105], [184, 104.5], [187, 104.5], [188, 103.5], [189.5, 103.5], [189.5, 103], [191, 103], [191, 102.5], [193.5, 102.5], [193.5, 102], [194.5, 102], [194.5, 102.5], [199, 102.5], [199, 103], [203, 102.5], [202, 100], [201, 99.5], [201, 98.5], [199, 97], [198.5, 95], [197.5, 94.5], [197.5, 93.5], [196, 91.5], [195.5, 87.5]], exact: true, whole: true }   # 比斯霍普斯沃尔德
+    # the Union District: the headland of Kroonnem at the fjord's head, exactly its polygon
+    div_gddf5j: { path: [[60.6, 208.5], [64.4, 208.2], [65.6, 209.5], [65.9, 211.8], [64.9, 213.6], [62.7, 214], [60.8, 213], [60.25, 211.1]], exact: true, whole: true }   # 联盟区

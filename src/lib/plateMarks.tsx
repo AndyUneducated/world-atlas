@@ -1,6 +1,7 @@
 /** Marks drawn for licence plates alone (M274): a territory's sign simplified from its flag so that it reads at the
  * size of a plate, on a 32×32 box. A style in world/registry/plates.yaml names one as `emblem: {mark: …}`. */
 import type { ReactNode } from "react";
+import { OAR_DISC, oarBlades } from "./chargesIlmara";
 
 const GOLD = "#F2C230";
 
@@ -30,6 +31,13 @@ export const PLATE_MARKS: Record<string, ReactNode> = {
       <path d="M6 23a10 10 0 0 1 20 0z" fill={GOLD} />
       <path d="M16 4v5M7.5 7l2.6 4.2M24.5 7l-2.6 4.2M2.5 13.5l4.4 2.4M29.5 13.5l-4.4 2.4" stroke={GOLD} strokeWidth="2" strokeLinecap="round" />
       <path d="M2 25.5h28v3H2z" fill={GOLD} />
+    </>
+  ),
+  /** The Ilmaran Union: the four white oars and the gold disc of its flag, for the blue band of every plate on the island. */
+  ilmara_oars: (
+    <>
+      {oarBlades(16, 16, 0.9, "#fff")}
+      <circle cx="16" cy="16" r={OAR_DISC * 0.9} fill="#F2B705" />
     </>
   ),
   polar_cairn: (

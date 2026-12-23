@@ -1,0 +1,1106 @@
+# Administrative divisions of Ilmara (伊尔马拉岛, M279): four sovereign states, members of the Ilmaran Union (bloc:ilmara),
+# with their 70 cities, and the Union District, a city of Vellamaa's by its code and the Union's by its charter
+# (special_status union_district). No state has provinces: every city lies directly under its state. Districts and
+# counties are in ilmara-wards.yaml. Flags and flag notes: world/registry/flags/ilmara_*.yaml.
+# Design: docs/regions/ilmara-design.md. Names are Chinese, English and the place's own language, Halvic
+# (art-x-halvic) or Meersk (art-x-meersk).
+divisions:
+
+# ---------------------------------------------------------------- 韦拉马王国 Kingdom of Vellamaa
+- id: div_jxthx2
+  subtype: country
+  status: generated
+  names: {zh: "韦拉马王国", en: "Kingdom of Vellamaa", art-x-halvic: "Vellamaan Kuninriik"}
+  short_names: {zh: "韦拉马", en: "Vellamaa"}
+  notes:
+    zh: "〔待写〕韦拉马王国"
+    en: "[to be written] Kingdom of Vellamaa"
+  codes: {alpha3: "VEL", numeric: '150301', zone: "O03"}
+  population: 11500000
+  area_km2: 150000
+  capital: div_0sx030
+  color: '#1D4E89'
+  traits: {industries: [shipbuilding, fusion, finance, hydropower], heritage: "halvic", age: "ilmara_mid"}
+  nation:
+    government: {zh: 议会制君主立宪国, en: '[to be written] government'}
+    bloc: bloc:ilmara
+    facts:
+      currency: {zh: 联盟马克, en: Union mark}
+      currency_code: IUM
+      time_zone: UTC−10:00
+      calling_code: '+150301'
+      tld: .vel
+      driving: right
+# 海尔米林
+- id: div_0sx030
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "海尔米林", en: "Helmilinn", art-x-halvic: "Helmilinn"}
+  notes:
+    zh: "〔待写〕海尔米林：王国首都，海尔米峡湾尽头的王城，联盟区嵌在它的正中"
+    en: "[to be written] Helmilinn"
+  codes: {admin: "VEL-01", city: "VEL HEL"}
+  population: 2700000
+  area_km2: 6370
+  color: '#1D4E89'
+  traits: {industries: [government, finance, port, education], heritage: "halvic_global", age: "ilmara_young", founded: 1230}
+# 劳达萨塔姆
+- id: div_dhvzj5
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "劳达萨塔姆", en: "Raudasatam", art-x-halvic: "Raudasatam"}
+  notes:
+    zh: "〔待写〕劳达萨塔姆：全岛最大的船坞城，联盟舰艇十之六七在此下水"
+    en: "[to be written] Raudasatam"
+  codes: {admin: "VEL-02", city: "VEL RAU"}
+  population: 1050000
+  area_km2: 4080
+  color: '#2C6FB0'
+  traits: {industries: [shipbuilding, manufacturing, defence], heritage: "halvic_global", age: "ilmara_mid", founded: 1640}
+# 库宁梅克
+- id: div_g3gsr2
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "库宁梅克", en: "Kuninmäk", art-x-halvic: "Kuninmäk"}
+  notes:
+    zh: "〔待写〕库宁梅克：内陆旧都，王国最老的大学和加冕教堂所在"
+    en: "[to be written] Kuninmäk"
+  codes: {admin: "VEL-03", city: "VEL KUN"}
+  population: 720000
+  area_km2: 6430
+  color: '#3E5C76'
+  traits: {industries: [education, pharma, manufacturing, heritage], heritage: "halvic", age: "ilmara_mid", founded: 1120}
+# 泰赫蒂冯
+- id: div_m2yg3f
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "泰赫蒂冯", en: "Tähtivuon", art-x-halvic: "Tähtivuon"}
+  notes:
+    zh: "〔待写〕泰赫蒂冯：「星峡湾」，王国第一座商用聚变电站所在地"
+    en: "[to be written] Tähtivuon"
+  codes: {admin: "VEL-04", city: "VEL TAH"}
+  population: 620000
+  area_km2: 7660
+  color: '#17375E'
+  traits: {industries: [fusion, manufacturing, research], heritage: "halvic", age: "ilmara_mid", founded: 1410}
+# 卡斯基梅克
+- id: div_nkzv5h
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "卡斯基梅克", en: "Kaskimäk", art-x-halvic: "Kaskimäk"}
+  notes:
+    zh: "〔待写〕卡斯基梅克：首都北郊的机场和大学城"
+    en: "[to be written] Kaskimäk"
+  codes: {admin: "VEL-05", city: "VEL KSK"}
+  population: 480000
+  area_km2: 3890
+  color: '#4F86B8'
+  traits: {industries: [aviation, education, residential], heritage: "halvic_global", age: "ilmara_young", founded: 1820}
+# 梅里内姆
+- id: div_qy0dwq
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "梅里内姆", en: "Merinem", art-x-halvic: "Merinem"}
+  notes:
+    zh: "〔待写〕梅里内姆：海洋工程之都，深海采矿船和海缆船的母港"
+    en: "[to be written] Merinem"
+  codes: {admin: "VEL-06", city: "VEL MRN"}
+  population: 540000
+  area_km2: 3070
+  color: '#1D4E89'
+  traits: {industries: [shipbuilding, wind, tech], heritage: "halvic", age: "ilmara_mid", founded: 1560}
+# 拉亚林
+- id: div_caq906
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "拉亚林", en: "Rajalinn", art-x-halvic: "Rajalinn"}
+  notes:
+    zh: "〔待写〕拉亚林：与斯特罗姆兰的马克斯特德隔界相连的双子城"
+    en: "[to be written] Rajalinn"
+  codes: {admin: "VEL-07", city: "VEL RAJ"}
+  population: 520000
+  area_km2: 5910
+  color: '#2C6FB0'
+  traits: {industries: [logistics, battery, commerce], heritage: "halvic_mixed", age: "ilmara_mid", founded: 1480}
+# 洛纳萨塔姆
+- id: div_ygx4s3
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "洛纳萨塔姆", en: "Lounasatam", art-x-halvic: "Lounasatam"}
+  notes:
+    zh: "〔待写〕洛纳萨塔姆：王国通向南方的门户港"
+    en: "[to be written] Lounasatam"
+  codes: {admin: "VEL-08", city: "VEL LOU"}
+  population: 450000
+  area_km2: 6330
+  color: '#3E5C76'
+  traits: {industries: [port, logistics, food], heritage: "halvic", age: "ilmara_mid", founded: 1380}
+# 耶尔韦林
+- id: div_b1wmfw
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "耶尔韦林", en: "Järvelinn", art-x-halvic: "Järvelinn"}
+  notes:
+    zh: "〔待写〕耶尔韦林：湖区王国一侧的中心"
+    en: "[to be written] Järvelinn"
+  codes: {admin: "VEL-09", city: "VEL JRV"}
+  population: 410000
+  area_km2: 10830
+  color: '#17375E'
+  traits: {industries: [forestry, datacenter, manufacturing], heritage: "halvic", age: "ilmara_mid", founded: 1350}
+# 西尼拉海
+- id: div_237b6t
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "西尼拉海", en: "Sinilahe", art-x-halvic: "Sinilahe"}
+  notes:
+    zh: "〔待写〕西尼拉海：联盟联合舰队司令部和主基地"
+    en: "[to be written] Sinilahe"
+  codes: {admin: "VEL-10", city: "VEL SIN"}
+  population: 380000
+  area_km2: 3530
+  color: '#4F86B8'
+  traits: {industries: [defence, shipbuilding, research], heritage: "halvic", age: "ilmara_mid", founded: 1720}
+# 科尔米科斯克
+- id: div_yhgh88
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "科尔米科斯克", en: "Kolmikosk", art-x-halvic: "Kolmikosk"}
+  notes:
+    zh: "〔待写〕科尔米科斯克：内陆工业城，三座老水电站仍在运转"
+    en: "[to be written] Kolmikosk"
+  codes: {admin: "VEL-11", city: "VEL KOL"}
+  population: 350000
+  area_km2: 6070
+  color: '#1D4E89'
+  traits: {industries: [hydropower, manufacturing], heritage: "halvic", age: "ilmara_mid", founded: 1760}
+# 瓦纳萨塔姆
+- id: div_kwqvrb
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "瓦纳萨塔姆", en: "Vanasatam", art-x-halvic: "Vanasatam"}
+  notes:
+    zh: "〔待写〕瓦纳萨塔姆：中世纪商港，木栈桥和盐仓保存完好"
+    en: "[to be written] Vanasatam"
+  codes: {admin: "VEL-12", city: "VEL VSA"}
+  population: 330000
+  area_km2: 4090
+  color: '#2C6FB0'
+  traits: {industries: [fishing, food, tourism, education], heritage: "halvic", age: "ilmara_old", founded: 1080}
+# 洛希科斯克
+- id: div_6x14ar
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "洛希科斯克", en: "Lohikosk", art-x-halvic: "Lohikosk"}
+  notes:
+    zh: "〔待写〕洛希科斯克：鲑鱼之城，每年洄游季封河一周"
+    en: "[to be written] Lohikosk"
+  codes: {admin: "VEL-13", city: "VEL LHK"}
+  population: 300000
+  area_km2: 5620
+  color: '#3E5C76'
+  traits: {industries: [aquaculture, food], heritage: "halvic", age: "ilmara_mid", founded: 1460}
+# 塔米西尔德
+- id: div_v2eag2
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "塔米西尔德", en: "Tammisild", art-x-halvic: "Tammisild"}
+  notes:
+    zh: "〔待写〕塔米西尔德：王国的粮仓，橡木桥是全岛最老的木桥"
+    en: "[to be written] Tammisild"
+  codes: {admin: "VEL-14", city: "VEL TAM"}
+  population: 280000
+  area_km2: 8620
+  color: '#17375E'
+  traits: {industries: [agriculture, dairy, food], heritage: "halvic_mixed", age: "ilmara_mid", founded: 1540}
+# 卡拉冯
+- id: div_47qvap
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "卡拉冯", en: "Kalavuon", art-x-halvic: "Kalavuon"}
+  notes:
+    zh: "〔待写〕卡拉冯：北峡湾的渔港和铝城"
+    en: "[to be written] Kalavuon"
+  codes: {admin: "VEL-15", city: "VEL KLV"}
+  population: 260000
+  area_km2: 9100
+  color: '#4F86B8'
+  traits: {industries: [fishing, hydropower, manufacturing, tourism], heritage: "halvic", age: "ilmara_mid", founded: 1290}
+# 基维兰德
+- id: div_w4a7h2
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "基维兰德", en: "Kivirand", art-x-halvic: "Kivirand"}
+  notes:
+    zh: "〔待写〕基维兰德：「石岸」，全岛的花岗岩码头石料出自这里"
+    en: "[to be written] Kivirand"
+  codes: {admin: "VEL-16", city: "VEL KVR"}
+  population: 240000
+  area_km2: 3190
+  color: '#1D4E89'
+  traits: {industries: [mining, manufacturing], heritage: "halvic", age: "ilmara_mid", founded: 1690}
+# 库尔塔佩尔德
+- id: div_v4jcf3
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "库尔塔佩尔德", en: "Kultapeld", art-x-halvic: "Kultapeld"}
+  notes:
+    zh: "〔待写〕库尔塔佩尔德：「金田」，秋天麦浪一直铺到边境"
+    en: "[to be written] Kultapeld"
+  codes: {admin: "VEL-17", city: "VEL KTP"}
+  population: 230000
+  area_km2: 10930
+  color: '#2C6FB0'
+  traits: {industries: [agriculture, food, manufacturing], heritage: "halvic_mixed", age: "ilmara_old", founded: 1580}
+# 许尔耶兰德
+- id: div_grckrb
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "许尔耶兰德", en: "Hyljerand", art-x-halvic: "Hyljerand"}
+  notes:
+    zh: "〔待写〕许尔耶兰德：王国最北的港口"
+    en: "[to be written] Hyljerand"
+  codes: {admin: "VEL-18", city: "VEL HYL"}
+  population: 210000
+  area_km2: 5780
+  color: '#3E5C76'
+  traits: {industries: [fishing, aquaculture, port], heritage: "halvic", age: "ilmara_old", founded: 1610}
+# 苏尔梅茨
+- id: div_mxv1jg
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "苏尔梅茨", en: "Suurmets", art-x-halvic: "Suurmets"}
+  notes:
+    zh: "〔待写〕苏尔梅茨：被森林包围的木材城"
+    en: "[to be written] Suurmets"
+  codes: {admin: "VEL-19", city: "VEL SUM"}
+  population: 190000
+  area_km2: 6260
+  color: '#17375E'
+  traits: {industries: [forestry, manufacturing, hunting], heritage: "halvic", age: "ilmara_old", founded: 1790}
+# 波希拉克斯
+- id: div_mjdefb
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "波希拉克斯", en: "Pohilaks", art-x-halvic: "Pohilaks"}
+  notes:
+    zh: "〔待写〕波希拉克斯：王国的冬季运动中心"
+    en: "[to be written] Pohilaks"
+  codes: {admin: "VEL-20", city: "VEL PHL"}
+  population: 170000
+  area_km2: 8350
+  color: '#4F86B8'
+  traits: {industries: [ski, forestry, hydropower], heritage: "halvic", age: "ilmara_mid", founded: 1840}
+# 霍贝梅克
+- id: div_znvmxj
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "霍贝梅克", en: "Hobemäk", art-x-halvic: "Hobemäk"}
+  notes:
+    zh: "〔待写〕霍贝梅克：老银矿城，矿井改成了中微子实验室"
+    en: "[to be written] Hobemäk"
+  codes: {admin: "VEL-21", city: "VEL HOB"}
+  population: 160000
+  area_km2: 6010
+  color: '#1D4E89'
+  traits: {industries: [mining, manufacturing, research], heritage: "halvic", age: "ilmara_old", founded: 1240}
+# 卡里萨尔
+- id: div_57e4z0
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "卡里萨尔", en: "Karisaar", art-x-halvic: "Karisaar"}
+  notes:
+    zh: "〔待写〕卡里萨尔：卡里群岛的岛城，靠渡轮和直升机通勤"
+    en: "[to be written] Karisaar"
+  codes: {admin: "VEL-22", city: "VEL KRS"}
+  population: 150000
+  area_km2: 1520
+  color: '#2C6FB0'
+  traits: {industries: [fishing, wind], heritage: "halvic", age: "ilmara_old", founded: 1320}
+# 库尔盖拉
+- id: div_w46t7w
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "库尔盖拉", en: "Kurgela", art-x-halvic: "Kurgela"}
+  notes:
+    zh: "〔待写〕库尔盖拉：鹤的故乡，春秋两季全城观鸟"
+    en: "[to be written] Kurgela"
+  codes: {admin: "VEL-23", city: "VEL KRG"}
+  population: 140000
+  area_km2: 7540
+  color: '#3E5C76'
+  traits: {industries: [conservation, dairy, healthcare], heritage: "halvic", age: "ilmara_old", founded: 1660}
+# 耶拉克斯
+- id: div_5yf581
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  names: {zh: "耶拉克斯", en: "Jäälaks", art-x-halvic: "Jäälaks"}
+  notes:
+    zh: "〔待写〕耶拉克斯：泰万托恩峰脚下的冰川小城"
+    en: "[to be written] Jäälaks"
+  codes: {admin: "VEL-24", city: "VEL JAL"}
+  population: 120000
+  area_km2: 8640
+  color: '#17375E'
+  traits: {industries: [tourism, hydropower, ski], heritage: "halvic", age: "ilmara_mid", founded: 1880}
+# 联盟区
+- id: div_gddf5j
+  subtype: locality
+  parent: div_jxthx2
+  status: generated
+  special_status: union_district
+  names: {zh: "联盟区", en: "Union District", art-x-halvic: "Liidupiir", art-x-meersk: "Bondsdistrikt"}
+  notes:
+    zh: "〔待写〕联盟区：四国共用的首都区"
+    en: "[to be written] Union District"
+  codes: {admin: "VEL-25", city: "VEL UDI"}
+  population: 500000
+  area_km2: 180
+  color: '#1466A8'
+  traits: {industries: [government, conference, education, residential], heritage: "ilmara_union", age: "ilmara_young", founded: 2016}
+
+# ---------------------------------------------------------------- 斯特罗姆兰共和国 Republic of Stroomland
+- id: div_xrstms
+  subtype: country
+  status: generated
+  names: {zh: "斯特罗姆兰共和国", en: "Republic of Stroomland", art-x-meersk: "Republiek Stroomland"}
+  short_names: {zh: "斯特罗姆兰", en: "Stroomland"}
+  notes:
+    zh: "〔待写〕斯特罗姆兰共和国"
+    en: "[to be written] Republic of Stroomland"
+  codes: {alpha3: "STR", numeric: '150302', zone: "O03"}
+  population: 9000000
+  area_km2: 105000
+  capital: div_zs28fe
+  color: '#1F7A6D'
+  traits: {industries: [semiconductor, digital, robotics, port], heritage: "meersk", age: "ilmara_mid"}
+  nation:
+    government: {zh: 议会制共和国, en: '[to be written] government'}
+    bloc: bloc:ilmara
+    facts:
+      currency: {zh: 联盟马克, en: Union mark}
+      currency_code: IUM
+      time_zone: UTC−10:00
+      calling_code: '+150302'
+      tld: .str
+      driving: right
+# 奥斯特蒙德
+- id: div_zs28fe
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "奥斯特蒙德", en: "Oostermond", art-x-meersk: "Oostermond"}
+  notes:
+    zh: "〔待写〕奥斯特蒙德：共和国首都，河口两岸的软件之都"
+    en: "[to be written] Oostermond"
+  codes: {admin: "STR-01", city: "STR OST"}
+  population: 2100000
+  area_km2: 4710
+  color: '#1F7A6D'
+  traits: {industries: [government, digital, ai, finance], heritage: "meersk_global", age: "ilmara_young", founded: 1210}
+# 利赫特费尔德
+- id: div_rdd87j
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "利赫特费尔德", en: "Lichtveld", art-x-meersk: "Lichtveld"}
+  notes:
+    zh: "〔待写〕利赫特费尔德：「光原」，全岛七成的先进制程晶圆厂"
+    en: "[to be written] Lichtveld"
+  codes: {admin: "STR-02", city: "STR LIC"}
+  population: 1150000
+  area_km2: 4440
+  color: '#B5452C'
+  traits: {industries: [semiconductor, manufacturing, research], heritage: "meersk_global", age: "ilmara_young", founded: 1520}
+# 科普曼斯堡
+- id: div_e3wj8a
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "科普曼斯堡", en: "Koopmansborg", art-x-meersk: "Koopmansborg"}
+  notes:
+    zh: "〔待写〕科普曼斯堡：老商人城，联盟中央银行所在地"
+    en: "[to be written] Koopmansborg"
+  codes: {admin: "STR-03", city: "STR KOP"}
+  population: 740000
+  area_km2: 4900
+  color: '#2E9688'
+  traits: {industries: [finance, trade, commerce], heritage: "meersk_global", age: "ilmara_mid", founded: 1150}
+# 布滕港
+- id: div_bcyqa2
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "布滕港", en: "Butenhaven", art-x-meersk: "Butenhaven"}
+  notes:
+    zh: "〔待写〕布滕港：全岛吞吐量最大的港口"
+    en: "[to be written] Butenhaven"
+  codes: {admin: "STR-04", city: "STR BUT"}
+  population: 580000
+  area_km2: 3600
+  color: '#155E54'
+  traits: {industries: [port, logistics], heritage: "meersk_global", age: "ilmara_mid", founded: 1962}
+# 斯万布鲁格
+- id: div_5rx1zd
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "斯万布鲁格", en: "Swaanbrugge", art-x-meersk: "Swaanbrugge"}
+  notes:
+    zh: "〔待写〕斯万布鲁格：天鹅桥大学城，「天鹅桥学派」的发源地"
+    en: "[to be written] Swaanbrugge"
+  codes: {admin: "STR-05", city: "STR SWA"}
+  population: 500000
+  area_km2: 4340
+  color: '#8C5A3C'
+  traits: {industries: [education, ai, robotics], heritage: "meersk_global", age: "ilmara_young", founded: 1340}
+# 伊森坎普
+- id: div_n4ys1g
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "伊森坎普", en: "Iesenkamp", art-x-meersk: "Iesenkamp"}
+  notes:
+    zh: "〔待写〕伊森坎普：机器人之城"
+    en: "[to be written] Iesenkamp"
+  codes: {admin: "STR-06", city: "STR IES"}
+  population: 430000
+  area_km2: 5210
+  color: '#1F7A6D'
+  traits: {industries: [robotics, automotive, manufacturing], heritage: "meersk", age: "ilmara_young", founded: 1890}
+# 马尔克斯特德
+- id: div_befvz6
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "马尔克斯特德", en: "Markstede", art-x-meersk: "Markstede"}
+  notes:
+    zh: "〔待写〕马尔克斯特德：与王国的拉亚林隔界相连的双子城"
+    en: "[to be written] Markstede"
+  codes: {admin: "STR-07", city: "STR MAR"}
+  population: 380000
+  area_km2: 3840
+  color: '#B5452C'
+  traits: {industries: [logistics, battery, commerce], heritage: "meersk_mixed", age: "ilmara_mid", founded: 1450}
+# 叙德港
+- id: div_n7wdt8
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "叙德港", en: "Süderhaven", art-x-meersk: "Süderhaven"}
+  notes:
+    zh: "〔待写〕叙德港：共和国的能源港"
+    en: "[to be written] Süderhaven"
+  codes: {admin: "STR-08", city: "STR SUD"}
+  population: 350000
+  area_km2: 6290
+  color: '#2E9688'
+  traits: {industries: [port, wind, fishing], heritage: "meersk", age: "ilmara_mid", founded: 1360}
+# 弗卢特丹
+- id: div_2hh9en
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "弗卢特丹", en: "Vloetdam", art-x-meersk: "Vloetdam"}
+  notes:
+    zh: "〔待写〕弗卢特丹：弗卢特大坝之城，算力中心沿水库排开"
+    en: "[to be written] Vloetdam"
+  codes: {admin: "STR-09", city: "STR VLO"}
+  population: 310000
+  area_km2: 3430
+  color: '#155E54'
+  traits: {industries: [hydropower, datacenter, logistics], heritage: "meersk", age: "ilmara_mid", founded: 1934}
+# 格鲁讷沃尔德
+- id: div_mjrv3v
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "格鲁讷沃尔德", en: "Groenewold", art-x-meersk: "Groenewold"}
+  notes:
+    zh: "〔待写〕格鲁讷沃尔德：绿林，垂直农场和种子银行"
+    en: "[to be written] Groenewold"
+  codes: {admin: "STR-10", city: "STR GRW"}
+  population: 280000
+  area_km2: 5110
+  color: '#8C5A3C'
+  traits: {industries: [agriculture, research, forestry], heritage: "meersk", age: "ilmara_mid", founded: 1570}
+# 梅伦迪克
+- id: div_r4chm0
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "梅伦迪克", en: "Mölendiek", art-x-meersk: "Mölendiek"}
+  notes:
+    zh: "〔待写〕梅伦迪克：风车和堤坝的围垦地"
+    en: "[to be written] Mölendiek"
+  codes: {admin: "STR-11", city: "STR MOL"}
+  population: 270000
+  area_km2: 7010
+  color: '#1F7A6D'
+  traits: {industries: [agriculture, wind], heritage: "meersk", age: "ilmara_mid", founded: 1620}
+# 布拉克梅尔
+- id: div_8vcx74
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "布拉克梅尔", en: "Braakmeer", art-x-meersk: "Braakmeer"}
+  notes:
+    zh: "〔待写〕布拉克梅尔：湖畔的光学城"
+    en: "[to be written] Braakmeer"
+  codes: {admin: "STR-12", city: "STR BRA"}
+  population: 260000
+  area_km2: 6450
+  color: '#B5452C'
+  traits: {industries: [manufacturing, healthcare, research], heritage: "meersk", age: "ilmara_mid", founded: 1740}
+# 埃尔曾霍尔斯特
+- id: div_6v7n7q
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "埃尔曾霍尔斯特", en: "Elzenhorst", art-x-meersk: "Elzenhorst"}
+  notes:
+    zh: "〔待写〕埃尔曾霍尔斯特：桤木林里的无人机试飞场"
+    en: "[to be written] Elzenhorst"
+  codes: {admin: "STR-13", city: "STR ELZ"}
+  population: 250000
+  area_km2: 6380
+  color: '#2E9688'
+  traits: {industries: [aerospace, manufacturing, defence], heritage: "meersk", age: "ilmara_mid", founded: 1810}
+# 维特丁
+- id: div_1q9x3d
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "维特丁", en: "Witteduun", art-x-meersk: "Witteduun"}
+  notes:
+    zh: "〔待写〕维特丁：白沙丘海滨"
+    en: "[to be written] Witteduun"
+  codes: {admin: "STR-14", city: "STR WIT"}
+  population: 240000
+  area_km2: 3440
+  color: '#155E54'
+  traits: {industries: [tourism, wind, healthcare], heritage: "meersk", age: "ilmara_old", founded: 1870}
+# 诺德科格
+- id: div_pv63ev
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "诺德科格", en: "Noordkoog", art-x-meersk: "Noordkoog"}
+  notes:
+    zh: "〔待写〕诺德科格：北围垦地，奶酪和海盐"
+    en: "[to be written] Noordkoog"
+  codes: {admin: "STR-15", city: "STR NOK"}
+  population: 230000
+  area_km2: 2980
+  color: '#8C5A3C'
+  traits: {industries: [agriculture, dairy, salt], heritage: "meersk", age: "ilmara_old", founded: 1590}
+# 斯滕堡
+- id: div_qm7byj
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "斯滕堡", en: "Steenborg", art-x-meersk: "Steenborg"}
+  notes:
+    zh: "〔待写〕斯滕堡：石堡，联盟陆军东部军的驻地"
+    en: "[to be written] Steenborg"
+  codes: {admin: "STR-16", city: "STR STE"}
+  population: 220000
+  area_km2: 11310
+  color: '#1F7A6D'
+  traits: {industries: [manufacturing, defence, mining], heritage: "meersk", age: "ilmara_mid", founded: 1470}
+# 林德布鲁克
+- id: div_b20ab6
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "林德布鲁克", en: "Lindebroek", art-x-meersk: "Lindebroek"}
+  notes:
+    zh: "〔待写〕林德布鲁克：椴树泽，共和国的食品工业带"
+    en: "[to be written] Lindebroek"
+  codes: {admin: "STR-17", city: "STR LIN"}
+  population: 210000
+  area_km2: 5600
+  color: '#B5452C'
+  traits: {industries: [food, pharma, manufacturing], heritage: "meersk", age: "ilmara_old", founded: 1490}
+# 罗德克利弗
+- id: div_p16rp9
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "罗德克利弗", en: "Roodeklif", art-x-meersk: "Roodeklif"}
+  notes:
+    zh: "〔待写〕罗德克利弗：红崖，共和国海岸警卫队的母港"
+    en: "[to be written] Roodeklif"
+  codes: {admin: "STR-18", city: "STR ROO"}
+  population: 180000
+  area_km2: 3280
+  color: '#2E9688'
+  traits: {industries: [fishing, defence], heritage: "meersk", age: "ilmara_old", founded: 1290}
+# 海德坎普
+- id: div_0dcy4f
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "海德坎普", en: "Heidekamp", art-x-meersk: "Heidekamp"}
+  notes:
+    zh: "〔待写〕海德坎普：石楠荒原上的光伏田和靶场"
+    en: "[to be written] Heidekamp"
+  codes: {admin: "STR-19", city: "STR HEI"}
+  population: 170000
+  area_km2: 9390
+  color: '#155E54'
+  traits: {industries: [solar, defence, agriculture], heritage: "meersk", age: "ilmara_mid", founded: 1850}
+# 博芬瓦特尔
+- id: div_63w08w
+  subtype: locality
+  parent: div_xrstms
+  status: generated
+  names: {zh: "博芬瓦特尔", en: "Bovenwater", art-x-meersk: "Bovenwater"}
+  notes:
+    zh: "〔待写〕博芬瓦特尔：湖畔的会议和数据小城"
+    en: "[to be written] Bovenwater"
+  codes: {admin: "STR-20", city: "STR BOV"}
+  population: 150000
+  area_km2: 3290
+  color: '#8C5A3C'
+  traits: {industries: [tourism, datacenter, conference], heritage: "meersk_mixed", age: "ilmara_mid", founded: 1780}
+
+# ---------------------------------------------------------------- 雷冯邦联 Confederation of Revon
+- id: div_nyb354
+  subtype: country
+  status: generated
+  names: {zh: "雷冯邦联", en: "Confederation of Revon", art-x-halvic: "Revonin Liit"}
+  short_names: {zh: "雷冯", en: "Revon"}
+  notes:
+    zh: "〔待写〕雷冯邦联"
+    en: "[to be written] Confederation of Revon"
+  codes: {alpha3: "REV", numeric: '150303', zone: "O03"}
+  population: 5000000
+  area_km2: 120000
+  capital: div_yr9bn6
+  color: '#1E5B3A'
+  traits: {industries: [pharma, manufacturing, finance, geothermal], heritage: "halvic", age: "ilmara_mid"}
+  nation:
+    government: {zh: 十四州的邦联，直接民主，合议制政府, en: '[to be written] government'}
+    bloc: bloc:ilmara
+    facts:
+      currency: {zh: 联盟马克, en: Union mark}
+      currency_code: IUM
+      time_zone: UTC−10:00
+      calling_code: '+150303'
+      tld: .rev
+      driving: right
+# 雷冯托尔
+- id: div_yr9bn6
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "雷冯托尔", en: "Revontor", art-x-halvic: "Revontor"}
+  notes:
+    zh: "〔待写〕雷冯托尔：邦联的联邦城，议事广场上仍举手表决"
+    en: "[to be written] Revontor"
+  codes: {admin: "REV-01", city: "REV REV"}
+  population: 860000
+  area_km2: 6070
+  color: '#1E5B3A'
+  traits: {industries: [government, finance, commerce], heritage: "halvic_global", age: "ilmara_mid", founded: 1310}
+# 库尔达西尔德
+- id: div_rzv22h
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "库尔达西尔德", en: "Kuldasild", art-x-halvic: "Kuldasild"}
+  notes:
+    zh: "〔待写〕库尔达西尔德：「金桥」，全岛的私人银行之都"
+    en: "[to be written] Kuldasild"
+  codes: {admin: "REV-02", city: "REV KDS"}
+  population: 680000
+  area_km2: 9120
+  color: '#3B7D55'
+  traits: {industries: [finance, trade, luxury], heritage: "halvic_global", age: "ilmara_mid", founded: 1390}
+# 凯洛瓦尔
+- id: div_mrj8bz
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "凯洛瓦尔", en: "Kellovaar", art-x-halvic: "Kellovaar"}
+  notes:
+    zh: "〔待写〕凯洛瓦尔：钟岭，一座做钟表和仪器的山城"
+    en: "[to be written] Kellovaar"
+  codes: {admin: "REV-03", city: "REV KEL"}
+  population: 540000
+  area_km2: 4530
+  color: '#5B7F3A'
+  traits: {industries: [manufacturing, research, luxury], heritage: "halvic", age: "ilmara_mid", founded: 1430}
+# 罗胡拉克斯
+- id: div_mczs01
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "罗胡拉克斯", en: "Rohulaks", art-x-halvic: "Rohulaks"}
+  notes:
+    zh: "〔待写〕罗胡拉克斯：「药草谷」，三大药厂的总部"
+    en: "[to be written] Rohulaks"
+  codes: {admin: "REV-04", city: "REV ROH"}
+  population: 490000
+  area_km2: 4590
+  color: '#16452C'
+  traits: {industries: [pharma, manufacturing, research], heritage: "halvic", age: "ilmara_mid", founded: 1350}
+# 拉胡林
+- id: div_38xhb1
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "拉胡林", en: "Rahulinn", art-x-halvic: "Rahulinn"}
+  notes:
+    zh: "〔待写〕拉胡林：和平堡，联盟法院所在地"
+    en: "[to be written] Rahulinn"
+  codes: {admin: "REV-05", city: "REV RAH"}
+  population: 420000
+  area_km2: 4360
+  color: '#4F7F78'
+  traits: {industries: [government, pharma, conference], heritage: "halvic_mixed", age: "ilmara_mid", founded: 1520}
+# 图利阿利克
+- id: div_n2xv76
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "图利阿利克", en: "Tuliallik", art-x-halvic: "Tuliallik"}
+  notes:
+    zh: "〔待写〕图利阿利克：火泉，全城用地热取暖"
+    en: "[to be written] Tuliallik"
+  codes: {admin: "REV-06", city: "REV TUL"}
+  population: 330000
+  area_km2: 10210
+  color: '#1E5B3A'
+  traits: {industries: [geothermal, manufacturing, greenhouse, datacenter], heritage: "halvic", age: "ilmara_mid", founded: 1920}
+# 波希萨塔姆
+- id: div_sb3x17
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "波希萨塔姆", en: "Pohisatam", art-x-halvic: "Pohisatam"}
+  notes:
+    zh: "〔待写〕波希萨塔姆：邦联的北方港，冬季要破冰船开道"
+    en: "[to be written] Pohisatam"
+  codes: {admin: "REV-07", city: "REV PHS"}
+  population: 290000
+  area_km2: 14250
+  color: '#3B7D55'
+  traits: {industries: [fishing, port, defence], heritage: "halvic", age: "ilmara_mid", founded: 1680}
+# 伊达兰德
+- id: div_wnvg9a
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "伊达兰德", en: "Idarand", art-x-halvic: "Idarand"}
+  notes:
+    zh: "〔待写〕伊达兰德：邦联唯一的东岸港口"
+    en: "[to be written] Idarand"
+  codes: {admin: "REV-08", city: "REV IDA"}
+  population: 260000
+  area_km2: 9630
+  color: '#5B7F3A'
+  traits: {industries: [port, aquaculture, pharma, conference], heritage: "halvic", age: "ilmara_mid", founded: 1550}
+# 基维拉克斯
+- id: div_6can3v
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "基维拉克斯", en: "Kivilaks", art-x-halvic: "Kivilaks"}
+  notes:
+    zh: "〔待写〕基维拉克斯：「国家堡垒」的入口，山体里是邦联的指挥所"
+    en: "[to be written] Kivilaks"
+  codes: {admin: "REV-09", city: "REV KVL"}
+  population: 250000
+  area_km2: 12900
+  color: '#16452C'
+  traits: {industries: [hydropower, mining, defence], heritage: "halvic", age: "ilmara_mid", founded: 1740}
+# 科伊武拉克斯
+- id: div_70011m
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "科伊武拉克斯", en: "Koivulaks", art-x-halvic: "Koivulaks"}
+  notes:
+    zh: "〔待写〕科伊武拉克斯：桦谷，越野滑雪的故乡"
+    en: "[to be written] Koivulaks"
+  codes: {admin: "REV-10", city: "REV KOI"}
+  population: 240000
+  area_km2: 10810
+  color: '#4F7F78'
+  traits: {industries: [hydropower, forestry, ski], heritage: "halvic", age: "ilmara_mid", founded: 1420}
+# 卡克斯耶尔夫
+- id: div_rf4syd
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "卡克斯耶尔夫", en: "Kaksjärv", art-x-halvic: "Kaksjärv"}
+  notes:
+    zh: "〔待写〕卡克斯耶尔夫：双湖之间的手艺小城"
+    en: "[to be written] Kaksjärv"
+  codes: {admin: "REV-11", city: "REV KAK"}
+  population: 200000
+  area_km2: 7850
+  color: '#1E5B3A'
+  traits: {industries: [manufacturing, dairy], heritage: "halvic", age: "ilmara_old", founded: 1490}
+# 苏西冯
+- id: div_k1h5kj
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "苏西冯", en: "Susivuon", art-x-halvic: "Susivuon"}
+  notes:
+    zh: "〔待写〕苏西冯：狼峡湾，邦联唯一的西岸出海口"
+    en: "[to be written] Susivuon"
+  codes: {admin: "REV-12", city: "REV SUS"}
+  population: 180000
+  area_km2: 7130
+  color: '#3B7D55'
+  traits: {industries: [hydropower, fishing, tourism], heritage: "halvic", age: "ilmara_old", founded: 1270}
+# 耶内姆
+- id: div_cqq05b
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "耶内姆", en: "Jäänem", art-x-halvic: "Jäänem"}
+  notes:
+    zh: "〔待写〕耶内姆：冰岬，苔原尽头的风电和雷达城"
+    en: "[to be written] Jäänem"
+  codes: {admin: "REV-13", city: "REV JNM"}
+  population: 150000
+  area_km2: 8290
+  color: '#5B7F3A'
+  traits: {industries: [wind, herding, defence], heritage: "halvic", age: "ilmara_old", founded: 1900}
+# 波罗通图尔
+- id: div_5ry3fa
+  subtype: locality
+  parent: div_nyb354
+  status: generated
+  names: {zh: "波罗通图尔", en: "Porotuntur", art-x-halvic: "Porotuntur"}
+  notes:
+    zh: "〔待写〕波罗通图尔：驯鹿冻原，邦联人口最少的州"
+    en: "[to be written] Porotuntur"
+  codes: {admin: "REV-14", city: "REV POR"}
+  population: 110000
+  area_km2: 10260
+  color: '#16452C'
+  traits: {industries: [herding, mining, tourism], heritage: "halvic", age: "ilmara_old", founded: 1830}
+
+# ---------------------------------------------------------------- 法尔肯诺德大公国 Grand Duchy of Valkenoord
+- id: div_cdmbhq
+  subtype: country
+  status: generated
+  names: {zh: "法尔肯诺德大公国", en: "Grand Duchy of Valkenoord", art-x-meersk: "Groothertogdom Valkenoord"}
+  short_names: {zh: "法尔肯诺德", en: "Valkenoord"}
+  notes:
+    zh: "〔待写〕法尔肯诺德大公国"
+    en: "[to be written] Grand Duchy of Valkenoord"
+  codes: {alpha3: "VLK", numeric: '140301', zone: "N03"}
+  population: 4500000
+  area_km2: 45000
+  capital: div_k1t08h
+  color: '#8E1B2D'
+  traits: {industries: [trade, finance, aerospace, entertainment], heritage: "meersk", age: "ilmara_mid"}
+  nation:
+    government: {zh: 议会制君主立宪大公国, en: '[to be written] government'}
+    bloc: bloc:ilmara
+    facts:
+      currency: {zh: 联盟马克, en: Union mark}
+      currency_code: IUM
+      time_zone: UTC−10:00
+      calling_code: '+140301'
+      tld: .vlk
+      driving: right
+# 赫尔托格斯港
+- id: div_k1t08h
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "赫尔托格斯港", en: "Hertogshaven", art-x-meersk: "Hertogshaven"}
+  notes:
+    zh: "〔待写〕赫尔托格斯港：大公国首都，全岛的航运和基金中心"
+    en: "[to be written] Hertogshaven"
+  codes: {admin: "VLK-01", city: "VLK HER"}
+  population: 1350000
+  area_km2: 3460
+  color: '#8E1B2D'
+  traits: {industries: [port, finance, trade, luxury], heritage: "meersk_global", age: "ilmara_mid", founded: 1330}
+# 索讷丁
+- id: div_r9w390
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "索讷丁", en: "Sonneduun", art-x-meersk: "Sonneduun"}
+  notes:
+    zh: "〔待写〕索讷丁：太阳丘，全岛的片场和游戏工作室"
+    en: "[to be written] Sonneduun"
+  codes: {admin: "VLK-02", city: "VLK SON"}
+  population: 620000
+  area_km2: 3910
+  color: '#B23A48'
+  traits: {industries: [entertainment, media, tourism], heritage: "meersk_global", age: "ilmara_young", founded: 1860}
+# 安克维克
+- id: div_z3wr5v
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "安克维克", en: "Ankerwiek", art-x-meersk: "Ankerwiek"}
+  notes:
+    zh: "〔待写〕安克维克：锚坊，邮轮和渡轮的母港"
+    en: "[to be written] Ankerwiek"
+  codes: {admin: "VLK-03", city: "VLK ANK"}
+  population: 480000
+  area_km2: 3740
+  color: '#A0522D'
+  traits: {industries: [shipbuilding, cruise, port], heritage: "meersk", age: "ilmara_mid", founded: 1620}
+# 尼维克
+- id: div_rad5cy
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "尼维克", en: "Niewiek", art-x-meersk: "Niewiek"}
+  notes:
+    zh: "〔待写〕尼维克：新坊，游戏公司的大本营"
+    en: "[to be written] Niewiek"
+  codes: {admin: "VLK-04", city: "VLK NWK"}
+  population: 430000
+  area_km2: 3640
+  color: '#6E1423'
+  traits: {industries: [entertainment, digital, education], heritage: "meersk_global", age: "ilmara_young", founded: 1908}
+# 斯特伦胡克
+- id: div_nkh149
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "斯特伦胡克", en: "Sterrenhoek", art-x-meersk: "Sterrenhoek"}
+  notes:
+    zh: "〔待写〕斯特伦胡克：星角，联盟航天局和发射场所在地"
+    en: "[to be written] Sterrenhoek"
+  codes: {admin: "VLK-05", city: "VLK STR"}
+  population: 320000
+  area_km2: 3570
+  color: '#8A5A83'
+  traits: {industries: [aerospace, satellite, research], heritage: "meersk_global", age: "ilmara_young", founded: 1700}
+# 格拉弗布鲁格
+- id: div_skjkee
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "格拉弗布鲁格", en: "Graafbrugge", art-x-meersk: "Graafbrugge"}
+  notes:
+    zh: "〔待写〕格拉弗布鲁格：伯爵桥，进出大公国的陆上门户"
+    en: "[to be written] Graafbrugge"
+  codes: {admin: "VLK-06", city: "VLK GRA"}
+  population: 260000
+  area_km2: 4790
+  color: '#8E1B2D'
+  traits: {industries: [logistics, retail, commerce], heritage: "meersk_mixed", age: "ilmara_mid", founded: 1280}
+# 罗森霍弗
+- id: div_kwt4z0
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "罗森霍弗", en: "Rosenhove", art-x-meersk: "Rosenhove"}
+  notes:
+    zh: "〔待写〕罗森霍弗：玫瑰庭，全岛的花卉拍卖市场"
+    en: "[to be written] Rosenhove"
+  codes: {admin: "VLK-07", city: "VLK ROS"}
+  population: 240000
+  area_km2: 3270
+  color: '#B23A48'
+  traits: {industries: [agriculture, healthcare, manufacturing], heritage: "meersk", age: "ilmara_old", founded: 1670}
+# 德鲁芬贝格
+- id: div_wej6wq
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "德鲁芬贝格", en: "Druvenberg", art-x-meersk: "Druvenberg"}
+  notes:
+    zh: "〔待写〕德鲁芬贝格：葡萄山，全岛唯一成规模的葡萄酒产区"
+    en: "[to be written] Druvenberg"
+  codes: {admin: "VLK-08", city: "VLK DRU"}
+  population: 210000
+  area_km2: 5120
+  color: '#A0522D'
+  traits: {industries: [wine, tourism, food], heritage: "meersk", age: "ilmara_mid", founded: 1400}
+# 韦斯特丁
+- id: div_j34pgt
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "韦斯特丁", en: "Westerduun", art-x-meersk: "Westerduun"}
+  notes:
+    zh: "〔待写〕韦斯特丁：西沙丘，风大浪高的外景地"
+    en: "[to be written] Westerduun"
+  codes: {admin: "VLK-09", city: "VLK WSD"}
+  population: 190000
+  area_km2: 5040
+  color: '#6E1423'
+  traits: {industries: [tourism, wind, entertainment], heritage: "meersk", age: "ilmara_mid", founded: 1790}
+# 菲尔胡克
+- id: div_12gfnr
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "菲尔胡克", en: "Vuurhoek", art-x-meersk: "Vuurhoek"}
+  notes:
+    zh: "〔待写〕菲尔胡克：灯火角，全岛最南的灯塔"
+    en: "[to be written] Vuurhoek"
+  codes: {admin: "VLK-10", city: "VLK VUR"}
+  population: 180000
+  area_km2: 4160
+  color: '#8A5A83'
+  traits: {industries: [fishing, tourism], heritage: "meersk", age: "ilmara_old", founded: 1590}
+# 比斯霍普斯沃尔德
+- id: div_4801h5
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "比斯霍普斯沃尔德", en: "Bisschopswold", art-x-meersk: "Bisschopswold"}
+  notes:
+    zh: "〔待写〕比斯霍普斯沃尔德：主教林，大公国的宗教古城"
+    en: "[to be written] Bisschopswold"
+  codes: {admin: "VLK-11", city: "VLK BIS"}
+  population: 150000
+  area_km2: 3770
+  color: '#8E1B2D'
+  traits: {industries: [heritage, forestry, food], heritage: "meersk", age: "ilmara_old", founded: 1190}
+# 利赫托格
+- id: div_5by0v8
+  subtype: locality
+  parent: div_cdmbhq
+  status: generated
+  names: {zh: "利赫托格", en: "Lichtoog", art-x-meersk: "Lichtoog"}
+  notes:
+    zh: "〔待写〕利赫托格：光屿，发射场的测控岛"
+    en: "[to be written] Lichtoog"
+  codes: {admin: "VLK-12", city: "VLK LOG"}
+  population: 70000
+  area_km2: 530
+  color: '#B23A48'
+  traits: {industries: [satellite, conservation, trade], heritage: "meersk", age: "ilmara_old", founded: 1730}
