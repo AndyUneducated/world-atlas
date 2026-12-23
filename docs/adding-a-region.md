@@ -1,0 +1,165 @@
+# 新增一个地区
+
+从零到上线的完整步骤。每一步写明改哪个文件、跑哪条命令、多久能知道对错。
+原则：**先用几秒钟的检查把错误找出来，再跑几分钟的构建**。
+
+| 命令 | 用途 | 耗时 |
+|:--|:--|:--|
+| `python pipeline/build.py --check` | 源数据的结构校验（区划、路线、地物、地点、政治） | 约 3 秒 |
+| `python pipeline/build.py --lint` | `--check` 加上构建末尾才做的全部名片检查（部队、人物、勋章、徽标、冲突），以及各登记表有没有漏掉新国家；不写任何文件 | 约 8 秒 |
+| `python pipeline/build.py --only <地区>` | 只重建这一个地区，其余取缓存 | 1–4 分钟 |
+| `python pipeline/build.py --text` | 地图没变、只改了名片文字、部队、人物、勋章、冲突时，刷新上一次构建 | 约 15 秒 |
+| `python pipeline/verify.py [--only 关键词] [--all]` | 对构建结果做全部检查 | 约 1 分钟 |
+
+本机（macOS）上 `route wonders hold` 和 `route structures in the text` 两项会失败，是浮点差异造成的，
+以 Linux（CI 或 `npm run data:linux`）为准。
+
+## 0. 起名和骨架
+
+地区名是所有文件共用的短名（小写，如 `vedra`）。文件靠前缀 `<地区>-` 归到地区名下，所以新地区名不能是已有地区名的前缀，反过来也不行。
+
+```sh
+python pipeline/new_region.py <地区> --zh 岛名 --en "Island Name" --lonlat <经度> <纬度> [--like vedra]
+```
+
+它会：分配岛屿根地物的编号，按中心点算出网格区和陆块码（`ref_owner`，见 [codes.md](codes.md)），
+写出 `world/generator/<地区>.yaml`（框架、占位陆地、从 `--like` 地区抄来的通用参数）、
+`world/features/<地区>-natural.yaml`（岛屿名片）、`world/divisions/<地区>.yaml`（空）、
+`docs/regions/<地区>-design.md`（设计稿骨架），并在 `world/climate.yaml` 加一条气候设置。
+已有文件不会被覆盖；加 `--dry-run` 只看不写。
+
+新地区一律用「维德拉模式」：根是岛屿自然地物，岛上各国平等（拉诺瓦以一个国家区划为根，是历史做法，不要再用）。
+
+## 1. 设计稿
+
+先写 `docs/regions/<地区>-design.md`：位置和大小、国家列表（政体、人口、面积、语言）、地形气候、语言与命名、冲突关系。
+**用户同意后再写数据。**
+
+## 2. 新语言（如果有）
+
+新语言目前要在这些地方登记，漏一处就会报错或显示成代码：
+
+| 位置 | 内容 |
+|:--|:--|
+| `pipeline/atlas/world.py` `NAME_LANGS`、`NATIVE_LANGS` | 语言标签 |
+| `pipeline/atlas/pools.py` `LANGS` | 姓名库语言 |
+| `pipeline/atlas/politics.py` 语言显示名 | 中英文名称 |
+| `pipeline/import_csv.py` 列名 | 仅用 CSV 导入时需要 |
+| `src/lib/types.ts` `NAME_LANGS` | 与 Python 一致 |
+| `src/lib/i18n.ts` 语言名和缩写 | 名片上的「瓦」「拉」等 |
+| `world/economy.yaml` `languages_more` | **加在末尾**，顺序变了会改动其他地区的数字 |
+| `world/names/streets.yaml` `<语言>_words` | 街道用词 |
+
+注意：`world.py` 是地区构建会用到的代码，改它会让所有地区重建一次（约 4 分钟）。
+
+## 3. 国旗
+
+每个国家的旗帜画在 `src/lib/nationFlags.tsx`，设计记录写进 `world/registry/flags/`，
+配色制度在 `flag-system.yaml`。没有旗帜的国家过不了 `--check`。
+
+```sh
+python pipeline/flagcheck.py [id …]          # 十项旗帜检查，不需要构建
+python pipeline/flagpreview.py <分组>          # 生成设计记录预览，flags.html?c=records&f=<分组>
+```
+
+## 4. 地理
+
+1. `world/generator/<地区>.yaml`：把占位陆地换成真正的海岸（`land.outlines` / `land.lobes`）、山脉（`terrain.ridges`）、
+   湖泊与河流（`hydrology`）。坐标是「设计公里」，原点在框架西南角，乘 `frame.scale` 得实际公里。
+2. `python pipeline/build.py --only <地区>`，然后读 `.cache/candidates-<根编号>.json`：构建识别出的河流、山峰、海湾、海角、岛屿。
+3. 在 `world/features/<地区>-natural.yaml`（也可以分成 `-rivers`、`-relief`、`-coast`）给它们起名，用 `detect: { kind, at_km }` 对上候选。
+4. 名片里说「属某区」的岛屿，若分区把它划给了别人，在生成器 `layout.islands` 里写一个岛上的点认领。
+
+## 5. 国家和城市
+
+`world/divisions/<地区>.yaml`，手写。照抄 `world/divisions/vedra.yaml` 里一个国家的全部字段：
+`codes`（三字母码、网格区、数字码）、`population`、`area_km2`、`capital`、`color`、`flag`、`traits`、`nation`。
+编号用 `python pipeline/new_id.py div N`。然后：
+
+- 生成器 `states:` 列出各国（或大国的一级单位），`layout.cities` 给每个单位一个锚点，`layout.districts` 给每个城市一个偏移。
+- 每个国家还要登记到下表各处。除最后一行外，**`--check` 或 `--lint` 会逐条指出漏了哪个**：
+
+| 文件 | 内容 | 漏了会怎样 |
+|:--|:--|:--|
+| `world/economy.yaml` `base_gdp_per_capita` | 人均产值基数 | `--check` 直接报错 |
+| `world/people/honours.yaml` `states` | 称号和授勋规则 | 人物名片无规则可查 |
+| `world/people/looks.yaml` | 肖像的相貌、服饰、背景 | 肖像没有本国特征 |
+| `world/names/profiles.yaml` `states` | 姓名构成 | 无法给人物起名 |
+| `world/registry/plates.yaml` `states` | 车牌 | 没有车牌 |
+| `world/registry/insignia.yaml` | 徽标传统（可省，有 `_default`） | 用默认式样 |
+
+第一次构建后，对照地图把名片里的方位、相邻关系改对。
+
+## 6. 政府建筑、地点、交通
+
+- 政府建筑：`world/registry/facilities.yaml` 的清单，地点写在 `world/places/<地区>-places.yaml`。
+- 批量加地点：`npm run data:add`（模板 `templates/batch/places.yaml`）；`npm run data:place` 不用构建就能检查位置、列出空位。两者都需要先有一次构建。
+- 交通：`world/transport/<地区>-roads.yaml`、`<地区>-rail.yaml`。
+- verify 的「与其他岛屿对等」检查要求每国至少 20 个地点、5 条干线公路、3 条铁路、4 条二级公路、10 个组织。
+- 地点必须落在它登记的区划（`in`）里；写「在某县」的名片，位置就得在那个县。verify 会查出放错 2 公里以上的。
+
+## 7. 政治
+
+`world/politics.yaml`（议会、内阁、政党及其立场和法律地位、组织）、`world/party-structure/<地区>.yaml`。
+
+## 8. 姓名库
+
+`world/names/pools/<语言>-N.yaml`，规则见 [names.md](names.md)。
+
+```sh
+python pipeline/tools/pools.py check
+```
+
+## 9. 区县（可选）
+
+`world/divisions/<地区>-wards.yaml`，生成器 `layout.wards` 给每个区县一个种子点。需要重建该地区。
+
+## 10. 武装力量
+
+`world/military/<国家英文名的短横线写法>.yaml`，规则见 [military.md](military.md)。编号 `python pipeline/new_id.py mil N`。
+军事强国（L2 部队满 1,000 人就要写到 L3）的名单在 `pipeline/atlas/military.py` 的 `POWERS`，新地区有的话加进去。
+写完跑 `python pipeline/build.py --lint`。
+
+## 11. 人物和肖像
+
+```sh
+python pipeline/tools/people.py freeze                 # 把构建里抽到名字的官员登记进 registry.yaml
+python pipeline/tools/people.py brief <国家编号>         # 该国要写名片的人、职务、地点、政党（给写名片的人看）
+python pipeline/new_id.py per N                        # 手写人物的编号
+python pipeline/tools/people.py register per_… 中文名 "English Name" …
+python pipeline/tools/people.py lint world/people/cards/<文件>.yaml
+python pipeline/tools/portraits.py make --state <国家编号>     # 本机画图，约 20 秒一张
+python pipeline/tools/likeness.py --state <国家编号> --bump    # 找出同国太像的肖像并排进重画
+python pipeline/tools/portraits.py make <要重画的编号 …>
+```
+
+名片写在 `world/people/cards/<国家>-*.yaml`，规则见 [people-research.md](people-research.md)。
+同一国家里男女、年龄、相貌要有差别；照片里的性别必须和名字一致。
+
+## 12. 勋章
+
+`world/people/orders/<国家>.yaml`，然后 `python pipeline/tools/medals.py make`。
+
+## 13. 冲突
+
+`world/conflicts.yaml`，要和各国名片的 `nation.wars` 两边对上。编号 `python pipeline/new_id.py cfl`。
+然后 `python pipeline/tools/paintings.py make`。
+
+## 14. 收尾
+
+```sh
+python pipeline/build.py && python pipeline/verify.py && python pipeline/tiles.py   # 即 npm run data
+npm run data:linux        # 用 Linux 容器构建，数字以它为准（卡片里写的长度、面积都按它）
+npx tsc -b && npm run dev # 浏览器里看一遍
+```
+
+更新 `README.md`（地区列表、数字）、`DECISIONS.md`、`ROADMAP.md`、`docs/regions/<地区>.md`，推送；CI 会再构建、校验、部署一遍。
+
+## 哪些改动会让所有地区重建
+
+地区的缓存只认两样东西：它自己的源数据，和它真正会运行的代码（`region.py` 及其引用的模块，
+`pipeline/atlas/cache.py` 的 `region_modules()` 自动算出）。所以：
+
+- 改 `economy / politics / people / military / insignia / orders / conflicts / lint` 等合并后才运行的代码：**不重建任何地区**。
+- 改 `world.py`、`common.py`、`region.py`、`divisions.py`、`city.py`、`streets.py` 等：全部重建。
+- 升级 numpy、scipy、shapely：全部重建（版本号在缓存键里，`pipeline/requirements.txt` 已固定版本）。

@@ -16,8 +16,9 @@ territories, among them North Viking Island (北维京岛领地) and the Viking 
 about 1,500 km south-east of California shared by 30 nations in three blocs, and claimed
 whole by the United Republic it once was, now a government in exile; and Vedra (维德拉岛), an
 island of some 570,000 km² north-east of Ranova shared by seven states. Every place, route, party and
-organisation has a card, and so do 1,430 officeholders (heads of state and government, ministers, judges, state
-officers, party leaders and others), each with a career from birth and a portrait drawn by a local image model.
+organisation has a card, and so do more than 4,500 people (heads of state and government, ministers, judges, state
+officers, party leaders, commanders and their staffs), each with a career from birth and a portrait drawn by a
+local image model; the 992 armed forces, 291 orders and decorations and 14 wars and conflicts have cards too.
 
 Live site: https://world.anning.org/
 
@@ -53,11 +54,11 @@ figures on the route cards are computed over the whole map.
 | `world/transport/` | Numbered routes (expressways, highways, cross-territory `G-XTR-…`), intercity railways and engineering standards |
 | `world/places/` | Landmarks, buildings and transport facilities (airports, ports, harbours, spaceports) |
 | `world/generator/` | Layout parameters: coastline, terrain, city anchors, seeds |
-| `world/names/` | Stems and suffixes for generated street names |
+| `world/names/` | Stems and suffixes for generated street names (`streets.yaml`), the name pools people are named from (`pools/`) and each state's name profile (`profiles.yaml`) |
 | `world/climate.yaml`, `economy.yaml`, `politics.yaml` | Climate, economy and population, and election models |
 | `world/military/` | Each state's armed forces (M229): the forces on its card, their services, and their commands, districts, theatres and fleets, with commanders, mottos, honours, rank ladders, uniforms and defence zones (see `docs/military.md`) |
 | `world/party-structure/` | Each party's and organisation's organs, departments and officeholders |
-| `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name; person cards (`cards/*.yaml`, one file per state); each state's rules for titles and honours (`honours.yaml`); what the portrait model is told (`looks.yaml`: the house style and each state's look and dress) |
+| `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name; person cards (`cards/*.yaml`, several files per state: its officeholders, its forces' commanders and staffs); each state's rules for titles and honours (`honours.yaml`); what the portrait model is told (`looks.yaml`: the house style and each state's look and dress) |
 | `public/portraits/` | One portrait per person card, `<id>.webp` at 768×1024, drawn locally (see Portraits below) and committed |
 | `public/orders/` | One picture per order, `<id>.webp` at 768×768, drawn locally and committed |
 | `pipeline/` | Python generator |
@@ -254,19 +255,30 @@ npm run data        # generate public/data
 npm run dev         # http://localhost:5173
 ```
 
-A full build from scratch takes about 25 minutes; with an unchanged region taken from the
-cache, about 11. Options of `pipeline/build.py`:
+`pipeline/requirements.txt` pins numpy, scipy and shapely, so that the map comes out the same on every machine.
+With the stage caches warm, rebuilding every region takes about 4 minutes on an 18-core machine (one process per
+region, the largest started first) and a build with every region cached about 1.5; a build from an empty `.cache`
+takes much longer. Options of `pipeline/build.py`:
 
 | Option | Effect |
 |:--|:--|
-| `--check` | Validate the YAML without generating anything (`npm run data:check`) |
+| `--check` | Validate the YAML without generating anything, in about 3 s (`npm run data:check`) |
+| `--lint` | `--check`, then every card check a build runs at its end (forces, people, orders, insignia, conflicts) and the per-state registries a new state is easily left out of, as a dry run that writes nothing: about 8 s, exit 1 on any problem (`npm run data:lint`) |
 | `--only <region> …` | Rebuild only the named regions (`cn-vk`, `ranova`, …); the others come from their last cached result, even if out of date |
 | `--fresh` | Ignore the cache |
-| `--jobs N` | Regions built at once, one process each (default 4) |
-| `--text` | Refresh only card text, the economy and the elections in the last build's `entities.json` (about 10 s); enough after editing notes, traits, party cards or party targets, not after anything that changes the map |
+| `--jobs N` | Regions built at once, one process each (default: one per core, at most 8) |
+| `--text` | Refresh everything a build does after the regions are merged (card text, the economy, elections, plates, forces and their zones, people, orders, insignia, conflicts) in the last build's `entities.json`, in about 15 s; enough after editing notes, traits, parties, forces, person cards, orders or conflicts, not after anything that changes the map |
+
+A region is rebuilt when its own sources change or the code a region runs changes (`region.py` and what it imports,
+worked out by `atlas/cache.py`); editing what runs after the merge (economy, politics, people, military, insignia,
+orders, conflicts) rebuilds no region. While a build writes `public/data` the last output waits in
+`.cache/data.prev` and is put back if a step fails.
+
+Adding a region, step by step, with the scaffold command `pipeline/new_region.py`:
+[`docs/adding-a-region.md`](docs/adding-a-region.md).
 
 Small tools in `pipeline/tools/` read the sources or the last build, so checks need no build or browser.
-They also need matplotlib: `pip install -r pipeline/requirements-tools.txt`.
+`import_csv.py` and `plot.py` need two more libraries: `pip install -r pipeline/requirements-tools.txt`.
 
 | Tool | Use |
 |:--|:--|
@@ -276,6 +288,8 @@ They also need matplotlib: `pip install -r pipeline/requirements-tools.txt`.
 | `names.py save <file>` / `names.py diff <a> <b>` | Snapshot and compare the generated station and route names around a naming change |
 | `replace.py <edits.yaml> [--dry]` | A batch of exact text replacements, applied all or nothing |
 | `people.py freeze` / `people.py check` / `people.py brief <state>` / `people.py lint <cards.yaml …>` | Register everyone the last build drew or named who is not in `world/people/registry.yaml` yet (the build then takes their names from there, so nothing added later renames anyone); a state's people in scope with their roles, places and parties, for writing cards; check card files without building |
+| `people.py register per_… 中文名 "English Name" …` | Register written people under ids from `new_id.py per N`; refuses an id or a name already taken, and locks the file so several writers can run it at once |
+| `likeness.py [--state <id>] [--new ids.txt] [--bump]` | Portraits of one state that came out too alike (thumbnail similarity above 0.85); `--bump` gives one of each pair its next take in `portrait-takes.yaml` for `portraits.py make` to redraw |
 | `portraits.py prompts [id …]` / `portraits.py make [--state <id>] [id …]` | Print each person's portrait prompt; draw the missing portraits with the local image model |
 | `medals.py prompts [id …]` / `medals.py make [id …]` | Print each order's picture prompt; draw the missing pictures with the same model |
 
@@ -283,8 +297,9 @@ Flags have two tools of their own: `python pipeline/flagcheck.py [id …]` runs 
 and `python pipeline/flagpreview.py <group>` writes one design-record file for the flag sheet at
 `http://localhost:5173/flags.html?c=records&f=<group>`.
 
-New entities take an ID from `python pipeline/new_id.py <prefix> [count]` (for example
-`rte`, `poi`), which mints IDs not yet in use. `npm run fonts` re-downloads the Latin label
+Every new card takes an ID from `python pipeline/new_id.py <prefix> [count]` (`rte`, `poi`, `div` for the map;
+`per`, `mil`, `ord`, `cfl`, `pty`, `org` for people, forces, orders, conflicts, parties and organisations), which
+mints IDs no source uses yet. `npm run fonts` re-downloads the Latin label
 glyphs into `public/fonts/`; CJK labels are drawn from local fonts and need none.
 
 The build fails if two territories' land overlaps. `python pipeline/verify.py` then checks the
@@ -293,8 +308,11 @@ route numbers without gaps, route shapes that do not double back, government bui
 territory, label glyphs, model consistency, file sizes the browser and GitHub Pages accept, and no
 build warnings: sites that overlap, ports off the coast, places outside every town), and the newer rules: the
 flag checks, every chamber with its building and its seats, licence plates, wonders that are still the world's
-first, and every state, city, organisation and natural feature reachable in the explore list. CI
-runs it after every build and deploys only if it passes. Pushing to `main` runs the pipeline and
+first, every state, city, organisation and natural feature reachable in the explore list, every place inside
+the division it is filed under, every card picture present as a file, and no link markup left showing in any text.
+`verify.py --only <text>` reports only the checks whose title contains the text and `--all` lists every offender; a
+check that crashes is reported as failed and the others still run. CI type-checks the site and validates the
+sources first, then runs verify after every build and deploys only if it passes. Pushing to `main` runs the pipeline and
 deploys to GitHub Pages through `.github/workflows/deploy.yml`; CI keeps `.cache` between
 runs, so only the regions that changed are rebuilt.
 

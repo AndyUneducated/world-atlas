@@ -36,7 +36,7 @@
 
 ## 三、人名库的格式
 
-每种语言一个文件 `world/names/pools/<语言>.yaml`（M254 起；`world/politics.yaml` 的旧人名库冻结不动，继续给街道起名，地图不变）：
+每种语言一个或多个文件 `world/names/pools/<语言>[-部分]-N.yaml`（文件大了就按序号分开，如 `en-1.yaml`…`en-12.yaml`、`ranova-given-1.yaml`；M254 起；`world/politics.yaml` 的旧人名库冻结不动，继续给街道起名，地图不变）：
 
 ```yaml
 lang: art-x-ranova

@@ -4,7 +4,7 @@
 `world/people/cards/<国家>-mil.yaml`。样板：`world/military/republic-of-severna.yaml` 和
 `world/people/cards/republic-of-severna-mil.yaml`。
 
-## 范围：做到 L2
+## 范围：做到 L2，重点部队到 L3
 
 | 层级 | 是什么 | 例子 |
 |---|---|---|
@@ -116,12 +116,12 @@ air_command 空军司令部、regiment 团、battalion 营、garrison 警备或�
 ## 检查
 
 ```bash
-.venv/bin/python /path/to/milcheck.py div_xxxxxx   # 只检查，不写文件
+python pipeline/build.py --lint   # 只检查，不写文件：部队、人物、勋章、徽标、冲突的全部规则，约 8 秒
 ```
 
 英文里有逗号的文字（如 `Commander, US Pacific Fleet`）必须加引号，否则 YAML 会把逗号后的半句读成另一个键（verify 会查出）。
 
-构建时（`build.py --text` 或完整构建）会再查一遍：名称和别名、上下级、层级不超过 L2（有自己防区的到 L3）、司令部和防区在本国、
+构建时（`build.py --text` 或完整构建）会再查一遍：名称和别名、上下级、层级不超过 L3、司令部和防区在本国、
 指挥官有名片且军衔出自序列、L0 与国家名片一致、集体勋章能对上勋章名片。
 
 ## 部队徽标（M266）
