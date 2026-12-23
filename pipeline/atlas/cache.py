@@ -15,8 +15,30 @@ from .world import ROOT
 CACHE_DIR = ROOT / ".cache"
 REGION_DIR = CACHE_DIR / "regions"
 CODE_DIR = Path(__file__).resolve().parent
-# Run by build.py on the merged world after the regions; no region build imports them.
-POST_MERGE = ("traffic", "economy", "climate", "politics", "plates", "orders")
+IMPORT = re.compile(r"^\s*from \.(\w+) import|^\s*from \. import ([^\n(]+|\([^)]*\))", re.M)
+
+
+def region_modules() -> tuple[str, ...]:
+    """The atlas modules a region build can run: region.py and everything it imports, directly or not. What
+    build.py runs on the merged world afterwards (economy, politics, people, military, insignia …) is not among
+    them, so editing those rebuilds no region."""
+    seen: set[str] = set()
+    todo = ["region"]
+    while todo:
+        m = todo.pop()
+        if m in seen or not (CODE_DIR / f"{m}.py").exists():
+            continue
+        seen.add(m)
+        for direct, listed in IMPORT.findall((CODE_DIR / f"{m}.py").read_text(encoding="utf-8")):
+            todo += [direct] if direct else re.findall(r"(\w+)(?:\s+as\s+\w+)?\s*(?:,|$|\))", listed.strip("()"), re.M)
+    return tuple(sorted(seen))
+
+
+def _versions() -> str:
+    """The numeric libraries' versions: a region built by another numpy or scipy may differ in the last digit, and
+    one map must not mix the two."""
+    import numpy, scipy, shapely  # noqa: PLC0415, E401
+    return f"numpy {numpy.__version__} scipy {scipy.__version__} shapely {shapely.__version__}"
 
 
 def _code_digest(modules: tuple[str, ...]) -> str:
@@ -40,7 +62,7 @@ def _mine(name: str, p: Path, suffix: str = "") -> bool:
 
 
 def _key(inputs: Any, modules: tuple[str, ...]) -> str:
-    return hashlib.sha256((_code_digest(modules) + json.dumps(inputs, sort_keys=True, default=str)).encode()).hexdigest()[:16]
+    return hashlib.sha256((_code_digest(modules) + _versions() + json.dumps(inputs, sort_keys=True, default=str)).encode()).hexdigest()[:16]
 
 
 def stage(name: str, inputs: Any, compute: Callable[[], Any], modules: tuple[str, ...], enabled: bool = True) -> Any:
@@ -69,11 +91,10 @@ def load_region(folder: Path) -> Any:
 def region(name: str, inputs: Any, compute: Callable[[Path], Any], enabled: bool = True,
            stale_ok: bool = False) -> tuple[Path, str] | None:
     """The folder holding a region's result (load_region reads it) and the files compute(folder) wrote,
-    and whether it was "built", "cached" or "stale". Rebuilt when its inputs or any atlas code but POST_MERGE change.
+    and whether it was "built", "cached" or "stale". Rebuilt when its inputs or the code a region runs (region_modules) change.
 
     stale_ok: never compute; take the stored result even if out of date (None if there is none)."""
-    modules = tuple(p.stem for p in sorted(CODE_DIR.glob("*.py")) if p.stem not in POST_MERGE)
-    path = REGION_DIR / f"{name}-{_key(inputs, modules)}"
+    path = REGION_DIR / f"{name}-{_key(inputs, region_modules())}"
     stored = path / "result.pkl"
     if stale_ok and not stored.exists():
         older = sorted((p for p in REGION_DIR.glob(f"{name}-*/result.pkl") if _mine(name, p.parent)), key=lambda p: p.stat().st_mtime)

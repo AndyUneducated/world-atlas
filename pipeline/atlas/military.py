@@ -1,6 +1,6 @@
 """Armed forces (M229): an entity for each force in world/military/ (kind force), from a state's armed forces as a
-whole (level 0) through its services and independent forces (level 1) to its commands, districts, theatres, fleets
-and armies (level 2). Each force names its commander (whose person card the people step requires), its motto, its
+whole (level 0) through its services and independent forces (level 1) and its commands, districts, theatres, fleets
+and armies (level 2) to their divisions, brigades and regiments (level 3, since M262). Each force names its commander (whose person card the people step requires), its motto, its
 honorary titles and the collective honours it holds (tied to the order cards by orders.annotate), and may give a
 defence zone, a list of divisions of its state that the map draws as one area (zones.geojson)."""
 from __future__ import annotations
@@ -19,12 +19,10 @@ TYPES = ("armed_forces", "service", "guard", "special", "border", "coast_guard",
 MAX_LEVEL = 3
 MAX_ZONE_LEVEL = 3
 # M262: a force big enough to have subunits has them: armed forces and services of 1,000 or more, level-2 forces of
-# 5,000 or more, and in the military powers every level-2 force of 1,000 or more. Checked for the states listed in
-# FILLED while the work goes state by state; None checks every state
+# 5,000 or more, and in the military powers (POWERS: add a new region's here) every level-2 force of 1,000 or more.
 FILL_MIN = {0: 1000, 1: 1000, 2: 5000}
 FILL_DEEP = 1000
 POWERS = {"country:CN", "country:US", "div_mxk885", "div_srn7wv", "div_s07wh5", "div_rbcxzz", "div_r9whm0"}
-FILLED: set[str] | None = None
 # M241: how a zone is coloured, by the service that holds it, and the echelon mark its name carries
 SEA_TYPES = {"fleet", "flotilla", "coast_guard"}
 SECURITY_TYPES = {"guard", "gendarmerie", "militia", "border", "peacekeeping"}
@@ -210,7 +208,7 @@ def annotate(world, entities: dict) -> list[str]:
             kids.setdefault(f["parent"], []).append(fid)
     for fid, f in by_id.items():
         lv, n = level(fid), f.get("strength")
-        if kids.get(fid) or lv is None or not isinstance(n, int) or (FILLED is not None and f.get("state") not in FILLED):
+        if kids.get(fid) or lv is None or not isinstance(n, int):
             continue
         floor = FILL_DEEP if lv == 2 and f.get("state") in POWERS else FILL_MIN.get(lv)
         if floor and n >= floor:

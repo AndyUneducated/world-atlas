@@ -108,8 +108,8 @@ def tile_minzoom(f: dict, z: int) -> dict:
 
 
 def write_geojson(name, features):
-    with open(OUT / name, "w", encoding="utf-8") as f:
-        json.dump({"type": "FeatureCollection", "features": features}, f, ensure_ascii=False, separators=(",", ":"))
+    with open(OUT / name, "w", encoding="utf-8") as f:  # dumps then write: json.dump streams through the slow encoder
+        f.write(json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, separators=(",", ":")))
 
 
 def place_offset(pl: dict, core, scale: float) -> tuple[float, float]:

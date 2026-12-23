@@ -1,7 +1,10 @@
-"""Mint entity ids that are not in use.
+"""Mint ids that are not in use, for any kind of card.
 
     python pipeline/new_id.py rte        # one id
     python pipeline/new_id.py poi 5      # five ids
+    python pipeline/new_id.py per 40     # people, forces (mil), conflicts (cfl), parties (pty) … likewise
+
+Prefixes: div nat rte poi bld (the map), pty org (politics), per (people), mil (forces), ord (orders), cfl (conflicts).
 """
 from __future__ import annotations
 
@@ -22,14 +25,21 @@ def mint(prefix: str, taken: set[str]) -> str:
             return eid
 
 
+def taken_ids(world: World) -> set[str]:
+    """Every id the sources use: the map's entities, parties and organisations, and the registered people, forces,
+    orders and conflicts, which are not map entities until a build makes their cards."""
+    from atlas import conflicts  # noqa: PLC0415
+    cards = [*world.people, *world.person_cards, *world.forces, *world.orders, *conflicts.load()]
+    return set(world.entities) | {c["id"] for c in cards if c.get("id")}
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     prefix, count = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1
-    if not ID_PATTERN.match(f"{prefix}_000000"):
+    if not (ID_PATTERN.match(f"{prefix}_000000") or prefix == "ord"):
         sys.exit(f"unknown prefix '{prefix}'")
-    world = World()
-    taken = set(world.entities)
+    taken = taken_ids(World())
     for _ in range(count):
         print(mint(prefix, taken))
 

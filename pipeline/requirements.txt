@@ -1,7 +1,9 @@
-numpy>=2.1
-scipy>=1.14
-shapely==2.2.0  # M266: insignia geometry must come out the same on every machine
+# What build.py, verify.py and tiles.py need (CI installs exactly this). The numeric libraries are pinned: the map
+# must come out the same on every machine, and a region cached under one numpy must not be mixed with another's
+# (atlas/cache.py keys each region on these versions). Raise a pin on purpose, then rebuild everything.
+numpy==2.5.5
+scipy==1.18.1
+shapely==2.2.0
 pillow>=11
 pyyaml>=6
-ruamel.yaml>=0.18
 pmtiles>=3.4

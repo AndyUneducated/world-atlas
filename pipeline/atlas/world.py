@@ -158,9 +158,18 @@ FEATURE_SUBTYPES = ("mountain_range", "ridge", "volcano", "plateau", "lake", "ar
 STRUCTURE_KINDS = ("bridge", "tunnel")  # a line's structure_names: its longest bridge or tunnel
 
 
+# libyaml's loader reads the sources about nine times faster than the Python one and gives the same result
+FastLoader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def load_yaml(text):
+    """A YAML text or open file, read as yaml.safe_load would."""
+    return yaml.load(text, Loader=FastLoader)  # noqa: S506 (a safe loader)
+
+
 def _load(path: Path):
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+        return load_yaml(f) or {}
 
 
 def both(v) -> bool:
@@ -215,12 +224,12 @@ def chamber_errors(leg: dict) -> list[str]:
     return out
 
 
-class _TextDates(yaml.SafeLoader):
+class _TextDates(FastLoader):
     """A person card's 1968-03-14 stays the text it was written as (the card check reads it), even when no such day is."""
 
 
 _TextDates.yaml_implicit_resolvers = {k: [(tag, rx) for tag, rx in v if tag != "tag:yaml.org,2002:timestamp"]
-                                      for k, v in yaml.SafeLoader.yaml_implicit_resolvers.items()}
+                                      for k, v in FastLoader.yaml_implicit_resolvers.items()}
 
 
 class World:
@@ -363,7 +372,8 @@ class World:
         named = str(spec)
         features = {f["id"] for f in self.region_features(spec)} | {fid for fid in self.features if fid in named}
         ids = inside | set(self.ancestors(tid)) | places | lines | features
-        names = {p.name: p.read_text(encoding="utf-8") for p in sorted((self.root / "names").glob("*.yaml"))}
+        # of the name lists a region draws only street names (streets.yaml); the people's name pools come after the merge
+        names = {"streets.yaml": (self.root / "names" / "streets.yaml").read_text(encoding="utf-8")}
         entities = {i: {k: v for k, v in self.entities[i].items() if k not in TEXT_KEYS} for i in sorted(ids)}
         out = {"spec": spec, "entities": entities, "engineering": self.engineering, "names": names}
         if naming := self.street_naming(spec):  # nation card data the street names are drawn from (not in `entities`)

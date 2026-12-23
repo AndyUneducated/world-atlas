@@ -12,9 +12,11 @@ from __future__ import annotations
 import argparse
 import inspect
 import json
+import os
 import pickle
 import shutil
 import sys
+import tempfile
 import traceback
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
@@ -24,7 +26,7 @@ from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import cache, climate, common, conflicts, economy, insignia, military, orders, people, plates, politics, sites, traffic  # noqa: E402
+from atlas import cache, climate, common, conflicts, economy, insignia, lint as lint_checks, military, orders, people, plates, politics, sites, traffic  # noqa: E402
 from atlas.common import OUT, log, warn, write_geojson  # noqa: E402
 from atlas.dem_tiles import TILE_PX, merge_dem_tiles, pack_dem_tiles, zoom_range  # noqa: E402
 from atlas.region import LAYERS, build_region  # noqa: E402
@@ -99,19 +101,26 @@ def copy_text(base: dict, entities: dict) -> None:
                 entities[eid].pop(k, None)
 
 
-def refresh_text(world: World) -> None:
-    """--text: card text, the economy and the elections straight into the last build's entities.json, without
-    rebuilding regions or tiles. Enough for edits to notes and other card text (traits included), party cards and
-    party targets; anything that moves or renames something on the map (names, sites, places, lines, terrain) still
-    needs a build."""
+def refresh_text(world: World, lint: bool = False) -> None:
+    """--text: everything a build does after the regions are merged, straight into the last build's entities.json
+    without rebuilding regions or tiles: card text, the economy, elections, plates, forces and their zones, people,
+    orders, insignia, conflicts and places' wards. Enough for edits to notes and other card text (traits included),
+    party cards and party targets, forces, person cards, orders and conflicts; anything that moves or renames
+    something on the map (names, sites, places, lines, terrain) still needs a build.
+
+    lint: --lint. The same steps as a dry run that writes nothing, on top of lint.source_errors: every problem a
+    build would only report at its end, in seconds. Works before a new region's first build too (what is not yet
+    built has no position, so checks of where things stand wait for the build)."""
     path = OUT / "entities.json"
-    if not path.exists():
+    if not path.exists() and not lint:
         sys.exit("--text needs a finished build in public/data; run a full build first")
-    entities = json.loads(path.read_text(encoding="utf-8"))
+    entities = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     base = base_entities(world)
     # blocs and party internationals come from the registry alone (no region draws them): a new one is added as is
-    for eid in [k for k in base.keys() - entities.keys() if k in world.blocs or k in world.internationals]:
+    for eid in [k for k in base.keys() - entities.keys() if lint or k in world.blocs or k in world.internationals]:
         entities[eid] = dict(base[eid])
+        if lint:
+            lint_checks.UNBUILT.add(eid)
     if missing := sorted(base.keys() - entities.keys()):
         sys.exit(f"--text: {len(missing)} entities are not in the last build ({', '.join(missing[:3])}); run a full build")
     copy_text(base, entities)
@@ -137,10 +146,13 @@ def refresh_text(world: World) -> None:
         warn(msg)
     for msg in military.rank_errors(entities):
         warn(msg)
-    for msg in insignia.build(entities, OUT.parent):  # M266: public/insignia/<id>.svg
-        warn(msg)
+    with tempfile.TemporaryDirectory() as scratch:
+        for msg in insignia.build(entities, Path(scratch) if lint else OUT.parent):  # M266: public/insignia/<id>.svg
+            warn(msg)
     for msg in conflicts.annotate(entities):  # M268
         warn(msg)
+    if lint:
+        return
     log(f"{place_wards(world, entities)} places placed in their wards")
     write_entities(entities)
     log(f"{military.write_zones(entities, OUT)} defence zones")
@@ -148,7 +160,7 @@ def refresh_text(world: World) -> None:
     manifest["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with open(OUT / "manifest.json", "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
-    log("card text, economy and elections refreshed in entities.json")
+    log("card text, economy, elections, forces, people, orders and conflicts refreshed in entities.json")
     log("done")
 
 
@@ -188,7 +200,7 @@ def write_entities(entities: dict) -> None:
     out = {eid: {k: v for k, v in e.items() if k not in BUILD_ONLY_KEYS} for eid, e in entities.items()}
     tmp = OUT / "entities.json.tmp"  # written whole, then swapped in: a failure leaves the last good file
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     tmp.replace(OUT / "entities.json")
 
 
@@ -226,10 +238,16 @@ def overlapping_territories(results: list[dict]) -> list[str]:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="validate the world sources and stop")
-    ap.add_argument("--text", action="store_true", help="refresh only card text and elections in the last build (seconds)")
+    ap.add_argument("--lint", action="store_true",
+                    help="--check, then every card check a build runs at its end (forces, people, orders, insignia, "
+                         "conflicts), as a dry run in seconds; exits 1 on any problem")
+    ap.add_argument("--text", action="store_true",
+                    help="refresh everything a build does after the regions (card text, economy, elections, forces, "
+                         "people, orders, conflicts) in the last build, without rebuilding regions (seconds)")
     ap.add_argument("--fresh", action="store_true", help="ignore cached stages and regions and recompute everything")
     ap.add_argument("--only", nargs="+", metavar="REGION", help="rebuild only these regions (generator name, e.g. cn-vk)")
-    ap.add_argument("--jobs", type=int, default=4, help="regions built at once, one process each (default 4)")
+    ap.add_argument("--jobs", type=int, default=min(os.cpu_count() or 4, 8),
+                    help="regions built at once, one process each (default: one per core, at most 8)")
     args = ap.parse_args()
     world = World()
     errors = world.validate()
@@ -244,13 +262,26 @@ def main():
         f"{len(world.railways)} railways, {len(world.places)} places")
     if args.check:
         return
+    if args.lint:
+        problems = lint_checks.source_errors(world)
+        refresh_text(world, lint=True)
+        problems += common.WARNINGS
+        if lint_checks.UNBUILT:
+            log(f"{len(lint_checks.UNBUILT)} entities are not in the last build yet: checks of where they stand wait for a build")
+        for msg in problems:
+            print("  -", msg)
+        print(f"lint: {len(problems)} problems" if problems else "lint ok")
+        sys.exit(1 if problems else 0)
     if args.text:
         return refresh_text(world)
     base = base_entities(world)
     order = [s["_region"] for s in world.generators]
+    # the largest region is started first, so the longest job is not the one left waiting for a free process
+    size = {s["_region"]: s["frame"]["size_km"][0] * s["frame"]["size_km"][1] * s["frame"].get("scale", 1) ** 2 for s in world.generators}
     with ProcessPoolExecutor(max_workers=max(1, min(args.jobs, len(order)))) as pool:
-        jobs = [pool.submit(region_worker, n, args.fresh, bool(args.only) and n not in args.only) for n in order]
-        found = [j.result() for j in jobs]
+        jobs = {n: pool.submit(region_worker, n, args.fresh, bool(args.only) and n not in args.only)
+                for n in sorted(order, key=lambda n: -size[n])}
+        found = [jobs[n].result() for n in order]
     results, warnings = [], []
     for name, got in zip(order, found):
         if got is None:
@@ -310,34 +341,43 @@ def main():
     for msg in conflicts.annotate(entities):  # M268
         warn(msg)
     dem_bounds = [f(r["frame_bounds"][i] for r in regions) for i, f in enumerate((min, min, max, max))]
-    # the old output stays until every region and every merged step has succeeded
+    # the old output is set aside while the new one is written, and put back if any step of that fails
+    prev = cache.CACHE_DIR / "data.prev"  # not under public/, which the site build copies whole
+    shutil.rmtree(prev, ignore_errors=True)
     if OUT.exists():
-        shutil.rmtree(OUT)
+        OUT.rename(prev)
     OUT.mkdir(parents=True)
-    n, open_water = pack_dem_tiles(staging, OUT / DEM_ARCHIVE, dem_bounds, zooms)
-    shutil.rmtree(staging)
-    log(f"  {n} terrain tiles to zoom {zooms[-1]} in {DEM_ARCHIVE} ({open_water} open water, "
-        f"{(OUT / DEM_ARCHIVE).stat().st_size / 1e6:.0f} MB)")
-    for name, feats in layers.items():
-        write_geojson(f"{name}.geojson", feats)
-    with open(OUT / "graph.json", "w", encoding="utf-8") as f:
-        json.dump(graph, f, separators=(",", ":"))
-    log(f"{place_wards(world, entities)} places placed in their wards")
-    write_entities(entities)
-    log(f"{military.write_zones(entities, OUT)} defence zones")
-    manifest = {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "planet": world.planet,
-        "regions": regions,
-        "dem": {"url": DEM_ARCHIVE, "encoding": "terrarium", "tileSize": TILE_PX, "minzoom": zooms.start, "maxzoom": zooms[-1],
-                "bounds": dem_bounds},
-        "layers": sorted(layers),
-    }
-    with open(OUT / "manifest.json", "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
-    warnings += [{"region": "", "message": m} for m in common.WARNINGS]  # after the merge (crossings)
-    with open(OUT / WARNINGS_FILE, "w", encoding="utf-8") as f:
-        json.dump(warnings, f, ensure_ascii=False, indent=1)
+    try:
+        n, open_water = pack_dem_tiles(staging, OUT / DEM_ARCHIVE, dem_bounds, zooms)
+        shutil.rmtree(staging)
+        log(f"  {n} terrain tiles to zoom {zooms[-1]} in {DEM_ARCHIVE} ({open_water} open water, "
+            f"{(OUT / DEM_ARCHIVE).stat().st_size / 1e6:.0f} MB)")
+        for name, feats in layers.items():
+            write_geojson(f"{name}.geojson", feats)
+        with open(OUT / "graph.json", "w", encoding="utf-8") as f:
+            f.write(json.dumps(graph, separators=(",", ":")))
+        log(f"{place_wards(world, entities)} places placed in their wards")
+        write_entities(entities)
+        log(f"{military.write_zones(entities, OUT)} defence zones")
+        manifest = {
+            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "planet": world.planet,
+            "regions": regions,
+            "dem": {"url": DEM_ARCHIVE, "encoding": "terrarium", "tileSize": TILE_PX, "minzoom": zooms.start, "maxzoom": zooms[-1],
+                    "bounds": dem_bounds},
+            "layers": sorted(layers),
+        }
+        with open(OUT / "manifest.json", "w", encoding="utf-8") as f:
+            json.dump(manifest, f, ensure_ascii=False, indent=2)
+        warnings += [{"region": "", "message": m} for m in common.WARNINGS]  # after the merge (crossings)
+        with open(OUT / WARNINGS_FILE, "w", encoding="utf-8") as f:
+            json.dump(warnings, f, ensure_ascii=False, indent=1)
+    except BaseException:
+        shutil.rmtree(OUT, ignore_errors=True)
+        if prev.exists():
+            prev.rename(OUT)
+        raise
+    shutil.rmtree(prev, ignore_errors=True)
     if warnings:
         log(f"{len(warnings)} build warnings (verify.py fails until they are fixed):")
         for w in warnings:

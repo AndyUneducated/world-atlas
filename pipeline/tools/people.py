@@ -4,6 +4,8 @@
     python pipeline/tools/people.py check    # list who is not registered, without writing
     python pipeline/tools/people.py brief <state id>   # a state's people in card scope, places, parties (JSON), for card writers
     python pipeline/tools/people.py lint <cards.yaml …>  # check card files without building
+    python pipeline/tools/people.py register per_xxxxxx 中文名 "English Name" [per_… 中文名 "English Name" …]
+                                             # register written people (ids from `pipeline/new_id.py per N`)
 
 A drawn person (a minister, a judge, a mayor …) is registered under the draw keys that give that name, and from then on
 the build takes the name from here instead of drawing it, so that nothing added later renames anyone. A person written
@@ -149,8 +151,40 @@ def lint(paths: list[str]) -> int:
     return bad
 
 
+def register(args: list[str]) -> int:
+    """Add written people to the registry: id, Chinese name, English name, three by three. An id or a name already
+    taken is refused. The file is locked while it is appended to, so several writers can run this at once."""
+    import fcntl
+    import re
+    if not args or len(args) % 3:
+        sys.exit('usage: people.py register per_id 中文名 "English Name" …')
+    plain = re.compile(r"[^:#,\[\]{}&*!|>'\"%@`]+")
+    with open(REGISTRY, "r+", encoding="utf-8") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        text = f.read()
+        people = yaml.safe_load(text)["people"]
+        ids, zhs, ens = {p["id"] for p in people}, {p["zh"] for p in people}, {p["en"] for p in people}
+        add, bad = [], []
+        for pid, zh, en in zip(args[0::3], args[1::3], args[2::3]):
+            if not re.fullmatch(f"per_[{B32}]{{6}}", pid) or pid in ids:
+                bad.append(f"{pid}: id malformed or taken (mint another: pipeline/new_id.py per)")
+            elif zh in zhs or en in ens:
+                bad.append(f"{pid}: the name {zh} / {en} is already taken: pick another")
+            else:
+                q = lambda t: t if plain.fullmatch(t) and t.strip() == t else '"' + t.replace('"', '\\"') + '"'  # noqa: E731
+                add.append(f"  - {{id: {pid}, zh: {q(zh)}, en: {q(en)}, written: true}}\n")
+                ids.add(pid), zhs.add(zh), ens.add(en)
+        if add:
+            f.seek(0, 2)
+            f.write(("" if text.endswith("\n") else "\n") + "".join(add))
+    print(f"registered {len(add)}" + ("; refused:\n" + "\n".join(bad) if bad else ""))
+    return len(bad)
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "register":
+        sys.exit(1 if register(sys.argv[2:]) else 0)
     if cmd == "lint":
         sys.exit(1 if lint(sys.argv[2:]) else 0)
     if cmd == "brief":

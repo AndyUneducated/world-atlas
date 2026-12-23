@@ -34,6 +34,8 @@ def prompt(o: dict, style: str) -> str:
 
 
 def main() -> None:
+    if len(sys.argv) < 2 or sys.argv[1] not in ("prompts", "make"):  # a typo must not start drawing every medal
+        sys.exit(__doc__)
     cmd, only = sys.argv[1], set(sys.argv[2:])
     style = yaml.safe_load((ROOT / "world" / "people" / "looks.yaml").read_text(encoding="utf-8"))["_medal_style"]
     js = [{"id": o["id"], "prompt": prompt(o, style), "seed": int(hashlib.sha1(o["id"].encode()).hexdigest()[:8], 16)}

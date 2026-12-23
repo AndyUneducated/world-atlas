@@ -600,13 +600,19 @@ def partition(mask, wx, wy, seeds, targets, cell, tolerance=0.01, rounds=16, sea
     return best, best_err, mask
 
 
-def drop_footholds(city_r: np.ndarray, dist_r: np.ndarray, district_city, city_home=None, dist_home=None) -> tuple[np.ndarray, np.ndarray]:
+def drop_footholds(city_r: np.ndarray, dist_r: np.ndarray, district_city, city_home=None, dist_home=None,
+                   claimed=()) -> tuple[np.ndarray, np.ndarray]:
     """M237: the last pass after the cities and their districts are laid out: a piece of a city beside another city's
     land (within _FOOTHOLD_PX), other than its largest and the one holding its seat (city_home, a (row, col) per
     city), goes to that neighbour, and to the neighbour's nearest district; the same for districts within a city
-    (dist_home). Only such pieces change, so the rest of the layout stays as it was."""
+    (dist_home). Only such pieces change, so the rest of the layout stays as it was. An island the layout gives a
+    district by name (layout.islands; `claimed` holds a (row, col) on each) is no foothold, however near the
+    neighbour's coast it lies."""
     city_r, dist_r = city_r.copy(), dist_r.copy()
     district_city = np.asarray(district_city)
+    named = np.zeros(city_r.shape, bool)
+    for y, x in claimed:
+        named[max(y - _FOOTHOLD_PX, 0):y + _FOOTHOLD_PX + 1, max(x - _FOOTHOLD_PX, 0):x + _FOOTHOLD_PX + 1] = True
 
     def keep(comp, sizes, home):
         main = {1 + int(np.argmax(sizes[1:]))}
@@ -626,6 +632,8 @@ def drop_footholds(city_r: np.ndarray, dist_r: np.ndarray, district_city, city_h
             if k in main:
                 continue
             piece = comp == k
+            if (piece & named).any():
+                continue
             # a piece holding most of one of the city's districts is that district's land, not a foothold
             here = dist_r[piece]
             own = np.flatnonzero(district_city == ci)
@@ -654,6 +662,8 @@ def drop_footholds(city_r: np.ndarray, dist_r: np.ndarray, district_city, city_h
             if k in main:
                 continue
             piece = comp == k
+            if (piece & named).any():
+                continue
             near = ndimage.binary_dilation(piece, iterations=_FOOTHOLD_PX) & ~piece
             nb = dist_r[near]
             nb = nb[(nb >= 0) & (nb != d) & (district_city[np.maximum(nb, 0)] == district_city[d])]

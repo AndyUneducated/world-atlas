@@ -11,8 +11,9 @@ permissions:
   pages: write
   id-token: write
 
+# One run per branch: a newer push to a branch replaces its older run, and a pull request never cancels a deploy.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,8 +33,18 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Type errors first: seconds, where the data build takes minutes.
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc -b
+
       - name: Install pipeline dependencies
         run: pip install -r pipeline/requirements.txt
+
+      - name: Check the sources
+        run: python pipeline/build.py --check
 
       # Region and stage results; build.py checks each one's inputs and code itself, so a stale
       # restore is safe and only the regions that changed are rebuilt.
@@ -69,9 +80,6 @@ jobs:
         run: |
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           PATH="$HOME/.local/bin:$PATH" python pipeline/tiles.py --require
-
-      - name: Install web dependencies
-        run: npm ci
 
       - name: Build site
         run: npm run build

@@ -1,21 +1,29 @@
 """Check the built map data in public/data/ against invariants that earlier bugs broke.
 
-    python pipeline/verify.py   # after build.py, before tiles.py (it reads the GeoJSON tiles.py packs)
+    python pipeline/verify.py                 # after build.py, before tiles.py (it reads the GeoJSON tiles.py packs)
+    python pipeline/verify.py --only people   # only the checks whose title contains "people"
+    python pipeline/verify.py --all           # every offender of a failed check, not the first 20
 
-Each check prints ok or FAIL with the offenders; any FAIL exits 1.
+Each check prints ok or FAIL with the offenders; any FAIL exits 1. A check that crashes is reported as failed
+and the others still run.
 """
 from __future__ import annotations
 
+import argparse
 import json
-import yaml
 import math
+import os
 import re
 import sys
+import traceback
+
+import yaml
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 import shapely
+import shapely.ops
 from shapely import STRtree, points
 from shapely.geometry import Point, shape
 
@@ -25,7 +33,7 @@ from atlas import people  # noqa: E402
 from atlas.common import OUT  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
 from atlas.region import check_expectations  # noqa: E402
-from atlas.world import BACKGROUND_NETWORKS, ROOT, SEGMENTED_NETWORKS, World, zone_of  # noqa: E402
+from atlas.world import BACKGROUND_NETWORKS, ROOT, load_yaml, SEGMENTED_NETWORKS, World, zone_of  # noqa: E402
 from tiles import TILE_LAYERS  # noqa: E402
 from cardcheck import check_bilingual, check_names, check_route_structures, check_site_sizes, check_text_records  # noqa: E402
 
@@ -925,7 +933,7 @@ def check_yaml_nulls() -> dict[str, list[str]]:
             for x in o:
                 walk(x, where)
     for f in sorted((ROOT / "world").rglob("*.yaml")):
-        walk(yaml.safe_load(f.read_text(encoding="utf-8")), str(f.relative_to(ROOT)))
+        walk(load_yaml(f.read_text(encoding="utf-8")), str(f.relative_to(ROOT)))
     return {"no text cut short by a comma": bad}
 
 
@@ -1249,19 +1257,127 @@ def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
             bad.append(f"{name} ({e['ref']}): a road with a card in no explore group ({e.get('network')})")
     return {"the explore list reaches everything": bad}
 
+LINK_TOKEN = re.compile(people.RULES["link"])
+
+
+def check_markup(ents: dict) -> dict[str, list[str]]:
+    """No card text shows link markup to the reader: every [[id]] in the sources became a name or a link the site
+    understands, so no stray `[[` or `]]` (a link written with doubled brackets, or with an id of the wrong shape)
+    is left in any text of entities.json."""
+    bad = []
+
+    def walk(o, eid):
+        if isinstance(o, str):
+            if "[[" in o or "]]" in o:
+                rest = LINK_TOKEN.sub("", o)
+                if "[[" in rest or "]]" in rest:
+                    at = rest.find("[[") if "[[" in rest else rest.find("]]")
+                    bad.append(f"{eid}: …{rest[max(0, at - 12):at + 24]}…")
+        elif isinstance(o, dict):
+            for v in o.values():
+                walk(v, eid)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, eid)
+
+    for eid, e in ents.items():
+        walk(e, eid)
+    return {"no stray link brackets in any text": bad}
+
+
+IMAGE_DIRS = {"portraits": "person", "orders": "order", "conflicts": "conflict", "insignia": "force"}
+
+
+def check_images(ents: dict) -> dict[str, list[str]]:
+    """Every picture a card names is a file the site ships (a portrait, medal, painting or insignia that was never
+    added to git shows as a broken image), and every file in those folders belongs to a card."""
+    public = OUT.parent
+    named = {e[k] for e in ents.values() for k in ("portrait", "image") if e.get(k)}
+    bad = [f"{p}: named by a card, no such file" for p in sorted(named) if not (public / p).is_file()]
+    for folder, kind in IMAGE_DIRS.items():
+        if (public / folder).is_dir():
+            bad += [f"{folder}/{f.name}: no {kind} card uses it" for f in sorted((public / folder).iterdir())
+                    if f.is_file() and not f.name.startswith(".") and f"{folder}/{f.name}" not in named]
+    return {"every card picture is a file and every picture file has a card": bad}
+
+
+MISFILED_KM = 2.0  # a site this far inside another division is filed under the wrong one (sites are up to ~2 km long)
+
+
+def check_place_divisions(ents: dict) -> dict[str, list[str]]:
+    """Every place stands in the division it is filed under (`in`): not more than MISFILED_KM inside another division
+    of the same level. A place off the coast (in no division) is left alone. This is what a card that says "in X
+    county" while the map draws the site in Y county comes down to."""
+    shapes: dict[str, list] = {}
+    for f in load("divisions.geojson")["features"]:
+        did = (f.get("properties") or {}).get("id") or f.get("id")
+        if did in ents and f["geometry"]["type"] in ("Polygon", "MultiPolygon"):
+            shapes.setdefault(did, []).append(shape(f["geometry"]))
+    shapes = {k: shapely.union_all(v) for k, v in shapes.items()}
+    bad = []
+    for e in ents.values():
+        home = (e.get("ancestors") or [None])[0]
+        if e.get("kind") != "place" or not e.get("center") or home not in shapes:
+            continue
+        pt = Point(e["center"])
+        if shapes[home].contains(pt):
+            continue
+        near = shapely.ops.nearest_points(shapes[home], pt)[0]
+        km = math.hypot((near.x - pt.x) * km_per_deg_lon(pt.y), (near.y - pt.y) * KM_PER_DEG_LAT)
+        if km <= MISFILED_KM:
+            continue
+        # the same level anywhere under the same state or territory: a neighbouring city's district counts too
+        other = next((d for d in shapes if d != home and ents[d].get("subtype") == ents[home].get("subtype")
+                      and shapes[d].contains(pt)), None)
+        if other:
+            bad.append(f"{e['id']} {e['names']['zh']}: filed under {ents[home]['names']['zh']} but stands {km:.0f} km away, in {ents[other]['names']['zh']}")
+    return {"every place stands in the division it is filed under": bad}
+
+def checks(world: World, ents: dict, manifest: dict) -> list:
+    """Every check, in the order it is reported. Each returns {title: [offenders]}."""
+    return [
+        lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents),
+        lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents),
+        lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents),
+        lambda: check_stations(ents), lambda: check_place_divisions(ents), lambda: check_expected(world, ents), check_glyphs,
+        lambda: check_models(ents), lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents),
+        lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents),
+        lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
+        check_yaml_nulls, check_name_pools, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes,
+        lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents),
+        lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents),
+        lambda: check_footholds(ents), lambda: check_links(ents), lambda: check_markup(ents), lambda: check_images(ents),
+    ]
+
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--only", metavar="TEXT", help="report only the checks whose title contains this text")
+    ap.add_argument("--all", action="store_true", help="list every offender of a failed check, not the first 20")
+    args = ap.parse_args()
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
-    results = {}
-    for check in (lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents), lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents), lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents), lambda: check_stations(ents),
-                  lambda: check_expected(world, ents), check_glyphs, lambda: check_models(ents),
-                  lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents), lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents), lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-                  check_yaml_nulls, check_name_pools, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes, lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents), lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents), lambda: check_footholds(ents), lambda: check_links(ents)):
-        results.update(check())
-    for what, bad in results.items():
-        print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad[:20]) if bad else ""))
-    sys.exit(1 if any(results.values()) else 0)
+    results: dict[str, list[str]] = {}
+    for n, check in enumerate(checks(world, ents, manifest)):
+        try:  # one check that crashes must not hide what the others found
+            got = check()
+        except Exception:  # noqa: BLE001
+            got = {f"check {n + 1} crashed": traceback.format_exc().strip().splitlines()[-4:]}
+        for title, bad in got.items():
+            if title in results:
+                raise SystemExit(f"two checks report under the same title: {title}")
+            results[title] = bad
+    # a crashed check is always shown: its own title is lost, so --only could not find it
+    shown = {t: b for t, b in results.items() if not args.only or args.only.lower() in t.lower() or t.endswith("crashed")}
+    if not shown:
+        sys.exit(f"--only {args.only}: no check has that in its title")
+    for what, bad in shown.items():
+        print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad if args.all else bad[:20]) if bad else ""))
+        if bad and os.environ.get("GITHUB_ACTIONS"):  # shown on the run's summary page
+            print(f"::error title=verify: {what}::{len(bad)} offenders, first: {bad[0]}")
+    failed = [t for t, b in shown.items() if b]
+    print(f"\n{len(shown) - len(failed)} of {len(shown)} checks passed" + (f"; failed: {'; '.join(failed)}" if failed else ""))
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":

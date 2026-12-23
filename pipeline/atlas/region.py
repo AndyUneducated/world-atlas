@@ -369,7 +369,8 @@ def _partition(x: SimpleNamespace) -> None:
         before = np.bincount(city_r[land & (city_r >= 0)], minlength=len(cities))
         dbefore = np.bincount(dist_r[land & (dist_r >= 0)], minlength=len(districts))
         laid_out = dist_r.copy()  # the districts as laid out, before the pass: the towns keep their places from it
-        city_r, dist_r = drop_footholds(city_r, dist_r, district_city, [px(a) for a in anchors], [px(sd) for sd in dist_seeds])
+        city_r, dist_r = drop_footholds(city_r, dist_r, district_city, [px(a) for a in anchors], [px(sd) for sd in dist_seeds],
+                                        claimed=[px(p) for pts in claims.values() for p in pts])
         after = np.bincount(city_r[land & (city_r >= 0)], minlength=len(cities))
         dafter = np.bincount(dist_r[land & (dist_r >= 0)], minlength=len(districts))
         changed = set(np.flatnonzero(before != after).tolist())
@@ -764,7 +765,7 @@ def _streets(x: SimpleNamespace) -> None:
             mid = geom.interpolate(0.5, normalized=True)
             i = next((i for i, poly in dist_polys.items() if poly.contains(mid)), None)
             if i is None or cities[district_city[i]]["id"] not in sts_of:
-                log(f"  warn real street {rs['names']['en']} is in no district with streets")
+                warn(f"real street {rs['names']['en']} is in no district with streets")
                 continue
             sts_of[cities[district_city[i]]["id"]].append(streets.Street(rs.get("class", "arterial"), ("real", k), geom, i, rs["names"], "canon"))
         log("buildings")
@@ -1207,7 +1208,7 @@ def _export_divisions(x: SimpleNamespace) -> None:
         i = x.ward_city[k]
         mask = x.ward_r == k
         if not mask.any() or x.ward_polys[k].is_empty:
-            log(f"  WARN {w['id']} {w['names']['zh']}: no land")
+            warn(f"{w['id']} {w['names']['zh']}: a ward with no land")
             continue
         pole = pole_of_inaccessibility(mask, g.xs, g.ys)
         add_division(w, x.ward_polys[k], pole, mask, {"color": districts[i]["color"], "city": districts[i]["id"], "rank": 3})
@@ -1751,7 +1752,10 @@ def _export_rail(x: SimpleNamespace) -> None:
                 if kind in ent["structures"]:
                     ent["structures"][kind]["names"] = names
             ent["tech"] = {**rail_std.get("tech", {}), **r.get("tech", {})}
-    log(f"  FAIL lit beyond its own path when clicked: {overruns}" if overruns else "  ok   every route and railway lit only along its own path")
+    if overruns:
+        warn(f"lit beyond its own path when clicked: {overruns}")
+    else:
+        log("  ok   every route and railway lit only along its own path")
     for ml in metro_lines:
         line_km = affinity.scale(ml["geom"], 1 / s, 1 / s, origin=(0, 0))
         entities[ml["id"]] = {

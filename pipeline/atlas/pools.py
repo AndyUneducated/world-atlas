@@ -17,7 +17,7 @@ import collections
 import re
 from pathlib import Path
 
-import yaml
+from .world import load_yaml
 
 from .translit import ranova
 
@@ -35,7 +35,7 @@ WEIGHT = {5: 16, 4: 8, 3: 4, 2: 2, 1: 1}  # draw weight by commonness
 
 def load(paths: list[Path] | None = None) -> list[tuple[Path, dict]]:
     paths = paths or sorted(POOLS.glob("*.yaml"))
-    return [(p, yaml.safe_load(open(p, encoding="utf-8")) or {}) for p in paths]
+    return [(p, load_yaml(open(p, encoding="utf-8")) or {}) for p in paths]
 
 
 def entries(doc: dict):

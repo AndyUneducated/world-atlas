@@ -22,11 +22,10 @@ from pathlib import Path
 
 import numpy as np
 import shapely
-import yaml
 from shapely.geometry import LineString, MultiPoint, Point
 from shapely.ops import substring
 
-from .world import NAME_LANGS
+from .world import NAME_LANGS, load_yaml
 
 CLASSES = ("arterial", "collector", "local")
 MIN_PIECE_KM = {"arterial": 0.2, "collector": 0.12, "local": 0.06}
@@ -265,7 +264,7 @@ class Namer:
         """themes: stems for themes of this city alone (a nation's people and symbols); numbered_max: the highest
         ordinal of a numbered street (经十二路); without it a city that runs out of names numbers on."""
         self.langs = langs
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = load_yaml(path.read_text(encoding="utf-8"))
         self.suffixes = {cls: [_row(s) for s in rows] for cls, rows in data["suffixes"].items()}
         self.themes = {t: [_row(s) for s in rows] for t, rows in data["themes"].items()}
         self.themes["places"] = places
