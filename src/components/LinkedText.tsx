@@ -21,6 +21,13 @@ export function LinkedText({ text, lang, data: given, self }: { text: string; la
 
 function link(text: string, lang: Lang, data: AtlasData, self: string | undefined, select: (id: string) => void): ReactNode[] {
   const names = personNames(data)[lang];
+  // "3rd Infantry Division" is a name several states' armies could use: it links only on a card of the force's own state
+  const card = data.entities[useAtlas.getState().selectedId ?? ""];
+  const home = card && (card.kind === "bloc" || card.kind === "conflict" ? undefined : (card.state ?? [card.id, ...(card.ancestors ?? [])].find((a) => data.entities[a]?.subtype === "country")));
+  const elsewhere = (id: string, name: string) => {
+    const e = data.entities[id];
+    return e?.kind === "force" && !!home && e.state !== home && /^(?:\d|第)/.test(name);
+  };
   const button = (key: string | number, id: string, label: string) => (
     <button key={key} onClick={() => select(id)} className={LINK}>
       {label}
@@ -32,7 +39,7 @@ function link(text: string, lang: Lang, data: AtlasData, self: string | undefine
     let last = 0;
     for (const m of s.matchAll(names.re)) {
       const id = names.ids.get(m[1]);
-      if (!id || id === self) continue;
+      if (!id || id === self || elsewhere(id, m[1])) continue;
       out.push(s.slice(last, m.index));
       out.push(button(`n${base + (m.index ?? 0)}`, id, m[1]));
       last = (m.index ?? 0) + m[1].length;

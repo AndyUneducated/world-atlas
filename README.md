@@ -16,7 +16,7 @@ territories, among them North Viking Island (北维京岛领地) and the Viking 
 about 1,500 km south-east of California shared by 30 nations in three blocs, and claimed
 whole by the United Republic it once was, now a government in exile; and Vedra (维德拉岛), an
 island of some 570,000 km² north-east of Ranova shared by seven states. Every place, route, party and
-organisation has a card, and so do more than 4,500 people (heads of state and government, ministers, judges, state
+organisation has a card, and so do more than 4,700 people (heads of state and government, ministers, judges, state
 officers, party leaders, commanders and their staffs), each with a career from birth and a portrait drawn by a
 local image model; the 992 armed forces, 291 orders and decorations and 14 wars and conflicts have cards too.
 
