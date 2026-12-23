@@ -2,9 +2,12 @@ import { useAtlas, useCursor } from "../store";
 
 const NICE = [1, 2, 5];
 
-function scaleBar(metersPerPixel: number, maxPx = 96) {
+/** The bar is at most this wide. */
+const SCALE_MAX_PX = 96;
+
+function scaleBar(metersPerPixel: number) {
   if (!metersPerPixel) return { px: 0, label: "" };
-  const maxM = metersPerPixel * maxPx;
+  const maxM = metersPerPixel * SCALE_MAX_PX;
   const pow = 10 ** Math.floor(Math.log10(maxM));
   const step = [...NICE].reverse().find((n) => n * pow <= maxM) ?? 1;
   const m = step * pow;

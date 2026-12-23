@@ -21,8 +21,8 @@ export interface LayerToggles {
   metro: boolean;
   buildings: boolean;
   skyways: boolean;
-  /** M229: the armed forces' defence zones; M241: each tier on its own switch (1 the outermost). */
-  zones: boolean;
+  /** M229: the armed forces' defence zones; M241: each tier on its own switch (1 the outermost). The zones are
+   * shown while any tier is on (see zonesShown). */
   zones1: boolean;
   zones2: boolean;
   zones3: boolean;
@@ -125,14 +125,14 @@ const STORAGE = { appearance: "atlas.appearance", layers: "atlas.layers.v2", dis
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 /** localStorage may be blocked (private browsing, a sandbox) or full: reading falls back, writing is skipped. */
-function storageGet(key: string): string | null {
+export function storageGet(key: string): string | null {
   try {
     return localStorage.getItem(key);
   } catch {
     return null;
   }
 }
-function storageSet(key: string, value: string) {
+export function storageSet(key: string, value: string) {
   try {
     localStorage.setItem(key, value);
   } catch {
@@ -169,17 +169,25 @@ const DEFAULT_LAYERS: LayerToggles = {
   metro: false,
   buildings: true,
   skyways: true,
-  zones: false,
-  zones1: true,
-  zones2: true,
+  zones1: false,
+  zones2: false,
   zones3: false,
 };
+/** Whether any defence zone is drawn: the tiers' switches stand for the layer. */
+export const zonesShown = (l: LayerToggles) => l.zones1 || l.zones2 || l.zones3;
 /** Settings saved before the boundary levels had a switch each (one switch and a level, city lines needing it on,
  * district lines needing both) become the four switches they showed. */
 function migrateLines(l: LayerToggles & { boundaries?: boolean }): LayerToggles {
   if (l.boundaries === undefined) return l;
   const { boundaries, ...rest } = l;
   return { ...rest, nationLines: boundaries, provinceLines: boundaries, cityLines: boundaries && rest.cityLines, districtLines: boundaries && rest.cityLines && rest.districtLines };
+}
+/** Settings saved while the zones had a switch of their own over the tiers': off, no tier was drawn whatever the
+ * tiers' switches said, so they are saved as off. */
+function migrateZones(l: LayerToggles & { zones?: boolean }): LayerToggles {
+  if (l.zones === undefined) return l;
+  const { zones, ...rest } = l;
+  return zones ? rest : { ...rest, zones1: false, zones2: false, zones3: false };
 }
 const DEFAULT_DISPLAY: DisplayToggles = { legend: false, scalePosition: false, zoomButtons: false };
 
@@ -192,7 +200,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   selectedId: initial.sel ?? null,
   selectionNonce: 0,
   fitSelection: true,
-  layers: migrateLines(readStored(STORAGE.layers, DEFAULT_LAYERS)),
+  layers: migrateZones(migrateLines(readStored(STORAGE.layers, DEFAULT_LAYERS))),
   display: readStored(STORAGE.display, DEFAULT_DISPLAY),
   route: { from: null, to: null },
   measure: null,
@@ -202,22 +210,31 @@ export const useAtlas = create<AtlasState>((set) => ({
   highlight: null,
   setHighlight: (highlight) => set({ highlight }),
   setRoute: (patch) => set((s) => ({ route: { ...s.route, ...patch } })),
-  setData: (data) => set({ data }),
+  // a selection read from the link before the data came (#sel=…) is dropped if nothing has that id
+  setData: (data) => set((s) => ({ data, selectedId: s.selectedId !== null && !data.entities[s.selectedId] ? null : s.selectedId })),
   setMap: (map) => set({ map }),
   setAppearance: (a) => {
     storageSet(STORAGE.appearance, a);
     set({ appearance: a, theme: resolveTheme(a) });
   },
   setLang: (lang) => set({ lang }),
-  select: (id, opts) =>
+  select: (picked, opts) =>
     set((s) => {
+      // an id nothing answers to (a map feature without a card) selects nothing, so no empty card is laid out
+      const id = picked !== null && s.data && !s.data.entities[picked] ? null : picked;
       const fit = opts?.fit ?? true;
       let back = s.back;
-      if (id === null || !fit) back = [];
-      else if (id !== s.selectedId && (s.selectedId !== null || opts?.list)) {
+      if (id === null || !fit) {
+        // a new history: the entries pushed so far no longer lead anywhere
+        if (back.length || forward.length) historyEra++;
+        back = [];
+        forward.length = 0;
+      } else if (id !== s.selectedId && (s.selectedId !== null || opts?.list)) {
         const scroll = scroller && scroller.id === s.selectedId ? scroller.el.scrollTop : 0;
         back = [...s.back, { id: s.selectedId, card: { open: s.cardView.open, scroll }, list: opts?.list }];
-        window.history.pushState({ atlasBack: back.length }, "");
+        // the entry being left is marked too, so Back from the new one is known to belong to this history
+        window.history.replaceState(historyMark(s.back.length), "");
+        window.history.pushState(historyMark(back.length), "");
         forward.length = 0;
       }
       const cardView = id === s.selectedId ? s.cardView : FRESH_CARD;
@@ -236,8 +253,6 @@ export const useAtlas = create<AtlasState>((set) => ({
   toggleLayer: (key) =>
     set((s) => {
       const layers = { ...s.layers, [key]: !s.layers[key] };
-      // the zone tiers' switches stand for the layer: it is on while any tier is
-      if (key === "zones1" || key === "zones2" || key === "zones3") layers.zones = layers.zones1 || layers.zones2 || layers.zones3;
       storageSet(STORAGE.layers, JSON.stringify(layers));
       return { layers };
     }),
@@ -249,13 +264,19 @@ export const useAtlas = create<AtlasState>((set) => ({
     }),
 }));
 
-/** Cards left by the browser's Back, for its Forward; cleared when a new card is opened. */
+/** Cards left by the browser's Back, for its Forward; cleared when a new card is opened or the history starts over. */
 const forward: BackEntry[] = [];
+/** Which run of cards a history entry belongs to: a map click or closing the card starts a new run, and entries of
+ * an earlier run (or an earlier page load, hence the clock) are passed over by Back and Forward. */
+let historyEra = Date.now();
+const historyMark = (depth: number) => ({ atlasBack: depth, atlasEra: historyEra });
 
 window.addEventListener("popstate", (ev) => {
   const s = useAtlas.getState();
-  // each pushed history entry records how many cards were behind it: fewer than now is Back, more is Forward
-  const depth = typeof ev.state?.atlasBack === "number" ? ev.state.atlasBack : 0;
+  // each marked history entry records how many cards were behind it: fewer than now is Back, more is Forward
+  const mark = ev.state as { atlasBack?: unknown; atlasEra?: unknown } | null;
+  if (typeof mark?.atlasBack !== "number" || mark.atlasEra !== historyEra) return;
+  const depth = mark.atlasBack;
   const here: BackEntry = { id: s.selectedId, card: { open: s.cardView.open, scroll: 0 } };
   let entry: BackEntry | undefined;
   let back = s.back;
@@ -267,7 +288,6 @@ window.addEventListener("popstate", (ev) => {
     entry = forward.pop();
     if (entry) back = [...back, here];
   }
-  // entries left behind after a map click started a new history have nothing to go back to
   if (!entry) return;
   const to = entry;
   useAtlas.setState((st) => ({

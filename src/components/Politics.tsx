@@ -260,7 +260,7 @@ const BASIS_NAMES: Record<ChamberBasis, Localized> = {
 };
 
 /** A chamber of fixed seats: its seating, its groups and, for a further chamber, how it is filled and what it may do. */
-export function FixedChamberView({
+function FixedChamberView({
   leg,
   lang,
 }: {
@@ -342,7 +342,7 @@ export function FixedChamberView({
 }
 
 /** A legislature's further chambers, one under another, and how the chambers settle a disagreement. */
-export function FurtherChambers({
+function FurtherChambers({
   chambers,
   relations,
   lang,

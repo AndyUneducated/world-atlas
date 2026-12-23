@@ -31,5 +31,6 @@ export function writeUrl(state: UrlState) {
     params.set("map", parts.join("/"));
   }
   const hash = `#${params.toString().replace(/%2F/g, "/")}`;
-  if (hash !== window.location.hash) window.history.replaceState(null, "", hash);
+  // the entry's own state is kept: the store marks each entry with its place among the cards, for Back and Forward
+  if (hash !== window.location.hash) window.history.replaceState(window.history.state, "", hash);
 }

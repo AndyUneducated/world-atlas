@@ -4,7 +4,7 @@ import { t, type StringKey } from "../lib/i18n";
 import { DENSITY_BREAKS } from "../lib/style";
 import { BUILDING_CLASSES, LANDCOVER_CLASSES, THEMES, type MapTheme } from "../lib/themes";
 import type { Entity, Lang } from "../lib/types";
-import { useAtlas, type LayerToggles } from "../store";
+import { useAtlas, zonesShown, type LayerToggles } from "../store";
 import { RouteShield } from "./RouteShield";
 
 function Heading({ children, unit }: { children: React.ReactNode; unit?: string }) {
@@ -131,9 +131,9 @@ function LegendBody({ m, layers, lang }: { m: MapTheme; layers: LayerToggles; la
           <Row label={t("city", lang)} swatch={<span className="size-2.5 rounded-full" style={{ background: m.cityDot.fill, boxShadow: `0 0 0 1.5px ${m.cityDot.stroke}` }} />} />
           {layers.nationLines && <Row label={t("boundaryNation", lang)} swatch={<LineSwatch color={m.admin} casing={m.label.halo} width={2.4} />} />}
           {layers.provinceLines && <Row label={t("boundaryProvince", lang)} swatch={<LineSwatch color={m.admin} width={1.6} dash="8 2.5 1.3 2.5" />} />}
-          {layers.cityLines && <Row label={t("boundaryCity", lang)} swatch={<LineSwatch color={m.cityLine.color} width={1.1} dash="4.4 2.6" />} />}
-          {layers.districtLines && <Row label={t("boundaryDistrict", lang)} swatch={<LineSwatch color={m.districtLine.color} width={1.4} dash="0.1 3.4" />} />}
-          {layers.zones && (
+          {layers.cityLines && <Row label={t("boundaryCity", lang)} swatch={<LineSwatch color={m.admin} width={1.1} dash="4.4 2.6" />} />}
+          {layers.districtLines && <Row label={t("boundaryDistrict", lang)} swatch={<LineSwatch color={m.admin} width={1.4} dash="0.1 3.4" />} />}
+          {zonesShown(layers) && (
             <>
               <Row label={t("zoneLand", lang)} swatch={<LineSwatch color={m.zone.land} width={1.8} dash="4 2" />} />
               <Row label={t("zoneSea", lang)} swatch={<LineSwatch color={m.zone.sea} width={1.8} dash="4 2" />} />

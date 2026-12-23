@@ -1,5 +1,4 @@
-import type { Feature, FeatureCollection } from "geojson";
-import { EMPTY_FC } from "./data";
+import type { Feature } from "geojson";
 import type { AtlasData, LayerFile } from "./types";
 
 /** route-shared holds the stretches a route runs along lines drawn under another route's id, so a route lights up end to end. */
@@ -18,9 +17,4 @@ export function indexFeatures(data: AtlasData): Map<string, Feature[]> {
     }
   }
   return out;
-}
-
-/** The focused features, drawn as an outline with a glow. */
-export function buildFocus(features: Feature[] | undefined): FeatureCollection {
-  return features?.length ? { type: "FeatureCollection", features } : EMPTY_FC;
 }

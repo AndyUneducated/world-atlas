@@ -25,9 +25,12 @@ export const DENSITY_BREAKS = [50, 150, 400, 1200, 3000];
 /** Invisible layers used for hit-testing clicks and hovers. */
 export const HIT_LAYERS = {
   road: "hit-road",
+  cityRoad: "hit-road-city",
   street: "hit-street",
   landmark: "hit-landmark",
+  site: "hit-landmark-site",
   rail: "hit-rail",
+  metro: "hit-rail-metro",
   station: "hit-station",
   metroStation: "hit-metro-station",
   river: "hit-river",
@@ -38,7 +41,7 @@ export const HIT_LAYERS = {
 /** The defence-zone names, one layer per tier (M241); clicking one opens its force's card (M236). */
 export const ZONE_LABEL_LAYERS = ["zone-label-1", "zone-label-2", "zone-label-3"] as const;
 /** From this zoom a first-tier defence zone's name carries its force's insignia (M271). */
-export const INSIGNIA_MIN_ZOOM = 6;
+const INSIGNIA_MIN_ZOOM = 6;
 /** The map image id of a force's insignia. */
 export const insigniaImageId = (forceId: string) => `insignia|${forceId}`;
 
@@ -48,8 +51,15 @@ const TERRITORY_LABEL_MAX = 7;
 const CITY_LABEL_MAX = 12.2;
 const DISTRICT_LABEL_MIN = 7.4;
 const DISTRICT_LABEL_MAX = 15;
+/** Where the lines and grounds that can be clicked first appear; their hit layers start at the same zoom. */
+const CITY_ROAD_MIN_ZOOM = 7.6;
+const METRO_MIN_ZOOM = 9.6;
+const FACILITY_MIN_ZOOM = 9.4;
+const SITE_MIN_ZOOM = 12;
 const fadeOut = (z: number): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], z - 0.6, 1, z, 0];
 
+/** Names of the few places drawn as a name alone (a research or ranger station out in the wild); a hit target too. */
+export const PLACE_LABEL_LAYER = "place-label";
 /** Road sign layers, which double as hit targets for their road. */
 export const SHIELD_LAYERS = ["road-shield", "road-shield-primary"];
 /** Name labels of the territory, cities and districts: the only way to pick a division on the map. */
@@ -106,8 +116,12 @@ export function buildStyle(opts: {
   /** Where a layer's features come from: the tile archive, or the layer's own GeoJSON source. */
   const from = (name: LayerFile) => (tiled.has(name) ? { source: "tiles", "source-layer": name } : { source: name });
 
+  // The four largest layers are given to the map by address, not as the loaded object: the map fetches them itself
+  // (from the browser's cache), and a style change compares two short strings instead of walking tens of megabytes.
+  // The loaded copies in data.layers still serve the selection outline (focus.ts) and the colours (data.ts).
+  const layerUrl = (name: LayerFile) => `${BASE_URL}data/${name}.geojson`;
   const sources: Record<string, SourceSpecification> = {
-    divisions: { type: "geojson", data: data.layers.divisions, promoteId: "id" },
+    divisions: { type: "geojson", data: layerUrl("divisions"), promoteId: "id" },
     labels: { type: "geojson", data: data.layers.labels },
     water: { type: "geojson", data: data.layers.water, promoteId: "id" },
     "rivers-named": { type: "geojson", data: data.layers["rivers-named"], promoteId: "id" },
@@ -119,7 +133,6 @@ export function buildStyle(opts: {
     highlight: { type: "geojson", data: highlight },
     graticule: { type: "geojson", data: graticule },
     places: { type: "geojson", data: data.layers.places },
-    coast: { type: "geojson", data: data.layers.coast, promoteId: "id" },
     glaciers: { type: "geojson", data: data.layers.glaciers },
     dem: {
       type: "raster-dem",
@@ -134,17 +147,19 @@ export function buildStyle(opts: {
   for (const name of ["bathymetry", "landcover", "rivers", "streets", "buildings", "parks"] as const) {
     if (!tiled.has(name)) sources[name] = { type: "geojson", data: data.layers[name] };
   }
-  sources["streets-named"] = { type: "geojson", data: data.layers["streets-named"], promoteId: "id" };
-  sources.landmarks = { type: "geojson", data: data.layers.landmarks, promoteId: "id" };
+  sources["streets-named"] = { type: "geojson", data: layerUrl("streets-named"), promoteId: "id" };
+  sources.landmarks = { type: "geojson", data: layerUrl("landmarks"), promoteId: "id" };
   sources.skyways = { type: "geojson", data: data.layers.skyways };
-  sources.zones = { type: "geojson", data: data.layers.zones };
+  sources.zones = { type: "geojson", data: layerUrl("zones") };
   sources.rail = { type: "geojson", data: data.layers.rail };
   sources.stations = { type: "geojson", data: data.layers.stations };
   if (tiles) sources.tiles = { type: "vector", url: `pmtiles://${BASE_URL}data/${tiles.url}` };
 
   const isSubtype = (s: string): ExpressionSpecification => ["==", ["get", "subtype"], s];
   const isKind = (k: string): ExpressionSpecification => ["==", ["get", "kind"], k];
-  // division features rank 0 (a territory's land), 1 (its cities, or a state) and 2 (districts, or a state's cities)
+  // division features carry a rank: 0 a landmass (a territory's, a country's or an island's land), 1 a state, its
+  // first-level unit or a territory's city, 2 a state's city or a territory's district, 3 a state city's district or
+  // county; the choropleth colours rank 2
   const isLand: ExpressionSpecification = ["==", ["get", "land"], true];
   const isLeaf: ExpressionSpecification = ["==", ["get", "rank"], 2];
   const isState: ExpressionSpecification = ["all", isSubtype("country"), ["==", ["get", "rank"], 1]];
@@ -215,7 +230,7 @@ export function buildStyle(opts: {
     const layout = buildingsLayout;
     const isPart = (kind: string): ExpressionSpecification => ["all", isFacility, ["==", ["get", "part"], kind]];
     return [
-      { id: "facility-grounds", type: "fill", source: "landmarks", minzoom: 9.4, filter: ["all", ["has", "id"], isFacility], layout, paint: { "fill-color": f.grounds, "fill-opacity": fadeIn(9.4, 0.9) } },
+      { id: "facility-grounds", type: "fill", source: "landmarks", minzoom: FACILITY_MIN_ZOOM, filter: ["all", ["has", "id"], isFacility], layout, paint: { "fill-color": f.grounds, "fill-opacity": fadeIn(FACILITY_MIN_ZOOM, 0.9) } },
       { id: "facility-green", type: "fill", source: "landmarks", minzoom: 9.4, filter: isPart("green"), layout, paint: { "fill-color": f.green, "fill-opacity": fadeIn(9.4) } },
       { id: "facility-vine-red", type: "fill", source: "landmarks", minzoom: 10.5, filter: isPart("vine_red"), layout, paint: { "fill-color": f.vineRed, "fill-opacity": fadeIn(10.5) } },
       { id: "facility-vine-white", type: "fill", source: "landmarks", minzoom: 10.5, filter: isPart("vine_white"), layout, paint: { "fill-color": f.vineWhite, "fill-opacity": fadeIn(10.5) } },
@@ -264,7 +279,7 @@ export function buildStyle(opts: {
         id: "landmark-grounds",
         type: "fill",
         source: "landmarks",
-        minzoom: 12,
+        minzoom: SITE_MIN_ZOOM,
         filter: isSite,
         layout,
         paint: {
@@ -378,7 +393,7 @@ export function buildStyle(opts: {
       layout: { visibility: visible(layers.districtLines), "line-join": "round", "line-cap": "round" },
       // the finest line: dotted
       paint: {
-        "line-color": m.districtLine.color,
+        "line-color": m.admin,
         "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 7.4, 0.95, 12, m.districtLine.width * 2],
         "line-dasharray": [0.1, 2.4],
         "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.65, 7, 1],
@@ -395,14 +410,14 @@ export function buildStyle(opts: {
     filter: isSubtype("locality"),
     layout: { visibility: visible(layers.cityLines), "line-join": "round" },
     paint: {
-      "line-color": m.cityLine.color,
+      "line-color": m.admin,
       "line-opacity": 0.85,
       "line-dasharray": [4, 2.4],
       "line-width": ["interpolate", ["linear"], ["zoom"], 5, m.cityLine.width * 0.6, 10, m.cityLine.width * 1.6],
     },
   });
   // A state's first-level unit (a province, autonomous region or colony laid out as a unit, M149): a dash-dot line,
-  // between a city's thin solid line and a nation's broad one.
+  // between a city's short-dashed line and a nation's broad solid one.
   style.push({
     id: "province-line-casing",
     type: "line",
@@ -521,8 +536,8 @@ export function buildStyle(opts: {
   // fine dotted edge alone. Each tier has its own switch; a name carries its unit's echelon mark (XX a division).
   const isArea: ExpressionSpecification = ["!", ["has", "label_of"]];
   const zoneColor: ExpressionSpecification = ["match", ["get", "branch"], "sea", m.zone.sea, "security", m.zone.security, m.zone.land];
-  const tier: ExpressionSpecification = ["coalesce", ["get", "tier"], 1];
-  const tiersOn = ([1, 2, 3] as const).filter((k) => layers.zones && layers[`zones${k}` as const]);
+  const tier: ExpressionSpecification = ["get", "tier"];
+  const tiersOn = ([1, 2, 3] as const).filter((k) => layers[`zones${k}` as const]);
   const tierFilter: ExpressionSpecification = ["in", tier, ["literal", tiersOn]];
   const zoneVis = visible(tiersOn.length > 0);
   style.push(
@@ -574,7 +589,7 @@ export function buildStyle(opts: {
     ),
   );
   const roadTiers = [
-    { id: "city-road", network: ROAD_NETWORKS.cityRoads, s: m.cityRoad, on: layers.cityRoads, casing: 1.2, fill: 0.7, minzoom: 7.6 },
+    { id: "city-road", network: ROAD_NETWORKS.cityRoads, s: m.cityRoad, on: layers.cityRoads, casing: 1.2, fill: 0.7, minzoom: CITY_ROAD_MIN_ZOOM },
     { id: "territorial-highway", network: ROAD_NETWORKS.territorialHighway, s: m.territorialExpressway, on: layers.territorialHighway, casing: 1.3, fill: 0.75, minzoom: 0 },
     { id: "territorial-expressway", network: ROAD_NETWORKS.territorialExpressway, s: m.territorialExpressway, on: layers.territorialExpressway, casing: 1.6, fill: 1, minzoom: 0 },
     { id: "national-expressway", network: ROAD_NETWORKS.nationalExpressway, s: m.nationalExpressway, on: layers.nationalExpressway, casing: 1.8, fill: 1.2, minzoom: 0 },
@@ -597,10 +612,10 @@ export function buildStyle(opts: {
   const railWidth = (base: number): ExpressionSpecification => ["interpolate", ["exponential", 1.5], ["zoom"], 6, base * 0.45, 10, base, 14, base * 2.2];
   const metroLine: ExpressionSpecification = ["all", ["==", ["get", "network"], "metro"], ["==", ["get", "role"], "line"]];
   const railTrack: ExpressionSpecification = ["==", ["get", "role"], "track"];
-  const metroFade: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 9.6, 0, 10.4, 1];
+  const metroFade: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], METRO_MIN_ZOOM, 0, 10.4, 1];
   style.push(
-    { id: "metro-casing", type: "line", source: "rail", minzoom: 9.6, filter: metroLine, layout: roadLayout(layers.metro), paint: { "line-color": rs.metroCasing, "line-width": railWidth(4.6), "line-opacity": metroFade } },
-    { id: "metro-line", type: "line", source: "rail", minzoom: 9.6, filter: metroLine, layout: roadLayout(layers.metro), paint: { "line-color": ["get", "color"], "line-width": railWidth(2.8), "line-opacity": metroFade } },
+    { id: "metro-casing", type: "line", source: "rail", minzoom: METRO_MIN_ZOOM, filter: metroLine, layout: roadLayout(layers.metro), paint: { "line-color": rs.metroCasing, "line-width": railWidth(4.6), "line-opacity": metroFade } },
+    { id: "metro-line", type: "line", source: "rail", minzoom: METRO_MIN_ZOOM, filter: metroLine, layout: roadLayout(layers.metro), paint: { "line-color": ["get", "color"], "line-width": railWidth(2.8), "line-opacity": metroFade } },
     { id: "rail-casing", type: "line", source: "rail", filter: railTrack, layout: { ...roadLayout(layers.railways), "line-cap": "butt" }, paint: { "line-color": rs.casing, "line-width": railWidth(3.4), "line-opacity": tunnelFade } },
     { id: "rail-ticks", type: "line", source: "rail", minzoom: 8, filter: railTrack, layout: { ...roadLayout(layers.railways), "line-cap": "butt" }, paint: { "line-color": rs.fill, "line-width": railWidth(1.6), "line-dasharray": [3, 3], "line-opacity": tunnelFade } },
   );
@@ -625,6 +640,7 @@ export function buildStyle(opts: {
     ...(layers.cityRoads ? ROAD_NETWORKS.cityRoads : []),
   ];
   const roadShown: ExpressionSpecification = ["in", ["get", "network"], ["literal", shownNetworks]];
+  const isCityRoad: ExpressionSpecification = ["in", ["get", "network"], ["literal", ROAD_NETWORKS.cityRoads]];
   style.push(
     {
       id: "hover-line",
@@ -642,21 +658,41 @@ export function buildStyle(opts: {
     ...litLine("highlight", "highlight", 4.5, 9, true),
   );
 
-  // Invisible hit targets.
+  // Invisible hit targets. Each answers only where its lines or grounds are drawn, so it starts at the zoom they do:
+  // city roads with city-road, metro lines with metro-line, a facility's grounds with facility-grounds and other
+  // sites with landmark-grounds.
   style.push(
     {
       id: HIT_LAYERS.road,
       type: "line",
       source: "roads",
-      filter: roadShown,
+      filter: ["all", roadShown, ["!", isCityRoad]],
+      paint: { "line-width": 12, "line-opacity": 0 },
+    },
+    {
+      id: HIT_LAYERS.cityRoad,
+      type: "line",
+      source: "roads",
+      minzoom: CITY_ROAD_MIN_ZOOM,
+      filter: isCityRoad,
+      layout: { visibility: visible(layers.cityRoads) },
       paint: { "line-width": 12, "line-opacity": 0 },
     },
     {
       id: HIT_LAYERS.landmark,
       type: "fill",
       source: "landmarks",
-      minzoom: 9.4,
-      filter: ["has", "id"],
+      minzoom: FACILITY_MIN_ZOOM,
+      filter: ["all", ["has", "id"], isFacility],
+      layout: { visibility: visible(layers.buildings) },
+      paint: { "fill-opacity": 0 },
+    },
+    {
+      id: HIT_LAYERS.site,
+      type: "fill",
+      source: "landmarks",
+      minzoom: SITE_MIN_ZOOM,
+      filter: ["all", ["has", "id"], ["!", isFacility]],
       layout: { visibility: visible(layers.buildings) },
       paint: { "fill-opacity": 0 },
     },
@@ -664,7 +700,17 @@ export function buildStyle(opts: {
       id: HIT_LAYERS.rail,
       type: "line",
       source: "rail",
-      filter: ["all", ["==", ["get", "role"], "line"], ["in", ["get", "network"], ["literal", [...(layers.railways ? ["intercity_rail", "freight_rail"] : []), ...(layers.metro ? ["metro"] : [])]]]],
+      filter: ["all", ["==", ["get", "role"], "line"], ["in", ["get", "network"], ["literal", ["intercity_rail", "freight_rail"]]]],
+      layout: { visibility: visible(layers.railways) },
+      paint: { "line-width": 10, "line-opacity": 0 },
+    },
+    {
+      id: HIT_LAYERS.metro,
+      type: "line",
+      source: "rail",
+      minzoom: METRO_MIN_ZOOM,
+      filter: metroLine,
+      layout: { visibility: visible(layers.metro) },
       paint: { "line-width": 10, "line-opacity": 0 },
     },
     { id: HIT_LAYERS.street, type: "line", source: "streets-named", minzoom: 11, layout: { visibility: visible(layers.cityRoads) }, paint: { "line-width": 10, "line-opacity": 0 } },
@@ -1027,7 +1073,8 @@ export function buildStyle(opts: {
     },
     ...stationLayers(),
     {
-      id: "place-label",
+      // a place with no grounds of its own is drawn as its name alone, set on its point
+      id: PLACE_LABEL_LAYER,
       type: "symbol",
       source: "places",
       minzoom: 9,
@@ -1036,8 +1083,6 @@ export function buildStyle(opts: {
         "text-field": name(lang),
         "text-font": FONT.medium,
         "text-size": 11.5,
-        "text-anchor": "top",
-        "text-offset": [0, 1.9],
       },
       paint: { "text-color": m.label.text, ...halo },
     },

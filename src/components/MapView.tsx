@@ -3,16 +3,16 @@ import type { GeoJSONSource } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import { useEffect, useMemo, useRef } from "react";
-import type { FeatureCollection } from "geojson";
+import type { Feature, FeatureCollection } from "geojson";
 import { cardPadding, homePadding } from "../lib/viewport";
 import { BASE_URL, EMPTY_FC } from "../lib/data";
 import { conflictFocusIds } from "./Conflict";
-import { buildFocus, indexFeatures } from "../lib/focus";
+import { indexFeatures } from "../lib/focus";
 import { effectiveStep, graticuleFeatures, specialNames, viewOf } from "../lib/graticule";
 import { t } from "../lib/i18n";
 import { measureFeatures } from "../lib/measure";
 import { useRoute } from "../lib/useRoute";
-import { buildStyle, DIVISION_LABEL_LAYERS, HIT_LAYERS, insigniaImageId, ZONE_LABEL_LAYERS, LANDFORM_LABEL_LAYERS, SHIELD_LAYERS } from "../lib/style";
+import { buildStyle, DIVISION_LABEL_LAYERS, HIT_LAYERS, insigniaImageId, ZONE_LABEL_LAYERS, LANDFORM_LABEL_LAYERS, PLACE_LABEL_LAYER, SHIELD_LAYERS } from "../lib/style";
 import { drawShield, shieldImageId } from "../lib/shields";
 import { THEMES } from "../lib/themes";
 import type { Entity } from "../lib/types";
@@ -70,9 +70,10 @@ function loadInsignia(forceId: string): Promise<ImageData | null> {
   return p;
 }
 
-async function addInsignia(map: maplibregl.Map, id: string) {
+/** `live` says whether the map is still there once the image has loaded: the view may have been taken down meanwhile. */
+async function addInsignia(map: maplibregl.Map, id: string, live: () => boolean) {
   const data = await loadInsignia(id.slice(insigniaImageId("").length));
-  if (data && !map.hasImage(id)) map.addImage(id, data, { pixelRatio: 2 });
+  if (data && live() && !map.hasImage(id)) map.addImage(id, data, { pixelRatio: 2 });
 }
 
 /** Summit triangle with a snow cap, or the pass mark ")(" used on topographic maps. */
@@ -140,12 +141,16 @@ function graticuleFc(map: maplibregl.Map): FeatureCollection {
   return graticuleFeatures(effectiveStep(graticule, view), view, specialNames(t, lang));
 }
 
-/** Sets a GeoJSON source's data now if the style has loaded, else once it has; a function is read only then. */
-function setSourceData(map: maplibregl.Map, id: string, fc: FeatureCollection | (() => FeatureCollection)) {
-  const apply = () => (map.getSource(id) as GeoJSONSource | undefined)?.setData(typeof fc === "function" ? fc() : fc);
+/** Sets a GeoJSON source's data now if the style has loaded, else once it has. The data is read only then, so of
+ * several calls waiting on the style each sets what is current and none puts back an older value. */
+function setSourceData(map: maplibregl.Map, id: string, fc: () => FeatureCollection) {
+  const apply = () => (map.getSource(id) as GeoJSONSource | undefined)?.setData(fc());
   if (map.isStyleLoaded()) apply();
   else map.once("idle", apply);
 }
+
+/** The focused features, drawn as an outline with a glow. */
+const focusOf = (features: Feature[] | undefined): FeatureCollection => (features?.length ? { type: "FeatureCollection", features } : EMPTY_FC);
 
 function metersPerPixel(map: maplibregl.Map) {
   const lat = map.getCenter().lat;
@@ -186,7 +191,7 @@ export function MapView() {
     return { theme: THEMES[s.theme], lang: s.lang, data, layers: s.layers, focus: currentFocus(), route: routeRef.current, measure: measureFc(), highlight: highlightFc(), graticule: grid };
   };
 
-  const currentFocus = () => focusRef.current ?? buildFocus(features.get(useAtlas.getState().selectedId ?? ""));
+  const currentFocus = () => focusRef.current ?? focusOf(features.get(useAtlas.getState().selectedId ?? ""));
 
   useEffect(() => {
     const map = new maplibregl.Map({
@@ -203,6 +208,7 @@ export function MapView() {
       fadeDuration: 180,
     });
     mapRef.current = map;
+    let removed = false;
 
     map.on("error", (e) => {
       const err = e.error as Error & { status?: number; url?: string };
@@ -218,7 +224,7 @@ export function MapView() {
       if (id.startsWith(shieldImageId(""))) addRouteShield(map, id, routesByRef);
       else if (id.startsWith("peak|") || id.startsWith("pass|")) drawSymbol(map, id);
       // the one asynchronous image: MapLibre waits for the promise before laying out the zone names
-      else if (id.startsWith(insigniaImageId(""))) return addInsignia(map, id);
+      else if (id.startsWith(insigniaImageId(""))) return addInsignia(map, id, () => !removed);
     });
 
     const readouts = () => {
@@ -231,8 +237,8 @@ export function MapView() {
     // Names under the cursor win over the lines beneath them, then the most specific thing; divisions
     // are picked only by their names.
     const order = [
-      HIT_LAYERS.station, HIT_LAYERS.metroStation, ...DIVISION_LABEL_LAYERS, HIT_LAYERS.city, ...ZONE_LABEL_LAYERS, ...SHIELD_LAYERS, ...LANDFORM_LABEL_LAYERS,
-      HIT_LAYERS.road, HIT_LAYERS.rail, HIT_LAYERS.landmark, HIT_LAYERS.street, HIT_LAYERS.river, HIT_LAYERS.lake, HIT_LAYERS.ridge,
+      HIT_LAYERS.station, HIT_LAYERS.metroStation, ...DIVISION_LABEL_LAYERS, HIT_LAYERS.city, ...ZONE_LABEL_LAYERS, ...SHIELD_LAYERS, ...LANDFORM_LABEL_LAYERS, PLACE_LABEL_LAYER,
+      HIT_LAYERS.road, HIT_LAYERS.cityRoad, HIT_LAYERS.rail, HIT_LAYERS.metro, HIT_LAYERS.landmark, HIT_LAYERS.site, HIT_LAYERS.street, HIT_LAYERS.river, HIT_LAYERS.lake, HIT_LAYERS.ridge,
     ];
     const divisionLayers = new Set<string>([...DIVISION_LABEL_LAYERS, HIT_LAYERS.city]);
     const queryHit = (point: maplibregl.Point) => {
@@ -257,24 +263,44 @@ export function MapView() {
       select(hit?.id ?? null, { fit: false });
     });
 
+    const setHover = (hoverId: string | null) => {
+      if (hoverId === hoverRef.current) return;
+      if (hoverRef.current) map.setFeatureState({ source: "divisions", id: hoverRef.current }, { hover: false });
+      if (hoverId) map.setFeatureState({ source: "divisions", id: hoverId }, { hover: true });
+      hoverRef.current = hoverId;
+    };
+    // what is under the cursor is looked up once a frame, at the latest point, however fast the mouse reports
+    let hoverFrame = 0;
+    let hoverPoint: maplibregl.Point | null = null;
+    const clearHover = () => {
+      cancelAnimationFrame(hoverFrame);
+      hoverFrame = 0;
+      hoverPoint = null;
+      setHover(null);
+    };
+
     map.on("mousemove", (e) => {
       const cursor: [number, number] = [e.lngLat.lng, e.lngLat.lat];
       useCursor.getState().set({ lngLat: cursor });
       const measure = useAtlas.getState().measure;
       if (measure) {
+        clearHover();
         (map.getSource("measure") as GeoJSONSource | undefined)?.setData(measureFeatures(measure, cursor));
         map.getCanvas().style.cursor = "crosshair";
         return;
       }
-      const hit = queryHit(e.point);
-      map.getCanvas().style.cursor = hit ? "pointer" : "";
-      const hoverId = hit?.division ? hit.id : null;
-      if (hoverId !== hoverRef.current) {
-        if (hoverRef.current) map.setFeatureState({ source: "divisions", id: hoverRef.current }, { hover: false });
-        if (hoverId) map.setFeatureState({ source: "divisions", id: hoverId }, { hover: true });
-        hoverRef.current = hoverId;
-      }
+      hoverPoint = e.point;
+      if (hoverFrame) return;
+      hoverFrame = requestAnimationFrame(() => {
+        hoverFrame = 0;
+        if (!hoverPoint || useAtlas.getState().measure) return;
+        const hit = queryHit(hoverPoint);
+        map.getCanvas().style.cursor = hit ? "pointer" : "";
+        setHover(hit?.division ? hit.id : null);
+      });
     });
+    // the cursor leaving the map takes the hover outline with it
+    map.on("mouseout", clearHover);
 
     map.on("moveend", () => syncUrl(map));
 
@@ -289,6 +315,9 @@ export function MapView() {
 
     useAtlas.getState().setMap(map);
     return () => {
+      removed = true;
+      cancelAnimationFrame(gridFrame);
+      cancelAnimationFrame(hoverFrame);
       useAtlas.getState().setMap(null);
       map.remove();
       mapRef.current = null;
@@ -313,9 +342,8 @@ export function MapView() {
     const sel = selectedId ? data.entities[selectedId] : undefined;
     // M268: a conflict lights up its states and its forces' defence zones
     const feature = sel?.kind === "conflict" ? conflictFocusIds(sel).flatMap((id) => features.get(id) ?? []) : selectedId ? features.get(selectedId) : undefined;
-    const focus = buildFocus(feature);
-    focusRef.current = focus;
-    setSourceData(map, "focus-outline", focus);
+    focusRef.current = focusOf(feature);
+    setSourceData(map, "focus-outline", () => focusRef.current ?? EMPTY_FC);
 
     const entity = selectedId ? data.entities[selectedId] : undefined;
     if (entity?.bbox && nonce > 0 && useAtlas.getState().fitSelection) {
@@ -332,7 +360,7 @@ export function MapView() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    setSourceData(map, "route", routeFc);
+    setSourceData(map, "route", () => routeRef.current);
     const coords = routeFc.features[0]?.geometry.type === "LineString" ? routeFc.features[0].geometry.coordinates : null;
     if (coords?.length) {
       const lngs = coords.map((c) => c[0]);
@@ -359,7 +387,7 @@ export function MapView() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    setSourceData(map, "measure", () => measureFeatures(measure, null));
+    setSourceData(map, "measure", measureFc);
     map.getCanvas().style.cursor = measure ? "crosshair" : "";
     if (measure) map.doubleClickZoom.disable();
     else map.doubleClickZoom.enable();

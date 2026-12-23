@@ -13,11 +13,13 @@ import {
   type RefObject,
 } from "react";
 import { ChevronRight } from "lucide-react";
-import { shortName } from "../lib/i18n";
+import { BASE_URL } from "../lib/data";
+import { shortName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang } from "../lib/types";
 import { registerCardScroller, useAtlas } from "../store";
 import { Emblem, hasEmblem } from "./Emblem";
-import { LinkedText } from "./LinkedText";
+import { Lightbox } from "./Lightbox";
+import { LINK, LinkedText } from "./LinkedText";
 
 /** An opened-or-not part of a card, kept with the card so going back shows it as it was left. */
 export function useCardOpen(key: string): [boolean, (open: boolean) => void] {
@@ -388,40 +390,91 @@ export function Groups({
   );
 }
 
-
-/** Where a card's subject belongs (M246), as the "Part of" row of its basic facts: its state, then the kind of thing
- * it is among the state's (plain words), then whatever stands above it (a force's parents); each entity opens its
- * card. The same row a place's card shows as its chain of divisions. */
-export function OwnerPath({ data, lang, chain }: { data: AtlasData; lang: Lang; chain: (string | { label: string })[] }) {
+/** A chain of entities, outermost first, each opening its card, with plain words between where a step is the kind
+ * of thing and not an entity. As a row of a card's basic facts (M246) it says where the subject belongs: its state,
+ * the kind of thing it is among the state's, then whatever stands above it (a force's parents). As a section of its
+ * own (`section`) it is a place's chain of divisions, where a level with nothing on the map does not open. */
+export function OwnerPath({ data, lang, chain, section }: { data: AtlasData; lang: Lang; chain: (string | { label: string })[]; section?: boolean }) {
   const select = useAtlas((s) => s.select);
   const steps = chain.map((c) => (typeof c === "string" ? data.entities[c] : c)).filter(Boolean) as (Entity | { label: string })[];
   return (
-    <ol className="-mx-1.5 -my-1 flex flex-wrap items-center gap-y-0.5">
-      {steps.map((c, i) => (
-        <li key={i} className="flex items-center">
-          {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-faint" />}
-          {"label" in c ? (
-            <span className="px-1.5 py-1 text-[13px] text-muted">{c.label}</span>
-          ) : (
-            <button onClick={() => select(c.id)} className="flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-left text-[13px] text-ink hover:bg-hover">
-              {hasEmblem(c) && <Emblem entity={c} size={18} className="shrink-0" />}
-              {shortName(c, lang)}
-            </button>
-          )}
-        </li>
-      ))}
+    <ol className={clsx("flex flex-wrap items-center", section ? "-mx-1 gap-y-1" : "-mx-1.5 -my-1 gap-y-0.5")}>
+      {steps.map((c, i) => {
+        const opens = "label" in c || !section || !!c.bbox;
+        return (
+          <li key={i} className="flex items-center">
+            {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-faint" />}
+            {"label" in c ? (
+              <span className="px-1.5 py-1 text-[13px] text-muted">{c.label}</span>
+            ) : (
+              <button
+                disabled={!opens}
+                onClick={() => select(c.id)}
+                className={clsx("flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] text-ink", !section && "text-left", opens && "hover:bg-hover")}
+              >
+                {hasEmblem(c) && <Emblem entity={c} size={18} className="shrink-0" />}
+                {shortName(c, lang)}
+              </button>
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }
 
-/** An entity's short name as a link to its card (M247). */
-export function EntityLink({ data, id, lang }: { data: AtlasData; id: string; lang: Lang }) {
+/** A link to an entity's card (M247): its short name, or `label`, after `icon` if there is one. Nothing for an id
+ * without an entity. */
+export function EntityLink({ data, id, lang, label, icon, className }: { data: AtlasData; id: string; lang: Lang; label?: ReactNode; icon?: ReactNode; className?: string }) {
   const select = useAtlas((s) => s.select);
   const e = data.entities[id];
   if (!e) return null;
   return (
-    <button onClick={() => select(id)} className="text-left underline decoration-dotted underline-offset-2 hover:text-accent">
-      {shortName(e, lang)}
+    <button onClick={() => select(id)} className={clsx("text-left", icon && "inline-flex items-center gap-1.5", LINK, className)}>
+      {icon}
+      {label ?? shortName(e, lang)}
     </button>
+  );
+}
+
+/** A force's insignia beside its name in a list; left out if the file does not load. */
+export function InsigniaIcon({ entity, width = 15 }: { entity: Entity; width?: number }) {
+  if (!entity.image) return null;
+  return <img src={`${BASE_URL}${entity.image}`} alt="" loading="lazy" width={width} height={Math.round(width * 1.2)} className="shrink-0" onError={(ev) => (ev.currentTarget.style.display = "none")} />;
+}
+
+/** A picture on a card that opens large over the page (a portrait, an order, an insignia, a conflict's painting): the
+ * small picture is the button, and the same file is shown at `large`. A file that does not load gives way to
+ * `fallback`, nothing unless one is given. */
+export function ZoomImage({
+  src,
+  caption,
+  className,
+  thumb,
+  large,
+  fallback = null,
+}: {
+  src: string;
+  caption: string;
+  /** The button's classes. */
+  className: string;
+  thumb: { className: string; width?: number; height?: number; lazy?: boolean };
+  large: { width: number; height: number; className?: string };
+  fallback?: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
+  const lang = useAtlas((s) => s.lang);
+  if (failed === src) return <>{fallback}</>;
+  const size = thumb.width !== undefined ? { width: thumb.width, height: thumb.height } : undefined;
+  return (
+    <>
+      <button onClick={() => setOpen(true)} className={className} aria-label={t("enlarge", lang)}>
+        <img src={src} alt="" loading={thumb.lazy ? "lazy" : undefined} {...size} className={thumb.className} style={size} onError={() => setFailed(src)} />
+      </button>
+      <Lightbox open={open} onClose={() => setOpen(false)} caption={caption}>
+        <img src={src} alt="" width={large.width} height={large.height} className={large.className ?? "rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]"} style={{ width: large.width, height: large.height }} />
+      </Lightbox>
+    </>
   );
 }

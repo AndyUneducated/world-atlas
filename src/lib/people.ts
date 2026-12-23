@@ -2,7 +2,7 @@ import RULES from "./people-rules.json";
 
 /** The person cards' shared rules (people-rules.json, also read by pipeline/atlas/people.py). */
 export const NOW: number = RULES.now;
-export const ROLE_ORDER: readonly string[] = RULES.role_order;
+const ROLE_ORDER: readonly string[] = RULES.role_order;
 
 /** A [[id]] link in card text, matched globally; group 1 is the id. A new RegExp each call: a global one keeps state. */
 const PLACEHOLDER = new RegExp(RULES.placeholder); // a withheld name or a rule, not a person

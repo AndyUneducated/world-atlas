@@ -5,15 +5,23 @@ import { effectiveStep, formatStep, GRATICULE_STEPS, viewOf, type GraticuleStep 
 import { t } from "../lib/i18n";
 import { useAtlas, useCursor } from "../store";
 
+/** The spacing drawn now, in words. Follows the zoom, and is only mounted while the grid is on: off, the map's
+ * moves re-render nothing here. */
+function DrawnStep({ step }: { step: GraticuleStep }) {
+  const map = useAtlas((s) => s.map);
+  const lang = useAtlas((s) => s.lang);
+  useCursor((s) => s.zoom); // re-render as the view changes, so the spacing shown stays current
+  if (!map) return null;
+  const drawn = effectiveStep(step, viewOf(map));
+  const coarsened = step !== "auto" && drawn !== step;
+  return <>{coarsened ? t("graticuleCoarsened", lang).replace("{step}", formatStep(drawn)) : `${t("graticuleEvery", lang)} ${formatStep(drawn)}`}</>;
+}
+
 /** The grid's spacing chooser, shown on the map while the grid is on. */
 export function GraticulePanel() {
   const step = useAtlas((s) => s.graticule);
   const setStep = useAtlas((s) => s.setGraticule);
-  const map = useAtlas((s) => s.map);
   const lang = useAtlas((s) => s.lang);
-  useCursor((s) => s.zoom); // re-render as the view changes, so the spacing shown stays current
-  const drawn = step && map ? effectiveStep(step, viewOf(map)) : null;
-  const coarsened = step !== null && step !== "auto" && drawn !== null && drawn !== step;
   const options: GraticuleStep[] = ["auto", ...GRATICULE_STEPS];
 
   return (
@@ -32,7 +40,7 @@ export function GraticulePanel() {
             <Grid3x3 className="size-4 shrink-0 text-accent" />
             <span className="text-[12px] font-semibold text-ink">{t("graticule", lang)}</span>
             <span className="truncate text-[11px] text-muted tabular-nums">
-              {drawn !== null && (coarsened ? t("graticuleCoarsened", lang).replace("{step}", formatStep(drawn)) : `${t("graticuleEvery", lang)} ${formatStep(drawn)}`)}
+              <DrawnStep step={step} />
             </span>
             <button onClick={() => setStep(null)} className="ml-auto grid size-6 shrink-0 place-items-center rounded-lg text-muted hover:bg-hover hover:text-ink" aria-label={t("close", lang)}>
               <X className="size-3.5" />

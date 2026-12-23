@@ -187,7 +187,7 @@ export function OfficesHeldSection({
   );
 }
 
-export const INTL_STATUS: Record<string, StringKey> = {
+const INTL_STATUS: Record<string, StringKey> = {
   member: "intlMember",
   observer: "intlObserver",
   associate: "intlAssociate",

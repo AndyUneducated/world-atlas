@@ -1,5 +1,5 @@
 /**
- * Single-colour symbols on a 24×24 box, drawn on route shields (canvas) and route emblems (SVG).
+ * Single-colour symbols on a 24×24 box, drawn on route shields (on a canvas, see shields.ts).
  * A part is filled (even-odd, so inner paths cut holes) unless it gives a stroke width.
  * Territorial routes name one in `shield:`; each route has its own.
  */

@@ -64,7 +64,7 @@ interface EntityStats {
   skyways_km?: number;
 }
 
-export interface OrderFacts {
+interface OrderFacts {
   precedence?: number;
   established?: number;
   grades?: Localized[];
@@ -75,7 +75,7 @@ export interface OrderFacts {
 
 /** An armed force (M229): a state's armed forces (level 0), a service or independent force (1), or a command, district,
  * theatre or fleet (2). Its commander's person card is linked by id; its honours are tied to order cards. */
-export interface ForceFacts {
+interface ForceFacts {
   type: string;
   level: number;
   parent: string | null;
@@ -98,7 +98,7 @@ export interface ForceFacts {
 }
 
 /** A person card's parts (M204). Text links places, parties and organisations as [[id]]. */
-export interface PersonFacts {
+interface PersonFacts {
   monarch?: boolean;
   sex?: "m" | "f";
   born?: { date: string; place?: string };
@@ -318,7 +318,7 @@ export interface Entity {
 
 export type WarStatus = "active" | "ceasefire" | "frozen" | "ended";
 
-export interface ConflictSide {
+interface ConflictSide {
   names: Localized;
   role?: Localized;
   states?: string[];
@@ -326,7 +326,7 @@ export interface ConflictSide {
   commanders?: string[];
 }
 
-export interface ConflictFacts {
+interface ConflictFacts {
   status: WarStatus;
   start: string;
   end?: string;

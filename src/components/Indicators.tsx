@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { formatNumber, shortName, t, type StringKey } from "../lib/i18n";
-import { isRegistryCountry, islandStates, lineage } from "../lib/entity";
+import { isRegistryCountry, islandName, islands, lineage } from "../lib/entity";
 import type { AtlasData, Entity, Lang } from "../lib/types";
 
 /** The indicators drawn as a line of text with a thin bar: each one's bar runs over a fixed scale. */
@@ -39,8 +39,8 @@ function figuresOf(e: Entity): Figures {
   return { life_expectancy: dm?.life_expectancy, literacy: dm?.literacy, hdi: dm?.hdi, gini: ec?.gini, unemployment: ec?.unemployment, inflation: ec?.inflation };
 }
 
-/** What an entity's indicators are set against: the country it lies in, or for a state on Ranova the mean of
- * the island's states. China and the United States, and the states themselves, have nothing above them. */
+/** What an entity's indicators are set against: the country it lies in, or for a state on an island of states the
+ * mean of that island's states. China and the United States, and the states themselves, have nothing above them. */
 export type Reference = { label: string; figures: Figures };
 
 export function indicatorReference(data: AtlasData, e: Entity, lang: Lang): Reference | null {
@@ -50,13 +50,16 @@ export function indicatorReference(data: AtlasData, e: Entity, lang: Lang): Refe
     return { label: lang === "zh" ? `${name}平均` : `${name} average`, figures: figuresOf(top) };
   }
   if (e.subtype === "country" && !isRegistryCountry(e)) {
-    const states = islandStates(data);
+    const isle = islands(data).find((i) => i.root.id === e.id || i.states.some((x) => x.id === e.id));
+    if (!isle) return null;
+    const { states } = isle;
+    const name = islandName(isle.root, lang);
     const figures: Figures = {};
     for (const k of Object.keys(SCALES) as IndicatorKey[]) {
       const values = states.map((s) => figuresOf(s)[k]).filter((v): v is number => v !== undefined);
       if (values.length) figures[k] = values.reduce((a, b) => a + b, 0) / values.length;
     }
-    return { label: lang === "zh" ? `拉诺瓦 ${states.length} 国平均` : `Mean of Ranova's ${states.length} states`, figures };
+    return { label: lang === "zh" ? `${name} ${states.length} 国平均` : `Mean of ${name}'s ${states.length} states`, figures };
   }
   return null;
 }

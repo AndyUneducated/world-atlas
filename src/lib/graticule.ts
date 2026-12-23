@@ -82,14 +82,19 @@ function along(from: number, to: number, every: number, at: (t: number) => [numb
 }
 
 const LAT_LIMIT = 85;
+/** A longitude brought into −180…180: a view across the antimeridian runs past either end. */
+const wrapLng = (v: number) => ((((v + 180) % 360) + 360) % 360) - 180;
 
-/** Grid lines across the view (the whole globe when zoomed out), plus the named lines. */
+/** Grid lines across the view (the whole globe when zoomed out), plus the named lines. A view across the
+ * antimeridian has longitudes beyond ±180: meridians are found over that unbroken range and drawn at their wrapped
+ * longitude, and parallels run the unbroken range, which the map wraps round. */
 export function graticuleFeatures(step: number, view: View, names: Record<SpecialLine, string>): FeatureCollection {
   const whole = view.zoom < 3.5;
   const padLng = whole ? 0 : (view.east - view.west) * 0.5;
   const padLat = whole ? 0 : (view.north - view.south) * 0.5;
-  const west = whole ? -180 : Math.max(-180, view.west - padLng);
-  const east = whole ? 180 : Math.min(180, view.east + padLng);
+  const around = whole || view.east - view.west + 2 * padLng >= 360;
+  const west = around ? -180 : view.west - padLng;
+  const east = around ? 180 : view.east + padLng;
   const south = whole ? -LAT_LIMIT : Math.max(-LAT_LIMIT, view.south - padLat);
   const north = whole ? LAT_LIMIT : Math.min(LAT_LIMIT, view.north + padLat);
   const every = Math.min(1, step) * (whole ? 1 : 0.5);
@@ -99,10 +104,13 @@ export function graticuleFeatures(step: number, view: View, names: Record<Specia
 
   const n = labelEvery(step, view.zoom);
   const label = (v: number, axis: "lat" | "lng") => (Math.round(v / step) % n === 0 ? formatDegree(v, axis, step) : "");
-  for (let i = Math.ceil(west / step); i * step <= east + 1e-9; i++) {
-    const v = i * step;
-    if (i === 0) continue; // the prime meridian is drawn as a named line
-    line(along(south, north, every, (lat) => [v, lat]), { kind: "grid", axis: "lng", label: label(v, "lng") });
+  // once round the globe at most: 180° is drawn once, not again as −180°
+  for (let i = Math.ceil(west / step); i * step <= east + 1e-9 && i * step - west < 360 - 1e-9; i++) {
+    const v = wrapLng(i * step);
+    const coords = along(south, north, every, (lat) => [v, lat]);
+    // the prime meridian is drawn as a named line
+    if (Math.abs(v) < 1e-9) line(coords, { kind: "special", axis: "lng", label: names.primeMeridian });
+    else line(coords, { kind: "grid", axis: "lng", label: label(v, "lng") });
   }
   for (let i = Math.ceil(south / step); i * step <= north + 1e-9; i++) {
     const v = i * step;
@@ -110,10 +118,7 @@ export function graticuleFeatures(step: number, view: View, names: Record<Specia
     line(along(west, east, every, (lng) => [lng, v]), { kind: "grid", axis: "lat", label: label(v, "lat") });
   }
   for (const s of SPECIAL_LINES) {
-    const coords = s.axis === "lat"
-      ? s.value >= south && s.value <= north ? along(west, east, every, (lng) => [lng, s.value]) : null
-      : s.value >= west && s.value <= east ? along(south, north, every, (lat) => [s.value, lat]) : null;
-    if (coords) line(coords, { kind: "special", axis: s.axis, label: names[s.key] });
+    if (s.axis === "lat" && s.value >= south && s.value <= north) line(along(west, east, every, (lng) => [lng, s.value]), { kind: "special", axis: "lat", label: names[s.key] });
   }
   return { type: "FeatureCollection", features };
 }

@@ -5,7 +5,6 @@ import {
   Car,
   ChartNoAxesColumn,
   ChevronLeft,
-  ChevronRight,
   Columns3,
   Droplets,
   Flag as FlagIcon,
@@ -24,8 +23,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { animate, AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { NotApplicable, OwnerPath, Paragraphs, Rows, ScrollArea, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { EntityLink, NotApplicable, OwnerPath, Paragraphs, Rows, ScrollArea, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
 import { IndicatorRows, indicatorReference, type Reference } from "./Indicators";
 import { Emblem, Flag, hasEmblem } from "./Emblem";
 import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections, STANDING_KEYS } from "./Politics";
@@ -631,26 +630,11 @@ function ChildList({ data, entity, lang }: { data: AtlasData; entity: Entity; la
 
 /** The entity's place in the hierarchy, outermost first; each level opens its own card. */
 function Lineage({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
-  const select = useAtlas((s) => s.select);
   const chain = lineage(data, entity).slice(0, -1);
   if (!chain.length) return null;
   return (
     <Section title={t("locatedIn", lang)}>
-      <ol className="-mx-1 flex flex-wrap items-center gap-y-1">
-        {chain.map((e, i) => (
-          <li key={e.id} className="flex items-center">
-            {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-faint" />}
-            <button
-              disabled={!e.bbox}
-              onClick={() => select(e.id)}
-              className={clsx("flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] text-ink", e.bbox && "hover:bg-hover")}
-            >
-              {hasEmblem(e) && <Emblem entity={e} size={18} className="shrink-0" />}
-              {shortName(e, lang)}
-            </button>
-          </li>
-        ))}
-      </ol>
+      <OwnerPath data={data} lang={lang} chain={chain.map((e) => e.id)} section />
     </Section>
   );
 }
@@ -734,7 +718,9 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
   const accent = accentColor(data, entity) ?? "var(--ui-accent)";
   const items = stats(entity, lang, data);
   const codeRows = codes(entity, lang);
-  const reference = entity.economy || entity.demographics ? indicatorReference(data, entity, lang) : null;
+  // both look through every entity: once per card, not on every render
+  const reference = useMemo(() => (entity.economy || entity.demographics ? indicatorReference(data, entity, lang) : null), [data, entity, lang]);
+  const zoneForceIds = useMemo(() => zoneForces(data, entity), [data, entity]);
   const names = NAME_LANGS.filter((l) => entity.names[l]);
   const party = entity.kind === "party";
 
@@ -908,7 +894,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
             lineage: (
               <>
                 <Lineage data={data} entity={entity} lang={lang} />
-                <ForceList data={data} ids={zoneForces(data, entity)} title={t("divisionZones", lang)} lang={lang} />
+                <ForceList data={data} ids={zoneForceIds} title={t("divisionZones", lang)} lang={lang} />
               </>
             ),
             codes: codeSection,
@@ -1146,16 +1132,8 @@ function BottomSheet({ data, entity, lang }: { data: AtlasData; entity: Entity; 
 
 /** An organisation's facts (M149): its leader, where it works, its headquarters and the parties it stands with. */
 function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
-  const select = useAtlas((s) => s.select);
   if (entity.kind !== "organization") return null;
-  const link = (id: string) => {
-    const e = data.entities[id];
-    return e ? (
-      <button key={id} onClick={() => select(id)} className="text-left underline decoration-dotted underline-offset-2 hover:text-accent">
-        {shortName(e, lang)}
-      </button>
-    ) : null;
-  };
+  const link = (id: string) => <EntityLink key={id} data={data} id={id} lang={lang} />;
   // M246: the state it belongs to, as on every other card; "based in" stays where that is a city or province
   const based = entity.based ? data.entities[entity.based] : undefined;
   const state = based?.subtype === "country" ? based : based?.ancestors?.map((a) => data.entities[a]).find((a) => a?.subtype === "country");

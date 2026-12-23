@@ -14,12 +14,15 @@ export interface RouteResult {
   line: Feature<LineString>;
 }
 
-/** Fold sections shorter than minKm (shared carriageways, junction stubs) into the previous road. */
-function mergeShortSteps(steps: RouteStep[], minKm = 3): RouteStep[] {
+/** Sections shorter than this many kilometres are not steps of their own. */
+const MIN_STEP_KM = 3;
+
+/** Fold short sections (shared carriageways, junction stubs) into the previous road. */
+function mergeShortSteps(steps: RouteStep[]): RouteStep[] {
   const out: RouteStep[] = [];
   for (const s of steps) {
     const last = out[out.length - 1];
-    if (last && (last.roadId === s.roadId || s.km < minKm)) {
+    if (last && (last.roadId === s.roadId || s.km < MIN_STEP_KM)) {
       last.km += s.km;
       last.minutes += s.minutes;
     } else out.push({ ...s });

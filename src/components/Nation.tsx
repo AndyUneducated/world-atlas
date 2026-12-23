@@ -13,7 +13,9 @@ import {
   Groups,
   type GroupDef,
 } from "./CardParts";
+import { WarStatusTag } from "./Conflict";
 import { Emblem, hasEmblem } from "./Emblem";
+import { LINK } from "./LinkedText";
 import {
   InternationalMembers,
   InternationalSection,
@@ -48,7 +50,6 @@ import type {
   Lang,
   Localized,
   NationFacts,
-  WarStatus,
 } from "../lib/types";
 import { useAtlas } from "../store";
 import { PersonName } from "./Person";
@@ -60,25 +61,6 @@ const STRENGTH: Localized[] = [
   { zh: "较强", en: "Strong" },
   { zh: "强大", en: "Powerful" },
 ];
-
-const WAR_STATUS: Record<WarStatus, { label: Localized; className: string }> = {
-  active: {
-    label: { zh: "交战中", en: "Active" },
-    className: "bg-rose-500/15 text-rose-500",
-  },
-  ceasefire: {
-    label: { zh: "停火", en: "Ceasefire" },
-    className: "bg-amber-500/15 text-amber-600",
-  },
-  frozen: {
-    label: { zh: "冻结", en: "Frozen" },
-    className: "bg-sky-500/15 text-sky-600",
-  },
-  ended: {
-    label: { zh: "已结束", en: "Ended" },
-    className: "bg-hover text-muted",
-  },
-};
 
 const people = (n: number, lang: Lang) =>
   lang === "zh"
@@ -533,7 +515,7 @@ function ArmedForces({
                   <span key={f.names.en} className="flex flex-col gap-1">
                     <span className="font-medium text-ink">
                       {links[f.names.zh] ? (
-                        <button onClick={() => select(links[f.names.zh])} className="text-left underline decoration-dotted underline-offset-2 hover:text-accent">
+                        <button onClick={() => select(links[f.names.zh])} className={`text-left ${LINK}`}>
                           {f.names[lang]}
                         </button>
                       ) : (
@@ -585,21 +567,14 @@ function WarsSection({ facts, lang }: { facts: NationFacts; lang: Lang }) {
             <div className="flex items-start gap-2">
               <span className="flex-1 text-[13px] font-medium text-ink">
                 {w.conflict ? (
-                  <button onClick={() => select(w.conflict!)} className="text-left underline decoration-dotted underline-offset-2 hover:text-accent">
+                  <button onClick={() => select(w.conflict!)} className={`text-left ${LINK}`}>
                     {w.names[lang]}
                   </button>
                 ) : (
                   w.names[lang]
                 )}
               </span>
-              <span
-                className={clsx(
-                  "shrink-0 rounded-lg px-1.5 py-px text-[10.5px] leading-tight font-semibold",
-                  WAR_STATUS[w.status].className,
-                )}
-              >
-                {WAR_STATUS[w.status].label[lang]}
-              </span>
+              <WarStatusTag status={w.status} lang={lang} />
             </div>
             <p className="mt-0.5 text-[12px] text-muted">{w.role[lang]}</p>
           </li>

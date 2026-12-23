@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { t } from "../lib/i18n";
 import { useAtlas } from "../store";
-import { MapPanel } from "./menu/MapPanel";
+import { MapPanel } from "./MapPanel";
 
 
 /** The one map button: layers, tools and settings in one list (M242), so only one popover is ever open. */

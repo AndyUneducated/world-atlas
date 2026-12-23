@@ -1,22 +1,20 @@
 import clsx from "clsx";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { BASE_URL } from "../lib/data";
-import { displayName, shortName, t } from "../lib/i18n";
+import { displayName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized, WarStatus } from "../lib/types";
 import { useAtlas } from "../store";
-import { Groups, Paragraphs, Rows, Section, Sub, type GroupDef } from "./CardParts";
+import { EntityLink, Groups, InsigniaIcon, Paragraphs, Rows, Section, Sub, ZoomImage, type GroupDef } from "./CardParts";
 import { Emblem, hasEmblem } from "./Emblem";
-import { Lightbox } from "./Lightbox";
 
-const LINK = "underline decoration-dotted underline-offset-2 hover:text-accent";
-
-export const WAR_STATUS: Record<WarStatus, { key: "warStatusActive" | "warStatusCeasefire" | "warStatusFrozen" | "warStatusEnded"; className: string }> = {
+const WAR_STATUS: Record<WarStatus, { key: "warStatusActive" | "warStatusCeasefire" | "warStatusFrozen" | "warStatusEnded"; className: string }> = {
   active: { key: "warStatusActive", className: "bg-rose-500/15 text-rose-500" },
   ceasefire: { key: "warStatusCeasefire", className: "bg-amber-500/15 text-amber-600" },
   frozen: { key: "warStatusFrozen", className: "bg-sky-500/15 text-sky-600" },
   ended: { key: "warStatusEnded", className: "bg-hover text-muted" },
 };
 
+/** How a war stands, as a small coloured tag: on a conflict's card and in a state's list of wars. */
 export function WarStatusTag({ status, lang }: { status: WarStatus; lang: Lang }) {
   const s = WAR_STATUS[status];
   return <span className={clsx("shrink-0 rounded-lg px-1.5 py-px text-[10.5px] leading-tight font-semibold", s.className)}>{t(s.key, lang)}</span>;
@@ -34,20 +32,17 @@ function years(start: string, end: string | undefined, lang: Lang): string {
 
 /** The painting of a conflict (M269), 4:3, opening large. */
 export function ConflictImage({ entity }: { entity: Entity }) {
-  const [open, setOpen] = useState(false);
   const lang = useAtlas((s) => s.lang);
   if (!entity.image) return null;
-  const src = `${BASE_URL}${entity.image}`;
   const w = Math.min(1024, window.innerWidth - 48, (window.innerHeight - 120) * (4 / 3));
   return (
-    <>
-      <button onClick={() => setOpen(true)} className="group relative -mx-5 mb-1 block w-[calc(100%+2.5rem)] cursor-zoom-in overflow-hidden" aria-label={t("enlarge", lang)}>
-        <img src={src} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
-      </button>
-      <Lightbox open={open} onClose={() => setOpen(false)} caption={displayName(entity, lang)}>
-        <img src={src} alt="" width={w} height={(w * 3) / 4} className="rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]" style={{ width: w, height: (w * 3) / 4 }} />
-      </Lightbox>
-    </>
+    <ZoomImage
+      src={`${BASE_URL}${entity.image}`}
+      caption={displayName(entity, lang)}
+      className="group relative -mx-5 mb-1 block w-[calc(100%+2.5rem)] cursor-zoom-in overflow-hidden"
+      thumb={{ lazy: true, className: "aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" }}
+      large={{ width: w, height: (w * 3) / 4 }}
+    />
   );
 }
 
@@ -58,19 +53,14 @@ function Txt({ text, lang }: { text?: Localized; lang: Lang }) {
 
 /** A conflict's card (M268): who fights whom, since when and where, what started it, what it cost and how it stands. */
 export function ConflictSections({ data, entity, lang, accent }: { data: AtlasData; entity: Entity; lang: Lang; accent: string }) {
-  const select = useAtlas((s) => s.select);
   const c = entity.conflict;
   if (!c) return null;
-  const link = (id: string, label?: ReactNode) => {
+  const link = (id: string) => {
     const e = data.entities[id];
     if (!e) return null;
-    return (
-      <button key={id} onClick={() => select(id)} className={clsx("inline-flex items-center gap-1.5 text-left", LINK)}>
-        {e.kind === "division" && hasEmblem(e) && <Emblem entity={e} size={16} className="shrink-0" />}
-        {e.kind === "force" && e.image && <img src={`${BASE_URL}${e.image}`} alt="" width={13} height={16} className="shrink-0" />}
-        {label ?? (e.kind === "division" ? shortName(e, lang) : displayName(e, lang))}
-      </button>
-    );
+    // a state under its flag and short name, a force under its insignia, anything else by its full name
+    const icon = e.kind === "division" && hasEmblem(e) ? <Emblem entity={e} size={16} className="shrink-0" /> : e.kind === "force" && e.image ? <InsigniaIcon entity={e} width={13} /> : undefined;
+    return <EntityLink key={id} data={data} id={id} lang={lang} icon={icon} label={e.kind === "division" ? undefined : displayName(e, lang)} className="inline-flex items-center gap-1.5" />;
   };
   const list = (ids?: string[]) =>
     ids?.length ? (

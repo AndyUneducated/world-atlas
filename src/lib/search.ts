@@ -98,7 +98,9 @@ export class SearchIndex {
       });
   }
 
-  search(query: string, limit = 8, accept: (e: Entity) => boolean = () => true): SearchHit[] {
+  /** The best `limit` matches among the entities `accept` lets through, best first: an exact name, then one that
+   * starts with the query, then one that contains it; failing all, Latin names with the query's letters in order. */
+  search(query: string, limit: number, accept: (e: Entity) => boolean): SearchHit[] {
     const q = norm(query.trim());
     if (!q) return [];
     const docs = this.docs.filter((d) => accept(d.entity));

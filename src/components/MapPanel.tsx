@@ -1,15 +1,18 @@
 import clsx from "clsx";
 import { Grid3x3, Monitor, Moon, Navigation2, Ruler, Sun } from "lucide-react";
 import type { ReactNode } from "react";
-import { t, type StringKey } from "../../lib/i18n";
-import { THEMES, type MapTheme } from "../../lib/themes";
-import type { Appearance, Lang } from "../../lib/types";
-import { useAtlas, useCursor, type DisplayToggles, type LayerToggles } from "../../store";
-import { Switch } from "../Switch";
+import { t, type StringKey } from "../lib/i18n";
+import { THEMES, type MapTheme } from "../lib/themes";
+import type { Appearance, Lang } from "../lib/types";
+import { storageGet, storageSet, useAtlas, useCursor, type DisplayToggles, type LayerToggles } from "../store";
+import { Switch } from "./Switch";
 
 const REPO_URL = "https://github.com/AndyUneducated/world-atlas";
 /** Which levels each row had on when its name switched it off (M245). */
 const ROW_MEMORY = "atlas.rowMemory.v1";
+/** The levels a row's name brings back the first time, where that is not all of them: the defence zones start off,
+ * and switching them on shows the two outer tiers. */
+const ROW_FIRST: Record<string, string[]> = { zones: ["zones1", "zones2"] };
 
 type Chip = { key: keyof LayerToggles | `display.${keyof DisplayToggles}`; label: StringKey };
 type Row = { label: StringKey; sample: (m: MapTheme) => ReactNode; chips?: Chip[]; toggle?: keyof LayerToggles; hint?: StringKey };
@@ -157,8 +160,9 @@ function ChipButton({ on, onClick, children, label, role }: { on: boolean; onCli
   );
 }
 
-/** The map menu (M242): one list, a row per kind of layer with the layer's own line as its sample and a switch for each
- * level it has; the tools, appearance and language along the bottom. Replaces the three tabs. */
+/** The map menu (M242): one list, a row per kind of layer with the layer's own line as its sample and a chip for each
+ * level it has (the row's name switches them all); then what is shown on screen, and the tools, appearance and
+ * language along the bottom. */
 export function MapPanel({ onDone }: { onDone: () => void }) {
   const lang = useAtlas((s) => s.lang);
   const setLang = useAtlas((s) => s.setLang);
@@ -188,12 +192,13 @@ export function MapPanel({ onDone }: { onDone: () => void }) {
     </Segmented>
   );
   /** A row's name switches the whole row (M245): any level on, all go off and the row remembers which were on; all
-   * off, the remembered ones come back (every level, if none were remembered). Kept across visits. */
+   * off, the remembered ones come back (if none were remembered, the row's first set, else every level). Kept
+   * across visits where the browser allows it; without storage the row still switches, it just forgets. */
   const toggleRow = (key: string, list: Chip[]) => {
     const onNow = list.filter((c) => isOn(c.key)).map((c) => c.key);
     let memory: Record<string, string[]> = {};
     try {
-      memory = JSON.parse(localStorage.getItem(ROW_MEMORY) ?? "{}");
+      memory = JSON.parse(storageGet(ROW_MEMORY) ?? "{}");
     } catch {
       memory = {};
     }
@@ -201,14 +206,10 @@ export function MapPanel({ onDone }: { onDone: () => void }) {
       memory[key] = onNow;
       for (const k of onNow) flip(k);
     } else {
-      const back = (memory[key] ?? []).filter((k) => list.some((c) => c.key === k));
+      const back = (memory[key] ?? ROW_FIRST[key] ?? []).filter((k) => list.some((c) => c.key === k));
       for (const c of list) if ((back.length ? back.includes(c.key) : true) && !isOn(c.key)) flip(c.key);
     }
-    try {
-      localStorage.setItem(ROW_MEMORY, JSON.stringify(memory));
-    } catch {
-      /* private mode: the row still switches, it just forgets */
-    }
+    storageSet(ROW_MEMORY, JSON.stringify(memory));
   };
   const rowName = (key: string, list: Chip[], on: boolean, label: string, sample?: ReactNode) => (
     <button
@@ -226,11 +227,11 @@ export function MapPanel({ onDone }: { onDone: () => void }) {
     fn();
     onDone();
   };
-  const tools = [
-    { key: "measure" as StringKey, icon: <Ruler className="size-[15px]" />, on: measuring, onClick: run(() => setMeasure(measuring ? null : [])) },
-    { key: "graticule" as StringKey, icon: <Grid3x3 className="size-[15px]" />, on: gridOn, onClick: run(() => setGraticule(gridOn ? null : "auto")) },
+  const tools: { key: StringKey; icon: ReactNode; on: boolean; onClick: () => void }[] = [
+    { key: "measure", icon: <Ruler className="size-[15px]" />, on: measuring, onClick: run(() => setMeasure(measuring ? null : [])) },
+    { key: "graticule", icon: <Grid3x3 className="size-[15px]" />, on: gridOn, onClick: run(() => setGraticule(gridOn ? null : "auto")) },
     {
-      key: "resetNorth" as StringKey,
+      key: "resetNorth",
       icon: <Navigation2 className="size-[15px] fill-current" style={{ transform: `rotate(${-bearing}deg)` }} />,
       on: false,
       onClick: run(() => map?.easeTo({ bearing: 0, pitch: 0, duration: 500 })),

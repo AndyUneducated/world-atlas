@@ -1,12 +1,11 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { BASE_URL } from "../lib/data";
 import { displayName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
-import { EntityLink, Groups, OwnerPath, Rows, Section, type GroupDef } from "./CardParts";
-import { Lightbox } from "./Lightbox";
+import { EntityLink, Groups, OwnerPath, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
 import { NOW } from "../lib/people";
-import { LinkedText } from "./LinkedText";
+import { LINK, LinkedText } from "./LinkedText";
 import { HonourLine } from "./Order";
 
 /** A person's name wherever a card shows one (M205): a link to their card where they have one. */
@@ -15,7 +14,7 @@ export function PersonName({ name, lang, className = "text-ink" }: { name: Local
   const has = useAtlas((s) => !!(name.id && s.data?.entities[name.id]));
   if (!has) return <span className={className}>{name[lang]}</span>;
   return (
-    <button onClick={() => select(name.id!)} className={`${className} text-left underline decoration-dotted underline-offset-2 hover:text-accent`}>
+    <button onClick={() => select(name.id!)} className={`${className} text-left ${LINK}`}>
       {name[lang]}
     </button>
   );
@@ -36,33 +35,31 @@ export function PersonList({ names, lang }: { names: Localized[]; lang: Lang }) 
 }
 
 
-/** The portrait (M216), 3:4, or the person's initial on their accent while there is none. */
-export function Portrait({ entity, accent, width = 72 }: { entity: Entity; accent: string; width?: number }) {
-  const [open, setOpen] = useState(false);
+/** The portrait (M216), 3:4, opening large; the person's initial on their accent while there is none or it does not load. */
+export function Portrait({ entity, accent }: { entity: Entity; accent: string }) {
   const lang = useAtlas((s) => s.lang);
-  const height = Math.round((width * 4) / 3);
-  if (entity.portrait) {
-    const src = `${BASE_URL}${entity.portrait}`;
-    // large: the picture's own 768×1024 at most, fitted inside the window (the card shows the same file, scaled down)
-    const big = Math.min(768, window.innerWidth - 48, ((window.innerHeight - 96) * 3) / 4);
-    return (
-      <>
-        <button onClick={() => setOpen(true)} className="shrink-0 cursor-zoom-in transition-transform duration-200 hover:scale-[1.03]" aria-label={t("enlarge", lang)}>
-          <img src={src} alt="" loading="lazy" width={width} height={height} className="rounded-xl object-cover shadow-md" style={{ width, height }} />
-        </button>
-        <Lightbox open={open} onClose={() => setOpen(false)} caption={displayName(entity, lang)}>
-          <img src={src} alt="" width={big} height={(big * 4) / 3} className="rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]" style={{ width: big, height: (big * 4) / 3 }} />
-        </Lightbox>
-      </>
-    );
-  }
-  return (
+  const width = 72;
+  const height = 96;
+  const initial = (
     <span
       className="grid shrink-0 place-items-center rounded-xl text-[26px] font-semibold text-white shadow-sm"
       style={{ width, height, background: `linear-gradient(135deg, ${accent}, ${accent}bb)` }}
     >
       {entity.names.zh.slice(0, 1)}
     </span>
+  );
+  if (!entity.portrait) return initial;
+  // large: the picture's own 768×1024 at most, fitted inside the window (the card shows the same file, scaled down)
+  const big = Math.min(768, window.innerWidth - 48, ((window.innerHeight - 96) * 3) / 4);
+  return (
+    <ZoomImage
+      src={`${BASE_URL}${entity.portrait}`}
+      caption={displayName(entity, lang)}
+      className="shrink-0 cursor-zoom-in transition-transform duration-200 hover:scale-[1.03]"
+      thumb={{ width, height, lazy: true, className: "rounded-xl object-cover shadow-md" }}
+      large={{ width: big, height: (big * 4) / 3 }}
+      fallback={initial}
+    />
   );
 }
 

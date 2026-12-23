@@ -1,6 +1,8 @@
 /**
- * Development only (not in the build, which bundles index.html alone): every flag of one area side by side at the
- * sizes the site draws them, for reviewing a country's flags as a set. /flags.html?c=<country id>|cn|us|parties|orgs
+ * Development only (not in the build, which bundles index.html alone): flags side by side at the sizes the site
+ * draws them, for reviewing them as a set. /flags.html shows every country and territory; ?c=<entity id> that
+ * entity's flag and those under it, ?c=parties and ?c=orgs the parties' and organisations', ?c=charges every charge,
+ * ?c=layouts the city flag layouts, and ?c=records&f=<name> the flag records of /flag-preview/<name>.json.
  */
 import { createRoot } from "react-dom/client";
 import { Flag } from "./components/Emblem";

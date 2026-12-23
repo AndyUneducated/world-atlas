@@ -237,7 +237,8 @@ export const MOTIFS: Record<string, (ink: string) => ReactNode> = {
   ),
 };
 
-/** Network colours for route emblems, after the GB 5768 sign scheme (red national, amber territorial). */
+/** A route's accent by its network where it has no colour of its own (its card, its row in the lists), after the
+ * GB 5768 sign scheme (red national, amber territorial). */
 export const ROUTE_COLORS: Record<string, string> = {
   national_expressway: "#E5484D",
   territorial_expressway: "#F0A020",

@@ -1,6 +1,6 @@
 import { ROUTE_COLORS, TERRITORY_COLOR } from "./emblems";
 import type { AtlasData, Entity, Lang } from "./types";
-import { displayName, shortName } from "./i18n";
+import { displayName, shortName, t } from "./i18n";
 import { linkPattern } from "./people";
 
 export function accentColor(data: AtlasData, e: Entity): string | undefined {
@@ -35,12 +35,25 @@ export function lineage(data: AtlasData, e: Entity): Entity[] {
 /** China and the United States, from the registry rather than drawn on the map. */
 export const isRegistryCountry = (e: Entity) => e.id.startsWith("country:");
 
-/** The states holding land on Ranova, by numeric code: every country but China, the United States and the
- * government in exile. */
-export function islandStates(data: AtlasData): Entity[] {
-  return Object.values(data.entities)
+/** The islands of states (Ranova, Vedra): each region that is not a territory, by its root, with the states holding
+ * land on it by numeric code — every country there but the government in exile, which holds none. */
+export function islands(data: AtlasData): { root: Entity; states: Entity[] }[] {
+  const states = Object.values(data.entities)
     .filter((e) => e.kind === "division" && e.subtype === "country" && !isRegistryCountry(e) && !holdsNoLand(e))
     .sort((a, b) => (a.codes?.numeric ?? "").localeCompare(b.codes?.numeric ?? ""));
+  return data.manifest.regions.flatMap((r) => {
+    const root = data.entities[r.id];
+    if (!root || root.subtype === "dependency") return [];
+    const [w, s, e, n] = r.bounds;
+    const inside = (x: Entity) => !!x.center && x.center[0] >= w && x.center[0] <= e && x.center[1] >= s && x.center[1] <= n;
+    return [{ root, states: states.filter(inside) }];
+  });
+}
+
+/** An island's name: its own where the region is rooted on the island (Vedra). Ranova's region is rooted on the
+ * state that claims all of it, and the data names no island there, so that one name comes from the strings. */
+export function islandName(root: Entity, lang: Lang): string {
+  return root.kind === "natural" ? displayName(root, lang) : t("ranovaIsland", lang);
 }
 
 export function pathLabel(data: AtlasData, e: Entity, lang: Lang): string {

@@ -4,7 +4,8 @@ import { linkPattern, personNames } from "../lib/people";
 import type { AtlasData, Lang } from "../lib/types";
 import { useAtlas } from "../store";
 
-const LINK = "underline decoration-dotted underline-offset-2 hover:text-accent";
+/** How a link to another card looks inside text: a dotted underline, the accent on hover. */
+export const LINK = "underline decoration-dotted underline-offset-2 hover:text-accent";
 
 /** Card text with its links (M205, M218): each [[id]] written as that place's, party's, organisation's or person's name,
  * and every full name of a person with a card, wherever the text names them, a link to their card. `self`: the person

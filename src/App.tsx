@@ -40,9 +40,13 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     loadAtlas()
-      .then(setData)
-      .catch((e: unknown) => setError(String(e)));
+      .then((d) => !cancelled && setData(d))
+      .catch((e: unknown) => !cancelled && setError(String(e)));
+    return () => {
+      cancelled = true;
+    };
   }, [setData]);
 
   useEffect(() => {

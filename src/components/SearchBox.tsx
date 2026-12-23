@@ -5,7 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   accentColor,
   holdsNoLand,
-  islandStates,
+  islandName,
+  islands,
   isRegistryCountry,
   pathLabel,
   wonderName,
@@ -238,12 +239,27 @@ export function SearchBox() {
 
   const [index, setIndex] = useState<SearchIndex | null>(null);
   useEffect(() => {
-    if (data)
-      SearchIndex.create(Object.values(data.entities)).then(setIndex, (err) =>
-        console.error("Search index failed to load", err),
-      );
+    if (!data) return;
+    let cancelled = false;
+    SearchIndex.create(Object.values(data.entities)).then(
+      (made) => !cancelled && setIndex(made),
+      (err) => console.error("Search index failed to load", err),
+    );
+    return () => {
+      cancelled = true;
+    };
   }, [data]);
-  /** Territory the search and explore lists are limited to; null for every territory. */
+  const selected = selectedId && data ? data.entities[selectedId] : undefined;
+  const showResults =
+    open &&
+    query.trim() !== "" &&
+    (!selected || query !== displayName(selected, lang));
+  const showExplore = open && !showResults;
+  /** Whether the explore list has been shown yet: its lists (a dozen passes over every entity) are first built then,
+   * not while the box sits closed, and kept from then on. */
+  const [explored, setExplored] = useState(false);
+  if (showExplore && !explored) setExplored(true);
+  /** The state or first-level unit the search and explore lists are limited to; null for everywhere. */
   const [scope, setScope] = useState<string | null>(null);
   const [scopeOpen, setScopeOpen] = useState(false);
   const territories = useMemo(
@@ -253,8 +269,8 @@ export function SearchBox() {
         : [],
     [data],
   );
-  /** The states holding land on Ranova, by ISO number. */
-  const island = useMemo(() => (data ? islandStates(data) : []), [data]);
+  /** The islands of states, each with the states holding land on it by numeric code. */
+  const isles = useMemo(() => (data ? islands(data) : []), [data]);
   /** The parts of the world the lists fall into: China, the United States, then each island of states, its states by
    * number (a state that holds no land with the island it governs from). */
   const areas = useMemo(() => {
@@ -276,32 +292,17 @@ export function SearchBox() {
     const landless = Object.values(data.entities).filter(
       (e) => e.subtype === "country" && e.bbox && holdsNoLand(e),
     );
-    for (const r of data.manifest.regions) {
-      const root = data.entities[r.id];
-      if (!root || root.subtype === "dependency") continue;
-      const [w, s, e, n] = r.bounds;
-      const inside = (x: Entity) =>
-        !!x.center &&
-        x.center[0] >= w &&
-        x.center[0] <= e &&
-        x.center[1] >= s &&
-        x.center[1] <= n;
-      const nations = [
-        ...landless.filter((x) => x.id === root.id),
-        ...island.filter(inside),
-      ];
+    for (const { root, states } of isles) {
+      const nations = [...landless.filter((x) => x.id === root.id), ...states];
       out.push({
-        key: r.id,
-        title:
-          root.kind === "natural"
-            ? displayName(root, lang)
-            : t("ranovaIsland", lang),
+        key: root.id,
+        title: islandName(root, lang),
         island: true,
         nations,
       });
     }
     return out;
-  }, [data, island, lang]);
+  }, [data, isles, lang]);
   /** Each state's first-level units (territories, provinces): China's in the order of the regions, the rest by code. */
   const divisionsOf = useMemo(() => {
     const out = new Map<string, Entity[]>();
@@ -361,7 +362,7 @@ export function SearchBox() {
   const hits = allHits.slice(0, MAX_HITS);
   /** Cities: those of each state and first-level unit, in the order of the scope choices. */
   const cities = useMemo(() => {
-    if (!data) return [];
+    if (!data || !explored) return [];
     return scopes.flatMap(({ e }) =>
       (e.children ?? [])
         .map((id) => data.entities[id])
@@ -370,7 +371,7 @@ export function SearchBox() {
             c?.kind === "division" && c.subtype === "locality" && inScope(c),
         ),
     );
-  }, [data, scopes, inScope]);
+  }, [data, explored, scopes, inScope]);
   /** Countries, each followed by its territories (China's territories, California). */
   const nationList = useMemo(
     () => scopes.map((x) => x.e).filter(inScope),
@@ -387,7 +388,7 @@ export function SearchBox() {
       rail: [],
       maglevs: [],
     };
-    if (!data) return out;
+    if (!data || !explored) return out;
     for (const e of Object.values(data.entities)) {
       if (e.kind !== "route" || !e.bbox || !inScope(e)) continue;
       // railways split by technology: wheeled lines (conventional and high-speed), and maglevs (open-air and
@@ -420,10 +421,10 @@ export function SearchBox() {
         (a, b) => (b.stats?.length_km ?? 0) - (a.stats?.length_km ?? 0),
       );
     return out;
-  }, [data, inScope]);
+  }, [data, explored, inScope]);
   /** Wonders by territory (those between two territories last), then landforms, places and lines. */
   const wonders = useMemo(() => {
-    if (!data) return [];
+    if (!data || !explored) return [];
     // a generated region is a territory, or an island with every state on it
     const states = new Map(
       areas.map((a) => [a.key, new Set(a.nations.map((n) => n.id))]),
@@ -448,10 +449,10 @@ export function SearchBox() {
     return Object.values(data.entities)
       .filter((e) => e.wonder && e.bbox && inScope(e))
       .sort((a, b) => rank(a) - rank(b));
-  }, [data, territories, areas, inScope]);
+  }, [data, explored, territories, areas, inScope]);
   /** Parties standing in the scope, most seats in its parliaments first, then in every parliament. */
   const partyList = useMemo(() => {
-    if (!data) return [];
+    if (!data || !explored) return [];
     const parliament = (id: string) => {
       const at = data.entities[id];
       return at?.subtype === "dependency" || at?.subtype === "country";
@@ -471,11 +472,11 @@ export function SearchBox() {
           (b.e.members ?? 0) - (a.e.members ?? 0) ||
           b.total - a.total,
       );
-  }, [data, inScope]);
+  }, [data, explored, inScope]);
   /** Every group's parts: subgroups that fold on their own where a group mixes kinds or places, else its rows. */
   const exploreParts = useMemo(() => {
     const parts = {} as Record<ExploreGroup, ExploreSub[]>;
-    if (!data) return parts;
+    if (!data || !explored) return parts;
     const all = Object.values(data.entities).filter(
       (e) => e.bbox && inScope(e),
     );
@@ -764,6 +765,7 @@ export function SearchBox() {
     return parts;
   }, [
     data,
+    explored,
     inScope,
     scope,
     lang,
@@ -804,7 +806,6 @@ export function SearchBox() {
   }, [exploreParts, expanded]);
   const [exploreAt, setExploreAt] = useState(-1);
   const exploreFocus = exploreAt >= 0 ? exploreStops[exploreAt] : undefined;
-  const selected = selectedId && data ? data.entities[selectedId] : undefined;
 
   useEffect(() => {
     setQuery(selected ? displayName(selected, lang) : "");
@@ -838,11 +839,6 @@ export function SearchBox() {
     return () => window.removeEventListener("mousedown", onDown);
   }, [scopeOpen]);
 
-  const showResults =
-    open &&
-    query.trim() !== "" &&
-    (!selected || query !== displayName(selected, lang));
-  const showExplore = open && !showResults;
   const setSearchOpen = useAtlas((s) => s.setSearchOpen);
   const panelShown = (showResults || showExplore) && !!data;
   useEffect(() => setSearchOpen(panelShown), [panelShown, setSearchOpen]);

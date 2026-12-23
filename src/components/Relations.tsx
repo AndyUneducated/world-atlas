@@ -16,7 +16,7 @@ const isStreet = (e: Entity) => e.kind === "route" && STREETS.has(e.network ?? "
 const isCityRoad = (e: Entity) => e.kind === "route" && e.network === "municipal_road";
 const isStation = (e: Entity) => e.subtype === "station";
 
-export const hasRelations = (e: Entity) => isStreet(e) || isCityRoad(e) || isStation(e);
+const hasRelations = (e: Entity) => isStreet(e) || isCityRoad(e) || isStation(e);
 
 function names(data: AtlasData, ids: string[] | undefined, lang: Lang): string[] {
   return (ids ?? []).map((id) => data.entities[id]).filter(Boolean).map((e) => displayName(e, lang));

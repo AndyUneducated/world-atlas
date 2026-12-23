@@ -1,13 +1,10 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { BASE_URL } from "../lib/data";
 import { displayName, shortName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
-import { Groups, OwnerPath, Rows, Section, type GroupDef } from "./CardParts";
-import { Lightbox } from "./Lightbox";
-import { LinkedText } from "./LinkedText";
-
-const LINK = "underline decoration-dotted underline-offset-2 hover:text-accent";
+import { EntityLink, Groups, OwnerPath, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
+import { LINK, LinkedText } from "./LinkedText";
 
 /** An order's ribbon bar (M221), drawn from its stripes so the colours are exactly the ones recorded. */
 export function RibbonBar({ ribbon, width = 30, height = 10 }: { ribbon?: { color: string; w: number }[]; width?: number; height?: number }) {
@@ -26,27 +23,25 @@ export function RibbonBar({ ribbon, width = 30, height = 10 }: { ribbon?: { colo
 }
 
 /** The picture of an order's highest grade, opening large; without one, its ribbon. */
-export function OrderImage({ entity, size = 72 }: { entity: Entity; size?: number }) {
-  const [open, setOpen] = useState(false);
+export function OrderImage({ entity }: { entity: Entity }) {
   const lang = useAtlas((s) => s.lang);
-  if (!entity.image) {
-    return (
-      <span className="grid shrink-0 place-items-center rounded-xl bg-hover" style={{ width: size, height: size }}>
-        <RibbonBar ribbon={entity.order?.ribbon} width={size * 0.7} height={size * 0.24} />
-      </span>
-    );
-  }
-  const src = `${BASE_URL}${entity.image}`;
+  const size = 72;
+  const ribbon = (
+    <span className="grid shrink-0 place-items-center rounded-xl bg-hover" style={{ width: size, height: size }}>
+      <RibbonBar ribbon={entity.order?.ribbon} width={size * 0.7} height={size * 0.24} />
+    </span>
+  );
+  if (!entity.image) return ribbon;
   const big = Math.min(768, window.innerWidth - 48, window.innerHeight - 96);
   return (
-    <>
-      <button onClick={() => setOpen(true)} className="shrink-0 cursor-zoom-in transition-transform duration-200 hover:scale-[1.03]" aria-label={t("enlarge", lang)}>
-        <img src={src} alt="" loading="lazy" width={size} height={size} className="rounded-xl object-cover shadow-md" style={{ width: size, height: size }} />
-      </button>
-      <Lightbox open={open} onClose={() => setOpen(false)} caption={displayName(entity, lang)}>
-        <img src={src} alt="" width={big} height={big} className="rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]" style={{ width: big, height: big }} />
-      </Lightbox>
-    </>
+    <ZoomImage
+      src={`${BASE_URL}${entity.image}`}
+      caption={displayName(entity, lang)}
+      className="shrink-0 cursor-zoom-in transition-transform duration-200 hover:scale-[1.03]"
+      thumb={{ width: size, height: size, lazy: true, className: "rounded-xl object-cover shadow-md" }}
+      large={{ width: big, height: big }}
+      fallback={ribbon}
+    />
   );
 }
 
@@ -100,7 +95,6 @@ export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: 
 
 /** An order's card (M221): the same parts for every order; a part it has nothing for is left out. */
 export function OrderSections({ data, entity, lang, accent }: { data: AtlasData; entity: Entity; lang: Lang; accent: string }) {
-  const select = useAtlas((s) => s.select);
   const f = entity.order ?? {};
   const state = entity.state ? data.entities[entity.state] : undefined;
   // M229: forces hold an order too; they are listed apart from the people
@@ -109,11 +103,7 @@ export function OrderSections({ data, entity, lang, accent }: { data: AtlasData;
   // people, not entries: one person may hold two grades of the same order
   const people = [...new Set(holders.map((h) => h.id))];
   const living = people.filter((id) => !data.entities[id]?.person?.died).length;
-  const link = (id: string, label: string): ReactNode => (
-    <button onClick={() => select(id)} className={LINK}>
-      {label}
-    </button>
-  );
+  const link = (id: string, label: string): ReactNode => <EntityLink data={data} id={id} lang={lang} label={label} />;
   const basic: [string, ReactNode][] = [];
   if (state) basic.push([t("locatedIn", lang), <OwnerPath data={data} lang={lang} chain={[state.id, { label: t("pathOrders", lang) }]} />]);
   if (f.established) basic.push([t("orderEstablished", lang), lang === "zh" ? `${f.established} 年` : String(f.established)]);
