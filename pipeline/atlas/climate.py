@@ -214,9 +214,9 @@ def district(eid: str, e: dict, terr: dict, model: dict, land: _Land, elev: floa
 
 
 def annotate(world: World, entities: dict, divisions: list[dict]) -> None:
-    """Add a climate to every district and every city of a state (at its centre, at the ground height there or
-    its mean height if lower: people live in the valleys), and to every other city and every state on the map
-    from its most populous part."""
+    """Add a climate to every district, every city of a state and each of its wards (at its centre, at the ground height there or
+    its mean height if lower: people live in the valleys), and to every other city, territory, province and
+    state on the map from its most populous part."""
     model = world.climate
     if not model:
         return
@@ -224,19 +224,21 @@ def annotate(world: World, entities: dict, divisions: list[dict]) -> None:
     terrs = model["territories"]
     for eid in world.divisions:
         e = entities.get(eid)
-        if not world.is_leaf(eid) or not e or "center" not in e:
+        if not (world.is_leaf(eid) or world.is_ward(eid)) or not e or "center" not in e:
             continue
         tid = (world.region_of(eid) or {}).get("territory")
         if tid in terrs:
             stats = e.get("stats", {})
             elev = min(float(stats.get("elev_center_m", 0)), float(stats.get("elev_mean_m", 0)))
             e["climate"] = district(eid, e, terrs[tid], model, land, max(elev, 0.0))
-    for eid, d in world.divisions.items():
-        e = entities.get(eid)
-        if d["subtype"] not in ("locality", "country") or not e:
-            continue
-        kids = [entities[c["id"]] for c in world.children(eid) if "climate" in entities.get(c["id"], {})]
-        if not kids:
-            continue
-        main = max(kids, key=lambda k: (k.get("population", 0), k.get("center") == e.get("center")))
-        e["climate"] = {**main["climate"], "at": main["id"]}
+    # a city of a territory, then a territory or province, then a state (M273): the climate of its most populous part
+    for level in ("locality", "dependency", "country"):
+        for eid, d in world.divisions.items():
+            e = entities.get(eid)
+            if d["subtype"] != level or not e or world.is_leaf(eid):  # a state's city has its own; its wards theirs
+                continue
+            kids = [entities[c["id"]] for c in world.children(eid) if "climate" in entities.get(c["id"], {})]
+            if not kids:
+                continue
+            main = max(kids, key=lambda k: (k.get("population", 0), k.get("center") == e.get("center")))
+            e["climate"] = {**main["climate"], "at": main["climate"].get("at", main["id"])}

@@ -17,6 +17,7 @@ import numpy as np
 
 from . import partyorg
 from .common import largest_remainder as _hamilton, stable_seed, warn
+from .economy import rake
 from .world import World
 
 
@@ -48,6 +49,7 @@ def _features(world: World, did: str, e: dict, gdp_mean: float) -> dict[str, flo
     traits = {**parent.get("traits", {}), **d.get("traits", {})}
     f: dict[str, float] = {}
     for w, k in zip((1.0, 0.6, 0.4, 0.3), traits.get("industries", [])):
+        k = "herding" if k == "pastoral" else k  # herders vote alike, whatever they herd
         f[k] = f.get(k, 0) + w
     dm = e.get("demographics", {})
     for lg, v in dm.get("languages", {}).items():
@@ -332,6 +334,7 @@ LANG_NAMES = {
     "en": ("英语", "English"), "art-x-tavrunaq": ("塔夫鲁纳克语", "Tavrunaq"), "art-x-ivuran": ("伊武兰语", "Ivuran"),
     "es": ("西班牙语", "Spanish"), "art-x-ranova": ("拉诺瓦语", "Ranovan"), "art-x-kasiri": ("卡西里语", "Kasiri"),
     "art-x-vanian": ("瓦尼亚语", "Vanian"), "art-x-arshaveti": ("阿尔沙韦提语", "Arshavetian"),
+    "art-x-halvic": ("哈尔维语", "Halvic"), "art-x-meersk": ("梅斯克语", "Meersk"),
 }
 # features read the same both ways: a negative lean is a lean towards the other pole
 BIPOLAR = {
@@ -684,6 +687,11 @@ def _offices(world: World, model: dict, entities: dict, people: "_People") -> No
             _government(entities, people, cid, n)
             if n.get("offices"):
                 _key_offices(entities, people, cid, n)
+    for bid, b in world.blocs.items():  # M278: a union with a government of its own
+        if n := b.get("nation"):
+            _government(entities, people, bid, n)
+            if n.get("offices"):
+                _key_offices(entities, people, bid, n)
 
 
 def _name_langs(entities: dict, nid: str, n: dict) -> dict[str, float]:
@@ -760,6 +768,42 @@ def _councils(world: World, model: dict, entities: dict, people: "_People") -> N
                         "name": people.draw("council-speaker:" + cid, clangs, where=where)},
             **_chamber(won, share, {}, gov),
         }
+
+
+def _ward_votes(world: World, model: dict, entities: dict) -> None:
+    """M273: how each ward of a state's city voted in the election of the city's council. The council's result is the
+    city's; each ward leans it by its industries, ages, income and density (by a party's `lean`, or where it has none
+    by its place on the spectrum), and all are scaled together so that the wards' votes add up to the city's.
+    The wards of a city whose council is appointed have no election: their card says who runs them."""
+    parties = {p["id"]: p for p in model["parties"]}
+    for cid, c in world.divisions.items():
+        wards = [w["id"] for w in world.children(cid) if world.is_ward(w["id"]) and w["id"] in entities]
+        council = entities.get(cid, {}).get("council") or {}
+        votes = {p["id"]: p["vote"] for p in council.get("parties", []) if p.get("vote")}
+        if not wards or not votes or "turnout" not in council:
+            continue
+        pops = np.array([world.divisions[w]["population"] for w in wards], float)
+        gdp = np.array([entities[w].get("economy", {}).get("gdp_per_capita_usd", 1) for w in wards], float)
+        mean_gdp = float((gdp * pops).sum() / pops.sum())
+        feats = [_features(world, w, entities[w], mean_gdp) for w in wards]
+        mean = {k: float(sum(f.get(k, 0) * n for f, n in zip(feats, pops)) / pops.sum()) for f0 in feats for k in f0}
+        total = sum(votes.values())
+        base = {p: v / total for p, v in votes.items()}
+        lean = {p: parties.get(p, {}).get("lean") or {"income": 0.12 * (x := parties.get(p, {}).get("spectrum", 0)), "urban": -0.12 * x, "old": 0.8 * x,
+                                                      "agriculture": 0.08 * x, "manufacturing": -0.08 * x} for p in base}
+        amp = model["perturbation"]
+        table = [_shares(lean, f, mean, base, {p: float(_rng(w + p).uniform(-1, 1)) * amp["vote"] for p in base}) for w, f in zip(wards, feats)]
+        turnout = np.array([council["turnout"] + 60 * (f["old"] - mean["old"]) + 3 * f["income"]
+                            + float(_rng("turnout" + w).uniform(-1, 1)) * 100 * amp["turnout"] for w, f in zip(wards, feats)])
+        turnout = np.clip(turnout + council["turnout"] - (turnout * pops).sum() / pops.sum(), 15, 98)
+        voters = pops * turnout
+        cells = rake(np.array([[row[p] for p in base] for row in table]) * voters[:, None], voters,
+                     np.array(list(base.values())) * voters.sum())
+        for w, row, n, t in zip(wards, cells, voters, turnout):
+            vote = dict(zip(base, row / n * 100))
+            entities[w]["election"] = {"turnout": round(float(t), 1), "council": True,
+                                       "vote": [{"id": p, "vote": round(float(v), 1)} for p, v in sorted(vote.items(), key=lambda x: -x[1]) if v >= 1]}
+
 
 def _units(world: World, model: dict, entities: dict, people: "_People", seats_held: dict) -> None:
     """The governments and assemblies of a state's first-level units (politics.yaml units:, M182), keyed by state, a
@@ -1177,6 +1221,7 @@ def annotate(world: World, entities: dict) -> None:
     _organizations(world, model, entities, people)
     _councils(world, model, entities, people)
     _units(world, model, entities, people, seats_held)
+    _ward_votes(world, model, entities)
     # M195–M197: organs, departments, offices held, internationals and organisations' structure, drawn last of all
     partyorg.structure(entities, people, parties, _langs)
     partyorg.nation_parties(world, entities, parties)
@@ -1184,7 +1229,7 @@ def annotate(world: World, entities: dict) -> None:
     partyorg.internationals(world, entities, parties)
     partyorg.organizations(model, entities, people, _langs)
     # a state's executive and court as its card block writes them are inputs: the built, named ones are under government
-    for nid in world.divisions:
+    for nid in (*world.divisions, *world.blocs):
         n = entities.get(nid, {}).get("nation")
         if isinstance(n, dict):
             n.pop("executive", None)

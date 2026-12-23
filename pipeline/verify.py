@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import multiprocessing
 import os
 import re
 import sys
@@ -1333,6 +1334,82 @@ def check_place_divisions(ents: dict) -> dict[str, list[str]]:
             bad.append(f"{e['id']} {e['names']['zh']}: filed under {ents[home]['names']['zh']} but stands {km:.0f} km away, in {ents[other]['names']['zh']}")
     return {"every place stands in the division it is filed under": bad}
 
+# M273: what the card of every division of a level carries, wherever it is
+CARD_FIELDS = {
+    "borough": ("notes", "population", "area_km2", "economy", "demographics", "climate"),
+    "locality": ("notes", "population", "area_km2", "economy", "demographics", "climate", "council", "flag", "flag_notes", "symbols"),
+    "dependency": ("notes", "population", "economy", "demographics", "climate", "climate_notes", "capital", "flag", "flag_notes", "motto",
+                   "symbols", "religion"),
+    "country": ("notes", "population", "economy", "demographics", "capital", "flag", "flag_notes", "short_names", "nation", "offices", "plates"),
+}
+CARD_NOTES_MIN = {"borough": 280, "locality": 800, "dependency": 800, "country": 800}
+
+
+def check_card_fields(world: World, ents: dict) -> dict[str, list[str]]:
+    """Cards of one level are equally full wherever they stand (M273): each has the level's fields and a card's worth
+    of text; a district says how it voted, or belongs to a city whose council is appointed; a district's figures
+    add up to its city's; and every division whose state issues plates by place shows a whole one (M274)."""
+    from atlas import plates
+    thin, sums, plate, states = [], [], [], plates.load(world)
+    for did, d in ents.items():
+        if d.get("kind") != "division" or d.get("subtype") not in CARD_FIELDS:
+            continue
+        name, na = f"{did} {d['names']['zh']}", d.get("na") or {}
+        lacks = [k for k in CARD_FIELDS[d["subtype"]] if not d.get(k) and k not in na and not (na and k in ("economy", "demographics", "population"))]
+        if len((d.get("notes") or {}).get("zh", "")) < CARD_NOTES_MIN[d["subtype"]]:
+            lacks.append(f"{CARD_NOTES_MIN[d['subtype']]} characters of text")
+        if d["subtype"] == "borough" and not d.get("election") and not (ents.get(d.get("parent"), {}).get("council") or {}).get("appointed"):
+            lacks.append("election")
+        if lacks:
+            thin.append(f"{name}: no {', '.join(lacks)}")
+        kids = [ents[c] for c in d.get("children", []) if c in ents and ents[c].get("economy")]
+        if d["subtype"] == "locality" and kids and d.get("economy"):
+            total = sum(k["economy"]["gdp_usd"] for k in kids)
+            if abs(total / d["economy"]["gdp_usd"] - 1) > 0.02 or sum(k["population"] for k in kids) != d["population"]:
+                sums.append(f"{name}: its districts make {total / d['economy']['gdp_usd']:.3f} of its GDP")
+        sid = next((a for a in [did, *d.get("ancestors", [])] if a in states), None)
+        by_place = sid and sid != did and states[sid].get("level1") not in (None, "none")
+        text = d.get("plate_sample")
+        if bool(by_place) != bool(text) or (text and d.get("plate") and not text.startswith(d["plate"])):
+            plate.append(f"{name}: plate {d.get('plate')}, sample {text}")
+    for sid, s in states.items():
+        if s.get("serial") not in (None, "—") and not (s.get("style") or {}).get("bg"):
+            plate.append(f"{sid}: plates with no look (style:)")
+    return {"cards of a level are equally full": thin, "districts add up to their city": sums, "whole licence plates": plate}
+
+
+REAL_NUMBERING = {"country:CN", "country:US"}  # their forces keep the numbers they have in the world as it is
+# a state whose numbers follow a system of their own, and the words of a force card that explain it
+NUMBER_SYSTEMS = {"div_mj41d0": "旅的番号有两套", "div_s07wh5": "番号故意不连着排"}
+FORMATIONS = ("集团军", "军团", "师团", "军", "师", "旅", "联队")
+
+
+def check_numbering(ents: dict) -> dict[str, list[str]]:
+    """M277: a state that has a 1st and a 3rd brigade has a 2nd, or one of its force cards says what became of it:
+    every number up to the highest of a kind of formation is a force with a card or is named in the state's force texts
+    (第 6 旅, or a run: 第 1 到第 50 旗队)."""
+    cards, texts = {}, {}
+    for e in ents.values():
+        if e.get("kind") != "force" or e["state"] in REAL_NUMBERING:
+            continue
+        texts[e["state"]] = texts.get(e["state"], "") + re.sub(r"\s", "", (e.get("notes") or {}).get("zh", "")) + "。"
+        for name in (e["names"]["zh"], *((e["force"].get("aliases") or {}).get("zh") or [])):
+            if m := re.search(rf"第\s*(\d+)\s*([^第]*?)({'|'.join(FORMATIONS)})(?:「[^」]*」)?$", name):
+                cards.setdefault((e["state"], m[3]), set()).add(int(m[1]))
+    bad = []
+    for (state, kind), have in sorted(cards.items()):
+        text = texts[state]
+        if NUMBER_SYSTEMS.get(state, "\0") in text:
+            continue
+        named = {int(n) for n in re.findall(r"第(\d+)", text)}
+        for a, b in re.findall(r"第?(\d+)(?:到|至|—|–|-)第?(\d+)", text):
+            if 0 < int(b) - int(a) < 100:
+                named |= set(range(int(a), int(b) + 1))
+        if missing := [n for n in range(1, max(have) + 1) if n not in have and n not in named]:
+            bad.append(f"{ents[state]['names']['zh']}: 第 {', '.join(map(str, sorted(have)))} {kind}, no card or word of {', '.join(map(str, missing))}")
+    return {"formations are numbered without gaps": bad}
+
+
 def checks(world: World, ents: dict, manifest: dict) -> list:
     """Every check, in the order it is reported. Each returns {title: [offenders]}."""
     return [
@@ -1347,7 +1424,15 @@ def checks(world: World, ents: dict, manifest: dict) -> list:
         lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents),
         lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents),
         lambda: check_footholds(ents), lambda: check_links(ents), lambda: check_markup(ents), lambda: check_images(ents),
+        lambda: check_card_fields(world, ents), lambda: check_numbering(ents),
     ]
+
+
+_RUN = None
+
+
+def _run_check(n: int) -> dict[str, list[str]]:
+    return _RUN(n)
 
 
 def main():
@@ -1358,11 +1443,19 @@ def main():
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
     results: dict[str, list[str]] = {}
-    for n, check in enumerate(checks(world, ents, manifest)):
+    todo = checks(world, ents, manifest)
+
+    def run(n: int) -> dict[str, list[str]]:
         try:  # one check that crashes must not hide what the others found
-            got = check()
+            return todo[n]()
         except Exception:  # noqa: BLE001
-            got = {f"check {n + 1} crashed": traceback.format_exc().strip().splitlines()[-4:]}
+            return {f"check {n + 1} crashed": traceback.format_exc().strip().splitlines()[-4:]}
+
+    global _RUN  # noqa: PLW0603  read by the forked workers, which share this process's data without copying it
+    _RUN = run
+    with multiprocessing.get_context("fork").Pool(min(os.cpu_count() or 4, 6)) as pool:
+        found = pool.map(_run_check, range(len(todo)), chunksize=1)
+    for got in found:
         for title, bad in got.items():
             if title in results:
                 raise SystemExit(f"two checks report under the same title: {title}")

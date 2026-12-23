@@ -1,0 +1,253 @@
+# Armed forces (M277): Republic of Kastria (div_srn7wv), units that filled a gap in the numbering or were named in the
+# cards without a card of their own, laid over republic-of-kastria.yaml and republic-of-kastria-fill.yaml (read those
+# first). The 6th Infantry Brigade completes the army's single series of brigades, 1st to 9th; the 2nd Fighter Group
+# stands between the 1st Fighter and 3rd Helicopter Regiments in the Air Force's one series of flying units; the 3rd
+# Delta Infantry Division's artillery and engineer regiments, the 1st Mechanised Division's tank regiment and the Naval
+# Aviation Regiment were already counted in their parents' strength; the Southern Border Detachment (level 1) holds the
+# Trivale border with two battalions. Commanders' and deputies' cards: world/people/cards/m277-C.yaml.
+forces:
+  - id: mil_bbpgef
+    state: div_srn7wv
+    parent: mil_5gqf1b
+    type: brigade
+    names: {zh: "第 6 步兵旅", en: "6th Infantry Brigade"}
+    aliases: {zh: ["第 3 三角洲步兵师第 6 步兵旅", "国民军第六步兵旅"], en: ["6th Infantry Brigade of the National Army", "Richona Brigade"]}
+    founded: "1948.06"
+    hq: div_rhrmnd
+    strength: 2600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "兹登科·梅利尼切克", en: "Zdenko Melnichek"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "托马什·特尔斯特尼克", en: "Tomash Trstenik"}
+    motto: {zh: "哪里缺人去哪里", en: "Wherever they are short of men"}
+    titles:
+      - {zh: "挑水旅（里乔纳稻农的叫法）", en: "The Water-Carriers' Brigade (the Richona rice farmers' name for it)"}
+    honours:
+      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+    equipment:
+      zh: "三个步兵营、一个反坦克营和一个侦察连，装甲运兵车约七十辆，反坦克导弹发射车十八辆；旅部旁边常备三十辆加满油的卡车，供增援北部封锁线的营使用。"
+      en: "Three infantry battalions, an anti-tank battalion and a reconnaissance company, with about seventy armoured personnel carriers and eighteen anti-tank missile carriers; thirty fuelled lorries stand ready beside brigade headquarters for the battalion sent to reinforce the northern cordon."
+    notes:
+      zh: "第 6 步兵旅是第 3 三角洲步兵师最老的旅，1948 年随师组建，一直驻在里乔纳，是师的预备队。第 9 步兵旅守日特纳和恰伊卡两县，第 8 两栖步兵旅守河口右岸和卡纳尔斯克的汊道，哪一段吃紧，它就派一个营顶上去：2035 年冬天北部封锁线的第一道壕沟，就是旅里第 1 步兵营在冻土上挖出来的，带队的营长[[per_ba1j6w]]现在是师参谋长。第 9 步兵旅组建那个月，它抽出几个连过去作底子，现任第 9 步兵旅旅长[[per_kp10xb]]在这里当了七年反坦克营营长，旅里的人开玩笑说自己专替别人养军官。2044 年三角洲洪水，它守着里乔纳国营碾米厂，三天里把储备粮装上第 3 机械化步兵旅开来的卡车。枯水年它的兵和师里的工兵一起下河谷清渠、挑水，稻农管它叫「挑水旅」。"
+      en: "The 6th Infantry Brigade is the oldest brigade of the 3rd Delta Infantry Division, formed with it in 1948; it has always been at Richona and is the division's reserve. The 9th Infantry Brigade holds Zhitna and Chayka counties and the 8th Amphibious Infantry Brigade the right bank of the estuary and the channels of Kanalsk, and whichever stretch is hard pressed gets a battalion from the 6th: the first trench of the northern cordon was dug out of the frozen ground in the winter of 2035 by its 1st Infantry Battalion, whose commander then, [[per_ba1j6w]], is now the division's chief of staff. In the month the 9th was formed it gave up several companies as a core, and the 9th's present commander, [[per_kp10xb]], had led its anti-tank battalion for seven years; the brigade jokes that it raises officers for other people. In the delta flood of 2044 it guarded the Richona State Rice Mill and in three days loaded the reserve grain on to the lorries of the 3rd Mechanised Infantry Brigade. In dry years its soldiers go down into the valleys with the division's engineers to clear channels and carry water, and the rice farmers call it the Water-Carriers' Brigade."
+
+  - id: mil_hm9x57
+    state: div_srn7wv
+    parent: mil_5gqf1b
+    type: regiment
+    names: {zh: "第 3 三角洲步兵师炮兵团", en: "Artillery Regiment, 3rd Delta Infantry Division"}
+    aliases: {zh: ["三角洲师炮兵团", "国民军第三三角洲步兵师炮兵团"], en: ["Delta Division Artillery Regiment", "3rd Delta Infantry Division Artillery Regiment"]}
+    founded: "1948.06"
+    hq: div_rhrmnd
+    strength: 1100
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "阿列什·布拉热克", en: "Alesh Blazhek"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "蒂哈娜·列帕克", en: "Tihana Repak"}
+    motto: {zh: "平地上看得最远", en: "Farthest sight on the flattest land"}
+    titles: []
+    honours:
+      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+    equipment:
+      zh: "三个炮兵营和一个侦察连，牵引榴弹炮三十六门、自行榴弹炮十八门，从中国购买的炮位雷达两部；侦察连的观测无人机约三十架，沿河四座水塔顶上留着观测点。"
+      en: "Three artillery battalions and a reconnaissance company, with thirty-six towed howitzers, eighteen self-propelled howitzers and two counter-battery radars bought from China; the reconnaissance company has about thirty observation drones and still keeps posts on top of four water towers along the rivers."
+    notes:
+      zh: "第 3 三角洲步兵师炮兵团是师的直属火力，团部和三个炮兵营平时都在里乔纳的台地上，打仗时各配属一个旅。三角洲地势平，没有山头可以架观察所，团里的观测员从前爬水塔和粮仓，现在靠无人机，但沿河四座水塔顶上还留着团里的测量标志，看守每年给它们刷一次漆。2036 年布拉什科冲突最紧张的时候，全团前推到普里莫拉，在恰伊卡县的丘陵后面驻了半年，炮口朝北，一发也没有打。陆军参谋长[[per_wb7bj6]]年轻时在团里当过五年营长，封锁线的炮兵阵地图是他和现任师长[[per_91t34j]]一起画的。台地上风大，射击前要连放三次测风气球，团里的气象班因此比别的炮兵团大一倍，里乔纳的农民收麦前常打电话来问天气。"
+      en: "The 3rd Delta Infantry Division's artillery regiment is the division's own firepower. Its headquarters and three battalions are normally together on the Richona tableland, and in war each supports a brigade. The delta is flat, with no hilltop for an observation post; the regiment's observers used to climb water towers and grain stores and now rely on drones, though its survey marks remain on four water towers along the rivers, where the keepers repaint them once a year. In 2036, at the height of the Brashko Conflict, the whole regiment moved up to Primora and sat for half a year behind the hills of Chayka County with its guns pointing north, and never fired a round. The Chief of Staff of the Land Forces, [[per_wb7bj6]], commanded one of its battalions for five years as a young man, and he and the present division commander, [[per_91t34j]], drew the plan of the cordon's gun positions together. The tableland is so windy that three weather balloons go up before every shoot, and the regiment's weather section is twice the usual size; Richona's farmers often telephone it before the wheat harvest."
+
+  - id: mil_bhw44s
+    state: div_srn7wv
+    parent: mil_5gqf1b
+    type: regiment
+    names: {zh: "第 3 三角洲步兵师工兵团", en: "Engineer Regiment, 3rd Delta Infantry Division"}
+    aliases: {zh: ["三角洲师工兵团", "国民军第三三角洲步兵师工兵团"], en: ["Delta Division Engineer Regiment", "3rd Delta Infantry Division Engineer Regiment"]}
+    founded: "1952.05"
+    hq: div_j5d4gd
+    strength: 900
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "卢卡什·列德尼克", en: "Lukash Ledenik"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "克韦塔·库米奇", en: "Kveta Kumich"}
+    motto: {zh: "先有水，才有路", en: "First the water, then the road"}
+    titles:
+      - {zh: "堵口团（1982 年洪水以后三角洲人的叫法）", en: "The Breach Regiment (the delta people's name for it since the flood of 1982)"}
+    honours:
+      - {zh: "祖国功勋勋章三级（集体授予，2044，三角洲洪水中堵口和架桥）", en: "Order of Merit for the Fatherland, Third Class (conferred on the regiment, 2044, for closing the breach and bridging in the delta flood)"}
+      - {zh: "金雕勋章（集体授予，2045，北部边境电子围栏的桩基工程）", en: "Order of the Golden Eagle (conferred on the regiment, 2045, for the foundations of the northern border electronic fence)"}
+    equipment:
+      zh: "两个工兵营和一个水上作业连，挖掘机和推土机约四十台、打桩船六艘、大型抽水机三十台，布雷和扫雷器材；师属舟桥营的一百二十节浮桥平时也由团里调度。"
+      en: "Two engineer battalions and a waterborne works company, with about forty excavators and bulldozers, six pile-driving barges, thirty heavy pumps and mine-laying and clearing equipment; the hundred and twenty pontoon sections of the division's bridging battalion are also normally tasked by the regiment."
+    notes:
+      zh: "工兵团 1952 年为三角洲的水网组建，团部在卡纳尔斯克城西的运河边，是全军唯一常年在水里作业的工兵。1982 年奥斯塔瓦河大洪水，堤坝决口，跳进水里用身体堵住缺口的那队工兵就出自团里的第 1 工兵营，他们的名字刻在卡斯特拉国家公墓的红墙上，也刻在团部的门厅里。师属舟桥营和团同住一个营区，归团长调度。枯水年团里的挖掘机和抽水机开到里乔纳和兹拉特诺波列县的田边，帮农民清渠引水，师的口号「水退了，我们还在」就是这么来的。布拉什科冲突以后，它挖了北部封锁线的壕沟，修了沿线的哨楼，又打下北部边境电子围栏的全部桩基。现任师长[[per_91t34j]]当过四年团长，开会时仍习惯先问水位。"
+      en: "The engineer regiment was formed in 1952 for the delta's waterways, with its headquarters by the canal west of Kanalsk, and is the only engineer unit in the army that works in water all year round. When the dykes gave way in the great Ostava flood of 1982, the squad of sappers who jumped in and stopped the gap with their bodies came from its 1st Engineer Battalion; their names are cut in the red wall of the National Cemetery in Kastra and again in the hall of regimental headquarters. The division's bridging battalion shares its camp and takes its tasks from the regiment commander. In dry years its excavators and pumps go out to the fields of Richona and Zlatno Polye County to clear channels and bring water to the farmers, which is where the division's motto, 'When the water falls, we are still here', comes from. After the Brashko Conflict began it dug the trenches of the northern cordon, built its watchtowers and later sank every foundation of the northern border electronic fence. The present division commander, [[per_91t34j]], led the regiment for four years and still opens a meeting by asking the water level."
+
+  - id: mil_tefyb5
+    state: div_srn7wv
+    parent: mil_srab9r
+    type: regiment
+    names: {zh: "第 1 机械化师坦克团", en: "Tank Regiment, 1st Mechanised Division"}
+    aliases: {zh: ["首都师坦克团", "国民军第一机械化师坦克团"], en: ["Capital Division Tank Regiment", "1st Mechanised Division Tank Regiment"]}
+    founded: "1946.03"
+    hq: poi_92xqjb
+    garrisons: [poi_92xqjb]
+    strength: 1400
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "维特克·卢卡尔", en: "Vitek Lukar"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "奥斯卡尔·谢拉克", en: "Oskar Selak"}
+    motto: {zh: "履带不停", en: "Keep the tracks turning"}
+    titles: []
+    honours:
+      - {zh: "总统荣誉证书（2045，建国日阅兵）", en: "Presidential Certificate of Honour (2045, for the founding-day parade)"}
+    equipment:
+      zh: "两个坦克营、一个修理营和一个侦察连，主战坦克约六十辆，抢救车和坦克运输车约四十辆；实弹和涉水训练在恰尔纳试验场进行。"
+      en: "Two tank battalions, a repair battalion and a reconnaissance company, with about sixty main battle tanks and some forty recovery vehicles and tank transporters; live firing and wading are practised at the Charna proving ground."
+    notes:
+      zh: "坦克团 1946 年用独立战争中缴获的旧坦克组建，是国民军的第一支坦克部队，驻波列县的国民军第一机械化师营地。全团两个坦克营，各有三十辆主战坦克；2021 年恰尔纳组建第 7 独立装甲旅，团里原来的第 3 坦克营和一半教练军官整体调了过去，此后没有补上，老兵提起第 7 旅仍叫「我们的三营」。陆军司令[[per_yjh0sv]]从排长到营长在团里干了十二年，每年建国日阅兵，他坐在炮塔上通过检阅台的那辆坦克由第 2 坦克营保养，阅兵前一个星期谁也不许开动。2043 年「白色星期日」那三天，全团在营地里加满了油等着，出动的命令没有来。首都的石板路经不起履带，阅兵以外坦克不许进城，每次训练都要装上平板车，走夜路去恰尔纳。"
+      en: "The tank regiment was formed in 1946 with old tanks captured in the war of independence and was the National Army's first tank unit; it is quartered in the National Army First Mechanised Division Camp in Polye County. It has two tank battalions of thirty main battle tanks each. When the 7th Independent Armoured Brigade was formed at Charna in 2021 the regiment's 3rd Tank Battalion and half its instructors went over to it whole and were never replaced, and its old soldiers still call the 7th Brigade 'our third battalion'. The Commander of the Land Forces, [[per_yjh0sv]], served in it for twelve years, from platoon leader to battalion commander; the tank on whose turret he rides past the reviewing stand each founding day is kept by the 2nd Tank Battalion, and for a week before the parade nobody may start it. Through the three days of 'White Sunday' in 2043 the whole regiment waited in camp with full fuel tanks, and the order to move did not come. The capital's paving cannot take tracks, so outside the parade no tank may enter the city, and for every exercise they are loaded on transporters and driven to Charna by night."
+
+  - id: mil_4t76kj
+    state: div_srn7wv
+    parent: mil_jbg1s1
+    type: other
+    names: {zh: "第 2 战斗机大队", en: "2nd Fighter Group"}
+    aliases: {zh: ["第二战斗机大队", "空军第 2 战斗机大队", "空军第二战斗机大队"], en: ["Air Force 2nd Fighter Group", "Kremela Fighter Group"]}
+    founded: "1962.06"
+    hq: poi_qvpjqd
+    garrisons: [poi_qvpjqd]
+    strength: 700
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "达利博尔·谢韦列茨", en: "Dalibor Severets"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "卢卡·日瓦克", en: "Luka Zhivak"}
+    motto: {zh: "山那边也有人值班", en: "Someone is on watch beyond the mountains too"}
+    titles: []
+    honours:
+      - {zh: "祖国功勋勋章三级（集体授予，2041，克列梅拉山区雪灾中保持跑道开放）", en: "Order of Merit for the Fatherland, Third Class (conferred on the group, 2041, for keeping the runway open in the Kremela snow disaster)"}
+    equipment:
+      zh: "一个战斗机中队和一个维修大队，2020 年代的旧型战斗机十二架，升级的雷达和零件从中国购买；克列梅拉空军基地的跑道、盲降设备和扫雪车队。"
+      en: "One fighter squadron and a maintenance group, with twelve older fighters from the 2020s whose upgraded radars and parts are bought from China; the runway, blind-landing equipment and snow-clearing teams of Kremela Air Base."
+    notes:
+      zh: "第 2 战斗机大队 1962 年组建，驻克列梅拉城西山间盆地里的克列梅拉空军基地，守东部山区的空域，也守着国家安全总局克列梅拉数据中心的上空。空军的飞行部队合用一个番号序列，它排在维洛加的第 1 战斗机团和第 3 直升机团中间。大队长照例兼任基地司令，现任空军司令[[per_pq7tpm]]和作战航空司令部参谋长[[per_9h77pd]]都当过。大队原来有两个中队，2041 年空军把钱挪给无人机，两个中队并成了一个。跑道两头都是山，云常常压到谷底，飞行员以盲降出名，空军学院每年送学员来学一个月。2041 年雪灾，全大队用铁锹和扫雪车把跑道保持了五个星期，第 3 直升机团的救灾直升机就从这里起落。值班机早上六点准时起飞，盆地里农家旅馆的客人为此年年写信抱怨。"
+      en: "The 2nd Fighter Group was formed in 1962 and is based at Kremela Air Base, in the mountain basin west of the city; it covers the airspace of the eastern hills and the sky over the State Security Directorate's Kremela data centre. The Air Force's flying units share one series of numbers, and the group stands between the 1st Fighter Regiment and the 3rd Helicopter Regiment at Viloga. Its commander is by custom commander of the base as well, a post both the Commander of the Air Force, [[per_pq7tpm]], and the chief of staff of the Combat Aviation Command, [[per_9h77pd]], have held. It once had two squadrons, but in 2041, when the Air Force moved its money to drones, they were merged into one. With mountains at both ends of the runway and cloud that often sinks to the valley floor, its pilots are known for blind landings, and the Air Force Academy sends its cadets for a month each year to learn. In the snow disaster of 2041 the whole group kept the runway open for five weeks with shovels and ploughs, and the 3rd Helicopter Regiment's relief flights used it. The alert fighters take off at six sharp every morning, and every year guests at the basin's farmhouse inns write in to complain."
+
+  - id: mil_8d8jcr
+    state: div_srn7wv
+    parent: mil_tsq94b
+    type: regiment
+    names: {zh: "海军航空团", en: "Naval Aviation Regiment"}
+    aliases: {zh: ["东海岸舰队海军航空团", "卡斯特里亚海军航空团"], en: ["Naval Aviation Regiment of the East Coast Fleet", "Kastrian Naval Aviation Regiment"]}
+    founded: "1958.06"
+    hq: poi_xsyfgw
+    garrisons: [poi_xsyfgw]
+    strength: 700
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "蒂洪·诺维奇", en: "Tikhon Novich"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "尤利娅·泽连恰克", en: "Yuliya Zelenchak"}
+    motto: {zh: "舰走到哪里，飞到哪里", en: "Where the ships go, we fly"}
+    titles: []
+    honours:
+      - {zh: "祖国功勋勋章三级（集体授予，2044，三角洲洪水空中救援）", en: "Order of Merit for the Fatherland, Third Class (conferred on the regiment, 2044, for air rescue in the delta flood)"}
+    equipment:
+      zh: "一个反潜直升机中队、一个搜救中队和一个海上巡逻机分队，直升机十二架，其中十架可以上舰，海上巡逻机四架，另有从中国购买的侦察无人机。"
+      en: "An anti-submarine helicopter squadron, a rescue squadron and a maritime patrol flight, with twelve helicopters, ten of them able to go to sea in ships, four maritime patrol aircraft and reconnaissance drones bought from China."
+    notes:
+      zh: "海军航空团 1958 年组建，驻奥斯塔瓦河口的列维纳海军航空站，是海军唯一的飞行部队，归东海岸舰队。反潜直升机分成小组随护卫舰「格鲁沙克」号和「复兴」号出海；海上巡逻机从填高的土跑道上起飞，每天两次沿三角洲外海飞到布拉什科的海面，画面同时送给海岸防卫司令部。度假季里，团里派两架搜救直升机到帕米亚，从六月住到九月，每年从南部海滩外捞起几十个被离岸流冲走的游客。2044 年三角洲洪水，航空站的跑道淹了一半，直升机停在河口灯塔旁的堤上，六天里从屋顶上接下来四百多人。涨潮的季节，跑道两头的田里一片汪洋，新来的飞行员第一次降落，常以为自己要落在海上。"
+      en: "The Naval Aviation Regiment was formed in 1958 and is based at Levina Naval Air Station at the mouth of the Ostava; it is the Navy's only flying unit and belongs to the East Coast Fleet. Its anti-submarine helicopters go to sea in small detachments with the frigates Grushak and Revival, and its maritime patrol aircraft take off from a runway on a raised earth platform to fly twice a day along the coast of the delta to the waters off Brashko, sending their pictures to the Coastal Defence Command as well. In the holiday season it keeps two rescue helicopters at Pamya from June to September, and every year they lift several dozen tourists swept out by the rip currents off the southern beaches. In the delta flood of 2044 half the station's runway went under water; the helicopters stood on the dyke beside the estuary lighthouse and in six days brought more than four hundred people off rooftops. In the high-tide season the fields at both ends of the runway are a sheet of water, and new pilots landing for the first time often think they are coming down in the sea."
+
+  - id: mil_k15e5n
+    state: div_srn7wv
+    parent: mil_fmjgk8
+    type: border
+    names: {zh: "南部边防支队", en: "Southern Border Detachment"}
+    aliases: {zh: ["边防部队南部边防支队", "特里瓦莱边防支队"], en: ["Southern Border Detachment of the Border Troops", "Trivale Border Detachment"]}
+    founded: "1940.07"
+    hq: div_qz19vn
+    zone: [div_nmtjgx, div_1jknys, div_bdydh2, div_58qqwr]
+    colour: "#9A8F3C"
+    strength: 2300
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "维托·奥列霍夫", en: "Vito Orekhov"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "卡米尔·米拉克", en: "Kamil Mirak"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "克谢尼娅·科瓦列克", en: "Ksenia Kovalek"}
+    motto: {zh: "山口有人", en: "The pass is manned"}
+    titles: []
+    honours:
+      - {zh: "总统荣誉证书（2040，边防部队建军一百周年）", en: "Presidential Certificate of Honour (2040, for the Border Troops' centenary)"}
+    equipment:
+      zh: "两个边防营、一个机动巡逻连和支队直属的搜索犬队，卡尔诺瓦—斯拉夫纳和萨兰巴尔—泰尔纳两个口岸的检查站，十一座山地哨所，巡逻车约八十辆、雪地车二十余辆。"
+      en: "Two border battalions, a mobile patrol company and the detachment's own search-dog team; the checkpoints at the Karnova–Slavna and Salambar–Terna crossings and eleven mountain posts, with about eighty patrol vehicles and more than twenty snowmobiles."
+    notes:
+      zh: "南部边防支队守卡斯特拉省与特里瓦莱相邻的边界，支队部在斯拉夫纳，下辖斯拉夫纳边防营和泰尔纳边防营，各管一个公路口岸和口岸两侧的山。它的防区是斯拉夫纳的捷什尼纳、斯涅日尼克两县和泰尔纳的克拉代涅茨、梅扎两县；陆军第 1 机械化师在同一片地方也有驻军，边界线上的事归支队，线以内的归陆军。2020 年谷地战争，山那边十几万人逃出下谷，支队奉命加了双岗，只放走亲访友的老人过来，口岸外的队伍排了半个月，这件事在支队史里只写了一行。此后口岸装上了人脸识别摄像头和扫描仪，入境的人连手机也可能被翻看。这段边界平时安静，年轻军官常在这里学会带兵，再被调去北部，现任边防部队司令[[per_vz0pd7]]和第一副司令[[per_tbvsdy]]先后当过支队长。"
+      en: "The Southern Border Detachment guards Kastra Province's border with Trivale. Its headquarters is at Slavna, and it has two battalions, the Slavna and the Terna, each with a road crossing and the mountains on either side of it. Its zone is Teshnina and Snezhnik counties of Slavna and Kladenets and Mezha counties of Terna; the army's 1st Mechanised Division has troops over the same ground, and the rule is that the line itself is the detachment's business and everything behind it the army's. In the Valley War of 2020, when well over a hundred thousand people fled the Lower Valley beyond the mountains, the detachment was ordered to double its sentries and let through only old people visiting relatives; the queue outside the crossing lasted a fortnight, and the detachment's history gives it a single line. Since then the crossings have been fitted with face-recognition cameras and scanners, and even a traveller's telephone may be searched. The border here is usually quiet, and young officers often learn to lead soldiers on it before being posted north; the present Commander of the Border Troops, [[per_vz0pd7]], and his first deputy, [[per_tbvsdy]], each commanded the detachment in turn."
+
+  - id: mil_h7cq4v
+    state: div_srn7wv
+    parent: mil_k15e5n
+    type: border
+    names: {zh: "斯拉夫纳边防营", en: "Slavna Border Battalion"}
+    aliases: {zh: ["南部边防支队斯拉夫纳边防营", "斯拉夫纳口岸边防营"], en: ["Slavna Border Battalion of the Border Troops", "Slavna Battalion"]}
+    founded: "1940.07"
+    hq: div_qz19vn
+    zone: [div_nmtjgx, div_1jknys]
+    colour: "#6E9C8A"
+    strength: 950
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "马列克·什图科夫", en: "Marek Shtukov"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "拉德克·米列克", en: "Radek Mirek"}
+    motto: {zh: "一车一验", en: "Every lorry, every time"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "一个口岸连和两个山地巡逻连，卡尔诺瓦—斯拉夫纳口岸本国一侧的检查站、车辆扫描仪和人脸识别摄像头，六座山地哨所，雪地车十二辆和滑雪巡逻装备。"
+      en: "A crossing company and two mountain patrol companies; the checkpoint, vehicle scanner and face-recognition cameras on the Kastrian side of the Karnova–Slavna crossing, six mountain posts, twelve snowmobiles and ski patrol equipment."
+    notes:
+      zh: "斯拉夫纳边防营是南部边防支队最老的营，1940 年夏天随边防部队一起组建，营部在斯拉夫纳，口岸连常驻卡尔诺瓦—斯拉夫纳口岸。口岸是特里瓦莱北谷通往卡斯特里亚的主要通道，运葡萄酒的卡车和过境货车在这里排队验货，一辆车过一台扫描仪，验一次证件，特里瓦莱的司机说去程十分钟，回程要看运气。营的防区是捷什尼纳和斯涅日尼克两个高山县，冬天滑雪客偶尔从雪道外面滑过界，营里先给对面打电话，再派人到界碑边把他领回来。每年秋天，老山路上的集市开在哨所门前，两边的牧人交换奶酪，按规矩哨兵只数人头不查货，数目当晚报到营部。边防部队第一副司令[[per_tbvsdy]]当过六年营长，对面的军官里至今有他的牌友。"
+      en: "The Slavna Border Battalion is the Southern Border Detachment's oldest, formed with the Border Troops in the summer of 1940; its headquarters is at Slavna and its crossing company is stationed at the Karnova–Slavna crossing. This is the main way from Trivale's north valley into Kastria: wine lorries and transit traffic queue here to be checked, one scanner and one look at the papers for each, and Trivalian drivers say it takes ten minutes going and as long as your luck holds coming back. The battalion's zone is the two high counties of Teshnina and Snezhnik, where in winter a skier sometimes strays off the runs and over the border, and the battalion telephones the other side and sends someone to the boundary stone to collect them. Every autumn the market on the old mountain road is held in front of one of its posts and herdsmen from both sides trade cheeses; by custom the sentries count heads and do not search goods, and send the figure to battalion headquarters that night. The First Deputy Commander of the Border Troops, [[per_tbvsdy]], commanded the battalion for six years, and still has card partners among the officers opposite."
+
+  - id: mil_wm8vv2
+    state: div_srn7wv
+    parent: mil_k15e5n
+    type: border
+    names: {zh: "泰尔纳边防营", en: "Terna Border Battalion"}
+    aliases: {zh: ["南部边防支队泰尔纳边防营", "泰尔纳口岸边防营"], en: ["Terna Border Battalion of the Border Troops", "Terna Battalion"]}
+    founded: "1952.04"
+    hq: div_w89mjj
+    zone: [div_bdydh2, div_58qqwr]
+    colour: "#B7793F"
+    strength: 850
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "利博尔·亚基莫维奇", en: "Libor Yakimovich"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "玛丽娅·博格达涅克", en: "Mariya Bogdanek"}
+    motto: {zh: "雪封不了路", en: "Snow does not close the road"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "一个口岸连、一个平原巡逻连和一个哨所连，萨兰巴尔—泰尔纳口岸本国一侧的检查站和车辆扫描仪，五座山脊哨所，雪地车十辆和一个搜索犬排。"
+      en: "A crossing company, a plains patrol company and a posts company; the checkpoint and vehicle scanner on the Kastrian side of the Salambar–Terna crossing, five ridge posts, ten snowmobiles and a search-dog platoon."
+    notes:
+      zh: "泰尔纳边防营 1952 年从斯拉夫纳边防营分出来单独成营，营部在泰尔纳，守萨兰巴尔—泰尔纳口岸和克拉代涅茨、梅扎两县的边界。南谷的香料、干果和经萨兰巴尔港进口的货物都走这个口岸，香料车过关时整条路都有胡椒味，营里的搜索犬要先在装过胡椒的车厢里练两个月。梅扎县这一段是平地，界碑立在麦田中间，两边的农民按老规矩错开收割，互相借机器，营里给他们发一种只能走到田头的通行证。难守的是克拉代涅茨县北面的山脊，大雪封山时哨所的补给靠雪地车，雪再大就请空军的直升机；2038 年一月有一座哨所被埋了二十三天，此后每座哨所入冬前都要存够四十天的粮和柴。开斋节前后，回乡探亲的南谷人在口岸排起长队，营里那几天谁也不批假。"
+      en: "The Terna Border Battalion was split off from the Slavna battalion in 1952; its headquarters is at Terna, and it holds the Salambar–Terna crossing and the border of Kladenets and Mezha counties. The south valley's spices and dried fruit and the goods landed at Salambar port all come this way. When a spice lorry goes through, the whole road smells of pepper, and the battalion's search dogs first have to train for two months in lorries that have carried it. In Mezha County the border is flat, with the boundary stones standing among the wheat; farmers on the two sides harvest at different times by old custom and lend each other machines, and the battalion issues them passes good only as far as the edge of the field. The hard part is the ridge in the north of Kladenets County, where in heavy snow the posts are supplied by snowmobile and, when it is deeper still, by the Air Force's helicopters. In January 2038 one post was buried for twenty-three days, and since then each has had to lay in forty days' food and firewood before winter. Around the end of Ramadan south-valley people going home to see their families queue at the crossing, and nobody in the battalion gets leave."

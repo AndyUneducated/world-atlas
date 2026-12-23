@@ -1,0 +1,59 @@
+# Armed forces (M277): Republic of Trivale (div_wnxb26), the 4th and 5th Mountain Infantry Battalions of the 2nd Mountain
+# Infantry Brigade, laid over world/military/republic-of-trivale.yaml. The person cards put the 4th at the southern pass
+# in 2020 and the 5th in the Lower Valley; the 1st Brigade has the 1st, 2nd and a 3rd Battalion of its own.
+# Cards: world/people/cards/m277-D.yaml.
+forces:
+  - id: mil_9vyh9a
+    state: div_wnxb26
+    parent: mil_gv4wb9
+    type: battalion
+    names: {zh: "第 2 山地步兵旅第 4 山地步兵营", en: "4th Mountain Infantry Battalion, 2nd Mountain Infantry Brigade"}
+    aliases: {zh: ["第 4 山地步兵营", "南山口营"], en: ["Southern Pass Battalion of Trivale"]}
+    founded: "1940.06"
+    hq: poi_zcxq7x
+    garrisons: [poi_zcxq7x]
+    strength: 950
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "列翁·图尔斯基", en: "Leon Turski"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "兹维亚迪·奥努里泽", en: "Zviadi Onuridze"}
+    motto: {zh: "山口三天三夜", en: "Three days and three nights at the pass"}
+    titles:
+      - {zh: "山口营（下谷难民对它的称呼）", en: "The Pass Battalion (as the refugees of the Lower Valley call it)"}
+    honours:
+      - {zh: "三谷勋章（随国防军集体授予，2020，谷地战争中掩护下谷难民撤出）", en: "Order of the Three Valleys (conferred with the Defence Force, 2020, for covering the escape of the Lower Valley refugees in the Valley War)"}
+      - {zh: "三碗奖章（随全旅集体嘉奖，2022，在南山口安置下谷难民）", en: "Medal of the Three Bowls (unit citation with the brigade, 2022, for settling the Lower Valley refugees at the southern pass)"}
+    equipment:
+      zh: "三个山地步兵连和一个迫击炮排，约八辆轻型装甲车，南山口的五座石砌哨所，雪橇、绳索和雪崩探杆，冬天配属旅的骡马运输排。"
+      en: "Three mountain infantry companies and a mortar platoon with about eight light armoured vehicles; five stone posts at the southern pass, sledges, ropes and avalanche probes, and in winter the brigade's mule transport platoon under its orders."
+    notes:
+      zh: "第 4 山地步兵营是国防军里最有名的一个营。2020 年谷地战争中它守南山口，第 2 连连长[[per_bvvrdy]]和第 1 连连长[[per_zj1fh1]]并排顶了三天三夜，让下谷的难民从身后翻过山去；前者如今是总司令。战后全营随旅驻北谷营，南山口的哨所仍归它守，三个连每个月轮一个上山，冬天雪封了路，给养由骡马排驮上去。国防军的冬季山地课程就办在它的哨所里，是当过营长的[[per_xtxq53]]一手办起来的。每年战争纪念日，北坡和东坡住区的老人会坐车到山口来，在哨所前摆三张长桌，三种伙食并排放着，兵和当年背过他们的老兵坐在一起。"
+      en: "The 4th Mountain Infantry Battalion is the best known in the Defence Force. In the Valley War of 2020 it held the southern pass, where [[per_bvvrdy]], commanding the 2nd Company, and [[per_zj1fh1]], commanding the 1st, stood side by side for three days and nights while the refugees of the Lower Valley crossed the mountains behind them; the former is now Commander-in-Chief. After the war the battalion went with the brigade to North Valley Camp, but the posts at the southern pass are still its charge: one of its three companies goes up each month, and when snow closes the road the mule platoon carries up the supplies. The Defence Force's winter mountain course is held in its posts, the work of a former battalion commander, [[per_xtxq53]]. On the anniversary each year old people from the North Slope and East Slope settlements come up to the pass by coach, three long tables are set out before the posts with the three kinds of food side by side, and the soldiers sit down with the veterans who once carried them over."
+
+  - id: mil_exkq1y
+    state: div_wnxb26
+    parent: mil_gv4wb9
+    type: battalion
+    names: {zh: "第 2 山地步兵旅第 5 山地步兵营", en: "5th Mountain Infantry Battalion, 2nd Mountain Infantry Brigade"}
+    aliases: {zh: ["第 5 山地步兵营", "普雷韦斯营"], en: ["Preves Battalion"]}
+    founded: "1940.06"
+    hq: poi_zcxq7x
+    garrisons: [poi_zcxq7x, poi_mqqxv8]
+    strength: 1000
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "韦普赫维亚·纳迪拉泽", en: "Vepkhvia Nadiradze"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "奈达·贝吉奇", en: "Naida Begich"}
+    motto: {zh: "营门牌带出来了", en: "We brought the gate sign out with us"}
+    honours:
+      - {zh: "三谷勋章（随国防军集体授予，2020，谷地战争中掩护下谷难民撤出）", en: "Order of the Three Valleys (conferred with the Defence Force, 2020, for covering the escape of the Lower Valley refugees in the Valley War)"}
+    equipment:
+      zh: "三个山地步兵连、一个侦察排和一个迫击炮排，约十二辆轻型装甲车；[[div_5x3x5v]]山岭上的七个哨位、两部热像仪和一架小型无人机。"
+      en: "Three mountain infantry companies, a reconnaissance platoon and a mortar platoon with about twelve light armoured vehicles; seven posts on the ridges of [[div_5x3x5v]], two thermal cameras and a small drone."
+    notes:
+      zh: "第 5 山地步兵营战前驻下谷，营地就在普雷韦斯附近，1940 年编成时的兵多是下谷的酒农和石匠。2020 年谷地战争中下谷失守，全营分两路撤出，一路边打边退，一路护送营里的妇女和孩子翻过南山口，带队的排长里有今天的副总司令[[per_a4p55c]]；有人在最后一夜把营地的门牌拆下来，背着翻了山。战后它在北谷营重建，[[per_zj1fh1]]当了六年营长，把散在各营的老兵一个个要了回来。如今它守北谷东面与察尔塔之间的山岭和通往卡斯特里亚的两个口岸后方，口岸的门由边防看着，它管门后面的山。那块门牌挂在营部走廊上，漆掉了一半，没有人提过要重新刷。"
+      en: "The 5th Mountain Infantry Battalion was stationed in the Lower Valley before the war, its camp near Preves, and when it was formed in 1940 most of its men were wine growers and stonemasons from there. When the Lower Valley was lost in the Valley War of 2020 it came out by two roads, one part fighting as it fell back and the other taking the battalion's women and children over the southern pass, with the present Deputy Commander-in-Chief, [[per_a4p55c]], among the platoon leaders; and on the last night someone took down the camp's gate sign and carried it over the mountains on his back. It was rebuilt at North Valley Camp after the war, where [[per_zj1fh1]] commanded it for six years and claimed back its old soldiers one by one from the battalions they had been scattered to. It now holds the ridges between the north valley and Tsarta to the east and the ground behind the two crossings into Kastria: the border guards mind the gates, and the battalion the mountains behind them. The gate sign hangs in the headquarters corridor with half its paint gone, and nobody has ever suggested repainting it."

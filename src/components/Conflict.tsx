@@ -7,10 +7,11 @@ import { useAtlas } from "../store";
 import { EntityLink, Groups, InsigniaIcon, Paragraphs, Rows, Section, Sub, ZoomImage, type GroupDef } from "./CardParts";
 import { Emblem, hasEmblem } from "./Emblem";
 
-const WAR_STATUS: Record<WarStatus, { key: "warStatusActive" | "warStatusCeasefire" | "warStatusFrozen" | "warStatusEnded"; className: string }> = {
+const WAR_STATUS: Record<WarStatus, { key: "warStatusActive" | "warStatusCeasefire" | "warStatusFrozen" | "warStatusDispute" | "warStatusEnded"; className: string }> = {
   active: { key: "warStatusActive", className: "bg-rose-500/15 text-rose-500" },
   ceasefire: { key: "warStatusCeasefire", className: "bg-amber-500/15 text-amber-600" },
   frozen: { key: "warStatusFrozen", className: "bg-sky-500/15 text-sky-600" },
+  dispute: { key: "warStatusDispute", className: "bg-violet-500/15 text-violet-600" },
   ended: { key: "warStatusEnded", className: "bg-hover text-muted" },
 };
 

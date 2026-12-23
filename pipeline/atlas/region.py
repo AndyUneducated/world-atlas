@@ -26,6 +26,7 @@ from .terrain import drainage_surface, elevation, land_mask
 from .network import ROAD_RANK, build_graph
 from .transport import Router
 from .vectorize import point_lonlat, polygonize_labels, to_lonlat
+from .wards import split as split_city
 from .world import FACILITY_LAYOUTS, MILITARY_VARIANTS, RUNWAY_LAYOUTS, SEGMENTED_NETWORKS, STATE_UNITS, World
 from .common import (BUILDING_MINZOOM, STREET_MINZOOM, bbox_lonlat, derived_id, drawn_along, feature, fill_undrawn, log, owned_runs, place_offset, run_positions,
                      place_name, undrawn_steps, smooth_line, smooth_pinned, tile_minzoom, warn)
@@ -437,133 +438,11 @@ def _terrain(x: SimpleNamespace) -> None:
     x.on_land = on_land
 
 
-def _spread_seeds(seeds, areas, mask, g):
-    """Ward seeds on the city's land and apart: a seed off the land moves to the nearest land pixel, and one too near an
-    earlier seed (closer than half the smaller ward's equivalent radius) moves to the free land nearest where it was,
-    so two wards never grow from one spot and none is left without land."""
-    ys, xs = np.nonzero(mask)
-    px, py = g.xs[xs], g.ys[ys]
-    out = []
-    for (sx, sy), a in zip(seeds, areas):
-        d2 = (px - sx) ** 2 + (py - sy) ** 2
-        ok = np.ones(len(px), bool)
-        for (ox, oy), oa in out:
-            ok &= (px - ox) ** 2 + (py - oy) ** 2 >= (0.5 * math.sqrt(min(a, oa) / math.pi)) ** 2
-        k = int(np.argmin(np.where(ok, d2, np.inf))) if ok.any() else int(np.argmin(d2))
-        out.append(((float(px[k]), float(py[k])), a))
-    return [p for p, _ in out]
-
-
-def _merge_strays(sub, cmask, n):
-    """In place: a ward's pieces other than its largest, where they border a sibling ward, go to that sibling."""
-    for j in range(n):
-        comp, m = ndimage.label(sub == j)
-        if m < 2:
-            continue
-        sizes = np.bincount(comp.ravel())
-        main = 1 + int(np.argmax(sizes[1:]))
-        for k in range(1, m + 1):
-            if k == main:
-                continue
-            piece = comp == k
-            near = ndimage.binary_dilation(piece, iterations=2) & ~piece & cmask
-            nb = sub[near]
-            nb = nb[(nb >= 0) & (nb != j)]
-            if nb.size:
-                sub[piece] = int(np.bincount(nb).argmax())
-
-
-def _settle_wards(sub, cmask, seeds, targets, g, wx=None, wy=None):
-    """A ward split's last pass: a ward with under half its area takes the land nearest its seed from wards with room to
-    spare; each ward's stray pieces beside a sibling go to that sibling (M237); then wards trade border pixels, a short
-    one taking from neighbours over their area and one over by a quarter giving to its least-filled neighbour; and the
-    strays the trading cut off go to their neighbours again."""
-    sub = sub.copy()
-    n = len(targets)
-    # distances in the split's own wandering coordinates, so land taken or given by distance makes no circle
-    WX = g.X if wx is None else wx
-    WY = g.Y if wy is None else wy
-    scale = cmask.sum() * g.cell / sum(targets)
-    want = np.array([t * scale / g.cell for t in targets])
-    ys, xs = np.nonzero(cmask)
-    for j in np.argsort(want):
-        have = np.bincount(sub[cmask], minlength=n)
-        if have[j] >= 0.5 * want[j]:
-            continue
-        sx, sy = seeds[j]
-        order = np.argsort((WX[ys, xs] - sx) ** 2 + (WY[ys, xs] - sy) ** 2)
-        need = int(want[j] - have[j])
-        for k in order:
-            if need <= 0:
-                break
-            o = sub[ys[k], xs[k]]
-            if o == j or o < 0 or have[o] - 1 < 0.9 * want[o]:
-                continue
-            sub[ys[k], xs[k]] = j
-            have[o] -= 1
-            have[j] += 1
-            need -= 1
-    _merge_strays(sub, cmask, n)
-    # then trade along shared borders: a ward short of nine tenths of its area takes border pixels from neighbours
-    # over theirs, nearest its seed first, until it has its area or no neighbour has any to spare
-    for _ in range(80):
-        have = np.bincount(sub[cmask], minlength=n)
-        moved = False
-        for j in np.argsort(have / want):
-            need = int(want[j] - have[j])
-            if need <= 0.1 * want[j]:
-                continue
-            over = have > want
-            cand = ndimage.binary_dilation(sub == j) & cmask & (sub >= 0) & (sub != j)
-            cand &= over[np.maximum(sub, 0)]
-            cy, cx = np.nonzero(cand)
-            if not len(cy):
-                continue
-            sx, sy = seeds[j]
-            pick = np.argsort((WX[cy, cx] - sx) ** 2 + (WY[cy, cx] - sy) ** 2)[: max(1, min(need, len(cy) // 2 + 1))]
-            for k in pick:
-                o = sub[cy[k], cx[k]]
-                if have[o] - 1 >= want[o]:
-                    sub[cy[k], cx[k]] = j
-                    have[o] -= 1
-                    have[j] += 1
-                    moved = True
-        # and the other way: a ward over its area by a quarter hands its border pixels farthest from its seed to the
-        # neighbour least filled against its own area
-        for j in np.argsort(-have / want):
-            extra = int(have[j] - want[j])
-            if extra <= 0.25 * want[j]:
-                break
-            mine = sub == j
-            edge = mine & ndimage.binary_dilation(cmask & (sub >= 0) & ~mine)
-            ey, ex = np.nonzero(edge)
-            if not len(ey):
-                continue
-            sx, sy = seeds[j]
-            far = np.argsort(-((WX[ey, ex] - sx) ** 2 + (WY[ey, ex] - sy) ** 2))[: max(1, min(extra, len(ey) // 2 + 1))]
-            for k in far:
-                y, x = ey[k], ex[k]
-                around = sub[max(y - 1, 0): y + 2, max(x - 1, 0): x + 2].ravel()
-                around = around[(around >= 0) & (around != j)]
-                if not len(around):
-                    continue
-                to = int(min(set(around.tolist()), key=lambda o: have[o] / want[o]))
-                if have[to] / want[to] < have[j] / want[j]:
-                    sub[y, x] = to
-                    have[j] -= 1
-                    have[to] += 1
-                    moved = True
-        if not moved:
-            break
-    _merge_strays(sub, cmask, n)
-    return sub
-
-
 def _wards(x: SimpleNamespace) -> None:
     """M238: the districts (wards) of a city that is the last level the layout draws, a state's city on Vedra and
     Ranova, split from the city's drawn land once its town has its place (after the port towns move), so the city,
-    its streets and sites stay as they were. layout.wards: each ward's seed, from the town in units of the city's
-    equivalent radius (cached)."""
+    its streets and sites stay as they were. layout.wards: each ward's seed, or its seed and then the places its card
+    puts in it, from the town in units of the city's equivalent radius (cached)."""
     world, spec, seed, g, layout, districts, dist_r, land, poles = x.world, x.spec, x.seed, x.g, x.layout, x.districts, x.dist_r, x.land, x.poles
     x.wards, x.ward_city, x.ward_r, x.ward_polys = wards, ward_city, _, _ = [], [], np.full(g.shape, -1), []
     for i, d in enumerate(districts):
@@ -585,16 +464,9 @@ def _wards(x: SimpleNamespace) -> None:
             cmask = (dist_r == i) & land
             r = math.sqrt(cmask.sum() * g.cell / math.pi)
             cx, cy = poles[i]
-            seeds = [(cx + r * offsets.get(wards[k]["id"], (0.0, 0.0))[0], cy + r * offsets.get(wards[k]["id"], (0.0, 0.0))[1]) for k in idx]
-            seeds = _spread_seeds(seeds, [wards[k]["area_km2"] for k in idx], cmask, g)
-            # no coast is moved: a ward short of its area takes it from its neighbours, never from the sea
-            targets = [wards[k]["area_km2"] for k in idx]
-            sub, _, _ = partition(cmask, wx, wy, seeds, targets, g.cell, sea=np.zeros(g.shape, bool), anchored=True)
-            hole = cmask & (sub < 0)
-            if hole.any():  # land an island fit gave up: the nearest ward's
-                _, (iy, ix) = ndimage.distance_transform_edt(~(cmask & (sub >= 0)), return_indices=True)
-                sub[hole] = sub[iy, ix][hole]
-            sub = _settle_wards(sub, cmask, seeds, targets, g, wx, wy)
+            at = [offsets.get(wards[k]["id"], (0.0, 0.0)) for k in idx]
+            points = [[(cx + r * u, cy + r * v) for u, v in ([o] if isinstance(o[0], (int, float)) else o)] for o in at]
+            sub = split_city(cmask, g.xs, g.ys, wx, wy, points, [wards[k]["area_km2"] for k in idx])
             for j, k in enumerate(idx):
                 out[cmask & (sub == j)] = k
         return out
@@ -602,7 +474,7 @@ def _wards(x: SimpleNamespace) -> None:
     inputs = {"wards": [(w["id"], ward_city[k], w["area_km2"], offsets.get(w["id"])) for k, w in enumerate(wards)],
               "spec": {k: spec.get(k) for k in ("seed", "frame", "land")}, "warp": 2 * layout.get("boundary_warp_km", 4),
               "cities": hashlib.sha1(dist_r.tobytes() + land.tobytes()).hexdigest()}
-    x.ward_r = stage(f"wards-{x.territory['id']}", (inputs, [list(map(float, p)) for p in poles]), split, ("divisions", "region"), x.use_cache)
+    x.ward_r = stage(f"wards-{x.territory['id']}", (inputs, [list(map(float, p)) for p in poles]), split, ("wards",), x.use_cache)
     # a ward's shape is cut to its city's, so the city's line and its wards' outer edges are one line
     polys = polygonize_labels(x.ward_r, g.res)
     for k in range(len(wards)):  # a ward boxed in by its neighbours can drop out of the shared arcs: draw it alone
@@ -622,6 +494,17 @@ def _wards(x: SimpleNamespace) -> None:
         parts = [p for p in getattr(cut, "geoms", [cut]) if p.geom_type == "Polygon" and p.area >= 2 * g.cell]
         return shapely.union_all(parts) if parts else cut
     x.ward_polys = [clip(k) for k in range(len(wards))]
+    # a neck one pixel wide can part once the outlines are smoothed: the smaller piece then goes to the sibling ward it
+    # borders longest, so that no ward holds a foothold on another's land (M237)
+    for k, poly in enumerate(x.ward_polys):
+        for piece in sorted(getattr(poly, "geoms", [poly]), key=lambda p: -p.area)[1:]:
+            rim = piece.buffer(0.5 * g.res)
+            border = {j: rim.intersection(x.ward_polys[j]).area for j in range(len(wards)) if j != k and ward_city[j] == ward_city[k]
+                      and rim.intersects(x.ward_polys[j])}
+            if border:
+                j = max(border, key=border.get)
+                x.ward_polys[j] = shapely.union_all([x.ward_polys[j], piece.buffer(0.02 * g.res)])
+                x.ward_polys[k] = x.ward_polys[k].difference(piece.buffer(0.02 * g.res))
 
 
 def _vectorise(x: SimpleNamespace) -> None:

@@ -77,6 +77,10 @@ def annotate_states(world: World, entities: dict) -> None:
         members = sorted((n for n, v in nations.items() if v.get("bloc") == bid), key=lambda n: world.divisions[n]["codes"]["numeric"])
         entities[bid].update({"member_nations": members, "leader_nation": b["leader"],
                               "population": sum(world.divisions[n].get("population", 0) for n in members)})
+        if "nation" in b and members:  # M278: a union is shown as a state is, with its land
+            area = sum(world.divisions[n].get("area_km2", 0) for n in members)
+            entities[bid]["area_km2"] = area
+            entities[bid]["stats"] = {"density_per_km2": round(entities[bid]["population"] / area, 1)}
         if box := union(members):
             entities[bid]["bbox"] = box
             entities[bid]["center"] = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]

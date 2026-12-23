@@ -29,6 +29,7 @@ import { IndicatorRows, indicatorReference, type Reference } from "./Indicators"
 import { Emblem, Flag, hasEmblem } from "./Emblem";
 import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections, STANDING_KEYS } from "./Politics";
 import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
+import { LicencePlate } from "./LicencePlate";
 import { Lightbox } from "./Lightbox";
 import { PersonName, PersonSections, Portrait } from "./Person";
 import { ConflictImage, ConflictSections } from "./Conflict";
@@ -517,6 +518,7 @@ function ClimateSection({ data, entity, lang }: { data: AtlasData; entity: Entit
   ];
   return (
     <Section title={t("climateTitle", lang)}>
+      {entity.climate_notes && <Paragraphs text={entity.climate_notes[lang]} className="mb-4 text-[13px] leading-relaxed text-ink" />}
       <Climograph climate={c} lang={lang} />
       <div className="mt-3">
         <Rows rows={rows} />
@@ -534,29 +536,68 @@ function ClimateSection({ data, entity, lang }: { data: AtlasData; entity: Entit
   );
 }
 
-/** A state's licence plates (M189): its rule, a sample plate drawn as one, and its special series. */
-function PlatesSection({ plates, lang }: { plates: NonNullable<Entity["plates"]>; lang: Lang }) {
-  return (
-    <Section title={t("plates", lang)}>
-      <p className="text-[13px] font-medium text-ink">{plates.rule[lang]}</p>
-      {plates.sample && (
-        <div className="mt-2 flex items-center gap-2 text-[12px] text-muted">
-          <span>{t("plateSample", lang)}</span>
-          <span className="inline-flex items-center rounded-[5px] border-2 border-ink/70 bg-panel-solid px-2 py-0.5 font-mono text-[13px] font-semibold tracking-wider text-ink">
-            {plates.sample}
+/** Licence plates, always drawn whole (M274). A state's card: its rule, a sample and its special series; a division's:
+ * a plate of its own, with the prefix that marks it, or the plate of the city it belongs to. */
+function PlatesSection({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+  const plates = entity.plates;
+  if (!plates) {
+    if (!entity.plate_sample) return null;
+    const from = entity.plate ? undefined : (entity.ancestors ?? []).map((id) => data.entities[id]).find((e) => e?.plate);
+    return (
+      <Section title={t("plates", lang)}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <LicencePlate data={data} entity={entity} text={entity.plate_sample} />
+          <span className="text-[12px] text-muted">
+            {t(from ? "plateFrom" : "platePrefix", lang)}{" "}
+            {from ? <EntityLink data={data} id={from.id} lang={lang} /> : null}
+            <span className="font-mono font-semibold text-ink"> {(from ?? entity).plate}</span>
           </span>
         </div>
+      </Section>
+    );
+  }
+  const own = Object.keys(plates.styles ?? {}).map((id) => data.entities[id]).filter((e) => e?.plate_sample);
+  return (
+    <Section title={t("plates", lang)}>
+      {plates.sample && (
+        <div className="mb-2.5">
+          <LicencePlate data={data} entity={entity} text={plates.sample} size={23} />
+        </div>
       )}
+      <p className="text-[13px] font-medium text-ink">{plates.rule[lang]}</p>
       <Paragraphs text={plates.notes[lang]} className="mt-2 text-[13px] leading-relaxed text-muted" />
+      {own.length > 0 && (
+        <ul className="mt-3 flex flex-wrap items-end gap-x-4 gap-y-2.5">
+          {own.map((e) => (
+            <li key={e.id} className="flex flex-col items-start gap-1">
+              <LicencePlate data={data} entity={e} text={e.plate_sample!} size={17} />
+              <EntityLink data={data} id={e.id} lang={lang} className="text-[12px] text-muted" />
+            </li>
+          ))}
+        </ul>
+      )}
       {plates.series?.length ? (
-        <p className="mt-1.5 text-[12.5px] text-muted">
-          {t("plateSeries", lang)}
-          {lang === "zh" ? "：" : ": "}
-          {plates.series.map((s) => `${s.code} ${s.names[lang]}`).join(lang === "zh" ? "；" : "; ")}
-        </p>
+        <>
+          <h4 className="mt-3 mb-1.5 text-[11px] font-semibold text-faint">{t("plateSeries", lang)}</h4>
+          <ul className="flex flex-wrap items-end gap-x-4 gap-y-2.5">
+            {plates.series.map((s) => (
+              <li key={s.names.en} className="flex flex-col items-start gap-1">
+                <LicencePlate data={data} entity={data.entities[s.in ?? ""] ?? entity} text={s.sample} style={s.style} size={17} />
+                <span className="text-[12px] text-muted">{s.names[lang]}</span>
+              </li>
+            ))}
+          </ul>
+        </>
       ) : null}
     </Section>
   );
+}
+
+/** What a city is the capital of: its state (even where it lies in a province), its province or its territory. */
+function capitalKind(data: AtlasData, city: Entity): StringKey {
+  if (city.ancestors?.some((id) => data.entities[id]?.subtype === "country" && data.entities[id].capital === city.id)) return "nationCapital";
+  const parent = data.entities[city.parent ?? ""];
+  return parent?.subtype === "country" ? "nationCapital" : parent?.title ? "provinceCapital" : "capitalOf";
 }
 
 function codes(e: Entity, lang: Lang) {
@@ -567,7 +608,6 @@ function codes(e: Entity, lang: Lang) {
   if (c.zone) out.push([t("zoneCode", lang), c.zone]);
   if (c.admin) out.push([t("adminCode", lang), c.admin]);
   if (c.city) out.push([t("cityCode", lang), c.city]);
-  if (e.plate) out.push([t("plateCode", lang), e.plate]);
   if (e.plates?.intl) out.push([t("intlVehicleCode", lang), e.plates.intl]);
   if (c.iso3166_1) out.push(["ISO 3166-1", `${c.iso3166_1.alpha2} · ${c.iso3166_1.alpha3} · ${c.iso3166_1.numeric}`]);
   if (e.ref && e.kind === "route") out.push([lang === "zh" ? "路线编号" : "Route number", e.ref]);
@@ -746,14 +786,14 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
       )}
     </Section>
   );
-  const codeSection = (codeRows.length > 0 || entity.plates) && (
+  const codeSection = (codeRows.length > 0 || entity.plates || entity.plate_sample) && (
     <>
       {codeRows.length > 0 && (
         <Section title={t("codes", lang)}>
           <Rows rows={codeRows} ddClassName="font-mono text-[12.5px] text-ink" />
         </Section>
       )}
-      {entity.plates && <PlatesSection plates={entity.plates} lang={lang} />}
+      <PlatesSection data={data} entity={entity} lang={lang} />
     </>
   );
 
@@ -808,7 +848,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
               {isCapital && (
                 <span className="flex items-center gap-1 rounded-full bg-amber-400/15 px-1.5 py-px text-[10.5px] font-semibold text-amber-500">
                   <Star className="size-2.5 fill-current" />
-                  {t(data.entities[entity.parent ?? ""]?.subtype === "country" ? "nationCapital" : "capitalOf", lang)}
+                  {t(capitalKind(data, entity), lang)}
                 </span>
               )}
               {entity.wonder && (

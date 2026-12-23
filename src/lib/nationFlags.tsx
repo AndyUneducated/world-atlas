@@ -1070,6 +1070,223 @@ function legionBanner() {
   );
 }
 
+/* ---- Alliance flags (M278): the three blocs of Ranova and the nine party internationals ---- */
+
+/** Points on a circle of radius r about (cx, cy), at the given angles in degrees (0 = towards the fly, 90 = down). */
+function polar(cx: number, cy: number, r: number, deg: number) {
+  const a = (deg * Math.PI) / 180;
+  return `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+}
+
+/** Secular Accord: red, with a white ring broken into six arcs, the six members round one table with nothing at its centre. */
+function secularAccord() {
+  const r = 12.4;
+  const half = 22.5;
+  const arcs = Array.from({ length: 6 }, (_, i) => -90 + i * 60);
+  return (
+    <>
+      <rect width="60" height="40" fill="#C8102E" />
+      <g fill="none" stroke="#fff" strokeWidth="3.6">
+        {arcs.map((a) => (
+          <path key={a} d={`M${polar(30, 20, r, a - half)}A${r} ${r} 0 0 1 ${polar(30, 20, r, a + half)}`} />
+        ))}
+      </g>
+    </>
+  );
+}
+
+/** Covenant League: deep blue, with a gold seven-pointed star drawn as one unbroken line, the seven states bound by one covenant. */
+function covenantLeague() {
+  const pts = Array.from({ length: 7 }, (_, i) => polar(30, 20.7, 14.6, -90 + (i * 720) / 7));
+  return (
+    <>
+      <rect width="60" height="40" fill="#0B3A75" />
+      <path d={`M${pts.join("L")}Z`} fill="none" stroke={GOLD} strokeWidth="2.6" strokeLinejoin="miter" />
+    </>
+  );
+}
+
+/**
+ * Origin Axis: dark red over black parted by a white line, with four white spears spreading from one point on the
+ * black, 'lineage' over 'ancestral land' and the four states of one root. Fascist imagery by decision (M278).
+ */
+function originAxis() {
+  const spears = [-39, -13, 13, 39];
+  return (
+    <>
+      <rect width="60" height="40" fill="#6E1712" />
+      <rect y="29" width="60" height="11" fill="#111" />
+      <rect y="28.2" width="60" height="1.1" fill="#fff" />
+      <g fill="#fff">
+        {spears.map((a) => (
+          <g key={a} transform={`rotate(${a} 30 29)`}>
+            <rect x="29.05" y="10" width="1.9" height="19" />
+            <path d="M30 4L32.6 10L30 13.2L27.4 10Z" />
+          </g>
+        ))}
+      </g>
+    </>
+  );
+}
+
+/** Conference of Working People's Parties: vermilion, with the gold hammer and sickle inside a gold ring, the one table of its motto. */
+function labourConference() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#D4380D" />
+      <circle cx="30" cy="20" r="14.4" fill="none" stroke="#F6C343" strokeWidth="2.2" />
+      {hammerSickle(19.6, 9.2, 21.6, "#F6C343")}
+    </>
+  );
+}
+
+/** A heraldic rose of five round petals about (cx, cy). */
+function rosePetals(cx: number, cy: number, r: number) {
+  return Array.from({ length: 5 }, (_, i) => {
+    const a = ((-90 + i * 72) * Math.PI) / 180;
+    return <circle key={i} cx={cx + r * Math.cos(a)} cy={cy + r * Math.sin(a)} r={r * 0.74} />;
+  });
+}
+
+/** Federation of Social Democratic Parties: rose red over white, with one rose counterchanged across the two, a single flower on two islands. */
+function socialFederation(id: string) {
+  const red = "#DB3A6C";
+  return (
+    <>
+      <defs>
+        <clipPath id={`${id}-up`}>
+          <rect width="60" height="20" />
+        </clipPath>
+        <clipPath id={`${id}-down`}>
+          <rect y="20" width="60" height="20" />
+        </clipPath>
+      </defs>
+      <rect width="60" height="40" fill="#fff" />
+      <rect width="60" height="20" fill={red} />
+      <g clipPath={`url(#${id}-up)`} fill="#fff">
+        {rosePetals(30, 20, 8.6)}
+      </g>
+      <g clipPath={`url(#${id}-down)`} fill={red}>
+        {rosePetals(30, 20, 8.6)}
+      </g>
+      <circle cx="30" cy="20" r="3.4" fill={GOLD} />
+    </>
+  );
+}
+
+/** Union for Liberty and Constitution: yellow under a deep blue bar, the one law over everyone, with an open book, the constitution anyone may read. */
+function liberalUnion() {
+  const page = "M30 19.5C26.5 16.6 20.5 16.2 15 18V31.5C20.5 29.7 26.5 30.1 30 33Z";
+  return (
+    <>
+      <rect width="60" height="40" fill="#F2B90F" />
+      <rect width="60" height="9" fill="#1B2F6E" />
+      <g fill="#1B2F6E">
+        <path d={page} transform="translate(-0.9 0)" />
+        <path d={page} transform="translate(60.9 0) scale(-1 1)" />
+      </g>
+    </>
+  );
+}
+
+/** Union of Christian Democratic and People's Parties: blue, with three arches one inside another rising from the foot, a gold door within two white ones: the person, the family, the community. */
+function peopleUnion() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#2F7FC1" />
+      <g fill="none" stroke="#fff" strokeWidth="3.4">
+        <path d="M12.5 40V24.5A17.5 17.5 0 0 1 47.5 24.5V40" />
+        <path d="M19.3 40V24.5A10.7 10.7 0 0 1 40.7 24.5V40" />
+      </g>
+      <path d="M24.6 40V24.5A5.4 5.4 0 0 1 35.4 24.5V40Z" fill={GOLD} />
+    </>
+  );
+}
+
+/** Green Islands Network: green over sea blue parted by a white wave, with a white river that comes in over the top edge and winds down to the sea. */
+function greenNetwork() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#2F8F3A" />
+      <path d="M23 -2C23 6.5 36.5 6.5 36.5 14.5C36.5 21.5 27.5 22 27.5 30" fill="none" stroke="#fff" strokeWidth="3.4" />
+      <path d={`${waves(29, 3, 2.6, 60)}V40H0Z`} fill="#1C5FA8" />
+      <path d={waves(29, 3, 2.6, 60)} fill="none" stroke="#fff" strokeWidth="1.5" />
+    </>
+  );
+}
+
+/** Shura of Muslim Democrats: teal with a white bar at the hoist and eleven white discs in an arc, the seats of a council that read from afar as a crescent. */
+function shuraCouncil() {
+  const n = 11;
+  const R = 13;
+  const gap = 1.1;
+  const radii = Array.from({ length: n }, (_, i) => 0.95 + 1.25 * Math.sin((Math.PI * i) / (n - 1)));
+  // each seat sits one gap from the last, so the arc is evenly beaded whatever the seats' sizes
+  const along = radii.map((_, i) => radii.slice(0, i).reduce((sum, r, j) => sum + r + radii[j + 1] + gap, 0));
+  const span = along[n - 1] / R;
+  const seats = radii.map((r, i) => {
+    const a = Math.PI - span / 2 + along[i] / R;
+    return { x: 41 + R * Math.cos(a), y: 20 - R * Math.sin(a), r };
+  });
+  return (
+    <>
+      <rect width="60" height="40" fill="#0E8C7F" />
+      <rect width="12" height="40" fill="#fff" />
+      {seats.map((s, i) => (
+        <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#fff" />
+      ))}
+    </>
+  );
+}
+
+/** Council of Many Fires: dark earth, with one flame, gold within orange, over two crossed logs of different woods. */
+function manyFires() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#33200F" />
+      <rect x="17.5" y="30.4" width="25" height="3.4" rx="1.7" fill="#E8D9B5" transform="rotate(13 30 32.1)" />
+      <rect x="17.5" y="30.4" width="25" height="3.4" rx="1.7" fill="#B8742A" transform="rotate(-13 30 32.1)" />
+      <path
+        d="M30.4 4.5C31.8 10 38.6 13.6 38.6 21.4C38.6 26.6 34.9 30.4 30 30.4C25.1 30.4 21.4 26.6 21.4 21.4C21.4 18.2 22.7 15.9 24.3 14C24.7 16.2 25.6 17.5 26.9 18.2C26.3 13 27.7 7.8 30.4 4.5Z"
+        fill="#E0802B"
+      />
+      <path
+        d="M30.4 16.4C31.2 19.6 34.4 21.2 34.4 24.9C34.4 27.9 32.5 29.8 30 29.8C27.5 29.8 25.6 27.9 25.6 24.9C25.6 21.4 29.2 20.2 30.4 16.4Z"
+        fill="#F6C343"
+      />
+    </>
+  );
+}
+
+/** Free Association Correspondence Bureau: black, with a red flap edged in white coming down from the top, the flag as the back of an envelope. */
+function correspondenceBureau() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#1C1C1C" />
+      <path d="M0 0H60L30 23Z" fill="#C8102E" />
+      <path d="M-1 -0.77L30 23L61 -0.77" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinejoin="miter" />
+    </>
+  );
+}
+
+/**
+ * Federation of Origin Movements: olive drab, with a white lozenge and on it a black mark, an arrow pointing up whose
+ * foot splits into two roots. Fascist imagery by decision (M278).
+ */
+function originFederation() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#55553A" />
+      <path d="M30 3.5L46.5 20L30 36.5L13.5 20Z" fill="#fff" />
+      <g fill="none" stroke="#111" strokeWidth="2.7" strokeLinejoin="miter" strokeMiterlimit="6">
+        <path d="M30 10.2V28" />
+        <path d="M24 17L30 10.6L36 17" />
+        <path d="M24 30.4L30 24L36 30.4" />
+      </g>
+    </>
+  );
+}
+
 export const NATION_FLAGS: Record<string, NationFlag> = {
   communist_canton: { w: 60, h: 40, draw: communistCanton },
   maoist_banner: { w: 60, h: 40, draw: maoistBanner },
@@ -1079,6 +1296,18 @@ export const NATION_FLAGS: Record<string, NationFlag> = {
   ns_party: { w: 60, h: 40, draw: nsParty },
   labour_front: { w: 60, h: 40, draw: labourFront },
   legion_banner: { w: 60, h: 40, draw: legionBanner },
+  secular_accord: { w: 60, h: 40, draw: secularAccord },
+  covenant_league: { w: 60, h: 40, draw: covenantLeague },
+  origin_axis: { w: 60, h: 40, draw: originAxis },
+  labour_conference: { w: 60, h: 40, draw: labourConference },
+  social_federation: { w: 60, h: 40, draw: socialFederation },
+  liberal_union: { w: 60, h: 40, draw: liberalUnion },
+  people_union: { w: 60, h: 40, draw: peopleUnion },
+  green_network: { w: 60, h: 40, draw: greenNetwork },
+  shura_council: { w: 60, h: 40, draw: shuraCouncil },
+  many_fires: { w: 60, h: 40, draw: manyFires },
+  correspondence_bureau: { w: 60, h: 40, draw: correspondenceBureau },
+  origin_federation: { w: 60, h: 40, draw: originFederation },
   ambohara: { w: 60, h: 40, draw: ambohara },
   avaratsy: { w: 60, h: 40, draw: avaratsy },
   masovoly: { w: 60, h: 30, draw: masovoly },

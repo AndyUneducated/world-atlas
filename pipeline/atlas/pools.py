@@ -23,7 +23,7 @@ from .translit import ranova
 
 ROOT = Path(__file__).resolve().parents[2]
 POOLS = ROOT / "world" / "names" / "pools"
-LANGS = {"zh", "en", "es", "ja", "art-x-ranova", "art-x-kasiri", "art-x-vanian", "art-x-arshaveti", "art-x-viking",
+LANGS = {"zh", "en", "es", "ja", "art-x-ranova", "art-x-kasiri", "art-x-vanian", "art-x-arshaveti", "art-x-halvic", "art-x-meersk", "art-x-viking",
          "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "pli", "foreign"}
 FEMININE = re.compile(r"[娜娅莉妮琳丽黛莎蕾]")  # characters a transcribed man's name does not use
 CJK = re.compile(r"[\u3400-\u9fff·]+")

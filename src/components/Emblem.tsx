@@ -28,11 +28,11 @@ export function Flag(props: Props & { entity: Entity }) {
   );
 }
 
-/** The flag of a country, territory, city or party, or null for everything else (districts, natural features). */
+/** The flag of a country, territory, city, party or alliance, or null for everything else (districts, natural features). */
 export function Emblem(props: Props & { entity: Entity }) {
   return hasEmblem(props.entity) ? <Flag {...props} /> : null;
 }
 
 export function hasEmblem(e: Entity) {
-  return ((e.kind === "division" && (e.subtype === "dependency" || e.subtype === "locality" || e.subtype === "country")) || e.kind === "party" || e.kind === "organization" || e.kind === "force") && !!e.flag;
+  return ((e.kind === "division" && (e.subtype === "dependency" || e.subtype === "locality" || e.subtype === "country")) || e.kind === "party" || e.kind === "bloc" || e.kind === "organization" || e.kind === "force") && !!e.flag;
 }

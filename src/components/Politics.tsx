@@ -31,6 +31,7 @@ import type {
 } from "../lib/types";
 import { useAtlas } from "../store";
 import {
+  EntityLink,
   GroupTitle,
   Paragraphs,
   OwnerPath,
@@ -1102,12 +1103,26 @@ export function ElectionSection({
 }) {
   const select = useAtlas((s) => s.select);
   const E = entity.election;
+  const city = data.entities[entity.parent ?? ""];
+  // a district of a city whose council is appointed holds no election: say who runs it instead (M273)
+  if (!E && entity.subtype === "borough" && city?.council && "appointed" in city.council)
+    return (
+      <Section title={t("politicsTitle", lang)}>
+        <Rows
+          rows={[
+            [city.council.names[lang], <EntityLink key="city" data={data} id={city.id} lang={lang} />],
+            [city.council.head.title[lang], <PersonName key="head" name={city.council.head.name} lang={lang} />],
+          ]}
+        />
+        <p className="mt-2 text-[12px] text-muted">{t("noElection", lang)}</p>
+      </Section>
+    );
   if (!E?.vote.length) return null;
   const max = E.vote[0].vote;
   const national = data.entities[entity.parent ?? ""]?.subtype === "country";
   return (
     <Section
-      title={t(national ? "nationalElectionTitle" : "electionTitle", lang)}
+      title={t(E.council ? "councilElectionTitle" : national ? "nationalElectionTitle" : "electionTitle", lang)}
     >
       <ul className="-mx-1 space-y-0.5">
         {E.vote.map((v, i) => {

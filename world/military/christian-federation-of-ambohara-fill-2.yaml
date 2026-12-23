@@ -1,0 +1,317 @@
+# Armed forces (M277): Christian Federation of Ambohara (div_mj41d0), the brigades, regiment and air units that the
+# cards named without a card of their own, laid over christian-federation-of-ambohara.yaml and
+# christian-federation-of-ambohara-fill.yaml (read those first). Brigade numbers run in two series since the 2021
+# renumbering (explained on the Federal Army's card): independent infantry and armoured brigades from 1st, divisional
+# and support brigades in two digits, the first the military district. A division is already at level 3, so its brigades
+# (11th to 14th, 31st, 32nd) hang on the military district and say so in their text; their strength is counted in the
+# division, and the districts' subunits therefore add up to more than the district. No zones: the divisions hold the
+# ground. Commanders' and deputies' cards: world/people/cards/m277-C.yaml.
+forces:
+  - id: mil_3e1bpz
+    state: div_mj41d0
+    parent: mil_63vgqa
+    type: brigade
+    names: {zh: "安博哈拉联邦陆军第 1 装甲旅", en: "1st Armoured Brigade (Ambohara)"}
+    aliases: {zh: ["联邦陆军第 1 装甲旅", "安博哈拉第 1 装甲旅"], en: ["1st Armoured Brigade of the Ambohara Federal Army"]}
+    founded: "2017.06"
+    hq: poi_pnkxhh
+    garrisons: [poi_pnkxhh]
+    strength: 3800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "达维达·尼林坦泰利", en: "Davida Nirintantely"}
+    offices:
+      - title: {zh: "第 1 装甲旅副旅长", en: "Deputy Commander of the 1st Armoured Brigade"}
+        name: {zh: "马赫法洛瓦·安德里安波马赫里", en: "Mahefalova Andriampomahery"}
+    motto: {zh: "两天之内，到任何一条线", en: "On any line within two days"}
+    equipment:
+      zh: "两个坦克营、一个机械化步兵营、一个自行火炮营和一个修理营，主战坦克约八十辆、步兵战车约九十辆；首都货运站旁的装车站台和六列平板车专供全旅北上或南下。"
+      en: "Two tank battalions, a mechanised infantry battalion, a self-propelled artillery battalion and a repair battalion, with about eighty main battle tanks and ninety infantry fighting vehicles; a loading platform beside the capital's goods station and six trains of flat wagons are kept for moving the brigade north or south."
+    notes:
+      zh: "第 1 装甲旅是全军的机动预备队，由中央军区掌握，驻[[poi_pnkxhh]]。它的骨干来自联合共和国陆军的第 2 坦克团，2019 年随第一批列车北上增援高原北缘，一半坦克是在菲安特拉的稻田边卸的车。停火以后，全旅练得最多的科目是装车：从接到命令到最后一列平板车开出，现在的纪录是十九个小时，两天之内可以沿瓦塔铁路开到瓦凡博或塔马塔，再从公路转到停火线和南部边境。陆军司令[[per_8xysmn]]和中央军区副司令[[per_mp4pj9]]都当过旅长，陆军里要问坦克的事，多半先打电话到这个旅。每年联邦日，它的坦克从十二山丘之间开过，履带上包着橡胶块，免得压坏老城的石板路。"
+      en: "The 1st Armoured Brigade is the whole Army's mobile reserve, held by the Central Military District and quartered in the [[poi_pnkxhh]]. Its core came from the 2nd Tank Regiment of the United Republic's army; it went north with the first trains in 2019 to reinforce the northern rim of the plateau, and half its tanks were unloaded beside the rice fields of Fiantra. Since the ceasefire what it has practised most is loading: from the order to the departure of the last flat wagon the record now stands at nineteen hours, and within two days it can be at Vavambo or Tamata by the Vavambo–Tamata Railway and on from there by road to the ceasefire line or the southern border. The Commander of the Army, [[per_8xysmn]], and the deputy commander of the Central Military District, [[per_mp4pj9]], both led the brigade, and anyone in the Army with a question about tanks usually telephones it first. Each Federation Day its tanks drive between the Twelve Hills with rubber blocks on their tracks to spare the old town's paving."
+
+  - id: mil_rzb5x4
+    state: div_mj41d0
+    parent: mil_63vgqa
+    type: brigade
+    names: {zh: "安博哈拉联邦陆军第 21 工兵旅", en: "21st Engineer Brigade"}
+    aliases: {zh: ["联邦陆军第 21 工兵旅", "第 21 工兵旅"], en: ["21st Engineer Brigade of the Ambohara Federal Army"]}
+    founded: "2018.03"
+    hq: div_6py47w
+    strength: 2200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "埃里蒂亚纳·拉扎芬卡雷纳", en: "Heritiana Razafinkarena"}
+    offices:
+      - title: {zh: "第 21 工兵旅副旅长", en: "Deputy Commander of the 21st Engineer Brigade"}
+        name: {zh: "沃阿汉吉菲蒂亚·安德里安博拉德拉", en: "Voahangifitia Andriamboladera"}
+    motto: {zh: "先于步兵到，后于步兵走", en: "There before the infantry, gone after them"}
+    equipment:
+      zh: "第 1 工兵营、桥梁营和南方工兵营，推土机和挖掘机约五十台，可拆装的钢桥四十套，布雷车和扫雷车十余辆，一座自己的采石场。"
+      en: "The 1st Engineer Battalion, the bridge battalion and the Southern Engineer Battalion, with about fifty bulldozers and excavators, forty sets of sectional steel bridging, a dozen mine-laying and mine-clearing vehicles and a stone quarry of its own."
+    notes:
+      zh: "第 21 工兵旅的前身是高原战争开始一个月后临时拼起来的战地工兵团，停火线南侧的碉堡和雷场大半是它修的；2021 年扩编成旅，番号里的「2」代表中央军区。旅部设在安卡瓦，旁边就是旅里自己的采石场，凿下来的花岗石一半铺路，一半送到北面加固碉堡。平时它替联邦修山路、架桥，拉诺梅纳通往伊瓦洛的山口公路由它常年养护；南方工兵营派在第 3 步兵师，重修过瓦托索阿的矿区公路和四所被焚毁的村校。每年两次，它要进停火线的雷场检修，换掉失效的地雷和歪倒的警示牌，图纸一式三份，另外两份在陆军参谋长和排雷署署长[[per_wq0dkq]]手里，这两个人都当过旅长。"
+      en: "The 21st Engineer Brigade began as a field engineer regiment thrown together a month after the Highland War broke out, and built most of the bunkers and minefields south of the ceasefire line. It was enlarged to a brigade in 2021; the '2' in its number stands for the Central Military District. Its headquarters is at Ankava beside a quarry of its own, half of whose granite goes on roads and half north to strengthen the bunkers. In ordinary times it builds mountain roads and bridges for the Federation and keeps up the road over the pass from Ranomena to Ivalo; its Southern Engineer Battalion, attached to the 3rd Infantry Division, has rebuilt the mine road at Vatosoa and four village schools burned by the guerrillas. Twice a year it goes into the minefields on the ceasefire line to replace dead mines and fallen warning signs. There are three copies of the plans; the other two are held by the Army's chief of staff and by the head of the mine-clearance directorate, [[per_wq0dkq]], both former commanders of the brigade."
+
+  - id: mil_bbnvvg
+    state: div_mj41d0
+    parent: mil_63vgqa
+    type: regiment
+    names: {zh: "安博哈拉联邦陆军陆航团", en: "Army Aviation Regiment (Ambohara)"}
+    aliases: {zh: ["联邦陆军陆航团", "安博哈拉陆航团"], en: ["Army Aviation Regiment of the Ambohara Federal Army"]}
+    founded: "2019.04"
+    hq: poi_e75k1c
+    garrisons: [poi_e75k1c]
+    strength: 1200
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "乔泽法·拉扎芬塔内蒂", en: "Jozefa Razafintanety"}
+    offices:
+      - title: {zh: "陆航团副团长", en: "Deputy Commander of the Army Aviation Regiment"}
+        name: {zh: "刘永辉", en: "Liew Yong Fui"}
+    motto: {zh: "听见桨声就有救", en: "Hear the rotors and help has come"}
+    equipment:
+      zh: "一个武装直升机中队、两个通用直升机中队和一个维修大队，武装直升机十二架、通用直升机二十架，大部分由美国提供；一个通用直升机中队常驻安德里纳，配属第 3 步兵师。"
+      en: "An attack helicopter squadron, two utility squadrons and a maintenance group, with twelve attack and twenty utility helicopters, most of them supplied by the United States; one utility squadron is stationed at Andrina with the 3rd Infantry Division."
+    notes:
+      zh: "陆航团 2019 年用美国援助的第一批直升机组建，驻[[poi_e75k1c]]，由中央军区代管，任务由陆军司令部派。高原战争最后一年，它的机组白天往北缘送弹药，夜里把伤员接回首都总医院，团徽上的红十字就是那时候机械师用油漆画上去的。如今用得最勤的是派给第 3 步兵师的通用直升机中队，常驻安德里纳，把拉拉宁巴托据点里的伤员送到城里，从呼叫到落地平均三十八分钟。雨季山路被冲断，团里就给偏远的村子送粮、盐和药，首都的广播在天气预报以后念一遍当天要去的村名。直升机一半是老机型，停产的零件由安卡瓦国营兵工厂代做。"
+      en: "The Army Aviation Regiment was formed in 2019 with the first helicopters sent as American aid. It is based at the [[poi_e75k1c]] and administered by the Central Military District, while its tasks come from Army headquarters. In the last year of the Highland War its crews flew ammunition up to the northern rim by day and wounded back to the capital's general hospital by night, and the red cross on the regiment's badge was painted on by its mechanics then. Its busiest squadron now is the utility squadron lent to the 3rd Infantry Division, which lives at Andrina and carries wounded from the Lalanimbato strongpoints into the city, on average thirty-eight minutes from call to landing. When the rains cut the mountain roads the regiment takes food, salt and medicine to outlying villages, and the capital's radio reads out the names of the day's villages after the weather forecast. Half its helicopters are old types, and parts no longer manufactured are made for it by the state arsenal at Ankava."
+
+  - id: mil_gb16qm
+    state: div_mj41d0
+    parent: mil_0fe1r2
+    type: brigade
+    names: {zh: "安博哈拉联邦陆军第 2 装甲旅", en: "2nd Armoured Brigade (Ambohara)"}
+    aliases: {zh: ["联邦陆军第 2 装甲旅", "安博哈拉第 2 装甲旅"], en: ["2nd Armoured Brigade of the Ambohara Federal Army"]}
+    founded: "2017.06"
+    hq: poi_ww4c6a
+    garrisons: [poi_ww4c6a]
+    strength: 2400
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "费诺·拉海因戈韦洛", en: "Feno Rahaingovelo"}
+    offices:
+      - title: {zh: "第 2 装甲旅副旅长", en: "Deputy Commander of the 2nd Armoured Brigade"}
+        name: {zh: "沙巴·阿尤布", en: "Shaba Ayubu"}
+    motto: {zh: "南方的铁门", en: "The iron gate of the south"}
+    equipment:
+      zh: "一个坦克营、一个轻型装甲巡逻营和一个侦察连，主战坦克约四十辆，轻型装甲巡逻车约七十辆，底板都加了一层防雷钢板。"
+      en: "A tank battalion, a light armoured patrol battalion and a reconnaissance company, with about forty main battle tanks and seventy light armoured patrol vehicles, all with an extra layer of steel in the floor against mines."
+    notes:
+      zh: "第 2 装甲旅 2017 年与第 1 装甲旅同时组建，高原战争时在菲安特拉一线作战，2021 年春天南调，此后一直驻[[poi_ww4c6a]]，是南部军区的装甲预备队。丘陵里坦克施展不开，它平时靠轻型装甲巡逻营护送种植园和矿区的车队，坦克营留在营地，防的是南方的齐马罗沃。2040 年第 5 机械化旅撤编，那个旅的坦克营整营并了进来，一部分步兵去了特种作战司令部，旅部的陈列室里因此挂着两面旗。国防部长[[per_s5rjzc]]当过它的参谋长和副旅长，北部军区副司令[[per_srjra7]]当过旅长。每年瘤牛大集前后，旅里派坦克排在村庄之间走一圈，停在村口喝水、修犁头，牧民说那是「铁牛赶集」。"
+      en: "The 2nd Armoured Brigade was formed in 2017 together with the 1st and fought around Fiantra in the Highland War; it was sent south in the spring of 2021 and has been at the [[poi_ww4c6a]] ever since as the Southern Military District's armoured reserve. Tanks have no room in the hills, so its daily work falls to the light armoured patrol battalion, which escorts convoys from the plantations and mines, while the tank battalion stays in camp with an eye on Tsimarovo to the south. When the 5th Mechanised Brigade was disbanded in 2040 its tank battalion came over whole and some of its infantry went to the Special Operations Command, which is why two flags hang in this brigade's museum room. The Minister of Defence, [[per_s5rjzc]], was once its chief of staff and deputy commander, and the deputy commander of the Northern Military District, [[per_srjra7]], its commander. Around the time of the great zebu market each year it sends a platoon of tanks round the villages, stopping at each for water and to mend plough points; the herdsmen say the iron oxen are going to market."
+
+  - id: mil_nvt7z2
+    state: div_mj41d0
+    parent: mil_nv92mc
+    type: brigade
+    names: {zh: "安博哈拉联邦陆军第 11 机械化旅", en: "11th Mechanised Brigade (Ambohara)"}
+    aliases: {zh: ["联邦陆军第 11 机械化旅", "安博哈拉第 11 机械化旅"], en: ["11th Mechanised Brigade of the Ambohara Federal Army"]}
+    founded: "2017.06"
+    hq: div_bmq08b
+    strength: 3600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "凡贾哈里·拉科托塔菲塔", en: "Fanjahary Rakototafita"}
+    offices:
+      - title: {zh: "第 11 机械化旅副旅长", en: "Deputy Commander of the 11th Mechanised Brigade"}
+        name: {zh: "安德里哈里·扎芬波马赫法", en: "Andrihary Zafimpomahefa"}
+    motto: {zh: "反冲击只有一次机会", en: "There is only one chance to counter-attack"}
+    honours:
+      - {zh: "高原战争英勇十字（集体嘉奖，2019，表彰第 3 坦克营守住高原北缘的公路口）", en: "Highland War Cross of Valour (unit citation, 2019, for the 3rd Tank Battalion's defence of the road junction on the northern rim)"}
+    equipment:
+      zh: "第 3 坦克营、两个机械化步兵营和一个工兵连，主战坦克约四十辆、步兵战车约一百二十辆；高原北路后面的山脊营地里有掩体车库和三条预先修好的出击道路。"
+      en: "The 3rd Tank Battalion, two mechanised infantry battalions and an engineer company, with about forty main battle tanks and a hundred and twenty infantry fighting vehicles; the ridge camp behind the Highland North Road has covered vehicle shelters and three counter-attack roads built in advance."
+    notes:
+      zh: "第 11 机械化旅驻[[div_bmq08b]]高原北路后面的山脊营地，是北部军区唯一能在停火线上发起反冲击的部队。它在编制上属第 2 高原步兵师，兵力也算在师里；反冲击要由军区司令亲自下令，所以军区把它单独列进自己的序列。高原战争时它叫第 11 装甲旅，2019 年第 3 坦克营营长[[per_n1e5qa]]负伤截肢，[[per_8xysmn]]代理营长，在高原北缘的公路口守了五个月，战后旅改编成机械化旅，番号没有动，第 3 坦克营的名字也没有动。国防部长[[per_s5rjzc]]和北部军区司令[[per_xhymq6]]都当过旅长，军官们说要升将军，先到山脊营地吃几年土。营地旁边的公路上还停着一辆当年被击毁的坦克，锈得发红，旅里不许人拖走，新兵到队的第一顿午饭在它旁边吃。"
+      en: "The 11th Mechanised Brigade lives in a ridge camp behind the Highland North Road in [[div_bmq08b]] and is the only unit in the Northern Military District able to counter-attack on the ceasefire line. On the establishment it belongs to the 2nd Highland Infantry Division, and its strength is counted there; but the order to counter-attack must come from the district commander in person, and the district therefore lists the brigade directly in its own order of battle. In the Highland War it was the 11th Armoured Brigade. When the commander of its 3rd Tank Battalion, [[per_n1e5qa]], was wounded in 2019 and lost a leg, [[per_8xysmn]] took over and held the road junction on the northern rim for five months; after the war it was converted to a mechanised brigade, keeping its number and the 3rd Tank Battalion's name. The Minister of Defence, [[per_s5rjzc]], and the commander of the Northern Military District, [[per_xhymq6]], both led it, and officers say that the way to a general's star runs through a few years of dust in the ridge camp. A tank knocked out in the war still stands rusting on the road beside the camp; the brigade will not have it towed away, and recruits eat their first lunch next to it."
+
+  - id: mil_9f8r2c
+    state: div_mj41d0
+    parent: mil_nv92mc
+    type: brigade
+    names: {zh: "安博哈拉联邦陆军第 12 高原步兵旅", en: "12th Highland Infantry Brigade"}
+    aliases: {zh: ["联邦陆军第 12 高原步兵旅", "第 12 高原步兵旅"], en: ["12th Highland Infantry Brigade of the Ambohara Federal Army"]}
+    founded: "2017.06"
+    hq: div_ka7a09
+    strength: 3300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "加布里耶利·塔尼扎沃纳", en: "Gabriely Tanizavona"}
+    offices:
+      - title: {zh: "第 12 高原步兵旅副旅长", en: "Deputy Commander of the 12th Highland Infantry Brigade"}
+        name: {zh: "齐霍阿拉·扎芬博拉托基", en: "Tsihoara Zafimbolatoky"}
+    motto: {zh: "三道山脊，一道不丢", en: "Three ridges, and not one lost"}
+    equipment:
+      zh: "三个步兵营、一个迫击炮连和一个反坦克导弹连，迫击炮约三十门；青吉梅纳县西面三道山脊上的二十二座碉堡、一条山腰交通壕和一支六十头骡子的运输队。"
+      en: "Three infantry battalions, a mortar company and an anti-tank missile company, with about thirty mortars; twenty-two bunkers on the three ridges in the west of Tsingimena County, a communication trench along the slope and a transport train of sixty mules."
+    notes:
+      zh: "第 12 高原步兵旅守停火线最西头，[[div_ka7a09]]西面靠海的三道红色石灰岩山脊，每个营守一道，最外面的一道能看见瓦凡博港外的船。2018 到 2020 年，它和第 13 高原步兵旅就在这些山脊上挡住了阿瓦拉齐人民军向瓦凡博港的推进，最里面那道山脊易手过四次，如今每次夺回的日期都刻在碉堡门楣上。旅在编制上属第 1 高原步兵师，兵力也算在师里，因为换防的日子要由北部军区定，军区的序列里也单列了它。它和第 13 高原步兵旅每半年对换一次阵地，换防要走两夜，不许开灯，骡子的蹄子包着麻布。山上没有水，碉堡顶上接的雨水要省着用到旱季，二月里哨兵一天只有两壶。"
+      en: "The 12th Highland Infantry Brigade holds the western end of the ceasefire line, three ridges of red limestone above the sea in the west of [[div_ka7a09]], a battalion to each; from the outermost the ships off Vavambo can be seen. From 2018 to 2020 it and the 13th Highland Infantry Brigade stopped the Avaratsy People's Army on these ridges on its way to the port of Vavambo. The innermost ridge changed hands four times, and the date of each recapture is cut over a bunker door. On the establishment the brigade belongs to the 1st Highland Infantry Division, and its strength is counted there; since the date of its relief is fixed by the Northern Military District, the district lists it in its own order of battle as well. Every half-year it changes places with the 13th, a move that takes two nights without lights, the mules' hooves wrapped in sacking. There is no water on the ridges, and the rain caught on the bunker roofs has to last into the dry season; in February a sentry gets two canteens a day."
+
+  - id: mil_pcztdz
+    state: div_mj41d0
+    parent: mil_nv92mc
+    type: brigade
+    names: {zh: "安博哈拉联邦陆军第 13 高原步兵旅", en: "13th Highland Infantry Brigade"}
+    aliases: {zh: ["联邦陆军第 13 高原步兵旅", "第 13 高原步兵旅"], en: ["13th Highland Infantry Brigade of the Ambohara Federal Army"]}
+    founded: "2017.06"
+    hq: div_ka7a09
+    strength: 3300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "菲德拉纳·因加希菲迪", en: "Fiderana Ingahifidy"}
+    offices:
+      - title: {zh: "第 13 高原步兵旅副旅长", en: "Deputy Commander of the 13th Highland Infantry Brigade"}
+        name: {zh: "埃斯泰拉·拉韦洛齐亚罗", en: "Estera Ravelotsiaro"}
+    motto: {zh: "公路到此为止", en: "The road ends here"}
+    honours:
+      - {zh: "高原战争英勇十字（集体嘉奖，2020，授予第 2 步兵营）", en: "Highland War Cross of Valour (unit citation, 2020, to the 2nd Infantry Battalion)"}
+    equipment:
+      zh: "三个步兵营、一个反坦克导弹连和一个工兵连，反坦克导弹发射架约三十六具；青吉梅纳县东面山口公路两侧的二十座碉堡、三道反坦克壕和一段每年照常养护的断头公路。"
+      en: "Three infantry battalions, an anti-tank missile company and an engineer company, with about thirty-six anti-tank missile launchers; twenty bunkers and three anti-tank ditches on either side of the pass road in the east of Tsingimena County, and a stretch of dead-end road that is still repaired every year."
+    notes:
+      zh: "第 13 高原步兵旅守[[div_ka7a09]]东面的山口公路，公路从前通往阿瓦拉齐的安巴拉努西，如今在反坦克壕前面断头。高原战争时它叫第 13 步兵旅，第 2 步兵营在高原北缘伤亡最重，上山时六百多人，停火那天列队的只有两百一十四人；2021 年全军重编番号，它的号码正好合上北部军区的「1」字头，只在名字里添了「高原」两个字。联邦武装部队总参谋长[[per_kqgtz1]]当过第 2 步兵营营长，北部军区司令[[per_xhymq6]]当过那个营的连长和营长，第 1 高原步兵师师长[[per_rqcr7r]]当过旅长。旅在编制上属第 1 高原步兵师，兵力也算在师里，每半年与第 12 高原步兵旅换防一次，换防由北部军区下令，军区因此也把它列在自己名下。每年停火纪念日，第 2 营按当年的名单点一次名，没有人答应的名字由新兵代答。"
+      en: "The 13th Highland Infantry Brigade guards the pass road in the east of [[div_ka7a09]], which once led to Ambalanosy in Avaratsy and now stops short in front of an anti-tank ditch. In the Highland War it was the 13th Infantry Brigade. Its 2nd Infantry Battalion lost most heavily of all on the northern rim: more than six hundred went up the mountain, and two hundred and fourteen were on parade on the day of the ceasefire. When the Army renumbered its brigades in 2021 its number already began with the '1' of the Northern Military District, and only the word 'Highland' was added to its name. The Chief of the General Staff, [[per_kqgtz1]], once commanded the 2nd Battalion; the commander of the Northern Military District, [[per_xhymq6]], led a company in it and then the battalion itself; and the commander of the 1st Highland Infantry Division, [[per_rqcr7r]], led the brigade. On the establishment it belongs to that division, and its strength is counted there; its half-yearly change of places with the 12th Highland Infantry Brigade is ordered by the Northern Military District, which therefore lists it under itself as well. On each anniversary of the ceasefire the 2nd Battalion calls its wartime roll, and recruits answer for the names that nobody answers."
+
+  - id: mil_989y4w
+    state: div_mj41d0
+    parent: mil_nv92mc
+    type: brigade
+    names: {zh: "安博哈拉联邦陆军第 14 高原步兵旅", en: "14th Highland Infantry Brigade"}
+    aliases: {zh: ["联邦陆军第 14 高原步兵旅", "第 14 高原步兵旅"], en: ["14th Highland Infantry Brigade of the Ambohara Federal Army"]}
+    founded: "2017.06"
+    hq: div_30w1k4
+    strength: 3800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "南泰奈纳·安德里亚马赫法", en: "Nantenaina Andriamahefa"}
+    offices:
+      - title: {zh: "第 14 高原步兵旅副旅长", en: "Deputy Commander of the 14th Highland Infantry Brigade"}
+        name: {zh: "托基·拉菲迪哈贾", en: "Toky Rafidihaja"}
+    motto: {zh: "林子里的门开着", en: "The door in the forest is open"}
+    equipment:
+      zh: "三个步兵营、一个通信连和一个骡马运输队，轻型越野车约六十辆；阿纳拉梅纳县林间的二十几座哨所、哨所之间的有线电话，以及一座有四十张床的收容站。"
+      en: "Three infantry battalions, a signals company and a mule transport company, with about sixty light cross-country vehicles; some twenty posts in the forests of Analamena County linked by telephone lines, and a reception station with forty beds."
+    notes:
+      zh: "第 14 高原步兵旅分散在[[div_30w1k4]]的二十几座林间哨所，对面是马索沃利的菲拉纳，界线两边都是桉树林，夜里听得见那边巡逻队的狗叫。它的前身是高原战争中的第 4 步兵旅，国防部长[[per_s5rjzc]]那时在旅里当第 2 步兵营营长，2021 年重编番号时改成今天的名字，老兵聚会仍挂着「四旅」的横幅。旅里兼管翻山逃来的马索沃利人的收容站，那是现任师长[[per_4r3qfj]]当旅长时设的：先给一顿热饭，再见一位牧师，睡一夜以后才登记，最后交给内政部。旅在编制上属第 2 高原步兵师，兵力也算在师里；收容站的事要直接报北部军区，军区因此把它单独列出。哨所之间靠有线电话联络，每天日落时各报一次平安，雨季的大雾天，这是旅部唯一知道的消息。"
+      en: "The 14th Highland Infantry Brigade is scattered over some twenty posts in the forests of [[div_30w1k4]], facing Firana in Masovoly; the eucalyptus runs on either side of the line, and at night the dogs of the patrols beyond can be heard. It began as the 4th Infantry Brigade of the Highland War, in which the Minister of Defence, [[per_s5rjzc]], commanded the 2nd Infantry Battalion, and took its present name in the renumbering of 2021; its veterans still meet under a banner reading 'Fourth Brigade'. The brigade also runs the reception station for people who flee over the mountains from Masovoly, set up by the present division commander, [[per_4r3qfj]], when he had the brigade: first a hot meal, then a pastor, and only after a night's sleep are they registered and handed over to the Ministry of the Interior. On the establishment it belongs to the 2nd Highland Infantry Division, and its strength is counted there; the station reports straight to the Northern Military District, which therefore lists the brigade separately. The posts are linked by telephone, and each rings in at sunset to say all is well; in the fogs of the rainy season that is all the news brigade headquarters has."
+
+  - id: mil_2hvfn2
+    state: div_mj41d0
+    parent: mil_nv92mc
+    type: brigade
+    names: {zh: "安博哈拉联邦陆军北部军区炮兵旅", en: "Artillery Brigade of the Northern Military District"}
+    aliases: {zh: ["联邦陆军北部军区炮兵旅", "北部军区炮兵旅"], en: ["Northern Military District Artillery Brigade"]}
+    founded: "2018.02"
+    hq: poi_6wb6a4
+    garrisons: [poi_6wb6a4]
+    strength: 1800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "夫兰索阿·安博希哈西纳", en: "Fransoa Ambohihasina"}
+    offices:
+      - title: {zh: "北部军区炮兵旅副旅长", en: "Deputy Commander of the Artillery Brigade of the Northern Military District"}
+        name: {zh: "陈芳", en: "Chin Fang"}
+    motto: {zh: "一个口令，全线开火", en: "One order, and the whole line fires"}
+    equipment:
+      zh: "两个自行榴弹炮营、一个多管火箭炮营和一个反炮兵雷达连，自行榴弹炮三十六门、多管火箭炮十八门，都由美国提供；停火线碉堡群后面有四十多处修好的预设阵地。"
+      en: "Two self-propelled howitzer battalions, a multiple rocket launcher battalion and a counter-battery radar battery, with thirty-six self-propelled howitzers and eighteen rocket launchers, all American; more than forty prepared positions lie behind the bunkers of the ceasefire line."
+    notes:
+      zh: "北部军区炮兵旅是 2018 年 2 月高原战争爆发那个月，用各团抽出来的旧榴弹炮拼成的，第一批炮手里有十几个是安博哈拉大学数学系的学生。它没有番号，因为组建时以为只是临时编组，2021 年重编番号时军区司令说叫惯了，就留了下来。旅部在[[poi_6wb6a4]]，火炮分散在车库里，阵地预设在停火线南侧碉堡线之后，战时两个高原步兵师的炮兵也归它统一指挥，从接到口令到全线开火规定是六分钟。2030 年代初它换装了美制自行榴弹炮和多管火箭炮，射表按高原的气压重新算过。停火三十年来它没有向北打过一发炮弹，每年只在旱季把一个营拉到首都外的靶场实弹射击，瓦凡博人看见炮车上火车，就知道二月到了。"
+      en: "The Northern Military District's artillery brigade was put together in February 2018, the month the Highland War broke out, from old howitzers taken from one regiment after another, and among its first gunners were a dozen mathematics students from Ambohara University. It has no number, because it was thought at the time to be a temporary grouping; when the Army renumbered in 2021 the district commander said everyone was used to the name, and it stayed. Its headquarters is in the [[poi_6wb6a4]], its guns are dispersed in sheds and its positions prepared behind the bunkers south of the ceasefire line; in war it would also direct the artillery of the two highland infantry divisions, and it is allowed six minutes from the order to fire along the whole line. In the early 2030s it was re-equipped with American self-propelled howitzers and rocket launchers, and the firing tables were worked out again for the air pressure of the plateau. In the thirty years since the ceasefire it has not fired a round to the north. Once a year, in the dry season, one battalion goes by rail to the range outside the capital to fire live, and when the people of Vavambo see the guns being loaded on to the train they know it is February."
+
+  - id: mil_pty9r2
+    state: div_mj41d0
+    parent: mil_0fe1r2
+    type: brigade
+    names: {zh: "安博哈拉联邦陆军第 31 步兵旅", en: "31st Infantry Brigade (Ambohara)"}
+    aliases: {zh: ["联邦陆军第 31 步兵旅", "第 31 步兵旅"], en: ["31st Infantry Brigade of the Ambohara Federal Army"]}
+    founded: "2017.06"
+    hq: div_6xpx86
+    strength: 2900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "佩泰拉·塞福凯利", en: "Petera Sefokely"}
+    offices:
+      - title: {zh: "第 31 步兵旅副旅长", en: "Deputy Commander of the 31st Infantry Brigade"}
+        name: {zh: "沃拉索阿·安德里亚马米", en: "Volasoa Andriamamy"}
+    motto: {zh: "夜路归我们", en: "The night road is ours"}
+    equipment:
+      zh: "三个步兵营、一个侦察连和一个军犬排，轻型装甲巡逻车约八十辆；拉拉宁巴托县边境碉堡线上的十四座连级据点，以及三条山路上夜间封路的栏杆和照明。"
+      en: "Three infantry battalions, a reconnaissance company and a dog platoon, with about eighty light armoured patrol vehicles; fourteen company strongpoints on the border bunker line of Lalanimbato County, and the barriers and lights that close three hill roads at night."
+    notes:
+      zh: "第 31 步兵旅守[[div_6xpx86]]的边境碉堡线和通往伊索卡的三条山路，是南部边境挨打最多的陆军旅之一。山路夜里只许军车通行，从日落到日出，旅里的巡逻车每四十分钟走一趟，路口的栏杆由哨兵用手摇放下来。全旅按连分散在十四座据点里，与国民警卫队安德里纳大队和村里的自卫联防共用观察塔，三家的守夜人轮流煮咖啡。第 3 步兵师师长[[per_jr8g1s]]在这里当过连长和营长，2022 年在山路上中过伏；南部军区参谋长[[per_9dya0w]]当过它的营长。旅在编制上属第 3 步兵师，兵力也算在师里，夜间封路要和国民警卫队一起办，由南部军区出面协调，军区的序列里因此单列了它。产妇夜里要出山，据点就派车送，车灯闪三下，沿线放行。"
+      en: "The 31st Infantry Brigade holds the border bunker line of [[div_6xpx86]] and the three hill roads that lead to Isoka, and few army brigades on the southern border have been attacked more often. Only army vehicles may use the roads at night; from sunset to sunrise one of its patrol cars goes along them every forty minutes, and the barriers at the junctions are wound down by hand. The brigade is spread by companies over fourteen strongpoints and shares watchtowers with the National Guard's Andrina Battalion and the villages' own watch, whose night guards take turns to make the coffee. The commander of the 3rd Infantry Division, [[per_jr8g1s]], was a company and battalion commander here and was ambushed on one of the roads in 2022; the chief of staff of the Southern Military District, [[per_9dya0w]], commanded one of its battalions. On the establishment it belongs to the 3rd Infantry Division, and its strength is counted there; but closing the roads at night has to be arranged with the National Guard through the Southern Military District, which therefore lists the brigade in its own order of battle. When a woman in labour must be got out of the hills at night a strongpoint sends a car, which flashes its lights three times and is let through all along the line."
+
+  - id: mil_d8wrak
+    state: div_mj41d0
+    parent: mil_0fe1r2
+    type: brigade
+    names: {zh: "安博哈拉联邦陆军第 32 步兵旅", en: "32nd Infantry Brigade (Ambohara)"}
+    aliases: {zh: ["联邦陆军第 32 步兵旅", "第 32 步兵旅"], en: ["32nd Infantry Brigade of the Ambohara Federal Army"]}
+    founded: "2017.06"
+    hq: div_8sj5ge
+    strength: 2800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "伊亚里·诺门凯因戈", en: "Iary Nomenkaingo"}
+    offices:
+      - title: {zh: "第 32 步兵旅副旅长", en: "Deputy Commander of the 32nd Infantry Brigade"}
+        name: {zh: "阿布巴卡尔·哈马迪", en: "Abubakar Hamadi"}
+    motto: {zh: "矿灯不灭", en: "Keep the miners' lamps burning"}
+    equipment:
+      zh: "三个步兵营和一个侦察连，轻型装甲巡逻车约七十辆；瓦托索阿矿区周围的九座哨所、矿镇水塔上的观察哨，每座哨所配一副救塌坑用的吊架。"
+      en: "Three infantry battalions and a reconnaissance company, with about seventy light armoured patrol vehicles; nine posts round the Vatosoa mining district and an observation post on the mining town's water tower, each post with a hoist for getting people out of collapsed pits."
+    notes:
+      zh: "第 32 步兵旅守[[div_8sj5ge]]的蓝宝石矿镇和淘宝人的棚屋区，矿镇的水塔是全旅最重要的哨位，谁守水塔，谁就看得见整条河谷。伊索卡第二纵队三次越境袭击这里：2024 年那次打到了水塔底下，2037 年那次绑走了公司的工程师，当时的旅长[[per_jr8g1s]]不许用炮火进山，把山口封了四十天，等山村互救会谈判把人换回来。平时旅里的事多半与打仗无关，手工淘宝人的坑常常塌方，哨所用自制的吊架往外救人，十几年救了七十多个。旅在编制上属第 3 步兵师，兵力也算在师里；矿业公司和联邦政府的交涉要经过南部军区，军区因此也把它列在自己名下。规矩里最严的一条是不许士兵向淘宝人买石头，捡到的蓝宝石扔进营门口的箱子，每年送给矿区诊所。"
+      en: "The 32nd Infantry Brigade guards the sapphire town and the diggers' shacks of [[div_8sj5ge]]. The town's water tower is its most important post, since whoever holds it can see the whole valley. Isoka's Second Column has crossed the border to attack here three times: in 2024 it got as far as the foot of the tower, and in 2037 it carried off the company's engineers. The brigade commander then, [[per_jr8g1s]], would not have the hills shelled; he held the passes shut for forty days until the Hill Villages' Mutual Aid Society had bargained the men back. Most of the brigade's work has nothing to do with fighting. The diggers' hand-dug pits often fall in, and the posts bring people out with home-made hoists, more than seventy in a dozen years. On the establishment it belongs to the 3rd Infantry Division, and its strength is counted there; dealings between the mining company and the Federal government pass through the Southern Military District, which therefore lists the brigade under itself as well. Its strictest rule is that no soldier may buy a stone from a digger: any sapphire picked up goes into a box at the barracks gate, and each year the box goes to the mine clinic."
+
+  - id: mil_pg19d5
+    state: div_mj41d0
+    parent: mil_y2pvfj
+    type: air_command
+    names: {zh: "安博哈拉联邦空军第二航空联队", en: "2nd Air Wing (Ambohara)"}
+    aliases: {zh: ["联邦空军第二航空联队", "安博哈拉联邦空军运输联队"], en: ["2nd Air Wing of the Federal Air Force", "Airlift Wing of the Ambohara Federal Air Force"]}
+    founded: "2017.09"
+    hq: poi_3ygnd5
+    garrisons: [poi_3ygnd5]
+    strength: 2200
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "恩贾基诺梅娜·拉马罗乔纳", en: "Njakinomena Ramarojaona"}
+    offices:
+      - title: {zh: "第二航空联队副联队长", en: "Deputy Commander of the 2nd Air Wing"}
+        name: {zh: "齐里·拉索洛兰贾", en: "Tsiry Rasoloranja"}
+    motto: {zh: "把东西送到", en: "Deliver it"}
+    equipment:
+      zh: "两个运输机中队、一个加油机和预警机中队、一个直升机中队和一个装卸大队，中型运输机十二架、空中加油机两架、预警机两架，运输和搜救直升机十四架。"
+      en: "Two transport squadrons, a tanker and early-warning squadron, a helicopter squadron and a loading group, with twelve medium transports, two tankers, two airborne early-warning aircraft and fourteen transport and rescue helicopters."
+    notes:
+      zh: "第二航空联队是空军的运输联队，驻首都的[[poi_3ygnd5]]，管空军全部的运输机和直升机。它比第一航空联队早成立十二年：2017 年空军建军时只有它的前身，几架从联合共和国接收的老式运输机，高原战争期间往北部的土跑道上送弹药、接伤员，日夜不停。2029 年战斗机联队成立时拿走了「第一」，2033 年空军统一编号，原来的运输联队便排成第二，老飞行员为此闹过一阵情绪，后来在机库门上写了一句「先到的排第二」。空军副司令[[per_6v6e5s]]当过联队长。南部边境的三条简易跑道修好以后，它每星期往边境村镇飞两班，去时装药品和课本，回来时带生病的人；东海岸闹风暴，直升机中队总是第一个出动。"
+      en: "The 2nd Air Wing is the Air Force's airlift wing, based at the [[poi_3ygnd5]] in the capital with all the Air Force's transport aircraft and helicopters. It is twelve years older than the 1st Air Wing: when the Air Force was founded in 2017 it consisted of little more than this wing's forerunner, a few old transports taken over from the United Republic, which flew ammunition to the dirt strips of the north and wounded back, day and night, all through the Highland War. The fighter wing took the number one when it was formed in 2029, and when the Air Force numbered its wings in 2033 the old airlift wing became the second. Its veterans sulked for a while, and then somebody wrote over the hangar door 'First come, second numbered'. The Deputy Commander of the Air Force, [[per_6v6e5s]], once led the wing. Since three simple airstrips were built on the southern border it has flown to the villages there twice a week, out with medicine and school books and back with the sick; and when storms strike the east coast its helicopter squadron is always the first to go."
+
+  - id: mil_rgn49v
+    state: div_mj41d0
+    parent: mil_y2pvfj
+    type: other
+    names: {zh: "安博哈拉联邦空军第一无人机大队", en: "1st Drone Group (Ambohara)"}
+    aliases: {zh: ["联邦空军第一无人机大队", "安博哈拉联邦空军安德里纳无人机大队"], en: ["1st Drone Group of the Ambohara Federal Air Force", "Andrina Drone Group"]}
+    founded: "2031.03"
+    hq: poi_gnhwq1
+    garrisons: [poi_gnhwq1]
+    strength: 700
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "齐奥里·拉科托马哈佐", en: "Tsiory Rakotomahazo"}
+    offices:
+      - title: {zh: "第一无人机大队副大队长", en: "Deputy Commander of the 1st Drone Group"}
+        name: {zh: "凡贾塔希娜·拉马罗滕德罗", en: "Fanjatahina Ramarotendro"}
+    motto: {zh: "先看见，再出发", en: "See first, then set out"}
+    equipment:
+      zh: "两个无人机中队、一个图像判读组和一个维修中队，中空长航时无人机约二十架，其中六架可以携带武器；基地地下控制室里的十二个操作席位。"
+      en: "Two drone squadrons, an imagery analysis section and a maintenance squadron, with about twenty medium-altitude long-endurance drones, six of them able to carry weapons, and twelve operators' stations in the underground control room."
+    notes:
+      zh: "第一无人机大队 2031 年组建，驻[[poi_gnhwq1]]，成立时只有四架无人机和八名在美国受训的操作员，首任大队长就是现任空军参谋长[[per_a04xkj]]。它主要在南部边境的丘陵上空搜索伊索卡游击队，图像同时送给第 3 步兵师、国民警卫队和特种作战司令部，追踪第二纵队的夜间转移是它的日常功课。2038 年滕德龙巴托车队遇伏以前，它的判读员看见了山里的火光，报告却在军区值班室压了一夜，从那以后，大队和军区之间多了一条直通电话。携带武器的几架很少升空，每次都要总参谋部批准。大队按建军时的习惯叫「第一」，第二无人机大队要等北部军区的预算，已经等了好几年。"
+      en: "The 1st Drone Group was formed in 2031 and is based at the [[poi_gnhwq1]]. It began with four drones and eight operators trained in the United States under its first commander, [[per_a04xkj]], now chief of staff of the Air Force. Its main work is searching the hills of the southern border for the Isoka guerrillas, and its pictures go to the 3rd Infantry Division, the National Guard and the Special Operations Command at once; following the Second Column's moves by night is its daily exercise. Before the convoy was ambushed in Tendrombato in 2038 its analysts had seen fires in the hills, but their report lay overnight in the district's duty room, and since then there has been a direct telephone line between the group and the district. The few armed drones seldom fly, and never without the General Staff's leave. The group is called the '1st' by the habit of the founding years; a 2nd Drone Group is waiting for the Northern Military District's budget, and has been for some years."

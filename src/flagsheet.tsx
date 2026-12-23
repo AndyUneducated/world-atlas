@@ -1,15 +1,16 @@
 /**
  * Development only (not in the build, which bundles index.html alone): flags side by side at the sizes the site
  * draws them, for reviewing them as a set. /flags.html shows every country and territory; ?c=<entity id> that
- * entity's flag and those under it, ?c=parties and ?c=orgs the parties' and organisations', ?c=charges every charge,
+ * entity's flag and those under it, ?c=parties and ?c=orgs the parties' and organisations', ?c=blocs the blocs' and party internationals', ?c=plates every state's licence plates, ?c=charges every charge,
  * ?c=layouts the city flag layouts, and ?c=records&f=<name> the flag records of /flag-preview/<name>.json.
  */
 import { createRoot } from "react-dom/client";
 import { Flag } from "./components/Emblem";
+import { LicencePlate } from "./components/LicencePlate";
 import { CHARGES } from "./lib/charges";
 import { cityFlag, FLAG_LAYOUTS } from "./lib/cityFlags";
-import { loadAtlas } from "./lib/data";
-import type { AtlasData, Entity } from "./lib/types";
+import { BASE_URL, EMPTY_FC } from "./lib/data";
+import { LAYER_FILES, type AtlasData, type Entity } from "./lib/types";
 import { useAtlas } from "./store";
 import "./index.css";
 
@@ -30,6 +31,8 @@ function members(data: AtlasData): [string, Entity[]][] {
     return [["parties", all.filter((e) => e.kind === "party")]];
   if (pick === "orgs")
     return [["organisations", all.filter((e) => e.kind === "organization")]];
+  if (pick === "blocs")
+    return [["blocs and party internationals", all.filter((e) => e.kind === "bloc")]];
   if (pick) return [[data.entities[pick]?.names.zh ?? pick, under(pick)]];
   return [
     [
@@ -41,6 +44,32 @@ function members(data: AtlasData): [string, Entity[]][] {
       ),
     ],
   ];
+}
+
+/** ?c=plates: every state's sample plate, its first divisions' and its special series (M274). */
+function Plates({ data }: { data: AtlasData }) {
+  const all = Object.values(data.entities);
+  return (
+    <div style={{ padding: 16, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(430px, 1fr))", gap: 10 }}>
+      {all
+        .filter((e) => e.plates?.sample)
+        .map((e) => (
+          <figure key={e.id} style={{ margin: 0, background: "#fff", padding: 10, borderRadius: 8 }}>
+            <figcaption style={{ font: "12px system-ui", marginBottom: 6 }}>{e.names.zh}</figcaption>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
+              <LicencePlate data={data} entity={e} text={e.plates!.sample!} size={24} />
+              {(e.children ?? []).slice(0, 5).map((id) => {
+                const c = data.entities[id];
+                return c?.plate_sample && <LicencePlate key={id} data={data} entity={c} text={c.plate_sample} size={19} />;
+              })}
+              {e.plates!.series?.map((s) => (
+                <LicencePlate key={s.names.en} data={data} entity={data.entities[s.in ?? ""] ?? e} text={s.sample} style={s.style} size={19} />
+              ))}
+            </div>
+          </figure>
+        ))}
+    </div>
+  );
 }
 
 /** ?c=charges: every charge, white on a dark tile at three sizes, then dark on a light one. */
@@ -188,6 +217,7 @@ function Sheet({
   records?: { id: string; flag: Entity["flag"]; era?: string }[];
 }) {
   if (records) return <Records data={data} list={records} />;
+  if (pick === "plates") return <Plates data={data} />;
   if (pick === "charges") return <Charges />;
   if (pick === "layouts") return <Layouts />;
   return (
@@ -238,7 +268,15 @@ function Sheet({
   );
 }
 
-loadAtlas().then(async (data) => {
+/** The entities alone: the sheet draws no map, and the map layers (buildings above all) are too large to load here. */
+async function loadSheet(): Promise<AtlasData> {
+  const get = (f: string) => fetch(`${BASE_URL}data/${f}`).then((r) => r.json());
+  const [manifest, entities] = await Promise.all([get("manifest.json"), get("entities.json")]);
+  const layers = Object.fromEntries(LAYER_FILES.map((n) => [n, EMPTY_FC])) as AtlasData["layers"];
+  return { manifest, entities, layers, colors: {}, graph: { nodes: [], edges: [] } as unknown as AtlasData["graph"] };
+}
+
+loadSheet().then(async (data) => {
   useAtlas.setState({ data });
   const records =
     pick === "records"

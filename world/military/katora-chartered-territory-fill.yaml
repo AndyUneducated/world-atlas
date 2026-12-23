@@ -54,3 +54,59 @@ forces:
     notes:
       zh: "直升机中队是航空部最老的单位，2018 年 9 月航空部组建时就有了，最初的几架运输直升机是从联合共和国海军航空站留下的旧机里修出来的，驻[[poi_6e9ahp]]。南方战争中它为多方后送伤员、机降部队，2034 年南线冲突中两架直升机在火力下救出被围的客户车队，特种作战部的人从此只肯坐它的直升机。中队也给岛上各国的部队开机降训练班，高原战争期间就是集团最早的一笔训练生意。中队里的机械师大多是员工协会的会员，2045 年为加班费和中队谈判了一个月，最后集团让了步，中队长在协议上和协会会长一起签了字。"
       en: "The Helicopter Squadron is the Aviation Department's oldest unit, there from the department's formation in September 2018; its first transport helicopters were rebuilt from old machines left at the United Republic's naval air station, and it is based at the [[poi_6e9ahp]]. In the Southern War it evacuated wounded and landed troops for several sides, and in the Southern Front conflict of 2034 two of its helicopters rescued a besieged client convoy under fire, since when the Special Operations Department will fly with no one else. It also runs heliborne training courses for the armies of the island, which in the Highland War were the group's first training business. Most of its mechanics belong to the staff association, which bargained with the squadron for a month over overtime pay in 2045 until the group gave way, and the squadron leader signed the agreement alongside the association's president."
+
+  # M277: the 1st Infantry Brigade and the 1st Drone Group, both long named in the departments' cards. Cards: world/people/cards/m277-D.yaml.
+  - id: mil_c3b86m
+    state: div_3zzzry
+    parent: mil_cpt7yz
+    type: brigade
+    names: {zh: "陆上作战部第一步兵旅", en: "1st Infantry Brigade, Land Operations Department"}
+    aliases: {zh: ["卡托拉第一步兵旅", "承包商第一步兵旅"], en: ["Katora 1st Infantry Brigade", "Contractors' Brigade"]}
+    founded: "2018.03"
+    hq: poi_tffs1r
+    zone: [div_9f4g8w]
+    colour: "#6B6358"
+    garrisons: [poi_tffs1r, poi_m3tfkf, poi_w4anns]
+    strength: 1200
+    commander:
+      title: {zh: "旅经理", en: "Brigade Manager"}
+      name: {zh: "维利亚梅·科罗伊", en: "Viliame Koroi"}
+    offices:
+      - title: {zh: "旅副经理", en: "Deputy Brigade Manager"}
+        name: {zh: "塔拉特拉·扎菲帕察", en: "Taratra Zafipatsa"}
+    motto: {zh: "合同到期之前", en: "Until the contract runs out"}
+    honours:
+      - {zh: "作战部署章（集体佩戴，2019 年起每份作战合同加刻一道编号条）", en: "Operational Deployment Badge (worn by the whole brigade, with a numbered bar for every combat contract since 2019)"}
+      - {zh: "董事长嘉奖（集体嘉奖，2043，公司成立二十五周年阅兵）", en: "Chairman's Commendation (unit citation, 2043, for the company's twenty-fifth anniversary parade)"}
+    equipment:
+      zh: "三个步兵营，装甲越野车约六十辆、轻型迫击炮十八门、反无人机系统和两百多套夜视器材；营区操场边有一块电子屏，滚动显示各任务组还缺几名小队长。"
+      en: "Three infantry battalions with about sixty armoured off-road vehicles, eighteen light mortars, counter-drone systems and more than two hundred sets of night-vision gear; an electronic board beside the parade ground scrolls through how many squad leaders each task group is short of."
+    notes:
+      zh: "第一步兵旅是陆上作战部常驻[[poi_tffs1r]]的预备力量，2018 年 3 月与公司同时成立，番号沿用了当时董事会预想的编制表，表上还有一个第二旅，至今没有常设过。外派的任务组都从它抽人，最大的[[mil_9my8w1]]四个月换一次班，人走了营房留着，期满再回来，所以营区里的人数在一千二到一千五之间浮动，床位按合同编号而不按姓名分配。它的三个营各有主顾：第一营接作战合同，第二营接油气和矿山保安，第三营出教官，给[[poi_pcx5pd]]的客户部队当对手。副作战总监[[per_98m7ez]]、部门总经理[[per_464jcg]]和副总经理[[per_jaw5vs]]分别管过这三个营。防区是营区所在的训练场地块，高墙后面的拘押设施不归它管，哨兵换岗时也不谈它。"
+      en: "The 1st Infantry Brigade is the Land Operations Department's reserve, quartered at the [[poi_tffs1r]]. It was set up together with the company in March 2018, and its number comes from the establishment the board had in mind at the time, which also showed a 2nd Brigade that has never been a standing unit. Every task group sent abroad draws its people from it; the largest, [[mil_9my8w1]], is relieved every four months, and since the quarters are kept for those who are away and will come back, the camp holds anything between 1,200 and 1,500, with bunks assigned by contract number and not by name. Each of its three battalions has its own trade: the first takes combat contracts, the second guards oil, gas and mines, and the third supplies instructors and plays the enemy for client forces at the [[poi_pcx5pd]]. The Deputy Director of Operations, [[per_98m7ez]], the department's General Manager, [[per_464jcg]], and its Deputy General Manager, [[per_jaw5vs]], have run one of them each. Its ground is the Range Tract around the camp; the detention facility behind the high wall is not in its charge, and the sentries do not discuss it when they change over."
+
+  - id: mil_cbs3hw
+    state: div_3zzzry
+    parent: mil_0j4fwy
+    type: other
+    names: {zh: "航空部第一无人机大队", en: "1st Drone Group, Aviation Department"}
+    aliases: {zh: ["卡托拉第一无人机大队", "卡托拉无人机大队"], en: ["Katora 1st Drone Group", "Katora Drone Group"]}
+    founded: "2036.03"
+    hq: poi_3m82rz
+    garrisons: [poi_3m82rz]
+    strength: 220
+    commander:
+      title: {zh: "大队长", en: "Group Leader"}
+      name: {zh: "奥克萨娜·雷先科", en: "Oksana Lysenko"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Leader"}
+        name: {zh: "沃罗尼里娜·贝福扎", en: "Voronirina Befoza"}
+    motto: {zh: "按小时计费的眼睛", en: "Eyes at an hourly rate"}
+    honours:
+      - {zh: "特许状日服务章（集体授予，2041，特许状二十周年空中表演）", en: "Charter Day Service Pin (conferred on the group, 2041, for the air display on the charter's twentieth anniversary)"}
+    equipment:
+      zh: "约十二架长航时侦察无人机和四架攻击无人机，短跑道旁的六座小机库，一间二十四席的地下控制室和一个数据分析室；另有一套可装进两只集装箱运走的地面站。"
+      en: "About twelve long-endurance reconnaissance drones and four strike drones, six small hangars beside the short runway, an underground control room with twenty-four seats and a data analysis room; also a ground station that packs into two shipping containers."
+    notes:
+      zh: "第一无人机大队驻[[poi_3m82rz]]，前身是 2031 年南线冲突中航空部租来的三架侦察无人机，操作员在一辆改装货车里轮班。2036 年航空部副总经理[[per_zcew47]]把它编成大队，维修体系由[[per_3a7mbe]]建立，飞行和机务从此分开签字。无人机日夜沿海岸巡逻，图像直接传到总部大厦；余下的飞行时间连同操作员和分析员按小时出租，南线冲突中同一个星期里替交战双方各拍过一次同一座桥。大队的规矩是只交图像，不替客户做判断，报告上每一句话都要附时间和坐标。分析室里没有窗，墙上挂着一只钟，走的是计费时间，画面一断它就停。"
+      en: "The 1st Drone Group is based at the [[poi_3m82rz]] and grew out of three reconnaissance drones the Aviation Department leased in 2031 in the Southern Front conflict, flown in shifts from a converted lorry. In 2036 the department's then Deputy General Manager, [[per_zcew47]], made it into a group, and [[per_3a7mbe]] built its maintenance system, since when aircrew and mechanics have signed for the machines separately. Its drones patrol the coast day and night and send their pictures straight to the headquarters tower; what flying time is left over is hired out by the hour together with operators and analysts, and in the Southern Front conflict it once photographed the same bridge for each side in the same week. The group's rule is that it delivers pictures and draws no conclusions for the client, and every sentence of a report must carry a time and a grid reference. The analysis room has no windows; the clock on its wall runs on billed time, and stops whenever the picture does."

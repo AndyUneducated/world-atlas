@@ -112,7 +112,13 @@ python pipeline/tools/pools.py check
 
 ## 9. 区县（可选）
 
-`world/divisions/<地区>-wards.yaml`，生成器 `layout.wards` 给每个区县一个种子点。需要重建该地区。
+`world/divisions/<地区>-wards.yaml`，生成器 `layout.wards` 给每个区县一个种子点，或者一串点：第一个是种子，
+后面是名片文字说在本区的地点，划界时会尽量把它们划进来（M275，`pipeline/atlas/wards.py`）。坐标从城镇中心算起，
+以城市的等效半径为单位（东、北为正）。需要重建该地区。
+
+每个区县的名片要和别处一样满（verify 的「cards of a level are equally full」）：两段文字，合计 280 字以上，点名区内的
+地点时用 `[[编号]]`；行业写在 `traits`，经济、人口、气候和选举由构建算出，各区相加等于所在的市。地点搬家或改划区县以后，
+跑 `python pipeline/placecheck.py` 看有没有压在一起。
 
 ## 10. 武装力量
 

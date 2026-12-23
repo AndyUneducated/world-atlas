@@ -68,6 +68,7 @@ const STRINGS = {
   conflictGroupStory: { zh: "起因与结果", en: "Cause and outcome" },
   warStatusActive: { zh: "交战中", en: "Active" },
   warStatusCeasefire: { zh: "停火", en: "Ceasefire" },
+  warStatusDispute: { zh: "争端", en: "Dispute" },
   warStatusFrozen: { zh: "冻结", en: "Frozen" },
   warStatusEnded: { zh: "已结束", en: "Ended" },
   // M246: the "Part of" row of people, orders, forces, parties and organisations, and an order's neighbours in wear
@@ -160,6 +161,7 @@ const STRINGS = {
   route_loop: { zh: "环线", en: "Loop" },
   route_spur: { zh: "支线", en: "Spur" },
   route_water: { zh: "跨水段", en: "Water crossing" },
+  provinceCapital: { zh: "首府", en: "Seat of the province" },
   capitalOf: { zh: "领地首府", en: "Territorial capital" },
   nationCapital: { zh: "首都", en: "National capital" },
   notApplicable: { zh: "不适用", en: "N/A" },
@@ -181,10 +183,14 @@ const STRINGS = {
   numericCode: { zh: "数字代码", en: "Numeric code" },
   zoneCode: { zh: "网格区", en: "Grid zone" },
   cityCode: { zh: "城市代码", en: "City code" },
-  plateCode: { zh: "车牌前缀", en: "Plate prefix" },
   mapLabel: { zh: "地图", en: "Map" },
   intlVehicleCode: { zh: "国际车辆代码", en: "International vehicle code" },
   plates: { zh: "车牌", en: "Licence plates" },
+  unionInstitutions: { zh: "联盟机构", en: "Union institutions" },
+  unionTreaties: { zh: "条约", en: "Treaties" },
+  unionOptOuts: { zh: "例外条款", en: "Opt-outs" },
+  platePrefix: { zh: "前缀", en: "Prefix" },
+  plateFrom: { zh: "沿用", en: "As in" },
   plateSample: { zh: "示例", en: "Sample" },
   plateSeries: { zh: "特殊系列", en: "Special series" },
   choropleth: { zh: "人口密度", en: "Population density" },
@@ -446,6 +452,8 @@ const STRINGS = {
   judges: { zh: "法官", en: "Judges" },
   cabinet: { zh: "内阁部长", en: "Cabinet" },
   oppositionLeader: { zh: "反对党领袖", en: "Leader of the Opposition" },
+  councilElectionTitle: { zh: "市议会选举", en: "City council election" },
+  noElection: { zh: "本区不举行选举，由所在市的机构管理", en: "No elections are held here: the district is run by its city's authorities" },
   electionTitle: { zh: "领地选举", en: "Territorial election" },
   nationalElectionTitle: { zh: "全国选举", en: "National election" },
   government: { zh: "执政", en: "Government" },
@@ -639,6 +647,8 @@ export const NAME_LANG_LABELS: Record<NameLang, Record<Lang, string>> = {
   "art-x-kasiri": { zh: "卡西里语", en: "Kasiri" },
   "art-x-vanian": { zh: "瓦尼亚语", en: "Vanian" },
   "art-x-arshaveti": { zh: "阿尔沙韦提语", en: "Arshavetian" },
+  "art-x-halvic": { zh: "哈尔维语", en: "Halvic" },
+  "art-x-meersk": { zh: "梅斯克语", en: "Meersk" },
 };
 
 /** Short tags for the names under a card's title. */
@@ -654,6 +664,8 @@ export const NAME_TAGS: Record<NameLang, Record<Lang, string>> = {
   "art-x-kasiri": { zh: "卡", en: "KSR" },
   "art-x-vanian": { zh: "瓦", en: "VAN" },
   "art-x-arshaveti": { zh: "阿", en: "ARS" },
+  "art-x-halvic": { zh: "哈", en: "HAL" },
+  "art-x-meersk": { zh: "梅", en: "MRS" },
 };
 
 /** Cities and districts under special rules (special_status in world/divisions). */
@@ -669,6 +681,7 @@ const SPECIAL_LABELS: Record<string, Record<Lang, string>> = {
   special_city: { zh: "特别自治市", en: "Special autonomous city" },
   commonwealth: { zh: "联合邦", en: "Commonwealth" },
   national_park: { zh: "国家公园管理区", en: "National park" },
+  union_district: { zh: "联盟直辖区", en: "Union district" },
   military_zone: { zh: "军事管理区", en: "Military zone" },
 };
 

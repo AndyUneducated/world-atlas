@@ -17,7 +17,7 @@ ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org|per|mil|cfl)_[0-9a-hjkmn
 B32 = "0123456789abcdefghjkmnpqrstvwxyz"  # the alphabet of an id's six characters
 # Name languages, as NAME_LANGS in src/lib/types.ts: Chinese and English are required, the conlangs optional.
 NAME_LANGS = ("zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri",
-              "art-x-vanian", "art-x-arshaveti")
+              "art-x-vanian", "art-x-arshaveti", "art-x-halvic", "art-x-meersk")
 REQUIRED_LANGS, CONLANGS = NAME_LANGS[:2], NAME_LANGS[2:]
 # The levels: a state (country: China, the United States, a nation of Ranova, the government in exile) has
 # no parent; a territory (dependency) is a country's; a city (locality) is a territory's or a state's; a
@@ -148,7 +148,7 @@ STREET_STYLES = ("planned", "mixed", "organic")
 # a nation's own language for its street names and figures: the first of these its capital is named in, a minority
 # language before the island's common one (Kasiri before Ranovan, Arshavetian before Vanian); each has a pool of
 # names in politics.yaml and place-like stems in world/names/streets.yaml (<language>_words)
-NATIVE_LANGS = ("art-x-kasiri", "art-x-ranova", "art-x-arshaveti", "art-x-vanian")
+NATIVE_LANGS = ("art-x-kasiri", "art-x-ranova", "art-x-arshaveti", "art-x-vanian", "art-x-halvic", "art-x-meersk")
 BUILDING_MIX_KEYS = ("slabs", "towers", "perimeter", "houses", "podium", "industrial", "civic", "park")
 # Landforms the generator detects and names by location (see pipeline/atlas/coast.py).
 DETECT_KINDS = ("island", "bay", "fjord", "cape", "strait", "estuary", "river", "peak", "pass", "glacier")
@@ -525,8 +525,8 @@ class World:
             if not (both(f.get("names")) and f.get("branches") and set(f["branches"]) <= set(FORCE_BRANCHES)):
                 out.append(f"nation: each military force has names (zh, en) and branches from {', '.join(FORCE_BRANCHES)}")
         for w in n.get("wars", []):
-            if not (both(w.get("names")) and both(w.get("role")) and w.get("status") in ("active", "ceasefire", "frozen", "ended")):
-                out.append("nation: each war has names, the nation's role (zh, en) and a status: active, ceasefire, frozen or ended")
+            if not (both(w.get("names")) and both(w.get("role")) and w.get("status") in ("active", "ceasefire", "frozen", "dispute", "ended")):
+                out.append("nation: each war has names, the nation's role (zh, en) and a status: active, ceasefire, frozen, dispute or ended")
         for rel in ("allies", "rivals", "backers"):
             if bad := [x for x in n.get(rel, []) if x not in self.entities]:
                 out.append(f"nation: unknown {rel} {', '.join(bad)}")
@@ -661,6 +661,23 @@ class World:
                 out.append(f"{bid}: leader must be one of its member nations")
             if not all(isinstance(b.get(k), dict) and all(b[k].get(lang) for lang in REQUIRED_LANGS) for k in ("short_names", "motto", "doctrine")):
                 out.append(f"{bid}: short_names, motto and doctrine need zh and en")
+            # M278: a union as close as a state gives a state's card block (nation:) and its capital, and is shown as one
+            if "nation" in b:
+                out += [f"{bid}: {e}" for e in self._nation_errors(b)]
+                if self.divisions.get(b.get("capital"), {}).get("subtype") != "locality":
+                    out.append(f"{bid}: a union's capital is a city on the map")
+                for key, keys in (("institutions", {"names", "seat", "notes"}), ("treaties", {"names", "year", "notes"}), ("opt_outs", {"state", "names", "notes"})):
+                    for x in b.get(key, []):
+                        if set(x) - keys or not both(x.get("names")) or not both(x.get("notes", x.get("names"))):
+                            out.append(f"{bid}: each of its {key} gives names and may give notes (zh, en), and {', '.join(sorted(keys - {'names', 'notes'}))}")
+                        for ref in (x[k] for k in ("seat", "state") if k in x):
+                            if ref not in self.entities:
+                                out.append(f"{bid}: {key}: {ref} does not exist")
+            # an alliance flies a flag of its own, drawn in src/lib/nationFlags.tsx
+            if b.get("flag") not in NATION_FLAGS:
+                out.append(f"{bid}: a bloc's flag is one of the drawings in src/lib/nationFlags.tsx")
+            if not all((b.get("flag_notes") or {}).get(lang) for lang in REQUIRED_LANGS):
+                out.append(f"{bid}: a flag needs flag_notes (zh, en): what its colours and charges stand for")
         return out
 
     PARTY_STRUCTURE_KEYS = ("organs", "departments")
@@ -733,6 +750,8 @@ class World:
                 out.append(f"{iid}: hq is the division (a city) its secretariat sits in")
             if not all(isinstance(i.get(k), dict) and all(i[k].get(lang) for lang in REQUIRED_LANGS) for k in ("short_names", "motto", "doctrine")):
                 out.append(f"{iid}: short_names, motto and doctrine need zh and en")
+            if i.get("flag") not in NATION_FLAGS or not all((i.get("flag_notes") or {}).get(lang) for lang in REQUIRED_LANGS):
+                out.append(f"{iid}: a flag (one of the drawings in src/lib/nationFlags.tsx) and flag_notes (zh, en)")
             if not isinstance(i.get("founded"), int):
                 out.append(f"{iid}: founded is a year")
             for m in i.get("membership", []):

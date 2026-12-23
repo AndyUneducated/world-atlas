@@ -595,7 +595,7 @@ export function SearchBox() {
         ),
       );
     // M268: wars and conflicts with a side in the scope, the fighting ones first, then by when they began
-    const STATUS_ORDER = ["active", "ceasefire", "frozen", "ended"];
+    const STATUS_ORDER = ["active", "ceasefire", "frozen", "dispute", "ended"];
     parts.conflicts = flat(
       Object.values(data.entities)
         .filter((e) => e.kind === "conflict" && (!scope || e.conflict?.sides.some((s) => (s.states ?? []).some((id) => !!data.entities[id] && inScope(data.entities[id])))))

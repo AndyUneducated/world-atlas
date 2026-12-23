@@ -6,11 +6,43 @@ export type Appearance = "auto" | ThemeId;
 export type BBox = [number, number, number, number];
 export type LngLat = [number, number];
 
-export const NAME_LANGS = ["zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri", "art-x-vanian", "art-x-arshaveti"] as const;
+export const NAME_LANGS = ["zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri", "art-x-vanian", "art-x-arshaveti", "art-x-halvic", "art-x-meersk"] as const;
 export type NameLang = (typeof NAME_LANGS)[number];
 type Names = Partial<Record<NameLang, string>> & { zh: string; en: string };
 /** Text in both languages; a person's name carries their id where they have a card (M204). */
 export type Localized = { zh: string; en: string; id?: string };
+
+/** The sign on a licence plate: a drawn mark (lib/plateMarks.tsx), a flag charge in one colour, or the arms cut from a
+ * flag (`flag`: whose; `own`: the division's own; `crop`: x, y, side on the flag). Sizes in em. */
+export interface PlateEmblem {
+  mark?: string;
+  charge?: string;
+  color?: string;
+  flag?: string;
+  own?: boolean;
+  crop?: [number, number, number];
+  at?: "left" | "mid" | "right";
+  size?: number;
+  tile?: string;
+}
+
+/** How a state's licence plates look (world/registry/plates.yaml `style`). */
+export interface PlateStyle {
+  bg: string;
+  fg: string;
+  border?: string;
+  serial_color?: string;
+  font?: "hanzi";
+  upright?: boolean;
+  emblem?: PlateEmblem;
+  emblem2?: PlateEmblem;
+  band?: { color: string; fg?: string; text?: string; emblem?: PlateEmblem };
+  top?: { color: string; fg?: string; text: string };
+  foot?: { color: string; fg?: string; text: string };
+  /** The serial again in Eastern Arabic numerals on the right. */
+  arabic?: boolean;
+  side?: string;
+}
 
 /** A city flag: a layout from lib/cityFlags.tsx, its tinctures in the layout's order and an optional charge. */
 export interface CityFlagSpec {
@@ -136,8 +168,20 @@ export interface Entity {
   };
   /** Licence plates (M189): a division's plate prefix (NV·A, SVE·1, AMB). */
   plate?: string;
-  /** A state's plate rule: its international vehicle code, the rule, a sample plate and special series. */
-  plates?: { intl: string | null; rule: Localized; notes: Localized; level1: string; sample: string | null; series?: { code: string; names: Localized }[] };
+  /** A whole plate of the division's (SVE·1 4821 KT), its own or, where it has no prefix, its city's (M274). */
+  plate_sample?: string;
+  /** A state's plate rule: its international vehicle code, the rule, a sample plate, how its plates look (`styles`:
+   * what differs in one of its divisions) and special series. */
+  plates?: {
+    intl: string | null;
+    rule: Localized;
+    notes: Localized;
+    level1: string;
+    sample: string | null;
+    style?: PlateStyle;
+    styles?: Record<string, Partial<PlateStyle>>;
+    series?: { code?: string; names: Localized; sample: string; in?: string; style?: Partial<PlateStyle> }[];
+  };
   population?: number;
   area_km2?: number;
   notes?: Localized;
@@ -240,8 +284,13 @@ export interface Entity {
   /** Cities and provinces (Vania, Kastria): the council, its speaker and the mayor or governor; in a nation without
    * elections, the body it appoints. */
   council?: Council | AppointedCouncil;
-  /** Districts: how the district voted in the territorial election. */
-  election?: { turnout: number; vote: { id: string; vote: number }[] };
+  /** A union as close as a state (a bloc with a nation block, M278): its bodies and where each sits, its founding
+   * treaties, and what single members stay out of. */
+  institutions?: { names: Localized; seat?: string; notes?: Localized }[];
+  treaties?: { names: Localized; year: number; notes?: Localized }[];
+  opt_outs?: { state: string; names: Localized; notes?: Localized }[];
+  /** Districts: how the district voted in the territorial election, or (`council`) in its city council's. */
+  election?: { turnout: number; vote: { id: string; vote: number }[]; council?: boolean };
   /** Parties (world/politics.yaml). */
   spectrum?: number;
   /** The party family, as comparative politics groups parties. */
@@ -316,7 +365,7 @@ export interface Entity {
   doctrine?: Localized;
 }
 
-export type WarStatus = "active" | "ceasefire" | "frozen" | "ended";
+export type WarStatus = "active" | "ceasefire" | "frozen" | "dispute" | "ended";
 
 interface ConflictSide {
   names: Localized;

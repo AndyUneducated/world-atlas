@@ -184,7 +184,7 @@ function IdentitySection({
     <Section>
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         {/* a country stands outside the islands' blocs, not neutral among them */}
-        {(facts.bloc || !isRegistryCountry(entity)) && (
+        {(facts.bloc || (entity.kind !== "bloc" && !isRegistryCountry(entity))) && (
           <BlocBadge data={data} facts={facts} lang={lang} />
         )}
         {facts.ideology.map((i) => (
@@ -546,11 +546,69 @@ function ArmedForces({
   );
 }
 
-/** M229: a state's top-level forces with a card, by Chinese name. */
-function forceLinks(data: AtlasData, state: string): Record<string, string> {
+/** M229: a state's top-level forces with a card, by Chinese name; a union's (M278) stand under its members' names. */
+function forceLinks(data: AtlasData, owner: Entity): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const e of Object.values(data.entities)) if (e.kind === "force" && e.state === state && !e.force?.parent) out[e.names.zh] = e.id;
+  const states = new Set(owner.kind === "bloc" ? owner.member_nations : [owner.id]);
+  for (const e of Object.values(data.entities)) if (e.kind === "force" && states.has(e.state ?? "") && !e.force?.parent) out[e.names.zh] = e.id;
   return out;
+}
+
+/** M278: what a union as close as a state has besides a state's card: its members, its institutions and where they
+ * sit, the treaties it stands on and who stays out of what. */
+function UnionSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+  const notes = (x: { notes?: Localized }) =>
+    x.notes && <Paragraphs text={x.notes[lang]} className="mt-0.5 text-[12.5px] leading-relaxed text-muted" />;
+  return (
+    <>
+      <Section title={`${t("groupMembers", lang)} · ${entity.member_nations?.length ?? 0}`}>
+        <MemberList data={data} ids={entity.member_nations ?? []} leader={entity.leader_nation} lang={lang} />
+      </Section>
+      {!!entity.institutions?.length && (
+        <Section title={t("unionInstitutions", lang)}>
+          <ul className="space-y-2.5">
+            {entity.institutions.map((x) => (
+              <li key={x.names.en} className="text-[13px] leading-snug">
+                <span className="font-medium text-ink">{x.names[lang]}</span>
+                {x.seat && (
+                  <span className="text-muted">
+                    {" · "}
+                    <EntityLink data={data} id={x.seat} lang={lang} />
+                  </span>
+                )}
+                {notes(x)}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {!!entity.treaties?.length && (
+        <Section title={t("unionTreaties", lang)}>
+          <ul className="space-y-2.5">
+            {entity.treaties.map((x) => (
+              <li key={x.names.en} className="text-[13px] leading-snug">
+                <span className="mr-2 text-muted tabular-nums">{x.year}</span>
+                <span className="font-medium text-ink">{x.names[lang]}</span>
+                {notes(x)}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {!!entity.opt_outs?.length && (
+        <Section title={t("unionOptOuts", lang)}>
+          <ul className="space-y-2.5">
+            {entity.opt_outs.map((x) => (
+              <li key={x.names.en} className="text-[13px] leading-snug">
+                <EntityLink data={data} id={x.state} lang={lang} /> <span className="font-medium text-ink">{x.names[lang]}</span>
+                {notes(x)}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+    </>
+  );
 }
 
 function WarsSection({ facts, lang }: { facts: NationFacts; lang: Lang }) {
@@ -781,7 +839,9 @@ export function LocalSymbolsSection({
       ? { zh: "市", en: "City" }
       : entity.parent === "country:US"
         ? { zh: "州", en: "State" }
-        : { zh: "区", en: "Territorial" };
+        : entity.title // a state's province, autonomous region … (M276)
+          ? { zh: entity.title.zh === "省" ? "省" : "区", en: "Provincial" }
+          : { zh: "区", en: "Territorial" };
   return (
     <Section title={t("emblems", lang)}>
       <Rows
@@ -888,6 +948,7 @@ function divisionGroups(
         entity.legislature ||
         entity.council ||
         entity.election ||
+        entity.subtype === "borough" ||
         entity.children?.length
       ),
     },
@@ -1073,6 +1134,7 @@ export function CardGroups({
                 title={t("elections", lang)}
                 lang={lang}
               />
+              {entity.kind === "bloc" && <UnionSections data={data} entity={entity} lang={lang} />}
               {shared.parties}
               <RelationsSection data={data} facts={f} lang={lang} />
               {shared.backed}
@@ -1107,7 +1169,7 @@ export function CardGroups({
           title: t("groupMilitary", lang),
           body: (
             <>
-              <ArmedForces facts={f} lang={lang} accent={accent} links={forceLinks(data, entity.id)} />
+              <ArmedForces facts={f} lang={lang} accent={accent} links={forceLinks(data, entity)} />
               <WarsSection facts={f} lang={lang} />
             </>
           ),
@@ -1295,6 +1357,12 @@ function blocGroups(
           />
         </Section>
       ),
+    },
+    {
+      key: "symbols",
+      title: t("symbols", lang),
+      body: shared.flag,
+      show: !!entity.flag,
     },
   ];
 }

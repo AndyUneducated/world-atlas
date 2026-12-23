@@ -74,6 +74,8 @@ NAMES = [
     Col("name_kasiri", "卡西里语名", "names.art-x-kasiri"),
     Col("name_vanian", "瓦尼亚语名", "names.art-x-vanian"),
     Col("name_arshaveti", "阿尔沙韦提语名", "names.art-x-arshaveti"),
+    Col("name_halvic", "哈尔维语名", "names.art-x-halvic"),
+    Col("name_meersk", "梅斯克语名", "names.art-x-meersk"),
 ]
 NOTES = [Col("notes_zh", "中文简介", "notes.zh"), Col("notes_en", "英文简介", "notes.en")]
 # why and how a line was built; required on expressways, territorial highways and railways (BACKGROUND_NETWORKS)

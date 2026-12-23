@@ -64,6 +64,33 @@ def _district(world: World, did: str, model: dict) -> dict:
     return out
 
 
+def rake(table: np.ndarray, rows: np.ndarray, cols: np.ndarray, rounds: int = 60) -> np.ndarray:
+    """The table scaled by rows and columns in turn until its rows add up to `rows` and its columns to `cols`
+    (which have the same total): each cell keeps its lean, and the whole adds up."""
+    t = np.maximum(np.asarray(table, float), 1e-12)
+    for _ in range(rounds):
+        t *= (cols / np.maximum(t.sum(axis=0), 1e-300))[None, :]
+        t *= (rows / np.maximum(t.sum(axis=1), 1e-300))[:, None]
+    return t
+
+
+def _wards(world: World, city: dict, dids: list[str], model: dict) -> dict[str, dict]:
+    """M273: the figures of a state's city shared out among its wards. Each ward is computed from its own traits as
+    a district is, then all are scaled together so that they add up to the city, whose own figures do not move."""
+    raw = {did: _district(world, did, model) for did in dids}
+    k = city["gdp"] / sum(p["gdp"] for p in raw.values())
+    for p in raw.values():
+        p["gdp"] *= k
+    for key, by in (("sectors", "gdp"), ("age", "population"), ("languages", "population")):
+        size = np.array([p[by] for p in raw.values()], float)
+        want = np.array(city[key], float)
+        cells = np.array([np.array(p[key], float) / sum(p[key]) for p in raw.values()]) * size[:, None]
+        cells = rake(cells, size, want / want.sum() * size.sum())
+        for p, row in zip(raw.values(), cells):
+            p[key] = [float(v) for v in row]
+    return raw
+
+
 def _sum(parts: list[dict]) -> dict:
     pop = sum(p["population"] for p in parts)
     gdp = sum(p["gdp"] for p in parts)
@@ -114,7 +141,7 @@ def _indicators(world: World, entities: dict, model: dict) -> None:
         return
     for did, e in entities.items():
         ec, dm = e.get("economy"), e.get("demographics")
-        if not ec or not dm or did not in world.divisions and did not in world.countries:
+        if not ec or not dm or not (did in world.divisions or did in world.countries or did in world.blocs):
             continue
         g = ec["gdp_per_capita_usd"]
         nations = [world.states[a]["nation"] for a in (did, *world.ancestors(did)) if a in world.states]
@@ -138,7 +165,7 @@ def annotate(world: World, entities: dict) -> None:
         e.pop("traits", None)
     if not model:
         return
-    # a state's city's wards (M238) stay out: the city's economy is its own, as it was before it had wards
+    # a state's city's wards (M238) are not added up: the city's economy is its own, and is shared out among them below
     has = {did for did, d in world.divisions.items() if d.get("traits") and not world.is_ward(did)}
     # a district without traits of its own takes its city's
     has |= {did for did, d in world.divisions.items() if d["subtype"] == "borough" and d.get("parent") in has and not world.is_ward(did)}
@@ -147,6 +174,10 @@ def annotate(world: World, entities: dict) -> None:
     for did, p in parts.items():
         if did in entities:
             entities[did]["economy"], entities[did]["demographics"] = _card(p, p["lead"], model)
+    for did, p in parts.items():
+        if wards := [c["id"] for c in world.children(did) if world.is_ward(c["id"]) and c["id"] in entities]:
+            for wid, w in _wards(world, p, wards, model).items():
+                entities[wid]["economy"], entities[wid]["demographics"] = _card(w, w["lead"], model)
     for did in world.divisions:
         if did in leaves:
             continue
@@ -162,4 +193,8 @@ def annotate(world: World, entities: dict) -> None:
         if cid in entities:
             p = _district(world, cid, model)
             entities[cid]["economy"], entities[cid]["demographics"] = _card(p, p["lead"], model)
+    for bid, b in world.blocs.items():  # M278: a union as close as a state: its members' figures added up
+        members = {did for did, d in world.divisions.items() if (d.get("nation") or {}).get("bloc") == bid}
+        if "nation" in b and (below := [p for leaf, p in parts.items() if members & {leaf, *world.ancestors(leaf)}]):
+            entities[bid]["economy"], entities[bid]["demographics"] = _card(_sum(below), _leading(below, model), model)
     _indicators(world, entities, model)

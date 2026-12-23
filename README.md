@@ -110,7 +110,13 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   above their cities. On both islands the city is the last level the layout draws; its
   districts and counties (wards, M238–M239, in `world/divisions/*-wards.yaml`, each state
   with its own word for a county) are split from the city's land afterwards, so the city's
-  streets, places, elections and economy stay the city's.
+  streets, places, elections and economy stay the city's. A ward grows from its seed to hold
+  the places its card names, until it has its area (M275, `pipeline/atlas/wards.py`); its
+  economy, people, climate and vote are computed like any district's and add up to the city's
+  (M273).
+- **Cards of a level are equally full.** Every division carries what the fullest cards of its
+  level do, wherever it lies: `pipeline/verify.py` lists any that lack a field or a card's
+  worth of text.
 - **No footholds.** A city or district holds no piece of land beside a sibling's other than
   its main one (M237): the partition's last pass hands such a piece to the neighbour it
   touches, and `pipeline/verify.py` checks it.
@@ -121,7 +127,9 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   a level (`VAN-01`, `VAN-01-03`), every city has a city code (`VAN SVT`). China and the
   United States keep their real ISO codes. Licence plate prefixes follow each state's own rule
   (`world/registry/plates.yaml`): usually two letters for a territory, province or city and one
-  character for the town below, but some states use three, one or none.
+  character for the town below, but some states use three, one or none. Every card that shows a
+  plate draws it whole (M274): the registry also gives each state's colours, signs and serial
+  pattern, and what differs in one of its divisions.
 - **Politics.** A legislature has one or more chambers, each with how it is chosen (elected,
   delegated by member units, appointed, hereditary, by lot, by sector) and its powers; delegated
   chambers take their seats from the units' governing parties. Vania's and Kastria's provinces have

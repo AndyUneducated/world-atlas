@@ -52,7 +52,10 @@ def classify(elev, land, g, real_km_per_cell, km_per_design, seed, settlements, 
     wet = np.log1p(acc) - 0.6 * slope
     wetland = land & (elev < p["wetland_max_elev_m"]) & (slope < 1.5) & (wet + 2.5 * n1 > p["wetland_wetness"])
     farmland = land & (elev < p["farm_max_elev_m"]) & (slope < p["farm_max_slope_deg"]) & (reach < p["farm_reach_km"] * (1 + n1))
-    treeline = p["treeline_m"] - p["treeline_aspect_m"] * north + 160 * n1
+    line = p["treeline_m"]
+    if bands := p.get("treeline_bands"):  # [[y design km, treeline m], …]: lower towards the pole, as the snow line is
+        line = np.interp(g.ys, *zip(*bands, strict=True))[:, None]
+    treeline = line - p["treeline_aspect_m"] * north + 160 * n1
     rock = land & ((elev > treeline + p["rock_above_treeline_m"]) | (slope > p["rock_slope_deg"]))
     tundra = land & (elev > treeline)
 

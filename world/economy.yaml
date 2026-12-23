@@ -91,6 +91,8 @@ industries:
   agriculture:   { zh: 种植业, en: Farming, sectors: { primary: 30, secondary: 6 }, productivity: 0.80, age: [0, -2, 3] }
   dairy:         { zh: 乳业与畜牧, en: Dairy and livestock, sectors: { primary: 26, secondary: 10 }, productivity: 0.85, age: [0, -2, 3] }
   herding:       { zh: 驯鹿放牧, en: Reindeer herding, sectors: { primary: 40 }, productivity: 0.65, age: [2, -3, 2] }
+  # the same figures as herding, for the sheep, goats and cattle of other islands (M275)
+  pastoral:      { zh: 畜牧, en: Livestock herding, sectors: { primary: 40 }, productivity: 0.65, age: [2, -3, 2] }
   greenhouse:    { zh: 地热温室农业, en: Geothermal greenhouses, sectors: { primary: 24, secondary: 8 }, productivity: 0.95, age: [0, 0, 1] }
   wine:          { zh: 酒庄与葡萄种植, en: Wine, sectors: { primary: 16, secondary: 10, tertiary: 10 }, productivity: 0.95, age: [0, -1, 2] }
   fishing:       { zh: 渔业, en: Fishing, sectors: { primary: 28, secondary: 8 }, productivity: 0.85, age: [0, -2, 3] }
@@ -136,6 +138,8 @@ industries:
   luxury:        { zh: 富豪私人服务, en: Services for the very rich, sectors: { tertiary: 44 }, productivity: 1.20, age: [0, 2, 1] }
   cannabis:      { zh: 大麻种植, en: Cannabis, sectors: { primary: 24, secondary: 8 }, productivity: 0.90, age: [0, 1, 0] }
   solar:         { zh: 光伏与陆上风电, en: Solar and onshore wind, sectors: { secondary: 36, tertiary: 6 }, productivity: 1.20, age: [0, 1, 0] }
+  # Ilmara
+  fusion:        { zh: 聚变能源, en: Fusion energy, sectors: { secondary: 42, tertiary: 8 }, productivity: 1.55, age: [-1, 4, -1] }
   # Ranova
   zebu:          { zh: 瘤牛放牧, en: Zebu herding, sectors: { primary: 38 }, productivity: 0.65, age: [3, -3, 0] }
   gems:          { zh: 宝石开采, en: Gem mining, sectors: { primary: 14, secondary: 24 }, productivity: 1.05, age: [0, 3, -2] }
@@ -154,7 +158,7 @@ industries:
 # and 5% other first languages overall, here given as Chinese). A language a heritage leaves out has no speakers there.
 languages: [zh, art-x-viking, art-x-buckham, en, art-x-tavrunaq, art-x-ivuran, es, art-x-ranova, art-x-kasiri]
 # languages added later, drawn after everything else so no earlier district's figures move (M150)
-languages_more: [art-x-vanian, art-x-arshaveti]
+languages_more: [art-x-vanian, art-x-arshaveti, art-x-halvic, art-x-meersk]
 heritage:
   chinese: { zh: 74, art-x-viking: 12, art-x-buckham: 6, en: 6 }
   viking:  { zh: 36, art-x-viking: 52, art-x-buckham: 5, en: 6 }

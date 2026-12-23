@@ -1,0 +1,296 @@
+# Armed forces (M277): Federal Republic of Vania (div_mxk885), part 3 of the subunits of its forces: the units that fill
+# the gaps in the numbering, laid over world/military/federal-republic-of-vania.yaml (read that file first: notes, zones,
+# rank ladders, uniforms). This part: the 3rd Infantry Division's 3rd and 5th Mechanised and 9th Infantry Brigades; the
+# 3rd Mountain Infantry Division's 5th Mountain Infantry Brigade; the Army's two reserve cadre divisions (2nd Infantry,
+# with the numbers of the 6th, 8th and 10th Infantry Brigades, and 1st Mountain Infantry, with those of the 1st to 3rd
+# Mountain Infantry Brigades) and its 4th Army Aviation Regiment; the Coastal Fleet's four squadrons (frigates, patrol
+# boats, submarines, missile boats); and the 2nd Special Operations Battalion. All but the cadre divisions were already
+# named in the state's person and place cards, whose former commanders the notes follow. The 15th Mountain Infantry
+# Battalion belongs to the 5th Mountain Infantry Brigade but hangs on the division (forces go down to level 3), so its
+# 750 are counted in the brigade. English names carry "of the Federal Army" where another state's unit has the same bare
+# name. Commanders' and key-post holders' cards: world/people/cards/m277-A.yaml.
+forces:
+  - id: mil_nrk99r
+    state: div_mxk885
+    parent: mil_zs3p7v
+    type: brigade
+    names: {zh: "联邦国防军陆军第 3 机械化旅", en: "3rd Mechanised Brigade"}
+    aliases: {zh: ["联邦国防军陆军第 3 步兵师第 3 机械化旅", "第 3 机械化旅"], en: ["3rd Mechanised Brigade, 3rd Infantry Division, Federal Army", "3rd Mechanised Brigade of the Federal Army"]}
+    founded: "1974"
+    hq: poi_sz5svg
+    garrisons: [poi_sz5svg]
+    strength: 3900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "克列希米尔·斯特法诺维奇", en: "Kreshimir Stefanovich"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "乌利扬娜·多布里奇", en: "Ulyana Dobrich"}
+    motto: {zh: "半年在营，半年在线", en: "Half the year in camp, half on the line"}
+    equipment:
+      zh: "第 8、第 10、第 11 三个机械化步兵营，一个自行榴弹炮营、一个侦察连、一个工兵连和一个无人机连，步兵战车约九十辆，工兵连另有四台排雷车。"
+      en: "The 8th, 10th and 11th Mechanised Infantry Battalions, a self-propelled howitzer battalion, a reconnaissance company, an engineer company and a drone company, with about ninety infantry fighting vehicles; the engineers also have four mine-clearing vehicles."
+    notes:
+      zh: "第 3 机械化旅 1974 年随第 3 步兵师组建，驻利斯特万城外尼佐维耶县的第三机械化旅营地，旅里的人自称「城外的那个旅」，好同住在利斯特万兵营里的第 5 机械化旅分开。两旅每半年对换一个营，开到一百多公里外的维德里纳前沿营地上线。2035 年布拉什科冲突中，第 8 机械化步兵营在营长[[per_5f0fes]]带领下守拉兹杰尔纳县的一段，五个月没有换防；第二年旅里抽出两个连，同第 9 步兵旅的余部合编成第 12 机械化步兵营，从此留在了莫斯托沃县。旅里的工兵连每年春耕前到停火线后方的村边清地雷。师参谋长[[per_pe0p10]]和维德里纳地段指挥官[[per_3szrcr]]都当过第 8 机械化步兵营营长。"
+      en: "The 3rd Mechanised Brigade was raised with the 3rd Infantry Division in 1974 and lives at the Third Mechanised Brigade Camp in Nizovye County outside Listvan; its soldiers call it 'the brigade out of town', to tell it from the 5th Mechanised Brigade in Listvan Barracks. Every six months the two exchange a battalion at the Vidrina Forward Camp, more than a hundred kilometres away on the line. In the Brashko Conflict of 2035 its 8th Mechanised Infantry Battalion, under [[per_5f0fes]], held a stretch of Razdelna County for five months without relief, and the next year two of the brigade's companies were joined with what was left of the 9th Infantry Brigade to form the 12th Mechanised Infantry Battalion, which has stayed in Mostovo County ever since. Every spring before ploughing its engineer company clears mines from the village fields behind the line. The division's Chief of Staff, [[per_pe0p10]], and the commander of the Vidrina Sector, [[per_3szrcr]], both commanded the 8th Battalion."
+
+  - id: mil_t9hdtr
+    state: div_mxk885
+    parent: mil_zs3p7v
+    type: brigade
+    names: {zh: "联邦国防军陆军第 5 机械化旅", en: "5th Mechanised Brigade of the Federal Army"}
+    aliases: {zh: ["联邦国防军陆军第 3 步兵师第 5 机械化旅", "利斯特万机械化旅"], en: ["5th Mechanised Brigade, 3rd Infantry Division, Federal Army", "5th Mechanised Brigade, Federal Army", "Listvan Mechanised Brigade"]}
+    founded: "1974"
+    hq: poi_5f567b
+    garrisons: [poi_5f567b, poi_xxevj2, poi_h0e81w]
+    strength: 3800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "拉达·德罗兹迪奇", en: "Lada Drozdich"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "沃伊塔·祖比奇", en: "Voyta Zubich"}
+    motto: {zh: "第二道防线也是防线", en: "The second line is a line too"}
+    equipment:
+      zh: "第 13、第 14 两个机械化步兵营、一个坦克营、一个榴弹炮营和一个反坦克导弹连，步兵战车和轮式装甲车约一百辆；利斯特万陆航直升机场的直升机营有运输直升机约十架、医疗直升机四架，另有一个无人机连。"
+      en: "The 13th and 14th Mechanised Infantry Battalions, a tank battalion, a howitzer battalion and an anti-tank missile company, with about a hundred infantry fighting and wheeled armoured vehicles; the helicopter battalion at the Listvan Army Aviation Heliport has about ten transport helicopters and four air ambulances, and there is a drone company."
+    notes:
+      zh: "第 5 机械化旅 1974 年组建，驻利斯特万城东的利斯特万兵营，与第 3 机械化旅轮流把营开上维德里纳地段。2035 年布拉什科宣布独立的那一夜，旅长[[per_fe2y6y]]带全旅连夜开出一百多公里，在维德里纳前沿营地以南挖下的战壕至今是停火线后的第二道防线；他如今是陆军总监，当时带第 14 机械化步兵营挖壕的[[per_fjnfy8]]后来也当了旅长，现在是副师长。旅里总有一个营在线上，兵营因此一年到头空着一半营房，留守的连队替上线的人收信、浇窗台上的花。每年师运动会上它同第 3 机械化旅的拔河是利斯特万的一景，2049 年绳子拔断，裁判判两旅平手，奖杯轮流放，半年一换，跟换防一样。"
+      en: "The 5th Mechanised Brigade was raised in 1974 and lives in Listvan Barracks, east of the city, taking turns with the 3rd Mechanised Brigade to send battalions to the Vidrina Sector. On the night Brashko declared independence in 2035 its commander, [[per_fe2y6y]], took the whole brigade more than a hundred kilometres to the line, and the trenches it dug south of the Vidrina Forward Camp are still the second line of defence; he is now Inspector of the Army, and [[per_fjnfy8]], who dug with the 14th Mechanised Infantry Battalion that night, later commanded the brigade and is now deputy division commander. One battalion is always on the line, so half the barrack blocks stand empty all year, and the companies left behind take in the post and water the window boxes of those away. Its yearly tug-of-war with the 3rd Mechanised Brigade at the division sports day is one of the sights of Listvan; in 2049 the rope snapped, the umpire called a draw, and the cup now changes hands every six months, like the battalions."
+
+  - id: mil_k0b5at
+    state: div_mxk885
+    parent: mil_zs3p7v
+    type: brigade
+    names: {zh: "联邦国防军陆军第 9 步兵旅", en: "9th Infantry Brigade of the Federal Army"}
+    aliases: {zh: ["联邦国防军陆军第 3 步兵师第 9 步兵旅", "鲁萨尔斯克步兵旅"], en: ["9th Infantry Brigade, 3rd Infantry Division, Federal Army", "9th Infantry Brigade, Federal Army", "Rusalsk Infantry Brigade"]}
+    founded: "1975"
+    hq: div_27g0z6
+    strength: 1900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "罗曼·奥斯特罗维奇", en: "Roman Ostrovich"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "玛格达列娜·斯涅日奇", en: "Magdalena Snezhich"}
+    motto: {zh: "留下来的人", en: "Those who stayed"}
+    honours:
+      - {zh: "联邦国防军荣誉十字银质（集体授予，2036，布拉什科冲突中守住乌兹达尔北部）", en: "Federal Defence Force Cross of Honour in Silver (conferred on the brigade, 2036, for holding northern Uzdal in the Brashko Conflict)"}
+    equipment:
+      zh: "第 22、第 23 两个步兵营，一个新兵连、一个迫击炮连和两个反坦克导弹排，轮式装甲车约三十辆，其余是卡车；梅贾海岸地段的监视雷达由旅里的人操作。"
+      en: "The 22nd and 23rd Infantry Battalions, a recruit company, a mortar company and two anti-tank missile platoons, with about thirty wheeled armoured vehicles and otherwise lorries; the brigade also mans the surveillance radar of the Mezha Coastal Sector."
+    notes:
+      zh: "第 9 步兵旅 1975 年组建，原驻乌兹达尔。2035 年布拉什科宣布独立的那一夜，旅属第 21 摩托化步兵营的大部分官兵随营长[[per_0z1ewj]]投向分离政权，这是陆军唯一一次成建制叛逃；第 23 步兵营营长[[per_4516qt]]带着余下的人在乌兹达尔北部顶了半年，全旅因此集体获联邦国防军荣誉十字银质。停火前后他接任旅长，用三年把旅重建起来，只恢复到两个营，旅部移到鲁萨尔斯克，他自己后来当了师长。第 21 营里带着三十四个人走回来的连长[[per_ncs8xd]]，如今是陆军新兵训练团团长。第 21 营的番号永久空缺，旅部走廊上给它留着一只空旗架，新兵报到的第一天，班长都要讲一遍它为什么空着。两个营轮流驻守梅贾县南的停火线，兵里有不少是从乌兹达尔和梅贾搬出来的人家的孩子。"
+      en: "The 9th Infantry Brigade was raised in 1975 and was based at Uzdal. On the night Brashko declared independence in 2035 most of its 21st Motorised Infantry Battalion went over to the breakaway regime with its commander, [[per_0z1ewj]], the only time a whole unit of the Army has deserted; the commander of the 23rd Infantry Battalion, [[per_4516qt]], held northern Uzdal for half a year with the rest, for which the whole brigade received the Cross of Honour in Silver. He took over the brigade as the fighting ended and spent three years rebuilding it, to only two battalions and with its headquarters moved to Rusalsk; he now commands the division. [[per_ncs8xd]], the company commander who walked back from the 21st with thirty-four soldiers, commands the Army's Recruit Training Regiment today. The number of the 21st is vacant for good, an empty colour stand is kept for it in the headquarters corridor, and on a recruit's first day the section leader explains why it is empty. The two battalions take turns on the ceasefire line in the south of Mezha County; many of their soldiers are the children of families who left Uzdal and Mezha."
+
+  - id: mil_51dw3d
+    state: div_mxk885
+    parent: mil_3nga8e
+    type: brigade
+    names: {zh: "联邦国防军陆军第 5 山地步兵旅", en: "5th Mountain Infantry Brigade of the Federal Army"}
+    aliases: {zh: ["联邦国防军陆军第 3 山地步兵师第 5 山地步兵旅", "哈伊达尔山地步兵旅"], en: ["5th Mountain Infantry Brigade, 3rd Mountain Infantry Division, Federal Army", "5th Mountain Infantry Brigade, Federal Army", "Haydar Mountain Infantry Brigade"]}
+    founded: "1981"
+    hq: div_9caqhm
+    strength: 3200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "玛丽娜·特韦尔迪奇", en: "Marina Tverdich"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "埃丁·祖尔菲奇", en: "Edin Zulfich"}
+    motto: {zh: "在家的一半也要守门", en: "The half at home keeps the door"}
+    equipment:
+      zh: "第 13、第 15、第 17 三个山地步兵营，一个轻型榴弹炮连、一个侦察连和一个驮运骡队，全地形履带车约六十辆、骡马六十多匹。"
+      en: "The 13th, 15th and 17th Mountain Infantry Battalions, a light howitzer battery, a reconnaissance company and a mule train, with about sixty all-terrain tracked carriers and more than sixty mules and horses."
+    notes:
+      zh: "第 5 山地步兵旅 1981 年随第 3 山地步兵师组建，驻哈伊达尔。第 7 山地步兵旅 2039 年整旅借给托尔卡联合作战指挥部以后，师部手里只剩这一个旅，师里说的「一半在家」指的就是它。旅属[[mil_bmtvaq]]常年守博加兹、卡劳尔两个边境县和卡迪里纳山口检查站，因为上线的时间长，平时由师部直接指挥，编制和兵力仍算在本旅；第 13、第 17 两个山地步兵营轮流去托尔卡补第 7 旅的缺，一去四个月。旅里穆斯林官兵约占三成，斋月里伙房做两套饭，天黑后的那一顿不论信什么都可以来吃。师长[[per_chfchq]]和副师长[[per_0t7z79]]先后当过旅长。新兵到骡队学的第一课不是赶骡子，而是一个人给它上驮架。"
+      en: "The 5th Mountain Infantry Brigade was raised with the 3rd Mountain Infantry Division in 1981 and is based at Haydar. Since the whole 7th Mountain Infantry Brigade was lent to the Torka Joint Operations Command in 2039 it has been the only brigade left to divisional headquarters, and it is what the division means by its 'half at home'. Its [[mil_bmtvaq]] holds the border counties of Bogaz and Karaul and the Kadirina Pass checkpoint year round; because it is on the line so long, division commands it directly from day to day, though it stays on the brigade's books and in its numbers. The 13th and 17th Mountain Infantry Battalions take turns filling gaps in the 7th Brigade in Torka, four months at a time. About three in ten of its soldiers are Muslims; in Ramadan the cookhouse prepares two sets of meals, and the one after dark is open to anyone of any faith. The division commander, [[per_chfchq]], and his deputy, [[per_0t7z79]], both commanded the brigade. The first lesson for recruits in the mule train is not leading a mule but loading one alone."
+
+  - id: mil_rbxzyc
+    state: div_mxk885
+    parent: mil_z9zhwt
+    type: division
+    names: {zh: "联邦国防军陆军第 2 步兵师", en: "2nd Infantry Division of the Federal Army"}
+    aliases: {zh: ["联邦国防军第 2 步兵师", "维塞尔纳骨干师"], en: ["2nd Infantry Division (Vania)", "Veselna Cadre Division"]}
+    founded: "1973"
+    hq: div_m8s5z2
+    strength: 700
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "兹沃尼米尔·戈卢比奇", en: "Zvonimir Golubich"}
+    offices:
+      - title: {zh: "师参谋长", en: "Chief of Staff of the Division"}
+        name: {zh: "兹林卡·托马什", en: "Zrinka Tomash"}
+    motto: {zh: "召之即来", en: "Called, and there"}
+    equipment:
+      zh: "平时只有师部、三个旅部架子、装备保管营和演练营；第 6、第 8、第 10 步兵旅的步兵战车、火炮和卡车封存在维塞尔纳中央军械库，每季度发动一次。"
+      en: "In peacetime only division headquarters, three skeleton brigade staffs, an equipment storage battalion and an exercise battalion; the infantry fighting vehicles, guns and lorries of the 6th, 8th and 10th Infantry Brigades are laid up in the Veselna Central Arsenal, where every engine is run once a quarter."
+    notes:
+      zh: "第 2 步兵师是陆军两个预备役骨干师之一，师部在维塞尔纳。它 1973 年组建，驻守首都西南的平原，1996 年裁军时三个旅的现役人员遣散，全师转为骨干师，第 6、第 8、第 10 步兵旅的番号、军旗和装备都留在它名下。平时师里只有约七百名现役军官和士官，战时由服满兵役的预备役人员充实，名册上约有一万一千人，多半住在斯韦滕省和上奥斯塔瓦省。每年秋收以后召集一个旅演练三周，三个旅三年轮一遍，师里的老话是「我们一年只打一次仗，打三个星期」。2035 年布拉什科冲突时第 8 步兵旅接到过预备召集令，四天到了九成人，最后没有出动，那张签到表还挂在师部。"
+      en: "The 2nd Infantry Division, with headquarters at Veselna, is one of the Army's two reserve cadre divisions. It was raised in 1973 to hold the plain south-west of the capital; in the cuts of 1996 the regulars of its three brigades were sent home and it became a cadre division, keeping the numbers, colours and equipment of the 6th, 8th and 10th Infantry Brigades. In peacetime it has only about 700 regular officers and NCOs; in war it would be filled with reservists who have done their service, some 11,000 of them on its rolls, mostly living in Sveten and Upper Ostava Provinces. Every autumn after the harvest one brigade is called up for three weeks, the three taking turns over three years, and the division's old saying is 'we fight one war a year, and it lasts three weeks'. In the Brashko Conflict of 2035 the 8th Infantry Brigade was warned for call-up; nine in ten were there within four days, it was never sent, and the sign-in sheet still hangs at headquarters."
+
+  - id: mil_2rct76
+    state: div_mxk885
+    parent: mil_z9zhwt
+    type: division
+    names: {zh: "联邦国防军陆军第 1 山地步兵师", en: "1st Mountain Infantry Division"}
+    aliases: {zh: ["联邦国防军陆军第 1 山地师", "鲁达诺夫骨干师"], en: ["1st Mountain Infantry Division of the Federal Army", "Rudanov Cadre Division"]}
+    founded: "1973"
+    hq: div_qfdyx9
+    strength: 600
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "努克里·沙瓦泽", en: "Nukri Shavadze"}
+    offices:
+      - title: {zh: "师军士长", en: "Division Chief Warrant Officer"}
+        name: {zh: "普拉通·布列兹尼亚克", en: "Platon Breznyak"}
+    motto: {zh: "山还在，师就在", en: "While the mountains stand, so does the division"}
+    equipment:
+      zh: "师部、三个旅部架子、预备役冬训队和三座高山装备库；库里存着滑雪板、雪地履带车、轻型迫击炮和够一万人用的驮架，骡子战时向高原农户征用。"
+      en: "Division headquarters, three skeleton brigade staffs, a reserve winter training team and three mountain equipment stores holding skis, snow carriers, light mortars and enough pack-saddles for ten thousand men; the mules would be requisitioned from highland farmers in war."
+    notes:
+      zh: "第 1 山地步兵师是陆军最早的山地师，1973 年在戈尔纳瓦高原组建，第 2、第 3 山地步兵师的骨干都从它分出去。1996 年裁军时它转为预备役骨干师，师部迁到鲁达诺夫，第 1、第 2、第 3 山地步兵旅只保留番号和军旗，所以现役山地步兵旅的番号从第 4 起。平时师里约六百人，管高原各省预备役人员的登记、冬训和三座高山装备库；战时三个旅由当地的矿工、伐木工和牧人编成，他们在本村就近报到。每年二月师里召集一批预备役人员上戈尔纳瓦高原冬季训练场住十天，睡自己挖的雪洞。省政府拒缴联邦税的那几年，有议员担心高原的预备役人员不会应召，师里照常发通知，到场的人数同往年一样。"
+      en: "The 1st Mountain Infantry Division is the Army's oldest mountain division, raised on the Gornava Highlands in 1973; the 2nd and 3rd Mountain Infantry Divisions were both built round men taken from it. In the cuts of 1996 it became a reserve cadre division, its headquarters moved to Rudanov, and the 1st, 2nd and 3rd Mountain Infantry Brigades kept only their numbers and colours, which is why the active mountain brigades begin at the 4th. In peacetime some 600 people keep the rolls of the highland reservists, run their winter training and look after three mountain equipment stores; in war the three brigades would be formed from the local miners, foresters and herders, who report in their own villages. Every February the division calls a batch of them up to the Gornava Plateau Winter Training Area for ten days, where they sleep in snow holes they dig themselves. In the years when the province stopped paying federal taxes some deputies feared that the highland reservists would not answer a call-up; the division sent out its notices as usual, and as many came as in any other year."
+
+  - id: mil_6d1fv3
+    state: div_mxk885
+    parent: mil_rqgrde
+    type: flotilla
+    names: {zh: "联邦海军近海舰队第 1 护卫舰支队", en: "1st Frigate Squadron of the Coastal Fleet"}
+    aliases: {zh: ["联邦国防军海军近海舰队第 1 护卫舰支队", "近海舰队第 1 护卫舰支队"], en: ["1st Frigate Squadron, Coastal Fleet, Federal Navy", "1st Frigate Squadron, Coastal Fleet"]}
+    founded: "1971"
+    hq: poi_x8pk9g
+    garrisons: [poi_x8pk9g]
+    strength: 1900
+    commander:
+      title: {zh: "支队长", en: "Squadron Commander"}
+      name: {zh: "姆拉登·加列比奇", en: "Mladen Galebich"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Squadron Commander"}
+        name: {zh: "玛尔蒂娜·亚里奇", en: "Martina Yarich"}
+    motto: {zh: "旗舰先出港", en: "The flagship sails first"}
+    equipment:
+      zh: "护卫舰「斯特拉日」号、「新韦斯纳」号、「布里亚涅」号等五艘，由布里亚涅船厂按外国许可证建造，配反舰和防空导弹、拖曳声呐；三艘带舰载反潜直升机。"
+      en: "Five frigates, among them the Strazh, the Novovesna and the Briane, built at the Briane yard under foreign licence, with anti-ship and air-defence missiles and towed sonar; three carry an anti-submarine helicopter."
+    notes:
+      zh: "第 1 护卫舰支队是近海舰队的主力，1971 年用从王国海军和各省港口接收来的旧舰编成，今天的五艘护卫舰已经是第三代。旗舰一直是「斯特拉日」号，军官餐厅里挂着历任舰长的照片，其中有舰队司令[[per_mz780c]]和副司令[[per_c9b4sv]]，也有今天的统一阵线主席[[per_12dr5g]]；每逢选举年就有记者来问要不要把那张取下来，支队的答复是照片按年份挂，不按党派挂。支队常年保持一艘在东北远海巡航，另派一艘南下参加南塔拉什封锁线的轮值。1971 年舰队给支队统一编号，护卫舰是第 1、巡逻艇是第 2，后来组建的潜艇支队和导弹艇支队没有再编号；西南的三艘护卫舰归西南分舰队直接指挥，不另设支队。"
+      en: "The 1st Frigate Squadron is the Coastal Fleet's main force. It was formed in 1971 from old ships taken over from the royal navy and the provinces' harbours, and its present five frigates are the third generation. The flagship has always been called Strazh; in her wardroom hang the photographs of all her captains, among them the fleet commander, [[per_mz780c]], and his deputy, [[per_c9b4sv]], and also today's Unity Front leader, [[per_12dr5g]]. Every election year some reporter asks whether that one will be taken down, and the squadron answers that the photographs hang by year, not by party. The squadron keeps one ship on patrol in the far north-eastern sea all year and sends another south for its turn on the South Talash blockade line. In 1971 the fleet numbered its squadrons in one series, the frigates 1st and the patrol boats 2nd, and the submarine and missile boat squadrons formed later were given no numbers; the three frigates in the south-west come directly under the South-Western Flotilla and form no squadron."
+
+  - id: mil_nsfkaq
+    state: div_mxk885
+    parent: mil_rqgrde
+    type: flotilla
+    names: {zh: "联邦海军近海舰队第 2 巡逻艇支队", en: "2nd Patrol Boat Squadron of the Coastal Fleet"}
+    aliases: {zh: ["联邦国防军海军近海舰队第 2 巡逻艇支队", "近海舰队第 2 巡逻艇支队"], en: ["2nd Patrol Boat Squadron, Coastal Fleet, Federal Navy", "2nd Patrol Boat Squadron, Coastal Fleet"]}
+    founded: "1971"
+    hq: poi_x8pk9g
+    garrisons: [poi_x8pk9g]
+    strength: 650
+    commander:
+      title: {zh: "支队长", en: "Squadron Commander"}
+      name: {zh: "涅韦娜·马利奇", en: "Nevena Malich"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Squadron Commander"}
+        name: {zh: "卢卡·韦尔纳克", en: "Luka Vernak"}
+    motto: {zh: "小艇走在大舰前面", en: "The small boats go ahead of the big ships"}
+    equipment:
+      zh: "巡逻舰艇十一艘，其中三艘是能在远海待十天的大型巡逻舰，配舰炮、机枪和救生艇；新韦斯纳岛避风湾的码头上常驻两艘。"
+      en: "Eleven patrol vessels, three of them large patrol ships able to stay ten days in distant waters, with deck guns, machine guns and rescue boats; two are always berthed at Haven Bay on Novovesna."
+    notes:
+      zh: "第 2 巡逻艇支队负责斯特拉日岛周边和远海新韦斯纳岛的日常巡逻，1971 年与第 1 护卫舰支队同时编成，近海舰队的支队当时统一编号，所以它是「第 2」，前面并没有另一个巡逻艇支队。支队的艇长多是刚从斯特拉日海军学院出来几年的年轻军官，海军里说「先去二支队晕两年船」，舰队参谋长[[per_qj0ymw]]就是从这里的副艇长做起的，今天的斯特拉日岛省省长[[per_wahpdb]]当过七年支队长。出海的艇每天正午同马亚奇海军观察站对一次船位，对不上就由观察站先开灯。冬季风暴时支队替渔船护航，岛上渔民认艇不认人，艇长换了几任，码头上请客喝酒时喊的还是艇号。"
+      en: "The 2nd Patrol Boat Squadron patrols round Strazh Island and distant Novovesna. It was formed in 1971 together with the 1st Frigate Squadron, when the Coastal Fleet's squadrons were numbered in one series, so it is the 2nd although there was never another patrol boat squadron before it. Most of its boats are commanded by young officers a few years out of the Strazh Naval Academy, and the Navy says 'go and be seasick in the 2nd for two years first'; the fleet's Chief of Staff, [[per_qj0ymw]], began here as an executive officer, and today's governor of Strazh Island Province, [[per_wahpdb]], commanded the squadron for seven years. At noon every day each boat at sea checks its position with the Mayach naval observation post, and if the two do not agree the post shows its light first. In winter storms the squadron escorts fishing boats; the island's fishermen know the boats, not the people, and when they stand a round on the quay they still call the captain by the number of the boat."
+
+  - id: mil_3k75sj
+    state: div_mxk885
+    parent: mil_rqgrde
+    type: flotilla
+    names: {zh: "联邦海军近海舰队潜艇支队", en: "Submarine Squadron of the Coastal Fleet"}
+    aliases: {zh: ["联邦国防军海军近海舰队潜艇支队", "近海舰队潜艇支队"], en: ["Vanian Submarine Squadron", "Submarine Squadron of the Federal Navy"]}
+    founded: "1978"
+    hq: poi_x8pk9g
+    garrisons: [poi_x8pk9g]
+    strength: 600
+    commander:
+      title: {zh: "支队长", en: "Squadron Commander"}
+      name: {zh: "德米特罗·托波利亚克", en: "Dmytro Topolyak"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Squadron Commander"}
+        name: {zh: "丰文博", en: "Feng Wenbo"}
+    motto: {zh: "不出声", en: "Without a sound"}
+    equipment:
+      zh: "四艘常规动力潜艇，其中有「马亚奇」号和「奥斯特罗夫切」号，配线导鱼雷和水雷；山体洞库里有两个泊位和一座充电站，大修在斯特拉日的修船坞做。"
+      en: "Four conventional submarines, among them the Mayach and the Ostrovche, with wire-guided torpedoes and mines; the cavern in the hillside has two berths and a charging station, and refits are done in the Strazh repair docks."
+    notes:
+      zh: "潜艇支队 1978 年组建，是海军最封闭的部队，码头在斯特拉日军港最里面的山体洞库，出航从不公布，家属只能从洞口那盏灯灭没灭猜人在不在。它是全海军唯一的潜艇部队，用不着编号，一直叫建队时的老名字。艇员从水面舰艇的志愿者中选调，受训八个月，心理测试不过的原路送回，不记档案。海军总监[[per_4av5vh]]和海军参谋长[[per_29jr8m]]都出自这里，后者当艇长时带「马亚奇」号在冰下完成了海军的第一次冬季巡逻，又当了三年支队长；两个人都主张把造护卫舰的钱先花在潜艇上，支队里的人对此很少发表意见。支队每年公开露面一次，海军节那天有一艘潜艇浮在港口中央，只许看，不许上。"
+      en: "The Submarine Squadron, formed in 1978, is the Navy's most closed unit. Its berths are in a cavern at the innermost end of Strazh naval harbour, its sailings are never announced, and families can only guess from whether the lamp at the cavern mouth is lit. As the Navy's only submarine unit it never needed a number and has kept its original name. Its crews are picked from volunteers in the surface ships and trained for eight months; those who fail the psychological tests go back where they came from with nothing on file. The Inspector of the Navy, [[per_4av5vh]], and the Chief of the Naval Staff, [[per_29jr8m]], both came from it; the latter took the Mayach on the Navy's first winter patrol under the ice and then commanded the squadron for three years. Both argue that money for frigates should go to submarines first, on which the squadron itself seldom offers an opinion. It appears in public once a year, when on Navy Day one submarine lies on the surface in the middle of the harbour, to be looked at but not boarded."
+
+  - id: mil_1kwtnj
+    state: div_mxk885
+    parent: mil_rqgrde
+    type: flotilla
+    names: {zh: "联邦海军近海舰队导弹艇支队", en: "Missile Boat Squadron of the Coastal Fleet"}
+    aliases: {zh: ["联邦国防军海军近海舰队导弹艇支队", "近海舰队导弹艇支队"], en: ["Vanian Missile Boat Squadron", "Missile Boat Squadron of the Federal Navy"]}
+    founded: "1984"
+    hq: poi_x8pk9g
+    garrisons: [poi_x8pk9g]
+    strength: 550
+    commander:
+      title: {zh: "支队长", en: "Squadron Commander"}
+      name: {zh: "马列克·里萨克", en: "Marek Risak"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Squadron Commander"}
+        name: {zh: "列娜·莫斯托瓦克", en: "Lena Mostovak"}
+    motto: {zh: "近岸也有牙", en: "The shore has teeth too"}
+    equipment:
+      zh: "八艘导弹艇，每艘四枚反舰导弹和一门速射炮，另有两辆能在小港里替导弹艇装弹的吊车和一个流动维修队。"
+      en: "Eight missile boats, each with four anti-ship missiles and a rapid-fire gun, two mobile cranes that can reload them in the small harbours and a travelling repair team."
+    notes:
+      zh: "导弹艇支队 1984 年组建，战时的任务是守住斯特拉日军港的出口。八艘艇平时分成四对，散停在斯特拉日岛西岸的几处小港里，艇员同渔民共用码头，用电和淡水的账每季度跟渔业合作社结一次。每年秋天支队在西部实弹演习区打一次靶，演习日全岛渔船停航半天，海军按船赔柴油钱；海鸟繁殖季的三个月里一发也不打。舰队司令[[per_mz780c]]、副司令[[per_c9b4sv]]和海军副总监[[per_pm71e8]]年轻时都在这里当过艇长，副司令后来还当过四年支队长。近海舰队一直在争论这些艇该不该换成岸上的导弹车，主张换的人算的是钱，支队的人说导弹车不会去拖断了缆的渔船。"
+      en: "The Missile Boat Squadron was formed in 1984, and its wartime task is to hold the mouth of Strazh naval harbour. In peacetime its eight boats lie in four pairs in small harbours along the west coast of Strazh Island, sharing the quays with the fishermen and settling the bill for power and fresh water with the fishing co-operative every quarter. Every autumn the squadron has one live shoot in the western firing area; the island's fishing boats stay in for half a day and the Navy pays each of them for its diesel. In the three months of the seabird breeding season not a round is fired. The fleet commander, [[per_mz780c]], his deputy, [[per_c9b4sv]], and the Deputy Inspector of the Navy, [[per_pm71e8]], all commanded boats here when they were young, and the deputy later led the squadron for four years. The Coastal Fleet has long argued over whether to replace the boats with missile launchers on lorries: those in favour talk about money, and the squadron says a lorry will not tow in a fishing boat that has parted its moorings."
+
+  - id: mil_xjg8z2
+    state: div_mxk885
+    parent: mil_wwf4vs
+    type: battalion
+    names: {zh: "特种作战司令部第 2 特种作战营", en: "2nd Special Operations Battalion (Vania)"}
+    aliases: {zh: ["联邦国防军特种作战司令部第 2 特种作战营", "瓦尼亚第 2 特种作战营"], en: ["2nd Special Operations Battalion of the Federal Armed Forces", "2nd Special Operations Battalion, Federal Special Operations Command"]}
+    founded: "2009"
+    hq: div_g5sta5
+    strength: 380
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "维克托尔·谢基里奇", en: "Viktor Sekirich"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "达里奥·梅达克", en: "Dario Medak"}
+    motto: {zh: "从水里上来", en: "Up out of the water"}
+    equipment:
+      zh: "两个特种作战连、一个潜水连和一个支援分队，配高速突击艇、水下推进器、闭路呼吸器和远程无线电；营区里有一座八米深的训练水池。"
+      en: "Two special operations companies, a diver company and a support detachment, with fast assault boats, underwater propulsion units, closed-circuit breathing gear and long-range radio; the camp has a training pool eight metres deep."
+    notes:
+      zh: "第 2 特种作战营 2009 年组建，驻斯特雷利诺，营地靠着奥斯塔瓦河。它与[[mil_mraa1t]]分工：第 1 营管人质营救和城市行动，第 2 营管海上和远程渗透，队员一半来自海军陆战队，陆战队和海防营也常派军官来交流任职，第 1 海军陆战营营长[[per_nq5rgv]]就在这里待过两年。2036 年起它派小队随海军和海岸警卫队的船执行南塔拉什封锁线上的登临检查，登的多是渔船和运药的货船，队员因此学了几句塔拉什方言，头一句是「船上有病人吗」。2037 年修正案之后，登临检查也算国内行动，每一次都要由司令部法律顾问[[per_a4mvf4]]审核后报人权专员公署，营里专门有一名军士管这些表格。"
+      en: "The 2nd Special Operations Battalion was formed in 2009 and is based at Strelino, in a camp beside the Ostava. It divides the work with the [[mil_mraa1t]]: the 1st has hostage rescue and operations in towns, the 2nd the sea and long-range infiltration. Half its members come from the Marines, and the Marines and the coastal defence battalion often send it officers on exchange; the commander of the 1st Marine Battalion, [[per_nq5rgv]], spent two years here. Since 2036 it has sent teams with the ships of the Navy and the Coast Guard to board vessels on the South Talash blockade line, mostly fishing boats and freighters carrying medicines, so its members have picked up a few phrases of the Talash dialect, the first being 'is anyone aboard ill?'. Since the 2037 amendment these boardings count as domestic operations, and every one must be checked by the command's legal adviser, [[per_a4mvf4]], before it is reported to the Office of the Human Rights Commissioner; one sergeant in the battalion does nothing but the forms."
+
+  - id: mil_rknkgv
+    state: div_mxk885
+    parent: mil_z9zhwt
+    type: regiment
+    names: {zh: "联邦国防军陆军航空兵第 4 团", en: "4th Army Aviation Regiment"}
+    aliases: {zh: ["联邦国防军陆军第 4 陆航团", "第四陆航团", "陆军航空兵第四团"], en: ["4th Army Aviation Regiment, Federal Army", "Army Aviation Regiment of the Federal Army"]}
+    founded: "1996"
+    hq: div_m8s5z2
+    garrisons: [poi_2be41f, poi_y6chzq, poi_273581]
+    strength: 950
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "拉德卡·兹韦兹达克", en: "Radka Zvezdak"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "萨巴·鲁哈泽", en: "Saba Rukhadze"}
+    motto: {zh: "哪里没有路，哪里有我们", en: "Where there is no road, there we are"}
+    equipment:
+      zh: "运输直升机约二十六架、武装直升机十架和医疗直升机四架，编成两个飞行大队和一个机务大队；近一半飞机常年在托尔卡。"
+      en: "About twenty-six transport helicopters, ten attack helicopters and four air ambulances in two flying squadrons and a maintenance squadron; nearly half the aircraft are always in Torka."
+    notes:
+      zh: "陆军航空兵第 4 团是陆军唯一的直升机团，团部和机务大队在维塞尔纳。1996 年裁军时，原来配属各师的第 1、第 2、第 3 陆航团合并成一个团，番号顺着往下排，就成了第 4 团，前面三个番号从此不用；陆军另外成营的直升机部队只有第 5 机械化旅自带的那个直升机营。团里的飞机多在外面：第 2 大队驻托尔卡陆航直升机场，给山里的哨所送补给、撤伤员，也配合搜查，第 2 中队的一个分队再往前，驻杜赫瓦前沿直升机场；第 1 中队的一个分队驻乌兹达尔北直升机场，支援停火线。武装直升机在托尔卡开火要先得到联合作战指挥部的书面命令，这一条是 2036 年两起焚村事件之后加上的。"
+      en: "The 4th Army Aviation Regiment is the Army's only helicopter regiment, with headquarters and its maintenance squadron at Veselna. In the cuts of 1996 the 1st, 2nd and 3rd Army Aviation Regiments, until then attached to the divisions, were merged into one, which took the next number, the 4th, and the first three have not been used since; the only other helicopter unit of battalion size in the Army is the one the 5th Mechanised Brigade has of its own. Most of the regiment's aircraft are away. The 2nd Squadron is at the Torka Army Aviation Heliport, supplying the mountain posts, bringing out the wounded and supporting searches, with a flight farther forward at the Dukhva Forward Heliport; a flight of the 1st Squadron is at the Uzdal North Heliport in support of the ceasefire line. In Torka its attack helicopters may open fire only on a written order from the Joint Operations Command, a rule added after the two village burnings of 2036."

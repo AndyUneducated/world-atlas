@@ -4,9 +4,12 @@ code; a city under a level-1 unit its parent's code and its own (NV·A, SVE·1).
 (special) every city shows it; where it has none (level1: none) no division shows a plate."""
 from __future__ import annotations
 
+from .common import stable_seed
 from .world import World, _load
 
 SEP = "·"
+LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ"  # no I or O, as on the plates' own rules
+STEMS = "甲乙丙丁戊己庚辛壬癸"
 
 
 def load(world: World) -> dict:
@@ -30,15 +33,48 @@ def prefixes(world: World, states: dict) -> dict[str, str]:
     return out
 
 
+def serial_of(pattern: str, key: str) -> str:
+    """A number in the state's pattern (see plates.yaml), the same for a card every time: drawn from its id."""
+    import random  # noqa: PLC0415
+    rng = random.Random(stable_seed("plate:" + key))
+    if "|" in pattern:
+        return rng.choice(pattern.split("|"))
+    draw = {"N": lambda: rng.choice("0123456789"), "L": lambda: rng.choice(LETTERS), "H": lambda: rng.choice(STEMS),
+            "X": lambda: rng.choice(LETTERS + "123456789")}
+    return "".join(draw[c]() if c in draw else c for c in pattern)
+
+
+def samples(world: World, states: dict, pre: dict[str, str]) -> dict[str, str]:
+    """M274: a whole plate for every division that has a prefix or lies in one that has: its own prefix, a province's
+    or territory's completed with its capital's (else its first city's), a district without one its city's."""
+    out = {}
+    for did, d in world.divisions.items():
+        up = [did, *world.ancestors(did)]
+        sid = next((a for a in up if a in states), None)
+        if not sid or sid == did or not states[sid].get("style"):
+            continue
+        s = states[sid]
+        p = next((pre[a] for a in up if a in pre), None)
+        if p and s.get("level2", "none") != "none" and SEP not in p:
+            kids = [c["id"] for c in world.children(did) if c["id"] in pre]
+            p = pre[d["capital"]] if d.get("capital") in kids else pre[kids[0]] if kids else p
+        if p:
+            out[did] = f"{p} {serial_of(str(s['serial']), did)}"
+    return out
+
+
 def annotate(world: World, entities: dict) -> None:
     states = load(world)
     for e in entities.values():
-        e.pop("plate", None)
-        e.pop("plates", None)
+        for k in ("plate", "plate_sample", "plates"):
+            e.pop(k, None)
     pre = prefixes(world, states)
     for did, p in pre.items():
         if did in entities:
             entities[did]["plate"] = p
+    for did, text in samples(world, states, pre).items():
+        if did in entities:
+            entities[did]["plate_sample"] = text
     for sid, s in states.items():
         if sid not in entities:
             continue
@@ -47,8 +83,10 @@ def annotate(world: World, entities: dict) -> None:
         first = next((pre[d] for d in (s.get("codes") or {}) if d in pre and SEP in pre[d]), None) \
             or next((pre[d] for d in (s.get("codes") or {}) if d in pre), None) or s.get("special")
         serial = str(s.get("serial", ""))
+        if serial not in ("", "—"):
+            serial = serial_of(serial, sid)
         entities[sid]["plates"] = {
             "intl": intl, "rule": s["rule"], "notes": s["notes"], "level1": s["level1"],
-            "sample": f"{first} {serial}" if first and serial not in ("", "—") else (None if serial in ("", "—") else serial),
-            **({"series": s["series"]} if s.get("series") else {}),
+            "sample": s["sample"] if "sample" in s else f"{first} {serial}" if first and serial not in ("", "—") else (None if serial in ("", "—") else serial),
+            **{k: s[k] for k in ("style", "styles", "series") if s.get(k)},
         }

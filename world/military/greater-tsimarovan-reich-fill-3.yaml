@@ -1,0 +1,94 @@
+# Armed forces (M277): Greater Tsimarovan Reich (div_rbcxzz), part 3 of the subunits: the units that fill the gaps in
+# the numbering, laid over world/military/greater-tsimarovan-reich.yaml (read that file first: notes, zones, rank
+# ladders, uniforms). This part: the 1st Armoured Brigade, the Army's Engineer Regiment (under the Chief of Staff of the
+# Army, administered by Military District I) and the 1st Drone Group. The 1st Infantry Brigade has no card of its own:
+# it is the Capital Garrison Command, which carries its name as an alias. All three units were already named in the
+# state's person and place cards, whose former commanders the notes follow. Only first-grade citizen men are officers.
+# Commanders' and key-post holders' cards: world/people/cards/m277-A.yaml.
+forces:
+  - id: mil_aaxf3r
+    state: div_rbcxzz
+    parent: mil_dhwc85
+    type: brigade
+    names: {zh: "帝国国防军陆军第 1 装甲旅", en: "1st Armoured Brigade of the Reich Defence Force Army"}
+    aliases: {zh: ["帝国元首装甲旅", "齐马罗沃第 1 装甲旅"], en: ["Reich Leader's Armoured Brigade", "Tsimarovan 1st Armoured Brigade"]}
+    founded: "2017.11"
+    hq: poi_7gvtrt
+    garrisons: [poi_7gvtrt]
+    strength: 4200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "哈贾马米·拉贝瓦里德拉", en: "Hajamamy Rabevaridera"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "尼林加里·拉赞巴洛哈", en: "Niringary Razambaloha"}
+    motto: {zh: "元首的铁拳", en: "The Leader's iron fist"}
+    titles:
+      - {zh: "帝国元首装甲旅（帝国元首 2019 年授予）", en: "The Reich Leader's Armoured Brigade (conferred by the Reich Leader, 2019)"}
+    honours:
+      - {zh: "觉醒血勋章（集体授予，2018，授予本旅前身的首都纵队）", en: "Blood Order of the Awakening (conferred collectively, 2018, on the capital column from which the brigade was formed)"}
+      - {zh: "血与土勋章二级（集体授予，2023，南方战争）", en: "Order of Blood and Soil, Second Class (conferred on the brigade, 2023, for the Southern War)"}
+      - {zh: "南方战争战役章（全旅授予，2027）", en: "Southern War Campaign Medal (conferred on the whole brigade, 2027)"}
+      - {zh: "帝国元首七十寿辰纪念章（全旅授予，2045）", en: "Reich Leader's Seventieth Birthday Medal (conferred on the whole brigade, 2045)"}
+    equipment:
+      zh: "第 1、第 2 两个装甲营，两个摩托化步兵营、一个自行炮兵营、一个侦察连和一个修理营，国产中型坦克约九十辆、步兵战车一百二十辆。"
+      en: "The 1st and 2nd Armoured Battalions, two motorised infantry battalions, a self-propelled artillery battalion, a reconnaissance company and a repair battalion, with about ninety home-built medium tanks and 120 infantry fighting vehicles."
+    notes:
+      zh: "第 1 装甲旅是全军的王牌，也是唯一的装甲旅，驻首都城东的齐马罗沃装甲兵营。它的前身是 2017 年夺取兵营和军火库的国社党首都纵队，带队的[[per_vh0nyf]]当了第一任旅长，如今是国防部长；后来的旅长里，[[per_ghckk6]]升任总司令，[[per_z2a8xg]]升任第一军区司令，[[per_289c2x]]升任副总参谋长，军官们把这个位置叫作「梯子的第一级」。南方战争中它的坦克开进阿拉齐纳牧区，国际调查机构的报告记录了坦克营碾过牧村围栏和水渠的几处地点。武器禁运使零件奇缺，每三辆坦克里有一辆停在修理营里供另外两辆拆用，建国日阅兵要提前一个月凑齐能开动的车。旅里有一个装甲营和一个步兵营轮换到西南作战集群。旅部荣誉室里立着第 2 装甲旅的军旗，那个旅只有番号，没有坦克。"
+      en: "The 1st Armoured Brigade is the showpiece of the Defence Force and its only armoured brigade, based at the Tsimarovo Armoured Barracks east of the capital. It grew out of the Party's capital column, which seized the barracks and the arsenal in 2017; the column's leader, [[per_vh0nyf]], was its first commander and is now Minister of Defence. Of those who followed him, [[per_ghckk6]] became Commander-in-Chief, [[per_z2a8xg]] commander of Military District I and [[per_289c2x]] Deputy Chief of the General Staff, and officers call the post 'the first rung of the ladder'. In the Southern War its tanks drove into the Alatsina grazing lands, and the international investigators' report names several places where they went over the fences and water channels of herding villages. The arms embargo has made spare parts so scarce that one tank in three stands in the repair battalion to be stripped for the other two, and it takes a month before every Founding Day parade to put together enough that will run. The brigade rotates an armoured and an infantry battalion to the South-West Operational Group. In its hall of honour stands the colour of the 2nd Armoured Brigade, which has a number and no tanks."
+
+  - id: mil_34ma9s
+    state: div_rbcxzz
+    parent: mil_dhwc85
+    type: regiment
+    names: {zh: "帝国国防军陆军工兵团", en: "Engineer Regiment of the Reich Defence Force Army"}
+    aliases: {zh: ["齐马罗沃陆军工兵团", "齐马罗沃帝国陆军工兵团"], en: ["Tsimarovan Army Engineer Regiment", "Engineer Regiment of the Tsimarovan Reich Army"]}
+    founded: "2017.11"
+    hq: poi_fe8bjg
+    garrisons: [poi_fe8bjg]
+    strength: 1500
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "坎通贾卡·扎芬巴希尼", en: "Kantonjaka Zafimbahiny"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "马米蒂亚维纳·拉瓦哈", en: "Mamitiavina Ravaha"}
+    motto: {zh: "先修路，后进军", en: "First the road, then the march"}
+    titles:
+      - {zh: "筑路团（被占牧区军用公路 2025 年通车后的称呼）", en: "The Road-Builders (so called since the military road through the occupied grazing lands was opened in 2025)"}
+    honours:
+      - {zh: "帝国功勋十字勋章二级（集体授予，2034，非军事区十二座观察哨）", en: "Merit Cross of the Reich, Second Class (conferred on the regiment, 2034, for the twelve observation posts of the demilitarised zone)"}
+      - {zh: "南方战争战役章（全团授予，2027）", en: "Southern War Campaign Medal (conferred on the whole regiment, 2027)"}
+    equipment:
+      zh: "第 1、第 2、第 3 三个工兵营和铁道修复营，推土机、混凝土搅拌车和打井机约八十台，两套舟桥，排雷器材多是手工探针。"
+      en: "The 1st, 2nd and 3rd Engineer Battalions and the railway repair battalion, with about eighty bulldozers, concrete mixers and well-drilling rigs and two bridging sets; most of its mine-clearing gear is hand probes."
+    notes:
+      zh: "工兵团是陆军唯一的工兵团，直属陆军参谋长，驻地在齐马罗沃后勤基地，日常由第一军区代管。它的底子是大分裂时整连倒向国社党的一个联合共和国工兵连，带队的连长[[per_35g81k]]后来当过团长，如今是国防军总参谋长。南方战争中它在被占牧区修设防营地和军用公路，国际调查机构记录的填埋原住民水井也出自它手，报告附录里有几份盖着团里印章的施工日志。2032 年起它又沿卡波拉非军事区浇筑了十二座混凝土观察哨，最南面的一座因为地下水咸，三年后返工重浇过一次。平时团里替拓殖总署给定居者村平地、打井，打井队的账由拓殖总署付。铁道修复营守着齐伊铁路，雨季塌方时昼夜抢修，是全团唯一受铁路沿线各等居民欢迎的营。"
+      en: "The Engineer Regiment is the army's only one. It answers directly to the Chief of Staff of the Army; its quarters are at the Tsimarovo Logistics Base, and Military District I sees to its administration. It was built round a United Republic engineer company that went over to the Party whole at the Sundering; the company commander, [[per_35g81k]], later commanded the regiment and is now Chief of the General Staff of the Defence Force. In the Southern War it built the fortified camps and the military road in the occupied grazing lands, and the filling-in of Indigenous people's wells recorded by the international investigators was its work too: the report's appendix reproduces several construction logs with the regiment's stamp. From 2032 it poured the twelve concrete observation posts along the Kabola demilitarised zone, the southernmost of which had to be done again three years later because the groundwater was salt. In peacetime it levels ground and drills wells for the settler villages, and the Settlement Directorate pays the drilling teams' bills. The railway repair battalion looks after the Tsimarovo–Ilahy railway and works day and night on landslips in the rainy season; it is the only battalion of the regiment welcome to people of every grade along the line."
+
+  - id: mil_xn0w5c
+    state: div_rbcxzz
+    parent: mil_dr5xgx
+    type: air_command
+    names: {zh: "帝国国防军空军第一无人机大队", en: "1st Drone Group of the Reich Defence Force Air Force"}
+    aliases: {zh: ["齐马罗沃第一无人机大队", "贝拉纳无人机大队"], en: ["Tsimarovan 1st Drone Group", "Belana Drone Group"]}
+    founded: "2032"
+    hq: poi_6xd069
+    garrisons: [poi_6xd069]
+    strength: 700
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "菲亚里沃·拉奈沃凯利", en: "Fiarivo Ranaivokely"}
+    offices:
+      - title: {zh: "技术主任", en: "Technical Officer"}
+        name: {zh: "林德拉马米·拉科托坦泰利", en: "Rindramamy Rakototantely"}
+    motto: {zh: "看得见的地方都是帝国的", en: "What we can see is the Reich's"}
+    honours:
+      - {zh: "血与土勋章三级（集体授予，2036）", en: "Order of Blood and Soil, Third Class (conferred on the group, 2036)"}
+      - {zh: "帝国元首七十寿辰纪念章（集体授予，2045）", en: "Reich Leader's Seventieth Birthday Medal (conferred on the group, 2045)"}
+    equipment:
+      zh: "国产中空长航时无人机约二十架，其中八架能带弹，另有小型侦察无人机六十余架；一条短跑道、一排小机库和地下控制室，操作员分四班昼夜轮值。"
+      en: "About twenty home-built medium-altitude long-endurance drones, eight of them able to carry weapons, and more than sixty small reconnaissance drones; a short runway, a row of small hangars and an underground control room where the operators work four shifts round the clock."
+    notes:
+      zh: "武器禁运以后空军买不到新飞机，2032 年在[[poi_6xd069]]组建了第一无人机大队，首任大队长就是今天的空军司令[[per_x5m0p3]]，国产无人机由大队和[[org_p6btwk]]一起设计，在[[div_fv1vhe]]城外的工厂里组装。它在边界和被占牧区上空巡逻，用武装无人机袭击「游击队」，伊索卡人民战争中又为边境清剿提供侦察，出动架次早已超过第一航空联队。[[per_p2qha8]]当大队长的五年是袭击最密的几年，国际调查机构比对残片后认定，其中至少四次打中的是牧人的帐篷和车队，大队的战报里写的都是「武装人员」。2045 年起卡波拉的无人机也越过非军事区投弹，大队在基地周围架起了防护网。"
+      en: "Unable to buy new aircraft under the arms embargo, the air force formed the 1st Drone Group at the [[poi_6xd069]] in 2032. Its first commander was today's Commander of the Air Force, [[per_x5m0p3]], and its drones were designed by the group together with [[org_p6btwk]] and are assembled in a works outside [[div_fv1vhe]]. They patrol over the border and the occupied grazing lands, the armed ones strike at 'guerrillas', and in the Isoka People's War they fly reconnaissance for the border sweeps; the group long ago passed the 1st Air Wing in sorties flown. The strikes were most frequent in the five years of [[per_p2qha8]]'s command; from the fragments the international investigators concluded that at least four of them hit herders' tents and convoys, while the group's reports speak in every case of 'armed men'. Since 2045 Kabola's drones have crossed the demilitarised zone to drop bombs in their turn, and nets have gone up around the base."

@@ -1,0 +1,394 @@
+# Armed forces (M277): Socialist Republic of Avaratsy (div_r9whm0), part 3 of its subunits: the units its cards had long
+# named without a card of their own, laid over world/military/socialist-republic-of-avaratsy.yaml (read that file first:
+# notes, zones, ranks, uniforms). Here: the 2nd Army's 7th and 9th Motor Rifle Divisions (cadre strength) and the 1st
+# Army's Artillery Brigade; the border force's Tsaravoka Coastal and Ankorika Border Detachments, each with two subunits;
+# the Internal Security Division with its three regiments (the 3rd is the old prisoner escort regiment); and the Air
+# Force's 1st Drone Group. The 20th Motor Rifle Regiment (not the 21st) was the one at the siege of Ambaro, as the person
+# cards have it. Commanders' and officers' cards: world/people/cards/m277-B.yaml.
+forces:
+  - id: mil_c6jv2f
+    state: div_r9whm0
+    parent: mil_hrgegb
+    type: division
+    names: {zh: "阿瓦拉齐人民军第 7 摩托化步兵师", en: "7th Motor Rifle Division of the Avaratsy People's Army"}
+    aliases: {zh: ["第 7 摩托化步兵师", "人民军第 7 摩托化步兵师"], en: ["7th Motor Rifle Division", "Avaratsy 7th Motor Rifle Division"]}
+    founded: "2018.01"
+    hq: div_2kcbh1
+    strength: 2600
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "兰贾·拉科通贾菲", en: "Ranja Rakotonjafy"}
+    offices:
+      - title: {zh: "师政治委员", en: "Political Commissar of the Division"}
+        name: {zh: "科洛伊娜·安德里亚马米", en: "Koloina Andriamamy"}
+    motto: {zh: "西坡一寸不让", en: "Not an inch of the west slope"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020，马罗卡西坡的防御战）", en: "Order of the Northern Red Banner (conferred on the division, 2020, for the defence of the Maroka west slope)"}
+      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the division, 2020)"}
+      - {zh: "安巴罗之围参战纪念章（集体颁发，2021，授予第 20 摩托化步兵团）", en: "Siege of Ambaro Campaign Medal (awarded to the unit, 2021, to the 20th Motor Rifle Regiment)"}
+    equipment:
+      zh: "第 20、第 21、第 22 摩托化步兵团，其中只有第 21 团齐装满员，一个炮兵团和一个反坦克营；步兵战车和装甲输送车约九十辆，牵引火炮约六十门，战时补充用的武器封存在西拉马米区营区的库房里。"
+      en: "The 20th, 21st and 22nd Motor Rifle Regiments, of which only the 21st is at full strength, an artillery regiment and an anti-tank battalion, with some 90 infantry fighting vehicles and armoured carriers and about 60 towed guns; the weapons for the wartime intake are sealed in the storehouses of its camp in Siramamy District."
+    notes:
+      zh: "第 7 摩托化步兵师是第 2 集团军的第二梯队师，师部和三个团的营区都在安巴拉努西城东的[[div_2kcbh1]]，和集团军司令部隔着一条种满芒果树的路。高原战争中它守马罗卡西坡的山口，第 21 摩托化步兵团的两个营并排守了将近三年，营长就是现任总参谋长[[per_z0x8x8]]和沃希马希军区司令员[[per_p7jkd6]]；第 20 摩托化步兵团则被抽去参加安巴罗之围，2021 年才从海上回来。[[per_z0x8x8]]后来当过第 21 团团长和师长，师里的人说总参谋部有一半的脾气是在这里养成的。停火后它缩为简编师，三个团里只有第 21 团齐装满员，另外两个团只留骨干，战时由安巴拉努西的工农赤卫队补齐，每年旱季全师有一个月专门练「接兵」：赤卫队员上午报到，傍晚前要领到枪、编进班、站在装甲车旁边。第 20 团营门口立着一截从安巴罗运回来的椰子树干，上面还嵌着弹片。"
+      en: "The 7th Motor Rifle Division is the second-echelon division of the 2nd Army. Its headquarters and the camps of its three regiments are in [[div_2kcbh1]] on the east side of Ambalanosy, across a road lined with mango trees from the army's own headquarters. In the Highland War it held the passes of the Maroka west slope, where two battalions of the 21st Motor Rifle Regiment stood side by side for nearly three years under the present Chief of the General Staff, [[per_z0x8x8]], and the present commander of the Vohimahy Military District, [[per_p7jkd6]]; the 20th Motor Rifle Regiment was taken away for the siege of Ambaro and came home by sea only in 2021. [[per_z0x8x8]] later commanded the 21st Regiment and then the division, and its men say that half the General Staff's temper was formed here. After the ceasefire it was cut to cadre strength: only the 21st Regiment is full, and the other two keep a skeleton to be filled in war by Ambalanosy's Red Guards. For a month of every dry season the whole division practises nothing but taking them in: a Red Guard who reports in the morning must have his rifle, his section and his place beside a carrier by dusk. At the gate of the 20th Regiment stands a length of coconut trunk shipped back from Ambaro with the shell splinters still in it."
+
+  - id: mil_8aep79
+    state: div_r9whm0
+    parent: mil_hrgegb
+    type: division
+    names: {zh: "阿瓦拉齐人民军第 9 摩托化步兵师", en: "9th Motor Rifle Division of the Avaratsy People's Army"}
+    aliases: {zh: ["第 9 摩托化步兵师", "人民军第 9 摩托化步兵师"], en: ["9th Motor Rifle Division", "Avaratsy 9th Motor Rifle Division"]}
+    founded: "2018.02"
+    hq: div_2kcbh1
+    strength: 2300
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "齐里哈西纳·拉齐亚罗贾卡", en: "Tsirihasina Ratsiarojaka"}
+    offices:
+      - title: {zh: "师政治委员", en: "Political Commissar of the Division"}
+        name: {zh: "米林德拉·兰德里安博拉", en: "Mirindra Randriambola"}
+    motto: {zh: "后面还有我们", en: "Behind them, there is still us"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020，第 26 摩托化步兵团守住马罗卡西坡的山口）", en: "Order of the Northern Red Banner (conferred on the division, 2020, for the 26th Motor Rifle Regiment's defence of the west-slope pass)"}
+      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the division, 2020)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2042，西坡雪灾救援）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the unit, 2042, for the rescue work in the west-slope snows)"}
+    equipment:
+      zh: "第 26 摩托化步兵团和只有骨干的第 25、第 27 摩托化步兵团，一个炮兵营和一个工兵营；装甲输送车约六十辆，牵引火炮和迫击炮约五十门，另有供冬训用的驮马、雪橇和御寒装具。"
+      en: "The 26th Motor Rifle Regiment, the cadre-strength 25th and 27th Motor Rifle Regiments, an artillery battalion and an engineer battalion, with some 60 armoured carriers and about 50 towed guns and mortars, plus pack horses, sledges and cold-weather kit for winter training."
+    notes:
+      zh: "第 9 摩托化步兵师是第 2 集团军的预备师，与第 7 摩托化步兵师同驻[[div_2kcbh1]]，两个师共用一座靶场和一所军人子弟学校。它 2018 年 2 月在开战的那个月仓促组成，第一年就把第 26 摩托化步兵团送上了马罗卡西坡，团长[[per_pq56me]]带着全团守住了山口，后来当了师长，如今是陆军第一副司令员。第 2 集团军司令员[[per_9mk2za]]和集团军参谋长[[per_cpghk1]]也都当过它的师长，军中因此把它叫作「第 2 集团军的候补席」。战后它缩为简编师，任务是三件：主持集团军的冬训，战时警卫西拉马米制糖厂和铁路，给第 11 山地摩托化步兵旅输送受过山地训练的兵。每年冬训结束的那天，被山地旅挑中的士兵在操场上领一顶灰色羊皮帽，没有挑中的戴着大檐帽回营，第二年还可以再来。"
+      en: "The 9th Motor Rifle Division is the 2nd Army's reserve division. It shares [[div_2kcbh1]] with the 7th Motor Rifle Division, and the two use one rifle range and one school for the soldiers' children. It was put together in haste in February 2018, the month the war began, and in its first year sent the 26th Motor Rifle Regiment up the Maroka west slope; the regiment held the pass under [[per_pq56me]], who went on to command the division and is now First Deputy Commander of the Ground Forces. The 2nd Army's commander, [[per_9mk2za]], and its chief of staff, [[per_cpghk1]], have also commanded it, so that the army calls it 'the 2nd Army's waiting bench'. Reduced to cadre strength after the war, it has three tasks: running the army's winter training, guarding the Siramamy sugar works and the railway in war, and passing mountain-trained soldiers to the 11th Mountain Motor Rifle Brigade. On the last day of winter training those the mountain brigade has picked are handed a grey sheepskin cap on the parade ground; the rest march back to barracks in their peaked caps and may try again the next year."
+
+  - id: mil_xjm7dv
+    state: div_r9whm0
+    parent: mil_29vv7h
+    type: brigade
+    names: {zh: "阿瓦拉齐人民军第 1 集团军炮兵旅", en: "Artillery Brigade of the 1st Army of the Avaratsy People's Army"}
+    aliases: {zh: ["第 1 集团军炮兵旅", "人民军第 1 集团军炮兵旅"], en: ["1st Army Artillery Brigade", "Artillery Brigade of the 1st Army"]}
+    founded: "2017.10"
+    hq: div_h0v711
+    garrisons: [poi_z8f91m]
+    strength: 2200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "里沃尼里娜·坦泰利菲迪", en: "Rivonirina Tantelifidy"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "南比尼纳·拉乔曼贾卡", en: "Nambinina Rajaomanjaka"}
+    motto: {zh: "炮声就是命令", en: "The sound of the guns is the order"}
+    titles:
+      - {zh: "近卫（2020，随第 1 集团军授予）", en: "Guards (2020, conferred with the 1st Army)"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2018，掩护第 4 近卫摩托化步兵师攻上高原北缘）", en: "Order of the Northern Red Banner (conferred on the brigade, 2018, for covering the 4th Guards Motor Rifle Division's assault on the northern rim of the plateau)"}
+      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the brigade, 2020)"}
+    equipment:
+      zh: "三个牵引榴弹炮营、一个自行火炮营和一个指挥侦察营，火炮约九十门，炮队镜、气象车和两部炮位侦察雷达，停火线东段后面的加固掩体和三组备用阵地。"
+      en: "Three towed howitzer battalions, a self-propelled battalion and a command and reconnaissance battalion, with about 90 guns, battery telescopes, weather vans and two counter-battery radars, in hardened shelters behind the eastern sector of the ceasefire line with three sets of alternative positions."
+    notes:
+      zh: "第 1 集团军炮兵旅是集团军的直属火力，旅部和营区在[[div_h0v711]]的训练场边，约九十门火炮平时藏在停火线东段后面的掩体里，由各营轮流上去值班。高原战争中它的第 2 炮兵营掩护步兵攻上高原北缘，撤退时又打光了最后一批炮弹，营长[[per_vaq2wn]]如今是马罗瓦托军区司令员，当年替他算弹道的[[per_5d4nvx]]管着全陆军的火炮。军区炮兵师打的是纵深目标，炮兵旅打的是碉堡线前面看得见的地方，所以每门炮的射击诸元每个季度校一次，天气变了还要临时重算。旅里的士兵分不清星期几，却都能说出当天的气温和风向。旅部门口摆着一排空药筒，每一个代表 2020 年联邦军反攻时打光炮弹的一门炮，逢停火纪念日插上一枝凤凰木。"
+      en: "The Artillery Brigade is the 1st Army's own fire. Its headquarters and camp are at the edge of the training area in [[div_h0v711]], and its ninety or so guns stand in shelters behind the eastern sector of the ceasefire line, manned by each battalion in turn. In the Highland War its 2nd Artillery Battalion covered the infantry onto the northern rim of the plateau and in the retreat fired off the last of its shells; its commander, [[per_vaq2wn]], now commands the Marovato Military District, and [[per_5d4nvx]], who worked out his firing data, has charge of every gun in the Ground Forces. The district's artillery division fires at targets in depth, while the brigade fires at ground that can be seen from the bunkers, so the data for each gun are checked every quarter and worked out again whenever the weather turns. Its soldiers lose track of the days of the week, but any of them can give the day's temperature and wind. A row of empty cartridge cases stands at the headquarters door, one for each gun that ran out of shells in the Federal counter-offensive of 2020, and on the ceasefire anniversary a sprig of flame tree is put in every one."
+
+  - id: mil_3ep08v
+    state: div_r9whm0
+    parent: mil_xxd5sj
+    type: border
+    names: {zh: "阿瓦拉齐人民内卫军察拉沃卡海岸边防支队", en: "Tsaravoka Coastal Border Detachment of the People's Internal Security Troops"}
+    aliases: {zh: ["察拉沃卡海岸边防支队", "人民内卫军察拉沃卡海岸边防支队", "内卫军察拉沃卡海岸边防支队"], en: ["Tsaravoka Coastal Border Detachment"]}
+    founded: "2017.10"
+    hq: div_9zvknx
+    zone: [div_xvdp2k]
+    colour: "#5A8F7B"
+    strength: 2300
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "曼皮奥诺纳·埃里塔宁巴里", en: "Mampionona Heritanimbary"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "法拉马米·拉马纳纳", en: "Faramamy Ramanana"}
+    motto: {zh: "海岸线也是国境线", en: "The coastline is a frontier too"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，两次：2030、2044）", en: "Order of the Northern Red Banner (conferred twice, 2030 and 2044)"}
+      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the detachment, 2037)"}
+    equipment:
+      zh: "渔民区海岸地段的边防连和检查站，巡逻艇大队的十二艘巡逻艇，坦佐纳海岬的一个独立边防连，北部海岸的九座雷达哨、探照灯和一支警犬队。"
+      en: "The border companies and checkpoints of the Fishermen's District Coast Sector, the Patrol Boat Group's twelve boats, an independent border company on Cape Tanjona, and nine radar posts, searchlights and a dog section along the northern coast."
+    uniform:
+      zh: "黑色海上制服，绿色帽墙的大檐帽，帽徽是红星压在界碑上，领章和肩章镶绿边；艇上和哨所里戴黑色软帽、穿深色雨衣。"
+      en: "A black sea-service uniform and a peaked cap with a green band, the badge a red star on a boundary stone, collar tabs and shoulder boards edged in green; in the boats and posts a soft black cap and a dark raincoat."
+      prompt: "a black sea-service uniform tunic with green-edged shoulder boards and collar tabs, a peaked cap with a green band and a red star badge on a boundary stone, ribbon bars on the chest"
+    notes:
+      zh: "察拉沃卡海岸边防支队是边防部队三个支队之一，守全国最北的一段海岸，防区是整个[[div_xvdp2k]]，支队部在[[div_9zvknx]]的港边。它名义上防的是从海上来的人，实际上每天忙的是从岸上走的人：拦截乘渔船出海谋生的年轻人是它的首要任务。2020 年代支队长[[per_95aqgg]]在北部海岸建起雷达哨网，图是当时的参谋长[[per_vtzrye]]画的；[[per_0gje65]] 2036 年接手以后，截回的渔船比前任多了一倍，渔民给她起了个外号叫「铁网」。人民空军的[[poi_f0xxc3]]也用对海雷达替支队看着海面。支队下辖渔民区海岸地段和巡逻艇大队，坦佐纳海岬另有一个独立边防连。港里的渔民见了支队的人便不再说话，可是每逢八月的大风天，把他们从海上拖回来的也是这些船。"
+      en: "The Tsaravoka Coastal Border Detachment, one of the border force's three, watches the country's northernmost coast. Its zone is the whole of [[div_xvdp2k]] and its headquarters stand by the harbour in [[div_9zvknx]]. In name it guards against those who come from the sea, but its days are taken up with those who leave the shore: its first task is stopping the young people who put out in fishing boats to look for a living elsewhere. In the 2020s its commander [[per_95aqgg]] built the chain of radar posts along the northern coast, drawn on the map by his chief of staff, [[per_vtzrye]]; after [[per_0gje65]] took over in 2036 twice as many boats were turned back as under her predecessor, and the fishermen named her 'the Iron Net'. The Air Force's sea-search radar at [[poi_f0xxc3]] watches the water for it as well. Under it are the Fishermen's District Coast Sector and the Patrol Boat Group, with an independent company out on Cape Tanjona. Fishermen in the harbour stop talking when its men come by; yet in the gales of August it is these same boats that tow them home."
+
+  - id: mil_10mqns
+    state: div_r9whm0
+    parent: mil_3ep08v
+    type: sector
+    names: {zh: "察拉沃卡海岸边防支队渔民区海岸地段", en: "Fishermen's District Coast Sector of the Tsaravoka Coastal Border Detachment"}
+    aliases: {zh: ["渔民区海岸地段", "渔民区边防地段"], en: ["Fishermen's District Coast Sector"]}
+    founded: "2018.03"
+    hq: div_9zvknx
+    strength: 950
+    commander:
+      title: {zh: "地段长", en: "Sector Commander"}
+      name: {zh: "基泰·哈贾塔宁巴里", en: "Kitay Hajatanimbary"}
+    offices:
+      - title: {zh: "地段政治委员", en: "Political Commissar of the Sector"}
+        name: {zh: "萨洛蒂·拉贝翁比索阿", en: "Saloty Rabeombisoa"}
+    motto: {zh: "一条船也不少", en: "Not one boat missing"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2044）", en: "Order of the Northern Red Banner (conferred on the sector, 2044)"}
+    equipment:
+      zh: "四个边防连和一个雷达连，渔港的登记站和出港闸口，防波堤上的六座探照灯，渔港两侧海滩上的十一处检查站和巡逻摩托车。"
+      en: "Four border companies and a radar company, the registration office and exit gate of the fishing port, six searchlights on the breakwater, and eleven checkpoints and the motorcycle patrols on the beaches either side of the harbour."
+    notes:
+      zh: "渔民区海岸地段守察拉沃卡的渔港和港口两侧的海岸，地段部就在国营捕捞船队的过秤棚隔壁。每艘渔船出港前要到它的登记站盖章，船员挨个报名字，回港时再点一遍，人数对不上，全船都要留下来问话。登记站的墙上挂着一块木板，每个船员一块小木牌，出海翻成红面，回来翻成白面，夜里最后一块翻白之前值班军官不能睡觉。雨季的夜里，六座探照灯扫着防波堤，把浪花照得像鱼群。[[per_kd5s3t]]在支队编油印小报《海岸哨》时常来这里采写，地段的墙报至今留着他那几年的旧稿。渔民区的孩子从小会数边防连换岗的时间，这件事地段每年都要向学校反映一次。"
+      en: "The Fishermen's District Coast Sector holds Tsaravoka's fishing port and the coast on either side of it, with its headquarters next door to the state fleet's weighing shed. Before leaving harbour every boat has its papers stamped at the sector's registration office and each of the crew gives his name; on their return they are counted again, and if the numbers do not match the whole crew is kept behind for questioning. On the office wall hangs a board with a wooden tag for every fisherman, turned to red when he goes out and to white when he is back, and the duty officer may not sleep until the last one is white. On rainy-season nights the six searchlights sweep the breakwater and make the spray look like shoals of fish. [[per_kd5s3t]] often came here for copy when he edited the detachment's duplicated news-sheet, Coast Watch, and his old pieces still hang on the sector's wall newspaper. The children of the district learn early how to time the changing of the guard, and once a year the sector raises the matter with their school."
+
+  - id: mil_d52sp7
+    state: div_r9whm0
+    parent: mil_3ep08v
+    type: flotilla
+    names: {zh: "察拉沃卡海岸边防支队巡逻艇大队", en: "Patrol Boat Group of the Tsaravoka Coastal Border Detachment"}
+    aliases: {zh: ["察拉沃卡边防巡逻艇大队", "察拉沃卡巡逻艇大队"], en: ["Tsaravoka Patrol Boat Group"]}
+    founded: "2021.04"
+    hq: div_9zvknx
+    strength: 800
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "佐里沃·安德里亚南泰奈纳", en: "Zorivo Andrianantenaina"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "托乔佐·阿拉贝", en: "Tojozo Alabe"}
+    motto: {zh: "追得上每一条船", en: "Fast enough for any boat"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2044）", en: "Order of the Northern Red Banner (conferred on the group, 2044)"}
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2039，风暴中救回渔船）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the unit, 2039, for bringing fishing boats in through a storm)"}
+    equipment:
+      zh: "十二艘巡逻艇编成三个中队，一艘拖船和一座浮船坞，艇上配高射机枪、探照灯和航海雷达；渔港北岸的泊位、油库和修理棚。"
+      en: "Twelve patrol boats in three squadrons, a tug and a floating dock; the boats carry heavy machine guns, searchlights and navigation radar. The group has its berths, fuel store and repair sheds on the north side of the fishing port."
+    notes:
+      zh: "巡逻艇大队有边防部队二十艘巡逻艇里的十二艘，前身是高原战争中守北部海岸的巡逻艇连，连长[[per_95aqgg]]当时手里只有几艘联合共和国海岸警察留下的旧艇，2021 年新艇到了才扩编成大队。白天它的艇靠上渔船查证件、点人数，夜里在领海线内侧一字排开，来回拉网；雷达哨报来一个小点，值班艇要在五分钟内离开码头。截回的船由大队拖回渔港，扣在北岸的一排旧木桩边，船头的号码刷成白色，等调查结束再决定发还还是没收。2039 年八月的一场风暴里，全大队出海两天，拖回九艘渔船和船上的五十多个人，那是渔民区的人唯一一次到码头上给它送鱼汤。艇员们说，追船和救船走的是同一条航线。"
+      en: "The Patrol Boat Group has twelve of the border force's twenty boats. It grew out of the patrol boat company that watched the northern coast in the Highland War, when its commander, [[per_95aqgg]], had only a few old craft left by the United Republic's coastal police; it became a group in 2021, once the new boats had come. By day its boats go alongside the fishing craft to check papers and count heads; by night they string out inside the territorial limit and sweep to and fro like a net, and when a radar post reports a dot the duty boat must be off the quay within five minutes. The boats it stops are towed back and held against a row of old piles on the north shore, their numbers painted out in white, until an inquiry decides whether they are returned or confiscated. In a storm in August 2039 the whole group was out for two days and towed in nine fishing boats with more than fifty people aboard, the one time the people of the Fishermen's District ever brought fish soup down to its quay. The crews say that chasing a boat and saving one follow the same course."
+
+  - id: mil_yrn09g
+    state: div_r9whm0
+    parent: mil_xxd5sj
+    type: border
+    names: {zh: "阿瓦拉齐人民内卫军安科里卡边防支队", en: "Ankorika Border Detachment of the People's Internal Security Troops"}
+    aliases: {zh: ["安科里卡边防支队", "人民内卫军安科里卡边防支队"], en: ["Ankorika Border Detachment"]}
+    founded: "2017.10"
+    hq: poi_qq4dym
+    zone: [div_1zgqyc]
+    colour: "#3E7F6B"
+    garrisons: [poi_qq4dym]
+    strength: 2100
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "塔希里·扎菲翁比拉希", en: "Tahiry Zafiombilahy"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "蒂亚马米·洛瓦希亚卡", en: "Tiamamy Lovahiaka"}
+    motto: {zh: "兄弟之门，一样要查", en: "A brother's door is checked like any other"}
+    honours:
+      - {zh: "人民友谊勋章（集体授予，2039，友谊口岸检查站改建竣工）", en: "Order of Friendship of Peoples (conferred on the detachment, 2039, on the rebuilding of the Friendship crossing checkpoint)"}
+      - {zh: "解放日勋章（集体授予，2047）", en: "Order of Liberation Day (conferred on the detachment, 2047)"}
+    equipment:
+      zh: "友谊口岸地段的检查站和铁丝网，海岸巡逻大队的八艘巡逻艇和三个海岸边防连，安科里卡港区和沿海经济区的两个检查连。"
+      en: "The checkpoint and wire of the Friendship Crossing Sector, the Coastal Patrol Group's eight boats and three coastal border companies, and two inspection companies in the port of Ankorika and the coastal economic zone."
+    notes:
+      zh: "安科里卡边防支队守东南海岸和通往马索沃利的友谊口岸，防区是整个[[div_1zgqyc]]，支队部设在河口的[[poi_qq4dym]]，和人民海军的安科里卡巡逻队合用一座码头。高原战争中它在口岸登记过境的难民，检查站的政治指导员[[per_pvy36s]]手写的登记卡后来成了内卫军学院的教材；2033 至 2039 年支队长[[per_vtzrye]]把口岸的木板棚改建成今天的检查站。兄弟铁路和东海岸公路的过境查验都归它，口岸两侧的高地归沃希马希军区的第 5 摩托化步兵师，双方每星期一早晨碰一次头。外国人多的沿海经济区也在它的防区里，支队在那里的检查连是全军唯一要学英语的边防连。对面的边防军敬礼时喊他们「同志兄弟」，查证件的时候两边都一样不笑。"
+      en: "The Ankorika Border Detachment watches the south-eastern coast and the Friendship crossing into Masovoly. Its zone is the whole of [[div_1zgqyc]], and its headquarters are at [[poi_qq4dym]] at the river mouth, where it shares a quay with the People's Navy's Ankorika patrol squadron. In the Highland War it registered the refugees passing through the crossing, and the cards written out by the checkpoint's political instructor, [[per_pvy36s]], later became a textbook at the Internal Security Troops Academy; between 2033 and 2039 its commander, [[per_vtzrye]], turned the crossing's wooden sheds into today's checkpoint. The checks on the Fraternal Railway and the East Coast Road are its business, while the heights on either side belong to the 5th Motor Rifle Division of the Vohimahy Military District; the two meet every Monday morning. The coastal economic zone with its foreigners also lies in its zone, and the inspection company there is the only one in the force that has to learn English. The guards on the far side call its men 'brother comrades', and when papers are being checked neither side smiles."
+
+  - id: mil_4zzy71
+    state: div_r9whm0
+    parent: mil_yrn09g
+    type: sector
+    names: {zh: "安科里卡边防支队友谊口岸地段", en: "Friendship Crossing Sector of the Ankorika Border Detachment"}
+    aliases: {zh: ["友谊口岸地段", "友谊口岸边防地段"], en: ["Friendship Crossing Sector"]}
+    founded: "2017.10"
+    hq: div_kg3j29
+    zone: [div_kg3j29]
+    colour: "#6FA58A"
+    strength: 900
+    commander:
+      title: {zh: "地段长", en: "Sector Commander"}
+      name: {zh: "诺梅尼里娜·拉马蒙吉", en: "Nomenirina Ramamonjy"}
+    offices:
+      - title: {zh: "副地段长", en: "Deputy Sector Commander"}
+        name: {zh: "梁家乐", en: "Liong Jia Le"}
+    motto: {zh: "每一节车厢都看过", en: "Every carriage looked into"}
+    honours:
+      - {zh: "人民友谊勋章（集体授予，2039）", en: "Order of Friendship of Peoples (conferred on the sector, 2039)"}
+    equipment:
+      zh: "友谊口岸检查站和四个边防连，站台上的检车沟、车底镜和六条警犬，东海岸公路上的检查棚，口岸两侧的铁丝网、巡逻路和二十多座观察塔。"
+      en: "The Friendship crossing checkpoint and four border companies, the inspection pit, under-carriage mirrors and six dogs on the platform, the inspection sheds on the East Coast Road, and the wire, patrol track and twenty-odd watchtowers on either side of the crossing."
+    notes:
+      zh: "友谊口岸地段守[[div_kg3j29]]与马索沃利之间的边界：口岸检查站、两侧的铁丝网和一条巡逻路。兄弟铁路的列车在口岸站停半个小时，地段的检查组分成六队同时上车，从车头查到车尾，再由军犬走一遍车底；东海岸公路上的车队另在公路边的检查棚里过。[[per_0gje65]]在这里从检查员做到站长，前后十三年，留下一本画着各型车厢夹层位置的册子，至今人手一份；后来的站长里有现在守停火线的[[per_7vccfr]]。翻过铁丝网逃来的马索沃利人由地段收下，登记、给一顿饭，然后按规定移交，移交到哪里，值班日志上不写。村里的妇女隔着车窗卖煮鸡蛋，检查员从不拦，只是把装鸡蛋的篮子也翻一遍。"
+      en: "The Friendship Crossing Sector holds the border between [[div_kg3j29]] and Masovoly: the checkpoint, the wire on either side and a patrol track. Trains on the Fraternal Railway stop for half an hour at the crossing station, where the sector's inspectors board in six teams at once and work from engine to tail before the dogs are led along underneath; road convoys go through the sheds beside the East Coast Road. [[per_0gje65]] rose here from inspector to head of the checkpoint in the course of thirteen years and left behind a booklet of drawings showing where every type of carriage has its hollow spaces, of which each inspector still has a copy; among the later heads was [[per_7vccfr]], who now serves on the ceasefire line. Masovolians who come over the wire are taken in by the sector, registered, given a meal and then handed on as the regulations require; where to, the duty log does not say. The village women sell boiled eggs through the carriage windows, and the inspectors never stop them, though they do look under the eggs."
+
+  - id: mil_nb43m4
+    state: div_r9whm0
+    parent: mil_yrn09g
+    type: flotilla
+    names: {zh: "安科里卡边防支队海岸巡逻大队", en: "Coastal Patrol Group of the Ankorika Border Detachment"}
+    aliases: {zh: ["安科里卡边防海岸巡逻大队", "安科里卡海岸巡逻大队"], en: ["Ankorika Coastal Patrol Group"]}
+    founded: "2019.05"
+    hq: poi_qq4dym
+    garrisons: [poi_qq4dym]
+    strength: 750
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "安德里佐·尼洛哈拉诺", en: "Andrizo Niloharano"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "瓦利索阿·菲蒂亚塔尼蒂亚纳", en: "Valisoa Fitiatanitiana"}
+    motto: {zh: "禁航区里没有例外", en: "No exceptions in the closed waters"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2044，东海岸防御演习中的海上警戒）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the unit, 2044, for its watch at sea in the east-coast defence exercise)"}
+    equipment:
+      zh: "八艘巡逻艇编成两个中队，三个海岸边防连，安帕西马迪尼卡海岸上每隔几公里一座的边防哨、探照灯和两部航海雷达。"
+      en: "Eight patrol boats in two squadrons, three coastal border companies, the border posts set every few kilometres along the Ampasimadinika coast, their searchlights and two navigation radars."
+    notes:
+      zh: "海岸巡逻大队以[[poi_qq4dym]]为母港，八艘巡逻艇巡查从首都南界到马索沃利海界的海面，三个海岸边防连守岸上的哨所。它最要紧的一段是[[div_7t5xqz]]：海岸山坡上是人民海军岸防导弹旅的阵地，外面划了一片禁航区，渔船误入也要带回来问话。每年两次的发射车演练那天，大队从清早就把海面清空，沙滩上不许有人，金枪鱼船提前一夜被赶回港里。渔业集体后来给每艘船配了一面黄旗，离禁航区近了就升起来，表示船上的人知道自己在哪里。沿海经济区的外国货船也在它的航线上，艇员们数得出每家船公司烟囱的颜色。"
+      en: "The Coastal Patrol Group is based at [[poi_qq4dym]]. Its eight boats patrol the sea from the southern limit of the capital to the sea border with Masovoly, and its three coastal border companies man the posts ashore. The stretch that matters most is [[div_7t5xqz]], where the Navy's Coastal Missile Brigade has its positions in the hillsides and a closed area has been drawn offshore: a fishing boat that strays into it is brought in for questioning like any other. On the two days a year when the launchers are driven out for practice, the group clears the sea from early morning, the beaches must be empty, and the tuna boats are sent home the night before. The fishing collective later gave each boat a yellow flag to hoist when it nears the closed waters, as a sign that those aboard know where they are. The foreign freighters bound for the coastal economic zone also cross its beat, and the crews can name each shipping line by the colour of its funnels."
+
+  - id: mil_pxkwdr
+    state: div_r9whm0
+    parent: mil_gdhbxr
+    type: division
+    names: {zh: "阿瓦拉齐人民内卫军内卫作战师", en: "Internal Security Division of the People's Internal Security Troops"}
+    aliases: {zh: ["内卫作战师", "人民内卫军内卫作战师"], en: ["Avaratsy Internal Security Division"]}
+    founded: "2017.10"
+    hq: div_89czvj
+    strength: 3800
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "齐里里沃·安德里安达希", en: "Tsiririvo Andriandahy"}
+    offices:
+      - title: {zh: "师政治委员", en: "Political Commissar of the Division"}
+        name: {zh: "坎巴瓦维·措托梅纳", en: "Kambavavy Tsotomena"}
+      - title: {zh: "师参谋长", en: "Chief of Staff of the Division"}
+        name: {zh: "坦泰利哈里·拉索洛", en: "Tantelihary Rasolo"}
+    motto: {zh: "人民的盾牌", en: "The people's shield"}
+    titles:
+      - {zh: "红旗", en: "Red Banner"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020，守卫马罗瓦托铁路和押运军列）", en: "Order of the Northern Red Banner (conferred on the division, 2020, for guarding the Marovato railway and escorting the troop trains)"}
+      - {zh: "解放日勋章（集体授予，两次：2027、2047）", en: "Order of Liberation Day (conferred twice, 2027 and 2047)"}
+    equipment:
+      zh: "三个团、一个轮式装甲车营、一个通信营和一个警犬队，轮式装甲车约八十辆，防暴盾牌、水炮车和催泪弹发射器，押运列车的专用车厢和囚车队。"
+      en: "Three regiments, a wheeled armoured battalion, a signals battalion and a dog unit, with some 80 wheeled armoured vehicles, riot shields, water-cannon trucks and tear-gas launchers, the escort carriages for the trains and a fleet of prison vans."
+    notes:
+      zh: "内卫作战师是人民内卫军驻首都的机动力量，2017 年 10 月由两种人合编而成：大分裂时倒向赤卫队的防暴警察，和当时站在他们对面的码头工人赤卫队员。高原战争中它守卫通往马罗瓦托前线的铁路、押运军列；平时三个团各管一摊：第 1 团在首都机动，第 2 团守铁路，第 3 团管押解和看守所外围。解放日阅兵时它的方队走在陆军后面、内卫军的最前面，内卫军第一副司令员[[per_3x7ae0]]当师长的十年里亲自带队走了十次。师史室的玻璃柜里放着 2017 年 6 月他那个排放在地上的三十一根警棍，新兵入伍要先看这个柜子。师里的老兵另有一个说法：柜子里的警棍旧了，车库里的水炮车是新的。"
+      en: "The Internal Security Division is the Internal Security Troops' mobile force in the capital. It was formed in October 2017 from two kinds of men: the riot police who went over to the Red Guards in the Sundering, and the dockers' Red Guards who had been standing opposite them. In the Highland War it guarded the railway to the Marovato front and escorted the troop trains; in peacetime its three regiments each have a trade, the 1st as the capital's mobile force, the 2nd on the railways, and the 3rd in escorting prisoners and guarding the outside of the detention centres. In the Liberation Day parade its column marches behind the army and at the head of the Internal Security Troops, and [[per_3x7ae0]], now the Troops' First Deputy Commander, led it past the stand ten times in his ten years as division commander. A glass case in the division's museum holds the thirty-one batons his platoon laid on the ground in June 2017, and recruits are taken to see it first. The old hands add a remark of their own: the batons in the case are old, and the water cannon in the garage are new."
+
+  - id: mil_p40qdt
+    state: div_r9whm0
+    parent: mil_pxkwdr
+    type: regiment
+    names: {zh: "内卫作战师第 1 团", en: "1st Regiment of the Internal Security Division"}
+    aliases: {zh: ["人民内卫军内卫作战师第 1 团", "内卫军首都机动团"], en: ["Capital Mobile Regiment of the Internal Security Troops"]}
+    founded: "2017.10"
+    hq: div_w16s16
+    strength: 950
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "沃拉马米·哈辛巴洛哈", en: "Volamamy Hasimbaloha"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "米亚林贾卡·安博希翁德里", en: "Mialinjaka Ambohiondry"}
+    motto: {zh: "随叫随到", en: "Called, and there"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2037，十年阅兵方队）", en: "Order of Liberation Day (conferred on the regiment, 2037, for ten years of parade columns)"}
+    equipment:
+      zh: "三个机动营，轮式装甲车约三十辆、水炮车六辆和一批卡车，防暴盾牌、头盔和催泪弹发射器，红星区营区的操场和一座模拟街区。"
+      en: "Three mobile battalions with about 30 wheeled armoured vehicles, six water-cannon trucks and a pool of lorries, riot shields, helmets and tear-gas launchers, and the drill square and mock street of its camp in Red Star District."
+    notes:
+      zh: "内卫作战师第 1 团是首都的机动团，营区在[[div_w16s16]]一条不挂牌子的街上。首都警卫师守着人民宫和各部委大楼的门，第 1 团管的是门外面：重要会议、球赛散场和外国代表团来访时，它的卡车停在两条街以外，帆布放下来，等着用不上。从警报响到第一辆装甲车出营门规定是四分钟，每月不打招呼地试一次。内卫军第一副司令员[[per_3x7ae0]]和现任师长[[per_jcx13w]]都当过它的团长。解放日阅兵的内卫军方队也从这个团里挑人，每年四月起操场上从早到晚都是踢正步的声音，附近楼里的退休工人嫌吵，又都趴在窗台上数谁踢错了。"
+      en: "The 1st Regiment of the Internal Security Division is the capital's mobile regiment, quartered in a street of [[div_w16s16]] that has no sign on the gate. The Capital Guard Division keeps the doors of the People's Palace and the ministries; the 1st Regiment has charge of what lies outside them. When there is a great meeting, a football crowd going home or a foreign delegation in town, its lorries stand two streets away with the canvas down, waiting not to be needed. The rule is four minutes from the alarm to the first armoured car through the gate, and once a month it is tried without warning. Both [[per_3x7ae0]], First Deputy Commander of the Internal Security Troops, and the present division commander, [[per_jcx13w]], have commanded it. The Internal Security column for the Liberation Day parade is also picked from this regiment: from April the square rings with marching from morning till night, and the pensioners in the flats around complain of the noise and lean on their windowsills to count who is out of step."
+
+  - id: mil_n8s6vt
+    state: div_r9whm0
+    parent: mil_pxkwdr
+    type: regiment
+    names: {zh: "内卫作战师第 2 团", en: "2nd Regiment of the Internal Security Division"}
+    aliases: {zh: ["人民内卫军内卫作战师第 2 团", "内卫军铁路警卫团"], en: ["Railway Guard Regiment of the Internal Security Troops"]}
+    founded: "2017.10"
+    hq: div_cq4dgt
+    strength: 950
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "安多·沃希马南措阿", en: "Ando Vohimanantsoa"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "沃尼索阿·诺门基亚卡", en: "Vonisoa Nomenkiaka"}
+    motto: {zh: "铁路不断", en: "The line stays open"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020，战时守卫马罗瓦托铁路）", en: "Order of the Northern Red Banner (conferred on the regiment, 2020, for guarding the Marovato railway in the war)"}
+      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the regiment, 2020)"}
+    equipment:
+      zh: "三个铁路警卫营，沿线二十七座桥梁和四座隧道的哨所，六辆轨道巡逻车，押运矿石和军列的专用守车，步枪、机枪和警犬。"
+      en: "Three railway guard battalions, posts at 27 bridges and four tunnels along the line, six rail patrol cars, guard's vans for the ore and troop trains, rifles, machine guns and dogs."
+    notes:
+      zh: "内卫作战师第 2 团是铁路警卫团，团部在[[div_cq4dgt]]，是全师唯一不驻首都的团。高原战争中全团守卫通往马罗瓦托前线的铁路，在马罗瓦托车站把军列一列一列押到卸车的站台，如今的内卫军政治委员[[per_77h4jn]]当时是它的政治委员，[[per_3x7ae0]]的营就在车站上。停火后它没有搬回去，继续守铁路、桥梁和铬镍矿的运输线：重载列车每天四次把矿石送往首都的港口，每列车尾的守车里都坐着团里的两个兵。战时，沿线的桥由它和沃希马希铁路赤卫团分段看守。桥头哨所一站就是两年，士兵在桥墩边种菜养鸡，每座桥有一本日志，记着过桥的每一列车和每一场山洪；最老的一本从 2017 年记到今天，没有断过一天。"
+      en: "The 2nd Regiment of the Internal Security Division guards the railways. Its headquarters are in [[div_cq4dgt]], and it is the only regiment of the division stationed outside the capital. In the Highland War the whole regiment held the line to the Marovato front and saw the troop trains one after another to their unloading platforms at Marovato station; its commissar then was [[per_77h4jn]], now Political Commissar of the Internal Security Troops, and the battalion of [[per_3x7ae0]] was at the station itself. It never moved back after the ceasefire, and still guards the track, the bridges and the ore traffic: four heavy trains a day take chrome and nickel to the capital's harbour, and in the guard's van at the end of each sit two of its soldiers. In war it would divide the bridges with the Vohimahy Railway Red Guard Regiment. A posting to a bridge lasts two years; the soldiers grow vegetables and keep hens beside the piers, and every bridge has its log of each train and each flood that has passed. The oldest has been kept since 2017 without a day missing."
+
+  - id: mil_79gm28
+    state: div_r9whm0
+    parent: mil_pxkwdr
+    type: regiment
+    names: {zh: "内卫作战师第 3 团", en: "3rd Regiment of the Internal Security Division"}
+    aliases: {zh: ["人民内卫军内卫作战师第 3 团", "阿瓦拉齐人民内卫军押解团", "人民内卫军押解团"], en: ["Prisoner Escort Regiment of the Internal Security Troops"]}
+    founded: "2018.06"
+    hq: div_1k2j1e
+    strength: 900
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "法哈索阿瓦纳·拉科通卡雷纳", en: "Fahasoavana Rakotonkarena"}
+    offices:
+      - title: {zh: "团政治委员", en: "Political Commissar of the Regiment"}
+        name: {zh: "法拉佐·拉索隆皮迪", en: "Farazo Rasolompidy"}
+    motto: {zh: "交到手里的人一个不少", en: "Everyone handed to us is accounted for"}
+    honours:
+      - {zh: "解放日勋章（集体授予，2047）", en: "Order of Liberation Day (conferred on the regiment, 2047)"}
+    equipment:
+      zh: "两个押解营和一个看守营，囚车约四十辆、三节押解车厢和一艘押解艇，看守所外墙的岗楼、探照灯和警犬。"
+      en: "Two escort battalions and a guard battalion, with about 40 prison vans, three prison carriages and an escort launch, and the watchtowers, searchlights and dogs on the outer walls of the detention centres."
+    notes:
+      zh: "内卫作战师第 3 团是押解和看守团，内卫军里至今照老名字叫它「押解团」，团部在首都[[div_1k2j1e]]，离港口的旧监狱只隔两条街。它 2018 年 6 月组建，起初押送的是高原战争的战俘；战后改为押送国家安全部移送的被告，从看守所到特别法庭，再从法庭到劳动营。看守所里面归内卫军押解看守局，外墙和路上归它，局长[[per_dbnvzz]] 2025 至 2031 年就是这个团的团长。每次交接要在收条上写明人数、时间和每个人的鞋码，因为鞋子最难换，这条规矩是他定的。人权组织的报告里提到的囚车，车身上刷的是「面包」两个字，这一条团里从不回应。士兵不许同车厢里的人说话，点名时只叫号码。"
+      en: "The 3rd Regiment of the Internal Security Division escorts and guards prisoners, and within the Troops it still goes by its old name, 'the escort regiment'. Its headquarters are in [[div_1k2j1e]] in the capital, two streets from the old harbour prison. Formed in June 2018, it began by moving prisoners taken in the Highland War; since then it has moved the accused handed over by the Ministry of State Security, from the detention centre to the special tribunal and from the tribunal to the labour camps. The inside of the detention centres belongs to the Troops' Escort and Detention Directorate, the outer walls and the road to the regiment, and the Directorate's head, [[per_dbnvzz]], commanded it from 2025 to 2031. Each handover is receipted with the number of people, the hour and every prisoner's shoe size, shoes being the hardest thing to exchange; the rule is his. Human rights reports speak of prison vans with the word 'Bread' painted on their sides, a point on which the regiment never comments. Its soldiers may not talk to the people in the vans, and at roll-call they use only numbers."
+
+  - id: mil_npmtqc
+    state: div_r9whm0
+    parent: mil_pefm0v
+    type: other
+    names: {zh: "阿瓦拉齐人民空军第一无人机大队", en: "1st Drone Group of the Avaratsy People's Air Force"}
+    aliases: {zh: ["人民空军第一无人机大队", "安巴拉努西无人机大队"], en: ["Ambalanosy Drone Group", "People's Air Force 1st Drone Group"]}
+    founded: "2043.06"
+    hq: poi_5rsnbe
+    garrisons: [poi_5rsnbe]
+    strength: 600
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "菲奥尼·扎菲吉卡", en: "Fiony Zafijika"}
+    offices:
+      - title: {zh: "大队政治委员", en: "Political Commissar of the Group"}
+        name: {zh: "钟泽浩", en: "Chung Zehao"}
+    motto: {zh: "停火线上空的眼睛", en: "Eyes over the ceasefire line"}
+    honours:
+      - {zh: "人民友谊勋章（集体授予，2047，与中国教官共同完成训练）", en: "Order of Friendship of Peoples (conferred on the group, 2047, for its training together with Chinese instructors)"}
+      - {zh: "北方红旗勋章（集体授予，2046）", en: "Order of the Northern Red Banner (conferred on the group, 2046)"}
+    equipment:
+      zh: "两个飞行中队约二十架中国援助的中空长航时无人机，其中几架可以挂武器，平时只带侦察吊舱；地下控制室、三辆机动地面站车和一个图像判读科。"
+      en: "Two flying squadrons with about 20 Chinese-supplied medium-altitude long-endurance drones, a few of them able to carry weapons but flown in peacetime with reconnaissance pods only, an underground control room, three mobile ground-station trucks and an image analysis section."
+    notes:
+      zh: "第一无人机大队 2043 年由当时的空军副司令员[[per_g2y6yt]]主持，在[[poi_5rsnbe]]组建，是人民空军最年轻的部队。它的无人机沿停火线北侧来回飞，一个架次二十多个小时，图像直接送到马罗瓦托军区的停火线防御总指挥部，军区参谋长每天早上七点看前一夜的录像。飞行员多是因为油料配给飞不上战斗机的年轻军官，坐在地下室里轮班操纵，一年的飞行时间比第一航空联队的老飞行员十年还多，只是他们从不离开椅子。大队规定航线离停火线不得近于三公里，2045 年一架无人机雷雨中失控，坠进了雷区，残骸谁也不去捡，至今还在屏幕上看得见。站外的高射炮阵地由安巴拉努西防空赤卫团守着，赤卫队的炮手头一回练习时，瞄的就是大队自己的飞机。"
+      en: "The 1st Drone Group was set up in 2043 at [[poi_5rsnbe]] under the then Deputy Commander of the Air Force, [[per_g2y6yt]], and is the Air Force's youngest unit. Its drones fly to and fro on the north side of the ceasefire line for more than twenty hours at a time and send their pictures straight to the Ceasefire Line Defence Headquarters of the Marovato Military District, whose chief of staff goes through the night's footage at seven each morning. Most of its pilots are young officers whom fuel rationing kept out of the fighters; they work in shifts in an underground room and log more hours in a year than the 1st Air Wing's veterans do in ten, only they never leave their chairs. The group's rule is to keep its tracks at least three kilometres from the line; in 2045 a drone that went out of control in a thunderstorm came down in the minefield, where no one will fetch it, and the wreck can still be seen on the screens. The anti-aircraft positions outside the base belong to the Ambalanosy Air Defence Red Guard Regiment, whose gunners, the first time they practised, took aim at the group's own aircraft."
