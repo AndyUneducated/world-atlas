@@ -75,11 +75,6 @@ def grow(land: np.ndarray, dist: list[np.ndarray], points: list[list[tuple[int, 
                     q.append((t, k + 1))
         return None
 
-    for j in sorted(range(n), key=lambda j: want[j]):  # every ward has a foothold before any spreads
-        if z := free_near(*points[j][0]):
-            take(j, *z)
-            seats.add(z)
-
     def spread(group: list[int], share: float = 1.0) -> None:
         """The wards take the free land nearest them, the emptiest first, up to this share of their areas."""
         q = [(have[j] / want[j], j) for j in group]
@@ -93,7 +88,13 @@ def grow(land: np.ndarray, dist: list[np.ndarray], points: list[list[tuple[int, 
                     heapq.heappush(q, (have[j] / want[j], j))
                     break
 
-    spread(first, SHUT_IN)  # room to stand in, so that no district is shut in by the others' reaching out
+    for j in sorted(range(n), key=lambda j: (want[j], j)):  # every ward has a foothold before any spreads
+        if z := free_near(*points[j][0]):
+            take(j, *z)
+            seats.add(z)
+            if j in first:  # and a town's district room to stand in at once, or the next ones' would shut it in
+                spread([j], SHUT_IN)
+
     reach = [(math.dist(z, points[j][0]) / math.sqrt(want[j]), j, z) for j in range(n) for z in points[j][1:]]
     for _, j, z in sorted(reach):  # each reaches its other places, the nearer first
         if lab[z[0]][z[1]] == j:
@@ -191,10 +192,22 @@ def split(land: np.ndarray, xs: np.ndarray, ys: np.ndarray, wx: np.ndarray, wy: 
     city = np.zeros((iy.max() - y0 + 2, ix.max() - x0 + 2), bool)
     city[iy - y0, ix - x0] = True
     onto = ndimage.distance_transform_edt(~city, return_distances=False, return_indices=True)
+    piece, _ = ndimage.label(city)
+    size = np.bincount(piece.ravel())
+    size[0] = 0
     res = float(xs[1] - xs[0])
     px, py, qx, qy = xs[ix], ys[iy], wx[iy, ix], wy[iy, ix]
     want = np.maximum(np.array(areas, float) / sum(areas) * len(iy), 1.0)
     radius = np.sqrt(want / math.pi) * res
+
+    def seat(p, need):
+        """The seed's pixel, on the nearest piece of the city's land that can hold a fair share of the ward: a county
+        is not planted on an islet off its coast."""
+        fit = size >= min(0.5 * need, size.max())
+        if fit[piece[(z := pixel(p))]]:
+            return z
+        near = ndimage.distance_transform_edt(~fit[piece], return_distances=False, return_indices=True)
+        return int(near[0][z]), int(near[1][z])
 
     def pixel(p):
         y = min(max(int(round((p[1] - ys[0]) / res)) - y0, 0), city.shape[0] - 1)
@@ -211,7 +224,8 @@ def split(land: np.ndarray, xs: np.ndarray, ys: np.ndarray, wx: np.ndarray, wy: 
         d[iy - y0, ix - x0] = true * (1 - t) + wander * t
         dist.append(d)
     first = [j for j in range(len(want)) if radius[j] <= 2.2 * radius.min()]
-    got = grow(city, dist, [list(dict.fromkeys(pixel(p) for p in pts)) for pts in points], want.tolist(), first)
+    held = [list(dict.fromkeys([seat(pts[0], w), *(pixel(p) for p in pts[1:])])) for pts, w in zip(points, want, strict=True)]
+    got = grow(city, dist, held, want.tolist(), first)
     out = np.full(land.shape, -1)
     out[iy, ix] = got[iy - y0, ix - x0]
     return out

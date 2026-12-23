@@ -191,7 +191,6 @@ const STRINGS = {
   unionOptOuts: { zh: "例外条款", en: "Opt-outs" },
   platePrefix: { zh: "前缀", en: "Prefix" },
   plateFrom: { zh: "沿用", en: "As in" },
-  plateSample: { zh: "示例", en: "Sample" },
   plateSeries: { zh: "特殊系列", en: "Special series" },
   choropleth: { zh: "人口密度", en: "Population density" },
   terrain: { zh: "地形", en: "Terrain" },

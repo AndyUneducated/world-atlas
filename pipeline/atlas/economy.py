@@ -145,6 +145,7 @@ def _indicators(world: World, entities: dict, model: dict) -> None:
             continue
         g = ec["gdp_per_capita_usd"]
         nations = [world.states[a]["nation"] for a in (did, *world.ancestors(did)) if a in world.states]
+        nations += [world.blocs[did]["nation"]] if did in world.blocs else []
         toll = max((m["war_toll"][w["status"]] for n in nations for w in n.get("wars", [])), default=0)
         own = world.entities[did].get("nation", {}).get("facts", {})
         rng = _rng("indicators:" + did)

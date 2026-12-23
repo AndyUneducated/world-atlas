@@ -59,7 +59,7 @@ def _features(world: World, did: str, e: dict, gdp_mean: float) -> dict[str, flo
     gdp = e.get("economy", {}).get("gdp_per_capita_usd", gdp_mean)
     f["income"] = math.log(max(gdp, 1) / gdp_mean)
     f["urban"] = math.log10(max(d["population"] / d["area_km2"], 0.1))
-    f["lat"] = float(e["center"][1])
+    f["lat"] = float(e["center"][1]) if "center" in e else 0.0  # not built yet (--lint before a region's first build)
     f["city:" + d["parent"]] = 1.0
     if d.get("special_status"):
         f["status:" + d["special_status"]] = 1.0

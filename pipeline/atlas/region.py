@@ -474,7 +474,7 @@ def _wards(x: SimpleNamespace) -> None:
     inputs = {"wards": [(w["id"], ward_city[k], w["area_km2"], offsets.get(w["id"])) for k, w in enumerate(wards)],
               "spec": {k: spec.get(k) for k in ("seed", "frame", "land")}, "warp": 2 * layout.get("boundary_warp_km", 4),
               "cities": hashlib.sha1(dist_r.tobytes() + land.tobytes()).hexdigest()}
-    x.ward_r = stage(f"wards-{x.territory['id']}", (inputs, [list(map(float, p)) for p in poles]), split, ("wards",), x.use_cache)
+    x.ward_r = stage(f"wards-{x.territory['id']}", (inputs, [list(map(float, p)) for p in poles]), split, ("wards", "region", "noise", "grid"), x.use_cache)
     # a ward's shape is cut to its city's, so the city's line and its wards' outer edges are one line
     polys = polygonize_labels(x.ward_r, g.res)
     for k in range(len(wards)):  # a ward boxed in by its neighbours can drop out of the shared arcs: draw it alone
@@ -484,6 +484,10 @@ def _wards(x: SimpleNamespace) -> None:
                 ys, xs = np.nonzero(x.ward_r == k)
                 sq = shapely.union_all(shapely.box(xs * g.res, ys * g.res, (xs + 1) * g.res, (ys + 1) * g.res))
                 polys[k] = sq.buffer(0.3 * g.res).buffer(-0.3 * g.res)
+            # the outline that swallowed it gives the ground back
+            for j in range(len(wards)):
+                if j != k and polys.get(j) is not None and polys.get(k) is not None and ward_city[j] == ward_city[k]:
+                    polys[j] = polys[j].difference(polys[k])
     polys = {k: v for k, v in polys.items() if v is not None}
     def clip(k):  # a ward of a few pixels at the city's edge can fall outside the smoothed outline: keep it unclipped
         if k not in polys:
@@ -505,6 +509,10 @@ def _wards(x: SimpleNamespace) -> None:
                 j = max(border, key=border.get)
                 x.ward_polys[j] = shapely.union_all([x.ward_polys[j], piece.buffer(0.02 * g.res)])
                 x.ward_polys[k] = x.ward_polys[k].difference(piece.buffer(0.02 * g.res))
+                shapely.prepare(piece)
+                ys, xs = np.nonzero(x.ward_r == k)
+                gone = shapely.contains_xy(piece, g.xs[xs], g.ys[ys])
+                x.ward_r[ys[gone], xs[gone]] = j
 
 
 def _vectorise(x: SimpleNamespace) -> None:
