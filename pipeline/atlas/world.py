@@ -670,6 +670,8 @@ class World:
                     for x in b.get(key, []):
                         if set(x) - keys or not both(x.get("names")) or not both(x.get("notes", x.get("names"))):
                             out.append(f"{bid}: each of its {key} gives names and may give notes (zh, en), and {', '.join(sorted(keys - {'names', 'notes'}))}")
+                        if key != "institutions" and not all(x.get(k) for k in keys - {"names", "notes"}):
+                            out.append(f"{bid}: each of its {key} gives {', '.join(sorted(keys - {'names', 'notes'}))}")
                         for ref in (x[k] for k in ("seat", "state") if k in x):
                             if ref not in self.entities:
                                 out.append(f"{bid}: {key}: {ref} does not exist")
@@ -1107,6 +1109,18 @@ class World:
                 if not all(ops.get(k, {}).get(lang) for lang in REQUIRED_LANGS):
                     errors.append(f"{gen.get('territory')}: operators.{k} needs a name (zh, en): who runs the territory's {k} lines")
             layout = gen.get("layout", {})
+            wards = {w for w in self.divisions if self.is_ward(w) and gen is self.region_of(w)}
+            seeds = layout.get("wards", {})
+            if lost := sorted(wards ^ set(seeds)):
+                errors.append(f"generator {gen['_region']}: layout.wards and the region's wards differ: {', '.join(lost[:5])}")
+            number = lambda v: isinstance(v, (int, float))  # noqa: E731
+            if odd := [w for w, p in seeds.items() if not (isinstance(p, list) and p and (len(p) == 2 and all(map(number, p)) or all(
+                    isinstance(q, list) and len(q) == 2 and all(map(number, q)) for q in p)))]:
+                errors.append(f"generator {gen['_region']}: a ward's seed is [x, y], or a list of such points: {', '.join(odd[:5])}")
+            for sec, key in (("landcover", "treeline_bands"), ("relief", "snowline_bands")):
+                bands = gen.get(sec, {}).get(key)
+                if bands and [b[0] for b in bands] != sorted({b[0] for b in bands}):
+                    errors.append(f"generator {gen['_region']}: {sec}.{key} rises from south to north")
             if bad := [s for s in gen.get("states", []) if self.divisions.get(s, {}).get("subtype") not in STATE_UNITS]:
                 errors.append(f"generator: states {', '.join(bad)} are not states or provinces drawn on the map")
             for c in self.region_units(gen):

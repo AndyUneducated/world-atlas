@@ -188,7 +188,7 @@ function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
   if (e.stats?.islands) out.push({ label: t("islands", lang), value: formatNumber(e.stats.islands, lang), icon: Shell });
   if (e.economy) out.push(gdpStat(e.economy.gdp_usd, lang));
   else if (na("economy")) out.push({ label: t("gdp", lang), value: t("notApplicable", lang), icon: Banknote });
-  if (e.kind === "division" && e.stats?.density_per_km2)
+  if ((e.kind === "division" || e.kind === "bloc") && e.stats?.density_per_km2)
     out.push({ label: t("density", lang), value: formatNumber(e.stats.density_per_km2, lang, e.stats.density_per_km2 < 10 ? 1 : 0), unit: t("perKm2", lang), icon: ChartNoAxesColumn });
   out.push(...lengthStat(e, lang));
   if (e.stats?.skyways_km) out.push({ label: t("skyways", lang), value: formatNumber(e.stats.skyways_km, lang, 1), unit: "km", icon: Ruler });

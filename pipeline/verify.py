@@ -13,6 +13,7 @@ import argparse
 import json
 import math
 import multiprocessing
+from concurrent.futures import ProcessPoolExecutor
 import os
 import re
 import sys
@@ -1345,12 +1346,28 @@ CARD_FIELDS = {
 CARD_NOTES_MIN = {"borough": 280, "locality": 800, "dependency": 800, "country": 800}
 
 
+def check_overlaps(ents: dict) -> list[str]:
+    """Pairs of districts of one city drawn over each other (more than a twentieth of the smaller one)."""
+    by_city: dict[str, list] = {}
+    for f in load("divisions.geojson")["features"]:
+        did = (f.get("properties") or {}).get("id") or f.get("id")
+        if ents.get(did, {}).get("subtype") == "borough" and f["geometry"]["type"] in ("Polygon", "MultiPolygon"):
+            by_city.setdefault(ents[did]["parent"], []).append((did, shape(f["geometry"])))
+    bad = []
+    for wards in by_city.values():
+        for i, (a, pa) in enumerate(wards):
+            for b, pb in wards[i + 1:]:
+                if pa.intersects(pb) and (share := pa.intersection(pb).area / min(pa.area, pb.area)) > 0.05:
+                    bad.append(f"{ents[a]['names']['zh']} and {ents[b]['names']['zh']}: {share:.0%} of the smaller")
+    return bad
+
+
 def check_card_fields(world: World, ents: dict) -> dict[str, list[str]]:
     """Cards of one level are equally full wherever they stand (M273): each has the level's fields and a card's worth
     of text; a district says how it voted, or belongs to a city whose council is appointed; a district's figures
     add up to its city's; and every division whose state issues plates by place shows a whole one (M274)."""
     from atlas import plates
-    thin, sums, plate, states = [], [], [], plates.load(world)
+    thin, sums, plate, size, states = [], [], [], [], plates.load(world)
     for did, d in ents.items():
         if d.get("kind") != "division" or d.get("subtype") not in CARD_FIELDS:
             continue
@@ -1368,6 +1385,8 @@ def check_card_fields(world: World, ents: dict) -> dict[str, list[str]]:
             if abs(total / d["economy"]["gdp_usd"] - 1) > 0.02 or sum(k["population"] for k in kids) != d["population"]:
                 sums.append(f"{name}: its districts make {total / d['economy']['gdp_usd']:.3f} of its GDP")
         sid = next((a for a in [did, *d.get("ancestors", [])] if a in states), None)
+        if d["subtype"] == "borough" and d.get("area_km2") and not 0.2 <= (ratio := d["stats"]["area_km2_mapped"] / d["area_km2"]) <= 2.5:
+            size.append(f"{name}: {d['stats']['area_km2_mapped']} km² on the map, {d['area_km2']} on its card ({ratio:.2f})")
         by_place = sid and sid != did and states[sid].get("level1") not in (None, "none")
         text = d.get("plate_sample")
         if bool(by_place) != bool(text) or (text and d.get("plate") and not text.startswith(d["plate"])):
@@ -1375,12 +1394,13 @@ def check_card_fields(world: World, ents: dict) -> dict[str, list[str]]:
     for sid, s in states.items():
         if s.get("serial") not in (None, "—") and not (s.get("style") or {}).get("bg"):
             plate.append(f"{sid}: plates with no look (style:)")
-    return {"cards of a level are equally full": thin, "districts add up to their city": sums, "whole licence plates": plate}
+    return {"cards of a level are equally full": thin, "districts add up to their city": sums, "whole licence plates": plate,
+            "districts have the area their card gives": size, "districts do not overlap": check_overlaps(ents)}
 
 
 REAL_NUMBERING = {"country:CN", "country:US"}  # their forces keep the numbers they have in the world as it is
 # a state whose numbers follow a system of their own, and the words of a force card that explain it
-NUMBER_SYSTEMS = {"div_mj41d0": "旅的番号有两套", "div_s07wh5": "番号故意不连着排"}
+NUMBER_SYSTEMS = {"div_mj41d0": "十位是军区", "div_s07wh5": "番号故意不连着排"}
 FORMATIONS = ("集团军", "军团", "师团", "军", "师", "旅", "联队")
 
 
@@ -1401,10 +1421,13 @@ def check_numbering(ents: dict) -> dict[str, list[str]]:
         text = texts[state]
         if NUMBER_SYSTEMS.get(state, "\0") in text:
             continue
-        named = {int(n) for n in re.findall(r"第(\d+)", text)}
-        for a, b in re.findall(r"第?(\d+)(?:到|至|—|–|-)第?(\d+)", text):
-            if 0 < int(b) - int(a) < 100:
-                named |= set(range(int(a), int(b) + 1))
+        named = set()
+        # 第 8、第 10 师; 第 1 至第 3 山地步兵旅: the numbers of a run that ends in this kind of formation
+        for run, word in re.findall(rf"(第\d+(?:(?:、|和|到|至|—|–|-)第?\d+)*)[^第\d，。；]{{0,14}}?({'|'.join(FORMATIONS)})", text):
+            if word == kind:
+                named |= {int(n) for n in re.findall(r"\d+", run)}
+                for a, b in re.findall(r"(\d+)(?:到|至|—|–|-)第?(\d+)", run):
+                    named |= set(range(int(a), int(b) + 1))
         if missing := [n for n in range(1, max(have) + 1) if n not in have and n not in named]:
             bad.append(f"{ents[state]['names']['zh']}: 第 {', '.join(map(str, sorted(have)))} {kind}, no card or word of {', '.join(map(str, missing))}")
     return {"formations are numbered without gaps": bad}
@@ -1453,8 +1476,8 @@ def main():
 
     global _RUN  # noqa: PLW0603  read by the forked workers, which share this process's data without copying it
     _RUN = run
-    with multiprocessing.get_context("fork").Pool(min(os.cpu_count() or 4, 6)) as pool:
-        found = pool.map(_run_check, range(len(todo)), chunksize=1)
+    with ProcessPoolExecutor(min(os.cpu_count() or 4, 6), mp_context=multiprocessing.get_context("fork")) as pool:
+        found = list(pool.map(_run_check, range(len(todo))))
     for got in found:
         for title, bad in got.items():
             if title in results:

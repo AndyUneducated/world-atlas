@@ -128,6 +128,8 @@ def refresh_text(world: World, lint: bool = False) -> None:
     if missing := sorted(base.keys() - entities.keys()):
         sys.exit(f"--text: {len(missing)} entities are not in the last build ({', '.join(missing[:3])}); run a full build")
     copy_text(base, entities)
+    for eid in (*world.blocs, *world.internationals):  # these come whole from the registry
+        entities[eid] = dict(base[eid])
     annotate_states(world, entities)
     # as a full build would: parties and organisations come only from politics, and what the post-merge steps
     # write starts again from the sources, so a council, an organisation or traits taken out of them go too
