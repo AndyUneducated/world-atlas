@@ -1400,7 +1400,7 @@ def check_card_fields(world: World, ents: dict) -> dict[str, list[str]]:
 
 REAL_NUMBERING = {"country:CN", "country:US"}  # their forces keep the numbers they have in the world as it is
 # a state whose numbers follow a system of their own, and the words of a force card that explain it
-NUMBER_SYSTEMS = {"div_mj41d0": "十位是军区", "div_s07wh5": "番号故意不连着排"}
+NUMBER_SYSTEMS = {"div_mj41d0": "十位是军区", "div_s07wh5": "番号故意不连着排", "div_r9whm0": "独立旅从第 11 起编"}
 FORMATIONS = ("集团军", "军团", "师团", "军", "师", "旅", "联队")
 
 
@@ -1419,7 +1419,7 @@ def check_numbering(ents: dict) -> dict[str, list[str]]:
     bad = []
     for (state, kind), have in sorted(cards.items()):
         text = texts[state]
-        if NUMBER_SYSTEMS.get(state, "\0") in text:
+        if NUMBER_SYSTEMS.get(state, "\0").replace(" ", "") in text:
             continue
         named = set()
         # 第 8、第 10 师; 第 1 至第 3 山地步兵旅: the numbers of a run that ends in this kind of formation

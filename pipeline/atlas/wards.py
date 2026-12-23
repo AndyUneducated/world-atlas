@@ -200,14 +200,18 @@ def split(land: np.ndarray, xs: np.ndarray, ys: np.ndarray, wx: np.ndarray, wy: 
     want = np.maximum(np.array(areas, float) / sum(areas) * len(iy), 1.0)
     radius = np.sqrt(want / math.pi) * res
 
-    def seat(p, need):
+    first = [j for j in range(len(want)) if radius[j] <= 2.2 * radius.min()]
+
+    def seat(p, need, town):
         """The seed's pixel, on the nearest piece of the city's land that can hold a fair share of the ward: a county
         is not planted on an islet off its coast."""
         fit = size >= min(0.5 * need, size.max())
         if fit[piece[(z := pixel(p))]]:
             return z
         near = ndimage.distance_transform_edt(~fit[piece], return_distances=False, return_indices=True)
-        return int(near[0][z]), int(near[1][z])
+        to = int(near[0][z]), int(near[1][z])
+        # but a town on a small island keeps its districts there
+        return z if town and math.dist(z, to) > 3 * math.sqrt(need / math.pi) else to
 
     def pixel(p):
         y = min(max(int(round((p[1] - ys[0]) / res)) - y0, 0), city.shape[0] - 1)
@@ -223,8 +227,7 @@ def split(land: np.ndarray, xs: np.ndarray, ys: np.ndarray, wx: np.ndarray, wy: 
         d = np.full(city.shape, 1e9)
         d[iy - y0, ix - x0] = true * (1 - t) + wander * t
         dist.append(d)
-    first = [j for j in range(len(want)) if radius[j] <= 2.2 * radius.min()]
-    held = [list(dict.fromkeys([seat(pts[0], w), *(pixel(p) for p in pts[1:])])) for pts, w in zip(points, want, strict=True)]
+    held = [list(dict.fromkeys([seat(pts[0], want[j], j in first), *(pixel(p) for p in pts[1:])])) for j, pts in enumerate(points)]
     got = grow(city, dist, held, want.tolist(), first)
     out = np.full(land.shape, -1)
     out[iy, ix] = got[iy - y0, ix - x0]
