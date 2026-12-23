@@ -113,7 +113,8 @@ def roles(entities: dict) -> dict[str, list[dict]]:
             role = None
         if role in ("commander", "staff") and e.get("kind") != "force":
             role = None
-        if role not in (None, "party_leader", "party_second", "org_head", "commander", "staff") and e.get("kind") != "division":
+        union = e.get("kind") == "bloc" and e.get("nation")  # a union that governs as a state does: its ministers and judges too
+        if role not in (None, "party_leader", "party_second", "org_head", "commander", "staff") and e.get("kind") != "division" and not union:
             role = None
         if re.search(r"·.+(和|与).+·", n["zh"]):  # two co-chairs under one name: no card for a pair
             role = None

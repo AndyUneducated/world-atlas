@@ -795,6 +795,149 @@ def _submarine():
     return [(g, "main"), (_waves()[0][0].intersection(box(-1, 0.45, 1, 1)), "second")]
 
 
+# Ilmara (伊尔马拉岛): the Union's oars and the four states' devices, after src/lib/chargesIlmara.tsx
+
+def _outline(d: str, w=48.0) -> Polygon:
+    """An SVG path (M, L, H, V, C and Z, absolute) on a w×w box as a polygon in the unit box."""
+    pts, x, y = [], 0.0, 0.0
+    for cmd, args in re.findall(r"([MLHVC])([^MLHVCZ]*)", d):
+        a = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", args)]
+        if cmd == "C":
+            for i in range(0, len(a), 6):
+                x1, y1, x2, y2, x3, y3 = a[i:i + 6]
+                for k in range(1, 9):
+                    t = k / 8
+                    u = 1 - t
+                    pts.append((u ** 3 * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t ** 3 * x3,
+                                u ** 3 * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t ** 3 * y3))
+                x, y = x3, y3
+            continue
+        for i in range(0, len(a), 2 if cmd in "ML" else 1):
+            x, y = (a[i], a[i + 1]) if cmd in "ML" else (a[i], y) if cmd == "H" else (x, a[i])
+            pts.append((x, y))
+    return affinity.affine_transform(Polygon(pts).buffer(0), [2 / w, 0, 0, 2 / w, -1, -1])
+
+
+def _px(g):
+    """Geometry drawn on the 48×48 box of the site's charges, moved to the unit box."""
+    return affinity.affine_transform(g, [1 / 24, 0, 0, 1 / 24, -1, -1])
+
+
+@charge("union_oars")
+def _union_oars():
+    blade = affinity.translate(_outline(
+        "M-0.5 -6.2V-10.1C-0.5 -10.9 -1.95 -11 -2.05 -12.2L-2.25 -15.6C-2.25 -16.7 -1.3 -17.2 0 -17.2C1.3 -17.2 2.25 -16.7 "
+        "2.25 -15.6L2.05 -12.2C1.95 -11 0.5 -10.9 0.5 -10.1V-6.2Z", 34.4), 1, 1)
+    blade = affinity.scale(blade, 1.3, 1, origin=(0, 0))  # a little broader than on the flag, to read at 22 pixels
+    return [(U(*[rot(blade, k * 90) for k in range(4)]), "main"), (disc(0, 0, 0.29), "metal")]
+
+
+def _pearls():
+    return _px(U(*[disc(x, y, r) for x, y, r in ((9.6, 16.6, 2.5), (17, 13.2, 2.6), (24, 9.8, 2.9), (31, 13.2, 2.6), (38.4, 16.6, 2.5))]))
+
+
+@charge("pearl_crown")
+def _pearl_crown():
+    body = _outline("M8.6 31L9.4 19.6L13.4 25.4L17 16.6L20.6 24.6L24 13.6L27.4 24.6L31 16.6L34.6 25.4L38.6 19.6L39.4 31Z")
+    band = _px(box(8, 32.6, 40, 38.2).difference(U(disc(16, 35.4, 1.1), disc(24, 35.4, 1.1), disc(32, 35.4, 1.1))))
+    return [(U(body, band, _pearls()), "main")]
+
+
+@charge("crown_lighthouse")
+def _crown_lighthouse():
+    crown = affinity.translate(affinity.scale(_pearl_crown()[0][0], 0.62, 0.62, origin=(0, 0)), 0, -0.62)
+    t, beams, bands = (g for g, _ in _lighthouse())
+    tower = affinity.translate(affinity.scale(U(t.difference(bands), beams), 0.68, 0.68, origin=(0, 0)), 0, 0.4)
+    return [(crown, "second"), (tower, "main")]
+
+
+@charge("rowan")
+def _rowan():
+    stem = LineString([(0, 0.95), (0.03, 0.3), (0, -0.75)]).buffer(0.045)
+    leaves = [leaf(sx * 0.36, 0.55 - k * 0.32, 0.33, 0.11, sx * 62) for k in range(4) for sx in (-1, 1)]
+    berries = U(*[disc(x, y, 0.13) for x, y in ((0, -0.78), (-0.24, -0.7), (0.24, -0.7), (-0.13, -0.93), (0.13, -0.93))])
+    return [(U(stem, *leaves), "main"), (berries, "second")]
+
+
+@charge("heron")
+def _heron():
+    g = U(_outline("M33 9L44.5 11.4L33.6 13.2C33.4 15.6 31.4 16.8 30.4 18.6C28.8 21.6 32.6 23.6 31.6 28C30.8 31.6 27.4 33.4 23.6 33.6"
+                   "C18.6 33.8 14 36.4 7 39.4C9.4 32.4 15 25.4 23.6 23.6C26.6 23 26.4 20.6 26.6 17.6C26.8 14.4 25.6 12 27.6 9.4C29 7.6 31.6 7.4 33 9Z"),
+          _outline("M28.6 8.2L15.4 5.6L27.6 10.8Z"),
+          _px(U(bar((24.6, 32), (24.6, 46), 1.7), bar((21, 32), (18.4, 38.4), 1.7), bar((18.4, 38.4), (23.4, 40.4), 1.6),
+                bar((20.6, 46), (29.4, 46), 1.7))))
+    return [(g, "main")]
+
+
+@charge("windmill")
+def _windmill():
+    body = U(_outline("M18.4 44L21 23H27L29.6 44Z"), _outline("M20 23.6C20.6 19.4 22.2 17.4 24 17.4C25.8 17.4 27.4 19.4 28 23.6Z"),
+             _px(U(box(12, 43.6, 36, 45.8), box(15.6, 32.4, 32.4, 34.1))))
+    sail = U(box(23.1, 1.6, 24.9, 20), box(24.9, 2.6, 30, 15.8).difference(U(box(25.6, 6.6, 29, 7.6), box(25.6, 10.8, 29, 11.8))))
+    return [(body, "main"), (_px(U(*[rot(sail, a, (24, 20)) for a in (24, 114, 204, 294)], disc(24, 20, 2))), "main")]
+
+
+@charge("oath_hand")
+def _oath_hand():
+    def finger(x0, y0, x1, y1):
+        w = (x1 - x0) / 2
+        return LineString([(x0 + w, y0 + w), (x0 + w, y1)]).buffer(w)
+    g = U(_px(U(finger(19.3, 3.6, 24.4, 27), finger(25, 5.4, 30.1, 27), finger(13.6, 18.4, 18.7, 27), finger(8.4, 20.6, 13.1, 28),
+                box(12.6, 40.8, 31.2, 45.2))),
+          _outline("M30.4 27.6L36.2 17.4C37.4 15.6 41.4 17.4 40.6 19.8L35.4 31.6Z"),
+          _outline("M8.4 24.6H30.6L35.6 30.4C35.2 35.4 32.4 38.4 30.4 39.6H13.4C10.4 37.6 8.4 34 8.4 29.6Z"))
+    return [(g, "main")]
+
+
+@charge("canton_ring")
+def _canton_ring():
+    hand = affinity.scale(_oath_hand()[0][0], 0.6, 0.6, origin=(0, 0))
+    return [(hand, "main"), (U(*[disc(0.86 * math.cos(math.radians(k * 360 / 14 - 90)), 0.86 * math.sin(math.radians(k * 360 / 14 - 90)), 0.1)
+                                 for k in range(14)]), "main")]
+
+
+@charge("skis")
+def _skis():
+    ski = U(bar((0, -0.8), (0, 0.95), 0.13), LineString([(0, -0.78), (0.03, -0.9), (0.12, -1)]).buffer(0.05), box(-0.11, 0.0, 0.11, 0.2))
+    return [(U(rot(ski, 38), rot(mirror(ski), -38)), "main")]
+
+
+def _falcon_geom():
+    wing = _outline("M21.4 15.6C16.4 13.8 10.6 9.4 4.4 2.4C3 5.4 3 8.4 4.2 11L7.6 10.6C5.2 12.8 4.4 15.6 5 18.4L8.4 17.2C6.6 19.6 6.2 22.2 7 24.8"
+                    "L10.2 23C9 25.4 9 27.8 10.2 30L13 27.4C12.4 29.6 12.8 31.6 14.2 33.2L16.6 29.8C16.6 31.4 17.2 32.8 18.2 33.8L21 27.6Z")
+    legs = U(bar((21, 30.6), (16.8, 35.4), 1.8), bar((16.6, 35.6), (13.2, 36.2), 1.3), bar((16.6, 35.6), (14.4, 38.8), 1.3),
+             bar((16.6, 35.6), (17.2, 39.2), 1.3), disc(19.4, 34.6, 1.3))
+    legs = U(legs, affinity.scale(legs, -1, 1, origin=(24, 0)))
+    head = U(disc(23.8, 9.2, 3.7), Polygon([(20.8, 7.4), (15.8, 9.2), (18.2, 10.4), (18.4, 12.2), (21, 11)]))
+    return U(wing, mirror(wing), _outline("M24 12.4C27.6 14.6 28.4 22.6 26.8 30.4H21.2C19.6 22.6 20.4 14.6 24 12.4Z"),
+             _outline("M21.6 30L18.4 41.6L21.6 40.2L24 44.6L26.4 40.2L29.6 41.6L26.4 30Z"), _px(U(legs, head.difference(disc(22.4, 8.8, 0.8)))))
+
+
+@charge("falcon")
+def _falcon():
+    return [(_falcon_geom(), "main")]
+
+
+@charge("falcon_anchor")
+def _falcon_anchor():
+    f = affinity.translate(affinity.scale(_falcon_geom(), 0.62, 0.62, origin=(0, 0)), 0, -0.5)
+    a = affinity.translate(affinity.scale(_anchor()[0][0], 0.72, 0.72, origin=(0, 0)), 0, 0.42)
+    return [(a, "second"), (f.buffer(0.05), "cut"), (f, "main")]
+
+
+@charge("horseshoe")
+def _horseshoe():
+    shoe = arc(0, -0.08, 0.64, 128, 412, 0.32, 40)
+    nails = U(*[disc(0.64 * math.cos(math.radians(a)), -0.08 + 0.64 * math.sin(math.radians(a)), 0.055) for a in (160, 195, 230, 310, 345, 380)])
+    return [(shoe.difference(nails), "main")]
+
+
+@charge("sea_mine")
+def _sea_mine():
+    horns = U(*[rot(U(bar((0, -0.5), (0, -0.84), 0.12), disc(0, -0.86, 0.1)), a) for a in range(0, 360, 45)])
+    return [(U(disc(0, 0, 0.58), horns), "main"), (U(box(-0.58, -0.05, 0.58, 0.05), disc(0, 0, 0.17)), "second")]
+
+
 # ---------------------------------------------------------------- what a force is → which charges may stand for it
 
 RULES: list[tuple[str, list[str]]] = [
@@ -857,6 +1000,8 @@ def outline(kind: str) -> Polygon:
         return Polygon([(8, 12), (94, 60), (8, 108)])
     if kind == "square":
         return box(10, 12, 90, 108)
+    if kind == "oval":
+        return affinity.scale(disc(50, 60, 1, 32), 43, 52)
     if kind == "arch":
         return Polygon([(10, 112), (10, 45)] + [(50 + 40 * math.cos(math.radians(a)), 45 - 37 * math.sin(math.radians(a))) for a in range(180, -1, -10)] + [(90, 112)])
     if kind == "hexagon":
@@ -871,11 +1016,11 @@ def outline(kind: str) -> Polygon:
 # where the charge sits, by outline: (x0, y0, x1, y1)
 SAFE = {"heater": (24, 28, 76, 84), "roundel": (27, 37, 73, 83), "octagon": (24, 30, 76, 90), "tab": (24, 30, 76, 88),
         "gonfalon": (24, 26, 76, 80), "pennant": (16, 38, 58, 82), "square": (22, 26, 78, 90), "arch": (24, 36, 76, 96),
-        "hexagon": (26, 32, 74, 88), "lozenge": (30, 38, 70, 82), "french": (24, 28, 76, 88)}
+        "hexagon": (26, 32, 74, 88), "lozenge": (30, 38, 70, 82), "french": (24, 28, 76, 88), "oval": (24, 31, 76, 89)}
 # where a number goes: (x, y, size)
 NUMBER_AT = {"heater": (50, 22, 12), "roundel": (50, 89, 8), "octagon": (50, 24, 11), "tab": (50, 26, 11), "gonfalon": (50, 21, 11),
              "pennant": (60, 64, 10), "square": (50, 23, 12), "arch": (50, 32, 11), "hexagon": (50, 27, 11), "lozenge": (50, 34, 10),
-             "french": (50, 22, 12)}
+             "french": (50, 22, 12), "oval": (50, 26, 11)}
 
 
 # ---------------------------------------------------------------- colours
@@ -1066,7 +1211,21 @@ class Badge:
 def _tradition(trad: dict, st: str) -> dict:
     t = dict(trad.get("_default") or {})
     t.update(trad.get(st) or {})
+    t["family"] = st
     return t
+
+
+def family_of(f: dict, by_id: dict, trad: dict) -> str:
+    """The registry key of the tradition a force follows: its state's, or the one its state's `also` names for the tree
+    it belongs to (the Ilmaran Union's joint forces, whose cards hang in the four states where their staffs sit)."""
+    top, seen = f, {f["id"]}
+    while (p := top["force"].get("parent")) in by_id and p not in seen:
+        seen.add(p)
+        top = by_id[p]
+    for x in (trad.get(f["state"]) or {}).get("also") or []:
+        if re.search(x["match"], top["names"]["zh"]):
+            return x["tradition"]
+    return f["state"]
 
 
 def _service_of(f: dict, by_id: dict) -> dict:
@@ -1083,6 +1242,8 @@ def candidates(f: dict, t: dict) -> list[str]:
     out: list[str] = []
     for rx, names in t.get("rules", []) + RULES:
         if re.search(rx, text, re.I):
+            if isinstance(names, str):  # a rule with one charge and no list decides
+                return [names]
             out += [n for n in names if n not in out]
         if len(out) >= 3:
             break
@@ -1091,16 +1252,22 @@ def candidates(f: dict, t: dict) -> list[str]:
     return [n for n in out if n in C and n not in avoid] or ["star_ring"]
 
 
-def main_tops(by_id: dict) -> dict[str, str]:
-    """Each state's main top-level force: its armed forces as a whole, else its largest, ties by id."""
+def main_tops(by_id: dict, fam: dict | None = None, trad: dict | None = None) -> dict[str, str]:
+    """Each family's (state's) main top-level force: the one its tradition's `main` names, else its armed forces as a
+    whole, else its largest, ties by id."""
     out: dict[str, str] = {}
-    rank = lambda k: (by_id[k]["force"].get("type") == "armed_forces", by_id[k]["force"].get("strength") or 0)  # noqa: E731
+    fam = fam or {k: e["state"] for k, e in by_id.items()}
+
+    def rank(k):
+        rx = ((trad or {}).get(fam[k]) or {}).get("main")
+        return (bool(rx and re.search(rx, by_id[k]["names"]["zh"])), by_id[k]["force"].get("type") == "armed_forces",
+                by_id[k]["force"].get("strength") or 0)
     for k in sorted(by_id):
         if by_id[k]["force"].get("parent"):
             continue
-        cur = out.get(by_id[k]["state"])
+        cur = out.get(fam[k])
         if cur is None or rank(k) > rank(cur):
-            out[by_id[k]["state"]] = k
+            out[fam[k]] = k
     return out
 
 
@@ -1122,7 +1289,7 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
                 svc_colour = col
                 break
     # the field: level 0 the state's arms; below, the field varies with the force so siblings differ
-    st = f["state"]
+    st = t.get("family", f["state"])
     if main_top is None:
         main_top = main_tops(by_id).get(st, fid)
     if lv == 0 and fid == main_top:
@@ -1191,9 +1358,11 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
     # the charge, in whichever of metal, light and dark stands out best from what lies under it
     geoms = C[chosen]()
     safe = SAFE[shp_kind]
-    if shp_kind == "roundel" and lv >= 2 and number_of(f) is not None:
+    n = number_of(f)
+    numbered = n is not None and lv >= t.get("numbers_from", 2)
+    if shp_kind == "roundel" and numbered:
         safe = (safe[0] + 3, safe[1] - 1, safe[2] - 3, 78)
-    if lv >= 2 and shp_kind not in ("roundel",):
+    if (lv >= 2 or numbered) and shp_kind not in ("roundel",):
         safe = (safe[0] + 3, safe[1] + 6, safe[2] - 3, safe[3])
     placed = fit(geoms, safe, 0.98 if lv == 0 else 0.92)
     allg = unary_union([g for g, r in placed if r != "cut"])
@@ -1202,6 +1371,12 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
     tones = [metal, light, dark]
     main_c = max(tones, key=lambda c: contrast(c, under_c))
     sec_c = max([c for c in tones if c != main_c], key=lambda c: contrast(c, main_c))
+    if t.get("tones"):  # the tradition's own colours for a charge, wherever they stand out from the field
+        first, second = (pal[k] for k in t["tones"])
+        if contrast(first, under_c) >= MIN_CONTRAST:
+            main_c = first
+        if second != main_c and contrast(second, under_c) >= MIN_CONTRAST:
+            sec_c = second
     # a field divided under the charge: outline the charge (fimbriation) so it reads on every part of it
     parts = [(a, c) for a, c in under if a > 0.08 * allg.area]
     if len({c for _, c in parts}) > 1 or any(contrast(main_c, c) < MIN_CONTRAST for _, c in parts):
@@ -1213,7 +1388,7 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
         if role == "cut":
             b.layers.append((g, under_c))
         else:
-            b.layers.append((g, main_c if role == "main" else sec_c))
+            b.layers.append((g, main_c if role == "main" else metal if role == "metal" else sec_c))
     b.charge_geom = allg
     b.charge_colour, b.ground_colour = main_c, under_c
 
@@ -1244,8 +1419,7 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
     b.layers.append((shape.difference(shape.buffer(-rim_w)), rim_c))
 
     # the number
-    n = number_of(f)
-    if n is not None and lv >= 2:
+    if numbered:
         x, y, size = NUMBER_AT[shp_kind]
         style = t.get("numerals", "roman")
         s = chinese(n) if style == "chinese" else roman(n) if style == "roman" and n < 40 else str(n)
@@ -1275,15 +1449,25 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
         inner = disc(50, 60, 35, 48)
         rim_i = next(i for i, (g, c) in enumerate(b.layers) if g.equals(shape.difference(shape.buffer(-rim_w))))
         b.layers.insert(rim_i, (shape.difference(inner), t.get("ring_colour", dark)))
+        if t.get("ring_mark"):  # the family's own device at the foot of the ring, on a small disc of the field's colour
+            b.layers.append((disc(50, 100.6, 6.6), rim_c))
+            b.layers.append((disc(50, 100.6, 5.8), field))
+            for g, role in fit(C[t["ring_mark"]](), (45, 95.6, 55, 105.6)):
+                b.layers.append((_polys(g), metal if role == "metal" else light))
         lang = t.get("ring_lang", "en")
         names = [f["names"]["zh"]] if lang == "zh" else [f["names"]["en"].upper(), re.sub(r"\s*\(.*?\)|,.*$", "", f["names"]["en"]).upper(),
                                                           re.sub(r"\s+OF THE .*$|\s+OF .*$", "", f["names"]["en"].upper())]
         name = names[0]
         per = 1.0 if lang == "zh" else 0.62
-        size = 7.0
-        arc_len = math.pi * 37.6 * (200 / 360)
+        size = top_size = 7.0
+        arc_len, ring_path = math.pi * 37.6 * (200 / 360), "M12.4,60 A37.6,37.6 0 0 1 87.6,60"
+        if span := t.get("ring_span"):  # a longer arc, and the letters' true width (small capitals of a bold serif, spaced)
+            a = math.radians(span / 2)
+            dx, y0 = 37.6 * math.sin(a), 60 - 37.6 * math.cos(a)
+            arc_len, per, top_size = 2 * 37.6 * a, 0.8, 6.0  # clear of the broad rim of a top-level badge
+            ring_path = f"M{50 - dx:.1f},{y0:.1f} A37.6,37.6 0 {int(span > 180)} 1 {50 + dx:.1f},{y0:.1f}"
         for name in names:
-            size = 7.0
+            size = top_size
             while size > 4.6 and len(name) * size * per > arc_len:
                 size -= 0.2
             if len(name) * size * per <= arc_len:
@@ -1291,7 +1475,7 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
         if len(name) * size * per <= arc_len:
             rc = max([metal, light, dark], key=lambda c: contrast(c, t.get("ring_colour", dark)))
             pid = f"r{fid[-6:]}"
-            b.texts.insert(0, f'<defs><path id="{pid}" d="M12.4,60 A37.6,37.6 0 0 1 87.6,60"/></defs>'
+            b.texts.insert(0, f'<defs><path id="{pid}" d="{ring_path}"/></defs>'
                               f'<text font-family="Georgia, serif" font-size="{size:.1f}" font-weight="700" fill="{rc}" letter-spacing="0.4" text-anchor="middle">'
                               f'<textPath href="#{pid}" startOffset="50%">{_esc(name)}</textPath></text>')
     return b
@@ -1305,7 +1489,7 @@ def _esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def check(badges: dict[str, Badge], by_id: dict) -> list[str]:
+def check(badges: dict[str, Badge], by_id: dict, fam: dict | None = None) -> list[str]:
     """The checks the user asked for: none alike, nothing outside its outline, colours that stand apart, variety."""
     errs = []
     seen: dict[str, str] = {}
@@ -1328,7 +1512,7 @@ def check(badges: dict[str, Badge], by_id: dict) -> list[str]:
                 errs.append(f"{fid}: insignia charge {b.charge_name} too small ({share:.0%} of the badge)")
     by_state: dict[str, list[str]] = {}
     for fid, b in badges.items():
-        by_state.setdefault(by_id[fid]["state"], []).append(b.charge_name)
+        by_state.setdefault((fam or {}).get(fid, by_id[fid]["state"]), []).append(b.charge_name)
     for st, names in by_state.items():
         if len(names) >= 8:
             top, n = max(((x, names.count(x)) for x in sorted(set(names))), key=lambda p: p[1])
@@ -1354,8 +1538,9 @@ def build(entities: dict, out: Path | None = None) -> list[str]:
     trad = yaml.safe_load(REGISTRY.read_text(encoding="utf-8")) or {}
     forces = {k: e for k, e in entities.items() if e.get("kind") == "force"}
     # parents before children, in a stable order, so a battalion finds its parent's field
-    tops = main_tops(forces)
-    order = sorted(forces, key=lambda k: (forces[k]["state"], forces[k]["force"]["level"], tops.get(forces[k]["state"]) != k,
+    fam = {k: family_of(e, forces, trad) for k, e in forces.items()}
+    tops = main_tops(forces, fam, trad)
+    order = sorted(forces, key=lambda k: (fam[k], forces[k]["force"]["level"], tops.get(fam[k]) != k,
                                           forces[k]["force"].get("parent") or "", k))
     badges: dict[str, Badge] = {}
     drawn: set[str] = set()
@@ -1364,24 +1549,24 @@ def build(entities: dict, out: Path | None = None) -> list[str]:
     errs = []
     for fid in order:
         f = forces[fid]
-        t = _tradition(trad, f["state"])
+        t = _tradition(trad, fam[fid])
         if "colours" not in t:
-            msg = f"{f['state']}: no insignia tradition in world/registry/insignia.yaml"
+            msg = f"{fam[fid]}: no insignia tradition in world/registry/insignia.yaml"
             if msg not in errs:
                 errs.append(msg)
             continue
         try:
             # a badge that came out the same as one already drawn is drawn again with another salt (M266 review)
             for salt in range(8):
-                b = compose(f, forces, t, dict(taken), used.setdefault(f["state"], {}), tops.get(f["state"]), salt)
+                b = compose(f, forces, t, dict(taken), used.setdefault(fam[fid], {}), tops.get(fam[fid]), salt)
                 if b.svg() not in drawn:
                     break
-            b = compose(f, forces, t, taken, {}, tops.get(f["state"]), salt)  # the same badge, its choices recorded in `taken`
+            b = compose(f, forces, t, taken, {}, tops.get(fam[fid]), salt)  # the same badge, its choices recorded in `taken`
             badges[fid] = b
             drawn.add(b.svg())
         except Exception as ex:  # noqa: BLE001  a broken charge should name its force, not stop the build
             errs.append(f"{fid}: insignia could not be drawn ({ex!r})")
-    errs += check(badges, forces)
+    errs += check(badges, forces, fam)
     if out is not None:
         d = out / "insignia"
         d.mkdir(parents=True, exist_ok=True)

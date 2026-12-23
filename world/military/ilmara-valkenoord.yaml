@@ -1,0 +1,895 @@
+# Armed forces (M229): Grand Duchy of Valkenoord (div_cdmbhq). Two trees belong to the Union's joint forces, whose cards
+# hang where their headquarters stand: the Union Air Force (2019) and the Union Space Command (2028). Both answer to the
+# Joint General Staff in the Union District, use the one Union ladder of ranks and wear the one Union uniform; about half
+# of their officers come from the other states. The Grand Duchy's own forces are small and all-volunteer: the Grand Ducal
+# Guard, the Coast Guard (sea ranks) and the Volunteer Reserve, none commanded by anyone above colonel or captain. Zones:
+# the Coast Guard's two flotillas and the two reserve battalions; the Union's forces hold none.
+forces:
+  - id: mil_awret1
+    state: div_cdmbhq
+    type: service
+    names: {zh: "联盟空军", en: "Union Air Force", art-x-meersk: "Unieluchtmacht"}
+    founded: "2019.09"
+    hq: poi_fpkqk0
+    garrisons: [poi_fpkqk0, poi_cg91tk, poi_7gfym5]
+    strength: 11500
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "哈尔特穆特·索内斯特拉", en: "Hartmut Sonnestra"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "奥特索·蒂拉拉", en: "Otso Tiirala"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "约里斯·斯托尔肯霍弗", en: "Joris Storkenhof"}
+      - title: {zh: "作战部部长", en: "Director of Operations"}
+        name: {zh: "雷科·洛海宁", en: "Reko Lohenen"}
+      - title: {zh: "无人系统部部长", en: "Director of Unmanned Systems"}
+        name: {zh: "唐敏仪", en: "Tong Man Yee"}
+      - title: {zh: "装备与维修部部长", en: "Director of Equipment and Maintenance"}
+        name: {zh: "哈德维格·库诺森", en: "Hadewieg Kunosen"}
+      - title: {zh: "人员与训练部部长", en: "Director of Personnel and Training"}
+        name: {zh: "洛哈尔·瓦尔萨宁", en: "Lohar Varsanen"}
+      - title: {zh: "飞行安全监察长", en: "Inspector of Flight Safety"}
+        name: {zh: "埃莱奥诺拉·埃德斯马", en: "Eleonora Eddesma"}
+      - title: {zh: "情报处处长", en: "Head of Intelligence"}
+        name: {zh: "弗雷克·范布劳文达尔", en: "Freek van Blauwendal"}
+      - title: {zh: "航空医学处处长", en: "Head of Aviation Medicine"}
+        name: {zh: "伊萨克·普塞佩斯泰", en: "Iisak Puusepäste"}
+      - title: {zh: "空军军士长", en: "Sergeant Major of the Air Force"}
+        name: {zh: "西里·穆赖梅宁", en: "Siri Muuraimenen"}
+    motto: {zh: "十二分钟之内", en: "Within twelve minutes"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
+      en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
+      prompt: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, on the right sleeve a small national flag, one or two ribbon bars, a dark beret with a small round badge backed in sky blue"
+    equipment:
+      zh: "约 90 架有人战斗机分在四个中队，约 140 架无人作战飞机分在两个中队，另有运输机、加油机和预警机；战斗机可以各带四架无人僚机。没有轰炸机，没有核武器。"
+      en: "About 90 crewed fighters in four squadrons and about 140 unmanned combat aircraft in two, with transports, tankers and early-warning aircraft; each fighter can lead four unmanned wingmen. No bombers and no nuclear weapons."
+    notes:
+      zh: "岛上哪里出现不明飞机，值班飞行员要在十二分钟以内升空，联盟空军的格言就是从这条值班规定里抄来的。它 2019 年由王国、共和国和大公国三支空军合并而成，当时三家的无线电连不到一起，油枪有两种口径，头一年的主要战果是统一了螺丝。司令部设在大公国的尼维克，是各方都能接受的结果：两个大国谁也不愿把战斗机交给对方，大公国有跑道，没有野心。司令按惯例不由大公国人担任，前两任来自韦拉马和斯特罗姆兰，现任[[per_f7xg2p]]又是斯特罗姆兰人，王国的议员为此问过两次。\n11,500 人分在四个联队：两个战斗机联队管天空，一个无人作战飞机联队管远处，一个运输加油联队管其他人够不着的一切。作战上它听[[mil_161dbn]]的，舰队自己的飞机归[[mil_qsw57k]]，两家在梅里内姆外海演习时总要争谁先进场。2027 年以后有了雷冯籍的志愿者，多半在机务、救护和运输岗位，按中立议定书不飞岛外的作战任务。空军最难打的仗在地面上：尼维克市议会和它谈夜间训练已经谈了四年，2043 年的「安静上午」协议让训练飞机十点以前不起飞，飞行员说自己是全世界唯一睡得够的空军。"
+      en: "When an unidentified aircraft appears anywhere over the island, the pilots on alert must be airborne within twelve minutes, and the Union Air Force took its motto from that standing order. It was made in 2019 out of the air forces of the Kingdom, the Republic and the Grand Duchy, whose radios could not talk to one another and whose fuel nozzles came in two sizes; the chief victory of the first year was a common screw thread. Its headquarters went to Niewiek because everyone could live with that: neither large state would hand its fighters to the other, and the Grand Duchy had runways and no ambitions. By custom the commander is not a Valkenoorder. The first two came from Vellamaa and Stroomland, and as the present one, [[per_f7xg2p]], is a Stroomlander again, members of the Kingdom's parliament have twice asked why.\nIts 11,500 people serve in four wings: two of fighters for the sky overhead, one of unmanned combat aircraft for the distance, and one of transports and tankers for everything the others cannot reach. In operations it answers to the [[mil_161dbn]]; the fleet's own aircraft belong to [[mil_qsw57k]], and on exercises off Merinem the two always argue over who lands first. Volunteers from Revon have served since 2027, mostly in maintenance, medical and transport work, and under the neutrality protocol fly no combat missions off the island. The hardest battles are on the ground: the city council of Niewiek has been negotiating over night training for four years, and since the Quiet Mornings agreement of 2043 no training flight leaves before ten, which, the pilots say, makes theirs the only air force in the world that gets enough sleep."
+
+  - id: mil_hpxbga
+    state: div_cdmbhq
+    parent: mil_awret1
+    type: air_command
+    names: {zh: "联盟第1战斗机联队", en: "Union 1st Fighter Wing"}
+    founded: "2019.09"
+    hq: poi_cg91tk
+    garrisons: [poi_cg91tk]
+    strength: 2350
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "阿霍·奥赫拉拉", en: "Aho Ohrala"}
+    offices:
+      - title: {zh: "副联队长", en: "Deputy Wing Commander"}
+        name: {zh: "泰勒·霍恩", en: "Taylor Horn"}
+      - title: {zh: "机务大队长", en: "Commander, Maintenance Group"}
+        name: {zh: "卢西阿·艾克斯特拉", en: "Lusia Eikstra"}
+      - title: {zh: "联队军士长", en: "Wing Sergeant Major"}
+        name: {zh: "奥斯卡尔·范奥特博斯", en: "Oskar van Otterbos"}
+    motto: {zh: "先升空，后喝咖啡", en: "Airborne first, coffee after"}
+    equipment:
+      zh: "约 46 架双发战斗机，分在两个中队，常年各有两架挂弹值班；另有教练机和一个飞行模拟中心。"
+      en: "About 46 twin-engined fighters in two squadrons, two in each always armed on alert, with trainers and a simulator centre."
+    notes:
+      zh: "全岛的警报先在这个联队响。它驻在尼维克以西的维尔根达尔县，跑道铺在谷底最平的一段，两边是柳树和奶牛，下属两个中队一个就在本场，一个在德鲁芬贝格的葡萄坡后面。联队的前身是共和国空军的一个大队，2019 年连人带飞机搬来，老兵至今说这里的草太绿，夜里看不见跑道边线。\n奶牛受惊由基地赔钱，2048 年扩建机库时编筐人在老柳树上坐了九天，最后机库北移四十米，图纸上从此多了一道没有理由的弯。联队每年的平均升空时间是九分四十秒，贴在值班室门上；2044 年有一次拖到十三分钟，因为一头牛站在滑行道上，那次的报告如今是新飞行员入队读的第一份文件。"
+      en: "The island's alarms ring here first. The wing is in Wilgendal County, west of Niewiek, its runway on the flattest part of the valley floor between willows and dairy cows; of its two squadrons one shares the field and the other lies behind the vineyards of Druvenberg. It grew out of a group of the Republic's air force that moved here with its aircraft in 2019, and the old hands still say the grass is too green to see the runway edge at night.\nThe base pays for cows that take fright. When the hangars were enlarged in 2048 the basket weavers sat in an old row of willows for nine days, the building was shifted forty metres north, and the plans have had a bend in them ever since that no engineer can explain. The wing's average time to get airborne is nine minutes forty seconds and hangs on the duty-room door. Once, in 2044, it took thirteen, because a cow was standing on the taxiway, and the report on that is the first paper a new pilot is given to read."
+
+  - id: mil_7ba5tm
+    state: div_cdmbhq
+    parent: mil_hpxbga
+    type: other
+    names: {zh: "联盟第11战斗机中队", en: "Union 11th Fighter Squadron"}
+    founded: "2019.10"
+    hq: poi_cg91tk
+    garrisons: [poi_cg91tk]
+    strength: 900
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "迈克·范德梅勒", en: "Meike van der Möle"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "克雷塔·艾罗拉海", en: "Kreeta Airolahe"}
+      - title: {zh: "中队军士长", en: "Squadron Sergeant Major"}
+        name: {zh: "西蒙·范克洛肯布鲁克", en: "Simon van Klokkenbroek"}
+    motto: {zh: "真的来四架", en: "Four when it is real"}
+    equipment:
+      zh: "约 23 架双发战斗机，其中四架为双座教练型；每架可带四架无人僚机。"
+      en: "About 23 twin-engined fighters, four of them two-seat trainers, each able to lead four unmanned wingmen."
+    notes:
+      zh: "尼维克的居民能凭声音听出第 11 中队在干什么：训练起飞两架，真警报先两架再加两架，中队的口号就是这么来的。它负责岛的南半边和东面的洋面，一年拦截六十多次，多半是关了应答机的私人飞机，还有一次是一只挂着灯的气象气球，飞行员跟着它飞了二十分钟，回来只说「它不肯停」。\n中队与本地游戏公司关系很好，退役飞行员过去当顾问，公司则替中队的模拟器修画面。作为交换，飞行员每年秋天要在[[bld_d84ffs]]和职业选手打一场空战赛，八年里赢过一次。"
+      en: "People in Niewiek can tell by ear what the 11th is doing: two aircraft for training, two and then two more for a real alarm, which is where the squadron's motto comes from. It covers the southern half of the island and the ocean to the east and makes some sixty interceptions a year, mostly of private aircraft with their transponders off and once of a weather balloon with a lamp on it. The pilot followed it for twenty minutes and reported only that it refused to stop.\nThe squadron gets on well with the local games studios. They hire its retired pilots as advisers and mend the pictures in its simulators; in return the pilots meet professional players in an air-combat match in the [[bld_d84ffs]] each autumn, and have won once in eight years."
+
+  - id: mil_te76mm
+    state: div_cdmbhq
+    parent: mil_hpxbga
+    type: other
+    names: {zh: "联盟第12战斗机中队", en: "Union 12th Fighter Squadron"}
+    founded: "2019.11"
+    hq: poi_qx94z1
+    garrisons: [poi_qx94z1]
+    strength: 900
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "利斯克·范斯瓦尔滕纳克尔", en: "Lieske van Swartenakker"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "伊瑟·德斯特尔", en: "Jisse de Steur"}
+      - title: {zh: "中队军士长", en: "Squadron Sergeant Major"}
+        name: {zh: "萨拉·耶尔姆森", en: "Sara Jelmersen"}
+    motto: {zh: "绕开葡萄", en: "Mind the grapes"}
+    equipment:
+      zh: "约 23 架双发战斗机，机库半埋在山坡石墙后面；另有一部移动式短程雷达。"
+      en: "About 23 twin-engined fighters in hangars half sunk behind the hillside walls, with a mobile short-range radar."
+    notes:
+      zh: "第 12 中队驻在德鲁芬贝格以西的斯滕赫弗尔县，跑道两头都是果园，春天机械师要拿吹风机清进气道里的扁桃花瓣。它和酒农为气泡酒的事吵过，如今采收和装瓶的六个星期绕道飞行，每年收两百瓶酒，登记作「环境监测样品」，样品由军士长们负责检验，从来没有剩下的。\n中队的机库外墙是本县师傅垒的干石墙，不用灰浆，国防采购署验收时要一份抗爆计算书，师傅站上去跳了三下，算是交了卷。后来真做了试验，墙比混凝土的还结实，另外两个基地也来请他。"
+      en: "The 12th is in Steenhövel County, west of Druvenberg, with orchards at both ends of its runway, and in spring the mechanics clear almond petals from the air intakes with a hair dryer. It once quarrelled with the growers over their sparkling wine. Now it flies round the vineyards for the six weeks of picking and bottling and receives two hundred bottles a year, entered as environmental monitoring samples; the sergeants test the samples and none has ever been left over.\nThe outer walls of its hangars are dry stone, built without mortar by a local master. When the procurement inspectors asked for blast calculations he climbed up and jumped three times, and that was his answer. Later the walls were tested properly and proved stronger than concrete, and two other bases have since sent for him."
+
+  - id: mil_ckmeqt
+    state: div_cdmbhq
+    parent: mil_awret1
+    type: air_command
+    names: {zh: "联盟第2战斗机联队", en: "Union 2nd Fighter Wing"}
+    founded: "2019.09"
+    hq: poi_7gfym5
+    garrisons: [poi_7gfym5]
+    strength: 2350
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "布里特·范弗雷德奥格", en: "Britt van Vredeoog"}
+    offices:
+      - title: {zh: "副联队长", en: "Deputy Wing Commander"}
+        name: {zh: "哈内斯·范博芬胡克", en: "Hannes van Bovenhoek"}
+      - title: {zh: "机务大队长", en: "Commander, Maintenance Group"}
+        name: {zh: "迈穆·穆赖内拉", en: "Maimu Muurainela"}
+      - title: {zh: "联队军士长", en: "Wing Sergeant Major"}
+        name: {zh: "卡亚基·卡泰佩尔德", en: "Kajakki Kataipeld"}
+    motto: {zh: "桥头有人", en: "Someone is on the bridge"}
+    equipment:
+      zh: "约 44 架双发战斗机，分在两个中队；基地另有一座能抢修三国旧式飞机的大修车间。"
+      en: "About 44 twin-engined fighters in two squadrons, and a repair shop at the base that can still mend the three old air forces' aircraft."
+    notes:
+      zh: "1849 年王国和共和国在格拉弗布鲁格讲和，一百七十年后两国的战斗机停进了同一座机库，联队的入队仪式因此有一项是走过[[poi_h6e0a3]]，新兵按国籍从两头上桥，在桥中间握手。它守北半边的天空，下属两个中队分驻弗拉斯坎普县和比斯霍普斯沃尔德的林子后面。\n基地同村子定过收麻时不飞低空的约，2039 年有人忘了，两百吨亚麻飞到邻村，联队出动八百人捡了四天麻秆，捡回来的谁也认不出是哪一家的。那位忘事的调度员后来娶了村长的侄女，收麻的日历现在归他挂。"
+      en: "In 1849 the Kingdom and the Republic made peace in Graafbrugge, and a hundred and seventy years later their fighters were parked in one hangar. Joining the wing therefore includes a walk across [[poi_h6e0a3]]: recruits start from both ends according to nationality and shake hands in the middle. The wing guards the northern sky, with one squadron in Vlaskamp County and the other beyond the woods of Bisschopswold.\nThe base has an agreement with the villages not to fly low while the flax is lying out. In 2039 someone forgot, two hundred tonnes of flax blew into the next village, and eight hundred airmen spent four days picking up stalks nobody could tell apart. The controller who had forgotten later married the mayor's niece, and hanging up the flax calendar is now his job."
+
+  - id: mil_6g1exz
+    state: div_cdmbhq
+    parent: mil_ckmeqt
+    type: other
+    names: {zh: "联盟第21战斗机中队", en: "Union 21st Fighter Squadron"}
+    founded: "2019.10"
+    hq: poi_7gfym5
+    garrisons: [poi_7gfym5]
+    strength: 900
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "兰托佐·洛瓦林德拉", en: "Lantozo Lovarindra"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "阿布尔·斯希佩马", en: "Abel Schipema"}
+      - title: {zh: "中队军士长", en: "Squadron Sergeant Major"}
+        name: {zh: "罗萨·范米登港", en: "Rosa van Middenhaven"}
+    motto: {zh: "下面不是湖", en: "That is not a lake"}
+    equipment:
+      zh: "约 22 架双发战斗机，机腹改装过除冰设备，冬季轮流进驻北方机场。"
+      en: "About 22 twin-engined fighters fitted for de-icing, which take turns at northern airfields in winter."
+    notes:
+      zh: "六月亚麻开花，新飞行员总会在无线电里问下面是什么湖，管制员的标准答复成了第 21 中队的口号。中队冬天轮流派六架飞机去韦拉马的北岸值班，那边跑道结冰，地勤用热水和民歌对付，回来的人多半学会了三句哈尔维语，其中两句不能在教堂里说。\n2045 年 2 月，它的两架飞机在大雪中护送一架发动机停车的客机降落在洛希科斯克，机上一百六十三人平安落地，这是中队历史上最出名的一次出动，机舱里的孩子们画的画至今贴在简报室。"
+      en: "When the flax flowers in June new pilots always ask over the radio what lake that is, and the controllers' standard answer became the 21st's motto. In winter the squadron keeps six aircraft in turn on the north coast of Vellamaa, where the runways ice over and the ground crews fight back with hot water and folk songs. Most who go return with three sentences of Halvic, two of which cannot be spoken in church.\nIn February 2045 two of its fighters led an airliner with a dead engine down through a snowstorm to Lohikosk, and all 163 people on board got out unhurt. It is the squadron's best-known sortie, and the pictures the children on that flight drew are still pinned up in the briefing room."
+
+  - id: mil_95898j
+    state: div_cdmbhq
+    parent: mil_ckmeqt
+    type: other
+    names: {zh: "联盟第22战斗机中队", en: "Union 22nd Fighter Squadron"}
+    founded: "2019.12"
+    hq: poi_a5acs0
+    garrisons: [poi_a5acs0]
+    strength: 900
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "索菲阿·斯万科格", en: "Sofia Swaankoog"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "沃纳尔·奥克萨西尔德", en: "Vuonar Oksasild"}
+      - title: {zh: "中队军士长", en: "Squadron Sergeant Major"}
+        name: {zh: "蒂蒙·罗森曼", en: "Timon Rosenman"}
+    motto: {zh: "钟响之后", en: "After the bell"}
+    equipment:
+      zh: "约 22 架双发战斗机；基地在林间空地上，滑行道旁设有野鹿探测器。"
+      en: "About 22 twin-engined fighters; the base lies in a forest clearing, with deer detectors along the taxiways."
+    notes:
+      zh: "第 22 中队的飞行计划旁边挂着一本教会年历。它驻在比斯霍普斯沃尔德城北的林子里，和教会签过约，礼拜天上午和葬礼时不飞，值班表由一位军士长每周同主教座堂的司事核对。有一回警报压过了弥撒，中队长去道歉，领到的处罚是听完一整场布道，全中队陪着去了一半，另一半值班，抽签时没有人承认自己希望抽中哪一种。\n林子里的鹿不签约，2047 年一头公鹿在跑道上站了一刻钟，两架飞机只好在天上转圈。此后每天黄昏有一名机械师骑马巡场，马是向林场借的退役马，编制表上写作「驱离设备」。"
+      en: "Beside the 22nd's flying programme hangs a church calendar. The squadron lives in the woods north of Bisschopswold and has an agreement with the Church not to fly on Sunday mornings or during funerals; every week a sergeant major goes over the roster with the cathedral sexton. Once an alarm drowned out a Mass, the squadron commander went to apologise and was sentenced to sit through a full sermon. Half the squadron went along and the other half stayed on alert, and when they drew lots nobody would say which he was hoping for.\nThe deer have signed nothing. In 2047 a stag stood on the runway for a quarter of an hour while two aircraft circled overhead. Since then a mechanic has ridden round the field every dusk on a pensioned forestry horse, listed in the establishment as dispersal equipment."
+
+  - id: mil_5w1qvh
+    state: div_cdmbhq
+    parent: mil_awret1
+    type: air_command
+    names: {zh: "联盟第3无人作战飞机联队", en: "Union 3rd Unmanned Combat Air Wing"}
+    founded: "2042.04"
+    hq: poi_df3k6j
+    garrisons: [poi_df3k6j]
+    strength: 2100
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "约赫姆·叙德拉克尔", en: "Jochem Süderakker"}
+    offices:
+      - title: {zh: "副联队长", en: "Deputy Wing Commander"}
+        name: {zh: "安托尼·库斯佩尔德", en: "Anttoni Kuuspeld"}
+      - title: {zh: "无人机技术大队长", en: "Commander, Unmanned Aircraft Engineering Group"}
+        name: {zh: "阿尼卡·范格罗特鲁格", en: "Annika van Grooterug"}
+      - title: {zh: "联队军士长", en: "Wing Sergeant Major"}
+        name: {zh: "弗里索·斯万多尔普", en: "Friso Swaandorp"}
+    motto: {zh: "人在回路里", en: "A human in the loop"}
+    equipment:
+      zh: "约 140 架喷气式无人作战飞机，分在两个中队；每个中队八个地面控制舱，开火须由两名军官分别确认。"
+      en: "About 140 jet-powered unmanned combat aircraft in two squadrons, each with eight ground control cabins; two officers must separately confirm any shot."
+    notes:
+      zh: "2042 年这个联队开进罗森霍弗城北的伊门达尔县时，欢迎它的是三万箱蜜蜂。养蜂人说机群一飞蜂就迷路，军方请昆虫学家查了两年，把飞行高度提到九百米，院子里也自己养了十二箱，由[[per_ynkkyb]]照看，产的蜜贴着部队番号卖给食堂。\n它是联盟空军里最年轻、平均年龄也最小的联队，2,100 人里会开飞机的不到一成。飞机自己起降、编队、躲避天气，但条例第一条写着人在回路里：任何武器都要两名军官各按一次确认，机器只能建议。雷冯的代表曾在理事会追问这条能不能写进条约，至今没有谈成，联队把它刻在了大门上。与它分工的两个无人机联队归[[mil_3d0wqj]]，管侦察和电子战，不带弹。"
+      en: "When this wing moved into Immendal County, north of Rosenhove, in 2042, thirty thousand hives of bees were there to meet it. The beekeepers said the aircraft made the bees lose their way. After an entomologist had spent two years on the question the wing raised its flying height to 900 metres, and it now has twelve hives of its own, looked after by [[per_ynkkyb]], whose honey goes to the canteen under the unit's number.\nIt is the newest wing of the Union Air Force and has the youngest people; of its 2,100 fewer than one in ten can fly an aircraft. The machines take off, land, keep formation and dodge weather by themselves, but the first article of its regulations says that a human stays in the loop: two officers must each confirm before any weapon is released, and the machine may only advise. Revon's delegates have asked the Council to put that into a treaty. Nothing has been agreed, so the wing has had it carved over its gate. The two other unmanned wings, for reconnaissance and electronic warfare, carry no weapons and belong to the [[mil_3d0wqj]]."
+
+  - id: mil_w3xepm
+    state: div_cdmbhq
+    parent: mil_5w1qvh
+    type: other
+    names: {zh: "联盟第31无人作战飞机中队", en: "Union 31st Unmanned Combat Air Squadron"}
+    founded: "2042.05"
+    hq: poi_df3k6j
+    garrisons: [poi_df3k6j]
+    strength: 800
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "纳奥米·沃尔特森", en: "Naomi Woltersen"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "多拉·梅莱", en: "Dora Möleing"}
+      - title: {zh: "中队军士长", en: "Squadron Sergeant Major"}
+        name: {zh: "尤斯·伊尔韦宁", en: "Juss Ilvenen"}
+    motto: {zh: "两个人都点头", en: "Both must nod"}
+    equipment:
+      zh: "约 70 架喷气式无人作战飞机和八个地面控制舱，可伴随战斗机作僚机，也可单独巡逻十四小时。"
+      en: "About 70 jet-powered unmanned combat aircraft and eight ground control cabins; the aircraft fly as wingmen to fighters or patrol alone for fourteen hours."
+    notes:
+      zh: "第 31 中队的控制舱没有窗户，墙上贴着花农送的日历，提醒里面的人外面是几月。它给两个战斗机联队当僚机，也替[[mil_0kpg89]]在西面洋上巡逻，一班六小时，两名军官隔着一道玻璃坐，开火要两人都点头，条例规定不许互相劝说。\n养蜂人的投诉电话直接接到中队值班室，2044 年以来共四百一十一通，最近一年只有九通，其中三通是来问天气的。每年拍卖花车游行，中队派一架退役机身上街，插满次品玫瑰，由最年轻的士兵坐在里面挥手，八十岁以上的老人说它比飞的时候好看。"
+      en: "The 31st's control cabins have no windows, and on their walls hang calendars from the flower growers to remind those inside what month it is. The squadron flies wingmen for both fighter wings and patrols the western ocean for the [[mil_0kpg89]]. A shift is six hours. Two officers sit on either side of a sheet of glass, both must nod before a shot, and the rules forbid either to persuade the other.\nThe beekeepers' complaints line rings in the duty room: 411 calls since 2044, only nine in the past year, three of them to ask about the weather. For the May flower parade the squadron sends a retired airframe stuck all over with second-grade roses, its youngest soldier waving from inside, and the over-eighties say it looks better than it ever did in the air."
+
+  - id: mil_fwca1d
+    state: div_cdmbhq
+    parent: mil_5w1qvh
+    type: other
+    names: {zh: "联盟第32无人作战飞机中队", en: "Union 32nd Unmanned Combat Air Squadron"}
+    founded: "2043.03"
+    hq: poi_b3szqx
+    garrisons: [poi_b3szqx]
+    strength: 800
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "阿图·萨马尔萨尔姆", en: "Aatu Sammalsalm"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "伊萨布尔·范吕特堡", en: "Isabel van Lütteborg"}
+      - title: {zh: "中队军士长", en: "Squadron Sergeant Major"}
+        name: {zh: "李佩琪", en: "Lee Pui Kei"}
+    motto: {zh: "逆风起飞", en: "Off into the wind"}
+    equipment:
+      zh: "约 70 架喷气式无人作战飞机，其中十二架为海上型，机体涂防盐蚀涂层；八个地面控制舱。"
+      en: "About 70 jet-powered unmanned combat aircraft, twelve of them a maritime type coated against salt, and eight ground control cabins."
+    notes:
+      zh: "韦斯特丁的风一年有两百天超过每秒十五米，第 32 中队就是冲着它来的：在这里练过侧风着陆的飞机，到哪里都落得下。沙子是另一回事，头一个冬天报废了十九台发动机，后来用了冲浪店老板的主意，进气口罩上一层旧帆布，每天换。\n飞机过海豹湾不得低于六百米，海豹至今没有抬过头。剧组常来商量借飞机，中队只借过一次，片子里它演外星人的船，首映那天全中队买票去看，字幕上写着「感谢西边的风」。放牧滩羊的人倒占了便宜，跑道围栏里草长得最好，每年七月开门让羊进去吃三天。"
+      en: "On two hundred days a year the wind at Westerduun passes fifteen metres a second, and that is why the 32nd came: an aircraft that has learned crosswind landings here can land anywhere. Sand is another matter. It ruined nineteen engines in the first winter, until the owner of a surf shop suggested covering the intakes with old sailcloth, which is now changed daily.\nAircraft must keep above 600 metres over the seal bay, where no seal has yet looked up. Film crews often ask to borrow one. The squadron agreed once, its aircraft played a ship from another world, and on the first night everyone bought a ticket and read in the credits: with thanks to the west wind. The shepherds have done well out of it, since the best grass on the coast grows inside the runway fence and the gate is opened to their sheep for three days each July."
+
+  - id: mil_t5k93g
+    state: div_cdmbhq
+    parent: mil_awret1
+    type: air_command
+    names: {zh: "联盟第4运输加油联队", en: "Union 4th Transport and Tanker Wing"}
+    founded: "2019.09"
+    hq: poi_hxz1z7
+    garrisons: [poi_hxz1z7]
+    strength: 2350
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "奎因·菲利普斯", en: "Quinn Phillips"}
+    offices:
+      - title: {zh: "副联队长", en: "Deputy Wing Commander"}
+        name: {zh: "埃迪特·科特卡凯宁", en: "Eedit Kotkakainen"}
+      - title: {zh: "机务大队长", en: "Commander, Maintenance Group"}
+        name: {zh: "莱菲纳·德武尔弗", en: "Levina de Wulf"}
+      - title: {zh: "联队军士长", en: "Wing Sergeant Major"}
+        name: {zh: "希德·波佩马", en: "Hidde Poppema"}
+    motto: {zh: "谁都要坐我们的", en: "Everyone needs a lift"}
+    equipment:
+      zh: "约 30 架四发和双发运输机、11 架加油机、4 架医疗运输机；安克维克的跑道一头伸进港湾。"
+      en: "About 30 four- and two-engined transports, 11 tankers and four ambulance aircraft; the runway at Ankerwiek runs out into the harbour."
+    notes:
+      zh: "战斗机飞行员上报纸，运输机飞行员上过世界上大部分地方，这是第 4 联队自己的说法。它的跑道伸在安克维克港边，和大公国海岸警卫队的码头只隔一道栏杆，降落时要先看邮轮的烟囱在哪里。2022 年起，联盟派往安巴罗的分队由它运送，每两周一班；2026 年后又加上维德拉的下谷停火线，野战医院的帐篷、血浆和邮件都走这条线，中途在塞韦尔纳加油。\n联队还管岛上的急事：2031 年图利瓦尔火山喷发，它四天里从北方运出六千二百人和一座动物园的雪鸮。邮件里禁止寄罗森霍弗的玫瑰酱，因为有一回在一万米高空炸了瓶，那架飞机香了整整一年，机组却不肯换机。"
+      en: "Fighter pilots get into the newspapers and transport pilots have got into most of the world: so says the 4th Wing. Its runway runs out beside the harbour of Ankerwiek, a railing away from the quay of the Grand Duchy's Coast Guard, and before landing one checks where the cruise ships' funnels are. Since 2022 it has carried the Union's detachment to and from Ambaro every two weeks. After 2026 came the Lower Valley ceasefire line on Vedra, and the field hospital's tents, plasma and letters all go that way, refuelling in Severna.\nIt also handles emergencies at home. When Tulivaar erupted in 2031 it flew 6,200 people out of the north in four days, together with a zoo's snowy owls. Rosenhove rose jam is banned from the mail, because a consignment once burst at 10,000 metres. That aircraft smelled of roses for a year, and its crew refused to change to another."
+
+  - id: mil_kh1rx4
+    state: div_cdmbhq
+    parent: mil_t5k93g
+    type: other
+    names: {zh: "联盟第41运输机中队", en: "Union 41st Transport Squadron"}
+    founded: "2019.10"
+    hq: poi_hxz1z7
+    garrisons: [poi_hxz1z7]
+    strength: 900
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "马蒂尔德·范罗森梅尔", en: "Matilde van Rosenmeer"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "苏萨纳·梅文沃尔德", en: "Susanna Möwenwold"}
+      - title: {zh: "中队军士长", en: "Squadron Sergeant Major"}
+        name: {zh: "尼拉·雷沃斯泰", en: "Niila Revoste"}
+    motto: {zh: "带你去，也带你回", en: "There and back"}
+    honours:
+      - {zh: "和平使命奖章（集体，2032，安巴罗和下谷空运十年）", en: "Peace Mission Medal (collective, 2032, for ten years of flights to Ambaro and the Lower Valley)"}
+    equipment:
+      zh: "约 30 架运输机，其中 9 架四发远程型；4 架可在两小时内改装成空中病房。"
+      en: "About 30 transports, nine of them four-engined and long-range; four can be turned into flying wards within two hours."
+    notes:
+      zh: "第 41 中队的航线图上有两条粗线，一条去安巴罗，一条去下谷，线上的每一个加油点，老机组都知道哪家食堂的汤能喝。它给[[mil_6sxjav]]运医院，也给观察员运圣诞树，2033 年有一棵在风里丢了顶，下谷的瑞士结至今系在那截断口上。\n中队的规矩是派出去的人由同一架飞机、最好是同一个机组接回来，口号就是这个意思。2029 年安巴罗机场因沙暴关闭三天，机长宁可在停机坪上睡三夜，也没有让别的飞机来接那批人，事后吃了一个处分，也收到四十七张明信片。"
+      en: "Two thick lines run across the 41st's route map, one to Ambaro and one to the Lower Valley, and the old crews know at every fuel stop on them whose canteen has soup worth eating. The squadron carries hospitals for the [[mil_6sxjav]] and Christmas trees for the observers; one lost its top in the wind in 2033, and the ribbon tied round the break is still there.\nIts rule is that people are fetched home by the aircraft that took them out, if possible by the same crew, and that is what the motto means. In 2029 a sandstorm shut Ambaro airport for three days, and the captain slept three nights on the apron sooner than let another aircraft collect his passengers. It earned him a reprimand and forty-seven postcards."
+
+  - id: mil_tvb31t
+    state: div_cdmbhq
+    parent: mil_t5k93g
+    type: other
+    names: {zh: "联盟第42加油机中队", en: "Union 42nd Tanker Squadron"}
+    founded: "2020.02"
+    hq: poi_qp5q2z
+    garrisons: [poi_qp5q2z]
+    strength: 900
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "菲奥莱特·鲁尔曼", en: "Violet Roerman"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "海艾卡·库斯耶尔夫", en: "Heaika Kuusjärv"}
+      - title: {zh: "中队军士长", en: "Squadron Sergeant Major"}
+        name: {zh: "伊内斯·伦特里亚", en: "Inés Rentería"}
+    motto: {zh: "慢慢来，油够", en: "Easy now, there is plenty"}
+    equipment:
+      zh: "11 架加油机，可用硬管和软管两种方式加油；4 架医疗运输机。"
+      en: "Eleven tankers able to refuel by boom or hose, and four ambulance aircraft."
+    notes:
+      zh: "首都国际机场的南头有一排灰色机库，旅客从舷窗里看见加油机，常以为是哪家廉价航空。第 42 中队 2020 年住进来，每年付给机场的租金是一个联盟马克，外加冬天替民航除冰。加油要在二百米每秒的速度里把两架飞机靠到二十米以内，机组说话因此都慢，格言是当年一位操作员对紧张的战斗机新手说的。\n中队还养着四架医疗运输机，全岛的器官移植夜里多半由它们送，2049 年运了九十三次，最快的一颗心脏从苏西冯到赫尔托格斯港用了两小时零五分，交接单上写的品名是「急件」。"
+      en: "At the southern end of the capital's international airport stands a row of grey hangars, and passengers who see the tankers from their windows often take them for some cheap airline. The 42nd moved in in 2020 and pays the airport one Union mark a year, plus de-icing for the civil flights in winter. Refuelling means bringing two aircraft within twenty metres of each other at two hundred metres a second. Its crews speak slowly as a result, and the motto is what an operator once told a nervous fighter pilot on his first attempt.\nThe squadron also keeps four ambulance aircraft, which fly most of the island's transplant organs by night, ninety-three times in 2049. The fastest heart went from Susivuon to Hertogshaven in two hours and five minutes; on the delivery note the goods were described as urgent mail."
+
+  - id: mil_014mn9
+    state: div_cdmbhq
+    type: command
+    names: {zh: "联盟航天司令部", en: "Union Space Command", art-x-meersk: "Unieruimtecommando"}
+    founded: "2028.06"
+    hq: poi_3hv66f
+    garrisons: [poi_3hv66f, poi_njeje3, poi_bgdf2k]
+    strength: 4000
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "萨穆埃尔·范德赖格尔", en: "Samuel van der Reiger"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "马诺·胡马拉宁", en: "Maano Humalanen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "耶勒·范温特维克", en: "Jelle van Winterwiek"}
+      - title: {zh: "轨道作战处处长", en: "Head of Orbital Operations"}
+        name: {zh: "罗布特·里特费尔德", en: "Robbert Rietveld"}
+      - title: {zh: "航天局联络处处长", en: "Head of Liaison with the Space Agency"}
+        name: {zh: "尤利阿·斯托尔肯迪克", en: "Julia Storkendiek"}
+      - title: {zh: "司令部军士长", en: "Command Sergeant Major"}
+        name: {zh: "本特·巴伦德森", en: "Bente Barendsen"}
+    motto: {zh: "抬头，数一数", en: "Look up and count"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
+      en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
+      prompt: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, on the right sleeve a small national flag, one or two ribbon bars, a dark beret with a small round badge backed in dark blue"
+    equipment:
+      zh: "导航、通信、侦察三个卫星星座共约 340 颗在轨卫星，用「信天翁」可重复使用火箭补网；光学和雷达监视站各若干座。没有反卫星武器，2030 年理事会决议禁止研制。"
+      en: "Three constellations for navigation, communications and reconnaissance, about 340 satellites in orbit, replenished by the reusable Albatross rocket, with optical and radar surveillance stations. It has no anti-satellite weapons, whose development a Council resolution of 2030 forbids."
+    notes:
+      zh: "联盟航天司令部的楼一半埋在土里，门口没有招牌，出租车司机却都认得，因为只有那里限速二十。它随 2028 年的《星角公约》成立，和[[bld_qbkppe]]用同一片海岬、同一个发射场、同一个食堂，桌子却分成能聊的和不能聊的两边。航天局管民用和科研卫星，司令部管三个星座：给全岛报时和定位的导航星座，连着舰队和岛外分队的通信星座，还有不大谈论的侦察星座。\n4,000 人里穿军装的工程师占六成，四国都有。司令按公约由大公国人担任，这是大公国让出其他几处机构换来的，现任[[per_0qc609]]从联队通信排长干起。它没有能打掉别人卫星的武器，2030 年的理事会决议不许研制，它的办法是看得清、补得快：坏掉一颗卫星，平均九天就有新的顶上。2048 年海上平台回收失败以后，韦拉马的「海星号」不再催着要军用载荷的份额，争论停了，没有结束。渔民要让出海面时由航天局赔钱，司令部赔的是另一样东西：每年发射日请他们全家坐第一排。"
+      en: "The Union Space Command's building is half buried and has no sign, but every taxi driver knows it, because it is the only place with a limit of twenty. It was set up under the Sterrenhoek Convention of 2028 and shares a headland, a launch site and a canteen with the [[bld_qbkppe]], though the canteen's tables are divided into those where one may talk shop and those where one may not. The agency runs civil and scientific satellites. The command runs three constellations: one that gives the island its time and position, one that links the fleet and the detachments abroad, and one for reconnaissance that is seldom discussed.\nSix in ten of its 4,000 people are engineers in uniform, from all four states. The convention gives the command to a Valkenoorder, in exchange for institutions the Grand Duchy let go elsewhere, and the present one, [[per_0qc609]], began as a signals platoon leader. It has no weapon that could destroy another's satellite, since the Council forbade the development of any in 2030; its method is to see clearly and replace quickly, and a dead satellite is made good in nine days on average. After the failed recovery at sea in 2048 Vellamaa stopped pressing for a share of military payloads for its platform, so the argument is suspended rather than settled. When fishermen must clear the water the agency pays them. The command offers something else, a front-row seat for the whole family on Launch Day."
+
+  - id: mil_775cd0
+    state: div_cdmbhq
+    parent: mil_014mn9
+    type: regiment
+    names: {zh: "联盟发射与靶场团", en: "Union Launch and Range Regiment"}
+    founded: "2028.09"
+    hq: poi_njeje3
+    garrisons: [poi_njeje3, poi_xshqh3]
+    strength: 950
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "耶雷米阿斯·图伊宁", en: "Jeremias Tuining"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "菲利帕·克利费马", en: "Filippa Klifema"}
+      - title: {zh: "靶场安全主任", en: "Range Safety Officer"}
+        name: {zh: "耶瑟·梅宁加", en: "Jesse Menninga"}
+      - title: {zh: "军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "尤利乌斯·哈弗曼", en: "Julius Haverman"}
+    motto: {zh: "能发，不能发", en: "Go, or no go"}
+    equipment:
+      zh: "四座发射台的军用测控、加注和警戒设备，两座测量雷达，一个直升机小队；火箭由航天局和厂家提供。"
+      en: "Military tracking, fuelling and security equipment for four launch pads, two instrumentation radars and a helicopter flight; the rockets come from the agency and the manufacturers."
+    notes:
+      zh: "倒计时停在四分钟是这个团最常干的事。发射与靶场团管军用载荷的加注、海面和空域的清场，还管一条谁也不能替它决定的权力：安全主任说不能发，就不能发，将军在场也一样。2046 年的停工以后，工会签字和军方签字放在同一张表上，两支笔拴在一根绳上。\n团里 950 人，一年陪着发射场跑九十多次流程，亲自负责的有二十几次。四月到六月一天只准一次发射，时间由看鸟的人排，团里专设一名联络军官，每年三月跟着鸟类学家上崖数巢，2049 年数出十九对，他写进了作战日志。助推器落地的音爆常把民宅的玻璃震出裂纹，团里有一本玻璃尺寸册，比区政府的齐全。"
+      en: "Holding the count at four minutes is what this regiment does most. It fuels military payloads, clears the sea and the air, and has one power nobody can exercise for it: if the range safety officer says no, there is no launch, whichever general is standing by. Since the strike of 2046 the union signs on the same sheet as the military, with two pens tied to one string.\nIts 950 people go through the routine of more than ninety launches a year and are themselves responsible for some twenty. From April to June only one launch a day is allowed, at an hour set by the birdwatchers, so the regiment has a liaison officer who climbs the cliffs with the ornithologist each March. In 2049 they counted nineteen pairs of falcons, and he entered it in the operations log. Returning boosters often crack windows with their sonic booms, and the regiment keeps a register of window sizes more complete than the town hall's."
+
+  - id: mil_v8thg3
+    state: div_cdmbhq
+    parent: mil_014mn9
+    type: regiment
+    names: {zh: "联盟卫星运行团", en: "Union Satellite Operations Regiment"}
+    founded: "2029.03"
+    hq: poi_3hv66f
+    garrisons: [poi_3hv66f]
+    strength: 900
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "伊里斯·乌贝斯马", en: "Iris Ubbesma"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "阿布里尔·贝塞拉", en: "Abril Becerra"}
+      - title: {zh: "侦察星座主任", en: "Head of the Reconnaissance Constellation"}
+        name: {zh: "卢利克·劳达宁", en: "Luulik Raudanen"}
+      - title: {zh: "军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "约里特·德兰斯", en: "Jorrit de Lans"}
+    motto: {zh: "每九十五分钟见一面", en: "We meet every ninety-five minutes"}
+    equipment:
+      zh: "约 340 颗在轨卫星和一座主控中心、一座备份控制室；机动燃料余量每日核算。"
+      en: "About 340 satellites in orbit, a main control centre and a standby control room; manoeuvring fuel is reckoned daily."
+    notes:
+      zh: "近地轨道上的卫星绕地球一圈约九十五分钟，卫星运行团的值班也照着这个数排，吃饭、换岗、上厕所都要赶在两次过顶之间。它在半埋的司令部大楼最底一层，管三个星座的轨道、电量和健康，工作像在养三百四十头看不见的牛，这话是一位农家出身的班长说的，后来印在杯子上。\n卫星快要失效时，团里要替它选一条坠落的路线，按惯例落在南太平洋无人处。2045 年有一颗备用星在失联十四个月后自己醒来，报的第一组数据是电量充足，值班员在日志里写「早上好」，被要求重写，新版写的是「早上好，07 号」。侦察星座那间屋子另有一道门，团里的人对门后的事一律回答「在看云」。"
+      en: "A satellite in low orbit goes round the Earth in about ninety-five minutes, and the Satellite Operations Regiment lives by that number: meals, reliefs and visits to the lavatory all have to fit between two passes. On the lowest floor of the half-buried headquarters it looks after the orbits, batteries and health of three constellations. A sergeant from a farming family said it was like keeping 340 cows one never sees, and that is now printed on the mugs.\nWhen a satellite nears its end the regiment picks the path of its fall, by custom into an empty part of the South Pacific. In 2045 a spare woke by itself after fourteen months of silence and sent as its first message that its batteries were full. The controller wrote 'good morning' in the log, was told to do it again, and wrote 'good morning, number 07'. The reconnaissance room has a second door, and asked what is behind it everyone in the regiment says they are watching clouds."
+
+  - id: mil_jph5vk
+    state: div_cdmbhq
+    parent: mil_014mn9
+    type: regiment
+    names: {zh: "联盟太空监视团", en: "Union Space Surveillance Regiment"}
+    founded: "2030.05"
+    hq: poi_bgdf2k
+    garrisons: [poi_bgdf2k, poi_qxn3rk]
+    strength: 700
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "约苏阿·西尼兰德", en: "Joosua Sinirand"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "塞特·扎尔明", en: "Set Zalming"}
+      - title: {zh: "碎片编目科科长", en: "Head of Debris Cataloguing"}
+        name: {zh: "约埃尔·奥克萨拉克斯", en: "Joel Oksalaks"}
+      - title: {zh: "军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "菲克托尔·洛德维克森", en: "Viktor Lodewieksen"}
+    motto: {zh: "四万零一", en: "Forty thousand and one"}
+    equipment:
+      zh: "光屿的十二面天线、四台光学望远镜和一部激光测距仪，南角雷达站的共用数据；碎片目录四万余条。"
+      en: "Twelve dishes, four optical telescopes and a laser rangefinder on Lichtoog, shared data from the South Cape radar, and a catalogue of more than 40,000 objects."
+    notes:
+      zh: "太空监视团的工作是数垃圾。光屿的天线和望远镜每晚清点绕着地球飞的碎片，目录里已经有四万多条，最小的像一颗核桃，最有名的是一只扳手，团里给它起名「皮特尔」，每年替它过生日。两个物体要是会撞上，团里提前三天打电话，不论卫星是哪国的，中国和美国的值班员都熟悉这个号码。\n700 人占了全岛人口的百分之一，三年一任，许多人任满不走。塔村区不许有微波炉，兵营食堂因此保留着全军最后一位专职热饭的炊事兵。南面的[[poi_qxn3rk]]也归它驻守，那部雷达看的是大气层以内的东西，数据直接送给雷冯的[[mil_172x0v]]，两个团为一片云究竟是云还是目标，一年要通两百多次电话。"
+      en: "The Space Surveillance Regiment counts rubbish. Every night the dishes and telescopes of Lichtoog go through the debris circling the Earth. The catalogue has passed 40,000 entries, the smallest the size of a walnut and the most famous a spanner, which the regiment has christened Pieter and whose birthday it keeps. If two objects are going to collide it telephones three days ahead, whoever owns them, and the duty officers in China and the United States both know the number.\nIts 700 people make up one in a hundred of the island's population. A posting lasts three years and many never leave. Since microwave ovens are not allowed in Tower Village the canteen has the last cook in the joint forces whose sole duty is warming things up. The regiment also garrisons the [[poi_qxn3rk]], whose radar watches what is inside the atmosphere and feeds the [[mil_172x0v]] in Revon. The two regiments telephone each other some two hundred times a year over whether a cloud is a cloud."
+
+  - id: mil_z8v6jc
+    state: div_cdmbhq
+    parent: mil_014mn9
+    type: regiment
+    names: {zh: "联盟导航与通信团", en: "Union Navigation and Communications Regiment"}
+    founded: "2031.02"
+    hq: poi_yqjdax
+    garrisons: [poi_yqjdax]
+    strength: 700
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "普伦·范温特沃尔德", en: "Pleun van Winterwold"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "梅里图利·苏穆科斯克", en: "Meri-Tuuli Sumukosk"}
+      - title: {zh: "导航授时科科长", en: "Head of Navigation and Timing"}
+        name: {zh: "冼家乐", en: "Sin Ka Lok"}
+      - title: {zh: "军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "埃斯特尔·利赫特胡克", en: "Ester Lichthoek"}
+    motto: {zh: "现在是几点", en: "What time is it now"}
+    equipment:
+      zh: "导航星座地面主钟六台、通信星座关口站四座、机动卫星站二十四套，配给舰队、陆军和岛外分队。"
+      en: "Six master clocks for the navigation constellation, four gateway stations for the communications constellation and twenty-four mobile satellite terminals for the fleet, the army and detachments abroad."
+    notes:
+      zh: "岛上每一部手机、每一列高铁、每一笔银行转账用的时间，都从菲尔胡克一栋不起眼的白楼里来。导航与通信团守着六台原子钟，每天和凯洛瓦尔的[[poi_gt5s5h]]对一次，2041 年两边差了十亿分之四秒，吵了三个月，最后发现是一段电缆晒热了，变长了一点。\n通信是另一半活。团里的机动站跟着分队去安巴罗和下谷，士兵往家里打的视频电话也走这条线，每人每周四十分钟，圣诞节不限。M7 和 L7 两套标准吵了六年，团里的设备只好两套都装，重量多出三百公斤，背设备的下士们对标准之争有一种朴素的看法。灯塔守望人和他们共用一条上山的路，双方约定互相不说自己的光照得更远。"
+      en: "The time used by every telephone, fast train and bank transfer on the island comes out of an unremarkable white building in Vuurhoek. The Navigation and Communications Regiment keeps six atomic clocks and checks them each day against the [[poi_gt5s5h]] in Kellovaar. In 2041 the two differed by four billionths of a second, and after three months of argument it turned out that a cable had grown slightly longer in the sun.\nThe other half of the work is communications. The regiment's mobile terminals go with the detachments to Ambaro and the Lower Valley, and the soldiers' video calls home use the same link, forty minutes a week each and no limit at Christmas. With the M7 and L7 standards at war for six years its sets have to carry both, which adds three hundred kilograms, and the corporals who lift them hold simple views on the matter. The regiment shares its road up the hill with the lighthouse keepers, and each side has agreed not to say whose light reaches further."
+
+  - id: mil_9qr4pr
+    state: div_cdmbhq
+    type: guard
+    names: {zh: "大公卫队", en: "Grand Ducal Guard", art-x-meersk: "Groothertogelike Garde"}
+    founded: "1573"
+    hq: bld_5mrmmx
+    garrisons: [bld_5mrmmx]
+    strength: 1400
+    commander:
+      title: {zh: "卫队长", en: "Commander of the Guard"}
+      name: {zh: "梅勒·法尔肯霍弗", en: "Melle Valkenhof"}
+    offices:
+      - title: {zh: "副卫队长", en: "Deputy Commander of the Guard"}
+        name: {zh: "布鲁诺·克洛肯贝克", en: "Bruno Klokkenbeek"}
+      - title: {zh: "宫廷典礼官", en: "Officer of Court Ceremonial"}
+        name: {zh: "达科塔·刘易斯", en: "Dakota Lewis"}
+      - title: {zh: "大公侍从武官", en: "Equerry to the Grand Duke"}
+        name: {zh: "利芬·托伦曼", en: "Lieven Torenman"}
+      - title: {zh: "随队神父", en: "Chaplain"}
+        name: {zh: "阿伦德·赖格斯马", en: "Arend Reigersma"}
+      - title: {zh: "卫队军士长", en: "Guard Sergeant Major"}
+        name: {zh: "马雷利讷·范马嫩斯特兰德", en: "Mareline van Maanenstrand"}
+    motto: {zh: "站直，别笑", en: "Stand straight and do not laugh"}
+    honours:
+      - {zh: "大公功绩十字（集体，1921，王宫大火中救出档案）", en: "Grand Ducal Cross of Merit (collective, 1921, for saving the archives in the palace fire)"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "绛红上衣，黑裤侧缝金绦，黑色矮筒帽上插一根游隼羽；军官佩金色绶带，骑兵外加短披风。平日执勤穿黑色作训服，左臂绣金隼。"
+      en: "A crimson tunic, black trousers with gold braid down the seam and a low black shako with a single peregrine feather; officers wear a gold sash and the cavalry a short cape. For everyday duty, black working dress with a gold falcon on the left sleeve."
+      prompt: "a crimson military tunic with gold braid and a standing collar, black epaulettes, a gold sash across the chest, a low black shako with one falcon feather, a panelled palace courtyard behind"
+    equipment:
+      zh: "突击步枪、反无人机枪和装甲礼宾车；六十二匹马，其中四十匹供仪仗；铜炮四门，只在大公节鸣放。"
+      en: "Assault rifles, counter-drone guns and armoured escort cars; sixty-two horses, forty of them for ceremony; and four bronze cannon fired only on Grand Duke's Day."
+    notes:
+      zh: "每天正午，公爵院区的幼儿园孩子跟着换岗的卫兵一起踏步，专挑憋不住笑的那个盯着看，大公卫队的格言便是新兵入队第一周学的那句话。它起于 1573 年，最初是替公爵看管猎隼的三十名养鹰人，帽上的羽毛就是他们留下的；如今 1,400 人，一个步兵营、一个骑兵中队，外加车队和警犬。\n2019 年大公国把陆军和空军都并进联盟部队，只留下卫队、海岸警卫队和后备队，议会辩论时有人主张把卫队也裁了，理由是大公出门常常自己开车。最后留下它的是旅游局的一份数字。卫队真正的差事并不都好看：大公宫、[[bld_kch4zn]]和外国元首的警卫，反无人机，还有每年秋天陪大公坐船去法尔肯岛放隼，回程一般有三分之一的人晕船。它不受联盟指挥，战时也不例外，这一条写在 2019 年的条约附件里，是老大公在签字前夜坚持加上去的。"
+      en: "At noon every day the children of a kindergarten in Duke Court District march behind the guards as they are relieved, staring at whichever of them is closest to laughing; the motto of the Grand Ducal Guard is what a recruit is taught in the first week. It began in 1573 as thirty falconers who looked after the Duke's birds, and the feather in the cap is theirs. Today it has 1,400 people in an infantry battalion and a cavalry squadron, with drivers and police dogs besides.\nIn 2019 the Grand Duchy put its army and air force into the Union's forces and kept only the Guard, the Coast Guard and the Reserve. Some in the Estates wanted the Guard gone too, since the Grand Duke often drove himself, and what saved it was a table of figures from the tourist office. Its real duties are not all handsome: protecting the palace, the [[bld_kch4zn]] and visiting heads of state, bringing down drones, and sailing with the Grand Duke every autumn to fly his falcons on Valkeneiland, a trip on which a third of the escort is usually seasick. It is never under Union command, not even in war. That is in an annex to the treaty of 2019, on which the old Grand Duke insisted the night before the signing."
+
+  - id: mil_x9zt01
+    state: div_cdmbhq
+    parent: mil_9qr4pr
+    type: battalion
+    names: {zh: "近卫步兵营", en: "Guards Infantry Battalion"}
+    founded: "1815.06"
+    hq: poi_d17hy0
+    garrisons: [poi_d17hy0, bld_5mrmmx, bld_kch4zn]
+    strength: 700
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "埃福·马尔克特堡", en: "Evo Marktborg"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "海恩·莫伦布鲁格", en: "Hein Molenbrugge"}
+      - title: {zh: "第1连连长", en: "Commander, 1st Company"}
+        name: {zh: "亚尼斯·赫宁森", en: "Jannis Henningsen"}
+      - title: {zh: "军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "劳伊瑟·克兰曼", en: "Louise Kraanman"}
+    motto: {zh: "门口有人", en: "There is someone at the door"}
+    equipment:
+      zh: "突击步枪、轻机枪、便携式反无人机枪、二十辆轮式装甲车；礼仪用老式栓动步枪三百支。"
+      en: "Assault rifles, light machine guns, portable counter-drone guns and twenty wheeled armoured cars, with three hundred old bolt-action rifles for ceremony."
+    notes:
+      zh: "近卫步兵营 1815 年随大公国升格而建，第一仗是给法尔肯家族的加冕宴会守厨房门。营里三个连轮流干三种活：一个连站岗，一个连训练，一个连随时可以出动，每四周换一次，换下岗来的人最想做的事是蹲着。它守大公宫、议会和首相府，外国元首来访时一夜能布四百人。\n2042 年一架装着摄像头的玩具无人机飞进大公的早餐室，掉在黄油里，全营从此多了一个反无人机排，那块黄油的照片挂在排长办公室。营里三成是女兵，卫兵的靴子统一加高，因为 1970 年代起游客总要量他们的身高。没有义务兵役，每年招九十人，报名的有一千多，其中不少来自[[poi_yw6nvc]]，入伍理由写的是「练习不动」。"
+      en: "The Guards Infantry Battalion was raised in 1815, when the state became a grand duchy, and its first engagement was guarding the kitchen door at the banquet. Its three companies take turns at three jobs, one on sentry duty, one in training and one ready to move, and change every four weeks; what those coming off sentry most want to do is squat. It protects the palace, the parliament and the prime minister's office and can put four hundred people out overnight for a visiting head of state.\nIn 2042 a toy drone with a camera flew into the Grand Duke's breakfast room and landed in the butter. The battalion has had a counter-drone platoon ever since, and a photograph of the butter hangs in its commander's office. Three in ten are women, and all the sentries' boots have been built up a little since tourists began measuring them in the 1970s. There is no conscription. Ninety are taken each year from more than a thousand applicants, a good many of them from the [[poi_yw6nvc]], who give as their reason that they want to practise keeping still."
+
+  - id: mil_7ypznx
+    state: div_cdmbhq
+    parent: mil_9qr4pr
+    type: other
+    names: {zh: "近卫骑兵中队", en: "Guards Cavalry Squadron"}
+    founded: "1640"
+    hq: poi_d17hy0
+    garrisons: [poi_d17hy0]
+    strength: 300
+    commander:
+      title: {zh: "骑兵中队长", en: "Commander of the Cavalry Squadron"}
+      name: {zh: "尤利安·维尔根曼", en: "Julian Wilgenman"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Commander"}
+        name: {zh: "昆·弗卢伊特曼", en: "Koen Fluitman"}
+      - title: {zh: "兽医官", en: "Veterinary Officer"}
+        name: {zh: "芬特耶·维尔科森", en: "Fientje Wilkosen"}
+      - title: {zh: "中队军士长", en: "Squadron Sergeant Major"}
+        name: {zh: "奥勒·尼博斯", en: "Ole Niebos"}
+    motto: {zh: "马先走", en: "Horses first"}
+    equipment:
+      zh: "六十二匹马，多为栗色半血马；胸甲四十副，十二辆越野车和八架巡逻无人机供平日警戒。"
+      en: "Sixty-two horses, mostly chestnut half-breds, and forty cuirasses, with twelve off-road vehicles and eight patrol drones for everyday security."
+    notes:
+      zh: "近卫骑兵过议会前的广场时，议员的汽车要停下来让路，这条规矩写在 1868 年的交通条例里，至今没有人敢提修正案。中队 300 人，六十二匹马，换岗、护送国宾和大公节的检阅由它出场；剩下的日子一半人骑马巡逻法尔肯赫弗尔县的王室林地，另一半人开越野车，开车的人见到骑马的要先敬礼。\n马都从比斯霍普斯沃尔德一带的草场买来，取名按年份换一个字母，2049 年轮到 Q，全中队想了三个星期，最后有一匹叫「排队」。粪肥归城里的玫瑰园，由园丁自己来铲。马满十八岁退役，送给愿意收留的卫队老兵，名单已经排到 2061 年。"
+      en: "When the Guards cavalry crosses the square in front of parliament, members' cars stop for it. The rule is in the traffic regulations of 1868, and nobody has dared to propose an amendment. The squadron has 300 people and 62 horses for the changing of the guard, state escorts and the review on Grand Duke's Day. The rest of the year half of them patrol the crown woods of Valkenhövel County on horseback and the other half in off-road cars, and those who drive salute first.\nThe horses come from the pastures round Bisschopswold and are named by a letter that changes every year. In 2049 it was Q, which took the squadron three weeks and gave it a horse called Queue. The dung goes to the city's rose gardens, whose gardeners come and shovel it themselves. At eighteen a horse is retired to any old guardsman who will have it, and the waiting list has reached 2061."
+
+  - id: mil_8dhpb7
+    state: div_cdmbhq
+    type: coast_guard
+    names: {zh: "大公国海岸警卫队", en: "Coast Guard of the Grand Duchy", art-x-meersk: "Kustwacht van het Groothertogdom"}
+    founded: "1894.03"
+    hq: poi_xf8eej
+    zone: [div_k1t08h, div_z3wr5v, div_nkh149, div_r9w390, div_j34pgt, div_12gfnr, div_5by0v8]
+    colour: "#3E6A8F"
+    garrisons: [poi_xf8eej, poi_956msa, poi_wr4c7j]
+    strength: 2600
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "菲特·加伦曼", en: "Fiete Garenman"}
+    offices:
+      - title: {zh: "副司令兼参谋长", en: "Deputy Commander and Chief of Staff"}
+        name: {zh: "利塞洛特·卢伊特森", en: "Lieselot Luitsen"}
+      - title: {zh: "海上救援协调中心主任", en: "Director of the Maritime Rescue Coordination Centre"}
+        name: {zh: "罗萨利·范德里特坎特", en: "Rosalie van der Rietkant"}
+      - title: {zh: "船艇与装备处处长", en: "Head of Vessels and Equipment"}
+        name: {zh: "奥多·扎尔曼", en: "Odo Zalmman"}
+      - title: {zh: "海事执法处处长", en: "Head of Maritime Enforcement"}
+        name: {zh: "科斯耶·范莫尔根诺格", en: "Koosje van Morgenoog"}
+      - title: {zh: "总部军士长", en: "Headquarters Chief Petty Officer"}
+        name: {zh: "马斯·范维滕霍尔斯特", en: "Maas van Wittenhorst"}
+    motto: {zh: "听见锚链响", en: "When you hear the anchor chains"}
+    ranks:
+      - {zh: "水兵", en: "Seaman"}
+      - {zh: "上等水兵", en: "Leading Seaman"}
+      - {zh: "下士", en: "Petty Officer Third Class"}
+      - {zh: "中士", en: "Petty Officer Second Class"}
+      - {zh: "上士", en: "Petty Officer First Class"}
+      - {zh: "军士长", en: "Chief Petty Officer"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Ensign"}
+      - {zh: "中尉", en: "Sub-Lieutenant"}
+      - {zh: "上尉", en: "Lieutenant"}
+      - {zh: "少校", en: "Lieutenant Commander"}
+      - {zh: "中校", en: "Commander"}
+      - {zh: "上校", en: "Captain"}
+      - {zh: "准将", en: "Commodore"}
+      - {zh: "少将", en: "Rear Admiral"}
+      - {zh: "中将", en: "Vice Admiral"}
+      - {zh: "上将", en: "Admiral"}
+    uniform:
+      zh: "藏青双排扣上衣，金色袖环，白顶大檐帽，帽徽是锚上一只金隼；出海穿橙色救生工作服，胸前白字写船名。"
+      en: "A navy double-breasted jacket with gold sleeve rings and a white-topped peaked cap whose badge is a gold falcon on an anchor; at sea, orange survival overalls with the vessel's name in white on the chest."
+      prompt: "a navy blue double-breasted naval jacket with gold sleeve rings, a white-topped peaked cap with a gold falcon and anchor badge, a harbour with white patrol boats behind"
+    equipment:
+      zh: "远洋巡逻船四艘、近岸巡逻艇十四艘、救生艇二十二艘，救援直升机九架，岸上观察站二十六座。"
+      en: "Four ocean patrol vessels, fourteen inshore patrol boats, twenty-two lifeboats, nine rescue helicopters and twenty-six lookout stations."
+    notes:
+      zh: "全世界约一成的商船挂着大公国的旗，真正属于大公国的船却只有这支队伍的四十条。海岸警卫队 1894 年由灯塔看守人、海关缉私艇和两个救生会合并而成，那年冬天一条运盐船在安克维克外沉没，三家互相等着对方出海。它如今 2,600 人，东西两支区队守着半岛两岸，一支航空队在最南端，一年救起一千四百多人，查船三千次。\n管旗的是首都的[[bld_czvm6g]]，管船的是它：登记局给一条船起了名字，要是这船漏油、欠薪、少了救生衣，靠岸时登上去的就是这里的检查员，两家为该先收费还是先扣船争过几十年。星角每次发射，它的船要把渔船请出海面；[[bld_w0qmnx]]写事故报告，头一份材料也多半是它交的。鳕鱼之冬里它两边都不帮，把自己的渔船领回港，司令在记者会上说：我们的鱼已经在盘子里了。联盟几次想把四国海岸警卫队并成一支，大公国的回答是，先说好总部设在安克维克。"
+      en: "About a tenth of the world's merchant ships fly the Grand Duchy's flag, but the ships that really belong to it are this force's forty. The Coast Guard was made in 1894 out of the lighthouse keepers, the customs cutters and two lifeboat societies, after a winter in which a salt ship went down off Ankerwiek while each of the three waited for the others to put out. It now has 2,600 people, with a flotilla on either coast of the peninsula and an air wing at the southern tip, and in a year it rescues more than 1,400 people and inspects 3,000 vessels.\nThe [[bld_czvm6g]] in the capital looks after the flag and the Coast Guard after the ships. The registry gives a vessel its name; if she leaks oil, owes wages or is short of lifejackets, it is an inspector from here who comes aboard, and the two have argued for decades over whether to collect the fee first or detain the ship. At every launch from Sterrenhoek its boats ask the fishermen to leave the water, and the first papers in most of the [[bld_w0qmnx]]'s accident reports are its own. In the Cod Winter it took neither side and led its own boats back to port, and the commander told the press that the Grand Duchy's fish were already on the plate. Whenever the Union proposes merging the four coast guards, the Grand Duchy replies that it should first be settled that the headquarters will be in Ankerwiek."
+
+  - id: mil_b88h5s
+    state: div_cdmbhq
+    parent: mil_8dhpb7
+    type: flotilla
+    names: {zh: "大公国东岸警卫队", en: "Grand Duchy's East Coast Guard"}
+    founded: "1894.05"
+    hq: poi_xf8eej
+    zone: [div_k1t08h, div_z3wr5v, div_nkh149]
+    colour: "#4F7FA6"
+    garrisons: [poi_xf8eej, poi_956msa, poi_wr4c7j]
+    strength: 800
+    commander:
+      title: {zh: "队长", en: "Commander"}
+      name: {zh: "奥托·法尔肯贝克", en: "Otto Valkenbeek"}
+    offices:
+      - title: {zh: "副队长", en: "Deputy Commander"}
+        name: {zh: "翁贾沃拉·贝扎卡", en: "Onjavola Bezaka"}
+      - title: {zh: "发射海域警戒主任", en: "Head of Launch Zone Patrols"}
+        name: {zh: "卡斯普尔·迪斯特尔许斯", en: "Kasper Distelhuus"}
+      - title: {zh: "军士长", en: "Chief Petty Officer"}
+        name: {zh: "斯特勒·尼克拉森", en: "Sterre Niklaasen"}
+    motto: {zh: "请让一让", en: "Kindly give way"}
+    equipment:
+      zh: "远洋巡逻船三艘、近岸巡逻艇八艘、救生艇九艘，两部港口雷达和一个潜水组。"
+      en: "Three ocean patrol vessels, eight inshore patrol boats, nine lifeboats, two harbour radars and a diving team."
+    notes:
+      zh: "东岸的海面比首都的街道还挤：邮轮、渡轮、集装箱船、拖着浮标的养殖场，每周两次还要为火箭腾出一片六十公里长的空水。东岸警卫队 800 人，一半力气花在请别人让一让上，口号也就这么定了。它在安克维克、大公港和星角各有一个分站，发射前六小时出海，挨条船打招呼，渔民有时故意多下一网，等人来请两遍，赔偿是按小时算的。\n2044 年 3 月，渡轮「安克维克号」在雾里撞上浮码头，它的巡逻艇十一分钟赶到，四百一十九人全部下船，船上的早餐也一起搬上岸，据说第一次有人吃完了。潜水组平日替港口找掉进水里的东西，去年捞起一百零六部手机、一尊圣母像和一张没有署名的结婚证。"
+      en: "The water off the east coast is more crowded than the capital's streets, with cruise ships, ferries, container ships and floating farms, and twice a week a stretch sixty kilometres long has to be emptied for a rocket. The East Coast Guard has 800 people and spends half its strength asking others to give way, hence the motto. It has stations at Ankerwiek, the Grand Ducal Harbour and Sterrenhoek, and puts out six hours before a launch to speak to every boat. Fishermen sometimes shoot one more net on purpose and wait to be asked twice, compensation being paid by the hour.\nIn March 2044 the ferry Ankerwiek ran into a floating pier in fog. Patrol boats were there in eleven minutes and all 419 people were taken off, along with the ship's breakfast, which is said to have been finished for the first time. The divers spend ordinary days looking for things dropped in the harbour, and last year brought up 106 telephones, a statue of the Virgin and an unsigned marriage certificate."
+
+  - id: mil_brq4k3
+    state: div_cdmbhq
+    parent: mil_8dhpb7
+    type: flotilla
+    names: {zh: "大公国西岸警卫队", en: "Grand Duchy's West Coast Guard"}
+    founded: "1894.05"
+    hq: poi_8dd31y
+    zone: [div_r9w390, div_j34pgt, div_12gfnr, div_5by0v8]
+    colour: "#2F5673"
+    garrisons: [poi_8dd31y, poi_c6fgcr]
+    strength: 700
+    commander:
+      title: {zh: "队长", en: "Commander"}
+      name: {zh: "芬·范德埃尔曾韦德", en: "Fien van der Elzenweide"}
+    offices:
+      - title: {zh: "副队长", en: "Deputy Commander"}
+        name: {zh: "埃法·戈尔登斯特兰德", en: "Eva Goldenstrand"}
+      - title: {zh: "海滩救生主任", en: "Head of Beach Rescue"}
+        name: {zh: "迭戈·巴里奥斯", en: "Diego Barrios"}
+      - title: {zh: "军士长", en: "Chief Petty Officer"}
+        name: {zh: "布雷格耶·贝尔戈格", en: "Bregje Bergoog"}
+    motto: {zh: "浪大的时候来找我们", en: "Come to us when the surf is up"}
+    equipment:
+      zh: "远洋巡逻船一艘、近岸巡逻艇六艘、救生艇十三艘，沙滩车三十辆，夏季救生塔四十四座。"
+      en: "One ocean patrol vessel, six inshore patrol boats, thirteen lifeboats, thirty beach vehicles and forty-four lifeguard towers in summer."
+    notes:
+      zh: "索讷丁的海滩上有两种救生员，一种在拍戏，一种属于大公国西岸警卫队，分辨的办法是看谁晒脱了皮。这支队伍 700 人，管着从罗布巴艾到灯火角的沙岸和外海的光屿，东岸查船，它捞人：夏天每天平均救起十一个，多数是被离岸流带走的游客，还有一部分是群众演员。\n冬天的活在韦斯特丁，大浪赛开赛前它要点一次头，2047 年它不点头，评委在帐篷里又等了六天，赌局里赔了钱的人往总部寄来一箱沙子。光屿的渡轮停航时，药品和邮件由它送，一次要四小时，船上备有两只桶，一只装信，一只给新兵。海豹医院放小海豹那天，它负责挡住游客，不负责挡住海豹。"
+      en: "There are two kinds of lifeguard on the beaches of Sonneduun. Some are being filmed and the others belong to the West Coast Guard, and the way to tell is to see whose skin is peeling. This force of 700 looks after the sands from Robbaai to Vuurhoek and the island of Lichtoog offshore. The east coast inspects ships; the west coast pulls out people, eleven a day on average in summer, most of them visitors caught in rip currents and a good few of them extras.\nThe winter work is at Westerduun, where the big-wave contest cannot start until the Coast Guard agrees. In 2047 it did not, the judges sat in their tent for six more days, and someone who had lost a bet sent the headquarters a crate of sand. When the Lichtoog ferry stops it carries the medicines and the mail, a four-hour crossing with two buckets aboard, one for letters and one for recruits. On the day the seal hospital frees its pups it holds back the visitors but not the seals."
+
+  - id: mil_yn8jk2
+    state: div_cdmbhq
+    parent: mil_8dhpb7
+    type: other
+    names: {zh: "海岸救援航空队", en: "Coast Rescue Air Wing"}
+    founded: "1961.08"
+    hq: poi_sb1m8c
+    garrisons: [poi_sb1m8c]
+    strength: 500
+    commander:
+      title: {zh: "航空队队长", en: "Commander of the Air Wing"}
+      name: {zh: "约哈内斯·戈尔登赫弗尔", en: "Johannes Goldenhövel"}
+    offices:
+      - title: {zh: "副队长兼首席飞行员", en: "Deputy Commander and Chief Pilot"}
+        name: {zh: "卡塔里纳·埃斯亨鲁格", en: "Katarina Esschenrug"}
+      - title: {zh: "机务主任", en: "Chief of Maintenance"}
+        name: {zh: "扬·罗森博斯", en: "Jan Rosenbos"}
+      - title: {zh: "首席救生员", en: "Chief Rescue Swimmer"}
+        name: {zh: "马赫法·埃里瓦里米哈贾", en: "Mahefa Herivarimihaja"}
+    motto: {zh: "一百一十四人和一头牛", en: "One hundred and fourteen people and a cow"}
+    equipment:
+      zh: "重型救援直升机五架、中型四架，均可夜间悬停吊救；巡逻无人机六架。"
+      en: "Five heavy and four medium rescue helicopters, all able to winch at night, and six patrol drones."
+    notes:
+      zh: "2049 年，海岸救援航空队从海里和悬崖上吊起一百一十四个人和一头牛，牛的主人后来每个月送一桶牛奶来，队里于是把口号改了，明年数字变了再改回去。它驻在半岛最南端的克利弗霍弗德县，雷达站的白球旁边，九架直升机轮流值班，十五分钟内离地，能飞到光屿以南两百公里。\n光屿没有产科病房，孕妇坐它的飞机去菲尔胡克，机舱里已经出生过四十三个孩子，出生证上写的是经纬度，机组有一枚专用的图章。风速超过每秒二十八米时条例说可以不飞，队里的记录是三十四，那次去的是[[per_4z8rwj]]，回来后他说看不清仪表，所以不知道已经超了。"
+      en: "In 2049 the Coast Rescue Air Wing lifted 114 people and one cow from the sea and the cliffs. The cow's owner has sent a churn of milk every month since, and the wing changed its motto accordingly; when next year's figure is known it will change again. It lives in Klifhoofd County at the tip of the peninsula, beside the radar station's white dome, with nine helicopters taking turns on fifteen minutes' notice and a range of 200 kilometres beyond Lichtoog.\nLichtoog has no maternity ward, so expectant mothers fly with the wing to Vuurhoek. Forty-three children have been born in the cabin, with latitude and longitude on the birth certificate and a special stamp that the crews keep. Above twenty-eight metres a second the rules allow a crew to stay on the ground. The wing's record is thirty-four, when the man on the wire was [[per_4z8rwj]], who said afterwards that he had not been able to read the gauge and so could not have known."
+
+  - id: mil_8z5s48
+    state: div_cdmbhq
+    type: militia
+    names: {zh: "大公国志愿后备队", en: "Volunteer Reserve of the Grand Duchy", art-x-meersk: "Vriwillige Reserve van het Groothertogdom"}
+    founded: "2020.03"
+    hq: bld_60nvtp
+    garrisons: [bld_60nvtp]
+    strength: 1200
+    commander:
+      title: {zh: "后备队司令", en: "Commander of the Volunteer Reserve"}
+      name: {zh: "诺拉·范埃尔曾布鲁格", en: "Nora van Elzenbrugge"}
+    offices:
+      - title: {zh: "副司令兼参谋长", en: "Deputy Commander and Chief of Staff"}
+        name: {zh: "菲克托里阿·德霍恩", en: "Viktoria de Hoorn"}
+      - title: {zh: "招募与雇主联络主任", en: "Head of Recruitment and Employer Relations"}
+        name: {zh: "伊玛尼·斯图尔特", en: "Imani Stewart"}
+      - title: {zh: "防火与防汛主任", en: "Head of Fire and Flood Duty"}
+        name: {zh: "弗雷达·瓦尔弗斯马", en: "Freda Warfsma"}
+      - title: {zh: "后勤主任", en: "Head of Logistics"}
+        name: {zh: "龙包特·马尔斯赫斯马", en: "Rombout Marschesma"}
+      - title: {zh: "后备队军士长", en: "Reserve Sergeant Major"}
+        name: {zh: "哈诺·布滕布鲁格", en: "Hanno Butenbrugge"}
+    motto: {zh: "下班以后", en: "After work"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "灰绿色作训服，左臂绣一只金隼，软檐帽；正式场合穿深灰上衣，绛红领章，不佩剑。"
+      en: "Grey-green working dress with a gold falcon on the left sleeve and a soft peaked cap; on formal occasions a dark grey jacket with crimson collar patches and no sword."
+      prompt: "a plain grey-green field jacket with crimson collar patches and a small gold falcon on the left sleeve, a soft peaked cap, a sandbagged river dyke behind"
+    equipment:
+      zh: "轻武器、六十辆卡车、二十八台抽水机、四套移动厨房和十万只沙袋；没有重武器。"
+      en: "Small arms, sixty trucks, twenty-eight pumps, four mobile kitchens and a hundred thousand sandbags; no heavy weapons."
+    notes:
+      zh: "会计、面包师、动画师和一位歌剧院的低音提琴手，每月第二个周末穿上灰绿色衣服，就是大公国志愿后备队。陆军 2019 年并入联盟以后，剩下的人不想散，第二年凑成了这支队伍：现役骨干 1,200 人，后面跟着 12,000 名登记在册的后备兵，每人一年训练二十四天，雇主照付工资，国家退一半。\n大公国没有义务兵役，也没有打仗的打算，它练的是另外几样：洪水、山火、停电和丢失的老人。2039 年格鲁讷霍尔斯特县山火，它和斯特罗姆兰的人隔着界桩用桶传水，第二年两国把水管接头统一了，后备队说这是它参加过的最重要的军事谈判。2046 年暴雨，它在德鲁弗河边垒了四公里沙袋，垒到一半，对岸的酒庄送来晚饭和酒，后半段明显不直，至今没有拆，当地人在上面种了花。战时理事会可以决定把它交给[[mil_161dbn]]，这条从没用过，队里每年照样演练一次交接，主要是找印章。"
+      en: "Accountants, bakers, animators and one double-bass player from the opera put on grey-green clothes every second weekend of the month, and that is the Volunteer Reserve of the Grand Duchy. When the army was merged into the Union's forces in 2019 those left behind did not care to disperse, and the year after they formed this body: a permanent cadre of 1,200 with 12,000 enrolled reservists behind it, each of whom trains twenty-four days a year on full pay, half of it refunded to the employer by the state.\nThe Grand Duchy has no conscription and no plans for a war, and what the Reserve practises is floods, forest fires, power cuts and old people who have gone missing. In the Groenehorst fire of 2039 it passed buckets across the boundary stones to the Stroomlanders because the hoses would not fit together. The couplings were made alike the next year, which the Reserve calls the most important military negotiation it has taken part in. In the rains of 2046 it built four kilometres of sandbags along the Druve. Halfway through, a winery on the far bank sent over supper with wine, and the second half is visibly less straight. It has never been taken down and people grow flowers on it. In war the Council may hand the Reserve to the [[mil_161dbn]]. That has never happened, but the handover is rehearsed once a year, chiefly a matter of finding the stamp."
+
+  - id: mil_2s4p3b
+    state: div_cdmbhq
+    parent: mil_8z5s48
+    type: battalion
+    names: {zh: "北区后备营", en: "Northern Reserve Battalion"}
+    founded: "2020.04"
+    hq: poi_c4k9wk
+    zone: [div_skjkee, div_4801h5, div_rad5cy, div_z3wr5v, div_kwt4z0, div_j34pgt]
+    colour: "#8A7A3F"
+    garrisons: [poi_c4k9wk]
+    strength: 450
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "斯特芬·德鲁芬曼", en: "Steven Druvenman"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "埃米·范德瓦特尔", en: "Emmie van der Water"}
+      - title: {zh: "参谋主任", en: "Battalion Staff Officer"}
+        name: {zh: "奥雷利阿·斯蒂尔曼森", en: "Aurelia Stuurmansen"}
+      - title: {zh: "军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "马里阿·马森", en: "Maria Maasen"}
+    motto: {zh: "接头对得上", en: "The couplings fit"}
+    equipment:
+      zh: "轻武器、二十八辆卡车、十二台抽水机、两套移动厨房和森林灭火器材。"
+      en: "Small arms, twenty-eight trucks, twelve pumps, two mobile kitchens and forest firefighting gear."
+    notes:
+      zh: "北区后备营的营部在格拉弗布鲁格的伯爵广场上，楼下是一家亚麻布店，演习通知就贴在橱窗里。450 名骨干带着六座城市的五千多名后备兵，最忙的是夏天，哈尔肯岭南坡的林子一干，营里就派人住进瞭望塔。2039 年山火时水管接头对不上，如今每辆车上都备着两国的接头，还多带一个韦拉马的，谁也说不清为什么。\n北边两国的货车夜里从这里过境，2043 年 1 月大雪封路，一千七百名司机困在高速上，营里开着移动厨房沿路送了两天豆汤，三国的司机排在同一条队里，第一次没有人按喇叭。"
+      en: "The Northern Reserve Battalion has its headquarters on Count Square in Graafbrugge, above a linen shop whose window displays the notices of its exercises. Its cadre of 450 leads more than 5,000 reservists in six cities and is busiest in summer: once the woods on the south side of the Harkenrug dry out, its people move into the lookout towers. The hoses would not couple in the fire of 2039, so every truck now carries both countries' fittings and a Vellamaan one besides, for reasons nobody remembers.\nLorries from both northern states cross here at night. In January 2043 snow trapped 1,700 drivers on the motorway, and the battalion drove its mobile kitchens along the line for two days ladling out bean soup, with drivers of three countries in one queue and, for once, nobody sounding a horn."
+
+  - id: mil_b9n891
+    state: div_cdmbhq
+    parent: mil_8z5s48
+    type: battalion
+    names: {zh: "南区后备营", en: "Southern Reserve Battalion"}
+    founded: "2020.04"
+    hq: poi_8gk3xh
+    zone: [div_k1t08h, div_wej6wq, div_r9w390, div_nkh149, div_12gfnr, div_5by0v8]
+    colour: "#B09A5A"
+    garrisons: [poi_8gk3xh]
+    strength: 450
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "约汉·平森", en: "Johan Pimsen"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "安德里哈里索阿·基利迈措", en: "Andriharisoa Kilymaitso"}
+      - title: {zh: "参谋主任", en: "Battalion Staff Officer"}
+        name: {zh: "泽诺·奥贝森", en: "Zeno Obbesen"}
+      - title: {zh: "军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "滕·杜尔克森", en: "Teun Durksen"}
+    motto: {zh: "先问渔民", en: "Ask the fishermen first"}
+    equipment:
+      zh: "轻武器、三十二辆卡车、十六台抽水机、两套移动厨房和一批冲锋舟。"
+      en: "Small arms, thirty-two trucks, sixteen pumps, two mobile kitchens and a number of assault boats."
+    notes:
+      zh: "每年十月第一个星期六的发射日，几十万人涌进斯特伦胡克的海滩，指挥停车的就是南区后备营。450 名骨干和六千多名后备兵分在半岛南部六座城市，成员里有片场的灯光师，夜间搜救时用自己公司的大灯；也有游戏公司的程序员，把沙袋怎么垒最省力算了一遍，结果和老渔民说的一样，口号由此而来。\n营里真正害怕的是南角的冬季风暴。2048 年 1 月海水漫进赫林多尔普县，它用冲锋舟接出六百多人，最后一位老太太不肯走，条件是带上地窖里的四十桶鲱鱼，营长让人搬了两小时，自己抱着第四十桶上的船。"
+      en: "On Launch Day, the first Saturday in October, several hundred thousand people pour on to the beaches of Sterrenhoek, and the ones showing them where to park are the Southern Reserve Battalion. A cadre of 450 and more than 6,000 reservists are spread over the six southern cities. Among them are studio lighting crews, who bring their firms' big lamps to night searches, and games programmers, who worked out the most economical way of laying sandbags and arrived at exactly what the old fishermen had told them, hence the motto.\nWhat the battalion really fears is winter storms at the cape. In January 2048 the sea came into Heringdorp County and it brought out more than 600 people in assault boats. The last, an old woman, would not leave without the forty barrels of herring in her cellar. The battalion's commander had them carried for two hours and climbed aboard hugging the fortieth."

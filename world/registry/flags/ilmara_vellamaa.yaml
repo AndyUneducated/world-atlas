@@ -61,7 +61,7 @@ flags:
     era: new
     pattern: {zh: 楔形光带旗, en: 'Wedge flag, a beam to a device in the fly'}
     inherits: {from: div_jxthx2, element: colours}
-    flag: {layout: hoist, division: wedge, colors: ['#FFFFFF', '#1D4E89'], charge: compass, charge_color: '#FFFFFF'}
+    flag: {layout: hoist, division: wedge, colors: ['#FFFFFF', '#1D4E89'], charge: compass, charge_color: '#FFFFFF', outline: '#1D4E89'}
     elements:
       - {part: wedge, color: '#FFFFFF', means: {zh: 跑道的进近灯，从旗杆指向旗尾, en: 'The approach lights of the runway, running from the hoist to the fly'}, source: poi_m2yb84}
       - {part: field, color: '#1D4E89', means: {zh: 峡湾北岸的天, en: The sky over the north shore of the fjord}, source: div_jxthx2}
@@ -120,8 +120,8 @@ flags:
       - {part: middle band, color: '#1D4E89', means: {zh: 长湖的水, en: The water of the long lake}, source: nat_7k3hck}
       - {part: charge, charge: castle, color: '#FFFFFF', means: {zh: 城名「湖堡」：湖北岸冰碛丘上的石堡, en: 'The Lake Castle of the name, the stone keep on the moraine hill of the north shore'}, source: div_b1wmfw}
     notes:
-      zh: 上下两道绿条夹着一道宽的蓝条，蓝条靠旗杆处是一座白色的城堡。城名是「湖堡」：蓝是皮特凯湖，一条一百多公里的长湖，绿是两岸的森林，城堡是 14 世纪王室在北岸冰碛丘上修的石堡。这里的人先造纸，后来做生物材料和木结构高楼，靠的都是那两道绿。
-      en: A broad blue band between two green ones, with a white castle on the blue towards the hoist. The name means Lake Castle; the blue is Lake Pitkäjärv, more than a hundred kilometres long, the green the forests on its shores, and the castle the keep the crown built on the moraine hill of the north shore in the fourteenth century. The town made paper, then biomaterials and tall timber buildings, all of them out of those two green bands.
+      zh: 上下两道绿条夹着一道宽的蓝条，蓝条靠旗杆处是一座白色的城堡。城名是「湖堡」：蓝是皮特凯湖，一条一百多公里的长湖，绿是两岸的森林，城堡是 14 世纪王室在北岸冰碛丘上修的石堡，早已不在，只剩城名里那个「堡」字。这里的人先造纸，后来做生物材料和木结构高楼，靠的都是那两道绿。
+      en: A broad blue band between two green ones, with a white castle on the blue towards the hoist. The name means Lake Castle; the blue is Lake Pitkäjärv, more than a hundred kilometres long, the green the forests on its shores, and the castle the keep the crown built on the moraine hill of the north shore in the fourteenth century, long gone and surviving only in the name. The town made paper, then biomaterials and tall timber buildings, all of them out of those two green bands.
 
   - id: div_237b6t               # 西尼拉海 Sinilahe
     era: middle
@@ -198,10 +198,10 @@ flags:
     elements:
       - {part: sky, color: '#7248B6', means: {zh: 北峡湾冬夜的极光, en: The aurora of winter nights over the northern fjord}, source: nat_h4qb3y}
       - {part: land and water, color: '#1D4E89', means: {zh: 卡拉峡湾, en: The Kala Fjord}, source: nat_h4qb3y}
-      - {part: charge, charge: fish, color: '#FFFFFF', means: {zh: 城名里的鱼：冬天进峡湾产卵的鳕鱼, en: 'The fish of the name, the cod that come into the fjord to spawn in winter'}, source: div_47qvap}
+      - {part: charge, charge: fish, color: '#FFFFFF', means: {zh: 城名里的鱼：从前冬天成群进峡湾的鲱鱼, en: 'The fish of the name, the herring that once crowded into the fjord in winter'}, source: div_47qvap}
     notes:
-      zh: 上面是紫色的天，下面蓝色的两岸向中间落下，蓝色里一条白色的鱼。城名是「鱼峡湾」。每年冬天鳕鱼进峡湾产卵，正是极光最盛的时候，渔民说鱼是跟着天上的光来的。紫色是北部城市才用的颜色。岸上的铝厂靠峡湾尽头的水电站供电，没有上旗。
-      en: A purple sky above and two blue shores falling to the middle below, with a white fish in the blue. The name means Fish Fjord. The cod come into the fjord to spawn each winter, when the aurora is at its strongest, and the fishermen say the fish follow the lights. Purple is a colour only the northern towns use. The aluminium works on the shore, fed by the power station at the head of the fjord, has no place on the flag.
+      zh: 上面是紫色的天，下面蓝色的两岸向中间落下，蓝色里一条白色的鱼。城名是「鱼峡湾」。从前每年冬天鲱鱼成群进峡湾，正是极光最盛的时候，渔民说鱼是跟着天上的光来的。1911 年鱼群忽然不来了，三分之一的人家搬走，留下的人修了水电站和铝厂；旗没有改。紫色是北部城市才用的颜色。
+      en: A purple sky above and two blue shores falling to the middle below, with a white fish in the blue. The name means Fish Fjord. The herring used to crowd into the fjord each winter, when the aurora is at its strongest, and the fishermen said the fish followed the lights. In 1911 the shoals stopped coming and a third of the households left; those who stayed built the power station and the aluminium works, and left the flag alone. Purple is a colour only the northern towns use.
 
   - id: div_w4a7h2               # 基维兰德 Kivirand
     era: middle
@@ -240,8 +240,8 @@ flags:
       - {part: second wave, color: '#1D4E89', means: {zh: 许尔耶峡湾外的海, en: The sea beyond the Hylje Fjord}, source: nat_pvj9qs}
       - {part: charge, charge: seal_animal, color: '#FFFFFF', means: {zh: 城名里的海豹, en: The seal of the name}, source: poi_wph34z}
     notes:
-      zh: 紫色旗面，底边是白、蓝两层波浪，紫底上一头卧着的白色海豹。城名是「海豹岸」，王国最北的港口，港外的礁群上一年到头趴着海豹。紫是北方的天，白浪里有一半是春天漂来的浮冰。17 世纪这里的人猎海豹取油，如今改成了数海豹：礁群是保护区，灯塔看守人每年报一次数。
-      en: A purple field with a white and a blue wave along the foot and a white seal lying on the purple. The name means Seal Shore; it is the kingdom's northernmost port, and seals lie on the skerries outside it all year. The purple is the northern sky, and half the white of the wave is the drift ice of spring. In the seventeenth century the town hunted seals for oil; now it counts them, for the skerries are a reserve and the lighthouse keeper reports the number once a year.
+      zh: 紫色旗面，底边是白、蓝两层波浪，紫底上一头卧着的白色海豹。城名是「海豹岸」，王国最北的港口，港外的礁群上一年到头趴着海豹。紫是北方的天，白浪里有一半是春天漂来的浮冰。17 世纪这里的人猎海豹取油，1970 年代禁了猎，如今改成数海豹：渔民和研究员每年一起数一次，数字从来谈不拢。
+      en: A purple field with a white and a blue wave along the foot and a white seal lying on the purple. The name means Seal Shore; it is the kingdom's northernmost port, and seals lie on the skerries outside it all year. The purple is the northern sky, and half the white of the wave is the drift ice of spring. In the seventeenth century the town hunted seals for oil; hunting was stopped in the 1970s and now it counts them, fishermen and researchers together once a year, never agreeing on the figure.
 
   - id: div_mxv1jg               # 苏尔梅茨 Suurmets
     era: new
@@ -281,8 +281,8 @@ flags:
       - {part: disc, color: '#FFFFFF', means: {zh: 城名里的银：一枚银币, en: 'The silver of the name, a silver coin'}, source: div_znvmxj}
       - {part: charge, charge: mining, color: '#1D4E89', means: {zh: 矿工的锤和镐, en: 'The miners'' hammer and pick'}, source: poi_732sx6}
     notes:
-      zh: 蓝色旗面，正中一个灰色的菱形，菱形里一个白色圆片，上面是蓝色的锤和镐。城名是「银丘」：1240 年山上挖出银矿，王国最早的钱就是用这里的银铸的，白色圆片是一枚银币，灰是矿石。银在 19 世纪挖完了，最深的矿井如今是中微子实验室，要的正是头顶那一公里岩石。
-      en: A blue field with a grey lozenge, a white disc on it and a blue hammer and pick on the disc. The name means Silver Hill; silver was struck on the hill in 1240 and the kingdom's first coins were minted from it, so the white disc is a silver coin and the grey the ore. The silver ran out in the nineteenth century, and the deepest shaft is now a neutrino laboratory, which wants exactly that kilometre of rock overhead.
+      zh: 蓝色旗面，正中一个灰色的菱形，菱形里一个白色圆片，上面是蓝色的锤和镐。城名是「银丘」：十四世纪山上挖出银矿，王国的钱几百年里都是用这里的银铸的，白色圆片是一枚银币，灰是矿石。主矿脉 1998 年关了，最深的矿井如今是中微子实验室，要的正是头顶那一公里岩石。
+      en: A blue field with a grey lozenge, a white disc on it and a blue hammer and pick on the disc. The name means Silver Hill; silver was struck on the hill in the fourteenth century and the kingdom's coins were minted from it for hundreds of years, so the white disc is a silver coin and the grey the ore. The main lode was closed in 1998, and the deepest shaft is now a neutrino laboratory, which wants exactly that kilometre of rock overhead.
 
   - id: div_57e4z0               # 卡里萨尔 Karisaar
     era: old
@@ -319,8 +319,8 @@ flags:
       - {part: field, color: '#1D4E89', means: {zh: 山影和天, en: The mountain shadow and the sky}, source: nat_bvjyxw}
       - {part: pall, color: '#FFFFFF', means: {zh: 泰万冰川的两条支流在谷口并成一条, en: The two arms of the Taivaan Glacier joining at the mouth of the valley}, source: nat_8jv801}
     notes:
-      zh: 蓝色旗面上一道白色的 Y 形带，两臂从旗杆的上下角伸出，并成一条通向旗尾。城名是「冰谷」，在全岛最高的泰万托恩峰脚下。Y 形是泰万冰川：两条支流在谷口并成一条冰舌，城就建在冰舌前面。1880 年第一批登山客来的时候，冰舌比现在长两公里；市政厅每年在旗杆下量一次，把数字刻在石头上。
-      en: A white Y on blue, its arms coming from the upper and lower hoist and joining into one band to the fly. The name means Ice Valley, at the foot of Taivaantorn, the island's highest peak. The Y is the Taivaan Glacier, whose two arms join at the valley mouth into the tongue the town stands before. When the first climbers came in 1880 the tongue was two kilometres longer; the town hall measures it once a year below the flagpole and cuts the figure in stone.
+      zh: 蓝色旗面上一道白色的 Y 形带，两臂从旗杆的上下角伸出，并成一条通向旗尾。城名是「冰谷」，在全岛最高的泰万托恩峰脚下。Y 形是泰万冰川：两条支流在谷口并成一条冰舌，城就建在冰舌前面。1880 年建城的时候，冰舌比现在长两公里；市政厅每年在旗杆下量一次，把数字刻在石头上。
+      en: A white Y on blue, its arms coming from the upper and lower hoist and joining into one band to the fly. The name means Ice Valley, at the foot of Taivaantorn, the island's highest peak. The Y is the Taivaan Glacier, whose two arms join at the valley mouth into the tongue the town stands before. When the town was founded in 1880 the tongue was two kilometres longer; the town hall measures it once a year below the flagpole and cuts the figure in stone.
 
   # ------------------------------------------------------------------ Vellamaa: parties
   - id: pty_xbhwrf               # 王冠保守党 Crown Conservative Party
@@ -343,7 +343,7 @@ flags:
     elements:
       - {part: field, color: '#C8323C', means: {zh: 工人运动的红, en: The red of the labour movement}, source: pty_536ysc}
       - {part: sweep, color: '#FFFFFF', means: {zh: 船下水的滑道, en: The slipway down which a ship is launched}, source: pty_536ysc}
-      - {part: charge, charge: rose, color: '#FFFFFF', means: {zh: 玫瑰, en: The rose}, source: pty_af86mg}
+      - {part: charge, charge: rose, color: '#FFFFFF', means: {zh: 玫瑰, en: The rose}, source: 'bloc:ilmara'}
     notes:
       zh: 红色旗面，一道白色的飘带从旗杆下角扬向旗尾上角，左上方一朵白玫瑰。这是船厂和工会的党，1890 年代在劳达萨塔姆的船台边成立；飘带是船下水的滑道，党的老歌里唱「把船推下去，把人托上来」。玫瑰是社会民主党人共用的标志。
       en: A red field with a white sweep rising from the lower hoist to the upper fly and a white rose above it. This is the party of the shipyards and the unions, founded beside the slipways of Raudasatam in the 1890s; the sweep is the slipway down which a ship is launched, and the party's old song has 'push the ship down, lift the people up'. The rose is the social democrats' common sign.
@@ -378,7 +378,7 @@ flags:
     pattern: {zh: 拱形标志旗, en: Logo flag with an arch}
     flag: {layout: arc, colors: ['#F2B705', '#1466A8', '#1466A8'], charge: star5, charge_color: '#1466A8'}
     elements:
-      - {part: field, color: '#F2B705', means: {zh: 自由派的黄, en: 'The liberals'' yellow'}, source: pty_hzexqq}
+      - {part: field, color: '#F2B705', means: {zh: 自由派的黄, en: 'The liberals'' yellow'}, source: 'bloc:ilmara'}
       - {part: 'arch, line and star', charge: star5, color: '#1466A8', means: {zh: 盟蓝：坚定的联邦派, en: 'Union blue, for firm federalists'}, source: 'bloc:ilmara'}
     notes:
       zh: 黄色旗面，一道蓝色的拱从底边升起，拱下一颗蓝星，下面一条蓝线。黄是自由派的颜色，蓝是盟旗的蓝。王国的政党里只有它把联盟的颜色画进党旗；一颗星是「一个联盟」，拱是它想修的那座通向联邦的桥。它在执政联盟里最小，管的却是联盟事务部。
@@ -389,7 +389,7 @@ flags:
     pattern: {zh: 方徽标志旗, en: Logo flag with a badge}
     flag: {layout: badge, colors: ['#2E9E5B', '#FFFFFF'], charge: whale, charge_color: '#2E9E5B'}
     elements:
-      - {part: field, color: '#2E9E5B', means: {zh: 绿党的绿, en: 'The Greens'' green'}, source: pty_fegqmq}
+      - {part: field, color: '#2E9E5B', means: {zh: 绿党的绿, en: 'The Greens'' green'}, source: 'bloc:ilmara'}
       - {part: badge, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_ew6q7w}
       - {part: charge, charge: whale, color: '#2E9E5B', means: {zh: 鲸：反对深海采矿, en: 'The whale, against deep-sea mining'}, source: pty_ew6q7w}
     notes:
@@ -405,7 +405,7 @@ flags:
       - {part: lower, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_wvxy96}
       - {part: charge, charge: fist, color: '#FFFFFF', means: {zh: 拳头, en: The fist}, source: pty_wvxy96}
     notes:
-      zh: 旗面斜分，左上紫、右下白，紫色的一角里一只白色的拳头。党在 1970 年代从社会民主工人党里分出来，嫌老党同船厂老板坐得太近；工人运动的老颜色已经被老党占了，新党选了紫。它只有 5 席，在联盟议会里同绿党合组党团。
+      zh: 旗面斜分，左上紫、右下白，紫色的一角里一只白色的拳头。党在 1970 年代从社会民主工人党里分出来，嫌老党同船厂老板坐得太近；工人运动的老颜色已经被老党占了，新党选了紫。它只有 5 席，在联盟议会里同环保党派合组党团。
       en: Parted diagonally, purple above and white below, with a white fist in the purple corner. The party split from the Social Democratic Workers in the 1970s, finding the old party too close to the shipyard owners; red being taken, the new party chose purple. It has only five seats and sits with the Greens in the Union Parliament.
 
   # ------------------------------------------------------------------ Vellamaa: organisations
@@ -459,15 +459,15 @@ flags:
 
   - id: org_tftp4x               # 韦拉马国教会
     era: founding
-    pattern: {zh: 教会十字旗, en: Church flag with a centred cross}
-    flag: {layout: greek_cross, colors: ['#FFFFFF', '#1D4E89'], charge: crown, charge_color: '#1D4E89'}
+    pattern: {zh: 三竖条教会旗, en: Church flag of three upright bands}
+    flag: {layout: pale, colors: ['#1D4E89', '#FFFFFF', '#1D4E89'], charge: latin_cross, charge_color: '#1D4E89'}
     elements:
-      - {part: field, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_tftp4x}
-      - {part: cross, color: '#1D4E89', means: {zh: 王国的蓝；十字居中，四臂等长, en: 'The kingdom''s blue; the cross is centred, its arms equal'}, source: div_jxthx2}
-      - {part: charge, charge: crown, color: '#1D4E89', means: {zh: 王冠：君主是教会名义上的元首, en: 'The crown; the monarch is the church''s titular head'}, source: org_tftp4x}
+      - {part: side bands, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_tftp4x}
+      - {part: charge, charge: latin_cross, color: '#1D4E89', means: {zh: 十字架, en: The cross}, source: org_tftp4x}
     notes:
-      zh: 白色旗面，正中一个蓝色的等臂十字，左上角一顶蓝色的小王冠。国教会是新教教会，君主是它名义上的元首，王冠说的就是这层关系。十字居中、四臂等长，教堂的塔尖上挂的就是这面旗。
-      en: A white field with a blue cross of equal arms in the middle and a small blue crown in the upper hoist. The national church is Protestant and the monarch is its titular head, which is what the crown says. The cross is centred and equal-armed, and this is the flag that flies from the church towers.
+      zh: 三道竖条，两边蓝、中间白，白条比两边宽一倍，上面一个蓝色的十字架。国教会是新教教会，君主是它名义上的元首，旗上却没有王冠：1849 年以后王冠只属于国家，教会也不例外。教堂的塔尖上挂的就是这面旗。
+      en: Three upright bands, blue, white and blue, the white twice as wide and bearing a blue cross. The national church is Protestant and the monarch is its titular head, yet there is no crown on its flag, for since 1849 the crown has belonged to the state alone, the church not excepted. This is the flag that flies from the church towers.
 
   - id: org_6z0342               # 《峡湾邮报》
     era: modern

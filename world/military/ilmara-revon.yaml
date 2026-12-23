@@ -1,0 +1,200 @@
+# Armed forces (M229): Confederation of Revon (div_nyb354). Two trees belong to the Union's joint forces and, under the
+# neutrality protocol, may only defend or heal: the Union Joint Air and Missile Defence Command and the Union Medical and
+# Rescue Command (both 2028). They answer to the Joint General Staff in the Union District, use the one Union ladder of
+# ranks and wear the one Union uniform; about half of their officers come from the other states. The confederation's own
+# forces are the Militia Army (its own ladder, no general in peacetime, no decorations worn), the Cantonal Guard and the
+# Lake and Coast Guard (sea ranks). Zones: the three air defence regiments, the militia's brigades and the Redoubt, the
+# coast guard's three flotillas.
+forces:
+  - id: mil_1n61xm
+    state: div_nyb354
+    type: command
+    names: {zh: "联盟联合防空反导司令部", en: "Union Joint Air and Missile Defence Command"}
+    founded: "2028.03"
+    hq: poi_xc336y
+    garrisons: [poi_xc336y, poi_9hqhee, poi_n6m2g8, poi_pmesz0, poi_g29bda, poi_k2h93k]
+    strength: 6000
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "韦蒂·皮赫拉斯泰", en: "Veeti Pihlaste"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "约珀·布滕曼", en: "Joppe Butenman"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "米阿·萨尔内宁", en: "Miia Saarnenen"}
+      - title: {zh: "作战处处长", en: "Head of Operations"}
+        name: {zh: "阿罗·索尔萨塞尔格", en: "Aaro Sorsaselg"}
+      - title: {zh: "拦截弹与激光装备处处长", en: "Head of Interceptor and Laser Systems"}
+        name: {zh: "本特扬·利芬森", en: "Bente-Jan Lievensen"}
+      - title: {zh: "司令部军士长", en: "Command Sergeant Major"}
+        name: {zh: "亚斯普尔·盖尔布特森", en: "Jasper Gerbertsen"}
+    motto: {zh: "只有盾，没有剑", en: "A shield and no sword"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
+      en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
+      prompt: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, on the right sleeve a small national flag, one or two ribbon bars, a dark beret with a small round badge backed in red"
+    equipment:
+      zh: "陆基拦截弹九个连，车载和固定式高能激光器二十四部，远程预警雷达三座，机动雷达车约四十辆，一座地下指挥中心。没有任何能打到岛外地面目标的武器。"
+      en: "Nine batteries of ground-based interceptors, 24 high-energy lasers on vehicles and in fixed mounts, three long-range early-warning radars, some forty mobile radar vehicles and an underground operations centre. It has no weapon that can reach a target on the ground beyond the island."
+    notes:
+      zh: "拦截弹可以打飞机，可以打导弹，条令里唯独没有「反击」这个词，起草的时候雷冯代表把它划掉了三次。联盟联合防空反导司令部 2028 年设在基维拉克斯，是中立议定书容许进来的两个司令部之一，另一个管看病。基维拉克斯人为它投过票，多出六百张，附带的条件至今贴在食堂门口：不放进攻性武器，夜里十点以后不起降直升机，土豆买本州的。历任司令都是雷冯人，现任是[[per_ekw39y]]，参谋则四国都有。\n6,000 人分在三个防空反导团、一个预警雷达团和一个指挥中心。天上的事它同[[mil_awret1]]分着管：飞机先升空去看，看不住的才轮到地上；作战上两家都听[[mil_161dbn]]的，南面的预警由设在大公国南角的雷达补上。成立以来一级警报响过四回，两回是失灵的卫星，一回是没有报备的火箭残骸，还有一回是天鹅。如果明年公决决定退盟，三千多个岗位要搬走，三国的参谋已经各画了一张新址的地图，三张地图上的地点都不一样。"
+      en: "Its interceptors may shoot at aircraft and at missiles, but the word 'counter-attack' does not appear in its manuals: Revon's delegates struck it out three times while they were being drafted. The Union Joint Air and Missile Defence Command was set up at Kivilaks in 2028, one of the two commands the neutrality protocol lets in; the other looks after the sick. The people of Kivilaks voted on it and said yes by six hundred votes, and their conditions still hang by the canteen door: no offensive weapons, no helicopters after ten at night, and potatoes bought in the canton. Its commanders have all been from Revon, the present one being [[per_ekw39y]], while the staff comes from all four states.\nIts 6,000 people form three air and missile defence regiments, an early-warning radar regiment and an operations centre. It shares the sky with the [[mil_awret1]]: aircraft go up first to look, and only what they cannot deal with falls to the ground batteries. Both answer to the [[mil_161dbn]] in operations, and a radar on the southern cape of the Grand Duchy covers the approach from the south. The highest alarm has sounded four times: twice for a failed satellite, once for rocket debris nobody had announced and once for swans. Should next year's referendum take Revon out of the Union, more than three thousand jobs would leave with the command. Staff officers of the other three states have each drawn a map of the new site, and no two maps agree."
+
+  - id: mil_nbtag0
+    state: div_nyb354
+    parent: mil_1n61xm
+    type: regiment
+    names: {zh: "联盟第1防空反导团", en: "Union 1st Air and Missile Defence Regiment"}
+    founded: "2028.04"
+    hq: poi_n6m2g8
+    zone: [div_6can3v, div_rzv22h, div_yr9bn6]
+    colour: "#7A6A4F"
+    garrisons: [poi_n6m2g8]
+    strength: 980
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "塔内尔·塞帕斯泰", en: "Taaniel Seppaste"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "阿科拉拉莱娜·洛瓦门德里卡", en: "Akoralalaina Lovamendrika"}
+      - title: {zh: "作战科科长", en: "Head of Operations"}
+        name: {zh: "埃利萨贝特·门德索", en: "Eliisabet Mändesoo"}
+      - title: {zh: "军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "埃米·基里卡斯泰", en: "Emmi Kirikaste"}
+    motto: {zh: "石头后面有人", en: "Someone behind the stones"}
+    equipment:
+      zh: "三个拦截弹连、一个激光连，十二辆发射车和六部机动雷达，平时停在石砌车库里。"
+      en: "Three interceptor batteries and a laser battery, with twelve launchers and six mobile radars normally kept in stone garages."
+    notes:
+      zh: "每星期三上午，城墙丘的主妇们把被子抱到窗台上，因为第 1 团的发射车要出来了，震动能把灰抖干净。这个团守着石谷的大坝、山里的堡垒、通往首都的铁路和库尔达西尔德的金库，防区横跨三个州，三个州的税率各不相同，士兵领津贴时都宁愿登记在库尔达西尔德。\n它是司令部设立后组建的头一个团，三十多部激光测距仪的说明书起先只有英语，军士们自己译成哈尔维语和梅斯克语，两种译本在「待命」一词上差了半秒，练了一年才对齐。冰球队同民兵混编，上赛季输给了消防局。"
+      en: "On Wednesday mornings the householders of Rampart Hill lay their quilts over the window sills, because the launchers of the 1st Regiment are coming out and the shaking gets rid of the dust. The regiment guards the dam at Kivilaks, the fortress in the mountain, the railway to the capital and the vaults of Kuldasild. Its zone crosses three cantons with three different tax rates, and every soldier would rather be registered in Kuldasild.\nIt was the first regiment raised after the command was set up. The handbooks for its thirty-odd laser rangefinders came in English only, so the sergeants translated them into Halvic and Meersk themselves; the two versions of 'stand by' differed by half a second, and it took a year's drill to bring them together. Its ice hockey team, mixed with the militia, lost to the fire brigade last season."
+
+  - id: mil_b4txb0
+    state: div_nyb354
+    parent: mil_1n61xm
+    type: regiment
+    names: {zh: "联盟第2防空反导团", en: "Union 2nd Air and Missile Defence Regiment"}
+    founded: "2029.05"
+    hq: poi_pmesz0
+    zone: [div_wnvg9a, div_cqq05b]
+    colour: "#5F7F8C"
+    garrisons: [poi_pmesz0]
+    strength: 950
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "莱纳·博茨曼森", en: "Lena Bootsmansen"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "蒂阿·佩伊夫佩尔德", en: "Tiia Päivpeld"}
+      - title: {zh: "激光连连长", en: "Commander, Laser Battery"}
+        name: {zh: "尤哈尼·希尔瓦利克", en: "Juhani Hirvallik"}
+      - title: {zh: "军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "尼科·皮特凯瓦尔", en: "Niko Pitkevaar"}
+    motto: {zh: "看清了再说", en: "Look first, then speak"}
+    equipment:
+      zh: "三个拦截弹连、一个激光连，八部机动雷达，两列可拖到海边的发电车。"
+      en: "Three interceptor batteries and a laser battery, eight mobile radars and two generator trains that can be towed to the shore."
+    notes:
+      zh: "海鸥是第 2 团最常见的目标，只许看，不许打。这个团守着伊达兰德和耶内姆两州朝东的海岸，天气好的时候一天要在屏幕上分辨四万只鸟和三十架飞机，漏掉一架飞机要写报告，错报一群鸟要请全班喝咖啡。\n药草工厂区的人谈不上欢迎它，也没有赶它走。雷达车上路前一天楼道里会贴条子，花盆自己收好；孵蛋的季节不出车。2044 年 1 月输电线断了两天，团里把发电车开到药厂门口给冷库供电，本地报纸登了一张照片，说明写的是「防空」，冷字加了引号。那以后面包店学会了四国的早餐，不过面粉只订到明年三月。"
+      en: "Seagulls are the 2nd Regiment's commonest target, to be looked at and not shot. The regiment guards the eastward coast of the cantons of Idarand and Jäänem, and on a fine day has to tell some forty thousand birds from thirty aircraft on its screens. Missing an aircraft means a written report, and reporting a flock of birds means coffee for the whole section.\nThe people of Herb Works District never exactly welcomed it, nor have they sent it away. The day before the radar vehicles go out a notice goes up in the stairwells so that everyone can take in their flowerpots, and in the nesting season they stay at home. When the power line failed for two days in January 2044 the regiment drove its generators to the pharmaceutical works and kept the cold store running. The local paper printed a photograph over the caption 'Air defence, cold air included'. The bakery at the gate has since learned the breakfasts of all four states, though it has ordered flour only until next March."
+
+  - id: mil_znp4m1
+    state: div_nyb354
+    parent: mil_1n61xm
+    type: regiment
+    names: {zh: "联盟第3防空反导团", en: "Union 3rd Air and Missile Defence Regiment"}
+    founded: "2029.09"
+    hq: poi_g29bda
+    zone: [div_n2xv76, div_5ry3fa]
+    colour: "#8A7F9B"
+    garrisons: [poi_g29bda]
+    strength: 950
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "约塞普·科尔佩梅克", en: "Joosep Korpemäk"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "德里斯·索尔特曼", en: "Dries Soltman"}
+      - title: {zh: "作战科科长", en: "Head of Operations"}
+        name: {zh: "迪纳·海德斯马", en: "Dina Heidsma"}
+      - title: {zh: "军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "埃米利阿·瓦赫泰拉利克", en: "Emilia Vahterallik"}
+    motto: {zh: "灰里也看得见", en: "We see through ash"}
+    equipment:
+      zh: "三个拦截弹连、一个激光连，八部机动雷达，全部车辆换装宽胎，发动机加装火山灰滤网。"
+      en: "Three interceptor batteries and a laser battery with eight mobile radars; every vehicle has wide tyres and its engine an ash filter."
+    notes:
+      zh: "发给第 3 团新兵的头一件东西是军服，第二件是除冰刀，第三件是一本驯鹿耳记图册。它守着高原上空和图利阿利克的铝厂、地热电站，离火山图利瓦尔不远。成立第二年山就喷了，激光在灰里照不出两公里，全团放下武器清了十九天屋顶，州民从此不再问它是来干什么的。\n春秋两季鹿群迁徙，雷达车让出鹿道，停在划好的石子地上。鹿喜欢发射筒，靠着蹭痒，哨兵早上要擦掉鹿毛，毛攒起来交给镇上的老人织手套，一年能织六十来双，团里留一半，另一半寄给[[mil_jph5vk]]，那边在南方的岛上，用不着，仍然年年回信道谢。"
+      en: "The first thing a recruit of the 3rd Regiment is given is a uniform, the second an ice scraper and the third a picture book of reindeer earmarks. The regiment guards the sky over the plateau and the aluminium works and geothermal station of Tuliallik, not far from the volcano Tulivaar. In its second year the mountain erupted. Lasers could not reach two kilometres through the ash, so the regiment laid down its weapons and cleared roofs for nineteen days, and the people of the canton have not asked since what it is there for.\nWhen the herds move in spring and autumn, the radar vehicles leave the reindeer tracks and park on marked gravel. The deer like the launching tubes and scratch themselves on them. Sentries wipe off the hair each morning, and old people in the town knit it into gloves, some sixty pairs a year. The regiment keeps half and sends the rest to the [[mil_jph5vk]], on an island in the far south, which has no use for them and writes back every year to say thank you."
+
+  - id: mil_172x0v
+    state: div_nyb354
+    parent: mil_1n61xm
+    type: regiment
+    names: {zh: "联盟预警雷达团", en: "Union Early Warning Radar Regiment"}
+    founded: "2027.02"
+    hq: poi_k2h93k
+    garrisons: [poi_k2h93k]
+    strength: 900
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "陶里·里海凯宁", en: "Tauri Riihekainen"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "埃利阿斯·哈拉拉克斯", en: "Elias Hallalaks"}
+      - title: {zh: "技术科科长", en: "Head of Engineering"}
+        name: {zh: "格鲁恩特·斯托尔姆胡克", en: "Groenert Stormhoek"}
+      - title: {zh: "军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "贝凡贾·多卡卡", en: "Befanja Dokaka"}
+    motto: {zh: "两千公里以外", en: "From two thousand kilometres"}
+    equipment:
+      zh: "冰岬的远程预警雷达一座（五个球罩），机动雷达两部，海边另有三个无人观测哨。"
+      en: "The long-range early-warning radar at Jäänem, under five domes, two mobile radars and three unmanned observation posts along the shore."
+    notes:
+      zh: "冰岬的雷达 1961 年由邦联自己建起来，六十多年里换过四代天线，球罩一直是白的，因为渔民拿它当航标，换了颜色要改海图。2027 年 2 月，邦联民兵军的最后一班雷达兵把值班日志交给联盟预警雷达团，签字的双方是同一个村里长大的，签完一起去吃了螃蟹。\n这个团有 900 人，说梅斯克语的不少，驻在耶内姆城北的灯塔岸区，和螃蟹季、极夜、狗熊打交道。它的数据同时送给[[mil_xzmhv4]]和[[mil_v8thg3]]，南角的雷达同它一南一北对着看，中间隔着整座岛。每年中立行动的人来门口野餐抗议，团里送热咖啡，天太冷时也请他们进来喝，进门照样要登记。"
+      en: "Revon built the radar at Jäänem for itself in 1961. In more than sixty years it has had four generations of aerials, but its domes have always been white, because the fishermen steer by them and another colour would mean new charts. In February 2027 the last watch of the Militia Army handed the duty log to the Union Early Warning Radar Regiment. The two who signed had grown up in the same village, and they went off to eat crab together afterwards.\nThe regiment has 900 people, a good many of them Meersk speakers, and lives in Beacon Shore District, north of the town, with the crab season, the polar night and the bears. Its data go to the [[mil_xzmhv4]] and the [[mil_v8thg3]], and a radar on the southern cape faces it across the whole length of the island. Once a year Neutrality Action holds a protest picnic at the gate. The regiment sends out hot coffee, and when it is too cold it asks them in to drink it, though they still have to sign the book."
+
+  - id: mil_xzmhv4
+    state: div_nyb354
+    parent: mil_1n61xm
+    type: command
+    names: {zh: "联盟防空指挥中心", en: "Union Air Defence Operations Centre"}
+    founded: "2028.06"
+    hq: poi_9hqhee
+    garrisons: [poi_9hqhee]
+    strength: 700
+    commander:
+      title: {zh: "中心主任", en: "Director of the Centre"}
+      name: {zh: "乌诺·哈拉斯泰", en: "Uno Hallaste"}
+    offices:
+      - title: {zh: "副主任", en: "Deputy Director"}
+        name: {zh: "莱奥·奥拉弗森", en: "Leo Olafsen"}
+      - title: {zh: "空情值班长", en: "Senior Duty Controller"}
+        name: {zh: "孔斯塔·瑙里斯泰", en: "Konsta Nauriste"}
+      - title: {zh: "中心军士长", en: "Centre Sergeant Major"}
+        name: {zh: "埃里卡·图利佩尔德", en: "Eerika Tuulipeld"}
+    motto: {zh: "说话要慢", en: "Speak slowly"}
+    equipment:
+      zh: "地下六十米的指挥大厅和一处备用大厅，两套独立供电，七十二个值班席位；与民航管制共用航迹数据。"
+      en: "A command hall sixty metres down and a reserve hall, two separate power supplies and 72 watch positions; it shares flight tracks with civil air traffic control."
+    notes:
+      zh: "指挥中心的墙上没有钟，只有一条光带，从深蓝变到橙黄，告诉值夜的人外面天亮了。700 人分成四班，盯着全岛和周围一千公里洋面上空的每一个亮点，平常一天要送走两千九百架民航客机，请[[mil_hpxbga]]起飞去看的只有一两架。\n按钮在这里按，决定不在这里作。真要发射，得由三个人各念一遍数字，三个人不许来自同一个国家，这条规矩使排班表成了联盟里最难排的一张表，流感一来尤其难。2043 年一位送药的护士在雾里迷路，值班员陪她聊了五十分钟，把她领到伊达兰德。那段录音讲的是狗、面包和天气，如今是每一期学员的第一课。"
+      en: "There is no clock in the operations centre, only a strip of light that turns slowly from dark blue to orange to tell the night watch that it is morning outside. Its 700 people work in four watches and follow every dot over the island and a thousand kilometres of surrounding ocean. On an ordinary day they see 2,900 airliners through and ask the [[mil_hpxbga]] to go up and look at one or two.\nThe button is pressed here but the decision is not made here. Before any launch three people must each read the figures aloud, and no two may be of the same nationality, which makes the centre's roster the hardest in the Union to draw up, above all when there is influenza about. In 2043 a nurse carrying medicine lost her way in fog, and a controller kept her talking for fifty minutes and brought her down at Idarand. The recording is about dogs, bread and the weather, and it is now the first lesson of every course."

@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -32,6 +33,7 @@ WEB = ROOT / "public" / "portraits"
 LOOKS = ROOT / "world" / "people" / "looks.yaml"  # the house style (_style) and each state's look and dress
 JUDGES = ("judge", "chief_justice")
 TAKES = ROOT / "world" / "people" / "portrait-takes.yaml"  # id → take number, for retakes
+NAVAL = re.compile(r"Admiral|Commodore")
 BROAD = {"east asian", "white", "black", "latina", "latino", "han chinese", "chinese"}
 
 
@@ -68,6 +70,8 @@ def prompt(card: dict, roles: list[dict], looks: dict, takes: dict[str, int] | N
         wear = dress["monarch"]
     elif card.get("rank"):
         wear = uniform(roles, ents or {}) or dress.get("military") or "military uniform with shoulder boards and ribbon bars"
+        if dress.get("navy") and NAVAL.search((card.get("rank") or {}).get("en") or "") and not re.search("nav(al|y)", wear):
+            wear = dress["navy"]  # a sailor on a joint staff keeps the sea service's uniform
         if (r := (card.get("rank") or {}).get("en")):
             wear += f", the rank insignia of a {r}"
     elif card.get("clergy") and dress.get("clergy"):

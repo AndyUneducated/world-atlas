@@ -550,6 +550,7 @@ const STRINGS = {
   showParties: { zh: "展开", en: "Show" },
   hideParties: { zh: "收起", en: "Hide" },
   reunification: { zh: "统一立场", en: "On reunification" },
+  stayOrLeave: { zh: "联盟去留立场", en: "On staying in or leaving the Union" },
   secession: { zh: "分离问题立场", en: "On secession" },
   voteTrend: { zh: "得票走势", en: "Vote over time" },
   trendEarlier: { zh: "前两届", en: "Two elections ago" },
