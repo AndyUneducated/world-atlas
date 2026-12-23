@@ -1044,7 +1044,7 @@ def check_chambers(ents: dict) -> dict[str, list[str]]:
     return out
 
 
-PLATE_LEVEL1 = {"latin2": r"[A-Z]{2}", "latin3": r"[A-Z]{3}", "latin1": r"[A-Z]", "hanzi": r"[\u4e00-\u9fff]", "military": r"M[1-9]"}
+PLATE_LEVEL1 = {"latin2": r"[A-Z]{2}", "latin3": r"[A-Z]{2,3}", "latin1": r"[A-Z]", "hanzi": r"[\u4e00-\u9fff]", "military": r"M[1-9]"}
 PLATE_LEVEL2 = {"letter": r"[A-HJ-NP-Z]", "digit": r"[1-9A-HJ-NP-Z]"}
 
 

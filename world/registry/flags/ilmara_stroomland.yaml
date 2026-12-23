@@ -1,0 +1,491 @@
+# Flag design records (M201): ilmara_stroomland. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+# The cities, parties and organisations of the Republic of Stroomland (斯特罗姆兰共和国). The state's own flag is drawn in src/lib/nationFlags.tsx;
+# its palette and rules are in flag-system.yaml. A city's era follows its founding: old before 1400, middle before 1750, new after.
+flags:
+  # ------------------------------------------------------------------ Stroomland: cities (div_xrstms)
+  - id: div_zs28fe               # 奥斯特蒙德 Oostermond (capital)
+    era: old
+    pattern: {zh: 首都旗：国旗的三色，白条放宽, en: 'Capital flag, the national colours with the white band widened'}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: wide_center, colors: ['#1F7A6D', '#FFFFFF', '#B5452C'], charge: heron, charge_color: '#1F7A6D'}
+    elements:
+      - {part: upper band, color: '#1F7A6D', means: {zh: 国旗的青色，围垦地, en: 'The national teal, the polders'}, source: div_xrstms}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 放宽的白条：弗卢特河到这里成了河口湾, en: 'The white band widened, for here the Vloet opens into its estuary'}, source: nat_hvp0ap}
+      - {part: lower band, color: '#B5452C', means: {zh: 国旗的砖红，城里的砖, en: 'The national brick red, the city''s brick'}, source: div_xrstms}
+      - {part: charge, charge: heron, color: '#1F7A6D', means: {zh: 站在浅水里的苍鹭，共和国的国鸟, en: 'The heron standing in the shallows, the republic''s bird'}, source: div_zs28fe}
+    notes:
+      zh: 上青、中白、下砖红三条，白条比国旗上的宽一倍，白条靠旗杆处站着一只青色的苍鹭。颜色全照国旗，只把白条放宽：弗卢特河流到这里，河面摊开成了河口湾，城名「东河口」就是这个意思。苍鹭是共和国的国鸟，退潮时河口两岸的泥滩上到处都是；软件公司的人说它一动不动等鱼的样子最像他们等编译。
+      en: Teal, white and brick red across, the white twice as wide as on the national flag, with a teal heron standing on the white towards the hoist. The colours are the national ones and only the white is widened, for here the Vloet spreads into its estuary, which is what the name, East Mouth, means. The heron is the republic's bird and stands all over the mudflats at low tide; the software people say that the way it waits motionless for a fish is the way they wait for a build.
+
+  - id: div_rdd87j               # 利赫特费尔德 Lichtveld
+    era: middle
+    pattern: {zh: 底边横条旗，左上一轮太阳, en: Field with a foot stripe and a sun in the upper hoist}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: soviet_stripe, colors: ['#1F7A6D', '#B5452C', '#FFFFFF'], charge: sun, charge_color: '#E3B23C'}
+    elements:
+      - {part: field, color: '#1F7A6D', means: {zh: 河谷平原, en: The plain of the valley}, source: div_rdd87j}
+      - {part: thin line, color: '#FFFFFF', means: {zh: 弗卢特河, en: The Vloet}, source: nat_y35bqp}
+      - {part: foot stripe, color: '#B5452C', means: {zh: 砖红：老镇的砖，也是厂房的砖, en: 'Brick red, the brick of the old town and of the works'}, source: div_xrstms}
+      - {part: charge, charge: sun, color: '#E3B23C', means: {zh: 城名「光原」里的光, en: 'The light of the name, Light Field'}, source: poi_x7976p}
+    notes:
+      zh: 青色旗面，底边一道砖红横条，上面压一条白线，左上角一轮黄色的太阳。城名是「光原」：1520 年的修士给这片河谷起名时，说的是早晨雾散以后平原上的光。五百年后这里造的是用光刻出来的芯片，全岛七成的先进晶圆厂在这片原上，名字不用改。白线是弗卢特河，晶圆厂用的水都从它来，为这条线，环保党派年年同市政厅吵。
+      en: A teal field with a brick-red stripe along the foot under a thin white line, and a yellow sun in the upper hoist. The name means Light Field; the monks who named the valley in 1520 meant the light on the plain when the morning mist lifts. Five centuries on, what is made here is chips cut with light, in seven-tenths of the island's advanced fabs, and the name needed no change. The white line is the Vloet, which gives the fabs their water and the town hall its yearly quarrel.
+
+  - id: div_e3wj8a               # 科普曼斯堡 Koopmansborg
+    era: old
+    pattern: {zh: 七镇同盟的条纹旗, en: The striped flag of the Seven Towns}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: stripes, colors: ['#B5452C', '#FFFFFF', '#1F7A6D'], count: 7, charge: castle, charge_color: '#FFFFFF'}
+    elements:
+      - {part: stripes, color: '#B5452C', means: {zh: 砖红的四条, en: The four brick-red stripes}, source: bld_y4nbaa}
+      - {part: stripes, color: '#FFFFFF', means: {zh: 七条红白相间：七镇同盟的七个镇, en: 'Seven stripes red and white, the seven towns of the league'}, source: bld_y4nbaa}
+      - {part: canton, color: '#1F7A6D', means: {zh: 同盟之首的方角, en: 'The canton of the league''s head town'}, source: div_e3wj8a}
+      - {part: charge, charge: castle, color: '#FFFFFF', means: {zh: 城名「商人堡」的堡, en: 'The castle of the name, Merchants'' Castle'}, source: poi_amm7eq}
+    notes:
+      zh: 七道横条，砖红和白相间，左上角一块青色方角，里面一座白色的城堡。这是共和国所有市旗的祖宗：14 到 16 世纪，东部七个商镇结成同盟，垄断全岛的盐、鲱鱼和呢绒，同盟的船挂红白条纹旗，一条代表一个镇。科普曼斯堡是同盟之首，在旗角加了自己的堡。1650 年国王解散同盟，条纹旗被禁了两百年，1849 年又挂了出来。
+      en: Seven stripes of brick red and white, and in the upper hoist a teal canton with a white castle. It is the ancestor of every city flag in the republic. From the fourteenth to the sixteenth century seven trading towns of the east formed a league that held the island's trade in salt, herring and cloth, and its ships flew red and white stripes, one for each town. Koopmansborg, the head of the league, added its castle in the corner. The king dissolved the league in 1650 and the stripes were forbidden for two hundred years, until they went up again in 1849.
+
+  - id: div_bcyqa2               # 布滕港 Butenhaven
+    era: new
+    pattern: {zh: 波浪底边的新港旗, en: New port flag with a wavy base}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: base_wave, colors: ['#1F7A6D', '#FFFFFF', '#2A6FB0'], charge: steamship, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1F7A6D', means: {zh: 国旗的青色, en: The national teal}, source: div_xrstms}
+      - {part: first wave, color: '#FFFFFF', means: {zh: 河口外的浪, en: The surf outside the estuary}, source: nat_hvp0ap}
+      - {part: second wave, color: '#2A6FB0', means: {zh: 外海, en: The open sea}, source: nat_5bky4f}
+      - {part: charge, charge: steamship, color: '#FFFFFF', means: {zh: 货轮, en: The cargo ship}, source: poi_ga37qk}
+    notes:
+      zh: 青色旗面，底边白、蓝两层波浪，青底上一艘白色的货轮。城名是「外港」。1962 年以前这里是河口外的一片沙洲，共和国在沙洲上填出一座深水港，为的是让大船不必再进河口。旗是建市那年公开征集的，中选的是一个码头工人的女儿，她画的就是每天从窗口看见的东西。
+      en: A teal field with a white and a blue wave along the foot and a white cargo ship on the teal. The name means Outer Harbour. Before 1962 this was a sandbank off the estuary, on which the republic filled in a deep-water port so that large ships need no longer enter the river. The flag was chosen by open competition in the year the town was founded, and the winner, a docker's daughter, drew what she saw from her window every day.
+
+  - id: div_5rx1zd               # 斯万布鲁格 Swaanbrugge
+    era: old
+    pattern: {zh: 三横条，中间宽, en: 'Three bands, the middle one wide'}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: spanish_fess, colors: ['#FFFFFF', '#1F7A6D', '#FFFFFF'], charge: swan, charge_color: '#FFFFFF'}
+    elements:
+      - {part: outer bands, color: '#FFFFFF', means: {zh: 天鹅古桥的白石, en: The white stone of the Old Swan Bridge}, source: poi_rbpvjd}
+      - {part: middle band, color: '#1F7A6D', means: {zh: 桥下的弗卢特河, en: The Vloet under the bridge}, source: nat_y35bqp}
+      - {part: charge, charge: swan, color: '#FFFFFF', means: {zh: 城名里的天鹅, en: The swan of the name}, source: poi_cbs4x8}
+    notes:
+      zh: 上下两道白条夹着一道宽的青条，青条靠旗杆处一只白天鹅。城名是「天鹅桥」：1340 年河上架起一座白石桥，桥洞下常年住着一群天鹅。大学 1480 年办在桥头，学生的规矩是考完试去喂天鹅，不喂的人来年挂科。「天鹅桥学派」的人工智能研究者把这只鸟印在论文首页，外国人以为是哪家公司的商标。
+      en: A broad teal band between two white ones, with a white swan on the teal towards the hoist. The name means Swan Bridge; a bridge of white stone was thrown across the river in 1340 and a flock of swans has lived under its arches ever since. The university was founded at the bridgehead in 1480, and by custom students feed the swans after examinations, those who do not being sure to fail the next year. The AI researchers of the Swaanbrugge school print the bird on the first page of their papers, and foreigners take it for a company's mark.
+
+  - id: div_n4ys1g               # 伊森坎普 Iesenkamp
+    era: new
+    pattern: {zh: 方角加底边横条, en: Canton and foot stripe}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: canton, colors: ['#FFFFFF', '#B5452C', '#1F7A6D'], charge: anvil, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 白, en: White}, source: div_xrstms}
+      - {part: canton, color: '#B5452C', means: {zh: 炉火和红砖厂房, en: The forge fire and the red-brick works}, source: poi_s51xk8}
+      - {part: foot stripe, color: '#1F7A6D', means: {zh: 平原西缘的高田, en: The high fields on the western edge of the plain}, source: div_n4ys1g}
+      - {part: charge, charge: anvil, color: '#FFFFFF', means: {zh: 城名「铁田」里的铁：铁砧, en: 'The iron of the name, Iron Field: an anvil'}, source: poi_wjbrtm}
+    notes:
+      zh: 白色旗面，底边一道青色横条，左上角一块砖红方角，里面一只白色的铁砧。城名是「铁田」：农民在这片高田里犁出过铁矿渣，1890 年铁路通到以后，这里成了共和国的机器城。铁砧是那时的行会徽，后来厂里换成了机械臂，再后来机械臂自己装机械臂；1990 年代有人提议把铁砧改成机器人，全民投票否决了。
+      en: A white field with a teal stripe along the foot and a brick-red canton holding a white anvil. The name means Iron Field; farmers ploughed up slag in these high fields, and when the railway came in 1890 the place became the republic's machine town. The anvil was the guild badge of that day. The works went over to robot arms, and then to robot arms assembled by robot arms, and when someone proposed in the 1990s to change the anvil for a robot the town voted it down.
+
+  - id: div_befvz6               # 马尔克斯特德 Markstede
+    era: middle
+    pattern: {zh: 双子城旗：竖分两色，线上一个对调的圆, en: 'Twin-town flag, parted upright with a counterchanged disc on the line'}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: split_disc, colors: ['#E3B23C', '#1F7A6D']}
+    elements:
+      - {part: hoist half, color: '#E3B23C', means: {zh: 河谷的麦黄，朝着边境的一边, en: 'The wheat yellow of the valley, on the side towards the border'}, source: div_befvz6}
+      - {part: fly half, color: '#1F7A6D', means: {zh: 国旗的青色，朝着本国的一边, en: 'The national teal, on the side towards the republic'}, source: div_xrstms}
+      - {part: disc, means: {zh: 被国界切开的一座城, en: One town cut by a frontier}, source: poi_m70zkx}
+    notes:
+      zh: 旗面竖着分成黄、青两半，分界线上一个圆，圆的两半颜色对调。城名是「边镇」。共和国的市旗条纹都是横的，只有这一面竖着分：它是和王国的拉亚林一起定的，两面旗并排，麦黄对着麦黄，拼成一面。1849 年的和约把河谷里的一座镇子从中间划开，1993 年边检撤了，联合车站的一号站台在王国，二号站台在共和国。
+      en: Parted upright yellow and teal, with a disc on the line whose halves change colours. The name means Border Town. The stripes of the republic's city flags all run across and this alone is parted upright, because it was adopted together with that of Rajalinn in the kingdom; side by side the two yellows meet and the pair make one flag. The peace of 1849 drew its line through the middle of one valley town; the checks went in 1993, and platform one of the joint station is in the kingdom and platform two in the republic.
+    exception:
+      zh: 竖分的旗面不合共和国「条纹横走」的规则：两国 1993 年商定双子城用同一个图样。
+      en: An upright parting breaks the republic's rule that stripes run across; the two states agreed in 1993 that the twin towns should share one pattern.
+
+  - id: div_n7wdt8               # 叙德港 Süderhaven
+    era: old
+    pattern: {zh: 上缘横条旗, en: Flag with a chief}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: chief, colors: ['#2A6FB0', '#1F7A6D', '#FFFFFF'], charge: fish_naiant, charge_color: '#FFFFFF', charge_in: ground}
+    elements:
+      - {part: field, color: '#2A6FB0', means: {zh: 东南海岸的海, en: The sea of the south-east coast}, source: div_n7wdt8}
+      - {part: chief, color: '#1F7A6D', means: {zh: 国旗的青色, en: The national teal}, source: div_xrstms}
+      - {part: line, color: '#FFFFFF', means: {zh: 沙嘴, en: The sand spit}, source: div_n7wdt8}
+      - {part: charge, charge: fish_naiant, color: '#FFFFFF', means: {zh: 鲱鱼, en: The herring}, source: div_n7wdt8}
+    notes:
+      zh: 蓝色旗面，上缘一道青色横条，下面压一条白线，蓝底上一条白色的鱼。城名是「南港」，七镇同盟最南的一个镇。鱼是鲱鱼：同盟的账本上，叙德港每年要交三千桶。白线是护着港口的那道沙嘴。如今港里装的是氢，沙嘴外面立着海上风机，渔船还剩四十来条，鱼仍旧在旗上。
+      en: A blue field with a teal band along the top over a white line, and a white fish on the blue. The name means South Harbour, the southernmost of the Seven Towns. The fish is the herring, of which the league's ledgers set the town's due at three thousand barrels a year. The white line is the sand spit that shelters the harbour. The port now ships hydrogen and wind turbines stand beyond the spit; some forty fishing boats are left, and the fish is still on the flag.
+
+  - id: div_2hh9en               # 弗卢特丹 Vloetdam
+    era: new
+    pattern: {zh: 三横条：水、坝、下游，水上一座闸门, en: 'Three bands, the water, the dam and the river below, with a lock gate on the water'}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: bands, colors: ['#2A6FB0', '#B5452C', '#FFFFFF'], ratio: [3, 1, 2], charge: gate, charge_color: '#FFFFFF', charge_band: 0}
+    elements:
+      - {part: upper band, color: '#2A6FB0', means: {zh: 水库里蓄着的水, en: The water held in the reservoir}, source: nat_7avdjq}
+      - {part: middle band, color: '#B5452C', means: {zh: 弗卢特大坝, en: The Vloet Dam}, source: poi_71df2v}
+      - {part: lower band, color: '#FFFFFF', means: {zh: 坝下泄出来的白水, en: The white water let out below the dam}, source: poi_71df2v}
+      - {part: charge, charge: gate, color: '#FFFFFF', means: {zh: 弗卢特船闸的闸门, en: The gate of the Vloet Lock}, source: poi_43ba6a}
+    notes:
+      zh: 三道横条：上面一道宽的蓝，中间一道窄的砖红，下面一道白。蓝条里一座白色的闸门。三条本身就是这座城的剖面：蓝是水库，砖红是 1934 年建成的弗卢特大坝，白是坝下泄出来的水；闸门是坝旁的船闸，船要在里面升降四十米。沿水库排开的算力中心用的也是这四十米的落差。
+      en: 'Three bands, a broad blue, a narrow brick red and a white. A white gate stands on the blue. The bands are the town in section: the blue is the reservoir, the red the Vloet Dam finished in 1934, the white the water let out below it, and the gate is the lock beside the dam, in which a ship rises or falls forty metres. The computing centres along the reservoir run on the same forty metres of fall.'
+
+  - id: div_mjrv3v               # 格鲁讷沃尔德 Groenewold
+    era: middle
+    pattern: {zh: 横线穿圆片旗, en: A line across the field through a disc}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: ivuran, colors: ['#2F6B4F', '#2F6B4F', '#E3B23C', '#FFFFFF'], charge: oak, charge_color: '#2F6B4F'}
+    elements:
+      - {part: field, color: '#2F6B4F', means: {zh: 平原上的林地, en: The woodland on the plain}, source: div_mjrv3v}
+      - {part: line, color: '#E3B23C', means: {zh: 林间的麦田, en: The grain between the woods}, source: poi_f509m5}
+      - {part: disc, color: '#FFFFFF', means: {zh: 一粒种子, en: A seed}, source: bld_gnspbk}
+      - {part: charge, charge: oak, color: '#2F6B4F', means: {zh: 从种子里长出来的树, en: The tree that grows from the seed}, source: bld_gnspbk}
+    notes:
+      zh: 绿色旗面，一条黄线横穿过去，正中一个白色圆片，圆片里一棵绿色的树。全国的市旗只有这一面用真正的绿，不用国旗的青色。城名是「绿林」，原是伯爵的猎苑，1570 年分给佃户开垦，留下的林子成了全国最大的一片平原林地。圆片是一粒种子：共和国的种子银行在林子底下三十米，存着全岛六万种作物的种子，黄线是它们长出来的庄稼。
+      en: A green field crossed by a yellow line, with a white disc in the middle and a green tree on the disc; it is the one city flag in the country that uses a true green and not the national teal. The name means Green Wold; it was a count's hunting forest, let to tenants for clearing in 1570, and the wood that was left is the largest on the republic's plain. The disc is a seed, for the republic's seed bank lies thirty metres under the wood with sixty thousand of the island's crop varieties, and the yellow line is the harvest that comes of them.
+
+  - id: div_r4chm0               # 梅伦迪克 Mölendiek
+    era: middle
+    pattern: {zh: 两横条：天和堤, en: 'Two bands: the sky and the dike'}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: bands, colors: ['#FFFFFF', '#1F7A6D'], ratio: [3, 2], charge: windmill, charge_color: '#B5452C', charge_band: 0}
+    elements:
+      - {part: upper band, color: '#FFFFFF', means: {zh: 围垦地上的大天, en: The wide sky over the polder}, source: div_r4chm0}
+      - {part: lower band, color: '#1F7A6D', means: {zh: 堤和堤后的田, en: The dike and the fields behind it}, source: bld_1tmfqr}
+      - {part: charge, charge: windmill, color: '#B5452C', means: {zh: 城名「磨坊堤」：堤上抽水的风车, en: 'The Mill Dike of the name, the windmill that pumps on the dike'}, source: poi_xaxff5}
+    notes:
+      zh: 上面一道宽的白条，下面一道青条，白条正中一座砖红色的风车。城名是「磨坊堤」。这片地比海面低三米，1620 年的人筑堤围海，再用风车把水一桶一桶提过堤去；堤上原有六十一座风车，留下来的十九座还能转。1846 年起义的人决堤挡王军，决的就是这里的堤，战后花了十一年才把地重新抽干。
+      en: A broad white band over a teal one, with a brick-red windmill in the middle of the white. The name means Mill Dike. The land lies three metres below the sea; the settlers of 1620 diked it in and lifted the water over the dike with windmills, of which there were sixty-one and nineteen still turn. When the rising of 1846 broke the dikes to stop the royal army, these were the dikes it broke, and it took eleven years after the war to pump the land dry again.
+
+  - id: div_8vcx74               # 布拉克梅尔 Braakmeer
+    era: middle
+    pattern: {zh: 镶边三横条, en: Three bands parted by thin white lines}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: fimbriated, colors: ['#1F7A6D', '#2A6FB0', '#1F7A6D', '#FFFFFF'], charge: star4, charge_color: '#E3B23C'}
+    elements:
+      - {part: outer bands, color: '#1F7A6D', means: {zh: 湖岸, en: The lake shores}, source: div_8vcx74}
+      - {part: middle band, color: '#2A6FB0', means: {zh: 布拉克湖, en: Lake Braakmeer}, source: nat_d4n9xn}
+      - {part: thin lines, color: '#FFFFFF', means: {zh: 湖面的反光, en: The glint on the water}, source: nat_d4n9xn}
+      - {part: charge, charge: star4, color: '#E3B23C', means: {zh: 一点光：磨镜片的行当, en: 'A point of light, for the lens grinders'' trade'}, source: poi_n0rhdd}
+    notes:
+      zh: 上下两道青条，中间一道蓝条，条与条之间各镶一道白线，蓝条靠旗杆处一颗四角的黄星。蓝是布拉克湖，白线是太阳照在水面上的两道反光。1740 年一个磨眼镜片的匠人在湖边开了作坊，说这里的水和沙最好；今天的光学厂和激光研究所都出自那间作坊。四角星是匠人验镜片时找的那一点光。
+      en: Two teal bands and a blue one between them, parted by thin white lines, with a four-pointed yellow star on the blue towards the hoist. The blue is Lake Braakmeer and the white lines the glint of the sun on its water. In 1740 a spectacle grinder set up shop by the lake, holding its water and sand the best to be had, and the optical works and the laser institute both descend from his workshop. The star is the point of light a grinder looks for when he tests a lens.
+
+  - id: div_6v7n7q               # 埃尔曾霍尔斯特 Elzenhorst
+    era: new
+    pattern: {zh: 上缘横条旗, en: Flag with a chief}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: chief, colors: ['#FFFFFF', '#1F7A6D', '#B5452C'], charge: trefoil, charge_color: '#1F7A6D', charge_in: ground}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 白, en: White}, source: div_xrstms}
+      - {part: chief, color: '#1F7A6D', means: {zh: 高地上的桤木林, en: The alder wood on the rise}, source: div_6v7n7q}
+      - {part: line, color: '#B5452C', means: {zh: 砖红, en: Brick red}, source: div_xrstms}
+      - {part: charge, charge: trefoil, color: '#1F7A6D', means: {zh: 桤木的三片叶, en: The three leaves of the alder}, source: poi_b5z906}
+    notes:
+      zh: 白色旗面，上缘一道青色横条，下面压一条砖红线，白底上一枚青色的三叶。城名是「桤木高地」。桤木长在湿地边上，木头泡在水里不烂，共和国的堤桩和运河闸门从前都用它；1810 年这里设了官办的桤木林场。林子中间如今是一片无人机试飞场，选在这里是因为树高、人少、风稳。
+      en: A white field with a teal band along the top over a brick-red line, and a teal trefoil on the white. The name means Alder Rise. Alder grows at the edge of wet ground and does not rot under water, so the republic's dike piles and lock gates were once made of it, and a state alder forest was planted here in 1810. In the middle of the wood there is now a drone test range, put here for the tall trees, the few people and the steady wind.
+
+  - id: div_1q9x3d               # 维特丁 Witteduun
+    era: new
+    pattern: {zh: 沙丘天际线旗, en: Skyline of dunes}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: horizon, edge: ridge, colors: ['#1F7A6D', '#FFFFFF'], charge: gull, charge_color: '#FFFFFF'}
+    elements:
+      - {part: sky, color: '#1F7A6D', means: {zh: 海边的天, en: The sky over the shore}, source: div_xrstms}
+      - {part: dunes, color: '#FFFFFF', means: {zh: 城名「白沙丘」, en: The White Dune of the name}, source: bld_f2zs7w}
+      - {part: charge, charge: gull, color: '#FFFFFF', means: {zh: 海鸥, en: The gull}, source: div_1q9x3d}
+    notes:
+      zh: 上面青色，下面一道白色的沙丘轮廓，青色里一只白色的海鸥。城名是「白沙丘」，东海岸四十公里的石英沙丘白得晃眼。1870 年铁路修到这里，首都的医生开始把病人送来吹海风，疗养院和大饭店就是那时盖的。沙丘会走，每年往内陆挪半米，市政厅的旗杆已经搬过两回。
+      en: Teal above and the white outline of dunes below, with a white gull in the teal. The name means White Dune, for forty kilometres of quartz dunes on the east coast, dazzling in the sun. The railway reached them in 1870 and the capital's doctors began sending patients for the sea air, which built the sanatorium and the grand hotel. Dunes travel, half a metre inland each year, and the town hall's flagpole has been moved twice.
+
+  - id: div_pv63ev               # 诺德科格 Noordkoog
+    era: middle
+    pattern: {zh: 方格旗杆边, en: Chequered hoist}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: checky, colors: ['#FFFFFF', '#1F7A6D', '#E3B23C'], charge: salt, charge_color: '#1F7A6D'}
+    elements:
+      - {part: chequer, color: '#FFFFFF', means: {zh: 盐田的白格, en: The white squares of the salt pans}, source: poi_154w57}
+      - {part: chequer, color: '#1F7A6D', means: {zh: 草场的青格, en: The teal squares of the pastures}, source: div_pv63ev}
+      - {part: fly, color: '#E3B23C', means: {zh: 奶酪的黄, en: The yellow of the cheese}, source: bld_e5hpry}
+      - {part: charge, charge: salt, color: '#1F7A6D', means: {zh: 盐, en: Salt}, source: poi_154w57}
+    notes:
+      zh: 旗杆一侧是白、青相间的方格，旗尾是黄色，上面三块青色的方晶。城名是「北围垦地」。从堤上看下去，这片地就是一张棋盘：白格是盐田，青格是草场。盐和奶酪是它 1590 年以来的两样出产，黄色是奶酪，三块方晶是盐。每周四的奶酪市场上，成交仍旧靠击掌，不签字。
+      en: A white and teal chequer at the hoist and a yellow fly with three teal crystals. The name means North Polder. From the dike the land is a chessboard, the white squares salt pans and the teal ones pasture. Salt and cheese have been its two goods since 1590; the yellow is the cheese and the crystals the salt. At the Thursday cheese market a sale is still struck with a clap of hands and nothing is signed.
+
+  - id: div_qm7byj               # 斯滕堡 Steenborg
+    era: middle
+    pattern: {zh: 镶边旗：一圈城墙, en: 'Bordered flag, a ring of walls'}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: bordure_disc, colors: ['#B5452C', '#FFFFFF'], charge: castle, charge_color: '#B5452C'}
+    elements:
+      - {part: border, color: '#B5452C', means: {zh: 石堡要塞的砖墙, en: The brick walls of the Steenborg fortress}, source: poi_r690y5}
+      - {part: field, color: '#FFFFFF', means: {zh: 墙里的校场, en: The parade ground inside the walls}, source: poi_r690y5}
+      - {part: charge, charge: castle, color: '#B5452C', means: {zh: 城名「石堡」, en: The Stone Castle of the name}, source: div_qm7byj}
+    notes:
+      zh: 白色旗面，四周一圈砖红宽边，正中一座砖红色的城堡。城名是「石堡」，1470 年七镇同盟为了看住南边的山口修的要塞，墙基是石头，上面是砖。红边是城墙。堤坝战争里它被王军围了十四个月没有陷落，共和国把陆军放在这里，今天联盟东部军的司令部仍在老要塞隔壁。城里的陶瓷厂用的是同一种黏土。
+      en: A white field within a broad brick-red border, with a brick-red castle in the middle. The name means Stone Castle, the fortress the Seven Towns built in 1470 to watch the southern pass, stone below and brick above. The border is its wall. It held out against the royal army for fourteen months in the Dike War; the republic kept its army here, and the headquarters of the Union's Eastern Army stands next to the old fortress. The town's potteries use the same clay as the walls.
+
+  - id: div_b20ab6               # 林德布鲁克 Lindebroek
+    era: middle
+    pattern: {zh: 三横条，中间宽, en: 'Three bands, the middle one wide'}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: spanish_fess, colors: ['#1F7A6D', '#E3B23C', '#1F7A6D'], charge: leaf, charge_color: '#1F7A6D'}
+    elements:
+      - {part: outer bands, color: '#1F7A6D', means: {zh: 椴树泽的水和树, en: The water and trees of the linden marsh}, source: div_b20ab6}
+      - {part: middle band, color: '#E3B23C', means: {zh: 排干以后的庄稼地, en: The cropland drained from the marsh}, source: poi_amhj2g}
+      - {part: charge, charge: leaf, color: '#1F7A6D', means: {zh: 椴树叶, en: The linden leaf}, source: div_b20ab6}
+    notes:
+      zh: 上下两道青条夹着一道宽的黄条，黄条靠旗杆处一片青色的椴树叶。城名是「椴树泽」。1490 年的人沿着长满椴树的沼泽挖沟排水，排出来的地种麦子和甜菜，黄条就是这片地。共和国的面粉厂、糖厂和罐头厂如今排在同一条沟的两岸。每年六月椴花开，养蜂人从全国赶来。
+      en: A broad yellow band between two teal ones, with a teal linden leaf on the yellow towards the hoist. The name means Linden Marsh. The settlers of 1490 cut drains along a marsh grown with lindens and sowed the drained land with wheat and beet, and the yellow band is that land. The republic's flour mills, sugar works and canneries now line the same drain. When the lindens flower in June, beekeepers come from all over the country.
+
+  - id: div_p16rp9               # 罗德克利弗 Roodeklif
+    era: old
+    pattern: {zh: 波浪底边的海岸旗, en: Coast flag with a wavy base}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: base_wave, colors: ['#B5452C', '#FFFFFF', '#2A6FB0'], charge: anchor_rope, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#B5452C', means: {zh: 城名「红崖」：红砂岩的海崖, en: 'The Red Cliff of the name, the sea cliff of red sandstone'}, source: div_p16rp9}
+      - {part: first wave, color: '#FFFFFF', means: {zh: 崖下的浪, en: The surf under the cliff}, source: div_p16rp9}
+      - {part: second wave, color: '#2A6FB0', means: {zh: 东海, en: The eastern sea}, source: poi_b32btb}
+      - {part: charge, charge: anchor_rope, color: '#FFFFFF', means: {zh: 缠缆的锚：海岸警卫队, en: 'The fouled anchor, for the coast guard'}, source: bld_n9knrm}
+    notes:
+      zh: 砖红色旗面，底边白、蓝两层波浪，红底上一只缠着缆绳的白锚。城名是「红崖」，东海岸唯一的一段高崖，红砂岩，从海上三十公里外就看得见，七镇同盟的船拿它当航标。1290 年崖下有了港。锚是海岸警卫队的：共和国海岸警卫队的总部和母港都在这里，联盟的边境与海岸署后来也搬了来。
+      en: A brick-red field with a white and a blue wave along the foot and a white fouled anchor on the red. The name means Red Cliff, the one high cliff on the east coast, red sandstone seen thirty kilometres out to sea and a seamark to the ships of the Seven Towns. There has been a harbour under it since 1290. The anchor is the coast guard's, whose headquarters and home port are here, and the Union's Border and Coast Agency has since joined it.
+
+  - id: div_0dcy4f               # 海德坎普 Heidekamp
+    era: new
+    pattern: {zh: 两横条, en: Two bands}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: bands, colors: ['#E3B23C', '#1F7A6D'], ratio: [2, 1], charge: bee, charge_color: '#1F7A6D', charge_band: 0}
+    elements:
+      - {part: upper band, color: '#E3B23C', means: {zh: 荒原上的太阳, en: The sun on the heath}, source: poi_tq1mge}
+      - {part: lower band, color: '#1F7A6D', means: {zh: 石楠荒原, en: The heath}, source: div_0dcy4f}
+      - {part: charge, charge: bee, color: '#1F7A6D', means: {zh: 养蜂人的蜜蜂, en: 'The beekeepers'' bee'}, source: div_0dcy4f}
+    notes:
+      zh: 上面一道宽的黄条，下面一道青条，黄条正中一只青色的蜜蜂。城名是「荒原田」。南部的石楠荒原种不了庄稼，1850 年以前只有牧羊人和养蜂人，石楠蜜是这里唯一卖得出去的东西。荒原日照全国最长，如今铺了光伏板，板子底下照旧放蜂。陆军的靶场占了另外一半荒原，打靶的日子蜂农可以领补贴。
+      en: A broad yellow band over a teal one, with a teal bee in the middle of the yellow. The name means Heath Field. Nothing would grow on the southern heath, and before 1850 it held only shepherds and beekeepers, heather honey being the one thing it could sell. The heath has the longest sunshine in the country and is now laid with solar panels, under which the hives still stand. The army's ranges take the other half of the heath, and on firing days the beekeepers draw compensation.
+
+  - id: div_63w08w               # 博芬瓦特尔 Bovenwater
+    era: new
+    pattern: {zh: 三横条：湖、岸、林, en: 'Three bands: lake, shore and wood'}
+    inherits: {from: div_xrstms, element: colours}
+    flag: {layout: bands, colors: ['#2A6FB0', '#FFFFFF', '#1F7A6D'], ratio: [3, 1, 2], charge: lotus, charge_color: '#FFFFFF', charge_band: 0}
+    elements:
+      - {part: upper band, color: '#2A6FB0', means: {zh: 霍佩湖, en: Lake Hopejärv}, source: nat_392kn8}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 湖岸, en: The lake shore}, source: div_63w08w}
+      - {part: lower band, color: '#1F7A6D', means: {zh: 国旗的青色, en: The national teal}, source: div_xrstms}
+      - {part: charge, charge: lotus, color: '#FFFFFF', means: {zh: 湖湾里的睡莲, en: 'The water lily of the lake''s bays'}, source: bld_snx61s}
+    notes:
+      zh: 上面一道宽的蓝条，中间一道窄的白条，下面一道青条，蓝条正中一朵白色的睡莲。城名是「上水」：梅斯克语管霍佩湖叫银湖，管湖东南角这片水叫上水，因为弗卢特河从这里往下流。蓝是湖，睡莲长在湖湾里。1780 年它是个渡口，现在三国的官员常在湖畔会议中心碰头，图的是谁的首都都不是。
+      en: A broad blue band, a narrow white one and a teal one, with a white water lily in the middle of the blue. The name means Upper Water; Meersk speakers call this south-eastern corner of Lake Hopejärv the upper water, because the Vloet runs down from it. The blue is the lake, and the lilies grow in its bays. A ferry landing in 1780, it is now where officials of three states meet at the lakeside conference centre, chosen because it is nobody's capital.
+
+  # ------------------------------------------------------------------ Stroomland: parties
+  - id: pty_ckkze7               # 进步自由党 Progressive Liberal Party
+    era: logo
+    pattern: {zh: 飘带标志旗, en: Logo flag with a sweep}
+    flag: {layout: swoosh, colors: ['#F2B705', '#1F7A6D', '#FFFFFF'], charge: chip, charge_color: '#1F7A6D'}
+    elements:
+      - {part: field, color: '#F2B705', means: {zh: 自由派的黄, en: 'The liberals'' yellow'}, source: pty_hzexqq}
+      - {part: sweep, color: '#1F7A6D', means: {zh: 国旗的青色, en: The national teal}, source: div_xrstms}
+      - {part: second sweep, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_ckkze7}
+      - {part: charge, charge: chip, color: '#1F7A6D', means: {zh: 芯片：科技界的党, en: 'The chip, for the party of the technology trades'}, source: pty_ckkze7}
+    notes:
+      zh: 黄色旗面，青、白两道飘带从旗杆下角扬向旗尾上角，左上方一枚青色的芯片。这是科技界的党，首相的党。飘带是一条往上走的曲线，党的竞选海报上它总和增长率印在一起：共和国的增长全岛最快，党要联盟「按人口说话」。
+      en: A yellow field with a teal and a white sweep rising from the lower hoist to the upper fly and a teal chip above them. This is the party of the technology trades and of the prime minister. The sweep is a rising curve, printed on its election posters beside the growth rate, for the republic grows fastest on the island and the party wants the Union to 'speak by population'.
+
+  - id: pty_dr7ssv               # 河口劳动党 Estuary Labour Party
+    era: logo
+    pattern: {zh: 水面标志旗, en: Logo flag with a waterline}
+    flag: {layout: horizon, edge: waves, colors: ['#C8323C', '#FFFFFF', '#C8323C'], charge: rose, charge_color: '#FFFFFF'}
+    elements:
+      - {part: sky, color: '#C8323C', means: {zh: 工人运动的红, en: The red of the labour movement}, source: pty_dr7ssv}
+      - {part: water, color: '#FFFFFF', means: {zh: 河口的水面, en: The water of the estuary}, source: pty_dr7ssv}
+      - {part: charge, charge: rose, color: '#FFFFFF', means: {zh: 玫瑰, en: The rose}, source: pty_af86mg}
+    notes:
+      zh: 上面红色，下面是白色的水面，水面上一道红色的波纹，红色里一朵白玫瑰。党在河口的码头上成立，名字里就带着河口；水面是弗卢特河口湾。它同进步自由党联合执政，码头工人出身的老党员如今多半住在晶圆厂的宿舍区。
+      en: Red above and white water below with a red ripple on it, and a white rose in the red. The party was founded on the quays of the estuary and carries the estuary in its name; the water is the Vloet's mouth. It governs with the Progressive Liberals, and its old dockers' families mostly live nowadays in the housing estates of the fabs.
+
+  - id: pty_mn3q5c               # 基督教人民联盟 Christian People's Union
+    era: logo
+    pattern: {zh: 方徽标志旗, en: Logo flag with a badge}
+    flag: {layout: badge, colors: ['#1F4E9E', '#FFFFFF'], charge: dove, charge_color: '#1F4E9E'}
+    elements:
+      - {part: field, color: '#1F4E9E', means: {zh: 基督教民主党的蓝, en: 'The Christian democrats'' blue'}, source: pty_03cxkb}
+      - {part: badge, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_mn3q5c}
+      - {part: charge, charge: dove, color: '#1F4E9E', means: {zh: 鸽子：归正宗和天主教徒合在一个党里, en: The dove; Reformed and Catholic in one party}, source: pty_mn3q5c}
+    notes:
+      zh: 蓝色旗面，正中一块白色的圆角方徽，里面一只蓝色的鸽子。共和国的归正宗和天主教徒原来各有各的党，20 世纪中叶合成一个，商量党徽时十字架的样式谈不拢，改用了鸽子。
+      en: A blue field with a white rounded badge holding a blue dove. The republic's Reformed and Catholic voters each had a party until the two merged in the middle of the twentieth century; unable to agree on the form of a cross, they took a dove.
+
+  - id: pty_0x3j5t               # 共和主权党 Republican Sovereignty Party
+    era: logo
+    pattern: {zh: 拱形标志旗, en: Logo flag with an arch}
+    flag: {layout: arc, colors: ['#3B4A5A', '#B5452C', '#FFFFFF'], charge: torch, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#3B4A5A', means: {zh: 石板灰, en: Slate grey}, source: pty_h4qrc1}
+      - {part: arch, color: '#B5452C', means: {zh: 国旗的砖红, en: The national brick red}, source: div_xrstms}
+      - {part: line, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_0x3j5t}
+      - {part: charge, charge: torch, color: '#FFFFFF', means: {zh: 火炬：1849 年的共和国, en: The torch of the republic of 1849}, source: pty_0x3j5t}
+    notes:
+      zh: 灰色旗面，一道砖红色的拱从底边升起，拱下一支白色的火炬，下面一条白线。火炬是 1849 年起义者夜里巡堤时举的，党拿它说自己才是共和国的正统；口号是「斯特罗姆兰的税不养王室的船厂」。2049 年它从 29 席涨到 46 席。
+      en: A grey field with a brick-red arch rising from the foot, a white torch under it and a white line beneath. The torch is the one the insurgents of 1849 carried along the dikes at night, by which the party claims to be the true heir of the republic; its slogan is 'Stroomland's taxes do not feed the royal shipyards'. In 2049 it rose from 29 seats to 46.
+
+  - id: pty_5ty8wm               # 绿色左翼 Green Left
+    era: logo
+    pattern: {zh: 竖分对调圆标志旗, en: Logo flag parted upright with a counterchanged disc}
+    flag: {layout: split_disc, colors: ['#2E9E5B', '#C8323C'], charge: sunflower, charge_color: '#FFFFFF'}
+    elements:
+      - {part: hoist half, color: '#2E9E5B', means: {zh: 绿党的绿, en: 'The Greens'' green'}, source: pty_5ty8wm}
+      - {part: fly half, color: '#C8323C', means: {zh: 左翼的红, en: 'The left''s red'}, source: pty_5ty8wm}
+      - {part: charge, charge: sunflower, color: '#FFFFFF', means: {zh: 向日葵, en: The sunflower}, source: pty_fegqmq}
+    notes:
+      zh: 旗面竖着分成绿、红两半，分界线上一个圆，两半颜色对调，圆里一朵白色的向日葵。绿党和左翼党合并时谁也不肯让出颜色，就各占一半，再在中间互换。它反对晶圆厂抽用弗卢特河的水。
+      en: Parted upright green and red, with a disc on the line whose halves change colours and a white sunflower on it. When the Greens and the left party merged neither would give up its colour, so each took half and they exchanged in the middle. The party opposes the fabs' draw on the waters of the Vloet.
+
+  - id: pty_cx51wx               # 开放网络党 Open Net Party
+    era: logo
+    pattern: {zh: 方徽标志旗, en: Logo flag with a badge}
+    flag: {layout: badge, colors: ['#00A3A3', '#FFFFFF'], charge: brackets, charge_color: '#00A3A3'}
+    elements:
+      - {part: field, color: '#00A3A3', means: {zh: 终端屏幕的青色, en: The cyan of a terminal screen}, source: pty_cx51wx}
+      - {part: badge, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_cx51wx}
+      - {part: charge, charge: brackets, color: '#00A3A3', means: {zh: 一对尖括号：代码应当公开, en: 'A pair of angle brackets: code should be open'}, source: pty_cx51wx}
+    notes:
+      zh: 青色旗面，正中一块白色的圆角方徽，里面一对青色的尖括号。这是数字权利的党，反对监控；尖括号是写代码的人天天打的符号，党的章程本身就放在公开的代码库里，谁都可以提修改。
+      en: A cyan field with a white rounded badge holding a pair of cyan angle brackets. This is the party of digital rights and against surveillance; the brackets are what a programmer types all day, and the party's own statutes sit in a public repository where anyone may propose a change.
+
+  - id: pty_9wj207               # 农民公民运动 Farmers' and Citizens' Movement
+    era: logo
+    pattern: {zh: 素底徽记旗, en: Plain flag with a device}
+    flag: {layout: banner, colors: ['#7A5C3E'], charge: plough, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#7A5C3E', means: {zh: 围垦地的泥土, en: The soil of the polders}, source: pty_9wj207}
+      - {part: charge, charge: plough, color: '#FFFFFF', means: {zh: 犁, en: The plough}, source: pty_9wj207}
+    notes:
+      zh: 褐色旗面，正中一张白色的犁。运动是围垦地的农民办的，旗是开拖拉机进首都抗议那天挂在车头的那一面，后来没有再改。
+      en: A brown field with a white plough. The movement was started by polder farmers, and its flag is the one that hung on the tractors the day they drove into the capital to protest; it has not been changed since.
+
+  # ------------------------------------------------------------------ Stroomland: organisations
+  - id: org_6dbwey               # 斯特罗姆兰工会联合会
+    era: modern
+    pattern: {zh: 斜分工会旗, en: Trade-union flag parted per bend}
+    flag: {layout: diagonal, colors: ['#C8323C', '#FFFFFF'], charge: hammers_crossed, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper, color: '#C8323C', means: {zh: 工人运动的红, en: The red of the labour movement}, source: org_6dbwey}
+      - {part: lower, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_6dbwey}
+      - {part: charge, charge: hammers_crossed, color: '#FFFFFF', means: {zh: 两把锤：码头和工厂, en: 'Two hammers, the docks and the works'}, source: org_6dbwey}
+    notes:
+      zh: 旗面斜分，左上红、右下白，红色的一角里两把交叉的白锤。两把锤是码头工会和工厂工会，1920 年代合并。如今会员最多的是晶圆厂的技术员，他们提过把锤改成别的，老会员不答应。
+      en: Parted diagonally, red above and white below, with two crossed white hammers in the red corner. The hammers are the dockers' and the factory workers' unions, merged in the 1920s. Most members today are fab technicians, who have proposed changing the hammers for something else and been refused by the old hands.
+
+  - id: org_65js7a               # 共和国工商联合会
+    era: founding
+    pattern: {zh: 四分商会旗, en: Quartered chamber flag}
+    flag: {layout: quartered, colors: ['#1F7A6D', '#FFFFFF', '#FFFFFF', '#1F7A6D', '#E3B23C'], charge: scales, charge_color: '#1F7A6D'}
+    elements:
+      - {part: quarters, color: '#1F7A6D', means: {zh: 国旗的青色, en: The national teal}, source: div_xrstms}
+      - {part: quarters, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_65js7a}
+      - {part: disc, color: '#E3B23C', means: {zh: 一枚钱币, en: A coin}, source: org_65js7a}
+      - {part: charge, charge: scales, color: '#1F7A6D', means: {zh: 天平：七镇同盟的公平秤, en: 'The scales, the fair weights of the Seven Towns'}, source: org_65js7a}
+    notes:
+      zh: 旗面四分，青白相间，正中一个黄色圆片，里面一架青色的天平。联合会自称七镇同盟商人行会的后人，天平是行会验货用的公平秤。它如今最大的事是替企业向共和国投资局要芯片补贴。
+      en: Quartered teal and white, with teal scales on a yellow disc in the middle. The federation calls itself the heir of the merchant guilds of the Seven Towns, and the scales are the guilds' fair weights. Its chief business nowadays is pressing the Republic's Investment Agency for chip subsidies on its members' behalf.
+
+  - id: org_x6gd5r               # 半导体工业协会
+    era: logo
+    pattern: {zh: 方徽标志旗, en: Logo flag with a badge}
+    flag: {layout: badge, colors: ['#1F7A6D', '#FFFFFF'], charge: chip, charge_color: '#1F7A6D'}
+    elements:
+      - {part: field, color: '#1F7A6D', means: {zh: 国旗的青色, en: The national teal}, source: div_xrstms}
+      - {part: badge, color: '#FFFFFF', means: {zh: 白：一片晶圆, en: 'White, a wafer'}, source: org_x6gd5r}
+      - {part: charge, charge: chip, color: '#1F7A6D', means: {zh: 芯片, en: The chip}, source: org_x6gd5r}
+    notes:
+      zh: 青色旗面，正中一块白色方徽，里面一枚青色的芯片。协会的会员是利赫特费尔德的晶圆厂、光刻设备厂和材料厂，全岛七成的先进产能都在它的名册上。
+      en: A teal field with a white badge holding a teal chip. Its members are the fabs, the lithography works and the materials makers of Lichtveld, and seven-tenths of the island's advanced capacity is on its roll.
+
+  - id: org_0hb7qc               # 围垦农民联合会
+    era: modern
+    pattern: {zh: 上缘横条旗, en: Flag with a chief}
+    flag: {layout: chief, colors: ['#E3B23C', '#1F7A6D'], charge: wheat_sheaf, charge_color: '#1F7A6D', charge_in: ground}
+    elements:
+      - {part: field, color: '#E3B23C', means: {zh: 熟了的庄稼, en: The ripe crop}, source: org_0hb7qc}
+      - {part: chief, color: '#1F7A6D', means: {zh: 堤, en: The dike}, source: div_xrstms}
+      - {part: charge, charge: wheat_sheaf, color: '#1F7A6D', means: {zh: 麦束, en: The sheaf}, source: org_0hb7qc}
+    notes:
+      zh: 黄色旗面，上缘一道青色横条，黄底上一束青色的麦子。青条是堤，在上面：围垦地的田比海面低，农民抬头看见的先是堤。联合会管的头一件事是堤，第二件才是粮价。
+      en: A yellow field with a teal band along the top and a teal sheaf on the yellow. The band is the dike, and it is on top because polder fields lie below the sea and the first thing a farmer sees on looking up is the dike. The dike is the federation's first concern and the price of grain its second.
+
+  - id: org_5pf7pc               # 归正教会总会
+    era: founding
+    pattern: {zh: 镶边教会旗, en: Bordered church flag}
+    flag: {layout: banner, division: bordure, colors: ['#FFFFFF', '#1F7A6D'], charge: book_open, charge_color: '#1F7A6D'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_5pf7pc}
+      - {part: border, color: '#1F7A6D', means: {zh: 青色, en: Teal}, source: div_xrstms}
+      - {part: charge, charge: book_open, color: '#1F7A6D', means: {zh: 翻开的圣经, en: The open Bible}, source: org_5pf7pc}
+    notes:
+      zh: 白色旗面，四周一圈青边，正中一本翻开的青色的书。归正宗的教堂里没有圣像，旗上也只有一本翻开的圣经。总会由各堂区选出的长老组成，没有主教。
+      en: A white field within a teal border, with an open teal book in the middle. Reformed churches have no images, and the flag has only the open Bible. The synod is made up of elders chosen by the parishes and has no bishops.
+
+  - id: org_y7p6kn               # 天主教主教团
+    era: founding
+    pattern: {zh: 教廷式两色旗, en: Bicolour in the papal manner}
+    flag: {layout: bands, vertical: true, colors: ['#E3B23C', '#FFFFFF'], charge: keys_crossed, charge_color: '#B5452C'}
+    elements:
+      - {part: hoist half, color: '#E3B23C', means: {zh: 黄, en: Yellow}, source: org_y7p6kn}
+      - {part: fly half, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_y7p6kn}
+      - {part: charge, charge: keys_crossed, color: '#B5452C', means: {zh: 交叉的钥匙，用国旗的砖红, en: 'The crossed keys, in the national brick red'}, source: div_xrstms}
+    notes:
+      zh: 旗面竖着分成黄、白两半，正中一对交叉的砖红色钥匙。黄白是天主教会通用的颜色，钥匙用的是国旗的砖红，表示这是共和国的主教们。共和国的天主教徒不到两成，多在东岸的围垦地。
+      en: Parted upright yellow and white, with a pair of crossed keys in brick red in the middle. Yellow and white are the Catholic church's colours everywhere; the keys take the brick red of the national flag to show that these are the republic's bishops. Fewer than a fifth of the republic is Catholic, mostly in the polders of the east coast.
+
+  - id: org_qbtq5a               # 《河口日报》
+    era: modern
+    pattern: {zh: 上缘横条报头旗, en: Masthead flag with a chief}
+    flag: {layout: chief, colors: ['#FFFFFF', '#1F7A6D', '#B5452C'], charge: quill_crossed, charge_color: '#1F7A6D', charge_in: ground}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 新闻纸, en: Newsprint}, source: org_qbtq5a}
+      - {part: chief, color: '#1F7A6D', means: {zh: 青色的报头, en: The teal masthead}, source: div_xrstms}
+      - {part: line, color: '#B5452C', means: {zh: 砖红的栏线, en: The brick-red rule}, source: div_xrstms}
+      - {part: charge, charge: quill_crossed, color: '#1F7A6D', means: {zh: 两支笔, en: Two pens}, source: org_qbtq5a}
+    notes:
+      zh: 白色旗面，上缘一道青色横条，下面压一条砖红线，白底上两支交叉的青色羽毛笔。青条和红线就是报纸头版的报头和栏线。两支笔是创刊的两位主笔，一位写社论，一位专门反驳他。
+      en: A white field with a teal band along the top over a brick-red line, and two crossed teal quills on the white. The band and the line are the masthead and the rule of the front page. The two quills are the paper's two founding writers, one of whom wrote the leading article and the other of whom was hired to contradict him.
+
+  - id: org_6enc3q               # 共和国广播
+    era: logo
+    pattern: {zh: 拱形台标旗, en: Station flag with an arch}
+    flag: {layout: arc, colors: ['#1F7A6D', '#FFFFFF', '#B5452C'], charge: circle_dot, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1F7A6D', means: {zh: 国旗的青色, en: The national teal}, source: div_xrstms}
+      - {part: arch, color: '#FFFFFF', means: {zh: 电波, en: The wave}, source: org_6enc3q}
+      - {part: line, color: '#B5452C', means: {zh: 砖红, en: Brick red}, source: div_xrstms}
+      - {part: charge, charge: circle_dot, color: '#FFFFFF', means: {zh: 发射点, en: The transmitter}, source: org_6enc3q}
+    notes:
+      zh: 青色旗面，一道白色的拱从底边升起，拱下一个白色的圆点，下面一条砖红线。圆点是发射台，拱是它发出去的电波。三种颜色照国旗。
+      en: A teal field with a white arch rising from the foot, a white dot under it and a brick-red line beneath. The dot is the transmitter and the arch the wave it sends out. The three colours are the national ones.
+
+  - id: org_jj54qb               # 开放网络基金会
+    era: logo
+    pattern: {zh: 菱形标志旗, en: Logo flag with a lozenge}
+    flag: {layout: lozenge, colors: ['#00A3A3', '#FFFFFF', '#FFFFFF'], charge: key, charge_color: '#00A3A3'}
+    elements:
+      - {part: field, color: '#00A3A3', means: {zh: 终端屏幕的青色, en: The cyan of a terminal screen}, source: org_jj54qb}
+      - {part: lozenge, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_jj54qb}
+      - {part: charge, charge: key, color: '#00A3A3', means: {zh: 钥匙：加密的密钥归用户自己, en: The key; an encryption key belongs to its user}, source: org_jj54qb}
+    notes:
+      zh: 青色旗面，正中一个白色的菱形，里面一把青色的钥匙。它维护全岛通用的几套开源加密软件，反对在通信标准里留后门；钥匙就是密钥，它的主张只有一句：钥匙归用户自己拿着。
+      en: A cyan field with a white lozenge holding a cyan key. The foundation maintains the open-source encryption software used across the island and opposes back doors in communication standards. The key is an encryption key, and its whole case is that the user keeps it.
+
+  - id: org_9vptz5               # 水利工程师学会
+    era: founding
+    pattern: {zh: 波纹学会旗, en: Institute flag of wavy bars}
+    flag: {layout: wavy_bars, colors: ['#2A6FB0', '#FFFFFF'], count: 2, charge: compass, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#2A6FB0', means: {zh: 水, en: Water}, source: org_9vptz5}
+      - {part: bars, color: '#FFFFFF', means: {zh: 两道被管住的浪, en: Two waves kept in order}, source: org_9vptz5}
+      - {part: charge, charge: compass, color: '#FFFFFF', means: {zh: 罗盘花：测量, en: 'The compass rose, for surveying'}, source: org_9vptz5}
+    notes:
+      zh: 蓝色旗面，下半两道白色的波纹，上方一枚白色的罗盘花。学会比共和国还老，会员是管堤坝、围垦和船闸的工程师。共和国的人说国家水利总署管水，学会管总署。
+      en: A blue field with two white wavy bars in its lower half and a white compass rose above. The institute is older than the republic, and its members are the engineers of dikes, polders and locks. People in the republic say that the Water Board governs the water and the institute governs the Water Board.

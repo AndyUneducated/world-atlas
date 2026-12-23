@@ -1,0 +1,93 @@
+# Flag design records (M201): ilmara_union. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+# The Union District and the six groups of the Union Parliament. The Union's flag (ilmaran_union) is drawn in src/lib/nationFlags.tsx.
+flags:
+  # ------------------------------------------------------------------ The Union District (div_gddf5j)
+  - id: div_gddf5j               # 联盟区 Union District
+    era: founding
+    pattern: {zh: 盟旗换色加旗杆竖条, en: The Union flag with its colours changed about and a band at the hoist}
+    inherits: {from: 'bloc:ilmara', element: colours}
+    flag: {layout: bands, vertical: true, ratio: [1, 4], colors: ['#FFFFFF', '#F2B705'], extra: [{charge: union_oars_ground, color: '#1466A8', x: 36, y: 20, size: 34}, {charge: union_oars, color: '#FFFFFF', x: 36, y: 20, size: 34}, {charge: pearl_crown, color: '#1466A8', x: 6, y: 20, size: 10}]}
+    elements:
+      - {part: field, color: '#F2B705', means: {zh: 盟旗圆盘的金，换到了旗底：夏至的太阳，条约签字的那一天, en: 'The gold of the Union flag''s disc, moved to the field: the solstice sun of the day the treaty was signed'}, source: 'bloc:ilmara'}
+      - {part: disc and edging, charge: union_oars_ground, color: '#1466A8', means: {zh: 盟蓝，换到了圆盘和桨叶的边上：四国共有的海, en: 'Union blue, moved to the disc and the edges of the blades: the sea the four states share'}, source: 'bloc:ilmara'}
+      - {part: oars, charge: union_oars, color: '#FFFFFF', means: {zh: 盟旗的四片白桨，四个成员国；全岛只有联盟和联盟区的旗用它, en: 'The four white oars of the Union flag, the four member states; only the Union and its District fly them'}, source: poi_2sh4ve}
+      - {part: hoist band, color: '#FFFFFF', means: {zh: 韦拉马国旗旗杆一侧的白条：这块地在王国境内, en: 'The white hoist band of the Vellamaan flag, for the land lies within the kingdom'}, source: div_jxthx2}
+      - {part: crown, charge: pearl_crown, color: '#1466A8', means: {zh: 蓝色的珍珠王冠：王冠岬出自王室领地，联盟若解散，土地归还王室, en: 'The pearl crown in blue: Crown Point comes of the royal domain and returns to the Crown should the Union be dissolved'}, source: nat_2mkmd8}
+    notes:
+      zh: 金色旗面，正中一个蓝色圆盘，四片镶蓝边的白桨向上下左右伸出，靠旗杆一侧一道白色竖条，上面一顶小的蓝色王冠。这是把盟旗的颜色对调：盟旗蓝底金盘，区旗金底蓝盘，四片桨不变。白条和王冠说的是土地的来历：王冠岬原是王室的船坞和猎苑，2016 年的规约把它永久租给联盟，联盟若解散，土地归还王室。每年 9 月 9 日让地日，王旗在王冠岬灯塔升一天，区旗降半个旗位。
+      en: 'A gold field with a blue disc and four white oars edged in blue reaching up, down and to either side, and at the hoist a white band with a small blue crown. It is the Union flag with its colours changed about, gold field and blue disc for blue field and gold disc, and the four oars as they were. The band and the crown tell where the land came from: Crown Point was the royal dockyard and hunting park, the statute of 2016 leased it to the Union for ever, and should the Union be dissolved it returns to the Crown. On Cession Day, 9 September, the royal standard flies for a day from the Crown Point lighthouse and the District''s flag is lowered by half a place.'
+
+  # ------------------------------------------------------------------ The groups of the Union Parliament
+  - id: pty_03cxkb               # 联盟人民党团 Union People's Group
+    era: logo
+    pattern: {zh: 党团标志旗：徽记在上，缩写在下, en: 'Group logo flag, device above and initials below'}
+    flag: {layout: wordmark, colors: ['#1F4E9E', '#FFFFFF', '#1F4E9E'], charge: people, charge_color: '#FFFFFF', text: UPG}
+    elements:
+      - {part: field and letters, color: '#1F4E9E', means: {zh: 党团的蓝，四国基督教民主和保守政党共用的颜色, en: 'The group''s blue, shared by the Christian democratic and conservative parties of the four states'}, source: pty_03cxkb}
+      - {part: band, color: '#FFFFFF', means: {zh: 写缩写的白底, en: The white ground of the initials}, source: pty_03cxkb}
+      - {part: charge, charge: people, color: '#FFFFFF', means: {zh: 三个人：党团名字里的「人民」, en: 'Three figures, the people of the group''s name'}, source: pty_03cxkb}
+    notes:
+      zh: 蓝色旗面，上面三个白色的人形，底边一道白色横条，写着蓝色的缩写 UPG。联盟议会的六个党团都用同一种格式：自己的颜色、一个徽记、英文缩写，因为英文是三种工作语言里谁的母语都不是的那一种。人民党团是议会第一大党团，三个人形是「人民」；对手说画的是执委会里它占着的席位。
+      en: A blue field with three white figures above and a white band along the foot bearing the initials UPG in blue. All six groups of the Union Parliament use one format, their own colour, one device and their English initials, English being the one working language that is nobody's mother tongue. The People's Group is the largest in the parliament and the three figures are its people; its opponents say they are the seats it holds on the Executive Commission.
+
+  - id: pty_af86mg               # 社会民主进步联盟 Progressive Alliance of Social Democrats
+    era: logo
+    pattern: {zh: 党团标志旗：缩写横排，前面一朵花, en: 'Group logo flag, initials across with a flower before them'}
+    flag: {layout: initials, colors: ['#C8323C', '#FFFFFF', '#FFFFFF'], charge: rose, charge_color: '#FFFFFF', text: PASD}
+    elements:
+      - {part: field, color: '#C8323C', means: {zh: 社会民主党人的红, en: 'The social democrats'' red'}, source: pty_af86mg}
+      - {part: letters and line, color: '#FFFFFF', means: {zh: 白色的缩写和下面一道线, en: The white initials and the line under them}, source: pty_af86mg}
+      - {part: charge, charge: rose, color: '#FFFFFF', means: {zh: 玫瑰，四国社会民主党共用的标志, en: 'The rose, the sign the social democrats of all four states share'}, source: pty_af86mg}
+    notes:
+      zh: 红色旗面，白色的缩写 PASD 横在正中，下面一道白线，缩写前面一朵白玫瑰。玫瑰是四国社会民主党共用的标志，王国的党把它画在斜带上，共和国的党画在水面上，到了联盟议会就只剩花本身。党团主张联盟最低工资和共同社保，白线被党内的人叫作「工资地板」。
+      en: A red field with the initials PASD in white across the middle over a white line, and a white rose before them. The rose is the sign the social democrats of all four states share; the kingdom's party sets it over a sweep, the republic's over water, and in the Union Parliament only the flower is left. The group wants a Union minimum wage and common social insurance, and its members call the white line the wage floor.
+
+  - id: pty_hzexqq               # 自由联邦党团 Liberal Federalist Group
+    era: logo
+    pattern: {zh: 党团标志旗：方徽加缩写, en: 'Group logo flag, a badge over initials'}
+    flag: {layout: badge, colors: ['#F2B705', '#1466A8', '#1466A8'], charge: links, charge_color: '#FFFFFF', text: LFG}
+    elements:
+      - {part: field, color: '#F2B705', means: {zh: 自由派的黄, en: 'The liberals'' yellow'}, source: pty_hzexqq}
+      - {part: badge and letters, color: '#1466A8', means: {zh: 盟蓝：最坚决的联邦派，把联盟的颜色放进自己的旗, en: 'Union blue; the firmest federalists put the Union''s colour into their own flag'}, source: 'bloc:ilmara'}
+      - {part: charge, charge: links, color: '#FFFFFF', means: {zh: 扣在一起的两个环：联邦, en: 'Two links joined, for federation'}, source: pty_hzexqq}
+    notes:
+      zh: 黄色旗面，正中一块蓝色的圆角方徽，里面两个扣在一起的白环，下面是蓝色的缩写 LFG。黄是四国自由派的颜色，蓝是盟旗的蓝：六个党团里只有它把联盟的颜色放进自己的旗，因为它主张直选执委会主席、让联盟更像一个国家。两个环扣在一起，掰不开，主权派说这正是他们担心的。
+      en: A yellow field with a blue rounded badge holding two white links joined, and the initials LFG in blue beneath. Yellow is the colour of the liberals of the four states and the blue is that of the Union flag; alone of the six groups it puts the Union's colour in its own flag, because it wants the president of the Commission directly elected and the Union more like a state. The two links cannot be pulled apart, which the sovereigntists say is exactly what worries them.
+
+  - id: pty_h4qrc1               # 主权国家同盟 Alliance of Sovereign Nations
+    era: logo
+    pattern: {zh: 党团标志旗：徽记在上，缩写在下, en: 'Group logo flag, device above and initials below'}
+    flag: {layout: wordmark, colors: ['#3B4A5A', '#FFFFFF', '#3B4A5A'], charge: shield_plain, charge_color: '#FFFFFF', text: ASN}
+    elements:
+      - {part: field and letters, color: '#3B4A5A', means: {zh: 石板灰，主权派政党共用的颜色, en: 'Slate grey, the colour the sovereigntist parties share'}, source: pty_h4qrc1}
+      - {part: band, color: '#FFFFFF', means: {zh: 写缩写的白底, en: The white ground of the initials}, source: pty_h4qrc1}
+      - {part: charge, charge: shield_plain, color: '#FFFFFF', means: {zh: 一面空白的盾：各国自己往上画, en: 'A plain shield, for each nation to charge as it will'}, source: pty_h4qrc1}
+    notes:
+      zh: 灰色旗面，上面一面空白的白盾，底边一道白色横条，写着灰色的缩写 ASN。盾上什么也没有，是有意的：四国的主权派在渔业、税收和难民上各说各的，商量旗的时候谁也不肯让别国的徽记上去，最后留了空白，说是「各国自己往上画」。党团主张把权力还给各国，支持雷冯举行退盟公决。
+      en: A grey field with a plain white shield above and a white band along the foot bearing the initials ASN in grey. The shield is empty on purpose; the sovereigntists of the four states disagree on fish, tax and refugees, none would have another nation's device on the flag, and they left it blank 'for each nation to charge as it will'. The group wants powers handed back to the states and supports Revon's referendum on leaving.
+
+  - id: pty_fegqmq               # 绿色与北方左翼 Greens and Northern Left
+    era: logo
+    pattern: {zh: 党团标志旗：缩写横排，前面一朵花, en: 'Group logo flag, initials across with a flower before them'}
+    flag: {layout: initials, colors: ['#2E9E5B', '#FFFFFF', '#C8323C'], charge: sunflower, charge_color: '#FFFFFF', text: GNL}
+    elements:
+      - {part: field, color: '#2E9E5B', means: {zh: 绿党的绿, en: 'The Greens'' green'}, source: pty_fegqmq}
+      - {part: letters, color: '#FFFFFF', means: {zh: 白色的缩写, en: The white initials}, source: pty_fegqmq}
+      - {part: line, color: '#C8323C', means: {zh: 下面一道红线：党团里的左翼, en: 'The red line beneath, the group''s left'}, source: pty_fegqmq}
+      - {part: charge, charge: sunflower, color: '#FFFFFF', means: {zh: 向日葵, en: The sunflower}, source: pty_fegqmq}
+    notes:
+      zh: 绿色旗面，白色的缩写 GNL 横在正中，下面一道红线，缩写前面一朵白色的向日葵。绿是四国的绿党，红线是同它们合组党团的左翼政党，线画得细，是照席位的比例来的。党团反对深海采矿和新晶圆厂抽用河水，两件事分别得罪王国和共和国，所以在两边都当不上执政党。
+      en: A green field with the initials GNL in white across the middle over a red line, and a white sunflower before them. The green is the Greens of the four states and the red line the left parties that sit with them, drawn thin in proportion to their seats. The group opposes deep-sea mining and the new fabs' draw on the rivers, which offends the kingdom and the republic in turn and keeps it out of office in both.
+
+  - id: pty_42ga6s               # 海岸与乡村党团 Coast and Countryside Group
+    era: logo
+    pattern: {zh: 党团标志旗：方徽加缩写, en: 'Group logo flag, a badge over initials'}
+    flag: {layout: badge, colors: ['#7A5C3E', '#FFFFFF', '#FFFFFF'], charge: fish, charge_color: '#7A5C3E', text: CCG}
+    elements:
+      - {part: field, color: '#7A5C3E', means: {zh: 泥土和渔网的褐色, en: The brown of soil and of nets}, source: pty_42ga6s}
+      - {part: badge and letters, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_42ga6s}
+      - {part: charge, charge: fish, color: '#7A5C3E', means: {zh: 鱼：配额表决时党团从不缺席, en: The fish; the group has never missed a vote on quotas}, source: pty_42ga6s}
+    notes:
+      zh: 褐色旗面，正中一块白色的圆角方徽，里面一条褐色的鱼，下面是白色的缩写 CCG。党团只有 21 席，渔民、农民和小镇各占一份，商量徽记时农民想要麦穗，最后按席位表决，王国的峡湾海岸党票多，就成了鱼。它按议题投票，哪边给渔港和乡下的钱多就投哪边。
+      en: A brown field with a white rounded badge holding a brown fish, and the initials CCG in white beneath. The group has only 21 seats, shared among fishermen, farmers and small towns; the farmers wanted an ear of wheat, the matter went to a vote by seats, and the kingdom's Fjord Coast Party, having the most, made it a fish. It votes issue by issue, for whichever side offers more to the harbours and the countryside.

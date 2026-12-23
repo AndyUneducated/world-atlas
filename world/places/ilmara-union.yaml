@@ -1,0 +1,947 @@
+# Places of the Union District of Ilmara (联盟区, M279): the Union's institutions and sixteen departments, the four members'
+# delegations, the foreign missions and the city's everyday places, by quarter. Offsets are real km from the District's centre.
+# Design: docs/regions/ilmara-design-union.md and ilmara-design-sites.md. See cn-nv-places.yaml for the fields.
+places:
+
+  # ── 议会岬区 / Parliament Point Quarter ──
+  - id: bld_kd8p94
+    subtype: government
+    status: generated
+    names: {"zh": "联盟议会大厦", "en": "Union Parliament House", art-x-halvic: "Liidukäräjakoda", art-x-meersk: "Uniedaghuus"}
+    short_names: {"zh": "议会大厦", "en": "Parliament House"}
+    notes:
+      zh: "联盟议会大厦的会议厅朝着峡湾开了一整面玻璃，420 个席位排成船身的弧形，谁发言谁就得背对着海。设计者原想让议员看着水，议员们试坐了一天，抱怨全在看渡轮，椅子才掉了个头。屋顶是云杉木肋拱，外面包铅灰色的锌板，下大雨时厅里嗡嗡作响，速记员把这种声音记作「天气插话」。\n议会五年一届，与理事会共同立法，预算要在这里过关，对执委会的不信任票也只能在这里投。现任议长是[[per_hkt11e]]，敲的不是木槌，是一截旧船桨。大厅两侧有三十间同传室，哈尔维语、梅斯克语和英语同时进行，议员骂人时译员按规矩照译，只把脏话换成「不雅用语」。\n最长的一夜在 2049 年。预算表决从傍晚拖到早晨六点，清洁工照常进来吸地，议长请他们稍等，领班韦伊诺·卡卢尔马回答说，再过四十分钟孩子要上学。会议记录原样收进了这句话，十分钟后预算以十一票之差没有通过。此后每逢通宵，后排总有人低声问一句：几点上学？"
+      en: "The chamber of the Union Parliament House has one whole wall of glass on the fjord. Its 420 seats follow the curve of a hull, and whoever speaks must turn their back on the sea. The architects had meant the members to look at the water; after a day's trial the members complained that they had all been watching the ferries, and the chairs were turned round. The roof is a vault of spruce ribs under lead-grey zinc. In heavy rain it hums, and the stenographers enter the noise in the record as 'interjection by the weather'.\nParliament is elected every five years and makes law together with the Council. The budget has to pass here, and only here can the Commission be voted out. The President, [[per_hkt11e]], keeps order not with a gavel but with a length of old oar. Thirty interpreters' booths line the hall, working in Halvic, Meersk and English at once. When a member is abusive the interpreters translate as the rules require, putting only the worst words as 'an improper expression'.\nThe longest night came in 2049. The budget vote dragged on from dusk until six in the morning, and the cleaners came in as usual to vacuum. The President asked them to wait. Their foreman, Väino Kalurmaa, replied that the children had school in forty minutes. The record kept the sentence, and ten minutes later the budget fell by eleven votes. Ever since, when a sitting runs through the night, someone at the back is sure to ask softly what time school starts."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [0.11, -0.36]
+    site: {layout: dome, size_m: [260, 220]}
+  - id: bld_a4ah05
+    subtype: government
+    status: generated
+    names: {"zh": "联盟理事会宫（四桨宫）", "en": "Council Palace (Four Oars Palace)", art-x-halvic: "Neliairokoda", art-x-meersk: "Vierriemenhuus"}
+    short_names: {"zh": "四桨宫", "en": "Four Oars Palace"}
+    notes:
+      zh: "四国政府首脑碰头的地方是一座四翼的石楼，每一翼用一国的石头：韦拉马的灰花岗岩、斯特罗姆兰的砖、雷冯的绿板岩、法尔肯诺德的淡黄砂岩，中间围着一个铺满卵石的院子。雷冯那一翼 2027 年才补齐，此前十一年是一道临时木墙，木墙拆下来的板子做成了如今的会议桌。\n理事会的票按国家大小加权，一共 30 张，20 张且至少三国才算特定多数；修约、税收、防务、扩员和机构选址，一国不点头就办不成。主席国每半年轮换，眼下主持会议的是大公国首相[[per_1e5hv1]]。各国代表团在自己那一翼有休息室，真正的交易却多半在院子里谈成，因为那里没有麦克风，也没有译员，下雨时四个首脑共挤两把伞。\n宫里最有名的物件是一只铜钟。规约说会议在午夜结束，2036 年为芯片与标准研究院选址，谈到十一点五十八分，管家把钟停了，让它在那一分钟上停了三十一个小时，直到签字。管家退休时把上发条的钥匙交给继任者，附一张便条：停钟可以，不要往回拨。"
+      en: "The four heads of government meet in a stone building of four wings, each in the material of one country: grey granite for Vellamaa, brick for Stroomland, green slate for Revon and pale yellow sandstone for Valkenoord, round a cobbled court. Revon's wing was finished only in 2027. For eleven years before that a temporary timber wall stood in its place, and the boards taken from it were made into the present conference table.\nVotes in the Council are weighted by the size of each country, thirty in all, and a qualified majority needs twenty of them from at least three countries. Treaty changes, taxes, defence, enlargement and the siting of institutions fail if one country says no. The presidency passes on every six months, and the chair at present is the grand duchy's Prime Minister, [[per_1e5hv1]]. Each delegation has a lounge in its own wing, but most real bargains are struck in the court, which has no microphones and no interpreters. When it rains the four leaders share two umbrellas.\nThe best-known object in the palace is a brass clock. The rules say that a sitting ends at midnight. During the talks of 2036 on where to put the chip and standards institute, the steward stopped the clock at two minutes to twelve, and it stood at that minute for thirty-one hours until the papers were signed. On retiring, the steward gave the winding key to a successor with a note: stop it if you must, never turn it back."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.11, 0.34]
+    site: {layout: courtyard, size_m: [180, 150]}
+  - id: bld_w7hdxe
+    type: library_block_180x180
+    status: generated
+    names: {"zh": "联盟议会图书馆", "en": "Library of the Union Parliament", art-x-halvic: "Käräjraamatkoda", art-x-meersk: "Uniedagbokerie"}
+    short_names: {"zh": "议会图书馆", "en": "Parliament Library"}
+    notes:
+      zh: "议员在台上引用一个数字，图书馆的研究员往往在三分钟内就能把出处送到对方党团的桌上，对谁都一样快，所以各党都爱用它，也都有点怕它。图书馆是一座嵌进坡里的方楼，街上只看得见两层，地下另有四层，从阅览室的窗口望出去是[[poi_2sh4ve]]。\n馆里约有九十万册书，四国议会 1849 年以来的速记记录都收齐了，只缺雷冯三个州的，那些州民大会从来不记录，只记结果。五十名研究员替议员写背景报告，一年一千多份，规定不许出现「应该」两个字。居民办一张证就能进来看书，备考的大学生占去了一多半座位，议员助理有时得站着查资料。\n顶层玻璃柜里放着 2012 年条约的四种文本。哈尔维语本第 17 条少了一个逗号，梅斯克语本没少，两国律师为它打过六年官司。法院最后判定逗号有意义，图书馆便把那一页翻开，摆在外面。"
+      en: "When a member quotes a figure from the rostrum, the library's researchers can usually have its source on the desks of the opposing group within three minutes. They are equally quick for everyone, so all parties like to use the library and all are a little afraid of it. It is a square block set into the slope, with two storeys above the street and four below, and its reading room looks out on [[poi_2sh4ve]].\nThere are some 900,000 volumes, including the complete verbatim records of the four national parliaments since 1849. Only three cantons of Revon are missing, because their open-air assemblies have never kept minutes, just results. Fifty researchers write background papers for members, over a thousand a year, and are forbidden the word 'should'. Any resident with a card may come in to read. Students before their examinations take more than half the seats, and members' assistants sometimes have to look things up standing.\nA glass case on the top floor holds the treaty of 2012 in its several texts. Article 17 lacks a comma in Halvic which it has in Meersk, and lawyers of two countries argued over it for six years. The court finally ruled that the comma meant something, so the library keeps the book open at that page."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [0.32, 0.1]
+  - id: poi_2sh4ve
+    subtype: plaza
+    status: generated
+    names: {"zh": "四桨广场", "en": "Four Oars Square", art-x-halvic: "Neliairoväli", art-x-meersk: "Vierriemenplein"}
+    notes:
+      zh: "四桨广场的地面由四国的石头拼成，四块颜色朝中间收拢，却在圆心留下一圈不铺石头的泥地，按设计永远不种东西。园丁每年春天拔草，每年都有人半夜来撒种子，去年长出来的是一棵卷心菜，广场管理处开了一个会才决定把它送给幼儿园。\n这里是全岛最忙的抗议场。警察在地上用铜钉标出十二块地，谁申请谁得一块，渔民总要靠水的 3 号，养驯鹿的要 7 号，因为那里背风。2047 年冬天倒在 3 号地的鳕鱼有十一吨，石缝里至今能刮出鳞片；倒鱼的船长后来被判付清洗费，他寄来一箱熏鱼，附言说这是尾款。\n平常的日子广场属于遛狗的人、送外卖的人和等采访的记者。中午十二点，四个角上的喇叭各播一句本国的问好，次序每天轮一格，听惯了的人不用看日历也知道今天星期几。"
+      en: "Four Oars Square is paved with stone from the four countries, four colours closing on the middle, where a ring of bare earth has been left. By design nothing is ever to be planted in it. The gardeners weed it every spring, and every year somebody comes in the night with seeds. Last year's crop was a cabbage, and it took the square's managers a meeting to decide to give it to a nursery school.\nThis is the busiest protest ground on the island. The police have marked twelve pitches on the paving with brass studs, one to an applicant. Fishermen always want number 3, near the water, and reindeer herders number 7, which is out of the wind. The cod tipped out on number 3 in the winter of 2047 came to eleven tonnes, and scales can still be scraped from the joints. The skipper responsible was ordered to pay for the cleaning and sent a crate of smoked fish as well, with a note calling it the balance.\nOn ordinary days the square belongs to people with dogs, people delivering lunches and reporters waiting for someone to come out. At noon a loudspeaker at each corner gives a greeting in the manner of one of the four countries. The order moves on by one each day, and regulars can work out the weekday from it."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [0.0, 0.0]
+    site: {layout: plaza, size_m: [320, 240]}
+  - id: bld_shn1k3
+    type: museum_hall_180x120
+    status: generated
+    names: {"zh": "条约船屋纪念馆", "en": "Treaty Boathouse Museum", art-x-halvic: "Lepinkuur", art-x-meersk: "Verdragsbotenhuus"}
+    short_names: {"zh": "条约船屋", "en": "Treaty Boathouse"}
+    notes:
+      zh: "2012 年选签字地点时，斯特罗姆兰不去韦拉马的王宫，韦拉马不去共和国的使馆，礼宾官冒雨看了一天，最后推开了王室船坞里一间漏水的船屋。6 月 21 日，三国首脑在里面签下《海尔米林条约》，长桌是两扇旧船舱门拼的，屋顶滴下的水在文本上留了一个印子，如今那个印子有自己的展柜。\n纪念馆保住了船屋的木架和滑道，讲的是从 1957 年共同体到今天的路，展品大多不起眼：第一张没有盖章的过境票，各国硬币熔成的一块砖，一份改了四十七遍的菜单。梁上挂着三片桨叶的旧盟旗。桌边第四把椅子当年给雷冯留着，空了十五年，2027 年有人坐过一次，又搬了回来。\n馆长马尔尤特·莱瓦宁是船匠的孙女，带小学生参观时让他们四人一组划一条固定在地上的船，只要有一个人不划，墙上的灯就不亮。孩子们每次都会试出来，三个人用力也能亮一半。她说这一半不在设计里，可是没让人修。"
+      en: "When a place was needed for the signing in 2012, Stroomland would not go to Vellamaa's palace and Vellamaa would not go to the republic's embassy. The protocol officers spent a wet day looking and ended by pushing open the door of a leaking boathouse in the royal dockyard. There, on 21 June, three heads of government signed the Treaty of Helmilinn on a long table made of two old hatch covers. Water dripping from the roof left a mark on the text, and the mark now has a display case of its own.\nThe museum has kept the boathouse's timber frame and slipway. It tells the story from the community of 1957 to the present day, mostly through modest things: the first ticket to cross a border unstamped, a brick melted from the old coinages, a dinner menu revised forty-seven times. The earlier Union flag, with three oar blades, hangs from a beam. The fourth chair at the table was kept for Revon and stood empty for fifteen years. In 2027 someone sat in it once, and it was put back.\nThe director, Marjut Laivanen, is a shipwright's granddaughter. She puts visiting schoolchildren in fours into a boat fixed to the floor, where a lamp on the wall lights only if all of them row. Every class finds out that three rowing hard will light it halfway. That was not in the design, she says, and she has not had it repaired."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [0.26, -5.17]
+  - id: bld_6vv5sm
+    type: government_lshape_130x100
+    status: generated
+    names: {"zh": "联盟监察专员公署", "en": "Office of the Union Ombudsman", art-x-halvic: "Liidu Kaebekoda", art-x-meersk: "Unie-ombudshuus"}
+    short_names: {"zh": "监察专员公署", "en": "Ombudsman"}
+    notes:
+      zh: "公署的门从早上八点开到晚上八点，门口不设安检，这是监察专员[[per_61vfnr]]上任时提的唯一条件。房子原来是船坞的工资房，窗口还是当年发工钱的窗口，投诉人隔着同一块磨亮的橡木板坐下，对面的人先倒一杯茶，再问出了什么事。\n谁觉得联盟机关办事不公，都可以来这里告，不要钱，也不用请律师。一年大约收九千件，三分之一是不回信，三分之一是钱迟到，剩下的什么都有。公署没有权力改掉任何决定，只能调查，然后公布结果；可是每年二月发表的《未答复清单》按部门排名，排在头三名的委员那一周都不大肯见记者。\n流传最广的一案出在 2045 年。退休女教师艾诺·卢梅拉的跨国养老金少算了每月四马克，来回写了七十多封信。公署查出来，全联盟有一万一千人被同一条公式少算，补款加起来四百多万。卢梅拉收到的第一笔钱是两百零八马克，买了一盆天竺葵送来，花现在还在窗口上，由值班的人轮流浇。"
+      en: "The door is open from eight in the morning until eight at night, with no security check. That was the only condition [[per_61vfnr]] made on becoming ombudsman. The house was once the dockyard's pay office, and the counter is still the one where wages were handed out. People with a complaint sit down at the same polished oak board, and whoever is on the other side pours a cup of tea before asking what has happened.\nAnyone who thinks a Union body has treated them unfairly may come, free of charge and without a lawyer. About 9,000 cases arrive each year. A third are about letters never answered, a third about money paid late, and the rest about everything else. The office cannot overturn a single decision; it can only investigate and publish. But the 'List of the Unanswered', which comes out each February, ranks the departments, and for that week the commissioners in the first three places tend to avoid reporters.\nThe best-known case dates from 2045. The cross-border pension of a retired teacher, Aino Lumela, was four marks a month too low, and more than seventy letters had gone back and forth. The office found that the same formula had short-changed 11,000 people across the Union, who were owed over four million marks between them. Lumela's first payment came to 208 marks. She spent some of it on a geranium for the office, which still stands on the counter and is watered by whoever is on duty."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.31, -0.1]
+  - id: poi_vwm6ws
+    subtype: lighthouse
+    status: generated
+    names: {"zh": "王冠岬灯塔", "en": "Crown Point Lighthouse", art-x-halvic: "Kroonnem Majak", art-x-meersk: "Kroonhoofd Vuurtoren"}
+    notes:
+      zh: "王冠岬灯塔 1868 年点灯，白色石塔高 31 米，立在岬角最外面的一块礁石上，退潮时可以踩着石头走过去，涨潮就得等。灯早已自动化，每十秒闪两下，进港的渡轮其实靠卫星导航，船长们还是习惯看它一眼。\n它是王冠岬上唯一没有租给联盟的东西。2016 年的规约把土地永久租出，附件里却写明「灯塔及其台阶，共四十四级」仍归王室，算是裸主权看得见的一小块。每年 9 月 9 日让地日，王旗在塔顶升一天，区长陪宫里来的人喝咖啡，当面报告土地还在。\n守塔人的职位也保留着，领王室的薪水，交联盟区的税，两边的表格都嫌对方那份多余。现任守塔人奥尼·泰拉克梅克每晚在日志上写一行，多半是风向和经过的船。2027 年元旦雷冯入盟那天，他写的是：「东南风四级，多了一条桨，船没有变快，也没有变慢。」"
+      en: "Crown Point Lighthouse was first lit in 1868. The white stone tower, 31 metres high, stands on the outermost rock of the headland. At low tide it can be reached over the stones, and at high tide one waits. The light has long been automatic, two flashes every ten seconds. Ferries coming in steer by satellite, yet their captains still give it a glance.\nIt is the one thing on Crown Point that was not leased to the Union. The statute of 2016 let the land for ever, but an annex reserves 'the lighthouse and its steps, forty-four in number' to the Crown, a small visible piece of its bare sovereignty. On Land Grant Day, 9 September, the royal standard flies from the top for a day, and the District's commissioner has coffee with someone from the court and reports in person that the land is still there.\nThe post of keeper has survived too. It is paid by the Crown and taxed by the District, and each side thinks the other's form unnecessary. The present keeper, Onni Telakmäk, writes one line in the log every evening, usually the wind and the ships that have passed. On New Year's Day 2027, when Revon joined, the line read: 'South-east, force four. One oar more. The boat goes no faster and no slower.'"
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [0.43, -5.49]
+  - id: bld_8rv54e
+    subtype: government
+    status: generated
+    names: {"zh": "联盟议员办公楼", "en": "Members' Building of the Union Parliament", art-x-halvic: "Käräjliikmete Koda", art-x-meersk: "Uniedagsledenhuus"}
+    short_names: {"zh": "议员办公楼", "en": "Members' Building"}
+    notes:
+      zh: "420 名议员和一千三百多名助理挤在这座八层长楼里，走廊长到有人放了滑板车，后来被行政处收走，换成四辆编号的公用自行车。党团按楼层分，[[pty_03cxkb]]占两层，主权国家同盟和自由联邦党团偏偏上下相邻，楼上有人跺脚，楼下就写信给监察专员。\n每间办公室一样大，十八平方米，一张沙发床。规章不许过夜，可是每逢会期，清晨六点的淋浴间总要排队。助理们大多不到三十岁，合同跟着议员走，选举一输，几百个人同一周找工作，底层咖啡馆的布告栏上于是贴满转租公寓和出让雨靴的条子。\n2050 年秋天，布告栏多了一类条子。雷冯的 80 名议员明年春天可能要全部走人，他们的助理开始打听谁愿意接手盆栽。五楼一位主张退盟的雷冯议员也贴了一张，写着愿意把办公室里的奶酪柜留下，条件是接手的人每周擦一次。"
+      en: "The 420 members and more than 1,300 assistants are packed into this long building of eight storeys. Its corridors are so long that people took to scooters, until the administration confiscated them and supplied four numbered bicycles instead. The groups are divided by floor. The [[pty_03cxkb]] has two, while the Sovereign Nations and the Liberal Federalists happen to be one above the other, and when somebody stamps upstairs, somebody downstairs writes to the ombudsman.\nEvery office is the same size, eighteen square metres with a sofa bed. The rules forbid staying overnight, but when Parliament is sitting there is always a queue for the showers at six in the morning. Most of the assistants are under thirty, on contracts that last as long as their member does. After a lost election several hundred of them look for work in the same week, and the notice board in the ground-floor café fills with flats to sublet and rubber boots to give away.\nIn the autumn of 2050 a new kind of notice appeared. All eighty members from Revon may have to go in the spring, and their assistants have begun asking who would take the pot plants. One member from Revon on the fifth floor, who campaigns for leaving, has put up a card too, offering the cheese cabinet to anyone who promises to wipe it down once a week."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [0.42, -0.34]
+    site: {layout: slab, size_m: [220, 80]}
+  - id: poi_a58d75
+    subtype: cultural_site
+    status: generated
+    names: {"zh": "船匠巷", "en": "Shipwrights' Lane", art-x-halvic: "Laivseppkuja", art-x-meersk: "Schipmakersteeg"}
+    notes:
+      zh: "船匠巷是王室船坞留下的四十一座木屋，1790 到 1840 年间盖的，宽不到五米，外墙刷焦油，窗框漆成白色。木料是造船剩下的，所以有的墙板带弧度，家具靠上去总有一条缝。2016 年移交时，规约保护了房子的外观，也写明原住户可以按旧租金住到自己不想住为止。\n如今还剩九户船匠的后人，其余的租给了议员助理，价钱翻了六倍。九户人家推举一位巷长，管三件事：谁家刷焦油、谁家扫雪、游客不许往信箱里看。今年的巷长图利·拉胡宁七十八岁，把第三条用三种文字写在一块船板上，字写得很大。\n每年 6 月第一个星期六是焦油日，全巷一起刷墙，助理们也被叫出来，发一把刷子。穿西装来的人只来过一次。刷完在巷口喝鱼汤，味道和焦油混在一起，要到仲夏以后才散。"
+      en: "Forty-one wooden houses survive from the royal dockyard, built between 1790 and 1840. They are less than five metres wide, with tarred walls and white window frames. The timber was left over from shipbuilding, so some of the wall planks are curved and there is always a gap behind the furniture. When the land was handed over in 2016 the statute protected the look of the houses, and allowed the existing tenants to stay at the old rents for as long as they wished.\nNine families of shipwrights' descendants remain. The other houses are let to members' assistants at six times the price. The nine elect a warden of the lane with three duties: to say who tars, who clears the snow, and that visitors may not look into the letter boxes. This year's warden, Tuuli Rahunen, is seventy-eight and has painted the third rule on a ship's plank in three languages and very large letters.\nThe first Saturday in June is Tar Day, when the whole lane paints its walls and the assistants are called out and handed a brush. Those who come in a suit do so only once. Afterwards there is fish soup at the end of the lane, and the smell of it, mixed with the tar, does not go until after midsummer."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [0.38, -0.88]
+  - id: bld_rrsebe
+    subtype: canteen
+    status: generated
+    names: {"zh": "第三桨酒馆", "en": "The Third Oar", art-x-halvic: "Kolmas Airo", art-x-meersk: "De Derde Riem"}
+    notes:
+      zh: "酒馆开在船匠巷口，2013 年开张时盟旗上只有三片桨叶，招牌画的正是那面旗。雷冯入盟以后，客人问老板改不改名，老板约斯特·斯滕许斯说改招牌要六百马克，等第四片桨付钱。雷冯代表团真的送来了六百马克，他拿去修了啤酒泵。\n议员、记者和译员在这里喝酒，规矩写在杯垫上：说过的话可以引用，不可以说是谁说的。吧台上挂着一口小铃，谁泄露了名字，铃响一次，请全场一轮。2049 年预算僵局时，三位党团主席在靠窗的 6 号桌用菜单背面算出了折中方案，差的四亿马克是删掉各部的新家具得来的。菜单镶在墙上，各部的椅子至今还是旧的。\n厨房只有三样菜：熏鲑鱼、盐渍鲱鱼和奶酪面包。有人要素菜，得到的是去掉火腿的奶酪面包。"
+      en: "The pub stands at the end of Shipwrights' Lane. When it opened in 2013 the Union flag had only three oars, and that is the flag on the sign. After Revon joined, customers asked the landlord, Joost Steenhuus, whether the name would change. A new sign cost 600 marks, he said, and he was waiting for the fourth oar to pay. The Revon delegation really did send 600 marks, and he spent them on mending the beer pump.\nMembers, reporters and interpreters drink here under a rule printed on the beer mats: what is said may be quoted, but not who said it. A small bell hangs over the bar, and anyone who lets a name slip rings it and buys a round for the house. During the budget deadlock of 2049 three group chairs worked out a compromise on the back of a menu at table 6, by the window, finding the missing 400 million marks by striking out new furniture for the departments. The menu hangs framed on the wall, and the departments still have their old chairs.\nThe kitchen does three things: smoked salmon, salted herring, and bread with cheese and ham. Anyone who asks for something vegetarian gets the last of these without the ham."
+    in: div_gddf5j
+    offset_km: [0.32, -0.95]
+  - id: bld_ttz1gj
+    subtype: statue
+    status: generated
+    names: {"zh": "让地碑", "en": "Land Grant Stone", art-x-halvic: "Maa-annikivi", art-x-meersk: "Landgiftsteen"}
+    notes:
+      zh: "碑只有一米二高，是一块没打磨的花岗岩，正面刻着「借来的」三个字的哈尔维语和梅斯克语，背面是 2016 年的日期。有人嫌它太小，不配纪念 180 平方公里的土地，已故国王阿尔内四世的回答记在议事录里：「我送出去的是地，不是石头。」\n碑立在四桨广场通往水边的小路旁，让地日这天两拨人各来一趟。上午十点，老船匠的后人放一束石楠；十一点，真韦拉马人党的支持者围着它念一遍规约，念到「永久」二字时集体停顿五秒。联盟区警察站在中间，双方的带队人年年相同，已经会互相问一声膝盖好些没有。\n孩子们喜欢坐在碑上，石面因此磨得很光。区议会讨论过加一圈链子，表决时以四票之差否决。"
+      en: "The stone is only 1.2 metres high, a rough piece of granite with the word 'Borrowed' on the front in Halvic and Meersk and the date in 2016 on the back. Some thought it too small to mark the gift of 180 square kilometres. The answer of the late king, Aarne IV, is in the minutes: 'What I gave was land, not stone.'\nIt stands by the path from the square to the water, and on Land Grant Day two parties come to it in turn. At ten the descendants of the shipwrights lay a bunch of heather. At eleven supporters of the True Vellamaans gather round and read the statute aloud, pausing together for five seconds at the words 'for ever'. District police stand between. The two groups have had the same leaders for years, and by now each asks after the other's knees.\nChildren like to sit on it, which has worn the top smooth. The District Assembly once debated putting a chain round it and voted the idea down by four votes."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [0.09, -0.7]
+
+  # ── 执委会区 / Commission Quarter ──
+  - id: bld_rtg8vf
+    subtype: government
+    status: generated
+    names: {"zh": "联盟执行委员会总部（王冠岬大楼）", "en": "Executive Commission Headquarters (Crown Point Building)", art-x-halvic: "Liidu Toimkoda", art-x-meersk: "Uitvoerende Raadhuus"}
+    short_names: {"zh": "王冠岬大楼", "en": "Crown Point Building"}
+    notes:
+      zh: "王冠岬大楼有二十三层，是联盟区最高的房子，外墙的木百叶随风向开合，远看像一群鱼一起转身。楼高原定三十层，海尔米林老堡的居民抗议挡了他们的日落，设计师砍掉七层，把省下的钱挖了一条通往各部的玻璃雨廊。\n执行委员会就是联盟的政府：主席加十六名委员，一人管一个部，手下约 21,000 名公务员，其中八百多人在这座楼里，写议程、管人事、给各部断官司。主席[[per_m3mnfe]]在二十一层办公，每周三上午九点开委员会，座位按姓氏排，每半年从另一头数起。提案的多数在周二晚上的幕僚会上已经谈妥，所以周三的会常常不到两小时，周二的常常到凌晨。\n大楼的电梯出过一件大事。2047 年鳕鱼之冬最紧张的那天，韦拉马籍和斯特罗姆兰籍的两名委员被关在十二层和十三层之间，五十分钟没有人说话，最后是修理工从井口问他们喝不喝咖啡，两人同时说要黑的。九天对峙里的第一份联合声明第二天发出，新闻稿没有提电梯，电梯里后来多了一张折叠凳。"
+      en: "The Crown Point Building has twenty-three storeys and is the tallest in the District. Timber louvres on its outer walls open and close with the wind, and from a distance it looks like a shoal of fish turning. Thirty storeys were planned. People in Helmilinn's old town protested that it would take their sunset, so the architects cut off seven and spent the savings on the glazed rain gallery that runs to the departments.\nThe Executive Commission is the Union's government: a President and sixteen commissioners, each with a department, and under them about 21,000 civil servants. A little over 800 work in this building, writing agendas, managing staff and settling quarrels between departments. The President, [[per_m3mnfe]], has an office on the twenty-first floor and chairs the Commission at nine on Wednesdays. Seats go by surname, counted every six months from the other end. Most proposals have already been agreed at the staff meeting on Tuesday night, which is why the Wednesday meeting often lasts under two hours and the Tuesday one until the small hours.\nThe lifts once had a part in history. On the tensest day of the Cod Winter of 2047, the commissioners from Vellamaa and Stroomland were stuck together between the twelfth and thirteenth floors. For fifty minutes neither spoke. Then a repairman called down the shaft to ask if they would like coffee, and both said 'black' at once. The first joint statement of the nine-day stand-off came out next day. The press release did not mention the lift, but there has been a folding stool in it ever since."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.55, 2.57]
+    site: {layout: tower, size_m: [150, 130]}
+  - id: bld_g2t33a
+    type: government_courtyard_220x180
+    status: generated
+    names: {"zh": "联盟对外事务部", "en": "Union Department of External Affairs", art-x-halvic: "Liidu Välisamet", art-x-meersk: "Uniehuus van Butenzaken"}
+    short_names: {"zh": "对外事务部", "en": "External Affairs"}
+    notes:
+      zh: "院子里立着二十六根旗杆，只用过二十五根，剩下那根是给「以后」留的，谁也说不清指哪个国家。对外事务部是一座白灰墙的四合院式楼房，走廊朝院子敞开，下雨天各国使节就在廊下来回踱步，等人叫名字。\n这里管联盟的外交、四国领事馆之间的配合和岛外的和平使命，约 1,900 人，是最大的部。委员[[per_6nr6ck]]来自中立的雷冯，兼任执委会第一副主席，一半时间花在向别国解释联盟是什么：四个国家各有自己的大使，这里派出去的叫「联盟代表」，名片上比大使小一号字。下谷停火线的约 150 名观察员、安巴罗的 400 人维和分队，每天早上七点都要向三楼的值班室报平安。\n值班室有一部红色电话，三十年代装的，只响过一次。2042 年冬天半夜，一位值班员接起来，对方用生硬的英语要订两份披萨。查下去，是安巴罗的一名联盟士兵按错了快捷键。值班员照订了，由当地的饭馆送到营门口，账单走了礼宾费，审计院为此来问过三回。"
+      en: "Twenty-six flagpoles stand in the courtyard and only twenty-five have ever been used. The last is kept 'for later', and nobody can say which country is meant. The department is a white-plastered building round a court, with galleries open to the garden, where envoys pace up and down on wet days until their names are called.\nIt handles the Union's diplomacy, co-operation between the four countries' consulates and the peace missions beyond the island. With about 1,900 people it is the largest department. The commissioner, [[per_6nr6ck]], comes from neutral Revon and is also First Vice-President of the Commission, and spends half the time explaining to others what the Union is. The four members have ambassadors of their own. Those sent from here are called Union Representatives, and on visiting cards the title is printed one size smaller. Every morning at seven the 150 or so observers on the Lower Valley ceasefire line and the 400 peacekeepers in Ambaro report to the duty room on the third floor that all is well.\nIn that room is a red telephone, installed in the thirties, which has rung just once. Late one winter's night in 2042 the duty officer picked it up and a voice in stiff English ordered two pizzas. It was a Union soldier in Ambaro who had pressed the wrong key. The officer placed the order with a restaurant there and had it taken to the camp gate. The bill went down as protocol expenses, and the auditors have asked about it three times."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.65, 2.9]
+  - id: bld_sxqxng
+    type: government_lshape_150x110
+    status: generated
+    names: {"zh": "联盟财政与预算部", "en": "Union Department of Finance and Budget", art-x-halvic: "Liidu Rahaamet", art-x-meersk: "Uniehuus van Geldzaken"}
+    short_names: {"zh": "财政与预算部", "en": "Finance and Budget"}
+    notes:
+      zh: "晚上九点以后执委会区还亮着的窗户，多半在这座灰砖的 L 形楼里。财政与预算部只有五层，层高压得很低，建造时每平方米的造价是十六个部里最便宜的，部里的人拿这一点当招牌，领访客参观时总要敲一敲空心的隔墙。\n联盟预算大约是四国生产总值的 2.1%，按国民收入摊派。委员[[per_jskt6d]]手下的 1,300 人每年春天算出四张账单，寄给四个财政部长，附信只有一句话，十几年没有改过：「如有疑问，请先核对贵国自己的数字。」净出钱的雷冯、法尔肯诺德和斯特罗姆兰嫌多，净拿钱的韦拉马北岸和内陆嫌少，这个部于是认为自己大概算对了。\n2049 年预算拖了五个月，各部按上年的十二分之一领钱，管出纳的皮特尔·迪克斯特拉在走廊里放了一只玻璃罐，谁超支一次就投一马克。五个月下来罐里有两千三百一十六马克，正好够修暖气。罐子还在原处，上面贴了资产编号，属于固定资产。"
+      en: "The windows still lit in the Commission Quarter after nine at night are mostly in this L-shaped building of grey brick. It has only five floors, with low ceilings, and cost less per square metre than any of the other fifteen departments. The staff are proud of it, and show visitors round with a knock on the hollow partition walls.\nThe Union's budget is about 2.1 per cent of the four countries' output, shared out by national income. Each spring the 1,300 people under [[per_jskt6d]] work out four bills and post them to four finance ministers. The covering letter is one sentence long and has not changed for more than a decade: 'In case of doubt, please first check your own figures.' Revon, Valkenoord and Stroomland, which pay in more than they receive, think their bills too high. Vellamaa's north coast and interior, which receive more, think their share too low. The department concludes that it has probably got the sums right.\nIn 2049 the budget was five months late, and the departments lived on a twelfth of the previous year's money at a time. The chief cashier, Pieter Diekstra, set a glass jar in the corridor, one mark for each overspending. By the end it held 2,316 marks, exactly enough to mend the heating. The jar is still there. It bears an inventory number and is listed among the fixed assets."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.46, 2.29]
+  - id: bld_armcx0
+    type: government_slab_220x130
+    status: generated
+    names: {"zh": "联盟内部市场与竞争部", "en": "Union Department of the Internal Market and Competition", art-x-halvic: "Liidu Kaupamet", art-x-meersk: "Uniehuus van Markt en Mededinging"}
+    short_names: {"zh": "内部市场与竞争部", "en": "Internal Market"}
+    notes:
+      zh: "来这里的律师习惯自带椅垫。听证室的木椅又硬又直，据说是有意的：2019 年一场合并案听了十九个小时，坐软椅的一方睡着了，后来输了官司还要上诉，说对方占了椅子的便宜。\n这座板楼外表平常，里面 1,700 人管着四国之间的买卖规矩：谁的补贴越了线，哪两家公司不许合并，一瓶果酱里水果要占几成。委员[[per_02n327]]出身韦拉马，偏偏最大的一桩案子是韦拉马告斯特罗姆兰的芯片补贴，裁定书出门前要让另外三国籍的司长都签字。三次裁定，三次被理事会推翻，地下库房里的卷宗排了整整两条过道，管理员利萨·凯洛马给它单配了一辆推车，车把上系着红绳，新来的实习生要先学会推着它拐弯。\n部里也管小事，而且多半办得成。2041 年一位拉亚林的面包师写信问，为什么半公斤的面包过了国界要改叫四百九十克。查下来是两国秤的检定标准差了一位小数，三个星期后标准统一了。面包师寄来一只面包道谢，部里称了，五百零六克。"
+      en: "Lawyers who come here often bring their own cushions. The chairs in the hearing room are hard and upright, deliberately so, it is said. During a merger case in 2019 that was heard for nineteen hours, the side with the soft chairs fell asleep. It lost, and in its appeal complained that the other had gained an unfair advantage from the seating.\nThe slab-shaped block is plain outside. Inside, 1,700 people look after the rules of trade among the four countries: whose subsidy has crossed the line, which two companies may not merge, how much fruit there must be in a jar of jam. The commissioner, [[per_02n327]], is from Vellamaa, and the biggest case of all happens to be Vellamaa's complaint about Stroomland's chip subsidies, so every ruling has to be signed by directors from the other three countries before it leaves the building. Three rulings have been overturned three times by the Council. The files fill two whole aisles of the basement, and the archivist, Liisa Kellomaa, has given them a trolley of their own with a red cord on the handle. New trainees must learn to take it round a corner.\nThe department also handles small matters, usually with success. In 2041 a baker in Rajalinn asked why a half-kilo loaf had to be called 490 grams once it crossed the border. The two countries' scales, it turned out, were certified to a different decimal place, and within three weeks the standards were the same. The baker sent a loaf in thanks. The department weighed it: 506 grams."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.24, 2.67]
+  - id: bld_638pj7
+    type: government_courtyard_160x140
+    status: generated
+    names: {"zh": "联盟贸易与关税部", "en": "Union Department of Trade and Customs", art-x-halvic: "Liidu Tolliamet", art-x-meersk: "Uniehuus van Handel en Tollen"}
+    short_names: {"zh": "贸易与关税部", "en": "Trade and Customs"}
+    notes:
+      zh: "门厅的地板是一张铜线嵌出来的航线图，从伊尔马拉连到四十多个港口，鞋底磨得最亮的两条通往中国和美国，来办事的人站在哪条线上排队，前台大致就猜得到他要找几楼。\n贸易与关税部替四国谈对外的贸易协定，定共同关税，也批出口许可，约 1,250 人。委员[[per_f3by3r]]来自做生意的斯特罗姆兰，头一号难题是光刻设备：美国要求别把最先进的卖给中国，中国说合同早已签好，利赫特费尔德的工厂说停工一天要赔多少钱。许可处的办法是每一台机器单独审，申请书越写越厚，处里专门请了一位装订工。\n楼里有一间没有窗户的屋子，叫样品室，收着报关时说不清是什么的东西：一把会弹琴的雨伞，按乐器还是按雨具收税争了两年；还有一箱冻住的驯鹿角，三国税则里各有一个名字。每年圣诞前，部里让新人抽一件，写出它该归哪个税号，写得最有道理的那个人可以提前下班。那把雨伞后来判作乐器，因为它其实漏雨。"
+      en: "The floor of the entrance hall is a chart of shipping routes inlaid in copper wire, from Ilmara to more than forty ports. The two worn brightest by shoes lead to China and the United States, and from the line on which a visitor chooses to queue the front desk can usually guess the right floor.\nThe department negotiates trade agreements for the four countries, sets the common tariff and issues export licences, with about 1,250 people. The commissioner, [[per_f3by3r]], is from Stroomland, a trading country, and the hardest question on the desk is lithography. The United States asks that the most advanced machines not be sold to China. China says the contracts have been signed. The factories in Lichtveld name the sum that each idle day costs them. The licensing office's answer is to examine every machine separately. The applications have grown so thick that it employs a bookbinder.\nOne windowless room holds samples of things nobody could classify at the customs desk. There is an umbrella that plays tunes, over which it was argued for two years whether it was a musical instrument or rainwear, and a crate of frozen reindeer antlers with a different name in each of three tariff books. Before Christmas each new recruit draws an object and writes a case for its tariff number, and whoever argues best goes home early. The umbrella was finally ruled an instrument, because it leaks."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.33, 3.0]
+  - id: bld_2jyyzx
+    type: government_courtyard_240x200
+    status: generated
+    names: {"zh": "联盟防务与安全部", "en": "Union Department of Defence and Security", art-x-halvic: "Liidu Kaitseamet", art-x-meersk: "Uniehuus van Verdediging"}
+    short_names: {"zh": "防务与安全部", "en": "Defence and Security"}
+    notes:
+      zh: "防务与安全部没有一扇朝街的门。访客先进一间玻璃亭子，交出手机，再从地下过道走进这座深色砖砌的方形大院，出来时手机已经充满了电，这是一位门卫自作主张加的服务，后来写进了值勤守则。\n部里 1,400 人几乎都是文官，替 105,300 人的联合部队管预算、买装备、批对外军售，自己不指挥一兵一卒。委员[[per_bjkqk8]]是韦拉马人，每年要拿着同一份装备清单跑四个首都，听四种不同的理由。雷冯依中立议定书可以对防务决议弃权，所以会议室里雷冯代表的名牌做成两面，正面写国名，背面写「在场」。\n隔壁是[[poi_sd65wc]]，两家共用一间食堂，军官和文官各有一台咖啡机，谁也不承认对方的更好。最难缠的案卷是卖给瓦尼亚的护卫舰，合同里写着不得用来封锁南塔拉什，议会年年来问执行得怎样。军售处为此订了那边的地方报纸，由一名译员每天翻看港口消息。这位译员从没去过南塔拉什，却说得出那里每一家鱼铺老板的名字。"
+      en: "The department has no door on the street. Visitors go first into a glass pavilion, hand over their telephones and follow an underground passage into this square court of dark brick. The telephones come back fully charged. One of the guards began this on their own initiative, and it is now in the standing orders.\nNearly all of its 1,400 people are civilians. For the joint forces of 105,300 they manage the budget, buy the equipment and license arms sales abroad, but command not a single soldier. The commissioner, [[per_bjkqk8]], from Vellamaa, takes the same equipment list round four capitals each year and hears four different objections. Under the Neutrality Protocol Revon may abstain from defence decisions, so the Revon delegate's name plate in the meeting room has two sides. One has the country's name and the other says 'Present'.\nNext door is the [[poi_sd65wc]]. The two share a canteen, where officers and civilians have a coffee machine each and neither admits that the other's is better. The most awkward files concern the frigates sold to Vania. The contract says they may not be used to blockade South Talash, and Parliament asks every year how that is being observed. The arms sales office therefore subscribes to the local papers there, and a translator goes through the harbour news each day. The translator has never been to South Talash, but can name the owner of every fish shop in it."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.23, 3.73]
+  - id: bld_m6bjtx
+    type: government_lshape_140x110
+    status: generated
+    names: {"zh": "联盟司法与内务部", "en": "Union Department of Justice and Home Affairs", art-x-halvic: "Liidu Kohtuamet", art-x-meersk: "Uniehuus van Justitie en Binnenzaken"}
+    short_names: {"zh": "司法与内务部", "en": "Justice and Home Affairs"}
+    notes:
+      zh: "司法与内务部的楼梯间里挂着一根红白相间的木杆，1993 年以前它横在拉亚林的国境线上。撤掉边境检查那天，两国警察合力把它抬下来，锯成三段，这一段归了联盟，另外两段据说一段做了花架，一段不知去向，至今还列在失物登记里。\n委员[[per_9npqc4]]主管的 1,500 人要让四国之间一直没有边界：警察怎样越境追人，一国的判决到另一国算不算数，庇护申请由谁受理。四国一共接收了约 21 万拉诺瓦难民，分配的比例每年重谈一次，会开在六楼，门外的长椅上总坐着几位带孩子来听消息的人。楼里的规矩是孩子可以进来画画，三十年代的旧表格背面全是船。\n部里还替理事会过问联盟区的治安，因此要同王国警察打交道。2044 年，一名偷了十二辆自行车的人在区界上站了四个小时，一只脚在王国，一只脚在联盟，两边的警官都要对方先动手。最后一位路过的公务员认出其中一辆是自己的，骑走了，小偷追过来要锁，这才算进了联盟区。"
+      en: "On the staircase hangs a red and white wooden pole which until 1993 lay across the frontier at Rajalinn. When border checks were abolished, police of both countries lifted it down together and sawed it in three. This piece came to the Union. Of the others one is said to be a flower stand, and the last was mislaid and is still in the lost property register.\nThe task of the 1,500 people under [[per_9npqc4]] is to keep the four countries without borders: how police may follow a suspect across, whether one country's judgment counts in another, who hears a claim for asylum. The four have taken in some 210,000 refugees from Ranova between them. Their shares are renegotiated every year on the sixth floor, and on the bench outside there are always a few people who have come with their children to hear the news. The children may come in and draw. The backs of the old forms from the thirties are covered with ships.\nFor the Council the department also oversees policing in the District, which means dealing with the kingdom's police. In 2044 a man who had stolen twelve bicycles stood on the boundary for four hours with one foot in the kingdom and one in the Union, while officers on both sides told each other to go first. In the end a passing civil servant recognised one of the bicycles and rode off on it. The thief ran after it to get the lock back, and so entered the District."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.15, 2.38]
+  - id: bld_cp8z68
+    type: government_slab_240x140
+    status: generated
+    names: {"zh": "联盟能源部", "en": "Union Department of Energy", art-x-halvic: "Liidu Voimamet", art-x-meersk: "Uniehuus van Energie"}
+    short_names: {"zh": "能源部", "en": "Energy"}
+    notes:
+      zh: "能源部大厅里有一面墙的灯，表示全岛此刻用了多少电，绿的是水电，黄的是聚变，蓝的是风。中午一片黄，傍晚各家开灶，整面墙一齐闪一下，前台的人看见就知道该收拾东西下班。\n这座长楼的玻璃是能发电的，屋顶收雨水，算下来全年用电是负的，1,100 名职员因此得了一个外号，叫「送电的」。他们发聚变电站的许可，调度四国相连的电网，定氢气罐的安全标准。委员[[per_1ka20n]]来自韦拉马，2031 年泰赫蒂一号并网时坐在现场控制室的最后一排，据说鼓掌鼓早了三秒，录像里只有这一双手在动。\n雷冯的水库、王国的聚变和共和国的海风常常抢同一条线路。2046 年 1 月一场寒潮压垮了库拉山脉里的两条高压线，调度室连续值班五十二小时，靠请铝厂停炉、请游泳馆关暖气撑了过去。事后部里给一百零四家单位各寄了一封感谢信，其中一封写给卡拉冯的一位养鸡户，那天晚上农场关了孵化灯，把鸡蛋搬进了自家的床。"
+      en: "One wall of the entrance hall is made of lamps showing how much electricity the island is using at this moment, green for hydro, yellow for fusion, blue for wind. At midday it is mostly yellow. In the evening, when the cookers go on, the whole wall flickers at once, and the front desk knows that it is time to pack up.\nThe glass of the long building generates power and its roof collects rain, so that over the year it uses less than nothing, and its 1,100 staff are nicknamed 'the suppliers'. They license fusion plants, balance the linked grids of the four countries and set the safety rules for hydrogen tanks. The commissioner, [[per_1ka20n]], from Vellamaa, was in the back row of the control room when Tähti-1 joined the grid in 2031, and is said to have clapped three seconds too soon. In the film only one pair of hands is moving.\nRevon's reservoirs, the kingdom's fusion and the republic's sea wind often want the same line. In January 2046 a cold spell brought down two high-voltage lines in the Kuura mountains. The control room worked for fifty-two hours without a break, and pulled through by asking aluminium smelters to stop their pots and swimming pools to turn off the heat. Afterwards the department wrote 104 letters of thanks. One went to a poultry keeper in Kalavuon who had switched off the incubators that night and taken the eggs to bed."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.85, 2.48]
+  - id: bld_7vj74c
+    subtype: government
+    status: generated
+    names: {"zh": "联盟工业与数字部", "en": "Union Department of Industry and Digital Affairs", art-x-halvic: "Liidu Tehasamet", art-x-meersk: "Uniehuus van Industrie en Digitale Zaken"}
+    short_names: {"zh": "工业与数字部", "en": "Industry and Digital"}
+    notes:
+      zh: "圆环形的工业与数字部没有起点，新职员第一周总在走廊里绕着圈找自己的办公室。环的内院放着一块锗晶体，利赫特费尔德送的，王国的客人看见了便问，另一家的芯片为什么没有摆出来，于是旁边又添了一块卡斯基梅克的碳化硅，个头要一样大，切割时返工了两回。\n委员[[per_fjtp9f]]管半导体、人工智能和通信标准，手下 1,350 人。第七代通信的 M7 和 L7 两套标准在标准院投票是二比二，部里谁也不敢选，大楼就装了两套基站，左半环用一套，右半环用另一套，走过正门和后门时手机要停几秒。职员约定在那两处不谈正事，慢慢成了专讲闲话的地方，还各摆了一盆植物。\n人工智能署设在哪里，三座城市从 2049 年争到现在。筹备用的九百把椅子已经买好，存在地下室，包装膜没有拆。管库的人每个月去数一遍，今年春天数出来八百九十九把，少的那把后来在委员的会客室里找到了，会客室里的人都说一直以为它本来就在那里。"
+      en: "The building is a ring and has no beginning, so new staff spend their first week going round and round in search of their own offices. In the inner court is a crystal of germanium, a gift from Lichtveld. Visitors from the kingdom asked why nobody else's chips were on show, and a piece of silicon carbide from Kaskimäk was set beside it. It had to be the same size, and was sent back to be cut twice.\nThe commissioner, [[per_fjtp9f]], has charge of semiconductors, artificial intelligence and communication standards, with a staff of 1,350. The vote at the standards institute on the two seventh-generation systems, M7 and L7, stood at two against two, and nobody here dared to choose. The building therefore has both, one for the left half of the ring and one for the right, and telephones go dead for a few seconds at the front and back doors. By agreement nobody discusses work in those two places. They have become the spots for gossip, each with its pot plant.\nThree cities have been arguing since 2049 over which should have the office for artificial intelligence. The nine hundred chairs bought for it are stored in the basement in their plastic. The storekeeper counts them every month, and this spring there were 899. The missing one turned up in the commissioner's reception room, where everybody said they had supposed that it had always been there."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.97, 2.8]
+    site: {layout: ring, size_m: [150, 150]}
+  - id: bld_ddxthe
+    type: government_slab_150x80
+    status: generated
+    names: {"zh": "联盟渔业与海洋部", "en": "Union Department of Fisheries and Oceans", art-x-halvic: "Liidu Kalaamet", art-x-meersk: "Uniehuus van Visserij en Zeeën"}
+    short_names: {"zh": "渔业与海洋部", "en": "Fisheries and Oceans"}
+    notes:
+      zh: "渔民来示威的日子，渔业与海洋部的门卫会先把门口那块草垫收起来，因为鱼腥味洗不掉。门厅里有一只四米长的水箱，养着三条鳕鱼，名字叫「配额」「临时」和「延期」，牌子上写着请勿敲玻璃，也请勿就它们的归属发表意见。\n800 人的小部管着最容易吵架的数字：每种鱼今年一共可以捕多少，四国各得几成。鳕鱼现在是韦拉马 46%、斯特罗姆兰 24%、雷冯 18%、法尔肯诺德 12%，按历史捕捞量算出来，共和国要求改按人口。委员[[per_7axp08]]来自雷冯，上任头一年就去两国的渔船上各住了一个星期，两边都说看出了委员晕船，两边都说在自己船上晕得轻些。\n楼上的海图室每天早上贴一张手绘的渔场图。2047 年 11 月对峙的九天里，制图员盖特·法特曼把两国警卫船的位置一小时画一次，画坏了十一支铅笔，后来这些图成了划「临时线」的依据。最后一张裱在走廊里，上面有一圈咖啡渍，正好压在争议海域上，开玩笑的人说那是全图唯一没有人反对的界线。"
+      en: "When fishermen come to protest, the porter first takes in the doormat, because the smell cannot be washed out of it. A tank four metres long stands in the entrance hall with three cod in it, called Quota, Provisional and Extension. The notice asks visitors not to tap on the glass or express opinions about whose they are.\nThis small department of 800 is in charge of the figures that people quarrel over most: how much of each fish may be caught this year and what share goes to each country. For cod it is Vellamaa 46 per cent, Stroomland 24, Revon 18 and Valkenoord 12, worked out from past catches. The republic wants it done by population. The commissioner, [[per_7axp08]], comes from Revon, and in the first year in office spent a week aboard a boat of each side. Both crews say their guest was seasick, and both say it was less bad with them.\nIn the chart room upstairs a hand-drawn map of the grounds is pinned up every morning. During the nine days of the stand-off in November 2047 the cartographer, Geert Vaartman, plotted the patrol ships of both countries once an hour and wore out eleven pencils. The charts were later used to draw the 'provisional line'. The last one hangs framed in the corridor. A coffee stain has left a ring on it right across the disputed water, which wits call the only boundary on the map that nobody objects to."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.75, 2.2]
+  - id: bld_43r00j
+    type: government_courtyard_220x180
+    status: generated
+    names: {"zh": "联盟农业与乡村部", "en": "Union Department of Agriculture and Rural Affairs", art-x-halvic: "Liidu Peldamet", art-x-meersk: "Uniehuus van Landbouw"}
+    short_names: {"zh": "农业与乡村部", "en": "Agriculture"}
+    notes:
+      zh: "十六个部里只有农业与乡村部养着羊。大院中间是一亩半草地，八只短尾羊管割草，雨天进回廊躲着，开会的人要从它们身上跨过去。羊是 2022 年农民抗议时赶进来的，抗议完了少赶走两只，部里登了三次招领启事。\n楼用原木和夯土盖成，1,600 人在里面发农业补贴，数目占联盟预算的四分之一强，所以各国的农会比各国的部长来得还勤。委员[[per_f8rmdq]]家里在斯特罗姆兰的围垦地种过甜菜，说起话来爱用排水沟打比方。补贴按公顷、按头数、按堤坝的长度算，唯独驯鹿不好算：雷冯的牧民说鹿不是一头一头的，是一群。最后定下来用雪地上的航拍数，数错了算牧民的。\n2043 年卫星核查发现一片「麦田」四年没有变过颜色，核查员维布克·穆尔斯马坐了五个小时的车去看，原来是一块刷成麦黄色的停车场。农户交回了补贴，她把照片寄给全部同事当新年贺卡，那年各地主动更正申报的有六百多起。"
+      en: "Of the sixteen departments only this one keeps sheep. Eight short-tailed ewes mow the lawn in the middle of its court. On wet days they shelter in the cloister, and people on their way to meetings step over them. The first came in 2022, driven in by protesting farmers who went home two short. The department advertised for the owners three times.\nThe building is of round logs and rammed earth. Its 1,600 people pay out the farm subsidies, over a quarter of the whole Union budget, so farmers' unions call here even more often than ministers. The commissioner, [[per_f8rmdq]], whose family grew beet on the polders of Stroomland, is fond of comparisons with ditches. Subsidies go by the hectare, by the head and by the length of dike. Reindeer are the exception. Revon's herders say that reindeer do not come one by one but as a herd. In the end it was agreed to count them from the air on snow, with any error in the herders' favour.\nIn 2043 a satellite check found a wheat field that had not changed colour for four years. The inspector, Wiebke Moersma, spent five hours on the road to look at it, and it proved to be a car park painted yellow. The farmer gave the money back. She sent the photograph to all her colleagues as a New Year card, and that year more than six hundred declarations were corrected by the farmers themselves."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.76, 3.24]
+  - id: poi_sd65wc
+    subtype: command_centre
+    status: generated
+    names: {"zh": "联盟联合总参谋部大楼", "en": "Joint General Staff Building", art-x-halvic: "Yhtisstaabikoda", art-x-meersk: "Generale Stafhuus"}
+    short_names: {"zh": "联合总参谋部", "en": "Joint General Staff"}
+    notes:
+      zh: "楼的窗子小，是因为图纸照抄了一座要塞的办公楼，建成才有人想起，1849 年以后岛上再没打过仗。灰色花岗岩的四方院子里停着黑底白字、UF 开头的军车，院子中央的旗杆升盟旗，四国的旗子在室内，按入盟先后摆在一条走廊里。\n总参谋部 2019 年依《西尼拉海条约》设立，机关、作战、情报、后勤和学院合起来 6,200 人，在这座楼里上班的不到一半。它计划和指挥四国联合出的部队，不管各国自己的卫队和后备军。总参谋长[[per_gqv396]]是海军出身，由理事会一致任命，任期四年；两名副手必须来自另外两国。命令用英语写，喝酒用本国话，迟到一律用道歉的那种语言。\n地图厅的地面是一幅可以走上去的全岛模型，新来的军官要赤脚站在本国的城市上做自我介绍。2034 年演习时，一名少校把茶打翻在库拉山脉，水顺着沟槽流进海尔米峡湾，走的正是工程兵算出的溃坝路线，误差不到一公里。那只茶杯摆在工程处的柜子里，标签上写「水文实验，一次」。"
+      en: "The windows are small because the drawings were copied from the office block of a fortress. Only when it was finished did anyone reflect that the island had not had a war since 1849. Army cars with UF plates, white on black, park in the square court of grey granite. The Union flag flies in the middle. Those of the four countries are indoors, along a corridor, in the order in which they joined.\nThe staff was set up in 2019 under the Treaty of Sinilahe. With its operations, intelligence, logistics and college it numbers 6,200, fewer than half of them in this building. It plans for and commands the forces that the four provide jointly, but not their own guards and reserves. The chief, [[per_gqv396]], comes from the navy and was appointed by a unanimous Council for four years. The two deputies must be from two other countries. Orders are written in English, toasts are drunk in one's own language, and apologies for lateness are made in whichever language one apologises best.\nThe floor of the map hall is a model of the whole island that can be walked on, and new officers introduce themselves standing barefoot on their home towns. During an exercise in 2034 a major spilt a cup of tea on the Kuura mountains. It ran down the grooves into Helmivuon along the very course that the engineers had calculated for a burst dam, less than a kilometre out. The cup is in the engineers' cabinet, labelled 'Hydrological experiment, one'."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.38, 3.36]
+    site: {layout: courtyard, size_m: [240, 200]}
+    military:
+      unit: {"zh": "联盟联合总参谋部", "en": "Union Joint General Staff"}
+      branch: {"zh": "联盟联合部队", "en": "Union Joint Forces"}
+      equipment: {"zh": "指挥、通信和值班系统", "en": "Command, communications and watch systems"}
+      personnel: 2900
+      access: {"zh": "军事禁区，每年联盟日开放一天", "en": "Restricted, open to the public one day a year on Union Day"}
+  - id: poi_xj6tff
+    type: command_centre_bunker_400x300_rural
+    status: generated
+    names: {"zh": "联盟联合作战司令部指挥所", "en": "Union Joint Operations Command Post", art-x-halvic: "Yhtisjuhatuskalju", art-x-meersk: "Gezamenlijk Commandobunker"}
+    short_names: {"zh": "联合作战指挥所", "en": "Joint Operations Post"}
+    notes:
+      zh: "指挥所挖在执委会区北头的山坡里，外面只看得见一扇绿门、三根通风管和一片每年开花的石楠。王室猎苑时代这里是冰窖，藏过鹿肉，施工队挖进去时墙上还钉着挂钩，如今挂的是防毒面具。\n联合作战司令部 900 人轮三班，盯着在岛外的约 550 名官兵、联合舰队的船和全岛的雷达图。作战厅按时区挂四口钟，本岛、安巴罗、下谷和「标准时」，第四口总慢两分钟，修过三回，大家后来在心里自己加上。\n2047 年鳕鱼之冬，联合舰队奉命留港，这里的人第一次对着满屏的船什么都不许做。值班军官每小时在记录上写一句「观察，未介入」，九天写了二百一十六遍。后来有人把这几页复印下来装订，发给新来的军官，封面上的书名是《克制教程》，只印了四十本，早已领光。"
+      en: "The post is dug into the slope at the north end of the quarter. All that shows is a green door, three ventilation pipes and a bank of heather that flowers every year. When this was the royal hunting park it was an ice-house for venison. The builders found the hooks still in the walls, and gas masks hang on them now.\nThe 900 people of the Joint Operations Command work in three watches. They follow some 550 men and women serving off the island, the ships of the joint fleet and the radar picture of the whole coast. Four clocks in the operations room show the island, Ambaro, the Lower Valley and 'standard time'. The last is always two minutes slow. It has been mended three times, and by now everybody adds the two minutes in their head.\nIn the Cod Winter of 2047 the joint fleet was ordered to stay in harbour, and for the first time the people here faced a screen full of ships and were allowed to do nothing. Every hour the duty officer entered 'Observed, no action', 216 times in nine days. Somebody later copied the pages and had them bound for new officers under the title 'A Course in Restraint'. Only forty were printed, and all have gone."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [0.41, 4.24]
+    military:
+      unit: {"zh": "联盟联合作战司令部", "en": "Union Joint Operations Command"}
+      branch: {"zh": "联盟联合部队", "en": "Union Joint Forces"}
+      equipment: {"zh": "地下指挥所、卫星和海缆通信", "en": "Underground command post, satellite and cable communications"}
+      personnel: 900
+      access: {"zh": "军事禁区，不对外开放", "en": "Restricted military area, closed to the public"}
+  - id: bld_wgd7f7
+    type: government_slab_160x90
+    status: generated
+    names: {"zh": "联盟军事情报局大楼", "en": "Union Military Intelligence Service Building", art-x-halvic: "Sodaluurkoda", art-x-meersk: "Inlichtingenhuus"}
+    short_names: {"zh": "军事情报局", "en": "Military Intelligence"}
+    notes:
+      zh: "门牌上写的是「气象资料处」，附近的人全都知道这里是干什么的，外卖员也知道，电话里还是说送到气象处。楼是一栋没有特征的浅灰板楼，七层，电梯只标到六。\n军事情报局 700 人，分析卫星影像、无线电信号和各国报纸，写成每天早上六点半送给总参谋长和四国防长的简报，不超过两页。四国各有自己的情报机关，愿意给联盟的往往是旧闻，所以局里最受重视的反而是图书室，订着三百种地方报纸，从瓦尼亚的菜价到齐马罗沃的讣告都有人读。\n局里不承认任何成绩，也就没有什么可以讲给外人听。唯一公开过的一件事是真做了气象：2045 年冬天，影像组发现外海云图不对，比气象台早四十分钟报出一场风暴，梅里内姆的渔船全数回了港。渔民写信感谢「气象资料处」，局长回信说，这正是本处的工作。"
+      en: "The plate at the door says 'Meteorological Records Office'. Everybody in the neighbourhood knows what goes on inside, the couriers included, and on the telephone they still say they are delivering to the weather people. It is a featureless pale grey block of seven floors, and the lift buttons go up to six.\nThe service has 700 people who analyse satellite images, radio signals and newspapers. The result is a briefing of no more than two pages for the chief of staff and the four defence ministers at half past six each morning. Each country has its own intelligence service, and what those are willing to share is mostly old news. The most valued part of the house is therefore the library, which takes 300 local papers. Somebody reads all of it, from the price of vegetables in Vania to the obituaries of Tsimarovo.\nThe service admits to no successes and so has little to tell outsiders. The one thing it has ever made public really was meteorology. In the winter of 2045 the imagery section saw something wrong in the cloud pictures and reported a storm forty minutes ahead of the weather office. Every boat from Merinem got back to harbour. The fishermen sent a letter of thanks to the Meteorological Records Office, and the director replied that this was precisely what it was for."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.85, 3.53]
+    military:
+      unit: {"zh": "联盟军事情报局", "en": "Union Military Intelligence Service"}
+      branch: {"zh": "联盟联合部队", "en": "Union Joint Forces"}
+      equipment: {"zh": "卫星影像、信号和公开资料分析", "en": "Analysis of satellite images, signals and open sources"}
+      personnel: 700
+      access: {"zh": "不对外开放", "en": "Closed to the public"}
+  - id: bld_28k06j
+    type: government_slab_150x80
+    status: generated
+    names: {"zh": "联盟语言服务局", "en": "Union Language Service", art-x-halvic: "Liidu Keeleamet", art-x-meersk: "Unietaalhuus"}
+    short_names: {"zh": "语言服务局", "en": "Language Service"}
+    notes:
+      zh: "联盟每天产生约九千页文件，每一页都要有哈尔维语、梅斯克语和英语三种，谁先谁后按年份轮换，偶数年哈尔维语在前，奇数年梅斯克语在前。活儿在这座楼里干，1,100 名笔译和口译按楼层分语言，中间一层叫「海峡」，专门安排互相听不懂的人吃午饭。\n机器先译，人来改。新人受的第一课是一张纸，上面有四十个不能交给机器的词，比如哈尔维语里那个既指「同意」又指「听见了」的字，2016 年差点让一份渔业协定提前生效。口译员每人每次只讲二十分钟，谈判到半夜时，常常是他们先看出哪一方其实已经让步。\n译员斯万特耶·梅伦加做了二十六年，最得意的一回是 2027 年的入盟谈判。雷冯代表说了一句山里的俗话，字面意思是「母牛自己认得门」，全场等着她，她想了四秒钟，译成「不必催」。协定第二天谈成，这四秒钟在同行里至今有人拿来讲课。"
+      en: "The Union produces about 9,000 pages a day, every one of them in Halvic, Meersk and English. The order changes with the calendar: Halvic first in even years, Meersk in odd ones. The work is done here by 1,100 translators and interpreters, with a floor to each language. The floor in the middle is called the Strait, and there people who do not understand each other are seated together for lunch.\nMachines make the first draft and people put it right. A new translator's first lesson is a sheet of forty words that must never be left to a machine. One is the Halvic word that means both 'agreed' and 'I hear you', which in 2016 nearly brought a fisheries agreement into force too soon. Interpreters speak for twenty minutes at a time. When talks run past midnight they are often the first to notice that one side has already given way.\nSwaantje Meulenga has done the job for twenty-six years and is proudest of a moment in the accession talks with Revon. The delegate used a saying from the mountains which means, word for word, 'the cow knows the door herself'. The room waited. She thought for four seconds and said, 'There is no need to hurry us.' The agreement was reached the next day, and the four seconds are still used in lectures."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.36, 1.98]
+  - id: bld_39phwh
+    type: government_block_80x80
+    status: generated
+    names: {"zh": "联盟应急协调中心", "en": "Union Crisis Coordination Centre", art-x-halvic: "Liidu Hädakeskus", art-x-meersk: "Unienoodcentrum"}
+    short_names: {"zh": "应急协调中心", "en": "Crisis Centre"}
+    notes:
+      zh: "应急协调中心的方楼立在弹簧上，2031 年图利瓦尔火山喷发后才盖，设计要求是地动山摇时桌上的杯子不倒。落成那天，工程师请四国的部长一起在屋顶跳，杯子没有倒，一位部长扭了脚，成了中心接手的第一个伤员。\n山火、洪水、停电、疫情，只要一国顾不过来，就打这里的电话，由中心去问另外三国谁有飞机、水泵和病床。一百六十个人轮班，算上借调的消防员和水利工程师，归司法与内务部和执委会主席双重领导。喷发那年联盟第一次动用团结基金，六天里从三国调去四百台除灰车，其中一百一十台其实是扫雪车，后来雷冯照单全付了油钱。\n值班厅墙上钉着一双童鞋。2039 年耶拉克斯山谷发洪水，一家人在屋顶上等了七个小时，直升机是法尔肯诺德的，机组不懂哈尔维语，靠中心的人在电话里一句句转话。鞋是那家的孩子落在机舱里的，寄回去时已经穿不下，家里人又寄了回来。"
+      en: "The square block stands on springs. It was built after the eruption of Tulivaar in 2031, to a specification that in an earthquake no cup on a desk should fall over. On opening day the engineers asked the ministers of the four countries to jump on the roof together. No cup fell, but one minister sprained an ankle and became the centre's first casualty.\nWildfire, flood, power failure or epidemic: when one country cannot cope alone, it telephones here, and the centre asks the other three who has aircraft, pumps and hospital beds. The 160 staff work in shifts with firemen and hydraulic engineers on loan, and answer both to the justice department and to the President of the Commission. In the year of the eruption, when the solidarity fund was used for the first time, 400 ash-clearing vehicles were brought in from three countries within six days. In truth 110 of them were snowploughs. Revon later paid the fuel bill in full.\nA pair of child's shoes is nailed to the wall of the watch room. In 2039 the valley at Jäälaks flooded and a family waited on their roof for seven hours. The helicopter came from Valkenoord and its crew knew no Halvic, so someone at the centre passed every sentence on by telephone. The shoes were left behind in the cabin. By the time they were posted back they no longer fitted, and the family returned them."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-0.03, 2.09]
+  - id: bld_8dzx8v
+    subtype: college
+    status: generated
+    names: {"zh": "联盟公务员学院", "en": "Union Civil Service College", art-x-halvic: "Liidu Ametnikekool", art-x-meersk: "Unieschool voor Ambtenaren"}
+    short_names: {"zh": "公务员学院", "en": "Civil Service College"}
+    notes:
+      zh: "考进联盟的人先在这里住十周。学院借了旧猎苑的马厩，马槽还在，用来放雨靴。每年收六百来名新人，四国的名额按人口算，录取考试三种语言任选一种，但是不许选自己的母语。\n课程一半是条约和会计，另一半是怎样同别国的人共事。斯特罗姆兰人学着在说「不」以前先停一停，韦拉马人学着把「不」说出来，雷冯人学着少投一次票，法尔肯诺德人学着准时。最有名的作业叫「分蛋糕」：四个人一组分一只蛋糕，必须一致同意才许动刀。纪录是十一分钟，最长的一组谈到蛋糕发干，第二天把会议纪要交了上来，得了满分。\n院长安排毕业生自己抽部门，抽到财政与预算部的会有人鼓掌安慰。礼堂的墙上刻着历届的人数，2049 年那一行是零，预算僵住，那一年没有招人。"
+      en: "Those who pass into the Union's service first live here for ten weeks. The college has taken over the stables of the old hunting park, and the mangers remain, for rubber boots. It admits about six hundred recruits a year, with places shared among the four countries by population. The entrance examination may be taken in any of the three languages except one's own.\nHalf the course is treaties and bookkeeping. The rest is how to work with people from the other countries. Stroomlanders learn to pause before saying no, Vellamaans to say it at all, people from Revon to do without one vote, and Valkenoorders to be on time. The best-known exercise is called 'the cake'. Four people have to divide one, and the knife may not be touched until all agree. The record is eleven minutes. The slowest group talked until the cake was dry, handed in the minutes next day and got full marks.\nAt the end the graduates draw lots for their departments, and anyone who draws Finance and Budget is given consoling applause. The size of each year's class is carved on the wall of the hall. The line for 2049 says nought, because the budget was stuck and nobody was taken on."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-1.23, 3.09]
+    site: {layout: campus, size_m: [300, 220]}
+  - id: bld_fng2xq
+    subtype: canteen
+    status: generated
+    names: {"zh": "雨廊第一食堂", "en": "Rain Gallery Canteen No. 1", art-x-halvic: "Vihmakäik Söökkoda", art-x-meersk: "Regengalerij-eethuus"}
+    notes:
+      zh: "五个部的雨廊在这里碰头，中午十二点到一点要喂四千人。食堂按菜分四条队，没有人规定哪国人排哪条，可是汤总是韦拉马人排得最长，冷盘那条说梅斯克语。厨师长塞德·库塞拉从面条窗口干起，做了二十二年，说看队伍就知道哪国政府快倒了，因为那条队会忽然变安静。\n价钱由联盟补贴，一份午饭四马克，2049 年预算僵局时停过五个月热汤，补汤的那一天，值班表上写着「历史性协议」。星期四吃豌豆汤，四国都说这是自己的传统，菜单上因此只写「汤」。\n剩菜下午三点半价卖给附近的住户，清洁工和退休老人排在一起。食堂最抢手的座位是靠柱子的两人桌，从那里说话别人听不见，不少合并案和两桩婚事都是在那儿谈定的。"
+      en: "The rain galleries of five departments meet here, and between twelve and one the canteen feeds four thousand people. There are four queues, one for each kind of dish. Nobody has laid down who stands in which, but the longest for soup is always Vellamaan, and the cold table speaks Meersk. The head cook, Säde Kuusela, began at the noodle counter twenty-two years ago and can tell from the queues which government is about to fall, because that one suddenly goes quiet.\nLunch is subsidised and costs four marks. During the budget deadlock of 2049 there was no hot soup for five months, and on the day it came back the duty sheet said 'historic agreement'. Thursday is pea soup. All four countries claim it as their own tradition, so the menu says only 'soup'.\nAt half past three what is left is sold at half price to people from the neighbourhood, and cleaners and pensioners stand in line together. The most sought-after seat is the table for two beside the pillar, where nobody can overhear. Several mergers and two marriages have been settled there."
+    in: div_gddf5j
+    offset_km: [-0.76, 2.68]
+    site: {layout: hall, size_m: [90, 50]}
+  - id: bld_yvgdhc
+    type: hotel_slab_260x120
+    status: generated
+    names: {"zh": "北坡酒店", "en": "North Slope Hotel", art-x-halvic: "Pohimäk Hotell", art-x-meersk: "Noordheuvel Hotel"}
+    notes:
+      zh: "北坡酒店的四百二十间客房星期一住满，星期四走空，周末便宜到大学生来开生日会。住客多半是各国首都来开两天会的官员，前台认得他们的口味：韦拉马人要硬枕头，法尔肯诺德人要熨斗，斯特罗姆兰人问早饭能不能退钱。\n大堂有一面「备用领带墙」，一百多条，都是客人落下的，谁临时要见委员就借一条，不登记，多数会还，有时还多还一条。酒店里没有四号会议室，因为 2035 年四国税务谈判在里面吵了十四场都没有结果，经理把门牌换成了「三号半」，第十五场照样没有结果。\n2050 年秋天有人包下整个十二月的八楼，登记的单位是雷冯中立行动的几位顾问，隔壁七楼住的是反对退盟的工会代表，电梯里两拨人都按得很客气。"
+      en: "The 420 rooms fill on Monday and empty on Thursday, and at weekends are cheap enough for students' birthday parties. Most guests are officials from the four capitals with two days of meetings, and the front desk knows their habits. Vellamaans want a hard pillow, Valkenoorders an iron, and Stroomlanders ask whether breakfast can be taken off the bill.\nIn the lobby is a wall of spare ties, more than a hundred, all left behind by guests. Anyone suddenly called to see a commissioner takes one without signing for it. Most come back, sometimes with another. There is no meeting room 4. Tax talks among the four countries sat in it fourteen times in 2035 without result, so the manager changed the number on the door to three and a half. The fifteenth session had no result either.\nIn the autumn of 2050 somebody took the whole eighth floor for December, in the name of several advisers to Revon's Neutrality Action. Trade union delegates who oppose leaving are on the seventh. In the lift both parties are very polite about the buttons."
+    in: div_gddf5j
+    offset_km: [-0.7, 1.88]
+  - id: bld_fgjfn8
+    subtype: school
+    status: generated
+    names: {"zh": "雨靴幼儿园", "en": "Rubber Boots Nursery School", art-x-halvic: "Kummikulastaed", art-x-meersk: "Regenlaarzenschool"}
+    notes:
+      zh: "执委会区的孩子早上七点就到，父母开完会再来接，所以幼儿园备着晚饭。一百八十个孩子，门口就有一百八十双雨靴，按大小排成一长溜，名字由此而来。\n等候名单比园里的孩子还长，区议会为它开过九次会。公务员想要按入职先后排，住户想要按住址排，最后用抽签，抽签那天的旁听席比讨论预算时还满。一间教室总有一位说哈尔维语和一位说梅斯克语的老师，各说各的，孩子两边都答，谁也不觉得奇怪。\n儿歌唱四条桨的船，到「大家一起划」这一句四种划法全都不一样。老师韦伊诺·图莱拉记录过孩子们怎样分积木，结论是比理事会快，因为他们允许有人哭。这句话被一位议员引用过，正式写进了议会记录。"
+      en: "Children in the Commission Quarter arrive at seven in the morning and are collected when their parents' meetings end, so the school also serves supper. It has 180 children and, by the door, 180 pairs of rubber boots in a long row by size, which gave it its name.\nThe waiting list is longer than the roll, and the District Assembly has held nine debates on it. Civil servants wanted places to go by date of appointment and residents by address. In the end they were given by lot, and the public gallery on the day of the draw was fuller than for the budget. Every class has one teacher who speaks Halvic and one who speaks Meersk. Each keeps to their own, the children answer both, and nobody finds it odd.\nThere is a song about a boat with four oars, and at the line 'all row together' everyone rows differently. One of the teachers, Väino Tuulela, kept notes on how children share out bricks. His conclusion was that they are quicker than the Council because they allow somebody to cry. A member of Parliament quoted the sentence, and it is now in the official record."
+    in: div_gddf5j
+    offset_km: [0.12, 1.78]
+    site: {layout: lshape, size_m: [120, 90]}
+  - id: poi_9ynk51
+    subtype: sacred_site
+    status: generated
+    names: {"zh": "旧信观天台", "en": "Old Sky Terrace", art-x-halvic: "Vanataivaspaik", art-x-meersk: "Oude Hemelplaats"}
+    notes:
+      zh: "在联盟区要给一种没有教堂的信仰留地方，规划局想了半年，最后给了一块山坡和一条朝西的长石凳。天空旧信的人不拜像，也不唱诗，只在天气变化时聚到这里坐着看，散的时候各自说一句今天看见了什么。\n石凳一次坐得下六十个人，用的是图利马高原的黑石，下雨后比别处干得慢。常来的有八九十位，一半是雷冯和韦拉马北方来的职员，也有听人说能安静坐一会儿就跟着来的税法专家，后者如今负责带扫帚。夏至、冬至和每年头一场雪人最多，头一场雪没有预告，消息靠敲暖气管从一楼传到五楼。\n2048 年有人申请在旁边盖一座楼，会挡住西边的天。信徒们没有请律师，只请规划局的人来坐了一个傍晚。那天的云有七层颜色，图纸后来往北移了三十米。"
+      en: "Finding room in the District for a faith without churches took the planners half a year. In the end they gave it a hillside and one long stone bench facing west. Followers of the Old Sky Faith have no images and no hymns. When the weather changes they come and sit and watch it, and before leaving each says one thing that they have seen.\nThe bench holds sixty. It is of black stone from the Tulimaa plateau and dries more slowly after rain than any other in the quarter. Eighty or ninety people come regularly. Half are staff from Revon and the north of Vellamaa, and some, like a specialist in tax law who now brings the broom, first came because they were told one could sit quietly. The largest gatherings are at midsummer, midwinter and the first snow of the year. The snow gives no notice, and the news goes from floor to floor by knocking on the radiators.\nIn 2048 somebody applied to build next door, which would have shut off the sky to the west. The followers did not hire a lawyer. They invited the planners to come and sit for one evening. The clouds that day had seven colours in them, and on the drawings the building has since moved thirty metres north."
+    in: div_gddf5j
+    offset_km: [-1.65, 3.59]
+
+  # ── 使团区 / Missions Quarter ──
+  - id: bld_wkr2py
+    type: government_courtyard_220x180
+    status: generated
+    names: {"zh": "韦拉马常驻代表团", "en": "Permanent Delegation of Vellamaa", art-x-halvic: "Vellamaan Edustus", art-x-meersk: "Vertegenwoordiging van Vellamaa"}
+    short_names: {"zh": "韦拉马代表团", "en": "Delegation of Vellamaa"}
+    notes:
+      zh: "从这里坐电车回本国外交部只要几站，韦拉马代表团还是每天发密电，因为章程写着代表团「驻在外地」。房子是阿尔内四世的旧猎宫，木墙刷成深红，鹿角早摘了，墙上留着一排颜色较浅的印子，访客看见了，馆员就说那是历任大使。\n代表团 140 人，替王国在理事会的每个工作组里占一个座位，那 11 张票是最大的一份，却从来不够单独办成一件事，所以馆员的本事在于知道法尔肯诺德和雷冯今天想要什么。早餐会每周二七点开，一张桌子，熏鲑鱼管够，经济处的人说一盘鱼大约能换来半句实话。\n代表团还有一件别家没有的差事：替王室盯着裸主权。管这件事的是二等秘书，全年的工作是每季度到区界上走一圈，看界桩有没有挪动。2038 年发现 27 号界桩往王国一侧歪了四厘米，照会往来十一封，最后查明是一位邻居拿它拴过船。"
+      en: "The delegation is a few tram stops from its own foreign ministry, yet it still sends coded cables every day, because the regulations describe it as 'stationed abroad'. The house was a hunting lodge of Aarne IV, with timber walls painted dark red. The antlers were taken down long ago and have left a row of paler patches. When visitors ask, the staff say that those are the former ambassadors.\nThere are 140 people, and they fill the kingdom's seat in every working group of the Council. Its eleven votes are the largest share and never enough to do anything alone, so the art is to know what Valkenoord and Revon want today. There is a breakfast every Tuesday at seven, at one long table with unlimited smoked salmon. The economic section reckons that a plate of fish buys about half a sentence of truth.\nThe delegation has one duty that the others lack: it watches over the Crown's bare sovereignty. This falls to a second secretary, who walks the District boundary once a quarter to see whether the marker posts have moved. In 2038 post 27 was found to lean four centimetres towards the kingdom. Eleven notes were exchanged before it emerged that a neighbour had been mooring a boat to it."
+    emblem_of: div_jxthx2
+    in: div_gddf5j
+    offset_km: [0.85, -1.36]
+    site: {angle_deg: 17.4}
+  - id: bld_cwp563
+    subtype: government
+    status: generated
+    names: {"zh": "斯特罗姆兰常驻代表团", "en": "Permanent Delegation of Stroomland", art-x-halvic: "Stroomlandin Edustus", art-x-meersk: "Vertegenwoordiging van Stroomland"}
+    short_names: {"zh": "斯特罗姆兰代表团", "en": "Delegation of Stroomland"}
+    notes:
+      zh: "整座楼都是玻璃，建筑师说共和国没有秘密。住进去第一个冬天大家就发现，没有秘密的人也怕冷，于是每扇窗子后面加了帘子，天一黑统统拉上，马路对面的人从帘子的颜色猜哪个处在加班。\n代表团 130 人，进门不用报头衔，大使的办公室和打字员的一样大，这是 1849 年起义者留下的脾气。最忙的是工业处，利赫特费尔德的晶圆厂、布滕港的中资码头、L7 标准，桩桩都要在这里先写成一页纸的立场，超过一页退回重写。食堂只供三明治，来谈判的韦拉马人后来学会了先在自家吃饱。\n3 月 9 日堤坝日，代表团在院子里挖一条小沟，灌满水，让客人动手决开，庆祝 1849 年的和约。历任韦拉马大使都来，照规矩拿最小的一把铲子。2047 年鳕鱼之冬以后的那一年，大使带来了自己的铲子，比往年大一号，两国的报纸都登了照片，标题倒是一样的。"
+      en: "The building is glass from end to end. The republic, said its architect, has no secrets. The first winter showed that people without secrets also feel the cold, and every window was given a curtain. All of them are drawn at dusk, and from their colours the neighbours across the road guess which section is working late.\nThe delegation has 130 people. Nobody gives a title at the door, and the ambassador's office is the same size as the typists', a habit handed down from the rebels of 1849. The industry section is the busiest. The fabs of Lichtveld, the Chinese-owned share in a quay at Butenhaven, the L7 standard: each must first be put here as a position one page long, and anything longer is sent back. The canteen serves only sandwiches, and Vellamaan negotiators have learned to eat beforehand.\nOn Dike Day, 9 March, a small channel is dug in the garden and filled with water, and the guests break the bank themselves in memory of the peace of 1849. Vellamaa's ambassadors have always come, and by custom take the smallest spade. In the year after the Cod Winter of 2047 the ambassador brought one from home, a size larger than usual. Newspapers in both countries printed the photograph, for once under the same headline."
+    emblem_of: div_xrstms
+    in: div_gddf5j
+    offset_km: [0.9, -1.54]
+    site: {layout: slab, size_m: [180, 80], angle_deg: 17.4}
+  - id: bld_rr5ar2
+    subtype: government
+    status: generated
+    names: {"zh": "雷冯常驻代表团", "en": "Permanent Delegation of Revon", art-x-halvic: "Revonin Edustus", art-x-meersk: "Vertegenwoordiging van Revon"}
+    short_names: {"zh": "雷冯代表团", "en": "Delegation of Revon"}
+    notes:
+      zh: "院门口的长椅上堆着奶酪、信和手织袜子，值班员每天傍晚收一次，登记，回信，吃不完的奶酪送去雨靴幼儿园。2050 年秋天以来天天如此，送东西的人不喊口号，有的写「别走」，有的写「早该走了」，袜子多半没有附言。\n雷冯 2027 年才入盟，代表团买下一所带钟楼的旧学校，方木和石头砌的，操场改成菜园。钟楼每天敲十四下，一州一下，从不报时，邻居花了一年才习惯。团里只有 85 人，大使每年由七人联邦委员会重新确认一次，馆员碰到需要修约的事从不当场表态，标准答复是「要问一问大家」，在雷冯这是实话，真要公决。\n明年 3 月 8 日就要公决是否退盟。大使在团里不许人猜结果，自己却让园丁照常种下了大蒜，明年 7 月才收。有两个国家的人来量过房子的尺寸，园丁给他们看了菜地，说这个不卖。隔壁法尔肯诺德的院墙上那扇小门，最近开得比从前更勤。"
+      en: "Cheeses, letters and hand-knitted socks pile up on the bench by the gate. The duty officer brings them in each evening, enters them in a book and answers the letters. The cheese that cannot be finished goes to the Rubber Boots Nursery School. It has been like this every day since the autumn of 2050. The people who leave the things shout no slogans. Some write 'Stay', some 'About time', and most of the socks come without a word.\nRevon joined only in 2027 and bought an old schoolhouse with a clock tower, built of squared logs and stone, whose playground it turned into a vegetable garden. The bell strikes fourteen times a day, once for each canton, and never tells the hour. It took the neighbours a year to get used to it. There are just 85 staff, and the ambassador is confirmed afresh every year by the seven-member Federal Council. On anything that touches the treaties they give no view on the spot. The standard reply is 'We shall have to ask everybody', and for Revon this is the plain truth.\nOn 8 March next year everybody will be asked whether to leave. The ambassador lets no one in the house guess the result, but told the gardener to plant garlic as usual, for lifting in July. People from two countries have been to measure the house. The gardener showed them the vegetable beds and said that those were not for sale. The little gate in the wall to the Valkenoord side has lately been in use more than ever."
+    emblem_of: div_nyb354
+    in: div_gddf5j
+    offset_km: [1.14, -1.3]
+    site: {layout: courtyard, size_m: [140, 110], angle_deg: 17.4}
+  - id: bld_ftnwth
+    subtype: government
+    status: generated
+    names: {"zh": "法尔肯诺德常驻代表团", "en": "Permanent Delegation of Valkenoord", art-x-halvic: "Valkenoordin Edustus", art-x-meersk: "Vertegenwoordiging van Valkenoord"}
+    short_names: {"zh": "法尔肯诺德代表团", "en": "Delegation of Valkenoord"}
+    notes:
+      zh: "要论请客，使团区没有谁比得过大公国。淡黄色的石楼里有一间能坐六十人的餐厅、一间放映室和一个只种南方玫瑰的暖房，厨师的薪水比参赞高，这件事议会质询过，首相府答复说物有所值。\n代表团 95 人，却常常决定结果。大国凑票总要来这里，5 张票卖得比 11 张还贵，馆里的人当然不承认「卖」这个字。2050 年下半年法尔肯诺德当主席国，灯亮到更晚，税收保留、人工智能署、雷冯公决，三份卷宗都摊在餐桌上，上菜前才收走。大公国的公司税只有 9%，每逢谈最低税率，大使就先请大家看一部本国新拍的电影，片尾名单长达七分钟，看完大家都累了。\n院墙上那扇通雷冯代表团的小门，是两个小国为税务谈判省脚步开的，2035 年装上，钥匙各有一把。门轴原先吱呀作响，两边都知道对方几时过来；后来有人悄悄上了油，至今没人承认是谁。"
+      en: "At entertaining, nobody in the quarter can match the grand duchy. Its pale yellow stone house has a dining room for sixty, a small cinema and a glasshouse with nothing in it but southern roses. The chef is paid more than the counsellors. Parliament at home has asked about that, and the Prime Minister's office replied that it was good value.\nThe delegation has 95 people and often settles the outcome. A large country short of votes comes here, and five votes fetch more than eleven, though the staff would never accept the word 'fetch'. In the second half of 2050 Valkenoord holds the presidency and the lights stay on later still. The files on Revon's tax exemption, the AI office and the referendum lie open on the dining table until just before the soup. The grand duchy's company tax is only 9 per cent. Whenever a minimum rate comes up, the ambassador first invites everyone to see a new Valkenoord film. The credits last seven minutes, and by the end people are tired.\nThe gate through the wall to the Revon delegation was made in 2035, to save the two small countries the walk during the tax talks, and each side has a key. The hinge used to squeak, so that both always knew when the other was coming. Then somebody oiled it, and nobody has yet admitted to that."
+    emblem_of: div_cdmbhq
+    in: div_gddf5j
+    offset_km: [1.33, -1.23]
+    site: {layout: courtyard, size_m: [150, 130], angle_deg: 17.4}
+  - id: bld_vf4mn1
+    type: government_courtyard_220x180
+    status: generated
+    names: {"zh": "中国驻联盟使团", "en": "Mission of China to the Union", art-x-halvic: "Hiinan Lähetystö", art-x-meersk: "Missie van China"}
+    short_names: {"zh": "中国使团", "en": "Mission of China"}
+    notes:
+      zh: "门前一对石狮子是从福建运来的，船在布滕港卸货时，海关把它们归进「花园摆设」，每只收了十一马克关税，收据镶在镜框里，挂在商务处。使团是一座灰砖黛瓦的院落，照着猎苑里老云杉的位置绕着盖，一棵树也没有砍，所以回廊拐了七个弯。\n使团管的是同整个联盟打交道的事，四国首都另有大使馆。七十多人里商务处占了一半：芯片设备的合同、布滕港的参股码头、海鲜的检疫证书，最难的是光刻机的出口许可，每次去贸易与关税部都要带三份文件和一份耐心。春节门前舞狮，附近的孩子早早占位子，狮子的后腿有一年由塞韦尔纳使团的二等秘书客串，走反了方向。\n院里开了一个周六中文班，头一年十二个学生，现在两百六十个，教室不够，借了斜对面国际学校的。班上最年长的是一位退休的联盟译员，学了六年，说自己只差听、说、读、写四样。"
+      en: "The pair of stone lions at the gate came from Fujian. When the ship unloaded at Butenhaven the customs classed them as garden ornaments and charged eleven marks each, and the receipt hangs framed in the commercial section. The mission is a compound of grey brick and dark tiles. It was built around the old spruces of the hunting park without felling a single one, so its covered walk has seven corners.\nIt deals with the Union as a whole; China has embassies in the four capitals as well. Half its seventy-odd staff are in the commercial section, busy with contracts for chip equipment, the share in a quay at Butenhaven and health certificates for seafood. Hardest of all are the export licences for lithography machines. Every visit to the Department of Trade and Customs calls for three sets of papers and one of patience. At the Spring Festival there is a lion dance at the gate, and the children nearby come early for a good place. One year the lion's hind legs were a second secretary from the Severnan mission, who set off the wrong way.\nThe Saturday Chinese class began with twelve pupils and now has 260. There is no longer room, and it borrows classrooms from the international school across the road. The oldest pupil is a retired Union interpreter who has been learning for six years and claims to be weak in only four things: listening, speaking, reading and writing."
+    emblem_of: "country:CN"
+    in: div_gddf5j
+    offset_km: [1.25, -1.48]
+    site: {angle_deg: 17.4}
+  - id: bld_7qc9be
+    type: government_courtyard_240x200
+    status: generated
+    names: {"zh": "美国驻联盟使团", "en": "Mission of the United States to the Union", art-x-halvic: "Ameerikan Lähetystö", art-x-meersk: "Missie van de Verenigde Staten"}
+    short_names: {"zh": "美国使团", "en": "Mission of the United States"}
+    notes:
+      zh: "七月初的烤肉是使团区一年里排队最长的事，美国使团每次备三千根香肠，剩下的不到十根。平时这里可不容易进，院墙退后马路三十米，中间是一道下沉的草沟，看着像风景，其实拦得住卡车，附近的孩子冬天拿它滑雪橇，警卫只要求从东头下、西头上。\n主楼用的是加利福尼亚的红杉木，低矮宽阔，屋檐伸得很远，一百六十名职员里有军事、贸易、科技几个大处。双方没有同盟条约，岛上也没有美国驻军，关系靠一年一次的联合演习、情报交换和没完没了的午餐维持。最常谈的话题是请联盟少卖先进光刻设备给中国，最常得到的回答是「正在研究」，使团里有人把历年的这句话按日期排成了一张表。\n2046 年中国使团的水管冬天爆了，美国使团借去两台抽水机，还机器的时候附了一箱茶叶。两边都没有对外发消息，消息是修水管的人在面包店说出去的。"
+      en: "The barbecue in early July has the longest queue of the year in the quarter. The mission lays in 3,000 sausages, and fewer than ten are ever left. At other times it is not an easy place to enter. The wall stands thirty metres back from the road behind a sunken grass ditch, which looks like landscaping and will stop a lorry. In winter the children of the neighbourhood sledge in it, and the guards ask only that they go down at the east end and up at the west.\nThe main building is of Californian redwood, low and broad under deep eaves. Its 160 staff include large military, trade and science sections. There is no treaty of alliance and there are no American forces on the island. The relationship lives on an annual joint exercise, the exchange of intelligence and an endless series of lunches. The commonest topic is a request that the Union sell less advanced lithography equipment to China, and the commonest answer that this is being studied. Somebody in the mission has arranged the answers by date in a table.\nIn the winter of 2046 a pipe burst at the Chinese mission and the Americans lent two pumps, which came back with a chest of tea. Neither side put out a statement. The news came from the plumber, in the baker's shop."
+    emblem_of: "country:US"
+    in: div_gddf5j
+    offset_km: [1.61, -1.38]
+    site: {angle_deg: 17.4}
+  - id: bld_n54m9q
+    subtype: government
+    status: generated
+    names: {"zh": "塞韦尔纳驻联盟使团", "en": "Mission of Severna to the Union", art-x-halvic: "Severnan Lähetystö", art-x-meersk: "Missie van Severna"}
+    short_names: {"zh": "塞韦尔纳使团", "en": "Mission of Severna"}
+    notes:
+      zh: "塞韦尔纳是联盟的「联系伙伴」，使团的人把这四个字解释为「常来吃饭，还没有搬进来」。木板楼用本国的松木搭成，运来时编了号，像拼一只大玩具，少的 214 号板后来在运输箱底找到，那时墙已经砌好，它现在是会客室的茶几。\n2041 年签的伙伴协定管三样事：科研、交换学生和渔业数据，五十来名职员大多是学者和水产专家。隔着约 640 公里的海，两边的渔船在同一片渔场碰头，使团每周把鱼群的数字送到渔业与海洋部，双方约好，数字上不许带形容词。要不要申请入盟，本国议会和联盟议会都在吵，大使的规定是在办公楼里不谈，在桑拿房里可以谈，桑拿房里不许做记录。\n每年冬天使团清出一条环绕院墙的滑雪道，谁都能来，长一千二百米。瓦尼亚使团就在马路对面，那边的武官第一年只隔着窗户看，第二年借了一副雪板，如今是教初学者的教练。"
+      en: "Severna is an 'associate partner' of the Union, which the mission's staff explain as 'often at the table but not yet moved in'. Their timber house is of pine from home and arrived with every board numbered, like a very large toy. Number 214 was missing. It turned up at the bottom of a crate when the wall was already closed, and is now the coffee table in the reception room.\nThe agreement of 2041 covers three things: research, student exchanges and fisheries data. Most of the fifty or so staff are scholars and fish biologists. Boats of the two sides meet on the same grounds in the 640 kilometres of sea between them, and every week the mission takes its figures for the shoals to the Department of Fisheries and Oceans. By agreement they may contain no adjectives. Whether Severna should apply to join is disputed in its own parliament and in the Union's. The ambassador's rule is that the subject is not discussed in the offices. It may be discussed in the sauna, where no notes are taken.\nEvery winter the mission clears a ski track of 1,200 metres round its wall, open to anybody. The Vanian mission is just across the road. In the first year its military attaché only watched from a window. In the second he borrowed a pair of skis, and he now teaches the beginners."
+    emblem_of: div_a78y7e
+    in: div_gddf5j
+    offset_km: [2.06, -1.03]
+    site: {layout: hall, size_m: [120, 80], angle_deg: 17.4}
+  - id: bld_ve1sq8
+    subtype: government
+    status: generated
+    names: {"zh": "瓦尼亚驻联盟使团", "en": "Mission of Vania to the Union", art-x-halvic: "Vanian Lähetystö", art-x-meersk: "Missie van Vania"}
+    short_names: {"zh": "瓦尼亚使团", "en": "Mission of Vania"}
+    notes:
+      zh: "瓦尼亚使团的地图厅装了十四盏灯，联邦的十四个单位一盏不少，其中三盏常年要换灯泡，管理员不肯说是哪三盏。房子是斯韦滕式样的石楼，窗上有铸铁花，院里一口井，井水真能喝。\n同联盟打交道，头一件是船。韦拉马的船厂向它卖护卫舰和巡逻舰，合同写着不得用来封锁南塔拉什，每年春天议会质询以前，使团送去一份两百页的航行记录，防务与安全部读完总要问同一个问题：第 88 页为什么是空白的。第二件是下谷停火线，联盟的观察员在那里站岗，使团的武官隔周去对一次表，因为三方的手表从来对不上。\n每逢宪法日使团煮酸菜炖肉招待邻居，大锅架在井边。对面塞韦尔纳的人带着熏鱼过来，两边从不谈界线，只争论酸菜里该不该放苹果，争了十几年，2049 年煮了两锅，一锅放，一锅不放，先见底的是放苹果的，大使请在场的人不要外传。"
+      en: "The map room has fourteen lamps, one for every unit of the federation. Three of them are for ever needing new bulbs, and the caretaker will not say which. The house is of stone in the style of Sveten, with wrought iron at the windows and a well in the yard whose water really can be drunk.\nIts first business with the Union is ships. Vellamaa's yards sell it frigates and patrol vessels under contracts forbidding their use to blockade South Talash. Every spring, before the questions in Parliament, the mission delivers a log of 200 pages, and every year the Department of Defence and Security reads it and asks why page 88 is blank. The second is the ceasefire line in the Lower Valley, where Union observers stand guard. The military attaché goes over every other week to compare watches, since those of the three parties never agree.\nOn Constitution Day the mission cooks sauerkraut and pork for the neighbours in a great pot beside the well. The Severnans come across the road with smoked fish. Nobody mentions borders. The argument, which has gone on for over ten years, is whether there should be apple in the sauerkraut. In 2049 two pots were made, one with and one without. The one with apple was empty first, and the ambassador asked those present to keep it to themselves."
+    emblem_of: div_mxk885
+    in: div_gddf5j
+    offset_km: [2.1, -1.18]
+    site: {layout: lshape, size_m: [130, 110], angle_deg: 17.4}
+  - id: bld_88cbn1
+    subtype: government
+    status: generated
+    names: {"zh": "贝洛瓦驻联盟使团", "en": "Mission of Belova to the Union", art-x-halvic: "Belovan Lähetystö", art-x-meersk: "Missie van Belova"}
+    short_names: {"zh": "贝洛瓦使团", "en": "Mission of Belova"}
+    notes:
+      zh: "贝洛瓦使团租在云杉大道尽头一座白色小楼里，阳台很大，是照着家乡海湾边的样子加的，一年里能坐的日子大约四十天，大使坚持每天都坐，雨天撑伞。\n使团二十八人，正事有两件，一件是钱，一件是船。贝洛瓦是拉诺瓦岛最大的金融中心，要同联盟的银行监管机关一年一审，证明那些高楼里的账户都有真名真姓；它又向韦拉马买巡逻艇，用来抓本国海岸上的走私船。2048 年交付的四艘里，有一艘头一个月就截住一条快艇，艇上装的是从布滕港出口的手机，手机的主人后来到使团来申请退税。\n商务参赞每周六在楼下烤海鲜，炭是自己带来的，烟飘进隔壁院子，邻居写过投诉信，后来改成了预订单。使团靠这张桌子认识的人，比靠名片认识的多。"
+      en: "The mission rents a small white house at the end of Spruce Avenue. It added a large balcony like those along the bay at home. On about forty days a year it is possible to sit there. The ambassador insists on doing so daily, with an umbrella when it rains.\nThe twenty-eight staff have two main concerns, money and boats. Belova is the largest financial centre on Ranova, and once a year has to satisfy the Union's bank supervisors that the accounts in its towers belong to real people with real names. It also buys patrol boats from Vellamaa to catch the smugglers on its coast. One of four delivered in 2048 stopped a speedboat in its first month, loaded with telephones exported through Butenhaven. The owner of the telephones later came to the mission to claim back the tax.\nOn Saturdays the commercial counsellor grills seafood downstairs, on charcoal brought from home. The smoke drifts next door, where the neighbours used to write letters of complaint and now write orders. The mission has made more acquaintances at this table than with visiting cards."
+    emblem_of: div_4f0pgt
+    in: div_gddf5j
+    offset_km: [2.87, -0.79]
+    site: {layout: block, size_m: [70, 60], angle_deg: 17.4}
+  - id: bld_db9w9m
+    subtype: government
+    status: generated
+    names: {"zh": "萨马伊驻联盟使团", "en": "Mission of Samay to the Union", art-x-halvic: "Samayn Lähetystö", art-x-meersk: "Missie van Samay"}
+    short_names: {"zh": "萨马伊使团", "en": "Mission of Samay"}
+    notes:
+      zh: "调停是萨马伊的本行，使团因此准备了一间圆形会客室，两扇门开在相反的方向，争吵的双方可以同时进门，不必让谁先走。四国谈鳕鱼谈僵的时候借用过两次，付的是一马克租金，收据上写「中立场地」。\n白墙蓝窗的小院里种着可可树，全养在暖房里，不结果，只为气味。二十四名职员管军购和安巴罗的事：萨马伊买了联盟的防空雷达，也派人同联盟的 400 名维和士兵在安巴罗一起巡逻，两边的士兵学会了用对方的话骂天气。大使开会从不坐主位，进门先挑离门最近的椅子，说这样有人生气离席时追得上。\n国庆叫宽容日，这一天使团办咖喱午餐，规矩是每个人必须坐在自己最不想挨着的人旁边。报名表要提前写明不想挨着谁，据说三年里只有两个人写了同一个名字，那个名字是大使。"
+      en: "Mediation is Samay's trade, and its mission has a round reception room with doors on opposite sides, so that two quarrelling parties can come in at the same moment and neither has to let the other go first. The four countries borrowed it twice when they were stuck over cod, for a rent of one mark, with a receipt for 'neutral ground'.\nCocoa trees stand in the small court of white walls and blue windows. They live under glass and bear no fruit, and are kept for the smell. The twenty-four staff deal with arms purchases and with Ambaro. Samay has bought air-defence radars from the Union, and its people patrol in Ambaro beside the 400 Union peacekeepers. Each side has learned to swear at the weather in the other's language. The ambassador never takes the head of a table but looks for the chair nearest the door, so as to be able to catch anyone who walks out.\nThe national holiday is the Day of Tolerance, marked with a curry lunch at which all must sit beside the person they would least like to. The name has to be given in advance. In three years, it is said, the same name was put down only twice, and it was the ambassador's."
+    emblem_of: div_gebca7
+    in: div_gddf5j
+    offset_km: [2.39, -0.93]
+    site: {layout: courtyard, size_m: [90, 70], angle_deg: 17.4}
+  - id: bld_v5d288
+    subtype: government
+    status: generated
+    names: {"zh": "米拉卡驻联盟使团", "en": "Mission of Miraka to the Union", art-x-halvic: "Mirakan Lähetystö", art-x-meersk: "Missie van Miraka"}
+    short_names: {"zh": "米拉卡使团", "en": "Mission of Miraka"}
+    notes:
+      zh: "每月第一个星期五，米拉卡使团在后院的草坪上打板球，球常常飞进塞韦尔纳使团的院子。塞韦尔纳人捡了三年，把球按日期排在窗台上，第四年派人来问规则，从此组了一支队，至今没有赢过，规则倒是背得比谁都熟。\n使团是十九人的小使团，住在一座刷成浅黄色的两层旧园丁房里，前厅挂国王的像，旁边挂渔船的日历。主要的公事是买海岸警卫船，第一艘 2045 年开回去时船名漆错一个字母，使团的办法是请国王给这个错字颁了一道敕令，说是一位古代航海家的名字。\n还有一件公事是菠萝。米拉卡想降低联盟对罐头菠萝的关税，谈了九年，每次带样品，贸易与关税部的人吃了，说好，然后说还要研究。使团算过账，九年里送出的样品按税率折算，已经比想省的那笔税多了。"
+      en: "On the first Friday of the month Miraka's mission plays cricket on its back lawn, and the ball often lands in the garden of the Severnans. They collected the balls for three years, laying them out by date on a windowsill. In the fourth year they sent someone to ask for the rules, and formed a team. It has never won, but nobody knows the rules better.\nThis is a small mission of nineteen people, in a two-storey gardener's cottage painted pale yellow. In the hall a portrait of the king hangs next to a calendar of fishing boats. The main business is buying coastguard ships. When the first sailed home in 2045 its name was painted with one wrong letter, and the mission's remedy was a royal decree declaring the misspelling to be the name of an ancient navigator.\nThe other business is pineapple. Miraka would like a lower Union tariff on the tinned kind and has been negotiating for nine years. It always brings samples. The people at Trade and Customs eat them, say that they are good and add that the matter needs further study. The mission has done the sum: the samples given away over nine years are by now worth more than the duty it hopes to save."
+    emblem_of: div_78xf6t
+    in: div_gddf5j
+    offset_km: [2.22, -1.0]
+    site: {layout: hall, size_m: [80, 50], angle_deg: 17.4}
+  - id: bld_3npff4
+    subtype: government
+    status: generated
+    names: {"zh": "卡斯特里亚驻联盟使团", "en": "Mission of Kastria to the Union", art-x-halvic: "Kastrian Lähetystö", art-x-meersk: "Missie van Kastria"}
+    short_names: {"zh": "卡斯特里亚使团", "en": "Mission of Kastria"}
+    notes:
+      zh: "围墙上每隔八米一只摄像头，使团区管理处只批准了一半，另一半镜头前面后来都贴着一张市政府的蓝色圆贴纸。卡斯特里亚使团一年要揭三回，每回第二天又贴上，双方谁也没有为这件事写过信。\n关系冷下来是 2043 年的事。媒体查出斯特罗姆兰公司卖给它的城市管理软件被用来监视察尔塔人，联盟从那年起禁止向卡斯特里亚出口监控技术。使团三十五人，现在的公事多半是抗议、递交照会和谈河运；照会用纸很厚，部里的收发员说光凭手感就知道是谁家的。\n每星期四下午有十来个察尔塔人站在马路对面，不出声，举着没有字的白纸，2043 年秋天以来一次没有断过。冬天使团里有个年轻的随员让厨房送过热茶，送了两回，第三回换了人来送，茶照旧是热的，那位随员听说调回国了。"
+      en: "There is a camera every eight metres along the wall. The quarter's managers licensed only half of them, and each of the others has since acquired a round blue municipal sticker over its lens. The mission peels these off three times a year. They are back the next day, and neither party has ever written a letter about it.\nRelations turned cold in 2043. Reporters found that city-management software sold by a company in Stroomland was being used to watch the Tsarta, and the Union banned exports of surveillance technology to Kastria from that year. Nowadays the thirty-five staff mostly deliver protests and formal notes, and discuss river traffic. The paper for their notes is so thick that the post clerks at the departments know by touch whose it is.\nEvery Thursday afternoon a dozen or so Tsarta stand on the opposite pavement in silence, holding up blank sheets of white paper. They have not missed a week since the autumn of 2043. One winter a young attaché had the kitchen take hot tea across to them. It happened twice. The third time somebody else brought the tea, as hot as before. The attaché, one hears, had been recalled."
+    emblem_of: div_srn7wv
+    in: div_gddf5j
+    offset_km: [2.35, -1.08]
+    site: {layout: slab, size_m: [110, 60], angle_deg: 17.4}
+  - id: bld_kvkz1g
+    subtype: government
+    status: generated
+    names: {"zh": "特里瓦莱驻联盟使团", "en": "Mission of Trivale to the Union", art-x-halvic: "Trivalen Lähetystö", art-x-meersk: "Missie van Trivale"}
+    short_names: {"zh": "特里瓦莱使团", "en": "Mission of Trivale"}
+    notes:
+      zh: "使团门口有三个信箱、三个门铃，屋里却只有一部电话。特里瓦莱的官职按天主教徒、穆斯林和圣火信徒三个共同体分配，二十一人的使团也照此办理，大使轮到谁，另外两派就各出一名副手，签一份文件要三支笔，三支笔插在同一个杯子里。\n公事里最要紧的是排雷。联盟出钱、出机器、出人，在下谷停火线一带挖三十年前埋下的雷，使团的走廊里挂着一张谷地图，清完一块涂绿一块，涂色的人是一位丢了左脚的地雷工程师，说还剩多少块从来不肯四舍五入。2050 年底是一千一百一十八块。\n建国日又叫三碗节，三个共同体各煮一锅，客人每锅都要尝，尝完不许说哪锅好。2047 年联盟财政与预算部的一位处长说漏了嘴，第二年请柬上印着「本处长除外」，他还是来了，带着自己做的第四锅。"
+      en: "There are three letter boxes and three bells at the gate, and only one telephone inside. Public offices in Trivale are shared among its three communities, Catholics, Muslims and followers of the Sacred Fire, and so are those in this mission of twenty-one people. Whichever community the ambassador comes from, the other two each supply a deputy. A document needs three pens, and they stand in the same cup.\nMost important is mine clearance. The Union provides money, machines and people to dig up what was laid thirty years ago along the ceasefire line in the Lower Valley. In the corridor hangs a map of the valleys on which each cleared square is coloured green. The colouring is done by a mines engineer who lost a foot, and who never rounds the figure of those remaining. At the end of 2050 it is 1,118.\nIndependence Day is also the Feast of the Three Bowls. Each community cooks a pot, and guests must taste all three and may not say which is best. In 2047 a head of section from the Union's finance department let it slip. The next year's invitations were printed 'the said head of section excepted'. He came all the same, with a fourth pot he had made himself."
+    emblem_of: div_wnxb26
+    in: div_gddf5j
+    offset_km: [2.56, -0.88]
+    site: {layout: lshape, size_m: [80, 70], angle_deg: 17.4}
+  - id: bld_q7wtqw
+    subtype: government
+    status: generated
+    names: {"zh": "卡尔米拉驻联盟使团", "en": "Mission of Kalmira to the Union", art-x-halvic: "Kalmiran Lähetystö", art-x-meersk: "Missie van Kalmira"}
+    short_names: {"zh": "卡尔米拉使团", "en": "Mission of Kalmira"}
+    notes:
+      zh: "使团区只许盖四层，卡尔米拉人在地上盖四层，在地下盖了五层，电梯按钮从 4 排到 -5，停车场、金库、泳池和一间全年十九度的服务器房都在下面。楼体瘦而方，像插在林子里的一枚筹码，规划局批准时加了一条：顶上不许放广告。\n这个城邦人均收入和联盟差不多，同联盟既抢生意又合作。三十名职员多半是会计师，守着一份金融监管对等协定：双方的银行到对方那里开业，不用重办一遍手续。每个季度两边互派稽核，稽核员带自己的水壶，不接受咖啡，这是第一年有人喝了一杯咖啡、写了十一页情况说明以后定下的。\n港口买断日是国庆，当年的商人凑钱买下自己的港口，所以使团在这一天请来宾竞拍一样东西，钱捐给水手医院。2049 年拍的是大使的停车位，买主是美国使团，停了一年旧自行车。"
+      en: "Buildings in the quarter may have four storeys. The Kalmirans put four above ground and five beneath, so the lift buttons run from 4 to -5, with parking, a strongroom, a swimming pool and a server room kept at nineteen degrees all below. The slim square block looks like a gaming chip stood on edge among the trees. The planners attached one condition to the permit: no advertising on the roof.\nThe city-state is about as rich per head as the Union, and both its rival and its partner. Most of the thirty staff are accountants, guardians of the agreement on equivalent financial supervision under which each side's banks may open in the other without doing the paperwork twice. Auditors are exchanged every quarter. They bring their own water bottles and accept no coffee, a rule made after somebody in the first year drank a cup and had to write eleven pages to explain it.\nThe national day is Harbour Purchase Day, recalling the merchants who clubbed together to buy their own port. On it the mission's guests bid for something at auction in aid of a seamen's hospital. In 2049 the lot was the ambassador's parking space. The American mission won it, and kept an old bicycle there for a year."
+    emblem_of: div_b0atcb
+    in: div_gddf5j
+    offset_km: [2.73, -0.95]
+    site: {layout: tower, size_m: [50, 50], angle_deg: 17.4}
+  - id: bld_h74aca
+    subtype: government
+    status: generated
+    names: {"zh": "米罗港联络处", "en": "Miroport Liaison Office", art-x-halvic: "Miroport Sidetoimisto", art-x-meersk: "Verbindingskantoor Miroport"}
+    notes:
+      zh: "米罗港由瓦尼亚和卡斯特里亚共管，它的联络处因此有两位主任，一人一天，换班在中午十二点，交接时两人一起盘点印章。印章有两套，盖在同一份文件上才算数，左边一枚、右边一枚，盖反了要重来。\n联盟区的官员爱到这里取经，因为两国共管一座城市的事，全天下很少有地方知道得更多：警察怎么排班，垃圾税归谁，学校里历史课本用哪一本。十二名职员编了一本《共管常见问题》，薄薄四十页，联盟区政务厅买过两百本。第一问是「谁说了算」，答案只有两个字：「请等。」\n两位主任共用一张桌子、一把钥匙，据说六年里没有吵过架。有记者问秘诀，单日的那位说，因为总觉得对方明天会来；双日的那位隔天给了同样的回答，记者只好把两句话登在同一栏里。"
+      en: "Miroport is governed jointly by Vania and Kastria, and its office accordingly has two directors, one on each day. They change over at noon and count the seals together as they do so. There are two sets, and a document is valid only with both, one on the left and one on the right. If they are the wrong way round it has to be done again.\nOfficials of the District like to come here for advice, since few places know more about running a city between two countries: how to roster the police, who gets the rubbish tax, which history book the schools should use. The twelve staff have put together 'Joint Rule: Common Questions', a slim book of forty pages, of which the District Hall has bought two hundred. The first question is 'Who decides?' and the answer is 'Please wait.'\nThe two directors share one desk and one key, and are said not to have quarrelled in six years. A reporter asked for the secret. It was, said the director for odd days, the feeling that the other would be in tomorrow. The director for even days gave the same answer a day later, and the paper had to print both in one column."
+    emblem_of: div_j4b86b
+    in: div_gddf5j
+    offset_km: [0.64, -1.6]
+    site: {layout: slab, size_m: [70, 40], angle_deg: 17.4}
+  - id: bld_xynr8y
+    subtype: government
+    status: generated
+    names: {"zh": "安巴罗国际托管地联络处", "en": "Ambaro Trust Territory Liaison Office", art-x-halvic: "Ambaron Sidetoimisto", art-x-meersk: "Verbindingskantoor Ambaro"}
+    short_names: {"zh": "安巴罗联络处", "en": "Ambaro Liaison Office"}
+    notes:
+      zh: "墙上有一张照片，拍的是一只行李箱，箱子的主人 2019 年带着它走出被围的安巴罗，如今是这个联络处的门卫。联络处替托管地的国际委员会同联盟打交道：维和分队的轮换，扫雷艇的燃油，难民营过冬的毛毯，一共十六个人，办公桌都是捐来的，没有两张一样高。\n2022 年联盟派出约 400 人去安巴罗，那是联盟部队头一回出岛。每半年轮换一次，出发前的士兵都到这里上一天课，学十二句话，第一句是「请慢慢说」，第二句是「我也听不懂」。雷冯的士兵按议定书不去，雷冯的护士去，她们来上课时总自带第十三句：「孩子先来。」\n二楼一间屋子专办寻人。四国收容的拉诺瓦难民写来名字，联络处同岛上的名册对照，2050 年对上了三百一十四家。对上一家，门卫就在大门内侧画一道粉笔印，下雨也不擦，因为画在屋檐底下。"
+      en: "A photograph on the wall shows a suitcase. Its owner carried it out of besieged Ambaro in 2019 and is now the porter here. The office represents the territory's International Commission in its dealings with the Union: the rotation of peacekeepers, fuel for the minesweepers, winter blankets for the refugee camps. There are sixteen people at donated desks, no two of the same height.\nWhen the Union sent some 400 troops to Ambaro in 2022 it was the first time its forces had served off the island. The contingent changes every six months, and before leaving each soldier spends a day here learning twelve sentences. The first is 'Please speak slowly' and the second 'I don't understand either'. Under their protocol soldiers from Revon do not go, but nurses from Revon do, and they always arrive with a thirteenth sentence of their own: 'Children first.'\nOne room upstairs is for finding people. Refugees from Ranova in the four countries send in names, and the office compares them with the registers on the island. In 2050 it brought together 314 families. For each the porter draws a chalk mark on the inside of the gate, where the roof keeps off the rain."
+    emblem_of: div_7t7xz6
+    in: div_gddf5j
+    offset_km: [0.61, -1.5]
+    site: {layout: block, size_m: [60, 50], angle_deg: 17.4}
+  - id: bld_y2b6fr
+    subtype: government
+    status: generated
+    names: {"zh": "塔拉什驻联盟使团", "en": "Mission of Talash to the Union", art-x-halvic: "Talashin Lähetystö", art-x-meersk: "Missie van Talash"}
+    short_names: {"zh": "塔拉什使团", "en": "Mission of Talash"}
+    notes:
+      zh: "会客室有一只装满珍珠贝的玻璃缸，来客可以挑一只当场打开，里面有没有珠子全凭运气，大使说这是本国外交的缩影。塔拉什使团二十人，租了两层木楼，院里晾着渔网，不是装饰，厨师真的拿它到码头去撒。\n使团最上心的一件事是船。塔拉什岛的南半边由瓦尼亚管着，所以韦拉马每卖给瓦尼亚一艘军舰，使团就要到防务与安全部去一趟，把合同里不得封锁南塔拉什的那一条再念一遍，念了这些年，部里值班的人已经能背下半句。瓦尼亚使团离这里五百米，两边的车在云杉大道上碰见，照例都让对方先走，谁也不动，后面能堵上二十辆。\n海上的消息倒是传得快。2048 年一条南塔拉什渔船漂到联盟的海域，四名渔民在使团住了十一天，学会了玩雷冯的纸牌，临走时把会客室那只玻璃缸刷得干干净净。"
+      en: "In the reception room is a glass tank full of pearl oysters. Visitors may choose one and have it opened on the spot, and whether there is a pearl inside is pure luck. The ambassador calls it the nation's diplomacy in brief. The twenty staff rent a wooden house of two floors. The fishing nets drying in the yard are not for show: the cook really takes them down to the quay.\nWhat matters most here is ships. The southern half of Talash island is held by Vania, so whenever Vellamaa sells Vania a warship somebody goes to the Department of Defence and Security and reads out again the clause that forbids a blockade of South Talash. After all these years the clerk on duty can recite the second half. The Vanian mission is five hundred metres away. When cars of the two meet on Spruce Avenue each insists on giving way, neither moves, and up to twenty can be held up behind them.\nNews from the sea travels fast. In 2048 a fishing boat from South Talash drifted into Union waters, and its crew of four stayed at the mission for eleven days. They learned a Revonese card game, and before leaving scrubbed the glass tank until it shone."
+    emblem_of: div_pz96n8
+    in: div_gddf5j
+    offset_km: [2.55, -1.01]
+    site: {layout: hall, size_m: [70, 50], angle_deg: 17.4}
+  - id: bld_hmbt5z
+    type: office_slab_120x70
+    status: generated
+    names: {"zh": "加利福尼亚自治州贸易和科研办事处", "en": "Trade and Research Office of the California Autonomous State", art-x-halvic: "Kalifornian Kauptoimisto", art-x-meersk: "Handels- en Onderzoekskantoor Californië"}
+    short_names: {"zh": "加州办事处", "en": "California Office"}
+    notes:
+      zh: "门牌上找不到「使团」两个字，因为加利福尼亚自治州是美国的领地，这里只能谈芯片、葡萄酒和研究经费。真有外交上的事，主任就指指马路斜对面的星条旗，说请到那边排队。\n办事处四十五人，守着岛外最近的大邻居这层关系：西南约 1,600 公里，同一个太平洋，机票比去国内某些地方便宜。利赫特费尔德的工厂既是加州芯片业的客户又是对手，办事处便有两间会议室，一间叫「合作」，一间叫「竞争」，家具一样，2049 年有个代表团谈到一半，要求从第一间搬到第二间，下午又搬了回去。\n每年九月的品酒会挤满了人，连带把一项冷门交换计划也做热了：联盟的地震学家去加州看断层，加州的渔业学家来看鲑鱼，双方回国写的报告都是同一句开头：「那里的同行抱怨的事情和我们一样。」"
+      en: "The word 'mission' is nowhere on the plate. The California Autonomous State is a territory of the United States, and all that can be discussed here is chips, wine and research money. When something really is diplomatic the director points at the Stars and Stripes diagonally opposite and says that the queue is over there.\nThe forty-five staff look after ties with the island's nearest large neighbour, some 1,600 kilometres to the south-west on the same ocean. The factories of Lichtveld are both customers and competitors of California's chip industry, so there are two meeting rooms, called Co-operation and Competition. The furniture is identical. In 2049 a delegation asked halfway through its talks to move from the first to the second, and that afternoon moved back.\nThe wine tasting in September is always packed, and has helped to fill a little-known exchange scheme. Seismologists from the Union go to look at California's faults, and Californian fisheries scientists come to look at salmon. The reports they write on returning all begin in the same way: 'Our colleagues there complain about the same things as we do.'"
+    emblem_of: div_x2z14w
+    in: div_gddf5j
+    offset_km: [1.85, -1.1]
+    site: {angle_deg: 17.4}
+  - id: poi_k9h9x9
+    subtype: park
+    status: generated
+    names: {"zh": "云杉使团公园", "en": "Spruce Missions Park", art-x-halvic: "Kuuspuist", art-x-meersk: "Sparrenpark"}
+    notes:
+      zh: "使团区从前是王室的猎苑，留到今天的老云杉有三千一百棵，最粗的要三个人合抱，每棵都有编号，砍一棵要区议会表决。公园夹在云杉大道两侧，使团的院墙到这里断开，换成长椅和一条踩出来的跑道。\n各国外交官爱在这里散步谈事，好处是没有桌子，谁也不必记录；老住户说看脚步就知道谈得如何，并排走是好事，一前一后是坏事，坐下来就是要签字了。东头有一块给狗跑的草地，公告牌用七种语言写着请清理狗粪，效果各种语言差不多。\n2036 年一头驼鹿从山里走来，在园里住了九天，几个使团的安保主任临时开会，头一次在五分钟里取得一致：都别出声。驼鹿吃完了卡尔米拉使团门口的玫瑰，自己走了。那年以后的公园地图上，这条路线用虚线标着。"
+      en: "The quarter used to be a royal hunting park, and 3,100 of its old spruces are still standing. It takes three people to reach round the thickest. Each has a number, and to fell one needs a vote of the District Assembly. The park lies on both sides of Spruce Avenue, where the mission walls break off and give way to benches and a running track worn by feet.\nDiplomats like to do business here on foot, because there is no table and nobody need take notes. Old residents can tell from the walking how things are going: side by side is good, one behind the other is bad, and sitting down means that something will be signed. At the east end is a meadow for dogs, with a notice in seven languages about cleaning up after them. All seven work about equally well.\nIn 2036 an elk came down from the mountains and stayed for nine days. The heads of security of several missions held an emergency meeting and for the first time ever agreed within five minutes: nobody was to make a noise. The elk ate the roses outside the Kalmiran mission and left of its own accord. Its route has been marked on the park map ever since with a dotted line."
+    in: div_gddf5j
+    offset_km: [2.27, -1.61]
+    site: {layout: park, size_m: [700, 450]}
+  - id: bld_8pycsh
+    type: school_lshape_200x160
+    status: generated
+    names: {"zh": "王冠岬国际学校", "en": "Crown Point International School", art-x-halvic: "Kroonnem Kool", art-x-meersk: "Kroonhoofdschool"}
+    notes:
+      zh: "使团区三所国际学校里它最大，1,150 名学生来自六十一个国家，校服只有一样东西统一：蓝雨衣。学校 2018 年开学，L 形的楼围着操场，一翼用哈尔维语上课，另一翼用梅斯克语，拐角那一间教英语，也是全校最吵的地方。\n外交官的孩子平均待两年八个月就要走，学校为此请了两位专管告别的老师。走廊尽头有一面「走了的墙」，每个离开的孩子钉一只手套，只留一只，另一只带走，哪天回来可以凑成一双。墙上现在有两千多只，凑成过十九双。\n模拟理事会是每年的大事，学生抽签代表国家，抽到自己国家的要重抽。2047 年鳕鱼配额吵得最凶时，初中组用一个下午谈成了分配方案，老师寄给了理事会，理事会的回信说方案很好，只是四国的份额加起来有一成多出来的鱼。"
+      en: "Of the three international schools in the quarter this is the largest, with 1,150 pupils from sixty-one countries. The uniform consists of one thing, a blue raincoat. The school opened in 2018 in an L-shaped building round a playground. One wing teaches in Halvic, the other in Meersk, and the room at the corner, which is English, is the noisiest in the school.\nDiplomats' children stay for two years and eight months on average, and two of the teachers are there only to see to goodbyes. At the end of the corridor is the 'wall of the gone', where every child who leaves nails up one glove and takes the other along. Whoever returns can make up the pair. There are now more than 2,000 gloves, and nineteen pairs have been completed.\nThe model council is the event of the year. Pupils draw lots for countries, and anyone who draws their own must draw again. In 2047, when the quarrel over cod was at its worst, the lower forms agreed on the quotas in one afternoon, and a teacher posted the result to the Council. The reply said that it was a very good proposal, except that the four shares added up to a tenth more fish than there were."
+    in: div_gddf5j
+    offset_km: [1.59, -1.14]
+    site: {angle_deg: 17.4}
+  - id: bld_adcr4g
+    subtype: dessert_shop
+    status: generated
+    names: {"zh": "停战面包房", "en": "Truce Bakery", art-x-halvic: "Vaherahu Leib", art-x-meersk: "Bakkerij Wapenrust"}
+    notes:
+      zh: "从塞韦尔纳和瓦尼亚两家使团走过来都是一百六十步，面包师诺尔·克洛克马当年就是照着这个数挑的铺面。早上七点排队，两国的人在这里互相点头，偶尔替对方占个位子，出了店门就各走各的。\n招牌货是一种编成两股的黑麦面包，一股加葛缕子，一股不加，切开时每片都有两种味道。顾客说这是停战线，诺尔说这只是剩了两盆面。圣诞前每个使团订一只本国形状的姜饼，2046 年中国使团订了狮子，美国使团订了鹰，送货的学徒把两只盒子送错了，两边都写来感谢信，说很有意思。\n店里有个规矩，排队时不许谈公事，违者请后面的人吃一只小面包。最高纪录是一位渔业参赞，一个早上请了十一只。"
+      en: "It is 160 paces from the Severnan mission and 160 from the Vanian, and that is why the baker, Noor Klokkema, chose the shop. At seven in the morning people from both nod to each other in the queue and now and then keep a place for one another. Outside the door they go their separate ways.\nThe speciality is a rye loaf plaited from two strands, one with caraway and one without, so that every slice tastes of both. Customers call it the ceasefire line. Noor says it was simply that there were two bowls of dough left over. Before Christmas each mission orders a gingerbread in a shape from home. In 2046 the Chinese ordered a lion and the Americans an eagle, and the apprentice delivered the boxes the wrong way round. Both sent letters of thanks saying how interesting it was.\nThe rule of the shop is no official business in the queue. Offenders buy a bun for the person behind. The record is held by a fisheries counsellor, who paid for eleven in one morning."
+    in: div_gddf5j
+    offset_km: [2.16, -1.07]
+  - id: bld_dxp410
+    subtype: police_station
+    status: generated
+    names: {"zh": "使团区警察分局", "en": "Missions Quarter Police Station", art-x-halvic: "Rahuaed Politseijaosk", art-x-meersk: "Politiepost Vredetuin"}
+    notes:
+      zh: "分局的橱窗每年十二月最好看，里面贴着违停欠单最多的十个使团号。警察说这不算公布外交秘密，因为 CD 后面的号码本来就漆在车上。榜单贴出来那天门口总有人假装路过，第二天就有随员拿着信封来结账，2049 年收回了四万一千马克。\n分局八十五人，一半的培训花在认牌子上：哪扇门以内不能进，哪种车不能搜，哪位大使的狗也有豁免权的传说是假的。报警最多的是警报误响，猫、松鼠和雪各占三成。\n局长亨里克·马亚克斯泰有一本蓝皮本子，记着各使团门卫的生日，到了日子就去送一块蛋糕。2045 年某使团后院起火，消防车按规矩要等大使签字才能进门，门卫认出了送蛋糕的人，先开了门，字是火灭了以后补签的。"
+      en: "The station's window is at its best in December, when it lists the ten mission numbers with the most unpaid parking tickets. The police say that this betrays no diplomatic secret, as the figures after the CD are painted on the cars anyway. On the day the list goes up there are always people who just happen to be passing. The next morning attachés arrive with envelopes. In 2049 they brought 41,000 marks.\nHalf the training of its eighty-five officers is in recognising plates: which gates may not be entered, which cars may not be searched, and that the story about a certain ambassador's dog having immunity is untrue. Most calls are false alarms. Cats, squirrels and snow account for about three in ten each.\nThe chief, Henrik Majakste, keeps a blue notebook with the birthdays of the missions' gatekeepers, and brings each of them a piece of cake on the day. In 2045 there was a fire behind one of the missions. By the rules the engine had to wait outside for the ambassador's signature. The gatekeeper recognised the person who brought the cake and opened up at once, and the paper was signed when the fire was out."
+    in: div_gddf5j
+    offset_km: [0.44, -1.56]
+    site: {layout: block, size_m: [50, 40], angle_deg: 17.4}
+
+  # ── 王冠码头区 / Crown Quay Quarter ──
+  - id: bld_ve0atf
+    subtype: library
+    status: generated
+    names: {"zh": "联盟档案馆", "en": "Union Archives", art-x-halvic: "Liidu Arhiiv", art-x-meersk: "Uniearchief"}
+    notes:
+      zh: "旧王家码头的制缆厂有三百二十米长，后来截掉一半，留下的这一段成了联盟档案馆。纸怕潮，而王冠岬一年要下三米雨，所以库房做成屋中屋，外面是砖墙，里面是一只悬空的钢盒，湿度常年四十五，值班员把湿度计叫作「老板」。\n这里收着 1957 年共同体以来的四十一公里长的文件，条约正本锁在最里头。谈判记录封存三十年，每年元旦解封一批，那一天门口从清早就有记者和历史系学生排队，2049 年解封的是 2018 年的，大家才知道当年为西尼拉海条约的座次吵了多久：六个星期，条约本身只谈了四个。\n档案员利斯贝特·图因斯特拉专门修补公文，也替普通人修，每星期二下午免费。有人拿来一张泡过水的结婚证，字已经没有了，她用紫外灯照出两个名字，那对老夫妻在灯下看了很久，说原来当年把日子写错了一天，白白早庆祝了四十年。"
+      en: "The ropewalk of the old royal quay was 320 metres long. It was later cut in half, and what remained became the Union Archives. Paper hates damp and Crown Point has three metres of rain a year, so the store is a house within a house. Inside the brick walls hangs a box of steel in which the humidity is always forty-five per cent, and the attendants call the gauge 'the boss'.\nThere are forty-one kilometres of files going back to the community of 1957, with the originals of the treaties locked up furthest in. Records of negotiations are sealed for thirty years, and a batch is opened every New Year's Day, when reporters and history students queue from early morning. The papers opened in 2049 showed how long it had taken to agree the seating for the Treaty of Sinilahe: six weeks. The treaty itself took four.\nThe archivist Liesbet Tuinstra repairs documents, and on Tuesday afternoons does so free of charge for anyone who comes. Somebody once brought a marriage certificate that had been under water and had no writing left. Under an ultraviolet lamp she brought up two names. The old couple looked for a long time. They had been a day out with the date, they said, and had celebrated too early for forty years."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-1.24, 4.53]
+    site: {layout: block, size_m: [160, 90]}
+  - id: bld_sss945
+    type: office_slab_180x90
+    status: generated
+    names: {"zh": "联盟新闻中心", "en": "Union Press Centre", art-x-halvic: "Liidu Pressikeskus", art-x-meersk: "Unieperscentrum"}
+    short_names: {"zh": "新闻中心", "en": "Press Centre"}
+    notes:
+      zh: "每天中午十一点半，联盟的发言人在这里回答问题，一共四十分钟，时间到了大屏幕上的船就划到终点，话说到一半也停。船是信息处的人画的，他们承认最后五分钟划得比前面快。\n大楼由旧帆布仓库改成，梁上还有滑轮，底层是能坐三百人的发布厅，楼上租给八百多名常驻记者，四国的报纸和电视台各占一条走廊，剩下的是外国通讯社。韦拉马的记者爱问鱼，斯特罗姆兰的爱问芯片，雷冯的问钱，法尔肯诺德的问的是别人，午餐时间各家互相抄笔记。\n2047 年 11 月，渔船对峙的消息每小时变一次，发布厅连着九天没有关灯。清洁工收走一百四十只咖啡杯，每只杯底都有字，原来记者们拿它赌哪一天结束。赌对的是一位气象记者，说自己并不懂政治，只是看见第十天有风暴。"
+      en: "At half past eleven every morning the Union's spokespeople answer questions here for forty minutes. A boat rows across the big screen, and when it arrives they stop, even in the middle of a sentence. The information office drew the boat and admits that it goes faster in the last five minutes than before.\nThe building was a sail loft and there are still pulleys on the beams. Downstairs is a briefing room for three hundred. Above it are the offices of more than 800 resident correspondents, a corridor for the papers and broadcasters of each country and the rest for foreign agencies. Those from Vellamaa like to ask about fish, those from Stroomland about chips, those from Revon about money, and those from Valkenoord about the others. At lunch they copy one another's notes.\nIn November 2047, with news of the fishing stand-off changing by the hour, the lights in the briefing room were on for nine days running. The cleaners took away 140 coffee cups, every one with writing on the bottom: the reporters had been betting on the day it would end. The winner was a weather correspondent, who claimed to know nothing of politics and to have seen only that there would be a storm on the tenth."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-1.24, 5.68]
+  - id: bld_vnw40a
+    subtype: townhall
+    status: generated
+    names: {"zh": "联盟区政务厅", "en": "Union District Hall", art-x-halvic: "Liidupiirin Koda", art-x-meersk: "Bondsdistriktshuus"}
+    short_names: {"zh": "政务厅", "en": "District Hall"}
+    notes:
+      zh: "楼上谈主权的事不归这里管，这里管垃圾、路灯、学校、幼儿园的排队名单和谁家的狗。政务厅由船坞的木料场改成，一圈两层砖房围着一座玻璃屋顶的院子，院里的办事窗口有十四个，叫号屏幕三种语言轮着念，念到英语的时候大家才抬头。\n区长[[per_wqefss]]由理事会任命，45 席的区议会由居民选，两边对谁是老板各有看法。区里收自己的「联盟区税」，不替王国收税，警察、学校和一万九千盏路灯都靠它。议会每月两次开会，旁听的人可以举牌，绿牌同意，红牌反对，2048 年为夜班电车开会时，一位老人两面都举，说自己夜里睡不着，电车正好作伴。\n2047 年，一名十四岁的学生写信给区长，问自己在表格上国籍一栏该写什么。区里认真开了三次会，答复是法律没有「区」这一栏，请照父母的国籍填。信后面多加了一行手写的字：「我也遇到过。」这封信的复印件至今贴在办事大厅里。"
+      en: "Sovereignty is argued over elsewhere. This building deals with rubbish, street lamps, schools, the waiting list for nurseries and whose dog it was. The hall was the dockyard's timber store, a square of two-storey brick buildings round a yard now roofed with glass. There are fourteen counters, and the screen calls numbers in three languages in turn. People look up when it gets to English.\nThe commissioner, [[per_wqefss]], is appointed by the Council, the Assembly of 45 is elected by the residents, and the two have different ideas about who is in charge. The District levies its own tax and collects none for the kingdom, and from it pays for the police, the schools and 19,000 street lamps. The Assembly meets twice a month. People in the public seats may hold up cards, green for agreement and red against. In 2048, when night trams were debated, one old man held up both. He could not sleep, he said, and a tram would be company.\nIn 2047 a pupil of fourteen wrote to ask the commissioner what to enter as nationality on a form. The District held three meetings on it. The answer was that the law had no such box as 'District' and that the parents' nationality should be given. Underneath a line had been added by hand: 'It happened to me too.' A copy of the letter still hangs in the public hall."
+    emblem_of: div_gddf5j
+    in: div_gddf5j
+    offset_km: [-1.45, 5.2]
+    site: {layout: complex, size_m: [200, 150]}
+  - id: bld_129dy5
+    type: court_courtyard_160x130
+    status: generated
+    names: {"zh": "联盟区法院", "en": "Union District Court", art-x-halvic: "Liidupiirin Kohus", art-x-meersk: "Bondsdistriktsgerecht"}
+    notes:
+      zh: "这座浅色石楼原来是联盟法院的，2027 年联盟法院搬去雷冯，区法院从楼下搬到楼上，门楣上的字凿掉了「联盟」后面的一格，补上「区」，新旧石头的颜色到今天还对不上。大法庭有十三张法官椅，如今一次只坐三个人，坐哪三张由书记员抽签。\n二十四名法官适用一部拼起来的法律：刑法用韦拉马的，民事和行政案子依《联盟区法典》，上诉到拉胡林。案子大半是房租、交通事故和噪音，难的是使团，外交车辆一出事故，判决书写得再好，也要等对方自愿赔钱。\n院里常被引用的一案是 2043 年的界线面包房案。烤炉在王国，柜台在联盟，一位顾客在店里滑倒，摔在两边中间，问该到哪边的法院告。法官请双方带上卷尺，量出头在王国，膝盖在联盟，而受伤的是膝盖。"
+      en: "The pale stone building belonged to the Court of the Union until that moved to Revon in 2027 and the District Court came up from the ground floor. The inscription over the door had to be altered. New stone was let in for the word 'District', and the colours still do not match. The great courtroom has a bench of thirteen chairs, of which three are now used at a time, and the clerk draws lots for which.\nThe twenty-four judges apply a law put together from parts. Criminal law is Vellamaa's; civil and administrative cases go by the District's own code; and appeals are heard in Rahulinn. Most cases concern rents, road accidents and noise. The hard ones involve missions. After an accident with a diplomatic car, however well the judgment is written, one has to wait for the other side to pay of its own free will.\nA case often cited is that of the bakery on the boundary in 2043. Its oven is in the kingdom and its counter in the Union. A customer slipped, fell across the line and asked in which country to sue. The judge had both parties bring a tape measure. The head proved to have been in the kingdom and the knees in the Union, and it was a knee that was hurt."
+    emblem_of: div_gddf5j
+    in: div_gddf5j
+    offset_km: [-1.12, 5.3]
+  - id: bld_yrqnqg
+    subtype: police_station
+    status: generated
+    names: {"zh": "联盟区警察总局", "en": "Union District Police Headquarters", art-x-halvic: "Liidupiirin Politseikoda", art-x-meersk: "Politiehuus Bondsdistrikt"}
+    short_names: {"zh": "区警察总局", "en": "District Police HQ"}
+    notes:
+      zh: "警察总局设在旧税关里，验货用的大秤还立在门厅，新警察报到那天都要上去称一次，体重写进花名册，退休时再称一次，两个数字一起刻在纪念牌上。大楼红砖黑瓦，朝水的一面有两道船闸门，停着四艘巡逻艇。\n全区约 2,400 名警察，四国籍都有，肩章上只有盟徽，没有国旗。平均每天两场抗议，局里有一本《广场手册》，写着渔民会带几吨鱼、摇牛铃的人几点累，冲水车要停在哪边才不溅到对面使团。王国的警察没有区长开口不能进来，追人追到区界就停下打电话，两边在桥头合装了一只报警箱，值班员彼此熟得能听出对方感冒没有。\n破案率最高的是自行车，一年丢六千辆，找回四千多。2044 年有一辆被偷了五次，每次都在同一座桥下找到，失主后来把钥匙留给了警察，请他们需要时自己骑。"
+      en: "The headquarters is in the old customs house. The great scales on which goods were weighed still stand in the hall, and every new officer is weighed on the first day and again on retirement. Both figures go on the commemorative plate. The building is of red brick under black tiles, and on the water side two dock gates shelter four patrol launches.\nThere are about 2,400 officers from all four countries, with only the Union's emblem on their shoulders and no national flag. With an average of two protests a day, they have compiled a 'Square Handbook' which says how many tonnes of fish the fishermen will bring, when bell-ringers tire, and where to park the hosing truck so as not to splash the mission opposite. The kingdom's police may enter only at the commissioner's request, and at the line stop their pursuit and telephone. The two forces have a shared alarm box at the end of the bridge, and the duty officers can hear whether the other has a cold.\nTheir best results are with bicycles, of which 6,000 are stolen a year and over 4,000 recovered. One was stolen five times in 2044 and found every time under the same bridge. The owner finally left the key with the police and told them to use it when they needed to."
+    emblem_of: div_gddf5j
+    in: div_gddf5j
+    offset_km: [-1.01, 4.81]
+    site: {layout: block, size_m: [90, 70]}
+  - id: poi_4hybyh
+    type: university_campus_900x600
+    status: generated
+    names: {"zh": "联盟大学", "en": "University of the Union", art-x-halvic: "Liidu Yliopist", art-x-meersk: "Universiteit van de Unie"}
+    notes:
+      zh: "录取通知书寄到时，联盟大学的新生先看第三行，那里写着他们头一年必须学哪一门自己不会的语言，由学校指定，不许换。大学 2018 年开学，校舍是旧码头的一排砖仓库，中间的船坞抽干了水做成下沉广场，阶梯正好坐人，下大雨时又变回船坞。\n一万四千名学生，四国各占一份，另有两成从岛外来，最热门的是法律、海洋科学和翻译。宿舍规定四人一间，四国一人，学校做过调查，头两个月吵得最多的是开不开窗，两年以后互相当伴郎伴娘的比例比别的大学高一倍。\n自己的教授里有几位当年是反对建校的，说一座没有国家的大学会教出没有国家的人。校长在 2050 年的开学典礼上请其中一位致辞。这位历史教授站了一会儿，说自己教到现在，没有发现哪个学生丢了国家，倒是发现大家都多了三个。台下鼓掌的时候，正好开始下雨，船坞里的人全站了起来。"
+      en: "When the letter of admission arrives, new students look first at the third line, which says what language they must learn in their first year. It is chosen by the university, is never one they know and cannot be exchanged. The university opened in 2018 in a row of brick warehouses on the old quay. The dock in the middle was pumped dry to make a sunken square, whose steps are good for sitting on. In heavy rain it turns back into a dock.\nThere are 14,000 students, some from each of the four countries and a fifth from beyond the island. Law, marine science and translation are most in demand. Rooms are for four, one from each country. A survey by the university found that in the first two months most quarrels are about whether to open the window. Two years on, they act as best man or bridesmaid for one another twice as often as at other universities.\nSome of the professors once opposed the founding, saying that a university without a country would produce people without one. At the opening of the 2050 term the rector invited one of them, a historian, to speak. The professor stood for a moment and said that in all these years no student had been found to have lost a country, though everyone seemed to have gained three. As the applause began so did the rain, and everybody in the dock stood up."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-1.58, 6.62]
+  - id: poi_gv6xzb
+    subtype: station
+    status: generated
+    names: {"zh": "联盟区中央车站", "en": "Union District Central Station", art-x-halvic: "Liidupiirin Keskjaam", art-x-meersk: "Centraal Station Bondsdistrikt"}
+    notes:
+      zh: "三只钟并排挂在联盟区中央车站的大厅里，走得完全一样，下面写着不同的语言，工程师本来只要一只，四国的委员会觉得两只不公平，三只最后获得通过。站房是一道透亮的木拱，横跨八股轨道，雨水从两侧的铜槽流下来，声音比广播大。\n联盟高速铁路 1 号线从这里过，穿过库拉基线隧道，到奥斯特蒙德不到两个小时；机场快线 18 分钟到卡斯基梅克。早上七点到九点有四万多人出站，多数往执委会区的电车走，走得最快的是斯特罗姆兰人，他们的车最早，也最准。\n2038 年隧道通车那天，首班车晚了四分钟，因为两国的司机都想把车开进站，最后换班是在站台外头三百米处停车完成的。这四分钟后来印在纪念票上。如今站长每年收到一封匿名明信片，只写一句话，问四分钟找到没有。"
+      en: "Three clocks hang side by side in the hall and tell exactly the same time, each labelled in a different language. The engineers asked for one. The four countries' committee thought two unfair, and three were finally approved. The station is a high timber vault, open to the light, across eight tracks. Rain comes down copper channels at the sides, louder than the announcements.\nUnion High-Speed Line 1 passes through here and the Kuura base tunnel and reaches Oostermond in under two hours. The airport express takes 18 minutes to Kaskimäk. Between seven and nine in the morning over 40,000 people come out of the station, most of them towards the trams for the Commission Quarter. Stroomlanders walk fastest. Their train is the earliest and the most punctual.\nWhen the tunnel opened in 2038 the first train was four minutes late. Drivers of both countries had wanted to bring it in, and in the end they changed over at a halt three hundred metres short of the platform. The four minutes were printed on the commemorative ticket. Every year the stationmaster receives an anonymous postcard with one line on it, asking whether they have been found."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [-1.57, 5.58]
+    site: {layout: hall, size_m: [260, 90]}
+  - id: poi_6cb7ct
+    subtype: ferry_terminal
+    status: generated
+    names: {"zh": "王冠码头客运站", "en": "Crown Quay Ferry Terminal", art-x-halvic: "Kroonrand Laivajaam", art-x-meersk: "Kroonkade Veerterminal"}
+    notes:
+      zh: "峡湾上的通勤渡轮一天进出八十六班，从南岸、蓝岸区和峡湾口的小镇把人送来上班，早高峰每七分钟一条船。船上不卖票，联盟区的公交卡刷一下就行，王国的卡刷不上的那两年，售票员在桥头放了一只碗，记账靠自觉，年底一算，多出十九马克。\n候船厅是一间老盐仓，墙根返潮，雨天墙上长出白花花的盐霜，常客拿手指写字，写的多半是电话号码和「周五见」。船长马尔尤特·库塞拉开这条线十七年，记得每个靠窗座位坐的是谁，谁三天没有来，会向码头问一声。2046 年就这样救过一位独居的退休译员。\n夏至那几天船加到半夜，票价减半。"
+      en: "Commuter ferries come and go here eighty-six times a day, bringing people to work from the south shore, the Blue Shore and the small towns at the mouth of the fjord, with a boat every seven minutes in the morning. No tickets are sold on board; one taps a District travel card. For two years the readers would not take the kingdom's cards, so the staff put out a bowl on the gangway and trusted people to pay. When it was counted at the end of the year there were nineteen marks too many.\nThe waiting room is an old salt store. In wet weather the walls bloom white, and regulars write in it with a finger, mostly telephone numbers and 'see you Friday'. Captain Marjut Kuusela has sailed the line for seventeen years, knows who sits at each window, and asks on the quay if somebody has been missing for three days. In 2046 this saved the life of a retired interpreter who lived alone.\nAround midsummer the boats run until midnight at half fare."
+    in: div_gddf5j
+    offset_km: [-4.12, -3.68]
+  - id: poi_7a1cgk
+    type: marketplace_market_200x140
+    status: generated
+    names: {"zh": "绞盘市场", "en": "Capstan Market", art-x-halvic: "Vintsitor", art-x-meersk: "Kaapstandermarkt"}
+    notes:
+      zh: "市场中央那只铸铁绞盘是从旧船坞搬来的，要六个人才推得动，摊主们每天开市前一起推一圈，说是活动筋骨，其实是看今天谁没来。棚子底下有九十四个摊位，熏鲑鱼、盐渍鲱鱼、山地奶酪、法尔肯诺德的番茄，拉诺瓦厨师开的香料摊最香，排队的韦拉马老太太买姜，拿回去煮鱼。\n价签是个老问题。四国都用联盟马克，称重的习惯却不一样，有的按百克标，有的按公斤，2046 年区里规定两种都写，摊主写大的那一行就成了各自国籍的证明。\n下午四点以后卖不完的菜放进绞盘旁的筐里，谁要谁拿，不问名字。清洁工和学生拿得最多，有时也看见穿正装的人，拿一颗白菜，往四周看一眼，塞进公文包。"
+      en: "The cast-iron capstan in the middle came from the old dockyard and takes six people to turn. Before opening each day the stallholders push it round once together. This is to loosen the joints, they say, but really it is to see who is missing. Under the roof are ninety-four stalls with smoked salmon, salted herring, mountain cheese and Valkenoord tomatoes. The most fragrant is a spice stall kept by a cook from Ranova, where old Vellamaan women queue for ginger to put in their fish soup.\nPrice labels were a long-standing problem. All four countries use the Union mark, but some price by the hundred grams and others by the kilo. Since 2046 the District has required both, and whichever a stallholder writes larger is as good as a passport.\nAfter four o'clock anything unsold goes into baskets beside the capstan for whoever wants it, no names asked. Cleaners and students take most. Now and then somebody in a suit picks up a cabbage, looks round and puts it in a briefcase."
+    in: div_gddf5j
+    offset_km: [-1.8, 4.98]
+  - id: poi_27hj88
+    subtype: club
+    status: generated
+    names: {"zh": "王冠码头划船俱乐部", "en": "Crown Quay Rowing Club", art-x-halvic: "Kroonrand Airoklub", art-x-meersk: "Roeiclub Kroonkade"}
+    notes:
+      zh: "俱乐部的陈列柜里没有奖杯，只有二十九把木勺，是仲夏船节发给最后一名的纪念品。从 2019 年参赛到今年，两年因为大风停赛，剩下的只有一年没拿到。代表联盟区的四桨船四名桨手一国一人，选拔时先考划船，后考能不能同另外三个人吃完一顿饭。\n训练前要商量用哪种语言喊号子。试过轮流，试过英语，2044 年改成不喊，由坐在最后的人用脚敲船底，成绩提高到倒数第二，因为另一条船翻了。\n会员三百八十人，从理事会的译员到码头的焊工，会费一年六十马克，拿不出的人刷船抵账。清早六点峡湾像一块铅板，十来条船下水，说话声都压得很低，教练皮特尔·滕斯滕说，这个钟点谁也不愿意提配额。"
+      en: "There are no cups in the club's cabinet, just twenty-nine wooden spoons, the memento given to the last boat home at the midsummer festival. The club has entered every year since 2019. Twice the race was called off because of gales, and of the rest there is only one year without a spoon. The District's four-oar has one rower from each country. The trials test first rowing, and then whether the candidate can get through a dinner with the other three.\nBefore training they have to decide what language to call the stroke in. They tried taking turns, and they tried English. In 2044 they gave up calling altogether and let the last rower tap the floor with a foot. That year they came last but one, because another boat had capsized.\nThe 380 members range from Council interpreters to welders on the quay. The fee is sixty marks a year, and those who cannot find it paint boats instead. At six in the morning, when the fjord lies like a sheet of lead, a dozen boats go out and everyone keeps their voice down. At that hour, says the coach, Pieter ten Steen, nobody wants to bring up quotas."
+    in: div_gddf5j
+    offset_km: [-3.91, -4.15]
+  - id: bld_hk6zt1
+    subtype: theatre
+    status: generated
+    names: {"zh": "绳厂剧场", "en": "Ropeworks Theatre", art-x-halvic: "Köiekoda Teater", art-x-meersk: "Touwbaantheater"}
+    notes:
+      zh: "绳厂剧场的观众席只有六排，却有四十一米宽，因为房子原来是搓缆绳的，盖得又长又窄。演员从左边走到右边要念完半页台词，导演们先是叫苦，后来专为它写戏，出名的《走廊》就是一场追着人问话的独角戏，走一趟正好七十步。\n字幕投三种，演员说哪种都行，2048 年的一出戏故意让字幕同台词对不上，演到一半有观众站起来纠正，后来才知道这位观众就是编剧安排的。票价十二到二十马克，最便宜的位子在柱子后面，票上印着「看不见，听得清」。\n每逢理事会通宵开会的夜里，剧场加演一场半夜场，给等消息的记者和司机看，不收钱。演员说这是全年最好的观众，因为他们都不想回家。"
+      en: "The auditorium has only six rows but is forty-one metres wide, for the house was built long and narrow to make ship's cable. An actor crossing from left to right gets through half a page of lines. Directors complained at first, and then began to write for it. The well-known 'Corridor', a monologue in which a man is followed and questioned, takes exactly seventy paces from one side to the other.\nSurtitles come in three languages and the actors may speak any of them. In a play of 2048 the surtitles deliberately failed to match. Halfway through somebody in the audience stood up to correct them, and only later did it come out that the author had put them there. Tickets cost twelve to twenty marks. The cheapest seats are behind the pillars and are printed 'No view, good hearing'.\nOn nights when the Council sits late the theatre gives an extra midnight performance, free, for the reporters and drivers waiting for news. The actors say it is the best audience of the year, since none of them wants to go home."
+    in: div_gddf5j
+    offset_km: [-1.71, 4.7]
+    site: {layout: hall, size_m: [90, 40]}
+  - id: bld_pbbw6b
+    type: hospital_complex_320x240
+    status: generated
+    names: {"zh": "联盟区医院", "en": "Union District Hospital", art-x-halvic: "Liidupiirin Haigla", art-x-meersk: "Ziekenhuus Bondsdistrikt"}
+    notes:
+      zh: "急诊室门口有一张表，列着二十三种语言的「哪里疼」，第二十四行空着，留给下一位。联盟区医院有六百四十张床位，2020 年开诊，四国的医师执照在这里都算数，开刀的规矩却统一过三年，最后一条才谈妥：手术前由谁来数纱布。\n病人的账单要寄到四个国家去报销，地下室因此有一个五十人的结算处，比儿科的人还多。大病照例转到星丘区的[[bld_20576f]]，救护车过界不用停，这是 1993 年以后两边唯一从没吵过的事。\n产科每年接生三千六百个孩子，出生地写「联盟区」，国籍随父母。护士长马尔尤特·阿利克斯泰在每个孩子的脚环上多写一笔，第几个在区里出生的。2050 年 10 月，数到了第十万个，是一对清洁工夫妇的女儿，三位区议员赶来合影，孩子一直睡着。"
+      en: "A list by the door of the emergency room asks 'Where does it hurt?' in twenty-three languages. The twenty-fourth line is blank, for the next one. The hospital has 640 beds and opened in 2020. Doctors licensed in any of the four countries may practise here, but it took three years to agree on a single set of rules for operations. The last item settled was who counts the swabs.\nPatients' bills have to be claimed back from four countries, and the accounts office in the basement, with fifty people, is larger than the children's ward. Serious cases are sent on as a rule to the [[bld_20576f]] in Star Hill. Ambulances cross the line without stopping, the one arrangement between the two sides that has never been disputed.\nSome 3,600 babies are born here each year. Their place of birth is 'Union District' and their nationality that of their parents. The senior midwife, Marjut Allikste, adds a note to the ankle band of each: what number they are of all the children born in the District. In October 2050 the count reached a hundred thousand with the daughter of two cleaners. Three district councillors came for the photograph. The baby slept through it."
+    emblem_of: div_gddf5j
+    in: div_gddf5j
+    offset_km: [-2.54, 6.01]
+  - id: poi_xfs29n
+    subtype: housing
+    status: generated
+    names: {"zh": "旧船坞公寓", "en": "Old Dockyard Flats", art-x-halvic: "Vanatelakodu", art-x-meersk: "Oude Werfwoningen"}
+    notes:
+      zh: "每扇窗的铁栏上还留着系船的环，住户拿来拴自行车。旧船坞的十一座砖仓库 2017 到 2024 年陆续改成公寓，一共一千四百套，层高四米二，暖气费因此人人抱怨，圣诞树却可以买最大的。\n房租是这里永远的话题。区里规定三成套数留给护士、司机、厨师和清洁工，租金按收入算，其余随行就市，所以同一条走廊上一家付四百马克，另一家付两千二。住户会不许互相打听，2045 年有个孩子在楼道里画了一张每户的价目表，父母连夜擦掉，第二天反倒有两家高租户提出替全楼请人扫雪。\n每年 2 月会有几户挂出收拾行李的绳子，换届了、调走了、结婚了。老住户说这里的邻居像潮水，好在退潮时总会落下点东西：一盏灯，半罐咖啡，或者一只已经认得路的猫。"
+      en: "Mooring rings are still fixed to the ironwork of every window, and the residents chain bicycles to them. The eleven brick warehouses of the old dockyard were converted between 2017 and 2024 into 1,400 flats with ceilings 4.2 metres high. Everyone grumbles about the heating bills, but one can buy the largest Christmas tree.\nRent is the subject that never goes away. The District keeps three in ten of the flats for nurses, drivers, cooks and cleaners at a rent based on income, and the rest go at market price, so that one household on a corridor may pay 400 marks and its neighbour 2,200. By the residents' rules nobody may ask. In 2045 a child drew a price list of the whole floor on the landing. The parents scrubbed it off that night, and next day two of the dearer flats offered to pay for clearing the snow for everybody.\nEvery February some of the windows have packing cord hanging out, because a term has ended, a posting has come or there has been a wedding. Old residents say that the neighbours are like the tide. Luckily something is always left behind when it goes out: a lamp, half a tin of coffee, or a cat that already knows the way."
+    in: div_gddf5j
+    offset_km: [-1.66, 4.19]
+    site: {layout: apartments, size_m: [320, 200]}
+  - id: bld_z9jt7w
+    subtype: church
+    status: generated
+    names: {"zh": "水手教堂", "en": "Seamen's Church", art-x-halvic: "Merimieste Kirik", art-x-meersk: "Zeemanskerk"}
+    notes:
+      zh: "水手教堂的钟是船钟，1794 年从一条触礁的护卫舰上拆下来的，敲起来短而脆，不像教堂，像换班。房子原是船坞工人的礼拜堂，天花板做成倒扣的船底，梁上挂着七条船模，每条都是一次没有回来的航行。\n它归韦拉马国教会，地方却借给别人用：天主教徒星期六傍晚，归正教徒星期天下午，说英语的一群人排在最后，暖气已经关了，所以他们唱得最快。神职人员共用一只衣柜，四格，标签贴错过一次，主教来访时穿走了别人的袍子。\n每年圣诞前夜关灯点烛，念一遍这一年在海上死去的人的名字。2047 年念了两个斯特罗姆兰的名字，是鳕鱼之冬翻船的那两个人，念的人是韦拉马的牧师，下面坐着两国的渔民。那天散场以后，没有人马上走。"
+      en: "Its bell is a ship's bell, taken off a frigate that struck a rock in 1794. It sounds short and bright, less like a church than the change of a watch. This was the dockyard workers' chapel. The ceiling is an upturned hull, and from the beams hang seven model ships, one for each voyage that did not return.\nIt belongs to the Church of Vellamaa but is lent to others: to Catholics on Saturday evenings, to the Reformed on Sunday afternoons and last of all to an English-speaking congregation. By then the heating is off, and they sing the fastest. The clergy share a wardrobe of four compartments. The labels were once put on wrongly, and a visiting bishop went home in somebody else's robe.\nOn Christmas Eve the lamps are put out, candles are lit and the names are read of those who died at sea that year. In 2047 two of them were from Stroomland, the two who drowned when their boat went over in the Cod Winter. A Vellamaan pastor read them to fishermen of both countries. When it was over nobody left at once."
+    in: div_gddf5j
+    offset_km: [-1.03, 4.18]
+    site: {layout: hall, size_m: [70, 35]}
+  - id: bld_sh9pha
+    subtype: vehicle_depot
+    status: generated
+    names: {"zh": "王冠码头电车车辆段", "en": "Crown Quay Tram Depot", art-x-halvic: "Kroonrand Trammitall", art-x-meersk: "Tramremise Kroonkade"}
+    notes:
+      zh: "联盟区有五条电车线、七十四辆电车，夜里全睡在这座砖棚里。车身漆成四种颜色，同国家无关，色卡送审那天市政的人特意避开了四国国旗上的每一种颜色，剩下可选的只有薄荷绿、奶油、灰紫和芥末黄。\n夜班车是区议会辩论最久的一件事，最后定了星期五和星期六两晚。末班车凌晨三点四十分回库，司机说那时候的乘客最客气，也最爱讲话，有位经济学家在车上从预算讲到自己的离婚，坐过了三圈。\n车库后面有一座洗车房，也收雨水，一次用水不到八十升。2045 年春天洗车机坏了两个月，泥水干在车窗上，学生们用手指写请愿书，写的是请再开夜班车。"
+      en: "The District has five tram lines and seventy-four trams, and all of them sleep in this brick shed. They are painted in four colours that have nothing to do with the four countries. Before submitting the scheme the planners struck out every colour that occurs on a member's flag, and what was left was mint, cream, dusty violet and mustard.\nNight trams were the subject the Assembly debated longest. They now run on Fridays and Saturdays, and the last comes home at twenty to four. Drivers say that passengers at that hour are the most polite and the most talkative. An economist once went from the budget to the story of a divorce and rode the circuit three times.\nBehind the shed is a washing hall which uses rainwater, under eighty litres to a tram. In the spring of 2045 the machine was out of order for two months. Mud dried on the windows, and students wrote a petition in it with their fingers. It asked for more night trams."
+    in: div_gddf5j
+    offset_km: [-2.07, 5.84]
+    site: {layout: hall, size_m: [160, 90]}
+
+  # ── 新岸区 / New Shore Quarter ──
+  - id: bld_4jc1n4
+    subtype: government
+    status: generated
+    names: {"zh": "联盟交通部", "en": "Union Department of Transport", art-x-halvic: "Liidu Teeamet", art-x-meersk: "Uniehuus van Verkeer"}
+    short_names: {"zh": "交通部", "en": "Transport"}
+    notes:
+      zh: "交通部的楼没有停车场，这是开工前委员会里吵得最凶的一项，赢的一方说，管全岛交通的人自己先得坐电车。大楼是一条顺着轨道弯的长楼，朝南的走廊每一格窗子对准一根铁路枕木，迟到的人常趴在窗口看下一班车进站没有。\n这里的 1,300 人管联盟铁路和高速公路、空中管制、船舶安全，库拉基线隧道就是从这里批下来的。委员[[per_vac6e7]]来自韦拉马，当过铁路工会的谈判代表，上任时提的头一件事是统一四国火车的门：以前门宽差了三厘米，轮椅坡道每过一次国界都要换一块。\n部里最古老的一张表是「错过的车」，2016 年起记录在四国换乘时因晚点没有赶上的人数，最早一年是一百一十万，2049 年只剩四十三万。负责这张表的韦伊科·塞波宁每年元旦亲手把数字写在走廊的黑板上，写完总要说，剩下的四十三万里有自己两次。"
+      en: "The building has no car park. This was fought over harder than anything else on the building committee, and the side that won said that people in charge of the island's transport should be the first to take the tram. It is a long block that curves with the tracks. Each window of the south corridor is lined up with a railway sleeper, and people who are late can be seen leaning out to look for the next arrival.\nIts 1,300 staff are responsible for the Union's railways and motorways, air traffic control and ship safety. The Kuura base tunnel was approved here. The commissioner, [[per_vac6e7]], is from Vellamaa and used to negotiate for the railway union. The first demand on taking office was for one width of train door. The four countries' doors differed by three centimetres, and a wheelchair ramp had to be changed at every border.\nThe department's oldest table is called 'Missed'. Since 2016 it has counted people who missed a connection between countries because of a late train. In the first year there were 1.1 million, and in 2049 only 430,000. Veikko Sepponen, who keeps it, writes the figure by hand on the corridor blackboard every New Year's Day and always adds that two of those left were him."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [1.6, -4.5]
+    site: {layout: slab, size_m: [200, 70]}
+  - id: bld_2t02f4
+    subtype: government
+    status: generated
+    names: {"zh": "联盟环境与气候部", "en": "Union Department of Environment and Climate", art-x-halvic: "Liidu Taivasamet", art-x-meersk: "Uniehuus van Milieu en Klimaat"}
+    short_names: {"zh": "环境与气候部", "en": "Environment"}
+    notes:
+      zh: "屋顶上养着六箱蜜蜂和一只测风仪，测风仪归工程师，蜂归秘书处，两边在顶楼楼梯口贴着同一张告示：谁先挪开对方的东西，谁请全层吃饭。环境与气候部的墙是压实的泥土加稻草，夏凉冬暖，十年里没有装过空调，2046 年的热浪里室内也没有超过二十六度。\n1,050 人管排放交易、冰川和冻原的保护，还有四国最难谈的一件事：芯片厂用掉的水。委员[[per_rrhtyz]]是绿党借调来的，与执政联盟里另外十五位隔着党，会上的发言常常以「我单独投票」结束。去年冬天，部里反对利赫特费尔德再建一座晶圆厂取水，后来同意了，条件是每用一升还两升，工厂的水表装在部里，谁都看得见。\n走廊尽头挂着耶拉克斯冰川的照片，一年一张，从 1957 年到今年共九十四张。最末一张的边缘有一小块石头第一次露出来，摄影师说在那块石头上刻了字，是 1889 年的牧羊人名字。"
+      en: "On the roof are six hives and an anemometer. The anemometer belongs to the engineers and the bees to the secretariat, and both have put up the same notice at the top of the stairs: whoever first moves the other's equipment buys lunch for the floor. The walls are of rammed earth and straw, cool in summer and warm in winter. No air conditioning has been fitted in ten years, and even in the heat of 2046 the rooms never went above twenty-six degrees.\nThe 1,050 people deal with emissions trading, the protection of glaciers and tundra, and the hardest question of the four countries, the water used by chip factories. The commissioner, [[per_rrhtyz]], is on loan from the Greens and stands apart from the fifteen others, who belong to the governing coalition. Speeches at the meetings often close with 'and I vote alone'. Last winter the department opposed another fab at Lichtveld drawing water. It then agreed, provided that for each litre taken two were returned. The meter is in the building for all to see.\nAt the end of the corridor hang photographs of the glacier at Jäälaks, one a year from 1957, ninety-four of them. In the most recent, a small rock has appeared at the edge for the first time. The photographer says that a name is carved on it, a shepherd's, with the date 1889."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [1.98, -4.38]
+    site: {layout: lshape, size_m: [130, 110]}
+  - id: bld_54nqm5
+    subtype: government
+    status: generated
+    names: {"zh": "联盟科研与航天部", "en": "Union Department of Research and Space", art-x-halvic: "Liidu Tähtiamet", art-x-meersk: "Uniehuus van Onderzoek en Ruimtevaart"}
+    short_names: {"zh": "科研与航天部", "en": "Research and Space"}
+    notes:
+      zh: "圆顶内侧画着今年要发射的所有卫星，画工每三个月爬上去补一次，已经用完的划掉。科研与航天部管联盟的科研框架计划和发射份额，1,200 名职员一多半有博士学位，据说全楼只有一位会修打印机，正好是委员的司机。\n委员[[per_pjg3y6]]是法尔肯诺德人，家在斯特伦胡克发射场附近，对发射份额之争自然被人盯着。规则是政府载荷六成须从星角发射，韦拉马要让海上平台「海星号」分一杯羹，2048 年一次海上回收失败，争论暂时冷下来，火箭的残片却摆进了大厅，两国都说摆法不公平，后来转了四十五度，现在两国都说看不出是什么。\n部里每年收到九千份科研申请，选中一千一百份。评审室墙上贴着被拒的一份：申请研究「为什么会议总比计划长一倍」，评语是「课题重要，经费不足以涵盖调查时间」。申请人后来得到了一笔私人赞助，报告交来时迟了一年。"
+      en: "The inside of the dome is painted with all the satellites due to go up this year. A painter climbs up every three months to touch it up and to strike out those already flown. The department runs the Union's research framework programme and shares out launches. More than half its 1,200 staff have doctorates, but it is said that just one person in the building can mend a printer: the commissioner's driver.\nThe commissioner, [[per_pjg3y6]], comes from Valkenoord and lives near the launch site at Sterrenhoek, so the launch-share dispute is followed with suspicion. The rule is that six in ten government payloads go up from the grand duchy. Vellamaa wants a part for its sea platform, the Meritähti. After a failed recovery at sea in 2048 the argument cooled for the time being. A piece of the wrecked rocket was put on show in the hall. Both countries called the way it was displayed unfair, so it was turned through forty-five degrees. Now both say they cannot tell what it is.\nOf the 9,000 applications that arrive each year 1,100 are funded. On the wall of the assessors' room hangs a rejected one, a study of why meetings last twice as long as planned. The verdict reads: 'Important topic. The funds would not cover the time needed for the enquiry.' The applicant later found a private sponsor and delivered the report a year late."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [1.2, -3.57]
+    site: {layout: dome, size_m: [120, 110]}
+  - id: bld_a6zbre
+    type: government_courtyard_160x140
+    status: generated
+    names: {"zh": "联盟卫生与药品部", "en": "Union Department of Health and Medicines", art-x-halvic: "Liidu Rohuamet", art-x-meersk: "Uniehuus van Volksgezondheid"}
+    short_names: {"zh": "卫生与药品部", "en": "Health"}
+    notes:
+      zh: "卫生与药品部的院子里种着一圈药草，各有一块小牌，写着它现在被哪种药代替了。八百来平方米的园子由部里的司机打理，药品审批则由 900 人打理，委员[[per_a0a825]]来自制药之国雷冯，从小就认得一半植物的名字。\n药品管理局原先也在附近，2029 年迁去雷冯的罗胡拉克斯，韦拉马为此投过反对票。如今药片先由那边的科学家评，再由这里签字，一份新药的卷宗平均有四千页，两地之间每星期运一次，走专列，不走网络，因为一位司长说过，雷冯人只相信能称出重量的东西。\n2040 年一次流感来得特别凶，部里连夜把四国的病床数相加，加了三次，三次得数不同，因为各国连「病床」怎么算都不一样，有的只算有护士的，有的算上了走廊。事后统一了定义，写进法律的一句是：床，须有人看管。"
+      en: "A ring of medicinal herbs grows in the courtyard, each with a small sign saying what has replaced it. The department's driver tends the garden and 900 people tend the approval of medicines. The commissioner, [[per_a0a825]], comes from Revon, the land of pharmaceuticals, and has known the names of half the plants since childhood.\nThe medicines agency used to be nearby. In 2029 it moved to Rohulaks in Revon, though Vellamaa voted against it. Now scientists there assess new drugs and the department signs. The dossier on a new medicine runs to four thousand pages on average. Once a week it travels between the two by special train rather than by network, for, as one director said, people in Revon believe only in what can be weighed.\nIn 2040 influenza was unusually fierce, and overnight the department added up the hospital beds in the four countries. It did so three times and had three totals, because the countries did not even agree on what a bed was. Some counted only those with a nurse and others included the corridors. The definition has since been settled, and one sentence of the law reads: 'A bed shall be one that somebody is looking after.'"
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [1.83, -3.9]
+  - id: bld_yyhnzy
+    type: government_slab_160x90
+    status: generated
+    names: {"zh": "联盟劳动与社会事务部", "en": "Union Department of Labour and Social Affairs", art-x-halvic: "Liidu Tööamet", art-x-meersk: "Uniehuus van Arbeid"}
+    short_names: {"zh": "劳动与社会事务部", "en": "Labour"}
+    notes:
+      zh: "进门要打卡，连委员也不例外，部里认为既然天天谈别人的工时，就得先看清自己的。劳动与社会事务部的楼是连排的五层木房，950 人，隔壁的五金店老板常过来借他们的梯子，彼此已经熟到不还也不急。\n部里管跨国劳动者和社保衔接。一个人在韦拉马的船坞干过十年，又在利赫特费尔德干过十年，老了该谁付养老金，四国的规矩怎么拼起来，都由这里说了算。委员[[per_kem2na]]来自斯特罗姆兰，社民党人，办公桌上放着一只外婆的午餐盒，据说开会时谁说「劳动力」，盒盖就啪地合上，等对方改口说「工人」才再打开。\n2044 年起部里在各地工厂办过一个「换班日」：高级官员去做一天普通工人的活。第一年有位司长被派到渔业加工厂，手套没有戴好，切了指头，回来以后立刻推动了一条关于手套标准的规定。规定的第一稿就是在急诊室里写的。"
+      en: "Everyone clocks in, the commissioner included. A department that spends its days discussing other people's hours, it was felt, should first know its own. Its home is a terrace of five-storey timber houses, with 950 people. The ironmonger next door often borrows their ladder, and both know each other well enough by now not to worry when it does not come back.\nThe department deals with people who work across borders and with matching up their insurance. If somebody has worked ten years in a Vellamaan shipyard and ten in Lichtveld, who pays the pension? This is where the rules of four countries are fitted together. The commissioner, [[per_kem2na]], is a Social Democrat from Stroomland and keeps a grandmother's lunch box on the desk. Whoever says 'labour force' at a meeting, it is said, sees the lid shut, and it opens again only when they have changed it to 'workers'.\nSince 2044 there has been a 'change-over day' on which senior officials do ordinary workers' jobs in factories. In the first year one director was sent to a fish processing plant, wore the gloves wrongly and cut a finger. Straight afterwards the director pushed through a rule on the standard of gloves. The first draft was written in the emergency room."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [1.68, -3.43]
+  - id: bld_p62p0m
+    type: government_courtyard_140x110
+    status: generated
+    names: {"zh": "联盟团结与扩员部", "en": "Union Department of Cohesion and Enlargement", art-x-halvic: "Liidu Yhteisamet", art-x-meersk: "Uniehuus van Samenhang"}
+    short_names: {"zh": "团结与扩员部", "en": "Cohesion"}
+    notes:
+      zh: "会客室的墙上挂着一幅没有边框的岛图，工程师量过，若要为将来加入的人留地方，至少得把右边的墙往外推两米。团结与扩员部是一座低矮的木庭院，850 人，管两件相反的事：给穷地方送钱，同想进来的人谈条件。\n团结基金是联盟最大方的一笔账。它给韦拉马北岸的港口修防波堤，给雷冯的冻原州修雪路，2031 年图利瓦尔火山喷发，头一回把钱用在了火山灰上。委员[[per_ex1pvg]]常说，收到钱的地方从来不写信，没收到的写得很长。想进来的那一头，塞韦尔纳是「联系伙伴」，联合工作组开了九年会，正式申请至今没有递来，部里的人把门开着，水烧着，茶还是没有喝上。\n来访的外国客人，部里总先带去跨界的面包房。2050 年春天塞韦尔纳的一位议员看着烤炉在王国、柜台在联盟，问哪一边归联盟管。陪同的人想了想，答是面包归联盟管，掰开以后各归各的。"
+      en: "A map of the island without a frame hangs in the reception room. An engineer measured that to leave room for those who might join, the right-hand wall would have to be moved out by two metres. This is a low timber court with 850 staff and two opposite tasks: to send money to poorer places and to bargain with people who want to come in.\nThe solidarity fund is the most generous account in the Union. It has built breakwaters on Vellamaa's north coast and snow roads for the tundra cantons of Revon, and in 2031, when Tulivaar erupted, was spent for the first time on ash. Places that received money, says the commissioner, [[per_ex1pvg]], never write, and those that did not write at length. As for those who want to come in, Severna is an 'associate partner'. A joint working group has met for nine years and no formal application has ever come. The door stands open and the kettle is on, but nobody has yet had the tea.\nThe department takes its foreign visitors first to the bakery on the boundary. In the spring of 2050 a member of Severna's parliament looked at the oven in the kingdom and the counter in the Union and asked which part the Union governed. The guide considered. The bread, came the answer, and once it was broken everybody had their own."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [1.84, -4.95]
+  - id: bld_1sj496
+    type: government_block_80x80
+    status: generated
+    names: {"zh": "联盟统计局", "en": "Union Statistical Office", art-x-halvic: "Liidu Arvudeamet", art-x-meersk: "Uniebureau voor Statistiek"}
+    short_names: {"zh": "统计局", "en": "Statistics"}
+    notes:
+      zh: "大厅地上的瓷砖按四国人口比例铺成四种颜色，每十年重铺一次，2050 年刚换过，新砖里韦拉马的比旧的少了一格半。住在附近的人经过时都低头看，算的是自己脚下到底踩着哪国。\n统计局约 700 人，算联盟的物价、失业、人口和捕鱼量，预算摊款照这里的国民收入算，一个小数点就值几亿马克，所以局长办公室常年收到四国财政部长的来信，语气客气，附件很厚。局里的规矩是先公布，再解释，绝不改期。\n消费者价格每月抽查三百种商品，抽样的人推着小车逛市场，有一年肉类价格突然跌了，查来查去，是抽样员在王冠码头的市场遇上了收摊大甩卖。局里从那以后规定下午三点前必须抽完。写街上孩子怎样讲三种混合话的那位词典爱好者，也是局里的，词条已经收到六百一十四个。"
+      en: "The floor of the hall is tiled in four colours in proportion to the populations of the four countries. It is relaid every ten years, and in 2050 it was, with one and a half fewer tiles for Vellamaa than before. People who live nearby look down as they cross, working out which country they are standing on.\nThe office has about 700 staff and counts prices, unemployment, population and catches of fish. Contributions to the budget are based on its figures for national income, and a decimal point is worth hundreds of millions of marks. So letters from the four finance ministers arrive in a steady stream, courteous in tone, with thick enclosures. The rule is to publish first, explain afterwards and never change the date.\nThree hundred goods are priced every month by people who go round the markets with a trolley. One year the price of meat fell sharply. It turned out that the inspector had arrived during the clearance sale at the end of the day. Since then all samples have to be taken before three o'clock. The lover of words who notes down how the children of the quarter mix three languages is also on the staff, and has reached 614 entries."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [2.32, -4.8]
+  - id: bld_pkb300
+    type: exhibition_centre_hall_300x200
+    status: generated
+    names: {"zh": "联盟会议中心", "en": "Union Conference Centre", art-x-halvic: "Liidu Kokouskeskus", art-x-meersk: "Uniecongrescentrum"}
+    short_names: {"zh": "会议中心", "en": "Conference Centre"}
+    notes:
+      zh: "会议中心的大厅可以坐八千人，屋顶靠四根巨大的木柱撑着，一根一国的木料，最细的那根来自法尔肯诺德，工程师说它承重并不少，只是比较会打扮。平常在这里开的是药品展、教师大会、宠物比赛，峰会反而是少数。\n每年秋天的全岛教师大会最乱，三千名老师都习惯大声说话，扩音器没有打开过。峰会期间，四国首脑从地下通道进场，地面上摆出三排拒马，附近的人学会了把车停远一点，把狗早一点遛完。会后剩下的铅笔、便条本和瓶装水按数量送给小学，2047 年那次渔业峰会没有谈成，却有一万两千支铅笔找到了归宿。\n主厅的地毯由四种颜色拼成，中间有一块颜色不对，是 2039 年咖啡壶倒了以后换的，补上去的是隔壁幼儿园剩下的毛毡。清洁工和主持人都知道别去踩它，因为开会的人喜欢站在那里讲话，话筒正好在它上方。"
+      en: "The main hall seats 8,000. The roof rests on four enormous timber pillars, one of wood from each country. The most slender comes from Valkenoord. It carries no less than the others, say the engineers, it merely dresses better. In ordinary weeks there are fairs for medicines, congresses of teachers and shows for pets. Summits are the exception.\nThe most chaotic event is the autumn congress of the island's teachers. Three thousand people are used to speaking loudly, and the amplifiers have never been switched on. During summits the four heads of government enter by a passage below ground. Three rows of barriers go up above, and people nearby have learned to park further away and walk their dogs early. Afterwards the leftover pencils, notepads and bottled water go to the primary schools. The fisheries summit of 2047 failed, but it found homes for 12,000 pencils.\nThe carpet in the main hall is of four colours, with one patch that is wrong. A coffee pot fell over in 2039 and the piece was replaced with felt left over from the nursery school next door. Cleaners and chairmen know not to step on it, for that is where people like to stand and speak. The microphone happens to hang above."
+    emblem_of: "bloc:ilmara"
+    in: div_gddf5j
+    offset_km: [1.35, -4.05]
+  - id: bld_fhc52q
+    subtype: hospital
+    status: generated
+    names: {"zh": "药署旧楼诊所", "en": "Old Agency Clinic", art-x-halvic: "Vana Rohukoda", art-x-meersk: "Oude Agentschapskliniek"}
+    notes:
+      zh: "实验室的通风柜拆了十九个，剩下一个，牙科拿来存胶片。药品管理局 2029 年搬去雷冯，这座五层的实验楼空了四年，2033 年隔成两半：东半是诊所，西半是六十二套给年轻家庭的平价公寓，厨房水槽原是洗试管的，深得能给孩子洗澡。\n诊所有二十二位医生，一天看六百人，抽血窗口从七点开，附近的部里人赶在上班前来，一只手捂着胳膊，一只手拿着面包。医生里有三位当年就在这栋楼的实验室上班，不肯跟着机关走，说自己喜欢病人胜过喜欢审批。\n二楼候诊区的墙上留着一行旧字，写的是「请保持安静，样品正在稳定」。孩子们早就给它改了意思，护士不许擦。"
+      en: "Nineteen fume cupboards were taken out of the laboratories. The one left is used by the dentists for storing film. After the medicines agency moved to Revon in 2029 the five-storey block stood empty for four years. In 2033 it was divided, with a clinic in the eastern half and sixty-two low-rent flats for young families in the western. Their kitchen sinks were made for test tubes and are deep enough to bath a child in.\nThe clinic has twenty-two doctors and sees 600 people a day. Blood samples are taken from seven, and staff of the departments come in before work, holding an arm with one hand and a roll in the other. Three of the doctors used to work in the laboratories upstairs and would not follow the agency. They like patients better than approvals.\nOn the wall of the waiting area on the second floor an old notice survives: 'Quiet please. Samples are settling.' The children long ago gave it a meaning of their own, and the nurses will not have it painted over."
+    in: div_gddf5j
+    offset_km: [1.34, -3.01]
+    site: {layout: slab, size_m: [120, 60]}
+  - id: bld_sy1hh1
+    subtype: dessert_shop
+    status: generated
+    names: {"zh": "界线面包房", "en": "Boundary Bakery", art-x-halvic: "Rajaleib", art-x-meersk: "Grensbakkerij"}
+    notes:
+      zh: "烤炉在王国，柜台在联盟，中间的地上有一条黄铜线，揉面的案板正好横跨过去。老板佩泰尔·塞波宁的铺面 2016 年划界时被切成两半，当时他正在烤一炉黑麦面包，进炉的时候是王国的，出炉的时候已经要过境。\n联盟区税和王国税各交一半，由两边各派一名会计来数，数完的时候一般都要吃点东西，这个惯例税法没有写。面粉袋放在王国一侧，卖价标在联盟一侧，价签写两种税率，数字小的一行，顾客总要问为什么。\n外交官和部里的人爱带客人来。团结与扩员部有一位处长数过，这家店接待过十九国的议员，没有一个不先问线能不能踩。可以踩，佩泰尔说，只有面团不许。"
+      en: "The oven is in the kingdom and the counter in the Union. A brass strip on the floor marks the line, and the kneading table lies right across it. When the boundary was drawn in 2016 it cut the shop in two. The baker, Peeter Sepponen, had a batch of rye bread in at the time. It went into the oven in the kingdom and had to cross a border on coming out.\nHalf the takings are taxed by the District and half by the kingdom, and each side sends an accountant to count. When they have finished they usually have something to eat, a practice for which the law makes no provision. The flour sacks are kept in the kingdom and the prices shown in the Union. The labels give both rates of tax, and customers always ask about the line with the smaller number.\nDiplomats and officials like to bring guests. A head of section from the cohesion department has counted members of parliament from nineteen countries here, and not one of them failed to ask first whether it was all right to step on the line. It is, says Peeter. Only the dough may not."
+    in: div_gddf5j
+    offset_km: [-6.63, 2.84]
+  - id: poi_vdb64x
+    subtype: park
+    status: generated
+    names: {"zh": "无河公园", "en": "Riverless Park", art-x-halvic: "Jogitapuist", art-x-meersk: "Park zonder Water"}
+    notes:
+      zh: "公园里有三座桥，桥下长的是草。规划局 2016 年在图纸上画了一条人工河，工程款不够，把河省了，桥却已经订好，只好照样装上。住在新岸区的人约朋友见面，总说「第二座桥下等」，外地人要找上半天。\n草地底下其实有一截挖好的河床，下大雨时会积起半米深的水，半天就退。孩子们知道这件事，雨停了就穿雨靴往那里跑，区议会三次讨论要不要干脆放水，每次都被家长和鸟类学家合力否决，理由正相反，结论却一样。\n2050 年夏天，几个住户在草地中间放了一条旧木船，写着「船在，河请自备」。管理处本来要搬走，后来给船刷了一遍漆。"
+      en: "There are three bridges, and under them grows grass. The planners drew an artificial river in 2016. Money ran short and the river was dropped, but the bridges had already been ordered and were put up all the same. People from the quarter arrange to meet 'under the second bridge', and strangers take a long time to find it.\nIn fact a stretch of the river bed had been dug. After heavy rain half a metre of water collects in it and drains away within half a day. The children know this, and as soon as the rain stops run there in their boots. Three times the Assembly has debated whether simply to let the water in. Each time parents and ornithologists together have voted it down, for opposite reasons and with the same result.\nIn the summer of 2050 some residents set an old wooden boat in the middle of the grass with the notice 'Boat supplied, please bring river'. The park office was going to remove it, and then gave it a coat of paint."
+    in: div_gddf5j
+    offset_km: [0.49, -4.32]
+  - id: bld_vphmvn
+    subtype: school
+    status: generated
+    names: {"zh": "新岸小学", "en": "New Shore Primary School", art-x-halvic: "Uusrand Alkukool", art-x-meersk: "Basisschool Niestrand"}
+    notes:
+      zh: "走廊的墙上用三种文字写着「请不要奔跑」，孩子们证明了三种都不管用。新岸小学有七百二十名学生，盖在一段缓坡上，操场分两层，中间一道滑梯，从三楼的语言教室直接滑到食堂，老师们说这是全校最守时的通道。\n课程分两组，哈尔维语和梅斯克语各上一半，英语从三年级开始，可是校园里的话早已经长出了自己的样子：数数用梅斯克语，吵架用哈尔维语，叫好用英语。语文老师阿内利斯·特尔霍尔斯特起先还纠正，后来开了一门课，专讲这种话的语法，学生发现她把「我赢了」分析错了，因为它其实是抱怨。\n校园一角种着四种苹果树，每国一种，第五棵是孩子们自己嫁接的，四种枝条都有，去年结了七个苹果，五个掉在地上，一个被老师吃了，剩下一个切成七百二十份。"
+      en: "In the corridor a notice says 'Please do not run' in three languages, and the children have shown that none of them works. The school has 720 pupils and stands on a gentle slope, with a playground on two levels. A slide goes from the language rooms on the third floor straight down to the canteen, and the teachers call it the most punctual route in the school.\nHalf the lessons are in Halvic and half in Meersk, with English from the third year. But the language of the playground has long since taken a shape of its own: counting in Meersk, quarrelling in Halvic and cheering in English. The teacher Annelies ter Horst corrected it at first. Then she began a class on its grammar, and the pupils found that she had analysed 'I've won' wrongly, since it is really a complaint.\nFour kinds of apple tree grow in one corner, one from each country, and a fifth that the children grafted themselves has a branch of each. Last year it bore seven apples. Five fell on the ground, a teacher ate one, and the last was cut into 720 pieces."
+    in: div_gddf5j
+    offset_km: [0.6, -3.66]
+    site: {layout: lshape, size_m: [130, 90]}
+  - id: poi_0p6sn2
+    subtype: stadium
+    status: generated
+    names: {"zh": "四国球场", "en": "Four Nations Ground", art-x-halvic: "Neliliikme Staadion", art-x-meersk: "Vierlandenstadion"}
+    notes:
+      zh: "看台分四块，没有第五块，来看四国杯的联盟区居民买票时得先承认自己是哪里人。球场有一万八千个座位，每逢进球，三块沉默，一块站起来，声音像一扇门突然开了又关上。\n区里没有自己的球队，办比赛的钱倒由区里出，区议会每年算一次账，从来没有算平过。2046 年决赛踢到点球，韦拉马对斯特罗姆兰，罚失的那名球员是雷冯出生的，国籍填的是父亲那一边，比赛后两边的报纸都说他是自己人，直到第二天才想起来谁赢了。\n其余的日子这里是学生和住户练球的地方，周二晚上归公务员联队，规则改过一条：角球可以由传真机最快的部门罚。此外夏天有露天电影，屏幕架在球门上方，票价三马克，自带毯子。"
+      en: "The stands are in four blocks and there is no fifth, so a District resident buying a ticket for the Four Nations Cup must first own up to being from somewhere. There are 18,000 seats. When a goal is scored three blocks are silent and one stands up, with a noise like a door opened and shut.\nThe District has no team, but it pays for the matches, and the Assembly goes over the accounts every year without ever making them balance. The final of 2046, Vellamaa against Stroomland, went to penalties. The player who missed had been born in Revon and held his father's nationality. After the match the papers of both countries claimed him as theirs, and not until the next day did anyone remember who had won.\nThe rest of the time students and residents play here. Tuesday evening belongs to the civil servants' league, which has changed one rule: a corner is taken by the department that has answered its post quickest. In summer films are shown on a screen above one goal for three marks. Bring your own blanket."
+    in: div_gddf5j
+    offset_km: [0.17, -3.03]
+    site: {layout: stadium, size_m: [200, 160]}
+  - id: bld_8028n8
+    subtype: supermarket
+    status: generated
+    names: {"zh": "四格超市", "en": "Four Aisles Supermarket", art-x-halvic: "Nelikäytävä", art-x-meersk: "De Vier Paden"}
+    notes:
+      zh: "店里只有四条主通道，每条以一种牛奶打头：韦拉马的酸奶油、斯特罗姆兰的黄油奶、雷冯的山羊奶和法尔肯诺德的炼乳。经理塞德·卢梅拉本想按种类排，附近住户在意见簿上写了四十三页，最后按国家排，中间横着一条谁都来买的薯片。\n营业到夜里十一点，下班晚的公务员推着车来买冻披萨。结账处不收外币，可是收过一张 1974 年的科普曼斯堡纪念币，是一位老人用来付鱼子酱的，店里没有找钱，换成了一杯咖啡。\n每月第一个星期一是「快过期日」，标签一律半价，附近的学生、清洁工和一位银行审计员都来，审计员说这是工作需要，篮子里却总有冰淇淋。"
+      en: "There are only four main aisles, and each begins with a milk: Vellamaan sour cream, Stroomland buttermilk, goat's milk from Revon and condensed milk from Valkenoord. The manager, Säde Lumela, had meant to arrange the shop by kind of goods. The neighbours filled forty-three pages of the complaints book, and in the end it went by country, with one crossways aisle in the middle for crisps, which everybody buys.\nIt is open until eleven at night, when officials who have finished late come to push a trolley round for frozen pizza. The tills take no foreign money, but once accepted a commemorative coin of the Treaty of Koopmansborg of 1974, with which an old man paid for some caviar. There was no change to give, so he had a cup of coffee instead.\nThe first Monday of each month is 'Nearly Out of Date Day', with everything so marked at half price. Students, cleaners and one bank auditor come. The auditor calls it professional research, but there is always ice cream in the basket."
+    in: div_gddf5j
+    offset_km: [1.05, -4.77]
+    site: {layout: retail, size_m: [120, 80], variant: supermarket}
+  - id: bld_a6yeyq
+    subtype: swimming_pool
+    status: generated
+    names: {"zh": "雪水泳池", "en": "Snowmelt Baths", art-x-halvic: "Lumivesi Uimala", art-x-meersk: "Sneeuwwaterbad"}
+    notes:
+      zh: "水温写在门口的黑板上，另起一行写着「比峡湾高二十一度」，因为许多韦拉马人觉得这样才算有尺度。泳池收集附近六栋楼的雨水，用环境与气候部废热加温，二十五米长的池子，每天来一千一百人。\n早上六点是游长距离的老先生，九点以后是婴儿班，中午是急着游八百米的公务员，规矩是靠墙的泳道不许谈工作。2044 年两套通信标准吵得最凶时，四国的工程师约在这里谈，因为没有地方藏录音笔。标准没有谈拢，双模手机的草图却是在蒸汽室里画出来的，画在湿纸上，晾干了才拿去给工厂看。\n墙上有一只大钟，指针慢六分钟，救生员说故意留着，好让人多游一圈。"
+      en: "The water temperature is chalked up at the door, with a second line, 'twenty-one degrees warmer than the fjord', because for many Vellamaans a figure means nothing without that comparison. The baths collect rainwater from six buildings nearby and are heated with waste heat from the environment department. About 1,100 people a day use the twenty-five-metre pool.\nAt six in the morning it belongs to old gentlemen who swim long distances, after nine to babies, and at midday to civil servants hurrying through eight hundred metres. In the lane by the wall nobody may talk about work. In 2044, when the quarrel over the two communication standards was at its height, engineers from the four countries met here, because there was nowhere to hide a recorder. They did not agree on a standard. But the first sketch of a telephone that worked with both was made in the steam room, on wet paper which had to be dried before a factory could see it.\nThe big clock on the wall is six minutes slow. The attendants say that this is on purpose, so that people swim another length."
+    in: div_gddf5j
+    offset_km: [2.02, -4.68]
+    site: {layout: hall, size_m: [80, 50]}

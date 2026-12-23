@@ -35,6 +35,9 @@ ethnicities:
   - {match: "菲律宾人", lang: foreign, tags: [filipino]}
   - {match: "南非", lang: foreign, tags: [south_african]}
   - {match: "美国人|美洲原住民|夏威夷|查莫罗|纳瓦霍|卡津|克里奥尔", lang: en}
+  - {match: "拉诺瓦裔", lang: art-x-ranova}   # the refugees' families abroad (拉诺瓦裔斯特罗姆兰人)
+  - {match: "^梅斯克|^斯特罗姆兰|^法尔肯诺德", lang: art-x-meersk}   # the people first, the country in brackets: 梅斯克人（雷冯）
+  - {match: "^哈尔维|^韦拉马|^雷冯", lang: art-x-halvic}
   - {match: "", lang: art-x-ranova}          # 拉诺瓦人, 梅纳瓦利人, 安博维人 … and anyone else on Ranova
 
 tags_by:  # language → pattern → tags added
@@ -65,6 +68,17 @@ tags_by:  # language → pattern → tags added
   art-x-kasiri:
     "沿海|盐工|牧民": [coast]
     "设拉子|波斯": [persian]
+  art-x-halvic:
+    "西海岸|峡湾|外岛": [coast]
+    "内陆|湖区": [inland]
+    "雷冯": [canton]
+    "山谷": [canton, catholic]
+    "冻原|牧民": [tundra]
+  art-x-meersk:
+    "低地|围垦|河口": [lowland]
+    "弗里西亚|东北海岸": [frisian]
+    "南方|半岛|法尔肯诺德": [south]
+    "贵族": [noble]
 
 # A layer row: layer (given-name layer) or family_layer, the share of people who take it, and optionally the birth
 # years (born), the person's sex, and a pattern their card's religion must match. Rows are tried in order; the first
@@ -250,3 +264,22 @@ states:
   div_4z3k75:  # 哈伊达尔谷省（瓦尼亚）
     langs: {art-x-vanian: 100}
     haydar: true
+  div_jxthx2:  # 韦拉马王国
+    langs: {art-x-halvic: 92, art-x-meersk: 5, en: 3}
+    tags: {art-x-halvic: [coast, inland, native, church, nature, revival, intl], art-x-meersk: [lowland, native, reformed]}
+  div_xrstms:  # 斯特罗姆兰共和国
+    langs: {art-x-meersk: 88, art-x-halvic: 5, en: 4, zh: 3}
+    tags: {art-x-meersk: [lowland, frisian, trade, native, reformed, nature, revival, intl], art-x-halvic: [inland, native, church]}
+    diaspora: [cantonese, hokkien]  # engineers' families of 利赫特费尔德 and 斯万布鲁格
+  div_nyb354:  # 雷冯邦联
+    langs: {art-x-halvic: 90, art-x-meersk: 6, en: 4}
+    tags: {art-x-halvic: [canton, tundra, native, church, catholic, nature, revival, intl], art-x-meersk: [lowland, trade, native, reformed]}
+  div_cdmbhq:  # 法尔肯诺德大公国
+    langs: {art-x-meersk: 84, art-x-halvic: 4, en: 9, es: 3}
+    tags: {art-x-meersk: [south, noble, trade, native, catholic, nature, revival, intl], art-x-halvic: [coast, native, church]}
+  div_gddf5j:  # 联盟区（韦拉马）：公务员来自四国，按各自的国籍取名
+    langs: {art-x-halvic: 48, art-x-meersk: 36, en: 12, art-x-ranova: 2, zh: 2}
+    diaspora: [cantonese, hokkien]
+  bloc:ilmara:  # 伊尔马拉联盟的机关：同联盟区
+    langs: {art-x-halvic: 48, art-x-meersk: 36, en: 12, art-x-ranova: 2, zh: 2}
+    diaspora: [cantonese, hokkien]

@@ -107,7 +107,7 @@ export function OrderSections({ data, entity, lang, accent }: { data: AtlasData;
   const basic: [string, ReactNode][] = [];
   if (state) basic.push([t("locatedIn", lang), <OwnerPath data={data} lang={lang} chain={[state.id, { label: t("pathOrders", lang) }]} />]);
   if (f.established) basic.push([t("orderEstablished", lang), lang === "zh" ? `${f.established} 年` : String(f.established)]);
-  if (f.precedence) basic.push([t("orderPrecedence", lang), lang === "zh" ? `本国第 ${f.precedence} 位` : `${f.precedence} in the state's order of wear`]);
+  if (f.precedence) basic.push([t("orderPrecedence", lang), lang === "zh" ? `${state?.kind === "bloc" ? "联盟" : "本国"}第 ${f.precedence} 位` : `${f.precedence} in the ${state?.kind === "bloc" ? "Union" : "state"}'s order of wear`]);
   // M246: its neighbours in the state's order of wear
   const ladder = Object.values(data.entities)
     .filter((o) => o.kind === "order" && o.state === entity.state && o.order?.precedence)

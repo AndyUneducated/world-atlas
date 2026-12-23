@@ -1,0 +1,391 @@
+# Flag design records (M201): ilmara_revon. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+# The cities, parties and organisations of the Confederation of Revon (雷冯邦联). The state's own flag is drawn in src/lib/nationFlags.tsx;
+# its palette and rules are in flag-system.yaml. A city's era follows its founding: old before 1400, middle before 1750, new after.
+flags:
+  # ------------------------------------------------------------------ Revon: cities (div_nyb354)
+  - id: div_yr9bn6               # 雷冯托尔 Revontor (federal city)
+    era: old
+    pattern: {zh: 七星环绕誓约之手的州旗, en: 'Cantonal banner, the oath hand within seven stars'}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: star_ring, colors: ['#1E5B3A', '#FFFFFF'], count: 7, charge: oath_hand, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1E5B3A', means: {zh: 邦联的云杉绿, en: 'The confederation''s spruce green'}, source: div_nyb354}
+      - {part: seven stars, color: '#FFFFFF', means: {zh: 1356 年立誓的七个山谷, en: The seven valleys that swore in 1356}, source: poi_6bw4q5}
+      - {part: charge, charge: oath_hand, color: '#FFFFFF', means: {zh: 誓约之手，白色：邦联旗上的手是朱色的，只有立誓的地方用白, en: 'The oath hand in white; the hand on the confederation''s flag is red, and only the place of the oath shows it white'}, source: poi_6bw4q5}
+    notes:
+      zh: 绿色旗面，七颗白星围成一圈，圈里一只举起的白手。1356 年北方七个山谷的人在这里的议事广场举手立誓，互保而不奉王，七颗星就是那七个山谷。邦联旗上的手是朱色的，围着十四个圆点；雷冯托尔州是誓约的所在地，用白手和七颗星，表示它记的是开头那一天。州民大会至今在同一个广场上举手表决。正式的州旗是方的。
+      en: A green field with a ring of seven white stars and a raised white hand within it. In 1356 the people of seven northern valleys raised their hands in the assembly square here and swore to defend one another and serve no king, and the seven stars are those valleys. The hand on the confederation's flag is red within fourteen discs; the canton of Revontor, where the oath was sworn, shows a white hand and seven stars, to mark the first day. Its assembly still votes by show of hands in the same square. The official flag is square.
+
+  - id: div_rzv22h               # 库尔达西尔德 Kuldasild
+    era: old
+    pattern: {zh: 波浪底边的州旗, en: Cantonal banner with a wavy base}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: base_wave, colors: ['#1E5B3A', '#FFFFFF'], charge: bridge, charge_color: '#E3B23C'}
+    elements:
+      - {part: field, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: waves, color: '#FFFFFF', means: {zh: 库尔达河, en: The Kulda}, source: nat_hq4e1n}
+      - {part: charge, charge: bridge, color: '#E3B23C', means: {zh: 城名「金桥」, en: The Gold Bridge of the name}, source: poi_vj9khn}
+    notes:
+      zh: 绿色旗面，底边是白色的波浪，绿底上一座金色的拱桥。州名是「金桥」：1390 年的石桥是山里通往东部平原的唯一一条路，过桥收税，税收得比别处低，商人宁可绕远也走这里，桥就这样成了金的。私人银行是后来的事，道理没有变。库尔达河里其实淘不出金子，州里的人对外地人从来不说破。正式的州旗是方的。
+      en: A green field with white waves along the foot and a gold arched bridge on the green. The canton's name means Gold Bridge. The stone bridge of 1390 was the one road from the hills to the eastern plain; it took a toll, and took less than anyone else, so that merchants went out of their way to cross it, and that is how the bridge turned to gold. The private banks came later on the same principle. There is no gold to be panned in the Kulda, which the canton has never troubled to tell strangers. The official flag is square.
+
+  - id: div_mrj8bz               # 凯洛瓦尔 Kellovaar
+    era: middle
+    pattern: {zh: 斜带州旗, en: Cantonal banner with a bend}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: bend, colors: ['#1E5B3A', '#FFFFFF', '#C6362C'], charge: bell, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper, color: '#1E5B3A', means: {zh: 湖区的丘陵, en: The hills of the lake country}, source: div_mrj8bz}
+      - {part: bend, color: '#FFFFFF', means: {zh: 白, en: White}, source: div_nyb354}
+      - {part: lower, color: '#C6362C', means: {zh: 邦联的朱红, en: 'The confederation''s vermilion'}, source: div_nyb354}
+      - {part: charge, charge: bell, color: '#FFFFFF', means: {zh: 州名「钟岭」的钟, en: 'The bell of the name, Bell Fell'}, source: bld_3j6t9p}
+    notes:
+      zh: 一道白色斜带把旗面分成上绿下红两半，绿色的一角里一口白钟。州名是「钟岭」。1430 年山顶修了一座钟楼，给散在各条山谷里的牧人报时辰和风雪；山里冬天长，农户闲着就修钟、做钟，后来做表，再后来做一切要量得准的东西。联盟的计量院设在这里，全岛的一秒钟由它说了算。正式的州旗是方的。
+      en: A white band parts the flag into green above and red below, with a white bell in the green corner. The canton's name means Bell Fell. A bell tower was built on the hilltop in 1430 to tell the hours and warn of snow to herdsmen scattered through the valleys; the winters are long, and farmers with idle hands mended clocks, then made them, then watches, then everything that has to be measured exactly. The Union's Institute of Metrology is here, and it says how long a second is for the whole island. The official flag is square.
+
+  - id: div_mczs01               # 罗胡拉克斯 Rohulaks
+    era: old
+    pattern: {zh: 斜分州旗, en: Cantonal banner parted per bend}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: diagonal, colors: ['#FFFFFF', '#1E5B3A', '#C6362C'], charge: clover, charge_color: '#1E5B3A'}
+    elements:
+      - {part: upper, color: '#FFFFFF', means: {zh: 白, en: White}, source: div_nyb354}
+      - {part: lower, color: '#1E5B3A', means: {zh: 背风山谷的草坡, en: The grass slopes of the sheltered valley}, source: div_mczs01}
+      - {part: band, color: '#C6362C', means: {zh: 邦联的朱红, en: 'The confederation''s vermilion'}, source: div_nyb354}
+      - {part: charge, charge: clover, color: '#1E5B3A', means: {zh: 州名「药草谷」的药草, en: 'The herb of the name, Herb Valley'}, source: poi_6ewsm0}
+    notes:
+      zh: 旗面斜分，左上白、右下绿，中间一道红色斜带，白色的一角里一株绿色的三叶草。州名是「药草谷」。这条山谷背风、向阳，1350 年修道院在坡上开了药圃，种了两百多种药草；修女们卖药膏的铺子就是三大药厂里最老的一家的前身。三叶草是药圃门楣上刻的那一株，药厂的人说它什么病也不治，只是好认。正式的州旗是方的。
+      en: Parted diagonally, white above and green below with a red band between, and a green clover in the white corner. The canton's name means Herb Valley. The valley is sheltered and sunny, and in 1350 a convent laid out a physic garden of more than two hundred herbs on its slope; the shop where the nuns sold their salves became the oldest of the three great drug houses. The clover is the one carved over the garden gate, and the chemists say it cures nothing and is only easy to recognise. The official flag is square.
+
+  - id: div_38xhb1               # 拉胡林 Rahulinn
+    era: middle
+    pattern: {zh: 四分州旗, en: Quartered cantonal banner}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: quartered, colors: ['#1E5B3A', '#FFFFFF', '#FFFFFF', '#1E5B3A', '#C6362C'], charge: dove, charge_color: '#FFFFFF'}
+    elements:
+      - {part: quarters, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: quarters, color: '#FFFFFF', means: {zh: 白, en: White}, source: div_nyb354}
+      - {part: disc, color: '#C6362C', means: {zh: 邦联的朱红, en: 'The confederation''s vermilion'}, source: div_nyb354}
+      - {part: charge, charge: dove, color: '#FFFFFF', means: {zh: 州名「和平堡」的和平, en: 'The peace of the name, Peace Castle'}, source: bld_sycs7j}
+    notes:
+      zh: 旗面四分，绿白相间，正中一个红色圆片，里面一只白鸽。州名是「和平堡」：1520 年湖两岸的两个山谷为一片草场打了三年，最后在湖北岸的堡里讲和，把堡改了名，四块旗面就是两家各让出来的两块地。从那以后，邦联各州有了争执都到这里来仲裁。2027 年联盟法院迁来，州里的人说不过是多了一桩生意。正式的州旗是方的。
+      en: Quartered green and white, with a white dove on a red disc in the middle. The canton's name means Peace Castle. In 1520 two valleys on either side of the lake fought three years over a pasture and made peace in the castle on the north shore, which they renamed; the four quarters are the two plots each side gave up. Ever since, the cantons have brought their quarrels here for arbitration, and when the Court of the Union moved in in 2027 the canton remarked that it was one more client. The official flag is square.
+
+  - id: div_n2xv76               # 图利阿利克 Tuliallik
+    era: new
+    pattern: {zh: 镶边州旗, en: Bordered cantonal banner}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: banner, division: bordure, colors: ['#C6362C', '#FFFFFF'], charge: geyser, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#C6362C', means: {zh: 火山的红, en: The red of the volcano}, source: nat_g7mqk0}
+      - {part: border, color: '#FFFFFF', means: {zh: 蒸汽和雪, en: Steam and snow}, source: poi_dtr7a8}
+      - {part: charge, charge: geyser, color: '#FFFFFF', means: {zh: 州名「火泉」：喷出地面的热泉, en: 'The Fire Spring of the name, the hot spring breaking from the ground'}, source: bld_8qaa5y}
+    notes:
+      zh: 红色旗面，四周一圈白边，正中一股白色的喷泉。州名是「火泉」，在图利瓦尔火山南麓的地热田上。十四州里只有这一面旗以红为底：1920 年设州时，州民大会说别的州的颜色是给长树的地方用的，这里长的是蒸汽。全州用地热取暖，冬天街上不积雪。2031 年火山喷发，州里撤走了四万人，一个也没有少。正式的州旗是方的。
+      en: A red field within a white border, with a white jet of water in the middle. The canton's name means Fire Spring, and it lies on the geothermal field at the southern foot of Tulivaar. It is the only one of the fourteen flags with a red field; when the canton was set up in 1920 its assembly said that the other cantons' colour was for places that grow trees and that this one grows steam. The whole canton is heated from the ground and its streets keep no snow in winter. When the volcano erupted in 2031, forty thousand people were moved out and not one was lost. The official flag is square.
+
+  - id: div_sb3x17               # 波希萨塔姆 Pohisatam
+    era: middle
+    pattern: {zh: 三道波纹的州旗, en: Cantonal banner of three wavy bars}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: wavy_bars, colors: ['#7248B6', '#FFFFFF'], count: 3, charge: anchor, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#7248B6', means: {zh: 极夜的天, en: The sky of the polar night}, source: nat_f8j8mv}
+      - {part: three bars, color: '#FFFFFF', means: {zh: 波希湾里的浮冰, en: The ice floes of Pohi Bay}, source: nat_f8j8mv}
+      - {part: charge, charge: anchor, color: '#FFFFFF', means: {zh: 北方港的锚, en: The anchor of the northern port}, source: poi_e6x94f}
+    notes:
+      zh: 紫色旗面，下半三道白色的波纹，上方一只白锚。州名是「北港」，邦联在北海岸的港口，1680 年开港。紫是极夜的天，冬天这里一个多月见不到太阳；三道波纹不是浪，是浮冰，每年十二月到四月进出港要破冰船开道。邦联湖海警卫队的总部在这里：一个内陆国家的海岸警卫队，只管这一段岸和几个湖。正式的州旗是方的。
+      en: A purple field with three white wavy bars in its lower half and a white anchor above. The canton's name means North Harbour, the confederation's port on the north coast, opened in 1680. The purple is the sky of the polar night, for the sun is not seen here for more than a month in winter, and the three bars are not waves but ice floes, since from December to April ships come and go behind an icebreaker. The Lake and Sea Guard has its headquarters here, the coast guard of an inland country, with this one shore and a few lakes to watch. The official flag is square.
+
+  - id: div_wnvg9a               # 伊达兰德 Idarand
+    era: middle
+    pattern: {zh: 镶边州旗, en: Bordered cantonal banner}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: banner, division: bordure, colors: ['#FFFFFF', '#1E5B3A'], charge: sun_rising, charge_color: '#C6362C'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 砾石滩和晨雾, en: The shingle beach and the morning mist}, source: div_wnvg9a}
+      - {part: border, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: charge, charge: sun_rising, color: '#C6362C', means: {zh: 州名「东岸」：从海上升起的太阳，朱红, en: 'The East Shore of the name, the sun rising from the sea, in vermilion'}, source: poi_r1y9sf}
+    notes:
+      zh: 白色旗面，四周一圈绿边，正中一轮从波浪上升起的红日。州名是「东岸」，邦联唯一朝东的海岸，全国只有这里的人看得见太阳从海里出来。1550 年山里的州合资在砾石滩上修了一座港，为的是不必借七镇同盟的码头卖奶酪。红、白、绿是邦联的三色，十四面州旗里只有这一面三色俱全而且各占一处。正式的州旗是方的。
+      en: A white field within a green border, with a red sun rising from waves in the middle. The canton's name means East Shore, the confederation's only coast that faces east, and the only place in the country where the sun is seen to rise from the sea. In 1550 the hill cantons clubbed together to build a harbour on the shingle so as to sell their cheese without hiring a quay from the Seven Towns. Red, white and green are the confederation's three colours, and of the fourteen flags this alone has all three, each in a place of its own. The official flag is square.
+
+  - id: div_6can3v               # 基维拉克斯 Kivilaks
+    era: middle
+    pattern: {zh: 方格州旗, en: Chequered cantonal banner}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: checky, colors: ['#1E5B3A', '#FFFFFF'], charge: tower, charge_color: '#FFFFFF'}
+    elements:
+      - {part: chequer, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: chequer, color: '#FFFFFF', means: {zh: 石墙的方块, en: The blocks of the stone walls}, source: div_6can3v}
+      - {part: charge, charge: tower, color: '#FFFFFF', means: {zh: 山口的石塔；「国家堡垒」的入口, en: 'The stone tower of the pass, the way in to the National Redoubt'}, source: poi_mxzvca}
+    notes:
+      zh: 满旗绿白方格，正中一个绿色圆片，里面一座白塔。州名是「石谷」。方格是石墙：这条山谷的田埂、羊圈和房基全用石块干垒，从高处看下去一格一格。塔是 1740 年修在山口的石塔，守的是东边进山的路；塔后面的山体里是邦联的指挥所，雷冯人叫它「国家堡垒」，州里的人被问起来只说山里有个水电站。正式的州旗是方的。
+      en: Chequered green and white all over, with a white tower on a green disc in the middle. The canton's name means Stone Valley. The chequer is its walls, for the field banks, sheepfolds and house footings of the valley are all of dry-laid stone and look like squares from above. The tower was built in the pass in 1740 to guard the road in from the east; in the mountain behind it lies the confederation's command post, the National Redoubt, of which the canton will say only that there is a power station in the hill. The official flag is square.
+
+  - id: div_70011m               # 科伊武拉克斯 Koivulaks
+    era: middle
+    pattern: {zh: 竖条州旗, en: Paly cantonal banner}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: paly, colors: ['#FFFFFF', '#1E5B3A', '#1E5B3A'], count: 6, charge: snowflake, charge_color: '#FFFFFF'}
+    elements:
+      - {part: pales, color: '#FFFFFF', means: {zh: 桦树的白树干, en: The white trunks of the birches}, source: nat_w834q4}
+      - {part: pales and disc, color: '#1E5B3A', means: {zh: 树干之间的林子, en: The wood between the trunks}, source: div_70011m}
+      - {part: charge, charge: snowflake, color: '#FFFFFF', means: {zh: 雪：越野滑雪的故乡, en: 'Snow, for the home of cross-country skiing'}, source: bld_ztj8mw}
+    notes:
+      zh: 六道竖条，白绿相间，正中一个绿色圆片，里面一片白色的雪花。州名是「桦谷」，竖条就是一排桦树的白树干。这里的孩子上学要穿过林子，冬天踩着滑雪板去；邦联的越野滑雪和冬季两项选手十个里有四个出自这条山谷。1420 年的州章上只有树，雪花是 1930 年办第一届滑雪节时加的。正式的州旗是方的。
+      en: Six upright stripes of white and green, with a white snowflake on a green disc in the middle. The canton's name means Birch Valley, and the stripes are a row of white birch trunks. Children here go to school through the wood, and in winter on skis; four in ten of the confederation's cross-country skiers and biathletes come from this one valley. The seal of 1420 had only the trees, and the snowflake was added for the first ski festival in 1930. The official flag is square.
+
+  - id: div_rf4syd               # 卡克斯耶尔夫 Kaksjärv
+    era: middle
+    pattern: {zh: 斜十字分的州旗, en: Cantonal banner parted per saltire}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: per_saltire, colors: ['#1E5B3A', '#FFFFFF', '#C6362C'], charge: cog, charge_color: '#FFFFFF'}
+    elements:
+      - {part: top and bottom, color: '#1E5B3A', means: {zh: 两湖之间的地峡, en: The isthmus between the two lakes}, source: div_rf4syd}
+      - {part: hoist and fly, color: '#FFFFFF', means: {zh: 州名里的两个湖，结了冰的样子, en: 'The two lakes of the name, as they look frozen'}, source: nat_cdkv1v}
+      - {part: disc, color: '#C6362C', means: {zh: 邦联的朱红, en: 'The confederation''s vermilion'}, source: div_nyb354}
+      - {part: charge, charge: cog, color: '#FFFFFF', means: {zh: 钟表里的齿轮, en: The wheel inside a watch}, source: poi_at6hxk}
+    notes:
+      zh: 旗面沿两条对角线分成四块，上下绿、左右白，正中一个红色圆片，里面一只白色的齿轮。州名是「双湖」：左右两块白是东西两个湖，冬天结了冰就是这个颜色，上下两块绿是夹在中间的地峡。地峡窄，田少，1490 年起家家做手艺；钟岭的表厂装配，这里做的是表里面看不见的零件。正式的州旗是方的。
+      en: Parted along both diagonals, green above and below and white at hoist and fly, with a white cogwheel on a red disc in the middle. The canton's name means Two Lakes; the white at either side is the western and the eastern lake as they look when frozen, and the green is the isthmus between. The isthmus is narrow and short of fields, and every household has had a craft since 1490; the watch houses of Kellovaar assemble, and what is made here are the parts inside a watch that nobody sees. The official flag is square.
+
+  - id: div_k1h5kj               # 苏西冯 Susivuon
+    era: old
+    pattern: {zh: 斜带州旗, en: Cantonal banner with a bend sinister}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: bend_sinister, colors: ['#1E5B3A', '#FFFFFF', '#7248B6'], charge: wolf, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper, color: '#1E5B3A', means: {zh: 峡湾两岸的云杉林, en: The spruce woods on the shores of the fjord}, source: nat_zeffkv}
+      - {part: band, color: '#FFFFFF', means: {zh: 苏西峡湾, en: The Susi Fjord}, source: nat_zeffkv}
+      - {part: lower, color: '#7248B6', means: {zh: 西北的晚天, en: The evening sky of the north-west}, source: div_k1h5kj}
+      - {part: charge, charge: wolf, color: '#FFFFFF', means: {zh: 州名里的狼, en: The wolf of the name}, source: div_k1h5kj}
+    notes:
+      zh: 一道白色斜带从旗杆下角伸向旗尾上角，上方是绿色，下方是紫色，绿色的一角里一头白狼。州名是「狼峡湾」，1270 年就有的渔村，十四州里最老的一个，也是邦联在西海岸唯一的出海口。白带是峡湾。狼是真有过的：峡湾结冰的冬天，狼从冰上过来叼羊，直到 19 世纪。如今州里靠水电和峡湾的游客，狼只剩旗上这一头。正式的州旗是方的。
+      en: A white band from the lower hoist to the upper fly, green above and purple below, with a white wolf in the green corner. The canton's name means Wolf Fjord; a fishing village since 1270, it is the oldest of the fourteen and the confederation's only outlet on the west coast. The white band is the fjord. The wolves were real, and in winters when the fjord froze they came over the ice for the sheep, down to the nineteenth century. The canton now lives by hydropower and the fjord's visitors, and the wolf on the flag is the last. The official flag is square.
+
+  - id: div_cqq05b               # 耶内姆 Jäänem
+    era: new
+    pattern: {zh: 八分州旗, en: Gyronny cantonal banner}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: gyronny, colors: ['#7248B6', '#FFFFFF', '#1E5B3A'], charge: star4, charge_color: '#FFFFFF'}
+    elements:
+      - {part: gyrons, color: '#7248B6', means: {zh: 苔原上的极光, en: The aurora over the tundra}, source: div_cqq05b}
+      - {part: gyrons, color: '#FFFFFF', means: {zh: 州名「冰岬」的冰, en: 'The ice of the name, Ice Cape'}, source: nat_kr9y1r}
+      - {part: disc, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: charge, charge: star4, color: '#FFFFFF', means: {zh: 北极星，雷达站对着的方向, en: 'The pole star, the way the radar station faces'}, source: poi_k2h93k}
+    notes:
+      zh: 旗面从中心分成八块，紫白相间，正中一个绿色圆片，里面一颗白色的四角星。州名是「冰岬」，苔原的尽头，1900 年才设州。八块轮转的旗面是风：这里一年三百天刮大风，风电场的叶片就是这样转的。四角星是北极星，岬角上的雷达站朝着它看。州府只有一条主街，从港口一直通到雷达站的大门。正式的州旗是方的。
+      en: Parted from the centre into eight wedges of purple and white, with a four-pointed white star on a green disc in the middle. The canton's name means Ice Cape, the end of the tundra, and it became a canton only in 1900. The eight turning wedges are the wind, which blows hard three hundred days a year and turns the blades of the wind farm just so. The star is the pole star, towards which the radar station on the cape looks. Its chief town has one main street, which runs from the harbour to the gate of the radar station. The official flag is square.
+
+  - id: div_5ry3fa               # 波罗通图尔 Porotuntur
+    era: new
+    pattern: {zh: 上缘横条的州旗, en: Cantonal banner with a chief}
+    inherits: {from: div_nyb354, element: colours}
+    flag: {layout: chief, colors: ['#7A5C3E', '#7248B6', '#FFFFFF'], charge: reindeer, charge_color: '#FFFFFF', charge_in: ground}
+    elements:
+      - {part: field, color: '#7A5C3E', means: {zh: 夏末冻原的褐色, en: The brown of the tundra in late summer}, source: div_5ry3fa}
+      - {part: chief, color: '#7248B6', means: {zh: 极光, en: The aurora}, source: poi_s2vnaa}
+      - {part: line, color: '#FFFFFF', means: {zh: 地平线上的雪, en: The snow on the skyline}, source: nat_n7y2nh}
+      - {part: charge, charge: reindeer, color: '#FFFFFF', means: {zh: 州名里的驯鹿, en: The reindeer of the name}, source: bld_fs3t5h}
+    notes:
+      zh: 褐色旗面，上缘一道紫色横条，下面压一条白线，褐底上一头白色的驯鹿。州名是「驯鹿冻原」，邦联人口最少的州，鹿比人多三倍。褐是夏末的冻原，紫是极光，白线是天边的雪。牧鹿人一年赶着鹿群走两趟，九月在驯鹿集市上分群。州里的稀土矿是另一笔收入，州民大会每年表决一次要不要再开一个矿坑。正式的州旗是方的。
+      en: A brown field with a purple band along the top over a white line, and a white reindeer on the brown. The canton's name means Reindeer Tundra, the least peopled of the cantons, with three times as many deer as people. The brown is the tundra in late summer, the purple the aurora and the white line the snow on the skyline. The herders move the deer twice a year and sort the herds at the Reindeer Market in September. The rare-earth mine is its other income, and the assembly votes each year on whether to open another pit. The official flag is square.
+
+  # ------------------------------------------------------------------ Revon: parties
+  - id: pty_5zdf8e               # 雷冯人民党 Revon People's Party
+    era: logo
+    pattern: {zh: 拱形标志旗, en: Logo flag with an arch}
+    flag: {layout: arc, colors: ['#1E5B3A', '#FFFFFF', '#C6362C'], charge: fir, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1E5B3A', means: {zh: 邦联的云杉绿, en: 'The confederation''s spruce green'}, source: div_nyb354}
+      - {part: arch, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_5zdf8e}
+      - {part: line, color: '#C6362C', means: {zh: 邦联的朱红, en: 'The confederation''s vermilion'}, source: div_nyb354}
+      - {part: charge, charge: fir, color: '#FFFFFF', means: {zh: 云杉, en: The spruce}, source: pty_5zdf8e}
+    notes:
+      zh: 绿色旗面，一道白色的拱从底边升起，拱下一棵白色的云杉，下面一条红线。颜色全照邦联旗。党是「中立倡议」的发起者之一，旗上不画誓约之手，因为那只手属于邦联；它画一棵树，说的是根。
+      en: A green field with a white arch rising from the foot, a white spruce under it and a red line beneath. The colours are the confederation's. The party is one of the sponsors of the Neutrality Initiative; it does not show the oath hand, which belongs to the confederation, and draws a tree instead, meaning roots.
+
+  - id: pty_wmv0eg               # 雷冯自由民主党 Free Democratic Party of Revon
+    era: logo
+    pattern: {zh: 飘带标志旗, en: Logo flag with a sweep}
+    flag: {layout: swoosh, colors: ['#2B6CB0', '#FFFFFF'], charge: arrow_up, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#2B6CB0', means: {zh: 党色蓝, en: 'The party''s blue'}, source: pty_wmv0eg}
+      - {part: sweep, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_wmv0eg}
+      - {part: charge, charge: arrow_up, color: '#FFFFFF', means: {zh: 向上的箭头, en: The arrow pointing up}, source: pty_wmv0eg}
+    notes:
+      zh: 蓝色旗面，一道白色的飘带从旗杆下角扬向旗尾上角，左上方一支向上的白箭头。这是工商界的党，要留在联盟，但四项议定书一项也不让。箭头是出口额。
+      en: A blue field with a white sweep rising from the lower hoist to the upper fly and a white arrow pointing up above it. This is the party of business, which wants to stay in the Union and yield none of the four protocols. The arrow is the export figures.
+
+  - id: pty_ca3nrp               # 雷冯社会民主党 Social Democratic Party of Revon
+    era: logo
+    pattern: {zh: 方徽标志旗, en: Logo flag with a badge}
+    flag: {layout: badge, colors: ['#C8323C', '#FFFFFF'], charge: rose, charge_color: '#C8323C'}
+    elements:
+      - {part: field, color: '#C8323C', means: {zh: 社会民主党人的红, en: 'The social democrats'' red'}, source: pty_af86mg}
+      - {part: badge, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_ca3nrp}
+      - {part: charge, charge: rose, color: '#C8323C', means: {zh: 玫瑰, en: The rose}, source: pty_af86mg}
+    notes:
+      zh: 红色旗面，正中一块白色的圆角方徽，里面一朵红玫瑰。邦联的社会民主党是坚定的联邦派，在联邦委员会的七个席位里占两个，管内政和外交。
+      en: A red field with a white rounded badge holding a red rose. The confederation's social democrats are firm federalists and hold two of the seven seats on the Federal Council, the interior and foreign affairs.
+
+  - id: pty_4w38jx               # 中间党 Centre Party
+    era: logo
+    pattern: {zh: 同心圆标志旗, en: Logo flag of rings}
+    flag: {layout: rings, colors: ['#E08A1E', '#FFFFFF', '#E08A1E'], charge: clover, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field and centre, color: '#E08A1E', means: {zh: 党色橙, en: 'The party''s orange'}, source: pty_4w38jx}
+      - {part: ring, color: '#FFFFFF', means: {zh: 白环, en: The white ring}, source: pty_4w38jx}
+      - {part: charge, charge: clover, color: '#FFFFFF', means: {zh: 三叶草：小州、教会和州权, en: 'The clover: the small cantons, the churches and cantonal rights'}, source: pty_4w38jx}
+    notes:
+      zh: 橙色旗面，正中一个白环，环心又是橙色，里面一株白色的三叶草。圆心就是「中间」。三片叶子是党的三样东西：小州、教会和州权。它在人民院只有 22 席，在每州两席的州院却是第一大党。
+      en: An orange field with a white ring whose centre is orange again and holds a white clover. The centre of the rings is the centre of its name. The three leaves are its three causes, the small cantons, the churches and cantonal rights. It has only 22 seats in the lower house and is the largest party in the Council of Cantons, where every canton has two.
+
+  - id: pty_4ey903               # 雷冯绿党 Greens of Revon
+    era: logo
+    pattern: {zh: 弧线标志旗, en: Logo flag with a curve}
+    flag: {layout: diagonal, edge: curve, colors: ['#2E9E5B', '#FFFFFF'], charge: sunflower, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper, color: '#2E9E5B', means: {zh: 绿党的绿, en: 'The Greens'' green'}, source: pty_fegqmq}
+      - {part: lower, color: '#FFFFFF', means: {zh: 雪坡, en: The snow slope}, source: pty_4ey903}
+      - {part: charge, charge: sunflower, color: '#FFFFFF', means: {zh: 向日葵, en: The sunflower}, source: pty_fegqmq}
+    notes:
+      zh: 绿色旗面，右下方一片白色沿弧线升起，左上角一朵白色的向日葵。白色是一面雪坡：党是为了反对在冰川上修滑雪缆车成立的，那场公决它赢了。
+      en: A green field with white rising along a curve from the lower hoist and a white sunflower in the upper hoist. The white is a snow slope; the party was founded to stop a ski lift being built on a glacier, and won that referendum.
+
+  - id: pty_t0885s               # 中立行动 Neutrality Action
+    era: logo
+    pattern: {zh: 镶边盾徽旗, en: Bordered flag with a shield}
+    flag: {layout: banner, division: bordure, colors: ['#111111', '#FFFFFF'], charge: shield_plain, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#111111', means: {zh: 黑, en: Black}, source: pty_t0885s}
+      - {part: border and shield, charge: shield_plain, color: '#FFFFFF', means: {zh: 白：一面什么也不画的盾，武装中立, en: 'White: a shield with nothing on it, armed neutrality'}, source: pty_t0885s}
+    notes:
+      zh: 黑色旗面，四周一圈白边，正中一面空白的白盾。这是只有一个议题的党：退出联盟，恢复完全中立。盾是 1721 年宣布武装中立时就有的说法，「只挡，不刺」。黑白两色，是不想同任何别的党像。
+      en: A black field within a white border, with a plain white shield in the middle. This is a party of one issue, leaving the Union and restoring full neutrality. The shield goes back to the declaration of armed neutrality in 1721, 'to ward, not to strike'. It chose black and white so as to look like no other party.
+
+  # ------------------------------------------------------------------ Revon: organisations
+  - id: org_yj59ff               # 雷冯工会同盟
+    era: modern
+    pattern: {zh: 飘带工会旗, en: Trade-union flag with a sweep}
+    flag: {layout: swoosh, colors: ['#C6362C', '#FFFFFF'], charge: two_hands, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#C6362C', means: {zh: 邦联的朱红, en: 'The confederation''s vermilion'}, source: div_nyb354}
+      - {part: sweep, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_yj59ff}
+      - {part: charge, charge: two_hands, color: '#FFFFFF', means: {zh: 握在一起的两只手, en: Two hands clasped}, source: org_yj59ff}
+    notes:
+      zh: 红色旗面，一道白色的飘带从旗杆下角扬起，左上方两只握在一起的白手。邦联的工会很少罢工，靠的是行业里的「劳动和平」协议；握手就是那份协议。
+      en: A red field with a white sweep rising from the lower hoist and two white hands clasped above it. The confederation's unions seldom strike and rely on the 'labour peace' agreements of each trade, and the handshake is that agreement.
+
+  - id: org_e9gb55               # 银行家协会
+    era: founding
+    pattern: {zh: 盾徽旗, en: Flag with a shield of arms}
+    flag: {layout: shield, colors: ['#1E5B3A', '#1E5B3A', '#FFFFFF', '#E3B23C'], charge: key, charge_color: '#1E5B3A'}
+    elements:
+      - {part: field, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: shield, color: '#FFFFFF', means: {zh: 银白的盾, en: The silver-white shield}, source: org_e9gb55}
+      - {part: rim, color: '#E3B23C', means: {zh: 金边, en: The gold rim}, source: org_e9gb55}
+      - {part: charge, charge: key, color: '#1E5B3A', means: {zh: 钥匙：保密, en: 'The key, for secrecy'}, source: org_e9gb55}
+    notes:
+      zh: 绿色旗面，正中一面金边的白色盾牌，盾上一把绿色的钥匙。协会代表库尔达西尔德的私人银行。钥匙是保险柜的，也是银行保密的：入盟时四项议定书里的一项，保的就是它。
+      en: A green field with a gold-rimmed white shield bearing a green key. The association speaks for the private banks of Kuldasild. The key is that of a strongbox and of banking secrecy, which one of the four protocols of accession exists to protect.
+
+  - id: org_26xn0d               # 制药工业联合会
+    era: modern
+    pattern: {zh: 偏心圆旗, en: Flag with a disc towards the hoist}
+    flag: {layout: offset_disc, colors: ['#1E5B3A', '#FFFFFF'], charge: sprout, charge_color: '#1E5B3A'}
+    elements:
+      - {part: field, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: disc, color: '#FFFFFF', means: {zh: 一粒药片, en: A tablet}, source: org_26xn0d}
+      - {part: charge, charge: sprout, color: '#1E5B3A', means: {zh: 药草的芽, en: The shoot of a herb}, source: org_26xn0d}
+    notes:
+      zh: 绿色旗面，靠旗杆一侧一个白色圆片，里面一株绿色的幼芽。圆片是一粒药片，芽是药草谷修道院药圃里的药草：罗胡拉克斯三大药厂都从那里起家。
+      en: A green field with a white disc towards the hoist and a green shoot on it. The disc is a tablet and the shoot a herb from the convent's physic garden in Rohulaks, where all three of the great drug houses began.
+
+  - id: org_qhwq91               # 钟表与精密工业协会
+    era: modern
+    pattern: {zh: 八分表盘旗, en: 'Gyronny flag, a dial'}
+    flag: {layout: gyronny, colors: ['#1E5B3A', '#FFFFFF', '#C6362C'], charge: cog, charge_color: '#FFFFFF'}
+    elements:
+      - {part: gyrons, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: gyrons, color: '#FFFFFF', means: {zh: 白：表盘的刻度, en: 'White, the divisions of a dial'}, source: org_qhwq91}
+      - {part: disc, color: '#C6362C', means: {zh: 邦联的朱红, en: 'The confederation''s vermilion'}, source: div_nyb354}
+      - {part: charge, charge: cog, color: '#FFFFFF', means: {zh: 表里的齿轮, en: The wheel inside a watch}, source: org_qhwq91}
+    notes:
+      zh: 旗面从中心分成八块，绿白相间，正中一个红色圆片，里面一只白色的齿轮。八块是表盘的刻度。协会给钟岭和双湖的表厂、仪器厂发「雷冯制造」的印记，规矩是机芯得有六成在邦联境内做。
+      en: Parted from the centre into eight wedges of green and white, with a white cogwheel on a red disc in the middle. The wedges are the divisions of a dial. The association grants the mark 'Made in Revon' to the watch and instrument houses of Kellovaar and Kaksjärv, on the rule that six-tenths of a movement be made inside the confederation.
+
+  - id: org_bkmc4p               # 雷冯福音教会
+    era: founding
+    pattern: {zh: 教会十字旗, en: Church flag with a centred cross}
+    flag: {layout: greek_cross, colors: ['#1E5B3A', '#FFFFFF'], charge: dove, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: cross, color: '#FFFFFF', means: {zh: 白色的等臂十字, en: The white cross of equal arms}, source: org_bkmc4p}
+      - {part: charge, charge: dove, color: '#FFFFFF', means: {zh: 鸽子, en: The dove}, source: org_bkmc4p}
+    notes:
+      zh: 绿色旗面，正中一个白色的等臂十字，左上角一只白鸽。福音教会按州组织，各州的教会自己选牧师、自己定礼仪，全国只有一个协调的议会和这面共用的旗。
+      en: A green field with a white cross of equal arms and a white dove in the upper hoist. The Evangelical Church is organised by canton; each cantonal church chooses its own ministers and settles its own worship, and all they share is a co-ordinating synod and this flag.
+
+  - id: org_0zapa0               # 天主教教区联合会
+    era: founding
+    pattern: {zh: 上缘横条教会旗, en: Church flag with a chief}
+    flag: {layout: chief, colors: ['#FFFFFF', '#C6362C', '#E3B23C'], charge: keys_crossed, charge_color: '#C6362C', charge_in: ground}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_0zapa0}
+      - {part: chief, color: '#C6362C', means: {zh: 邦联的朱红, en: 'The confederation''s vermilion'}, source: div_nyb354}
+      - {part: line, color: '#E3B23C', means: {zh: 黄, en: Yellow}, source: org_0zapa0}
+      - {part: charge, charge: keys_crossed, color: '#C6362C', means: {zh: 交叉的钥匙, en: The crossed keys}, source: org_0zapa0}
+    notes:
+      zh: 白色旗面，上缘一道红色横条，下面压一条黄线，白底上一对交叉的红钥匙。邦联的天主教徒多在湖区和东部的几个州。联合会管的是各教区共同的学校和医院，主教的任命不归它。
+      en: A white field with a red band along the top over a yellow line, and a pair of crossed red keys on the white. The confederation's Catholics live mostly in the lake cantons and the east. The federation runs the schools and hospitals the dioceses hold in common and has no say in the naming of bishops.
+
+  - id: org_g8axc5               # 《联邦报》
+    era: modern
+    pattern: {zh: 条纹报头旗, en: Masthead flag of stripes}
+    flag: {layout: stripes, colors: ['#FFFFFF', '#1A1A1A', '#1E5B3A'], count: 9, charge: quill, charge_color: '#FFFFFF'}
+    elements:
+      - {part: stripes, color: '#FFFFFF', means: {zh: 纸, en: Paper}, source: org_g8axc5}
+      - {part: stripes, color: '#1A1A1A', means: {zh: 一行一行的铅字, en: Lines of type}, source: org_g8axc5}
+      - {part: canton, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: charge, charge: quill, color: '#FFFFFF', means: {zh: 羽毛笔, en: The quill}, source: org_g8axc5}
+    notes:
+      zh: 九道黑白相间的细条，左上角一块绿色方角，里面一支白色的羽毛笔。黑白条是一行一行的铅字。《联邦报》以不登照片出名，直到 1990 年代头版才有了第一张；每次全民公决前，它把正反两方的理由各登一整版，字数相同。
+      en: Nine thin stripes of white and black, with a green canton holding a white quill. The stripes are lines of type. The paper was known for printing no photographs and put its first on the front page only in the 1990s; before each referendum it gives the two sides a full page each, to the same number of words.
+
+  - id: org_2fe7hq               # 雷冯广播电视
+    era: logo
+    pattern: {zh: 同心圆台标旗, en: Station flag of rings}
+    flag: {layout: rings, colors: ['#1E5B3A', '#FFFFFF', '#1E5B3A'], charge: lightning, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field and centre, color: '#1E5B3A', means: {zh: 邦联的绿, en: 'The confederation''s green'}, source: div_nyb354}
+      - {part: ring, color: '#FFFFFF', means: {zh: 电波, en: The wave}, source: org_2fe7hq}
+      - {part: charge, charge: lightning, color: '#FFFFFF', means: {zh: 电, en: The spark}, source: org_2fe7hq}
+    notes:
+      zh: 绿色旗面，正中一个白环，环心是绿色，里面一道白色的闪电。台里用哈尔维语播音，各州的方言节目各占固定的钟点；经费靠收视费，收不收由全民公决定过三回，三回都保住了。
+      en: A green field with a white ring, its centre green again and holding a white flash. The service broadcasts in Halvic, with fixed hours for programmes in the dialects of the cantons. It lives on a licence fee that has been put to referendum three times and survived all three.
+
+  - id: org_b8tbkz               # 中立行动协会
+    era: modern
+    pattern: {zh: 镶边盾徽旗, en: Bordered flag with a shield}
+    flag: {layout: banner, division: bordure, colors: ['#FFFFFF', '#1A1A1A'], charge: shield_plain, charge_color: '#1A1A1A'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_b8tbkz}
+      - {part: border and shield, charge: shield_plain, color: '#1A1A1A', means: {zh: 黑：一面空白的盾, en: 'Black, a plain shield'}, source: pty_t0885s}
+    notes:
+      zh: 白色旗面，四周一圈黑边，正中一面空白的黑盾。这是中立行动党的旗反过来的颜色：协会比党早成立，管征集签名，党管参选。2050 年「中立倡议」的十万个签名就是它征来的。
+      en: A white field within a black border, with a plain black shield in the middle. It is the flag of the Neutrality Action party with the colours reversed; the association is the older of the two and gathers signatures, while the party stands for election. The hundred thousand signatures of the Neutrality Initiative of 2050 were its work.
+
+  - id: org_dp5rre               # 高山俱乐部
+    era: founding
+    pattern: {zh: 山峰天际线会旗, en: Club flag with a skyline of peaks}
+    flag: {layout: horizon, edge: peaks, colors: ['#C6362C', '#FFFFFF'], charge: ibex, charge_color: '#FFFFFF'}
+    elements:
+      - {part: sky, color: '#C6362C', means: {zh: 邦联的朱红, en: 'The confederation''s vermilion'}, source: div_nyb354}
+      - {part: peaks, color: '#FFFFFF', means: {zh: 雪峰, en: The snow peaks}, source: org_dp5rre}
+      - {part: charge, charge: ibex, color: '#FFFFFF', means: {zh: 岩羊, en: The ibex}, source: org_dp5rre}
+    notes:
+      zh: 红色旗面，底部一排白色的山峰，左上方一头白色的岩羊。俱乐部在山里修了两百多座木屋，谁都可以住，会员便宜一半。红底白徽，山里的人老远就认得出：木屋的窗板刷的是同一种红。
+      en: A red field with a row of white peaks along the foot and a white ibex in the upper hoist. The club has built more than two hundred huts in the mountains, open to anyone and half price to members. White on red is seen a long way off in the hills, and the shutters of the huts are painted the same red.

@@ -1,0 +1,1207 @@
+# Armed forces (M229): Republic of Stroomland (div_xrstms). The republic keeps 8,600 people of its own under arms (the
+# Republican Guard, the Coast Guard and the staff of the volunteer Reserve Army); the 24,500 others are Union forces whose
+# headquarters are here, and since a parent must serve the same state each of them stands at the top (L0) of a tree of
+# its own: the Eastern Army, the Cyber and Unmanned Systems Command and the 3rd Fleet. In operations all three answer to
+# headquarters in Vellamaa, as their cards say. The Union forces share one ladder of ranks and one uniform; so do the
+# Republic's own forces in ranks, with a dress of their own. The Eastern Army's defence zone and the 3rd Fleet's divide
+# the 20 cities between them; the districts of the Coast Guard and the Reserve Army lie over them.
+forces:
+  - id: mil_8xne93
+    state: div_xrstms
+    type: army
+    names: {zh: "联盟东部军", en: "Union Eastern Army"}
+    founded: "2019.10"
+    hq: poi_zmj055
+    zone: [div_zs28fe, div_rdd87j, div_e3wj8a, div_5rx1zd, div_n4ys1g, div_befvz6, div_2hh9en, div_mjrv3v, div_r4chm0, div_8vcx74, div_6v7n7q, div_qm7byj, div_b20ab6, div_0dcy4f, div_63w08w]
+    colour: "#6E7F4F"
+    garrisons: [poi_zmj055, poi_6h83pz]
+    strength: 12500
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "罗斯马里·丁曼", en: "Roosmarie Duunman"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "泰乌沃·凯斯莱耶尔夫", en: "Teuvo Kaislejärv"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "林斯克·蒂尔森", en: "Rinske Tillsen"}
+      - title: {zh: "作战处处长", en: "Head of Operations"}
+        name: {zh: "海恩·盖尔斯廷加", en: "Hein Gerstinga"}
+      - title: {zh: "情报处处长", en: "Head of Intelligence"}
+        name: {zh: "伊尔马塔尔·罗塔马", en: "Ilmatar Routamaa"}
+      - title: {zh: "后勤与铁路运输处处长", en: "Head of Logistics and Rail Movement"}
+        name: {zh: "尼科拉斯·奥特斯特拉", en: "Nikolaas Otterstra"}
+      - title: {zh: "工程与堤防支援处处长", en: "Head of Engineering and Dike Support"}
+        name: {zh: "卡塔里纳·迪克胡克", en: "Katarina Diekhoek"}
+      - title: {zh: "军法处处长", en: "Head of the Legal Branch"}
+        name: {zh: "西纳·奥克萨萨尔姆", en: "Siina Oksasalm"}
+      - title: {zh: "军医处处长", en: "Chief Medical Officer"}
+        name: {zh: "塔内尔·伊尔韦斯拉克斯", en: "Taaniel Ilveslaks"}
+      - title: {zh: "随军牧师长", en: "Senior Chaplain"}
+        name: {zh: "特里斯坦·埃丁加", en: "Tristan Eddinga"}
+      - title: {zh: "东部军军士长", en: "Command Sergeant Major"}
+        name: {zh: "丹·盖尔布兰德森", en: "Daan Gerbrandsen"}
+    motto: {zh: "平地上，我们就是山", en: "On the plain, we are the hills"}
+    honours:
+      - {zh: "堤坝十字（集体，2039，二月风暴守堤）", en: "Dike Cross (collective, 2039; the dikes in the February storm)"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（联盟蓝底，金色圆盘上四支白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
+      en: "A dark grey-green service uniform, the old stand collar turned down, with the Union badge on the left sleeve (a gold disc with four white oars on Union blue) and a small flag of the wearer's own country on the right; a beret whose badge backing shows the branch (green for infantry, black for armour, red for artillery, purple for cyber, white for medical, dark blue for space, sky blue for the air force)."
+      prompt: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars, a dark beret"
+    equipment:
+      zh: "主战坦克约九十辆，步兵战车约二百五十辆，无人战斗车一百一十辆（装甲营和机械化营每营一个连），火箭炮三十六门，陆基导弹发射车二十四辆，另有一个工兵架桥分队和两千套堤防抢险器材。"
+      en: "About 90 main battle tanks, 250 infantry fighting vehicles, 110 unmanned combat vehicles (a company in every armoured and mechanised battalion), 36 rocket launchers, 24 land-based missile launchers, an engineer bridging detachment and two thousand sets of dike-repair gear."
+    notes:
+      zh: "东部军管着共和国境内的四个联盟陆军旅，一万两千五百人，司令部在斯滕堡城墙门区那栋石头楼的里进，旧要塞已经让给了游客。它在作战上听设在联盟区的[[mil_161dbn]]指挥，演习和值班由[[mil_0bqn23]]排定，西边的同级单位是[[mil_smfhnc]]；补给走[[mil_nspkpq]]的铁路仓库。2019 年《西尼拉海条约》签字以后，原共和国陆军的三个旅换了臂章，法尔肯诺德并进来两个营，2027 年起又有了雷冯的志愿兵，如今官兵里共和国人约占一半，点名用两种语言，骂人用三种。全岛最平的地方无险可守，它的本事是机动和铁路：命令下达四十八小时以内，任何一个旅都要能在本岛另一头下车。二月风暴那年它有六千人在堤上，从此水利总署的汛期值班表上固定留着它的一个座位。现任司令是[[per_jmnx7w]]。"
+      en: "The Eastern Army runs the four Union land brigades in the republic, 12,500 people, from the inner part of a stone building in Steenborg's Rampart Gate District; the old fortress has been left to the tourists. It answers for operations to the [[mil_161dbn]] in the Union District, takes its exercise and duty calendar from the [[mil_0bqn23]], has the [[mil_smfhnc]] as its opposite number and is supplied from the rail depots of the [[mil_nspkpq]]. After the Treaty of Sinilahe in 2019 the three brigades of the old national army changed their sleeve badges, two battalions came in from Valkenoord, and from 2027 volunteers arrived from Revon; today about half its people are citizens of the republic, the roll is called in two languages and the swearing is done in three. The flattest country on the island offers nothing to hide behind, so its craft is movement and the railway, and within forty-eight hours of an order any brigade must be stepping off the train at the other end of the island. In the year of the February storm it had six thousand people on the dikes, and since then the Water Authority has kept a chair for it in the flood-season duty room. Its commander is [[per_jmnx7w]]."
+
+  - id: mil_ypt38h
+    state: div_xrstms
+    parent: mil_8xne93
+    type: brigade
+    names: {zh: "联盟第4装甲旅", en: "Union 4th Armoured Brigade"}
+    aliases: {zh: ["联盟第 4 装甲旅"]}
+    founded: "2019.10"
+    hq: div_4j1q8f
+    garrisons: [poi_6h83pz]
+    strength: 2500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "塞韦里·安库拉凯宁", en: "Severi Ankurakainen"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "拉拉·斯哈佩马", en: "Lara Schaapema"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "莱莫·考拉凯斯泰", en: "Lemmo Kaurakeste"}
+      - title: {zh: "旅军士长", en: "Brigade Sergeant Major"}
+        name: {zh: "瓦尔托·佩莱凯宁", en: "Valto Pöllökainen"}
+    motto: {zh: "慢慢装，快快走", en: "Load slowly, leave fast"}
+    equipment:
+      zh: "主战坦克八十八辆，履带式步兵战车四十辆，无人战斗车三十辆，自行榴弹炮十二门，扫雷坦克六辆；进城路段一律换橡胶履带垫。"
+      en: "88 main battle tanks, 40 tracked infantry fighting vehicles, 30 unmanned combat vehicles, 12 self-propelled howitzers and six mine-clearing tanks; rubber track pads are fitted for every stretch through town."
+    notes:
+      zh: "第 4 装甲旅是联盟陆军里唯一的装甲旅，前身是共和国陆军的装甲旅，停车场占着城墙门区的东半边。旅部和[[mil_bjehzh]]住在斯滕堡，[[mil_56d3f3]]在海德坎普的射手田区，两地相隔不到两小时，坦克去靶场走城外的专用路。它的编制里有工兵、炮兵和维修各一个连，去年一年开坏的变速箱比靶场打掉的靶子还让人心疼，维修连因此最受尊重。旅长[[per_zz1gg7]]是韦拉马人，家乡连一块够坦克掉头的平地都没有。每年十月旅里同[[mil_w1g10n]]换一个连过冬，回来的人都说西边的山让炮塔没法转身。"
+      en: "The 4th is the only armoured brigade in the Union's land forces. It grew out of the armoured brigade of the republic's old army, and its vehicle park takes up the eastern half of the Rampart Gate District. Brigade headquarters and the [[mil_bjehzh]] live in Steenborg and the [[mil_56d3f3]] in Heidekamp's Marksman Camp District, less than two hours away; tanks bound for the range use a road of their own outside the towns. It has a company each of engineers, gunners and fitters, and since last year's broken gearboxes hurt more than anything lost on the range, the fitters are the most respected people in the brigade. Its commander, [[per_zz1gg7]], is from Vellamaa, from a valley without enough flat ground to turn a tank round. Every October the brigade swaps a company for the winter with the [[mil_w1g10n]], and those who come back all say that the western hills leave no room to traverse a turret."
+
+  - id: mil_bjehzh
+    state: div_xrstms
+    parent: mil_ypt38h
+    type: battalion
+    names: {zh: "联盟第41装甲营", en: "Union 41st Armoured Battalion"}
+    aliases: {zh: ["联盟第 41 装甲营"]}
+    founded: "2019.10"
+    hq: div_4j1q8f
+    strength: 950
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "西蒙·范维滕瓦特尔", en: "Simon van Wittenwater"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "苏萨纳·宰林", en: "Susanna Zeiling"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "鲁诺·韦雷耶拉", en: "Runo Veräjela"}
+    motto: {zh: "先听发动机", en: "Listen to the engine first"}
+    equipment:
+      zh: "主战坦克四十四辆，步兵战车十四辆，无人战斗车一个连十二辆，抢修坦克四辆。"
+      en: "44 main battle tanks, 14 infantry fighting vehicles, a company of 12 unmanned combat vehicles and four recovery tanks."
+    notes:
+      zh: "第 41 装甲营驻斯滕堡城北，三个坦克连、一个无人战斗车连和一个支援连，九百五十人。新车长头一个月不许开炮，只坐在车库里听发动机，听出哪一缸不对才算入门，这个规矩是共和国陆军时代一位机修上士留下来的。营里每星期一轮着做四国的饭，轮到雷冯周的黑麦粥，剩得最多。2045 年它在海德坎普第一次用一个人带四辆无人战斗车完成夜间渡河，裁判组为该给谁记分争了两天。营长是[[per_cm4xws]]。"
+      en: "The 41st Armoured Battalion is stationed in the north of Steenborg: three tank companies, a company of unmanned combat vehicles and a support company, 950 people. For their first month new tank commanders are not allowed to fire; they sit in the garage listening to engines, and only when they can tell which cylinder is wrong are they let in, a rule left by a staff sergeant fitter of the old national army. On Mondays the cookhouse takes the four countries in turn, and most is left over in the week of Revon's rye porridge. At Heidekamp in 2045 it was the first unit to cross a river at night with one person leading four unmanned vehicles, and the umpires argued for two days over who should get the points. The commanding officer is [[per_cm4xws]]."
+
+  - id: mil_56d3f3
+    state: div_xrstms
+    parent: mil_ypt38h
+    type: battalion
+    names: {zh: "联盟第42装甲营", en: "Union 42nd Armoured Battalion"}
+    aliases: {zh: ["联盟第 42 装甲营"]}
+    founded: "2019.12"
+    hq: div_fepwz1
+    garrisons: [poi_6h83pz]
+    strength: 950
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "利德韦·斯皮盖尔曼", en: "Lidewei Spiegelman"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "亨里克·绍科科斯克", en: "Henrik Saukkokosk"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "佩平·包克斯特拉", en: "Pepien Baukstra"}
+    motto: {zh: "荒原上没有近路", en: "There are no short cuts on the heath"}
+    equipment:
+      zh: "主战坦克四十四辆，步兵战车十四辆，无人战斗车十二辆；兼管训练场的靶车和一套坦克模拟器。"
+      en: "44 main battle tanks, 14 infantry fighting vehicles and 12 unmanned combat vehicles; it also looks after the range's target vehicles and a set of tank simulators."
+    notes:
+      zh: "第 42 装甲营住在海德坎普的射手田区，出门就是[[poi_6h83pz]]，因此每年要给全岛来打靶的部队当三十多个星期的陪练，扮过的「敌人」比自己的番号多。它最熟悉荒原的脾气：八月石楠开花时尘土最大，二月冻土能撑住坦克，三月就不能了。五月以前三号谷地不许开炮，夜鹰孵蛋，营里把这条印在每个车长的地图上。2042 年那场冰雹砸坏了附近的光伏田，全营停训三天，帮索讷费尔德的人捡玻璃。营长[[per_mr24s3]]要求每辆车上都放一把扫帚，进村以前先把路上的泥扫干净。"
+      en: "The 42nd Armoured Battalion lives in Heidekamp's Marksman Camp District with the [[poi_6h83pz]] at its gate, so for more than thirty weeks a year it plays the opposition for units from all over the island and has been more enemies than it can count. Nobody knows the heath's moods better: dust is worst in August when the heather flowers, frozen ground will carry a tank in February and will not in March. No guns may be fired in Valley Three before the end of May because the nightjars are sitting, and the battalion prints that on every commander's map. When the hailstorm of 2042 smashed the solar fields nearby, it stopped training for three days to help the people of Sonneveld pick up the glass. [[per_mr24s3]], who commands it, has a broom carried on every vehicle so that the mud is swept off the road before they drive on into a village."
+
+  - id: mil_nmrha4
+    state: div_xrstms
+    parent: mil_8xne93
+    type: brigade
+    names: {zh: "联盟第5机械化旅", en: "Union 5th Mechanised Brigade"}
+    aliases: {zh: ["联盟第 5 机械化旅"]}
+    founded: "2019.12"
+    hq: div_xa7rm4
+    strength: 2500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "埃米尔·维尔盖斯马", en: "Emiel Wilgesma"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "因卡·弗卢丁", en: "Inka Vloeding"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "伊阿·库尔德内姆", en: "Iia Kuldenem"}
+      - title: {zh: "旅军士长", en: "Brigade Sergeant Major"}
+        name: {zh: "汉塔·拉诺西", en: "Hanta Ranosy"}
+    motto: {zh: "坏了就修，修好再走", en: "If it breaks we mend it, then we move"}
+    equipment:
+      zh: "轮式步兵战车一百一十辆，无人战斗车四十八辆，班组搬运机器人两百台，自行迫击炮十八门；大修在伊森坎普的机器人厂做。"
+      en: "110 wheeled infantry fighting vehicles, 48 unmanned combat vehicles, 200 squad carrier robots and 18 self-propelled mortars; major overhauls are done at the robot works in Iesenkamp."
+    notes:
+      zh: "第 5 机械化旅的旅部在伊森坎普城北的哈森费尔德县，征兵站开在城里技工学校对面，它的兵一半当过学徒。[[poi_s51xk8]]的新式搬运机器人照例先在旅里试用一年，士兵写的意见书以刻薄著称，工厂把最狠的几条裱起来挂在车间。[[mil_9xv3ha]]和它同住一个营区，[[mil_vnv5zd]]在边境上的马尔克斯特德。每年秋天全旅在甜菜地边演习，压坏的垄沟按米赔钱，农会派人拿着卷尺和秒表跟在后面。2049 年议会在旅里做了一次关于共和主权党的民意测验，被国防部叫停，旅长[[per_ax82ee]]说军人的票装在信封里，不装在档案里。"
+      en: "The 5th Mechanised Brigade has its headquarters in Hasenveld County, north of Iesenkamp, and its recruiting office opposite the technical school in town; half its soldiers have served an apprenticeship. New carrier robots from the [[poi_s51xk8]] are by custom tried out in the brigade for a year, and the soldiers' reports are so rude that the works has framed the harshest and hung them in the assembly hall. The [[mil_9xv3ha]] shares its camp, while the [[mil_vnv5zd]] is at Markstede on the border. Every autumn the brigade exercises beside the sugar-beet fields, pays by the metre for the furrows it crushes, and is followed by people from the farmers' union with tape measures and a stopwatch. When someone in parliament proposed polling the brigade about the Republican Sovereignty Party in 2049, the Ministry of Defence stopped it; its commander, [[per_ax82ee]], said that soldiers' votes belong in envelopes, not in files."
+
+  - id: mil_9xv3ha
+    state: div_xrstms
+    parent: mil_nmrha4
+    type: battalion
+    names: {zh: "联盟第51机械化营", en: "Union 51st Mechanised Battalion"}
+    aliases: {zh: ["联盟第 51 机械化营"]}
+    founded: "2019.12"
+    hq: div_xa7rm4
+    strength: 950
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "利阿·梅韦马", en: "Lia Möwema"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "约塞皮·皮尔韦佩尔德", en: "Jooseppi Pilvepeld"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "亚尼斯·范阿丰德穆尔", en: "Jannis van Avondmoer"}
+    motto: {zh: "先问田主", en: "Ask the farmer first"}
+    equipment:
+      zh: "轮式步兵战车四十六辆，无人战斗车十六辆，班组搬运机器人九十台，反坦克导弹二十四具。"
+      en: "46 wheeled infantry fighting vehicles, 16 unmanned combat vehicles, 90 squad carrier robots and 24 anti-tank missile launchers."
+    notes:
+      zh: "第 51 机械化营是第 5 旅的试验营，三个步兵连各配一个机器人排。演习开始以前，士兵排成一行走过田野，把野兔和山鹑先赶开，这道手续写在和哈森费尔德农会的协议里，通常要花四十分钟，营里早就把它算进进攻时间。2046 年冬天它派一个连去雷冯的[[mil_djy050]]受训，回来的人把滑雪蜡带进了车库，发现抹在机器人关节上也好用。营长[[per_88rtzk]]在营门口放了一块黑板，谁提的改进意见被工厂采用，就把名字写上去，去年写了十九个。"
+      en: "The 51st Mechanised Battalion is the 5th Brigade's trials unit, with a robot platoon in each of its three rifle companies. Before an exercise its soldiers walk across the fields in one long line to move the hares and partridges out of the way; the agreement with the Hasenveld farmers requires it, it takes about forty minutes, and the battalion has long since counted it into its time for an attack. In the winter of 2046 it sent a company to the [[mil_djy050]] in Revon, and those who came back brought ski wax into the garage and found that it did the robots' joints good as well. At the gate [[per_88rtzk]], the commanding officer, keeps a blackboard with the name of everyone whose suggestion the factory has adopted: nineteen last year."
+
+  - id: mil_vnv5zd
+    state: div_xrstms
+    parent: mil_nmrha4
+    type: battalion
+    names: {zh: "联盟第52机械化营", en: "Union 52nd Mechanised Battalion"}
+    aliases: {zh: ["联盟第 52 机械化营"]}
+    founded: "2020.03"
+    hq: div_xg6fra
+    strength: 950
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "阿利萨·马亚凯拉", en: "Aliisa Majakela"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "托基·拉索洛翁吉", en: "Toky Rasolovonjy"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "蒂图斯·科尔卡凯宁", en: "Tiitus Kolkakainen"}
+    motto: {zh: "两边都是家门", en: "Both sides are our front door"}
+    equipment:
+      zh: "轮式步兵战车四十四辆，无人战斗车十六辆，铁路装卸平台两套，工兵抢修车六辆。"
+      en: "44 wheeled infantry fighting vehicles, 16 unmanned combat vehicles, two sets of rail loading ramps and six engineer repair vehicles."
+    notes:
+      zh: "第 52 机械化营驻马尔克斯特德城东的新街区，离韦拉马的拉亚林只有几公里，兵员从一开始就按王国人、共和国人各半来招，班长和副班长不许是同一国的人。全营的看家本事是装火车：两列平板车、四十四辆战车，最快纪录两小时零九分。鳕鱼之冬那年，报上天天有两国船只对峙的消息，营里照旧同桌吃饭，只有十一月十七日晚上的足球赛取消了，因为没人知道该怎么分队。如今那场球每年都补踢一次，抽签分队。营长[[per_g5nmh9]]家在拉亚林，下班走回家要过一次国境。"
+      en: "The 52nd Mechanised Battalion is stationed in the New Street District on the east side of Markstede, a few kilometres from Rajalinn in Vellamaa. From the start it has recruited half and half from the kingdom and the republic, and a section commander and their second may not come from the same country. Its speciality is loading trains: two rakes of flat wagons and 44 fighting vehicles, with a record of two hours and nine minutes. In the Cod Winter, when the papers were full of the two countries' ships facing each other, the battalion went on eating at the same tables; only the football match of 17 November was called off, because nobody knew how to pick the sides. It is now played every year to make up for it, and the teams are drawn by lot. The commanding officer, [[per_g5nmh9]], lives in Rajalinn and crosses a national border on the walk home."
+
+  - id: mil_4kq1rx
+    state: div_xrstms
+    parent: mil_8xne93
+    type: brigade
+    names: {zh: "联盟第6机械化旅", en: "Union 6th Mechanised Brigade"}
+    aliases: {zh: ["联盟第 6 机械化旅"]}
+    founded: "2020.03"
+    hq: div_76t3yd
+    strength: 2450
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "布雷格耶·吕特沃尔德", en: "Bregje Lüttewold"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "芬·范弗拉斯布鲁格", en: "Finn van Vlasbrugge"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "萨讷·林克斯特拉", en: "Sanne Rienkestra"}
+      - title: {zh: "旅军士长", en: "Brigade Sergeant Major"}
+        name: {zh: "拉西·莱瓦斯泰", en: "Lassi Laivaste"}
+    motto: {zh: "水退之前不撤", en: "We stay until the water goes"}
+    equipment:
+      zh: "履带式步兵战车九十六辆，无人战斗车三十二辆，两栖运输车四十辆，移动水泵二十台，自行迫击炮十二门。"
+      en: "96 tracked infantry fighting vehicles, 32 unmanned combat vehicles, 40 amphibious carriers, 20 mobile pumps and 12 self-propelled mortars."
+    notes:
+      zh: "第 6 机械化旅守着林德布鲁克到梅伦迪克的低地，是全军唯一把水泵写进编制的旅。旅部和[[mil_6qwq3c]]在林德布鲁克城北的科伦布鲁克县，[[mil_c7k608]]驻在低于海面的新围垦地。二月风暴以后，旅里和国家水利总署一起编了一本《堤上手册》，沙袋怎么码、哪种土不能踩，写得比步兵战术还细，每个新兵第一个月先学它。每年一月旅里的厨师同食品厂的大师傅比赛做五百人份的豌豆浓汤，评委是一群小学生，军队赢过两次。旅长[[per_ckpqzn]]来自丘陵上的法尔肯诺德，第一次来报到时问人哪里是高地，对方指了指教堂的门槛。"
+      en: "The 6th Mechanised Brigade looks after the low country from Lindebroek to Mölendiek and is the only brigade with pumps on its establishment. Headquarters and the [[mil_6qwq3c]] are in Korenbroek County, north of Lindebroek; the [[mil_c7k608]] is out on the new polders, below the level of the sea. After the February storm the brigade and the National Water Authority wrote a Handbook for the Dike that treats the laying of sandbags and the kinds of soil not to step on more closely than any infantry manual, and recruits spend their first month on it. Each January its cooks compete with the chefs of the food factories to make pea soup for five hundred, judged by a panel of schoolchildren; the army has won twice. Its commander, [[per_ckpqzn]], comes from the hills of Valkenoord, and on reporting for duty asked where the high ground was. Someone pointed to the church doorstep."
+
+  - id: mil_6qwq3c
+    state: div_xrstms
+    parent: mil_4kq1rx
+    type: battalion
+    names: {zh: "联盟第61机械化营", en: "Union 61st Mechanised Battalion"}
+    aliases: {zh: ["联盟第 61 机械化营"]}
+    founded: "2020.03"
+    hq: div_76t3yd
+    strength: 950
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "吉斯·范德鲁芬布鲁克", en: "Gies van Druvenbroek"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "梅西·尤雷拉", en: "Mesi Juurela"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "宁克·林克马", en: "Nienke Rienkema"}
+    motto: {zh: "汤是热的，路是通的", en: "Hot soup and an open road"}
+    equipment:
+      zh: "履带式步兵战车四十八辆，无人战斗车十六辆，两栖运输车十二辆，野战炊事车八辆。"
+      en: "48 tracked infantry fighting vehicles, 16 unmanned combat vehicles, 12 amphibious carriers and eight field kitchens."
+    notes:
+      zh: "第 61 机械化营在林德布鲁克城北，周围是黑麦田和食品厂的冷库。它是东部军的快速值班营之一，每四个月轮到一次，值班期间全营的靴子摆在床头，火车在厂区的侧线上等着。2049 年包装工人罢工的六天里，市里有人提议让士兵去顶班，营长[[per_k8mny5]]当天就回话说军队不替人破罢工，工会后来送来一车饼干，营里折价付了钱。它的炊事班做过一次测试：离开营房四十分钟以内，热汤要送到最远的哨位，如今这个数字是三十四分钟。"
+      en: "The 61st Mechanised Battalion is north of Lindebroek, among rye fields and the cold stores of the food factories. It is one of the Eastern Army's quick-reaction battalions, on call for a month in every four; while its turn lasts, boots stand by the beds and a train waits on the factory siding. During the packers' six-day strike in 2049 someone in the city proposed sending in the soldiers. [[per_k8mny5]], who commands the battalion, answered the same day that the army does not break strikes, and when the union later sent a lorryload of biscuits the battalion paid for them. Its cooks once set themselves a test, to get hot soup to the farthest sentry within forty minutes of leaving barracks; the figure is now thirty-four."
+
+  - id: mil_c7k608
+    state: div_xrstms
+    parent: mil_4kq1rx
+    type: battalion
+    names: {zh: "联盟第62机械化营", en: "Union 62nd Mechanised Battalion"}
+    aliases: {zh: ["联盟第 62 机械化营"]}
+    founded: "2020.06"
+    hq: div_36v7tf
+    strength: 900
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "埃里卡·萨尔内索", en: "Eriika Saarnesoo"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "吴仁海", en: "Goh Jin Hai"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "劳伦斯·范奥德胡克", en: "Laurens van Oudehoek"}
+    motto: {zh: "堤没有破", en: "The dike held"}
+    honours:
+      - {zh: "堤坝十字（集体，2039，外堤两夜）", en: "Dike Cross (collective, 2039; two nights on the outer dike)"}
+    equipment:
+      zh: "履带式步兵战车四十四辆，无人战斗车十六辆，两栖运输车二十八辆，移动水泵十二台，沙袋机四台。"
+      en: "44 tracked infantry fighting vehicles, 16 unmanned combat vehicles, 28 amphibious carriers, 12 mobile pumps and four sandbagging machines."
+    notes:
+      zh: "第 62 机械化营驻在梅伦迪克的新围垦地区，营区比海面低三米，坦克和战车停久了会往下陷，停车场因此铺了一米厚的碎石，每星期还要挪一次位置。2039 年二月风暴，全营和三万市民在外堤上守了两夜，后半夜沙袋用完，营里把被褥和两百条床垫也填了进去，堤没有破。这是它唯一的集体勋章，奖章放在营食堂，不放在荣誉室，因为扛沙袋的多半是炊事兵和文书。每年二月那两夜，营里仍派人提灯走堤，梅伦迪克的居民跟在后面。营长[[per_ptn7z9]]来自雷冯的山谷。"
+      en: "The 62nd Mechanised Battalion is stationed on Mölendiek's New Polder District, three metres below the sea. Vehicles left standing begin to sink, so the park is laid with a metre of broken stone and everything is moved once a week. In the storm of February 2039 the whole battalion held the outer dike for two nights beside thirty thousand townspeople; in the small hours, when the sandbags ran out, it put in its bedding and two hundred mattresses, and the dike held. That earned its only collective decoration, which is kept in the dining hall and not in the honours room, since most of those who carried the bags were cooks and clerks. On the same two nights every February it still sends people along the dike with lanterns, and the people of Mölendiek walk behind them. The commanding officer, [[per_ptn7z9]], comes from a mountain valley in Revon."
+
+  - id: mil_0g943a
+    state: div_xrstms
+    parent: mil_8xne93
+    type: brigade
+    names: {zh: "联盟第7炮兵导弹旅", en: "Union 7th Artillery and Missile Brigade"}
+    aliases: {zh: ["联盟第 7 炮兵导弹旅"]}
+    founded: "2021.05"
+    hq: div_fepwz1
+    garrisons: [poi_6h83pz]
+    strength: 2100
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "奥勒·梅雷马", en: "Ole Meerema"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "安萨·科伊武西尔德", en: "Ansa Koivusild"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "赫尔门·斯赫尔普曼", en: "Hermen Schelpman"}
+      - title: {zh: "旅军士长", en: "Brigade Sergeant Major"}
+        name: {zh: "艾利·基尔韦科斯克", en: "Aili Kirvekosk"}
+    motto: {zh: "算准了再响", en: "Work it out, then make the noise"}
+    equipment:
+      zh: "轮式火箭炮三十六门，陆基导弹发射车二十四辆，自行榴弹炮十八门，炮位侦察雷达六部，侦察无人机四十架。"
+      en: "36 wheeled rocket launchers, 24 land-based missile launchers, 18 self-propelled howitzers, six counter-battery radars and 40 reconnaissance drones."
+    notes:
+      zh: "第 7 炮兵导弹旅把全岛的远程火力归在一处，旅部和[[mil_eesjeq]]在海德坎普的射手田区，[[mil_wj780w]]藏在格鲁讷沃尔德的林子里。它没有核武器，联盟也没有；导弹的射程和存放地点每年向理事会报一次，雷冯的代表总要问同一个问题：发射决定由几个人作，答案一直是三个。旅里测绘员多，海德坎普的步行地图是他们画的，标出了每一处能喝水的泵。训练场的边界同时是保护区，部队每年冬天替环保部门烧掉老石楠，烧之前先广播三遍，好让蜥蜴搬家。旅长[[per_zda194]]当过火箭炮营的营长。"
+      en: "The 7th Artillery and Missile Brigade puts the island's long-range fire in one place. Its headquarters and the [[mil_eesjeq]] are in Heidekamp's Marksman Camp District, and the [[mil_wj780w]] is hidden in the woods of Groenewold. It has no nuclear weapons, and neither has the Union. The range of its missiles and the places where they are stored are reported to the Council once a year, and Revon's delegate always asks the same question: how many people decide on a launch? The answer has always been three. The brigade has many surveyors, who drew Heidekamp's walking map and marked every pump with water fit to drink. The edge of the range is also a nature reserve, and each winter its soldiers burn off old heather for the conservation service, calling three times over a loudspeaker first so that the lizards can move out. Its commander, [[per_zda194]], once commanded the rocket battalion."
+
+  - id: mil_eesjeq
+    state: div_xrstms
+    parent: mil_0g943a
+    type: battalion
+    names: {zh: "联盟第71火箭炮营", en: "Union 71st Rocket Artillery Battalion"}
+    aliases: {zh: ["联盟第 71 火箭炮营"]}
+    founded: "2021.05"
+    hq: div_fepwz1
+    garrisons: [poi_6h83pz]
+    strength: 800
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "弗洛里斯·哈森堡", en: "Floris Hasenborg"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "特鲁伊·布克斯特拉", en: "Trui Boekstra"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "希德·叙德维克", en: "Hidde Süderwiek"}
+    motto: {zh: "剃了头也要留下", en: "Heads shaved, and still here"}
+    equipment:
+      zh: "轮式多管火箭炮三十六门，装填车三十六辆，侦察无人机十八架。"
+      en: "36 wheeled multiple rocket launchers, 36 loading vehicles and 18 reconnaissance drones."
+    notes:
+      zh: "第 71 火箭炮营差一点就不在了。2033 年议会想把它撤掉省钱，海德坎普全城的店铺关门一天，理发师带头坐火车去首都，在国防部门口免费给人剃头，剃到傍晚，部长下楼来排了队，营留了下来。每年那一天，营里从营长到新兵都到城里理一次发，照价付钱。齐射时方圆五公里的窗子都响，营部头一天给全城发短信，写明几点几分，养蜂的人好把箱门关上。营长[[per_42hvwh]]从法尔肯诺德来，他说自己是全营最后一个听懂这个笑话的人。"
+      en: "The 71st Rocket Artillery Battalion very nearly ceased to exist. In 2033 parliament wanted to disband it to save money. Every shop in Heidekamp shut for a day, and the barbers led the way to the capital, where they cut hair for nothing outside the Ministry of Defence until, towards evening, the minister came down and joined the queue. The battalion stayed. On that day each year everyone in it, from the commanding officer to the newest recruit, has a haircut in town and pays full price. A salvo rattles windows for five kilometres round, so the day before one the battalion sends the whole town a message with the exact minute, and the beekeepers close their hives. [[per_42hvwh]], the commanding officer, is from Valkenoord and says he was the last person in the battalion to understand the joke."
+
+  - id: mil_wj780w
+    state: div_xrstms
+    parent: mil_0g943a
+    type: battalion
+    names: {zh: "联盟第72导弹营", en: "Union 72nd Missile Battalion"}
+    aliases: {zh: ["联盟第 72 导弹营"]}
+    founded: "2028.04"
+    hq: div_t7fm0n
+    strength: 800
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "卢米·卡亚卡宁", en: "Lumi Kajakanen"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "耶瑟·沃尔芬许斯", en: "Jesse Wolvenhuus"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "马滕·蒂门森", en: "Maarten Tiemensen"}
+    motto: {zh: "林子里没有人", en: "There is nobody in the woods"}
+    equipment:
+      zh: "陆基巡航导弹和反舰导弹发射车二十四辆，指挥车六辆，伪装方舱十二座；全部常规弹头。"
+      en: "24 launch vehicles for land-attack and anti-ship cruise missiles, six command vehicles and 12 camouflaged shelters, all with conventional warheads."
+    notes:
+      zh: "第 72 导弹营 2028 年组建，是东部军最年轻的营，驻在格鲁讷沃尔德城南的林子边。营区伪装得很好，坏处是蘑菇季节总有人提着篮子走到铁丝网跟前，哨兵学会了分辨牛肝菌，常常告诉迷路的老太太左边那棵树下还有。发射车每星期换一次位置，路线由抽签决定，连营长也只提前六小时知道。每次演练到最后一步就停下，三把钥匙分别由三个国家的军官拿着，少一把都不行，这条规矩是议会投票写进去的。营长[[per_jrch96]]每月请附近的林场工人吃一顿饭，问他们看见了什么，再把看见的地方改掉。"
+      en: "The 72nd Missile Battalion was formed in 2028 and is the Eastern Army's youngest, on the edge of the woods south of Groenewold. It is very well camouflaged, with the drawback that in the mushroom season people with baskets keep turning up at the wire; the sentries have learned to tell a cep and often let a lost old lady know that there are more under the next tree on the left. The launchers change places every week by routes drawn by lot, and even the commanding officer hears only six hours ahead. Every drill stops before the last step, for which three keys are held by officers of three countries and none can be missing, a rule parliament voted into the book. Once a month [[per_jrch96]], who commands the battalion, gives the local foresters a meal, asks what they have seen, and has it changed."
+
+  - id: mil_3d0wqj
+    state: div_xrstms
+    type: command
+    names: {zh: "联盟网络与无人系统司令部", en: "Union Cyber and Unmanned Systems Command"}
+    founded: "2026.10"
+    hq: poi_vjnv7t
+    garrisons: [poi_vjnv7t, poi_wksj4r, poi_b5z906]
+    strength: 6400
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "扬科·艾金加", en: "Janko Eikinga"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "洛雷·塔梅佩尔德", en: "Loore Tammepeld"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "杜克·维尔根港", en: "Doeke Wilgenhaven"}
+      - title: {zh: "首席科学家", en: "Chief Scientist"}
+        name: {zh: "关咏恩", en: "Kwan Wing Yan"}
+      - title: {zh: "自主武器法律与伦理顾问", en: "Adviser on the Law and Ethics of Autonomous Weapons"}
+        name: {zh: "卡特里·蒂拉斯泰", en: "Katri Tiiraste"}
+      - title: {zh: "无人系统训练处处长", en: "Head of Unmanned Systems Training"}
+        name: {zh: "达尼尔·迪克曼", en: "Daniel Diekman"}
+      - title: {zh: "司令部军士长", en: "Command Sergeant Major"}
+        name: {zh: "埃斯泰里·劳尔萨尔姆", en: "Esteri Laulsalm"}
+    motto: {zh: "机器先算，人来决定", en: "Machines reckon, people decide"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（联盟蓝底，金色圆盘上四支白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
+      en: "A dark grey-green service uniform, the old stand collar turned down, with the Union badge on the left sleeve (a gold disc with four white oars on Union blue) and a small flag of the wearer's own country on the right; a beret whose badge backing shows the branch (green for infantry, black for armour, red for artillery, purple for cyber, white for medical, dark blue for space, sky blue for the air force)."
+      prompt: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars, a dark beret"
+    equipment:
+      zh: "侦察和攻击无人机约四百六十架，无人艇九十四艘，移动电磁战车六十辆，两座互为备份的网络防御机房，一套供训练用的「整座城市」网络靶场。"
+      en: "About 460 reconnaissance and strike drones, 94 unmanned surface vessels, 60 mobile electronic warfare vehicles, two cyber defence halls that back each other up, and a training range that simulates the network of an entire city."
+    notes:
+      zh: "网络与无人系统司令部 2026 年设在斯万布鲁格，为的是离大学近，六千四百人管着联盟的网络防御、电磁战、无人机、无人艇和一间专门找自己毛病的实验室。它直接听[[mil_161dbn]]指挥，情报来自[[mil_dxsnbs]]，大型无人作战飞机则归法尔肯诺德的[[mil_5w1qvh]]，两家为谁管哪一种飞行器吵过三年，最后以翼展十米为界。2043 年卡斯特里亚的监控软件被揭露以后，议会给它加了一条：任何能自己选目标的系统，都要有一个叫得出名字的军官签字，理由必须写成别人可以检查的证明，这正是[[poi_cbs4x8]]一派数学家的主张。门不对外开，联盟日那天食堂和无人机操场例外。司令是[[per_07k9yn]]，顾问里有一位专管法律和伦理的雷冯人。"
+      en: "The command was set up at Swaanbrugge in 2026 to be close to the university. Its 6,400 people run the Union's cyber defence, electronic warfare, drones and unmanned boats, together with a laboratory whose whole purpose is to find fault with them. It answers directly to the [[mil_161dbn]] and gets its intelligence from the [[mil_dxsnbs]]. The large unmanned combat aircraft belong to the [[mil_5w1qvh]] in Valkenoord; the two argued for three years over who should have what and settled on a wingspan of ten metres. After the Kastrian surveillance software came to light in 2043, parliament added a rule: any system able to choose a target needs the signature of an officer with a name, whose reasons must be written as a proof that others can check, which is exactly what the mathematicians of the [[poi_cbs4x8]] had been asking for. Its doors stay shut to the public except on Union Day, when the canteen and the drone field are open. The commander is [[per_07k9yn]], and among the advisers is a Revonian who deals only with law and ethics."
+
+  - id: mil_pzr3gp
+    state: div_xrstms
+    parent: mil_3d0wqj
+    type: other
+    names: {zh: "联盟网络防御中心", en: "Union Cyber Defence Centre"}
+    founded: "2019.11"
+    hq: div_w85wzt
+    strength: 950
+    commander:
+      title: {zh: "主任", en: "Director"}
+      name: {zh: "埃马·内茨马", en: "Emma Netsma"}
+    offices:
+      - title: {zh: "副主任", en: "Deputy Director"}
+        name: {zh: "罗佩·瓦拉莱宁", en: "Roope Vaaralainen"}
+      - title: {zh: "值班行动主管", en: "Head of the Watch Floor"}
+        name: {zh: "弗洛特耶·罗森曼", en: "Floortje Rosenman"}
+      - title: {zh: "首席分析师", en: "Chief Analyst"}
+        name: {zh: "恩贾卡·兰德里安波", en: "Njaka Randriampo"}
+    motto: {zh: "灯亮着，就有人在", en: "If the light is on, someone is there"}
+    equipment:
+      zh: "两座互为备份的机房、一间二十四小时值班大厅、四支可在三小时内出发的现场应急小队。"
+      en: "Two mirrored server halls, a watch floor staffed round the clock and four field response teams ready to leave within three hours."
+    notes:
+      zh: "网络防御中心守着联盟各部队的网络，也在成员国请求时帮港口、电网和医院止血。它 2019 年随联合部队一起成立，起初归总参谋部直管，2026 年并入司令部。值班大厅没有窗，墙上挂着四国首都的钟，时间一模一样，因为全岛只有一个时区，这个笑话每个新人都要讲一遍。2046 年码头罢工期间，布滕港的吊机系统被人植入勒索软件，应急小队连夜赶去，先征得罢工委员会同意才穿过人墙，十四小时后吊机恢复，谁也没有替谁干活。中心和[[mil_dxsnbs]]隔着一条规矩：它只看联盟自己的网络，不看公民的。主任是[[per_w6n3b7]]。"
+      en: "The Cyber Defence Centre guards the networks of the Union's forces and, when a member state asks, helps a port, a power grid or a hospital stop the bleeding. It was founded with the joint forces in 2019, at first directly under the general staff, and joined the command in 2026. The watch floor has no windows; on its wall are clocks for the four capitals, all showing the same time, since the island has only one time zone, and every newcomer has to make the joke once. During the dock strike of 2046 someone planted ransomware in the crane system at Butenhaven. A response team drove there overnight, asked the strike committee's leave before walking through the picket line, and had the cranes back in fourteen hours without doing anybody's work. One rule separates it from the [[mil_dxsnbs]]: it looks only at the Union's own networks, never at citizens'. The director is [[per_w6n3b7]]."
+
+  - id: mil_402tr8
+    state: div_xrstms
+    parent: mil_3d0wqj
+    type: regiment
+    names: {zh: "联盟电磁战团", en: "Union Electronic Warfare Regiment"}
+    founded: "2022.02"
+    hq: div_yq7nq7
+    strength: 900
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "滕·斯滕托伦", en: "Teun Steentoren"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "罗斯耶·安克波特", en: "Roosje Ankerpoort"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "里库·海尔梅凯宁", en: "Riku Helmekainen"}
+      - title: {zh: "团军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "安斯尔·范德瓦特尔", en: "Ansel van der Water"}
+    motto: {zh: "安静也是火力", en: "Silence is firepower too"}
+    equipment:
+      zh: "移动干扰车六十辆，测向车二十四辆，系留气球四具，屏蔽试验室两间。"
+      en: "60 mobile jamming vehicles, 24 direction-finding vehicles, four tethered balloons and two screened test rooms."
+    notes:
+      zh: "电磁战团驻在利赫特费尔德的工厂原区，左右都是晶圆厂，士兵们说这里的电磁环境比任何靶场都复杂。选址是有意的：工程师下班后来兼课，团里坏了的接收机也常常送过马路去修。两套第七代通信标准并立以后，它成了全岛最懂掉线的单位，国界上的信号地图由它每季度重测一次，两家电信公司都来抄。代价是夜里不能大功率发射，光刻机怕干扰，团长和厂方签了一份时刻表，精确到分钟；大功率训练改到海德坎普的荒原上做。团长[[per_szsd2j]]是法尔肯诺德人，业余听短波，收集停播电台的呼号。"
+      en: "The Electronic Warfare Regiment is in Lichtveld's Works Field District with chip plants on either side, and its soldiers say the airwaves there are more complicated than on any range. The choice was deliberate: engineers come over after work to teach, and broken receivers are often carried across the road to be mended. Since two seventh-generation standards have shared the island it has become the leading authority on dropped calls; it resurveys the signal map along the borders every quarter, and both telecoms companies copy it. The price is that it may not transmit at high power at night, because the lithography machines cannot stand it. Regiment and factories have signed a timetable accurate to the minute, and high-power training is done out on the heath at Heidekamp. The commander, [[per_szsd2j]], from Valkenoord, listens to short wave in his free time and collects the call signs of stations that have gone off the air."
+
+  - id: mil_6qawbh
+    state: div_xrstms
+    parent: mil_3d0wqj
+    type: regiment
+    names: {zh: "联盟第1无人机联队", en: "Union 1st Unmanned Air Wing"}
+    aliases: {zh: ["联盟第 1 无人机联队"]}
+    founded: "2025.04"
+    hq: div_nkcx88
+    garrisons: [poi_b5z906]
+    strength: 980
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "梅尔勒·埃格特森", en: "Merle Eggertsen"}
+    offices:
+      - title: {zh: "副联队长", en: "Deputy Wing Commander"}
+        name: {zh: "卡勒姆·惠特福德", en: "Callum Whitford"}
+      - title: {zh: "飞行安全主任", en: "Flight Safety Officer"}
+        name: {zh: "约哈纳·博芬维克", en: "Johanna Bovenwiek"}
+      - title: {zh: "机务长", en: "Chief of Maintenance"}
+        name: {zh: "蒂蒙·吕特斯特罗姆", en: "Timon Lüttestroom"}
+    motto: {zh: "看见，再看一眼", en: "See it, then look again"}
+    equipment:
+      zh: "中型侦察无人机四十八架，小型集群无人机三百二十架，滑翔式静音无人机二十四架，活隼六只。"
+      en: "48 medium reconnaissance drones, 320 small swarm drones, 24 silent glider drones and six live falcons."
+    notes:
+      zh: "第 1 无人机联队驻在埃尔曾霍尔斯特的隼原区，九百八十人里真正叫飞行员的不到一百，其余是机务、数据员和管隼的人。跑道上最管用的仍是活隼，六只隼有编号、有口粮、有休假，每年考核一次。2045 年集群夜航像一万只蚊子，居民把枕头寄到国防部，联队从此晚上九点以后只飞滑翔机。它给东部军和水利总署看地形，也替林业公司找过火点，数据三天后自动删去人脸和车牌。新飞行员的第一课是绕开一只充气的牛，那只牛补过四十多次，联队的非正式徽章就是它。联队长是[[per_m48m2e]]。"
+      en: "The 1st Unmanned Air Wing is stationed on Elzenhorst's Falcon Field. Of its 980 people fewer than a hundred are called pilots; the rest are fitters, data staff and falconers. Nothing keeps the runway clear like a live falcon, and the wing's six have service numbers, rations, leave and an annual assessment. In 2045 its swarms sounded at night like ten thousand mosquitoes, the neighbours posted their pillows to the Ministry of Defence, and since then only gliders fly after nine. It surveys ground for the Eastern Army and the Water Authority and looks for hot spots for the forestry companies, and faces and number plates are wiped from its data after three days. A new pilot's first lesson is to steer round an inflatable cow. The cow has been patched more than forty times and is the wing's unofficial badge. The wing commander is [[per_m48m2e]]."
+
+  - id: mil_93g2qy
+    state: div_xrstms
+    parent: mil_3d0wqj
+    type: regiment
+    names: {zh: "联盟第2无人机联队", en: "Union 2nd Unmanned Air Wing"}
+    aliases: {zh: ["联盟第 2 无人机联队"]}
+    founded: "2034.09"
+    hq: div_dazk30
+    strength: 950
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "约埃尔·马亚卡宁", en: "Joel Majakanen"}
+    offices:
+      - title: {zh: "副联队长", en: "Deputy Wing Commander"}
+        name: {zh: "埃利萨贝特·坎佩斯特拉", en: "Elisabet Kampestra"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "马蒂尔塔·科伊武阿利克", en: "Matilta Koivuallik"}
+      - title: {zh: "机务长", en: "Chief of Maintenance"}
+        name: {zh: "齐里·扎菲比洛", en: "Tsiry Zafibilo"}
+    motto: {zh: "鹤先走", en: "Cranes first"}
+    equipment:
+      zh: "长航时侦察无人机三十架，电子侦察无人机十八架，运输无人机二十四架，激光通信地面站四座。"
+      en: "30 long-endurance reconnaissance drones, 18 electronic reconnaissance drones, 24 cargo drones and four laser communication ground stations."
+    notes:
+      zh: "第 2 无人机联队 2034 年在布拉克梅尔城南组建，挨着光学厂，机上的镜头出自[[poi_n0rhdd]]。它飞得高、飞得久，任务是沿海巡视和给偏远哨所送货，夜航的嗡嗡声一度让湖上的鹭鸶搬了家。绿色左翼发起市民投票，规定晚上十点以后不许飞，五月孵蛋的六个星期白天也不许飞；鹤群过境的日子，联队长每天早上打电话问村里的老鸟人今天鹤往哪边走。2047 年十一月它的飞机从头到尾看着卡里海峡外的对峙，画面同时传给两国政府，谁也没法说对方先动的手。联队长[[per_gj0k7m]]是韦拉马人。"
+      en: "The 2nd Unmanned Air Wing was formed in 2034 south of Braakmeer, next door to the opticians: the lenses on its aircraft come from the [[poi_n0rhdd]]. It flies high and long, patrolling the coasts and carrying supplies to remote posts, and for a time the hum of its night flights drove the herons off the lake. The Green Left called a town vote, which forbade flying after ten at night and, for six weeks in May while the birds are sitting, by day as well. When the cranes pass through, the wing commander telephones an old birdwatcher in the village every morning to ask which way they are going. In November 2047 its aircraft watched the standoff beyond the Kari Strait from beginning to end and sent the same pictures to both governments, so that neither could say the other had moved first. The wing commander, [[per_gj0k7m]], is from Vellamaa."
+
+  - id: mil_amwap1
+    state: div_xrstms
+    parent: mil_3d0wqj
+    type: flotilla
+    names: {zh: "联盟无人艇联队", en: "Union Unmanned Surface Vessel Wing"}
+    founded: "2031.06"
+    hq: div_8abmqg
+    strength: 850
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "保尔·范德斯托弗", en: "Paul van der Stove"}
+    offices:
+      - title: {zh: "副联队长", en: "Deputy Wing Commander"}
+        name: {zh: "泰克拉·萨尔内凯宁", en: "Tekla Saarnekainen"}
+      - title: {zh: "技术长", en: "Chief Engineer"}
+        name: {zh: "布鲁诺·范格罗特霍弗", en: "Bruno van Grootehof"}
+      - title: {zh: "联队军士长", en: "Wing Chief Petty Officer"}
+        name: {zh: "塔内克·巴艾斯马", en: "Tanneke Baaisma"}
+    motto: {zh: "空船也有人等", en: "Someone is waiting for the empty boat"}
+    equipment:
+      zh: "巡逻无人艇六十艘，猎雷无人艇十八艘，大型无人母艇十六艘，拖船和回收船五艘。"
+      en: "60 patrol boats, 18 minehunting boats and 16 large mother craft, all unmanned, with five crewed tugs and recovery ships."
+    notes:
+      zh: "无人艇联队驻在叙德港沙嘴的里侧，码头上看不见几个水手，灰色的小艇自己排队出港。它归斯万布鲁格的司令部管，平日同[[mil_1ptx1q]]和韦拉马的[[mil_0kpg89]]一起训练，巡看东南海上的风电场和海底电缆。海面上的规矩由议会定死：无人艇可以拦、可以喊话、可以拍照，不能自己开火。每年七月开放一天，市民最爱看的是无人艇给游泳的人让路。2044 年一艘艇在雾里自己掉头，救起一个被潮水冲走的划桨少年，程序员查了一个月也没说清它是怎么想的，救生奖章最后颁给了值班员。联队长是[[per_h74e6h]]。"
+      en: "The Unmanned Surface Vessel Wing lies inside the sandspit at Süderhaven, where hardly a sailor is to be seen on the quay and the small grey boats line up by themselves to leave harbour. It belongs to the command at Swaanbrugge but trains with the [[mil_1ptx1q]] and with the [[mil_0kpg89]] in Vellamaa, and keeps an eye on the south-eastern wind farm and the undersea cables. Parliament has fixed the rules at sea: the boats may block, hail and photograph, but may not open fire by themselves. On its open day each July people come above all to watch the boats give way to swimmers. In a fog in 2044 one of them turned round of its own accord and picked up a boy in a rowing boat who had been swept out by the tide. The programmers spent a month failing to explain what it had been thinking, and the rescue medal went to the duty operator. The wing commander is [[per_h74e6h]]."
+
+  - id: mil_tcbd36
+    state: div_xrstms
+    parent: mil_3d0wqj
+    type: other
+    names: {zh: "联盟人工智能作战实验室", en: "Union AI Warfare Laboratory"}
+    founded: "2037.02"
+    hq: poi_wksj4r
+    strength: 450
+    commander:
+      title: {zh: "主任", en: "Director"}
+      name: {zh: "邱伟杰", en: "Khoo Wee Kiat"}
+    offices:
+      - title: {zh: "副主任兼研究主管", en: "Deputy Director and Head of Research"}
+        name: {zh: "尤利·范布劳文维克", en: "Julie van Blauwenwiek"}
+      - title: {zh: "外行评审组组长", en: "Chair of the Lay Review Panel"}
+        name: {zh: "巴斯·内茨特拉", en: "Bas Netstra"}
+      - title: {zh: "军事联络主任", en: "Head of Military Liaison"}
+        name: {zh: "米卡·普努尔姆", en: "Miikka Puunurm"}
+    motto: {zh: "说不清，就不用", en: "If it can't be explained, it isn't used"}
+    equipment:
+      zh: "一间三百人的模拟指挥所，四十台各种来历的试验机器人，一个断网的算力机房，一面写满失败的墙。"
+      en: "A simulated command post for three hundred, forty trial robots of various origins, a computing hall cut off from every network and a wall covered with failures."
+    notes:
+      zh: "人工智能作战实验室借用斯万布鲁格的[[poi_wksj4r]]，四百五十人里军人不到一半。它不造武器，专门替别人的武器挑毛病：部队想用的每一套会作决定的系统，都要先在这里被骗一遍，骗得动就退回去。2043 年以后，每个项目还要过一道外行评审，评审组里有牧师、护士和一位养蜂人，听不懂就不批，十个项目里平均退回四个。院墙那边的[[poi_t7tjxe]]有人签名拒绝同它来往，也有人每星期三来上班，两拨人中午在同一家汤馆排队。走廊里那面墙记着历次失败，最有名的一条是把演习裁判的白旗认成了敌军的床单。主任是[[per_verf9m]]。"
+      en: "The laboratory borrows the [[poi_wksj4r]] at Swaanbrugge, and fewer than half of its 450 people are soldiers. It builds no weapons and picks holes in other people's: every system the forces want to use that makes decisions must first be tricked here, and if it can be tricked it goes back. Since 2043 each project must also pass a panel of lay people, among them a minister of the church, a nurse and a beekeeper; what they cannot follow is not approved, and on average four in ten are sent back. Over the wall, at the [[poi_t7tjxe]], some have signed a refusal to deal with it and others come to work in it every Wednesday, and at noon both queue at the same soup kitchen. The corridor wall records its failures, the best known being the time a system took an umpire's white flag for the enemy's bedsheet. The director is [[per_verf9m]]."
+
+  - id: mil_1g6tyk
+    state: div_xrstms
+    type: fleet
+    names: {zh: "联盟第3舰队", en: "Union 3rd Fleet"}
+    aliases: {zh: ["联盟第 3 舰队"]}
+    founded: "2019.09"
+    hq: poi_b32btb
+    zone: [div_pv63ev, div_bcyqa2, div_p16rp9, div_1q9x3d, div_n7wdt8]
+    colour: "#3E6A8F"
+    garrisons: [poi_b32btb]
+    strength: 5600
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "维莱·库尔盖佩尔德", en: "Ville Kurgepeld"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "盖萨·范德德鲁弗", en: "Gesa van der Druve"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "菲克托尔·内德费尔德", en: "Viktor Nederveld"}
+      - title: {zh: "作战处处长", en: "Head of Operations"}
+        name: {zh: "凯洛·普托莱宁", en: "Kielo Putoulainen"}
+      - title: {zh: "后勤与基地处处长", en: "Head of Logistics and Bases"}
+        name: {zh: "哈诺·科格曼", en: "Hanno Koogman"}
+      - title: {zh: "舰队军医长", en: "Fleet Medical Officer"}
+        name: {zh: "塞德·哈夫拉克斯", en: "Säde Haavlaks"}
+      - title: {zh: "舰队军士长", en: "Fleet Chief Petty Officer"}
+        name: {zh: "奥斯卡尔·曼斯特拉", en: "Oskar Maanstra"}
+    motto: {zh: "灰门开着，灯就亮着", en: "While the grey gate is open, the light burns"}
+    ranks:
+      - {zh: "水兵", en: "Seaman"}
+      - {zh: "上等水兵", en: "Leading Seaman"}
+      - {zh: "下士", en: "Petty Officer Third Class"}
+      - {zh: "中士", en: "Petty Officer Second Class"}
+      - {zh: "上士", en: "Petty Officer First Class"}
+      - {zh: "军士长", en: "Chief Petty Officer"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Ensign"}
+      - {zh: "中尉", en: "Sub-Lieutenant"}
+      - {zh: "上尉", en: "Lieutenant"}
+      - {zh: "少校", en: "Lieutenant Commander"}
+      - {zh: "中校", en: "Commander"}
+      - {zh: "上校", en: "Captain"}
+      - {zh: "准将", en: "Commodore"}
+      - {zh: "少将", en: "Rear Admiral"}
+      - {zh: "中将", en: "Vice Admiral"}
+      - {zh: "上将", en: "Admiral"}
+    uniform:
+      zh: "藏青双排扣，金色袖环，白顶大檐帽，帽徽是锚和四弧环；左臂盟徽臂章，右臂是本人国籍的小国旗。"
+      en: "Navy-blue double-breasted dress with gold sleeve rings and a white-topped peaked cap whose badge is an anchor within a ring of four arcs; the Union badge on the left sleeve and a small flag of the wearer's own country on the right."
+      prompt: "the Union navy's dark navy-blue double-breasted uniform with gold buttons and gold sleeve rings, a white-topped peaked cap with a small gold anchor badge, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars"
+    equipment:
+      zh: "护卫舰两艘，近海巡逻舰八艘，猎雷舰和扫雷艇十二艘，导弹艇十艘，巡逻直升机六架，港口拖船和补给船若干。"
+      en: "Two frigates, eight offshore patrol ships, 12 minehunters and minesweepers, ten missile boats, six patrol helicopters, and harbour tugs and supply ships."
+    notes:
+      zh: "第 3 舰队是[[mil_0kpg89]]在东海岸的一支，作战和演习都听西尼拉海的司令部指挥，另外两支是[[mil_hgstee]]和[[mil_wwz9kf]]；因为司令部、基地和防区都在共和国境内，它登记在这里。母港是罗德克利弗锚城墙区的[[poi_b32btb]]，从灰门进去，隔壁白门里是共和国自己的海岸警卫队。它守着布滕港到叙德港的航道，扫雷是看家本事，2022 年第一批派去安巴罗的扫雷艇就从这里出发。2047 年十一月对峙那九天，联合舰队下令全体留港，灰门里的水兵隔着围栏看邻居一条接一条开出去，司令[[per_4qjrr5]]是韦拉马人，每天早上照旧走到白门口向那边的值班员问好。"
+      en: "The 3rd Fleet is the [[mil_0kpg89]] on the east coast. It takes its orders for operations and exercises from Sinilahe, like its sisters the [[mil_hgstee]] and the [[mil_wwz9kf]], and is registered here because its headquarters, bases and waters are all in the republic. Its home port is the [[poi_b32btb]] in Roodeklif's Anchor Rampart District, behind the grey gate; behind the white gate next door is the republic's own Coast Guard. It keeps the sea lanes from Butenhaven to Süderhaven, and minesweeping is its speciality: the first sweepers sent to Ambaro in 2022 sailed from here. During the nine days of the standoff in November 2047 the Joint Fleet ordered everyone to stay in port, and the sailors behind the grey gate watched through the fence as their neighbours put out one after another. [[per_4qjrr5]], its commander, is from Vellamaa, and every morning he walked over to the white gate as usual to say good day to the officer on watch."
+
+  - id: mil_953hk1
+    state: div_xrstms
+    parent: mil_1g6tyk
+    type: flotilla
+    names: {zh: "联盟第31巡逻舰支队", en: "Union 31st Patrol Flotilla"}
+    aliases: {zh: ["联盟第 31 巡逻舰支队"]}
+    founded: "2019.09"
+    hq: poi_b32btb
+    garrisons: [poi_b32btb]
+    strength: 950
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "亚内斯·伊森内马", en: "Jannes Iesenema"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "吕迪阿·维海尔内姆", en: "Lyydia Vihernem"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "纳奥米·法尔肯霍弗", en: "Naomi Valkenhof"}
+      - title: {zh: "支队军士长", en: "Flotilla Chief Petty Officer"}
+        name: {zh: "托比阿斯·梅文科格", en: "Tobias Möwenkoog"}
+    motto: {zh: "出去的都要回来", en: "Everyone who goes out comes back"}
+    equipment:
+      zh: "护卫舰两艘、近海巡逻舰八艘，各带一架小型直升机或无人机；吃水浅，能进河口。"
+      en: "Two frigates and eight offshore patrol ships, each with a small helicopter or drone, of shallow draught so that they can enter the estuary."
+    notes:
+      zh: "第 31 巡逻舰支队的十艘船都以东海岸的灯塔命名，八艘巡逻舰里总有三艘在海上，一艘在保养，其余在罗德克利弗等着。它护航、查船、替[[bld_25nqmf]]跑远海的腿，也常被派去给韦拉马的[[mil_scgtea]]当演习对手。每次出海前，支队长要念一遍船员名单，回来再念一遍，两遍人数相同才许解散，这个规矩来自共和国海军，1953 年一艘巡逻船没有回来。鳕鱼之冬以后，船上的两国水兵商定不在餐厅谈配额，谁提起谁洗碗，第一个月洗碗的全是军官。支队长是[[per_7czswv]]。"
+      en: "The ten ships of the 31st Patrol Flotilla are named after the lighthouses of the east coast. Of the eight patrol ships three are always at sea and one in refit, with the rest waiting at Roodeklif. They escort, inspect, do the distant running for the [[bld_25nqmf]] and are often sent to play the opposition for the [[mil_scgtea]] in Vellamaa. Before sailing the flotilla commander reads out the names of the crew, and again on return, and nobody is dismissed until the two counts agree. The custom comes from the republic's old navy, one of whose patrol ships did not return in 1953. After the Cod Winter the sailors of the two countries agreed not to discuss quotas in the mess; whoever brings them up does the washing-up, and for the first month it was all done by officers. The flotilla commander is [[per_7czswv]]."
+
+  - id: mil_xhz1fx
+    state: div_xrstms
+    parent: mil_1g6tyk
+    type: flotilla
+    names: {zh: "联盟第32扫雷支队", en: "Union 32nd Mine Countermeasures Flotilla"}
+    aliases: {zh: ["联盟第 32 扫雷支队"]}
+    founded: "2019.11"
+    hq: div_xefkgm
+    strength: 900
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "卡罗利纳·叙德曼", en: "Karolina Süderman"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "蒂姆·加雷尔特森", en: "Tim Garreltsen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "约珀·范兰根迪克", en: "Joppe van Langendiek"}
+      - title: {zh: "潜水排雷长", en: "Chief Clearance Diver"}
+        name: {zh: "塔维·里海宁", en: "Taavi Riihenen"}
+    motto: {zh: "走得慢，看得清", en: "Go slowly, see clearly"}
+    honours:
+      - {zh: "和平使命奖章（集体，2023，安巴罗航道扫雷）", en: "Peace Mission Medal (collective, 2023; clearing the Ambaro channel)"}
+    equipment:
+      zh: "木壳猎雷艇六艘、复合材料扫雷艇六艘、猎雷无人艇十艘，潜水排雷分队四十人。"
+      en: "Six wooden-hulled minehunters, six composite minesweepers, ten unmanned minehunting craft and a clearance diving team of forty."
+    notes:
+      zh: "第 32 扫雷支队驻布滕港铁船厂区，猎雷艇是木壳的，附近的船坞因此一直养着一班木匠。东海岸的海底还躺着两次世界大战时漂来的水雷，渔民一年总要捞上来五六颗，电话直接打到支队的值班室，值班员第一句话是请您把船停下，去船头喝杯咖啡。2022 年它派出四艘艇去安巴罗，联盟的部队第一次出岛，在要塞外的航道里清掉了五十三颗水雷，得了集体的和平使命奖章，此后每两年去一次。2048 年以来，猎雷的活一半交给了无人艇，下水剪线的仍然是人。支队长是[[per_t7exym]]。"
+      en: "The 32nd Mine Countermeasures Flotilla is based in Butenhaven's Iron Yard District, and because its minehunters have wooden hulls the dock nearby has always kept a gang of shipwrights. Mines that drifted in during the two world wars still lie off the east coast, and fishermen bring up five or six a year; they ring the flotilla's duty room direct, and the first words they hear are please stop the boat and go and have a coffee in the bow. In 2022 it sent four vessels to Ambaro, the first time Union forces left the island, cleared 53 mines from the channel below the fortress and earned a collective Peace Mission Medal; it has gone back every second year. Since 2048 half the hunting has been done by unmanned craft, but it is still a person who goes down to cut the wire. The flotilla commander is [[per_t7exym]]."
+
+  - id: mil_1ptx1q
+    state: div_xrstms
+    parent: mil_1g6tyk
+    type: flotilla
+    names: {zh: "联盟第33导弹艇支队", en: "Union 33rd Missile Boat Flotilla"}
+    aliases: {zh: ["联盟第 33 导弹艇支队"]}
+    founded: "2023.05"
+    hq: div_v1wdcx
+    strength: 900
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "拉斐尔·伊瓦罗拉", en: "Rafael Ibarrola"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "迈·埃斯赫斯马", en: "Mei Eschesma"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "乌科·科特凯西尔德", en: "Ukko Kotkesild"}
+      - title: {zh: "支队军士长", en: "Flotilla Chief Petty Officer"}
+        name: {zh: "费纳·梅莱", en: "Fenna Möleing"}
+    motto: {zh: "快，但先问清楚", en: "Fast, but ask first"}
+    equipment:
+      zh: "导弹艇十艘，每艘八枚反舰导弹，岸上有两座移动检修棚。"
+      en: "Ten missile boats with eight anti-ship missiles each, and two mobile repair sheds ashore."
+    notes:
+      zh: "第 33 导弹艇支队在叙德港灯火塔区，十艘艇，最快能跑四十五节，跑起来连咖啡都站不住，艇员因此只用带盖的杯子。它和沙嘴里侧的[[mil_amwap1]]是一对：无人艇在前面看，导弹艇在后面等，这套打法每年春天同韦拉马的[[mil_r7qy2s]]对练一次，互有输赢。港里的球罐装着氢和氨，支队出入都要减到五节，2041 年漏气疏散那一夜，十艘艇全开出去给人腾地方，搭走了两百多个住在码头边的老人。支队长[[per_td9fp9]]是法尔肯诺德人，祖上从西班牙来，他规定新艇长先跟拖船干一个月，学会怎么停下来。"
+      en: "The 33rd Missile Boat Flotilla lies in Süderhaven's Beacon Tower District: ten boats that can do 45 knots, at which no cup of coffee will stand, so the crews drink from mugs with lids. It is paired with the [[mil_amwap1]] inside the sandspit, the unmanned boats looking ahead and the missile boats waiting behind, and each spring they try the method out on the [[mil_r7qy2s]] from Vellamaa, with honours about even. The spheres in the harbour hold hydrogen and ammonia, so the flotilla comes and goes at five knots. On the night of the gas leak in 2041 all ten boats put out to make room and took with them more than two hundred old people who lived along the quay. [[per_td9fp9]], the flotilla commander, is a Valkenoorder whose forebears came from Spain; he makes new boat captains spend a month on a tug first, learning how to stop."
+
+  - id: mil_h3egz2
+    state: div_xrstms
+    parent: mil_1g6tyk
+    type: garrison
+    names: {zh: "红崖基地守备队", en: "Roodeklif Base Garrison"}
+    founded: "2019.09"
+    hq: poi_b32btb
+    garrisons: [poi_b32btb]
+    strength: 950
+    commander:
+      title: {zh: "守备队长", en: "Garrison Commander"}
+      name: {zh: "马里阿·卡德曼", en: "Maria Kademan"}
+    offices:
+      - title: {zh: "副守备队长", en: "Deputy Garrison Commander"}
+        name: {zh: "桑图·基乌雷拉", en: "Santtu Kiurela"}
+      - title: {zh: "港务长", en: "Harbour Master"}
+        name: {zh: "约纳斯·莫尔根梅勒", en: "Jonas Morgenmöle"}
+      - title: {zh: "守备队军士长", en: "Garrison Chief Petty Officer"}
+        name: {zh: "阿斯塔·埃尔曾曼", en: "Asta Elzenman"}
+    motto: {zh: "门开给该开的人", en: "The gate opens for those it should"}
+    equipment:
+      zh: "巡逻艇八艘，港口拖船四艘，岸防雷达两部，消防船一艘，警犬十二条。"
+      en: "Eight patrol boats, four harbour tugs, two coastal radars, a fireboat and 12 dogs."
+    notes:
+      zh: "守备队管着红崖海军基地的灰门、码头、弹药库和消防船，九百五十人里有三分之一是文职，守门、开吊机、修水管。基地 1921 年由共和国海军建成，城墙还是更早的海防炮台，涨潮时海水能漫到最下面一排射击孔。它和白门里的海岸警卫队共用一条进港航道、一座加油码头和一口老锅炉，热水账年年要谈。鳕鱼之冬那九天，守备队的任务是不让任何一艘灰船解缆，也不让记者翻墙，第六天有个记者真翻了过来，队长[[per_vvgsvh]]给了他一条毯子和一碗汤，再从正门送出去。"
+      en: "The garrison runs the grey gate, the quays, the magazines and the fireboat of Roodeklif Naval Base, and a third of its 950 people are civilians who mind doors, drive cranes and mend pipes. The base was built by the republic's navy in 1921 inside older coastal batteries, and at high tide the sea still reaches the lowest row of gunports. With the Coast Guard behind the white gate it shares one entrance channel, one fuelling jetty and one old boiler, and the bill for hot water has to be argued out every year. In the nine days of the Cod Winter its job was to see that no grey ship cast off and that no reporter climbed the wall. On the sixth day one did. [[per_vvgsvh]], who commands the garrison and was then its deputy, gave him a blanket and a bowl of soup and saw him out through the front gate."
+
+  - id: mil_fyaqtx
+    state: div_xrstms
+    parent: mil_1g6tyk
+    type: garrison
+    names: {zh: "布滕港基地守备队", en: "Butenhaven Base Garrison"}
+    founded: "2020.02"
+    hq: div_9x80cm
+    strength: 800
+    commander:
+      title: {zh: "守备队长", en: "Garrison Commander"}
+      name: {zh: "毛努·卡莫斯努尔姆", en: "Maunu Kaamosnurm"}
+    offices:
+      - title: {zh: "副守备队长", en: "Deputy Garrison Commander"}
+        name: {zh: "阿纳布尔·帕丁", en: "Annabel Paarding"}
+      - title: {zh: "港口安全联络主任", en: "Head of Port Security Liaison"}
+        name: {zh: "埃法·维尔根胡克", en: "Eva Wilgenhoek"}
+      - title: {zh: "守备队军士长", en: "Garrison Chief Petty Officer"}
+        name: {zh: "法利·瓦托拉希", en: "Faly Vatolahy"}
+    motto: {zh: "借一段码头，还一段清静", en: "We borrow a quay and give back some quiet"}
+    equipment:
+      zh: "巡逻艇六艘，移动式水下声呐两套，码头装卸机器人二十台，集装箱扫描车三辆。"
+      en: "Six patrol boats, two sets of portable underwater sonar, 20 quayside handling robots and three container-scanning vehicles."
+    notes:
+      zh: "布滕港没有专门的军港，守备队在外门区借用一段旧码头，替扫雷支队看家，也负责联合部队从全岛最大的货港上船下船。它和[[bld_p96387]]的人共用一间食堂，两边都爱打听对方扣住了什么。港里有一座中资参股的码头，理事会规定军船装卸时两边相隔不得少于八百米，守备队用油漆在地上画了一条线，海鸥是唯一天天过线的。2046 年码头停工十九天，它没有动用一名士兵去卸货，只应工会和医院双方的请求，送出过一船胰岛素。守备队长是[[per_gfh1nt]]。"
+      en: "Butenhaven has no naval port of its own. The garrison borrows a stretch of old quay in the Outer Gate District, keeps house for the minesweepers and sees the joint forces on and off ship through the island's largest cargo port. It shares a canteen with the people of the [[bld_p96387]], and each side likes to find out what the other has impounded. One terminal is part-owned by Chinese companies, and the Council has ruled that military cargo be handled no nearer than eight hundred metres from it; the garrison has painted a line on the ground, and only the gulls cross it daily. In the nineteen-day stoppage of 2046 it did not send a single soldier to unload, and took out just one boatload of insulin, at the joint request of the union and the hospitals. The garrison commander is [[per_gfh1nt]]."
+
+  - id: mil_892xnz
+    state: div_xrstms
+    type: guard
+    names: {zh: "共和国卫队", en: "Republican Guard"}
+    founded: "1850.03"
+    hq: poi_jt017a
+    garrisons: [poi_jt017a]
+    strength: 1800
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "索菲·索嫩许斯", en: "Sofie Sonnenhuus"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "耶尔姆尔·帕登维克", en: "Jelmer Paardenwiek"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "耶纳·罗森霍尔斯特", en: "Jenna Rosenhorst"}
+      - title: {zh: "礼宾官", en: "Master of Ceremonies"}
+        name: {zh: "莫里特兹·范福森维克", en: "Moritz van Vossenwiek"}
+      - title: {zh: "军乐队长", en: "Director of Music"}
+        name: {zh: "梅利纳·佩尔德拉", en: "Melina Peldela"}
+      - title: {zh: "卫队军士长", en: "Guard Sergeant Major"}
+        name: {zh: "塞普·范兰根维克", en: "Sepp van Langenwiek"}
+    motto: {zh: "先递茶，再让路", en: "Tea first, then make way"}
+    titles:
+      - {zh: "守堤卫队（1850 年国民议会授予）", en: "Guard of the Dike (title granted by the People's Council, 1850)"}
+    honours:
+      - {zh: "堤坝十字（集体，1849，前身守堤市民卫队）", en: "Dike Cross (collective, 1849; awarded to its forerunner, the citizens' guard of the dike)"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "青绿上衣、砖红领章、无羽饰的平顶帽；骑兵另加白色马裤和长靴，雨天披砖红里子的灰斗篷。"
+      en: "A blue-green tunic with brick-red collar patches and a flat-topped cap without a plume; the cavalry add white breeches and tall boots, and in rain everyone wears a grey cape lined with brick red."
+      prompt: "a blue-green dress tunic with brick-red collar patches, a flat-topped blue-green cap without any plume, plain silver buttons, one small ribbon bar, no Union badge"
+    equipment:
+      zh: "步枪、非致命防护器材、轮式装甲车十二辆，礼仪用马六十四匹，1849 年的铜炮两门。"
+      en: "Rifles, non-lethal protective gear, 12 wheeled armoured cars, 64 horses for ceremonies and two bronze guns of 1849."
+    notes:
+      zh: "卫队的前身是 1849 年守南堤的市民卫队，奥斯特蒙德的面包师、船工和教师拿着铁锹和火枪站了一冬。1850 年共和国把他们编成常备卫队，只管三件事：议会、总统府和国家典礼。它不属于联盟部队，听国防部长的命令，进议会大厦执勤则听议长的，这两条写在同一部法律里，为的是谁也不能拿它对付另一方。兵营是铁路公司的旧机修院，马每天清晨六点从侧门出去换岗，扫街的人跟在后面收马粪，送给西花园的菜园。军帽上没有羽毛，据说是起义那年把鹭羽都拿去做了笔。司令是[[per_yj5x46]]。"
+      en: "The Guard descends from the citizens' guard that held the southern dike in 1849, when the bakers, boatmen and teachers of Oostermond stood there a whole winter with spades and muskets. In 1850 the republic made them a standing guard with three charges only: parliament, the president's house and the ceremonies of state. It is not part of the Union's forces. It obeys the minister of defence, and on duty inside the parliament building it obeys the Speaker; both rules are in the same law, so that nobody can use it against the other. Its barracks are an old railway repair yard, from whose side gate the horses leave at six each morning to change the guard, followed by street sweepers who take the dung to the allotments of the West Garden. There is no plume on its cap, because, they say, in the year of the rising all the heron feathers were needed for pens. The commander is [[per_yj5x46]]."
+
+  - id: mil_tdx6by
+    state: div_xrstms
+    parent: mil_892xnz
+    type: battalion
+    names: {zh: "议会警卫营", en: "Parliament Guard Battalion"}
+    founded: "1850.03"
+    hq: div_6q1n2p
+    strength: 700
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "马斯·范德斯特格", en: "Maas van der Stege"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "米奥拉·拉泰扎", en: "Miora Rateza"}
+      - title: {zh: "议会联络官", en: "Liaison Officer to the People's Council"}
+        name: {zh: "耶尔特·埃贝斯马", en: "Jelte Ebbesma"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "因克·乌贝斯特拉", en: "Imke Ubbestra"}
+    motto: {zh: "门口站着的人不投票", en: "Those at the door have no vote"}
+    equipment:
+      zh: "步枪、盾牌、体检式安检门十八座，轮式装甲车八辆，保温茶桶四十只。"
+      en: "Rifles, shields, 18 screening gates, eight wheeled armoured cars and forty insulated tea urns."
+    notes:
+      zh: "警卫营在议会广场区站了两百年，守着[[bld_4sgtan]]、首相府和高等法院。广场每星期都有人示威，士兵受过训练，遇到吵架先递热茶，再谈让路，四十只茶桶列在装备清单上，和盾牌写在同一页。营里不许谈自己投了谁的票，换岗时却可以唱歌，曲目由抽签决定。2049 年大选以后气氛紧了一些，有人朝岗亭扔过鸡蛋，值班的新兵把没破的两个煎来吃了，照片登在《河口日报》头版，此后再没有人扔。营长[[per_xd279q]]每个会期开始时向三百名议员介绍一遍出口在哪里。"
+      en: "For two hundred years the battalion has stood on Council Square, guarding the [[bld_4sgtan]], the office of the minister-president and the High Court. There is a demonstration on the square every week. The soldiers are trained to hand round hot tea when tempers rise and only then to talk about making way; the forty urns are on the equipment list on the same page as the shields. In the battalion nobody may say how they voted, but they may sing while changing the guard, and the song is drawn by lot. Things have been tenser since the election of 2049. Someone threw eggs at a sentry box, the recruit on duty fried the two that had not broken, and after the picture appeared on the front page of the Estuary Daily nobody threw any more. At the start of every session [[per_xd279q]], who commands the battalion, shows the three hundred members where the exits are."
+
+  - id: mil_1q4sfg
+    state: div_xrstms
+    parent: mil_892xnz
+    type: battalion
+    names: {zh: "总统府仪仗营", en: "Presidential Colour Battalion"}
+    founded: "1922.03"
+    hq: poi_jt017a
+    garrisons: [poi_jt017a]
+    strength: 650
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "马尔戈特·梅夫斯特拉", en: "Margot Möwstra"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "弗雷克·温曼", en: "Freek Wienman"}
+      - title: {zh: "骑兵队长", en: "Captain of the Horse"}
+        name: {zh: "劳伊瑟·范维尔根霍尔特", en: "Louise van Wilgenholt"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "福尔克特·范德索讷", en: "Folkert van der Sonne"}
+    motto: {zh: "步子齐，话不多", en: "In step, and sparing with words"}
+    equipment:
+      zh: "礼仪步枪、马六十四匹、军乐队乐器八十件，铜炮两门，修蹄车一辆。"
+      en: "Ceremonial rifles, 64 horses, the instruments of an eighty-strong band, two bronze guns and a farrier's van."
+    notes:
+      zh: "仪仗营在[[bld_chfxmc]]换岗、迎接外宾，堤坝日那天领着全城走堤。它 1922 年从卫队里分出来，一半是骑兵，一半是步兵，另带一支军乐队。1998 年起规定，仪仗兵也要会扛沙袋，每年二月上堤练三天，2039 年风暴里他们就穿着礼服上衣干了一夜，第二天迎接外国大使，靴子还是湿的。迎宾时乐队先奏对方的国歌，再奏《水退之后》，奏韦拉马国歌的那些年里从没有走过音，他们说这是职业尊严。营里的马一律用渔船的名字命名。营长是[[per_5bmtks]]。"
+      en: "The battalion changes the guard at the [[bld_chfxmc]], receives foreign guests and on Dike Day leads the whole city along the dike. It was split off from the Guard in 1922, half cavalry and half foot, with a band attached. Since 1998 its members have also had to be able to carry sandbags, and they spend three days on the dike each February; in the storm of 2039 they worked all night in their dress tunics and received a foreign ambassador next day in wet boots. For visitors the band plays the guest's anthem first and then After the Water Fell. In all the years it has played the Vellamaan anthem it has never missed a note, which the players call a matter of professional pride. All the horses are named after fishing boats. The commanding officer is [[per_5bmtks]]."
+
+  - id: mil_vzbp8b
+    state: div_xrstms
+    type: coast_guard
+    names: {zh: "共和国海岸警卫队", en: "Coast Guard of the Republic"}
+    founded: "1921.05"
+    hq: bld_n9knrm
+    strength: 4000
+    commander:
+      title: {zh: "总监", en: "Commandant"}
+      name: {zh: "福尔克·凯尔克霍尔特", en: "Folke Kerkholt"}
+    offices:
+      - title: {zh: "副总监", en: "Deputy Commandant"}
+        name: {zh: "德博拉·西贝马", en: "Debora Siebema"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "古斯特·菲林加", en: "Gust Vuuringa"}
+      - title: {zh: "搜救协调中心主任", en: "Director of the Rescue Coordination Centre"}
+        name: {zh: "弗林德尔·图尔芬", en: "Vlinder Turfing"}
+      - title: {zh: "渔业巡查处处长", en: "Head of Fisheries Patrol"}
+        name: {zh: "蒂斯·阿丰德霍尔特", en: "Ties Avondholt"}
+      - title: {zh: "法律与边境事务处处长", en: "Head of Legal and Border Affairs"}
+        name: {zh: "泰萨·克利弗曼", en: "Tessa Klifman"}
+      - title: {zh: "警卫队军士长", en: "Master Chief of the Coast Guard"}
+        name: {zh: "约汉·范德蒙特", en: "Johan van der Munte"}
+    motto: {zh: "先救人，再问旗", en: "Rescue first, ask about the flag later"}
+    honours:
+      - {zh: "海上救生奖章（集体，2041）", en: "Union Sea Rescue Medal (collective, 2041)"}
+    ranks:
+      - {zh: "水兵", en: "Seaman"}
+      - {zh: "上等水兵", en: "Leading Seaman"}
+      - {zh: "下士", en: "Petty Officer Third Class"}
+      - {zh: "中士", en: "Petty Officer Second Class"}
+      - {zh: "上士", en: "Petty Officer First Class"}
+      - {zh: "军士长", en: "Chief Petty Officer"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Ensign"}
+      - {zh: "中尉", en: "Sub-Lieutenant"}
+      - {zh: "上尉", en: "Lieutenant"}
+      - {zh: "少校", en: "Lieutenant Commander"}
+      - {zh: "中校", en: "Commander"}
+      - {zh: "上校", en: "Captain"}
+      - {zh: "准将", en: "Commodore"}
+      - {zh: "少将", en: "Rear Admiral"}
+      - {zh: "中将", en: "Vice Admiral"}
+      - {zh: "上将", en: "Admiral"}
+    uniform:
+      zh: "藏青双排扣，银色袖环，白顶大檐帽，帽徽是锚和苍鹭；左袖一道青绿斜条，和船身上的一样，不佩盟徽。出海穿橙色救生服。"
+      en: "Navy-blue double-breasted dress with silver sleeve rings and a white-topped peaked cap with an anchor and heron badge; on the left sleeve is a slanting blue-green stripe like the one on the ships, and no Union badge. Orange survival suits are worn at sea."
+      prompt: "a dark navy-blue double-breasted coast guard uniform with silver buttons and silver sleeve rings, a white-topped peaked cap with a small silver anchor badge, a slanting blue-green stripe on the left sleeve, one ribbon bar"
+    equipment:
+      zh: "远海巡逻船六艘，近岸巡逻船十四艘，橙色快艇四十艘，救生艇二十六艘，直升机九架，巡逻无人机十二架；船身一律刷一道青绿斜条。"
+      en: "Six offshore patrol ships, 14 inshore patrol vessels, 40 orange fast boats, 26 lifeboats, nine helicopters and 12 patrol drones; every hull carries a slanting blue-green stripe."
+    notes:
+      zh: "海岸警卫队是共和国自己的队伍，不归联盟，总部在罗德克利弗锚城墙区的白门里，和联盟的[[mil_1g6tyk]]做了邻居。四千人分成三个区队和一个航空队，管救生、渔业巡查、走私和海上污染。2047 年十一月，联盟渔业署砍掉配额以后，两国渔船在卡里海峡外互割渔网，它的船从这里开出去，同韦拉马的[[mil_ys9wnj]]对峙了九天，拖网船「盖斯耶号」倾覆，两名船员死亡，落水的另外五人由两边的船一起捞上来。至今每年冬天两边各沿一条临时线巡航，电台里互相报一次天气。总监[[per_w5rt1m]]要求每份航海日志先写救了几个人，再写查了几条船。"
+      en: "The Coast Guard is the republic's own and not the Union's. Its headquarters are behind the white gate in Roodeklif's Anchor Rampart District, next door to the Union's [[mil_1g6tyk]]. Four thousand people in three districts and an air wing see to rescue, fisheries patrol, smuggling and pollution at sea. In November 2047, after the Union Fisheries Agency cut the quotas and the two countries' boats began cutting each other's nets beyond the Kari Strait, its ships sailed from here and faced the [[mil_ys9wnj]] of Vellamaa for nine days. The trawler Geesje capsized and two of her crew died; the other five were pulled from the water by boats of both sides together. Every winter since, each side has patrolled along its own provisional line, and once a day they read each other the weather over the radio. [[per_w5rt1m]], the commandant, wants every log to state how many people were rescued before it says how many boats were checked."
+
+  - id: mil_d47nsk
+    state: div_xrstms
+    parent: mil_vzbp8b
+    type: flotilla
+    names: {zh: "河口警卫区队", en: "Estuary Coast Guard District"}
+    founded: "1921.05"
+    hq: div_xefkgm
+    zone: [div_bcyqa2, div_e3wj8a, div_pv63ev]
+    colour: "#4F8FA3"
+    strength: 950
+    commander:
+      title: {zh: "区队长", en: "District Commander"}
+      name: {zh: "迪德·内德霍尔特", en: "Diede Nederholt"}
+    offices:
+      - title: {zh: "副区队长", en: "Deputy District Commander"}
+        name: {zh: "弗洛尔·范德斯特罗姆", en: "Floor van der Stroom"}
+      - title: {zh: "港口安全主任", en: "Port Safety Officer"}
+        name: {zh: "纳塔利·福塞马", en: "Natalie Vosema"}
+      - title: {zh: "区队军士长", en: "District Chief Petty Officer"}
+        name: {zh: "约赫姆·迪斯特尔许斯", en: "Jochem Distelhuus"}
+    motto: {zh: "大船让小船，小船让人", en: "Big ships give way to small, small ships to people"}
+    equipment:
+      zh: "近岸巡逻船五艘，橙色快艇十六艘，救生艇九艘，清污船两艘。"
+      en: "Five inshore patrol vessels, 16 orange fast boats, nine lifeboats and two pollution-control ships."
+    notes:
+      zh: "河口警卫区队看着全岛最挤的水面，布滕港每天进出两百多艘船，还有渡轮、帆船和自以为能横渡的游泳者。橙色快艇停在铁船厂区，出警时尾浪能把整排小船晃得互相磕头，船主们的投诉信由区队的军士长逐封手写回复。它同[[bld_p96387]]合查走私，2044 年从一批冷冻虾里找出过四百公斤可卡因，虾后来送给了动物园。河口的雾一年有七十天，区队在两岸各留了一口旧钟，电子设备全坏时还敲得响，每月初一试一次，附近的人拿它对表。区队长是[[per_5cemhd]]。"
+      en: "The Estuary District watches the most crowded water on the island: more than two hundred ships a day in and out of Butenhaven, besides ferries, yachts and swimmers who think they can make it across. Its orange fast boats lie in the Iron Yard District, where their wash on a call-out sets whole rows of small craft bowing to each other, and the owners' letters of complaint are answered one by one, by hand, by the district's senior chief. With the [[bld_p96387]] it looks for contraband, and in 2044 it found four hundred kilos of cocaine in a load of frozen prawns; the prawns went to the zoo. There is fog on the estuary seventy days a year, and the district keeps an old bell on either shore that will still ring if every instrument fails. They are tried on the first of each month, and people nearby set their watches by them. The district commander is [[per_5cemhd]]."
+
+  - id: mil_r94cwq
+    state: div_xrstms
+    parent: mil_vzbp8b
+    type: flotilla
+    names: {zh: "东岸警卫区队", en: "East Coast Guard District"}
+    founded: "1921.05"
+    hq: div_wzw5q0
+    zone: [div_p16rp9, div_r4chm0, div_1q9x3d]
+    colour: "#2F6F8F"
+    strength: 950
+    commander:
+      title: {zh: "区队长", en: "District Commander"}
+      name: {zh: "弗雷德里克·埃斯亨科格", en: "Frederik Esschenkoog"}
+    offices:
+      - title: {zh: "副区队长", en: "Deputy District Commander"}
+        name: {zh: "卢西阿·特亚尔克斯马", en: "Lusia Tjarksma"}
+      - title: {zh: "大型巡逻船船长", en: "Captain of the Offshore Patrol Ship"}
+        name: {zh: "本亚明·弗雷德霍尔斯特", en: "Benjamin Vredehorst"}
+      - title: {zh: "区队军士长", en: "District Chief Petty Officer"}
+        name: {zh: "亚斯明·特尔布鲁格", en: "Jasmien ter Brugge"}
+    motto: {zh: "天气归天气，规矩归规矩", en: "Weather is weather and rules are rules"}
+    equipment:
+      zh: "远海巡逻船四艘，近岸巡逻船四艘，橙色快艇十二艘，救生艇九艘。"
+      en: "Four offshore patrol ships, four inshore patrol vessels, 12 orange fast boats and nine lifeboats."
+    notes:
+      zh: "东岸警卫区队从罗德克利弗的白门出海，远海的四艘巡逻船都在它名下。每年十一月到二月，它派两艘绕过南端去西边的临时线，单程五天，船员管这叫「冬班」，抽签决定谁去，抽中的人家里先收到一筐煤和一箱橙子，这是红码头区渔民合作社送的。平日它更多的活是在维特丁的海滩边捞游客，一个夏天平均一百四十人，多半是退潮时走得太远。红码头区那块纪念两名死者的铜牌由区队的人擦，每星期一次，不写在值班表上。区队长是[[per_59mfgq]]。"
+      en: "The East Coast District sails from the white gate at Roodeklif and has the four big offshore patrol ships. From November to February it sends two of them round the southern end of the island to the provisional line in the west, five days each way. The crews call it the winter shift and draw lots for it, and the families of those drawn receive a basket of coal and a crate of oranges from the fishermen's cooperative of the Red Quay. For the rest of the year most of its work is pulling holidaymakers out of the water off Witteduun, 140 in an average summer, nearly all of whom walked out too far at low tide. The bronze plate on the Red Quay for the two who died is polished by people from the district once a week, though it is on no duty roster. The district commander is [[per_59mfgq]]."
+
+  - id: mil_vkm8yk
+    state: div_xrstms
+    parent: mil_vzbp8b
+    type: flotilla
+    names: {zh: "南岸警卫区队", en: "South Coast Guard District"}
+    founded: "1953.03"
+    hq: div_82xdqq
+    zone: [div_n7wdt8]
+    colour: "#3B5E86"
+    strength: 900
+    commander:
+      title: {zh: "区队长", en: "District Commander"}
+      name: {zh: "耶勒·道韦马", en: "Jelle Douwema"}
+    offices:
+      - title: {zh: "副区队长", en: "Deputy District Commander"}
+        name: {zh: "阿尼卡·西宾加", en: "Annika Siebinga"}
+      - title: {zh: "海上设施巡护主任", en: "Head of Offshore Installations Patrol"}
+        name: {zh: "菲利普·伊明", en: "Filip Imming"}
+      - title: {zh: "区队军士长", en: "District Chief Petty Officer"}
+        name: {zh: "芬曾特·科伦布鲁格", en: "Vinzent Korenbrugge"}
+    motto: {zh: "灯灭了就去看", en: "If a light goes out, go and look"}
+    equipment:
+      zh: "远海巡逻船两艘，近岸巡逻船五艘，橙色快艇十二艘，救生艇八艘，化学品堵漏船一艘。"
+      en: "Two offshore patrol ships, five inshore patrol vessels, 12 orange fast boats, eight lifeboats and a ship for sealing chemical leaks."
+    notes:
+      zh: "南岸警卫区队在叙德港鲱码头区，1953 年那场夺走一艘巡逻船的风暴以后设立。它守着[[poi_1vvehk]]和进出氢能港的液氨船，船员除了救生还要会穿防化服，每月第一个星期三的警报声响起，区队是全城唯一真的跑起来的单位。2039 年风暴在桑德霍弗德的沙丘上撕开口子，它用快艇从两个村里接出三百一十人和一头不肯上船的驴。同边界那头的[[mil_8dhpb7]]有一条热线，谁离得近谁先去，账年底再算，至今没有人算过。区队长是[[per_908fbh]]。"
+      en: "The South Coast District, in Süderhaven's Herring Quay District, was set up after the storm of 1953 that took a patrol ship. It guards the [[poi_1vvehk]] and the ammonia carriers that use the hydrogen port, so its crews must know how to put on chemical suits as well as how to save lives, and when the siren sounds on the first Wednesday of the month it is the only outfit in town that really starts running. When the storm of 2039 tore a gap in the dunes of Sandhoofd it took 310 people out of two villages in fast boats, along with a donkey that refused to board. It has a direct line to the [[mil_8dhpb7]] across the border: whoever is nearer goes first and the bill is settled at the end of the year, which nobody has yet done. The district commander is [[per_908fbh]]."
+
+  - id: mil_jc4a8k
+    state: div_xrstms
+    parent: mil_vzbp8b
+    type: other
+    names: {zh: "共和国海岸警卫航空队", en: "Republic's Coast Guard Air Wing"}
+    founded: "1968.04"
+    hq: div_9f49sc
+    strength: 600
+    commander:
+      title: {zh: "航空队长", en: "Air Wing Commander"}
+      name: {zh: "利塞洛特·维布斯马", en: "Lieselot Wiebsma"}
+    offices:
+      - title: {zh: "副航空队长", en: "Deputy Air Wing Commander"}
+        name: {zh: "斯约尔斯·伦斯马", en: "Sjors Reemsma"}
+      - title: {zh: "救生员长", en: "Chief Rescue Swimmer"}
+        name: {zh: "索阿·贝科特罗卡", en: "Soa Bekotroka"}
+      - title: {zh: "机务长", en: "Chief of Maintenance"}
+        name: {zh: "伊珀·哈芬", en: "Jippe Havving"}
+    motto: {zh: "绳子放下去，就不空着上来", en: "The line never comes up empty"}
+    honours:
+      - {zh: "海上救生奖章（集体，2047）", en: "Union Sea Rescue Medal (collective, 2047)"}
+    equipment:
+      zh: "重型搜救直升机五架，轻型直升机四架，长航时巡逻无人机十二架，移动油车三辆。"
+      en: "Five heavy search-and-rescue helicopters, four light helicopters, 12 long-endurance patrol drones and three mobile fuel trucks."
+    notes:
+      zh: "航空队的跑道在诺德科格堤外的罗布斯特兰德县，涨大潮时要先看水利总署的脸色，跑道每年平均被淹两次，直升机便挪到奶酪市场的停车场。鳕鱼汛期天天起飞，其余时候救落水的人、受伤的水手和走进潮沟的游客，去年出动四百一十二次。它同韦拉马的海岸警卫航空队共用一个频率，2047 年对峙期间，两边的直升机在「盖斯耶号」上空轮流放绳，王国的那架照亮，共和国的这架吊人，航空队因此得了集体的海上救生奖章。机库墙上只贴获救者寄来的明信片，不贴机组照片。航空队长是[[per_qvht2n]]。"
+      en: "The air wing's runway is in Robstrand County at Noordkoog, outside the dike. At spring tides it depends on what the Water Authority says, and on average twice a year the runway floods and the helicopters move to the car park of the cheese market. In the cod season they fly every day; otherwise they pick up people who have fallen overboard, injured seamen and visitors who have walked into a tidal creek, 412 call-outs last year. The wing shares a frequency with its Vellamaan counterpart, and during the standoff of 2047 helicopters of the two took turns over the capsized Geesje, the kingdom's giving light while the republic's winched, for which it received a collective rescue medal. The hangar wall carries only postcards from the people it has saved, and no pictures of crews. The air wing commander is [[per_qvht2n]]."
+
+  - id: mil_btftyg
+    state: div_xrstms
+    type: militia
+    names: {zh: "共和国后备军", en: "Reserve Army of the Republic"}
+    founded: "1996.07"
+    hq: div_azpk83
+    strength: 2800
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "埃利阿斯·艾肯纳克尔", en: "Elias Eikenakker"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "马里纳·滕坎珀", en: "Marina ten Kampe"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "鲁本·范德格拉赫特", en: "Ruben van der Gracht"}
+      - title: {zh: "征召与雇主关系处处长", en: "Head of Recruitment and Employer Relations"}
+        name: {zh: "多拉·安克林加", en: "Dora Ankeringa"}
+      - title: {zh: "抗洪动员处处长", en: "Head of Flood Mobilisation"}
+        name: {zh: "阿尔布特·伊森坎普", en: "Albert Iesenkamp"}
+      - title: {zh: "后备军军士长", en: "Sergeant Major of the Reserve Army"}
+        name: {zh: "尤利阿·洪登曼", en: "Julia Hondenman"}
+    motto: {zh: "星期一还要上班", en: "Back at work on Monday"}
+    honours:
+      - {zh: "堤坝十字（集体，2039）", en: "Dike Cross (collective, 2039)"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "灰绿夹克式常服，砖红领章，左臂共和国三角章，平日配便装衬衫也合规定；软檐作训帽，上堤时一律穿胶靴。"
+      en: "A grey-green blouson with brick-red collar patches and the republic's triangular badge on the left sleeve, which may lawfully be worn over a civilian shirt; a soft field cap, and rubber boots for everyone on the dike."
+      prompt: "a simple grey-green military blouson with brick-red collar patches over an open-collared shirt, a soft field cap, a small ribbon bar, a wide flat polder landscape behind"
+    equipment:
+      zh: "轮式装甲车六十辆，卡车四百辆，移动水泵九十台，沙袋机三十台，步枪和通信器材够装备一万人；其余战时由联盟仓库补足。"
+      en: "60 wheeled armoured cars, 400 lorries, 90 mobile pumps, 30 sandbagging machines and rifles and radios for ten thousand; the rest would come from Union depots in war."
+    notes:
+      zh: "1996 年共和国废除义务兵役，同一天成立后备军：现役骨干两千八百人，志愿后备四万五千人，年满十八岁就能报名，每年训练十八天，工资由国家和雇主各付一半。平时它归国防部，只有四国理事会一致同意才能交给[[mil_161dbn]]，至今没有交过。它真正上阵的地方是堤，2039 年二月风暴，两天里来了三万一千名后备兵，许多人没等通知，自己带着铁锹坐火车到了。后备军没有军营城，司令部在西花园区一栋旧税务所里，楼下至今有人进来问退税。司令是[[per_vmw5de]]，手下有教师、面包师、程序员和两位在任市议员。"
+      en: "The republic abolished conscription in 1996 and founded the Reserve Army on the same day: a permanent staff of 2,800 and 45,000 volunteers, open to anyone over eighteen, who train eighteen days a year on wages paid half by the state and half by the employer. In peacetime it is under the Ministry of Defence and can be handed to the [[mil_161dbn]] only if the Council of the four states agrees unanimously, which has never happened. Its real front is the dike. In the storm of February 2039 some 31,000 reservists turned out in two days, many of whom had not waited to be called and arrived by train with their own spades. It has no garrison town; headquarters is a former tax office in the West Garden District, where people still come in downstairs to ask about refunds. [[per_vmw5de]] commands teachers, bakers, programmers and two serving city councillors."
+
+  - id: mil_2t10p5
+    state: div_xrstms
+    parent: mil_btftyg
+    type: district
+    names: {zh: "河口后备区", en: "Estuary Reserve District"}
+    founded: "1996.07"
+    hq: div_hk4wjs
+    zone: [div_zs28fe, div_rdd87j, div_e3wj8a, div_bcyqa2, div_pv63ev, div_6v7n7q, div_p16rp9]
+    colour: "#B08D3C"
+    strength: 800
+    commander:
+      title: {zh: "后备区司令", en: "District Commander"}
+      name: {zh: "尤迪特·法尔肯科格", en: "Judit Valkenkoog"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy District Commander"}
+        name: {zh: "萨穆埃尔·奥特胡克", en: "Samuel Otterhoek"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "明·胡德曼", en: "Mien Hoedman"}
+      - title: {zh: "后备区军士长", en: "District Sergeant Major"}
+        name: {zh: "托乔·拉莱马赫法", en: "Tojo Ralaimahefa"}
+    motto: {zh: "水闸旁边集合", en: "Meet at the sluice"}
+    equipment:
+      zh: "轮式装甲车二十辆，卡车一百六十辆，移动水泵四十台，沙袋机十四台。"
+      en: "20 wheeled armoured cars, 160 lorries, 40 mobile pumps and 14 sandbagging machines."
+    notes:
+      zh: "河口后备区管着首都、利赫特费尔德和东北沿海的一万九千名后备兵，仓库在赖格布鲁克县的旧甜菜站，水泵和卡车排得比麦垛整齐。它的后备兵里程序员最多，工程师其次，每次训练第一天总有人想先把集合名单改写成软件，第二天多半又改回纸。涨大潮的预警一发，全区按住址分到最近的水闸，第一批人要在九十分钟以内到齐，2041 年诺德科格渗水那一夜，最早赶到的一组用了四十一分钟，领头的是个穿拖鞋的牙医。区司令是[[per_97arbf]]。"
+      en: "The Estuary District looks after the 19,000 reservists of the capital, Lichtveld and the north-eastern coast. Its depot is an old sugar-beet station in Reigerbroek County, where the pumps and lorries stand in neater rows than the haystacks. Programmers are its largest trade and engineers the next, so on the first day of every training someone wants to turn the muster roll into software, and on the second it usually goes back to paper. When a storm tide is forecast people report to the sluice nearest their home, the first of them within ninety minutes. On the night of the seepage at Noordkoog in 2041 the quickest team took forty-one, led by a dentist in slippers. The district commander is [[per_97arbf]]."
+
+  - id: mil_q045cs
+    state: div_xrstms
+    parent: mil_btftyg
+    type: district
+    names: {zh: "平原后备区", en: "Plains Reserve District"}
+    founded: "1996.07"
+    hq: div_sex7t4
+    zone: [div_n4ys1g, div_befvz6, div_5rx1zd, div_2hh9en, div_63w08w, div_mjrv3v]
+    colour: "#C2A14D"
+    strength: 750
+    commander:
+      title: {zh: "后备区司令", en: "District Commander"}
+      name: {zh: "亚尔讷·福尔克斯特拉", en: "Jarne Folkstra"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy District Commander"}
+        name: {zh: "维尼·迪宁加", en: "Winnie Duuninga"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "马里乌斯·安克斯马", en: "Marius Ankersma"}
+      - title: {zh: "后备区军士长", en: "District Sergeant Major"}
+        name: {zh: "亚讷·范德鲁芬斯卢伊斯", en: "Janne van Druvensluis"}
+    motto: {zh: "压坏的垄沟照价赔", en: "We pay for the furrows"}
+    equipment:
+      zh: "轮式装甲车二十四辆，卡车一百二十辆，移动水泵二十台，野战桥两座。"
+      en: "24 wheeled armoured cars, 120 lorries, 20 mobile pumps and two field bridges."
+    notes:
+      zh: "平原后备区的办公室在伊森坎普铁门区的旧铸造厂里，一万四千名后备兵多是装配工、电工和农民。秋天的演习同[[mil_nmrha4]]一起办，农民后备兵白天压别人的甜菜地，晚上回家看自己的有没有被压。区里最拿手的是架桥，两座野战桥 2042 年大旱时借给弗卢特丹运水，一直用到第二年春天。伊森坎普的工会起初怕后备军被派去顶替罢工的人，1997 年和区里签了一份一页纸的协议，写明绝不，五十三年来协议没有改过一个字，贴在入口的布告栏上。区司令是[[per_mjs2mm]]。"
+      en: "The Plains District has its office in an old foundry in Iesenkamp's Iron Gate District, and its 14,000 reservists are mostly assembly workers, electricians and farmers. The autumn exercise is held with the [[mil_nmrha4]]: farmers in uniform drive over other people's beet by day and go home at night to see whether anyone has driven over theirs. Bridges are what it does best, and in the drought of 2042 its two field bridges were lent to Vloetdam for carrying water and stayed until the following spring. The unions of Iesenkamp at first feared that reservists would be used to replace strikers, and in 1997 they signed a single sheet of paper with the district that says never. Not a word of it has been changed in fifty-three years, and it hangs on the notice board by the door. The district commander is [[per_mjs2mm]]."
+
+  - id: mil_2xtwym
+    state: div_xrstms
+    parent: mil_btftyg
+    type: district
+    names: {zh: "南部后备区", en: "Southern Reserve District"}
+    founded: "1996.07"
+    hq: div_4j1q8f
+    zone: [div_qm7byj, div_0dcy4f, div_b20ab6, div_8vcx74, div_r4chm0, div_1q9x3d, div_n7wdt8]
+    colour: "#A57F33"
+    strength: 750
+    commander:
+      title: {zh: "后备区司令", en: "District Commander"}
+      name: {zh: "内勒·弗拉斯穆尔", en: "Nele Vlasmoer"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy District Commander"}
+        name: {zh: "阿龙·维尔塔拉", en: "Aaron Virtala"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "布里特·科伦韦德", en: "Britt Korenweide"}
+      - title: {zh: "后备区军士长", en: "District Sergeant Major"}
+        name: {zh: "皮特尔·马嫩迪克", en: "Pieter Maanendiek"}
+    motto: {zh: "有力气的来，有主意的也来", en: "Bring your strength, or bring an idea"}
+    equipment:
+      zh: "轮式装甲车十六辆，卡车一百二十辆，移动水泵三十台，沙袋机十六台，搜救犬二十条。"
+      en: "16 wheeled armoured cars, 120 lorries, 30 mobile pumps, 16 sandbagging machines and 20 search dogs."
+    notes:
+      zh: "南部后备区和[[mil_8xne93]]司令部在斯滕堡同一条街上，常被人当成它的收发室，信件错投的年头久了，两边干脆合用一只信箱。一万两千名后备兵里有陶工、疗养院护士、养蜂人和退役老兵，护士最多，野战救护队因此全国第一。2039 年风暴，梅伦迪克外堤上除了[[mil_c7k608]]，还有它的四千人，护士们在磨坊里支起三十张床，给冻僵的人搓脚。区里在石丘底下的老巷道存了一批物资，管库的人说那里恒温十一度，酒和绷带都放得住。区司令是[[per_44fmpw]]。"
+      en: "The Southern District is on the same street in Steenborg as the headquarters of the [[mil_8xne93]] and is often taken for its post room; letters went astray for so many years that the two now share one letterbox. Its 12,000 reservists include potters, sanatorium nurses, beekeepers and retired soldiers. Nurses are the most numerous, and its field ambulance teams are the best in the country. In the storm of 2039 four thousand of its people stood on the outer dike at Mölendiek beside the [[mil_c7k608]], while the nurses set up thirty beds in a windmill and rubbed the feet of those stiff with cold. Some of its stores are in the old galleries under the stone hill, where, says the storekeeper, it is always eleven degrees and wine and bandages both keep well. The district commander is [[per_44fmpw]]."

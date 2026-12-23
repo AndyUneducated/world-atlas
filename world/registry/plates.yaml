@@ -1154,3 +1154,167 @@ states:
     notes:
       zh: "米罗港车牌两国共认，左右各印瓦尼亚和卡斯特里亚的国徽，开往两国都不用换牌。"
       en: "Miroport's plates are recognised by both states, with Vania's arms on one side and Kastria's on the other, and need no change in either."
+  # Ilmara's plates begin
+  # Ilmara: one format for the whole Union since 2014, a blue band with the Union's oars and the state's code
+  bloc:ilmara:  # 伊尔马拉联盟
+    level1: "none"
+    serial: "NNN LL"
+    sample: "HEL 482 TK"
+    style: {"bg": "#FFFFFF", "fg": "#111111", "band": {"color": "#1466A8", "text": "VM", "emblem": {"mark": "ilmara_oars"}}}
+    series:
+      - {"names": {"zh": "斯特罗姆兰", "en": "Stroomland"}, "sample": "OST 219 KM", "style": {"band": {"color": "#1466A8", "text": "SL", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"names": {"zh": "雷冯", "en": "Revon"}, "sample": "REV 507 PA", "style": {"band": {"color": "#1466A8", "text": "RV", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"names": {"zh": "法尔肯诺德", "en": "Valkenoord"}, "sample": "HER 164 ZE", "style": {"band": {"color": "#1466A8", "text": "VO", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"names": {"zh": "联盟区", "en": "Union District"}, "sample": "UD 482 TK", "style": {"band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "U", "names": {"zh": "联盟机关", "en": "Union bodies"}, "sample": "U 0417", "style": {"bg": "#1466A8", "fg": "#F2B705", "border": "#F2B705", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "CD", "names": {"zh": "代表团和使团", "en": "Delegations and missions"}, "sample": "CD 12 305", "style": {"fg": "#1466A8", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "UF", "names": {"zh": "联合部队", "en": "Joint forces"}, "sample": "UF A 2281", "style": {"bg": "#1A1A1A", "fg": "#FFFFFF", "band": {"color": "#1A1A1A", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "KOP 731 EV", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "at": "right", "tile": "#2E9E5B"}, "band": {"color": "#1466A8", "text": "SL", "emblem": {"mark": "ilmara_oars"}}}}
+    rule:
+      zh: "全联盟一种格式：城市代码三个字母（联盟区是 UD），三位数字，两个字母（不用 I 和 O）；左侧色带上是盟徽和国家代码"
+      en: "One format for the whole Union: three letters for the city (UD for the Union District), three digits and two letters (no I or O), with the Union's emblem and the state's code on a band at the left"
+    notes:
+      zh: "2014 年起四国换发同一种车牌，出了国界不用换牌。白底黑字，左侧一条盟蓝色带，上面是盟徽的四桨和金盘，下面是国家代码：韦拉马 VM，斯特罗姆兰 SL，雷冯 RV，法尔肯诺德 VO。城市代码就是城市编码的后三个字母，全岛七十个市没有重复的；区县不另编号，沿用所在市的车牌。联盟区的代码是 UD，色带上只有盟徽，没有国家代码，这是 2016 年规约谈判里韦拉马最不情愿让的一步。\n联盟机关的车是盟蓝底金字，前缀 U；各国代表团和外国使团是白底蓝字，前缀 CD，后面是使团号和序号；联合部队是黑底白字，前缀 UF，再加军种字母：A 陆上，F 舰队，L 空军，S 航天，C 网络。电动和氢能车在右端加一块绿底的闪电标。四国自己的卫队和海岸警卫队仍挂本国的黑底白字牌。按岛上的惯例，三百万人以上的国家该用六位序号，联盟统一用五位，因为前面已经有三个字母的城市代码。国际车辆代码仍是各国的三字母码，联盟没有自己的。"
+      en: "Since 2014 the four states have issued one plate, and no one changes plates on crossing a border. It is black on white with a band of Union blue at the left carrying the emblem's four oars and gold disc above the state's code: VM for Vellamaa, SL for Stroomland, RV for Revon, VO for Valkenoord. The city code is the last three letters of the city's code, and none of the island's seventy cities shares one; districts and counties have no code of their own and use their city's plate. The Union District's code is UD, and its band carries the emblem alone with no state's code, the concession Vellamaa liked least in the talks on the statute of 2016.\nUnion bodies have gold on Union blue with the prefix U; the states' delegations and foreign missions have blue on white with the prefix CD, then the mission's number and a serial; the joint forces have white on black with the prefix UF and a letter for the service: A land, F fleet, L air, S space, C cyber. Electric and hydrogen vehicles add a lightning bolt on a green tile at the right. The four states' own guards and coast guards keep black plates of their own. By the island's custom a state of more than three million would use a serial of six, but the Union uses five everywhere, the city's three letters coming first. The international vehicle codes remain the states' three-letter codes; the Union has none."
+  div_jxthx2:  # 韦拉马王国
+    level1: "latin3"
+    level2: "none"
+    serial: "NNN LL"
+    style: {"bg": "#FFFFFF", "fg": "#111111", "band": {"color": "#1466A8", "text": "VM", "emblem": {"mark": "ilmara_oars"}}}
+    styles:
+      div_gddf5j: {"band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}  # 联盟区：色带上只有盟徽
+    series:
+      - {"code": "U", "names": {"zh": "联盟机关", "en": "Union bodies"}, "sample": "U 0417", "style": {"bg": "#1466A8", "fg": "#F2B705", "border": "#F2B705", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "CD", "names": {"zh": "代表团和使团", "en": "Delegations and missions"}, "sample": "CD 12 305", "style": {"fg": "#1466A8", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "UF", "names": {"zh": "联合部队", "en": "Joint forces"}, "sample": "UF F 3107", "style": {"bg": "#1A1A1A", "fg": "#FFFFFF", "band": {"color": "#1A1A1A", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "RAU 605 HV", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "at": "right", "tile": "#2E9E5B"}}}
+    rule:
+      zh: "城市三个字母（联盟区两个字母 UD），再加三位数字和两个字母（不用 I 和 O）；区县沿用所在市的车牌"
+      en: "Three letters for the city (two, UD, for the Union District), then three digits and two letters (no I or O); districts and counties use their city's plate"
+    notes:
+      zh: "联盟统一格式，2014 年起换发：白底黑字，左侧一条盟蓝色带，上面是盟徽的四桨和金盘，下面是国家代码 VM。城市代码就是城市编码的后三个字母，首都是 HEL。联盟区的代码是 UD，色带上只有盟徽，没有 VM。电动和氢能车在右端加一块绿底的闪电标；联盟机关的车是盟蓝底金字，前缀 U；各国代表团和外国使团白底蓝字，前缀 CD；联合部队黑底白字，前缀 UF 加军种字母。王家卫队、王国海岸警卫队和乡土防卫军的车仍挂本国的黑底白字牌，VM 加四位数字，如 VM 5530。国际车辆代码是 VEL。"
+      en: "The Union's common format, issued since 2014: black on white, with a band of Union blue at the left carrying the emblem's four oars and gold disc above the state's code, VM. The city code is the last three letters of the city's code, HEL for the capital. The Union District's code is UD, and its band carries the emblem alone, without VM. Electric and hydrogen vehicles add a lightning bolt on a green tile at the right; Union bodies have gold on Union blue with the prefix U, delegations and foreign missions blue on white with CD, and the joint forces white on black with UF and a letter for the service. The Royal Guard, the Coast Guard of the Realm and the Home Defence Force keep plates of the kingdom's own, white on black, VM and four digits, as VM 5530. The international vehicle code is VEL."
+    codes:
+      div_0sx030: "HEL"  # 海尔米林
+      div_dhvzj5: "RAU"  # 劳达萨塔姆
+      div_g3gsr2: "KUN"  # 库宁梅克
+      div_m2yg3f: "TAH"  # 泰赫蒂冯
+      div_nkzv5h: "KSK"  # 卡斯基梅克
+      div_qy0dwq: "MRN"  # 梅里内姆
+      div_caq906: "RAJ"  # 拉亚林
+      div_ygx4s3: "LOU"  # 洛纳萨塔姆
+      div_b1wmfw: "JRV"  # 耶尔韦林
+      div_237b6t: "SIN"  # 西尼拉海
+      div_yhgh88: "KOL"  # 科尔米科斯克
+      div_kwqvrb: "VSA"  # 瓦纳萨塔姆
+      div_6x14ar: "LHK"  # 洛希科斯克
+      div_v2eag2: "TAM"  # 塔米西尔德
+      div_47qvap: "KLV"  # 卡拉冯
+      div_w4a7h2: "KVR"  # 基维兰德
+      div_v4jcf3: "KTP"  # 库尔塔佩尔德
+      div_grckrb: "HYL"  # 许尔耶兰德
+      div_mxv1jg: "SUM"  # 苏尔梅茨
+      div_mjdefb: "PHL"  # 波希拉克斯
+      div_znvmxj: "HOB"  # 霍贝梅克
+      div_57e4z0: "KRS"  # 卡里萨尔
+      div_w46t7w: "KRG"  # 库尔盖拉
+      div_5yf581: "JAL"  # 耶拉克斯
+      div_gddf5j: "UD"  # 联盟区
+  div_xrstms:  # 斯特罗姆兰共和国
+    level1: "latin3"
+    level2: "none"
+    serial: "NNN LL"
+    style: {"bg": "#FFFFFF", "fg": "#111111", "band": {"color": "#1466A8", "text": "SL", "emblem": {"mark": "ilmara_oars"}}}
+    series:
+      - {"code": "U", "names": {"zh": "联盟机关", "en": "Union bodies"}, "sample": "U 2204", "style": {"bg": "#1466A8", "fg": "#F2B705", "border": "#F2B705", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "CD", "names": {"zh": "代表团和使团", "en": "Delegations and missions"}, "sample": "CD 07 118", "style": {"fg": "#1466A8", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "UF", "names": {"zh": "联合部队", "en": "Joint forces"}, "sample": "UF A 2281", "style": {"bg": "#1A1A1A", "fg": "#FFFFFF", "band": {"color": "#1A1A1A", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "OST 219 KM", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "at": "right", "tile": "#2E9E5B"}}}
+    rule:
+      zh: "城市三个字母，再加三位数字和两个字母（不用 I 和 O）；区县沿用所在市的车牌"
+      en: "Three letters for the city, then three digits and two letters (no I or O); districts and counties use their city's plate"
+    notes:
+      zh: "联盟统一格式，2014 年起换发：白底黑字，左侧一条盟蓝色带，上面是盟徽的四桨和金盘，下面是国家代码 SL。城市代码就是城市编码的后三个字母，首都是 OST。电动和氢能车在右端加一块绿底的闪电标；联盟机关的车是盟蓝底金字，前缀 U；各国代表团和外国使团白底蓝字，前缀 CD；联合部队黑底白字，前缀 UF 加军种字母。共和国卫队、海岸警卫队和后备军的车挂本国的黑底白字牌，SL 加四位数字，如 SL 3046。国际车辆代码是 STR。"
+      en: "The Union's common format, issued since 2014: black on white, with a band of Union blue at the left carrying the emblem's four oars and gold disc above the state's code, SL. The city code is the last three letters of the city's code, OST for the capital. Electric and hydrogen vehicles add a lightning bolt on a green tile at the right; Union bodies have gold on Union blue with the prefix U, delegations and foreign missions blue on white with CD, and the joint forces white on black with UF and a letter for the service. The Republican Guard, the Coast Guard of the Republic and the Reserve Army keep plates of the republic's own, white on black, SL and four digits, as SL 3046. The international vehicle code is STR."
+    codes:
+      div_zs28fe: "OST"  # 奥斯特蒙德
+      div_rdd87j: "LIC"  # 利赫特费尔德
+      div_e3wj8a: "KOP"  # 科普曼斯堡
+      div_bcyqa2: "BUT"  # 布滕港
+      div_5rx1zd: "SWA"  # 斯万布鲁格
+      div_n4ys1g: "IES"  # 伊森坎普
+      div_befvz6: "MAR"  # 马尔克斯特德
+      div_n7wdt8: "SUD"  # 叙德港
+      div_2hh9en: "VLO"  # 弗卢特丹
+      div_mjrv3v: "GRW"  # 格鲁讷沃尔德
+      div_r4chm0: "MOL"  # 梅伦迪克
+      div_8vcx74: "BRA"  # 布拉克梅尔
+      div_6v7n7q: "ELZ"  # 埃尔曾霍尔斯特
+      div_1q9x3d: "WIT"  # 维特丁
+      div_pv63ev: "NOK"  # 诺德科格
+      div_qm7byj: "STE"  # 斯滕堡
+      div_b20ab6: "LIN"  # 林德布鲁克
+      div_p16rp9: "ROO"  # 罗德克利弗
+      div_0dcy4f: "HEI"  # 海德坎普
+      div_63w08w: "BOV"  # 博芬瓦特尔
+  div_nyb354:  # 雷冯邦联
+    level1: "latin3"
+    level2: "none"
+    serial: "NNN LL"
+    style: {"bg": "#FFFFFF", "fg": "#111111", "band": {"color": "#1466A8", "text": "RV", "emblem": {"mark": "ilmara_oars"}}}
+    series:
+      - {"code": "U", "names": {"zh": "联盟机关", "en": "Union bodies"}, "sample": "U 3310", "style": {"bg": "#1466A8", "fg": "#F2B705", "border": "#F2B705", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "CD", "names": {"zh": "代表团和使团", "en": "Delegations and missions"}, "sample": "CD 21 064", "style": {"fg": "#1466A8", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "UF", "names": {"zh": "联合部队", "en": "Joint forces"}, "sample": "UF A 0916", "style": {"bg": "#1A1A1A", "fg": "#FFFFFF", "band": {"color": "#1A1A1A", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "REV 480 PA", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "at": "right", "tile": "#2E9E5B"}}}
+    rule:
+      zh: "城市三个字母，再加三位数字和两个字母（不用 I 和 O）；区县沿用所在市的车牌"
+      en: "Three letters for the city, then three digits and two letters (no I or O); districts and counties use their city's plate"
+    notes:
+      zh: "联盟统一格式，2014 年起换发：白底黑字，左侧一条盟蓝色带，上面是盟徽的四桨和金盘，下面是国家代码 RV。城市代码就是城市编码的后三个字母，首都是 REV。电动和氢能车在右端加一块绿底的闪电标；联盟机关的车是盟蓝底金字，前缀 U；各国代表团和外国使团白底蓝字，前缀 CD；联合部队黑底白字，前缀 UF 加军种字母。邦联民兵军、州卫队和湖海警卫队的车挂本国的黑底白字牌，RV 加四位数字，如 RV 7712；民兵复训时开自己的车，不换牌。国际车辆代码是 REV。"
+      en: "The Union's common format, issued since 2014: black on white, with a band of Union blue at the left carrying the emblem's four oars and gold disc above the state's code, RV. The city code is the last three letters of the city's code, REV for the capital. Electric and hydrogen vehicles add a lightning bolt on a green tile at the right; Union bodies have gold on Union blue with the prefix U, delegations and foreign missions blue on white with CD, and the joint forces white on black with UF and a letter for the service. The Militia Army, the Cantonal Guard and the Lake and Coast Guard keep plates of the Confederation's own, white on black, RV and four digits, as RV 7712; militiamen drive their own cars to refresher training and change nothing. The international vehicle code is REV."
+    codes:
+      div_yr9bn6: "REV"  # 雷冯托尔
+      div_rzv22h: "KDS"  # 库尔达西尔德
+      div_mrj8bz: "KEL"  # 凯洛瓦尔
+      div_mczs01: "ROH"  # 罗胡拉克斯
+      div_38xhb1: "RAH"  # 拉胡林
+      div_n2xv76: "TUL"  # 图利阿利克
+      div_sb3x17: "PHS"  # 波希萨塔姆
+      div_wnvg9a: "IDA"  # 伊达兰德
+      div_6can3v: "KVL"  # 基维拉克斯
+      div_70011m: "KOI"  # 科伊武拉克斯
+      div_rf4syd: "KAK"  # 卡克斯耶尔夫
+      div_k1h5kj: "SUS"  # 苏西冯
+      div_cqq05b: "JNM"  # 耶内姆
+      div_5ry3fa: "POR"  # 波罗通图尔
+  div_cdmbhq:  # 法尔肯诺德大公国
+    level1: "latin3"
+    level2: "none"
+    serial: "NNN LL"
+    style: {"bg": "#FFFFFF", "fg": "#111111", "band": {"color": "#1466A8", "text": "VO", "emblem": {"mark": "ilmara_oars"}}}
+    series:
+      - {"code": "U", "names": {"zh": "联盟机关", "en": "Union bodies"}, "sample": "U 4052", "style": {"bg": "#1466A8", "fg": "#F2B705", "border": "#F2B705", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "CD", "names": {"zh": "代表团和使团", "en": "Delegations and missions"}, "sample": "CD 15 227", "style": {"fg": "#1466A8", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"code": "UF", "names": {"zh": "联合部队", "en": "Joint forces"}, "sample": "UF L 4410", "style": {"bg": "#1A1A1A", "fg": "#FFFFFF", "band": {"color": "#1A1A1A", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "HER 137 ZE", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "at": "right", "tile": "#2E9E5B"}}}
+    rule:
+      zh: "城市三个字母，再加三位数字和两个字母（不用 I 和 O）；区县沿用所在市的车牌"
+      en: "Three letters for the city, then three digits and two letters (no I or O); districts and counties use their city's plate"
+    notes:
+      zh: "联盟统一格式，2014 年起换发：白底黑字，左侧一条盟蓝色带，上面是盟徽的四桨和金盘，下面是国家代码 VO。城市代码就是城市编码的后三个字母，首都是 HER。电动和氢能车在右端加一块绿底的闪电标；联盟机关的车是盟蓝底金字，前缀 U；各国代表团和外国使团白底蓝字，前缀 CD；联合部队黑底白字，前缀 UF 加军种字母。大公卫队、海岸警卫队和志愿后备队的车挂本国的黑底白字牌，VO 加四位数字，如 VO 2198；大公的座车没有号码，只有一只金隼。国际车辆代码是 VLK。"
+      en: "The Union's common format, issued since 2014: black on white, with a band of Union blue at the left carrying the emblem's four oars and gold disc above the state's code, VO. The city code is the last three letters of the city's code, HER for the capital. Electric and hydrogen vehicles add a lightning bolt on a green tile at the right; Union bodies have gold on Union blue with the prefix U, delegations and foreign missions blue on white with CD, and the joint forces white on black with UF and a letter for the service. The Grand Ducal Guard, the Coast Guard and the Volunteer Reserve keep plates of the grand duchy's own, white on black, VO and four digits, as VO 2198; the Grand Duke's car carries no number, only a gold falcon. The international vehicle code is VLK."
+    codes:
+      div_k1t08h: "HER"  # 赫尔托格斯港
+      div_r9w390: "SON"  # 索讷丁
+      div_z3wr5v: "ANK"  # 安克维克
+      div_rad5cy: "NWK"  # 尼维克
+      div_nkh149: "STR"  # 斯特伦胡克
+      div_skjkee: "GRA"  # 格拉弗布鲁格
+      div_kwt4z0: "ROS"  # 罗森霍弗
+      div_wej6wq: "DRU"  # 德鲁芬贝格
+      div_j34pgt: "WSD"  # 韦斯特丁
+      div_12gfnr: "VUR"  # 菲尔胡克
+      div_4801h5: "BIS"  # 比斯霍普斯沃尔德
+      div_5by0v8: "LOG"  # 利赫托格
+  # Ilmara's plates end

@@ -570,6 +570,8 @@ const STRINGS = {
   predecessors: { zh: "历任", en: "Predecessors" },
   recognition: { zh: "外交承认", en: "Recognition" },
   recognisedBy: { zh: "{n} / {of} 国承认", en: "{n} of {of} states" },
+  missions: { zh: "外交使团", en: "Missions" },
+  missionsFrom: { zh: "{n} / {of} 国派驻使团", en: "Missions from {n} of {of} states" },
   unrecognised: { zh: "无国家承认", en: "None" },
   neutral: { zh: "中立", en: "Neutral" },
   elections: { zh: "选举", en: "Elections" },
