@@ -626,10 +626,14 @@ def _landforms(x: SimpleNamespace) -> None:
 def _bathymetry(x: SimpleNamespace) -> None:
     gc, land_c = x.gc, x.land_c
     log("bathymetry")
-    dsea = ndimage.distance_transform_edt(~land_c) * gc.res
-    bands = np.digitize(dsea, [4, 12, 30])
-    bands[land_c] = -1
-    x.bath_polys = polygonize_labels(bands, gc.res, smooth=3, simplify_km=0.1)
+    # the sea goes on past the frame: Ilmara's coast comes within 5 km of its edge, and the outer bands were cut there (M282)
+    steps = [4, 12, 30]
+    pad = math.ceil((steps[-1] + 5) / gc.res)
+    land = np.pad(land_c, pad)
+    bands = np.digitize(ndimage.distance_transform_edt(~land) * gc.res, steps)
+    bands[land] = -1
+    off = -pad * gc.res
+    x.bath_polys = {b: affinity.translate(p, off, off) for b, p in polygonize_labels(bands, gc.res, smooth=3, simplify_km=0.1).items()}
 
 
 def _streets(x: SimpleNamespace) -> None:

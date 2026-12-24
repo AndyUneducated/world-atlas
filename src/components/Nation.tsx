@@ -130,12 +130,12 @@ function BlocBadge({
   return (
     <button
       onClick={() => select(bloc.id)}
-      className="flex items-center gap-1.5 rounded-full py-0.5 pr-2.5 pl-2 text-[12px] font-semibold text-white shadow-sm transition-transform hover:scale-[1.03]"
+      className="flex items-baseline gap-1.5 rounded-xl py-0.5 pr-2.5 pl-2 text-[12px] font-semibold text-white shadow-sm transition-transform hover:scale-[1.03]"
       style={{ background: bloc.color }}
     >
-      {shortName(bloc, lang)}
+      <span className="shrink-0">{shortName(bloc, lang)}</span>
       {facts.bloc_role && (
-        <span className="font-normal opacity-80">
+        <span className="min-w-0 text-left font-normal opacity-80">
           · {facts.bloc_role[lang]}
         </span>
       )}
