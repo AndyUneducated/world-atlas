@@ -1375,6 +1375,7 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
         first, second = (pal[k] for k in t["tones"])
         if contrast(first, under_c) >= MIN_CONTRAST:
             main_c = first
+            sec_c = max([c for c in tones if c != main_c], key=lambda c: contrast(c, main_c))
         if second != main_c and contrast(second, under_c) >= MIN_CONTRAST:
             sec_c = second
     # a field divided under the charge: outline the charge (fimbriation) so it reads on every part of it

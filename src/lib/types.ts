@@ -154,7 +154,8 @@ export interface Entity {
   kind: EntityKind;
   /** Routes have none. */
   subtype?: string;
-  status: EntityStatus;
+  /** Streets taken from the generator have none. */
+  status?: EntityStatus;
   names: Names;
   short_names?: Localized;
   /** World Geographic Code (docs/codes.md); China and the United States keep their ISO 3166-1 code. */

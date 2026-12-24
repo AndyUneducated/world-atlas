@@ -1,5 +1,5 @@
 # Licence plates (M189): each state's own rule and its divisions' plate codes.
-# level1: latin2 | latin3 | latin1 | hanzi | military | special (one fixed code) | none (no place on the plate)
+# level1: latin2 | latin3 | latin2_3 (a mix) | latin1 | hanzi | military | special (one fixed code) | none (no place on the plate)
 # level2: letter (A–Z without I and O) | digit (1–9, then A–Z without I and O) | none
 # serial: the pattern of the number after the prefix, from which each card's sample is drawn (M274): N a digit, L a letter
 #   (no I or O), X either, H a Heavenly Stem, anything else as it stands; a | parts whole wordings to choose from.
@@ -1177,7 +1177,7 @@ states:
       zh: "2014 年起四国换发同一种车牌，出了国界不用换牌。白底黑字，左侧一条盟蓝色带，上面是盟徽的四桨和金盘，下面是国家代码：韦拉马 VM，斯特罗姆兰 SL，雷冯 RV，法尔肯诺德 VO。城市代码就是城市编码的后三个字母，全岛七十个市没有重复的；区县不另编号，沿用所在市的车牌。联盟区的代码是 UD，色带上只有盟徽，没有国家代码，这是 2016 年规约谈判里韦拉马最不情愿让的一步。\n联盟机关的车是盟蓝底金字，前缀 U；各国代表团和外国使团是白底蓝字，前缀 CD，后面是使团号和序号；联合部队是黑底白字，前缀 UF，再加军种字母：A 陆上，F 舰队，L 空军，S 航天，C 网络。电动和氢能车在右端加一块绿底的闪电标。四国自己的卫队和海岸警卫队仍挂本国的黑底白字牌。按岛上的惯例，三百万人以上的国家该用六位序号，联盟统一用五位，因为前面已经有三个字母的城市代码。国际车辆代码仍是各国的三字母码，联盟没有自己的。"
       en: "Since 2014 the four states have issued one plate, and no one changes plates on crossing a border. It is black on white with a band of Union blue at the left carrying the emblem's four oars and gold disc above the state's code: VM for Vellamaa, SL for Stroomland, RV for Revon, VO for Valkenoord. The city code is the last three letters of the city's code, and none of the island's seventy cities shares one; districts and counties have no code of their own and use their city's plate. The Union District's code is UD, and its band carries the emblem alone with no state's code, the concession Vellamaa liked least in the talks on the statute of 2016.\nUnion bodies have gold on Union blue with the prefix U; the states' delegations and foreign missions have blue on white with the prefix CD, then the mission's number and a serial; the joint forces have white on black with the prefix UF and a letter for the service: A land, F fleet, L air, S space, C cyber. Electric and hydrogen vehicles add a lightning bolt on a green tile at the right. The four states' own guards and coast guards keep black plates of their own. By the island's custom a state of more than three million would use a serial of six, but the Union uses five everywhere, the city's three letters coming first. The international vehicle codes remain the states' three-letter codes; the Union has none."
   div_jxthx2:  # 韦拉马王国
-    level1: "latin3"
+    level1: "latin2_3"
     level2: "none"
     serial: "NNN LL"
     style: {"bg": "#FFFFFF", "fg": "#111111", "band": {"color": "#1466A8", "text": "VM", "emblem": {"mark": "ilmara_oars"}}}
