@@ -1,0 +1,703 @@
+# Person cards (M229, M248): Confederation of Revon (div_nyb354): the seven federal councillors with the president of 2050, three
+# former presidents, the state offices and the nine judges of the Federal Tribunal. Citizens of Revon accept medals but no orders.
+# Councillors take office in January after the Assembly elects them; the presidency passes round year by year (2042 and 2049 Raudste,
+# 2039 and 2046 Metsaste, 2047 Tammepeld, 2048 Hallasalm, 2050 Pihlamaa). Judges serve six years and may be re-elected.
+# Written by scratch/ilmara/pp6/asm.py.
+cards:
+  - id: per_xn6amd  # 伊尔梅·皮赫拉马
+    state: div_nyb354
+    local: {art-x-halvic: "Ilme Pihlamaa"}
+    sex: f
+    born: {date: "1991-03-08", place: div_mrj8bz}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "无宗教", en: "None"}
+    posts:
+      - {zh: "邦联主席", en: "President of the Confederation", since: "2050.01"}
+      - {zh: "联邦委员、财政部部长", en: "Federal Councillor, head of the Department of Finance", since: "2043.01"}
+    career:
+      - {when: "1991.03", zh: "生于凯洛瓦尔，父亲在新丘眼镜厂磨镜片，母亲在钟表集市卖表带", en: "Born in Kellovaar; her father ground lenses at the New Hill Spectacle Works and her mother sold watch straps at the Clock Market"}
+      - {when: "2007–2011", zh: "在精密仪器总厂的账房当学徒，每星期两天上课", en: "Apprentice in the counting-house of the Precision Instruments Works, with two days a week at school"}
+      - {when: "2011", zh: "服十八周义务兵役，在民兵军的军需连管发饷", en: "Eighteen weeks' compulsory service, paying the wages of a Militia Army supply company"}
+      - {when: "2011–2016", zh: "雷冯托尔大学会计与税法专业毕业", en: "Degree in accounting and tax law at the University of Revontor"}
+      - {when: "2016–2024", zh: "在凯洛瓦尔的铁匠巷开事务所，替四十多家钟表作坊记账，2020 年加入[[pty_wmv0eg]]", en: "Ran her own practice in Smith Lane, Kellovaar, keeping the books of more than forty watch workshops; joined the [[pty_wmv0eg]] in 2020"}
+      - {when: "2024–2032", zh: "凯洛瓦尔州议会议员，照旧替作坊记账", en: "Member of the Kellovaar cantonal assembly while still keeping the workshops' books"}
+      - {when: "2032–2043", zh: "凯洛瓦尔州财政局长", en: "Director of finance of the canton of Kellovaar"}
+      - {when: "2043.01–2049.12", zh: "联邦委员，财政部部长", en: "Federal Councillor, head of the Department of Finance"}
+      - {when: "2050.01–今", zh: "邦联主席，仍兼管财政部，主持银行与税收议定书的重谈", en: "President of the Confederation, still in charge of finance; leads the new talks on the banking and taxation protocol"}
+    party: {zh: "[[pty_wmv0eg]]（2020 年入党）", en: "[[pty_wmv0eg]] (joined 2020)"}
+    notes:
+      zh: "十一路电车的司机知道伊尔梅·皮赫拉马哪天开会不顺：她会坐过一站。会计出身的人怕错数，她却靠一个错数出了名。2036 年当州财政局长时，她把钟表税多估了三千万马克，自己先算出来，第二天到州议会念了一遍错在哪里，念完请大家扣她一个月薪水，议会照扣了。今年的十四轮税收谈判，她每次只带一张纸，正面写雷冯能让的，背面写不能让的，对方代表至今只见过正面。给百岁老人的信她在车上打草稿，回家用蓝墨水誊清。"
+      en: "The driver of the number eleven tram can tell when a meeting has gone badly for Ilme Pihlamaa: she rides one stop too far. Accountants dread a wrong figure, but a wrong figure made her name. In 2036, as finance director of her canton, she overestimated the revenue from watches by thirty million marks, found the mistake herself, read it out to the assembly the next day and asked to be docked a month's pay. They docked it. To each of this year's fourteen rounds of tax talks she has brought one sheet of paper, with what Revon can give up on the front and what it cannot on the back. The other side has only ever seen the front. She drafts her letters to the centenarians on the tram and copies them out at home in blue ink."
+    look: "oval face, chin-length silver-blonde hair tucked behind one ear, light hazel eyes, thin red-framed reading glasses, fine lines round the mouth, slight build"
+
+  - id: per_91bkat  # 尤汉·科伊维斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Juhan Koiviste"}
+    sex: m
+    born: {date: "1793-10-02", place: div_38xhb1}
+    died: {date: "1867-02-19", place: div_38xhb1, burial: {zh: "拉胡林湖边的老教堂墓地", en: "The old lakeside churchyard, Rahulinn"}}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语", en: "Halvic; also speaks Meersk"}
+    religion: {zh: "新教", en: "Protestant"}
+    career:
+      - {when: "1793.10", zh: "生于拉胡林，父亲是霍佩湖上的摆渡人，母亲替过湖的商人看管货物", en: "Born in Rahulinn; his father was a ferryman on Lake Hopejärv and his mother minded goods for the merchants who crossed"}
+      - {when: "1809–1816", zh: "随父亲摆渡，冬天跟教堂的牧师学拉丁文和算术", en: "Worked the ferry with his father and learned Latin and arithmetic from the pastor in winter"}
+      - {when: "1816–1820", zh: "在韦拉马的库宁梅克读法律，靠替同学抄讲义付房租", en: "Read law at Kuninmäk in Vellamaa, paying his rent by copying out lectures for other students"}
+      - {when: "1820–1838", zh: "在拉胡林当公证人，也常被请到湖边粮仓里替渔民和牧人评理", en: "Notary in Rahulinn, often called to the granary by the lake to settle quarrels between fishermen and herders"}
+      - {when: "1838–1847", zh: "拉胡林州的代表，出席各州轮流召集的代表会议", en: "Delegate of the canton of Rahulinn to the assembly the cantons called in turn"}
+      - {when: "1847–1848", zh: "宪法起草委员会书记，把各州送来的一百六十多条意见并成一份草案", en: "Secretary of the committee that drafted the constitution; worked more than 160 objections from the cantons into one text"}
+      - {when: "1848–1849", zh: "1848 年宪法通过后的首任邦联主席，任满一年即交班", en: "First President of the Confederation under the constitution of 1848; handed over after exactly one year"}
+      - {when: "1849–1855", zh: "联邦委员，分管邮政，在各州之间统一了邮资", en: "Federal Councillor in charge of the post; brought in a single rate of postage between the cantons"}
+      - {when: "1855–1867", zh: "回拉胡林重开公证所，每星期三免费替人写信", en: "Reopened his notary's office in Rahulinn and wrote letters for people without charge on Wednesdays"}
+      - {when: "1867.02", zh: "在拉胡林去世", en: "Died in Rahulinn"}
+    party: {zh: "无党派（当时还没有政党）", en: "None (there were no parties yet)"}
+    notes:
+      zh: "1849 年要交班那天，各州代表劝他再干一年，说南边正打仗，换人不吉利。尤汉·科伊维斯泰回答：「船到岸，摆渡的人就该下来，不然谁还敢上船？」说完把铜铃推给了下一位，这个动作后来的主席都照做。他在任时拉胡林谈过一轮堤坝战争的停火，双方的使者住在他隔壁两间屋，共用他家的一只水壶。他主张联邦城不设城门，也反对给主席盖官邸，这两件事都依了他。只有一件没依：他想让主席没有薪水，被十三个州一致否决。"
+      en: "On the day he was to step down in 1849 the delegates pressed him to stay another year: there was war to the south, and a change would bring bad luck. 'When the boat reaches the shore the ferryman gets out,' said Juhan Koiviste, 'or who will dare get in?' He pushed the bronze bell across to the next man, as every president has done since. During his year one round of the ceasefire talks in the Dike War was held in Rahulinn, and the envoys of both sides slept in the two rooms next to his and shared his kettle. He wanted no gates on the federal city and no official residence for the president, and got his way on both. On one point he did not: his proposal that the president should go unpaid was turned down by all thirteen cantons."
+    look: "high domed forehead, white side-whiskers meeting under a bare chin, long nose, small dark eyes, black frock coat, weather-reddened cheeks, spare upright frame"
+
+  - id: per_vgd83p  # 马尔尤特·西尼瓦尔
+    state: div_nyb354
+    local: {art-x-halvic: "Marjut Sinivaar"}
+    sex: f
+    born: {date: "1971-05-27", place: div_n2xv76}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "新教", en: "Protestant"}
+    career:
+      - {when: "1971.05", zh: "生于图利阿利克，父亲在铝厂开吊车，母亲养雪橇狗", en: "Born in Tuliallik; her father drove a crane at the aluminium works and her mother bred sledge dogs"}
+      - {when: "1990", zh: "服十八周义务兵役，在民兵军的驮马连", en: "Eighteen weeks' compulsory service with a pack-horse company of the Militia Army"}
+      - {when: "1990–1996", zh: "库宁梅克大学兽医专业毕业", en: "Degree in veterinary medicine at the University of Kuninmäk"}
+      - {when: "1996–2008", zh: "图利阿利克的乡村兽医，给奶牛和驯鹿看病，2003 年加入[[pty_wmv0eg]]", en: "Country vet in Tuliallik, treating cows and reindeer; joined the [[pty_wmv0eg]] in 2003"}
+      - {when: "2008–2016", zh: "图利阿利克州议会议员，仍开诊所", en: "Member of the Tuliallik cantonal assembly while keeping her practice"}
+      - {when: "2016–2021", zh: "人民院议员，参加联系国协定修订小组", en: "Member of the People's Chamber, on the group revising the association agreement"}
+      - {when: "2021–2024", zh: "联邦委员，外交事务部部长，主持入盟谈判", en: "Federal Councillor, head of the Department of Foreign Affairs; led the accession talks"}
+      - {when: "2025.01–2025.12", zh: "邦联主席，走遍十四个州为入盟公决辩护", en: "President of the Confederation; went round all fourteen cantons to argue for joining the Union"}
+      - {when: "2026–2032", zh: "联邦委员，外交事务部部长，2027 年入盟后参加联盟的部长会议", en: "Federal Councillor, head of the Department of Foreign Affairs; sat in the Union's meetings of ministers after accession in 2027"}
+      - {when: "2033–2044", zh: "回图利阿利克当兽医，2043 年替牧民写出驯鹿过矿区的检疫办法", en: "Vet in Tuliallik again; in 2043 wrote the herders' health rules for reindeer crossing the mining district"}
+      - {when: "2044–今", zh: "退休，住在图利阿利克的花园谷，替动物收容所值夜", en: "Retired in Garden Valley, Tuliallik; takes night shifts at the animal shelter"}
+    party: {zh: "[[pty_wmv0eg]]（2003 年入党）", en: "[[pty_wmv0eg]] (joined 2003)"}
+    notes:
+      zh: "到波罗通图尔讲入盟那天，台下没人听讲，因为隔壁有头母鹿难产。马尔尤特·西尼瓦尔脱了外套去接生，两个小时后回来，只剩十分钟，她讲完了，那个州仍有三分之二投反对。全国算下来是 54.1%。她说这个数比接生难，鹿至少知道自己想生。反对派叫她「卖国的兽医」，她把这四个字做成诊所的挂历封面。她不参加今年的竞选集会，说一个人不该替同一件事拉两次票；可是邻居发现，她门口那块接诊的黑板上，三月八日写着「歇业，投票」。"
+      en: "When she came to Porotuntur to speak for the Union, nobody was listening: a reindeer next door was in trouble with her calf. Marjut Sinivaar took off her coat, delivered it, and came back two hours later with ten minutes left. She gave her speech, and two thirds of the canton still voted no. Across the country it came to 54.1%, a harder birth, she says, because the reindeer at least knew what she wanted. Opponents called her 'the vet who sold the country', and she printed it on the cover of the surgery's calendar. She keeps away from this year's rallies, holding that nobody should ask for the same vote twice. But neighbours have noticed the slate by her door, which says for 8 March: 'Closed. Voting.'"
+    honours:
+      - {zh: "邦联感谢章（2033）", en: "Confederation's Token of Thanks (2033)"}
+    look: "broad cheerful face, thick white hair cropped like a boy's, pale blue eyes, deep laughter lines, strong forearms, sturdy build, an old bite scar on the wrist"
+
+  - id: per_1phxn6  # 佩泰尔·劳德斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Peeter Raudste"}
+    sex: m
+    born: {date: "1983-11-15", place: div_38xhb1}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "天主教", en: "Catholic"}
+    career:
+      - {when: "1983.11", zh: "生于拉胡林，父亲是霍佩湖渡船的轮机员，母亲在酒店当前台", en: "Born in Rahulinn; his father was an engineer on the Lake Hopejärv ferries and his mother worked at a hotel desk"}
+      - {when: "2002", zh: "服十八周义务兵役，民兵军通信兵", en: "Eighteen weeks' compulsory service as a signaller in the Militia Army"}
+      - {when: "2002–2007", zh: "雷冯托尔大学语言系毕业，主修梅斯克语和英语", en: "Degree in languages at the University of Revontor, in Meersk and English"}
+      - {when: "2007–2020", zh: "拉胡林的会议口译员，在国际仲裁院和和平宫译过两百多场谈判，2010 年加入[[pty_ca3nrp]]", en: "Conference interpreter in Rahulinn; worked at more than two hundred hearings and negotiations at the Court of Arbitration and the Peace Palace; joined the [[pty_ca3nrp]] in 2010"}
+      - {when: "2020–2028", zh: "拉胡林州议会议员，兼任口译员俱乐部主席", en: "Member of the Rahulinn cantonal assembly and chair of the Interpreters' Club"}
+      - {when: "2028–2036", zh: "人民院议员，外交委员会委员", en: "Member of the People's Chamber, on the foreign affairs committee"}
+      - {when: "2037.01–2041.12", zh: "联邦委员，外交事务部部长", en: "Federal Councillor, head of the Department of Foreign Affairs"}
+      - {when: "2042.01–2042.12", zh: "首次轮任邦联主席，仍管外交", en: "President of the Confederation for the first time, still in charge of foreign affairs"}
+      - {when: "2043.01–2048.12", zh: "联邦委员，外交事务部部长", en: "Federal Councillor, head of the Department of Foreign Affairs"}
+      - {when: "2049.01–2049.12", zh: "再次轮任邦联主席，开启银行与税收议定书的重谈，未能谈成，年底离开联邦委员会", en: "President for the second time; opened the new talks on the banking and taxation protocol without result and left the Federal Council at the end of the year"}
+      - {when: "2050.01–今", zh: "回拉胡林，在法学院开一门课，教学生怎样听完对方的话", en: "Back in Rahulinn; teaches a course at the School of Law on how to hear the other side out"}
+    party: {zh: "[[pty_ca3nrp]]（2010 年入党）", en: "[[pty_ca3nrp]] (joined 2010)"}
+    notes:
+      zh: "替别人说了十三年话，佩泰尔·劳德斯泰养成一个毛病：别人讲完，他先在心里译一遍才回答，中间总要停三秒。做外交部长时这三秒替他挣了名声，去年却坏了事。税收谈判的最后一夜，斯特罗姆兰的代表提出折中的数字，他停了三秒，对方以为他拒绝，把话收了回去。第二天谁也不肯先承认。他把经过原原本本写进移交文件，标题叫《三秒》，如今是他课上的第一篇读物。退休金他领一半，另一半捐给俱乐部买新的隔音棚，因为旧棚里听得见隔壁打喷嚏。"
+      en: "Thirteen years of speaking for other people left Peeter Raudste with a habit: when someone finishes he translates it in his head before answering, which takes three seconds. At the foreign department those three seconds made his reputation. Last year they undid him. On the final night of the tax talks the delegate from Stroomland put forward a middle figure, Raudste paused, the other man took it for a refusal and withdrew it, and in the morning neither would be the first to say so. He set it all down in his handover papers under the title 'Three Seconds', now the first text on his reading list. He draws half his pension and gives the rest to the Interpreters' Club for a new booth, since in the old one you can hear the neighbours sneeze."
+    look: "narrow face, high cheekbones, swept-back iron-grey hair, neat white moustache, dark brown eyes, half-moon spectacles, tall and slightly stooped"
+
+  - id: per_va6ntn  # 伊尔马尔·泰瓦斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Ilmar Taivaste"}
+    sex: m
+    born: {date: "1989-01-30", place: div_5ry3fa}
+    ethnicity: {zh: "哈尔维人（雷冯，冻原）", en: "Halvic (Revon, tundra)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "天空旧信", en: "Old Sky Faith"}
+    posts:
+      - {zh: "雷冯广播电视总裁", en: "Director-General of Revon Radio and Television", since: "2042.03"}
+    career:
+      - {when: "1989.01", zh: "生于波罗通图尔，父亲是牧民，母亲在集市上修收音机", en: "Born in Porotuntur; his father was a herder and his mother mended radios at the Reindeer Fair"}
+      - {when: "2005–2009", zh: "波希萨塔姆冻原寄宿中学毕业，在校办广播里报天气", en: "Finished the Tundra Boarding School in Pohisatam, where he read the weather on the school radio"}
+      - {when: "2009", zh: "服十八周义务兵役，编入民兵军无线电排", en: "Eighteen weeks' compulsory service in a radio platoon of the Militia Army"}
+      - {when: "2009–2013", zh: "雷冯托尔大学电声工程专业毕业", en: "Degree in acoustic engineering at the University of Revontor"}
+      - {when: "2013–2021", zh: "雷冯广播电视驻波罗通图尔演播室的记者，兼司机和摄像", en: "The one-man Porotuntur studio of Revon Radio and Television: reporter, driver and cameraman"}
+      - {when: "2021–2028", zh: "冰雪运动转播导播，后任波罗方言节目主编", en: "Director of winter sports broadcasts, then editor of the programmes in the Poro dialect"}
+      - {when: "2028–2035", zh: "山谷广播台长，2031 年图利瓦尔火山喷发时连续十九天主持疏散广播", en: "Head of Valley Radio; ran the evacuation broadcasts for nineteen days during the eruption of Tulivaar in 2031"}
+      - {when: "2035–2042", zh: "雷冯广播电视地方演播室总监", en: "Director of Cantonal Studios at Revon Radio and Television"}
+      - {when: "2042.03–今", zh: "雷冯广播电视总裁，2046 年和 2050 年连任，两次在公决中保住收视费", en: "Director-General of Revon Radio and Television, reappointed in 2046 and 2050; twice kept the licence fee in a referendum"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "办公室里没有电视机，只有母亲修过的一台收音机，伊尔马尔·泰瓦斯泰整天开着，音量小得别人以为坏了。他左耳在 2031 年的喷发中被震聋，从那以后开会总坐在最右边，想劝他的人都知道要绕到另一侧去。第二次收视费公决只赢三个百分点，他当晚裁掉了自己的专车和两名副手，第二天又把一档收视率最高的竞猜节目停了，理由是没有人愿意为它挨家去要签名。有人写信骂他，他在星期天的读信节目里亲口念出来，念错了还重念。"
+      en: "There is no television set in his office, only a radio his mother once repaired, which Ilmar Taivaste keeps on all day so low that visitors think it is broken. The eruption of 2031 took the hearing in his left ear. He has sat at the far right of every meeting since, and anyone hoping to persuade him knows to walk round to the other side. When the licence fee survived its second referendum by three points he gave up his official car and two deputies that night, and next day dropped the most popular quiz on the air because nobody would go from door to door for it. People write in to abuse him. He reads the letters out himself on Sundays, and if he stumbles he starts the sentence again."
+    look: "wide flat cheekbones, straight dark-grey hair to the collar, narrow black eyes, thin grey goatee, a small hearing aid in the left ear, short and solid"
+
+  - id: per_nspq7q  # 乌尔马斯·劳德梅克
+    state: div_nyb354
+    local: {art-x-halvic: "Urmas Raudmäk"}
+    sex: m
+    born: {date: "1993-09-12", place: div_6can3v}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "新教", en: "Protestant"}
+    posts:
+      - {zh: "联邦委员、国防与民防部部长", en: "Federal Councillor, head of the Department of Defence and Civil Protection", since: "2045.01"}
+    career:
+      - {when: "1993.09", zh: "生于基维拉克斯，父亲在叙韦拉克斯县开花岗岩场，母亲管场里的伙房", en: "Born in Kivilaks; his father ran a granite quarry in Syvälaks County and his mother its kitchen"}
+      - {when: "2009–2012", zh: "在自家石场当石匠学徒", en: "Apprentice stonemason in the family quarry"}
+      - {when: "2012", zh: "服十八周义务兵役，山地步兵", en: "Eighteen weeks' compulsory service in the mountain infantry"}
+      - {when: "2012–2015", zh: "石谷矿业学校采石专业毕业", en: "Diploma in quarrying at the Kivilaks School of Mines"}
+      - {when: "2015–2028", zh: "接手石场，兼任民兵连长，2019 年加入[[pty_5zdf8e]]", en: "Took over the quarry and commanded a militia company; joined the [[pty_5zdf8e]] in 2019"}
+      - {when: "2028–2036", zh: "基维拉克斯州议会议员，仍经营石场", en: "Member of the Kivilaks cantonal assembly while running the quarry"}
+      - {when: "2036–2044", zh: "人民院议员，国防委员会主席", en: "Member of the People's Chamber; chair of the defence committee"}
+      - {when: "2045.01–今", zh: "联邦委员，国防与民防部部长", en: "Federal Councillor, head of the Department of Defence and Civil Protection"}
+    party: {zh: "[[pty_5zdf8e]]（2019 年入党）", en: "[[pty_5zdf8e]] (joined 2019)"}
+    notes:
+      zh: "2047 年审计署揭出那架没有座椅的公务飞机，验收单上签的正是乌尔马斯·劳德梅克的名字。飞机是前任订的，他没有推，在议会说自己签字前只看了机翼，「卖石头的人都懂，不该只看一面」，座椅后来用他当月的工资先垫了一排。他手掌厚，左手缺了半截小指，是十九岁那年被石料压掉的。每年复训他背自己的那支步枪上山，和一群比他年轻三十岁的面包师、教员同睡一间棚屋，轮到洗锅时没有人替他。"
+      en: "When the Audit Office exposed the official aircraft with no seats in 2047, the signature on the acceptance form was Urmas Raudmäk's. His predecessor had ordered it, but he did not say so. He told the Assembly he had looked only at the wings before signing, 'and anyone who sells stone knows not to look at one face', and advanced the money for the first row of seats from that month's salary. He has thick palms and half a little finger missing on the left hand, crushed by a block when he was nineteen. For his refresher training each year he carries his own rifle up the mountain and shares a hut with bakers and teachers thirty years younger. When it is his turn to scrub the pots, nobody does it for him."
+    honours:
+      - {zh: "民兵长期服役章（2033）", en: "Militia Long Service Badge (2033)"}
+    look: "square block-like face, cropped salt-and-pepper hair, broken nose, deep-set grey eyes, heavy stubble, bull neck, very broad shoulders"
+
+  - id: per_ytp3fj  # 尤汉·波罗宁
+    state: div_nyb354
+    local: {art-x-halvic: "Juhan Poronen"}
+    sex: m
+    born: {date: "1998-06-04", place: div_47qvap}
+    ethnicity: {zh: "哈尔维人（雷冯，祖籍韦拉马）", en: "Halvic (Revon, of Vellamaan descent)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "无宗教", en: "None"}
+    posts:
+      - {zh: "联邦委员、外交事务部部长", en: "Federal Councillor, head of the Department of Foreign Affairs", since: "2050.01"}
+    career:
+      - {when: "1998.06", zh: "生于韦拉马的卡拉冯，父亲捕鳕鱼，母亲在鱼品厂记账", en: "Born in Kalavuon, Vellamaa; his father fished for cod and his mother kept the books at a fish works"}
+      - {when: "2005–2016", zh: "随父母搬到苏西冯，在那里读完中学，暑假在渔港冷库打工", en: "Moved with his parents to Susivuon and finished school there, working summers in the harbour cold store"}
+      - {when: "2016–2021", zh: "雷冯托尔大学海商法专业毕业", en: "Degree in maritime law at the University of Revontor"}
+      - {when: "2021–2036", zh: "在苏西冯当海损理算师，替沉船和撞船的各方分摊损失；2024 年第二次申请才入籍，同年补服兵役，2026 年加入[[pty_ca3nrp]]", en: "Average adjuster in Susivuon, dividing the losses after wrecks and collisions; became a citizen at the second attempt in 2024, did his compulsory service that year and joined the [[pty_ca3nrp]] in 2026"}
+      - {when: "2036–2044", zh: "人民院议员，继续接理算案子", en: "Member of the People's Chamber, still taking adjustment cases"}
+      - {when: "2045–2049", zh: "人民院外交委员会主席", en: "Chair of the foreign affairs committee of the People's Chamber"}
+      - {when: "2050.01–今", zh: "联邦委员，外交事务部部长", en: "Federal Councillor, head of the Department of Foreign Affairs"}
+    party: {zh: "[[pty_ca3nrp]]（2026 年入党）", en: "[[pty_ca3nrp]] (joined 2026)"}
+    notes:
+      zh: "苏西冯的一个渔村两次举手决定要不要尤汉·波罗宁做雷冯人。第一次他差十一票，因为有人说他把鱼汤煮得像南边的；三年后他端着一锅汤去开会，过了。那本护照他至今随身带着，谁说他是联盟派来的，他就掏出来摆在桌上。理算师的本行是在两船相撞以后，让两家船东都少赔一点又都不服气，他说外交也差不多。上任不到一年，他给部里立了一条新规矩：吵架的电报隔一夜再发。结果头一个月有四成没有发出去。"
+      en: "A fishing village in Susivuon voted twice, by show of hands, on whether Juhan Poronen should become a citizen of Revon. The first time he was eleven votes short, someone having said that his fish soup tasted of the south. Three years later he brought a pot of it to the meeting and was let in. He still carries that passport, and when anyone says the Union sent him he puts it on the table. An adjuster's trade is to leave two shipowners after a collision each paying a little less and both dissatisfied, and he finds diplomacy much the same. Within months of taking over he made a rule that angry telegrams wait overnight. In the first month four in ten were never sent."
+    look: "round boyish face, wavy sandy hair thinning on top, short reddish beard, sea-green eyes, freckled nose, stout, a crooked front tooth"
+
+  - id: per_1w22py  # 凯尔图·塔梅佩尔德
+    state: div_nyb354
+    local: {art-x-halvic: "Kerttu Tammepeld"}
+    sex: f
+    born: {date: "1988-02-17", place: div_rf4syd}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语", en: "Halvic; also speaks Meersk"}
+    religion: {zh: "天主教", en: "Catholic"}
+    posts:
+      - {zh: "联邦委员、司法与警察部部长", en: "Federal Councillor, head of the Department of Justice and Police", since: "2041.01"}
+    career:
+      - {when: "1988.02", zh: "生于卡克斯耶尔夫，父母在彭梅茨县养奶牛", en: "Born in Kaksjärv; her parents kept dairy cows in Pienmets County"}
+      - {when: "2004–2007", zh: "在双湖奶酪合作社当学徒，考取奶酪师证书", en: "Apprentice at the Kaksjärv Cheese Cooperative; qualified as a cheesemaker"}
+      - {when: "2007", zh: "服十八周义务兵役，救护兵", en: "Eighteen weeks' compulsory service as a medical orderly"}
+      - {when: "2007–2016", zh: "接管家里的牧场，晚上读函授法律课程，2012 年加入[[pty_5zdf8e]]", en: "Ran the family farm and studied law by correspondence at night; joined the [[pty_5zdf8e]] in 2012"}
+      - {when: "2016–2029", zh: "彭梅茨县选出的乡村法官，审地界、牲口和邻里官司，每星期开庭一天", en: "Elected village magistrate in Pienmets County, sitting one day a week on boundaries, livestock and neighbours"}
+      - {when: "2029–2040", zh: "州院议员，仍在自家牧场做奶酪", en: "Member of the Chamber of Cantons, still making cheese on the farm"}
+      - {when: "2041.01–2046.12", zh: "联邦委员，司法与警察部部长", en: "Federal Councillor, head of the Department of Justice and Police"}
+      - {when: "2047.01–2047.12", zh: "轮任邦联主席，仍管司法与警察", en: "President of the Confederation for the year, still in charge of justice and police"}
+      - {when: "2048.01–今", zh: "联邦委员，司法与警察部部长，2048 年底连任", en: "Federal Councillor, head of the Department of Justice and Police; re-elected at the end of 2048"}
+    party: {zh: "[[pty_5zdf8e]]（2012 年入党）", en: "[[pty_5zdf8e]] (joined 2012)"}
+    notes:
+      zh: "凯尔图·塔梅佩尔德断案有个老办法，先让两家互相替对方挤一次奶，挤完再开庭，十三年里有一半的案子到这一步就撤了。她把判过的地界案都记在一本奶账背面，如今那本账锁在部长办公室。最让她睡不好的卷宗是联盟法院能不能管州民大会：她是卡克斯耶尔夫人，每年四月自己也去草地上举手，回到部里却要替政府写不偏不倚的答复。去年党代会离场以后，有人往她牧场门上钉了一张「叛徒」的纸条，她认出是邻居的字，送去一块奶酪，没有提这件事。"
+      en: "Kerttu Tammepeld had her own way of trying a case. Each side first milked the other's cows, and only then did the court sit; in thirteen years half the quarrels went no further. She noted her boundary judgments on the back of a milk ledger, now locked in the head of department's office. The file that costs her sleep is whether the Court of the Union may review the cantonal assemblies. She is from Kaksjärv and raises her own hand in the meadow every April, then goes back to the department to write an even-handed answer for the government. After she walked out of last year's party congress someone pinned a note saying 'Traitor' to her farm gate. She knew a neighbour's handwriting, sent a cheese over and never mentioned it."
+    look: "ruddy round face, grey-brown hair in a crown braid, small bright blue eyes, double chin, no make-up, heavy-set, work-reddened hands"
+
+  - id: per_bytncj  # 韦伊科·梅特萨斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Veikko Metsaste"}
+    sex: m
+    born: {date: "1985-12-06", place: div_70011m}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "天主教", en: "Catholic"}
+    posts:
+      - {zh: "联邦委员，环境、交通、能源与通信部部长", en: "Federal Councillor, head of the Department of the Environment, Transport, Energy and Communications", since: "2037.01"}
+    career:
+      - {when: "1985.12", zh: "生于科伊武拉克斯，父亲是山口小站的扳道工，母亲在站上卖热汤", en: "Born in Koivulaks; his father was a pointsman at a halt near the pass and his mother sold hot soup on the platform"}
+      - {when: "2001–2005", zh: "在邦联铁路当机车维修学徒", en: "Apprentice locomotive fitter with the confederation's railways"}
+      - {when: "2005", zh: "服十八周义务兵役，在山地与极地作战学校学排雪崩", en: "Eighteen weeks' compulsory service, learning avalanche clearance at the Mountain and Arctic Warfare School"}
+      - {when: "2005–2018", zh: "高山线路的除雪车司机，后任工长，2011 年加入[[pty_4w38jx]]", en: "Snowplough driver, then foreman, on the mountain lines; joined the [[pty_4w38jx]] in 2011"}
+      - {when: "2018–2028", zh: "冬季养路段段长，兼任科伊武拉克斯州议会议员", en: "Head of the winter maintenance district and member of the Koivulaks cantonal assembly"}
+      - {when: "2028–2036", zh: "州院议员，2032 年起任交通委员会主席", en: "Member of the Chamber of Cantons; chair of its transport committee from 2032"}
+      - {when: "2037.01–2045.12", zh: "联邦委员，环境、交通、能源与通信部部长，2039 年首次轮任邦联主席", en: "Federal Councillor, head of the Department of the Environment, Transport, Energy and Communications; first turn as President of the Confederation in 2039"}
+      - {when: "2046.01–2046.12", zh: "再次轮任邦联主席，仍管本部", en: "President of the Confederation for the second time, still running the department"}
+      - {when: "2047.01–今", zh: "联邦委员，环境、交通、能源与通信部部长", en: "Federal Councillor, head of the Department of the Environment, Transport, Energy and Communications"}
+    party: {zh: "[[pty_4w38jx]]（2011 年入党）", en: "[[pty_4w38jx]] (joined 2011)"}
+    notes:
+      zh: "下大雪的早晨，联邦委员会里只有一个人心情好。韦伊科·梅特萨斯泰在高山线路开了十三年除雪车，至今能凭窗外的声音说出积雪的厚度。2015 年冬天他在一段弯道上误判了风向，车头埋了九个小时，四名乘客冻伤，调查说他没有违章，他自己在日记里写的是「该停」。后来凡有人想省掉冬季养路的钱，他就把那页日记的复印件发给大家。2046 年他当主席时，家乡雪崩埋了早班巴士，他没有去现场拍照，只打电话问铲子够不够。"
+      en: "On mornings of heavy snow one member of the Federal Council is in a good mood. Veikko Metsaste drove a plough on the mountain lines for thirteen years and can still tell the depth from the sound outside the window. In the winter of 2015 he misread the wind on a bend, and his train lay buried for nine hours; four passengers had frostbite. The inquiry found no breach of the rules. His diary says: 'Should have stopped.' Whenever someone wants to save money on winter track work he hands round a photocopy of the page. He was president in 2046 when an avalanche in his home canton buried the early bus. He did not go to be photographed there. He rang to ask if they had enough shovels."
+    honours:
+      - {zh: "山地救援奖章（2012）", en: "Mountain Rescue Medal (2012)"}
+      - {zh: "民兵长期服役章（2026）", en: "Militia Long Service Badge (2026)"}
+    look: "long craggy face, bushy white eyebrows, bald crown with a fringe of white hair, pale blue eyes, frost-scarred ears, tall rangy build"
+
+  - id: per_b6vcy9  # 米克·哈拉萨尔姆
+    state: div_nyb354
+    local: {art-x-halvic: "Mikk Hallasalm"}
+    sex: m
+    born: {date: "1995-07-23", place: div_yr9bn6}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "无宗教", en: "None"}
+    posts:
+      - {zh: "联邦委员，经济、教育与研究部部长", en: "Federal Councillor, head of the Department of Economic Affairs, Education and Research", since: "2041.01"}
+    career:
+      - {when: "1995.07", zh: "生于雷冯托尔，父亲在电车总场修车门，母亲在库斯梅克县教小学", en: "Born in Revontor; his father repaired doors at the tram depot and his mother taught primary school in Kuusmäk County"}
+      - {when: "2011–2015", zh: "在库斯梅克木屋厂学木工，结业作品是一张桌子", en: "Apprentice joiner at the Kuusmäk Timber House Works; his final piece was a table"}
+      - {when: "2015", zh: "服十八周义务兵役，工兵", en: "Eighteen weeks' compulsory service in the engineers"}
+      - {when: "2015–2019", zh: "雷冯托尔大学木结构工程专业毕业", en: "Degree in timber engineering at the University of Revontor"}
+      - {when: "2019–2030", zh: "开办预制木楼公司，2023 年因一批胶合梁返工几乎破产，2025 年加入[[pty_wmv0eg]]", en: "Founded a firm making prefabricated timber buildings; came close to bankruptcy in 2023 when a batch of glued beams had to be redone; joined the [[pty_wmv0eg]] in 2025"}
+      - {when: "2030–2040", zh: "把公司交给职工合伙经营，任人民院议员、教育委员会主席", en: "Turned the firm over to its staff as partners; member of the People's Chamber and chair of its education committee"}
+      - {when: "2041.01–2047.12", zh: "联邦委员，经济、教育与研究部部长", en: "Federal Councillor, head of the Department of Economic Affairs, Education and Research"}
+      - {when: "2048.01–2048.12", zh: "轮任邦联主席，仍管本部", en: "President of the Confederation for the year, still running the department"}
+      - {when: "2049.01–今", zh: "联邦委员，经济、教育与研究部部长", en: "Federal Councillor, head of the Department of Economic Affairs, Education and Research"}
+    party: {zh: "[[pty_wmv0eg]]（2025 年入党）", en: "[[pty_wmv0eg]] (joined 2025)"}
+    notes:
+      zh: "去自由民主党「破产晚餐」讲过自己错处的人里，只有米克·哈拉萨尔姆后来进了联邦委员会。他讲的是 2023 年那批胶合梁：胶水省了两成，梁在仓库里自己裂开，他卖掉房子把十一栋楼的梁全换了。2042 年《联邦报》查出他到药厂的度假屋去过一晚，他承认屋子不该去，酒是自己带的，从此部里的访客记录贴在大门外。他说话快，手里总要摸点什么，谈判久了，会议桌的边沿会被他用指甲量出尺寸来。"
+      en: "Many people have stood up at the Free Democrats' bankruptcy dinner to say where they went wrong; Mikk Hallasalm is the only one who went on to the Federal Council. His story was the glued beams of 2023. He had saved a fifth of the glue, they split by themselves in the warehouse, and he sold his house to replace the beams in eleven buildings. In 2042 The Confederal found that he had spent an evening at a drug company's holiday house. He said he should not have gone, that the wine was his own, and has posted the department's visitors' list outside the front door ever since. He talks fast and must have something under his fingers; when talks run long he measures the edge of the table with a thumbnail."
+    look: "lean angular face, curly brown hair greying at the temples, clean-shaven, quick amber eyes, tortoiseshell square glasses, wiry build, a scarred thumb"
+
+  - id: per_gt59mb  # 塞德·阿利克马
+    state: div_nyb354
+    local: {art-x-halvic: "Säde Allikmaa"}
+    sex: f
+    born: {date: "2001-04-19", place: div_wnvg9a}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "新教", en: "Protestant"}
+    posts:
+      - {zh: "联邦委员、内政部部长", en: "Federal Councillor, head of the Department of Home Affairs", since: "2045.01"}
+    career:
+      - {when: "2001.04", zh: "生于伊达兰德，父亲在东岸港开吊车，母亲在海带厂", en: "Born in Idarand; her father worked a crane at the East Shore Harbour and her mother was at the kelp works"}
+      - {when: "2020", zh: "改服民事役，在伊达兰德州立医院推病床", en: "Chose civilian service instead of the militia and pushed beds at Idarand Cantonal Hospital"}
+      - {when: "2020–2027", zh: "罗胡拉克斯大学医学专业毕业", en: "Degree in medicine at the University of Rohulaks"}
+      - {when: "2027–2033", zh: "药草谷大学医院妇产科住院医师", en: "Resident in obstetrics at Rohulaks University Hospital"}
+      - {when: "2033–2040", zh: "耶内姆州立医院妇产科医生，2035 年加入[[pty_ca3nrp]]", en: "Obstetrician at Jäänem Cantonal Hospital; joined the [[pty_ca3nrp]] in 2035"}
+      - {when: "2040–2044", zh: "人民院议员，每月仍在耶内姆值两个周末的班", en: "Member of the People's Chamber, still on duty in Jäänem two weekends a month"}
+      - {when: "2045.01–今", zh: "联邦委员，内政部部长，2049 年提出全国统一药价", en: "Federal Councillor, head of the Department of Home Affairs; proposed a single national price for medicines in 2049"}
+    party: {zh: "[[pty_ca3nrp]]（2035 年入党）", en: "[[pty_ca3nrp]] (joined 2035)"}
+    notes:
+      zh: "耶内姆那个因为大风飞不出去、五天以后才落地的孩子，是塞德·阿利克马接生的，她每年生日还寄一只风筝去。那五天里药柜空了两格，一盒止血针在耶内姆比在联邦城贵一倍多，她说自己就是那时候想进政府的。去年她把统一药价的法案交了出去，三大药厂反对在她意料之中，全国的药剂师也反对却在意料之外，其中有她大学时的同屋。她去同屋的药店里站了一天柜台，出来改了两条，别的没有让。"
+      en: "The child in Jäänem who waited out five days of wind before being born was delivered by Säde Allikmaa, who still sends a kite every birthday. In those five days two shelves of the medicine cupboard ran bare, and a box of injections to stop bleeding cost more than twice what it did in the federal city. That, she says, is when she first thought of going into government. Last year she brought in the bill for one price everywhere. She had expected the three great drug makers to oppose it, but not the country's pharmacists, among them the woman she had shared a room with as a student. She stood behind her friend's counter for a day, came out, changed two clauses and gave way on nothing else."
+    look: "heart-shaped face, short black pixie cut with one white streak, dark grey eyes, straight thick brows, small and quick, calm tired look"
+
+  - id: per_rqrbbs  # 阿利·范德林德格拉赫特
+    state: div_nyb354
+    local: {art-x-meersk: "Alie van der Lindegracht"}
+    sex: f
+    born: {date: "1986-03-29", place: div_pv63ev}
+    ethnicity: {zh: "梅斯克人（雷冯，祖籍斯特罗姆兰）", en: "Meersk (Revon, of Stroomland descent)"}
+    language: {zh: "梅斯克语和哈尔维语；也说英语", en: "Meersk and Halvic; also speaks English"}
+    religion: {zh: "新教", en: "Protestant"}
+    posts:
+      - {zh: "邦联联邦法院院长、法官", en: "President and judge of the Federal Tribunal of the Confederation", since: "2045.01"}
+    career:
+      - {when: "1986.03", zh: "生于斯特罗姆兰的诺德科格，父亲贩鲱鱼，母亲织渔网", en: "Born in Noordkoog, Stroomland; her father traded in herring and her mother made nets"}
+      - {when: "1992–2005", zh: "随父母迁到伊达兰德，在那里上学，十六岁入籍", en: "Moved to Idarand with her parents, went to school there and became a citizen at sixteen"}
+      - {when: "2005", zh: "服十八周义务兵役，在湖海警卫队当文书", en: "Eighteen weeks' compulsory service as a clerk with the Lake and Coast Guard"}
+      - {when: "2005–2011", zh: "拉胡林法学院毕业，考取律师资格", en: "Graduated from the Rahulinn School of Law and was called to the bar"}
+      - {when: "2011–2019", zh: "伊达兰德的执业律师，多办边境两侧的继承和买地案子", en: "Lawyer in Idarand, mostly on inheritance and land cases across the border"}
+      - {when: "2019–2028", zh: "伊达兰德州法院法官", en: "Judge of the cantonal court of Idarand"}
+      - {when: "2028–2034", zh: "伊达兰德州法院院长", en: "President of the cantonal court of Idarand"}
+      - {when: "2035.01–2044.12", zh: "由两院联席会议选为邦联联邦法院法官，2040 年连任", en: "Elected to the Federal Tribunal by both chambers together; re-elected in 2040"}
+      - {when: "2045.01–今", zh: "邦联联邦法院院长，2046 年第三次当选法官", en: "President of the Federal Tribunal; elected a judge for the third time in 2046"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "判决书退回重写的次数，全院数阿利·范德林德格拉赫特自己最多，头一年有十九回，都是门房读不懂第一段。她六岁才学哈尔维语，至今写短句，后来短句成了法院的文风。去年那份只有一页纸的「中立倡议」答复是她执笔的，中立行动和自由民主党都说她偏向对方，她把两封信钉在一起存档。伊达兰德的老邻居问起联盟法院能不能管公决，她只肯谈鲱鱼。她骑车上班，车筐里常放一双胶靴，说界河案的规矩是先去看河。"
+      en: "No judge has had more drafts sent back than Alie van der Lindegracht: nineteen in her first year, each time because the porter could not follow the opening paragraph. She learned Halvic only at six and still writes short sentences, which have since become the court's style. She drafted last year's one-page answer on the neutrality initiative. Neutrality Action and the Free Democrats each complained that it favoured the other, and she filed the two letters pinned together. When old neighbours in Idarand ask if the Court of the Union can touch a referendum she will talk only about herring. She cycles to work, often with rubber boots in the basket, since the lesson of the border stream case, she says, is to go and look at the river first."
+    look: "long oval face, smooth ash-white bob with a fringe, light grey-blue eyes, pale thin lips, rimless glasses, tall, straight-backed"
+
+  - id: per_zrtvs8  # 佩卡·图利斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Pekka Tuliste"}
+    sex: m
+    born: {date: "1981-01-11", place: div_n2xv76}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "无宗教", en: "None"}
+    posts:
+      - {zh: "邦联联邦法院法官", en: "Judge of the Federal Tribunal of the Confederation", since: "2033.01"}
+    career:
+      - {when: "1981.01", zh: "生于图利阿利克，父母都在铝厂上班，父亲浇铸，母亲开叉车", en: "Born in Tuliallik; both parents worked at the aluminium plant, his father casting and his mother driving a forklift"}
+      - {when: "1997–2001", zh: "铝厂焊工学徒", en: "Apprentice welder at the aluminium works"}
+      - {when: "2001–2010", zh: "铝厂焊工、车间工会代表，2001 年服义务兵役，晚上补读中学和法律预科", en: "Welder and shop steward at the works; did his compulsory service in 2001 and studied at night for his school certificate and a place in law"}
+      - {when: "2010–2015", zh: "雷冯托尔大学法律专业毕业，靠周末焊栏杆交房租", en: "Law degree at the University of Revontor, paying the rent by welding railings at weekends"}
+      - {when: "2015–2024", zh: "雷冯工会同盟的律师，专办工伤和解雇案", en: "Lawyer for the Revon Trade Union League, on injury and dismissal cases"}
+      - {when: "2024–2032", zh: "图利阿利克州法院劳动庭法官", en: "Judge in the labour division of the cantonal court of Tuliallik"}
+      - {when: "2033.01–今", zh: "邦联联邦法院法官，2038 年和 2044 年连任", en: "Judge of the Federal Tribunal, re-elected in 2038 and 2044"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "佩卡·图利斯泰三十四岁才当上律师，比同届的人大十岁，头一年常被当事人认成来修暖气的。他审工伤案时爱把机器零件带进法庭，让双方当面拆一遍，联邦法院的大厅因此有一道擦不掉的油印。2037 年他主张铝厂应为三名旧工友的肺病负责，八比一被否决，他写的不同意见有四十页；六年后州里按那四十页改了赔偿法。他不肯为这件事庆祝，说三个人里已经走了两个。门廊下九辆自行车，车架是自己焊的那辆归他。"
+      en: "Pekka Tuliste was thirty-four when he became a lawyer, ten years older than the rest of his class, and in his first year clients took him for the man about the heating. In injury cases he likes to bring the machine part into court and have both sides take it to pieces, which has left an oil stain on the hall floor of the Federal Tribunal that will not come out. In 2037 he held the aluminium works liable for the lungs of three former workmates and lost eight to one. His dissent ran to forty pages, and six years later the canton rewrote its compensation law from it. He would not celebrate: two of the three were dead. Of the nine bicycles in the porch, his is the one with the home-welded frame."
+    honours:
+      - {zh: "民兵长期服役章（2022）", en: "Militia Long Service Badge (2022)"}
+    look: "broad pitted face, thick grey walrus moustache, shaved head, heavy black-rimmed glasses, brown eyes, burn flecks on the forearms, barrel chest"
+
+  - id: per_xne2rj  # 拉斯穆斯·瓦萨拉斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Rasmus Vasaraste"}
+    sex: m
+    born: {date: "2004-10-08", place: div_4wtt3s}
+    ethnicity: {zh: "哈尔维人和瓦尼亚人（雷冯）", en: "Halvic and Vanian (Revon)"}
+    language: {zh: "哈尔维语；也说瓦尼亚语、梅斯克语和英语", en: "Halvic; also speaks Vanian, Meersk and English"}
+    religion: {zh: "天主教", en: "Catholic"}
+    posts:
+      - {zh: "邦联联邦法院法官", en: "Judge of the Federal Tribunal of the Confederation", since: "2046.06"}
+    career:
+      - {when: "2004.10", zh: "生于维德拉岛的塞韦尔纳，父亲在那里的雷冯银行代表处任职，母亲是当地的眼科医生", en: "Born in Severna, on Vedra, where his father worked at a Revon bank's office; his mother was a local eye doctor"}
+      - {when: "2012–2023", zh: "随家人回库尔达西尔德，读完中学，服十八周义务兵役", en: "Came back to Kuldasild with his family, finished school and did eighteen weeks' compulsory service"}
+      - {when: "2023–2028", zh: "雷冯托尔大学法律专业毕业", en: "Law degree at the University of Revontor"}
+      - {when: "2028–2032", zh: "科普曼斯堡大学商法博士，论文写无主保险箱的归属", en: "Doctorate in commercial law at Koopmansborg, on who owns an unclaimed strongbox"}
+      - {when: "2032–2040", zh: "库尔达西尔德的银行律师", en: "Banking lawyer in Kuldasild"}
+      - {when: "2040–2046", zh: "库尔达西尔德州法院商事庭法官，审过 2043 年的镍仓单骗案", en: "Judge in the commercial division of the cantonal court of Kuldasild; tried the nickel warrant fraud of 2043"}
+      - {when: "2046.06–今", zh: "邦联联邦法院法官", en: "Judge of the Federal Tribunal"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "库尔达西尔德的银行街有两家行号至今不给拉斯穆斯·瓦萨拉斯泰按门铃开门，因为镍仓单案里他判银行自己赔，理由只有一句：「仓库就在铁路边，去看一眼要走十二分钟。」他从前替银行打官司，那一眼他自己也没有去看过，判决书里照实写了。他跟母亲学会瓦尼亚语，下班后替塞韦尔纳来的留学生看租房合同，不收钱，只收腌黄瓜。同事嫌他开庭太快，给他的椅子换了一只坐着会响的弹簧。"
+      en: "Two houses on the bankers' street in Kuldasild still do not answer when Rasmus Vasaraste rings. In the nickel warrant case he made the banks bear their own loss, giving one reason: 'The warehouse is beside the railway. It is twelve minutes' walk to go and look.' He had once argued cases for banks and had never gone to look either, and he said so in the judgment. His mother taught him Vanian, and after work he reads tenancy agreements for students from Severna, charging nothing but pickled cucumbers. His colleagues thought he ran his hearings too fast and had a squeaking spring put in his chair."
+    look: "thin sharp face, slicked-back dark brown hair, dark olive-green eyes, neat stubble beard, prominent Adam's apple, slim, long neck"
+
+  - id: per_4tnp6m  # 普里特·拉海斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Priit Laheste"}
+    sex: m
+    born: {date: "1992-05-21", place: div_k1h5kj}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "新教", en: "Protestant"}
+    posts:
+      - {zh: "邦联联邦法院法官", en: "Judge of the Federal Tribunal of the Confederation", since: "2049.01"}
+    career:
+      - {when: "1992.05", zh: "生于苏西冯，父亲是狼港的船缆工，母亲教合唱", en: "Born in Susivuon; his father spliced ropes in Wolf Harbour and his mother taught choirs"}
+      - {when: "2008–2012", zh: "在渔船上当学徒，考取近海船长证", en: "Apprentice on a fishing boat; qualified as an inshore skipper"}
+      - {when: "2012–2013", zh: "服十八周义务兵役后，又出海捕了一季黑线鳕", en: "Eighteen weeks' compulsory service, then one more season fishing for haddock"}
+      - {when: "2013–2019", zh: "拉胡林法学院毕业", en: "Graduated from the Rahulinn School of Law"}
+      - {when: "2019–2036", zh: "苏西冯的执业律师，替渔民合作社打配额官司，兼任州民大会的点票员", en: "Lawyer in Susivuon, fighting quota cases for the fishermen's cooperative; also a teller at the cantonal assembly"}
+      - {when: "2036–2048", zh: "苏西冯州的法律顾问，在联盟法院为 2044 年的渔屋买卖限制出庭", en: "Legal adviser to the canton of Susivuon; argued before the Court of the Union for the limit on house sales of 2044"}
+      - {when: "2049.01–今", zh: "邦联联邦法院法官", en: "Judge of the Federal Tribunal"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "联盟法院宣布管不了苏西冯的大会那天，普里特·拉海斯泰算是赢了，却觉得输了。他准备了七十页，想证明限制卖渔屋有道理，结果法官只用两句话说自己没有权，七十页一句也没用上。告状的韦拉马船商后来搬来长住，两人成了合唱团里相邻的男低音。当点票员时他划小艇数过九年的手，有一年把海鸥多算了三只，自己写信更正。进联邦法院才两年，凡涉及大会的案子他都回避，办公桌上因此总比别人空。"
+      en: "On the day the Court of the Union ruled that it had no power over Susivuon's assembly, Priit Laheste had won and felt he had lost. He had written seventy pages to show that the limit on selling fishermen's houses was right, and the judges needed two sentences to say it was not their business. The shipowner from Vellamaa who brought the case later moved in for good, and the two of them now stand side by side among the basses of the choir. As a teller he rowed about counting hands for nine years, and once wrote in to correct himself by three seagulls. In not quite two years on the tribunal he has stood aside from every case about an assembly, so his desk is emptier than the others."
+    honours:
+      - {zh: "海上救生奖章（2017）", en: "Union Sea Rescue Medal (2017)"}
+      - {zh: "民兵长期服役章（2033）", en: "Militia Long Service Badge (2033)"}
+    look: "weather-beaten square face, sun-bleached yellow hair tied in a short tail, full blond beard, squinting blue eyes, missing earlobe, thickset"
+
+  - id: per_p9513j  # 维尔约·萨纳斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Viljo Sanaste"}
+    sex: m
+    born: {date: "1983-08-16", place: div_5ry3fa}
+    ethnicity: {zh: "哈尔维人（雷冯，冻原）", en: "Halvic (Revon, tundra)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "天空旧信", en: "Old Sky Faith"}
+    posts:
+      - {zh: "邦联联邦法院法官", en: "Judge of the Federal Tribunal of the Confederation", since: "2037.01"}
+    career:
+      - {when: "1983.08", zh: "生于波罗通图尔，父母随鹿群迁徙，冬天住在城边", en: "Born in Porotuntur; his parents moved with the herd and wintered at the edge of the town"}
+      - {when: "1999–2002", zh: "在波希萨塔姆的冻原寄宿中学读书", en: "Pupil at the Tundra Boarding School in Pohisatam"}
+      - {when: "2002–2009", zh: "服义务兵役后，在雷冯托尔大学读语言学和法律", en: "Compulsory service, then linguistics and law at the University of Revontor"}
+      - {when: "2009–2020", zh: "司法与警察部语言科职员、科长，把法律草案念给牧民听", en: "Clerk, then head of the language section at the Department of Justice and Police, reading draft laws aloud to herders"}
+      - {when: "2020–2029", zh: "波罗通图尔州法院法官，夏天随鹿群巡回开庭", en: "Judge of the cantonal court of Porotuntur, holding summer sessions on the move with the herds"}
+      - {when: "2029–2036", zh: "波罗通图尔州法院院长", en: "President of the cantonal court of Porotuntur"}
+      - {when: "2037.01–今", zh: "邦联联邦法院法官，2042 年和 2048 年连任", en: "Judge of the Federal Tribunal, re-elected in 2042 and 2048"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "波罗方言里没有「所有权」这个词，维尔约·萨纳斯泰为此写过一本小册子，列了九种说法，从「我吃它的奶」到「它认得我」。在部里念法律草案时，他有一次念到一半睡着了，那条草案后来被退回重写。巡回开庭的年头，他的法庭是一顶帐篷，原告被告都得先帮着烧水。牧民嫌他进了联邦城，说话变快了；法官们嫌他慢。他冬至仍要守夜，第二天的庭排在下午，三十年来没有一方当事人反对过。"
+      en: "The Poro dialect has no word for ownership. Viljo Sanaste wrote a small book on the matter, listing nine ways of saying it, from 'I drink its milk' to 'it knows me'. While reading a bill aloud at the department he once fell asleep halfway, and the bill was sent back to be rewritten. In his travelling years the courtroom was a tent, and both parties had to help boil the water before anything else. Herders say the federal city has made him talk fast. His fellow judges find him slow. He still keeps the vigil at midwinter and sets the next day's hearing for the afternoon, and in thirty years nobody has objected."
+    honours:
+      - {zh: "民兵长期服役章（2023）", en: "Militia Long Service Badge (2023)"}
+    look: "small wrinkled walnut-brown face, wispy white chin beard, long grey hair under no hat, narrow dark eyes, high cheekbones, bow-legged and tiny"
+
+  - id: per_gtese5  # 艾恩·科伊武斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Ain Koivuste"}
+    sex: m
+    born: {date: "1988-04-02", place: div_70011m}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "天主教", en: "Catholic"}
+    posts:
+      - {zh: "邦联联邦法院法官", en: "Judge of the Federal Tribunal of the Confederation", since: "2039.01"}
+    career:
+      - {when: "1988.04", zh: "生于科伊武拉克斯，父亲是伐木队长，母亲在滑雪体育场管更衣室", en: "Born in Koivulaks; his father led a logging crew and his mother ran the changing rooms at the ski stadium"}
+      - {when: "2004–2007", zh: "在库斯瓦尔县当护林员学徒", en: "Apprentice forest ranger in Kuusvaar County"}
+      - {when: "2007–2014", zh: "服义务兵役后任护林员，冬天参加越野滑雪世界杯，最好名次是第十一", en: "Compulsory service, then forest ranger; raced in the cross-country World Cup in winter, best place eleventh"}
+      - {when: "2014–2019", zh: "罗胡拉克斯大学毕业，读森林与水法", en: "Degree at the University of Rohulaks, in forest and water law"}
+      - {when: "2019–2030", zh: "科伊武拉克斯州水务与林务调解员", en: "Mediator for water and forests in the canton of Koivulaks"}
+      - {when: "2030–2038", zh: "科伊武拉克斯州法院法官", en: "Judge of the cantonal court of Koivulaks"}
+      - {when: "2039.01–今", zh: "邦联联邦法院法官，2044 年连任，2050 年第三次当选", en: "Judge of the Federal Tribunal, re-elected in 2044 and 2050"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "科伊武河的鲑鱼到底有多少条，上下游两个州吵了几十年，艾恩·科伊武斯泰当调解员时提议两边的数鱼人对换一年，结果数字差得更大，他只好承认这主意不行。后来他改让两边共用一只计数器，争吵从数目转到了计数器放在哪里。他每年二月仍滑完五十四公里的邮差赛，背包里那封信是寄给下一年自己的，内容不肯说。法院里他管排期，谁迟到，他就讲一遍那年世界杯他等人等丢了第十名的事。"
+      en: "Two cantons had quarrelled for decades about how many salmon run up the Koivu. As mediator, Ain Koivuste had their counters change places for a year; the figures moved further apart, and he had to admit the idea was no good. He then gave them one counting machine to share, and the quarrel shifted from the number to where the machine should stand. Every February he still skis the fifty-four kilometres of the postmen's race, carrying a letter to himself a year on, and will not say what is in it. He draws up the tribunal's calendar, and latecomers are told once more how he lost tenth place in the World Cup by waiting for someone."
+    honours:
+      - {zh: "民兵长期服役章（2028）", en: "Militia Long Service Badge (2028)"}
+    look: "gaunt tanned face with white goggle marks, close-cropped silver hair, clear green eyes, hollow cheeks, clean-shaven, lean runner's build"
+
+  - id: per_q547qm  # 奥特·科普拉塞尔格
+    state: div_nyb354
+    local: {art-x-halvic: "Ott Kopraselg"}
+    sex: m
+    born: {date: "1997-01-30", place: div_6can3v}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "新教", en: "Protestant"}
+    posts:
+      - {zh: "邦联联邦法院法官", en: "Judge of the Federal Tribunal of the Confederation", since: "2043.01"}
+    career:
+      - {when: "1997.01", zh: "生于基维拉克斯，父亲是锌矿的测量员，母亲在军粮罐头厂", en: "Born in Kivilaks; his father was a surveyor at the zinc mine and his mother worked at the ration cannery"}
+      - {when: "2016", zh: "服十八周义务兵役，在国家堡垒守备队", en: "Eighteen weeks' compulsory service with the National Redoubt garrison"}
+      - {when: "2016–2019", zh: "在石谷矿业学校学爆破，2019 年一次哑炮事故中双目失明", en: "Studied blasting at the Kivilaks School of Mines; lost his sight in 2019 when a charge went off late"}
+      - {when: "2019–2021", zh: "在雷冯托尔州立医院康复，学盲文", en: "Rehabilitation at Revontor Cantonal Hospital, where he learned braille"}
+      - {when: "2021–2027", zh: "雷冯托尔大学法律专业毕业", en: "Law degree at the University of Revontor"}
+      - {when: "2027–2035", zh: "基维拉克斯州检察官，专查矿山事故", en: "Public prosecutor in Kivilaks, on mining accidents"}
+      - {when: "2035–2042", zh: "基维拉克斯州法院法官", en: "Judge of the cantonal court of Kivilaks"}
+      - {when: "2043.01–今", zh: "邦联联邦法院法官，2048 年连任", en: "Judge of the Federal Tribunal, re-elected in 2048"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "奥特·科普拉塞尔格能从回声听出法庭里坐了多少人，误差不超过五个，书记员私下拿这个打赌。他二十二岁失明，那一炮的药是他自己装的，所以当检察官以后，他从不许人在起诉书里写「意外」两个字，要写清是谁、哪一步。2031 年他把母校告上法庭，学校输了，第二年请他回去讲课。中立派的律师说，正义女神总算有了真人，他答：「我看不见，可我也没说我不知道你是谁。」开庭时他摸着盲文卷宗，比明眼的同事翻得快。"
+      en: "Ott Kopraselg can tell from the echo how many people are in a courtroom, to within five, and the clerks bet on it. He lost his sight at twenty-two to a charge he had set himself, so as a prosecutor he never let the word 'accident' into an indictment: it had to say who, and at which step. In 2031 he took his old school to court. The school lost, and the next year asked him to lecture. A lawyer from the neutrality camp remarked that Justice had appeared in person at last. 'I can't see you,' he said. 'I didn't say I don't know who you are.' He reads his braille files in court faster than his sighted colleagues turn their pages."
+    look: "strong rectangular face, blue powder scars across the brow, closed scarred eyelids behind dark round glasses, neat brown hair, short grey-flecked beard, upright"
+
+  - id: per_7d7kkg  # 阿尼卡·努尔梅斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Annika Nurmeste"}
+    sex: f
+    born: {date: "2012-09-14", place: div_38xhb1}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "无宗教", en: "None"}
+    posts:
+      - {zh: "邦联联邦法院法官", en: "Judge of the Federal Tribunal of the Confederation", since: "2049.01"}
+    career:
+      - {when: "2012.09", zh: "生于拉胡林，父亲种大麦，母亲在法学院图书馆管失物招领", en: "Born in Rahulinn; her father grew barley and her mother ran the lost property desk at the law school library"}
+      - {when: "2031", zh: "服十八周义务兵役，被派到图利阿利克铲火山灰", en: "Eighteen weeks' compulsory service, spent shovelling volcanic ash in Tuliallik"}
+      - {when: "2031–2037", zh: "拉胡林法学院毕业，2036 年模拟法庭替联盟法院一方辩护，输了", en: "Graduated from the Rahulinn School of Law; argued the Union court's side in the moot of 2036 and lost"}
+      - {when: "2037–2040", zh: "邦联联邦法院法官助理", en: "Law clerk at the Federal Tribunal"}
+      - {when: "2040–2044", zh: "斯万布鲁格大学宪法学博士，写公决与法院的界线", en: "Doctorate in constitutional law at the University of Swaanbrugge, on the line between referendums and courts"}
+      - {when: "2044–2048", zh: "拉胡林法学院宪法学讲师", en: "Lecturer in constitutional law at the Rahulinn School of Law"}
+      - {when: "2049.01–今", zh: "三十六岁当选邦联联邦法院法官，现任法官中最年轻", en: "Elected to the Federal Tribunal at thirty-six; the youngest judge now sitting"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "两院联席会议选阿尼卡·努尔梅斯泰时投了四轮，嫌她年轻的人不少，她当场说：「你们选我六年，不是选我一辈子。」她的博士论文结论是这条界线画不清，答辩委员会问那写它干什么，她说好让别人少写一本。论文如今被退盟和留盟两边引用，引的是同一页。她在法院对面同三个人合租，轮到她做饭就煮大麦粥。去年她在一份判决里漏掉一个「不」字，第二天自己登报更正，版面和《联邦报》的错字更正一样大。"
+      en: "The two chambers took four ballots to elect Annika Nurmeste, as many thought her too young. 'You are choosing me for six years,' she told them, 'not for life.' Her doctoral thesis concluded that the line between voters and courts cannot be drawn clearly. Asked by the examiners why she had written it, she said it would save somebody else the trouble. Both sides in the present campaign quote it, from the same page. She shares a flat across from the tribunal with three others and makes barley porridge when it is her turn to cook. Last year she left a 'not' out of a judgment, and had the correction printed next day in letters as large as The Confederal uses for its own."
+    look: "small pointed face, long straight dark-blonde hair in a loose ponytail, grey-green eyes, large ears, fair unlined skin, slight, thin gold hoop earrings"
+
+  - id: per_31ddz3  # 阿尔沃·乌斯瓦斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Arvo Usvaste"}
+    sex: m
+    born: {date: "1974-06-10", place: div_mczs01}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "新教", en: "Protestant"}
+    posts:
+      - {zh: "邦联联邦法院法官", en: "Judge of the Federal Tribunal of the Confederation", since: "2030.01"}
+    career:
+      - {when: "1974.06", zh: "生于罗胡拉克斯，父亲开药房，母亲是疗养院的护士长", en: "Born in Rohulaks; his father kept a pharmacy and his mother was matron of a sanatorium"}
+      - {when: "1993–1999", zh: "服义务兵役后，在罗胡拉克斯大学读完药学", en: "Compulsory service, then a degree in pharmacy at the University of Rohulaks"}
+      - {when: "1999–2005", zh: "在父亲的药房配药，夜里读法律", en: "Dispensed in his father's pharmacy and studied law at night"}
+      - {when: "2005–2012", zh: "罗胡拉克斯的律师，代理过药害病人，也代理过药厂", en: "Lawyer in Rohulaks, acting both for patients harmed by medicines and for the drug makers"}
+      - {when: "2012–2018", zh: "罗胡拉克斯大学医院伦理委员会的法律委员，仍开律所", en: "Legal member of the ethics committee at Rohulaks University Hospital while keeping his law office"}
+      - {when: "2018–2029", zh: "罗胡拉克斯州法院法官，后任院长", en: "Judge, later president, of the cantonal court of Rohulaks"}
+      - {when: "2030.01–今", zh: "邦联联邦法院法官，2035 年、2041 年和 2047 年连任，现任法官中任职最久", en: "Judge of the Federal Tribunal, re-elected in 2035, 2041 and 2047; the longest serving of the present judges"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "七十六岁的阿尔沃·乌斯瓦斯泰抽屉里有一架配药的小天平，两造的理由各写一张纸，他真的放上去称，纸一样重，他就再读一遍。律师都知道这是做给他们看的，仍忍不住伸脖子。他当年同时替病人和药厂打过官司，两边都骂他，这两封骂人信他裱在一起。从前有一件止痛药案，他判药厂无责，三年后新的化验推翻了证据，他亲自去那户人家道歉，坐了一下午，主人没有给他倒茶。他说任满到 2053 年就不再参选了。"
+      en: "In his drawer Arvo Usvaste, who is seventy-six, keeps a dispenser's scales. He writes each side's case on a sheet of paper and really does weigh them, and as the paper weighs the same he reads the file again. The lawyers know it is done for their benefit and still crane their necks. He once acted for patients and drug makers in the same years, was abused by both, and has the two letters in one frame. In a painkiller case long ago he cleared the manufacturer; three years later new tests overturned the evidence. He went to the family's house to apologise and sat there all afternoon, and nobody offered him tea. When his term runs out in 2053, he says, he will not stand again."
+    honours:
+      - {zh: "民兵长期服役章（2015）", en: "Militia Long Service Badge (2015)"}
+    look: "deeply lined thin face, wild white hair, heavy eyebrows, watery blue eyes, bow tie, liver-spotted hands, stooped, pointed white beard"
+
+  - id: per_eqz93k  # 约塞普·阿尔托斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Joosep Aaltoste"}
+    sex: m
+    born: {date: "1985-05-05", place: div_yr9bn6}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "新教", en: "Protestant"}
+    posts:
+      - {zh: "雷冯国家银行行长", en: "Governor of the National Bank of Revon", since: "2040.07"}
+    career:
+      - {when: "1985.05", zh: "生于雷冯托尔，父亲是印钞厂的制版工，母亲教钢琴", en: "Born in Revontor; his father engraved plates at the banknote works and his mother taught the piano"}
+      - {when: "2004", zh: "服十八周义务兵役，炮兵测地员", en: "Eighteen weeks' compulsory service as an artillery surveyor"}
+      - {when: "2004–2009", zh: "雷冯托尔大学数学专业毕业", en: "Degree in mathematics at the University of Revontor"}
+      - {when: "2009–2013", zh: "斯万布鲁格大学经济学博士", en: "Doctorate in economics at the University of Swaanbrugge"}
+      - {when: "2013–2026", zh: "雷冯国家银行研究员、统计处处长", en: "Researcher, then head of statistics, at the National Bank of Revon"}
+      - {when: "2026–2031", zh: "主持雷冯塔勒兑换联盟马克的筹备和执行，2030 年完成换币", en: "Prepared and ran the exchange of the Revon taler for the Union mark, completed in 2030"}
+      - {when: "2031–2040", zh: "雷冯国家银行副行长", en: "Deputy Governor of the National Bank of Revon"}
+      - {when: "2040.07–今", zh: "雷冯国家银行行长，联盟中央银行理事会成员", en: "Governor of the National Bank of Revon and member of the council of the Union Central Bank"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "约塞普·阿尔托斯泰的父亲刻了三十年塔勒钞票的版，儿子把这种钞票废掉了，父子俩有两年没有谈过工作。2030 年换币的头一天，他算错了山里邮局要多少硬币，四个州的自动售票机停了一上午，他坐火车亲自送去两袋，在站台上向排队的人道歉。每月去科普曼斯堡开会，他总带一盒旧塔勒铸的纽扣，送给第一次来的同行。退盟派问他能不能再印塔勒，他说能，要三年，也要先把他父亲从退休里请回来。"
+      en: "Joosep Aaltoste's father engraved the plates of the taler for thirty years; the son abolished it, and for two years the two of them did not discuss work. On the first day of the changeover in 2030 he had miscounted the coins the mountain post offices would need, and ticket machines stood idle all morning in four cantons. He took two sacks up by train himself and apologised to the queue on the platform. To the monthly meeting in Koopmansborg he carries a box of buttons struck from old talers, one for each newcomer. When the leavers ask if he could print talers again he says yes, in three years, provided somebody can coax his father out of retirement."
+    look: "soft pear-shaped face, neatly parted white-blond hair, pale lashes, light blue eyes, gold half-rim glasses, clean-shaven, plump, a dimpled chin"
+
+  - id: per_ep3m6v  # 瓦胡尔·蒂纳斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Vahur Tinaste"}
+    sex: m
+    born: {date: "1994-02-08", place: div_mrj8bz}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "天主教", en: "Catholic"}
+    posts:
+      - {zh: "联邦文书长", en: "Chancellor of the Confederation", since: "2043.09"}
+    career:
+      - {when: "1994.02", zh: "生于凯洛瓦尔，父亲是钟楼的敲钟人，母亲在邮局分信", en: "Born in Kellovaar; his father rang the bell in one of the clock towers and his mother sorted letters at the post office"}
+      - {when: "2013", zh: "服十八周义务兵役，在民兵军的军邮所", en: "Eighteen weeks' compulsory service in a Militia Army field post office"}
+      - {when: "2013–2019", zh: "雷冯托尔大学历史和古哈尔维语专业毕业", en: "Degree in history and Old Halvic at the University of Revontor"}
+      - {when: "2019–2027", zh: "在上岸公立中学教历史", en: "Taught history at the Upper Shore Public School"}
+      - {when: "2027–2034", zh: "联邦文书处古语室职员，辅导各州念誓词的人", en: "Clerk in the old language room of the Federal Chancery, coaching those who recite the oath for each canton"}
+      - {when: "2034–2043", zh: "联邦文书处签名查验科科长", en: "Head of signature checking at the Federal Chancery"}
+      - {when: "2043.09–今", zh: "联邦文书长，由两院联席会议选出", en: "Chancellor of the Confederation, elected by both chambers together"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "2039 年那份只差七个人的倡议，是瓦胡尔·蒂纳斯泰数的，数了三遍，然后出去陪发起人在台阶上坐了一会儿。他没有收，那人后来每年冬至给他寄一张明信片，正面总是写着「七」。他当过中学教师，联邦委员会开会拖过正午，他就看一眼表，七个人自己会收尾。今年春天查验「中立倡议」的五个星期里，他让赞成和反对的人各派一名见证，中饭由两边轮流买。有九千多个字迹不清的签名他舍不得销毁，写信去问过文物处收不收。"
+      en: "The initiative that fell seven signatures short in 2039 was counted by Vahur Tinaste, three times over, before he went out and sat a while with its author on the steps. He did not accept it. The man sends him a postcard every midwinter, and the front always says 'seven'. Tinaste was a schoolteacher, and when the Federal Council runs past noon he looks at his watch and all seven begin to finish. For the five weeks spent checking the neutrality initiative this spring he had each side send a witness, and they took turns to buy lunch. He could not bring himself to pulp the nine thousand illegible signatures and has written to ask if the monuments office would like them."
+    look: "narrow scholarly face, receding brown hair, trimmed chestnut beard with grey patches, dark eyes behind oval steel glasses, ink-stained fingers, thin, sloping shoulders"
+
+  - id: per_g4qg82  # 塔帕尼·基尔韦梅茨
+    state: div_nyb354
+    local: {art-x-halvic: "Tapani Kirvemets"}
+    sex: m
+    born: {date: "1990-12-19", place: div_rzv22h}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "无宗教", en: "None"}
+    posts:
+      - {zh: "金融市场监管局局长", en: "Director of the Financial Market Supervisory Authority", since: "2042.07"}
+    career:
+      - {when: "1990.12", zh: "生于库尔达西尔德，父亲在金库山当夜班警卫，母亲给银行家裁西装", en: "Born in Kuldasild; his father was a night guard at Vault Hill and his mother cut suits for bankers"}
+      - {when: "2006–2010", zh: "在金桥银行街一家老行号当学徒", en: "Apprentice at an old house on Goldbridge Bankers' Street"}
+      - {when: "2010", zh: "服十八周义务兵役，山地步兵", en: "Eighteen weeks' compulsory service in the mountain infantry"}
+      - {when: "2010–2022", zh: "同一行号的客户经理，后升合伙人", en: "Client manager, later a partner, at the same house"}
+      - {when: "2022–2025", zh: "因拒绝替一名客户隐瞒受益人而离开，失业一年，之后读完法律硕士", en: "Left after refusing to conceal who was behind a client's account; a year out of work, then a master's degree in law"}
+      - {when: "2025–2035", zh: "金融市场监管局检查员、银行检查处处长", en: "Inspector, then head of bank inspection, at the Financial Market Supervisory Authority"}
+      - {when: "2035–2042", zh: "金融市场监管局副局长", en: "Deputy Director of the Authority"}
+      - {when: "2042.07–今", zh: "金融市场监管局局长", en: "Director of the Authority"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "塔帕尼·基尔韦梅茨在银行街长大，每一家的门铃声他都分得出来，可是现在按哪一家，里面都要先静一会儿。2043 年他一个月关了两家商行，其中一家的掌柜教过他打领带。第二年查出来路不明的金条，议会问他为什么没有早发现，他说检查员去过那间金库，数对了，却没有问是谁的，然后把「先问是谁的」印在每本检查手册的第一页。没有银行家同他吃饭，他便星期五去和解桌隔壁的小馆子独自吃鳟鱼，老板娘替他留着靠窗的位子。"
+      en: "Tapani Kirvemets grew up around the bankers' street and knows each house by the sound of its bell, though now, whichever he rings, there is a silence before anyone comes. In 2043 he closed two merchant banks in a month; the head of one had taught him to knot a tie. The next year unexplained gold came to light, and the Assembly asked why he had not found it sooner. His inspector, he said, had been in that vault and counted correctly, but had not asked whose it was. 'First ask whose' is now printed on page one of every inspection manual. No banker dines with him, so on Fridays he eats trout alone in a small place near the Bankers' Association, where the landlady keeps him the window table."
+    look: "gaunt hollow-cheeked face, jet-black dyed-looking hair combed straight back, pencil moustache, heavy-lidded brown eyes, immaculate grey suit, tall, bony"
+
+  - id: per_yk40b8  # 凯萨·波罗斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Kaisa Poroste"}
+    sex: f
+    born: {date: "1999-10-25", place: div_rzv22h}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "师指挥官", en: "Divisional Commander"}
+    posts:
+      - {zh: "邦联民兵军候任总监（2051 年 1 月接任）", en: "Inspector-General designate, Militia Army of the Confederation (takes over in January 2051)", since: "2050.10"}
+      - {zh: "国防与民防部民防局局长", en: "Head of the Civil Protection Office, Department of Defence and Civil Protection", since: "2044.05"}
+    career:
+      - {when: "1999.10", zh: "生于库尔达西尔德，父亲在铁路桥市场卖水果，母亲开救护车", en: "Born in Kuldasild; her father sold fruit at the Railway Bridge Market and her mother drove an ambulance"}
+      - {when: "2018", zh: "服十八周义务兵役，工兵", en: "Eighteen weeks' compulsory service in the engineers"}
+      - {when: "2018–2023", zh: "雷冯托尔大学土木工程专业毕业，兼任民兵工兵排长", en: "Degree in civil engineering at the University of Revontor while commanding a militia engineer platoon"}
+      - {when: "2023–2030", zh: "邦联民兵军职业军官，桥梁连连长，少校", en: "Regular officer of the Militia Army; commander of a bridging company; major"}
+      - {when: "2030–2034", zh: "山地与极地作战学校工程教官；2031 年火山喷发时带队在图利阿利克清屋顶，中校", en: "Engineering instructor at the Mountain and Arctic Warfare School; led roof-clearing teams in Tuliallik during the eruption of 2031; lieutenant colonel"}
+      - {when: "2034–2039", zh: "国防与民防部掩蔽部处处长，上校", en: "Head of shelters at the Department of Defence and Civil Protection; colonel"}
+      - {when: "2039–2044", zh: "民防局副局长，旅指挥官", en: "Deputy head of the Civil Protection Office; brigadier"}
+      - {when: "2044.05–今", zh: "民防局局长，晋升师指挥官；2050 年 10 月由联邦委员会选定为下任邦联民兵军总监", en: "Head of the Civil Protection Office, promoted divisional commander; chosen by the Federal Council in October 2050 as the next Inspector-General of the Militia Army"}
+    party: {zh: "无党派（现役军人）", en: "Non-partisan (serving officer)"}
+    notes:
+      zh: "全国五百二十万张掩蔽部床位，凯萨·波罗斯泰睡过四百多张，每到一处先挪开土豆和滑雪板，躺五分钟，再填表。她是工兵，不是步兵，十月里选定她做下任民兵军总监时，几位老营长写信说总监该会带兵冲山，她回信请他们先告诉她隧道堵了怎么冲。2031 年清屋顶，她手下一名民兵踩空摔断脊椎，此后上房必须系绳成了全军的规定，绳子的样品挂在她门上。总监一月才交接，她已经跟着值了两次夜班，没有碰那把藤椅。"
+      en: "Of the country's 5.2 million shelter beds Kaisa Poroste has lain on more than four hundred. She moves the potatoes and skis aside, stretches out for five minutes and then fills in the form. She is an engineer, not an infantry officer, and when she was chosen in October as the next Inspector-General several old battalion commanders wrote that the post needed someone who could lead a charge uphill. She wrote back asking how they proposed to charge through a blocked tunnel. In 2031 one of her militiamen fell from a roof and broke his spine; the whole army now ropes up, and a length of the rope hangs on her door. The handover is not until January. She has already shadowed two night duties, and has left the wicker chair alone."
+    honours:
+      - {zh: "民兵长期服役章（2039）", en: "Militia Long Service Badge (2039)"}
+    look: "strong oblong face, cropped steel-grey curls, black eyebrows, dark blue eyes, a wide straight mouth, tanned, tall and muscular, plain grey uniform"
+
+  - id: per_b0axz3  # 阿内利·莱帕利克
+    state: div_nyb354
+    local: {art-x-halvic: "Anneli Leppallik"}
+    sex: f
+    born: {date: "1996-01-22", place: div_cqq05b}
+    ethnicity: {zh: "哈尔维人（雷冯，冻原）", en: "Halvic (Revon, tundra)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "新教", en: "Protestant"}
+    posts:
+      - {zh: "联邦审计署署长", en: "Director of the Federal Audit Office", since: "2044.01"}
+    career:
+      - {when: "1996.01", zh: "生于耶内姆，父亲看守灯塔，母亲在驯鹿肉市场管秤", en: "Born in Jäänem; her father kept the lighthouse and her mother minded the scales at the Reindeer Meat Market"}
+      - {when: "2012–2015", zh: "在州政府账房当学徒", en: "Apprentice in the canton's accounts office"}
+      - {when: "2015", zh: "服十八周义务兵役，在民兵中央装备库清点靴子", en: "Eighteen weeks' compulsory service, counting boots at the Militia Central Depot"}
+      - {when: "2015–2024", zh: "冰岬风电场的成本会计，晚上考取注册会计师", en: "Cost accountant at the Jäänem Wind Farm; qualified as a chartered accountant at night"}
+      - {when: "2024–2033", zh: "联邦审计署审计员，先后查过铁路、国防和大学", en: "Auditor at the Federal Audit Office, working in turn on the railways, defence and the universities"}
+      - {when: "2033–2043", zh: "耶内姆州审计长", en: "Auditor of the canton of Jäänem"}
+      - {when: "2044.01–今", zh: "联邦审计署署长，由两院联席会议选出，任期到 2051 年底，不得连任", en: "Director of the Federal Audit Office, elected by both chambers together until the end of 2051, for a single term"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "那架没有座椅的公务飞机，是阿内利·莱帕利克自己爬进去发现的，她本来只想核对轮胎。灰皮书 2047 年加印三次，她把多卖的钱列进下一年的账，注明「本署意外收入」。她也栽过跟头：在州里当审计长时，她指一家养老院虚报伙食费，查到最后是自己的人把两种鳕鱼记成了一种，她去食堂削了一天土豆赔罪。她从不在外面吃别人请的饭，出差带保温壶，火车上的邻座常常请她看一眼自己的报税单。"
+      en: "Anneli Leppallik found the aircraft without seats by climbing into it; she had only gone to check the tyres. The grey book of 2047 was reprinted three times, and she entered the extra sales in the next year's accounts as 'unexpected income of this office'. She has slipped up herself. As auditor of her canton she accused an old people's home of padding its food bills, and it turned out that her own staff had entered two kinds of cod as one. She went and peeled potatoes in its kitchen for a day. She never accepts a meal and travels with a flask, and on trains the person in the next seat often asks her to have a look at their tax return."
+    look: "triangular face, straight copper-red hair in a blunt bob, pale lashes, sharp light-brown eyes, freckles, thin nose, cat-eye glasses, small and thin"
+
+  - id: per_95m45e  # 劳里·卢米斯泰
+    state: div_nyb354
+    local: {art-x-halvic: "Lauri Lumiste"}
+    sex: m
+    born: {date: "2001-12-13", place: div_sb3x17}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说英语", en: "Halvic; also speaks English"}
+    religion: {zh: "无宗教", en: "None"}
+    posts:
+      - {zh: "联邦警察局局长", en: "Director of the Federal Police Office", since: "2047.02"}
+    career:
+      - {when: "2001.12", zh: "生于波希萨塔姆，父亲是破冰船的轮机长，母亲在邮局", en: "Born in Pohisatam; his father was chief engineer of an icebreaker and his mother worked at the post office"}
+      - {when: "2020", zh: "服十八周义务兵役，湖海警卫队潜水组", en: "Eighteen weeks' compulsory service in a diving team of the Lake and Coast Guard"}
+      - {when: "2020–2024", zh: "波希萨塔姆州警察局巡警，港口值勤", en: "Constable in the Pohisatam cantonal police, on harbour duty"}
+      - {when: "2024–2033", zh: "州警察局刑警，查走私，2032 年冬天在冰面追捕时冻伤，截去左小腿", en: "Detective on smuggling cases; lost his left leg below the knee to frostbite after a chase over the ice in the winter of 2032"}
+      - {when: "2033–2036", zh: "改做文职，在雷冯托尔大学读完金融犯罪硕士", en: "Moved to a desk; took a master's degree in financial crime at the University of Revontor"}
+      - {when: "2036–2043", zh: "联邦警察局洗钱科科长，常驻库尔达西尔德", en: "Head of the money-laundering section of the Federal Police Office, based in Kuldasild"}
+      - {when: "2043–2047", zh: "联邦警察局副局长", en: "Deputy Director of the Federal Police Office"}
+      - {when: "2047.02–今", zh: "联邦警察局局长", en: "Director of the Federal Police Office"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "去年请走的十一位「客人」，劳里·卢米斯泰都亲自送到站台，有一位忘了雨伞，他托使馆寄去了。他左腿装的是凯洛瓦尔做的假肢，走路几乎听不出，天冷时却会咯吱响，部下说这是局里唯一的警报器。最懊悔的是 2038 年的一件事：他在库尔达西尔德抓错了一名出纳，关了四天，真正做假账的是经理。那名出纳后来被他请来给新警员讲课，题目由对方定，叫《第三天》。退盟公决临近，他拒绝向任何一派透露外国人的动向，两派都告到了部里。"
+      en: "Lauri Lumiste walked each of last year's eleven departing 'guests' to the platform himself. One left an umbrella behind, and he sent it on through the embassy. His left leg is an artificial one made in Kellovaar, all but silent except in hard frost, when it creaks; his staff call it the only alarm in the building. What he most regrets happened in Kuldasild in 2038, when he held a cashier for four days and the false books turned out to be the manager's. He now has that cashier speak to new officers on a subject of the cashier's own choosing, 'The Third Day'. As the referendum nears he has refused to tell either camp what the foreigners are doing, and both have complained to the department."
+    honours:
+      - {zh: "海上救生奖章（2029）", en: "Union Sea Rescue Medal (2029)"}
+    look: "rugged oval face, thick white-blond brush cut, ice-blue eyes, reddened wind-burnt nose, stubbled jaw, scar through one eyebrow, athletic, slight limp"
+
+  - id: per_e0asht  # 维尔亚米·科尔佩梅克
+    state: div_nyb354
+    local: {art-x-halvic: "Viljami Korpemäk"}
+    sex: m
+    born: {date: "1983-03-03", place: div_mczs01}
+    ethnicity: {zh: "哈尔维人（雷冯）", en: "Halvic (Revon)"}
+    language: {zh: "哈尔维语；也说梅斯克语和英语", en: "Halvic; also speaks Meersk and English"}
+    religion: {zh: "天主教", en: "Catholic"}
+    posts:
+      - {zh: "药品监督署署长", en: "Director of the Medicines Inspectorate", since: "2036.04"}
+    career:
+      - {when: "1983.03", zh: "生于罗胡拉克斯，父亲在泉工厂区守发酵罐，母亲在大学植物园除草", en: "Born in Rohulaks; his father watched fermentation tanks in the Spring Works District and his mother weeded the university's botanical garden"}
+      - {when: "2002", zh: "服十八周义务兵役，野战药房", en: "Eighteen weeks' compulsory service in a field dispensary"}
+      - {when: "2002–2008", zh: "罗胡拉克斯大学药学专业毕业", en: "Degree in pharmacy at the University of Rohulaks"}
+      - {when: "2008–2013", zh: "药草谷第一制药厂质量员，因举报一条生产线的记录造假被解雇", en: "Quality controller at Rohulaks Pharma Works No. 1; dismissed after reporting false records on one of its lines"}
+      - {when: "2013–2018", zh: "在卢米塞尔格县开乡村药房", en: "Kept a village pharmacy in Lumiselg County"}
+      - {when: "2018–2029", zh: "药品监督署检查员、检查处处长", en: "Inspector, then head of inspections, at the Medicines Inspectorate"}
+      - {when: "2029–2036", zh: "药品监督署副署长，2029 年把审批档案移交给联盟药品管理局", en: "Deputy Director; handed the approval files over to the Union Medicines Agency in 2029"}
+      - {when: "2036.04–今", zh: "药品监督署署长", en: "Director of the Medicines Inspectorate"}
+    party: {zh: "无党派", en: "Non-partisan"}
+    notes:
+      zh: "他被解雇的那家药厂，维尔亚米·科尔佩梅克每年照样不打招呼去查一次，门卫看见他就先把水壶坐上。三十多年前他在那里举报记录造假，厂方说他小题大做，一年后那条线自己停了。2029 年审批权交给联盟，他装了六卡车档案，最后一车跟着走到新楼门口，站了一会儿才回来。退盟派请他上台讲「我们本来自己就会」，他去了，讲了二十分钟过期药怎么处理。治懒的「极光滴剂」他自己尝过，说甜。"
+      en: "The drug works that dismissed Viljami Korpemäk still gets one unannounced visit from him a year, and the gatekeeper puts the kettle on when he sees him coming. He had reported false records there more than thirty years ago. The firm said he was making a fuss, and a year later the line stopped of its own accord. When approvals passed to the Union in 2029 he loaded six lorries of files, followed the last to the door of the new building and stood there a while before going home. The leavers invited him to speak on how Revon used to do it all itself. He came, and talked for twenty minutes about the disposal of expired medicines. He has tasted the 'aurora drops' sold as a cure for laziness, and reports that they are sweet."
+    look: "heavy jowly face, grey hair in a short ponytail, drooping eyelids, dark hazel eyes, thick salt-and-pepper beard, magnifier on a neck cord, portly"

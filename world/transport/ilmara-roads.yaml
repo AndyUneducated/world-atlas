@@ -1,0 +1,529 @@
+# Roads of Ilmara (伊尔马拉岛, M279), written by scratch/ilmara/geo_routes.py: eight cross-border expressways (O03A-S1.., class
+# motorway), the national trunk roads of the four states (VEL-G101.. and so on, class primary) and four named secondary roads a
+# state (VEL-X1.., class secondary). See cn-nv-roads.yaml for the fields; via lists cities in order.
+routes:
+  - id: rte_da9s64
+    ref: O03A-S1
+    network: territorial_expressway
+    class: motorway
+    status: generated
+    names: {"zh": "西海岸高速", "en": "West Coast Expressway"}
+    notes:
+      zh: "〔待写〕西海岸高速"
+      en: "[to be written] West Coast Expressway"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: lighthouse
+    legs: { div_rad5cy: { tunnel_cost: 1.2 } }
+    via: [div_k1h5kj, div_grckrb, div_47qvap, div_dhvzj5, div_237b6t, div_qy0dwq, div_nkzv5h, div_0sx030, div_kwqvrb, div_m2yg3f, div_w4a7h2, div_6x14ar, div_ygx4s3, div_skjkee, div_rad5cy, div_k1t08h]  # 苏西冯—许尔耶兰德—卡拉冯—劳达萨塔姆—西尼拉海—梅里内姆—卡斯基梅克—海尔米林—瓦纳萨塔姆—泰赫蒂冯—基维兰德—洛希科斯克—洛纳萨塔姆—格拉弗布鲁格—尼维克—赫尔托格斯港
+  - id: rte_3pekvt
+    ref: O03A-S2
+    network: territorial_expressway
+    class: motorway
+    status: generated
+    names: {"zh": "峡湾—河口高速", "en": "Fjord–Estuary Expressway"}
+    notes:
+      zh: "〔待写〕峡湾—河口高速"
+      en: "[to be written] Fjord–Estuary Expressway"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: star
+    via: [div_0sx030, div_gddf5j, div_g3gsr2, div_mxv1jg, div_caq906, div_befvz6, div_n4ys1g, div_rdd87j, div_zs28fe, div_bcyqa2]  # 海尔米林—联盟区—库宁梅克—苏尔梅茨—拉亚林—马尔克斯特德—伊森坎普—利赫特费尔德—奥斯特蒙德—布滕港
+  - id: rte_9na13z
+    ref: O03A-S3
+    network: territorial_expressway
+    class: motorway
+    status: generated
+    names: {"zh": "北方高速", "en": "Northern Expressway"}
+    notes:
+      zh: "〔待写〕北方高速"
+      en: "[to be written] Northern Expressway"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: iceberg
+    via: [div_sb3x17, div_n2xv76, div_yr9bn6, div_rzv22h, div_2hh9en, div_5rx1zd, div_rdd87j]  # 波希萨塔姆—图利阿利克—雷冯托尔—库尔达西尔德—弗卢特丹—斯万布鲁格—利赫特费尔德
+  - id: rte_kk15t8
+    ref: O03A-S4
+    network: territorial_expressway
+    class: motorway
+    status: generated
+    names: {"zh": "东海岸高速", "en": "East Coast Expressway"}
+    notes:
+      zh: "〔待写〕东海岸高速"
+      en: "[to be written] East Coast Expressway"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: sailboat
+    via: [div_wnvg9a, div_pv63ev, div_bcyqa2, div_zs28fe, div_e3wj8a, div_p16rp9, div_1q9x3d, div_n7wdt8]  # 伊达兰德—诺德科格—布滕港—奥斯特蒙德—科普曼斯堡—罗德克利弗—维特丁—叙德港
+  - id: rte_3b8ff8
+    ref: O03A-S5
+    network: territorial_expressway
+    class: motorway
+    status: generated
+    names: {"zh": "湖区高速", "en": "Lakeland Expressway"}
+    notes:
+      zh: "〔待写〕湖区高速"
+      en: "[to be written] Lakeland Expressway"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: fish
+    via: [div_70011m, div_mczs01, div_mrj8bz, div_38xhb1, div_b1wmfw, div_mxv1jg, div_yhgh88, div_v2eag2, div_v4jcf3, div_skjkee]  # 科伊武拉克斯—罗胡拉克斯—凯洛瓦尔—拉胡林—耶尔韦林—苏尔梅茨—科尔米科斯克—塔米西尔德—库尔塔佩尔德—格拉弗布鲁格
+  - id: rte_0bth3k
+    ref: O03A-S6
+    network: territorial_expressway
+    class: motorway
+    status: generated
+    names: {"zh": "南方高速", "en": "Southern Expressway"}
+    notes:
+      zh: "〔待写〕南方高速"
+      en: "[to be written] Southern Expressway"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: swallow
+    via: [div_zs28fe, div_mjrv3v, div_b20ab6, div_qm7byj, div_4801h5, div_z3wr5v, div_k1t08h, div_nkh149]  # 奥斯特蒙德—格鲁讷沃尔德—林德布鲁克—斯滕堡—比斯霍普斯沃尔德—安克维克—赫尔托格斯港—斯特伦胡克
+  - id: rte_0cxr9q
+    ref: O03A-S7
+    network: territorial_expressway
+    class: motorway
+    status: generated
+    names: {"zh": "北部横贯高速", "en": "Northern Cross Expressway"}
+    notes:
+      zh: "〔待写〕北部横贯高速"
+      en: "[to be written] Northern Cross Expressway"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: reindeer
+    via: [div_k1h5kj, div_70011m, div_rf4syd, div_n2xv76, div_5ry3fa, div_6can3v, div_wnvg9a]  # 苏西冯—科伊武拉克斯—卡克斯耶尔夫—图利阿利克—波罗通图尔—基维拉克斯—伊达兰德
+  - id: rte_cntqap
+    ref: O03A-S8
+    network: territorial_expressway
+    class: motorway
+    status: generated
+    names: {"zh": "平原横贯高速", "en": "Plains Cross Expressway"}
+    notes:
+      zh: "〔待写〕平原横贯高速"
+      en: "[to be written] Plains Cross Expressway"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: wheat
+    via: [div_ygx4s3, div_v4jcf3, div_0dcy4f, div_qm7byj, div_n7wdt8]  # 洛纳萨塔姆—库尔塔佩尔德—海德坎普—斯滕堡—叙德港
+  - id: rte_dwb1pa
+    ref: VEL-G101
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "冰川公路", "en": "Glacier Road"}
+    notes:
+      zh: "〔待写〕冰川公路"
+      en: "[to be written] Glacier Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: peaks
+    via: [div_nkzv5h, div_5yf581]  # 卡斯基梅克—耶拉克斯
+  - id: rte_5y6ayy
+    ref: VEL-G102
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "矿山公路", "en": "Mine Road"}
+    notes:
+      zh: "〔待写〕矿山公路"
+      en: "[to be written] Mine Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: pickaxe
+    via: [div_g3gsr2, div_znvmxj, div_w46t7w, div_yhgh88]  # 库宁梅克—霍贝梅克—库尔盖拉—科尔米科斯克
+  - id: rte_jsxtwg
+    ref: VEL-G103
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "雪谷公路", "en": "Snow Valley Road"}
+    notes:
+      zh: "〔待写〕雪谷公路"
+      en: "[to be written] Snow Valley Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: snowflake
+    via: [div_b1wmfw, div_mjdefb]  # 耶尔韦林—波希拉克斯
+  - id: rte_jfrq6g
+    ref: VEL-G104
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "星峡湾公路", "en": "Star Fjord Road"}
+    notes:
+      zh: "〔待写〕星峡湾公路"
+      en: "[to be written] Star Fjord Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: rocket
+    via: [div_m2yg3f, div_w46t7w]  # 泰赫蒂冯—库尔盖拉
+  - id: rte_2r81cd
+    ref: VEL-G105
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "粮仓公路", "en": "Granary Road"}
+    notes:
+      zh: "〔待写〕粮仓公路"
+      en: "[to be written] Granary Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: parcel
+    via: [div_caq906, div_v2eag2]  # 拉亚林—塔米西尔德
+  - id: rte_y7v5g6
+    ref: VEL-G106
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "北山口公路", "en": "North Pass Road"}
+    notes:
+      zh: "〔待写〕北山口公路"
+      en: "[to be written] North Pass Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: sled
+    via: [div_47qvap, div_mjdefb]  # 卡拉冯—波希拉克斯
+  - id: rte_nbszvr
+    ref: STR-G101
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "桤林公路", "en": "Alder Road"}
+    notes:
+      zh: "〔待写〕桤林公路"
+      en: "[to be written] Alder Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: fir
+    via: [div_zs28fe, div_6v7n7q, div_pv63ev]  # 奥斯特蒙德—埃尔曾霍尔斯特—诺德科格
+  - id: rte_ft0vn7
+    ref: STR-G102
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "荒原公路", "en": "Heath Road"}
+    notes:
+      zh: "〔待写〕荒原公路"
+      en: "[to be written] Heath Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: fog
+    via: [div_n4ys1g, div_8vcx74, div_0dcy4f]  # 伊森坎普—布拉克梅尔—海德坎普
+  - id: rte_aeh2dv
+    ref: STR-G103
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "湖原公路", "en": "Lake Plain Road"}
+    notes:
+      zh: "〔待写〕湖原公路"
+      en: "[to be written] Lake Plain Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: cow
+    via: [div_befvz6, div_8vcx74, div_b20ab6, div_r4chm0, div_1q9x3d]  # 马尔克斯特德—布拉克梅尔—林德布鲁克—梅伦迪克—维特丁
+  - id: rte_hbx30e
+    ref: STR-G104
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "上水公路", "en": "Upper Water Road"}
+    notes:
+      zh: "〔待写〕上水公路"
+      en: "[to be written] Upper Water Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: waterfall
+    via: [div_5rx1zd, div_63w08w]  # 斯万布鲁格—博芬瓦特尔
+  - id: rte_n7230f
+    ref: STR-G105
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "围垦公路", "en": "Polder Road"}
+    notes:
+      zh: "〔待写〕围垦公路"
+      en: "[to be written] Polder Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: wave
+    via: [div_e3wj8a, div_r4chm0, div_n7wdt8]  # 科普曼斯堡—梅伦迪克—叙德港
+  - id: rte_j0v0ea
+    ref: REV-G101
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "湖滨公路", "en": "Lakeside Road"}
+    notes:
+      zh: "〔待写〕湖滨公路"
+      en: "[to be written] Lakeside Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: kayak
+    via: [div_yr9bn6, div_38xhb1]  # 雷冯托尔—拉胡林
+  - id: rte_bk5n64
+    ref: REV-G102
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "堡垒公路", "en": "Redoubt Road"}
+    notes:
+      zh: "〔待写〕堡垒公路"
+      en: "[to be written] Redoubt Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: wall
+    via: [div_yr9bn6, div_6can3v]  # 雷冯托尔—基维拉克斯
+  - id: rte_r5gsfn
+    ref: REV-G103
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "钟表公路", "en": "Clockmakers Road"}
+    notes:
+      zh: "〔待写〕钟表公路"
+      en: "[to be written] Clockmakers Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: crystal
+    via: [div_mrj8bz, div_rf4syd]  # 凯洛瓦尔—卡克斯耶尔夫
+  - id: rte_sp22r4
+    ref: REV-G104
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "极光公路", "en": "Aurora Road"}
+    notes:
+      zh: "〔待写〕极光公路"
+      en: "[to be written] Aurora Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: aurora
+    via: [div_sb3x17, div_cqq05b]  # 波希萨塔姆—耶内姆
+  - id: rte_eta6y5
+    ref: REV-G105
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "金桥公路", "en": "Goldbridge Road"}
+    notes:
+      zh: "〔待写〕金桥公路"
+      en: "[to be written] Goldbridge Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: dollar
+    via: [div_rzv22h, div_wnvg9a]  # 库尔达西尔德—伊达兰德
+  - id: rte_161486
+    ref: VLK-G101
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "葡萄公路", "en": "Vineyard Road"}
+    notes:
+      zh: "〔待写〕葡萄公路"
+      en: "[to be written] Vineyard Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: sunrise
+    via: [div_k1t08h, div_wej6wq, div_r9w390]  # 赫尔托格斯港—德鲁芬贝格—索讷丁
+  - id: rte_jwqj8q
+    ref: VLK-G102
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "沙丘公路", "en": "Dune Road"}
+    notes:
+      zh: "〔待写〕沙丘公路"
+      en: "[to be written] Dune Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: shell
+    via: [div_r9w390, div_j34pgt, div_skjkee]  # 索讷丁—韦斯特丁—格拉弗布鲁格
+  - id: rte_kj64eh
+    ref: VLK-G103
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "玫瑰公路", "en": "Rose Road"}
+    notes:
+      zh: "〔待写〕玫瑰公路"
+      en: "[to be written] Rose Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: knot
+    via: [div_rad5cy, div_kwt4z0, div_z3wr5v]  # 尼维克—罗森霍弗—安克维克
+  - id: rte_ta5hyf
+    ref: VLK-G104
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "南角公路", "en": "South Cape Road"}
+    notes:
+      zh: "〔待写〕南角公路"
+      en: "[to be written] South Cape Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: compass
+    via: [div_nkh149, div_12gfnr]  # 斯特伦胡克—菲尔胡克
+  - id: rte_j8par1
+    ref: VLK-G105
+    network: territorial_highway
+    class: primary
+    status: generated
+    names: {"zh": "主教公路", "en": "Bishop Road"}
+    notes:
+      zh: "〔待写〕主教公路"
+      en: "[to be written] Bishop Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    shield: cairn
+    via: [div_k1t08h, div_kwt4z0, div_4801h5]  # 赫尔托格斯港—罗森霍弗—比斯霍普斯沃尔德
+  - id: rte_3m853y
+    ref: VEL-X1
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "桦岭公路", "en": "Birch Ridge Road"}
+    notes:
+      zh: "〔待写〕桦岭公路"
+      en: "[to be written] Birch Ridge Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_0sx030, div_5yf581]  # 海尔米林—耶拉克斯
+  - id: rte_rtyb3m
+    ref: VEL-X2
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "海鸥公路", "en": "Seagull Road"}
+    notes:
+      zh: "〔待写〕海鸥公路"
+      en: "[to be written] Seagull Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_qy0dwq, div_237b6t]  # 梅里内姆—西尼拉海
+  - id: rte_f7xgrs
+    ref: VEL-X3
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "鹤公路", "en": "Crane Road"}
+    notes:
+      zh: "〔待写〕鹤公路"
+      en: "[to be written] Crane Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_g3gsr2, div_w46t7w]  # 库宁梅克—库尔盖拉
+  - id: rte_9wm0re
+    ref: VEL-X4
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "旧粮道", "en": "Old Grain Road"}
+    notes:
+      zh: "〔待写〕旧粮道"
+      en: "[to be written] Old Grain Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_v2eag2, div_v4jcf3, div_ygx4s3]  # 塔米西尔德—库尔塔佩尔德—洛纳萨塔姆
+  - id: rte_mhe2g8
+    ref: STR-X1
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "木鞋公路", "en": "Clog Road"}
+    notes:
+      zh: "〔待写〕木鞋公路"
+      en: "[to be written] Clog Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_rdd87j, div_6v7n7q]  # 利赫特费尔德—埃尔曾霍尔斯特
+  - id: rte_vctek8
+    ref: STR-X2
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "蓝铃公路", "en": "Bluebell Road"}
+    notes:
+      zh: "〔待写〕蓝铃公路"
+      en: "[to be written] Bluebell Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_mjrv3v, div_8vcx74]  # 格鲁讷沃尔德—布拉克梅尔
+  - id: rte_merwxt
+    ref: STR-X3
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "红崖公路", "en": "Red Cliff Road"}
+    notes:
+      zh: "〔待写〕红崖公路"
+      en: "[to be written] Red Cliff Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_1q9x3d, div_p16rp9]  # 维特丁—罗德克利弗
+  - id: rte_dz5bej
+    ref: STR-X4
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "椴桥公路", "en": "Linden Bridge Road"}
+    notes:
+      zh: "〔待写〕椴桥公路"
+      en: "[to be written] Linden Bridge Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_0dcy4f, div_b20ab6]  # 海德坎普—林德布鲁克
+  - id: rte_kspgt6
+    ref: REV-X1
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "老邮路", "en": "Old Post Road"}
+    notes:
+      zh: "〔待写〕老邮路"
+      en: "[to be written] Old Post Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_yr9bn6, div_mrj8bz]  # 雷冯托尔—凯洛瓦尔
+  - id: rte_8yy8hg
+    ref: REV-X2
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "药草公路", "en": "Herb Road"}
+    notes:
+      zh: "〔待写〕药草公路"
+      en: "[to be written] Herb Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_mczs01, div_rf4syd]  # 罗胡拉克斯—卡克斯耶尔夫
+  - id: rte_2398v6
+    ref: REV-X3
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "鹿群公路", "en": "Herd Road"}
+    notes:
+      zh: "〔待写〕鹿群公路"
+      en: "[to be written] Herd Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_6can3v, div_cqq05b]  # 基维拉克斯—耶内姆
+  - id: rte_khcq9w
+    ref: REV-X4
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "雪橇公路", "en": "Sledge Road"}
+    notes:
+      zh: "〔待写〕雪橇公路"
+      en: "[to be written] Sledge Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_n2xv76, div_5ry3fa]  # 图利阿利克—波罗通图尔
+  - id: rte_sqy1ff
+    ref: VLK-X1
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "酒桶公路", "en": "Cask Road"}
+    notes:
+      zh: "〔待写〕酒桶公路"
+      en: "[to be written] Cask Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_rad5cy, div_wej6wq]  # 尼维克—德鲁芬贝格
+  - id: rte_m83z00
+    ref: VLK-X2
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "朝圣公路", "en": "Pilgrims' Road"}
+    notes:
+      zh: "〔待写〕朝圣公路"
+      en: "[to be written] Pilgrims' Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_skjkee, div_4801h5]  # 格拉弗布鲁格—比斯霍普斯沃尔德
+  - id: rte_j2252q
+    ref: VLK-X3
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "海滨公路", "en": "Strand Road"}
+    notes:
+      zh: "〔待写〕海滨公路"
+      en: "[to be written] Strand Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_k1t08h, div_nkh149]  # 赫尔托格斯港—斯特伦胡克
+  - id: rte_n5b2ek
+    ref: VLK-X4
+    network: municipal_road
+    class: secondary
+    status: generated
+    names: {"zh": "灯塔公路", "en": "Lighthouse Road"}
+    notes:
+      zh: "〔待写〕灯塔公路"
+      en: "[to be written] Lighthouse Road"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    via: [div_r9w390, div_12gfnr]  # 索讷丁—菲尔胡克

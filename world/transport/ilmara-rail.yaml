@@ -1,0 +1,251 @@
+# Railways of Ilmara (伊尔马拉岛, M279), written by scratch/ilmara/geo_routes.py: four Union lines run by the Union Rail Network
+# Company, the others by each state's own railway. The two island cities have none. The fields are those of cn-nv-rail.yaml.
+railways:
+  - id: rte_5xk2dh
+    network: intercity_rail
+    status: generated
+    names: {"zh": "联盟高速铁路 1 号线", "en": "Union High-Speed Line 1"}
+    notes:
+      zh: "〔待写〕联盟高速铁路 1 号线"
+      en: "[to be written] Union High-Speed Line 1"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 联盟铁路网公司, en: Union Rail Network Company }
+    color: '#1B4F9C'
+    tech: { operating_speed_kmh: 400, design_speed_kmh: 420 }
+    via: [div_0sx030, div_gddf5j, div_g3gsr2, div_caq906, div_befvz6, div_n4ys1g, div_rdd87j, div_zs28fe]  # 海尔米林—联盟区—库宁梅克—拉亚林—马尔克斯特德—伊森坎普—利赫特费尔德—奥斯特蒙德
+  - id: rte_k8sjz0
+    network: intercity_rail
+    status: generated
+    names: {"zh": "联盟高速铁路 2 号线", "en": "Union High-Speed Line 2"}
+    notes:
+      zh: "〔待写〕联盟高速铁路 2 号线"
+      en: "[to be written] Union High-Speed Line 2"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 联盟铁路网公司, en: Union Rail Network Company }
+    color: '#C8102E'
+    tech: { operating_speed_kmh: 400, design_speed_kmh: 420 }
+    legs: { div_63w08w: { straight: true } }
+    via: [div_yr9bn6, div_38xhb1, div_63w08w, div_2hh9en, div_5rx1zd, div_rdd87j, div_zs28fe, div_mjrv3v, div_b20ab6, div_qm7byj, div_4801h5, div_k1t08h, div_nkh149]  # 雷冯托尔—拉胡林—博芬瓦特尔—弗卢特丹—斯万布鲁格—利赫特费尔德—奥斯特蒙德—格鲁讷沃尔德—林德布鲁克—斯滕堡—比斯霍普斯沃尔德—赫尔托格斯港—斯特伦胡克
+  - id: rte_bmzcw7
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "联盟西海岸干线", "en": "Union West Coast Main Line"}
+    notes:
+      zh: "〔待写〕联盟西海岸干线"
+      en: "[to be written] Union West Coast Main Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 联盟铁路网公司, en: Union Rail Network Company }
+    color: '#0B7A75'
+    tech: { operating_speed_kmh: 200, design_speed_kmh: 230 }
+    via: [div_dhvzj5, div_237b6t, div_qy0dwq, div_nkzv5h, div_0sx030, div_kwqvrb, div_m2yg3f, div_w4a7h2, div_6x14ar, div_ygx4s3, div_skjkee, div_rad5cy, div_k1t08h]  # 劳达萨塔姆—西尼拉海—梅里内姆—卡斯基梅克—海尔米林—瓦纳萨塔姆—泰赫蒂冯—基维兰德—洛希科斯克—洛纳萨塔姆—格拉弗布鲁格—尼维克—赫尔托格斯港
+  - id: rte_982ddm
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "联盟湖区干线", "en": "Union Lakeland Main Line"}
+    notes:
+      zh: "〔待写〕联盟湖区干线"
+      en: "[to be written] Union Lakeland Main Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 联盟铁路网公司, en: Union Rail Network Company }
+    color: '#4A8FBF'
+    tech: { operating_speed_kmh: 200, design_speed_kmh: 230 }
+    legs: { div_mrj8bz: { straight: true } }
+    via: [div_g3gsr2, div_mxv1jg, div_b1wmfw, div_38xhb1, div_mrj8bz, div_mczs01]  # 库宁梅克—苏尔梅茨—耶尔韦林—拉胡林—凯洛瓦尔—罗胡拉克斯
+  - id: rte_tq4hva
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "北峡湾线", "en": "North Fjord Line"}
+    notes:
+      zh: "〔待写〕北峡湾线"
+      en: "[to be written] North Fjord Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 韦拉马王家铁路, en: Royal Vellamaa Railways }
+    color: '#2E5E4E'
+    tech: { operating_speed_kmh: 140, design_speed_kmh: 160 }
+    via: [div_dhvzj5, div_47qvap, div_grckrb]  # 劳达萨塔姆—卡拉冯—许尔耶兰德
+  - id: rte_85ab7v
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "内陆线", "en": "Inland Line"}
+    notes:
+      zh: "〔待写〕内陆线"
+      en: "[to be written] Inland Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 韦拉马王家铁路, en: Royal Vellamaa Railways }
+    color: '#8A5A2B'
+    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    via: [div_g3gsr2, div_znvmxj, div_w46t7w, div_yhgh88, div_v2eag2, div_v4jcf3, div_ygx4s3]  # 库宁梅克—霍贝梅克—库尔盖拉—科尔米科斯克—塔米西尔德—库尔塔佩尔德—洛纳萨塔姆
+  - id: rte_1jx2k0
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "冰川齿轨线", "en": "Glacier Rack Railway"}
+    notes:
+      zh: "〔待写〕冰川齿轨线"
+      en: "[to be written] Glacier Rack Railway"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 韦拉马王家铁路, en: Royal Vellamaa Railways }
+    color: '#B3202A'
+    tech: { operating_speed_kmh: 80, design_speed_kmh: 90 }
+    via: [div_nkzv5h, div_5yf581]  # 卡斯基梅克—耶拉克斯
+  - id: rte_havvzh
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "森林线", "en": "Forest Line"}
+    notes:
+      zh: "〔待写〕森林线"
+      en: "[to be written] Forest Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 韦拉马王家铁路, en: Royal Vellamaa Railways }
+    color: '#3F7D20'
+    tech: { operating_speed_kmh: 120, design_speed_kmh: 140 }
+    via: [div_b1wmfw, div_mjdefb]  # 耶尔韦林—波希拉克斯
+  - id: rte_k5gf0a
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "南线", "en": "South Line"}
+    notes:
+      zh: "〔待写〕南线"
+      en: "[to be written] South Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
+    color: '#7A3E9D'
+    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    via: [div_8vcx74, div_0dcy4f, div_qm7byj, div_n7wdt8]  # 布拉克梅尔—海德坎普—斯滕堡—叙德港
+  - id: rte_mer1p8
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "桤林线", "en": "Alder Line"}
+    notes:
+      zh: "〔待写〕桤林线"
+      en: "[to be written] Alder Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
+    color: '#5B8C5A'
+    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    via: [div_zs28fe, div_6v7n7q, div_pv63ev]  # 奥斯特蒙德—埃尔曾霍尔斯特—诺德科格
+  - id: rte_fnc2v3
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "东岸线", "en": "East Coast Line"}
+    notes:
+      zh: "〔待写〕东岸线"
+      en: "[to be written] East Coast Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
+    color: '#E07B00'
+    tech: { operating_speed_kmh: 200, design_speed_kmh: 230 }
+    via: [div_pv63ev, div_bcyqa2, div_zs28fe, div_e3wj8a, div_p16rp9, div_1q9x3d, div_r4chm0, div_n7wdt8]  # 诺德科格—布滕港—奥斯特蒙德—科普曼斯堡—罗德克利弗—维特丁—梅伦迪克—叙德港
+  - id: rte_c93tz5
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "平原线", "en": "Plains Line"}
+    notes:
+      zh: "〔待写〕平原线"
+      en: "[to be written] Plains Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
+    color: '#C9A227'
+    tech: { operating_speed_kmh: 200, design_speed_kmh: 230 }
+    via: [div_befvz6, div_n4ys1g, div_8vcx74, div_b20ab6, div_r4chm0]  # 马尔克斯特德—伊森坎普—布拉克梅尔—林德布鲁克—梅伦迪克
+  - id: rte_nx8mv0
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "北方线", "en": "Northern Line"}
+    notes:
+      zh: "〔待写〕北方线"
+      en: "[to be written] Northern Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 雷冯邦联铁路, en: Revon Confederal Railways }
+    color: '#30507A'
+    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    via: [div_yr9bn6, div_n2xv76, div_sb3x17]  # 雷冯托尔—图利阿利克—波希萨塔姆
+  - id: rte_5rv176
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "东线", "en": "Eastern Line"}
+    notes:
+      zh: "〔待写〕东线"
+      en: "[to be written] Eastern Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 雷冯邦联铁路, en: Revon Confederal Railways }
+    color: '#D1495B'
+    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    via: [div_yr9bn6, div_rzv22h, div_6can3v, div_wnvg9a]  # 雷冯托尔—库尔达西尔德—基维拉克斯—伊达兰德
+  - id: rte_h2b0n4
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "西线", "en": "Western Line"}
+    notes:
+      zh: "〔待写〕西线"
+      en: "[to be written] Western Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 雷冯邦联铁路, en: Revon Confederal Railways }
+    color: '#6B7F2A'
+    tech: { operating_speed_kmh: 140, design_speed_kmh: 160 }
+    via: [div_mrj8bz, div_rf4syd, div_mczs01, div_70011m, div_k1h5kj]  # 凯洛瓦尔—卡克斯耶尔夫—罗胡拉克斯—科伊武拉克斯—苏西冯
+  - id: rte_gats6g
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "冻原线", "en": "Tundra Line"}
+    notes:
+      zh: "〔待写〕冻原线"
+      en: "[to be written] Tundra Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 雷冯邦联铁路, en: Revon Confederal Railways }
+    color: '#7C8DA6'
+    tech: { operating_speed_kmh: 120, design_speed_kmh: 140 }
+    via: [div_n2xv76, div_5ry3fa, div_cqq05b]  # 图利阿利克—波罗通图尔—耶内姆
+  - id: rte_f8qx58
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "半岛环线", "en": "Peninsula Loop"}
+    notes:
+      zh: "〔待写〕半岛环线"
+      en: "[to be written] Peninsula Loop"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 法尔肯诺德大公国铁路, en: Grand Ducal Railways of Valkenoord }
+    color: '#8C1D40'
+    tech: { operating_speed_kmh: 140, design_speed_kmh: 160 }
+    ring: true
+    via: [div_k1t08h, div_z3wr5v, div_4801h5, div_skjkee, div_j34pgt, div_r9w390, div_wej6wq]  # 赫尔托格斯港—安克维克—比斯霍普斯沃尔德—格拉弗布鲁格—韦斯特丁—索讷丁—德鲁芬贝格
+  - id: rte_6y0xpt
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "南角线", "en": "South Cape Line"}
+    notes:
+      zh: "〔待写〕南角线"
+      en: "[to be written] South Cape Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 法尔肯诺德大公国铁路, en: Grand Ducal Railways of Valkenoord }
+    color: '#D98E04'
+    tech: { operating_speed_kmh: 120, design_speed_kmh: 140 }
+    via: [div_nkh149, div_12gfnr]  # 斯特伦胡克—菲尔胡克
+  - id: rte_nq6202
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "中线", "en": "Central Line"}
+    notes:
+      zh: "〔待写〕中线"
+      en: "[to be written] Central Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 法尔肯诺德大公国铁路, en: Grand Ducal Railways of Valkenoord }
+    color: '#2A6F97'
+    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    via: [div_rad5cy, div_kwt4z0, div_z3wr5v]  # 尼维克—罗森霍弗—安克维克
