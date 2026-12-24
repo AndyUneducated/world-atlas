@@ -495,7 +495,7 @@ def check_models(ents: dict) -> dict[str, list[str]]:
             if not (e.get("nation", {}).get("legislature") and g.get("executive") and g.get("judiciary")):
                 seats.append(f"{name}: a nation has an executive, a legislature and a judiciary, or says it does without one")
             ex, ju = g.get("executive", {}), g.get("judiciary", {})
-            holders += [(ex[k]["name"]["en"], f"{name} {k}") for k in ("head", "deputy") if k in ex]
+            holders += [(ex[k]["name"]["en"], f"{name} {k}") for k in ("head", "deputy") if k in ex and (k == "head" or e["kind"] != "bloc")]  # a union's vice-president is one of its commissioners
             holders += [(m["name"]["en"], f"{name} {m['ministry']['en']}") for m in ex.get("ministers", [])]
             if "name" in ju:
                 holders += [(ju["name"]["en"], f"{name} presiding judge"), *((j["en"], f"{name} judge") for j in ju["judges"])]
@@ -1412,6 +1412,9 @@ def check_numbering(ents: dict) -> dict[str, list[str]]:
     for e in ents.values():
         if e.get("kind") != "force" or e["state"] in REAL_NUMBERING:
             continue
+        home = ((ents[e["state"]].get("nation") or {}).get("bloc") or "") if e["names"]["zh"].startswith("联盟") else ""
+        if (ents.get(home) or {}).get("nation"):  # a union's joint forces are numbered as one across its members
+            e = {**e, "state": home}
         texts[e["state"]] = texts.get(e["state"], "") + re.sub(r"\s", "", (e.get("notes") or {}).get("zh", "")) + "。"
         for name in (e["names"]["zh"], *((e["force"].get("aliases") or {}).get("zh") or [])):
             if m := re.search(rf"第\s*(\d+)\s*([^第]*?)({'|'.join(FORMATIONS)})(?:「[^」]*」)?$", name):

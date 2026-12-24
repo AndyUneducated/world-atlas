@@ -99,7 +99,7 @@ verify 要求每国至少 20 处地点、10 个组织：四国各自的数目见
 | 84 | 联盟西部军司令部 | Headquarters of the Union Western Army | command_centre | 库宁梅克 |
 | 85 | 王国档案馆 | Archives of the Realm | library | 库宁梅克 |
 | 86 | 联盟军事学院校园 | Union Military Academy Campus | college | 库宁梅克 |
-| 87 | 拉亚林—马克斯特德联合车站 | Rajalinn–Markstede Union Station | station | 拉亚林 |
+| 87 | 拉亚林—马尔克斯特德联合车站 | Rajalinn–Markstede Union Station | station | 拉亚林 |
 | 88 | 联盟警务合作局 | Union Police Cooperation Office | government | 拉亚林 |
 | 89 | 拉亚电池超级工厂 | Raja Battery Gigafactory | factory | 拉亚林 |
 | 90 | 联盟联合后勤司令部总库 | Central Depot of the Union Joint Logistics Command | depot | 拉亚林 |
@@ -179,7 +179,7 @@ verify 要求每国至少 20 处地点、10 个组织：四国各自的数目见
 | 159 | 机器人试验场 | Robotics Proving Ground | test_site | 斯万布鲁格 |
 | 160 | 伊森坎普机器人厂 | Iesenkamp Robot Works | factory | 伊森坎普 |
 | 161 | 电动汽车总装厂 | Electric Vehicle Assembly Plant | factory | 伊森坎普 |
-| 162 | 马克斯特德陆港 | Markstede Dry Port | logistics_park | 马尔克斯特德 |
+| 162 | 马尔克斯特德陆港 | Markstede Dry Port | logistics_park | 马尔克斯特德 |
 | 163 | 边境联合海关旧址 | Old Joint Customs House | museum | 马尔克斯特德 |
 | 164 | 聚德氢能港 | Süderhaven Hydrogen Port | port | 叙德港 |
 | 165 | 东南海上风电场 | South-East Offshore Wind Farm | power_station | 叙德港 |
