@@ -130,12 +130,12 @@ function BlocBadge({
   return (
     <button
       onClick={() => select(bloc.id)}
-      className="flex items-center gap-1.5 rounded-full py-0.5 pr-2.5 pl-2 text-[12px] font-semibold text-white shadow-sm transition-transform hover:scale-[1.03]"
+      className="flex items-baseline gap-1.5 rounded-xl py-0.5 pr-2.5 pl-2 text-[12px] font-semibold text-white shadow-sm transition-transform hover:scale-[1.03]"
       style={{ background: bloc.color }}
     >
-      {shortName(bloc, lang)}
+      <span className="shrink-0">{shortName(bloc, lang)}</span>
       {facts.bloc_role && (
-        <span className="font-normal opacity-80">
+        <span className="min-w-0 text-left font-normal opacity-80">
           · {facts.bloc_role[lang]}
         </span>
       )}
@@ -175,8 +175,9 @@ function IdentitySection({
   const uncontrolled = entity.uncontrolled?.includes("capital") && (
     <span className="text-muted">{t("uncontrolled", lang)}</span>
   );
+  const union = entity.kind === "bloc"; // a union (M278) is accredited to, not recognised
   const recognised = facts.recognition
-    ? t("recognisedBy", lang)
+    ? t(union ? "missionsFrom" : "recognisedBy", lang)
         .replace("{n}", String(facts.recognition))
         .replace("{of}", String(others))
     : t("unrecognised", lang);
@@ -254,7 +255,7 @@ function IdentitySection({
                 ] as [string, ReactNode][])
               : []),
           [
-            t("recognition", lang),
+            t(union ? "missions" : "recognition", lang),
             <span
               key="r"
               className="flex flex-wrap items-center gap-x-2 gap-y-1"
@@ -275,6 +276,7 @@ function IdentitySection({
           ],
         ]}
       />
+      {union && entity.doctrine && <p className="mt-3 text-[13.5px] leading-relaxed text-ink">{entity.doctrine[lang]}</p>}
     </Section>
   );
 }

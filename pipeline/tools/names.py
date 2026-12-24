@@ -20,7 +20,7 @@ def snapshot() -> dict[str, str]:
     ents = json.load(open(OUT / "entities.json", encoding="utf-8"))
     out = {}
     for e in ents.values():
-        if e.get("subtype") == "station" or (e.get("kind") == "route" and e.get("status") == "generated"):
+        if e.get("subtype") == "station" or (e.get("kind") == "route" and e.get("status", "generated") == "generated"):
             out[e["id"]] = f"{e['names']['zh']} | {e['names']['en']}"
     return out
 

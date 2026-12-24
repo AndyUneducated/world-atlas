@@ -754,8 +754,8 @@ function shield(c: Ctx) {
   const cx = c.spec.division === "wedge" ? 16 : 30;
   return (
     <>
-      <rect width={W} height={20} fill={upper} />
-      <rect y="20" width={W} height={20} fill={lower} />
+      <rect width={W} height={H} fill={upper} />
+      {lower !== upper && <rect y="20" width={W} height={20} fill={lower} />}
       <path
         d={shieldPath(cx, 6, 19, 29)}
         fill={field}
@@ -1232,14 +1232,14 @@ function paly(c: Ctx) {
 /** Lozengy of the first two colours (a diamond pattern laid bendwise), the charge on a shield (third) at the centre. */
 function lozengy(c: Ctx) {
   const [a, b, field] = c.spec.colors;
-  // lozenges 6 wide and 8 tall, rows offset by half, so the field shows between them as lozenges of the other colour
+  // lozenges 6 wide and 8 tall in straight rows, so the field shows between them as lozenges of the other colour
   const cells = [];
-  for (let y = 0; y <= 10; y++)
+  for (let y = 0; y <= 5; y++)
     for (let x = -1; x <= 10; x++)
       cells.push(
         <path
           key={`${x}-${y}`}
-          d={`M${x * 6 + (y % 2) * 3} ${y * 4 - 4}l3 4l-3 4l-3 -4Z`}
+          d={`M${x * 6} ${y * 8 - 4}l3 4l-3 4l-3 -4Z`}
           fill={b}
         />,
       );

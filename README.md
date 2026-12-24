@@ -14,11 +14,13 @@ An interactive atlas of **Homeworld**, a fictional planet. The mapped regions ar
 territories, among them North Viking Island (北维京岛领地) and the Viking Islands
 (维京群岛领地); the US state of California; and Ranova (拉诺瓦岛), a tropical island
 about 1,500 km south-east of California shared by 30 nations in three blocs, and claimed
-whole by the United Republic it once was, now a government in exile; and Vedra (维德拉岛), an
-island of some 570,000 km² north-east of Ranova shared by seven states. Every place, route, party and
-organisation has a card, and so do more than 4,700 people (heads of state and government, ministers, judges, state
+whole by the United Republic it once was, now a government in exile; Vedra (维德拉岛), an
+island of some 570,000 km² north-east of Ranova shared by seven states; and Ilmara (伊尔马拉岛), a cool,
+rich island of 420,000 km² north-west of Vedra whose four states form a strong union with its own
+parliament, court, currency, joint forces and capital district. Every place, route, party and
+organisation has a card, and so do almost 5,700 people (heads of state and government, ministers, judges, state
 officers, party leaders, commanders and their staffs), each with a career from birth and a portrait drawn by a
-local image model; the 992 armed forces, 291 orders and decorations and 14 wars and conflicts have cards too.
+local image model; the 1,223 armed forces, 316 orders and decorations and 16 wars and conflicts have cards too.
 
 Live site: https://world.anning.org/
 
@@ -30,7 +32,7 @@ Everything on the map is generated from the YAML files in `world/`. Nothing in
 ```mermaid
 flowchart LR
   W["world/*.yaml<br/>canon and generator parameters"] --> B["pipeline/build.py"]
-  B --> R["one region per territory<br/>cn-nv, cn-vk, cn-ao, cn-es, us-ca, ranova, vedra"]
+  B --> R["one region per territory<br/>cn-nv, cn-vk, cn-ao, cn-es, us-ca, ranova, vedra, ilmara"]
   R <-.-> C[(".cache/regions<br/>one result per region")]
   R --> M["merge: crossings,<br/>traffic and service"]
   M --> D["public/data<br/>GeoJSON, entities, terrain PMTiles"]
@@ -100,14 +102,17 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   and the Viking Islands, Tavrunaq (`art-x-tavrunaq`) on the Arctic Ocean Territory, Ivuran
   (`art-x-ivuran`) on the Everlong Summer Islands, Spanish (`es`) in California, and on
   Ranova Ranovan (`art-x-ranova`) and Kasiri (`art-x-kasiri`); on Vedra Vanian
-  (`art-x-vanian`) and Arshaveti (`art-x-arshaveti`).
+  (`art-x-vanian`) and Arshaveti (`art-x-arshaveti`); on Ilmara Halvic (`art-x-halvic`) and
+  Meersk (`art-x-meersk`).
 - **Hierarchy.** Country → territory (`dependency`) → city (`locality`) → district
   (`borough`), following the Overture Maps division subtypes. Ranova belongs to no country:
   its nations are themselves `country` entries with no parent; the United Republic in exile
   is a country like the others, marked `uncontrolled` for the capital and area it does not
   hold. Vedra's seven states are likewise parentless countries; Vania and Kastria have
   first-level units (`dependency`: provinces, autonomous regions, a colony, an occupied zone)
-  above their cities. On both islands the city is the last level the layout draws; its
+  above their cities; Ilmara's four states have none, and form a union, which is a bloc with a
+  `nation` block (`world/registry/blocs.yaml`): its card is laid out like a state's, and its own
+  district is a city of the state it lies in. On all three islands the city is the last level the layout draws; its
   districts and counties (wards, M238–M239, in `world/divisions/*-wards.yaml`, each state
   with its own word for a county) are split from the city's land afterwards, so the city's
   streets, places, elections and economy stay the city's. A ward grows from its seed to hold
@@ -205,7 +210,7 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   research in [`docs/flags-research.md`](docs/flags-research.md). Card text tells a flag's use and
   story, not its look.
 - **Regions.** Each territory has one generator file, `world/generator/<region>.yaml`
-  (`cn-nv`, `cn-vk`, `cn-ao`, `cn-es`, `us-ca`, `ranova`, `vedra`); its natural features live in `world/features/<region>-*.yaml` and are
+  (`cn-nv`, `cn-vk`, `cn-ao`, `cn-es`, `us-ca`, `ranova`, `vedra`, `ilmara`); its natural features live in `world/features/<region>-*.yaml` and are
   only matched and used for street names inside that region.
 - **Routes.** Four grades, the same in every territory: national expressways `NVI-G1…`,
   territorial expressways `NVI-S1…`, territorial highways `NVI-S101…` and city roads
@@ -214,7 +219,7 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   territories are `CHN-G1…` (`world/transport/cn-xtr.yaml`). California has territorial
   highways and county roads only, under real-style numbers (`I-5`, `US-101`, `SR-1`, `G4`, and the private `P48`);
   Ranova has territorial highways `K04A-S101…` and Masovoly's military roads, whose
-  `MAS-PA` codes are random, not a series; Vedra has territorial highways `N05A-S101…`. A route's
+  `MAS-PA` codes are random, not a series; Vedra and Ilmara have territorial highways `N05A-S101…` and `O03A-S101…`. A route's
   `via` lists cities or districts; `ring`, `straight` (straight legs, crossing hills and
   water on structures) and per-leg `legs` overrides shape the path. Territorial routes name
   a `shield` glyph for the upper half of their sign.

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ILMARA_CHARGES } from "./chargesIlmara";
 
 /**
  * Heraldic charges: beasts, birds, plants, crowns, arms, ships and buildings drawn the way they stand on real
@@ -4744,4 +4745,13 @@ export const HERALDIC: Record<string, Draw> = {
   open_hand: openHand,
   shell,
   millstone,
+  // Ilmara (chargesIlmara.tsx): the Union's oars, three national devices and three charges its towns needed
+  union_oars: ILMARA_CHARGES.union_oars,
+  union_oars_ground: ILMARA_CHARGES.union_oars_ground,
+  pearl_crown: ILMARA_CHARGES.pearl_crown,
+  falcon_displayed: ILMARA_CHARGES.falcon_displayed,
+  oath_hand: ILMARA_CHARGES.oath_hand,
+  rocket: ILMARA_CHARGES.rocket,
+  windmill: ILMARA_CHARGES.windmill,
+  geyser: ILMARA_CHARGES.geyser,
 };

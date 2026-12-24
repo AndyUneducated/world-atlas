@@ -5,6 +5,7 @@
  * `id` keeps gradient and clip ids unique when several flags are on the page.
  */
 import type { ReactNode } from "react";
+import { falconDisplayed, OAR_DISC, oarBlades, oathHand, pearlCrown } from "./chargesIlmara";
 import { star, waves } from "./flags";
 
 export interface NationFlag {
@@ -1287,6 +1288,91 @@ function originFederation() {
   );
 }
 
+// ── Ilmara (伊尔马拉岛) ──
+
+const UNION_BLUE = "#1466A8";
+const UNION_GOLD = "#F2B705";
+
+/**
+ * The Ilmaran Union: Union blue, a gold disc at the centre and four white oar blades to the four winds, no blade
+ * touching another nor the disc. The blades are the four member states, the gaps the sovereignty each keeps; all four
+ * pull towards one centre ('Four oars, one boat'), the disc is the solstice sun of the treaty's day, the blue the sea
+ * the four share. `count` three gives the flag of 2012–2026, before Revon joined.
+ */
+function ilmaranUnion(count = 4) {
+  return (
+    <>
+      <rect width="60" height="40" fill={UNION_BLUE} />
+      {oarBlades(30, 20, 1, "#fff", 0, count)}
+      <circle cx="30" cy="20" r={OAR_DISC} fill={UNION_GOLD} />
+    </>
+  );
+}
+
+/** Vellamaa: fjord blue, at the hoist a white band with a wavy edge (the ice above the fjords) and on it the gold crown of five pearls, one for each historic province. */
+function vellamaa() {
+  let edge = "M0 0H17.2";
+  for (let i = 0; i < 8; i++) edge += `q${i % 2 ? -1.7 : 1.7} 2.5 0 5`;
+  return (
+    <>
+      <rect width="60" height="40" fill="#1D4E89" />
+      <path d={`${edge}H0Z`} fill="#fff" />
+      <g
+        transform="translate(0.1 11.4) scale(0.36)"
+        stroke="#1D4E89"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+        paintOrder="stroke"
+      >
+        {pearlCrown("#E8C872", "#1D4E89")}
+      </g>
+    </>
+  );
+}
+
+/** Stroomland: polder teal, white and brick red across, 2:1:2, and through the white a thin blue wave, the Vloet; the flag of the 1849 rising. */
+function stroomland() {
+  return (
+    <>
+      <rect width="60" height="40" fill="#1F7A6D" />
+      <rect y="16" width="60" height="8" fill="#fff" />
+      <rect y="24" width="60" height="16" fill="#B5452C" />
+      <path d={waves(20, 5, 1.5, 60)} fill="none" stroke="#2A6FB0" strokeWidth="1.5" />
+    </>
+  );
+}
+
+/** Revon: a square of spruce green, fourteen white discs in a ring for the fourteen cantons, and in the ring the vermilion hand of the oath, edged white. */
+function revon() {
+  const dots = Array.from({ length: 14 }, (_, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 14;
+    return <circle key={i} cx={20 + 15 * Math.cos(a)} cy={20 + 15 * Math.sin(a)} r="1.8" fill="#fff" />;
+  });
+  return (
+    <>
+      <rect width="40" height="40" fill="#1E5B3A" />
+      {dots}
+      <g transform="translate(9.2 8.9) scale(0.45)">
+        <g stroke="#fff" strokeWidth="3.4" strokeLinejoin="round">
+          {oathHand("#fff")}
+        </g>
+        {oathHand("#C6362C")}
+      </g>
+    </>
+  );
+}
+
+/** Valkenoord: crimson over black, and across both the gold falcon displayed, the arms of the House of Valken. */
+function valkenoord() {
+  return (
+    <>
+      <rect width="60" height="20" fill="#8E1B2D" />
+      <rect y="20" width="60" height="20" fill="#1A1A1A" />
+      <g transform="translate(12.5 2.2) scale(0.73)">{falconDisplayed("#D9A62E", "#8E1B2D")}</g>
+    </>
+  );
+}
+
 export const NATION_FLAGS: Record<string, NationFlag> = {
   communist_canton: { w: 60, h: 40, draw: communistCanton },
   maoist_banner: { w: 60, h: 40, draw: maoistBanner },
@@ -1348,4 +1434,10 @@ export const NATION_FLAGS: Record<string, NationFlag> = {
   talash: { w: 60, h: 40, draw: talash },
   kalmira: { w: 60, h: 40, draw: kalmira },
   miroport: { w: 60, h: 40, draw: miroport },
+  ilmaran_union: { w: 60, h: 40, draw: () => ilmaranUnion() },
+  ilmaran_union_2012: { w: 60, h: 40, draw: () => ilmaranUnion(3) },
+  vellamaa: { w: 60, h: 40, draw: vellamaa },
+  stroomland: { w: 60, h: 40, draw: stroomland },
+  revon: { w: 40, h: 40, draw: revon },
+  valkenoord: { w: 60, h: 40, draw: valkenoord },
 };

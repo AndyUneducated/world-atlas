@@ -59,6 +59,12 @@ base_gdp_per_capita:
   div_pz96n8: 21000  # 塔拉什共和国
   div_b0atcb: 85000  # 卡尔米拉城邦
   div_j4b86b: 30000  # 米罗港共管市
+  # Ilmara (M279): four rich democracies, members of the Ilmaran Union (bases set, as Ranova's, so that after the industry
+  # mix the income per head comes out as the cards quote it: 76,000, 82,000, 92,000 and 98,000)
+  div_jxthx2: 66200  # 韦拉马王国
+  div_xrstms: 63300  # 斯特罗姆兰共和国
+  div_nyb354: 76200  # 雷冯邦联
+  div_cdmbhq: 82700  # 法尔肯诺德大公国
 # Median income per earner (USD a year), for territories that set it: base x (district GDP per head /
 # territory base) ^ elasticity x perturbation, so that it rises far more slowly than the GDP per head of
 # rich districts; a city or territory averages its districts' medians by population on a log scale.
@@ -189,6 +195,15 @@ heritage:
   vania_mixed:      { art-x-vanian: 58, art-x-arshaveti: 38, en: 4 }
   arshaveti:        { art-x-arshaveti: 78, art-x-vanian: 20, en: 2 }
   arshaveti_island: { art-x-arshaveti: 86, art-x-vanian: 10, en: 4 }
+  # Ilmara (M279): Halvic in the west and north, Meersk in the east and south, English in the capitals and business
+  # cities, both tongues in the twin towns on the border and in the Union District
+  halvic:           { art-x-halvic: 91, art-x-meersk: 3, en: 5, zh: 1 }
+  halvic_global:    { art-x-halvic: 76, art-x-meersk: 7, en: 13, zh: 4 }
+  halvic_mixed:     { art-x-halvic: 73, art-x-meersk: 21, en: 6 }
+  meersk:           { art-x-meersk: 91, art-x-halvic: 3, en: 5, zh: 1 }
+  meersk_global:    { art-x-meersk: 73, art-x-halvic: 6, en: 15, zh: 6 }
+  meersk_mixed:     { art-x-meersk: 74, art-x-halvic: 20, en: 6 }
+  ilmara_union:     { art-x-halvic: 38, art-x-meersk: 31, en: 26, zh: 5 }
   # China and the United States as wholes (first languages outside the list above left out)
   mainland: { zh: 100 }
   usa:      { en: 84, es: 14, zh: 2 }
@@ -217,6 +232,9 @@ age:
   vedra_young:  [24, 64, 12]  # Vedra's mountain valleys, the colony and the war zones
   vedra_mid:    [16, 66, 18]
   vedra_old:    [13, 62, 25]  # the northern welfare state and the banking city
+  ilmara_young: [16, 66, 18]  # Ilmara's capitals, university and chip towns
+  ilmara_mid:   [15, 62, 23]
+  ilmara_old:   [13, 58, 29]  # its fishing ports, farm country and spas
   china: [16, 69, 15]
   usa:   [18, 64, 18]
 

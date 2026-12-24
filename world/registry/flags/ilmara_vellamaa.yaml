@@ -1,0 +1,532 @@
+# Flag design records (M201): ilmara_vellamaa. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+# The cities, parties and organisations of the Kingdom of Vellamaa (韦拉马王国). The state's own flag is drawn in src/lib/nationFlags.tsx;
+# its palette and rules are in flag-system.yaml. A city's era follows its founding: old before 1400, middle before 1750, new after.
+flags:
+  # ------------------------------------------------------------------ Vellamaa: cities (div_jxthx2)
+  - id: div_0sx030               # 海尔米林 Helmilinn (capital)
+    era: old
+    pattern: {zh: 首都旗：国旗的旗杆白条，王冠换成城徽, en: 'Capital flag, the national hoist band with the city''s device for the crown'}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: bands, vertical: true, ratio: [1, 3], colors: ['#FFFFFF', '#1D4E89'], charge: pearl, charge_color: '#E8C872', charge_band: 1}
+    elements:
+      - {part: hoist band, color: '#FFFFFF', means: {zh: 国旗旗杆一侧的白，库拉山脉上的冰, en: 'The white of the national hoist, the ice on the Kuura Mountains'}, source: div_jxthx2}
+      - {part: field, color: '#1D4E89', means: {zh: 海尔米峡湾的蓝, en: The blue of the Helmi Fjord}, source: nat_vgz273}
+      - {part: charge, charge: pearl, color: '#E8C872', means: {zh: 城名「珍珠堡」的珍珠；王冠留给国旗，首都只挂这一颗, en: 'The pearl of the city''s name, Pearl Castle; the crown is left to the national flag and the capital flies the one pearl'}, source: div_0sx030}
+    notes:
+      zh: 旗杆一侧一道白色竖条，其余是蓝色，蓝底正中一枚金色的贝壳托着珍珠。这是国旗的格局：白是库拉山脉上的冰，蓝是城前的海尔米峡湾。国旗在白条上放王冠，首都把王冠让给国家，只在蓝底上放自己的名字：海尔米林就是「珍珠堡」，相传最早的城堡建在采珠人晾贝壳的滩头。王冠上五颗珍珠里居中的一颗，王国的人都说指的是这座城。
+      en: A white band at the hoist and a blue field with a gold shell holding a pearl. It is the plan of the national flag, white for the ice on the Kuura Mountains and blue for the Helmi Fjord before the city. Where the national flag sets the crown on the white, the capital leaves the crown to the state and puts its own name on the blue; Helmilinn is Pearl Castle, and the first castle is said to have stood on the beach where the pearl fishers dried their shells. People in the kingdom say the middle pearl of the five on the crown is this city.
+
+  - id: div_dhvzj5               # 劳达萨塔姆 Raudasatam
+    era: middle
+    pattern: {zh: 锯齿旗杆边的船坞城旗, en: Shipyard flag with a toothed hoist}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: serrated_hoist, colors: ['#1D4E89', '#8A939B'], count: 7, charge: anchor, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1D4E89', means: {zh: 外海岸的深水湾, en: The deep bay on the outer coast}, source: nat_y52m9m}
+      - {part: toothed hoist, color: '#8A939B', means: {zh: 铁和花岗岩的灰；七个齿是大船坞并排的七条船台, en: The grey of iron and granite; the seven teeth are the seven slipways of the Great Dock side by side}, source: poi_4rsz68}
+      - {part: charge, charge: anchor, color: '#FFFFFF', means: {zh: 下水的船抛下的第一只锚, en: The first anchor a launched ship lets go}, source: poi_m8sqb9}
+    notes:
+      zh: 蓝色旗面，旗杆一侧是一道灰色的宽边，边缘切成七个尖齿，蓝底上一只白色的锚。城名是「铁港」。灰是铁和岬角上的花岗岩，七个齿是大船坞并排的七条船台，从海上看过去就是这样一排斜坡。白锚是新船下水后抛下的第一只锚：联盟的舰艇十艘里有六七艘在这里下水，船工的孩子从小就认得这面旗。
+      en: A blue field with a broad grey band at the hoist cut into seven teeth, and a white anchor on the blue. The name means Iron Harbour. The grey is iron and the granite of the headland, and the seven teeth are the seven slipways of the Great Dock, which look just like that row of ramps from the sea. The white anchor is the first a new ship lets go after her launch; six or seven in ten of the Union's warships take the water here, and a shipwright's child knows this flag before anything else.
+
+  - id: div_g3gsr2               # 库宁梅克 Kuninmäk (old capital)
+    era: old
+    pattern: {zh: 旧都的王冠旗, en: 'The old capital''s crown banner'}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: chevron, colors: ['#1D4E89', '#FFFFFF', '#2F6B4F'], charge: pearl_crown, charge_color: '#E8C872'}
+    elements:
+      - {part: field, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: chevron, color: '#FFFFFF', means: {zh: 国王丘的轮廓，丘顶的雪, en: 'The outline of the King''s Hill and the snow on its top'}, source: poi_z6cyty}
+      - {part: inner triangle, color: '#2F6B4F', means: {zh: 山脉东麓的森林, en: The forest on the eastern foot of the mountains}, source: nat_b5g1pf}
+      - {part: charge, charge: pearl_crown, color: '#E8C872', means: {zh: 1187 年在这里第一次戴上的王冠，如今每位君主仍回加冕大教堂加冕, en: The crown first worn here in 1187; every monarch still comes back to the Coronation Cathedral to be crowned}, source: bld_8ekv04}
+    notes:
+      zh: 蓝色旗面，旗杆一侧是一个绿色的三角，镶着白色的人字边，旗尾是一顶金色的珍珠王冠。城名是「国王丘」：三角是那座丘，绿是山脉东麓的森林，白边是丘顶的雪。1187 年第一位国王在丘上加冕，1642 年宫廷跟着舰队搬去了海边，王冠却没有带走：每位君主即位，仍要回这里的加冕大教堂戴上它。全国的市旗里只有这一面有王冠。
+      en: A blue field, a green triangle at the hoist edged with a white chevron, and a gold pearl crown in the fly. The name means King's Hill; the triangle is the hill, the green the forest at the eastern foot of the mountains and the white its snow. The first king was crowned on the hill in 1187, and when the court followed the fleet to the coast in 1642 the crown stayed behind, for each new monarch still returns to the Coronation Cathedral to put it on. It is the only city flag in the country that bears the crown.
+
+  - id: div_m2yg3f               # 泰赫蒂冯 Tähtivuon
+    era: middle
+    pattern: {zh: 峡湾剪影旗，天上一颗星, en: Fjord silhouette with a star above}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: horizon, edge: fjord, colors: ['#1D4E89', '#FFFFFF'], charge: star8, charge_color: '#E8C872'}
+    elements:
+      - {part: sky and water, color: '#1D4E89', means: {zh: 泰赫蒂峡湾和它上面的夜空, en: The Tähti Fjord and the night sky over it}, source: nat_vxb6hf}
+      - {part: cliffs, color: '#FFFFFF', means: {zh: 峡湾两岸积雪的陡崖, en: The snow-covered cliffs on either side of the fjord}, source: nat_vxb6hf}
+      - {part: charge, charge: star8, color: '#E8C872', means: {zh: 城名里的星；2031 年以后也指聚变电站里那一小团太阳, en: The star of the name; since 2031 also the small sun inside the fusion plant}, source: poi_qvb4rk}
+    notes:
+      zh: 蓝色的天，下面两道白色的崖壁向中间落下，留出一个缺口，缺口上方是一颗八角的金星。城名是「星峡湾」：水手说冬夜驶进这条峡湾，两边的崖把天夹成一条缝，缝里正好挂着一颗星。泰赫蒂一号聚变电站 2031 年并网以后，城里人说那颗星落到了地上，旗没有改，只是多了一种讲法。
+      en: A blue sky, two white cliffs falling towards a gap in the middle, and an eight-pointed gold star above the gap. The name means Star Fjord; sailors say that on a winter night the cliffs narrow the sky to a slit and a star hangs exactly in it. Since the Tähti One fusion plant went on line in 2031, people say the star has come down to earth. The flag was not changed, it only gained a second reading.
+
+  - id: div_nkzv5h               # 卡斯基梅克 Kaskimäk
+    era: new
+    pattern: {zh: 楔形光带旗, en: 'Wedge flag, a beam to a device in the fly'}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: hoist, division: wedge, colors: ['#FFFFFF', '#1D4E89'], charge: compass, charge_color: '#FFFFFF', outline: '#1D4E89'}
+    elements:
+      - {part: wedge, color: '#FFFFFF', means: {zh: 跑道的进近灯，从旗杆指向旗尾, en: 'The approach lights of the runway, running from the hoist to the fly'}, source: poi_m2yb84}
+      - {part: field, color: '#1D4E89', means: {zh: 峡湾北岸的天, en: The sky over the north shore of the fjord}, source: div_jxthx2}
+      - {part: charge, charge: compass, color: '#FFFFFF', means: {zh: 罗盘花：王家理工学院的校徽，也是领航员的仪表, en: 'A compass rose, the badge of the Royal Institute of Technology and the navigator''s instrument'}, source: poi_ktemj9}
+    notes:
+      zh: 蓝色旗面上一道白色的楔形，从旗杆一侧收窄，指向旗尾的一枚白色罗盘花。这座城 1950 年代才从首都北郊的几个村子长成，旗是机场建成后定的：楔形是夜里跑道前那串进近灯，罗盘花取自王家理工学院的校徽。白和蓝是国旗的颜色，本城没有再加别的。
+      en: A white wedge on blue, narrowing from the hoist towards a white compass rose in the fly. The city grew out of villages north of the capital only in the 1950s, and the flag dates from after the airport was built; the wedge is the line of approach lights before the runway at night and the compass rose comes from the badge of the Royal Institute of Technology. White and blue are the national colours, and the city added no other.
+
+  - id: div_qy0dwq               # 梅里内姆 Merinem
+    era: middle
+    pattern: {zh: 弧形海岸旗, en: Curved-shore flag}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: diagonal, edge: curve, colors: ['#1D4E89', '#8A939B', '#FFFFFF'], charge: trident, charge_color: '#E8C872'}
+    elements:
+      - {part: upper, color: '#1D4E89', means: {zh: 峡湾口外的海, en: The sea beyond the mouth of the fjord}, source: nat_znvgzv}
+      - {part: lower, color: '#8A939B', means: {zh: 梅里岬的岩石, en: The rock of Cape Merinem}, source: nat_znvgzv}
+      - {part: line, color: '#FFFFFF', means: {zh: 岬角下的一线白浪, en: The line of surf under the cape}, source: nat_znvgzv}
+      - {part: charge, charge: trident, color: '#E8C872', means: {zh: 海神的三叉戟：往海底去的行当, en: 'The sea goddess''s trident, for the trades that go down to the sea floor'}, source: poi_zs965b}
+    notes:
+      zh: 蓝色旗面，右下方一块灰色沿弧线升起，弧线上压着一道白边，左上角是一支金色的三叉戟。城名是「海岬」：灰是岬角的岩石，白边是岬下的浪。三叉戟是海神韦拉莫的，王国的名字就从她来；这座城造潜水器、铺海缆、给深海采矿船做母港，干的都是往海底去的事。
+      en: A blue field with a grey shape rising along a curve from the lower hoist, a white line on the curve and a gold trident in the upper hoist. The name means Sea Cape; the grey is the rock of the headland and the white the surf beneath it. The trident is that of Vellamo, the sea goddess from whom the kingdom has its name, and it suits a city that builds submersibles, lays sea cables and is home port to the deep-sea mining ships.
+
+  - id: div_caq906               # 拉亚林 Rajalinn
+    era: middle
+    pattern: {zh: 双子城旗：竖分两色，线上一个对调的圆, en: 'Twin-town flag, parted upright with a counterchanged disc on the line'}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: split_disc, colors: ['#1D4E89', '#E3B23C']}
+    elements:
+      - {part: hoist half, color: '#1D4E89', means: {zh: 王国的蓝，朝着本国的一边, en: 'The kingdom''s blue, on the side towards the kingdom'}, source: div_jxthx2}
+      - {part: fly half, color: '#E3B23C', means: {zh: 东部平原的麦黄，朝着边境的一边, en: 'The wheat yellow of the eastern plain, on the side towards the border'}, source: div_caq906}
+      - {part: disc, means: {zh: 被国界切开的一座城：联合车站的站台有一半在对面, en: One town cut by a frontier; half the platforms of the joint station lie on the other side}, source: poi_m70zkx}
+    notes:
+      zh: 旗面竖着分成蓝、黄两半，分界线上一个圆，圆的两半颜色对调。城名是「边境堡」。蓝朝着王国，麦黄朝着东边的平原和国界；圆是被一条线切开的一座城：1849 年和约把河谷里的镇子分给两国，对面那一半叫马尔克斯特德。两市的旗是 1993 年撤销边检时一起定的，并排挂时两片麦黄相接，正好拼成一面。
+      en: Parted upright blue and yellow, with a disc on the line whose halves change colours. The name means Border Castle. The blue faces the kingdom and the wheat yellow the eastern plain and the frontier, and the disc is one town cut by a line, for the peace of 1849 gave the valley's settlement to two states and the other half is called Markstede. The two flags were adopted together in 1993 when border checks ended; hung side by side, the two yellows meet and make one flag.
+
+  - id: div_ygx4s3               # 洛纳萨塔姆 Lounasatam
+    era: old
+    pattern: {zh: 波浪分界的港口旗, en: Harbour flag parted by a wavy line}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: banner, division: wavy, colors: ['#F08A24', '#1D4E89'], charge: ship, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper, color: '#F08A24', means: {zh: 南方的阳光：王国的船从这里往南去, en: 'The sun of the south, where the kingdom''s ships sail from here'}, source: div_ygx4s3}
+      - {part: lower, color: '#1D4E89', means: {zh: 沙湾的海, en: The sea of the sandy bay}, source: div_jxthx2}
+      - {part: charge, charge: ship, color: '#FFFFFF', means: {zh: 14 世纪往南方运鳕鱼干的商船, en: The merchantman that carried stockfish south in the fourteenth century}, source: poi_td6x72}
+    notes:
+      zh: 上半橙色，下半蓝色，中间一道波浪分开，正中一艘白色的三桅船。这是王国最南的大港，旗上的橙色全国只此一家，说的是南方的太阳：14 世纪起，北方的鳕鱼干从这里装船运去半岛换酒和盐。船还是旧纹章上的那艘，如今码头上停的是集装箱船和去大公国的渡轮。
+      en: Orange above and blue below, parted by a wavy line, with a white three-masted ship in the middle. This is the kingdom's southernmost great port, and the orange, found on no other flag in the country, is the southern sun; from the fourteenth century the north's stockfish was shipped from here to the peninsula for wine and salt. The ship is the one on the old arms, though the quays now hold container ships and the ferries to the Grand Duchy.
+
+  - id: div_b1wmfw               # 耶尔韦林 Järvelinn
+    era: old
+    pattern: {zh: 三横条：两岸夹一湖, en: 'Three bands, a lake between two shores'}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: spanish_fess, colors: ['#2F6B4F', '#1D4E89', '#2F6B4F'], charge: castle, charge_color: '#FFFFFF'}
+    elements:
+      - {part: outer bands, color: '#2F6B4F', means: {zh: 皮特凯湖两岸的森林, en: The forests on both shores of Lake Pitkäjärv}, source: nat_7k3hck}
+      - {part: middle band, color: '#1D4E89', means: {zh: 长湖的水, en: The water of the long lake}, source: nat_7k3hck}
+      - {part: charge, charge: castle, color: '#FFFFFF', means: {zh: 城名「湖堡」：湖东南冰碛丘上的石堡, en: 'The Lake Castle of the name, the stone keep on the moraine hill south-east of the lake'}, source: div_b1wmfw}
+    notes:
+      zh: 上下两道绿条夹着一道宽的蓝条，蓝条靠旗杆处是一座白色的城堡。城名是「湖堡」：蓝是皮特凯湖，一条五十来公里的长湖，绿是两岸的森林，城堡是 14 世纪王室在湖东南的冰碛丘上修的石堡，早已不在，只剩城名里那个「堡」字。这里的人先造纸，后来做生物材料和木结构高楼，靠的都是那两道绿。
+      en: A broad blue band between two green ones, with a white castle on the blue towards the hoist. The name means Lake Castle; the blue is Lake Pitkäjärv, some fifty kilometres long, the green the forests on its shores, and the castle the keep the crown built on the moraine hill to the south-east of it in the fourteenth century, long gone and surviving only in the name. The town made paper, then biomaterials and tall timber buildings, all of them out of those two green bands.
+
+  - id: div_237b6t               # 西尼拉海 Sinilahe
+    era: middle
+    pattern: {zh: 白底海军旗，底边波浪, en: White naval flag with a wavy base}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: base_wave, colors: ['#FFFFFF', '#1D4E89'], charge: anchor_rope, charge_color: '#1D4E89'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 军舰的白, en: The white of the warships}, source: poi_pmt2zh}
+      - {part: waves, color: '#1D4E89', means: {zh: 城名「蓝湾」, en: The Blue Bay of the name}, source: nat_hh2wap}
+      - {part: charge, charge: anchor_rope, color: '#1D4E89', means: {zh: 缠着缆绳的锚，舰队的标志, en: 'The fouled anchor, the sign of the fleet'}, source: poi_a8kb0d}
+    notes:
+      zh: 白色旗面，底边是蓝色的波浪，白底上一只缠着缆绳的蓝锚。城名是「蓝湾」。1720 年国王在这个深水湾设了军港，城是跟着军港长出来的，旗也照着军舰上的旗来：白底、蓝色的徽记。缠缆的锚是舰队的标志，今天联盟联合舰队的司令部就在湾口，港里停的不再只是王国的船。
+      en: A white field with blue waves along the foot and a blue fouled anchor on the white. The name means Blue Bay. The king made a naval port of this deep bay in 1720 and the town grew up around it, so its flag follows the flags flown by warships, a blue device on white. The fouled anchor is the sign of the fleet; the headquarters of the Union Joint Fleet now stands at the mouth of the bay, and the ships in it are no longer the kingdom's alone.
+
+  - id: div_yhgh88               # 科尔米科斯克 Kolmikosk
+    era: new
+    pattern: {zh: 三道波纹旗, en: Flag of three wavy bars}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: wavy_bars, colors: ['#1D4E89', '#FFFFFF'], count: 3, charge: cog, charge_color: '#E8C872'}
+    elements:
+      - {part: field, color: '#1D4E89', means: {zh: 河谷里的水, en: The water of the valley}, source: nat_7vkqrk}
+      - {part: three bars, color: '#FFFFFF', means: {zh: 城名里的三道急流, en: The three rapids of the name}, source: poi_mxy3ne}
+      - {part: charge, charge: cog, color: '#E8C872', means: {zh: 急流推动的轮子：水电、特种钢和轴承, en: 'The wheel the rapids turn, for hydropower, special steel and bearings'}, source: poi_56jsyq}
+    notes:
+      zh: 蓝色旗面，下半三道白色的波纹，上方一只金色的齿轮。城名是「三急流」：三条山溪在这里并成科尔米河，落差大，水急。1760 年王室在河边开铁厂，急流先推水锤，后来推水轮机，三座老水电站至今还在发电。齿轮就是被水推着转的那只轮子。
+      en: A blue field with three white wavy bars in its lower half and a gold cogwheel above. The name means Three Rapids, for three mountain streams join here into the Kolmi with a steep fall. The crown opened an ironworks on the bank in 1760, and the rapids drove first the trip hammers and then the turbines of three power stations that still run. The cogwheel is the wheel the water turns.
+
+  - id: div_kwqvrb               # 瓦纳萨塔姆 Vanasatam
+    era: old
+    pattern: {zh: 老商港旗：方格旗杆边, en: Old trading-port flag with a chequered hoist}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: checky, colors: ['#1D4E89', '#FFFFFF', '#1D4E89'], charge: fish_naiant, charge_color: '#E8C872'}
+    elements:
+      - {part: chequer, color: '#FFFFFF', means: {zh: 盐仓账房里数钱的格子桌布, en: The chequered counting cloth of the salt warehouses}, source: poi_wyhyc5}
+      - {part: fly, color: '#1D4E89', means: {zh: 老港湾, en: The old harbour}, source: div_kwqvrb}
+      - {part: charge, charge: fish_naiant, color: '#E8C872', means: {zh: 鳕鱼，这座城九百年的生意, en: 'The cod, the town''s trade for nine hundred years'}, source: bld_b57xc7}
+    notes:
+      zh: 旗杆一侧是蓝白相间的方格，旗尾是蓝色，上面一条金色的鱼。城名就是「老港」，1080 年已有记载，是王国最老的城。方格是盐仓账房里的格子桌布：中世纪的商人在格子上摆筹码算账，这块布后来成了商会的标志。鱼是鳕鱼，晒干了运往全岛；城里的鳕鱼交易所今天仍在老盐仓旁边开市。
+      en: A blue and white chequer at the hoist and a blue fly bearing a gold fish. The name is simply Old Harbour; recorded in 1080, it is the oldest town in the kingdom. The chequer is the counting cloth of the salt warehouses, on whose squares medieval merchants laid their counters, and which became the badge of the merchants' guild. The fish is the cod, dried and sent all over the island, and the Cod Exchange still trades beside the Old Salt Warehouse.
+
+  - id: div_6x14ar               # 洛希科斯克 Lohikosk
+    era: middle
+    pattern: {zh: 斜带旗：一条河入海, en: 'Bend flag, a river running to the sea'}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: bend, colors: ['#1D4E89', '#FFFFFF', '#2F6B4F'], charge: salmon, charge_color: '#E8C872'}
+    elements:
+      - {part: upper, color: '#1D4E89', means: {zh: 洛希峡湾的海, en: The sea of the Lohi Fjord}, source: nat_3ryycb}
+      - {part: bend, color: '#FFFFFF', means: {zh: 鲑鱼河的白水, en: The white water of the salmon river}, source: div_6x14ar}
+      - {part: lower, color: '#2F6B4F', means: {zh: 河谷的森林, en: The forest of the valley}, source: div_6x14ar}
+      - {part: charge, charge: salmon, color: '#E8C872', means: {zh: 逆流而上的鲑鱼, en: The salmon going up against the stream}, source: poi_ta03dr}
+    notes:
+      zh: 一道白色的斜带从旗杆上角落到旗尾下角，上方是蓝色，下方是绿色，蓝色的一角里一条金色的鲑鱼头朝上跃起。城名是「鲑鱼急流」。斜带是那条鲑鱼河，从山里一路白水落进峡湾；每年洄游季，全城封河一周，不许行船，也不许下网，鱼过完了才开禁。
+      en: A white band from the upper hoist to the lower fly, blue above and green below, and in the blue a gold salmon leaping head up. The name means Salmon Rapids. The band is the salmon river, white water all the way from the hills to the fjord; in the weeks of the run the town closes the river for seven days to boats and nets alike, and opens it only when the fish have passed.
+
+  - id: div_v2eag2               # 塔米西尔德 Tammisild
+    era: middle
+    pattern: {zh: 上缘横条旗, en: Flag with a chief}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: chief, colors: ['#E3B23C', '#1D4E89', '#FFFFFF'], charge: bridge, charge_color: '#1D4E89', charge_in: ground}
+    elements:
+      - {part: field, color: '#E3B23C', means: {zh: 雨影区的麦田, en: The wheat fields in the rain shadow}, source: div_v2eag2}
+      - {part: chief, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: line, color: '#FFFFFF', means: {zh: 桥下的塔米河, en: The Tammi under the bridge}, source: nat_s047az}
+      - {part: charge, charge: bridge, color: '#1D4E89', means: {zh: 橡木古桥，全岛最老的木桥, en: 'The Old Oak Bridge, the oldest timber bridge on the island'}, source: poi_k9f7n7}
+    notes:
+      zh: 麦黄色旗面，上缘一道蓝色横条，下面压一条白线，黄底上是一座蓝色的拱桥。城名是「橡木桥」：1394 年用橡木榫接的那座桥还在，是全岛最老的木桥，桥下的塔米河就是那条白线。黄是麦子，山脉把雨挡在西边，这片河谷晴天多，是王国的粮仓。
+      en: A wheat-yellow field with a blue band along the top and a white line under it, and a blue arched bridge on the yellow. The name means Oak Bridge; the bridge jointed in oak in 1394 still stands, the oldest timber bridge on the island, and the white line is the Tammi beneath it. The yellow is wheat, for the mountains keep the rain to the west and this sunny valley is the kingdom's granary.
+
+  - id: div_47qvap               # 卡拉冯 Kalavuon
+    era: old
+    pattern: {zh: 峡湾剪影旗，极光天, en: Fjord silhouette under an aurora sky}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: horizon, edge: fjord, colors: ['#7248B6', '#1D4E89'], charge: fish, charge_color: '#FFFFFF', charge_in: ground}
+    elements:
+      - {part: sky, color: '#7248B6', means: {zh: 北峡湾冬夜的极光, en: The aurora of winter nights over the northern fjord}, source: nat_h4qb3y}
+      - {part: land and water, color: '#1D4E89', means: {zh: 卡拉峡湾, en: The Kala Fjord}, source: nat_h4qb3y}
+      - {part: charge, charge: fish, color: '#FFFFFF', means: {zh: 城名里的鱼：从前冬天成群进峡湾的鲱鱼, en: 'The fish of the name, the herring that once crowded into the fjord in winter'}, source: div_47qvap}
+    notes:
+      zh: 上面是紫色的天，下面蓝色的两岸向中间落下，蓝色里一条白色的鱼。城名是「鱼峡湾」。从前每年冬天鲱鱼成群进峡湾，正是极光最盛的时候，渔民说鱼是跟着天上的光来的。1911 年鱼群忽然不来了，三分之一的人家搬走，留下的人修了水电站和铝厂；旗没有改。紫色是北部城市才用的颜色。
+      en: A purple sky above and two blue shores falling to the middle below, with a white fish in the blue. The name means Fish Fjord. The herring used to crowd into the fjord each winter, when the aurora is at its strongest, and the fishermen said the fish followed the lights. In 1911 the shoals stopped coming and a third of the households left; those who stayed built the power station and the aluminium works, and left the flag alone. Purple is a colour only the northern towns use.
+
+  - id: div_w4a7h2               # 基维兰德 Kivirand
+    era: middle
+    pattern: {zh: 折线旗杆边的石岸旗, en: Stone-shore flag with a jagged hoist}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: dancetty, vertical: true, colors: ['#8A939B', '#1D4E89'], charge: hammers_crossed, charge_color: '#FFFFFF'}
+    elements:
+      - {part: hoist, color: '#8A939B', means: {zh: 花岗岩海岸，折线是采石场的断面, en: 'The granite shore, its jagged edge the face of the quarry'}, source: poi_3dp9n1}
+      - {part: field, color: '#1D4E89', means: {zh: 石岸外的海, en: The sea off the stone shore}, source: div_jxthx2}
+      - {part: charge, charge: hammers_crossed, color: '#FFFFFF', means: {zh: 石匠的两把锤, en: 'The stonecutters'' two hammers'}, source: poi_3dp9n1}
+    notes:
+      zh: 旗杆一侧是灰色，边缘折成一排尖角，其余是蓝色，蓝底上两把交叉的白锤。城名是「石岸」。灰是花岗岩，折线是采石场一层层凿出来的断面；全岛的码头、灯塔基座和王冠岬的护岸用的都是这里的石头。锤是石匠的，一把开料，一把修边。
+      en: Grey at the hoist with a jagged edge, the rest blue with two crossed white hammers. The name means Stone Shore. The grey is granite and the jagged line the stepped face of the quarry; the island's quays, the footings of its lighthouses and the sea wall of Crown Point are all of this stone. The hammers are the stonecutters', one to split the block and one to dress it.
+
+  - id: div_v4jcf3               # 库尔塔佩尔德 Kultapeld
+    era: middle
+    pattern: {zh: 旗杆竖条加麦束, en: Hoist band and a wheat sheaf}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: bands, vertical: true, ratio: [1, 3], colors: ['#1D4E89', '#E3B23C'], charge: wheat_sheaf, charge_color: '#1D4E89', charge_band: 1}
+    elements:
+      - {part: hoist band, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: field, color: '#E3B23C', means: {zh: 城名「金田」：秋天的麦田, en: 'The Gold Field of the name, the wheat in autumn'}, source: div_v4jcf3}
+      - {part: charge, charge: wheat_sheaf, color: '#1D4E89', means: {zh: 捆好的麦束, en: The bound sheaf}, source: poi_fvz9ps}
+    notes:
+      zh: 旗杆一侧一道蓝色竖条，其余是麦黄色，黄底上一束蓝色的麦子。城名是「金田」，说的不是矿，是秋天的麦田，麦浪一直铺到国界。格局和首都的旗一样，都是从国旗来的，只是把蓝底换成了本地的颜色。城里的啤酒厂用的是同一束麦子做商标。
+      en: A blue band at the hoist and a wheat-yellow field with a blue sheaf of wheat. The name means Gold Field, and the gold is not a mine but the wheat in autumn, rolling to the frontier. The plan is that of the capital's flag and comes from the national one, with the local colour where the blue was. The town brewery uses the same sheaf as its mark.
+
+  - id: div_grckrb               # 许尔耶兰德 Hyljerand
+    era: middle
+    pattern: {zh: 波浪底边旗，极光天, en: Wavy base under an aurora sky}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: base_wave, colors: ['#7248B6', '#FFFFFF', '#1D4E89'], charge: seal_animal, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#7248B6', means: {zh: 北方的天, en: The northern sky}, source: div_grckrb}
+      - {part: first wave, color: '#FFFFFF', means: {zh: 礁上的浪和浮冰, en: The surf and drift ice on the skerries}, source: nat_0n3zjd}
+      - {part: second wave, color: '#1D4E89', means: {zh: 许尔耶峡湾外的海, en: The sea beyond the Hylje Fjord}, source: nat_pvj9qs}
+      - {part: charge, charge: seal_animal, color: '#FFFFFF', means: {zh: 城名里的海豹, en: The seal of the name}, source: poi_wph34z}
+    notes:
+      zh: 紫色旗面，底边是白、蓝两层波浪，紫底上一头卧着的白色海豹。城名是「海豹岸」，王国最北的港口，港外的礁群上一年到头趴着海豹。紫是北方的天，白浪里有一半是春天漂来的浮冰。17 世纪这里的人猎海豹取油，1970 年代禁了猎，如今改成数海豹：渔民和研究员每年一起数一次，数字从来谈不拢。
+      en: A purple field with a white and a blue wave along the foot and a white seal lying on the purple. The name means Seal Shore; it is the kingdom's northernmost port, and seals lie on the skerries outside it all year. The purple is the northern sky, and half the white of the wave is the drift ice of spring. In the seventeenth century the town hunted seals for oil; hunting was stopped in the 1970s and now it counts them, fishermen and researchers together once a year, never agreeing on the figure.
+
+  - id: div_mxv1jg               # 苏尔梅茨 Suurmets
+    era: new
+    pattern: {zh: 锯齿旗杆边的林业城旗, en: Forest-town flag with a saw-toothed hoist}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: serrated_hoist, colors: ['#2F6B4F', '#FFFFFF'], count: 9, charge: fir, charge_color: '#E8C872'}
+    elements:
+      - {part: field, color: '#2F6B4F', means: {zh: 城名「大森林」, en: The Great Forest of the name}, source: div_mxv1jg}
+      - {part: toothed hoist, color: '#FFFFFF', means: {zh: 锯条, en: The saw blade}, source: poi_mm6bfw}
+      - {part: charge, charge: fir, color: '#E8C872', means: {zh: 云杉, en: The spruce}, source: poi_mm6bfw}
+    notes:
+      zh: 绿色旗面，旗杆一侧一道白边，边缘是九个细齿，绿底上一棵金色的云杉。城名是「大森林」，四面被林子围着。白边是一根锯条：1790 年王室在这里设锯木场，城就是从锯木场来的。今天木材工程学院教人用木头盖二十层的楼，锯条还留在旗上。
+      en: A green field with a white band at the hoist ending in nine fine teeth, and a gold spruce on the green. The name means Great Forest, and the forest surrounds the town. The white band is a saw blade, for the town began as the royal sawmill of 1790. The College of Timber Engineering now teaches how to build twenty storeys in wood, and the saw is still on the flag.
+
+  - id: div_mjdefb               # 波希拉克斯 Pohilaks
+    era: new
+    pattern: {zh: 旗杆三角旗, en: Flag with a hoist triangle}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: hoist, colors: ['#FFFFFF', '#7248B6', '#1D4E89'], charge: snowflake, charge_color: '#1D4E89'}
+    elements:
+      - {part: triangle, color: '#FFFFFF', means: {zh: 雪坡, en: The snow slope}, source: poi_90pt9x}
+      - {part: upper stripe, color: '#7248B6', means: {zh: 北方山谷上空的极光, en: The aurora over the northern valley}, source: div_mjdefb}
+      - {part: lower stripe, color: '#1D4E89', means: {zh: 王国的蓝，谷底的冬夜, en: 'The kingdom''s blue, the winter night in the valley'}, source: div_jxthx2}
+      - {part: charge, charge: snowflake, color: '#1D4E89', means: {zh: 雪, en: Snow}, source: poi_90pt9x}
+    notes:
+      zh: 旗杆一侧一个白色三角，旗面上紫下蓝两条，三角里一片蓝色的雪花。城名是「北谷」，王国下雪最多的地方。白三角是雪坡，紫是极光。1840 年这里只是伐木人的冬季营地，一百年后成了全国的滑雪场，王国的冬季运动队都在这里集训。
+      en: A white triangle at the hoist over a purple and a blue stripe, with a blue snowflake in the triangle. The name means North Valley, the snowiest place in the kingdom. The white triangle is a ski slope and the purple the aurora. In 1840 it was a loggers' winter camp; a century later it was the country's ski ground, and the kingdom's winter teams train here.
+
+  - id: div_znvmxj               # 霍贝梅克 Hobemäk
+    era: old
+    pattern: {zh: 菱形矿山旗, en: Mining flag with a lozenge}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: lozenge, colors: ['#1D4E89', '#8A939B', '#FFFFFF'], charge: mining, charge_color: '#1D4E89'}
+    elements:
+      - {part: field, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: lozenge, color: '#8A939B', means: {zh: 矿石的灰, en: The grey of the ore}, source: poi_732sx6}
+      - {part: disc, color: '#FFFFFF', means: {zh: 城名里的银：一枚银币, en: 'The silver of the name, a silver coin'}, source: div_znvmxj}
+      - {part: charge, charge: mining, color: '#1D4E89', means: {zh: 矿工的锤和镐, en: 'The miners'' hammer and pick'}, source: poi_732sx6}
+    notes:
+      zh: 蓝色旗面，正中一个灰色的菱形，菱形里一个白色圆片，上面是蓝色的锤和镐。城名是「银丘」：十四世纪山上挖出银矿，王国的钱几百年里都是用这里的银铸的，白色圆片是一枚银币，灰是矿石。主矿脉 1998 年关了，最深的矿井如今是中微子实验室，要的正是头顶那一公里岩石。
+      en: A blue field with a grey lozenge, a white disc on it and a blue hammer and pick on the disc. The name means Silver Hill; silver was struck on the hill in the fourteenth century and the kingdom's coins were minted from it for hundreds of years, so the white disc is a silver coin and the grey the ore. The main lode was closed in 1998, and the deepest shaft is now a neutrino laboratory, which wants exactly that kilometre of rock overhead.
+
+  - id: div_57e4z0               # 卡里萨尔 Karisaar
+    era: old
+    pattern: {zh: 波浪底边的礁岛旗, en: Skerry flag with a wavy base}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: base_wave, colors: ['#8A939B', '#FFFFFF', '#1D4E89'], charge: lighthouse, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#8A939B', means: {zh: 礁岛的花岗岩，也是外海的雾, en: 'The granite of the skerries, and the fog of the open sea'}, source: nat_r7bazd}
+      - {part: first wave, color: '#FFFFFF', means: {zh: 礁上的白浪, en: The surf on the reefs}, source: nat_x51krf}
+      - {part: second wave, color: '#1D4E89', means: {zh: 卡里海峡, en: The Kari Strait}, source: nat_x51krf}
+      - {part: charge, charge: lighthouse, color: '#FFFFFF', means: {zh: 卡里灯塔：岛民七百年来给过往的船领航, en: The Kari lighthouse; the islanders have piloted passing ships for seven hundred years}, source: poi_ffsbm3}
+    notes:
+      zh: 灰色旗面，底边白、蓝两层波浪，灰底上一座白色的灯塔。城名是「礁岛」，全城分在几十个礁岛上，靠渡轮和直升机往来。灰是礁石的花岗岩，也是外海一年里有一百多天的雾；白浪底下是礁。1320 年起这里的人就靠给过往的船领航吃饭，灯塔是领航人的后代守的。岛民说礁岛水上一半、水下一半，看不见的那一半才要紧。
+      en: A grey field with a white and a blue wave along the foot and a white lighthouse on the grey. The name means Skerry Island, and the town is scattered over dozens of skerries joined by ferry and helicopter. The grey is the granite of the reefs and the fog that lies on the open sea a hundred days and more in the year, and under the white surf are the rocks. The islanders have lived by piloting passing ships since 1320, and pilots' descendants keep the light. A skerry, they say, is half above the water and half below, and the half you cannot see is the one that matters.
+
+  - id: div_w46t7w               # 库尔盖拉 Kurgela
+    era: middle
+    pattern: {zh: 偏心圆旗, en: Flag with a disc towards the hoist}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: offset_disc, colors: ['#2F6B4F', '#FFFFFF'], charge: crane, charge_color: '#1D4E89'}
+    elements:
+      - {part: field, color: '#2F6B4F', means: {zh: 鹤湖边的湿地, en: The wetland by Crane Lake}, source: poi_3stc4q}
+      - {part: disc, color: '#FFFFFF', means: {zh: 库尔格湖的水面, en: The water of Lake Kurgjärv}, source: nat_8j6k7p}
+      - {part: charge, charge: crane, color: '#1D4E89', means: {zh: 城名里的鹤, en: The crane of the name}, source: poi_3stc4q}
+    notes:
+      zh: 绿色旗面，靠旗杆一侧一个白色圆片，圆片里一只蓝色的鹤。城名是「鹤乡」。圆是库尔格湖，绿是湖边的湿地；每年春秋两季，几万只鹤在这里歇脚，全城的人搬着凳子去看。1660 年建城时这片地方还被叫作沼泽，排水的计划提过三次，三次都被否了，如今是保护区。
+      en: A green field with a white disc towards the hoist and a blue crane on the disc. The name means Crane Country. The disc is Lake Kurgjärv and the green the wetland round it, where tens of thousands of cranes rest each spring and autumn while the whole town carries out its stools to watch. When the town was founded in 1660 the place was called a bog; three plans to drain it were put forward and three thrown out, and it is now a reserve.
+
+  - id: div_5yf581               # 耶拉克斯 Jäälaks
+    era: new
+    pattern: {zh: 叉形带旗：两条冰川并成一条, en: 'Pall flag, two glaciers joining into one'}
+    inherits: {from: div_jxthx2, element: colours}
+    flag: {layout: pall, colors: ['#1D4E89', '#FFFFFF']}
+    elements:
+      - {part: field, color: '#1D4E89', means: {zh: 山影和天, en: The mountain shadow and the sky}, source: nat_bvjyxw}
+      - {part: pall, color: '#FFFFFF', means: {zh: 泰万冰川的两条支流在谷口并成一条, en: The two arms of the Taivaan Glacier joining at the mouth of the valley}, source: nat_8jv801}
+    notes:
+      zh: 蓝色旗面上一道白色的 Y 形带，两臂从旗杆的上下角伸出，并成一条通向旗尾。城名是「冰谷」，在全岛最高的泰万托恩峰脚下。Y 形是泰万冰川：两条支流在谷口并成一条冰舌，城就建在冰舌前面。1880 年建城的时候，冰舌比现在长两公里；市政厅每年在旗杆下量一次，把数字刻在石头上。
+      en: A white Y on blue, its arms coming from the upper and lower hoist and joining into one band to the fly. The name means Ice Valley, at the foot of Taivaantorn, the island's highest peak. The Y is the Taivaan Glacier, whose two arms join at the valley mouth into the tongue the town stands before. When the town was founded in 1880 the tongue was two kilometres longer; the town hall measures it once a year below the flagpole and cuts the figure in stone.
+
+  # ------------------------------------------------------------------ Vellamaa: parties
+  - id: pty_xbhwrf               # 王冠保守党 Crown Conservative Party
+    era: logo
+    pattern: {zh: 拱形标志旗, en: Logo flag with an arch}
+    flag: {layout: arc, colors: ['#1D4E89', '#E8C872', '#FFFFFF'], charge: crown, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1D4E89', means: {zh: 党色，也是国旗的峡湾蓝, en: 'The party colour, the fjord blue of the national flag'}, source: div_jxthx2}
+      - {part: arch, color: '#E8C872', means: {zh: 珍珠金的拱, en: The arch in pearl gold}, source: div_jxthx2}
+      - {part: line, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_xbhwrf}
+      - {part: charge, charge: crown, color: '#FFFFFF', means: {zh: 王冠：党名的来历，君主立宪, en: 'The crown of the party''s name, constitutional monarchy'}, source: pty_xbhwrf}
+    notes:
+      zh: 蓝色旗面，一道金色的拱从底边升起，拱下一顶白色的王冠，下面一条白线。蓝和金取自国旗。党徽上的王冠有意不画珍珠：1849 年宪法以后，国旗上那顶五颗珍珠的王冠只属于国家，政党不得使用，王冠保守党就画了一顶普通的。拱是议会大厦的门洞，党的说法是「王冠在议会里面」。
+      en: A blue field with a gold arch rising from the foot, a white crown under it and a white line beneath. Blue and gold come from the national flag. The crown is deliberately drawn without pearls; since the constitution of 1849 the crown of five pearls belongs to the state alone and no party may use it, so the Crown Conservatives drew a plain one. The arch is the doorway of the parliament house, and the party's gloss is that the crown stands inside parliament.
+
+  - id: pty_536ysc               # 社会民主工人党 Social Democratic Workers' Party
+    era: logo
+    pattern: {zh: 飘带标志旗, en: Logo flag with a sweep}
+    flag: {layout: swoosh, colors: ['#C8323C', '#FFFFFF'], charge: rose, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#C8323C', means: {zh: 工人运动的红, en: The red of the labour movement}, source: pty_536ysc}
+      - {part: sweep, color: '#FFFFFF', means: {zh: 船下水的滑道, en: The slipway down which a ship is launched}, source: pty_536ysc}
+      - {part: charge, charge: rose, color: '#FFFFFF', means: {zh: 玫瑰, en: The rose}, source: 'bloc:ilmara'}
+    notes:
+      zh: 红色旗面，一道白色的飘带从旗杆下角扬向旗尾上角，左上方一朵白玫瑰。这是船厂和工会的党，1890 年代在劳达萨塔姆的船台边成立；飘带是船下水的滑道，党的老歌里唱「把船推下去，把人托上来」。玫瑰是社会民主党人共用的标志。
+      en: A red field with a white sweep rising from the lower hoist to the upper fly and a white rose above it. This is the party of the shipyards and the unions, founded beside the slipways of Raudasatam in the 1890s; the sweep is the slipway down which a ship is launched, and the party's old song has 'push the ship down, lift the people up'. The rose is the social democrats' common sign.
+
+  - id: pty_p83txz               # 真韦拉马人党 True Vellamaans
+    era: logo
+    pattern: {zh: 方徽标志旗, en: Logo flag with a badge}
+    flag: {layout: badge, colors: ['#3B4A5A', '#FFFFFF'], charge: longship, charge_color: '#3B4A5A'}
+    elements:
+      - {part: field, color: '#3B4A5A', means: {zh: 石板灰, en: Slate grey}, source: pty_p83txz}
+      - {part: badge, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_p83txz}
+      - {part: charge, charge: longship, color: '#3B4A5A', means: {zh: 祖先的长船, en: 'The ancestors'' longship'}, source: pty_p83txz}
+    notes:
+      zh: 灰色旗面，正中一块白色的圆角方徽，里面一艘灰色的长船。党要「把渔场和王冠岬拿回来」，旗上画的是哈尔维人最早划进峡湾的那种船：船上的桨是自家的，不是联盟旗上那四支。灰色是四国主权派共用的颜色。
+      en: A grey field with a white rounded badge holding a grey longship. The party wants 'the fishing grounds and Crown Point back', and its flag shows the kind of ship in which the first Halvic people rowed into the fjords; the oars are their own, it says, not the four on the Union's flag. Grey is the colour the sovereigntists of the four states share.
+
+  - id: pty_pmqw75               # 峡湾海岸党 Fjord Coast Party
+    era: logo
+    pattern: {zh: 波浪底边的标志旗, en: Logo flag with a wavy base}
+    flag: {layout: base_wave, colors: ['#7A5C3E', '#FFFFFF', '#1D4E89'], charge: boat, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#7A5C3E', means: {zh: 渔网和船板的褐色, en: The brown of nets and planking}, source: pty_pmqw75}
+      - {part: first wave, color: '#FFFFFF', means: {zh: 白浪, en: The white surf}, source: pty_pmqw75}
+      - {part: second wave, color: '#1D4E89', means: {zh: 峡湾的蓝, en: The blue of the fjords}, source: div_jxthx2}
+      - {part: charge, charge: boat, color: '#FFFFFF', means: {zh: 小渔船, en: The small fishing boat}, source: pty_pmqw75}
+    notes:
+      zh: 褐色旗面，底边白、蓝两层波浪，褐底上一条白色的小渔船。这是渔民、农民和小港口的党，在执政联盟里只有 24 席，却握着过半数的那一席；每逢联盟分配渔业配额，它就威胁退出。船画得小，党员说小船掉头快。
+      en: A brown field with a white and a blue wave along the foot and a small white fishing boat on the brown. This is the party of fishermen, farmers and small harbours, with only 24 seats in the governing coalition and the one that makes its majority; whenever the Union shares out the fishing quotas it threatens to walk out. The boat is drawn small, and members say a small boat turns quickly.
+
+  - id: pty_1m8s95               # 自由联邦党 Liberal Federalist Party
+    era: logo
+    pattern: {zh: 拱形标志旗, en: Logo flag with an arch}
+    flag: {layout: arc, colors: ['#F2B705', '#1466A8', '#1466A8'], charge: star5, charge_color: '#1466A8'}
+    elements:
+      - {part: field, color: '#F2B705', means: {zh: 自由派的黄, en: 'The liberals'' yellow'}, source: 'bloc:ilmara'}
+      - {part: 'arch, line and star', charge: star5, color: '#1466A8', means: {zh: 盟蓝：坚定的联邦派, en: 'Union blue, for firm federalists'}, source: 'bloc:ilmara'}
+    notes:
+      zh: 黄色旗面，一道蓝色的拱从底边升起，拱下一颗蓝星，下面一条蓝线。黄是自由派的颜色，蓝是盟旗的蓝。王国的政党里只有它把联盟的颜色画进党旗；一颗星是「一个联盟」，拱是它想修的那座通向联邦的桥。它在执政联盟里最小，管的却是联盟事务部。
+      en: A yellow field with a blue arch rising from the foot, a blue star under it and a blue line beneath. Yellow is the liberals' colour and the blue is that of the Union flag, which no other party in the kingdom puts in its own. The one star is one Union and the arch the bridge to federation it would like to build. It is the smallest partner in the coalition and holds the ministry of Union affairs.
+
+  - id: pty_ew6q7w               # 绿色同盟 Green League
+    era: logo
+    pattern: {zh: 方徽标志旗, en: Logo flag with a badge}
+    flag: {layout: badge, colors: ['#2E9E5B', '#FFFFFF'], charge: whale, charge_color: '#2E9E5B'}
+    elements:
+      - {part: field, color: '#2E9E5B', means: {zh: 绿党的绿, en: 'The Greens'' green'}, source: 'bloc:ilmara'}
+      - {part: badge, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_ew6q7w}
+      - {part: charge, charge: whale, color: '#2E9E5B', means: {zh: 鲸：反对深海采矿, en: 'The whale, against deep-sea mining'}, source: pty_ew6q7w}
+    notes:
+      zh: 绿色旗面，正中一块白色的圆角方徽，里面一头绿色的鲸。别国的绿党画向日葵，王国的绿党画鲸：它的头号议题是反对深海采矿，采矿船的母港就在梅里内姆，鲸是从那片海域的声学调查里来的。
+      en: A green field with a white rounded badge holding a green whale. The Greens of other countries draw a sunflower and the kingdom's draw a whale, because their first cause is opposition to deep-sea mining; the mining ships sail from Merinem, and the whale comes out of the acoustic surveys of those waters.
+
+  - id: pty_wvxy96               # 劳动左翼 Labour Left
+    era: logo
+    pattern: {zh: 斜分标志旗, en: Logo flag parted per bend}
+    flag: {layout: diagonal, colors: ['#8E44AD', '#FFFFFF'], charge: fist, charge_color: '#FFFFFF'}
+    elements:
+      - {part: upper, color: '#8E44AD', means: {zh: 党色紫：1990 年代同社会民主工人党分手时选的，为了不和红旗混, en: 'The party''s purple, chosen when it broke with the Social Democratic Workers in the 1990s so as not to be taken for the red flag'}, source: pty_wvxy96}
+      - {part: lower, color: '#FFFFFF', means: {zh: 白, en: White}, source: pty_wvxy96}
+      - {part: charge, charge: fist, color: '#FFFFFF', means: {zh: 拳头, en: The fist}, source: pty_wvxy96}
+    notes:
+      zh: 旗面斜分，左上紫、右下白，紫色的一角里一只白色的拳头。党在 1990 年代从社会民主工人党里分出来，因为老党同意关掉霍贝梅克的银矿；工人运动的老颜色已经被老党占了，新党选了紫。它只有 5 席，在联盟议会里同环保党派合组党团。
+      en: Parted diagonally, purple above and white below, with a white fist in the purple corner. The party split from the Social Democratic Workers in the 1990s, when the old party agreed to close the Hobemäk silver mine; red being taken, the new party chose purple. It has only five seats and sits with the Greens in the Union Parliament.
+
+  # ------------------------------------------------------------------ Vellamaa: organisations
+  - id: org_b43qnf               # 韦拉马工会总同盟
+    era: modern
+    pattern: {zh: 工会方徽旗, en: Trade-union flag with a badge}
+    flag: {layout: badge, colors: ['#C8323C', '#FFFFFF'], charge: gear_hammer, charge_color: '#C8323C'}
+    elements:
+      - {part: field, color: '#C8323C', means: {zh: 工人运动的红, en: The red of the labour movement}, source: org_b43qnf}
+      - {part: badge, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_b43qnf}
+      - {part: charge, charge: gear_hammer, color: '#C8323C', means: {zh: 齿轮和锤：船厂的钳工和铆工, en: 'Cog and hammer, the fitters and riveters of the yards'}, source: org_b43qnf}
+    notes:
+      zh: 红色旗面，正中一块白色方徽，里面是红色的齿轮和锤。总同盟由造船、码头和铁路三个工会合成，齿轮和锤是船厂工会的旧徽。每年同雇主联合会谈一次全国工资协议，谈判照例在一间没有窗户的会议室里开。
+      en: A red field with a white badge holding a red cog and hammer. The confederation grew from the shipbuilding, dock and railway unions, and the cog and hammer are the old badge of the shipyards. It bargains a national wage agreement with the employers once a year, by custom in a room without windows.
+
+  - id: org_gadz8d               # 王国雇主联合会
+    era: modern
+    pattern: {zh: 飘带标志旗, en: Logo flag with a sweep}
+    flag: {layout: swoosh, colors: ['#1D4E89', '#E8C872'], charge: cog, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: sweep, color: '#E8C872', means: {zh: 珍珠金, en: Pearl gold}, source: div_jxthx2}
+      - {part: charge, charge: cog, color: '#FFFFFF', means: {zh: 齿轮：同工会旗上的是一只, en: 'The cog, the same wheel as on the unions'' flag'}, source: org_gadz8d}
+    notes:
+      zh: 蓝色旗面，一道金色的飘带从旗杆下角扬起，左上方一只白色的齿轮。齿轮同工会旗上的是同一只，这是有意的：联合会的老话是「一只轮子，两边推」。蓝和金取自国旗。
+      en: A blue field with a gold sweep rising from the lower hoist and a white cog above it. The cog is the same wheel as on the unions' flag, and on purpose, the federation's old saying being 'one wheel, pushed from both sides'. Blue and gold come from the national flag.
+
+  - id: org_kcqsna               # 韦拉马造船工业协会
+    era: modern
+    pattern: {zh: 水线旗, en: Flag with a waterline}
+    flag: {layout: horizon, edge: waves, colors: ['#FFFFFF', '#1D4E89', '#FFFFFF'], charge: steamship, charge_color: '#1D4E89', charge_in: horizon}
+    elements:
+      - {part: sky and ripple, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_kcqsna}
+      - {part: sea, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: charge, charge: steamship, color: '#1D4E89', means: {zh: 刚下水的船, en: A ship just launched}, source: org_kcqsna}
+    notes:
+      zh: 上面白色，下面蓝色的海，海面上一道白色波纹，水线上一艘蓝色的船。协会代表造军舰、破冰船、海缆船和深海采矿船的船厂。旗只在新船下水的那天升起，升在船台尽头。
+      en: White above and a blue sea below with a white ripple, and a blue ship on the waterline. The association speaks for the yards that build warships, icebreakers, cable ships and deep-sea mining ships. Its flag is raised only on the day of a launch, at the end of the slipway.
+
+  - id: org_j4t36f               # 渔民合作社联盟
+    era: modern
+    pattern: {zh: 波纹旗, en: Flag of wavy bars}
+    flag: {layout: wavy_bars, colors: ['#1D4E89', '#FFFFFF'], count: 2, charge: fish_naiant, charge_color: '#E8C872'}
+    elements:
+      - {part: field, color: '#1D4E89', means: {zh: 海, en: The sea}, source: div_jxthx2}
+      - {part: bars, color: '#FFFFFF', means: {zh: 两道浪, en: Two waves}, source: org_j4t36f}
+      - {part: charge, charge: fish_naiant, color: '#E8C872', means: {zh: 鳕鱼, en: The cod}, source: org_j4t36f}
+    notes:
+      zh: 蓝色旗面，下半两道白色的波纹，上方一条金色的鱼。联盟由各港口的渔民合作社组成，一社一票，不论船多船少。2047 年「鳕鱼之冬」配额危机时，这面旗挂满了从许尔耶兰德到洛纳萨塔姆的每一座码头。
+      en: A blue field with two white wavy bars in its lower half and a gold fish above. The league is made up of the fishermen's co-operatives of each harbour, one vote to a co-operative whatever its fleet. In the quota crisis of 2047, the Cod Winter, this flag hung on every quay from Hyljerand to Lounasatam.
+
+  - id: org_tftp4x               # 韦拉马国教会
+    era: founding
+    pattern: {zh: 三竖条教会旗, en: Church flag of three upright bands}
+    flag: {layout: pale, colors: ['#1D4E89', '#FFFFFF', '#1D4E89'], charge: latin_cross, charge_color: '#1D4E89'}
+    elements:
+      - {part: side bands, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_tftp4x}
+      - {part: charge, charge: latin_cross, color: '#1D4E89', means: {zh: 十字架, en: The cross}, source: org_tftp4x}
+    notes:
+      zh: 三道竖条，两边蓝、中间白，白条比两边宽一倍，上面一个蓝色的十字架。国教会是新教教会，君主是它名义上的元首，旗上却没有王冠：1849 年以后王冠只属于国家，教会也不例外。教堂的塔尖上挂的就是这面旗。
+      en: Three upright bands, blue, white and blue, the white twice as wide and bearing a blue cross. The national church is Protestant and the monarch is its titular head, yet there is no crown on its flag, for since 1849 the crown has belonged to the state alone, the church not excepted. This is the flag that flies from the church towers.
+
+  - id: org_6z0342               # 《峡湾邮报》
+    era: modern
+    pattern: {zh: 镶边报头旗, en: Bordered masthead flag}
+    flag: {layout: banner, division: bordure, colors: ['#FFFFFF', '#1D4E89'], charge: quill, charge_color: '#1D4E89'}
+    elements:
+      - {part: field, color: '#FFFFFF', means: {zh: 新闻纸的白, en: The white of newsprint}, source: org_6z0342}
+      - {part: border, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: charge, charge: quill, color: '#1D4E89', means: {zh: 羽毛笔，报头上的图案, en: The quill of the masthead}, source: org_6z0342}
+    notes:
+      zh: 白色旗面，四周一圈蓝边，正中一支蓝色的羽毛笔。羽毛笔是报头上的图案，创刊时就有。报社楼顶的旗每天早上同第一批报纸一起出门，报纸停印的日子旗也不升。
+      en: A white field within a blue border, with a blue quill in the middle. The quill is the device of the masthead and as old as the paper. The flag on the newspaper's roof goes up each morning as the first copies leave, and on days when no paper is printed it stays down.
+
+  - id: org_xdzpf1               # 王国广播公司
+    era: modern
+    pattern: {zh: 同心圆台标旗, en: Station flag of rings}
+    flag: {layout: rings, colors: ['#1D4E89', '#FFFFFF', '#1D4E89'], charge: crown, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field and centre, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: ring, color: '#FFFFFF', means: {zh: 向外传的电波, en: The wave going out}, source: org_xdzpf1}
+      - {part: charge, charge: crown, color: '#FFFFFF', means: {zh: 王冠：王家特许状, en: The crown of the royal charter}, source: org_xdzpf1}
+    notes:
+      zh: 蓝色旗面，正中一个白环，环心是蓝色，里面一顶白色的王冠。白环是电波。公司凭王家特许状开播，王冠只表示特许状，台里的人每逢政府换届都要把这句话再说一遍。
+      en: A blue field with a white ring, its centre blue again and holding a white crown. The ring is a wave going out. The corporation broadcasts under a royal charter, and the crown stands for the charter and nothing else, as its staff find themselves repeating at every change of government.
+
+  - id: org_smfj4a               # 海岸与乡村协会
+    era: modern
+    pattern: {zh: 三横条协会旗, en: Association flag of three bands}
+    flag: {layout: spanish_fess, colors: ['#2F6B4F', '#FFFFFF', '#1D4E89'], charge: wheat, charge_color: '#2F6B4F'}
+    elements:
+      - {part: upper band, color: '#2F6B4F', means: {zh: 乡下的森林, en: The forests of the countryside}, source: org_smfj4a}
+      - {part: middle band, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_smfj4a}
+      - {part: lower band, color: '#1D4E89', means: {zh: 海岸, en: The coast}, source: div_jxthx2}
+      - {part: charge, charge: wheat, color: '#2F6B4F', means: {zh: 麦穗, en: The ear of wheat}, source: org_smfj4a}
+    notes:
+      zh: 上绿、中白、下蓝三条，白条靠旗杆处一支绿色的麦穗。绿是乡下，蓝是海岸，协会的会员一半种地，一半打鱼。它办农展会，也替小港口筹修缮的钱。
+      en: Green, white and blue across, with a green ear of wheat on the white towards the hoist. The green is the countryside and the blue the coast, for half its members farm and half fish. It runs the agricultural shows and a repair fund for small harbours.
+
+  - id: org_02a3qk               # 海洋保护同盟
+    era: modern
+    pattern: {zh: 偏心圆旗, en: Flag with a disc towards the hoist}
+    flag: {layout: offset_disc, colors: ['#1D4E89', '#FFFFFF'], charge: whaletail, charge_color: '#1D4E89'}
+    elements:
+      - {part: field, color: '#1D4E89', means: {zh: 深海, en: The deep sea}, source: div_jxthx2}
+      - {part: disc, color: '#FFFFFF', means: {zh: 白, en: White}, source: org_02a3qk}
+      - {part: charge, charge: whaletail, color: '#1D4E89', means: {zh: 下潜的鲸尾, en: The fluke of a diving whale}, source: org_02a3qk}
+    notes:
+      zh: 蓝色旗面，靠旗杆一侧一个白色圆片，里面一条蓝色的鲸尾。同盟反对深海采矿，它的船跟着采矿船出海录音；鲸尾是鲸下潜前最后露出水面的部分，同盟说它记录的就是这最后一眼。
+      en: A blue field with a white disc towards the hoist and a blue whale's fluke on it. The league opposes deep-sea mining and its boat follows the mining ships to sea with hydrophones. The fluke is the last of a whale to show before it dives, and that last sight, the league says, is what it is recording.
+
+  - id: org_h6cvjy               # 王家航海协会
+    era: founding
+    pattern: {zh: 人字形会旗, en: Society burgee with a chevron}
+    flag: {layout: chevron, colors: ['#1D4E89', '#FFFFFF'], charge: sail, charge_color: '#FFFFFF'}
+    elements:
+      - {part: field, color: '#1D4E89', means: {zh: 王国的蓝, en: 'The kingdom''s blue'}, source: div_jxthx2}
+      - {part: chevron, color: '#FFFFFF', means: {zh: 船头破开的浪, en: The bow wave}, source: org_h6cvjy}
+      - {part: charge, charge: sail, color: '#FFFFFF', means: {zh: 帆, en: The sail}, source: org_h6cvjy}
+    notes:
+      zh: 蓝色旗面，旗杆一侧一道白色的人字形，旗尾一面白帆。协会办仲夏船节的四桨赛艇和帆船赛。人字形是船头破开的浪。联盟区每年也派一条船来比，从来没有赢过，协会照例给它留一个泊位。
+      en: A blue field with a white chevron at the hoist and a white sail in the fly. The society runs the four-oared races and the regatta of the Midsummer Boat Festival. The chevron is a bow wave. The Union District sends a boat every year and has never won, and the society keeps it a berth all the same.

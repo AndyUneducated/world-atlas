@@ -1,0 +1,880 @@
+# Armed forces of the Kingdom of Vellamaa (div_jxthx2), part one: the Union forces whose headquarters are in the kingdom
+# under the Joint General Staff and the Joint Fleet, 30 cards. A force belongs to the state its headquarters is in, so the
+# Union's forces form several trees; the texts name the forces in the other states they answer to or work with. One rank
+# ladder (land and sea) and one uniform for the whole Union, from docs/regions/ilmara-design-forces.md; the Marine Corps,
+# under the fleet, uses the land ladder. Written by scratch/ilmara/fv1/gen.py.
+forces:
+  - id: mil_161dbn
+    state: div_jxthx2
+    type: command
+    names: {zh: "联盟联合总参谋部", en: "Union Joint General Staff", art-x-halvic: "Liidu Yhisstaap", art-x-meersk: "Uniestaf"}
+    aliases: {zh: ["联合总参谋部"], en: ["Joint General Staff of the Union"]}
+    founded: "2019"
+    hq: poi_sd65wc
+    garrisons: [poi_sd65wc, poi_6h4ca1, poi_tmgsmh]
+    strength: 6200
+    commander:
+      title: {zh: "总参谋长", en: "Chief of the Joint General Staff"}
+      name: {zh: "埃里克·沃内拉", en: "Eerik Vuonela"}
+    offices:
+      - title: {zh: "第一副总参谋长", en: "First Deputy Chief of the Joint General Staff"}
+        name: {zh: "赫斯特尔·瓦尔弗斯特拉", en: "Hester Warfstra"}
+      - title: {zh: "第二副总参谋长", en: "Second Deputy Chief of the Joint General Staff"}
+        name: {zh: "马里努斯·德哈菲克", en: "Marinus de Havick"}
+      - title: {zh: "计划与政策部部长", en: "Head of Plans and Policy"}
+        name: {zh: "皮里塔·卡内尔韦努尔姆", en: "Pirita Kanervenurm"}
+      - title: {zh: "人事部部长", en: "Head of Personnel"}
+        name: {zh: "格蕾丝·霍洛韦", en: "Grace Holloway"}
+      - title: {zh: "装备与采购部部长", en: "Head of Equipment and Procurement"}
+        name: {zh: "耶尔姆尔·弗拉赫特曼", en: "Jelmer Vrachtman"}
+      - title: {zh: "通信与标准部部长", en: "Head of Communications and Standards"}
+        name: {zh: "埃尔科·穆林加", en: "Eelko Moeringa"}
+      - title: {zh: "监察长", en: "Inspector General"}
+        name: {zh: "卡尔尤·瓦赫泰尔拉克斯", en: "Kalju Vahterlaks"}
+      - title: {zh: "首席军医官", en: "Surgeon General"}
+        name: {zh: "艾诺·卡莫斯梅茨", en: "Aino Kaamosmets"}
+      - title: {zh: "首席随军牧师", en: "Chaplain General"}
+        name: {zh: "塔内尔·基里卡宁", en: "Taaniel Kirikanen"}
+      - title: {zh: "全军军士长", en: "Sergeant Major of the Joint Forces"}
+        name: {zh: "阿内米克·陶温", en: "Annemiek Touwing"}
+    motto: {zh: "四面旗，一道命令", en: "Four flags, one order"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
+      en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
+      prompt: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars, a dark beret"
+    equipment:
+      zh: "没有作战部队。联合作战指挥中心、四国之间的保密光缆和卫星通信网，一支由十一架运输机、公务机和直升机组成的联络机队，以及后勤司令部的仓库和车队。"
+      en: "No fighting units. A joint operations centre, a secure cable and satellite network between the four states, a liaison flight of eleven transports, staff aircraft and helicopters, and the Logistics Command's depots and lorries."
+    notes:
+      zh: "联合总参谋部 2019 年按《西尼拉海条约》设立，向联盟理事会负责，预算归[[bld_2jyyzx]]管。它指挥全部十万五千名联合部队军人：设在王国的有[[mil_0kpg89]]、[[mil_smfhnc]]和[[mil_jffr7v]]，在共和国的有[[mil_8xne93]]、[[mil_1g6tyk]]和[[mil_3d0wqj]]，在大公国的有[[mil_awret1]]和[[mil_014mn9]]，在雷冯的有[[mil_1n61xm]]和[[mil_pjfpha]]。总参谋长由理事会一致任命，任期四年，从来没有连续两任出自同一国，两名副总参谋长必须来自另外两国。总部每年一月公布一次军官国籍表，哪国多了两个人，第二天就有议员来信。各国自己的卫队、海岸警卫队和后备军不归它管，战时要理事会一致决定才交过来。2050 年它在悄悄准备另一份文件：雷冯若在 2051 年公决退盟，约四千名雷冯籍志愿军人的合同怎么办。"
+      en: "The Joint General Staff was set up in 2019 under the Treaty of Sinilahe. It answers to the Council of the Union, and its budget is run by [[bld_2jyyzx]]. It commands all 105,000 men and women of the joint forces: in the kingdom [[mil_0kpg89]], [[mil_smfhnc]] and [[mil_jffr7v]]; in the republic [[mil_8xne93]], [[mil_1g6tyk]] and [[mil_3d0wqj]]; in the grand duchy [[mil_awret1]] and [[mil_014mn9]]; in Revon [[mil_1n61xm]] and [[mil_pjfpha]]. Its chief is appointed by a unanimous Council for four years, never twice running from the same state, and the two deputies must come from two of the others. Every January the Staff publishes a table of its officers by nationality, and if one state has two too many, a member of parliament writes the next day. The states' own guards, coast guards and reserves are outside its command and pass to it only in war, if the Council is unanimous. In 2050 it is quietly drafting another paper: what becomes of the contracts of some 4,000 volunteers from Revon if Revon votes to leave in 2051."
+
+  - id: mil_0bqn23
+    state: div_jxthx2
+    parent: mil_161dbn
+    type: command
+    names: {zh: "联盟联合作战司令部", en: "Union Joint Operations Command", art-x-halvic: "Liidu Operaatiostaap", art-x-meersk: "Unie-Operatiestaf"}
+    founded: "2019"
+    hq: poi_sd65wc
+    strength: 900
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "鲁洛弗·安克斯马", en: "Roelof Ankersma"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "斯蒂讷·福克森", en: "Stine Fokkesen"}
+      - title: {zh: "联合作战中心主任", en: "Director of the Joint Operations Centre"}
+        name: {zh: "阿泰·索尔卡里", en: "Atte Suolkari"}
+      - title: {zh: "岛外任务处处长", en: "Head of Overseas Missions"}
+        name: {zh: "梅里林·哈拉内姆", en: "Merilin Hallanem"}
+    motto: {zh: "灯不灭，电话有人接", en: "The light stays on and the phone is answered"}
+    equipment:
+      zh: "地下两层的联合作战中心，墙幕上同时显示海、空、天、网四张态势图；一套备用指挥所装在十四辆卡车上，每季度换一个地方停。"
+      en: "A joint operations centre two floors underground with sea, air, space and cyber pictures side by side on the wall, and a reserve command post in fourteen lorries that moves to a new parking place every quarter."
+    notes:
+      zh: "联合作战司令部是总参谋部里唯一二十四小时有人的地方。平时它协调各军种的演习、搜救和空情，出了事由它把理事会的决定变成命令。2047 年 11 月鳕鱼之冬那九天，要[[mil_0kpg89]]和[[mil_1g6tyk]]留在港里的命令就是从这里发出的，值班日志里那一页后来被议会调去看了三次。岛外的人也归它管：在安巴罗国际托管地的约四百人维和分队，和在下谷停火线上的约一百五十名观察员；停火线上的野战医院由[[mil_pjfpha]]派出。九百名编制里有一百多人是文职的气象、法律和翻译人员。"
+      en: "Joint Operations is the one part of the General Staff that is manned round the clock. In ordinary times it co-ordinates exercises, search and rescue and the air picture; when something happens, it turns the Council's decision into orders. The order that kept [[mil_0kpg89]] and [[mil_1g6tyk]] in harbour through the nine days of the Cod Winter in November 2047 went out from here, and the parliament has since called for that page of the watch log three times. People overseas are its charge as well: the contingent of about 400 in the Ambaro trust territory and the 150 or so observers on the Lower Valley ceasefire line, whose field hospital is supplied by [[mil_pjfpha]]. More than a hundred of its 900 posts are held by civilian forecasters, lawyers and interpreters."
+
+  - id: mil_dxsnbs
+    state: div_jxthx2
+    parent: mil_161dbn
+    type: other
+    names: {zh: "联盟军事情报局", en: "Union Military Intelligence Service", art-x-halvic: "Liidu Teabekoda", art-x-meersk: "Unie-Inlichtingenhuus"}
+    founded: "2020"
+    hq: div_20hvjg
+    strength: 700
+    commander:
+      title: {zh: "局长", en: "Director"}
+      name: {zh: "菲奥拉·德格里丰", en: "Viola de Griffoen"}
+    offices:
+      - title: {zh: "副局长", en: "Deputy Director"}
+        name: {zh: "桑波·瓦雷拉", en: "Sampo Vaarela"}
+      - title: {zh: "技术情报处处长", en: "Head of Technical Intelligence"}
+        name: {zh: "林立安", en: "Leo Lim"}
+      - title: {zh: "分析处处长", en: "Head of Analysis"}
+        name: {zh: "基拉·西尔梅茨", en: "Kiira Siilmets"}
+    motto: {zh: "先问，再写，最后才说", en: "Ask first, write second, speak last"}
+    equipment:
+      zh: "两架信号侦察机，由[[mil_awret1]]代飞；北部山顶和外岛上的七个监听站；商业卫星图像和[[mil_014mn9]]侦察星座的分析席位。"
+      en: "Two signals reconnaissance aircraft flown for it by [[mil_awret1]], seven listening stations on northern summits and outer islands, and analysts' desks for commercial imagery and for the reconnaissance satellites of [[mil_014mn9]]."
+    notes:
+      zh: "军事情报局替联合总参谋部看外面：拉诺瓦各国的军队、北太平洋的舰艇动向、针对海底电缆的破坏。条约附件写明它不得在四个成员国境内搜集情报，也不得把成员国公民立案，联盟议会的一个五人小组每季度来查一次柜子。它的海底监听数据有一半来自西尼拉海的[[poi_g9h93y]]，那边的人坚持把鲸的录音一并寄来。雷冯籍分析员照中立议定书不接触岛外作战计划，局里为此把走廊分成两段，中间那扇门上贴着一张滑雪比赛的报名表。七百人当中三分之一是语言专家，最缺的是听得懂拉诺瓦各地方话的人。"
+      en: "The Intelligence Service watches the outside world for the General Staff: the armies of Ranova, ships in the North Pacific, threats to the undersea cables. An annex to the treaty forbids it to collect inside the four member states or to open files on their citizens, and a panel of five from the Union Parliament comes each quarter to look in the cabinets. Half its underwater recordings come from [[poi_g9h93y]] in Sinilahe, where the staff insist on sending the whales as well. Under the neutrality protocol its analysts from Revon do not touch plans for operations off the island, so the corridor is divided in two, and the door between carries a sign-up sheet for a ski race. A third of its 700 people are linguists, and speakers of Ranova's regional dialects are the ones it can never find enough of."
+
+  - id: mil_nspkpq
+    state: div_jxthx2
+    parent: mil_161dbn
+    type: command
+    names: {zh: "联盟联合后勤司令部", en: "Union Joint Logistics Command", art-x-halvic: "Liidu Huoltostaap", art-x-meersk: "Unie-Foragestaf"}
+    founded: "2020"
+    hq: poi_6h4ca1
+    garrisons: [poi_6h4ca1]
+    strength: 3200
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "屈利·拉亚莱宁", en: "Kylli Rajalainen"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "卢布特·凯尔克许斯", en: "Lubbert Kerkhuus"}
+      - title: {zh: "运输与调度处处长", en: "Head of Transport and Movements"}
+        name: {zh: "马特奥·阿尔达纳", en: "Mateo Aldana"}
+      - title: {zh: "总库主任", en: "Head of the Central Depot"}
+        name: {zh: "希尔特耶·布金加", en: "Hiltje Boekinga"}
+    motto: {zh: "先到的是面包", en: "The bread gets there first"}
+    equipment:
+      zh: "总库的自动化立体仓、约九百辆卡车和拖车、一百二十辆无人运输车、六列军用货运列车和两座野战油库。"
+      en: "The Central Depot's automated high-bay stores, about 900 lorries and trailers, 120 unmanned carriers, six military goods trains and two field fuel depots."
+    notes:
+      zh: "后勤司令部设在两国交界的拉亚林，选址时韦拉马和斯特罗姆兰都要它，最后把总库盖在离国界不到二十公里的林子里，两边的承包商各得一半合同。它供应全部联合部队的口粮、燃料、弹药、备件和被服，军服有七百三十种尺码，军靴由四国的四家厂轮流做。下面三个团分管东西干线、南方港口和内陆工业区。各国部队从前用的螺纹标准不一样，统一备件花了它十一年，2031 年最后一箱老式螺栓送进了博物馆。2049 年预算拖了五个月，它靠一张手写的优先顺序表撑过去，排在第一位的是[[mil_pjfpha]]的药。"
+      en: "Logistics sits at Rajalinn, on the border of two states. Vellamaa and Stroomland both wanted it, and in the end the depot was built in the woods less than twenty kilometres from the frontier, with half the contracts for each side's builders. It supplies all the joint forces with food, fuel, ammunition, spare parts and clothing; the uniform comes in 730 sizes and the boots from four factories, one in each state, in turn. Its three regiments look after the east-west trunk route, the southern ports and the inland works. The old national forces used different screw threads, and bringing the spares to one standard took eleven years; the last crate of old bolts went to a museum in 2031. When the 2049 budget was five months late it got by on a handwritten list of priorities, with the medicines of [[mil_pjfpha]] at the top."
+
+  - id: mil_2bsqqw
+    state: div_jxthx2
+    parent: mil_nspkpq
+    type: regiment
+    names: {zh: "联盟第1后勤团", en: "Union 1st Logistics Regiment"}
+    aliases: {zh: ["联盟第 1 后勤团"]}
+    founded: "2020"
+    hq: poi_6h4ca1
+    strength: 900
+    commander:
+      title: {zh: "团长", en: "Commanding Officer"}
+      name: {zh: "德博拉·范德奥德波特", en: "Debora van der Oudepoort"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Commanding Officer"}
+        name: {zh: "克劳斯·帕达宁", en: "Klaus Padanen"}
+      - title: {zh: "团军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "萨尼·瓦利宁", en: "Sanni Vallinen"}
+    motto: {zh: "国界两边都有车库", en: "A garage on either side of the border"}
+    equipment:
+      zh: "约三百辆卡车和拖车、四十辆无人运输车、三列军用货运列车。"
+      en: "About 300 lorries and trailers, 40 unmanned carriers and three military goods trains."
+    notes:
+      zh: "第 1 后勤团管总库和东西干线，车队每天从拉亚林出发，往东到[[mil_8xne93]]的斯滕堡，往西翻过库拉山脉到海边。团里九百人分住国界两侧，早晨点名时有人从共和国骑自行车过来。冬天翻山路段由无人车打头，司机坐在第三辆里看着屏幕。拉亚林的居民对它的意见只有一条：军列总在早高峰过道口。"
+      en: "The 1st Logistics Regiment runs the Central Depot and the east-west trunk route: every day its convoys leave Rajalinn eastwards for [[mil_8xne93]] at Steenborg and westwards over the Kuura Mountains to the sea. Its 900 people live on both sides of the frontier, and some come over from the republic by bicycle for morning roll-call. On the mountain stretch in winter an unmanned vehicle leads and the first driver sits in the third lorry, watching a screen. Rajalinn has only one complaint about it: the military train always takes the level crossing in the morning rush."
+
+  - id: mil_be54ge
+    state: div_jxthx2
+    parent: mil_nspkpq
+    type: regiment
+    names: {zh: "联盟第2后勤团", en: "Union 2nd Logistics Regiment"}
+    aliases: {zh: ["联盟第 2 后勤团"]}
+    founded: "2021"
+    hq: div_29q0ry
+    strength: 900
+    commander:
+      title: {zh: "团长", en: "Commanding Officer"}
+      name: {zh: "尤尔根·范凯尔森胡克", en: "Jurgen van Kersenhoek"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Commanding Officer"}
+        name: {zh: "海尔米纳·利瓦凯宁", en: "Helmiina Liivakainen"}
+      - title: {zh: "港口作业营营长", en: "Commander of the Port Operations Battalion"}
+        name: {zh: "卡里·图尔斯卡拉", en: "Karri Turskala"}
+    motto: {zh: "南风也得签收", en: "Even the south wind signs for it"}
+    equipment:
+      zh: "两台自行式岸桥、六台重型正面吊、约二百五十辆卡车，一座可在三天内铺成的浮码头。"
+      en: "Two self-propelled quay cranes, six heavy reach stackers, about 250 lorries and a floating pier that can be laid in three days."
+    notes:
+      zh: "第 2 后勤团驻洛纳萨塔姆南港区，占着集装箱港边上的一片仓库，凡是从海上来的联合部队物资都先到这里。去安巴罗的维和分队，人从空中走，车和水从这里装船，八百多个集装箱一只也没有丢过，丢过的只有一箱雪地靴，本来就不该寄去。[[mil_awret1]]和[[mil_014mn9]]在大公国的零件也由它转运。团里的搬运工和港口工会的码头工人每年九月比赛堆箱，输的一方请吃烤鲱鱼。"
+      en: "The 2nd Logistics Regiment has a row of warehouses beside the container port in Lounasatam's South Harbour, and everything the joint forces receive by sea comes here first. The contingent in Ambaro travels by air, but its vehicles and water are loaded here; out of more than 800 containers none has gone astray, only one crate of snow boots, which should never have been sent. It also forwards spare parts to [[mil_awret1]] and [[mil_014mn9]] in the grand duchy. Each September its handlers race the dockers' union at stacking containers, and the losers pay for grilled herring."
+
+  - id: mil_yxe274
+    state: div_jxthx2
+    parent: mil_nspkpq
+    type: regiment
+    names: {zh: "联盟第3后勤团", en: "Union 3rd Logistics Regiment"}
+    aliases: {zh: ["联盟第 3 后勤团"]}
+    founded: "2021"
+    hq: div_3zfv4z
+    strength: 850
+    commander:
+      title: {zh: "团长", en: "Commanding Officer"}
+      name: {zh: "韦洛·基维西尔德", en: "Vello Kivisild"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Commanding Officer"}
+        name: {zh: "马蒂斯·坎库里斯泰", en: "Matis Kankuriste"}
+      - title: {zh: "无人运输营营长", en: "Commander of the Unmanned Transport Battalion"}
+        name: {zh: "泰瑟·艾肯斯卢伊斯", en: "Tesse Eikensluis"}
+    motto: {zh: "修得好就不领新的", en: "Mend it before you draw a new one"}
+    equipment:
+      zh: "一座装甲车辆大修厂、六十辆无人运输车、约二百辆卡车和三列军用货运列车，工程机械四十余台。"
+      en: "An overhaul shop for armoured vehicles, 60 unmanned carriers, about 200 lorries, three military goods trains and some 40 engineering machines."
+    notes:
+      zh: "第 3 后勤团驻科尔米科斯克的铁广场区，仓库靠着铁路专用线，隔壁就是特种钢厂。它修[[mil_smfhnc]]和[[mil_8xne93]]的装甲车，也管雪季里山口的物资囤放。联合部队的无人运输营设在这里，教官是从林业公司挖来的，因为他们最懂怎么让机器在烂泥里自己走路。工厂区的年轻人排队考它的修理工，合同满八年出去，本地几家厂抢着要。"
+      en: "The 3rd Logistics Regiment is in the Iron Square District of Kolmikosk, its stores on a railway siding next door to the special steelworks. It repairs armoured vehicles for [[mil_smfhnc]] and [[mil_8xne93]] and stocks the mountain passes before the snow. The joint forces' unmanned transport battalion is here, with instructors hired away from forestry companies, who know best how a machine finds its own way through mud. Young people from the works district queue to train as its mechanics, and after an eight-year contract the local factories fight over them."
+
+  - id: mil_kd66w7
+    state: div_jxthx2
+    parent: mil_161dbn
+    type: other
+    names: {zh: "联盟军事学院", en: "Union Military Academy", art-x-halvic: "Liidu Sotakool", art-x-meersk: "Unie-Krijgsschool"}
+    founded: "2020"
+    hq: poi_tmgsmh
+    garrisons: [poi_tmgsmh]
+    strength: 600
+    commander:
+      title: {zh: "院长", en: "Commandant"}
+      name: {zh: "阿尔沃·豪盖斯泰", en: "Arvo Haugeste"}
+    offices:
+      - title: {zh: "教务长", en: "Dean of Studies"}
+        name: {zh: "埃里卡·阿利卡莱宁", en: "Eerika Allikalainen"}
+      - title: {zh: "学员总队长", en: "Commander of the Cadets"}
+        name: {zh: "埃法·吕特费尔德", en: "Eva Lütteveld"}
+      - title: {zh: "军史教研室主任", en: "Head of Military History"}
+        name: {zh: "维伯·卡尔尤莱宁", en: "Wiebe Kaljulainen"}
+    motto: {zh: "先学会听懂别人的口音", en: "First learn to follow each other's accents"}
+    equipment:
+      zh: "训练用步枪和轻型装甲车，兵棋推演中心，四架教练无人机编队，一座三十米高的攀岩塔。"
+      en: "Training rifles and light armoured vehicles, a war-gaming centre, four flights of training drones and a climbing tower thirty metres high."
+    notes:
+      zh: "军事学院 2020 年并入王家陆军学校，在城西林中一座旧肺病疗养院里开学，培养陆、空、网络和航天各军种的军官，海军军官另在西尼拉海的[[poi_kyvgwg]]读。学制四年，头两届因为部队缺军官，三年就提前毕业。每年招一百五十名学员，四国按人口分名额，雷冯 2027 年入盟以后才有份，现任院长却正是一位雷冯人。必修课里有一门叫「共同的败仗」，由各国教员轮流讲本国输掉的战役，堤坝战争那一周王国和共和国的学员要对调立场写报告。毕业典礼上帽子不抛，因为第一届抛上去的帽子有十九顶挂在了椴树上，至今还有两顶没拿下来。"
+      en: "The Academy opened in 2020, when it absorbed the Royal Army School, in a former lung sanatorium in the woods west of the city, and trains officers for the army, air, cyber and space forces; naval officers go to [[poi_kyvgwg]] at Sinilahe. The course lasts four years, though the first two classes were let out after three because the forces were short of officers. It takes 150 cadets a year, places being shared among the four states by population. Revon has had its share only since it joined in 2027, yet the present commandant comes from there. One compulsory course is called Our Common Defeats: teachers from each state lecture on the battles their own side lost, and in the week on the Dike War cadets from the kingdom and the republic must each write their paper from the other's position. Caps are not thrown at graduation, because nineteen of the first year's caught in the lime trees and two are still up there."
+
+  - id: mil_0kpg89
+    state: div_jxthx2
+    type: fleet
+    names: {zh: "联盟联合舰队", en: "Union Joint Fleet", art-x-halvic: "Liidu Laivasto", art-x-meersk: "Unievloot"}
+    aliases: {zh: ["联合舰队"], en: ["Joint Fleet"]}
+    founded: "2019"
+    hq: poi_a8kb0d
+    garrisons: [poi_pmt2zh, poi_a8kb0d, poi_eyx96w, poi_7hhpax, poi_2p1b79, poi_z4yfwd]
+    strength: 37000
+    commander:
+      title: {zh: "司令", en: "Commander-in-Chief"}
+      name: {zh: "西格内·卡亚卡宁", en: "Signe Kajakanen"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander-in-Chief"}
+        name: {zh: "道韦·利赫廷加", en: "Douwe Lichtinga"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "弗劳克·埃丁加", en: "Frauke Eddinga"}
+      - title: {zh: "作战处处长", en: "Head of Fleet Operations"}
+        name: {zh: "拉纳尔·许尔凯凯宁", en: "Rannar Hylkekainen"}
+      - title: {zh: "技术与修理处处长", en: "Head of Engineering and Repair"}
+        name: {zh: "西尔帕·普塞佩宁", en: "Sirpa Puusepänen"}
+      - title: {zh: "军医长", en: "Fleet Surgeon"}
+        name: {zh: "哈拉·萨马尔西尔德", en: "Halla Sammalsild"}
+      - title: {zh: "军士长", en: "Fleet Master Chief Petty Officer"}
+        name: {zh: "乌尔霍·内梅莱宁", en: "Urho Nemelainen"}
+    motto: {zh: "四桨同起", en: "All four oars together"}
+    ranks:
+      - {zh: "水兵", en: "Seaman"}
+      - {zh: "上等水兵", en: "Leading Seaman"}
+      - {zh: "下士", en: "Petty Officer Third Class"}
+      - {zh: "中士", en: "Petty Officer Second Class"}
+      - {zh: "上士", en: "Petty Officer First Class"}
+      - {zh: "军士长", en: "Chief Petty Officer"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Ensign"}
+      - {zh: "中尉", en: "Sub-Lieutenant"}
+      - {zh: "上尉", en: "Lieutenant"}
+      - {zh: "少校", en: "Lieutenant Commander"}
+      - {zh: "中校", en: "Commander"}
+      - {zh: "上校", en: "Captain"}
+      - {zh: "准将", en: "Commodore"}
+      - {zh: "少将", en: "Rear Admiral"}
+      - {zh: "中将", en: "Vice Admiral"}
+      - {zh: "上将", en: "Admiral"}
+    uniform:
+      zh: "藏青双排扣，金色袖环，白顶大檐帽，帽徽是锚和四弧环；左臂盟徽臂章，右臂是本人国籍的小国旗。"
+      en: "Navy-blue double-breasted dress with gold sleeve rings and a white-topped peaked cap whose badge is an anchor within a ring of four arcs; the Union badge on the left sleeve and a small flag of the wearer's own country on the right."
+      prompt: "the Union navy's dark navy-blue double-breasted uniform with gold buttons and gold sleeve rings, a white-topped peaked cap with a small gold anchor badge, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars"
+    equipment:
+      zh: "两艘由直升机航母改成的无人机母舰、四艘驱逐舰、八艘护卫舰（一艘编在第 3 舰队，另有一艘从第 2 舰队借去）、六艘常规潜艇、三艘大型补给舰、三艘破冰船、约四十艘巡逻舰艇和无人艇，另有海上巡逻机、直升机和一批无人潜航器。没有核动力舰艇，也没有核武器。"
+      en: "Two drone carriers converted from helicopter carriers, four destroyers, eight frigates (one belongs to the 3rd Fleet, which has another on loan from the 2nd), six conventional submarines, three large replenishment ships, three icebreakers, about 40 patrol craft and unmanned vessels, maritime patrol aircraft, helicopters and a number of unmanned submersibles. No nuclear-powered ships and no nuclear weapons."
+    notes:
+      zh: "联合舰队是联盟最大的一支部队，2019 年由韦拉马、斯特罗姆兰和法尔肯诺德三国海军合并而成，司令部在西尼拉海旧炮台后面。它护着三千公里海岸、外海的风机和海底电缆，也和美国太平洋方面每年演习一次。驻在罗德克利弗的[[mil_1g6tyk]]作战上听它指挥，但隶属共和国境内的编制，由共和国一侧的基地供养。军舰的名字绕开国王和总统：驱逐舰叫「北风」「东风」「南风」「西风」，护卫舰用四国灯塔和海岬的名字，每国两艘，潜艇用鱼名。2047 年 11 月韦拉马和斯特罗姆兰两国的海岸警卫队在卡里海峡外对峙九天，舰队奉命一艘也不许出港，舰上两国的水兵照旧同桌吃饭。舰艇订单按国家分份额的旧账年年要算，不过十艘里总有六七艘在北边的劳达萨塔姆下水。"
+      en: "The Joint Fleet is the Union's largest force. It was formed in 2019 out of the navies of Vellamaa, Stroomland and Valkenoord, and its headquarters stands behind the old battery at Sinilahe. It guards 3,000 kilometres of coast, the offshore wind farms and the undersea cables, and holds a yearly exercise with the Americans in the Pacific. [[mil_1g6tyk]] at Roodeklif takes its operational orders from here, although it is listed among the forces in the republic and kept by the bases there. Kings and presidents are left out of the ships' names: the destroyers are North Wind, East Wind, South Wind and West Wind, the frigates carry the names of lighthouses and capes, two from each state, and the submarines those of fish. When the coast guards of Vellamaa and Stroomland faced each other outside the Kari Strait for nine days in November 2047, the fleet was ordered to keep every ship in harbour, and sailors from both states went on eating at the same tables. How to share the building orders among the states is argued over every year, though six or seven ships in ten are still launched up the coast at Raudasatam."
+
+  - id: mil_hgstee
+    state: div_jxthx2
+    parent: mil_0kpg89
+    type: fleet
+    names: {zh: "联盟第1舰队", en: "Union 1st Fleet", art-x-halvic: "1. Laivasto", art-x-meersk: "Eerste Vloot"}
+    aliases: {zh: ["联盟第 1 舰队"]}
+    founded: "2020"
+    hq: poi_pmt2zh
+    zone: [div_237b6t, div_57e4z0, div_qy0dwq, div_kwqvrb, div_m2yg3f, div_w4a7h2, div_6x14ar, div_ygx4s3]
+    colour: "#2F6690"
+    garrisons: [poi_pmt2zh]
+    strength: 9000
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "伊茨克·罗布斯特拉", en: "Jitske Robstra"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "基莫·豪盖宁", en: "Kimmo Haugenen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "凯雷·托尔内内姆", en: "Kaire Tornenem"}
+      - title: {zh: "无人系统处处长", en: "Head of Unmanned Systems"}
+        name: {zh: "芬·斯托尔肯诺格", en: "Finn Storkenoog"}
+    motto: {zh: "西风里站稳", en: "Steady in the west wind"}
+    equipment:
+      zh: "两艘无人机母舰、四艘驱逐舰、四艘护卫舰、三艘大型补给舰和十二艘大型无人水面艇。"
+      en: "Two drone carriers, four destroyers, four frigates, three large replenishment ships and twelve large unmanned surface vessels."
+    notes:
+      zh: "第 1 舰队守西尼拉海以南的西海岸，直到王国与大公国的海界，主力泊在蓝港区。凡是远航都由它出船：每年夏天和美国人在北太平洋演习，隔年去一次加利福尼亚，2022 年头一批维和人员也是它送到安巴罗的。两艘无人机母舰「仲夏」号和「潮汐」号原是韦拉马和斯特罗姆兰各自造的直升机航母，改装以后甲板一样长，可两边的老水兵都说自己那艘跑得快。舰队的十二艘大型无人艇平时跟着护卫舰看守海缆，渔民起初嫌它们不会挥手，后来厂家给加了一盏会闪的灯。"
+      en: "The 1st Fleet holds the west coast from Sinilahe south to the sea boundary with the grand duchy, and its main strength lies in the Blue Harbour District. Long voyages are its business: the summer exercise with the Americans in the North Pacific, a visit to California every other year, and in 2022 the first peacekeepers for Ambaro. Its two drone carriers, Midsummer and Tide, were built as helicopter carriers, one by Vellamaa and one by Stroomland; since conversion their decks are the same length, but the old hands from each side still say theirs is the faster. The twelve large unmanned vessels usually go with the frigates to watch the cables. Fishermen complained at first that they never waved, so the makers added a lamp that blinks."
+
+  - id: mil_r7qy2s
+    state: div_jxthx2
+    parent: mil_hgstee
+    type: flotilla
+    names: {zh: "联盟第11驱逐舰支队", en: "Union 11th Destroyer Flotilla"}
+    aliases: {zh: ["联盟第 11 驱逐舰支队"]}
+    founded: "2020"
+    hq: poi_pmt2zh
+    garrisons: [poi_pmt2zh]
+    strength: 2600
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "阿尔恩德·布鲁尔森", en: "Arnd Broersen"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "利内阿·拉亚科斯克", en: "Linnea Rajakosk"}
+      - title: {zh: "「仲夏」号无人机母舰舰长", en: "Commanding Officer of the drone carrier Midsummer"}
+        name: {zh: "陶里·瓦赫泰尔萨尔姆", en: "Tauri Vahtersalm"}
+    motto: {zh: "四面来风", en: "Winds from all four quarters"}
+    equipment:
+      zh: "「北风」「东风」「南风」「西风」四艘驱逐舰，「仲夏」「潮汐」两艘无人机母舰，舰载攻击和侦察无人机约六十架。"
+      en: "The destroyers North Wind, East Wind, South Wind and West Wind, the drone carriers Midsummer and Tide, and about sixty shipborne strike and reconnaissance drones."
+    notes:
+      zh: "第 11 驱逐舰支队是舰队里吨位最重的一支，两艘母舰掉头时要用四条拖船，港里的孩子把这一天当节日。四艘驱逐舰的舰员混编，舰长的国籍每三年轮一次，规矩里唯独没有写厨师，所以「南风」号十年来一直是大公国的厨子，别的舰常找借口靠过去。支队的防空导弹与[[mil_1n61xm]]的陆基雷达联网，演习时舰上能看见内陆的靶机。2049 年预算迟到，「东风」号少开了四十天，舰员帮市里修好了整条防波堤的栏杆。"
+      en: "The 11th Destroyer Flotilla has the heaviest ships in the fleet; it takes four tugs to turn one of the carriers, and the children of the port treat the day as a holiday. Crews of the four destroyers are mixed and the captains' nationality rotates every three years. The rules forgot the cooks, so for ten years South Wind has had one from the grand duchy and the other ships find excuses to come alongside. The flotilla's air defence missiles are linked to the land radars of [[mil_1n61xm]], and in exercises the ships can see target drones far inland. When the 2049 budget came late, East Wind lost forty days at sea and her crew mended the railings along the whole breakwater for the city."
+
+  - id: mil_scgtea
+    state: div_jxthx2
+    parent: mil_hgstee
+    type: flotilla
+    names: {zh: "联盟第12护卫舰支队", en: "Union 12th Frigate Flotilla"}
+    aliases: {zh: ["联盟第 12 护卫舰支队"]}
+    founded: "2020"
+    hq: poi_pmt2zh
+    garrisons: [poi_pmt2zh]
+    strength: 2400
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "马里特·海尔米拉海", en: "Marit Helmilahe"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "耶瑟·穆尔曼", en: "Jesse Moerman"}
+      - title: {zh: "「卡里」号护卫舰舰长", en: "Commanding Officer of the frigate Kari"}
+        name: {zh: "海因戈·扎菲索贾", en: "Haingo Zafisoja"}
+    motto: {zh: "电缆在我们脚下", en: "The cables run beneath us"}
+    equipment:
+      zh: "「卡里」「红崖」「灯火角」「冰岬」四艘护卫舰，八艘大型无人水面艇，每艘护卫舰带一架直升机和两架无人直升机。"
+      en: "The frigates Kari, Roodeklif, Vuurhoek and Jäänem, eight large unmanned surface vessels, and for each frigate one helicopter and two unmanned ones."
+    notes:
+      zh: "第 12 护卫舰支队每天至少有一艘舰在外海，路线大致沿着从梅里内姆铺出去的海缆走。2033 年一艘无主的拖锚船在一夜之间刮断两条电缆，全岛西半边断网十一个小时，此后支队就有了一张谁也不许外借的电缆图。护卫舰每次出海六周，回来以后两套舰员轮换，家属楼里因此有一半人家总在收行李。两艘护卫舰 2049 年停在坞里等零件等了五个月，「红崖」号的舰员索性把整艘船的油漆自己刷了一遍。"
+      en: "The 12th Frigate Flotilla has at least one ship at sea every day, roughly along the cables that run out from Merinem. In 2033 a drifting ship dragging her anchor cut two of them in one night and the western half of the island was offline for eleven hours; since then the flotilla has had a cable chart that nobody may borrow. A frigate goes out for six weeks and two crews take turns, so half the flats in the family quarters are always packing. Two frigates waited five months in dock for parts in 2049, and the crew of Roodeklif repainted the whole ship themselves."
+
+  - id: mil_0356bb
+    state: div_jxthx2
+    parent: mil_hgstee
+    type: flotilla
+    names: {zh: "联盟第13补给支队", en: "Union 13th Replenishment Flotilla"}
+    aliases: {zh: ["联盟第 13 补给支队"]}
+    founded: "2020"
+    hq: div_cnpwp7
+    strength: 2100
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "哈尔门·克兰曼", en: "Harmen Kraanman"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "韦诺·莱佩萨尔姆", en: "Vieno Leppesalm"}
+      - title: {zh: "「霍佩湖」号补给舰舰长", en: "Commanding Officer of the replenishment ship Hopejärv"}
+        name: {zh: "尼克拉斯·约塞宁", en: "Niklas Jousenen"}
+    motto: {zh: "没有我们，谁也走不远", en: "Without us nobody gets far"}
+    equipment:
+      zh: "「霍佩湖」「弗卢特河」「长湖」三艘大型补给舰，两艘油船，一艘修理舰和六艘港内驳船。"
+      en: "The large replenishment ships Hopejärv, Vloet and Long Lake, two tankers, a repair ship and six harbour lighters."
+    notes:
+      zh: "第 13 补给支队驻劳达萨塔姆的锚湾区，因为那里有港口的油库、菜市和修船厂，司令部的人说这是为了效率，支队的人说是为了离西尼拉海远一点。一艘补给舰装满时带着一万吨燃料和够两千人吃四十天的冷冻食品，在十二级风里能同时给两艘驱逐舰加油。安巴罗围城之后，「弗卢特河」号替[[mil_pjfpha]]运过两次药品和净水设备。港口的吊车工分得清三艘船的汽笛，最闷的那一声是「长湖」号。"
+      en: "The 13th Replenishment Flotilla lies in Anchor Bay at Raudasatam, for the sake of the port's tank farm, vegetable market and repair yards. Headquarters calls that efficiency; the flotilla says it is to keep a distance from Sinilahe. A full replenishment ship carries 10,000 tonnes of fuel and frozen food for 2,000 people for forty days, and can refuel two destroyers at once in heavy weather. After the siege of Ambaro, Vloet twice carried medicines and water purifiers for [[mil_pjfpha]]. The crane drivers can tell the three ships by their sirens, and the deepest note is Long Lake's."
+
+  - id: mil_wwz9kf
+    state: div_jxthx2
+    parent: mil_0kpg89
+    type: fleet
+    names: {zh: "联盟第2舰队", en: "Union 2nd Fleet", art-x-halvic: "2. Laivasto", art-x-meersk: "Tweede Vloot"}
+    aliases: {zh: ["联盟第 2 舰队"]}
+    founded: "2020"
+    hq: div_dwd5ac
+    zone: [div_dhvzj5, div_47qvap, div_grckrb]
+    colour: "#5F8FA8"
+    garrisons: [poi_7hhpax]
+    strength: 6800
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "哈拉尔德·马格努森", en: "Harald Magnusen"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "莱马·西尼卡里", en: "Laima Sinikari"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "林瑟·斯泰内马", en: "Rinse Steenema"}
+      - title: {zh: "地方联络处处长", en: "Head of Community Liaison"}
+        name: {zh: "雷塔·韦尔科拉海", en: "Reetta Verkkolahe"}
+    motto: {zh: "冬天也出海", en: "To sea in winter too"}
+    equipment:
+      zh: "三艘护卫舰（一艘常年借给第 3 舰队）、四艘水声监视船、三艘破冰船、七艘冰区巡逻舰和一批反潜无人艇，岸上有十一套海底声呐阵的接收站。"
+      en: "Three frigates (one always on loan to the 3rd Fleet), four acoustic surveillance ships, three icebreakers, seven ice-class patrol ships, a number of anti-submarine unmanned vessels, and on shore the receiving stations of eleven seabed sonar arrays."
+    notes:
+      zh: "第 2 舰队管西尼拉海以北的海面，从劳达萨塔姆一直到雷冯的海界，任务是听潜艇、护北方航道、在冰里开路。它不能把船派进雷冯自己的港口常驻，只在波希萨塔姆封冻时应邀去破冰，每次都由州政府发一份请柬。许尔耶兰德的港湾从不封冻，舰队 1930 年代的老码头就是为此选在这里的。城里人口一成多是水兵和家属，舰队把夜航改到不考试的星期，又和市政府合办冬天的电影周。反潜数据同时送往[[mil_1g6tyk]]，东西两边听到的是同一头鲸还是两艘潜艇，常常要争上一天。"
+      en: "The 2nd Fleet looks after the sea north of Sinilahe, from Raudasatam to the boundary with Revon. It listens for submarines, guards the northern sea route and breaks ice. It may not base ships in Revon's own harbours and goes in only by invitation when Pohisatam freezes; each time the canton sends a written one. Hyljerand's harbour never freezes, which is why the old quays were built here in the 1930s. Sailors and their families are more than a tenth of the town, so the fleet moves its night flying away from examination weeks and runs the winter film week with the city hall. Its acoustic data also goes to [[mil_1g6tyk]], and whether the two coasts have heard one whale or two submarines can take a day's argument."
+
+  - id: mil_b14wrj
+    state: div_jxthx2
+    parent: mil_wwz9kf
+    type: flotilla
+    names: {zh: "联盟第21护卫舰支队", en: "Union 21st Frigate Flotilla"}
+    aliases: {zh: ["联盟第 21 护卫舰支队"]}
+    founded: "2020"
+    hq: poi_7hhpax
+    garrisons: [poi_7hhpax]
+    strength: 2200
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "桑泰里·索图兰德", en: "Santeri Souturand"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "塔马拉·芬森", en: "Tamara Finnsen"}
+      - title: {zh: "支队军士长", en: "Flotilla Chief Petty Officer"}
+        name: {zh: "韦利·佩莱凯宁", en: "Veli Pöllökainen"}
+    motto: {zh: "看得见最后一座灯塔", en: "Within sight of the last lighthouse"}
+    equipment:
+      zh: "「海豹礁」「北堤」「光屿」三艘护卫舰，轮流借一艘给第 3 舰队，四艘冰区巡逻舰，舰载直升机和无人直升机共九架。"
+      en: "The frigates Seal Skerry, Noorddiek and Lichtoog, which take turns on loan to the 3rd Fleet, four ice-class patrol ships and nine shipborne helicopters, crewed and unmanned."
+    notes:
+      zh: "第 21 护卫舰支队在北方航道的入口值班，过往的货船十艘里有九艘先看见它，再看见岸。护卫舰的舰首比第 12 支队的厚四厘米，舵叶也加了护板，冬天舰桥外面的冰要用木槌敲。2041 年一艘散货船在海豹礁外断电漂流，「海豹礁」号在九米浪里拖了它三十一个小时，二十二名船员全部上岸。支队的冰球队连续四年赢下全舰队的奖杯，第 11 支队要求查守门员的合同。"
+      en: "The 21st Frigate Flotilla keeps watch at the entrance to the northern sea route, and nine cargo ships in ten sight it before they sight land. Its frigates have bows four centimetres thicker than those of the 12th Flotilla and guards on their rudders, and in winter the ice on the bridge wings is knocked off with wooden mallets. In 2041 a bulk carrier lost power and drifted off the seal skerries; Seal Skerry towed her for thirty-one hours in nine-metre seas and all twenty-two of her crew came ashore. The flotilla's ice hockey team has won the fleet cup four years running, and the 11th Flotilla has asked to see the goalkeeper's contract."
+
+  - id: mil_f3r2r0
+    state: div_jxthx2
+    parent: mil_wwz9kf
+    type: flotilla
+    names: {zh: "联盟第22反潜支队", en: "Union 22nd Anti-Submarine Flotilla"}
+    aliases: {zh: ["联盟第 22 反潜支队"]}
+    founded: "2020"
+    hq: poi_7hhpax
+    garrisons: [poi_7hhpax]
+    strength: 1900
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "斯尧克耶·巴艾斯马", en: "Sjoukje Baaisma"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "约埃尔·基尔卡宁", en: "Joel Kirkanen"}
+      - title: {zh: "声学分析室主任", en: "Head of Acoustic Analysis"}
+        name: {zh: "伊尔塔·苏穆萨尔姆", en: "Ilta Sumusalm"}
+    motto: {zh: "安静，我们在听", en: "Quiet, we are listening"}
+    equipment:
+      zh: "四艘双体水声监视船、十六艘反潜无人水面艇、三十余台滑翔潜航器，十一套海底声呐阵。"
+      en: "Four twin-hulled acoustic surveillance ships, sixteen unmanned anti-submarine vessels, some thirty underwater gliders and eleven seabed sonar arrays."
+    notes:
+      zh: "反潜支队是全舰队最安静的一支，监视船上不许穿硬底鞋，厨房用木勺。它在北海面拖着两公里长的听音缆慢慢走，把录下的声音和西尼拉海[[poi_g9h93y]]的档案比对，再决定要不要叫直升机。真正的外国潜艇一年也听不到几次，听得最多的是冰裂、地震和须鲸。2038 年起它和研究所一起替航运公司发布鲸群位置，货船因此绕路，撞鲸的事故少了一半。退伍的声呐员有不少去了录音棚和助听器公司。"
+      en: "The 22nd is the quietest unit in the fleet: no hard soles on board the surveillance ships, and wooden spoons in the galley. It creeps across the northern waters towing listening cables two kilometres long, compares what it hears with the archive of [[poi_g9h93y]] in Sinilahe, and then decides whether to call a helicopter. A real foreign submarine is heard only a few times a year; mostly it is cracking ice, earthquakes and fin whales. Since 2038 it has worked with the institute to give shipping lines the position of whale herds, cargo ships go round them, and collisions have halved. Many of its former sonar operators now work in recording studios and for makers of hearing aids."
+
+  - id: mil_ctz41a
+    state: div_jxthx2
+    parent: mil_wwz9kf
+    type: flotilla
+    names: {zh: "联盟第23破冰巡逻支队", en: "Union 23rd Icebreaking Patrol Flotilla"}
+    aliases: {zh: ["联盟第 23 破冰巡逻支队"]}
+    founded: "2021"
+    hq: div_x1yq11
+    strength: 1400
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "希拉尔·约盖莱宁", en: "Hillar Jogelainen"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "塞尔马·梅特索凯宁", en: "Selma Metsokainen"}
+      - title: {zh: "冰情室主任", en: "Head of the Ice Office"}
+        name: {zh: "劳里·屈尔梅索", en: "Lauri Kylmesoo"}
+    motto: {zh: "路是压出来的", en: "The way is made by leaning on it"}
+    equipment:
+      zh: "「冬至」「归光」「白夜」三艘破冰船，三艘冰区巡逻舰，两架冰情侦察无人机和一套浮标网。"
+      en: "The icebreakers Solstice, Returning Light and White Night, three ice-class patrol ships, two ice reconnaissance drones and a network of buoys."
+    notes:
+      zh: "第 23 支队的灰色破冰船泊在卡拉冯的鱼港区，和拖网船挤一个港池，[[mil_z4wp9j]]的指挥楼就在旁边。十二月到四月它在北海岸开出一条四十米宽的水道，让雷冯的波希萨塔姆和耶内姆不断货。冰情室每天早上六点发布一张冰图，渔民、货船和雷冯的学校校车都看它。中立议定书准许雷冯公民参加民事性质的破冰，所以这里的雷冯人比别的海上单位多。夏天三艘船轮流进坞，其余的去拖冰山和修浮标。"
+      en: "The grey icebreakers of the 23rd Flotilla share a basin with the trawlers in Kalavuon's Fish Harbour District, next to the command building of [[mil_z4wp9j]]. From December to April they keep a channel forty metres wide open along the north coast, so that Pohisatam and Jäänem in Revon do not run short. At six every morning the ice office issues a chart that is read by fishermen, by cargo ships and by the school buses of Revon. The neutrality protocol allows citizens of Revon to take part in icebreaking, which counts as civil work, so there are more of them here than in the fleet's other units. In summer the three ships take turns in dock while the rest tow icebergs and mend buoys."
+
+  - id: mil_vwk9jg
+    state: div_jxthx2
+    parent: mil_0kpg89
+    type: flotilla
+    names: {zh: "联盟潜艇部队", en: "Union Submarine Force", art-x-halvic: "Allvelaivasto", art-x-meersk: "Onderwatervloot"}
+    founded: "2020"
+    hq: poi_eyx96w
+    garrisons: [poi_eyx96w]
+    strength: 3400
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "阿赫蒂·哈尼兰德", en: "Ahti Hanirand"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "福尔克马尔·德斯特尔", en: "Folkmar de Steur"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "奥克耶·瓦尔费马", en: "Aukje Warfema"}
+      - title: {zh: "艇员训练中心主任", en: "Head of the Submarine School"}
+        name: {zh: "海尔卡·泰德雷宁", en: "Helka Tedrenen"}
+    motto: {zh: "不说去了哪里", en: "We do not say where we have been"}
+    equipment:
+      zh: "六艘常规动力潜艇，采用固态电池，可在水下连续航行五周；十四台大型无人潜航器；一艘潜艇救生船。"
+      en: "Six conventional submarines with solid-state batteries, able to stay under for five weeks; fourteen large unmanned submersibles; and a submarine rescue ship."
+    notes:
+      zh: "潜艇部队住在劳达萨塔姆西北礁石间凿出的洞库里，从海上只看得见一道水泥门。六艘艇守着海底电缆、采矿区和航道，出海的日期连家属也只知道一个星期。艇上两个人轮流睡一张铺，斯特罗姆兰议会 2034 年为隐私问题质询了整整一个下午，结果是给铺位加了帘子。拖网偶尔会挂上潜艇，2043 年起不问缘由照断口赔网，县里人把这笔钱叫作「鲸鱼费」。训练中心有一座二十米深的逃生水塔，中学生春天可以来试潜，报名要排两年。"
+      en: "The Submarine Force lives in a harbour cut into the rock among the skerries north-west of Raudasatam; from the sea all one sees is a concrete door. Its six boats watch the cables, the mining grounds and the sea lanes, and even families learn a sailing date only a week ahead. On board, two people take turns in one berth. In 2034 the parliament of Stroomland spent a whole afternoon on whether that was decent, and the berths were given curtains. A trawl sometimes catches on a submarine, and since 2043 the force has paid for the net by the length of the tear, no questions asked. In the county they call it the whale fee. The submarine school has an escape tower twenty metres deep, and in spring secondary pupils may try it; the waiting list is two years long."
+
+  - id: mil_vayg60
+    state: div_jxthx2
+    parent: mil_vwk9jg
+    type: flotilla
+    names: {zh: "联盟第1潜艇支队", en: "Union 1st Submarine Flotilla"}
+    aliases: {zh: ["联盟第 1 潜艇支队"]}
+    founded: "2020"
+    hq: poi_eyx96w
+    garrisons: [poi_eyx96w]
+    strength: 1500
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "埃尔马·苏拉", en: "Elma Suula"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "梅诺·艾克斯特拉", en: "Menno Eikstra"}
+      - title: {zh: "「狼鱼」号潜艇艇长", en: "Commanding Officer of the submarine Wolffish"}
+        name: {zh: "拉斯穆斯·卡亚凯拉", en: "Rasmus Kajakela"}
+    motto: {zh: "慢一点，深一点", en: "A little slower, a little deeper"}
+    equipment:
+      zh: "「梭鱼」「鲟鱼」「鳗鱼」「狼鱼」四艘潜艇，每艇三十二人，另有两套轮换艇员。"
+      en: "The submarines Pike, Sturgeon, Eel and Wolffish, each with a crew of thirty-two, and two spare crews."
+    notes:
+      zh: "第 1 潜艇支队有四艘艇，常年保持一艘在外海、一艘待命。「梭鱼」号是最老的一艘，2029 年下水，潜望镜把手上缠着第一任艇长夫人织的毛线套，换过三次，花样没变。艇员按规矩不谈任务，酒馆里的人因此只问他们吃了什么。支队每年和[[mil_f3r2r0]]互相捉一次迷藏，输的一方把对方的旗在自己食堂里挂一个月。"
+      en: "The 1st Submarine Flotilla has four boats, and all year round keeps one at sea and one at short notice. Pike, launched in 2029, is the oldest; her periscope handles wear woollen covers first knitted by the wife of her first captain, renewed three times since in the same pattern. Crews do not talk about their patrols, so in the pubs people only ask them what they ate. Once a year the flotilla plays hide and seek with [[mil_f3r2r0]], and the loser hangs the other's flag in its own mess for a month."
+
+  - id: mil_q31cf6
+    state: div_jxthx2
+    parent: mil_vwk9jg
+    type: flotilla
+    names: {zh: "联盟第2潜艇支队", en: "Union 2nd Submarine Flotilla"}
+    aliases: {zh: ["联盟第 2 潜艇支队"]}
+    founded: "2031"
+    hq: poi_eyx96w
+    garrisons: [poi_eyx96w]
+    strength: 1300
+    commander:
+      title: {zh: "支队长", en: "Flotilla Commander"}
+      name: {zh: "加雷尔特·费曼", en: "Garrelt Veerman"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Flotilla Commander"}
+        name: {zh: "克里斯泰尔·皮尔韦宁", en: "Kristel Pilvenen"}
+      - title: {zh: "无人潜航器队队长", en: "Commander of the Unmanned Submersible Unit"}
+        name: {zh: "伊里斯·范布滕贝克", en: "Iris van Butenbeek"}
+    motto: {zh: "人回来，机器再下去", en: "People come home, machines go down again"}
+    equipment:
+      zh: "「灯笼鱼」「安康鱼」两艘潜艇，十四台大型无人潜航器，潜艇救生船「回声」号。"
+      en: "The submarines Lanternfish and Anglerfish, fourteen large unmanned submersibles and the submarine rescue ship Echo."
+    notes:
+      zh: "第 2 潜艇支队 2031 年为无人潜航器而组建，两艘艇的鱼雷舱改成了放机器的库房。无人潜航器一次能在海底待九十天，巡看电缆，也替联盟渔业署数过鳕鱼，数出来的结果比渔民说的少，又比科学家说的多。救生船「回声」号同王国、大公国的海上搜救站联网，2044 年从一艘沉没的采矿驳船里救出过七个人。支队里的工程师和军官人数一样多，会议上谁先发言靠抛硬币。"
+      en: "The 2nd Submarine Flotilla was formed in 2031 around its unmanned craft, and the torpedo rooms of its two boats were turned into hangars for machines. An unmanned submersible can stay on the seabed for ninety days. They inspect the cables, and once counted cod for the Union Fisheries Agency; the total was lower than the fishermen's and higher than the scientists'. The rescue ship Echo is linked to the coast rescue stations of the kingdom and the grand duchy, and in 2044 she brought seven people out of a sunken mining barge. The flotilla has as many engineers as officers, and who speaks first at meetings is decided by tossing a coin."
+
+  - id: mil_qsw57k
+    state: div_jxthx2
+    parent: mil_0kpg89
+    type: air_command
+    names: {zh: "联盟海军航空兵", en: "Union Naval Aviation", art-x-halvic: "Liidu Merelento", art-x-meersk: "Unie-Seevliegers"}
+    founded: "2020"
+    hq: poi_2p1b79
+    garrisons: [poi_2p1b79, poi_7hhpax]
+    strength: 4000
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "因格堡·范艾肯诺格", en: "Ingeborg van Eikenoog"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "库尔达尔·凯斯凯宁", en: "Kuldar Keskenen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "费德·里茨特拉", en: "Fedde Rietstra"}
+      - title: {zh: "飞行安全官", en: "Chief of Flight Safety"}
+        name: {zh: "埃伊尼·兰皮莱宁", en: "Eini Lampilainen"}
+    motto: {zh: "低飞，看清楚", en: "Fly low and look properly"}
+    equipment:
+      zh: "十架海上巡逻机、十八架高空长航时无人机、三十四架直升机，以及舰载无人机约六十架的维修保障。"
+      en: "Ten maritime patrol aircraft, eighteen long-endurance drones, thirty-four helicopters, and the maintenance of about sixty shipborne drones."
+    notes:
+      zh: "海军航空兵的司令部在梅里内姆城东的海军航空站，两个联队一南一北，南边飞巡逻机，北边飞直升机。它的飞行员和[[mil_awret1]]在同一所学校开始学，后来分开，一方嫌另一方飞得太低，另一方嫌对方没见过浪。它每年参加约三百次海上搜救，直升机上的绞车手比飞行员出名。航线遇上利夫兰德海滩的度假季要抬高二百米，这是它和当地旅馆协会签过字的协议。"
+      en: "Naval Aviation has its headquarters at the naval air station east of Merinem and two wings, patrol aircraft in the south and helicopters in the north. Its pilots begin in the same school as those of [[mil_awret1]] and then part company, one side thinking the other flies too low, the other that its critics have never seen a wave. It takes part in about 300 sea rescues a year, and its winchmen are better known than its pilots. In the holiday season its aircraft must keep 200 metres higher over the beaches of Liivrand, under an agreement signed with the hotel keepers' association."
+
+  - id: mil_a58hfg
+    state: div_jxthx2
+    parent: mil_qsw57k
+    type: regiment
+    names: {zh: "联盟第1海航联队", en: "Union 1st Naval Air Wing"}
+    aliases: {zh: ["联盟第 1 海航联队"]}
+    founded: "2020"
+    hq: poi_2p1b79
+    garrisons: [poi_2p1b79]
+    strength: 1700
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "阿尼·凯沃宁", en: "Anni Kaivonen"}
+    offices:
+      - title: {zh: "副联队长", en: "Deputy Wing Commander"}
+        name: {zh: "阿布尔·盖尔布兰德森", en: "Abel Gerbrandsen"}
+      - title: {zh: "维修大队大队长", en: "Commander of the Maintenance Group"}
+        name: {zh: "米卡·基尔韦凯宁", en: "Miika Kirvekainen"}
+    motto: {zh: "十四个小时也不眨眼", en: "Fourteen hours without blinking"}
+    equipment:
+      zh: "十架四发海上巡逻机、十八架高空长航时无人机，声呐浮标和反舰导弹。"
+      en: "Ten four-engined maritime patrol aircraft, eighteen long-endurance drones, sonar buoys and anti-ship missiles."
+    notes:
+      zh: "第 1 海航联队从梅里内姆起飞，巡逻机最远飞到两千公里外，一趟十四个小时，机上的烤箱是全联队最受爱护的设备。鳕鱼之冬期间舰艇不许出港，它的无人机是联盟唯一获准在卡里海峡上空拍照的眼睛，照片每两小时发给理事会和两国政府各一份，内容完全相同。联队也替渔业署查非法拖网，替气象局飞冬季风暴。盐雾伤飞机，维修大队每天用淡水冲洗十架飞机，冲下来的水浇了一片长得很好的草坪。"
+      en: "The 1st Naval Air Wing flies from Merinem. Its patrol aircraft go out as far as 2,000 kilometres on trips of fourteen hours, and the oven on board is the best cared-for equipment in the wing. When ships were confined to harbour in the Cod Winter, its drones were the only eyes the Union allowed over the Kari Strait; every two hours the same pictures went to the Council and to both governments. The wing also looks for illegal trawling for the Fisheries Agency and flies into winter storms for the weather service. Salt spray is hard on aircraft, so the Maintenance Group rinses all ten of them with fresh water every day, and the water has grown a very good lawn."
+
+  - id: mil_448qyc
+    state: div_jxthx2
+    parent: mil_qsw57k
+    type: regiment
+    names: {zh: "联盟第2海航联队", en: "Union 2nd Naval Air Wing"}
+    aliases: {zh: ["联盟第 2 海航联队"]}
+    founded: "2021"
+    hq: poi_7hhpax
+    garrisons: [poi_7hhpax]
+    strength: 1500
+    commander:
+      title: {zh: "联队长", en: "Wing Commander"}
+      name: {zh: "多特耶·卡尔克曼", en: "Doortje Kalkman"}
+    offices:
+      - title: {zh: "副联队长", en: "Deputy Wing Commander"}
+        name: {zh: "因雷·努凯拉", en: "Imre Nukkela"}
+      - title: {zh: "救援中队中队长", en: "Commander of the Rescue Squadron"}
+        name: {zh: "卢米基·门蒂凯宁", en: "Lumikki Mäntykainen"}
+    motto: {zh: "绳子放到底", en: "Pay the cable all the way out"}
+    equipment:
+      zh: "二十二架反潜直升机、十二架搜救和运输直升机，六架无人直升机。"
+      en: "Twenty-two anti-submarine helicopters, twelve search-and-rescue and transport helicopters and six unmanned helicopters."
+    notes:
+      zh: "第 2 海航联队驻许尔耶兰德，一半直升机随护卫舰出海，另一半等着救人。冬天甲板结冰，机组练习用绞索在摇晃的平台上落地，教官说合格的标准是落地以后还拿得稳咖啡。救援中队的电话 2049 年响了二百零四次，最远一次飞到冰缘，接回一名阑尾炎发作的气象员。夜间噪音惹过不少投诉，如今起降时刻表贴在学校、教堂和超市门口。"
+      en: "The 2nd Naval Air Wing is at Hyljerand; half its helicopters go to sea with the frigates and the other half wait to rescue people. In winter crews practise coming down on an icy, rolling platform by hauling cable, and the instructors say the pass mark is still being able to hold a cup of coffee afterwards. The Rescue Squadron's telephone rang 204 times in 2049; the longest flight went to the edge of the ice to fetch a weather observer with appendicitis. Night noise has brought many complaints, and the flying timetable now hangs at the doors of the schools, the church and the supermarket."
+
+  - id: mil_pmv5yc
+    state: div_jxthx2
+    parent: mil_0kpg89
+    type: brigade
+    names: {zh: "联盟海军陆战队", en: "Union Marine Corps", art-x-halvic: "Liidu Merijalavek", art-x-meersk: "Unie-Seesoldaten"}
+    founded: "2020"
+    hq: poi_z4yfwd
+    garrisons: [poi_z4yfwd]
+    strength: 5000
+    commander:
+      title: {zh: "司令", en: "Commandant"}
+      name: {zh: "塔皮奥·亚拉克耶尔夫", en: "Tapio Jalakjärv"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commandant"}
+        name: {zh: "雷纳特·波特斯马", en: "Renate Poortesma"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "马格努斯·保韦尔森", en: "Magnus Pauwelsen"}
+      - title: {zh: "军士长", en: "Sergeant Major"}
+        name: {zh: "扬·苏塔雷拉", en: "Jaan Suutarela"}
+    motto: {zh: "最先踩湿靴子", en: "First to get our boots wet"}
+    ranks:
+      - {zh: "列兵", en: "Private"}
+      - {zh: "上等兵", en: "Lance Corporal"}
+      - {zh: "下士", en: "Corporal"}
+      - {zh: "中士", en: "Sergeant"}
+      - {zh: "上士", en: "Staff Sergeant"}
+      - {zh: "军士长", en: "Sergeant Major"}
+      - {zh: "准尉", en: "Warrant Officer"}
+      - {zh: "少尉", en: "Second Lieutenant"}
+      - {zh: "中尉", en: "Lieutenant"}
+      - {zh: "上尉", en: "Captain"}
+      - {zh: "少校", en: "Major"}
+      - {zh: "中校", en: "Lieutenant Colonel"}
+      - {zh: "上校", en: "Colonel"}
+      - {zh: "准将", en: "Brigadier General"}
+      - {zh: "少将", en: "Major General"}
+      - {zh: "中将", en: "Lieutenant General"}
+      - {zh: "上将", en: "General"}
+    uniform:
+      zh: "与联盟陆上部队相同的深灰绿色常服，左臂是联盟臂章，右臂是本人国籍的小国旗；贝雷帽为海蓝色，帽徽是锚和四弧环。"
+      en: "The same dark grey-green service uniform as the Union's land forces, with the Union patch on the left sleeve and a small flag of the wearer's own state on the right; the beret is sea blue, with a badge of an anchor in a ring of four arcs."
+      prompt: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars, a sea-blue beret with an anchor badge"
+    equipment:
+      zh: "约一百四十辆两栖装甲车、六十艘突击艇、二十四门轮式迫击炮、无人登陆艇和山地装备；没有坦克。"
+      en: "About 140 amphibious armoured vehicles, 60 assault boats, 24 wheeled mortars, unmanned landing craft and mountain gear; no tanks."
+    notes:
+      zh: "海军陆战队归舰队指挥，却穿陆军的绿、用陆上的军衔，两边都把它当成对方的人。它有三个团，分驻瓦纳萨塔姆、洛希科斯克和卡里萨尔，各管一种水：沙湾、峡湾和外海的礁岛。守卫外岛是条约写明的任务，真正做得最多的是救灾，2036 年和 2045 年两次峡湾山崩都是陆战队的艇先到。去安巴罗的维和连从第 2 团抽调，陆军的[[mil_smfhnc]]和[[mil_8xne93]]也各出一个排跟着轮换。新兵训练的最后一天要背着装备从栈桥跑到盐仓，瓦纳萨塔姆的渔妇站在两边报时间。"
+      en: "The Marine Corps belongs to the fleet but wears the army's green and uses the land ranks, and each side takes it for one of the other's. Its three regiments are at Vanasatam, Lohikosk and Karisaar, and each has its own kind of water: sandy bays, fjords and the outer skerries. Defending the outer islands is the task the treaty gives it. What it does most is disaster relief; after the fjord landslides of 2036 and 2045 the marines' boats were the first to arrive. The peacekeeping company for Ambaro is drawn from the 2nd Regiment, with a platoon each from [[mil_smfhnc]] and [[mil_8xne93]] on every rotation. On the last day of training recruits run in full kit from the boardwalk to the salt warehouses, while the fishwives of Vanasatam line the way and call out the time."
+
+  - id: mil_mn4va8
+    state: div_jxthx2
+    parent: mil_pmv5yc
+    type: regiment
+    names: {zh: "联盟第1陆战团", en: "Union 1st Marine Regiment"}
+    aliases: {zh: ["联盟第 1 陆战团"]}
+    founded: "2020"
+    hq: div_q61hms
+    garrisons: [poi_z4yfwd]
+    strength: 1400
+    commander:
+      title: {zh: "团长", en: "Commanding Officer"}
+      name: {zh: "纳奥米·斯万达尔", en: "Naomi Swaandal"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Commanding Officer"}
+        name: {zh: "凯尔特·奥拉瓦凯宁", en: "Kert Oravakainen"}
+      - title: {zh: "突击艇营营长", en: "Commander of the Assault Boat Battalion"}
+        name: {zh: "雷利·伊尔韦斯努尔姆", en: "Reeli Ilvesnurm"}
+    motto: {zh: "沙子进了靴子也要跑", en: "Run, sand in the boots or not"}
+    equipment:
+      zh: "约五十辆两栖装甲车、二十八艘突击艇、八门轮式迫击炮。"
+      en: "About 50 amphibious armoured vehicles, 28 assault boats and eight wheeled mortars."
+    notes:
+      zh: "第 1 陆战团和陆战队司令部同住穆斯泰卡尔尤县的营地，突击艇常在清晨冲滩。团里负责全队的新兵训练，每年两期，每期三百六十人，大约六十人半路回家。它和渔村共用一片海，规矩写在小酒馆的墙上：下笼的日子不冲滩，打靶的日子不出海。演习对手常是驻耶拉克斯的[[mil_6c69qc]]，山地兵赢在上坡，陆战队赢在下坡。"
+      en: "The 1st Marine Regiment shares the camp in Mustekalju County with the Corps headquarters, and its assault boats often run up the beach at dawn. It trains the recruits of the whole Corps, two courses a year of 360 each, of whom about sixty go home halfway. It also shares the sea with a fishing village, under rules written on the wall of a small tavern: no landings on days when the pots go down, no fishing on days when the ranges are live. In exercises it usually meets [[mil_6c69qc]] from Jäälaks; the mountain troops win uphill and the marines win going down."
+
+  - id: mil_1t0aa2
+    state: div_jxthx2
+    parent: mil_pmv5yc
+    type: regiment
+    names: {zh: "联盟第2陆战团", en: "Union 2nd Marine Regiment"}
+    aliases: {zh: ["联盟第 2 陆战团"]}
+    founded: "2020"
+    hq: div_c3xw3k
+    strength: 1400
+    commander:
+      title: {zh: "团长", en: "Commanding Officer"}
+      name: {zh: "约尼·科普拉努尔姆", en: "Jooni Kopranurm"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Commanding Officer"}
+        name: {zh: "里沃·安德里亚米哈贾", en: "Rivo Andriamihaja"}
+      - title: {zh: "维和事务官", en: "Peacekeeping Officer"}
+        name: {zh: "海利纳·尤雷拉", en: "Helina Juurela"}
+    motto: {zh: "站岗的时候先问好", en: "On guard, say good morning first"}
+    honours:
+      - {zh: "和平使命奖章（集体，2024，安巴罗维和分队）", en: "Peace Mission Medal (unit award, 2024, for the Ambaro contingent)"}
+    equipment:
+      zh: "约四十五辆两栖装甲车、十六艘突击艇、八门轮式迫击炮，维和连另有白色轮式车二十四辆。"
+      en: "About 45 amphibious armoured vehicles, 16 assault boats, eight wheeled mortars, and 24 white wheeled vehicles for the peacekeeping company."
+    notes:
+      zh: "第 2 陆战团驻洛希科斯克的下港区，是联合部队里最早出岛的一支。2022 年安巴罗之围结束后的第二年，它的第 1 连带着净水车和扫雷犬登上拉诺瓦，此后每半年轮换一次，团里三分之二的人去过至少一回。它在那里站岗、护送、给学校修屋顶，没有打过一仗，牺牲过两个人，一个因为地雷，一个因为车祸，名字刻在登艇码头的石头上。中立议定书只准雷冯公民出岛做人道和观察工作，所以维和连里的雷冯人都是医务兵，由[[mil_pjfpha]]派来。鲑鱼洄游那一周码头封航，团里改在操场上练游泳动作，围观的人很多。"
+      en: "The 2nd Marine Regiment, in Lohikosk's Lower Harbour, was the first of the joint forces to serve off the island. In 2022, the year after the siege of Ambaro ended, its 1st Company landed on Ranova with water purifiers and mine-detection dogs. It has rotated every six months since, and two thirds of the regiment have been at least once. There it stands guard, escorts convoys and mends school roofs. It has never fought a battle but has lost two people, one to a mine and one in a road accident, and their names are cut into the stone of the boat quay. The neutrality protocol lets citizens of Revon go abroad only for humanitarian and observer work, so those with the peacekeeping company are all medics, sent by [[mil_pjfpha]]. In the week of the salmon run the quay is closed, and the regiment practises its swimming strokes on the parade ground before a large audience."
+
+  - id: mil_rystvy
+    state: div_jxthx2
+    parent: mil_pmv5yc
+    type: regiment
+    names: {zh: "联盟第3陆战团", en: "Union 3rd Marine Regiment"}
+    aliases: {zh: ["联盟第 3 陆战团"]}
+    founded: "2023"
+    hq: div_nzj8r1
+    strength: 1300
+    commander:
+      title: {zh: "团长", en: "Commanding Officer"}
+      name: {zh: "耶尔特·维布斯马", en: "Jelte Wiebsma"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Commanding Officer"}
+        name: {zh: "吕蒂·托雷拉", en: "Lyyti Torela"}
+      - title: {zh: "团军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "佩普·马亚凯拉", en: "Peep Majakela"}
+    motto: {zh: "岛有多小，我们就有多近", en: "The smaller the island, the closer we stand"}
+    equipment:
+      zh: "约四十辆轻型两栖车、十六艘突击艇、岸舰导弹两个连，礁上有九个观测哨。"
+      en: "About 40 light amphibious vehicles, 16 assault boats, two batteries of anti-ship missiles and nine observation posts on the skerries."
+    notes:
+      zh: "第 3 陆战团守卡里群岛，营房在卡里萨尔港口南头，九个观测哨分布在外海的礁上，两周换一次班，遇上大风就变成三周。它 2023 年组建时岛民担心部队会买光鲜鱼，结果是团里的人把岛上空着的房子修好了二十几栋。鳕鱼之冬对峙的海面从最西边的哨所看得一清二楚，哨兵奉命只记录、不发报，那几本日志现在存在联盟档案馆。冬夜没有事做，年轻的陆战队员教老人用新手机，老人教他们看云。"
+      en: "The 3rd Marine Regiment guards the Kari Isles. Its barracks are at the south end of the harbour at Karisaar, and its nine observation posts are out on the skerries, relieved every two weeks, or three when it blows. When it was formed in 2023 the islanders feared it would buy up all the fresh fish; instead its people have repaired more than twenty empty houses. The waters of the Cod Winter stand-off were in plain view of the westernmost post. The sentries had orders to write everything down and transmit nothing, and those logbooks are now in the Union Archives. On winter nights, with little else to do, the young marines teach the old people to use new telephones, and the old people teach them to read clouds."
+
+  - id: mil_n10vbc
+    state: div_jxthx2
+    parent: mil_0kpg89
+    type: command
+    names: {zh: "联盟舰队基地司令部", en: "Union Fleet Bases Command", art-x-halvic: "Laivastosatamat", art-x-meersk: "Vlootbases"}
+    founded: "2021"
+    hq: div_mrajwe
+    garrisons: [poi_pmt2zh, poi_eyx96w, poi_7hhpax]
+    strength: 3600
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "迈雷·波卡马宁", en: "Maire Poukamanen"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "法比安·内德斯特兰德", en: "Fabian Nederstrand"}
+      - title: {zh: "环境与邻里处处长", en: "Head of Environment and Neighbourhood Affairs"}
+        name: {zh: "托马斯·坎古雷拉", en: "Toomas Kangurela"}
+      - title: {zh: "住房处处长", en: "Head of Housing"}
+        name: {zh: "萨讷·马尔克特多尔普", en: "Sanne Marktdorp"}
+    motto: {zh: "舰走了，灯留着", en: "The ships leave, the lights stay on"}
+    equipment:
+      zh: "二十三艘拖船、四座浮船坞、港口雷达和水下栅栏，约一万一千套住房和三所小学。"
+      en: "Twenty-three tugs, four floating docks, harbour radar and underwater barriers, about 11,000 homes and three primary schools."
+    notes:
+      zh: "基地司令部管军港里除了军舰以外的一切：码头、油库、拖船、宿舍、小学、面包房。它在西尼拉海和劳达萨塔姆各有一支守备队，在许尔耶兰德只设一个派出处；罗德克利弗的军港归[[mil_1g6tyk]]自己管。一万多套住房的分配是它最得罪人的差事，等候名单公开贴在网上，将军也得排队。它同四座港城各签了一份邻里协议，写着噪音、用水、海豹产崽和赔网的办法。2049 年预算迟到的五个月里，它先付了学校的暖气费，拖船停了一半。"
+      en: "Fleet Bases looks after everything in the naval ports except the ships: quays, tank farms, tugs, housing, primary schools and bakeries. It has a garrison at Sinilahe and another at Raudasatam and only an office at Hyljerand; the port of Roodeklif is run by [[mil_1g6tyk]] itself. Allocating its 11,000 homes is the duty that makes it most enemies. The waiting list is public, and admirals wait like everyone else. With each of four harbour towns it has signed a neighbourhood agreement on noise, water, seal pups and torn nets. In the five months when the 2049 budget was late it paid for the schools' heating first and laid up half the tugs."
+
+  - id: mil_s9j0qj
+    state: div_jxthx2
+    parent: mil_n10vbc
+    type: garrison
+    names: {zh: "西尼拉海基地守备队", en: "Sinilahe Base Garrison"}
+    founded: "2021"
+    hq: poi_pmt2zh
+    garrisons: [poi_pmt2zh, poi_a8kb0d]
+    strength: 1500
+    commander:
+      title: {zh: "守备队长", en: "Garrison Commander"}
+      name: {zh: "赖蒙德·哈韦拉", en: "Raimond Haavela"}
+    offices:
+      - title: {zh: "副守备队长", en: "Deputy Garrison Commander"}
+        name: {zh: "海莱·维尔塔斯泰", en: "Helle Virtaste"}
+      - title: {zh: "消防与救援大队大队长", en: "Commander of the Fire and Rescue Group"}
+        name: {zh: "塞伦·库拉拉", en: "Sören Kuurala"}
+    motto: {zh: "进门请出示证件，出门请带好帽子", en: "Show your pass coming in, hold your hat going out"}
+    equipment:
+      zh: "十二艘港湾巡逻艇、水下机器人、反无人机设备、两艘消防船和八辆消防车。"
+      en: "Twelve harbour patrol boats, underwater robots, counter-drone equipment, two fireboats and eight fire engines."
+    notes:
+      zh: "西尼拉海基地守备队有一千五百人，看守五公里岸线、旧炮台和舰队司令部，也管整个蓝港区的门岗。它的消防队同时替市里出警，2039 年缆绳仓库大火那一夜，军地两边的水龙头接不上，第二天就统一了接口。每逢整点炮台打一响空包弹，由守备队最年轻的士兵拉火。鳕鱼之冬时渔民往大门口扔了一车鱼头，值勤班把它们捡起来做了汤，队里至今每年十一月喝一次。"
+      en: "The Sinilahe Base Garrison has 1,500 people to guard five kilometres of waterfront, the old battery and the fleet headquarters, and mans the gates of the Blue Harbour District. Its fire brigade also turns out for the city. On the night the rope store burned in 2039 the couplings of the two brigades' hoses did not fit, and by the next day they had agreed on one. On every hour a blank is fired from the battery, with the garrison's youngest sailor pulling the lanyard. During the Cod Winter fishermen tipped a lorry-load of fish heads at the gate; the guard picked them up and made soup, and the garrison still eats it once every November."
+
+  - id: mil_we4p7d
+    state: div_jxthx2
+    parent: mil_n10vbc
+    type: garrison
+    names: {zh: "劳达萨塔姆基地守备队", en: "Raudasatam Base Garrison"}
+    founded: "2021"
+    hq: poi_eyx96w
+    garrisons: [poi_eyx96w]
+    strength: 1300
+    commander:
+      title: {zh: "守备队长", en: "Garrison Commander"}
+      name: {zh: "哈纳·克洛肯科格", en: "Hanna Klokkenkoog"}
+    offices:
+      - title: {zh: "副守备队长", en: "Deputy Garrison Commander"}
+        name: {zh: "乌多·瑙雷拉", en: "Udo Naurela"}
+      - title: {zh: "洞库安全官", en: "Cavern Safety Officer"}
+        name: {zh: "费伦纳·尤尔根森", en: "Verena Jurgensen"}
+    motto: {zh: "山是空的，门是实的", en: "The mountain is hollow, the door is not"}
+    equipment:
+      zh: "九艘港湾巡逻艇、水下栅栏和声呐浮标、洞库的通风与防爆系统，两艘拖船。"
+      en: "Nine harbour patrol boats, underwater barriers and sonar buoys, the caverns' ventilation and blast doors, and two tugs."
+    notes:
+      zh: "劳达萨塔姆基地守备队守着礁石里的潜艇洞库和通往外海的那条深水道。洞里有六公里巷道，常年八度，新兵头一个月都要在里面迷一次路，老兵说这也算训练。守备队的巡逻艇和渔船在同一条水道上走，早晨七点给送孩子上学的校船让路，这写在值班守则的第一页。船厂工人和水兵喝酒的那家酒馆也在它的巡逻路线上，队长规定只看门口，不进去点名。"
+      en: "The Raudasatam Base Garrison guards the submarine caverns in the skerries and the deep channel that leads from them to the open sea. There are six kilometres of tunnels at a steady eight degrees, and every recruit gets lost in them once in the first month, which the older hands count as training. Its patrol boats share the channel with the fishing fleet, and at seven in the morning they give way to the school boats; that is on the first page of the standing orders. The pub where shipyard workers and submariners drink is also on its rounds, and by the commander's order the patrol looks in at the door and does not call the roll."

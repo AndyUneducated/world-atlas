@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -32,6 +33,10 @@ WEB = ROOT / "public" / "portraits"
 LOOKS = ROOT / "world" / "people" / "looks.yaml"  # the house style (_style) and each state's look and dress
 JUDGES = ("judge", "chief_justice")
 TAKES = ROOT / "world" / "people" / "portrait-takes.yaml"  # id → take number, for retakes
+NAVAL = re.compile(r"Admiral|Commodore")
+# M282: words in a card's own look that settle skin or hair, where the state's list of alternatives must not speak first
+SKIN = re.compile(r"\b(brown|dark|black|olive|bronze|copper|golden)[- ]skin|\b(African|Asian|Austronesian|Chinese|Latin American|South American|Mexican|Spanish|Southern European)\b", re.I)
+HAIR = re.compile(r"\b(hair|curls|braids?|plait|bald|shaved head|crop|bob|bun|undercut|fringe|chignon)\b", re.I)
 BROAD = {"east asian", "white", "black", "latina", "latino", "han chinese", "chinese"}
 
 
@@ -62,12 +67,23 @@ def prompt(card: dict, roles: list[dict], looks: dict, takes: dict[str, int] | N
     # a card that names a broad ethnicity (someone born abroad, or of a minority) is drawn as that, not as the state's look
     own = not card["born"].get("place") or eth.lower() in BROAD
     look = eth if own else st.get("look") or eth
+    mine = card["look"] if isinstance(card.get("look"), str) else ""
+    if st.get("base") and eth.lower() not in BROAD:  # a state of several peoples whose cards describe each person (M282)
+        descent = next((v for k, v in (looks.get("_descent") or {}).items() if k in eth), "")
+        if descent:
+            look = descent
+        elif SKIN.search(mine):
+            look = "dark-haired Southern European features" if "olive" in mine else "mixed-heritage features"
+        elif HAIR.search(mine):
+            look = st["base"]  # features and skin only: the hair is the card's
     dress = st.get("dress") or {}
     kinds = {r["role"] for r in roles}
     if card.get("monarch") and dress.get("monarch"):
         wear = dress["monarch"]
     elif card.get("rank"):
         wear = uniform(roles, ents or {}) or dress.get("military") or "military uniform with shoulder boards and ribbon bars"
+        if dress.get("navy") and NAVAL.search((card.get("rank") or {}).get("en") or "") and not re.search("nav(al|y)", wear):
+            wear = dress["navy"]  # a sailor on a joint staff keeps the sea service's uniform
         if (r := (card.get("rank") or {}).get("en")):
             wear += f", the rank insignia of a {r}"
     elif card.get("clergy") and dress.get("clergy"):

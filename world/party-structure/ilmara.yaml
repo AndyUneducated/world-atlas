@@ -1,0 +1,3385 @@
+# Party and organisation structure of the four states of Ilmara: organs, departments, officers, units and figures
+# (merged into world/politics.yaml by id, pipeline/atlas/partyorg.py).
+parties:
+  # 韦拉马王国 Vellamaa
+  - id: pty_xbhwrf  # 王冠保守党
+    organs:
+      - key: congress
+        names: {zh: "王冠大会", en: "Crown Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+        notes: {zh: "每两年在一座没有办过大会的城市举行，到场代表须自带餐具。", en: "Held every two years in a town that has not hosted it before; delegates bring their own cutlery."}
+      - key: committee
+        names: {zh: "全国委员会", en: "National Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举，各地支部主席为当然委员", en: "Elected by the congress, with the branch chairs ex officio"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Board"}
+        size: executive
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Board"}
+        size: tribunal
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "主权基金政策组", en: "Sovereign Fund Policy Unit"}
+        title: {zh: "组长", en: "Head"}
+        notes: {zh: "每季度核算提用额是否超过百分之三的上限。", en: "Checks each quarter that drawings stay under the three per cent ceiling."}
+      - names: {zh: "联盟事务部", en: "Union Affairs Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "与联盟人民党团协调投票立场。", en: "Coordinates voting positions with the Union People's Group."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Campaign Director"
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "国际部", en: "International Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "地方事务部", en: "Local Government Department"}
+        title: {zh: "主任", en: "Director"}
+  - id: pty_536ysc  # 社会民主工人党
+    organs:
+      - key: congress
+        names: {zh: "工人代表大会", en: "Workers' Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+        notes: {zh: "由船厂汽笛宣布开幕。", en: "Opened by a shipyard hooter."}
+      - key: committee
+        names: {zh: "全国执行委员会", en: "National Executive Committee"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "post:Chair of the National Executive Committee"
+      - key: executive
+        names: {zh: "主席团", en: "Presidium"}
+        size: executive
+        term: 2
+        chosen: {zh: "由全国执行委员会选举", en: "Elected by the National Executive Committee"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Commission"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "总书记办公室", en: "General Secretary's Office"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Chair of the Policy Committee"
+      - names: {zh: "船厂与重工业部", en: "Shipyards and Heavy Industry Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "跟踪联盟军舰和海工订单在各船厂的分配。", en: "Follows how Union warship and offshore orders are shared among the yards."}
+      - names: {zh: "联盟与姊妹党部", en: "Union and Sister Parties Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "与斯特罗姆兰、雷冯和大公国的社会民主党保持联络。", en: "Keeps in touch with the social democrats of Stroomland, Revon and the Grand Duchy."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "国际部", en: "International Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "工会联络部", en: "Trade Union Liaison Department"}
+        title: {zh: "主任", en: "Director"}
+  - id: pty_p83txz  # 真韦拉马人党
+    organs:
+      - key: congress
+        names: {zh: "全国代表大会", en: "National Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+      - key: committee
+        names: {zh: "全国委员会", en: "National Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举，各地支部主席为当然委员", en: "Elected by the congress, with the branch chairs ex officio"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+        notes: {zh: "每个渔港支部不论大小各有一名代表。", en: "Every fishing port branch has one delegate, whatever its size."}
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Board"}
+        size: executive
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Board"}
+        size: tribunal
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "渔业与海权部", en: "Fisheries and Waters Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "逐船登记配额损失，每年冬季发布一本账册。", en: "Records the quota losses boat by boat and publishes the ledger each winter."}
+      - names: {zh: "王冠岬法律组", en: "Crown Point Legal Unit"}
+        title: {zh: "组长", en: "Head"}
+        notes: {zh: "准备就 2016 年规约提请公决的文本。", en: "Drafts the question for a referendum on the statute of 2016."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Campaign Director"
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "国际部", en: "International Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "地方事务部", en: "Local Government Department"}
+        title: {zh: "主任", en: "Director"}
+  - id: pty_pmqw75  # 峡湾海岸党
+    organs:
+      - key: congress
+        names: {zh: "开港大会", en: "Harbour Opening Assembly"}
+        size: delegates_small
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+        notes: {zh: "在渔汛开始前两周举行，退不退出政府由它表决。", en: "Meets two weeks before the season opens and votes on whether to stay in government."}
+      - key: committee
+        names: {zh: "中央委员会", en: "Central Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+      - key: executive
+        names: {zh: "执行局", en: "Executive Bureau"}
+        size: executive
+        term: 2
+        chosen: {zh: "由中央委员会选举", en: "Elected by the Central Council"}
+        meets: {zh: "每两周一次", en: "Fortnightly"}
+        head: "leader"
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "宣传部", en: "Publicity Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "配额与渔港部", en: "Quotas and Harbours Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "为小船船主代填联盟渔业署的表格。", en: "Fills in the Union Fisheries Agency's forms for the owners of small boats."}
+      - names: {zh: "渡轮与道路部", en: "Ferries and Roads Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "登记沿岸每一条航线的到期日。", en: "Keeps a register of when each coastal route's contract runs out."}
+      - names: {zh: "地方支部联络部", en: "Branch Liaison Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Liaison Officer for the Branches"
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "社区工作部", en: "Community Work Department"}
+        title: {zh: "主任", en: "Director"}
+  - id: pty_1m8s95  # 自由联邦党
+    organs:
+      - key: congress
+        names: {zh: "全国代表大会", en: "National Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+      - key: committee
+        names: {zh: "全国委员会", en: "National Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举，各地支部主席为当然委员", en: "Elected by the congress, with the branch chairs ex officio"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+        notes: {zh: "联盟区支部有表决权，是唯一这样做的王国政党。", en: "The Union District branch has a vote, which no other party of the realm allows."}
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Board"}
+        size: executive
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Board"}
+        size: tribunal
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "条约与宪法部", en: "Treaties and Constitution Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "每年修订一份假想的联盟宪法草案。", en: "Revises a hypothetical constitution for the Union every year."}
+      - names: {zh: "跨国竞选部", en: "Cross-Border Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "与另外三国的姊妹党合办竞选。", en: "Runs campaigns jointly with the sister parties of the other three countries."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Campaign Director"
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+  - id: pty_ew6q7w  # 绿色同盟
+    organs:
+      - key: congress
+        names: {zh: "党员大会", en: "Members' Assembly"}
+        size: all
+        term: 1
+        chosen: {zh: "全体党员均可出席和表决", en: "Open to every member, each with a vote"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: "post:Chair of the Members' Assembly"
+        notes: {zh: "发言用一只贝壳砂沙漏计时。", en: "Speeches are timed by an hourglass of shell sand."}
+      - key: committee
+        names: {zh: "协调委员会", en: "Coordinating Council"}
+        size: council
+        term: 1
+        chosen: {zh: "由各地小组轮流派员", en: "Members sent by the local groups in rotation"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "second"
+      - key: executive
+        names: {zh: "联合主席团", en: "Co-Chairs' Board"}
+        size: small
+        term: 2
+        chosen: {zh: "由党员大会选举，男女各半", en: "Elected by the Members' Assembly, half women"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "调解委员会", en: "Mediation Panel"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由党员大会抽签产生", en: "Drawn by lot at the Members' Assembly"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "联邦办公室", en: "Federal Office"}
+        title: {zh: "协调人", en: "Coordinator"}
+      - names: {zh: "政策工作组", en: "Policy Working Groups"}
+        title: {zh: "召集人", en: "Convenor"}
+        post: "Convenor of the Policy Committee"
+      - names: {zh: "地方组织网络", en: "Local Groups Network"}
+        title: {zh: "协调人", en: "Coordinator"}
+        post: "Coordinator of the Local Groups"
+      - names: {zh: "海底监测组", en: "Seabed Monitoring Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+        notes: {zh: "每年夏天派皮艇到采矿船旁测量海水。", en: "Sends kayaks out to measure the water beside the mining ship every summer."}
+      - names: {zh: "传播组", en: "Communications Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+      - names: {zh: "财务组", en: "Finance Team"}
+        title: {zh: "司库", en: "Treasurer"}
+        post: "Treasurer"
+      - names: {zh: "行动组", en: "Campaigns and Actions Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+  - id: pty_wvxy96  # 劳动左翼
+    organs:
+      - key: congress
+        names: {zh: "党代会", en: "Party Conference"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+        notes: {zh: "地点总在一座仍在运转的工厂食堂。", en: "Always held in the canteen of a working factory."}
+      - key: committee
+        names: {zh: "全国执行委员会", en: "National Executive Committee"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "post:Chair of the National Executive Committee"
+      - key: executive
+        names: {zh: "主席团", en: "Presidium"}
+        size: executive
+        term: 2
+        chosen: {zh: "由全国执行委员会选举", en: "Elected by the National Executive Committee"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Commission"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "总书记办公室", en: "General Secretary's Office"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Chair of the Policy Committee"
+      - names: {zh: "夜校与讲习部", en: "Night School Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "在霍贝梅克和首都开设免费课程。", en: "Runs free classes in Hobemäk and the capital."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+  # 斯特罗姆兰共和国 Stroomland
+  - id: pty_ckkze7  # 进步自由党
+    organs:
+      - key: congress
+        names: {zh: "党员大会日", en: "Members' Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+        notes: {zh: "代表在现场和线上同时表决，结果两分钟内公布。", en: "Delegates vote in the hall and online at once and have the result within two minutes."}
+      - key: committee
+        names: {zh: "全国委员会", en: "National Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举，各地支部主席为当然委员", en: "Elected by the congress, with the branch chairs ex officio"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Board"}
+        size: executive
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Board"}
+        size: tribunal
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "产业与技术部", en: "Industry and Technology Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "评估芯片补贴每一马克换来多少岗位。", en: "Works out how many jobs each mark of chip subsidy buys."}
+      - names: {zh: "联盟部", en: "Union Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "与自由联邦党团协调，准备理事会改票方案。", en: "Coordinates with the Liberal Federalist Group and drafts the plan for reweighting the Council."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Campaign Director"
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "国际部", en: "International Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "地方事务部", en: "Local Government Department"}
+        title: {zh: "主任", en: "Director"}
+  - id: pty_dr7ssv  # 河口劳动党
+    organs:
+      - key: congress
+        names: {zh: "党代会", en: "Party Conference"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+      - key: committee
+        names: {zh: "全国执行委员会", en: "National Executive Committee"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "post:Chair of the National Executive Committee"
+        notes: {zh: "三分之一的席位由工会提名。", en: "A third of its seats are filled on the unions' nomination."}
+      - key: executive
+        names: {zh: "主席团", en: "Presidium"}
+        size: executive
+        term: 2
+        chosen: {zh: "由全国执行委员会选举", en: "Elected by the National Executive Committee"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Commission"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "总书记办公室", en: "General Secretary's Office"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Chair of the Policy Committee"
+      - names: {zh: "住房部", en: "Housing Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "登记各市社会住房的开工和排队人数。", en: "Tracks starts and waiting lists for social housing in every city."}
+      - names: {zh: "登门走访办公室", en: "Doorstep Office"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "汇总议员们每月的敲门簿。", en: "Collates the members' monthly door books."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "国际部", en: "International Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "工会联络部", en: "Trade Union Liaison Department"}
+        title: {zh: "主任", en: "Director"}
+  - id: pty_mn3q5c  # 基督教人民联盟
+    organs:
+      - key: congress
+        names: {zh: "人民联盟大会", en: "People's Union Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+        notes: {zh: "开幕礼拜由归正宗牧师和天主教神父轮流主持。", en: "Reformed ministers and Catholic priests take turns to lead the opening service."}
+      - key: committee
+        names: {zh: "全国委员会", en: "National Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举，各地支部主席为当然委员", en: "Elected by the congress, with the branch chairs ex officio"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Board"}
+        size: executive
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Board"}
+        size: tribunal
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "家庭与照护部", en: "Family and Care Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "管理各支部的探访册制度。", en: "Runs the branches' visiting books."}
+      - names: {zh: "海堤与乡村部", en: "Dikes and Countryside Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "与国家水利总署核对每年的加固清单。", en: "Checks the yearly list of dike works with the National Water Authority."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Campaign Director"
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "国际部", en: "International Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "地方事务部", en: "Local Government Department"}
+        title: {zh: "主任", en: "Director"}
+  - id: pty_0x3j5t  # 共和主权党
+    organs:
+      - key: congress
+        names: {zh: "全国代表大会", en: "National Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+      - key: committee
+        names: {zh: "全国委员会", en: "National Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举，各地支部主席为当然委员", en: "Elected by the congress, with the branch chairs ex officio"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Board"}
+        size: executive
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+        notes: {zh: "主席有权否决候选人名单上的任何人。", en: "The leader may strike any name off the list of candidates."}
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Board"}
+        size: tribunal
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "公决筹备组", en: "Referendum Unit"}
+        title: {zh: "组长", en: "Head"}
+        notes: {zh: "按雷冯的规则起草签名表。", en: "Drafts signature forms on Revon's rules."}
+      - names: {zh: "港口与边境部", en: "Ports and Frontiers Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "联系布滕港、伊森坎普和罗德克利弗的支部。", en: "Links the branches in Butenhaven, Iesenkamp and Roodeklif."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Campaign Director"
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+  - id: pty_5ty8wm  # 绿色左翼
+    organs:
+      - key: congress
+        names: {zh: "党员大会", en: "Members' Assembly"}
+        size: all
+        term: 1
+        chosen: {zh: "全体党员均可出席和表决", en: "Open to every member, each with a vote"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: "post:Chair of the Members' Assembly"
+        notes: {zh: "任何三百名党员联名即可加一项议程。", en: "Any three hundred members can put an item on the agenda."}
+      - key: committee
+        names: {zh: "协调委员会", en: "Coordinating Council"}
+        size: council
+        term: 1
+        chosen: {zh: "由各地小组轮流派员", en: "Members sent by the local groups in rotation"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "second"
+      - key: executive
+        names: {zh: "联合主席团", en: "Co-Chairs' Board"}
+        size: small
+        term: 2
+        chosen: {zh: "由党员大会选举，男女各半", en: "Elected by the Members' Assembly, half women"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "调解委员会", en: "Mediation Panel"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由党员大会抽签产生", en: "Drawn by lot at the Members' Assembly"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "联邦办公室", en: "Federal Office"}
+        title: {zh: "协调人", en: "Coordinator"}
+      - names: {zh: "政策工作组", en: "Policy Working Groups"}
+        title: {zh: "召集人", en: "Convenor"}
+        post: "Convenor of the Policy Committee"
+      - names: {zh: "地方组织网络", en: "Local Groups Network"}
+        title: {zh: "协调人", en: "Coordinator"}
+        post: "Coordinator of the Local Groups"
+      - names: {zh: "弗卢特河工作组", en: "Vloet Working Group"}
+        title: {zh: "召集人", en: "Convenor"}
+        notes: {zh: "每天早上在四个地点取水测流量。", en: "Samples the river and measures its flow at four points every morning."}
+      - names: {zh: "传播组", en: "Communications Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+      - names: {zh: "财务组", en: "Finance Team"}
+        title: {zh: "司库", en: "Treasurer"}
+        post: "Treasurer"
+      - names: {zh: "行动组", en: "Campaigns and Actions Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+  - id: pty_cx51wx  # 开放网络党
+    organs:
+      - key: congress
+        names: {zh: "党员大会", en: "Members' Assembly"}
+        size: all
+        term: 1
+        chosen: {zh: "全体党员均可出席和表决", en: "Open to every member, each with a vote"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: "post:Chair of the Members' Assembly"
+      - key: committee
+        names: {zh: "协调委员会", en: "Coordinating Council"}
+        size: council
+        term: 1
+        chosen: {zh: "由各地小组轮流派员", en: "Members sent by the local groups in rotation"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "second"
+        notes: {zh: "三分之一的委员在线上抽签产生。", en: "A third of its members are drawn by lot online."}
+      - key: executive
+        names: {zh: "联合主席团", en: "Co-Chairs' Board"}
+        size: small
+        term: 2
+        chosen: {zh: "由党员大会选举，男女各半", en: "Elected by the Members' Assembly, half women"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "调解委员会", en: "Mediation Panel"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由党员大会抽签产生", en: "Drawn by lot at the Members' Assembly"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "联邦办公室", en: "Federal Office"}
+        title: {zh: "协调人", en: "Coordinator"}
+      - names: {zh: "政策工作组", en: "Policy Working Groups"}
+        title: {zh: "召集人", en: "Convenor"}
+        post: "Convenor of the Policy Committee"
+      - names: {zh: "地方组织网络", en: "Local Groups Network"}
+        title: {zh: "协调人", en: "Coordinator"}
+        post: "Coordinator of the Local Groups"
+      - names: {zh: "代码审查组", en: "Code Review Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+        notes: {zh: "审查政府采购的算法并公布结果。", en: "Examines algorithms bought by the government and publishes what it finds."}
+      - names: {zh: "传播组", en: "Communications Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+      - names: {zh: "财务组", en: "Finance Team"}
+        title: {zh: "司库", en: "Treasurer"}
+        post: "Treasurer"
+      - names: {zh: "行动组", en: "Campaigns and Actions Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+  - id: pty_9wj207  # 农民公民运动
+    organs:
+      - key: congress
+        names: {zh: "谷仓大会", en: "Barn Assembly"}
+        size: delegates_small
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        notes: {zh: "以奶酪皮和豆子称重表决。", en: "Votes by weighing cheese rinds against beans."}
+      - key: committee
+        names: {zh: "中央委员会", en: "Central Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+      - key: executive
+        names: {zh: "执行局", en: "Executive Bureau"}
+        size: executive
+        term: 2
+        chosen: {zh: "由中央委员会选举", en: "Elected by the Central Council"}
+        meets: {zh: "每两周一次", en: "Fortnightly"}
+        head: "leader"
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "宣传部", en: "Publicity Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "水利会联络部", en: "Water Boards Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "与东部各围垦区的水利会保持联系。", en: "Keeps in touch with the water boards of the eastern polders."}
+      - names: {zh: "地方支部联络部", en: "Branch Liaison Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Liaison Officer for the Branches"
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "社区工作部", en: "Community Work Department"}
+        title: {zh: "主任", en: "Director"}
+  # 雷冯邦联 Revon
+  - id: pty_5zdf8e  # 雷冯人民党
+    organs:
+      - key: congress
+        names: {zh: "代表大会", en: "Assembly of Delegates"}
+        size: delegates_small
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        notes: {zh: "表决前全场静默一分钟。", en: "Observes a minute's silence before each vote."}
+      - key: committee
+        names: {zh: "中央委员会", en: "Central Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+      - key: executive
+        names: {zh: "执行局", en: "Executive Bureau"}
+        size: executive
+        term: 2
+        chosen: {zh: "由中央委员会选举", en: "Elected by the Central Council"}
+        meets: {zh: "每两周一次", en: "Fortnightly"}
+        head: "leader"
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "宣传部", en: "Publicity Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "公决与倡议部", en: "Referendums and Initiatives Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "组织签名、分发宣传册，常年有三项倡议在手上。", en: "Organises signatures and leaflets, and always has three initiatives in hand."}
+      - names: {zh: "民兵与中立事务部", en: "Militia and Neutrality Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "联系各州的民兵军官协会。", en: "Keeps in touch with the militia officers' societies of the cantons."}
+      - names: {zh: "地方支部联络部", en: "Branch Liaison Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Liaison Officer for the Branches"
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "社区工作部", en: "Community Work Department"}
+        title: {zh: "主任", en: "Director"}
+  - id: pty_wmv0eg  # 雷冯自由民主党
+    organs:
+      - key: congress
+        names: {zh: "全国代表大会", en: "National Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+      - key: committee
+        names: {zh: "全国委员会", en: "National Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举，各地支部主席为当然委员", en: "Elected by the congress, with the branch chairs ex officio"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+        notes: {zh: "十四个州党部各派同样多的代表。", en: "The fourteen cantonal parties each send the same number."}
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Board"}
+        size: executive
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Board"}
+        size: tribunal
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "议定书谈判组", en: "Protocols Unit"}
+        title: {zh: "组长", en: "Head"}
+        notes: {zh: "为银行与税收议定书的重谈准备方案。", en: "Prepares plans for renegotiating the banking and tax protocol."}
+      - names: {zh: "州党部联络处", en: "Cantonal Parties Office"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "协调十四个州党部各不相同的税率主张。", en: "Coordinates the differing tax positions of fourteen cantonal parties."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Campaign Director"
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "国际部", en: "International Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "地方事务部", en: "Local Government Department"}
+        title: {zh: "主任", en: "Director"}
+  - id: pty_ca3nrp  # 雷冯社会民主党
+    organs:
+      - key: congress
+        names: {zh: "党代会", en: "Party Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+        notes: {zh: "代表乘火车前往，会议从车厢里就开始了。", en: "Delegates travel by train, and business begins in the carriages."}
+      - key: committee
+        names: {zh: "全国执行委员会", en: "National Executive Committee"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "post:Chair of the National Executive Committee"
+      - key: executive
+        names: {zh: "主席团", en: "Presidium"}
+        size: executive
+        term: 2
+        chosen: {zh: "由全国执行委员会选举", en: "Elected by the National Executive Committee"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Commission"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "总书记办公室", en: "General Secretary's Office"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Chair of the Policy Committee"
+      - names: {zh: "签名与倡议部", en: "Signatures and Initiatives Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "管理四次医保倡议留下的二十万份联系卡。", en: "Keeps the two hundred thousand contact cards from four insurance initiatives."}
+      - names: {zh: "联盟部", en: "Union Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "与另外三国的社民党组织反对退盟的走访。", en: "Organises canvassing against exit with the social democrats of the other three countries."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+  - id: pty_4w38jx  # 中间党
+    organs:
+      - key: congress
+        names: {zh: "全体代表大会", en: "General Assembly"}
+        size: delegates_small
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+      - key: committee
+        names: {zh: "十四州委员会", en: "Council of the Fourteen"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+        notes: {zh: "每州三人，不论大小。", en: "Three from each canton, whatever its size."}
+      - key: executive
+        names: {zh: "执行局", en: "Executive Bureau"}
+        size: executive
+        term: 2
+        chosen: {zh: "由中央委员会选举", en: "Elected by the Central Council"}
+        meets: {zh: "每两周一次", en: "Fortnightly"}
+        head: "leader"
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "宣传部", en: "Publicity Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "州院协调处", en: "Chamber of Cantons Office"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "协调党在州院的九票，为法案寻找折中文本。", en: "Coordinates the party's nine votes in the upper house and looks for compromise wording."}
+      - names: {zh: "山谷服务部", en: "Valley Services Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "登记每个山谷离最近医院和车站的时间。", en: "Records how long each valley is from its nearest hospital and station."}
+      - names: {zh: "地方支部联络部", en: "Branch Liaison Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Liaison Officer for the Branches"
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+      - names: {zh: "社区工作部", en: "Community Work Department"}
+        title: {zh: "主任", en: "Director"}
+  - id: pty_4ey903  # 雷冯绿党
+    organs:
+      - key: congress
+        names: {zh: "党员大会", en: "Members' Assembly"}
+        size: all
+        term: 1
+        chosen: {zh: "全体党员均可出席和表决", en: "Open to every member, each with a vote"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: "post:Chair of the Members' Assembly"
+        notes: {zh: "在一座能坐缆车到达的山上旅舍举行。", en: "Meets in a mountain lodge that can be reached by cable car."}
+      - key: committee
+        names: {zh: "协调委员会", en: "Coordinating Council"}
+        size: council
+        term: 1
+        chosen: {zh: "由各地小组轮流派员", en: "Members sent by the local groups in rotation"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "second"
+      - key: executive
+        names: {zh: "联合主席团", en: "Co-Chairs' Board"}
+        size: small
+        term: 2
+        chosen: {zh: "由党员大会选举，男女各半", en: "Elected by the Members' Assembly, half women"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "调解委员会", en: "Mediation Panel"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由党员大会抽签产生", en: "Drawn by lot at the Members' Assembly"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "联邦办公室", en: "Federal Office"}
+        title: {zh: "协调人", en: "Coordinator"}
+      - names: {zh: "政策工作组", en: "Policy Working Groups"}
+        title: {zh: "召集人", en: "Convenor"}
+        post: "Convenor of the Policy Committee"
+      - names: {zh: "地方组织网络", en: "Local Groups Network"}
+        title: {zh: "协调人", en: "Coordinator"}
+        post: "Coordinator of the Local Groups"
+      - names: {zh: "冰川记录组", en: "Glacier Records Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+        notes: {zh: "每年夏天组织志愿者测量东坡的小冰川。", en: "Organises volunteers to measure the small eastern glaciers each summer."}
+      - names: {zh: "传播组", en: "Communications Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+  - id: pty_t0885s  # 中立行动
+    organs:
+      - key: congress
+        names: {zh: "月会", en: "Monthly Muster"}
+        size: delegates_small
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        notes: {zh: "原先在议事广场上站立举行，如今每年一次作出决议。", en: "Once held standing on the square every month; decisions are now taken once a year."}
+      - key: committee
+        names: {zh: "中央委员会", en: "Central Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+      - key: executive
+        names: {zh: "执行局", en: "Executive Bureau"}
+        size: executive
+        term: 2
+        chosen: {zh: "由中央委员会选举", en: "Elected by the Central Council"}
+        meets: {zh: "每两周一次", en: "Fortnightly"}
+        head: "leader"
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "宣传部", en: "Publicity Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "退出谈判准备组", en: "Withdrawal Preparations Unit"}
+        title: {zh: "组长", en: "Head"}
+        notes: {zh: "编写第 49 条谈判的十一页提纲。", en: "Wrote the eleven-page outline for talks under Article 49."}
+      - names: {zh: "地方支部联络部", en: "Branch Liaison Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Liaison Officer for the Branches"
+  # 法尔肯诺德大公国 Valkenoord
+  - id: pty_q3zqc0  # 大公国自由党
+    organs:
+      - key: congress
+        names: {zh: "渡轮年会", en: "Ferry Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        notes: {zh: "在往返利赫托格的渡轮上举行，靠岸前必须表决完毕。", en: "Held on a ferry to Lichtoog and back; voting must end before the ship ties up."}
+      - key: committee
+        names: {zh: "全国委员会", en: "National Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举，各地支部主席为当然委员", en: "Elected by the congress, with the branch chairs ex officio"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Board"}
+        size: executive
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Board"}
+        size: tribunal
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "税收与登记部", en: "Tax and Registry Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "逐条跟踪联盟税收提案。", en: "Follows the Union's tax proposals clause by clause."}
+      - names: {zh: "航天与新产业部", en: "Space and New Industries Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "推动第五座发射台和人工智能署选址。", en: "Presses for the fifth pad and the AI office."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Campaign Director"
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+  - id: pty_6d654a  # 基督教社会人民党
+    organs:
+      - key: congress
+        names: {zh: "全国代表大会", en: "National Congress"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+      - key: committee
+        names: {zh: "全国委员会", en: "National Council"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举，各地支部主席为当然委员", en: "Elected by the congress, with the branch chairs ex officio"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: "leader"
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Board"}
+        size: executive
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+        notes: {zh: "每次开会都为下一位来客留一把空椅。", en: "Leaves an empty chair for the next arrival at every meeting."}
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Board"}
+        size: tribunal
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "住房与教会土地部", en: "Housing and Church Land Department"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "与总教区逐块谈判建房用地。", en: "Negotiates building land with the archdiocese plot by plot."}
+      - names: {zh: "理事会联络处", en: "Council Liaison Office"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "在轮值主席期内协调四国人民党。", en: "Coordinates the four people's parties during the Council presidency."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Campaign Director"
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+  - id: pty_vqjx29  # 大公国社会民主党
+    organs:
+      - key: congress
+        names: {zh: "党代会", en: "Party Conference"}
+        size: congress
+        term: 2
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每两年一次", en: "Every 2 years"}
+      - key: committee
+        names: {zh: "全国执行委员会", en: "National Executive Committee"}
+        size: council
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "post:Chair of the National Executive Committee"
+        notes: {zh: "季节工人和无国籍水手各有一名列席代表。", en: "Seasonal workers and stateless seamen each have an observer."}
+      - key: executive
+        names: {zh: "主席团", en: "Presidium"}
+        size: executive
+        term: 2
+        chosen: {zh: "由全国执行委员会选举", en: "Elected by the National Executive Committee"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "仲裁委员会", en: "Arbitration Commission"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "总书记办公室", en: "General Secretary's Office"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "党务部", en: "Party Organisation Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "政策部", en: "Policy Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Chair of the Policy Committee"
+      - names: {zh: "船东名单调查组", en: "Owners' List Investigation Unit"}
+        title: {zh: "组长", en: "Head"}
+        notes: {zh: "追查挂大公国旗的船背后是谁。", en: "Traces who is behind the ships under the Grand Duchy's flag."}
+      - names: {zh: "竞选部", en: "Campaigns Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "传播部", en: "Communications Department"}
+        title: {zh: "主任", en: "Director"}
+      - names: {zh: "财务部", en: "Finance Department"}
+        title: {zh: "主任", en: "Director"}
+        post: "Treasurer"
+  - id: pty_3pnjzb  # 大公国绿党
+    organs:
+      - key: congress
+        names: {zh: "党员大会", en: "Members' Assembly"}
+        size: all
+        term: 1
+        chosen: {zh: "全体党员均可出席和表决", en: "Open to every member, each with a vote"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: "post:Chair of the Members' Assembly"
+        notes: {zh: "在沙丘上露天举行，遇雨不改期。", en: "Held in the open on the dunes, whatever the weather."}
+      - key: committee
+        names: {zh: "协调委员会", en: "Coordinating Council"}
+        size: council
+        term: 1
+        chosen: {zh: "由各地小组轮流派员", en: "Members sent by the local groups in rotation"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "second"
+      - key: executive
+        names: {zh: "联合主席团", en: "Co-Chairs' Board"}
+        size: small
+        term: 2
+        chosen: {zh: "由党员大会选举，男女各半", en: "Elected by the Members' Assembly, half women"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "调解委员会", en: "Mediation Panel"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由党员大会抽签产生", en: "Drawn by lot at the Members' Assembly"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "联邦办公室", en: "Federal Office"}
+        title: {zh: "协调人", en: "Coordinator"}
+      - names: {zh: "政策工作组", en: "Policy Working Groups"}
+        title: {zh: "召集人", en: "Convenor"}
+        post: "Convenor of the Policy Committee"
+      - names: {zh: "地方组织网络", en: "Local Groups Network"}
+        title: {zh: "协调人", en: "Coordinator"}
+        post: "Coordinator of the Local Groups"
+      - names: {zh: "发射与鸟类工作组", en: "Launches and Birds Group"}
+        title: {zh: "召集人", en: "Convenor"}
+        notes: {zh: "每年编排孵化季的发射时间表。", en: "Draws up the launch calendar for the nesting season."}
+      - names: {zh: "传播组", en: "Communications Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+  - id: pty_1hc1sp  # 主权与传统
+    organs:
+      - key: congress
+        names: {zh: "全体大会", en: "General Assembly"}
+        size: delegates_small
+        term: 3
+        chosen: {zh: "由各地支部按党员人数选派", en: "Sent by the branches in proportion to their members"}
+        meets: {zh: "每三年一次", en: "Every 3 years"}
+      - key: patrons
+        names: {zh: "赞助人会议", en: "Council of Patrons"}
+        size: small
+        chosen: {zh: "由主席邀请贵族、退役将领和大捐赠人", en: "Invited by the chair from nobles, retired generals and major donors"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        notes: {zh: "由旧贵族家族和酒庄主组成，每年在古堡聚餐。", en: "Old noble families and winegrowers, who dine once a year at the castle."}
+      - key: executive
+        names: {zh: "理事会", en: "Board"}
+        size: executive
+        term: 3
+        chosen: {zh: "由全体大会选举", en: "Elected by the General Assembly"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "leader"
+    departments:
+      - names: {zh: "秘书处", en: "Secretariat"}
+        title: {zh: "秘书长", en: "Secretary-General"}
+        post: "Secretary-General"
+      - names: {zh: "礼仪处", en: "Office of Ceremonies"}
+        title: {zh: "礼仪长", en: "Master of Ceremonies"}
+        post: "Master of Ceremonies"
+      - names: {zh: "王室联络处", en: "Royal Liaison Office"}
+        title: {zh: "联络官", en: "Liaison Officer"}
+        post: "Royal Liaison Officer"
+      - names: {zh: "梅斯克语事务处", en: "Meersk Language Office"}
+        title: {zh: "主任", en: "Director"}
+        notes: {zh: "登记全国把英语排在前面的路牌。", en: "Keeps a register of every sign in the country that puts English first."}
+      - names: {zh: "宣传处", en: "Publicity Office"}
+        title: {zh: "发言人", en: "Spokesperson"}
+        post: "Spokesperson"
+  - id: pty_jw96kh  # 创作者党
+    organs:
+      - key: congress
+        names: {zh: "党员大会", en: "Members' Assembly"}
+        size: all
+        term: 1
+        chosen: {zh: "全体党员均可出席和表决", en: "Open to every member, each with a vote"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: "post:Chair of the Members' Assembly"
+        notes: {zh: "不鼓掌，改念每一位出过力的人的名字。", en: "No applause; the names of everyone who helped are read out instead."}
+      - key: committee
+        names: {zh: "协调委员会", en: "Coordinating Council"}
+        size: council
+        term: 1
+        chosen: {zh: "由各地小组轮流派员", en: "Members sent by the local groups in rotation"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: "second"
+      - key: executive
+        names: {zh: "联合主席团", en: "Co-Chairs' Board"}
+        size: small
+        term: 2
+        chosen: {zh: "由党员大会选举，男女各半", en: "Elected by the Members' Assembly, half women"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: "leader"
+      - key: tribunal
+        names: {zh: "调解委员会", en: "Mediation Panel"}
+        size: tribunal
+        term: 2
+        chosen: {zh: "由党员大会抽签产生", en: "Drawn by lot at the Members' Assembly"}
+        meets: {zh: "按需召开", en: "As needed"}
+    departments:
+      - names: {zh: "联邦办公室", en: "Federal Office"}
+        title: {zh: "协调人", en: "Coordinator"}
+      - names: {zh: "政策工作组", en: "Policy Working Groups"}
+        title: {zh: "召集人", en: "Convenor"}
+        post: "Convenor of the Policy Committee"
+      - names: {zh: "地方组织网络", en: "Local Groups Network"}
+        title: {zh: "协调人", en: "Coordinator"}
+        post: "Coordinator of the Local Groups"
+      - names: {zh: "合同互助组", en: "Contract Clinic"}
+        title: {zh: "协调人", en: "Coordinator"}
+        notes: {zh: "免费替零工看合同里的小字。", en: "Reads the small print of gig workers' contracts free of charge."}
+      - names: {zh: "传播组", en: "Communications Team"}
+        title: {zh: "协调人", en: "Coordinator"}
+
+organizations:
+  # 韦拉马王国 Vellamaa
+  - id: org_b43qnf  # 韦拉马工会总同盟
+    founded: 1899
+    organs:
+      - key: congress
+        names: {zh: "代表大会", en: "Congress"}
+        size: 480
+        term: 4
+        chosen: {zh: "由各行业工会按会员人数选派", en: "Sent by the sector unions in proportion to their members"}
+        meets: {zh: "每四年一次", en: "Every 4 years"}
+        head: {title: {zh: "主席", en: "President"}, name: {zh: "托伊沃·塞佩拉", en: "Toivo Seppela"}}
+      - key: council
+        names: {zh: "总理事会", en: "General Council"}
+        size: 57
+        term: 4
+        chosen: {zh: "每个行业工会三名代表", en: "Three delegates from each sector union"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Committee"}
+        size: 13
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        notes: {zh: "每年二月派代表谈全国框架工资协议。", en: "Sends the team that negotiates the national framework agreement each February."}
+    officers:
+      - title: {zh: "第一副主席", en: "First Vice-President"}
+      - title: {zh: "总书记", en: "General Secretary"}
+      - title: {zh: "首席工资谈判代表", en: "Chief Wage Negotiator"}
+      - title: {zh: "司库", en: "Treasurer"}
+      - title: {zh: "罢工厨房总管", en: "Head of the Strike Kitchen"}
+    units:
+      - names: {zh: "造船与金属工会", en: "Shipbuilding and Metalworkers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_dhvzj5  # 劳达萨塔姆
+        notes: {zh: "会员约四十一万，是最大的一支。", en: "The largest, with about 410,000 members."}
+      - names: {zh: "码头与海员工会", en: "Dockers' and Seafarers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_ygx4s3  # 洛纳萨塔姆
+      - names: {zh: "能源工会", en: "Energy Workers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_m2yg3f  # 泰赫蒂冯
+      - names: {zh: "护士与照护工会", en: "Nurses' and Carers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_0sx030  # 海尔米林
+      - names: {zh: "教师工会", en: "Teachers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_0sx030  # 海尔米林
+      - names: {zh: "森林与造纸工会", en: "Forest and Paper Workers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_b1wmfw  # 耶尔韦林
+      - names: {zh: "罢工厨房", en: "Strike Kitchen"}
+        kind: {zh: "常设机构", en: "Standing body"}
+        at: div_0sx030  # 海尔米林
+        notes: {zh: "六辆灶车，停工超过三天就出动。", en: "Six field kitchens, sent out when a stoppage passes three days."}
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 300 万", en: "About 3 million"}
+      - label: {zh: "下属工会", en: "Member unions"}
+        value: {zh: "19 个", en: "19"}
+      - label: {zh: "入会率", en: "Union density"}
+        value: {zh: "约六成雇员", en: "About 60% of employees"}
+      - label: {zh: "谈判对手", en: "Bargaining partner"}
+        value: {zh: "王国雇主联合会", en: "Employers' Federation of the Realm"}
+  - id: org_gadz8d  # 王国雇主联合会
+    founded: 1907
+    organs:
+      - key: assembly
+        names: {zh: "会员大会", en: "General Assembly"}
+        size: 300
+        term: 3
+        chosen: {zh: "由各行业协会按职工人数选派", en: "Sent by the trade associations according to their payrolls"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 27
+        term: 3
+        chosen: {zh: "由会员大会选举，小企业至少占三分之一", en: "Elected by the assembly, at least a third from small firms"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会长", en: "President"}, name: {zh: "马尔亚·考普梅克", en: "Maarja Kaupmäk"}}
+      - key: bargaining
+        names: {zh: "工资谈判代表团", en: "Bargaining Delegation"}
+        size: 9
+        term: 1
+        chosen: {zh: "由理事会指定", en: "Named by the board"}
+        meets: {zh: "按需召开", en: "As needed"}
+        notes: {zh: "每年二月与工会总同盟谈判。", en: "Meets the union confederation every February."}
+    officers:
+      - title: {zh: "总干事", en: "Director-General"}
+      - title: {zh: "首席谈判代表", en: "Chief Negotiator"}
+      - title: {zh: "首席经济学家", en: "Chief Economist"}
+      - title: {zh: "联盟事务主任", en: "Director for Union Affairs"}
+    units:
+      - names: {zh: "工程与电子行业协会", en: "Engineering and Electronics Association"}
+        kind: {zh: "行业协会", en: "Trade association"}
+        at: div_nkzv5h  # 卡斯基梅克
+      - names: {zh: "食品与水产行业协会", en: "Food and Seafood Association"}
+        kind: {zh: "行业协会", en: "Trade association"}
+        at: div_6x14ar  # 洛希科斯克
+      - names: {zh: "森林工业协会", en: "Forest Industries Association"}
+        kind: {zh: "行业协会", en: "Trade association"}
+        at: div_b1wmfw  # 耶尔韦林
+      - names: {zh: "金融与保险协会", en: "Finance and Insurance Association"}
+        kind: {zh: "行业协会", en: "Trade association"}
+        at: div_0sx030  # 海尔米林
+      - names: {zh: "小企业服务处", en: "Small Business Service"}
+        kind: {zh: "服务机构", en: "Service"}
+        at: div_ygx4s3  # 洛纳萨塔姆
+        notes: {zh: "替二十人以下的公司代办工资和报税。", en: "Does payroll and tax returns for firms of under twenty."}
+      - names: {zh: "联盟区联络处", en: "Union District Office"}
+        kind: {zh: "办事处", en: "Office"}
+        at: div_gddf5j  # 联盟区
+    profile:
+      - label: {zh: "代表企业", en: "Firms represented"}
+        value: {zh: "约 38,000 家", en: "About 38,000"}
+      - label: {zh: "覆盖职工", en: "Employees covered"}
+        value: {zh: "约 210 万人", en: "About 2.1 million"}
+      - label: {zh: "行业协会", en: "Trade associations"}
+        value: {zh: "24 个", en: "24"}
+      - label: {zh: "谈判对手", en: "Bargaining partner"}
+        value: {zh: "韦拉马工会总同盟", en: "Vellamaa Confederation of Trade Unions"}
+  - id: org_kcqsna  # 韦拉马造船工业协会
+    founded: 1921
+    organs:
+      - key: assembly
+        names: {zh: "会员大会", en: "General Assembly"}
+        size: 91
+        term: 1
+        chosen: {zh: "每家会员一票", en: "One vote for each member firm"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 15
+        term: 3
+        chosen: {zh: "由会员大会选举，小船厂保留四席", en: "Elected by the assembly, four seats kept for small yards"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会长", en: "Chair"}, name: {zh: "乌尔马斯·泰拉克萨尔姆", en: "Urmas Telaksalm"}}
+      - key: standards
+        names: {zh: "船级与安全委员会", en: "Classification and Safety Committee"}
+        size: 11
+        term: 3
+        chosen: {zh: "由理事会聘请工程师和工会代表", en: "Engineers and union delegates appointed by the board"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+    officers:
+      - title: {zh: "总干事", en: "Director-General"}
+      - title: {zh: "军舰订单主任", en: "Director for Naval Contracts"}
+      - title: {zh: "学徒培训主任", en: "Director of Apprenticeships"}
+      - title: {zh: "总工程师", en: "Chief Engineer"}
+    units:
+      - names: {zh: "大型船厂组", en: "Large Yards Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_dhvzj5  # 劳达萨塔姆
+      - names: {zh: "海洋工程船组", en: "Offshore Vessels Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_qy0dwq  # 梅里内姆
+      - names: {zh: "小船与救生艇组", en: "Small Craft and Lifeboats Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_47qvap  # 卡拉冯
+      - names: {zh: "焊工学校", en: "Welding School"}
+        kind: {zh: "培训机构", en: "Training centre"}
+        at: div_dhvzj5  # 劳达萨塔姆
+        notes: {zh: "每年招四百名学徒。", en: "Takes four hundred apprentices a year."}
+      - names: {zh: "联盟采购办事处", en: "Union Procurement Office"}
+        kind: {zh: "办事处", en: "Office"}
+        at: div_gddf5j  # 联盟区
+    profile:
+      - label: {zh: "会员企业", en: "Member firms"}
+        value: {zh: "91 家", en: "91"}
+      - label: {zh: "直接就业", en: "Direct employment"}
+        value: {zh: "约 6.4 万人", en: "About 64,000"}
+      - label: {zh: "份额", en: "Share"}
+        value: {zh: "全岛军舰和破冰船的九成", en: "Nine tenths of the island's warships and icebreakers"}
+      - label: {zh: "在建船舶", en: "Ships on order"}
+        value: {zh: "约 130 艘", en: "About 130"}
+  - id: org_j4t36f  # 渔民合作社联盟
+    founded: 1928
+    organs:
+      - key: congress
+        names: {zh: "合作社大会", en: "Co-operative Congress"}
+        size: 74
+        term: 1
+        chosen: {zh: "每家合作社一名代表、一票", en: "One delegate and one vote for each co-operative"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 17
+        term: 3
+        chosen: {zh: "由大会选举，小船合作社至少九席", en: "Elected by the congress, at least nine from small-boat co-operatives"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "理事长", en: "Chair"}, name: {zh: "米克·梅里卡里", en: "Mikk Merikari"}}
+      - key: quota
+        names: {zh: "配额分配委员会", en: "Quota Committee"}
+        size: 9
+        term: 1
+        chosen: {zh: "抽签产生，任满后五年内不得再任", en: "Drawn by lot, not to serve again for five years"}
+        meets: {zh: "按需召开", en: "As needed"}
+        notes: {zh: "按船分配王国的鳕鱼配额。", en: "Shares the kingdom's cod out boat by boat."}
+    officers:
+      - title: {zh: "总经理", en: "General Manager"}
+      - title: {zh: "冷库总监", en: "Director of Cold Stores"}
+      - title: {zh: "配额会计", en: "Quota Accountant"}
+      - title: {zh: "海难抚恤基金主管", en: "Head of the Lost at Sea Fund"}
+    units:
+      - names: {zh: "瓦纳萨塔姆合作社", en: "Vanasatam Co-operative"}
+        kind: {zh: "渔业合作社", en: "Fishing co-operative"}
+        at: div_kwqvrb  # 瓦纳萨塔姆
+      - names: {zh: "许尔耶兰德合作社", en: "Hyljerand Co-operative"}
+        kind: {zh: "渔业合作社", en: "Fishing co-operative"}
+        at: div_grckrb  # 许尔耶兰德
+      - names: {zh: "卡里群岛合作社", en: "Kari Isles Co-operative"}
+        kind: {zh: "渔业合作社", en: "Fishing co-operative"}
+        at: div_57e4z0  # 卡里萨尔
+      - names: {zh: "卡拉冯合作社", en: "Kalavuon Co-operative"}
+        kind: {zh: "渔业合作社", en: "Fishing co-operative"}
+        at: div_47qvap  # 卡拉冯
+      - names: {zh: "冷库与运输公司", en: "Cold Store and Haulage Company"}
+        kind: {zh: "下属企业", en: "Subsidiary"}
+        at: div_ygx4s3  # 洛纳萨塔姆
+      - names: {zh: "海难抚恤基金", en: "Lost at Sea Fund"}
+        kind: {zh: "基金", en: "Fund"}
+        at: div_kwqvrb  # 瓦纳萨塔姆
+    profile:
+      - label: {zh: "成员合作社", en: "Member co-operatives"}
+        value: {zh: "74 家", en: "74"}
+      - label: {zh: "渔民", en: "Fishermen"}
+        value: {zh: "约 9,400 人", en: "About 9,400"}
+      - label: {zh: "市场份额", en: "Market share"}
+        value: {zh: "王国渔获的六成", en: "Six tenths of the kingdom's catch"}
+      - label: {zh: "冷库", en: "Cold stores"}
+        value: {zh: "31 座", en: "31"}
+  - id: org_tftp4x  # 韦拉马国教会
+    founded: 1536
+    organs:
+      - key: synod
+        names: {zh: "教会总会议", en: "General Synod"}
+        size: 120
+        term: 4
+        chosen: {zh: "由各教区选举，平信徒占三分之二", en: "Elected by the dioceses, two thirds of them lay people"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: bishops
+        names: {zh: "主教会议", en: "Conference of Bishops"}
+        size: 9
+        chosen: {zh: "九个教区的主教当然出席", en: "The bishops of the nine dioceses by right"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: {title: {zh: "大主教", en: "Archbishop"}, name: {zh: "亨里克·基里凯拉", en: "Henrik Kirikela"}}
+      - key: council
+        names: {zh: "教会理事会", en: "Church Council"}
+        size: 15
+        term: 4
+        chosen: {zh: "由总会议选举", en: "Elected by the synod"}
+        meets: {zh: "每月一次", en: "Monthly"}
+    officers:
+      - title: {zh: "总会议主席", en: "President of the Synod"}
+      - title: {zh: "教会事务总长", en: "Head of Church Administration"}
+      - title: {zh: "海员牧师长", en: "Senior Seamen's Chaplain"}
+      - title: {zh: "木教堂保护主管", en: "Keeper of the Wooden Churches"}
+    units:
+      - names: {zh: "海尔米林大主教区", en: "Archdiocese of Helmilinn"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_0sx030  # 海尔米林
+      - names: {zh: "库宁梅克教区", en: "Diocese of Kuninmäk"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_g3gsr2  # 库宁梅克
+        notes: {zh: "加冕大教堂所在。", en: "Holds the Coronation Cathedral."}
+      - names: {zh: "劳达萨塔姆教区", en: "Diocese of Raudasatam"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_dhvzj5  # 劳达萨塔姆
+      - names: {zh: "洛纳萨塔姆教区", en: "Diocese of Lounasatam"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_ygx4s3  # 洛纳萨塔姆
+      - names: {zh: "海员牧师会", en: "Seamen's Mission"}
+        kind: {zh: "事工机构", en: "Mission"}
+        at: div_kwqvrb  # 瓦纳萨塔姆
+      - names: {zh: "教会慈善会", en: "Church Relief"}
+        kind: {zh: "慈善机构", en: "Charity"}
+        at: div_0sx030  # 海尔米林
+        notes: {zh: "办着六十二所夜间收容所。", en: "Runs sixty-two night shelters."}
+    profile:
+      - label: {zh: "登记信徒", en: "Registered members"}
+        value: {zh: "约 506 万", en: "About 5.06 million"}
+      - label: {zh: "教区", en: "Dioceses"}
+        value: {zh: "9 个", en: "9"}
+      - label: {zh: "教堂", en: "Churches"}
+        value: {zh: "约 1,100 座，三百座为木造", en: "About 1,100, three hundred of them wooden"}
+      - label: {zh: "经费", en: "Funding"}
+        value: {zh: "会员自愿缴纳的教会税", en: "A church tax paid by choice"}
+  - id: org_6z0342  # 《峡湾邮报》
+    founded: 1861
+    organs:
+      - key: foundation
+        names: {zh: "基金会理事会", en: "Foundation Council"}
+        size: 11
+        term: 5
+        chosen: {zh: "由记者、读者会和大学各选一部分", en: "Chosen partly by the staff, partly by the readers' society and the university"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+      - key: editorial
+        names: {zh: "编辑委员会", en: "Editorial Board"}
+        size: 9
+        chosen: {zh: "由总编辑任命，编辑部可以否决", en: "Appointed by the editor, subject to the newsroom's veto"}
+        meets: {zh: "每天上午", en: "Every morning"}
+        head: {title: {zh: "总编辑", en: "Editor-in-Chief"}, name: {zh: "凯萨·冯兰德", en: "Kaisa Vuonrand"}}
+    officers:
+      - title: {zh: "副总编辑", en: "Deputy Editor"}
+      - title: {zh: "调查部主任", en: "Head of Investigations"}
+      - title: {zh: "地方版主编", en: "Regional Editor"}
+      - title: {zh: "潮汐与航运版编辑", en: "Tides and Shipping Editor"}
+      - title: {zh: "总经理", en: "Managing Director"}
+    units:
+      - names: {zh: "首都编辑部", en: "Capital Newsroom"}
+        kind: {zh: "编辑部", en: "Newsroom"}
+        at: div_0sx030  # 海尔米林
+      - names: {zh: "北岸记者站", en: "North Shore Bureau"}
+        kind: {zh: "记者站", en: "Bureau"}
+        at: div_47qvap  # 卡拉冯
+      - names: {zh: "湖区记者站", en: "Lakes Bureau"}
+        kind: {zh: "记者站", en: "Bureau"}
+        at: div_b1wmfw  # 耶尔韦林
+      - names: {zh: "联盟区记者站", en: "Union District Bureau"}
+        kind: {zh: "记者站", en: "Bureau"}
+        at: div_gddf5j  # 联盟区
+      - names: {zh: "奥斯特蒙德记者站", en: "Oostermond Bureau"}
+        kind: {zh: "记者站", en: "Bureau"}
+        at: div_zs28fe  # 奥斯特蒙德
+        notes: {zh: "与《河口日报》共用一间办公室。", en: "Shares an office with the Estuary Daily."}
+    profile:
+      - label: {zh: "日发行量", en: "Daily circulation"}
+        value: {zh: "约 21 万份", en: "About 210,000"}
+      - label: {zh: "网站日读者", en: "Daily online readers"}
+        value: {zh: "约 140 万", en: "About 1.4 million"}
+      - label: {zh: "记者", en: "Journalists"}
+        value: {zh: "约 380 人", en: "About 380"}
+      - label: {zh: "所有者", en: "Owner"}
+        value: {zh: "《峡湾邮报》基金会", en: "The Fjord Post Foundation"}
+      - label: {zh: "立场", en: "Stance"}
+        value: {zh: "无党派，社论偏联邦派", en: "Non-partisan, with federalist leaders"}
+  - id: org_xdzpf1  # 王国广播公司
+    founded: 1926
+    organs:
+      - key: board
+        names: {zh: "理事会", en: "Board of Governors"}
+        size: 13
+        term: 6
+        chosen: {zh: "由王国议会以三分之二多数任命，现任议员不得出任", en: "Appointed by a two-thirds vote of parliament; no sitting member may serve"}
+        meets: {zh: "每月一次", en: "Monthly"}
+      - key: management
+        names: {zh: "台务会议", en: "Executive Board"}
+        size: 7
+        chosen: {zh: "由台长提名、理事会批准", en: "Named by the director-general and approved by the board"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: {title: {zh: "台长", en: "Director-General"}, name: {zh: "拉斯穆斯·托尔内拉", en: "Rasmus Tornela"}}
+      - key: listeners
+        names: {zh: "听众评议会", en: "Listeners' Council"}
+        size: 25
+        term: 2
+        chosen: {zh: "从缴费家庭中抽签产生", en: "Drawn by lot from licence-paying households"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+    officers:
+      - title: {zh: "新闻总监", en: "Director of News"}
+      - title: {zh: "广播总监", en: "Director of Radio"}
+      - title: {zh: "地区节目总监", en: "Director of Regional Programmes"}
+      - title: {zh: "技术总监", en: "Director of Engineering"}
+    units:
+      - names: {zh: "第一频道", en: "Channel One"}
+        kind: {zh: "电视频道", en: "Television channel"}
+        at: div_0sx030  # 海尔米林
+      - names: {zh: "海上广播", en: "Sea Radio"}
+        kind: {zh: "广播", en: "Radio station"}
+        at: div_0sx030  # 海尔米林
+        notes: {zh: "播送潮汐、风浪和航行警告。", en: "Broadcasts tides, sea forecasts and navigational warnings."}
+      - names: {zh: "北岸台", en: "North Shore Station"}
+        kind: {zh: "地方台", en: "Regional station"}
+        at: div_47qvap  # 卡拉冯
+      - names: {zh: "旧都台", en: "Old Capital Station"}
+        kind: {zh: "地方台", en: "Regional station"}
+        at: div_g3gsr2  # 库宁梅克
+      - names: {zh: "边境双语部", en: "Border Bilingual Desk"}
+        kind: {zh: "编辑部门", en: "Desk"}
+        at: div_caq906  # 拉亚林
+      - names: {zh: "联盟区演播室", en: "Union District Studio"}
+        kind: {zh: "演播室", en: "Studio"}
+        at: div_gddf5j  # 联盟区
+    profile:
+      - label: {zh: "员工", en: "Staff"}
+        value: {zh: "约 3,100 人", en: "About 3,100"}
+      - label: {zh: "频道", en: "Channels"}
+        value: {zh: "3 个电视频道、5 套广播", en: "3 television channels, 5 radio stations"}
+      - label: {zh: "经费", en: "Funding"}
+        value: {zh: "每户每年 210 马克收视费", en: "A licence fee of 210 marks a household a year"}
+      - label: {zh: "立场", en: "Stance"}
+        value: {zh: "公共广播，不属于任何政党", en: "Public broadcaster, with no party"}
+  - id: org_smfj4a  # 海岸与乡村协会
+    founded: 1951
+    organs:
+      - key: assembly
+        names: {zh: "年会", en: "Annual Meeting"}
+        size: 260
+        term: 1
+        chosen: {zh: "每个地方分会一名代表", en: "One delegate from each local branch"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 15
+        term: 3
+        chosen: {zh: "由年会选举，全年住在乡村的人至少占三分之二", en: "Elected by the meeting; two thirds must live in the country all year"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会长", en: "Chair"}, name: {zh: "希尔亚·卡里兰德", en: "Hilja Karirand"}}
+      - key: villages
+        names: {zh: "村庄评分委员会", en: "Village Scoring Panel"}
+        size: 9
+        term: 3
+        chosen: {zh: "由邮差、教师和店主互推", en: "Chosen by postal workers, teachers and shopkeepers from among themselves"}
+        meets: {zh: "每年一次", en: "Once a year"}
+    officers:
+      - title: {zh: "总干事", en: "Director"}
+      - title: {zh: "乡村学校主管", en: "Head of Country Schools"}
+      - title: {zh: "法律顾问", en: "Legal Adviser"}
+      - title: {zh: "果酱与筹款主管", en: "Head of Jam and Fundraising"}
+    units:
+      - names: {zh: "北岸分会", en: "North Shore Branch"}
+        kind: {zh: "分会", en: "Branch"}
+        at: div_47qvap  # 卡拉冯
+      - names: {zh: "湖区分会", en: "Lakes Branch"}
+        kind: {zh: "分会", en: "Branch"}
+        at: div_b1wmfw  # 耶尔韦林
+      - names: {zh: "山村分会", en: "Hill Villages Branch"}
+        kind: {zh: "分会", en: "Branch"}
+        at: div_5yf581  # 耶拉克斯
+      - names: {zh: "东部农村分会", en: "Eastern Countryside Branch"}
+        kind: {zh: "分会", en: "Branch"}
+        at: div_v2eag2  # 塔米西尔德
+      - names: {zh: "红色名册编辑室", en: "Red List Office"}
+        kind: {zh: "常设机构", en: "Standing office"}
+        at: div_0sx030  # 海尔米林
+        notes: {zh: "给 1,300 多个村庄逐年打分。", en: "Scores more than 1,300 villages every year."}
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 12 万", en: "About 120,000"}
+      - label: {zh: "地方分会", en: "Local branches"}
+        value: {zh: "260 个", en: "260"}
+      - label: {zh: "登记村庄", en: "Villages on file"}
+        value: {zh: "1,300 多个", en: "More than 1,300"}
+      - label: {zh: "经费", en: "Funding"}
+        value: {zh: "会费、义卖和遗赠", en: "Subscriptions, sales and bequests"}
+  - id: org_02a3qk  # 海洋保护同盟
+    founded: 1978
+    organs:
+      - key: assembly
+        names: {zh: "会员大会", en: "Members' Assembly"}
+        size: 180
+        term: 1
+        chosen: {zh: "由各地分会选派", en: "Sent by the local branches"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 13
+        term: 3
+        chosen: {zh: "由会员大会选举，渔民保留两席", en: "Elected by the assembly, two seats kept for fishermen"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "理事长", en: "Director"}, name: {zh: "图利·许尔耶萨尔姆", en: "Tuuli Hyljesalm"}}
+      - key: science
+        names: {zh: "科学委员会", en: "Scientific Committee"}
+        size: 11
+        term: 4
+        chosen: {zh: "由大学和研究所推荐", en: "Recommended by universities and institutes"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+    officers:
+      - title: {zh: "首席科学家", en: "Chief Scientist"}
+      - title: {zh: "船队主管", en: "Head of the Fleet"}
+      - title: {zh: "法务主管", en: "Head of Legal Affairs"}
+      - title: {zh: "学校项目主管", en: "Head of the Schools Programme"}
+    units:
+      - names: {zh: "调查船「慢慢来号」", en: "Survey ship Take Your Time"}
+        kind: {zh: "船只", en: "Vessel"}
+        at: div_qy0dwq  # 梅里内姆
+      - names: {zh: "拉网队", en: "Net Gang"}
+        kind: {zh: "项目", en: "Programme"}
+        at: div_kwqvrb  # 瓦纳萨塔姆
+        notes: {zh: "由退役拖网渔民打捞废网。", en: "Retired trawlermen who recover abandoned nets."}
+      - names: {zh: "海鸟监测站", en: "Seabird Station"}
+        kind: {zh: "监测站", en: "Monitoring station"}
+        at: div_57e4z0  # 卡里萨尔
+      - names: {zh: "南岸分会", en: "Southern Branch"}
+        kind: {zh: "分会", en: "Branch"}
+        at: div_ygx4s3  # 洛纳萨塔姆
+      - names: {zh: "潮间带学校", en: "Tideline School"}
+        kind: {zh: "教育项目", en: "Education programme"}
+        at: div_0sx030  # 海尔米林
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 8.6 万", en: "About 86,000"}
+      - label: {zh: "专职人员", en: "Staff"}
+        value: {zh: "约 140 人", en: "About 140"}
+      - label: {zh: "废网打捞", en: "Nets recovered"}
+        value: {zh: "去年 410 吨", en: "410 tonnes last year"}
+      - label: {zh: "经费", en: "Funding"}
+        value: {zh: "会费和捐款，不接受海工企业赞助", en: "Subscriptions and gifts; no money from offshore companies"}
+  - id: org_h6cvjy  # 王家航海协会
+    founded: 1786
+    organs:
+      - key: assembly
+        names: {zh: "年会", en: "Annual General Meeting"}
+        size: 400
+        term: 1
+        chosen: {zh: "会员自由报名，先到先坐", en: "Open to members, first come first seated"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: {title: {zh: "会长", en: "President"}, name: {zh: "劳里·安库尔拉", en: "Lauri Ankurla"}}
+      - key: council
+        names: {zh: "理事会", en: "Council"}
+        size: 21
+        term: 4
+        chosen: {zh: "由年会选举，救生艇站选出七席", en: "Elected by the meeting, seven of them by the lifeboat stations"}
+        meets: {zh: "每月一次", en: "Monthly"}
+      - key: racing
+        names: {zh: "船赛仲裁委员会", en: "Racing Committee"}
+        size: 7
+        term: 4
+        chosen: {zh: "由各港船队推举", en: "Put forward by the harbour crews"}
+        meets: {zh: "按需召开", en: "As needed"}
+    officers:
+      - title: {zh: "荣誉秘书", en: "Honorary Secretary"}
+      - title: {zh: "救生艇总监", en: "Superintendent of Lifeboats"}
+      - title: {zh: "海图保管人", en: "Keeper of the Charts"}
+      - title: {zh: "司库", en: "Treasurer"}
+    units:
+      - names: {zh: "救生艇服务", en: "Lifeboat Service"}
+        kind: {zh: "志愿服务", en: "Volunteer service"}
+        at: div_0sx030  # 海尔米林
+        notes: {zh: "五十三个站点，约两千名志愿者。", en: "Fifty-three stations and about two thousand volunteers."}
+      - names: {zh: "沉船档案室", en: "Wreck Archive"}
+        kind: {zh: "档案", en: "Archive"}
+        at: div_0sx030  # 海尔米林
+      - names: {zh: "瓦纳萨塔姆绳结学校", en: "Vanasatam Knot School"}
+        kind: {zh: "培训机构", en: "School"}
+        at: div_kwqvrb  # 瓦纳萨塔姆
+      - names: {zh: "卡里灯塔陈列室", en: "Kari Lighthouse Rooms"}
+        kind: {zh: "陈列馆", en: "Museum rooms"}
+        at: div_57e4z0  # 卡里萨尔
+      - names: {zh: "四桨船赛委员会", en: "Four Oars Racing Office"}
+        kind: {zh: "赛事机构", en: "Racing body"}
+        at: div_0sx030  # 海尔米林
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 2.8 万", en: "About 28,000"}
+      - label: {zh: "救生艇站", en: "Lifeboat stations"}
+        value: {zh: "53 个", en: "53"}
+      - label: {zh: "去年出动", en: "Launches last year"}
+        value: {zh: "1,100 多次", en: "More than 1,100"}
+      - label: {zh: "赞助人", en: "Patron"}
+        value: {zh: "海尔维二世女王", en: "Queen Helvi II"}
+  # 斯特罗姆兰共和国 Stroomland
+  - id: org_6dbwey  # 斯特罗姆兰工会联合会
+    founded: 1906
+    organs:
+      - key: congress
+        names: {zh: "代表大会", en: "Congress"}
+        size: 420
+        term: 4
+        chosen: {zh: "由各工会按会员人数选派", en: "Sent by the unions in proportion to their members"}
+        meets: {zh: "每四年一次", en: "Every 4 years"}
+        head: {title: {zh: "主席", en: "President"}, name: {zh: "克拉斯·斯梅德曼", en: "Klaas Smedeman"}}
+      - key: council
+        names: {zh: "联合会理事会", en: "Federation Council"}
+        size: 66
+        term: 4
+        chosen: {zh: "每个工会三名代表", en: "Three delegates from each union"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Board"}
+        size: 11
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+    officers:
+      - title: {zh: "副主席", en: "Vice-President"}
+      - title: {zh: "总书记", en: "General Secretary"}
+      - title: {zh: "平台劳动者事务主任", en: "Director for Platform Workers"}
+      - title: {zh: "罢工基金司库", en: "Treasurer of the Strike Fund"}
+    units:
+      - names: {zh: "码头与运输工会", en: "Dock and Transport Workers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_bcyqa2  # 布滕港
+      - names: {zh: "金属与机器人工会", en: "Metal and Robotics Workers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_n4ys1g  # 伊森坎普
+      - names: {zh: "食品工人工会", en: "Food Workers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_b20ab6  # 林德布鲁克
+      - names: {zh: "平台与配送工会", en: "Platform and Delivery Workers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_zs28fe  # 奥斯特蒙德
+      - names: {zh: "数据标注员工会", en: "Data Labellers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_5rx1zd  # 斯万布鲁格
+        notes: {zh: "成立六年，全部会议在线上举行。", en: "Six years old; holds all its meetings online."}
+      - names: {zh: "公共服务工会", en: "Public Services Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_zs28fe  # 奥斯特蒙德
+      - names: {zh: "停用工具室", en: "Room of Laid-Down Tools"}
+        kind: {zh: "陈列室", en: "Exhibition"}
+        at: div_zs28fe  # 奥斯特蒙德
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 160 万", en: "About 1.6 million"}
+      - label: {zh: "下属工会", en: "Member unions"}
+        value: {zh: "22 个", en: "22"}
+      - label: {zh: "入会率", en: "Union density"}
+        value: {zh: "三分之一多的雇员", en: "Rather more than a third of employees"}
+      - label: {zh: "谈判对手", en: "Bargaining partner"}
+        value: {zh: "共和国工商联合会", en: "Chamber of Industry and Commerce of the Republic"}
+  - id: org_65js7a  # 共和国工商联合会
+    founded: 1851
+    organs:
+      - key: assembly
+        names: {zh: "会员代表大会", en: "Assembly of Members"}
+        size: 240
+        term: 3
+        chosen: {zh: "由二十个城市商会选派", en: "Sent by the chambers of the twenty cities"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 23
+        term: 3
+        chosen: {zh: "每个城市商会一席，另三席由大会选举", en: "One seat for each city chamber and three elected by the assembly"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会长", en: "President"}, name: {zh: "利斯贝特·贝尔斯曼", en: "Liesbet Beursman"}}
+        notes: {zh: "每月换一座城市开会。", en: "Meets in a different city each month."}
+      - key: arbitration
+        names: {zh: "商事仲裁庭", en: "Commercial Arbitration Panel"}
+        size: 15
+        term: 5
+        chosen: {zh: "由理事会从会员中聘任", en: "Appointed by the board from among the members"}
+        meets: {zh: "按需召开", en: "As needed"}
+    officers:
+      - title: {zh: "秘书长", en: "Secretary-General"}
+      - title: {zh: "首席经济学家", en: "Chief Economist"}
+      - title: {zh: "出口单据处处长", en: "Head of Export Documents"}
+      - title: {zh: "集市日历官", en: "Keeper of the Market Calendar"}
+    units:
+      - names: {zh: "奥斯特蒙德商会", en: "Oostermond Chamber"}
+        kind: {zh: "地方商会", en: "Local chamber"}
+        at: div_zs28fe  # 奥斯特蒙德
+      - names: {zh: "科普曼斯堡商会", en: "Koopmansborg Chamber"}
+        kind: {zh: "地方商会", en: "Local chamber"}
+        at: div_e3wj8a  # 科普曼斯堡
+      - names: {zh: "布滕港商会", en: "Butenhaven Chamber"}
+        kind: {zh: "地方商会", en: "Local chamber"}
+        at: div_bcyqa2  # 布滕港
+      - names: {zh: "马尔克斯特德边贸处", en: "Markstede Border Trade Office"}
+        kind: {zh: "办事处", en: "Office"}
+        at: div_befvz6  # 马尔克斯特德
+        notes: {zh: "与拉亚林的同行共用一个窗口。", en: "Shares a counter with colleagues from Rajalinn."}
+      - names: {zh: "学徒介绍所", en: "Apprenticeship Exchange"}
+        kind: {zh: "服务机构", en: "Service"}
+        at: div_n4ys1g  # 伊森坎普
+    profile:
+      - label: {zh: "会员企业", en: "Member firms"}
+        value: {zh: "约 2.8 万家", en: "About 28,000"}
+      - label: {zh: "城市商会", en: "City chambers"}
+        value: {zh: "20 个", en: "20"}
+      - label: {zh: "集市日历", en: "Market calendar"}
+        value: {zh: "52 座城镇", en: "52 towns"}
+      - label: {zh: "谈判对手", en: "Bargaining partner"}
+        value: {zh: "斯特罗姆兰工会联合会", en: "Stroomland Trade Union Federation"}
+  - id: org_x6gd5r  # 半导体工业协会
+    founded: 1994
+    organs:
+      - key: assembly
+        names: {zh: "会员大会", en: "General Assembly"}
+        size: 190
+        term: 1
+        chosen: {zh: "每家会员一票", en: "One vote for each member firm"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 17
+        term: 2
+        chosen: {zh: "由会员大会选举，同一集团最多一席", en: "Elected by the assembly, no more than one from any group"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会长", en: "Chair"}, name: {zh: "尤勒·利赫滕坎普", en: "Jurre Lichtenkamp"}}
+      - key: water
+        names: {zh: "用水委员会", en: "Water Committee"}
+        size: 9
+        term: 2
+        chosen: {zh: "由各厂环境主管组成", en: "The environmental managers of the fabs"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        notes: {zh: "每天公布各厂的回用比例。", en: "Publishes each plant's share of reused water every day."}
+    officers:
+      - title: {zh: "总干事", en: "Director-General"}
+      - title: {zh: "出口许可主任", en: "Director of Export Licensing"}
+      - title: {zh: "标准主任", en: "Director of Standards"}
+      - title: {zh: "人才与学校主任", en: "Director of Talent and Schools"}
+    units:
+      - names: {zh: "晶圆制造组", en: "Wafer Fabrication Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_rdd87j  # 利赫特费尔德
+      - names: {zh: "设备与光学组", en: "Equipment and Optics Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_8vcx74  # 布拉克梅尔
+      - names: {zh: "芯片设计组", en: "Chip Design Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_5rx1zd  # 斯万布鲁格
+      - names: {zh: "联盟区许可办公室", en: "Union District Licensing Office"}
+        kind: {zh: "办事处", en: "Office"}
+        at: div_gddf5j  # 联盟区
+      - names: {zh: "无尘室学徒学校", en: "Clean Room Apprentice School"}
+        kind: {zh: "培训机构", en: "Training centre"}
+        at: div_rdd87j  # 利赫特费尔德
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "190 家", en: "190"}
+      - label: {zh: "直接就业", en: "Direct employment"}
+        value: {zh: "约 11.8 万人", en: "About 118,000"}
+      - label: {zh: "份额", en: "Share"}
+        value: {zh: "全岛先进产能七成，世界约一成二", en: "70% of the island's advanced capacity, about 12% of the world's"}
+      - label: {zh: "用水回用率", en: "Water reused"}
+        value: {zh: "87%，目标 95%", en: "87%, aiming for 95%"}
+  - id: org_0hb7qc  # 围垦农民联合会
+    founded: 1912
+    organs:
+      - key: congress
+        names: {zh: "会员大会", en: "General Meeting"}
+        size: 310
+        term: 1
+        chosen: {zh: "每个村分会一名代表", en: "One delegate from each village branch"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "主席团", en: "Executive Board"}
+        size: 13
+        term: 3
+        chosen: {zh: "由会员大会选举", en: "Elected by the general meeting"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "主席", en: "Chair"}, name: {zh: "埃弗特·迪克许斯", en: "Evert Diekhuus"}}
+      - key: keys
+        names: {zh: "钥匙委员会", en: "Committee of the Keys"}
+        size: 5
+        term: 5
+        chosen: {zh: "由最老的五个分会各派一人", en: "One member from each of the five oldest branches"}
+        meets: {zh: "按需召开", en: "As needed"}
+        notes: {zh: "保管水闸工具箱的钥匙名册。", en: "Keeps the register of keys to the sluice boxes."}
+    officers:
+      - title: {zh: "副主席", en: "Vice-Chair"}
+      - title: {zh: "总干事", en: "Director"}
+      - title: {zh: "种子诉讼主管", en: "Head of the Seed Case"}
+      - title: {zh: "合作采购主管", en: "Head of Joint Purchasing"}
+    units:
+      - names: {zh: "奶农分部", en: "Dairy Section"}
+        kind: {zh: "行业分部", en: "Section"}
+        at: div_pv63ev  # 诺德科格
+      - names: {zh: "菜农与土豆分部", en: "Vegetable and Potato Section"}
+        kind: {zh: "行业分部", en: "Section"}
+        at: div_r4chm0  # 梅伦迪克
+      - names: {zh: "盐农分部", en: "Salt Section"}
+        kind: {zh: "行业分部", en: "Section"}
+        at: div_pv63ev  # 诺德科格
+      - names: {zh: "种子法律基金", en: "Seed Defence Fund"}
+        kind: {zh: "基金", en: "Fund"}
+        at: div_mjrv3v  # 格鲁讷沃尔德
+      - names: {zh: "互助挤奶队", en: "Milking Relief Teams"}
+        kind: {zh: "互助组织", en: "Mutual aid"}
+        at: div_r4chm0  # 梅伦迪克
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 3.1 万户", en: "About 31,000 farms"}
+      - label: {zh: "村分会", en: "Village branches"}
+        value: {zh: "310 个", en: "310"}
+      - label: {zh: "种子诉讼", en: "Seed case"}
+        value: {zh: "打了九年，2046 年判决", en: "Nine years, decided in 2046"}
+      - label: {zh: "最老的分会", en: "Oldest branch"}
+        value: {zh: "梅伦迪克", en: "Mölendiek"}
+  - id: org_5pf7pc  # 归正教会总会
+    founded: 1619
+    organs:
+      - key: synod
+        names: {zh: "总会议", en: "General Synod"}
+        size: 64
+        term: 4
+        chosen: {zh: "由各地区会议选举，牧师和长老各半", en: "Elected by the regional assemblies, ministers and elders in equal numbers"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: {title: {zh: "总会议长", en: "Moderator"}, name: {zh: "安特耶·凯尔克马", en: "Antje Kerkema"}}
+      - key: board
+        names: {zh: "常务委员会", en: "Synod Board"}
+        size: 9
+        term: 4
+        chosen: {zh: "由总会议选举", en: "Elected by the synod"}
+        meets: {zh: "每月一次", en: "Monthly"}
+      - key: buildings
+        names: {zh: "教堂与钟委员会", en: "Churches and Bells Committee"}
+        size: 11
+        term: 4
+        chosen: {zh: "由堂会执事推举", en: "Put forward by the congregations' sextons"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+    officers:
+      - title: {zh: "总会书记", en: "Clerk of the Synod"}
+      - title: {zh: "港口牧师主管", en: "Head of Port Chaplaincy"}
+      - title: {zh: "慈惠事工主管", en: "Head of the Diaconate"}
+      - title: {zh: "教堂处置主管", en: "Head of Church Buildings"}
+    units:
+      - names: {zh: "河口地区会议", en: "Estuary Regional Assembly"}
+        kind: {zh: "地区会议", en: "Regional assembly"}
+        at: div_zs28fe  # 奥斯特蒙德
+      - names: {zh: "围垦地区会议", en: "Polders Regional Assembly"}
+        kind: {zh: "地区会议", en: "Regional assembly"}
+        at: div_r4chm0  # 梅伦迪克
+      - names: {zh: "南方地区会议", en: "Southern Regional Assembly"}
+        kind: {zh: "地区会议", en: "Regional assembly"}
+        at: div_qm7byj  # 斯滕堡
+      - names: {zh: "难民安置事工", en: "Refugee Settlement Service"}
+        kind: {zh: "慈善事工", en: "Charity"}
+        at: div_bcyqa2  # 布滕港
+      - names: {zh: "神学院", en: "Theological College"}
+        kind: {zh: "学校", en: "College"}
+        at: div_5rx1zd  # 斯万布鲁格
+    profile:
+      - label: {zh: "登记信徒", en: "Registered members"}
+        value: {zh: "约 250 万", en: "About 2.5 million"}
+      - label: {zh: "堂会", en: "Congregations"}
+        value: {zh: "约 1,300 个", en: "About 1,300"}
+      - label: {zh: "占人口", en: "Share of population"}
+        value: {zh: "28%，含其他新教徒", en: "28%, other Protestants included"}
+      - label: {zh: "关闭的教堂", en: "Churches closed"}
+        value: {zh: "二十年约 200 座", en: "About 200 in twenty years"}
+  - id: org_y7p6kn  # 天主教主教团
+    founded: 1853
+    organs:
+      - key: conference
+        names: {zh: "主教全体会议", en: "Plenary Conference"}
+        size: 5
+        chosen: {zh: "五个教区的主教当然出席", en: "The bishops of the five dioceses by right"}
+        meets: {zh: "每年两次", en: "Twice a year"}
+        head: {title: {zh: "主席", en: "President"}, name: {zh: "皮特尔·范林德博斯", en: "Pieter van Lindebos"}}
+      - key: laity
+        names: {zh: "教徒大会", en: "Lay Assembly"}
+        size: 150
+        term: 3
+        chosen: {zh: "由堂区选举", en: "Elected by the parishes"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: schools
+        names: {zh: "学校理事会", en: "Schools Board"}
+        size: 13
+        term: 4
+        chosen: {zh: "由主教团任命，家长占半数", en: "Appointed by the bishops, half of them parents"}
+        meets: {zh: "每月一次", en: "Monthly"}
+    officers:
+      - title: {zh: "秘书长", en: "Secretary-General"}
+      - title: {zh: "学校总监", en: "Director of Schools"}
+      - title: {zh: "难民认领主任", en: "Director of Refugee Sponsorship"}
+      - title: {zh: "安宁病房主管", en: "Head of the Hospice"}
+    units:
+      - names: {zh: "斯滕堡教区", en: "Diocese of Steenborg"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_qm7byj  # 斯滕堡
+      - names: {zh: "科普曼斯堡教区", en: "Diocese of Koopmansborg"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_e3wj8a  # 科普曼斯堡
+        notes: {zh: "有三座伪装成仓库的教堂。", en: "Has three churches disguised as warehouses."}
+      - names: {zh: "奥斯特蒙德教区", en: "Diocese of Oostermond"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_zs28fe  # 奥斯特蒙德
+      - names: {zh: "天主教慈善会", en: "Catholic Relief"}
+        kind: {zh: "慈善机构", en: "Charity"}
+        at: div_bcyqa2  # 布滕港
+      - names: {zh: "烘焙学校", en: "School of Baking"}
+        kind: {zh: "学校", en: "School"}
+        at: div_e3wj8a  # 科普曼斯堡
+    profile:
+      - label: {zh: "教徒", en: "Faithful"}
+        value: {zh: "约 160 万", en: "About 1.6 million"}
+      - label: {zh: "教区", en: "Dioceses"}
+        value: {zh: "5 个", en: "5"}
+      - label: {zh: "学校", en: "Schools"}
+        value: {zh: "190 所", en: "190"}
+      - label: {zh: "认领难民家庭", en: "Refugee families sponsored"}
+        value: {zh: "去年 2,400 户", en: "2,400 last year"}
+  - id: org_qbtq5a  # 《河口日报》
+    founded: 1847
+    organs:
+      - key: foundation
+        names: {zh: "基金会", en: "Foundation"}
+        size: 7
+        term: 6
+        chosen: {zh: "由现任成员增补，须经编辑部同意", en: "Co-opted by the sitting members with the newsroom's consent"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+      - key: shareholders
+        names: {zh: "读者股东大会", en: "Readers' Shareholders' Meeting"}
+        size: 17000
+        chosen: {zh: "每位持股读者均可出席", en: "Open to every reader who holds shares"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: editorial
+        names: {zh: "编辑委员会", en: "Editorial Board"}
+        size: 9
+        chosen: {zh: "由总编辑和各部主编组成", en: "The editor and the heads of desks"}
+        meets: {zh: "每天上午", en: "Every morning"}
+        head: {title: {zh: "总编辑", en: "Editor-in-Chief"}, name: {zh: "诺尔·斯特龙斯马", en: "Noor Stroomsma"}}
+    officers:
+      - title: {zh: "副总编辑", en: "Deputy Editor"}
+      - title: {zh: "调查部主任", en: "Head of Investigations"}
+      - title: {zh: "核算编辑", en: "Checking Editor"}
+      - title: {zh: "发行人", en: "Publisher"}
+    units:
+      - names: {zh: "首都编辑部", en: "Capital Newsroom"}
+        kind: {zh: "编辑部", en: "Newsroom"}
+        at: div_zs28fe  # 奥斯特蒙德
+      - names: {zh: "芯片与技术部", en: "Chips and Technology Desk"}
+        kind: {zh: "编辑部门", en: "Desk"}
+        at: div_rdd87j  # 利赫特费尔德
+      - names: {zh: "边境记者站", en: "Border Bureau"}
+        kind: {zh: "记者站", en: "Bureau"}
+        at: div_befvz6  # 马尔克斯特德
+      - names: {zh: "海尔米林记者站", en: "Helmilinn Bureau"}
+        kind: {zh: "记者站", en: "Bureau"}
+        at: div_0sx030  # 海尔米林
+        notes: {zh: "与《峡湾邮报》互借办公桌。", en: "Borrows desks from The Fjord Post and lends its own."}
+      - names: {zh: "联盟区记者站", en: "Union District Bureau"}
+        kind: {zh: "记者站", en: "Bureau"}
+        at: div_gddf5j  # 联盟区
+    profile:
+      - label: {zh: "日发行量", en: "Daily circulation"}
+        value: {zh: "约 9 万份", en: "About 90,000"}
+      - label: {zh: "网络读者", en: "Online readers"}
+        value: {zh: "约 135 万", en: "About 1.35 million"}
+      - label: {zh: "记者", en: "Journalists"}
+        value: {zh: "约 420 人", en: "About 420"}
+      - label: {zh: "所有者", en: "Owners"}
+        value: {zh: "基金会一半，读者股东一半", en: "Half a foundation, half its readers"}
+      - label: {zh: "立场", en: "Stance"}
+        value: {zh: "自由派，赞成联盟", en: "Liberal, in favour of the Union"}
+  - id: org_6enc3q  # 共和国广播
+    founded: 1924
+    organs:
+      - key: supervisory
+        names: {zh: "监事会", en: "Supervisory Council"}
+        size: 15
+        term: 5
+        chosen: {zh: "由大学、市政、工会和教会各推举一部分", en: "Put forward by the universities, cities, unions and churches"}
+        meets: {zh: "每月一次", en: "Monthly"}
+      - key: management
+        names: {zh: "执行局", en: "Management Board"}
+        size: 5
+        term: 5
+        chosen: {zh: "由监事会任命", en: "Appointed by the supervisory council"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: {title: {zh: "总裁", en: "Chief Executive"}, name: {zh: "维伯·托伦曼", en: "Wiebe Torenman"}}
+      - key: audience
+        names: {zh: "观众听众会", en: "Audience Panel"}
+        size: 100
+        term: 1
+        chosen: {zh: "从全国居民登记中抽签", en: "Drawn by lot from the national register"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+    officers:
+      - title: {zh: "新闻主编", en: "Editor of News"}
+      - title: {zh: "电视总监", en: "Director of Television"}
+      - title: {zh: "地方节目总监", en: "Director of Local Programmes"}
+      - title: {zh: "紧急警报主管", en: "Head of the National Alarm"}
+    units:
+      - names: {zh: "第一频道", en: "Channel One"}
+        kind: {zh: "电视频道", en: "Television channel"}
+        at: div_zs28fe  # 奥斯特蒙德
+      - names: {zh: "议会频道", en: "Council Channel"}
+        kind: {zh: "电视频道", en: "Television channel"}
+        at: div_zs28fe  # 奥斯特蒙德
+        notes: {zh: "每晚七点不加剪辑地播出议会发言。", en: "Broadcasts speeches uncut every evening at seven."}
+      - names: {zh: "夜班广播", en: "Night Shift Radio"}
+        kind: {zh: "广播", en: "Radio programme"}
+        at: div_rdd87j  # 利赫特费尔德
+      - names: {zh: "港口广播", en: "Harbour Radio"}
+        kind: {zh: "广播", en: "Radio station"}
+        at: div_bcyqa2  # 布滕港
+      - names: {zh: "围垦地台", en: "Polder Station"}
+        kind: {zh: "地方台", en: "Regional station"}
+        at: div_pv63ev  # 诺德科格
+    profile:
+      - label: {zh: "员工", en: "Staff"}
+        value: {zh: "约 3,600 人", en: "About 3,600"}
+      - label: {zh: "频道", en: "Channels"}
+        value: {zh: "4 个电视频道、5 套广播", en: "4 television channels, 5 radio stations"}
+      - label: {zh: "经费", en: "Funding"}
+        value: {zh: "一半收听费，一半国库拨款，五年一定", en: "Half household fees, half a treasury grant voted every five years"}
+      - label: {zh: "立场", en: "Stance"}
+        value: {zh: "公共广播，不属于任何政党", en: "Public broadcaster, with no party"}
+  - id: org_jj54qb  # 开放网络基金会
+    founded: 2041
+    organs:
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 7
+        term: 3
+        chosen: {zh: "由捐款人在线选举", en: "Elected online by the donors"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "执行主任", en: "Executive Director"}, name: {zh: "格雷特耶·弗里坎普", en: "Greetje Friekamp"}}
+      - key: legal
+        names: {zh: "诉讼委员会", en: "Litigation Committee"}
+        size: 9
+        term: 2
+        chosen: {zh: "由志愿律师互推", en: "Chosen by the volunteer lawyers from among themselves"}
+        meets: {zh: "每两周一次", en: "Fortnightly"}
+      - key: lay
+        names: {zh: "听不懂委员会", en: "Panel of Those Who Don't Follow"}
+        size: 100
+        chosen: {zh: "每次从居民中抽签", en: "Drawn by lot from residents each time"}
+        meets: {zh: "按需召开", en: "As needed"}
+        notes: {zh: "在选举前检查计票软件的说明是否讲得明白。", en: "Checks before elections that the counting software has been explained clearly."}
+    officers:
+      - title: {zh: "首席律师", en: "Chief Lawyer"}
+      - title: {zh: "技术主管", en: "Head of Technology"}
+      - title: {zh: "数据请求服务主管", en: "Head of the Data Request Service"}
+      - title: {zh: "筹款主管", en: "Head of Fundraising"}
+    units:
+      - names: {zh: "「把我的数据给我」服务", en: "Give Me My Data"}
+        kind: {zh: "公共服务", en: "Public service"}
+        at: div_5rx1zd  # 斯万布鲁格
+      - names: {zh: "首都诉讼处", en: "Capital Litigation Office"}
+        kind: {zh: "办事处", en: "Office"}
+        at: div_zs28fe  # 奥斯特蒙德
+      - names: {zh: "算法审查实验室", en: "Algorithm Laboratory"}
+        kind: {zh: "实验室", en: "Laboratory"}
+        at: div_5rx1zd  # 斯万布鲁格
+      - names: {zh: "联盟区代表处", en: "Union District Office"}
+        kind: {zh: "办事处", en: "Office"}
+        at: div_gddf5j  # 联盟区
+    profile:
+      - label: {zh: "职员", en: "Staff"}
+        value: {zh: "43 人", en: "43"}
+      - label: {zh: "志愿者", en: "Volunteers"}
+        value: {zh: "约 1.2 万", en: "About 12,000"}
+      - label: {zh: "代办数据请求", en: "Data requests handled"}
+        value: {zh: "七年 60 多万件", en: "More than 600,000 in seven years"}
+      - label: {zh: "经费", en: "Funding"}
+        value: {zh: "小额捐款，单笔上限 5,000 马克", en: "Small gifts, none above 5,000 marks"}
+  - id: org_9vptz5  # 水利工程师学会
+    founded: 1852
+    organs:
+      - key: meeting
+        names: {zh: "年会", en: "Annual Meeting"}
+        size: 600
+        term: 1
+        chosen: {zh: "会员自愿报名，座位先到先得", en: "Open to members who sign up, seats as they come"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: {title: {zh: "会长", en: "President"}, name: {zh: "迪尔克·斯卢伊塞马", en: "Dirk Sluisema"}}
+      - key: council
+        names: {zh: "理事会", en: "Council"}
+        size: 15
+        term: 4
+        chosen: {zh: "由年会选举，泵站长至少三席", en: "Elected by the meeting, at least three of them pump masters"}
+        meets: {zh: "每月一次", en: "Monthly"}
+      - key: standards
+        names: {zh: "标准委员会", en: "Standards Committee"}
+        size: 21
+        term: 5
+        chosen: {zh: "由理事会按专业聘任", en: "Appointed by the council for each speciality"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        notes: {zh: "它的桩长表写进三国的建筑规范。", en: "Its pile tables are part of the building codes of three countries."}
+    officers:
+      - title: {zh: "学会秘书", en: "Secretary"}
+      - title: {zh: "年度报告主编", en: "Editor of the Annual Report"}
+      - title: {zh: "标准主任", en: "Director of Standards"}
+      - title: {zh: "模型堤管理员", en: "Keeper of the Model Dike"}
+    units:
+      - names: {zh: "堤坝组", en: "Dikes Section"}
+        kind: {zh: "专业组", en: "Section"}
+        at: div_r4chm0  # 梅伦迪克
+      - names: {zh: "大坝与船闸组", en: "Dams and Locks Section"}
+        kind: {zh: "专业组", en: "Section"}
+        at: div_2hh9en  # 弗卢特丹
+      - names: {zh: "海岸组", en: "Coast Section"}
+        kind: {zh: "专业组", en: "Section"}
+        at: div_1q9x3d  # 维特丁
+      - names: {zh: "麝鼠研究小组", en: "Muskrat Study Group"}
+        kind: {zh: "研究小组", en: "Study group"}
+        at: div_pv63ev  # 诺德科格
+      - names: {zh: "青年工程师会", en: "Young Engineers"}
+        kind: {zh: "青年组织", en: "Youth section"}
+        at: div_5rx1zd  # 斯万布鲁格
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 9,200 人", en: "About 9,200"}
+      - label: {zh: "年度报告", en: "Annual report"}
+        value: {zh: "约 400 页", en: "About 400 pages"}
+      - label: {zh: "标准", en: "Standards"}
+        value: {zh: "用于三国建筑规范", en: "In the building codes of three countries"}
+      - label: {zh: "上一次溃堤", en: "Last breach"}
+        value: {zh: "1953 年风暴潮", en: "The storm surge of 1953"}
+  # 雷冯邦联 Revon
+  - id: org_yj59ff  # 雷冯工会同盟
+    founded: 1880
+    organs:
+      - key: congress
+        names: {zh: "代表大会", en: "Congress"}
+        size: 240
+        term: 4
+        chosen: {zh: "由各工会按会员人数选派", en: "Sent by the unions in proportion to their members"}
+        meets: {zh: "每四年一次", en: "Every 4 years"}
+        head: {title: {zh: "主席", en: "President"}, name: {zh: "塔维·基维努尔姆", en: "Taavi Kivinurm"}}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 33
+        term: 4
+        chosen: {zh: "每个工会两名代表，另由大会选举一人", en: "Two delegates from each union and one elected by the congress"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Committee"}
+        size: 7
+        term: 4
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+    officers:
+      - title: {zh: "副主席", en: "Vice-President"}
+      - title: {zh: "总书记", en: "General Secretary"}
+      - title: {zh: "公决与倡议主任", en: "Director for Referendums and Initiatives"}
+      - title: {zh: "度假村经理", en: "Manager of the Holiday Village"}
+    units:
+      - names: {zh: "钟表与机械工会", en: "Watch and Machine Workers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_mrj8bz  # 凯洛瓦尔
+      - names: {zh: "化学与制药工会", en: "Chemical and Pharmaceutical Workers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_mczs01  # 罗胡拉克斯
+      - names: {zh: "建筑与隧道工会", en: "Building and Tunnel Workers' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_6can3v  # 基维拉克斯
+      - names: {zh: "公共服务工会", en: "Public Service Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_yr9bn6  # 雷冯托尔
+      - names: {zh: "银行职员工会", en: "Bank Employees' Union"}
+        kind: {zh: "行业工会", en: "Sector union"}
+        at: div_rzv22h  # 库尔达西尔德
+      - names: {zh: "桦谷度假村", en: "Birch Valley Holiday Village"}
+        kind: {zh: "度假村", en: "Holiday village"}
+        at: div_70011m  # 科伊武拉克斯
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 52 万", en: "About 520,000"}
+      - label: {zh: "下属工会", en: "Member unions"}
+        value: {zh: "16 个", en: "16"}
+      - label: {zh: "入会率", en: "Union density"}
+        value: {zh: "不到两成半的雇员", en: "Under a quarter of employees"}
+      - label: {zh: "罢工预告期", en: "Notice of strikes"}
+        value: {zh: "90 天", en: "90 days"}
+  - id: org_e9gb55  # 银行家协会
+    founded: 1912
+    organs:
+      - key: assembly
+        names: {zh: "会员大会", en: "General Meeting"}
+        size: 112
+        term: 1
+        chosen: {zh: "每家会员一票，不论资产多少", en: "One vote for each member, whatever its assets"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 13
+        term: 3
+        chosen: {zh: "由会员大会选举，私人银行至少五席", en: "Elected by the meeting, at least five from private banks"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会长", en: "President"}, name: {zh: "阿尔内·霍贝斯泰", en: "Aarne Hobeste"}}
+      - key: ethics
+        names: {zh: "行为守则委员会", en: "Code of Conduct Committee"}
+        size: 5
+        term: 4
+        chosen: {zh: "由理事会聘任，半数来自业外", en: "Appointed by the board, half from outside banking"}
+        meets: {zh: "按需召开", en: "As needed"}
+    officers:
+      - title: {zh: "秘书长", en: "Secretary-General"}
+      - title: {zh: "首席法律顾问", en: "Chief Legal Counsel"}
+      - title: {zh: "税收议定书特别代表", en: "Special Representative for the Tax Protocol"}
+      - title: {zh: "合规主任", en: "Director of Compliance"}
+    units:
+      - names: {zh: "私人银行组", en: "Private Banks Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_rzv22h  # 库尔达西尔德
+      - names: {zh: "州立银行组", en: "Cantonal Banks Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_yr9bn6  # 雷冯托尔
+      - names: {zh: "贸易融资组", en: "Trade Finance Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_rzv22h  # 库尔达西尔德
+      - names: {zh: "银行学徒学校", en: "Bank Apprentice School"}
+        kind: {zh: "培训机构", en: "Training centre"}
+        at: div_rzv22h  # 库尔达西尔德
+      - names: {zh: "联盟区代表处", en: "Union District Office"}
+        kind: {zh: "办事处", en: "Office"}
+        at: div_gddf5j  # 联盟区
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "112 家", en: "112"}
+      - label: {zh: "代管资产", en: "Assets held for clients"}
+        value: {zh: "约 4.1 万亿马克", en: "About 4.1 trillion marks"}
+      - label: {zh: "外国客户", en: "Foreign clients"}
+        value: {zh: "占资产约六成", en: "About 60% of the assets"}
+      - label: {zh: "州税率", en: "Cantonal tax"}
+        value: {zh: "库尔达西尔德 8%", en: "8% in Kuldasild"}
+  - id: org_26xn0d  # 制药工业联合会
+    founded: 1933
+    organs:
+      - key: assembly
+        names: {zh: "会员大会", en: "General Assembly"}
+        size: 47
+        term: 1
+        chosen: {zh: "每家会员一票", en: "One vote for each member firm"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 11
+        term: 3
+        chosen: {zh: "三大药厂各一席，其余由中小企业选出", en: "One seat for each of the three large companies, the rest elected by the smaller firms"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会长", en: "President"}, name: {zh: "马尔亚·罗胡斯泰", en: "Maarja Rohuste"}}
+      - key: ethics
+        names: {zh: "临床伦理委员会", en: "Clinical Ethics Committee"}
+        size: 13
+        term: 4
+        chosen: {zh: "由大学、医院和患者协会推举", en: "Put forward by universities, hospitals and patients' associations"}
+        meets: {zh: "每月一次", en: "Monthly"}
+    officers:
+      - title: {zh: "总干事", en: "Director-General"}
+      - title: {zh: "药品注册主任", en: "Director of Registration"}
+      - title: {zh: "联盟事务主任", en: "Director for Union Affairs"}
+      - title: {zh: "药草园主管", en: "Head Gardener of the Herb Garden"}
+    units:
+      - names: {zh: "大型药厂组", en: "Large Companies Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_mczs01  # 罗胡拉克斯
+      - names: {zh: "生物技术组", en: "Biotechnology Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_mczs01  # 罗胡拉克斯
+      - names: {zh: "共同生产线", en: "Common Production Line"}
+        kind: {zh: "非营利工厂", en: "Non-profit plant"}
+        at: div_mczs01  # 罗胡拉克斯
+        notes: {zh: "只做没有利润的药，十五种罕见病靠它供药。", en: "Makes only unprofitable medicines, for fifteen rare diseases."}
+      - names: {zh: "冻原流动诊所", en: "Tundra Travelling Clinic"}
+        kind: {zh: "慈善项目", en: "Charity"}
+        at: div_5ry3fa  # 波罗通图尔
+      - names: {zh: "伊达兰德药厂组", en: "Idarand Plants Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_wnvg9a  # 伊达兰德
+    profile:
+      - label: {zh: "会员企业", en: "Member firms"}
+        value: {zh: "47 家", en: "47"}
+      - label: {zh: "直接就业", en: "Direct employment"}
+        value: {zh: "约 5.6 万人", en: "About 56,000"}
+      - label: {zh: "出口份额", en: "Share of exports"}
+        value: {zh: "雷冯出口的三成多", en: "Over 30% of Revon's exports"}
+      - label: {zh: "主要市场", en: "Main market"}
+        value: {zh: "四成输往联盟另外三国", en: "40% to the other three countries of the Union"}
+  - id: org_qhwq91  # 钟表与精密工业协会
+    founded: 1782
+    organs:
+      - key: meeting
+        names: {zh: "年会", en: "Annual Meeting"}
+        size: 320
+        term: 1
+        chosen: {zh: "每家会员一票", en: "One vote for each member firm"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 15
+        term: 3
+        chosen: {zh: "四座钟楼的守钟人各一席，其余由年会选举", en: "A seat for the keeper of each of the four towers, the rest elected"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会长", en: "President"}, name: {zh: "陶诺·凯洛马", en: "Tauno Kellomaa"}}
+        notes: {zh: "会前核对四座钟的时差。", en: "Begins by checking the interval between the four clocks."}
+      - key: mark
+        names: {zh: "「钟岭」印记委员会", en: "Kellovaar Mark Committee"}
+        size: 9
+        term: 4
+        chosen: {zh: "由制表师互推", en: "Chosen by the master watchmakers from among themselves"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+    officers:
+      - title: {zh: "总干事", en: "Director-General"}
+      - title: {zh: "印记检验长", en: "Chief Inspector of the Mark"}
+      - title: {zh: "学徒主管", en: "Head of Apprenticeships"}
+      - title: {zh: "出口主任", en: "Director of Exports"}
+    units:
+      - names: {zh: "制表组", en: "Watchmakers' Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_mrj8bz  # 凯洛瓦尔
+      - names: {zh: "仪器与光学组", en: "Instruments and Optics Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_mrj8bz  # 凯洛瓦尔
+      - names: {zh: "零件组", en: "Components Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_rf4syd  # 卡克斯耶尔夫
+        notes: {zh: "年年要求把本州的名字写上表盘。", en: "Asks every year for its canton's name on the dial."}
+      - names: {zh: "医疗机械组", en: "Medical Devices Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_mczs01  # 罗胡拉克斯
+      - names: {zh: "印记检验所", en: "Mark Testing Office"}
+        kind: {zh: "检验机构", en: "Testing office"}
+        at: div_mrj8bz  # 凯洛瓦尔
+    profile:
+      - label: {zh: "会员企业", en: "Member firms"}
+        value: {zh: "320 家", en: "320"}
+      - label: {zh: "职工", en: "Workers"}
+        value: {zh: "约 3.8 万人", en: "About 38,000"}
+      - label: {zh: "出口比例", en: "Exported"}
+        value: {zh: "约七成", en: "About 70%"}
+      - label: {zh: "印记条件", en: "Terms of the mark"}
+        value: {zh: "65% 的零件在两州之内制造", en: "65% of parts made within two cantons"}
+  - id: org_bkmc4p  # 雷冯福音教会
+    founded: 1541
+    organs:
+      - key: synod
+        names: {zh: "教会会议", en: "Church Synod"}
+        size: 80
+        term: 4
+        chosen: {zh: "由十一个州教会选派", en: "Sent by the eleven cantonal churches"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: council
+        names: {zh: "教会委员会", en: "Church Council"}
+        size: 9
+        term: 4
+        chosen: {zh: "由教会会议选举", en: "Elected by the synod"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "教会主席", en: "Church President"}, name: {zh: "埃瓦·拉胡斯泰", en: "Eeva Rahuste"}}
+      - key: threshold
+        names: {zh: "门槛委员会", en: "Committee of the Threshold"}
+        size: 7
+        term: 4
+        chosen: {zh: "由收容过难民的堂会推举", en: "Put forward by congregations that have given shelter"}
+        meets: {zh: "按需召开", en: "As needed"}
+        notes: {zh: "决定是否为求助者开门。", en: "Decides whether to open a door to someone who asks."}
+    officers:
+      - title: {zh: "会议议长", en: "President of the Synod"}
+      - title: {zh: "总干事", en: "Director"}
+      - title: {zh: "收容事工主管", en: "Head of Shelter"}
+      - title: {zh: "雪崩与灾害牧师", en: "Chaplain for Avalanches and Disasters"}
+    units:
+      - names: {zh: "雷冯托尔州教会", en: "Church of the Canton of Revontor"}
+        kind: {zh: "州教会", en: "Cantonal church"}
+        at: div_yr9bn6  # 雷冯托尔
+      - names: {zh: "拉胡林州教会", en: "Church of the Canton of Rahulinn"}
+        kind: {zh: "州教会", en: "Cantonal church"}
+        at: div_38xhb1  # 拉胡林
+      - names: {zh: "冻原州教会", en: "Church of the Tundra Cantons"}
+        kind: {zh: "州教会", en: "Cantonal church"}
+        at: div_cqq05b  # 耶内姆
+      - names: {zh: "牧师学院", en: "Ministers' College"}
+        kind: {zh: "学校", en: "College"}
+        at: div_yr9bn6  # 雷冯托尔
+      - names: {zh: "「两把椅子」晚会", en: "Two Chairs Evenings"}
+        kind: {zh: "项目", en: "Programme"}
+        at: div_mrj8bz  # 凯洛瓦尔
+    profile:
+      - label: {zh: "信徒", en: "Members"}
+        value: {zh: "约 190 万", en: "About 1.9 million"}
+      - label: {zh: "州教会", en: "Cantonal churches"}
+        value: {zh: "11 个", en: "11"}
+      - label: {zh: "占人口", en: "Share of population"}
+        value: {zh: "38%", en: "38%"}
+      - label: {zh: "牧师任期", en: "Ministers' term"}
+        value: {zh: "六年，可连选", en: "Six years, renewable by election"}
+  - id: org_0zapa0  # 天主教教区联合会
+    founded: 1863
+    organs:
+      - key: conference
+        names: {zh: "主教会议", en: "Conference of Bishops"}
+        size: 4
+        chosen: {zh: "四个教区的主教当然出席", en: "The bishops of the four dioceses by right"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        head: {title: {zh: "主席", en: "President"}, name: {zh: "安蒂·皮斯普梅克", en: "Antti Piispmäk"}}
+      - key: council
+        names: {zh: "教区代表会", en: "Council of Dioceses"}
+        size: 60
+        term: 3
+        chosen: {zh: "由堂区选举，平信徒占三分之二", en: "Elected by the parishes, two thirds of them lay people"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: refuges
+        names: {zh: "山口救护所管理会", en: "Refuges Board"}
+        size: 7
+        term: 4
+        chosen: {zh: "由修会和高山俱乐部各派代表", en: "Delegates of the religious orders and the Alpine Club"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+    officers:
+      - title: {zh: "秘书长", en: "Secretary-General"}
+      - title: {zh: "学校总监", en: "Director of Schools"}
+      - title: {zh: "医院总监", en: "Director of Hospitals"}
+      - title: {zh: "救护所主管修士", en: "Prior of the Refuges"}
+    units:
+      - names: {zh: "苏西冯教区", en: "Diocese of Susivuon"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_k1h5kj  # 苏西冯
+      - names: {zh: "卡克斯耶尔夫教区", en: "Diocese of Kaksjärv"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_rf4syd  # 卡克斯耶尔夫
+      - names: {zh: "库尔达西尔德教区", en: "Diocese of Kuldasild"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_rzv22h  # 库尔达西尔德
+      - names: {zh: "科伊武拉克斯教区", en: "Diocese of Koivulaks"}
+        kind: {zh: "教区", en: "Diocese"}
+        at: div_70011m  # 科伊武拉克斯
+      - names: {zh: "山口救护所", en: "Refuges on the Passes"}
+        kind: {zh: "救护机构", en: "Rescue service"}
+        at: div_70011m  # 科伊武拉克斯
+        notes: {zh: "九间，由修士看守，用无人机搜救。", en: "Nine, kept by friars, searching with drones."}
+    profile:
+      - label: {zh: "信徒", en: "Faithful"}
+        value: {zh: "约 110 万", en: "About 1.1 million"}
+      - label: {zh: "教区", en: "Dioceses"}
+        value: {zh: "4 个", en: "4"}
+      - label: {zh: "学校和医院", en: "Schools and hospitals"}
+        value: {zh: "120 所学校、6 家医院", en: "120 schools and 6 hospitals"}
+      - label: {zh: "占人口", en: "Share of population"}
+        value: {zh: "22%", en: "22%"}
+  - id: org_g8axc5  # 《联邦报》
+    founded: 1850
+    organs:
+      - key: cooperative
+        names: {zh: "读者合作社大会", en: "Readers' Cooperative Meeting"}
+        size: 24000
+        chosen: {zh: "每位股东一票", en: "One vote for each shareholder"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "合作社理事会", en: "Cooperative Board"}
+        size: 9
+        term: 4
+        chosen: {zh: "由大会选举", en: "Elected by the meeting"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+      - key: editorial
+        names: {zh: "编辑委员会", en: "Editorial Board"}
+        size: 7
+        chosen: {zh: "由编辑部推举、理事会确认", en: "Put forward by the newsroom and confirmed by the board"}
+        meets: {zh: "每天上午", en: "Every morning"}
+        head: {title: {zh: "总编辑", en: "Editor-in-Chief"}, name: {zh: "利萨·托尔内斯泰", en: "Liisa Torneste"}}
+    officers:
+      - title: {zh: "副总编辑", en: "Deputy Editor"}
+      - title: {zh: "法律部主任", en: "Head of the Legal Desk"}
+      - title: {zh: "议会记者长", en: "Chief Parliamentary Correspondent"}
+      - title: {zh: "读者来信编辑", en: "Letters Editor"}
+    units:
+      - names: {zh: "联邦城编辑部", en: "Federal City Newsroom"}
+        kind: {zh: "编辑部", en: "Newsroom"}
+        at: div_yr9bn6  # 雷冯托尔
+      - names: {zh: "法院记者组", en: "Courts Desk"}
+        kind: {zh: "编辑部门", en: "Desk"}
+        at: div_38xhb1  # 拉胡林
+        notes: {zh: "常驻联盟法院。", en: "Based at the Court of the Union."}
+      - names: {zh: "银行与贸易部", en: "Banking and Trade Desk"}
+        kind: {zh: "编辑部门", en: "Desk"}
+        at: div_rzv22h  # 库尔达西尔德
+      - names: {zh: "冻原记者站", en: "Tundra Bureau"}
+        kind: {zh: "记者站", en: "Bureau"}
+        at: div_5ry3fa  # 波罗通图尔
+      - names: {zh: "「不带形容词」公决版", en: "Referendum Edition Without Adjectives"}
+        kind: {zh: "专刊", en: "Special edition"}
+        at: div_yr9bn6  # 雷冯托尔
+    profile:
+      - label: {zh: "日发行量", en: "Daily circulation"}
+        value: {zh: "约 14 万份", en: "About 140,000"}
+      - label: {zh: "记者", en: "Journalists"}
+        value: {zh: "约 190 人", en: "About 190"}
+      - label: {zh: "所有者", en: "Owner"}
+        value: {zh: "两万四千名读者的合作社", en: "A cooperative of 24,000 readers"}
+      - label: {zh: "立场", en: "Stance"}
+        value: {zh: "无党派，公决前两方各登一篇", en: "Non-partisan; one article for each side before a referendum"}
+  - id: org_2fe7hq  # 雷冯广播电视
+    founded: 1931
+    organs:
+      - key: council
+        names: {zh: "听众观众委员会", en: "Audience Council"}
+        size: 42
+        term: 4
+        chosen: {zh: "每州三人，由州议会推举", en: "Three from each canton, put forward by its assembly"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+      - key: board
+        names: {zh: "管理委员会", en: "Board of Administration"}
+        size: 9
+        term: 4
+        chosen: {zh: "由联邦委员会任命，须经听众观众委员会同意", en: "Appointed by the Federal Council with the audience council's consent"}
+        meets: {zh: "每月一次", en: "Monthly"}
+      - key: management
+        names: {zh: "执行局", en: "Management"}
+        size: 6
+        term: 4
+        chosen: {zh: "由管理委员会任命", en: "Appointed by the board"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: {title: {zh: "总裁", en: "Director-General"}, name: {zh: "伊尔马尔·泰瓦斯泰", en: "Ilmar Taivaste"}}
+    officers:
+      - title: {zh: "新闻总监", en: "Director of News"}
+      - title: {zh: "地方演播室总监", en: "Director of Cantonal Studios"}
+      - title: {zh: "体育总监", en: "Director of Sport"}
+      - title: {zh: "雪情播报主管", en: "Head of the Snow Bulletin"}
+    units:
+      - names: {zh: "第一频道", en: "Channel One"}
+        kind: {zh: "电视频道", en: "Television channel"}
+        at: div_yr9bn6  # 雷冯托尔
+      - names: {zh: "山谷广播", en: "Valley Radio"}
+        kind: {zh: "广播", en: "Radio station"}
+        at: div_70011m  # 科伊武拉克斯
+        notes: {zh: "每天清晨六点播报雪崩等级。", en: "Reads the avalanche levels at six every morning."}
+      - names: {zh: "库尔达西尔德多语台", en: "Kuldasild Multilingual Station"}
+        kind: {zh: "地方台", en: "Regional station"}
+        at: div_rzv22h  # 库尔达西尔德
+      - names: {zh: "波罗通图尔演播室", en: "Porotuntur Studio"}
+        kind: {zh: "州演播室", en: "Cantonal studio"}
+        at: div_5ry3fa  # 波罗通图尔
+      - names: {zh: "公决事实核查组", en: "Referendum Fact-Checking Team"}
+        kind: {zh: "节目组", en: "Programme team"}
+        at: div_yr9bn6  # 雷冯托尔
+    profile:
+      - label: {zh: "员工", en: "Staff"}
+        value: {zh: "约 2,200 人", en: "About 2,200"}
+      - label: {zh: "频道", en: "Channels"}
+        value: {zh: "4 个电视频道、7 套广播", en: "4 television channels, 7 radio stations"}
+      - label: {zh: "经费", en: "Funding"}
+        value: {zh: "每户每年 820 马克", en: "820 marks a household a year"}
+      - label: {zh: "立场", en: "Stance"}
+        value: {zh: "公共广播，公决期间按秒表计时", en: "Public broadcaster; times debates by stopwatch"}
+  - id: org_b8tbkz  # 中立行动协会
+    founded: 2028
+    organs:
+      - key: meeting
+        names: {zh: "会员大会", en: "Members' Meeting"}
+        size: 420
+        term: 1
+        chosen: {zh: "每张签名桌的负责人和各地小组代表", en: "The keepers of the signature tables and delegates of the local groups"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 11
+        term: 2
+        chosen: {zh: "由会员大会选举", en: "Elected by the meeting"}
+        meets: {zh: "每两周一次", en: "Fortnightly"}
+        head: {title: {zh: "主席", en: "Chair"}, name: {zh: "韦伊诺·瓦巴梅克", en: "Väino Vabamäk"}}
+      - key: finance
+        names: {zh: "捐款审查组", en: "Donations Panel"}
+        size: 3
+        term: 2
+        chosen: {zh: "由两名退休法官和一名会计担任", en: "Two retired judges and an accountant"}
+        meets: {zh: "按需召开", en: "As needed"}
+        notes: {zh: "超过一千马克的捐款逐笔追查来源。", en: "Traces the source of every gift over a thousand marks."}
+    officers:
+      - title: {zh: "副主席", en: "Vice-Chair"}
+      - title: {zh: "签名总管", en: "Head of Signatures"}
+      - title: {zh: "桌子保管员", en: "Keeper of the Tables"}
+      - title: {zh: "发言人", en: "Spokesperson"}
+    units:
+      - names: {zh: "联邦城小组", en: "Federal City Group"}
+        kind: {zh: "地方小组", en: "Local group"}
+        at: div_yr9bn6  # 雷冯托尔
+      - names: {zh: "基维拉克斯小组", en: "Kivilaks Group"}
+        kind: {zh: "地方小组", en: "Local group"}
+        at: div_6can3v  # 基维拉克斯
+      - names: {zh: "北方港小组", en: "Northern Harbour Group"}
+        kind: {zh: "地方小组", en: "Local group"}
+        at: div_sb3x17  # 波希萨塔姆
+      - names: {zh: "和平主义者之友", en: "Friends of Peace"}
+        kind: {zh: "会员圈", en: "Members' circle"}
+        at: div_38xhb1  # 拉胡林
+      - names: {zh: "1721 年研究室", en: "1721 Research Room"}
+        kind: {zh: "研究机构", en: "Research body"}
+        at: div_yr9bn6  # 雷冯托尔
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 4.1 万", en: "About 41,000"}
+      - label: {zh: "有效签名", en: "Valid signatures"}
+        value: {zh: "13.8 万个", en: "138,000"}
+      - label: {zh: "折叠桌", en: "Folding tables"}
+        value: {zh: "620 张", en: "620"}
+      - label: {zh: "公决日期", en: "Date of the vote"}
+        value: {zh: "2051 年 3 月 8 日", en: "8 March 2051"}
+  - id: org_dp5rre  # 高山俱乐部
+    founded: 1868
+    organs:
+      - key: assembly
+        names: {zh: "代表大会", en: "Assembly of Delegates"}
+        size: 180
+        term: 3
+        chosen: {zh: "由四十二个分会选派", en: "Sent by the forty-two sections"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: {title: {zh: "会长", en: "President"}, name: {zh: "西尔耶·卢米瓦尔", en: "Sirje Lumivaar"}}
+      - key: committee
+        names: {zh: "中央委员会", en: "Central Committee"}
+        size: 11
+        term: 3
+        chosen: {zh: "由代表大会选举，向导至少三席", en: "Elected by the assembly, at least three of them guides"}
+        meets: {zh: "每月一次", en: "Monthly"}
+      - key: huts
+        names: {zh: "山屋委员会", en: "Huts Committee"}
+        size: 9
+        term: 3
+        chosen: {zh: "由山屋看守人推举", en: "Put forward by the hut wardens"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+    officers:
+      - title: {zh: "秘书长", en: "Secretary-General"}
+      - title: {zh: "山屋总管", en: "Superintendent of Huts"}
+      - title: {zh: "地图主编", en: "Map Editor"}
+      - title: {zh: "向导学校校长", en: "Head of the Guides' School"}
+    units:
+      - names: {zh: "雷冯托尔分会", en: "Revontor Section"}
+        kind: {zh: "分会", en: "Section"}
+        at: div_yr9bn6  # 雷冯托尔
+      - names: {zh: "科伊武拉克斯分会", en: "Koivulaks Section"}
+        kind: {zh: "分会", en: "Section"}
+        at: div_70011m  # 科伊武拉克斯
+      - names: {zh: "苏西冯分会", en: "Susivuon Section"}
+        kind: {zh: "分会", en: "Section"}
+        at: div_k1h5kj  # 苏西冯
+      - names: {zh: "向导学校", en: "Guides' School"}
+        kind: {zh: "培训机构", en: "Training centre"}
+        at: div_70011m  # 科伊武拉克斯
+      - names: {zh: "冰川测量组", en: "Glacier Survey"}
+        kind: {zh: "科研小组", en: "Research team"}
+        at: div_n2xv76  # 图利阿利克
+        notes: {zh: "测量结果供三个研究所使用。", en: "Its measurements are used by three institutes."}
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 17 万", en: "About 170,000"}
+      - label: {zh: "山屋", en: "Huts"}
+        value: {zh: "134 座，全部不上锁", en: "134, none locked"}
+      - label: {zh: "步道", en: "Paths maintained"}
+        value: {zh: "约 6,000 公里", en: "About 6,000 km"}
+      - label: {zh: "分会", en: "Sections"}
+        value: {zh: "42 个", en: "42"}
+  # 法尔肯诺德大公国 Valkenoord
+  - id: org_p1gdty  # 航运公会
+    founded: 1688
+    organs:
+      - key: assembly
+        names: {zh: "公会大会", en: "Guild Assembly"}
+        size: 230
+        term: 1
+        chosen: {zh: "每家会员一票", en: "One vote for each member"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: wardens
+        names: {zh: "会首与理事会", en: "Master and Wardens"}
+        size: 13
+        term: 4
+        chosen: {zh: "由大会选举", en: "Elected by the assembly"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会首", en: "Master of the Guild"}, name: {zh: "扬廷·斯希普森", en: "Jantien Schipsen"}}
+      - key: home
+        names: {zh: "回家基金管理会", en: "Going Home Fund Trustees"}
+        size: 7
+        term: 4
+        chosen: {zh: "船东、船员工会和海员牧师各推举一部分", en: "Put forward by owners, the seafarers' unions and the port chaplains"}
+        meets: {zh: "每月一次", en: "Monthly"}
+    officers:
+      - title: {zh: "副会首", en: "Deputy Master"}
+      - title: {zh: "公会书记", en: "Clerk of the Guild"}
+      - title: {zh: "燃料转换主任", en: "Director of Fuel Conversion"}
+      - title: {zh: "唱价员", en: "Crier"}
+    units:
+      - names: {zh: "船东组", en: "Shipowners' Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_k1t08h  # 赫尔托格斯港
+      - names: {zh: "经纪与保险组", en: "Brokers' and Insurers' Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_k1t08h  # 赫尔托格斯港
+      - names: {zh: "邮轮与渡轮组", en: "Cruise and Ferry Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_z3wr5v  # 安克维克
+      - names: {zh: "回家基金", en: "Going Home Fund"}
+        kind: {zh: "基金", en: "Fund"}
+        at: div_k1t08h  # 赫尔托格斯港
+        notes: {zh: "去年送 412 名被弃船员回家。", en: "Sent 412 abandoned sailors home last year."}
+      - names: {zh: "青年船员学校", en: "Cadet School"}
+        kind: {zh: "培训机构", en: "Training centre"}
+        at: div_z3wr5v  # 安克维克
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "230 家", en: "230"}
+      - label: {zh: "会员船舶", en: "Members' ships"}
+        value: {zh: "约 9,400 条", en: "About 9,400"}
+      - label: {zh: "已换清洁燃料", en: "On clean fuel"}
+        value: {zh: "约 1,600 条", en: "About 1,600"}
+      - label: {zh: "谈判对手", en: "Bargaining partner"}
+        value: {zh: "码头与船员工会", en: "The dock and seafarers' unions"}
+  - id: org_xnnw0z  # 基金业协会
+    founded: 1983
+    organs:
+      - key: assembly
+        names: {zh: "会员大会", en: "General Meeting"}
+        size: 480
+        term: 1
+        chosen: {zh: "每家会员公司一票", en: "One vote for each member company"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 15
+        term: 2
+        chosen: {zh: "由会员大会选举，同一集团最多两席", en: "Elected by the meeting, no more than two from one group"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会长", en: "Chair"}, name: {zh: "马赫特尔德·范戈尔登霍弗", en: "Machteld van Goldenhof"}}
+      - key: conduct
+        names: {zh: "行业纪律委员会", en: "Conduct Committee"}
+        size: 7
+        term: 3
+        chosen: {zh: "由退休法官主持，业外人士过半", en: "Chaired by a retired judge, with a majority from outside the trade"}
+        meets: {zh: "按需召开", en: "As needed"}
+    officers:
+      - title: {zh: "总干事", en: "Director-General"}
+      - title: {zh: "税务主任", en: "Director of Tax"}
+      - title: {zh: "风险与审计主任", en: "Director of Risk and Audit"}
+      - title: {zh: "联盟事务主任", en: "Director for Union Affairs"}
+    units:
+      - names: {zh: "投资基金组", en: "Investment Funds Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_k1t08h  # 赫尔托格斯港
+      - names: {zh: "家族财富组", en: "Family Wealth Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_k1t08h  # 赫尔托格斯港
+      - names: {zh: "离岸登记组", en: "Offshore Registration Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_5by0v8  # 利赫托格
+      - names: {zh: "审计员学院", en: "Auditors' Institute"}
+        kind: {zh: "培训机构", en: "Training centre"}
+        at: div_k1t08h  # 赫尔托格斯港
+      - names: {zh: "联盟区代表处", en: "Union District Office"}
+        kind: {zh: "办事处", en: "Office"}
+        at: div_gddf5j  # 联盟区
+    profile:
+      - label: {zh: "会员公司", en: "Member companies"}
+        value: {zh: "480 家", en: "480"}
+      - label: {zh: "管理资产", en: "Assets managed"}
+        value: {zh: "约 6.8 万亿马克", en: "About 6.8 trillion marks"}
+      - label: {zh: "直接就业", en: "Direct employment"}
+        value: {zh: "约 3.1 万人", en: "About 31,000"}
+      - label: {zh: "税收贡献", en: "Share of taxes"}
+        value: {zh: "近四分之一", en: "Almost a quarter"}
+  - id: org_5p205r  # 创作者工会
+    founded: 2033
+    organs:
+      - key: congress
+        names: {zh: "会员代表大会", en: "Members' Congress"}
+        size: 260
+        term: 3
+        chosen: {zh: "由各行业分会按会员人数选派", en: "Sent by the trades in proportion to their members"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: {title: {zh: "主席", en: "President"}, name: {zh: "布拉姆·丁森", en: "Bram Duunsen"}}
+      - key: council
+        names: {zh: "行业理事会", en: "Council of Trades"}
+        size: 18
+        term: 3
+        chosen: {zh: "九个行业各两人", en: "Two from each of nine trades"}
+        meets: {zh: "每月一次", en: "Monthly"}
+      - key: strike
+        names: {zh: "罢工委员会", en: "Strike Committee"}
+        size: 9
+        term: 3
+        chosen: {zh: "由代表大会选举，罢工期间接管日常工作", en: "Elected by the congress; takes over the running of the union in a strike"}
+        meets: {zh: "按需召开", en: "As needed"}
+    officers:
+      - title: {zh: "秘书长", en: "General Secretary"}
+      - title: {zh: "首席合同律师", en: "Chief Contract Lawyer"}
+      - title: {zh: "数字替身事务主管", en: "Head of Digital Doubles"}
+      - title: {zh: "夜间热线主管", en: "Head of the Night Line"}
+    units:
+      - names: {zh: "演员与特技分会", en: "Actors' and Stunt Section"}
+        kind: {zh: "行业分会", en: "Trade section"}
+        at: div_r9w390  # 索讷丁
+      - names: {zh: "游戏与动画分会", en: "Games and Animation Section"}
+        kind: {zh: "行业分会", en: "Trade section"}
+        at: div_rad5cy  # 尼维克
+      - names: {zh: "编剧与配音分会", en: "Writers' and Voice Section"}
+        kind: {zh: "行业分会", en: "Trade section"}
+        at: div_r9w390  # 索讷丁
+      - names: {zh: "灯光与摄制分会", en: "Lighting and Crew Section"}
+        kind: {zh: "行业分会", en: "Trade section"}
+        at: div_j34pgt  # 韦斯特丁
+      - names: {zh: "签字以前热线", en: "Before You Sign Line"}
+        kind: {zh: "服务机构", en: "Service"}
+        at: div_r9w390  # 索讷丁
+        notes: {zh: "去年接了一万八千通电话。", en: "Took eighteen thousand calls last year."}
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 4.4 万", en: "About 44,000"}
+      - label: {zh: "无固定雇主", en: "Without a regular employer"}
+        value: {zh: "约九成", en: "About nine in ten"}
+      - label: {zh: "最长罢工", en: "Longest strike"}
+        value: {zh: "117 天（2046 年）", en: "117 days (2046)"}
+      - label: {zh: "谈判对手", en: "Bargaining partners"}
+        value: {zh: "制片厂、流媒体公司和游戏开发者协会", en: "Studios, streaming companies and the Game Developers' Association"}
+  - id: org_yjfyak  # 游戏开发者协会
+    founded: 2016
+    organs:
+      - key: assembly
+        names: {zh: "会员大会", en: "General Assembly"}
+        size: 270
+        term: 1
+        chosen: {zh: "每家公司一票，独立作者合用二十票", en: "One vote for each company; solo authors share twenty"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 13
+        term: 2
+        chosen: {zh: "由会员大会选举，十人以下的工作室至少五席", en: "Elected by the assembly, at least five from studios of under ten"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "会长", en: "Chair"}, name: {zh: "埃尔斯克·伊门霍弗", en: "Elske Immenhof"}}
+      - key: jury
+        names: {zh: "玩家评议团", en: "Players' Jury"}
+        size: 100
+        term: 1
+        chosen: {zh: "从十二岁到九十岁的玩家中抽签", en: "Drawn by lot from players aged twelve to ninety"}
+        meets: {zh: "每年一次", en: "Once a year"}
+    officers:
+      - title: {zh: "总干事", en: "Director-General"}
+      - title: {zh: "工时与福利主任", en: "Director of Working Hours and Welfare"}
+      - title: {zh: "出口与翻译主任", en: "Director of Exports and Translation"}
+      - title: {zh: "人工智能署申办主任", en: "Head of the AI Office Bid"}
+    units:
+      - names: {zh: "大型工作室组", en: "Large Studios Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_rad5cy  # 尼维克
+      - names: {zh: "独立作者组", en: "Solo Authors' Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_rad5cy  # 尼维克
+      - names: {zh: "电影与游戏联合组", en: "Film and Games Section"}
+        kind: {zh: "会员组", en: "Member section"}
+        at: div_r9w390  # 索讷丁
+      - names: {zh: "电竞赛事部", en: "Esports Events"}
+        kind: {zh: "赛事机构", en: "Events body"}
+        at: div_rad5cy  # 尼维克
+      - names: {zh: "未完成作品档案", en: "Archive of the Unfinished"}
+        kind: {zh: "档案", en: "Archive"}
+        at: div_rad5cy  # 尼维克
+        notes: {zh: "收着 463 款被砍掉的游戏。", en: "Keeps 463 cancelled games."}
+    profile:
+      - label: {zh: "会员公司", en: "Member companies"}
+        value: {zh: "270 家", en: "270"}
+      - label: {zh: "员工", en: "Employees"}
+        value: {zh: "约 2.6 万人", en: "About 26,000"}
+      - label: {zh: "出口", en: "Exports"}
+        value: {zh: "销往一百多个国家", en: "Sold in more than a hundred countries"}
+      - label: {zh: "未完成作品", en: "Unfinished games"}
+        value: {zh: "463 款", en: "463"}
+  - id: org_4935w4  # 天主教总教区
+    founded: 1104
+    organs:
+      - key: chapter
+        names: {zh: "座堂议会", en: "Cathedral Chapter"}
+        size: 12
+        chosen: {zh: "由总主教任命，终身任职", en: "Appointed by the archbishop, for life"}
+        meets: {zh: "每月一次", en: "Monthly"}
+      - key: council
+        names: {zh: "堂区代表会", en: "Council of Parishes"}
+        size: 212
+        term: 3
+        chosen: {zh: "每个堂区选举一人", en: "One elected by each parish"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: land
+        names: {zh: "土地委员会", en: "Land Committee"}
+        size: 9
+        term: 5
+        chosen: {zh: "总主教指定五人，堂区代表会选四人", en: "Five named by the archbishop and four elected by the council of parishes"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        notes: {zh: "逐块决定建房用地。", en: "Decides on building land plot by plot."}
+    officers:
+      - title: {zh: "副主教", en: "Vicar General"}
+      - title: {zh: "土地总管", en: "Steward of Lands"}
+      - title: {zh: "夜间教堂主管", en: "Head of the Night Churches"}
+      - title: {zh: "学校总监", en: "Director of Schools"}
+    units:
+      - names: {zh: "首都教务区", en: "Capital Deanery"}
+        kind: {zh: "教务区", en: "Deanery"}
+        at: div_k1t08h  # 赫尔托格斯港
+      - names: {zh: "西岸教务区", en: "West Coast Deanery"}
+        kind: {zh: "教务区", en: "Deanery"}
+        at: div_r9w390  # 索讷丁
+      - names: {zh: "葡萄山教务区", en: "Druvenberg Deanery"}
+        kind: {zh: "教务区", en: "Deanery"}
+        at: div_wej6wq  # 德鲁芬贝格
+      - names: {zh: "夜间教堂", en: "Night Churches"}
+        kind: {zh: "慈善事工", en: "Charity"}
+        at: div_k1t08h  # 赫尔托格斯港
+        notes: {zh: "二十六座教堂夜里收留无处可住的人。", en: "Twenty-six churches take in people with nowhere to sleep."}
+      - names: {zh: "总教区神学院", en: "Archdiocesan Seminary"}
+        kind: {zh: "学校", en: "College"}
+        at: div_4801h5  # 比斯霍普斯沃尔德
+    profile:
+      - label: {zh: "信徒", en: "Faithful"}
+        value: {zh: "约 234 万", en: "About 2.34 million"}
+      - label: {zh: "堂区", en: "Parishes"}
+        value: {zh: "212 个", en: "212"}
+      - label: {zh: "占人口", en: "Share of population"}
+        value: {zh: "52%", en: "52%"}
+      - label: {zh: "经常参加弥撒", en: "Regular at Mass"}
+        value: {zh: "约一成", en: "About one in ten"}
+  - id: org_6qwvhx  # 《南方信使报》
+    founded: 1858
+    organs:
+      - key: trust
+        names: {zh: "信托人会议", en: "Board of Trustees"}
+        size: 9
+        term: 5
+        chosen: {zh: "创办人后代两席，其余由员工和订户选举", en: "Two for the founder's descendants, the rest elected by staff and subscribers"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+      - key: editorial
+        names: {zh: "编辑委员会", en: "Editorial Board"}
+        size: 7
+        chosen: {zh: "由总编辑任命", en: "Appointed by the editor"}
+        meets: {zh: "每天上午", en: "Every morning"}
+        head: {title: {zh: "总编辑", en: "Editor-in-Chief"}, name: {zh: "维布克·曼森", en: "Wiebke Maansen"}}
+    officers:
+      - title: {zh: "副总编辑", en: "Deputy Editor"}
+      - title: {zh: "黄页主编", en: "Editor of the Yellow Pages"}
+      - title: {zh: "海事记者长", en: "Chief Maritime Correspondent"}
+      - title: {zh: "咖啡馆经理", en: "Café Manager"}
+    units:
+      - names: {zh: "首都编辑部", en: "Capital Newsroom"}
+        kind: {zh: "编辑部", en: "Newsroom"}
+        at: div_k1t08h  # 赫尔托格斯港
+      - names: {zh: "淡黄财经版", en: "Yellow Pages"}
+        kind: {zh: "编辑部门", en: "Desk"}
+        at: div_k1t08h  # 赫尔托格斯港
+      - names: {zh: "影视与游戏部", en: "Film and Games Desk"}
+        kind: {zh: "编辑部门", en: "Desk"}
+        at: div_r9w390  # 索讷丁
+      - names: {zh: "发射场记者站", en: "Spaceport Bureau"}
+        kind: {zh: "记者站", en: "Bureau"}
+        at: div_nkh149  # 斯特伦胡克
+        notes: {zh: "逢发射日出一张号外。", en: "Brings out a special sheet on launch days."}
+      - names: {zh: "联盟区记者站", en: "Union District Bureau"}
+        kind: {zh: "记者站", en: "Bureau"}
+        at: div_gddf5j  # 联盟区
+    profile:
+      - label: {zh: "日发行量", en: "Daily circulation"}
+        value: {zh: "约 9.5 万份，三分之一在国外", en: "About 95,000, a third abroad"}
+      - label: {zh: "记者", en: "Journalists"}
+        value: {zh: "约 270 人", en: "About 270"}
+      - label: {zh: "所有者", en: "Owner"}
+        value: {zh: "创办人家族、员工和订户的信托", en: "A trust of the founder's family, staff and subscribers"}
+      - label: {zh: "立场", en: "Stance"}
+        value: {zh: "无党派，财经版偏自由派", en: "Non-partisan, with liberal business pages"}
+  - id: org_9rnjwf  # 大公国广播
+    founded: 1934
+    organs:
+      - key: board
+        names: {zh: "监督委员会", en: "Supervisory Board"}
+        size: 11
+        term: 5
+        chosen: {zh: "由等级议会以三分之二多数任命", en: "Appointed by a two-thirds vote of the Estates"}
+        meets: {zh: "每月一次", en: "Monthly"}
+      - key: management
+        names: {zh: "台务委员会", en: "Executive Committee"}
+        size: 5
+        chosen: {zh: "由台长提名、监督委员会批准", en: "Named by the director-general and approved by the board"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        head: {title: {zh: "台长", en: "Director-General"}, name: {zh: "盖特·索内曼", en: "Geert Sonneman"}}
+      - key: returners
+        names: {zh: "归还者委员会", en: "Committee of Returners"}
+        size: 9
+        term: 2
+        chosen: {zh: "由离职后回来做节目的人推举", en: "Put forward by former staff who have come back to make a programme"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+    officers:
+      - title: {zh: "新闻总监", en: "Director of News"}
+      - title: {zh: "剧集总监", en: "Director of Drama"}
+      - title: {zh: "乐团团长", en: "Orchestra Manager"}
+      - title: {zh: "外语节目总监", en: "Director of Foreign-Language Programmes"}
+    units:
+      - names: {zh: "第一频道", en: "Channel One"}
+        kind: {zh: "电视频道", en: "Television channel"}
+        at: div_k1t08h  # 赫尔托格斯港
+      - names: {zh: "海员广播", en: "Seafarers' Radio"}
+        kind: {zh: "广播", en: "Radio station"}
+        at: div_k1t08h  # 赫尔托格斯港
+        notes: {zh: "用英语和西班牙语对船广播。", en: "Broadcasts to ships in English and Spanish."}
+      - names: {zh: "发射直播组", en: "Launch Broadcast Unit"}
+        kind: {zh: "节目组", en: "Programme team"}
+        at: div_nkh149  # 斯特伦胡克
+      - names: {zh: "大公国广播乐团", en: "Radio Orchestra"}
+        kind: {zh: "乐团", en: "Orchestra"}
+        at: div_k1t08h  # 赫尔托格斯港
+      - names: {zh: "编剧学校", en: "Writers' School"}
+        kind: {zh: "培训机构", en: "Training centre"}
+        at: div_r9w390  # 索讷丁
+    profile:
+      - label: {zh: "员工", en: "Staff"}
+        value: {zh: "约 1,200 人", en: "About 1,200"}
+      - label: {zh: "频道", en: "Channels"}
+        value: {zh: "2 个电视频道、4 套广播", en: "2 television channels, 4 radio stations"}
+      - label: {zh: "经费", en: "Funding"}
+        value: {zh: "国家拨款和节目销售各半", en: "Half a state grant, half programme sales"}
+      - label: {zh: "立场", en: "Stance"}
+        value: {zh: "公共广播，不属于任何政党", en: "Public broadcaster, with no party"}
+  - id: org_0f7hez  # 花卉种植者合作社
+    founded: 1903
+    organs:
+      - key: congress
+        names: {zh: "社员大会", en: "Members' Meeting"}
+        size: 400
+        term: 1
+        chosen: {zh: "每八户社员推举一人", en: "One put forward by every eight members"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        notes: {zh: "用玫瑰投票。", en: "Votes with roses."}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 13
+        term: 3
+        chosen: {zh: "由社员大会选举，蜂农保留一席", en: "Elected by the meeting, one seat kept for a beekeeper"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "理事长", en: "Chair"}, name: {zh: "安特耶·罗森坎普", en: "Antje Rosenkamp"}}
+      - key: auction
+        names: {zh: "拍卖规则委员会", en: "Auction Rules Committee"}
+        size: 7
+        term: 3
+        chosen: {zh: "种植户和买家各半，主席由钟表师担任", en: "Half growers and half buyers, with the clockmaker in the chair"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+    officers:
+      - title: {zh: "总经理", en: "General Manager"}
+      - title: {zh: "拍卖长", en: "Chief Auctioneer"}
+      - title: {zh: "蜜蜂与农药协调员", en: "Coordinator for Bees and Pesticides"}
+      - title: {zh: "季节工人主管", en: "Head of Seasonal Workers"}
+    units:
+      - names: {zh: "花卉拍卖市场", en: "Flower Auction"}
+        kind: {zh: "下属企业", en: "Subsidiary"}
+        at: div_kwt4z0  # 罗森霍弗
+        notes: {zh: "每天过手约一千六百万枝。", en: "Handles some sixteen million stems a day."}
+      - names: {zh: "冷链运输公司", en: "Cold Chain Company"}
+        kind: {zh: "下属企业", en: "Subsidiary"}
+        at: div_skjkee  # 格拉弗布鲁格
+      - names: {zh: "蜂农分会", en: "Beekeepers' Section"}
+        kind: {zh: "分会", en: "Section"}
+        at: div_kwt4z0  # 罗森霍弗
+      - names: {zh: "香水原料组", en: "Perfume Ingredients Section"}
+        kind: {zh: "分会", en: "Section"}
+        at: div_kwt4z0  # 罗森霍弗
+      - names: {zh: "新品种育种站", en: "Breeding Station"}
+        kind: {zh: "研究机构", en: "Research station"}
+        at: div_wej6wq  # 德鲁芬贝格
+    profile:
+      - label: {zh: "社员", en: "Members"}
+        value: {zh: "三千多户", en: "Over 3,000 households"}
+      - label: {zh: "日成交", en: "Stems a day"}
+        value: {zh: "约 1,400 万枝", en: "About 14 million"}
+      - label: {zh: "表决", en: "Voting"}
+        value: {zh: "每户一票", en: "One vote for each household"}
+      - label: {zh: "市场", en: "Markets"}
+        value: {zh: "联盟四国及岛外二十余国", en: "The Union's four countries and over twenty beyond"}
+  - id: org_57dnba  # 发射场工会
+    founded: 2030
+    organs:
+      - key: congress
+        names: {zh: "代表大会", en: "Congress"}
+        size: 120
+        term: 2
+        chosen: {zh: "由各工段按人数选派", en: "Sent by the work sections in proportion to their numbers"}
+        meets: {zh: "每年一次", en: "Once a year"}
+        head: {title: {zh: "主席", en: "President"}, name: {zh: "特亚尔克·菲尔森", en: "Tjark Vuursen"}}
+      - key: safety
+        names: {zh: "安全代表会", en: "Safety Delegates' Council"}
+        size: 21
+        term: 2
+        chosen: {zh: "每个班组推举一人", en: "One put forward by each shift"}
+        meets: {zh: "每周一次", en: "Weekly"}
+        notes: {zh: "每次点火前由当班代表签第十四个名字。", en: "Its delegate on shift gives the fourteenth signature before every ignition."}
+      - key: executive
+        names: {zh: "执行委员会", en: "Executive Committee"}
+        size: 9
+        term: 2
+        chosen: {zh: "由代表大会选举", en: "Elected by the congress"}
+        meets: {zh: "每周一次", en: "Weekly"}
+    officers:
+      - title: {zh: "副主席", en: "Vice-President"}
+      - title: {zh: "首席安全代表", en: "Chief Safety Delegate"}
+      - title: {zh: "夜校校长", en: "Head of the Night School"}
+      - title: {zh: "司库", en: "Treasurer"}
+    units:
+      - names: {zh: "加注与推进工段", en: "Fuelling and Propulsion Section"}
+        kind: {zh: "工段", en: "Work section"}
+        at: div_nkh149  # 斯特伦胡克
+      - names: {zh: "总装工段", en: "Assembly Section"}
+        kind: {zh: "工段", en: "Work section"}
+        at: div_nkh149  # 斯特伦胡克
+      - names: {zh: "回收场工段", en: "Recovery Field Section"}
+        kind: {zh: "工段", en: "Work section"}
+        at: div_nkh149  # 斯特伦胡克
+      - names: {zh: "测控站小组", en: "Tracking Station Group"}
+        kind: {zh: "地方小组", en: "Local group"}
+        at: div_5by0v8  # 利赫托格
+      - names: {zh: "夜校", en: "Night School"}
+        kind: {zh: "培训机构", en: "Training centre"}
+        at: div_nkh149  # 斯特伦胡克
+        notes: {zh: "每位会员每年学一样新本事。", en: "Every member learns one new skill a year."}
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 7,300 人", en: "About 7,300"}
+      - label: {zh: "最近一次罢工", en: "Last strike"}
+        value: {zh: "2046 年，11 天", en: "2046, eleven days"}
+      - label: {zh: "拒签次数", en: "Refusals to sign"}
+        value: {zh: "主席本人五次", en: "Five by the president"}
+      - label: {zh: "谈判对手", en: "Bargaining partners"}
+        value: {zh: "发射场公司和联盟航天局", en: "The spaceport company and the Union Space Agency"}
+  - id: org_71mmp7  # 自然与海岸基金会
+    founded: 1961
+    organs:
+      - key: assembly
+        names: {zh: "会员大会", en: "Members' Assembly"}
+        size: 220
+        term: 2
+        chosen: {zh: "由各地志愿者小组选派", en: "Sent by the local volunteer groups"}
+        meets: {zh: "每年一次", en: "Once a year"}
+      - key: board
+        names: {zh: "理事会", en: "Board"}
+        size: 11
+        term: 4
+        chosen: {zh: "由会员大会选举，农民和渔民各保留一席", en: "Elected by the assembly, a seat each kept for a farmer and a fisherman"}
+        meets: {zh: "每月一次", en: "Monthly"}
+        head: {title: {zh: "理事长", en: "Director"}, name: {zh: "盖斯耶·丁霍弗", en: "Geesje Duunhof"}}
+      - key: land
+        names: {zh: "土地购置委员会", en: "Land Purchase Committee"}
+        size: 7
+        term: 4
+        chosen: {zh: "由理事会聘任地质学家和测量员", en: "Geologists and surveyors appointed by the board"}
+        meets: {zh: "每季度一次", en: "Quarterly"}
+        notes: {zh: "只买正在后退的海岸。", en: "Buys only shore that is retreating."}
+    officers:
+      - title: {zh: "土地主管", en: "Head of Lands"}
+      - title: {zh: "护林总监", en: "Chief Ranger"}
+      - title: {zh: "狼与羊协调员", en: "Coordinator for Wolves and Sheep"}
+      - title: {zh: "外景合同主管", en: "Head of Film Contracts"}
+    units:
+      - names: {zh: "西岸沙丘保护区", en: "West Coast Dunes"}
+        kind: {zh: "保护地", en: "Reserve"}
+        at: div_j34pgt  # 韦斯特丁
+      - names: {zh: "星角崖地", en: "Star Cape Cliffs"}
+        kind: {zh: "保护地", en: "Reserve"}
+        at: div_nkh149  # 斯特伦胡克
+      - names: {zh: "北方湿草甸", en: "Northern Wet Meadows"}
+        kind: {zh: "保护地", en: "Reserve"}
+        at: div_skjkee  # 格拉弗布鲁格
+      - names: {zh: "光屿管护站", en: "Lichtoog Warden Station"}
+        kind: {zh: "管护站", en: "Warden station"}
+        at: div_5by0v8  # 利赫托格
+      - names: {zh: "牧羊犬项目", en: "Shepherd Dog Scheme"}
+        kind: {zh: "项目", en: "Programme"}
+        at: div_4801h5  # 比斯霍普斯沃尔德
+        notes: {zh: "送出四十条大白狗防狼。", en: "Has given out forty large white dogs against wolves."}
+    profile:
+      - label: {zh: "会员", en: "Members"}
+        value: {zh: "约 11 万", en: "About 110,000"}
+      - label: {zh: "土地", en: "Land"}
+        value: {zh: "约 4.9 万公顷", en: "About 49,000 hectares"}
+      - label: {zh: "每年新购海岸", en: "Shore bought each year"}
+        value: {zh: "约 12 公里", en: "About 12 km"}
+      - label: {zh: "让给海的距离", en: "Given up to the sea"}
+        value: {zh: "自 1961 年起 234 米", en: "234 metres since 1961"}

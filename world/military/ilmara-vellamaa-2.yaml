@@ -1,0 +1,856 @@
+# Armed forces of the Kingdom of Vellamaa (div_jxthx2), part two of two: the Union Western Army and Special Operations
+# Command, which belong to the joint forces of the Union of Ilmara and are listed under the state where they have their
+# headquarters, and the kingdom's own Royal Guard, Coast Guard and Home Defence Force. The General Staff and the Joint
+# Fleet are in ilmara-vellamaa-1.yaml. Union officers are citizens of any of the four states and share one ladder of ranks
+# and one uniform; the kingdom's own forces use the same ladder (the Coast Guard its naval half) and dress of their own.
+# Joint forces formed 2019 (Sinilahe Treaty), Revon's volunteers from 2027.
+forces:
+  - id: mil_smfhnc
+    state: div_jxthx2
+    type: army
+    names: {zh: 联盟西部军, en: "Union Western Army"}
+    aliases: {zh: ["西部军司令部"], en: ["Western Army headquarters"]}
+    founded: "2019.09"
+    hq: poi_ap8ykc
+    zone: [div_jxthx2]
+    colour: "#6E8052"
+    garrisons: [poi_ap8ykc]
+    strength: 9500
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "埃利纳·库拉斯泰", en: "Elina Kuuraste"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "亚斯普尔·格拉赫特曼", en: "Jasper Grachtman"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "萨拉·通图雷宁", en: "Saara Tunturenen"}
+      - title: {zh: "作战与训练处处长", en: "Head of Operations and Training"}
+        name: {zh: "利克·韦德斯特拉", en: "Lieke Weidstra"}
+      - title: {zh: "民事与土地处处长", en: "Head of Civil Affairs and Land"}
+        name: {zh: "托马斯·希尔瓦利克", en: "Tuomas Hirvallik"}
+      - title: {zh: "军士长", en: "Command Sergeant Major"}
+        name: {zh: "约纳斯·梅特萨斯泰", en: "Joonas Metsaste"}
+    motto: {zh: "山在前，海在后", en: "The mountains before us, the sea behind"}
+    ranks:
+      - {zh: 列兵, en: Private}
+      - {zh: 上等兵, en: Lance Corporal}
+      - {zh: 下士, en: Corporal}
+      - {zh: 中士, en: Sergeant}
+      - {zh: 上士, en: Staff Sergeant}
+      - {zh: 军士长, en: Sergeant Major}
+      - {zh: 准尉, en: Warrant Officer}
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
+      en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
+      prompt: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars, a dark beret"
+    equipment:
+      zh: "三个旅共有轮式和履带式步兵战车约一百一十辆、无人战斗车八十四辆（每营一个连），岸基反舰导弹发射车十六辆，军直属炮兵营有自行榴弹炮二十四门，另有工兵桥车、全地形履带车和雪地车。"
+      en: "Some 110 wheeled and tracked infantry fighting vehicles and 84 unmanned fighting vehicles (a company to each battalion) across three brigades, 16 shore-based anti-ship missile launchers, 24 self-propelled howitzers in the army's own artillery battalion, and bridging vehicles, tracked all-terrain carriers and snowmobiles."
+    notes:
+      zh: "西部军在 2019 年《西尼拉海条约》签订后由王家陆军改编而成，是联盟两个陆军军级单位里较小的一个，下辖山地、机械化、海岸防御三个旅，军直属的炮兵、工兵和通信分队约两千三百人。司令部设在库宁梅克城外一座旧贵族庄园里，司令睡在从前的管家房，因为主人的卧室冬天太冷。它听命于[[mil_161dbn]]，和驻在斯特罗姆兰的[[mil_8xne93]]是平级，两军每年秋天在边境两侧对抗演习一次，输的一方负责修好压坏的田埂。按不成文的惯例，西部军司令不由王国人担任，现任司令[[per_78vh76]]是雷冯籍的志愿军官，入盟那天才换上联盟军服。军中四国的人都有，口令两种语言逐年轮换，骂人各用各的。"
+      en: "The Western Army was formed from the Royal Army after the Sinilahe Treaty of 2019. It is the smaller of the Union's two armies, with a mountain, a mechanised and a coastal defence brigade and some 2,300 in the artillery, engineers and signals under its own hand. Its headquarters is an old manor outside Kuninmäk, where the commander sleeps in what was the steward's room because the master's is too cold in winter. It answers to the [[mil_161dbn]] and ranks level with the [[mil_8xne93]] in Stroomland; the two hold a field exercise against each other on both sides of the border every autumn, and the loser mends the field banks the vehicles have broken. By unwritten custom the army is never given to a Vellamaan: the present commander, [[per_78vh76]], is a volunteer from Revon who first put on Union uniform the day the confederation joined. All four nations serve in it. Orders are given in the two languages in alternate years, and everyone swears in their own."
+
+  - id: mil_6c69qc
+    state: div_jxthx2
+    parent: mil_smfhnc
+    type: brigade
+    names: {zh: 联盟第1山地旅, en: "Union 1st Mountain Brigade"}
+    aliases: {zh: ["联盟第 1 山地旅"], en: ["1st Mountain Brigade of the Union"]}
+    founded: "2019.10"
+    hq: div_t998j8
+    strength: 2400
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "拉斯穆斯·科特凯拉", en: "Rasmus Kotkela"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "苏维·波罗拉", en: "Suvi Porola"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "弗洛里斯·戈斯莱斯马", en: "Floris Goslesma"}
+      - title: {zh: "旅军士长", en: "Brigade Sergeant Major"}
+        name: {zh: "塔维·卡鲁兰德", en: "Taavi Karurand"}
+    motto: {zh: "先看天，再看路", en: "Read the sky, then the path"}
+    equipment:
+      zh: "两个山地营，外加一个山炮连、一个山地工兵连和一个直升机联络分队；铰接式全地形履带车六十辆，雪地车一百二十辆，驮运机器人四十台，无人战斗车二十八辆。"
+      en: "Two mountain battalions with a mountain gun battery, an engineer company and a helicopter liaison flight; 60 articulated tracked carriers, 120 snowmobiles, 40 load-carrying robots and 28 unmanned fighting vehicles."
+    notes:
+      zh: "山地旅的旅部在耶拉克斯城北的白谷里，前身是 1913 年坐着刚通车的冰川齿轨线进山的王家陆军山地团。它守的是库拉山脉的几个山口和基线隧道的通风竖井，平时干得更多的是另一件事：雪崩封路，由旅里的雪地车往城里送面包、药和邮件。旅与本地救援队共用直升机，去年一起救下一百九十四个人。每个新兵要在雪洞里独自过三夜才能领到帽徽，四国的人都有哭的，规矩是谁也不许说出去。旅长[[per_4s04m0]]主张少买无人车，多练两条腿，为此同军部争了两年。"
+      en: "The brigade's headquarters lies in the White Valley north of Jäälaks; its forerunner was the Royal Army's mountain regiment, which came into the hills in 1913 on the newly opened Glacier Rack Railway. It holds the passes of the Kuuravuor range and the ventilation shafts of the Base Tunnel, but spends more of its time on something else: when avalanches close the line, its snow vehicles carry bread, medicine and the post into town. It shares helicopters with the local rescue team, and together they brought down 194 people last year. A recruit spends three nights alone in a snow hole before receiving the cap badge; people of all four nations have wept in there, and the rule is that nobody tells. The commander, [[per_4s04m0]], would rather buy fewer unmanned vehicles and train more legs, and has argued it with army headquarters for two years."
+
+  - id: mil_77wwz4
+    state: div_jxthx2
+    parent: mil_6c69qc
+    type: battalion
+    names: {zh: 联盟第11山地营, en: "Union 11th Mountain Battalion"}
+    founded: "2019.10"
+    hq: div_14fywh
+    strength: 900
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "文拉·卢米西尔德", en: "Venla Lumisild"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "滕·胡费马", en: "Teun Hoevema"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "里卡·亚拉卡宁", en: "Riikka Jalakanen"}
+    motto: {zh: "最后一个下山", en: "Last off the mountain"}
+    equipment:
+      zh: "三个山地步兵连、一个无人战斗车连和一个高山救援排；雪地车五十余辆，轻型迫击炮，十四辆履带式无人战斗车。"
+      en: "Three mountain rifle companies, an unmanned vehicle company and a high-mountain rescue platoon; some 50 snowmobiles, light mortars and 14 tracked unmanned fighting vehicles."
+    notes:
+      zh: "第 11 营驻在泰瓦斯塞尔格县的冰舌下面，营门正对着[[nat_bvjyxw]]，天气好的时候哨兵能看见登顶的人排队。它是全岛海拔最高的常驻部队，最上面的一个排住在两千六百米的木屋里，每两周换一次班，换班时顺便替气象台抄表。营里的救援排在册三十二人，登山季里天天有任务，去年从冰裂缝里吊上来十七个人。联盟军事学院的学员每年二月来这里上冰雪课，营里按惯例派最矮的下士当教官。"
+      en: "The 11th Battalion is quartered under the glacier tongue in Taivasselg County, its gate facing [[nat_bvjyxw]]; in good weather the sentry can see people queuing for the summit. It is the highest permanent garrison on the island: the topmost platoon lives in a wooden hut at 2,600 metres, changes over every fortnight and reads the instruments for the weather office while it is at it. The rescue platoon has 32 on its roll, goes out daily in the climbing season and hauled seventeen people out of crevasses last year. Cadets of the Union Military Academy come each February for the ice and snow course, and by custom the battalion gives them its shortest corporal as instructor."
+
+  - id: mil_cf5qea
+    state: div_jxthx2
+    parent: mil_6c69qc
+    type: battalion
+    names: {zh: 联盟第12山地营, en: "Union 12th Mountain Battalion"}
+    founded: "2020.03"
+    hq: div_v7pact
+    strength: 900
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "维莱·卡尔尤宁", en: "Ville Kaljunen"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "伊里斯·波罗斯泰", en: "Iiris Poroste"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "奥特·瓦赫泰雷拉", en: "Ott Vahterela"}
+    motto: {zh: "雪有多深，路有多长", en: "As far as the snow is deep"}
+    equipment:
+      zh: "三个滑雪步兵连和一个无人战斗车连；全地形履带车二十四辆，雪地车六十辆，十四辆无人战斗车冬天加装宽履带。"
+      en: "Three ski companies and an unmanned vehicle company; 24 tracked all-terrain carriers, 60 snowmobiles and 14 unmanned fighting vehicles fitted with wide tracks for winter."
+    notes:
+      zh: "第 12 营的营区在波希拉克斯北桥区的北缘，隔一条河就是雪场。营里多半是志愿来的滑雪好手，奥运会冬季两项的名单上常有它的人，2046 年一名下士拿过铜牌，奖牌锁在军械室，和步枪一起清点。它负责[[nat_zcj59f]]和通往雷冯的几条山谷，士兵教教区里的孩子滑雪，换来学校的热水澡和图书馆。市里抱怨过夜间训练的照明弹吓跑驼鹿，营里答应猎季前后停两周。"
+      en: "The 12th Battalion's camp is on the northern edge of the North Bridge District in Pohilaks, one river away from the ski slopes. Most of its people are good skiers who asked for it, and its names often appear on the biathlon team for the Winter Olympics; a corporal won bronze in 2046, and the medal is locked in the armoury and counted with the rifles. It covers [[nat_zcj59f]] and the valleys that run into Revon. The soldiers teach the parish children to ski and in return have the use of the school's showers and library. The town complained that flares on night exercises were scaring the elk, and the battalion agreed to stop for two weeks either side of the hunting season."
+
+  - id: mil_w1g10n
+    state: div_jxthx2
+    parent: mil_smfhnc
+    type: brigade
+    names: {zh: 联盟第2机械化旅, en: "Union 2nd Mechanised Brigade"}
+    aliases: {zh: ["联盟第 2 机械化旅"], en: ["2nd Mechanised Brigade of the Union"]}
+    founded: "2019.09"
+    hq: div_d6e14g
+    strength: 2500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "米卡埃尔·耶尔韦斯泰", en: "Mikael Järveste"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "埃米利阿·拉亚莱宁", en: "Emilia Rajalainen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "劳伦斯·艾肯曼", en: "Laurens Eikenman"}
+      - title: {zh: "旅军士长", en: "Brigade Sergeant Major"}
+        name: {zh: "利斯·瓦萨拉宁", en: "Liis Vasaranen"}
+    motto: {zh: "先通知牛，再开炮", en: "Tell the cows, then fire"}
+    equipment:
+      zh: "轮式和履带式步兵战车约九十辆，自行迫击炮十八门，防空车十二辆，无人战斗车二十八辆，另有一个工兵连和一个侦察无人机连。"
+      en: "About 90 wheeled and tracked infantry fighting vehicles, 18 self-propelled mortars, 12 air-defence vehicles and 28 unmanned fighting vehicles, with an engineer company and a reconnaissance drone company."
+    notes:
+      zh: "第 2 机械化旅是西部军的主力，旅部和训练场在皮特凯努尔姆县，和奶牛场只隔一条水沟。口号原是士兵的玩笑：实弹射击要提前十天通知农户，好让牛群赶到南坡，2036 年旅里干脆把它写上了旗。它的两个营一个在库宁梅克，一个在东南的塔米西尔德，平时用铁路平板车调动，全旅从接令到装车完毕的纪录是三十一小时。王国的旧都离哪条边境都不近，旅长[[per_9rnr2y]]常被问到这支部队究竟防谁，他的回答是：防的是有一天需要它而它不在。"
+      en: "The 2nd Mechanised Brigade is the main strength of the Western Army. Its headquarters and ranges are in Pitkenurm County, with only a ditch between them and the dairy herds. The motto began as a soldiers' joke, since farmers must have ten days' notice of live firing so that the cows can be moved to the southern slope; in 2036 the brigade gave in and put it on its colour. One battalion is at Kuninmäk and the other at Tammisild in the south-east, and they move by rail on flat wagons: the brigade's record from the order to the last wagon loaded is thirty-one hours. The old capital is not near any border, and the commander, [[per_9rnr2y]], is often asked whom the brigade is there to stop. His answer is that it is there so as not to be missing on the day it is needed."
+
+  - id: mil_62thn6
+    state: div_jxthx2
+    parent: mil_w1g10n
+    type: battalion
+    names: {zh: 联盟第21机械化营, en: "Union 21st Mechanised Battalion"}
+    founded: "2019.09"
+    hq: div_d6e14g
+    strength: 950
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "昆·斯哈普曼", en: "Koen Schaapman"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "埃利·哈韦拉", en: "Elli Haavela"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "哈内斯·塞尔盖宁", en: "Hannes Selgenen"}
+    motto: {zh: "沟再宽也过得去", en: "No ditch too wide"}
+    equipment:
+      zh: "履带式步兵战车四十四辆，分属三个连；一个无人战斗车连有十四辆车；另有自行迫击炮八门。"
+      en: "44 tracked infantry fighting vehicles in three companies, an unmanned vehicle company with 14 vehicles, and eight self-propelled mortars."
+    notes:
+      zh: "第 21 营与旅部同驻皮特凯努尔姆县，是西部军里唯一全履带的营，也是新式无人战斗车最先装备、最先弄坏的地方。去年秋天一辆步战车滑进水沟，最后靠两台收割机拖出来，农户没有要钱，要的是一张和战车的合影。营里每年八月派人参加县里的长柄镰割草比赛，十五年只赢过一次，奖品小母牛由炊事班养着，记在军部的资产册上。无人车连的操作员平均年龄二十三岁，营长[[per_q7pd00]]规定他们每周必须徒步行军一次。"
+      en: "The 21st Battalion shares Pitkenurm County with brigade headquarters. It is the only battalion in the Western Army entirely on tracks, and the first to be given each new model of unmanned vehicle and the first to break it. Last autumn one of its fighting vehicles slid into a ditch and was finally pulled out by two combine harvesters; the farmers wanted no money, only a photograph with the vehicle. Every August it enters the county's scythe-mowing contest, which it has won once in fifteen years; the prize heifer is kept by the cooks and appears in army headquarters' register of property. The operators of the unmanned company are 23 years old on average, and the commander, [[per_q7pd00]], makes them march on foot once a week."
+
+  - id: mil_62bvbr
+    state: div_jxthx2
+    parent: mil_w1g10n
+    type: battalion
+    names: {zh: 联盟第22机械化营, en: "Union 22nd Mechanised Battalion"}
+    founded: "2020.05"
+    hq: div_hx17ew
+    strength: 950
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "宁克·范德霍尔恩", en: "Nienke van der Horn"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "林德拉·拉赫维特拉", en: "Rindra Rahevitra"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "伊沃·库尔盖努尔姆", en: "Ivo Kurgenurm"}
+    motto: {zh: "出门先刷泥", en: "Mud off before the road"}
+    equipment:
+      zh: "轮式步兵战车三十六辆，履带式八辆，一个连十四辆无人战斗车，自行迫击炮八门，架桥车四辆。"
+      en: "36 wheeled and eight tracked infantry fighting vehicles, a company of 14 unmanned fighting vehicles, eight self-propelled mortars and four bridge-layers."
+    notes:
+      zh: "第 22 营的车场在塔米西尔德谷物广场区东头，隔着铁路就是粮仓。履带车出场前必须刷掉泥，因为城里的路归农业大学的学生打扫，刷车的水池边挂着口号。营里约三成是斯特罗姆兰人，周末坐一小时火车就能回家，这在联合部队里算好差使，调令一出总有人排队。每年收割时节，营里的轮式车给运粮车队让路两周，换来合作社一整年的面粉。2044 年春汛冲断了通往拉亚林的公路桥，它四小时架起一座便桥，用了十九天。"
+      en: "The 22nd Battalion's vehicle park is at the eastern end of the Grain Square District in Tammisild, across the railway from the silos. Tracked vehicles must have the mud brushed off before they leave, because students of the agricultural university sweep the streets, and the motto hangs beside the washing pool. About three in ten of its people are Stroomlanders who can be home in an hour by train at weekends, which counts as a good posting in the joint forces, and there is a queue for every vacancy. At harvest it keeps its wheeled vehicles off the roads for two weeks to make way for the grain lorries and receives a year's flour from the cooperative. When the spring flood of 2044 took the road bridge to Rajalinn, it put up a temporary one in four hours, and the bridge stood for nineteen days."
+
+  - id: mil_hjqh0m
+    state: div_jxthx2
+    parent: mil_smfhnc
+    type: brigade
+    names: {zh: 联盟第3海岸防御旅, en: "Union 3rd Coastal Defence Brigade"}
+    aliases: {zh: ["联盟第 3 海岸防御旅", "海岸防御旅"], en: ["3rd Coastal Defence Brigade of the Union"]}
+    founded: "2019.11"
+    hq: div_qd37qp
+    strength: 2300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "马里特·亚格森", en: "Marit Jagersen"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "克里斯特扬·卡尔尤斯泰", en: "Kristjan Kaljuste"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "布里特·内茨特拉", en: "Britt Netstra"}
+      - title: {zh: "旅军士长", en: "Brigade Sergeant Major"}
+        name: {zh: "马尔库斯·阿赫韦纳宁", en: "Markus Ahvenanen"}
+    motto: {zh: "门关着，灯亮着", en: "The door shut, the light on"}
+    equipment:
+      zh: "岸基反舰导弹发射车十六辆，岩洞炮位里的 120 毫米岸炮八门，近程防空系统十二套，海岸雷达九部，水下声响阵列两处，无人战斗车和无人艇各二十八。"
+      en: "16 anti-ship missile launchers, eight 120 mm guns in rock caverns, 12 short-range air-defence systems, nine coastal radars, two underwater listening arrays, and 28 each of unmanned vehicles and unmanned boats."
+    notes:
+      zh: "海岸防御旅守着从星峡湾到基维兰德的一段西海岸，旅部在泰赫蒂冯市中心，炮位和导弹车藏在峡湾两侧的岩洞里。岩洞最早是十九世纪末王家岸防炮兵凿的，铁门外常晒着渔网，游客举着手机满山找，从来没人找对。它最要紧的保护对象是[[poi_qvb4rk]]，全岛五度电里有一度从那里来。敌情预报由[[mil_0kpg89]]的舰艇和飞机提供，旅里只负责最后二十海里。渔民和炮兵有一条老约定：试射日早上六点升一面黄旗，看见黄旗就晚一小时收笼。"
+      en: "The brigade guards the west coast from the Star Fjord to Kivirand. Its headquarters is in the centre of Tähtivuon, and its guns and missile vehicles are hidden in caverns on both sides of the fjord. The first were cut by the Royal Coast Artillery at the end of the nineteenth century; nets are often drying outside the iron doors, and visitors who search the hillside with their phones have never yet found the right one. The most important thing it protects is [[poi_qvb4rk]], the source of one in every five units of the island's electricity. The ships and aircraft of the [[mil_0kpg89]] tell it what is coming, and the last twenty nautical miles are its own. Gunners and fishermen have an old agreement: on test-firing days a yellow flag goes up at six in the morning, and anyone who sees it hauls in an hour late."
+
+  - id: mil_yvw12s
+    state: div_jxthx2
+    parent: mil_hjqh0m
+    type: battalion
+    names: {zh: 联盟第31岸防营, en: "Union 31st Coastal Defence Battalion"}
+    founded: "2019.11"
+    hq: div_g4fyst
+    strength: 850
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "桑波·普尔耶宁", en: "Sampo Purjenen"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "平·克洛克曼", en: "Pien Klokman"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "埃米尔·西拉卡宁", en: "Eemil Silakanen"}
+    motto: {zh: "湾口有人", en: "Someone is at the fjord mouth"}
+    equipment:
+      zh: "两个导弹连共八辆发射车，一个岸炮连四门炮，一个无人车艇连，海岸雷达五部。"
+      en: "Two missile batteries with eight launchers, a gun battery with four guns, a company of unmanned vehicles and boats, and five coastal radars."
+    notes:
+      zh: "第 31 营分散在叙韦冯县的湾口两侧，最大的岩洞能停六辆导弹车，最小的只住着四个人、一部雷达和一只猫。阵地之间没有公路，换班、送饭、送信都靠船，营长[[per_q3kr82]]每周有两天在船上办公。村里人把它当半个邻居：冬天峡湾结薄冰，营里的艇给两岸的农庄破冰送货，村里的老太太替士兵补毛衣。邮轮改停外海以后，湾口的雷达员要多记一百多条接驳小艇，他们为此写了一个识别程序，后来被海岸警卫队借走了。"
+      en: "The 31st Battalion is scattered on both sides of the fjord mouth in Syvävuon County. Its largest cavern holds six missile vehicles, its smallest four people, a radar and a cat. No road joins the positions; reliefs, meals and letters all go by boat, and the commander, [[per_q3kr82]], works afloat two days a week. The villagers treat it as half a neighbour: when thin ice forms, the battalion's boats break a way to the farms on either shore, and old women mend the soldiers' jerseys. Since the cruise ships were made to stop outside, the radar crews have had over a hundred extra tenders to follow, and the program they wrote to tell them apart was later borrowed by the Coast Guard."
+
+  - id: mil_ghcdkg
+    state: div_jxthx2
+    parent: mil_hjqh0m
+    type: battalion
+    names: {zh: 联盟第32岸防营, en: "Union 32nd Coastal Defence Battalion"}
+    founded: "2020.06"
+    hq: div_3jmhd1
+    strength: 850
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "卡罗利纳·托尔尼宁", en: "Karoliina Torninen"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "耶尔姆尔·洛德曼", en: "Jelmer Loodman"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "阿尼纳·瓦斯凯宁", en: "Anniina Vaskenen"}
+    motto: {zh: "石头也会等", en: "Stone can wait"}
+    equipment:
+      zh: "两个导弹连共八辆发射车，一个岸炮连四门炮，一个无人车艇连，海岸雷达四部。"
+      en: "Two missile batteries with eight launchers, a gun battery with four guns, a company of unmanned vehicles and boats, and four coastal radars."
+    notes:
+      zh: "第 32 营的营房是基维兰德石港北头一座老炮台，1861 年用本地花岗岩砌成，墙厚三米，冬暖夏凉，就是没有手机信号。门口那对石炮是仿制的，真炮在山洞里，这件事在城里人人知道，但不许发到网上。营里的炮工和石匠行会来往密切，两边都要和花岗岩打交道，新凿的弹药库就是石匠带着士兵一锤一锤修的，侧面留着四个国家的士兵自己设计的石匠记号。营长[[per_dvc43f]]每年请全城的人到炮台上看一次试射，只收一块蛋糕当门票。"
+      en: "The 32nd Battalion lives in an old battery at the north end of the harbour in Kivirand, built of local granite in 1861 with walls three metres thick: warm in winter, cool in summer and without a telephone signal. The pair of stone cannon at the gate are copies and the real guns are in the hill, as everyone in town knows and nobody may post. The gun fitters are on close terms with the stonecutters' guild, since both make their living from granite; the new magazine was cut by soldiers under the masons' eyes, and on its side are the masons' marks that the soldiers of four nations designed for themselves. Once a year the commander, [[per_dvc43f]], invites the whole town to the battery to watch a test firing, and the ticket is a cake."
+
+  - id: mil_jffr7v
+    state: div_jxthx2
+    type: special
+    names: {zh: 联盟特种作战司令部, en: "Union Special Operations Command"}
+    founded: "2020.02"
+    hq: poi_jrt088
+    garrisons: [poi_jrt088]
+    strength: 3000
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "希德·德哈菲克", en: "Hidde de Havick"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "萨讷·卡德曼", en: "Sanne Kademan"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "亨里·内梅拉", en: "Henri Nemela"}
+      - title: {zh: "作战处处长", en: "Head of Operations"}
+        name: {zh: "雷塔·梅盖斯泰", en: "Reetta Mägeste"}
+      - title: {zh: "水下与极地技术处处长", en: "Head of Underwater and Arctic Techniques"}
+        name: {zh: "塞德·泰拉卡宁", en: "Säde Telakanen"}
+      - title: {zh: "军士长", en: "Command Sergeant Major"}
+        name: {zh: "尤勒·弗拉赫特曼", en: "Jurre Vrachtman"}
+    motto: {zh: "来过，没人知道", en: "We were here, and nobody knows"}
+    ranks:
+      - {zh: 列兵, en: Private}
+      - {zh: 上等兵, en: Lance Corporal}
+      - {zh: 下士, en: Corporal}
+      - {zh: 中士, en: Sergeant}
+      - {zh: 上士, en: Staff Sergeant}
+      - {zh: 军士长, en: Sergeant Major}
+      - {zh: 准尉, en: Warrant Officer}
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
+      en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
+      prompt: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars, a dark beret"
+    equipment:
+      zh: "轻型突击车、雪地车、充气突击艇和小型潜航器，专用倾转旋翼机六架（由联盟空军代管），各式侦察无人机，消音武器和水下呼吸器。"
+      en: "Light assault vehicles, snowmobiles, inflatable assault craft and small submersibles, six dedicated tiltrotors (kept for it by the Union Air Force), reconnaissance drones of many kinds, silenced weapons and rebreathers."
+    notes:
+      zh: "特种作战司令部设在卡斯基梅克以东最深的一条林谷里，门口挂着「林业机械试验站」的旧牌子，镇上没有人被它骗过。它下面有三个团，第 1 团管营救人质和反恐，第 2 团管高山和冰川，第 3 团管海上和水下，合计两千四百五十人，其余是通信、航空和训练分队。它直接听命于[[mil_161dbn]]，出动要总参谋长点头，动到武力还要理事会轮值主席签字；飞机由设在法尔肯诺德的[[mil_awret1]]提供。岛上没有恐怖袭击，它做得最多的是在远洋船上救人、替外交官撤离，2041 年从燃烧的渡轮上接下过八十七名旅客。选拔不看国籍，每四人里只留下一个，现任司令[[per_xmw2cp]]是大公国人。"
+      en: "The command sits in the deepest of the forest valleys east of Kaskimäk, behind an old sign reading 'Forestry Machinery Testing Station' that has never deceived anyone in the nearby town. It has three regiments, 2,450 strong together: the 1st for hostage rescue and counter-terrorism, the 2nd for high mountains and glaciers and the 3rd for the sea and under it; the rest are signals, aviation and training units. It answers directly to the [[mil_161dbn]]. The Chief of the General Staff must agree to any deployment, and the use of force also needs the signature of the Council's presidency; its aircraft come from the [[mil_awret1]] in Valkenoord. The island has no terrorist attacks, and most of its work is rescue from ships far out and bringing diplomats home; in 2041 it took 87 passengers off a burning ferry. Selection takes no notice of nationality and keeps one in four. The present commander, [[per_xmw2cp]], is from the Grand Duchy."
+
+  - id: mil_k7g754
+    state: div_jxthx2
+    parent: mil_jffr7v
+    type: special
+    names: {zh: 联盟第1特种作战团, en: "Union 1st Special Operations Regiment"}
+    founded: "2020.02"
+    hq: div_kejzgy
+    garrisons: [poi_jrt088]
+    strength: 850
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "尼科·艾罗拉", en: "Niko Airola"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "迈克·斯蒂尔曼森", en: "Meike Stuurmansen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "伊达·皮赫拉塞尔格", en: "Iida Pihlaselg"}
+      - title: {zh: "团军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "西姆·拉海斯泰", en: "Siim Laheste"}
+    motto: {zh: "门开了，人回家", en: "The door opens, they go home"}
+    equipment:
+      zh: "四个突击中队、一个狙击观察中队和一个爆破分队；轻型突击车四十辆，破门机器人，穿墙雷达。"
+      en: "Four assault squadrons, a sniper and observation squadron and a demolition troop; 40 light assault vehicles, breaching robots and through-wall radar."
+    notes:
+      zh: "第 1 团与司令部同驻库斯塞尔格县的林谷，专管营救人质、反恐和护送撤离。各国警察都有自己的突击队，要等成员国政府开口，它才能在岛上出动，建团以来一共四次，三次到场时人已经放了。夜间训练常要穿过农家院子，规矩是不开灯、不惊狗，惊了狗第二天带一公斤咖啡去道歉，团里的咖啡账因此单列一项。2045 年两个孩子采莓走失，它出动四十人和热成像无人机，最后找到人的是一位七十岁的护林员，团里请他来讲过课。"
+      en: "The 1st Regiment shares the forest valley in Kuusselg County with the command itself and deals with hostage rescue, counter-terrorism and escorted evacuation. Each state's police has an assault team of its own, and the regiment may act on the island only when a member government asks: that has happened four times since it was raised, and on three of them the hostages were free before it arrived. Night training often runs through farmyards. The rule is no lights and no waking the dog, and anyone who wakes the dog goes back next day with a kilo of coffee and an apology, so that coffee has a line of its own in the regiment's accounts. When two children went missing picking berries in 2045 it sent forty people and thermal-imaging drones; the person who found them was a 70-year-old forester, who has since been invited to lecture."
+
+  - id: mil_jfefq4
+    state: div_jxthx2
+    parent: mil_jffr7v
+    type: special
+    names: {zh: 联盟第2特种作战团, en: "Union 2nd Special Operations Regiment"}
+    founded: "2020.10"
+    hq: div_a2zsyy
+    strength: 800
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "特林·苏塞斯泰", en: "Triin Suseste"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "阿莱克西·沃雷宁", en: "Aleksi Vuorenen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "罗斯·范德韦特林", en: "Roos van der Wetering"}
+      - title: {zh: "团军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "考尔·蒂拉斯泰", en: "Kaur Tiiraste"}
+    motto: {zh: "冰下也有路", en: "There is a way under the ice"}
+    equipment:
+      zh: "三个山地渗透中队和一个冰下潜水中队；雪地车、滑翔伞、冰钻、低温呼吸器，驮运机器人二十台。"
+      en: "Three mountain infiltration squadrons and an under-ice diving squadron; snowmobiles, paragliders, ice drills, cold-water rebreathers and 20 load-carrying robots."
+    notes:
+      zh: "第 2 团在耶拉克斯城南的坝村区，借用[[poi_mwsf74]]的水库训练攀冰和冰下潜水。水温常年四度，岸边养老院的人从窗口望见黑影，照例以为是偷鱼的，打电话报警，警察来了和对方握手。团里近一半是雷冯人，多是向导和牧民的孩子；雷冯的中立议定书不许他们去岛外打仗，所以出岛的任务名单要单独排。它和住在城北的[[mil_6c69qc]]抢同一批新兵，也共用一架直升机，两边每年冬天比一次从山口滑到城里的接力，用的是对方挑的雪板。"
+      en: "The 2nd Regiment is in the Dam Village District south of Jäälaks and trains in ice climbing and under-ice diving on the reservoir of the [[poi_mwsf74]]. The water is four degrees all year. Residents of the old people's home on the bank see dark shapes from their windows, take them for poachers and ring the police, who come and shake hands. Nearly half the regiment is from Revon, mostly the children of guides and herders; the confederation's neutrality protocol does not let them fight off the island, so the roster for work abroad is drawn up separately. It competes with the [[mil_6c69qc]] on the north side of town for the same recruits and shares a helicopter with it, and every winter the two race a ski relay from the pass to the town on skis chosen by the other side."
+
+  - id: mil_bt3qeg
+    state: div_jxthx2
+    parent: mil_jffr7v
+    type: special
+    names: {zh: 联盟第3特种作战团, en: "Union 3rd Special Operations Regiment"}
+    founded: "2021.04"
+    hq: div_yxgqws
+    strength: 800
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "图卡·马亚卡宁", en: "Tuukka Majakanen"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "奥勒·菲斯森", en: "Ole Vissersen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "基拉·萨雷宁", en: "Kiira Saarenen"}
+      - title: {zh: "团军士长", en: "Regimental Sergeant Major"}
+        name: {zh: "内勒·库伊普森", en: "Nele Kuipersen"}
+    motto: {zh: "潮水替我们擦脚印", en: "The tide wipes our footprints"}
+    equipment:
+      zh: "三个海上突击中队和一个水下作业中队；高速突击艇十八艘，双人潜航器六具，水下机器人和登船梯具。"
+      en: "Three maritime assault squadrons and an underwater squadron; 18 fast assault craft, six two-person submersibles, underwater robots and boarding gear."
+    notes:
+      zh: "第 3 团在梅里内姆东北许尔耶拉海县的一个小湾里，专管登船、水下排爆和海缆井的检查。它的靶船是一条报废的渡轮，锈得厉害，团里每年给它刷一遍漆，免得影响邻居看海豹。灰海豹一月上岸产崽，湾口封到三月，训练改到游泳池里，海豹的日历就钉在值班室墙上。需要大船时由[[mil_0kpg89]]提供，它同联盟海军陆战队常争谁先登船。鳕鱼之冬的九天里它奉命待在营区，团长把艇钥匙收在自己抽屉里，因为有几个本地兵的哥哥正在外面开渔船。"
+      en: "The 3rd Regiment has a small cove in Hyljelahe County, north-east of Merinem, and deals with boarding, underwater bomb disposal and the inspection of cable landings. Its target ship is a scrapped ferry, badly rusted, which the regiment repaints every year so as not to spoil the neighbours' view of the seals. Grey seals come ashore to pup in January and the cove mouth is closed until March; training moves to a swimming pool, and the seals' calendar is pinned to the duty-room wall. The [[mil_0kpg89]] supplies ships when they are needed, and with the Union Marine Corps there is a standing quarrel over who boards first. During the nine days of the Cod Winter it was ordered to stay in camp, and the commander kept the keys of the boats in a drawer, because several local soldiers had brothers out there on the fishing boats."
+
+  - id: mil_jvh4ep
+    state: div_jxthx2
+    type: guard
+    names: {zh: 王家卫队, en: "Royal Guard"}
+    aliases: {zh: ["韦拉马王家卫队"], en: ["Royal Guard of Vellamaa"]}
+    founded: "1650"
+    hq: poi_8sb2s3
+    garrisons: [poi_8sb2s3]
+    strength: 2600
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "亨里克·安库拉宁", en: "Henrik Ankuranen"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "约哈纳·卡鲁拉", en: "Johanna Karula"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "利纳·伊尔韦宁", en: "Liina Ilvenen"}
+      - title: {zh: "王宫警卫处处长", en: "Head of Palace Security"}
+        name: {zh: "奥特索·瓦尔盖宁", en: "Otso Valgenen"}
+      - title: {zh: "随军牧师", en: "Chaplain"}
+        name: {zh: "马里阿·基里卡宁", en: "Maria Kirikanen"}
+      - title: {zh: "军士长", en: "Command Sergeant Major"}
+        name: {zh: "尤哈尼·劳达宁", en: "Juhani Raudanen"}
+    motto: {zh: "门外站到天亮", en: "At the door until morning"}
+    honours:
+      - {zh: "珍珠王冠勋章（授予军旗，1912，建队以来守卫王宫）", en: "Order of the Pearl Crown (conferred on the colour, 1912, for guarding the palace since its foundation)"}
+    ranks:
+      - {zh: 列兵, en: Private}
+      - {zh: 上等兵, en: Lance Corporal}
+      - {zh: 下士, en: Corporal}
+      - {zh: 中士, en: Sergeant}
+      - {zh: 上士, en: Staff Sergeant}
+      - {zh: 军士长, en: Sergeant Major}
+      - {zh: 准尉, en: Warrant Officer}
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: "礼服是深蓝色上衣、白色武装带、灰蓝长裤，筒帽上插一支白色海雕羽，帽徽是五颗珍珠的王冠；校官以上在左肩加一条银绦。日常勤务穿同色的短上衣和无羽饰的软帽。"
+      en: "Full dress is a dark blue tunic with white crossbelts, grey-blue trousers and a shako with a single white sea-eagle plume and a badge of the crown with five pearls; field officers add a silver cord on the left shoulder. On daily duty a short jacket of the same blue is worn with a plain soft cap."
+      prompt: "a dark blue guards tunic with white crossbelts and silver buttons, a tall black shako with one white sea-eagle plume and a small crown badge with five pearls, one or two ribbon bars"
+    equipment:
+      zh: "步枪、礼仪用骑枪和佩剑，轮式装甲车十二辆，防弹礼车护卫摩托二十四辆，反无人机系统四套，马一百四十匹。"
+      en: "Rifles, ceremonial lances and swords, 12 wheeled armoured vehicles, 24 escort motorcycles, four counter-drone systems and 140 horses."
+    notes:
+      zh: "王家卫队 1650 年由国王的船上护卫扩编而成，听命于女王，经费归国防部，司令由女王按政府的提名任命。它有掷弹兵、骑兵和军乐仪仗三个营，另有一支约三百人的王宫警卫分队，真正挡在门口的是后者。2,600 人都是志愿兵，不属于联合部队，军人只对王国宣誓。堤坝战争里它在南堤的堤顶上停住，拒绝向堤下的平民开枪，这段事在王国写进课本，在共和国的课本里只有一行。2016 年设联盟区以后，它不能再走进王冠岬半步，每年让地日由区长发一张请柬，六名卫兵才能不带枪过线去升王旗。"
+      en: "The Royal Guard grew in 1650 out of the escort on the king's ships. It answers to the Queen, is paid for by the Ministry of Defence, and its commander is appointed by the Queen on the government's nomination. It has a grenadier, a cavalry and a band and colour battalion, and a palace security detachment of about three hundred who are the ones actually standing in the way. All 2,600 are volunteers; they are not part of the joint forces and swear their oath to the kingdom alone. In the Dike War it halted on the crown of the South Dike and refused to fire on the civilians below, a story that fills a page in the kingdom's schoolbooks and one line in the Republic's. Since the Union District was set up in 2016 it may not take a step onto Crown Point. Each Land Grant Day the District's commissioner sends an invitation, and six guardsmen without rifles cross the line to raise the royal flag."
+
+  - id: mil_87qpz4
+    state: div_jxthx2
+    parent: mil_jvh4ep
+    type: battalion
+    names: {zh: 近卫掷弹兵营, en: "Guards Grenadier Battalion"}
+    founded: "1650"
+    hq: poi_8sb2s3
+    garrisons: [poi_8sb2s3]
+    strength: 800
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "桑德尔·米莱拉", en: "Sander Myllela"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "海尔米·萨塔马宁", en: "Helmi Satamanen"}
+      - title: {zh: "王宫值勤官", en: "Palace Duty Officer"}
+        name: {zh: "恩贾卡·拉钦巴", en: "Njaka Ratsimba"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "埃利萨·基维凯宁", en: "Elisa Kivikainen"}
+    motto: {zh: "不动，不等于没看见", en: "Still is not blind"}
+    equipment:
+      zh: "礼仪步枪和制式步枪各一套，便携反无人机枪，轮式装甲车八辆。"
+      en: "A ceremonial and a service rifle each, portable counter-drone guns and eight wheeled armoured vehicles."
+    notes:
+      zh: "掷弹兵营站[[bld_3gtj0z]]的岗，四个连轮换，每班两小时，夏天给游客拍照，冬天给海鸥拍照。站岗时不许动，但有三种情况例外：孩子走丢、老人摔倒、有人往喷泉里扔自行车。1849 年以前它真的投手榴弹，如今这一手只在加冕日表演，用的是木头的。全营两成是女兵，2024 年第一位女哨兵上岗，那天的游客比平时多一倍，她后来说只记得靴子小了半号。营里的考核除了射击，还有一项是背出王宫三百四十一扇门的编号。"
+      en: "The grenadiers stand guard at the [[bld_3gtj0z]], four companies in turn and two hours to a watch; in summer they are photographed by visitors and in winter they are left to the gulls. A sentry may not move, with three exceptions: a lost child, an old person who has fallen, and anyone throwing a bicycle into the fountain. Until 1849 the battalion really did throw grenades; now it does so only on Coronation Day, and they are wooden. A fifth of its soldiers are women. The first of them stood guard in 2024 before twice the usual crowd, and said afterwards that all she remembered was boots half a size too small. Besides marksmanship, the annual test includes reciting the numbers of the palace's 341 doors."
+
+  - id: mil_pkzvz0
+    state: div_jxthx2
+    parent: mil_jvh4ep
+    type: battalion
+    names: {zh: 近卫骑兵营, en: "Guards Cavalry Battalion"}
+    founded: "1688"
+    hq: poi_8sb2s3
+    garrisons: [poi_8sb2s3]
+    strength: 600
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "埃里卡·瓦里塞宁", en: "Eerika Varisenen"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "埃图·胡马拉宁", en: "Eetu Humalanen"}
+      - title: {zh: "首席兽医官", en: "Chief Veterinary Officer"}
+        name: {zh: "约埃尔·尼图宁", en: "Joel Niitunen"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "耶尼·普塞佩宁", en: "Jenni Puusepänen"}
+    motto: {zh: "马先喝水", en: "The horse drinks first"}
+    equipment:
+      zh: "军马一百四十匹，多为深棕色的韦拉马挽乘兼用马；骑枪、马刀，护卫摩托二十四辆，轻型轮式装甲车四辆。"
+      en: "140 horses, mostly dark bay Vellamaan ride-and-drive horses; lances and sabres, 24 escort motorcycles and four light wheeled armoured vehicles."
+    notes:
+      zh: "每天早上八点四十分，近卫骑兵从星丘区的兵营下坡去王宫换岗，电车在后面慢慢跟着，司机从不按铃。营里一半人骑马，一半人骑摩托，两边每年抽签对调两成，好让骑马的人懂刹车，骑摩托的人懂耐心。马粪由社区菜园包下，按抽签分。2043 年冬天下坡路结冰，一匹叫「灯塔」的马滑倒压伤骑手，此后蹄铁改用聚变厂剩下的钨钢钉，再没有摔过。退役的马归骑过它的士兵优先领养，没人领的送去皮特凯努尔姆县吃草。"
+      en: "At eight-forty every morning the Guards Cavalry rides down from its barracks in the Star Hill District to change the guard at the palace, with a tram crawling behind whose driver never rings the bell. Half the battalion rides horses and half motorcycles, and a fifth of each change places by lot every year, so that riders learn about brakes and motorcyclists about patience. The community gardens take the manure and share it out, also by lot. In the winter of 2043 the hill iced over and a horse named Lighthouse fell and injured its rider; since then the shoes have had studs of tungsten steel left over from the fusion works, and no horse has fallen. Retired horses are offered first to the soldiers who rode them, and the rest go to grass in Pitkenurm County."
+
+  - id: mil_n1w3mz
+    state: div_jxthx2
+    parent: mil_jvh4ep
+    type: battalion
+    names: {zh: 王家军乐仪仗营, en: "Royal Band and Colour Battalion"}
+    founded: "1764"
+    hq: poi_z6cyty
+    strength: 500
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "卡斯帕尔·劳卢宁", en: "Kaspar Laulunen"}
+    offices:
+      - title: {zh: "首席乐队指挥", en: "Director of Music"}
+        name: {zh: "阿纳·奥尔盖宁", en: "Anna Orgenen"}
+      - title: {zh: "仪仗连连长", en: "Commander of the Colour Company"}
+        name: {zh: "莱维·穆斯蒂卡宁", en: "Leevi Mustikanen"}
+      - title: {zh: "营军士长", en: "Battalion Sergeant Major"}
+        name: {zh: "托马斯·萨尔内宁", en: "Toomas Saarnenen"}
+    motto: {zh: "一起停，才算齐", en: "Together is how you stop"}
+    equipment:
+      zh: "乐器一千一百余件，历代军旗六十三面，礼炮六门，礼仪步枪；战时改编为担架队，另有救护车十辆。"
+      en: "Over 1,100 instruments, 63 colours from every reign, six saluting guns and ceremonial rifles; in war it becomes a stretcher unit and keeps ten ambulances for the purpose."
+    notes:
+      zh: "军乐仪仗营留在旧都库宁梅克，没有跟王室搬去海边，因为 1764 年建营时，国王只肯出一座空城堡给它住。它的营部在[[poi_z6cyty]]的西翼，乐手在地牢里练习，说那里回声好，圆号手常常练到游客散尽。每年加冕日奏乐、国宾来访仪仗、军人下葬吹号都归它管，一年外出三百多场，联盟区请它演奏时要脱下佩剑。战时它改编成担架队，乐手人人有急救证，2038 年隧道工地塌方，正在通车典礼上彩排的六名鼓手抬出了头两个伤员。"
+      en: "The battalion stayed behind in the old capital, Kuninmäk, when it was raised in 1764, long after the court had gone to the coast, because an empty castle was all the king would spend on it. Its offices are in the west wing of the [[poi_z6cyty]], and the players practise in the dungeon, where they say the echo is good; a horn can often be heard there after the visitors have gone. It plays on Coronation Day, lines the way for state guests and sounds the last call at soldiers' funerals, more than three hundred engagements a year; when it plays in the Union District the swords come off. In war it turns into a stretcher unit, and every musician holds a first-aid certificate. When part of the tunnel works fell in 2038, six drummers rehearsing for the opening ceremony carried out the first two casualties."
+
+  - id: mil_ys9wnj
+    state: div_jxthx2
+    type: coast_guard
+    names: {zh: 王国海岸警卫队, en: "Coast Guard of the Realm"}
+    aliases: {zh: ["韦拉马海岸警卫队"], en: ["Vellamaan Coast Guard"]}
+    founded: "1908"
+    hq: div_mn96r1
+    strength: 4800
+    commander:
+      title: {zh: "司令", en: "Commandant"}
+      name: {zh: "埃马·卡卢雷拉", en: "Emma Kalurela"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commandant"}
+        name: {zh: "米赫凯尔·希尔亚拉", en: "Mihkel Hiljala"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "埃利阿斯·库伊卡宁", en: "Elias Kuikkanen"}
+      - title: {zh: "巡逻与执法处处长", en: "Head of Patrol and Enforcement"}
+        name: {zh: "米阿·坎库里宁", en: "Miia Kankurinen"}
+      - title: {zh: "海上救援协调中心主任", en: "Director of the Maritime Rescue Coordination Centre"}
+        name: {zh: "托马斯·瓦赫泰拉宁", en: "Tuomas Vahteranen"}
+      - title: {zh: "军士长", en: "Master Chief of the Coast Guard"}
+        name: {zh: "阿罗·拉海莱宁", en: "Aaro Lahelainen"}
+    motto: {zh: "先救人，再问是谁", en: "Save first, ask who after"}
+    ranks:
+      - {zh: 水兵, en: Seaman}
+      - {zh: 上等水兵, en: Leading Seaman}
+      - {zh: 下士, en: Petty Officer Third Class}
+      - {zh: 中士, en: Petty Officer Second Class}
+      - {zh: 上士, en: Petty Officer First Class}
+      - {zh: 军士长, en: Chief Petty Officer}
+      - {zh: 准尉, en: Warrant Officer}
+      - {zh: 少尉, en: Ensign}
+      - {zh: 中尉, en: Sub-Lieutenant}
+      - {zh: 上尉, en: Lieutenant}
+      - {zh: 少校, en: Lieutenant Commander}
+      - {zh: 中校, en: Commander}
+      - {zh: 上校, en: Captain}
+      - {zh: 准将, en: Commodore}
+      - {zh: 少将, en: Rear Admiral}
+      - {zh: 中将, en: Vice Admiral}
+      - {zh: 上将, en: Admiral}
+    uniform:
+      zh: "藏青色单排扣上衣，袖口是金色细环，外镶一道橙色窄边，左臂是王冠和灯塔章；白顶大檐帽。海上穿橙色救生工作服，直升机机组穿橙色飞行服。"
+      en: "A navy-blue single-breasted jacket with narrow gold sleeve rings edged in orange, a badge of a crown over a lighthouse on the left sleeve, and a white-topped peaked cap; orange survival suits at sea and orange flying suits for the helicopter crews."
+      prompt: "a navy-blue single-breasted coast guard jacket with narrow gold sleeve rings edged in orange, a crown and lighthouse badge on the left sleeve, a white-topped peaked cap, one or two ribbon bars, a grey fjord harbour behind"
+    equipment:
+      zh: "远洋巡逻舰六艘（两艘破冰型），近海巡逻艇二十四艘，救生艇四十余艘，搜救直升机十四架，海上巡逻无人机二十架，岸上雷达站十一座。"
+      en: "Six ocean patrol ships, two of them ice-strengthened, 24 inshore patrol craft, over 40 lifeboats, 14 rescue helicopters, 20 maritime patrol drones and 11 shore radar stations."
+    notes:
+      zh: "海岸警卫队 1908 年由海关缉私船和民间救生会合并而成，归国防部，渔业执法听海洋与渔业部的安排，不属于联合舰队。它管救人、查渔船、清油污，三个区队把西海岸从北到南分完，另有一支航空队，曲折的海岸线上每年接四千多个求救电话。2047 年鳕鱼之冬把它推到了报纸头版：它的船和[[mil_vzbp8b]]在卡里海峡外对峙九天，[[mil_0kpg89]]奉命留港，海上只剩两家警卫船隔着一条临时线。共和国的拖网船倾覆时，当地的小船最先赶到，双方的救生艇也同时放下了水，两名船员没有救活。如今每年十一月起两边各守各的线，救援频道却始终是同一个。"
+      en: "The Coast Guard was made in 1908 out of the customs cutters and the volunteer lifeboat societies. It belongs to the Ministry of Defence, takes its instructions on fisheries from the Ministry of Oceans and Fisheries, and is not part of the Joint Fleet. It saves lives, inspects fishing boats and clears oil; three districts divide the west coast from north to south, an air wing serves them all, and more than four thousand calls for help come in each year. The Cod Winter of 2047 put it on the front pages: for nine days its ships faced those of the [[mil_vzbp8b]] beyond the Kari Strait while the [[mil_0kpg89]] was kept in port, and nothing was left at sea but two coast guards and a provisional line. When a trawler of the Republic capsized, small boats from the islands got there first and both sides lowered their lifeboats at the same moment; two of its crew could not be saved. Every year from November each side now keeps to its own side of the line, but the rescue channel has always been the same one."
+
+  - id: mil_z4wp9j
+    state: div_jxthx2
+    parent: mil_ys9wnj
+    type: flotilla
+    names: {zh: 北海岸警卫区队, en: "Northern Coast Guard District"}
+    founded: "1908"
+    hq: div_x1yq11
+    zone: [div_grckrb, div_47qvap, div_dhvzj5]
+    colour: "#2F6F8F"
+    garrisons: [poi_pr7g45]
+    strength: 950
+    commander:
+      title: {zh: "区队长", en: "District Commander"}
+      name: {zh: "米卡埃尔·泰尔瓦宁", en: "Mikael Tervanen"}
+    offices:
+      - title: {zh: "副区队长", en: "Deputy District Commander"}
+        name: {zh: "约纳·西加宁", en: "Jonna Siiganen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "阿克塞利·库宁", en: "Akseli Kuunen"}
+      - title: {zh: "「科特克」号巡逻舰舰长", en: "Commanding Officer of the patrol ship Kotk"}
+        name: {zh: "韦拉·豪盖宁", en: "Veera Haugenen"}
+    motto: {zh: "冰开了就走", en: "We sail when the ice opens"}
+    honours:
+      - {zh: "峡湾十字（集体授予，1953，风暴潮中救出四百一十二人）", en: "Fjord Cross (unit award, 1953, for saving 412 people in the storm surge)"}
+    equipment:
+      zh: "破冰型远洋巡逻舰「科特克」号和「许尔耶」号，近海巡逻艇八艘，救生艇十四艘，雷达站四座。"
+      en: "The ice-strengthened ocean patrol ships Kotk and Hylje, eight inshore craft, 14 lifeboats and four radar stations."
+    notes:
+      zh: "北区队的指挥楼立在卡拉冯鱼港，一边是渔船，一边是[[mil_ctz41a]]的灰色破冰船。它守着劳达萨塔姆以北的海岸，每年十一月起沿那条「临时线」巡航，一趟十二天，双方的无线电员多半是中学同学，喊话却要照规程一句一句念。食堂的面包在对峙那九天里是渔民的妻子们烤的，如今这家面包房每周四仍免费送一筐。救过的渔船名字写在餐厅墙上，已经写到第三面墙，最老的几个是 1953 年风暴潮时用白漆写的。"
+      en: "The Northern District's operations building stands in the fishing harbour at Kalavuon, with the fishing boats on one side and the grey icebreakers of the [[mil_ctz41a]] on the other. It covers the coast from Raudasatam northwards. From each November it patrols the provisional line twelve days at a time; most of the radio operators on the two sides went to school together, but calls must be read out word for word from the manual. During the nine days of the standoff the canteen's bread was baked by fishermen's wives, and that bakery still sends a free basket every Thursday. The names of the boats it has saved are written on the mess wall and have reached a third one; the oldest were put there in white paint after the storm surge of 1953."
+
+  - id: mil_4wrn6y
+    state: div_jxthx2
+    parent: mil_ys9wnj
+    type: flotilla
+    names: {zh: 中海岸警卫区队, en: "Central Coast Guard District"}
+    founded: "1908"
+    hq: div_mn96r1
+    zone: [div_237b6t, div_57e4z0, div_qy0dwq, div_nkzv5h, div_0sx030, div_kwqvrb]
+    colour: "#4E93B0"
+    strength: 980
+    commander:
+      title: {zh: "区队长", en: "District Commander"}
+      name: {zh: "罗萨·内梅宁", en: "Roosa Nemenen"}
+    offices:
+      - title: {zh: "副区队长", en: "Deputy District Commander"}
+        name: {zh: "里库·拉海宁", en: "Riku Lahenen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "蒂阿·洛托宁", en: "Tiia Luotonen"}
+      - title: {zh: "「卡亚克」号巡逻舰舰长", en: "Commanding Officer of the patrol ship Kajak"}
+        name: {zh: "奥斯卡尔·韦雷耶宁", en: "Oskar Veräjänen"}
+    motto: {zh: "灯塔灭了，我们亮", en: "When the lighthouse fails, we shine"}
+    equipment:
+      zh: "远洋巡逻舰「卡亚克」号和「库尔格」号，近海巡逻艇九艘，救生艇十六艘，清污船两艘，雷达站四座。"
+      en: "The ocean patrol ships Kajak and Kurg, nine inshore craft, 16 lifeboats, two oil-recovery vessels and four radar stations."
+    notes:
+      zh: "中区队和总部同在梅里内姆浪港区的码头上，管西尼拉海到瓦纳萨塔姆之间最忙的一段海，邮轮、采矿船、海缆船、风电运维船和渔船都从它眼皮底下过。首都的峡湾也归它，联盟区门前那一小片水面除外，那里由联盟区警察的两条小艇管，两家在夏天合用一个加油码头。2047 年十一月，「卡亚克」号在卡里海峡外守了整整九天，是全程在场的唯一一艘王国船。每年渔汛一到，港口医院仍会照那年的样子多备两张病床。"
+      en: "The Central District shares the quays of the Wave Harbour District in Merinem with the Coast Guard's headquarters. Its stretch of sea, from Sinilahe to Vanasatam, is the busiest: cruise ships, mining ships, cable ships, wind-farm tenders and trawlers all pass under its nose. The capital's fjord is its business too, except for the patch of water in front of the Union District, which belongs to two launches of the District's police; in summer they share a fuelling berth. In November 2047 the Kajak stood off the Kari Strait for the whole nine days, the only one of the kingdom's ships to be there from start to finish. When the cod season opens, the harbour hospital still keeps two beds ready as it did that year."
+
+  - id: mil_wvpkkd
+    state: div_jxthx2
+    parent: mil_ys9wnj
+    type: flotilla
+    names: {zh: 南海岸警卫区队, en: "Southern Coast Guard District"}
+    founded: "1908"
+    hq: div_29q0ry
+    zone: [div_m2yg3f, div_w4a7h2, div_6x14ar, div_ygx4s3]
+    colour: "#7DB2C2"
+    strength: 950
+    commander:
+      title: {zh: "区队长", en: "District Commander"}
+      name: {zh: "马尔廷·图利萨尔姆", en: "Martin Tuulisalm"}
+    offices:
+      - title: {zh: "副区队长", en: "Deputy District Commander"}
+        name: {zh: "埃韦利纳·莱伊瓦宁", en: "Eveliina Leivanen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "米奥拉·兰德里安凯利", en: "Miora Randriankely"}
+      - title: {zh: "「洛希」号巡逻舰舰长", en: "Commanding Officer of the patrol ship Lohi"}
+        name: {zh: "约塞普·伊尔韦塞拉", en: "Joosep Ilvesela"}
+    motto: {zh: "来者先报名", en: "Name your ship"}
+    equipment:
+      zh: "远洋巡逻舰「洛希」号和「梅特索」号，近海巡逻艇七艘，救生艇十三艘，缉私快艇四艘，雷达站三座。"
+      en: "The ocean patrol ships Lohi and Metso, seven inshore craft, 13 lifeboats, four anti-smuggling launches and three radar stations."
+    notes:
+      zh: "南区队守着星峡湾以南到大公国边界的海，指挥楼在洛纳萨塔姆南港区的集装箱堆场后面，窗外只看得见箱子。这里的老本行是缉私：烟草早不值得跑了，现在查的是活鳗鱼苗和假冒的船用燃料，两条借给海关的缉查犬一条叫发票，一条叫提单。夏天渡轮线上天天有事，喝多了的旅客掉下海，风筝冲浪的人被吹去大公国，它同[[mil_8dhpb7]]约好，谁离得近谁去捞，账单年底一起算，近十年都是对方请吃饭。"
+      en: "The Southern District covers the sea from the Star Fjord to the Grand Duchy's border. Its operations building stands behind the container stacks of the South Harbour District in Lounasatam, with a view of nothing but boxes. Smuggling is its old trade. Tobacco is no longer worth the trip, and what it looks for now is live eel fry and counterfeit ship's fuel; of the two sniffer dogs it works with customs, one is called Invoice and the other Bill of Lading. In summer something happens on the ferry route every day, passengers who have drunk too much going overboard and kite-surfers blown down to the Grand Duchy. By agreement with the [[mil_8dhpb7]] whoever is nearer goes to fetch them, and the bill is settled at the end of the year; for ten years running the other side has had to pay for dinner."
+
+  - id: mil_8dt75h
+    state: div_jxthx2
+    parent: mil_ys9wnj
+    type: other
+    names: {zh: 海岸警卫航空队, en: "Coast Guard Air Wing"}
+    founded: "1962"
+    hq: poi_m2yb84
+    strength: 700
+    commander:
+      title: {zh: "队长", en: "Wing Commander"}
+      name: {zh: "伊洛纳·佩斯凯拉", en: "Ilona Pääskela"}
+    offices:
+      - title: {zh: "副队长", en: "Deputy Wing Commander"}
+        name: {zh: "乌库·皮尔韦宁", en: "Uku Pilvenen"}
+      - title: {zh: "首席飞行医师", en: "Chief Flight Surgeon"}
+        name: {zh: "埃尔萨·罗胡宁", en: "Elsa Rohunen"}
+      - title: {zh: "机务军士长", en: "Senior Maintenance Chief"}
+        name: {zh: "亨里·瓦利宁", en: "Henri Vallinen"}
+    motto: {zh: "风大才叫我们", en: "They only call in a gale"}
+    honours:
+      - {zh: "海上救生奖章（集体授予，2041，燃烧渡轮的救援）", en: "Union Sea Rescue Medal (unit award, 2041, for the rescue from the burning ferry)"}
+    equipment:
+      zh: "搜救直升机十四架，海上巡逻无人机二十架，巡逻机三架；四处外海待命点。"
+      en: "14 rescue helicopters, 20 maritime patrol drones, three patrol aircraft and four stand-by stations on the outer coast."
+    notes:
+      zh: "航空队的橙色直升机停在[[poi_m2yb84]]跑道的北端，铃响到离地的规定是十五分钟，白天平均八分钟。它在卡拉冯、卡里萨尔、泰赫蒂冯和洛纳萨塔姆各有两架待命，机组一周一换，宿舍里都备着一副没人下完的棋。2041 年一艘渡轮在外海起火，它和[[mil_jffr7v]]的飞机轮流吊人，九个小时里没有一架空着返航。机场想修第三条跑道，图纸上占了它的机库，队里不反对搬，只提了一个条件：新地方早上不能有雾。"
+      en: "The wing's orange helicopters stand at the northern end of the runways of the [[poi_m2yb84]]. The rule is fifteen minutes from the bell to take-off, and by day it averages eight. Two aircraft wait at each of Kalavuon, Karisaar, Tähtivuon and Lounasatam with crews that change every week, and in each hut there is a game of chess nobody has finished. When a ferry caught fire offshore in 2041 it took turns lifting people with aircraft of the [[mil_jffr7v]], and in nine hours none of them flew home empty. The third runway the airport wants would run through its hangar. The wing does not object to moving and has made only one condition: no fog in the mornings."
+
+  - id: mil_0djx4b
+    state: div_jxthx2
+    type: militia
+    names: {zh: 王国乡土防卫军, en: "Home Defence Force of the Realm"}
+    aliases: {zh: ["乡土防卫军"], en: ["Vellamaan Home Defence Force"]}
+    founded: "1940"
+    hq: poi_6zx4bn
+    garrisons: [poi_6zx4bn]
+    strength: 3200
+    commander:
+      title: {zh: "司令", en: "Commander"}
+      name: {zh: "韦萨·梅特塞拉", en: "Vesa Metsela"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy Commander"}
+        name: {zh: "克里斯蒂纳·泰德雷拉", en: "Kristiina Tedrela"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "罗佩·莱赫穆宁", en: "Roope Lehmunen"}
+      - title: {zh: "动员与征召处处长", en: "Head of Mobilisation and Intake"}
+        name: {zh: "耶纳·科斯凯宁", en: "Jenna Koskenen"}
+      - title: {zh: "训练处处长", en: "Head of Training"}
+        name: {zh: "卢卡斯·瓦雷拉", en: "Luukas Vaarela"}
+      - title: {zh: "军士长", en: "Command Sergeant Major"}
+        name: {zh: "约埃尔·奥拉瓦宁", en: "Joel Oravanen"}
+    motto: {zh: "家门口的事，自己来", en: "What happens at our door is ours"}
+    ranks:
+      - {zh: 列兵, en: Private}
+      - {zh: 上等兵, en: Lance Corporal}
+      - {zh: 下士, en: Corporal}
+      - {zh: 中士, en: Sergeant}
+      - {zh: 上士, en: Staff Sergeant}
+      - {zh: 军士长, en: Sergeant Major}
+      - {zh: 准尉, en: Warrant Officer}
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+    uniform:
+      zh: "灰褐色翻领上衣，四个大口袋，左臂是五颗珍珠的王冠章，右臂缝所属防卫区的名字；深绿软帽，帽上别一枝银色花楸。后备军人的军服放在家里，每年复训时穿。"
+      en: "A grey-brown jacket with an open collar and four large pockets, a crown with five pearls on the left sleeve and the name of the district on the right, and a dark green soft cap with a silver sprig of rowan; reservists keep theirs at home and wear it for the yearly refresher."
+      prompt: "a grey-brown militia field jacket with an open collar and four large pockets, a small crown badge with five pearls on the left sleeve, a dark green soft cap with a silver rowan sprig, at most one ribbon bar"
+    equipment:
+      zh: "轻武器、反坦克火箭筒、便携防空导弹、小型侦察无人机，越野车和卡车约九百辆，抽水机、发电机和帐篷；重武器一律没有。"
+      en: "Small arms, anti-tank launchers, shoulder-fired air-defence missiles, small reconnaissance drones, about 900 off-road vehicles and lorries, pumps, generators and tents; no heavy weapons at all."
+    notes:
+      zh: "乡土防卫军起于 1940 年，那时全岛中立，村里人自己组织起来看守海岸和桥。2019 年王家陆军并入联盟以后，它成了王国手里唯一的地面部队，也是义务兵役的去处：19 岁的人可以在这里服九个月，也可以去海岸警卫队或养老院。现役 3,200 人是教官、参谋和仓库守卫，在训的新兵不算在内，服完役的人在名册上留十年，合成 60,000 名后备。司令部占着库宁梅克一座旧羊毛交易所，新兵报到的队伍每年秋天排到街对面的裁缝铺。它战时才经理事会一致决定交给[[mil_161dbn]]，平时干的多半是抗洪、扫雪和找人。"
+      en: "The Home Defence Force began in 1940, when the whole island was neutral and villagers banded together to watch the coast and the bridges. Since the Royal Army went into the Union's forces in 2019 it has been the only land force in the kingdom's own hands, and one of the places where compulsory service is done: a 19-year-old may spend nine months here, or go to the Coast Guard or an old people's home. The 3,200 regulars are instructors, staff and depot guards, not counting the recruits in training; those who have served stay on the rolls for ten years and make up a reserve of 60,000. Its headquarters is an old wool exchange in Kuninmäk, and every autumn the queue of recruits stretches to the tailor's across the street. Only in war, and by unanimous vote of the Council, does it pass to the [[mil_161dbn]]; in peace its work is mostly floods, snow and looking for missing people."
+
+  - id: mil_zbv7aj
+    state: div_jxthx2
+    parent: mil_0djx4b
+    type: district
+    names: {zh: 峡湾防卫区, en: "Fjord Defence District"}
+    founded: "1940"
+    hq: div_x96awy
+    zone: [div_0sx030, div_nkzv5h, div_qy0dwq, div_dhvzj5, div_237b6t, div_kwqvrb, div_m2yg3f, div_w4a7h2, div_6x14ar, div_ygx4s3, div_47qvap, div_grckrb, div_57e4z0, div_5yf581]
+    colour: "#B08D3C"
+    strength: 900
+    commander:
+      title: {zh: "司令", en: "District Commander"}
+      name: {zh: "米卡·卡塔亚宁", en: "Miika Katajanen"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy District Commander"}
+        name: {zh: "埃米·阿皮拉宁", en: "Emmi Apilanen"}
+      - title: {zh: "征召与后备处处长", en: "Head of Intake and Reserves"}
+        name: {zh: "奥特·拉海拉", en: "Ott Lahela"}
+      - title: {zh: "军士长", en: "District Sergeant Major"}
+        name: {zh: "里库·梅西莱宁", en: "Riku Mesilenen"}
+    motto: {zh: "每个村子一条船", en: "A boat for every village"}
+    equipment:
+      zh: "轻武器、反坦克火箭筒，登记在册的民用船一千四百条，越野车三百辆，沙袋和抽水机仓库十九处。"
+      en: "Small arms and anti-tank launchers, 1,400 civilian boats on its register, 300 off-road vehicles and 19 stores of sandbags and pumps."
+    notes:
+      zh: "峡湾防卫区管整个西海岸，十三个沿海城市加上耶拉克斯，司令部在首都东北的科伊武塞尔格县，隔壁就是库拉隧道的西口。许多村子只有船能到，所以它的动员表上写的不是车牌，是船名，每年春天逐条核对船还在不在、船主还肯不肯。落石、雪崩和风暴潮是它的正经敌人，2041 年一次滑坡堵住了泰赫蒂冯的公路，后备军人划船给对岸送了十一天的饭。首都的年轻人最不愿意来这里服役，来了以后最常说的话是「原来那边还有人住」。"
+      en: "The Fjord District covers the whole west coast, thirteen coastal cities and Jäälaks, from a headquarters in Koivuselg County north-east of the capital, next to the western mouth of the Kuura tunnel. Many of its villages can be reached only by water, so its mobilisation lists carry the names of boats instead of number plates; each spring someone checks whether the boat is still there and its owner still willing. Its real enemies are rockfall, avalanche and storm surge. When a landslide blocked the Tähtivuon road in 2041, reservists rowed meals across the fjord for eleven days. Young people from the capital are the least eager to serve here, and what they say most often once they have come is that they never knew anyone lived over there."
+
+  - id: mil_abr0kj
+    state: div_jxthx2
+    parent: mil_0djx4b
+    type: district
+    names: {zh: 湖区防卫区, en: "Lakeland Defence District"}
+    founded: "1940"
+    hq: div_1ek1hc
+    zone: [div_b1wmfw, div_g3gsr2, div_mxv1jg, div_mjdefb, div_znvmxj, div_w46t7w]
+    colour: "#8C7B52"
+    strength: 800
+    commander:
+      title: {zh: "司令", en: "District Commander"}
+      name: {zh: "尤利阿·塞尔盖拉", en: "Juulia Selgela"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy District Commander"}
+        name: {zh: "塔维·托梅宁", en: "Taavi Tuomenen"}
+      - title: {zh: "征召与后备处处长", en: "Head of Intake and Reserves"}
+        name: {zh: "阿尔马·梅特索拉", en: "Alma Metsola"}
+      - title: {zh: "军士长", en: "District Sergeant Major"}
+        name: {zh: "埃利斯·阿利凯拉", en: "Eelis Allikela"}
+    motto: {zh: "冰厚三十厘米再走", en: "Wait for thirty centimetres"}
+    equipment:
+      zh: "轻武器、滑雪板两万副，雪地车一百八十辆，湖上运输艇四十艘，灭火直升机两架（与林业公司合用）。"
+      en: "Small arms, 20,000 pairs of skis, 180 snowmobiles, 40 lake transport boats and two fire-fighting helicopters shared with the forestry company."
+    notes:
+      zh: "湖区防卫区管山脉东侧的六个市，营区在耶尔韦林以北的卡鲁梅茨县，铁路边，林子里大约还有二百八十头熊。它和雷冯隔湖相望，对面的民兵把步枪带回家，这边的后备军人把枪留在仓库，两边每年冬天在冰上打一场冰球，输了的说是因为对方平时在家练枪法。山火是近年的新任务，2046 年夏天三个林区同时起火，它召回了两千名后备军人，用伐木油锯开出六十公里隔离带。新兵学的第一课是量冰，不满三十厘米谁下命令也不许上湖。"
+      en: "The Lakeland District covers six cities east of the mountains from a camp beside the railway in Karumets County, north of Järvelinn, in woods it shares with some 280 bears. Revon is across the lake. The militia there take their rifles home and the reservists here leave theirs in the depot, and every winter the two sides play ice hockey on the frozen water; whoever loses blames the other's target practice in the kitchen. Forest fire is the new duty. When three districts burned at once in the summer of 2046 it called up two thousand reservists, who cut sixty kilometres of firebreak with chainsaws. A recruit's first lesson is measuring ice: under thirty centimetres nobody goes on the lake, whoever gives the order."
+
+  - id: mil_2za4de
+    state: div_jxthx2
+    parent: mil_0djx4b
+    type: district
+    names: {zh: 东南防卫区, en: "South-Eastern Defence District"}
+    founded: "1940"
+    hq: div_wmhx0g
+    zone: [div_v2eag2, div_v4jcf3, div_caq906, div_yhgh88]
+    colour: "#C9A95A"
+    strength: 800
+    commander:
+      title: {zh: "司令", en: "District Commander"}
+      name: {zh: "约纳斯·佩尔达宁", en: "Joonas Peldanen"}
+    offices:
+      - title: {zh: "副司令", en: "Deputy District Commander"}
+        name: {zh: "哈尼特拉·拉索阿尼里纳", en: "Hanitra Rasoanirina"}
+      - title: {zh: "征召与后备处处长", en: "Head of Intake and Reserves"}
+        name: {zh: "约里斯·格伦斯曼", en: "Joris Grensman"}
+      - title: {zh: "军士长", en: "District Sergeant Major"}
+        name: {zh: "特林·利纳宁", en: "Triin Linanen"}
+    motto: {zh: "收完庄稼再操练", en: "Harvest first, then drill"}
+    equipment:
+      zh: "轻武器、反坦克火箭筒，越野车二百六十辆，登记在册的农用拖拉机三千一百台，抽水机和发电机。"
+      en: "Small arms and anti-tank launchers, 260 off-road vehicles, 3,100 farm tractors on its register, and pumps and generators."
+    notes:
+      zh: "东南防卫区在塔米西尔德城东的彭约吉县，管王国的粮仓和对着斯特罗姆兰的那段边界。边界 1993 年就没有岗亭了，它的防御计划因此主要写的是洪水、口蹄疫和停电。周末受训的多半是农民，连长是村里的小学老师，训练日历避开播种、割草和收割，每年五月第一个周六放牛出棚，连军官也让开那一天。它和对岸[[mil_btftyg]]的平原后备区共用一座靶场，靶子上的分数各记各的，因为两国的环数算法不一样，已经吵了二十年。"
+      en: "The South-Eastern District is in Pienjogi County, east of Tammisild, and covers the kingdom's granary and its border with Stroomland. There have been no guard posts on that border since 1993, so its defence plans are mostly about floods, foot-and-mouth disease and power cuts. Most of those who train at weekends are farmers, and the company commander is the village schoolteacher. The calendar avoids sowing, haymaking and harvest, and on the first Saturday in May, when the cattle are let out, even the officers keep the day clear. It shares a range with the Plains Reserve District of the [[mil_btftyg]] over the border, where each side keeps its own scores, because the two countries count the rings differently and have been arguing about it for twenty years."

@@ -1644,7 +1644,7 @@ export function PartySections({
         </Section>
       )}
       {show("positions") && entity.secession && (
-        <Section title={t("secession", lang)}>
+        <Section title={t(data.entities[data.entities[entity.home ?? ""]?.nation?.bloc ?? ""]?.nation ? "stayOrLeave" : "secession", lang)}>
           <p className="text-[13px] leading-relaxed text-ink">
             {entity.secession[lang]}
           </p>

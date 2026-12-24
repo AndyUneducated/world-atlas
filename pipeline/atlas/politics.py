@@ -747,7 +747,8 @@ def _councils(world: World, model: dict, entities: dict, people: "_People") -> N
         share = {p: v / tot for p, v in share.items()}
         b0, b1, lo, hi = body.get("seats", (21, 6, 15, 61))
         seats = int(np.clip(round(b0 + b1 * math.log2(max(c.get("population", 100_000), 1) / 100_000)), lo, hi))
-        seats += 1 - seats % 2
+        if lo != hi:  # an odd number, unless the state fixes the council's size
+            seats += 1 - seats % 2
         won = {p: 0 for p in share}
         for _ in range(seats):
             p = max(share, key=lambda q: share[q] / (won[q] + 1))

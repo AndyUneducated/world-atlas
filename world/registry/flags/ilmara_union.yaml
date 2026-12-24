@@ -1,0 +1,19 @@
+# Flag design records (M201): ilmara_union. Each record carries the flag and its notes (they replace the entity's own
+# flag and flag_notes) and the reasoning that pipeline/atlas/flagcheck.py checks.
+# The Union District. The Union's flag (ilmaran_union) is drawn in src/lib/nationFlags.tsx.
+flags:
+  # ------------------------------------------------------------------ The Union District (div_gddf5j)
+  - id: div_gddf5j               # 联盟区 Union District
+    era: founding
+    pattern: {zh: 盟旗换色加旗杆竖条, en: The Union flag with its colours changed about and a band at the hoist}
+    inherits: {from: 'bloc:ilmara', element: colours}
+    flag: {layout: bands, vertical: true, ratio: [1, 4], colors: ['#FFFFFF', '#F2B705'], extra: [{charge: union_oars_ground, color: '#1466A8', x: 36, y: 20, size: 34}, {charge: union_oars, color: '#FFFFFF', x: 36, y: 20, size: 34}, {charge: pearl_crown, color: '#1466A8', x: 6, y: 20, size: 10}]}
+    elements:
+      - {part: field, color: '#F2B705', means: {zh: 盟旗圆盘的金，换到了旗底：夏至的太阳，条约签字的那一天, en: 'The gold of the Union flag''s disc, moved to the field: the solstice sun of the day the treaty was signed'}, source: 'bloc:ilmara'}
+      - {part: disc and edging, charge: union_oars_ground, color: '#1466A8', means: {zh: 盟蓝，换到了圆盘和桨叶的边上：四国共有的海, en: 'Union blue, moved to the disc and the edges of the blades: the sea the four states share'}, source: 'bloc:ilmara'}
+      - {part: oars, charge: union_oars, color: '#FFFFFF', means: {zh: 盟旗的四片白桨，四个成员国；全岛只有联盟和联盟区的旗用它, en: 'The four white oars of the Union flag, the four member states; only the Union and its District fly them'}, source: poi_2sh4ve}
+      - {part: hoist band, color: '#FFFFFF', means: {zh: 韦拉马国旗旗杆一侧的白条：这块地在王国境内, en: 'The white hoist band of the Vellamaan flag, for the land lies within the kingdom'}, source: div_jxthx2}
+      - {part: crown, charge: pearl_crown, color: '#1466A8', means: {zh: 蓝色的珍珠王冠：王冠岬出自王室领地，联盟若解散，土地归还王室, en: 'The pearl crown in blue: Crown Point comes of the royal domain and returns to the Crown should the Union be dissolved'}, source: div_gddf5j}
+    notes:
+      zh: 金色旗面，正中一个蓝色圆盘，四片镶蓝边的白桨向上下左右伸出，靠旗杆一侧一道白色竖条，上面一顶小的蓝色王冠。这是把盟旗的颜色对调：盟旗蓝底金盘，区旗金底蓝盘，四片桨不变。白条和王冠说的是土地的来历：王冠岬原是王室的船坞和猎苑，2016 年的规约把它永久租给联盟，联盟若解散，土地归还王室。每年 9 月 9 日让地日，王旗在王冠岬灯塔升一天，区旗降半个旗位。
+      en: 'A gold field with a blue disc and four white oars edged in blue reaching up, down and to either side, and at the hoist a white band with a small blue crown. It is the Union flag with its colours changed about, gold field and blue disc for blue field and gold disc, and the four oars as they were. The band and the crown tell where the land came from: Crown Point was the royal dockyard and hunting park, the statute of 2016 leased it to the Union for ever, and should the Union be dissolved it returns to the Crown. On Land Grant Day, 9 September, the royal standard flies for a day from the Crown Point lighthouse and the District''s flag is lowered by half a place.'

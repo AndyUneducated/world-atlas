@@ -626,10 +626,14 @@ def _landforms(x: SimpleNamespace) -> None:
 def _bathymetry(x: SimpleNamespace) -> None:
     gc, land_c = x.gc, x.land_c
     log("bathymetry")
-    dsea = ndimage.distance_transform_edt(~land_c) * gc.res
-    bands = np.digitize(dsea, [4, 12, 30])
-    bands[land_c] = -1
-    x.bath_polys = polygonize_labels(bands, gc.res, smooth=3, simplify_km=0.1)
+    # the sea goes on past the frame: Ilmara's coast comes within 5 km of its edge, and the outer bands were cut there (M282)
+    steps = [4, 12, 30]
+    pad = math.ceil((steps[-1] + 5) / gc.res)
+    land = np.pad(land_c, pad)
+    bands = np.digitize(ndimage.distance_transform_edt(~land) * gc.res, steps)
+    bands[land] = -1
+    off = -pad * gc.res
+    x.bath_polys = {b: affinity.translate(p, off, off) for b, p in polygonize_labels(bands, gc.res, smooth=3, simplify_km=0.1).items()}
 
 
 def _streets(x: SimpleNamespace) -> None:
@@ -974,8 +978,9 @@ def _railways(x: SimpleNamespace) -> None:
         freight = r["network"] == "freight_rail"
         for v, i in zip([v for v in r["via"] if v in stop_index], stops):
             # freight yards are their own stations, apart from the passenger station of the same district;
-            # a place's station is its own, named after it
-            sid = derived_id("poi", f"{'freight' if freight else 'rail'}:{v if v in place_at else districts[i]['id']}")
+            # a place's station is its own, named after it; a hand-written station is that station itself (M281)
+            written = v in place_at and world.places[v].get("subtype") == "station"
+            sid = v if written else derived_id("poi", f"{'freight' if freight else 'rail'}:{v if v in place_at else districts[i]['id']}")
             if sid not in stations:
                 ci = district_city[i]
                 at = Point(place_at[v] if v in place_at else poles[i])
@@ -988,7 +993,7 @@ def _railways(x: SimpleNamespace) -> None:
                 # capital's station takes the capital's own name, not the state's
                 by_city = i == core[ci] and cities[ci].get("subtype") not in STATE_UNITS
                 stem = world.places[v]["names"] if v in place_at else bare_name(cities[ci] if by_city else districts[i])
-                stations[sid] = {"names": rail_station_names(stem, freight), "xy": (pt.x, pt.y), "district": i, "lines": [], "freight": freight}
+                stations[sid] = {"names": dict(stem) if written else rail_station_names(stem, freight), "xy": (pt.x, pt.y), "district": i, "lines": [], "freight": freight}
             stations[sid]["names"].update(r.get("station_names", {}).get(v, {}))
             stations[sid]["lines"].append(r["id"])
             ids.append(sid)
@@ -1668,6 +1673,9 @@ def _export_rail(x: SimpleNamespace) -> None:
         station_features.append(feature(pt, {"id": sid, "kind": "freight" if st.get("freight") else "rail" if rail else "metro", "transfer": len(lines) > 1,
                                              "color": metro_color[metro[0]] if metro else None,
                                              "name_zh": st["names"]["zh"], "name_en": st["names"]["en"]}))
+        if sid in world.places:  # a hand-written station keeps its card and its site
+            entities[sid]["lines"] = lines
+            continue
         d = districts[st["district"]]
         entities[sid] = {"id": sid, "kind": "place", "subtype": "station", "status": "generated", "names": st["names"], "in": d["id"],
                          "lines": lines, "ancestors": [d["id"], *world.ancestors(d["id"])],

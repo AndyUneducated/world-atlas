@@ -201,9 +201,17 @@ ANNOTATED_KEYS = ("economy", "demographics", "council", "legislature", "election
                   "garrisons")
 
 
+def slim(e: dict) -> dict:
+    """An entity as the site reads it: without the keys only the build reads, nor, on the 50,000 city streets, those
+    that say the same on every one of them."""
+    street = str(e.get("network", "")).endswith("_street")
+    return {k: v for k, v in e.items()
+            if k not in BUILD_ONLY_KEYS and not (street and (k == "source" or (k == "status" and v == "generated")))}
+
+
 def write_entities(entities: dict) -> None:
-    """entities.json, without the keys only the build reads."""
-    out = {eid: {k: v for k, v in e.items() if k not in BUILD_ONLY_KEYS} for eid, e in entities.items()}
+    """entities.json, as slim() leaves each entity."""
+    out = {eid: slim(e) for eid, e in entities.items()}
     tmp = OUT / "entities.json.tmp"  # written whole, then swapped in: a failure leaves the last good file
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
@@ -358,6 +366,9 @@ def main():
         shutil.rmtree(staging)
         log(f"  {n} terrain tiles to zoom {zooms[-1]} in {DEM_ARCHIVE} ({open_water} open water, "
             f"{(OUT / DEM_ARCHIVE).stat().st_size / 1e6:.0f} MB)")
+        # the named streets are drawn from the tiles: this copy only answers clicks and lights a street up, by its id
+        layers["streets-named"] = [{"type": "Feature", "properties": {"id": f["properties"]["id"]}, "geometry": f["geometry"]}
+                                   for f in layers["streets-named"]]
         for name, feats in layers.items():
             write_geojson(f"{name}.geojson", feats)
         with open(OUT / "graph.json", "w", encoding="utf-8") as f:

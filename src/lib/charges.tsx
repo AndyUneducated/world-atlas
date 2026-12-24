@@ -1243,6 +1243,17 @@ export const CHARGE_GROUPS: Record<string, string[]> = {
     "keys_crossed",
   ],
   wreaths: ["laurel", "laurel_wreath", "oak_wreath", "roundel_ring"],
+  /** Ilmara: the Union's oars (kept for the Union and its District), the three national devices, and town charges. */
+  ilmara: [
+    "union_oars",
+    "union_oars_ground",
+    "pearl_crown",
+    "falcon_displayed",
+    "oath_hand",
+    "rocket",
+    "windmill",
+    "geyser",
+  ],
   /** Signs of real fascist movements, only for the states that model one (DECISIONS, 2026-12-18). */
   regime: ["hakenkreuz", "triple_cross", "skull_bones", "sig_runes", "wolfsangel"],
 };
