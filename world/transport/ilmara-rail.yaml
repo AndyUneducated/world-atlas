@@ -105,19 +105,6 @@ railways:
     color: '#3F7D20'
     tech: { operating_speed_kmh: 120, design_speed_kmh: 140 }
     via: [div_b1wmfw, div_mjdefb]  # 耶尔韦林—波希拉克斯
-  - id: rte_k5gf0a
-    network: intercity_rail
-    conventional: true
-    status: generated
-    names: {"zh": "南线", "en": "South Line"}
-    notes:
-      zh: "〔待写〕南线"
-      en: "[to be written] South Line"
-    background: {"zh": "〔待写〕", "en": "[to be written]"}
-    operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
-    color: '#7A3E9D'
-    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
-    via: [div_8vcx74, div_0dcy4f, div_qm7byj, div_n7wdt8]  # 布拉克梅尔—海德坎普—斯滕堡—叙德港
   - id: rte_mer1p8
     network: intercity_rail
     conventional: true
@@ -130,6 +117,7 @@ railways:
     operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
     color: '#5B8C5A'
     tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    legs: { div_6v7n7q: { straight: true } }
     via: [div_zs28fe, div_6v7n7q, div_pv63ev]  # 奥斯特蒙德—埃尔曾霍尔斯特—诺德科格
   - id: rte_fnc2v3
     network: intercity_rail
@@ -157,6 +145,20 @@ railways:
     color: '#C9A227'
     tech: { operating_speed_kmh: 200, design_speed_kmh: 230 }
     via: [div_befvz6, div_n4ys1g, div_8vcx74, div_b20ab6, div_r4chm0]  # 马尔克斯特德—伊森坎普—布拉克梅尔—林德布鲁克—梅伦迪克
+  - id: rte_k5gf0a
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "南线", "en": "South Line"}
+    notes:
+      zh: "〔待写〕南线"
+      en: "[to be written] South Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
+    color: '#7A3E9D'
+    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    legs: { div_0dcy4f: { straight: true } }
+    via: [div_8vcx74, div_0dcy4f, div_qm7byj, div_n7wdt8]  # 布拉克梅尔—海德坎普—斯滕堡—叙德港
   - id: rte_nx8mv0
     network: intercity_rail
     conventional: true
