@@ -36,7 +36,7 @@ TAKES = ROOT / "world" / "people" / "portrait-takes.yaml"  # id → take number,
 NAVAL = re.compile(r"Admiral|Commodore")
 # M282: words in a card's own look that settle skin or hair, where the state's list of alternatives must not speak first
 SKIN = re.compile(r"\b(brown|dark|black|olive|bronze|copper|golden)[- ]skin|\b(African|Asian|Austronesian|Chinese|Latin American|South American|Mexican|Spanish|Southern European)\b", re.I)
-HAIR = re.compile(r"\b(hair|curls|braids?|plait|bald|shaved head|crop)\b", re.I)
+HAIR = re.compile(r"\b(hair|curls|braids?|plait|bald|shaved head|crop|bob|bun|undercut|fringe|chignon)\b", re.I)
 BROAD = {"east asian", "white", "black", "latina", "latino", "han chinese", "chinese"}
 
 
