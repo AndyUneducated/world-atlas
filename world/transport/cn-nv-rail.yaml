@@ -8,7 +8,8 @@
 #   gradients than roads and tunnelling through mountains (tunnel_cost caps the per-km cost
 #   of steep ground, default 2.5); every line builds its own track (one name to each stretch), and
 #   stations are shared. A stop may also be a place with a site: its station,
-#   named after it, stands on the track nearest the place, in its district.
+#   named after it, stands on the track nearest the place, in its district. A place that is itself a
+#   station (subtype: station) is the stop: it keeps its card, and no second station is made.
 # maglev (optional): true for a vacuum maglev (真空磁悬浮, the maglev standard in engineering.yaml),
 #   open for an open-air maglev (磁悬浮, maglev_open). Every maglev line has 磁悬浮 in its name, a
 #   vacuum one 真空磁悬浮; it runs on its own guideway and shares no track with wheeled lines.

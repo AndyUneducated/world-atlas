@@ -18,9 +18,9 @@ whole by the United Republic it once was, now a government in exile; Vedra (维�
 island of some 570,000 km² north-east of Ranova shared by seven states; and Ilmara (伊尔马拉岛), a cool,
 rich island of 420,000 km² north-west of Vedra whose four states form a strong union with its own
 parliament, court, currency, joint forces and capital district. Every place, route, party and
-organisation has a card, and so do more than 4,700 people (heads of state and government, ministers, judges, state
+organisation has a card, and so do almost 5,700 people (heads of state and government, ministers, judges, state
 officers, party leaders, commanders and their staffs), each with a career from birth and a portrait drawn by a
-local image model; the 992 armed forces, 291 orders and decorations and 14 wars and conflicts have cards too.
+local image model; the 1,223 armed forces, 316 orders and decorations and 16 wars and conflicts have cards too.
 
 Live site: https://world.anning.org/
 
