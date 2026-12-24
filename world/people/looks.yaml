@@ -8,6 +8,19 @@ _style: "Official portrait painting, realistic painted style like a retouched ph
 _medal_style: "Museum-quality studio product photograph of a single state decoration, macro lens, every engraved line, facet and enamel cell crisp and intricate, true metallic reflections, the whole piece centred and filling most of the square frame, photorealistic."
 # M269: the wars and conflicts are painted in one house style: a 20th-century war artist's oil on canvas
 _painting_style: "Large academic oil painting of a modern war, history painting in the manner of a 20th-century official war artist, heavy visible brushwork, muted earth palette with dramatic light, realistic figures seen at a distance, no text, no lettering, no gore."
+# M282: a state with `base` is one of several peoples whose cards describe each person. When a card's ethnicity names a
+# descent, the features below stand in for the state's look; when the card's own look settles the skin or the hair, only
+# `base` (features and skin) or nothing of the state's look is said. Otherwise the model draws the first alternative.
+_descent:
+  Ranovan: "Austronesian and East African features, brown skin, dark hair"
+  Chinese: "East Asian features, black hair"
+  African American: "African American features, dark brown skin"
+  Mexican: "Mexican features, warm brown skin, dark hair"
+  Chilean: "South American features, light brown skin, dark hair"
+  Argentine: "South American features, olive skin, dark hair"
+  Colombian: "South American features, light brown skin, dark hair"
+  Latin American: "Latin American features, warm brown skin, dark hair"
+  Spanish: "Spanish features, olive skin, dark hair"
 # M220: each portrait takes one option from each list, picked by the person's id, so that no two people of a state
 # sit, look and are lit alike; a redraw picks the same ones.
 _vary:
@@ -362,6 +375,7 @@ div_j4b86b:  # 米罗港共管市
 
 div_jxthx2:  # 韦拉马王国
   look: "Northern European features with high cheekbones, fair or wind-reddened skin, ash blond, light brown or dark brown hair, grey, blue or green eyes, some freckled; or, less often, Austronesian and East African features with brown skin and dark curly hair"
+  base: "Northern European features with high cheekbones and fair skin"
   dress:
     default: "a deep navy blue formal suit, a small pearl pin on the lapel, a grey fjord harbour far behind"
     military: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars, a dark beret"
@@ -372,6 +386,7 @@ div_jxthx2:  # 韦拉马王国
 
 div_xrstms:  # 斯特罗姆兰共和国
   look: "varied: Northwestern European features with fair skin, blond, reddish or brown hair and blue, grey or brown eyes, often tall and long-faced, or East Asian features, or Austronesian and East African features with brown skin"
+  base: "Northwestern European features with fair skin"
   dress:
     default: "a well-cut jacket over an open-collared shirt, no tie, a bright modern office or a wide flat river landscape behind"
     military: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars, a dark beret"
@@ -381,6 +396,7 @@ div_xrstms:  # 斯特罗姆兰共和国
 
 div_nyb354:  # 雷冯邦联
   look: "Northern European features with broad cheekbones, fair to weather-tanned skin, light brown, dark brown or red-blond hair, pale grey or brown eyes, a lean outdoor face; or, now and then, Austronesian and East African features with brown skin and dark curly hair"
+  base: "Northern European features with broad cheekbones and fair, weathered skin"
   dress:
     default: "a plain dark grey wool jacket over a shirt or a fine knitted jumper, no decorations or badges of any kind, snowy hills behind"
     military: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars, a dark beret"
@@ -390,6 +406,7 @@ div_nyb354:  # 雷冯邦联
 
 div_cdmbhq:  # 法尔肯诺德大公国
   look: "varied: Western European features with fair to light olive skin, blond, chestnut or black hair and blue, hazel or brown eyes, or Southern European or Latin American features, or Austronesian and East African features with brown skin"
+  base: "Western European features with fair skin"
   dress:
     default: "an elegant tailored dark suit or dress, a narrow crimson sash across the chest, a panelled palace room or a sunlit harbour behind"
     military: "the Union's dark grey-green service uniform, a turned-down collar, plain gold rank bars on the shoulder boards, on the left sleeve a round blue patch with a gold disc and four separate white oar blades, one or two ribbon bars, a dark beret"
