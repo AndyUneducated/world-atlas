@@ -1,6 +1,19 @@
 # Railways of Ilmara (伊尔马拉岛, M279), written by scratch/ilmara/geo_routes.py: four Union lines run by the Union Rail Network
 # Company, the others by each state's own railway. The two island cities have none. The fields are those of cn-nv-rail.yaml.
 railways:
+  - id: rte_mer1p8
+    network: intercity_rail
+    conventional: true
+    status: generated
+    names: {"zh": "桤林线", "en": "Alder Line"}
+    notes:
+      zh: "〔待写〕桤林线"
+      en: "[to be written] Alder Line"
+    background: {"zh": "〔待写〕", "en": "[to be written]"}
+    operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
+    color: '#5B8C5A'
+    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
+    via: [div_zs28fe, div_6v7n7q, div_pv63ev]  # 奥斯特蒙德—埃尔曾霍尔斯特—诺德科格
   - id: rte_5xk2dh
     network: intercity_rail
     status: generated
@@ -9,6 +22,7 @@ railways:
       zh: "〔待写〕联盟高速铁路 1 号线"
       en: "[to be written] Union High-Speed Line 1"
     background: {"zh": "〔待写〕", "en": "[to be written]"}
+    structure_names: {"tunnel": {"zh": "库拉基线隧道", "en": "Kuura Base Tunnel"}}
     operator: { zh: 联盟铁路网公司, en: Union Rail Network Company }
     color: '#1B4F9C'
     tech: { operating_speed_kmh: 400, design_speed_kmh: 420 }
@@ -21,10 +35,11 @@ railways:
       zh: "〔待写〕联盟高速铁路 2 号线"
       en: "[to be written] Union High-Speed Line 2"
     background: {"zh": "〔待写〕", "en": "[to be written]"}
+    structure_names: {"bridge": {"zh": "霍佩湖大桥", "en": "Hopejärv Bridge"}, "tunnel": {"zh": "大公隧道", "en": "Grand Duke's Tunnel"}}
     operator: { zh: 联盟铁路网公司, en: Union Rail Network Company }
     color: '#C8102E'
     tech: { operating_speed_kmh: 400, design_speed_kmh: 420 }
-    legs: { div_63w08w: { straight: true } }
+    legs: { div_63w08w: { straight: true }, div_b20ab6: { straight: true } }
     via: [div_yr9bn6, div_38xhb1, div_63w08w, div_2hh9en, div_5rx1zd, div_rdd87j, div_zs28fe, div_mjrv3v, div_b20ab6, div_qm7byj, div_4801h5, div_k1t08h, div_nkh149]  # 雷冯托尔—拉胡林—博芬瓦特尔—弗卢特丹—斯万布鲁格—利赫特费尔德—奥斯特蒙德—格鲁讷沃尔德—林德布鲁克—斯滕堡—比斯霍普斯沃尔德—赫尔托格斯港—斯特伦胡克
   - id: rte_bmzcw7
     network: intercity_rail
@@ -35,6 +50,7 @@ railways:
       zh: "〔待写〕联盟西海岸干线"
       en: "[to be written] Union West Coast Main Line"
     background: {"zh": "〔待写〕", "en": "[to be written]"}
+    structure_names: {"tunnel": {"zh": "海岸岭隧道", "en": "Coast Ridge Tunnel"}}
     operator: { zh: 联盟铁路网公司, en: Union Rail Network Company }
     color: '#0B7A75'
     tech: { operating_speed_kmh: 200, design_speed_kmh: 230 }
@@ -75,6 +91,7 @@ railways:
       zh: "〔待写〕内陆线"
       en: "[to be written] Inland Line"
     background: {"zh": "〔待写〕", "en": "[to be written]"}
+    structure_names: {"tunnel": {"zh": "矿山隧道", "en": "Mine Tunnel"}}
     operator: { zh: 韦拉马王家铁路, en: Royal Vellamaa Railways }
     color: '#8A5A2B'
     tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
@@ -88,6 +105,7 @@ railways:
       zh: "〔待写〕冰川齿轨线"
       en: "[to be written] Glacier Rack Railway"
     background: {"zh": "〔待写〕", "en": "[to be written]"}
+    structure_names: {"tunnel": {"zh": "冰门隧道", "en": "Ice Gate Tunnel"}}
     operator: { zh: 韦拉马王家铁路, en: Royal Vellamaa Railways }
     color: '#B3202A'
     tech: { operating_speed_kmh: 80, design_speed_kmh: 90 }
@@ -105,20 +123,6 @@ railways:
     color: '#3F7D20'
     tech: { operating_speed_kmh: 120, design_speed_kmh: 140 }
     via: [div_b1wmfw, div_mjdefb]  # 耶尔韦林—波希拉克斯
-  - id: rte_mer1p8
-    network: intercity_rail
-    conventional: true
-    status: generated
-    names: {"zh": "桤林线", "en": "Alder Line"}
-    notes:
-      zh: "〔待写〕桤林线"
-      en: "[to be written] Alder Line"
-    background: {"zh": "〔待写〕", "en": "[to be written]"}
-    operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
-    color: '#5B8C5A'
-    tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
-    legs: { div_6v7n7q: { straight: true } }
-    via: [div_zs28fe, div_6v7n7q, div_pv63ev]  # 奥斯特蒙德—埃尔曾霍尔斯特—诺德科格
   - id: rte_fnc2v3
     network: intercity_rail
     conventional: true
@@ -128,6 +132,7 @@ railways:
       zh: "〔待写〕东岸线"
       en: "[to be written] East Coast Line"
     background: {"zh": "〔待写〕", "en": "[to be written]"}
+    structure_names: {"tunnel": {"zh": "河口隧道", "en": "Estuary Tunnel"}}
     operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
     color: '#E07B00'
     tech: { operating_speed_kmh: 200, design_speed_kmh: 230 }
@@ -141,9 +146,11 @@ railways:
       zh: "〔待写〕平原线"
       en: "[to be written] Plains Line"
     background: {"zh": "〔待写〕", "en": "[to be written]"}
+    structure_names: {"bridge": {"zh": "布拉克湖铁路桥", "en": "Braakmeer Rail Bridge"}}
     operator: { zh: 斯特罗姆兰国家铁路, en: Stroomland State Railways }
     color: '#C9A227'
     tech: { operating_speed_kmh: 200, design_speed_kmh: 230 }
+    legs: { div_b20ab6: { straight: true } }
     via: [div_befvz6, div_n4ys1g, div_8vcx74, div_b20ab6, div_r4chm0]  # 马尔克斯特德—伊森坎普—布拉克梅尔—林德布鲁克—梅伦迪克
   - id: rte_k5gf0a
     network: intercity_rail
@@ -194,6 +201,7 @@ railways:
       zh: "〔待写〕西线"
       en: "[to be written] Western Line"
     background: {"zh": "〔待写〕", "en": "[to be written]"}
+    structure_names: {"tunnel": {"zh": "药草谷隧道", "en": "Herb Valley Tunnel"}}
     operator: { zh: 雷冯邦联铁路, en: Revon Confederal Railways }
     color: '#6B7F2A'
     tech: { operating_speed_kmh: 140, design_speed_kmh: 160 }
@@ -234,6 +242,7 @@ railways:
       zh: "〔待写〕南角线"
       en: "[to be written] South Cape Line"
     background: {"zh": "〔待写〕", "en": "[to be written]"}
+    structure_names: {"bridge": {"zh": "南角高架桥", "en": "South Cape Viaduct"}}
     operator: { zh: 法尔肯诺德大公国铁路, en: Grand Ducal Railways of Valkenoord }
     color: '#D98E04'
     tech: { operating_speed_kmh: 120, design_speed_kmh: 140 }
@@ -247,6 +256,7 @@ railways:
       zh: "〔待写〕中线"
       en: "[to be written] Central Line"
     background: {"zh": "〔待写〕", "en": "[to be written]"}
+    structure_names: {"tunnel": {"zh": "尼维克岭隧道", "en": "Niewiek Ridge Tunnel"}}
     operator: { zh: 法尔肯诺德大公国铁路, en: Grand Ducal Railways of Valkenoord }
     color: '#2A6F97'
     tech: { operating_speed_kmh: 160, design_speed_kmh: 200 }
