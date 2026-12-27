@@ -316,6 +316,7 @@ const STRINGS = {
   loadLeft: { zh: "约剩 {n}", en: "about {n} left" },
   loadSeconds: { zh: "{n} 秒", en: "{n} s" },
   loadMinutes: { zh: "{n} 分钟", en: "{n} min" },
+  loadHours: { zh: "{n} 小时", en: "{n} h" },
   loadSlow: { zh: "网络较慢，仍在下载", en: "Slow network, still downloading" },
   loadStalled: { zh: "已 {n} 秒没有收到数据，正在等待网络", en: "No data for {n} s. Waiting for the network" },
   loadStalledSaid: { zh: "没有收到数据，正在等待网络", en: "No data is arriving. Waiting for the network" },

@@ -11,10 +11,10 @@ import { useAtlas } from "../store";
 const QUOTE_MS = 6000;
 
 const mb = (bytes: number) => (bytes / 1e6).toFixed(1);
-const speed = (rate: number) => (rate >= 950e3 ? `${mb(rate)} MB/s` : `${Math.round(rate / 1e3)} KB/s`);
+const speed = (rate: number) => (rate >= 950e3 ? `${mb(rate)} MB/s` : rate < 500 ? "<1 KB/s" : `${Math.round(rate / 1e3)} KB/s`);
 
 /** Amber for a download that is not receiving, dark enough on the light canvas and light enough on the dark one
- * (3.5 and 11.6 to 1); the words under the bar say the same, so the colour is never alone in saying it. */
+ * (amber-700 on #c4dceb 3.6 to 1, amber-400 on #05080f 11.7 to 1); the words under the bar say the same, so the colour is never alone in saying it. */
 const AMBER = "bg-amber-700 [[data-theme=dark]_&]:bg-amber-400";
 
 /** How the download is going, in words: the line under the figures, and what a screen reader is told. The
@@ -32,14 +32,13 @@ function status(p: LoadProgress, lang: Lang, troubled: boolean): { line: string;
       return { line: n("loadStalled", p.idle), said: t("loadStalledSaid", lang) };
     case "renewed":
       return same(t("loadRenewed", lang));
-    case "slow":
-      return { line: `${t("loadSlow", lang)} · ${speed(p.rate ?? 0)}`, said: t("loadSlow", lang) };
   }
-  const said = troubled && p.received ? t("loadResumed", lang) : "";
-  if (!p.rate || !p.received) return { line: "", said };
-  const left = p.total ? (p.total - p.received) / p.rate : 0;
-  const time = left < 59.5 ? n("loadSeconds", Math.max(1, Math.round(left))) : n("loadMinutes", Math.round(left / 60));
-  return { line: speed(p.rate) + (p.total ? ` · ${n("loadLeft", time)}` : ""), said };
+  const said = p.state === "slow" ? t("loadSlow", lang) : troubled && p.received ? t("loadResumed", lang) : "";
+  // the time left is wanted most where it is longest
+  const left = p.rate && p.total ? (p.total - p.received) / p.rate : 0;
+  const time = left < 59.5 ? n("loadSeconds", Math.max(1, Math.round(left))) : left < 5970 ? n("loadMinutes", Math.round(left / 60)) : n("loadHours", Math.round(left / 3600));
+  const pace = p.rate && p.received ? speed(p.rate) + (p.total ? ` · ${n("loadLeft", time)}` : "") : "";
+  return { line: p.state === "slow" ? [t("loadSlow", lang), pace].filter(Boolean).join(" · ") : pace, said };
 }
 
 /** A sentence from a card with the card's name under it, a new one every few seconds, in an order drawn afresh on
@@ -98,7 +97,8 @@ export function Loader({ progress, error }: { progress: LoadProgress | null; err
   const begun = !!progress && (!!progress.total || progress.received > 0 || progress.parsing);
   const waiting = !!progress && !progress.parsing && (progress.state === "stalled" || progress.state === "offline" || progress.state === "renewing");
   const troubled = useRef(false);
-  if (progress && progress.state !== "ok") troubled.current = true;
+  // only a download that stopped can be said to have started again
+  if (waiting) troubled.current = true;
   const { line, said } = progress ? status(progress, lang, troubled.current) : { line: "", said: "" };
   return (
     <motion.div exit={{ opacity: 0 }} transition={{ duration: 0.4 }} className="absolute inset-0 z-50 grid place-items-center bg-canvas px-6">
