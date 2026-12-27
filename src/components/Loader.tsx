@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { LoadError, LoadProgress } from "../lib/data";
@@ -87,10 +88,11 @@ export function Loader({ progress, error }: { progress: LoadProgress | null; err
             aria-valuenow={progress?.total ? Math.floor(share * 100) : undefined}
             className="h-1 w-full overflow-hidden rounded-full bg-hover"
           >
+            {/* full at once when all is here: reading the files stops the page, and an unfinished glide with it */}
             {progress && !progress.total && !progress.parsing ? (
               <div className="h-full w-full animate-pulse bg-accent" />
             ) : (
-              <div className="h-full origin-left bg-accent transition-transform duration-200 ease-linear" style={{ transform: `scaleX(${progress?.parsing ? 1 : share})` }} />
+              <div className={clsx("h-full origin-left bg-accent", !progress?.parsing && "transition-transform duration-200 ease-linear")} style={{ transform: `scaleX(${progress?.parsing ? 1 : share})` }} />
             )}
           </div>
           <p className="mt-3 min-h-5 text-[12.5px] text-muted tabular-nums">
