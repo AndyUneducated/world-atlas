@@ -3,13 +3,13 @@ import { BASE_URL } from "../lib/data";
 import { displayName, formatNumber, kindLabel, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang } from "../lib/types";
 import { useAtlas } from "../store";
-import { EntityLink, Groups, InsigniaIcon, OwnerPath, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
+import { EntityLink, Groups, InsigniaIcon, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
 import { LINK, LinkedText } from "./LinkedText";
 import { HonourLine } from "./Order";
 
 /** An armed force's card (M229): the same parts for every force, from a state's armed forces down to a district or a
- * fleet; a part it has nothing for is left out. */
-export function ForceSections({ data, entity, lang, accent }: { data: AtlasData; entity: Entity; lang: Lang; accent: string }) {
+ * fleet, its motto and what it is first as every card's overview is (M287); a part it has nothing for is left out. */
+export function ForceSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
   const [allZone, setAllZone] = useState(false);
   const f = entity.force;
   if (!f) return null;
@@ -17,12 +17,7 @@ export function ForceSections({ data, entity, lang, accent }: { data: AtlasData;
     const e = id ? data.entities[id] : undefined;
     return e ? <EntityLink data={data} id={e.id} lang={lang} label={label ?? displayName(e, lang)} /> : (label ?? null);
   };
-  const state = entity.state ? data.entities[entity.state] : undefined;
   const basic: [string, ReactNode][] = [];
-  // M246: state › armed forces › the forces above it, outermost first
-  const above: string[] = [];
-  for (let p = f.parent ?? null; p && data.entities[p] && !above.includes(p); p = data.entities[p].force?.parent ?? null) above.unshift(p);
-  if (state) basic.push([t("locatedIn", lang), <OwnerPath data={data} lang={lang} chain={[state.id, { label: t("pathForces", lang) }, ...above]} />]);
   if (f.founded) {
     const [y, mo] = String(f.founded).split(".");
     const month = mo ? Number(mo) : 0;
@@ -37,6 +32,31 @@ export function ForceSections({ data, entity, lang, accent }: { data: AtlasData;
   const garrisons = (f.garrisons ?? []).map((id) => data.entities[id]).filter(Boolean);
   const text = "text-[13.5px] leading-relaxed text-ink";
   const groups: GroupDef[] = [
+    {
+      key: "about",
+      title: t("about", lang),
+      show: !!(f.motto) || !!(entity.notes),
+      body: (
+        <>
+          {f.motto && (
+            <Section title={t("forceMotto", lang)}>
+              <blockquote className="border-l-2 border-line pl-3 text-[14px] leading-relaxed font-medium text-ink italic">{f.motto[lang]}</blockquote>
+            </Section>
+          )}
+          {entity.notes && (
+            <Section title={t("about", lang)}>
+              <div className={`space-y-2 ${text}`}>
+                {entity.notes[lang].split("\n").filter(Boolean).map((p, i) => (
+                  <p key={i}>
+                    <LinkedText text={p} data={data} lang={lang} self={entity.id} />
+                  </p>
+                ))}
+              </div>
+            </Section>
+          )}
+        </>
+      ),
+    },
     {
       key: "basic",
       title: t("personBasic", lang),
@@ -63,31 +83,6 @@ export function ForceSections({ data, entity, lang, accent }: { data: AtlasData;
                 rows={people.map((p) => [p.title[lang] ?? p.title.zh, p.name.id && data.entities[p.name.id] ? link(p.name.id, p.name[lang]) : (p.name[lang] ?? p.name.zh)])}
                 ddClassName="text-ink"
               />
-            </Section>
-          )}
-        </>
-      ),
-    },
-    {
-      key: "about",
-      title: t("forceAbout", lang),
-      show: !!(f.motto) || !!(entity.notes),
-      body: (
-        <>
-          {f.motto && (
-            <Section title={t("forceMotto", lang)}>
-              <blockquote className="border-l-2 border-line pl-3 text-[14px] leading-relaxed font-medium text-ink italic">{f.motto[lang]}</blockquote>
-            </Section>
-          )}
-          {entity.notes && (
-            <Section title={t("forceAbout", lang)}>
-              <div className={`space-y-2 ${text}`}>
-                {entity.notes[lang].split("\n").filter(Boolean).map((p, i) => (
-                  <p key={i}>
-                    <LinkedText text={p} data={data} lang={lang} self={entity.id} />
-                  </p>
-                ))}
-              </div>
             </Section>
           )}
         </>
@@ -208,7 +203,7 @@ export function ForceSections({ data, entity, lang, accent }: { data: AtlasData;
       ),
     },
   ];
-  return <Groups groups={groups} accent={accent} />;
+  return <Groups groups={groups} />;
 }
 
 /** On a state's card and a place's card: the forces that serve it or are stationed there. */

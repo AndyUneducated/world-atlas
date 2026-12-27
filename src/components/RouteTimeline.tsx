@@ -6,6 +6,7 @@ import { displayName, formatNumber, t } from "../lib/i18n";
 import type { AtlasData, BBox, Entity, Lang, LngLat, RouteSegment } from "../lib/types";
 import { cardPadding } from "../lib/viewport";
 import { useAtlas } from "../store";
+import { Section } from "./CardParts";
 import { Emblem, hasEmblem } from "./Emblem";
 import { SpeedSign } from "./SpeedSign";
 
@@ -73,15 +74,12 @@ export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity:
   const active = highlight?.key.replace(/^pin:/, "");
 
   return (
-    <section className="border-t border-line px-5 py-4">
+    <Section title={t("route_segments", lang)}>
       <div className="mb-3 flex items-end justify-between gap-3">
-        <div>
-          <h3 className="text-[11px] font-semibold tracking-wider text-faint uppercase">{t("route_segments", lang)}</h3>
-          <p className="mt-1 text-[12px] text-muted">
-            {cityCount} {t("route_cities", lang)}
-            {districtCount > 0 && ` · ${districtCount} ${t("route_districts", lang)}`}
-          </p>
-        </div>
+        <p className="text-[12px] text-muted">
+          {cityCount} {t("route_cities", lang)}
+          {districtCount > 0 && ` · ${districtCount} ${t("route_districts", lang)}`}
+        </p>
         <div className="flex items-center gap-1.5">
           {entity.ring && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10.5px] font-semibold text-accent">{t("route_loop", lang)}</span>}
           {entity.ends_at_network && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10.5px] font-semibold text-accent">{t("route_spur", lang)}</span>}
@@ -167,7 +165,7 @@ export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity:
           );
         })}
       </ol>
-    </section>
+    </Section>
   );
 }
 

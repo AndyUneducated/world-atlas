@@ -900,7 +900,7 @@ type SharedParts = {
   children: ReactNode;
   backed: ReactNode;
   flag: ReactNode;
-  lineage: ReactNode;
+  zones: ReactNode;
   codes: ReactNode;
   parties: ReactNode;
   party: (part: PartyPart) => ReactNode;
@@ -1000,11 +1000,11 @@ function divisionGroups(
       body: (
         <>
           <LocalFactsSection entity={entity} lang={lang} />
-          {shared.lineage}
+          {shared.zones}
           {shared.codes}
         </>
       ),
-      show: !!(shared.codes || entity.parent || entity.facts),
+      show: !!(shared.codes || shared.zones || entity.facts),
     },
   ];
 }
@@ -1198,13 +1198,13 @@ export function CardGroups({
             <>
               <FactsSection facts={f} lang={lang} />
               <TravelSection facts={f} lang={lang} />
-              {shared.lineage}
+              {shared.zones}
               {shared.codes}
             </>
           ),
         },
       ];
-  return <Groups groups={groups} accent={accent} />;
+  return <Groups groups={groups} />;
 }
 
 function MemberList({

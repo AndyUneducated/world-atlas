@@ -3,7 +3,7 @@ import { BASE_URL } from "../lib/data";
 import { displayName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
-import { EntityLink, Groups, OwnerPath, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
+import { EntityLink, Groups, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
 import { NOW } from "../lib/people";
 import { LINK, LinkedText } from "./LinkedText";
 import { HonourLine } from "./Order";
@@ -68,8 +68,9 @@ const ymd = (date: string, lang: Lang) => {
   return lang === "zh" ? `${y} 年 ${m} 月 ${d} 日` : new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 };
 
-/** A person's card (M205), the same parts in the same order for everyone; a part they have nothing for is left out. */
-export function PersonSections({ data, entity, lang, accent }: { data: AtlasData; entity: Entity; lang: Lang; accent: string }) {
+/** A person's card (M205), the same parts in the same order for everyone, the life first as every card's overview
+ * is (M287); a part they have nothing for is left out. */
+export function PersonSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
   const f = entity.person;
   if (entity.kind !== "person" || !f) return null;
   const linked = (x?: Localized) => (x ? <LinkedText text={x[lang]} data={data} lang={lang} self={entity.id} /> : null);
@@ -104,15 +105,32 @@ export function PersonSections({ data, entity, lang, accent }: { data: AtlasData
     ...(serves.length
       ? [[t("personServes", lang), <span className="flex flex-wrap gap-x-2.5 gap-y-0.5">{serves.map((id) => <EntityLink key={id} data={data} id={id} lang={lang} />)}</span>] as [string, ReactNode]]
       : []),
-    ...(entity.state && data.entities[entity.state]
-      ? [[t("locatedIn", lang), <OwnerPath data={data} lang={lang} chain={[entity.state, { label: t("pathPeople", lang) }]} />] as [string, ReactNode]]
-      : []),
   ];
   const party: [string, ReactNode][] = [
     ...(f.party ? [[t("personParty", lang), linked(f.party)] as [string, ReactNode]] : []),
     ...(f.faction ? [[t("personFaction", lang), linked(f.faction)] as [string, ReactNode]] : []),
   ];
   const groups: GroupDef[] = [
+    {
+      key: "life",
+      title: t("about", lang),
+      show: !!(entity.notes),
+      body: (
+        <>
+          {entity.notes && (
+            <Section title={t("about", lang)}>
+              <div className="space-y-2 text-[13.5px] leading-relaxed text-ink">
+                {entity.notes[lang].split("\n").filter(Boolean).map((para, i) => (
+                  <p key={i}>
+                    <LinkedText text={para} data={data} lang={lang} self={entity.id} />
+                  </p>
+                ))}
+              </div>
+            </Section>
+          )}
+        </>
+      ),
+    },
     {
       key: "basic",
       title: t("personBasic", lang),
@@ -184,26 +202,6 @@ export function PersonSections({ data, entity, lang, accent }: { data: AtlasData
       ),
     },
     {
-      key: "life",
-      title: t("personLife", lang),
-      show: !!(entity.notes),
-      body: (
-        <>
-          {entity.notes && (
-            <Section title={t("personLife", lang)}>
-              <div className="space-y-2 text-[13.5px] leading-relaxed text-ink">
-                {entity.notes[lang].split("\n").filter(Boolean).map((para, i) => (
-                  <p key={i}>
-                    <LinkedText text={para} data={data} lang={lang} self={entity.id} />
-                  </p>
-                ))}
-              </div>
-            </Section>
-          )}
-        </>
-      ),
-    },
-    {
       key: "honours",
       title: t("personHonours", lang),
       show: !!(f.honours?.length),
@@ -222,5 +220,5 @@ export function PersonSections({ data, entity, lang, accent }: { data: AtlasData
       ),
     },
   ];
-  return <Groups groups={groups} accent={accent} />;
+  return <Groups groups={groups} />;
 }

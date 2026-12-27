@@ -1,8 +1,9 @@
 import clsx from "clsx";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
 import { GraticulePanel } from "./components/GraticulePanel";
 import { InfoCard } from "./components/InfoCard";
+import { Loader } from "./components/Loader";
 import { Legend } from "./components/Legend";
 import { MapControls } from "./components/MapControls";
 import { MapMenu } from "./components/MapMenu";
@@ -11,24 +12,8 @@ import { MeasurePanel } from "./components/MeasurePanel";
 import { RoutePanel } from "./components/RoutePanel";
 import { SearchBox } from "./components/SearchBox";
 import { StatusBar } from "./components/StatusBar";
-import { loadAtlas } from "./lib/data";
-import { t } from "./lib/i18n";
+import { loadAtlas, LoadError, type LoadProgress } from "./lib/data";
 import { useAtlas } from "./store";
-
-function Loader({ error }: { error: string | null }) {
-  const lang = useAtlas((s) => s.lang);
-  return (
-    <motion.div exit={{ opacity: 0 }} transition={{ duration: 0.4 }} className="absolute inset-0 z-50 grid place-items-center bg-canvas">
-      <div className="flex flex-col items-center gap-4">
-        <div className="relative size-12">
-          <span className="absolute inset-0 animate-ping rounded-full bg-accent/30" />
-          <span className="absolute inset-2 rounded-full bg-accent" />
-        </div>
-        <p className="text-[13px] text-muted">{error ?? `${t("loading", lang)}…`}</p>
-      </div>
-    </motion.div>
-  );
-}
 
 export default function App() {
   const data = useAtlas((s) => s.data);
@@ -37,16 +22,17 @@ export default function App() {
   const lang = useAtlas((s) => s.lang);
   const selectedId = useAtlas((s) => s.selectedId);
   const sidePanel = useAtlas((s) => !!(s.selectedId || s.route.from || s.route.to));
-  const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<LoadProgress | null>(null);
+  const [error, setError] = useState<LoadError | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
-    loadAtlas()
-      .then((d) => !cancelled && setData(d))
-      .catch((e: unknown) => !cancelled && setError(String(e)));
-    return () => {
-      cancelled = true;
-    };
+    // leaving (the development double mount) stops the downloads and silences what they still report
+    const leave = new AbortController();
+    const here = () => !leave.signal.aborted;
+    loadAtlas((p) => here() && setProgress(p), leave.signal)
+      .then((d) => here() && setData(d))
+      .catch((e: unknown) => here() && setError(e instanceof LoadError ? e : new LoadError(String(e))));
+    return () => leave.abort();
   }, [setData]);
 
   useEffect(() => {
@@ -104,7 +90,7 @@ export default function App() {
         </div>
       )}
 
-      <AnimatePresence>{!data && <Loader error={error} />}</AnimatePresence>
+      <AnimatePresence>{!data && <Loader progress={progress} error={error} />}</AnimatePresence>
     </div>
   );
 }

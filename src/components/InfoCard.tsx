@@ -2,6 +2,7 @@ import clsx from "clsx";
 import {
   Banknote,
   Building2,
+  CalendarDays,
   Car,
   ChartNoAxesColumn,
   ChevronLeft,
@@ -11,6 +12,7 @@ import {
   Gauge,
   Landmark,
   LandPlot,
+  ListOrdered,
   Maximize2,
   Mountain,
   Ruler,
@@ -23,8 +25,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { animate, AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { EntityLink, NotApplicable, OwnerPath, Paragraphs, Rows, ScrollArea, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { CardTabs, EntityLink, NotApplicable, Paragraphs, PartOf, Rows, ScrollArea, scrollerOf, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
 import { IndicatorRows, indicatorReference, type Reference } from "./Indicators";
 import { Emblem, Flag, hasEmblem } from "./Emblem";
 import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections, STANDING_KEYS } from "./Politics";
@@ -40,7 +42,8 @@ import { RelationsSection, relationSummary } from "./Relations";
 import { Climograph } from "./Climograph";
 import { climateName } from "../lib/climate";
 import { useMobile } from "../lib/viewport";
-import { accentColor, lineage, wonderName } from "../lib/entity";
+import { accentColor, accentMark, inkOn, lineage, wonderName } from "../lib/entity";
+import { NOW } from "../lib/people";
 import { displayName, formatDuration, formatNumber, formatPopulation, formatUsd, kindLabel, NAME_LANG_LABELS, NAME_TAGS, scaleNumber, shortName, t, type StringKey } from "../lib/i18n";
 import { hasShield } from "../lib/shields";
 import { RouteShield } from "./RouteShield";
@@ -83,7 +86,7 @@ function Stat({ label, value, unit, icon: Icon, accent }: StatItem & { accent: s
     >
       <span className="absolute inset-x-3 top-0 h-px opacity-70" style={{ background: `linear-gradient(90deg, ${accent}, transparent)` }} />
       <div className="flex items-start gap-1.5 text-[11px] leading-tight text-muted">
-        <Icon className="mt-px size-3 shrink-0" style={{ color: accent }} />
+        <Icon className="mt-px size-3 shrink-0" style={{ color: "var(--card-accent)" }} />
         <span className="min-w-0 break-words">{label}</span>
       </div>
       <div className="mt-1 text-[clamp(13px,17cqi,18px)] leading-tight font-semibold tracking-tight text-ink tabular-nums">{value}</div>
@@ -125,6 +128,31 @@ function gdpStat(usd: number, lang: Lang): StatItem {
 /** The headline figures: roads by length, lanes and traffic; railways by length, speed and riders;
  * divisions by people, area and GDP; natural features and places by what they are measured in. */
 function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
+  const years = lang === "zh" ? "年" : "years";
+  if (e.kind === "person") {
+    const born = e.person?.born;
+    const since = Number.parseInt(e.person?.posts?.[0]?.since ?? "");
+    return [
+      ...(born && !e.person?.died ? [{ label: t("personAge", lang), value: String(NOW - Number(born.date.slice(0, 4))), unit: lang === "zh" ? "岁" : years, icon: Users }] : []),
+      ...(NOW - since >= 1 ? [{ label: t("statInPost", lang), value: String(NOW - since), unit: years, icon: CalendarDays }] : []),
+    ];
+  }
+  if (e.kind === "order") {
+    const people = new Set((e.holders ?? []).map((h) => h.id).filter((id) => data.entities[id]?.kind === "person"));
+    const living = [...people].filter((id) => !data.entities[id].person?.died).length;
+    return [
+      ...(e.order?.established ? [{ label: t("orderEstablished", lang), value: String(e.order.established), icon: CalendarDays }] : []),
+      ...(e.order?.precedence ? [{ label: t("orderPrecedence", lang), value: lang === "zh" ? `第 ${e.order.precedence}` : `No. ${e.order.precedence}`, icon: ListOrdered }] : []),
+      ...(people.size ? [{ label: t("statLivingHolders", lang), value: String(living), unit: t("membersUnit", lang), icon: Users }] : []),
+    ];
+  }
+  if (e.kind === "force") {
+    const f = e.force;
+    return [
+      ...(f?.strength ? [{ label: t("forceStrength", lang), value: formatNumber(f.strength, lang), unit: t("membersUnit", lang), icon: Users }] : []),
+      ...(f?.founded ? [{ label: t("forceFounded", lang), value: String(f.founded).split(".")[0], icon: CalendarDays }] : []),
+    ];
+  }
   if (e.kind === "party") {
     const held = e.seats ?? [];
     const sum = (sub: string) => {
@@ -668,15 +696,27 @@ function ChildList({ data, entity, lang }: { data: AtlasData; entity: Entity; la
   );
 }
 
-/** The entity's place in the hierarchy, outermost first; each level opens its own card. */
-function Lineage({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
-  const chain = lineage(data, entity).slice(0, -1);
-  if (!chain.length) return null;
-  return (
-    <Section title={t("locatedIn", lang)}>
-      <OwnerPath data={data} lang={lang} chain={chain.map((e) => e.id)} section />
-    </Section>
-  );
+/** Where the entity belongs, outermost first (M246): a division, place, route or natural feature in the divisions
+ * above it; a person, order, force, party or organisation in its state, under the kind of thing it is there. */
+function PartOfSection({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+  const under = (state: string | undefined, kind: StringKey, ...below: string[]) => (state && data.entities[state] ? [state, { label: t(kind, lang) }, ...below] : []);
+  if (entity.kind === "person") return <PartOf data={data} lang={lang} chain={under(entity.state, "pathPeople")} />;
+  if (entity.kind === "order") return <PartOf data={data} lang={lang} chain={under(entity.state, "pathOrders")} />;
+  if (entity.kind === "party") return <PartOf data={data} lang={lang} chain={under(entity.home, "pathParties")} />;
+  if (entity.kind === "organization") return <PartOf data={data} lang={lang} chain={under(orgState(data, entity), "pathOrgs")} />;
+  if (entity.kind === "force") {
+    // state › armed forces › the forces above it
+    const above: string[] = [];
+    for (let p = entity.force?.parent ?? null; p && data.entities[p] && !above.includes(p); p = data.entities[p].force?.parent ?? null) above.unshift(p);
+    return <PartOf data={data} lang={lang} chain={under(entity.state, "pathForces", ...above)} />;
+  }
+  return <PartOf data={data} lang={lang} chain={lineage(data, entity).slice(0, -1).map((e) => e.id)} mapped />;
+}
+
+/** The state an organisation belongs to (M246), as on every other card: where it is based, or the state that is in. */
+function orgState(data: AtlasData, entity: Entity): string | undefined {
+  const based = entity.based ? data.entities[entity.based] : undefined;
+  return based?.subtype === "country" ? based.id : based?.ancestors?.find((a) => data.entities[a]?.subtype === "country");
 }
 
 /** The flag, its proportions and tinctures and what they stand for; the flag opens full size. */
@@ -717,7 +757,7 @@ function StickyBar({ entity, lang, head }: { entity: Entity; lang: Lang; head: R
   const bar = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
-    const scroller = bar.current?.parentElement;
+    const scroller = scrollerOf(bar.current);
     if (!scroller) return;
     const update = () => setShown(scroller.scrollTop > (head.current?.offsetHeight ?? 120) - 12);
     update();
@@ -752,10 +792,13 @@ function StickyBar({ entity, lang, head }: { entity: Entity; lang: Lang; head: R
 
 function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
   const head = useRef<HTMLDivElement>(null);
+  const theme = useAtlas((s) => s.theme);
   const select = useAtlas((s) => s.select);
   const setRoute = useAtlas((s) => s.setRoute);
   const routable = data.graph.places[entity.id] !== undefined;
   const accent = accentColor(data, entity) ?? "var(--ui-accent)";
+  // the accent where it is drawn small and has to be seen: a white ribbon's on a white card is not
+  const mark = accentMark(accent, theme);
   const items = stats(entity, lang, data);
   const codeRows = codes(entity, lang);
   // both look through every entity: once per card, not on every render
@@ -798,7 +841,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
   );
 
   return (
-    <>
+    <div style={{ "--card-accent": mark } as CSSProperties}>
       <StickyBar entity={entity} lang={lang} head={head} />
       {badgeOwner && hasEmblem(badgeOwner) && <FlagLightbox entity={badgeOwner} lang={lang} open={flagOpen} onClose={() => setFlagOpen(false)} />}
       <div ref={head} className={clsx("relative overflow-hidden px-5 pb-4", back ? "pt-3" : "pt-5")}>
@@ -832,7 +875,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
             </span>
           ) : (
             <span className="relative mt-1 shrink-0">
-              <span className="grid size-12 place-items-center rounded-2xl text-white shadow-sm" style={{ background: `linear-gradient(135deg, ${accent}, ${accent}bb)` }}>
+              <span className="grid size-12 place-items-center rounded-2xl shadow-sm" style={{ background: `linear-gradient(135deg, ${accent}, color-mix(in srgb, ${accent} 73%, transparent))`, color: inkOn(accent) }}>
                 <EntityIcon entity={entity} className="size-5" />
               </span>
               {city && hasEmblem(city) && (
@@ -891,29 +934,31 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
         </div>
       </div>
 
+      {/* the one to three figures there are share the row; a card without any has no row */}
       {items.length > 0 && (
-        <div className={clsx("grid gap-2 px-5 pb-4", items.length >= 3 ? "grid-cols-3" : "grid-cols-2")}>
+        <div className="grid auto-cols-fr grid-flow-col gap-2 px-5 pb-4">
           {items.map((s) => (
             <Stat key={s.label} accent={accent} {...s} />
           ))}
         </div>
       )}
 
+      {entity.kind === "conflict" && entity.image && (
+        <div className="px-5 pb-3">
+          <ConflictImage entity={entity} />
+        </div>
+      )}
+
+      <CardTabs accent={mark} />
+
       {entity.kind === "person" ? (
-        <PersonSections data={data} entity={entity} lang={lang} accent={accent} />
+        <PersonSections data={data} entity={entity} lang={lang} />
       ) : entity.kind === "order" ? (
-        <OrderSections data={data} entity={entity} lang={lang} accent={accent} />
+        <OrderSections data={data} entity={entity} lang={lang} />
       ) : entity.kind === "force" ? (
-        <ForceSections data={data} entity={entity} lang={lang} accent={accent} />
+        <ForceSections data={data} entity={entity} lang={lang} />
       ) : entity.kind === "conflict" ? (
-        <>
-          {entity.image && (
-            <div className="px-5">
-              <ConflictImage entity={entity} />
-            </div>
-          )}
-          <ConflictSections data={data} entity={entity} lang={lang} accent={accent} />
-        </>
+        <ConflictSections data={data} entity={entity} lang={lang} />
       ) : isGroupedCard(entity) ? (
         <CardGroups
           data={data}
@@ -931,12 +976,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
             children: <ChildList data={data} entity={entity} lang={lang} />,
             backed: <BackedSection data={data} entity={entity} lang={lang} />,
             flag: <FlagSection entity={entity} lang={lang} />,
-            lineage: (
-              <>
-                <Lineage data={data} entity={entity} lang={lang} />
-                <ForceList data={data} ids={zoneForceIds} title={t("divisionZones", lang)} lang={lang} />
-              </>
-            ),
+            zones: zoneForceIds.length > 0 && <ForceList data={data} ids={zoneForceIds} title={t("divisionZones", lang)} lang={lang} />,
             codes: codeSection,
             parties: <PartiesSection data={data} entity={entity} lang={lang} />,
             party: (part) => <PartySections data={data} entity={entity} lang={lang} part={part} />,
@@ -971,11 +1011,11 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
           <EngineeringSection entity={entity} lang={lang} />
           {!party && <FlagSection entity={entity} lang={lang} />}
           <LocalSymbolsSection entity={entity} lang={lang} />
-
-          <Lineage data={data} entity={entity} lang={lang} />
           {codeSection}
         </>
       )}
+
+      <PartOfSection data={data} entity={entity} lang={lang} />
 
       {routable && (
         <div className="flex gap-2 border-t border-line px-5 py-4">
@@ -989,11 +1029,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
           </button>
         </div>
       )}
-
-      <footer className="border-t border-line px-4 pt-3 pb-4">
-        <p className="text-center font-mono text-[10px] tracking-wider text-faint select-all">{entity.id}</p>
-      </footer>
-    </>
+    </div>
   );
 }
 
@@ -1174,13 +1210,10 @@ function BottomSheet({ data, entity, lang }: { data: AtlasData; entity: Entity; 
 function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
   if (entity.kind !== "organization") return null;
   const link = (id: string) => <EntityLink key={id} data={data} id={id} lang={lang} />;
-  // M246: the state it belongs to, as on every other card; "based in" stays where that is a city or province
-  const based = entity.based ? data.entities[entity.based] : undefined;
-  const state = based?.subtype === "country" ? based : based?.ancestors?.map((a) => data.entities[a]).find((a) => a?.subtype === "country");
+  // "based in" where that is a city or province: the state itself is the card's last section
   const rows: [string, ReactNode][] = [
-    ...(state ? [[t("locatedIn", lang), <OwnerPath data={data} lang={lang} chain={[state.id, { label: t("pathOrgs", lang) }]} />] as [string, ReactNode]] : []),
     ...(entity.head ? [[entity.head.title[lang], <PersonName name={entity.head.name} lang={lang} />] as [string, ReactNode]] : []),
-    ...(entity.based && entity.based !== state?.id ? [[t("orgBased", lang), link(entity.based)] as [string, ReactNode]] : []),
+    ...(entity.based && entity.based !== orgState(data, entity) ? [[t("orgBased", lang), link(entity.based)] as [string, ReactNode]] : []),
     ...(entity.hq ? [[t("orgHq", lang), link(entity.hq)] as [string, ReactNode]] : []),
     ...(entity.founded ? [[t("orgFounded", lang), String(entity.founded)] as [string, ReactNode]] : []),
     ...(entity.parties?.length ? [[t("orgParties", lang), <span className="flex flex-wrap gap-x-2">{entity.parties.map(link)}</span>] as [string, ReactNode]] : []),

@@ -3,7 +3,7 @@ import { BASE_URL } from "../lib/data";
 import { displayName, shortName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
-import { EntityLink, Groups, OwnerPath, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
+import { EntityLink, Groups, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
 import { LINK, LinkedText } from "./LinkedText";
 
 /** An order's ribbon bar (M221), drawn from its stripes so the colours are exactly the ones recorded. */
@@ -93,8 +93,9 @@ export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: 
   );
 }
 
-/** An order's card (M221): the same parts for every order; a part it has nothing for is left out. */
-export function OrderSections({ data, entity, lang, accent }: { data: AtlasData; entity: Entity; lang: Lang; accent: string }) {
+/** An order's card (M221): the same parts for every order, how it came about first as every card's overview is
+ * (M287); a part it has nothing for is left out. */
+export function OrderSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
   const f = entity.order ?? {};
   const state = entity.state ? data.entities[entity.state] : undefined;
   // M229: forces hold an order too; they are listed apart from the people
@@ -105,7 +106,6 @@ export function OrderSections({ data, entity, lang, accent }: { data: AtlasData;
   const living = people.filter((id) => !data.entities[id]?.person?.died).length;
   const link = (id: string, label: string): ReactNode => <EntityLink data={data} id={id} lang={lang} label={label} />;
   const basic: [string, ReactNode][] = [];
-  if (state) basic.push([t("locatedIn", lang), <OwnerPath data={data} lang={lang} chain={[state.id, { label: t("pathOrders", lang) }]} />]);
   if (f.established) basic.push([t("orderEstablished", lang), lang === "zh" ? `${f.established} 年` : String(f.established)]);
   if (f.precedence) basic.push([t("orderPrecedence", lang), lang === "zh" ? `${state?.kind === "bloc" ? "联盟" : "本国"}第 ${f.precedence} 位` : `${f.precedence} in the ${state?.kind === "bloc" ? "Union" : "state"}'s order of wear`]);
   // M246: its neighbours in the state's order of wear
@@ -123,6 +123,26 @@ export function OrderSections({ data, entity, lang, accent }: { data: AtlasData;
     ? [...grades.map((g, i) => ({ title: g[lang] ?? g.zh, list: holders.filter((h) => h.grade === i) })), { title: t("orderGradeUnknown", lang), list: holders.filter((h) => h.grade === undefined) }]
     : [{ title: "", list: holders }];
   const groups: GroupDef[] = [
+    {
+      key: "origin",
+      title: t("about", lang),
+      show: !!(entity.notes),
+      body: (
+        <>
+          {entity.notes && (
+            <Section title={t("about", lang)}>
+              <div className="space-y-2 text-[13.5px] leading-relaxed text-ink">
+                {entity.notes[lang].split("\n").filter(Boolean).map((p, i) => (
+                  <p key={i}>
+                    <LinkedText text={p} data={data} lang={lang} />
+                  </p>
+                ))}
+              </div>
+            </Section>
+          )}
+        </>
+      ),
+    },
     {
       key: "basic",
       title: t("personBasic", lang),
@@ -178,26 +198,6 @@ export function OrderSections({ data, entity, lang, accent }: { data: AtlasData;
                 </div>
               )}
               {f.design && <p className="text-[13.5px] leading-relaxed text-ink">{f.design[lang]}</p>}
-            </Section>
-          )}
-        </>
-      ),
-    },
-    {
-      key: "origin",
-      title: t("orderOrigin", lang),
-      show: !!(entity.notes),
-      body: (
-        <>
-          {entity.notes && (
-            <Section title={t("orderOrigin", lang)}>
-              <div className="space-y-2 text-[13.5px] leading-relaxed text-ink">
-                {entity.notes[lang].split("\n").filter(Boolean).map((p, i) => (
-                  <p key={i}>
-                    <LinkedText text={p} data={data} lang={lang} />
-                  </p>
-                ))}
-              </div>
             </Section>
           )}
         </>
@@ -266,5 +266,5 @@ export function OrderSections({ data, entity, lang, accent }: { data: AtlasData;
       ),
     },
   ];
-  return <Groups groups={groups} accent={accent} />;
+  return <Groups groups={groups} />;
 }

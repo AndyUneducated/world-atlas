@@ -53,7 +53,7 @@ function Txt({ text, lang }: { text?: Localized; lang: Lang }) {
 }
 
 /** A conflict's card (M268): who fights whom, since when and where, what started it, what it cost and how it stands. */
-export function ConflictSections({ data, entity, lang, accent }: { data: AtlasData; entity: Entity; lang: Lang; accent: string }) {
+export function ConflictSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
   const c = entity.conflict;
   if (!c) return null;
   const link = (id: string) => {
@@ -83,18 +83,21 @@ export function ConflictSections({ data, entity, lang, accent }: { data: AtlasDa
   const groups: GroupDef[] = [
     {
       key: "about",
-      title: t("conflictGroupAbout", lang),
+      title: t("about", lang),
+      show: !!entity.notes,
       body: (
-        <>
-          <Section title={t("conflictGroupAbout", lang)}>
-            <Rows rows={basic} ddClassName="text-ink" />
-          </Section>
-          {entity.notes && (
-            <Section title={t("conflictOverview", lang)}>
-              <Txt text={entity.notes} lang={lang} />
-            </Section>
-          )}
-        </>
+        <Section>
+          <Txt text={entity.notes} lang={lang} />
+        </Section>
+      ),
+    },
+    {
+      key: "basic",
+      title: t("basicFacts", lang),
+      body: (
+        <Section>
+          <Rows rows={basic} ddClassName="text-ink" />
+        </Section>
       ),
     },
     {
@@ -151,7 +154,7 @@ export function ConflictSections({ data, entity, lang, accent }: { data: AtlasDa
       ),
     },
   ];
-  return <Groups groups={groups} accent={accent} />;
+  return <Groups groups={groups} />;
 }
 
 /** The ids a conflict lights up on the map: its states and its forces' defence zones. */
