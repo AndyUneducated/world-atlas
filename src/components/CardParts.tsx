@@ -40,6 +40,7 @@ export function useCardScroll<T extends HTMLElement>(id: string) {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    el.dataset.cardScroller = "";
     registerCardScroller(id, el);
     const { scroll } = useAtlas.getState().cardView;
     el.scrollTop = scroll;
@@ -306,11 +307,9 @@ export function Paragraphs({ text, className }: { text: string; className: strin
   );
 }
 
-/** The nearest scrolling ancestor: the card on a desktop, the sheet on a phone. */
-export function scrollerOf(el: HTMLElement | null) {
-  for (let p = el?.parentElement; p; p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowY)) return p;
-  return null;
-}
+/** What the card scrolls in: the card on a desktop, the sheet on a phone (also at half height, where it is held
+ * still). `useCardScroll` marks it. */
+export const scrollerOf = (el: HTMLElement | null) => el?.closest<HTMLElement>("[data-card-scroller]") ?? null;
 
 /** A group of a card; `show: false` leaves out a group whose sections would all be empty. */
 export type GroupDef = { key: string; title: string; body: ReactNode; show?: boolean };
@@ -357,9 +356,13 @@ export function CardTabs({ accent }: { accent: string }) {
     update();
     scroller.addEventListener("scroll", update, { passive: true });
     for (const h of HANDS) scroller.addEventListener(h, byHand, { passive: true });
+    // the scroll thumb lies beside the scroller; a tab's own click comes after this and marks it again
+    const frame = scroller.parentElement;
+    frame?.addEventListener("pointerdown", byHand);
     return () => {
       scroller.removeEventListener("scroll", update);
       for (const h of HANDS) scroller.removeEventListener(h, byHand);
+      frame?.removeEventListener("pointerdown", byHand);
     };
   }, [titles.length]);
   const jump = (i: number) => {
@@ -368,6 +371,7 @@ export function CardTabs({ accent }: { accent: string }) {
     if (!el || !scroller) return;
     chosen.current = true;
     setCurrent(i);
+    useAtlas.getState().setSheetFull(true); // on a phone at half height there is no room to read what was asked for
     const top = scroller.scrollTop + el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - PINNED + 1;
     scroller.scrollTo({ top, behavior: "smooth" });
   };

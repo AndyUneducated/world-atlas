@@ -315,6 +315,7 @@ const STRINGS = {
   loadParsing: { zh: "下载完成，正在整理数据…", en: "Downloaded. Putting the map together…" },
   loadFailed: { zh: "地图数据没有载入", en: "The map data did not load" },
   loadLost: { zh: "连接中断", en: "connection lost" },
+  loadBroken: { zh: "内容读不出来", en: "could not be read" },
   loadRetry: { zh: "重试", en: "Try again" },
   routeFrom: { zh: "从这里出发", en: "Directions from" },
   routeTo: { zh: "到这里去", en: "Directions to" },

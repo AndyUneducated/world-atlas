@@ -134,7 +134,7 @@ function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
     const since = Number.parseInt(e.person?.posts?.[0]?.since ?? "");
     return [
       ...(born && !e.person?.died ? [{ label: t("personAge", lang), value: String(NOW - Number(born.date.slice(0, 4))), unit: lang === "zh" ? "岁" : years, icon: Users }] : []),
-      ...(NOW - since >= 1 ? [{ label: t("statInPost", lang), value: String(NOW - since), unit: years, icon: CalendarDays }] : []),
+      ...(!e.person?.died && NOW - since >= 1 ? [{ label: t("statInPost", lang), value: String(NOW - since), unit: lang === "en" && NOW - since === 1 ? "year" : years, icon: CalendarDays }] : []),
     ];
   }
   if (e.kind === "order") {

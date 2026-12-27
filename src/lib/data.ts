@@ -6,11 +6,13 @@ export const BASE_URL = new URL(import.meta.env.BASE_URL, window.location.href).
 
 export const EMPTY_FC: FeatureCollection = { type: "FeatureCollection", features: [] };
 
-/** A data file that did not arrive: which one, and the HTTP status if the server answered. */
+/** A data file that did not arrive or could not be read: which one, the HTTP status if the server refused it, and
+ * whether it was the content and not the connection that failed. */
 export class LoadError extends Error {
   constructor(
     readonly file: string,
     readonly status?: number,
+    readonly broken = false,
   ) {
     super(`Failed to load ${file}${status ? `: HTTP ${status}` : ""}`);
   }
@@ -81,7 +83,7 @@ export async function loadAtlas(report: (p: LoadProgress) => void = () => {}, si
       return (await new Response(new Blob(chunks)).json()) as T;
     } catch (e) {
       stop.abort();
-      throw e instanceof LoadError ? e : new LoadError(path);
+      throw e instanceof LoadError ? e : new LoadError(path, undefined, e instanceof SyntaxError);
     }
   }
 

@@ -70,7 +70,7 @@ export function Loader({ progress, error }: { progress: LoadProgress | null; err
         <div role="alert" className="flex max-w-md flex-col items-center gap-2 text-center">
           <p className="text-[15px] font-semibold text-ink">{t("loadFailed", lang)}</p>
           <p className="text-[13px] break-all text-muted">
-            {error.file} · {error.status ? `HTTP ${error.status}` : t("loadLost", lang)}
+            {error.file} · {error.status ? `HTTP ${error.status}` : t(error.broken ? "loadBroken" : "loadLost", lang)}
           </p>
           <button onClick={() => window.location.reload()} className="mt-2 rounded-full bg-accent px-4 py-1.5 text-[13px] font-medium text-on-accent">
             {t("loadRetry", lang)}
@@ -78,8 +78,8 @@ export function Loader({ progress, error }: { progress: LoadProgress | null; err
         </div>
       ) : (
         <div className="flex w-full max-w-md flex-col items-center text-center">
-          {/* room for three lines and a name, so the bar stays where it is as sentences change */}
-          <div className="flex min-h-32 flex-col justify-end pb-5">{quotes && !progress?.parsing && <Quote lang={lang} />}</div>
+          {/* room for the longest sentence and a name, so the bar stays where it is as sentences change */}
+          <div className="flex min-h-44 flex-col md:min-h-36 justify-end pb-5">{quotes && !progress?.parsing && <Quote lang={lang} />}</div>
           <div
             role="progressbar"
             aria-label={t("loading", lang)}

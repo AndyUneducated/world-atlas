@@ -31,7 +31,7 @@ export default function App() {
     const here = () => !leave.signal.aborted;
     loadAtlas((p) => here() && setProgress(p), leave.signal)
       .then((d) => here() && setData(d))
-      .catch((e: unknown) => here() && setError(e instanceof LoadError ? e : new LoadError(String(e))));
+      .catch((e: unknown) => here() && setError(e instanceof LoadError ? e : new LoadError(String(e), undefined, true)));
     return () => leave.abort();
   }, [setData]);
 
