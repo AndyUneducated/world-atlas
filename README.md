@@ -182,6 +182,9 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   (land, sea, security), drawn by tier with a switch for each, and named with the unit's echelon mark (XX a division);
   a zone's name opens its force's card. Force names link wherever card text gives them in full, like people's names;
   the explore list shows each state's forces as a tree. The rules for writing them are in `docs/military.md`.
+- **First load.** The first visit downloads about 40 MB. The waiting screen shows sentences from the cards, the size
+  downloaded, the speed and the time left, says when the network is slow, silent or gone, and reconnects by itself
+  (`docs/loading.md`).
 - **Wars and conflicts** (M268–M269). `world/conflicts.yaml` holds a card for each conflict a state's card lists among
   its wars (14): the sides (states, forces, commanders; a side may be no state, such as insurgents or a breakaway
   regime), status and years, the ground fought over, cause, outcome, ceasefire terms, casualties and refugees, and an
