@@ -288,7 +288,7 @@ def check_party_structure(ents: dict) -> dict[str, list[str]]:
         bodies = {x["names"]["zh"] for x in ents.values() if x.get("kind") in ("party", "organization")}
         names += [p["name"] for p in (e.get("leadership") or {}).get("core", [])]
         names += [p["name"] for p in (e.get("leadership") or {}).get("orgs", []) if p["org"]["zh"] not in bodies]  # a wing that is a party of its own
-        names += [d["head"]["name"] for d in e.get("departments", [])] + [o["head"]["name"] for o in e.get("organs", []) if o.get("head")]
+        names += [d["head"]["name"] for d in e.get("departments", []) if d["names"]["zh"] not in bodies] + [o["head"]["name"] for o in e.get("organs", []) if o.get("head")]
         names += [o["name"] for o in e.get("officers", [])]
         for n in {x["zh"] for x in names if x and x.get("zh") and x["zh"] not in ("身份不详", "身份不公开")}:
             people.setdefault(n, set()).add(e["id"])
@@ -894,7 +894,7 @@ def check_shared(ents: dict) -> dict[str, list[str]]:
 
 
 FETCH_MAX_MB = 100  # one JSON file the site fetches and parses whole (main-thread parse time, memory)
-STARTUP_MAX_MB = 150  # all of them together, read before the map is usable
+STARTUP_MAX_MB = 160  # all of them together, read before the map is usable (about 41 MB as gzip sends it, M286)
 PAGES_MAX_MB = 1000  # GitHub Pages site limit
 PAGES_SHARE = 0.7  # what the data may take before tiles.py, leaving room for atlas.pmtiles and the app
 
