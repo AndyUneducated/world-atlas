@@ -42,7 +42,7 @@ import { RelationsSection, relationSummary } from "./Relations";
 import { Climograph } from "./Climograph";
 import { climateName } from "../lib/climate";
 import { useMobile } from "../lib/viewport";
-import { accentColor, accentMark, inkOn, lineage, wonderName } from "../lib/entity";
+import { accentColor, accentMark, inkOn, lineage, orgState, wonderName } from "../lib/entity";
 import { NOW } from "../lib/people";
 import { displayName, formatDuration, formatNumber, formatPopulation, formatUsd, kindLabel, NAME_LANG_LABELS, NAME_TAGS, scaleNumber, shortName, t, type StringKey } from "../lib/i18n";
 import { hasShield } from "../lib/shields";
@@ -703,7 +703,7 @@ function PartOfSection({ data, entity, lang }: { data: AtlasData; entity: Entity
   if (entity.kind === "person") return <PartOf data={data} lang={lang} chain={under(entity.state, "pathPeople")} />;
   if (entity.kind === "order") return <PartOf data={data} lang={lang} chain={under(entity.state, "pathOrders")} />;
   if (entity.kind === "party") return <PartOf data={data} lang={lang} chain={under(entity.home, "pathParties")} />;
-  if (entity.kind === "organization") return <PartOf data={data} lang={lang} chain={under(orgState(data, entity), "pathOrgs")} />;
+  if (entity.kind === "organization") return <PartOf data={data} lang={lang} chain={under(orgState(data, entity)?.id, "pathOrgs")} />;
   if (entity.kind === "force") {
     // state › armed forces › the forces above it
     const above: string[] = [];
@@ -711,12 +711,6 @@ function PartOfSection({ data, entity, lang }: { data: AtlasData; entity: Entity
     return <PartOf data={data} lang={lang} chain={under(entity.state, "pathForces", ...above)} />;
   }
   return <PartOf data={data} lang={lang} chain={lineage(data, entity).slice(0, -1).map((e) => e.id)} mapped />;
-}
-
-/** The state an organisation belongs to (M246), as on every other card: where it is based, or the state that is in. */
-function orgState(data: AtlasData, entity: Entity): string | undefined {
-  const based = entity.based ? data.entities[entity.based] : undefined;
-  return based?.subtype === "country" ? based.id : based?.ancestors?.find((a) => data.entities[a]?.subtype === "country");
 }
 
 /** The flag, its proportions and tinctures and what they stand for; the flag opens full size. */
@@ -1213,13 +1207,13 @@ function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: 
   // "based in" where that is a city or province: the state itself is the card's last section
   const rows: [string, ReactNode][] = [
     ...(entity.head ? [[entity.head.title[lang], <PersonName name={entity.head.name} lang={lang} />] as [string, ReactNode]] : []),
-    ...(entity.based && entity.based !== orgState(data, entity) ? [[t("orgBased", lang), link(entity.based)] as [string, ReactNode]] : []),
+    ...(entity.based && entity.based !== orgState(data, entity)?.id ? [[t("orgBased", lang), link(entity.based)] as [string, ReactNode]] : []),
     ...(entity.hq ? [[t("orgHq", lang), link(entity.hq)] as [string, ReactNode]] : []),
     ...(entity.founded ? [[t("orgFounded", lang), String(entity.founded)] as [string, ReactNode]] : []),
     ...(entity.parties?.length ? [[t("orgParties", lang), <span className="flex flex-wrap gap-x-2">{entity.parties.map(link)}</span>] as [string, ReactNode]] : []),
   ];
   return rows.length ? (
-    <Section title={t("organization", lang)}>
+    <Section title={t("basicFacts", lang)}>
       <Rows rows={rows} ddClassName="text-ink" />
     </Section>
   ) : null;

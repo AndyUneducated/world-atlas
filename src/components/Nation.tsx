@@ -1488,13 +1488,9 @@ function organizationGroups(
     {
       key: "overview",
       title: t("about", lang),
-      body: (
-        <>
-          {shared.organization}
-          {shared.about}
-        </>
-      ),
+      body: shared.about,
     },
+    { key: "basic", title: t("basicFacts", lang), body: shared.organization },
     {
       key: "organisation",
       title: t("organisation", lang),

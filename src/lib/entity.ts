@@ -69,6 +69,12 @@ export function lineage(data: AtlasData, e: Entity): Entity[] {
 /** China and the United States, from the registry rather than drawn on the map. */
 export const isRegistryCountry = (e: Entity) => e.id.startsWith("country:");
 
+/** The state an organisation belongs to: the one it is based in, or that the city or province it is based in lies in;
+ * in China and the United States the territory (M286). */
+export function orgState(data: AtlasData, e: Entity): Entity | undefined {
+  return e.ancestors?.map((id) => data.entities[id]).find((a) => a && (a.parent?.startsWith("country:") || (a.subtype === "country" && !isRegistryCountry(a))));
+}
+
 /** The islands of states (Ranova, Vedra): each region that is not a territory, by its root, with the states holding
  * land on it by numeric code — every country there but the government in exile, which holds none. */
 export function islands(data: AtlasData): { root: Entity; states: Entity[] }[] {

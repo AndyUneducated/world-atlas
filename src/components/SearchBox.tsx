@@ -10,6 +10,7 @@ import {
   isRegistryCountry,
   pathLabel,
   wonderName,
+  orgState,
 } from "../lib/entity";
 import {
   displayName,
@@ -525,10 +526,7 @@ export function SearchBox() {
       sub(g, t(g, lang), routes[g], length),
     );
     // organisations by kind, each under the state it is based in
-    const stateOf = (e: Entity) =>
-      e.ancestors
-        ?.map((a) => data.entities[a])
-        .find((a) => a?.subtype === "country");
+    const stateOf = (e: Entity) => orgState(data, e);
     const stateAt = new Map(scopes.map((x, i) => [x.e.id, i]));
     parts.organizations = EXPLORE.organizations.flatMap((k) =>
       sub(
