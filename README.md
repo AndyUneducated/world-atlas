@@ -20,7 +20,7 @@ rich island of 420,000 km² north-west of Vedra whose four states form a strong 
 parliament, court, currency, joint forces and capital district. Every place, route, party and
 organisation has a card, and so do almost 5,800 people (heads of state and government, ministers, judges, state
 officers, party leaders, commanders and their staffs), each with a career from birth and a portrait drawn by a
-local image model; the 1,223 armed forces, 318 orders and decorations and 16 wars and conflicts have cards too.
+local image model; the 1,223 armed forces, 339 orders and decorations and 16 wars and conflicts have cards too.
 
 Live site: https://world.anning.org/
 
