@@ -1,0 +1,63 @@
+# Armed forces (M292): Republic of Talash (div_pz96n8), two more squadrons of the Coast Guard, laid over
+# world/military/republic-of-talash.yaml (read that file first): the patrol boats of the main base, and the rescue ship
+# with the boarding team. With the Oroti squadron they hold all the boats the Coast Guard's card counts (7 and 5 patrol
+# boats, 2 and 2 inflatables, one rescue ship). Cards: world/people/cards/republic-of-talash-fill.yaml.
+forces:
+  - id: mil_yenf0y
+    state: div_pz96n8
+    parent: mil_baeefk
+    type: flotilla
+    names: {zh: "塔拉什海岸警卫队首都巡逻支队", en: "Capital Patrol Squadron, Talash Coast Guard"}
+    aliases: {zh: ["首都巡逻支队（塔拉什）", "塔拉什港巡逻支队"], en: ["Capital Patrol Squadron of Talash", "Talash Harbour Patrol Squadron"]}
+    founded: "1941.03"
+    hq: poi_d59d5e
+    zone: [div_qhgh35, div_15p38v]
+    colour: "#2F6F9F"
+    garrisons: [poi_d59d5e]
+    strength: 340
+    commander:
+      title: {zh: "支队长", en: "Squadron Commander"}
+      name: {zh: "绍列娜·列扎瓦", en: "Shorena Lezhava"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Squadron Commander"}
+        name: {zh: "巴德里·帕察齐亚", en: "Badri Patsatsia"}
+      - title: {zh: "支队轮机长", en: "Squadron Chief Engineer"}
+        name: {zh: "兹维亚德·绍纳瓦", en: "Zviad Shonava"}
+    motto: {zh: "渔船回来了，我们才回来", en: "Home after the last fishing boat"}
+    titles:
+      - {zh: "铜铃支队（以电动巡逻艇上的铜铃得名，渔民的叫法）", en: "The Bell Squadron (after the brass bells on its electric boats; the fishermen's name for it)"}
+    honours: []
+    equipment:
+      zh: "七艘巡逻艇，其中四艘已改成电动推进，码头上一座二十四条充电缆的充电棚；艇上只有步枪、探照灯和扩音器。"
+      en: "Seven patrol boats, four of them converted to electric drive, with a charging shed of twenty-four cables on the quay; on board there are only rifles, searchlights and loudhailers."
+    notes:
+      zh: "首都巡逻支队是海岸警卫队的老底子，1941 年那几条借来的渔船就停在今天的码头上，第一条船的舵轮还挂在支队食堂里。它管岛北半边的海，白天护渔、查走私，傍晚按渔港的名册点船，缺一条就出海找一条。四艘电动巡逻艇是[[per_c8s2s6]]主持改装的，声音小，渔民起初抱怨听不见它们来了，后来艇上加装了一口铜铃。它和瓦尼亚巡逻艇碰面的次数比奥罗蒂那边少，每年只有四五十次，每一次都要写进司令对抽签大会的年度报告，一次也不许漏，也不许多。"
+      en: "The Capital Patrol Squadron is the oldest part of the Coast Guard: the borrowed fishing boats of 1941 lay at the quay it uses today, and the wheel of the first still hangs in its mess. It has the sea round the northern half of the island. By day it protects the fishing fleet and looks for smugglers, and at dusk it counts the boats in against the harbour's list and goes out for any that is missing. The four electric boats were converted under [[per_c8s2s6]]. They are so quiet that the fishermen complained of not hearing them come, and each was given a brass bell. It meets Vanian patrol boats less often than the Oroti squadron does, some forty or fifty times a year, and every meeting goes into the commander's annual report to the Sortition Assembly, with none left out and none added."
+
+  - id: mil_ry4my5
+    state: div_pz96n8
+    parent: mil_baeefk
+    type: flotilla
+    names: {zh: "塔拉什海岸警卫队救援与登临支队", en: "Rescue and Boarding Squadron, Talash Coast Guard"}
+    aliases: {zh: ["塔拉什救援与登临支队", "远海救援支队（塔拉什）"], en: ["Rescue and Boarding Squadron of Talash"]}
+    founded: "1974.10"
+    hq: poi_d59d5e
+    garrisons: [poi_d59d5e]
+    strength: 190
+    commander:
+      title: {zh: "支队长兼救援船船长", en: "Squadron Commander and Master of the Rescue Ship"}
+      name: {zh: "瓦赫托·埃萨尔蒂亚", en: "Vakhto Esartia"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Squadron Commander"}
+        name: {zh: "玛伊科·茨哈凯亚", en: "Maiko Tskhakaia"}
+      - title: {zh: "登临检查队队长", en: "Leader of the Boarding Team"}
+        name: {zh: "塔马济·姆扎维亚", en: "Tamazi Mzhavia"}
+    motto: {zh: "先捞人，再问船", en: "People first, then the ship"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "远海救援船一艘、硬壳充气艇两艘、四台水下机器人和一间减压舱，登临检查队二十八人，配手枪、撬棍和称鱼的秤。"
+      en: "One offshore rescue ship, two rigid inflatable boats, four underwater robots and a decompression chamber; the boarding team of twenty-eight carries pistols, crowbars and scales for weighing fish."
+    notes:
+      zh: "救援与登临支队管着全队唯一的远海救援船和登临检查队，这两样在别国多半分开，塔拉什人少，就让同一批人干。登临检查队由[[per_q1y41q]]带到 2012 年，扣船和放船的程序是[[per_yrjvpt]]写的，规定上船先问有没有人受伤。救援船在 2036 年台风「阿古拉」里一夜出海四趟，救回五十八人，那时的船长是[[per_nzdk5z]]，船上的老海员[[per_x1ghcr]]后来接了船。2045 年它在分界线以南救起一条瓦尼亚渔船上的十一个人，对方海岸巡逻队打来热线道谢，那通录音在抽签大会上放了一遍。"
+      en: "The Rescue and Boarding Squadron has the Coast Guard's only offshore rescue ship and its boarding team, two things most countries keep apart, but Talash has few people and gives both to the same ones. [[per_q1y41q]] led the boarding team until 2012, and [[per_yrjvpt]] wrote the rules for seizing and releasing boats, which say that the first question on boarding is whether anybody is hurt. On one night in Typhoon Agura in 2036 the rescue ship went out four times and brought back fifty-eight people. Its master was then [[per_nzdk5z]], and the old seaman aboard, [[per_x1ghcr]], had the ship after him. In 2045 it saved eleven men from a Vanian fishing boat south of the dividing line; the Vanian coastal patrol rang the hotline to say thank you, and the recording was played to the Sortition Assembly."

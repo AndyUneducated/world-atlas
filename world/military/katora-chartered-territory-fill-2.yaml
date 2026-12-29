@@ -1,0 +1,57 @@
+# Armed forces (M292): Katora Chartered Territory (div_3zzzry), the two halves of the Maritime Security Department that
+# its card describes without a card of their own, laid over world/military/katora-chartered-territory.yaml and
+# -fill.yaml (read those first): Task Group TF-52, the platform and escort contract off Nusira, and the Home Waters
+# Detachment of the Katora Patrol. Cards: world/people/cards/katora-chartered-territory-fill-2.yaml.
+forces:
+  - id: mil_3nf6h6
+    state: div_3zzzry
+    parent: mil_g4n5ba
+    type: other
+    names: {zh: "任务组 TF-52（努西拉近海平台保安合同）", en: "Task Group TF-52 (Nusira offshore platform security contract)"}
+    aliases: {zh: ["海上安保部任务组 TF-52", "任务组 TF-52"], en: ["Task Group TF-52", "Nusira Platform Task Group"]}
+    founded: "2027.05"
+    hq: poi_pbqnct
+    garrisons: [poi_pbqnct]
+    strength: 160
+    commander:
+      title: {zh: "作战经理", en: "Operations Manager, TF-52"}
+      name: {zh: "拉瓦基托乔·福贝凯利", en: "Ravakitojo Fobekely"}
+    offices:
+      - title: {zh: "副作战经理", en: "Deputy Operations Manager, TF-52"}
+        name: {zh: "里齐基·拉瓦希", en: "Riziki Rawahi"}
+    motto: {zh: "平台亮着灯，合同就有效", en: "While the platform is lit the contract holds"}
+    titles: []
+    honours:
+      - {zh: "使命必达勋章（任务组集体授予，2040，平台保安合同续签）", en: "Mission Assured Medal (conferred on the task group, 2040, at the renewal of the platform security contract)"}
+    equipment:
+      zh: "三艘护航艇，艇上各有两挺重机枪和一架小型无人机；六座平台上的围栏、高音喇叭和水炮。"
+      en: "Three escort craft, each with two heavy machine guns and a small drone, and the fences, loudhailers and water cannon of six platforms."
+    notes:
+      zh: "任务组 TF-52 从 2027 年起为努西拉近海的六座油气平台做保安，并护送往来的补给船，人员每四个月换一次班，十二个人守一座平台。现任总经理[[per_ttaxhd]]和巡逻队队长[[per_jafevz]]先后做过它的作战经理。它的处境有些难堪：任务组受雇给努西拉的公司看平台，同一个部门的巡逻队却在争议渔场和努西拉海军对峙。2044 年那三天，平台上的保安和努西拉水兵照旧在同一个食堂吃饭，谁也不提一百公里外的事，对峙结束后努西拉方面照付了当月的合同款，只扣掉三天的伙食费。"
+      en: "Task Group TF-52 has guarded six oil and gas platforms off Nusira since 2027 and escorts the supply ships that serve them. Its people change every four months, twelve to a platform. The present general manager, [[per_ttaxhd]], and the commander of the Patrol, [[per_jafevz]], were both its operations manager. Its position is an awkward one: the task group is paid to guard platforms for Nusiran companies while the Patrol, in the same department, faces the Nusiran Navy over the disputed fishing grounds. During the three days of 2044 the guards on the platforms and the Nusiran sailors went on eating in the same canteen, and nobody mentioned what was happening a hundred kilometres away. When it was over the Nusiran side paid that month's contract in full, less three days' meals."
+
+  - id: mil_mrdgye
+    state: div_3zzzry
+    parent: mil_g4n5ba
+    type: flotilla
+    names: {zh: "卡托拉巡逻队本岛分队", en: "Home Waters Detachment, Katora Patrol"}
+    aliases: {zh: ["卡托拉巡逻队领海分队", "本岛分队（卡托拉）"], en: ["Katora Home Waters Detachment"]}
+    founded: "2041.03"
+    hq: poi_pbqnct
+    garrisons: [poi_pbqnct]
+    strength: 190
+    commander:
+      title: {zh: "分队作战经理", en: "Operations Manager, Home Waters Detachment"}
+      name: {zh: "米亚利·松巴尼", en: "Mialy Sombany"}
+    offices:
+      - title: {zh: "分队副作战经理", en: "Deputy Operations Manager, Home Waters Detachment"}
+        name: {zh: "洛瓦扎纳哈里·乔尼", en: "Lovazanahary Jaony"}
+    motto: {zh: "出港收费，救人免费", en: "Port dues are charged, rescues are not"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "五艘巡逻快艇、一艘海上搜救船和一条拖带用的旧拖轮，与雷达站相连的值班室。"
+      en: "Five fast patrol boats, a search-and-rescue vessel, an old tug for towing and a duty room linked to the radar station."
+    notes:
+      zh: "本岛分队管特许领本岛周围的领海、航道和近岸渔场，巡逻队八艘快艇里的五艘归它，另外三艘在[[mil_93kg25]]。它一半的活是查船：进港的船要核对合同编号，没有编号的按「未授权航行」罚款，罚款进集团账目，渔民因此叫它「漂在水上的收费站」。另一半的活是救人。2045 年秋天一条载着八十四个难民的木船在外海进水，值班员问谁来付搜救费用，分队的人已经解缆了；事后董事会补发了一条规定，海上救人不列账单，但每次要写明用了多少燃油。"
+      en: "The Home Waters Detachment has the territorial sea, sea lanes and inshore fishing grounds round the territory's main tract, with five of the Patrol's eight fast boats; the other three are with the [[mil_93kg25]]. Half its work is checking ships. A vessel entering port has its contract number verified, and one without a number is fined for unauthorised navigation, the money going into the group's accounts, so the fishermen call it 'the floating toll booth'. The other half is rescue. In the autumn of 2045 a wooden boat with eighty-four refugees aboard was taking in water offshore. While the duty clerk was asking who would pay for the search, the detachment had already cast off. The board afterwards issued a rule that saving life at sea is not billed, but the fuel used must be written down each time."

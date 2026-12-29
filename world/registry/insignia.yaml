@@ -41,7 +41,7 @@ country:CN:
   motif: [star, star_ring]
   services: {"陆军|Ground": "#4F6B3A", "海军|Navy": "#1F3F7A", "空军|Air Force": "#3A78B8", "火箭军|Rocket": "#5E5E5E", "武警|Armed Police": "#2F5D3A", "太空|Space": "#22305E", "联勤|Logistic": "#7A6232"}
   rules:
-    - ["战区|Theatre", [star_ring, arrows, laurel]]
+    - ["战区$|Theatre Command$", [star_ring, arrows, laurel]]
     - ["边防|海警|Coast Guard|Border", [lighthouse, tower, keys]]
   avoid: [eagle, eagle_wreath, cross, cross_greek, cross_pattee, cross_maltese, sword_wreath]
   generic: [star_ring, laurel, arrows, spearhead, oak, shield_sword, compass]
@@ -55,6 +55,7 @@ country:US:
   rules:
     - ["Rescue|救援", [wings, caduceus]]
     - ["Cyber|网络", [bolt, eye]]
+    - ["^美国南方司令部", [sun, compass]]
   avoid: [star_rifles, hammer_sickle, rifle_spade, pickaxe_rifle, cross_pattee, swastika]
   generic: [eagle, swords, arrows, spearhead, shield_sword, oak, compass, laurel]
 
@@ -220,6 +221,8 @@ div_hm0zqz:  # Kabola New Order
   shape: square
   colours: {field: "#111111", alt: "#B22222", metal: "#FFFFFF", light: "#FFFFFF", dark: "#111111"}
   motif: [broken_ring]
+  rules:
+    - ["检查站|Checkpoint", [portcullis]]
   avoid: [cross, cross_greek, laurel, olive, olive_globe]
   generic: [broken_ring, spearhead, bolt, rifles, sword]
 

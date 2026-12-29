@@ -1,0 +1,65 @@
+# Armed forces (M292): Ambaro International Trust Territory (div_7t7xz6), two more divisions of the Trust Territory
+# Police, laid over world/military/ambaro-international-trust-territory.yaml and -fill.yaml (read those first): the town
+# and harbour, which began as the harbour station of 2022, and the marine police with the three launches. The rest of
+# the police are at headquarters, in criminal investigation and at the prisoner exchange point. Cards:
+# world/people/cards/ambaro-international-trust-territory-fill-2.yaml.
+forces:
+  - id: mil_fc399z
+    state: div_7t7xz6
+    parent: mil_hkrqvm
+    type: other
+    names: {zh: "安巴罗托管地警察要塞港区分局", en: "Fortress Harbour Division, Ambaro Trust Territory Police"}
+    aliases: {zh: ["托管地警察要塞港区分局", "要塞港区分局"], en: ["Fortress Harbour Division of the Trust Territory Police"]}
+    founded: "2022.01"
+    hq: poi_0aw01f
+    zone: [div_x2p1dn]
+    colour: "#24476F"
+    garrisons: [poi_0aw01f]
+    strength: 290
+    commander:
+      title: {zh: "分局局长", en: "Divisional Commander"}
+      name: {zh: "塔希里尼里娜·通波马赫里", en: "Tahirinirina Tompomahery"}
+    offices:
+      - title: {zh: "副局长", en: "Deputy Divisional Commander"}
+        name: {zh: "罗威娜·比利亚努埃瓦", en: "Rowena Villanueva"}
+      - title: {zh: "港口检查组组长", en: "Head of the Port Search Unit"}
+        name: {zh: "塞缪尔·韦凯萨", en: "Samuel Wekesa"}
+    motto: {zh: "门开着，有事进来说", en: "The door is open, come in and tell us"}
+    titles: []
+    honours:
+      - {zh: "托管地服务奖章（集体嘉奖，2044，风暴中疏散码头和低洼街区）", en: "Trust Territory Service Medal (unit citation, 2044, for clearing the quays and low-lying streets in the storm)"}
+    equipment:
+      zh: "二十二辆巡逻车、十四辆摩托车、两座街区警亭，港口检查组有一台集装箱透视机和四条搜毒犬。"
+      en: "Twenty-two patrol cars, fourteen motorcycles and two street police boxes; the port search unit has a container scanner and four drug dogs."
+    notes:
+      zh: "要塞港区分局的前身是 2022 年初开张的港区警署，第一任负责人是[[per_dm9wcp]]，当时只有十一名国际警官、二十六名新警员和一间没有屋顶的办公室。2034 年警察设分局时它改成现名，管城区治安、交通和码头。它的辖区里挤着八十多家使馆、代表处和援助机构，互相敌对的外交官住在同一条街上，警员最常处理的案子是停车纠纷。港口检查组每天开箱查二十个集装箱，2040 年以来十一次查到从卡托拉来的弹药和枪械零件，最大的一批藏在一船洋葱下面。"
+      en: "The Fortress Harbour Division began as the harbour station opened early in 2022 under [[per_dm9wcp]], with eleven international officers, twenty-six new constables and an office without a roof. It took its present name when the police were organised in divisions in 2034, and looks after order and traffic in the town and at the quays. More than eighty embassies, representative offices and aid agencies are crowded into its area, with diplomats of hostile states living in the same street, and what its officers deal with most often is quarrels over parking. The port search unit opens twenty containers a day. Eleven times since 2040 it has found ammunition and gun parts from Katora, the largest consignment under a cargo of onions."
+
+  - id: mil_5dykh0
+    state: div_7t7xz6
+    parent: mil_hkrqvm
+    type: other
+    names: {zh: "安巴罗托管地警察水警分局", en: "Marine Division, Ambaro Trust Territory Police"}
+    aliases: {zh: ["托管地警察水警分局", "安巴罗水警分局"], en: ["Marine Division of the Trust Territory Police"]}
+    founded: "2023.03"
+    hq: poi_vw7avh
+    garrisons: [poi_vw7avh]
+    strength: 95
+    commander:
+      title: {zh: "分局局长", en: "Divisional Commander"}
+      name: {zh: "怀塞阿·罗科图伊维", en: "Waisea Rokotuivi"}
+    offices:
+      - title: {zh: "副局长", en: "Deputy Divisional Commander"}
+        name: {zh: "奥尼拉希·托科梅纳", en: "Onilahy Tokomena"}
+      - title: {zh: "船艇长", en: "Chief of Boats"}
+        name: {zh: "马尼娜·科萨马罗", en: "Manina Kosamaro"}
+    motto: {zh: "先看船吃水有多深", en: "First see how deep she lies"}
+    titles: []
+    honours:
+      - {zh: "安巴罗和平奖章（集体授予，2044，风暴搜救）", en: "Ambaro Peace Medal (conferred on the division, 2044, for the storm rescue)"}
+    equipment:
+      zh: "三艘水警快艇、两条橡皮艇，望远镜、探照灯和一间修船棚；艇上只有手枪和两支霰弹枪。"
+      en: "Three police launches and two inflatables, binoculars, searchlights and a repair shed; the launches carry only pistols and two shotguns."
+    notes:
+      zh: "水警分局的前身是 2023 年的水警队，三艘快艇是港里最忙的船，每天沿海岸跑两圈，查走私，也接海上来的难民。它没有机关炮，遇到武装船只要叫维和部队的舰艇，自己只管跟着。2033 年萨马伊海岸警卫队借来两艘巡逻艇，教水警夜间登船，一年之后水警开始自己做。2044 年风暴那夜三艘快艇全部出海，救回六十七人，一艘撞上防波堤，修了五个月。艇上有个规矩，凡是从海上接来的孩子，都可以在驾驶室里拉一次汽笛。"
+      en: "The Marine Division grew out of the marine unit of 2023. Its three launches are the busiest boats in the harbour. They go twice round the coast every day, looking for smugglers and also taking in refugees who come by sea. They have no cannon; if they meet an armed vessel they call the peacekeepers' ships and only keep it in sight. In 2033 the Samay Coast Guard lent two patrol boats and taught the marine police to board by night, and a year later they were doing it alone. On the night of the storm in 2044 all three launches went out and brought back sixty-seven people, and one struck the breakwater and was five months under repair. By custom every child taken off the sea may sound the siren once in the wheelhouse."

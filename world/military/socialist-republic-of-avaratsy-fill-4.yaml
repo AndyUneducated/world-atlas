@@ -1,0 +1,586 @@
+# Armed forces (M292): Socialist Republic of Avaratsy (div_r9whm0), part 4 of its subunits, laid over
+# world/military/socialist-republic-of-avaratsy.yaml (read that file first: notes, zones, ranks, uniforms). Here: the
+# Marovato, Ankorika and Tsaravoka city commands of the Workers' and Peasants' Red Guards, each with two detachments of
+# two regiments. With Vohimahy and Ambalanosy they make up the whole of the Red Guards' 1,500,000.
+# The people are in world/people/cards/socialist-republic-of-avaratsy-fill-4.yaml.
+
+forces:
+  - id: mil_pcptyj
+    state: div_r9whm0
+    parent: mil_301nag
+    type: militia
+    names: {zh: "马罗瓦托市工农赤卫队", en: "Marovato City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["马罗瓦托市工农赤卫队总队", "马罗瓦托赤卫队"], en: ["Marovato Red Guards"]}
+    founded: "2017.09"
+    hq: div_cq4dgt
+    zone: [div_cq4dgt]
+    colour: "#CF7A5E"
+    strength: 330000
+    commander:
+      title: {zh: "总队长", en: "Commander"}
+      name: {zh: "兰托·菲蒂亚拉诺蒂亚纳", en: "Lanto Fitiaranotiana"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar of the Command"}
+        name: {zh: "纳迪亚·安德里安蓬吉", en: "Nadia Andriambonjy"}
+      - title: {zh: "参谋长", en: "Chief of Staff of the Command"}
+        name: {zh: "沃拉马米·拉索洛福", en: "Volamamy Rasolofo"}
+    motto: {zh: "矿井不关，城门不开", en: "While the pits stay open, the city gates stay shut"}
+    honours:
+      - {zh: "北方红旗勋章（集体授予，2020）", en: "Order of the Northern Red Banner (conferred on the command, 2020)"}
+      - {zh: "劳动红旗勋章（集体授予，2020，炮火下的矿山生产）", en: "Order of the Red Banner of Labour (conferred on the command, 2020, for keeping the mines at work under fire)"}
+      - {zh: "齿轮与稻穗勋章一级（集体授予，2037）", en: "Order of the Cog and Ear, First Class (conferred on the command, 2037)"}
+    equipment:
+      zh: "矿山、钢铁厂、机关和草原农庄的赤卫营，步枪、机枪、迫击炮和高射机枪，井下的弹药库和防空洞，矿山铁路和各厂的卡车。"
+      en: "The red guard battalions of the mines, the steelworks, the offices and the grassland farms, with rifles, machine guns, mortars and anti-aircraft machine guns, magazines and shelters down the mine, and the mine railway and the works lorries."
+    notes:
+      zh: "马罗瓦托市工农赤卫队离停火线最近，全市七十万人里有三十三万编在它的名册上。它的根子是 2017 年 6 月接管[[poi_bg3kg7]]的矿工赤卫营：那天矿工把一面红旗绑在钢钎上，插到了井架顶端，那根钢钎如今在总队部的门厅里。高原战争三年，炮弹几次落进市区，矿工和炼钢工轮班守城、轮班出矿，停火后总队获北方红旗勋章。平时它归赤卫队总部，战时矿山和钢铁厂的赤卫营转归马罗瓦托军区指挥，去补满筑垒地域的机枪营，每年秋天都要在矿井巷道里和军区合练一次。[[per_bwwj44]]在 2026 至 2033 年任总队政治委员，后来升到了赤卫队总部。"
+      en: "The Marovato City Red Guards are the closest to the ceasefire line, and carry 330,000 of the city's 700,000 people on their rolls. They go back to the miners' red guard battalion that took over the [[poi_bg3kg7]] in June 2017: that day the miners tied a red flag to a steel drill rod and set it on top of the headframe, and the rod now stands in the hall of the command's headquarters. Through the three years of the Highland War, when shells fell in the city several times, miners and steelmen took turns to man the defences and to work their shifts, and after the ceasefire the command received the Order of the Northern Red Banner. In peacetime it answers to the Red Guards' headquarters; in war the battalions of the mines and steelworks pass to the Marovato Military District to fill out the machine-gun battalions of its fortified area, and every autumn they drill together in the mine galleries. [[per_bwwj44]] was its commissar from 2026 to 2033 before moving up to the Red Guards' headquarters."
+
+  - id: mil_fgvd35
+    state: div_r9whm0
+    parent: mil_pcptyj
+    type: militia
+    names: {zh: "马罗瓦托市工农赤卫队工矿支队", en: "Industrial and Mining Detachment of the Marovato City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["马罗瓦托工矿支队"], en: ["Marovato Industrial and Mining Detachment"]}
+    founded: "2029.04"
+    hq: div_qqg42p
+    zone: [div_qqg42p, div_7cp70j]
+    colour: "#8C4A2F"
+    strength: 165000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "米亚利马赫法·拉科托沃拉韦洛", en: "Mialimahefa Rakotovolavelo"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "伊亚里·兰德里安蓬吉", en: "Iary Randriambonjy"}
+    motto: {zh: "一班出矿，一班守城", en: "One shift digs, one shift stands guard"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2041，矿井透水抢险）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2041, for the rescue in the flooded mine)"}
+    equipment:
+      zh: "矿工赤卫团、钢铁厂赤卫团和兵工厂、铁路机务段的几个独立赤卫营，重机枪、82 毫米迫击炮和高射机枪，矿山铁路的机车和一列装了钢板的运矿车。"
+      en: "The Miners' and the Steelworks Red Guard Regiments and separate battalions at the arms factory and the locomotive depot, with heavy machine guns, 82 mm mortars and anti-aircraft machine guns, the mine railway's engines and one ore train plated with steel."
+    notes:
+      zh: "工矿支队管[[div_qqg42p]]和[[div_7cp70j]]，三班倒的工人占了大半，所以它是全国唯一按班次编组的赤卫支队：同一个班组下井、同一个班组站岗，一个连随时有三分之一的人在工作，三分之一在训练，三分之一在睡觉。2017 年的矿工赤卫营和钢铁厂赤卫营各打各的，战争中为了抢卡车吵过架，2029 年两家并到一个支队下面。[[poi_8bvhrt]]的工人单独编成一个营，战时不上前线，只负责把修好的枪和新出厂的炮弹送到军区。支队每年要清点一次井下弹药库，少一箱都要停产查清。"
+      en: "The Industrial and Mining Detachment covers [[div_qqg42p]] and [[div_7cp70j]]. Most of its people work a three-shift day, so it is the only red guard detachment in the country organised by shift: the crew that goes down the pit together stands guard together, and at any hour a third of each company is at work, a third at drill and a third asleep. In 2017 the miners' and the steelworkers' battalions each fought on their own, and during the war they quarrelled over lorries; in 2029 they were put under one detachment. The workers of the [[poi_8bvhrt]] form a battalion apart, which in war does not go to the front but carries repaired rifles and new shells to the military district. Once a year the detachment counts the magazines down the mine, and if a single crate is short, work stops until it is found."
+
+  - id: mil_rhxy8h
+    state: div_r9whm0
+    parent: mil_fgvd35
+    type: militia
+    names: {zh: "马罗瓦托矿工赤卫团", en: "Marovato Miners' Red Guard Regiment"}
+    aliases: {zh: ["矿工赤卫团", "马罗瓦托铬镍矿赤卫团"], en: ["Miners' Red Guard Regiment"]}
+    founded: "2029.04"
+    hq: poi_bg3kg7
+    zone: [div_qqg42p]
+    colour: "#6E3A28"
+    strength: 66000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "曼德罗索·哈里瓦里林德拉", en: "Mandroso Harivaririndra"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "科洛伊娜·拉科通帕纳希", en: "Koloina Rakotompanahy"}
+    motto: {zh: "红旗插在井架上", en: "The red flag flies from the headframe"}
+    titles:
+      - {zh: "「井架红旗」荣誉称号（2030）", en: "'Red Flag on the Headframe', honorary name (2030)"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2042，西翼透水救援）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2042, for the rescue in the west wing)"}
+    equipment:
+      zh: "步枪、机枪和老式高射机枪，风镐、炸药和矿灯，两支矿山救护队，深二百米以下的三层防空巷道。"
+      en: "Rifles, machine guns and old anti-aircraft machine guns, pneumatic drills, explosives and miners' lamps, two mine-rescue teams, and three levels of shelter galleries more than two hundred metres down."
+    notes:
+      zh: "矿工赤卫团由[[poi_bg3kg7]]的矿工、选矿工和住在宿舍区的家属编成，番号沿用高原战争中守矿的那个赤卫团，当年的团政治委员[[per_m3gyy9]]如今是马罗瓦托军区的政治委员。战时它的十几个营要去补满筑垒地域的碉堡，因为矿工会打眼、放炮、支护巷道，挖起工事来比步兵快。团里保留着两支矿山救护队，2041 年西翼透水，救护队在水里泡了两天，把二十九个人带了上来。全区居民每年两次下井演习防空，老人和孩子坐罐笼，年轻人走梯子，全部下完要用五十分钟。"
+      en: "The Miners' Red Guard Regiment is made up of the miners and ore-dressers of the [[poi_bg3kg7]] and the families in the miners' housing, and keeps the name of the regiment that held the mines in the Highland War; its commissar in those days, [[per_m3gyy9]], is now commissar of the Marovato Military District. In war its dozen or more battalions go to fill the bunkers of the fortified area, for miners know how to drill, blast and prop a gallery and dig in faster than infantry. The regiment keeps two mine-rescue teams, which in 2041, when water broke into the west wing, stayed two days in the flood and brought twenty-nine people up. Twice a year the whole district goes down the mine for the air-raid drill, the old and the children in the cage and the young by the ladders, and it takes fifty minutes to get everyone below."
+
+  - id: mil_rf64pk
+    state: div_r9whm0
+    parent: mil_fgvd35
+    type: militia
+    names: {zh: "马罗瓦托钢铁厂赤卫团", en: "Marovato Steelworks Red Guard Regiment"}
+    aliases: {zh: ["钢铁厂赤卫团", "马罗瓦托钢铁联合企业赤卫团"], en: ["Steelworks Red Guard Regiment"]}
+    founded: "2029.04"
+    hq: poi_qz4m0p
+    zone: [div_7cp70j]
+    colour: "#B06A48"
+    strength: 80000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "尼里马米·安德里亚尼里纳", en: "Nirimamy Andrianirina"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "瓦霍阿卡梅纳·拉索阿", en: "Vahoakamena Rasoa"}
+    motto: {zh: "炉火不灭，阵地不丢", en: "The furnace never goes out and the position is never lost"}
+    honours:
+      - {zh: "高原战争英勇劳动奖章（集体授予，2020）", en: "Medal for Valiant Labour in the Highland War (conferred on the works, 2020)"}
+    equipment:
+      zh: "步枪、机枪、迫击炮和 37 毫米高射炮，抢修炉子和铁轨的专业连，自己轧制的碉堡钢板和反坦克桩。"
+      en: "Rifles, machine guns, mortars and 37 mm anti-aircraft guns, specialist companies for repairing furnaces and track, and bunker plate and anti-tank stakes from the works' own mill."
+    notes:
+      zh: "钢铁厂赤卫团是马罗瓦托人数最多的赤卫团，[[poi_qz4m0p]]的每个车间编一个营，家属区的街道另编六个营。高炉停一次火要几个星期才能重新点着，所以赤卫团的头一条任务就是保住炉子：防空演习时别人进洞，看炉的班组留在炉前，头上只有一层自己轧的钢板。战争中一发炮弹打穿了二号高炉的热风管，工人用湿麻袋裹着身子堵了四个小时。停火线碉堡上的钢门和反坦克桩大多出自这里，轧钢车间的赤卫营每年要到前沿去量一次尺寸，坏了的当场换掉。"
+      en: "The Steelworks Red Guard Regiment is the largest in Marovato: each shop of the [[poi_qz4m0p]] forms a battalion and the streets of its housing estates six more. A blast furnace that goes cold takes weeks to relight, so the regiment's first task is to save the furnaces: in an air-raid drill, when others go below, the furnace crews stay at their posts with only a roof of their own steel plate overhead. In the war a shell went through the hot-blast main of No. 2 furnace and the workers, wrapped in wet sacking, kept the hole stopped for four hours. Most of the steel doors and anti-tank stakes of the ceasefire line come from here, and once a year the rolling-mill battalion goes up to the front to measure them and replace the damaged ones on the spot."
+
+  - id: mil_jbyhhf
+    state: div_r9whm0
+    parent: mil_pcptyj
+    type: militia
+    names: {zh: "马罗瓦托市工农赤卫队城乡支队", en: "Town and Country Detachment of the Marovato City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["马罗瓦托城乡支队"], en: ["Marovato Town and Country Detachment"]}
+    founded: "2029.04"
+    hq: div_zq45kf
+    zone: [div_zq45kf, div_qeyjtz, div_h0v711, div_n67zxg]
+    colour: "#E3A97C"
+    strength: 125000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "阿莱克桑德里·马托阿索阿", en: "Aleksandry Matoasoa"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "纳林德拉·拉扎芬博拉", en: "Narindra Razafimbola"}
+    motto: {zh: "城里有灯，路上有人", en: "Lights in the town, people on the road"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2038，全市夜间疏散演习）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2038, for the city's night evacuation exercise)"}
+    equipment:
+      zh: "光荣区赤卫团、安达兰贝草原农庄赤卫团和市内公交、医院的几个赤卫营，步枪和机枪，征用的公共汽车、农庄卡车和马匹，全城的疏散路牌。"
+      en: "The Glory District and Andalambe Grassland Farms Red Guard Regiments and battalions of the city transport and hospitals, with rifles and machine guns, requisitioned buses, farm lorries and horses, and the evacuation signs of the whole city."
+    notes:
+      zh: "城乡支队把市中心的[[div_zq45kf]]和城外的[[div_qeyjtz]]、[[div_h0v711]]、[[div_n67zxg]]编在一起，因为它的主要任务是疏散：一旦开战，光荣区的老人、孩子和病人要在一夜之间撤到草原上的农庄去。每条街道都和一个农庄结成对子，街道知道自己坐哪几辆公共汽车，农庄知道自己要腾出多少张床。2036 年全市夜间演习，头一批车在黑暗里开错了路，支队此后把沿途每个岔路口都涂上了白漆箭头，2038 年再演习时没有一辆车走错，集体得了奖章。[[div_n67zxg]]在停火线边上，那里的连队白天种地，夜里给边防支队当向导，不配重武器，免得给对面开火的借口。"
+      en: "The Town and Country Detachment puts the centre of the city, [[div_zq45kf]], together with [[div_qeyjtz]], [[div_h0v711]] and [[div_n67zxg]] outside it, because its main task is evacuation: if war comes, the old, the children and the sick of Glory District have to be moved to the farms on the grassland in a single night. Every street is paired with a farm; the street knows which buses it will board and the farm how many beds it must clear. In the city's night exercise of 2036 the first buses took a wrong turning in the dark, and since then the detachment has painted white arrows at every fork on the way; when the exercise was held again in 2038 not one bus went astray, and the detachment was given its medal. [[div_n67zxg]] lies along the ceasefire line; the companies there farm by day and guide the border detachment by night, and carry no heavy weapons, so as to give the other side no excuse to fire."
+
+  - id: mil_t05jqm
+    state: div_r9whm0
+    parent: mil_jbyhhf
+    type: militia
+    names: {zh: "光荣区赤卫团", en: "Glory District Red Guard Regiment"}
+    aliases: {zh: ["马罗瓦托光荣区赤卫团"], en: ["Marovato Glory District Regiment"]}
+    founded: "2029.04"
+    hq: div_zq45kf
+    zone: [div_zq45kf]
+    colour: "#D4895A"
+    strength: 78000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "哈辛潘贾·哈贾察拉塔希里", en: "Hasimpanja Hajatsaratahiry"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "叶浩然", en: "Yap Hao Ran"}
+    motto: {zh: "每一扇窗后面都有人", en: "Someone behind every window"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2031，街道防空洞建设）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2031, for its street shelters)"}
+    equipment:
+      zh: "步枪、机枪和火箭筒，楼顶的高射机枪，街道防空洞和沙袋库，医院、印刷厂和公交公司的专业连。"
+      en: "Rifles, machine guns and rocket launchers, anti-aircraft machine guns on the roofs, street shelters and sandbag stores, and specialist companies from the hospital, the printing works and the bus company."
+    notes:
+      zh: "光荣区赤卫团编的是市中心的机关、商店、学校和楼房，人员最杂，也最难集合。它的营按街道划分，每幢楼有一个楼长，楼长手里有一张表，写着谁会包扎、谁会接电线、谁家有缝纫机。高原战争中，区里的居民把临街的窗户都砌成了射击孔，停火后有些人家嫌暗又拆掉了，赤卫团没有强迫，只要求把砖码在楼道里备用。人民军的几个司令部都在城里，团里挑出两个营专门给它们守外围路口。每年 6 月的检阅，光荣区走在最后，队伍里有挂着听诊器的医生，也有推着报纸车的印刷工。"
+      en: "The Glory District Red Guard Regiment takes in the offices, shops, schools and flats of the city centre, the most mixed of the regiments and the hardest to assemble. Its battalions go by street, and every block has a warden with a list of who can dress a wound, who can splice a cable and whose household has a sewing machine. In the Highland War the residents bricked their street windows into loopholes; after the ceasefire some families found it too dark and took the bricks out, and the regiment did not force them, asking only that the bricks be stacked on the landing. Several headquarters of the People's Army are in the city, and two picked battalions guard the crossroads round them. At the June review Glory District marches last, with doctors wearing their stethoscopes and printers pushing a newspaper cart in its ranks."
+
+  - id: mil_346v54
+    state: div_r9whm0
+    parent: mil_jbyhhf
+    type: militia
+    names: {zh: "安达兰贝草原农庄赤卫团", en: "Andalambe Grassland Farms Red Guard Regiment"}
+    aliases: {zh: ["安达兰贝赤卫团"], en: ["Andalambe Red Guard Regiment"]}
+    founded: "2029.04"
+    hq: div_qeyjtz
+    zone: [div_qeyjtz, div_h0v711, div_n67zxg]
+    colour: "#C7A05A"
+    strength: 28000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "金坦加雷纳·托基瓦托马赫法", en: "Kintangarena Tokivatomahefa"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "索阿马拉拉·特罗佐福齐", en: "Soamalala Trozofotsy"}
+    motto: {zh: "草原上藏得下一座城", en: "The grassland can hide a city"}
+    honours:
+      - {zh: "齿轮与稻穗勋章二级（集体授予，2039，储备粮建设）", en: "Order of the Cog and Ear, Second Class (conferred on the regiment, 2039, for its reserve granaries)"}
+    equipment:
+      zh: "步枪、机枪和少量迫击炮，农庄的拖拉机、马匹和瘤牛群，地窖粮仓和给疏散居民准备的帐篷。"
+      en: "Rifles, machine guns and a few mortars, the farms' tractors, horses and zebu herds, underground grain stores, and tents for the evacuated."
+    notes:
+      zh: "草原农庄赤卫团由[[div_qeyjtz]]、[[div_h0v711]]和[[div_n67zxg]]的集体农庄编成，人少地大，一个连往往散在十几公里的草场上，集合靠骑马的通信员和农庄的汽笛。它平时替城里存粮，战时要接下光荣区疏散来的七八万人，每个农庄的地窖里都留着三个月的木薯干和玉米，仓门上写着对口街道的名字。草原无遮无挡，赤卫团学会了用旱季的草给帐篷和卡车做伪装。每年旱季它还要沿停火线后方烧出一条防火带，因为界线那边的一场野火曾在 2034 年烧掉两个农庄的草场。"
+      en: "The Grassland Farms Red Guard Regiment is drawn from the collective farms of [[div_qeyjtz]], [[div_h0v711]] and [[div_n67zxg]]. Its people are few and the land is wide; one company is often scattered over a dozen kilometres of pasture, called together by mounted messengers and the farm siren. In peacetime it stores grain for the city, and in war it would take in the seventy or eighty thousand people evacuated from Glory District: every farm keeps three months of dried cassava and maize underground, with the name of its paired street written on the store door. The grassland has no cover, so the regiment has learned to hide tents and lorries under dry-season grass. Every dry season it also burns a firebreak behind the ceasefire line, since a wildfire from across the line destroyed the pastures of two farms in 2034."
+
+  - id: mil_qhssv5
+    state: div_r9whm0
+    parent: mil_301nag
+    type: militia
+    names: {zh: "安科里卡市工农赤卫队", en: "Ankorika City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["安科里卡市工农赤卫队总队", "安科里卡赤卫队"], en: ["Ankorika Red Guards"]}
+    founded: "2017.10"
+    hq: div_1zgqyc
+    zone: [div_1zgqyc]
+    colour: "#E39B6B"
+    strength: 230000
+    commander:
+      title: {zh: "总队长", en: "Commander"}
+      name: {zh: "齐拉维纳·安德里安波扎卡", en: "Tsilavina Andriampozaka"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar of the Command"}
+        name: {zh: "斯韦特拉娜·拉贝科托德拉", en: "Svetlana Rabekotodera"}
+      - title: {zh: "参谋长", en: "Chief of Staff of the Command"}
+        name: {zh: "乔里·拉乔尼里纳", en: "Jory Rajaonirina"}
+    motto: {zh: "南边的门，我们自己看", en: "We mind the southern gate ourselves"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2020，援助物资转运）", en: "Order of the Red Banner of Labour (conferred on the command, 2020, for forwarding aid supplies)"}
+      - {zh: "齿轮与稻穗勋章一级（集体授予，2036，港口坑道工程）", en: "Order of the Cog and Ear, First Class (conferred on the command, 2036, for the port tunnels)"}
+    equipment:
+      zh: "港口、罐头厂、沿海经济区和甘蔗农庄的赤卫营，步枪、机枪和老式高射炮，渔船改的巡逻船，以及挖进海边山坡里的防空洞和仓库。"
+      en: "The red guard battalions of the port, the cannery, the coastal economic zone and the cane farms, with rifles, machine guns and old anti-aircraft guns, fishing boats turned into patrol craft, and shelters and stores dug into the hills by the sea."
+    notes:
+      zh: "安科里卡市工农赤卫队守最南面的港口、铁路和通往马索沃利的口岸。2017 年大分裂时，港区的工人赤卫队占了警察局，把枪发给码头工人，几天后控制了全城，这支队伍就是总队的前身。高原战争中前线在北面，安科里卡没有挨过炮，总队管的是兄弟国家运来的物资，三年里从口岸往前线转运，没有丢过一车。[[per_2dy1tq]] 2031 至 2038 年任总队长，留下了「少打靶、多挖洞」的规矩和港口后山的四十几条坑道。如今总队的难题在沿海经济区：外资厂的工人流动快，名册年年要重抄。"
+      en: "The Ankorika City Red Guards keep the country's southernmost port, its railway and the crossing to Masovoly. In the Sundering of 2017 the workers' red guard of the harbour quarter seized the police station, handed its rifles to the dockers and within days held the whole city; that force was the start of the command. In the Highland War the front was far to the north and Ankorika was never shelled; the command looked after the supplies that came from the fraternal state, forwarding them from the crossing to the front for three years without losing a load. [[per_2dy1tq]], its commander from 2031 to 2038, left it the rule 'shoot less, dig more' and some forty tunnels in the hill behind the port. Its trouble today is the coastal economic zone, where workers in the foreign factories come and go so fast that the rolls have to be copied out afresh every year."
+
+  - id: mil_xhs612
+    state: div_r9whm0
+    parent: mil_qhssv5
+    type: militia
+    names: {zh: "安科里卡市工农赤卫队港口支队", en: "Harbour Detachment of the Ankorika City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["安科里卡港口支队"], en: ["Ankorika Harbour Detachment"]}
+    founded: "2029.04"
+    hq: div_80g9a0
+    zone: [div_80g9a0, div_rfc3cw]
+    colour: "#B8563F"
+    strength: 132000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "阿纳托利·沃拉沃阿汉吉", en: "Anatoly Volavoahangy"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "沃尼索阿·法诺梅赞巴洛哈", en: "Vonisoa Fanomezambaloha"}
+    motto: {zh: "船来有人接，敌来有人打", en: "Ships are met, and so are enemies"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2035，港口坑道竣工）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2035, on completing the port tunnels)"}
+    equipment:
+      zh: "维纳宁贝区和沿海经济区两个赤卫团，码头和铁路的专业连，高射机枪、旧探照灯和十二条渔船，后山坑道里的弹药和粮食。"
+      en: "The Vinanimbe District and Coastal Economic Zone Red Guard Regiments and specialist companies of the docks and railway, with anti-aircraft machine guns, old searchlights and twelve fishing boats, and ammunition and grain in the tunnels of the hill behind."
+    notes:
+      zh: "港口支队管老城、港口和海边的[[bld_hrv8kq]]，全市一多半赤卫队员在它的名册上。它和边防部队的海岸巡逻大队分工清楚：[[poi_qq4dym]]的巡逻艇管海面，支队管岸上，渔民看见生面孔的船先敲钟，再打电话。支队的老底子是 2017 年占领警察局的港区赤卫队，新底子是经济区里几万名年轻的外资厂工人，两拨人口味不同，老码头工人嫌年轻人操练时看手表，年轻人嫌老人总讲同一个故事。每年两次防空演习，支队要把老城四条街的居民送进港口后山的坑道，要求二十分钟关门。"
+      en: "The Harbour Detachment covers the old town, the port and the [[bld_hrv8kq]] along the shore, and has more than half the city's red guards on its rolls. It divides the work plainly with the border force's coastal patrol battalion: the patrol boats at [[poi_qq4dym]] have the sea and the detachment has the shore, and a fisherman who sees a strange boat rings the bell first and telephones afterwards. Its old core is the harbour red guard that took the police station in 2017 and its new one the tens of thousands of young workers of the foreign factories in the zone. The two do not always get on: the old dockers complain that the young look at their watches during drill, and the young that the old always tell the same story. Twice a year, in the air-raid drill, the detachment has to get four streets of the old town into the tunnels behind the port and shut the doors within twenty minutes."
+
+  - id: mil_n68hn6
+    state: div_r9whm0
+    parent: mil_xhs612
+    type: militia
+    names: {zh: "维纳宁贝区赤卫团", en: "Vinanimbe District Red Guard Regiment"}
+    aliases: {zh: ["安科里卡维纳宁贝区赤卫团"], en: ["Ankorika Vinanimbe Regiment"]}
+    founded: "2029.04"
+    hq: div_80g9a0
+    zone: [div_80g9a0]
+    colour: "#9A3F38"
+    strength: 66000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "法赫尼纳·拉贝拉尼特拉", en: "Fahenina Rabelanitra"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "凯利拉扎纳·博洛瓦维", en: "Kelirazana Bolovavy"}
+    motto: {zh: "钟一响，街就空", en: "The bell rings and the street is empty"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2044，老城大火扑救）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2044, for fighting the old-town fire)"}
+    equipment:
+      zh: "步枪、机枪和高射机枪，十二条渔船，架桥和修路的铁路连，罐头厂的食品储备，每条街一口铜钟。"
+      en: "Rifles, machine guns and anti-aircraft machine guns, twelve fishing boats, a railway company that can bridge and mend track, the cannery's food reserve, and a bronze bell in every street."
+    notes:
+      zh: "维纳宁贝区赤卫团守安科里卡的老城，按码头、火车站、罐头厂和街道编成二十来个营。它最看重两处地方，一处是[[bld_ppdq51]]，战时全城的口粮要靠它的库存撑一个月；一处是火车站外的高架桥，桥一断，通往北方的铁路就断了，所以赤卫团的铁路连每年要练一次在夜里用枕木和工字钢搭便桥，最快的一次用了六个小时。老城巷子窄，汽车开不进来，团里就用渔民的老办法，每条街挂一口钟，敲法不同，分别表示空袭、火灾和解除警报，孩子上小学之前就都会听。"
+      en: "The Vinanimbe District Red Guard Regiment guards the old town of Ankorika with some twenty battalions drawn from the docks, the railway station, the cannery and the streets. Two places matter to it most. One is the [[bld_ppdq51]], whose stocks would have to feed the city for a month in war; the other is the viaduct outside the station, for if it goes the railway to the north goes with it, and once a year the regiment's railway company practises throwing up a temporary bridge of sleepers and steel joists by night, its best time being six hours. The lanes of the old town are too narrow for cars, so the regiment uses the fishermen's old method: a bell in every street, rung one way for a raid, another for a fire and another for the all-clear, which children know before they start school."
+
+  - id: mil_y41a9b
+    state: div_r9whm0
+    parent: mil_xhs612
+    type: militia
+    names: {zh: "安科里卡沿海经济区赤卫团", en: "Ankorika Coastal Economic Zone Red Guard Regiment"}
+    aliases: {zh: ["沿海经济区赤卫团", "塞拉南包区赤卫团"], en: ["Coastal Economic Zone Regiment"]}
+    founded: "2043.03"
+    hq: div_rfc3cw
+    zone: [div_rfc3cw]
+    colour: "#D67F5B"
+    strength: 44000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "韦拉·埃林巴托曼贾卡", en: "Vera Herimbatomanjaka"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "钟伟光", en: "Chung Vui Kong"}
+    motto: {zh: "流水线上也有哨兵", en: "Sentries on the assembly line too"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2047，电子厂火灾扑救）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2047, for fighting the electronics-works fire)"}
+    equipment:
+      zh: "步枪集中锁在三座区武器库里，厂区只放训练枪、灭火器和急救箱，合资企业赤卫连另有对讲机和叉车。"
+      en: "Rifles locked in three district armouries, with only training rifles, fire extinguishers and first-aid kits kept in the factories; the joint-venture companies also have walkie-talkies and fork-lift trucks."
+    notes:
+      zh: "沿海经济区赤卫团是全国最年轻的赤卫团，2043 年按总指挥[[per_nmqazf]]的命令组建，把[[bld_hrv8kq]]里合资企业新设的赤卫连和[[div_rfc3cw]]原有的街道营编到一起。外方经理起初不肯让工人在上班时间操练，谈了一年，最后定下每月两个下午，工资由厂里和区里各出一半。枪不许进厂，统一锁在区武器库，厂里练的是灭火、急救和疏散。工人多是农庄来的姑娘和小伙子，做满两年就换厂，赤卫团因此学会了用工牌号点名。区里的人说它打仗未必行，救火倒是全市最快的。"
+      en: "The Coastal Economic Zone Red Guard Regiment is the youngest in the country, formed in 2043 on the order of the Commander-in-Chief, [[per_nmqazf]], from the new red guard companies of the joint ventures in the [[bld_hrv8kq]] and the older street battalions of [[div_rfc3cw]]. The foreign managers at first would not let workers drill in working hours; after a year of talks it was settled at two afternoons a month, the factory and the district each paying half the wages. No rifles are allowed in the factories and all are locked in the district armouries; what is practised there is fire-fighting, first aid and evacuation. Most of the workers are girls and boys from the farms who change factories after two years, so the regiment has learned to call its rolls by works-pass number. People in the district say it may not be much in a fight, but it is the quickest in the city to a fire."
+
+  - id: mil_kw3y7k
+    state: div_r9whm0
+    parent: mil_qhssv5
+    type: militia
+    names: {zh: "安科里卡市工农赤卫队边区支队", en: "Border Country Detachment of the Ankorika City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["安科里卡边区支队"], en: ["Ankorika Border Country Detachment"]}
+    founded: "2029.04"
+    hq: div_shxtbv
+    zone: [div_shxtbv, div_kg3j29, div_7t5xqz]
+    colour: "#CDA24B"
+    strength: 58000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "齐里·韦洛凯利", en: "Tsiry Velokely"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "菲德利·扎菲卡博", en: "Fidely Zafikabo"}
+    motto: {zh: "甘蔗地到国界，一路有岗", en: "Posts all the way from the cane to the border"}
+    honours:
+      - {zh: "劳动红旗勋章（集体授予，2040，风暴后抢修铁路）", en: "Order of the Red Banner of Labour (conferred on the detachment, 2040, for reopening the railway after the storm)"}
+    equipment:
+      zh: "安察哈法里甘蔗农庄和友谊铁路两个赤卫团，海边几个村的独立赤卫营，步枪、机枪和迫击炮，甘蔗小火车、拖拉机和砍刀。"
+      en: "The Antsahafary Cane Farms and Friendship Railway Red Guard Regiments and separate battalions of the seaside villages, with rifles, machine guns and mortars, the narrow-gauge cane trains, tractors and machetes."
+    notes:
+      zh: "边区支队管安科里卡城外的三个地区，从[[div_shxtbv]]的甘蔗田一直到[[div_kg3j29]]的国界。它的邻居不少：第 5 摩托化步兵师的部队驻在友谊地区，海军岸防导弹旅的南部导弹群在[[div_7t5xqz]]，边防支队守着口岸，赤卫队员给他们种菜、修路、看夜，也替他们把不该问的话挡回去。支队里真正忙的时候是榨季，从 6 月到 11 月，甘蔗要抢运，训练一律停掉，只留夜哨。2040 年热带风暴冲垮了铁路路基，支队用甘蔗小火车运石头，十一天就恢复了通车。"
+      en: "The Border Country Detachment covers the three rural districts outside Ankorika, from the cane fields of [[div_shxtbv]] to the frontier at [[div_kg3j29]]. It has many neighbours: units of the 5th Motor Rifle Division are quartered in Friendship, the southern missile group of the navy's coastal missile brigade is at [[div_7t5xqz]], and the border detachment holds the crossing. The red guards grow vegetables for them, mend their roads, keep watch at night and turn away questions that ought not to be asked. The detachment's truly busy time is the crushing season, June to November, when the cane cannot wait and all training stops except the night watch. In 2040 a tropical storm washed out the railway embankment, and the detachment carried stone on the cane trains and had the line open again in eleven days."
+
+  - id: mil_51my8c
+    state: div_r9whm0
+    parent: mil_kw3y7k
+    type: militia
+    names: {zh: "安察哈法里甘蔗农庄赤卫团", en: "Antsahafary Cane Farms Red Guard Regiment"}
+    aliases: {zh: ["安察哈法里赤卫团"], en: ["Antsahafary Red Guard Regiment"]}
+    founded: "2029.04"
+    hq: bld_nrkmka
+    zone: [div_shxtbv]
+    colour: "#E2BC5E"
+    strength: 30000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "沃卡措阿·沃希齐奥里", en: "Vokatsoa Vohitsiory"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "维克托里·拉科通巴托", en: "Viktory Rakotombato"}
+    motto: {zh: "砍刀先磨快，枪再擦亮", en: "Sharpen the machete first, then clean the rifle"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2038，蔗田火灾扑救）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2038, for fighting the cane-field fire)"}
+    equipment:
+      zh: "步枪、机枪和迫击炮，每人一把砍刀，九台甘蔗小火车头和两百多节敞车，制糖厂的消防队和蛇伤急救箱。"
+      en: "Rifles, machine guns and mortars, a machete for everyone, nine narrow-gauge cane engines and more than two hundred open wagons, the sugar mill's fire brigade and snakebite kits."
+    notes:
+      zh: "甘蔗农庄赤卫团由[[div_shxtbv]]各农庄的砍蔗工和[[bld_nrkmka]]的工人编成。甘蔗长到两人多高，外人走进去就辨不清方向，赤卫团把这当成自己的阵地，在蔗田里留出只有本地人认得的暗道，军训时让第 5 摩托化步兵师的侦察兵进来找人，找不到的要请客吃饭。旱季最怕火，2038 年一个火星烧掉三百公顷，糖厂的锅炉工和砍蔗工一起砍出隔离带，保住了厂房。团里的枪伤多年没有一例，蛇伤倒是每年十几起，所以每个排都有一个会打血清的卫生员。"
+      en: "The Cane Farms Red Guard Regiment is made up of the cane-cutters of [[div_shxtbv]] and the workers of the [[bld_nrkmka]]. The cane grows to more than twice a man's height, and an outsider who walks into it soon loses all direction. The regiment counts this as its own ground and leaves hidden lanes only local people know; at training it invites the scouts of the 5th Motor Rifle Division in to look for its people, and those who fail to find them buy the dinner. In the dry season the fear is fire: in 2038 one spark burned three hundred hectares, and the mill's boilermen and the cutters together hacked out the break that saved the buildings. The regiment has not had a gunshot wound for years but has a dozen snakebites annually, so every platoon has an orderly who can give the serum."
+
+  - id: mil_g7mrt5
+    state: div_r9whm0
+    parent: mil_kw3y7k
+    type: militia
+    names: {zh: "友谊铁路赤卫团", en: "Friendship Railway Red Guard Regiment"}
+    aliases: {zh: ["安科里卡友谊铁路赤卫团"], en: ["Ankorika Friendship Railway Regiment"]}
+    founded: "2029.04"
+    hq: div_kg3j29
+    zone: [div_kg3j29]
+    colour: "#A8803A"
+    strength: 14000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "塔希里哈里·拉尼扎沃纳", en: "Tahirihary Lanizavona"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "罗扎·拉科托塔菲塔", en: "Roza Rakototafita"}
+    motto: {zh: "道钉一颗不少", en: "Not one spike missing"}
+    honours:
+      - {zh: "高原战争英勇劳动奖章（集体授予，2020，护路）", en: "Medal for Valiant Labour in the Highland War (conferred on the line guards, 2020)"}
+      - {zh: "人民友谊勋章（集体授予，2039）", en: "Order of Friendship of Peoples (conferred on the regiment, 2039)"}
+    equipment:
+      zh: "步枪和轻机枪，手摇轨道车、起道机和备用钢轨，沿线三十一座道班房，口岸货场的吊车。"
+      en: "Rifles and light machine guns, hand-pumped rail trolleys, track jacks and spare rail, thirty-one gangers' huts along the line, and the cranes of the crossing's goods yard."
+    notes:
+      zh: "友谊铁路赤卫团由[[div_kg3j29]]的养路工、装卸工和沿线村民编成，守着通往马索沃利的铁路和口岸货场。车厢由边防支队的人检查，赤卫团只管路基、桥涵和货场，两家在一间食堂吃饭。它的前身是高原战争中的护路队，那三年援助物资从这条单线上过，护路队员每人包两公里，昼夜来回走，用耳朵贴着钢轨听车。如今每座道班房里还挂着当年的巡道牌。对面的赤卫队员走路要排队，这边的人散着走，换枕木时两边隔着界桩干活，彼此点头，不说话。"
+      en: "The Friendship Railway Red Guard Regiment is drawn from the track gangers, loaders and trackside villagers of [[div_kg3j29]], and guards the railway to Masovoly and the goods yard at the crossing. The wagons are searched by the border detachment; the regiment has only the embankment, the bridges and culverts and the yard, and the two eat in the same canteen. It descends from the line guards of the Highland War: for those three years aid came over this single track, and each man had two kilometres to walk up and down by day and night, listening for trains with an ear to the rail. The patrolman's tallies of those years still hang in every ganger's hut. Across the border the red guards walk in file, on this side they stroll, and when sleepers are changed the two work either side of the boundary post, nodding but not speaking."
+
+  - id: mil_90rvy6
+    state: div_r9whm0
+    parent: mil_301nag
+    type: militia
+    names: {zh: "察拉沃卡市工农赤卫队", en: "Tsaravoka City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["察拉沃卡市工农赤卫队总队", "察拉沃卡赤卫队"], en: ["Tsaravoka Red Guards"]}
+    founded: "2017.10"
+    hq: div_xvdp2k
+    zone: [div_xvdp2k]
+    colour: "#B5563A"
+    strength: 170000
+    commander:
+      title: {zh: "总队长", en: "Commander"}
+      name: {zh: "尼林加里·洛万帕尼洛", en: "Niringary Lovampanilo"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar of the Command"}
+        name: {zh: "坦泰利·哈贾塔尼诺梅纳", en: "Tantely Hajataninomena"}
+      - title: {zh: "参谋长", en: "Chief of Staff of the Command"}
+        name: {zh: "皮奥特拉·扎菲拉瓦", en: "Piotra Zafilava"}
+    motto: {zh: "灯塔亮着，北方就醒着", en: "While the lighthouse burns, the north is awake"}
+    honours:
+      - {zh: "高原战争英勇劳动奖章（集体授予，2020，守卫北部海岸）", en: "Medal for Valiant Labour in the Highland War (conferred on the command, 2020, for guarding the northern coast)"}
+      - {zh: "齿轮与稻穗勋章二级（集体授予，2038，雷达站山路修建）", en: "Order of the Cog and Ear, Second Class (conferred on the command, 2038, for building the radar station road)"}
+    equipment:
+      zh: "渔港、机关、丁香园和山地林场的赤卫营，步枪、机枪和老式高射机枪，渔船上的电台，晒场的铜钟，丁香仓库底下的防空洞。"
+      en: "The red guard battalions of the fishing port, the offices, the clove groves and the mountain forests, with rifles, machine guns and old anti-aircraft machine guns, radios on the fishing boats, the bells of the drying yards, and shelters under the clove warehouse."
+    notes:
+      zh: "察拉沃卡市工农赤卫队是五个市总队里人数最少的，十七万人散在全国最北的两万平方公里上。它的前身是 2017 年渔业公司和丁香合作社的工人赤卫队，高原战争中前线在南边，这里没有打过仗，农庄赤卫营守着灯塔和电台过了三年。如今它最要紧的任务是给[[poi_f0xxc3]]守山路，战时还要在一夜之间把渔船散到背风的小湾里。训练看海也看花：八月船队出不了海，正好集中操练；采丁香的几个星期谁也叫不来，总队索性放假。[[per_j7f3xb]] 2028 至 2036 年在这里当政治委员。人手一年比一年紧，年轻人跟船出海不回来，名册上的名字要到第三年才许划掉。"
+      en: "The Tsaravoka City Red Guards are the smallest of the five city commands, 170,000 people scattered over 20,000 square kilometres in the far north of the country. They go back to the workers' red guards of the fishing company and the clove co-operative in 2017. The front in the Highland War was away to the south and there was no fighting here; the farm battalion spent the three years guarding the lighthouses and the radio station. The command's most pressing duty now is to hold the mountain road to the [[poi_f0xxc3]], and in war it must also scatter the fishing boats among the sheltered coves in a single night. Its training follows the sea and the blossom. In August, when the fleet cannot sail, everyone is called in to drill; in the weeks of the clove harvest nobody will come, so the command simply gives them leave. [[per_j7f3xb]] was its commissar from 2028 to 2036. Hands grow fewer every year, for the young go to sea and do not come back, and a name may be struck off the rolls only in the third year."
+
+  - id: mil_d0e6f1
+    state: div_r9whm0
+    parent: mil_90rvy6
+    type: militia
+    names: {zh: "察拉沃卡市工农赤卫队城港支队", en: "Town and Harbour Detachment of the Tsaravoka City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["察拉沃卡城港支队"], en: ["Tsaravoka Town and Harbour Detachment"]}
+    founded: "2029.04"
+    hq: div_8mws9m
+    zone: [div_8mws9m, div_9zvknx]
+    colour: "#D9704F"
+    strength: 95000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "格莱比·埃林灿巴特拉", en: "Gleby Herintsambatra"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "瓦伦蒂娜·安蒂特拉瓦里", en: "Valentina Antitravary"}
+    motto: {zh: "船散得开，人聚得拢", en: "Boats that can scatter, people who can gather"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2041，台风撤离）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2041, for the typhoon evacuation)"}
+    equipment:
+      zh: "先锋区和渔民区两个赤卫团，冷库、车队和学校的专业连，高射机枪和旧探照灯，八十多条编了号的渔船和一百二十辆运丁香的卡车。"
+      en: "The Pioneer District and Fishermen's District Red Guard Regiments and specialist companies of the cold store, the lorry fleet and the schools, with anti-aircraft machine guns and old searchlights, more than eighty numbered fishing boats and 120 clove lorries."
+    notes:
+      zh: "城港支队把台地上的[[div_8mws9m]]和海湾边的[[div_9zvknx]]编在一起。两个区只隔一道坡，脾气却不同：坡上的人按钟点上班，坡下的人按潮水出门，合练的时间每次都要争。2029 年编成以后，支队定下以潮汐表为准，机关干部因此常在凌晨三点集合。它的战时计划只有两页纸：船散到二十三个小湾，冷库的鱼分给各院，卡车装上老人和孩子沿北方公路开进丁香谷。2041 年台风登陆，计划头一回真用上了，四个钟头撤出一万九千人，码头冲垮了一半，没有死人。"
+      en: "The Town and Harbour Detachment joins [[div_8mws9m]] on its terrace with [[div_9zvknx]] by the bay. Only a slope lies between the two districts, but their habits differ: those above go to work by the clock and those below by the tide, and the hour of every joint drill had to be fought over. When the detachment was formed in 2029 it settled on the tide table, and so office staff often find themselves on parade at three in the morning. Its plan for war covers two sheets of paper. The boats go to twenty-three coves, the fish in the cold store is shared out among the yards, and the lorries take the old and the children down the North Road into Clove Valley. The typhoon of 2041 was the first time it was used in earnest: 19,000 people were moved in four hours, and though half the quay was washed away nobody died."
+
+  - id: mil_jy1fer
+    state: div_r9whm0
+    parent: mil_d0e6f1
+    type: militia
+    names: {zh: "察拉沃卡先锋区赤卫团", en: "Tsaravoka Pioneer District Red Guard Regiment"}
+    aliases: {zh: ["察拉沃卡城区赤卫团"], en: ["Tsaravoka Town Regiment"]}
+    founded: "2029.04"
+    hq: div_8mws9m
+    zone: [div_8mws9m]
+    colour: "#E58E63"
+    strength: 48000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "法拉马拉拉·沃罗贝", en: "Faramalala Vorobe"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "夫拉迪米里·安德里安巴托索阿", en: "Vladimiry Andriambatosoa"}
+    motto: {zh: "公路从这里开始，防线也从这里开始", en: "The road begins here, and so does the defence"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2034，丁香仓库防空洞）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2034, for the shelter under the clove warehouse)"}
+    equipment:
+      zh: "步枪、机枪和屋顶上的高射机枪，运输队的卡车，国营食堂的行军锅，丁香仓库底下能容六千人的防空洞。"
+      en: "Rifles and machine guns, anti-aircraft machine guns on the roofs, the lorries of the transport depot, the field kitchens of the state canteen, and a shelter for six thousand under the clove warehouse."
+    notes:
+      zh: "先锋区赤卫团由市里的机关、学校、运输队和[[poi_c32a19]]收购总站的职工编成。北方公路从区里那块水泥里程碑起算，团里最得用的是汽车营，司机们常年跑沃希马希和马罗瓦托，哪座桥过不了重车，比军区的地图记得准。丁香仓库底下的防空洞是 2033 年挖的，平时借给合作社堆麻袋，所以演习时一万多人坐在丁香味里，有人头晕，有人说治好了牙疼。团部要求每家在床下备一只包袱，里面放毯子、水壶和三天的干粮，检查时常常发现干粮已经被孩子吃了。"
+      en: "The Pioneer District Red Guard Regiment is made up of the city's offices, schools and transport depot and the staff of the main buying station of the [[poi_c32a19]]. The North Road is measured from the concrete milestone in the district, and the regiment's most useful unit is its motor battalion: the drivers run to Vohimahy and Marovato all year round and know better than the army's maps which bridge will not bear a heavy lorry. The shelter under the clove warehouse was dug in 2033. The co-operative borrows it for stacking sacks, so that in a drill thousands of people sit in the smell of cloves, which makes some of them dizzy and, others say, cures toothache. Every household must keep a bundle under the bed with a blanket, a water bottle and three days' dry food. Inspectors often find that the children have eaten the food."
+
+  - id: mil_6a5bqj
+    state: div_r9whm0
+    parent: mil_d0e6f1
+    type: militia
+    names: {zh: "察拉沃卡渔民区赤卫团", en: "Tsaravoka Fishermen's District Red Guard Regiment"}
+    aliases: {zh: ["察拉沃卡渔港赤卫团"], en: ["Tsaravoka Fishing Port Regiment"]}
+    founded: "2029.04"
+    hq: div_9zvknx
+    zone: [div_9zvknx]
+    colour: "#8E3F38"
+    strength: 36000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "沃拉蒂亚纳·拉科托尼里纳", en: "Volatiana Rakotonirina"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "塔蒂亚娜·拉科托扎菲", en: "Tatiana Rakotozafy"}
+    motto: {zh: "网收得回，人也要回得来", en: "The net comes home, and so must the crew"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2036，海上救护）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2036, for rescue at sea)"}
+    equipment:
+      zh: "步枪和轻机枪，八十多条渔船上的电台和信号旗，两支海上救护队，码头的吊车，补网的麻绳和伪装网。"
+      en: "Rifles and light machine guns, radios and signal flags on more than eighty fishing boats, two sea-rescue teams, the cranes of the quay, and rope and camouflage nets made in the net yard."
+    notes:
+      zh: "渔民区赤卫团由国营船队的船员、冷库工人和岸上的家属编成，每条船是一个班，船长就是班长。船员出海时名册上的人只剩一半，所以岸上的营大半是女人，码头的高射机枪也由补网的妇女操作。团部同边防支队的渔民区海岸地段隔着一堵墙，两家的差事却容易打架：边防点人数，赤卫团救人，少一个人回来，先问话还是先出海找，吵过不止一次。2035 年 8 月一名飞行员在外海跳伞，是团里的船把他捞起来的。船员俱乐部墙上有一张没有回来的人的名单，团部不承认，也没有摘。"
+      en: "The Fishermen's District Red Guard Regiment is formed from the crews of the state fleet, the cold-store workers and the families ashore. Each boat is a section and its skipper the section leader. When the fleet is out only half of the names on the rolls are left, so the battalions ashore are mostly women, and the anti-aircraft machine guns on the quay are manned by the net-menders. A single wall divides its headquarters from the border detachment's Fishermen's District Coast Sector, and the two services easily collide: the border troops count heads and the regiment saves lives, and when a man is missing they have quarrelled more than once over whether to question the crew first or go out and look. In August 2035, when a pilot ejected over the open sea, it was one of the regiment's boats that picked him up. On the wall of the seamen's club hangs a list of those who did not come back. The regiment does not recognise it, and has not taken it down."
+
+  - id: mil_9syn70
+    state: div_r9whm0
+    parent: mil_90rvy6
+    type: militia
+    names: {zh: "察拉沃卡市工农赤卫队山谷支队", en: "Valley and Mountain Detachment of the Tsaravoka City Workers' and Peasants' Red Guards"}
+    aliases: {zh: ["察拉沃卡山谷支队"], en: ["Tsaravoka Valley and Mountain Detachment"]}
+    founded: "2029.04"
+    hq: div_6t7esv
+    zone: [div_6t7esv, div_y6b5xw, div_p6kt1j]
+    colour: "#7E8F4A"
+    strength: 58000
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "蒂莫费伊·拉科托瓦托托基", en: "Timofey Rakotovatotoky"}
+    offices:
+      - title: {zh: "支队政治委员", en: "Political Commissar of the Detachment"}
+        name: {zh: "沃尼哈里·安德里安措罗纳", en: "Vonihary Andriantsorona"}
+    motto: {zh: "山路通，雷达就看得见", en: "While the road is open, the radar can see"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2039，雷达站山路抢修）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2039, for repairs to the radar station road)"}
+    equipment:
+      zh: "丁香谷和马罗卡北坡两个赤卫团，坦佐纳岬角的四个独立赤卫营，步枪、机枪和少量迫击炮，骡队、拖拉机和修路的石料场。"
+      en: "The Clove Valley and Maroka North Slope Red Guard Regiments and four separate battalions on the Tanjona cape, with rifles, machine guns and a few mortars, mule trains, tractors and quarries for road stone."
+    notes:
+      zh: "山谷支队管城外的三个地区，从[[div_y6b5xw]]的岬角到[[div_p6kt1j]]的山顶，南北要走四天。它的正经差事是修路：通往[[poi_f0xxc3]]的盘山路每年雨季要断几回，支队的石料场就设在半山，路一断，附近三个生产队放下手里的活上去填。2033 年 11 月雷达站停电四十分钟，支队的骡队连夜驮着柴油上山，走到时灯已经亮了，这趟白跑的路后来却写进了预案。坦佐纳的四个营直属支队，守灯塔外圈和岬角上的淡水泉，渔家的人撑船去点名。各地区的方言有别，支队的命令一律用短句，免得传到山里变了样。"
+      en: "The Valley and Mountain Detachment covers the three districts outside the town, from the cape of [[div_y6b5xw]] to the heights of [[div_p6kt1j]], four days' walk from end to end. Its everyday business is the road. The hairpins up to the [[poi_f0xxc3]] are cut several times every rainy season, and the detachment keeps its quarry halfway up; when the road goes, the three nearest production teams put down their work and go up to fill it. In November 2033, when the radar station lost power for forty minutes, the detachment's mules set off by night with diesel for the generators. The lights were on again before they arrived, but the wasted journey has since been written into the standing plan. The four Tanjona battalions come directly under the detachment and guard the outer ring of the lighthouse and the freshwater springs on the cape; the officer who calls the roll there goes round by boat. Speech differs from district to district, so orders are kept to short sentences, lest they change on the way into the hills."
+
+  - id: mil_ttdess
+    state: div_r9whm0
+    parent: mil_9syn70
+    type: militia
+    names: {zh: "察拉沃卡丁香谷赤卫团", en: "Tsaravoka Clove Valley Red Guard Regiment"}
+    aliases: {zh: ["丁香谷农庄赤卫团"], en: ["Clove Valley Farms Regiment"]}
+    founded: "2029.04"
+    hq: div_6t7esv
+    zone: [div_6t7esv]
+    colour: "#A9B45C"
+    strength: 34000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "纳塔萨·拉沃拉扎纳", en: "Natasa Ravaorazana"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "法利·尼赫维特拉", en: "Faly Nihevitra"}
+    motto: {zh: "花蕾要摘，岗也要站", en: "Buds to pick and posts to stand"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2037，蒸馏厂灭火）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2037, for fighting the distillery fire)"}
+    equipment:
+      zh: "步枪和机枪，生产队的铜钟和竹梯，丁香油蒸馏厂的储油罐，仓库楼上给城里疏散居民留的一万张草席。"
+      en: "Rifles and machine guns, the bells and bamboo ladders of the production teams, the tanks of the clove-oil distillery, and ten thousand straw mats in the warehouse lofts for people evacuated from the town."
+    notes:
+      zh: "丁香谷赤卫团以生产队为连，晒场就是操场，记工员兼管花名册。高原战争中的农庄赤卫营出自这里，[[per_j7f3xb]]当过它的政治指导员。山谷平时向城里借人采花，战时反过来要收留城里的人，所以每家仓库楼上都码着草席，草席却总被采花的短工睡旧了。团里每个连有一名接骨老人，算军医，领一份误工分。蒸馏厂的储油罐最怕火，2037 年旱季一只罐子烧起来，两个连用湿麻袋和沙土压了一夜，满谷的香味三天没有散。近年让社员在自留地上种香草，站岗的人盯着自家的香草荚，比盯公路用心。"
+      en: "In the Clove Valley Red Guard Regiment a production team is a company, the drying yard is the parade ground, and the clerk who records work points keeps the roll. The farm battalion of the Highland War came from here, and [[per_j7f3xb]] was its political instructor. In ordinary years the valley borrows hands from the town to pick cloves; in war it would take in the people of the town, and so straw mats are stacked in the loft of every warehouse, though the harvest hands always wear them out. Each company has its old bonesetter, who counts as a medical officer and is credited with the working days lost. Fire is the great fear at the distillery. In the dry season of 2037 one of the tanks caught, and two companies spent the night smothering it with wet sacks and earth; the scent hung over the whole valley for three days. Now that members may grow vanilla on their private plots, sentries watch their own pods with more care than the road."
+
+  - id: mil_98btv9
+    state: div_r9whm0
+    parent: mil_9syn70
+    type: militia
+    names: {zh: "察拉沃卡马罗卡北坡赤卫团", en: "Tsaravoka Maroka North Slope Red Guard Regiment"}
+    aliases: {zh: ["北坡山地赤卫团"], en: ["Maroka North Slope Regiment"]}
+    founded: "2029.04"
+    hq: div_p6kt1j
+    zone: [div_p6kt1j]
+    colour: "#5F7D5A"
+    strength: 14000
+    commander:
+      title: {zh: "团长", en: "Regiment Commander"}
+      name: {zh: "佐基·拉洪科", en: "Zoky Rahonko"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regiment Commander"}
+        name: {zh: "海因戈蒂亚纳·隆巴", en: "Haingotiana Lomba"}
+    motto: {zh: "山不说话，人要说话", en: "The mountain keeps silent; people must report"}
+    honours:
+      - {zh: "工农赤卫队功绩奖章（集体颁发，2042，雪灾救援）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2042, for relief in the great snow)"}
+    equipment:
+      zh: "步枪和猎枪，骡队、牛角号和信号火堆，林场的油锯，岩洞里的土豆和药材，三十七座山口木屋。"
+      en: "Rifles and hunting guns, mule trains, ox horns and signal fires, the chain saws of the state forest, potatoes and medicinal herbs in caves, and thirty-seven huts on the passes."
+    notes:
+      zh: "北坡赤卫团只有一万四千人，守着近一万平方公里的山。电话线进不了多数村子，消息靠牛角号和山头的火堆往下传，从最远的村子到山脚的镇子要传九次，快时四十分钟。团里的人多是牧民、伐木工和留在家里的老人，年轻人服完兵役大多进了城，五十岁以上的占了将近一半。人民军的巡逻队在山里堵翻山找船的人，由赤卫团出向导，可是向导带的路常常绕远，村里人都知道，没有谁去说。2042 年大雪封山，团里分成两百个小组挨家送土豆和柴火，十二天里只冻死了一位独居的老人，团长至今记着他的名字。"
+      en: "The North Slope Red Guard Regiment has only 14,000 people for nearly 10,000 square kilometres of mountain. The telephone does not reach most villages, and news comes down by ox horn and hilltop fire; from the farthest village to the town at the foot it is passed on nine times, in forty minutes at best. Its members are mostly herders, woodcutters and the old who have stayed at home, for the young tend to settle in the city after military service, and nearly half the regiment is over fifty. The People's Army patrols that stop those crossing the mountains to look for a boat take their guides from the regiment. The guides often lead them the long way round; everyone in the villages knows it, and nobody has said so. When snow closed the mountain in 2042 the regiment split into two hundred groups to carry potatoes and firewood from house to house. In twelve days one old man, who lived alone, froze to death, and the regiment's commander still remembers his name."

@@ -1,0 +1,61 @@
+# Armed forces (M292): Most Holy Millennial Realm of the Dawn (div_nyhhhg), two more of the Temple Guard's twelve
+# squads, laid over world/military/most-holy-millennial-realm-of-the-dawn.yaml (read that file first): the Fourth, which
+# guards the Temple, and the Eleventh, which guards the paddies and the salt pans. The other seven squads keep their own
+# ring streets and are named in the guard's own text. Cards: world/people/cards/most-holy-millennial-realm-of-the-dawn-fill.yaml.
+forces:
+  - id: mil_b6epc1
+    state: div_nyhhhg
+    parent: mil_qcpe6y
+    type: guard
+    names: {zh: "黎明圣殿小队", en: "Temple Squad"}
+    aliases: {zh: ["黎明圣殿护卫队第四小队"], en: ["Fourth Squad of the Temple Guard of the Dawn"]}
+    founded: "2017"
+    hq: bld_smzbmv
+    garrisons: [bld_smzbmv]
+    strength: 72
+    commander:
+      title: {zh: "号角长", en: "Trumpet Warden"}
+      name: {zh: "法哈马里纳纳·拉尼亚拉曼丁比", en: "Fahamarinana Lanialamandimby"}
+    offices:
+      - title: {zh: "首席十二人长", en: "Senior Leader of Twelve"}
+        name: {zh: "沃阿翁吉·扎菲沃艾", en: "Voavonjy Zafivoay"}
+      - title: {zh: "圣殿门锁看守", en: "Keeper of the Temple Doors"}
+        name: {zh: "菲福哈扎纳·安博希哈佐韦洛", en: "Fifohazana Ambohihazovelo"}
+    motto: {zh: "殿门开着，人心就不散", en: "While the doors stand open none will scatter"}
+    titles: []
+    honours:
+      - {zh: "圣殿护卫忠诚章（2033 年首批授予，守住圣殿北门的十二人名列第一）", en: "Temple Guard Loyalty Badge (first conferral, 2033; the twelve who held the north door head the list)"}
+    equipment:
+      zh: "短棍、六支平时锁在营房的霰弹枪、四扇殿门的铁门闩，和一口人多时敲的手钟。"
+      en: "Batons, six shotguns kept locked at the barracks, the iron bars of the Temple's four doors, and a handbell rung when the crowd is too great."
+    notes:
+      zh: "第四小队管第四同心圆街区和黎明圣殿的四扇门。殿里能站两千四百人，最后黎明日来的有四千，队员手挽手在台阶上排成斜线，把人分成四股放进去。2033 年复活节「大日」没有来，天亮后有人要冲进殿里问长老，也有人要烧殿，[[per_mvvw0n]]带着十二个人守住北门，没有放一个人进去，也没有打人，诵经执事[[per_wdrw83]]在里面唱到天黑。此后北门内侧一直留着那夜被撞裂的一根门闩，新卫士入队要用手摸一下。"
+      en: "The Fourth Squad keeps the Fourth Ring Quarter and the four doors of the Temple of the Dawn. Two thousand four hundred people can stand in the Temple, and on Last Dawn Day four thousand come; the guardsmen link arms in slanting lines on the steps and let them in as four streams. When the Great Day failed to come at Easter 2033 some of the crowd wanted to rush in and question the elders, and some to burn the place down. [[per_mvvw0n]] held the north door with twelve men, let nobody in and struck nobody, while the chanting deacon, [[per_wdrw83]], sang inside until dark. The bar that cracked that night still stands behind the north door, and every new guardsman of the squad lays a hand on it."
+
+  - id: mil_jdkt53
+    state: div_nyhhhg
+    parent: mil_qcpe6y
+    type: guard
+    names: {zh: "稻田小队", en: "Paddies Squad"}
+    aliases: {zh: ["黎明圣殿护卫队第十一小队"], en: ["Eleventh Squad of the Temple Guard of the Dawn"]}
+    founded: "2017"
+    hq: poi_9x9qwc
+    garrisons: [poi_9x9qwc]
+    strength: 68
+    commander:
+      title: {zh: "号角长", en: "Trumpet Warden"}
+      name: {zh: "塔尼沃沃·塔尼瓦里马赫法", en: "Tanyvaovao Tanivarimahefa"}
+    offices:
+      - title: {zh: "首席十二人长", en: "Senior Leader of Twelve"}
+        name: {zh: "安杰利·拉奈沃沃拉纳", en: "Anjely Ranaivovolana"}
+      - title: {zh: "粮仓与盐仓看守", en: "Keeper of the Granary and Salt Store"}
+        name: {zh: "姆皮托里·奥拉马罗", en: "Mpitory Oramaro"}
+    motto: {zh: "一粒米也是先知的米", en: "Every grain is the Prophet's"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "短棍、竹竿、马灯和八辆自行车，稻田四角的四座瞭望棚。"
+      en: "Batons, bamboo poles, storm lanterns and eight bicycles, with four watch huts at the corners of the paddies."
+    notes:
+      zh: "第十一小队守第十一同心圆街区、[[poi_9x9qwc]]和[[bld_q9yp1q]]。全城的米和盐归公有，由公共食堂分配，队员夜里提着马灯沿田埂走，防野猪，也防有人偷割。2040 年歉收，口粮减了三分之一，抓到的十九个偷稻人全是带孩子的母亲，小队没有照规矩把她们送审判庭，而是让她们在田里还工，为此号角长至今每年要写一份检讨。田埂也是出走者常走的路，过了最后一座瞭望棚就是雨林，小队每月要向寻夜长报告脚印。"
+      en: "The Eleventh Squad keeps the Eleventh Ring Quarter, the [[poi_9x9qwc]] and the [[bld_q9yp1q]]. All rice and salt in the city are held in common and given out by the dining halls, and by night the guardsmen walk the banks with storm lanterns, looking out for wild pigs and for people cutting rice. In the bad harvest of 2040 rations were cut by a third, and the nineteen people caught were all mothers with children. The squad did not send them to the tribunal as the rule requires but had them work it off in the fields, and its commander still has to write a statement of fault every year. The banks are also a way out for those leaving the city, since the rainforest begins beyond the last hut, and every month the squad reports footprints to the Seeker of the Night."

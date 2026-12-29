@@ -1,0 +1,80 @@
+# Armed forces (M292): Islamic Emirate of Jabaliya (div_5b4193), battalions of the two fronts that earlier cards name but
+# that had no card: the Spring Valley and Matutani battalions of the Jabal Front and the Jangwani Battalion of the Marsa
+# Front. Laid over islamic-emirate-of-jabaliya.yaml (read that file first). Cards:
+# world/people/cards/islamic-emirate-of-jabaliya-fill.yaml.
+forces:
+  - id: mil_n8w3nf
+    state: div_5b4193
+    parent: mil_xj6v8z
+    type: battalion
+    names: {zh: "泉谷营", en: "Spring Valley Battalion", art-x-kasiri: "Kikosi cha Bonde la Chemchemi"}
+    aliases: {zh: ["贾巴勒阵线泉谷营"], en: ["Spring Valley Battalion of the Jabal Front"]}
+    founded: "2032.09"
+    hq: div_wch84v
+    zone: [div_wch84v]
+    colour: "#A3925E"
+    strength: 620
+    commander:
+      title: {zh: "营埃米尔", en: "Ameer of the Battalion"}
+      name: {zh: "赛迪·基卢瓦", en: "Saidi Kiluwa"}
+    offices:
+      - title: {zh: "副营埃米尔", en: "Deputy Ameer of the Battalion"}
+        name: {zh: "哈马迪·谢贝", en: "Hamadi Shebe"}
+    motto: {zh: "泉水不断，我们不走", en: "While the spring runs, we stay"}
+    equipment:
+      zh: "四个连的步枪手和机枪手，十几门迫击炮，谷口的机枪掩体，两支驮弹药的骡队和十来辆皮卡。"
+      en: "Four companies of riflemen and machine-gunners, a dozen or so mortars, machine-gun bunkers at the mouth of the valley, two mule trains for ammunition and some ten pickups."
+    notes:
+      zh: "泉谷营的人大多出自[[div_2e6j0g]]东面的泉谷，沟里有一眼四季不干的泉，营部就在[[div_wch84v]]靠近沟口的一座旧磨坊里。它守谷底和东面的山口，阵线埃米尔[[per_vz609k]]和副埃米尔[[per_31vkj8]]都是带过这个营的人，别的营因此说它「上头有人」。西岸战争中它在北线打萨希利亚公路上的兵站，伤亡很重，2032 年停火后按山谷重新编成现在的样子。营里的人半年守山口、半年回家，雨季前后常常不足三百人。邦德尼区的指挥官宅院也归它站岗，谷里的农户抱怨说，水渠上游被宅院接走，下游的人夜里去放水还要先向哨兵报名字。"
+      en: "Most of the Spring Valley Battalion's men come from the valley of that name east of [[div_2e6j0g]], where one spring never dries, and its headquarters is an old mill near the valley mouth in [[div_wch84v]]. It holds the valley floor and the eastern pass. The Ameer of the Front, [[per_vz609k]], and his deputy, [[per_31vkj8]], have both led it, and the other battalions say it has friends upstairs. In the West Coast War it attacked the posts on the Sahiliyan highway with the northern front and lost heavily; after the 2032 ceasefire it was rebuilt valley by valley in its present form. Its men spend half the year on the pass and half at home, and around the rains it often musters fewer than three hundred. It also stands guard on the commanders' compounds in Bondeni, and the farmers complain that the compounds have taken the head of the water channel and that those below must give their names to a sentry to open the sluice at night."
+
+  - id: mil_xsa0c5
+    state: div_5b4193
+    parent: mil_xj6v8z
+    type: battalion
+    names: {zh: "马图塔尼营", en: "Matutani Battalion", art-x-kasiri: "Kikosi cha Matutani"}
+    aliases: {zh: ["贾巴勒阵线马图塔尼营", "粮仓营"], en: ["Matutani Battalion of the Jabal Front", "the Granary Battalion"]}
+    founded: "2032.09"
+    hq: div_5ymx66
+    zone: [div_5ymx66]
+    colour: "#6F7B4A"
+    garrisons: [poi_wdxbtt]
+    strength: 600
+    commander:
+      title: {zh: "营埃米尔", en: "Ameer of the Battalion"}
+      name: {zh: "伊萨·尚加利", en: "Issa Shangali"}
+    offices:
+      - title: {zh: "副营埃米尔", en: "Deputy Ameer of the Battalion"}
+        name: {zh: "朱马内·基邦加", en: "Jumanne Kibanga"}
+    motto: {zh: "守住粮，就守住山", en: "Hold the grain and you hold the hills"}
+    equipment:
+      zh: "四个连的步枪手，约十门迫击炮，酋长国粮仓的岗哨和护粮的皮卡，梯田高处的十几个石砌哨位。"
+      en: "Four companies of riflemen, about ten mortars, the posts at the emirate granary and the pickups that escort the grain, and a dozen stone sentry posts at the top of the terraces."
+    notes:
+      zh: "马图塔尼营守[[div_5ymx66]]的梯田谷地和酋长国粮仓，「天课」粮从各村收来，由它护送入仓，山民叫它「粮仓营」。如今的军事首领副手[[per_0mz698]]带它打过西岸战争，2031 年在恩吉亚尼公路上顶住过萨希利亚军队的反攻，征召埃米尔[[per_mn0emb]]也从这个营出来。郡里许多青壮年为躲征召逃去了萨希利亚，摊派名额却没有减，营里的人越来越年轻，联合国调查员的报告说其中有不满十五岁的孩子。每逢星期一瘤牛市场，它在路口设卡查税。连年歉收，2046 年曾有几个村的妇女堵在粮仓门口要回种子，守仓的人没有开枪，僵持一天后放出了一批高粱。"
+      en: "The Matutani Battalion holds the terraced valleys of [[div_5ymx66]] and the emirate granary, escorting in the grain levied from the villages as zakat, and the hill people call it the Granary Battalion. [[per_0mz698]], now deputy to the Military Chief, led it through the West Coast War and in 2031 held off a Sahiliyan counter-attack on the Njiani road; the Ameer of Recruitment, [[per_mn0emb]], also came up in it. Many of the county's young men have fled to Sahiliya to escape the levy, but the quotas have not been cut, so the battalion grows younger, and United Nations investigators report boys under fifteen in it. On Mondays, when the zebu market is held, it sets up a checkpoint on the road to collect the tax. Harvests have failed for years, and in 2046 women from several villages blocked the granary gate to demand their seed back; the guards did not fire, and after a day's standoff some sorghum was let out."
+
+  - id: mil_ghjwgy
+    state: div_5b4193
+    parent: mil_rb42gv
+    type: battalion
+    names: {zh: "姜瓦尼营", en: "Jangwani Battalion", art-x-kasiri: "Kikosi cha Jangwani"}
+    aliases: {zh: ["马尔萨阵线姜瓦尼营", "摩托营"], en: ["Jangwani Battalion of the Marsa Front", "the Motorcycle Battalion"]}
+    founded: "2032.09"
+    hq: div_r0dzrq
+    zone: [div_r0dzrq]
+    colour: "#B49A6A"
+    strength: 400
+    commander:
+      title: {zh: "营埃米尔", en: "Ameer of the Battalion"}
+      name: {zh: "巴希尔·阿瓦德", en: "Bashir Awadh"}
+    offices:
+      - title: {zh: "副营埃米尔", en: "Deputy Ameer of the Battalion"}
+        name: {zh: "萨利姆·杜阿莱", en: "Salim Duale"}
+    motto: {zh: "井在哪里，路就在哪里", en: "Where the wells are, there is the road"}
+    equipment:
+      zh: "两个步枪连和一支八十多辆摩托车的机动车队，架机枪的皮卡十余辆，几门迫击炮，两辆运水车和一批埋在干河谷里的油桶。"
+      en: "Two rifle companies and a motorcycle column of more than eighty machines, a dozen or so pickups with machine guns, a few mortars, two water lorries and drums of fuel buried in the dry valleys."
+    notes:
+      zh: "姜瓦尼营守[[div_ddag7p]]东南的荒漠和丘陵，是马尔萨阵线里人最少、地方最大的一个营，靠一支摩托车队巡逻沿海公路和内陆的干河谷。军事首领第二副手[[per_kcgd2a]]从小组埃米尔做到营埃米尔，在这里待了二十年，车队的走法大半是他定下的：白天在井边歇，夜里不开灯走。郡里的部落长老各有自己的护路钱，营里抽其中一份，双方为抽多少每年旱季都要坐下来谈一次。东面与安博哈拉和瓦凡博接壤，走私的骆驼队从那边来，营里收税放行。近年有长老同萨希利亚的人私下来往，营里知道是哪几家，却一直没有动手，因为水井在他们手里。"
+      en: "The Jangwani Battalion holds the desert and dry hills south-east of [[div_ddag7p]], the fewest men and the most ground in the Marsa Front, patrolling the coast road and the inland valleys with a column of motorcycles. [[per_kcgd2a]], Second Deputy to the Military Chief, spent twenty years here, from group ameer to ameer of the battalion, and the column still travels mostly as he taught it: resting by the wells in daylight and riding at night without lamps. The clan elders of the county each take their own road money and the battalion takes a share of it; how large a share is argued over every dry season. Smugglers' camel trains come in from Ambohara and Vavambo to the east, pay and pass. Some of the elders have lately been in touch with Sahiliya, and the battalion knows which families they are but has left them alone, because the wells are theirs."

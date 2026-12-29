@@ -1430,7 +1430,9 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
         nc = max([metal, light, dark], key=lambda c: contrast(c, num_ground))
         font = "Noto Serif SC, Songti SC, serif" if style == "chinese" else "Georgia, 'Times New Roman', serif"
         if shp_kind == "roundel":
-            b.layers.append((disc(x, y - size * 0.35, size * 0.75), metal))
+            half = max(0, len(s) - 2) * size * 0.3  # a third figure widens the disc into a pill
+            d = disc(x, y - size * 0.35, size * 0.75)
+            b.layers.append((U(affinity.translate(d, -half), affinity.translate(d, half)).convex_hull, metal))
             nc = max([field, dark, light], key=lambda c: contrast(c, metal))
         else:
             # the number's box: where it crosses more than one colour, or one it does not stand out on, a plaque

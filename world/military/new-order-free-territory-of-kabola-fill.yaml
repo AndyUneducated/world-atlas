@@ -1,0 +1,81 @@
+# Armed forces (M292): New Order Free Territory of Kabola (div_hm0zqz), laid over
+# world/military/new-order-free-territory-of-kabola.yaml (read that file first): one of the four assault teams, and
+# the checkpoints and the curfew patrols of the City Defence Command, whose chiefs already had cards and are its officers
+# too. The movement's deeds are described plainly. Cards: world/people/cards/new-order-free-territory-of-kabola-fill.yaml.
+forces:
+  - id: mil_cchp38
+    state: div_hm0zqz
+    parent: mil_sgfbqv
+    type: other
+    names: {zh: "先锋支队第 3 突击队", en: "3rd Assault Team of the Vanguard Detachments"}
+    aliases: {zh: ["卡波拉第 3 突击队"], en: ["Kabola 3rd Assault Team"]}
+    founded: "2018.06"
+    hq: poi_nxtznt
+    garrisons: [poi_nxtznt]
+    strength: 200
+    commander:
+      title: {zh: "突击队队长", en: "Assault Team Leader"}
+      name: {zh: "索阿拉希·哈西沃拉", en: "Soalahy Hasivola"}
+    offices:
+      - title: {zh: "第 3 突击队副队长", en: "Deputy Leader of the 3rd Assault Team"}
+        name: {zh: "里安加里·拉佐托", en: "Riangary Razoto"}
+    motto: {zh: "从海边来，天亮前走", en: "In from the sea, gone before light"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "十六辆改装皮卡、十二挺机枪、六具火箭筒和两门迫击炮，两条能把皮卡运过河口的平底驳船。"
+      en: "Sixteen technicals, twelve machine guns, six rocket launchers and two mortars, and two flat barges for putting the trucks across a river mouth."
+    notes:
+      zh: "第 3 突击队的人多半来自东面的渔村。南方战争五年里，它从海岸出发袭击法里一侧的牧村，烧过房屋，填过水井，法里幸存的牧民至今能说出是哪一天、哪几辆车。2028 年它被调到北门公路，阵亡四十一人。[[per_y64g9b]]带了它十二年，2046 年走后换了年轻一代。如今队员三个月守北门或海岸，三个月在北兵营休整，招兵越来越难，2049 年补进来的二十六人里有十九个是城里征召的，其中三人在头一个月逃走。"
+      en: "Most men of the 3rd Assault Team come from the fishing villages to the east. In the five years of the Southern War it set out from that coast to raid the herding villages on the Fary side, burned houses and filled in wells; herders of Fary who survived can still say which day it was and which trucks. In 2028 it was moved to the North Gate road, where forty-one of its men were killed. [[per_y64g9b]] led it for twelve years, and when he left in 2046 a younger generation took over. Its men now spend three months at the North Gate or on the coast and three resting at the North Barracks. Recruits are harder to find: of the twenty-six who joined in 2049 nineteen had been called up in the city, and three ran away within a month."
+
+  - id: mil_8zmxmr
+    state: div_hm0zqz
+    parent: mil_hcktgf
+    type: command
+    names: {zh: "卡波拉城防指挥部检查站总队", en: "Checkpoints of the Kabola City Defence Command"}
+    aliases: {zh: ["卡波拉检查站总队"], en: ["Kabola Checkpoints"]}
+    founded: "2029.06"
+    hq: poi_znvsxp
+    garrisons: [poi_znvsxp]
+    strength: 260
+    commander:
+      title: {zh: "检查站总管", en: "Chief of Checkpoints"}
+      name: {zh: "马尼娜·马南乔", en: "Manina Mananjo"}
+    offices:
+      - title: {zh: "检查站副总管", en: "Deputy Chief of Checkpoints"}
+        name: {zh: "贝索阿·莫萨沃拉", en: "Besoa Mosavola"}
+    motto: {zh: "没有章，就不能过", en: "No stamp, no passage"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "混凝土路障、拒马和栏杆，步枪和手枪，五辆皮卡，两个边境检查站各一台旧的行李透视机。"
+      en: "Concrete blocks, barbed-wire frames and barriers, rifles and pistols, five pick-ups, and an old baggage scanner at each of the two border checkpoints."
+    notes:
+      zh: "检查站总队守着[[poi_znvsxp]]、[[poi_86tdk4]]两个边境检查站和城里的九处路口，查通行证、搜身、收过路费。一辆货车从北门到港口要停四次，交四次钱，司机把这条路叫「四道门」。北门有一个女子检查组，专门搜查过往妇女，被扣下的人交给治安处，获释者说有人因为手机里一张照片关了半年。2047 年援助机构的一车儿童奶粉在贝拉纳检查站被扣了十一天，放行时少了三分之一，城防指挥部说是路上受潮。"
+      en: "The checkpoints force holds the two border checkpoints, [[poi_znvsxp]] and [[poi_86tdk4]], and nine crossroads in the city, where it checks passes, searches people and takes tolls. A lorry going from the North Gate to the port stops four times and pays four times, and drivers call the road 'the Four Doors'. A women's search group at the North Gate searches women passing through. Those held are handed to the Order Section, and people since released say that some spent half a year in detention over one photograph on a telephone. In 2047 an aid agency's lorry of infant milk was held for eleven days at the Belana checkpoint and was a third short when it was let go; the City Defence Command said that part had got damp on the road."
+
+  - id: mil_2d0dmk
+    state: div_hm0zqz
+    parent: mil_hcktgf
+    type: command
+    names: {zh: "卡波拉城防指挥部宵禁巡逻总队", en: "Curfew Patrols of the Kabola City Defence Command"}
+    aliases: {zh: ["卡波拉宵禁巡逻总队"], en: ["Kabola Curfew Patrols"]}
+    founded: "2029.06"
+    hq: div_axvb2e
+    strength: 350
+    commander:
+      title: {zh: "宵禁巡逻总队长", en: "Chief of the Curfew Patrols"}
+      name: {zh: "韦洛扎拉·措阿梅纳", en: "Velozara Tsoamena"}
+    offices:
+      - title: {zh: "宵禁巡逻副总队长", en: "Deputy Chief of the Curfew Patrols"}
+        name: {zh: "菲亚罗瓦纳·马西凯利", en: "Fiarovana Masikely"}
+    motto: {zh: "九点以后不许有灯", en: "No light after nine"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "步枪、木棍和手电筒，十一辆皮卡，全城四十六只广播喇叭。"
+      en: "Rifles, wooden staves and torches, eleven pick-ups and the city's forty-six loudspeakers."
+    notes:
+      zh: "宵禁巡逻总队晚上九点拉响喇叭，清晨五点收队，夜里在街上走的人一律带走，看病的要有诊所开的条子。它名下有一千来个被征召的青年，每人每月执勤十天，折算下来每天在岗的约三百五十人，不发薪水，只多一份配给。[[mil_n3h8vk]]在天上看灯光和人影，把位置报给巡逻队。2048 年旱季，一个去给妻子请接生婆的面包师被巡逻队打伤，第二天整条街的面包房都没有生火，总队此后给产妇的家人发了一种红色夜行条。"
+      en: "The Curfew Patrols sound the loudspeakers at nine in the evening and go in at five in the morning. Anyone in the street between is taken away, and the sick must carry a note from the clinic. Some thousand young men have been called up to it, each serving ten days a month without pay for an extra ration, which puts about three hundred and fifty on duty on any day. The [[mil_n3h8vk]] looks for lights and figures from the air and sends the patrols to them. In the dry season of 2048 a patrol beat a baker who had gone to fetch a midwife for his wife. The next morning no bakery in his street lit its oven, and since then the families of women in labour have been given a red night slip."
