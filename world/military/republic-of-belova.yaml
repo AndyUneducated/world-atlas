@@ -56,6 +56,9 @@ forces:
     state: div_4f0pgt
     parent: mil_b3ajzn
     type: brigade
+    branch: army
+    arms: [infantry]
+    number: 1
     names: {zh: 贝洛瓦国防军第 1 步兵旅, en: "1st Infantry Brigade, Belova Defence Force"}
     aliases: {zh: [贝洛瓦第一步兵旅], en: [1st Infantry Brigade of the Belova Defence Force]}
     founded: "2018.04"
@@ -86,6 +89,8 @@ forces:
     state: div_4f0pgt
     parent: mil_b3ajzn
     type: air_command
+    branch: air_force
+    arms: [guard]
     names: {zh: 贝洛瓦国防军空中警备队, en: Belova Defence Force Air Guard}
     aliases: {zh: [空中警备队, 贝洛瓦空中警备队], en: [Air Guard, Belovan Air Guard]}
     founded: "2018.09"
@@ -116,6 +121,7 @@ forces:
     state: div_4f0pgt
     parent: mil_b3ajzn
     type: special
+    branch: special_forces
     names: {zh: 贝洛瓦国防军特种作战大队, en: "Special Operations Group, Belova Defence Force"}
     aliases: {zh: [特种作战大队, 贝洛瓦特种作战大队], en: [Special Operations Group, Belovan Special Operations Group]}
     founded: "2024.06"
@@ -159,7 +165,7 @@ forces:
         name: {zh: "洛瓦·扎菲迈因蒂", en: "Lova Zafimainty"}
     motto: {zh: "海湾开放，也看得紧", en: "An open bay, closely watched"}
     honours:
-      - {zh: "共和国功绩勋章（集体授予，2041，缉毒行动期间扣押走私船六十余艘）", en: "Order of Merit of the Republic (conferred on the Coast Guard, 2041, for seizing more than sixty smuggling boats during the anti-narcotics operations)"}
+      - {order: ord_8bxgcc, years: [2041], manner: {zh: "集体授予", en: "conferred on the Coast Guard"}, note: {zh: "缉毒行动期间扣押走私船六十余艘", en: "for seizing more than sixty smuggling boats during the anti-narcotics operations"}}
     ranks:
       - {zh: 海岸警卫队少尉, en: Ensign}
       - {zh: 海岸警卫队中尉, en: Lieutenant (junior grade)}
@@ -183,6 +189,7 @@ forces:
     state: div_4f0pgt
     parent: mil_kvg3k9
     type: flotilla
+    arms: [coastal, guard]
     names: {zh: 贝洛瓦海岸警卫队海湾巡逻支队, en: "Bay Patrol Squadron, Belova Coast Guard"}
     aliases: {zh: [海湾巡逻支队], en: [Bay Patrol Squadron]}
     founded: "2018.03"
@@ -214,6 +221,9 @@ forces:
     state: div_4f0pgt
     parent: mil_958tbm
     type: battalion
+    arms: [infantry]
+    number: 1
+    charge: star
     names: {zh: 贝洛瓦国防军第 1 快速反应营, en: "1st Rapid Reaction Battalion, Belova Defence Force"}
     aliases: {zh: [第 1 快速反应营, 贝洛瓦快速反应营], en: [1st Rapid Reaction Battalion, Belova Rapid Reaction Battalion]}
     founded: "2018.06"
@@ -232,7 +242,7 @@ forces:
     titles:
       - {zh: "早班车营（因「二十分钟到安博塔」的演练得名）", en: "The Early Train Battalion (after the twenty-minutes-to-Ambota drill)"}
     honours:
-      - {zh: "国防军服役奖章（集体嘉奖，2033，西岸战争爆发前后在萨希利亚边境警戒六年）", en: "Defence Force Service Medal (unit citation, 2033, for six years on the Sahiliyan border through the unrest before the West Coast War and its first year)"}
+      - {order: ord_g9n0hm, years: [2033], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "西岸战争爆发前后在萨希利亚边境警戒六年", en: "for six years on the Sahiliyan border through the unrest before the West Coast War and its first year"}}
     equipment:
       zh: 三个快速反应连和一个侦察连，四十辆轮式装甲车，营属侦察无人机班，边界上的四个哨所和红树林边的一个接待站。
       en: Three rapid reaction companies and a reconnaissance company, forty wheeled armoured vehicles, a battalion drone section, four border posts and a reception post at the edge of the mangroves.
@@ -244,6 +254,8 @@ forces:
     state: div_4f0pgt
     parent: mil_958tbm
     type: battalion
+    arms: [mechanised, infantry]
+    number: 2
     names: {zh: 贝洛瓦国防军第 2 摩托化步兵营, en: "2nd Motorised Infantry Battalion, Belova Defence Force"}
     aliases: {zh: [第 2 摩托化步兵营, 安博塔摩托化步兵营], en: [Ambota Motorised Infantry Battalion]}
     founded: "2018.09"

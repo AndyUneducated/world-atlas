@@ -50,9 +50,9 @@ forces:
     titles:
       - {zh: "最后一夜的守望者（先知在 2021 年第一启示中对护卫队的称呼）", en: "Watchmen of the Last Night (the Prophet's name for the guard in the First Revelation, 2021)"}
     honours:
-      - {zh: "圣殿护卫忠诚章（2033 年设立时全队集体授予）", en: "Temple Guard Loyalty Badge (conferred on the whole guard when it was instituted, 2033)"}
-      - {zh: "大日坚信者奖章（全队集体授予，2033；2036 年加横杠）", en: "Medal of the Steadfast of the Great Day (conferred on the whole guard, 2033; bar 2036)"}
-      - {zh: "先知见证三十周年纪念章（2044，全体护卫队员）", en: "Jubilee Medal of the Thirtieth Year of the Vision (2044, every guardsman)"}
+      - {order: ord_3h39wf, years: [2033], manner: {zh: "设立时全队集体授予", en: "conferred on the whole guard when it was instituted"}}
+      - {order: ord_smwa2r, grade: bar, years: [2033], grade_years: [2036], manner: {zh: "全队集体授予", en: "conferred on the whole guard"}}
+      - {order: ord_yhgv92, years: [2044], note: {zh: "全体护卫队员", en: "every guardsman"}}
     ranks:
       - {zh: 卫士, en: Guardsman}
       - {zh: 持灯卫士, en: Lamp-Bearer}
@@ -69,7 +69,7 @@ forces:
       en: A hardwood baton for every man; about two hundred old United Republic semi-automatic rifles and thirty shotguns, kept locked in the barracks armoury and issued only for duty at the Tower of the Dawn and the city gate. Two pickup trucks, a few dozen bicycles, handheld radios, and a brass alarm trumpet for each squad.
     notes:
       zh: "黎明圣殿护卫队在千年国宣布成立的 2017 年组建，是这个国家唯一的武装力量。没有成文的兵役法：十二使徒长老会每年从成年男性信徒中点名挑选新卫士，被点到的人不得拒绝，女性不得持械。全队约八百人，按圣城的十二个同心圆街区编成十二个小队，每个小队下分若干「十二人」，第一小队守黎明塔和先知的居所，第二小队守迎日海滩，第四小队守黎明圣殿，第十一小队守稻田和盐田，第十二小队守城门和东海岸公路，其余七个小队各守自己的环形街区。卫士都是平信徒，教规不许他们担任教职；队里唯一的教士是诵经执事，每天清晨在营房前的操场上领全队面向东方诵经。自卫队长[[per_b140c4]]上任以来，护卫队在城门和公路沿线搜寻离开教团的信徒并把他们带回圣城，邻国和人权组织为此多次提出抗议。"
-      en: "The Temple Guard of the Dawn was formed in 2017, the year the realm was proclaimed, and is the state's only armed force. There is no written service law: each year the Council of Twelve Apostles names new guardsmen from among the adult male believers, and those named may not refuse; women may not bear arms. The guard's roughly 800 men are organised in twelve squads, one for each of the holy city's ring quarters, each divided into 'twelves'; the First Squad guards the Tower of the Dawn and the Prophet's residence, the Second Sunrise Beach, the Fourth the Temple of the Dawn, the Eleventh the paddies and salt pans and the Twelfth the city gate and the East Coast Road, while the other seven each keep their own ring street. Every guardsman is a layman, barred by the rule of the faith from clerical office; the only clergyman in the guard is its chanting deacon, who leads the whole guard in scripture facing east on the barracks drill ground each morning. Since [[per_b140c4]] became Captain, the guard has searched the gate and the road for believers who have left the order and brought them back to the holy city, drawing repeated protests from neighbours and human rights groups."
+      en: "The Temple Guard of the Dawn was formed in 2017, the year the realm was proclaimed, and is the state's only armed force. There is no written service law: each year the Council of Twelve Apostles names new guardsmen from among the adult male believers, and those named may not refuse; women may not bear arms. The guard's roughly {{force.strength}} men are organised in twelve squads, one for each of the holy city's ring quarters, each divided into 'twelves'; the First Squad guards the Tower of the Dawn and the Prophet's residence, the Second Sunrise Beach, the Fourth the Temple of the Dawn, the Eleventh the paddies and salt pans and the Twelfth the city gate and the East Coast Road, while the other seven each keep their own ring street. Every guardsman is a layman, barred by the rule of the faith from clerical office; the only clergyman in the guard is its chanting deacon, who leads the whole guard in scripture facing east on the barracks drill ground each morning. Since [[per_b140c4]] became Captain, the guard has searched the gate and the road for believers who have left the order and brought them back to the holy city, drawing repeated protests from neighbours and human rights groups."
 
   - id: mil_3tyhnr
     state: div_nyhhhg
@@ -99,7 +99,7 @@ forces:
     titles:
       - {zh: "先知的影子（信徒对第一小队的称呼）", en: "The Prophet's Shadow (as believers call the First Squad)"}
     honours:
-      - {zh: "先知手印章（2029 年设立时全小队集体授予，先知亲手按过每个队员的头）", en: "Badge of the Prophet's Hand (conferred on the whole squad when instituted in 2029; the Prophet laid his hand on every man's head)"}
+      - {order: ord_fkhnk7, years: [2029], manner: {zh: "设立时全小队集体授予", en: "conferred on the whole squad when instituted"}, note: {zh: "先知亲手按过每个队员的头", en: "the Prophet laid his hand on every man's head"}}
     uniform:
       zh: 与护卫队相同，但白袍长及脚踝，值夜时每人手提一盏黄铜油灯；进先知居所的楼层前要脱靴赤足。
       en: As for the guard, but with the white robe reaching the ankles and, on night duty, a brass oil lamp carried by every man; boots come off and feet are bare before the floor of the Prophet's residence.
@@ -135,7 +135,7 @@ forces:
     titles:
       - {zh: "第一缕光的看守者", en: "Keepers of the First Light"}
     honours:
-      - {zh: "大日坚信者奖章（2033 年复活节和 2036 年冬至两夜守在海滩上的全体队员集体获授）", en: "Medal of the Steadfast of the Great Day (conferred on every man of the squad who held the beach on the nights of Easter 2033 and the winter solstice 2036)"}
+      - {order: ord_smwa2r, grade: bar, years: [2033], grade_years: [2036], manner: {zh: "全体队员集体获授", en: "conferred on every man of the squad"}, note: {zh: "复活节和冬至两夜守在海滩上", en: "for holding the beach on the nights of Easter and the winter solstice"}}
     uniform:
       zh: 与护卫队相同；在海滩上值勤时赤足，白袍下摆卷到膝上，头带的结系在脑后东侧。
       en: As for the guard; on the beach the men go barefoot with the robe's hem tucked up to the knee, and tie the headband's knot on the eastward side.
@@ -184,6 +184,9 @@ forces:
   - id: mil_z3p7sg
     state: div_nyhhhg
     type: other
+    branch: guard
+    arms: [guard]
+    charge: sword
     names: {zh: 黎明守望队, en: Watch of the Dawn}
     aliases: {zh: [圣城行政院守望队], en: [Watch of the Holy City Administration]}
     founded: "2017"
@@ -211,7 +214,7 @@ forces:
       - {zh: 副总队长, en: Deputy Commander}
       - {zh: 总队长, en: Commander of the Watch}
     honours:
-      - {zh: "晨星勋章（2042，以先知的名义授予全队，表彰街区登记制度的完成）", en: "Order of the Morning Star (2042, conferred on the whole Watch in the Prophet's name for completing the register of the quarters)"}
+      - {order: ord_z3170d, years: [2042], note: {zh: "以先知的名义授予全队，表彰街区登记制度的完成", en: "conferred on the whole Watch in the Prophet's name for completing the register of the quarters"}}
     uniform:
       zh: 浅色立领制服和长裤，白头带，左臂一道白底红字的油灯臂章；不披长袍，不佩军衔标志，只有分队队长和总队长在胸前多挂一只小铜哨。
       en: A pale stand-collar tunic and trousers, a white headband and on the left arm a white armband with a red oil lamp; no robe and no rank insignia, only detachment leaders and the commander wear a small brass whistle on the chest.

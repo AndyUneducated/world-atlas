@@ -7,6 +7,8 @@ forces:
     state: "country:CN"
     parent: mil_y7qa4g
     type: army
+    branch: army
+    number: 82
     names: {zh: "陆军第 82 集团军", en: "82nd Group Army"}
     aliases: {zh: ["第 82 集团军"], en: ["PLA 82nd Group Army"]}
     founded: "2017.04"
@@ -32,6 +34,9 @@ forces:
     state: "country:CN"
     parent: mil_x22exf
     type: brigade
+    arms: [combined_arms]
+    number: 6
+    charge: shield_sword
     names: {zh: "陆军第 82 集团军合成第 6 旅", en: "6th Combined-Arms Brigade, 82nd Group Army"}
     aliases: {zh: ["第 82 集团军合成第 6 旅", "重型合成第 6 旅"], en: ["PLA 6th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -55,6 +60,9 @@ forces:
     state: "country:CN"
     parent: mil_x22exf
     type: brigade
+    arms: [combined_arms]
+    number: 188
+    charge: oak
     names: {zh: "陆军第 82 集团军合成第 188 旅", en: "188th Combined-Arms Brigade, 82nd Group Army"}
     aliases: {zh: ["第 82 集团军合成第 188 旅", "重型合成第 188 旅"], en: ["PLA 188th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -78,6 +86,9 @@ forces:
     state: "country:CN"
     parent: mil_x22exf
     type: brigade
+    arms: [combined_arms]
+    number: 196
+    charge: swords
     names: {zh: "陆军第 82 集团军合成第 196 旅", en: "196th Combined-Arms Brigade, 82nd Group Army"}
     aliases: {zh: ["第 82 集团军合成第 196 旅", "中型合成第 196 旅"], en: ["PLA 196th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -91,7 +102,7 @@ forces:
         name: {zh: "耿立春", en: "Geng Lichun"}
     motto: {zh: "车轮到哪里，阵地到哪里", en: "Where the wheels go, the line goes"}
     honours:
-      - {zh: "集体一等功（2033，海河抗洪抢险）", en: "First-Class Merit, collective (2033, Hai River flood relief)"}
+      - {order: ord_jynwm5, years: [2033], manner: {zh: "集体", en: collective}, note: {zh: "海河抗洪抢险", en: "Hai River flood relief"}}
     equipment:
       zh: "中型合成旅：四个中型合成营、一个炮兵营、一个防空营、一个侦察营、一个作战支援营和一个勤务保障营，另有一个舟桥连和一个无人作战连；轮式步兵战车、轮式突击车、车载榴弹炮，全旅可以不靠铁路自行开进一千公里。"
       en: "A medium combined-arms brigade: four medium combined-arms battalions, an artillery battalion, an air-defence battalion, a reconnaissance battalion, a combat support battalion and a service support battalion, a bridging company and an unmanned combat company, with wheeled infantry fighting vehicles, wheeled assault guns and truck-mounted howitzers; the whole brigade can drive a thousand kilometres without the railway."
@@ -103,6 +114,8 @@ forces:
     state: "country:CN"
     parent: mil_y7qa4g
     type: army
+    branch: army
+    number: 83
     names: {zh: "陆军第 83 集团军", en: "83rd Group Army"}
     aliases: {zh: ["第 83 集团军"], en: ["PLA 83rd Group Army"]}
     founded: "2017.04"
@@ -128,6 +141,8 @@ forces:
     state: "country:CN"
     parent: mil_xkgy1b
     type: brigade
+    arms: [special]
+    number: 161
     names: {zh: "陆军第 83 集团军空中突击第 161 旅", en: "161st Air Assault Brigade, 83rd Group Army"}
     aliases: {zh: ["第 83 集团军空中突击第 161 旅", "空中突击第 161 旅"], en: ["PLA 161st Air Assault Brigade"]}
     founded: "2017.04"
@@ -151,6 +166,9 @@ forces:
     state: "country:CN"
     parent: mil_xkgy1b
     type: brigade
+    arms: [combined_arms]
+    number: 58
+    charge: swords
     names: {zh: "陆军第 83 集团军合成第 58 旅", en: "58th Combined-Arms Brigade, 83rd Group Army"}
     aliases: {zh: ["第 83 集团军合成第 58 旅", "中型合成第 58 旅"], en: ["PLA 58th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -174,6 +192,9 @@ forces:
     state: "country:CN"
     parent: mil_xkgy1b
     type: brigade
+    arms: [combined_arms]
+    number: 113
+    charge: shield_sword
     names: {zh: "陆军第 83 集团军合成第 113 旅", en: "113th Combined-Arms Brigade, 83rd Group Army"}
     aliases: {zh: ["第 83 集团军合成第 113 旅", "重型合成第 113 旅"], en: ["PLA 113th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -197,6 +218,8 @@ forces:
     state: "country:CN"
     parent: mil_y7qa4g
     type: air_command
+    branch: air_force
+    arms: [air]
     names: {zh: "中部战区空军", en: "Central Theatre Air Force"}
     aliases: {zh: ["解放军中部战区空军"], en: ["PLA Central Theatre Air Force"]}
     founded: "2016.02"
@@ -226,6 +249,7 @@ forces:
     state: "country:CN"
     parent: mil_2pf69x
     type: air_command
+    arms: [air]
     names: {zh: "中部战区空军大同基地", en: "Datong Base of the Central Theatre Air Force"}
     aliases: {zh: ["空军大同基地"], en: ["Datong Air Base Command"]}
     founded: "2017.04"
@@ -249,6 +273,7 @@ forces:
     state: "country:CN"
     parent: mil_2pf69x
     type: air_command
+    arms: [air]
     names: {zh: "中部战区空军武汉基地", en: "Wuhan Base of the Central Theatre Air Force"}
     aliases: {zh: ["空军武汉基地"], en: ["Wuhan Air Base Command"]}
     founded: "2017.04"
@@ -272,6 +297,8 @@ forces:
     state: "country:CN"
     parent: mil_2pf69x
     type: brigade
+    arms: [missile, air]
+    number: 5
     names: {zh: "中部战区空军地空导弹第 5 旅", en: "5th Surface-to-Air Missile Brigade, Central Theatre Air Force"}
     aliases: {zh: ["空军地空导弹第 5 旅"], en: ["PLA 5th Surface-to-Air Missile Brigade"]}
     founded: "2017.04"
@@ -295,6 +322,7 @@ forces:
     state: "country:CN"
     parent: mil_y7qa4g
     type: command
+    branch: army
     names: {zh: "中部战区陆军", en: "Central Theatre Ground Force"}
     aliases: {zh: ["解放军中部战区陆军"], en: ["PLA Central Theatre Ground Force"]}
     founded: "2016.02"
@@ -320,6 +348,7 @@ forces:
     state: "country:CN"
     parent: mil_kc5qyr
     type: brigade
+    arms: [logistics]
     names: {zh: "中部战区陆军信息保障旅", en: "Information Support Brigade of the Central Theatre Ground Force"}
     aliases: {zh: ["战区陆军信息保障旅（中部）"], en: ["Central Theatre Ground Force Signals Brigade"]}
     founded: "2017.04"
@@ -343,6 +372,7 @@ forces:
     state: "country:CN"
     parent: mil_kc5qyr
     type: brigade
+    arms: [special]
     names: {zh: "中部战区陆军情报侦察旅", en: "Reconnaissance Brigade of the Central Theatre Ground Force"}
     aliases: {zh: ["战区陆军情报侦察旅（中部）"], en: ["Central Theatre Ground Force Reconnaissance Brigade"]}
     founded: "2017.04"
@@ -366,6 +396,7 @@ forces:
     state: "country:CN"
     parent: mil_zhgkxe
     type: command
+    arms: [logistics]
     names: {zh: "沈阳联勤保障中心", en: "Shenyang Joint Logistic Support Centre"}
     aliases: {zh: ["沈阳中心"], en: ["Shenyang Centre"]}
     founded: "2016.09"
@@ -391,6 +422,8 @@ forces:
     state: "country:CN"
     parent: mil_apxn4h
     type: other
+    arms: [logistics, medical]
+    number: 964
     names: {zh: "联勤保障部队第 964 医院", en: "Hospital 964 of the Joint Logistic Support Force"}
     aliases: {zh: ["解放军第 964 医院"], en: ["PLA Hospital 964"]}
     founded: "2018.07"
@@ -414,6 +447,7 @@ forces:
     state: "country:CN"
     parent: mil_apxn4h
     type: brigade
+    arms: [logistics]
     names: {zh: "沈阳联勤保障中心寒区运输投送旅", en: "Cold-Region Transport and Delivery Brigade of the Shenyang Centre"}
     aliases: {zh: ["沈阳中心寒区运输投送旅"], en: ["Shenyang Cold-Region Transport Brigade"]}
     founded: "2030.04"
@@ -437,6 +471,7 @@ forces:
     state: "country:CN"
     parent: mil_apxn4h
     type: brigade
+    arms: [logistics]
     names: {zh: "沈阳联勤保障中心油料管线旅", en: "Fuel Pipeline Brigade of the Shenyang Centre"}
     aliases: {zh: ["沈阳中心油料管线旅"], en: ["Shenyang Fuel Pipeline Brigade"]}
     founded: "2030.04"
@@ -460,6 +495,7 @@ forces:
     state: "country:CN"
     parent: mil_zhgkxe
     type: command
+    arms: [logistics]
     names: {zh: "郑州联勤保障中心", en: "Zhengzhou Joint Logistic Support Centre"}
     aliases: {zh: ["郑州中心"], en: ["Zhengzhou Centre"]}
     founded: "2016.09"
@@ -485,6 +521,8 @@ forces:
     state: "country:CN"
     parent: mil_xnv144
     type: other
+    arms: [logistics, medical]
+    number: 988
     names: {zh: "联勤保障部队第 988 医院", en: "Hospital 988 of the Joint Logistic Support Force"}
     aliases: {zh: ["解放军第 988 医院"], en: ["PLA Hospital 988"]}
     founded: "2018.07"
@@ -508,6 +546,7 @@ forces:
     state: "country:CN"
     parent: mil_xnv144
     type: brigade
+    arms: [logistics]
     names: {zh: "郑州联勤保障中心铁路投送旅", en: "Rail Transport and Delivery Brigade of the Zhengzhou Centre"}
     aliases: {zh: ["郑州中心铁路投送旅"], en: ["Zhengzhou Rail Transport Brigade"]}
     founded: "2030.04"
@@ -531,6 +570,7 @@ forces:
     state: "country:CN"
     parent: mil_xnv144
     type: brigade
+    arms: [logistics]
     names: {zh: "郑州联勤保障中心仓储供应旅", en: "Storage and Supply Brigade of the Zhengzhou Centre"}
     aliases: {zh: ["郑州中心仓储供应旅"], en: ["Zhengzhou Storage Brigade"]}
     founded: "2030.04"

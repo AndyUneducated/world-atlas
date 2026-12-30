@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from . import placeforms, schema
+from . import figures, placeforms, schema
 
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIR = ROOT / "world"
@@ -92,7 +92,7 @@ OPERATOR_KIND = dict(zip(BACKGROUND_NETWORKS, ("expressway", "expressway", "high
 OPERATOR_KINDS = tuple(dict.fromkeys(OPERATOR_KIND.values()))
 # Card text, traits and flags: no region build reads them, so they stay out of a region's cache key and
 # build.py takes them from the sources after the regions are merged.
-TEXT_KEYS = ("notes", "background", "motto", "military", "traits", "wonder", "flag", "flag_notes", "climate_notes", "nation", "bloc",
+TEXT_KEYS = ("notes", "background", "motto", "military", "traits", "wonder", "records", "flag", "flag_notes", "climate_notes", "nation", "bloc",
              "symbols", "emblems_as", "facts", "religion")
 # A territory's or city's emblems (symbols:), and a territory's basic facts (facts:).
 LOCAL_SYMBOLS = schema.values("local_symbol")
@@ -790,18 +790,23 @@ class World:
                 out.append(f"{iid}: needs full members")
         return out
 
+    def records_by_kind(self) -> tuple:
+        """Every source record that becomes a card, by the kind of card: ((kind, {id: record}), …)."""
+        import yaml as _yaml  # noqa: PLC0415
+        conflicts = (_yaml.safe_load((self.root / "conflicts.yaml").read_text(encoding="utf-8")) or {}).get("conflicts") or []
+        by_id = lambda records: {str(r.get("id", "?")): r for r in records if isinstance(r, dict)}  # noqa: E731
+        return (("division", {**self.divisions, **self.countries}), ("natural", self.features), ("route", {**self.routes, **self.railways}),
+                ("place", self.places), ("bloc", {**self.blocs, **self.internationals}),
+                ("party", by_id(self.politics.get("parties", []) or [])), ("organization", by_id(self.politics.get("organizations", []) or [])),
+                ("force", by_id(self.forces)), ("person", by_id(self.person_cards)), ("order", by_id(self.orders)), ("conflict", by_id(conflicts)))
+
     def _source_key_errors(self) -> list[str]:
         """M313: every source record is as its kind's definition says, to its full depth (schema/kinds/<kind>.json:
         the card's fields as a record writes them and the kind's inputs, or the record's own shape `source`), and a
         state's plate styles are as their shape says. One line per kind, path and fault, with how many records and
         the first of them. No text of a record is printed."""
         import yaml as _yaml  # noqa: PLC0415
-        conflicts = (_yaml.safe_load((self.root / "conflicts.yaml").read_text(encoding="utf-8")) or {}).get("conflicts") or []
-        by_id = lambda records: {str(r.get("id", "?")): r for r in records if isinstance(r, dict)}  # noqa: E731
-        groups = (("division", {**self.divisions, **self.countries}), ("natural", self.features), ("route", {**self.routes, **self.railways}),
-                  ("place", self.places), ("bloc", {**self.blocs, **self.internationals}),
-                  ("party", by_id(self.politics.get("parties", []) or [])), ("organization", by_id(self.politics.get("organizations", []) or [])),
-                  ("force", by_id(self.forces)), ("person", by_id(self.person_cards)), ("order", by_id(self.orders)), ("conflict", by_id(conflicts)))
+        groups = self.records_by_kind()
         found: dict[str, list[str]] = {}
         for kind, records in groups:
             for rid, r in records.items():
@@ -825,7 +830,7 @@ class World:
         return any(g.get("party") == p.get("id") for g in groups)
 
     def validate(self) -> list[str]:
-        return (schema.definition_errors() + self._source_key_errors() + self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
+        return (schema.definition_errors() + self._source_key_errors() + figures.source_errors(self) + self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
                 + self._line_errors() + self._feature_errors() + self._place_errors() + self._railway_errors()
                 + self._crossing_errors() + self._generator_errors() + self._politics_errors() + self._organization_errors())
 

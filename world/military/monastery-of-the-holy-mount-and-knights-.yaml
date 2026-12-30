@@ -47,7 +47,7 @@ forces:
     titles:
       - {zh: "宪章骑士团（《圣山宪章》上与十二座修道院并列署名，2017）", en: "Order of the Charter (signed the Charter of the Holy Mountain beside the twelve monasteries, 2017)"}
     honours:
-      - {zh: "圣山十字勋章（集体授予，2027，南方战争中护送伤员和难民上山）", en: "Order of the Cross of the Holy Mount (conferred on the order, 2027, for bringing the wounded and refugees up the mountain in the Southern War)"}
+      - {order: ord_j1x4zx, years: [2027], manner: {zh: "集体授予", en: "conferred on the order"}, note: {zh: "南方战争中护送伤员和难民上山", en: "for bringing the wounded and refugees up the mountain in the Southern War"}}
     ranks:
       - {zh: 侍从, en: Serjeant}
       - {zh: 骑士, en: Knight-Brother}
@@ -64,7 +64,7 @@ forces:
       en: About 150 rifles and pistols, more than a hundred ceremonial swords, hand-held radios and mountain flares, four off-road vehicles, twenty pack mules and two harbour patrol launches; no heavy weapons of any kind.
     notes:
       zh: "坦德罗骑士团自认是几百年前护送朝圣者上山的平信徒「圣幡卫士」的后继者，大分裂时由十二座修道院与骑士们共同签署《圣山宪章》重新组建，因此与修道院并列写进国号。骑士团约一百五十人，全是自愿立誓加入的成年男性平信徒：骑士立服从、守贞和不离圣山三愿，侍从只立服从一愿，每三年可续愿或离开。骑士团分为圣乔治修道院、坦德罗港和朝圣步道三个骑士分团和一个医护所，由大团长统率，元帅主管守卫勤务，总司铎由一位修士司祭担任。大团长由骑士推举、神圣议会确认，列席神圣议会但没有表决权。圣山的国防按 2033 年的防务协议由安博哈拉负责，骑士团只守修道院、步道和港口，从不出山作战。"
-      en: "The Knights of Tendro see themselves as heirs of the lay 'banner guards' who escorted pilgrims up the mountain centuries ago; in the Sundering the order was refounded when the twelve monasteries and the knights signed the Charter of the Holy Mountain together, which is why it stands beside the monasteries in the state's name. Its roughly 150 members are all adult laymen who join of their own will under vows: knights take the three vows of obedience, chastity and stability on the mountain, serjeants the vow of obedience alone, renewable or released every three years. The order has three commanderies, at the Monastery of St George, Tendro harbour and on the Pilgrim Way, and an infirmary, under the Grand Master, with the Marshal in charge of the guard and a hieromonk as Grand Chaplain. The Grand Master is chosen by the knights and confirmed by the Holy Synod, in which he sits without a vote. Under the 2033 defence agreement the mountain's defence is Ambohara's; the order guards the monasteries, the paths and the harbour and has never fought off the mountain."
+      en: "The Knights of Tendro see themselves as heirs of the lay 'banner guards' who escorted pilgrims up the mountain centuries ago; in the Sundering the order was refounded when the twelve monasteries and the knights signed the Charter of the Holy Mountain together, which is why it stands beside the monasteries in the state's name. Its roughly {{force.strength}} members are all adult laymen who join of their own will under vows: knights take the three vows of obedience, chastity and stability on the mountain, serjeants the vow of obedience alone, renewable or released every three years. The order has three commanderies, at the Monastery of St George, Tendro harbour and on the Pilgrim Way, and an infirmary, under the Grand Master, with the Marshal in charge of the guard and a hieromonk as Grand Chaplain. The Grand Master is chosen by the knights and confirmed by the Holy Synod, in which he sits without a vote. Under the 2033 defence agreement the mountain's defence is Ambohara's; the order guards the monasteries, the paths and the harbour and has never fought off the mountain."
 
   - id: mil_dktxt8
     state: div_c28art
@@ -92,7 +92,7 @@ forces:
     titles:
       - {zh: "母分团（新骑士都在本分团守夜立誓）", en: "Mother Commandery (every new knight keeps his vigil and takes his vows here)"}
     honours:
-      - {zh: "骑士团功绩十字（集体嘉奖，2035，岩顶修道院收回后守护神圣议会厅）", en: "Cross of Merit of the Knights of Tendro (unit citation, 2035, for guarding the Hall of the Holy Synod after the Monastery of the Crag was taken back)"}
+      - {order: ord_je0t1c, years: [2035], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "岩顶修道院收回后守护神圣议会厅", en: "for guarding the Hall of the Holy Synod after the Monastery of the Crag was taken back"}}
     equipment:
       zh: 步枪和手枪各约二十支，全部礼仪佩剑都存在分团的剑室里，另有守夜用的风灯、手持电台和一辆越野车。
       en: About twenty rifles and twenty pistols; all the order's ceremonial swords are kept in the commandery's sword room; vigil lanterns, hand-held radios and one off-road vehicle.
@@ -156,7 +156,7 @@ forces:
         name: {zh: "法南比纳纳·贝通波", en: "Fanambinana Betompo"}
     motto: {zh: "沿着小路，直到山顶", en: "Per semitam ad montem (By the path to the mountain)"}
     honours:
-      - {zh: "朝圣者奖章（集体授予，2041，二十年间引领朝圣者走完十二座修道院的步道）", en: "Pilgrim's Medal (conferred on the commandery, 2041, for twenty years of leading pilgrims along the path of the twelve monasteries)"}
+      - {order: ord_gp38cn, years: [2041], manner: {zh: "集体授予", en: "conferred on the commandery"}, note: {zh: "二十年间引领朝圣者走完十二座修道院的步道", en: "for twenty years of leading pilgrims along the path of the twelve monasteries"}}
     equipment:
       zh: 步枪约三十支，二十头驮骡，山地绳索和担架，沿步道的十二个无线电中继点，冬季用的冰爪和照明弹。
       en: About thirty rifles, twenty pack mules, mountain ropes and stretchers, twelve radio relay points along the path, and crampons and flares for winter.
@@ -168,6 +168,7 @@ forces:
     state: div_c28art
     parent: mil_d003me
     type: other
+    arms: [medical]
     names: {zh: 骑士团医护所, en: Infirmary of the Knights of Tendro}
     aliases: {zh: [坦德罗骑士团医护所, 圣山医护所], en: [Infirmary of the Order, Knights' Infirmary]}
     founded: "2018.03"
@@ -188,8 +189,8 @@ forces:
     titles:
       - {zh: "伤员之家（战时伤员和难民对它的称呼）", en: "House of the Wounded (as the wounded and refugees of the wars called it)"}
     honours:
-      - {zh: "骑士团功绩十字（集体嘉奖，2032，西岸战争中收容难民）", en: "Cross of Merit of the Knights of Tendro (unit citation, 2032, for taking in refugees in the West Coast War)"}
-      - {zh: "圣山十字勋章（集体授予，2044，沿海战争中收治伤员）", en: "Order of the Cross of the Holy Mount (conferred on the infirmary, 2044, for treating the wounded of the Coastal War)"}
+      - {order: ord_je0t1c, years: [2032], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "西岸战争中收容难民", en: "for taking in refugees in the West Coast War"}}
+      - {order: ord_j1x4zx, years: [2044], manner: {zh: "集体授予", en: "conferred on the infirmary"}, note: {zh: "沿海战争中收治伤员", en: "for treating the wounded of the Coastal War"}}
     uniform:
       zh: 医护所的侍从和骑士在灰色工作罩衫外系深红色臂章，臂章上是白色平头十字；外出救援时才披斗篷。
       en: The infirmary's serjeants and knights wear a grey working smock with a crimson armband bearing the plain white cross, putting on the mantle only to go out on rescues.

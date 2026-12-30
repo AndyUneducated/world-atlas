@@ -10,7 +10,7 @@ export { seatedPeople } from "./seats";
 export { displayName, otherName, shortName, typeHeading, typeName } from "./names";
 export { accentColor, ATLAS_COLOR } from "./colour";
 export { flagOf, fliesFlagOf, hasFlag, isCompany, logoOf, markOf, pictureOf, withFlag, type FlagSpec, type Mark, type MarkType } from "./mark";
-export { headLine, personPost, personPostSince, personRank, personSeats } from "./person";
+export { headLine, partyOf, personPost, personPostSince, personRank, personSeats } from "./person";
 export {
   formatDate, formatDistance, formatDuration, formatNumber, formatPopulation, formatQuantity, formatQuantityRange, formatSpan, formatUsd, formatWhen, parseDate,
   quantity, scaleNumber, unitName, yearOf, type DateStyle, type DateValue, type Unit,

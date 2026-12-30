@@ -9,6 +9,7 @@ forces:
     state: div_s07wh5
     parent: mil_5fxtfe
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队菲拉纳总队", en: "Firana Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["赤卫队菲拉纳总队"], en: ["Red Guards Firana Corps"]}
     founded: "2018.05"
@@ -26,8 +27,8 @@ forces:
         name: {zh: "法拉韦洛·兰德里亚", en: "Faravelo Randria"}
     motto: {zh: "矿镐、锄头和步枪都听领袖的", en: "Pick, hoe and rifle all obey the Leader"}
     honours:
-      - {zh: "太阳节集体舞功勋奖章（集体，三次：2030、2035、2045，火炬方阵）", en: "Sun Festival Mass Dance Medal of Merit (collective, three times: 2030, 2035, 2045, for the torch formation)"}
-      - {zh: "一心团结勋章二级（集体授予，2043）", en: "Order of One-Heart Unity, Second Class (unit award, 2043)"}
+      - {order: ord_y7thgn, years: [2030, 2035, 2045], manner: {zh: "集体", en: collective}, note: {zh: "火炬方阵", en: "for the torch formation"}}
+      - {order: ord_2zr9rk, grade: second_class, years: [2043], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "火炬区和三个郡的赤卫队营，旧式步枪、冲锋枪和高射机枪，矿山的炸药库，梯田边的石砌哨所，国营农场的卡车和水牛。"
       en: "The Red Guard battalions of Torch District and three counties, with old rifles, sub-machine guns and anti-aircraft machine guns, the mines' explosives stores, stone posts beside the terraces, and the lorries and buffalo of the state farm."
@@ -39,6 +40,7 @@ forces:
     state: div_s07wh5
     parent: mil_7am90k
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队菲拉纳总队火炬区大队", en: "Torch District Battalion of the Firana Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["菲拉纳总队火炬区大队"], en: ["Firana Corps Torch District Battalion"]}
     founded: "2018.05"
@@ -54,7 +56,7 @@ forces:
         name: {zh: "米赖索阿·利索", en: "Miraisoa Liso"}
     motto: {zh: "火炬举得多高，忠诚就有多高", en: "As high as the torch is held, so high is our loyalty"}
     honours:
-      - {zh: "太阳节集体舞功勋奖章（集体，两次：2035、2045）", en: "Sun Festival Mass Dance Medal of Merit (collective, twice: 2035, 2045)"}
+      - {order: ord_y7thgn, years: [2035, 2045], manner: {zh: "集体", en: collective}}
     equipment:
       zh: "机关支队和街道支队，步枪、高射机枪和手摇警报器，山腰上的十九个防空洞，一万支太阳节用的火炬和两座煤油库。"
       en: "The Offices and Streets Detachments, with rifles, anti-aircraft machine guns and hand-cranked sirens, nineteen shelters in the hillside, ten thousand torches for the Sun Festival and two paraffin stores."
@@ -66,6 +68,7 @@ forces:
     state: div_s07wh5
     parent: mil_9h6b3t
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队菲拉纳总队火炬区大队机关支队", en: "Offices Detachment of the Torch District Battalion, Firana Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["火炬区大队机关支队"], en: ["Torch District Offices Detachment"]}
     founded: "2018.05"
@@ -79,7 +82,7 @@ forces:
         name: {zh: "凯利马米·塔尼哈雷纳", en: "Kelimamy Taniharena"}
     motto: {zh: "办公桌的抽屉里也有子弹", en: "There are cartridges in the desk drawer too"}
     honours:
-      - {zh: "光荣榜金质奖章（集体，2044，档案疏散）", en: "Gold Medal of the Board of Honour (collective, 2044, for moving the archives)"}
+      - {order: ord_krjet2, years: [2044], manner: {zh: "集体", en: collective}, note: {zh: "档案疏散", en: "for moving the archives"}}
     equipment:
       zh: "步枪和冲锋枪，机关大楼地下的武器室，广播站和电话总机，值夜班用的油灯和登记簿。"
       en: "Rifles and sub-machine guns, arms rooms in the basements of the office buildings, the radio relay and the telephone exchange, and the oil lamps and registers of the night duty."
@@ -91,6 +94,7 @@ forces:
     state: div_s07wh5
     parent: mil_9h6b3t
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队菲拉纳总队火炬区大队街道支队", en: "Streets Detachment of the Torch District Battalion, Firana Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["火炬区大队街道支队"], en: ["Torch District Streets Detachment"]}
     founded: "2018.05"
@@ -104,7 +108,7 @@ forces:
         name: {zh: "阿拉哈迪·瓦哈贝", en: "Alahady Vahabe"}
     motto: {zh: "每一级台阶都有人认得", en: "Someone knows every step of the stairs"}
     honours:
-      - {zh: "一心团结勋章三级（集体授予，2043，十天灯火管制）", en: "Order of One-Heart Unity, Third Class (unit award, 2043, for ten days of blackout)"}
+      - {order: ord_2zr9rk, grade: third_class, years: [2043], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "十天灯火管制", en: "for ten days of blackout"}}
     equipment:
       zh: "步枪、木枪和梭镖，每院一面铜锣和一桶沙子，山腰防空洞的钥匙，举火炬训练用的铁管。"
       en: "Rifles, wooden rifles and spears, a gong and a bucket of sand in each yard, the keys of the hillside shelters, and iron pipes for torch training."
@@ -116,6 +120,7 @@ forces:
     state: div_s07wh5
     parent: mil_7am90k
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队菲拉纳总队矿山农场大队", en: "Mines and Farms Battalion of the Firana Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["菲拉纳总队矿山农场大队"], en: ["Firana Corps Mines and Farms Battalion"]}
     founded: "2018.05"
@@ -131,7 +136,7 @@ forces:
         name: {zh: "阿萨赫里·拉费诺", en: "Asahery Rafeno"}
     motto: {zh: "地上的稻子、地下的矿都属于领袖", en: "The rice above and the ore below belong to the Leader"}
     honours:
-      - {zh: "国旗勋章三级（集体授予，2036，抗旱保粮）", en: "Order of the National Flag, Third Class (unit award, 2036, for saving the harvest in the drought)"}
+      - {order: ord_f4hdym, grade: third_class, years: [2036], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "抗旱保粮", en: "for saving the harvest in the drought"}}
     equipment:
       zh: "国营农场支队、石墨矿支队和安德雷法纳郡的村民连，步枪、机枪和梭镖，矿山卡车和水牛，东海岸的二十六座观察棚。"
       en: "The State Farm and Graphite Mine Detachments and the village companies of Andrefana County, with rifles, machine guns and spears, mine lorries and buffalo, and twenty-six lookout huts on the east coast."
@@ -143,6 +148,7 @@ forces:
     state: div_s07wh5
     parent: mil_yw8rac
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队菲拉纳总队矿山农场大队国营农场支队", en: "State Farm Detachment of the Mines and Farms Battalion, Firana Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["菲拉纳国营农场支队"], en: ["Firana State Farm Detachment"]}
     founded: "2018.05"
@@ -156,7 +162,7 @@ forces:
         name: {zh: "凯利拉希·拉迪米", en: "Kelilahy Radimy"}
     motto: {zh: "每一级梯田都是战壕", en: "Every terrace is a trench"}
     honours:
-      - {zh: "太阳节集体舞功勋奖章（集体，2040，稻浪方阵）", en: "Sun Festival Mass Dance Medal of Merit (collective, 2040, for the rice-wave formation)"}
+      - {order: ord_y7thgn, years: [2040], manner: {zh: "集体", en: collective}, note: {zh: "稻浪方阵", en: "for the rice-wave formation"}}
     equipment:
       zh: "步枪、机枪和两门旧迫击炮，梯田石坎里砌的射击位，拖拉机和水牛，海边观察棚里的望远镜和信号旗。"
       en: "Rifles, machine guns and two old mortars, firing positions built into the stone walls of the terraces, tractors and buffalo, and the telescopes and signal flags of the coastal lookout huts."
@@ -168,6 +174,7 @@ forces:
     state: div_s07wh5
     parent: mil_yw8rac
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队菲拉纳总队矿山农场大队石墨矿支队", en: "Graphite Mine Detachment of the Mines and Farms Battalion, Firana Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["菲拉纳石墨矿支队", "石墨矿赤卫队支队"], en: ["Firana Graphite Mine Detachment"]}
     founded: "2018.05"
@@ -181,7 +188,7 @@ forces:
         name: {zh: "塔菲卡赫里·乔马卡", en: "Tafikahery Jomaka"}
     motto: {zh: "矿坑再深，也听得见领袖的声音", en: "However deep the pit, we still hear the Leader's voice"}
     honours:
-      - {zh: "一心团结勋章三级（集体授予，2032）", en: "Order of One-Heart Unity, Third Class (unit award, 2032)"}
+      - {order: ord_2zr9rk, grade: third_class, years: [2032], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "步枪和冲锋枪，炸药库和起爆器，矿区广播，矿灯、防尘面罩和一支由矿工组成的爆破连。"
       en: "Rifles and sub-machine guns, the explosives store and exploders, the mine loudspeakers, lamps, dust masks and a demolition company of miners."
@@ -193,6 +200,7 @@ forces:
     state: div_s07wh5
     parent: mil_5fxtfe
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队法尼里总队", en: "Faniry Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["赤卫队法尼里总队"], en: ["Red Guards Faniry Corps"]}
     founded: "2043.09"
@@ -210,18 +218,19 @@ forces:
         name: {zh: "韦洛尼里娜·福洛梅纳", en: "Velonirina Folomena"}
     motto: {zh: "新来的和留下的，一起站在领袖身后", en: "Those who came and those who stayed, together behind the Leader"}
     honours:
-      - {zh: "一心团结勋章三级（集体授予，2047）", en: "Order of One-Heart Unity, Third Class (unit award, 2047)"}
+      - {order: ord_2zr9rk, grade: third_class, years: [2047], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "迁来的家庭组成的骨干连有步枪和冲锋枪，本地居民只发木枪、锹和袖标；公社会堂改成的训练场和广播站。"
       en: "Rifles and sub-machine guns for the picked companies of settler families; the local residents are issued only wooden rifles, spades and armbands. Drill halls and loudspeaker stations in the communes' old halls."
     notes:
       zh: "法尼里总队是沿海战争停火三个月后在被吞并的[[div_tjwyxx]]拉起来的，名册上有十二万五千人，真正有枪的不到一万。这一万人大多是从首都和菲拉纳迁来的「成分好」的家庭，住着原主人被赶走后空出来的房子；留下来的老住户也必须入队，但只发木枪和袖标，训练多半是挖工事、听广播、互相检举。原来公社有自己的民兵，战争中死伤和被关押的很多，总队花了三年还在查谁当过民兵。国际人权组织把强制入队列为吞并后的侵权行为之一，伊瓦洛联合会不承认这个总队。"
-      en: "The Faniry Corps was raised in annexed [[div_tjwyxx]] three months after the Coastal War ceasefire. It has 125,000 people on its rolls and fewer than ten thousand with a rifle. Most of those are 'good background' families moved in from the capital and Firana, living in homes left empty when their owners were driven out. The residents who stayed must join as well, but are given only a wooden rifle and an armband, and their training is mostly digging, listening to broadcasts and informing on one another. The communes had a militia of their own, many of whom were killed, wounded or imprisoned in the war, and after three years the corps was still tracing who had belonged to it. International human rights groups list compulsory enrolment among the abuses that followed the annexation, and the Ivalo federation does not recognise the corps."
+      en: "The Faniry Corps was raised in annexed [[div_tjwyxx]] three months after the Coastal War ceasefire. It has {{force.strength}} people on its rolls and fewer than ten thousand with a rifle. Most of those are 'good background' families moved in from the capital and Firana, living in homes left empty when their owners were driven out. The residents who stayed must join as well, but are given only a wooden rifle and an armband, and their training is mostly digging, listening to broadcasts and informing on one another. The communes had a militia of their own, many of whom were killed, wounded or imprisoned in the war, and after three years the corps was still tracing who had belonged to it. International human rights groups list compulsory enrolment among the abuses that followed the annexation, and the Ivalo federation does not recognise the corps."
 
   - id: mil_004ghz
     state: div_s07wh5
     parent: mil_dj3znc
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队法尼里总队法纳法哈纳区大队", en: "Fanafahana District Battalion of the Faniry Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["法尼里总队法纳法哈纳区大队"], en: ["Faniry Corps Fanafahana Battalion"]}
     founded: "2043.09"
@@ -237,7 +246,7 @@ forces:
         name: {zh: "卡米西·马拉扎", en: "Kamisy Malaza"}
     motto: {zh: "港口的每一盏灯都要认得", en: "Know every lamp in the harbour"}
     honours:
-      - {zh: "光荣榜金质奖章（集体，2045）", en: "Gold Medal of the Board of Honour (collective, 2045)"}
+      - {order: ord_krjet2, years: [2045], manner: {zh: "集体", en: collective}}
     equipment:
       zh: "码头支队和街道支队，骨干连的步枪，会堂改成的武器室，码头上的探照灯和铁丝网，街口的木岗亭。"
       en: "The Docks and Streets Detachments, rifles for the picked companies, arms rooms in the old communal halls, searchlights and wire on the quays, and wooden sentry boxes at the street corners."
@@ -249,6 +258,7 @@ forces:
     state: div_s07wh5
     parent: mil_004ghz
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队法尼里总队法纳法哈纳区大队码头支队", en: "Docks Detachment of the Fanafahana District Battalion, Faniry Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["法尼里码头支队"], en: ["Faniry Docks Detachment"]}
     founded: "2044.01"
@@ -262,7 +272,7 @@ forces:
         name: {zh: "萨希索阿·拉贝扎", en: "Sahisoa Rabeza"}
     motto: {zh: "缆绳和枪栓都要拉得紧", en: "Haul the rope tight, and the rifle bolt too"}
     honours:
-      - {zh: "战士荣誉勋章三级（集体授予，2047，台风夜保船）", en: "Soldier's Order of Honour, Third Class (unit award, 2047, for saving the boats on the night of the typhoon)"}
+      - {order: ord_v243vh, grade: third_class, years: [2047], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "台风夜保船", en: "for saving the boats on the night of the typhoon"}}
     equipment:
       zh: "骨干连的步枪，码头吊车、叉车和三艘驳船，渔网仓库里的武器室，夜间清点船员用的花名册。"
       en: "Rifles for the picked companies, dock cranes, fork-lift trucks and three barges, an arms room in the net store, and rolls for counting the crews at night."
@@ -274,6 +284,7 @@ forces:
     state: div_s07wh5
     parent: mil_004ghz
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队法尼里总队法纳法哈纳区大队街道支队", en: "Streets Detachment of the Fanafahana District Battalion, Faniry Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["法尼里街道支队"], en: ["Faniry Streets Detachment"]}
     founded: "2044.01"
@@ -287,7 +298,7 @@ forces:
         name: {zh: "金塔纳梅纳·桑博拉瓦", en: "Kintanamena Sambolava"}
     motto: {zh: "每一扇门后面都要有领袖的画像", en: "Behind every door, a portrait of the Leader"}
     honours:
-      - {zh: "光荣榜金质奖章（集体，2048）", en: "Gold Medal of the Board of Honour (collective, 2048)"}
+      - {order: ord_krjet2, years: [2048], manner: {zh: "集体", en: collective}}
     equipment:
       zh: "少量步枪，木枪、袖标和手电筒，街口岗亭，会堂里的广播机和户籍抄本。"
       en: "A few rifles, wooden rifles, armbands and torches, street-corner sentry boxes, and the loudspeaker sets and copied household registers in the old halls."
@@ -299,6 +310,7 @@ forces:
     state: div_s07wh5
     parent: mil_dj3znc
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队法尼里总队城郊大队", en: "Outlying Districts Battalion of the Faniry Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["法尼里总队城郊大队"], en: ["Faniry Corps Outlying Districts Battalion"]}
     founded: "2043.09"
@@ -314,7 +326,7 @@ forces:
         name: {zh: "维马赫里·莫萨", en: "Vimahery Mosa"}
     motto: {zh: "烟囱下面，稻田边上，都有赤卫队", en: "Under the chimneys and beside the paddies, Red Guards everywhere"}
     honours:
-      - {zh: "国旗勋章三级（集体授予，2047，船厂复工）", en: "Order of the National Flag, Third Class (unit award, 2047, for putting the shipyard back to work)"}
+      - {order: ord_f4hdym, grade: third_class, years: [2047], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "船厂复工", en: "for putting the shipyard back to work"}}
     equipment:
       zh: "工厂支队和郡乡支队，骨干连的步枪和机枪，船厂的焊工连，发电厂的高射机枪，两个郡的巡逻自行车。"
       en: "The Factories and Counties Detachments, rifles and machine guns for the picked companies, a company of shipyard welders, anti-aircraft machine guns at the power station, and patrol bicycles in the two counties."
@@ -326,6 +338,7 @@ forces:
     state: div_s07wh5
     parent: mil_y8jyrh
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队法尼里总队城郊大队工厂支队", en: "Factories Detachment of the Outlying Districts Battalion, Faniry Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["法尼里工厂支队"], en: ["Faniry Factories Detachment"]}
     founded: "2044.01"
@@ -339,7 +352,7 @@ forces:
         name: {zh: "金塔纳索阿·兰巴梅纳", en: "Kintanasoa Lambamena"}
     motto: {zh: "焊缝要直，立场更要直", en: "A straight weld and a straighter stand"}
     honours:
-      - {zh: "一心团结勋章三级（集体授予，2048，巡逻艇建造）", en: "Order of One-Heart Unity, Third Class (unit award, 2048, for building patrol boats)"}
+      - {order: ord_2zr9rk, grade: third_class, years: [2048], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "巡逻艇建造", en: "for building patrol boats"}}
     equipment:
       zh: "骨干连的步枪和机枪，船厂、罐头厂、服装厂和发电厂各一个营，焊枪、切割机和自制的掩体钢板。"
       en: "Rifles and machine guns for the picked companies, one battalion each at the shipyard, cannery, clothing works and power station, welding torches, cutters and home-made shelter plate."
@@ -351,6 +364,7 @@ forces:
     state: div_s07wh5
     parent: mil_y8jyrh
     type: militia
+    arms: [guard]
     names: {zh: "一心团结赤卫队法尼里总队城郊大队郡乡支队", en: "Counties Detachment of the Outlying Districts Battalion, Faniry Corps of the One-Heart Unity Red Guards"}
     aliases: {zh: ["法尼里郡乡支队"], en: ["Faniry Counties Detachment"]}
     founded: "2044.01"
@@ -364,7 +378,7 @@ forces:
         name: {zh: "沃卡特拉赫里·索拉", en: "Vokatrahery Sola"}
     motto: {zh: "田埂走到哪里，岗就放到哪里", en: "Wherever the field path goes, there stands a sentry"}
     honours:
-      - {zh: "光荣榜金质奖章（集体，2047，公粮入库）", en: "Gold Medal of the Board of Honour (collective, 2047, for deliveries of state grain)"}
+      - {order: ord_krjet2, years: [2047], manner: {zh: "集体", en: collective}, note: {zh: "公粮入库", en: "for deliveries of state grain"}}
     equipment:
       zh: "每村一支步枪和五发子弹，自行车、铜锣和火把，收公粮的磅秤，海边和河口的草棚哨。"
       en: "One rifle and five cartridges to a village, bicycles, gongs and torches, the scales for the state grain, and thatched watch huts by the sea and the estuary."
@@ -376,6 +390,8 @@ forces:
     state: div_s07wh5
     parent: mil_r0n9s8
     type: battalion
+    arms: [coastal, artillery, guard]
+    number: 2
     names: {zh: "人民军海岸防卫队第 2 海岸炮兵大队", en: "2nd Coastal Artillery Battalion of the People's Army Coastal Defence Force"}
     aliases: {zh: ["海岸防卫队第 2 海岸炮兵大队", "东山海岸炮兵大队"], en: ["2nd Coastal Artillery Battalion", "East Mountain Coastal Battery"]}
     founded: "2019.03"
@@ -391,7 +407,7 @@ forces:
         name: {zh: "法哈迪米·扎菲法西卡", en: "Fahadimy Zafifasika"}
     motto: {zh: "坑道是冷的，炮膛是热的", en: "The tunnel is cold and the breech is hot"}
     honours:
-      - {zh: "沿海战争战功勋章二级（集体授予，2043）", en: "Coastal War Order of Combat Merit, Second Class (unit award, 2043)"}
+      - {order: ord_wye7ht, grade: second_class, years: [2043], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "坑道里的二十四门 122 毫米和 130 毫米岸炮，轨道炮车和手摇升弹机，两部炮瞄雷达和山顶的光学测距仪。"
       en: "Twenty-four 122 mm and 130 mm coast guns in tunnels, with rail carriages and hand-worked shell hoists, two fire-control radars and an optical rangefinder on the hilltop."
@@ -403,6 +419,7 @@ forces:
     state: div_s07wh5
     parent: mil_r0n9s8
     type: battalion
+    arms: [missile, coastal, guard]
     names: {zh: "人民军海岸防卫队岸基反舰导弹大队", en: "Shore-Based Anti-Ship Missile Battalion of the People's Army Coastal Defence Force"}
     aliases: {zh: ["海岸防卫队岸基反舰导弹大队", "塔宁巴里反舰导弹大队"], en: ["Shore-Based Anti-Ship Missile Battalion", "Tanimbary Anti-Ship Missile Battalion"]}
     founded: "2025.06"
@@ -418,7 +435,7 @@ forces:
         name: {zh: "赛纳梅纳·科特拉尼", en: "Sainamena Kotrany"}
     motto: {zh: "一次点火，一艘敌舰", en: "One launch, one enemy ship"}
     honours:
-      - {zh: "沿海战争战功勋章一级（集体授予，2043）", en: "Coastal War Order of Combat Merit, First Class (unit award, 2043)"}
+      - {order: ord_wye7ht, grade: first_class, years: [2043], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "八辆反舰导弹发射车和配套的装填车，两部对海搜索雷达，山洞车库，画成渔业公司货车的伪装篷布。"
       en: "Eight anti-ship missile launch vehicles with their loaders, two surface-search radars, garages in caves, and tarpaulins painted as the lorries of a fishing company."
@@ -430,6 +447,7 @@ forces:
     state: div_s07wh5
     parent: mil_1tqrk6
     type: regiment
+    arms: [security, guard]
     names: {zh: "法尼里警备司令部内卫联队", en: "Internal Security Regiment of the Faniry Garrison Command"}
     aliases: {zh: ["社会安全军法尼里内卫联队", "安卡迪拉卡纳内卫联队"], en: ["Faniry Internal Security Regiment"]}
     founded: "2043.06"
@@ -445,8 +463,8 @@ forces:
         name: {zh: "托洛纳沃·卡沃托", en: "Tolonavao Kavoto"}
     motto: {zh: "机器转着，眼睛睁着", en: "The machines turn and the eyes stay open"}
     honours:
-      - {zh: "法尼里解放纪念章（全联队颁发，2043）", en: "Faniry Liberation Medal (issued to the whole regiment, 2043)"}
-      - {zh: "一心团结勋章三级（集体授予，2045）", en: "Order of One-Heart Unity, Third Class (unit award, 2045)"}
+      - {order: ord_yqsctj, years: [2043], manner: {zh: "全联队颁发", en: "issued to the whole regiment"}}
+      - {order: ord_2zr9rk, grade: third_class, years: [2045], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "两个内卫大队和一个机动中队，自动步枪、装甲巡逻车和催泪弹，厂门的搜身房，沿厂区围墙的十二座岗楼。"
       en: "Two internal-security battalions and a mobile company, with assault rifles, armoured patrol cars and tear gas, search rooms at the factory gates, and twelve watchtowers along the factory walls."
@@ -458,6 +476,8 @@ forces:
     state: div_s07wh5
     parent: mil_r0n9s8
     type: battalion
+    arms: [missile, coastal, guard]
+    number: 2
     names: {zh: "人民军海岸防卫队第 2 岸基反舰导弹大队", en: "2nd Shore-Based Anti-Ship Missile Battalion of the People's Army Coastal Defence Force"}
     aliases: {zh: ["海岸防卫队第 2 岸基反舰导弹大队", "法尼里反舰导弹大队"], en: ["2nd Shore-Based Anti-Ship Missile Battalion", "Faniry Anti-Ship Missile Battalion"]}
     founded: "2045.03"
@@ -471,7 +491,7 @@ forces:
         name: {zh: "法哈菲托·拉梅洛", en: "Fahafito Ramelo"}
     motto: {zh: "车少，心不少", en: "Few launchers, but no lack of heart"}
     honours:
-      - {zh: "战士荣誉勋章三级（集体授予，2048）", en: "Soldier's Order of Honour, Third Class (unit award, 2048)"}
+      - {order: ord_v243vh, grade: third_class, years: [2048], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "四辆反舰导弹发射车，两辆装填车，一部对海搜索雷达，椰林里的伪装棚和三辆木头做的假发射车。"
       en: "Four anti-ship missile launch vehicles, two loaders, a surface-search radar, camouflage sheds among the coconut palms and three dummy launchers made of wood."

@@ -10,6 +10,8 @@ forces:
     state: div_rbcxzz
     parent: mil_dhwc85
     type: brigade
+    arms: [armour]
+    number: 1
     names: {zh: "帝国国防军陆军第 1 装甲旅", en: "1st Armoured Brigade of the Reich Defence Force Army"}
     aliases: {zh: ["帝国元首装甲旅", "齐马罗沃第 1 装甲旅"], en: ["Reich Leader's Armoured Brigade", "Tsimarovan 1st Armoured Brigade"]}
     founded: "2017.11"
@@ -26,10 +28,10 @@ forces:
     titles:
       - {zh: "帝国元首装甲旅（帝国元首 2019 年授予）", en: "The Reich Leader's Armoured Brigade (conferred by the Reich Leader, 2019)"}
     honours:
-      - {zh: "觉醒血勋章（集体授予，2018，授予本旅前身的首都纵队）", en: "Blood Order of the Awakening (conferred collectively, 2018, on the capital column from which the brigade was formed)"}
-      - {zh: "血与土勋章二级（集体授予，2023，南方战争）", en: "Order of Blood and Soil, Second Class (conferred on the brigade, 2023, for the Southern War)"}
-      - {zh: "南方战争战役章（全旅授予，2027）", en: "Southern War Campaign Medal (conferred on the whole brigade, 2027)"}
-      - {zh: "帝国元首七十寿辰纪念章（全旅授予，2045）", en: "Reich Leader's Seventieth Birthday Medal (conferred on the whole brigade, 2045)"}
+      - {order: ord_5tyr5c, years: [2018], manner: {zh: "集体授予", en: "conferred collectively"}, note: {zh: "授予本旅前身的首都纵队", en: "on the capital column from which the brigade was formed"}}
+      - {order: ord_850564, grade: second_class, years: [2023], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "南方战争", en: "for the Southern War"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全旅授予", en: "conferred on the whole brigade"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "全旅授予", en: "conferred on the whole brigade"}}
     equipment:
       zh: "第 1、第 2 两个装甲营，两个摩托化步兵营、一个自行炮兵营、一个侦察连和一个修理营，国产中型坦克约九十辆、步兵战车一百二十辆。"
       en: "The 1st and 2nd Armoured Battalions, two motorised infantry battalions, a self-propelled artillery battalion, a reconnaissance company and a repair battalion, with about ninety home-built medium tanks and 120 infantry fighting vehicles."
@@ -41,6 +43,7 @@ forces:
     state: div_rbcxzz
     parent: mil_dhwc85
     type: regiment
+    arms: [engineers]
     names: {zh: "帝国国防军陆军工兵团", en: "Engineer Regiment of the Reich Defence Force Army"}
     aliases: {zh: ["齐马罗沃陆军工兵团", "齐马罗沃帝国陆军工兵团"], en: ["Tsimarovan Army Engineer Regiment", "Engineer Regiment of the Tsimarovan Reich Army"]}
     founded: "2017.11"
@@ -57,8 +60,8 @@ forces:
     titles:
       - {zh: "筑路团（被占牧区军用公路 2025 年通车后的称呼）", en: "The Road-Builders (so called since the military road through the occupied grazing lands was opened in 2025)"}
     honours:
-      - {zh: "帝国功勋十字勋章二级（集体授予，2034，非军事区十二座观察哨）", en: "Merit Cross of the Reich, Second Class (conferred on the regiment, 2034, for the twelve observation posts of the demilitarised zone)"}
-      - {zh: "南方战争战役章（全团授予，2027）", en: "Southern War Campaign Medal (conferred on the whole regiment, 2027)"}
+      - {order: ord_81qxqr, grade: second_class, years: [2034], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "非军事区十二座观察哨", en: "for the twelve observation posts of the demilitarised zone"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全团授予", en: "conferred on the whole regiment"}}
     equipment:
       zh: "第 1、第 2、第 3 三个工兵营和铁道修复营，推土机、混凝土搅拌车和打井机约八十台，两套舟桥，排雷器材多是手工探针。"
       en: "The 1st, 2nd and 3rd Engineer Battalions and the railway repair battalion, with about eighty bulldozers, concrete mixers and well-drilling rigs and two bridging sets; most of its mine-clearing gear is hand probes."
@@ -70,6 +73,8 @@ forces:
     state: div_rbcxzz
     parent: mil_dr5xgx
     type: air_command
+    arms: [drone, air]
+    number: 1
     names: {zh: "帝国国防军空军第一无人机大队", en: "1st Drone Group of the Reich Defence Force Air Force"}
     aliases: {zh: ["齐马罗沃第一无人机大队", "贝拉纳无人机大队"], en: ["Tsimarovan 1st Drone Group", "Belana Drone Group"]}
     founded: "2032"
@@ -84,8 +89,8 @@ forces:
         name: {zh: "林德拉马米·拉科托坦泰利", en: "Rindramamy Rakototantely"}
     motto: {zh: "看得见的地方都是帝国的", en: "What we can see is the Reich's"}
     honours:
-      - {zh: "血与土勋章三级（集体授予，2036）", en: "Order of Blood and Soil, Third Class (conferred on the group, 2036)"}
-      - {zh: "帝国元首七十寿辰纪念章（集体授予，2045）", en: "Reich Leader's Seventieth Birthday Medal (conferred on the group, 2045)"}
+      - {order: ord_850564, grade: third_class, years: [2036], manner: {zh: "集体授予", en: "conferred on the group"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "集体授予", en: "conferred on the group"}}
     equipment:
       zh: "国产中空长航时无人机约二十架，其中八架能带弹，另有小型侦察无人机六十余架；一条短跑道、一排小机库和地下控制室，操作员分四班昼夜轮值。"
       en: "About twenty home-built medium-altitude long-endurance drones, eight of them able to carry weapons, and more than sixty small reconnaissance drones; a short runway, a row of small hangars and an underground control room where the operators work four shifts round the clock."

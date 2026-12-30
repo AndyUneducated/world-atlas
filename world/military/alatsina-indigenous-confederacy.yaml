@@ -11,6 +11,7 @@ forces:
   - id: mil_zwd0d3
     state: div_ht80hm
     type: militia
+    arms: [guard]
     names: {zh: 阿拉齐纳氏族自卫队, en: Alatsina Clan Defence Force, art-x-ranova: "Fiarovan'ny Foko Alatsina"}
     aliases: {zh: [氏族自卫队（阿拉齐纳）], en: [Clan Defence Force of the Nine Clans]}
     founded: "2017.08"
@@ -60,6 +61,7 @@ forces:
     state: div_ht80hm
     parent: mil_zwd0d3
     type: militia
+    arms: [guard]
     names: {zh: 阿拉齐纳氏族自卫队伊特拉分队, en: Itra Detachment of the Clan Defence Force}
     aliases: {zh: [氏族自卫队伊特拉分队, 伊特拉分队], en: [Itra Detachment]}
     founded: "2017.08"
@@ -90,6 +92,7 @@ forces:
     state: div_ht80hm
     parent: mil_zwd0d3
     type: militia
+    arms: [guard]
     names: {zh: 阿拉齐纳氏族自卫队阿拉齐纳分队, en: Alatsina Detachment of the Clan Defence Force}
     aliases: {zh: [氏族自卫队阿拉齐纳分队, 阿拉齐纳分队], en: [Alatsina Detachment]}
     founded: "2017.08"
@@ -118,6 +121,7 @@ forces:
     state: div_ht80hm
     parent: mil_zwd0d3
     type: militia
+    arms: [guard]
     names: {zh: 阿拉齐纳氏族自卫队曼加分队, en: Manga Detachment of the Clan Defence Force}
     aliases: {zh: [氏族自卫队曼加分队, 曼加分队], en: [Manga Detachment]}
     founded: "2017.08"
@@ -145,6 +149,7 @@ forces:
     state: div_ht80hm
     parent: mil_zwd0d3
     type: militia
+    arms: [guard]
     names: {zh: 阿拉齐纳氏族自卫队法里分队, en: Fary Detachment of the Clan Defence Force}
     aliases: {zh: [氏族自卫队法里分队, 法里分队], en: [Fary Detachment]}
     founded: "2017.08"
@@ -172,6 +177,7 @@ forces:
     state: div_ht80hm
     parent: mil_zwd0d3
     type: militia
+    arms: [guard]
     names: {zh: 阿拉齐纳氏族自卫队牧民预备队, en: Herders' Reserve of the Clan Defence Force}
     aliases: {zh: [牧民预备队], en: [Herders' Reserve]}
     founded: "2022.04"
@@ -195,7 +201,7 @@ forces:
       en: Each family's own hunting guns, spears and machetes, and cattle-horn trumpets; the force's stores hold about two thousand old rifles for the reserve.
     notes:
       zh: "牧民预备队 2022 年南方战争爆发时组建，九个氏族的成年牧民都在名册上，约一万二千人，平时放牧，战时听到牛角号就带着自家的枪和长矛到指定的牧场集合，由各氏族的战头带领。2022 年到 2027 年的公开战争中，预备队三次应召，掩护牛群南撤、守卫水井和牧道。召集人由九氏族议事会从年长的战头中推举，现任召集人[[per_h9v591]]是拉诺齐氏族的老战头。预备队平时最重要的工作是牧人瞭望网：每个放牧的人都是自卫队的眼睛。"
-      en: "The Herders' Reserve was formed when the Southern War broke out in 2022. The grown herders of all nine clans, about 12,000 people, are on its rolls; they herd in peacetime and in war, at the sound of the cattle horn, gather with their own guns and spears at an appointed pasture under their clans' war leaders. In the open war of 2022 to 2027 the reserve was called out three times, to cover the herds driven south and guard the wells and drove roads. Its convener is chosen by the Council of the Nine Clans from among the older war leaders; the present convener, [[per_h9v591]], is an old war leader of the Ranotsy clan. In peacetime its most important work is the Herders' Watch: everyone out with the herds is an eye of the Defence Force."
+      en: "The Herders' Reserve was formed when the Southern War broke out in 2022. The grown herders of all nine clans, about {{force.strength}} people, are on its rolls; they herd in peacetime and in war, at the sound of the cattle horn, gather with their own guns and spears at an appointed pasture under their clans' war leaders. In the open war of 2022 to 2027 the reserve was called out three times, to cover the herds driven south and guard the wells and drove roads. Its convener is chosen by the Council of the Nine Clans from among the older war leaders; the present convener, [[per_h9v591]], is an old war leader of the Ranotsy clan. In peacetime its most important work is the Herders' Watch: everyone out with the herds is an eye of the Defence Force."
 
   # ── M240: sectors and guards of the detachments, by district; Ranotsy (div_rkwagr) and Valoha (div_1tdckp) are held
   # by Tsimarovo, so the clan units hold the line in front of them. ──
@@ -259,6 +265,8 @@ forces:
     state: div_ht80hm
     parent: mil_2de66k
     type: battalion
+    arms: [infantry]
+    charge: flame
     names: {zh: 拉诺齐氏族战队, en: Ranotsy Clan War Band}
     aliases: {zh: [拉诺齐战队], en: [Ranotsy War Band]}
     founded: "2022.05"
@@ -286,6 +294,7 @@ forces:
     state: div_ht80hm
     parent: mil_ap0syp
     type: sector
+    arms: [mountain]
     names: {zh: 阿拉齐纳分队安多希山地段, en: Andohy Hills Sector of the Alatsina Detachment}
     aliases: {zh: [安多希山地段], en: [Andohy Hills Sector]}
     founded: "2027.06"
@@ -341,6 +350,7 @@ forces:
     state: div_ht80hm
     parent: mil_wckk93
     type: sector
+    arms: [border]
     names: {zh: 法里分队安巴拉钦吉边境地段, en: Ambalatsingy Border Sector of the Fary Detachment}
     aliases: {zh: [安巴拉钦吉边境地段], en: [Ambalatsingy Border Sector]}
     founded: "2028.02"
@@ -368,6 +378,7 @@ forces:
     state: div_ht80hm
     parent: mil_rtx0je
     type: sector
+    arms: [mountain]
     names: {zh: 曼加分队沃希伦戈山口地段, en: Vohilengo Passes Sector of the Manga Detachment}
     aliases: {zh: [沃希伦戈山口地段], en: [Vohilengo Passes Sector]}
     founded: "2023.01"

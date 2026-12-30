@@ -50,6 +50,19 @@
     "role": "#person_role"
    }
   },
+  "member_of?": {
+   "$doc": "The parties of their party line that are theirs, the one they are known by first (M314); empty where the line names parties and none is theirs; absent where it links none. Their colour is that party's.",
+   "$sealed": "partyOf",
+   "$type": "id:party[]"
+  },
+  "independent?": {
+   "$doc": "They belong to no party (M314): written with `member_of: []`. Reader: partyOf (none).",
+   "$const": true
+  },
+  "other_party?": {
+   "$doc": "Their party, where it has no card (M314): written with `member_of: []`; the party line says the rest.",
+   "$type": "text"
+  },
   "portrait?": {
    "$doc": "A file under public/.",
    "$sealed": "markOf",
@@ -72,6 +85,18 @@
    "$keys": "#name_lang"
   },
   "notes": "text",
+  "member_of?": {
+   "$doc": "Which of the parties the party line links are theirs, the one they are known by first; [] where it names parties and none is theirs (one they left, one they may not join). Written whenever the party line links a party (atlas/people.py party_errors).",
+   "$type": "id:party[]"
+  },
+  "independent?": {
+   "$doc": "With `member_of: []`: they belong to no party (one they left or may not join is what the line links).",
+   "$const": true
+  },
+  "other_party?": {
+   "$doc": "With `member_of: []`: the party they belong to, which has no card (the line links another: its successor, its ally).",
+   "$type": "text"
+  },
   "look?": "str"
  }
 }

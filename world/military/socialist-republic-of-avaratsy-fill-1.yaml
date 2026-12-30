@@ -14,6 +14,8 @@ forces:
     state: div_r9whm0
     parent: mil_pefm0v
     type: regiment
+    arms: [air]
+    number: 1
     names: {zh: "阿瓦拉齐人民空军第一航空联队", en: "1st Air Wing of the Avaratsy People's Air Force"}
     aliases: {zh: ["第一航空联队", "人民空军第一航空联队"], en: ["Avaratsy 1st Air Wing", "Northern Airfield Wing"]}
     founded: "2018.03"
@@ -31,8 +33,8 @@ forces:
       - {zh: "红旗", en: "Red Banner"}
       - {zh: "「北方机场」荣誉称号（2027，纪念 2017 年 8 月从北方机场起飞投向工人赤卫队的那架运输机）", en: "'Northern Airfield', honorary name (2027, after the transport aircraft that took off from the northern airfield to join the workers' red guards in August 2017)"}
     honours:
-      - {zh: "北方红旗勋章（集体授予，2020，高原北缘的对地支援）", en: "Order of the Northern Red Banner (conferred on the wing, 2020, for ground support over the northern rim of the plateau)"}
-      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the wing, 2037)"}
+      - {order: ord_8768f2, years: [2020], manner: {zh: "集体授予", en: "conferred on the wing"}, note: {zh: "高原北缘的对地支援", en: "for ground support over the northern rim of the plateau"}}
+      - {order: ord_dka44x, years: [2037], manner: {zh: "集体授予", en: "conferred on the wing"}}
     equipment:
       zh: "战斗机大队的约三十架老式战斗机和两架双座教练机，直升机大队的十余架攻击直升机和八架运输直升机，一架联络机，以及沃希马希空军基地跑道尽头的两座战备机库。"
       en: "The Fighter Group's thirty-odd older fighters and two two-seat trainers, the Helicopter Group's ten-plus attack helicopters and eight transport helicopters, a liaison aircraft, and the two alert hangars at the end of the runway at Vohimahy Air Base."
@@ -44,6 +46,7 @@ forces:
     state: div_r9whm0
     parent: mil_7physn
     type: regiment
+    arms: [air]
     names: {zh: "阿瓦拉齐人民空军第一航空联队战斗机大队", en: "Fighter Group of the 1st Air Wing, Avaratsy People's Air Force"}
     aliases: {zh: ["第一航空联队战斗机大队", "人民空军战斗机大队"], en: ["Avaratsy Fighter Group"]}
     founded: "2032.05"
@@ -60,7 +63,7 @@ forces:
     titles:
       - {zh: "红旗", en: "Red Banner"}
     honours:
-      - {zh: "北方红旗勋章（集体授予，2044，东海岸防御演习中的拦截飞行）", en: "Order of the Northern Red Banner (conferred on the group, 2044, for the interception sorties of the east-coast defence exercise)"}
+      - {order: ord_8768f2, years: [2044], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "东海岸防御演习中的拦截飞行", en: "for the interception sorties of the east-coast defence exercise"}}
     equipment:
       zh: "三个战斗机中队约三十架中国援助的老式战斗机，两架双座教练机，跑道尽头两座战备机库里随时加满油的一对值班飞机。"
       en: "Three fighter squadrons with about thirty older fighters supplied by China, two two-seat trainers, and the alert pair kept fuelled in the two hangars at the end of the runway."
@@ -72,6 +75,7 @@ forces:
     state: div_r9whm0
     parent: mil_7physn
     type: regiment
+    arms: [helicopter, air]
     names: {zh: "阿瓦拉齐人民空军第一航空联队直升机大队", en: "Helicopter Group of the 1st Air Wing, Avaratsy People's Air Force"}
     aliases: {zh: ["第一航空联队直升机大队", "人民空军直升机大队"], en: ["Avaratsy Helicopter Group"]}
     founded: "2018.03"
@@ -88,9 +92,9 @@ forces:
     titles:
       - {zh: "近卫（2020，高原北缘的对地支援和伤员后送）", en: "Guards (2020, for ground support and casualty evacuation on the northern rim of the plateau)"}
     honours:
-      - {zh: "北方红旗勋章（集体授予，两次：2019、2020）", en: "Order of the Northern Red Banner (conferred on the group twice: 2019, 2020)"}
-      - {zh: "高原战争战功勋章（集体授予，2020）", en: "Highland War Order of Combat Merit (conferred on the group, 2020)"}
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2042，马罗卡山雪灾中救出被困的牧民）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the group, 2042, for lifting out herdsmen trapped by snow on Mount Maroka)"}
+      - {order: ord_8768f2, years: [2019, 2020], manner: {zh: "集体授予", en: "conferred on the group"}}
+      - {order: ord_e5yyb7, years: [2020], manner: {zh: "集体授予", en: "conferred on the group"}}
+      - {order: ord_3d6sht, years: [2042], manner: {zh: "集体颁发", en: "awarded to the group"}, note: {zh: "马罗卡山雪灾中救出被困的牧民", en: "for lifting out herdsmen trapped by snow on Mount Maroka"}}
     equipment:
       zh: "十余架攻击直升机和八架运输直升机，两架改装的救护直升机，[[poi_6jjxr2]]的机库和修理车间，以及马罗瓦托野战训练场边上的一块前进起降场。"
       en: "Ten-plus attack helicopters and eight transport helicopters, two converted ambulance helicopters, the hangars and repair shops at [[poi_6jjxr2]], and a forward landing ground at the edge of the Marovato field training area."
@@ -102,6 +106,7 @@ forces:
     state: div_r9whm0
     parent: mil_pefm0v
     type: brigade
+    arms: [air_defence, air]
     names: {zh: "阿瓦拉齐人民空军首都防空旅", en: "Capital Air Defence Brigade of the Avaratsy People's Air Force"}
     aliases: {zh: ["人民空军首都防空旅", "首都防空旅"], en: ["Vohimahy Air Defence Brigade"]}
     founded: "2024.06"
@@ -118,8 +123,8 @@ forces:
     titles:
       - {zh: "红旗", en: "Red Banner"}
     honours:
-      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the brigade, 2037)"}
-      - {zh: "北方红旗勋章（集体授予，2046，全国防空演习）", en: "Order of the Northern Red Banner (conferred on the brigade, 2046, for the national air-raid drill)"}
+      - {order: ord_dka44x, years: [2037], manner: {zh: "集体授予", en: "conferred on the brigade"}}
+      - {order: ord_8768f2, years: [2046], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "全国防空演习", en: "for the national air-raid drill"}}
     equipment:
       zh: "第一防空导弹营的中程防空导弹发射车十二辆，第一雷达营的沃希马希和察拉沃卡两座雷达站，旅部地下的防空指挥所，以及与工农赤卫队防空警报网相连的专线电话。"
       en: "The twelve medium-range missile launchers of the 1st Air Defence Missile Battalion, the two radar stations of the 1st Radar Battalion at Vohimahy and Tsaravoka, the underground air-defence command post beneath brigade headquarters, and the dedicated telephone lines to the Red Guards' air-raid warning network."
@@ -131,6 +136,8 @@ forces:
     state: div_r9whm0
     parent: mil_4dxydx
     type: battalion
+    arms: [missile, air_defence, air]
+    number: 1
     names: {zh: "阿瓦拉齐人民空军第一防空导弹营", en: "1st Air Defence Missile Battalion of the Avaratsy People's Air Force"}
     aliases: {zh: ["第一防空导弹营", "首都防空导弹营"], en: ["Vohimahy Missile Battalion"]}
     founded: "2024.06"
@@ -147,7 +154,7 @@ forces:
     titles:
       - {zh: "红旗", en: "Red Banner"}
     honours:
-      - {zh: "北方红旗勋章（集体授予，2044，东海岸防御演习的实弹射击）", en: "Order of the Northern Red Banner (conferred on the battalion, 2044, for the live firing of the east-coast defence exercise)"}
+      - {order: ord_8768f2, years: [2044], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "东海岸防御演习的实弹射击", en: "for the live firing of the east-coast defence exercise"}}
     equipment:
       zh: "三个发射连共十二辆中程防空导弹发射车，一个技术连和导弹库，两门留作训练用的老式高射炮，阵地四周的伪装网和备用发射坑。"
       en: "Three launcher batteries with twelve medium-range missile launchers in all, a technical battery and the missile store, two old anti-aircraft guns kept for training, and the camouflage nets and spare launch pits round the site."
@@ -159,6 +166,8 @@ forces:
     state: div_r9whm0
     parent: mil_4dxydx
     type: battalion
+    arms: [air_defence, air]
+    number: 1
     names: {zh: "阿瓦拉齐人民空军第一雷达营", en: "1st Radar Battalion of the Avaratsy People's Air Force"}
     aliases: {zh: ["人民空军第一雷达营", "首都雷达营"], en: ["Avaratsy Radar Battalion"]}
     founded: "2024.06"
@@ -175,7 +184,7 @@ forces:
     titles:
       - {zh: "红旗", en: "Red Banner"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，2038，察拉沃卡雷达站扩建竣工）", en: "Order of the Red Banner of Labour (conferred on the battalion, 2038, on completing the enlargement of the Tsaravoka radar station)"}
+      - {order: ord_nbwr0h, years: [2038], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "察拉沃卡雷达站扩建竣工", en: "on completing the enlargement of the Tsaravoka radar station"}}
     equipment:
       zh: "两个雷达连：[[poi_4sm73s]]的一部远程警戒雷达和两部低空补盲雷达，[[poi_f0xxc3]]的远程雷达和对海雷达；另有一个通信排和两台备用柴油发电机。"
       en: "Two radar companies: a long-range early-warning radar and two low-level gap-filler radars at [[poi_4sm73s]], and a long-range radar and a sea-search radar at [[poi_f0xxc3]]; also a signals platoon and two standby diesel generators."
@@ -187,6 +196,7 @@ forces:
     state: div_r9whm0
     parent: mil_0a7svn
     type: flotilla
+    arms: [missile]
     names: {zh: "阿瓦拉齐人民海军导弹艇大队", en: "Missile Boat Group of the Avaratsy People's Navy"}
     aliases: {zh: ["人民海军导弹艇大队", "沃希马希导弹艇大队"], en: ["Avaratsy Missile Boat Group"]}
     founded: "2021.04"
@@ -203,8 +213,8 @@ forces:
     titles:
       - {zh: "红旗", en: "Red Banner"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，2034，与造船厂合作改装导弹艇）", en: "Order of the Red Banner of Labour (conferred on the group, 2034, for converting the missile boats with the shipyard)"}
-      - {zh: "人民友谊勋章（集体授予，2045，与中国海军的联合演习）", en: "Order of Friendship of Peoples (conferred on the group, 2045, for the joint exercises with the Chinese navy)"}
+      - {order: ord_nbwr0h, years: [2034], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "与造船厂合作改装导弹艇", en: "for converting the missile boats with the shipyard"}}
+      - {order: ord_aj1v8t, years: [2045], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "与中国海军的联合演习", en: "for the joint exercises with the Chinese navy"}}
     equipment:
       zh: "六艘导弹艇和四艘鱼雷艇，分为两个导弹艇中队和一个鱼雷艇中队；艇上的反舰导弹多由国营沃希马希造船厂改装加装，另有一艘修理船和码头边的导弹装填库。"
       en: "Six missile boats and four torpedo boats in two missile boat squadrons and a torpedo boat squadron, their anti-ship missiles mostly fitted or refitted by the state Vohimahy shipyard, with a repair vessel and the missile loading store on the quay."
@@ -216,6 +226,7 @@ forces:
     state: div_r9whm0
     parent: mil_0a7svn
     type: battalion
+    arms: [naval, infantry]
     names: {zh: "阿瓦拉齐人民海军步兵营", en: "Naval Infantry Battalion of the Avaratsy People's Navy"}
     aliases: {zh: ["人民海军步兵营", "沃希马希海军步兵营"], en: ["Avaratsy Naval Infantry Battalion"]}
     founded: "2019.02"
@@ -232,8 +243,8 @@ forces:
     titles:
       - {zh: "「码头工人营」荣誉称号（2021，表彰从赤卫队志愿者中组建）", en: "'Dockers' Battalion', honorary name (2021, for its raising from red guard volunteers)"}
     honours:
-      - {zh: "安巴罗之围参战纪念章（集体颁发，2021，为运输船队护航）", en: "Siege of Ambaro Campaign Medal (awarded to the battalion, 2021, for escorting the supply convoys)"}
-      - {zh: "北方红旗勋章（集体授予，2043，沿海战争停火谈判期间守卫港区）", en: "Order of the Northern Red Banner (conferred on the battalion, 2043, for guarding the harbour district during the Coastal War ceasefire talks)"}
+      - {order: ord_335wxc, years: [2021], manner: {zh: "集体颁发", en: "awarded to the battalion"}, note: {zh: "为运输船队护航", en: "for escorting the supply convoys"}}
+      - {order: ord_8768f2, years: [2043], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "沿海战争停火谈判期间守卫港区", en: "for guarding the harbour district during the Coastal War ceasefire talks"}}
     equipment:
       zh: "三个海军步兵连、一个迫击炮排和一个侦察排，十余辆轮式装甲车，两艘登陆舰上的登船位置，以及港区码头上的几处沙袋工事。"
       en: "Three naval infantry companies, a mortar platoon and a reconnaissance platoon, a dozen wheeled armoured vehicles, berths for its men aboard the two landing ships, and a few sandbagged posts on the harbour quays."
@@ -245,6 +256,8 @@ forces:
     state: div_r9whm0
     parent: mil_48b233
     type: militia
+    arms: [guard, coastal]
+    charge: anchor
     names: {zh: "沃希马希市工农赤卫队港口支队", en: "Harbour Detachment of the Vohimahy City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["沃希马希港口支队", "赤卫队港口支队"], en: ["Vohimahy Harbour Detachment"]}
     founded: "2018.02"
@@ -262,9 +275,9 @@ forces:
     titles:
       - {zh: "「六月港口」荣誉称号（2027，纪念 2017 年 6 月接管沃希马希港）", en: "'June Harbour', honorary name (2027, after the seizure of the port of Vohimahy in June 2017)"}
     honours:
-      - {zh: "解放日勋章（集体授予，2017）", en: "Order of Liberation Day (conferred on the detachment's founding battalions, 2017)"}
-      - {zh: "劳动红旗勋章（集体授予，2020，高原战争中港口和船厂的三班倒）", en: "Order of the Red Banner of Labour (conferred on the detachment, 2020, for the three shifts of the port and the shipyard in the Highland War)"}
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2046，全国防空演习）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2046, for the national air-raid drill)"}
+      - {order: ord_dka44x, years: [2017], manner: {zh: "集体授予", en: "conferred on the detachment's founding battalions"}}
+      - {order: ord_nbwr0h, years: [2020], manner: {zh: "集体授予", en: "conferred on the detachment"}, note: {zh: "高原战争中港口和船厂的三班倒", en: "for the three shifts of the port and the shipyard in the Highland War"}}
+      - {order: ord_3d6sht, years: [2046], manner: {zh: "集体颁发", en: "awarded to the detachment"}, note: {zh: "全国防空演习", en: "for the national air-raid drill"}}
     equipment:
       zh: "港口赤卫团、莫龙齐拉卡海岸赤卫团和港区防空赤卫团，港区和造船厂的武器库，三十多门老式高射炮中的二十二门，海岸观察哨和港区的地下防空洞。"
       en: "The Port, Morontsiraka Coast and Harbour Air-Defence red guard regiments, the arms stores of the harbour district and the shipyard, twenty-two of the command's thirty-odd old anti-aircraft guns, the coastal observation posts and the harbour district's underground shelters."
@@ -276,6 +289,8 @@ forces:
     state: div_r9whm0
     parent: mil_9c3z9r
     type: militia
+    arms: [guard, coastal]
+    charge: anchor
     names: {zh: "沃希马希港口赤卫团", en: "Vohimahy Port Red Guard Regiment"}
     aliases: {zh: ["港口赤卫团", "码头赤卫团"], en: ["Dockers' Red Guard Regiment"]}
     founded: "2018.02"
@@ -293,9 +308,9 @@ forces:
     titles:
       - {zh: "「港口第一队」（团的第 1 营沿用总队 2017 年的称号）", en: "'First Company of the Port' (carried by the regiment's 1st Battalion from the command's title of 2017)"}
     honours:
-      - {zh: "解放日勋章（集体授予，2017，授予码头工人赤卫队）", en: "Order of Liberation Day (conferred on the dockers' red guard, 2017)"}
-      - {zh: "劳动红旗勋章（集体授予，2020）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2020)"}
-      - {zh: "齿轮与稻穗勋章一级（集体授予，2037）", en: "Order of the Cog and Ear, First Class (conferred on the regiment, 2037)"}
+      - {order: ord_dka44x, years: [2017], manner: {zh: "集体授予码头工人赤卫队", en: "conferred on the dockers' red guard"}}
+      - {order: ord_nbwr0h, years: [2020], manner: {zh: "集体授予", en: "conferred on the regiment"}}
+      - {order: ord_wdwr6q, grade: first_class, years: [2037], manner: {zh: "集体授予", en: "conferred on the regiment"}}
     equipment:
       zh: "码头装卸、造船厂、鱼品罐头厂和港口仓库的四十多个赤卫营，其中国营沃希马希造船厂赤卫营和码头第 1 营为常备基干营；步枪、机枪、迫击炮，港区武器库和船厂地下室里的两个弹药库。"
       en: "More than forty red guard battalions of the docks, the shipyard, the fish cannery and the harbour warehouses, of which the state Vohimahy shipyard battalion and the 1st Dock Battalion are standing core battalions; rifles, machine guns and mortars, the harbour arms store and two ammunition stores in the shipyard's basements."
@@ -307,6 +322,7 @@ forces:
     state: div_r9whm0
     parent: mil_9c3z9r
     type: militia
+    arms: [coastal, guard]
     names: {zh: "莫龙齐拉卡海岸赤卫团", en: "Morontsiraka Coast Red Guard Regiment"}
     aliases: {zh: ["莫龙齐拉卡赤卫团", "沃希马希南岸赤卫团"], en: ["Morontsiraka Red Guards"]}
     founded: "2018.02"
@@ -322,8 +338,8 @@ forces:
         name: {zh: "阿拉哈迪索阿·法纳马罗", en: "Alahadisoa Fanamaro"}
     motto: {zh: "渔网也是哨线", en: "A fishing net is a picket line too"}
     honours:
-      - {zh: "高原战争战功勋章（集体授予，2020，南岸海岸警戒）", en: "Highland War Order of Combat Merit (conferred on the regiment, 2020, for watching the south shore)"}
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2044，东海岸防御演习中保障导弹阵地）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2044, for supporting the missile positions in the east-coast defence exercise)"}
+      - {order: ord_e5yyb7, years: [2020], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "南岸海岸警戒", en: "for watching the south shore"}}
+      - {order: ord_3d6sht, years: [2044], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "东海岸防御演习中保障导弹阵地", en: "for supporting the missile positions in the east-coast defence exercise"}}
     equipment:
       zh: "十几个渔业合作社和椰子种植园的赤卫营，海岸上的二十多座观察哨和信号旗杆，一批旧步枪和轻机枪，以及合作社的机帆船，战时可以用来布设简易水雷。"
       en: "The red guard battalions of a dozen fishing co-operatives and coconut plantations, more than twenty observation posts and signal masts along the shore, a stock of old rifles and light machine guns, and the co-operatives' motor sailers, which can lay improvised mines in war."
@@ -335,6 +351,7 @@ forces:
     state: div_r9whm0
     parent: mil_9c3z9r
     type: militia
+    arms: [air_defence, guard, coastal]
     names: {zh: "沃希马希港区防空赤卫团", en: "Vohimahy Harbour Air-Defence Red Guard Regiment"}
     aliases: {zh: ["港区防空赤卫团", "港口高炮赤卫团"], en: ["Harbour Flak Regiment"]}
     founded: "2018.04"
@@ -350,8 +367,8 @@ forces:
     titles:
       - {zh: "红旗", en: "Red Banner"}
     honours:
-      - {zh: "北方红旗勋章（集体授予，2020，高原战争中港区防空）", en: "Order of the Northern Red Banner (conferred on the regiment, 2020, for the harbour's air defence in the Highland War)"}
-      - {zh: "工农赤卫队功绩奖章（集体颁发，两次：2044、2046）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment twice: 2044, 2046)"}
+      - {order: ord_8768f2, years: [2020], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "高原战争中港区防空", en: "for the harbour's air defence in the Highland War"}}
+      - {order: ord_3d6sht, years: [2044, 2046], manner: {zh: "集体颁发", en: "awarded to the regiment"}}
     equipment:
       zh: "二十二门老式高射炮和十余挺高射机枪，港区四十多座警报塔，十二座地下防空洞和它们的看守班，消防和救护队，以及与人民空军首都防空旅相连的观察通报网。"
       en: "Twenty-two old anti-aircraft guns and a dozen anti-aircraft machine guns, more than forty siren towers in the harbour district, twelve underground shelters with their wardens, fire and rescue teams, and an observer reporting net linked to the People's Air Force's Capital Air Defence Brigade."
@@ -363,6 +380,7 @@ forces:
     state: div_r9whm0
     parent: mil_48b233
     type: militia
+    arms: [guard]
     names: {zh: "沃希马希市工农赤卫队中心支队", en: "Central Detachment of the Vohimahy City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["沃希马希中心支队", "赤卫队中心支队"], en: ["Vohimahy Central Detachment"]}
     founded: "2018.02"
@@ -380,8 +398,8 @@ forces:
     titles:
       - {zh: "红旗", en: "Red Banner"}
     honours:
-      - {zh: "解放日勋章（集体授予，2027）", en: "Order of Liberation Day (conferred on the detachment, 2027)"}
-      - {zh: "齿轮与稻穗勋章一级（集体授予，2037）", en: "Order of the Cog and Ear, First Class (conferred on the detachment, 2037)"}
+      - {order: ord_dka44x, years: [2027], manner: {zh: "集体授予", en: "conferred on the detachment"}}
+      - {order: ord_wdwr6q, grade: first_class, years: [2037], manner: {zh: "集体授予", en: "conferred on the detachment"}}
     equipment:
       zh: "红星区赤卫团、胜利区赤卫团和沃希马希铁路赤卫团，各部委、学校和铁路的武器库，人民宫地下的备用指挥所里的一个值班室，全市防空警报总站的一半警报塔。"
       en: "The Red Star District, Victory District and Vohimahy Railway red guard regiments, the arms stores of the ministries, schools and railway, a duty room in the reserve command post beneath the People's Palace, and half the siren towers of the city's central warning station."
@@ -393,6 +411,7 @@ forces:
     state: div_r9whm0
     parent: mil_yrgt97
     type: militia
+    arms: [guard]
     names: {zh: "红星区赤卫团", en: "Red Star District Red Guard Regiment"}
     aliases: {zh: ["沃希马希红星区赤卫团", "机关赤卫团"], en: ["Red Star Red Guards"]}
     founded: "2018.02"
@@ -408,8 +427,8 @@ forces:
         name: {zh: "塔希里尼里娜·帕哈佐", en: "Tahirinirina Pahazo"}
     motto: {zh: "笔杆和枪杆一起握", en: "The pen and the rifle in one hand"}
     honours:
-      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the regiment, 2037)"}
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2046）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2046)"}
+      - {order: ord_dka44x, years: [2037], manner: {zh: "集体授予", en: "conferred on the regiment"}}
+      - {order: ord_3d6sht, years: [2046], manner: {zh: "集体颁发", en: "awarded to the regiment"}}
     equipment:
       zh: "各部委、中央委员会机关、广播电视台、印刷厂和沃希马希大学的三十多个赤卫营，其中大学学生营两个；步枪和机枪，部委大楼地下室的武器柜，以及国营人民印刷厂的一台战时传单印刷机。"
       en: "More than thirty red guard battalions of the ministries, the Central Committee offices, the broadcasting station, the printing works and the University of Vohimahy, two of them student battalions; rifles and machine guns, the arms lockers in the ministry basements, and a wartime leaflet press at the state People's Printing Works."
@@ -421,6 +440,7 @@ forces:
     state: div_r9whm0
     parent: mil_yrgt97
     type: militia
+    arms: [guard]
     names: {zh: "胜利区赤卫团", en: "Victory District Red Guard Regiment"}
     aliases: {zh: ["沃希马希胜利区赤卫团", "机场赤卫团"], en: ["Victory Red Guards"]}
     founded: "2018.02"
@@ -436,8 +456,8 @@ forces:
         name: {zh: "米安加利·诺梅曼丁比", en: "Miangaly Nomemandimby"}
     motto: {zh: "老兵带新兵，一个也不落下", en: "The veterans bring on the young, and none is left behind"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，2026，建成老战士新村）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2026, for building the veterans' estates)"}
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2041，机场跑道抢修演练）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2041, for the runway repair drill)"}
+      - {order: ord_nbwr0h, years: [2026], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "建成老战士新村", en: "for building the veterans' estates"}}
+      - {order: ord_3d6sht, years: [2041], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "机场跑道抢修演练", en: "for the runway repair drill"}}
     equipment:
       zh: "[[poi_dejbg0]]地勤和各住宅新村的二十多个赤卫营，一个跑道抢修营和它的推土机、碎石车，步枪、机枪和几门迫击炮，以及新村地下的防空洞。"
       en: "More than twenty red guard battalions of the [[poi_dejbg0]] ground staff and the housing estates, a runway repair battalion with its bulldozers and gravel lorries, rifles, machine guns and a few mortars, and the shelters under the estates."
@@ -449,6 +469,7 @@ forces:
     state: div_r9whm0
     parent: mil_yrgt97
     type: militia
+    arms: [guard]
     names: {zh: "沃希马希铁路赤卫团", en: "Vohimahy Railway Red Guard Regiment"}
     aliases: {zh: ["铁路赤卫团", "沃希马希铁路工人赤卫团"], en: ["Railwaymen's Red Guard Regiment"]}
     founded: "2018.02"
@@ -464,9 +485,9 @@ forces:
     titles:
       - {zh: "「装甲列车」荣誉称号（2020）", en: "'Armoured Train', honorary name (2020)"}
     honours:
-      - {zh: "高原战争战功勋章（集体授予，2020，装甲列车往返前线）", en: "Highland War Order of Combat Merit (conferred on the regiment, 2020, for the armoured train's runs to the front)"}
-      - {zh: "劳动红旗勋章（集体授予，2020）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2020)"}
-      - {zh: "人民友谊勋章（集体授予，2043，沿海战争期间兄弟铁路照常通车）", en: "Order of Friendship of Peoples (conferred on the regiment, 2043, for keeping the Fraternal Railway running during the Coastal War)"}
+      - {order: ord_e5yyb7, years: [2020], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "装甲列车往返前线", en: "for the armoured train's runs to the front"}}
+      - {order: ord_nbwr0h, years: [2020], manner: {zh: "集体授予", en: "conferred on the regiment"}}
+      - {order: ord_aj1v8t, years: [2043], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "沿海战争期间兄弟铁路照常通车", en: "for keeping the Fraternal Railway running during the Coastal War"}}
     equipment:
       zh: "[[poi_f2xptg]]、[[poi_sr0q9f]]、机务段、车辆段、工务段和国营沃希马希机车车辆厂的十几个赤卫营，两列战备抢修列车和一列备用的军列，铁路沿线桥梁和隧道的看守哨。"
       en: "A dozen red guard battalions of [[poi_f2xptg]], [[poi_sr0q9f]], the engine shed, the carriage depot, the permanent way and the state Vohimahy Locomotive and Rolling Stock Works, two standby breakdown trains and a reserve troop train, and the guard posts on the bridges and tunnels along the line."
@@ -478,6 +499,7 @@ forces:
     state: div_r9whm0
     parent: mil_48b233
     type: militia
+    arms: [guard]
     names: {zh: "沃希马希市工农赤卫队工业支队", en: "Industrial Detachment of the Vohimahy City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["沃希马希工业支队", "赤卫队工业支队"], en: ["Vohimahy Industrial Detachment"]}
     founded: "2018.02"
@@ -495,8 +517,8 @@ forces:
     titles:
       - {zh: "红旗", en: "Red Banner"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，两次：2020、2040）", en: "Order of the Red Banner of Labour (conferred on the detachment twice: 2020, 2040)"}
-      - {zh: "齿轮与稻穗勋章一级（集体授予，2037）", en: "Order of the Cog and Ear, First Class (conferred on the detachment, 2037)"}
+      - {order: ord_nbwr0h, years: [2020, 2040], manner: {zh: "集体授予", en: "conferred on the detachment"}}
+      - {order: ord_wdwr6q, grade: first_class, years: [2037], manner: {zh: "集体授予", en: "conferred on the detachment"}}
     equipment:
       zh: "拖拉机厂赤卫团、纺织联合企业赤卫团和马罗卡东坡农庄赤卫团，各工厂的武器库，拖拉机厂车间里给人民军修坦克的一条生产线，东坡农庄的牛车队和卡车队。"
       en: "The Tractor Works, Textile Combine and Maroka East Slope farms red guard regiments, the arms stores of the factories, a line in the tractor works that repairs the People's Army's tanks, and the ox-cart and lorry trains of the east-slope farms."
@@ -508,6 +530,7 @@ forces:
     state: div_r9whm0
     parent: mil_09x7fz
     type: militia
+    arms: [guard]
     names: {zh: "沃希马希拖拉机厂赤卫团", en: "Vohimahy Tractor Works Red Guard Regiment"}
     aliases: {zh: ["拖拉机厂赤卫团", "劳动区赤卫团"], en: ["Labour District Red Guards"]}
     founded: "2018.02"
@@ -525,8 +548,8 @@ forces:
     titles:
       - {zh: "红旗", en: "Red Banner"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，2020，战时为人民军修复坦克）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2020, for repairing the People's Army's tanks in the war)"}
-      - {zh: "高原战争英勇劳动奖章（集体颁发，2020）", en: "Medal for Valiant Labour in the Highland War (awarded to the regiment, 2020)"}
+      - {order: ord_nbwr0h, years: [2020], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "战时为人民军修复坦克", en: "for repairing the People's Army's tanks in the war"}}
+      - {order: ord_liaagh, years: [2020], manner: {zh: "集体颁发", en: "awarded to the regiment"}}
     equipment:
       zh: "[[poi_6tpdfq]]、无线电厂和劳动区几十家工厂与街道的三十多个赤卫营，一个坦克修理营，几辆用拖拉机底盘改装的装甲牵引车，步枪、机枪和反坦克火箭筒。"
       en: "More than thirty red guard battalions of the [[poi_6tpdfq]], the radio works and dozens of factories and streets of the Labour District, a tank repair battalion, a few armoured tractors built on tractor chassis, and rifles, machine guns and anti-tank rocket launchers."
@@ -538,6 +561,7 @@ forces:
     state: div_r9whm0
     parent: mil_09x7fz
     type: militia
+    arms: [guard]
     names: {zh: "沃希马希纺织联合企业赤卫团", en: "Vohimahy Textile Combine Red Guard Regiment"}
     aliases: {zh: ["纺织联合企业赤卫团", "纺织女工赤卫团"], en: ["Textile Women's Red Guard Regiment"]}
     founded: "2018.02"
@@ -551,9 +575,9 @@ forces:
         name: {zh: "法尼里尼里娜·埃林巴希尼", en: "Fanirinirina Herimbahiny"}
     motto: {zh: "一根线也能缝住战线", en: "A single thread can hold a line"}
     honours:
-      - {zh: "高原战争英勇劳动奖章（集体颁发，2020，为前线缝制军装和绷带）", en: "Medal for Valiant Labour in the Highland War (awarded to the regiment, 2020, for sewing uniforms and bandages for the front)"}
-      - {zh: "齿轮与稻穗勋章二级（集体授予，2037）", en: "Order of the Cog and Ear, Second Class (conferred on the regiment, 2037)"}
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2046，全国防空演习中的救护）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2046, for first aid in the national air-raid drill)"}
+      - {order: ord_liaagh, years: [2020], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "为前线缝制军装和绷带", en: "for sewing uniforms and bandages for the front"}}
+      - {order: ord_wdwr6q, grade: second_class, years: [2037], manner: {zh: "集体授予", en: "conferred on the regiment"}}
+      - {order: ord_3d6sht, years: [2046], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "全国防空演习中的救护", en: "for first aid in the national air-raid drill"}}
     equipment:
       zh: "[[poi_17t79c]]纺纱、织布、印染和缝纫各厂的二十多个赤卫营，四个卫生营和一个通信营，步枪和冲锋枪，厂区的防空洞和一所随时可以改成战地医院的职工医院。"
       en: "More than twenty red guard battalions of the spinning, weaving, dyeing and sewing mills of the [[poi_17t79c]], four medical battalions and a signals battalion, rifles and sub-machine guns, the combine's shelters and a works hospital that can become a field hospital at short notice."
@@ -565,6 +589,7 @@ forces:
     state: div_r9whm0
     parent: mil_09x7fz
     type: militia
+    arms: [guard]
     names: {zh: "马罗卡东坡农庄赤卫团", en: "Maroka East Slope Farms Red Guard Regiment"}
     aliases: {zh: ["东坡农庄赤卫团", "沃希马希东坡赤卫团"], en: ["East Slope Red Guards"]}
     founded: "2018.02"
@@ -580,8 +605,8 @@ forces:
         name: {zh: "法尼里马赫法·艾纳哈西纳", en: "Fanirimahefa Ainahasina"}
     motto: {zh: "雨林是我们的掩体", en: "The rainforest is our shelter"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，2020，牛车队往前线运粮）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2020, for its ox-cart trains carrying grain to the front)"}
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2045，雨季泥石流中抢险）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2045, for rescue work in the rainy-season landslides)"}
+      - {order: ord_nbwr0h, years: [2020], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "牛车队往前线运粮", en: "for its ox-cart trains carrying grain to the front"}}
+      - {order: ord_3d6sht, years: [2045], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "雨季泥石流中抢险", en: "for rescue work in the rainy-season landslides"}}
     equipment:
       zh: "东坡十几个咖啡、稻米和丁香集体农庄的赤卫营，一个牛车运输营和一个卡车营，雨林边上的几座山地瞭望哨，步枪、猎枪和几挺老式机枪。"
       en: "The red guard battalions of a dozen coffee, rice and clove collective farms on the east slope, an ox-cart transport battalion and a lorry battalion, a few mountain lookout posts at the edge of the rainforest, and rifles, hunting guns and a few old machine guns."

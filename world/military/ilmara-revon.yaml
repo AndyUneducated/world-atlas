@@ -9,6 +9,9 @@ forces:
   - id: mil_1n61xm
     state: div_nyb354
     type: command
+    branch: air_defence
+    arms: [air_defence, missile]
+    union: bloc:ilmara
     names: {zh: "联盟联合防空反导司令部", en: "Union Joint Air and Missile Defence Command"}
     founded: "2028.03"
     hq: poi_xc336y
@@ -55,13 +58,16 @@ forces:
       zh: "陆基拦截弹九个连，车载和固定式高能激光器二十四部，远程预警雷达三座，机动雷达车约四十辆，一座地下指挥中心。没有任何能打到岛外地面目标的武器。"
       en: "Nine batteries of ground-based interceptors, 24 high-energy lasers on vehicles and in fixed mounts, three long-range early-warning radars, some forty mobile radar vehicles and an underground operations centre. It has no weapon that can reach a target on the ground beyond the island."
     notes:
-      zh: "拦截弹可以打飞机，可以打导弹，条令里唯独没有「反击」这个词，起草的时候雷冯代表把它划掉了三次。联盟联合防空反导司令部 2028 年设在基维拉克斯，是中立议定书容许进来的两个司令部之一，另一个管看病。基维拉克斯人为它投过票，多出六百张，附带的条件至今贴在食堂门口：不放进攻性武器，夜里十点以后不起降直升机，土豆买本州的。历任司令都是雷冯人，现任是[[per_ekw39y]]，参谋则四国都有。\n6,000 人分在三个防空反导团、一个预警雷达团和一个指挥中心。天上的事它同[[mil_awret1]]分着管：飞机先升空去看，看不住的才轮到地上；作战上两家都听[[mil_161dbn]]的，南面的预警由设在大公国南角的雷达补上。成立以来一级警报响过四回，两回是失灵的卫星，一回是没有报备的火箭残骸，还有一回是天鹅。如果明年公决决定退盟，三千多个岗位要搬走，三国的参谋已经各画了一张新址的地图，三张地图上的地点都不一样。"
-      en: "Its interceptors may shoot at aircraft and at missiles, but the word 'counter-attack' does not appear in its manuals: Revon's delegates struck it out three times while they were being drafted. The Union Joint Air and Missile Defence Command was set up at Kivilaks in 2028, one of the two commands the neutrality protocol lets in; the other looks after the sick. The people of Kivilaks voted on it and said yes by six hundred votes, and their conditions still hang by the canteen door: no offensive weapons, no helicopters after ten at night, and potatoes bought in the canton. Its commanders have all been from Revon, the present one being [[per_ekw39y]], while the staff comes from all four states.\nIts 6,000 people form three air and missile defence regiments, an early-warning radar regiment and an operations centre. It shares the sky with the [[mil_awret1]]: aircraft go up first to look, and only what they cannot deal with falls to the ground batteries. Both answer to the [[mil_161dbn]] in operations, and a radar on the southern cape of the Grand Duchy covers the approach from the south. The highest alarm has sounded four times: twice for a failed satellite, once for rocket debris nobody had announced and once for swans. Should next year's referendum take Revon out of the Union, more than three thousand jobs would leave with the command. Staff officers of the other three states have each drawn a map of the new site, and no two maps agree."
+      zh: "拦截弹可以打飞机，可以打导弹，条令里唯独没有「反击」这个词，起草的时候雷冯代表把它划掉了三次。联盟联合防空反导司令部 2028 年设在基维拉克斯，是中立议定书容许进来的两个司令部之一，另一个管看病。基维拉克斯人为它投过票，多出六百张，附带的条件至今贴在食堂门口：不放进攻性武器，夜里十点以后不起降直升机，土豆买本州的。历任司令都是雷冯人，现任是[[per_ekw39y]]，参谋则四国都有。\n{{force.strength}} 人分在三个防空反导团、一个预警雷达团和一个指挥中心。天上的事它同[[mil_awret1]]分着管：飞机先升空去看，看不住的才轮到地上；作战上两家都听[[mil_161dbn]]的，南面的预警由设在大公国南角的雷达补上。成立以来一级警报响过四回，两回是失灵的卫星，一回是没有报备的火箭残骸，还有一回是天鹅。如果明年公决决定退盟，三千多个岗位要搬走，三国的参谋已经各画了一张新址的地图，三张地图上的地点都不一样。"
+      en: "Its interceptors may shoot at aircraft and at missiles, but the word 'counter-attack' does not appear in its manuals: Revon's delegates struck it out three times while they were being drafted. The Union Joint Air and Missile Defence Command was set up at Kivilaks in 2028, one of the two commands the neutrality protocol lets in; the other looks after the sick. The people of Kivilaks voted on it and said yes by six hundred votes, and their conditions still hang by the canteen door: no offensive weapons, no helicopters after ten at night, and potatoes bought in the canton. Its commanders have all been from Revon, the present one being [[per_ekw39y]], while the staff comes from all four states.\nIts {{force.strength}} people form three air and missile defence regiments, an early-warning radar regiment and an operations centre. It shares the sky with the [[mil_awret1]]: aircraft go up first to look, and only what they cannot deal with falls to the ground batteries. Both answer to the [[mil_161dbn]] in operations, and a radar on the southern cape of the Grand Duchy covers the approach from the south. The highest alarm has sounded four times: twice for a failed satellite, once for rocket debris nobody had announced and once for swans. Should next year's referendum take Revon out of the Union, more than three thousand jobs would leave with the command. Staff officers of the other three states have each drawn a map of the new site, and no two maps agree."
 
   - id: mil_nbtag0
     state: div_nyb354
     parent: mil_1n61xm
     type: regiment
+    arms: [air_defence, missile]
+    number: 1
+    charge: missile
     names: {zh: "联盟第1防空反导团", en: "Union 1st Air and Missile Defence Regiment"}
     founded: "2028.04"
     hq: poi_n6m2g8
@@ -91,6 +97,8 @@ forces:
     state: div_nyb354
     parent: mil_1n61xm
     type: regiment
+    arms: [air_defence, missile]
+    number: 2
     names: {zh: "联盟第2防空反导团", en: "Union 2nd Air and Missile Defence Regiment"}
     founded: "2029.05"
     hq: poi_pmesz0
@@ -120,6 +128,9 @@ forces:
     state: div_nyb354
     parent: mil_1n61xm
     type: regiment
+    arms: [air_defence, missile]
+    number: 3
+    charge: missile
     names: {zh: "联盟第3防空反导团", en: "Union 3rd Air and Missile Defence Regiment"}
     founded: "2029.09"
     hq: poi_g29bda
@@ -149,6 +160,7 @@ forces:
     state: div_nyb354
     parent: mil_1n61xm
     type: regiment
+    arms: [air_defence]
     names: {zh: "联盟预警雷达团", en: "Union Early Warning Radar Regiment"}
     founded: "2027.02"
     hq: poi_k2h93k
@@ -169,13 +181,14 @@ forces:
       zh: "冰岬的远程预警雷达一座（五个球罩），机动雷达两部，海边另有三个无人观测哨。"
       en: "The long-range early-warning radar at Jäänem, under five domes, two mobile radars and three unmanned observation posts along the shore."
     notes:
-      zh: "冰岬的雷达 1961 年由邦联自己建起来，六十多年里换过四代天线，球罩一直是白的，因为渔民拿它当航标，换了颜色要改海图。2027 年 2 月，邦联民兵军的最后一班雷达兵把值班日志交给联盟预警雷达团，签字的双方是同一个村里长大的，签完一起去吃了螃蟹。\n这个团有 900 人，说梅斯克语的不少，驻在耶内姆城北的灯塔岸区，和螃蟹季、极夜、狗熊打交道。它的数据同时送给[[mil_xzmhv4]]和[[mil_v8thg3]]，南角的雷达同它一南一北对着看，中间隔着整座岛。每年中立行动的人来门口野餐抗议，团里送热咖啡，天太冷时也请他们进来喝，进门照样要登记。"
-      en: "Revon built the radar at Jäänem for itself in 1961. In more than sixty years it has had four generations of aerials, but its domes have always been white, because the fishermen steer by them and another colour would mean new charts. In February 2027 the last watch of the Militia Army handed the duty log to the Union Early Warning Radar Regiment. The two who signed had grown up in the same village, and they went off to eat crab together afterwards.\nThe regiment has 900 people, a good many of them Meersk speakers, and lives in Beacon Shore District, north of the town, with the crab season, the polar night and the bears. Its data go to the [[mil_xzmhv4]] and the [[mil_v8thg3]], and a radar on the southern cape faces it across the whole length of the island. Once a year Neutrality Action holds a protest picnic at the gate. The regiment sends out hot coffee, and when it is too cold it asks them in to drink it, though they still have to sign the book."
+      zh: "冰岬的雷达 1961 年由邦联自己建起来，六十多年里换过四代天线，球罩一直是白的，因为渔民拿它当航标，换了颜色要改海图。2027 年 2 月，邦联民兵军的最后一班雷达兵把值班日志交给联盟预警雷达团，签字的双方是同一个村里长大的，签完一起去吃了螃蟹。\n这个团有 {{force.strength}} 人，说梅斯克语的不少，驻在耶内姆城北的灯塔岸区，和螃蟹季、极夜、狗熊打交道。它的数据同时送给[[mil_xzmhv4]]和[[mil_v8thg3]]，南角的雷达同它一南一北对着看，中间隔着整座岛。每年中立行动的人来门口野餐抗议，团里送热咖啡，天太冷时也请他们进来喝，进门照样要登记。"
+      en: "Revon built the radar at Jäänem for itself in 1961. In more than sixty years it has had four generations of aerials, but its domes have always been white, because the fishermen steer by them and another colour would mean new charts. In February 2027 the last watch of the Militia Army handed the duty log to the Union Early Warning Radar Regiment. The two who signed had grown up in the same village, and they went off to eat crab together afterwards.\nThe regiment has {{force.strength}} people, a good many of them Meersk speakers, and lives in Beacon Shore District, north of the town, with the crab season, the polar night and the bears. Its data go to the [[mil_xzmhv4]] and the [[mil_v8thg3]], and a radar on the southern cape faces it across the whole length of the island. Once a year Neutrality Action holds a protest picnic at the gate. The regiment sends out hot coffee, and when it is too cold it asks them in to drink it, though they still have to sign the book."
 
   - id: mil_xzmhv4
     state: div_nyb354
     parent: mil_1n61xm
     type: command
+    arms: [air_defence]
     names: {zh: "联盟防空指挥中心", en: "Union Air Defence Operations Centre"}
     founded: "2028.06"
     hq: poi_9hqhee
@@ -196,12 +209,15 @@ forces:
       zh: "地下六十米的指挥大厅和一处备用大厅，两套独立供电，七十二个值班席位；与民航管制共用航迹数据。"
       en: "A command hall sixty metres down and a reserve hall, two separate power supplies and 72 watch positions; it shares flight tracks with civil air traffic control."
     notes:
-      zh: "指挥中心的墙上没有钟，只有一条光带，从深蓝变到橙黄，告诉值夜的人外面天亮了。700 人分成四班，盯着全岛和周围一千公里洋面上空的每一个亮点，平常一天要送走两千九百架民航客机，请[[mil_hpxbga]]起飞去看的只有一两架。\n按钮在这里按，决定不在这里作。真要发射，得由三个人各念一遍数字，三个人不许来自同一个国家，这条规矩使排班表成了联盟里最难排的一张表，流感一来尤其难。2043 年一位送药的护士在雾里迷路，值班员陪她聊了五十分钟，把她领到伊达兰德。那段录音讲的是狗、面包和天气，如今是每一期学员的第一课。"
-      en: "There is no clock in the operations centre, only a strip of light that turns slowly from dark blue to orange to tell the night watch that it is morning outside. Its 700 people work in four watches and follow every dot over the island and a thousand kilometres of surrounding ocean. On an ordinary day they see 2,900 airliners through and ask the [[mil_hpxbga]] to go up and look at one or two.\nThe button is pressed here but the decision is not made here. Before any launch three people must each read the figures aloud, and no two may be of the same nationality, which makes the centre's roster the hardest in the Union to draw up, above all when there is influenza about. In 2043 a nurse carrying medicine lost her way in fog, and a controller kept her talking for fifty minutes and brought her down at Idarand. The recording is about dogs, bread and the weather, and it is now the first lesson of every course."
+      zh: "指挥中心的墙上没有钟，只有一条光带，从深蓝变到橙黄，告诉值夜的人外面天亮了。{{force.strength}} 人分成四班，盯着全岛和周围一千公里洋面上空的每一个亮点，平常一天要送走两千九百架民航客机，请[[mil_hpxbga]]起飞去看的只有一两架。\n按钮在这里按，决定不在这里作。真要发射，得由三个人各念一遍数字，三个人不许来自同一个国家，这条规矩使排班表成了联盟里最难排的一张表，流感一来尤其难。2043 年一位送药的护士在雾里迷路，值班员陪她聊了五十分钟，把她领到伊达兰德。那段录音讲的是狗、面包和天气，如今是每一期学员的第一课。"
+      en: "There is no clock in the operations centre, only a strip of light that turns slowly from dark blue to orange to tell the night watch that it is morning outside. Its {{force.strength}} people work in four watches and follow every dot over the island and a thousand kilometres of surrounding ocean. On an ordinary day they see 2,900 airliners through and ask the [[mil_hpxbga]] to go up and look at one or two.\nThe button is pressed here but the decision is not made here. Before any launch three people must each read the figures aloud, and no two may be of the same nationality, which makes the centre's roster the hardest in the Union to draw up, above all when there is influenza about. In 2043 a nurse carrying medicine lost her way in fog, and a controller kept her talking for fifty minutes and brought her down at Idarand. The recording is about dogs, bread and the weather, and it is now the first lesson of every course."
 
   - id: mil_pjfpha
     state: div_nyb354
     type: command
+    branch: medical
+    arms: [medical]
+    union: bloc:ilmara
     names: {zh: "联盟军医与救援司令部", en: "Union Medical and Rescue Command"}
     founded: "2028.05"
     hq: poi_hpczdt
@@ -248,13 +264,16 @@ forces:
       zh: "四所可空运的野战医院、救护车一百二十余辆、救援直升机六架、除灰车和工程机械一个营的编制，卫星会诊系统通到每一顶帐篷。"
       en: "Four field hospitals that travel by air, more than 120 ambulances, six rescue helicopters, a battalion's worth of ash-clearing and engineering machinery, and a satellite link that brings a consultant into every tent."
     notes:
-      zh: "雷冯 2027 年加入联合部队时提了一个条件：放在它境内的联盟部队只许防御和救人。第二年，两个野战医院团从海边搬进山里，又添了灾害救援团和军医学院，拼成这个司令部，全部 3,600 人，司令历来是医生或护士。出岛的人都是自愿报名，报名表最后一栏问家里的狗托给谁。\n它听[[mil_161dbn]]的命令，药品和血浆由[[mil_nspkpq]]供给，运输靠[[mil_t5k93g]]的飞机。眼下最远的两队人在安巴罗和维德拉的下谷：前者跟着[[mil_1t0aa2]]，给港口的居民看病；后者在停火线上开一所医院，两边的伤员躺在同一顶帐篷里，中间隔的是输液架。2031 年图利瓦尔火山喷发，第一批人七小时内出发，那次的行军床至今借在两个村的学校里，没有人好意思去要。"
-      en: "When Revon entered the joint forces in 2027 it set one condition: Union forces stationed on its soil may only defend and rescue. The next year two field hospital regiments moved from the coast into the hills, a disaster relief regiment and a medical college were added, and the four became this command. It has 3,600 people and has always been led by a doctor or a nurse. Everyone who goes overseas is a volunteer, and the last question on the form is who will look after the dog.\nIt takes its orders from the [[mil_161dbn]], its medicines and plasma from the [[mil_nspkpq]] and its lifts from the [[mil_t5k93g]]. The two teams farthest away at present are in Ambaro, where one works beside the [[mil_1t0aa2]] and treats the people of the port, and at the Lower Valley in Vedra. There it runs a hospital on the ceasefire line, where the wounded of both sides lie in one tent with a row of drip stands between them. When Tulivaar erupted in 2031 the first people left within seven hours. The camp beds they took are still on loan to two village schools, and nobody has had the heart to ask for them back."
+      zh: "雷冯 2027 年加入联合部队时提了一个条件：放在它境内的联盟部队只许防御和救人。第二年，两个野战医院团从海边搬进山里，又添了灾害救援团和军医学院，拼成这个司令部，全部 {{force.strength}} 人，司令历来是医生或护士。出岛的人都是自愿报名，报名表最后一栏问家里的狗托给谁。\n它听[[mil_161dbn]]的命令，药品和血浆由[[mil_nspkpq]]供给，运输靠[[mil_t5k93g]]的飞机。眼下最远的两队人在安巴罗和维德拉的下谷：前者跟着[[mil_1t0aa2]]，给港口的居民看病；后者在停火线上开一所医院，两边的伤员躺在同一顶帐篷里，中间隔的是输液架。2031 年图利瓦尔火山喷发，第一批人七小时内出发，那次的行军床至今借在两个村的学校里，没有人好意思去要。"
+      en: "When Revon entered the joint forces in 2027 it set one condition: Union forces stationed on its soil may only defend and rescue. The next year two field hospital regiments moved from the coast into the hills, a disaster relief regiment and a medical college were added, and the four became this command. It has {{force.strength}} people and has always been led by a doctor or a nurse. Everyone who goes overseas is a volunteer, and the last question on the form is who will look after the dog.\nIt takes its orders from the [[mil_161dbn]], its medicines and plasma from the [[mil_nspkpq]] and its lifts from the [[mil_t5k93g]]. The two teams farthest away at present are in Ambaro, where one works beside the [[mil_1t0aa2]] and treats the people of the port, and at the Lower Valley in Vedra. There it runs a hospital on the ceasefire line, where the wounded of both sides lie in one tent with a row of drip stands between them. When Tulivaar erupted in 2031 the first people left within seven hours. The camp beds they took are still on loan to two village schools, and nobody has had the heart to ask for them back."
 
   - id: mil_6a1sqr
     state: div_nyb354
     parent: mil_pjfpha
     type: regiment
+    arms: [medical]
+    number: 1
+    charge: cross_greek
     names: {zh: "联盟第1野战医院团", en: "Union 1st Field Hospital Regiment"}
     founded: "2019.06"
     hq: poi_wdrx5p
@@ -275,13 +294,16 @@ forces:
       zh: "野战医院两所，各一百张床；救护车六十辆，手术方舱六个，能由铁路整列运走。"
       en: "Two field hospitals of a hundred beds each, sixty ambulances and six operating containers, all of which can be sent off as a single train."
     notes:
-      zh: "三国陆军的卫生连 2019 年并在一起，光是「担架」就有三种叫法，三种尺寸，互相装不进对方的救护车。第 1 野战医院团的头一桩功绩便是把它们统一成一种，如今全联盟的救护车都按这个尺寸造。2028 年它从海边搬进莓谷兵营，和[[mil_21ycdn]]隔一道矮篱作邻居。\n全团 900 人，平时在岛上：山火、列车出轨、大风刮翻了集市，都由它搭帐篷；[[mil_6sxjav]]出国时缺人，也从这里补。篱笆小门上的铃铛响起来，多半是对面的民兵来借咖啡，也有来看牙的，团里的牙医每星期四下午专给邻居留着。"
-      en: "When the medical companies of three armies were joined in 2019 they had three words for a stretcher and three sizes of it, and none would fit in another's ambulance. The first achievement of the 1st Field Hospital Regiment was to settle on one, and all the Union's ambulances have been built to it since. In 2028 it moved from the coast to Marjalaks Barracks, where a low fence separates it from the [[mil_21ycdn]].\nIts 900 people work mostly on the island. Forest fires, derailments, a market blown over by the wind: they put up the tents. When the [[mil_6sxjav]] is short of hands overseas, they are found here. The bell on the little gate in the fence generally means that the militia have come to borrow coffee, or to have a tooth seen to, for the regimental dentist keeps Thursday afternoons for the neighbours."
+      zh: "三国陆军的卫生连 2019 年并在一起，光是「担架」就有三种叫法，三种尺寸，互相装不进对方的救护车。第 1 野战医院团的头一桩功绩便是把它们统一成一种，如今全联盟的救护车都按这个尺寸造。2028 年它从海边搬进莓谷兵营，和[[mil_21ycdn]]隔一道矮篱作邻居。\n全团 {{force.strength}} 人，平时在岛上：山火、列车出轨、大风刮翻了集市，都由它搭帐篷；[[mil_6sxjav]]出国时缺人，也从这里补。篱笆小门上的铃铛响起来，多半是对面的民兵来借咖啡，也有来看牙的，团里的牙医每星期四下午专给邻居留着。"
+      en: "When the medical companies of three armies were joined in 2019 they had three words for a stretcher and three sizes of it, and none would fit in another's ambulance. The first achievement of the 1st Field Hospital Regiment was to settle on one, and all the Union's ambulances have been built to it since. In 2028 it moved from the coast to Marjalaks Barracks, where a low fence separates it from the [[mil_21ycdn]].\nIts {{force.strength}} people work mostly on the island. Forest fires, derailments, a market blown over by the wind: they put up the tents. When the [[mil_6sxjav]] is short of hands overseas, they are found here. The bell on the little gate in the fence generally means that the militia have come to borrow coffee, or to have a tooth seen to, for the regimental dentist keeps Thursday afternoons for the neighbours."
 
   - id: mil_6sxjav
     state: div_nyb354
     parent: mil_pjfpha
     type: regiment
+    arms: [medical]
+    number: 2
+    charge: cross_maltese
     names: {zh: "联盟第2野战医院团", en: "Union 2nd Field Hospital Regiment"}
     founded: "2021.10"
     hq: poi_b3tmae
@@ -299,18 +321,20 @@ forces:
         name: {zh: "拉凯尔·泰雷斯泰", en: "Raakel Teräste"}
     motto: {zh: "三天到", en: "There in three days"}
     honours:
-      - {zh: "和平使命奖章（集体，安巴罗与下谷）", en: "Peace Mission Medal (collective, Ambaro and the Lower Valley)"}
+      - {order: ord_0zw65c, note: {zh: "集体，安巴罗与下谷", en: "collective, Ambaro and the Lower Valley"}}
     equipment:
       zh: "可空运的野战医院两所，手术方舱、救护车和净水装置；全部装在车上待命，不卸货。"
       en: "Two field hospitals that go by air, with operating containers, ambulances and water purifiers, all kept loaded on their vehicles."
     notes:
-      zh: "第 2 野战医院团的仓库里没有货架，东西都在车上，铃一响就走，七十二小时内在地球另一头开刀。它为 2022 年去安巴罗而设，最早驻在海边，2028 年搬到凯洛瓦尔的新丘，此后轮流派出一队人，常年不断。安巴罗的那一队同[[mil_1t0aa2]]一起守港口，另一队在维德拉的下谷，头上的飞机都由[[mil_kh1rx4]]开来。\n先救伤重的，不问哪一方，这条规矩写在帐篷门口，四种文字。团旗的旗杆上钉着一枚集体的和平使命奖章，雷冯人自己不佩章，团旗出门却照样擦亮。850 人中近一半是雷冯人，多是护士，她们平时到附近小学讲课，孩子们问得最多的，是帐篷里怎么洗澡。"
+      zh: "第 2 野战医院团的仓库里没有货架，东西都在车上，铃一响就走，七十二小时内在地球另一头开刀。它为 2022 年去安巴罗而设，最早驻在海边，2028 年搬到凯洛瓦尔的新丘，此后轮流派出一队人，常年不断。安巴罗的那一队同[[mil_1t0aa2]]一起守港口，另一队在维德拉的下谷，头上的飞机都由[[mil_kh1rx4]]开来。\n先救伤重的，不问哪一方，这条规矩写在帐篷门口，四种文字。团旗的旗杆上钉着一枚集体的和平使命奖章，雷冯人自己不佩章，团旗出门却照样擦亮。{{force.strength}} 人中近一半是雷冯人，多是护士，她们平时到附近小学讲课，孩子们问得最多的，是帐篷里怎么洗澡。"
       en: "There are no shelves in the stores of the 2nd Field Hospital Regiment. Everything is on the lorries, and when the bell rings they go, to be operating on the far side of the world within seventy-two hours. It was raised for the mission to Ambaro in 2022, lived first on the coast and moved in 2028 to Kellovaar. One team or another has been away ever since. The one in Ambaro serves beside the [[mil_1t0aa2]] at the port, another is at the Lower Valley in Vedra, and the [[mil_kh1rx4]] flies them both.\nThe worst wounded come first, whichever side they are on: the rule is written at the tent door in four languages. A Peace Mission Medal awarded to the whole regiment is nailed to the staff of its colour. Revoners do not wear medals, but they polish that one before it goes out. Of the 850 almost half are from Revon, most of them nurses. They give lessons in the primary schools nearby, where the commonest question is how one takes a bath in a tent."
 
   - id: mil_6696yj
     state: div_nyb354
     parent: mil_pjfpha
     type: regiment
+    arms: [medical]
+    charge: helmet
     names: {zh: "联盟灾害救援团", en: "Union Disaster Relief Regiment"}
     founded: "2028.09"
     hq: poi_phnafk
@@ -331,13 +355,15 @@ forces:
       zh: "救援直升机六架、挖掘机和推土机四十台、除灰车一个连、冲锋舟三十艘和搜救犬二十六条。"
       en: "Six rescue helicopters, forty excavators and bulldozers, a company of ash-clearing vehicles, thirty assault boats and 26 search dogs."
     notes:
-      zh: "灾害救援团的营门上刻着四条狗的名字，新兵报到要先念一遍。2046 年 2 月库斯瓦尔县雪崩，早班巴士连同二十三个人埋在雪下，那四条狗十五分钟后赶到，救出二十二人；没有救出的那一位姓名也刻在门上，在狗的旁边，字一样大。\n800 人里有潜水员、爆破手、挖掘机司机，编了直升机、工程、水上和搜救犬四个连，2031 年火山喷发后又加了除灰连。它同[[mil_djy050]]共用一座食堂，每月比一次滑雪下坡，输的一方洗碗，去年输了八次，团长说他们是故意让着学生，没有一个学生相信。冬天在水库的冰上练救人，志愿者穿橡胶衣往洞里跳，一次五十马克。"
-      en: "Four dogs' names are carved over the gate of the Disaster Relief Regiment, and recruits have to read them aloud on arrival. When an avalanche in Kuusvaar buried the morning bus with twenty-three people in February 2046, those four dogs were there in fifteen minutes and twenty-two were brought out alive. The name of the one who was not is on the gate as well, beside the dogs and in letters of the same size.\nIts 800 people include divers, blasters and excavator drivers, in helicopter, engineer, water and dog companies, with an ash company added after the eruption of 2031. It shares a canteen with the [[mil_djy050]]. Once a month they race each other downhill and the losers wash up. The regiment lost eight times last year. The colonel says they were letting the students win, and no student believes it. In winter it practises on the ice of the reservoir, where volunteers in rubber suits jump into a hole at fifty marks a time."
+      zh: "灾害救援团的营门上刻着四条狗的名字，新兵报到要先念一遍。2046 年 2 月库斯瓦尔县雪崩，早班巴士连同二十三个人埋在雪下，那四条狗十五分钟后赶到，救出二十二人；没有救出的那一位姓名也刻在门上，在狗的旁边，字一样大。\n{{force.strength}} 人里有潜水员、爆破手、挖掘机司机，编了直升机、工程、水上和搜救犬四个连，2031 年火山喷发后又加了除灰连。它同[[mil_djy050]]共用一座食堂，每月比一次滑雪下坡，输的一方洗碗，去年输了八次，团长说他们是故意让着学生，没有一个学生相信。冬天在水库的冰上练救人，志愿者穿橡胶衣往洞里跳，一次五十马克。"
+      en: "Four dogs' names are carved over the gate of the Disaster Relief Regiment, and recruits have to read them aloud on arrival. When an avalanche in Kuusvaar buried the morning bus with twenty-three people in February 2046, those four dogs were there in fifteen minutes and twenty-two were brought out alive. The name of the one who was not is on the gate as well, beside the dogs and in letters of the same size.\nIts {{force.strength}} people include divers, blasters and excavator drivers, in helicopter, engineer, water and dog companies, with an ash company added after the eruption of 2031. It shares a canteen with the [[mil_djy050]]. Once a month they race each other downhill and the losers wash up. The regiment lost eight times last year. The colonel says they were letting the students win, and no student believes it. In winter it practises on the ice of the reservoir, where volunteers in rubber suits jump into a hole at fifty marks a time."
 
   - id: mil_ps0kyf
     state: div_nyb354
     parent: mil_pjfpha
     type: other
+    arms: [medical, training]
+    charge: book_torch
     names: {zh: "联盟军医学院", en: "Union Military Medical College"}
     founded: "2028.10"
     hq: poi_b0yjc2
@@ -364,6 +390,7 @@ forces:
   - id: mil_zxt6p8
     state: div_nyb354
     type: armed_forces
+    arms: [militia]
     names: {zh: "邦联民兵军", en: "Militia Army of the Confederation", art-x-halvic: "Maakaitsevägi"}
     aliases: {zh: ["民兵军"], en: ["the Militia"]}
     founded: "1848"
@@ -429,6 +456,10 @@ forces:
     state: div_nyb354
     parent: mil_zxt6p8
     type: brigade
+    branch: army
+    arms: [infantry]
+    number: 1
+    charge: flower5
     names: {zh: "第1州防旅", en: "1st Cantonal Defence Brigade"}
     founded: "2004.01"
     hq: poi_wdrx5p
@@ -451,13 +482,17 @@ forces:
       zh: "迫击炮连两个、反坦克导弹、雪地摩托和一百二十辆轮式车；山口的六处哨所可以坚守十天。"
       en: "Two mortar companies, anti-tank missiles, snowmobiles and 120 wheeled vehicles. Its six posts at the passes can hold out for ten days."
     notes:
-      zh: "第 1 州防旅守着库拉山脉北段的六个山口，常备 950 人，动员起来是八千五百。旅里的头一项战备不是打枪，是扫雪：山口一堵，四个州就断了路，所以十月起铲雪车排在车库最外头，坦克壕反倒冬天归孩子滑。\n同营区的[[mil_6a1sqr]]隔一道矮篱，篱上的铃谁摇都行。新兵从八月的越橘认起，再认山，最后才认枪。部队的规矩是演习踩坏的草皮要由本排自己补回来，补得整齐的那个排，周末可以多回家一天，今年补得最好的是一个由裁缝带的排。"
+      zh: "第 1 州防旅守着库拉山脉北段的六个山口，常备 {{force.strength}} 人，动员起来是八千五百。旅里的头一项战备不是打枪，是扫雪：山口一堵，四个州就断了路，所以十月起铲雪车排在车库最外头，坦克壕反倒冬天归孩子滑。\n同营区的[[mil_6a1sqr]]隔一道矮篱，篱上的铃谁摇都行。新兵从八月的越橘认起，再认山，最后才认枪。部队的规矩是演习踩坏的草皮要由本排自己补回来，补得整齐的那个排，周末可以多回家一天，今年补得最好的是一个由裁缝带的排。"
       en: "The 1st Cantonal Defence Brigade guards six passes in the northern Kuura Range. It has 950 regulars and 8,500 on mobilisation. Its first duty in readiness is not shooting but clearing snow. When a pass closes, four cantons are cut off, so from October the ploughs stand at the front of the garage, and the anti-tank ditch is left to children with sledges.\nIt shares its barracks with the [[mil_6a1sqr]], a low fence apart, and anybody may ring the bell. Recruits learn bilberries first, in August, then the mountains and last of all the rifle. Turf spoiled in an exercise has to be mended by the platoon that trod on it, and the platoon whose turf looks best gets an extra day at home. This year's winner was led by a tailor."
 
   - id: mil_h7c7vd
     state: div_nyb354
     parent: mil_zxt6p8
     type: brigade
+    branch: army
+    arms: [infantry]
+    number: 2
+    charge: cog
     names: {zh: "第2州防旅", en: "2nd Cantonal Defence Brigade"}
     founded: "2004.01"
     hq: poi_rfj7av
@@ -487,6 +522,10 @@ forces:
     state: div_nyb354
     parent: mil_zxt6p8
     type: brigade
+    branch: army
+    arms: [infantry]
+    number: 3
+    charge: flame
     names: {zh: "第3州防旅", en: "3rd Cantonal Defence Brigade"}
     founded: "2004.01"
     hq: poi_m9q24j
@@ -509,13 +548,17 @@ forces:
       zh: "全地形履带车六十二辆，迫击炮连一个，除雪除灰车三十五辆；行动半径靠油罐车，冬天靠驯鹿。"
       en: "62 tracked all-terrain vehicles, one mortar company and 35 vehicles that clear snow or ash. Fuel tankers set how far it can go, and in winter so do reindeer."
     notes:
-      zh: "第 3 州防旅里救灾的日子比练兵的多，2031 年火山灰压塌屋顶，它的铲雪车改铲灰，连着二十六天没有停过，刀片磨短了三寸，磨秃的一片挂在食堂门口，新兵吃饭前先摸一下。高原上没有树，隐蔽这门课由牧民来教，办法是躺在鹿群中间，教官按数鹿的次序点名。\n全旅 950 人守着四个州、一条通往北海岸的铁路和火山脚下的村子。五月和十月鹿群迁徙，靶场停用两个星期，[[mil_znp4m1]]的车也在路边等。士兵可以认养一头鹿，退役时带不走，但每年会收到它的照片，有的鹿比兵升得还快，今年有一头因为领路走在最前面，被牧民取名叫「中校」。"
-      en: "The 3rd Cantonal Defence Brigade spends more days on relief than on training. When volcanic ash broke the roofs in 2031 its snowploughs turned to ash and did not stop for twenty-six days, and the blades wore three inches shorter. A worn one hangs at the canteen door, and recruits touch it before they eat. There are no trees on the plateau, so concealment is taught by herders, whose method is to lie down among the reindeer. The instructor calls the roll in the order in which he counts them.\nThe 950 people of the brigade cover four cantons, the railway to the north coast and the villages below the volcano. During the migrations of May and October the ranges close for two weeks, and the vehicles of the [[mil_znp4m1]] wait at the roadside. A soldier may adopt a reindeer. It does not go home at the end of service, but its photograph comes every year. Some rise faster than the soldiers: this year the one that walks in front has been named Lieutenant Colonel by the herders."
+      zh: "第 3 州防旅里救灾的日子比练兵的多，2031 年火山灰压塌屋顶，它的铲雪车改铲灰，连着二十六天没有停过，刀片磨短了三寸，磨秃的一片挂在食堂门口，新兵吃饭前先摸一下。高原上没有树，隐蔽这门课由牧民来教，办法是躺在鹿群中间，教官按数鹿的次序点名。\n全旅 {{force.strength}} 人守着四个州、一条通往北海岸的铁路和火山脚下的村子。五月和十月鹿群迁徙，靶场停用两个星期，[[mil_znp4m1]]的车也在路边等。士兵可以认养一头鹿，退役时带不走，但每年会收到它的照片，有的鹿比兵升得还快，今年有一头因为领路走在最前面，被牧民取名叫「中校」。"
+      en: "The 3rd Cantonal Defence Brigade spends more days on relief than on training. When volcanic ash broke the roofs in 2031 its snowploughs turned to ash and did not stop for twenty-six days, and the blades wore three inches shorter. A worn one hangs at the canteen door, and recruits touch it before they eat. There are no trees on the plateau, so concealment is taught by herders, whose method is to lie down among the reindeer. The instructor calls the roll in the order in which he counts them.\nThe {{force.strength}} people of the brigade cover four cantons, the railway to the north coast and the villages below the volcano. During the migrations of May and October the ranges close for two weeks, and the vehicles of the [[mil_znp4m1]] wait at the roadside. A soldier may adopt a reindeer. It does not go home at the end of service, but its photograph comes every year. Some rise faster than the soldiers: this year the one that walks in front has been named Lieutenant Colonel by the herders."
 
   - id: mil_xrgp42
     state: div_nyb354
     parent: mil_zxt6p8
     type: brigade
+    branch: army
+    arms: [infantry]
+    number: 4
+    charge: bridge
     names: {zh: "第4州防旅", en: "4th Cantonal Defence Brigade"}
     founded: "2004.01"
     hq: poi_zzhzrh
@@ -545,6 +588,7 @@ forces:
     state: div_nyb354
     parent: mil_zxt6p8
     type: garrison
+    branch: fortress
     names: {zh: "国家堡垒守备队", en: "National Redoubt Garrison"}
     founded: "1939.05"
     hq: poi_qqsvvp
@@ -567,13 +611,16 @@ forces:
       zh: "要塞炮二十四门，坑道电车和运输车，防空机枪；另有假谷仓四十一座和木牛九头，每两年上一次漆。"
       en: "Twenty-four fortress guns, tunnel trams and lorries, and anti-aircraft machine guns, besides 41 sham barns and nine wooden cows, repainted every other year."
     notes:
-      zh: "山里有一千三百多把钥匙，国家堡垒守备队的 900 人里至少有三个锁匠，都姓同一个姓。他们看管基维拉克斯群山里的坑道、弹药库和外面看着像谷仓的炮台，谷仓的门是画上去的，旁边立着几头木牛，每年秋天有游客来拍照，也有真牛来舔。\n射击场每年二月到六月停用，崖上有金雕孵蛋，这条规定比自然保护区还早。冷战以后坑道退役一条，县里就拍卖一条，前年一位退休上尉买的那条还在用，守备队请他喝咖啡、退钱、换锁。2049 年一条旧坑道经州民投票开放参观，第一个月来了四万人，有一半问的是木牛在哪里。"
-      en: "There are more than 1,300 keys in the mountain, and at least three of the 900 people of the National Redoubt Garrison are locksmiths, all of one family. They look after the tunnels and magazines in the hills of Kivilaks, and gun positions which from outside look like barns. The barn doors are painted on, and wooden cows stand beside them. Tourists come in autumn to photograph them, and real cows come to lick them.\nThe range is closed from February to June, because golden eagles nest on the cliff, a rule older than the nature reserve. Since the Cold War the canton has auctioned each tunnel that goes out of use. The one a retired captain bought the year before last was still in it. The garrison gave him coffee and his money back, and changed the lock. In 2049 an old tunnel was opened to visitors after a cantonal vote. Forty thousand came in the first month, and half of them asked where the wooden cows were."
+      zh: "山里有一千三百多把钥匙，国家堡垒守备队的 {{force.strength}} 人里至少有三个锁匠，都姓同一个姓。他们看管基维拉克斯群山里的坑道、弹药库和外面看着像谷仓的炮台，谷仓的门是画上去的，旁边立着几头木牛，每年秋天有游客来拍照，也有真牛来舔。\n射击场每年二月到六月停用，崖上有金雕孵蛋，这条规定比自然保护区还早。冷战以后坑道退役一条，县里就拍卖一条，前年一位退休上尉买的那条还在用，守备队请他喝咖啡、退钱、换锁。2049 年一条旧坑道经州民投票开放参观，第一个月来了四万人，有一半问的是木牛在哪里。"
+      en: "There are more than 1,300 keys in the mountain, and at least three of the {{force.strength}} people of the National Redoubt Garrison are locksmiths, all of one family. They look after the tunnels and magazines in the hills of Kivilaks, and gun positions which from outside look like barns. The barn doors are painted on, and wooden cows stand beside them. Tourists come in autumn to photograph them, and real cows come to lick them.\nThe range is closed from February to June, because golden eagles nest on the cliff, a rule older than the nature reserve. Since the Cold War the canton has auctioned each tunnel that goes out of use. The one a retired captain bought the year before last was still in it. The garrison gave him coffee and his money back, and changed the lock. In 2049 an old tunnel was opened to visitors after a cantonal vote. Forty thousand came in the first month, and half of them asked where the wooden cows were."
 
   - id: mil_gccgj0
     state: div_nyb354
     parent: mil_zxt6p8
     type: air_command
+    branch: air_force
+    arms: [air]
+    charge: rotor
     names: {zh: "邦联航空队", en: "Air Corps of the Confederation"}
     founded: "1936.05"
     hq: poi_8ap6qz
@@ -594,13 +641,16 @@ forces:
       zh: "战斗机二十四架，救援直升机十四架，侦察无人机一批；升空不超过十五分钟。"
       en: "24 fighters, 14 rescue helicopters and a number of reconnaissance drones, airborne within fifteen minutes."
     notes:
-      zh: "牛群过跑道有优先权，这句话写在瓦巴努尔姆基地 1938 年的租约里，邦联航空队比基地还大两岁，做租客很规矩：上山和下山的日子停飞两小时，飞行员出来赶牛。全队 900 人，战斗机二十四架，只守雷冯自己的天空，从不出国境执勤，出境的事归联盟空军。\n2027 年以后，防空由联盟统一指挥，值班战斗机听[[mil_1n61xm]]调遣，紧急起飞从铃响到离地十五分钟，纪录是九分四十秒，是一位正在刷牙的飞行员创下的。救援直升机同[[mil_6696yj]]合用一间调度室，周末噪声超过八十五分贝，附近村子每次领一箱苹果，有两个村从没有来领，说那是交响乐。"
-      en: "Cattle have right of way over the runway. The words stand in Vabanurm Air Base's lease of 1938, and the Air Corps, two years older than its base, is a well-behaved tenant. When the herds go up and come down, flying stops for two hours and the pilots help drive them. Its 900 people and 24 fighters guard only Revon's own sky and never serve beyond the border, which is the business of the Union Air Force.\nSince 2027 air defence has been directed by the Union, and the fighters on alert take their orders from the [[mil_1n61xm]]. They must be off the ground within fifteen minutes of the bell. The record is nine minutes forty seconds, held by a pilot who was brushing her teeth at the time. The rescue helicopters share a control room with the [[mil_6696yj]]. When weekend noise passes 85 decibels each nearby village gets a crate of apples. Two of them have never come to fetch theirs. To them, they say, it is a symphony."
+      zh: "牛群过跑道有优先权，这句话写在瓦巴努尔姆基地 1938 年的租约里，邦联航空队比基地还大两岁，做租客很规矩：上山和下山的日子停飞两小时，飞行员出来赶牛。全队 {{force.strength}} 人，战斗机二十四架，只守雷冯自己的天空，从不出国境执勤，出境的事归联盟空军。\n2027 年以后，防空由联盟统一指挥，值班战斗机听[[mil_1n61xm]]调遣，紧急起飞从铃响到离地十五分钟，纪录是九分四十秒，是一位正在刷牙的飞行员创下的。救援直升机同[[mil_6696yj]]合用一间调度室，周末噪声超过八十五分贝，附近村子每次领一箱苹果，有两个村从没有来领，说那是交响乐。"
+      en: "Cattle have right of way over the runway. The words stand in Vabanurm Air Base's lease of 1938, and the Air Corps, two years older than its base, is a well-behaved tenant. When the herds go up and come down, flying stops for two hours and the pilots help drive them. Its {{force.strength}} people and 24 fighters guard only Revon's own sky and never serve beyond the border, which is the business of the Union Air Force.\nSince 2027 air defence has been directed by the Union, and the fighters on alert take their orders from the [[mil_1n61xm]]. They must be off the ground within fifteen minutes of the bell. The record is nine minutes forty seconds, held by a pilot who was brushing her teeth at the time. The rescue helicopters share a control room with the [[mil_6696yj]]. When weekend noise passes 85 decibels each nearby village gets a crate of apples. Two of them have never come to fetch theirs. To them, they say, it is a symphony."
 
   - id: mil_djy050
     state: div_nyb354
     parent: mil_zxt6p8
     type: other
+    branch: training
+    arms: [training, mountain, arctic]
+    charge: skis
     names: {zh: "山地与极地作战学校", en: "Mountain and Arctic Warfare School"}
     founded: "1938.11"
     hq: poi_g8jna8
@@ -621,12 +671,13 @@ forces:
       zh: "雪地履带车、雪地摩托、冰爪和绳索，每人一把锯子。"
       en: "Tracked snow vehicles, snowmobiles, crampons and ropes, and a saw for everyone."
     notes:
-      zh: "第一周不发雪板，发一把锯子。山地与极地作战学校的新学员要在零下二十度的雪地里自己盖一间睡得着的屋子，盖不起来的就跟盖得起来的挤一夜，一般第二天就会了。1938 年开办的这所学校有 500 人，邦联民兵的军官都来过一趟，教官的孩子往往是区里枪法最好的。\n外国军队也派人来学，中立国收学费不收盟友，学员在同一根绳子上时不许谈政治。它同[[mil_6696yj]]共用食堂，每月比一次下坡，两边都说对方作弊。校训「等后面的人」来自 1938 年第一期学员的一次登山，九个人只走散了一个，等到天黑才等来，后来校门口就刻了这几个字。"
-      en: "In the first week the school issues a saw instead of skis. Students must build themselves a shelter they can sleep in, in snow at twenty degrees below zero. Those who cannot squeeze in for the night with those who can, and generally manage it the next day. The school opened in 1938 and has 500 people. Every officer of the militia has been through it, and the instructors' children tend to be the best shots in the district.\nForeign armies send people too. The neutral state charges fees and takes no allies, and nobody may talk politics while on the same rope. It shares a canteen with the [[mil_6696yj]]. Once a month they race downhill, and each says the other cheats. The motto comes from a climb by the first course in 1938, when one of nine people fell behind and the others waited until dark. Afterwards the words were cut into the gate."
+      zh: "第一周不发雪板，发一把锯子。山地与极地作战学校的新学员要在零下二十度的雪地里自己盖一间睡得着的屋子，盖不起来的就跟盖得起来的挤一夜，一般第二天就会了。1938 年开办的这所学校有 {{force.strength}} 人，邦联民兵的军官都来过一趟，教官的孩子往往是区里枪法最好的。\n外国军队也派人来学，中立国收学费不收盟友，学员在同一根绳子上时不许谈政治。它同[[mil_6696yj]]共用食堂，每月比一次下坡，两边都说对方作弊。校训「等后面的人」来自 1938 年第一期学员的一次登山，九个人只走散了一个，等到天黑才等来，后来校门口就刻了这几个字。"
+      en: "In the first week the school issues a saw instead of skis. Students must build themselves a shelter they can sleep in, in snow at twenty degrees below zero. Those who cannot squeeze in for the night with those who can, and generally manage it the next day. The school opened in 1938 and has {{force.strength}} people. Every officer of the militia has been through it, and the instructors' children tend to be the best shots in the district.\nForeign armies send people too. The neutral state charges fees and takes no allies, and nobody may talk politics while on the same rope. It shares a canteen with the [[mil_6696yj]]. Once a month they race downhill, and each says the other cheats. The motto comes from a climb by the first course in 1938, when one of nine people fell behind and the others waited until dark. Afterwards the words were cut into the gate."
 
   - id: mil_va1dbq
     state: div_nyb354
     type: guard
+    charge: oath_hand
     names: {zh: "州卫队", en: "Cantonal Guard"}
     founded: "1874.07"
     hq: poi_qj5413
@@ -673,12 +724,13 @@ forces:
       zh: "步枪、长戟和十四套旧式民兵服，另有一间专放帽子的库房。"
       en: "Rifles, halberds, fourteen sets of old militia dress and a separate room for the hats."
     notes:
-      zh: "十四个州的卫队住在一座营房里，做饭却分十四口锅，1874 年为这件事争过，锅照分，灶共用，这个和解写在厨房墙上。600 人，每州四十来名，服役一年，轮流在联邦宫前站岗，换岗时把一把钥匙交给下一班的州，那把钥匙开的是一扇从来不锁的门。\n孩子们看帽子认州，游客看帽子拍照。卫队平时护送外国来宾，看守联邦档案，下雪天帮城里铲雪；1992 年一位外国总理在宫前滑倒，扶他起来的是苏西冯和库尔达西尔德的两个兵，两州至今各说是自己先伸的手。队长由联邦委员会任命，十四州轮着提名，轮到的州多半会提邻州的人，免得回家被亲戚追问。星期六下午，营房后院的摔跤圈里各州比试，输的州替全队洗一星期的锅，十四口，一口都不能少。"
+      zh: "十四个州的卫队住在一座营房里，做饭却分十四口锅，1874 年为这件事争过，锅照分，灶共用，这个和解写在厨房墙上。{{force.strength}} 人，每州四十来名，服役一年，轮流在联邦宫前站岗，换岗时把一把钥匙交给下一班的州，那把钥匙开的是一扇从来不锁的门。\n孩子们看帽子认州，游客看帽子拍照。卫队平时护送外国来宾，看守联邦档案，下雪天帮城里铲雪；1992 年一位外国总理在宫前滑倒，扶他起来的是苏西冯和库尔达西尔德的两个兵，两州至今各说是自己先伸的手。队长由联邦委员会任命，十四州轮着提名，轮到的州多半会提邻州的人，免得回家被亲戚追问。星期六下午，营房后院的摔跤圈里各州比试，输的州替全队洗一星期的锅，十四口，一口都不能少。"
       en: "The guards of fourteen cantons share a barracks but cook in fourteen pots. In 1874 there was a quarrel over it. They kept their own pots and share the stove, and the settlement is written on the kitchen wall. There are 600, some forty from each canton, and they serve for a year, taking turns to stand guard before the Federal House. At the changing of the guard one canton hands the next a key, to a door that is never locked.\nChildren tell the cantons by their hats and tourists photograph them. The guard escorts foreign guests, watches over the federal archives and helps the city shovel snow. In 1992 a foreign prime minister slipped in front of the palace and was helped up by a soldier from Susivuon and one from Kuldasild, and each canton still says its own hand was there first. The commander is appointed by the Federal Council and nominated by the cantons in turn. The one whose turn it is generally puts forward somebody from next door, to be spared the questions of relatives at home. On Saturday afternoons the cantons wrestle in the ring behind the barracks. The losers scrub everybody's pots for a week, all fourteen of them."
 
   - id: mil_8r55dz
     state: div_nyb354
     type: coast_guard
+    charge: anchor
     names: {zh: "邦联湖海警卫队", en: "Lake and Coast Guard of the Confederation", art-x-halvic: "Järve- ja Rannavalvõ"}
     founded: "1921.03"
     hq: bld_bfszpv
@@ -725,13 +777,15 @@ forces:
       zh: "远洋巡逻船五艘、破冰船三艘、救援艇三十余艘、搜救无人机；最大的船装的是拖缆和水炮，没有炮。"
       en: "Five offshore patrol ships, three icebreakers, more than thirty rescue boats and search drones. The largest ship carries towing gear and a water cannon, and there are no guns."
     notes:
-      zh: "总部墙上有一块长木板，写着每次出海没有回来的人，新来的学员要用一个下午把名字抄一遍。邦联湖海警卫队没有炮，1,500 人管着北岸、东岸和全国的大湖，三艘破冰船里最老的一艘叫「耐心」，六十岁了，2048 年议会批了替它的新船，船厂还没有开工。北岸的雾、东岸的石头和湖区的冰，各由一支分队去对付，三队互相借人，从不借船。\n2047 年鳕鱼之冬，邻国两队警卫船在海上对峙九天，雷冯的船奉命站在远处，准备谁落水就捞谁；盖斯耶号翻船时它们离得太远，没有赶上，九天里只捞到两边漂走的渔网，晾干了分别送还。[[mil_8dhpb7]]常请它一起演练，联盟边境与海岸署想让四国合用一套指挥，它答应合用雷达和天气，不答应合用命令。司令每年去一次总部那块木板前，把名字从头到尾念一遍。"
-      en: "On the wall of the headquarters is a long board with the names of everyone who went to sea and did not come back, and new cadets spend an afternoon copying them out. The Lake and Coast Guard has no guns. Its 1,500 people look after the northern and eastern shores and all the country's great lakes. Of its three icebreakers the oldest, Patience, is sixty years old. Parliament voted in 2048 for a ship to replace her, and the yard has still not begun. The fog of the north, the stones of the east and the ice of the lakes each have a branch of their own. The three lend each other people but never boats.\nIn the Cod Winter of 2047 the patrol ships of two neighbouring states faced each other at sea for nine days. Revon's had orders to stand off and pick up whoever fell in. When the Geesje capsized they were too far away to help, and all they took from the water in nine days was nets lost by both sides, which they dried and sent back. The [[mil_8dhpb7]] often invites it to exercises. The Union Frontier and Coast Agency would like the four states to have a single command. Revon has agreed to share radar and weather, but not orders. Once a year the commander stands before the board and reads the names aloud from first to last."
+      zh: "总部墙上有一块长木板，写着每次出海没有回来的人，新来的学员要用一个下午把名字抄一遍。邦联湖海警卫队没有炮，{{force.strength}} 人管着北岸、东岸和全国的大湖，三艘破冰船里最老的一艘叫「耐心」，六十岁了，2048 年议会批了替它的新船，船厂还没有开工。北岸的雾、东岸的石头和湖区的冰，各由一支分队去对付，三队互相借人，从不借船。\n2047 年鳕鱼之冬，邻国两队警卫船在海上对峙九天，雷冯的船奉命站在远处，准备谁落水就捞谁；盖斯耶号翻船时它们离得太远，没有赶上，九天里只捞到两边漂走的渔网，晾干了分别送还。[[mil_8dhpb7]]常请它一起演练，联盟边境与海岸署想让四国合用一套指挥，它答应合用雷达和天气，不答应合用命令。司令每年去一次总部那块木板前，把名字从头到尾念一遍。"
+      en: "On the wall of the headquarters is a long board with the names of everyone who went to sea and did not come back, and new cadets spend an afternoon copying them out. The Lake and Coast Guard has no guns. Its {{force.strength}} people look after the northern and eastern shores and all the country's great lakes. Of its three icebreakers the oldest, Patience, is sixty years old. Parliament voted in 2048 for a ship to replace her, and the yard has still not begun. The fog of the north, the stones of the east and the ice of the lakes each have a branch of their own. The three lend each other people but never boats.\nIn the Cod Winter of 2047 the patrol ships of two neighbouring states faced each other at sea for nine days. Revon's had orders to stand off and pick up whoever fell in. When the Geesje capsized they were too far away to help, and all they took from the water in nine days was nets lost by both sides, which they dried and sent back. The [[mil_8dhpb7]] often invites it to exercises. The Union Frontier and Coast Agency would like the four states to have a single command. Revon has agreed to share radar and weather, but not orders. Once a year the commander stands before the board and reads the names aloud from first to last."
 
   - id: mil_7x7byy
     state: div_nyb354
     parent: mil_8r55dz
     type: flotilla
+    arms: [guard]
+    charge: snowflake
     names: {zh: "邦联北岸警卫队", en: "Confederation's Northern Shore Guard"}
     founded: "1921.03"
     hq: poi_2dwv84
@@ -754,13 +808,15 @@ forces:
       zh: "远洋巡逻船两艘，破冰船三艘，救援艇九艘和搜救无人机。"
       en: "Two offshore patrol ships, three icebreakers, nine rescue boats and search drones."
     notes:
-      zh: "邦联北岸警卫队 600 人，守着从苏西冯以东到耶内姆的整条北海岸，船停在寒湾里，雾一年有一百六十天。每个村的雾号调子不同，值班员要考听音，十种里错一种就得重听一星期，考过的人在夜里坐船，闭着眼也知道自己在哪个村外。\n去年十一月，一条拖网船在雾里触礁，救援艇二十六分钟赶到，九个人都活着上岸，第二天船长挨家敲门，把没坏的鱼分了。新兵多从湖区来，头一个冬天难熬，九个村子轮流请他们吃星期天的午饭，菜总是腌鲱鱼、土豆和一碟云莓。破冰船[[mil_172x0v]]要用的时候也去，雷达的油料冬天靠它送。"
-      en: "The Northern Shore Guard's 600 people cover the whole north coast from east of Susivuon to Jäänem. Their boats lie in a cold inlet, where there is fog on 160 days a year. Every village's foghorn has a note of its own, and watchkeepers have to pass a test in telling them apart. One mistake in ten means another week of listening. Those who pass know with their eyes shut, in a boat at night, which village they are off.\nLast November a trawler struck a rock in fog. The rescue boat was there in twenty-six minutes, and all nine of the crew came ashore alive. Next day the captain went from door to door sharing out what fish was not spoiled. Most recruits come from the lakes and find the first winter hard, so nine villages take turns to give them Sunday dinner, always salt herring, potatoes and a dish of cloudberries. The icebreakers also serve the [[mil_172x0v]], whose fuel comes by sea in winter."
+      zh: "邦联北岸警卫队 {{force.strength}} 人，守着从苏西冯以东到耶内姆的整条北海岸，船停在寒湾里，雾一年有一百六十天。每个村的雾号调子不同，值班员要考听音，十种里错一种就得重听一星期，考过的人在夜里坐船，闭着眼也知道自己在哪个村外。\n去年十一月，一条拖网船在雾里触礁，救援艇二十六分钟赶到，九个人都活着上岸，第二天船长挨家敲门，把没坏的鱼分了。新兵多从湖区来，头一个冬天难熬，九个村子轮流请他们吃星期天的午饭，菜总是腌鲱鱼、土豆和一碟云莓。破冰船[[mil_172x0v]]要用的时候也去，雷达的油料冬天靠它送。"
+      en: "The Northern Shore Guard's {{force.strength}} people cover the whole north coast from east of Susivuon to Jäänem. Their boats lie in a cold inlet, where there is fog on 160 days a year. Every village's foghorn has a note of its own, and watchkeepers have to pass a test in telling them apart. One mistake in ten means another week of listening. Those who pass know with their eyes shut, in a boat at night, which village they are off.\nLast November a trawler struck a rock in fog. The rescue boat was there in twenty-six minutes, and all nine of the crew came ashore alive. Next day the captain went from door to door sharing out what fish was not spoiled. Most recruits come from the lakes and find the first winter hard, so nine villages take turns to give them Sunday dinner, always salt herring, potatoes and a dish of cloudberries. The icebreakers also serve the [[mil_172x0v]], whose fuel comes by sea in winter."
 
   - id: mil_5x3smm
     state: div_nyb354
     parent: mil_8r55dz
     type: flotilla
+    arms: [guard]
+    charge: lighthouse
     names: {zh: "邦联东岸警卫队", en: "Confederation's Eastern Shore Guard"}
     founded: "1921.03"
     hq: poi_ygb5jj
@@ -783,13 +839,15 @@ forces:
       zh: "巡逻船三艘，救援艇五艘，测深艇一艘和两条会游泳的长毛狗。"
       en: "Three patrol ships, five rescue boats, a survey launch and two long-haired dogs that can swim."
     notes:
-      zh: "邦联最短的一段海岸，也是石头最多的一段。东岸警卫队 350 人，八艘船，每天早晨派小艇探一遍航道，砾石滩一夜能挪几十米，昨天的海图今天就不能信，所以码头的公告板每天重写一次，路过的渔民都要停下来看。\n队里养着两条会游泳的长毛狗，专找落水的人，去年救起五个，其中一个是来拍狗的摄影师。往南九十公里便是共和国的海面，两边的无线电标准不同，便约定每天正午互打一次旗语，既是核对，也是练手艺，据说对方有一次打来的是一份鱼汤的做法，队里照着煮了，味道不错。它同[[mil_b4txb0]]共用一座瞭望塔，塔上夏天看人，冬天看冰。"
-      en: "This is the Confederation's shortest stretch of coast and its stoniest. The Eastern Shore Guard has 350 people and eight ships, and sends a launch along the channel every morning. The shingle can move tens of metres in a night, so yesterday's chart cannot be trusted today. The notice board on the quay is written afresh daily, and fishermen stop to read it on their way out.\nThe guard keeps two long-haired dogs that swim, to look for people in the water. Last year they found five, one of whom was a photographer who had come to take pictures of the dogs. Ninety kilometres to the south lie the republic's waters. The two sides' radios work to different standards, so they have agreed to signal each other with flags every noon, as a check and for practice. Once, it is said, the message from the other side was a recipe for fish soup. The guard cooked it and it was good. It shares a lookout tower with the [[mil_b4txb0]], from which it watches people in summer and ice in winter."
+      zh: "邦联最短的一段海岸，也是石头最多的一段。东岸警卫队 {{force.strength}} 人，八艘船，每天早晨派小艇探一遍航道，砾石滩一夜能挪几十米，昨天的海图今天就不能信，所以码头的公告板每天重写一次，路过的渔民都要停下来看。\n队里养着两条会游泳的长毛狗，专找落水的人，去年救起五个，其中一个是来拍狗的摄影师。往南九十公里便是共和国的海面，两边的无线电标准不同，便约定每天正午互打一次旗语，既是核对，也是练手艺，据说对方有一次打来的是一份鱼汤的做法，队里照着煮了，味道不错。它同[[mil_b4txb0]]共用一座瞭望塔，塔上夏天看人，冬天看冰。"
+      en: "This is the Confederation's shortest stretch of coast and its stoniest. The Eastern Shore Guard has {{force.strength}} people and eight ships, and sends a launch along the channel every morning. The shingle can move tens of metres in a night, so yesterday's chart cannot be trusted today. The notice board on the quay is written afresh daily, and fishermen stop to read it on their way out.\nThe guard keeps two long-haired dogs that swim, to look for people in the water. Last year they found five, one of whom was a photographer who had come to take pictures of the dogs. Ninety kilometres to the south lie the republic's waters. The two sides' radios work to different standards, so they have agreed to signal each other with flags every noon, as a check and for practice. Once, it is said, the message from the other side was a recipe for fish soup. The guard cooked it and it was good. It shares a lookout tower with the [[mil_b4txb0]], from which it watches people in summer and ice in winter."
 
   - id: mil_a5s1a6
     state: div_nyb354
     parent: mil_8r55dz
     type: flotilla
+    arms: [guard]
+    charge: waves
     names: {zh: "邦联湖区警卫队", en: "Confederation's Lakes Guard"}
     founded: "1888.05"
     hq: poi_8b9g0w
@@ -812,5 +870,5 @@ forces:
       zh: "巡逻艇十一艘，气垫船两艘，雪地摩托，潜水装备；四月和十二月各换一次装备。"
       en: "Eleven patrol boats, two hovercraft, snowmobiles and diving equipment. The outfit is changed over twice a year, in April and in December."
     notes:
-      zh: "夏天查渔网的眼子，冬天查有没有人把汽车开上冰，湖区警卫队一年两套装备，四月和十二月各换一次。它是湖海警卫队里最老的一支，1888 年只有三条木艇，管的是湖上的烟火，后来才管人。300 人的基地在霍佩湖公园区的码头上，另有几处小站分在各州的大湖。\n三国共管的霍佩湖没有画线，三家的艇约好每月第一个星期一在湖心碰头，交换查获的渔网和烟卷，轮流请喝咖啡。鱼按各国的执照捕，救人不看执照，去年一共从水里捞上来六十四个，其中三位是跳下去捡帽子的律师，他们的帽子后来也找到了，寄回时附着一张湖水的化验单。"
+      zh: "夏天查渔网的眼子，冬天查有没有人把汽车开上冰，湖区警卫队一年两套装备，四月和十二月各换一次。它是湖海警卫队里最老的一支，1888 年只有三条木艇，管的是湖上的烟火，后来才管人。{{force.strength}} 人的基地在霍佩湖公园区的码头上，另有几处小站分在各州的大湖。\n三国共管的霍佩湖没有画线，三家的艇约好每月第一个星期一在湖心碰头，交换查获的渔网和烟卷，轮流请喝咖啡。鱼按各国的执照捕，救人不看执照，去年一共从水里捞上来六十四个，其中三位是跳下去捡帽子的律师，他们的帽子后来也找到了，寄回时附着一张湖水的化验单。"
       en: "In summer they measure the mesh of fishing nets and in winter they look for cars on the ice. The Lakes Guard has two sets of kit and changes over in April and December. It is the oldest branch of the Lake and Coast Guard. In 1888 it had three wooden boats and looked after fires on the lake shore, and people came later. The 300 of today have their base on the quay of Lake Park District, and small stations on the great lakes of the cantons.\nNo line is drawn on Lake Hopejärv, which three states share. The boats of all three meet in the middle on the first Monday of each month, exchange seized nets and cigarettes and take turns to provide the coffee. Fish are caught under each state's licence, but nobody asks a drowning person for theirs. Last year 64 people were pulled out, three of them lawyers who had jumped in after their hats. The hats turned up as well and were posted back with an analysis of the lake water."

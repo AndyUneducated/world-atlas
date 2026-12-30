@@ -1,0 +1,825 @@
+{
+ "$doc": "M314 forces: what the migration could not read from a name, settled by hand. services: each tradition's old band pattern → the branch (or, under arm_bands, the arm) it stood for. rules: each tradition's old list rule → the arm it stood for, `charges` (written for one force: its charges go on that force) or `dead` (never matched). branch: a force's branch where neither its type, the force above nor a pattern gives the right one, and the corrections of the old reading. as_guessed: what the old reading made of the corrected ones (--as-guessed). number / echelon: a force's own number (null: none) and echelon where the name misleads. arms_first: the arm a level-1 force's band goes by, where the pattern stood for several. arms: the arms of the forces whose name gives none (review round, read by eye from the name and what the force is). not_arms: an arm the English name seems to state and the force is not.",
+ "general_charges": {
+  "airborne": [
+   "parachute_wings",
+   "parachute"
+  ],
+  "helicopter": [
+   "rotor"
+  ],
+  "drone": [
+   "drone"
+  ],
+  "space": [
+   "rocket",
+   "orbit"
+  ],
+  "missile": [
+   "missile",
+   "rocket"
+  ],
+  "air_defence": [
+   "radar",
+   "missile"
+  ],
+  "air": [
+   "wings",
+   "wings_star",
+   "aircraft"
+  ],
+  "submarine": [
+   "submarine"
+  ],
+  "marines": [
+   "anchor",
+   "trident"
+  ],
+  "amphibious": [
+   "trident",
+   "waves"
+  ],
+  "coastal": [
+   "lighthouse",
+   "anchor",
+   "waves"
+  ],
+  "naval": [
+   "anchor",
+   "ship",
+   "trident",
+   "waves"
+  ],
+  "armour": [
+   "tank",
+   "gauntlet",
+   "tank_swords"
+  ],
+  "artillery": [
+   "cannon",
+   "missile"
+  ],
+  "engineers": [
+   "castle",
+   "bridge"
+  ],
+  "signals": [
+   "bolt",
+   "radar"
+  ],
+  "logistics": [
+   "cog",
+   "key"
+  ],
+  "medical": [
+   "caduceus"
+  ],
+  "training": [
+   "book_torch",
+   "torch"
+  ],
+  "special": [
+   "dagger_bolt",
+   "spearhead",
+   "eye"
+  ],
+  "mountain": [
+   "edelweiss",
+   "peak",
+   "peaks3"
+  ],
+  "arctic": [
+   "snowflake",
+   "peak"
+  ],
+  "border": [
+   "tower",
+   "portcullis",
+   "keys"
+  ],
+  "sector": [
+   "portcullis",
+   "tower",
+   "spearhead"
+  ],
+  "security": [
+   "balance",
+   "keys",
+   "torch"
+  ],
+  "guard": [
+   "castle",
+   "helmet",
+   "keys",
+   "sword_wreath"
+  ],
+  "peacekeeping": [
+   "olive_globe",
+   "olive"
+  ],
+  "militia": [
+   "rifles",
+   "rifle_spade",
+   "star_rifles",
+   "pickaxe_rifle"
+  ],
+  "mechanised": [
+   "tank_swords",
+   "rifles",
+   "spearhead"
+  ],
+  "infantry": [
+   "swords",
+   "rifles",
+   "spearhead",
+   "sword",
+   "oak"
+  ],
+  "command": [
+   "swords",
+   "shield_sword",
+   "eagle",
+   "oak",
+   "arrows",
+   "laurel"
+  ]
+ },
+ "arm_bands": [
+  "_ilmaran_union"
+ ],
+ "services": {
+  "country:CN": {
+   "陆军|Ground": "army",
+   "海军|Navy": "navy",
+   "空军|Air Force": "air_force",
+   "火箭军|Rocket": "rocket_force",
+   "武警|Armed Police": "gendarmerie",
+   "太空|Space": "space_force",
+   "联勤|Logistic": "logistics"
+  },
+  "country:US": {
+   "Army|陆军": "army",
+   "Navy|海军": "navy",
+   "Marine|陆战": "marines",
+   "Air Force|空军|Air National": "air_force",
+   "Space|太空": "space_force",
+   "Coast Guard|海岸警卫": "coast_guard",
+   "National Guard|国民警卫": "national_guard"
+  },
+  "div_mxk885": {
+   "陆军|Army": "army",
+   "海军陆战|Marines": "marines",
+   "海军|Navy": "navy",
+   "空军|Air Force": "air_force",
+   "特种|Special": "special_forces",
+   "后勤|Logistics": "logistics",
+   "边防|Border": "border_guard"
+  },
+  "div_srn7wv": {
+   "陆军|Land": "army",
+   "海军|Navy": "navy",
+   "空军|Air": "air_force",
+   "安全|Security|State Security": "internal_troops",
+   "边防|Border": "border_guard"
+  },
+  "div_s07wh5": {
+   "陆军|Ground": "army",
+   "空军|Air": "air_force",
+   "防空|Air Defence": "air_defence",
+   "海|Coast|Navy": "navy",
+   "赤卫|Red Guards": "militia",
+   "社会安全|Social Security": "internal_troops"
+  },
+  "div_rbcxzz": {
+   "党卫|Protection Squadron|SS": "party_guard",
+   "冲锋|Storm|SA": "militia",
+   "空军|Air": "air_force",
+   "海军|Navy": "navy",
+   "陆军|Army": "army"
+  },
+  "div_r9whm0": {
+   "陆军|Ground|People's Army": "army",
+   "空军|Air": "air_force",
+   "海军|Navy": "navy",
+   "内卫|Interior": "internal_troops",
+   "赤卫|Red Guards": "militia"
+  },
+  "div_st5cb2": {
+   "禁军|Imperial Guard": "guard",
+   "水师|Navy": "navy",
+   "边军|Frontier": "border_guard"
+  },
+  "div_t5zph6": {
+   "陆军|Army": "army",
+   "海军|Navy": "navy",
+   "空军|Air": "air_force",
+   "守护者|Guardians": "guard"
+  },
+  "div_mj41d0": {
+   "陆军|Army": "army",
+   "空军|Air": "air_force",
+   "海军|Navy": "navy",
+   "国民警卫|National Guard": "national_guard"
+  },
+  "div_dmf47n": {
+   "陆军|Army": "army",
+   "空军|Air": "air_force",
+   "海军|Navy": "navy",
+   "宪兵|Gendarm": "gendarmerie"
+  },
+  "div_38z2mg": {
+   "海军|Navy": "navy",
+   "空军|Air": "air_force",
+   "陆军|Army": "army"
+  },
+  "div_a78y7e": {
+   "陆军|Army": "army",
+   "海军|Navy": "navy",
+   "空军|Air": "air_force"
+  },
+  "div_4f0pgt": {
+   "陆军|Army": "army",
+   "海岸|Coast": "coast_guard"
+  },
+  "div_cdmbhq": {
+   "近卫": "guard",
+   "岸": "coast_guard",
+   "后备营": "reserve"
+  },
+  "div_jxthx2": {
+   "近卫|王家": "guard",
+   "海岸": "coast_guard",
+   "防卫区": "territorial"
+  },
+  "div_nyb354": {
+   "州防旅": "army",
+   "堡垒": "fortress",
+   "航空": "air_force",
+   "学校": "training",
+   "岸|湖": "coast_guard"
+  },
+  "div_xrstms": {
+   "议会|仪仗": "guard",
+   "警卫": "coast_guard",
+   "后备区": "reserve"
+  },
+  "_ilmaran_union": {
+   "无人作战|战斗机|运输加油": "air",
+   "无人机|无人艇|网络|电磁|人工智能": [
+    "cyber",
+    "drone"
+   ],
+   "装甲": "armour",
+   "机械化": "mechanised",
+   "山地": "mountain",
+   "炮兵": "artillery",
+   "防空|预警": "air_defence",
+   "海岸防御": "coastal_defence",
+   "医|救援": [
+    "medical",
+    "rescue"
+   ],
+   "发射|卫星|太空|导航": "space",
+   "陆战": "marines",
+   "潜艇": "submarine",
+   "海军航空": "naval_aviation",
+   "舰|扫雷|导弹艇|基地": "naval",
+   "后勤": "logistics",
+   "情报": "intelligence",
+   "学院": "training",
+   "特种": "special"
+  }
+ },
+ "rules": {
+  "country:CN": {
+   "战区$|Theatre Command$": "dead",
+   "边防|海警|Coast Guard|Border": [
+    "border",
+    "coast_guard"
+   ]
+  },
+  "country:US": {
+   "Rescue|救援": "rescue",
+   "Cyber|网络": "cyber",
+   "^美国南方司令部": "charges"
+  },
+  "div_7t7xz6": {
+   "米拉卡营|Miraka Battalion": "charges",
+   "难民营警务分局|Camps Division": "charges"
+  },
+  "div_j4b86b": {
+   "警察|警区|Police": "police"
+  },
+  "div_rbcxzz": {
+   "党卫|Protection Squadron": "party_guard",
+   "冲锋|Storm": "stormtroops"
+  },
+  "div_9w60j4": {
+   "纵队|支队|Column|Detachment": "guerrilla"
+  },
+  "div_hxyyfe": {
+   "护卫舰|Frigate": "escort"
+  },
+  "div_q7nhd9": {
+   "军团|Legion": "legionary"
+  },
+  "div_hm0zqz": {
+   "检查站|Checkpoint": "charges"
+  }
+ },
+ "branch": {
+  "mil_161dbn": "joint",
+  "mil_0kpg89": "navy",
+  "mil_1g6tyk": "navy",
+  "mil_smfhnc": "army",
+  "mil_8xne93": "army",
+  "mil_1n61xm": "air_defence",
+  "mil_pjfpha": "medical",
+  "mil_3d0wqj": "cyber_force",
+  "mil_014mn9": "space_force",
+  "mil_hkrqvm": "police",
+  "mil_qxwa2f": "police",
+  "mil_pxqwe8": "police",
+  "mil_z3p7sg": "guard",
+  "mil_pg5wqd": "private_military",
+  "mil_2scb4s": "navy",
+  "mil_jffr7v": "special_forces",
+  "mil_4nk54x": "special_forces",
+  "mil_c58nm9": "joint",
+  "mil_00k6xk": "air_defence",
+  "mil_vpyztr": "space_force",
+  "mil_2h1fan": "cyber_force",
+  "mil_kwct6c": "marines",
+  "mil_xfvdg3": "space_force",
+  "mil_9m67er": "joint",
+  "mil_1yk5n7": "army",
+  "mil_qjq0k5": "militia",
+  "mil_j3s0wk": "army",
+  "mil_ggkth7": "army",
+  "mil_n5ap05": "army"
+ },
+ "as_guessed": {
+  "mil_2scb4s": "",
+  "mil_00k6xk": "air_force",
+  "mil_vpyztr": "air_force",
+  "mil_2h1fan": "space_force",
+  "mil_kwct6c": "navy",
+  "mil_xfvdg3": "air_force",
+  "mil_9m67er": "space_force"
+ },
+ "number": {},
+ "echelon": {},
+ "arms_first": {},
+ "zone_changes": [
+  "mil_10g3xh",
+  "mil_he8k9t",
+  "mil_ajtetw",
+  "mil_en4s26",
+  "mil_7fyktp",
+  "mil_q39c0b"
+ ],
+ "number_systems": {
+  "div_mj41d0": {
+   "zh": "番号的十位是军区",
+   "en": "The tens of a number are its military district"
+  },
+  "div_s07wh5": {
+   "zh": "番号故意不连着排",
+   "en": "Numbers are deliberately not consecutive"
+  },
+  "div_r9whm0": {
+   "zh": "独立旅从第 11 起编号",
+   "en": "Independent brigades are numbered from 11"
+  }
+ },
+ "arms": {
+  "mil_9g7t0m": [
+   "infantry"
+  ],
+  "mil_fc399z": [
+   "police"
+  ],
+  "mil_5dykh0": [
+   "police"
+  ],
+  "mil_hkrqvm": [
+   "police"
+  ],
+  "mil_9fry6w": [
+   "police"
+  ],
+  "mil_ewpp7x": [
+   "infantry"
+  ],
+  "mil_01tqgw": [
+   "infantry"
+  ],
+  "mil_9cfnr6": [
+   "police"
+  ],
+  "mil_v946d1": [
+   "infantry"
+  ],
+  "mil_cnwv5e": [
+   "infantry"
+  ],
+  "mil_0apk1d": [
+   "infantry"
+  ],
+  "mil_h38424": [
+   "infantry"
+  ],
+  "mil_5y7qa4": [
+   "security"
+  ],
+  "mil_3eaz42": [
+   "guard"
+  ],
+  "mil_6e448t": [
+   "security"
+  ],
+  "mil_h394qv": [
+   "security"
+  ],
+  "mil_q4gd7n": [
+   "security"
+  ],
+  "mil_0yd395": [
+   "security"
+  ],
+  "mil_dkk3wm": [
+   "coastal_defence"
+  ],
+  "mil_t8gz4g": [
+   "guard"
+  ],
+  "mil_8r7v67": [
+   "guard"
+  ],
+  "mil_4s6raz": [
+   "guard"
+  ],
+  "mil_qerp3k": [
+   "guard"
+  ],
+  "mil_j6z7zn": [
+   "border"
+  ],
+  "mil_nywxht": [
+   "border"
+  ],
+  "mil_10g3xh": [
+   "border"
+  ],
+  "mil_he8k9t": [
+   "border"
+  ],
+  "mil_ajtetw": [
+   "border"
+  ],
+  "mil_en4s26": [
+   "border"
+  ],
+  "mil_7fyktp": [
+   "border"
+  ],
+  "mil_q39c0b": [
+   "border"
+  ],
+  "mil_8ybbqz": [
+   "infantry"
+  ],
+  "mil_21ycdn": [
+   "infantry"
+  ],
+  "mil_h7c7vd": [
+   "infantry"
+  ],
+  "mil_7fk74w": [
+   "infantry"
+  ],
+  "mil_xrgp42": [
+   "infantry"
+  ],
+  "mil_eesjeq": [
+   "artillery"
+  ],
+  "mil_7ba5tm": [
+   "air"
+  ],
+  "mil_te76mm": [
+   "air"
+  ],
+  "mil_6g1exz": [
+   "air"
+  ],
+  "mil_95898j": [
+   "air"
+  ],
+  "mil_w3xepm": [
+   "drone",
+   "air"
+  ],
+  "mil_fwca1d": [
+   "drone",
+   "air"
+  ],
+  "mil_kh1rx4": [
+   "air"
+  ],
+  "mil_tvb31t": [
+   "air"
+  ],
+  "mil_2s4p3b": [
+   "infantry"
+  ],
+  "mil_b9n891": [
+   "infantry"
+  ],
+  "mil_a58hfg": [
+   "naval_aviation",
+   "air"
+  ],
+  "mil_448qyc": [
+   "naval_aviation",
+   "air"
+  ],
+  "mil_yvw12s": [
+   "coastal_defence"
+  ],
+  "mil_ghcdkg": [
+   "coastal_defence"
+  ],
+  "mil_n8w3nf": [
+   "infantry"
+  ],
+  "mil_xsa0c5": [
+   "infantry"
+  ],
+  "mil_ghjwgy": [
+   "infantry"
+  ],
+  "mil_pxqwe8": [
+   "police"
+  ],
+  "mil_mf2tek": [
+   "infantry"
+  ],
+  "mil_zw8vp7": [
+   "infantry"
+  ],
+  "mil_3nf6h6": [
+   "security"
+  ],
+  "mil_f9twth": [
+   "infantry"
+  ],
+  "mil_tvxtga": [
+   "infantry"
+  ],
+  "mil_r1jcer": [
+   "infantry"
+  ],
+  "mil_8t99kh": [
+   "infantry"
+  ],
+  "mil_01qzdc": [
+   "infantry"
+  ],
+  "mil_c8x5r6": [
+   "infantry"
+  ],
+  "mil_z3p7sg": [
+   "guard"
+  ],
+  "mil_racjkm": [
+   "security"
+  ],
+  "mil_dbrx0g": [
+   "security"
+  ],
+  "mil_xk7dsw": [
+   "security"
+  ],
+  "mil_fr4z81": [
+   "security"
+  ],
+  "mil_3jn4yg": [
+   "security"
+  ],
+  "mil_dbv329": [
+   "security"
+  ],
+  "mil_jkxc6x": [
+   "security"
+  ],
+  "mil_b5s2az": [
+   "combined_arms"
+  ],
+  "mil_zrrjym": [
+   "combined_arms"
+  ],
+  "mil_xvwx0a": [
+   "combined_arms"
+  ],
+  "mil_kx0z4s": [
+   "guard"
+  ],
+  "mil_v01ysq": [
+   "guard"
+  ],
+  "mil_g7sx19": [
+   "guard"
+  ],
+  "mil_zazf0y": [
+   "security"
+  ],
+  "mil_6f3wda": [
+   "security"
+  ],
+  "mil_jxhdhe": [
+   "security"
+  ],
+  "mil_bq8ka9": [
+   "combined_arms"
+  ],
+  "mil_63by7k": [
+   "combined_arms"
+  ],
+  "mil_kevjpn": [
+   "combined_arms"
+  ],
+  "mil_mk1jem": [
+   "combined_arms"
+  ],
+  "mil_zq7n70": [
+   "air_defence",
+   "missile"
+  ],
+  "mil_m60w8e": [
+   "space"
+  ],
+  "mil_t6668s": [
+   "combined_arms"
+  ],
+  "mil_f89r99": [
+   "combined_arms"
+  ],
+  "mil_bgg2pg": [
+   "combined_arms"
+  ],
+  "mil_bbkagh": [
+   "combined_arms"
+  ],
+  "mil_qp4z4r": [
+   "coastal_defence"
+  ],
+  "mil_d54k4q": [
+   "infantry"
+  ],
+  "mil_v0swjj": [
+   "combined_arms"
+  ],
+  "mil_k1n6bc": [
+   "combined_arms"
+  ],
+  "mil_qpm1sn": [
+   "combined_arms"
+  ],
+  "mil_s83tmy": [
+   "combined_arms"
+  ],
+  "mil_qt99d5": [
+   "combined_arms"
+  ],
+  "mil_5xh5af": [
+   "artillery"
+  ],
+  "mil_a33ce6": [
+   "combined_arms"
+  ],
+  "mil_zeb71b": [
+   "combined_arms"
+  ],
+  "mil_4drywk": [
+   "combined_arms"
+  ],
+  "mil_wt3eq1": [
+   "combined_arms"
+  ],
+  "mil_qg6n5x": [
+   "combined_arms"
+  ],
+  "mil_7g49m2": [
+   "combined_arms"
+  ],
+  "mil_33pgsc": [
+   "coastal_defence"
+  ],
+  "mil_gv9x3z": [
+   "combined_arms"
+  ],
+  "mil_vh5p9j": [
+   "combined_arms"
+  ],
+  "mil_467a21": [
+   "combined_arms"
+  ],
+  "mil_p62b2h": [
+   "combined_arms"
+  ],
+  "mil_rpm0tm": [
+   "combined_arms"
+  ],
+  "mil_0w7x6h": [
+   "security"
+  ],
+  "mil_y3a129": [
+   "security"
+  ],
+  "mil_wees1k": [
+   "security"
+  ],
+  "mil_f6bbjx": [
+   "security"
+  ],
+  "mil_053251": [
+   "security"
+  ],
+  "mil_x15a2b": [
+   "security"
+  ],
+  "mil_sdfmbp": [
+   "security"
+  ],
+  "mil_jebqy4": [
+   "infantry"
+  ],
+  "mil_4t76kj": [
+   "air"
+  ],
+  "mil_yk3nwp": [
+   "air"
+  ],
+  "mil_5621nj": [
+   "infantry"
+  ],
+  "mil_a131yk": [
+   "air"
+  ],
+  "mil_scyejx": [
+   "air",
+   "rescue"
+  ],
+  "mil_b5g31n": [
+   "infantry"
+  ],
+  "mil_r4p002": [
+   "infantry"
+  ],
+  "mil_f4kdjx": [
+   "guard"
+  ],
+  "mil_a6dtd5": [
+   "logistics"
+  ],
+  "mil_wm2fqw": [
+   "infantry"
+  ],
+  "mil_tsx77d": [
+   "infantry"
+  ],
+  "mil_fbhtkx": [
+   "logistics"
+  ],
+  "mil_ffs4st": [
+   "logistics"
+  ],
+  "mil_v22mmw": [
+   "logistics"
+  ],
+  "mil_jqzqbz": [
+   "air",
+   "signals"
+  ],
+  "mil_amwap1": [
+   "drone"
+  ],
+  "mil_vjahn7": [
+   "air",
+   "space"
+  ],
+  "mil_9my8w1": [
+   "security"
+  ]
+ },
+ "not_arms": {
+  "mil_5dykh0": [
+   "naval",
+   "marines"
+  ],
+  "mil_j7wfj4": [
+   "marines"
+  ]
+ }
+}

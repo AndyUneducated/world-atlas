@@ -108,6 +108,7 @@ MILITARY = ("司令", "参谋长", "元帅", "将军", "指挥官", "总指挥",
 HQ = re.compile(r"司令部|统帅部")
 
 
+HONOUR_TEXTS = ("name", "inscription", "manner", "note")  # what an honour's record writes in words (schema/types.json Honour)
 BODIES = ("division", "force", "organization", "party", "bloc")  # the kinds of card a post is held in
 FORMER = {"zh": "前{}", "en": "Former {}"}  # how a post no longer held reads after a name
 
@@ -171,9 +172,13 @@ def _texts(card: dict):
     for k in ("ethnicity", "language", "religion", "rank", "clergy", "party", "faction", "notes"):
         if isinstance(card.get(k), dict):
             yield k, card[k]
-    for k in ("titles", "posts", "career", "honours"):
+    for k in ("titles", "posts", "career"):
         for i, x in enumerate(card.get(k) or []):
             yield f"{k}[{i}]", x
+    for i, h in enumerate(card.get("honours") or []):  # an honour is a record (M314): its texts are these
+        for k in HONOUR_TEXTS:
+            if k in h:
+                yield f"honours[{i}].{k}", h[k]
     if isinstance((card.get("died") or {}).get("burial"), dict):
         yield "died.burial", card["died"]["burial"]
 
@@ -295,10 +300,7 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
     if not card.get("died") and any(r["role"] == "judge" for r in person_roles) and "法官" not in posts and "大法官" not in posts:
         say("a judge's posts name 法官")
 
-    parties = {r["party"] for r in person_roles if r.get("party")} | {r["at"] for r in person_roles if r["role"] == "party_leader"}
-    for p in parties:
-        if f"[[{p}]]" not in (card.get("party") or {}).get("zh", ""):
-            say(f"the cards seat them for {p}; the party line does not link it")
+    # that the party a card seats them for is theirs is held by party_errors, from the field `member_of` (M314)
     state = card.get("state")
     rules = honours.get(state) or {}
     if not rules:
@@ -314,17 +316,68 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
     cap = {"low": 4, "normal": 10, "high": 200}.get(rules.get("pomp", "normal"), 10)
     if len(card.get("honours") or []) > cap:
         say(f"{len(card['honours'])} honours where {state} gives at most {cap}")
-    # M259: one wording for the fixed fields and one notation for repeated honours (docs/names.md 第九节)
+    # M259: one wording for the fixed fields (docs/names.md 第九节); the notation of honours is the build's (orders.written)
     for k, bad in (("religion", r"^(无宗教信仰|无)(（|$)|^基督教（路德宗）"), ("language", r"中文"), ("ethnicity", r"^拉诺瓦(高原|西海岸)人")):
         if re.search(bad, ((card.get(k) or {}).get("zh") or "")):
             say(f"{k} {((card.get(k) or {}).get('zh'))!r} is not in the agreed wording (M259)")
-    for h in card.get("honours") or []:
-        if re.search(r"（[两二三四五六七八九十]次：", h.get("zh") or "") or re.search(r"\((twice|three times|four times|×\d+):", h.get("en") or ""):
-            say(f"honour {h.get('zh')!r}: a repeated honour is written （×N，years） / (×N, years) (M259)")
-    for h in card.get("honours") or []:  # an honour received N times lists its N years (user 2026-12-21)
-        zh = h.get("zh") or ""
-        if (m := re.search(r"×(\d+)", zh)) and len(set(re.findall(r"(?<!\d)(?:1[89]|20)\d\d(?!\d)", zh))) < int(m.group(1)):
-            say(f"honour {zh!r} is received ×{m.group(1)} but does not list a year for each time")
+    return out
+
+
+def party_errors(world, entities: dict) -> list[str]:
+    """M314: a person's party is a field (registered in atlas/facts.py; both builds stop on it). The party line is
+    words, and links parties for many reasons (one they belong to, one they left, one they may not join, one that
+    backed them); `member_of` says which of those are theirs, the one they are known by first, and the site reads
+    that alone (src/lib/read partyOf).
+    - A party line that links a party has `member_of` beside it: the parties that are theirs, or [] where none is.
+    - Every party of `member_of` is a party card, written once, and linked in the party line: the card shows the
+      line, and what the field says must be there to read.
+    - `member_of: []` comes with the reason, one of two: `independent: true` (they belong to no party) or
+      `other_party: {zh, en}` (theirs has no card). A bare [] is refused: it would let a member be written as
+      none without a word, and their colour go.
+    - A line that links no party has no `member_of`: a party with no card cannot be named by id.
+    - The party a card seats them for (a minister's, a mayor's `party`), or at whose head it seats them, is one of
+      theirs; or they are of no party (`member_of: []`) and their line links it: an expert or an independent a party
+      put there. A member of one party is not seated for another. Known debt: seat_for_another_party."""
+    from . import debt  # noqa: PLC0415
+    out = []
+    by_id = {p["id"]: p["en"] for p in world.people}
+    seated = roles(entities)
+    other: dict[str, str] = {}
+    for card in world.person_cards:
+        rs = seated.get(by_id.get(card.get("id"), ""), [])
+        mine, line = card.get("member_of"), (card.get("party") or {}).get("zh") or ""
+        for p in sorted({r["party"] for r in rs if r.get("party")} | {r["at"] for r in rs if r["role"] == "party_leader"}):
+            if not (p in (mine or []) or (mine == [] and p in TOKEN.findall(line))):
+                other[f"{card.get('id')} {p}"] = (f"{card.get('id')}: the cards seat them for {p}, which is not among their parties (`member_of`); one whom a party "
+                                                  f"seats without their belonging to any writes `member_of: []` and links the party in the party line")
+    out += debt.settle("seat_for_another_party", other)
+    for card in world.person_cards:
+        pid, mine = card.get("id"), card.get("member_of")
+        line = (card.get("party") or {}).get("zh") or ""
+        linked = [t for t in TOKEN.findall(line) if (entities.get(t) or {}).get("kind") == "party"]
+        if mine is None:
+            if stray := [k for k in ("independent", "other_party") if k in card]:
+                out.append(f"{pid}: `{stray[0]}` is written beside `member_of: []`, for a party line that links parties none of which is theirs")
+            if linked:
+                out.append(f"{pid}: the party line links {', '.join(dict.fromkeys(linked))}: say which are theirs, the one they are known by first "
+                           f"(`member_of: [pty_…]`), or `member_of: []` if none is (a party they left, one they may not join)")
+            continue
+        if not isinstance(mine, list) or len(set(mine)) != len(mine):
+            out.append(f"{pid}: `member_of` is a list of parties, each once")
+            continue
+        why = [k for k in ("independent", "other_party") if k in card]
+        if not mine and len(why) != 1:
+            out.append(f"{pid}: `member_of: []` says none of the parties the line links is theirs; say which it is: `independent: true` (they belong to "
+                       f"no party) or `other_party: {{zh, en}}` (their party, which has no card). A member of a linked party is written `member_of: [pty_…]`")
+        elif mine and why:
+            out.append(f"{pid}: `{why[0]}` is written with `member_of: []`; they are of {', '.join(mine)}")
+        if not linked:
+            out.append(f"{pid}: `member_of` says which of the parties the party line links are theirs; the line links none (link the party: [[pty_…]])")
+        for p in mine:
+            if (entities.get(p) or {}).get("kind") != "party":
+                out.append(f"{pid}: `member_of` names {p}, which is no party")
+            elif p not in linked:
+                out.append(f"{pid}: `member_of` names {p}, which the party line does not link: the card shows the line")
     return out
 
 
@@ -360,6 +413,8 @@ def annotate(world, entities: dict) -> list[str]:
                              key=lambda r: ((r["at"], r["role"]) != ((main or {}).get("at"), (main or {}).get("role")), ROLE_ORDER.index(r["role"]))),
              **({"post": post} if (post := line(card, entities)) else {}),  # its links are written out below
              "state": card.get("state"), **({"notes": card["notes"]} if "notes" in card else {}),
+             # which of their party line's parties are theirs, and for one with none of them, why (M314)
+             **{k: card[k] for k in ("member_of", "independent", "other_party") if k in card},
              "person": {k: card[k] for k in schema.shape_keys("PersonFacts") if k in card}}  # schema/types.json PersonFacts
         if (st := entities.get(card.get("state") or "")):  # under their state, as its cities are: scope, explore, search
             e["ancestors"] = [st["id"], *(st.get("ancestors") or [])]  # nearest first, as every card's (M312)
@@ -385,9 +440,12 @@ def annotate(world, entities: dict) -> list[str]:
         for k in ("ethnicity", "language", "religion", "rank", "clergy", "party", "faction"):
             if isinstance(f.get(k), dict):
                 f[k] = unlink(f[k])
-        for k in ("titles", "posts", "career", "honours"):
+        for k in ("titles", "posts", "career"):
             if isinstance(f.get(k), list):
                 f[k] = [unlink(x) for x in f[k]]
+        if isinstance(f.get("honours"), list):
+            f["honours"] = [{k: unlink(v) if k in HONOUR_TEXTS and isinstance(v, dict) else v for k, v in h.items()} if isinstance(h, dict) else h
+                            for h in f["honours"]]
 
     for e in entities.values():  # the id beside the name, on every seat a person with a card holds
         for n, *_ in seated_people(e):

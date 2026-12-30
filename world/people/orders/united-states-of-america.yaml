@@ -19,8 +19,8 @@ orders:
     precedence: 2
     established: 1963
     grades:
-      - {zh: "特别荣誉级", en: "With Distinction"}
-      - {zh: "勋章", en: "Medal"}
+      - {key: with_distinction, zh: "特别荣誉级", en: "With Distinction"}
+      - {key: medal, zh: "勋章", en: "Medal"}
     awarded_for: {zh: "美国最高平民荣誉之一，由总统授予对国家安全、世界和平或文化等领域作出特殊贡献的人士。", en: "One of the two highest US civilian honours, conferred by the President on people who have made especially meritorious contributions to national security, world peace, culture or other significant endeavours."}
     design: {zh: "一枚以白色和红色珐琅为主、配金色细节的星形勋章，中心为蓝色圆盘缀金星，以蓝色绶带挂于颈部；特别荣誉级另配绶带和胸星。此处只作概括描述，不复制实物的具体样式。", en: "A star-shaped badge chiefly in white and red enamel with gold details and a blue centre bearing gold stars, worn at the neck on a blue ribbon; the 'With Distinction' grade adds a sash and breast star. Described here only in general terms, not as a copy of the actual piece."}
     ribbon: [{color: "#FFFFFF", w: 1}, {color: "#1F3F8F", w: 8}, {color: "#FFFFFF", w: 1}]
@@ -70,15 +70,17 @@ orders:
     precedence: 6
     established: 1942
     grades:
-      - {zh: "总司令级", en: "Chief Commander"}
-      - {zh: "司令级", en: "Commander"}
-      - {zh: "军官级", en: "Officer"}
-      - {zh: "军团级", en: "Legionnaire"}
+      - {key: chief_commander, zh: "总司令级", en: "Chief Commander"}
+      - {key: commander, zh: "司令级", en: "Commander"}
+      - {key: officer, zh: "军官级", en: "Officer"}
+      - {key: legionnaire, zh: "军团级", en: "Legionnaire"}
     awarded_for: {zh: "授予在服役中表现特别杰出的军人；分级只用于授予外国军人，美军人员一律授予不分级的勋章。", en: "For exceptionally meritorious conduct in the performance of outstanding service; the degrees are used only for foreign service members, US personnel receiving the single ungraded medal."}
     design: {zh: "一枚白色珐琅的星形十字勋章，边缘饰红色珐琅，中心为蓝色圆盘缀白星，十字后衬绿色月桂花环，以浅紫红色绶带佩戴；高等级配颈绶或胸章。此处只作概括描述，不复制实物的具体样式。", en: "A white enamel star-shaped cross edged in red enamel with a blue centre bearing white stars, set on a green laurel wreath, worn on a purplish-red ribbon; the higher degrees are worn at the neck or as breast badges. Described here only in general terms, not as a copy of the actual piece."}
     ribbon: [{color: "#FFFFFF", w: 1}, {color: "#9B2743", w: 8}, {color: "#FFFFFF", w: 1}]
     notes: {zh: "1942 年由国会设立，是美国唯一分级的军事勋章，最初的用意之一是答谢第二次世界大战中的盟国将领。美军人员获授的多是校级以上的军官，常在指挥职务或重要参谋岗位任满时授予，多次获授以橡树叶簇或金星表示。", en: "Created by Congress in 1942, it is the only US military decoration with degrees, partly meant to honour Allied commanders in the Second World War. US recipients are mostly field-grade and senior officers, typically on completing a command or major staff post, with further awards shown by oak leaf clusters or gold stars."}
     image: "Studio photograph, three-quarter view, on dark maroon leather: a white enamel star-shaped cross edged in red enamel with a blue centre of small white stars, backed by a green enamel laurel wreath, hanging from a short purplish-red ribbon with thin white edges, warm light, shown in general form rather than as an exact replica, no text, no lettering"
+    ungraded: {zh: "不分级（美军人员）", en: "Without degree (United States personnel)", holders: own}
+    abroad: {zh: "美国功绩勋章", en: "Legion of Merit of the United States"}
 
   - id: ord_d1h9ak
     issuer: "country:US"
@@ -123,8 +125,8 @@ orders:
     precedence: 10
     established: 1978
     grades:
-      - {zh: "杰出级", en: "Distinguished Executive"}
-      - {zh: "功绩级", en: "Meritorious Executive"}
+      - {key: distinguished_executive, zh: "杰出级", en: "Distinguished Executive"}
+      - {key: meritorious_executive, zh: "功绩级", en: "Meritorious Executive"}
     awarded_for: {zh: "授予联邦政府职业高级行政官员的年度奖励，表彰多年持续的突出成绩，分杰出级和功绩级。", en: "The yearly award for career members of the federal government's senior executive ranks, for sustained achievement over years; it has two ranks, Distinguished and Meritorious."}
     design: {zh: "获奖者得到总统签署的证书、一枚领章和一笔按年薪比例计算的奖金。此处只作概括描述，不复制实物的具体样式。", en: "Winners receive a certificate signed by the President, a lapel pin and a sum reckoned as a share of the year's salary. Described here only in general terms, not as a copy of the actual piece."}
     ribbon: [{color: "#1F3F8F", w: 3}, {color: "#C9A64A", w: 2}, {color: "#1F3F8F", w: 3}]

@@ -36,6 +36,13 @@ for (const e of Object.values(data.entities))
   }
 const parseProblems = [...faults].map(([key, ids]) => `schema: ${key}: ${ids.length} card${ids.length > 1 ? "s" : ""} (first: ${ids[0]})`);
 
+// 1b. no card shows a {{token}}: the build fills every figure and record its text names (M314, pipeline/atlas/figures.py)
+const unfilled = (o, at) =>
+  typeof o === "string" ? (o.includes("{{") || o.includes("}}") ? [at] : [])
+  : o && typeof o === "object" ? Object.entries(o).flatMap(([k, v]) => unfilled(v, at ? `${at}.${k}` : k)) : [];
+for (const e of Object.values(data.entities))
+  for (const at of unfilled(e, "")) parseProblems.push(`${e.id} \`${at}\`: a {{token}} the build did not fill`);
+
 // 2. every reader gives what it must
 const server = await createServer({ root, configFile: false, appType: "custom", logLevel: "error", server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true } });
 // the colour the map draws each division in

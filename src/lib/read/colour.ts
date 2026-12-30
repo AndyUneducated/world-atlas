@@ -1,7 +1,7 @@
 import { ROUTE_COLORS, TERRITORY_COLOR } from "../emblems";
 import type { AtlasData, Entity } from "../types";
-import { linkPattern } from "../people";
 import { ancestorsOf, stateOf } from "./belong";
+import { partyOf } from "./person";
 import { raw } from "./raw";
 
 /** The atlas's own colour: the accent of a card that neither has a colour nor lies under anything that has one. */
@@ -22,7 +22,7 @@ function ownColor(e: Entity): string | undefined {
 
 /** A colour a card takes from what it is tied to, before where it lies: a road's or railway's from its network
  * (the sign scheme: red national, amber territorial), a station's from the first line that stops there, a
- * person's from the party their party line links. */
+ * person's from their party (`partyOf`). */
 function tiedColor(data: AtlasData, e: Entity): string | undefined {
   if (e.kind === "route") return ROUTE_COLORS[e.network ?? ""];
   if (e.subtype === "station") {
@@ -30,7 +30,7 @@ function tiedColor(data: AtlasData, e: Entity): string | undefined {
     return line && accentColor(data, line);
   }
   if (e.kind === "person") {
-    const party = [...(e.person?.party?.zh ?? "").matchAll(linkPattern())].map((m) => data.entities[m[1]]).find((p) => p?.kind === "party");
+    const party = partyOf(data, e);
     return party && ownColor(party);
   }
   return undefined;

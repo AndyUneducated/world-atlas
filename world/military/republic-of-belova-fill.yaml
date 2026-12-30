@@ -8,6 +8,7 @@ forces:
     state: div_4f0pgt
     parent: mil_pr78zn
     type: other
+    arms: [helicopter, guard]
     names: {zh: "贝洛瓦国防军空中警备队直升机大队", en: "Helicopter Group, Belova Defence Force Air Guard", art-x-ranova: "Vondrona Angidimby, Mpiambina an'habakabaka"}
     founded: "2018.09"
     hq: poi_tdd1rh
@@ -31,6 +32,7 @@ forces:
     state: div_4f0pgt
     parent: mil_pr78zn
     type: other
+    arms: [drone, guard]
     names: {zh: "贝洛瓦国防军空中警备队无人机大队", en: "Drone Group, Belova Defence Force Air Guard", art-x-ranova: "Vondrona Fiaramanidina tsy misy mpanamory, Mpiambina an'habakabaka"}
     founded: "2030.04"
     hq: poi_7ta122
@@ -44,7 +46,7 @@ forces:
         name: {zh: "米奥拉·拉索洛福", en: "Miora Rasolofo"}
     motto: {zh: "看见了，就不会打错", en: "Seen clearly, struck rightly"}
     honours:
-      - {zh: "共和国功绩勋章（集体授予，2040，缉毒行动期间的夜间侦察）", en: "Order of Merit of the Republic (conferred on the group, 2040, for night reconnaissance in the anti-narcotics operations)"}
+      - {order: ord_8bxgcc, years: [2040], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "缉毒行动期间的夜间侦察", en: "for night reconnaissance in the anti-narcotics operations"}}
     equipment:
       zh: "三个无人机中队的侦察和攻击无人机（第 1 中队攻击，第 2、第 3 中队侦察），首都机场军用区的发射场和方舱，多数无人机和数据链从中国购买，地面站软件由本国公司编写。"
       en: "Reconnaissance and strike drones in three squadrons (the 1st for strike, the 2nd and 3rd for reconnaissance), launch sites and control shelters on the military side of the capital's airport; most drones and data links were bought from China, and the ground-station software was written by a Belovan company."
@@ -58,6 +60,8 @@ forces:
     state: div_4f0pgt
     parent: mil_958tbm
     type: battalion
+    arms: [mechanised, infantry]
+    number: 3
     names: {zh: "贝洛瓦国防军第 3 摩托化步兵营", en: "3rd Motorised Infantry Battalion, Belova Defence Force"}
     aliases: {zh: ["第 3 摩托化步兵营", "贝洛瓦首都摩托化步兵营"], en: ["Capital Motorised Infantry Battalion"]}
     founded: "2018.09"
@@ -84,6 +88,8 @@ forces:
     state: div_4f0pgt
     parent: mil_958tbm
     type: battalion
+    arms: [mechanised, infantry]
+    number: 4
     names: {zh: "贝洛瓦国防军第 4 摩托化步兵营", en: "4th Motorised Infantry Battalion, Belova Defence Force"}
     aliases: {zh: ["第 4 摩托化步兵营", "贝洛瓦北部边界营"], en: ["Northern Border Battalion of Belova"]}
     founded: "2019.03"
@@ -98,7 +104,7 @@ forces:
         name: {zh: "米兰措阿·拉索阿赫里", en: "Mirantsoa Rasoahery"}
     motto: {zh: "北门", en: "The north gate"}
     honours:
-      - {zh: "鸡蛋花奖章（集体授予，2032，西岸战争中在口岸救治萨希利亚伤员和难民）", en: "Frangipani Medal (conferred on the battalion, 2032, for treating Sahiliya's wounded and refugees at the crossing in the West Coast War)"}
+      - {order: ord_5e8523, years: [2032], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "西岸战争中在口岸救治萨希利亚伤员和难民", en: "for treating Sahiliya's wounded and refugees at the crossing in the West Coast War"}}
     equipment:
       zh: "三个摩托化步兵连和一个工兵排，约十五辆轮式装甲车；西海岸公路边的一座前进营地，[[div_88qt9g]]和[[div_nwxjgh]]边界上的五个哨位，两部低空搜索雷达和一个侦察无人机班。"
       en: "Three motorised infantry companies and an engineer platoon with about fifteen wheeled armoured vehicles; a forward camp beside the West Coast Highway, five posts on the border in [[div_88qt9g]] and [[div_nwxjgh]], two low-level search radars and a reconnaissance drone section."
@@ -110,6 +116,7 @@ forces:
     state: div_4f0pgt
     parent: mil_kvg3k9
     type: flotilla
+    arms: [coastal, guard]
     names: {zh: "贝洛瓦海岸警卫队南部巡逻支队", en: "Southern Patrol Squadron, Belova Coast Guard"}
     aliases: {zh: ["南部巡逻支队", "贝洛瓦南部巡逻支队"], en: ["Southern Patrol Squadron"]}
     founded: "2018.03"
@@ -127,7 +134,7 @@ forces:
     titles:
       - {zh: "河口支队（安察哈梅纳渔民的叫法）", en: "The River Mouth Squadron (as the fishermen of Antsahamena call it)"}
     honours:
-      - {zh: "共和国功绩勋章（随海岸警卫队集体授予，2041，缉毒行动期间扣押走私船六十余艘）", en: "Order of Merit of the Republic (conferred with the Coast Guard, 2041, for seizing more than sixty smuggling boats in the anti-narcotics operations)"}
+      - {order: ord_8bxgcc, years: [2041], manner: {zh: "随海岸警卫队集体授予", en: "conferred with the Coast Guard"}, note: {zh: "缉毒行动期间扣押走私船六十余艘", en: "for seizing more than sixty smuggling boats in the anti-narcotics operations"}}
     equipment:
       zh: "十艘巡逻艇、四艘拦截快艇和六条浅水平底艇，红树林里的三座水上哨棚，南部海岸公路边的一座夜视雷达；每艘艇常备四十人份的饮用水和毯子。"
       en: "Ten patrol boats, four fast interceptors and six flat-bottomed boats for shallow water, three watch huts on stilts in the mangroves and a night-vision radar beside the southern coast road; every boat carries drinking water and blankets for forty."

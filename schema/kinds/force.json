@@ -4,7 +4,7 @@
   "zh": "部队",
   "en": "Force"
  },
- "doc": "An armed force (M229): a state's armed forces (level 0), a service or independent force (1), a command, district, theatre or fleet (2), down to its regiments. Written in world/military, built by pipeline/atlas/military.py.",
+ "doc": "An armed force (M229): a state's armed forces (level 0), a service or independent force (1), a command, district, theatre or fleet (2), down to its regiments. Written in world/military, built by pipeline/atlas/military.py. M314: what it is (branch, arms, echelon, number, union) is written on its record; its type is `subtype` on the card, as every kind's is.",
  "type": {
   "field": "subtype",
   "enum": "force_type",
@@ -46,7 +46,18 @@
   },
   "force": {
    "$extends": "@ForceFacts",
-   "type": "#force_type",
+   "branch": {
+    "$doc": "The service it belongs to (M314): what its record states, else what its type gives, else that of the force above it; `joint` only for a joint body (schema/enums.json force_branch `types`). Read as `force.branch`.",
+    "$type": "#force_branch"
+   },
+   "echelon?": {
+    "$doc": "Its echelon, where it is a formation of one: its type's, or what its record states.",
+    "$type": "#force_echelon"
+   },
+   "union?": {
+    "$doc": "The union of states whose joint force it is: stated on the top force of its tree, carried to every force under it.",
+    "$type": "id:bloc"
+   },
    "level": "int",
    "parent": {
     "$doc": "The force directly above it; null for a state's armed forces and independent forces.",
@@ -74,6 +85,26 @@
   "state": "id:division",
   "parent?": "id:force",
   "type": "#force_type",
+  "branch?": {
+   "$doc": "The service it belongs to, where neither its type nor the force above it gives the right one; a service (type: service) always states it.",
+   "$type": "#force_branch"
+  },
+  "echelon?": {
+   "$doc": "Its echelon, where its type is not one (a guard brigade).",
+   "$type": "#force_echelon"
+  },
+  "union?": {
+   "$doc": "The union of states whose joint force it is; only on a force with no parent.",
+   "$type": "id:bloc"
+  },
+  "charge?": {
+   "$doc": "The charge its insignia bears, where that is settled (the insignia step then draws this one).",
+   "$type": "#insignia_charge"
+  },
+  "charges?": {
+   "$doc": "The charges its insignia is first chosen from, before those of its arms.",
+   "$type": "#insignia_charge[]"
+  },
   "names": "@Names",
   "notes": "text",
   "flag?": "@Flag"

@@ -15,6 +15,8 @@ forces:
     state: div_mxk885
     parent: mil_z8cvj7
     type: brigade
+    arms: [armour]
+    number: 2
     names: {zh: "联邦国防军陆军第 2 装甲旅", en: "2nd Armoured Brigade"}
     aliases: {zh: ["联邦国防军陆军第 1 装甲师第 2 装甲旅", "陆军第 2 装甲旅"], en: ["2nd Armoured Brigade of the Federal Army", "Radono Armoured Brigade"]}
     founded: "1972"
@@ -42,6 +44,8 @@ forces:
     state: div_mxk885
     parent: mil_z8cvj7
     type: brigade
+    arms: [armour]
+    number: 4
     names: {zh: "联邦国防军陆军第 4 装甲旅", en: "4th Armoured Brigade"}
     aliases: {zh: ["联邦国防军陆军第 1 装甲师第 4 装甲旅", "陆军第 4 装甲旅"], en: ["4th Armoured Brigade of the Federal Army", "Kolovna Armoured Brigade"]}
     founded: "1972"
@@ -57,7 +61,7 @@ forces:
         name: {zh: "弗拉多·科萨克", en: "Vlado Kosak"}
     motto: {zh: "第一个进河谷", en: "First into the valley"}
     honours:
-      - {zh: "谷地战争服役章旗带（2021，第 12 装甲营和旅炮兵营参加谷地战争）", en: "Valley War Service Medal streamer (2021; the 12th Armoured Battalion and the brigade's artillery battalion fought in the Valley War)"}
+      - {order: ord_7ht9qh, years: [2021], manner: {zh: "旗带", en: streamer}, note: {zh: "第 12 装甲营和旅炮兵营参加谷地战争", en: "the 12th Armoured Battalion and the brigade's artillery battalion fought in the Valley War"}}
     equipment:
       zh: "第 12、第 14 两个装甲营和第 9 机械化步兵营，一个自行炮兵营、一个架桥连和一个无人机连，主战坦克约九十辆、步兵战车约九十五辆；营区分散在科洛夫纳城南的特里布拉内县和科洛夫卡河两岸。"
       en: "The 12th and 14th Armoured Battalions and the 9th Mechanised Infantry Battalion, a self-propelled artillery battalion, a bridging company and a drone company, with about ninety main battle tanks and ninety-five infantry fighting vehicles; its quarters are spread over Tri Brane County south of Kolovna and both banks of the Kolovka."
@@ -69,6 +73,8 @@ forces:
     state: div_mxk885
     parent: mil_z8cvj7
     type: regiment
+    arms: [armour, artillery]
+    number: 1
     names: {zh: "联邦国防军陆军第 1 装甲炮兵团", en: "1st Armoured Artillery Regiment"}
     aliases: {zh: ["陆军第 1 装甲炮兵团", "第 1 装甲师装甲炮兵团"], en: ["1st Armoured Artillery Regiment of the Federal Army", "Snopovo Gunners"]}
     founded: "1974"
@@ -95,6 +101,8 @@ forces:
     state: div_mxk885
     parent: mil_rfddtp
     type: brigade
+    arms: [mountain, infantry]
+    number: 4
     names: {zh: "联邦国防军陆军第 4 山地步兵旅", en: "4th Mountain Infantry Brigade"}
     aliases: {zh: ["联邦国防军陆军第 2 山地步兵师第 4 山地步兵旅", "陆军第 4 山地步兵旅"], en: ["4th Mountain Infantry Brigade of the Federal Army", "Highland Brigade"]}
     founded: "1976"
@@ -111,7 +119,7 @@ forces:
         name: {zh: "戈尔达娜·维什尼奇", en: "Gordana Vishnich"}
     motto: {zh: "雪封山，我们开路", en: "When snow closes the mountain, we open the road"}
     honours:
-      - {zh: "谷地战争服役章旗带（2021，第 2 山地步兵营参加谷地战争）", en: "Valley War Service Medal streamer (2021; the 2nd Mountain Infantry Battalion fought in the Valley War)"}
+      - {order: ord_7ht9qh, years: [2021], manner: {zh: "旗带", en: streamer}, note: {zh: "第 2 山地步兵营参加谷地战争", en: "the 2nd Mountain Infantry Battalion fought in the Valley War"}}
     equipment:
       zh: "第 1、第 2、第 3 三个山地步兵营和高山救援连，一个山地侦察连和一个驮运骡队，全地形履带车约六十辆、骡马八十多匹，冬季每个连配滑雪排。"
       en: "The 1st, 2nd and 3rd Mountain Infantry Battalions and the alpine rescue company, a mountain reconnaissance company and a mule train, with about sixty all-terrain tracked carriers and more than eighty mules; in winter every company has a ski platoon."
@@ -123,6 +131,8 @@ forces:
     state: div_mxk885
     parent: mil_rfddtp
     type: brigade
+    arms: [mountain, infantry]
+    number: 6
     names: {zh: "联邦国防军陆军第 6 山地步兵旅", en: "6th Mountain Infantry Brigade"}
     aliases: {zh: ["联邦国防军陆军第 2 山地步兵师第 6 山地步兵旅", "陆军第 6 山地步兵旅"], en: ["6th Mountain Infantry Brigade of the Federal Army", "Arshaveti Brigade"]}
     founded: "1978"
@@ -149,6 +159,8 @@ forces:
     state: div_mxk885
     parent: mil_rfddtp
     type: battalion
+    arms: [artillery, mountain]
+    number: 2
     names: {zh: "联邦国防军陆军第 2 山地炮兵营", en: "2nd Mountain Artillery Battalion"}
     aliases: {zh: ["第 2 山地步兵师山地炮兵营", "陆军第 2 山地炮兵营"], en: ["Mountain Artillery Battalion of the 2nd Mountain Infantry Division", "2nd Mountain Artillery Battalion of the Federal Army"]}
     founded: "1976"
@@ -174,6 +186,7 @@ forces:
     state: div_mxk885
     parent: mil_rr6fpa
     type: other
+    arms: [air]
     names: {zh: "空军第一运输联队运输机大队", en: "Airlift Group of the 1st Transport Wing"}
     aliases: {zh: ["第一运输联队运输机大队", "联邦空军运输机大队"], en: ["1st Transport Wing Airlift Group", "Airlift Group, Federal Air Force"]}
     founded: "1974"
@@ -199,6 +212,7 @@ forces:
     state: div_mxk885
     parent: mil_rr6fpa
     type: other
+    arms: [helicopter, air]
     names: {zh: "空军第一运输联队直升机大队", en: "Helicopter Group of the 1st Transport Wing"}
     aliases: {zh: ["第一运输联队直升机大队", "联邦空军直升机大队"], en: ["1st Transport Wing Helicopter Group", "Helicopter Group, Federal Air Force"]}
     founded: "1985"
@@ -224,6 +238,8 @@ forces:
     state: div_mxk885
     parent: mil_wwf4vs
     type: battalion
+    arms: [special]
+    number: 1
     names: {zh: "特种作战司令部第 1 特种作战营", en: "1st Special Operations Battalion"}
     aliases: {zh: ["联邦国防军特种作战司令部第 1 特种作战营", "第 1 特种作战营"], en: ["1st Special Operations Battalion of the Federal Armed Forces"]}
     founded: "1998"
@@ -248,6 +264,7 @@ forces:
     state: div_mxk885
     parent: mil_wwf4vs
     type: battalion
+    arms: [special, mountain]
     names: {zh: "特种作战司令部山地侦察营", en: "Mountain Reconnaissance Battalion"}
     aliases: {zh: ["联邦国防军特种作战司令部山地侦察营", "联邦特种作战司令部山地侦察营"], en: ["Mountain Reconnaissance Battalion of the Special Operations Command"]}
     founded: "2003"
@@ -273,6 +290,7 @@ forces:
     state: div_mxk885
     parent: mil_ev4pke
     type: other
+    arms: [logistics]
     names: {zh: "后勤司令部北部地区补给大队", en: "Northern Regional Supply Group"}
     aliases: {zh: ["联邦国防军后勤司令部北部地区补给大队", "北部地区补给大队"], en: ["Northern Regional Supply Group of the Logistics Command"]}
     founded: "1971"
@@ -297,6 +315,8 @@ forces:
     state: div_mxk885
     parent: mil_c41c58
     type: battalion
+    arms: [logistics]
+    number: 1
     names: {zh: "后勤司令部第 1 铁路运输营", en: "1st Railway Transport Battalion"}
     aliases: {zh: ["联邦国防军后勤司令部第 1 铁路运输营", "第 1 铁路运输营"], en: ["1st Railway Transport Battalion of the Logistics Command"]}
     founded: "1971"
@@ -322,6 +342,7 @@ forces:
     state: div_mxk885
     parent: mil_c41c58
     type: battalion
+    arms: [logistics]
     names: {zh: "后勤司令部军用油料营", en: "Military Fuel Battalion"}
     aliases: {zh: ["联邦国防军后勤司令部军用油料营", "军用油料营"], en: ["Military Fuel Battalion of the Logistics Command"]}
     founded: "1979"
@@ -346,6 +367,7 @@ forces:
     state: div_mxk885
     parent: mil_ev4pke
     type: other
+    arms: [logistics]
     names: {zh: "后勤司令部东部地区补给大队", en: "Eastern Regional Supply Group"}
     aliases: {zh: ["联邦国防军后勤司令部东部地区补给大队", "东部地区补给大队"], en: ["Eastern Regional Supply Group of the Logistics Command"]}
     founded: "1971"
@@ -370,6 +392,8 @@ forces:
     state: div_mxk885
     parent: mil_t8jc72
     type: battalion
+    arms: [logistics]
+    number: 2
     names: {zh: "后勤司令部第 2 铁路运输营", en: "2nd Railway Transport Battalion"}
     aliases: {zh: ["联邦国防军后勤司令部第 2 铁路运输营", "第 2 铁路运输营"], en: ["2nd Railway Transport Battalion of the Logistics Command"]}
     founded: "1972"
@@ -394,6 +418,8 @@ forces:
     state: div_mxk885
     parent: mil_t8jc72
     type: battalion
+    arms: [security]
+    charge: swords
     names: {zh: "托尔卡车队护送营", en: "Torka Convoy Escort Battalion"}
     aliases: {zh: ["联邦国防军后勤司令部车队护送营", "后勤司令部托尔卡车队护送营"], en: ["Convoy Escort Battalion of the Logistics Command"]}
     founded: "2030"
@@ -408,7 +434,7 @@ forces:
         name: {zh: "吉加·齐克劳里", en: "Giga Tsiklauri"}
     motto: {zh: "每一车都到", en: "Every lorry arrives"}
     honours:
-      - {zh: "联邦国防军荣誉十字银质（集体授予，2033，杜赫瓦以北突围）", en: "Federal Defence Force Cross of Honour in Silver (conferred on the battalion, 2033, for the breakout north of Dukhva)"}
+      - {order: ord_8k7m6a, grade: silver, years: [2033], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "杜赫瓦以北突围", en: "for the breakout north of Dukhva"}}
     equipment:
       zh: "三个护送连和一个工兵排雷连，轮式装甲车约四十辆、扫雷车六辆、救援车和小型无人机。"
       en: "Three escort companies and an engineer mine-clearing company, with about forty wheeled armoured vehicles, six mine-clearing vehicles, recovery vehicles and small drones."
@@ -473,6 +499,7 @@ forces:
     state: div_mxk885
     parent: mil_83n4hs
     type: other
+    arms: [air, coastal, guard]
     names: {zh: "东部海岸警卫航空中队", en: "Eastern Coast Guard Air Squadron"}
     aliases: {zh: ["边防和海岸警卫队东部海岸警卫航空中队", "东部司令部航空中队"], en: ["Eastern Coast Guard Air Squadron of the Border and Coast Guard"]}
     founded: "2024"
@@ -550,6 +577,7 @@ forces:
     state: div_mxk885
     parent: mil_jr89by
     type: battalion
+    arms: [border]
     names: {zh: "姆蒂斯卡里边防营", en: "Mtiskari Border Battalion"}
     aliases: {zh: ["边防和海岸警卫队姆蒂斯卡里边防营", "托尔卡南山口边防营"], en: ["Mtiskari Border Battalion of the Border and Coast Guard", "Torka South Pass Border Battalion"]}
     founded: "2036"

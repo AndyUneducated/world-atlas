@@ -107,6 +107,10 @@
    "$map": "@Structure",
    "$keys": "#structure_kind"
   },
+  "records?": {
+   "$doc": "The records it holds, itself or its longest structures (M314, atlas/figures.py).",
+   "$type": "@RecordHeld[]"
+  },
   "wonder?": {
    "$doc": "On a line the wonder is one of its structures.",
    "$extends": "@Wonder",

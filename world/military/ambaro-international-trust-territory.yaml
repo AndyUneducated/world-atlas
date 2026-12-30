@@ -34,7 +34,7 @@ forces:
     titles:
       - {zh: "「蓝色贝雷」（岛民对维和部队的通称）", en: "\"The Blue Berets\" (as the islanders call the force)"}
     honours:
-      - {zh: "安巴罗和平奖章（集体授予，2023，监督要塞军火全部销毁）", en: "Ambaro Peace Medal (conferred on the force, 2023, for supervising the destruction of every weapon in the fortress)"}
+      - {order: ord_93wpd0, years: [2023], manner: {zh: "集体授予", en: "conferred on the force"}, note: {zh: "监督要塞军火全部销毁", en: "for supervising the destruction of every weapon in the fortress"}}
     ranks:
       - {zh: 少尉, en: Second Lieutenant}
       - {zh: 中尉, en: Lieutenant}
@@ -60,6 +60,8 @@ forces:
     state: div_7t7xz6
     parent: mil_kzhp54
     type: brigade
+    arms: [peacekeeping, infantry]
+    number: 1
     names: {zh: 安巴罗多国维和部队第一步兵旅, en: "1st Infantry Brigade, Ambaro Multinational Peacekeeping Force"}
     aliases: {zh: [维和部队第一步兵旅, 多国维和部队第一步兵旅], en: [1st Multinational Infantry Brigade]}
     founded: "2021.09"
@@ -78,7 +80,7 @@ forces:
         name: {zh: "林依诺", en: "Lin Yinuo"}
     motto: {zh: "一顶贝雷，多面国旗", en: "One beret, many flags"}
     honours:
-      - {zh: "橄榄枝奖章（集体授予，2031，为难民营和本地居民修通淡水管道）", en: "Olive Branch Medal (conferred on the brigade, 2031, for laying the water mains shared by the camps and the townspeople)"}
+      - {order: ord_k4v4dx, years: [2031], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "为难民营和本地居民修通淡水管道", en: "for laying the water mains shared by the camps and the townspeople"}}
     equipment:
       zh: 三个步兵营（萨马伊营、贝洛瓦营和米拉卡营）、中国维和工兵分队和一个多国侦察连，白色轮式装甲车约七十辆。
       en: Three infantry battalions (the Samay, Belova and Miraka Battalions), the Chinese peacekeeping engineer detachment and a multinational reconnaissance company, with about seventy white wheeled armoured vehicles.
@@ -108,7 +110,7 @@ forces:
     titles:
       - {zh: "「围城后第一营」（2021 年第一个进驻要塞的维和部队）", en: "\"First Battalion after the Siege\" (the first peacekeepers into the fortress, 2021)"}
     honours:
-      - {zh: "安巴罗和平奖章（集体授予，2022，首批进驻要塞、接管军火库）", en: "Ambaro Peace Medal (conferred on the battalion, 2022, for being first into the fortress and taking over the arsenals)"}
+      - {order: ord_93wpd0, years: [2022], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "首批进驻要塞、接管军火库", en: "for being first into the fortress and taking over the arsenals"}}
     equipment:
       zh: 三个步兵连和一个支援连，白色轮式装甲车二十四辆，夜视观察器材和无人侦察机。
       en: Three rifle companies and a support company, twenty-four white wheeled armoured vehicles, night observation equipment and reconnaissance drones.
@@ -120,6 +122,7 @@ forces:
     state: div_7t7xz6
     parent: mil_kzhp54
     type: other
+    arms: [air, peacekeeping, naval]
     names: {zh: 安巴罗多国维和部队航空与海上支援大队, en: "Air and Maritime Support Group, Ambaro Multinational Peacekeeping Force"}
     aliases: {zh: [维和部队航空与海上支援大队, 航空与海上支援大队], en: [Air and Maritime Support Group]}
     founded: "2023.04"
@@ -136,7 +139,7 @@ forces:
         name: {zh: "恩贾基汉塔·兰德里安凯利", en: "Njakihanta Randriankely"}
     motto: {zh: "风浪再大也要飞", en: "We fly whatever the sea"}
     honours:
-      - {zh: "安巴罗和平奖章（集体授予，2044，东南群岛风暴中救起一百二十名渔民）", en: "Ambaro Peace Medal (conferred on the group, 2044, for rescuing 120 fishermen in a storm among the south-eastern islands)"}
+      - {order: ord_93wpd0, years: [2044], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "东南群岛风暴中救起一百二十名渔民", en: "for rescuing 120 fishermen in a storm among the south-eastern islands"}}
     uniform:
       zh: 飞行人员穿浅灰色飞行服、戴浅蓝色贝雷帽；艇员穿各国海军的白色或深蓝色工作服，戴浅蓝色帽子。
       en: Aircrew wear pale grey flying suits with the light blue beret; boat crews wear their navies' white or dark blue working dress with a light blue cap.
@@ -151,6 +154,8 @@ forces:
   - id: mil_hkrqvm
     state: div_7t7xz6
     type: other
+    branch: police
+    arms: [police]
     names: {zh: 安巴罗托管地警察, en: Ambaro Trust Territory Police}
     aliases: {zh: [安巴罗托管地警察部队, 托管地警察部队], en: [Trust Territory Police of Ambaro]}
     founded: "2021.12"
@@ -169,7 +174,7 @@ forces:
         name: {zh: "优素福·胡塞尼", en: "Yusufu Huseni"}
     motto: {zh: "我们是邻居，也是警察", en: "Neighbours first, police always"}
     honours:
-      - {zh: "托管地服务奖章（集体嘉奖，2040，在要塞地道查获未降者同盟藏匿的步枪）", en: "Trust Territory Service Medal (unit citation, 2040, for finding the rifles hidden by the League of the Unsurrendered in the fortress tunnels)"}
+      - {order: ord_fd17wc, years: [2040], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "在要塞地道查获未降者同盟藏匿的步枪", en: "for finding the rifles hidden by the League of the Unsurrendered in the fortress tunnels"}}
     ranks:
       - {zh: 警员, en: Constable}
       - {zh: 高级警员, en: Senior Constable}
@@ -196,6 +201,8 @@ forces:
     state: div_7t7xz6
     parent: mil_hkrqvm
     type: other
+    arms: [police]
+    charges: [keys, tower]  # police posts, not peacekeepers: with eight forces the olive globe would pass 40%
     names: {zh: 安巴罗托管地警察难民营警务分局, en: "Camps Division, Ambaro Trust Territory Police"}
     aliases: {zh: [托管地警察难民营警务分局, 难民营警务分局], en: [Camps Division of the Trust Territory Police]}
     founded: "2034.03"
@@ -214,7 +221,7 @@ forces:
         name: {zh: "通德罗拉瓦卡·法诺梅纳", en: "Tondroravaka Fanomena"}
     motto: {zh: "营地里的每一盏灯都有人看着", en: "Someone watches over every lamp in the camp"}
     honours:
-      - {zh: "橄榄枝奖章（集体授予，2046，营地与城区青年足球联赛）", en: "Olive Branch Medal (conferred on the division, 2046, for the camp and town youth football league)"}
+      - {order: ord_k4v4dx, years: [2046], manner: {zh: "集体授予", en: "conferred on the division"}, note: {zh: "营地与城区青年足球联赛", en: "for the camp and town youth football league"}}
     equipment:
       zh: 十二个社区警岗、十辆巡逻车和二十辆自行车，一间处理家庭暴力和失踪儿童案件的接案室。
       en: Twelve community police posts, ten patrol cars and twenty bicycles, and a reception room for cases of domestic violence and missing children.
@@ -242,7 +249,7 @@ forces:
         name: {zh: "莱佐·瓦维亨德里", en: "Laizo Vavihendry"}
     motto: {zh: "守住回家的路", en: "Keep the road home open"}
     honours:
-      - {zh: "橄榄枝奖章（集体授予，2036，为西岸回迁新村修复道路、码头和学校）", en: "Olive Branch Medal (conferred on the battalion, 2036, for rebuilding the roads, jetty and school of the West Shore resettlement villages)"}
+      - {order: ord_k4v4dx, years: [2036], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "为西岸回迁新村修复道路、码头和学校", en: "for rebuilding the roads, jetty and school of the West Shore resettlement villages"}}
     equipment:
       zh: 三个步兵连和一个支援连，白色轮式装甲车二十辆，四艘橡皮快艇，西岸沿线的五个观察哨和外围小岛上的两座雷达观察站。
       en: Three rifle companies and a support company, twenty white wheeled armoured vehicles, four rigid inflatable boats, five observation posts along the West Shore and two radar watch posts on the outlying islets.

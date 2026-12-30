@@ -34,6 +34,10 @@
   "$doc": "A conflict's record (world/conflicts.yaml). painting: what its picture shows, for the painting tool.",
   "$extends": "@ConflictFacts",
   "id": "str",
+  "status": {
+   "$doc": "Where it stands: the card's subtype.",
+   "$type": "#war_status"
+  },
   "names": "text",
   "notes": "text",
   "painting": "str"

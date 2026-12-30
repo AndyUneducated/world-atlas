@@ -10,6 +10,13 @@
 # as geography (island_names, a label that opens no card). Its states are laid out in this order, the
 # order their land, streets and buildings were first drawn in; their cities are the region's last level.
 territory: div_p735rv
+called:  # what card text calls this region where it states the scope of a record ({{record:…@region}}, pipeline/atlas/figures.py)
+  word: { zh: 全岛, en: on the island }
+  name: { zh: 拉诺瓦岛, en: on Ranova }
+  its: { zh: 全岛, en: "island's" }
+  names: { zh: 拉诺瓦岛, en: "Ranova's" }
+  also:  # other words for it, each with the form a token writes in its place; typed before a record's name they are refused
+    zh: { 岛上: word, 本岛: word }
 island_names: {zh: 拉诺瓦岛, en: Ranova, art-x-ranova: Nosy Ranova}
 ref_owner: K04A  # the landmass (docs/codes.md): feeder roads K04A-X1 …
 states:

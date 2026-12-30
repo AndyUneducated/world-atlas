@@ -10,6 +10,7 @@ forces:
   - id: mil_qjwyc0
     state: div_3zzzry
     type: armed_forces
+    arms: [security]
     names: {zh: 卡托拉安全集团, en: Katora Security Group, art-x-ranova: "Vondrona Fiarovana Katora"}
     aliases: {zh: [卡托拉作战集团, 作战承包商, 卡托拉安全集团作战集团], en: [Katora Operations Group, Combat Contractors]}
     founded: "2018.03"
@@ -36,7 +37,7 @@ forces:
         name: {zh: "达妮埃拉·马丁内斯", en: "Daniela Martínez"}
     motto: {zh: "按约交付", en: "Delivered as contracted"}
     honours:
-      - {zh: "董事长嘉奖（集团集体嘉奖，2043，公司成立二十五周年阅兵）", en: "Chairman's Commendation (group citation, 2043, the parade for the company's twenty-fifth anniversary)"}
+      - {order: ord_pghnnk, years: [2043], manner: {zh: "集团集体嘉奖", en: "group citation"}, note: {zh: "公司成立二十五周年阅兵", en: "the parade for the company's twenty-fifth anniversary"}}
     ranks:
       - {zh: 一级承包商, en: Grade-One Contractor (private)}
       - {zh: 二级承包商, en: Grade-Two Contractor (lance corporal)}
@@ -64,6 +65,8 @@ forces:
     state: div_3zzzry
     parent: mil_qjwyc0
     type: service
+    branch: army
+    charge: hexagon
     names: {zh: 陆上作战部, en: Land Operations Department}
     aliases: {zh: [卡托拉陆上作战部, 作战集团陆上作战部], en: [Katora Land Operations Department]}
     founded: "2018.03"
@@ -82,7 +85,7 @@ forces:
         name: {zh: "艾哈迈德·朱马", en: "Ahmad Juma"}
     motto: {zh: "客户的边界就是我们的前线", en: "The client's border is our front line"}
     honours:
-      - {zh: "作战部署章（全部集体佩戴，2019 年起每份作战合同加刻一道编号条）", en: "Operational Deployment Badge (worn by the whole department; a numbered bar for every combat contract since 2019)"}
+      - {order: ord_qv583r, years: [2019], manner: {zh: "全部集体佩戴", en: "worn by the whole department"}, note: {zh: "每份作战合同加刻一道编号条", en: "with a numbered bar for every combat contract"}}
     equipment:
       zh: 第一步兵旅的三个步兵营（编制一千二百人，连同轮换待命的承包商，营区常驻约一千五百人），装甲越野车、轻型迫击炮、反无人机系统；城市作战训练村和综合训练场为客户部队办训练班。
       en: The three infantry battalions of the 1st Infantry Brigade (1,200 on its strength; about 1,500 at the camp at any time with the contractors waiting between contracts), armoured off-road vehicles, light mortars and counter-drone systems; the urban-combat training village and the combined training ground run courses for client forces.
@@ -94,6 +97,7 @@ forces:
     state: div_3zzzry
     parent: mil_cpt7yz
     type: command
+    arms: [security]
     names: {zh: 任务组 TF-31（萨希利亚油气保安合同）, en: Task Group TF-31 (Sahiliya oil and gas security contract)}
     aliases: {zh: [陆上作战部任务组 TF-31（萨希利亚油气保安合同）, 任务组 TF-31], en: [Task Group TF-31]}
     founded: "2026.05"
@@ -109,8 +113,8 @@ forces:
         name: {zh: "卢卢阿·巴达维", en: "Lulua Badawi"}
     motto: {zh: "管线不断，合同不断", en: "While the pipeline flows, so does the contract"}
     honours:
-      - {zh: "董事长嘉奖（任务组集体嘉奖，2033，西岸战争中输油管线零中断）", en: "Chairman's Commendation (task group citation, 2033, no break in the pipeline through the West Coast War)"}
-      - {zh: "使命必达勋章（全体小队长集体授予，2046，合同第四次续签）", en: "Mission Assured Medal (conferred on all its squad leaders, 2046, on the contract's fourth renewal)"}
+      - {order: ord_pghnnk, years: [2033], manner: {zh: "任务组集体嘉奖", en: "task group citation"}, note: {zh: "西岸战争中输油管线零中断", en: "no break in the pipeline through the West Coast War"}}
+      - {order: ord_m6de43, years: [2046], manner: {zh: "全体小队长集体授予", en: "conferred on all its squad leaders"}, note: {zh: "合同第四次续签", en: "on the contract's fourth renewal"}}
     equipment:
       zh: 四个保安小队和一个快速反应小队，装甲越野车二十余辆，小型侦察无人机，管线监控站的雷达和热成像设备。
       en: Four security squads and a quick-reaction squad, twenty-odd armoured off-road vehicles, small reconnaissance drones and the radar and thermal cameras of the pipeline monitoring stations.
@@ -122,6 +126,7 @@ forces:
     state: div_3zzzry
     parent: mil_qjwyc0
     type: special
+    branch: special_forces
     names: {zh: 特种作战部, en: Special Operations Department}
     aliases: {zh: [卡托拉特种作战部], en: [Katora Special Operations Department]}
     founded: "2021.06"
@@ -140,7 +145,7 @@ forces:
     titles:
       - {zh: "游隼（集团内部的称呼，取自游隼勋章）", en: "The Peregrines (as the group calls them, after the Peregrine Medal)"}
     honours:
-      - {zh: "游隼勋章（集体授予，2034，南线冲突中救出被围的客户车队）", en: "Peregrine Medal (conferred on the department, 2034, for rescuing a besieged client convoy in the Southern Front conflict)"}
+      - {order: ord_g60dy4, years: [2034], manner: {zh: "集体授予", en: "conferred on the department"}, note: {zh: "南线冲突中救出被围的客户车队", en: "for rescuing a besieged client convoy in the Southern Front conflict"}}
     uniform:
       zh: 灰绿色迷彩作战服，不戴任何徽标，连橙色六边形也不戴；在岛上时穿黑色战术服和灰色贝雷帽。
       en: Grey-green camouflage combat dress with no insignia at all, not even the orange hexagon; on the island, black tactical dress and a grey beret.
@@ -150,12 +155,14 @@ forces:
       en: Six special operations squads with night-vision and communications equipment, suppressed weapons and parachute and diving gear, sharing two specially converted transport helicopters with the Aviation Department.
     notes:
       zh: "特种作战部只有约两百五十人，多是各国特种部队和伞兵部队的老兵，按合同执行人质营救、要人护卫、渗透侦察和突袭，平时驻[[poi_m3tfkf]]，为客户的特种部队办训练班。它的合同大多不公开，连集团年报里也只写合同编号。2034 年南线冲突中，它的两个小队乘直升机救出了被围的客户车队，全部门因此获得游隼勋章，集团里从此叫他们「游隼」。国际组织怀疑它参与了南方战争中几次没有人认领的暗杀，集团不予置评。"
-      en: "The Special Operations Department has only about 250 people, most of them veterans of other countries' special forces and parachute units. Under contract they carry out hostage rescues, close protection of important persons, covert reconnaissance and raids; at home they are based at the [[poi_m3tfkf]], where they train clients' special forces. Most of their contracts are never made public, and even the group's annual report gives only their numbers. In 2034, in the Southern Front conflict, two of its squads flew in by helicopter and brought out a besieged client convoy; the whole department received the Peregrine Medal, and the group has called them the Peregrines ever since. International organisations suspect it of several unclaimed assassinations in the Southern War; the group makes no comment."
+      en: "The Special Operations Department has only about {{force.strength}} people, most of them veterans of other countries' special forces and parachute units. Under contract they carry out hostage rescues, close protection of important persons, covert reconnaissance and raids; at home they are based at the [[poi_m3tfkf]], where they train clients' special forces. Most of their contracts are never made public, and even the group's annual report gives only their numbers. In 2034, in the Southern Front conflict, two of its squads flew in by helicopter and brought out a besieged client convoy; the whole department received the Peregrine Medal, and the group has called them the Peregrines ever since. International organisations suspect it of several unclaimed assassinations in the Southern War; the group makes no comment."
 
   - id: mil_0j4fwy
     state: div_3zzzry
     parent: mil_qjwyc0
     type: service
+    branch: air_force
+    arms: [air]
     names: {zh: 航空部, en: Aviation Department}
     aliases: {zh: [卡托拉航空部, 卡托拉安全集团航空部], en: [Katora Aviation Department, Aviation Division]}
     founded: "2018.09"
@@ -174,7 +181,7 @@ forces:
         name: {zh: "陈明辉", en: "Chan Ming Fai"}
     motto: {zh: "合同到哪里，我们飞到哪里", en: "We fly wherever the contract goes"}
     honours:
-      - {zh: "特许状日服务章（集体授予，2041，特许状二十周年空中表演）", en: "Charter Day Service Pin (conferred on the department, 2041, for the air display on the charter's twentieth anniversary)"}
+      - {order: ord_9wx384, years: [2041], manner: {zh: "集体授予", en: "conferred on the department"}, note: {zh: "特许状二十周年空中表演", en: "for the air display on the charter's twentieth anniversary"}}
     ranks:
       - {zh: 机组员, en: Aircrew Member}
       - {zh: 副驾驶, en: First Officer}
@@ -197,6 +204,7 @@ forces:
     state: div_3zzzry
     parent: mil_qjwyc0
     type: coast_guard
+    arms: [naval, security]
     names: {zh: 海上安保部, en: Maritime Security Department}
     aliases: {zh: [卡托拉海上安保部, 卡托拉海上作战部], en: [Katora Maritime Security Department, Maritime Security Division, Katora Maritime Operations Department]}
     founded: "2019.02"
@@ -213,7 +221,7 @@ forces:
         name: {zh: "玛丽塞尔·克鲁斯", en: "Maricel Cruz"}
     motto: {zh: "我们的海，客户的船", en: "Our sea, our clients' ships"}
     honours:
-      - {zh: "使命必达勋章（集体授予，2027，南方战争中护送补给船队无一损失）", en: "Mission Assured Medal (conferred on the department, 2027, for escorting the supply convoys of the Southern War without loss)"}
+      - {order: ord_m6de43, years: [2027], manner: {zh: "集体授予", en: "conferred on the department"}, note: {zh: "南方战争中护送补给船队无一损失", en: "for escorting the supply convoys of the Southern War without loss"}}
     uniform:
       zh: 深灰色海上作业服和救生背心，左胸橙色六边形，黑色棒球帽；护航任务组在船上穿黑色战术服。
       en: Dark grey sea-going working dress and a life vest, the orange hexagon on the left breast and a black baseball cap; escort task groups wear black tactical dress on board.
@@ -230,6 +238,7 @@ forces:
     state: div_3zzzry
     parent: mil_cpt7yz
     type: garrison
+    arms: [security]
     names: {zh: 总部区安保大队, en: Headquarters District Security Group, art-x-ranova: "Vondrona Fiarovana ny Distrikan'ny Foibe"}
     aliases: {zh: [卡托拉总部区安保大队, 总部大厦安保大队], en: [Katora Headquarters Security Group, HQ Tower Security Group]}
     founded: "2019.01"
@@ -247,8 +256,8 @@ forces:
         name: {zh: "谭慕白", en: "Tam Mubai"}
     motto: {zh: "董事会开会时，门是关着的", en: "When the board sits, the door is shut"}
     honours:
-      - {zh: "董事长嘉奖（大队集体嘉奖，2043，公司成立二十五周年阅兵的警卫）", en: "Chairman's Commendation (group citation, 2043, for guarding the parade on the company's twenty-fifth anniversary)"}
-      - {zh: "特许状日服务章（集体授予，2041）", en: "Charter Day Service Pin (conferred on the group, 2041)"}
+      - {order: ord_pghnnk, years: [2043], manner: {zh: "大队集体嘉奖", en: "group citation"}, note: {zh: "公司成立二十五周年阅兵的警卫", en: "for guarding the parade on the company's twenty-fifth anniversary"}}
+      - {order: ord_9wx384, years: [2041], manner: {zh: "集体授予", en: "conferred on the group"}}
     equipment:
       zh: 三个警卫小队和一个快速反应小队，装甲越野车，总部大厦和代币结算中心的门禁、监控和防爆系统，员工宿舍区的岗亭，一个反无人机班。
       en: Three guard squads and a quick reaction squad, armoured off-road vehicles, the access control, camera and blast-protection systems of the headquarters tower and the token settlement centre, sentry boxes in the staff housing, and a counter-drone section.
@@ -275,7 +284,7 @@ forces:
         name: {zh: "塞福哈雷纳·扎芬托沃", en: "Sefoharena Zafintovo"}
     motto: {zh: "合同写到哪里，海就到哪里", en: "The sea runs as far as the contract says"}
     honours:
-      - {zh: "使命必达勋章（分队集体授予，2044，在争议渔场与努西拉海军对峙三昼夜）", en: "Mission Assured Medal (conferred on the detachment, 2044, for the three-day stand-off with the Nusiran Navy in the disputed grounds)"}
+      - {order: ord_m6de43, years: [2044], manner: {zh: "分队集体授予", en: "conferred on the detachment"}, note: {zh: "在争议渔场与努西拉海军对峙三昼夜", en: "for the three-day stand-off with the Nusiran Navy in the disputed grounds"}}
     equipment:
       zh: 三艘巡逻快艇和一艘小型补给船，外岛前进哨所的对海雷达和长焦摄像机，两架小型侦察无人机。
       en: Three fast patrol boats and a small supply boat, the surface radar and long-range cameras of the outer island forward post, and two small reconnaissance drones.

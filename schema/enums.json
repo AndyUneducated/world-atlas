@@ -929,104 +929,178 @@
   }
  },
  "force_type": {
-  "doc": "The kinds of armed force (M229).",
+  "doc": "The kinds of armed force (M229). M314: `arms` — the arms a type itself gives its forces (a fleet is naval; atlas/insignia.py offers charges by arm); `branch` — the service a force of this type belongs to unless its record says otherwise (a coast guard); `echelon` — the echelon a type itself is; `zone` — how the map colours its defence zone whatever its branch (a fleet's is the sea's).",
   "names": true,
   "icon": "ShieldHalf",
   "explore": "forces",
   "values": {
    "armed_forces": {
     "zh": "武装力量",
-    "en": "Armed forces"
+    "en": "Armed forces",
+    "branch": "joint",
+    "arms": [
+     "command"
+    ]
    },
    "service": {
     "zh": "军种",
-    "en": "Service"
+    "en": "Service",
+    "arms": [
+     "command"
+    ]
    },
    "guard": {
     "zh": "警卫部队",
-    "en": "Guard"
+    "en": "Guard",
+    "arms": [
+     "guard"
+    ],
+    "branch": "guard"
    },
    "special": {
     "zh": "特种部队",
-    "en": "Special forces"
+    "en": "Special forces",
+    "arms": [
+     "special"
+    ]
    },
    "border": {
     "zh": "边防部队",
-    "en": "Border force"
+    "en": "Border force",
+    "arms": [
+     "border"
+    ],
+    "branch": "border_guard"
    },
    "coast_guard": {
     "zh": "海岸警卫队",
-    "en": "Coast guard"
+    "en": "Coast guard",
+    "arms": [
+     "coastal",
+     "guard",
+     "coast_guard"
+    ],
+    "branch": "coast_guard"
    },
    "gendarmerie": {
     "zh": "宪兵",
-    "en": "Gendarmerie"
+    "en": "Gendarmerie",
+    "arms": [
+     "security"
+    ],
+    "branch": "gendarmerie"
    },
    "militia": {
     "zh": "民兵",
-    "en": "Militia"
+    "en": "Militia",
+    "arms": [
+     "militia"
+    ],
+    "branch": "militia"
    },
    "peacekeeping": {
     "zh": "维和部队",
-    "en": "Peacekeepers"
+    "en": "Peacekeepers",
+    "arms": [
+     "peacekeeping"
+    ],
+    "branch": "peacekeepers"
    },
    "theatre": {
     "zh": "战区",
-    "en": "Theatre command"
+    "en": "Theatre command",
+    "arms": [
+     "command"
+    ]
    },
    "district": {
     "zh": "军区",
-    "en": "Military district"
+    "en": "Military district",
+    "arms": [
+     "command"
+    ]
    },
    "command": {
     "zh": "司令部",
-    "en": "Command"
+    "en": "Command",
+    "arms": [
+     "command"
+    ]
    },
    "fleet": {
     "zh": "舰队",
     "en": "Fleet",
-    "icon": "Anchor"
+    "icon": "Anchor",
+    "arms": [
+     "naval"
+    ],
+    "zone": "sea"
    },
    "army": {
     "zh": "集团军",
-    "en": "Army"
+    "en": "Army",
+    "arms": [
+     "command"
+    ],
+    "echelon": "army"
    },
    "corps": {
     "zh": "军",
-    "en": "Corps"
+    "en": "Corps",
+    "arms": [
+     "command"
+    ],
+    "echelon": "corps"
    },
    "division": {
     "zh": "师",
-    "en": "Division"
+    "en": "Division",
+    "echelon": "division"
    },
    "brigade": {
     "zh": "旅",
-    "en": "Brigade"
+    "en": "Brigade",
+    "echelon": "brigade"
    },
    "flotilla": {
     "zh": "区舰队",
     "en": "Flotilla",
-    "icon": "Anchor"
+    "icon": "Anchor",
+    "arms": [
+     "naval"
+    ],
+    "zone": "sea"
    },
    "air_command": {
     "zh": "空军司令部",
-    "en": "Air command"
+    "en": "Air command",
+    "arms": [
+     "command"
+    ]
    },
    "regiment": {
     "zh": "团",
-    "en": "Regiment"
+    "en": "Regiment",
+    "echelon": "regiment"
    },
    "battalion": {
     "zh": "营",
-    "en": "Battalion"
+    "en": "Battalion",
+    "echelon": "battalion"
    },
    "garrison": {
     "zh": "守备部队",
-    "en": "Garrison"
+    "en": "Garrison",
+    "arms": [
+     "guard"
+    ]
    },
    "sector": {
     "zh": "地段",
-    "en": "Sector"
+    "en": "Sector",
+    "arms": [
+     "sector"
+    ]
    },
    "other": {
     "zh": "部队",
@@ -1233,7 +1307,7 @@
   }
  },
  "force_branch": {
-  "doc": "The generic service branches of a state's named forces.",
+  "doc": "The services a force may belong to: the generic branches of a state's named forces (its card's nation.military.forces), and from M314 a force's own `branch`, stated on its record or taken from its type or the force above it (docs/military.md). `zone` — how the map colours the defence zones of its forces: sea, security, or (unsaid) land. `types` — the only types of force that may be of this branch: joint is what a joint body is (the armed forces as a whole, a joint command, a theatre, a garrison or sector under one), never a formation, which says which service it is.",
   "names": true,
   "values": {
    "army": {
@@ -1242,7 +1316,8 @@
    },
    "navy": {
     "zh": "海军",
-    "en": "Navy"
+    "en": "Navy",
+    "zone": "sea"
    },
    "air_force": {
     "zh": "空军",
@@ -1250,11 +1325,13 @@
    },
    "marines": {
     "zh": "海军陆战队",
-    "en": "Marines"
+    "en": "Marines",
+    "zone": "sea"
    },
    "coast_guard": {
     "zh": "海岸警卫队",
-    "en": "Coast Guard"
+    "en": "Coast Guard",
+    "zone": "sea"
    },
    "air_defence": {
     "zh": "防空部队",
@@ -1266,31 +1343,38 @@
    },
    "gendarmerie": {
     "zh": "宪兵",
-    "en": "Gendarmerie"
+    "en": "Gendarmerie",
+    "zone": "security"
    },
    "border_guard": {
     "zh": "边防部队",
-    "en": "Border Guard"
+    "en": "Border Guard",
+    "zone": "security"
    },
    "paramilitary": {
     "zh": "准军事部队",
-    "en": "Paramilitary"
+    "en": "Paramilitary",
+    "zone": "security"
    },
    "militia": {
     "zh": "民兵",
-    "en": "Militia"
+    "en": "Militia",
+    "zone": "security"
    },
    "guard": {
     "zh": "警卫部队",
-    "en": "Guard"
+    "en": "Guard",
+    "zone": "security"
    },
    "peacekeepers": {
     "zh": "维和部队",
-    "en": "Peacekeepers"
+    "en": "Peacekeepers",
+    "zone": "security"
    },
    "private_military": {
     "zh": "私营军事部队",
-    "en": "Private Military"
+    "en": "Private Military",
+    "zone": "security"
    },
    "police": {
     "zh": "警察",
@@ -1307,7 +1391,428 @@
    "cyber_force": {
     "zh": "网络空间部队",
     "en": "Cyberspace Force"
+   },
+   "joint": {
+    "zh": "联合部队",
+    "en": "Joint forces",
+    "types": [
+     "armed_forces",
+     "command",
+     "theatre",
+     "district",
+     "garrison",
+     "sector",
+     "other"
+    ]
+   },
+   "logistics": {
+    "zh": "后勤保障部队",
+    "en": "Logistics"
+   },
+   "medical": {
+    "zh": "军医部队",
+    "en": "Medical service"
+   },
+   "internal_troops": {
+    "zh": "内卫部队",
+    "en": "Internal troops",
+    "zone": "security"
+   },
+   "party_guard": {
+    "zh": "党卫部队",
+    "en": "Party guard",
+    "zone": "security"
+   },
+   "national_guard": {
+    "zh": "国民警卫队",
+    "en": "National Guard",
+    "zone": "security"
+   },
+   "reserve": {
+    "zh": "后备部队",
+    "en": "Reserve",
+    "zone": "security"
+   },
+   "territorial": {
+    "zh": "乡土防卫部队",
+    "en": "Territorial defence",
+    "zone": "security"
+   },
+   "fortress": {
+    "zh": "要塞部队",
+    "en": "Fortress troops"
+   },
+   "training": {
+    "zh": "院校",
+    "en": "Training establishments"
    }
+  }
+ },
+ "force_arm": {
+  "doc": "What kind of troops a force is (M314): its `arms`, written on its record, several where it is several (a mountain infantry brigade), the most particular first. Not inherited: a brigade of the navy is naval only if it says so. The insignia step offers charges by arm (atlas/insignia.py RULES and each tradition's rules in world/registry/insignia.yaml); a force_type may give arms of itself (`arms` on its value). `branches` — the only branches whose forces may be of this arm (a submarine force is a navy's).",
+  "names": true,
+  "values": {
+   "airborne": {
+    "zh": "空降兵",
+    "en": "Airborne"
+   },
+   "helicopter": {
+    "zh": "直升机部队",
+    "en": "Helicopters"
+   },
+   "drone": {
+    "zh": "无人机部队",
+    "en": "Drones"
+   },
+   "space": {
+    "zh": "航天部队",
+    "en": "Space"
+   },
+   "missile": {
+    "zh": "导弹部队",
+    "en": "Missiles"
+   },
+   "air_defence": {
+    "zh": "防空兵",
+    "en": "Air defence"
+   },
+   "air": {
+    "zh": "航空兵",
+    "en": "Aviation"
+   },
+   "submarine": {
+    "zh": "潜艇部队",
+    "en": "Submarines",
+    "branches": [
+     "navy"
+    ]
+   },
+   "marines": {
+    "zh": "陆战队",
+    "en": "Marines"
+   },
+   "amphibious": {
+    "zh": "两栖部队",
+    "en": "Amphibious"
+   },
+   "coastal": {
+    "zh": "海岸部队",
+    "en": "Coastal"
+   },
+   "naval": {
+    "zh": "舰艇部队",
+    "en": "Naval"
+   },
+   "armour": {
+    "zh": "装甲兵",
+    "en": "Armour"
+   },
+   "artillery": {
+    "zh": "炮兵",
+    "en": "Artillery"
+   },
+   "engineers": {
+    "zh": "工兵",
+    "en": "Engineers"
+   },
+   "signals": {
+    "zh": "通信兵",
+    "en": "Signals"
+   },
+   "logistics": {
+    "zh": "后勤",
+    "en": "Logistics"
+   },
+   "medical": {
+    "zh": "卫勤",
+    "en": "Medical"
+   },
+   "training": {
+    "zh": "院校和训练",
+    "en": "Training"
+   },
+   "special": {
+    "zh": "特种部队",
+    "en": "Special forces"
+   },
+   "mountain": {
+    "zh": "山地部队",
+    "en": "Mountain"
+   },
+   "arctic": {
+    "zh": "极地部队",
+    "en": "Arctic"
+   },
+   "border": {
+    "zh": "边防",
+    "en": "Border"
+   },
+   "sector": {
+    "zh": "前线地段",
+    "en": "Sector"
+   },
+   "security": {
+    "zh": "宪兵和内卫",
+    "en": "Security"
+   },
+   "guard": {
+    "zh": "警卫和守备",
+    "en": "Guard"
+   },
+   "peacekeeping": {
+    "zh": "维和",
+    "en": "Peacekeeping"
+   },
+   "militia": {
+    "zh": "民兵",
+    "en": "Militia"
+   },
+   "mechanised": {
+    "zh": "机械化步兵",
+    "en": "Mechanised"
+   },
+   "infantry": {
+    "zh": "步兵",
+    "en": "Infantry"
+   },
+   "command": {
+    "zh": "指挥机关和高级编成",
+    "en": "Command"
+   },
+   "cyber": {
+    "zh": "网络战部队",
+    "en": "Cyber"
+   },
+   "rescue": {
+    "zh": "救援",
+    "en": "Rescue"
+   },
+   "police": {
+    "zh": "警察",
+    "en": "Police"
+   },
+   "party_guard": {
+    "zh": "党卫部队",
+    "en": "Party guard",
+    "branches": [
+     "party_guard",
+     "guard",
+     "gendarmerie",
+     "special_forces",
+     "border_guard"
+    ]
+   },
+   "stormtroops": {
+    "zh": "冲锋队",
+    "en": "Stormtroops",
+    "branches": [
+     "militia"
+    ]
+   },
+   "guerrilla": {
+    "zh": "游击纵队",
+    "en": "Guerrilla columns"
+   },
+   "escort": {
+    "zh": "护航舰艇",
+    "en": "Escorts",
+    "branches": [
+     "navy",
+     "coast_guard"
+    ]
+   },
+   "legionary": {
+    "zh": "军团",
+    "en": "Legionaries"
+   },
+   "coastal_defence": {
+    "zh": "海岸防御",
+    "en": "Coastal defence"
+   },
+   "naval_aviation": {
+    "zh": "海军航空兵",
+    "en": "Naval aviation",
+    "branches": [
+     "navy"
+    ]
+   },
+   "intelligence": {
+    "zh": "情报",
+    "en": "Intelligence"
+   },
+   "coast_guard": {
+    "zh": "海警",
+    "en": "Coast guard",
+    "branches": [
+     "coast_guard",
+     "border_guard"
+    ]
+   },
+   "combined_arms": {
+    "zh": "合成部队",
+    "en": "Combined arms"
+   }
+  }
+ },
+ "force_echelon": {
+  "doc": "The echelon of a formation (M314): given by its type where the type is one (`echelon` on force_type's values), else stated on its record (a guard brigade). `mark` — the symbol the map sets before the name of its defence zone; `series` — numbered in one run through its state or union, whose gaps world/registry/numbering.yaml accounts for (atlas/military.py numbering_errors).",
+  "names": true,
+  "values": {
+   "army": {
+    "zh": "集团军",
+    "en": "Army",
+    "mark": "XXXX",
+    "series": true
+   },
+   "corps": {
+    "zh": "军",
+    "en": "Corps",
+    "mark": "XXX",
+    "series": true
+   },
+   "division": {
+    "zh": "师",
+    "en": "Division",
+    "mark": "XX",
+    "series": true
+   },
+   "brigade": {
+    "zh": "旅",
+    "en": "Brigade",
+    "mark": "X",
+    "series": true
+   },
+   "regiment": {
+    "zh": "团",
+    "en": "Regiment",
+    "mark": "III"
+   },
+   "battalion": {
+    "zh": "营",
+    "en": "Battalion",
+    "mark": "II"
+   }
+  }
+ },
+ "insignia_charge": {
+  "doc": "The charges a force's insignia may bear (M314): drawn in pipeline/atlas/insignia.py (C); --check holds the drawings to this list.",
+  "names": false,
+  "values": {
+   "star": {},
+   "star_ring": {},
+   "stars3": {},
+   "sun": {},
+   "sun16": {},
+   "half_sun": {},
+   "crescent": {},
+   "cross": {},
+   "cross_greek": {},
+   "cross_pattee": {},
+   "cross_maltese": {},
+   "grille": {},
+   "swastika": {},
+   "sig": {},
+   "bolt": {},
+   "skull": {},
+   "dharma_wheel": {},
+   "cog": {},
+   "cog_rice": {},
+   "rice": {},
+   "mountain": {},
+   "peak": {},
+   "peaks3": {},
+   "edelweiss": {},
+   "waves": {},
+   "anchor": {},
+   "trident": {},
+   "ship": {},
+   "wings": {},
+   "wings_star": {},
+   "aircraft": {},
+   "rotor": {},
+   "parachute": {},
+   "parachute_wings": {},
+   "rocket": {},
+   "orbit": {},
+   "globe": {},
+   "olive_globe": {},
+   "sword": {},
+   "swords": {},
+   "sword_wreath": {},
+   "dagger_bolt": {},
+   "rifles": {},
+   "hoe_rifle": {},
+   "rifle_spade": {},
+   "star_rifles": {},
+   "tank": {},
+   "tank_swords": {},
+   "gauntlet": {},
+   "cannon": {},
+   "missile": {},
+   "radar": {},
+   "tower": {},
+   "castle": {},
+   "portcullis": {},
+   "bridge": {},
+   "lighthouse": {},
+   "eagle": {},
+   "eagle_wreath": {},
+   "key": {},
+   "keys": {},
+   "torch": {},
+   "flame": {},
+   "helmet": {},
+   "laurel": {},
+   "olive": {},
+   "balance": {},
+   "dipper": {},
+   "dipper_balance": {},
+   "halberds": {},
+   "parasol": {},
+   "parasol_peaks": {},
+   "lotus": {},
+   "wheel_lotus": {},
+   "terraces": {},
+   "maces": {},
+   "crown": {},
+   "crown_anchor": {},
+   "flower5": {},
+   "shipwheel": {},
+   "ring": {},
+   "broken_ring": {},
+   "rings3": {},
+   "hexagon": {},
+   "grid": {},
+   "chip": {},
+   "saltire_star": {},
+   "compass": {},
+   "eye": {},
+   "snowflake": {},
+   "axe": {},
+   "arrows": {},
+   "hammer_sickle": {},
+   "book_torch": {},
+   "caduceus": {},
+   "hourglass_shield": {},
+   "spearhead": {},
+   "oak": {},
+   "pickaxe_rifle": {},
+   "shield_sword": {},
+   "drone": {},
+   "submarine": {},
+   "union_oars": {},
+   "pearl_crown": {},
+   "crown_lighthouse": {},
+   "rowan": {},
+   "heron": {},
+   "windmill": {},
+   "oath_hand": {},
+   "canton_ring": {},
+   "skis": {},
+   "falcon": {},
+   "falcon_anchor": {},
+   "horseshoe": {},
+   "sea_mine": {}
   }
  },
  "electoral_system": {
@@ -1525,6 +2030,23 @@
   "values": {
    "left": {},
    "right": {}
+  }
+ },
+ "ungraded_holders": {
+  "doc": "Who may hold an order without one of its grades (an order's `ungraded.holders`, atlas/orders.py goes_ungraded). own: the issuer's own people. any: any holder.",
+  "names": false,
+  "values": {
+   "own": {},
+   "any": {}
+  }
+ },
+ "grade_style": {
+  "doc": "How a holder's card writes a grade with its order's name (M314, atlas/orders.py GRADED). class: after the name (一级 / , First Class), and what an order that says nothing uses. in: as class, the English with `in` (Cross of Honour in Gold). device: the grades are bars added to the plain medal, written in the brackets with the year each was added.",
+  "names": false,
+  "values": {
+   "class": {},
+   "in": {},
+   "device": {}
   }
  },
  "sex": {
@@ -2148,6 +2670,174 @@
    "rising_sun": {},
    "ilmara_oars": {},
    "polar_cairn": {}
+  }
+ },
+ "record_kind": {
+  "doc": "The records a card may hold (M314): the name a {{record:key@scope}} token is filled with, after or before the scope's words. `also` lists other wordings of the name: a token does not write them, and typed after a scope's words they are refused like the name itself. What each measures and who competes is in pipeline/atlas/figures.py RECORDS.",
+  "names": true,
+  "values": {
+   "longest_expressway": {
+    "zh": "最长的高速公路",
+    "en": "longest expressway"
+   },
+   "longest_polar_expressway": {
+    "zh": "最长的极地高速公路",
+    "en": "longest polar expressway"
+   },
+   "longest_road": {
+    "zh": "最长的公路",
+    "en": "longest road"
+   },
+   "longest_railway": {
+    "zh": "最长的铁路",
+    "en": "longest railway"
+   },
+   "longest_wheeled_railway": {
+    "zh": "最长的轮轨铁路",
+    "en": "longest wheel-on-rail railway"
+   },
+   "longest_conventional_railway": {
+    "zh": "最长的普通铁路",
+    "en": "longest conventional railway"
+   },
+   "fastest_railway": {
+    "zh": "最快的铁路",
+    "en": "fastest railway"
+   },
+   "longest_bridge": {
+    "zh": "最长的桥梁",
+    "en": "longest bridge",
+    "also": {
+     "zh": ["最长的桥"],
+     "en": []
+    }
+   },
+   "longest_road_bridge": {
+    "zh": "最长的公路桥",
+    "en": "longest road bridge"
+   },
+   "longest_railway_bridge": {
+    "zh": "最长的铁路桥",
+    "en": "longest railway bridge",
+    "also": {
+     "zh": ["最长的铁路桥梁"],
+     "en": ["longest rail bridge"]
+    }
+   },
+   "longest_wheeled_railway_bridge": {
+    "zh": "最长的轮轨铁路桥",
+    "en": "longest wheel-on-rail railway bridge"
+   },
+   "longest_tunnel": {
+    "zh": "最长的隧道",
+    "en": "longest tunnel"
+   },
+   "longest_road_tunnel": {
+    "zh": "最长的公路隧道",
+    "en": "longest road tunnel"
+   },
+   "longest_railway_tunnel": {
+    "zh": "最长的铁路隧道",
+    "en": "longest railway tunnel"
+   },
+   "longest_mountain_tunnel": {
+    "zh": "最长的山岭隧道",
+    "en": "longest mountain tunnel"
+   },
+   "longest_road_mountain_tunnel": {
+    "zh": "最长的公路山岭隧道",
+    "en": "longest mountain road tunnel"
+   },
+   "longest_snow_shed": {
+    "zh": "最长的防雪棚",
+    "en": "longest snow shed"
+   },
+   "longest_railway_snow_shed": {
+    "zh": "最长的铁路防雪棚",
+    "en": "longest railway snow shed"
+   },
+   "largest_island": {
+    "zh": "最大的岛屿",
+    "en": "largest island",
+    "also": {
+     "zh": ["最大的岛"],
+     "en": []
+    }
+   },
+   "largest_lake": {
+    "zh": "最大的湖",
+    "en": "largest lake",
+    "also": {
+     "zh": ["最大的湖泊", "面积最大的湖泊", "面积最大的湖"],
+     "en": []
+    }
+   },
+   "largest_ice_cap": {
+    "zh": "最大的冰盖",
+    "en": "largest ice cap"
+   },
+   "longest_river": {
+    "zh": "最长的河流",
+    "en": "longest river",
+    "also": {
+     "zh": ["最长的河"],
+     "en": []
+    }
+   },
+   "longest_polar_river": {
+    "zh": "最长的极地河流",
+    "en": "longest polar river"
+   },
+   "highest_peak": {
+    "zh": "最高峰",
+    "en": "highest peak",
+    "also": {
+     "zh": ["最高的山峰", "最高的山"],
+     "en": ["highest mountain", "highest summit"]
+    }
+   },
+   "highest_volcano": {
+    "zh": "最高的火山",
+    "en": "highest volcano"
+   },
+   "highest_city": {
+    "zh": "海拔最高的城市",
+    "en": "highest city"
+   }
+  }
+ },
+ "record_scope": {
+  "doc": "Where a record holds: the whole world, or the region (the island or territory, world/generator/<name>.yaml) its card is built in. A {{record:…}} token writes the scope's words: the world's are `called` here, a region's are `called` in its generator file (word, name, …: the forms a token may ask for); `also` lists other words for the scope, which are refused before a record's name.",
+  "names": true,
+  "values": {
+   "world": {
+    "zh": "世界",
+    "en": "World",
+    "called": {
+     "word": {
+      "zh": "世界",
+      "en": "in the world"
+     },
+     "on": {
+      "zh": "世界上",
+      "en": "in the world"
+     },
+     "its": {
+      "zh": "世界",
+      "en": "world's"
+     },
+     "also": {
+      "zh": {
+       "全球": "word",
+       "全世界": "word"
+      }
+     }
+    }
+   },
+   "region": {
+    "zh": "地区",
+    "en": "Region"
+   }
   }
  }
 }

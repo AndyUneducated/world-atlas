@@ -55,8 +55,8 @@ orders:
     precedence: 5
     established: 2018
     grades:
-      - {zh: "满格纹", en: "Full Tocapu"}
-      - {zh: "腰格纹", en: "Waistband Tocapu"}
+      - {key: full_tocapu, zh: "满格纹", en: "Full Tocapu"}
+      - {key: waistband_tocapu, zh: "腰格纹", en: "Waistband Tocapu"}
     awarded_for: {zh: "太阳之子亲手赐给总督、河谷领主、王廷各署署长和有功职官的织衣，多在冬至取火礼后或新官上任时赐下；满格纹衣只赐四方总督以上和太阳之子特别看重的人，腰格纹衣赐给其余受赏者。", en: "A tunic given by the Son of the Sun's own hand to governors, valley lords, heads of the court's offices and officers of merit, usually after the solstice fire-taking or on taking up office; the Full Tocapu tunic goes only to those of governor's rank and above or whom the Son of the Sun particularly favours, the Waistband Tocapu tunic to other recipients."}
     design: {zh: "一件用最细的维洛纳驼毛织成的无袖直筒织衣，由神庙织坊的织女织造，每平方厘米要织上百根纬线。满格纹衣从领口到下摆布满小方格，每个方格是一个几何纹样，代表一个河谷、一个署或一种功劳；腰格纹衣只在腰间织一条方格带。平日不穿织衣，而是在左胸别一块约三厘米见方的金框小牌，牌心以深红、黑、黄、白珐琅复刻织衣上属于获授者的那个方格。", en: "A sleeveless straight tunic of the finest vilona wool, woven in the temple workshop with over a hundred weft threads to the centimetre. The Full Tocapu tunic is covered from neck to hem with small squares, each a geometric sign for a valley, an office or a kind of merit; the Waistband Tocapu tunic has a single band of squares at the waist. The tunic is not worn every day: instead a gold-framed plaque some three centimetres square is pinned on the left breast, its centre reproducing in crimson, black, yellow and white enamel the one square on the tunic that belongs to the holder."}
     ribbon: [{color: "#111111", w: 1}, {color: "#9E1B32", w: 2}, {color: "#E9B949", w: 1}, {color: "#FFFFFF", w: 1}, {color: "#E9B949", w: 1}, {color: "#9E1B32", w: 2}, {color: "#111111", w: 1}]
@@ -82,9 +82,9 @@ orders:
     precedence: 7
     established: 2022
     grades:
-      - {zh: "金锤", en: "Gold Mace"}
-      - {zh: "银锤", en: "Silver Mace"}
-      - {zh: "铜锤", en: "Bronze Mace"}
+      - {key: gold_mace, zh: "金锤", en: "Gold Mace"}
+      - {key: silver_mace, zh: "银锤", en: "Silver Mace"}
+      - {key: bronze_mace, zh: "铜锤", en: "Bronze Mace"}
     awarded_for: {zh: "授予太阳卫队、山地军和海岸守望队中作战勇敢、守卫隘口和海岸有功的官兵，按功绩分金锤、银锤、铜锤三等。", en: "Given to officers and men of the Sun Guard, the Mountain Army and the Coast Watch for courage and for good service holding the passes and the coast, in three grades by merit: Gold, Silver and Bronze Mace."}
     design: {zh: "一个六角星形的锤头，每个尖角是一个四棱锥，中心穿孔，套在一根短小的黑色硬木锤柄上，锤柄缠红黑两色驼毛绳；锤头之后斜衬一副交叉的投石索，用细金绳编成。金锤为实心金锤头，中心孔周围镶一圈黑曜石；银锤为银质；铜锤为青铜，只打磨不镀。挂在红黑相间的胸绶上，佩于左胸。", en: "A six-pointed star-shaped mace head, each point a four-sided pyramid, pierced at the centre and set on a short black hardwood haft wrapped in red and black vilona-wool cord, with a pair of crossed slings braided of fine gold cord slanting behind. The Gold Mace has a solid gold head with a ring of obsidian round the central hole; the Silver Mace is silver; the Bronze Mace is bronze, polished but not gilt. It hangs from a red and black striped breast ribbon on the left breast."}
     ribbon: [{color: "#9E1B32", w: 2}, {color: "#111111", w: 2}, {color: "#9E1B32", w: 2}, {color: "#111111", w: 2}, {color: "#9E1B32", w: 2}]
@@ -134,9 +134,9 @@ orders:
     precedence: 11
     established: 2027
     grades:
-      - {zh: "金犁（三十轮）", en: "Gold Plough (Thirty Turns)"}
-      - {zh: "银犁（二十轮）", en: "Silver Plough (Twenty Turns)"}
-      - {zh: "铜犁（十轮）", en: "Bronze Plough (Ten Turns)"}
+      - {key: gold_plough_thirty_turns, zh: "金犁（三十轮）", en: "Gold Plough (Thirty Turns)"}
+      - {key: silver_plough_twenty_turns, zh: "银犁（二十轮）", en: "Silver Plough (Twenty Turns)"}
+      - {key: bronze_plough_ten_turns, zh: "铜犁（十轮）", en: "Bronze Plough (Ten Turns)"}
     awarded_for: {zh: "授予服满十轮、二十轮、三十轮劳役的平民和职官，每轮由结绳院核实；在王廷各署、神庙、驿传、粮仓和军中的全职服务按年折算为轮数。日裔王族也服劳役，按同样的轮数获授。", en: "Given to commoners and officers who have served ten, twenty or thirty turns of labour service, each turn verified by the House of Cords; full-time service in the court's offices, the temple, the relays, the granaries or the forces counts one turn a year. The Sunborn lineage serves its turns too and receives the badge on the same count."}
     design: {zh: "一把缩小的金日山脚犁：长柄上端弯成把手，下端是一片窄长的犁铲，柄的中段横伸一根踏脚的短木。脚犁斜放在一块椭圆形的黑陶小牌上，陶牌边缘刻着一排表示轮数的刻痕。铜犁为青铜，银犁为银质，金犁为金质并在踏脚两端各镶一粒红色海菊蛤贝珠。以一条土褐色驼毛绳佩于左胸。", en: "A miniature Golden Sun Mountain foot plough: a long shaft curving into a handle at the top, a narrow blade at the foot and a short footrest crossing the shaft halfway down, laid slantwise on a small oval plaque of black pottery whose edge is cut with a row of tally notches for the turns. The Bronze Plough is bronze, the Silver silver, and the Gold gold with a bead of red thorny-oyster shell at each end of the footrest. It hangs on the left breast from an earth-brown vilona-wool cord."}
     ribbon: [{color: "#7A5230", w: 3}, {color: "#2F6B3A", w: 1}, {color: "#E9B949", w: 2}, {color: "#2F6B3A", w: 1}, {color: "#7A5230", w: 3}]

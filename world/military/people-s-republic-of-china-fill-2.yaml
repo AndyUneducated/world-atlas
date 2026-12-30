@@ -14,6 +14,8 @@ forces:
     state: "country:CN"
     parent: mil_79vmp9
     type: command
+    arms: [missile]
+    number: 61
     names: {zh: "火箭军第 61 基地", en: "Rocket Force 61st Base"}
     aliases: {zh: ["第 61 基地", "火箭军六十一基地"], en: ["61st Base", "PLA Rocket Force 61st Base"]}
     founded: "2016.01"
@@ -37,6 +39,8 @@ forces:
     state: "country:CN"
     parent: mil_av9na6
     type: brigade
+    arms: [missile]
+    number: 611
     names: {zh: "火箭军第 611 旅", en: "Rocket Force 611th Brigade"}
     aliases: {zh: ["第 611 导弹旅"], en: ["611th Missile Brigade", "PLA Rocket Force 611th Brigade"]}
     founded: "2017.04"
@@ -60,6 +64,8 @@ forces:
     state: "country:CN"
     parent: mil_av9na6
     type: brigade
+    arms: [missile]
+    number: 613
     names: {zh: "火箭军第 613 旅", en: "Rocket Force 613th Brigade"}
     aliases: {zh: ["第 613 导弹旅"], en: ["613th Missile Brigade", "PLA Rocket Force 613th Brigade"]}
     founded: "2017.04"
@@ -83,6 +89,8 @@ forces:
     state: "country:CN"
     parent: mil_av9na6
     type: brigade
+    arms: [missile]
+    number: 617
     names: {zh: "火箭军第 617 旅", en: "Rocket Force 617th Brigade"}
     aliases: {zh: ["第 617 导弹旅"], en: ["617th Missile Brigade", "PLA Rocket Force 617th Brigade"]}
     founded: "2027.08"
@@ -106,6 +114,8 @@ forces:
     state: "country:CN"
     parent: mil_79vmp9
     type: command
+    arms: [missile]
+    number: 62
     names: {zh: "火箭军第 62 基地", en: "Rocket Force 62nd Base"}
     aliases: {zh: ["第 62 基地", "火箭军六十二基地"], en: ["62nd Base", "PLA Rocket Force 62nd Base"]}
     founded: "2016.01"
@@ -129,6 +139,8 @@ forces:
     state: "country:CN"
     parent: mil_et152p
     type: brigade
+    arms: [missile]
+    number: 621
     names: {zh: "火箭军第 621 旅", en: "Rocket Force 621st Brigade"}
     aliases: {zh: ["第 621 导弹旅"], en: ["621st Missile Brigade", "PLA Rocket Force 621st Brigade"]}
     founded: "2017.04"
@@ -152,6 +164,8 @@ forces:
     state: "country:CN"
     parent: mil_et152p
     type: brigade
+    arms: [missile]
+    number: 622
     names: {zh: "火箭军第 622 旅", en: "Rocket Force 622nd Brigade"}
     aliases: {zh: ["第 622 导弹旅"], en: ["622nd Missile Brigade", "PLA Rocket Force 622nd Brigade"]}
     founded: "2017.04"
@@ -175,6 +189,8 @@ forces:
     state: "country:CN"
     parent: mil_et152p
     type: brigade
+    arms: [missile]
+    number: 625
     names: {zh: "火箭军第 625 旅", en: "Rocket Force 625th Brigade"}
     aliases: {zh: ["第 625 导弹旅"], en: ["625th Missile Brigade", "PLA Rocket Force 625th Brigade"]}
     founded: "2017.04"
@@ -198,6 +214,8 @@ forces:
     state: "country:CN"
     parent: mil_79vmp9
     type: command
+    arms: [missile]
+    number: 64
     names: {zh: "火箭军第 64 基地", en: "Rocket Force 64th Base"}
     aliases: {zh: ["第 64 基地", "火箭军六十四基地"], en: ["64th Base", "PLA Rocket Force 64th Base"]}
     founded: "2016.01"
@@ -221,6 +239,8 @@ forces:
     state: "country:CN"
     parent: mil_2s3ecv
     type: brigade
+    arms: [missile]
+    number: 641
     names: {zh: "火箭军第 641 旅", en: "Rocket Force 641st Brigade"}
     aliases: {zh: ["第 641 导弹旅"], en: ["641st Missile Brigade", "PLA Rocket Force 641st Brigade"]}
     founded: "2017.04"
@@ -244,6 +264,8 @@ forces:
     state: "country:CN"
     parent: mil_2s3ecv
     type: brigade
+    arms: [missile]
+    number: 643
     names: {zh: "火箭军第 643 旅", en: "Rocket Force 643rd Brigade"}
     aliases: {zh: ["第 643 导弹旅"], en: ["643rd Missile Brigade", "PLA Rocket Force 643rd Brigade"]}
     founded: "2017.04"
@@ -267,6 +289,8 @@ forces:
     state: "country:CN"
     parent: mil_2s3ecv
     type: brigade
+    arms: [missile]
+    number: 646
     names: {zh: "火箭军第 646 旅", en: "Rocket Force 646th Brigade"}
     aliases: {zh: ["第 646 导弹旅"], en: ["646th Missile Brigade", "PLA Rocket Force 646th Brigade"]}
     founded: "2017.04"
@@ -290,6 +314,7 @@ forces:
     state: "country:CN"
     parent: mil_2wydf9
     type: gendarmerie
+    arms: [guard]
     names: {zh: "武警北京市总队天安门警卫支队", en: "Tiananmen Guard Detachment, PAP Beijing Corps"}
     aliases: {zh: ["天安门警卫支队", "北京市总队天安门警卫支队"], en: ["Tiananmen Guard Detachment", "PAP Tiananmen Guard Detachment"]}
     founded: "1983.04"
@@ -303,7 +328,7 @@ forces:
         name: {zh: "鄂丽娜", en: "E Lina"}
     motto: {zh: "站如松，守如山", en: "Stand like a pine, hold like a mountain"}
     honours:
-      - {zh: "集体一等功（2049，国庆一百周年安保）", en: "First-Class Merit, collective (2049, security for the centenary National Day)"}
+      - {order: ord_jynwm5, years: [2049], manner: {zh: "集体", en: collective}, note: {zh: "国庆一百周年安保", en: "security for the centenary National Day"}}
     equipment:
       zh: "三个大队、一个警卫勤务保障中队和一个礼仪训练队，负责天安门广场、人民大会堂、长安街沿线和故宫一带的武装警卫。"
       en: "Three groups, a guard support company and a drill training team, providing the armed guard of Tiananmen Square, the Great Hall of the People, the Chang'an Avenue frontage and the Palace Museum."
@@ -315,6 +340,8 @@ forces:
     state: "country:CN"
     parent: mil_228tj2
     type: battalion
+    arms: [guard]
+    number: 1
     names: {zh: "武警北京市总队天安门警卫支队第一大队", en: "1st Group, Tiananmen Guard Detachment, PAP Beijing Corps"}
     aliases: {zh: ["天安门警卫支队第一大队", "天安门广场哨兵大队"], en: ["Tiananmen Square Sentry Group"]}
     founded: "1983.04"
@@ -338,6 +365,8 @@ forces:
     state: "country:CN"
     parent: mil_228tj2
     type: battalion
+    arms: [guard]
+    number: 2
     names: {zh: "武警北京市总队天安门警卫支队第二大队", en: "2nd Group, Tiananmen Guard Detachment, PAP Beijing Corps"}
     aliases: {zh: ["天安门警卫支队第二大队", "大会堂警卫大队"], en: ["Great Hall Guard Group"]}
     founded: "1983.04"
@@ -361,6 +390,8 @@ forces:
     state: "country:CN"
     parent: mil_228tj2
     type: battalion
+    arms: [guard]
+    number: 3
     names: {zh: "武警北京市总队天安门警卫支队第三大队", en: "3rd Group, Tiananmen Guard Detachment, PAP Beijing Corps"}
     aliases: {zh: ["天安门警卫支队第三大队", "故宫警卫大队"], en: ["Palace Museum Guard Group"]}
     founded: "1985.06"
@@ -384,6 +415,8 @@ forces:
     state: "country:CN"
     parent: mil_2wydf9
     type: gendarmerie
+    arms: [guard]
+    number: 2
     names: {zh: "武警北京市总队执勤第二支队", en: "2nd Guard Detachment, PAP Beijing Corps"}
     aliases: {zh: ["北京市总队执勤第二支队", "使馆区执勤支队"], en: ["Embassy District Guard Detachment", "PAP Beijing 2nd Guard Detachment"]}
     founded: "1983.04"
@@ -407,6 +440,8 @@ forces:
     state: "country:CN"
     parent: mil_6vzh6w
     type: battalion
+    arms: [guard]
+    number: 1
     names: {zh: "武警北京市总队执勤第二支队第一大队", en: "1st Group, 2nd Guard Detachment, PAP Beijing Corps"}
     aliases: {zh: ["执勤第二支队第一大队", "建国门外使馆区警卫大队"], en: ["Jianguomenwai Embassy Guard Group"]}
     founded: "1983.04"
@@ -430,6 +465,8 @@ forces:
     state: "country:CN"
     parent: mil_6vzh6w
     type: battalion
+    arms: [guard]
+    number: 2
     names: {zh: "武警北京市总队执勤第二支队第二大队", en: "2nd Group, 2nd Guard Detachment, PAP Beijing Corps"}
     aliases: {zh: ["执勤第二支队第二大队", "三里屯使馆区警卫大队"], en: ["Sanlitun Embassy Guard Group"]}
     founded: "1983.04"
@@ -453,6 +490,8 @@ forces:
     state: "country:CN"
     parent: mil_6vzh6w
     type: battalion
+    arms: [guard]
+    number: 3
     names: {zh: "武警北京市总队执勤第二支队第三大队", en: "3rd Group, 2nd Guard Detachment, PAP Beijing Corps"}
     aliases: {zh: ["执勤第二支队第三大队", "外交通道警卫大队"], en: ["Diplomatic Channel Guard Group"]}
     founded: "2019.09"
@@ -499,6 +538,8 @@ forces:
     state: "country:CN"
     parent: mil_ahv72q
     type: battalion
+    arms: [security]
+    number: 1
     names: {zh: "武警北京市总队机动支队第一大队", en: "1st Group, Mobile Detachment, PAP Beijing Corps"}
     aliases: {zh: ["机动支队第一大队", "北京市总队快速反应大队"], en: ["Beijing Quick Reaction Group"]}
     founded: "2018.01"
@@ -522,6 +563,8 @@ forces:
     state: "country:CN"
     parent: mil_ahv72q
     type: battalion
+    arms: [security]
+    number: 2
     names: {zh: "武警北京市总队机动支队第二大队", en: "2nd Group, Mobile Detachment, PAP Beijing Corps"}
     aliases: {zh: ["机动支队第二大队", "北京市总队大型活动安保大队"], en: ["Beijing Great Occasions Security Group"]}
     founded: "2018.01"
@@ -545,6 +588,8 @@ forces:
     state: "country:CN"
     parent: mil_ahv72q
     type: battalion
+    arms: [security]
+    number: 3
     names: {zh: "武警北京市总队机动支队第三大队", en: "3rd Group, Mobile Detachment, PAP Beijing Corps"}
     aliases: {zh: ["机动支队第三大队", "北京市总队山地救援大队"], en: ["Beijing Mountain Rescue Group"]}
     founded: "2018.01"
@@ -558,7 +603,7 @@ forces:
         name: {zh: "段玉洁", en: "Duan Yujie"}
     motto: {zh: "山再高，路再断，人要救出来", en: "However high the hill or broken the road, we bring them out"}
     honours:
-      - {zh: "集体一等功（2023，北京西部山区特大暴雨抢险救援）", en: "First-Class Merit, collective (2023, rescue work in the great rainstorm in Beijing's western hills)"}
+      - {order: ord_jynwm5, years: [2023], manner: {zh: "集体", en: collective}, note: {zh: "北京西部山区特大暴雨抢险救援", en: "rescue work in the great rainstorm in Beijing's western hills"}}
     equipment:
       zh: "三个机动中队和一个山地救援中队，装备冲锋舟、绳索救援器材、全地形车和搜救无人机，营区在门头沟。"
       en: "Three mobile companies and a mountain rescue company with assault boats, rope rescue gear, all-terrain vehicles and search drones, based at Mentougou."
@@ -570,6 +615,9 @@ forces:
     state: "country:CN"
     parent: mil_ngqjd6
     type: brigade
+    arms: [combined_arms]
+    number: 7
+    charge: shield_sword
     names: {zh: "陆军第 81 集团军合成第 7 旅", en: "7th Combined-Arms Brigade, 81st Group Army"}
     aliases: {zh: ["第 81 集团军合成第 7 旅", "重型合成第 7 旅"], en: ["PLA 7th Combined-Arms Brigade", "7th Heavy Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -593,6 +641,9 @@ forces:
     state: "country:CN"
     parent: mil_ngqjd6
     type: brigade
+    arms: [combined_arms]
+    number: 162
+    charge: swords
     names: {zh: "陆军第 81 集团军合成第 162 旅", en: "162nd Combined-Arms Brigade, 81st Group Army"}
     aliases: {zh: ["第 81 集团军合成第 162 旅", "第 81 集团军抗洪旅"], en: ["PLA 162nd Combined-Arms Brigade", "Flood Brigade"]}
     founded: "2017.04"
@@ -608,7 +659,7 @@ forces:
     titles:
       - {zh: "抗洪旅（军中的叫法）", en: "The Flood Brigade (as the army calls it)"}
     honours:
-      - {zh: "集体一等功（2022，长江抗洪抢险）", en: "First-Class Merit, collective (2022, Yangtze flood relief)"}
+      - {order: ord_jynwm5, years: [2022], manner: {zh: "集体", en: collective}, note: {zh: "长江抗洪抢险", en: "Yangtze flood relief"}}
     equipment:
       zh: "加强中型合成旅：四个中型合成营、一个炮兵营、一个防空营、一个侦察营、一个工兵营、一个作战支援营和一个勤务保障营；装备轮式步兵战车、轮式突击车和车载榴弹炮，另有一个抢险救援分队。"
       en: "A reinforced medium combined-arms brigade: four medium combined-arms battalions, an artillery battalion, an air-defence battalion, a reconnaissance battalion, an engineer battalion, a combat support battalion and a service support battalion, with wheeled infantry fighting vehicles, wheeled assault guns and truck-mounted howitzers, and a disaster rescue team."
@@ -620,6 +671,9 @@ forces:
     state: "country:CN"
     parent: mil_ngqjd6
     type: brigade
+    arms: [combined_arms]
+    number: 195
+    charge: oak
     names: {zh: "陆军第 81 集团军合成第 195 旅", en: "195th Combined-Arms Brigade, 81st Group Army"}
     aliases: {zh: ["第 81 集团军合成第 195 旅", "地面无人战车试点旅"], en: ["PLA 195th Combined-Arms Brigade", "Unmanned Ground Vehicle Trial Brigade"]}
     founded: "2017.04"
@@ -643,6 +697,8 @@ forces:
     state: "country:CN"
     parent: mil_vk2apg
     type: brigade
+    arms: [airborne]
+    number: 127
     names: {zh: "空降兵第 127 旅", en: "127th Airborne Brigade"}
     aliases: {zh: ["空降兵军第 127 旅", "第 127 空降合成旅"], en: ["PLA 127th Airborne Brigade", "127th Airborne Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -658,7 +714,7 @@ forces:
     titles:
       - {zh: "茂县伞兵旅（军中的叫法）", en: "The Maoxian Brigade (as the army calls it)"}
     honours:
-      - {zh: "集体一等功（2032，川西地震茂县空降救援）", en: "First-Class Merit, collective (2032, the airborne relief of Maoxian after the western Sichuan earthquake)"}
+      - {order: ord_jynwm5, years: [2032], manner: {zh: "集体", en: collective}, note: {zh: "川西地震茂县空降救援", en: "the airborne relief of Maoxian after the western Sichuan earthquake"}}
     equipment:
       zh: "四个空降合成营、一个伞降炮兵营、一个侦察营、一个作战支援营和一个勤务保障营，装备伞降突击车、伞降火炮、反坦克导弹和无人机。"
       en: "Four airborne combined-arms battalions, a parachute artillery battalion, a reconnaissance battalion, a combat support battalion and a service support battalion, with air-droppable assault vehicles and guns, anti-tank missiles and drones."
@@ -670,6 +726,8 @@ forces:
     state: "country:CN"
     parent: mil_vk2apg
     type: brigade
+    arms: [airborne]
+    number: 128
     names: {zh: "空降兵第 128 旅", en: "128th Airborne Brigade"}
     aliases: {zh: ["空降兵军第 128 旅", "第 128 空降合成旅"], en: ["PLA 128th Airborne Brigade", "128th Airborne Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -693,6 +751,8 @@ forces:
     state: "country:CN"
     parent: mil_vk2apg
     type: brigade
+    arms: [airborne]
+    number: 133
     names: {zh: "空降兵第 133 旅", en: "133rd Airborne Brigade"}
     aliases: {zh: ["空降兵军第 133 旅", "第 133 空降合成旅"], en: ["PLA 133rd Airborne Brigade", "133rd Airborne Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -716,6 +776,8 @@ forces:
     state: "country:CN"
     parent: mil_9vq5as
     type: battalion
+    branch: army
+    arms: [combined_arms, coastal]
     names: {zh: "驻维京群岛部队海防合成营", en: "Coastal Defence Combined-Arms Battalion, Viking Islands Garrison"}
     aliases: {zh: ["维京群岛海防合成营", "驻维京群岛部队海防营"], en: ["Viking Islands Coastal Defence Battalion"]}
     founded: "2016.02"
@@ -741,6 +803,8 @@ forces:
     state: "country:CN"
     parent: mil_9vq5as
     type: other
+    branch: army
+    arms: [helicopter, naval]
     names: {zh: "驻维京群岛部队海上搜救直升机大队", en: "Maritime Search and Rescue Helicopter Group, Viking Islands Garrison"}
     aliases: {zh: ["红翼大队", "维京群岛搜救直升机大队"], en: ["Red Wings", "Viking Islands Rescue Helicopter Group"]}
     founded: "2016.02"
@@ -756,7 +820,7 @@ forces:
     titles:
       - {zh: "红翼（群岛人的叫法）", en: "The Red Wings (as the islanders call it)"}
     honours:
-      - {zh: "集体一等功（2029，冬季风暴外岛救援）", en: "First-Class Merit, collective (2029, rescues on the outer islands in the winter storm)"}
+      - {order: ord_jynwm5, years: [2029], manner: {zh: "集体", en: collective}, note: {zh: "冬季风暴外岛救援", en: "rescues on the outer islands in the winter storm"}}
     equipment:
       zh: "三个直升机中队和一个机务中队，装备中型搜救直升机十二架、舰载型直升机两架和长航时搜救无人机，以长船国际机场的军用停机坪为基地，在阿夫琳港和暖泉机场各有一个前进起降点。"
       en: "Three helicopter squadrons and a maintenance squadron with twelve medium search-and-rescue helicopters, two shipborne helicopters and long-endurance rescue drones, based on the military apron at Longship International Airport with forward landing points at Port Aveline and Warmspring airports."

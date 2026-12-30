@@ -32,7 +32,7 @@ forces:
     motto: {zh: "三条山谷，一道防线", en: "Three valleys, one line"}
     titles: []
     honours:
-      - {zh: "三谷勋章（集体授予，2020，谷地战争中掩护下谷难民撤出）", en: "Order of the Three Valleys (conferred on the force, 2020, for covering the flight of the Lower Valley refugees in the Valley War)"}
+      - {order: ord_vjjh5p, years: [2020], manner: {zh: "集体授予", en: "conferred on the force"}, note: {zh: "谷地战争中掩护下谷难民撤出", en: "for covering the flight of the Lower Valley refugees in the Valley War"}}
     ranks:
       - {zh: 少尉, en: Second Lieutenant}
       - {zh: 中尉, en: Lieutenant}
@@ -57,6 +57,9 @@ forces:
     state: div_wnxb26
     parent: mil_56g3en
     type: brigade
+    branch: army
+    arms: [mountain, infantry]
+    number: 1
     names: {zh: 第 1 山地步兵旅, en: 1st Mountain Infantry Brigade}
     aliases: {zh: [特里瓦莱第一步兵旅, 停火线旅], en: [Ceasefire Line Brigade, 1st Brigade of the Trivalean Defence Force]}
     founded: "1940.06"
@@ -88,6 +91,9 @@ forces:
     state: div_wnxb26
     parent: mil_56g3en
     type: brigade
+    branch: army
+    arms: [mountain, infantry]
+    number: 2
     names: {zh: 第 2 山地步兵旅, en: 2nd Mountain Infantry Brigade}
     aliases: {zh: [特里瓦莱第二步兵旅, 南山口旅], en: [Southern Pass Brigade, 2nd Brigade of the Trivalean Defence Force]}
     founded: "1940.06"
@@ -107,7 +113,7 @@ forces:
     motto: {zh: "山口开着，人就过得来", en: "Keep the pass open and the people will come through"}
     titles: []
     honours:
-      - {zh: "三碗奖章（集体嘉奖，2022，在南山口安置下谷难民）", en: "Medal of the Three Bowls (unit citation, 2022, for settling Lower Valley refugees at the southern pass)"}
+      - {order: ord_vpktag, years: [2022], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "在南山口安置下谷难民", en: "for settling Lower Valley refugees at the southern pass"}}
     equipment:
       zh: 三个山地步兵营（第 3 营驻萨兰巴尔营）、一个工兵连和一个迫击炮连，轻型装甲车约三十五辆，另有一个骡马运输排。
       en: Three mountain infantry battalions (the 3rd at Salambar Camp), an engineer company and a mortar battery, about 35 light armoured vehicles, and a mule transport platoon.
@@ -147,6 +153,8 @@ forces:
     state: div_wnxb26
     parent: mil_gv4wb9
     type: battalion
+    arms: [mountain, infantry]
+    number: 3
     names: {zh: 第 2 山地步兵旅第 3 山地步兵营, en: "3rd Mountain Infantry Battalion, 2nd Mountain Infantry Brigade"}
     aliases: {zh: [萨兰巴尔守备营, 第二步兵旅第三营], en: [Salambar Garrison Battalion]}
     founded: "1940.06"
@@ -164,7 +172,7 @@ forces:
     motto: {zh: "港口在，三谷就有路", en: "While the harbour stands, the valleys have a way out"}
     titles: []
     honours:
-      - {zh: "三碗奖章（集体嘉奖，2041，北坡临时住区排水工程）", en: "Medal of the Three Bowls (unit citation, 2041, for the drainage works at the North Slope settlement)"}
+      - {order: ord_vpktag, years: [2041], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "北坡临时住区排水工程", en: "for the drainage works at the North Slope settlement"}}
     equipment:
       zh: 三个山地步兵连、旅工兵连、一个迫击炮排，轻型装甲车约十五辆；萨兰巴尔营军械库也归它看守。
       en: Three mountain infantry companies, the brigade's engineer company and a mortar platoon, with about fifteen light armoured vehicles; it also guards the Salambar Camp armoury.
@@ -176,6 +184,8 @@ forces:
     state: div_wnxb26
     parent: mil_56g3en
     type: other
+    branch: air_defence
+    arms: [air_defence]
     names: {zh: 防空营, en: Air-Defence Battalion}
     aliases: {zh: [特里瓦莱防空营, 国防军防空营], en: [Trivalean Air-Defence Battalion]}
     founded: "2021.03"
@@ -203,6 +213,7 @@ forces:
   - id: mil_7bd6mq
     state: div_wnxb26
     type: border
+    arms: [coastal, guard]
     names: {zh: 边防和海岸警卫队, en: Border and Coast Guard}
     aliases: {zh: [特里瓦莱边防和海岸警卫队, 特里瓦莱边防警卫队], en: [Trivalean Border and Coast Guard]}
     founded: "1952.04"
@@ -241,6 +252,7 @@ forces:
     state: div_wnxb26
     parent: mil_7bd6mq
     type: flotilla
+    arms: [coastal, border, guard]
     names: {zh: 边防和海岸警卫队海上支队, en: Maritime Squadron of the Border and Coast Guard}
     aliases: {zh: [萨兰巴尔海上支队], en: [Salambar Maritime Squadron]}
     founded: "1971.05"

@@ -5,6 +5,13 @@
 # island itself (a natural feature). Design: docs/regions/ilmara-design-geo.md. Positions and lengths are in design km in
 # a local equal-area frame, from its south-west corner; frame.scale converts them to real km.
 territory: nat_9ka7yb
+called:  # what card text calls this region where it states the scope of a record ({{record:…@region}}, pipeline/atlas/figures.py)
+  word: { zh: 全岛, en: on the island }
+  name: { zh: 伊尔马拉岛, en: on Ilmara }
+  its: { zh: 全岛, en: "island's" }
+  names: { zh: 伊尔马拉岛, en: "Ilmara's" }
+  also:  # other words for it, each with the form a token writes in its place; typed before a record's name they are refused
+    zh: { 岛上: word, 本岛: word }
 ref_owner: O03A  # the landmass (docs/codes.md): feeder roads O03A-X1 …
 states:
   - div_jxthx2  # 韦拉马王国

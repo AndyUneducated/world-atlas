@@ -10,6 +10,8 @@ forces:
     state: div_srn7wv
     parent: mil_5gqf1b
     type: brigade
+    arms: [infantry]
+    number: 6
     names: {zh: "第 6 步兵旅", en: "6th Infantry Brigade"}
     aliases: {zh: ["第 3 三角洲步兵师第 6 步兵旅", "国民军第六步兵旅"], en: ["6th Infantry Brigade of the National Army", "Richona Brigade"]}
     founded: "1948.06"
@@ -25,7 +27,7 @@ forces:
     titles:
       - {zh: "挑水旅（里乔纳稻农的叫法）", en: "The Water-Carriers' Brigade (the Richona rice farmers' name for it)"}
     honours:
-      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+      - {order: ord_pywz26, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}}
     equipment:
       zh: "三个步兵营、一个反坦克营和一个侦察连，装甲运兵车约七十辆，反坦克导弹发射车十八辆；旅部旁边常备三十辆加满油的卡车，供增援北部封锁线的营使用。"
       en: "Three infantry battalions, an anti-tank battalion and a reconnaissance company, with about seventy armoured personnel carriers and eighteen anti-tank missile carriers; thirty fuelled lorries stand ready beside brigade headquarters for the battalion sent to reinforce the northern cordon."
@@ -37,6 +39,7 @@ forces:
     state: div_srn7wv
     parent: mil_5gqf1b
     type: regiment
+    arms: [artillery, infantry]
     names: {zh: "第 3 三角洲步兵师炮兵团", en: "Artillery Regiment, 3rd Delta Infantry Division"}
     aliases: {zh: ["三角洲师炮兵团", "国民军第三三角洲步兵师炮兵团"], en: ["Delta Division Artillery Regiment", "3rd Delta Infantry Division Artillery Regiment"]}
     founded: "1948.06"
@@ -51,7 +54,7 @@ forces:
     motto: {zh: "平地上看得最远", en: "Farthest sight on the flattest land"}
     titles: []
     honours:
-      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+      - {order: ord_pywz26, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}}
     equipment:
       zh: "三个炮兵营和一个侦察连，牵引榴弹炮三十六门、自行榴弹炮十八门，从中国购买的炮位雷达两部；侦察连的观测无人机约三十架，沿河四座水塔顶上留着观测点。"
       en: "Three artillery battalions and a reconnaissance company, with thirty-six towed howitzers, eighteen self-propelled howitzers and two counter-battery radars bought from China; the reconnaissance company has about thirty observation drones and still keeps posts on top of four water towers along the rivers."
@@ -63,6 +66,7 @@ forces:
     state: div_srn7wv
     parent: mil_5gqf1b
     type: regiment
+    arms: [engineers, infantry]
     names: {zh: "第 3 三角洲步兵师工兵团", en: "Engineer Regiment, 3rd Delta Infantry Division"}
     aliases: {zh: ["三角洲师工兵团", "国民军第三三角洲步兵师工兵团"], en: ["Delta Division Engineer Regiment", "3rd Delta Infantry Division Engineer Regiment"]}
     founded: "1952.05"
@@ -78,8 +82,8 @@ forces:
     titles:
       - {zh: "堵口团（1982 年洪水以后三角洲人的叫法）", en: "The Breach Regiment (the delta people's name for it since the flood of 1982)"}
     honours:
-      - {zh: "祖国功勋勋章三级（集体授予，2044，三角洲洪水中堵口和架桥）", en: "Order of Merit for the Fatherland, Third Class (conferred on the regiment, 2044, for closing the breach and bridging in the delta flood)"}
-      - {zh: "金雕勋章（集体授予，2045，北部边境电子围栏的桩基工程）", en: "Order of the Golden Eagle (conferred on the regiment, 2045, for the foundations of the northern border electronic fence)"}
+      - {order: ord_pkr7wh, grade: third_class, years: [2044], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "三角洲洪水中堵口和架桥", en: "for closing the breach and bridging in the delta flood"}}
+      - {order: ord_dbxa1k, years: [2045], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "北部边境电子围栏的桩基工程", en: "for the foundations of the northern border electronic fence"}}
     equipment:
       zh: "两个工兵营和一个水上作业连，挖掘机和推土机约四十台、打桩船六艘、大型抽水机三十台，布雷和扫雷器材；师属舟桥营的一百二十节浮桥平时也由团里调度。"
       en: "Two engineer battalions and a waterborne works company, with about forty excavators and bulldozers, six pile-driving barges, thirty heavy pumps and mine-laying and clearing equipment; the hundred and twenty pontoon sections of the division's bridging battalion are also normally tasked by the regiment."
@@ -91,6 +95,7 @@ forces:
     state: div_srn7wv
     parent: mil_srab9r
     type: regiment
+    arms: [armour, mechanised]
     names: {zh: "第 1 机械化师坦克团", en: "Tank Regiment, 1st Mechanised Division"}
     aliases: {zh: ["首都师坦克团", "国民军第一机械化师坦克团"], en: ["Capital Division Tank Regiment", "1st Mechanised Division Tank Regiment"]}
     founded: "1946.03"
@@ -106,7 +111,7 @@ forces:
     motto: {zh: "履带不停", en: "Keep the tracks turning"}
     titles: []
     honours:
-      - {zh: "总统荣誉证书（2045，建国日阅兵）", en: "Presidential Certificate of Honour (2045, for the founding-day parade)"}
+      - {order: ord_8zea3m, years: [2045], note: {zh: "建国日阅兵", en: "for the founding-day parade"}}
     equipment:
       zh: "两个坦克营、一个修理营和一个侦察连，主战坦克约六十辆，抢救车和坦克运输车约四十辆；实弹和涉水训练在恰尔纳试验场进行。"
       en: "Two tank battalions, a repair battalion and a reconnaissance company, with about sixty main battle tanks and some forty recovery vehicles and tank transporters; live firing and wading are practised at the Charna proving ground."
@@ -118,6 +123,8 @@ forces:
     state: div_srn7wv
     parent: mil_jbg1s1
     type: other
+    arms: [air]
+    number: 2
     names: {zh: "第 2 战斗机大队", en: "2nd Fighter Group"}
     aliases: {zh: ["第二战斗机大队", "空军第 2 战斗机大队", "空军第二战斗机大队"], en: ["Air Force 2nd Fighter Group", "Kremela Fighter Group"]}
     founded: "1962.06"
@@ -133,7 +140,7 @@ forces:
     motto: {zh: "山那边也有人值班", en: "Someone is on watch beyond the mountains too"}
     titles: []
     honours:
-      - {zh: "祖国功勋勋章三级（集体授予，2041，克列梅拉山区雪灾中保持跑道开放）", en: "Order of Merit for the Fatherland, Third Class (conferred on the group, 2041, for keeping the runway open in the Kremela snow disaster)"}
+      - {order: ord_pkr7wh, grade: third_class, years: [2041], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "克列梅拉山区雪灾中保持跑道开放", en: "for keeping the runway open in the Kremela snow disaster"}}
     equipment:
       zh: "一个战斗机中队和一个维修大队，2020 年代的旧型战斗机十二架，升级的雷达和零件从中国购买；克列梅拉空军基地的跑道、盲降设备和扫雪车队。"
       en: "One fighter squadron and a maintenance group, with twelve older fighters from the 2020s whose upgraded radars and parts are bought from China; the runway, blind-landing equipment and snow-clearing teams of Kremela Air Base."
@@ -145,6 +152,7 @@ forces:
     state: div_srn7wv
     parent: mil_tsq94b
     type: regiment
+    arms: [air, naval]
     names: {zh: "海军航空团", en: "Naval Aviation Regiment"}
     aliases: {zh: ["东海岸舰队海军航空团", "卡斯特里亚海军航空团"], en: ["Naval Aviation Regiment of the East Coast Fleet", "Kastrian Naval Aviation Regiment"]}
     founded: "1958.06"
@@ -160,7 +168,7 @@ forces:
     motto: {zh: "舰走到哪里，飞到哪里", en: "Where the ships go, we fly"}
     titles: []
     honours:
-      - {zh: "祖国功勋勋章三级（集体授予，2044，三角洲洪水空中救援）", en: "Order of Merit for the Fatherland, Third Class (conferred on the regiment, 2044, for air rescue in the delta flood)"}
+      - {order: ord_pkr7wh, grade: third_class, years: [2044], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "三角洲洪水空中救援", en: "for air rescue in the delta flood"}}
     equipment:
       zh: "一个反潜直升机中队、一个搜救中队和一个海上巡逻机分队，直升机十二架，其中十架可以上舰，海上巡逻机四架，另有从中国购买的侦察无人机。"
       en: "An anti-submarine helicopter squadron, a rescue squadron and a maritime patrol flight, with twelve helicopters, ten of them able to go to sea in ships, four maritime patrol aircraft and reconnaissance drones bought from China."
@@ -190,7 +198,7 @@ forces:
     motto: {zh: "山口有人", en: "The pass is manned"}
     titles: []
     honours:
-      - {zh: "总统荣誉证书（2040，边防部队建军一百周年）", en: "Presidential Certificate of Honour (2040, for the Border Troops' centenary)"}
+      - {order: ord_8zea3m, years: [2040], note: {zh: "边防部队建军一百周年", en: "for the Border Troops' centenary"}}
     equipment:
       zh: "两个边防营、一个机动巡逻连和支队直属的搜索犬队，卡尔诺瓦—斯拉夫纳和萨兰巴尔—泰尔纳两个口岸的检查站，十一座山地哨所，巡逻车约八十辆、雪地车二十余辆。"
       en: "Two border battalions, a mobile patrol company and the detachment's own search-dog team; the checkpoints at the Karnova–Slavna and Salambar–Terna crossings and eleven mountain posts, with about eighty patrol vehicles and more than twenty snowmobiles."

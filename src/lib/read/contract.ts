@@ -170,8 +170,35 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
       if (attempt(e, `headLine (${lang})`, () => L.headLine(e, lang).trim()) === "") bad.push(`${e.id}: headLine (${lang}) is empty`);
     }
 
+    // honours (M314): the sentence the build wrote of each record links its order where the order's name stands,
+    // and in both languages; an order's holders are cards, each under a grade the order has
+    if (e.kind === "person" || e.kind === "force") {
+      for (const [i, h] of ((e.kind === "person" ? e.person.honours : e.force.honours) ?? []).entries()) {
+        for (const lang of LANGS) {
+          if (!h.title[lang].trim()) bad.push(`${e.id}: honours[${i}].title (${lang}) is empty`);
+          if (h.order && !h.title[lang].includes(`[[${h.order}]]`)) bad.push(`${e.id}: honours[${i}].title (${lang}) does not link its order ${h.order}`);
+          if (h.detail && !/^[（(].+[）)]$/.test(h.detail[lang])) bad.push(`${e.id}: honours[${i}].detail (${lang}) is not the brackets`);
+        }
+        if (h.order && data.entities[h.order]?.kind !== "order") bad.push(`${e.id}: honours[${i}] names ${h.order}, which is no order`);
+      }
+    }
+    if (e.kind === "order") {
+      const keys = new Set((e.order.grades ?? []).map((g) => g.key));
+      for (const h of e.holders) {
+        const holder = data.entities[h.id];
+        if (holder?.kind !== "person" && holder?.kind !== "force") bad.push(`${e.id}: its holder ${h.id} is no person or force`);
+        if (h.grade !== undefined && !keys.has(h.grade)) bad.push(`${e.id}: ${h.id} holds it in the grade ${h.grade}, which it does not have`);
+        if (h.ungraded && (h.grade !== undefined || !e.order.ungraded)) bad.push(`${e.id}: ${h.id} is marked as holding it without a grade, and the order has no such way of holding it (or the holder has a grade)`);
+      }
+    }
+
     // a person's line and place in a list
     if (e.kind === "person") {
+      // their party is the first of those their card says are theirs, and their colour is that party's
+      const party = attempt(e, "partyOf", () => L.partyOf(data, e));
+      // one of no linked party says which: of no party at all, or of one that has no card
+      if ((party ? 1 : 0) + (e.independent ? 1 : 0) + (e.other_party ? 1 : 0) > 1) bad.push(`${e.id}: has a party, or is independent, or is of a party with no card: not two of the three`);
+      if (party && colour !== undefined && colour !== L.accentColor(data, party)) bad.push(`${e.id}: their party is ${party.id} and their colour is not its colour`);
       if (!L.personPost(e, "zh") !== !L.personPost(e, "en")) bad.push(`${e.id}: the line after their name is written in one language only`);
       attempt(e, "personRank", () => L.personRank(e));
       if (L.personSeats(e).some((id) => !id)) bad.push(`${e.id}: seated on a card with no id`);

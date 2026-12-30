@@ -47,12 +47,15 @@
    }
   },
   "holders": {
-   "$doc": "Who holds it, read from the person and force cards (grade: an index into grades).",
+   "$doc": "Who holds it, from the honours on the person and force cards (M314): one entry per holder and grade (a `key` of grades), highest grade first, with the year of each conferral.",
    "$list": {
     "id": "id:person|force",
-    "grade?": "int",
-    "years?": "int[]",
-    "times?": "int"
+    "grade?": "str",
+    "ungraded?": {
+     "$doc": "Holds a graded order without a grade as the order says it may be held (`order.ungraded`). A holder with neither this nor a grade, on an order with grades, is one whose grade the cards do not record (known debt: honour_without_grade).",
+     "$const": true
+    },
+    "years?": "int[]"
    }
   }
  },

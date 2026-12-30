@@ -5,6 +5,13 @@
 # their first-level units, the small states as states; every city is the last level. Design: docs/regions/vedra-design.md.
 # Positions and lengths are in design km in a local equal-area frame; frame.scale converts them to real km.
 territory: nat_4jepwq
+called:  # what card text calls this region where it states the scope of a record ({{record:…@region}}, pipeline/atlas/figures.py)
+  word: { zh: 全岛, en: on the island }
+  name: { zh: 维德拉岛, en: on Vedra }
+  its: { zh: 全岛, en: "island's" }
+  names: { zh: 维德拉岛, en: "Vedra's" }
+  also:  # other words for it, each with the form a token writes in its place; typed before a record's name they are refused
+    zh: { 岛上: word, 本岛: word }
 ref_owner: N05A  # the landmass (docs/codes.md): feeder roads N05A-X1 …
 states:
   - div_w802hc  # 斯韦滕省

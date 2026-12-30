@@ -9,6 +9,7 @@ forces:
     state: div_r9whm0
     parent: mil_301nag
     type: militia
+    arms: [guard]
     names: {zh: "马罗瓦托市工农赤卫队", en: "Marovato City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["马罗瓦托市工农赤卫队总队", "马罗瓦托赤卫队"], en: ["Marovato Red Guards"]}
     founded: "2017.09"
@@ -26,9 +27,9 @@ forces:
         name: {zh: "沃拉马米·拉索洛福", en: "Volamamy Rasolofo"}
     motto: {zh: "矿井不关，城门不开", en: "While the pits stay open, the city gates stay shut"}
     honours:
-      - {zh: "北方红旗勋章（集体授予，2020）", en: "Order of the Northern Red Banner (conferred on the command, 2020)"}
-      - {zh: "劳动红旗勋章（集体授予，2020，炮火下的矿山生产）", en: "Order of the Red Banner of Labour (conferred on the command, 2020, for keeping the mines at work under fire)"}
-      - {zh: "齿轮与稻穗勋章一级（集体授予，2037）", en: "Order of the Cog and Ear, First Class (conferred on the command, 2037)"}
+      - {order: ord_8768f2, years: [2020], manner: {zh: "集体授予", en: "conferred on the command"}}
+      - {order: ord_nbwr0h, years: [2020], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "炮火下的矿山生产", en: "for keeping the mines at work under fire"}}
+      - {order: ord_wdwr6q, grade: first_class, years: [2037], manner: {zh: "集体授予", en: "conferred on the command"}}
     equipment:
       zh: "矿山、钢铁厂、机关和草原农庄的赤卫营，步枪、机枪、迫击炮和高射机枪，井下的弹药库和防空洞，矿山铁路和各厂的卡车。"
       en: "The red guard battalions of the mines, the steelworks, the offices and the grassland farms, with rifles, machine guns, mortars and anti-aircraft machine guns, magazines and shelters down the mine, and the mine railway and the works lorries."
@@ -40,6 +41,7 @@ forces:
     state: div_r9whm0
     parent: mil_pcptyj
     type: militia
+    arms: [guard]
     names: {zh: "马罗瓦托市工农赤卫队工矿支队", en: "Industrial and Mining Detachment of the Marovato City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["马罗瓦托工矿支队"], en: ["Marovato Industrial and Mining Detachment"]}
     founded: "2029.04"
@@ -55,7 +57,7 @@ forces:
         name: {zh: "伊亚里·兰德里安蓬吉", en: "Iary Randriambonjy"}
     motto: {zh: "一班出矿，一班守城", en: "One shift digs, one shift stands guard"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2041，矿井透水抢险）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2041, for the rescue in the flooded mine)"}
+      - {order: ord_3d6sht, years: [2041], manner: {zh: "集体颁发", en: "awarded to the detachment"}, note: {zh: "矿井透水抢险", en: "for the rescue in the flooded mine"}}
     equipment:
       zh: "矿工赤卫团、钢铁厂赤卫团和兵工厂、铁路机务段的几个独立赤卫营，重机枪、82 毫米迫击炮和高射机枪，矿山铁路的机车和一列装了钢板的运矿车。"
       en: "The Miners' and the Steelworks Red Guard Regiments and separate battalions at the arms factory and the locomotive depot, with heavy machine guns, 82 mm mortars and anti-aircraft machine guns, the mine railway's engines and one ore train plated with steel."
@@ -67,6 +69,7 @@ forces:
     state: div_r9whm0
     parent: mil_fgvd35
     type: militia
+    arms: [guard]
     names: {zh: "马罗瓦托矿工赤卫团", en: "Marovato Miners' Red Guard Regiment"}
     aliases: {zh: ["矿工赤卫团", "马罗瓦托铬镍矿赤卫团"], en: ["Miners' Red Guard Regiment"]}
     founded: "2029.04"
@@ -84,7 +87,7 @@ forces:
     titles:
       - {zh: "「井架红旗」荣誉称号（2030）", en: "'Red Flag on the Headframe', honorary name (2030)"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，2042，西翼透水救援）", en: "Order of the Red Banner of Labour (conferred on the regiment, 2042, for the rescue in the west wing)"}
+      - {order: ord_nbwr0h, years: [2042], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "西翼透水救援", en: "for the rescue in the west wing"}}
     equipment:
       zh: "步枪、机枪和老式高射机枪，风镐、炸药和矿灯，两支矿山救护队，深二百米以下的三层防空巷道。"
       en: "Rifles, machine guns and old anti-aircraft machine guns, pneumatic drills, explosives and miners' lamps, two mine-rescue teams, and three levels of shelter galleries more than two hundred metres down."
@@ -96,6 +99,7 @@ forces:
     state: div_r9whm0
     parent: mil_fgvd35
     type: militia
+    arms: [guard]
     names: {zh: "马罗瓦托钢铁厂赤卫团", en: "Marovato Steelworks Red Guard Regiment"}
     aliases: {zh: ["钢铁厂赤卫团", "马罗瓦托钢铁联合企业赤卫团"], en: ["Steelworks Red Guard Regiment"]}
     founded: "2029.04"
@@ -111,7 +115,7 @@ forces:
         name: {zh: "瓦霍阿卡梅纳·拉索阿", en: "Vahoakamena Rasoa"}
     motto: {zh: "炉火不灭，阵地不丢", en: "The furnace never goes out and the position is never lost"}
     honours:
-      - {zh: "高原战争英勇劳动奖章（集体授予，2020）", en: "Medal for Valiant Labour in the Highland War (conferred on the works, 2020)"}
+      - {order: ord_liaagh, years: [2020], manner: {zh: "集体授予", en: "conferred on the works"}}
     equipment:
       zh: "步枪、机枪、迫击炮和 37 毫米高射炮，抢修炉子和铁轨的专业连，自己轧制的碉堡钢板和反坦克桩。"
       en: "Rifles, machine guns, mortars and 37 mm anti-aircraft guns, specialist companies for repairing furnaces and track, and bunker plate and anti-tank stakes from the works' own mill."
@@ -123,6 +127,7 @@ forces:
     state: div_r9whm0
     parent: mil_pcptyj
     type: militia
+    arms: [guard]
     names: {zh: "马罗瓦托市工农赤卫队城乡支队", en: "Town and Country Detachment of the Marovato City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["马罗瓦托城乡支队"], en: ["Marovato Town and Country Detachment"]}
     founded: "2029.04"
@@ -138,7 +143,7 @@ forces:
         name: {zh: "纳林德拉·拉扎芬博拉", en: "Narindra Razafimbola"}
     motto: {zh: "城里有灯，路上有人", en: "Lights in the town, people on the road"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2038，全市夜间疏散演习）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2038, for the city's night evacuation exercise)"}
+      - {order: ord_3d6sht, years: [2038], manner: {zh: "集体颁发", en: "awarded to the detachment"}, note: {zh: "全市夜间疏散演习", en: "for the city's night evacuation exercise"}}
     equipment:
       zh: "光荣区赤卫团、安达兰贝草原农庄赤卫团和市内公交、医院的几个赤卫营，步枪和机枪，征用的公共汽车、农庄卡车和马匹，全城的疏散路牌。"
       en: "The Glory District and Andalambe Grassland Farms Red Guard Regiments and battalions of the city transport and hospitals, with rifles and machine guns, requisitioned buses, farm lorries and horses, and the evacuation signs of the whole city."
@@ -150,6 +155,7 @@ forces:
     state: div_r9whm0
     parent: mil_jbyhhf
     type: militia
+    arms: [guard]
     names: {zh: "光荣区赤卫团", en: "Glory District Red Guard Regiment"}
     aliases: {zh: ["马罗瓦托光荣区赤卫团"], en: ["Marovato Glory District Regiment"]}
     founded: "2029.04"
@@ -165,7 +171,7 @@ forces:
         name: {zh: "叶浩然", en: "Yap Hao Ran"}
     motto: {zh: "每一扇窗后面都有人", en: "Someone behind every window"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2031，街道防空洞建设）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2031, for its street shelters)"}
+      - {order: ord_3d6sht, years: [2031], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "街道防空洞建设", en: "for its street shelters"}}
     equipment:
       zh: "步枪、机枪和火箭筒，楼顶的高射机枪，街道防空洞和沙袋库，医院、印刷厂和公交公司的专业连。"
       en: "Rifles, machine guns and rocket launchers, anti-aircraft machine guns on the roofs, street shelters and sandbag stores, and specialist companies from the hospital, the printing works and the bus company."
@@ -177,6 +183,7 @@ forces:
     state: div_r9whm0
     parent: mil_jbyhhf
     type: militia
+    arms: [guard]
     names: {zh: "安达兰贝草原农庄赤卫团", en: "Andalambe Grassland Farms Red Guard Regiment"}
     aliases: {zh: ["安达兰贝赤卫团"], en: ["Andalambe Red Guard Regiment"]}
     founded: "2029.04"
@@ -192,7 +199,7 @@ forces:
         name: {zh: "索阿马拉拉·特罗佐福齐", en: "Soamalala Trozofotsy"}
     motto: {zh: "草原上藏得下一座城", en: "The grassland can hide a city"}
     honours:
-      - {zh: "齿轮与稻穗勋章二级（集体授予，2039，储备粮建设）", en: "Order of the Cog and Ear, Second Class (conferred on the regiment, 2039, for its reserve granaries)"}
+      - {order: ord_wdwr6q, grade: second_class, years: [2039], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "储备粮建设", en: "for its reserve granaries"}}
     equipment:
       zh: "步枪、机枪和少量迫击炮，农庄的拖拉机、马匹和瘤牛群，地窖粮仓和给疏散居民准备的帐篷。"
       en: "Rifles, machine guns and a few mortars, the farms' tractors, horses and zebu herds, underground grain stores, and tents for the evacuated."
@@ -204,6 +211,7 @@ forces:
     state: div_r9whm0
     parent: mil_301nag
     type: militia
+    arms: [guard]
     names: {zh: "安科里卡市工农赤卫队", en: "Ankorika City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["安科里卡市工农赤卫队总队", "安科里卡赤卫队"], en: ["Ankorika Red Guards"]}
     founded: "2017.10"
@@ -221,8 +229,8 @@ forces:
         name: {zh: "乔里·拉乔尼里纳", en: "Jory Rajaonirina"}
     motto: {zh: "南边的门，我们自己看", en: "We mind the southern gate ourselves"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，2020，援助物资转运）", en: "Order of the Red Banner of Labour (conferred on the command, 2020, for forwarding aid supplies)"}
-      - {zh: "齿轮与稻穗勋章一级（集体授予，2036，港口坑道工程）", en: "Order of the Cog and Ear, First Class (conferred on the command, 2036, for the port tunnels)"}
+      - {order: ord_nbwr0h, years: [2020], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "援助物资转运", en: "for forwarding aid supplies"}}
+      - {order: ord_wdwr6q, grade: first_class, years: [2036], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "港口坑道工程", en: "for the port tunnels"}}
     equipment:
       zh: "港口、罐头厂、沿海经济区和甘蔗农庄的赤卫营，步枪、机枪和老式高射炮，渔船改的巡逻船，以及挖进海边山坡里的防空洞和仓库。"
       en: "The red guard battalions of the port, the cannery, the coastal economic zone and the cane farms, with rifles, machine guns and old anti-aircraft guns, fishing boats turned into patrol craft, and shelters and stores dug into the hills by the sea."
@@ -234,6 +242,8 @@ forces:
     state: div_r9whm0
     parent: mil_qhssv5
     type: militia
+    arms: [guard, coastal]
+    charge: anchor
     names: {zh: "安科里卡市工农赤卫队港口支队", en: "Harbour Detachment of the Ankorika City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["安科里卡港口支队"], en: ["Ankorika Harbour Detachment"]}
     founded: "2029.04"
@@ -249,7 +259,7 @@ forces:
         name: {zh: "沃尼索阿·法诺梅赞巴洛哈", en: "Vonisoa Fanomezambaloha"}
     motto: {zh: "船来有人接，敌来有人打", en: "Ships are met, and so are enemies"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2035，港口坑道竣工）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2035, on completing the port tunnels)"}
+      - {order: ord_3d6sht, years: [2035], manner: {zh: "集体颁发", en: "awarded to the detachment"}, note: {zh: "港口坑道竣工", en: "on completing the port tunnels"}}
     equipment:
       zh: "维纳宁贝区和沿海经济区两个赤卫团，码头和铁路的专业连，高射机枪、旧探照灯和十二条渔船，后山坑道里的弹药和粮食。"
       en: "The Vinanimbe District and Coastal Economic Zone Red Guard Regiments and specialist companies of the docks and railway, with anti-aircraft machine guns, old searchlights and twelve fishing boats, and ammunition and grain in the tunnels of the hill behind."
@@ -261,6 +271,7 @@ forces:
     state: div_r9whm0
     parent: mil_xhs612
     type: militia
+    arms: [guard]
     names: {zh: "维纳宁贝区赤卫团", en: "Vinanimbe District Red Guard Regiment"}
     aliases: {zh: ["安科里卡维纳宁贝区赤卫团"], en: ["Ankorika Vinanimbe Regiment"]}
     founded: "2029.04"
@@ -276,7 +287,7 @@ forces:
         name: {zh: "凯利拉扎纳·博洛瓦维", en: "Kelirazana Bolovavy"}
     motto: {zh: "钟一响，街就空", en: "The bell rings and the street is empty"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2044，老城大火扑救）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2044, for fighting the old-town fire)"}
+      - {order: ord_3d6sht, years: [2044], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "老城大火扑救", en: "for fighting the old-town fire"}}
     equipment:
       zh: "步枪、机枪和高射机枪，十二条渔船，架桥和修路的铁路连，罐头厂的食品储备，每条街一口铜钟。"
       en: "Rifles, machine guns and anti-aircraft machine guns, twelve fishing boats, a railway company that can bridge and mend track, the cannery's food reserve, and a bronze bell in every street."
@@ -288,6 +299,7 @@ forces:
     state: div_r9whm0
     parent: mil_xhs612
     type: militia
+    arms: [coastal, guard]
     names: {zh: "安科里卡沿海经济区赤卫团", en: "Ankorika Coastal Economic Zone Red Guard Regiment"}
     aliases: {zh: ["沿海经济区赤卫团", "塞拉南包区赤卫团"], en: ["Coastal Economic Zone Regiment"]}
     founded: "2043.03"
@@ -303,7 +315,7 @@ forces:
         name: {zh: "钟伟光", en: "Chung Vui Kong"}
     motto: {zh: "流水线上也有哨兵", en: "Sentries on the assembly line too"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2047，电子厂火灾扑救）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2047, for fighting the electronics-works fire)"}
+      - {order: ord_3d6sht, years: [2047], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "电子厂火灾扑救", en: "for fighting the electronics-works fire"}}
     equipment:
       zh: "步枪集中锁在三座区武器库里，厂区只放训练枪、灭火器和急救箱，合资企业赤卫连另有对讲机和叉车。"
       en: "Rifles locked in three district armouries, with only training rifles, fire extinguishers and first-aid kits kept in the factories; the joint-venture companies also have walkie-talkies and fork-lift trucks."
@@ -315,6 +327,7 @@ forces:
     state: div_r9whm0
     parent: mil_qhssv5
     type: militia
+    arms: [guard, border]
     names: {zh: "安科里卡市工农赤卫队边区支队", en: "Border Country Detachment of the Ankorika City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["安科里卡边区支队"], en: ["Ankorika Border Country Detachment"]}
     founded: "2029.04"
@@ -330,7 +343,7 @@ forces:
         name: {zh: "菲德利·扎菲卡博", en: "Fidely Zafikabo"}
     motto: {zh: "甘蔗地到国界，一路有岗", en: "Posts all the way from the cane to the border"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，2040，风暴后抢修铁路）", en: "Order of the Red Banner of Labour (conferred on the detachment, 2040, for reopening the railway after the storm)"}
+      - {order: ord_nbwr0h, years: [2040], manner: {zh: "集体授予", en: "conferred on the detachment"}, note: {zh: "风暴后抢修铁路", en: "for reopening the railway after the storm"}}
     equipment:
       zh: "安察哈法里甘蔗农庄和友谊铁路两个赤卫团，海边几个村的独立赤卫营，步枪、机枪和迫击炮，甘蔗小火车、拖拉机和砍刀。"
       en: "The Antsahafary Cane Farms and Friendship Railway Red Guard Regiments and separate battalions of the seaside villages, with rifles, machine guns and mortars, the narrow-gauge cane trains, tractors and machetes."
@@ -342,6 +355,7 @@ forces:
     state: div_r9whm0
     parent: mil_kw3y7k
     type: militia
+    arms: [guard]
     names: {zh: "安察哈法里甘蔗农庄赤卫团", en: "Antsahafary Cane Farms Red Guard Regiment"}
     aliases: {zh: ["安察哈法里赤卫团"], en: ["Antsahafary Red Guard Regiment"]}
     founded: "2029.04"
@@ -357,7 +371,7 @@ forces:
         name: {zh: "维克托里·拉科通巴托", en: "Viktory Rakotombato"}
     motto: {zh: "砍刀先磨快，枪再擦亮", en: "Sharpen the machete first, then clean the rifle"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2038，蔗田火灾扑救）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2038, for fighting the cane-field fire)"}
+      - {order: ord_3d6sht, years: [2038], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "蔗田火灾扑救", en: "for fighting the cane-field fire"}}
     equipment:
       zh: "步枪、机枪和迫击炮，每人一把砍刀，九台甘蔗小火车头和两百多节敞车，制糖厂的消防队和蛇伤急救箱。"
       en: "Rifles, machine guns and mortars, a machete for everyone, nine narrow-gauge cane engines and more than two hundred open wagons, the sugar mill's fire brigade and snakebite kits."
@@ -369,6 +383,7 @@ forces:
     state: div_r9whm0
     parent: mil_kw3y7k
     type: militia
+    arms: [guard]
     names: {zh: "友谊铁路赤卫团", en: "Friendship Railway Red Guard Regiment"}
     aliases: {zh: ["安科里卡友谊铁路赤卫团"], en: ["Ankorika Friendship Railway Regiment"]}
     founded: "2029.04"
@@ -384,8 +399,8 @@ forces:
         name: {zh: "罗扎·拉科托塔菲塔", en: "Roza Rakototafita"}
     motto: {zh: "道钉一颗不少", en: "Not one spike missing"}
     honours:
-      - {zh: "高原战争英勇劳动奖章（集体授予，2020，护路）", en: "Medal for Valiant Labour in the Highland War (conferred on the line guards, 2020)"}
-      - {zh: "人民友谊勋章（集体授予，2039）", en: "Order of Friendship of Peoples (conferred on the regiment, 2039)"}
+      - {order: ord_liaagh, years: [2020], manner: {zh: "集体授予护路部队", en: "conferred on the line guards"}}
+      - {order: ord_aj1v8t, years: [2039], manner: {zh: "集体授予", en: "conferred on the regiment"}}
     equipment:
       zh: "步枪和轻机枪，手摇轨道车、起道机和备用钢轨，沿线三十一座道班房，口岸货场的吊车。"
       en: "Rifles and light machine guns, hand-pumped rail trolleys, track jacks and spare rail, thirty-one gangers' huts along the line, and the cranes of the crossing's goods yard."
@@ -397,6 +412,7 @@ forces:
     state: div_r9whm0
     parent: mil_301nag
     type: militia
+    arms: [guard]
     names: {zh: "察拉沃卡市工农赤卫队", en: "Tsaravoka City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["察拉沃卡市工农赤卫队总队", "察拉沃卡赤卫队"], en: ["Tsaravoka Red Guards"]}
     founded: "2017.10"
@@ -414,19 +430,20 @@ forces:
         name: {zh: "皮奥特拉·扎菲拉瓦", en: "Piotra Zafilava"}
     motto: {zh: "灯塔亮着，北方就醒着", en: "While the lighthouse burns, the north is awake"}
     honours:
-      - {zh: "高原战争英勇劳动奖章（集体授予，2020，守卫北部海岸）", en: "Medal for Valiant Labour in the Highland War (conferred on the command, 2020, for guarding the northern coast)"}
-      - {zh: "齿轮与稻穗勋章二级（集体授予，2038，雷达站山路修建）", en: "Order of the Cog and Ear, Second Class (conferred on the command, 2038, for building the radar station road)"}
+      - {order: ord_liaagh, years: [2020], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "守卫北部海岸", en: "for guarding the northern coast"}}
+      - {order: ord_wdwr6q, grade: second_class, years: [2038], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "雷达站山路修建", en: "for building the radar station road"}}
     equipment:
       zh: "渔港、机关、丁香园和山地林场的赤卫营，步枪、机枪和老式高射机枪，渔船上的电台，晒场的铜钟，丁香仓库底下的防空洞。"
       en: "The red guard battalions of the fishing port, the offices, the clove groves and the mountain forests, with rifles, machine guns and old anti-aircraft machine guns, radios on the fishing boats, the bells of the drying yards, and shelters under the clove warehouse."
     notes:
       zh: "察拉沃卡市工农赤卫队是五个市总队里人数最少的，十七万人散在全国最北的两万平方公里上。它的前身是 2017 年渔业公司和丁香合作社的工人赤卫队，高原战争中前线在南边，这里没有打过仗，农庄赤卫营守着灯塔和电台过了三年。如今它最要紧的任务是给[[poi_f0xxc3]]守山路，战时还要在一夜之间把渔船散到背风的小湾里。训练看海也看花：八月船队出不了海，正好集中操练；采丁香的几个星期谁也叫不来，总队索性放假。[[per_j7f3xb]] 2028 至 2036 年在这里当政治委员。人手一年比一年紧，年轻人跟船出海不回来，名册上的名字要到第三年才许划掉。"
-      en: "The Tsaravoka City Red Guards are the smallest of the five city commands, 170,000 people scattered over 20,000 square kilometres in the far north of the country. They go back to the workers' red guards of the fishing company and the clove co-operative in 2017. The front in the Highland War was away to the south and there was no fighting here; the farm battalion spent the three years guarding the lighthouses and the radio station. The command's most pressing duty now is to hold the mountain road to the [[poi_f0xxc3]], and in war it must also scatter the fishing boats among the sheltered coves in a single night. Its training follows the sea and the blossom. In August, when the fleet cannot sail, everyone is called in to drill; in the weeks of the clove harvest nobody will come, so the command simply gives them leave. [[per_j7f3xb]] was its commissar from 2028 to 2036. Hands grow fewer every year, for the young go to sea and do not come back, and a name may be struck off the rolls only in the third year."
+      en: "The Tsaravoka City Red Guards are the smallest of the five city commands, {{force.strength}} people scattered over 20,000 square kilometres in the far north of the country. They go back to the workers' red guards of the fishing company and the clove co-operative in 2017. The front in the Highland War was away to the south and there was no fighting here; the farm battalion spent the three years guarding the lighthouses and the radio station. The command's most pressing duty now is to hold the mountain road to the [[poi_f0xxc3]], and in war it must also scatter the fishing boats among the sheltered coves in a single night. Its training follows the sea and the blossom. In August, when the fleet cannot sail, everyone is called in to drill; in the weeks of the clove harvest nobody will come, so the command simply gives them leave. [[per_j7f3xb]] was its commissar from 2028 to 2036. Hands grow fewer every year, for the young go to sea and do not come back, and a name may be struck off the rolls only in the third year."
 
   - id: mil_d0e6f1
     state: div_r9whm0
     parent: mil_90rvy6
     type: militia
+    arms: [guard]
     names: {zh: "察拉沃卡市工农赤卫队城港支队", en: "Town and Harbour Detachment of the Tsaravoka City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["察拉沃卡城港支队"], en: ["Tsaravoka Town and Harbour Detachment"]}
     founded: "2029.04"
@@ -442,7 +459,7 @@ forces:
         name: {zh: "瓦伦蒂娜·安蒂特拉瓦里", en: "Valentina Antitravary"}
     motto: {zh: "船散得开，人聚得拢", en: "Boats that can scatter, people who can gather"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2041，台风撤离）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2041, for the typhoon evacuation)"}
+      - {order: ord_3d6sht, years: [2041], manner: {zh: "集体颁发", en: "awarded to the detachment"}, note: {zh: "台风撤离", en: "for the typhoon evacuation"}}
     equipment:
       zh: "先锋区和渔民区两个赤卫团，冷库、车队和学校的专业连，高射机枪和旧探照灯，八十多条编了号的渔船和一百二十辆运丁香的卡车。"
       en: "The Pioneer District and Fishermen's District Red Guard Regiments and specialist companies of the cold store, the lorry fleet and the schools, with anti-aircraft machine guns and old searchlights, more than eighty numbered fishing boats and 120 clove lorries."
@@ -454,6 +471,7 @@ forces:
     state: div_r9whm0
     parent: mil_d0e6f1
     type: militia
+    arms: [engineers, guard]
     names: {zh: "察拉沃卡先锋区赤卫团", en: "Tsaravoka Pioneer District Red Guard Regiment"}
     aliases: {zh: ["察拉沃卡城区赤卫团"], en: ["Tsaravoka Town Regiment"]}
     founded: "2029.04"
@@ -469,7 +487,7 @@ forces:
         name: {zh: "夫拉迪米里·安德里安巴托索阿", en: "Vladimiry Andriambatosoa"}
     motto: {zh: "公路从这里开始，防线也从这里开始", en: "The road begins here, and so does the defence"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2034，丁香仓库防空洞）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2034, for the shelter under the clove warehouse)"}
+      - {order: ord_3d6sht, years: [2034], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "丁香仓库防空洞", en: "for the shelter under the clove warehouse"}}
     equipment:
       zh: "步枪、机枪和屋顶上的高射机枪，运输队的卡车，国营食堂的行军锅，丁香仓库底下能容六千人的防空洞。"
       en: "Rifles and machine guns, anti-aircraft machine guns on the roofs, the lorries of the transport depot, the field kitchens of the state canteen, and a shelter for six thousand under the clove warehouse."
@@ -481,6 +499,7 @@ forces:
     state: div_r9whm0
     parent: mil_d0e6f1
     type: militia
+    arms: [guard]
     names: {zh: "察拉沃卡渔民区赤卫团", en: "Tsaravoka Fishermen's District Red Guard Regiment"}
     aliases: {zh: ["察拉沃卡渔港赤卫团"], en: ["Tsaravoka Fishing Port Regiment"]}
     founded: "2029.04"
@@ -496,7 +515,7 @@ forces:
         name: {zh: "塔蒂亚娜·拉科托扎菲", en: "Tatiana Rakotozafy"}
     motto: {zh: "网收得回，人也要回得来", en: "The net comes home, and so must the crew"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2036，海上救护）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2036, for rescue at sea)"}
+      - {order: ord_3d6sht, years: [2036], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "海上救护", en: "for rescue at sea"}}
     equipment:
       zh: "步枪和轻机枪，八十多条渔船上的电台和信号旗，两支海上救护队，码头的吊车，补网的麻绳和伪装网。"
       en: "Rifles and light machine guns, radios and signal flags on more than eighty fishing boats, two sea-rescue teams, the cranes of the quay, and rope and camouflage nets made in the net yard."
@@ -508,6 +527,7 @@ forces:
     state: div_r9whm0
     parent: mil_90rvy6
     type: militia
+    arms: [guard, mountain]
     names: {zh: "察拉沃卡市工农赤卫队山谷支队", en: "Valley and Mountain Detachment of the Tsaravoka City Workers' and Peasants' Red Guards"}
     aliases: {zh: ["察拉沃卡山谷支队"], en: ["Tsaravoka Valley and Mountain Detachment"]}
     founded: "2029.04"
@@ -523,7 +543,7 @@ forces:
         name: {zh: "沃尼哈里·安德里安措罗纳", en: "Vonihary Andriantsorona"}
     motto: {zh: "山路通，雷达就看得见", en: "While the road is open, the radar can see"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2039，雷达站山路抢修）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2039, for repairs to the radar station road)"}
+      - {order: ord_3d6sht, years: [2039], manner: {zh: "集体颁发", en: "awarded to the detachment"}, note: {zh: "雷达站山路抢修", en: "for repairs to the radar station road"}}
     equipment:
       zh: "丁香谷和马罗卡北坡两个赤卫团，坦佐纳岬角的四个独立赤卫营，步枪、机枪和少量迫击炮，骡队、拖拉机和修路的石料场。"
       en: "The Clove Valley and Maroka North Slope Red Guard Regiments and four separate battalions on the Tanjona cape, with rifles, machine guns and a few mortars, mule trains, tractors and quarries for road stone."
@@ -535,6 +555,7 @@ forces:
     state: div_r9whm0
     parent: mil_9syn70
     type: militia
+    arms: [guard]
     names: {zh: "察拉沃卡丁香谷赤卫团", en: "Tsaravoka Clove Valley Red Guard Regiment"}
     aliases: {zh: ["丁香谷农庄赤卫团"], en: ["Clove Valley Farms Regiment"]}
     founded: "2029.04"
@@ -550,7 +571,7 @@ forces:
         name: {zh: "法利·尼赫维特拉", en: "Faly Nihevitra"}
     motto: {zh: "花蕾要摘，岗也要站", en: "Buds to pick and posts to stand"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2037，蒸馏厂灭火）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2037, for fighting the distillery fire)"}
+      - {order: ord_3d6sht, years: [2037], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "蒸馏厂灭火", en: "for fighting the distillery fire"}}
     equipment:
       zh: "步枪和机枪，生产队的铜钟和竹梯，丁香油蒸馏厂的储油罐，仓库楼上给城里疏散居民留的一万张草席。"
       en: "Rifles and machine guns, the bells and bamboo ladders of the production teams, the tanks of the clove-oil distillery, and ten thousand straw mats in the warehouse lofts for people evacuated from the town."
@@ -562,6 +583,7 @@ forces:
     state: div_r9whm0
     parent: mil_9syn70
     type: militia
+    arms: [guard]
     names: {zh: "察拉沃卡马罗卡北坡赤卫团", en: "Tsaravoka Maroka North Slope Red Guard Regiment"}
     aliases: {zh: ["北坡山地赤卫团"], en: ["Maroka North Slope Regiment"]}
     founded: "2029.04"
@@ -577,10 +599,10 @@ forces:
         name: {zh: "海因戈蒂亚纳·隆巴", en: "Haingotiana Lomba"}
     motto: {zh: "山不说话，人要说话", en: "The mountain keeps silent; people must report"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2042，雪灾救援）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the regiment, 2042, for relief in the great snow)"}
+      - {order: ord_3d6sht, years: [2042], manner: {zh: "集体颁发", en: "awarded to the regiment"}, note: {zh: "雪灾救援", en: "for relief in the great snow"}}
     equipment:
       zh: "步枪和猎枪，骡队、牛角号和信号火堆，林场的油锯，岩洞里的土豆和药材，三十七座山口木屋。"
       en: "Rifles and hunting guns, mule trains, ox horns and signal fires, the chain saws of the state forest, potatoes and medicinal herbs in caves, and thirty-seven huts on the passes."
     notes:
       zh: "北坡赤卫团只有一万四千人，守着近一万平方公里的山。电话线进不了多数村子，消息靠牛角号和山头的火堆往下传，从最远的村子到山脚的镇子要传九次，快时四十分钟。团里的人多是牧民、伐木工和留在家里的老人，年轻人服完兵役大多进了城，五十岁以上的占了将近一半。人民军的巡逻队在山里堵翻山找船的人，由赤卫团出向导，可是向导带的路常常绕远，村里人都知道，没有谁去说。2042 年大雪封山，团里分成两百个小组挨家送土豆和柴火，十二天里只冻死了一位独居的老人，团长至今记着他的名字。"
-      en: "The North Slope Red Guard Regiment has only 14,000 people for nearly 10,000 square kilometres of mountain. The telephone does not reach most villages, and news comes down by ox horn and hilltop fire; from the farthest village to the town at the foot it is passed on nine times, in forty minutes at best. Its members are mostly herders, woodcutters and the old who have stayed at home, for the young tend to settle in the city after military service, and nearly half the regiment is over fifty. The People's Army patrols that stop those crossing the mountains to look for a boat take their guides from the regiment. The guides often lead them the long way round; everyone in the villages knows it, and nobody has said so. When snow closed the mountain in 2042 the regiment split into two hundred groups to carry potatoes and firewood from house to house. In twelve days one old man, who lived alone, froze to death, and the regiment's commander still remembers his name."
+      en: "The North Slope Red Guard Regiment has only {{force.strength}} people for nearly 10,000 square kilometres of mountain. The telephone does not reach most villages, and news comes down by ox horn and hilltop fire; from the farthest village to the town at the foot it is passed on nine times, in forty minutes at best. Its members are mostly herders, woodcutters and the old who have stayed at home, for the young tend to settle in the city after military service, and nearly half the regiment is over fifty. The People's Army patrols that stop those crossing the mountains to look for a boat take their guides from the regiment. The guides often lead them the long way round; everyone in the villages knows it, and nobody has said so. When snow closed the mountain in 2042 the regiment split into two hundred groups to carry potatoes and firewood from house to house. In twelve days one old man, who lived alone, froze to death, and the regiment's commander still remembers his name."

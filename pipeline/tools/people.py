@@ -95,6 +95,7 @@ def brief(state: str) -> dict:
     """What a card writer needs for one state (M208): everyone in scope there with their roles and the text that
     already names them, and the state's places, parties and organisations with their ids."""
     import re
+    from atlas import orders as O
     from atlas import people as P
     ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
     reg = {p["en"]: p for p in load()}
@@ -108,7 +109,18 @@ def brief(state: str) -> dict:
                     "post is held in: for a role below, its `at` (or the card of an organ of it); write the role's title in the post's "
                     "words. A post that by itself seats the person on another card too (a commander who is the city's head) adds "
                     "also: [<that card's id>]. A former holder's post is closed with until. See docs/people-research.md.",
-           "people": [], "places": [], "parties": [], "organisations": []}
+           # M314: an honour is a record and a party is a field, so a new card is written in the shape the build checks
+           "honours": "One record per honour, not a sentence: {order: <id of an order below>, grade: <a key of its grades>, years: [each year]}, with "
+                      "manner: {zh, en} (how it was conferred) and note: {zh, en} (what for) where the card says more. An honour with no card "
+                      "(a society's prize) gives name: {zh, en} in place of order. A decoration of the person's own state is always an `order`; "
+                      "an order with grades is held in one unless its `ungraded` lets this holder go without. When and how often are fields, never "
+                      "words: every conferral is a year of `years` (no 两次：, twice:, ×N in manner or note), and a bar or device added later is "
+                      "grade + grade_years: [year] on an order whose grades are devices. The build writes the sentence. See docs/people-research.md 第六节.",
+           "party": "The party line is words; link each party that has a card ([[pty_…]]). If it links any, write member_of beside it: the linked "
+                    "parties that are theirs, the main one first; or [] if none is, and then why: independent: true (of no party: one they left, "
+                    "one they may not join) or other_party: {zh, en} (their party has no card). A party a role "
+                    "below seats them for is in member_of, unless they belong to none and their line links it.",
+           "people": [], "places": [], "parties": [], "organisations": [], "orders": []}
     for en, rs in roles.items():
         mine = [r for r in rs if r["role"] and (under(ents[r["at"]]) or ents[r["at"]].get("kind") in ("party", "organization", "bloc")
                 and (ents[r["at"]].get("state") == state or ents[r["at"]].get("based") == state or under(ents.get(ents[r["at"]].get("based") or ents[r["at"]].get("state") or "", {}))))]
@@ -127,13 +139,21 @@ def brief(state: str) -> dict:
             out["parties"].append({"id": e["id"], "zh": e["names"]["zh"], "en": e["names"]["en"]})
         elif e.get("kind") == "organization" and (e.get("based") == state or under(e)):
             out["organisations"].append({"id": e["id"], "zh": e["names"]["zh"], "en": e["names"]["en"]})
+        elif e.get("kind") == "order" and O.at_home(ents, e["order"]["issuer"], state):  # what the state's own people are given
+            f = e["order"]
+            out["orders"].append({"id": e["id"], "zh": e["names"]["zh"], "en": e["names"]["en"], "precedence": f["precedence"],
+                                  **{k: f[k] for k in ("established", "grades", "ungraded", "grade_style", "inscribed") if k in f}})
+    out["orders"].sort(key=lambda o: o["precedence"])
     return out
 
 
 def lint(paths: list[str]) -> int:
     """Check card files against the rules without building or writing anything: what the build would warn."""
     import yaml as Y
+    from types import SimpleNamespace
+    from atlas import orders as O
     from atlas import people as P
+    from atlas import schema
     from atlas.world import World, _TextDates
     world = World()
     ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
@@ -149,9 +169,16 @@ def lint(paths: list[str]) -> int:
         if c.get("id") not in reg:
             print(f"{c.get('id')}: not in the registry"); bad += 1
             continue
-        if extra := set(c) - set(P.CARD_KEYS):
-            print(f"{c['id']}: unknown keys {sorted(extra)}"); bad += 1
+        for m in schema.source_errors("person", c, c["id"]):  # its shape, as --check holds it (an honour that is a sentence is refused here)
+            print(m); bad += 1
         for m in P.card_errors(c, reg[c["id"]], roles.get(reg[c["id"]]["en"], []), ents, world.honours):
+            print(m); bad += 1
+    # M314: the honours against their orders and the party against the party line, as the build holds them
+    # (over every card, these in place of the ones on file, so that the lists of known debt are judged whole)
+    mine = {c.get("id") for c in cards}
+    these = SimpleNamespace(person_cards=cards + [c for c in world.person_cards if c.get("id") not in mine], forces=world.forces, people=world.people)
+    for m in O.honour_errors(these, ents) + P.party_errors(these, ents):
+        if m.split(" ")[0].rstrip(":") in mine:
             print(m); bad += 1
     print(f"{len(cards)} cards, {bad} problems")
     return bad

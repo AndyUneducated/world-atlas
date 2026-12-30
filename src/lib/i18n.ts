@@ -43,7 +43,8 @@ const STRINGS = {
   orderPrecedence: { zh: "位次", en: "Precedence" },
   orderHolderCount: { zh: "持有人", en: "Holders" },
   orderGrades: { zh: "等级", en: "Grades" },
-  orderGradeUnknown: { zh: "等级未详", en: "Grade not given" },
+  // holders of a graded order whose grade the cards do not record: known debt (honour_without_grade); goes with it
+  orderGradeNotRecorded: { zh: "等级未载", en: "Grade not recorded" },
   orderAwardedFor: { zh: "授予条件", en: "Awarded for" },
   orderDesign: { zh: "式样", en: "Design" },
   orderRibbon: { zh: "绶带", en: "Ribbon" },

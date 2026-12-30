@@ -7,24 +7,26 @@
 #               of the list; lower forces take charges by what they are (an air wing wings, a fleet an anchor …)
 # arms_division how the top-level badge's field is divided (plain, chief, per_pale, per_fess, per_bend, bordure …)
 # divisions     the field divisions lower badges choose from (siblings take different ones)
-# services      service name (regular expression) → the colour of its band on the badges below it
+# services      the branch of a level-1 force (`branch` on its record, or what its type or the force above gives:
+#               docs/military.md) → the colour of its band on the badges below it
+# arm_bands     instead of services, where the band goes by the level-1 force's kind of troops: arm → colour, for
+#               the first of its `arms` that has one
 # numerals      roman, arabic or chinese, for a division's, brigade's or regiment's number
 # ring_lang     on a roundel's ring: zh or en
-# rules         extra (pattern, [charges]) tried before the common ones; avoid: charges the state would not use;
-#               generic: what a force with nothing particular takes.
-#               A rule with one charge instead of a list ([pattern, charge]) decides: the force takes that charge
-# main          the top-level force that carries the arms (regular expression on its Chinese name); without it the
-#               state's armed forces, else its largest force
+# rules         extra [arm, [charges]] tried before the common ones (atlas/insignia.py RULES), for forces whose
+#               `arms` or type give that arm ([[arm, arm], [charges]]: any of them); avoid: charges the state would
+#               not use; generic: what a force with nothing particular takes. A force whose badge is settled says
+#               so itself: `charge` (that one) or `charges` (these first) on its record in world/military
+# main          the top-level force that carries the arms (its id); without it the state's armed forces, else its
+#               largest force
 # numbers_from  the level from which badges show their number (2 unless given)
 # tones         the colours (metal, light or dark) of a charge's main and second parts wherever they stand out from
 #               the field; without it, and where they do not, the ones that contrast most
 # ring_span     on a roundel: how many degrees of the ring the force's name may fill (100 unless given)
 # ring_mark     a charge set small at the foot of a roundel's ring on every badge
-# also          forces of the state that follow another tradition: a list of {match, tradition}, where match is a
-#               regular expression on the Chinese name of the top force of the tree (its lower forces follow it whatever
-#               they are called) and tradition a key of this file. Forces under one key count as one family wherever
-#               their state is: one of them carries the arms, and variety is checked over all of them together.
-#               A key beginning with _ is not a state
+# A key is a state's id, or a union's: the joint forces of a union of states (`union` on the top force of their tree,
+# in whichever member state its staff sits) follow the union's tradition and count as one family: one of them carries
+# the arms, and variety is checked over all of them together. _default is what every tradition starts from
 # Charges are named in pipeline/atlas/insignia.py (C).
 
 _default:
@@ -39,10 +41,9 @@ country:CN:
   colours: {field: "#C8102E", alt: "#8E0C21", metal: "#F2C230", light: "#FFFFFF", dark: "#5C0815"}
   ring_colour: "#5C0815"
   motif: [star, star_ring]
-  services: {"陆军|Ground": "#4F6B3A", "海军|Navy": "#1F3F7A", "空军|Air Force": "#3A78B8", "火箭军|Rocket": "#5E5E5E", "武警|Armed Police": "#2F5D3A", "太空|Space": "#22305E", "联勤|Logistic": "#7A6232"}
+  services: {army: "#4F6B3A", navy: "#1F3F7A", air_force: "#3A78B8", rocket_force: "#5E5E5E", gendarmerie: "#2F5D3A", space_force: "#22305E", logistics: "#7A6232"}
   rules:
-    - ["战区$|Theatre Command$", [star_ring, arrows, laurel]]
-    - ["边防|海警|Coast Guard|Border", [lighthouse, tower, keys]]
+    - [[border, coast_guard], [lighthouse, tower, keys]]
   avoid: [eagle, eagle_wreath, cross, cross_greek, cross_pattee, cross_maltese, sword_wreath]
   generic: [star_ring, laurel, arrows, spearhead, oak, shield_sword, compass]
 
@@ -51,11 +52,10 @@ country:US:
   numerals: arabic
   colours: {field: "#1F2A5C", alt: "#8B1E1E", metal: "#D4A72C", light: "#FFFFFF", dark: "#111827"}
   motif: [eagle, eagle_wreath]
-  services: {"Army|陆军": "#3F5130", "Navy|海军": "#0B2545", "Marine|陆战": "#8B1E1E", "Air Force|空军|Air National": "#2E5A9E", "Space|太空": "#111827", "Coast Guard|海岸警卫": "#C8102E", "National Guard|国民警卫": "#4A5D23"}
+  services: {army: "#3F5130", navy: "#0B2545", marines: "#8B1E1E", air_force: "#2E5A9E", space_force: "#111827", coast_guard: "#C8102E", national_guard: "#4A5D23"}
   rules:
-    - ["Rescue|救援", [wings, caduceus]]
-    - ["Cyber|网络", [bolt, eye]]
-    - ["^美国南方司令部", [sun, compass]]
+    - [rescue, [wings, caduceus]]
+    - [cyber, [bolt, eye]]
   avoid: [star_rifles, hammer_sickle, rifle_spade, pickaxe_rifle, cross_pattee, swastika]
   generic: [eagle, swords, arrows, spearhead, shield_sword, oak, compass, laurel]
 
@@ -64,7 +64,7 @@ div_mxk885:  # Vania
   colours: {field: "#1E4D99", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#0E2346"}
   arms_division: per_fess
   motif: [stars3, star_ring]
-  services: {"陆军|Army": "#4B6B3C", "海军陆战|Marines": "#8B1E1E", "海军|Navy": "#0B2545", "空军|Air Force": "#6FA8DC", "特种|Special": "#222222", "后勤|Logistics": "#7A6A3A", "边防|Border": "#2E7D6B"}
+  services: {army: "#4B6B3C", marines: "#8B1E1E", navy: "#0B2545", air_force: "#6FA8DC", special_forces: "#222222", logistics: "#7A6A3A", border_guard: "#2E7D6B"}
   avoid: [star_rifles, hammer_sickle, rifle_spade, eagle_wreath]
   generic: [swords, oak, spearhead, shield_sword, arrows, sword, laurel, compass]
 
@@ -73,7 +73,7 @@ div_srn7wv:  # Kastria
   colours: {field: "#9E1B32", alt: "#FFFFFF", metal: "#E8B923", light: "#FFFFFF", dark: "#1A1A1A"}
   arms_division: pale
   motif: [sun, eagle_wreath]
-  services: {"陆军|Land": "#4E5B31", "海军|Navy": "#14325C", "空军|Air": "#5A8DBF", "安全|Security|State Security": "#1A1A1A", "边防|Border": "#3B6B5A"}
+  services: {army: "#4E5B31", navy: "#14325C", air_force: "#5A8DBF", internal_troops: "#1A1A1A", border_guard: "#3B6B5A"}
   avoid: [star_rifles, hammer_sickle, rifle_spade, cross, cross_greek]
   generic: [eagle, sun, swords, oak, spearhead, arrows, shield_sword, laurel]
 
@@ -84,7 +84,7 @@ div_s07wh5:  # Masovoly
   colours: {field: "#1F6B3A", alt: "#C8102E", metal: "#E8B923", light: "#FFFFFF", dark: "#0E3A1E"}
   ring_colour: "#C8102E"
   motif: [sun, star_rifles]
-  services: {"陆军|Ground": "#4D5F2E", "空军|Air": "#3A6FA8", "防空|Air Defence": "#5B6E8C", "海|Coast|Navy": "#1F3F7A", "赤卫|Red Guards": "#B22222", "社会安全|Social Security": "#3A3A3A"}
+  services: {army: "#4D5F2E", air_force: "#3A6FA8", air_defence: "#5B6E8C", navy: "#1F3F7A", militia: "#B22222", internal_troops: "#3A3A3A"}
   avoid: [eagle, eagle_wreath, cross, cross_greek, cross_pattee, cross_maltese]
   generic: [star_rifles, sun, laurel, rifles, arrows, star_ring, spearhead]
 
@@ -93,10 +93,10 @@ div_rbcxzz:  # Tsimarovo (Nazi Germany model)
   colours: {field: "#C8102E", alt: "#111111", metal: "#C9CCD1", light: "#FFFFFF", dark: "#111111"}
   arms_division: plain
   motif: [swastika, eagle_wreath]
-  services: {"党卫|Protection Squadron|SS": "#111111", "冲锋|Storm|SA": "#8B5A2B", "空军|Air": "#5E7FA3", "海军|Navy": "#1C2B4A", "陆军|Army": "#5C6650"}
+  services: {party_guard: "#111111", militia: "#8B5A2B", air_force: "#5E7FA3", navy: "#1C2B4A", army: "#5C6650"}
   rules:
-    - ["党卫|Protection Squadron", [sig, skull]]
-    - ["冲锋|Storm", [swords, spearhead]]
+    - [party_guard, [sig, skull]]
+    - [stormtroops, [swords, spearhead]]
   avoid: [star, star_ring, star_rifles, hammer_sickle, stars3, laurel]
   generic: [cross_pattee, eagle, sig, oak, swords, spearhead, gauntlet, sword_wreath]
 
@@ -107,7 +107,7 @@ div_r9whm0:  # Avaratsy
   colours: {field: "#C8102E", alt: "#1F5E3A", metal: "#E8B923", light: "#FFFFFF", dark: "#123A24"}
   ring_colour: "#1F5E3A"
   motif: [cog_rice, star_rifles]
-  services: {"陆军|Ground|People's Army": "#4E6A35", "空军|Air": "#3A78B8", "海军|Navy": "#1F3F7A", "内卫|Interior": "#3A3A3A", "赤卫|Red Guards": "#B22222"}
+  services: {army: "#4E6A35", air_force: "#3A78B8", navy: "#1F3F7A", internal_troops: "#3A3A3A", militia: "#B22222"}
   avoid: [eagle, eagle_wreath, cross, cross_greek, cross_pattee, cross_maltese, sword_wreath]
   generic: [star_rifles, hammer_sickle, laurel, rifles, arrows, star_ring, cog]
 
@@ -116,7 +116,7 @@ div_q7nhd9:  # National Legionary State
   colours: {field: "#1E5B2E", alt: "#111111", metal: "#C9CCD1", light: "#FFFFFF", dark: "#111111"}
   motif: [grille, cross_maltese]
   rules:
-    - ["军团|Legion", [grille, cross_maltese, sword]]
+    - [legionary, [grille, cross_maltese, sword]]
   avoid: [star, star_ring, star_rifles, hammer_sickle, eagle_wreath]
   generic: [grille, cross_maltese, sword, oak, swords, spearhead]
 
@@ -127,7 +127,7 @@ div_st5cb2:  # Great Heng
   rim: "#C0392B"
   arms_division: per_pale
   motif: [dipper_balance, dipper]
-  services: {"禁军|Imperial Guard": "#7A1F14", "水师|Navy": "#1F3F7A", "边军|Frontier": "#5C6650"}
+  services: {guard: "#7A1F14", navy: "#1F3F7A", border_guard: "#5C6650"}
   avoid: [eagle, eagle_wreath, star_rifles, hammer_sickle, cross, cross_greek, cross_pattee, cross_maltese, aircraft]
   generic: [halberds, dipper, balance, sword, arrows, castle, tower]
 
@@ -162,7 +162,7 @@ div_t5zph6:  # Sahiliya
   colours: {field: "#1C7C3C", alt: "#1F5AA6", metal: "#E8D9A0", light: "#FFFFFF", dark: "#0C3B1C"}
   arms_division: base
   motif: [crescent]
-  services: {"陆军|Army": "#5B6B3A", "海军|Navy": "#1F3F7A", "空军|Air": "#3A78B8", "守护者|Guardians": "#0C3B1C"}
+  services: {army: "#5B6B3A", navy: "#1F3F7A", air_force: "#3A78B8", guard: "#0C3B1C"}
   avoid: [cross, cross_greek, cross_pattee, cross_maltese, eagle_wreath, swastika, hammer_sickle]
   generic: [crescent, swords, spearhead, rifles, arrows, sword]
 
@@ -179,7 +179,7 @@ div_mj41d0:  # Ambohara
   colours: {field: "#1F3A6B", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#0E1F3D"}
   arms_division: chief
   motif: [cross, cross_greek]
-  services: {"陆军|Army": "#4E5F35", "空军|Air": "#5A8DBF", "海军|Navy": "#0B2545", "国民警卫|National Guard": "#6B4E2E"}
+  services: {army: "#4E5F35", air_force: "#5A8DBF", navy: "#0B2545", national_guard: "#6B4E2E"}
   avoid: [star_rifles, hammer_sickle, swastika, skull]
   generic: [cross, swords, peak, oak, shield_sword, sword_wreath, laurel]
 
@@ -188,7 +188,7 @@ div_dmf47n:  # Menavaly
   colours: {field: "#556B2F", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#26300F"}
   arms_division: per_fess
   motif: [star, star_ring]
-  services: {"陆军|Army": "#6B5B2E", "空军|Air": "#5A8DBF", "海军|Navy": "#1F3F7A", "宪兵|Gendarm": "#8B1E1E"}
+  services: {army: "#6B5B2E", air_force: "#5A8DBF", navy: "#1F3F7A", gendarmerie: "#8B1E1E"}
   avoid: [hammer_sickle, star_rifles, cross_pattee]
   generic: [star, swords, eagle, spearhead, shield_sword, laurel, arrows]
 
@@ -204,7 +204,7 @@ div_9w60j4:  # Isoka People's War Liberated Zone
   colours: {field: "#B22222", alt: "#6E1414", metal: "#F2C230", light: "#FFFFFF", dark: "#3A0A0A"}
   motif: [hoe_rifle]
   rules:
-    - ["纵队|支队|Column|Detachment", [star_rifles, pickaxe_rifle, spearhead, hammer_sickle, arrows, flame]]
+    - [guerrilla, [star_rifles, pickaxe_rifle, spearhead, hammer_sickle, arrows, flame]]
   avoid: [eagle, eagle_wreath, cross, cross_greek, cross_pattee, cross_maltese, sword_wreath, crown, rifles]
   generic: [hoe_rifle, star_rifles, rifles, hammer_sickle, star, arrows]
 
@@ -221,8 +221,6 @@ div_hm0zqz:  # Kabola New Order
   shape: square
   colours: {field: "#111111", alt: "#B22222", metal: "#FFFFFF", light: "#FFFFFF", dark: "#111111"}
   motif: [broken_ring]
-  rules:
-    - ["检查站|Checkpoint", [portcullis]]
   avoid: [cross, cross_greek, laurel, olive, olive_globe]
   generic: [broken_ring, spearhead, bolt, rifles, sword]
 
@@ -239,7 +237,7 @@ div_38z2mg:  # Nusira
   colours: {field: "#6E1428", alt: "#FFFFFF", metal: "#E3B23C", light: "#FFFFFF", dark: "#3A0A15"}
   arms_division: chief
   motif: [crescent, crown]
-  services: {"海军|Navy": "#1F3F7A", "空军|Air": "#5A8DBF", "陆军|Army": "#6B5B2E"}
+  services: {navy: "#1F3F7A", air_force: "#5A8DBF", army: "#6B5B2E"}
   avoid: [cross, cross_greek, cross_pattee, cross_maltese, star_rifles, hammer_sickle, swastika]
   generic: [crescent, crown, swords, anchor, sword]
 
@@ -257,9 +255,6 @@ div_7t7xz6:  # Ambaro International Trust Territory
   colours: {field: "#FFFFFF", alt: "#6FA8DC", metal: "#1F3A6B", light: "#FFFFFF", dark: "#1F3A6B"}
   ring_colour: "#6FA8DC"
   motif: [olive_globe, olive]
-  rules:
-    - ["米拉卡营|Miraka Battalion", [eye, olive]]  # it mans the observation posts on the main island's ceasefire line
-    - ["难民营警务分局|Camps Division", [keys, tower]]  # police posts, not peacekeepers: with eight forces the olive globe would pass 40%
   avoid: [skull, swastika, hammer_sickle, star_rifles, rifles]
   generic: [olive, olive_globe, tower, globe, wings, anchor]
 
@@ -310,7 +305,7 @@ div_hxyyfe:  # Varona
   colours: {field: "#9E1B32", alt: "#E3B23C", metal: "#E3B23C", light: "#FFFFFF", dark: "#4A0D15"}
   motif: [shipwheel, ship]
   rules:
-    - ["护卫舰|Frigate", [ship, trident, compass, shipwheel]]
+    - [escort, [ship, trident, compass, shipwheel]]
   avoid: [star_rifles, hammer_sickle, skull]
   generic: [shipwheel, ship, anchor, lighthouse, keys, trident]
 
@@ -321,7 +316,7 @@ div_j4b86b:  # Miroport (Vania and Kastria together)
   ring_colour: "#9E1B32"
   motif: [waves]
   rules:
-    - ["警察|警区|Police", [balance, keys, torch, bridge, tower]]
+    - [police, [balance, keys, torch, bridge, tower]]
   avoid: [skull, swastika, hammer_sickle, eagle_wreath]
   generic: [waves, balance, keys, anchor, bridge]
 
@@ -339,7 +334,7 @@ div_a78y7e:  # Severna
   colours: {field: "#2E6B3F", alt: "#1F3A6B", metal: "#FFFFFF", light: "#FFFFFF", dark: "#13301C"}
   arms_division: chief
   motif: [cross_greek, snowflake]
-  services: {"陆军|Army": "#556B3A", "海军|Navy": "#1F3A6B", "空军|Air": "#5A8DBF"}
+  services: {army: "#556B3A", navy: "#1F3A6B", air_force: "#5A8DBF"}
   avoid: [star_rifles, hammer_sickle, skull, swastika, eagle_wreath]
   generic: [snowflake, peak, swords, anchor, oak, compass]
 
@@ -347,7 +342,7 @@ div_4f0pgt:  # Belova
   shape: heater
   colours: {field: "#138D90", alt: "#F28C28", metal: "#FFFFFF", light: "#FFFFFF", dark: "#1F2A5C"}
   motif: [star, star_ring]
-  services: {"陆军|Army": "#4E5F35", "海岸|Coast": "#1F2A5C"}
+  services: {army: "#4E5F35", coast_guard: "#1F2A5C"}
   avoid: [hammer_sickle, star_rifles, skull, swastika]
   generic: [star, swords, anchor, spearhead, oak]
 
@@ -397,7 +392,7 @@ div_p735rv:  # United Republic of Ranova (in exile)
 # The Ilmaran Union's joint forces hang in the four states where their staffs sit (their names begin with 联盟) and wear one
 # badge: a roundel with a gold ring, the sleeve patch (four white oars and a gold disc on Union blue) at its foot, and a
 # field of Union blue, or for a brigade, wing or flotilla the colour of its arm, the same as behind the beret badge.
-_ilmaran_union:
+"bloc:ilmara":
   shape: roundel
   ring_lang: en
   numerals: arabic
@@ -408,98 +403,10 @@ _ilmaran_union:
   ring_span: 250
   ring_mark: union_oars
   tones: [light, metal]
-  main: 联合总参谋部
+  main: mil_161dbn  # 联盟联合总参谋部
   arms_division: plain
   motif: [union_oars]
-  services: {"无人作战|战斗机|运输加油": "#62AEE0", "无人机|无人艇|网络|电磁|人工智能": "#8E70CC", "装甲": "#1C1C1C", "机械化": "#5C9648", "山地": "#8FA37A", "炮兵": "#DE4A3C", "防空|预警": "#4A0F1A", "海岸防御": "#3A95A0", "医|救援": "#F4F6F7", "发射|卫星|太空|导航": "#111B45", "陆战": "#3F9BC2", "潜艇": "#0D2A2C", "海军航空": "#5DA3D6", "舰|扫雷|导弹艇|基地": "#0A2036", "后勤": "#B09152", "情报": "#22262B", "学院": "#4A1420", "特种": "#202327"}
-  rules:
-    # the staffs
-    - ["联合舰队|Joint Fleet", trident]
-    - ["西部军|Western Army", peaks3]
-    - ["东部军|Eastern Army", swords]
-    - ["特种作战司令部", dagger_bolt]
-    - ["网络与无人系统", bolt]
-    - ["第3舰队|3rd Fleet", anchor]
-    - ["联合防空反导司令部", missile]
-    - ["军医与救援", caduceus]
-    - ["^联盟空军", wings_star]
-    - ["航天司令部", orbit]
-    # the General Staff
-    - ["联合作战司令部", arrows]
-    - ["军事情报局", eye]
-    - ["后勤司令部", key]
-    - ["后勤团", cog]
-    - ["军事学院", book_torch]
-    # the sea
-    - ["第1舰队", ship]
-    - ["第2舰队", shipwheel]
-    - ["驱逐舰", trident]
-    - ["护卫舰", ship]
-    - ["补给支队", keys]
-    - ["反潜", spearhead]
-    - ["破冰", snowflake]
-    - ["巡逻舰", ship]
-    - ["扫雷", sea_mine]
-    - ["导弹艇", missile]
-    - ["潜艇", submarine]
-    - ["海军航空兵", wings]
-    - ["第1海航", aircraft]
-    - ["第2海航", rotor]
-    - ["海军陆战队", anchor]
-    - ["第1陆战团", trident]
-    - ["第2陆战团", olive_globe]  # the Union's contingent on Ambaro
-    - ["第3陆战团", waves]
-    - ["基地司令部", bridge]
-    - ["西尼拉海基地", portcullis]
-    - ["劳达萨塔姆基地", cog]
-    - ["红崖基地", castle]
-    - ["布滕港基地", tower]
-    # the land
-    - ["山地旅", edelweiss]
-    - ["11山地|11th Mountain", peak]
-    - ["12山地|12th Mountain", edelweiss]
-    - ["第4装甲旅", gauntlet]
-    - ["装甲营", tank]
-    - ["第2机械化旅", axe]
-    - ["第5机械化旅", spearhead]
-    - ["第6机械化旅", oak]
-    - ["机械化营", tank_swords]
-    - ["海岸防御旅", tower]
-    - ["岸防营", cannon]
-    - ["炮兵导弹旅", cannon]
-    - ["火箭炮营", missile]
-    - ["导弹营", rocket]
-    - ["第1特种", spearhead]
-    - ["第2特种", snowflake]
-    - ["第3特种", trident]
-    # the wire and the machines
-    - ["网络防御中心", portcullis]
-    - ["电磁战", radar]
-    - ["第1无人机", drone]
-    - ["第2无人机", eye]
-    - ["无人艇", waves]
-    - ["人工智能", chip]
-    # the air and space
-    - ["第1战斗机联队", aircraft]
-    - ["第2战斗机联队", eagle]
-    - ["无人作战飞机联队", drone]
-    - ["运输加油联队", wings]
-    - ["战斗机中队", aircraft]
-    - ["无人作战飞机中队", drone]
-    - ["运输机中队", parachute]
-    - ["加油机中队", flame]
-    - ["发射与靶场", rocket]
-    - ["卫星运行", orbit]
-    - ["太空监视", eye]
-    - ["导航与通信", compass]
-    # Revon's two commands
-    - ["防空反导团", missile]
-    - ["预警雷达", radar]
-    - ["防空指挥中心", shield_sword]
-    - ["第1野战医院", cross_greek]
-    - ["第2野战医院", cross_maltese]
-    - ["灾害救援", helmet]
-    - ["军医学院", book_torch]
+  arm_bands: {air: "#62AEE0", cyber: "#8E70CC", drone: "#8E70CC", armour: "#1C1C1C", mechanised: "#5C9648", mountain: "#8FA37A", artillery: "#DE4A3C", air_defence: "#4A0F1A", coastal_defence: "#3A95A0", medical: "#F4F6F7", rescue: "#F4F6F7", space: "#111B45", marines: "#3F9BC2", submarine: "#0D2A2C", naval_aviation: "#5DA3D6", naval: "#0A2036", logistics: "#B09152", intelligence: "#22262B", training: "#4A1420", special: "#202327"}
   avoid: [star_rifles, hammer_sickle, swastika, skull, eagle_wreath, cross_pattee]
   generic: [union_oars, compass, shield_sword, spearhead, oak, laurel]
 
@@ -508,23 +415,9 @@ div_jxthx2:  # Vellamaa
   colours: {field: "#1D4E89", alt: "#FFFFFF", metal: "#E8C872", light: "#FFFFFF", dark: "#0F2A4C"}
   tones: [metal, light]
   arms_division: chief
-  main: 王家卫队
+  main: mil_jvh4ep  # 王家卫队
   motif: [pearl_crown]
-  also: [{match: ^联盟, tradition: _ilmaran_union}]
-  services: {"近卫|王家": "#0F2A4C", "海岸": "#2C7A8C", "防卫区": "#2F6B4F"}
-  rules:
-    - ["^王国海岸警卫队", crown_lighthouse]
-    - ["乡土防卫军", rowan]
-    - ["掷弹兵", flame]
-    - ["近卫骑兵", horseshoe]
-    - ["军乐仪仗", eagle]  # the white sea eagle, whose feather the Royal Guard wears
-    - ["北海岸", snowflake]
-    - ["中海岸", lighthouse]
-    - ["南海岸", ship]
-    - ["警卫航空队", rotor]
-    - ["峡湾防卫区", waves]
-    - ["湖区防卫区", oak]
-    - ["东南防卫区", tower]
+  services: {guard: "#0F2A4C", coast_guard: "#2C7A8C", territorial: "#2F6B4F"}
   avoid: [star_rifles, hammer_sickle, rifle_spade, skull, swastika]
   generic: [pearl_crown, rowan, anchor, lighthouse, ship, eagle, swords]
 
@@ -533,22 +426,9 @@ div_xrstms:  # Stroomland
   colours: {field: "#1F7A6D", alt: "#FFFFFF", metal: "#FFFFFF", light: "#FFFFFF", dark: "#0C332E"}
   rim: "#0C332E"
   arms_division: per_fess
-  main: 共和国卫队
+  main: mil_892xnz  # 共和国卫队
   motif: [heron]
-  also: [{match: ^联盟, tradition: _ilmaran_union}]
-  services: {"议会|仪仗": "#B5452C", "警卫": "#1D3F5E", "后备区": "#5E6B4A"}
-  rules:
-    - ["^共和国海岸警卫队", anchor]
-    - ["共和国后备军", windmill]
-    - ["议会警卫", portcullis]
-    - ["总统府仪仗", helmet]
-    - ["河口警卫区队", waves]
-    - ["东岸警卫", lighthouse]
-    - ["南岸警卫", shipwheel]
-    - ["警卫航空队", rotor]
-    - ["河口后备区", bridge]
-    - ["平原后备区", windmill]
-    - ["南部后备区", castle]
+  services: {guard: "#B5452C", coast_guard: "#1D3F5E", reserve: "#5E6B4A"}
   avoid: [star_rifles, hammer_sickle, crown, crown_anchor, pearl_crown, eagle, eagle_wreath, skull, swastika]
   generic: [heron, windmill, waves, bridge, anchor, lighthouse]
 
@@ -560,22 +440,7 @@ div_nyb354:  # Revon
   rim: "#10301F"
   arms_division: plain
   motif: [canton_ring]
-  also: [{match: ^联盟, tradition: _ilmaran_union}]
-  services: {"州防旅": "#5B6660", "堡垒": "#3E4246", "航空": "#4F8FC0", "学校": "#2F6F8F", "岸|湖": "#1F5478"}
-  rules:
-    - ["^州卫队", oath_hand]
-    - ["湖海警卫队", anchor]
-    # each cantonal brigade by the town it is raised in: Herb Valley, Bell Hill, Fire Spring, Gold Bridge
-    - ["第1州防旅", flower5]
-    - ["第2州防旅", cog]
-    - ["第3州防旅", flame]
-    - ["第4州防旅", bridge]
-    - ["国家堡垒", castle]
-    - ["邦联航空队", rotor]
-    - ["山地与极地", skis]
-    - ["北岸警卫", snowflake]
-    - ["东岸警卫", lighthouse]
-    - ["湖区警卫", waves]
+  services: {army: "#5B6660", fortress: "#3E4246", air_force: "#4F8FC0", training: "#2F6F8F", coast_guard: "#1F5478"}
   avoid: [star_rifles, hammer_sickle, crown, crown_anchor, pearl_crown, eagle, eagle_wreath, skull, swastika, laurel, sword_wreath]
   generic: [oath_hand, edelweiss, peak, swords, snowflake, castle]
 
@@ -584,19 +449,8 @@ div_cdmbhq:  # Valkenoord
   colours: {field: "#8E1B2D", alt: "#1A1A1A", metal: "#D9A62E", light: "#F7F0E0", dark: "#1A1A1A"}
   tones: [metal, light]
   arms_division: per_fess
-  main: 大公卫队
+  main: mil_9qr4pr  # 大公卫队
   motif: [falcon]
-  also: [{match: ^联盟, tradition: _ilmaran_union}]
-  services: {"近卫": "#1A1A1A", "岸": "#16304F", "后备营": "#5C6156"}
-  rules:
-    - ["^大公国海岸警卫队", falcon_anchor]
-    - ["志愿后备队", oak]
-    - ["近卫步兵", swords]
-    - ["近卫骑兵", horseshoe]
-    - ["东岸警卫", ship]
-    - ["西岸警卫", lighthouse]
-    - ["救援航空队", rotor]
-    - ["北区后备营", bridge]  # raised at Graafbrugge, the Count's Bridge
-    - ["南区后备营", flower5]  # the rose of the vineyards' south
+  services: {guard: "#1A1A1A", coast_guard: "#16304F", reserve: "#5C6156"}
   avoid: [star_rifles, hammer_sickle, skull, swastika, eagle, eagle_wreath]
   generic: [falcon, falcon_anchor, swords, anchor, oak, keys]

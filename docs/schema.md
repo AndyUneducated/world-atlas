@@ -23,6 +23,7 @@ T[]                        列表                        A | B   两者之一
 {"$list": T}  {"$map": T, "$keys": K, "$require": [...]}  {"$union": [...]}  {"$tuple": [...]}  {"$enum": [...]}  {"$const": v}
 {"$extends": "@Name", ...}                           在另一个形状上加字段
 {"$type": T, "$doc": "说明", "$sealed": "读取函数"}     带说明的字段；写了 $sealed 的字段只能经 src/lib/read 读
+{"$retired": {"旧键": "现在怎么写"}, ...}                 对象里被迁移废掉的键：源文件再写它，--check 拒绝并给出这句话（荣誉的 zh / en，M314）
 {"$type": T, "$source": T2}                          源文件里的写法和构建后不同时，T2 是源文件的写法；"$source": "built" 表示这个字段由构建写，源文件不能写
 ```
 
@@ -74,6 +75,56 @@ head:
 | 属于哪里 | 构建产出 `state`、`ancestors`、`spans`（M312）。源文件里：行政区写 `parent`（上一级行政区），地点写 `in`（所在的行政区），人物、部队写 `state`，不参加选举的政党写 `state`，组织写 `based`（活动所在的行政区，可以是一座城），勋章写 `issuer`（颁授者）。`parent` 也用于同类的上级：部队的上级部队、企业的母公司 |
 | `at` | 只表示「在哪张名片上」（政党在某地的席位、分支、职务，气候所取的区）。地点的固定位置写 `at_km`（只供构建读），车牌徽记靠哪一边写 `align` |
 | 首都 | `capital` 一律是地图上的城市编号；首都不在地图上的（中国、美国）写 `capital_name: {zh, en}` |
+
+## 正文里的数字和纪录（M314）
+
+构建量出来的数（线路长度、最长的桥隧、岛屿面积、山峰海拔……）、部队的兵力和「世界最长的……」这样的纪录，正文里不手写，写**记号**，由构建填入（`pipeline/atlas/figures.py`）。
+和 `[[编号]]` 链接记号是同一种做法：正文里没有那个数，地形或线路一改，名片上的数跟着改，中英文也不会各说各的。记号可以写在任何一种名片的正文里（线路、地物、行政区、地点、部队、人物、组织、政党、勋章、冲突、阵营）。
+
+| 记号 | 填入 |
+|:--|:--|
+| `{{stats.length_km~10}}` | 本名片的字段，四舍五入到 10；`~10-` 向下取（「两百四十多」「over 240」），`~10+` 向上取（「近 30」「nearly 30」） |
+| `{{rte_xxxxxx.structures.bridge.km~1}}`、`{{mil_xxxxxx.force.strength}}` | 另一张名片的字段（前面加它的编号） |
+| `{{stats.area_km2_mapped/10000~0.01}}` | 先换算（`/` 或 `*`）再取整：「2.95 万平方公里」 |
+| `{{structures.bridge.names}}` | 文字字段：按正文的语言取名称（线路最长的桥、隧道、防雪棚的名字） |
+| `{{record:longest_bridge@world}}` | 本名片持有的纪录，连范围一起写出：「世界最长的桥梁」「longest bridge in the world」 |
+| `{{record:longest_tunnel@region:name}}` | 地区的纪录，用地区的另一种叫法：「伊尔马拉岛最长的隧道」「longest tunnel on Ilmara」 |
+| `{{rte_xxxxxx.record:longest_bridge@world}}` | 别的名片持有的纪录（写明是谁的） |
+
+- 数字只出数字，单位照常写在正文里：`全长约 {{stats.length_km~10}} 公里`。`~` 后面是取整的步长（`1000`、`10`、`1`、`0.1`……），小数位数随步长；不写就是字段原值。中文不加千位分隔，英文加。
+- 路径是那张名片上的字段，必须是数字或 `{zh, en}` 文字。写错路径、编号或记号的格式，`build.py --check` 报错并指出名片、字段和记号（对每一种名片都查）；构建时字段不存在（这条线没有隧道），构建停下。任何名片上都不会留下 `{{`（构建、`verify.py`、`npm run test:site` 都查）。
+- 记号在两种构建的同一处填入：所有名片都建好、各自的归属算定之后，核对事实和写文件之前。
+
+**纪录是字段。** 持有纪录的名片写：
+
+```yaml
+records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope: region}]
+```
+
+- `record` 是 `schema/enums.json` 的 `record_kind`（中英文名称，和 `also`：同一纪录的别的说法）；每种纪录量什么、谁参加比较写在 `figures.py` 的 `RECORDS` 一张表里。新的一种纪录：两处各加一行，`npm run gen`；对不上 `--check` 报错。
+- `scope` 是 `world` 或 `region`（名片所在的地区，`world/generator/<地区>.yaml`）。**范围的词由记号写出**，所以正文说的范围就是构建核对的范围。世界的词在 `record_scope` 枚举的 `called` 里；地区的词在它的生成器文件的 `called` 里，每个地区都要写：
+
+  ```yaml
+  called:
+    word: { zh: 全岛, en: on the island }        # {{record:…@region}} 用它
+    name: { zh: 伊尔马拉岛, en: on Ilmara }       # {{record:…@region:name}}
+    its: { zh: 全岛, en: "island's" }             # 以 's 结尾的英文写在纪录名称前面：the island's longest tunnel
+    also: { zh: { 岛上: word, 本岛: word } }      # 别的说法：记号不写它，正文里写在纪录名称前会被拒绝
+  ```
+
+  `word` 必填，其余的形式（`name`、`its`、`names`……）按正文需要加，记号用 `@region:<形式>` 点名。
+- 构建核对（`record_errors`）：声明的纪录确实成立（范围内没有更好的；地区的纪录要求名片只在一个地区里）；名片自己的中英文正文里都有不带编号的记号；不带编号的记号只能出现在声明了它的名片上；带编号的记号所指的名片确实持有这条纪录（由构建直接量，不要求那张名片自己声明）。
+
+**旧写法被拒绝**（`quote_errors`、`claim_errors`；它们不是事实的来源，只是不让写成旧样子）：
+
+- 手写了构建已有的数。只读源文件的句式：线路正文里紧跟本线名称、或在简介第一句里的「全长约 N 公里」「有 / 长达 / 绵延 N 公里」，英文第一句以「, about N km.」「, about N km in about an hour」收尾；`{{structures.….names}}` 旁边（同一分句、紧接的分句或英文同一句内）任何写法的「N 公里」；「X 桥长约 N 公里，是全线最长的桥」；「N 座跨河桥」「跨越河流 N 次」；自然地物简介第一句里的平方公里数（只有一种面积的地物）、「长约 / 全长 / 宽约 N 公里」「海拔 N 米」和英文的 N km long、N km wide、rising to N m、averaging N m；`wonder` 里与所声明纪录同单位的数。完整的表是 `figures.quotes`。
+- 手写了线路最长的桥、隧道、防雪棚的名字（带不带长度都算）：写 `{{structures.<kind>.names}}`。这一条读的是构建定的名字。
+- 手写了部队的兵力（`figures.headcounts`，只读源文件）：部队自己的正文里等于 `strength` 的人数（N 人、N 名、N troops / personnel / strong……），或「全团 / 全旅 / 全队…… N 人」「兵力 N」；任何名片的正文里，和 `[[mil_…]]` 链接同一句、等于那支部队兵力的人数。写 `{{force.strength}}`、`{{mil_….force.strength}}`。
+- 用文字声称纪录：范围的词（世界的和本名片所在地区的 `called`、`also`，中文后面可带「上、内、的」）紧接一种纪录的名称或它的 `also`；英文是名称后跟范围的词，或前面是 world's、island's 这类。带「之一、仅次于、第二、之外、曾是」或英文序数词、after 的不算声称。对每一种名片的正文都查。
+- 范围的词写在纪录记号旁边（`世界上{{record:…@region}}`）：范围由记号写。
+- 线路、自然地物、行政区的 `wonder` 里不在记号内的「最长、最短、最快、最高、最大」（longest … largest）。
+- 查不出的：用汉字写的数（全长约七百公里；但英文那边的数被构建纠正时，迁移把汉字也换成了记号）；上面没列的句式；提到别的名片的数而不写记号（兵力除外）；`RECORDS` 里没有的纪录说法（世界最大的公共食堂这类量不了的，仍是 `wonder` 里的文字）；群岛领地里说某一座岛的「全岛」（那里地区的词是「领地」）；由地区构建从生成器的 `lines` 画出的地铁线（没有自己的源记录，`cardcheck.check_generated_line_records`，留到 M316）。
+- 查出来而一时定不了的列在 `world/registry/debt.yaml` 的 `figure_in_prose`（一张名片的一个字段算一条）、`record_in_prose`，逐条的说明在 `docs/debt/figure-conflicts.md`，M317 清空。
 
 ## 加一个字段
 

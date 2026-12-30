@@ -140,8 +140,8 @@ def annotate(entities: dict) -> list[str]:
                 continue
             w["conflict"] = cid
             listed.setdefault(cid, set()).add(sid)
-            if w.get("status") != entities[cid]["conflict"].get("status"):
-                errors.append(f"{sid}: its war {w['names']['zh']} is {w.get('status')}, the conflict card says {entities[cid]['conflict'].get('status')}")
+            if w.get("status") != entities[cid]["subtype"]:
+                errors.append(f"{sid}: its war {w['names']['zh']} is {w.get('status')}, the conflict card says {entities[cid]['subtype']}")
     for c in items:
         cid = c.get("id")
         if cid not in entities or entities[cid].get("kind") != "conflict":

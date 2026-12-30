@@ -6,6 +6,12 @@
 # coast comes within 100 km of the other territory. Four main islands of 34–42k km² (Longship,
 # White Sail, Anchor, Warmspring), seven medium islands and two dozen small ones.
 territory: div_raat4g
+called:  # what card text calls this region where it states the scope of a record ({{record:…@region}}, pipeline/atlas/figures.py)
+  word: { zh: 领地, en: in the territory }
+  name: { zh: 维京群岛领地, en: in the Territory of the Viking Islands }
+  its: { zh: 领地, en: "territory's" }
+  also:  # other words for it, each with the form a token writes in its place; typed before a record's name they are refused
+    zh: { 全领地: word, 领地内: word }
 seed: 23
 frame:
   origin_lonlat: [-1.68, 56.96]

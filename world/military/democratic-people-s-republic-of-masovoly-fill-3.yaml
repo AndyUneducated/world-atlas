@@ -9,6 +9,8 @@ forces:
     state: div_s07wh5
     parent: mil_b99sym
     type: division
+    arms: [artillery]
+    number: 105
     names: {zh: "人民军炮兵第 105 师", en: "People's Army 105th Artillery Division"}
     aliases: {zh: ["炮兵第 105 师", "第 1 军团炮兵第 105 师", "人民军第 1 军团炮兵第 105 师"], en: ["105th Artillery Division", "105th Artillery Division of the People's Army 1st Corps"]}
     founded: "2017.10"
@@ -26,20 +28,22 @@ forces:
     titles:
       - {zh: "伟大的继承者服役过的师（2038 年中央军事委员会授予）", en: "The Division in Which the Great Successor Served (conferred by the Central Military Commission, 2038)"}
     honours:
-      - {zh: "一心团结勋章一级（集体授予，2038）", en: "Order of One-Heart Unity, First Class (conferred on the division, 2038)"}
-      - {zh: "战士荣誉勋章二级（集体授予，2020，援助部队的炮兵骨干出自本师）", en: "Soldier's Order of Honour, Second Class (conferred on the division, 2020, for the gunners it gave the aid force)"}
-      - {zh: "领袖亲笔表彰状（集体，两次：2031、2046）", en: "Leader's Personal Citation (to the unit, twice: 2031 and 2046)"}
+      - {order: ord_2zr9rk, grade: first_class, years: [2038], manner: {zh: "集体授予", en: "conferred on the division"}}
+      - {order: ord_v243vh, grade: second_class, years: [2020], manner: {zh: "集体授予", en: "conferred on the division"}, note: {zh: "援助部队的炮兵骨干出自本师", en: "for the gunners it gave the aid force"}}
+      - {order: ord_re0mg4, years: [2031, 2046], manner: {zh: "集体", en: "to the unit"}}
     equipment:
       zh: "第 1、第 2、第 3 炮兵团，约七十门牵引榴弹炮和多管火箭炮，东山郡丘陵里的二十几条炮兵坑道，坑道里的轨道、绞车、弹药洞和柴油发电机。"
       en: "The 1st, 2nd and 3rd Artillery Regiments, with about 70 towed howitzers and multiple rocket launchers, and some two dozen gun tunnels in the hills of East Mountain County, with rails, winches, ammunition caves and diesel generators."
     notes:
       zh: "炮兵第 105 师是第 1 军团的炮兵，榴弹炮和多管火箭炮都藏在首都东南[[div_yy8mzy]]的丘陵坑道里，战时用绞车沿轨道推出洞口射击，打完再拉回去。它名为师，实有三个炮兵团约七百五十人，番号里的 105 是游击队时期炮兵小队的代号，和编制没有关系；别的部队叫师团，它一直只叫「师」。坑道是后来的第一副总参谋长[[per_6jxhfz]]带工兵开挖的。[[per_ysvyt3]] 2030 至 2031 年在第 3 炮兵团第 2 营当过连长，当时的师长就是现任军团长[[per_8nzmx6]]，营长是军团参谋长[[per_s7zrda]]，营区门口的石碑因此成了全军参观学习的地方，他睡过的铺位用玻璃罩着，被子每天由新兵重叠一遍。师里不提的是 2028 年一次坑道射击演习中炮管炸膛，四名炮手死亡，此后每门炮打过多少发都写在炮身上。东山的另一片山里驻着战略火箭部队，两家的哨兵只隔一道铁丝网，彼此从不打招呼。"
-      en: "The 105th Artillery Division is the 1st Corps's artillery. Its howitzers and rocket launchers are hidden in tunnels in the hills of [[div_yy8mzy]], south-east of the capital; in war they would be winched along rails to the cave mouths, fired and hauled back in. It is a division in name, with three artillery regiments and about 750 people in fact. The number 105 was the code of a guerrilla gun section and has nothing to do with its establishment. The tunnels were dug by engineers under [[per_6jxhfz]], later First Deputy Chief of the General Staff. In 2030 and 2031 [[per_ysvyt3]] was a company commander in the 2nd Battalion of its 3rd Artillery Regiment, when the division was commanded by the present corps commander, [[per_8nzmx6]], and the battalion by the corps's chief of staff, [[per_s7zrda]]. The stone at the camp gate has made it a place of study visits for the whole army; the bunk he slept in is kept under glass, and each day a recruit folds the quilt afresh. What the division does not mention is the firing exercise in 2028 when a barrel burst in a tunnel and killed four gunners; since then the number of rounds each gun has fired has been painted on its barrel. The Strategic Rocket Forces hold another part of the same mountains, and the sentries of the two, with a single fence between them, never exchange a greeting."
+      en: "The 105th Artillery Division is the 1st Corps's artillery. Its howitzers and rocket launchers are hidden in tunnels in the hills of [[div_yy8mzy]], south-east of the capital; in war they would be winched along rails to the cave mouths, fired and hauled back in. It is a division in name, with three artillery regiments and about {{force.strength}} people in fact. The number 105 was the code of a guerrilla gun section and has nothing to do with its establishment. The tunnels were dug by engineers under [[per_6jxhfz]], later First Deputy Chief of the General Staff. In 2030 and 2031 [[per_ysvyt3]] was a company commander in the 2nd Battalion of its 3rd Artillery Regiment, when the division was commanded by the present corps commander, [[per_8nzmx6]], and the battalion by the corps's chief of staff, [[per_s7zrda]]. The stone at the camp gate has made it a place of study visits for the whole army; the bunk he slept in is kept under glass, and each day a recruit folds the quilt afresh. What the division does not mention is the firing exercise in 2028 when a barrel burst in a tunnel and killed four gunners; since then the number of rounds each gun has fired has been painted on its barrel. The Strategic Rocket Forces hold another part of the same mountains, and the sentries of the two, with a single fence between them, never exchange a greeting."
 
   - id: mil_58fkck
     state: div_s07wh5
     parent: mil_b99sym
     type: brigade
+    arms: [infantry]
+    number: 1
     names: {zh: "人民军第 1 军团第一步兵旅", en: "1st Infantry Brigade of the People's Army 1st Corps"}
     aliases: {zh: ["第 1 军团第一步兵旅", "人民军第一步兵旅", "码头工人旅"], en: ["People's Army 1st Infantry Brigade", "Dockers' Brigade"]}
     founded: "2017.10"
@@ -56,8 +60,8 @@ forces:
     titles:
       - {zh: "「码头工人」荣誉称号（2027，建军十周年）", en: "Honorary title 'Dockers' (2027, for the army's tenth anniversary)"}
     honours:
-      - {zh: "战士荣誉勋章一级（集体授予，2020，随援助部队赴阿瓦拉齐作战）", en: "Soldier's Order of Honour, First Class (conferred on the brigade, 2020, for fighting in Avaratsy with the aid force)"}
-      - {zh: "一心团结勋章二级（集体授予，2038，伟大的继承者就任总司令大典的外围警戒）", en: "Order of One-Heart Unity, Second Class (conferred on the brigade, 2038, for the outer cordon when the Great Successor took office as Supreme Commander)"}
+      - {order: ord_v243vh, grade: first_class, years: [2020], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "随援助部队赴阿瓦拉齐作战", en: "for fighting in Avaratsy with the aid force"}}
+      - {order: ord_2zr9rk, grade: second_class, years: [2038], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "伟大的继承者就任总司令大典的外围警戒", en: "for the outer cordon when the Great Successor took office as Supreme Commander"}}
     equipment:
       zh: "两个步兵大队、一个迫击炮中队和一个反坦克中队，轮式装甲车约二十辆，迫击炮和反坦克导弹，安德里安巴兵营的车场和弹药库。"
       en: "Two infantry battalions, a mortar company and an anti-tank company, with about 20 wheeled armoured vehicles, mortars and anti-tank missiles, and the vehicle park and magazine at the Andriamba Barracks."
@@ -69,6 +73,8 @@ forces:
     state: div_s07wh5
     parent: mil_0ez2x5
     type: brigade
+    arms: [infantry]
+    number: 2
     names: {zh: "人民军第 3 军团第二步兵旅", en: "2nd Infantry Brigade of the People's Army 3rd Corps"}
     aliases: {zh: ["第 3 军团第二步兵旅", "人民军第二步兵旅"], en: ["People's Army 2nd Infantry Brigade"]}
     founded: "2017.12"
@@ -83,8 +89,8 @@ forces:
         name: {zh: "马米蒂亚纳·齐拉扎", en: "Mamitiana Tsilaza"}
     motto: {zh: "一手拿枪，一手插秧", en: "A rifle in one hand, a rice seedling in the other"}
     honours:
-      - {zh: "国旗勋章二级（集体授予，2035，支援农业）", en: "Order of the National Flag, Second Class (conferred on the brigade, 2035, for its support of agriculture)"}
-      - {zh: "战士荣誉勋章三级（集体授予，2043，沿海战争中警戒菲拉纳以南的山谷）", en: "Soldier's Order of Honour, Third Class (conferred on the brigade, 2043, for guarding the valleys south of Firana in the Coastal War)"}
+      - {order: ord_f4hdym, grade: second_class, years: [2035], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "支援农业", en: "for its support of agriculture"}}
+      - {order: ord_v243vh, grade: third_class, years: [2043], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "沿海战争中警戒菲拉纳以南的山谷", en: "for guarding the valleys south of Firana in the Coastal War"}}
     equipment:
       zh: "三个步兵大队和一个迫击炮中队，轮式装甲车十余辆，迫击炮、反坦克导弹和驮马，另有四十把犁和二十台手扶拖拉机，农忙时同枪支一起登记出库。"
       en: "Three infantry battalions and a mortar company, with a dozen wheeled armoured vehicles, mortars, anti-tank missiles and pack horses, and also forty ploughs and twenty walking tractors, signed out of store with the rifles in the farming season."
@@ -96,6 +102,9 @@ forces:
     state: div_s07wh5
     parent: mil_j7wf8j
     type: regiment
+    branch: internal_troops
+    arms: [security]
+    number: 1
     names: {zh: "社会安全军第 1 内卫联队", en: "1st Internal Security Regiment of the Social Security Forces"}
     aliases: {zh: ["第 1 内卫联队", "兄弟铁路内卫联队"], en: ["Brotherhood Railway Regiment"]}
     founded: "2017.11"
@@ -111,8 +120,8 @@ forces:
         name: {zh: "翁贾·贝翁比", en: "Onja Beomby"}
     motto: {zh: "铁路上的眼睛", en: "Eyes on the railway"}
     honours:
-      - {zh: "一心团结勋章二级（集体授予，2033）", en: "Order of One-Heart Unity, Second Class (conferred on the regiment, 2033)"}
-      - {zh: "法尼里解放纪念章（集体，2043，颁发给调往法尼里的中队）", en: "Faniry Liberation Medal (to the unit, 2043, for the companies sent to Faniry)"}
+      - {order: ord_2zr9rk, grade: second_class, years: [2033], manner: {zh: "集体授予", en: "conferred on the regiment"}}
+      - {order: ord_yqsctj, years: [2043], manner: {zh: "集体", en: "to the unit"}, note: {zh: "颁发给调往法尼里的中队", en: "for the companies sent to Faniry"}}
     equipment:
       zh: "两个铁路警卫大队和一个列车查验中队，沿线车站的岗亭、隧道口的检查哨、轨道摩托车和军犬，以及一间存放样本通行证的档案室。"
       en: "Two railway guard battalions and a train inspection company, with kiosks in the stations along the line, checkpoints at the tunnel mouths, rail scooters and dogs, and a file room holding a specimen of every kind of travel permit."
@@ -124,6 +133,9 @@ forces:
     state: div_s07wh5
     parent: mil_j7wf8j
     type: border
+    branch: internal_troops
+    arms: [security]
+    number: 1
     names: {zh: "社会安全军第 1 边防联队", en: "1st Border Regiment of the Social Security Forces"}
     aliases: {zh: ["第 1 边防联队", "北部边防联队（马索沃利）"], en: ["Northern Border Regiment (Masovoly)"]}
     founded: "2017.11"
@@ -139,8 +151,8 @@ forces:
         name: {zh: "法诺马赫里·拉卡察拉", en: "Fanomahery Lakatsara"}
     motto: {zh: "兄弟的门也要上锁", en: "Even a brother's door needs a lock"}
     honours:
-      - {zh: "战士荣誉勋章三级（集体授予，2020，高原战争期间警戒援助部队的过境军列）", en: "Soldier's Order of Honour, Third Class (conferred on the regiment, 2020, for guarding the aid force's trains across the border in the Highland War)"}
-      - {zh: "一心团结勋章二级（集体授予，2037）", en: "Order of One-Heart Unity, Second Class (conferred on the regiment, 2037)"}
+      - {order: ord_v243vh, grade: third_class, years: [2020], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "高原战争期间警戒援助部队的过境军列", en: "for guarding the aid force's trains across the border in the Highland War"}}
+      - {order: ord_2zr9rk, grade: second_class, years: [2037], manner: {zh: "集体授予", en: "conferred on the regiment"}}
     equipment:
       zh: "两个边防大队和一个军犬小队，友谊口岸南侧的检查站，边境的一道铁丝网、三十多座瞭望塔和一条每天耙平的沙带，巡逻车和探照灯。"
       en: "Two border battalions and a dog section, the checkpoint on the south side of the Friendship crossing, a border fence with some thirty watchtowers and a strip of sand raked smooth every day, patrol cars and searchlights."
@@ -152,6 +164,9 @@ forces:
     state: div_s07wh5
     parent: mil_j7wf8j
     type: border
+    branch: internal_troops
+    arms: [security]
+    number: 2
     names: {zh: "社会安全军第 2 边防联队", en: "2nd Border Regiment of the Social Security Forces"}
     aliases: {zh: ["第 2 边防联队", "南部边防联队（马索沃利）"], en: ["Southern Border Regiment (Masovoly)"]}
     founded: "2017.11"
@@ -167,8 +182,8 @@ forces:
         name: {zh: "齐亚罗·帕兰巴", en: "Tsiaro Palamba"}
     motto: {zh: "路到这里为止", en: "The road ends here"}
     honours:
-      - {zh: "法尼里解放纪念章（全联队颁发，2043）", en: "Faniry Liberation Medal (issued to the whole regiment, 2043)"}
-      - {zh: "战士荣誉勋章三级（集体授予，2044，封闭南部口岸）", en: "Soldier's Order of Honour, Third Class (conferred on the regiment, 2044, for sealing the southern crossing)"}
+      - {order: ord_yqsctj, years: [2043], manner: {zh: "全联队颁发", en: "issued to the whole regiment"}}
+      - {order: ord_v243vh, grade: third_class, years: [2044], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "封闭南部口岸", en: "for sealing the southern crossing"}}
     equipment:
       zh: "两个边防大队，关闭的南部口岸和东海岸公路尽头的哨所，河口以南的铁丝网、雷区和二十几座瞭望塔，军犬、巡逻车和几条平底船。"
       en: "Two border battalions, the closed southern crossing and the post at the end of the East Coast Road, the wire, minefield and two dozen watchtowers south of the river mouth, dogs, patrol cars and a few flat-bottomed boats."

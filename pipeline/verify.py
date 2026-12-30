@@ -31,13 +31,13 @@ from shapely.geometry import Point, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import belong, people, schema  # noqa: E402
+from atlas import belong, facts, people, schema  # noqa: E402
 from atlas.common import OUT  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
 from atlas.region import check_expectations  # noqa: E402
 from atlas.world import BACKGROUND_NETWORKS, ROOT, load_yaml, SEGMENTED_NETWORKS, World, zone_of  # noqa: E402
 from tiles import TILE_LAYERS  # noqa: E402
-from cardcheck import check_bilingual, check_names, check_route_structures, check_site_sizes, check_text_records  # noqa: E402
+from cardcheck import check_bilingual, check_generated_line_records, check_names, check_site_sizes  # noqa: E402
 
 ON_LINE_M = 15  # coordinates are rounded to 4 decimals (up to 11 m), so a highlight may sit this far off its line
 JOIN_M = 30  # line ends closer than this meet
@@ -753,109 +753,6 @@ def intro_length(e: dict) -> int:
     return sum(len(re.sub(r"\s", "", e[k].get("zh", ""))) for k in ("notes", "background") if isinstance(e.get(k), dict))
 
 
-ROADS = ("national_expressway", "territorial_expressway", "territorial_highway", "municipal_road")
-RAILS = ("intercity_rail", "freight_rail")
-
-
-def _wheeled(e: dict) -> bool:
-    return e.get("network") in RAILS and not e.get("maglev") and (e.get("network") != "freight_rail" or e.get("conventional"))
-
-
-def _undersea(s: dict) -> bool:
-    return "海底" in s["names"]["zh"]
-
-
-# A wonder's record (the words after 世界最长的 / 世界最快的) -> (what is measured, which routes compete).
-# The measure is the route's length, or its longest structure of that kind; speed is the operating speed.
-RECORDS = {
-    "高速公路": ("length", lambda e: e.get("network") in ("national_expressway", "territorial_expressway")),
-    # an expressway whose middle lies north of the Arctic Circle (or south of the Antarctic one)
-    "极地高速公路": ("length", lambda e: e.get("network") in ("national_expressway", "territorial_expressway")
-                    and abs((e.get("center") or [0, 0])[1]) >= 66.5),
-    "铁路": ("length", lambda e: e.get("network") in RAILS),
-    "轮轨铁路": ("length", _wheeled),
-    "普通铁路": ("length", lambda e: e.get("network") == "intercity_rail" and e.get("conventional")),
-    "桥梁": ("bridge", lambda e: True),
-    "公路桥": ("bridge", lambda e: e.get("network") in ROADS),
-    "铁路桥梁": ("bridge", lambda e: e.get("network") in RAILS),
-    "铁路桥": ("bridge", lambda e: e.get("network") in RAILS),
-    "轮轨铁路桥": ("bridge", _wheeled),
-    "隧道": ("tunnel", lambda e: True),
-    "铁路隧道": ("tunnel", lambda e: e.get("network") in RAILS),
-    "山岭隧道": ("mountain_tunnel", lambda e: True),
-    "防雪棚": ("snow_shed", lambda e: True),
-    "铁路防雪棚": ("snow_shed", lambda e: e.get("network") in RAILS),
-    "铁路_快": ("speed", lambda e: e.get("network") in RAILS),
-}
-
-
-def _measure(e: dict, what: str) -> float:
-    if what == "length":
-        return e.get("stats", {}).get("length_km", 0)
-    if what == "speed":
-        return (e.get("tech") or {}).get("operating_speed_kmh", 0)
-    s = (e.get("structures") or {}).get("tunnel" if what == "mountain_tunnel" else what)
-    if not s or (what == "mountain_tunnel" and _undersea(s)):
-        return 0
-    return s["km"]
-
-
-def check_wonders(ents: dict) -> dict[str, list[str]]:
-    """Every world record a route's wonder claims (世界最长的…, 世界最快的铁路) still holds against the build, and the
-    length it gives is within 5% of the built one (M140: records went stale as longer lines were built)."""
-    routes = [e for e in ents.values() if e.get("kind") == "route" and e.get("network") not in ("arterial_street", "collector_street")]
-    bad = []
-    for e in routes:
-        w = (e.get("wonder") or {}).get("zh", "") if isinstance(e.get("wonder"), dict) else ""
-        for clause in w.split("；"):
-            m = re.search(r"世界最(长|快)的([^，。；（ ]+)", clause)
-            if not m:
-                continue
-            key = m.group(2) + ("_快" if m.group(1) == "快" else "")
-            if key not in RECORDS:  # a record the check cannot measure is a record no one checks
-                bad.append(f"{e['names']['zh']}: 「世界最{m.group(1)}的{m.group(2)}」 is not a record verify.py knows (RECORDS)")
-                continue
-            what, field = RECORDS[key]
-            if not field(e):
-                bad.append(f"{e['names']['zh']}: 「世界最{m.group(1)}的{m.group(2)}」 does not fit this route")
-                continue
-            mine = _measure(e, what)
-            top = max(routes, key=lambda r: _measure(r, what) if field(r) else -1)
-            if _measure(top, what) > mine:
-                bad.append(f"{e['names']['zh']}: 「世界最{m.group(1)}的{m.group(2)}」 is {top['names']['zh']} "
-                           f"({_measure(top, what):g} against {mine:g})")
-            n = re.search(r"约 ?([\d,]+) ?公里(?!每)", clause)
-            if n and what != "speed" and mine and abs(float(n.group(1).replace(",", "")) - mine) > 0.05 * mine:
-                bad.append(f"{e['names']['zh']}: the wonder says {n.group(1)} km, the build {mine:g} km")
-    return {"route wonders hold": bad, "place wonders hold": _place_wonders(ents)}
-
-
-# Records a natural feature's or a city's wonder claims (M180): the phrase, who may hold it, the figure and its unit.
-PLACE_RECORDS = (
-    ("世界最大的岛屿", lambda e: e.get("subtype") == "island", lambda e: e.get("stats", {}).get("area_km2_mapped", 0), r"约 ?([\d.]+) ?万平方公里", 1e4),
-    ("世界海拔最高的城市", lambda e: e.get("subtype") == "locality", lambda e: e.get("stats", {}).get("elev_center_m", 0), r"海拔约 ?([\d,]+) ?米", 1),
-)
-
-
-def _place_wonders(ents: dict) -> list[str]:
-    """Every record an island's or a city's wonder claims still holds, its figure within 5% of the built one."""
-    bad = []
-    for e in ents.values():
-        w = (e.get("wonder") or {}).get("zh", "") if isinstance(e.get("wonder"), dict) else ""
-        for phrase, fits, measure, figure, unit in PLACE_RECORDS:
-            if phrase not in w:
-                continue
-            if not fits(e):
-                bad.append(f"{e['names']['zh']}: 「{phrase}」 does not fit it")
-                continue
-            top = max((x for x in ents.values() if fits(x)), key=measure)
-            if top is not e:
-                bad.append(f"{e['names']['zh']}: 「{phrase}」 is {top['names']['zh']} ({measure(top):g} against {measure(e):g})")
-            if (n := re.search(figure, w)) and abs(float(n.group(1).replace(",", "")) * unit - measure(e)) > 0.05 * measure(e):
-                bad.append(f"{e['names']['zh']}: the wonder says {n.group(1)}, the build {measure(e):g}")
-    return bad
-
-
 # M238–M239: the wards of the states' cities on Vedra and Ranova, from their own files
 WARD_FILES_IDS = {d["id"] for f in sorted((ROOT / "world" / "divisions").glob("*-wards.yaml"))
                   for d in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("divisions") or []}
@@ -1121,12 +1018,17 @@ ORDER_PICTURES_COMPLETE = True  # M221 draws them; on once every order has its p
 
 
 def check_orders(world: World, ents: dict) -> dict[str, list[str]]:
-    """M221: every order is well formed (orders.annotate's problems), no two orders of a state share a ribbon or a name, every order has its picture (the honour lines left untied, counted below, are
-    foreign, academic or church honours with no card of their own)."""
+    """M221: every order is well formed (orders.annotate's problems), no two orders of a state share a ribbon or a
+    name, every order has its picture. M314: the honours are records, held to their orders by orders.honour_errors
+    (check_facts); here the holders listed on the order cards are those the honours on the cards give. The honours
+    counted as named are those with no card (a learned society's prize, a foreign medal the atlas has not drawn)."""
     from atlas import orders as O
     work = {k: v for k, v in ents.items() if v.get("kind") != "order"}
-    work = json.loads(json.dumps(work))  # annotate marks the honour lines; the built data is left as it is
+    work = json.loads(json.dumps(work))  # annotate adds the order cards; the built data is left as it is
     bad = O.annotate(world, work)
+    for eid, held in O.holders(work).items():
+        if held != (ents.get(eid) or {}).get("holders"):
+            bad.append(f"{eid}: the holders on its card are not those the honours on the cards give")
     by_state: dict[str, list[dict]] = {}
     for e in work.values():
         if e.get("kind") == "order":
@@ -1139,7 +1041,8 @@ def check_orders(world: World, ents: dict) -> dict[str, list[str]]:
             bad += [f"{e['id']} {e['names']['zh']}: no picture (pipeline/tools/medals.py make)" for e in os_ if not e.get("image")]
     n = sum(len(v) for v in by_state.values())
     tied = sum(len(e["holders"]) for v in by_state.values() for e in v)
-    print(f"     orders: {n}, honour lines tied to them: {tied}, untied: {len(O.unmatched(work))}")
+    every = [h for e in work.values() if e.get("kind") in O.HOLDERS for h in O.honours_of(e)]
+    print(f"     orders: {n}, entries of holders: {tied}, honours: {len(every)}, of them named (no card): {sum('order' not in h for h in every)}")
     return {"orders and decorations (M221)": bad}
 
 
@@ -1268,7 +1171,7 @@ def check_reading_contract(world: World, ents: dict) -> dict[str, list[str]]:
     pictures its marks are drawn from."""
     import build  # noqa: PLC0415  build.py, beside this file: what it takes from the sources, and its check of it
     return {"every card says where it belongs, one way, and every link has its card (M312)": belong.contract_errors(world, ents),
-            "every source key is in the built data as the sources have it (M312)": build.source_key_errors(build.base_entities(world), ents),
+            "every source key is in the built data as the sources have it (M312)": build.source_key_errors(build.base_entities(world), ents, world),
             "every person, force, order and company has the picture that stands for it (M312)": belong.picture_errors(ents, OUT.parent)}
 
 
@@ -1410,12 +1313,6 @@ def check_card_fields(world: World, ents: dict) -> dict[str, list[str]]:
             "districts have the area their card gives": size, "districts do not overlap": check_overlaps(ents)}
 
 
-REAL_NUMBERING = {"country:CN", "country:US"}  # their forces keep the numbers they have in the world as it is
-# a state whose numbers follow a system of their own, and the words of a force card that explain it
-NUMBER_SYSTEMS = {"div_mj41d0": "十位是军区", "div_s07wh5": "番号故意不连着排", "div_r9whm0": "独立旅从第 11 起编"}
-FORMATIONS = ("集团军", "军团", "师团", "军", "师", "旅", "联队")
-
-
 LOGO_TAGS = {"svg", "path", "rect", "circle", "ellipse", "g", "polygon", "polyline", "line"}
 
 
@@ -1458,36 +1355,11 @@ def check_schema(ents: dict) -> dict[str, list[str]]:
             "the site's generated types and tables are up to date (M313)": stale}
 
 
-def check_numbering(ents: dict) -> dict[str, list[str]]:
-    """M277: a state that has a 1st and a 3rd brigade has a 2nd, or one of its force cards says what became of it:
-    every number up to the highest of a kind of formation is a force with a card or is named in the state's force texts
-    (第 6 旅, or a run: 第 1 到第 50 旗队)."""
-    cards, texts = {}, {}
-    for e in ents.values():
-        if e.get("kind") != "force" or e["state"] in REAL_NUMBERING:
-            continue
-        home = ((ents[e["state"]].get("nation") or {}).get("bloc") or "") if e["names"]["zh"].startswith("联盟") else ""
-        if (ents.get(home) or {}).get("nation"):  # a union's joint forces are numbered as one across its members
-            e = {**e, "state": home}
-        texts[e["state"]] = texts.get(e["state"], "") + re.sub(r"\s", "", (e.get("notes") or {}).get("zh", "")) + "。"
-        for name in (e["names"]["zh"], *((e["force"].get("aliases") or {}).get("zh") or [])):
-            if m := re.search(rf"第\s*(\d+)\s*([^第]*?)({'|'.join(FORMATIONS)})(?:「[^」]*」)?$", name):
-                cards.setdefault((e["state"], m[3]), set()).add(int(m[1]))
-    bad = []
-    for (state, kind), have in sorted(cards.items()):
-        text = texts[state]
-        if NUMBER_SYSTEMS.get(state, "\0").replace(" ", "") in text:
-            continue
-        named = set()
-        # 第 8、第 10 师; 第 1 至第 3 山地步兵旅: the numbers of a run that ends in this kind of formation
-        for run, word in re.findall(rf"(第\d+(?:(?:、|和|到|至|—|–|-)第?\d+)*)[^第\d，。；]{{0,14}}?({'|'.join(FORMATIONS)})", text):
-            if word == kind:
-                named |= {int(n) for n in re.findall(r"\d+", run)}
-                for a, b in re.findall(r"(\d+)(?:到|至|—|–|-)第?(\d+)", run):
-                    named |= set(range(int(a), int(b) + 1))
-        if missing := [n for n in range(1, max(have) + 1) if n not in have and n not in named]:
-            bad.append(f"{ents[state]['names']['zh']}: 第 {', '.join(map(str, sorted(have)))} {kind}, no card or word of {', '.join(map(str, missing))}")
-    return {"formations are numbered without gaps": bad}
+def check_facts(world: World, ents: dict) -> dict[str, list[str]]:
+    """M314: facts are fields (atlas/facts.py): the same list of checks both builds stop on, run on the built data."""
+    from atlas import debt
+    return {"facts are fields, and names and text agree with them (M314)": facts.errors(world, ents),
+            "known debt only shrinks (M314)": debt.ratchet_errors()}
 
 
 def checks(world: World, ents: dict, manifest: dict) -> list:
@@ -1498,14 +1370,14 @@ def checks(world: World, ents: dict, manifest: dict) -> list:
         lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents),
         lambda: check_stations(ents), lambda: check_place_divisions(ents), lambda: check_expected(world, ents), check_glyphs,
         lambda: check_models(ents), lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents),
-        lambda: check_intros(ents), lambda: check_wonders(ents), lambda: check_text_records(ents), lambda: check_route_structures(ents),
+        lambda: check_intros(ents), lambda: check_generated_line_records(ents),
         lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
         check_yaml_nulls, check_name_pools, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes,
         lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents),
         lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents),
         lambda: check_footholds(ents), lambda: check_links(ents), lambda: check_markup(ents), lambda: check_images(ents),
-        lambda: check_card_fields(world, ents), lambda: check_numbering(ents), lambda: check_schema(ents), lambda: check_logos(ents),
-        lambda: check_reading_contract(world, ents),
+        lambda: check_card_fields(world, ents), lambda: check_schema(ents), lambda: check_logos(ents),
+        lambda: check_reading_contract(world, ents), lambda: check_facts(world, ents),
     ]
 
 

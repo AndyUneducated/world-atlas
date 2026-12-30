@@ -1,34 +1,19 @@
 import type { ReactNode } from "react";
 import { displayName, shortName, t } from "../lib/i18n";
-import type { AtlasData, CardOf, Lang, Localized } from "../lib/types";
+import type { AtlasData, CardOf, Honour, Lang } from "../lib/types";
 import { useAtlas } from "../store";
 import { EntityLink, Groups, Rows, Section, type GroupDef } from "./CardParts";
 import { EntityMark, RibbonBar } from "./EntityMark";
-import { LINK, LinkedText } from "./LinkedText";
+import { LinkedText } from "./LinkedText";
 import { formatDate, isA, issuerOf, personPost, stateOf } from "../lib/read";
 
-/** What follows an order's name in an honour line: a grade in the line's own type, then the times and years in
- * brackets set smaller and muted, so that a long list of years (an honour received many times) reads as a note. */
-function HonourTail({ text, render }: { text: string; render: (s: string) => ReactNode }) {
-  const m = text.match(/^([^（(]*?)(\s*[（(][^（）()]*[）)])(.*)$/);
-  if (!m) return <>{render(text)}</>;
-  return (
-    <>
-      {render(m[1])}
-      <span className="text-[12px] text-muted tabular-nums">{render(m[2])}</span>
-      {render(m[3])}
-    </>
-  );
-}
-
-/** A person's honour line (M221): the ribbon and the order's name a link to its card, the rest of the line as written. */
-export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: Localized & { order?: string }; lang: Lang; self: string }) {
+/** A person's or a force's honour (M221, M314): the ribbon, then the sentence the build wrote of the record. `title`
+ * is the honour's name, the order in it a link to its card; `detail`, the brackets (how it was conferred, the times
+ * and years, the note), is set smaller and muted, so that a long list of years reads as a note. Nothing is looked
+ * for in the text: the two parts come apart from the build (pipeline/atlas/orders.py `written`). */
+export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: Honour; lang: Lang; self: string }) {
   const select = useAtlas((s) => s.select);
   const o = line.order ? data.entities[line.order] : undefined;
-  const text = line[lang] ?? line.zh;
-  const name = o ? displayName(o, lang) : "";
-  const at = o && name ? text.indexOf(name) : -1;
-  const rest = (s: string) => (s ? <LinkedText text={s} data={data} lang={lang} self={self} /> : null);
   return (
     <li className="flex items-baseline gap-2">
       {o ? (
@@ -39,16 +24,12 @@ export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: 
         <span className="text-amber-500">▪</span>
       )}
       <span>
-        {o && at >= 0 ? (
-          <>
-            {rest(text.slice(0, at))}
-            <button onClick={() => select(o.id)} className={LINK}>
-              {name}
-            </button>
-            <HonourTail text={text.slice(at + name.length)} render={rest} />
-          </>
-        ) : (
-          rest(text)
+        <LinkedText text={line.title[lang]} data={data} lang={lang} self={self} />
+        {line.detail && (
+          <span className="text-[12px] text-muted tabular-nums">
+            {lang === "en" ? " " : ""}
+            <LinkedText text={line.detail[lang]} data={data} lang={lang} self={self} />
+          </span>
         )}
       </span>
     </li>
@@ -80,10 +61,19 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
   if (people.length)
     basic.push([t("orderHolderCount", lang), lang === "zh" ? `名片所载 ${people.length} 人，在世 ${living} 人` : `${people.length} on the cards, ${living} living`]);
   const grades = f.grades ?? [];
-  // holders under their grade, highest first; a single-class honour in one list
-  const byGrade = grades.length
-    ? [...grades.map((g, i) => ({ title: g[lang] ?? g.zh, list: holders.filter((h) => h.grade === i) })), { title: t("orderGradeUnknown", lang), list: holders.filter((h) => h.grade === undefined) }]
-    : [{ title: "", list: holders }];
+  // holders under their grade (by its key), highest first; a single-class honour in one list. After the grades,
+  // those who hold a graded order without one as the order says it may be held (the build marks them `ungraded`),
+  // under what the order calls that (`ungraded`: the plain medal, the form given to its own people). Last, those
+  // whose grade the cards do not record: each is a known fault the build names (world/registry/debt.yaml
+  // honour_without_grade, docs/debt/honours.md), and the heading says so rather than let them read as holders of
+  // the lowest grade. That heading, and its two words in i18n, go when that class of debt is empty (M317).
+  const byGrade: { title?: string; list: typeof holders }[] = grades.length
+    ? [
+        ...grades.map((g) => ({ title: g[lang], list: holders.filter((h) => h.grade === g.key) })),
+        { title: f.ungraded?.[lang], list: holders.filter((h) => h.ungraded) },
+        { title: t("orderGradeNotRecorded", lang), list: holders.filter((h) => h.grade === undefined && !h.ungraded) },
+      ]
+    : [{ list: holders }];
   const groups: GroupDef[] = [
     {
       key: "origin",
@@ -131,7 +121,7 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
                 {grades.map((g, i) => (
                   <li key={i} className="flex gap-2">
                     <span className="w-4 text-right text-faint tabular-nums">{i + 1}</span>
-                    <span>{g[lang] ?? g.zh}</span>
+                    <span>{g[lang]}</span>
                   </li>
                 ))}
               </ol>
@@ -189,8 +179,8 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
                                 // a long list of years (an honour received many times) wraps onto a second line
                                 className={`text-right text-[12px] text-muted tabular-nums ${(h.years?.length ?? 0) > 4 ? "max-w-[55%]" : "shrink-0"}`}
                               >
-                                {h.times && h.times > 1 ? `×${h.times}${h.years?.length ? (lang === "zh" ? "：" : ": ") : ""}` : ""}
-                                {(h.years ?? []).join(lang === "zh" ? "、" : ", ")}
+                                {h.years && h.years.length > 1 ? `×${h.years.length}${lang === "zh" ? "：" : ": "}` : ""}
+                                {h.years?.join(lang === "zh" ? "、" : ", ")}
                               </span>
                             </li>
                           );
@@ -213,7 +203,7 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
                         {link(u.id, displayName(u, lang))}
                         {st && <span className="ml-1.5 text-[12px] text-faint">{shortName(st, lang)}</span>}
                       </span>
-                      <span className="shrink-0 text-[12px] text-muted tabular-nums">{(h.years ?? []).join(", ")}</span>
+                      <span className="shrink-0 text-[12px] text-muted tabular-nums">{h.years?.join(", ")}</span>
                     </li>
                   );
                 })}

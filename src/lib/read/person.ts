@@ -1,5 +1,5 @@
 import { PERSON_ROLE_VALUES } from "../types";
-import type { Entity } from "../types";
+import type { AtlasData, CardOf, Entity } from "../types";
 import { typeName } from "./names";
 import { raw } from "./raw";
 
@@ -20,6 +20,19 @@ export function headLine(e: Entity, lang: "zh" | "en"): string {
 export function personPostSince(e: Entity): string | undefined {
   const post = raw(e).post;
   return post && !post.until ? post.since : undefined;
+}
+
+/** A person's party (M314): the first of those their card says are theirs (`member_of`, written by the build from
+ * the person's own card, which names the party they are known by first). Undefined for a person of no party
+ * (`independent`), for one whose party has no card (`other_party`), and for one whose party line links no party. Their party line is words and is never read for this: it links parties they
+ * left or may not join as well. */
+export function partyOf(data: AtlasData, e: Entity): CardOf<"party"> | undefined {
+  const id = raw(e).member_of?.[0];
+  if (id === undefined) return undefined;
+  const party = data.entities[id];
+  // the build lets no id through that is not a party's card (schema: id:party[])
+  if (party?.kind !== "party") throw new Error(`${e.id}: member_of names ${id}, which is no party`);
+  return party;
 }
 
 /** A person's place in a list of people (M312): by the seat they are filed under, which the build writes as their

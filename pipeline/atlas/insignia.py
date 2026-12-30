@@ -6,6 +6,10 @@ colour, a division or brigade its number, a regiment or battalion its parent's f
 and what the force is (an air wing, a mountain brigade, a border detachment, a monastery's guard) picks the charge in
 the middle from a library of some seventy symbols.
 
+M314: nothing here reads a name. What a force is comes from its card's fields (its branch, arms, number, union,
+level) and from its record (`charge`, `charges`: a badge that is settled says so); the registry is keyed by branch,
+arm and id.
+
 Everything is built as shapely geometry first and only then written out as SVG, so the checks are exact rather than
 by eye: no two badges alike, every charge inside its outline with a margin, colours that stand apart, and enough
 variety inside each state (no one symbol on more than two in five of its badges)."""
@@ -18,6 +22,8 @@ from pathlib import Path
 
 import yaml
 from shapely import affinity
+
+from . import schema
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -939,41 +945,44 @@ def _sea_mine():
 
 
 # ---------------------------------------------------------------- what a force is → which charges may stand for it
+# By arm (schema/enums.json force_arm), in the order they are tried: a force's arms are those its record states
+# (`arms`) and those its type gives (`arms` on force_type's values). M314: until then these were patterns on names.
 
 RULES: list[tuple[str, list[str]]] = [
-    (r"空降|伞兵|Airborne|Parachut", ["parachute_wings", "parachute"]),
-    (r"直升机|Helicopter|Rotary|陆航|Army Aviation", ["rotor"]),
-    (r"无人机|Drone|UAV", ["drone"]),
-    (r"太空|深空|天军|Space", ["rocket", "orbit"]),
-    (r"导弹|火箭军|Missile|Rocket", ["missile", "rocket"]),
-    (r"防空|雷达|Air Defen[cs]e|Radar", ["radar", "missile"]),
-    (r"空军|航空|飞行|Air Force|Air Wing|Aviation|Fighter|Bomber|Transport Wing|Airlift|Air Command|Air Mobility|Wing\b", ["wings", "wings_star", "aircraft"]),
-    (r"潜艇|Submarine", ["submarine"]),
-    (r"陆战|Marine", ["anchor", "trident"]),
-    (r"两栖|Amphibious", ["trident", "waves"]),
-    (r"海岸|Coast|灯塔", ["lighthouse", "anchor", "waves"]),
-    (r"海军|舰队|分舰队|水师|巡逻艇|快艇|Navy|Naval|Fleet|Flotilla|Squadron|Boat|Maritime|港", ["anchor", "ship", "trident", "waves"]),
-    (r"装甲|坦克|Armou?r|Tank|Panzer|骑兵|Cavalry", ["tank", "gauntlet", "tank_swords"]),
-    (r"炮兵|Artillery|Fires", ["cannon", "missile"]),
-    (r"工兵|Engineer|Pioneer", ["castle", "bridge"]),
-    (r"通信|信号|Signal|Communications|电子|Cyber|网络", ["bolt", "radar"]),
-    (r"后勤|保障|补给|军需|Logistic|Supply|Sustainment|Quartermaster", ["cog", "key"]),
-    (r"医|卫生|Medical|Surgeon", ["caduceus"]),
-    (r"学院|学校|训练|Academy|School|Training|Cadet", ["book_torch", "torch"]),
-    (r"特种|突击|Special|Commando|Ranger|Assault|侦察|Recon", ["dagger_bolt", "spearhead", "eye"]),
-    (r"山地|高原|山口|Mountain|Highland|Alpine|Pass", ["edelweiss", "peak", "peaks3"]),
-    (r"北极|极地|雪|Arctic|Polar|Snow", ["snowflake", "peak"]),
-    (r"边防|边境|边界|Border|Frontier", ["tower", "portcullis", "keys"]),
-    (r"停火线|地段|Ceasefire|Sector", ["portcullis", "tower", "spearhead"]),
-    (r"宪兵|内卫|安全|Gendarm|Military Police|Internal|Security|Provost", ["balance", "keys", "torch"]),
-    (r"警卫|卫戍|卫队|仪仗|近卫|守备|警备|Guard|Garrison|Honou?r", ["castle", "helmet", "keys", "sword_wreath"]),
-    (r"维和|Peacekeep|Trust", ["olive_globe", "olive"]),
-    (r"民兵|赤卫|公社|游击|纵队|Militia|Red Guard|Commune|Guerrilla|Column|Detachment|Partisan", ["rifles", "rifle_spade", "star_rifles", "pickaxe_rifle"]),
-    (r"机械化|摩托化|Mechani[sz]ed|Motori[sz]ed", ["tank_swords", "rifles", "spearhead"]),
-    (r"步兵|Infantry|Rifle|Grenadier|Fusilier", ["swords", "rifles", "spearhead", "sword", "oak"]),
-    (r"军区|战区|集团军|军团|Army|Corps|District|Theatre|Command|Group", ["swords", "shield_sword", "eagle", "oak", "arrows", "laurel"]),
+    ("airborne", ["parachute_wings", "parachute"]),
+    ("helicopter", ["rotor"]),
+    ("drone", ["drone"]),
+    ("space", ["rocket", "orbit"]),
+    ("missile", ["missile", "rocket"]),
+    ("air_defence", ["radar", "missile"]),
+    ("air", ["wings", "wings_star", "aircraft"]),
+    ("submarine", ["submarine"]),
+    ("marines", ["anchor", "trident"]),
+    ("amphibious", ["trident", "waves"]),
+    ("coastal", ["lighthouse", "anchor", "waves"]),
+    ("naval", ["anchor", "ship", "trident", "waves"]),
+    ("armour", ["tank", "gauntlet", "tank_swords"]),
+    ("artillery", ["cannon", "missile"]),
+    ("engineers", ["castle", "bridge"]),
+    ("signals", ["bolt", "radar"]),
+    ("logistics", ["cog", "key"]),
+    ("medical", ["caduceus"]),
+    ("training", ["book_torch", "torch"]),
+    ("special", ["dagger_bolt", "spearhead", "eye"]),
+    ("mountain", ["edelweiss", "peak", "peaks3"]),
+    ("arctic", ["snowflake", "peak"]),
+    ("border", ["tower", "portcullis", "keys"]),
+    ("sector", ["portcullis", "tower", "spearhead"]),
+    ("security", ["balance", "keys", "torch"]),
+    ("guard", ["castle", "helmet", "keys", "sword_wreath"]),
+    ("peacekeeping", ["olive_globe", "olive"]),
+    ("militia", ["rifles", "rifle_spade", "star_rifles", "pickaxe_rifle"]),
+    ("mechanised", ["tank_swords", "rifles", "spearhead"]),
+    ("infantry", ["swords", "rifles", "spearhead", "sword", "oak"]),
+    ("command", ["swords", "shield_sword", "eagle", "oak", "arrows", "laurel"]),
 ]
 FALLBACK = ["swords", "shield_sword", "spearhead", "laurel", "oak", "arrows", "eagle", "sword_wreath", "star_ring", "compass"]
+TYPE = schema.names("force_type")
 # a state's own symbols take the place of generic ones it would not use (no eagles in a theocracy, no swords on a
 # commune's militia); `avoid` in the tradition lists them
 
@@ -1069,44 +1078,9 @@ def chinese(n):
     return str(n)
 
 
-ORDINAL_ZH = re.compile(r"第\s*([0-9]+|[〇零一二两三四五六七八九十百]+)\s*"
-                        r"(?:近卫|步兵|装甲|坦克|山地|摩托化|机械化|高原|航空|炮兵|两栖|空降|海军陆战|边防|内卫|骑兵|守备|轻|重|独立|特种|作战)*"
-                        r"(?:军团|集团军|军|师团|师|旅|团|营|联队|大队|支队|中队|舰队|纵队|分队|千人队|镇|哨|战斗群|突击队)")
-ORDINAL_EN = re.compile(r"\b(\d+)(?:st|nd|rd|th)\b|\b(?:Group|Squadron|Wing|Fleet|Division|Brigade|Regiment|Battalion|Flotilla|District|Delta|Team|Base|Standard|Banner)\s+(\d+)\b")
-CN_VAL = {c: i for i, c in enumerate(CN_DIGITS)} | {"零": 0, "两": 2}
-
-
-def _cn_number(s: str) -> int | None:
-    """一 → 1, 十二 → 12, 二十 → 20, 一〇一 and 一百零一 → 101."""
-    if all(c in CN_VAL for c in s):  # digit by digit: 一〇一
-        n = 0
-        for c in s:
-            n = n * 10 + CN_VAL[c]
-        return n
-    total, cur = 0, 0
-    for c in s:
-        if c in CN_VAL:
-            cur = CN_VAL[c]
-        elif c == "十":
-            total += (cur or 1) * 10
-            cur = 0
-        elif c == "百":
-            total += (cur or 1) * 100
-            cur = 0
-        else:
-            return None
-    return total + cur
-
-
 def number_of(force: dict) -> int | None:
-    m = ORDINAL_EN.search(force["names"]["en"])
-    if m:
-        return int(m.group(1) or m.group(2))
-    m = ORDINAL_ZH.search(force["names"]["zh"])
-    if m:
-        s = m.group(1)
-        return int(s) if s.isdigit() else _cn_number(s)
-    return None
+    """Its own number, as its record states it."""
+    return force["force"].get("number")
 
 
 # ---------------------------------------------------------------- composing a badge
@@ -1215,17 +1189,16 @@ def _tradition(trad: dict, st: str) -> dict:
     return t
 
 
-def family_of(f: dict, by_id: dict, trad: dict) -> str:
-    """The registry key of the tradition a force follows: its state's, or the one its state's `also` names for the tree
-    it belongs to (the Ilmaran Union's joint forces, whose cards hang in the four states where their staffs sit)."""
-    top, seen = f, {f["id"]}
-    while (p := top["force"].get("parent")) in by_id and p not in seen:
-        seen.add(p)
-        top = by_id[p]
-    for x in (trad.get(f["state"]) or {}).get("also") or []:
-        if re.search(x["match"], top["names"]["zh"]):
-            return x["tradition"]
-    return f["state"]
+def family_of(f: dict) -> str:
+    """The registry key of the tradition a force follows: its union's, for a union's joint force (whose card hangs
+    in the member state where its staff sits), else its state's."""
+    return f["force"].get("union") or f["state"]
+
+
+def arms_of(f: dict) -> list[str]:
+    """What kind of troops a force is: the arms its record states, then those its type gives."""
+    stated = f["force"].get("arms") or []
+    return [*stated, *[a for a in TYPE[f["subtype"]].get("arms") or [] if a not in stated]]
 
 
 def _service_of(f: dict, by_id: dict) -> dict:
@@ -1237,13 +1210,16 @@ def _service_of(f: dict, by_id: dict) -> dict:
     return chain[-2] if len(chain) >= 2 else None
 
 
-def candidates(f: dict, t: dict) -> list[str]:
-    text = f["names"]["zh"] + " " + f["names"]["en"] + " " + (f.get("subtype") or "")
-    out: list[str] = []
-    for rx, names in t.get("rules", []) + RULES:
-        if re.search(rx, text, re.I):
-            if isinstance(names, str):  # a rule with one charge and no list decides
-                return [names]
+def candidates(f: dict, t: dict, record: dict) -> list[str]:
+    """The charges a force's badge is chosen from. A record that settles it (`charge`) gives that one; else the
+    charges its record offers (`charges`), then those of the tradition's and the common rules for its arms, until
+    there are three, then the tradition's generic ones."""
+    if record.get("charge"):
+        return [record["charge"]]
+    out: list[str] = list(record.get("charges") or [])
+    have = set(arms_of(f))
+    for arms, names in [*t.get("rules", []), *RULES]:
+        if have & set([arms] if isinstance(arms, str) else arms):
             out += [n for n in names if n not in out]
         if len(out) >= 3:
             break
@@ -1259,9 +1235,7 @@ def main_tops(by_id: dict, fam: dict | None = None, trad: dict | None = None) ->
     fam = fam or {k: e["state"] for k, e in by_id.items()}
 
     def rank(k):
-        rx = ((trad or {}).get(fam[k]) or {}).get("main")
-        return (bool(rx and re.search(rx, by_id[k]["names"]["zh"])), by_id[k]["force"].get("type") == "armed_forces",
-                by_id[k]["force"].get("strength") or 0)
+        return (((trad or {}).get(fam[k]) or {}).get("main") == k, by_id[k]["subtype"] == "armed_forces", by_id[k]["force"]["strength"])
     for k in sorted(by_id):
         if by_id[k]["force"].get("parent"):
             continue
@@ -1271,7 +1245,19 @@ def main_tops(by_id: dict, fam: dict | None = None, trad: dict | None = None) ->
     return out
 
 
-def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: str | None = None, salt: int = 0) -> Badge:
+def band_of(svc: dict | None, t: dict) -> str | None:
+    """The colour of the band a force's badge takes from the level-1 force it serves under: by that force's branch
+    (the tradition's `services`), or where the tradition goes by kind of troops (`arm_bands`), by the first of its
+    arms that has a colour."""
+    if svc is None:
+        return None
+    if "arm_bands" in t:
+        return next((t["arm_bands"][a] for a in arms_of(svc) if a in t["arm_bands"]), None)
+    return (t.get("services") or {}).get(svc["force"]["branch"])
+
+
+def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: str | None = None, salt: int = 0,
+            record: dict | None = None) -> Badge:
     """Build a force's badge. `taken` maps (parent, charge) to a sibling already using it and `used` counts the charges
     used in the state so far, both to keep siblings apart and a state varied."""
     fid, lv = f["id"], f["force"]["level"]
@@ -1281,13 +1267,8 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
     b.shape = shape
     pal = t["colours"]
     field, alt, metal, light, dark = pal["field"], pal.get("alt", pal["dark"]), pal["metal"], pal["light"], pal["dark"]
-    svc = _service_of(f, by_id)
-    svc_colour = None
-    if svc is not None:
-        for rx, col in (t.get("services") or {}).items():
-            if re.search(rx, svc["names"]["zh"] + " " + svc["names"]["en"], re.I):
-                svc_colour = col
-                break
+    record = record or {}
+    svc_colour = band_of(_service_of(f, by_id), t)
     # the field: level 0 the state's arms; below, the field varies with the force so siblings differ
     st = t.get("family", f["state"])
     if main_top is None:
@@ -1305,7 +1286,7 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
             if ("top", st, "div", div) not in taken:
                 break
         taken[("top", st, "div", div)] = fid
-        cands = [*candidates(f, t), *t.get("motif", [])]
+        cands = [*candidates(f, t, record), *t.get("motif", [])]
         chosen = next((n for n in cands if ("top", st, n) not in taken), cands[0])
         taken[("top", st, chosen)] = fid
     else:
@@ -1322,7 +1303,7 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
         if lv == 3 and parent in by_id:  # a regiment or battalion keeps its parent's field and adds a bend
             div = taken.get(("field", parent), div)
         taken[("field", fid)] = div
-        cands = candidates(f, t)
+        cands = candidates(f, t, record)
         best, score = cands[0], None
         for i, name in enumerate(cands):
             s = (1000 if (parent, name) in taken else 0) + i * 2 + (_h(fid, name, salt) % 5)
@@ -1535,13 +1516,53 @@ def check(badges: dict[str, Badge], by_id: dict, fam: dict | None = None) -> lis
     return errs
 
 
-def build(entities: dict, out: Path | None = None) -> list[str]:
-    """Draw every force's insignia; write public/insignia/<id>.svg when `out` is given and set each force's `image`.
-    Returns the problems the checks found."""
+def registry_errors(world, entities: dict) -> list[str]:
+    """M314: the registry is keyed by what the cards' definition knows, and the charges drawn here are the charges
+    the definition lists: a band by a branch (`services`) or an arm (`arm_bands`), a rule by an arm, the main force
+    by the id of a top-level force of that family, a key by the id of a state or a union that has forces."""
     trad = yaml.safe_load(REGISTRY.read_text(encoding="utf-8")) or {}
     forces = {k: e for k, e in entities.items() if e.get("kind") == "force"}
+    arms, branches, charges = set(schema.values("force_arm")), set(schema.values("force_branch")), set(schema.values("insignia_charge"))
+    out = [f"atlas/insignia.py draws {n}, which schema/enums.json insignia_charge does not list" for n in sorted(set(C) - charges)]
+    out += [f"schema/enums.json insignia_charge lists {n}, which atlas/insignia.py does not draw" for n in sorted(charges - set(C))]
+    out += [f"atlas/insignia.py RULES: {a} is not an arm (schema/enums.json force_arm)" for a, _ in RULES if a not in arms]
+    for name, row in TYPE.items():
+        out += [f"schema/enums.json force_type.{name}: arms lists {a}, which is not an arm" for a in row.get("arms") or [] if a not in arms]
+    families = {family_of(e) for e in forces.values()}
+    for key, t in trad.items():
+        where = f"world/registry/insignia.yaml: {key}"
+        if key != "_default" and key not in families:
+            out.append(f"{where} is not a state or a union that has forces")
+        for k in ("also", "match"):
+            if k in t:
+                out.append(f"{where}: `{k}` is not read from M314: a union's joint force says `union` on its record, and its tradition is keyed by the union's id")
+        if "services" in t and "arm_bands" in t:
+            out.append(f"{where}: bands go by branch (services) or by arm (arm_bands), not both")
+        out += [f"{where}: services is keyed by branch (schema/enums.json force_branch), not {b!r}: a pattern on names is not read from M314"
+                for b in t.get("services") or {} if b not in branches]
+        out += [f"{where}: arm_bands is keyed by arm (schema/enums.json force_arm), not {a!r}" for a in t.get("arm_bands") or {} if a not in arms]
+        for rule in t.get("rules") or []:
+            keys = rule[0] if isinstance(rule[0], list) else [rule[0]]
+            if any(a not in arms for a in keys) or not isinstance(rule[1], list):
+                out.append(f"{where}: rule {rule[0]!r}: a rule is [arm, [charges]] or [[arm, arm], [charges]] (schema/enums.json force_arm); "
+                           f"a force whose charge is settled says `charge` on its own record, and a pattern on names is not read from M314")
+        for k in ("motif", "generic", "avoid", "ring_mark"):
+            vs = t.get(k) or []
+            out += [f"{where}: {k} names {n}, which is not a charge" for n in ([vs] if isinstance(vs, str) else vs) if n not in C]
+        if "main" in t and not (t["main"] in forces and not forces[t["main"]]["force"].get("parent") and family_of(forces[t["main"]]) == key):
+            out.append(f"{where}: main is the id of a top-level force of this family (a pattern on names is not read from M314)")
+    return out
+
+
+def build(entities: dict, out: Path | None = None, records: list[dict] | None = None) -> list[str]:
+    """Draw every force's insignia; write public/insignia/<id>.svg when `out` is given and set each force's `image`.
+    `records` are the forces' source records (world.forces), for what only the insignia step reads of them: `charge`
+    and `charges`. Returns the problems the checks found."""
+    trad = yaml.safe_load(REGISTRY.read_text(encoding="utf-8")) or {}
+    forces = {k: e for k, e in entities.items() if e.get("kind") == "force"}
+    record = {r.get("id"): r for r in records or []}
     # parents before children, in a stable order, so a battalion finds its parent's field
-    fam = {k: family_of(e, forces, trad) for k, e in forces.items()}
+    fam = {k: family_of(e) for k, e in forces.items()}
     tops = main_tops(forces, fam, trad)
     order = sorted(forces, key=lambda k: (fam[k], forces[k]["force"]["level"], tops.get(fam[k]) != k,
                                           forces[k]["force"].get("parent") or "", k))
@@ -1561,10 +1582,10 @@ def build(entities: dict, out: Path | None = None) -> list[str]:
         try:
             # a badge that came out the same as one already drawn is drawn again with another salt (M266 review)
             for salt in range(8):
-                b = compose(f, forces, t, dict(taken), used.setdefault(fam[fid], {}), tops.get(fam[fid]), salt)
+                b = compose(f, forces, t, dict(taken), used.setdefault(fam[fid], {}), tops.get(fam[fid]), salt, record.get(fid))
                 if b.svg() not in drawn:
                     break
-            b = compose(f, forces, t, taken, {}, tops.get(fam[fid]), salt)  # the same badge, its choices recorded in `taken`
+            b = compose(f, forces, t, taken, {}, tops.get(fam[fid]), salt, record.get(fid))  # the same badge, its choices recorded in `taken`
             badges[fid] = b
             drawn.add(b.svg())
         except Exception as ex:  # noqa: BLE001  a broken charge should name its force, not stop the build

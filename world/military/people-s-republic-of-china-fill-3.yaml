@@ -16,6 +16,9 @@ forces:
     state: "country:CN"
     parent: mil_2h1fan
     type: command
+    arms: [signals]
+    number: 1
+    charge: bolt
     names: {zh: "网络空间部队第一基地", en: "1st Base of the Cyberspace Force"}
     aliases: {zh: ["网络空间部队网络防御基地"], en: ["Cyberspace Force Cyber Defence Base"]}
     founded: "2024.04"
@@ -39,6 +42,8 @@ forces:
     state: "country:CN"
     parent: mil_mzdqap
     type: other
+    arms: [signals]
+    number: 1
     names: {zh: "第一网络防御值班中心", en: "1st Cyber Defence Watch Centre"}
     aliases: {zh: ["网络空间部队第一网络防御值班中心"], en: ["1st Cyber Defence Watch Centre of the Cyberspace Force"]}
     founded: "2024.04"
@@ -62,6 +67,8 @@ forces:
     state: "country:CN"
     parent: mil_mzdqap
     type: other
+    arms: [signals]
+    number: 2
     names: {zh: "第二网络防御值班中心", en: "2nd Cyber Defence Watch Centre"}
     aliases: {zh: ["网络空间部队第二网络防御值班中心"], en: ["2nd Cyber Defence Watch Centre of the Cyberspace Force"]}
     founded: "2026.09"
@@ -85,6 +92,7 @@ forces:
     state: "country:CN"
     parent: mil_mzdqap
     type: battalion
+    arms: [signals]
     names: {zh: "网络应急响应大队", en: "Cyber Emergency Response Group"}
     aliases: {zh: ["网络空间部队网络应急响应大队", "第一基地网络应急响应大队"], en: ["Cyber Emergency Response Group of the Cyberspace Force"]}
     founded: "2029.03"
@@ -108,6 +116,8 @@ forces:
     state: "country:CN"
     parent: mil_2h1fan
     type: command
+    arms: [signals]
+    number: 2
     names: {zh: "网络空间部队第二基地", en: "2nd Base of the Cyberspace Force"}
     aliases: {zh: ["网络空间部队网络侦察与攻防基地"], en: ["Cyberspace Force Cyber Reconnaissance and Operations Base"]}
     founded: "2024.04"
@@ -131,6 +141,8 @@ forces:
     state: "country:CN"
     parent: mil_dykxgs
     type: regiment
+    arms: [signals, special]
+    number: 1
     names: {zh: "网络侦察第一团", en: "1st Cyber Reconnaissance Regiment"}
     aliases: {zh: ["网络空间部队网络侦察第一团"], en: ["1st Cyber Reconnaissance Regiment of the Cyberspace Force"]}
     founded: "2024.04"
@@ -154,6 +166,8 @@ forces:
     state: "country:CN"
     parent: mil_dykxgs
     type: regiment
+    arms: [signals, special]
+    number: 2
     names: {zh: "网络侦察第二团", en: "2nd Cyber Reconnaissance Regiment"}
     aliases: {zh: ["网络空间部队网络侦察第二团"], en: ["2nd Cyber Reconnaissance Regiment of the Cyberspace Force"]}
     founded: "2027.06"
@@ -177,6 +191,7 @@ forces:
     state: "country:CN"
     parent: mil_dykxgs
     type: regiment
+    arms: [signals]
     names: {zh: "网络攻防对抗团", en: "Cyber Opposing Force Regiment"}
     aliases: {zh: ["网络空间部队网络攻防对抗团", "网络蓝军团"], en: ["Cyber Blue Force Regiment"]}
     founded: "2030.10"
@@ -200,6 +215,8 @@ forces:
     state: "country:CN"
     parent: mil_2h1fan
     type: command
+    arms: [signals]
+    number: 3
     names: {zh: "网络空间部队第三基地", en: "3rd Base of the Cyberspace Force"}
     aliases: {zh: ["网络空间部队信息网络保障基地"], en: ["Cyberspace Force Information Network Support Base"]}
     founded: "2038.07"
@@ -223,6 +240,7 @@ forces:
     state: "country:CN"
     parent: mil_3vq2am
     type: regiment
+    arms: [signals]
     names: {zh: "指挥信息网络运维团", en: "Command Network Operations Regiment"}
     aliases: {zh: ["网络空间部队指挥信息网络运维团"], en: ["Command Network Operations Regiment of the Cyberspace Force"]}
     founded: "2038.07"
@@ -246,6 +264,7 @@ forces:
     state: "country:CN"
     parent: mil_3vq2am
     type: regiment
+    arms: [logistics]
     names: {zh: "数据中心保障团", en: "Data Centre Support Regiment"}
     aliases: {zh: ["网络空间部队数据中心保障团"], en: ["Data Centre Support Regiment of the Cyberspace Force"]}
     founded: "2038.07"
@@ -269,6 +288,7 @@ forces:
     state: "country:CN"
     parent: mil_3vq2am
     type: regiment
+    arms: [logistics]
     names: {zh: "密码保障团", en: "Cryptographic Support Regiment"}
     aliases: {zh: ["网络空间部队密码保障团"], en: ["Cryptographic Support Regiment of the Cyberspace Force"]}
     founded: "2038.07"
@@ -499,6 +519,8 @@ forces:
     state: "country:CN"
     parent: mil_r3d07n
     type: brigade
+    arms: [mountain]
+    number: 32
     names: {zh: "山地合成第 32 旅", en: "32nd Mountain Combined-Arms Brigade"}
     aliases: {zh: ["第 32 山地合成旅", "陆军第 75 集团军山地合成第 32 旅"], en: ["32nd Mountain Brigade"]}
     founded: "2017.04"
@@ -524,6 +546,8 @@ forces:
     state: "country:CN"
     parent: mil_r3d07n
     type: brigade
+    arms: [mountain]
+    number: 37
     names: {zh: "山地合成第 37 旅", en: "37th Mountain Combined-Arms Brigade"}
     aliases: {zh: ["第 37 山地合成旅", "陆军第 75 集团军山地合成第 37 旅"], en: ["37th Mountain Brigade"]}
     founded: "2017.04"
@@ -570,6 +594,8 @@ forces:
     state: "country:CN"
     parent: mil_j3s0wk
     type: division
+    arms: [guard]
+    number: 1
     names: {zh: "北京卫戍区警卫第一师", en: "1st Guard Division of the Beijing Garrison"}
     aliases: {zh: ["警卫第一师", "卫戍区警卫第一师"], en: ["1st Guard Division", "Beijing 1st Guard Division"]}
     founded: "1959.10"
@@ -593,6 +619,8 @@ forces:
     state: "country:CN"
     parent: mil_j3s0wk
     type: division
+    arms: [guard]
+    number: 3
     names: {zh: "北京卫戍区警卫第三师", en: "3rd Guard Division of the Beijing Garrison"}
     aliases: {zh: ["警卫第三师", "卫戍区警卫第三师"], en: ["3rd Guard Division", "Beijing 3rd Guard Division"]}
     founded: "1966.03"
@@ -616,6 +644,7 @@ forces:
     state: "country:CN"
     parent: mil_j3s0wk
     type: brigade
+    arms: [air_defence, guard]
     names: {zh: "北京卫戍区防空旅", en: "Air Defence Brigade of the Beijing Garrison"}
     aliases: {zh: ["卫戍区防空旅"], en: ["Beijing Garrison Air Defence Brigade"]}
     founded: "2017.04"
@@ -639,6 +668,8 @@ forces:
     state: "country:CN"
     parent: mil_fpjnrx
     type: other
+    arms: [air, space]
+    number: 1
     names: {zh: "空天飞行第一联队", en: "1st Aerospace Flight Wing"}
     aliases: {zh: ["深空太空军空天飞行第一联队"], en: ["1st Aerospace Flight Wing of the Deep Space Force"]}
     founded: "2035.09"
@@ -663,6 +694,8 @@ forces:
     state: "country:CN"
     parent: mil_fpjnrx
     type: brigade
+    arms: [missile, air_defence]
+    number: 5
     names: {zh: "反导拦截第五旅", en: "5th Missile Defence Brigade"}
     aliases: {zh: ["深空太空军反导拦截第五旅"], en: ["5th Missile Defence Brigade of the Deep Space Force"]}
     founded: "2040.05"
@@ -687,6 +720,8 @@ forces:
     state: "country:CN"
     parent: mil_fpjnrx
     type: other
+    arms: [space]
+    number: 2
     names: {zh: "空间态势感知第二站", en: "Space Situational Awareness Station 2"}
     aliases: {zh: ["东岭相控阵雷达站部队", "深空太空军空间态势感知第二站"], en: ["East Ridge Radar Station unit"]}
     founded: "2024.04"
@@ -711,6 +746,8 @@ forces:
     state: "country:CN"
     parent: mil_chzdq0
     type: battalion
+    branch: army
+    arms: [arctic]
     names: {zh: "驻北冰洋领地部队极地合成营", en: "Polar Combined Arms Battalion of the Arctic Ocean Territory Garrison"}
     aliases: {zh: ["极地合成营"], en: ["Polar Combined Arms Battalion"]}
     founded: "2016.02"
@@ -736,6 +773,8 @@ forces:
     state: "country:CN"
     parent: mil_chzdq0
     type: other
+    branch: army
+    arms: [helicopter, arctic]
     names: {zh: "驻北冰洋领地部队运输直升机大队", en: "Transport Helicopter Group of the Arctic Ocean Territory Garrison"}
     aliases: {zh: ["北冰洋领地运输直升机大队"], en: ["Arctic Ocean Territory Transport Helicopter Group"]}
     founded: "2016.02"

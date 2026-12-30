@@ -11,6 +11,8 @@ forces:
     state: "country:CN"
     parent: mil_kmb0ge
     type: army
+    branch: army
+    number: 78
     names: {zh: "陆军第 78 集团军", en: "78th Group Army"}
     aliases: {zh: ["第 78 集团军"], en: ["PLA 78th Group Army"]}
     founded: "2017.04"
@@ -36,6 +38,9 @@ forces:
     state: "country:CN"
     parent: mil_7n7rj8
     type: brigade
+    arms: [combined_arms]
+    number: 8
+    charge: shield_sword
     names: {zh: "陆军第 78 集团军合成第 8 旅", en: "8th Combined-Arms Brigade, 78th Group Army"}
     aliases: {zh: ["第 78 集团军合成第 8 旅", "合成第 8 旅", "第 8 合成旅"], en: ["PLA 8th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -59,6 +64,9 @@ forces:
     state: "country:CN"
     parent: mil_7n7rj8
     type: brigade
+    arms: [combined_arms]
+    number: 48
+    charge: oak
     names: {zh: "陆军第 78 集团军合成第 48 旅", en: "48th Combined-Arms Brigade, 78th Group Army"}
     aliases: {zh: ["第 78 集团军合成第 48 旅", "合成第 48 旅", "第 48 合成旅"], en: ["PLA 48th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -82,6 +90,9 @@ forces:
     state: "country:CN"
     parent: mil_7n7rj8
     type: brigade
+    arms: [combined_arms]
+    number: 115
+    charge: swords
     names: {zh: "陆军第 78 集团军合成第 115 旅", en: "115th Combined-Arms Brigade, 78th Group Army"}
     aliases: {zh: ["第 78 集团军合成第 115 旅", "合成第 115 旅", "第 115 合成旅"], en: ["PLA 115th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -105,6 +116,8 @@ forces:
     state: "country:CN"
     parent: mil_kmb0ge
     type: army
+    branch: army
+    number: 79
     names: {zh: "陆军第 79 集团军", en: "79th Group Army"}
     aliases: {zh: ["第 79 集团军"], en: ["PLA 79th Group Army"]}
     founded: "2017.04"
@@ -130,6 +143,9 @@ forces:
     state: "country:CN"
     parent: mil_s0xefm
     type: brigade
+    arms: [combined_arms]
+    number: 116
+    charge: oak
     names: {zh: "陆军第 79 集团军合成第 116 旅", en: "116th Combined-Arms Brigade, 79th Group Army"}
     aliases: {zh: ["第 79 集团军合成第 116 旅", "合成第 116 旅", "第 116 合成旅"], en: ["PLA 116th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -153,6 +169,9 @@ forces:
     state: "country:CN"
     parent: mil_s0xefm
     type: brigade
+    arms: [combined_arms]
+    number: 190
+    charge: shield_sword
     names: {zh: "陆军第 79 集团军合成第 190 旅", en: "190th Combined-Arms Brigade, 79th Group Army"}
     aliases: {zh: ["第 79 集团军合成第 190 旅", "合成第 190 旅", "第 190 合成旅"], en: ["PLA 190th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -176,6 +195,9 @@ forces:
     state: "country:CN"
     parent: mil_s0xefm
     type: brigade
+    arms: [combined_arms]
+    number: 200
+    charge: swords
     names: {zh: "陆军第 79 集团军合成第 200 旅", en: "200th Combined-Arms Brigade, 79th Group Army"}
     aliases: {zh: ["第 79 集团军合成第 200 旅", "合成第 200 旅", "第 200 合成旅"], en: ["PLA 200th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -199,6 +221,8 @@ forces:
     state: "country:CN"
     parent: mil_kmb0ge
     type: air_command
+    branch: air_force
+    arms: [air]
     names: {zh: "北部战区空军", en: "Northern Theatre Air Force"}
     aliases: {zh: ["中国人民解放军北部战区空军"], en: ["PLA Northern Theatre Air Force", "Northern Theatre Command Air Force"]}
     founded: "2016.02"
@@ -228,6 +252,7 @@ forces:
     state: "country:CN"
     parent: mil_bhnsxc
     type: air_command
+    arms: [air]
     names: {zh: "北部战区空军大连基地", en: "Dalian Base of the Northern Theatre Air Force"}
     aliases: {zh: ["空军大连基地"], en: ["PLA Air Force Dalian Base"]}
     founded: "2017.04"
@@ -251,6 +276,7 @@ forces:
     state: "country:CN"
     parent: mil_bhnsxc
     type: air_command
+    arms: [air]
     names: {zh: "北部战区空军济南基地", en: "Jinan Base of the Northern Theatre Air Force"}
     aliases: {zh: ["空军济南基地"], en: ["PLA Air Force Jinan Base"]}
     founded: "2017.04"
@@ -274,6 +300,7 @@ forces:
     state: "country:CN"
     parent: mil_bhnsxc
     type: brigade
+    arms: [air_defence, air]
     names: {zh: "北部战区空军雷达旅", en: "Radar Brigade of the Northern Theatre Air Force"}
     founded: "2017.05"
     hq_in: "country:CN"
@@ -296,6 +323,7 @@ forces:
     state: "country:CN"
     parent: mil_kmb0ge
     type: command
+    branch: army
     names: {zh: "北部战区陆军", en: "Northern Theatre Ground Force"}
     aliases: {zh: ["中国人民解放军北部战区陆军"], en: ["PLA Northern Theatre Ground Force", "Northern Theatre Army"]}
     founded: "2016.02"
@@ -321,6 +349,7 @@ forces:
     state: "country:CN"
     parent: mil_r9p23p
     type: brigade
+    arms: [border]
     names: {zh: "北部战区陆军黑龙江边防旅", en: "Heilongjiang Border Defence Brigade of the Northern Theatre Ground Force"}
     aliases: {zh: ["黑龙江边防旅"], en: ["PLA Heilongjiang Border Defence Brigade"]}
     founded: "2017.09"
@@ -344,6 +373,7 @@ forces:
     state: "country:CN"
     parent: mil_r9p23p
     type: brigade
+    arms: [coastal_defence, coastal]
     names: {zh: "北部战区陆军长山海防旅", en: "Changshan Coastal Defence Brigade of the Northern Theatre Ground Force"}
     aliases: {zh: ["长山海防旅"], en: ["PLA Changshan Coastal Defence Brigade"]}
     founded: "2017.09"
@@ -396,6 +426,8 @@ forces:
     state: "country:CN"
     parent: mil_dbzk8t
     type: division
+    arms: [mountain, mechanised, infantry]
+    number: 52
     names: {zh: "高原机械化步兵第 52 师", en: "52nd High-Altitude Mechanised Infantry Division"}
     aliases: {zh: ["西藏军区高原机械化步兵第 52 师", "高原机步第 52 师"], en: ["PLA 52nd High-Altitude Mechanised Infantry Division"]}
     founded: "1950.01"

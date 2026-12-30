@@ -29,7 +29,7 @@ forces:
         name: {zh: "沃拉瓦维·安德里安多瓦拉希", en: "Volavavy Andriandovalahy"}
     motto: {zh: "团结、繁荣、秩序", en: "Unity, prosperity, order"}
     honours:
-      - {zh: "国民团结勋章（集体授予，2038，建军二十周年）", en: "Order of National Unity (conferred on the army, 2038, its twentieth anniversary)"}
+      - {order: ord_knj634, years: [2038], manner: {zh: "集体授予", en: "conferred on the army"}, note: {zh: "建军二十周年", en: "its twentieth anniversary"}}
     ranks:
       - {zh: 少尉, en: Second Lieutenant}
       - {zh: 中尉, en: Lieutenant}
@@ -54,6 +54,9 @@ forces:
     state: div_sh6pkn
     parent: mil_2t6mv7
     type: brigade
+    branch: army
+    arms: [infantry]
+    number: 1
     names: {zh: 安博维国民军第 1 步兵旅, en: "1st Infantry Brigade, Ambovy National Army"}
     aliases: {zh: [安博维第 1 步兵旅], en: [Ambovy 1st Infantry Brigade]}
     founded: "2018.01"
@@ -101,7 +104,7 @@ forces:
         name: {zh: "马哈西纳·安德里安齐亚罗", en: "Mahasina Andriantsiaro"}
     motto: {zh: "雨林边上的哨兵", en: "Sentries at the edge of the rainforest"}
     honours:
-      - {zh: "缉毒功绩奖章（集体颁发，2041，拉诺马口岸检查）", en: "Counter-Narcotics Merit Medal (awarded to the battalion, 2041, for the Ranoma crossing checks)"}
+      - {order: ord_fp2g90, years: [2041], manner: {zh: "集体颁发", en: "awarded to the battalion"}, note: {zh: "拉诺马口岸检查", en: "for the Ranoma crossing checks"}}
     equipment:
       zh: 四个步兵连，轻型装甲巡逻车和越野摩托，沿边境的观察哨和拉诺马口岸的检查站。
       en: Four infantry companies with light armoured patrol vehicles and cross-country motorcycles, observation posts along the border and the checkpoint at the Ranoma crossing.
@@ -130,7 +133,7 @@ forces:
         name: {zh: "卡洛尼艾娜·拉科通凯里", en: "Kaloniaina Rakotonkery"}
     motto: {zh: "总统身后一步", en: "One step behind the President"}
     honours:
-      - {zh: "总统功绩勋章（集体授予，2046，卫队扩编为两个营）", en: "Presidential Order of Merit (conferred on the Guard, 2046, on its enlargement to two battalions)"}
+      - {order: ord_9khb3d, years: [2046], manner: {zh: "集体授予", en: "conferred on the Guard"}, note: {zh: "卫队扩编为两个营", en: "on its enlargement to two battalions"}}
     uniform:
       zh: 礼服是白色立领上衣配红色贝雷帽、金色饰绳和白手套；执勤时穿深绿色作战服、戴红色贝雷帽和深色墨镜。
       en: In full dress, a white high-collared tunic with a red beret, gold aiguillettes and white gloves; on duty, dark green fatigues, the red beret and dark sunglasses.
@@ -145,6 +148,8 @@ forces:
   - id: mil_pg5wqd
     state: div_sh6pkn
     type: other
+    branch: private_military
+    arms: [guard]
     names: {zh: 三家族护卫队, en: Three Families' Guards}
     aliases: {zh: [安博维三家族护卫队, 三家族庄园卫队], en: [Ambovy Three Families' Guards]}
     founded: "2020"
@@ -163,7 +168,7 @@ forces:
         name: {zh: "埃里尼艾纳·托基马哈察拉", en: "Heriniaina Tokimahatsara"}
     motto: {zh: "庄园的事，庄园自己管", en: "The estates look after their own"}
     honours:
-      - {zh: "香草花勋章（集体授予，2041，香草节上由总统颁发，表彰「维护香草之乡的安宁」）", en: "Order of the Vanilla Flower (conferred on the Guards, 2041, by the President at the Vanilla Festival 'for keeping the peace of the vanilla country')"}
+      - {order: ord_njfexd, years: [2041], manner: {zh: "集体授予", en: "conferred on the Guards"}, note: {zh: "香草节上由总统颁发，表彰「维护香草之乡的安宁」", en: "by the President at the Vanilla Festival 'for keeping the peace of the vanilla country'"}}
     ranks:
       - {zh: 护卫, en: Guard}
       - {zh: 班头, en: Section Boss}
@@ -186,6 +191,7 @@ forces:
     state: div_sh6pkn
     parent: mil_pg5wqd
     type: other
+    arms: [air, guard]
     names: {zh: 三家族护卫队航空队, en: Three Families' Guards Air Wing}
     aliases: {zh: [三家族航空队], en: [Three Families' Air Wing]}
     founded: "2026"
@@ -231,7 +237,7 @@ forces:
         name: {zh: "拉哈特里拉希·马佐", en: "Lahatrilahy Mazo"}
     motto: {zh: "停火线这边，一步不让", en: "Not one step back from our side of the line"}
     honours:
-      - {zh: "国民军服役奖章（全地段官兵，2045，停火线值守五周年）", en: "National Army Service Medal (to every soldier of the sector, 2045, five years on the ceasefire line)"}
+      - {order: ord_s8cnv9, years: [2045], manner: {zh: "全地段官兵", en: "to every soldier of the sector"}, note: {zh: "停火线值守五周年", en: "five years on the ceasefire line"}}
     equipment:
       zh: 第 1 步兵旅第 3 步兵营的两个步兵连轮流上线，香草公路上的三座检查站，沿边界的九个沙袋哨位和两座钢架瞭望塔，十辆轻型装甲车、迫击炮排和一架旧直升机的待命机位。
       en: Two infantry companies of the 1st Infantry Brigade's 3rd Battalion in rotation, three checkpoints on the Vanilla Road, nine sandbagged posts and two steel watchtowers along the border, ten light armoured vehicles, a mortar platoon and a standby pad for one of the old helicopters.
@@ -258,7 +264,7 @@ forces:
         name: {zh: "贝塔尼·因加希瓦托", en: "Betany Ingahivato"}
     motto: {zh: "森林里没有停火", en: "There is no ceasefire in the forest"}
     honours:
-      - {zh: "总统功绩勋章（集体授予，2047，击退伊索卡游击队对南方林场的夜袭）", en: "Presidential Order of Merit (conferred on the sector, 2047, for beating off the Isoka guerrillas' night raid on the southern timber camps)"}
+      - {order: ord_9khb3d, years: [2047], manner: {zh: "集体授予", en: "conferred on the sector"}, note: {zh: "击退伊索卡游击队对南方林场的夜袭", en: "for beating off the Isoka guerrillas' night raid on the southern timber camps"}}
     equipment:
       zh: 东部边境营的第 3、第 4 步兵连，林间的六座加固哨所和种植园瞭望塔上的观察组，四辆轻型装甲巡逻车、十几辆越野摩托、迫击炮和两架小型侦察无人机。
       en: The Eastern Border Battalion's 3rd and 4th Infantry Companies, six fortified posts in the forest and observation teams on the plantations' watchtowers, four light armoured patrol vehicles, a dozen cross-country motorcycles, mortars and two small reconnaissance drones.

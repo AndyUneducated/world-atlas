@@ -12,6 +12,8 @@ forces:
     state: div_dmf47n
     parent: mil_tjvesc
     type: regiment
+    arms: [guard]
+    number: 1
     names: {zh: "总统卫队第 1 警卫团", en: "1st Guard Regiment of the Presidential Guard"}
     aliases: {zh: ["梅纳瓦利总统卫队第 1 警卫团", "总统卫队第一警卫团"], en: ["1st Guard Regiment (Menavaly)", "Menavaly 1st Guard Regiment"]}
     founded: "2018.01"
@@ -28,7 +30,7 @@ forces:
     titles:
       - {zh: "红崖团（2022 年委员会授予）", en: "The Red Cliff Regiment (conferred by the committee, 2022)"}
     honours:
-      - {zh: "秩序与纪律勋章二级（集体授予，2032，紧急状态）", en: "Order of Order and Discipline, Second Class (conferred on the regiment, 2032, under the state of emergency)"}
+      - {order: ord_x5jpyg, grade: second_class, years: [2032], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "紧急状态", en: "under the state of emergency"}}
     equipment:
       zh: "两个警卫营，轻型装甲车十二辆（齐马罗沃造），机枪和迫击炮排；礼服、白头盔和红马鬃翎由团里的被服所自己缝制。"
       en: "Two guard battalions, twelve light armoured vehicles (built in Tsimarovo), machine-gun and mortar platoons; the full-dress tunics, white helmets and red horsehair plumes are sewn by the regiment's own tailor's shop."
@@ -40,6 +42,8 @@ forces:
     state: div_dmf47n
     parent: mil_tjvesc
     type: regiment
+    arms: [guard]
+    number: 2
     names: {zh: "总统卫队第 2 警卫团", en: "2nd Guard Regiment of the Presidential Guard"}
     aliases: {zh: ["梅纳瓦利总统卫队第 2 警卫团", "总统卫队第二警卫团"], en: ["2nd Guard Regiment (Menavaly)", "Menavaly 2nd Guard Regiment"]}
     founded: "2022.05"
@@ -55,7 +59,7 @@ forces:
     motto: {zh: "主席在哪里，我们就在哪里", en: "Where the Chairman is, we are"}
     titles: []
     honours:
-      - {zh: "拉齐主席勋章银级（集体授予，2046）", en: "Order of Chairman Tsoa, Silver Class (conferred on the regiment, 2046)"}
+      - {order: ord_shrrb4, grade: silver_class, years: [2046], manner: {zh: "集体授予", en: "conferred on the regiment"}}
     equipment:
       zh: "两个警卫营和一个护卫车队，轻型装甲车十辆、防弹轿车六辆和机场跑道边的两门高炮。"
       en: "Two guard battalions and an escort motorcade, ten light armoured vehicles, six armoured saloons and two anti-aircraft guns beside the airport runway."
@@ -84,7 +88,7 @@ forces:
     motto: {zh: "宵禁以后，街是我们的", en: "After curfew the streets are ours"}
     titles: []
     honours:
-      - {zh: "秩序与纪律勋章三级（集体授予，2045，九月换届）", en: "Order of Order and Discipline, Third Class (conferred on the detachment, 2045, at the change of September)"}
+      - {order: ord_x5jpyg, grade: third_class, years: [2045], manner: {zh: "集体授予", en: "conferred on the detachment"}, note: {zh: "九月换届", en: "at the change of September"}}
     equipment:
       zh: "城区中队、红崖路口检查站中队和女宪兵中队，巡逻皮卡和摩托车约四十辆，宵禁时用的探照灯车两辆。"
       en: "The city company, the Red Cliff Junction checkpoint company and the women's company, some forty patrol pickups and motorcycles, and two searchlight trucks for the curfew."
@@ -96,6 +100,7 @@ forces:
     state: div_dmf47n
     parent: mil_71v007
     type: gendarmerie
+    arms: [coastal]
     names: {zh: "梅纳瓦利宪兵大队沿海分队", en: "Coastal Detachment of the Menavaly Gendarmerie Group"}
     aliases: {zh: ["梅纳瓦利沿海宪兵分队", "西部沿海宪兵分队"], en: ["Menavaly Coastal Gendarmerie Detachment", "West Coast Gendarmerie Detachment"]}
     founded: "2017.10"
@@ -112,7 +117,7 @@ forces:
     motto: {zh: "港口不睡，我们也不睡", en: "The port does not sleep, nor do we"}
     titles: []
     honours:
-      - {zh: "国家宪兵功绩勋章（集体嘉奖，2041，截获夹带步枪的帆船）", en: "National Gendarmerie Medal of Merit (unit citation, 2041, for seizing a dhow carrying rifles)"}
+      - {order: ord_0m6rr6, years: [2041], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "截获夹带步枪的帆船", en: "for seizing a dhow carrying rifles"}}
     equipment:
       zh: "港口中队和三个专区的宪兵站，巡逻快艇两艘、橡皮艇四艘和沿海公路上的六个检查哨。"
       en: "The port company and the gendarmerie posts of three prefectures, two fast patrol boats, four inflatables and six checkpoints on the coast road."
@@ -141,7 +146,7 @@ forces:
     motto: {zh: "金子有主", en: "The gold has an owner"}
     titles: []
     honours:
-      - {zh: "秩序与纪律勋章三级（集体授予，2042）", en: "Order of Order and Discipline, Third Class (conferred on the detachment, 2042)"}
+      - {order: ord_x5jpyg, grade: third_class, years: [2042], manner: {zh: "集体授予", en: "conferred on the detachment"}}
     equipment:
       zh: "城区中队和金矿区中队，轮式装甲车八辆，[[poi_3asrf7]]公路上的三个收费检查站。"
       en: "The town company and the gold-fields company, eight wheeled armoured vehicles and three toll checkpoints on the road to [[poi_3asrf7]]."
@@ -169,7 +174,7 @@ forces:
     motto: {zh: "牛群有主", en: "The cattle have owners"}
     titles: []
     honours:
-      - {zh: "反游击作战章（集体授予，2033）", en: "Counter-Insurgency Medal (conferred on the detachment, 2033)"}
+      - {order: ord_ggjwah, years: [2033], manner: {zh: "集体授予", en: "conferred on the detachment"}}
     equipment:
       zh: "偷牛案件中队和南部边境骑马巡逻队，马八十匹，越野皮卡十二辆，边境上的五个牧道哨所。"
       en: "The cattle-theft company and the southern border mounted patrol, eighty horses, twelve cross-country pickups and five posts on the drove roads at the border."
@@ -181,6 +186,7 @@ forces:
     state: div_dmf47n
     parent: mil_yjh49n
     type: other
+    arms: [air]
     names: {zh: "阿纳拉航空联队飞行大队", en: "Flying Group of the Anala Air Wing"}
     aliases: {zh: ["阿纳拉飞行大队", "梅纳瓦利空军飞行大队"], en: ["Anala Flying Group", "Menavaly Air Force Flying Group"]}
     founded: "2036.01"
@@ -195,7 +201,7 @@ forces:
     motto: {zh: "跑道不眠", en: "The runway never sleeps"}
     titles: []
     honours:
-      - {zh: "阿纳拉之翼勋章银翼（集体授予，2047，银禧阅兵）", en: "Order of the Wings of Anala, Silver Wings (conferred on the group, 2047, at the jubilee parade)"}
+      - {order: ord_2yx5sr, grade: silver_wings, years: [2047], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "银禧阅兵", en: "at the jubilee parade"}}
     equipment:
       zh: "攻击机中队（十架轻型攻击机）、运输中队（四架运输机）和机务维修中队，两架攻击机全天候待命。"
       en: "The ground-attack squadron (ten light attack aircraft), the transport squadron (four transports) and the maintenance squadron, with two attack aircraft on standby at all hours."
@@ -207,6 +213,7 @@ forces:
     state: div_dmf47n
     parent: mil_yjh49n
     type: other
+    arms: [air, logistics]
     names: {zh: "阿纳拉航空联队油料与后勤大队", en: "Fuel and Logistics Group of the Anala Air Wing"}
     aliases: {zh: ["阿纳拉空军基地后勤大队", "油料与后勤大队"], en: ["Anala Air Base Logistics Group", "Anala Fuel and Logistics Group"]}
     founded: "2017.10"
@@ -221,7 +228,7 @@ forces:
     motto: {zh: "油罐满着，飞机才飞", en: "Full tanks, then flight"}
     titles: []
     honours:
-      - {zh: "南方战争服役章（集体授予，2027，为齐马罗沃飞机加油）", en: "Southern War Service Medal (conferred on the group, 2027, for refuelling Tsimarovan aircraft)"}
+      - {order: ord_51480h, years: [2027], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "为齐马罗沃飞机加油", en: "for refuelling Tsimarovan aircraft"}}
     equipment:
       zh: "油料中队、弹药中队和运输中队，地下油库、加油车十四辆和通往港口的油罐车队。"
       en: "The fuel, ammunition and transport squadrons, the underground fuel store, fourteen bowsers and the tanker convoy to the port."
@@ -236,6 +243,8 @@ forces:
     state: div_dmf47n
     parent: mil_2gxqgj
     type: brigade
+    arms: [infantry]
+    number: 1
     names: {zh: "梅纳瓦利陆军第 1 步兵旅", en: "1st Infantry Brigade (Menavaly)"}
     aliases: {zh: ["梅纳瓦利陆军第 1 步兵师第 1 步兵旅", "首都军区第 1 步兵旅"], en: ["1st Infantry Brigade, 1st Infantry Division, Menavaly Army", "1st Infantry Brigade of the Menavaly Army"]}
     founded: "2017.12"
@@ -252,9 +261,9 @@ forces:
     titles:
       - {zh: "三月旅（因 2022 年 3 月政变从本旅开始，委员会 2023 年授予）", en: "The March Brigade (for the coup of March 2022, which began in the brigade; conferred by the committee, 2023)"}
     honours:
-      - {zh: "国家拯救勋章军官勋章（集体授予，2022，接管首都）", en: "Order of National Salvation, Officer (conferred on the brigade, 2022, for taking over the capital)"}
-      - {zh: "秩序与纪律勋章二级（集体授予，2032，十年宵禁）", en: "Order of Order and Discipline, Second Class (conferred on the brigade, 2032, for ten years of curfew)"}
-      - {zh: "南方战争服役章（集体授予，2027）", en: "Southern War Service Medal (conferred on the brigade, 2027)"}
+      - {order: ord_wdbph4, grade: officer, years: [2022], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "接管首都", en: "for taking over the capital"}}
+      - {order: ord_x5jpyg, grade: second_class, years: [2032], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "十年宵禁", en: "for ten years of curfew"}}
+      - {order: ord_51480h, years: [2027], manner: {zh: "集体授予", en: "conferred on the brigade"}}
     equipment:
       zh: "第 1、第 2、第 3 三个步兵营、一个迫击炮连和一个反坦克导弹排，轮式装甲车约三十辆，港口警戒用的探照灯车和两条汽艇。"
       en: "The 1st, 2nd and 3rd Infantry Battalions, a mortar company and an anti-tank missile platoon, with about thirty wheeled armoured vehicles, and searchlight trucks and two launches for guarding the port."
@@ -266,6 +275,8 @@ forces:
     state: div_dmf47n
     parent: mil_2gxqgj
     type: brigade
+    arms: [infantry]
+    number: 2
     names: {zh: "梅纳瓦利陆军第 2 步兵旅", en: "2nd Infantry Brigade (Menavaly)"}
     aliases: {zh: ["梅纳瓦利陆军第 1 步兵师第 2 步兵旅", "首都军区第 2 步兵旅"], en: ["2nd Infantry Brigade, 1st Infantry Division, Menavaly Army", "2nd Infantry Brigade of the Menavaly Army"]}
     founded: "2017.12"
@@ -283,8 +294,8 @@ forces:
     titles:
       - {zh: "「没接到命令的旅」（军中的绰号，不见于公文）", en: "'The brigade that got no order' (an army nickname, never found in documents)"}
     honours:
-      - {zh: "秩序与纪律勋章三级（集体授予，2034，封锁北部红树林偷渡线）", en: "Order of Order and Discipline, Third Class (conferred on the brigade, 2034, for closing the smuggling routes through the northern mangroves)"}
-      - {zh: "南方战争服役章（集体授予，2027）", en: "Southern War Service Medal (conferred on the brigade, 2027)"}
+      - {order: ord_x5jpyg, grade: third_class, years: [2034], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "封锁北部红树林偷渡线", en: "for closing the smuggling routes through the northern mangroves"}}
+      - {order: ord_51480h, years: [2027], manner: {zh: "集体授予", en: "conferred on the brigade"}}
     equipment:
       zh: "第 1、第 2 两个步兵营和一个海岸观察连，轮式装甲车十余辆、改装皮卡和卡车，沿岸十一座观察哨，每座配一部旧雷达或一架望远镜。"
       en: "The 1st and 2nd Infantry Battalions and a coastal observation company, with a dozen or so wheeled armoured vehicles, technicals and lorries and eleven observation posts along the shore, each with an old radar or a telescope."
@@ -296,6 +307,8 @@ forces:
     state: div_dmf47n
     parent: mil_7ntf56
     type: brigade
+    arms: [infantry]
+    number: 3
     names: {zh: "梅纳瓦利陆军第 3 步兵旅", en: "3rd Infantry Brigade (Menavaly)"}
     aliases: {zh: ["梅纳瓦利陆军第 2 步兵师第 3 步兵旅", "北部军区第 3 步兵旅"], en: ["3rd Infantry Brigade, 2nd Infantry Division, Menavaly Army", "3rd Infantry Brigade of the Menavaly Army"]}
     founded: "2017.12"
@@ -314,8 +327,8 @@ forces:
     titles:
       - {zh: "车队旅（南方战争期间护送齐马罗沃车队得名）", en: "The Convoy Brigade (for escorting the Tsimarovan convoys in the Southern War)"}
     honours:
-      - {zh: "南方战争服役章（集体授予，2027）", en: "Southern War Service Medal (conferred on the brigade, 2027)"}
-      - {zh: "反游击作战章（集体授予，2031、2043）", en: "Counter-Insurgency Medal (conferred on the brigade, 2031 and 2043)"}
+      - {order: ord_51480h, years: [2027], manner: {zh: "集体授予", en: "conferred on the brigade"}}
+      - {order: ord_ggjwah, years: [2031, 2043], manner: {zh: "集体授予", en: "conferred on the brigade"}}
     equipment:
       zh: "第 1、第 2 两个步兵营、一个侦察连和一个车辆连，轮式装甲车约三十辆、迫击炮和反坦克导弹，另有四十多辆南方战争时留下的齐马罗沃卡车。"
       en: "The 1st and 2nd Infantry Battalions, a reconnaissance company and a transport company, with about thirty wheeled armoured vehicles, mortars and anti-tank missiles, and more than forty Tsimarovan lorries left over from the Southern War."
@@ -327,6 +340,8 @@ forces:
     state: div_dmf47n
     parent: mil_7ntf56
     type: brigade
+    arms: [infantry]
+    number: 4
     names: {zh: "梅纳瓦利陆军第 4 步兵旅", en: "4th Infantry Brigade (Menavaly)"}
     aliases: {zh: ["梅纳瓦利陆军第 2 步兵师第 4 步兵旅", "北部军区第 4 步兵旅"], en: ["4th Infantry Brigade, 2nd Infantry Division, Menavaly Army", "4th Infantry Brigade of the Menavaly Army"]}
     founded: "2018.03"
@@ -340,8 +355,8 @@ forces:
         name: {zh: "阿拉马菲·拉基尼", en: "Alamafy Rakiny"}
     motto: {zh: "盯住南边", en: "Eyes on the south"}
     honours:
-      - {zh: "反游击作战章（集体授予，2027、2031、2036、2043）", en: "Counter-Insurgency Medal (conferred on the brigade, 2027, 2031, 2036 and 2043)"}
-      - {zh: "军功十字勋章（集体嘉奖轮换到边境营的连队，2041，边境丘陵伏击战）", en: "Military Merit Cross (collective citation of the company on rotation to the Border Battalion, 2041, for the ambush in the border hills)"}
+      - {order: ord_ggjwah, years: [2027, 2031, 2036, 2043], manner: {zh: "集体授予", en: "conferred on the brigade"}}
+      - {order: ord_zmjj05, years: [2041], manner: {zh: "集体嘉奖轮换到边境营的连队", en: "collective citation of the company on rotation to the Border Battalion"}, note: {zh: "边境丘陵伏击战", en: "for the ambush in the border hills"}}
     equipment:
       zh: "第 1、第 2 两个步兵营和一个侦察连，改装皮卡、迫击炮和无后坐力炮，侦察连有六十匹马和十来架小型无人机。"
       en: "The 1st and 2nd Infantry Battalions and a reconnaissance company, with technicals, mortars and recoilless guns; the reconnaissance company has sixty horses and ten or so small drones."

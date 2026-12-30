@@ -13,6 +13,7 @@ forces:
     state: "country:CN"
     parent: mil_bxqdb4
     type: corps
+    arms: [marines, naval]
     names: {zh: "中国人民解放军海军陆战队", en: "PLA Navy Marine Corps"}
     aliases: {zh: ["解放军海军陆战队"], en: ["Chinese Marine Corps", "People's Liberation Army Navy Marine Corps"]}
     founded: "1980.05"
@@ -36,6 +37,8 @@ forces:
     state: "country:CN"
     parent: mil_0gp3pk
     type: division
+    arms: [marines, naval]
+    number: 1
     names: {zh: "海军陆战队第 1 陆战师", en: "1st Marine Division, PLA Navy Marine Corps"}
     aliases: {zh: ["解放军第 1 陆战师", "中国人民解放军海军陆战队第 1 陆战师"], en: ["PLA 1st Marine Division", "PLA Navy Marine Corps 1st Division"]}
     founded: "2038.08"
@@ -61,6 +64,8 @@ forces:
     state: "country:CN"
     parent: mil_0gp3pk
     type: division
+    arms: [marines, naval]
+    number: 2
     names: {zh: "海军陆战队第 2 陆战师", en: "2nd Marine Division, PLA Navy Marine Corps"}
     aliases: {zh: ["解放军第 2 陆战师", "中国人民解放军海军陆战队第 2 陆战师"], en: ["PLA 2nd Marine Division", "PLA Navy Marine Corps 2nd Division"]}
     founded: "2039.06"
@@ -84,6 +89,8 @@ forces:
     state: "country:CN"
     parent: mil_0gp3pk
     type: division
+    arms: [marines, naval]
+    number: 3
     names: {zh: "海军陆战队第 3 陆战师", en: "3rd Marine Division, PLA Navy Marine Corps"}
     aliases: {zh: ["解放军第 3 陆战师", "中国人民解放军海军陆战队第 3 陆战师"], en: ["PLA 3rd Marine Division", "PLA Navy Marine Corps 3rd Division"]}
     founded: "2042.04"
@@ -107,6 +114,7 @@ forces:
     state: "country:CN"
     parent: mil_bxqdb4
     type: air_command
+    arms: [air, naval]
     names: {zh: "中国人民解放军海军航空兵", en: "PLA Naval Aviation"}
     aliases: {zh: ["解放军海军航空兵"], en: ["People's Liberation Army Naval Air Force", "PLA Navy Aviation"]}
     founded: "1952.09"
@@ -130,6 +138,7 @@ forces:
     state: "country:CN"
     parent: mil_vmhw2c
     type: air_command
+    arms: [air, naval]
     names: {zh: "海军舰载航空兵", en: "Naval Carrier Aviation"}
     aliases: {zh: ["中国人民解放军海军舰载航空兵"], en: ["PLA Navy Carrier Aviation"]}
     founded: "2012.11"
@@ -153,6 +162,7 @@ forces:
     state: "country:CN"
     parent: mil_vmhw2c
     type: air_command
+    arms: [air, naval]
     names: {zh: "海军无人航空兵", en: "Naval Unmanned Aviation"}
     aliases: {zh: ["中国人民解放军海军无人航空兵"], en: ["PLA Navy Unmanned Aviation"]}
     founded: "2036.04"
@@ -176,6 +186,7 @@ forces:
     state: "country:CN"
     parent: mil_vmhw2c
     type: command
+    arms: [air, naval]
     names: {zh: "海军航空大学", en: "Naval Aviation University"}
     aliases: {zh: ["中国人民解放军海军航空大学"], en: ["PLA Naval Aviation University"]}
     founded: "2017.06"
@@ -199,6 +210,7 @@ forces:
     state: "country:CN"
     parent: mil_bxqdb4
     type: command
+    arms: [submarine, naval]
     names: {zh: "中国人民解放军海军潜艇部队", en: "PLA Navy Submarine Force"}
     aliases: {zh: ["解放军海军潜艇部队"], en: ["People's Liberation Army Navy Submarine Force"]}
     founded: "1954.06"
@@ -222,6 +234,8 @@ forces:
     state: "country:CN"
     parent: mil_chwd67
     type: flotilla
+    arms: [submarine]
+    charge: trident
     names: {zh: "海军战略核潜艇部队", en: "Strategic Nuclear Submarine Force"}
     aliases: {zh: ["中国人民解放军海军战略核潜艇部队"], en: ["PLA Navy Strategic Nuclear Submarine Force"]}
     founded: "1988.09"
@@ -245,6 +259,7 @@ forces:
     state: "country:CN"
     parent: mil_chwd67
     type: command
+    arms: [submarine, naval, training]
     names: {zh: "海军潜艇学院", en: "Naval Submarine Academy"}
     aliases: {zh: ["中国人民解放军海军潜艇学院"], en: ["PLA Naval Submarine Academy"]}
     founded: "1955.09"
@@ -314,6 +329,8 @@ forces:
     state: "country:CN"
     parent: mil_w82rqe
     type: battalion
+    arms: [security]
+    number: 1
     names: {zh: "武警第一机动总队机动第一支队", en: "PAP 1st Mobile Detachment"}
     aliases: {zh: ["机动第一支队", "第一机动总队机动第一支队"], en: ["1st Mobile Detachment of the PAP First Mobile Corps"]}
     founded: "2018.01"
@@ -337,6 +354,8 @@ forces:
     state: "country:CN"
     parent: mil_w82rqe
     type: battalion
+    arms: [security]
+    number: 2
     names: {zh: "武警第一机动总队机动第二支队", en: "PAP 2nd Mobile Detachment"}
     aliases: {zh: ["机动第二支队", "第一机动总队机动第二支队"], en: ["2nd Mobile Detachment of the PAP First Mobile Corps"]}
     founded: "2018.01"
@@ -360,6 +379,7 @@ forces:
     state: "country:CN"
     parent: mil_w82rqe
     type: special
+    number: 1
     names: {zh: "武警第一机动总队特战第一支队", en: "PAP 1st Special Operations Detachment"}
     aliases: {zh: ["特战第一支队", "第一机动总队特战第一支队"], en: ["1st Special Operations Detachment of the PAP First Mobile Corps"]}
     founded: "2018.01"
@@ -408,6 +428,8 @@ forces:
     state: "country:CN"
     parent: mil_9fxwxm
     type: battalion
+    arms: [security]
+    number: 5
     names: {zh: "武警第一机动总队机动第五支队", en: "PAP 5th Mobile Detachment"}
     aliases: {zh: ["机动第五支队", "第一机动总队机动第五支队"], en: ["5th Mobile Detachment of the PAP First Mobile Corps"]}
     founded: "2018.01"
@@ -431,6 +453,8 @@ forces:
     state: "country:CN"
     parent: mil_9fxwxm
     type: battalion
+    arms: [security]
+    number: 6
     names: {zh: "武警第一机动总队机动第六支队", en: "PAP 6th Mobile Detachment"}
     aliases: {zh: ["机动第六支队", "第一机动总队机动第六支队"], en: ["6th Mobile Detachment of the PAP First Mobile Corps"]}
     founded: "2018.01"
@@ -454,6 +478,7 @@ forces:
     state: "country:CN"
     parent: mil_9fxwxm
     type: special
+    number: 2
     names: {zh: "武警第一机动总队特战第二支队", en: "PAP 2nd Special Operations Detachment"}
     aliases: {zh: ["特战第二支队", "第一机动总队特战第二支队"], en: ["2nd Special Operations Detachment of the PAP First Mobile Corps"]}
     founded: "2018.01"
@@ -502,6 +527,8 @@ forces:
     state: "country:CN"
     parent: mil_9dbptf
     type: battalion
+    arms: [security]
+    number: 9
     names: {zh: "武警第一机动总队机动第九支队", en: "PAP 9th Mobile Detachment"}
     aliases: {zh: ["机动第九支队", "第一机动总队机动第九支队"], en: ["9th Mobile Detachment of the PAP First Mobile Corps"]}
     founded: "2018.01"
@@ -525,6 +552,8 @@ forces:
     state: "country:CN"
     parent: mil_9dbptf
     type: battalion
+    arms: [security]
+    number: 10
     names: {zh: "武警第一机动总队机动第十支队", en: "PAP 10th Mobile Detachment"}
     aliases: {zh: ["机动第十支队", "第一机动总队机动第十支队"], en: ["10th Mobile Detachment of the PAP First Mobile Corps"]}
     founded: "2018.01"
@@ -548,6 +577,8 @@ forces:
     state: "country:CN"
     parent: mil_9dbptf
     type: battalion
+    arms: [security]
+    number: 11
     names: {zh: "武警第一机动总队机动第十一支队", en: "PAP 11th Mobile Detachment"}
     aliases: {zh: ["机动第十一支队", "第一机动总队机动第十一支队"], en: ["11th Mobile Detachment of the PAP First Mobile Corps"]}
     founded: "2018.01"
@@ -571,6 +602,9 @@ forces:
     state: "country:CN"
     parent: mil_fcm5zm
     type: brigade
+    arms: [combined_arms]
+    number: 138
+    charge: swords
     names: {zh: "陆军第 80 集团军合成第 138 旅", en: "138th Combined-Arms Brigade, 80th Group Army"}
     aliases: {zh: ["第 80 集团军合成第 138 旅", "合成第 138 旅", "第 138 合成旅"], en: ["PLA 138th Combined-Arms Brigade", "138th Combined Arms Brigade"]}
     founded: "2017.04"
@@ -596,6 +630,9 @@ forces:
     state: "country:CN"
     parent: mil_fcm5zm
     type: brigade
+    arms: [combined_arms]
+    number: 199
+    charge: shield_sword
     names: {zh: "陆军第 80 集团军合成第 199 旅", en: "199th Combined-Arms Brigade, 80th Group Army"}
     aliases: {zh: ["第 80 集团军合成第 199 旅", "合成第 199 旅", "第 199 合成旅"], en: ["PLA 199th Combined-Arms Brigade", "199th Combined Arms Brigade"]}
     founded: "2017.04"
@@ -619,6 +656,9 @@ forces:
     state: "country:CN"
     parent: mil_fcm5zm
     type: brigade
+    arms: [combined_arms]
+    number: 202
+    charge: oak
     names: {zh: "陆军第 80 集团军合成第 202 旅", en: "202nd Combined-Arms Brigade, 80th Group Army"}
     aliases: {zh: ["第 80 集团军合成第 202 旅", "合成第 202 旅", "第 202 合成旅"], en: ["PLA 202nd Combined-Arms Brigade", "202nd Combined Arms Brigade"]}
     founded: "2017.04"
@@ -665,6 +705,8 @@ forces:
     state: "country:CN"
     parent: mil_knrzwz
     type: division
+    arms: [mountain, mechanised, infantry]
+    number: 8
     names: {zh: "高原机械化步兵第 8 师", en: "8th High-Altitude Mechanised Infantry Division"}
     aliases: {zh: ["新疆军区高原机械化步兵第 8 师", "高原机步第 8 师"], en: ["PLA 8th High-Altitude Mechanised Infantry Division"]}
     founded: "1950.01"
@@ -688,6 +730,8 @@ forces:
     state: "country:CN"
     parent: mil_knrzwz
     type: division
+    arms: [armour]
+    number: 11
     names: {zh: "装甲第 11 师", en: "11th Armoured Division"}
     aliases: {zh: ["新疆军区装甲第 11 师"], en: ["PLA 11th Armoured Division"]}
     founded: "1950.01"
@@ -711,6 +755,8 @@ forces:
     state: "country:CN"
     parent: mil_764h6z
     type: flotilla
+    arms: [submarine]
+    number: 9
     names: {zh: "海军第九潜艇支队", en: "9th Submarine Flotilla"}
     aliases: {zh: ["第九潜艇支队", "长夏舰队第九潜艇支队"], en: ["PLA Navy 9th Submarine Flotilla"]}
     founded: "2016.02"
@@ -735,6 +781,7 @@ forces:
     state: "country:CN"
     parent: mil_764h6z
     type: flotilla
+    number: 31
     names: {zh: "海军第三十一无人舰艇支队", en: "31st Unmanned Vessel Flotilla"}
     aliases: {zh: ["第三十一无人舰艇支队", "长夏舰队第三十一无人舰艇支队"], en: ["PLA Navy 31st Unmanned Vessel Flotilla"]}
     founded: "2041.05"
@@ -759,6 +806,9 @@ forces:
     state: "country:CN"
     parent: mil_764h6z
     type: air_command
+    arms: [air, naval]
+    echelon: division
+    number: 21
     names: {zh: "海军航空兵第二十一舰载机师", en: "21st Naval Air Division"}
     aliases: {zh: ["第二十一舰载机师", "长夏舰队海军航空兵第二十一舰载机师"], en: ["PLA Navy 21st Naval Air Division", "21st Carrier-Borne Air Division"]}
     founded: "2016.02"

@@ -30,7 +30,7 @@ forces:
     motto: {zh: "准时，准确，中立", en: "On time, on target, on no side"}
     titles: []
     honours:
-      - {zh: "金格奖章（集体授予，2034，连续十二个季度完成全部安全指标）", en: "Golden Square Medal (conferred on the Guard, 2034, for meeting every security target twelve quarters running)"}
+      - {order: ord_zd1y8x, years: [2034], manner: {zh: "集体授予", en: "conferred on the Guard"}, note: {zh: "连续十二个季度完成全部安全指标", en: "for meeting every security target twelve quarters running"}}
     ranks:
       - {zh: 少尉, en: Second Lieutenant}
       - {zh: 中尉, en: Lieutenant}
@@ -118,6 +118,7 @@ forces:
     state: div_b0atcb
     parent: mil_qgbw17
     type: special
+    arms: [guard]
     names: {zh: 城邦卫队快速反应分队, en: City Guard Rapid Response Unit}
     aliases: {zh: [快速反应分队, 卡尔米拉快速反应分队], en: [Rapid Response Unit, Kalmiran Rapid Response Unit]}
     founded: "2029.10"
@@ -142,4 +143,4 @@ forces:
       en: Two assault platoons, a sniper team, an underwater bomb-disposal team and a network intrusion response team, with two helicopters on standby.
     notes:
       zh: "快速反应分队在 2029 年一伙武装人员闯进数据洞穴入口以后组建，名字里的「九十秒」是专家委员会给它定的指标：金融区和数据洞穴内任何报警九十秒内到达。它只有一百六十人，其中一个组专门对付网络入侵，在卡尔米拉人看来这和对付持枪的人同样要紧。分队成立以来真正开过的枪不超过十次，演习却每周都有。"
-      en: "The Rapid Response Unit was formed in 2029, after armed men forced their way into the entrance of the data caverns. The 'ninety seconds' of its motto is the target the Board of Experts set it: to reach any alarm in the financial district or the data caverns within ninety seconds. It has only 160 people, one team of whom deals with network intrusions, which Kalmirans think as pressing as dealing with gunmen. It has fired its weapons in earnest fewer than ten times since it was formed, but it exercises every week."
+      en: "The Rapid Response Unit was formed in 2029, after armed men forced their way into the entrance of the data caverns. The 'ninety seconds' of its motto is the target the Board of Experts set it: to reach any alarm in the financial district or the data caverns within ninety seconds. It has only {{force.strength}} people, one team of whom deals with network intrusions, which Kalmirans think as pressing as dealing with gunmen. It has fired its weapons in earnest fewer than ten times since it was formed, but it exercises every week."

@@ -2,14 +2,23 @@
 whole (level 0) through its services and independent forces (level 1) and its commands, districts, theatres, fleets
 and armies (level 2) to their divisions, brigades and regiments (level 3, since M262). Each force names its commander (whose person card the people step requires), its motto, its
 honorary titles and the collective honours it holds (tied to the order cards by orders.annotate), and may give a
-defence zone, a list of divisions of its state that the map draws as one area (zones.geojson)."""
+defence zone, a list of divisions of its state that the map draws as one area (zones.geojson).
+
+M314: what a force is is written on its record, not read from its name: `branch` (its service: stated, or its type's,
+or that of the force above it), `arms` (its own kinds of troops), `echelon` (its type's, or stated), `number` (its
+own) and `union` (the union of states whose joint force its tree is). The name is held to the fields where it states
+them (name_errors), numbers run without gaps or world/registry/numbering.yaml says why (numbering_errors), and the
+forces under a force are not stronger than it (strength_errors)."""
 from __future__ import annotations
 
 import json
 import re
-
-from . import schema
+from functools import lru_cache
 from pathlib import Path
+
+import yaml
+
+from . import debt, schema
 
 TYPES = schema.values("force_type")  # the kinds of force: schema/enums.json, with their names
 # M240: forces go to level 2 (a division under a district under a service); a force with a defence zone of its own
@@ -22,13 +31,16 @@ MAX_ZONE_LEVEL = 3
 FILL_MIN = {0: 1000, 1: 1000, 2: 5000}
 FILL_DEEP = 1000
 POWERS = {"country:CN", "country:US", "div_mxk885", "div_srn7wv", "div_s07wh5", "div_rbcxzz", "div_r9whm0"}
-# M241: how a zone is coloured, by the service that holds it, and the echelon mark its name carries
-SEA_TYPES = {"fleet", "flotilla", "coast_guard"}
-SECURITY_TYPES = {"guard", "gendarmerie", "militia", "border", "peacekeeping"}
-ECHELON = {"army": "XXXX", "corps": "XXX", "division": "XX", "brigade": "X", "regiment": "III", "battalion": "II"}
+# M314: what a type gives its forces of itself, what colours a zone and what marks its name are the definition's
+# (schema/enums.json: `arms`, `branch`, `echelon`, `zone` on force_type's values; `zone` on force_branch's; `mark` and
+# `series` on force_echelon's)
+TYPE = schema.names("force_type")
+BRANCH = schema.names("force_branch")
+ECHELON = schema.names("force_echelon")
+ARM = schema.names("force_arm")
+NUMBERING = Path(__file__).resolve().parents[2] / "world" / "registry" / "numbering.yaml"
 HONORARY = re.compile(r"（(?:荣誉|名誉)军衔）|（原衔）")
 ENLISTED = re.compile(r"军士|士官|准尉|Sergeant|Petty Officer|Warrant Officer|Sergeant Major|Master Chief")
-NAVY = re.compile(r"海军|Navy|Naval|舰队|Fleet|水师")
 ID = re.compile(r"^mil_[0-9a-hjkmnp-tv-z]{6}$")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 YEAR = re.compile(r"^\d{4}(\.(0[1-9]|1[0-2]))?$")
@@ -90,6 +102,20 @@ def annotate(world, entities: dict) -> list[str]:
             say("its parents run in a circle")
         elif lv > MAX_ZONE_LEVEL or (lv > MAX_LEVEL and not f.get("zone")):
             say(f"level {lv}: forces go down to level {MAX_LEVEL}")
+        # M314: what it is, as fields
+        if f.get("type") == "service" and not f.get("branch"):
+            say("a service states its branch (branch: army, navy, air_force …: schema/enums.json force_branch)")
+        if "echelon" in f and (TYPE.get(f.get("type")) or {}).get("echelon"):
+            say(f"its type {f['type']} is its echelon; echelon is stated only where the type is not one")
+        if "number" in f and not (isinstance(f["number"], int) and f["number"] > 0):
+            say("number is its own number, a whole number")
+        if "union" in f:
+            if p:
+                say("union is stated on the top force of a tree (one with no parent); the forces under it follow")
+            elif (entities.get(f["union"]) or {}).get("kind") != "bloc" or (entities[st].get("nation") or {}).get("bloc") != f["union"]:
+                say(f"union {f['union']} is not the union its state belongs to")
+        if "charge" in f and "charges" in f:
+            say("charge settles its insignia; charges offers some: write one of the two")
         if "founded" in f and not YEAR.match(str(f["founded"])):
             say("founded is YYYY or 'YYYY.MM'")
         elif "founded" in f and int(str(f["founded"])[:4]) > world_now():
@@ -124,7 +150,7 @@ def annotate(world, entities: dict) -> list[str]:
             for i, o in enumerate(f.get(k) or []):
                 if not (isinstance(o, dict) and _both(o.get("title")) and _both(o.get("name"))):
                     say(f"{k}[{i}] gives a title and a name (zh, en)")
-        for k in ("titles", "honours", "ranks"):
+        for k in ("titles", "ranks"):  # its honours are records (schema/types.json Honour; atlas/orders.py holds them)
             if k in f and not (isinstance(f[k], list) and all(_both(x) for x in f[k])):
                 say(f"{k} is a list of zh and en texts")
         if "ranks" in f and lv not in (0, 1):
@@ -213,12 +239,48 @@ def annotate(world, entities: dict) -> list[str]:
         floor = FILL_DEEP if lv == 2 and f.get("state") in POWERS else FILL_MIN.get(lv)
         if floor and n >= floor:
             errors.append(f"{fid} {f['names']['zh']}: {n:,} strong at level {lv} but has no subunits (M262)")
+    def up(fid: str):
+        """A force and those above it, nearest first."""
+        seen = set()
+        while fid in by_id and fid not in seen:
+            seen.add(fid)
+            yield by_id[fid]
+            fid = by_id[fid].get("parent")
+
     for fid, f in by_id.items():
         st = entities.get(f.get("state") or "")
         if not st or st.get("subtype") != "country" or not _both(f.get("names")):
             continue
         hq = entities.get(f.get("hq") or f.get("hq_in") or "") or {}
-        body = {k: f[k] for k in ("type", *schema.shape_keys("ForceFacts")) if k in f}  # the record's facts: schema/types.json ForceFacts
+        body = {k: f[k] for k in schema.shape_keys("ForceFacts") if k in f}  # the record's facts: schema/types.json ForceFacts
+        # M314: its branch is the nearest stated or given by a type, from itself upward; its echelon its own; its
+        # union that of the top of its tree
+        branch = next((b for x in up(fid) if (b := x.get("branch") or (TYPE.get(x.get("type")) or {}).get("branch"))), None)
+        if branch is None:
+            errors.append(f"{fid} {f['names']['zh']}: no branch: neither it nor any force above it states one or is of a type that gives one "
+                          f"(branch: on the top force of its tree; schema/enums.json force_branch)")
+            continue
+        # a branch may be for some types of force only: `joint` is a joint body's, and a formation under one (a brigade
+        # straight under the armed forces) says which service it is rather than take it from above
+        own_echelon = f.get("echelon") or (TYPE.get(f.get("type")) or {}).get("echelon")
+        if (only := BRANCH[branch].get("types")) and (f.get("type") not in only or own_echelon):
+            stated = "states" if f.get("branch") else "would take"
+            errors.append(f"{fid} {f['names']['zh']}: {stated} the branch {branch}, which only {', '.join(only)} may be, and no formation: "
+                          f"write branch: (army, navy, air_force …) on its record, the service it belongs to")
+            continue
+        body["branch"] = branch
+        # every force is of at least one arm, its own or its type's, and of no arm its branch cannot have
+        arms = [*(f.get("arms") or []), *((TYPE.get(f.get("type")) or {}).get("arms") or [])]
+        if not arms:
+            errors.append(f"{fid} {f['names']['zh']}: of no arm: its type {f.get('type')} gives none and its record states none; write arms: "
+                          f"(what kind of troops it is: schema/enums.json force_arm) on its record")
+        for a in arms:
+            if (ok := (ARM.get(a) or {}).get("branches")) and branch not in ok:
+                errors.append(f"{fid} {f['names']['zh']}: arm {a} is for forces of {', '.join(ok)}; its branch is {branch}")
+        if echelon := f.get("echelon") or (TYPE.get(f.get("type")) or {}).get("echelon"):
+            body["echelon"] = echelon
+        if union := [x for x in up(fid)][-1].get("union"):
+            body["union"] = union
         body["level"] = level(fid) or 0
         body["parent"] = f.get("parent")
         body["children"] = sorted(kids.get(fid, []), key=lambda k: list(by_id).index(k))
@@ -263,15 +325,10 @@ def zone_tier(entities: dict, e: dict) -> int:
 
 
 def zone_branch(entities: dict, e: dict) -> str:
-    """The service a zone's colour stands for (M241): sea for a fleet, flotilla or coast guard or anything in a navy;
-    security for guards, gendarmes, militias, border troops and peacekeepers; land for the rest."""
-    for f in _chain(entities, e):
-        t = f["force"]["type"]
-        if t in SEA_TYPES or (t == "service" and NAVY.search(f["names"]["zh"] + " " + f["names"]["en"])):
-            return "sea"
-        if t in SECURITY_TYPES:
-            return "security"
-    return "land"
+    """What a zone's colour stands for (M241; from M314 by fields): what its type says of itself (a fleet's or a
+    flotilla's is the sea's), else what its branch says (sea for a navy, a coast guard or marines; security for
+    guards, gendarmes, militias, border troops, peacekeepers and the like), else land."""
+    return TYPE[e["subtype"]].get("zone") or BRANCH[e["force"]["branch"]].get("zone") or "land"
 
 
 def write_zones(entities: dict, out: Path) -> int:
@@ -299,8 +356,8 @@ def write_zones(entities: dict, out: Path) -> int:
         props = {"id": e["id"], "state": e["state"], "level": e["force"]["level"], "tier": zone_tier(entities, e),
                  "branch": zone_branch(entities, e), "color": e["force"].get("colour"),
                  "name_zh": e["names"]["zh"], "name_en": e["names"]["en"]}
-        if mark := ECHELON.get(e["force"]["type"]):
-            props["echelon"] = mark
+        if "echelon" in e["force"]:
+            props["echelon"] = ECHELON[e["force"]["echelon"]]["mark"]
         feats.append({"type": "Feature", "geometry": mapping(geom), "properties": props})
     feats.sort(key=lambda f: f["properties"]["tier"])
     # a label inside each zone; a point names its zone as label_of, so the selection outline takes only the area
@@ -340,3 +397,150 @@ def rank_errors(entities: dict) -> list[str]:
             elif not any(x in rank for x in ladders[st]):
                 out.append(f"{p['id']} {p['names']['zh']}: rank {rank or '(none)'} is not on the ladders of {entities[st]['names']['zh']}")
     return out
+
+
+# ---------------------------------------------------------------- M314: the name, the numbers and the strength held to the fields
+
+ORDINAL = re.compile(r"第\s*([0-9]+|[〇零一二两三四五六七八九十百]+|[IVXLC]+(?![A-Za-z]))")
+DIGITS = {c: i for i, c in enumerate("〇一二三四五六七八九")} | {"零": 0, "两": 2}
+ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+# the word a numbered formation's Chinese name ends in, and the echelon it says
+ECHELON_WORDS = (("集团军", "army"), ("军团", "corps"), ("师团", "division"), ("军", "corps"), ("师", "division"), ("旅", "brigade"),
+                 ("团", "regiment"), ("营", "battalion"))
+
+
+# the word a service's Chinese name ends in, and the branch it says (the longer first: 太空军 is not 空军)
+SERVICE_WORDS = (("海军陆战队", "marines"), ("太空军", "space_force"), ("防空军", "air_defence"), ("火箭军", "rocket_force"), ("海军", "navy"),
+                 ("空军", "air_force"), ("陆军", "army"))
+
+
+def written_number(s: str) -> int | None:
+    """3, 三, 十二, 一〇一, 一百零一 and XIV as numbers."""
+    if s.isdigit():
+        return int(s)
+    if all(c in ROMAN for c in s):
+        return sum(-ROMAN[c] if ROMAN[c] < ROMAN.get(s[i + 1:i + 2], 0) else ROMAN[c] for i, c in enumerate(s))
+    if all(c in DIGITS for c in s):
+        return int("".join(str(DIGITS[c]) for c in s))
+    total, cur = 0, 0
+    for c in s:
+        if c in DIGITS:
+            cur = DIGITS[c]
+        elif c == "十":
+            total, cur = total + (cur or 1) * 10, 0
+        elif c == "百":
+            total, cur = total + (cur or 1) * 100, 0
+        else:
+            return None
+    return total + cur
+
+
+def _forces(entities: dict) -> dict[str, dict]:
+    return {k: e for k, e in entities.items() if e.get("kind") == "force"}
+
+
+def name_errors(world, entities: dict) -> list[str]:
+    """A force's name and its fields say the same thing where the name says it. Both are the author's words, so this
+    holds one to the other and takes neither from the other: the last 第 N of its Chinese name that is not part of
+    the designation of a force above it (第 2 旅第 3 营 under 第 2 旅) is its `number`, and a number is in the name; the
+    formation word the name ends in after its number (师, 旅, 营 …) is its echelon."""
+    forces = _forces(entities)
+    own: dict[str, str | None] = {}  # a force's own designation, from its number on: 第 3 步兵旅
+
+    def designation(fid: str) -> tuple[list[int], str | None]:
+        e = forces[fid]
+        # a gloss in brackets is another name: its number counts only where the name before it has none
+        zh = re.sub(r"（.*$", "", e["names"]["zh"])
+        if not ORDINAL.search(zh):
+            zh = e["names"]["zh"]
+        covered = [False] * len(zh)
+        p = e["force"].get("parent")
+        while p in forces:
+            if p not in own:
+                designation(p)
+            if own[p] and own[p] in zh:
+                i = zh.index(own[p])
+                covered[i:i + len(own[p])] = [True] * len(own[p])
+            p = forces[p]["force"].get("parent")
+        mine = [m for m in ORDINAL.finditer(zh) if not covered[m.start()]]
+        own[fid] = re.sub(r"[「（(].*$", "", zh[mine[-1].start():]) if mine else None
+        return [written_number(m.group(1)) for m in mine], own[fid]
+
+    out = []
+    for fid, e in forces.items():
+        numbers, mine = designation(fid)
+        say = lambda m, e=e: out.append(f"{e['id']} {e['names']['zh']}: {m}")  # noqa: E731
+        n = e["force"].get("number")
+        if numbers and n is None:
+            say(f"its name gives it the number {numbers[-1]}; write number: {numbers[-1]} on its record (world/military)")
+        elif numbers and n != numbers[-1]:
+            say(f"number is {n}, its name says {numbers[-1]}")
+        elif n is not None and not numbers:
+            say(f"number is {n}, and its name gives it none (a number in the name of a force above it is that force's)")
+        # a service whose name ends in a service's word is of that branch
+        if e["subtype"] == "service":
+            word = next((b for w, b in SERVICE_WORDS if e["names"]["zh"].endswith(w)), None)
+            if word and e["force"]["branch"] != word:
+                say(f"a service whose name ends as a {word}'s does; its branch is {e['force']['branch']}")
+        if mine:
+            word = next((ech for w, ech in ECHELON_WORDS if mine.endswith(w)), None)
+            if word and e["force"].get("echelon") != word:
+                say(f"its name ends in a formation word that says {word}; its echelon is {e['force'].get('echelon', 'not stated')} "
+                    f"(echelon: {word} on its record, where its type is not that echelon)")
+    return out
+
+
+@lru_cache(maxsize=None)
+def numbering() -> dict:
+    return (yaml.safe_load(NUMBERING.read_text(encoding="utf-8")) or {}) if NUMBERING.exists() else {}
+
+
+def numbering_errors(world, entities: dict) -> list[str]:
+    """A state's (a union's, for its joint forces) numbered armies, corps, divisions and brigades run from 1 without
+    a gap (M277; from M314 over the forces' `number` and echelon): each number up to the highest is a force with a
+    card or is listed for that echelon under `absent` in world/registry/numbering.yaml; a state that says its
+    numbers follow a `system` of their own is not checked. A number listed as absent that a card bears is an error."""
+    forces, table, out = _forces(entities), numbering(), []
+    owners = {e["force"].get("union") or e["state"] for e in forces.values()}
+    series = [k for k, row in ECHELON.items() if row.get("series")]
+    for key, row in table.items():
+        where = f"world/registry/numbering.yaml: {key}"
+        if key not in owners:
+            out.append(f"{where} is not a state or union that has forces")
+        if not isinstance(row, dict) or set(row) - {"system", "absent"} or not row:
+            out.append(f"{where} gives `system` (zh, en: how its numbers run) or `absent` (echelon: the numbers no card bears)")
+            continue
+        if "system" in row and not _both(row["system"]):
+            out.append(f"{where}: system says in zh and en how its numbers run")
+        for ech, ns in (row.get("absent") or {}).items():
+            if ech not in series or not (isinstance(ns, list) and ns and all(isinstance(n, int) and n > 0 for n in ns)):
+                out.append(f"{where}: absent lists numbers under one of {', '.join(series)}")
+    have: dict[tuple[str, str], dict[int, str]] = {}
+    for e in forces.values():
+        if "number" in e["force"] and e["force"].get("echelon") in series:
+            have.setdefault((e["force"].get("union") or e["state"], e["force"]["echelon"]), {})[e["force"]["number"]] = e["id"]
+    for (owner, ech), cards in sorted(have.items()):
+        row = table.get(owner) or {}
+        if not isinstance(row, dict) or "system" in row:
+            continue
+        absent = (row.get("absent") or {}).get(ech) or []
+        name = entities[owner]["names"]["zh"]
+        for n in absent:
+            if n in cards:
+                out.append(f"world/registry/numbering.yaml: {owner} lists {ech} {n} as absent, and {cards[n]} bears it: strike it off")
+        if missing := [n for n in range(1, max(cards) + 1) if n not in cards and n not in absent]:
+            out.append(f"{name}: {ech} numbers {', '.join(map(str, sorted(cards)))} have cards; nothing says what became of "
+                       f"{', '.join(map(str, missing))} (a card for each, or absent: in world/registry/numbering.yaml)")
+    return out
+
+
+def strength_errors(world, entities: dict) -> list[str]:
+    """The forces directly under a force are together no stronger than it."""
+    forces = _forces(entities)
+    over = {}
+    for fid, e in forces.items():
+        below = sum(forces[k]["force"]["strength"] for k in e["force"]["children"])
+        if below > e["force"]["strength"]:
+            over[fid] = (f"{fid} {e['names']['zh']}: {e['force']['strength']:,} strong, and the {len(e['force']['children'])} forces under it "
+                         f"are {below:,} together")
+    return debt.settle("strength_below_exceeds", over)

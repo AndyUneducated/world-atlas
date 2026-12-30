@@ -7,6 +7,15 @@
 # and roads. Division areas are taken from world/divisions/*.yaml (area_km2, real km²)
 # and enforced.
 territory: div_fbfqv9
+called:  # what card text calls this region where it states the scope of a record ({{record:…@region}}, pipeline/atlas/figures.py)
+  word: { zh: 全岛, en: on the island }
+  name: { zh: 北维京岛, en: on North Viking Island }
+  territory: { zh: 领地, en: in the territory }
+  its: { zh: 全岛, en: "island's" }
+  names: { zh: 北维京岛, en: "North Viking Island's" }
+  also:  # other words for it, each with the form a token writes in its place; typed before a record's name they are refused
+    zh: { 岛上: word, 本岛: word, 全领地: territory }
+    en: { "territory's": territory }
 seed: 11
 frame:
   origin_lonlat: [8.0, 60.0]

@@ -15,6 +15,7 @@ forces:
     state: "country:CN"
     parent: mil_zhgkxe
     type: command
+    arms: [logistics]
     names: {zh: "无锡联勤保障中心", en: "Wuxi Joint Logistic Support Centre"}
     aliases: {zh: ["无锡中心"], en: ["Wuxi Centre"]}
     founded: "2016.09"
@@ -28,7 +29,7 @@ forces:
         name: {zh: "邰立军", en: "Tai Lijun"}
     motto: {zh: "保障打赢，物流天下", en: "Support for victory, supplies to every front"}
     honours:
-      - {zh: "集体一等功（2048，闽江抗洪抢运物资）", en: "First-Class Merit, collective (2048, moving supplies in the Min River flood)"}
+      - {order: ord_jynwm5, years: [2048], manner: {zh: "集体", en: collective}, note: {zh: "闽江抗洪抢运物资", en: "moving supplies in the Min River flood"}}
     equipment:
       zh: "一所三级甲等军队医院（第 904 医院）和中心下属的其他六所医院，一个运输投送旅、一个仓储供应旅，舟山和皖南的油料洞库，以及华东各省的二十多座仓库和供应站。"
       en: "A top-grade military hospital (Hospital 904) and six other hospitals, a transport and delivery brigade, a storage and supply brigade, the fuel tunnels of Zhoushan and southern Anhui, and more than twenty depots and supply stations across the eastern provinces."
@@ -40,6 +41,8 @@ forces:
     state: "country:CN"
     parent: mil_dw4enm
     type: other
+    arms: [logistics, medical]
+    number: 904
     names: {zh: "联勤保障部队第 904 医院", en: "Hospital 904 of the Joint Logistic Support Force"}
     aliases: {zh: ["解放军第 904 医院"], en: ["PLA Hospital 904"]}
     founded: "2018.07"
@@ -63,6 +66,7 @@ forces:
     state: "country:CN"
     parent: mil_dw4enm
     type: brigade
+    arms: [logistics]
     names: {zh: "无锡联勤保障中心运输投送旅", en: "Transport and Delivery Brigade of the Wuxi Centre"}
     aliases: {en: ["Wuxi Transport and Delivery Brigade"]}
     founded: "2030.04"
@@ -86,6 +90,7 @@ forces:
     state: "country:CN"
     parent: mil_dw4enm
     type: brigade
+    arms: [logistics]
     names: {zh: "无锡联勤保障中心仓储供应旅", en: "Storage and Supply Brigade of the Wuxi Centre"}
     founded: "2035.06"
     hq_in: "country:CN"
@@ -108,6 +113,7 @@ forces:
     state: "country:CN"
     parent: mil_zhgkxe
     type: command
+    arms: [logistics]
     names: {zh: "桂林联勤保障中心", en: "Guilin Joint Logistic Support Centre"}
     aliases: {zh: ["桂林中心"], en: ["Guilin Centre"]}
     founded: "2016.09"
@@ -121,7 +127,7 @@ forces:
         name: {zh: "邝秋云", en: "Kuang Qiuyun"}
     motto: {zh: "山再高，路再远，保障跟得上", en: "However high the mountains and long the roads, supply keeps up"}
     honours:
-      - {zh: "集体一等功（2041，西江特大洪水物资投送）", en: "First-Class Merit, collective (2041, delivering supplies in the great West River flood)"}
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水物资投送", en: "delivering supplies in the great West River flood"}}
     equipment:
       zh: "第 923 医院和中心下属的其他七所医院，一个运输投送旅、一个油料保障旅，桂滇两省和海南的仓库、供应站，以及北部湾沿岸的油库。"
       en: "Hospital 923 and seven other hospitals, a transport and delivery brigade and a fuel support brigade, the depots and supply stations of Guangxi, Yunnan and Hainan, and the fuel depots of the Beibu Gulf coast."
@@ -133,6 +139,8 @@ forces:
     state: "country:CN"
     parent: mil_y188eg
     type: other
+    arms: [logistics, medical]
+    number: 923
     names: {zh: "联勤保障部队第 923 医院", en: "Hospital 923 of the Joint Logistic Support Force"}
     aliases: {zh: ["解放军第 923 医院"], en: ["PLA Hospital 923"]}
     founded: "2018.07"
@@ -156,6 +164,7 @@ forces:
     state: "country:CN"
     parent: mil_y188eg
     type: brigade
+    arms: [logistics]
     names: {zh: "桂林联勤保障中心运输投送旅", en: "Transport and Delivery Brigade of the Guilin Centre"}
     aliases: {en: ["Guilin Transport and Delivery Brigade"]}
     founded: "2026.05"
@@ -179,6 +188,7 @@ forces:
     state: "country:CN"
     parent: mil_y188eg
     type: brigade
+    arms: [logistics]
     names: {zh: "桂林联勤保障中心油料保障旅", en: "Fuel Support Brigade of the Guilin Centre"}
     founded: "2031.03"
     hq_in: "country:CN"
@@ -201,6 +211,7 @@ forces:
     state: "country:CN"
     parent: mil_zhgkxe
     type: command
+    arms: [logistics]
     names: {zh: "西宁联勤保障中心", en: "Xining Joint Logistic Support Centre"}
     aliases: {zh: ["西宁中心"], en: ["Xining Centre"]}
     founded: "2016.09"
@@ -224,6 +235,8 @@ forces:
     state: "country:CN"
     parent: mil_z8e0sx
     type: other
+    arms: [logistics, medical]
+    number: 941
     names: {zh: "联勤保障部队第 941 医院", en: "Hospital 941 of the Joint Logistic Support Force"}
     aliases: {zh: ["解放军第 941 医院"], en: ["PLA Hospital 941"]}
     founded: "2018.07"
@@ -247,6 +260,7 @@ forces:
     state: "country:CN"
     parent: mil_z8e0sx
     type: brigade
+    arms: [logistics, mountain]
     names: {zh: "西宁联勤保障中心高原运输投送旅", en: "High-Altitude Transport and Delivery Brigade of the Xining Centre"}
     aliases: {en: ["Xining High-Altitude Transport Brigade"]}
     founded: "2030.04"
@@ -260,7 +274,7 @@ forces:
         name: {zh: "巴图孟和", en: "Batu Mönkh"}
     motto: {zh: "雪线之上，车轮不停", en: "Above the snow line, the wheels keep turning"}
     honours:
-      - {zh: "集体一等功（2032，川西地震经川藏线抢运物资）", en: "First-Class Merit, collective (2032, carrying supplies by the Sichuan–Tibet road after the western Sichuan earthquake)"}
+      - {order: ord_jynwm5, years: [2032], manner: {zh: "集体", en: collective}, note: {zh: "川西地震经川藏线抢运物资", en: "carrying supplies by the Sichuan–Tibet road after the western Sichuan earthquake"}}
     equipment:
       zh: "三个高原汽车营、一个无人投送营和一个保障营，高原型重型运输车约七百辆，向阿里和那曲方向投送的货运无人机网络。"
       en: "Three high-altitude motor transport battalions, a drone delivery battalion and a support battalion, with about seven hundred heavy lorries built for altitude and the cargo-drone network serving Ngari and Nagqu."
@@ -272,6 +286,7 @@ forces:
     state: "country:CN"
     parent: mil_z8e0sx
     type: regiment
+    arms: [logistics]
     names: {zh: "西宁联勤保障中心输油管线团", en: "Pipeline Regiment of the Xining Centre"}
     aliases: {zh: ["格拉输油管线团"], en: ["Golmud–Lhasa Pipeline Regiment"]}
     founded: "2016.09"
@@ -331,7 +346,7 @@ forces:
         name: {zh: "储立波", en: "Chu Libo"}
     motto: {zh: "千岛为营，以海为家", en: "A thousand islands our camp, the sea our home"}
     honours:
-      - {zh: "集体一等功（2041，西江特大洪水转运救灾装备）", en: "First-Class Merit, collective (2041, carrying relief equipment in the great West River flood)"}
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水转运救灾装备", en: "carrying relief equipment in the great West River flood"}}
     equipment:
       zh: "两个护卫舰支队、一个常规潜艇支队、一个两栖船坞运输舰大队和定海、沈家门的码头，以及舟山群岛的雷达和岸舰导弹阵地。"
       en: "Two frigate flotillas, a conventional submarine flotilla, an amphibious transport dock group and the quays at Dinghai and Shenjiamen, together with the radar and coastal missile sites of the Zhoushan archipelago."
@@ -481,6 +496,8 @@ forces:
     state: "country:CN"
     parent: mil_sdpeyy
     type: flotilla
+    arms: [submarine]
+    number: 1
     names: {zh: "北部战区海军第一潜艇基地", en: "1st Submarine Base of the Northern Theatre Navy"}
     aliases: {zh: ["海军第一潜艇基地"], en: ["PLA Navy 1st Submarine Base"]}
     founded: "1970"
@@ -494,7 +511,7 @@ forces:
         name: {zh: "郎雨涵", en: "Lang Yuhan"}
     motto: {zh: "深海潜行，一击制胜", en: "Silent in the deep, one strike to win"}
     honours:
-      - {zh: "集体一等功（2034，首次北冰洋冰下航行）", en: "First-Class Merit, collective (2034, the first voyage under the Arctic ice)"}
+      - {order: ord_jynwm5, years: [2034], manner: {zh: "集体", en: collective}, note: {zh: "首次北冰洋冰下航行", en: "the first voyage under the Arctic ice"}}
     equipment:
       zh: "北部战区海军的核潜艇基地：两个核潜艇支队、山体潜艇洞库、核动力维修和保障设施，以及潜艇兵的训练中心。"
       en: "The nuclear submarine base of the Northern Theatre Navy: two nuclear submarine flotillas, submarine pens cut into the hills, nuclear-power maintenance and support facilities, and a training centre for submariners."
@@ -506,6 +523,8 @@ forces:
     state: "country:CN"
     parent: mil_mxgn0w
     type: brigade
+    arms: [amphibious]
+    number: 14
     names: {zh: "两栖合成第 14 旅", en: "14th Amphibious Combined-Arms Brigade"}
     aliases: {zh: ["陆军两栖合成第 14 旅"], en: ["14th Amphibious Brigade"]}
     founded: "2017.04"
@@ -519,7 +538,7 @@ forces:
         name: {zh: "林巧燕", en: "Lin Qiaoyan"}
     motto: {zh: "从海上来，向陆地去", en: "Out of the sea and onto the land"}
     honours:
-      - {zh: "集体一等功（2048，闽江抗洪）", en: "First-Class Merit, collective (2048, the Min River flood)"}
+      - {order: ord_jynwm5, years: [2048], manner: {zh: "集体", en: collective}, note: {zh: "闽江抗洪", en: "the Min River flood"}}
     equipment:
       zh: "四个两栖合成营、一个两栖侦察营、一个火力营、一个防空营和一个勤务保障营，两栖突击车和两栖步兵战车约二百五十辆，以及一个无人作战连。"
       en: "Four amphibious combined-arms battalions, an amphibious reconnaissance battalion, a fire support battalion, an air-defence battalion and a service support battalion, with about 250 amphibious assault vehicles and amphibious infantry fighting vehicles and an unmanned combat company."
@@ -531,6 +550,8 @@ forces:
     state: "country:CN"
     parent: mil_mxgn0w
     type: brigade
+    arms: [amphibious]
+    number: 91
     names: {zh: "两栖合成第 91 旅", en: "91st Amphibious Combined-Arms Brigade"}
     aliases: {zh: ["陆军两栖合成第 91 旅"], en: ["91st Amphibious Brigade"]}
     founded: "2017.04"
@@ -554,6 +575,8 @@ forces:
     state: "country:CN"
     parent: mil_mxgn0w
     type: brigade
+    arms: [combined_arms]
+    number: 86
     names: {zh: "重型合成第 86 旅", en: "86th Heavy Combined-Arms Brigade"}
     aliases: {zh: ["陆军重型合成第 86 旅"], en: ["86th Heavy Brigade"]}
     founded: "2017.04"
@@ -577,6 +600,8 @@ forces:
     state: "country:CN"
     parent: mil_p35bec
     type: brigade
+    arms: [combined_arms]
+    number: 12
     names: {zh: "重型合成第 12 旅", en: "12th Heavy Combined-Arms Brigade"}
     aliases: {zh: ["陆军重型合成第 12 旅"], en: ["12th Heavy Brigade"]}
     founded: "2017.04"
@@ -600,6 +625,8 @@ forces:
     state: "country:CN"
     parent: mil_p35bec
     type: brigade
+    arms: [mountain]
+    number: 17
     names: {zh: "高原合成第 17 旅", en: "17th High-Altitude Combined-Arms Brigade"}
     aliases: {zh: ["陆军高原合成第 17 旅"], en: ["17th High-Altitude Brigade"]}
     founded: "2017.04"
@@ -613,7 +640,7 @@ forces:
         name: {zh: "牛晓燕", en: "Niu Xiaoyan"}
     motto: {zh: "海拔高，标准更高", en: "High altitude, higher standards"}
     honours:
-      - {zh: "集体一等功（2041，昆仑山口暴雪救援）", en: "First-Class Merit, collective (2041, the Kunlun Pass blizzard rescue)"}
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "昆仑山口暴雪救援", en: "the Kunlun Pass blizzard rescue"}}
     equipment:
       zh: "四个高原合成营、一个炮兵营、一个防空营、一个工兵营和一个勤务保障营，高原型轮式步兵战车和突击车约一百八十辆，以及高原无人机分队。"
       en: "Four high-altitude combined-arms battalions, an artillery battalion, an air-defence battalion, an engineer battalion and a service support battalion, with about 180 wheeled infantry fighting vehicles and assault guns built for altitude and a high-altitude drone detachment."
@@ -625,6 +652,8 @@ forces:
     state: "country:CN"
     parent: mil_p35bec
     type: brigade
+    arms: [mountain]
+    number: 182
     names: {zh: "高原合成第 182 旅", en: "182nd High-Altitude Combined-Arms Brigade"}
     aliases: {zh: ["陆军高原合成第 182 旅"], en: ["182nd High-Altitude Brigade"]}
     founded: "2017.04"
@@ -638,7 +667,7 @@ forces:
         name: {zh: "敖登格日勒", en: "Odongerel"}
     motto: {zh: "黄河源头，雪域尖兵", en: "At the source of the Yellow River, the vanguard of the snowlands"}
     honours:
-      - {zh: "集体一等功（2046，玛沁地震救援）", en: "First-Class Merit, collective (2046, the Maqên earthquake rescue)"}
+      - {order: ord_jynwm5, years: [2046], manner: {zh: "集体", en: collective}, note: {zh: "玛沁地震救援", en: "the Maqên earthquake rescue"}}
     equipment:
       zh: "四个高原合成营、一个炮兵营、一个防空营（含激光防空连）、一个工兵营和一个勤务保障营，高原型突击车和步兵战车约一百七十辆。"
       en: "Four high-altitude combined-arms battalions, an artillery battalion, an air-defence battalion with a laser air-defence company, an engineer battalion and a service support battalion, with about 170 assault guns and infantry fighting vehicles built for altitude."
@@ -650,6 +679,9 @@ forces:
     state: "country:CN"
     parent: mil_xje3sd
     type: brigade
+    branch: army
+    arms: [combined_arms]
+    number: 34
     names: {zh: "合成第 34 旅", en: "34th Combined-Arms Brigade"}
     aliases: {zh: ["陆军合成第 34 旅", "驻北维京岛部队合成第 34 旅"], en: ["34th Cold-Weather Brigade"]}
     founded: "2017.04"
@@ -666,7 +698,7 @@ forces:
         name: {zh: "尹冬梅", en: "Yin Dongmei"}
     motto: {zh: "冰雪为伴，寸土不让", en: "Ice and snow for company, not an inch given"}
     honours:
-      - {zh: "集体一等功（2043，群峰暴风雪中搜救返回舱）", en: "First-Class Merit, collective (2043, recovering a returning capsule in a High Peaks blizzard)"}
+      - {order: ord_jynwm5, years: [2043], manner: {zh: "集体", en: collective}, note: {zh: "群峰暴风雪中搜救返回舱", en: "recovering a returning capsule in a High Peaks blizzard"}}
     equipment:
       zh: "三个寒区合成营、一个装甲营、一个炮兵营、一个工兵营和一个勤务保障营，全地形履带车、雪地摩托和破冰型两栖车，以及雪谷装甲训练场和群峰寒区训练场。"
       en: "Three cold-weather combined-arms battalions, an armoured battalion, an artillery battalion, an engineer battalion and a service support battalion, with all-terrain tracked carriers, snowmobiles and ice-breaking amphibious vehicles, and the Snow Valley Armour Range and the High Peaks Cold-Weather Training Ground."
@@ -678,6 +710,9 @@ forces:
     state: "country:CN"
     parent: mil_xje3sd
     type: air_command
+    branch: air_force
+    arms: [air]
+    number: 7
     names: {zh: "空军第七航空基地", en: "7th Air Base"}
     aliases: {zh: ["东营航空基地"], en: ["East Camp Air Base Command"]}
     founded: "2017.05"
@@ -702,6 +737,9 @@ forces:
     state: "country:CN"
     parent: mil_xje3sd
     type: air_command
+    branch: air_force
+    arms: [air]
+    number: 8
     names: {zh: "空军第八航空基地", en: "8th Air Base"}
     aliases: {zh: ["雪谷航空基地"], en: ["Snow Valley Air Base Command"]}
     founded: "2017.05"
@@ -726,6 +764,9 @@ forces:
     state: "country:CN"
     parent: mil_68tz74
     type: air_command
+    branch: air_force
+    arms: [air]
+    number: 15
     names: {zh: "空军第十五航空基地", en: "15th Air Base"}
     aliases: {zh: ["卡朗加航空基地"], en: ["Karanga Air Base Command"]}
     founded: "2017.05"
@@ -750,6 +791,8 @@ forces:
     state: "country:CN"
     parent: mil_68tz74
     type: battalion
+    branch: army
+    arms: [combined_arms, coastal]
     names: {zh: "驻长夏群岛部队海防合成营", en: "Coastal Defence Combined-Arms Battalion of the Everlong Summer Islands Garrison"}
     aliases: {zh: ["长夏群岛海防合成营"], en: ["Everlong Summer Coastal Defence Battalion"]}
     founded: "2016.02"

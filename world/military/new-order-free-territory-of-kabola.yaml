@@ -73,6 +73,7 @@ forces:
     state: div_hm0zqz
     parent: mil_pf0rgy
     type: other
+    arms: [special]
     names: {zh: 先锋支队突击队, en: Assault Teams of the Vanguard Detachments}
     aliases: {zh: [先锋支队第 1 突击队, 先锋支队第 2 突击队], en: [1st Assault Team of the Vanguard Detachments]}
     founded: "2018.06"
@@ -95,7 +96,7 @@ forces:
     titles:
       - {zh: "夺港队（运动对第 1 突击队的称呼，2018 年它夺取了军港正门和弹药库）", en: "The Port Team (the movement's name for the 1st Assault Team, which took the naval base's main gate and ammunition store in 2018)"}
     honours:
-      - {zh: "先锋支队战斗章（2029 年运动首领下令第 1、第 2 突击队全体成员佩戴，北门公路防守）", en: "Vanguard Combat Badge (worn by every member of the 1st and 2nd Assault Teams by order of the Head of the Movement, 2029, for the North Gate road)"}
+      - {order: ord_3874km, years: [2029], manner: {zh: "运动首领下令第 1、第 2 突击队全体成员佩戴", en: "worn by every member of the 1st and 2nd Assault Teams by order of the Head of the Movement"}, note: {zh: "北门公路防守", en: "for the North Gate road"}}
     equipment:
       zh: 四个突击队，每队约二百人，配改装皮卡、机枪、火箭筒和迫击炮；第 2 突击队另有反坦克导弹，是 2028 年从齐马罗沃国防军手里缴获的。
       en: Four assault teams of about two hundred each, with technicals, machine guns, rocket launchers and mortars; the 2nd Assault Team also has anti-tank missiles captured from the Tsimarovo Defence Forces in 2028.
@@ -139,6 +140,7 @@ forces:
     state: div_hm0zqz
     parent: mil_pf0rgy
     type: flotilla
+    arms: [coastal]
     names: {zh: 先锋支队海岸快艇队, en: Coastal Boat Squadron of the Vanguard Detachments}
     aliases: {zh: [卡波拉海岸快艇队], en: [Kabola Coastal Boat Squadron]}
     founded: "2018.07"
@@ -171,6 +173,7 @@ forces:
     state: div_hm0zqz
     parent: mil_pf0rgy
     type: other
+    arms: [drone]
     names: {zh: 先锋支队无人机队, en: Drone Unit of the Vanguard Detachments}
     aliases: {zh: [卡波拉无人机队], en: [Kabola Drone Unit]}
     founded: "2040.05"
@@ -199,6 +202,7 @@ forces:
     state: div_hm0zqz
     parent: mil_pf0rgy
     type: other
+    arms: [training]
     names: {zh: 外籍志愿者训练营, en: Foreign Volunteers' Training Camp}
     aliases: {zh: [卡波拉外籍志愿者训练营, 北兵营训练营], en: [Kabola Foreign Volunteers' Training Camp]}
     founded: "2039.03"
@@ -245,7 +249,7 @@ forces:
         name: {zh: "沃龙乔·措蒂瓦维", en: "Voronjo Tsotivavy"}
     motto: {zh: "铁丝网这边的每个哨位都有人", en: "Every post on this side of the wire is manned"}
     honours:
-      - {zh: "先锋支队战斗章（2046 年运动首领下令当班的全体成员佩戴，非军事区交火）", en: "Vanguard Combat Badge (worn by every member on duty by order of the Head of the Movement, 2046, for the exchange of fire across the demilitarised zone)"}
+      - {order: ord_3874km, years: [2046], manner: {zh: "运动首领下令当班的全体成员佩戴", en: "worn by every member on duty by order of the Head of the Movement"}, note: {zh: "非军事区交火", en: "for the exchange of fire across the demilitarised zone"}}
     equipment:
       zh: 非军事区一侧的十一个哨位和 2029 年留下的战壕，两门无后坐力炮和四门迫击炮，第 2 突击队 2028 年缴获的反坦克导弹，北门检查站背后的一个皮卡机动班。
       en: Eleven posts and the trenches of 2029 on the movement's side of the demilitarised zone, two recoilless guns and four mortars, the anti-tank missiles captured by the 2nd Assault Team in 2028, and a mobile section of technicals behind the North Gate checkpoint.
@@ -257,6 +261,7 @@ forces:
     state: div_hm0zqz
     parent: mil_sgfbqv
     type: sector
+    arms: [coastal]
     names: {zh: 先锋支队海岸地段, en: Coast Sector of the Vanguard Detachments}
     aliases: {zh: [卡波拉海岸地段, 莫龙齐拉卡地段], en: [Kabola Coast Sector, Morontsiraka Sector]}
     founded: "2040.03"
@@ -274,7 +279,7 @@ forces:
         name: {zh: "通博拉希·拉扎马西纳", en: "Tombolahy Razamasina"}
     motto: {zh: "南方战争在这里没有结束", en: "Here the Southern War never ended"}
     honours:
-      - {zh: "先锋支队战斗章（2041 年运动首领下令全体成员佩戴，法里边界的夜袭）", en: "Vanguard Combat Badge (worn by every member by order of the Head of the Movement, 2041, for the night raid on the Fary border)"}
+      - {order: ord_3874km, years: [2041], manner: {zh: "运动首领下令全体成员佩戴", en: "worn by every member by order of the Head of the Movement"}, note: {zh: "法里边界的夜袭", en: "for the night raid on the Fary border"}}
     equipment:
       zh: 海岸沙丘上的七个哨位和瞭望台，十多辆改装皮卡，迫击炮和机枪，渔村里的几处地下弹药点。
       en: Seven posts and lookouts on the coastal dunes, a dozen technicals, mortars and machine guns, and a few hidden ammunition stores in the fishing villages.
@@ -286,6 +291,8 @@ forces:
     state: div_hm0zqz
     parent: mil_hcktgf
     type: garrison
+    arms: [naval, coastal]
+    charge: ship
     names: {zh: 旧军港守备队, en: Old Naval Port Guard}
     aliases: {zh: [卡波拉旧军港守备队, 运动总部守备队], en: [Kabola Old Naval Port Guard, Movement Headquarters Guard]}
     founded: "2018.06"
@@ -304,7 +311,7 @@ forces:
         name: {zh: "贝马米·博齐拉希", en: "Bemamy Bozilahy"}
     motto: {zh: "港务局的门永远有人", en: "The Port Authority door is never unguarded"}
     honours:
-      - {zh: "夺港纪念章（2018 年全体首批队员佩戴）", en: "Seizure of the Port Badge (worn by all its first members, 2018)"}
+      - {order: ord_6geckn, years: [2018], manner: {zh: "全体首批队员佩戴", en: "worn by all its first members"}}
     equipment:
       zh: 步枪、机枪和几辆装甲皮卡，旧港务局大楼和先锋议会会堂外的沙袋工事，港区各码头的检查站和夜间探照灯。
       en: Rifles, machine guns and a few armoured technicals, the sandbagged positions outside the old Port Authority building and the Vanguard Council hall, and the checkpoints and night searchlights of the port's quays.

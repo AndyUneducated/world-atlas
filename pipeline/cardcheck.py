@@ -1,166 +1,40 @@
-"""Card text against the build (M143): `verify.py` runs these five on the merged entities.
+"""Card text against the build (M143): `verify.py` runs these on the merged entities.
 
-- text records: 世界 / 领地 / 全岛 最长 / 最短 / 最快 claims in a route's text still hold
-- route structures: the structure a route's text calls its longest is the one the build has, at the length it
-  gives, and the number of river crossings it gives is the built one
 - names: a name is short and has no full stop
 - zh and en: the figures in a card's Chinese and English text are the same figures
 - site sizes: a size a place's card quotes is the size it is drawn at
+- a generated metro line's record: see check_generated_line_records
 
-The numbers the build gives are those of the Linux build that CI deploys (M141)."""
+Until M314 this module also read records (世界最长的…) and a line's structures and river crossings out of the prose and
+compared them with the build. Those are fields now: a record is declared (`records:`) and a figure is a token the build
+fills (atlas/figures.py), so there is nothing to compare, on any machine."""
 from __future__ import annotations
 
 import re
 
 STREETS = ("arterial_street", "collector_street")
-ROADS = ("national_expressway", "territorial_expressway", "territorial_highway", "municipal_road")
-RAILS = ("intercity_rail", "freight_rail")
-TERRITORY_WORDS = ("领地", "全领地", "全岛", "岛上", "全州", "州内", "领地内")
 HEDGES = ("之一", "仅次于", "第二", "曾是", "原是", "一度", "当时")
 
 
-def _text(e: dict, lang: str) -> str:
-    return "\n".join((e.get(k) or {}).get(lang, "") for k in ("notes", "background") if isinstance(e.get(k), dict))
-
-
-def _clauses(t: str) -> list[str]:
-    return [c for c in re.split(r"[。；\n]", t) if c.strip()]
-
-
-def _wheeled(e: dict) -> bool:
-    return e.get("network") in RAILS and not e.get("maglev") and (e.get("network") != "freight_rail" or e.get("conventional"))
-
-
-def _undersea(s: dict) -> bool:
-    return "海底" in s["names"]["zh"]
-
-
-def _territory(e: dict) -> str:
-    anc = e.get("ancestors") or []
-    if not anc:
-        return ""
-    return anc[-2] if anc[-1].startswith("country:") and len(anc) > 1 else anc[-1]
-
-
-def _structure(e: dict, kind: str, mountain: bool = False) -> float:
-    s = (e.get("structures") or {}).get(kind)
-    if not s or (mountain and _undersea(s)):
-        return 0.0
-    return s["km"]
-
-
-def _length(e: dict) -> float:
-    return (e.get("stats") or {}).get("length_km", 0.0)
-
-
-def _speed(e: dict) -> float:
-    return (e.get("tech") or {}).get("operating_speed_kmh", 0.0)
-
-
-# record word -> (structure kind or None for the route itself, measure, who competes)
-RECORDS = {
-    "高速公路": (None, _length, lambda e: e.get("network") in ("national_expressway", "territorial_expressway")),
-    "公路": (None, _length, lambda e: e.get("network") in ROADS),
-    "铁路": (None, _length, lambda e: e.get("network") in RAILS),
-    "轮轨铁路": (None, _length, _wheeled),
-    "普通铁路": (None, _length, lambda e: e.get("network") == "intercity_rail" and e.get("conventional")),
-    "地铁线": (None, _length, lambda e: e.get("network") == "metro"),
-    "桥梁": ("bridge", None, lambda e: e.get("network") not in STREETS),
-    "桥": ("bridge", None, lambda e: e.get("network") not in STREETS),
-    "公路桥": ("bridge", None, lambda e: e.get("network") in ROADS),
-    "铁路桥梁": ("bridge", None, lambda e: e.get("network") in RAILS),
-    "铁路桥": ("bridge", None, lambda e: e.get("network") in RAILS),
-    "轮轨铁路桥": ("bridge", None, _wheeled),
-    "隧道": ("tunnel", None, lambda e: e.get("network") not in STREETS),
-    "铁路隧道": ("tunnel", None, lambda e: e.get("network") in RAILS),
-    "公路隧道": ("tunnel", None, lambda e: e.get("network") in ROADS),
-    "山岭隧道": ("mountain", None, lambda e: e.get("network") not in STREETS),
-    "公路山岭隧道": ("mountain", None, lambda e: e.get("network") in ROADS),
-    "防雪棚": ("snow_shed", None, lambda e: e.get("network") not in STREETS),
-    "铁路防雪棚": ("snow_shed", None, lambda e: e.get("network") in RAILS),
-}
-
-
-def _measure_of(kind, measure):
-    if kind is None:
-        return measure
-    if kind == "mountain":
-        return lambda e: _structure(e, "tunnel", mountain=True)
-    return lambda e: _structure(e, kind)
-
-
-def check_text_records(ents: dict) -> dict[str, list[str]]:
-    """「世界最长的隧道」「领地最长的桥梁」「世界上最短的地铁线」 in a route's text: the route (or its structure of
-    that kind) holds the record in the world, or in its own territory, in the build."""
-    routes = [e for e in ents.values() if e.get("kind") == "route" and e.get("network") not in STREETS]
+def check_generated_line_records(ents: dict) -> dict[str, list[str]]:
+    """What is left of the old reading of records from prose (M314 moved the rest to fields and tokens,
+    atlas/figures.py): a metro line is drawn by its region from the generator's `lines` and has no source record of
+    its own, so its card can declare no `records` and its text is not refreshed by --text. This is the one check
+    left that reads a fact out of prose; it is declared to stay until M316 (one pipeline for the full build and the
+    text refresh), when such lines become source records and take `records` and tokens like any other card. Until
+    then the one record their text claims is still read from it: 「世界(上)最短的地铁线」 is the shortest
+    metro line of the build."""
+    metros = [e for e in ents.values() if e.get("kind") == "route" and e.get("network") == "metro" and (e.get("stats") or {}).get("length_km")]
     bad = []
-    pat = re.compile(r"(世界|" + "|".join(TERRITORY_WORDS) + r")(?:上)?最(长|短|快)的([一-鿿]{1,6}?)(?=[，。；、（\s]|$|之一|，|是|也|长|全长|约|\d)")
-    for e in routes:
-        for clause in _clauses(_text(e, "zh")):
-            for m in pat.finditer(clause):
-                if any(h in clause[max(0, m.start() - 12): m.end() + 4] for h in HEDGES):
-                    continue
-                word, extreme = m.group(3), m.group(2)
-                if extreme == "快":
-                    if word != "铁路":
-                        continue
-                    kind, measure, field = None, _speed, RECORDS["铁路"][2]
-                elif word in RECORDS:
-                    kind, measure, field = RECORDS[word]
-                else:
-                    continue
-                if kind is not None and not ((e.get("structures") or {}).get("tunnel" if kind == "mountain" else kind)):
-                    continue  # a structure this route does not have: the claim is about something else
-                if not field(e):
-                    continue
-                fn = _measure_of(kind, measure)
-                scope = [r for r in routes if field(r) and (m.group(1) == "世界" or _territory(r) == _territory(e))]
-                values = [(fn(r), r) for r in scope if fn(r)]
-                if not values or not fn(e):
-                    continue
-                best = (min if extreme == "短" else max)(values, key=lambda v: v[0])
-                if best[1] is not e and best[0] != fn(e):
-                    bad.append(f"{e['names']['zh']}: 「{m.group(0)}」 is {best[1]['names']['zh']} ({best[0]:g} against {fn(e):g})")
-    return {"text records hold": bad}
-
-
-STRUCT = re.compile(r"([一-鿿·—]{2,16}?(?:特大桥|高架桥|跨海大桥|大桥|隧道|防雪棚))")
-GENERIC = re.compile(r"^(?:全线|全程|其中|最长的|最长|海底|公路|铁路|这座|这条|一条|两座|一座|整条|管道|线路|沿线)*(?:特大桥|高架桥|跨海大桥|大桥|桥|隧道|防雪棚)$")
-NUM = r"(\d[\d,]*(?:\.\d+)?)"
-
-
-def _kind(name: str) -> str:
-    return "bridge" if "桥" in name else "tunnel" if "隧道" in name else "snow_shed"
-
-
-def check_route_structures(ents: dict) -> dict[str, list[str]]:
-    """A route's text names the longest bridge, tunnel or snow shed the build has, at its built length (5%), and
-    gives the built number of river crossings."""
-    bad = []
-    for e in ents.values():
-        if e.get("kind") != "route" or e.get("network") in STREETS:
-            continue
-        st, eng = e.get("structures") or {}, e.get("engineering") or {}
-        for clause in _clauses(_text(e, "zh")):
-            if "最长" in clause and not any(h in clause for h in HEDGES):
-                for m in STRUCT.finditer(re.sub(r"[和与及、]", "，", clause)):
-                    cand = re.split(r"[的经从在是以]", m.group(1))[-1]
-                    built = st.get(_kind(cand))
-                    if not built or built["names"]["zh"] in clause or GENERIC.match(cand) or re.search(r"公里|管道|并排|山岭隧道$|桥梁", cand):
-                        continue
-                    bad.append(f"{e['names']['zh']}: the text's longest {_kind(cand)} is {cand}, the build's {built['names']['zh']}")
-            for kind, s in st.items():
-                nm = s["names"]["zh"]
-                for m in re.finditer(re.escape(nm) + r"[^。；，、]{0,4}?(?:长约|约|（约|长)\s?" + NUM + r"\s?公里", clause):
-                    v = float(m.group(1).replace(",", ""))
-                    if abs(v - s["km"]) > max(0.05 * s["km"], 0.5):
-                        bad.append(f"{e['names']['zh']}: {nm} {v:g} km in the text, {s['km']:g} km built")
-            if eng.get("river_bridges") is not None:
-                for m in re.finditer(r"(\d+)\s?座跨河桥|跨越\s?(\d+)\s?条河流|跨越河流\s?(\d+)\s?次|跨过\s?(\d+)\s?条河", clause):
-                    v = int(next(g for g in m.groups() if g))
-                    if v != eng["river_bridges"]:
-                        bad.append(f"{e['names']['zh']}: {v} river crossings in the text, {eng['river_bridges']} built")
-    return {"route structures in the text": bad}
+    for e in metros:
+        text = "\n".join((e.get(k) or {}).get("zh", "") for k in ("notes", "background") if isinstance(e.get(k), dict))
+        for m in re.finditer(r"世界(?:上)?最短的地铁线", text):
+            if any(h in text[max(0, m.start() - 12): m.end() + 4] for h in HEDGES):
+                continue
+            best = min(metros, key=lambda r: r["stats"]["length_km"])
+            if best["stats"]["length_km"] < e["stats"]["length_km"]:
+                bad.append(f"{e['names']['zh']}: 「{m.group(0)}」 is {best['names']['zh']} ({best['stats']['length_km']:g} against {e['stats']['length_km']:g})")
+    return {"a generated metro line's record holds (the lines no source record describes)": bad}
 
 
 ZH_DIGIT = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}

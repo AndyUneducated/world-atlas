@@ -8,6 +8,14 @@
 # bays and islands were converted from real longitudes and latitudes by a one-off script (not kept;
 # planet lon = real lon − 45.73°) and are now edited by hand. Division areas come from world/divisions/us-ca.yaml.
 territory: div_x2z14w
+called:  # what card text calls this region where it states the scope of a record ({{record:…@region}}, pipeline/atlas/figures.py)
+  word: { zh: 全州, en: in the state }
+  name: { zh: 加州, en: in California }
+  state: { zh: 自治州, en: in the autonomous state }
+  its: { zh: 全州, en: "state's" }
+  names: { zh: 加州, en: "California's" }
+  also:  # other words for it, each with the form a token writes in its place; typed before a record's name they are refused
+    zh: { 州内: word }
 seed: 41
 frame:
   origin_lonlat: [-165.0, 37.21]

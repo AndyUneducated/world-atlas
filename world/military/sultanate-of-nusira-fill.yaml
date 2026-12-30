@@ -8,6 +8,8 @@ forces:
     state: div_38z2mg
     parent: mil_4y1114
     type: other
+    arms: [air]
+    number: 1
     names: {zh: "努西拉皇家空军第一战斗机中队", en: "No. 1 Fighter Squadron, Royal Air Force of Nusira", art-x-kasiri: "Kikosi cha Kwanza cha Ndege za Kivita"}
     founded: "2026.05"
     hq: poi_tg2tqf
@@ -23,8 +25,8 @@ forces:
     titles:
       - {zh: "亲王的中队（首任中队长是[[per_ntjvhe]]）", en: "The Prince's Squadron (its first commander was [[per_ntjvhe]])"}
     honours:
-      - {zh: "西岸战争援助奖章（集体嘉奖，2032，为驶往萨希利亚的援助船队担任空中掩护）", en: "West Coast War Support Medal (unit citation, 2032, for air cover over the aid convoys to Sahiliya)"}
-      - {zh: "登基纪念章（中队旗绶带，2043，登基十周年阅兵飞越海滨大道）", en: "Accession Jubilee Medal (squadron streamer, 2043, for the fly-past at the Sultan's tenth-year parade)"}
+      - {order: ord_s8zsfa, years: [2032], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "为驶往萨希利亚的援助船队担任空中掩护", en: "for air cover over the aid convoys to Sahiliya"}}
+      - {order: ord_h5bkbx, years: [2043], manner: {zh: "中队旗绶带", en: "squadron streamer"}, note: {zh: "登基十周年阅兵飞越海滨大道", en: "for the fly-past at the Sultan's tenth-year parade"}}
     equipment:
       zh: "十二架美制多用途战斗机，两架教练机，一个由外国合同技术人员和本国学徒组成的维修队；努西拉雷达站的警戒雷达为它引导。"
       en: "Twelve American multirole fighters and two trainers, a maintenance flight of foreign contract technicians and Nusiran apprentices; the Nusira radar station's surveillance radar directs it."
@@ -36,6 +38,7 @@ forces:
     state: div_38z2mg
     parent: mil_4y1114
     type: other
+    arms: [helicopter, air]
     names: {zh: "努西拉皇家空军运输直升机中队", en: "Transport Helicopter Squadron, Royal Air Force of Nusira", art-x-kasiri: "Kikosi cha Helikopta za Usafiri"}
     founded: "2018.03"
     hq: poi_5qxnv7
@@ -49,8 +52,8 @@ forces:
         name: {zh: "奥斯曼·马昆古", en: "Othman Makungu"}
     motto: {zh: "风暴里也有人等我们", en: "Someone is waiting for us in the storm too"}
     honours:
-      - {zh: "西岸战争援助奖章（集体嘉奖，2032，向萨希利亚空运物资和后送伤员）", en: "West Coast War Support Medal (unit citation, 2032, for the airlift of supplies to Sahiliya and of the wounded home)"}
-      - {zh: "苏丹功绩奖章金质（集体授予，2045，达兰风暴救援）", en: "Sultan's Medal of Merit, Gold (conferred on the squadron, 2045, for the rescues in the Daran storm)"}
+      - {order: ord_s8zsfa, years: [2032], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "向萨希利亚空运物资和后送伤员", en: "for the airlift of supplies to Sahiliya and of the wounded home"}}
+      - {order: ord_enscr2, grade: gold, years: [2045], manner: {zh: "集体授予", en: "conferred on the squadron"}, note: {zh: "达兰风暴救援", en: "for the rescues in the Daran storm"}}
     equipment:
       zh: "八架运输和搜救直升机，两架运输机和一架王室专机的机组，绞车救援小组和一个海上石油平台后送小组。"
       en: "Eight transport and rescue helicopters, the crews of two transport aircraft and the royal flight jet, a winch rescue team and an offshore-platform evacuation team."
@@ -62,6 +65,8 @@ forces:
     state: div_38z2mg
     parent: mil_v8579v
     type: battalion
+    arms: [guard]
+    number: 1
     names: {zh: "苏丹御卫队第 1 营", en: "1st Battalion, Sultan's Royal Guard", art-x-kasiri: "Kikosi cha Kwanza cha Walinzi wa Kifalme"}
     founded: "2017.05"
     hq: bld_m7hgk7
@@ -79,9 +84,9 @@ forces:
     titles:
       - {zh: "宫门营（2017 年起守卫苏丹宫各门）", en: "The Gate Battalion (guarding the gates of the Sultan's Palace since 2017)"}
     honours:
-      - {zh: "苏丹军功勋章（集体授予，2035，挫败对苏丹宫的袭击）", en: "Sultan's Military Order (conferred on the battalion, 2035, for foiling the attack on the palace)"}
-      - {zh: "继位典礼纪念章（营旗绶带，2033）", en: "Installation Medal (battalion streamer, 2033)"}
-      - {zh: "主权恢复三十周年珍珠纪念章（营旗绶带，2047）", en: "Pearl Jubilee Medal of the Restoration (battalion streamer, 2047)"}
+      - {order: ord_79h7ln, years: [2035], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "挫败对苏丹宫的袭击", en: "for foiling the attack on the palace"}}
+      - {order: ord_5zeln3, years: [2033], manner: {zh: "营旗绶带", en: "battalion streamer"}}
+      - {order: ord_6j30xs, years: [2047], manner: {zh: "营旗绶带", en: "battalion streamer"}}
     equipment:
       zh: "三个步兵连，宫门哨兵排和宫墙巡逻排，轻武器、两辆轮式装甲车和宫门前的升降路障。"
       en: "Three rifle companies, a palace-gate sentry platoon and a wall patrol platoon, with light weapons, two wheeled armoured cars and the rising barriers at the palace gates."
@@ -93,6 +98,8 @@ forces:
     state: div_38z2mg
     parent: mil_v8579v
     type: battalion
+    arms: [guard]
+    number: 2
     names: {zh: "苏丹御卫队第 2 营", en: "2nd Battalion, Sultan's Royal Guard", art-x-kasiri: "Kikosi cha Pili cha Walinzi wa Kifalme"}
     founded: "2017.09"
     hq: bld_rr3rqv
@@ -110,8 +117,8 @@ forces:
     titles:
       - {zh: "迪万营（守卫皇家迪万和王储府）", en: "The Diwan Battalion (guarding the Royal Diwan and the Crown Prince's residence)"}
     honours:
-      - {zh: "继位典礼纪念章（营旗绶带，2033）", en: "Installation Medal (battalion streamer, 2033)"}
-      - {zh: "主权恢复银禧纪念章（营旗绶带，2042）", en: "Silver Jubilee Medal of the Restoration (battalion streamer, 2042)"}
+      - {order: ord_5zeln3, years: [2033], manner: {zh: "营旗绶带", en: "battalion streamer"}}
+      - {order: ord_f30pjk, years: [2042], manner: {zh: "营旗绶带", en: "battalion streamer"}}
     equipment:
       zh: "两个步兵连和一个王储护卫排，轻武器、防弹轿车四辆，皇家迪万门口的安检站。"
       en: "Two rifle companies and the Crown Prince's protection platoon, with light weapons, four armoured limousines and the security post at the door of the Royal Diwan."
@@ -124,6 +131,8 @@ forces:
     state: div_38z2mg
     parent: mil_kgf37d
     type: battalion
+    arms: [infantry]
+    number: 1
     names: {zh: "皇家陆军第一步兵旅第 1 步兵营", en: "1st Infantry Battalion, 1st Infantry Brigade of the Royal Army"}
     aliases: {zh: ["努西拉第 1 步兵营", "努西拉守备营"], en: ["Nusira 1st Infantry Battalion", "Garrison Battalion of Nusira"]}
     founded: "2017.06"
@@ -142,9 +151,9 @@ forces:
     titles:
       - {zh: "守备营（士兵沿用的旧名，出自联合共和国群岛守备营）", en: "The Garrison Battalion (the old name its soldiers still use, from the United Republic's Islands Garrison Battalion)"}
     honours:
-      - {zh: "苏丹军功勋章（随全旅集体授予，2032，西岸战争援助）", en: "Sultan's Military Order (conferred with the brigade, 2032, for the aid given in the West Coast War)"}
-      - {zh: "继位典礼纪念章（军旗绶带，2033，担任继位典礼的仪仗）", en: "Installation Medal (colour streamer, 2033, for the guard of honour at the Sultan's installation)"}
-      - {zh: "主权恢复三十周年珍珠纪念章（军旗绶带，2047）", en: "Pearl Jubilee Medal of the Restoration (colour streamer, 2047)"}
+      - {order: ord_79h7ln, years: [2032], manner: {zh: "随全旅集体授予", en: "conferred with the brigade"}, note: {zh: "西岸战争援助", en: "for the aid given in the West Coast War"}}
+      - {order: ord_5zeln3, years: [2033], manner: {zh: "军旗绶带", en: "colour streamer"}, note: {zh: "担任继位典礼的仪仗", en: "for the guard of honour at the Sultan's installation"}}
+      - {order: ord_6j30xs, years: [2047], manner: {zh: "军旗绶带", en: "colour streamer"}}
     equipment:
       zh: "三个步兵连和一个国民役训练连，二十辆轮式装甲运兵车；石油港和炼油厂外圈的八座岗楼，机场外围公路上的三个检查站，海水淡化厂输水管沿线的巡逻车。"
       en: "Three infantry companies and a national-service training company with twenty wheeled armoured personnel carriers; eight watchtowers on the outer ring of the oil port and refinery, three checkpoints on the roads round the airport, and patrol cars along the desalination plant's water mains."
@@ -156,6 +165,8 @@ forces:
     state: div_38z2mg
     parent: mil_kgf37d
     type: battalion
+    arms: [infantry]
+    number: 2
     names: {zh: "皇家陆军第一步兵旅第 2 步兵营", en: "2nd Infantry Battalion, 1st Infantry Brigade of the Royal Army"}
     aliases: {zh: ["努西拉第 2 步兵营", "马卡拉营"], en: ["Nusira 2nd Infantry Battalion", "Makara Battalion"]}
     founded: "2017.09"
@@ -173,9 +184,9 @@ forces:
     titles:
       - {zh: "西岛之锚（2042 年主权恢复二十五周年时苏丹赐号）", en: "Anchor of the Western Island (style granted by the Sultan at the twenty-fifth anniversary of the Restoration in 2042)"}
     honours:
-      - {zh: "苏丹军功勋章（随全旅集体授予，2032，西岸战争援助）", en: "Sultan's Military Order (conferred with the brigade, 2032, for the aid given in the West Coast War)"}
-      - {zh: "西岸战争援助奖章（集体嘉奖，2032，三批步兵连轮驻萨希利亚）", en: "West Coast War Support Medal (unit citation, 2032, for three infantry company drafts to Sahiliya)"}
-      - {zh: "主权恢复三十周年珍珠纪念章（军旗绶带，2047）", en: "Pearl Jubilee Medal of the Restoration (colour streamer, 2047)"}
+      - {order: ord_79h7ln, years: [2032], manner: {zh: "随全旅集体授予", en: "conferred with the brigade"}, note: {zh: "西岸战争援助", en: "for the aid given in the West Coast War"}}
+      - {order: ord_s8zsfa, years: [2032], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "三批步兵连轮驻萨希利亚", en: "for three infantry company drafts to Sahiliya"}}
+      - {order: ord_6j30xs, years: [2047], manner: {zh: "军旗绶带", en: "colour streamer"}}
     equipment:
       zh: "三个步兵连和一个岸防排，十二辆轮式装甲运兵车；马卡拉海上油气补给基地的围栏和六座岗楼，天然气码头的消防水炮，岛南礁岸上的四个瞭望哨和两艘橡皮快艇。"
       en: "Three infantry companies and a shore-defence platoon with twelve wheeled armoured personnel carriers; the fence and six watchtowers of the Makara Offshore Supply Base, the fire monitors of the gas terminal, four lookout posts on the reefs of the south shore and two rigid inflatable boats."

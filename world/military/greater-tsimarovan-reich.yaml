@@ -50,9 +50,9 @@ forces:
     titles:
       - {zh: "帝国之剑（帝国元首 2027 年南方战争阅兵时的称呼，此后写进国防军的军歌）", en: "The Sword of the Reich (the Reich Leader's name for it at the Southern War victory parade of 2027, since written into its anthem)"}
     honours:
-      - {zh: "帝国金鹰勋章特级（集体授予，2027，南方战争「收复祖先土地」）", en: "Order of the Golden Eagle of the Reich, Special Class (conferred on the force, 2027, for 'recovering the ancestral lands' in the Southern War)"}
-      - {zh: "尼林多哈拉诺领袖勋章一级（集体授予，2045，帝国元首七十寿辰阅兵）", en: "Nirindoharano Order of the Leader, First Class (conferred on the force, 2045, at the parade for the Reich Leader's seventieth birthday)"}
-      - {zh: "帝国建立三十周年纪念章（全军授予，2047）", en: "Thirtieth Anniversary of the Reich Medal (conferred on the whole force, 2047)"}
+      - {order: ord_0pythd, grade: special_class, years: [2027], manner: {zh: "集体授予", en: "conferred on the force"}, note: {zh: "南方战争「收复祖先土地」", en: "for 'recovering the ancestral lands' in the Southern War"}}
+      - {order: ord_3hmk4e, grade: first_class, years: [2045], manner: {zh: "集体授予", en: "conferred on the force"}, note: {zh: "帝国元首七十寿辰阅兵", en: "at the parade for the Reich Leader's seventieth birthday"}}
+      - {order: ord_b8m0tj, years: [2047], manner: {zh: "全军授予", en: "conferred on the whole force"}}
     ranks:
       - {zh: 少尉, en: Second Lieutenant}
       - {zh: 中尉, en: Lieutenant}
@@ -74,12 +74,13 @@ forces:
       en: Home-built medium tanks and infantry fighting vehicles for one armoured brigade; Forona lorries, self-propelled guns and mortars for three infantry brigades; two old frigates, a dozen patrol boats and a coastal artillery battalion in the Coastal Fleet; and one attack squadron, one drone group and one air-defence missile battalion in the air force.
     notes:
       zh: "齐马罗沃帝国国防军在 2017 年 11 月建国时由国社党的武装纵队和倒向国社党的联合共和国南方驻军合编而成，统辖陆军、海岸舰队和空军约四万四千人，另有九万名预备役。军官只从持一等血统证书的公民中选拔，帝国军事学院的学员入学当年按规定加入[[pty_c0mwhz]]，每个营都配有一名国社党指导官。国防军是南方战争的主力，2022 年攻入阿拉齐纳原住民氏族的牧区，此后由西南作战集群常驻被占地区，国际调查机构记录的强迫迁徙和集体惩罚有不少发生在它的作战地域，周边国家因此对齐马罗沃实施武器禁运。装备大多由[[org_p6btwk]]制造，零件和燃料靠经梅纳瓦利的走私补充。每年建国日，国防军在中轴大道阅兵场以正步通过帝国元首[[per_gecp6d]]的检阅台。"
-      en: "The Reich Defence Force of Tsimarovo was formed when the state was founded in November 2017, from the Party's armed columns and the United Republic's southern garrisons that went over to them. It commands some 44,000 troops in the army, the Coastal Fleet and the air force, with 90,000 reservists. Officers are chosen only from holders of first-grade lineage certificates; cadets of the Reich Military Academy join the [[pty_c0mwhz]] in the year they enter, and every battalion has a National Socialist leadership officer. The Defence Force bore the brunt of the Southern War, invading the grazing lands of the Indigenous clans of Alatsina in 2022, and its South-West Operational Group has held the occupied lands ever since; many of the forced removals and collective punishments documented by international investigators took place in its area of operations, and the neighbouring states keep an arms embargo on Tsimarovo for it. Most of its equipment is made by the [[org_p6btwk]], with spare parts and fuel smuggled in through Menavaly. Every Founding Day it goose-steps across the Central Axis Parade Ground past the stand of the Reich Leader, [[per_gecp6d]]."
+      en: "The Reich Defence Force of Tsimarovo was formed when the state was founded in November 2017, from the Party's armed columns and the United Republic's southern garrisons that went over to them. It commands some {{force.strength}} troops in the army, the Coastal Fleet and the air force, with 90,000 reservists. Officers are chosen only from holders of first-grade lineage certificates; cadets of the Reich Military Academy join the [[pty_c0mwhz]] in the year they enter, and every battalion has a National Socialist leadership officer. The Defence Force bore the brunt of the Southern War, invading the grazing lands of the Indigenous clans of Alatsina in 2022, and its South-West Operational Group has held the occupied lands ever since; many of the forced removals and collective punishments documented by international investigators took place in its area of operations, and the neighbouring states keep an arms embargo on Tsimarovo for it. Most of its equipment is made by the [[org_p6btwk]], with spare parts and fuel smuggled in through Menavaly. Every Founding Day it goose-steps across the Central Axis Parade Ground past the stand of the Reich Leader, [[per_gecp6d]]."
 
   - id: mil_xfpxz0
     state: div_rbcxzz
     parent: mil_fzpqep
     type: service
+    branch: army
     names: {zh: 帝国国防军陆军, en: Reich Defence Force Army}
     aliases: {zh: [齐马罗沃帝国陆军], en: [Tsimarovan Reich Army]}
     founded: "2017.11"
@@ -98,8 +99,8 @@ forces:
         name: {zh: "托乔·安德里安巴托索阿", en: "Tojo Andriambatosoa"}
     motto: {zh: "我们走过的地方就是祖先的土地", en: "Where we march is the land of our ancestors"}
     honours:
-      - {zh: "血与土勋章一级（集体授予，2025，南方战争三周年）", en: "Order of Blood and Soil, First Class (conferred on the army, 2025, on the third anniversary of the Southern War)"}
-      - {zh: "南方战争战役章（全军授予，2027）", en: "Southern War Campaign Medal (conferred on the whole army, 2027)"}
+      - {order: ord_850564, grade: first_class, years: [2025], manner: {zh: "集体授予", en: "conferred on the army"}, note: {zh: "南方战争三周年", en: "on the third anniversary of the Southern War"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全军授予", en: "conferred on the whole army"}}
     uniform:
       zh: 原野灰色常服和野战服，深绿色领子，步兵领章镶白边、装甲兵镶粉红边、炮兵镶红边；野战时戴钢盔，山地步兵旅戴灰色山地帽，帽侧一枚银色瘤牛角徽章。
       en: The field-grey service and field uniform with a dark green collar, collar patches piped white for infantry, pink for armour and red for artillery; a steel helmet in the field, and for the mountain infantry a grey mountain cap with a silver zebu-horn badge on the side.
@@ -115,6 +116,7 @@ forces:
     state: div_rbcxzz
     parent: mil_xfpxz0
     type: district
+    number: 1
     names: {zh: 帝国国防军第一军区, en: Military District I}
     aliases: {zh: [齐马罗沃第一军区], en: [Tsimarovan Military District I]}
     founded: "2018.02"
@@ -135,8 +137,8 @@ forces:
     titles:
       - {zh: "帝国元首军区（首都所在，第 1 装甲旅 2019 年起称「帝国元首装甲旅」）", en: "The Reich Leader's District (the capital's district; its 1st Armoured Brigade has been styled 'the Reich Leader's Armoured Brigade' since 2019)"}
     honours:
-      - {zh: "觉醒血勋章（集体授予，2018，首都纵队夺取兵营一周年，授予第 1 装甲旅前身的首都纵队）", en: "Blood Order of the Awakening (conferred collectively, 2018, on the first anniversary of the seizure of the barracks, on the capital column from which the 1st Armoured Brigade was formed)"}
-      - {zh: "帝国元首七十寿辰纪念章（全军区授予，2045）", en: "Reich Leader's Seventieth Birthday Medal (conferred on the whole district, 2045)"}
+      - {order: ord_5tyr5c, years: [2018], manner: {zh: "集体授予", en: "conferred collectively"}, note: {zh: "首都纵队夺取兵营一周年，授予第 1 装甲旅前身的首都纵队", en: "on the first anniversary of the seizure of the barracks, on the capital column from which the 1st Armoured Brigade was formed"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "全军区授予", en: "conferred on the whole district"}}
     equipment:
       zh: 第 1 装甲旅和第 1 步兵旅，由军区代管的陆军工兵团，国防军第一军械库、第一后勤基地和齐马罗沃射击场，以及守卫[[div_2xgnjq]]兵工厂和齐伊铁路的警备团（两个营）。
       en: The 1st Armoured Brigade and the 1st Infantry Brigade, the army's Engineer Regiment (administered by the district), the Defence Force's First Armoury, First Logistics Base and Tsimarovo firing range, and the Security Regiment, whose two battalions guard the [[div_2xgnjq]] arms works and the Tsimarovo–Ilahy railway.
@@ -148,6 +150,7 @@ forces:
     state: div_rbcxzz
     parent: mil_xfpxz0
     type: district
+    number: 2
     names: {zh: 帝国国防军第二军区, en: Military District II}
     aliases: {zh: [齐马罗沃第二军区], en: [Tsimarovan Military District II]}
     founded: "2018.02"
@@ -168,8 +171,8 @@ forces:
     titles:
       - {zh: "西南公路军区（第 2 步兵旅 2029 年沿西南公路进攻卡波拉后得名）", en: "The South-West Road District (named after the 2nd Infantry Brigade's advance on Kabola down the South-West Road in 2029)"}
     honours:
-      - {zh: "帝国功勋十字勋章一级（集体授予，2029，卡波拉边境冲突，授予第 2 步兵旅）", en: "Merit Cross of the Reich, First Class (conferred collectively, 2029, for the Kabola border clashes, on the 2nd Infantry Brigade)"}
-      - {zh: "南方战争战役章（全军区授予，2027）", en: "Southern War Campaign Medal (conferred on the whole district, 2027)"}
+      - {order: ord_81qxqr, grade: first_class, years: [2029], manner: {zh: "集体授予", en: "conferred collectively"}, note: {zh: "卡波拉边境冲突，授予第 2 步兵旅", en: "for the Kabola border clashes, on the 2nd Infantry Brigade"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全军区授予", en: "conferred on the whole district"}}
     equipment:
       zh: 第 2 步兵旅，西南公路警备团和新兵训练团，一个边境炮兵营，非军事区沿线的十二座混凝土观察哨，以及与空军共用的[[div_fv1vhe]]无人机基地。
       en: The 2nd Infantry Brigade, the South-West Road Security Regiment and the Recruit Training Regiment, a border artillery battalion, twelve concrete observation posts along the demilitarised zone, and the [[div_fv1vhe]] drone base, shared with the air force.
@@ -181,6 +184,7 @@ forces:
     state: div_rbcxzz
     parent: mil_xfpxz0
     type: district
+    number: 3
     names: {zh: 帝国国防军第三军区, en: Military District III}
     aliases: {zh: [齐马罗沃第三军区], en: [Tsimarovan Military District III]}
     founded: "2018.02"
@@ -201,8 +205,8 @@ forces:
     titles:
       - {zh: "伊瓦卡山军区（第 3 山地步兵旅的驻训山地）", en: "The Ivaka Mountains District (after the range where the 3rd Mountain Infantry Brigade trains)"}
     honours:
-      - {zh: "血与土勋章二级（集体授予，2023，授予第 3 山地步兵旅，南方战争中第一个越过西南边界）", en: "Order of Blood and Soil, Second Class (conferred collectively, 2023, on the 3rd Mountain Infantry Brigade, the first unit across the south-western border in the Southern War)"}
-      - {zh: "帝国英雄（集体授予第 3 山地步兵旅第 2 步兵营，2024）", en: "Hero of the Reich (conferred on the 2nd Infantry Battalion of the 3rd Mountain Infantry Brigade, 2024)"}
+      - {order: ord_850564, grade: second_class, years: [2023], manner: {zh: "集体授予", en: "conferred collectively"}, note: {zh: "授予第 3 山地步兵旅，南方战争中第一个越过西南边界", en: "on the 3rd Mountain Infantry Brigade, the first unit across the south-western border in the Southern War"}}
+      - {order: ord_2f6z96, years: [2024], manner: {zh: "集体授予第 3 山地步兵旅第 2 步兵营", en: "conferred on the 2nd Infantry Battalion of the 3rd Mountain Infantry Brigade"}}
     equipment:
       zh: 第 3 山地步兵旅（驻安塔诺兵营，又称第三步兵旅），一个山炮营、一个驮运连、轮换补充团和安塔诺野战训练场；山地步兵配轻型迫击炮和高原越野车。
       en: The 3rd Mountain Infantry Brigade (at the Antano Barracks, also called the Third Infantry Brigade), a mountain artillery battalion, a pack transport company, the Rotation and Replacement Regiment and the Antano field training ground; the mountain infantry carry light mortars and highland cross-country vehicles.
@@ -233,9 +237,9 @@ forces:
     titles:
       - {zh: "收复祖先土地的集群（帝国元首 2027 年授予的荣誉称号）", en: "The Group That Recovered the Ancestral Lands (honorary title granted by the Reich Leader, 2027)"}
     honours:
-      - {zh: "帝国英雄（集体授予，2027，南方战争）", en: "Hero of the Reich (conferred on the group, 2027, for the Southern War)"}
-      - {zh: "血与土勋章一级（集体授予，2027）", en: "Order of Blood and Soil, First Class (conferred on the group, 2027)"}
-      - {zh: "拓殖功勋章（集体授予，2030，护卫第一批定居者村划地）", en: "Settlement Merit Medal (conferred on the group, 2030, for guarding the surveying of the first settler villages)"}
+      - {order: ord_2f6z96, years: [2027], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "南方战争", en: "for the Southern War"}}
+      - {order: ord_850564, grade: first_class, years: [2027], manner: {zh: "集体授予", en: "conferred on the group"}}
+      - {order: ord_at79ne, years: [2030], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "护卫第一批定居者村划地", en: "for guarding the surveying of the first settler villages"}}
     equipment:
       zh: 由各旅轮换来的四个步兵营和一个装甲营，一个炮兵营，二十多座设防营地和公路检查站，配属党卫队武装部队的一个营和冲锋队各定居者村的分团。
       en: Four infantry battalions and an armoured battalion rotated from the brigades, an artillery battalion and more than twenty fortified camps and road checkpoints, with a battalion of the Armed Protection Squadron and the Storm Detachment branches of the settler villages attached.
@@ -247,6 +251,8 @@ forces:
     state: div_rbcxzz
     parent: mil_fzpqep
     type: service
+    branch: navy
+    arms: [coastal, naval]
     names: {zh: 帝国国防军海岸舰队, en: Reich Defence Force Coastal Fleet}
     aliases: {zh: [齐马罗沃帝国海军, 齐马罗沃海岸舰队], en: [Tsimarovan Reich Navy, Tsimarovan Coastal Fleet]}
     founded: "2017.12"
@@ -265,8 +271,8 @@ forces:
         name: {zh: "哈辛贾卡·拉莱马哈拉沃", en: "Hasinjaka Ralaimaharavo"}
     motto: {zh: "海是帝国的第六条边界", en: "The sea is the Reich's sixth frontier"}
     honours:
-      - {zh: "海雕勋章（集体授予，2022，押运南方战争的第一批走私军需船队）", en: "Order of the Sea Eagle (conferred on the fleet, 2022, for escorting the first smuggled supply convoys of the Southern War)"}
-      - {zh: "帝国功勋十字勋章二级（集体授予，2040，伊拉希港扩建）", en: "Merit Cross of the Reich, Second Class (conferred on the fleet, 2040, for the expansion of the port of Ilahy)"}
+      - {order: ord_8q0382, years: [2022], manner: {zh: "集体授予", en: "conferred on the fleet"}, note: {zh: "押运南方战争的第一批走私军需船队", en: "for escorting the first smuggled supply convoys of the Southern War"}}
+      - {order: ord_81qxqr, grade: second_class, years: [2040], manner: {zh: "集体授予", en: "conferred on the fleet"}, note: {zh: "伊拉希港扩建", en: "for the expansion of the port of Ilahy"}}
     ranks:
       - {zh: 海军少尉, en: Ensign}
       - {zh: 海军中尉, en: Sub-Lieutenant}
@@ -291,6 +297,8 @@ forces:
     state: div_rbcxzz
     parent: mil_fzpqep
     type: service
+    branch: air_force
+    arms: [air]
     names: {zh: 帝国国防军空军, en: Reich Defence Force Air Force}
     aliases: {zh: [齐马罗沃帝国空军], en: [Tsimarovan Reich Air Force]}
     founded: "2018.06"
@@ -309,8 +317,8 @@ forces:
         name: {zh: "马米韦洛·尼南泰奈纳", en: "Mamivelo Ninantenaina"}
     motto: {zh: "从高原的天空俯冲", en: "Diving from the highland sky"}
     honours:
-      - {zh: "血与土勋章三级（集体授予空军第一航空联队，2024）", en: "Order of Blood and Soil, Third Class (conferred on the 1st Air Wing, 2024)"}
-      - {zh: "帝国元首七十寿辰纪念章（全军授予，2045，空军以七十架次飞越中轴大道）", en: "Reich Leader's Seventieth Birthday Medal (conferred on the whole air force, 2045, when it flew seventy sorties over the Central Axis)"}
+      - {order: ord_850564, grade: third_class, years: [2024], manner: {zh: "集体授予空军第一航空联队", en: "conferred on the 1st Air Wing"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "全军授予", en: "conferred on the whole air force"}, note: {zh: "空军以七十架次飞越中轴大道", en: "when it flew seventy sorties over the Central Axis"}}
     uniform:
       zh: 蓝灰色开领常服，黄色领章上一对银色翅膀，右胸展翅的空军鹰，蓝灰色大檐帽；飞行员穿棕色皮夹克，左臂卐字臂章。
       en: A blue-grey open-collared service uniform with silver wings on yellow collar patches, a flying eagle over the right breast and a blue-grey peaked cap; pilots wear brown leather flying jackets, with a swastika armband on the left arm.
@@ -325,6 +333,7 @@ forces:
   - id: mil_dz1rst
     state: div_rbcxzz
     type: gendarmerie
+    arms: [party_guard, guard]
     names: {zh: 齐马罗沃党卫队, en: Tsimarovo Protection Squadron, art-x-ranova: "Ekipa Mpiaro ny Antoko"}
     aliases: {zh: [党卫队全国领袖部], en: [Office of the National Leader of the Protection Squadron]}
     founded: "2018.04"
@@ -351,9 +360,9 @@ forces:
     titles:
       - {zh: "帝国元首的黑色卫队", en: "The Reich Leader's Black Guard"}
     honours:
-      - {zh: "尼林多哈拉诺领袖勋章一级（集体授予，2035，勋章设立当年首批授予）", en: "Nirindoharano Order of the Leader, First Class (conferred on the Squadron, 2035, among the first awards in the year the order was founded)"}
-      - {zh: "觉醒血勋章（集体授予，2028，觉醒之夜十周年，授予由国社党护卫队改编的党卫队）", en: "Blood Order of the Awakening (conferred collectively, 2028, on the tenth anniversary of the Night of Awakening, on the Squadron formed from the Party's protection squads)"}
-      - {zh: "帝国建立三十周年纪念章（全体授予，2047）", en: "Thirtieth Anniversary of the Reich Medal (conferred on all members, 2047)"}
+      - {order: ord_3hmk4e, grade: first_class, years: [2035], manner: {zh: "集体授予", en: "conferred on the Squadron"}, note: {zh: "勋章设立当年首批授予", en: "among the first awards in the year the order was founded"}}
+      - {order: ord_5tyr5c, years: [2028], manner: {zh: "集体授予", en: "conferred collectively"}, note: {zh: "觉醒之夜十周年，授予由国社党护卫队改编的党卫队", en: "on the tenth anniversary of the Night of Awakening, on the Squadron formed from the Party's protection squads"}}
+      - {order: ord_b8m0tj, years: [2047], manner: {zh: "全体授予", en: "conferred on all members"}}
     ranks:
       - {zh: 党卫队队员, en: SS-Mann}
       - {zh: 党卫队分队长, en: Scharführer}
@@ -383,6 +392,8 @@ forces:
     state: div_rbcxzz
     parent: mil_dz1rst
     type: guard
+    branch: party_guard
+    arms: [party_guard]
     names: {zh: 党卫队「尼林多哈拉诺」元首警卫旗队, en: Protection Squadron Leader's Bodyguard Standard 'Nirindoharano'}
     aliases: {zh: [元首警卫旗队, 尼林多哈拉诺元首警卫旗队], en: [Leader's Bodyguard Standard, Leibstandarte Nirindoharano]}
     founded: "2018.04"
@@ -403,9 +414,9 @@ forces:
     titles:
       - {zh: "「尼林多哈拉诺」（以帝国元首的名字命名，2018 年元首亲授）", en: "'Nirindoharano' (named after the Reich Leader, who granted it in person in 2018)"}
     honours:
-      - {zh: "帝国元首荣誉剑（集体授予旗队旗，2020，荣誉剑设立当年）", en: "Reich Leader's Sword of Honour (conferred on the Standard's colours, 2020, the year the sword was instituted)"}
-      - {zh: "党卫队骷髅戒指金戒（全体军官授予，2034，戒指设立当年）", en: "Death's Head Ring of the Protection Squadron, Gold Ring (conferred on all its officers, 2034, the year the ring was instituted)"}
-      - {zh: "帝国元首七十寿辰纪念章（集体授予，2045）", en: "Reich Leader's Seventieth Birthday Medal (conferred on the Standard, 2045)"}
+      - {order: ord_6y4hrn, years: [2020], manner: {zh: "集体授予旗队旗", en: "conferred on the Standard's colours"}, note: {zh: "荣誉剑设立当年", en: "the year the sword was instituted"}}
+      - {order: ord_8srr40, grade: gold_ring, years: [2034], manner: {zh: "全体军官授予", en: "conferred on all its officers"}, note: {zh: "戒指设立当年", en: "the year the ring was instituted"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "集体授予", en: "conferred on the Standard"}}
     uniform:
       zh: 党卫队黑色礼服配白色武装带和白手套，袖口黑底银字袖标「尼林多哈拉诺」；执勤时戴黑色钢盔，在领袖府门口持枪站岗。
       en: The Protection Squadron's black dress uniform with white belts and white gloves and a black cuff title lettered 'Nirindoharano' in silver; on duty a black steel helmet, standing sentry with rifles at the gates of the Leader's Residence.
@@ -421,6 +432,8 @@ forces:
     state: div_rbcxzz
     parent: mil_dz1rst
     type: special
+    branch: party_guard
+    arms: [party_guard, guard]
     names: {zh: 武装党卫队, en: Armed Protection Squadron}
     aliases: {zh: [齐马罗沃武装党卫队, 武装党卫队「祖源」旅], en: [Waffen Protection Squadron, Armed Protection Squadron Brigade 'Origin']}
     founded: "2022.01"
@@ -442,9 +455,9 @@ forces:
     titles:
       - {zh: "「祖源」（摩托化旅的称号，取自祖源轴心）", en: "'Origin' (the title of its motorised brigade, after the Axis of Origin)"}
     honours:
-      - {zh: "帝国英雄（集体授予，2027，南方战争）", en: "Hero of the Reich (conferred on it, 2027, for the Southern War)"}
-      - {zh: "血与土勋章一级（集体授予，2026）", en: "Order of Blood and Soil, First Class (conferred on it, 2026)"}
-      - {zh: "南方战争战役章（全体授予，2027）", en: "Southern War Campaign Medal (conferred on all its members, 2027)"}
+      - {order: ord_2f6z96, years: [2027], manner: {zh: "集体授予", en: "conferred on it"}, note: {zh: "南方战争", en: "for the Southern War"}}
+      - {order: ord_850564, grade: first_class, years: [2026], manner: {zh: "集体授予", en: "conferred on it"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全体授予", en: "conferred on all its members"}}
     uniform:
       zh: 原野灰野战服配党卫队黑领章和闪电符文，迷彩钢盔罩和迷彩罩衫，左袖一只党卫队鹰，袖标「祖源」。
       en: A field-grey field uniform with the Protection Squadron's black collar patches and lightning runes, a camouflage helmet cover and smock, the Squadron's eagle on the left sleeve and a cuff title reading 'Origin'.
@@ -460,6 +473,8 @@ forces:
     state: div_rbcxzz
     parent: mil_dz1rst
     type: other
+    branch: party_guard
+    arms: [party_guard, guard]
     names: {zh: 党卫队骷髅总队, en: Protection Squadron Death's Head Units}
     aliases: {zh: [骷髅总队, 齐马罗沃骷髅总队], en: [Death's Head Units, Tsimarovan Death's Head Units]}
     founded: "2022.06"
@@ -480,8 +495,8 @@ forces:
         name: {zh: "利瓦·塔欣凯里马纳纳", en: "Liva Tahinkerimanana"}
     motto: {zh: "门关上，就是关上", en: "A shut gate stays shut"}
     honours:
-      - {zh: "党卫队骷髅戒指银戒（全体军官授予，2034）", en: "Death's Head Ring of the Protection Squadron, Silver Ring (conferred on all its officers, 2034)"}
-      - {zh: "帝国功勋十字勋章三级（集体授予，2031）", en: "Merit Cross of the Reich, Third Class (conferred on the units, 2031)"}
+      - {order: ord_8srr40, grade: silver_ring, years: [2034], manner: {zh: "全体军官授予", en: "conferred on all its officers"}}
+      - {order: ord_81qxqr, grade: third_class, years: [2031], manner: {zh: "集体授予", en: "conferred on the units"}}
     uniform:
       zh: 党卫队原野灰制服，右领章是一枚银色骷髅，袖标黑底银字「骷髅」；看守戴原野灰船形帽。
       en: The Protection Squadron's field-grey uniform with a silver death's head on the right collar patch and a black cuff title lettered 'Death's Head'; guards wear field-grey side caps.
@@ -497,6 +512,9 @@ forces:
     state: div_rbcxzz
     parent: mil_dz1rst
     type: border
+    branch: party_guard
+    arms: [party_guard, guard]
+    charge: skull
     names: {zh: 党卫队边境大队, en: Protection Squadron Border Command}
     aliases: {zh: [齐马罗沃党卫队边境大队], en: [Tsimarovan Protection Squadron Border Command]}
     founded: "2019.03"
@@ -518,8 +536,8 @@ forces:
         name: {zh: "马米·拉韦洛", en: "Mamy Ravelo"}
     motto: {zh: "边界就是血统的边界", en: "The border is the border of the blood"}
     honours:
-      - {zh: "血与土勋章二级（集体授予，2029，卡波拉边境冲突）", en: "Order of Blood and Soil, Second Class (conferred on the command, 2029, for the Kabola border clashes)"}
-      - {zh: "拓殖功勋章（集体授予，2026，勘定被占牧区的新边界）", en: "Settlement Merit Medal (conferred on the command, 2026, for marking out the new boundary of the occupied lands)"}
+      - {order: ord_850564, grade: second_class, years: [2029], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "卡波拉边境冲突", en: "for the Kabola border clashes"}}
+      - {order: ord_at79ne, years: [2026], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "勘定被占牧区的新边界", en: "for marking out the new boundary of the occupied lands"}}
     uniform:
       zh: 党卫队原野灰制服，领章镶绿边，袖标「边境」，戴原野灰滑雪帽式便帽；冬季在高原边界外披灰绿色斗篷。
       en: The Protection Squadron's field-grey uniform with green-piped collar patches, a cuff title reading 'Border' and a field-grey ski-style cap; in winter a grey-green cape on the highland frontier.
@@ -535,6 +553,8 @@ forces:
     state: div_rbcxzz
     parent: mil_dz1rst
     type: gendarmerie
+    branch: party_guard
+    arms: [party_guard, guard]
     names: {zh: 普通党卫队, en: General Protection Squadron}
     aliases: {zh: [齐马罗沃普通党卫队], en: [Tsimarovan General Protection Squadron]}
     founded: "2018.04"
@@ -554,8 +574,8 @@ forces:
         name: {zh: "哈辛博拉·拉扎芬巴里马蒙吉", en: "Hasimbola Razafimbarimamonjy"}
     motto: {zh: "每条街上都有一双黑色的眼睛", en: "A black eye on every street"}
     honours:
-      - {zh: "觉醒血勋章（集体授予首都旗队，2038，觉醒之夜二十周年）", en: "Blood Order of the Awakening (conferred on the capital standard, 2038, on the twentieth anniversary of the Night of Awakening)"}
-      - {zh: "帝国功勋十字勋章二级（集体授予，2042）", en: "Merit Cross of the Reich, Second Class (conferred on it, 2042)"}
+      - {order: ord_5tyr5c, years: [2038], manner: {zh: "集体授予首都旗队", en: "conferred on the capital standard"}, note: {zh: "觉醒之夜二十周年", en: "on the twentieth anniversary of the Night of Awakening"}}
+      - {order: ord_81qxqr, grade: second_class, years: [2042], manner: {zh: "集体授予", en: "conferred on it"}}
     uniform:
       zh: 党卫队黑色制服，左领章标所属城市旗队的号码，袖标写城市名；不执勤的兼职队员只穿黑色衬衫和卐字臂章。
       en: The Protection Squadron's black uniform, with the number of the city standard on the left collar patch and the city's name on the cuff title; part-time members off duty wear only a black shirt and the swastika armband.
@@ -570,6 +590,7 @@ forces:
   - id: mil_c2qwqn
     state: div_rbcxzz
     type: militia
+    arms: [stormtroops]
     names: {zh: 冲锋队, en: Storm Detachment, art-x-ranova: "Andian-tafika Mpanafika"}
     aliases: {zh: [齐马罗沃冲锋队, 褐衫冲锋队], en: [Tsimarovan Storm Detachment, Brownshirts of Tsimarovo]}
     founded: "2013.03"
@@ -595,9 +616,9 @@ forces:
     titles:
       - {zh: "觉醒之夜的老战士（冲锋队前身国社党护卫队参加了 2017 年的起事）", en: "Old Fighters of the Night of Awakening (its forerunner, the Party's protection squads, took part in the rising of 2017)"}
     honours:
-      - {zh: "觉醒血勋章（集体授予，2018，建国一周年）", en: "Blood Order of the Awakening (conferred on the Detachment, 2018, on the first anniversary of the state)"}
-      - {zh: "拓殖功勋章（集体授予，2033，定居者村满一百座）", en: "Settlement Merit Medal (conferred on the Detachment, 2033, when the hundredth settler village was founded)"}
-      - {zh: "冲锋队服役章（集体授予旗帜，2034，服役章设立十周年）", en: "Storm Detachment Service Badge (conferred on its colours, 2034, on the tenth anniversary of the badge)"}
+      - {order: ord_5tyr5c, years: [2018], manner: {zh: "集体授予", en: "conferred on the Detachment"}, note: {zh: "建国一周年", en: "on the first anniversary of the state"}}
+      - {order: ord_at79ne, years: [2033], manner: {zh: "集体授予", en: "conferred on the Detachment"}, note: {zh: "定居者村满一百座", en: "when the hundredth settler village was founded"}}
+      - {order: ord_e6qdw3, years: [2034], manner: {zh: "集体授予旗帜", en: "conferred on its colours"}, note: {zh: "服役章设立十周年", en: "on the tenth anniversary of the badge"}}
     ranks:
       - {zh: 冲锋队员, en: SA-Mann}
       - {zh: 班长, en: Rottenführer}
@@ -622,6 +643,7 @@ forces:
     state: div_rbcxzz
     parent: mil_c2qwqn
     type: militia
+    arms: [stormtroops]
     names: {zh: 冲锋队南方集团, en: Storm Detachment Group South}
     aliases: {zh: [冲锋队南方集团部], en: [SA Group South of Tsimarovo]}
     founded: "2023.05"
@@ -645,8 +667,8 @@ forces:
     titles:
       - {zh: "第一定居者村集团（下辖[[div_vqr33a]]西南第一个定居者村）", en: "The First Settler Village Group (it includes the first settler village south-west of [[div_vqr33a]])"}
     honours:
-      - {zh: "血与土勋章三级（集体授予，2027）", en: "Order of Blood and Soil, Third Class (conferred on the group, 2027)"}
-      - {zh: "拓殖功勋章（集体授予，2041）", en: "Settlement Merit Medal (conferred on the group, 2041)"}
+      - {order: ord_850564, grade: third_class, years: [2027], manner: {zh: "集体授予", en: "conferred on the group"}}
+      - {order: ord_at79ne, years: [2041], manner: {zh: "集体授予", en: "conferred on the group"}}
     equipment:
       zh: 七十多座定居者村的分团，每村一座武器库和瞭望塔，一个骑马巡逻营和一个皮卡机动营。
       en: The branches of more than seventy settler villages, each with an armoury and a watchtower, a mounted patrol battalion and a pickup-borne mobile battalion.
@@ -658,6 +680,7 @@ forces:
     state: div_rbcxzz
     parent: mil_c2qwqn
     type: militia
+    arms: [stormtroops]
     names: {zh: 冲锋队东南集团, en: Storm Detachment Group South-East}
     aliases: {zh: [冲锋队东南集团部], en: [SA Group South-East of Tsimarovo]}
     founded: "2029.08"
@@ -679,8 +702,8 @@ forces:
         name: {zh: "蒂亚维纳·拉贝西特拉卡", en: "Tiavina Rabesitraka"}
     motto: {zh: "非军事区后面第一道墙", en: "The first wall behind the demilitarised zone"}
     honours:
-      - {zh: "冲锋队服役章（集体授予，2039，集团成立十周年）", en: "Storm Detachment Service Badge (conferred on the group, 2039, on its tenth anniversary)"}
-      - {zh: "帝国建立三十周年纪念章（全体授予，2047）", en: "Thirtieth Anniversary of the Reich Medal (conferred on all its members, 2047)"}
+      - {order: ord_e6qdw3, years: [2039], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "集团成立十周年", en: "on its tenth anniversary"}}
+      - {order: ord_b8m0tj, years: [2047], manner: {zh: "全体授予", en: "conferred on all its members"}}
     equipment:
       zh: 剑麻种植园和盐场周边三十多座定居者村的分团，一个守备营和一个反坦克连。
       en: The branches of more than thirty settler villages around the sisal plantations and salt pans, a garrison battalion and an anti-tank company.
@@ -711,8 +734,8 @@ forces:
     titles:
       - {zh: "中轴大道警备（帝国元首 2027 年南方战争胜利阅兵后的称呼）", en: "Guard of the Central Axis (the Reich Leader's name for it after the Southern War victory parade of 2027)"}
     honours:
-      - {zh: "帝国功勋十字勋章二级（集体授予，2037，建国二十周年阅兵警戒）", en: "Merit Cross of the Reich, Second Class (conferred on the command, 2037, for guarding the twentieth-anniversary Founding Day parade)"}
-      - {zh: "帝国元首七十寿辰纪念章（集体授予，2045）", en: "Reich Leader's Seventieth Birthday Medal (conferred on the command, 2045)"}
+      - {order: ord_81qxqr, grade: second_class, years: [2037], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "建国二十周年阅兵警戒", en: "for guarding the twentieth-anniversary Founding Day parade"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "集体授予", en: "conferred on the command"}}
     equipment:
       zh: 第 1 步兵旅的三个步兵营和一个宪兵连，四十多辆轮式装甲车，中轴大道沿线的二十六个固定哨位和可移动路障，阅兵期间加派的第 1 装甲旅一个连。
       en: The three infantry battalions and military police company of the 1st Infantry Brigade, some forty wheeled armoured vehicles, twenty-six fixed posts and mobile barriers along the Central Axis, and a company of the 1st Armoured Brigade added for parades.
@@ -724,6 +747,7 @@ forces:
     state: div_rbcxzz
     parent: mil_2scb4s
     type: garrison
+    arms: [naval]
     names: {zh: 伊拉希海军基地司令部, en: Ilahy Naval Base Command}
     aliases: {zh: [伊拉希军港司令部, 海岸舰队伊拉希基地], en: [Ilahy Naval Base, Coastal Fleet Ilahy Base]}
     founded: "2017.12"
@@ -742,8 +766,8 @@ forces:
         name: {zh: "菲蒂亚哈里·拉韦洛洛瓦", en: "Fitiahary Ravelolova"}
     motto: {zh: "港池里的每一条船都要点名", en: "Every boat in the basin answers the roll"}
     honours:
-      - {zh: "海雕勋章（集体授予，2036，基地修船厂自造的第一艘巡逻艇下水）", en: "Order of the Sea Eagle (conferred on the base, 2036, when its repair yard launched the first home-built patrol boat)"}
-      - {zh: "帝国建立三十周年纪念章（全体授予，2047）", en: "Thirtieth Anniversary of the Reich Medal (conferred on all its personnel, 2047)"}
+      - {order: ord_8q0382, years: [2036], manner: {zh: "集体授予", en: "conferred on the base"}, note: {zh: "基地修船厂自造的第一艘巡逻艇下水", en: "when its repair yard launched the first home-built patrol boat"}}
+      - {order: ord_b8m0tj, years: [2047], manner: {zh: "全体授予", en: "conferred on all its personnel"}}
     equipment:
       zh: 两道防波堤内的港池和码头，修船厂和浮船坞，油库和弹药库，伊拉希海岸巡逻基地的快艇，港外的第一海岸炮兵营，一个水雷连和一个基地警卫营。
       en: The basin and quays inside the two breakwaters, the repair yard and floating dock, the fuel and ammunition depots, the fast boats of the Ilahy coastal patrol base, the 1st Coastal Artillery Battalion outside the harbour, a mine company and a base guard battalion.
@@ -755,6 +779,8 @@ forces:
     state: div_rbcxzz
     parent: mil_nbgqvg
     type: brigade
+    arms: [infantry]
+    number: 2
     names: {zh: 帝国国防军陆军第 2 步兵旅, en: 2nd Infantry Brigade of the Reich Defence Force Army}
     aliases: {zh: [齐马罗沃第二步兵旅, 贝拉纳步兵旅], en: [Tsimarovan 2nd Infantry Brigade, Belana Infantry Brigade]}
     founded: "2017.11"
@@ -773,9 +799,9 @@ forces:
     titles:
       - {zh: "西南公路旅（2029 年沿西南公路进攻卡波拉）", en: "The South-West Road Brigade (after its advance on Kabola down the South-West Road in 2029)"}
     honours:
-      - {zh: "帝国功勋十字勋章一级（集体授予，2029，卡波拉边境冲突）", en: "Merit Cross of the Reich, First Class (conferred on the brigade, 2029, for the Kabola border clashes)"}
-      - {zh: "南方战争战役章（全旅授予，2027）", en: "Southern War Campaign Medal (conferred on the whole brigade, 2027)"}
-      - {zh: "帝国建立三十周年纪念章（全旅授予，2047）", en: "Thirtieth Anniversary of the Reich Medal (conferred on the whole brigade, 2047)"}
+      - {order: ord_81qxqr, grade: first_class, years: [2029], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "卡波拉边境冲突", en: "for the Kabola border clashes"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全旅授予", en: "conferred on the whole brigade"}}
+      - {order: ord_b8m0tj, years: [2047], manner: {zh: "全旅授予", en: "conferred on the whole brigade"}}
     equipment:
       zh: 三个步兵营、一个边境炮兵营（自行榴弹炮和重迫击炮）和一个反坦克连，非军事区沿线的十二座混凝土观察哨，福罗纳卡车和轮式装甲车。
       en: Three infantry battalions, a border artillery battalion of self-propelled howitzers and heavy mortars and an anti-tank company, the twelve concrete observation posts along the demilitarised zone, Forona lorries and wheeled armoured vehicles.
@@ -787,6 +813,8 @@ forces:
     state: div_rbcxzz
     parent: mil_4a9vr6
     type: brigade
+    arms: [mountain, infantry]
+    number: 3
     names: {zh: 帝国国防军陆军第 3 山地步兵旅, en: 3rd Mountain Infantry Brigade of the Reich Defence Force Army}
     aliases: {zh: [齐马罗沃第三山地步兵旅, 安塔诺山地步兵旅], en: [Tsimarovan 3rd Mountain Infantry Brigade, Antano Mountain Brigade]}
     founded: "2017.11"
@@ -805,9 +833,9 @@ forces:
     titles:
       - {zh: "第一个越过边界的旅（2022 年南方战争开战之日）", en: "The First Brigade Across the Border (on the opening day of the Southern War, 2022)"}
     honours:
-      - {zh: "血与土勋章二级（集体授予，2023）", en: "Order of Blood and Soil, Second Class (conferred on the brigade, 2023)"}
-      - {zh: "帝国英雄（集体授予第 2 步兵营，2024）", en: "Hero of the Reich (conferred on its 2nd Infantry Battalion, 2024)"}
-      - {zh: "南方战争战役章（全旅授予，2027）", en: "Southern War Campaign Medal (conferred on the whole brigade, 2027)"}
+      - {order: ord_850564, grade: second_class, years: [2023], manner: {zh: "集体授予", en: "conferred on the brigade"}}
+      - {order: ord_2f6z96, years: [2024], manner: {zh: "集体授予第 2 步兵营", en: "conferred on its 2nd Infantry Battalion"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全旅授予", en: "conferred on the whole brigade"}}
     equipment:
       zh: 三个山地步兵营、一个山炮营和一个驮运连，轻型迫击炮和高原越野车，安塔诺野战训练场的靶场、演习村和扮演敌军的「对抗营」。
       en: Three mountain infantry battalions, a mountain artillery battalion and a pack transport company with light mortars and highland cross-country vehicles, and the ranges, mock village and 'opposing force' battalion of the Antano field training ground.
@@ -834,7 +862,7 @@ forces:
         name: {zh: "沃阿汉吉哈雷纳·安德里安博拉", en: "Voahangiharena Andriambola"}
     motto: {zh: "山脊这边是帝国，山脊那边也是", en: "This side of the ridge is the Reich, and so is the other"}
     honours:
-      - {zh: "血与土勋章三级（集体授予，2031，护卫拉诺齐牧场上的第一批定居者村）", en: "Order of Blood and Soil, Third Class (conferred on the sector, 2031, for guarding the first settler villages on the Ranotsy pastures)"}
+      - {order: ord_850564, grade: third_class, years: [2031], manner: {zh: "集体授予", en: "conferred on the sector"}, note: {zh: "护卫拉诺齐牧场上的第一批定居者村", en: "for guarding the first settler villages on the Ranotsy pastures"}}
     equipment:
       zh: 从第 1 步兵旅和第 3 山地步兵旅轮换来的两个步兵营，一个迫击炮连，县里的无人机临时起降场，山脊上和被占牧区里的十座设防营地。
       en: Two infantry battalions rotated from the 1st Infantry and 3rd Mountain Infantry Brigades, a mortar company, the county's temporary drone strip and ten fortified camps on the ridge and in the occupied lands.
@@ -846,6 +874,7 @@ forces:
     state: div_rbcxzz
     parent: mil_6waj2s
     type: sector
+    arms: [mountain]
     names: {zh: 西南作战集群黑山地段, en: Black Mountain Sector of the South-West Operational Group}
     aliases: {zh: [黑山地段, 沃希迈恩蒂地段], en: [Black Mountain Sector, Vohimainty Sector]}
     founded: "2027.09"
@@ -862,7 +891,7 @@ forces:
         name: {zh: "托基亚里沃·莱福马赫里", en: "Tokiarivo Lefomahery"}
     motto: {zh: "水井上的锁由我们看着", en: "We keep watch on the locks of the wells"}
     honours:
-      - {zh: "拓殖功勋章（集体授予，2030，护卫瓦洛哈草原上的拓殖测量队）", en: "Settlement Merit Medal (conferred on the sector, 2030, for guarding the survey teams on the Valoha grasslands)"}
+      - {order: ord_at79ne, years: [2030], manner: {zh: "集体授予", en: "conferred on the sector"}, note: {zh: "护卫瓦洛哈草原上的拓殖测量队", en: "for guarding the survey teams on the Valoha grasslands"}}
     equipment:
       zh: 第 1 装甲旅轮换来的一个装甲营和一个步兵营，配属的武装党卫队「祖源」旅一个营，十二座设防营地和公路检查站，贝拉纳无人机基地的无人机。
       en: An armoured battalion rotated from the 1st Armoured Brigade and an infantry battalion, an attached battalion of the Armed Protection Squadron's 'Origin' Brigade, twelve fortified camps and road checkpoints, and drones from the Belana drone base.
@@ -874,6 +903,7 @@ forces:
     state: div_rbcxzz
     parent: mil_5xcap4
     type: border
+    arms: [party_guard, guard]
     names: {zh: 党卫队边境大队北方边境区队, en: Northern Frontier District of the Protection Squadron Border Command}
     aliases: {zh: [北方边境区队, 伊索卡边境区队], en: [Northern Frontier District, Isoka Frontier District]}
     founded: "2030.03"
@@ -891,8 +921,8 @@ forces:
         name: {zh: "恩贾基里沃·拉贝马纳纳", en: "Njakirivo Rabemanana"}
     motto: {zh: "林子里没有中立的村子", en: "In the forest no village is neutral"}
     honours:
-      - {zh: "血与土勋章三级（集体授予，2036，伊索卡边境清剿）", en: "Order of Blood and Soil, Third Class (conferred on the district, 2036, for the Isoka border sweeps)"}
-      - {zh: "党卫队骷髅戒指银戒（全体军官授予，2040）", en: "Death's Head Ring of the Protection Squadron, Silver Ring (conferred on all its officers, 2040)"}
+      - {order: ord_850564, grade: third_class, years: [2036], manner: {zh: "集体授予", en: "conferred on the district"}, note: {zh: "伊索卡边境清剿", en: "for the Isoka border sweeps"}}
+      - {order: ord_8srr40, grade: silver_ring, years: [2040], manner: {zh: "全体军官授予", en: "conferred on all its officers"}}
     equipment:
       zh: 山脊上的二十多座哨所和瞭望塔，越野巡逻车和骑骡巡逻队，警犬队，边境禁区的铁丝网和雷区，与空军共用的侦察无人机。
       en: Some twenty posts and watchtowers on the ridges, cross-country patrol vehicles and mule-borne patrols, dog teams, the wire and minefields of the border restricted zone, and reconnaissance drones shared with the air force.
@@ -904,6 +934,7 @@ forces:
     state: div_rbcxzz
     parent: mil_5xcap4
     type: border
+    arms: [party_guard, guard]
     names: {zh: 党卫队边境大队非军事区区队, en: Demilitarised Zone District of the Protection Squadron Border Command}
     aliases: {zh: [非军事区区队, 卡波拉边境区队], en: [Demilitarised Zone District, Kabola Frontier District]}
     founded: "2029.09"
@@ -921,8 +952,8 @@ forces:
         name: {zh: "哈里马赫法·托基哈雷纳", en: "Harimahefa Tokiharena"}
     motto: {zh: "过这道门要两份证书", en: "Two certificates to pass this gate"}
     honours:
-      - {zh: "血与土勋章二级（集体授予，2029，卡波拉边境冲突）", en: "Order of Blood and Soil, Second Class (conferred on the district, 2029, for the Kabola border clashes)"}
-      - {zh: "帝国功勋十字勋章三级（集体授予，2041）", en: "Merit Cross of the Reich, Third Class (conferred on the district, 2041)"}
+      - {order: ord_850564, grade: second_class, years: [2029], manner: {zh: "集体授予", en: "conferred on the district"}, note: {zh: "卡波拉边境冲突", en: "for the Kabola border clashes"}}
+      - {order: ord_81qxqr, grade: third_class, years: [2041], manner: {zh: "集体授予", en: "conferred on the district"}}
     equipment:
       zh: 西南公路上的贝拉纳边境检查站和三道卡口，边境禁区的巡逻车和警犬，铁丝网之间的巡逻道，血统证书和出境许可的查验室。
       en: The Belana border checkpoint and three barriers on the South-West Road, patrol vehicles and dogs for the border restricted zone, the patrol track between the wire fences, and the inspection rooms for lineage certificates and exit permits.
@@ -934,6 +965,8 @@ forces:
     state: div_rbcxzz
     parent: mil_dr5xgx
     type: air_command
+    arms: [air]
+    number: 1
     names: {zh: 帝国国防军空军第一航空联队, en: 1st Air Wing of the Reich Defence Force Air Force}
     aliases: {zh: [齐马罗沃第一航空联队, 空军第一航空联队], en: [Tsimarovan 1st Air Wing, 1st Air Wing of Tsimarovo]}
     founded: "2018.06"
@@ -952,8 +985,8 @@ forces:
         name: {zh: "安德里尼艾纳·沃希拉尼特拉", en: "Andriniaina Vohilanitra"}
     motto: {zh: "从高原的天空俯冲", en: "Diving from the highland sky"}
     honours:
-      - {zh: "血与土勋章三级（集体授予，2024）", en: "Order of Blood and Soil, Third Class (conferred on the wing, 2024)"}
-      - {zh: "帝国元首七十寿辰纪念章（集体授予，2045，七十架次飞越中轴大道）", en: "Reich Leader's Seventieth Birthday Medal (conferred on the wing, 2045, for the seventy sorties over the Central Axis)"}
+      - {order: ord_850564, grade: third_class, years: [2024], manner: {zh: "集体授予", en: "conferred on the wing"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "集体授予", en: "conferred on the wing"}, note: {zh: "七十架次飞越中轴大道", en: "for the seventy sorties over the Central Axis"}}
     equipment:
       zh: 十四架老式攻击机和六架武装直升机，帝国元首的专机和两架运输机，齐马罗沃雷达站，第一防空导弹营的阵地，跑道两端的高射炮。
       en: Fourteen old attack aircraft and six helicopter gunships, the Reich Leader's aircraft and two transports, the Tsimarovo radar station, the positions of the 1st Air-Defence Missile Battalion, and anti-aircraft guns at both ends of the runway.

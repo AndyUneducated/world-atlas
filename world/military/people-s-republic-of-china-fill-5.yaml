@@ -11,6 +11,8 @@ forces:
     state: "country:CN"
     parent: mil_e4kcge
     type: air_command
+    branch: air_force
+    arms: [air]
     names: {zh: "东部战区空军", en: "Eastern Theatre Air Force"}
     aliases: {zh: ["中国人民解放军东部战区空军"], en: ["PLA Eastern Theatre Air Force"]}
     founded: "2016.02"
@@ -40,6 +42,7 @@ forces:
     state: "country:CN"
     parent: mil_2ws167
     type: air_command
+    arms: [air]
     names: {zh: "东部战区空军上海基地", en: "Shanghai Base of the Eastern Theatre Air Force"}
     aliases: {zh: ["空军上海基地"], en: ["PLA Air Force Shanghai Base"]}
     founded: "2017.04"
@@ -63,6 +66,7 @@ forces:
     state: "country:CN"
     parent: mil_2ws167
     type: air_command
+    arms: [air]
     names: {zh: "东部战区空军福州基地", en: "Fuzhou Base of the Eastern Theatre Air Force"}
     aliases: {zh: ["空军福州基地"], en: ["PLA Air Force Fuzhou Base"]}
     founded: "2017.04"
@@ -86,6 +90,8 @@ forces:
     state: "country:CN"
     parent: mil_2ws167
     type: brigade
+    arms: [missile, air]
+    number: 3
     names: {zh: "东部战区空军地空导弹第 3 旅", en: "3rd Surface-to-Air Missile Brigade of the Eastern Theatre Air Force"}
     aliases: {zh: ["地空导弹第 3 旅"], en: ["3rd Surface-to-Air Missile Brigade"]}
     founded: "2017.04"
@@ -109,6 +115,7 @@ forces:
     state: "country:CN"
     parent: mil_e4kcge
     type: command
+    branch: army
     names: {zh: "东部战区陆军", en: "Eastern Theatre Ground Force"}
     aliases: {zh: ["中国人民解放军东部战区陆军"], en: ["PLA Eastern Theatre Ground Force"]}
     founded: "2016.02"
@@ -134,6 +141,7 @@ forces:
     state: "country:CN"
     parent: mil_bzqtkr
     type: brigade
+    arms: [coastal_defence, coastal]
     names: {zh: "东部战区陆军海防旅", en: "Coastal Defence Brigade of the Eastern Theatre Ground Force"}
     aliases: {zh: ["东部战区海防旅"], en: ["Eastern Theatre Coastal Defence Brigade"]}
     founded: "2017.04"
@@ -157,6 +165,8 @@ forces:
     state: "country:CN"
     parent: mil_bzqtkr
     type: brigade
+    arms: [infantry]
+    number: 1
     names: {zh: "东部战区陆军预备役第 1 旅", en: "1st Reserve Brigade of the Eastern Theatre Ground Force"}
     aliases: {zh: ["东部战区预备役第 1 旅"], en: ["Eastern Theatre 1st Reserve Brigade"]}
     founded: "2023.03"
@@ -180,6 +190,8 @@ forces:
     state: "country:CN"
     parent: mil_e4kcge
     type: army
+    branch: army
+    number: 71
     names: {zh: "陆军第 71 集团军", en: "71st Group Army"}
     aliases: {zh: ["第 71 集团军"], en: ["PLA 71st Group Army"]}
     founded: "2017.04"
@@ -205,6 +217,9 @@ forces:
     state: "country:CN"
     parent: mil_vh0sjm
     type: brigade
+    arms: [combined_arms]
+    number: 2
+    charge: shield_sword
     names: {zh: "陆军第 71 集团军重型合成第 2 旅", en: "2nd Heavy Combined-Arms Brigade, 71st Group Army"}
     aliases: {zh: ["重型合成第 2 旅"], en: ["2nd Heavy Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -228,6 +243,9 @@ forces:
     state: "country:CN"
     parent: mil_vh0sjm
     type: brigade
+    arms: [combined_arms]
+    number: 179
+    charge: swords
     names: {zh: "陆军第 71 集团军合成第 179 旅", en: "179th Combined-Arms Brigade, 71st Group Army"}
     aliases: {zh: ["合成第 179 旅"], en: ["179th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -253,6 +271,8 @@ forces:
     state: "country:CN"
     parent: mil_vh0sjm
     type: brigade
+    arms: [amphibious]
+    number: 178
     names: {zh: "陆军第 71 集团军两栖合成第 178 旅", en: "178th Amphibious Combined-Arms Brigade, 71st Group Army"}
     aliases: {zh: ["两栖合成第 178 旅"], en: ["178th Amphibious Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -276,6 +296,8 @@ forces:
     state: "country:CN"
     parent: mil_e4kcge
     type: army
+    branch: army
+    number: 72
     names: {zh: "陆军第 72 集团军", en: "72nd Group Army"}
     aliases: {zh: ["第 72 集团军"], en: ["PLA 72nd Group Army"]}
     founded: "2017.04"
@@ -301,6 +323,8 @@ forces:
     state: "country:CN"
     parent: mil_kyaxj4
     type: brigade
+    arms: [amphibious]
+    number: 124
     names: {zh: "陆军第 72 集团军两栖合成第 124 旅", en: "124th Amphibious Combined-Arms Brigade, 72nd Group Army"}
     aliases: {zh: ["两栖合成第 124 旅"], en: ["124th Amphibious Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -324,6 +348,9 @@ forces:
     state: "country:CN"
     parent: mil_kyaxj4
     type: brigade
+    arms: [combined_arms]
+    number: 10
+    charge: swords
     names: {zh: "陆军第 72 集团军合成第 10 旅", en: "10th Combined-Arms Brigade, 72nd Group Army"}
     aliases: {zh: ["合成第 10 旅"], en: ["10th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -347,6 +374,9 @@ forces:
     state: "country:CN"
     parent: mil_kyaxj4
     type: brigade
+    arms: [combined_arms]
+    number: 90
+    charge: shield_sword
     names: {zh: "陆军第 72 集团军合成第 90 旅", en: "90th Combined-Arms Brigade, 72nd Group Army"}
     aliases: {zh: ["合成第 90 旅"], en: ["90th Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -370,6 +400,8 @@ forces:
     state: "country:CN"
     parent: mil_yk6j7d
     type: army
+    branch: army
+    number: 74
     names: {zh: "陆军第 74 集团军", en: "74th Group Army"}
     aliases: {zh: ["第 74 集团军"], en: ["PLA 74th Group Army"]}
     founded: "2017.04"
@@ -385,7 +417,7 @@ forces:
         name: {zh: "杨振邦", en: "Yang Zhenbang"}
     motto: {zh: "南国利剑，闻令即出", en: "Sword of the south, drawn at the word"}
     honours:
-      - {zh: "集体一等功（2041，西江特大洪水救援）", en: "First-Class Merit, collective (2041, the great West River flood)"}
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
     equipment:
       zh: "六个合成旅（其中两个两栖合成旅），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。"
       en: "Six combined-arms brigades (two of them amphibious), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade."
@@ -397,6 +429,9 @@ forces:
     state: "country:CN"
     parent: mil_7t72tc
     type: brigade
+    arms: [amphibious]
+    number: 1
+    charge: swords
     names: {zh: "陆军第 74 集团军两栖合成第 1 旅", en: "1st Amphibious Combined-Arms Brigade, 74th Group Army"}
     aliases: {zh: ["两栖合成第 1 旅"], en: ["1st Amphibious Combined-Arms Brigade"]}
     founded: "2017.04"
@@ -410,7 +445,7 @@ forces:
         name: {zh: "林诗韵", en: "Lin Shiyun"}
     motto: {zh: "下水不急，上岸不停", en: "Never hurried into the water, never halted on the shore"}
     honours:
-      - {zh: "集体二等功（2041，西江特大洪水救援）", en: "Second-Class Merit, collective (2041, the great West River flood)"}
+      - {order: ord_2dgk7m, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
     equipment:
       zh: "四个两栖合成营、一个两栖侦察营、一个火力营、一个防空营和一个勤务保障营，两栖突击车和两栖步兵战车约二百六十辆，以及一个自己的水文气象分队。"
       en: "Four amphibious combined-arms battalions, an amphibious reconnaissance battalion, a fire support battalion, an air-defence battalion and a service support battalion, with about 260 amphibious assault vehicles and infantry fighting vehicles, and a hydrographic and weather detachment of its own."
@@ -422,6 +457,8 @@ forces:
     state: "country:CN"
     parent: mil_7t72tc
     type: brigade
+    arms: [amphibious]
+    number: 125
     names: {zh: "陆军第 74 集团军两栖合成第 125 旅", en: "125th Amphibious Combined-Arms Brigade, 74th Group Army"}
     aliases: {zh: ["两栖合成第 125 旅"], en: ["125th Amphibious Combined-Arms Brigade"]}
     founded: "2017.04"

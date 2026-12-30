@@ -9,6 +9,8 @@ forces:
   - id: mil_8xne93
     state: div_xrstms
     type: army
+    branch: army
+    union: bloc:ilmara
     names: {zh: "联盟东部军", en: "Union Eastern Army"}
     founded: "2019.10"
     hq: poi_zmj055
@@ -42,7 +44,7 @@ forces:
         name: {zh: "丹·盖尔布兰德森", en: "Daan Gerbrandsen"}
     motto: {zh: "平地上，我们就是山", en: "On the plain, we are the hills"}
     honours:
-      - {zh: "堤坝十字（集体，2039，二月风暴守堤）", en: "Dike Cross (collective, 2039; the dikes in the February storm)"}
+      - {order: ord_qz08xz, years: [2039], manner: {zh: "集体", en: collective}, note: {zh: "二月风暴守堤", en: "the dikes in the February storm"}}
     ranks:
       - {zh: "列兵", en: "Private"}
       - {zh: "上等兵", en: "Lance Corporal"}
@@ -70,12 +72,15 @@ forces:
       en: "About 90 main battle tanks, 250 infantry fighting vehicles, 110 unmanned combat vehicles (a company in every armoured and mechanised battalion), 36 rocket launchers, 24 land-based missile launchers, an engineer bridging detachment and two thousand sets of dike-repair gear."
     notes:
       zh: "东部军管着共和国境内的四个联盟陆军旅，一万两千五百人，司令部在斯滕堡城墙门区那栋石头楼的里进，旧要塞已经让给了游客。它在作战上听设在联盟区的[[mil_161dbn]]指挥，演习和值班由[[mil_0bqn23]]排定，西边的同级单位是[[mil_smfhnc]]；补给走[[mil_nspkpq]]的铁路仓库。2019 年《西尼拉海条约》签字以后，原共和国陆军的三个旅换了臂章，法尔肯诺德并进来两个营，2027 年起又有了雷冯的志愿兵，如今官兵里共和国人约占一半，点名用两种语言，骂人用三种。全岛最平的地方无险可守，它的本事是机动和铁路：命令下达四十八小时以内，任何一个旅都要能在本岛另一头下车。二月风暴那年它有六千人在堤上，从此水利总署的汛期值班表上固定留着它的一个座位。现任司令是[[per_jmnx7w]]。"
-      en: "The Eastern Army runs the four Union land brigades in the republic, 12,500 people, from the inner part of a stone building in Steenborg's Rampart Gate District; the old fortress has been left to the tourists. It answers for operations to the [[mil_161dbn]] in the Union District, takes its exercise and duty calendar from the [[mil_0bqn23]], has the [[mil_smfhnc]] as its opposite number and is supplied from the rail depots of the [[mil_nspkpq]]. After the Treaty of Sinilahe in 2019 the three brigades of the old national army changed their sleeve badges, two battalions came in from Valkenoord, and from 2027 volunteers arrived from Revon; today about half its people are citizens of the republic, the roll is called in two languages and the swearing is done in three. The flattest country on the island offers nothing to hide behind, so its craft is movement and the railway, and within forty-eight hours of an order any brigade must be stepping off the train at the other end of the island. In the year of the February storm it had six thousand people on the dikes, and since then the Water Authority has kept a chair for it in the flood-season duty room. Its commander is [[per_jmnx7w]]."
+      en: "The Eastern Army runs the four Union land brigades in the republic, {{force.strength}} people, from the inner part of a stone building in Steenborg's Rampart Gate District; the old fortress has been left to the tourists. It answers for operations to the [[mil_161dbn]] in the Union District, takes its exercise and duty calendar from the [[mil_0bqn23]], has the [[mil_smfhnc]] as its opposite number and is supplied from the rail depots of the [[mil_nspkpq]]. After the Treaty of Sinilahe in 2019 the three brigades of the old national army changed their sleeve badges, two battalions came in from Valkenoord, and from 2027 volunteers arrived from Revon; today about half its people are citizens of the republic, the roll is called in two languages and the swearing is done in three. The flattest country on the island offers nothing to hide behind, so its craft is movement and the railway, and within forty-eight hours of an order any brigade must be stepping off the train at the other end of the island. In the year of the February storm it had six thousand people on the dikes, and since then the Water Authority has kept a chair for it in the flood-season duty room. Its commander is [[per_jmnx7w]]."
 
   - id: mil_ypt38h
     state: div_xrstms
     parent: mil_8xne93
     type: brigade
+    arms: [armour]
+    number: 4
+    charge: gauntlet
     names: {zh: "联盟第4装甲旅", en: "Union 4th Armoured Brigade"}
     aliases: {zh: ["联盟第 4 装甲旅"]}
     founded: "2019.10"
@@ -104,6 +109,9 @@ forces:
     state: div_xrstms
     parent: mil_ypt38h
     type: battalion
+    arms: [armour]
+    number: 41
+    charge: tank
     names: {zh: "联盟第41装甲营", en: "Union 41st Armoured Battalion"}
     aliases: {zh: ["联盟第 41 装甲营"]}
     founded: "2019.10"
@@ -124,12 +132,14 @@ forces:
       en: "44 main battle tanks, 14 infantry fighting vehicles, a company of 12 unmanned combat vehicles and four recovery tanks."
     notes:
       zh: "第 41 装甲营驻斯滕堡城北，三个坦克连、一个无人战斗车连和一个支援连，九百五十人。新车长头一个月不许开炮，只坐在车库里听发动机，听出哪一缸不对才算入门，这个规矩是共和国陆军时代一位机修上士留下来的。营里每星期一轮着做四国的饭，轮到雷冯周的黑麦粥，剩得最多。2045 年它在海德坎普第一次用一个人带四辆无人战斗车完成夜间渡河，裁判组为该给谁记分争了两天。营长是[[per_cm4xws]]。"
-      en: "The 41st Armoured Battalion is stationed in the north of Steenborg: three tank companies, a company of unmanned combat vehicles and a support company, 950 people. For their first month new tank commanders are not allowed to fire; they sit in the garage listening to engines, and only when they can tell which cylinder is wrong are they let in, a rule left by a staff sergeant fitter of the old national army. On Mondays the cookhouse takes the four countries in turn, and most is left over in the week of Revon's rye porridge. At Heidekamp in 2045 it was the first unit to cross a river at night with one person leading four unmanned vehicles, and the umpires argued for two days over who should get the points. The commanding officer is [[per_cm4xws]]."
+      en: "The 41st Armoured Battalion is stationed in the north of Steenborg: three tank companies, a company of unmanned combat vehicles and a support company, {{force.strength}} people. For their first month new tank commanders are not allowed to fire; they sit in the garage listening to engines, and only when they can tell which cylinder is wrong are they let in, a rule left by a staff sergeant fitter of the old national army. On Mondays the cookhouse takes the four countries in turn, and most is left over in the week of Revon's rye porridge. At Heidekamp in 2045 it was the first unit to cross a river at night with one person leading four unmanned vehicles, and the umpires argued for two days over who should get the points. The commanding officer is [[per_cm4xws]]."
 
   - id: mil_56d3f3
     state: div_xrstms
     parent: mil_ypt38h
     type: battalion
+    arms: [armour]
+    number: 42
     names: {zh: "联盟第42装甲营", en: "Union 42nd Armoured Battalion"}
     aliases: {zh: ["联盟第 42 装甲营"]}
     founded: "2019.12"
@@ -156,6 +166,9 @@ forces:
     state: div_xrstms
     parent: mil_8xne93
     type: brigade
+    arms: [mechanised]
+    number: 5
+    charge: spearhead
     names: {zh: "联盟第5机械化旅", en: "Union 5th Mechanised Brigade"}
     aliases: {zh: ["联盟第 5 机械化旅"]}
     founded: "2019.12"
@@ -184,6 +197,8 @@ forces:
     state: div_xrstms
     parent: mil_nmrha4
     type: battalion
+    arms: [mechanised]
+    number: 51
     names: {zh: "联盟第51机械化营", en: "Union 51st Mechanised Battalion"}
     aliases: {zh: ["联盟第 51 机械化营"]}
     founded: "2019.12"
@@ -210,6 +225,9 @@ forces:
     state: div_xrstms
     parent: mil_nmrha4
     type: battalion
+    arms: [mechanised]
+    number: 52
+    charge: tank_swords
     names: {zh: "联盟第52机械化营", en: "Union 52nd Mechanised Battalion"}
     aliases: {zh: ["联盟第 52 机械化营"]}
     founded: "2020.03"
@@ -236,6 +254,9 @@ forces:
     state: div_xrstms
     parent: mil_8xne93
     type: brigade
+    arms: [mechanised]
+    number: 6
+    charge: oak
     names: {zh: "联盟第6机械化旅", en: "Union 6th Mechanised Brigade"}
     aliases: {zh: ["联盟第 6 机械化旅"]}
     founded: "2020.03"
@@ -264,6 +285,8 @@ forces:
     state: div_xrstms
     parent: mil_4kq1rx
     type: battalion
+    arms: [mechanised]
+    number: 61
     names: {zh: "联盟第61机械化营", en: "Union 61st Mechanised Battalion"}
     aliases: {zh: ["联盟第 61 机械化营"]}
     founded: "2020.03"
@@ -290,6 +313,9 @@ forces:
     state: div_xrstms
     parent: mil_4kq1rx
     type: battalion
+    arms: [mechanised]
+    number: 62
+    charge: tank_swords
     names: {zh: "联盟第62机械化营", en: "Union 62nd Mechanised Battalion"}
     aliases: {zh: ["联盟第 62 机械化营"]}
     founded: "2020.06"
@@ -306,7 +332,7 @@ forces:
         name: {zh: "劳伦斯·范奥德胡克", en: "Laurens van Oudehoek"}
     motto: {zh: "堤没有破", en: "The dike held"}
     honours:
-      - {zh: "堤坝十字（集体，2039，外堤两夜）", en: "Dike Cross (collective, 2039; two nights on the outer dike)"}
+      - {order: ord_qz08xz, years: [2039], manner: {zh: "集体", en: collective}, note: {zh: "外堤两夜", en: "two nights on the outer dike"}}
     equipment:
       zh: "履带式步兵战车四十四辆，无人战斗车十六辆，两栖运输车二十八辆，移动水泵十二台，沙袋机四台。"
       en: "44 tracked infantry fighting vehicles, 16 unmanned combat vehicles, 28 amphibious carriers, 12 mobile pumps and four sandbagging machines."
@@ -318,6 +344,9 @@ forces:
     state: div_xrstms
     parent: mil_8xne93
     type: brigade
+    arms: [missile, artillery]
+    number: 7
+    charge: cannon
     names: {zh: "联盟第7炮兵导弹旅", en: "Union 7th Artillery and Missile Brigade"}
     aliases: {zh: ["联盟第 7 炮兵导弹旅"]}
     founded: "2021.05"
@@ -346,6 +375,8 @@ forces:
     state: div_xrstms
     parent: mil_0g943a
     type: battalion
+    arms: [artillery, missile]
+    number: 71
     names: {zh: "联盟第71火箭炮营", en: "Union 71st Rocket Artillery Battalion"}
     aliases: {zh: ["联盟第 71 火箭炮营"]}
     founded: "2021.05"
@@ -372,6 +403,8 @@ forces:
     state: div_xrstms
     parent: mil_0g943a
     type: battalion
+    arms: [missile]
+    number: 72
     names: {zh: "联盟第72导弹营", en: "Union 72nd Missile Battalion"}
     aliases: {zh: ["联盟第 72 导弹营"]}
     founded: "2028.04"
@@ -397,6 +430,9 @@ forces:
   - id: mil_3d0wqj
     state: div_xrstms
     type: command
+    branch: cyber_force
+    arms: [signals]
+    union: bloc:ilmara
     names: {zh: "联盟网络与无人系统司令部", en: "Union Cyber and Unmanned Systems Command"}
     founded: "2026.10"
     hq: poi_vjnv7t
@@ -446,12 +482,14 @@ forces:
       en: "About 460 reconnaissance and strike drones, 94 unmanned surface vessels, 60 mobile electronic warfare vehicles, two cyber defence halls that back each other up, and a training range that simulates the network of an entire city."
     notes:
       zh: "网络与无人系统司令部 2026 年设在斯万布鲁格，为的是离大学近，六千四百人管着联盟的网络防御、电磁战、无人机、无人艇和一间专门找自己毛病的实验室。它直接听[[mil_161dbn]]指挥，情报来自[[mil_dxsnbs]]，大型无人作战飞机则归法尔肯诺德的[[mil_5w1qvh]]，两家为谁管哪一种飞行器吵过三年，最后以翼展十米为界。2043 年卡斯特里亚的监控软件被揭露以后，议会给它加了一条：任何能自己选目标的系统，都要有一个叫得出名字的军官签字，理由必须写成别人可以检查的证明，这正是[[poi_cbs4x8]]一派数学家的主张。门不对外开，联盟日那天食堂和无人机操场例外。司令是[[per_07k9yn]]，顾问里有一位专管法律和伦理的雷冯人。"
-      en: "The command was set up at Swaanbrugge in 2026 to be close to the university. Its 6,400 people run the Union's cyber defence, electronic warfare, drones and unmanned boats, together with a laboratory whose whole purpose is to find fault with them. It answers directly to the [[mil_161dbn]] and gets its intelligence from the [[mil_dxsnbs]]. The large unmanned combat aircraft belong to the [[mil_5w1qvh]] in Valkenoord; the two argued for three years over who should have what and settled on a wingspan of ten metres. After the Kastrian surveillance software came to light in 2043, parliament added a rule: any system able to choose a target needs the signature of an officer with a name, whose reasons must be written as a proof that others can check, which is exactly what the mathematicians of the [[poi_cbs4x8]] had been asking for. Its doors stay shut to the public except on Union Day, when the canteen and the drone field are open. The commander is [[per_07k9yn]], and among the advisers is a Revonian who deals only with law and ethics."
+      en: "The command was set up at Swaanbrugge in 2026 to be close to the university. Its {{force.strength}} people run the Union's cyber defence, electronic warfare, drones and unmanned boats, together with a laboratory whose whole purpose is to find fault with them. It answers directly to the [[mil_161dbn]] and gets its intelligence from the [[mil_dxsnbs]]. The large unmanned combat aircraft belong to the [[mil_5w1qvh]] in Valkenoord; the two argued for three years over who should have what and settled on a wingspan of ten metres. After the Kastrian surveillance software came to light in 2043, parliament added a rule: any system able to choose a target needs the signature of an officer with a name, whose reasons must be written as a proof that others can check, which is exactly what the mathematicians of the [[poi_cbs4x8]] had been asking for. Its doors stay shut to the public except on Union Day, when the canteen and the drone field are open. The commander is [[per_07k9yn]], and among the advisers is a Revonian who deals only with law and ethics."
 
   - id: mil_pzr3gp
     state: div_xrstms
     parent: mil_3d0wqj
     type: other
+    arms: [cyber, signals]
+    charge: portcullis
     names: {zh: "联盟网络防御中心", en: "Union Cyber Defence Centre"}
     founded: "2019.11"
     hq_in: div_w85wzt
@@ -478,6 +516,8 @@ forces:
     state: div_xrstms
     parent: mil_3d0wqj
     type: regiment
+    arms: [cyber]
+    charge: radar
     names: {zh: "联盟电磁战团", en: "Union Electronic Warfare Regiment"}
     founded: "2022.02"
     hq: poi_315qz6
@@ -505,6 +545,9 @@ forces:
     state: div_xrstms
     parent: mil_3d0wqj
     type: regiment
+    arms: [drone, air]
+    number: 1
+    charge: drone
     names: {zh: "联盟第1无人机联队", en: "Union 1st Unmanned Air Wing"}
     aliases: {zh: ["联盟第 1 无人机联队"]}
     founded: "2025.04"
@@ -527,12 +570,15 @@ forces:
       en: "48 medium reconnaissance drones, 320 small swarm drones, 24 silent glider drones, and six live falcons kept jointly with the test range."
     notes:
       zh: "第 1 无人机联队驻在埃尔曾霍尔斯特的隼原区，九百八十人里真正叫飞行员的不到一百，其余是机务、数据员和管隼的人。跑道上最管用的仍是活隼，六只隼同试飞场合养，有编号、有口粮、有休假，每年考核一次。2045 年集群夜航像一万只蚊子，居民把枕头寄到国防部，联队从此晚上九点以后只飞滑翔机。它给东部军和水利总署看地形，也替林业公司找过火点，数据三天后自动删去人脸和车牌。新飞行员的第一课是绕开一只充气的牛，那只牛补过四十多次，联队的非正式徽章就是它。联队长是[[per_m48m2e]]。"
-      en: "The 1st Unmanned Air Wing is stationed on Elzenhorst's Falcon Field. Of its 980 people fewer than a hundred are called pilots; the rest are fitters, data staff and falconers. Nothing keeps the runway clear like a live falcon, and the six that the wing keeps jointly with the test range have service numbers, rations, leave and an annual assessment. In 2045 its swarms sounded at night like ten thousand mosquitoes, the neighbours posted their pillows to the Ministry of Defence, and since then only gliders fly after nine. It surveys ground for the Eastern Army and the Water Authority and looks for hot spots for the forestry companies, and faces and number plates are wiped from its data after three days. A new pilot's first lesson is to steer round an inflatable cow. The cow has been patched more than forty times and is the wing's unofficial badge. The wing commander is [[per_m48m2e]]."
+      en: "The 1st Unmanned Air Wing is stationed on Elzenhorst's Falcon Field. Of its {{force.strength}} people fewer than a hundred are called pilots; the rest are fitters, data staff and falconers. Nothing keeps the runway clear like a live falcon, and the six that the wing keeps jointly with the test range have service numbers, rations, leave and an annual assessment. In 2045 its swarms sounded at night like ten thousand mosquitoes, the neighbours posted their pillows to the Ministry of Defence, and since then only gliders fly after nine. It surveys ground for the Eastern Army and the Water Authority and looks for hot spots for the forestry companies, and faces and number plates are wiped from its data after three days. A new pilot's first lesson is to steer round an inflatable cow. The cow has been patched more than forty times and is the wing's unofficial badge. The wing commander is [[per_m48m2e]]."
 
   - id: mil_93g2qy
     state: div_xrstms
     parent: mil_3d0wqj
     type: regiment
+    arms: [drone, air]
+    number: 2
+    charge: eye
     names: {zh: "联盟第2无人机联队", en: "Union 2nd Unmanned Air Wing"}
     aliases: {zh: ["联盟第 2 无人机联队"]}
     founded: "2034.09"
@@ -561,6 +607,8 @@ forces:
     state: div_xrstms
     parent: mil_3d0wqj
     type: flotilla
+    arms: [drone]
+    charge: waves
     names: {zh: "联盟无人艇联队", en: "Union Unmanned Surface Vessel Wing"}
     founded: "2031.06"
     hq: poi_8n78jw
@@ -588,6 +636,8 @@ forces:
     state: div_xrstms
     parent: mil_3d0wqj
     type: other
+    arms: [cyber]
+    charge: chip
     names: {zh: "联盟人工智能作战实验室", en: "Union AI Warfare Laboratory"}
     founded: "2037.02"
     hq: poi_wksj4r
@@ -608,11 +658,15 @@ forces:
       en: "A simulated command post for three hundred, forty trial robots of various origins, a computing hall cut off from every network and a wall covered with failures."
     notes:
       zh: "人工智能作战实验室借用斯万布鲁格的[[poi_wksj4r]]，四百五十人里军人不到一半。它不造武器，专门替别人的武器挑毛病：部队想用的每一套会作决定的系统，都要先在这里被骗一遍，骗得动就退回去。2043 年以后，每个项目还要过一道外行评审，评审组里有牧师、护士和一位养蜂人，听不懂就不批，十个项目里平均退回四个。院墙那边的[[poi_t7tjxe]]有人签名拒绝同它来往，也有人每星期三来上班，两拨人中午在同一家汤馆排队。走廊里那面墙记着历次失败，最有名的一条是把演习裁判的白旗认成了敌军的床单。主任是[[per_verf9m]]。"
-      en: "The laboratory borrows the [[poi_wksj4r]] at Swaanbrugge, and fewer than half of its 450 people are soldiers. It builds no weapons and picks holes in other people's: every system the forces want to use that makes decisions must first be tricked here, and if it can be tricked it goes back. Since 2043 each project must also pass a panel of lay people, among them a minister of the church, a nurse and a beekeeper; what they cannot follow is not approved, and on average four in ten are sent back. Over the wall, at the [[poi_t7tjxe]], some have signed a refusal to deal with it and others come to work in it every Wednesday, and at noon both queue at the same soup kitchen. The corridor wall records its failures, the best known being the time a system took an umpire's white flag for the enemy's bedsheet. The director is [[per_verf9m]]."
+      en: "The laboratory borrows the [[poi_wksj4r]] at Swaanbrugge, and fewer than half of its {{force.strength}} people are soldiers. It builds no weapons and picks holes in other people's: every system the forces want to use that makes decisions must first be tricked here, and if it can be tricked it goes back. Since 2043 each project must also pass a panel of lay people, among them a minister of the church, a nurse and a beekeeper; what they cannot follow is not approved, and on average four in ten are sent back. Over the wall, at the [[poi_t7tjxe]], some have signed a refusal to deal with it and others come to work in it every Wednesday, and at noon both queue at the same soup kitchen. The corridor wall records its failures, the best known being the time a system took an umpire's white flag for the enemy's bedsheet. The director is [[per_verf9m]]."
 
   - id: mil_1g6tyk
     state: div_xrstms
     type: fleet
+    branch: navy
+    number: 3
+    union: bloc:ilmara
+    charge: anchor
     names: {zh: "联盟第3舰队", en: "Union 3rd Fleet"}
     aliases: {zh: ["联盟第 3 舰队"]}
     founded: "2019.09"
@@ -671,6 +725,8 @@ forces:
     state: div_xrstms
     parent: mil_1g6tyk
     type: flotilla
+    number: 31
+    charge: ship
     names: {zh: "联盟第31巡逻舰支队", en: "Union 31st Patrol Flotilla"}
     aliases: {zh: ["联盟第 31 巡逻舰支队"]}
     founded: "2019.09"
@@ -699,6 +755,8 @@ forces:
     state: div_xrstms
     parent: mil_1g6tyk
     type: flotilla
+    number: 32
+    charge: sea_mine
     names: {zh: "联盟第32扫雷支队", en: "Union 32nd Mine Countermeasures Flotilla"}
     aliases: {zh: ["联盟第 32 扫雷支队"]}
     founded: "2019.11"
@@ -717,7 +775,7 @@ forces:
         name: {zh: "塔维·里海宁", en: "Taavi Riihenen"}
     motto: {zh: "走得慢，看得清", en: "Go slowly, see clearly"}
     honours:
-      - {zh: "和平使命奖章（集体，2023，安巴罗航道扫雷）", en: "Peace Mission Medal (collective, 2023; clearing the Ambaro channel)"}
+      - {order: ord_0zw65c, years: [2023], manner: {zh: "集体", en: collective}, note: {zh: "安巴罗航道扫雷", en: "clearing the Ambaro channel"}}
     equipment:
       zh: "木壳猎雷艇六艘、复合材料扫雷艇六艘、猎雷无人艇十艘，潜水排雷分队四十人。"
       en: "Six wooden-hulled minehunters, six composite minesweepers, ten unmanned minehunting craft and a clearance diving team of forty."
@@ -729,6 +787,8 @@ forces:
     state: div_xrstms
     parent: mil_1g6tyk
     type: flotilla
+    arms: [missile]
+    number: 33
     names: {zh: "联盟第33导弹艇支队", en: "Union 33rd Missile Boat Flotilla"}
     aliases: {zh: ["联盟第 33 导弹艇支队"]}
     founded: "2023.05"
@@ -757,6 +817,8 @@ forces:
     state: div_xrstms
     parent: mil_1g6tyk
     type: garrison
+    arms: [naval]
+    charge: castle
     names: {zh: "红崖基地守备队", en: "Roodeklif Base Garrison"}
     founded: "2019.09"
     hq: poi_b32btb
@@ -778,12 +840,14 @@ forces:
       en: "Eight patrol boats, four harbour tugs, two coastal radars, a fireboat and 12 dogs."
     notes:
       zh: "守备队管着红崖海军基地的灰门、码头、弹药库和消防船，九百五十人里有三分之一是文职，守门、开吊机、修水管。基地 1921 年由共和国海军建成，城墙还是更早的海防炮台，涨潮时海水能漫到最下面一排射击孔。它和白门里的海岸警卫队共用一条进港航道、一座加油码头和一口老锅炉，热水账年年要谈。鳕鱼之冬那九天，守备队的任务是不让任何一艘灰船解缆，也不让记者翻墙，第六天有个记者真翻了过来，队长[[per_vvgsvh]]给了他一条毯子和一碗汤，再从正门送出去。"
-      en: "The garrison runs the grey gate, the quays, the magazines and the fireboat of Roodeklif Naval Base, and a third of its 950 people are civilians who mind doors, drive cranes and mend pipes. The base was built by the republic's navy in 1921 inside older coastal batteries, and at high tide the sea still reaches the lowest row of gunports. With the Coast Guard behind the white gate it shares one entrance channel, one fuelling jetty and one old boiler, and the bill for hot water has to be argued out every year. In the nine days of the Cod Winter its job was to see that no grey ship cast off and that no reporter climbed the wall. On the sixth day one did. [[per_vvgsvh]], who commands the garrison and was then its deputy, gave him a blanket and a bowl of soup and saw him out through the front gate."
+      en: "The garrison runs the grey gate, the quays, the magazines and the fireboat of Roodeklif Naval Base, and a third of its {{force.strength}} people are civilians who mind doors, drive cranes and mend pipes. The base was built by the republic's navy in 1921 inside older coastal batteries, and at high tide the sea still reaches the lowest row of gunports. With the Coast Guard behind the white gate it shares one entrance channel, one fuelling jetty and one old boiler, and the bill for hot water has to be argued out every year. In the nine days of the Cod Winter its job was to see that no grey ship cast off and that no reporter climbed the wall. On the sixth day one did. [[per_vvgsvh]], who commands the garrison and was then its deputy, gave him a blanket and a bowl of soup and saw him out through the front gate."
 
   - id: mil_fyaqtx
     state: div_xrstms
     parent: mil_1g6tyk
     type: garrison
+    arms: [naval]
+    charge: tower
     names: {zh: "布滕港基地守备队", en: "Butenhaven Base Garrison"}
     founded: "2020.02"
     hq: poi_m93hgx
@@ -833,7 +897,7 @@ forces:
     titles:
       - {zh: "守堤卫队（1850 年国民议会授予）", en: "Guard of the Dike (title granted by the People's Council, 1850)"}
     honours:
-      - {zh: "堤坝十字（集体，1849，前身守堤市民卫队）", en: "Dike Cross (collective, 1849; awarded to its forerunner, the citizens' guard of the dike)"}
+      - {order: ord_qz08xz, years: [1849], manner: {zh: "集体", en: collective}, note: {zh: "前身守堤市民卫队", en: "awarded to its forerunner, the citizens' guard of the dike"}}
     ranks:
       - {zh: "列兵", en: "Private"}
       - {zh: "上等兵", en: "Lance Corporal"}
@@ -867,6 +931,8 @@ forces:
     state: div_xrstms
     parent: mil_892xnz
     type: battalion
+    arms: [guard]
+    charge: portcullis
     names: {zh: "议会警卫营", en: "Parliament Guard Battalion"}
     founded: "1850.03"
     hq_in: div_6q1n2p
@@ -893,6 +959,8 @@ forces:
     state: div_xrstms
     parent: mil_892xnz
     type: battalion
+    arms: [guard]
+    charge: helmet
     names: {zh: "总统府仪仗营", en: "Presidential Colour Battalion"}
     founded: "1922.03"
     hq: poi_jt017a
@@ -919,6 +987,7 @@ forces:
   - id: mil_vzbp8b
     state: div_xrstms
     type: coast_guard
+    charge: anchor
     names: {zh: "共和国海岸警卫队", en: "Coast Guard of the Republic"}
     founded: "1921.05"
     hq: bld_n9knrm
@@ -941,7 +1010,7 @@ forces:
         name: {zh: "约汉·范德蒙特", en: "Johan van der Munte"}
     motto: {zh: "先救人，再问旗", en: "Rescue first, ask about the flag later"}
     honours:
-      - {zh: "海上救生奖章（集体，2041）", en: "Union Sea Rescue Medal (collective, 2041)"}
+      - {order: ord_33h877, years: [2041], manner: {zh: "集体", en: collective}}
     ranks:
       - {zh: "水兵", en: "Seaman"}
       - {zh: "上等水兵", en: "Leading Seaman"}
@@ -975,6 +1044,8 @@ forces:
     state: div_xrstms
     parent: mil_vzbp8b
     type: flotilla
+    arms: [guard, coastal]
+    charge: waves
     names: {zh: "河口警卫区队", en: "Estuary Coast Guard District"}
     founded: "1921.05"
     hq: poi_n53z3m
@@ -1004,6 +1075,8 @@ forces:
     state: div_xrstms
     parent: mil_vzbp8b
     type: flotilla
+    arms: [guard, coastal]
+    charge: lighthouse
     names: {zh: "东岸警卫区队", en: "East Coast Guard District"}
     founded: "1921.05"
     hq_in: div_wzw5q0
@@ -1032,6 +1105,8 @@ forces:
     state: div_xrstms
     parent: mil_vzbp8b
     type: flotilla
+    arms: [guard, coastal]
+    charge: shipwheel
     names: {zh: "南岸警卫区队", en: "South Coast Guard District"}
     founded: "1953.03"
     hq: poi_4b3fjm
@@ -1061,6 +1136,8 @@ forces:
     state: div_xrstms
     parent: mil_vzbp8b
     type: other
+    arms: [air, coastal, guard]
+    charge: rotor
     names: {zh: "共和国海岸警卫航空队", en: "Republic's Coast Guard Air Wing"}
     founded: "1968.04"
     hq: poi_15rbrt
@@ -1078,7 +1155,7 @@ forces:
         name: {zh: "伊珀·哈芬", en: "Jippe Havving"}
     motto: {zh: "绳子放下去，就不空着上来", en: "The line never comes up empty"}
     honours:
-      - {zh: "海上救生奖章（集体，2039）", en: "Union Sea Rescue Medal (collective, 2039)"}
+      - {order: ord_33h877, years: [2039], manner: {zh: "集体", en: collective}}
     equipment:
       zh: "重型搜救直升机五架，轻型直升机四架，长航时巡逻无人机十二架，移动油车三辆。"
       en: "Five heavy search-and-rescue helicopters, four light helicopters, 12 long-endurance patrol drones and three mobile fuel trucks."
@@ -1089,6 +1166,7 @@ forces:
   - id: mil_btftyg
     state: div_xrstms
     type: militia
+    charge: windmill
     names: {zh: "共和国后备军", en: "Reserve Army of the Republic"}
     founded: "1996.07"
     hq: bld_s9xtv6
@@ -1109,7 +1187,7 @@ forces:
         name: {zh: "尤利阿·洪登曼", en: "Julia Hondenman"}
     motto: {zh: "星期一还要上班", en: "Back at work on Monday"}
     honours:
-      - {zh: "堤坝十字（集体，2039）", en: "Dike Cross (collective, 2039)"}
+      - {order: ord_qz08xz, years: [2039], manner: {zh: "集体", en: collective}}
     ranks:
       - {zh: "列兵", en: "Private"}
       - {zh: "上等兵", en: "Lance Corporal"}
@@ -1143,6 +1221,8 @@ forces:
     state: div_xrstms
     parent: mil_btftyg
     type: district
+    branch: reserve
+    charge: bridge
     names: {zh: "河口后备区", en: "Estuary Reserve District"}
     founded: "1996.07"
     hq: poi_mjnysx
@@ -1172,6 +1252,8 @@ forces:
     state: div_xrstms
     parent: mil_btftyg
     type: district
+    branch: reserve
+    charge: windmill
     names: {zh: "平原后备区", en: "Plains Reserve District"}
     founded: "1996.07"
     hq_in: div_sex7t4
@@ -1200,6 +1282,8 @@ forces:
     state: div_xrstms
     parent: mil_btftyg
     type: district
+    branch: reserve
+    charge: castle
     names: {zh: "南部后备区", en: "Southern Reserve District"}
     founded: "1996.07"
     hq_in: div_4j1q8f

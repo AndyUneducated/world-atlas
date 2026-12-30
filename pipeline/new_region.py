@@ -12,6 +12,15 @@ states rooted on the island itself (a natural feature), as Vedra is. Written:
     docs/regions/<region>-design.md         the design note to fill in before any data
 
 Nothing existing is overwritten. What comes next, step by step: docs/adding-a-region.md.
+
+Once a state of the region is written, the skeleton of its armed forces, in the shape the build holds forces to
+(M314: what a force is is written as fields, never read from its name):
+
+    python pipeline/new_region.py forces <state id> <file name> --zh 某国国防军 --en "Defence Force of Somewhere" [--dry-run]
+
+writes world/military/<file name>.yaml: the armed forces as a whole (level 0), one service under it that states its
+`branch`, and one numbered brigade under that with its `arms` and its `number`, each with a fresh id. Every text is
+TODO and `build.py --lint` lists what is still to write (docs/military.md).
 """
 from __future__ import annotations
 
@@ -46,6 +55,12 @@ def generator(region: str, zh: str, en: str, root: str, owner: str, lon: float, 
 # as the last level. Positions and lengths are in design km in a local equal-area frame, from its south-west
 # corner; frame.scale converts them to real km. Started by pipeline/new_region.py from {like['_region']}'s settings.
 territory: {root}
+called:  # what card text calls this region where it states the scope of a record ({{{{record:…@region}}}}, docs/schema.md)
+  word: {{ zh: 全岛, en: on the island }}
+  name: {{ zh: {zh}, en: on {en} }}
+  its: {{ zh: 全岛, en: "island's" }}
+  also:  # other words for it, each with the form a token writes in its place; typed before a record's name they are refused
+    zh: {{ 岛上: word, 本岛: word }}
 ref_owner: {owner}  # the landmass (docs/codes.md): feeder roads {owner}-X1 …
 states: []   # TODO the states (subtype country) or first-level units (dependency) of world/divisions/{region}.yaml
 
@@ -81,7 +96,74 @@ layout:
 """
 
 
+def forces_skeleton(state: str, zh: str, en: str, ids: list[str]) -> str:
+    """A state's first three forces, in the shape of M314: the type says what it can (the armed forces as a whole are
+    joint and a command), a service states its branch, a formation its arms and its own number."""
+    top, service, brigade = ids
+    person = "{title: {zh: TODO, en: TODO}, name: {zh: TODO, en: TODO}}"
+    common = f"""    founded: "TODO"            # YYYY or 'YYYY.MM'
+    hq_in: {state}             # or hq: the base (a place)
+    strength: 0                # TODO; the forces under a force are together no stronger than it
+    commander: {person}
+    offices: []
+    motto: {{zh: TODO, en: TODO}}
+    equipment: {{zh: TODO, en: TODO}}
+    notes: {{zh: TODO, en: TODO}}
+"""
+    return f"""# Armed forces of {state} ({en}). Rules: docs/military.md. What a force is is written as fields: `branch` (its service:
+# stated, or its type's, or that of the service above it), `arms` (its own kinds of troops), `echelon` (where its
+# type is not one), `number` (its own; the name must say the same) and `union` (a union's joint force, on the top
+# force). `python pipeline/build.py --lint` lists what is missing; ids: `python pipeline/new_id.py mil N`.
+forces:
+  - id: {top}
+    state: {state}
+    type: armed_forces         # its type says it: branch joint, arm command. Its name is the one the state's card lists
+    names: {{zh: {zh}, en: {en}}}
+    ranks: []                  # TODO the rank ladder, lowest first
+{common}
+  - id: {service}
+    state: {state}
+    parent: {top}
+    type: service
+    branch: army               # a service always states its branch (schema/enums.json force_branch)
+    names: {{zh: {zh}陆军, en: "{en} Army"}}
+{common}
+  - id: {brigade}
+    state: {state}
+    parent: {service}
+    type: brigade              # its type is its echelon; its branch is its service's
+    arms: [infantry]           # what kind of troops it is itself (schema/enums.json force_arm): never inherited
+    number: 1                  # its own number, as its name says it
+    names: {{zh: 第 1 步兵旅, en: 1st Infantry Brigade}}
+{common}"""
+
+
+def scaffold_forces(argv: list[str]) -> None:
+    ap = argparse.ArgumentParser(prog="new_region.py forces", description="The skeleton of a state's armed forces (M314 shape).")
+    ap.add_argument("state", help="the state's id (a division of subtype country)")
+    ap.add_argument("file", help="the file's name under world/military/, without .yaml")
+    ap.add_argument("--zh", required=True, help="the armed forces' Chinese name, as the state's card lists it")
+    ap.add_argument("--en", required=True)
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args(argv)
+    world = World()
+    if (world.divisions.get(args.state) or world.countries.get(args.state) or {}).get("subtype") != "country":
+        sys.exit(f"{args.state} is not a state (a division of subtype country)")
+    out = ROOT / "world" / "military" / f"{args.file}.yaml"
+    if out.exists():
+        sys.exit(f"{out.relative_to(ROOT)} exists; nothing is overwritten")
+    taken = taken_ids(world)
+    body = forces_skeleton(args.state, args.zh, args.en, [mint("mil", taken) for _ in range(3)])
+    if args.dry_run:
+        print(body)
+    else:
+        out.write_text(body, encoding="utf-8")
+        print(f"wrote {out.relative_to(ROOT)}; next: docs/military.md, then python pipeline/build.py --lint")
+
+
 def main():
+    if sys.argv[1:2] == ["forces"]:
+        return scaffold_forces(sys.argv[2:])
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("region")
     ap.add_argument("--zh", required=True, help="the island's Chinese name")
@@ -108,6 +190,8 @@ def main():
         f"world/features/{region}-natural.yaml": f"""# Natural features of {args.en} ({args.zh}). The first is the island itself, the region's root: no one state holds
 # it (world/generator/{region}.yaml). Geometry comes from the generator; rivers, peaks, capes and bays are added here
 # with `detect:` after the first build (see .cache/candidates-{root}.json and docs/adding-a-region.md).
+# A card's text does not type what the build measures: write {{{{stats.area_km2_mapped~100}}}}, {{{{stats.elevation_m}}}},
+# {{{{stats.length_km~10}}}} and, for a record the card declares (records:), {{{{record:largest_island@region}}}} (docs/schema.md).
 features:
   - id: {root}
     subtype: island

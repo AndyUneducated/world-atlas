@@ -7,6 +7,12 @@
 # square). Division areas are taken from world/divisions/cn-es.yaml (area_km2, real km²) and enforced.
 # Coordinates were laid out along the main island's axis (see DECISIONS.md, M43).
 territory: div_nwm019
+called:  # what card text calls this region where it states the scope of a record ({{record:…@region}}, pipeline/atlas/figures.py)
+  word: { zh: 领地, en: in the territory }
+  name: { zh: 长夏群岛领地, en: in the Everlong Summer Islands Territory }
+  its: { zh: 领地, en: "territory's" }
+  also:  # other words for it, each with the form a token writes in its place; typed before a record's name they are refused
+    zh: { 全领地: word, 领地内: word }
 seed: 43
 frame:
   origin_lonlat: [5.0, 6.6]

@@ -61,6 +61,7 @@ forces:
     state: div_t5zph6
     parent: mil_nghs1n
     type: service
+    branch: army
     names: {zh: 萨希利亚伊斯兰共和国陆军, en: Army of the Islamic Republic of Sahiliya, art-x-kasiri: "Jeshi la Nchi Kavu"}
     aliases: {zh: [萨希利亚陆军, 萨希利亚陆军司令部], en: [Sahiliyan Army]}
     founded: "2017.09"
@@ -91,6 +92,8 @@ forces:
     state: div_t5zph6
     parent: mil_8jys3z
     type: brigade
+    arms: [mechanised, infantry]
+    number: 1
     names: {zh: 萨希利亚陆军第 1 机械化步兵旅, en: 1st Mechanised Infantry Brigade}
     aliases: {zh: [陆军第 1 机械化步兵旅, 萨希利亚陆军第一步兵旅], en: [1st Mechanised Infantry Brigade of the Sahiliyan Army]}
     founded: "2017.10"
@@ -121,6 +124,8 @@ forces:
     state: div_t5zph6
     parent: mil_8jys3z
     type: brigade
+    arms: [mechanised, infantry]
+    number: 2
     names: {zh: 萨希利亚陆军第 2 机械化步兵旅, en: 2nd Mechanised Infantry Brigade}
     aliases: {zh: [陆军第 2 机械化步兵旅, 萨希利亚陆军第二步兵旅], en: [2nd Mechanised Infantry Brigade of the Sahiliyan Army]}
     founded: "2017.10"
@@ -141,7 +146,7 @@ forces:
     titles:
       - {zh: "姆吉尼守城旅（2032 年国民议会授予的荣誉称号）", en: "Defenders of Mjini (honorary title granted by the National Assembly, 2032)"}
     honours:
-      - {zh: "西岸战争英勇勋章（集体嘉奖，2031，姆吉尼守城战）", en: "West Coast War Medal for Valour (unit citation, 2031, for the defence of Mjini)"}
+      - {order: ord_xrr3z3, years: [2031], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "姆吉尼守城战", en: "for the defence of Mjini"}}
     equipment:
       zh: 三个机械化步兵营、一个炮兵营、一个山地工兵连和一个无人机侦察连，轮式装甲车约五十辆，另负责姆吉尼口岸以北的八座据点。
       en: Three mechanised infantry battalions, an artillery battalion, a mountain engineer company and a drone reconnaissance company, with about fifty wheeled armoured vehicles; it also holds the eight strongpoints north of the Mjini crossing.
@@ -153,6 +158,8 @@ forces:
     state: div_t5zph6
     parent: mil_8jys3z
     type: brigade
+    arms: [mechanised, infantry]
+    number: 3
     names: {zh: 萨希利亚陆军第 3 机械化步兵旅, en: 3rd Mechanised Infantry Brigade}
     aliases: {zh: [陆军第 3 机械化步兵旅, 萨希利亚陆军第三步兵旅], en: [3rd Mechanised Infantry Brigade of the Sahiliyan Army]}
     founded: "2033.03"
@@ -173,7 +180,7 @@ forces:
     titles:
       - {zh: "山口旅（士兵和扎纳拉人对它的称呼）", en: "The Passes Brigade (as its soldiers and the people of Zanara call it)"}
     honours:
-      - {zh: "西岸战争英勇勋章（集体嘉奖，2032，追授前身第 1 旅第 3 步兵营守卫扎纳拉北面山口）", en: "West Coast War Medal for Valour (unit citation, 2032, awarded to its forerunner, the 3rd Infantry Battalion of the 1st Brigade, for holding the passes north of Zanara)"}
+      - {order: ord_xrr3z3, years: [2032], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "追授前身第 1 旅第 3 步兵营守卫扎纳拉北面山口", en: "awarded to its forerunner, the 3rd Infantry Battalion of the 1st Brigade, for holding the passes north of Zanara"}}
     equipment:
       zh: 两个机械化步兵营、一个山地步兵营、一个炮兵营和一个驮运连，轮式装甲车约四十辆，另负责扎纳拉北面山口的十二座据点。
       en: Two mechanised infantry battalions, a mountain infantry battalion, an artillery battalion and a pack transport company, with about forty wheeled armoured vehicles; it also holds the twelve strongpoints in the passes north of Zanara.
@@ -185,6 +192,8 @@ forces:
     state: div_t5zph6
     parent: mil_nghs1n
     type: service
+    branch: navy
+    arms: [naval]
     names: {zh: 萨希利亚伊斯兰共和国海军, en: Navy of the Islamic Republic of Sahiliya, art-x-kasiri: "Jeshi la Wanamaji"}
     aliases: {zh: [萨希利亚海军], en: [Sahiliyan Navy]}
     founded: "2017.09"
@@ -201,7 +210,7 @@ forces:
         name: {zh: "阿芙拉·巴德鲁", en: "Afrah Badru"}
     motto: {zh: "我们是单桅帆船的子孙", en: "We are the children of the dhow"}
     honours:
-      - {zh: "单桅帆船勋章（集体授予，2032，西岸战争期间为丁香和腰果商船护航）", en: "Order of the Dhow (conferred on the Navy, 2032, for escorting the clove and cashew merchantmen in the West Coast War)"}
+      - {order: ord_6rgkpd, years: [2032], manner: {zh: "集体授予", en: "conferred on the Navy"}, note: {zh: "西岸战争期间为丁香和腰果商船护航", en: "for escorting the clove and cashew merchantmen in the West Coast War"}}
     ranks:
       - {zh: 海军少尉, en: Ensign}
       - {zh: 海军中尉, en: Lieutenant (junior grade)}
@@ -225,6 +234,8 @@ forces:
     state: div_t5zph6
     parent: mil_nghs1n
     type: service
+    branch: air_force
+    arms: [air]
     names: {zh: 萨希利亚伊斯兰共和国空军, en: Air Force of the Islamic Republic of Sahiliya, art-x-kasiri: "Jeshi la Anga"}
     aliases: {zh: [萨希利亚空军], en: [Sahiliyan Air Force]}
     founded: "2019.05"
@@ -272,7 +283,7 @@ forces:
     titles:
       - {zh: "协商会议的卫士（2017 年守卫沿海各城协商会议的志愿者留下的称号）", en: "Guardians of the Consultative Assembly (the name left by the volunteers who guarded the assembly of the coastal towns in 2017)"}
     honours:
-      - {zh: "新月与星勋章（集体授予，2042，共和国成立二十五周年）", en: "Order of the Crescent and Star (conferred on the Corps, 2042, on the Republic's twenty-fifth anniversary)"}
+      - {order: ord_zx281x, years: [2042], manner: {zh: "集体授予", en: "conferred on the Corps"}, note: {zh: "共和国成立二十五周年", en: "on the Republic's twenty-fifth anniversary"}}
     ranks:
       - {zh: 卫队少尉, en: Guard Second Lieutenant}
       - {zh: 卫队中尉, en: Guard First Lieutenant}
@@ -296,6 +307,7 @@ forces:
     state: div_t5zph6
     parent: mil_zs7qdt
     type: corps
+    arms: [guard]
     names: {zh: 守护者卫队地面部队, en: Guardians Corps Ground Force}
     aliases: {zh: [萨希利亚守护者卫队地面部队], en: [Ground Force of the Guardians Corps]}
     founded: "2018.01"
@@ -311,7 +323,7 @@ forces:
         name: {zh: "萨法里·加利卜", en: "Safari Ghalib"}
     motto: {zh: "殉道者走过的路，就是我们的路", en: "The martyrs' road is our road"}
     honours:
-      - {zh: "西岸战争英勇勋章（集体嘉奖，2031，扎纳拉北山夜袭）", en: "West Coast War Medal for Valour (unit citation, 2031, for the night raid in the hills north of Zanara)"}
+      - {order: ord_xrr3z3, years: [2031], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "扎纳拉北山夜袭", en: "for the night raid in the hills north of Zanara"}}
     equipment:
       zh: 三个轻步兵营、一个山地突击营、一个无人机营和一个迫击炮连，以皮卡和轻型装甲车机动。
       en: Three light infantry battalions, a mountain assault battalion, a drone battalion and a mortar company, moving in pickups and light armoured cars.
@@ -323,6 +335,7 @@ forces:
     state: div_t5zph6
     parent: mil_zs7qdt
     type: flotilla
+    arms: [guard]
     names: {zh: 守护者卫队海上部队, en: Guardians Corps Naval Force}
     aliases: {zh: [萨希利亚守护者卫队海上部队], en: [Naval Force of the Guardians Corps]}
     founded: "2031.04"
@@ -363,7 +376,7 @@ forces:
         name: {zh: "奥马尔·达乌迪", en: "Omar Daudi"}
     motto: {zh: "每一座清真寺都是一座兵营", en: "Every mosque a barracks"}
     honours:
-      - {zh: "茉莉奖章（集体授予，2036，在北部收容和护送难民）", en: "Jasmine Medal (conferred on the militia, 2036, for sheltering and escorting refugees in the north)"}
+      - {order: ord_70wamk, years: [2036], manner: {zh: "集体授予", en: "conferred on the militia"}, note: {zh: "在北部收容和护送难民", en: "for sheltering and escorting refugees in the north"}}
     uniform:
       zh: 白色长袍或便服外加一件橄榄绿背心，背心上缝着动员队的新月徽章，肩披黑白格子披巾；游行时额头系一条写着经文的绿色头带。女队员穿深绿色长袍和白头巾。
       en: A white robe or civilian clothes under an olive-green waistcoat sewn with the militia's crescent badge, a black-and-white check shawl over the shoulders; on parade a green headband inscribed with a verse. Women members wear a dark green robe and a white headscarf.
@@ -378,6 +391,7 @@ forces:
   - id: mil_a1f6s3
     state: div_t5zph6
     type: coast_guard
+    arms: [border]
     names: {zh: 萨希利亚海岸与边境警卫队, en: Sahiliya Coast and Border Guard, art-x-kasiri: "Walinzi wa Pwani na Mipaka"}
     aliases: {zh: [萨希利亚海岸警卫队, 萨希利亚边境警卫队], en: [Sahiliyan Coast Guard, Sahiliyan Border Guard]}
     founded: "2019.03"
@@ -396,7 +410,7 @@ forces:
         name: {zh: "阿瓦迪·胡塞尼", en: "Awadhi Huseni"}
     motto: {zh: "灯塔不灭", en: "The lighthouse never goes out"}
     honours:
-      - {zh: "茉莉奖章（集体授予，2033，西岸战争期间救起海上难民）", en: "Jasmine Medal (conferred on the Guard, 2033, for rescuing refugees at sea in the West Coast War)"}
+      - {order: ord_70wamk, years: [2033], manner: {zh: "集体授予", en: "conferred on the Guard"}, note: {zh: "西岸战争期间救起海上难民", en: "for rescuing refugees at sea in the West Coast War"}}
     ranks:
       - {zh: 少尉, en: Second Lieutenant}
       - {zh: 中尉, en: First Lieutenant}
@@ -441,7 +455,7 @@ forces:
     titles:
       - {zh: "协商会议营（2017 年守卫协商会议的志愿者编成的第一个营，士兵们仍这样叫它）", en: "The Assembly Battalion (the first battalion raised from the volunteers who guarded the consultative assembly in 2017; its men still call it so)"}
     honours:
-      - {zh: "海岸勋章（集体授予，2037，在国民议会大选期间维持首都秩序）", en: "Order of the Coast (conferred on the command, 2037, for keeping order in the capital through the National Assembly elections)"}
+      - {order: ord_x13gjj, years: [2037], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "在国民议会大选期间维持首都秩序", en: "for keeping order in the capital through the National Assembly elections"}}
     equipment:
       zh: 两个警卫营和一个快速反应连，轻型装甲车和皮卡，老城各要地的岗亭和监控网，一个防爆排和一个女子搜检组（由信士动员队女队员担任，不持枪）。
       en: Two guard battalions and a quick reaction company, light armoured cars and pickups, sentry posts and camera networks at the key points of the old town, a bomb disposal platoon and a women's search team (unarmed women members of the Mobilisation of the Faithful).
@@ -453,6 +467,7 @@ forces:
     state: div_t5zph6
     parent: mil_6nhddr
     type: garrison
+    arms: [naval]
     names: {zh: 海军萨希勒基地司令部, en: Sahil Naval Base Command, art-x-kasiri: "Kamandi ya Kituo cha Wanamaji Sahil"}
     aliases: {zh: [萨希勒海军基地司令部, 萨希利亚海军萨希勒基地司令部], en: [Sahiliyan Navy Sahil Base Command]}
     founded: "2018.03"
@@ -507,6 +522,8 @@ forces:
     state: div_t5zph6
     parent: mil_pbdwzt
     type: battalion
+    arms: [mechanised, infantry]
+    number: 1
     names: {zh: 萨希利亚陆军第 2 机械化步兵旅第 1 步兵营, en: "1st Infantry Battalion, 2nd Mechanised Infantry Brigade"}
     aliases: {zh: [第 2 机械化步兵旅第 1 步兵营, 卡斯卡济尼营], en: [Kaskazini Battalion]}
     founded: "2017.10"
@@ -534,6 +551,7 @@ forces:
     state: div_t5zph6
     parent: mil_gbajcb
     type: battalion
+    arms: [mountain, mechanised, infantry]
     names: {zh: 萨希利亚陆军第 3 机械化步兵旅山地步兵营, en: "Mountain Infantry Battalion, 3rd Mechanised Infantry Brigade"}
     aliases: {zh: [第 3 机械化步兵旅山地步兵营, 扎纳拉山地步兵营, 米兰戈营], en: [Zanara Mountain Infantry Battalion, Milango Battalion]}
     founded: "2033.03"
@@ -551,7 +569,7 @@ forces:
     titles:
       - {zh: "骡子营（扎纳拉人的叫法）", en: "The Mule Battalion (as the people of Zanara call it)"}
     honours:
-      - {zh: "西岸战争英勇勋章（集体嘉奖，2044，击退贾巴勒阵线对第 7 号据点的夜袭）", en: "West Coast War Medal for Valour (unit citation, 2044, for beating off the Jabal Front's night attack on Strongpoint No. 7)"}
+      - {order: ord_xrr3z3, years: [2044], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "击退贾巴勒阵线对第 7 号据点的夜袭", en: "for beating off the Jabal Front's night attack on Strongpoint No. 7"}}
     equipment:
       zh: 三个山地步兵连、一个机枪连和旅驮运连的一个骡队，山口的十二座据点，迫击炮、反坦克导弹和小型侦察无人机。
       en: Three mountain infantry companies, a machine-gun company and a mule train of the brigade's pack transport company, the twelve strongpoints in the passes, mortars, anti-tank missiles and small reconnaissance drones.
@@ -563,6 +581,8 @@ forces:
     state: div_t5zph6
     parent: mil_gbajcb
     type: battalion
+    arms: [mechanised, infantry]
+    number: 1
     names: {zh: 萨希利亚陆军第 3 机械化步兵旅第 1 机械化步兵营, en: "1st Mechanised Infantry Battalion, 3rd Mechanised Infantry Brigade"}
     aliases: {zh: [第 3 机械化步兵旅第 1 机械化步兵营, 盐场营, 楚姆维尼营], en: [Salt Works Battalion, Chumvini Battalion]}
     founded: "2033.03"
@@ -588,6 +608,8 @@ forces:
     state: div_t5zph6
     parent: mil_gbajcb
     type: battalion
+    arms: [mechanised, infantry]
+    number: 2
     names: {zh: 萨希利亚陆军第 3 机械化步兵旅第 2 机械化步兵营, en: "2nd Mechanised Infantry Battalion, 3rd Mechanised Infantry Brigade"}
     aliases: {zh: [第 3 机械化步兵旅第 2 机械化步兵营, 扎纳拉城防营], en: [Zanara Town Battalion]}
     founded: "2033.03"

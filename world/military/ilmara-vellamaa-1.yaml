@@ -7,6 +7,8 @@ forces:
   - id: mil_161dbn
     state: div_jxthx2
     type: command
+    branch: joint
+    union: bloc:ilmara
     names: {zh: "联盟联合总参谋部", en: "Union Joint General Staff", art-x-halvic: "Liidu Yhisstaap", art-x-meersk: "Uniestaf"}
     aliases: {zh: ["联合总参谋部"], en: ["Joint General Staff of the Union"]}
     founded: "2019"
@@ -71,6 +73,7 @@ forces:
     state: div_jxthx2
     parent: mil_161dbn
     type: command
+    charge: arrows
     names: {zh: "联盟联合作战司令部", en: "Union Joint Operations Command", art-x-halvic: "Liidu Operaatiostaap", art-x-meersk: "Unie-Operatiestaf"}
     founded: "2019"
     hq: poi_sd65wc
@@ -97,6 +100,8 @@ forces:
     state: div_jxthx2
     parent: mil_161dbn
     type: other
+    arms: [intelligence]
+    charge: eye
     names: {zh: "联盟军事情报局", en: "Union Military Intelligence Service", art-x-halvic: "Liidu Teabekoda", art-x-meersk: "Unie-Inlichtingenhuus"}
     founded: "2020"
     hq_in: div_20hvjg
@@ -117,12 +122,15 @@ forces:
       en: "Two signals reconnaissance aircraft flown for it by [[mil_awret1]], seven listening stations on northern summits and outer islands, and analysts' desks for commercial imagery and for the reconnaissance satellites of [[mil_014mn9]]."
     notes:
       zh: "军事情报局替联合总参谋部看外面：拉诺瓦各国的军队、北太平洋的舰艇动向、针对海底电缆的破坏。条约附件写明它不得在四个成员国境内搜集情报，也不得把成员国公民立案，联盟议会的一个五人小组每季度来查一次柜子。它的海底监听数据有一半来自西尼拉海的[[poi_g9h93y]]，那边的人坚持把鲸的录音一并寄来。雷冯籍分析员照中立议定书不接触岛外作战计划，局里为此把走廊分成两段，中间那扇门上贴着一张滑雪比赛的报名表。七百人当中三分之一是语言专家，最缺的是听得懂拉诺瓦各地方话的人。"
-      en: "The Intelligence Service watches the outside world for the General Staff: the armies of Ranova, ships in the North Pacific, threats to the undersea cables. An annex to the treaty forbids it to collect inside the four member states or to open files on their citizens, and a panel of five from the Union Parliament comes each quarter to look in the cabinets. Half its underwater recordings come from [[poi_g9h93y]] in Sinilahe, where the staff insist on sending the whales as well. Under the neutrality protocol its analysts from Revon do not touch plans for operations off the island, so the corridor is divided in two, and the door between carries a sign-up sheet for a ski race. A third of its 700 people are linguists, and speakers of Ranova's regional dialects are the ones it can never find enough of."
+      en: "The Intelligence Service watches the outside world for the General Staff: the armies of Ranova, ships in the North Pacific, threats to the undersea cables. An annex to the treaty forbids it to collect inside the four member states or to open files on their citizens, and a panel of five from the Union Parliament comes each quarter to look in the cabinets. Half its underwater recordings come from [[poi_g9h93y]] in Sinilahe, where the staff insist on sending the whales as well. Under the neutrality protocol its analysts from Revon do not touch plans for operations off the island, so the corridor is divided in two, and the door between carries a sign-up sheet for a ski race. A third of its {{force.strength}} people are linguists, and speakers of Ranova's regional dialects are the ones it can never find enough of."
 
   - id: mil_nspkpq
     state: div_jxthx2
     parent: mil_161dbn
     type: command
+    branch: logistics
+    arms: [logistics]
+    charge: key
     names: {zh: "联盟联合后勤司令部", en: "Union Joint Logistics Command", art-x-halvic: "Liidu Huoltostaap", art-x-meersk: "Unie-Foragestaf"}
     founded: "2020"
     hq: poi_6h4ca1
@@ -150,6 +158,8 @@ forces:
     state: div_jxthx2
     parent: mil_nspkpq
     type: regiment
+    arms: [logistics]
+    number: 1
     names: {zh: "联盟第1后勤团", en: "Union 1st Logistics Regiment"}
     aliases: {zh: ["联盟第 1 后勤团"]}
     founded: "2020"
@@ -169,12 +179,15 @@ forces:
       en: "About 300 lorries and trailers, 40 unmanned carriers and three military goods trains."
     notes:
       zh: "第 1 后勤团管总库和东西干线，车队每天从拉亚林出发，往东到[[mil_8xne93]]的斯滕堡，往西翻过库拉山脉到海边。团里九百人分住国界两侧，早晨点名时有人从共和国骑自行车过来。冬天翻山路段由无人车打头，司机坐在第三辆里看着屏幕。拉亚林的居民对它的意见只有一条：军列总在早高峰过道口。"
-      en: "The 1st Logistics Regiment runs the Central Depot and the east-west trunk route: every day its convoys leave Rajalinn eastwards for [[mil_8xne93]] at Steenborg and westwards over the Kuura Mountains to the sea. Its 900 people live on both sides of the frontier, and some come over from the republic by bicycle for morning roll-call. On the mountain stretch in winter an unmanned vehicle leads and the first driver sits in the third lorry, watching a screen. Rajalinn has only one complaint about it: the military train always takes the level crossing in the morning rush."
+      en: "The 1st Logistics Regiment runs the Central Depot and the east-west trunk route: every day its convoys leave Rajalinn eastwards for [[mil_8xne93]] at Steenborg and westwards over the Kuura Mountains to the sea. Its {{force.strength}} people live on both sides of the frontier, and some come over from the republic by bicycle for morning roll-call. On the mountain stretch in winter an unmanned vehicle leads and the first driver sits in the third lorry, watching a screen. Rajalinn has only one complaint about it: the military train always takes the level crossing in the morning rush."
 
   - id: mil_be54ge
     state: div_jxthx2
     parent: mil_nspkpq
     type: regiment
+    arms: [logistics]
+    number: 2
+    charge: cog
     names: {zh: "联盟第2后勤团", en: "Union 2nd Logistics Regiment"}
     aliases: {zh: ["联盟第 2 后勤团"]}
     founded: "2021"
@@ -200,6 +213,9 @@ forces:
     state: div_jxthx2
     parent: mil_nspkpq
     type: regiment
+    arms: [logistics]
+    number: 3
+    charge: cog
     names: {zh: "联盟第3后勤团", en: "Union 3rd Logistics Regiment"}
     aliases: {zh: ["联盟第 3 后勤团"]}
     founded: "2021"
@@ -225,6 +241,8 @@ forces:
     state: div_jxthx2
     parent: mil_161dbn
     type: other
+    branch: training
+    arms: [training]
     names: {zh: "联盟军事学院", en: "Union Military Academy", art-x-halvic: "Liidu Sotakool", art-x-meersk: "Unie-Krijgsschool"}
     founded: "2020"
     hq: poi_tmgsmh
@@ -251,6 +269,9 @@ forces:
   - id: mil_0kpg89
     state: div_jxthx2
     type: fleet
+    branch: navy
+    union: bloc:ilmara
+    charge: trident
     names: {zh: "联盟联合舰队", en: "Union Joint Fleet", art-x-halvic: "Liidu Laivasto", art-x-meersk: "Unievloot"}
     aliases: {zh: ["联合舰队"], en: ["Joint Fleet"]}
     founded: "2019"
@@ -307,6 +328,8 @@ forces:
     state: div_jxthx2
     parent: mil_0kpg89
     type: fleet
+    number: 1
+    charge: ship
     names: {zh: "联盟第1舰队", en: "Union 1st Fleet", art-x-halvic: "1. Laivasto", art-x-meersk: "Eerste Vloot"}
     aliases: {zh: ["联盟第 1 舰队"]}
     founded: "2020"
@@ -337,6 +360,8 @@ forces:
     state: div_jxthx2
     parent: mil_hgstee
     type: flotilla
+    number: 11
+    charge: trident
     names: {zh: "联盟第11驱逐舰支队", en: "Union 11th Destroyer Flotilla"}
     aliases: {zh: ["联盟第 11 驱逐舰支队"]}
     founded: "2020"
@@ -363,6 +388,8 @@ forces:
     state: div_jxthx2
     parent: mil_hgstee
     type: flotilla
+    number: 12
+    charge: ship
     names: {zh: "联盟第12护卫舰支队", en: "Union 12th Frigate Flotilla"}
     aliases: {zh: ["联盟第 12 护卫舰支队"]}
     founded: "2020"
@@ -389,6 +416,9 @@ forces:
     state: div_jxthx2
     parent: mil_hgstee
     type: flotilla
+    arms: [logistics]
+    number: 13
+    charge: keys
     names: {zh: "联盟第13补给支队", en: "Union 13th Replenishment Flotilla"}
     aliases: {zh: ["联盟第 13 补给支队"]}
     founded: "2020"
@@ -414,6 +444,8 @@ forces:
     state: div_jxthx2
     parent: mil_0kpg89
     type: fleet
+    number: 2
+    charge: shipwheel
     names: {zh: "联盟第2舰队", en: "Union 2nd Fleet", art-x-halvic: "2. Laivasto", art-x-meersk: "Tweede Vloot"}
     aliases: {zh: ["联盟第 2 舰队"]}
     founded: "2020"
@@ -444,6 +476,8 @@ forces:
     state: div_jxthx2
     parent: mil_wwz9kf
     type: flotilla
+    number: 21
+    charge: ship
     names: {zh: "联盟第21护卫舰支队", en: "Union 21st Frigate Flotilla"}
     aliases: {zh: ["联盟第 21 护卫舰支队"]}
     founded: "2020"
@@ -470,6 +504,9 @@ forces:
     state: div_jxthx2
     parent: mil_wwz9kf
     type: flotilla
+    arms: [submarine]
+    number: 22
+    charge: spearhead
     names: {zh: "联盟第22反潜支队", en: "Union 22nd Anti-Submarine Flotilla"}
     aliases: {zh: ["联盟第 22 反潜支队"]}
     founded: "2020"
@@ -496,6 +533,8 @@ forces:
     state: div_jxthx2
     parent: mil_wwz9kf
     type: flotilla
+    number: 23
+    charge: snowflake
     names: {zh: "联盟第23破冰巡逻支队", en: "Union 23rd Icebreaking Patrol Flotilla"}
     aliases: {zh: ["联盟第 23 破冰巡逻支队"]}
     founded: "2021"
@@ -521,6 +560,7 @@ forces:
     state: div_jxthx2
     parent: mil_0kpg89
     type: flotilla
+    arms: [submarine]
     names: {zh: "联盟潜艇部队", en: "Union Submarine Force", art-x-halvic: "Allvelaivasto", art-x-meersk: "Onderwatervloot"}
     founded: "2020"
     hq: poi_eyx96w
@@ -548,6 +588,9 @@ forces:
     state: div_jxthx2
     parent: mil_vwk9jg
     type: flotilla
+    arms: [submarine]
+    number: 1
+    charge: submarine
     names: {zh: "联盟第1潜艇支队", en: "Union 1st Submarine Flotilla"}
     aliases: {zh: ["联盟第 1 潜艇支队"]}
     founded: "2020"
@@ -574,6 +617,8 @@ forces:
     state: div_jxthx2
     parent: mil_vwk9jg
     type: flotilla
+    arms: [submarine]
+    number: 2
     names: {zh: "联盟第2潜艇支队", en: "Union 2nd Submarine Flotilla"}
     aliases: {zh: ["联盟第 2 潜艇支队"]}
     founded: "2031"
@@ -600,6 +645,7 @@ forces:
     state: div_jxthx2
     parent: mil_0kpg89
     type: air_command
+    arms: [naval_aviation, air, naval]
     names: {zh: "联盟海军航空兵", en: "Union Naval Aviation", art-x-halvic: "Liidu Merelento", art-x-meersk: "Unie-Seevliegers"}
     founded: "2020"
     hq: poi_2p1b79
@@ -627,6 +673,9 @@ forces:
     state: div_jxthx2
     parent: mil_qsw57k
     type: regiment
+    arms: [naval_aviation, air, naval]
+    number: 1
+    charge: aircraft
     names: {zh: "联盟第1海航联队", en: "Union 1st Naval Air Wing"}
     aliases: {zh: ["联盟第 1 海航联队"]}
     founded: "2020"
@@ -653,6 +702,9 @@ forces:
     state: div_jxthx2
     parent: mil_qsw57k
     type: regiment
+    arms: [naval_aviation, air, naval]
+    number: 2
+    charge: rotor
     names: {zh: "联盟第2海航联队", en: "Union 2nd Naval Air Wing"}
     aliases: {zh: ["联盟第 2 海航联队"]}
     founded: "2021"
@@ -679,6 +731,8 @@ forces:
     state: div_jxthx2
     parent: mil_0kpg89
     type: brigade
+    arms: [marines, naval]
+    charge: anchor
     names: {zh: "联盟海军陆战队", en: "Union Marine Corps", art-x-halvic: "Liidu Merijalavek", art-x-meersk: "Unie-Seesoldaten"}
     founded: "2020"
     hq: poi_z4yfwd
@@ -728,6 +782,9 @@ forces:
     state: div_jxthx2
     parent: mil_pmv5yc
     type: regiment
+    arms: [marines]
+    number: 1
+    charge: trident
     names: {zh: "联盟第1陆战团", en: "Union 1st Marine Regiment"}
     aliases: {zh: ["联盟第 1 陆战团"]}
     founded: "2020"
@@ -754,6 +811,9 @@ forces:
     state: div_jxthx2
     parent: mil_pmv5yc
     type: regiment
+    arms: [marines]
+    number: 2
+    charge: olive_globe  # the Union's contingent on Ambaro
     names: {zh: "联盟第2陆战团", en: "Union 2nd Marine Regiment"}
     aliases: {zh: ["联盟第 2 陆战团"]}
     founded: "2020"
@@ -769,7 +829,7 @@ forces:
         name: {zh: "海利纳·尤雷拉", en: "Helina Juurela"}
     motto: {zh: "站岗的时候先问好", en: "On guard, say good morning first"}
     honours:
-      - {zh: "和平使命奖章（集体，2024，安巴罗维和分队）", en: "Peace Mission Medal (unit award, 2024, for the Ambaro contingent)"}
+      - {order: ord_0zw65c, years: [2024], manner: {zh: "集体", en: "unit award"}, note: {zh: "安巴罗维和分队", en: "for the Ambaro contingent"}}
     equipment:
       zh: "约四十五辆两栖装甲车、十六艘突击艇、八门轮式迫击炮，维和连另有白色轮式车二十四辆。"
       en: "About 45 amphibious armoured vehicles, 16 assault boats, eight wheeled mortars, and 24 white wheeled vehicles for the peacekeeping company."
@@ -781,6 +841,9 @@ forces:
     state: div_jxthx2
     parent: mil_pmv5yc
     type: regiment
+    arms: [marines]
+    number: 3
+    charge: waves
     names: {zh: "联盟第3陆战团", en: "Union 3rd Marine Regiment"}
     aliases: {zh: ["联盟第 3 陆战团"]}
     founded: "2023"
@@ -806,6 +869,8 @@ forces:
     state: div_jxthx2
     parent: mil_0kpg89
     type: command
+    arms: [naval]
+    charge: bridge
     names: {zh: "联盟舰队基地司令部", en: "Union Fleet Bases Command", art-x-halvic: "Laivastosatamat", art-x-meersk: "Vlootbases"}
     founded: "2021"
     hq_in: div_mrajwe
@@ -833,6 +898,7 @@ forces:
     state: div_jxthx2
     parent: mil_n10vbc
     type: garrison
+    charge: portcullis
     names: {zh: "西尼拉海基地守备队", en: "Sinilahe Base Garrison"}
     founded: "2021"
     hq: poi_pmt2zh
@@ -852,12 +918,13 @@ forces:
       en: "Twelve harbour patrol boats, underwater robots, counter-drone equipment, two fireboats and eight fire engines."
     notes:
       zh: "西尼拉海基地守备队有一千五百人，看守五公里岸线、旧炮台和舰队司令部，也管整个蓝港区的门岗。它的消防队同时替市里出警，2039 年缆绳仓库大火那一夜，军地两边的水龙头接不上，第二天就统一了接口。每逢整点炮台打一响空包弹，由守备队最年轻的士兵拉火。鳕鱼之冬时渔民往大门口扔了一车鱼头，值勤班把它们捡起来做了汤，队里至今每年十一月喝一次。"
-      en: "The Sinilahe Base Garrison has 1,500 people to guard five kilometres of waterfront, the old battery and the fleet headquarters, and mans the gates of the Blue Harbour District. Its fire brigade also turns out for the city. On the night the rope store burned in 2039 the couplings of the two brigades' hoses did not fit, and by the next day they had agreed on one. On every hour a blank is fired from the battery, with the garrison's youngest sailor pulling the lanyard. During the Cod Winter fishermen tipped a lorry-load of fish heads at the gate; the guard picked them up and made soup, and the garrison still eats it once every November."
+      en: "The Sinilahe Base Garrison has {{force.strength}} people to guard five kilometres of waterfront, the old battery and the fleet headquarters, and mans the gates of the Blue Harbour District. Its fire brigade also turns out for the city. On the night the rope store burned in 2039 the couplings of the two brigades' hoses did not fit, and by the next day they had agreed on one. On every hour a blank is fired from the battery, with the garrison's youngest sailor pulling the lanyard. During the Cod Winter fishermen tipped a lorry-load of fish heads at the gate; the guard picked them up and made soup, and the garrison still eats it once every November."
 
   - id: mil_we4p7d
     state: div_jxthx2
     parent: mil_n10vbc
     type: garrison
+    charge: cog
     names: {zh: "劳达萨塔姆基地守备队", en: "Raudasatam Base Garrison"}
     founded: "2021"
     hq: poi_eyx96w

@@ -25,6 +25,7 @@ from pathlib import Path
 
 import yaml
 
+from . import figures
 from .world import NATION_FLAGS  # the hand-drawn flags
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -207,7 +208,7 @@ def check(world, ents: dict, only: set[str] | None = None) -> dict[str, list[str
     R = list(res)
 
     def text_of(e: dict) -> str:
-        return " ".join(str((e.get(k) or {}).get("zh", "")) for k in ("notes", "history", "flag_notes", "slogan", "names", "short_names"))
+        return figures.worded(" ".join(str((e.get(k) or {}).get("zh", "")) for k in ("notes", "history", "flag_notes", "slogan", "names", "short_names")), "zh", world, e, ents)
 
     def state_of(eid: str) -> str | None:
         e = ents.get(eid, {})

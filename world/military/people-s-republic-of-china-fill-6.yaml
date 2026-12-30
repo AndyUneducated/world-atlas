@@ -13,6 +13,8 @@ forces:
     state: "country:CN"
     parent: mil_yk6j7d
     type: air_command
+    branch: air_force
+    arms: [air]
     names: {zh: "南部战区空军", en: "Southern Theatre Air Force"}
     aliases: {zh: ["中国人民解放军南部战区空军"], en: ["Southern Theatre Command Air Force"]}
     founded: "2016.02"
@@ -32,7 +34,7 @@ forces:
       prompt: "a deep blue-grey PLA Air Force officer's service uniform, a peaked cap with a red star between silver wings, gold wing collar badges, pilot's badge on the left breast, shoulder boards with gold stars, ribbon bars"
     motto: {zh: "南天有我，风雨无阻", en: "The southern sky is ours to guard, in any weather"}
     honours:
-      - {zh: "集体一等功（2041，西江特大洪水救援）", en: "First-Class Merit, collective (2041, the great West River flood)"}
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
     equipment:
       zh: "南宁、昆明两个基地的歼击航空兵旅、地空导弹旅和雷达旅，一个远程轰炸航空兵旅，直属的运输搜救旅、特种机团和无人作战飞机大队，以及两广、海南、云贵和湖南的二十多个场站。"
       en: "The fighter, surface-to-air missile and radar brigades of the Nanning and Kunming bases; a long-range bomber brigade; a transport and rescue brigade, a special-mission regiment and squadrons of combat drones held directly; and more than twenty airfield stations in Guangdong, Guangxi, Hainan, Yunnan, Guizhou and Hunan."
@@ -44,6 +46,7 @@ forces:
     state: "country:CN"
     parent: mil_16kqw2
     type: air_command
+    arms: [air]
     names: {zh: "南部战区空军南宁基地", en: "Nanning Base of the Southern Theatre Air Force"}
     aliases: {zh: ["空军南宁基地"], en: ["Nanning Air Base Command"]}
     founded: "2017.05"
@@ -57,7 +60,7 @@ forces:
         name: {zh: "罗晓玥", en: "Luo Xiaoyue"}
     motto: {zh: "八桂长空，昼夜有人", en: "Over Guangxi, someone is up there day and night"}
     honours:
-      - {zh: "集体二等功（2041，西江特大洪水救援）", en: "Second-Class Merit, collective (2041, the great West River flood)"}
+      - {order: ord_2dgk7m, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
     equipment:
       zh: "歼击航空兵第 124、第 125、第 126 旅（隐身战斗机和多用途战斗机），两个地空导弹旅、一个雷达旅，以及百色、南宁、柳州和桂林的场站。"
       en: "The 124th, 125th and 126th Fighter Brigades (stealth and multirole fighters), two surface-to-air missile brigades and a radar brigade, with airfield stations at Baise, Nanning, Liuzhou and Guilin."
@@ -69,6 +72,7 @@ forces:
     state: "country:CN"
     parent: mil_16kqw2
     type: air_command
+    arms: [air]
     names: {zh: "南部战区空军昆明基地", en: "Kunming Base of the Southern Theatre Air Force"}
     aliases: {zh: ["空军昆明基地"], en: ["Kunming Air Base Command"]}
     founded: "2017.05"
@@ -92,6 +96,8 @@ forces:
     state: "country:CN"
     parent: mil_16kqw2
     type: brigade
+    arms: [air]
+    number: 24
     names: {zh: "南部战区空军轰炸航空兵第 24 旅", en: "24th Bomber Brigade of the Southern Theatre Air Force"}
     aliases: {zh: ["轰炸航空兵第 24 旅"], en: ["24th Bomber Brigade"]}
     founded: "2017.05"
@@ -115,6 +121,7 @@ forces:
     state: "country:CN"
     parent: mil_yk6j7d
     type: command
+    branch: army
     names: {zh: "南部战区陆军", en: "Southern Theatre Ground Force"}
     aliases: {zh: ["中国人民解放军南部战区陆军"], en: ["Southern Theatre Command Ground Force"]}
     founded: "2016.02"
@@ -130,7 +137,7 @@ forces:
         name: {zh: "湛玉兰", en: "Zhan Yulan"}
     motto: {zh: "守得住边关，扛得住洪水", en: "Hold the frontier, hold back the flood"}
     honours:
-      - {zh: "集体一等功（2041，西江特大洪水救援）", en: "First-Class Merit, collective (2041, the great West River flood)"}
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
     equipment:
       zh: "直属的边防旅、工兵旅、海南岛的海防部队、一个陆航旅、一个信息保障旅和训练基地；装备边境监视系统、舟桥、排雷机器人和岸舰导弹。"
       en: "The border defence brigade, the engineer brigade, the coastal defence units on Hainan, an army aviation brigade, an information support brigade and training bases, all held directly; border surveillance systems, pontoon bridges, mine-clearing robots and coastal anti-ship missiles."
@@ -142,6 +149,8 @@ forces:
     state: "country:CN"
     parent: mil_3j687y
     type: brigade
+    arms: [border]
+    number: 1
     names: {zh: "南部战区陆军边防第 1 旅", en: "1st Border Defence Brigade of the Southern Theatre Ground Force"}
     aliases: {zh: ["南部战区边防第 1 旅"], en: ["Southern Theatre Border Brigade"]}
     founded: "2018.01"
@@ -165,6 +174,8 @@ forces:
     state: "country:CN"
     parent: mil_3j687y
     type: brigade
+    arms: [engineers]
+    number: 1
     names: {zh: "南部战区陆军工兵第 1 旅", en: "1st Engineer Brigade of the Southern Theatre Ground Force"}
     aliases: {zh: ["南部战区工兵第 1 旅"], en: ["Southern Theatre Engineer Brigade"]}
     founded: "2017.04"
@@ -178,7 +189,7 @@ forces:
         name: {zh: "侬秀梅", en: "Nong Xiumei"}
     motto: {zh: "逢山开路，遇水架桥，见雷排雷", en: "A road through every hill, a bridge over every river, and no mine left behind"}
     honours:
-      - {zh: "集体一等功（2041，西江特大洪水救援）", en: "First-Class Merit, collective (2041, the great West River flood)"}
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
     equipment:
       zh: "一个工兵团（扫雷和道路）、两个舟桥营、一个工程防护营和一个工程无人装备营，重型舟桥三套，扫雷机器人和探地雷达二百多台。"
       en: "An engineer regiment for mine clearance and roads, two pontoon battalions, a protective works battalion and an unmanned engineering equipment battalion, with three sets of heavy pontoon bridge and more than 200 mine-clearing robots and ground-penetrating radars."
@@ -190,6 +201,8 @@ forces:
     state: "country:CN"
     parent: mil_00ya7t
     type: army
+    branch: army
+    number: 77
     names: {zh: "陆军第 77 集团军", en: "77th Group Army"}
     aliases: {zh: ["第 77 集团军"], en: ["PLA 77th Group Army"]}
     founded: "2017.04"
@@ -205,7 +218,7 @@ forces:
         name: {zh: "余红霞", en: "Yu Hongxia"}
     motto: {zh: "先把路修通，再把仗打赢", en: "First get the road through, then win the fight"}
     honours:
-      - {zh: "集体一等功（×2，2028、2032，山南雪灾和川西地震救援）", en: "First-Class Merit, collective (×2, 2028, 2032, the Shannan snow disaster and the west Sichuan earthquake)"}
+      - {order: ord_jynwm5, years: [2028, 2032], manner: {zh: "集体", en: collective}, note: {zh: "山南雪灾和川西地震救援", en: "the Shannan snow disaster and the west Sichuan earthquake"}}
     equipment:
       zh: "六个合成旅（其中两个山地合成旅），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。"
       en: "Six combined-arms brigades (two of them mountain brigades), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade."
@@ -217,6 +230,8 @@ forces:
     state: "country:CN"
     parent: mil_fk467x
     type: brigade
+    arms: [mountain]
+    number: 149
     names: {zh: "山地合成第 149 旅", en: "149th Mountain Combined-Arms Brigade"}
     aliases: {zh: ["陆军山地合成第 149 旅"], en: ["149th Mountain Brigade"]}
     founded: "2017.04"
@@ -230,7 +245,7 @@ forces:
         name: {zh: "卿海波", en: "Qing Haibo"}
     motto: {zh: "峨眉出发，雪山为家", en: "Out from Emei, at home in the snow mountains"}
     honours:
-      - {zh: "集体一等功（2028，山南雪灾救援）", en: "First-Class Merit, collective (2028, the Shannan snow disaster)"}
+      - {order: ord_jynwm5, years: [2028], manner: {zh: "集体", en: collective}, note: {zh: "山南雪灾救援", en: "the Shannan snow disaster"}}
     equipment:
       zh: "四个山地合成营、一个炮兵营、一个防空营、一个工兵营和一个勤务保障营，轻型高机动突击车和全地形车约二百辆，驮载机器人一个连。"
       en: "Four mountain combined-arms battalions, an artillery battalion, an air-defence battalion, an engineer battalion and a service support battalion, with about 200 light assault and all-terrain vehicles and a company of load-carrying robots."
@@ -242,6 +257,8 @@ forces:
     state: "country:CN"
     parent: mil_fk467x
     type: brigade
+    arms: [mountain]
+    number: 40
     names: {zh: "山地合成第 40 旅", en: "40th Mountain Combined-Arms Brigade"}
     aliases: {zh: ["陆军山地合成第 40 旅"], en: ["40th Mountain Brigade"]}
     founded: "2017.04"
@@ -255,7 +272,7 @@ forces:
         name: {zh: "唐玉婷", en: "Tang Yuting"}
     motto: {zh: "大渡河畔，山高我为峰", en: "By the Dadu River, we are the peak above the mountains"}
     honours:
-      - {zh: "集体一等功（2032，川西地震救援）", en: "First-Class Merit, collective (2032, the west Sichuan earthquake)"}
+      - {order: ord_jynwm5, years: [2032], manner: {zh: "集体", en: collective}, note: {zh: "川西地震救援", en: "the west Sichuan earthquake"}}
     equipment:
       zh: "四个山地合成营、一个炮兵营（车载榴弹炮和迫榴炮）、一个防空营、一个工兵营和一个勤务保障营，山地突击车约一百九十辆，运输无人机四十架。"
       en: "Four mountain combined-arms battalions, an artillery battalion (truck-mounted howitzers and gun-mortars), an air-defence battalion, an engineer battalion and a service support battalion, with about 190 mountain assault vehicles and 40 cargo drones."
@@ -267,6 +284,8 @@ forces:
     state: "country:CN"
     parent: mil_fk467x
     type: brigade
+    arms: [combined_arms]
+    number: 139
     names: {zh: "中型合成第 139 旅", en: "139th Medium Combined-Arms Brigade"}
     aliases: {zh: ["陆军中型合成第 139 旅"], en: ["139th Medium Brigade"]}
     founded: "2017.04"
@@ -280,7 +299,7 @@ forces:
         name: {zh: "宋佳慧", en: "Song Jiahui"}
     motto: {zh: "车轮滚滚，朝发夕至", en: "Wheels rolling: off at dawn, there by dusk"}
     honours:
-      - {zh: "集体二等功（2045，甘南地震救援）", en: "Second-Class Merit, collective (2045, the Gannan earthquake)"}
+      - {order: ord_2dgk7m, years: [2045], manner: {zh: "集体", en: collective}, note: {zh: "甘南地震救援", en: "the Gannan earthquake"}}
     equipment:
       zh: "四个中型合成营、一个炮兵营、一个防空营、一个工兵营、一个无人作战营和一个勤务保障营，八轮步兵战车和突击车约二百一十辆，地面无人车六十辆。"
       en: "Four medium combined-arms battalions, an artillery battalion, an air-defence battalion, an engineer battalion, an unmanned combat battalion and a service support battalion, with about 210 eight-wheeled infantry fighting vehicles and assault guns and 60 unmanned ground vehicles."
@@ -292,6 +311,8 @@ forces:
     state: "country:CN"
     parent: mil_00ya7t
     type: air_command
+    branch: air_force
+    arms: [air]
     names: {zh: "西部战区空军", en: "Western Theatre Air Force"}
     aliases: {zh: ["中国人民解放军西部战区空军"], en: ["Western Theatre Command Air Force"]}
     founded: "2016.02"
@@ -321,6 +342,7 @@ forces:
     state: "country:CN"
     parent: mil_he119j
     type: air_command
+    arms: [air]
     names: {zh: "西部战区空军乌鲁木齐基地", en: "Urumqi Base of the Western Theatre Air Force"}
     aliases: {zh: ["空军乌鲁木齐基地"], en: ["Urumqi Air Base Command"]}
     founded: "2017.05"
@@ -334,7 +356,7 @@ forces:
         name: {zh: "米热古丽·艾山", en: "Mihrigul Hesen"}
     motto: {zh: "天山南北，一声令下", en: "North and south of the Tianshan, at a single order"}
     honours:
-      - {zh: "集体二等功（2036，阿勒泰雪灾救援）", en: "Second-Class Merit, collective (2036, the Altay snow disaster)"}
+      - {order: ord_2dgk7m, years: [2036], manner: {zh: "集体", en: collective}, note: {zh: "阿勒泰雪灾救援", en: "the Altay snow disaster"}}
     equipment:
       zh: "歼击航空兵第 109、第 110、第 111 旅，两个地空导弹旅、一个雷达旅和一个远程无人机团，以及昌吉、乌鲁木齐、库尔勒、喀什、和田等处的场站。"
       en: "The 109th, 110th and 111th Fighter Brigades, two surface-to-air missile brigades, a radar brigade and a long-range drone regiment, with airfield stations at Changji, Urumqi, Korla, Kashgar, Hotan and elsewhere."
@@ -346,6 +368,7 @@ forces:
     state: "country:CN"
     parent: mil_he119j
     type: air_command
+    arms: [air]
     names: {zh: "西部战区空军拉萨基地", en: "Lhasa Base of the Western Theatre Air Force"}
     aliases: {zh: ["空军拉萨基地"], en: ["Lhasa Air Base Command"]}
     founded: "2017.05"
@@ -369,6 +392,8 @@ forces:
     state: "country:CN"
     parent: mil_he119j
     type: brigade
+    arms: [air]
+    number: 10
     names: {zh: "西部战区空军运输航空兵第 10 旅", en: "10th Transport Brigade of the Western Theatre Air Force"}
     aliases: {zh: ["运输航空兵第 10 旅"], en: ["10th Transport Brigade"]}
     founded: "2017.05"
@@ -382,7 +407,7 @@ forces:
         name: {zh: "焦长河", en: "Jiao Changhe"}
     motto: {zh: "哪里有难，哪里落地", en: "Wherever there is trouble, we land"}
     honours:
-      - {zh: "集体一等功（2032，川西地震救援）", en: "First-Class Merit, collective (2032, the west Sichuan earthquake)"}
+      - {order: ord_jynwm5, years: [2032], manner: {zh: "集体", en: collective}, note: {zh: "川西地震救援", en: "the west Sichuan earthquake"}}
     equipment:
       zh: "运-20 大型运输机两个大队、运-9 中型运输机一个大队、一个大型运输无人机中队和一个空投装载连，驻四川邛崃。"
       en: "Two squadrons of Y-20 heavy transports, a squadron of Y-9 medium transports, a flight of heavy cargo drones and an air-drop loading company, based at Qionglai in Sichuan."
@@ -394,6 +419,7 @@ forces:
     state: "country:CN"
     parent: mil_00ya7t
     type: command
+    branch: army
     names: {zh: "西部战区陆军", en: "Western Theatre Ground Force"}
     aliases: {zh: ["中国人民解放军西部战区陆军"], en: ["Western Theatre Command Ground Force"]}
     founded: "2016.02"
@@ -419,6 +445,8 @@ forces:
     state: "country:CN"
     parent: mil_j7rdrd
     type: brigade
+    arms: [artillery, missile]
+    number: 1
     names: {zh: "西部战区陆军远程火箭炮第 1 旅", en: "1st Long-Range Rocket Artillery Brigade of the Western Theatre Ground Force"}
     aliases: {zh: ["远程火箭炮第 1 旅"], en: ["Western Theatre Rocket Artillery Brigade"]}
     founded: "2034.06"
@@ -442,6 +470,7 @@ forces:
     state: "country:CN"
     parent: mil_j7rdrd
     type: brigade
+    arms: [mountain]
     names: {zh: "西部战区陆军高原勤务支援旅", en: "High-Altitude Service Support Brigade of the Western Theatre Ground Force"}
     aliases: {zh: ["西部战区高原勤务支援旅"], en: ["Western Theatre High-Altitude Support Brigade"]}
     founded: "2032.09"
@@ -455,7 +484,7 @@ forces:
         name: {zh: "德吉拉姆", en: "Dekyi Lhamo"}
     motto: {zh: "最高的哨所，最热的饭", en: "The highest posts, the hottest meals"}
     honours:
-      - {zh: "集体二等功（2036，高原哨所通光通氧工程）", en: "Second-Class Merit, collective (2036, fibre and oxygen for the high posts)"}
+      - {order: ord_2dgk7m, years: [2036], manner: {zh: "集体", en: collective}, note: {zh: "高原哨所通光通氧工程", en: "fibre and oxygen for the high posts"}}
     equipment:
       zh: "四个高原运输营、两个运输无人机营、一个道路抢修营、一个供氧供暖保障营和两所高原医疗站，重型牵引车六百多辆，运输无人机二百四十架。"
       en: "Four high-altitude transport battalions, two cargo drone battalions, a road repair battalion, an oxygen and heating battalion and two high-altitude medical stations, with more than 600 heavy tractors and 240 cargo drones."

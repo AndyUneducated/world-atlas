@@ -11,6 +11,7 @@ forces:
     state: div_r9whm0
     parent: mil_xn7qsy
     type: division
+    arms: [artillery]
     names: {zh: "马罗瓦托军区炮兵师", en: "Artillery Division of the Marovato Military District"}
     aliases: {zh: ["马罗瓦托炮兵师"], en: ["Marovato Artillery Division"]}
     founded: "2021.03"
@@ -29,7 +30,7 @@ forces:
     titles:
       - {zh: "红旗", en: "Red Banner"}
     honours:
-      - {zh: "北方红旗勋章（集体授予，2032）", en: "Order of the Northern Red Banner (conferred on the division, 2032)"}
+      - {order: ord_8768f2, years: [2032], manner: {zh: "集体授予", en: "conferred on the division"}}
     equipment:
       zh: "三个加农炮团、一个榴弹炮团、一个多管火箭炮团和一个炮兵侦察营，牵引和自行火炮、火箭炮约二百二十门，侦察营配炮位侦察雷达和小型无人机；平时的炮位是安达兰贝稀树草原上加固过的掩体。"
       en: "Three gun regiments, a howitzer regiment, a multiple-rocket regiment and an artillery reconnaissance battalion, with some 220 towed and self-propelled guns and rocket launchers; the reconnaissance battalion has counter-battery radar and small drones. In peacetime the guns stand in hardened emplacements on the Andalambe savanna."
@@ -41,6 +42,7 @@ forces:
     state: div_r9whm0
     parent: mil_xn7qsy
     type: brigade
+    arms: [engineers]
     names: {zh: "马罗瓦托军区工兵旅", en: "Engineer Brigade of the Marovato Military District"}
     aliases: {zh: ["马罗瓦托工兵旅"], en: ["Marovato Engineer Brigade"]}
     founded: "2021.03"
@@ -55,7 +57,7 @@ forces:
         name: {zh: "托乔尼里纳·沃希察拉", en: "Tojonirina Vohitsara"}
     motto: {zh: "每一米都踩过", en: "Every metre walked"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，2031，停火线碉堡群竣工）", en: "Order of the Red Banner of Labour (conferred on the brigade, 2031, on completing the ceasefire-line bunkers)"}
+      - {order: ord_nbwr0h, years: [2031], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "停火线碉堡群竣工", en: "on completing the ceasefire-line bunkers"}}
     equipment:
       zh: "两个工兵营、一个布雷扫雷营、一个舟桥营和一座混凝土预制厂，推土机、挖掘机、布雷车和扫雷车约一百五十台。"
       en: "Two engineer battalions, a mine-laying and mine-clearing battalion, a bridging battalion and a precast-concrete plant, with some 150 bulldozers, excavators, mine-laying and mine-clearing vehicles."
@@ -82,7 +84,7 @@ forces:
         name: {zh: "沃阿汉吉·法诺梅赞措阿", en: "Voahangy Fanomezantsoa"}
     motto: {zh: "城在碉堡后面", en: "The town stands behind the bunkers"}
     honours:
-      - {zh: "解放日勋章（集体授予，2037）", en: "Order of Liberation Day (conferred on the fortified region, 2037)"}
+      - {order: ord_dka44x, years: [2037], manner: {zh: "集体授予", en: "conferred on the fortified region"}}
     equipment:
       zh: "四个机枪炮兵营，守着城区外围第二道防线上的二百多座碉堡、炮塔和地下指挥所，配重机枪、反坦克炮、迫击炮和埋进混凝土里的旧坦克炮塔；北方公路进出城的路段另有两个公路守备连。"
       en: "Four machine-gun and artillery battalions manning more than two hundred bunkers, gun turrets and underground command posts on the second line round the town, armed with heavy machine guns, anti-tank guns, mortars and old tank turrets set in concrete; two road companies guard the Northern Highway where it enters and leaves the town."
@@ -117,6 +119,7 @@ forces:
     state: div_r9whm0
     parent: mil_9mjv8k
     type: special
+    arms: [mountain]
     names: {zh: "阿瓦拉齐人民军第 1 特种侦察旅山地侦察支队", en: "Mountain Reconnaissance Detachment of the 1st Special Reconnaissance Brigade"}
     aliases: {zh: ["马罗卡山地侦察支队"], en: ["Maroka Mountain Detachment"]}
     founded: "2046.01"
@@ -140,6 +143,7 @@ forces:
     state: div_r9whm0
     parent: mil_dgtgw7
     type: battalion
+    arms: [missile, naval, coastal]
     names: {zh: "阿瓦拉齐人民海军岸防导弹旅北部导弹群", en: "Northern Missile Group of the Coastal Missile Brigade"}
     aliases: {zh: ["莫龙齐拉卡导弹群"], en: ["Morontsiraka Missile Group"]}
     founded: "2045.12"
@@ -165,6 +169,7 @@ forces:
     state: div_r9whm0
     parent: mil_dgtgw7
     type: battalion
+    arms: [missile, naval, coastal]
     names: {zh: "阿瓦拉齐人民海军岸防导弹旅南部导弹群", en: "Southern Missile Group of the Coastal Missile Brigade"}
     aliases: {zh: ["安帕西马迪尼卡导弹群"], en: ["Ampasimadinika Missile Group"]}
     founded: "2045.12"
@@ -190,6 +195,7 @@ forces:
     state: div_r9whm0
     parent: mil_sfkmbb
     type: militia
+    arms: [guard]
     names: {zh: "安巴拉努西市工农赤卫队河口支队", en: "River Mouth Detachment of the Ambalanosy City Red Guards"}
     aliases: {zh: ["安巴拉努西河口支队"], en: ["Ambalanosy River Mouth Detachment"]}
     founded: "2029.04"
@@ -205,7 +211,7 @@ forces:
         name: {zh: "霍利亚里索阿·安德里亚米哈贾", en: "Holiarisoa Andriamihaja"}
     motto: {zh: "守住河口，守住稻田", en: "Hold the river mouth, hold the paddies"}
     honours:
-      - {zh: "齿轮与稻穗勋章二级（集体授予，2033，水稻连续五年丰收）", en: "Order of the Cog and Ear, Second Class (conferred on the detachment, 2033, for five record rice harvests running)"}
+      - {order: ord_wdwr6q, grade: second_class, years: [2033], manner: {zh: "集体授予", en: "conferred on the detachment"}, note: {zh: "水稻连续五年丰收", en: "for five record rice harvests running"}}
     equipment:
       zh: "红色河口区赤卫团、洛哈萨哈农庄赤卫团和西海岸守备营，步枪、机枪、迫击炮和几门老式海岸炮，渔业队改装的巡逻船，以及各农庄登记在册的拖拉机和卡车。"
       en: "The Red Estuary District Red Guard Regiment, the Lohasaha Farms Red Guard Regiment and the West Coast Garrison Battalion, with rifles, machine guns, mortars and a few old coastal guns, patrol boats converted from the fishing teams' craft, and the tractors and lorries on the farms' registers."
@@ -217,6 +223,7 @@ forces:
     state: div_r9whm0
     parent: mil_yezgxz
     type: regiment
+    arms: [militia, guard]
     names: {zh: "红色河口区赤卫团", en: "Red Estuary District Red Guard Regiment"}
     aliases: {zh: ["安巴拉努西红色河口区赤卫团"], en: ["Red Estuary Red Guard Regiment"]}
     founded: "2029.04"
@@ -242,6 +249,7 @@ forces:
     state: div_r9whm0
     parent: mil_yezgxz
     type: regiment
+    arms: [militia, guard]
     names: {zh: "洛哈萨哈农庄赤卫团", en: "Lohasaha Farms Red Guard Regiment"}
     aliases: {zh: ["洛哈萨哈赤卫团"], en: ["Lohasaha Red Guard Regiment"]}
     founded: "2029.04"
@@ -267,6 +275,7 @@ forces:
     state: div_r9whm0
     parent: mil_yezgxz
     type: battalion
+    arms: [coastal, guard, militia]
     names: {zh: "安巴拉努西市工农赤卫队西海岸守备营", en: "West Coast Garrison Battalion of the Ambalanosy City Red Guards"}
     aliases: {zh: ["西海岸守备营"], en: ["West Coast Garrison Battalion"]}
     founded: "2029.04"
@@ -290,6 +299,7 @@ forces:
     state: div_r9whm0
     parent: mil_sfkmbb
     type: militia
+    arms: [guard]
     names: {zh: "安巴拉努西市工农赤卫队西拉马米支队", en: "Siramamy Detachment of the Ambalanosy City Red Guards"}
     aliases: {zh: ["安巴拉努西西拉马米支队"], en: ["Ambalanosy Siramamy Detachment"]}
     founded: "2029.04"
@@ -315,6 +325,7 @@ forces:
     state: div_r9whm0
     parent: mil_gfh73c
     type: regiment
+    arms: [militia, guard]
     names: {zh: "西拉马米制糖厂赤卫团", en: "Siramamy Sugar Works Red Guard Regiment"}
     aliases: {zh: ["国营西拉马米制糖厂赤卫团"], en: ["Sugar Works Red Guard Regiment"]}
     founded: "2029.04"
@@ -340,6 +351,7 @@ forces:
     state: div_r9whm0
     parent: mil_gfh73c
     type: battalion
+    arms: [guard, militia]
     names: {zh: "安巴拉努西市工农赤卫队运输营", en: "Transport Battalion of the Ambalanosy City Red Guards"}
     aliases: {zh: ["安巴拉努西赤卫队运输营"], en: ["Ambalanosy Red Guard Transport Battalion"]}
     founded: "2029.04"
@@ -363,6 +375,7 @@ forces:
     state: div_r9whm0
     parent: mil_gfh73c
     type: regiment
+    arms: [air_defence, militia, guard]
     names: {zh: "安巴拉努西防空赤卫团", en: "Ambalanosy Air Defence Red Guard Regiment"}
     aliases: {zh: ["安巴拉努西赤卫队防空团"], en: ["Ambalanosy Red Guard Air Defence Regiment"]}
     founded: "2029.04"
@@ -387,6 +400,7 @@ forces:
     state: div_r9whm0
     parent: mil_sfkmbb
     type: militia
+    arms: [guard]
     names: {zh: "安巴拉努西市工农赤卫队西坡支队", en: "West Slope Detachment of the Ambalanosy City Red Guards"}
     aliases: {zh: ["安巴拉努西西坡支队"], en: ["Ambalanosy West Slope Detachment"]}
     founded: "2029.04"
@@ -402,7 +416,7 @@ forces:
         name: {zh: "拉多·安德里亚纳里沃", en: "Rado Andrianarivo"}
     motto: {zh: "山口后面还有我们", en: "Behind the passes, there is still us"}
     honours:
-      - {zh: "工农赤卫队功绩奖章（集体颁发，2042，西坡雪灾救援）", en: "Medal of Merit of the Workers' and Peasants' Guard (awarded to the detachment, 2042, for the rescue in the west-slope snows)"}
+      - {order: ord_3d6sht, years: [2042], manner: {zh: "集体颁发", en: "awarded to the detachment"}, note: {zh: "西坡雪灾救援", en: "for the rescue in the west-slope snows"}}
     equipment:
       zh: "阿齐莫赤卫团、马罗卡西坡牧场赤卫团和停火线工程赤卫营，步枪、迫击炮、驮马和牛群，碉堡线后面的疏散道路和山洞仓库。"
       en: "The Atsimo Red Guard Regiment, the Maroka West Slope Herders' Red Guard Regiment and the Ceasefire Line Works Red Guard Battalion, with rifles, mortars, pack horses and herds, and the evacuation roads and cave stores behind the bunker line."
@@ -414,6 +428,7 @@ forces:
     state: div_r9whm0
     parent: mil_hcz13x
     type: regiment
+    arms: [militia, guard]
     names: {zh: "阿齐莫赤卫团", en: "Atsimo Red Guard Regiment"}
     aliases: {zh: ["安巴拉努西阿齐莫赤卫团"], en: ["Ambalanosy Atsimo Red Guard Regiment"]}
     founded: "2029.04"
@@ -439,6 +454,7 @@ forces:
     state: div_r9whm0
     parent: mil_hcz13x
     type: regiment
+    arms: [militia, guard]
     names: {zh: "马罗卡西坡牧场赤卫团", en: "Maroka West Slope Herders' Red Guard Regiment"}
     aliases: {zh: ["西坡牧场赤卫团"], en: ["West Slope Herders' Regiment"]}
     founded: "2029.04"
@@ -464,6 +480,7 @@ forces:
     state: div_r9whm0
     parent: mil_hcz13x
     type: battalion
+    arms: [sector, militia, guard]
     names: {zh: "停火线工程赤卫营", en: "Ceasefire Line Works Red Guard Battalion"}
     aliases: {zh: ["安巴拉努西停火线工程赤卫营"], en: ["Ceasefire Line Works Battalion"]}
     founded: "2029.04"
@@ -477,7 +494,7 @@ forces:
         name: {zh: "托洛特拉·哈辛博拉", en: "Tolotra Hasimbola"}
     motto: {zh: "碉堡是我们砌的", en: "We laid these bunkers"}
     honours:
-      - {zh: "劳动红旗勋章（集体授予，2031，停火线碉堡群竣工）", en: "Order of the Red Banner of Labour (conferred on the battalion, 2031, on completing the ceasefire-line bunkers)"}
+      - {order: ord_nbwr0h, years: [2031], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "停火线碉堡群竣工", en: "on completing the ceasefire-line bunkers"}}
     equipment:
       zh: "泥瓦匠、木匠、石匠和铁匠组成的四个工程连，搅拌机、卡车和一座采石场，挖反坦克壕用的旧推土机和人力。"
       en: "Four works companies of masons, carpenters, stonecutters and smiths, with concrete mixers, lorries and a quarry, and old bulldozers and many hands for digging the anti-tank ditches."

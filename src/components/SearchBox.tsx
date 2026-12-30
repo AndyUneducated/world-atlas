@@ -544,7 +544,7 @@ export function SearchBox() {
         .filter((e): e is CardOf<"conflict"> => isA(e, "conflict") && (!scope || e.conflict.sides.some((s) => (s.states ?? []).some((id) => !!data.entities[id] && inScope(data.entities[id])))))
         .sort(
           (a, b) =>
-            STATUS_ORDER.indexOf(a.conflict.status) - STATUS_ORDER.indexOf(b.conflict.status) ||
+            STATUS_ORDER.indexOf(a.subtype) - STATUS_ORDER.indexOf(b.subtype) ||
             a.conflict.start.localeCompare(b.conflict.start),
         )
         .map((e) => ({ e, right: formatSpan(yearOf(e.conflict.start), e.conflict.end === undefined ? undefined : yearOf(e.conflict.end), lang, "figures") })),

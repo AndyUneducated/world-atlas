@@ -7,11 +7,11 @@ orders:
     precedence: 1
     established: 2018
     grades:
-      - {zh: "大项链", en: "Grand Collar"}
-      - {zh: "大十字章", en: "Grand Cross"}
-      - {zh: "司令级", en: "Commander"}
-      - {zh: "军官级", en: "Officer"}
-      - {zh: "骑士级", en: "Knight"}
+      - {key: grand_collar, zh: "大项链", en: "Grand Collar"}
+      - {key: grand_cross, zh: "大十字章", en: "Grand Cross"}
+      - {key: commander, zh: "司令级", en: "Commander"}
+      - {key: officer, zh: "军官级", en: "Officer"}
+      - {key: knight, zh: "骑士级", en: "Knight"}
     awarded_for: {zh: "自由邦的最高勋章，授予在多元共存、宗教自由、调解与公共服务中做出杰出贡献的人；总统当然获授大项链。", en: "The Free State's highest order, for outstanding service to living together, freedom of religion, mediation and public life; the President receives the Grand Collar ex officio."}
     design: {zh: "三个相扣的珐琅圆环组成三叶形徽章：红环、绿环、金环，各以金线包边，三环中间的空隙里是一颗小金星；徽章顶端以船旗蓝珐琅的绳结挂起。大项链由三环与可可荚交替的金链节组成；大十字章佩蓝色大绶配胸星；司令级佩于颈间；军官级缎带上加玫瑰花结；骑士级为银镀金。", en: "Three interlinked enamel rings, red, green and gold, each edged in gold wire, form a trefoil badge with a small gold star in the space between them; it hangs from a knot of ensign-blue enamel. The Grand Collar alternates gold links of the three rings and cacao pods; the Grand Cross is worn on a blue sash with a breast star; the Commander at the neck; the Officer with a rosette on the ribbon; the Knight in silver-gilt."}
     ribbon: [{color: "#1C4E9C", w: 4}, {color: "#C8102E", w: 1}, {color: "#2E7D32", w: 1}, {color: "#E9B949", w: 1}, {color: "#1C4E9C", w: 4}]
@@ -25,15 +25,16 @@ orders:
     precedence: 2
     established: 2018
     grades:
-      - {zh: "大十字章", en: "Grand Cross"}
-      - {zh: "司令级", en: "Commander"}
-      - {zh: "军官级", en: "Officer"}
-      - {zh: "骑士级", en: "Knight"}
+      - {key: grand_cross, zh: "大十字章", en: "Grand Cross"}
+      - {key: commander, zh: "司令级", en: "Commander"}
+      - {key: officer, zh: "军官级", en: "Officer"}
+      - {key: knight, zh: "骑士级", en: "Knight"}
     awarded_for: {zh: "授予在教育、科学、文化、经济和公共服务中有功的本国人和外国人，常授给萨马伊大学的学者和来访的外国元首。", en: "For merit in education, science, culture, the economy and public service, to citizens and foreigners alike; often given to scholars of the University of Samay and visiting heads of state."}
     design: {zh: "四臂外展的十字，臂面填玄武岩般的炭灰色珐琅，臂缘金线；中央圆盘里是火山的剖面，山体以黑珐琅表现，山顶升起金色的烟柱；四臂之间各伸出一片香草叶和一枚咖啡豆。大十字章佩深蓝大绶配胸星，司令级佩于颈间，军官级为金质、缎带加花结，骑士级为银质。", en: "A cross pattée with arms of charcoal-grey enamel like basalt, edged in gold; its centre disc shows the volcano in section, the mountain in black enamel with a gold plume rising from its crater, and a vanilla leaf and a coffee bean reach out between the arms. The Grand Cross is worn on a dark blue sash with a breast star, the Commander at the neck, the Officer in gold with a rosette, the Knight in silver."}
     ribbon: [{color: "#3A3A3A", w: 2}, {color: "#1C4E9C", w: 3}, {color: "#E9B949", w: 2}, {color: "#1C4E9C", w: 3}, {color: "#3A3A3A", w: 2}]
     notes: {zh: "火山勋章与三环勋章同年设立，是自由邦授给外国人最多的勋章，外交部把它叫做「我们的名片」。玄武岩色珐琅是萨马伊大学地质系的一位教授调出来的，他把火山岩磨成粉掺进釉料里，所以每一枚的灰色都略有不同。香草叶和咖啡豆代表火山灰土上的作物；四个等级之间只靠材料和佩戴方式区分，图案完全一样。", en: "Created the same year as the Three Rings, it is the order the Free State most often gives to foreigners, and the foreign ministry calls it 'our calling card'. The basalt-coloured enamel was mixed by a geology professor at the University of Samay, who ground volcanic rock into the glaze, so every piece is a slightly different grey. The vanilla leaf and coffee bean are the crops of the volcanic soil; the four classes differ only in material and how they are worn, the design being the same."}
     image: "Three-quarter view studio photograph on rough black volcanic stone: a cross pattée with arms of matte charcoal-grey enamel edged in gold, a centre disc showing a black enamel volcano with a gold plume rising from its crater, a small vanilla leaf and coffee bean reaching out between each pair of arms, on a short ribbon of dark blue with a gold centre stripe and grey edges. Warm side light. The cross fills most of the frame. No text, no lettering."
+    abroad: {zh: "萨马伊火山勋章", en: "Order of the Samay Volcano"}
 
   - id: ord_8xb314
     issuer: div_gebca7
@@ -58,6 +59,10 @@ orders:
     ribbon: [{color: "#1C4E9C", w: 5}, {color: "#FFFFFF", w: 2}, {color: "#1C4E9C", w: 5}]
     notes: {zh: "安巴罗之围在萨马伊的调解下结束，托管地成立后，第一批萨马伊维和人员在 2021 年登岸，奖章随之设立。灯塔的三道光照应国旗上的三个圆环。背面的头盔和稻草来自一张照片：一名维和士兵在停火当天把头盔放在农民的草垛上，帮他收稻子。再次服役者在缎带上加小火山徽，最多的人有四枚。", en: "The Siege of Ambaro ended through Samay's mediation, and when the trust territory was set up the first Samay peacekeepers landed in 2021, and this medal with them. The lighthouse's three beams answer the three rings of the flag. The helmet and straw on the back come from a photograph of a peacekeeper who, on the day of the ceasefire, set his helmet on a farmer's stack and helped him bring in the rice. Each further tour adds a small volcano to the ribbon; the most anyone wears is four."}
     image: "Studio photograph from straight above on khaki canvas: a round bronze medal showing fortress walls and a lighthouse casting three beams over a sea of glossy ensign-blue enamel, hanging from a short ensign-blue ribbon with a white centre stripe bearing one small bronze volcano device. Natural light shows the bronze patina. The medal fills most of the frame. No text, no lettering."
+    ungraded: {zh: "未加小火山徽", en: "Without the small volcano device", holders: any}
+    grade_style: device
+    grades:
+      - {key: small_volcano_device, zh: "小火山徽", en: "Small volcano device"}
 
   - id: ord_yjh1g2
     issuer: div_gebca7

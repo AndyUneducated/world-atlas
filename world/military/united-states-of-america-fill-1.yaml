@@ -15,6 +15,7 @@ forces:
     state: "country:US"
     parent: mil_t4mctc
     type: command
+    arms: [special]
     names: {zh: "美国陆军特种作战司令部", en: "US Army Special Operations Command"}
     aliases: {zh: ["陆军特种作战司令部"], en: ["USASOC", "Army Special Operations Command"]}
     founded: "1989.12"
@@ -38,6 +39,8 @@ forces:
     state: "country:US"
     parent: mil_7q9cch
     type: command
+    arms: [special, airborne]
+    number: 1
     names: {zh: "美国陆军第 1 特种部队司令部", en: "1st Special Forces Command (Airborne)"}
     aliases: {zh: ["第 1 特种部队司令部"], en: ["1st Special Forces Command"]}
     founded: "2014.09"
@@ -61,6 +64,8 @@ forces:
     state: "country:US"
     parent: mil_7q9cch
     type: regiment
+    arms: [armour, special]
+    number: 75
     names: {zh: "美国陆军第 75 游骑兵团", en: "75th Ranger Regiment"}
     aliases: {zh: ["第 75 游骑兵团"], en: ["75th Rangers"]}
     founded: "1989.12"
@@ -84,6 +89,8 @@ forces:
     state: "country:US"
     parent: mil_7q9cch
     type: regiment
+    arms: [air, special, airborne]
+    number: 160
     names: {zh: "美国陆军第 160 特种作战航空团", en: "160th Special Operations Aviation Regiment (Airborne)"}
     aliases: {zh: ["第 160 特种作战航空团", "暗夜潜行者"], en: ["160th SOAR", "Night Stalkers"]}
     founded: "1990.06"
@@ -107,6 +114,7 @@ forces:
     state: "country:US"
     parent: mil_t4mctc
     type: command
+    arms: [naval, special]
     names: {zh: "美国海军特种作战司令部", en: "Naval Special Warfare Command"}
     aliases: {zh: ["海军特种作战司令部"], en: ["NAVSPECWARCOM", "US Naval Special Warfare Command"]}
     founded: "1987.04"
@@ -130,6 +138,8 @@ forces:
     state: "country:US"
     parent: mil_rh4h2z
     type: special
+    arms: [naval]
+    number: 1
     names: {zh: "第 1 海军特种作战大队", en: "Naval Special Warfare Group 1"}
     aliases: {zh: ["海军特种作战第 1 大队"], en: ["NSWG-1"]}
     founded: "1987.04"
@@ -153,6 +163,8 @@ forces:
     state: "country:US"
     parent: mil_rh4h2z
     type: special
+    arms: [naval]
+    number: 2
     names: {zh: "第 2 海军特种作战大队", en: "Naval Special Warfare Group 2"}
     aliases: {zh: ["海军特种作战第 2 大队"], en: ["NSWG-2"]}
     founded: "1987.04"
@@ -176,6 +188,8 @@ forces:
     state: "country:US"
     parent: mil_rh4h2z
     type: special
+    arms: [naval]
+    number: 4
     names: {zh: "第 4 海军特种作战大队", en: "Naval Special Warfare Group 4"}
     aliases: {zh: ["海军特种作战第 4 大队"], en: ["NSWG-4"]}
     founded: "2002.10"
@@ -199,6 +213,7 @@ forces:
     state: "country:US"
     parent: mil_t4mctc
     type: air_command
+    arms: [air, special]
     names: {zh: "美国空军特种作战司令部", en: "Air Force Special Operations Command"}
     aliases: {zh: ["空军特种作战司令部"], en: ["AFSOC"]}
     founded: "1990.05"
@@ -222,6 +237,8 @@ forces:
     state: "country:US"
     parent: mil_6bnj2f
     type: special
+    arms: [air]
+    number: 1
     names: {zh: "美国空军第 1 特种作战联队", en: "1st Special Operations Wing"}
     aliases: {zh: ["第 1 特种作战联队"], en: ["1st SOW"]}
     founded: "1990.05"
@@ -245,6 +262,8 @@ forces:
     state: "country:US"
     parent: mil_6bnj2f
     type: special
+    arms: [air]
+    number: 24
     names: {zh: "美国空军第 24 特种作战联队", en: "24th Special Operations Wing"}
     aliases: {zh: ["第 24 特种作战联队"], en: ["24th SOW"]}
     founded: "2012.06"
@@ -268,6 +287,8 @@ forces:
     state: "country:US"
     parent: mil_6bnj2f
     type: special
+    arms: [air]
+    number: 27
     names: {zh: "美国空军第 27 特种作战联队", en: "27th Special Operations Wing"}
     aliases: {zh: ["第 27 特种作战联队"], en: ["27th SOW"]}
     founded: "2007.10"
@@ -291,6 +312,7 @@ forces:
     state: "country:US"
     parent: mil_n0f433
     type: air_command
+    arms: [air, guard]
     names: {zh: "空军国民警卫队作战空军部队", en: "Air National Guard Combat Air Forces"}
     aliases: {zh: ["空军国民警卫队作战部队"], en: ["ANG Combat Air Forces"]}
     founded: "2034.10"
@@ -314,6 +336,7 @@ forces:
     state: "country:US"
     parent: mil_k9zs6k
     type: other
+    arms: [air_defence, air, guard]
     names: {zh: "空军国民警卫队防空警戒部队", en: "Air National Guard Alert Force"}
     aliases: {zh: ["空军国民警卫队防空警戒联队"], en: ["ANG Alert Force"]}
     founded: "2034.10"
@@ -337,6 +360,7 @@ forces:
     state: "country:US"
     parent: mil_k9zs6k
     type: other
+    arms: [air, guard]
     names: {zh: "空军国民警卫队远征战斗机部队", en: "Air National Guard Expeditionary Fighter Force"}
     aliases: {zh: ["空军国民警卫队远征战斗机联队"], en: ["ANG Expeditionary Fighter Force"]}
     founded: "2034.10"
@@ -360,6 +384,7 @@ forces:
     state: "country:US"
     parent: mil_k9zs6k
     type: other
+    arms: [air, special, guard]
     names: {zh: "空军国民警卫队攻击与侦察部队", en: "Air National Guard Attack and Reconnaissance Force"}
     aliases: {zh: ["空军国民警卫队攻击侦察部队"], en: ["ANG Attack and Reconnaissance Force"]}
     founded: "2034.10"
@@ -383,6 +408,7 @@ forces:
     state: "country:US"
     parent: mil_n0f433
     type: air_command
+    arms: [air, guard]
     names: {zh: "空军国民警卫队机动空军部队", en: "Air National Guard Mobility Air Forces"}
     aliases: {zh: ["空军国民警卫队机动部队"], en: ["ANG Mobility Air Forces"]}
     founded: "2034.10"
@@ -406,6 +432,7 @@ forces:
     state: "country:US"
     parent: mil_vvs2fw
     type: other
+    arms: [air, guard, armour]
     names: {zh: "空军国民警卫队空中加油部队", en: "Air National Guard Tanker Force"}
     aliases: {zh: ["空军国民警卫队加油机部队"], en: ["ANG Tanker Force"]}
     founded: "2034.10"
@@ -429,6 +456,7 @@ forces:
     state: "country:US"
     parent: mil_vvs2fw
     type: other
+    arms: [air, guard]
     names: {zh: "空军国民警卫队空运与灭火部队", en: "Air National Guard Airlift and Firefighting Force"}
     aliases: {zh: ["空军国民警卫队空运灭火部队"], en: ["ANG Airlift and Firefighting Force"]}
     founded: "2034.10"
@@ -452,6 +480,7 @@ forces:
     state: "country:US"
     parent: mil_vvs2fw
     type: other
+    arms: [rescue, air, guard]
     names: {zh: "空军国民警卫队救援部队", en: "Air National Guard Rescue Force"}
     aliases: {zh: ["空军国民警卫队救援联队"], en: ["ANG Rescue Force"]}
     founded: "2034.10"
@@ -475,6 +504,7 @@ forces:
     state: "country:US"
     parent: mil_n0f433
     type: air_command
+    arms: [air, guard]
     names: {zh: "空军国民警卫队任务支援部队", en: "Air National Guard Mission Support Forces"}
     aliases: {zh: ["空军国民警卫队支援部队"], en: ["ANG Mission Support Forces"]}
     founded: "2034.10"
@@ -498,6 +528,7 @@ forces:
     state: "country:US"
     parent: mil_50tcn5
     type: other
+    arms: [cyber, air, signals, guard]
     names: {zh: "空军国民警卫队网络部队", en: "Air National Guard Cyber Force"}
     aliases: {zh: ["空军国民警卫队网络作战部队"], en: ["ANG Cyber Force"]}
     founded: "2034.10"
@@ -521,6 +552,7 @@ forces:
     state: "country:US"
     parent: mil_50tcn5
     type: other
+    arms: [air, guard, engineers]
     names: {zh: "空军国民警卫队工程与应急部队", en: "Air National Guard Engineering and Emergency Response Force"}
     aliases: {zh: ["空军国民警卫队工程应急部队"], en: ["ANG Engineering and Emergency Response Force"]}
     founded: "2034.10"
@@ -544,6 +576,7 @@ forces:
     state: "country:US"
     parent: mil_50tcn5
     type: other
+    arms: [air, signals, guard]
     names: {zh: "空军国民警卫队空中控制与通信部队", en: "Air National Guard Air Control and Communications Force"}
     aliases: {zh: ["空军国民警卫队空中控制通信部队"], en: ["ANG Air Control and Communications Force"]}
     founded: "2034.10"
@@ -567,6 +600,9 @@ forces:
     state: "country:US"
     parent: mil_gtxvde
     type: brigade
+    branch: army
+    arms: [infantry]
+    charge: arrows
     names: {zh: "加利福尼亚联合特遣部队金熊特遣队", en: "Task Force Golden Bear, Joint Task Force California"}
     aliases: {zh: ["金熊特遣队"], en: ["Task Force Golden Bear"]}
     founded: "2019.04"
@@ -592,6 +628,7 @@ forces:
     state: "country:US"
     parent: mil_gtxvde
     type: other
+    arms: [coastal]
     names: {zh: "加利福尼亚联合特遣部队海岸盾特遣队", en: "Task Force Coastal Shield, Joint Task Force California"}
     aliases: {zh: ["海岸盾特遣队"], en: ["Task Force Coastal Shield"]}
     founded: "2021.06"
@@ -615,6 +652,9 @@ forces:
     state: "country:US"
     parent: mil_gtxvde
     type: other
+    branch: army
+    arms: [infantry]
+    charge: eagle
     names: {zh: "加利福尼亚联合特遣部队红杉特遣队", en: "Task Force Redwood, Joint Task Force California"}
     aliases: {zh: ["红杉特遣队"], en: ["Task Force Redwood"]}
     founded: "2033.05"

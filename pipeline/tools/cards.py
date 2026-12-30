@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
+from atlas import figures  # noqa: E402
 from atlas.world import TEXT_KEYS, World  # noqa: E402
 
 YEAR = re.compile(r"\d{3,4}\s*年|(?<!\d)(1[5-9]\d\d|20\d\d)(?!\d)|[一二三四五六七八九〇零]{4}年|\d+\s*世纪|上世纪")
@@ -65,8 +66,9 @@ def main():
         e = pool.get(eid)
         if e is None:
             continue
-        zh, en = text(e, "zh"), text(e, "en")
-        notes_zh = len(CJK.findall(flatten((e.get("notes") or {}).get("zh", ""))))
+        # {{tokens}} (M314) are left out: a figure the build fills is not text to count, a record it checks not one to check by hand
+        zh, en = figures.TOKEN.sub("", text(e, "zh")), figures.TOKEN.sub("", text(e, "en"))
+        notes_zh = len(CJK.findall(figures.TOKEN.sub("", flatten((e.get("notes") or {}).get("zh", "")))))
         flags = []
         if args.min and notes_zh < args.min:
             flags.append(f"notes {notes_zh} < {args.min}")

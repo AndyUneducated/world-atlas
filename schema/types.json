@@ -537,12 +537,87 @@
   "zh": "str",
   "en": "str"
  },
+ "RecordHeld": {
+  "$doc": "A record the card holds (M314): the build checks it against every competitor in the scope, and the card's text names it with {{record:key@scope}}.",
+  "record": "#record_kind",
+  "scope": "#record_scope"
+ },
  "Honour": {
-  "$doc": "An honour as written, and (M221) the order it names and the grade, as the build read them from the line.",
-  "zh": "str",
-  "en": "str",
-  "order?": "id:order",
-  "grade?": "int"
+  "$doc": "An honour on its holder's card (M314): the facts of the record and the sentence the build wrote of it (atlas/orders.py `written`). The record's words (name, inscription, manner, note) are in the sentence, not carried twice.",
+  "order?": {
+   "$doc": "The order's card. A decoration of the holder's own state always has one.",
+   "$type": "id:order"
+  },
+  "grade?": {
+   "$doc": "The grade held: a `key` of the order's grades.",
+   "$type": "str"
+  },
+  "years?": {
+   "$doc": "The year of each conferral, in order; two or more are written ×N.",
+   "$type": "int[]"
+  },
+  "grade_years?": {
+   "$doc": "The year each bar or device was added, for a grade of an order whose grades are bars or devices (grade_style: device).",
+   "$type": "int[]"
+  },
+  "posthumous?": {
+   "$doc": "Conferred after the holder's death (追授).",
+   "$type": {
+    "$const": true
+   }
+  },
+  "title": {
+   "$doc": "The honour's name as the card shows it: the order as a [[link]] (under its name abroad on a foreigner's card), the inscription, the grade.",
+   "$type": "text"
+  },
+  "detail?": {
+   "$doc": "The brackets after the name, written out: foreign, manner, ×N, the years, the note.",
+   "$type": "text"
+  }
+ },
+ "HonourRecord": {
+  "$doc": "An honour as a person's or a force's record writes it (M314): the order by id, or the name of an honour that has no card, one of the two (atlas/orders.py honour_errors). The build writes the sentence of it (Honour).",
+  "$retired": {
+   "zh": "an honour is a record, not a sentence: `order: ord_…` (or `name: {zh, en}` for an honour with no card), `grade` (a key of the order's grades), `years: [2031, 2036]`, and where the card says more, `manner: {zh, en}` (how it was conferred, before the years) and `note: {zh, en}` (after them); the build writes the sentence (docs/people-research.md 第六节)",
+   "grade_year": "the year a bar or device was added is a list, for one added more than once: `grade_years: [2038, 2043]`",
+   "en": "an honour is a record, not a sentence (what to write is said of `zh`, beside it)"
+  },
+  "order?": {
+   "$doc": "The order's card. A decoration of the holder's own state always has one.",
+   "$type": "id:order"
+  },
+  "name?": {
+   "$doc": "The honour's name, where it has no card: a learned society's prize, a foreign medal the atlas has not drawn.",
+   "$type": "text"
+  },
+  "grade?": {
+   "$doc": "The grade held: a `key` of the order's grades.",
+   "$type": "str"
+  },
+  "years?": {
+   "$doc": "The year of each conferral, in order; two or more are written ×N.",
+   "$type": "int[]"
+  },
+  "grade_years?": {
+   "$doc": "The year each bar or device was added, for a grade of an order whose grades are bars or devices (grade_style: device).",
+   "$type": "int[]"
+  },
+  "posthumous?": {
+   "$doc": "Conferred after the holder's death (追授).",
+   "$type": {"$const": true}
+  },
+  "inscription?": {
+   "$doc": "The words the award bears, for an order whose every award has its own (inscribed: true).",
+   "$type": "text"
+  },
+  "manner?": {
+   "$doc": "How it was conferred, written before the years: 集体授予 / unit award. That an order is foreign is not written here: the build says it.",
+   "$type": "text"
+  },
+  "note?": {
+   "$doc": "What it was for, written after the years.",
+   "$type": "text"
+  }
  },
  "Engineering": {
   "$doc": "Structure profile and cost estimate of the stretches built under a route (US dollars).",
@@ -703,12 +778,23 @@
   "zone?": "id:division[]",
   "garrisons?": "id:place[]",
   "strength": "int",
+  "arms?": {
+   "$doc": "What kind of troops it is itself (M314), the most particular first; beside what its type gives. Not inherited.",
+   "$type": "#force_arm[]"
+  },
+  "number?": {
+   "$doc": "Its own number (M314): the 3 of 第 3 步兵师. The name's wording is held to it (atlas/military.py name_errors).",
+   "$type": "int"
+  },
   "equipment": "text",
   "commander": "@Seat",
   "offices": "@Seat[]",
   "motto": "text",
   "titles?": "text[]",
-  "honours?": "@Honour[]",
+  "honours?": {
+   "$type": "@Honour[]",
+   "$source": "@HonourRecord[]"
+  },
   "ranks?": "text[]",
   "uniform?": {
    "zh": "str",
@@ -760,13 +846,41 @@
   },
   "party?": "text",
   "faction?": "text",
-  "honours?": "@Honour[]"
+  "honours?": {
+   "$type": "@Honour[]",
+   "$source": "@HonourRecord[]"
+  }
  },
  "OrderFacts": {
   "$doc": "An order's facts as written.",
   "precedence": "int",
   "established?": "int",
-  "grades?": "text[]",
+  "grades?": {
+   "$doc": "Its grades, highest first; `key` is what a holder's record names the grade by.",
+   "$list": {
+    "key": "str",
+    "zh": "str",
+    "en": "str"
+   }
+  },
+  "grade_style?": {
+   "$doc": "How a holder's card writes a grade with the order's name, where not as a class after it.",
+   "$type": "#grade_style"
+  },
+  "ungraded?": {
+   "$doc": "That the order is also held without one of its grades: what that is called (the heading its holders stand under) and who may hold it so. `holders: own` — the issuer's own people (those for whom the order is their own state's to give), as where the grades are for foreigners; `any` — any holder, as the plain medal bars are added to. An order with grades and without this is always held in a grade; a holder outside `holders` too (atlas/orders.py goes_ungraded).",
+   "zh": "str",
+   "en": "str",
+   "holders": "#ungraded_holders"
+  },
+  "inscribed?": {
+   "$doc": "Every award bears words of its own (an inscribed plaque): a holder's record gives them (`inscription`).",
+   "$type": {"$const": true}
+  },
+  "abroad?": {
+   "$doc": "Its name on a foreigner's card (梅纳瓦利红星勋章 / Order of the Red Star of Menavaly); it holds the order's own name. Written once a foreigner holds it.",
+   "$type": "text"
+  },
   "awarded_for": "text",
   "design": "text",
   "ribbon": {
@@ -777,8 +891,7 @@
   }
  },
  "ConflictFacts": {
-  "$doc": "A conflict's facts as written.",
-  "status": "#war_status",
+  "$doc": "A conflict's facts as written. Where it stands (active, ceasefire, frozen, ended) is the card's `subtype`, written `status` in the record (M314: it is not carried twice).",
   "start": "str",
   "end?": "str",
   "places": "id:division[]",

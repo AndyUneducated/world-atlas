@@ -5,6 +5,12 @@
 # whose centre maps to frame.origin_lonlat; frame.scale converts design km to real km (areas by its
 # square). Division areas are taken from world/divisions/cn-ao.yaml (area_km2, real km²) and enforced.
 territory: div_hpmerr
+called:  # what card text calls this region where it states the scope of a record ({{record:…@region}}, pipeline/atlas/figures.py)
+  word: { zh: 领地, en: in the territory }
+  name: { zh: 北冰洋领地, en: in the Arctic Ocean Territory }
+  its: { zh: 领地, en: "territory's" }
+  also:  # other words for it, each with the form a token writes in its place; typed before a record's name they are refused
+    zh: { 全领地: word, 领地内: word }
 seed: 29
 frame:
   # The frame was grown 160 km northward for the northern islands; the origin moved north by half

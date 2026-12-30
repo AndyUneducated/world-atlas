@@ -8,6 +8,7 @@ forces:
     state: div_mj41d0
     parent: mil_zx15e8
     type: flotilla
+    arms: [missile]
     names: {zh: "安博哈拉联邦海军西北舰队导弹艇大队", en: "Missile Boat Group, North-West Fleet"}
     aliases: {zh: ["西北舰队导弹艇大队", "瓦凡博导弹艇大队"], en: ["North-West Fleet Missile Boat Group", "Vavambo Missile Boat Group"]}
     founded: "2021"
@@ -54,6 +55,7 @@ forces:
     state: div_mj41d0
     parent: mil_cf30mx
     type: battalion
+    arms: [marines, naval]
     names: {zh: "安博哈拉联邦海军东南舰队海军陆战营", en: "Marine Battalion, South-East Fleet"}
     aliases: {zh: ["安博哈拉海军陆战营", "东南舰队海军陆战营"], en: ["Ambohara Marine Battalion", "South-East Fleet Marine Battalion"]}
     founded: "2017.10"
@@ -67,7 +69,7 @@ forces:
         name: {zh: "法拉·安德里亚尼里纳", en: "Fara Andrianirina"}
     motto: {zh: "最后一个上船", en: "The last to board"}
     honours:
-      - {zh: "安巴罗之围纪念章（集体颁发，2022，表彰撤军时的断后）", en: "Siege of Ambaro Commemorative Medal (awarded to the unit, 2022, for covering the withdrawal)"}
+      - {order: ord_pzgz1r, years: [2022], manner: {zh: "集体颁发", en: "awarded to the unit"}, note: {zh: "表彰撤军时的断后", en: "for covering the withdrawal"}}
     equipment:
       zh: "三个陆战连、一个火力连和一个侦察潜水排，橡皮艇和铝制冲锋舟四十多艘，水陆两用装甲车十二辆；登陆时搭乘舰队的登陆舰「塔马塔」号和「安帕尼」号。"
       en: "Three marine companies, a fire support company and a reconnaissance diving platoon, with more than forty inflatable and aluminium assault boats and twelve amphibious armoured vehicles; for a landing it embarks in the fleet's landing ships Tamata and Ampany."
@@ -103,6 +105,9 @@ forces:
     state: div_mj41d0
     parent: mil_2jrqjt
     type: command
+    branch: national_guard
+    arms: [guard, coastal]
+    charge: anchor
     names: {zh: "安博哈拉国民警卫队港口警卫司令部", en: "National Guard Port Guard Command"}
     aliases: {zh: ["国民警卫队港口警卫司令部"], en: ["Port Guard Command of the National Guard"]}
     founded: "2045.03"
@@ -130,6 +135,7 @@ forces:
     state: div_mj41d0
     parent: mil_k3fth7
     type: battalion
+    arms: [guard]
     names: {zh: "安博哈拉国民警卫队塔马塔大队", en: "National Guard Tamata Battalion"}
     aliases: {zh: ["国民警卫队塔马塔大队"], en: ["Tamata Battalion of the National Guard"]}
     founded: "2017.09"
@@ -155,6 +161,7 @@ forces:
     state: div_mj41d0
     parent: mil_k3fth7
     type: battalion
+    arms: [guard]
     names: {zh: "安博哈拉国民警卫队瓦凡博大队", en: "National Guard Vavambo Battalion"}
     aliases: {zh: ["国民警卫队瓦凡博大队"], en: ["Vavambo Battalion of the National Guard"]}
     founded: "2017.09"
@@ -180,6 +187,7 @@ forces:
     state: div_mj41d0
     parent: mil_5g4665
     type: battalion
+    arms: [border, guard]
     names: {zh: "安博哈拉国民警卫队南部边境机动大队", en: "National Guard Southern Border Mobile Battalion"}
     aliases: {zh: ["南部边境机动大队", "国民警卫队南部边境机动大队"], en: ["Southern Border Mobile Battalion"]}
     founded: "2024.05"
@@ -203,6 +211,7 @@ forces:
     state: div_mj41d0
     parent: mil_5g4665
     type: battalion
+    arms: [border, guard]
     names: {zh: "安博哈拉国民警卫队南部边境公路检查大队", en: "National Guard Southern Border Road Checkpoint Battalion"}
     aliases: {zh: ["南部边境公路检查大队", "国民警卫队南部边境公路检查大队"], en: ["Southern Border Road Checkpoint Battalion"]}
     founded: "2022.02"

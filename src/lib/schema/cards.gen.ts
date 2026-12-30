@@ -28,7 +28,7 @@ export type BlocType = (typeof BLOC_TYPE_VALUES)[number];
 /** Organisations other than parties (M149); company: M300. */
 export const ORG_TYPE_VALUES = ["union", "business", "religious", "media", "ngo", "armed", "company", "other"] as const;
 export type OrgType = (typeof ORG_TYPE_VALUES)[number];
-/** The kinds of armed force (M229). */
+/** The kinds of armed force (M229). M314: `arms` — the arms a type itself gives its forces (a fleet is naval; atlas/insignia.py offers charges by arm); `branch` — the service a force of this type belongs to unless its record says otherwise (a coast guard); `echelon` — the echelon a type itself is; `zone` — how the map colours its defence zone whatever its branch (a fleet's is the sea's). */
 export const FORCE_TYPE_VALUES = ["armed_forces", "service", "guard", "special", "border", "coast_guard", "gendarmerie", "militia", "peacekeeping", "theatre", "district", "command", "fleet", "army", "corps", "division", "brigade", "flotilla", "air_command", "regiment", "battalion", "garrison", "sector", "other"] as const;
 export type ForceType = (typeof FORCE_TYPE_VALUES)[number];
 /** The kinds of honour (M221). */
@@ -43,9 +43,18 @@ export type WarStatus = (typeof WAR_STATUS_VALUES)[number];
 /** The languages a card may be named in; `tag` is the short tag under a card's title. */
 export const NAME_LANG_VALUES = ["zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri", "art-x-vanian", "art-x-arshaveti", "art-x-halvic", "art-x-meersk"] as const;
 export type NameLang = (typeof NAME_LANG_VALUES)[number];
-/** The generic service branches of a state's named forces. */
-export const FORCE_BRANCH_VALUES = ["army", "navy", "air_force", "marines", "coast_guard", "air_defence", "special_forces", "gendarmerie", "border_guard", "paramilitary", "militia", "guard", "peacekeepers", "private_military", "police", "rocket_force", "space_force", "cyber_force"] as const;
+/** The services a force may belong to: the generic branches of a state's named forces (its card's nation.military.forces), and from M314 a force's own `branch`, stated on its record or taken from its type or the force above it (docs/military.md). `zone` — how the map colours the defence zones of its forces: sea, security, or (unsaid) land. `types` — the only types of force that may be of this branch: joint is what a joint body is (the armed forces as a whole, a joint command, a theatre, a garrison or sector under one), never a formation, which says which service it is. */
+export const FORCE_BRANCH_VALUES = ["army", "navy", "air_force", "marines", "coast_guard", "air_defence", "special_forces", "gendarmerie", "border_guard", "paramilitary", "militia", "guard", "peacekeepers", "private_military", "police", "rocket_force", "space_force", "cyber_force", "joint", "logistics", "medical", "internal_troops", "party_guard", "national_guard", "reserve", "territorial", "fortress", "training"] as const;
 export type ForceBranch = (typeof FORCE_BRANCH_VALUES)[number];
+/** What kind of troops a force is (M314): its `arms`, written on its record, several where it is several (a mountain infantry brigade), the most particular first. Not inherited: a brigade of the navy is naval only if it says so. The insignia step offers charges by arm (atlas/insignia.py RULES and each tradition's rules in world/registry/insignia.yaml); a force_type may give arms of itself (`arms` on its value). `branches` — the only branches whose forces may be of this arm (a submarine force is a navy's). */
+export const FORCE_ARM_VALUES = ["airborne", "helicopter", "drone", "space", "missile", "air_defence", "air", "submarine", "marines", "amphibious", "coastal", "naval", "armour", "artillery", "engineers", "signals", "logistics", "medical", "training", "special", "mountain", "arctic", "border", "sector", "security", "guard", "peacekeeping", "militia", "mechanised", "infantry", "command", "cyber", "rescue", "police", "party_guard", "stormtroops", "guerrilla", "escort", "legionary", "coastal_defence", "naval_aviation", "intelligence", "coast_guard", "combined_arms"] as const;
+export type ForceArm = (typeof FORCE_ARM_VALUES)[number];
+/** The echelon of a formation (M314): given by its type where the type is one (`echelon` on force_type's values), else stated on its record (a guard brigade). `mark` — the symbol the map sets before the name of its defence zone; `series` — numbered in one run through its state or union, whose gaps world/registry/numbering.yaml accounts for (atlas/military.py numbering_errors). */
+export const FORCE_ECHELON_VALUES = ["army", "corps", "division", "brigade", "regiment", "battalion"] as const;
+export type ForceEchelon = (typeof FORCE_ECHELON_VALUES)[number];
+/** The charges a force's insignia may bear (M314): drawn in pipeline/atlas/insignia.py (C); --check holds the drawings to this list. */
+export const INSIGNIA_CHARGE_VALUES = ["star", "star_ring", "stars3", "sun", "sun16", "half_sun", "crescent", "cross", "cross_greek", "cross_pattee", "cross_maltese", "grille", "swastika", "sig", "bolt", "skull", "dharma_wheel", "cog", "cog_rice", "rice", "mountain", "peak", "peaks3", "edelweiss", "waves", "anchor", "trident", "ship", "wings", "wings_star", "aircraft", "rotor", "parachute", "parachute_wings", "rocket", "orbit", "globe", "olive_globe", "sword", "swords", "sword_wreath", "dagger_bolt", "rifles", "hoe_rifle", "rifle_spade", "star_rifles", "tank", "tank_swords", "gauntlet", "cannon", "missile", "radar", "tower", "castle", "portcullis", "bridge", "lighthouse", "eagle", "eagle_wreath", "key", "keys", "torch", "flame", "helmet", "laurel", "olive", "balance", "dipper", "dipper_balance", "halberds", "parasol", "parasol_peaks", "lotus", "wheel_lotus", "terraces", "maces", "crown", "crown_anchor", "flower5", "shipwheel", "ring", "broken_ring", "rings3", "hexagon", "grid", "chip", "saltire_star", "compass", "eye", "snowflake", "axe", "arrows", "hammer_sickle", "book_torch", "caduceus", "hourglass_shield", "spearhead", "oak", "pickaxe_rifle", "shield_sword", "drone", "submarine", "union_oars", "pearl_crown", "crown_lighthouse", "rowan", "heron", "windmill", "oath_hand", "canton_ring", "skis", "falcon", "falcon_anchor", "horseshoe", "sea_mine"] as const;
+export type InsigniaCharge = (typeof INSIGNIA_CHARGE_VALUES)[number];
 /** How a parliament is elected. */
 export const ELECTORAL_SYSTEM_VALUES = ["mmp", "fptp", "pr_reserved", "pr_regional", "top_two"] as const;
 export type ElectoralSystem = (typeof ELECTORAL_SYSTEM_VALUES)[number];
@@ -76,6 +85,12 @@ export type ShieldStyle = (typeof SHIELD_STYLE_VALUES)[number];
 /** The side of the road. */
 export const DRIVING_VALUES = ["left", "right"] as const;
 export type Driving = (typeof DRIVING_VALUES)[number];
+/** Who may hold an order without one of its grades (an order's `ungraded.holders`, atlas/orders.py goes_ungraded). own: the issuer's own people. any: any holder. */
+export const UNGRADED_HOLDERS_VALUES = ["own", "any"] as const;
+export type UngradedHolders = (typeof UNGRADED_HOLDERS_VALUES)[number];
+/** How a holder's card writes a grade with its order's name (M314, atlas/orders.py GRADED). class: after the name (一级 / , First Class), and what an order that says nothing uses. in: as class, the English with `in` (Cross of Honour in Gold). device: the grades are bars added to the plain medal, written in the brackets with the year each was added. */
+export const GRADE_STYLE_VALUES = ["class", "in", "device"] as const;
+export type GradeStyle = (typeof GRADE_STYLE_VALUES)[number];
 export const SEX_VALUES = ["m", "f"] as const;
 export type Sex = (typeof SEX_VALUES)[number];
 /** world-scale; a state's leader in its trade; a small state's mainstay. */
@@ -137,6 +152,12 @@ export type Glyph = (typeof GLYPH_VALUES)[number];
 /** The marks drawn for licence plates (src/lib/plateMarks.tsx PLATE_MARKS is typed by this list). */
 export const PLATE_MARK_VALUES = ["longship", "nordic_star", "rising_sun", "ilmara_oars", "polar_cairn"] as const;
 export type PlateMark = (typeof PLATE_MARK_VALUES)[number];
+/** The records a card may hold (M314): the name a {{record:key@scope}} token is filled with, after or before the scope's words. `also` lists other wordings of the name: a token does not write them, and typed after a scope's words they are refused like the name itself. What each measures and who competes is in pipeline/atlas/figures.py RECORDS. */
+export const RECORD_KIND_VALUES = ["longest_expressway", "longest_polar_expressway", "longest_road", "longest_railway", "longest_wheeled_railway", "longest_conventional_railway", "fastest_railway", "longest_bridge", "longest_road_bridge", "longest_railway_bridge", "longest_wheeled_railway_bridge", "longest_tunnel", "longest_road_tunnel", "longest_railway_tunnel", "longest_mountain_tunnel", "longest_road_mountain_tunnel", "longest_snow_shed", "longest_railway_snow_shed", "largest_island", "largest_lake", "largest_ice_cap", "longest_river", "longest_polar_river", "highest_peak", "highest_volcano", "highest_city"] as const;
+export type RecordKind = (typeof RECORD_KIND_VALUES)[number];
+/** Where a record holds: the whole world, or the region (the island or territory, world/generator/<name>.yaml) its card is built in. A {{record:…}} token writes the scope's words: the world's are `called` here, a region's are `called` in its generator file (word, name, …: the forms a token may ask for); `also` lists other words for the scope, which are refused before a record's name. */
+export const RECORD_SCOPE_VALUES = ["world", "region"] as const;
+export type RecordScope = (typeof RECORD_SCOPE_VALUES)[number];
 
 // ---- shared shapes (schema/types.json) ----
 /** A card's name in each language it has one; zh and en always. */
@@ -604,12 +625,50 @@ export type Wonder = {
   en: string;
 };
 
-/** An honour as written, and (M221) the order it names and the grade, as the build read them from the line. */
+/** A record the card holds (M314): the build checks it against every competitor in the scope, and the card's text names it with {{record:key@scope}}. */
+export type RecordHeld = {
+  record: RecordKind;
+  scope: RecordScope;
+};
+
+/** An honour on its holder's card (M314): the facts of the record and the sentence the build wrote of it (atlas/orders.py `written`). The record's words (name, inscription, manner, note) are in the sentence, not carried twice. */
 export type Honour = {
-  zh: string;
-  en: string;
+  /** The order's card. A decoration of the holder's own state always has one. */
   order?: string;
-  grade?: number;
+  /** The grade held: a `key` of the order's grades. */
+  grade?: string;
+  /** The year of each conferral, in order; two or more are written ×N. */
+  years?: number[];
+  /** The year each bar or device was added, for a grade of an order whose grades are bars or devices (grade_style: device). */
+  grade_years?: number[];
+  /** Conferred after the holder's death (追授). */
+  posthumous?: true;
+  /** The honour's name as the card shows it: the order as a [[link]] (under its name abroad on a foreigner's card), the inscription, the grade. */
+  title: Localized;
+  /** The brackets after the name, written out: foreign, manner, ×N, the years, the note. */
+  detail?: Localized;
+};
+
+/** An honour as a person's or a force's record writes it (M314): the order by id, or the name of an honour that has no card, one of the two (atlas/orders.py honour_errors). The build writes the sentence of it (Honour). */
+export type HonourRecord = {
+  /** The order's card. A decoration of the holder's own state always has one. */
+  order?: string;
+  /** The honour's name, where it has no card: a learned society's prize, a foreign medal the atlas has not drawn. */
+  name?: Localized;
+  /** The grade held: a `key` of the order's grades. */
+  grade?: string;
+  /** The year of each conferral, in order; two or more are written ×N. */
+  years?: number[];
+  /** The year each bar or device was added, for a grade of an order whose grades are bars or devices (grade_style: device). */
+  grade_years?: number[];
+  /** Conferred after the holder's death (追授). */
+  posthumous?: true;
+  /** The words the award bears, for an order whose every award has its own (inscribed: true). */
+  inscription?: Localized;
+  /** How it was conferred, written before the years: 集体授予 / unit award. That an order is foreign is not written here: the build says it. */
+  manner?: Localized;
+  /** What it was for, written after the years. */
+  note?: Localized;
 };
 
 /** Structure profile and cost estimate of the stretches built under a route (US dollars). */
@@ -748,6 +807,10 @@ export type ForceFacts = {
   zone?: string[];
   garrisons?: string[];
   strength: number;
+  /** What kind of troops it is itself (M314), the most particular first; beside what its type gives. Not inherited. */
+  arms?: ForceArm[];
+  /** Its own number (M314): the 3 of 第 3 步兵师. The name's wording is held to it (atlas/military.py name_errors). */
+  number?: number;
   equipment: Localized;
   commander: Seat;
   offices: Seat[];
@@ -809,7 +872,24 @@ export type PersonFacts = {
 export type OrderFacts = {
   precedence: number;
   established?: number;
-  grades?: Localized[];
+  /** Its grades, highest first; `key` is what a holder's record names the grade by. */
+  grades?: {
+    key: string;
+    zh: string;
+    en: string;
+  }[];
+  /** How a holder's card writes a grade with the order's name, where not as a class after it. */
+  grade_style?: GradeStyle;
+  /** That the order is also held without one of its grades: what that is called (the heading its holders stand under) and who may hold it so. `holders: own` — the issuer's own people (those for whom the order is their own state's to give), as where the grades are for foreigners; `any` — any holder, as the plain medal bars are added to. An order with grades and without this is always held in a grade; a holder outside `holders` too (atlas/orders.py goes_ungraded). */
+  ungraded?: {
+    zh: string;
+    en: string;
+    holders: UngradedHolders;
+  };
+  /** Every award bears words of its own (an inscribed plaque): a holder's record gives them (`inscription`). */
+  inscribed?: true;
+  /** Its name on a foreigner's card (梅纳瓦利红星勋章 / Order of the Red Star of Menavaly); it holds the order's own name. Written once a foreigner holds it. */
+  abroad?: Localized;
   awarded_for: Localized;
   design: Localized;
   ribbon: {
@@ -818,9 +898,8 @@ export type OrderFacts = {
   }[];
 };
 
-/** A conflict's facts as written. */
+/** A conflict's facts as written. Where it stands (active, ceasefire, frozen, ended) is the card's `subtype`, written `status` in the record (M314: it is not carried twice). */
 export type ConflictFacts = {
-  status: WarStatus;
   start: string;
   end?: string;
   places: string[];
@@ -1072,6 +1151,8 @@ export interface DivisionCard {
     guest?: string[];
   };
   wonder?: Wonder;
+  /** The records it holds (M314, atlas/figures.py). */
+  records?: RecordHeld[];
 }
 /** A division's fields that are read through src/lib/read only. */
 export interface DivisionSealed {
@@ -1098,7 +1179,7 @@ export interface DivisionSealed {
   image?: string;
 }
 
-/** An armed force (M229): a state's armed forces (level 0), a service or independent force (1), a command, district, theatre or fleet (2), down to its regiments. Written in world/military, built by pipeline/atlas/military.py. What a component sees: the fields that have a reader (src/lib/read) are in ForceSealed. */
+/** An armed force (M229): a state's armed forces (level 0), a service or independent force (1), a command, district, theatre or fleet (2), down to its regiments. Written in world/military, built by pipeline/atlas/military.py. M314: what it is (branch, arms, echelon, number, union) is written on its record; its type is `subtype` on the card, as every kind's is. What a component sees: the fields that have a reader (src/lib/read) are in ForceSealed. */
 export interface ForceCard {
   /** Its id: a prefix for what it is and six characters (pipeline/new_id.py); China and the United States are country:CN, country:US. */
   id: string;
@@ -1112,7 +1193,12 @@ export interface ForceCard {
   bbox: BBox;
   center: LngLat;
   force: ForceFacts & {
-    type: ForceType;
+    /** The service it belongs to (M314): what its record states, else what its type gives, else that of the force above it; `joint` only for a joint body (schema/enums.json force_branch `types`). Read as `force.branch`. */
+    branch: ForceBranch;
+    /** Its echelon, where it is a formation of one: its type's, or what its record states. */
+    echelon?: ForceEchelon;
+    /** The union of states whose joint force it is: stated on the top force of its tree, carried to every force under it. */
+    union?: string;
     level: number;
     /** The force directly above it; null for a state's armed forces and independent forces. */
     parent: string | null;
@@ -1163,6 +1249,8 @@ export interface NaturalCard {
   /** An archipelago: its islands. */
   islands?: string[];
   wonder?: Wonder;
+  /** The records it holds (M314, atlas/figures.py). */
+  records?: RecordHeld[];
 }
 /** A natural's fields that are read through src/lib/read only. */
 export interface NaturalSealed {
@@ -1193,12 +1281,13 @@ export interface OrderCard {
     /** Who awards it: a state, a territory, a province or a union of states. Reader: issuerOf. */
     issuer: string;
   };
-  /** Who holds it, read from the person and force cards (grade: an index into grades). */
+  /** Who holds it, from the honours on the person and force cards (M314): one entry per holder and grade (a `key` of grades), highest grade first, with the year of each conferral. */
   holders: {
     id: string;
-    grade?: number;
+    grade?: string;
+    /** Holds a graded order without a grade as the order says it may be held (`order.ungraded`). A holder with neither this nor a grade, on an order with grades, is one whose grade the cards do not record (known debt: honour_without_grade). */
+    ungraded?: true;
     years?: number[];
-    times?: number;
   }[];
 }
 /** A order's fields that are read through src/lib/read only. */
@@ -1409,6 +1498,10 @@ export interface PersonCard {
   subtype: PersonRole;
   status: CardStatus;
   notes: Localized;
+  /** They belong to no party (M314): written with `member_of: []`. Reader: partyOf (none). */
+  independent?: true;
+  /** Their party, where it has no card (M314): written with `member_of: []`; the party line says the rest. */
+  other_party?: Localized;
   person: PersonFacts;
 }
 /** A person's fields that are read through src/lib/read only. */
@@ -1433,6 +1526,9 @@ export interface PersonSealed {
     at: string;
     role: PersonRole;
   }[];
+  /** Readers: partyOf. */
+  /** The parties of their party line that are theirs, the one they are known by first (M314); empty where the line names parties and none is theirs; absent where it links none. Their colour is that party's. */
+  member_of?: string[];
   /** Readers: markOf. */
   /** A file under public/. */
   portrait?: string;
@@ -1542,6 +1638,8 @@ export interface RouteCard {
   background?: Localized;
   /** The longest bridge, tunnel and snow shed built under the line. */
   structures?: Partial<Record<StructureKind, Structure>>;
+  /** The records it holds, itself or its longest structures (M314, atlas/figures.py). */
+  records?: RecordHeld[];
   /** On a line the wonder is one of its structures. */
   wonder?: Wonder & {
     structure?: StructureKind;
@@ -1618,6 +1716,8 @@ export interface SealedFields {
     at: string;
     role: PersonRole;
   }[];
+  /** Readers: partyOf. */
+  member_of?: string[];
   /** Readers: markOf. */
   portrait?: string;
   /** Readers: markOf. */

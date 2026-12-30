@@ -71,6 +71,7 @@ forces:
     state: "country:US"
     parent: mil_7gsnm5
     type: service
+    branch: army
     names: {zh: 美国陆军, en: United States Army}
     aliases: {zh: [美国陆军部, 美国陆军总部], en: [US Army]}
     founded: "1775.06"
@@ -104,6 +105,8 @@ forces:
     state: "country:US"
     parent: mil_qzvx4r
     type: corps
+    arms: [airborne]
+    number: 18
     names: {zh: 美国陆军第 18 空降军, en: XVIII Airborne Corps}
     aliases: {zh: [第 18 空降军, 天龙军], en: [Sky Dragons]}
     founded: "1942.10"
@@ -135,6 +138,8 @@ forces:
     state: "country:US"
     parent: mil_7gsnm5
     type: service
+    branch: navy
+    arms: [naval]
     names: {zh: 美国海军, en: United States Navy}
     aliases: {zh: [美国海军部队], en: [US Navy]}
     founded: "1775.10"
@@ -204,6 +209,8 @@ forces:
     state: "country:US"
     parent: mil_7gsnm5
     type: service
+    branch: marines
+    arms: [marines, naval]
     names: {zh: 美国海军陆战队, en: United States Marine Corps}
     aliases: {zh: [美国陆战队], en: [US Marine Corps, US Marines]}
     founded: "1775.11"
@@ -235,6 +242,8 @@ forces:
     state: "country:US"
     parent: mil_kwct6c
     type: corps
+    arms: [marines]
+    number: 1
     names: {zh: 第 1 陆战远征军, en: I Marine Expeditionary Force}
     aliases: {zh: [美国海军陆战队第 1 远征军], en: [I MEF, First Marine Expeditionary Force]}
     founded: "1969.11"
@@ -260,6 +269,8 @@ forces:
     state: "country:US"
     parent: mil_7gsnm5
     type: service
+    branch: air_force
+    arms: [air]
     names: {zh: 美国空军, en: United States Air Force}
     aliases: {zh: [美国空军部队], en: [US Air Force, USAF]}
     founded: "1947.09"
@@ -291,6 +302,7 @@ forces:
     state: "country:US"
     parent: mil_02420s
     type: air_command
+    arms: [air]
     names: {zh: 美国空军空中作战司令部, en: Air Combat Command}
     aliases: {zh: [空中作战司令部], en: [ACC, USAF Air Combat Command]}
     founded: "1992.06"
@@ -316,6 +328,7 @@ forces:
     state: "country:US"
     parent: mil_02420s
     type: air_command
+    arms: [air]
     names: {zh: 美国空军空军机动司令部, en: Air Mobility Command}
     aliases: {zh: [空军机动司令部, 空中机动司令部], en: [AMC, USAF Air Mobility Command]}
     founded: "1992.06"
@@ -341,6 +354,8 @@ forces:
     state: "country:US"
     parent: mil_7gsnm5
     type: service
+    branch: space_force
+    arms: [space, air]
     names: {zh: 美国太空军, en: United States Space Force}
     aliases: {zh: [美国太空部队], en: [US Space Force, USSF]}
     founded: "2019.12"
@@ -416,6 +431,7 @@ forces:
     state: "country:US"
     parent: mil_rdhrgz
     type: command
+    arms: [coastal, guard]
     names: {zh: 美国海岸警卫队太平洋区, en: Coast Guard Pacific Area}
     aliases: {zh: [海岸警卫队太平洋区, 太平洋区司令部], en: [PACAREA, US Coast Guard Pacific Area]}
     founded: "1972.12"
@@ -471,6 +487,7 @@ forces:
     state: "country:US"
     parent: mil_gyqjwc
     type: fleet
+    branch: navy
     names: {zh: 美国太平洋舰队, en: United States Pacific Fleet}
     aliases: {zh: [太平洋舰队], en: [Pacific Fleet, PACFLT]}
     founded: "1907.04"
@@ -496,6 +513,8 @@ forces:
     state: "country:US"
     parent: mil_gyqjwc
     type: fleet
+    branch: navy
+    number: 3
     names: {zh: 美国第 3 舰队, en: United States Third Fleet}
     aliases: {zh: [第 3 舰队], en: [Third Fleet, US 3rd Fleet]}
     founded: "1943.03"
@@ -524,6 +543,8 @@ forces:
     state: "country:US"
     parent: mil_gyqjwc
     type: fleet
+    branch: navy
+    number: 7
     names: {zh: 美国第 7 舰队, en: United States Seventh Fleet}
     aliases: {zh: [第 7 舰队], en: [Seventh Fleet, US 7th Fleet]}
     founded: "1943.03"
@@ -603,6 +624,8 @@ forces:
     state: "country:US"
     parent: mil_s3spaa
     type: army
+    branch: army
+    number: 5
     names: {zh: 美国陆军北方司令部（第 5 集团军）, en: US Army North (Fifth Army)}
     aliases: {zh: [陆军北方司令部, 美国第 5 集团军], en: [Army North, Fifth Army, ARNORTH]}
     founded: "1943.01"
@@ -628,6 +651,7 @@ forces:
     state: "country:US"
     parent: mil_7gsnm5
     type: special
+    branch: special_forces
     names: {zh: 美国特种作战司令部, en: United States Special Operations Command}
     aliases: {zh: [美国特种作战部队], en: [US Special Operations Command, SOCOM]}
     founded: "1987.04"
@@ -716,6 +740,7 @@ forces:
   - id: mil_fs8wcx
     state: "country:US"
     type: militia
+    arms: [guard]
     names: {zh: 美国国民警卫队, en: National Guard of the United States}
     aliases: {zh: [美国国民警卫队部队], en: [US National Guard]}
     founded: "1903.01"
@@ -764,6 +789,8 @@ forces:
     state: "country:US"
     parent: mil_fs8wcx
     type: service
+    branch: army
+    arms: [guard]
     names: {zh: 陆军国民警卫队, en: Army National Guard}
     aliases: {zh: [美国陆军国民警卫队], en: [ARNG, US Army National Guard]}
     founded: "1933.06"
@@ -791,6 +818,8 @@ forces:
     state: "country:US"
     parent: mil_fs8wcx
     type: service
+    branch: air_force
+    arms: [air, guard]
     names: {zh: 空军国民警卫队, en: Air National Guard}
     aliases: {zh: [美国空军国民警卫队], en: [ANG, US Air National Guard]}
     founded: "1947.09"
@@ -818,6 +847,8 @@ forces:
     state: "country:US"
     parent: mil_fs8wcx
     type: militia
+    branch: national_guard
+    arms: [guard]
     names: {zh: 加利福尼亚国民警卫队, en: California National Guard}
     aliases: {zh: [加州国民警卫队, 加利福尼亚州国民警卫队], en: [California Guard]}
     founded: "2018"
@@ -840,7 +871,7 @@ forces:
         name: {zh: "达尼埃尔·罗查", en: "Daniel Rocha"}
     motto: {zh: "山火来时，我们先到", en: "When the fire comes, we are there first"}
     honours:
-      - {zh: "国会金质奖章（2033，授予 2032 年北部大火中参加扑救的全体加利福尼亚国民警卫队官兵）", en: "Congressional Gold Medal (2033, awarded to every member of the California National Guard who fought the great northern fire of 2032)"}
+      - {order: ord_ke6a4d, years: [2033], note: {zh: "授予 2032 年北部大火中参加扑救的全体加利福尼亚国民警卫队官兵", en: "awarded to every member of the California National Guard who fought the great northern fire of 2032"}}
     uniform:
       zh: 陆军和空军的军服，左肩佩加利福尼亚国民警卫队的臂章：白底上一头身上布满电路走线的棕熊和一颗红星，与州旗同一图案；山火季穿阻燃的黄色衬衫和绿色长裤。
       en: Army and Air Force uniforms with the California National Guard patch on the left sleeve, a brown bear covered in circuit traces with a red star on white, as on the state flag; in fire season, flame-resistant yellow shirts and green trousers.
@@ -856,6 +887,8 @@ forces:
     state: "country:US"
     parent: mil_42b6ab
     type: brigade
+    arms: [guard, infantry]
+    number: 3
     names: {zh: 加利福尼亚国民警卫队第 3 步兵旅, en: "3rd Infantry Brigade, California National Guard"}
     aliases: {zh: [加州国民警卫队第 3 步兵旅, 灰熊旅], en: [Grizzly Brigade]}
     founded: "2018.09"
@@ -873,7 +906,7 @@ forces:
     titles:
       - {zh: "灰熊旅（旅的绰号）", en: "Grizzly Brigade (the brigade's nickname)"}
     honours:
-      - {zh: "州警卫队功绩奖章（集体嘉奖，2032，扑救北部大火）", en: "State Guard Medal of Merit (unit citation, 2032, for fighting the great northern fire)"}
+      - {order: ord_mywgvm, years: [2032], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "扑救北部大火", en: "for fighting the great northern fire"}}
     equipment:
       zh: 三个步兵营（其中第 2 步兵营）、一个骑兵侦察中队、一个野战炮兵营和一个旅支援营，轮式装甲车约六十辆，另有两支常年待命的山火手工作业队。
       en: Three infantry battalions (the 2nd Infantry Battalion among them), a cavalry reconnaissance squadron, a field artillery battalion and a brigade support battalion, about 60 wheeled armoured vehicles, and two hand crews on standing wildfire alert.
@@ -885,6 +918,8 @@ forces:
     state: "country:US"
     parent: mil_42b6ab
     type: other
+    arms: [rescue, air, guard]
+    number: 129
     names: {zh: 加利福尼亚空军国民警卫队第 129 救援联队, en: "129th Rescue Wing, California Air National Guard"}
     aliases: {zh: [第 129 救援联队], en: [129th Rescue Wing]}
     founded: "2018.09"

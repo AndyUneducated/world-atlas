@@ -8,6 +8,8 @@ forces:
     state: div_3zzzry
     parent: mil_0j4fwy
     type: other
+    arms: [air]
+    number: 1
     names: {zh: "航空部第一航空队", en: "1st Air Wing, Aviation Department", art-x-ranova: "Elatra Voalohany, Departemanta Fiaramanidina"}
     founded: "2019.06"
     hq: poi_41dxw1
@@ -21,8 +23,8 @@ forces:
         name: {zh: "费尼特拉·安德里亚马纳纳", en: "Fenitra Andriamanana"}
     motto: {zh: "按小时计价，按秒钟交付", en: "Priced by the hour, delivered to the second"}
     honours:
-      - {zh: "游隼勋章（集体授予，2026，南方战争中在地面火力下为客户部队空投补给）", en: "Peregrine Medal (conferred on the wing, 2026, for air-dropping supplies to a client's troops under ground fire in the Southern War)"}
-      - {zh: "特许状日服务章（集体授予，2041，特许状二十周年空中表演）", en: "Charter Day Service Pin (conferred on the wing, 2041, for the air display on the charter's twentieth anniversary)"}
+      - {order: ord_g60dy4, years: [2026], manner: {zh: "集体授予", en: "conferred on the wing"}, note: {zh: "南方战争中在地面火力下为客户部队空投补给", en: "for air-dropping supplies to a client's troops under ground fire in the Southern War"}}
+      - {order: ord_9wx384, years: [2041], manner: {zh: "集体授予", en: "conferred on the wing"}, note: {zh: "特许状二十周年空中表演", en: "for the air display on the charter's twentieth anniversary"}}
     equipment:
       zh: "八架运输机、十二架轻型攻击机和四架教练机，一个空投与货运装载小组和一个飞行班；机组按合同成组出租，每个机组带自己的地勤和燃料报价单。"
       en: "Eight transports, twelve light attack aircraft and four trainers, an airdrop and cargo-loading team and a flying course; crews are hired out in sets under contract, each with its own ground crew and fuel quotation."
@@ -34,6 +36,7 @@ forces:
     state: div_3zzzry
     parent: mil_0j4fwy
     type: other
+    arms: [helicopter, air]
     names: {zh: "航空部直升机中队", en: "Helicopter Squadron, Aviation Department", art-x-ranova: "Andiany Angidimby, Departemanta Fiaramanidina"}
     founded: "2018.09"
     hq: poi_6e9ahp
@@ -47,7 +50,7 @@ forces:
         name: {zh: "拉希德·姆瓦基莱马", en: "Rashid Mwakilema"}
     motto: {zh: "先到着陆场，后谈价钱", en: "First to the landing zone, then the price"}
     honours:
-      - {zh: "游隼勋章（集体授予，2034，南线冲突中救出被围的客户车队）", en: "Peregrine Medal (conferred on the squadron, 2034, for rescuing a besieged client convoy in the Southern Front conflict)"}
+      - {order: ord_g60dy4, years: [2034], manner: {zh: "集体授予", en: "conferred on the squadron"}, note: {zh: "南线冲突中救出被围的客户车队", en: "for rescuing a besieged client convoy in the Southern Front conflict"}}
     equipment:
       zh: "八架武装直升机和六架运输直升机，一个伤员后送小组和一个机降训练班；直升机机械长[[per_z87t8k]]的机务班就在中队的机库里。"
       en: "Eight gunships and six transport helicopters, a casualty evacuation team and a heliborne training course; the maintenance crew of the chief helicopter mechanic, [[per_z87t8k]], works in the squadron's hangar."
@@ -60,6 +63,8 @@ forces:
     state: div_3zzzry
     parent: mil_cpt7yz
     type: brigade
+    arms: [infantry]
+    number: 1
     names: {zh: "陆上作战部第一步兵旅", en: "1st Infantry Brigade, Land Operations Department"}
     aliases: {zh: ["卡托拉第一步兵旅", "承包商第一步兵旅"], en: ["Katora 1st Infantry Brigade", "Contractors' Brigade"]}
     founded: "2018.03"
@@ -76,8 +81,8 @@ forces:
         name: {zh: "塔拉特拉·扎菲帕察", en: "Taratra Zafipatsa"}
     motto: {zh: "合同到期之前", en: "Until the contract runs out"}
     honours:
-      - {zh: "作战部署章（集体佩戴，2019 年起每份作战合同加刻一道编号条）", en: "Operational Deployment Badge (worn by the whole brigade, with a numbered bar for every combat contract since 2019)"}
-      - {zh: "董事长嘉奖（集体嘉奖，2043，公司成立二十五周年阅兵）", en: "Chairman's Commendation (unit citation, 2043, for the company's twenty-fifth anniversary parade)"}
+      - {order: ord_qv583r, years: [2019], manner: {zh: "集体佩戴", en: "worn by the whole brigade"}, note: {zh: "每份作战合同加刻一道编号条", en: "with a numbered bar for every combat contract"}}
+      - {order: ord_pghnnk, years: [2043], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "公司成立二十五周年阅兵", en: "for the company's twenty-fifth anniversary parade"}}
     equipment:
       zh: "三个步兵营，装甲越野车约六十辆、轻型迫击炮十八门、反无人机系统和两百多套夜视器材；营区操场边有一块电子屏，滚动显示各任务组还缺几名小队长。"
       en: "Three infantry battalions with about sixty armoured off-road vehicles, eighteen light mortars, counter-drone systems and more than two hundred sets of night-vision gear; an electronic board beside the parade ground scrolls through how many squad leaders each task group is short of."
@@ -89,6 +94,8 @@ forces:
     state: div_3zzzry
     parent: mil_0j4fwy
     type: other
+    arms: [drone, air]
+    number: 1
     names: {zh: "航空部第一无人机大队", en: "1st Drone Group, Aviation Department"}
     aliases: {zh: ["卡托拉第一无人机大队", "卡托拉无人机大队"], en: ["Katora 1st Drone Group", "Katora Drone Group"]}
     founded: "2036.03"
@@ -103,7 +110,7 @@ forces:
         name: {zh: "沃罗尼里娜·贝福扎", en: "Voronirina Befoza"}
     motto: {zh: "按小时计费的眼睛", en: "Eyes at an hourly rate"}
     honours:
-      - {zh: "特许状日服务章（集体授予，2041，特许状二十周年空中表演）", en: "Charter Day Service Pin (conferred on the group, 2041, for the air display on the charter's twentieth anniversary)"}
+      - {order: ord_9wx384, years: [2041], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "特许状二十周年空中表演", en: "for the air display on the charter's twentieth anniversary"}}
     equipment:
       zh: "约十二架长航时侦察无人机和四架攻击无人机，短跑道旁的六座小机库，一间二十四席的地下控制室和一个数据分析室；另有一套可装进两只集装箱运走的地面站。"
       en: "About twelve long-endurance reconnaissance drones and four strike drones, six small hangars beside the short runway, an underground control room with twenty-four seats and a data analysis room; also a ground station that packs into two shipping containers."

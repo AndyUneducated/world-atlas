@@ -9,6 +9,7 @@ forces:
   - id: mil_kxkkn1
     state: div_3w5wwh
     type: armed_forces
+    arms: [guard, coastal]
     names: {zh: 马哈维洛港口防卫队, en: Mahavelo Port Defence Force}
     aliases: {zh: [马哈维洛港口防卫队司令部], en: [Port Defence Force headquarters]}
     founded: "2017.08"
@@ -31,7 +32,7 @@ forces:
         name: {zh: "乌潘加·米尔扎", en: "Upanga Mirza"}
     motto: {zh: "港口开着，我们就在", en: "While the port is open, we are here"}
     honours:
-      - {zh: "港口荣誉奖章（集体嘉奖，2036，集装箱码头化学品仓库大火中疏散码头工人）", en: "Port Medal of Honour (unit citation, 2036, for evacuating the dockers from the chemical store fire at the container terminal)"}
+      - {order: ord_3ry90q, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "集装箱码头化学品仓库大火中疏散码头工人", en: "for evacuating the dockers from the chemical store fire at the container terminal"}}
     ranks:
       - {zh: 少尉, en: Second Lieutenant}
       - {zh: 中尉, en: Lieutenant}
@@ -55,6 +56,10 @@ forces:
     state: div_3w5wwh
     parent: mil_kxkkn1
     type: brigade
+    branch: army
+    arms: [guard, infantry, coastal]
+    number: 1
+    charge: ship
     names: {zh: 港口防卫队第一步兵旅, en: "1st Infantry Brigade, Port Defence Force"}
     aliases: {zh: [马哈维洛第一步兵旅], en: [Mahavelo 1st Infantry Brigade]}
     founded: "2031.01"
@@ -85,6 +90,9 @@ forces:
     state: div_3w5wwh
     parent: mil_kxkkn1
     type: flotilla
+    branch: navy
+    arms: [guard, coastal]
+    charge: anchor
     names: {zh: 港口防卫队海上中队, en: "Marine Squadron, Port Defence Force"}
     aliases: {zh: [马哈维洛海上中队], en: [Mahavelo Marine Squadron]}
     founded: "2018.03"
@@ -137,7 +145,7 @@ forces:
         name: {zh: "马赫法·贝霍里塔", en: "Mahefa Behorita"}
     motto: {zh: "货可以自由，私货不行", en: "Free trade, not free smuggling"}
     honours:
-      - {zh: "港口荣誉奖章（集体嘉奖，2041，台风中救起沉没渡轮上的一百三十七人）", en: "Port Medal of Honour (unit citation, 2041, for rescuing 137 people from a ferry sunk in a typhoon)"}
+      - {order: ord_3ry90q, years: [2041], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "台风中救起沉没渡轮上的一百三十七人", en: "for rescuing 137 people from a ferry sunk in a typhoon"}}
     ranks:
       - {zh: 关员, en: Customs Officer}
       - {zh: 督察, en: Inspector}
@@ -161,6 +169,8 @@ forces:
     state: div_3w5wwh
     parent: mil_eep3x7
     type: battalion
+    arms: [guard, coastal]
+    number: 1
     names: {zh: 港口防卫队第 1 港口守备营, en: "1st Port Garrison Battalion, Port Defence Force"}
     aliases: {zh: [马哈维洛第 1 港口守备营, 第 1 港口守备营], en: [Mahavelo 1st Port Garrison Battalion]}
     founded: "2017.08"
@@ -179,7 +189,7 @@ forces:
     titles:
       - {zh: "「白衣营」（码头工人对本营的老称呼，因联合共和国时代的白色热带军服得名）", en: "\"The White Battalion\" (the dockers' old name for it, from the white tropical uniform of the United Republic's day)"}
     honours:
-      - {zh: "港口荣誉奖章（集体嘉奖，2036，集装箱码头化学品仓库大火中疏散两千多名码头工人）", en: "Port Medal of Honour (unit citation, 2036, for evacuating more than two thousand dockers from the container terminal chemical warehouse fire)"}
+      - {order: ord_3ry90q, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "集装箱码头化学品仓库大火中疏散两千多名码头工人", en: "for evacuating more than two thousand dockers from the container terminal chemical warehouse fire"}}
     equipment:
       zh: 三个守备连和一个港口反恐排，十二辆轮式装甲车，码头和保税仓库区的岗楼、门禁和监控中心，以及自由贸易区外围的六个检查哨。
       en: Three garrison companies and a harbour counter-terrorism platoon, twelve wheeled armoured vehicles, the guard towers, gates and surveillance centre of the quays and bonded warehouses, and six checkpoints round the free trade zone.
@@ -191,6 +201,8 @@ forces:
     state: div_3w5wwh
     parent: mil_eep3x7
     type: battalion
+    arms: [guard, coastal]
+    number: 2
     names: {zh: 港口防卫队第 2 港口守备营, en: "2nd Port Garrison Battalion, Port Defence Force"}
     aliases: {zh: [马哈维洛第 2 港口守备营, 第 2 港口守备营, 机场岛守备营], en: [Mahavelo 2nd Port Garrison Battalion]}
     founded: "2019.04"
@@ -206,7 +218,7 @@ forces:
         name: {zh: "黄海宁", en: "Wong Haining"}
     motto: {zh: "桥在，岛在", en: "While the bridge stands, the island stands"}
     honours:
-      - {zh: "港口荣誉奖章（集体嘉奖，2043，沿海战争期间在机场人工岛戒备四十天）", en: "Port Medal of Honour (unit citation, 2043, for forty days on alert on the airport island in the Coastal War)"}
+      - {order: ord_3ry90q, years: [2043], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "沿海战争期间在机场人工岛戒备四十天", en: "for forty days on alert on the airport island in the Coastal War"}}
     equipment:
       zh: 三个守备连和一个防空排，八辆轮式装甲车，便携式防空导弹和机场周边的反无人机系统，跨海大桥两端的检查站和桥墩下的巡逻快艇泊位。
       en: Three garrison companies and an air-defence platoon, eight wheeled armoured vehicles, shoulder-fired air-defence missiles and the counter-drone system round the airport, the checkpoints at both ends of the sea bridge and a berth for patrol launches beneath its piers.

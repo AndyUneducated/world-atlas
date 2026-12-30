@@ -7,6 +7,7 @@ forces:
     state: div_q7nhd9
     parent: mil_a8p4wa
     type: battalion
+    arms: [infantry]
     names: {zh: "步兵第一大队兰杰瓦旗", en: "Ranjeva Banner of the 1st Infantry Battalion"}
     aliases: {zh: ["军团兰杰瓦旗", "第一旗"], en: ["Ranjeva Banner of the Legion", "the First Banner"]}
     founded: "2018.02"
@@ -25,8 +26,8 @@ forces:
     titles:
       - {zh: "创团队长之旗（2018 年大殡后以创团队长命名）", en: "The Founder's Banner (named for the founding Captain after the great funeral of 2018)"}
     honours:
-      - {zh: "殉道者十字勋章（集体授予，2018，追念港口战斗中阵亡的弟兄）", en: "Order of the Martyrs' Cross (conferred on the banner, 2018, for its dead in the harbour fighting)"}
-      - {zh: "大殡三十周年纪念章（旗帜绶带，2048）", en: "Great Funeral Thirtieth Jubilee Medal (banner ribbon, 2048)"}
+      - {order: ord_epze0j, years: [2018], manner: {zh: "集体授予", en: "conferred on the banner"}, note: {zh: "追念港口战斗中阵亡的弟兄", en: "for its dead in the harbour fighting"}}
+      - {order: ord_afb5er, years: [2048], manner: {zh: "旗帜绶带", en: "banner ribbon"}}
     equipment:
       zh: "六个步兵巢群、一个机枪巢和一个仪仗巢，步枪、通用机枪和火箭筒，十辆改装皮卡；殡仪大道上举烛列队用的铜烛台三百支。"
       en: "Six groups of rifle nests, a machine-gun nest and a ceremonial nest, with rifles, machine guns and rocket launchers, ten converted pickups and three hundred brass candlesticks for lining the Funeral Avenue."
@@ -38,6 +39,7 @@ forces:
     state: div_q7nhd9
     parent: mil_a8p4wa
     type: battalion
+    arms: [infantry, coastal]
     names: {zh: "步兵第一大队港口旗", en: "Harbour Banner of the 1st Infantry Battalion"}
     aliases: {zh: ["军团港口旗"], en: ["Harbour Banner of the Legion"]}
     founded: "2018.02"
@@ -54,8 +56,8 @@ forces:
         name: {zh: "桑德拉塔·维洛马", en: "Sandrata Veloma"}
     motto: {zh: "路障还在鱼市", en: "The barricade still stands at the fish market"}
     honours:
-      - {zh: "殉道者十字勋章（集体授予，2018，追念守鱼市路障阵亡的弟兄）", en: "Order of the Martyrs' Cross (conferred on the banner, 2018, for those killed holding the fish market barricade)"}
-      - {zh: "绿衫荣誉章（集体授予，2034，抢修东谷公路）", en: "Green Shirt Badge of Honour (conferred on the banner, 2034, for repairing the East Valley road)"}
+      - {order: ord_epze0j, years: [2018], manner: {zh: "集体授予", en: "conferred on the banner"}, note: {zh: "追念守鱼市路障阵亡的弟兄", en: "for those killed holding the fish market barricade"}}
+      - {order: ord_17bgj7, years: [2034], manner: {zh: "集体授予", en: "conferred on the banner"}, note: {zh: "抢修东谷公路", en: "for repairing the East Valley road"}}
     equipment:
       zh: "六个步兵巢群、一个机枪巢和一个工兵巢，步枪、机枪和几具火箭筒，九辆改装皮卡，修路用的铁镐和两台旧推土机。"
       en: "Six groups of rifle nests, a machine-gun nest and a pioneer nest, with rifles, machine guns and a few rocket launchers, nine converted pickups, picks for road work and two old bulldozers."
@@ -67,6 +69,8 @@ forces:
     state: div_q7nhd9
     parent: mil_2aa0mb
     type: battalion
+    arms: [infantry]
+    number: 1
     names: {zh: "步兵第二大队第一步兵旗", en: "1st Infantry Banner of the 2nd Infantry Battalion"}
     aliases: {zh: ["白石大队第一步兵旗", "抬棺旗"], en: ["1st Infantry Banner of the White Stone Battalion", "the Bearers' Banner"]}
     founded: "2018.04"
@@ -83,7 +87,7 @@ forces:
         name: {zh: "贝福塔卡·安德里拉希", en: "Befotaka Andrilahy"}
     motto: {zh: "我们抬他们回家", en: "We carry them home"}
     honours:
-      - {zh: "守夜烛火章（集体授予，2032，十四年间为每一具归国的灵柩守夜）", en: "Vigil Candle Badge (conferred on the banner, 2032, for fourteen years of vigil over every coffin brought home)"}
+      - {order: ord_a5fh61, years: [2032], manner: {zh: "集体授予", en: "conferred on the banner"}, note: {zh: "十四年间为每一具归国的灵柩守夜", en: "for fourteen years of vigil over every coffin brought home"}}
     equipment:
       zh: "五个步兵巢群和一个机枪巢，步枪、机枪和火箭筒，六辆改装皮卡，两辆漆成黑色的灵车和一套抬棺用的绳带。"
       en: "Five groups of rifle nests and a machine-gun nest, with rifles, machine guns and rocket launchers, six converted pickups, two lorries painted black as hearses and a set of bearers' straps."
@@ -95,6 +99,8 @@ forces:
     state: div_q7nhd9
     parent: mil_2aa0mb
     type: battalion
+    arms: [infantry]
+    number: 2
     names: {zh: "步兵第二大队第二步兵旗", en: "2nd Infantry Banner of the 2nd Infantry Battalion"}
     aliases: {zh: ["白石大队第二步兵旗", "采石旗"], en: ["2nd Infantry Banner of the White Stone Battalion", "the Quarry Banner"]}
     founded: "2018.04"
@@ -111,7 +117,7 @@ forces:
         name: {zh: "拉希特拉·佐齐索阿", en: "Lahitra Zotsisoa"}
     motto: {zh: "石头记得每一个名字", en: "Stone remembers every name"}
     honours:
-      - {zh: "志愿军团南方十字章（集体授予，2032，全旗随志愿军团轮换）", en: "Southern Cross of the Volunteer Legion (conferred on the banner, 2032, when the whole banner went south)"}
+      - {order: ord_gttjer, years: [2032], manner: {zh: "集体授予", en: "conferred on the banner"}, note: {zh: "全旗随志愿军团轮换", en: "when the whole banner went south"}}
     equipment:
       zh: "五个步兵巢群和一个爆破巢，步枪、机枪和炸药，七辆改装皮卡，白丘山坡上的四座岗楼。"
       en: "Five groups of rifle nests and a demolition nest, with rifles, machine guns and explosives, seven converted pickups and four watchtowers on the slopes of the White Hills."

@@ -7,17 +7,18 @@ orders:
     precedence: 1
     established: 1975
     grades:
-      - {zh: "特级大十字章", en: "Special Grand Cross"}
-      - {zh: "大十字章", en: "Grand Cross"}
-      - {zh: "大功绩十字章", en: "Great Cross of Merit"}
-      - {zh: "军官级", en: "Officer"}
-      - {zh: "骑士级", en: "Knight"}
-      - {zh: "十字章", en: "Cross"}
+      - {key: special_grand_cross, zh: "特级大十字章", en: "Special Grand Cross"}
+      - {key: grand_cross, zh: "大十字章", en: "Grand Cross"}
+      - {key: great_cross_of_merit, zh: "大功绩十字章", en: "Great Cross of Merit"}
+      - {key: officer, zh: "军官级", en: "Officer"}
+      - {key: knight, zh: "骑士级", en: "Knight"}
+      - {key: cross, zh: "十字章", en: "Cross"}
     awarded_for: {zh: "联邦唯一的综合性勋章，授予在政治、经济、文化、社会和公益各领域对联邦有特殊贡献的公民和外国人；联邦总统任内当然获授特级大十字章。", en: "The federation's one general order, for citizens and foreigners of special service to the federation in politics, the economy, culture, society and public life; the Federal President holds the Special Grand Cross ex officio."}
     design: {zh: "四臂为尖长菱形的十字，白珐琅面、银镀金边，每臂正中顺长嵌一道金线，与国旗白带中的金线呼应；十字背后是一圈蓝珐琅环，环上十四颗小银星。中心圆盘为蓝珐琅，上有一卷半展开的金色宪法卷轴。特级大十字章镶小钻、配金链；大十字章配大绶和八角银胸星；大功绩十字章挂颈；军官级佩胸前；骑士级绶带加白结；十字章无蓝环。", en: "A cross of four long pointed lozenge arms in white enamel with silver-gilt edges, a gold line running down the middle of each arm to echo the gold line through the flag's white band; behind it a ring of blue enamel with fourteen small silver stars. The centre disc is blue enamel with a half-unrolled gold scroll of the constitution. The Special Grand Cross adds small diamonds and a gold chain; the Grand Cross a blue-and-white sash and an eight-pointed silver breast star; the Great Cross of Merit is worn at the neck; the Officer on the breast; the Knight with a small white knot on the ribbon; the plain Cross without the blue ring."}
     ribbon: [{color: "#2F5D8C", w: 4}, {color: "#FFFFFF", w: 1}, {color: "#D4AF37", w: 1}, {color: "#FFFFFF", w: 1}, {color: "#2F5D8C", w: 4}]
     notes: {zh: "联邦成立之初，议会拒绝沿用维德拉王国的骑士团，认为共和国不该有「骑士」。1975 年妥协设立联邦功绩勋章，只用一种勋章覆盖所有领域，但保留了王国勋章的分级名称，于是出现「骑士级」这样的称呼。菱形臂的十字是斯韦滕美术学院的一位玻璃雕刻家设计的，他说金线像一根缝线，把十四块布缝在一起。前总理日维奇在谷地战争后谢绝了这枚勋章。", en: "When the federation was founded parliament refused to carry over the Kingdom of Vedra's orders of knighthood, holding that a republic should have no knights. The compromise of 1975 was a single Federal Order of Merit for every field, keeping the old kingdom's grade names, hence the 'Knight' class. A glass engraver from the Sveten Academy of Fine Arts designed the lozenge-armed cross, saying the gold line was a seam stitching fourteen pieces of cloth together. Former Chancellor Zhivich declined it after the Valley War."}
     image: "Studio photograph, three-quarter view, on dark navy moire silk: a cross of four long pointed lozenge-shaped white enamel arms with silver-gilt edges and a thin gold line down each arm, a blue enamel ring with fourteen small silver stars behind it, a blue centre disc with a half-unrolled gold scroll, small diamonds along the edges, hung from a gold chain beside a blue and white ribbon, bright clean light, no text, no lettering"
+    abroad: {zh: "瓦尼亚联邦功绩勋章", en: "Federal Order of Merit of Vania"}
 
   - id: ord_1w1ab4
     issuer: div_mxk885
@@ -42,6 +43,7 @@ orders:
     ribbon: [{color: "#6495ED", w: 3}, {color: "#FFFFFF", w: 1}, {color: "#6495ED", w: 4}, {color: "#FFFFFF", w: 1}, {color: "#6495ED", w: 3}]
     notes: {zh: "矢车菊是平原麦田里最常见的野花，农人说它跟着麦子走。1996 年北方平原的大洪水后，联邦议院为表彰数万名自发救灾的志愿者设立这枚奖章。设计者是一位做陶瓷的女艺术家，她用矢车菊蓝珐琅调了一百多次才满意。谷地战争后，它常授给在城郊接待难民的志愿者和医生。", en: "The cornflower is the commonest wild flower of the plain's wheat fields; farmers say it follows the wheat. After the great flood on the northern plain in 1996 the Federal Assembly created the medal to honour the tens of thousands who volunteered in the relief. Its designer, a woman ceramicist, mixed the blue enamel more than a hundred times before she was satisfied. Since the Valley War it has often gone to volunteers and doctors receiving refugees on the edges of cities."}
     image: "Studio photograph, three-quarter view, on dark wheat-coloured burlap: a cornflower badge with twelve toothed funnel-shaped florets in vivid cornflower-blue enamel around a deep violet centre dotted with silver grains, two slender silver leaves crossed behind, hanging from a ring of plaited silver straw on a short cornflower-blue ribbon with thin white stripes, warm daylight, no text, no lettering"
+    abroad: {zh: "瓦尼亚矢车菊奖章", en: "Cornflower Medal of Vania"}
 
   - id: ord_8k7m6a
     issuer: div_mxk885
@@ -50,14 +52,16 @@ orders:
     precedence: 4
     established: 1986
     grades:
-      - {zh: "金质", en: "Gold"}
-      - {zh: "银质", en: "Silver"}
-      - {zh: "铜质", en: "Bronze"}
+      - {key: gold, zh: "金质", en: "Gold"}
+      - {key: silver, zh: "银质", en: "Silver"}
+      - {key: bronze, zh: "铜质", en: "Bronze"}
     awarded_for: {zh: "授予在服役中表现忠诚、出色或在危险中履行职责的联邦国防军官兵和文职人员；金质用于英勇行为。", en: "For soldiers and civilians of the Federal Defence Force of loyal and excellent service or duty done in danger; the Gold for acts of courage."}
     design: {zh: "一枚四臂末端分叉并向外卷曲的十字，像铁锚的爪；中心是深蓝珐琅圆盘，盘上浮雕一座山口的石砌瞭望塔，塔顶一颗白星。十字四角之间各伸出一片椴树叶。金质、银质、铜质依金属区分，金质的星改为白珐琅，并在挂环上加一片金质橡叶。", en: "A cross moline, each arm forking at its end and curling outward like the flukes of an anchor; its centre a deep blue enamel disc with a stone watchtower in a mountain pass in relief and a white star above the tower. A linden leaf springs between each pair of arms. The Gold, Silver and Bronze differ by metal; the Gold's star is white enamel and its ring carries a small gold oak leaf."}
     ribbon: [{color: "#1C2E4A", w: 2}, {color: "#FFFFFF", w: 1}, {color: "#2F5D8C", w: 4}, {color: "#FFFFFF", w: 1}, {color: "#1C2E4A", w: 2}]
     notes: {zh: "1986 年联邦国防军改组后设立，此前军人只能获授民用的联邦功绩勋章。瞭望塔是北方山口一座王国时代的石塔，国防军把它当作军徽，象征「守而不攻」；椴树是瓦尼亚人在村口栽种的树。谷地战争和托尔卡平叛后，金质十字的授予引起过争论：统一阵线要求多授，社会民主联盟要求逐案公开理由。", en: "Created in 1986 when the Federal Defence Force was reorganised; before then soldiers could receive only the civil Federal Order of Merit. The watchtower is a kingdom-era stone tower in a northern pass that the force took as its badge, meaning 'to guard, not to attack'; the linden is the tree Vanians plant at the village edge. Awards of the Gold after the Valley War and the Torka counter-insurgency have been argued over: the United Front wants more given, the Social Democratic Alliance wants the reasons made public case by case."}
     image: "Studio photograph from straight above on dark field-grey wool: a gold cross moline with forked, outward-curling arm ends, a deep blue enamel centre disc showing a stone watchtower in a mountain pass with a white enamel star above, linden leaves between the arms, a small gold oak leaf on the suspension ring, short ribbon of dark navy edges, white stripes and a blue centre, crisp light, no text, no lettering"
+    grade_style: in
+    abroad: {zh: "瓦尼亚联邦国防军荣誉十字", en: "Federal Defence Force Cross of Honour of Vania"}
 
   - id: ord_qy9s4w
     issuer: div_mxk885
@@ -70,6 +74,7 @@ orders:
     ribbon: [{color: "#2F5D8C", w: 2}, {color: "#FFFFFF", w: 3}, {color: "#D4AF37", w: 1}, {color: "#FFFFFF", w: 3}, {color: "#2F5D8C", w: 2}]
     notes: {zh: "2022 年联邦宪法五十周年时设立。最初的设计十四根旗杆上都挂着旗；2040 年改版，设计者按照广场的实景让两根旗杆空着，一位议员说这是「承认现实」，另一位说是「等它们回来」。联邦总统每年亲自挑选十四名获奖者，其中至少一人来自不服从中央的单位。", en: "Created in 2022 for the fiftieth anniversary of the federal constitution. In the first design all fourteen poles flew flags; in the 2040 version the designer left two empty, as the square really stands, and one deputy called it 'admitting the facts' while another said it meant 'waiting for them to come back'. The Federal President personally chooses fourteen recipients each year, at least one from a unit that defies the centre."}
     image: "Studio photograph from straight above on smooth dark blue leather: a horizontal silver scroll-shaped medal with curled ends and a white enamel face crossed by a thin gold line, a row of fourteen tiny silver flagpoles in relief, twelve flying small blue enamel flags and two bare, hanging from a small silver ring and blue enamel star on a short white ribbon with blue edges and a gold centre stripe, no text, no lettering"
+    abroad: {zh: "瓦尼亚宪法日奖章", en: "Constitution Day Medal of Vania"}
 
   - id: ord_7ht9qh
     issuer: div_mxk885
@@ -82,3 +87,4 @@ orders:
     ribbon: [{color: "#3B6B3A", w: 2}, {color: "#2F5D8C", w: 2}, {color: "#3B6B3A", w: 2}, {color: "#2F5D8C", w: 2}, {color: "#3B6B3A", w: 2}]
     notes: {zh: "谷地战争停火后第二年设立。国防部原本拟了一枚刻胜利女神的圆章，被联邦议院否决，议员们说这场战争没有可以庆祝的东西。最后选了椴树叶，树叶朝下表示哀悼，远处的烟是被焚毁的村庄。石拱桥是普雷韦斯的老桥，至今仍在停火线上。获章者每年 11 月在各地的椴树下聚会。", en: "Created the year after the Valley War ceasefire. The Ministry of Defence first proposed a round medal with a figure of Victory, which the Federal Assembly rejected, deputies saying the war had nothing to celebrate. The linden leaf was chosen instead, hanging tip down in mourning, the smoke in the distance a burned village. The arched bridge is the old bridge at Preves, still on the ceasefire line. Holders meet under linden trees across the country every November."}
     image: "Studio photograph, three-quarter view, on dark weathered oak wood: a bronze medal shaped as a linden leaf hanging tip down, its veins clear, showing in low relief a river valley between two slopes with a stone arched bridge and a distant wisp of smoke, hanging from a short bronze twig on a ribbon woven in green and blue chevrons, muted warm light, no text, no lettering"
+    abroad: {zh: "瓦尼亚谷地战争服役章", en: "Valley War Service Medal of Vania"}

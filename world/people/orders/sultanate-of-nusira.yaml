@@ -19,9 +19,9 @@ orders:
     precedence: 2
     established: 2018
     grades:
-      - {zh: "创立者与君主", en: "Founder and Sovereign"}
-      - {zh: "君主", en: "Sovereign"}
-      - {zh: "勋友", en: "Companion"}
+      - {key: founder_and_sovereign, zh: "创立者与君主", en: "Founder and Sovereign"}
+      - {key: sovereign, zh: "君主", en: "Sovereign"}
+      - {key: companion, zh: "勋友", en: "Companion"}
     awarded_for: {zh: "苏丹国最高勋章，以独立后第一位苏丹命名，由苏丹亲授给王室近亲、外国君主和极少数对苏丹国有大功的人。", en: "The sultanate's highest order, named after the first sultan of independence and conferred by the Sultan in person on close royal kin, foreign monarchs and very few others of great service to the sultanate."}
     design: {zh: "一枚由两个错开的正方形叠成的八角金星，星面以细金丝掐出交织的几何纹，填紫红珐琅；中央圆盘是紫红珐琅上一弯金新月，上缘垂下六个白珐琅锯齿；圆盘外一圈小粒天然珍珠。君主级配金项链，链环是金帆船与珊瑚枝交替；勋友级为较小的胸章，无珍珠。", en: "An eight-pointed gold star of two overlapping squares, its face worked in interlaced gold-wire geometry filled with maroon enamel; the round centre bears a gold crescent on maroon under a white enamel band hanging in six points, ringed with small natural pearls. The Sovereign's grade has a gold collar of alternating gold dhows and coral branches; Companions wear a smaller breast badge without pearls."}
     ribbon: [{color: "#FFFFFF", w: 1}, {color: "#7A1F3D", w: 10}, {color: "#FFFFFF", w: 1}]
@@ -35,10 +35,10 @@ orders:
     precedence: 3
     established: 2017
     grades:
-      - {zh: "君主", en: "Sovereign"}
-      - {zh: "一级", en: "First Class"}
-      - {zh: "二级", en: "Second Class"}
-      - {zh: "三级", en: "Third Class"}
+      - {key: sovereign, zh: "君主", en: "Sovereign"}
+      - {key: first_class, zh: "一级", en: "First Class"}
+      - {key: second_class, zh: "二级", en: "Second Class"}
+      - {key: third_class, zh: "三级", en: "Third Class"}
     awarded_for: {zh: "苏丹国的主要功绩勋章，授予大臣、高级官员、军官、宗教学者和外国人士。", en: "The sultanate's main order of merit, for ministers, senior officials, officers, religious scholars and foreigners."}
     design: {zh: "一弯角尖朝上的金新月，正面密镶小钻石，两角之间托着一朵六瓣沙漠玫瑰，花瓣为粉红珐琅，花心一颗祖母绿；新月下方垂下三颗珍珠坠。一级配紫红大绶和十六芒金胸星，二级挂颈，三级为胸章，镀金银，钻石换成白珐琅；君主级为苏丹专用，新月上加一枚金冠状的穹顶。", en: "A gold crescent with horns upward, its face pavé-set with small diamonds, cradling a six-petalled desert rose in pink enamel with an emerald at its heart, three pearl drops hanging below. First Class with a maroon sash and a sixteen-rayed gold breast star; Second Class at the neck; Third Class a breast badge in silver-gilt with white enamel for the diamonds; the Sultan's grade adds a small gold dome above the crescent."}
     ribbon: [{color: "#E9B949", w: 2}, {color: "#7A1F3D", w: 3}, {color: "#FFFFFF", w: 2}, {color: "#7A1F3D", w: 3}, {color: "#E9B949", w: 2}]
@@ -52,8 +52,8 @@ orders:
     precedence: 4
     established: 2017
     grades:
-      - {zh: "大项链", en: "Grand Collar"}
-      - {zh: "胸章", en: "Breast Badge"}
+      - {key: grand_collar, zh: "大项链", en: "Grand Collar"}
+      - {key: breast_badge, zh: "胸章", en: "Breast Badge"}
     awarded_for: {zh: "纪念六个世家向苏丹的宣誓，授予世家家长、苏丹和王储；大项链由六个世家共同献授。", en: "Commemorates the oath of the six great houses to the Sultan; given to the heads of the houses, the Sultan and the Crown Prince, the Grand Collar being presented jointly by the six houses."}
     design: {zh: "大项链由六节大链环组成，每节是一块不同的珐琅牌，分别为六个世家的家徽：锚、椰枣树、帆、羚羊、珍珠贝和匕首，链环之间以金棕榈结相连。垂饰是一枚六边形金牌，由六块紫红与白色相间的三角珐琅拼成，中央一颗圆形红珊瑚。胸章是同样的六边形，银镀金，无珊瑚。", en: "The Grand Collar has six great links, each an enamel plaque bearing one house's emblem, an anchor, a date palm, a sail, an oryx, a pearl oyster and a dagger, joined by gold palm knots. The pendant is a gold hexagon of six maroon and white enamel triangles round a round red coral cabochon. The Breast Badge is the same hexagon in silver-gilt without the coral."}
     ribbon: [{color: "#7A1F3D", w: 2}, {color: "#FFFFFF", w: 1}, {color: "#7A1F3D", w: 2}, {color: "#FFFFFF", w: 1}, {color: "#7A1F3D", w: 2}, {color: "#FFFFFF", w: 1}, {color: "#7A1F3D", w: 2}]
@@ -67,9 +67,9 @@ orders:
     precedence: 5
     established: 2032
     grades:
-      - {zh: "一级", en: "First Class"}
-      - {zh: "二级", en: "Second Class"}
-      - {zh: "三级", en: "Third Class"}
+      - {key: first_class, zh: "一级", en: "First Class"}
+      - {key: second_class, zh: "二级", en: "Second Class"}
+      - {key: third_class, zh: "三级", en: "Third Class"}
     awarded_for: {zh: "苏丹国的军功勋章，授予在作战、护航和反恐行动中英勇或指挥有功的王家武装部队和苏丹御卫队官兵；一级授予指挥整场行动的将领。", en: "The sultanate's order for military valour, for officers and men of the Royal Armed Forces and the Sultan's Royal Guard who showed courage or able command in operations, escort duty or counter-terrorism; the First Class goes to the commanders of whole operations."}
     design: {zh: "一面竖立的椭圆形战盾，盾面为熏黑的氧化银，边缘一道金色绳纹，盾心浮雕一只张翅的金色鹗，爪下抓着一只锚；盾后斜交两支金色长矛，矛尖从盾顶两侧伸出。一级的盾面填深红珐琅，以金桂叶环挂于颈；二级佩于胸前；三级的鹗为银色，盾面无珐琅。", en: "An upright oval war shield in blackened oxidised silver with a gold rope rim, bearing in relief a gold osprey with raised wings gripping an anchor; behind it two gold spears cross, their points showing above either side of the shield. First Class has the shield filled with deep red enamel and hangs at the neck from a gold laurel ring; Second Class is worn on the breast; Third Class has a silver osprey and no enamel."}
     ribbon: [{color: "#9E1B32", w: 3}, {color: "#1C1C1C", w: 1}, {color: "#E9B949", w: 2}, {color: "#1C1C1C", w: 1}, {color: "#9E1B32", w: 3}]
@@ -83,8 +83,8 @@ orders:
     precedence: 6
     established: 2034
     grades:
-      - {zh: "一级", en: "First Class"}
-      - {zh: "二级", en: "Second Class"}
+      - {key: first_class, zh: "一级", en: "First Class"}
+      - {key: second_class, zh: "二级", en: "Second Class"}
     awarded_for: {zh: "授予王室女性、外国君主和元首的夫人，以及在公共服务、慈善、教育和医疗中有杰出贡献的女性。", en: "For women of the royal house, the consorts of foreign sovereigns and heads of state, and women of distinguished service in public life, charity, education and medicine."}
     design: {zh: "一枚水滴形的垂饰，用卡西里新娘首饰的金银丝掐丝工艺编成镂空的藤蔓花格，中央一颗大的椭圆绿松石，周围一圈小红宝石；垂饰挂在一个淡紫色波纹绸的蝴蝶结下，结心以一只小金香炉扣住，佩于左肩。一级较大，绿松石周围换成一圈钻石；二级较小。", en: "A teardrop pendant of openwork gold filigree vine tracery in the manner of Kasiri bridal jewellery, with a large oval turquoise at its centre ringed by small rubies, hanging from a bow of pale lilac moiré fastened by a tiny gold incense burner and worn on the left shoulder. First Class is larger, with diamonds in place of the rubies; Second Class smaller."}
     ribbon: [{color: "#C8A2C8", w: 4}, {color: "#40B5AD", w: 1}, {color: "#C8A2C8", w: 4}]
@@ -98,8 +98,8 @@ orders:
     precedence: 7
     established: 2042
     grades:
-      - {zh: "一级", en: "First Class"}
-      - {zh: "二级", en: "Second Class"}
+      - {key: first_class, zh: "一级", en: "First Class"}
+      - {key: second_class, zh: "二级", en: "Second Class"}
     awarded_for: {zh: "授予在科学、文化、教育和海洋保护方面有贡献的人，包括外籍学者和医生。", en: "For contributions to science, culture, education and marine conservation, foreign scholars and doctors included."}
     design: {zh: "一枚椭圆形徽章，做成海龟背甲的样子，背甲的每块盾片以不同深浅的绿色透光珐琅填出，盾片边缘为金线；龟腹一面镶一整片珍珠母，刻水波纹。徽章四角伸出四只金色鳍肢，上方以一个金色圆环挂起。一级配胸星式的大号，挂颈；二级为胸章，银镀金。", en: "An oval badge shaped as a turtle's shell, each scute filled with a different shade of green translucent enamel and outlined in gold; the underside is a single piece of mother-of-pearl engraved with ripples. Four gold flippers reach out from the corners and a gold ring holds it above. First Class larger, at the neck; Second Class a silver-gilt breast badge."}
     ribbon: [{color: "#0B6B3A", w: 3}, {color: "#3FA37A", w: 2}, {color: "#FFFFFF", w: 1}, {color: "#3FA37A", w: 2}, {color: "#0B6B3A", w: 3}]
@@ -113,9 +113,9 @@ orders:
     precedence: 8
     established: 2019
     grades:
-      - {zh: "金质", en: "Gold"}
-      - {zh: "银质", en: "Silver"}
-      - {zh: "铜质", en: "Bronze"}
+      - {key: gold, zh: "金质", en: "Gold"}
+      - {key: silver, zh: "银质", en: "Silver"}
+      - {key: bronze, zh: "铜质", en: "Bronze"}
     awarded_for: {zh: "授予公务员、军人、教师和商人的长期忠诚服务，是苏丹国最常见的奖章。", en: "For long and loyal service by civil servants, soldiers, teachers and businessmen; the sultanate's most common medal."}
     design: {zh: "一枚圆形奖章，正面是缠头巾的苏丹右侧肖像，外圈一道绳纹；背面是金顶大清真寺的穹顶和两座宣礼塔。奖章上方由一弯小新月托起，新月两角之间穿过挂环。金质为镀金银，银质为银，铜质为铜，三级大小相同。", en: "A round medal with the Sultan's right-facing turbaned effigy inside a rope border; on the reverse the Golden Dome Grand Mosque with its two minarets. A small crescent holds it from above, the ring passing between its horns. Gold is silver-gilt, Silver silver and Bronze bronze, all the same size."}
     ribbon: [{color: "#7A1F3D", w: 4}, {color: "#E9B949", w: 2}, {color: "#7A1F3D", w: 4}]

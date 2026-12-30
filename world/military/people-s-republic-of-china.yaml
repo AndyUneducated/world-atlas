@@ -75,6 +75,8 @@ forces:
     state: "country:CN"
     parent: mil_hr1nrb
     type: service
+    branch: army
+    charge: star_ring
     names: {zh: 中国人民解放军陆军, en: PLA Ground Force}
     aliases: {zh: [解放军陆军], en: [People's Liberation Army Ground Force]}
     founded: "2015.12"
@@ -108,6 +110,8 @@ forces:
     state: "country:CN"
     parent: mil_hr1nrb
     type: service
+    branch: navy
+    arms: [naval]
     names: {zh: 中国人民解放军海军, en: PLA Navy}
     aliases: {zh: [解放军海军], en: [People's Liberation Army Navy]}
     founded: "1949.04"
@@ -152,6 +156,8 @@ forces:
     state: "country:CN"
     parent: mil_hr1nrb
     type: service
+    branch: air_force
+    arms: [air]
     names: {zh: 中国人民解放军空军, en: PLA Air Force}
     aliases: {zh: [解放军空军], en: [People's Liberation Army Air Force]}
     founded: "1949.11"
@@ -185,6 +191,8 @@ forces:
     state: "country:CN"
     parent: mil_hr1nrb
     type: service
+    branch: rocket_force
+    arms: [missile]
     names: {zh: 中国人民解放军火箭军, en: PLA Rocket Force}
     aliases: {zh: [解放军火箭军], en: [People's Liberation Army Rocket Force]}
     founded: "2015.12"
@@ -218,6 +226,8 @@ forces:
     state: "country:CN"
     parent: mil_hr1nrb
     type: service
+    branch: space_force
+    arms: [space, air]
     names: {zh: 中国人民解放军深空太空军, en: PLA Deep Space Force}
     aliases: {zh: [深空太空军], en: [Deep Space Force]}
     founded: "2024.04"
@@ -251,6 +261,8 @@ forces:
     state: "country:CN"
     parent: mil_hr1nrb
     type: service
+    branch: cyber_force
+    arms: [signals]
     names: {zh: 中国人民解放军网络空间部队, en: PLA Cyberspace Force}
     aliases: {zh: [网络空间部队], en: [Cyberspace Force]}
     founded: "2024.04"
@@ -284,6 +296,8 @@ forces:
     state: "country:CN"
     parent: mil_hr1nrb
     type: command
+    branch: logistics
+    arms: [logistics]
     names: {zh: 中国人民解放军联勤保障部队, en: PLA Joint Logistic Support Force}
     aliases: {zh: [联勤保障部队], en: [Joint Logistic Support Force]}
     founded: "2016.09"
@@ -492,6 +506,7 @@ forces:
     state: "country:CN"
     parent: mil_e4kcge
     type: fleet
+    branch: navy
     names: {zh: 东部战区海军, en: Eastern Theatre Navy}
     aliases: {zh: [东海舰队], en: [East Sea Fleet]}
     founded: "1955.07"
@@ -521,6 +536,8 @@ forces:
     state: "country:CN"
     parent: mil_e4kcge
     type: army
+    branch: army
+    number: 73
     names: {zh: 陆军第 73 集团军, en: 73rd Group Army}
     aliases: {zh: [第 73 集团军], en: [PLA 73rd Group Army]}
     founded: "2017.04"
@@ -546,6 +563,7 @@ forces:
     state: "country:CN"
     parent: mil_yk6j7d
     type: fleet
+    branch: navy
     names: {zh: 南部战区海军, en: Southern Theatre Navy}
     aliases: {zh: [南海舰队], en: [South Sea Fleet]}
     founded: "1949.05"
@@ -575,6 +593,8 @@ forces:
     state: "country:CN"
     parent: mil_yk6j7d
     type: army
+    branch: army
+    number: 75
     names: {zh: 陆军第 75 集团军, en: 75th Group Army}
     aliases: {zh: [第 75 集团军], en: [PLA 75th Group Army]}
     founded: "2017.04"
@@ -590,7 +610,7 @@ forces:
         name: {zh: "孙云阳", en: "Sun Yunyang"}
     motto: {zh: "山地丛林，来去如风", en: "In the mountains and jungles, we come and go like the wind"}
     honours:
-      - {zh: "集体一等功（2041，西江特大洪水救援）", en: "First-Class Merit, collective (2041, the great West River flood)"}
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
     equipment:
       zh: 六个合成旅（其中两个山地合成旅），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。
       en: Six combined-arms brigades (two of them mountain brigades), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade.
@@ -602,6 +622,7 @@ forces:
     state: "country:CN"
     parent: mil_kmb0ge
     type: fleet
+    branch: navy
     names: {zh: 北部战区海军, en: Northern Theatre Navy}
     aliases: {zh: [北海舰队], en: [North Sea Fleet]}
     founded: "1960.08"
@@ -631,6 +652,8 @@ forces:
     state: "country:CN"
     parent: mil_kmb0ge
     type: army
+    branch: army
+    number: 80
     names: {zh: 陆军第 80 集团军, en: 80th Group Army}
     aliases: {zh: [第 80 集团军], en: [PLA 80th Group Army]}
     founded: "2017.04"
@@ -656,6 +679,8 @@ forces:
     state: "country:CN"
     parent: mil_y7qa4g
     type: army
+    branch: army
+    number: 81
     names: {zh: 陆军第 81 集团军, en: 81st Group Army}
     aliases: {zh: [第 81 集团军], en: [PLA 81st Group Army]}
     founded: "2017.04"
@@ -671,7 +696,7 @@ forces:
         name: {zh: "石云涛", en: "Shi Yuntao"}
     motto: {zh: "首战用我，用我必胜", en: "Send us first, and we will win"}
     honours:
-      - {zh: "集体一等功（2022，长江抗洪抢险）", en: "First-Class Merit, collective (2022, Yangtze flood relief)"}
+      - {order: ord_jynwm5, years: [2022], manner: {zh: "集体", en: collective}, note: {zh: "长江抗洪抢险", en: "Yangtze flood relief"}}
     equipment:
       zh: 六个合成旅，一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅；第一个全旅装备地面无人战车的试点旅也在这里。
       en: Six combined-arms brigades, an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade, including the first trial brigade equipped throughout with unmanned ground vehicles.
@@ -683,6 +708,8 @@ forces:
     state: "country:CN"
     parent: mil_y7qa4g
     type: command
+    branch: army
+    arms: [guard]
     names: {zh: 北京卫戍区, en: Beijing Garrison}
     aliases: {zh: [中国人民解放军北京卫戍区], en: [PLA Beijing Garrison Command]}
     founded: "1959.10"
@@ -714,6 +741,8 @@ forces:
     state: "country:CN"
     parent: mil_00ya7t
     type: army
+    branch: army
+    number: 76
     names: {zh: 陆军第 76 集团军, en: 76th Group Army}
     aliases: {zh: [第 76 集团军], en: [PLA 76th Group Army]}
     founded: "2017.04"
@@ -768,6 +797,7 @@ forces:
     state: "country:CN"
     parent: mil_f7tszv
     type: corps
+    arms: [airborne, air]
     names: {zh: 空军空降兵军, en: PLA Airborne Corps}
     aliases: {zh: [空降兵军], en: [Airborne Corps]}
     founded: "2017.04"
@@ -783,7 +813,7 @@ forces:
         name: {zh: "齐天翔", en: "Qi Tianxiang"}
     motto: {zh: "从天而降，所向披靡", en: "Down from the sky, and nothing stands before us"}
     honours:
-      - {zh: "集体一等功（2032，川西地震空降救援）", en: "First-Class Merit, collective (2032, airborne relief after the western Sichuan earthquake)"}
+      - {order: ord_jynwm5, years: [2032], manner: {zh: "集体", en: collective}, note: {zh: "川西地震空降救援", en: "airborne relief after the western Sichuan earthquake"}}
     uniform:
       zh: 空军深蓝灰常服，空降兵戴天蓝色贝雷帽，左胸佩伞兵徽章；跳伞时穿迷彩伞降服。
       en: The Air Force's deep blue-grey service uniform with a sky-blue beret and parachutist's wings on the left breast; for jumps, camouflage jump suits.
@@ -799,6 +829,7 @@ forces:
     state: "country:CN"
     parent: mil_vpyztr
     type: command
+    arms: [space, air, mountain]
     names: {zh: 深空太空军马斯林山指挥中心, en: Deep Space Force Maslin Mountain Command Centre}
     aliases: {zh: [马斯林山指挥中心], en: [Maslin Mountain Command Centre]}
     founded: "2024.04"
@@ -825,6 +856,7 @@ forces:
     state: "country:CN"
     parent: mil_ggyzcs
     type: district
+    charge: star_ring
     names: {zh: 中国人民解放军驻北维京岛部队, en: PLA North Viking Island Garrison}
     aliases: {zh: [驻北维京岛部队], en: [North Viking Island Garrison]}
     founded: "2016.02"
@@ -880,6 +912,7 @@ forces:
     state: "country:CN"
     parent: mil_ggyzcs
     type: district
+    arms: [arctic]
     names: {zh: 中国人民解放军驻北冰洋领地部队, en: PLA Arctic Ocean Territory Garrison}
     aliases: {zh: [驻北冰洋领地部队], en: [Arctic Ocean Territory Garrison]}
     founded: "2016.02"
@@ -897,7 +930,7 @@ forces:
         name: {zh: "阿尔纳克·米卡克", en: "Arnaaq Miqqaaq"}
     motto: {zh: "极夜也有哨兵", en: "Even the polar night has its sentries"}
     honours:
-      - {zh: "集体一等功（2029，补给船停航期间向北岸城镇空投药品和燃料）", en: "First-Class Merit, collective (2029, air-dropping medicines and fuel to the north-coast towns while the supply ships were stopped)"}
+      - {order: ord_jynwm5, years: [2029], manner: {zh: "集体", en: collective}, note: {zh: "补给船停航期间向北岸城镇空投药品和燃料", en: "air-dropping medicines and fuel to the north-coast towns while the supply ships were stopped"}}
     uniform:
       zh: 松枝绿常服；野外穿白色和浅灰色极地防寒服、毛皮护耳帽和雪地护目镜，左臂佩领地驻军臂章（北极星和冰山）。
       en: The pine-green service uniform; in the field, white and pale grey polar cold-weather suits, fur-lined ear-flap hats and snow goggles, with the garrison's sleeve patch of the pole star over an iceberg.
@@ -945,6 +978,7 @@ forces:
     state: "country:CN"
     parent: mil_ggyzcs
     type: fleet
+    branch: navy
     names: {zh: 海军长夏舰队, en: Everlong Summer Fleet}
     aliases: {zh: [长夏舰队], en: [PLA Navy Everlong Summer Fleet]}
     founded: "2016.02"
@@ -1058,6 +1092,7 @@ forces:
     state: "country:CN"
     parent: mil_9zz062
     type: gendarmerie
+    number: 1
     names: {zh: 武警第一机动总队, en: PAP First Mobile Corps}
     aliases: {zh: [武警部队第一机动总队], en: [People's Armed Police First Mobile Corps]}
     founded: "2018.01"

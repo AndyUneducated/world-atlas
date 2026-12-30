@@ -14,6 +14,8 @@ forces:
     state: div_s07wh5
     parent: mil_q62ad7
     type: division
+    arms: [air]
+    number: 1
     names: {zh: "人民军空军第 1 航空师团", en: "1st Air Division of the People's Army Air Force"}
     aliases: {zh: ["空军第 1 航空师团", "人民军战斗航空师团"], en: ["People's Army 1st Air Division", "Combat Air Division of the People's Army"]}
     founded: "2041.06"
@@ -28,8 +30,8 @@ forces:
         name: {zh: "菲扎坎泰纳·迪奥", en: "Fizakantena Dio"}
     motto: {zh: "领袖一声令下，两个团同时起飞", en: "At one word from the Leader, both regiments take off"}
     honours:
-      - {zh: "沿海战争战功勋章二级（集体授予，2043，掩护和攻击法尼里港）", en: "Coastal War Order of Combat Merit, Second Class (unit award, 2043, for covering and striking the port of Faniry)"}
-      - {zh: "法尼里解放纪念章（全师团颁发，2043）", en: "Faniry Liberation Medal (issued to the whole division, 2043)"}
+      - {order: ord_wye7ht, grade: second_class, years: [2043], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "掩护和攻击法尼里港", en: "for covering and striking the port of Faniry"}}
+      - {order: ord_yqsctj, years: [2043], manner: {zh: "全师团颁发", en: "issued to the whole division"}}
     equipment:
       zh: "第一战斗机团约二十架老式战斗机和强击机团约二十四架强击机，[[poi_6e26m3]]和[[poi_avqebr]]两座机场的跑道、加固机库和地下油库，师团部的指挥所和一个机场警卫中队。"
       en: "The twenty or so old fighters of the 1st Fighter Regiment and the twenty-four strike aircraft of the Strike Regiment, the runways, hardened hangars and underground fuel stores of [[poi_6e26m3]] and [[poi_avqebr]], the division's command post and an airfield guard company."
@@ -41,6 +43,8 @@ forces:
     state: div_s07wh5
     parent: mil_thjc91
     type: regiment
+    arms: [air]
+    number: 1
     names: {zh: "人民军空军第一战斗机团", en: "People's Army Air Force 1st Fighter Regiment"}
     aliases: {zh: ["人民军第一战斗机团", "第 1 航空师团第一战斗机团"], en: ["1st Fighter Regiment of the People's Army Air Force", "Masovoly 1st Fighter Regiment"]}
     founded: "2018.02"
@@ -57,8 +61,8 @@ forces:
     titles:
       - {zh: "太阳节飞行表演团（2032 年韦隆贾拉二世题词）", en: "The Sun Festival Flypast Regiment (inscribed by Velonjara II, 2032)"}
     honours:
-      - {zh: "一心团结勋章一级（集体授予，2032，太阳节飞行表演）", en: "Order of One-Heart Unity, First Class (unit award, 2032, for the Sun Festival flypast)"}
-      - {zh: "战士荣誉勋章二级（集体授予，2043）", en: "Soldier's Order of Honour, Second Class (unit award, 2043)"}
+      - {order: ord_2zr9rk, grade: first_class, years: [2032], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "太阳节飞行表演", en: "for the Sun Festival flypast"}}
+      - {order: ord_v243vh, grade: second_class, years: [2043], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "两个飞行大队约二十架老式战斗机，其中两架二十四小时挂弹值班；一个机务大队和[[poi_6e26m3]]山坡里的加固机库。"
       en: "About twenty old fighters in two squadrons, two of them armed and on alert round the clock, a maintenance battalion and the hardened hangars in the hillside at [[poi_6e26m3]]."
@@ -70,6 +74,7 @@ forces:
     state: div_s07wh5
     parent: mil_thjc91
     type: regiment
+    arms: [air]
     names: {zh: "人民军空军强击机团", en: "People's Army Air Force Strike Regiment"}
     aliases: {zh: ["强击机团（人民军空军）", "第 1 航空师团强击机团"], en: ["Strike Regiment of the People's Army Air Force", "Faniry Harbour Regiment"]}
     founded: "2018.02"
@@ -86,8 +91,8 @@ forces:
     titles:
       - {zh: "法尼里港强击机团（2043 年国防委员会授予）", en: "The Faniry Harbour Strike Regiment (conferred by the National Defence Commission, 2043)"}
     honours:
-      - {zh: "沿海战争战功勋章一级（集体授予，2043）", en: "Coastal War Order of Combat Merit, First Class (unit award, 2043)"}
-      - {zh: "国旗勋章二级（集体授予，2043）", en: "Order of the National Flag, Second Class (unit award, 2043)"}
+      - {order: ord_wye7ht, grade: first_class, years: [2043], manner: {zh: "集体授予", en: "unit award"}}
+      - {order: ord_f4hdym, grade: second_class, years: [2043], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "两个飞行大队约二十四架强击机，火箭弹和炸弹，[[poi_avqebr]]的跑道、伪装网下的停机坪和一个机务大队。"
       en: "About twenty-four strike aircraft in two squadrons, with rockets and bombs, the runway at [[poi_avqebr]], hardstands under camouflage netting and a maintenance battalion."
@@ -99,6 +104,8 @@ forces:
     state: div_s07wh5
     parent: mil_q62ad7
     type: division
+    arms: [air]
+    number: 2
     names: {zh: "人民军空军第 2 航空师团", en: "2nd Air Division of the People's Army Air Force"}
     aliases: {zh: ["空军第 2 航空师团", "人民军运输航空师团"], en: ["People's Army 2nd Air Division", "Transport Air Division of the People's Army"]}
     founded: "2041.06"
@@ -113,8 +120,8 @@ forces:
         name: {zh: "恩贾卡·拉希索阿", en: "Njaka Lahisoa"}
     motto: {zh: "把领袖的关怀送到祖国的每一个角落", en: "We carry the Leader's care to every corner of the motherland"}
     honours:
-      - {zh: "永恒太阳勋章（集体授予，2041，第二运输飞行团二十年专机飞行无事故）", en: "Order of the Eternal Sun (unit award, 2041, for the 2nd Transport Regiment's twenty years of VIP flights without an accident)"}
-      - {zh: "法尼里解放纪念章（全师团颁发，2043）", en: "Faniry Liberation Medal (issued to the whole division, 2043)"}
+      - {order: ord_vy7h83, years: [2041], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "第二运输飞行团二十年专机飞行无事故", en: "for the 2nd Transport Regiment's twenty years of VIP flights without an accident"}}
+      - {order: ord_yqsctj, years: [2043], manner: {zh: "全师团颁发", en: "issued to the whole division"}}
     equipment:
       zh: "两个运输飞行团的运输机、领导人专机和一个侦察机大队，[[poi_na86fp]]和[[poi_q7j10t]]两座机场。"
       en: "The transports of two transport regiments, the leaders' aircraft and a reconnaissance squadron, at [[poi_na86fp]] and [[poi_q7j10t]]."
@@ -126,6 +133,8 @@ forces:
     state: div_s07wh5
     parent: mil_72ya9a
     type: regiment
+    arms: [air]
+    number: 1
     names: {zh: "人民军空军第一运输飞行团", en: "People's Army Air Force 1st Transport Regiment"}
     aliases: {zh: ["空军第一运输飞行团", "第 2 航空师团第一运输飞行团"], en: ["1st Transport Regiment of the People's Army Air Force", "Masovoly 1st Transport Regiment"]}
     founded: "2018.02"
@@ -140,8 +149,8 @@ forces:
         name: {zh: "塔宁博利·埃法特拉贝", en: "Tanimboly Efatrabe"}
     motto: {zh: "哪里需要，我们就飞到哪里", en: "Wherever we are needed, there we fly"}
     honours:
-      - {zh: "战士荣誉勋章二级（集体授予，2019，高原战争空运）", en: "Soldier's Order of Honour, Second Class (unit award, 2019, for the Highland War airlift)"}
-      - {zh: "沿海战争战功勋章二级（集体授予，2043，空运社会安全军）", en: "Coastal War Order of Combat Merit, Second Class (unit award, 2043, for flying in the Social Security Forces)"}
+      - {order: ord_v243vh, grade: second_class, years: [2019], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "高原战争空运", en: "for the Highland War airlift"}}
+      - {order: ord_wye7ht, grade: second_class, years: [2043], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "空运社会安全军", en: "for flying in the Social Security Forces"}}
     equipment:
       zh: "约十架中小型运输机，两个飞行大队和一个机务大队，[[poi_na86fp]]的跑道和货运仓库，空降训练用的伞具库。"
       en: "About ten small and medium transports in two squadrons with a maintenance battalion, the runway and cargo sheds at [[poi_na86fp]] and a parachute store for airborne training."
@@ -153,6 +162,8 @@ forces:
     state: div_s07wh5
     parent: mil_72ya9a
     type: regiment
+    arms: [air]
+    number: 2
     names: {zh: "人民军空军第二运输飞行团", en: "People's Army Air Force 2nd Transport Regiment"}
     aliases: {zh: ["空军第二运输飞行团", "人民军空军专机团"], en: ["2nd Transport Regiment of the People's Army Air Force", "VIP Regiment of the People's Army Air Force"]}
     founded: "2018.02"
@@ -169,8 +180,8 @@ forces:
     titles:
       - {zh: "领袖专机团（2038 年伟大的继承者授予）", en: "The Leader's Flight Regiment (conferred by the Great Successor, 2038)"}
     honours:
-      - {zh: "永恒太阳勋章（集体授予，2041）", en: "Order of the Eternal Sun (unit award, 2041)"}
-      - {zh: "领袖亲笔表彰状（集体，2038、2046）", en: "Leader's Personal Citation (collective, 2038, 2046)"}
+      - {order: ord_vy7h83, years: [2041], manner: {zh: "集体授予", en: "unit award"}}
+      - {order: ord_re0mg4, years: [2038, 2046], manner: {zh: "集体", en: collective}}
     equipment:
       zh: "领导人的三架专机和两架备份机，一个侦察机大队的几架改装侦察机，[[poi_q7j10t]]的专用候机楼和机库。"
       en: "The leaders' three personal aircraft and two reserves, the few converted reconnaissance aircraft of a reconnaissance squadron, and the private terminal and hangars at [[poi_q7j10t]]."
@@ -182,6 +193,7 @@ forces:
     state: div_s07wh5
     parent: mil_00k6xk
     type: regiment
+    arms: [air_defence, air]
     names: {zh: "人民军防空军雷达联队", en: "Radar Regiment of the People's Army Air Defence Force"}
     aliases: {zh: ["防空军雷达联队", "人民军雷达联队"], en: ["Air Defence Radar Regiment", "People's Army Radar Regiment"]}
     founded: "2018.02"
@@ -198,8 +210,8 @@ forces:
     titles:
       - {zh: "领袖的眼睛（2036 年韦隆贾拉二世题词）", en: "The Leader's Eyes (inscribed by Velonjara II, 2036)"}
     honours:
-      - {zh: "一心团结勋章一级（集体授予，2039）", en: "Order of One-Heart Unity, First Class (unit award, 2039)"}
-      - {zh: "法尼里解放纪念章（全联队颁发，2043）", en: "Faniry Liberation Medal (issued to the whole regiment, 2043)"}
+      - {order: ord_2zr9rk, grade: first_class, years: [2039], manner: {zh: "集体授予", en: "unit award"}}
+      - {order: ord_yqsctj, years: [2043], manner: {zh: "全联队颁发", en: "issued to the whole regiment"}}
     equipment:
       zh: "[[poi_71a4ac]]的第一雷达站和十一座分散的雷达站，首都周围丘陵、海岸和[[div_tjwyxx]]沿海的警戒雷达和测高雷达，有线电话和无线电报告网。"
       en: "No. 1 Radar Station at [[poi_71a4ac]] and eleven outlying radar stations, the warning and height-finding radars on the hills round the capital, on the coast and along the shore of [[div_tjwyxx]], and a reporting net of wire telephones and radio."
@@ -211,6 +223,7 @@ forces:
     state: div_s07wh5
     parent: mil_00k6xk
     type: regiment
+    arms: [air_defence, air, artillery]
     names: {zh: "人民军防空军高射炮团", en: "Anti-Aircraft Artillery Regiment of the People's Army Air Defence Force"}
     aliases: {zh: ["防空军高射炮团", "首都高射炮团"], en: ["Air Defence Anti-Aircraft Artillery Regiment", "Capital Anti-Aircraft Regiment"]}
     founded: "2018.02"
@@ -224,8 +237,8 @@ forces:
         name: {zh: "安德里梅纳·索莫", en: "Andrimena Somo"}
     motto: {zh: "首都的屋顶就是我们的阵地", en: "The capital's rooftops are our positions"}
     honours:
-      - {zh: "国旗勋章二级（集体授予，2045）", en: "Order of the National Flag, Second Class (unit award, 2045)"}
-      - {zh: "战士荣誉勋章三级（集体授予，2043，沿海战争中首都十天灯火管制）", en: "Soldier's Order of Honour, Third Class (unit award, 2043, for the ten-day blackout of the capital in the Coastal War)"}
+      - {order: ord_f4hdym, grade: second_class, years: [2045], manner: {zh: "集体授予", en: "unit award"}}
+      - {order: ord_v243vh, grade: third_class, years: [2043], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "沿海战争中首都十天灯火管制", en: "for the ten-day blackout of the capital in the Coastal War"}}
     equipment:
       zh: "三个高射炮大队的牵引式高射炮和高射机枪，[[div_ecneyd]]楼顶和领袖广场周围的炮位，炮瞄雷达和探照灯。"
       en: "The towed anti-aircraft guns and heavy machine guns of three gun battalions, the gun positions on the rooftops of [[div_ecneyd]] and round Leaders' Square, gun-laying radars and searchlights."
@@ -237,6 +250,7 @@ forces:
     state: div_s07wh5
     parent: mil_z72gff
     type: regiment
+    arms: [guard]
     names: {zh: "领袖保卫局第一警卫旅机动警卫联队", en: "Mobile Guard Regiment of the 1st Guard Brigade of the Leader's Guard Bureau"}
     aliases: {zh: ["第一警卫旅机动警卫联队", "官邸区机动警卫联队"], en: ["1st Guard Brigade Mobile Guard Regiment", "Residence Compound Mobile Regiment"]}
     founded: "2042.03"
@@ -251,8 +265,8 @@ forces:
         name: {zh: "马拉拉·坎巴", en: "Malala Kamba"}
     motto: {zh: "七分钟之内，赶到领袖身边", en: "At the Leader's side within seven minutes"}
     honours:
-      - {zh: "一心团结勋章一级（集体授予，2046）", en: "Order of One-Heart Unity, First Class (unit award, 2046)"}
-      - {zh: "伟大的继承者诞辰四十周年纪念章（全联队颁发，2046）", en: "Medal for the Fortieth Birthday of the Great Successor (issued to the whole regiment, 2046)"}
+      - {order: ord_2zr9rk, grade: first_class, years: [2046], manner: {zh: "集体授予", en: "unit award"}}
+      - {order: ord_3weg6v, years: [2046], manner: {zh: "全联队颁发", en: "issued to the whole regiment"}}
     equipment:
       zh: "坦克营的坦克和第 1 机械化警卫大队的步兵战车，[[poi_vabnvd]]的地下车库和[[poi_g7wptd]]。"
       en: "The tanks of the tank battalion and the infantry fighting vehicles of the 1st Mechanised Guard Battalion, the underground garages of [[poi_vabnvd]] and [[poi_g7wptd]]."
@@ -264,6 +278,7 @@ forces:
     state: div_s07wh5
     parent: mil_ax0bqw
     type: battalion
+    arms: [armour, guard]
     names: {zh: "领袖保卫局第一警卫旅坦克营", en: "Tank Battalion of the 1st Guard Brigade of the Leader's Guard Bureau"}
     aliases: {zh: ["第一警卫旅坦克营", "保卫局坦克营"], en: ["1st Guard Brigade Tank Battalion", "Leader's Guard Bureau Tank Battalion"]}
     founded: "2017.10"
@@ -280,7 +295,7 @@ forces:
     titles:
       - {zh: "大分裂坦克连的继承者（2027 年领袖保卫局授予）", en: "Heir of the Sundering Tank Company (conferred by the Leader's Guard Bureau, 2027)"}
     honours:
-      - {zh: "战士荣誉勋章一级（集体授予，2027，建局十周年）", en: "Soldier's Order of Honour, First Class (unit award, 2027, on the bureau's tenth anniversary)"}
+      - {order: ord_v243vh, grade: first_class, years: [2027], manner: {zh: "集体授予", en: "unit award"}, note: {zh: "建局十周年", en: "on the bureau's tenth anniversary"}}
     equipment:
       zh: "约三十辆坦克，三个坦克中队和一个修理中队，[[poi_vabnvd]]的地下车库和油库。"
       en: "About thirty tanks in three tank companies and a repair company, with the underground garages and fuel store of [[poi_vabnvd]]."
@@ -292,6 +307,8 @@ forces:
     state: div_s07wh5
     parent: mil_ax0bqw
     type: battalion
+    arms: [guard, mechanised]
+    number: 1
     names: {zh: "领袖保卫局第一警卫旅第 1 机械化警卫大队", en: "1st Mechanised Guard Battalion of the 1st Guard Brigade of the Leader's Guard Bureau"}
     aliases: {zh: ["第一警卫旅第 1 机械化警卫大队", "第一警卫旅第 1 警卫大队"], en: ["1st Mechanised Guard Battalion of the 1st Guard Brigade", "1st Guard Battalion of the 1st Guard Brigade"]}
     founded: "2017.10"
@@ -306,7 +323,7 @@ forces:
         name: {zh: "齐奥里蒂亚维纳·卡洛马罗", en: "Tsioritiavina Kalomaro"}
     motto: {zh: "步兵战车就是领袖的围墙", en: "Our fighting vehicles are the Leader's wall"}
     honours:
-      - {zh: "一心团结勋章二级（集体授予，2038）", en: "Order of One-Heart Unity, Second Class (unit award, 2038)"}
+      - {order: ord_2zr9rk, grade: second_class, years: [2038], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "约四十辆步兵战车，四个警卫中队，[[poi_6170dw]]的检查站和官邸区里的巡逻车。"
       en: "About forty infantry fighting vehicles, four guard companies, the checkpoint at [[poi_6170dw]] and the patrol vehicles of the residence compound."
@@ -318,6 +335,7 @@ forces:
     state: div_s07wh5
     parent: mil_z72gff
     type: regiment
+    arms: [guard]
     names: {zh: "领袖保卫局第一警卫旅门户警卫联队", en: "Gates Guard Regiment of the 1st Guard Brigade of the Leader's Guard Bureau"}
     aliases: {zh: ["第一警卫旅门户警卫联队", "官邸区门户警卫联队"], en: ["1st Guard Brigade Gates Regiment", "Residence Compound Gates Regiment"]}
     founded: "2042.03"
@@ -332,8 +350,8 @@ forces:
         name: {zh: "法哈莱奥万泰纳·佐基沃拉", en: "Fahaleovantena Zokivola"}
     motto: {zh: "官邸区的门只为领袖打开", en: "The compound gate opens for the Leader alone"}
     honours:
-      - {zh: "一心团结勋章一级（集体授予，2046）", en: "Order of One-Heart Unity, First Class (unit award, 2046)"}
-      - {zh: "领袖亲笔表彰状（集体，2044）", en: "Leader's Personal Citation (collective, 2044)"}
+      - {order: ord_2zr9rk, grade: first_class, years: [2046], manner: {zh: "集体授予", en: "unit award"}}
+      - {order: ord_re0mg4, years: [2044], manner: {zh: "集体", en: collective}}
     equipment:
       zh: "第 2 警卫大队的步兵战车和北门警卫营的轻武器，北门、沃希阿拉隧道南口、3826 隧道两端和 5472 隧道西口的检查站、路障和地下通道。"
       en: "The infantry fighting vehicles of the 2nd Guard Battalion and the small arms of the North Gate Guard Battalion, with the checkpoints, barriers and underground passages at the North Gate, the south mouth of the Vohiala Tunnel, both ends of Tunnel 3826 and the west mouth of Tunnel 5472."
@@ -345,6 +363,8 @@ forces:
     state: div_s07wh5
     parent: mil_whyxtw
     type: battalion
+    arms: [guard]
+    number: 2
     names: {zh: "领袖保卫局第一警卫旅第 2 警卫大队", en: "2nd Guard Battalion of the 1st Guard Brigade of the Leader's Guard Bureau"}
     aliases: {zh: ["第一警卫旅第 2 警卫大队", "第一警卫旅第 2 机械化警卫大队"], en: ["2nd Mechanised Guard Battalion of the 1st Guard Brigade", "Ranomaitso Tunnel Battalion"]}
     founded: "2017.10"
@@ -361,8 +381,8 @@ forces:
     titles:
       - {zh: "局长出身的大队（士兵的叫法）", en: "The Director's Battalion (its soldiers' name for it)"}
     honours:
-      - {zh: "一心团结英雄（集体称号，2038）", en: "Hero of One-Heart Unity (collective title, 2038)"}
-      - {zh: "一心团结勋章二级（集体授予，2030）", en: "Order of One-Heart Unity, Second Class (unit award, 2030)"}
+      - {order: ord_hwbz4y, years: [2038], manner: {zh: "集体称号", en: "collective title"}}
+      - {order: ord_2zr9rk, grade: second_class, years: [2030], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "约三十五辆步兵战车，四个警卫中队，三条隧道口的检查站、钢闸门和隧道里的地下哨位。"
       en: "About thirty-five infantry fighting vehicles, four guard companies, the checkpoints and steel gates at three tunnel mouths and the underground posts inside the tunnels."
@@ -374,6 +394,7 @@ forces:
     state: div_s07wh5
     parent: mil_whyxtw
     type: battalion
+    arms: [guard]
     names: {zh: "领袖保卫局第一警卫旅北门警卫营", en: "North Gate Guard Battalion of the 1st Guard Brigade of the Leader's Guard Bureau"}
     aliases: {zh: ["拉诺迈措湖官邸区北门警卫营", "第一警卫旅北门警卫营"], en: ["North Gate Guard Battalion of the Lake Ranomaitso residence compound", "Lake Ranomaitso North Gate Battalion"]}
     founded: "2017.10"
@@ -388,8 +409,8 @@ forces:
         name: {zh: "维瓦维·乔马瓦维", en: "Vivavy Jomavavy"}
     motto: {zh: "每一张脸都要对上照片", en: "Every face must match its photograph"}
     honours:
-      - {zh: "领袖亲笔表彰状（集体，2031、2036）", en: "Leader's Personal Citation (collective, 2031, 2036)"}
-      - {zh: "战士荣誉勋章二级（集体授予，2041）", en: "Soldier's Order of Honour, Second Class (unit award, 2041)"}
+      - {order: ord_re0mg4, years: [2031, 2036], manner: {zh: "集体", en: collective}}
+      - {order: ord_v243vh, grade: second_class, years: [2041], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "轻武器和警犬，[[poi_thhya5]]的检查大厅、[[poi_a2dcgj]]和[[poi_7ekrwy]]，换乘用的保卫局汽车队。"
       en: "Small arms and dogs, the inspection hall at [[poi_thhya5]], [[poi_a2dcgj]] and [[poi_7ekrwy]], and the bureau's car pool for the transfer."
@@ -401,6 +422,7 @@ forces:
     state: div_s07wh5
     parent: mil_6j582e
     type: sector
+    arms: [border, security]
     names: {zh: "社会安全军第 3 边防联队北部地段", en: "Northern Sector of the 3rd Border Regiment of the Social Security Forces"}
     aliases: {zh: ["第 3 边防联队北部地段", "安德雷法纳北部边防地段"], en: ["Northern Sector of the 3rd Border Regiment", "Northern Andrefana Border Sector"]}
     founded: "2044.05"
@@ -414,7 +436,7 @@ forces:
         name: {zh: "菲安贝纳纳·沃罗梅纳", en: "Fiambenana Voromena"}
     motto: {zh: "一个人也不许走出祖国", en: "Not one soul leaves the motherland"}
     honours:
-      - {zh: "一心团结勋章二级（集体授予，2047）", en: "Order of One-Heart Unity, Second Class (unit award, 2047)"}
+      - {order: ord_2zr9rk, grade: second_class, years: [2047], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "第 1、第 2 边防大队，北段山脊上的两道铁丝网和雷区，约四十座瞭望塔，军犬中队的一半和迁空村子里的哨所。"
       en: "The 1st and 2nd Border Battalions, the two wire fences and minefields on the northern ridges, some forty watchtowers, half the dog company and the posts in the emptied villages."
@@ -426,6 +448,7 @@ forces:
     state: div_s07wh5
     parent: mil_6j582e
     type: sector
+    arms: [border, security]
     names: {zh: "社会安全军第 3 边防联队南部地段", en: "Southern Sector of the 3rd Border Regiment of the Social Security Forces"}
     aliases: {zh: ["第 3 边防联队南部地段", "安德雷法纳南部边防地段"], en: ["Southern Sector of the 3rd Border Regiment", "Southern Andrefana Border Sector"]}
     founded: "2044.05"
@@ -439,7 +462,7 @@ forces:
         name: {zh: "罗瓦·瓦托梅纳", en: "Rova Vatomena"}
     motto: {zh: "山脊上没有路，只有我们", en: "There is no road on the ridge, only us"}
     honours:
-      - {zh: "战士荣誉勋章三级（集体授予，2046）", en: "Soldier's Order of Honour, Third Class (unit award, 2046)"}
+      - {order: ord_v243vh, grade: third_class, years: [2046], manner: {zh: "集体授予", en: "unit award"}}
     equipment:
       zh: "第 3、第 4 边防大队，南段山脊上的两道铁丝网和雷区，约三十座瞭望塔，军犬中队的一半和河谷里的探照灯。"
       en: "The 3rd and 4th Border Battalions, the two wire fences and minefields on the southern ridges, some thirty watchtowers, half the dog company and the searchlights in the river valley."

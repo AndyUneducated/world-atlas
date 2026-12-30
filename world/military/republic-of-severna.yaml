@@ -52,6 +52,7 @@ forces:
     state: div_a78y7e
     parent: mil_4h6b4w
     type: service
+    branch: army
     names: {zh: 塞韦尔纳国防军陆军, en: Severnan Defence Force Army}
     aliases: {zh: [塞韦尔纳陆军], en: [Severnan Army]}
     founded: "2017.09"
@@ -81,6 +82,8 @@ forces:
     state: div_a78y7e
     parent: mil_2q7625
     type: brigade
+    arms: [infantry]
+    charge: snowflake
     names: {zh: 塞韦尔纳陆军北方旅, en: Northern Brigade}
     aliases: {zh: [陆军北方旅, 北方旅（第一机械化旅）], en: [Northern Brigade of the Severnan Army]}
     founded: "2017.10"
@@ -99,7 +102,7 @@ forces:
     titles:
       - {zh: "冰川谷旅（2021 年议会授予的荣誉称号）", en: "Glacier Valley Brigade (honorary title granted by the Assembly, 2021)"}
     honours:
-      - {zh: "维和服务奖章（集体嘉奖，2021，首批下谷观察连出自本旅）", en: "Peacekeeping Service Medal (unit citation, 2021; the first observer company in the Lower Valley came from the brigade)"}
+      - {order: ord_ys8jbm, years: [2021], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "首批下谷观察连出自本旅", en: "the first observer company in the Lower Valley came from the brigade"}}
     equipment:
       zh: 三个机械化步兵营、一个炮兵营、一个工兵营和一个雪地侦察连，履带式步兵战车约七十辆。
       en: Three mechanised infantry battalions, an artillery battalion, an engineer battalion and a snow reconnaissance company, with about 70 tracked infantry fighting vehicles.
@@ -111,6 +114,8 @@ forces:
     state: div_a78y7e
     parent: mil_2q7625
     type: brigade
+    arms: [infantry]
+    charge: peak
     names: {zh: 塞韦尔纳陆军南方旅, en: Southern Brigade}
     aliases: {zh: [陆军南方旅], en: [Southern Brigade of the Severnan Army]}
     founded: "2017.10"
@@ -137,6 +142,8 @@ forces:
     state: div_a78y7e
     parent: mil_4h6b4w
     type: service
+    branch: navy
+    arms: [naval]
     names: {zh: 塞韦尔纳国防军海军, en: Severnan Defence Force Navy}
     aliases: {zh: [塞韦尔纳海军], en: [Severnan Navy]}
     founded: "2017.09"
@@ -177,6 +184,8 @@ forces:
     state: div_a78y7e
     parent: mil_4h6b4w
     type: service
+    branch: air_force
+    arms: [air]
     names: {zh: 塞韦尔纳国防军空军, en: Severnan Defence Force Air Force}
     aliases: {zh: [塞韦尔纳空军], en: [Severnan Air Force]}
     founded: "2017.09"
@@ -263,8 +272,8 @@ forces:
     titles:
       - {zh: "下谷营（士兵和停火线两岸居民对它的称呼）", en: "The Lower Valley Battalion (as its soldiers and the people on both sides of the line call it)"}
     honours:
-      - {zh: "北方之灯勋章（集体授予，2030，停火十周年）", en: "Order of the Northern Lamp (conferred on the battalion, 2030, on the tenth anniversary of the ceasefire)"}
-      - {zh: "维和服务奖章（集体嘉奖，2021）", en: "Peacekeeping Service Medal (unit citation, 2021)"}
+      - {order: ord_vcw9tw, years: [2030], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "停火十周年", en: "on the tenth anniversary of the ceasefire"}}
+      - {order: ord_ys8jbm, years: [2021], manner: {zh: "集体嘉奖", en: "unit citation"}}
     uniform:
       zh: 灰绿色野战服，浅蓝色贝雷帽，左臂观察团臂章。
       en: A grey-green field uniform, a light blue beret and the observer mission's armband on the left sleeve.

@@ -19,6 +19,7 @@ The notation of a type (a string or a small object):
     {"field": T, "opt?": T}   an object: closed (a key it does not name is an error); `?` marks a key that may be absent
     {"$list": T} {"$map": T, "$keys": K, "$require": [...]} {"$union": [...]} {"$tuple": [...]} {"$enum": [...]}
     {"$const": v} {"$extends": "@Name", ...}   {"$type": T, "$doc": "...", "$sealed": "<readers>"} (a field with notes)
+    {"$retired": {"key": "what is written now"}, ...}   an object's keys a migration retired: refused with that message
 
 `card_errors` holds built cards to their kind's definition (both builds stop on any, --lint lists them, verify.py
 runs them again); `definition_errors` holds the definition to itself (--check). The lists of allowed values the
@@ -173,7 +174,7 @@ def parse(t) -> dict:
         raise ValueError(f"unknown type {t!r}")
     if not isinstance(t, dict):
         raise ValueError(f"a type is a string or an object, not {t!r}")
-    meta = {k[1:]: t[k] for k in ("$doc", "$sealed", "$source") if k in t}
+    meta = {k[1:]: t[k] for k in ("$doc", "$sealed", "$source", "$retired") if k in t}
     if "$type" in t:
         return {**parse(t["$type"]), **meta}
     if "$list" in t:
@@ -188,7 +189,7 @@ def parse(t) -> dict:
         return {"t": "lits", "values": tuple(t["$enum"]), **meta}
     if "$const" in t:
         return {"t": "lits", "values": (t["$const"],), **meta}
-    if unknown := [k for k in t if k.startswith("$") and k not in ("$doc", "$sealed", "$source", "$extends")]:
+    if unknown := [k for k in t if k.startswith("$") and k not in ("$doc", "$sealed", "$source", "$extends", "$retired")]:
         raise ValueError(f"unknown directive {unknown[0]}")
     ext = t.get("$extends", [])
     return {"t": "obj", "extends": [e[1:] for e in ([ext] if isinstance(ext, str) else ext)],
@@ -359,7 +360,8 @@ def check(v, node: dict, cards: dict | None, src: bool = False) -> Err | None:
         if type(v) is not dict:
             return [("", "is not an object")]
         fields = _obj_fields(id(node), node)
-        out = [("", f"unknown key {k!r}") for k in v if k not in fields]
+        retired = node.get("retired") or {}  # a spelling a migration retired: say what is written now
+        out = [("", f"`{k}` is no longer written here: {retired[k]}" if k in retired else f"unknown key {k!r}") for k in v if k not in fields]
         for k, (n, required) in fields.items():
             if src and (n := written(n)) is None:
                 if k in v:

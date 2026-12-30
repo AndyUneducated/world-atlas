@@ -10,9 +10,9 @@ orders:
     precedence: 1
     established: 2012
     grades:
-      - {zh: "大十字", en: "Grand Cross"}
-      - {zh: "司令", en: "Commander"}
-      - {zh: "骑士", en: "Knight"}
+      - {key: grand_cross, zh: "大十字", en: "Grand Cross"}
+      - {key: commander, zh: "司令", en: "Commander"}
+      - {key: knight, zh: "骑士", en: "Knight"}
     awarded_for: {zh: "联盟最高勋位，授予对联盟有殊勋的本国人和外国人，名单须经理事会通过，每年不超过十二人。", en: "The Union's highest order, for outstanding service to the Union by its own citizens and by foreigners; the Council approves the list, never more than twelve names a year."}
     design: {zh: "正中一个金色圆盘，錾着夏至太阳的细光纹，四片白珐琅桨叶向上、下、左、右伸出，边缘包金。桨叶与圆盘、桨叶与桨叶之间都留着缝，全靠背后一圈细金环托住。大十字佩盟蓝大绶和同式的银胸星，司令挂于颈，骑士佩在胸前，圆盘改用银质。", en: "A gold disc engraved with the fine rays of the midsummer sun, and four white enamel oar blades edged in gold reaching up, down, left and right from it. No blade touches the disc or its neighbour; a thin gold ring behind holds them all. The Grand Cross is worn on a Union-blue sash with a silver breast star of the same pattern, the Commander at the neck; the Knight is worn on the breast and has a silver disc."}
     ribbon: [{color: "#1466A8", w: 5}, {color: "#FFFFFF", w: 1}, {color: "#F2B705", w: 2}, {color: "#FFFFFF", w: 1}, {color: "#1466A8", w: 5}]
@@ -26,9 +26,9 @@ orders:
     precedence: 2
     established: 2013
     grades:
-      - {zh: "一等", en: "First Class"}
-      - {zh: "二等", en: "Second Class"}
-      - {zh: "三等", en: "Third Class"}
+      - {key: first_class, zh: "一等", en: "First Class"}
+      - {key: second_class, zh: "二等", en: "Second Class"}
+      - {key: third_class, zh: "三等", en: "Third Class"}
     awarded_for: {zh: "授予在文职和公共服务中为联盟长期出力的人，包括公务员、法官、教师、医护人员和地方官员。", en: "For long service to the Union in civil and public life, by officials, judges, teachers, doctors and nurses, and people in local government."}
     design: {zh: "一枚圆环形章，环由四段拼成：上段是云杉枝，右段是麦穗，下段是葡萄藤，左段是锚链，按四国在岛上的方位排列，接头处各扣一颗小金钉。环心是盟蓝珐琅，压一个小金圆盘。一等全金，挂于颈；二等银环金盘；三等全银。", en: "A ring-shaped badge made in four lengths placed as the states lie on the island: spruce above, wheat to the right, vine below and anchor chain to the left, with a small gold stud at each joint. The centre is Union-blue enamel with a small gold disc. The First Class is all gold and worn at the neck, the Second has a silver ring and gold disc, the Third is all silver."}
     ribbon: [{color: "#1466A8", w: 3}, {color: "#F2B705", w: 1}, {color: "#1466A8", w: 3}]
@@ -90,14 +90,16 @@ orders:
     precedence: 7
     established: 2019
     grades:
-      - {zh: "二十四年饰条", en: "Twenty-four-year bar"}
-      - {zh: "十六年饰条", en: "Sixteen-year bar"}
-      - {zh: "八年章", en: "Eight-year medal"}
+      - {key: twenty_four_year_bar, zh: "二十四年饰条", en: "Twenty-four-year bar"}
+      - {key: sixteen_year_bar, zh: "十六年饰条", en: "Sixteen-year bar"}
+      - {key: eight_year_medal, zh: "八年章", en: "Eight-year medal"}
     awarded_for: {zh: "授予在联盟联合部队服役满八年、品行良好的官兵，满十六年、二十四年各加一条饰条。", en: "For eight years of good service in the Union Joint Forces, with a bar added at sixteen years and another at twenty-four."}
     design: {zh: "圆形白铜章，章面是一根从左到右绷紧的缆绳，四只手握在上面，袖口式样相同。章缘一圈绳纹，背面刻军号。十六年饰条是一小截银缆绳，二十四年再加一截镀金的。", en: "A round nickel-silver medal showing a rope pulled taut from side to side with four hands on it, their cuffs all alike. A rope pattern runs round the rim, and the service number is cut on the back. The sixteen-year bar is a short length of silver rope; at twenty-four a gilt one is added."}
     ribbon: [{color: "#3F5B45", w: 3}, {color: "#1466A8", w: 2}, {color: "#1B2A44", w: 3}]
     notes: {zh: "2019 年以前在三国军队里的年资可以合并计算，所以头一年就发出去两万多枚，铸币厂连夜赶工，有一批的绳纹拧反了方向，如今收藏家出三倍价钱找它。缎带左边是陆上部队的灰绿，右边是海上部队的藏青，中间是盟蓝。舰艇上的水兵抱怨过为什么陆军在左边，总参谋部答复说，从对面看就在右边了。", en: "Years served in the three national forces before 2019 count, so more than twenty thousand were issued in the first year. The Mint worked through the nights, and in one batch the rope on the rim is twisted the wrong way; collectors now pay three times the price for it. The ribbon has the grey-green of the land forces on the left, the navy blue of the fleet on the right and Union blue between. Sailors complained that the army had been put on the left. The General Staff replied that seen from the front it was on the right."}
     image: "Studio photograph from straight above on grey-green uniform cloth: a round nickel-silver medal showing a taut rope from side to side gripped by four hands with identical cuffs, a rope border round the rim, hanging from a short ribbon of three broad stripes, grey-green, bright blue and navy, with a small bar shaped like a length of silver rope across it. Even neutral light. The medal fills most of the frame. No text, no lettering."
+    ungraded: {zh: "未加饰条", en: "Without a bar", holders: any}
+    grade_style: device
 
   - id: ord_e1q8n8
     issuer: "bloc:ilmara"
@@ -119,16 +121,18 @@ orders:
     precedence: 1
     established: 1712
     grades:
-      - {zh: "大十字", en: "Grand Cross"}
-      - {zh: "大军官", en: "Grand Officer"}
-      - {zh: "司令", en: "Commander"}
-      - {zh: "军官", en: "Officer"}
-      - {zh: "骑士", en: "Knight"}
+      - {key: sovereign, zh: "君主", en: "Sovereign"}
+      - {key: grand_cross, zh: "大十字", en: "Grand Cross"}
+      - {key: grand_officer, zh: "大军官", en: "Grand Officer"}
+      - {key: commander, zh: "司令", en: "Commander"}
+      - {key: officer, zh: "军官", en: "Officer"}
+      - {key: knight, zh: "骑士", en: "Knight"}
     awarded_for: {zh: "王国最高勋位，授予对王室和国家有大功的人，由君主亲手佩戴。", en: "The kingdom's highest order, for great service to the crown and the country, pinned on by the monarch in person."}
     design: {zh: "白珐琅八角星，星芒之间是峡湾蓝珐琅的水波，中央一顶金冠，冠上五颗河蚌珍珠，每颗大小略有不同。以一枚金波浪环挂起。大十字佩深蓝大绶和银芒胸星，大军官佩胸星，司令挂于颈，军官章的缎带上加一朵玫瑰结，骑士章的王冠为银质。", en: "An eight-pointed star of white enamel with fjord-blue enamel waves between the points, and at its centre a gold crown with five river pearls, no two quite the same size. It hangs from a gold ring shaped like a breaking wave. Grand Cross on a deep blue sash with a rayed silver breast star; Grand Officer with the star; Commander at the neck; Officer with a rosette on the ribbon; the Knight's crown is silver."}
     ribbon: [{color: "#1D4E89", w: 6}, {color: "#E8C872", w: 1}, {color: "#FFFFFF", w: 2}, {color: "#E8C872", w: 1}, {color: "#1D4E89", w: 6}]
     notes: {zh: "1712 年的原章上有六颗珍珠，最边上的一颗代表东部的河口王领。1849 年和约以后，国王让匠人把它取下，空出来的镶口却没有填平，至今每一枚新章都照样留着。海尔米河的野生河蚌早已禁采，宫里用的是从旧首饰上拆下来的珠子。王家卫队的队旗上也系着一枚，仲夏船节那天由卫队长戴着划第一桨。", en: "The badge of 1712 had six pearls, the outermost for the Estuary Crownlands in the east. After the peace of 1849 the king had it taken out, but the empty setting was never filled, and every new badge is still made with it. The wild mussels of the Helmijogi have long been protected, so the palace uses pearls taken from old jewellery. The Royal Guard holds the order as a unit and ties its badge to the colours; at the Midsummer Boat Festival the captain of the Guard wears it to pull the first stroke."}
     image: "Studio photograph from straight above on deep midnight-blue velvet: an eight-pointed white enamel star with fjord-blue enamel waves between the points, a gold royal crown at the centre set with five lustrous river pearls of slightly different sizes and one small empty claw setting at the side, hanging from a gold ring shaped like a breaking wave on a short deep blue ribbon with a white centre stripe edged in pale gold. Rich soft light. The badge fills most of the frame. No text, no lettering."
+    abroad: {zh: "韦拉马珍珠王冠勋章", en: "Order of the Pearl Crown of Vellamaa"}
 
   - id: ord_q4htzp
     issuer: div_jxthx2
@@ -137,14 +141,15 @@ orders:
     precedence: 2
     established: 1803
     grades:
-      - {zh: "一等", en: "First Class"}
-      - {zh: "二等", en: "Second Class"}
-      - {zh: "三等", en: "Third Class"}
+      - {key: first_class, zh: "一等", en: "First Class"}
+      - {key: second_class, zh: "二等", en: "Second Class"}
+      - {key: third_class, zh: "三等", en: "Third Class"}
     awarded_for: {zh: "授予在海军、航海、引航和海洋研究中有功的人，军职文职都有。", en: "For service in the navy, seafaring, pilotage and the study of the sea, to naval people and civilians alike."}
     design: {zh: "椭圆形章，底是一整片打磨过的贝母，海神从浪里探出上身，长发化作三道银浪绕过章面，双手托着一只小金船。外框是一圈银绳。一等佩胸星并挂于颈，二等挂于颈，三等佩在胸前，金船改为银船。", en: "An oval badge on a single polished piece of mother-of-pearl. The sea goddess rises to the waist from the waves, her long hair turning into three silver swells that run round the badge, and holds up a small gold ship in both hands. The frame is a silver rope. The First Class has a breast star and neck badge, the Second is worn at the neck, the Third on the breast with the ship in silver."}
     ribbon: [{color: "#2C7DA0", w: 3}, {color: "#FFFFFF", w: 1}, {color: "#2C7DA0", w: 1}, {color: "#FFFFFF", w: 1}, {color: "#2C7DA0", w: 3}]
     notes: {zh: "老水手相信海神收走的人是她看中的，所以这枚勋章从来不追授，免得像在替她道谢。1848 年罗德克利弗水兵哗变，三条军舰改旗，国王从名册上划掉了三位舰长；一百年后王家海军学院把名字补写回去，旁边注着：船丢了，人没有一个淹死。如今得章的除了舰长，也有海图绘制员和驾破冰船的人。", en: "Old seamen held that those the goddess took were those she had chosen, so the order is never given after death, lest it look like thanking her. When the sailors at Roodeklif mutinied in 1848 and three warships changed flags, the king struck three captains from the roll. A hundred years later the Royal Naval Academy wrote the names back in, with a note beside them: ships lost, not one man drowned. Today it goes not only to captains but to chart-makers and the masters of icebreakers."}
     image: "Three-quarter studio view on pale wet sand: an oval badge of polished mother-of-pearl, a silver sea goddess rising to the waist from the waves, her long hair flowing into three silver swells around the oval, holding up a tiny gold sailing ship in both hands, framed by silver rope; it hangs from a short sea-blue ribbon with two narrow white stripes. Cool shimmering light. The badge fills most of the frame. No text, no lettering."
+    abroad: {zh: "韦拉马海神勋章", en: "Order of Vellamo of Vellamaa"}
 
   - id: ord_0b02gh
     issuer: div_jxthx2
@@ -157,6 +162,7 @@ orders:
     ribbon: [{color: "#1D4E89", w: 4}, {color: "#2B2B2B", w: 2}, {color: "#1D4E89", w: 4}]
     notes: {zh: "王国输掉堤坝战争的那一年，国王韦伊诺二世设了这枚十字，用打裂的旧炮铸成。首批名单上没有一位将军，第一名是个工兵中士：1847 年南堤决开后，他的排划着浮桥船在水里转了两天两夜，救上来的多半是对岸的村民。朝里有人问该不该算功，国王说，正因为如此才算。如今得章的以救生员和山地向导最多。", en: "King Väino II created the cross in the year the kingdom lost the Dike War, and had it cast from cracked guns. There was not one general on the first list. At its head was a sergeant of engineers whose platoon, when the South Dike was cut in 1847, rowed its pontoons over the flood for two days and nights, and most of those it picked up were villagers of the other side. Someone at court asked whether that ought to count. The king said that was exactly why it did. Most holders now are lifeboat crews and mountain guides."}
     image: "Studio photograph from straight above on rough grey granite: a black oiled iron cross with a longer lower arm, a narrow line of deep blue enamel running down the centre of each arm and a small silver bead at the crossing, hanging from a plain iron ring on a short deep blue ribbon with a black centre stripe. Cold side light on the cast iron surface. The cross fills most of the frame. No text, no lettering."
+    abroad: {zh: "韦拉马峡湾十字", en: "Fjord Cross of Vellamaa"}
 
   - id: ord_2hyr9k
     issuer: div_jxthx2
@@ -165,13 +171,14 @@ orders:
     precedence: 4
     established: 1905
     grades:
-      - {zh: "金质", en: "Gold"}
-      - {zh: "银质", en: "Silver"}
+      - {key: gold, zh: "金质", en: "Gold"}
+      - {key: silver, zh: "银质", en: "Silver"}
     awarded_for: {zh: "授予长期从事文职和地方服务的人，如邮递员、教师、乡村医生、合唱队指挥和市镇职员。", en: "For long civil and local service, by postmen, teachers, country doctors, choirmasters and town clerks."}
     design: {zh: "圆形章，正面一枝结满果子的花楸，枝上压着一顶小王冠，果子用红珐琅点成，一枚章上不多不少二十五颗。背面留白，刻姓名和市镇。金质授予服务满四十年的人，银质满二十五年。", en: "A round medal with a rowan branch heavy with fruit under a small crown, the berries picked out in red enamel, exactly twenty-five on each medal. The back is left clear for the name and the town. Gold is for forty years of service, silver for twenty-five."}
     ribbon: [{color: "#FFFFFF", w: 2}, {color: "#1D4E89", w: 3}, {color: "#C0392B", w: 1}, {color: "#1D4E89", w: 3}, {color: "#FFFFFF", w: 2}]
     notes: {zh: "每年 5 月 14 日加冕日在各市的市政厅颁发，市长念名字，家里人负责带蛋糕。二十五颗果子原是一颗一年，有位北岸的女邮递员干了四十一年，领到银章后写信说少给了十六颗，1938 年才添了金质一级。海尔维二世登基以后，每年抽一个小镇亲自去发，事先不通知，有一次市长以为来的是电视台。", en: "It is presented in every town hall on Coronation Day, 14 May; the mayor reads the names and the families bring the cake. The berries stand for one year each. A postwoman on the north coast with forty-one years behind her was given the silver medal and wrote to say she was sixteen berries short, and in 1938 the gold was added. Each year since she came to the throne Helvi II has picked one small town and gone to hand them out herself, without warning. One mayor took her party for a television crew."}
     image: "Studio photograph from straight above on natural white linen: a round gold medal showing a rowan branch heavy with small red enamel berries beneath a small royal crown, a plain narrow rim, hanging from a short blue ribbon with white edges and a thin red centre line. Warm soft daylight. The medal fills most of the frame. No text, no lettering."
+    abroad: {zh: "韦拉马王家功绩奖章", en: "Royal Medal of Merit of Vellamaa"}
 
   - id: ord_x41j6y
     issuer: div_jxthx2
@@ -197,6 +204,7 @@ orders:
     ribbon: [{color: "#1F7A6D", w: 4}, {color: "#FFFFFF", w: 2}, {color: "#B5452C", w: 4}]
     notes: {zh: "共和国刚满一岁，国民议会就为要不要设勋位吵了六天，反对的人说勋章是国王的东西。最后通过的法案只有四条：一种，不分等，一百人，死后归还。首任首相克拉斯·斯卢伊辛加被排在第一号，他没有领，说南堤还没有修完。第一号从此空着。旧章洗净以后传给下一位，背面刻着历任得主的名字，最多的一枚已经有七个。", en: "The republic was a year old when the People's Council spent six days arguing whether to have an order at all, for opponents said such things belonged to kings. The act that passed has four clauses: one order, one class, a hundred members, returned at death. The first minister-president, Klaas Sluisinga, was given number one and did not take it, saying the South Dike was not finished. Number one has stood empty since. Each old badge is cleaned and passed to the next member with the former holders' names on the back, and the fullest now has seven."}
     image: "Studio photograph from straight above on undyed coarse linen: a plain round badge with teal enamel in the upper half, brick red enamel in the lower half and a narrow white band between them with one fine blue wavy line, a simple polished silver edge, hanging from a small silver ring on a short ribbon of teal, white and brick red stripes. Clear northern light. The badge fills most of the frame. No text, no lettering."
+    abroad: {zh: "斯特罗姆兰共和国勋章", en: "Order of the Republic of Stroomland"}
 
   - id: ord_qz08xz
     issuer: div_xrstms
@@ -209,6 +217,7 @@ orders:
     ribbon: [{color: "#B5452C", w: 3}, {color: "#8C9BA5", w: 4}, {color: "#B5452C", w: 3}]
     notes: {zh: "1849 年 3 月签了和约，决开的南堤到秋天才草草合拢。11 月第一场风暴潮来了，奥斯特蒙德的市民卫队在新土上站了一夜，用沙袋、门板和自己的背顶住，天亮时堤还在。国民议会把头一批十字授给了那一夜的人，也授给了整个卫队，共和国卫队今天仍佩着它。水利总署的巡堤员得章最多，他们说最好的年份是一枚也发不出去。", en: "The peace was signed in March 1849, but the breach in the South Dike was only roughly closed by autumn. In November came the first storm tide. Oostermond's Citizens' Guard stood on the new earth all night and held it with sandbags, doors and their own backs, and in the morning the dike was still there. The People's Council gave the first crosses to the people of that night, and one to the Guard as a body, whose successor, the Republican Guard, wears it still. Dike wardens of the National Water Authority have received the most. They say the best years are those when none is given."}
     image: "Studio photograph from straight above on wet dark clay with a few straws: a bronze cross with a very long sharpened lower arm like a wooden pile, its arms textured with a woven willow pattern, a small square of brick red enamel at the crossing, hanging from a bronze ring on a short grey-blue ribbon with brick red edges. Grey stormy side light. The cross fills most of the frame. No text, no lettering."
+    abroad: {zh: "斯特罗姆兰堤坝十字", en: "Dike Cross of Stroomland"}
 
   - id: ord_bx97zp
     issuer: div_xrstms
@@ -221,6 +230,7 @@ orders:
     ribbon: [{color: "#1F7A6D", w: 3}, {color: "#FFFFFF", w: 1}, {color: "#2F6FA5", w: 1}, {color: "#FFFFFF", w: 1}, {color: "#1F7A6D", w: 3}]
     notes: {zh: "没有颁奖典礼，章装在普通信封里寄到家，这是 1922 年内政部为省钱定的，后来谁也不肯改。得章人常常以为是账单，有人放了三个星期才拆。背面那句话由提名人写，评委会不许润色，所以有「她记得每个孩子的过敏」，也有「他的办公室门真的开着」。共和国的人平时不佩章，家里来客时，它多半压在冰箱的购物单上。", en: "There is no ceremony. The medal comes by post in an ordinary envelope, a saving made by the Ministry of the Interior in 1922 that nobody has since been willing to change. Holders often take it for a bill, and one left it unopened for three weeks. The sentence on the back is the nominator's own, and the committee may not improve it, so one reads 'she remembers every child's allergies' and another 'his office door really is open'. People in the republic seldom wear medals, and visitors are most likely to see it on the refrigerator, holding up the shopping list."}
     image: "Three-quarter studio view on a pale scrubbed oak table beside a plain torn brown envelope: an oval silver medal engraved with the winding course of a river from a lake to a wide estuary, the river filled with teal enamel, twelve tiny dots along its course, hanging from a short teal ribbon with a thin blue centre line edged in white. Quiet morning window light. The medal fills most of the frame. No text, no lettering."
+    abroad: {zh: "斯特罗姆兰弗卢特功绩章", en: "Vloet Medal of Merit of Stroomland"}
 
   - id: ord_567dmz
     issuer: div_xrstms
@@ -233,6 +243,7 @@ orders:
     ribbon: [{color: "#2E3440", w: 3}, {color: "#1F7A6D", w: 1}, {color: "#C9CED6", w: 3}, {color: "#1F7A6D", w: 1}, {color: "#2E3440", w: 3}]
     notes: {zh: "第一枚授给利赫特费尔德那家快倒闭的放大镜工厂的几个工程师，他们把电路图缩小印在硅片上，当年的奖章窗下还只是一块放大镜片。规矩是得章人要在奥斯特蒙德的老集市上用十分钟向买鱼的人讲清自己做了什么。讲不清的也照发，只是鱼贩会摇铃。2039 年一位做光刻镜头的女工程师拿一条鲱鱼的鳞片打比方，那段录像如今是中学教材。", en: "The first went to the engineers of a failing magnifying-glass factory in Lichtveld who had found how to shrink a circuit diagram and print it on silicon, and behind its window there was still only a piece of magnifying lens. By custom each holder must stand in the Old Market in Oostermond and explain the invention in ten minutes to people buying fish. Those who fail get the medal anyway, but the fishmongers ring a bell. In 2039 an engineer who makes lithography lenses explained hers with the scales of a herring, and the recording is now used in schools."}
     image: "Studio photograph from straight above on matte black glass: a round titanium medal with a clear sapphire window at its centre over a small piece of patterned silicon wafer shimmering in rainbow colours, a hundred fine engraved lines around the rim, hanging from a slim titanium bar on a short silver-grey ribbon with dark grey edges and thin teal lines. Precise cool light with iridescent reflections. The medal fills most of the frame. No text, no lettering."
+    abroad: {zh: "斯特罗姆兰发明家奖章", en: "Inventor's Medal of Stroomland"}
 
   # ---- Confederation of Revon ----
   - id: ord_r2vm53
@@ -246,6 +257,7 @@ orders:
     ribbon: [{color: "#E9E1CF", w: 1}]
     notes: {zh: "邦联宪法禁止公民接受勋位，免得有人欠国王的人情。1921 年议会想感谢一位邮局女局长，她在大战中让交战各国战俘的信件从雷冯转寄，四年没有丢过一袋。议员们翻遍法律，找不到能给她的东西，最后请银匠做了一枚什么都没有的章。它从来没有被人戴过。有位外国总统的随员来问该佩在哪一侧，联邦文书长回答说，放在桌上就好。", en: "The constitution of the Confederation forbids citizens to accept orders, so that nobody shall be in debt to a king. In 1921 the Assembly wished to thank a postmistress who had passed on the letters of prisoners of war from every side through Revon, and in four years had not lost a bag. Members searched the law for something they could give her, found nothing, and asked a silversmith for a medal with nothing on it. It has never been worn. When a foreign president's aide asked on which side it went, the Chancellor of the Confederation replied that the table would do."}
     image: "Studio photograph from straight above in an open plain spruce wood box lined with undyed wool: a completely blank round silver medal with a soft satin surface and fourteen small raised dots evenly spaced around its rim, a small hole at the top threaded with a short length of undyed natural linen tape. Quiet even light with a gentle sheen on the bare silver. The medal fills most of the frame. No text, no lettering."
+    abroad: {zh: "雷冯邦联感谢章", en: "Confederation's Token of Thanks of Revon"}
 
   - id: ord_h9x5bf
     issuer: div_nyb354
@@ -258,6 +270,7 @@ orders:
     ribbon: [{color: "#C6362C", w: 4}, {color: "#FFFFFF", w: 2}, {color: "#C6362C", w: 4}]
     notes: {zh: "山里召集救援队，靠的是教堂的钟连敲九下，听见的人放下手里的活就走，奖章上的钟就是这么来的。1934 年第一批得主里有一位旅馆厨师，他穿着围裙上了山。2046 年库斯瓦尔县的雪崩里二十三人救出二十二人，议会授奖时有人提出四条狗也该有份，辩论占了一个下午，最后四条狗各得一枚，挂在犬舍门上，附带一根骨头。", en: "In the mountains the rescue team is called by nine strokes of the church bell, and whoever hears it drops what they are doing and goes; that is the bell on the medal. One of the first holders in 1934 was a hotel cook who went up in his apron. When twenty-two of twenty-three people were brought out alive from the avalanche in Kuusvaar County in 2046, somebody in the Assembly said the four dogs should have it too. The debate took an afternoon. The dogs got one each, hung on the kennel door, with a bone."}
     image: "Studio photograph from straight above on coarse white snow-like felt: a round copper medal showing a small church bell in front of three mountain peaks with white enamel snow, the bell rope running round the rim as a border and ending in a climber's knot, hanging from a copper ring on a short vermilion ribbon with a white centre stripe. Bright cold mountain light. The medal fills most of the frame. No text, no lettering."
+    abroad: {zh: "雷冯山地救援奖章", en: "Mountain Rescue Medal of Revon"}
 
   - id: ord_atvhm5
     issuer: div_nyb354
@@ -270,6 +283,7 @@ orders:
     ribbon: [{color: "#1E5B3A", w: 2}, {color: "#FFFFFF", w: 6}, {color: "#1E5B3A", w: 2}]
     notes: {zh: "湖和船说的是堤坝战争时的霍佩湖：雷冯的船挂着白旗停在湖心，王军和起义军在甲板上交换俘虏。一百年后，第一批雷冯观察员和医护从国外回来，邦联设了这枚章。如今背面刻得最多的地名是「安巴罗」和「下谷」。有一位女外科医生的章刻满了九行，再也刻不下，她问能不能换一枚大的，文书处寄来的是一枚空白的新章。", en: "The lake and the boat recall Hopejärv in the Dike War, when Revon's boats lay in mid-lake under white flags and the royal army and the rebels exchanged prisoners on their decks. A hundred years later the first Revon observers and medical teams came home from abroad, and the Confederation created this medal for them. The names most often cut on the back today are Ambaro and the Lower Valley. One surgeon's medal has nine lines and no room for more. She asked for a larger one, and the Chancellery sent her a second, blank."}
     image: "Studio photograph from straight above on dark green loden cloth: a round silver medal showing a calm lake with a small boat in the middle flying a tiny white enamel flag, a small house with a lit window on each shore and low hills behind, hanging from a silver ring on a short white ribbon with dark green edges. Soft still light. The medal fills most of the frame. No text, no lettering."
+    abroad: {zh: "雷冯中立服务章", en: "Neutral Service Medal of Revon"}
 
   - id: ord_7dbq8n
     issuer: div_nyb354
@@ -282,6 +296,7 @@ orders:
     ribbon: [{color: "#6E7475", w: 3}, {color: "#1E5B3A", w: 2}, {color: "#C6362C", w: 1}, {color: "#1E5B3A", w: 2}, {color: "#6E7475", w: 3}]
     notes: {zh: "民兵的军装上不佩章，所以它在家里挂着，通常在放枪的柜子旁边。二十年里每年要去复训，请假的要补，补齐的那天由连长在最后一次晚饭上发，不列队。有些家庭墙上一排挂着四代人的，式样一模一样，1898 年的那枚只是更黑一些。妇女 1970 年代起入役，头一位得章的是拉胡林的一位钟表匠，她把背面的钩子改得更结实了，后来全军照改。", en: "Militia uniforms carry no decorations, so the badge hangs at home, usually next to the cupboard where the rifle is kept. Refresher training comes round every year for twenty years, and what is missed must be made up. The company commander hands the badges out at the last supper of the course, without a parade. Some families have four generations of them in a row on the wall, all alike, the one from 1898 merely darker. Women have served since the 1970s. The first to earn it, a watchmaker in Rahulinn, made herself a stronger hook, and all later badges have hers."}
     image: "Three-quarter studio view on an old varnished spruce wall board: a small shield-shaped pewter badge with a raised open hand in a rough cloth cuff above a pair of crossed skis and a carpenter's hammer, softly worn grey metal without enamel, hanging from a short ribbon of slate grey with green stripes and a thin red centre line. Low warm lamplight. The badge fills most of the frame. No text, no lettering."
+    abroad: {zh: "雷冯民兵长期服役章", en: "Militia Long Service Badge of Revon"}
 
   # ---- Grand Duchy of Valkenoord ----
   - id: ord_82v0tc
@@ -291,15 +306,17 @@ orders:
     precedence: 1
     established: 1571
     grades:
-      - {zh: "大十字", en: "Grand Cross"}
-      - {zh: "司令", en: "Commander"}
-      - {zh: "军官", en: "Officer"}
-      - {zh: "骑士", en: "Knight"}
+      - {key: sovereign, zh: "君主", en: "Sovereign"}
+      - {key: grand_cross, zh: "大十字", en: "Grand Cross"}
+      - {key: commander, zh: "司令", en: "Commander"}
+      - {key: officer, zh: "军官", en: "Officer"}
+      - {key: knight, zh: "骑士", en: "Knight"}
     awarded_for: {zh: "大公国最高勋位，授予对大公家族和国家有大功的人，以及来访的外国元首，由大公亲授。", en: "The Grand Duchy's highest order, for great service to the ruling house and the country and for visiting heads of state, conferred by the Grand Duke in person."}
     design: {zh: "金隼双翅展开，羽毛一片片錾出，头上戴着绛红珐琅的隼帽，双爪抓着一根黑珐琅横木，横木两端各垂一只能响的小金铃。大十字佩绛红大绶和八芒金胸星，司令挂于颈，军官佩在胸前，骑士章的隼为银质，不带铃。", en: "A gold falcon with spread wings, every feather chased, wearing a hood of crimson enamel and gripping a perch of black enamel from whose ends hang two small gold bells that really ring. Grand Cross on a crimson sash with an eight-rayed gold breast star; Commander at the neck; Officer on the breast; the Knight's falcon is silver and has no bells."}
     ribbon: [{color: "#8E1B2D", w: 6}, {color: "#D9A62E", w: 1}, {color: "#1A1A1A", w: 1}, {color: "#D9A62E", w: 1}, {color: "#8E1B2D", w: 6}]
     notes: {zh: "1571 年法尔肯伯爵受封公爵，给十二个随从每人一只活隼，两年之内死了九只，从第三年起改成金的。铃铛是真驯隼用的，宫里的人说，听铃声就知道哪位大使在走廊上。新得章的人秋天要陪大公坐船去法尔肯岛放隼，隼飞走了不许喊，飞回来也不许喊。骑士章没有铃，据说是因为骑士太多，宴会上吵得听不见乐队。", en: "When the Count of Valken was made duke in 1571 he gave a live falcon to each of twelve followers. Nine of the birds were dead within two years, and from the third they were made of gold. The bells are of the kind used on working falcons, and palace staff say they can tell from the ringing which ambassador is in the corridor. In autumn the year's new members sail with the Grand Duke to Valkeneiland to fly a falcon, and must not call out either when it goes or when it comes back. The Knights have no bells, it is said, because there are so many of them that at banquets nobody could hear the band."}
     image: "Studio photograph from straight above on black velvet: a gold falcon with widely spread, finely chased wings and a hood of crimson enamel, its talons gripping a horizontal perch of black enamel with a small gold bell hanging from each end, suspended by a gold ring from a short crimson ribbon with a black centre line edged in gold. Dramatic warm light. The badge fills most of the frame. No text, no lettering."
+    abroad: {zh: "法尔肯诺德金隼勋章", en: "Order of the Golden Falcon of Valkenoord"}
 
   - id: ord_b5yahy
     issuer: div_cdmbhq
@@ -320,14 +337,15 @@ orders:
     precedence: 3
     established: 1868
     grades:
-      - {zh: "金质", en: "Gold"}
-      - {zh: "银质", en: "Silver"}
-      - {zh: "铜质", en: "Bronze"}
+      - {key: gold, zh: "金质", en: "Gold"}
+      - {key: silver, zh: "银质", en: "Silver"}
+      - {key: bronze, zh: "铜质", en: "Bronze"}
     awarded_for: {zh: "文武通用，授予为国家和地方长期服务的军人、公务员、船员和市民。", en: "For both military and civil merit, to soldiers, officials, seafarers and citizens with long service to the country or their town."}
     design: {zh: "等臂十字，四臂末端各开一个小缺口，像隼尾的羽毛；中央圆盘上是三扇并排的门，门都开着。十字四角之间填着葡萄叶。金、银、铜三级图案相同，只有金质的门是用黑珐琅衬底。", en: "A cross with equal arms, each notched at the end like a falcon's tail feather. On the round centre are three doors side by side, all open, and vine leaves fill the angles between the arms. The three grades have the same design; only the gold has black enamel behind its doors."}
     ribbon: [{color: "#D9A62E", w: 2}, {color: "#8E1B2D", w: 3}, {color: "#D9A62E", w: 2}]
     notes: {zh: "1868 年大公把权力交给等级议会，同一天设了这枚十字，头一批授给起草宪法的三个等级的书记。三扇门是议事厅里贵族、教士和市民各走的门，如今议会只有一个院，门还留着。铜质由市长发，银质由首相发，金质由大公发。安克维克的拖船船长们有句老话：铜的靠年头，银的靠运气，金的靠葬礼上来得及。", en: "In 1868 the Grand Duke gave up his power to the Estates and founded the cross on the same day, for the clerks of the three estates who had drafted the constitution. The doors are those by which nobles, clergy and townsmen entered the chamber; there is only one house now, but the doors remain. Mayors present the bronze, the Prime Minister the silver and the Grand Duke the gold. The tugmasters of Ankerwiek have a saying: bronze takes years, silver takes luck, and gold takes being in time for the funeral."}
     image: "Three-quarter studio view on dark red leather: a gold cross with four equal arms notched at the ends like tail feathers, vine leaves in the angles, a round centre showing three open doors side by side against black enamel, hanging from a gold ring on a short gold ribbon with a broad crimson centre stripe. Warm golden light. The cross fills most of the frame. No text, no lettering."
+    abroad: {zh: "法尔肯诺德大公功绩十字", en: "Grand Ducal Cross of Merit of Valkenoord"}
 
   - id: ord_kav2sz
     issuer: div_cdmbhq
@@ -340,3 +358,4 @@ orders:
     ribbon: [{color: "#16213E", w: 5}, {color: "#D9A62E", w: 1}, {color: "#F4F1E8", w: 1}, {color: "#D9A62E", w: 1}, {color: "#16213E", w: 5}]
     notes: {zh: "2036 年「信天翁」头一次自己飞回来落在场坪正中，大公国当年就设了这枚奖章。低低的那颗星是老渔民夜里认路的星，城名就从它来。嵌的金属片从助推器的一块换下来的蒙皮上剪，用完以后改用后来各次的。每枚奖章都附一张卡片，写明这片金属飞过几次。发射场食堂的一位厨师也得过，理由是推迟十一次，他做了十一顿早饭。", en: "The Grand Duchy created the medal in 2036, the year the Albatross first flew itself back and came down in the middle of the pad. The low star is the one the old fishermen steered home by, and it gave the town its name. The flakes were cut from a worn skin panel of that first booster, and when it was used up from later ones. A card with each medal says how many times its piece has flown. One holder is a cook in the spaceport canteen, cited for a launch postponed eleven times, for which he made breakfast eleven times."}
     image: "Studio photograph from straight above on brushed aluminium: a round medal of deep night-blue enamel with a gold headland along the bottom, a small four-pointed star low above it and a fine gold line rising in a high arc and curving back to its starting point, a tiny flake of scorched dark metal set near the lower right edge, hanging from a gold ring on a short dark blue ribbon with a cream centre line edged in gold. Crisp light with deep shadows. The medal fills most of the frame. No text, no lettering."
+    abroad: {zh: "法尔肯诺德星角奖章", en: "Sterrenhoek Medal of Valkenoord"}

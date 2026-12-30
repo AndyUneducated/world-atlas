@@ -61,6 +61,7 @@ forces:
     state: div_mj41d0
     parent: mil_msq3fx
     type: service
+    branch: army
     names: {zh: 安博哈拉联邦陆军, en: Ambohara Federal Army}
     aliases: {zh: [安博哈拉陆军], en: [Amboharan Army]}
     founded: "2017.06"
@@ -111,7 +112,7 @@ forces:
     titles:
       - {zh: "停火线守军（联邦议会 2021 年决议的称呼）", en: "Guardians of the Ceasefire Line (the name given by a Federal Assembly resolution of 2021)"}
     honours:
-      - {zh: "高原战争英勇十字（集体嘉奖，2020，授予第 2 高原步兵师，表彰在高原北缘的防御）", en: "Highland War Cross of Valour (unit citation, 2020, to the 2nd Highland Infantry Division for the defence of the northern edge of the plateau)"}
+      - {order: ord_7r1szn, years: [2020], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "授予第 2 高原步兵师，表彰在高原北缘的防御", en: "to the 2nd Highland Infantry Division for the defence of the northern edge of the plateau"}}
     equipment:
       zh: 第 1、第 2 高原步兵师和第 2 步兵旅，主战坦克约六十辆，停火线南侧一百二十公里的碉堡、雷场和观察哨，以及一个炮兵旅的自行榴弹炮和多管火箭炮。
       en: The 1st and 2nd Highland Infantry Divisions and the 2nd Infantry Brigade, about 60 main battle tanks, 120 kilometres of bunkers, minefields and observation posts on the south side of the ceasefire line, and an artillery brigade of self-propelled howitzers and rocket launchers.
@@ -168,7 +169,7 @@ forces:
         name: {zh: "马里亚娜·安德里安塔尼托基", en: "Mariana Andriantanitoky"}
     motto: {zh: "守住每一座村庄", en: "Hold every village"}
     honours:
-      - {zh: "安巴罗之围纪念章（集体颁发，2022，授予参加安巴罗海岸行动的第 3 步兵旅）", en: "Siege of Ambaro Commemorative Medal (awarded to the unit, 2022, to the 3rd Infantry Brigade for the Ambaro coastal operation)"}
+      - {order: ord_pzgz1r, years: [2022], manner: {zh: "集体颁发", en: "awarded to the unit"}, note: {zh: "授予参加安巴罗海岸行动的第 3 步兵旅", en: "to the 3rd Infantry Brigade for the Ambaro coastal operation"}}
     equipment:
       zh: 第 3 步兵师、第 2 装甲旅和第 3 步兵旅，主战坦克约四十辆，轻型装甲巡逻车和直升机多于其他军区，另有安帕尼野战训练场。
       en: The 3rd Infantry Division, the 2nd Armoured Brigade and the 3rd Infantry Brigade, with about 40 main battle tanks and more light armoured patrol vehicles and helicopters than any other district, and the Ampany field training range.
@@ -180,6 +181,8 @@ forces:
     state: div_mj41d0
     parent: mil_msq3fx
     type: service
+    branch: navy
+    arms: [naval]
     names: {zh: 安博哈拉联邦海军, en: Ambohara Federal Navy}
     aliases: {zh: [安博哈拉海军], en: [Amboharan Navy]}
     founded: "2017.08"
@@ -267,7 +270,7 @@ forces:
         name: {zh: "洛伊西·安德里安波曼贾卡", en: "Loisy Andriampomanjaka"}
     motto: {zh: "航道畅通", en: "Keep the channels open"}
     honours:
-      - {zh: "安巴罗之围纪念章（集体颁发，2022，表彰登陆舰的运兵和撤离）", en: "Siege of Ambaro Commemorative Medal (awarded to the unit, 2022, for the landing ships' troop lifts and evacuation)"}
+      - {order: ord_pzgz1r, years: [2022], manner: {zh: "集体颁发", en: "awarded to the unit"}, note: {zh: "表彰登陆舰的运兵和撤离", en: "for the landing ships' troop lifts and evacuation"}}
     equipment:
       zh: 两艘护卫舰、两艘导弹艇、五艘巡逻艇、两艘登陆舰和海军陆战营。
       en: Two frigates, two missile boats, five patrol boats, two landing ships and the marine battalion.
@@ -279,6 +282,8 @@ forces:
     state: div_mj41d0
     parent: mil_msq3fx
     type: service
+    branch: air_force
+    arms: [air]
     names: {zh: 安博哈拉联邦空军, en: Ambohara Federal Air Force}
     aliases: {zh: [安博哈拉空军], en: [Amboharan Air Force]}
     founded: "2017.09"
@@ -309,6 +314,7 @@ forces:
     state: div_mj41d0
     parent: mil_y2pvfj
     type: air_command
+    arms: [air_defence, air]
     names: {zh: 安博哈拉联邦空军防空司令部, en: Air Defence Command}
     aliases: {zh: [联邦空军防空司令部], en: [Federal Air Defence Command]}
     founded: "2041.01"
@@ -336,6 +342,7 @@ forces:
     state: div_mj41d0
     parent: mil_msq3fx
     type: special
+    branch: special_forces
     names: {zh: 安博哈拉联邦特种作战司令部, en: Ambohara Federal Special Operations Command}
     aliases: {zh: [安博哈拉特种作战司令部], en: [Amboharan Special Operations Command]}
     founded: "2026.03"
@@ -365,6 +372,7 @@ forces:
   - id: mil_2jrqjt
     state: div_mj41d0
     type: gendarmerie
+    arms: [guard]
     names: {zh: 安博哈拉国民警卫队, en: Ambohara National Guard}
     aliases: {zh: [安博哈拉国民警卫队总部], en: [Amboharan National Guard]}
     founded: "2017.08"
@@ -409,6 +417,8 @@ forces:
     state: div_mj41d0
     parent: mil_2jrqjt
     type: border
+    branch: national_guard
+    arms: [guard]
     names: {zh: 安博哈拉国民警卫队南部边境警卫司令部, en: National Guard Southern Border Command}
     aliases: {zh: [国民警卫队南部边境警卫司令部], en: [Southern Border Command of the National Guard]}
     founded: "2021.04"
@@ -436,6 +446,7 @@ forces:
     state: div_mj41d0
     parent: mil_5g4665
     type: other
+    arms: [guard]
     names: {zh: 安博哈拉国民警卫队安德里纳大队, en: National Guard Andrina Battalion}
     aliases: {zh: [国民警卫队安德里纳大队], en: [Andrina Battalion of the National Guard]}
     founded: "2017.10"
@@ -462,6 +473,8 @@ forces:
     state: div_mj41d0
     parent: mil_2jrqjt
     type: other
+    branch: national_guard
+    arms: [guard]
     names: {zh: 安博哈拉国民警卫队铁路警卫支队, en: National Guard Railway Guard Group}
     aliases: {zh: [国民警卫队铁路警卫支队], en: [Railway Guard Group of the National Guard]}
     founded: "2018.03"
@@ -490,6 +503,8 @@ forces:
     state: div_mj41d0
     parent: mil_nv92mc
     type: division
+    arms: [mountain, infantry]
+    number: 1
     names: {zh: 安博哈拉联邦陆军第 1 高原步兵师, en: 1st Highland Infantry Division}
     aliases: {zh: [联邦陆军第 1 高原步兵师, 第 1 高原步兵师], en: [1st Highland Infantry Division of the Federal Army]}
     founded: "2017.06"
@@ -515,6 +530,8 @@ forces:
     state: div_mj41d0
     parent: mil_nv92mc
     type: division
+    arms: [mountain, infantry]
+    number: 2
     names: {zh: 安博哈拉联邦陆军第 2 高原步兵师, en: 2nd Highland Infantry Division}
     aliases: {zh: [联邦陆军第 2 高原步兵师, 第 2 高原步兵师], en: [2nd Highland Infantry Division of the Federal Army]}
     founded: "2017.06"
@@ -532,7 +549,7 @@ forces:
     titles:
       - {zh: "「北缘师」（高原战争中士兵自己起的名字，联邦议会 2021 年决议沿用）", en: "\"The Northern Edge Division\" (the soldiers' own name from the Highland War, kept by a Federal Assembly resolution of 2021)"}
     honours:
-      - {zh: "高原战争英勇十字（集体嘉奖，2020，表彰在高原北缘的防御）", en: "Highland War Cross of Valour (unit citation, 2020, for the defence of the northern edge of the plateau)"}
+      - {order: ord_7r1szn, years: [2020], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "表彰在高原北缘的防御", en: "for the defence of the northern edge of the plateau"}}
     equipment:
       zh: 第 11 机械化旅、第 14 高原步兵旅和一个炮兵团，主战坦克约四十辆，步兵战车约一百二十辆；安多哈瓦里县的主碉堡线、高原北路上的铁丝网和雷区，阿纳拉梅纳县林间的二十几座边防哨所。
       en: The 11th Mechanised Brigade, the 14th Highland Infantry Brigade and an artillery regiment, with about 40 main battle tanks and some 120 infantry fighting vehicles; the main bunker line in Andohavary County, the wire and minefields across the Highland North Road, and some twenty border posts in the forests of Analamena County.
@@ -544,6 +561,8 @@ forces:
     state: div_mj41d0
     parent: mil_nv92mc
     type: brigade
+    arms: [infantry]
+    number: 2
     names: {zh: 安博哈拉联邦陆军第 2 步兵旅, en: 2nd Infantry Brigade}
     aliases: {zh: [联邦陆军第 2 步兵旅], en: [2nd Infantry Brigade of the Federal Army]}
     founded: "2017.06"
@@ -596,6 +615,8 @@ forces:
     state: div_mj41d0
     parent: mil_63vgqa
     type: brigade
+    arms: [infantry]
+    number: 1
     names: {zh: 安博哈拉联邦陆军第 1 步兵旅, en: 1st Infantry Brigade}
     aliases: {zh: [联邦陆军第 1 步兵旅], en: [1st Infantry Brigade of the Federal Army]}
     founded: "2017.06"
@@ -622,6 +643,8 @@ forces:
     state: div_mj41d0
     parent: mil_0fe1r2
     type: division
+    arms: [infantry]
+    number: 3
     names: {zh: 安博哈拉联邦陆军第 3 步兵师, en: 3rd Infantry Division (Ambohara)}
     aliases: {zh: [联邦陆军第 3 步兵师, 安博哈拉第 3 步兵师], en: [3rd Infantry Division of the Ambohara Federal Army]}
     founded: "2017.06"
@@ -647,6 +670,8 @@ forces:
     state: div_mj41d0
     parent: mil_0fe1r2
     type: brigade
+    arms: [infantry]
+    number: 3
     names: {zh: 安博哈拉联邦陆军第 3 步兵旅, en: 3rd Infantry Brigade (Ambohara)}
     aliases: {zh: [联邦陆军第 3 步兵旅, 安博哈拉第 3 步兵旅], en: [3rd Infantry Brigade of the Federal Army]}
     founded: "2017.06"
@@ -663,7 +688,7 @@ forces:
         name: {zh: "拉多·拉扎芬帕里希", en: "Rado Razafimparihy"}
     motto: {zh: "最紧的一段交给我们", en: "Give us the tightest stretch"}
     honours:
-      - {zh: "安巴罗之围纪念章（集体颁发，2022，表彰安巴罗海岸行动和撤军后的难民接收）", en: "Siege of Ambaro Commemorative Medal (awarded to the unit, 2022, for the Ambaro coastal operation and receiving the refugees after the withdrawal)"}
+      - {order: ord_pzgz1r, years: [2022], manner: {zh: "集体颁发", en: "awarded to the unit"}, note: {zh: "表彰安巴罗海岸行动和撤军后的难民接收", en: "for the Ambaro coastal operation and receiving the refugees after the withdrawal"}}
     equipment:
       zh: 三个步兵营和一个侦察连，轻型装甲巡逻车约八十辆，配小型无人机；滕德龙巴托县边界上的十二座连级据点，安博希马尼特拉县联邦干线上的护路哨。
       en: Three infantry battalions and a reconnaissance company, about eighty light armoured patrol vehicles and small drones; twelve company strongpoints on the border of Tendrombato County and the road guard posts on the federal highway through Ambohimanitra County.
@@ -675,6 +700,7 @@ forces:
     state: div_mj41d0
     parent: mil_5g4665
     type: battalion
+    arms: [border, guard]
     names: {zh: 安博哈拉国民警卫队安帕尼边境大队, en: National Guard Ampany Border Battalion}
     aliases: {zh: [国民警卫队安帕尼边境大队, 安帕尼边境大队], en: [Ampany Border Battalion of the National Guard]}
     founded: "2019.02"
@@ -700,6 +726,7 @@ forces:
     state: div_mj41d0
     parent: mil_zx15e8
     type: garrison
+    arms: [naval]
     names: {zh: 安博哈拉联邦海军瓦凡博基地司令部, en: Vavambo Naval Base Command}
     aliases: {zh: [联邦海军瓦凡博基地司令部, 瓦凡博基地司令部], en: [Federal Navy Vavambo Base Command]}
     founded: "2017.08"
@@ -726,6 +753,7 @@ forces:
     state: div_mj41d0
     parent: mil_cf30mx
     type: garrison
+    arms: [naval]
     names: {zh: 安博哈拉联邦海军安帕尼基地司令部, en: Ampany Naval Base Command}
     aliases: {zh: [联邦海军安帕尼基地司令部, 安帕尼基地司令部], en: [Federal Navy Ampany Base Command]}
     founded: "2017.08"
@@ -752,6 +780,7 @@ forces:
     state: div_mj41d0
     parent: mil_cf30mx
     type: garrison
+    arms: [naval]
     names: {zh: 安博哈拉联邦海军塔马塔基地司令部, en: Tamata Naval Base Command}
     aliases: {zh: [联邦海军塔马塔基地司令部, 塔马塔基地司令部], en: [Federal Navy Tamata Base Command]}
     founded: "2017.08"
@@ -778,6 +807,8 @@ forces:
     state: div_mj41d0
     parent: mil_y2pvfj
     type: air_command
+    arms: [air]
+    number: 1
     names: {zh: 安博哈拉联邦空军第一航空联队, en: 1st Air Wing (Ambohara)}
     aliases: {zh: [联邦空军第一航空联队], en: [1st Air Wing of the Federal Air Force]}
     founded: "2029.04"

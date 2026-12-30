@@ -60,7 +60,7 @@ export function parse(t) {
   if ("$tuple" in t) return { t: "tuple", of: t.$tuple.map(parse), ...meta };
   if ("$enum" in t) return { t: "lits", values: t.$enum, ...meta };
   if ("$const" in t) return { t: "lits", values: [t.$const], ...meta };
-  const unknown = Object.keys(t).find((k) => k.startsWith("$") && !["$doc", "$sealed", "$source", "$extends"].includes(k));
+  const unknown = Object.keys(t).find((k) => k.startsWith("$") && !["$doc", "$sealed", "$source", "$extends", "$retired"].includes(k));
   if (unknown) throw new Error(`unknown directive ${unknown}`);
   const ext = t.$extends ?? [];
   return {

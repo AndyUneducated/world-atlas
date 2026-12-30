@@ -11,8 +11,8 @@
 | `python pipeline/build.py --text` | 地图没变、只改了名片文字、部队、人物、勋章、冲突时，刷新上一次构建 | 约 15 秒 |
 | `python pipeline/verify.py [--only 关键词] [--all]` | 对构建结果做全部检查 | 约 1 分钟 |
 
-本机（macOS）上 `route wonders hold` 和 `route structures in the text` 两项会失败，是浮点差异造成的，
-以 Linux（CI 或 `npm run data:linux`）为准。
+名片正文里凡是构建量出来的数（长度、面积、海拔、最长的桥隧）和纪录都写记号，由构建填入（M314，写法见 [schema.md](schema.md)「正文里的数字和纪录」），
+所以不必照某一台机器的构建结果抄数字；macOS 和 Linux 的构建各自填各自量出的数，线上以 CI（Linux）为准。
 
 ## 0. 起名和骨架
 
@@ -124,6 +124,10 @@ python pipeline/tools/pools.py check
 
 `world/military/<国家英文名的短横线写法>.yaml`，规则见 [military.md](military.md)。编号 `python pipeline/new_id.py mil N`。
 军事强国（L2 部队满 1,000 人就要写到 L3）的名单在 `pipeline/atlas/military.py` 的 `POWERS`，新地区有的话加进去。
+起步用脚手架：`python pipeline/new_region.py forces <国家编号> <文件名> --zh 某国国防军 --en "…"` 写出 `world/military/<文件名>.yaml`，里面是按新结构写好的三条记录（武装力量整体、一个写明 `branch` 的军种、一个写明 `arms` 和 `number` 的旅），编号已取好，文字是 TODO。
+部队是什么写成字段（M314，`military.md`「军种、兵种、编制、番号」）：军种 `branch`（每个军种必写，树顶的部队类型给不出军种的也必写）、兵种 `arms`、
+编制 `echelon`、番号 `number`、联盟部队的 `union`；名字不当数据读，只和字段核对。徽标的国家传统写在 `world/registry/insignia.yaml`（键是国家或联盟的编号，
+色带按军种、图案按兵种，不写名字的正则）；番号不连排的国家或有空号的，写 `world/registry/numbering.yaml`。
 写完跑 `python pipeline/build.py --lint`。
 
 ## 11. 人物和肖像
@@ -148,6 +152,8 @@ python pipeline/tools/portraits.py make <要重画的编号 …>
 ## 12. 勋章
 
 `world/people/orders/<国家>.yaml`，每条写颁授者 `issuer:`（国家、领地、省或联盟的编号；M312 起不再叫 `state`），然后 `python pipeline/tools/medals.py make`。
+分级的勋章每一级写 `{key, zh, en}`（M314）：`key` 是小写英文加下划线（`first_class`、`grand_cross`），人物和部队的荣誉记录用它指明等级，改了 `key` 要同时改持有者的记录（`--lint` 会报）。
+可选的几项：`ungraded: {zh, en, holders: own | any}`（不带等级也是一种持有方式时，这种持有叫什么、谁可以这样持有：`own` 是颁授者自己的人，`any` 是任何人；不写就表示必须带等级）、`grade_style`（`in`：英文写 in Gold；`device`：等级是奖章发下来以后再加的饰条或缀饰，持有者写 `grade_years`）、`inscribed: true`（每一件有自己的题字）、`abroad: {zh, en}`（在外国人名片上的名称，里面要包含勋章自己的名称；第一次有外国人获授时写，没写构建会报）。
 
 ## 13. 冲突
 
@@ -158,7 +164,7 @@ python pipeline/tools/portraits.py make <要重画的编号 …>
 
 ```sh
 python pipeline/build.py && python pipeline/verify.py && npm run test:site && python pipeline/tiles.py   # 即 npm run data
-npm run data:linux        # 用 Linux 容器构建，数字以它为准（卡片里写的长度、面积都按它）
+npm run data:linux        # 用 Linux 容器构建，和 CI 相同（名片里的长度、面积是记号，由这次构建填入，不用手抄）
 npx tsc -b && npm run dev # 浏览器里看一遍
 ```
 
@@ -174,7 +180,11 @@ npx tsc -b && npm run dev # 浏览器里看一遍
    地形每动一次，落位就要重来一次。
 3. **关键事实先列成一张表**：在位年份、历任要职、入盟和立国日期、党首、番号、旗舰名。多人分头写名片时，
    每人都照这张表；写完再用脚本查同一职务有没有两个人、同一数字有没有两种说法。
-4. **线路先定走向，再写名片**：长度、桥隧和途经的地方以构建结果为准。
+4. **线路先定走向，再写名片**：长度、最长的桥隧和防雪棚（名字和长度）、跨河次数不手写，写记号由构建填入：
+   `全长约 {{stats.length_km~10}} 公里`、`{{structures.bridge.names}}长约 {{structures.bridge.km~1}} 公里`；岛屿、河流、山峰同理（`{{stats.area_km2_mapped~100}}`、`{{stats.elevation_m}}`）。
+   「世界最长的……」「领地最高峰」是纪录：名片写 `records: [{record, scope}]`，正文写 `{{record:longest_bridge@world}}`（范围的词由记号写出），别的名片提到它写 `{{rte_….record:longest_bridge@world}}`，构建核对它成立。
+   新地区的生成器文件要写 `called`（正文怎样称呼这个地区：`word: {zh: 全岛, en: on the island}` 等，`new_region.py` 已生成），部队兵力在正文里写 `{{force.strength}}`。
+   手写这些数或纪录，`--lint` 和构建会报错（[schema.md](schema.md)「正文里的数字和纪录」）。途经的地方仍以构建结果为准。
 5. **肖像排在最后，但要早开始**：一张约 26 秒，一千张要七个多小时，一次只能画一队。人物名片一写完就可以排队，不必等地图建好。
    几批接着画时，把编号合成一个清单交给一条命令；不要用 `pgrep -f 脚本名` 等前一批，等待的命令自己也会被它找到。
    先画二三十张，拿名片对照肤色、发色、性别、军帽，没问题再画其余的；移民多的国家要在 `looks.yaml` 写 `base`（见 [people-research.md](people-research.md) 五）。
@@ -189,14 +199,19 @@ npx tsc -b && npm run dev # 浏览器里看一遍
    人物列表里的小头像（`public/portraits/thumb/`）由构建从肖像生成，不入库，不用手工做。
    领地或省的名片写了 `symbols`（区花、区鸟等）的，要同时写 `emblems_as: {zh: 区, en: Territorial}`，说明本地怎么称呼它们（区、州、省）；`--check` 会查。
    岛上跨城的公路和山河归哪一国由构建按形状算；占比正好落在细屑界线附近的，构建会报错，要把线或边界挪开一点。
-10. **一个概念一种写法**（M313，旧写法 `--check` 会拒绝）：谁担任职务一律写 `{title, name}`（政党的 `leader`、组织和企业的 `head`、企业的 `chief`、部队的 `commander`）；
+10. **事实写成字段**（M314，旧写法 `--check` 会拒绝）：人物和部队的荣誉每条是一条记录（`order` 勋章编号或 `name`、`grade` 等级的 key、`years`），句子由构建写出；
+   勋章记录的每个等级写 `key`，有外国人获授的勋章写 `abroad`（在国外的名称）；人物的 `party` 一栏链接了政党，就写 `member_of`（哪些是本人所属的；`[]` 时再写 `independent: true` 或 `other_party`）。写法见 `docs/people-research.md` 第六节。
+   部队的军种、兵种、编制、番号、是否联盟部队是字段（`branch`、`arms`、`echelon`、`number`、`union`，见 `military.md`），名字里写了番号而没写 `number`、军种没写 `branch`，`--lint` 不通过；
+   正文里引用本名片字段的数字和纪录写记号（`{{stats.length_km}}`、`{{record:…}}`，见 `schema.md`「正文里的数字和纪录」）。
+   暂时改不了的内容矛盾只有一种留法：逐条写进 `world/registry/debt.yaml`（`pipeline/atlas/debt.py`），新内容不得往里加。
+11. **一个概念一种写法**（M313，旧写法 `--check` 会拒绝）：谁担任职务一律写 `{title, name}`（政党的 `leader`、组织和企业的 `head`、企业的 `chief`、部队的 `commander`）；
    `hq` 是大楼或基地（地点），`hq_in` 是所在的行政区；不参加选举的政党写 `state: <国家>`（不再写 `seated` / `based`）；
    `capital` 只写地图上的城市编号；地点的固定位置写 `at_km`；阵营的盟主写 `leader_nation`。见 [schema.md](schema.md)。
 
 ## 联盟式的地区
 
 几个国家组成的紧密联盟写在 `world/registry/blocs.yaml`：阵营条目加一个 `nation:` 块，名片就有和国家一样的栏目
-（政府、人口、经济、军事、象征），例如 `bloc:ilmara`。联盟部队仍挂在司令部所在国名下，名字以联盟名开头，番号全联盟连续；
+（政府、人口、经济、军事、象征），例如 `bloc:ilmara`。联盟部队仍挂在司令部所在国名下，树顶的那一支写 `union: bloc:<名>`（M314；不再靠名字以联盟名开头来认），徽标用登记表里联盟自己的传统，番号全联盟连续；
 统一的车牌写在 `world/registry/plates.yaml` 的 `bloc:<名>` 条目里，成员国不用各写一份。
 
 ## 哪些改动会让所有地区重建

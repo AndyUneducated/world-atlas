@@ -23,6 +23,7 @@ orders:
     ribbon: [{color: "#1F5AA6", w: 3}, {color: "#FFDE00", w: 1}, {color: "#DE2910", w: 2}, {color: "#FFDE00", w: 1}, {color: "#1F5AA6", w: 3}]
     notes: {zh: "与共和国勋章同由 2016 年施行的《国家勋章和国家荣誉称号法》设立，是专门授予外国人的国家勋章。2018 年首次颁授，此后多授予外国政要和长期参与对华合作的人士，一般在国事访问或重大纪念活动中由国家主席亲自颁授。", en: "Created by the same 2016 law as the Medal of the Republic, it is the state medal reserved for foreigners. It was first awarded in 2018 and has since gone mostly to foreign leaders and people long engaged in cooperation with China, usually presented by the President in person during a state visit or a major commemoration."}
     image: "Studio photograph from straight above on dark navy silk: a rounded gold neck medal with blue and red enamel, a peaceful motif of intertwined branches and a small globe-like form at its centre, on a short blue ribbon with red and yellow stripes. Generic interpretation, not a reproduction of any actual medal. Soft even light. No text, no lettering."
+    abroad: {zh: "中国友谊勋章", en: "Friendship Medal of China"}
 
   - id: ord_fgkg6b
     issuer: "country:CN"
@@ -125,9 +126,9 @@ orders:
     precedence: 11
     established: 1984
     grades:
-      - {zh: "特等奖", en: "Special Prize"}
-      - {zh: "一等奖", en: "First Class"}
-      - {zh: "二等奖", en: "Second Class"}
+      - {key: special_prize, zh: "特等奖", en: "Special Prize"}
+      - {key: first_class, zh: "一等奖", en: "First Class"}
+      - {key: second_class, zh: "二等奖", en: "Second Class"}
     awarded_for: {zh: "国家科学技术奖之一，授予完成和应用推广重大科技成果、作出突出贡献的个人和组织。", en: "One of the state science and technology awards, for people and organisations that complete and put to use major results in science and technology."}
     design: {zh: "获奖者得到证书和奖章。奖章为金色圆章，以齿轮、麦穗一类的图案表示科学用于生产。此处只作概括描述，不复制实物的具体样式。", en: "Winners receive a certificate and a medal, a round gilt piece whose cogwheel and ears of grain stand for science put to work. Described here only in general terms, not as a copy of the actual piece."}
     ribbon: [{color: "#1F5AA6", w: 5}, {color: "#FFDE00", w: 1}, {color: "#1F5AA6", w: 1}, {color: "#FFDE00", w: 1}, {color: "#1F5AA6", w: 5}]
@@ -140,9 +141,9 @@ orders:
     type: medal
     precedence: 12
     grades:
-      - {zh: "一等奖", en: "First Class"}
-      - {zh: "二等奖", en: "Second Class"}
-      - {zh: "三等奖", en: "Third Class"}
+      - {key: first_class, zh: "一等奖", en: "First Class"}
+      - {key: second_class, zh: "二等奖", en: "Second Class"}
+      - {key: third_class, zh: "三等奖", en: "Third Class"}
     awarded_for: {zh: "军队系统的科技奖励，授予在武器装备、军事医学、测绘、训练器材等方面取得成果并投入使用的个人和集体。", en: "The armed forces' own award for science and technology: for people and teams whose results in weapons and equipment, military medicine, survey or training gear have been taken into use."}
     design: {zh: "获奖者得到证书和奖章。奖章为圆形，正中一颗五角星，四周是展开的齿轮纹。此处只作概括描述，不复制实物的具体样式。", en: "Winners receive a certificate and a medal, round, with a five-pointed star in the middle and a cogwheel pattern spreading round it. Described here only in general terms, not as a copy of the actual piece."}
     ribbon: [{color: "#3F5D2A", w: 3}, {color: "#FFDE00", w: 1}, {color: "#1F5AA6", w: 3}, {color: "#FFDE00", w: 1}, {color: "#3F5D2A", w: 3}]
@@ -155,9 +156,9 @@ orders:
     type: medal
     precedence: 13
     grades:
-      - {zh: "金质", en: "Gold"}
-      - {zh: "银质", en: "Silver"}
-      - {zh: "铜质", en: "Bronze"}
+      - {key: gold, zh: "金质", en: "Gold"}
+      - {key: silver, zh: "银质", en: "Silver"}
+      - {key: bronze, zh: "铜质", en: "Bronze"}
     awarded_for: {zh: "授予长期从事飞行、飞行时间长、安全记录好的军队飞行人员，按飞行时间和贡献分为金质、银质、铜质。", en: "For military aircrew with long years in the air, many hours and a good safety record; given in gold, silver and bronze according to hours flown and service rendered."}
     design: {zh: "奖章以展开的双翼托着一颗五角星，金质、银质、铜质的图案相同，只有颜色不同。此处只作概括描述，不复制实物的具体样式。", en: "The medal shows a pair of spread wings bearing a five-pointed star; gold, silver and bronze have the same design and differ only in colour. Described here only in general terms, not as a copy of the actual piece."}
     ribbon: [{color: "#4A90D9", w: 4}, {color: "#FFFFFF", w: 1}, {color: "#4A90D9", w: 1}, {color: "#FFFFFF", w: 1}, {color: "#4A90D9", w: 4}]
@@ -171,9 +172,9 @@ orders:
     precedence: 14
     established: 2011
     grades:
-      - {zh: "金质", en: "Gold"}
-      - {zh: "银质", en: "Silver"}
-      - {zh: "铜质", en: "Bronze"}
+      - {key: gold, zh: "金质", en: "Gold"}
+      - {key: silver, zh: "银质", en: "Silver"}
+      - {key: bronze, zh: "铜质", en: "Bronze"}
     awarded_for: {zh: "授予在边防、海岛、高原等艰苦地区服役满规定年限的军人，按地区类别和年限分为金质、银质、铜质。", en: "For service members who have completed a set number of years on the borders, on islands, on the high plateau and in other hard postings; gold, silver or bronze by the class of posting and the length of service."}
     design: {zh: "圆形纪念章，图案为界碑和连绵的山岭，四周环绕橄榄枝；三种质地图案相同。此处只作概括描述，不复制实物的具体样式。", en: "A round piece showing a boundary stone against a line of mountains, with olive branches round it; the three metals share one design. Described here only in general terms, not as a copy of the actual piece."}
     ribbon: [{color: "#3F5D2A", w: 4}, {color: "#C9A24B", w: 1}, {color: "#FFFFFF", w: 1}, {color: "#C9A24B", w: 1}, {color: "#3F5D2A", w: 4}]
@@ -198,8 +199,8 @@ orders:
     type: title
     precedence: 16
     grades:
-      - {zh: "一级", en: "First Class"}
-      - {zh: "二级", en: "Second Class"}
+      - {key: first_class, zh: "一级", en: "First Class"}
+      - {key: second_class, zh: "二级", en: "Second Class"}
     awarded_for: {zh: "授予公安民警的荣誉称号，表彰在打击犯罪、抢险救人或长期基层工作中有重大贡献的个人，分一级、二级。", en: "A title of honour for police officers with a major contribution in fighting crime, saving lives or long work at the local station; it has two classes."}
     design: {zh: "获授者得到奖章和证书。奖章以盾形和五角星为主体，红蓝两色珐琅。此处只作概括描述，不复制实物的具体样式。", en: "The holder receives a medal and a certificate. The medal is built on a shield and a five-pointed star in red and blue enamel. Described here only in general terms, not as a copy of the actual piece."}
     ribbon: [{color: "#1B3A6B", w: 4}, {color: "#DE2910", w: 2}, {color: "#FFDE00", w: 1}, {color: "#DE2910", w: 2}, {color: "#1B3A6B", w: 4}]
@@ -279,8 +280,8 @@ orders:
     type: medal
     precedence: 23
     grades:
-      - {zh: "金奖", en: "Gold"}
-      - {zh: "银奖", en: "Silver"}
+      - {key: gold, zh: "金奖", en: "Gold"}
+      - {key: silver, zh: "银奖", en: "Silver"}
     awarded_for: {zh: "授予军队院校中长期从事教学、教书育人成绩突出的教员和教学管理干部，分金奖、银奖。", en: "For teachers and teaching staff of the military academies with long service and outstanding results in the classroom; given in gold and silver."}
     design: {zh: "获奖者得到奖章和证书。奖章为圆形，图案是一本打开的书，书上立着一支火炬。此处只作概括描述，不复制实物的具体样式。", en: "Winners receive a medal and a certificate. The medal is round, with an open book on which a torch stands. Described here only in general terms, not as a copy of the actual piece."}
     ribbon: [{color: "#6A1B2E", w: 4}, {color: "#C9A24B", w: 2}, {color: "#6A1B2E", w: 4}]

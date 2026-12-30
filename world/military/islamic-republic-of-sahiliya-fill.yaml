@@ -10,6 +10,8 @@ forces:
     state: div_t5zph6
     parent: mil_mcshya
     type: battalion
+    arms: [mechanised, infantry]
+    number: 1
     names: {zh: "萨希利亚陆军第 1 机械化步兵旅第 1 步兵营", en: "1st Infantry Battalion, 1st Mechanised Infantry Brigade", art-x-kasiri: "Kikosi cha Kwanza cha Askari wa Miguu"}
     founded: "2017.10"
     hq: poi_4ys8zs
@@ -35,6 +37,8 @@ forces:
     state: div_t5zph6
     parent: mil_mcshya
     type: battalion
+    arms: [mechanised, infantry]
+    number: 2
     names: {zh: "萨希利亚陆军第 1 机械化步兵旅第 2 步兵营", en: "2nd Infantry Battalion, 1st Mechanised Infantry Brigade", art-x-kasiri: "Kikosi cha Pili cha Askari wa Miguu"}
     founded: "2017.10"
     hq_in: div_apsc50
@@ -60,6 +64,8 @@ forces:
     state: div_t5zph6
     parent: mil_snn3kj
     type: other
+    arms: [air]
+    number: 1
     names: {zh: "萨希利亚伊斯兰共和国空军第 1 航空联队", en: "1st Air Wing, Air Force of the Islamic Republic of Sahiliya", art-x-kasiri: "Kikosi cha Kwanza cha Anga"}
     founded: "2019.05"
     hq: poi_ymx8p5
@@ -73,7 +79,7 @@ forces:
         name: {zh: "玛丽亚穆·孔博", en: "Mariamu Kombo"}
     motto: {zh: "五分钟升空", en: "Airborne in five minutes"}
     honours:
-      - {zh: "西岸战争英勇勋章（集体授予，2032，往北部据点运送伤员和补给六千余架次）", en: "West Coast War Medal for Valour (conferred on the wing, 2032, for more than six thousand sorties carrying the wounded and supplies to the northern strongpoints)"}
+      - {order: ord_xrr3z3, years: [2032], manner: {zh: "集体授予", en: "conferred on the wing"}, note: {zh: "往北部据点运送伤员和补给六千余架次", en: "for more than six thousand sorties carrying the wounded and supplies to the northern strongpoints"}}
     equipment:
       zh: "一个战斗机中队（十二架轻型多用途战斗机）和一个运输直升机中队（八架运输和搜救直升机），两架运输机，以及联队的维修大队和飞行员训练小队。"
       en: "A fighter squadron of twelve light multirole fighters and a transport helicopter squadron of eight transport and rescue helicopters, two transport aircraft, and the wing's maintenance group and pilot training flight."
@@ -85,6 +91,7 @@ forces:
     state: div_t5zph6
     parent: mil_snn3kj
     type: other
+    arms: [air_defence, air]
     names: {zh: "萨希利亚伊斯兰共和国空军基地与雷达大队", en: "Air Base and Radar Group, Air Force of the Islamic Republic of Sahiliya", art-x-kasiri: "Kikundi cha Kituo na Rada"}
     founded: "2033.04"
     hq: poi_gg79f2
@@ -146,7 +153,7 @@ forces:
         name: {zh: "巴卡里·姆瓦利穆", en: "Bakari Mwalimu"}
     motto: {zh: "我们回来了，就不再走", en: "We came back, and we stay"}
     honours:
-      - {zh: "西岸战争英勇勋章（集体授予，2045，盐田北缘遭袭时守住村口）", en: "West Coast War Medal for Valour (conferred on the command, 2045, for holding the village entrances when the northern salt pans were raided)"}
+      - {order: ord_xrr3z3, years: [2045], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "盐田北缘遭袭时守住村口", en: "for holding the village entrances when the northern salt pans were raided"}}
     equipment:
       zh: "约九十个清真寺小队，编成扎纳拉老城、楚姆维尼、米兰戈和马本德尼四个区队；步枪、机枪、迫击炮各村几门，盐场的两辆推土机战时归它调用。"
       en: "About ninety mosque squads in four district units (Zanara Old Town, Chumvini, Milango and Mabondeni), with rifles, machine guns, a few mortars in each village, and the call on the salt works' two bulldozers in war."
@@ -172,7 +179,7 @@ forces:
         name: {zh: "拉马达尼·潘杜", en: "Ramadhani Pandu"}
     motto: {zh: "北方来的人，先喝一碗汤", en: "Those who come from the north first get a bowl of soup"}
     honours:
-      - {zh: "茉莉奖章（集体授予，2036，在北部收容和护送难民）", en: "Jasmine Medal (conferred on the command, 2036, for sheltering and escorting refugees in the north)"}
+      - {order: ord_70wamk, years: [2036], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "在北部收容和护送难民", en: "for sheltering and escorting refugees in the north"}}
     equipment:
       zh: "首都、班达里和卡西里的约六十个清真寺小队，女队员的三个救护分队和两个难民接待分队（班达里南难民营一个、基西马尼安置点一个），救护车十一辆，步枪只发给男队员的警戒小队。"
       en: "About sixty mosque squads in the capital, Bandari and Kasiri, the women members' three ambulance units and two refugee reception units (one at the Bandari South Refugee Camp, one at the Kisimani settlements), eleven ambulances; rifles are issued only to the men's guard squads."
@@ -184,6 +191,7 @@ forces:
     state: div_t5zph6
     parent: mil_a1f6s3
     type: flotilla
+    arms: [coastal, border, guard]
     names: {zh: "萨希利亚海岸与边境警卫队萨希勒海岸巡逻大队", en: "Sahil Coastal Patrol Group, Sahiliya Coast and Border Guard", art-x-kasiri: "Kikundi cha Doria ya Pwani cha Sahil"}
     founded: "2019.03"
     hq_in: div_g01g3e
@@ -209,6 +217,7 @@ forces:
     state: div_t5zph6
     parent: mil_a1f6s3
     type: flotilla
+    arms: [coastal, border, guard]
     names: {zh: "萨希利亚海岸与边境警卫队班达里海岸巡逻大队", en: "Bandari Coastal Patrol Group, Sahiliya Coast and Border Guard", art-x-kasiri: "Kikundi cha Doria ya Pwani cha Bandari"}
     founded: "2019.03"
     hq: poi_3qq5g7
@@ -224,7 +233,7 @@ forces:
         name: {zh: "哈勒凡·姆布瓦姆博", en: "Khalfan Mbwambo"}
     motto: {zh: "风暴之前，先找渔船", en: "Before the storm, find the fishing boats"}
     honours:
-      - {zh: "茉莉奖章（集体授予，2033，西岸战争期间救起海上难民）", en: "Jasmine Medal (conferred on the group, 2033, for rescuing refugees at sea in the West Coast War)"}
+      - {order: ord_70wamk, years: [2033], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "西岸战争期间救起海上难民", en: "for rescuing refugees at sea in the West Coast War"}}
     equipment:
       zh: "十艘巡逻艇、两艘远海救援船、一个潜水搜救分队和班达里鱼市的渔获检查站；风暴预警时用的大功率无线电台和港口北堤上的信号灯塔。"
       en: "Ten patrol boats, two offshore rescue vessels, a diving search-and-rescue team and the catch inspection post at the Bandari fish market; a high-power radio for storm warnings and the signal tower on the harbour's north mole."
@@ -236,6 +245,7 @@ forces:
     state: div_t5zph6
     parent: mil_a1f6s3
     type: border
+    arms: [coastal, guard]
     names: {zh: "萨希利亚海岸与边境警卫队北部边境大队", en: "Northern Border Group, Sahiliya Coast and Border Guard", art-x-kasiri: "Kikundi cha Mpaka wa Kaskazini"}
     founded: "2019.03"
     hq: poi_3xewqd
@@ -253,7 +263,7 @@ forces:
         name: {zh: "阿图马尼·基扎", en: "Athumani Kiza"}
     motto: {zh: "登记簿上没有空白", en: "No blank lines in the register"}
     honours:
-      - {zh: "西岸战争英勇勋章（集体授予，2032，姆吉尼口岸三次遭袭未失）", en: "West Coast War Medal for Valour (conferred on the group, 2032, for holding the Mjini Crossing through three attacks)"}
+      - {order: ord_xrr3z3, years: [2032], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "姆吉尼口岸三次遭袭未失", en: "for holding the Mjini Crossing through three attacks"}}
     equipment:
       zh: "姆吉尼口岸站、马本德尼的两个谷口哨所和卡斯卡济尼山脊上的四个边境观察哨，轻型装甲车八辆、巡逻吉普二十辆，口岸的车辆扫描仪是安博哈拉赠送的。"
       en: "The Mjini Crossing post, two valley-mouth posts in Mabondeni and four border observation posts on the Kaskazini ridges, eight light armoured cars and twenty patrol jeeps; the vehicle scanner at the crossing was a gift from Ambohara."
@@ -265,6 +275,7 @@ forces:
     state: div_t5zph6
     parent: mil_a1f6s3
     type: border
+    arms: [coastal, guard]
     names: {zh: "萨希利亚海岸与边境警卫队南部边境大队", en: "Southern Border Group, Sahiliya Coast and Border Guard", art-x-kasiri: "Kikundi cha Mpaka wa Kusini"}
     founded: "2019.03"
     hq_in: div_jbsd8y
@@ -293,6 +304,8 @@ forces:
     state: div_t5zph6
     parent: mil_pbdwzt
     type: battalion
+    arms: [mechanised, infantry]
+    number: 2
     names: {zh: "萨希利亚陆军第 2 机械化步兵旅第 2 步兵营", en: "2nd Infantry Battalion, 2nd Mechanised Infantry Brigade"}
     aliases: {zh: ["第 2 机械化步兵旅第 2 步兵营", "姆吉尼城区营"], en: ["Mjini Town Battalion"]}
     founded: "2017.10"
@@ -311,7 +324,7 @@ forces:
     titles:
       - {zh: "口岸营（老兵的叫法，纪念 2030 至 2032 年守姆吉尼口岸）", en: "The Crossing Battalion (its veterans' name for it, for holding the Mjini crossing in 2030–2032)"}
     honours:
-      - {zh: "西岸战争英勇勋章（随全旅集体嘉奖，2031，姆吉尼守城战）", en: "West Coast War Medal for Valour (unit citation with the brigade, 2031, for the defence of Mjini)"}
+      - {order: ord_xrr3z3, years: [2031], manner: {zh: "随全旅集体嘉奖", en: "unit citation with the brigade"}, note: {zh: "姆吉尼守城战", en: "for the defence of Mjini"}}
     equipment:
       zh: "三个机械化步兵连、一个迫击炮连和一个通信排，轮式装甲车约十六辆；城区五个检查站、长途汽车站的安检门，以及聚礼日用的移动路障。"
       en: "Three mechanised infantry companies, a mortar company and a signals platoon with about sixteen wheeled armoured vehicles; five checkpoints in the town, the security gates at the long-distance bus station and the movable barriers put out for Friday prayers."
@@ -323,6 +336,8 @@ forces:
     state: div_t5zph6
     parent: mil_pbdwzt
     type: battalion
+    arms: [mechanised, infantry]
+    number: 3
     names: {zh: "萨希利亚陆军第 2 机械化步兵旅第 3 步兵营", en: "3rd Infantry Battalion, 2nd Mechanised Infantry Brigade"}
     aliases: {zh: ["第 2 机械化步兵旅第 3 步兵营", "公路桥营"], en: ["Road Bridge Battalion"]}
     founded: "2017.10"
@@ -339,7 +354,7 @@ forces:
     titles:
       - {zh: "公路桥营（纪念 2030 年冬守住姆吉尼东郊的公路桥）", en: "The Road Bridge Battalion (for holding the bridge east of Mjini in the winter of 2030)"}
     honours:
-      - {zh: "西岸战争英勇勋章（随全旅集体嘉奖，2031，姆吉尼守城战）", en: "West Coast War Medal for Valour (unit citation with the brigade, 2031, for the defence of Mjini)"}
+      - {order: ord_xrr3z3, years: [2031], manner: {zh: "随全旅集体嘉奖", en: "unit citation with the brigade"}, note: {zh: "姆吉尼守城战", en: "for the defence of Mjini"}}
     equipment:
       zh: "三个机械化步兵连和一个反坦克连，轮式装甲车约十八辆；东郊公路桥两头的混凝土碉堡、粮库的围墙和岗楼，[[poi_3xewqd]]后方山坡上的一座排级据点。"
       en: "Three mechanised infantry companies and an anti-tank company with about eighteen wheeled armoured vehicles; the concrete blockhouses at both ends of the road bridge east of the town, the wall and watchtowers of the grain store, and a platoon strongpoint on the slope behind the [[poi_3xewqd]]."

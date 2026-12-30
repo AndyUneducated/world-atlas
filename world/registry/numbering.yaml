@@ -1,0 +1,18 @@
+# How forces are numbered (M314; atlas/military.py numbering_errors). A state's, or a union's, numbered armies, corps,
+# divisions, brigades and wings run from 1 without a gap: every number up to the highest is a force with a card,
+# or is listed here under `absent` for its echelon (disbanded, never raised, or told of only in the notes of the
+# cards). A state whose numbers follow a system of their own says so in `system`, in both languages, and is not
+# checked for gaps. Keys are the ids of states and unions; a state with nothing to say is not listed.
+country:CN:
+  system: {zh: 沿用现实中的番号，名片只做其中一部分, en: They keep the numbers they bear in the world as it is; the cards cover some of them}
+country:US:
+  system: {zh: 沿用现实中的番号，名片只做其中一部分, en: They keep the numbers they bear in the world as it is; the cards cover some of them}
+div_mj41d0:
+  system: {zh: 番号的十位是军区, en: The tens of a number are its military district}
+div_s07wh5:
+  system: {zh: 番号故意不连着排, en: Numbers are deliberately not consecutive}
+div_r9whm0:
+  system: {zh: 独立旅从第 11 起编号, en: Independent brigades are numbered from 11}
+div_mxk885:
+  absent:
+    brigade: [1, 8, 10]

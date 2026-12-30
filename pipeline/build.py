@@ -26,7 +26,7 @@ from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import belong, cache, climate, common, companies, conflicts, economy, insignia, lint as lint_checks, military, orders, people, plates, politics, schema, sites, thumbs, traffic  # noqa: E402
+from atlas import belong, cache, climate, common, companies, conflicts, economy, facts, figures, insignia, lint as lint_checks, military, orders, people, plates, politics, schema, sites, thumbs, traffic  # noqa: E402
 from atlas.common import OUT, log, warn, write_geojson  # noqa: E402
 from atlas.dem_tiles import TILE_PX, merge_dem_tiles, pack_dem_tiles, zoom_range  # noqa: E402
 from atlas.region import LAYERS, build_region  # noqa: E402
@@ -157,16 +157,19 @@ def refresh_text(world: World, lint: bool = False) -> None:
     for msg in military.rank_errors(entities):
         warn(msg)
     with tempfile.TemporaryDirectory() as scratch:
-        for msg in insignia.build(entities, Path(scratch) if lint else OUT.parent):  # M266: public/insignia/<id>.svg
+        for msg in insignia.build(entities, Path(scratch) if lint else OUT.parent, world.forces):  # M266: public/insignia/<id>.svg
             warn(msg)
     for msg in conflicts.annotate(entities):  # M268
         warn(msg)
     conflicts.wonder_pictures(entities)  # M308
     settle_belonging(world, base, entities, lint)  # on the last build's layers: --text moves nothing on the map
+    fill_figures(world, entities, lint)
     if lint:
+        hold_to_facts(world, entities, lint)
         return hold_to_schema(world, entities, lint)
     log(f"{thumbs.build(entities, OUT.parent)} portrait thumbnails drawn")  # M312: public/portraits/thumb/<id>.webp
     log(f"{place_wards(world, entities)} places placed in their wards")
+    hold_to_facts(world, entities)
     hold_to_schema(world, entities)
     write_entities(entities)
     log(f"{military.write_zones(entities, OUT)} defence zones")
@@ -190,11 +193,13 @@ def layer_file(name: str) -> list:
 SOURCE_KEYS_REWRITTEN = ("head", "nation", "tech", "via")
 
 
-def source_key_errors(base: dict, entities: dict) -> list[str]:
+def source_key_errors(base: dict, entities: dict, filled_for: World | None = None) -> list[str]:
     """M312: every key of a source record is in the built card as the source has it. --text takes only the card
     text and the records no region builds from the sources; a key it does not carry (a new field of a registry
     country, say) would be in a full build's data and missing from a refreshed one, and a reader would meet a card
-    without it. Reported once per key, with how many cards and the first of them."""
+    without it. Reported once per key, with how many cards and the first of them. A build compares before it fills
+    the text's {{tokens}} (M314); verify.py compares finished data, and gives the world so that the sources' text is
+    filled the same way first."""
     off: dict[str, list[str]] = {}
     for eid, src in base.items():
         built = entities.get(eid)
@@ -203,6 +208,8 @@ def source_key_errors(base: dict, entities: dict) -> list[str]:
         for k, v in slim(src).items():
             if k in SOURCE_KEYS_REWRITTEN:
                 continue
+            if filled_for is not None:
+                v = figures.filled(v, eid, entities, filled_for)
             if k not in built or json.dumps(built[k], sort_keys=True, default=str) != json.dumps(v, sort_keys=True, default=str):
                 off.setdefault(k, []).append(eid)
     return [f"source key {k!r} is not in the built data as the sources have it on {len(ids)} cards (first: {ids[0]}): a full build is "
@@ -236,6 +243,32 @@ def hold_to_schema(world: World, entities: dict, lint: bool = False) -> None:
         warn(msg)
     if problems and not lint:
         sys.exit(f"build stopped: {len(problems)} kinds of fault against the cards' definitions (WARN above; schema/kinds/)")
+
+
+def fill_figures(world: World, entities: dict, lint: bool = False) -> None:
+    """M314: the figures and records card text names with {{tokens}} are filled in from the fields (atlas/figures.py),
+    at the same point of both builds: once every card exists (forces, people, orders and conflicts are built after
+    the regions are merged) and each knows where it belongs (a region's record is worded by the card's region), right
+    after the cards' source keys are compared with the sources (which still hold the tokens) and before the cards are
+    held to the facts and written. So a token works in the text of every kind of card, and names any field a built
+    card has. A token that cannot be filled stops the build; --lint lists it with the rest."""
+    problems = figures.fill(entities, world)
+    for msg in problems:
+        warn(msg)
+    if problems and not lint:
+        sys.exit(f"build stopped: {len(problems)} tokens in card text could not be filled (WARN above; atlas/figures.py)")
+
+
+def hold_to_facts(world: World, entities: dict, lint: bool = False) -> None:
+    """M314: facts are fields (atlas/facts.py): a force's arm, number and echelon against its name's wording, each
+    honour against its order, a person's party against their party line, each record a card claims and each figure
+    its text quotes against the fields. A fault stops the build before entities.json is written; the only faults let
+    stand are those named in world/registry/debt.yaml. --lint lists the problems with the rest."""
+    problems = facts.errors(world, entities)
+    for msg in problems:
+        warn(msg)
+    if problems and not lint:
+        sys.exit(f"build stopped: {len(problems)} facts that are not held as fields, or do not agree with them (WARN above; atlas/facts.py)")
 
 
 def place_wards(world: World, entities: dict) -> int:
@@ -420,7 +453,7 @@ def main():
         warn(msg)
     for msg in military.rank_errors(entities):
         warn(msg)
-    for msg in insignia.build(entities, OUT.parent):  # M266: public/insignia/<id>.svg
+    for msg in insignia.build(entities, OUT.parent, world.forces):  # M266: public/insignia/<id>.svg
         warn(msg)
     for msg in conflicts.annotate(entities):  # M268
         warn(msg)
@@ -446,8 +479,10 @@ def main():
             f.write(json.dumps(graph, separators=(",", ":")))
         # M312: on the layers as just written, the files --text reads too, so both builds settle on the same shapes
         settle_belonging(world, base, entities)
+        fill_figures(world, entities)
         log(f"{thumbs.build(entities, OUT.parent)} portrait thumbnails drawn")  # M312: public/portraits/thumb/<id>.webp
         log(f"{place_wards(world, entities)} places placed in their wards")
+        hold_to_facts(world, entities)
         hold_to_schema(world, entities)
         write_entities(entities)
         log(f"{military.write_zones(entities, OUT)} defence zones")

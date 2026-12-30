@@ -13,6 +13,8 @@ forces:
     state: "country:US"
     parent: mil_kwct6c
     type: corps
+    arms: [marines]
+    number: 2
     names: {zh: "第 2 陆战远征军", en: "II Marine Expeditionary Force"}
     aliases: {zh: ["美国海军陆战队第 2 陆战远征军", "美国海军陆战队第 2 远征军"], en: ["II MEF", "Second Marine Expeditionary Force"]}
     founded: "1984.07"
@@ -38,6 +40,8 @@ forces:
     state: "country:US"
     parent: mil_bgypwd
     type: division
+    arms: [marines, naval]
+    number: 2
     names: {zh: "美国海军陆战队第 2 陆战师", en: "2nd Marine Division"}
     aliases: {zh: ["美国第 2 陆战师", "美军第 2 陆战师"], en: ["2nd Marine Division, US Marine Corps"]}
     founded: "1941.02"
@@ -63,6 +67,8 @@ forces:
     state: "country:US"
     parent: mil_bgypwd
     type: air_command
+    arms: [air, marines, naval]
+    number: 2
     names: {zh: "美国海军陆战队第 2 陆战航空联队", en: "2nd Marine Aircraft Wing"}
     aliases: {zh: ["第 2 陆战航空联队"], en: ["2nd MAW", "2nd Marine Aircraft Wing, US Marine Corps"]}
     founded: "1941.07"
@@ -86,6 +92,8 @@ forces:
     state: "country:US"
     parent: mil_bgypwd
     type: other
+    arms: [marines, naval, logistics]
+    number: 2
     names: {zh: "美国海军陆战队第 2 陆战后勤大队", en: "2nd Marine Logistics Group"}
     aliases: {zh: ["第 2 陆战后勤大队"], en: ["2nd MLG", "2nd Marine Logistics Group, US Marine Corps"]}
     founded: "1978.06"
@@ -109,6 +117,8 @@ forces:
     state: "country:US"
     parent: mil_kwct6c
     type: corps
+    arms: [marines]
+    number: 3
     names: {zh: "第 3 陆战远征军", en: "III Marine Expeditionary Force"}
     aliases: {zh: ["美国海军陆战队第 3 陆战远征军", "美国海军陆战队第 3 远征军"], en: ["III MEF", "Third Marine Expeditionary Force"]}
     founded: "1965.05"
@@ -134,6 +144,8 @@ forces:
     state: "country:US"
     parent: mil_jbw8hd
     type: division
+    arms: [marines, naval]
+    number: 3
     names: {zh: "美国海军陆战队第 3 陆战师", en: "3rd Marine Division"}
     aliases: {zh: ["美国第 3 陆战师", "美军第 3 陆战师"], en: ["3rd Marine Division, US Marine Corps"]}
     founded: "1942.09"
@@ -157,6 +169,8 @@ forces:
     state: "country:US"
     parent: mil_jbw8hd
     type: air_command
+    arms: [air, marines, naval]
+    number: 1
     names: {zh: "美国海军陆战队第 1 陆战航空联队", en: "1st Marine Aircraft Wing"}
     aliases: {zh: ["第 1 陆战航空联队"], en: ["1st MAW", "1st Marine Aircraft Wing, US Marine Corps"]}
     founded: "1941.07"
@@ -180,6 +194,8 @@ forces:
     state: "country:US"
     parent: mil_jbw8hd
     type: other
+    arms: [marines, naval, logistics]
+    number: 3
     names: {zh: "美国海军陆战队第 3 陆战后勤大队", en: "3rd Marine Logistics Group"}
     aliases: {zh: ["第 3 陆战后勤大队"], en: ["3rd MLG", "3rd Marine Logistics Group, US Marine Corps"]}
     founded: "1958.05"
@@ -203,6 +219,7 @@ forces:
     state: "country:US"
     parent: mil_pqarj0
     type: fleet
+    number: 10
     names: {zh: "美国第 10 舰队", en: "United States Tenth Fleet"}
     aliases: {zh: ["第 10 舰队", "美国舰队网络司令部"], en: ["Tenth Fleet", "US 10th Fleet", "US Fleet Cyber Command"]}
     founded: "1943.05"
@@ -228,6 +245,7 @@ forces:
     state: "country:US"
     parent: mil_33decm
     type: command
+    arms: [cyber, naval, signals]
     names: {zh: "美国海军网络战司令部", en: "Naval Network Warfare Command"}
     aliases: {zh: ["海军网络战司令部"], en: ["NAVNETWARCOM"]}
     founded: "2002.07"
@@ -251,6 +269,8 @@ forces:
     state: "country:US"
     parent: mil_33decm
     type: other
+    arms: [naval]
+    number: 6
     names: {zh: "美国海军第 6 密码战大队", en: "Cryptologic Warfare Group Six"}
     aliases: {zh: ["第 6 密码战大队"], en: ["Cryptologic Warfare Group 6", "CWG-6"]}
     founded: "2010.01"
@@ -274,6 +294,8 @@ forces:
     state: "country:US"
     parent: mil_7gsnm5
     type: command
+    branch: cyber_force
+    arms: [cyber, signals]
     names: {zh: "美国网络司令部", en: "United States Cyber Command"}
     aliases: {zh: ["美军网络司令部"], en: ["US Cyber Command", "USCYBERCOM"]}
     founded: "2009.06"
@@ -299,6 +321,7 @@ forces:
     state: "country:US"
     parent: mil_xgmfer
     type: command
+    arms: [cyber, signals]
     names: {zh: "网络国家任务部队", en: "Cyber National Mission Force"}
     aliases: {zh: ["美国网络国家任务部队"], en: ["CNMF"]}
     founded: "2014.01"
@@ -324,6 +347,8 @@ forces:
     state: "country:US"
     parent: mil_wknknw
     type: other
+    arms: [cyber, signals]
+    number: 1
     names: {zh: "网络国家任务部队第 1 特遣队", en: "Task Force One, Cyber National Mission Force"}
     aliases: {zh: ["美国网络国家任务部队第 1 特遣队"], en: ["CNMF Task Force One"]}
     founded: "2016.10"
@@ -347,6 +372,8 @@ forces:
     state: "country:US"
     parent: mil_wknknw
     type: other
+    arms: [cyber, signals]
+    number: 2
     names: {zh: "网络国家任务部队第 2 特遣队", en: "Task Force Two, Cyber National Mission Force"}
     aliases: {zh: ["美国网络国家任务部队第 2 特遣队"], en: ["CNMF Task Force Two"]}
     founded: "2021.07"
@@ -370,6 +397,7 @@ forces:
     state: "country:US"
     parent: mil_xgmfer
     type: command
+    arms: [cyber, signals]
     names: {zh: "美国陆军网络司令部", en: "US Army Cyber Command"}
     aliases: {zh: ["陆军网络司令部"], en: ["ARCYBER", "Army Cyber Command"]}
     founded: "2010.10"
@@ -399,6 +427,8 @@ forces:
     state: "country:US"
     parent: mil_sf137p
     type: brigade
+    arms: [cyber, signals]
+    number: 780
     names: {zh: "美国陆军第 780 军事情报旅（网络）", en: "780th Military Intelligence Brigade (Cyber)"}
     aliases: {zh: ["第 780 军事情报旅"], en: ["780th Military Intelligence Brigade", "780th MI Brigade"]}
     founded: "2011.12"
@@ -422,6 +452,7 @@ forces:
     state: "country:US"
     parent: mil_sf137p
     type: brigade
+    arms: [cyber, signals]
     names: {zh: "美国陆军网络防护旅", en: "US Army Cyber Protection Brigade"}
     aliases: {zh: ["陆军网络防护旅"], en: ["Army Cyber Protection Brigade"]}
     founded: "2014.09"
@@ -445,6 +476,7 @@ forces:
     state: "country:US"
     parent: mil_7gsnm5
     type: command
+    arms: [space]
     names: {zh: "美国太空司令部", en: "United States Space Command"}
     aliases: {zh: ["美军太空司令部"], en: ["US Space Command", "USSPACECOM"]}
     founded: "1985.09"
@@ -470,6 +502,8 @@ forces:
     state: "country:US"
     parent: mil_9m67er
     type: command
+    branch: space_force
+    arms: [space]
     names: {zh: "联合部队太空组成司令部", en: "Combined Force Space Component Command"}
     aliases: {zh: ["美国联合部队太空组成司令部", "太空司令部联合部队太空组成司令部"], en: ["CFSCC"]}
     founded: "2019.08"

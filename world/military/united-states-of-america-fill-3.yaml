@@ -15,6 +15,8 @@ forces:
     state: "country:US"
     parent: mil_w19xfa
     type: command
+    branch: navy
+    arms: [naval]
     names: {zh: "美国海军海运司令部", en: "Military Sealift Command"}
     aliases: {zh: ["海军海运司令部"], en: ["US Navy Military Sealift Command"]}
     founded: "1949.10"
@@ -38,6 +40,7 @@ forces:
     state: "country:US"
     parent: mil_q7e448
     type: command
+    arms: [naval, logistics]
     names: {zh: "美国海军海运司令部大西洋海运后勤司令部", en: "Sealift Logistics Command Atlantic"}
     aliases: {zh: ["大西洋海运后勤司令部"], en: ["SEALOGLANT"]}
     founded: "2001.10"
@@ -61,6 +64,7 @@ forces:
     state: "country:US"
     parent: mil_q7e448
     type: command
+    arms: [naval, logistics]
     names: {zh: "美国海军海运司令部太平洋海运后勤司令部", en: "Sealift Logistics Command Pacific"}
     aliases: {zh: ["太平洋海运后勤司令部"], en: ["SEALOGPAC"]}
     founded: "2001.10"
@@ -85,6 +89,7 @@ forces:
     state: "country:US"
     parent: mil_q7e448
     type: command
+    arms: [naval, logistics]
     names: {zh: "美国海军海运司令部远东海运后勤司令部", en: "Sealift Logistics Command Far East"}
     aliases: {zh: ["远东海运后勤司令部"], en: ["SEALOGFE"]}
     founded: "2001.10"
@@ -108,6 +113,7 @@ forces:
     state: "country:US"
     parent: mil_w19xfa
     type: command
+    branch: army
     names: {zh: "美国陆军地面部署与配送司令部", en: "Military Surface Deployment and Distribution Command"}
     aliases: {zh: ["地面部署与配送司令部", "陆军地面部署与配送司令部"], en: ["Surface Deployment and Distribution Command"]}
     founded: "1965.02"
@@ -131,6 +137,9 @@ forces:
     state: "country:US"
     parent: mil_jgd2q6
     type: brigade
+    arms: [logistics]
+    number: 597
+    charge: eagle
     names: {zh: "美国陆军第 597 运输旅", en: "597th Transportation Brigade"}
     aliases: {zh: ["第 597 运输旅"], en: ["597th Transportation Brigade, SDDC"]}
     founded: "1950.09"
@@ -154,6 +163,9 @@ forces:
     state: "country:US"
     parent: mil_jgd2q6
     type: brigade
+    arms: [logistics]
+    number: 598
+    charge: swords
     names: {zh: "美国陆军第 598 运输旅", en: "598th Transportation Brigade"}
     aliases: {zh: ["第 598 运输旅"], en: ["598th Transportation Brigade, SDDC"]}
     founded: "1952.03"
@@ -177,6 +189,9 @@ forces:
     state: "country:US"
     parent: mil_jgd2q6
     type: brigade
+    arms: [logistics]
+    number: 599
+    charge: arrows
     names: {zh: "美国陆军第 599 运输旅", en: "599th Transportation Brigade"}
     aliases: {zh: ["第 599 运输旅"], en: ["599th Transportation Brigade, SDDC"]}
     founded: "1952.03"
@@ -224,6 +239,8 @@ forces:
     state: "country:US"
     parent: mil_k9yx4x
     type: other
+    branch: logistics
+    arms: [signals, logistics]
     names: {zh: "美国联合赋能能力司令部联合通信保障分队", en: "Joint Communications Support Element"}
     aliases: {zh: ["联合通信保障分队"], en: ["JCSE"]}
     founded: "1961.07"
@@ -247,6 +264,8 @@ forces:
     state: "country:US"
     parent: mil_k9yx4x
     type: other
+    branch: logistics
+    arms: [logistics]
     names: {zh: "美国联合赋能能力司令部联合计划保障分队", en: "Joint Planning Support Element"}
     aliases: {zh: ["联合计划保障分队"], en: ["JPSE"]}
     founded: "2008.10"
@@ -270,6 +289,8 @@ forces:
     state: "country:US"
     parent: mil_k9yx4x
     type: other
+    branch: logistics
+    arms: [logistics]
     names: {zh: "美国联合赋能能力司令部联合公共事务保障分队", en: "Joint Public Affairs Support Element"}
     aliases: {zh: ["联合公共事务保障分队"], en: ["JPASE"]}
     founded: "2008.10"
@@ -293,6 +314,8 @@ forces:
     state: "country:US"
     parent: mil_3m5jp2
     type: air_command
+    arms: [air]
+    number: 18
     names: {zh: "美国空军第 18 航空队", en: "Eighteenth Air Force"}
     aliases: {zh: ["第 18 航空队"], en: ["18th Air Force", "18 AF"]}
     founded: "1951.03"
@@ -316,6 +339,7 @@ forces:
     state: "country:US"
     parent: mil_3m5jp2
     type: other
+    arms: [air]
     names: {zh: "美国空军远征中心", en: "US Air Force Expeditionary Center"}
     aliases: {zh: ["空军远征中心"], en: ["USAF Expeditionary Center", "Air Force Expeditionary Center"]}
     founded: "2007.10"
@@ -339,6 +363,8 @@ forces:
     state: "country:US"
     parent: mil_3m5jp2
     type: other
+    arms: [air, armour]
+    number: 618
     names: {zh: "美国空军第 618 空中作战中心（加油机与空运控制中心）", en: "618th Air Operations Center (Tanker Airlift Control Center)"}
     aliases: {zh: ["第 618 空中作战中心", "加油机与空运控制中心"], en: ["618th Air Operations Center", "Tanker Airlift Control Center"]}
     founded: "1992.04"
@@ -362,6 +388,8 @@ forces:
     state: "country:US"
     parent: mil_2jwb6n
     type: division
+    arms: [airborne]
+    number: 82
     names: {zh: "美国陆军第 82 空降师", en: "82nd Airborne Division"}
     aliases: {zh: ["第 82 空降师"], en: ["82nd Airborne", "All American Division"]}
     founded: "1917.08"
@@ -387,6 +415,8 @@ forces:
     state: "country:US"
     parent: mil_2jwb6n
     type: division
+    arms: [special, airborne]
+    number: 101
     names: {zh: "美国陆军第 101 空中突击师", en: "101st Airborne Division (Air Assault)"}
     aliases: {zh: ["第 101 空中突击师", "第 101 空降师"], en: ["101st Airborne Division", "Screaming Eagles"]}
     founded: "1942.08"
@@ -412,6 +442,8 @@ forces:
     state: "country:US"
     parent: mil_2jwb6n
     type: division
+    arms: [mountain]
+    number: 10
     names: {zh: "美国陆军第 10 山地师", en: "10th Mountain Division"}
     aliases: {zh: ["第 10 山地师", "第 10 轻型步兵师"], en: ["10th Mountain Division (Light Infantry)", "Climb to Glory division"]}
     founded: "1943.07"
@@ -435,6 +467,8 @@ forces:
     state: "country:US"
     parent: mil_naantp
     type: division
+    arms: [marines, naval]
+    number: 1
     names: {zh: "美国海军陆战队第 1 陆战师", en: "1st Marine Division"}
     aliases: {zh: ["美国第 1 陆战师", "美军第 1 陆战师"], en: ["1st Marine Division, US Marine Corps", "The Old Breed"]}
     founded: "1941.02"
@@ -460,6 +494,8 @@ forces:
     state: "country:US"
     parent: mil_naantp
     type: air_command
+    arms: [air, marines, naval]
+    number: 3
     names: {zh: "美国海军陆战队第 3 陆战航空联队", en: "3rd Marine Aircraft Wing"}
     aliases: {zh: ["第 3 陆战航空联队"], en: ["3rd MAW", "3rd Marine Aircraft Wing, US Marine Corps"]}
     founded: "1942.11"
@@ -483,6 +519,8 @@ forces:
     state: "country:US"
     parent: mil_naantp
     type: other
+    arms: [marines, naval, logistics]
+    number: 1
     names: {zh: "美国海军陆战队第 1 陆战后勤大队", en: "1st Marine Logistics Group"}
     aliases: {zh: ["第 1 陆战后勤大队"], en: ["1st MLG", "1st Marine Logistics Group, US Marine Corps"]}
     founded: "1976.09"
@@ -506,6 +544,7 @@ forces:
     state: "country:US"
     parent: mil_8tw47h
     type: flotilla
+    number: 3
     names: {zh: "美国海军第 3 航母打击群", en: "Carrier Strike Group 3"}
     aliases: {zh: ["第 3 航母打击群"], en: ["CSG 3", "Carrier Strike Group Three"]}
     founded: "2004.10"
@@ -529,6 +568,7 @@ forces:
     state: "country:US"
     parent: mil_8tw47h
     type: flotilla
+    number: 11
     names: {zh: "美国海军第 11 航母打击群", en: "Carrier Strike Group 11"}
     aliases: {zh: ["第 11 航母打击群"], en: ["CSG 11", "Carrier Strike Group Eleven"]}
     founded: "2004.10"
@@ -552,6 +592,7 @@ forces:
     state: "country:US"
     parent: mil_8tw47h
     type: flotilla
+    number: 3
     names: {zh: "美国海军第 3 远征打击群", en: "Expeditionary Strike Group 3"}
     aliases: {zh: ["第 3 远征打击群"], en: ["ESG 3", "Expeditionary Strike Group Three"]}
     founded: "2006.10"
@@ -576,6 +617,8 @@ forces:
     state: "country:US"
     parent: mil_a8jmj7
     type: battalion
+    arms: [guard, infantry]
+    number: 1
     names: {zh: "加利福尼亚国民警卫队第 3 步兵旅第 1 步兵营", en: "1st Infantry Battalion, 3rd Infantry Brigade, California National Guard"}
     aliases: {zh: ["灰熊旅第 1 步兵营", "加州国民警卫队第 1 步兵营"], en: ["1st Infantry Battalion, Grizzly Brigade"]}
     founded: "2018.09"
@@ -591,7 +634,7 @@ forces:
         name: {zh: "德斯蒂妮·罗宾逊", en: "Destiny Robinson"}
     motto: {zh: "北边的火我们管", en: "The northern fires are ours"}
     honours:
-      - {zh: "州警卫队功绩奖章（集体嘉奖，2032，扑救北部大火）", en: "State Guard Medal of Merit (unit citation, 2032, for fighting the great northern fire)"}
+      - {order: ord_mywgvm, years: [2032], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "扑救北部大火", en: "for fighting the great northern fire"}}
     equipment:
       zh: "四个步兵连和一个营部连，旅里拨来的一个野战炮兵连和一支常年待命的山火手工作业队，轮式装甲车约二十辆，以及挂在悍马车后面的水箱和移动气象站。"
       en: "Four rifle companies and a headquarters company, a field artillery battery and a standing wildfire hand crew attached from the brigade, about twenty wheeled armoured vehicles, and water trailers and mobile weather stations towed behind its utility vehicles."
@@ -603,6 +646,8 @@ forces:
     state: "country:US"
     parent: mil_a8jmj7
     type: battalion
+    arms: [guard, infantry]
+    number: 2
     names: {zh: "加利福尼亚国民警卫队第 3 步兵旅第 2 步兵营", en: "2nd Infantry Battalion, 3rd Infantry Brigade, California National Guard"}
     aliases: {zh: ["灰熊旅第 2 步兵营", "加州国民警卫队第 2 步兵营"], en: ["2nd Infantry Battalion, Grizzly Brigade"]}
     founded: "2018.09"
@@ -618,7 +663,7 @@ forces:
         name: {zh: "路易斯·帕雷德斯", en: "Luis Paredes"}
     motto: {zh: "水库在，谷地在", en: "While the dam stands, the valley stands"}
     honours:
-      - {zh: "州警卫队功绩奖章（集体嘉奖，2032，守住中央渴谷最后一座水库的大坝）", en: "State Guard Medal of Merit (unit citation, 2032, for holding the dam of the last reservoir in the Central Thirsty Valley)"}
+      - {order: ord_mywgvm, years: [2032], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "守住中央渴谷最后一座水库的大坝", en: "for holding the dam of the last reservoir in the Central Thirsty Valley"}}
     equipment:
       zh: "四个步兵连和一个营部连，旅里拨来的骑兵侦察队和一支常年待命的山火手工作业队，轮式装甲车约二十辆，以及两台能在干河床上开隔离带的推土机。"
       en: "Four rifle companies and a headquarters company, a cavalry reconnaissance troop and a standing wildfire hand crew attached from the brigade, about twenty wheeled armoured vehicles, and two bulldozers that can cut firebreaks across dry riverbeds."

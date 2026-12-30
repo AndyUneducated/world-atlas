@@ -66,6 +66,7 @@ forces:
     state: div_mxk885
     parent: mil_j7w1rs
     type: service
+    branch: army
     names: {zh: 联邦国防军陆军, en: Federal Army, art-x-vanian: "Savezna kopnena vojska"}
     aliases: {zh: [瓦尼亚联邦陆军, 联邦国防军陆军司令部], en: [Vanian Federal Army, Federal Army headquarters]}
     founded: "1971"
@@ -96,6 +97,8 @@ forces:
     state: div_mxk885
     parent: mil_z9zhwt
     type: division
+    arms: [armour]
+    number: 1
     names: {zh: 联邦国防军陆军第 1 装甲师, en: 1st Armoured Division}
     aliases: {zh: [陆军第 1 装甲师], en: [1st Armoured Division of the Federal Army]}
     founded: "1972"
@@ -114,7 +117,7 @@ forces:
         name: {zh: "雅斯米娜·拉尼奇", en: "Yasmina Lanich"}
     motto: {zh: "最后一道墙", en: "The last wall"}
     honours:
-      - {zh: "谷地战争服役章旗带（2021，第 4 装甲旅第 12 装甲营参加谷地战争）", en: "Valley War Service Medal streamer (2021; the 12th Armoured Battalion of the 4th Armoured Brigade fought in the Valley War)"}
+      - {order: ord_7ht9qh, years: [2021], manner: {zh: "旗带", en: streamer}, note: {zh: "第 4 装甲旅第 12 装甲营参加谷地战争", en: "the 12th Armoured Battalion of the 4th Armoured Brigade fought in the Valley War"}}
     equipment:
       zh: 第 2、第 4 两个装甲旅和第 1 装甲炮兵团，主战坦克约一百八十辆、步兵战车约二百辆、自行榴弹炮四十八门，另有一个架桥工兵营。
       en: The 2nd and 4th Armoured Brigades and the 1st Armoured Artillery Regiment, with about 180 main battle tanks, 200 infantry fighting vehicles and 48 self-propelled howitzers, and a bridging engineer battalion.
@@ -126,6 +129,8 @@ forces:
     state: div_mxk885
     parent: mil_z9zhwt
     type: division
+    arms: [infantry]
+    number: 1
     names: {zh: 联邦国防军陆军第 1 步兵师, en: 1st Infantry Division}
     aliases: {zh: [瓦尼亚陆军第 1 步兵师], en: [1st Infantry Division of the Federal Army]}
     founded: "1971"
@@ -143,8 +148,8 @@ forces:
         name: {zh: "杨晓薇", en: "Yang Xiaowei"}
     motto: {zh: "第一个进去，最后一个出来", en: "First in, last out"}
     honours:
-      - {zh: "谷地战争服役章旗带（2021，第 7 机械化旅全旅参加谷地战争，率先进入下谷）", en: "Valley War Service Medal streamer (2021; the whole 7th Mechanised Brigade fought in the Valley War and was first into the Lower Valley)"}
-      - {zh: "联邦国防军荣誉十字金质（集体授予第 7 机械化旅第 3 机械化步兵营，2021）", en: "Federal Defence Force Cross of Honour in Gold (conferred on the 3rd Mechanised Infantry Battalion, 7th Mechanised Brigade, 2021)"}
+      - {order: ord_7ht9qh, years: [2021], manner: {zh: "旗带", en: streamer}, note: {zh: "第 7 机械化旅全旅参加谷地战争，率先进入下谷", en: "the whole 7th Mechanised Brigade fought in the Valley War and was first into the Lower Valley"}}
+      - {order: ord_8k7m6a, grade: gold, years: [2021], manner: {zh: "集体授予第 7 机械化旅第 3 机械化步兵营", en: "conferred on the 3rd Mechanised Infantry Battalion, 7th Mechanised Brigade"}}
     equipment:
       zh: 第 7、第 11 两个机械化旅和第 1 炮兵团，步兵战车和轮式装甲车约一百八十辆，自行榴弹炮二十四门，另有一个两栖工兵连。
       en: The 7th and 11th Mechanised Brigades and the 1st Artillery Regiment, with about 180 infantry fighting vehicles and wheeled armoured vehicles, 24 self-propelled howitzers and an amphibious engineer company.
@@ -156,6 +161,8 @@ forces:
     state: div_mxk885
     parent: mil_z9zhwt
     type: division
+    arms: [infantry]
+    number: 3
     names: {zh: 联邦国防军陆军第 3 步兵师, en: 3rd Infantry Division}
     aliases: {zh: [布拉什科方向作战指挥部, 瓦尼亚陆军第 3 步兵师], en: [Brashko Front Operational Command, 3rd Infantry Division of the Federal Army]}
     founded: "1974"
@@ -174,7 +181,7 @@ forces:
         name: {zh: "玛丽娜·武基奇", en: "Marina Vukich"}
     motto: {zh: "停火线不往北挪一步", en: "The line moves not one step north"}
     honours:
-      - {zh: "联邦国防军荣誉十字银质（集体授予第 9 步兵旅，2036，布拉什科冲突中守住乌兹达尔北部）", en: "Federal Defence Force Cross of Honour in Silver (conferred on the 9th Infantry Brigade, 2036, for holding northern Uzdal in the Brashko Conflict)"}
+      - {order: ord_8k7m6a, grade: silver, years: [2036], manner: {zh: "集体授予第 9 步兵旅", en: "conferred on the 9th Infantry Brigade"}, note: {zh: "布拉什科冲突中守住乌兹达尔北部", en: "for holding northern Uzdal in the Brashko Conflict"}}
     equipment:
       zh: 第 3、第 5 两个机械化旅、重建的第 9 步兵旅和常驻乌兹达尔北的第 12 机械化步兵营，步兵战车和轮式装甲车约二百二十辆，自行榴弹炮三十门，反坦克导弹连、停火线上的监视雷达和一个无人机连。
       en: The 3rd and 5th Mechanised Brigades, the rebuilt 9th Infantry Brigade and the 12th Mechanised Infantry Battalion permanently at Uzdal North, with about 220 infantry fighting vehicles and wheeled armoured vehicles, 30 self-propelled howitzers, anti-tank missile companies, surveillance radars on the ceasefire line and a drone company.
@@ -212,6 +219,8 @@ forces:
     state: div_mxk885
     parent: mil_zs3p7v
     type: battalion
+    arms: [mechanised, infantry]
+    number: 12
     names: {zh: 联邦国防军陆军第 12 机械化步兵营, en: 12th Mechanised Infantry Battalion}
     aliases: {zh: [第 12 机械化步兵营, 乌兹达尔北守备营], en: [12th Mechanised Infantry Battalion of the Federal Army, Uzdal North Garrison Battalion]}
     founded: "2036.02"
@@ -238,6 +247,7 @@ forces:
     state: div_mxk885
     parent: mil_zs3p7v
     type: sector
+    arms: [coastal]
     names: {zh: 布拉什科停火线梅贾海岸地段, en: Mezha Coastal Sector of the Brashko Ceasefire Line}
     aliases: {zh: [梅贾海岸地段, 布拉什科停火线海岸地段], en: [Mezha Coastal Sector, Coastal Sector of the Brashko Line]}
     founded: "2036.03"
@@ -263,6 +273,8 @@ forces:
     state: div_mxk885
     parent: mil_z9zhwt
     type: division
+    arms: [mountain, infantry]
+    number: 2
     names: {zh: 联邦国防军陆军第 2 山地步兵师, en: 2nd Mountain Infantry Division}
     aliases: {zh: [陆军第 2 山地步兵师], en: [2nd Mountain Infantry Division of the Federal Army]}
     founded: "1976"
@@ -290,6 +302,8 @@ forces:
     state: div_mxk885
     parent: mil_z9zhwt
     type: division
+    arms: [mountain, infantry]
+    number: 3
     names: {zh: 联邦国防军陆军第 3 山地步兵师, en: 3rd Mountain Infantry Division}
     aliases: {zh: [联邦国防军陆军第 3 山地师, 陆军第 3 山地师], en: [3rd Mountain Division, 3rd Mountain Infantry Division of the Federal Army]}
     founded: "1981"
@@ -308,7 +322,7 @@ forces:
         name: {zh: "卢齐娅·斯列布尔尼亚克", en: "Lutsiya Srebrnyak"}
     motto: {zh: "谷口有人", en: "Someone holds the valley mouth"}
     honours:
-      - {zh: "谷地战争服役章旗带（2021，第 7 山地步兵旅第 21 山地步兵营参加谷地战争）", en: "Valley War Service Medal streamer (2021; the 21st Mountain Infantry Battalion of the 7th Mountain Infantry Brigade fought in the Valley War)"}
+      - {order: ord_7ht9qh, years: [2021], manner: {zh: "旗带", en: streamer}, note: {zh: "第 7 山地步兵旅第 21 山地步兵营参加谷地战争", en: "the 21st Mountain Infantry Battalion of the 7th Mountain Infantry Brigade fought in the Valley War"}}
     equipment:
       zh: 第 5 山地步兵旅（其第 15 山地步兵营常年守博加兹、卡劳尔两个边境县）和第 3 山地炮兵营在编，第 7 山地步兵旅借给托尔卡联合作战指挥部；全地形履带车约一百辆，轻型榴弹炮、迫击炮和驮运骡队。
       en: The 5th Mountain Infantry Brigade (whose 15th Mountain Infantry Battalion holds the border counties of Bogaz and Karaul year round) and the 3rd Mountain Artillery Battalion on its own books, with the 7th Mountain Infantry Brigade lent to the Torka Joint Operations Command; about 100 all-terrain tracked carriers, light howitzers, mortars and mule trains.
@@ -320,6 +334,8 @@ forces:
     state: div_mxk885
     parent: mil_3nga8e
     type: battalion
+    arms: [mountain, infantry]
+    number: 15
     names: {zh: 联邦国防军陆军第 15 山地步兵营, en: 15th Mountain Infantry Battalion}
     aliases: {zh: [第 15 山地步兵营, 哈伊达尔谷山口营], en: [15th Mountain Infantry Battalion of the Federal Army, Haydar Passes Battalion]}
     founded: "1981"
@@ -380,6 +396,7 @@ forces:
     state: div_mxk885
     parent: mil_phkfxk
     type: battalion
+    arms: [guard]
     names: {zh: 首都卫戍旅礼仪营, en: Ceremonial Battalion of the Capital Garrison Brigade}
     aliases: {zh: [卫戍旅礼仪营, 联邦广场礼仪营], en: [Capital Garrison Ceremonial Battalion, Federation Square Ceremonial Battalion]}
     founded: "1971"
@@ -405,6 +422,7 @@ forces:
     state: div_mxk885
     parent: mil_z9zhwt
     type: command
+    arms: [training]
     names: {zh: 陆军训练司令部, en: Army Training Command}
     aliases: {zh: [联邦国防军陆军训练司令部], en: [Federal Army Training Command]}
     founded: "1983"
@@ -432,6 +450,8 @@ forces:
     state: div_mxk885
     parent: mil_j7w1rs
     type: service
+    branch: navy
+    arms: [naval]
     names: {zh: 联邦国防军海军, en: Federal Navy, art-x-vanian: "Savezna mornarica"}
     aliases: {zh: [瓦尼亚联邦海军, 瓦尼亚海军], en: [Vanian Federal Navy, Vanian Navy]}
     founded: "1971"
@@ -471,6 +491,7 @@ forces:
     state: div_mxk885
     parent: mil_2wkba1
     type: fleet
+    arms: [coastal]
     names: {zh: 联邦海军近海舰队, en: Coastal Fleet}
     aliases: {zh: [联邦国防军海军近海舰队, 瓦尼亚近海舰队], en: [Coastal Fleet of the Federal Navy, Vanian Coastal Fleet]}
     founded: "1971"
@@ -499,6 +520,7 @@ forces:
     state: div_mxk885
     parent: mil_rqgrde
     type: garrison
+    arms: [naval]
     names: {zh: 斯特拉日海军基地司令部, en: Strazh Naval Base Command}
     aliases: {zh: [沃伊纳加万基地司令部, 斯特拉日军港守备司令部], en: [Voyna Gavan Base Command]}
     founded: "1971"
@@ -553,6 +575,7 @@ forces:
     state: div_mxk885
     parent: mil_77d7h3
     type: garrison
+    arms: [naval]
     names: {zh: 布里亚涅海军基地司令部, en: Briane Naval Base Command}
     aliases: {zh: [布罗多格拉德基地司令部, 西南分舰队基地司令部], en: [Brodograd Base Command, South-Western Flotilla Base Command]}
     founded: "1971"
@@ -580,6 +603,8 @@ forces:
     state: div_mxk885
     parent: mil_j7w1rs
     type: service
+    branch: marines
+    arms: [marines, naval]
     names: {zh: 联邦国防军海军陆战队, en: Federal Marines}
     aliases: {zh: [瓦尼亚海军陆战队], en: [Vanian Marines]}
     founded: "1979"
@@ -609,6 +634,9 @@ forces:
     state: div_mxk885
     parent: mil_msj1sp
     type: other
+    arms: [marines, naval]
+    echelon: battalion
+    number: 1
     names: {zh: 第 1 海军陆战营, en: 1st Marine Battalion}
     aliases: {zh: [西南分舰队海军陆战营, 联邦海军陆战队第 1 营], en: [Marine Battalion of the South-Western Flotilla]}
     founded: "1979"
@@ -633,6 +661,7 @@ forces:
     state: div_mxk885
     parent: mil_msj1sp
     type: other
+    arms: [coastal_defence, coastal]
     names: {zh: 斯特拉日海防营, en: Strazh Coastal Defence Battalion}
     aliases: {zh: [联邦海军陆战队斯特拉日海防营], en: [Strazh Coastal Defence Battalion of the Marines]}
     founded: "1979"
@@ -658,6 +687,8 @@ forces:
     state: div_mxk885
     parent: mil_j7w1rs
     type: service
+    branch: air_force
+    arms: [air]
     names: {zh: 联邦国防军空军, en: Federal Air Force, art-x-vanian: "Savezno ratno zrakoplovstvo"}
     aliases: {zh: [瓦尼亚联邦空军, 瓦尼亚空军], en: [Vanian Federal Air Force, Vanian Air Force]}
     founded: "1971"
@@ -687,6 +718,8 @@ forces:
     state: div_mxk885
     parent: mil_b5mv19
     type: other
+    arms: [air]
+    number: 1
     names: {zh: 空军第一战斗机联队, en: 1st Fighter Wing}
     aliases: {zh: [联邦空军第一战斗机联队], en: [1st Fighter Wing of the Federal Air Force]}
     founded: "1972"
@@ -713,6 +746,8 @@ forces:
     state: div_mxk885
     parent: mil_b5mv19
     type: other
+    arms: [air]
+    number: 1
     names: {zh: 空军第一运输联队, en: 1st Transport Wing}
     aliases: {zh: [联邦空军第一运输联队, 空军运输联队], en: [1st Transport Wing of the Federal Air Force]}
     founded: "1974"
@@ -739,6 +774,7 @@ forces:
     state: div_mxk885
     parent: mil_b5mv19
     type: air_command
+    arms: [air_defence, air]
     names: {zh: 空军防空和雷达司令部, en: Air Defence and Radar Command}
     aliases: {zh: [联邦空军防空和雷达司令部], en: [Air Defence and Radar Command of the Federal Air Force]}
     founded: "1986"
@@ -765,6 +801,7 @@ forces:
     state: div_mxk885
     parent: mil_b5mv19
     type: other
+    arms: [drone, air, special]
     names: {zh: 空军无人机侦察大队, en: Drone Reconnaissance Group}
     aliases: {zh: [联邦空军无人机侦察大队], en: [Drone Reconnaissance Group of the Federal Air Force]}
     founded: "2031"
@@ -792,6 +829,7 @@ forces:
     state: div_mxk885
     parent: mil_j7w1rs
     type: special
+    branch: special_forces
     names: {zh: 联邦国防军特种作战司令部, en: Federal Special Operations Command}
     aliases: {zh: [瓦尼亚特种作战司令部], en: [Special Operations Command of the Federal Armed Forces]}
     founded: "1998"
@@ -821,6 +859,8 @@ forces:
     state: div_mxk885
     parent: mil_j7w1rs
     type: command
+    branch: logistics
+    arms: [logistics]
     names: {zh: 联邦国防军后勤司令部, en: Logistics Command of the Federal Armed Forces}
     aliases: {zh: [国防军后勤司令部], en: [Federal Armed Forces Logistics Command]}
     founded: "1971"
@@ -875,6 +915,9 @@ forces:
     state: div_mxk885
     parent: mil_ffz9eg
     type: brigade
+    branch: army
+    arms: [mountain, infantry]
+    number: 7
     names: {zh: 联邦国防军陆军第 7 山地步兵旅, en: 7th Mountain Infantry Brigade}
     aliases: {zh: [第 7 山地步兵旅, 陆军第 7 山地步兵旅], en: [7th Mountain Infantry Brigade of the Federal Army]}
     founded: "1981"
@@ -893,7 +936,7 @@ forces:
         name: {zh: "帕维尔·尤里奇", en: "Pavel Yurich"}
     motto: {zh: "山路是我们的", en: "The mountain road is ours"}
     honours:
-      - {zh: "谷地战争服役章旗带（2021，第 21 山地步兵营参加谷地战争）", en: "Valley War Service Medal streamer (2021; the 21st Mountain Infantry Battalion fought in the Valley War)"}
+      - {order: ord_7ht9qh, years: [2021], manner: {zh: "旗带", en: streamer}, note: {zh: "第 21 山地步兵营参加谷地战争", en: "the 21st Mountain Infantry Battalion fought in the Valley War"}}
     equipment:
       zh: 第 21、第 22、第 23 三个山地步兵营，一个山地炮兵连、宪兵连、后勤营和一个无人机连，全地形履带车约六十辆、轮式装甲车约四十辆和两个驮运骡队。
       en: The 21st, 22nd and 23rd Mountain Infantry Battalions, a mountain artillery battery, a military police company, a logistics battalion and a drone company, with about sixty all-terrain tracked carriers, about forty wheeled armoured vehicles and two mule trains.
@@ -905,6 +948,8 @@ forces:
     state: div_mxk885
     parent: mil_7jxx5r
     type: battalion
+    arms: [mountain, infantry]
+    number: 21
     names: {zh: 联邦国防军陆军第 21 山地步兵营, en: 21st Mountain Infantry Battalion}
     aliases: {zh: [第 21 山地步兵营], en: [21st Mountain Infantry Battalion of the Federal Army]}
     founded: "1981"
@@ -921,7 +966,7 @@ forces:
         name: {zh: "卡塔丽娜·希帕科维奇", en: "Katarina Shipakovich"}
     motto: {zh: "第一个上山", en: "First up the mountain"}
     honours:
-      - {zh: "谷地战争服役章旗带（2021）", en: "Valley War Service Medal streamer (2021)"}
+      - {order: ord_7ht9qh, years: [2021], manner: {zh: "旗带", en: streamer}}
     equipment:
       zh: 三个山地步兵连、一个迫击炮排和约十五辆轮式装甲车，老城集市广场和自治区政府大楼前的检查哨，托尔卡南山口联邦检查站的一个排。
       en: Three mountain infantry companies, a mortar platoon and about fifteen wheeled armoured vehicles, the checkpoints on the old town's market square and in front of the regional government building, and a platoon at the Torka South Pass Federal Checkpoint.
@@ -933,6 +978,8 @@ forces:
     state: div_mxk885
     parent: mil_7jxx5r
     type: battalion
+    arms: [mountain, infantry]
+    number: 22
     names: {zh: 联邦国防军陆军第 22 山地步兵营, en: 22nd Mountain Infantry Battalion}
     aliases: {zh: [第 22 山地步兵营], en: [22nd Mountain Infantry Battalion of the Federal Army]}
     founded: "1981"
@@ -959,6 +1006,8 @@ forces:
     state: div_mxk885
     parent: mil_7jxx5r
     type: battalion
+    arms: [mountain, infantry]
+    number: 23
     names: {zh: 联邦国防军陆军第 23 山地步兵营, en: 23rd Mountain Infantry Battalion}
     aliases: {zh: [第 23 山地步兵营, 杜赫瓦守备营], en: [23rd Mountain Infantry Battalion of the Federal Army, Dukhva Garrison Battalion]}
     founded: "1981"
@@ -1003,7 +1052,7 @@ forces:
         name: {zh: "叶戈尔·沃迪奇", en: "Yegor Vodich"}
     motto: {zh: "停火线不是边界", en: "A ceasefire line is not a border"}
     honours:
-      - {zh: "谷地战争服役章旗带（2021，首批进驻下谷的各营）", en: "Valley War Service Medal streamer (2021; the battalions that first garrisoned the Lower Valley)"}
+      - {order: ord_7ht9qh, years: [2021], manner: {zh: "旗带", en: streamer}, note: {zh: "首批进驻下谷的各营", en: "the battalions that first garrisoned the Lower Valley"}}
     equipment:
       zh: 从第 1 步兵师和其他师轮换来的两个机械化步兵营、普雷韦斯的一个步兵连、一个后勤营（工兵连在内）和一个直升机分队，第四无人机侦察中队在尼日多尔提供空中侦察。
       en: Two mechanised infantry battalions rotated from the 1st Infantry Division and other divisions, an infantry company at Preves, a logistics battalion that includes the engineer company, and a helicopter flight, with the 4th Drone Reconnaissance Squadron at Nizhdol for air reconnaissance.
@@ -1097,6 +1146,7 @@ forces:
   - id: mil_hjvze1
     state: div_mxk885
     type: border
+    arms: [coastal, guard]
     names: {zh: 联邦边防和海岸警卫队, en: Federal Border and Coast Guard, art-x-vanian: "Savezna granična i obalna straža"}
     aliases: {zh: [瓦尼亚边防和海岸警卫队, 联邦海岸警卫队], en: [Vanian Border and Coast Guard, Federal Coast Guard]}
     founded: "1973"
@@ -1138,6 +1188,7 @@ forces:
     state: div_mxk885
     parent: mil_hjvze1
     type: command
+    arms: [coastal, border, guard]
     names: {zh: 边防和海岸警卫队西部司令部, en: Western Command of the Border and Coast Guard}
     aliases: {zh: [联邦边防和海岸警卫队西部司令部], en: ["Western Command, Federal Border and Coast Guard"]}
     founded: "1973"
@@ -1166,6 +1217,7 @@ forces:
     state: div_mxk885
     parent: mil_hjvze1
     type: command
+    arms: [coastal, border, guard]
     names: {zh: 边防和海岸警卫队东部司令部, en: Eastern Command of the Border and Coast Guard}
     aliases: {zh: [边防和海岸警卫队东海岸大队, 联邦边防和海岸警卫队东部司令部], en: [Eastern Coast Group of the Border and Coast Guard]}
     founded: "1973"
@@ -1194,6 +1246,7 @@ forces:
     state: div_mxk885
     parent: mil_hjvze1
     type: flotilla
+    arms: [coastal, border, guard]
     names: {zh: 边防和海岸警卫队南塔拉什巡逻大队, en: South Talash Patrol Group of the Border and Coast Guard}
     aliases: {zh: [佐瓦里巡逻队, 南塔拉什巡逻大队], en: [Zovari Patrol, South Talash Patrol Group]}
     founded: "2036"
@@ -1222,6 +1275,7 @@ forces:
   - id: mil_7b759m
     state: div_mxk885
     type: gendarmerie
+    arms: [guard]
     names: {zh: 下谷军政署警备部队, en: Lower Valley Administration Garrison}
     aliases: {zh: [下谷警备部队, 军政署警备部队], en: [Lower Valley Garrison Troops]}
     founded: "2020.12"
@@ -1254,6 +1308,7 @@ forces:
     state: div_mxk885
     parent: mil_7b759m
     type: gendarmerie
+    arms: [guard]
     names: {zh: 下谷检查站警备团, en: Lower Valley Checkpoint Regiment}
     aliases: {zh: [警备部队检查站团], en: [Checkpoint Regiment of the Lower Valley Garrison]}
     founded: "2021.03"
@@ -1306,6 +1361,7 @@ forces:
     state: div_mxk885
     parent: mil_7b759m
     type: gendarmerie
+    arms: [guard]
     names: {zh: 下谷定居点警备营, en: Lower Valley Settlement Guard Battalion}
     aliases: {zh: [警备部队定居点警备营], en: [Settlement Guard Battalion of the Lower Valley Garrison]}
     founded: "2024"

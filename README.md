@@ -52,7 +52,7 @@ figures on the route cards are computed over the whole map.
 |:--|:--|
 | `schema/` | The cards' definition (M313): one file per kind of card, the shapes they share and every enumerated value with its names; the build's validation and the site's types and tables of names all come from it ([`docs/schema.md`](docs/schema.md)) |
 | `world/planet.yaml` | Planet and coordinate reference system |
-| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
+| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, insignia traditions (`insignia.yaml`), how forces are numbered (`numbering.yaml`), the known debt the fact checks let stand until M317 (`debt.yaml`), and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
 | `world/divisions/` | Administrative divisions: territory, cities, districts |
 | `world/features/` | Natural features: mountain ranges, rivers, lakes, coastal landforms (bays, fjords, capes, straits, islands, river mouths), peaks, passes and glaciers |
 | `world/transport/` | Numbered routes (expressways, highways, cross-territory `G-XTR-…`), intercity railways and engineering standards |
@@ -184,7 +184,12 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   force with a zone of its own may go to level 3 (a front-line regiment, a garrison). Zones are coloured by service
   (land, sea, security), drawn by tier with a switch for each, and named with the unit's echelon mark (XX a division);
   a zone's name opens its force's card. Force names link wherever card text gives them in full, like people's names;
-  the explore list shows each state's forces as a tree. The rules for writing them are in `docs/military.md`.
+  the explore list shows each state's forces as a tree. What a force is is written on its record, not read from its
+  name (M314): its service (`branch`: stated, or its type's, or that of the force above it), its own kinds of troops
+  (`arms`), its echelon, its own `number`, and the union whose joint force it is (`union`); the build holds the name's
+  wording to the number and the echelon, holds each state's numbered formations to a run without gaps unless
+  `world/registry/numbering.yaml` accounts for them, and stops on a fault. The rules for writing them are in
+  `docs/military.md`.
 - **First load.** The first visit downloads about 40 MB. The waiting screen shows sentences from the cards, the size
   downloaded, the speed and the time left, says when the network is slow, silent or gone, and reconnects by itself
   (`docs/loading.md`).
@@ -197,7 +202,9 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
 - **Unit insignia** (M266). Every force has a badge, drawn by rule at build time (`pipeline/atlas/insignia.py`, written
   to `public/insignia/<id>.svg`, not committed): the state's tradition in `world/registry/insignia.yaml` gives the
   outline, colours and its own symbols; the force's level gives the marks (a service's colour band, a division's
-  number, a battalion's bend); what the force is picks the charge from a library of about a hundred symbols. The build
+  number, a battalion's bend); what the force is (its `arms`, and the arms its type gives) picks the charge from a library of about a hundred
+  symbols, unless its record settles it (`charge`); the registry is keyed by branch, arm and id, never by a pattern
+  on names (M314). The build
   checks that no two badges are alike, every charge stays inside its outline and stands out from its field, and each
   state's badges vary. The badge heads the force's card and opens large; subunit lists show it small; on the map (M271) a
   first-tier defence zone's name carries its badge from zoom 6, loaded when first needed and dropped first where
@@ -328,6 +335,7 @@ read two ways in two places:
 | Colour | `accentColor` (`colour.ts`) | Always `#RRGGBB`: the card's own; else the one it takes from its network, its line or its party; else the own colour of the nearest thing it lies under, then its state's; else the atlas's. A division's is the colour the map draws it in |
 | Mark | `markOf`, drawn by `<EntityMark size>` (`mark.ts`, `components/EntityMark.tsx`) | A person's portrait (in a list its thumbnail), a force's insignia, an order's ribbon and medal, a company's logo, a flag, a road's shield, a railway or metro line's colour bar, another numbered road's number plate, else the icon of its type in the card's colour. A place that flies another card's flag (a ministry) has its type's icon as its mark; the flag heads its card through `fliesFlagOf` |
 | A person's line and place in a list | `personPost`, `personPostSince`, `headLine`, `personRank`, `personSeats` (`person.ts`) | The line is their own first post (M311); the place is by the seat they are filed under (`subtype`, in the order of the person card's types, `schema/enums.json` `person_role`) |
+| A person's party | `partyOf` (`person.ts`) | The first of the parties their card says are theirs (`member_of`, M314); their colour is that party's. One with none of them says why on the card: `independent`, or `other_party` (theirs has no card). The party line is words (it links parties they left or may not join too) and is never read for it |
 | The line under a name in search | `resultLine` (`line.ts`) | A person: their state and post ("加州 · 州长"); anything else: where it lies, or for a card that lies in nothing what it is |
 | What a territory calls its emblems | `emblemsAs` (`line.ts`) | A city's are the city's (市花); a territory or province says in its record (`emblems_as`: 区, 州, 省) |
 | Names | `displayName`, `shortName`, `otherName`, `typeName`, `typeHeading` (`names.ts`) | A type's name comes from the kind's enumeration in `schema/enums.json` (generated tables); a list's heading is the same row's plural |
@@ -409,8 +417,8 @@ output against invariants that earlier bugs broke (highlights on the drawn line,
 route numbers without gaps, route shapes that do not double back, government buildings in every
 territory, label glyphs, model consistency, file sizes the browser and GitHub Pages accept, and no
 build warnings: sites that overlap, ports off the coast, places outside every town), and the newer rules: the
-flag checks, every chamber with its building and its seats, licence plates, wonders that are still the world's
-first, every state, city, organisation and natural feature reachable in the explore list, every place inside
+flag checks, every chamber with its building and its seats, licence plates, records that still hold (a card declares them in `records:` and its text names them and the figures the build
+measured with `{{tokens}}` the build fills, `pipeline/atlas/figures.py`; no check reads a number out of prose), every state, city, organisation and natural feature reachable in the explore list, every place inside
 the division it is filed under, every card picture present as a file, no link markup left showing in any text, and a
 definition that holds together with every card as its kind's definition says (`pipeline/atlas/schema.py`: a type with no name or icon is refused by
 `build.py --check` as soon as it is added to `schema/enums.json`, and a card of a type no enumeration lists stops the build).

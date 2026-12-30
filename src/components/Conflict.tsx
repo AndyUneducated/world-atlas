@@ -64,7 +64,7 @@ export function ConflictSections({ data, entity, lang }: { data: AtlasData; enti
       </ul>
     ) : null;
   const basic: [string, ReactNode][] = [
-    [t("conflictStatus", lang), <WarStatusTag status={c.status} lang={lang} />],
+    [t("conflictStatus", lang), <WarStatusTag status={entity.subtype} lang={lang} />],
     [t("conflictYears", lang), formatSpan(c.start, c.end, lang)],
   ];
   if (c.places?.length)

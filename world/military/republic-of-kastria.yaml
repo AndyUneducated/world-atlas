@@ -37,8 +37,8 @@ forces:
     motto: {zh: "祖国、秩序、复兴", en: "Fatherland, order, revival"}
     titles: []
     honours:
-      - {zh: "复兴勋章一级（集体授予，1940，独立战争胜利）", en: "Order of the Revival, First Class (conferred on the army, 1940, for victory in the war of independence)"}
-      - {zh: "祖国功勋勋章一级（集体授予，2040，建军一百周年）", en: "Order of Merit for the Fatherland, First Class (conferred on the army, 2040, on its centenary)"}
+      - {order: ord_xscw4r, grade: first_class, years: [1940], manner: {zh: "集体授予", en: "conferred on the army"}, note: {zh: "独立战争胜利", en: "for victory in the war of independence"}}
+      - {order: ord_pkr7wh, grade: first_class, years: [2040], manner: {zh: "集体授予", en: "conferred on the army"}, note: {zh: "建军一百周年", en: "on its centenary"}}
     ranks:
       - {zh: 少尉, en: Second Lieutenant}
       - {zh: 中尉, en: Lieutenant}
@@ -65,6 +65,7 @@ forces:
     state: div_srn7wv
     parent: mil_7vnxht
     type: service
+    branch: army
     names: {zh: 卡斯特里亚国民军陆军, en: Kastrian National Army Land Forces}
     aliases: {zh: [国民军陆军, 卡斯特里亚陆军], en: [Kastrian Land Forces, Kastrian Army]}
     founded: "1940.05"
@@ -95,6 +96,8 @@ forces:
     state: div_srn7wv
     parent: mil_cps1mm
     type: division
+    arms: [mechanised]
+    number: 1
     names: {zh: 第 1 机械化师, en: 1st Mechanised Division}
     aliases: {zh: [国民军第一机械化师, 首都师], en: [Capital Division, 1st Mechanised Division of the National Army]}
     founded: "1940.05"
@@ -113,8 +116,8 @@ forces:
     titles:
       - {zh: "首都师（1940 年开国总统命名）", en: "The Capital Division (named by the founding president, 1940)"}
     honours:
-      - {zh: "复兴勋章二级（集体授予，1940）", en: "Order of the Revival, Second Class (conferred on the division, 1940)"}
-      - {zh: "总统荣誉证书（2045，建国日阅兵）", en: "Presidential Certificate of Honour (2045, for the founding-day parade)"}
+      - {order: ord_xscw4r, grade: second_class, years: [1940], manner: {zh: "集体授予", en: "conferred on the division"}}
+      - {order: ord_8zea3m, years: [2045], note: {zh: "建国日阅兵", en: "for the founding-day parade"}}
     equipment:
       zh: 三个机械化步兵旅、一个坦克团、一个炮兵团和一个防空营，步兵战车约三百辆、主战坦克约六十辆。
       en: Three mechanised infantry brigades, a tank regiment, an artillery regiment and an air-defence battalion, with about 300 infantry fighting vehicles and some 60 main battle tanks.
@@ -126,6 +129,8 @@ forces:
     state: div_srn7wv
     parent: mil_cps1mm
     type: division
+    arms: [mountain, infantry]
+    number: 2
     names: {zh: 第 2 山地步兵师, en: 2nd Mountain Infantry Division}
     aliases: {zh: [国民军第二山地步兵师, 克列梅拉山地师], en: [Kremela Mountain Division, 2nd Mountain Infantry Division of the National Army]}
     founded: "1941.03"
@@ -143,7 +148,7 @@ forces:
     titles:
       - {zh: "克列梅拉山地师", en: "The Kremela Mountain Division"}
     honours:
-      - {zh: "祖国功勋勋章一级（集体授予，2041，克列梅拉山区雪灾救援）", en: "Order of Merit for the Fatherland, First Class (conferred on the division, 2041, for rescue work in the Kremela snow disaster)"}
+      - {order: ord_pkr7wh, grade: first_class, years: [2041], manner: {zh: "集体授予", en: "conferred on the division"}, note: {zh: "克列梅拉山区雪灾救援", en: "for rescue work in the Kremela snow disaster"}}
     equipment:
       zh: 第 4、第 5 两个山地步兵旅和一个山地炮兵团，轻型装甲车、全地形履带车和骡马运输队，一个高山侦察营。
       en: The 4th and 5th Mountain Infantry Brigades and a mountain artillery regiment, with light armoured vehicles, tracked all-terrain carriers and mule trains, and a high-mountain reconnaissance battalion.
@@ -155,6 +160,8 @@ forces:
     state: div_srn7wv
     parent: mil_cps1mm
     type: division
+    arms: [infantry]
+    number: 3
     names: {zh: 第 3 三角洲步兵师, en: 3rd Delta Infantry Division}
     aliases: {zh: [国民军第三三角洲步兵师, 北方屏障师], en: [Northern Barrier Division, 3rd Delta Infantry Division of the National Army]}
     founded: "1948.06"
@@ -174,8 +181,8 @@ forces:
     titles:
       - {zh: "北方屏障师（2038 年总统授予的称号）", en: "The Northern Barrier Division (title granted by the President, 2038)"}
     honours:
-      - {zh: "金雕勋章（集体授予，2038，布拉什科边境封锁线）", en: "Order of the Golden Eagle (conferred on the division, 2038, for the Brashko border cordon)"}
-      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+      - {order: ord_dbxa1k, years: [2038], manner: {zh: "集体授予", en: "conferred on the division"}, note: {zh: "布拉什科边境封锁线", en: "for the Brashko border cordon"}}
+      - {order: ord_pywz26, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}}
     equipment:
       zh: 第 6 步兵旅、第 9 步兵旅和第 8 两栖步兵旅、一个炮兵团、一个工兵团和一个舟桥营，装甲运兵车约二百辆，内河巡逻艇二十余艘。
       en: The 6th and 9th Infantry Brigades and the 8th Amphibious Infantry Brigade, an artillery regiment, an engineer regiment and a bridging battalion, with about 200 armoured personnel carriers and more than twenty river patrol boats.
@@ -187,6 +194,8 @@ forces:
     state: div_srn7wv
     parent: mil_5gqf1b
     type: brigade
+    arms: [amphibious, infantry]
+    number: 8
     names: {zh: 第 8 两栖步兵旅, en: 8th Amphibious Infantry Brigade}
     aliases: {zh: [第 3 三角洲步兵师两栖步兵旅, 右岸两栖旅], en: [Right Bank Amphibious Brigade, "amphibious infantry brigade, 3rd Delta Infantry Division"]}
     founded: "1952.05"
@@ -204,8 +213,8 @@ forces:
     titles:
       - {zh: "右岸旅（布拉什科冲突以来士兵的叫法）", en: "The Right Bank Brigade (its soldiers' name for it since the Brashko Conflict)"}
     honours:
-      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
-      - {zh: "祖国功勋勋章三级（集体授予，2044，三角洲洪水中加固海堤）", en: "Order of Merit for the Fatherland, Third Class (conferred on the brigade, 2044, for shoring up the sea wall in the delta flood)"}
+      - {order: ord_pywz26, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}}
+      - {order: ord_pkr7wh, grade: third_class, years: [2044], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "三角洲洪水中加固海堤", en: "for shoring up the sea wall in the delta flood"}}
     equipment:
       zh: 三个两栖步兵营、一个内河巡逻艇大队和一个迫击炮营，两栖装甲运兵车约六十辆，内河巡逻艇和登陆艇二十余艘，水渠边的封锁线巡逻路上有十二座哨楼和一套热成像摄像头。
       en: Three amphibious infantry battalions, a river patrol-boat group and a mortar battalion, with about sixty amphibious personnel carriers, more than twenty river patrol boats and landing craft, and twelve watchtowers and a thermal camera chain along the cordon patrol road by the canals.
@@ -217,6 +226,8 @@ forces:
     state: div_srn7wv
     parent: mil_5gqf1b
     type: brigade
+    arms: [infantry]
+    number: 9
     names: {zh: 第 9 步兵旅, en: 9th Infantry Brigade}
     aliases: {zh: [日特纳封锁线旅, 国民军第九步兵旅], en: [Zhitna Cordon Brigade, 9th Infantry Brigade of the National Army]}
     founded: "2035.11"
@@ -234,8 +245,8 @@ forces:
     titles:
       - {zh: "日特纳封锁线旅（2038 年总统检阅封锁线时的称呼）", en: "The Zhitna Cordon Brigade (as the President called it on reviewing the cordon, 2038)"}
     honours:
-      - {zh: "金雕勋章（集体授予，2038，布拉什科边境封锁线）", en: "Order of the Golden Eagle (conferred on the brigade, 2038, for the Brashko border cordon)"}
-      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+      - {order: ord_dbxa1k, years: [2038], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "布拉什科边境封锁线", en: "for the Brashko border cordon"}}
+      - {order: ord_pywz26, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}}
     equipment:
       zh: 三个步兵营、一个反坦克营和一个工兵连，装甲运兵车约七十辆；日特纳口岸到奥兹瓦尔卡口岸之间十几公里的走廊两侧有壕沟、雷场标志和八座混凝土哨所，另有一个无人机侦察排。
       en: Three infantry battalions, an anti-tank battalion and an engineer company, with about seventy armoured personnel carriers; trenches, minefield markers and eight concrete posts flank the dozen kilometres of corridor between the Zhitna and Ozvarka crossings, and there is a drone reconnaissance platoon.
@@ -247,6 +258,9 @@ forces:
     state: div_srn7wv
     parent: mil_cps1mm
     type: guard
+    arms: [mechanised]
+    echelon: brigade
+    number: 1
     names: {zh: 第一近卫机械化旅, en: 1st Guards Mechanised Brigade}
     aliases: {zh: [卡斯特拉近卫旅, 格鲁沙克近卫旅], en: [Kastra Guards Brigade, Grushak Guards Brigade]}
     founded: "1940.05"
@@ -266,9 +280,9 @@ forces:
       - {zh: "近卫（1940 年开国总统授予）", en: "Guards (granted by the founding president, 1940)"}
       - {zh: "佩塔尔·格鲁沙克近卫旅（1990 年国民议会命名，开国总统诞辰一百二十五周年）", en: "Petar Grushak Guards Brigade (named by the National Assembly, 1990, on the founding president's 125th birthday)"}
     honours:
-      - {zh: "复兴勋章一级（集体授予，1940，率先起事）", en: "Order of the Revival, First Class (conferred on the brigade, 1940, for being first to rise)"}
-      - {zh: "金雕勋章（集体授予，2043，「维护首都宪法秩序」）", en: "Order of the Golden Eagle (conferred on the brigade, 2043, 'for upholding constitutional order in the capital')"}
-      - {zh: "总统荣誉证书（2048，总统第四次就职典礼）", en: "Presidential Certificate of Honour (2048, for the President's fourth inauguration)"}
+      - {order: ord_xscw4r, grade: first_class, years: [1940], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "率先起事", en: "for being first to rise"}}
+      - {order: ord_dbxa1k, years: [2043], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "「维护首都宪法秩序」", en: "'for upholding constitutional order in the capital'"}}
+      - {order: ord_8zea3m, years: [2048], note: {zh: "总统第四次就职典礼", en: "for the President's fourth inauguration"}}
     uniform:
       zh: 礼服是深绿色立领上衣，猩红色领章和胸前猩红色胸饰，金色肩穗和饰绪，白手套；大檐帽的帽墙也是猩红色。仪仗兵佩带开国时期的骑兵军刀。
       en: Dress uniform is a dark green high-collared tunic with crimson collar patches and a crimson plastron, gold epaulettes and aiguillette and white gloves; the peaked cap has a crimson band. Honour guards carry sabres of the founding era.
@@ -284,6 +298,8 @@ forces:
     state: div_srn7wv
     parent: mil_cps1mm
     type: brigade
+    arms: [armour]
+    number: 7
     names: {zh: 第 7 独立装甲旅, en: 7th Independent Armoured Brigade}
     aliases: {zh: [恰尔纳装甲旅, 国民军第七装甲旅], en: [Charna Armoured Brigade, 7th Armoured Brigade of the National Army]}
     founded: "2021.10"
@@ -299,7 +315,7 @@ forces:
     motto: {zh: "恰尔纳的钢", en: "Charna steel"}
     titles: []
     honours:
-      - {zh: "祖国功勋勋章二级（集体授予，2030，国产「恰尔纳」步兵战车定型试验）", en: "Order of Merit for the Fatherland, Second Class (conferred on the brigade, 2030, for the acceptance trials of the home-built Charna infantry fighting vehicle)"}
+      - {order: ord_pkr7wh, grade: second_class, years: [2030], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "国产「恰尔纳」步兵战车定型试验", en: "for the acceptance trials of the home-built Charna infantry fighting vehicle"}}
     equipment:
       zh: 两个坦克营、一个机械化步兵营、一个自行火炮营，主战坦克约一百二十辆，全部是恰尔纳装甲车辆厂改装升级的型号。
       en: Two tank battalions, a mechanised infantry battalion and a self-propelled artillery battalion, with about 120 main battle tanks, all rebuilt and upgraded at the Charna Armoured Vehicle Works.
@@ -311,6 +327,8 @@ forces:
     state: div_srn7wv
     parent: mil_7vnxht
     type: service
+    branch: navy
+    arms: [naval]
     names: {zh: 卡斯特里亚国民军海军, en: Kastrian National Army Navy}
     aliases: {zh: [国民军海军, 卡斯特里亚海军, 卡斯特里亚海军司令部], en: [Kastrian Navy, Kastrian Navy headquarters]}
     founded: "1940.07"
@@ -327,7 +345,7 @@ forces:
         name: {zh: "卡林·斯涅扎克", en: "Karin Snezhak"}
     motto: {zh: "太阳也照在海上", en: "The sun shines on the sea as well"}
     honours:
-      - {zh: "祖国功勋勋章二级（集体授予，2040，海军建军一百周年）", en: "Order of Merit for the Fatherland, Second Class (conferred on the Navy, 2040, on its centenary)"}
+      - {order: ord_pkr7wh, grade: second_class, years: [2040], manner: {zh: "集体授予", en: "conferred on the Navy"}, note: {zh: "海军建军一百周年", en: "on its centenary"}}
     ranks:
       - {zh: 海军少尉, en: Sub-Lieutenant}
       - {zh: 海军中尉, en: Lieutenant (Navy)}
@@ -352,6 +370,7 @@ forces:
     state: div_srn7wv
     parent: mil_kbnna9
     type: fleet
+    arms: [coastal]
     names: {zh: 东海岸舰队, en: East Coast Fleet}
     aliases: {zh: [卡斯特里亚东海岸舰队, 国民军东海岸舰队], en: [Kastrian East Coast Fleet]}
     founded: "1940.07"
@@ -380,6 +399,7 @@ forces:
     state: div_srn7wv
     parent: mil_tsq94b
     type: garrison
+    arms: [naval]
     names: {zh: 列维纳海军基地司令部, en: Levina Naval Base Command}
     aliases: {zh: [列维纳海军基地守备司令部, 列维纳基地司令部], en: [Levina Naval Garrison, Levina Base Command]}
     founded: "1940.07"
@@ -397,7 +417,7 @@ forces:
     motto: {zh: "灯塔不熄，港门不开", en: "The lighthouse never dark, the harbour gate never open"}
     titles: []
     honours:
-      - {zh: "祖国功勋勋章四级（集体授予，2040，海军建军一百周年）", en: "Order of Merit for the Fatherland, Fourth Class (conferred on the command, 2040, on the Navy's centenary)"}
+      - {order: ord_pkr7wh, grade: fourth_class, years: [2040], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "海军建军一百周年", en: "on the Navy's centenary"}}
     equipment:
       zh: 一个海军警卫营、一个港口防御分队（拖曳式水栅、蛙人巡逻和两艘港口巡逻艇）、海军军械库和列维纳海岸雷达站的守备，以及河口灯塔。
       en: A naval guard battalion, a harbour defence unit (towed booms, diver patrols and two harbour launches), the guard of the naval armoury and the Levina coastal radar station, and the estuary lighthouse.
@@ -409,6 +429,7 @@ forces:
     state: div_srn7wv
     parent: mil_kbnna9
     type: command
+    arms: [coastal]
     names: {zh: 海岸防卫司令部, en: Coastal Defence Command}
     aliases: {zh: [国民军海岸防卫司令部, 卡斯特里亚海岸防卫司令部], en: [National Army Coastal Defence Command]}
     founded: "2036.04"
@@ -437,6 +458,8 @@ forces:
     state: div_srn7wv
     parent: mil_7vnxht
     type: service
+    branch: air_force
+    arms: [air]
     names: {zh: 卡斯特里亚国民军空军, en: Kastrian National Army Air Force}
     aliases: {zh: [国民军空军, 卡斯特里亚空军], en: [Kastrian Air Force]}
     founded: "1946.09"
@@ -467,6 +490,7 @@ forces:
     state: div_srn7wv
     parent: mil_pqz8m9
     type: air_command
+    arms: [air]
     names: {zh: 空军作战航空司令部, en: Air Force Combat Aviation Command}
     aliases: {zh: [作战航空司令部, 卡斯特里亚作战航空司令部], en: [Combat Aviation Command, Kastrian Combat Aviation Command]}
     founded: "2028.03"
@@ -493,6 +517,7 @@ forces:
     state: div_srn7wv
     parent: mil_pqz8m9
     type: air_command
+    arms: [drone, air_defence, air]
     names: {zh: 空军防空和无人机司令部, en: Air Force Air Defence and Drone Command}
     aliases: {zh: [防空和无人机司令部, 卡斯特里亚防空和无人机司令部], en: [Air Defence and Drone Command, Kastrian Air Defence and Drone Command]}
     founded: "2041.01"
@@ -508,7 +533,7 @@ forces:
     motto: {zh: "看见一切", en: "See everything"}
     titles: []
     honours:
-      - {zh: "金雕勋章（集体授予，2042，察尔塔无人机侦察）", en: "Order of the Golden Eagle (conferred on the command, 2042, for drone reconnaissance over Tsarta)"}
+      - {order: ord_dbxa1k, years: [2042], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "察尔塔无人机侦察", en: "for drone reconnaissance over Tsarta"}}
     equipment:
       zh: 首都防空团（卡斯特拉防空导弹阵地是它的第二营）、两套中远程防空导弹系统、东部雷达营的克列梅拉山脊雷达站，第五无人机侦察中队等三个无人机中队，无人机和雷达全部从中国购买。
       en: The Capital Air Defence Regiment (the Kastra Air Defence Site is its 2nd Battalion), two medium- and long-range air-defence systems, the Eastern Radar Battalion's Kremela Ridge radar station and three drone squadrons including the 5th Reconnaissance Drone Squadron; all drones and radars bought from China.
@@ -519,6 +544,8 @@ forces:
   - id: mil_4nk54x
     state: div_srn7wv
     type: special
+    branch: special_forces
+    arms: [security]
     names: {zh: 国家安全总局特勤部队, en: State Security Special Forces}
     aliases: {zh: [特勤部队, 卡斯特里亚特勤部队, 国家安全总局特勤部队司令部], en: [Kastrian Special Forces, State Security Special Forces headquarters]}
     founded: "2019.09"
@@ -540,8 +567,8 @@ forces:
     motto: {zh: "宪法秩序高于一切", en: "The constitutional order above all"}
     titles: []
     honours:
-      - {zh: "金雕勋章（集体授予，2041，察尔塔紧急状态）", en: "Order of the Golden Eagle (conferred on the force, 2041, for the Tsarta emergency)"}
-      - {zh: "国家安全功绩奖章（集体授予，2043，「白色星期日」）", en: "State Security Medal of Merit (conferred on the force, 2043, for 'White Sunday')"}
+      - {order: ord_dbxa1k, years: [2041], manner: {zh: "集体授予", en: "conferred on the force"}, note: {zh: "察尔塔紧急状态", en: "for the Tsarta emergency"}}
+      - {order: ord_2yyw4m, years: [2043], manner: {zh: "集体授予", en: "conferred on the force"}, note: {zh: "「白色星期日」", en: "for 'White Sunday'"}}
     ranks:
       - {zh: 国家安全总局少尉, en: Second Lieutenant of State Security}
       - {zh: 国家安全总局中尉, en: Lieutenant of State Security}
@@ -567,6 +594,7 @@ forces:
     state: div_srn7wv
     parent: mil_4nk54x
     type: special
+    number: 1
     names: {zh: 特勤部队第一支队, en: 1st Detachment of the Special Forces}
     aliases: {zh: [国家安全总局特勤部队第一支队, 特勤第一支队], en: [1st Special Forces Detachment, 1st Detachment of the State Security Special Forces]}
     founded: "2019.09"
@@ -585,7 +613,7 @@ forces:
     titles:
       - {zh: "黑贝雷（首都居民对它的称呼）", en: "The Black Berets (as the capital's residents call it)"}
     honours:
-      - {zh: "国家安全功绩奖章（集体嘉奖，2043）", en: "State Security Medal of Merit (unit citation, 2043)"}
+      - {order: ord_2yyw4m, years: [2043], manner: {zh: "集体嘉奖", en: "unit citation"}}
     equipment:
       zh: 四个突击大队、一个狙击中队、一个排爆中队、一个防暴大队和一个技术侦察中队，装甲车和防暴车各约四十辆。
       en: Four assault groups, a sniper company, a bomb-disposal company, a riot-control group and a technical surveillance company, with about forty armoured cars and forty riot vehicles.
@@ -597,6 +625,7 @@ forces:
     state: div_srn7wv
     parent: mil_4nk54x
     type: special
+    number: 2
     names: {zh: 特勤部队第二支队, en: 2nd Detachment of the Special Forces}
     aliases: {zh: [国家安全总局特勤部队第二支队, 特勤第二支队], en: [2nd Special Forces Detachment, 2nd Detachment of the State Security Special Forces]}
     founded: "2019.09"
@@ -617,7 +646,7 @@ forces:
     titles:
       - {zh: "档案馆的看门人（特勤部队内部的叫法）", en: "The Archive's Doorkeepers (the Special Forces' own name for it)"}
     honours:
-      - {zh: "国家安全功绩奖章（集体嘉奖，2041，克列梅拉山区雪灾中保住数据中心供电）", en: "State Security Medal of Merit (unit citation, 2041, for keeping the data centre powered through the Kremela snow disaster)"}
+      - {order: ord_2yyw4m, years: [2041], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "克列梅拉山区雪灾中保住数据中心供电", en: "for keeping the data centre powered through the Kremela snow disaster"}}
     equipment:
       zh: 三个警卫大队、一个山地巡逻中队和一个技术安全中队，装甲车约二十辆，隧道口的闸门、周界雷达和热成像摄像头，雪地车和越野车。
       en: Three guard groups, a mountain patrol company and a technical security company, with about twenty armoured cars, the gates at the tunnel mouth, perimeter radar and thermal cameras, snowmobiles and off-road vehicles.
@@ -629,6 +658,7 @@ forces:
     state: div_srn7wv
     parent: mil_4nk54x
     type: command
+    branch: joint
     names: {zh: 察尔塔紧急状态联合部队, en: Tsarta Emergency Joint Force}
     aliases: {zh: [察尔塔联合部队, 察尔塔紧急状态联合部队司令部], en: [Tsarta Joint Force, Tsarta Emergency Joint Force headquarters]}
     founded: "2040.03"
@@ -649,8 +679,8 @@ forces:
     titles:
       - {zh: "宪法秩序守护者（2045 年总统授予的称号）", en: "Guardian of the Constitutional Order (title granted by the President, 2045)"}
     honours:
-      - {zh: "金雕勋章（集体授予，2042）", en: "Order of the Golden Eagle (conferred on the force, 2042)"}
-      - {zh: "国家安全功绩奖章（集体嘉奖，2044）", en: "State Security Medal of Merit (unit citation, 2044)"}
+      - {order: ord_dbxa1k, years: [2042], manner: {zh: "集体授予", en: "conferred on the force"}}
+      - {order: ord_2yyw4m, years: [2044], manner: {zh: "集体嘉奖", en: "unit citation"}}
     equipment:
       zh: 特勤部队第三支队（首府三个城区）、察尔塔轮换营（姆塔希和明多里两县）、阿赫塔里河谷地段，察尔塔东口、西北和阿赫塔里河谷三个检查站，察尔塔临时羁押中心的警卫，空军第五无人机侦察中队提供空中侦察。
       en: The 3rd Detachment of the Special Forces (the regional capital's three urban districts), the Tsarta Rotation Battalion (Mtashi and Mindori counties) and the Akhtari Valley Sector, the three checkpoints at Tsarta East Gate, Tsarta North-West and the Akhtari valley, the guard of the Tsarta Temporary Holding Centre, and air reconnaissance from the Air Force's 5th Reconnaissance Drone Squadron.
@@ -662,6 +692,8 @@ forces:
     state: div_srn7wv
     parent: mil_c58nm9
     type: special
+    branch: special_forces
+    number: 3
     names: {zh: 特勤部队第三支队, en: 3rd Detachment of the Special Forces}
     aliases: {zh: [国家安全总局特勤部队第三支队, 特勤第三支队], en: [3rd Special Forces Detachment, 3rd Detachment of the State Security Special Forces]}
     founded: "2019.09"
@@ -679,8 +711,8 @@ forces:
     motto: {zh: "十点以后，街是我们的", en: "After ten, the streets are ours"}
     titles: []
     honours:
-      - {zh: "金雕勋章（集体授予，2041，察尔塔紧急状态）", en: "Order of the Golden Eagle (conferred on the detachment, 2041, for the Tsarta emergency)"}
-      - {zh: "国家安全功绩奖章（集体嘉奖，2046）", en: "State Security Medal of Merit (unit citation, 2046)"}
+      - {order: ord_dbxa1k, years: [2041], manner: {zh: "集体授予", en: "conferred on the detachment"}, note: {zh: "察尔塔紧急状态", en: "for the Tsarta emergency"}}
+      - {order: ord_2yyw4m, years: [2046], manner: {zh: "集体嘉奖", en: "unit citation"}}
     equipment:
       zh: 一个巡逻大队（三个中队）、一个突击大队、一个技术侦察中队和临时羁押中心的警卫队，装甲车和防暴车约六十辆；察尔塔公共安全监控中心的摄像头画面直接接到它的值班室。
       en: A patrol group of three companies, an assault group, a technical surveillance company and the guard of the holding centre, with about sixty armoured cars and riot vehicles; the camera feeds of the Tsarta Public Security Monitoring Centre run straight to its duty room.
@@ -692,6 +724,9 @@ forces:
     state: div_srn7wv
     parent: mil_c58nm9
     type: battalion
+    branch: army
+    arms: [infantry]
+    charge: eagle
     names: {zh: 察尔塔轮换营, en: Tsarta Rotation Battalion}
     aliases: {zh: [陆军察尔塔轮换营, 察尔塔陆军轮换营], en: [Army Rotation Battalion in Tsarta, Tsarta Army Battalion]}
     founded: "2040.03"
@@ -767,8 +802,8 @@ forces:
         name: {zh: "维特克·图列克", en: "Vitek Turek"}
     motto: {zh: "界碑在脚下，也在心里", en: "The boundary stone is underfoot, and in the heart"}
     honours:
-      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
-      - {zh: "金雕勋章（集体授予，2045，建立北部边境电子围栏）", en: "Order of the Golden Eagle (conferred on the force, 2045, for the northern border electronic fence)"}
+      - {order: ord_pywz26, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}}
+      - {order: ord_dbxa1k, years: [2045], manner: {zh: "集体授予", en: "conferred on the force"}, note: {zh: "建立北部边境电子围栏", en: "for the northern border electronic fence"}}
     uniform:
       zh: 国民军的深绿色常服，但大檐帽的帽顶是翠绿色，帽徽的太阳下面多一块界碑；野战时戴翠绿色贝雷帽。
       en: The National Army's dark green service uniform, but with an emerald-green crown to the peaked cap and a boundary stone beneath the sun on the cap badge; an emerald-green beret in the field.
@@ -833,7 +868,7 @@ forces:
     motto: {zh: "布拉什科就在对岸", en: "Brashko is just across the water"}
     titles: []
     honours:
-      - {zh: "布拉什科冲突服役奖章（集体嘉奖，2036）", en: "Brashko Conflict Service Medal (unit citation, 2036)"}
+      - {order: ord_pywz26, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}}
     equipment:
       zh: 日特纳和奥兹瓦尔卡两个口岸的检查站、一百二十公里电子围栏和监控摄像头、一个内河巡逻艇大队和一个无人机巡逻中队。
       en: The checkpoints at the Zhitna and Ozvarka crossings, 120 km of electronic fence and cameras, a river patrol-boat group and a drone patrol squadron.
@@ -845,6 +880,8 @@ forces:
     state: div_srn7wv
     parent: mil_fmjgk8
     type: coast_guard
+    branch: border_guard
+    arms: [border]
     names: {zh: 海岸边防大队, en: Coastal Border Group}
     aliases: {zh: [边防部队海岸边防大队], en: [Coastal Border Group of the Border Troops]}
     founded: "1952.05"

@@ -15,6 +15,8 @@ forces:
     state: div_mxk885
     parent: mil_dn27tx
     type: brigade
+    arms: [mechanised]
+    number: 7
     names: {zh: "联邦国防军陆军第 7 机械化旅", en: "7th Mechanised Brigade"}
     aliases: {zh: ["第 7 机械化旅", "陆军第 7 机械化旅"], en: ["7th Mechanised Brigade of the Federal Army"]}
     founded: "1971"
@@ -30,7 +32,7 @@ forces:
         name: {zh: "兹拉塔·库皮尼奇", en: "Zlata Kupinich"}
     motto: {zh: "先到河谷，再回家", en: "The valley first, then home"}
     honours:
-      - {zh: "谷地战争服役章旗带（2021，全旅参加谷地战争，率先进入下谷）", en: "Valley War Service Medal streamer (2021; the whole brigade fought in the Valley War and was first into the Lower Valley)"}
+      - {order: ord_7ht9qh, years: [2021], manner: {zh: "旗带", en: streamer}, note: {zh: "全旅参加谷地战争，率先进入下谷", en: "the whole brigade fought in the Valley War and was first into the Lower Valley"}}
     equipment:
       zh: "第 1、第 2、第 3 三个机械化步兵营，一个侦察连、一个工兵连和一个无人机连，轮式装甲车和步兵战车约九十辆，迫击炮十八门。"
       en: "The 1st, 2nd and 3rd Mechanised Infantry Battalions, a reconnaissance company, an engineer company and a drone company, with about ninety wheeled armoured vehicles and infantry fighting vehicles and eighteen mortars."
@@ -42,6 +44,8 @@ forces:
     state: div_mxk885
     parent: mil_dn27tx
     type: brigade
+    arms: [mechanised]
+    number: 11
     names: {zh: "联邦国防军陆军第 11 机械化旅", en: "11th Mechanised Brigade"}
     aliases: {zh: ["第 11 机械化旅", "陆军第 11 机械化旅"], en: ["11th Mechanised Brigade of the Federal Army"]}
     founded: "1972"
@@ -67,6 +71,8 @@ forces:
     state: div_mxk885
     parent: mil_dn27tx
     type: regiment
+    arms: [artillery]
+    number: 1
     names: {zh: "联邦国防军陆军第 1 炮兵团", en: "1st Artillery Regiment"}
     aliases: {zh: ["第 1 步兵师第 1 炮兵团", "陆军第 1 炮兵团"], en: ["1st Artillery Regiment of the Federal Army"]}
     founded: "1971"
@@ -90,6 +96,7 @@ forces:
     state: div_mxk885
     parent: mil_ma26cv
     type: regiment
+    arms: [training]
     names: {zh: "陆军训练司令部新兵训练团", en: "Recruit Training Regiment"}
     aliases: {zh: ["新兵训练团", "陆军新兵训练团"], en: ["Army Recruit Training Regiment"]}
     founded: "1983"
@@ -113,6 +120,7 @@ forces:
     state: div_mxk885
     parent: mil_ma26cv
     type: other
+    arms: [training]
     names: {zh: "陆军训练司令部士官学校", en: "Army NCO School"}
     aliases: {zh: ["陆军士官学校", "联邦陆军士官学校"], en: ["NCO School of the Army Training Command"]}
     founded: "1983"
@@ -137,6 +145,7 @@ forces:
     state: div_mxk885
     parent: mil_wdy7sh
     type: other
+    arms: [air]
     names: {zh: "第一战斗机联队飞行大队", en: "Flying Group of the 1st Fighter Wing"}
     aliases: {zh: ["第一战斗机联队飞行大队", "德雷日察飞行大队"], en: ["1st Fighter Wing Flying Group", "Drezhitsa Flying Group"]}
     founded: "1972"
@@ -160,6 +169,7 @@ forces:
     state: div_mxk885
     parent: mil_wdy7sh
     type: other
+    arms: [air]
     names: {zh: "德雷日察空军基地大队", en: "Drezhitsa Air Base Group"}
     aliases: {zh: ["德雷日察空军基地勤务大队", "第一战斗机联队基地大队"], en: ["Drezhitsa Base Group", "1st Fighter Wing Base Group"]}
     founded: "1972"
@@ -184,6 +194,7 @@ forces:
     state: div_mxk885
     parent: mil_qg5r31
     type: other
+    arms: [air_defence, air]
     names: {zh: "空军雷达大队", en: "Radar Group"}
     aliases: {zh: ["联邦空军雷达大队", "防空和雷达司令部雷达大队"], en: ["Radar Group of the Federal Air Force"]}
     founded: "1986"
@@ -208,6 +219,7 @@ forces:
     state: div_mxk885
     parent: mil_qg5r31
     type: other
+    arms: [missile, air_defence, air]
     names: {zh: "空军防空导弹大队", en: "Air Defence Missile Group"}
     aliases: {zh: ["联邦空军防空导弹大队", "防空和雷达司令部防空导弹大队"], en: ["Air Defence Missile Group of the Federal Air Force"]}
     founded: "1986"
@@ -232,6 +244,8 @@ forces:
     state: div_mxk885
     parent: mil_vcq275
     type: battalion
+    branch: army
+    arms: [guard]
     names: {zh: "南塔拉什驻军营", en: "South Talash Garrison Battalion"}
     aliases: {zh: ["南塔拉什殖民地驻军营", "佐瓦里驻军营"], en: ["South Talash Colony Garrison Battalion", "Zovari Garrison Battalion"]}
     founded: "1972"
@@ -257,6 +271,8 @@ forces:
     state: div_mxk885
     parent: mil_vcq275
     type: guard
+    arms: [coastal]
+    charge: anchor
     names: {zh: "总督府和港口警卫队", en: "Residence and Harbour Guard Detachment"}
     aliases: {zh: ["南塔拉什总督府警卫队", "总督府警卫连"], en: ["Governor's Residence Guard Company", "South Talash Residence and Harbour Guard"]}
     founded: "2037.03"
@@ -431,6 +447,8 @@ forces:
     state: div_mxk885
     parent: mil_h2tne9
     type: battalion
+    arms: [guard]
+    number: 1
     names: {zh: "下谷检查站警备团第 1 检查站营", en: "1st Checkpoint Battalion"}
     aliases: {zh: ["第 1 检查站营", "尼日多尔检查站营"], en: ["1st Checkpoint Battalion of the Lower Valley Checkpoint Regiment", "Nizhdol Checkpoint Battalion"]}
     founded: "2021.03"
@@ -455,6 +473,8 @@ forces:
     state: div_mxk885
     parent: mil_tfs18e
     type: other
+    arms: [security]
+    charge: swords
     names: {zh: "尼日多尔南路检查站连", en: "Nizhdol South Road Checkpoint Company"}
     aliases: {zh: ["南路检查站连", "第 1 检查站营南路连"], en: ["South Road Checkpoint Company"]}
     founded: "2021.03"
@@ -479,6 +499,8 @@ forces:
     state: div_mxk885
     parent: mil_tfs18e
     type: other
+    arms: [security]
+    charge: oak
     names: {zh: "尼日多尔北路检查站连", en: "Nizhdol North Road Checkpoint Company"}
     aliases: {zh: ["第 1 检查站营北路连", "尼日多尔北路连"], en: ["North Road Checkpoint Company of Nizhdol"]}
     founded: "2021.03"
@@ -503,6 +525,8 @@ forces:
     state: div_mxk885
     parent: mil_h2tne9
     type: battalion
+    arms: [guard]
+    number: 2
     names: {zh: "下谷检查站警备团第 2 检查站营", en: "2nd Checkpoint Battalion"}
     aliases: {zh: ["第 2 检查站营", "普雷韦斯检查站营"], en: ["2nd Checkpoint Battalion of the Lower Valley Checkpoint Regiment", "Preves Checkpoint Battalion"]}
     founded: "2021.03"
@@ -527,6 +551,8 @@ forces:
     state: div_mxk885
     parent: mil_0xzne3
     type: other
+    arms: [security]
+    charge: spearhead
     names: {zh: "普雷韦斯东路检查站连", en: "Preves East Road Checkpoint Company"}
     aliases: {zh: ["东路检查站连", "第 2 检查站营东路连"], en: ["East Road Checkpoint Company"]}
     founded: "2021.03"
@@ -551,6 +577,8 @@ forces:
     state: div_mxk885
     parent: mil_0xzne3
     type: other
+    arms: [security]
+    charge: swords
     names: {zh: "普雷韦斯西路检查站连", en: "Preves West Road Checkpoint Company"}
     aliases: {zh: ["西路检查站连", "第 2 检查站营西路连"], en: ["West Road Checkpoint Company"]}
     founded: "2021.03"
@@ -575,6 +603,7 @@ forces:
     state: div_mxk885
     parent: mil_mrwjty
     type: gendarmerie
+    arms: [guard]
     names: {zh: "普雷韦斯定居点警备队", en: "Preves Settlement Guard Detachment"}
     aliases: {zh: ["定居点警备营普雷韦斯队", "普雷韦斯警备队"], en: ["Preves Detachment of the Settlement Guard Battalion"]}
     founded: "2024"
@@ -600,6 +629,7 @@ forces:
     state: div_mxk885
     parent: mil_mrwjty
     type: gendarmerie
+    arms: [guard]
     names: {zh: "尼日多尔定居点警备队", en: "Nizhdol Settlement Guard Detachment"}
     aliases: {zh: ["定居点警备营尼日多尔队", "尼日多尔警备队"], en: ["Nizhdol Detachment of the Settlement Guard Battalion"]}
     founded: "2024"

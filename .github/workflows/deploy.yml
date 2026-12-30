@@ -71,7 +71,15 @@ jobs:
       - name: Lint the cards
         run: python pipeline/build.py --lint
 
+      # M314: the known debt (world/registry/debt-ceiling.yaml) may not have grown since the commit this push builds
+      # upon; verify.py compares with DEBT_BASE (a push's first commit, or a branch with no history here, has none)
+      - name: Fetch the commit before, for the debt ratchet
+        if: github.event.before != '' && github.event.before != '0000000000000000000000000000000000000000'
+        run: git fetch --depth=1 origin ${{ github.event.before }} || true
+
       - name: Check map data
+        env:
+          DEBT_BASE: ${{ github.event.before }}
         run: python pipeline/verify.py
 
       # M313: every card just built held to its kind's definition; M312: every reader of the site run over every card

@@ -14,6 +14,8 @@ forces:
     state: div_mxk885
     parent: mil_zs3p7v
     type: brigade
+    arms: [mechanised]
+    number: 3
     names: {zh: "联邦国防军陆军第 3 机械化旅", en: "3rd Mechanised Brigade"}
     aliases: {zh: ["联邦国防军陆军第 3 步兵师第 3 机械化旅", "第 3 机械化旅"], en: ["3rd Mechanised Brigade, 3rd Infantry Division, Federal Army", "3rd Mechanised Brigade of the Federal Army"]}
     founded: "1974"
@@ -38,6 +40,8 @@ forces:
     state: div_mxk885
     parent: mil_zs3p7v
     type: brigade
+    arms: [mechanised]
+    number: 5
     names: {zh: "联邦国防军陆军第 5 机械化旅", en: "5th Mechanised Brigade of the Federal Army"}
     aliases: {zh: ["联邦国防军陆军第 3 步兵师第 5 机械化旅", "利斯特万机械化旅"], en: ["5th Mechanised Brigade, 3rd Infantry Division, Federal Army", "5th Mechanised Brigade, Federal Army", "Listvan Mechanised Brigade"]}
     founded: "1974"
@@ -62,6 +66,8 @@ forces:
     state: div_mxk885
     parent: mil_zs3p7v
     type: brigade
+    arms: [infantry]
+    number: 9
     names: {zh: "联邦国防军陆军第 9 步兵旅", en: "9th Infantry Brigade of the Federal Army"}
     aliases: {zh: ["联邦国防军陆军第 3 步兵师第 9 步兵旅", "鲁萨尔斯克步兵旅"], en: ["9th Infantry Brigade, 3rd Infantry Division, Federal Army", "9th Infantry Brigade, Federal Army", "Rusalsk Infantry Brigade"]}
     founded: "1975"
@@ -75,7 +81,7 @@ forces:
         name: {zh: "玛格达列娜·斯涅日奇", en: "Magdalena Snezhich"}
     motto: {zh: "留下来的人", en: "Those who stayed"}
     honours:
-      - {zh: "联邦国防军荣誉十字银质（集体授予，2036，布拉什科冲突中守住乌兹达尔北部）", en: "Federal Defence Force Cross of Honour in Silver (conferred on the brigade, 2036, for holding northern Uzdal in the Brashko Conflict)"}
+      - {order: ord_8k7m6a, grade: silver, years: [2036], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "布拉什科冲突中守住乌兹达尔北部", en: "for holding northern Uzdal in the Brashko Conflict"}}
     equipment:
       zh: "第 22、第 23 两个步兵营，一个新兵连、一个迫击炮连和两个反坦克导弹排，轮式装甲车约三十辆，其余是卡车；梅贾海岸地段的监视雷达由旅里的人操作。"
       en: "The 22nd and 23rd Infantry Battalions, a recruit company, a mortar company and two anti-tank missile platoons, with about thirty wheeled armoured vehicles and otherwise lorries; the brigade also mans the surveillance radar of the Mezha Coastal Sector."
@@ -87,6 +93,8 @@ forces:
     state: div_mxk885
     parent: mil_3nga8e
     type: brigade
+    arms: [mountain, infantry]
+    number: 5
     names: {zh: "联邦国防军陆军第 5 山地步兵旅", en: "5th Mountain Infantry Brigade of the Federal Army"}
     aliases: {zh: ["联邦国防军陆军第 3 山地步兵师第 5 山地步兵旅", "哈伊达尔山地步兵旅"], en: ["5th Mountain Infantry Brigade, 3rd Mountain Infantry Division, Federal Army", "5th Mountain Infantry Brigade, Federal Army", "Haydar Mountain Infantry Brigade"]}
     founded: "1981"
@@ -110,6 +118,8 @@ forces:
     state: div_mxk885
     parent: mil_z9zhwt
     type: division
+    arms: [infantry]
+    number: 2
     names: {zh: "联邦国防军陆军第 2 步兵师", en: "2nd Infantry Division of the Federal Army"}
     aliases: {zh: ["联邦国防军第 2 步兵师", "维塞尔纳骨干师"], en: ["2nd Infantry Division (Vania)", "Veselna Cadre Division"]}
     founded: "1973"
@@ -133,6 +143,8 @@ forces:
     state: div_mxk885
     parent: mil_z9zhwt
     type: division
+    arms: [mountain, infantry]
+    number: 1
     names: {zh: "联邦国防军陆军第 1 山地步兵师", en: "1st Mountain Infantry Division"}
     aliases: {zh: ["联邦国防军陆军第 1 山地师", "鲁达诺夫骨干师"], en: ["1st Mountain Infantry Division of the Federal Army", "Rudanov Cadre Division"]}
     founded: "1973"
@@ -150,12 +162,14 @@ forces:
       en: "Division headquarters, three skeleton brigade staffs, a reserve winter training team and three mountain equipment stores holding skis, snow carriers, light mortars and enough pack-saddles for ten thousand men; the mules would be requisitioned from highland farmers in war."
     notes:
       zh: "第 1 山地步兵师是陆军最早的山地师，1973 年在戈尔纳瓦高原组建，第 2、第 3 山地步兵师的骨干都从它分出去。1996 年裁军时它转为预备役骨干师，师部迁到鲁达诺夫，第 1、第 2、第 3 山地步兵旅只保留番号和军旗，所以现役山地步兵旅的番号从第 4 起。三个旅名下依次是第 4 至第 6、第 7 至第 9、第 10 至第 12 山地步兵营；最老的第 1、第 2、第 3 营当年划给了现役的第 4 旅。平时师里约六百人，管高原各省预备役人员的登记、冬训和三座高山装备库；战时三个旅由当地的矿工、伐木工和牧人编成，他们在本村就近报到。每年二月师里召集一批预备役人员上戈尔纳瓦高原冬季训练场住十天，睡自己挖的雪洞。省政府拒缴联邦税的那几年，有议员担心高原的预备役人员不会应召，师里照常发通知，到场的人数同往年一样。"
-      en: "The 1st Mountain Infantry Division is the Army's oldest mountain division, raised on the Gornava Highlands in 1973; the 2nd and 3rd Mountain Infantry Divisions were both built round men taken from it. In the cuts of 1996 it became a reserve cadre division, its headquarters moved to Rudanov, and the 1st, 2nd and 3rd Mountain Infantry Brigades kept only their numbers and colours, which is why the active mountain brigades begin at the 4th. On their rolls are the 4th to 6th, 7th to 9th and 10th to 12th Mountain Infantry Battalions in turn; the oldest three, the 1st, 2nd and 3rd, went to the active 4th Brigade. In peacetime some 600 people keep the rolls of the highland reservists, run their winter training and look after three mountain equipment stores; in war the three brigades would be formed from the local miners, foresters and herders, who report in their own villages. Every February the division calls a batch of them up to the Gornava Plateau Winter Training Area for ten days, where they sleep in snow holes they dig themselves. In the years when the province stopped paying federal taxes some deputies feared that the highland reservists would not answer a call-up; the division sent out its notices as usual, and as many came as in any other year."
+      en: "The 1st Mountain Infantry Division is the Army's oldest mountain division, raised on the Gornava Highlands in 1973; the 2nd and 3rd Mountain Infantry Divisions were both built round men taken from it. In the cuts of 1996 it became a reserve cadre division, its headquarters moved to Rudanov, and the 1st, 2nd and 3rd Mountain Infantry Brigades kept only their numbers and colours, which is why the active mountain brigades begin at the 4th. On their rolls are the 4th to 6th, 7th to 9th and 10th to 12th Mountain Infantry Battalions in turn; the oldest three, the 1st, 2nd and 3rd, went to the active 4th Brigade. In peacetime some {{force.strength}} people keep the rolls of the highland reservists, run their winter training and look after three mountain equipment stores; in war the three brigades would be formed from the local miners, foresters and herders, who report in their own villages. Every February the division calls a batch of them up to the Gornava Plateau Winter Training Area for ten days, where they sleep in snow holes they dig themselves. In the years when the province stopped paying federal taxes some deputies feared that the highland reservists would not answer a call-up; the division sent out its notices as usual, and as many came as in any other year."
 
   - id: mil_6d1fv3
     state: div_mxk885
     parent: mil_rqgrde
     type: flotilla
+    arms: [coastal]
+    number: 1
     names: {zh: "联邦海军近海舰队第 1 护卫舰支队", en: "1st Frigate Squadron of the Coastal Fleet"}
     aliases: {zh: ["联邦国防军海军近海舰队第 1 护卫舰支队", "近海舰队第 1 护卫舰支队"], en: ["1st Frigate Squadron, Coastal Fleet, Federal Navy", "1st Frigate Squadron, Coastal Fleet"]}
     founded: "1971"
@@ -180,6 +194,8 @@ forces:
     state: div_mxk885
     parent: mil_rqgrde
     type: flotilla
+    arms: [coastal]
+    number: 2
     names: {zh: "联邦海军近海舰队第 2 巡逻艇支队", en: "2nd Patrol Boat Squadron of the Coastal Fleet"}
     aliases: {zh: ["联邦国防军海军近海舰队第 2 巡逻艇支队", "近海舰队第 2 巡逻艇支队"], en: ["2nd Patrol Boat Squadron, Coastal Fleet, Federal Navy", "2nd Patrol Boat Squadron, Coastal Fleet"]}
     founded: "1971"
@@ -204,6 +220,8 @@ forces:
     state: div_mxk885
     parent: mil_rqgrde
     type: flotilla
+    arms: [submarine, coastal]
+    charge: anchor
     names: {zh: "联邦海军近海舰队潜艇支队", en: "Submarine Squadron of the Coastal Fleet"}
     aliases: {zh: ["联邦国防军海军近海舰队潜艇支队", "近海舰队潜艇支队"], en: ["Vanian Submarine Squadron", "Submarine Squadron of the Federal Navy"]}
     founded: "1978"
@@ -228,6 +246,7 @@ forces:
     state: div_mxk885
     parent: mil_rqgrde
     type: flotilla
+    arms: [missile, coastal]
     names: {zh: "联邦海军近海舰队导弹艇支队", en: "Missile Boat Squadron of the Coastal Fleet"}
     aliases: {zh: ["联邦国防军海军近海舰队导弹艇支队", "近海舰队导弹艇支队"], en: ["Vanian Missile Boat Squadron", "Missile Boat Squadron of the Federal Navy"]}
     founded: "1984"
@@ -252,6 +271,8 @@ forces:
     state: div_mxk885
     parent: mil_wwf4vs
     type: battalion
+    arms: [special]
+    number: 2
     names: {zh: "特种作战司令部第 2 特种作战营", en: "2nd Special Operations Battalion (Vania)"}
     aliases: {zh: ["联邦国防军特种作战司令部第 2 特种作战营", "瓦尼亚第 2 特种作战营"], en: ["2nd Special Operations Battalion of the Federal Armed Forces", "2nd Special Operations Battalion, Federal Special Operations Command"]}
     founded: "2009"
@@ -275,6 +296,8 @@ forces:
     state: div_mxk885
     parent: mil_z9zhwt
     type: regiment
+    arms: [air, helicopter]
+    number: 4
     names: {zh: "联邦国防军陆军航空兵第 4 团", en: "4th Army Aviation Regiment"}
     aliases: {zh: ["联邦国防军陆军第 4 陆航团", "第四陆航团", "陆军航空兵第四团"], en: ["4th Army Aviation Regiment, Federal Army", "Army Aviation Regiment of the Federal Army"]}
     founded: "1996"

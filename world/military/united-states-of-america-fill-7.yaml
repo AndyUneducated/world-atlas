@@ -35,6 +35,8 @@ forces:
     state: "country:US"
     parent: mil_m4ecx2
     type: fleet
+    branch: navy
+    number: 6
     names: {zh: "美国第 6 舰队", en: "United States Sixth Fleet"}
     aliases: {zh: ["第 6 舰队"], en: ["Sixth Fleet", "US 6th Fleet"]}
     founded: "1950.02"
@@ -64,6 +66,8 @@ forces:
     state: "country:US"
     parent: mil_zh5z67
     type: flotilla
+    arms: [submarine]
+    number: 8
     names: {zh: "美国海军第 8 潜艇大队", en: "Submarine Group 8"}
     aliases: {zh: ["第 8 潜艇大队"], en: ["SUBGRU 8"]}
     founded: "1967.07"
@@ -87,6 +91,7 @@ forces:
     state: "country:US"
     parent: mil_zh5z67
     type: flotilla
+    number: 60
     names: {zh: "美国海军第 60 驱逐舰中队（第 65 特混舰队）", en: "Destroyer Squadron 60 (Task Force 65)"}
     aliases: {zh: ["第 60 驱逐舰中队", "第 65 特混舰队"], en: ["Destroyer Squadron 60", "Task Force 65"]}
     founded: "2003.03"
@@ -110,6 +115,7 @@ forces:
     state: "country:US"
     parent: mil_m4ecx2
     type: army
+    branch: army
     names: {zh: "美国陆军欧洲和非洲司令部", en: "United States Army Europe and Africa"}
     aliases: {zh: ["陆军欧洲和非洲司令部"], en: ["US Army Europe and Africa", "USAREUR-AF"]}
     founded: "2020.11"
@@ -139,6 +145,8 @@ forces:
     state: "country:US"
     parent: mil_2vmwmv
     type: command
+    arms: [logistics]
+    number: 21
     names: {zh: "美国陆军第 21 战区保障司令部", en: "21st Theater Sustainment Command"}
     aliases: {zh: ["第 21 战区保障司令部"], en: ["21st TSC"]}
     founded: "1965.10"
@@ -162,6 +170,8 @@ forces:
     state: "country:US"
     parent: mil_2vmwmv
     type: command
+    arms: [training]
+    number: 7
     names: {zh: "美国陆军第 7 陆军训练司令部", en: "7th Army Training Command"}
     aliases: {zh: ["第 7 陆军训练司令部"], en: ["7th ATC"]}
     founded: "1976.07"
@@ -185,6 +195,8 @@ forces:
     state: "country:US"
     parent: mil_m4ecx2
     type: air_command
+    branch: air_force
+    arms: [air]
     names: {zh: "美国驻欧空军", en: "United States Air Forces in Europe – Air Forces Africa"}
     aliases: {zh: ["美国驻欧洲空军"], en: ["US Air Forces in Europe", "USAFE-AFAFRICA"]}
     founded: "1945.08"
@@ -214,6 +226,8 @@ forces:
     state: "country:US"
     parent: mil_ms98pt
     type: brigade
+    arms: [air]
+    number: 48
     names: {zh: "美国空军第 48 战斗机联队", en: "48th Fighter Wing"}
     aliases: {zh: ["第 48 战斗机联队"], en: ["48th Fighter Wing, USAFE"]}
     founded: "1952.07"
@@ -237,6 +251,8 @@ forces:
     state: "country:US"
     parent: mil_ms98pt
     type: brigade
+    arms: [air]
+    number: 86
     names: {zh: "美国空军第 86 空运联队", en: "86th Airlift Wing"}
     aliases: {zh: ["第 86 空运联队"], en: ["86th Airlift Wing, USAFE"]}
     founded: "1948.07"
@@ -285,6 +301,8 @@ forces:
     state: "country:US"
     parent: mil_ztmzhb
     type: fleet
+    branch: navy
+    number: 5
     names: {zh: "美国第 5 舰队", en: "United States Fifth Fleet"}
     aliases: {zh: ["第 5 舰队"], en: ["Fifth Fleet", "US 5th Fleet"]}
     founded: "1995.07"
@@ -314,6 +332,7 @@ forces:
     state: "country:US"
     parent: mil_yaq6v5
     type: flotilla
+    number: 50
     names: {zh: "美国海军第 50 驱逐舰中队（第 55 特混舰队）", en: "Destroyer Squadron 50 (Task Force 55)"}
     aliases: {zh: ["第 50 驱逐舰中队", "第 55 特混舰队"], en: ["Destroyer Squadron 50", "Task Force 55"]}
     founded: "1994.10"
@@ -337,6 +356,7 @@ forces:
     state: "country:US"
     parent: mil_yaq6v5
     type: flotilla
+    number: 59
     names: {zh: "美国海军第 59 特混舰队", en: "Task Force 59"}
     aliases: {zh: ["第 59 特混舰队"], en: ["Task Force 59, US Fifth Fleet"]}
     founded: "2021.09"
@@ -360,6 +380,8 @@ forces:
     state: "country:US"
     parent: mil_ztmzhb
     type: army
+    branch: army
+    number: 3
     names: {zh: "美国陆军中央司令部（第 3 集团军）", en: "US Army Central (Third Army)"}
     aliases: {zh: ["陆军中央司令部", "美国第 3 集团军"], en: ["US Army Central", "Third Army", "ARCENT"]}
     founded: "1918.11"
@@ -389,6 +411,8 @@ forces:
     state: "country:US"
     parent: mil_0bsb1k
     type: command
+    arms: [logistics]
+    number: 1
     names: {zh: "美国陆军第 1 战区保障司令部", en: "1st Theater Sustainment Command"}
     aliases: {zh: ["第 1 战区保障司令部"], en: ["1st TSC"]}
     founded: "1950.10"
@@ -485,6 +509,7 @@ forces:
     state: "country:US"
     parent: mil_raphwx
     type: command
+    branch: army
     names: {zh: "美国陆军南欧特遣部队（非洲）", en: "US Army Southern European Task Force, Africa"}
     aliases: {zh: ["南欧特遣部队（非洲）", "陆军南欧特遣部队"], en: ["Southern European Task Force, Africa", "SETAF-AF"]}
     founded: "1955.10"
@@ -514,6 +539,7 @@ forces:
     state: "country:US"
     parent: mil_7gsnm5
     type: command
+    charges: [sun, compass]
     names: {zh: "美国南方司令部", en: "United States Southern Command"}
     aliases: {zh: ["美军南方司令部"], en: ["US Southern Command", "SOUTHCOM"]}
     founded: "1963.06"
@@ -539,6 +565,8 @@ forces:
     state: "country:US"
     parent: mil_44c45d
     type: fleet
+    branch: navy
+    number: 4
     names: {zh: "美国第 4 舰队", en: "United States Fourth Fleet"}
     aliases: {zh: ["美国海军南方司令部"], en: ["US Fourth Fleet", "US Naval Forces Southern Command"]}
     founded: "1943.03"

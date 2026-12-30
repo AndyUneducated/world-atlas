@@ -9,6 +9,8 @@ forces:
   - id: mil_6n28q6
     state: div_hxyyfe
     type: service
+    branch: navy
+    arms: [naval]
     names: {zh: 瓦罗纳共和国海军, en: Varona Republic Navy, art-x-ranova: "Tafika an-dranomasin'i Varona"}
     aliases: {zh: [瓦罗纳海军, 共和国海军司令部], en: [Varonan Navy, Republic Navy Headquarters]}
     founded: "2017.09"
@@ -33,7 +35,7 @@ forces:
     titles:
       - {zh: "海神的新郎（海神节上执政官的旗舰由海军护航，水手们沿用的老称呼）", en: "The Sea's Bridegroom (the sailors' old name for the navy, which escorts the Consul's barge at the Sea Festival)"}
     honours:
-      - {zh: "金舵勋章（集体授予，2027，共和国成立十周年，表彰海军十年间为商船护航）", en: "Order of the Golden Helm (conferred on the navy, 2027, the Republic's tenth anniversary, for ten years of escorting merchant shipping)"}
+      - {order: ord_tbhndq, years: [2027], manner: {zh: "集体授予", en: "conferred on the navy"}, note: {zh: "共和国成立十周年，表彰海军十年间为商船护航", en: "the Republic's tenth anniversary, for ten years of escorting merchant shipping"}}
     ranks:
       - {zh: 海军少尉, en: Ensign}
       - {zh: 海军中尉, en: Lieutenant (junior grade)}
@@ -73,7 +75,7 @@ forces:
         name: {zh: "哈姆扎·哈米德", en: "Hamza Hamed"}
     motto: {zh: "战争会结束，生意不会", en: "Wars end, business does not"}
     honours:
-      - {zh: "共和国海军服役奖章（集体嘉奖，2044，努西拉锚地对峙中护送四十一艘商船安全出港）", en: "Republic Navy Service Medal (unit citation, 2044, for bringing forty-one merchant ships safely out past the stand-off at Nusira's anchorages)"}
+      - {order: ord_vccwkt, years: [2044], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "努西拉锚地对峙中护送四十一艘商船安全出港", en: "for bringing forty-one merchant ships safely out past the stand-off at Nusira's anchorages"}}
     equipment:
       zh: 四艘护卫舰（「军舰鸟」「鸡蛋花」「信天翁」「拉菲亚」号）、一艘补给船，以及常驻护卫舰上的两架海上直升机。
       en: Four frigates (Frigatebird, Frangipani, Albatross and Raffia), a replenishment ship and the two maritime helicopters that live aboard the frigates.
@@ -103,7 +105,7 @@ forces:
         name: {zh: "措卡·沃尼扎纳哈里", en: "Tsoka Vonizanahary"}
     motto: {zh: "港里的每一盏灯我们都认得", en: "We know every light in the harbour"}
     honours:
-      - {zh: "海神戒指勋章（集体授予，2034，东岛渡轮火灾中救起四百一十二人）", en: "Order of the Sea Ring (conferred on the squadron, 2034, for saving 412 people from the burning East Island ferry)"}
+      - {order: ord_ttqbv0, years: [2034], manner: {zh: "集体授予", en: "conferred on the squadron"}, note: {zh: "东岛渡轮火灾中救起四百一十二人", en: "for saving 412 people from the burning East Island ferry"}}
     equipment:
       zh: 十艘巡逻艇（其中「北岸」号是大分裂时从西北舰队留下的老艇，已改作训练艇）、四艘快速拦截艇和一艘消防救援船。
       en: Ten patrol boats (among them North Bank, an old boat kept from the North-Western Fleet in the Sundering and now used for training), four fast interceptors and a fireboat.
@@ -115,6 +117,8 @@ forces:
     state: div_hxyyfe
     parent: mil_6n28q6
     type: service
+    branch: marines
+    arms: [marines, naval]
     names: {zh: 共和国海军陆战队, en: Republic Navy Marines}
     aliases: {zh: [瓦罗纳海军陆战队, 瓦罗纳陆战队], en: [Varonan Marines]}
     founded: "2017.10"
@@ -135,7 +139,7 @@ forces:
     titles:
       - {zh: "老港营（第 1 营的称号，纪念 2017 年守住老港码头）", en: "The Old Harbour Battalion (title of the 1st Battalion, for holding the old harbour quays in 2017)"}
     honours:
-      - {zh: "城市卫队奖章（集体授予第 1 营，2018，大分裂时与城市卫队一同守港）", en: "City Guard Medal (conferred on the 1st Battalion, 2018, for holding the port alongside the City Guard in the Sundering)"}
+      - {order: ord_vgfn53, years: [2018], manner: {zh: "集体授予第 1 营", en: "conferred on the 1st Battalion"}, note: {zh: "大分裂时与城市卫队一同守港", en: "for holding the port alongside the City Guard in the Sundering"}}
     uniform:
       zh: 与海军相同的白色夏季常服，但戴墨绿色贝雷帽，帽徽是金色船锚压着舵轮；野战时穿灰蓝色城市迷彩。
       en: The navy's white summer uniform, but with a dark green beret whose badge is a gold anchor over a ship's wheel; in the field, grey-blue urban camouflage.
@@ -150,6 +154,7 @@ forces:
   - id: mil_cyda5e
     state: div_hxyyfe
     type: militia
+    arms: [guard]
     names: {zh: 瓦罗纳城市卫队, en: Varona City Guard, art-x-ranova: "Mpiambina ny tanànan'i Varona"}
     aliases: {zh: [城市卫队总部], en: [City Guard Headquarters]}
     founded: "2017.08"
@@ -170,7 +175,7 @@ forces:
     titles:
       - {zh: "守港人（2017 年起城里人对卫队的称呼）", en: "The Harbour Keepers (as the city has called the Guard since 2017)"}
     honours:
-      - {zh: "金舵勋章（集体授予，2018，大分裂时守住港口）", en: "Order of the Golden Helm (conferred on the Guard, 2018, for holding the port in the Sundering)"}
+      - {order: ord_tbhndq, years: [2018], manner: {zh: "集体授予", en: "conferred on the Guard"}, note: {zh: "大分裂时守住港口", en: "for holding the port in the Sundering"}}
     ranks:
       - {zh: 卫队员, en: Guardsman}
       - {zh: 十人长, en: Leader of Ten}
@@ -194,6 +199,7 @@ forces:
     state: div_hxyyfe
     parent: mil_cyda5e
     type: militia
+    arms: [guard]
     names: {zh: 城市卫队船厂连, en: "Shipyard Company, City Guard"}
     aliases: {zh: [城市卫队船厂志愿连, 船厂志愿连], en: [Shipyard Volunteer Company]}
     founded: "2017.08"
@@ -212,7 +218,7 @@ forces:
     titles:
       - {zh: "第一连（全卫队游行时走在最前面，因为 2017 年它最先集合）", en: "The First Company (it leads every Guard procession, having been first to muster in 2017)"}
     honours:
-      - {zh: "城市卫队奖章（集体授予，2018，全连当年守港的二百零六名队员）", en: "City Guard Medal (conferred on the company, 2018, for the 206 members who held the port that year)"}
+      - {order: ord_vgfn53, years: [2018], manner: {zh: "集体授予", en: "conferred on the company"}, note: {zh: "全连当年守港的二百零六名队员", en: "for the 206 members who held the port that year"}}
     equipment:
       zh: 步枪、轻机枪和两挺重机枪，平时存放在第一军械库；船厂的龙门吊、焊机和钢板是它最有名的「装备」。
       en: Rifles, light machine guns and two heavy machine guns, kept in the First Armoury; the shipyard's gantry cranes, welding sets and steel plate are its most famous 'equipment'.
@@ -224,6 +230,8 @@ forces:
     state: div_hxyyfe
     parent: mil_y4q6y1
     type: battalion
+    arms: [marines, naval]
+    number: 2
     names: {zh: 共和国海军陆战队第 2 营, en: "2nd Battalion, Republic Navy Marines"}
     aliases: {zh: [陆战队东岛营, 瓦罗纳陆战队第 2 营], en: [East Island Battalion, Varona Marines 2nd Battalion]}
     founded: "2020.03"
@@ -241,7 +249,7 @@ forces:
     titles:
       - {zh: "东岛营（2034 年东岛渡轮火灾后由大议会所赐的称号）", en: "The East Island Battalion (the title given by the Great Council after the East Island ferry fire of 2034)"}
     honours:
-      - {zh: "海神戒指勋章（集体授予，2034，东岛渡轮火灾中在码头上接应和救护落水的乘客）", en: "Order of the Sea Ring (conferred on the battalion, 2034, for receiving and tending the passengers pulled from the sea in the East Island ferry fire)"}
+      - {order: ord_ttqbv0, years: [2034], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "东岛渡轮火灾中在码头上接应和救护落水的乘客", en: "for receiving and tending the passengers pulled from the sea in the East Island ferry fire"}}
     equipment:
       zh: 两个陆战连和一个支援排，六辆轻型装甲车、四艘快艇和一艘登陆艇，东岛码头的岗楼、海底电缆登陆站的围栏和监控、岛北岬角上的海岸雷达。
       en: Two marine companies and a support platoon, six light armoured vehicles, four fast boats and a landing craft, the guard tower on the East Island quay, the fence and cameras of the undersea cable landing station, and a coastal radar on the island's northern headland.

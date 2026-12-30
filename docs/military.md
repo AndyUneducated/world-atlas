@@ -42,6 +42,13 @@ L3 是最低一级（M262 起任何部队都可以到 L3，不要求有防区）
   state: div_xxxxxx           # 国家
   parent: mil_yyyyyy          # 上级；L0 没有
   type: service               # 见下表
+  branch: navy                # 军种；见下「军种、兵种、编制、番号」。军种（type: service）必写，其余只在类型和上级都给不对时写
+  arms: [submarine, naval]    # 本单位自己的兵种，可以几个，最具体的在前；没有特别兵种就不写
+  echelon: brigade            # 编制级别，只在 type 不是编制时写（近卫旅：type: guard，echelon: brigade）
+  number: 3                   # 自己的番号（「第 3 步兵师」的 3）；名字里有就必须写，没有就不能写
+  union: bloc:ilmara          # 联盟的联合部队：只写在没有 parent 的那一支上，下属都随它
+  charge: trident             # 这支部队的徽标图案是有人定下的才写（或 charges: [a, b] 先从这几个里选）；不写就由兵种选。
+                              # 不用它来保住按兵种本来就会选出的图案，也不用它保住一个和兵种不相干的图案
   names: {zh: …, en: …}       # 可加本地语言名，与人物名片 local 同样的语言标签
   aliases: {zh: [...], en: [...]}   # 正文里出现就自动链接的别名；全世界唯一，≥3 个汉字
   founded: "2017.09"          # YYYY 或 'YYYY.MM'，不晚于 2050
@@ -55,7 +62,8 @@ L3 是最低一级（M262 起任何部队都可以到 L3，不要求有防区）
   offices: [{title, name}]    # 政委、参谋长、军士长、随军教士等要职；每个任职者都要有人物名片（M248，见下「要职」）
   motto: {zh, en}             # 口号或格言，必填；可以和上级、本国共用，也可以个性化
   titles: [{zh, en}]          # 荣誉称号（「近卫」「红旗」「冰川谷旅」…）
-  honours: [{zh, en}]         # 集体勋章：每一行写出本国勋章名片上的勋章名，构建自动链接
+  honours:                    # 集体勋章：每条是一条记录（M314，写法同人物名片，见 docs/people-research.md 第六节），句子由构建写出
+    - {order: ord_…, grade: first_class, years: [2041], manner: {zh: 集体授予, en: unit award}, note: {zh: …, en: …}}
   ranks: [{zh, en}]           # 军衔序列，只写在 L0 或 L1（海军等另有军衔时）
   uniform: {zh, en, prompt}   # 军服；prompt 是给头像画师的英文描述
   equipment: {zh, en}         # 主要装备，必填
@@ -68,8 +76,23 @@ coast_guard 海岸警卫队、gendarmerie 宪兵、militia 民兵、peacekeeping
 command 司令部、fleet 舰队、flotilla 区舰队、army 集团军、corps 军、division 师、brigade 旅、
 air_command 空军司令部、regiment 团、battalion 营、garrison 警备或守备司令部、sector 前线或停火线地段、other。
 
-加新的 `type` 要改两处：`pipeline/atlas/military.py` 的 `TYPES`，和网站 `src/lib/i18n.ts` 的 `FORCE_TYPES`（名片上显示的中英文名）。
-只改前一处，`build.py --lint` 就会报错（M298；此前团、营、守备部队和地段的 326 张名片因此显示成「武装力量」）。
+加新的 `type` 只改一处：`schema/enums.json` 的 `force_type`（中英文名，以及这一类本身说明的兵种 `arms`、军种 `branch`、编制 `echelon`、防区颜色 `zone`），然后 `npm run gen`（M313、M314）。
+
+## 军种、兵种、编制、番号（M314）
+
+部队是什么写成字段，构建和徽标都读字段，**不从名字里读**（此前军种、兵种、番号、是不是联盟部队都是每次构建用正则从名字里猜的）。
+
+| 字段 | 写什么 | 规则 |
+|:--|:--|:--|
+| `branch` | 所属军种，`schema/enums.json` 的 `force_branch`（army、navy、air_force、marines、coast_guard、rocket_force、space_force、cyber_force、guard、gendarmerie、border_guard、militia、internal_troops、national_guard、reserve、territorial、joint……） | 一支部队的军种是：自己写的；没写就是类型给的（`coast_guard`、`guard`、`border`、`gendarmerie`、`militia`、`peacekeeping`、`armed_forces` 各有）；再没有就随上级。**军种（`type: service`）必须自己写**，名字以「陆军、海军、空军、海军陆战队、火箭军、太空军、防空军」结尾的必须和它一致；树顶的部队类型不给军种的也必须写。**`joint`（联合）只属于联合机构**（武装力量整体、联合司令部、战区、驻军、地段等，`force_branch` 里 `joint` 的 `types`），不往下传给编制单位：直接挂在国防军或联合司令部下面的旅、团、舰艇支队要自己写是陆军、海军还是空军，不写构建不过。徽标上的军种色带、地图上防区的颜色（海上、警备、陆上）都由它定 |
+| `arms` | 本单位自己的兵种，`force_arm`（airborne、armour、artillery、mountain、submarine、naval、air、infantry、special、signals、logistics、medical……） | 不随上级：海军下面的陆战旅要自己写 `[marines]`。类型已经说明的不重复写（`fleet` 本身就是 `naval`，`border` 就是 `border`，`service` 和 `armed_forces` 是 `command`）。**每支部队至少有一个兵种**（自己写的或类型给的），一个都没有构建不过；有的兵种只属于某些军种（`force_arm` 各值的 `branches`：潜艇只属于海军），写错构建不过。徽标图案按兵种选 |
+| `echelon` | 编制级别，`force_echelon`（army 集团军、corps 军、division 师、brigade 旅、regiment 团、battalion 营） | `type` 是这六种之一时不写（写了报错）；`type` 是别的而实际是一级编制的写上（`type: guard` 的近卫旅）。有编制的防区名字前加 XXXX、XXX、XX、X、III、II |
+| `number` | 自己的番号，整数 | 名字写了「第 N」（阿拉伯数字、汉字、罗马数字都认）就必须写同一个数；名字里的番号属于上级的（「第 2 旅炮兵营」）不写。括号里的别名只在正名没有番号时才算 |
+| `union` | 联盟的编号 | 联盟的联合部队，写在树顶那一支上；它所在的国家必须是这个联盟的成员。徽标用联盟自己的传统，番号在联盟内统一排 |
+
+- **名字和字段互相核对**（构建不通过）：名字里的番号和 `number` 不一致、名字以「师、旅、团、营」等结尾而 `echelon` 不符、写了 `number` 而名字里没有，都报错。名字不是数据来源，只是和字段对一下。
+- **番号连排**：一个国家（联盟部队按联盟）有番号的集团军、军、师、旅，从 1 到最大号每个号都要有名片；没有名片的号（撤编、未组建、只在简介里交代）写进 `world/registry/numbering.yaml` 的 `absent`；番号自成体系不连排的国家在同一个文件里写 `system`（中英文一句话），不查空缺。
+- **兵力**：直接下属的兵力之和不能超过上级（现有 11 处超出，记在 `world/registry/debt.yaml`，M317 清理）。
 
 ## 防区
 
@@ -128,7 +151,7 @@ python pipeline/build.py --lint   # 只检查，不写文件：部队、人物�
 英文里有逗号的文字（如 `Commander, US Pacific Fleet`）必须加引号，否则 YAML 会把逗号后的半句读成另一个键（verify 会查出）。
 
 构建时（`build.py --text` 或完整构建）会再查一遍：名称和别名、上下级、层级不超过 L3、司令部和防区在本国、
-指挥官有名片且军衔出自序列、L0 与国家名片一致、集体勋章能对上勋章名片。
+指挥官有名片且军衔出自序列、L0 与国家名片一致、集体勋章的记录对得上勋章名片；军种、编制、番号和名字一致、番号连排、兵力（M314，有问题构建直接停下）。
 
 ## 部队徽标（M266）
 
@@ -138,12 +161,13 @@ python pipeline/build.py --lint   # 只检查，不写文件：部队、人物�
   圆章外圈写部队名（中国、大衡用中文，其余用英文）。
 - **层级**：L0 主力部队用国家符号（中国的五星、马索沃利的红日、齐马罗沃的卐字、大衡的北斗和天平……），其他 L0 按类别；
   L1 军种底色用本军种颜色；L2 顶部是所属军种的色带，加番号；L3 沿用上级的分区，加一道斜带和番号。
-- **图案**：按部队名字和类别从约一百个图案里选（空降：伞和翼；空军：翼；海军：锚、舰、三叉戟；山地：雪绒花、雪峰；
+- **图案**：按部队的兵种（`arms` 和类型给的兵种）从约一百个图案里选（空降：伞和翼；空军：翼；海军：锚、舰、三叉戟；山地：雪绒花、雪峰；
   边防：塔楼、闸门；民兵：枪和锹；维和：橄榄枝和地球……），同一上级的兄弟单位不用同一个图案。各国在 `avoid` 里排除不合身份的图案
   （神权国家不用枪，公社不用皇冠）。
 - **检查**（构建报警告，verify 不通过）：没有两枚完全一样；图案不出外框；图案与底色对比度够（跨两种底色时自动加描边）；
   图案不能太小；一个国家八支以上部队时，同一图案不超过四成；兄弟单位图案相同时必须有番号区分。
-- **一国之内的第二个传统**（`also`）：`also: [{match: 正则, tradition: 名称}]` 让名字合乎正则的顶层部队连同它的全部下属改用另一个传统。伊尔马拉四国都写了 `{match: ^联盟, tradition: _ilmaran_union}`：联盟部队不论设在哪一国都是同一家（蓝底金环圆章，下端一枚四桨臂章），各国自己的卫队、海岸警卫和后备军仍用本国的外形和颜色。其余字段（`main`、`numbers_from`、`tones`、`ring_span`、`ring_mark`）见该文件开头的说明。规则按部队的中文名匹配，部队改名时要一并改这里。
+- **登记表按字段查**（M314）：`services` 以军种（`force_branch`）为键，取的是 L1 那一级的 `branch`；`arm_bands` 以兵种为键（色带按 L1 单位的兵种分时用，如伊尔马拉联盟）；`rules` 是 `[兵种, [图案…]]`；`main` 写主力部队的编号。某一支部队的图案已经定下的，在它自己的记录上写 `charge`，不在登记表里按名字写规则。登记表里出现正则、`also`，构建报错。
+- **联盟的传统**：登记表的键是国家或联盟的编号。伊尔马拉联盟的联合部队（记录上 `union: bloc:ilmara`）不论设在哪一国都是同一家（蓝底金环圆章，下端一枚四桨臂章），各国自己的卫队、海岸警卫和后备军仍用本国的外形和颜色。其余字段（`numbers_from`、`tones`、`ring_span`、`ring_mark`）见该文件开头的说明。
 - 徽标由构建生成到 `public/insignia/`，不进仓库。改国家传统或图案库后跑 `build.py --text` 再看。
 
 ## 冲突名片（M268）
