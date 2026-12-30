@@ -31,7 +31,7 @@ from shapely.geometry import Point, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import people  # noqa: E402
+from atlas import belong, people  # noqa: E402
 from atlas.common import OUT  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
 from atlas.region import check_expectations  # noqa: E402
@@ -1137,7 +1137,7 @@ def check_orders(world: World, ents: dict) -> dict[str, list[str]]:
     by_state: dict[str, list[dict]] = {}
     for e in work.values():
         if e.get("kind") == "order":
-            by_state.setdefault(e["state"], []).append(e)
+            by_state.setdefault(e["order"]["issuer"], []).append(e)
     for sid, os_ in by_state.items():
         for k, label in ((lambda e: json.dumps(e["order"].get("ribbon")), "ribbon"), (lambda e: e["names"]["zh"], "name")):
             c = Counter(k(e) for e in os_)
@@ -1200,21 +1200,23 @@ def check_links(ents: dict) -> dict[str, list[str]]:
             carded[(e.get("state", ""), e["names"]["zh"])] = e["id"]
     bad = []
 
-    def walk(o, key, eid, state):
+    def walk(o, key, eid, states):
         if isinstance(o, dict):
-            if key == "name" and isinstance(o.get("zh"), str) and "id" not in o and (state, o["zh"]) in carded:
-                bad.append(f"{eid}: {o['zh']} has a card ({carded[(state, o['zh'])]}) but is shown without a link")
+            if key == "name" and isinstance(o.get("zh"), str) and "id" not in o:
+                bad.extend(f"{eid}: {o['zh']} has a card ({carded[(st, o['zh'])]}) but is shown without a link" for st in states if (st, o["zh"]) in carded)
             for k, v in o.items():
-                walk(v, k, eid, state)
+                walk(v, k, eid, states)
         elif isinstance(o, list):
             for v in o:
-                walk(v, key, eid, state)
+                walk(v, key, eid, states)
 
     for eid, e in ents.items():
         if e.get("kind") == "person":
             continue
-        state = e.get("state") or next((a for a in [eid, *(e.get("ancestors") or [])] if ents.get(a, {}).get("subtype") == "country"), "")
-        walk(e, "", eid, state)
+        # the card's state (M312), and the states that one is part of: a Chinese territory's card names China's officials too
+        st = e.get("state")
+        states = [a for a in [st, *(ents.get(st, {}).get("ancestors") or [])] if ents.get(a, {}).get("subtype") == "country" or a == st] if st else []
+        walk(e, "", eid, states)
     warded = {e["parent"] for i, e in ents.items() if i in WARD_FILES_IDS}
     bad += [f"{e['id']} {e['names']['zh']}: stands in a city with wards but names none"
             for e in ents.values() if e.get("kind") == "place" and e.get("center") and not e.get("ward")
@@ -1264,6 +1266,16 @@ def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
     return {"the explore list reaches everything": bad}
 
 LINK_TOKEN = re.compile(people.RULES["link"])
+
+
+def check_reading_contract(world: World, ents: dict) -> dict[str, list[str]]:
+    """M312: what the site's reading layer takes for granted of every card (atlas/belong.py): ancestors nearest
+    first, `state` exactly where the rule gives one, an order's issuer, and a card behind every [[id]] link; and the
+    pictures its marks are drawn from."""
+    import build  # noqa: PLC0415  build.py, beside this file: what it takes from the sources, and its check of it
+    return {"every card says where it belongs, one way, and every link has its card (M312)": belong.contract_errors(world, ents),
+            "every source key is in the built data as the sources have it (M312)": build.source_key_errors(build.base_entities(world), ents),
+            "every person, force, order and company has the picture that stands for it (M312)": belong.picture_errors(ents, OUT.parent)}
 
 
 def check_markup(ents: dict) -> dict[str, list[str]]:
@@ -1487,6 +1499,7 @@ def checks(world: World, ents: dict, manifest: dict) -> list:
         lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents),
         lambda: check_footholds(ents), lambda: check_links(ents), lambda: check_markup(ents), lambda: check_images(ents),
         lambda: check_card_fields(world, ents), lambda: check_numbering(ents), lambda: check_labels(ents), lambda: check_logos(ents),
+        lambda: check_reading_contract(world, ents),
     ]
 
 

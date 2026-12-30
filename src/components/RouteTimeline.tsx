@@ -1,14 +1,15 @@
 import clsx from "clsx";
 import { motion } from "motion/react";
 import { useMemo } from "react";
-import { accentColor, chainage } from "../lib/entity";
-import { displayName, formatNumber, t } from "../lib/i18n";
+import { chainage } from "../lib/entity";
+import { displayName, t } from "../lib/i18n";
 import type { AtlasData, BBox, Entity, Lang, LngLat, RouteSegment } from "../lib/types";
 import { cardPadding } from "../lib/viewport";
 import { useAtlas } from "../store";
 import { Section } from "./CardParts";
-import { Emblem, hasEmblem } from "./Emblem";
+import { Emblem } from "./Emblem";
 import { SpeedSign } from "./SpeedSign";
+import { accentColor, formatNumber, hasFlag, parentOf, quantity } from "../lib/read";
 
 interface Group {
   key: string;
@@ -22,7 +23,7 @@ function groupByCity(data: AtlasData, segments: RouteSegment[]): Group[] {
   segments.forEach((seg, i) => {
     const district = seg.division ? data.entities[seg.division] : undefined;
     // a state's cities have no districts: the segment's division is the city itself
-    const city = district?.subtype === "locality" ? district : district?.parent ? data.entities[district.parent] : undefined;
+    const city = district?.subtype === "locality" ? district : district && parentOf(data, district);
     const last = groups[groups.length - 1];
     const row = { seg, district, key: `s${i}`, end: segments[i + 1]?.from_km ?? seg.from_km + seg.km };
     if (last && last.city?.id === city?.id) {
@@ -84,15 +85,16 @@ export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity:
           {entity.ring && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10.5px] font-semibold text-accent">{t("route_loop", lang)}</span>}
           {entity.ends_at_network && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10.5px] font-semibold text-accent">{t("route_spur", lang)}</span>}
           <span className="text-[17px] font-semibold tracking-tight text-ink tabular-nums">
-            {formatNumber(total, lang, 1)}
-            <span className="ml-0.5 text-[11px] font-normal text-faint">km</span>
+            {quantity(total, "km", lang).value}
+            <span className="ml-0.5 text-[11px] font-normal text-faint">{quantity(total, "km", lang).unit}</span>
           </span>
         </div>
       </div>
 
       <ol className="relative -mx-2">
         {groups.map((g, gi) => {
-          const color = (g.city && accentColor(data, g.city)) ?? "var(--ui-accent)";
+          // a stretch over water lies in no city and takes the interface's own accent
+          const color = g.city ? accentColor(data, g.city) : "var(--ui-accent)";
           const groupLines = g.rows.flatMap((r) => r.seg.lines);
           const groupBox = union(g.rows.map((r) => r.seg.bbox));
           const isLast = gi === groups.length - 1;
@@ -115,13 +117,13 @@ export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity:
                 className={clsx("relative flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-hover", active === g.key && "bg-hover")}
               >
                 <span className="relative grid size-[26px] shrink-0 place-items-center">
-                  {g.city && hasEmblem(g.city) ? <Emblem entity={g.city} size={24} /> : <span className="size-3 rounded-full" style={{ background: color }} />}
+                  {g.city && hasFlag(g.city) ? <Emblem entity={g.city} size={24} /> : <span className="size-3 rounded-full" style={{ background: color }} />}
                 </span>
                 <span className="min-w-0 flex-1 break-words text-[13.5px] leading-snug font-semibold text-ink">
                   {g.city ? <CardName entity={g.city} lang={lang} /> : t("route_water", lang)}
                 </span>
                 <span className="text-[12px] font-medium text-muted tabular-nums">
-                  {formatNumber(g.km, lang, 1)} <span className="text-faint">km</span>
+                  {quantity(g.km, "km", lang).value} <span className="text-faint">{quantity(g.km, "km", lang).unit}</span>
                 </span>
               </button>
               <ol className="pb-1.5">

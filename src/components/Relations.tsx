@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { Section } from "./CardParts";
-import { accentColor } from "../lib/entity";
-import { displayName, formatNumber, t } from "../lib/i18n";
+import { displayName, t } from "../lib/i18n";
 import { useAtlas } from "../store";
 import type { AtlasData, Entity, Lang } from "../lib/types";
+import { accentColor, acrossLabel, ancestorsOf, formatQuantity, whereOf } from "../lib/read";
 
 /** What a street, a city road or a station meets (M137): built from the entity's own data and its neighbours',
  * for the cards that have no hand-written text. */
@@ -34,8 +34,20 @@ function the(name: string) {
     : `the ${name}`;
 }
 
+/** A street's or road's length; the build measures every one. */
 function km(e: Entity, lang: Lang) {
-  return formatNumber(e.stats?.length_km ?? 0, lang, 1);
+  const length = e.stats?.length_km;
+  if (length === undefined) throw new Error(`${e.id}: a road without its length`);
+  return formatQuantity(length, "km", lang);
+}
+
+/** Where a street or road lies, as its sentence says it: "韦拉马的" / "in the Kingdom of Velama"; for a road across
+ * several states "跨瓦尼亚、米罗港的" / "crossing Vania and Miroport". Every street and road lies somewhere. */
+function lies(data: AtlasData, e: Entity, lang: Lang): string {
+  const where = whereOf(data, e);
+  if (!where) throw new Error(`${e.id}: a road that lies in nothing`);
+  if ("across" in where) return lang === "zh" ? `${acrossLabel(where.across, lang)}的` : acrossLabel(where.across, lang);
+  return lang === "zh" ? `${displayName(where.within, lang)}的` : `in ${the(displayName(where.within, lang))}`;
 }
 
 /** One sentence for a card without hand-written text, from the data the card shows; null for other cards. */
@@ -43,7 +55,6 @@ export function relationSummary(data: AtlasData, e: Entity, lang: Lang): string 
   const name = displayName(e, lang);
   const zh = lang === "zh";
   if (isStreet(e)) {
-    const city = data.entities[e.ancestors?.[0] ?? ""];
     const through = names(data, e.via, lang);
     const n = e.crosses?.length ?? 0;
     const along = names(data, e.along?.slice(0, 3), lang);
@@ -51,13 +62,13 @@ export function relationSummary(data: AtlasData, e: Entity, lang: Lang): string 
     const arterial = e.network === "arterial_street";
     if (zh)
       return (
-        `${name}是${city ? displayName(city, lang) : ""}的一条城市${arterial ? "主干道" : "次干道"}，全长约 ${km(e, lang)} 公里，经过${list(through, lang)}` +
+        `${name}是${lies(data, e, lang)}一条城市${arterial ? "主干道" : "次干道"}，全长约 ${km(e, lang)}，经过${list(through, lang)}` +
         (n ? `，沿途与 ${n} 条街道相交` : "") +
         (along.length ? `，沿街有${list(along, lang)}${more > 0 ? `等 ${along.length + more} 处地标` : ""}` : "") +
         "。"
       );
     return (
-      `${name} is ${arterial ? "an arterial" : "a collector"} street in ${city ? the(displayName(city, lang)) : "the city"}, about ${km(e, lang)} km long, ` +
+      `${name} is ${arterial ? "an arterial" : "a collector"} street ${lies(data, e, lang)}, about ${km(e, lang)} long, ` +
       `running through ${list(through, lang)}` +
       (n ? `; it crosses ${n} named street${n > 1 ? "s" : ""}` : "") +
       (along.length ? `${n ? " and" : ";"} passes ${list(along, lang)}${more > 0 ? ` and ${more} other landmark${more > 1 ? "s" : ""}` : ""}` : "") +
@@ -65,19 +76,18 @@ export function relationSummary(data: AtlasData, e: Entity, lang: Lang): string 
     );
   }
   if (isCityRoad(e)) {
-    const owner = data.entities[e.ancestors?.[0] ?? ""];
     const via = names(data, e.via, lang);
     const n = e.crosses?.length ?? 0;
     const route = zh
       ? via.length === 2 ? `连接${via[0]}和${via[1]}` : `途经${list(via, lang)}`
       : via.length === 2 ? `linking ${via[0]} and ${via[1]}` : `running through ${list(via, lang)}`;
-    if (zh) return `${name}是${owner ? displayName(owner, lang) : ""}的一条城市公路，全长约 ${km(e, lang)} 公里，${route}${n ? `，沿途与 ${n} 条道路相交` : ""}。`;
-    return `${name} is a city road in ${owner ? the(displayName(owner, lang)) : "the territory"}, about ${km(e, lang)} km long, ${route}${n ? `, meeting ${n} other road${n > 1 ? "s" : ""}` : ""}.`;
+    if (zh) return `${name}是${lies(data, e, lang)}一条城市公路，全长约 ${km(e, lang)}，${route}${n ? `，沿途与 ${n} 条道路相交` : ""}。`;
+    return `${name} is a city road ${lies(data, e, lang)}, about ${km(e, lang)} long, ${route}${n ? `, meeting ${n} other road${n > 1 ? "s" : ""}` : ""}.`;
   }
   if (isStation(e)) {
     const lines = names(data, e.lines, lang);
     if (!lines.length) return null;
-    const where = (e.ancestors ?? []).slice(0, 2).map((id) => data.entities[id]).filter(Boolean);
+    const where = ancestorsOf(data, e).slice(0, 2);
     const place = zh ? where.map((w) => displayName(w, lang)).reverse().join("") : where.map((w) => displayName(w, lang)).join(", ");
     const interchange = lines.length > 1;
     if (zh) return `${name}是${list(lines, lang)}的${interchange ? "换乘站" : "车站"}，位于${place}。`;
@@ -133,7 +143,7 @@ function Neighbours({ data, entity, lang }: { data: AtlasData; entity: Entity; l
         {rows.map(({ line, prev, next }) => (
           <li key={line.id}>
             <button onClick={() => select(line.id)} className="flex items-center gap-2 text-left text-[12px] font-medium text-muted hover:text-ink">
-              <span className="h-1.5 w-3 shrink-0 rounded-full" style={{ background: accentColor(data, line) ?? "var(--ui-accent)" }} />
+              <span className="h-1.5 w-3 shrink-0 rounded-full" style={{ background: accentColor(data, line) }} />
               {displayName(line, lang)}
             </button>
             <div className="mt-0.5 -ml-1.5 flex flex-wrap items-center justify-between gap-x-2">

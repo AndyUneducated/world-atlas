@@ -6,6 +6,7 @@ import { t, type StringKey } from "../lib/i18n";
 import QUOTES from "../lib/quotes.json";
 import type { Lang } from "../lib/types";
 import { useAtlas } from "../store";
+import { formatQuantity } from "../lib/read";
 
 /** How long a sentence stays. */
 const QUOTE_MS = 6000;
@@ -142,7 +143,7 @@ export function Loader({ progress, error }: { progress: LoadProgress | null; err
                 {lang === "zh" ? "已下载 " : ""}
                 <span className="font-medium text-ink">{mb(progress.received)} MB</span>
                 {lang === "zh" ? " / " : " of "}
-                {mb(progress.total)} MB · {Math.floor(share * 100)}%
+                {mb(progress.total)} MB · {formatQuantity(Math.floor(share * 100), "percent", lang)}
               </>
             ) : (
               <>

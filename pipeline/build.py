@@ -26,7 +26,7 @@ from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import cache, climate, common, companies, conflicts, economy, insignia, lint as lint_checks, military, orders, people, plates, politics, sites, traffic  # noqa: E402
+from atlas import belong, cache, climate, common, companies, conflicts, economy, insignia, lint as lint_checks, military, orders, people, plates, politics, sites, thumbs, traffic  # noqa: E402
 from atlas.common import OUT, log, warn, write_geojson  # noqa: E402
 from atlas.dem_tiles import TILE_PX, merge_dem_tiles, pack_dem_tiles, zoom_range  # noqa: E402
 from atlas.region import LAYERS, build_region  # noqa: E402
@@ -128,7 +128,9 @@ def refresh_text(world: World, lint: bool = False) -> None:
     if missing := sorted(base.keys() - entities.keys()):
         sys.exit(f"--text: {len(missing)} entities are not in the last build ({', '.join(missing[:3])}); run a full build")
     copy_text(base, entities)
-    for eid in (*world.blocs, *world.internationals):  # these come whole from the registry
+    # what no region builds comes whole from the sources, as in a full build (which starts from them and lets each
+    # region overwrite what it built): the registry's countries, the blocs and the party internationals
+    for eid in (*world.countries, *world.blocs, *world.internationals):
         entities[eid] = dict(base[eid])
     annotate_states(world, entities)
     # as a full build would: parties and organisations come only from politics, and what the post-merge steps
@@ -160,8 +162,10 @@ def refresh_text(world: World, lint: bool = False) -> None:
     for msg in conflicts.annotate(entities):  # M268
         warn(msg)
     conflicts.wonder_pictures(entities)  # M308
+    settle_belonging(world, base, entities, lint)  # on the last build's layers: --text moves nothing on the map
     if lint:
         return
+    log(f"{thumbs.build(entities, OUT.parent)} portrait thumbnails drawn")  # M312: public/portraits/thumb/<id>.webp
     log(f"{place_wards(world, entities)} places placed in their wards")
     write_entities(entities)
     log(f"{military.write_zones(entities, OUT)} defence zones")
@@ -171,6 +175,53 @@ def refresh_text(world: World, lint: bool = False) -> None:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     log("card text, economy, elections, forces, people, orders and conflicts refreshed in entities.json")
     log("done")
+
+
+def layer_file(name: str) -> list:
+    """A layer's features as public/data holds them."""
+    src = OUT / f"{name}.geojson"
+    return json.loads(src.read_text(encoding="utf-8"))["features"] if src.exists() else []
+
+
+# source keys the build takes in and does not pass on, and those it rewrites (a person drawn for a head, a line's
+# stops and technology as built): every other key of a source record reaches entities.json as written
+SOURCE_KEYS_CONSUMED = ("traits", "membership")
+SOURCE_KEYS_REWRITTEN = ("head", "nation", "tech", "via")
+
+
+def source_key_errors(base: dict, entities: dict) -> list[str]:
+    """M312: every key of a source record is in the built card as the source has it. --text takes only the card
+    text and the records no region builds from the sources; a key it does not carry (a new field of a registry
+    country, say) would be in a full build's data and missing from a refreshed one, and a reader would meet a card
+    without it. Reported once per key, with how many cards and the first of them."""
+    off: dict[str, list[str]] = {}
+    for eid, src in base.items():
+        built = entities.get(eid)
+        if built is None:
+            continue
+        for k, v in slim(src).items():
+            if k in SOURCE_KEYS_CONSUMED or k in SOURCE_KEYS_REWRITTEN:
+                continue
+            if k not in built or json.dumps(built[k], sort_keys=True, default=str) != json.dumps(v, sort_keys=True, default=str):
+                off.setdefault(k, []).append(eid)
+    return [f"source key {k!r} is not in the built data as the sources have it on {len(ids)} cards (first: {ids[0]}): a full build is "
+            f"needed, or --text has to carry it (atlas/world.py TEXT_KEYS)" for k, ids in sorted(off.items())]
+
+
+def settle_belonging(world: World, base: dict, entities: dict, lint: bool = False) -> None:
+    """M312: where each card belongs (atlas/belong.py), then what the site's readers rely on. Any problem stops the
+    build before entities.json is written (a full build puts the last output back): a card the site could only
+    show by guessing is not published. --lint lists the problems with the rest; a card not built yet waits with its
+    links and its place."""
+    skip = lint_checks.UNBUILT if lint else frozenset()
+    problems = belong.settle(world, entities, layer_file)
+    belong.annotate(world, entities)
+    problems += belong.contract_errors(world, entities, skip=skip)
+    problems += source_key_errors({k: v for k, v in base.items() if k not in skip}, entities)
+    for msg in problems:
+        warn(msg)
+    if problems and not lint:
+        sys.exit(f"build stopped: {len(problems)} problems in where cards belong, their links or their source keys (WARN above)")
 
 
 def place_wards(world: World, entities: dict) -> int:
@@ -379,6 +430,9 @@ def main():
             write_geojson(f"{name}.geojson", feats)
         with open(OUT / "graph.json", "w", encoding="utf-8") as f:
             f.write(json.dumps(graph, separators=(",", ":")))
+        # M312: on the layers as just written, the files --text reads too, so both builds settle on the same shapes
+        settle_belonging(world, base, entities)
+        log(f"{thumbs.build(entities, OUT.parent)} portrait thumbnails drawn")  # M312: public/portraits/thumb/<id>.webp
         log(f"{place_wards(world, entities)} places placed in their wards")
         write_entities(entities)
         log(f"{military.write_zones(entities, OUT)} defence zones")

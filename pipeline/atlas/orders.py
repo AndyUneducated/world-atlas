@@ -27,9 +27,9 @@ def annotate(world, entities: dict) -> list[str]:
             errors.append(f"order id {oid!r} malformed or used twice")
             continue
         seen.add(oid)
-        st = entities.get(o.get("state") or "")
+        st = entities.get(o.get("issuer") or "")  # who awards it: a state, a territory, a province, a union of states
         if not st:
-            errors.append(f"{oid}: state {o.get('state')} does not exist")
+            errors.append(f"{oid}: issuer {o.get('issuer')} does not exist")
             continue
         if o.get("type") not in TYPES:
             errors.append(f"{oid}: type {o.get('type')!r} is not one of {TYPES}")
@@ -42,9 +42,12 @@ def annotate(world, entities: dict) -> list[str]:
                           for s in rib):
             errors.append(f"{oid}: ribbon needs stripes of a #RRGGBB colour and a positive width")
         e = {"id": oid, "kind": "order", "subtype": o.get("type"), "status": "canon", "names": o["names"],
-             "state": st["id"], "ancestors": [*(st.get("ancestors") or []), st["id"]],
+             "ancestors": [st["id"], *(st.get("ancestors") or [])],  # under who awards it, nearest first (M312)
              "notes": o.get("notes"),
-             "order": {k: o[k] for k in ("precedence", "established", "grades", "awarded_for", "design", "ribbon") if k in o},
+             # issuer: who awards it (a state, a territory, a province, a union of states); the state it belongs to
+             # is worked out from that as every card's is (belong.py)
+             "order": {"issuer": st["id"],
+                       **{k: o[k] for k in ("precedence", "established", "grades", "awarded_for", "design", "ribbon") if k in o}},
              "holders": []}
         if (IMAGES / f"{oid}.webp").exists():
             e["image"] = f"orders/{oid}.webp"
@@ -54,7 +57,7 @@ def annotate(world, entities: dict) -> list[str]:
     by_state: dict[str, list[dict]] = {}
     for e in entities.values():
         if e.get("kind") == "order":
-            by_state.setdefault(e["state"], []).append(e)
+            by_state.setdefault(e["order"]["issuer"], []).append(e)
     every = sorted((e for e in entities.values() if e.get("kind") == "order"), key=lambda e: -len(e["names"]["zh"]))
     # a person's honours, and the collective honours of a force (M229)
     for p in [e for e in entities.values() if e.get("kind") in ("person", "force")]:
@@ -64,7 +67,7 @@ def annotate(world, entities: dict) -> list[str]:
             hits = [o for o in every if o["names"]["zh"] in zh]
             if not hits:
                 continue
-            hit = max(hits, key=lambda o: (len(o["names"]["zh"]), o["state"] == p.get("state")))
+            hit = max(hits, key=lambda o: (len(o["names"]["zh"]), o["order"]["issuer"] == p.get("state")))
             after = zh[zh.index(hit["names"]["zh"]) + len(hit["names"]["zh"]):]
             grades = hit["order"].get("grades") or []
             g = max((i for i, gr in enumerate(grades) if gr["zh"] in after), key=lambda i: len(grades[i]["zh"]), default=None)

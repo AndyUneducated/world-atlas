@@ -93,7 +93,7 @@ OPERATOR_KINDS = tuple(dict.fromkeys(OPERATOR_KIND.values()))
 # Card text, traits and flags: no region build reads them, so they stay out of a region's cache key and
 # build.py takes them from the sources after the regions are merged.
 TEXT_KEYS = ("notes", "background", "motto", "military", "traits", "wonder", "flag", "flag_notes", "climate_notes", "nation", "bloc",
-             "symbols", "facts", "religion")
+             "symbols", "emblems_as", "facts", "religion")
 # A territory's or city's emblems (symbols:), and a territory's basic facts (facts:).
 LOCAL_SYMBOLS = ("anthem", "flower", "tree", "animal", "bird")
 LOCAL_FACTS = ("calling_code", "time_zone", "driving")
@@ -465,6 +465,10 @@ class World:
         s = d.get("symbols", {})
         if not isinstance(s, dict) or set(s) - set(LOCAL_SYMBOLS) or not all(both(v) for v in s.values()):
             out.append(f"symbols name any of {', '.join(LOCAL_SYMBOLS)} (zh, en)")
+        # M312: what a territory or province calls its emblems (区花, 州花, 省花) is its own usage, so it says so; a
+        # city's are always the city's (市花), and say nothing
+        if (d["subtype"] == "dependency" and "symbols" in d) != ("emblems_as" in d) or "emblems_as" in d and not both(d["emblems_as"]):
+            out.append("a territory or province with symbols says what it calls them: emblems_as: {zh: 区, en: Territorial}; nothing else has emblems_as")
         f = d.get("facts", {})
         if not isinstance(f, dict) or set(f) - set(LOCAL_FACTS) or d["subtype"] != "dependency" and f \
                 or not all(isinstance(f[k], str) for k in ("calling_code", "time_zone") if k in f) or f.get("driving", "right") not in ("left", "right"):
@@ -860,7 +864,7 @@ class World:
             if d["subtype"] not in DIVISION_SUBTYPES:
                 errors.append(f"{did}: unknown subtype {d['subtype']}")
                 continue
-            if d["subtype"] != "country" and {"symbols", "facts", "religion"} & set(d):
+            if d["subtype"] != "country" and {"symbols", "emblems_as", "facts", "religion"} & set(d):
                 errors += [f"{did}: {e}" for e in self._local_errors(d)]
             if d["subtype"] == "country":
                 parent = {"codes": {}}

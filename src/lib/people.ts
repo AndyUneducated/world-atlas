@@ -2,18 +2,11 @@ import RULES from "./people-rules.json";
 
 /** The person cards' shared rules (people-rules.json, also read by pipeline/atlas/people.py). */
 export const NOW: number = RULES.now;
-const ROLE_ORDER: readonly string[] = RULES.role_order;
 
 /** A [[id]] link in card text, matched globally; group 1 is the id. A new RegExp each call: a global one keeps state. */
 const PLACEHOLDER = new RegExp(RULES.placeholder); // a withheld name or a rule, not a person
 
 export const linkPattern = () => new RegExp(RULES.link, "g");
-
-/** Where a role stands in ROLE_ORDER; an unknown role after all the known ones. */
-export const roleRank = (role?: string) => {
-  const i = ROLE_ORDER.indexOf(role ?? "");
-  return i < 0 ? ROLE_ORDER.length : i;
-};
 
 import type { AtlasData, Entity } from "./types";
 
@@ -23,18 +16,6 @@ const indexes = new WeakMap<object, Record<"zh" | "en", NameIndex>>();
 /** Every officeholder's full name in each language, longest first, for finding names in card text (M218). The names of
  * people without a card are in it too, as null, so that a shorter name inside a longer one is never linked by mistake
  * (里沃·兰德里亚 inside 里沃·兰德里亚纳索洛). Short or one-word names are left out: too likely to be words. */
-/** What is written after a person's name, wherever it is written: the card's head, a list of an order's holders,
- * the explore panel, search (M311). The build takes it from the person's own card (`post`); nothing else is read
- * for it, so the places cannot disagree. Undefined for a person with no post, who then has no such line. */
-export function personPost(e: Entity, lang: "zh" | "en"): string | undefined {
-  return e.post?.[lang];
-}
-
-/** Since when a person has held the post after their name; undefined for one who holds none (a former holder). */
-export function personPostSince(e: Entity): string | undefined {
-  return e.post && !e.post.until ? e.post.since : undefined;
-}
-
 export function personNames(data: AtlasData): Record<"zh" | "en", NameIndex> {
   const cached = indexes.get(data.entities);
   if (cached) return cached;

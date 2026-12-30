@@ -1,7 +1,8 @@
 import clsx from "clsx";
-import { formatNumber, shortName, t, type StringKey } from "../lib/i18n";
-import { isRegistryCountry, islandName, islands, lineage } from "../lib/entity";
+import { shortName, t, type StringKey } from "../lib/i18n";
+import { islandName, islands } from "../lib/entity";
 import type { AtlasData, Entity, Lang } from "../lib/types";
+import { formatNumber, formatQuantity, isRegistryCountry, lineage } from "../lib/read";
 
 /** The indicators drawn as a line of text with a thin bar: each one's bar runs over a fixed scale. */
 const SCALES = {
@@ -65,10 +66,10 @@ export function indicatorReference(data: AtlasData, e: Entity, lang: Lang): Refe
 }
 
 function format(k: IndicatorKey, v: number, lang: Lang) {
-  if (k === "life_expectancy") return `${formatNumber(v, lang, 1)} ${lang === "zh" ? "岁" : "years"}`;
+  if (k === "life_expectancy") return formatQuantity(v, "years", lang);
   if (k === "hdi") return formatNumber(v, lang, 3);
   if (k === "gini") return formatNumber(v, lang, 1);
-  return `${formatNumber(v, lang, 1)}%`;
+  return formatQuantity(v, "percent", lang);
 }
 
 const share = (k: IndicatorKey, v: number) => {

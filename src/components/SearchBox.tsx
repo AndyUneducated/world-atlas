@@ -2,38 +2,19 @@ import clsx from "clsx";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  accentColor,
-  holdsNoLand,
-  islandName,
-  islands,
-  isRegistryCountry,
-  pathLabel,
-  wonderName,
-  orgState,
-} from "../lib/entity";
-import {
-  displayName,
-  formatNumber,
-  kindLabel,
-  onIsland,
-  otherName,
-  shortName,
-  t,
-  type StringKey,
-} from "../lib/i18n";
+import { islandName, islands, wonderName } from "../lib/entity";
+import { displayName, otherName, shortName, t, typeHeading, typeName, type StringKey } from "../lib/i18n";
 import EXPLORE from "../lib/explore-groups.json";
-import { personPost, roleRank } from "../lib/people";
-import { RibbonBar } from "./Order";
 import { SearchIndex } from "../lib/search";
 import { ROAD_NETWORKS } from "../lib/style";
-import { hasShield } from "../lib/shields";
-import { RouteShield } from "./RouteShield";
-import type { Entity, Lang } from "../lib/types";
+import type { Entity } from "../lib/types";
 import { useAtlas } from "../store";
-import { CompanyLogo, isCompany } from "./Company";
-import { Emblem, hasEmblem } from "./Emblem";
-import { EntityIcon } from "./EntityIcon";
+import { Emblem } from "./Emblem";
+import { EntityMark } from "./EntityMark";
+import { ErrorBoundary } from "./ErrorBoundary";
+import {
+  ancestorsOf, formatQuantity, formatSpan, hasFlag, holdsNoLand, isCompany, isRegistryCountry, issuerOf, isWithin, nearestAbove, onIsland, ownParent, ownState, parentOf, personPost, resultLine, personRank, yearOf,
+} from "../lib/read";
 
 /** The territories' road networks (China's, California's) and their city roads with a card, then the islands of states'
  * trunk and secondary roads. */
@@ -117,31 +98,6 @@ const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
 };
 /** The military sites the explore list shows: bases, missile sites, patrol bases and supply depots. */
 const MILITARY_SUBTYPES = new Set(EXPLORE.military);
-/** The headings of the natural features' and organisations' subgroups, plural. */
-const SUB_TITLES: Record<string, Record<Lang, string>> = {
-  mountain_range: { zh: "山脉", en: "Ranges" },
-  peak: { zh: "山峰", en: "Peaks" },
-  river: { zh: "河流", en: "Rivers" },
-  lake: { zh: "湖泊", en: "Lakes" },
-  island: { zh: "岛屿", en: "Islands" },
-  archipelago: { zh: "群岛", en: "Archipelagos" },
-  bay: { zh: "海湾", en: "Bays" },
-  fjord: { zh: "峡湾", en: "Fjords" },
-  strait: { zh: "海峡", en: "Straits" },
-  estuary: { zh: "河口", en: "Estuaries" },
-  cape: { zh: "岬角", en: "Capes" },
-  glacier: { zh: "冰川", en: "Glaciers" },
-  volcano: { zh: "火山", en: "Volcanoes" },
-  plateau: { zh: "高原", en: "Plateaus" },
-  ridge: { zh: "山脊", en: "Ridges" },
-  pass: { zh: "山口", en: "Passes" },
-  union: { zh: "工会", en: "Trade unions" },
-  business: { zh: "商会与财团", en: "Business groups" },
-  religious: { zh: "宗教团体", en: "Religious bodies" },
-  media: { zh: "媒体", en: "Media" },
-  ngo: { zh: "非政府组织", en: "NGOs" },
-  armed: { zh: "武装组织", en: "Armed groups" },
-};
 /** Natural features listed by their area, largest first; the rest by length, then height, then name. */
 const BY_AREA = new Set([
   "lake",
@@ -315,9 +271,7 @@ export function SearchBox() {
     const order = new Map(data.manifest.regions.map((r, i) => [r.id, i]));
     for (const e of Object.values(data.entities)) {
       if (e.kind !== "division" || e.subtype !== "dependency") continue;
-      const n = e.ancestors?.find(
-        (a) => data.entities[a]?.subtype === "country",
-      );
+      const n = nearestAbove(data, e, (a) => a.subtype === "country")?.id;
       if (n) out.set(n, [...(out.get(n) ?? []), e]);
     }
     for (const list of out.values())
@@ -349,11 +303,11 @@ export function SearchBox() {
   const areaOf = useMemo(() => {
     const at = new Map(scopes.map((x) => [x.e.id, x.area]));
     return (e: Entity) =>
-      at.get(e.id) ?? e.ancestors?.map((a) => at.get(a)).find(Boolean);
-  }, [scopes]);
+      [e, ...(data ? ancestorsOf(data, e) : [])].map((a) => at.get(a.id)).find(Boolean);
+  }, [scopes, data]);
   const inScope = useMemo(() => {
     const under = (e?: Entity) =>
-      !!e && !!scope && (e.id === scope || !!e.ancestors?.includes(scope));
+      !!e && !!scope && isWithin(e, scope);
     return (e: Entity) =>
       !scope ||
       under(e) ||
@@ -440,10 +394,10 @@ export function SearchBox() {
     const home = (e: Entity) => {
       const own = territories.filter(
         (r) =>
-          e.ancestors?.some((a) => owns(r, a)) ||
+          ancestorsOf(data, e).some((a) => owns(r, a.id)) ||
           e.territories?.some((a) => owns(r, a)) ||
           e.via?.some((v) =>
-            data.entities[v]?.ancestors?.some((a) => owns(r, a)),
+            !!data.entities[v] && ancestorsOf(data, data.entities[v]).some((a) => owns(r, a.id)),
           ),
       );
       return own.length === 1
@@ -485,9 +439,8 @@ export function SearchBox() {
     const all = Object.values(data.entities).filter(
       (e) => e.bbox && inScope(e),
     );
-    const km = (v?: number) =>
-      v ? `${formatNumber(v, lang, 0)} km` : undefined;
-    const m = (v?: number) => (v ? `${formatNumber(v, lang, 0)} m` : undefined);
+    const km = (v?: number) => (v ? formatQuantity(v, "km", lang) : undefined);
+    const m = (v?: number) => (v ? formatQuantity(v, "m", lang) : undefined);
     const flat = (rows: ExploreRow[]): ExploreSub[] => [{ key: "", rows }];
     const sub = (
       key: string,
@@ -517,8 +470,8 @@ export function SearchBox() {
     parts.districts = byArea(
       all
         .filter((e) => e.kind === "division" && e.subtype === "borough")
-        .sort((a, b) => (cityOrder.get(a.parent ?? "") ?? 1e9) - (cityOrder.get(b.parent ?? "") ?? 1e9) || (a.codes?.admin ?? "").localeCompare(b.codes?.admin ?? "")),
-    ).map((p) => ({ ...p, rows: p.rows.map((r) => ({ ...r, right: data.entities[r.e.parent ?? ""] ? displayName(data.entities[r.e.parent ?? ""], lang) : undefined })) }));
+        .sort((a, b) => (cityOrder.get(parentOf(data, a)?.id ?? "") ?? 1e9) - (cityOrder.get(parentOf(data, b)?.id ?? "") ?? 1e9) || (a.codes?.admin ?? "").localeCompare(b.codes?.admin ?? "")),
+    ).map((p) => ({ ...p, rows: p.rows.map((r) => ({ ...r, right: displayName(ownParent(data, r.e), lang) })) }));
     parts.wonders = flat(wonders.map((e) => ({ e })));
     parts.parties = flat(
       partyList.map((p) => ({
@@ -530,25 +483,31 @@ export function SearchBox() {
       sub(g, t(g, lang), routes[g], length),
     );
     // organisations by kind, each under the state it is based in
-    const stateOf = (e: Entity) => orgState(data, e);
+    const state = (e: Entity) => ownState(data, e);
     const stateAt = new Map(scopes.map((x, i) => [x.e.id, i]));
+    // cards under the one each belongs to (its state, or who awards it), the owners in the order of the scope choices
+    // (an owner that is no scope choice, a province or a union that awards an order, after those that are)
+    const byOwner = (list: Entity[], ownerOf: (e: Entity) => Entity): [Entity, Entity[]][] => {
+      const groups = new Map<Entity, Entity[]>();
+      for (const e of list) groups.set(ownerOf(e), [...(groups.get(ownerOf(e)) ?? []), e]);
+      return [...groups.entries()].sort(([a], [b]) => (stateAt.get(a.id) ?? 1e9) - (stateAt.get(b.id) ?? 1e9) || a.id.localeCompare(b.id));
+    };
     parts.organizations = EXPLORE.organizations.flatMap((k) =>
       sub(
         k,
-        SUB_TITLES[k][lang],
+        typeHeading(k, lang),
         Object.values(data.entities)
           .filter(
             (e) => e.kind === "organization" && e.subtype === k && inScope(e),
           )
           .sort(
             (a, b) =>
-              (stateAt.get(stateOf(a)?.id ?? "") ?? 1e9) -
-                (stateAt.get(stateOf(b)?.id ?? "") ?? 1e9) ||
+              (stateAt.get(state(a).id) ?? 1e9) -
+                (stateAt.get(state(b).id) ?? 1e9) ||
               displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh"),
           ),
         (e) => {
-          const s = stateOf(e);
-          return s ? shortName(s, lang) : undefined;
+          return shortName(state(e), lang);
         },
       ),
     );
@@ -560,58 +519,34 @@ export function SearchBox() {
     // "across borders" is for a company at work in three or more other states; one with a branch next door stays under its own
     const wide = (e: Entity) => (e.company?.operates_in?.length ?? 0) >= 3;
     const abroad = companies.filter(wide).sort(bySize);
-    const homeUnits = [...new Set(companies.map((e) => e.company?.unit ?? ""))]
-      .sort((a, b) => (stateAt.get(a) ?? 1e9) - (stateAt.get(b) ?? 1e9) || a.localeCompare(b));
     parts.companies = [
       ...sub("abroad", t("crossBorderCompanies", lang), abroad, trade),
-      ...homeUnits.flatMap((u) =>
-        sub(u, data.entities[u] ? shortName(data.entities[u], lang) : "", companies.filter((e) => (e.company?.unit ?? "") === u && !wide(e)).sort(bySize), trade),
-      ),
+      ...byOwner(companies.filter((e) => !wide(e)), state).flatMap(([owner, list]) => sub(owner.id, shortName(owner, lang), list.sort(bySize), trade)),
     ];
     // M205: people under their state, in the order of their highest role (leaders first)
-    const rank = (e: Entity) => roleRank(e.roles?.[0]?.role);
     const persons = Object.values(data.entities).filter((e) => e.kind === "person" && inScope(e));
-    const byState = new Map<string, Entity[]>();
-    for (const e of persons) byState.set(e.state ?? "", [...(byState.get(e.state ?? "") ?? []), e]);
-    parts.people = [...byState.entries()]
-      .sort(([a], [b]) => (stateAt.get(a) ?? 1e9) - (stateAt.get(b) ?? 1e9) || a.localeCompare(b))
-      .flatMap(([sid, list]) =>
-        sub(
-          sid,
-          data.entities[sid] ? shortName(data.entities[sid], lang) : "",
-          list.sort((a, b) => rank(a) - rank(b) || displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")),
-          (e) => personPost(e, lang),
-        ),
-      );
-    // M221: each state's orders and decorations, in its order of wear
-    const byOrderState = new Map<string, Entity[]>();
-    for (const e of Object.values(data.entities))
-      if (e.kind === "order" && inScope(e)) byOrderState.set(e.state ?? "", [...(byOrderState.get(e.state ?? "") ?? []), e]);
-    parts.orders = [...byOrderState.entries()]
-      .sort(([a], [b]) => (stateAt.get(a) ?? 1e9) - (stateAt.get(b) ?? 1e9) || a.localeCompare(b))
-      .flatMap(([sid, list]) =>
-        sub(
-          sid,
-          data.entities[sid] ? shortName(data.entities[sid], lang) : "",
-          list.sort((a, b) => (a.order?.precedence ?? 99) - (b.order?.precedence ?? 99)),
-          (e) => kindLabel(e, lang),
-        ),
-      );
+    parts.people = byOwner(persons, state).flatMap(([owner, list]) =>
+      sub(
+        owner.id,
+        shortName(owner, lang),
+        list.sort((a, b) => personRank(a) - personRank(b) || displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")),
+        (e) => personPost(e, lang),
+      ),
+    );
+    // M221: the orders and decorations of each state, province or union that awards them, in its order of wear
+    const orders = Object.values(data.entities).filter((e) => e.kind === "order" && inScope(e));
+    parts.orders = byOwner(orders, (e) => issuerOf(data, e)).flatMap(([owner, list]) =>
+      sub(
+        owner.id,
+        shortName(owner, lang),
+        list.sort((a, b) => (a.order?.precedence ?? 99) - (b.order?.precedence ?? 99)),
+        (e) => typeName(e, lang),
+      ),
+    );
     // M229: each state's armed forces, each force followed by those under it
-    const byForceState = new Map<string, Entity[]>();
-    for (const e of Object.values(data.entities))
-      if (e.kind === "force" && !e.force?.parent && inScope(e)) byForceState.set(e.state ?? "", [...(byForceState.get(e.state ?? "") ?? []), e]);
+    const topForces = Object.values(data.entities).filter((e) => e.kind === "force" && !e.force?.parent && inScope(e));
     const tree = (e: Entity): Entity[] => [e, ...(e.force?.children ?? []).map((id) => data.entities[id]).filter(Boolean).flatMap(tree)];
-    parts.forces = [...byForceState.entries()]
-      .sort(([a], [b]) => (stateAt.get(a) ?? 1e9) - (stateAt.get(b) ?? 1e9) || a.localeCompare(b))
-      .flatMap(([sid, list]) =>
-        sub(
-          sid,
-          data.entities[sid] ? shortName(data.entities[sid], lang) : "",
-          list.flatMap(tree),
-          (e) => kindLabel(e, lang),
-        ),
-      );
+    parts.forces = byOwner(topForces, state).flatMap(([owner, list]) => sub(owner.id, shortName(owner, lang), list.flatMap(tree), (e) => typeName(e, lang)));
     // M268: wars and conflicts with a side in the scope, the fighting ones first, then by when they began
     const STATUS_ORDER = ["active", "ceasefire", "frozen", "dispute", "ended"];
     parts.conflicts = flat(
@@ -622,7 +557,7 @@ export function SearchBox() {
             STATUS_ORDER.indexOf(a.conflict!.status) - STATUS_ORDER.indexOf(b.conflict!.status) ||
             a.conflict!.start.localeCompare(b.conflict!.start),
         )
-        .map((e) => ({ e, right: `${e.conflict!.start.split(".")[0]}–${e.conflict!.end?.split(".")[0] ?? ""}` })),
+        .map((e) => ({ e, right: formatSpan(yearOf(e.conflict!.start), e.conflict!.end === undefined ? undefined : yearOf(e.conflict!.end), lang, "figures") })),
     );
     // blocs: those with a member in the scope
     // M196: the states' blocs, then the party internationals (those with a member party in the scope)
@@ -680,7 +615,7 @@ export function SearchBox() {
     // metro lines by their cities, in the order of the city list, then by line number
     const cityAt = new Map(cities.map((c, i) => [c.id, i]));
     const lineNo = (e: Entity) => Number(/(\d+)/.exec(e.names.zh)?.[1] ?? 0);
-    const cityOf = (e: Entity) => e.ancestors?.find((a) => cityAt.has(a));
+    const cityOf = (e: Entity) => nearestAbove(data, e, (a) => cityAt.has(a.id))?.id;
     const metro = all
       .filter((e) => e.kind === "route" && e.network === "metro")
       .sort(
@@ -701,7 +636,7 @@ export function SearchBox() {
       if (BY_AREA.has(e.subtype ?? "") && s.area_km2_mapped)
         return [
           s.area_km2_mapped,
-          `${formatNumber(s.area_km2_mapped, lang, 0)} km²`,
+          formatQuantity(s.area_km2_mapped, "km2", lang),
         ];
       if (s.length_km) return [s.length_km, km(s.length_km)];
       const h = s.elevation_m ?? s.elev_max_m;
@@ -712,7 +647,7 @@ export function SearchBox() {
       parts[g] = EXPLORE.natural[g].flatMap((k) =>
         sub(
           k,
-          SUB_TITLES[k][lang],
+          typeHeading(k, lang),
           of(k).sort(
             (a, b) =>
               figure(b)[0] - figure(a)[0] ||
@@ -723,7 +658,7 @@ export function SearchBox() {
       );
     // airports and military sites under the territory or state they are in, in the order of the nations list
     const regionAt = new Map(nationList.map((n, i) => [n.id, i]));
-    const regionOf = (e: Entity) => e.ancestors?.find((a) => regionAt.has(a));
+    const regionOf = (e: Entity) => nearestAbove(data, e, (a) => regionAt.has(a.id))?.id;
     const byRegion = (
       list: Entity[],
       right: (e: Entity) => string | undefined,
@@ -747,9 +682,7 @@ export function SearchBox() {
         );
     };
     const cityName = (e: Entity) => {
-      const c = e.ancestors
-        ?.map((a) => data.entities[a])
-        .find((a) => a?.subtype === "locality");
+      const c = nearestAbove(data, e, (a) => a.subtype === "locality");
       return c ? displayName(c, lang) : undefined;
     };
     parts.airports = byRegion(
@@ -767,8 +700,8 @@ export function SearchBox() {
     parts.buildings = byRegion(
       all
         .filter((e) => e.kind === "place" && !OWN_GROUP_PLACES.has(e.subtype ?? "") && !MILITARY_SUBTYPES.has(e.subtype ?? ""))
-        .sort((a, b) => kindLabel(a, lang).localeCompare(kindLabel(b, lang), lang) || byName(a, b)),
-      (e) => kindLabel(e, lang),
+        .sort((a, b) => typeName(a, lang).localeCompare(typeName(b, lang), lang) || byName(a, b)),
+      (e) => typeName(e, lang),
     );
     parts.military = byRegion(
       all
@@ -778,7 +711,7 @@ export function SearchBox() {
             (a.subtype ?? "").localeCompare(b.subtype ?? "") ||
             displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh"),
         ),
-      (e) => kindLabel(e, lang),
+      (e) => typeName(e, lang),
     );
     return parts;
   }, [
@@ -973,7 +906,7 @@ export function SearchBox() {
                 : "text-muted hover:bg-hover hover:text-ink",
             )}
           >
-            {scopeEntity && hasEmblem(scopeEntity) ? (
+            {scopeEntity && hasFlag(scopeEntity) ? (
               <Emblem entity={scopeEntity} size={16} className="shrink-0" />
             ) : (
               <Search className="size-4 shrink-0" strokeWidth={2} />
@@ -1030,7 +963,7 @@ export function SearchBox() {
                           )}
                         >
                           <span className="grid size-5 shrink-0 place-items-center">
-                            {e && hasEmblem(e) ? (
+                            {e && hasFlag(e) ? (
                               <Emblem entity={e} size={20} />
                             ) : (
                               <Search
@@ -1102,12 +1035,13 @@ export function SearchBox() {
             transition={{ duration: 0.16, ease: "easeOut" }}
             className="glass scrollbar-thin absolute inset-x-0 top-14 z-20 max-h-[min(70dvh,560px)] overflow-y-auto rounded-2xl p-1.5"
           >
+            {/* the lists are tried afresh whenever what is searched for changes */}
+            <ErrorBoundary name={t("searchBroken", lang)} resetKey={`${scope ?? ""} ${query}`}>
             {showResults &&
               (hits.length ? (
                 <ul role="listbox">
                   {hits.map((h, i) => {
                     const e = h.entity;
-                    const accent = accentColor(data, e);
                     return (
                       <li key={e.id} role="option" aria-selected={i === cursor}>
                         <button
@@ -1119,22 +1053,7 @@ export function SearchBox() {
                             i === cursor && "bg-hover",
                           )}
                         >
-                          {hasEmblem(e) ? (
-                            <span className="grid size-9 shrink-0 place-items-center">
-                              <Emblem entity={e} size={32} />
-                            </span>
-                          ) : (
-                            <span
-                              className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"
-                              style={
-                                accent
-                                  ? { background: `${accent}22`, color: accent }
-                                  : undefined
-                              }
-                            >
-                              <EntityIcon entity={e} className="size-[18px]" />
-                            </span>
-                          )}
+                          <EntityMark entity={e} size="result" />
                           <span className="min-w-0 flex-1">
                             <span className="flex items-baseline gap-2">
                               <span className="truncate text-[14px] font-medium text-ink">
@@ -1145,17 +1064,10 @@ export function SearchBox() {
                               </span>
                             </span>
                             <span className="block truncate text-[12px] text-muted">
-                              {pathLabel(data, e, lang) || kindLabel(e, lang)}
+                              {resultLine(data, e, lang)}
                             </span>
                           </span>
-                          {e.ref &&
-                            (hasShield(e) ? (
-                              <RouteShield entity={e} height={20} />
-                            ) : (
-                              <span className="rounded-md border border-line px-1.5 py-0.5 text-[11px] font-medium text-muted">
-                                {e.ref}
-                              </span>
-                            ))}
+
                         </button>
                       </li>
                     );
@@ -1206,11 +1118,6 @@ export function SearchBox() {
                     >
                       {rows.map((r) => {
                         const e = r.e;
-                        const accent = accentColor(data, e);
-                        // a nation's cities fly the nation's flag
-                        const flagOf = hasEmblem(e)
-                          ? e
-                          : (data.entities[e.parent ?? ""] ?? e);
                         const active =
                           exploreFocus?.kind === "item" &&
                           exploreFocus.key === key &&
@@ -1226,73 +1133,7 @@ export function SearchBox() {
                               active && "bg-hover",
                             )}
                           >
-                            {g === "nations" ||
-                            g === "provinces" ||
-                            g === "cities" ||
-                            g === "parties" ||
-                            (g === "organizations" && hasEmblem(e)) ? (
-                              <Emblem
-                                entity={flagOf}
-                                size={20}
-                                className="shrink-0"
-                              />
-                            ) : g === "companies" ? (
-                              <CompanyLogo entity={e} size={24} className="mx-0.5 shrink-0" />
-                            ) : g === "wonders" ? (
-                              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-violet-500">
-                                <EntityIcon entity={e} className="size-3.5" />
-                              </span>
-                            ) : g === "blocs" ? (
-                              <span
-                                className="grid size-7 shrink-0 place-items-center rounded-lg"
-                                style={{
-                                  background: `color-mix(in srgb, ${accent} 15%, transparent)`,
-                                  color: accent,
-                                }}
-                              >
-                                <EntityIcon entity={e} className="size-3.5" />
-                              </span>
-                            ) : g === "transit" ? (
-                              <span className="flex w-9 shrink-0 justify-center">
-                                <span
-                                  className="h-1.5 w-6 rounded-full"
-                                  style={{ background: accent }}
-                                />
-                              </span>
-                            ) : g === "orders" ? (
-                              <span className="flex w-7 shrink-0 justify-center">
-                                <RibbonBar ribbon={e.order?.ribbon} width={24} height={9} />
-                              </span>
-                            ) : g === "organizations" ||
-                              g === "people" ||
-                              NATURAL_GROUPS.includes(g as NaturalGroup) ||
-                              g === "airports" ||
-                              g === "stations" ||
-                              g === "ports" ||
-                              g === "buildings" ||
-                              g === "districts" ||
-                              g === "military" ? (
-                              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-hover text-muted">
-                                <EntityIcon entity={e} className="size-3.5" />
-                              </span>
-                            ) : (
-                              <span className="flex w-9 shrink-0 justify-center">
-                                {hasShield(e) ? (
-                                  <RouteShield
-                                    entity={e}
-                                    height={
-                                      key === "roads:nationalExpressway"
-                                        ? 20
-                                        : 22
-                                    }
-                                  />
-                                ) : (
-                                  <span className="rounded border border-line px-1 text-[10px] font-medium whitespace-nowrap text-muted">
-                                    {e.ref}
-                                  </span>
-                                )}
-                              </span>
-                            )}
+                            <EntityMark entity={e} size="row" />
                             {g === "wonders" ? (
                               <span className="min-w-0 flex-1 leading-snug">
                                 <span className="block">
@@ -1363,6 +1204,7 @@ export function SearchBox() {
                 })}
               </div>
             )}
+            </ErrorBoundary>
           </motion.div>
         )}
       </AnimatePresence>

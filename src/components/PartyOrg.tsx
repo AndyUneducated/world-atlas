@@ -1,13 +1,14 @@
 import clsx from "clsx";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
-import { formatNumber, shortName, t, type StringKey } from "../lib/i18n";
+import { shortName, t, type StringKey } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
 import { Rows, Section, Sub, useCardOpen } from "./CardParts";
-import { Emblem, hasEmblem } from "./Emblem";
+import { Emblem } from "./Emblem";
 import { LinkedText } from "./LinkedText";
 import { PersonName } from "./Person";
+import { accentColor, formatNumber, formatQuantity, formatSpan, hasFlag, stateOf } from "../lib/read";
 
 const OFFICES_SHOWN = 8;
 
@@ -58,8 +59,8 @@ export function OrgansSection({
                 o.meets?.[lang],
                 o.term
                   ? lang === "zh"
-                    ? `任期 ${o.term} 年`
-                    : `${o.term}-year term`
+                    ? `任期 ${formatQuantity(o.term, "yearSpan", lang)}`
+                    : `term of ${formatQuantity(o.term, "yearSpan", lang)}`
                   : null,
               ]
                 .filter(Boolean)
@@ -140,7 +141,7 @@ export function OfficesHeldSection({
                 onClick={() => select(at.id)}
                 className="-mx-1 flex items-center gap-1.5 rounded-md px-1 text-[12px] font-medium text-muted hover:bg-hover hover:text-ink"
               >
-                {hasEmblem(at) && (
+                {hasFlag(at) && (
                   <Emblem entity={at} size={16} className="shrink-0" />
                 )}
                 {shortName(at, lang)}
@@ -215,12 +216,12 @@ export function InternationalSection({
         onClick={() => select(intl.id)}
         className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-hover"
       >
-        {hasEmblem(intl) ? (
+        {hasFlag(intl) ? (
           <Emblem entity={intl} size={26} className="shrink-0" />
         ) : (
           <span
             className="size-3 shrink-0 rounded-full"
-            style={{ background: intl.color }}
+            style={{ background: accentColor(data, intl) }}
           />
         )}
         <span className="min-w-0 flex-1">
@@ -229,11 +230,7 @@ export function InternationalSection({
           </span>
           <span className="block text-[12px] text-muted">
             {t(INTL_STATUS[i.status], lang)}
-            {i.since
-              ? lang === "zh"
-                ? ` · ${i.since} 年起`
-                : ` · since ${i.since}`
-              : ""}
+            {i.since ? ` · ${formatSpan(i.since, undefined, lang)}` : ""}
           </span>
         </span>
       </button>
@@ -267,19 +264,19 @@ export function InternationalMembers({
         >
           <ul className="-mx-2">
             {list.map((e) => {
-              const home = data.entities[e.home ?? e.based ?? ""];
+              const home = stateOf(data, e);
               return (
                 <li key={e.id}>
                   <button
                     onClick={() => select(e.id)}
                     className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] hover:bg-hover"
                   >
-                    {hasEmblem(e) ? (
+                    {hasFlag(e) ? (
                       <Emblem entity={e} size={20} className="shrink-0" />
                     ) : (
                       <span
                         className="size-2 shrink-0 rounded-full"
-                        style={{ background: e.color }}
+                        style={{ background: accentColor(data, e) }}
                       />
                     )}
                     <span className="min-w-0 flex-1 break-words leading-snug text-ink">

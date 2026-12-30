@@ -13,13 +13,12 @@ import {
   type RefObject,
 } from "react";
 import { ChevronRight } from "lucide-react";
-import { BASE_URL } from "../lib/data";
 import { inkOn } from "../lib/entity";
 import { shortName, t } from "../lib/i18n";
+import { formatNumber, formatQuantity } from "../lib/read";
 import type { AtlasData, Entity, Lang } from "../lib/types";
 import { registerCardScroller, useAtlas } from "../store";
-import { Emblem, hasEmblem } from "./Emblem";
-import { Lightbox } from "./Lightbox";
+import { EntityMark } from "./EntityMark";
 import { LINK, LinkedText } from "./LinkedText";
 
 /** An opened-or-not part of a card, kept with the card so going back shows it as it was left. */
@@ -215,6 +214,7 @@ const tone = (accent: string, i: number) => `color-mix(in srgb, ${accent} ${SHAR
 /** Shares of a whole (%) as one segmented bar, with the legend under it. A share without a colour of its own
  * takes a tone of `accent`, the largest share the strongest. */
 export function ShareBar({ parts, accent, barClassName = "h-2" }: { parts: Share[]; accent: string; barClassName?: string }) {
+  const lang = useAtlas((s) => s.lang);
   const color = (p: Share) => p.color ?? tone(accent, parts.filter((q) => q.value > p.value).length);
   return (
     <>
@@ -235,7 +235,7 @@ export function ShareBar({ parts, accent, barClassName = "h-2" }: { parts: Share
           <span key={p.label} className="flex items-center gap-1.5 text-muted">
             <span className="size-2 rounded-full" style={{ background: color(p) }} />
             {p.label}
-            <span className="text-ink tabular-nums">{p.value}%</span>
+            <span className="text-ink tabular-nums">{formatQuantity(p.value, "percent", lang)}</span>
           </span>
         ))}
       </div>
@@ -243,18 +243,20 @@ export function ShareBar({ parts, accent, barClassName = "h-2" }: { parts: Share
   );
 }
 
-/** One thin bar per share (0–100) in its own colour or `accent`, with its label and figure. */
+/** One thin bar per share (0–100) in its own colour or `accent`, with its label and figure: a percentage, or with
+ * `score` a mark out of a hundred, which is a bare number. */
 export function ShareRows({
   rows,
   accent,
-  unit = "%",
+  score,
   gridClassName = "grid-cols-[6rem_1fr_2.25rem]",
 }: {
   rows: Share[];
   accent?: string;
-  unit?: string;
+  score?: boolean;
   gridClassName?: string;
 }) {
+  const lang = useAtlas((s) => s.lang);
   return (
     <div className="space-y-1.5">
       {rows.map((r, i) => (
@@ -269,10 +271,7 @@ export function ShareRows({
               transition={{ duration: 0.6, delay: 0.05 * i, ease: "easeOut" }}
             />
           </span>
-          <span className="text-right text-ink tabular-nums">
-            {r.value}
-            {unit}
-          </span>
+          <span className="text-right text-ink tabular-nums">{score ? formatNumber(r.value, lang) : formatQuantity(r.value, "percent", lang)}</span>
         </div>
       ))}
     </div>
@@ -413,7 +412,7 @@ export function PartOf({ data, lang, chain, mapped }: { data: AtlasData; lang: L
                 <span className="px-1.5 py-1 text-[13px] text-muted">{c.label}</span>
               ) : (
                 <button disabled={!opens} onClick={() => select(c.id)} className={clsx("flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-left text-[13px] text-ink", opens && "hover:bg-hover")}>
-                  {hasEmblem(c) && <Emblem entity={c} size={18} className="shrink-0" />}
+                  <EntityMark entity={c} size="inline" />
                   {shortName(c, lang)}
                 </button>
               )}
@@ -436,47 +435,5 @@ export function EntityLink({ data, id, lang, label, icon, className }: { data: A
       {icon}
       {label ?? shortName(e, lang)}
     </button>
-  );
-}
-
-/** A force's insignia beside its name in a list; left out if the file does not load. */
-export function InsigniaIcon({ entity, width = 15 }: { entity: Entity; width?: number }) {
-  if (!entity.image) return null;
-  return <img src={`${BASE_URL}${entity.image}`} alt="" loading="lazy" width={width} height={Math.round(width * 1.2)} className="shrink-0" onError={(ev) => (ev.currentTarget.style.display = "none")} />;
-}
-
-/** A picture on a card that opens large over the page (a portrait, an order, an insignia, a conflict's painting): the
- * small picture is the button, and the same file is shown at `large`. A file that does not load gives way to
- * `fallback`, nothing unless one is given. */
-export function ZoomImage({
-  src,
-  caption,
-  className,
-  thumb,
-  large,
-  fallback = null,
-}: {
-  src: string;
-  caption: string;
-  /** The button's classes. */
-  className: string;
-  thumb: { className: string; width?: number; height?: number; lazy?: boolean };
-  large: { width: number; height: number; className?: string };
-  fallback?: ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-  const [failed, setFailed] = useState<string | null>(null);
-  const lang = useAtlas((s) => s.lang);
-  if (failed === src) return <>{fallback}</>;
-  const size = thumb.width !== undefined ? { width: thumb.width, height: thumb.height } : undefined;
-  return (
-    <>
-      <button onClick={() => setOpen(true)} className={className} aria-label={t("enlarge", lang)}>
-        <img src={src} alt="" loading={thumb.lazy ? "lazy" : undefined} {...size} className={thumb.className} style={size} onError={() => setFailed(src)} />
-      </button>
-      <Lightbox open={open} onClose={() => setOpen(false)} caption={caption}>
-        <img src={src} alt="" width={large.width} height={large.height} className={large.className ?? "rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]"} style={{ width: large.width, height: large.height }} />
-      </Lightbox>
-    </>
   );
 }

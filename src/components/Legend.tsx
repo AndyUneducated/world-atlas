@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { t, type StringKey } from "../lib/i18n";
 import { DENSITY_BREAKS } from "../lib/style";
 import { BUILDING_CLASSES, LANDCOVER_CLASSES, THEMES, type MapTheme } from "../lib/themes";
+import { unitName } from "../lib/read";
 import type { Entity, Lang } from "../lib/types";
 import { useAtlas, zonesShown, type LayerToggles } from "../store";
 import { RouteShield } from "./RouteShield";
@@ -187,13 +188,13 @@ function LegendBody({ m, layers, lang }: { m: MapTheme; layers: LayerToggles; la
       )}
       {layers.terrain && (
         <section>
-          <Heading unit="m">{t("elevation", lang)}</Heading>
+          <Heading unit={unitName("m", lang)}>{t("elevation", lang)}</Heading>
           <ElevationRamp relief={m.terrain.relief} />
         </section>
       )}
       {layers.choropleth && (
         <section>
-          <Heading unit={t("perKm2", lang)}>{t("choropleth", lang)}</Heading>
+          <Heading unit={unitName("perKm2", lang)}>{t("choropleth", lang)}</Heading>
           <Ramp colors={m.choropleth} ticks={DENSITY_BREAKS.map((b) => (b >= 1000 ? `${b / 1000}k` : String(b)))} />
         </section>
       )}

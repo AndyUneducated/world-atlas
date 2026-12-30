@@ -1,50 +1,11 @@
 import type { ReactNode } from "react";
-import { BASE_URL } from "../lib/data";
 import { displayName, shortName, t } from "../lib/i18n";
-import { personPost } from "../lib/people";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
-import { EntityLink, Groups, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
+import { EntityLink, Groups, Rows, Section, type GroupDef } from "./CardParts";
+import { EntityMark, RibbonBar } from "./EntityMark";
 import { LINK, LinkedText } from "./LinkedText";
-
-/** An order's ribbon bar (M221), drawn from its stripes so the colours are exactly the ones recorded. */
-export function RibbonBar({ ribbon, width = 30, height = 10 }: { ribbon?: { color: string; w: number }[]; width?: number; height?: number }) {
-  if (!ribbon?.length) return null;
-  const total = ribbon.reduce((s, x) => s + x.w, 0);
-  let x = 0;
-  return (
-    <svg width={width} height={height} viewBox={`0 0 ${total} 10`} preserveAspectRatio="none" className="shrink-0 rounded-[2px] shadow-[0_0_0_0.5px_rgba(0,0,0,0.35)]" aria-hidden>
-      {ribbon.map((s, i) => {
-        const r = <rect key={i} x={x} y={0} width={s.w + 0.02} height={10} fill={s.color} />;
-        x += s.w;
-        return r;
-      })}
-    </svg>
-  );
-}
-
-/** The picture of an order's highest grade, opening large; without one, its ribbon. */
-export function OrderImage({ entity }: { entity: Entity }) {
-  const lang = useAtlas((s) => s.lang);
-  const size = 72;
-  const ribbon = (
-    <span className="grid shrink-0 place-items-center rounded-xl bg-hover" style={{ width: size, height: size }}>
-      <RibbonBar ribbon={entity.order?.ribbon} width={size * 0.7} height={size * 0.24} />
-    </span>
-  );
-  if (!entity.image) return ribbon;
-  const big = Math.min(768, window.innerWidth - 48, window.innerHeight - 96);
-  return (
-    <ZoomImage
-      src={`${BASE_URL}${entity.image}`}
-      caption={displayName(entity, lang)}
-      className="shrink-0 cursor-zoom-in transition-transform duration-200 hover:scale-[1.03]"
-      thumb={{ width: size, height: size, lazy: true, className: "rounded-xl object-cover shadow-md" }}
-      large={{ width: big, height: big }}
-      fallback={ribbon}
-    />
-  );
-}
+import { formatDate, issuerOf, personPost, stateOf } from "../lib/read";
 
 /** What follows an order's name in an honour line: a grade in the line's own type, then the times and years in
  * brackets set smaller and muted, so that a long list of years (an honour received many times) reads as a note. */
@@ -72,7 +33,7 @@ export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: 
     <li className="flex items-baseline gap-2">
       {o ? (
         <button onClick={() => select(o.id)} className="translate-y-[1px] self-center" aria-label={displayName(o, lang)}>
-          <RibbonBar ribbon={o.order?.ribbon} width={22} height={8} />
+          <EntityMark entity={o} size="inline" />
         </button>
       ) : (
         <span className="text-amber-500">▪</span>
@@ -97,8 +58,9 @@ export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: 
 /** An order's card (M221): the same parts for every order, how it came about first as every card's overview is
  * (M287); a part it has nothing for is left out. */
 export function OrderSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
-  const f = entity.order ?? {};
-  const state = entity.state ? data.entities[entity.state] : undefined;
+  const f = entity.order;
+  if (!f) return null;
+  const issuer = issuerOf(data, entity);
   // M229: forces hold an order too; they are listed apart from the people
   const holders = (entity.holders ?? []).filter((h) => data.entities[h.id]?.kind !== "force");
   const units = (entity.holders ?? []).filter((h) => data.entities[h.id]?.kind === "force");
@@ -107,11 +69,11 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
   const living = people.filter((id) => !data.entities[id]?.person?.died).length;
   const link = (id: string, label: string): ReactNode => <EntityLink data={data} id={id} lang={lang} label={label} />;
   const basic: [string, ReactNode][] = [];
-  if (f.established) basic.push([t("orderEstablished", lang), lang === "zh" ? `${f.established} 年` : String(f.established)]);
-  if (f.precedence) basic.push([t("orderPrecedence", lang), lang === "zh" ? `${state?.kind === "bloc" ? "联盟" : "本国"}第 ${f.precedence} 位` : `${f.precedence} in the ${state?.kind === "bloc" ? "Union" : "state"}'s order of wear`]);
-  // M246: its neighbours in the state's order of wear
+  if (f.established) basic.push([t("orderEstablished", lang), formatDate(f.established, lang)]);
+  if (f.precedence) basic.push([t("orderPrecedence", lang), lang === "zh" ? `${shortName(issuer, lang)}第 ${f.precedence} 位` : `No. ${f.precedence} in ${shortName(issuer, lang)}'s order of wear`]);
+  // M246: its neighbours in its issuer's order of wear
   const ladder = Object.values(data.entities)
-    .filter((o) => o.kind === "order" && o.state === entity.state && o.order?.precedence)
+    .filter((o) => o.kind === "order" && issuerOf(data, o) === issuer && o.order?.precedence)
     .sort((a, b) => a.order!.precedence! - b.order!.precedence!);
   const at = ladder.findIndex((o) => o.id === entity.id);
   if (at > 0) basic.push([t("orderHigher", lang), link(ladder[at - 1].id, displayName(ladder[at - 1], lang))]);
@@ -187,20 +149,16 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
     {
       key: "design",
       title: t("orderDesign", lang),
-      show: !!((f.design || f.ribbon)),
+      show: true,
       body: (
         <>
-          {(f.design || f.ribbon) && (
-            <Section title={t("orderDesign", lang)}>
-              {f.ribbon && (
-                <div className="mb-2 flex items-center gap-2 text-[12px] text-muted">
-                  <RibbonBar ribbon={f.ribbon} width={64} height={18} />
-                  <span>{t("orderRibbon", lang)}</span>
-                </div>
-              )}
-              {f.design && <p className="text-[13.5px] leading-relaxed text-ink">{f.design[lang]}</p>}
-            </Section>
-          )}
+          <Section title={t("orderDesign", lang)}>
+            <div className="mb-2 flex items-center gap-2 text-[12px] text-muted">
+              <RibbonBar ribbon={f.ribbon} width={64} height={18} />
+              <span>{t("orderRibbon", lang)}</span>
+            </div>
+            <p className="text-[13.5px] leading-relaxed text-ink">{f.design[lang]}</p>
+          </Section>
         </>
       ),
     },
@@ -249,7 +207,7 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
               <ul className="space-y-0.5 text-[13px] text-ink">
                 {units.map((h, i) => {
                   const u = data.entities[h.id];
-                  const st = u.state ? data.entities[u.state] : undefined;
+                  const st = stateOf(data, u);
                   return (
                     <li key={i} className="flex items-baseline justify-between gap-3">
                       <span className="min-w-0">

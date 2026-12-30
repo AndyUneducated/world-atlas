@@ -1,4 +1,4 @@
-import { kindLabel } from "./i18n";
+import { headLine } from "./read";
 import { NAME_LANGS, type Entity } from "./types";
 
 interface Doc {
@@ -93,7 +93,8 @@ export class SearchIndex {
           // a force's subtype (district, division …) is not a division's: forces weigh by their level, higher first
           (e.kind === "force" ? 12 - (e.force?.level ?? 2) * 3 : (KIND_WEIGHT[(e.kind === "route" ? e.class : e.subtype) ?? ""] ?? 5)) +
           (e.population ? Math.log10(e.population) : 0);
-        const labels = [kindLabel(e, "zh"), kindLabel(e, "en")].filter(Boolean).map(norm);
+        // found by the line over its name: what it is, and for a person their post
+        const labels = [headLine(e, "zh"), headLine(e, "en")].map(norm);
         return { entity: e, keys: [...keys, ...latin], latin, labels, weight };
       });
   }

@@ -1,5 +1,5 @@
 {
-  "_comment": "Rules the person cards share between the site (src/lib/people.ts) and the build (pipeline/atlas/people.py): the world's present year, the order of a person's roles (the first is the one their card and the explore list show), and how card text links a place, party, organisation or person, and which English names are a withheld name or a rule rather than a person.",
+  "_comment": "Rules the person cards share between the site (src/lib/people.ts) and the build (pipeline/atlas/people.py): the world's present year, the order of a person's roles (the first is the one their card and the explore list show) and what a person no card seats is filed under (`unseated`, after every role), and how card text links a place, party, organisation or person, and which English names are a withheld name or a rule rather than a person.",
   "now": 2050,
   "role_order": [
     "head",
@@ -20,6 +20,7 @@
     "party_second",
     "org_head"
   ],
+  "unseated": "other",
   "link": "\\[\\[([a-z]+_[0-9a-z]{6}|country:[A-Z]{2})\\]\\]",
   "placeholder": "^(Unknown|Not publicly|None named|Identity |On the Dharma King)"
 }

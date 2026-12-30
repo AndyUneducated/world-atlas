@@ -14,7 +14,7 @@ import {
   type GroupDef,
 } from "./CardParts";
 import { WarStatusTag } from "./Conflict";
-import { Emblem, hasEmblem } from "./Emblem";
+import { Emblem } from "./Emblem";
 import { LINK } from "./LinkedText";
 import {
   InternationalMembers,
@@ -33,15 +33,7 @@ import {
   OfficeRows,
   type PartyPart,
 } from "./Politics";
-import { isRegistryCountry } from "../lib/entity";
-import {
-  displayName,
-  formatNumber,
-  formatPopulation,
-  shortName,
-  t,
-  type StringKey,
-} from "../lib/i18n";
+import { displayName, shortName, t, type StringKey } from "../lib/i18n";
 import type {
   AtlasData,
   Entity,
@@ -53,6 +45,7 @@ import type {
 } from "../lib/types";
 import { useAtlas } from "../store";
 import { PersonName } from "./Person";
+import { accentColor, emblemsAs, formatDate, formatPopulation, formatQuantity, hasFlag, isRegistryCountry, stateOf } from "../lib/read";
 
 const STRENGTH: Localized[] = [
   { zh: "微弱", en: "Token" },
@@ -93,12 +86,12 @@ function StateChip({
           : undefined
       }
     >
-      {hasEmblem(e) ? (
+      {hasFlag(e) ? (
         <Emblem entity={e} size={18} className="shrink-0" />
       ) : (
         <span
           className="ml-1 size-2 rounded-full"
-          style={{ background: e.color ?? "var(--ui-faint)" }}
+          style={{ background: accentColor(data, e) }}
         />
       )}
       {shortName(e, lang)}
@@ -131,7 +124,7 @@ function BlocBadge({
     <button
       onClick={() => select(bloc.id)}
       className="flex items-baseline gap-1.5 rounded-xl py-0.5 pr-2.5 pl-2 text-[12px] font-semibold text-white shadow-sm transition-transform hover:scale-[1.03]"
-      style={{ background: bloc.color }}
+      style={{ background: accentColor(data, bloc) }}
     >
       <span className="shrink-0">{shortName(bloc, lang)}</span>
       {facts.bloc_role && (
@@ -503,7 +496,7 @@ function ArmedForces({
           [t("reserve", lang), people(m.reserve, lang)],
           ...(m.budget_gdp
             ? ([
-                [t("budget", lang), `${formatNumber(m.budget_gdp, lang, 1)}%`],
+                [t("budget", lang), formatQuantity(m.budget_gdp, "percent", lang)],
               ] as [string, ReactNode][])
             : []),
           ...(m.service
@@ -552,7 +545,7 @@ function ArmedForces({
 function forceLinks(data: AtlasData, owner: Entity): Record<string, string> {
   const out: Record<string, string> = {};
   const states = new Set(owner.kind === "bloc" ? owner.member_nations : [owner.id]);
-  for (const e of Object.values(data.entities)) if (e.kind === "force" && states.has(e.state ?? "") && !e.force?.parent) out[e.names.zh] = e.id;
+  for (const e of Object.values(data.entities)) if (e.kind === "force" && states.has(stateOf(data, e)?.id ?? "") && !e.force?.parent) out[e.names.zh] = e.id;
   return out;
 }
 
@@ -589,7 +582,7 @@ function UnionSections({ data, entity, lang }: { data: AtlasData; entity: Entity
           <ul className="space-y-2.5">
             {entity.treaties.map((x) => (
               <li key={x.names.en} className="text-[13px] leading-snug">
-                <span className="mr-2 text-muted tabular-nums">{x.year}</span>
+                <span className="mr-2 text-muted tabular-nums">{formatDate(x.year, lang, "figures")}</span>
                 <span className="font-medium text-ink">{x.names[lang]}</span>
                 {notes(x)}
               </li>
@@ -730,7 +723,7 @@ function FreedomSection({ facts, lang }: { facts: NationFacts; lang: Lang }) {
           value: fr[k],
           color: freedomTone(fr[k]),
         }))}
-        unit=""
+        score
         gridClassName="grid-cols-[5.5rem_1fr_2rem]"
       />
       <p className="mt-2 text-[11px] text-faint">{t("freedomNote", lang)}</p>
@@ -836,25 +829,14 @@ export function LocalSymbolsSection({
 }) {
   const s = entity.symbols;
   if (!s) return null;
-  const level: Localized =
-    entity.subtype !== "dependency"
-      ? { zh: "市", en: "City" }
-      : entity.parent === "country:US"
-        ? { zh: "州", en: "State" }
-        : entity.title // a state's province, autonomous region … (M276)
-          ? entity.title.zh === "省"
-            ? { zh: "省", en: "Provincial" }
-            : { zh: "区", en: "Regional" }
-          : { zh: "区", en: "Territorial" };
+  const level = emblemsAs(entity, lang);
   return (
     <Section title={t("emblems", lang)}>
       <Rows
         rows={SYMBOL_KEYS.filter((k) => s[k]).map(
           (k) =>
             [
-              lang === "zh"
-                ? level.zh + SYMBOL_NAMES[k].zh
-                : `${level.en} ${SYMBOL_NAMES[k].en}`,
+              lang === "zh" ? level + SYMBOL_NAMES[k].zh : `${level} ${SYMBOL_NAMES[k].en}`,
               s[k]![lang],
             ] as [string, ReactNode],
         )}
@@ -994,7 +976,7 @@ function divisionGroups(
           <LocalSymbolsSection entity={entity} lang={lang} />
         </>
       ),
-      show: !!(entity.flag || entity.symbols),
+      show: hasFlag(entity) || !!entity.symbols,
     },
     {
       key: "facts",
@@ -1071,7 +1053,7 @@ function partyGroups(
       key: "symbols",
       title: t("symbols", lang),
       body: shared.flag,
-      show: !!entity.flag,
+      show: hasFlag(entity),
     },
     {
       key: "facts",
@@ -1239,7 +1221,7 @@ function MemberList({
             className="group w-full rounded-lg px-2 py-1.5 text-left hover:bg-hover"
           >
             <div className="flex items-center gap-2">
-              {hasEmblem(m) && (
+              {hasFlag(m) && (
                 <Emblem
                   entity={m}
                   size={22}
@@ -1266,7 +1248,7 @@ function MemberList({
                   className="h-full rounded-full opacity-80"
                   style={{
                     width: `${(100 * m.population) / max}%`,
-                    background: m.color,
+                    background: accentColor(data, m),
                   }}
                 />
               </div>
@@ -1312,7 +1294,7 @@ function blocGroups(
               />
               <Tile
                 label={t("area", lang)}
-                value={`${formatNumber(Math.round(area / 1000), lang)}k km²`}
+                value={formatQuantity(area, "km2", lang)}
                 tone={accent}
               />
               <Tile
@@ -1366,7 +1348,7 @@ function blocGroups(
       key: "symbols",
       title: t("symbols", lang),
       body: shared.flag,
-      show: !!entity.flag,
+      show: hasFlag(entity),
     },
   ];
 }
@@ -1384,12 +1366,12 @@ function internationalGroups(
   const homes = new Set(
     members
       .filter((m) => m.status === "member")
-      .map((m) => data.entities[m.id]?.home)
+      .map((m) => data.entities[m.id] && stateOf(data, data.entities[m.id])?.id)
       .filter(Boolean),
   );
   const rows: [string, ReactNode][] = [
     ...(entity.founded
-      ? [[t("orgFounded", lang), String(entity.founded)] as [string, ReactNode]]
+      ? [[t("orgFounded", lang), formatDate(entity.founded, lang)] as [string, ReactNode]]
       : []),
     ...(entity.head
       ? [
@@ -1474,7 +1456,7 @@ function internationalGroups(
       key: "symbols",
       title: t("symbols", lang),
       body: shared.flag,
-      show: !!entity.flag,
+      show: hasFlag(entity),
     },
   ];
 }
@@ -1532,7 +1514,7 @@ function organizationGroups(
       key: "symbols",
       title: t("symbols", lang),
       body: shared.flag,
-      show: !!entity.flag,
+      show: hasFlag(entity),
     },
   ];
 }
@@ -1571,7 +1553,7 @@ export function BackedSection({
                   data={data}
                   id={id}
                   lang={lang}
-                  tone={bloc?.color}
+                  tone={bloc && accentColor(data, bloc)}
                 />
               ))}
             </Chips>

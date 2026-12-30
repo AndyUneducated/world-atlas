@@ -1,9 +1,11 @@
-import { personPost } from "./people";
+import { onIsland } from "./read/belong";
 import type { Entity, Lang, Localized, NameLang } from "./types";
 
 const STRINGS = {
   searchPlaceholder: { zh: "搜索地点、道路、车站、山川", en: "Search places, roads, stations, landforms" },
   noResults: { zh: "没有找到匹配的结果", en: "No matching results" },
+  cardBroken: { zh: "这张名片无法显示", en: "This card could not be shown" },
+  searchBroken: { zh: "搜索和探索栏无法显示", en: "Search and explore could not be shown" },
   exploreCities: { zh: "城市", en: "Cities" },
   exploreNations: { zh: "国家", en: "Countries" },
   exploreRoads: { zh: "公路", en: "Highways" },
@@ -65,7 +67,6 @@ const STRINGS = {
   conflict: { zh: "冲突", en: "Conflict" },
   conflictStatus: { zh: "状态", en: "Status" },
   conflictYears: { zh: "时间", en: "Years" },
-  conflictSince: { zh: "{y} 年至今", en: "{y} to date" },
   conflictPlaces: { zh: "地点", en: "Where" },
   conflictSides: { zh: "交战各方", en: "Sides" },
   conflictStates: { zh: "国家", en: "States" },
@@ -327,8 +328,6 @@ const STRINGS = {
   zoomIn: { zh: "放大", en: "Zoom in" },
   zoomOut: { zh: "缩小", en: "Zoom out" },
   resetNorth: { zh: "指北", en: "Reset north" },
-  perKm2: { zh: "人/km²", en: "/km²" },
-  hectares: { zh: "公顷", en: "ha" },
   loading: { zh: "正在载入地图", en: "Loading map" },
   loadParsing: { zh: "下载完成，正在整理数据…", en: "Downloaded. Putting the map together…" },
   loadLeft: { zh: "约剩 {n}", en: "about {n} left" },
@@ -359,6 +358,7 @@ const STRINGS = {
   speedLimit: { zh: "限速", en: "Speed limit" },
   noLimit: { zh: "不限速", en: "No limit" },
   inPlaces: { zh: "局部", en: "in places" },
+  monthlyMean: { zh: "（月平均）", en: " (monthly mean)" },
   engineeringTitle: { zh: "工程与投资", en: "Engineering & cost" },
   bridges: { zh: "桥梁", en: "Bridges" },
   tunnels: { zh: "隧道", en: "Tunnels" },
@@ -395,8 +395,6 @@ const STRINGS = {
   propulsion: { zh: "牵引方式", en: "Propulsion" },
   formation: { zh: "编组", en: "Train formation" },
   signalling: { zh: "信号", en: "Signalling" },
-  hour: { zh: "小时", en: "h" },
-  minute: { zh: "分钟", en: "min" },
   background: { zh: "建设背景", en: "Background" },
   roadTitle: { zh: "道路概况", en: "Road profile" },
   lanes: { zh: "车道", en: "Lanes" },
@@ -719,7 +717,8 @@ const SPECIAL_LABELS: Record<string, Record<Lang, string>> = {
   military_zone: { zh: "军事管理区", en: "Military zone" },
 };
 
-const SUBTYPE_LABELS: Record<string, Record<Lang, string>> = {
+/** `many`: the English plural, for a type that heads a list in the explore panel (src/lib/explore-groups.json). */
+const SUBTYPE_LABELS: Record<string, Record<Lang, string> & { many?: string }> = {
   country: { zh: "国家", en: "Country" },
   bloc: { zh: "阵营", en: "Bloc" },
   international: { zh: "政党国际", en: "Party international" },
@@ -727,30 +726,30 @@ const SUBTYPE_LABELS: Record<string, Record<Lang, string>> = {
   locality: { zh: "市", en: "City" },
   borough: { zh: "区", en: "District" },
   party: { zh: "政党", en: "Political party" },
-  union: { zh: "工会", en: "Trade union" },
-  business: { zh: "商会与财团", en: "Business group" },
+  union: { zh: "工会", en: "Trade union", many: "Trade unions" },
+  business: { zh: "商会与财团", en: "Business group", many: "Business groups" },
   company: { zh: "企业", en: "Company" },
-  religious: { zh: "宗教团体", en: "Religious body" },
-  media: { zh: "媒体", en: "Media" },
-  ngo: { zh: "非政府组织", en: "Non-governmental organisation" },
-  armed: { zh: "武装组织", en: "Armed group" },
+  religious: { zh: "宗教团体", en: "Religious body", many: "Religious bodies" },
+  media: { zh: "媒体", en: "Media", many: "Media" },
+  ngo: { zh: "非政府组织", en: "Non-governmental organisation", many: "Non-governmental organisations" },
+  armed: { zh: "武装组织", en: "Armed group", many: "Armed groups" },
   other: { zh: "组织", en: "Organisation" },
-  mountain_range: { zh: "山脉", en: "Mountain range" },
-  ridge: { zh: "山岭", en: "Ridge" },
-  plateau: { zh: "高原", en: "Plateau" },
-  archipelago: { zh: "群岛", en: "Archipelago" },
-  volcano: { zh: "火山", en: "Volcano" },
-  river: { zh: "河流", en: "River" },
-  lake: { zh: "湖泊", en: "Lake" },
-  bay: { zh: "海湾", en: "Bay" },
-  fjord: { zh: "峡湾", en: "Fjord" },
-  cape: { zh: "岬角", en: "Cape" },
-  strait: { zh: "海峡", en: "Strait" },
-  island: { zh: "岛屿", en: "Island" },
-  estuary: { zh: "河口", en: "River mouth" },
-  peak: { zh: "山峰", en: "Peak" },
-  pass: { zh: "山口", en: "Mountain pass" },
-  glacier: { zh: "冰川", en: "Glacier" },
+  mountain_range: { zh: "山脉", en: "Mountain range", many: "Mountain ranges" },
+  ridge: { zh: "山岭", en: "Ridge", many: "Ridges" },
+  plateau: { zh: "高原", en: "Plateau", many: "Plateaus" },
+  archipelago: { zh: "群岛", en: "Archipelago", many: "Archipelagos" },
+  volcano: { zh: "火山", en: "Volcano", many: "Volcanoes" },
+  river: { zh: "河流", en: "River", many: "Rivers" },
+  lake: { zh: "湖泊", en: "Lake", many: "Lakes" },
+  bay: { zh: "海湾", en: "Bay", many: "Bays" },
+  fjord: { zh: "峡湾", en: "Fjord", many: "Fjords" },
+  cape: { zh: "岬角", en: "Cape", many: "Capes" },
+  strait: { zh: "海峡", en: "Strait", many: "Straits" },
+  island: { zh: "岛屿", en: "Island", many: "Islands" },
+  estuary: { zh: "河口", en: "Estuary", many: "Estuaries" },
+  peak: { zh: "山峰", en: "Peak", many: "Peaks" },
+  pass: { zh: "山口", en: "Mountain pass", many: "Mountain passes" },
+  glacier: { zh: "冰川", en: "Glacier", many: "Glaciers" },
   government: { zh: "政府机关", en: "Government" },
   plaza: { zh: "广场", en: "Square" },
   museum: { zh: "博物馆", en: "Museum" },
@@ -874,11 +873,6 @@ const NETWORK_LABELS: Record<string, Record<Lang, string>> = {
   metro: { zh: "地铁线路", en: "Metro line" },
 };
 
-/** A route on an island of states rather than in a territory: it lies under no registry country (China, the United States). */
-export function onIsland(e: Entity): boolean {
-  return !!e.ancestors?.length && !e.ancestors.some((a) => a.startsWith("country:"));
-}
-
 /** The kinds of armed force (M229). Every type in pipeline/atlas/military.py TYPES needs a name here: the build
  * checks it (pipeline/atlas/labels.py), as it does the other tables of names a card looks its type up in. */
 const FORCE_TYPES: Record<string, Localized> = {
@@ -918,23 +912,45 @@ const ORDER_TYPES: Record<string, Localized> = {
   service: { zh: "服役章", en: "Service medal" },
 };
 
-export function kindLabel(e: Entity, lang: Lang): string {
-  if (e.kind === "route" && e.maglev) return STRINGS[e.maglev === "open" ? "maglevOpenLine" : "maglevLine"][lang];
-  if (e.kind === "route" && e.conventional) return STRINGS[e.network === "freight_rail" ? "conventionalFreight" : "conventionalLine"][lang];
-  // on an island of states (Ranova, Vedra) the highways are trunk roads and the numbered branches secondary roads:
-  // there are no territories there; a territory's routes sit under China or the United States
-  if (e.kind === "route" && onIsland(e) && e.network === "territorial_highway") return STRINGS.trunkRoad[lang];
-  if (e.kind === "route" && onIsland(e) && e.network === "municipal_road" && e.ref) return STRINGS.secondaryRoad[lang];
-  if (e.kind === "route") return NETWORK_LABELS[e.network ?? ""]?.[lang] ?? e.class ?? "";
-  if (e.subtype === "station" && e.source === "generated:metro") return STRINGS.metroStation[lang];
-  if (e.subtype === "station") return STRINGS.railStation[lang];
-  if (e.special_status && SPECIAL_LABELS[e.special_status]) return SPECIAL_LABELS[e.special_status][lang];
-  if (e.kind === "person") return personPost(e, lang) ?? STRINGS.person[lang];
-  if (e.kind === "order") return ORDER_TYPES[e.subtype ?? ""]?.[lang] ?? STRINGS.exploreOrders[lang];
-  if (e.kind === "force") return FORCE_TYPES[e.subtype ?? ""]?.[lang] ?? STRINGS.exploreForces[lang];
+/** A row of a table of names, or an error: a type the build let through without a name (pipeline/atlas/labels.py
+ * checks every table against the pipeline's lists and against the built data, so this does not happen in a build
+ * that passed). */
+function named<T>(table: Record<string, T>, key: string | undefined, what: string): T {
+  const row = table[key ?? ""];
+  if (!row) throw new Error(`no name for ${what} ${JSON.stringify(key)} (src/lib/i18n.ts)`);
+  return row;
+}
+
+/** The name of the kind of thing a card is (M312): the one place a type is turned into words, for the card's head,
+ * the lists, search and the explore panel. Every card has one. A person's is "人物"; what is written after a
+ * person's name is their post, read with personPost. */
+export function typeName(e: Entity, lang: Lang): string {
+  if (e.kind === "route") {
+    if (e.maglev) return STRINGS[e.maglev === "open" ? "maglevOpenLine" : "maglevLine"][lang];
+    if (e.conventional) return STRINGS[e.network === "freight_rail" ? "conventionalFreight" : "conventionalLine"][lang];
+    // on an island of states (Ranova, Vedra) the highways are trunk roads and the numbered branches secondary roads:
+    // there are no territories there; a territory's routes sit under China or the United States
+    if (onIsland(e) && e.network === "territorial_highway") return STRINGS.trunkRoad[lang];
+    if (onIsland(e) && e.network === "municipal_road" && e.ref) return STRINGS.secondaryRoad[lang];
+    return named(NETWORK_LABELS, e.network, "network")[lang];
+  }
+  if (e.subtype === "station") return STRINGS[e.source === "generated:metro" ? "metroStation" : "railStation"][lang];
+  if (e.special_status) return named(SPECIAL_LABELS, e.special_status, "special status")[lang];
+  if (e.kind === "person") return STRINGS.person[lang];
+  if (e.kind === "order") return named(ORDER_TYPES, e.subtype, "order type")[lang];
+  if (e.kind === "force") return named(FORCE_TYPES, e.subtype, "force type")[lang];
   if (e.kind === "conflict") return STRINGS.conflict[lang];
-  if (e.title) return e.title[lang] ?? e.title.zh; // a state's first-level unit: 省, 自治区, 殖民地 …
-  return SUBTYPE_LABELS[e.subtype ?? ""]?.[lang] ?? e.subtype ?? "";
+  if (e.title) return e.title[lang]; // a state's first-level unit: 省, 自治区, 殖民地 …
+  return named(SUBTYPE_LABELS, e.subtype, `${e.kind} type`)[lang];
+}
+
+/** The heading over a list of cards of one type (the explore panel's subgroups): the type's own name, in English
+ * its plural (`many` in the same row of SUBTYPE_LABELS, so the heading and the card cannot name a type two ways). */
+export function typeHeading(subtype: string, lang: Lang): string {
+  const row = named(SUBTYPE_LABELS, subtype, "type");
+  if (lang === "zh") return row.zh;
+  if (!row.many) throw new Error(`no plural for type ${JSON.stringify(subtype)} (src/lib/i18n.ts SUBTYPE_LABELS)`);
+  return row.many;
 }
 
 export function displayName(e: Entity, lang: Lang): string {
@@ -948,43 +964,4 @@ export function shortName(e: Entity, lang: Lang): string {
 
 export function otherName(e: Entity, lang: Lang): string {
   return lang === "zh" ? e.names.en : e.names.zh;
-}
-
-export function formatNumber(n: number, lang: Lang, digits = 0): string {
-  return n.toLocaleString(lang === "zh" ? "zh-CN" : "en-US", { maximumFractionDigits: digits });
-}
-
-const NUMBER_SCALES: Record<Lang, [number, string][]> = {
-  zh: [[1e12, "万亿"], [1e8, "亿"], [1e4, "万"]],
-  en: [[1e12, "trillion"], [1e9, "billion"], [1e6, "million"]],
-};
-
-/** A large number on the largest scale it reaches, to three significant figures: { value: "22.8", unit: "万亿" } /
- * { value: "22.8", unit: "trillion" }. Below the smallest scale, the number itself and no unit, unless `always`. */
-export function scaleNumber(n: number, lang: Lang, always = false): { value: string; unit: string } {
-  const steps = NUMBER_SCALES[lang];
-  const step = steps.find(([div]) => n >= div) ?? (always ? steps[steps.length - 1] : undefined);
-  if (!step) return { value: formatNumber(n, lang), unit: "" };
-  const v = n / step[0];
-  return { value: formatNumber(v, lang, v >= 100 ? 0 : v >= 10 ? 1 : 2), unit: step[1] };
-}
-
-/** US dollars at a readable precision: "31.2 亿美元" / "US$3.12 billion". */
-export function formatUsd(n: number, lang: Lang): string {
-  const { value, unit } = scaleNumber(n, lang);
-  return lang === "zh" ? `${value} ${unit}美元` : `US$${value}${unit && ` ${unit}`}`;
-}
-
-export function formatDuration(minutes: number, lang: Lang) {
-  const total = Math.round(minutes);
-  const h = Math.floor(total / 60);
-  const m = total % 60;
-  return h ? `${h} ${t("hour", lang)} ${m} ${t("minute", lang)}` : `${Math.max(m, 1)} ${t("minute", lang)}`;
-}
-
-export function formatPopulation(n: number, lang: Lang): string {
-  if (lang === "zh") return n >= 10000 ? `${formatNumber(n / 10000, lang, 1)} 万` : formatNumber(n, lang);
-  if (n >= 1_000_000) return `${formatNumber(n / 1_000_000, lang, 2)} M`;
-  if (n >= 1000) return `${formatNumber(n / 1000, lang, 1)} k`;
-  return formatNumber(n, lang);
 }

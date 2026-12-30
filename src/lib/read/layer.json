@@ -1,0 +1,276 @@
+{
+  "_comment": "The reading layer's boundary (M312, docs/engineering.md §4), enforced by scripts/check-reading-layer.mjs (npm run check:layer, part of npm run build and of CI). `sealed`: the fields of a card that have a reader; the list must be the fields of SealedFields in raw.ts, which keeps them out of the type every component sees, so tsc rejects a plain read of any of them. Each name is also banned as a property anywhere outside the layer (.name, ?.name, [\"name\"], and as a key taken out by destructuring a cast), whatever the type of what it is read from; `except` lists the places where the same word is a field of something that is not a card, as `file: receiver` with what it is. `shapes`: an inline object type naming a sealed field is banned (it would give a card a second, unsealed type); src/lib/types.ts, where the data's types are declared, is exempt, and the inline shapes of things that are no card are listed. `casts`: the ways round a type (as any, as unknown as, a cast to a written shape, an `any` annotation, a key cast to keyof Entity) are banned outright outside the layer; `allow` lists the lines that cast something that is not a card, by file and a piece of the line. `bans`: what a type cannot seal, by pattern. The type is the mechanism and these are a second net: a type declared by name outside the layer that has a sealed field, a card walked as a bag of keys (Object.entries(e)), a key passed as a variable to a helper, or `\"state\" in e` is not something a text check can tell from honest code, and is left to review. To give a field one reader: move it from Entity (types.ts) to SealedFields, add it here, write the reader in this folder.",
+  "layer": [
+    "src/lib/read/"
+  ],
+  "sealed": {
+    "ancestors": {
+      "reader": "lineage, ancestorsOf, isWithin, nearestAbove"
+    },
+    "parent": {
+      "reader": "parentOf, ownParent",
+      "except": {
+        "src/components/Company.tsx: c": "a company's parent company (Entity.company.parent)",
+        "src/components/InfoCard.tsx: force": "the force above a force (ForceFacts.parent)",
+        "src/components/Nation.tsx: force": "the force above a force (ForceFacts.parent)",
+        "src/components/SearchBox.tsx: force": "the force above a force (ForceFacts.parent)"
+      }
+    },
+    "in": {
+      "reader": "parentOf, ownParent",
+      "except": {
+        "src/components/InfoCard.tsx: s": "the division a plate series is issued in (plates.series[].in)",
+        "src/flagsheet.tsx: s": "the division a plate series is issued in (plates.series[].in)"
+      }
+    },
+    "state": {
+      "reader": "stateOf, ownState",
+      "except": {
+        "src/components/Loader.tsx: p": "the state of the download (LoadProgress.state)",
+        "src/components/Loader.tsx: progress": "the state of the download (LoadProgress.state)",
+        "src/components/Nation.tsx: x": "the member state of an opt-out (opt_outs[].state)",
+        "src/lib/url.ts: history": "the browser's history state",
+        "src/store.ts: ev": "the browser's history state (PopStateEvent.state)",
+        "src/components/ErrorBoundary.tsx: this": "a React component's own state"
+      }
+    },
+    "home": {
+      "reader": "stateOf, ownState",
+      "except": {
+        "src/components/Company.tsx: c": "a division's own companies (Entity.companies.home)"
+      }
+    },
+    "seated": {
+      "reader": "stateOf, ownState"
+    },
+    "based": {
+      "reader": "seatOf"
+    },
+    "ward": {
+      "reader": "lineage"
+    },
+    "color": {
+      "reader": "accentColor",
+      "except": {
+        "src/components/CardParts.tsx: p": "a share of a bar (Share.color)",
+        "src/components/CardParts.tsx: r": "a share of a bar (Share.color)",
+        "src/components/EntityMark.tsx: s": "a stripe of a ribbon",
+        "src/components/Hemicycle.tsx: party": "a seat's party as the chamber lists it (Seating)",
+        "src/components/Nation.tsx: p": "a faith's share (Faith.color)",
+        "src/components/PlateArt.tsx: b": "a band of a plate (PlateStyle)",
+        "src/components/PlateArt.tsx: emblem": "a plate's emblem (PlateEmblem.color)",
+        "src/components/PlateArt.tsx: band": "a band of a plate (PlateStyle)",
+        "src/components/Politics.tsx: c": "a row of a chart, its colour already read with accentColor",
+        "src/components/Politics.tsx: g": "a group of a fixed chamber (FixedChamber.groups[].color)",
+        "src/components/Politics.tsx: r": "a row of a chart, its colour already read with accentColor",
+        "src/lib/cityFlags.tsx: x": "a tincture of a flag layout",
+        "src/lib/style.ts: coast": "the map theme's coast line"
+      }
+    },
+    "post": {
+      "reader": "personPost, personPostSince, headLine"
+    },
+    "roles": {
+      "reader": "personRank, personSeats"
+    },
+    "portrait": {
+      "reader": "markOf"
+    },
+    "portrait_thumb": {
+      "reader": "markOf"
+    },
+    "image": {
+      "reader": "markOf, pictureOf"
+    },
+    "logo": {
+      "reader": "markOf, logoOf",
+      "except": {
+        "src/components/EntityMark.tsx: s": "the size a logo is drawn at"
+      }
+    },
+    "logo_mark": {
+      "reader": "markOf"
+    },
+    "flag": {
+      "reader": "flagOf, hasFlag, markOf",
+      "except": {
+        "src/components/EntityMark.tsx: s": "the size a flag is drawn at",
+        "src/components/Nation.tsx: shared": "the flag section of a card, a piece of the page",
+        "src/components/PlateArt.tsx: emblem": "the card whose flag a plate carries (PlateEmblem.flag)",
+        "src/flagsheet.tsx: r": "a design record's flag, drawn through withFlag"
+      }
+    },
+    "emblem_of": {
+      "reader": "fliesFlagOf"
+    },
+    "spans": {
+      "reader": "spansOf, whereOf"
+    },
+    "emblems_as": {
+      "reader": "emblemsAs"
+    }
+  },
+  "casts": {
+    "patterns": [
+      "\\bas\\s+any\\b",
+      "\\bas\\s+unknown\\s+as\\b",
+      "\\bas\\s*\\{",
+      ":\\s*any\\b",
+      "<any>",
+      "\\bany\\[\\]",
+      "\\bkeyof\\s+(Raw)?Entity\\b(?!\\[)",
+      "\\bReflect\\.(get|ownKeys)\\b"
+    ],
+    "why": "a cast or an `any` reads a card past its type; read through src/lib/read (a cast of something that is no card is listed in layer.json `casts.allow`)",
+    "allow": [
+      {
+        "file": "src/main.tsx",
+        "has": "(window as unknown as { atlas: typeof useAtlas })",
+        "what": "the store on the window, in development"
+      },
+      {
+        "file": "src/store.ts",
+        "has": "ev.state as { atlasBack?: unknown; atlasEra?: unknown }",
+        "what": "the browser's history state"
+      },
+      {
+        "file": "src/flagsheet.tsx",
+        "has": "as unknown as AtlasData[\"graph\"]",
+        "what": "an empty road graph for the flag sheet"
+      },
+      {
+        "file": "src/components/MapView.tsx",
+        "has": "h.properties as {",
+        "what": "a map feature's properties"
+      },
+      {
+        "file": "src/lib/focus.ts",
+        "has": "f.properties as {",
+        "what": "a map feature's properties"
+      },
+      {
+        "file": "src/lib/people.ts",
+        "has": "n as { zh?: unknown; en?: unknown; id?: unknown }",
+        "what": "a name found while walking a card's data"
+      },
+      {
+        "file": "src/lib/style.ts",
+        "has": "as unknown as ExpressionSpecification",
+        "what": "a MapLibre style expression"
+      }
+    ]
+  },
+  "bans": [
+    {
+      "pattern": "\\bRawEntity\\b|\\bSealedFields\\b|read/raw[\"']",
+      "why": "the sealed fields are for the reading layer alone: import a reader from src/lib/read"
+    },
+    {
+      "pattern": "\\.toLocaleString\\(|\\.toLocaleDateString\\(|\\.toLocaleTimeString\\(|\\bIntl\\.",
+      "why": "numbers and dates are written by src/lib/read/format.ts (formatNumber, formatQuantity, formatDate, formatSpan)"
+    },
+    {
+      "pattern": "\\bnew Date\\(",
+      "why": "a card's dates are the data's strings, written by formatDate and formatSpan (src/lib/read/format.ts)"
+    },
+    {
+      "pattern": "\\}\\s*(km|m|mm|t|km²|km/h|°C|公里|米|吨|毫米)\\b(?![\\w-])|\\}\\s*年|\\}%(?=\\s*<|\\{|\\s*$)|format\\w*\\([^()]*\\)\\}\\s*<span[^>]*>\\s*(km|m|mm|t|km²|km/h|%|°C)\\s*<",
+      "why": "a figure with its unit is written by formatQuantity or quantity (src/lib/read/format.ts), not by a unit typed after a value (km, %, 年) or set in an element of its own beside a formatted number",
+      "allow": [
+        "src/components/StatusBar.tsx"
+      ],
+      "whole": true
+    },
+    {
+      "pattern": "\\bdata\\.colors\\b|\\bTERRITORY_COLOR\\b|\\bROUTE_COLORS\\b",
+      "why": "a card's colour is accentColor(data, entity) (src/lib/read/colour.ts)",
+      "allow": [
+        "src/lib/emblems.tsx",
+        "src/components/Emblem.tsx",
+        "src/components/FlagArt.tsx"
+      ]
+    },
+    {
+      "pattern": "<(Portrait|OrderImage|Insignia|InsigniaIcon|CompanyLogo)\\b",
+      "why": "a card's mark is drawn by <EntityMark> (src/components/EntityMark.tsx), which asks markOf"
+    },
+    {
+      "pattern": "\\b(SUBTYPE_LABELS|NETWORK_LABELS|FORCE_TYPES|ORDER_TYPES|SPECIAL_LABELS)\\b",
+      "why": "a type's name is typeName / typeHeading (src/lib/i18n.ts), the one table of names for each kind of card",
+      "allow": [
+        "src/lib/i18n.ts"
+      ]
+    },
+    {
+      "pattern": "company\\??\\.unit\\b",
+      "why": "the state a company is based in is its `state`: ownState(data, company)"
+    },
+    {
+      "pattern": "JSON\\.parse\\(\\s*JSON\\.stringify\\(|\\bstructuredClone\\(",
+      "why": "a card copied through JSON or structuredClone leaves its type, and its sealed fields with it; read through src/lib/read"
+    }
+  ],
+  "shapes": {
+    "why": "an inline object type that names a sealed field gives a card a second, unsealed type on the spot. `files`: where the data's own types are declared. `allow`: an inline shape of something that is no card, by file and a piece of the line that names the field.",
+    "files": [
+      "src/lib/types.ts"
+    ],
+    "allow": [
+      {
+        "file": "src/components/Climograph.tsx",
+        "has": "function Key({ color, label, bar }",
+        "what": "a legend key's props"
+      },
+      {
+        "file": "src/components/EntityMark.tsx",
+        "has": "ribbon: { color: string; w: number }[]",
+        "what": "a ribbon's stripes"
+      },
+      {
+        "file": "src/components/EntityMark.tsx",
+        "has": "function LineBar({ color, width, height }",
+        "what": "a colour bar's props"
+      },
+      {
+        "file": "src/components/FlagArt.tsx",
+        "has": "Props & { flag: NationFlag; id: string }",
+        "what": "a nation flag's drawing, already read with flagOf"
+      },
+      {
+        "file": "src/components/Legend.tsx",
+        "has": "function LineSwatch({ color, casing",
+        "what": "a legend swatch's props"
+      },
+      {
+        "file": "src/components/PlateArt.tsx",
+        "has": "const strip = (b: { color: string; text: string; fg?: string })",
+        "what": "a band of a licence plate"
+      },
+      {
+        "file": "src/components/Politics.tsx",
+        "has": "color: string;",
+        "what": "props of chart rows, their colour already read with accentColor"
+      },
+      {
+        "file": "src/components/Politics.tsx",
+        "has": "color?: string;",
+        "what": "props of a chart row"
+      },
+      {
+        "file": "src/flagsheet.tsx",
+        "has": "flag: FlagSpec | undefined; era?: string }[]",
+        "what": "a flag design record, drawn through withFlag"
+      },
+      {
+        "file": "src/lib/cityFlags.tsx",
+        "has": "color: string;",
+        "what": "a tincture of a flag layout"
+      },
+      {
+        "file": "src/lib/themes.ts",
+        "has": "coast: { color: string; width: number }",
+        "what": "the map theme's coast line"
+      }
+    ]
+  }
+}

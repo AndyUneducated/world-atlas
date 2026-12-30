@@ -1,8 +1,9 @@
 import { ArrowUpDown, Navigation, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { displayName, formatDuration, formatNumber, t } from "../lib/i18n";
+import { displayName, t } from "../lib/i18n";
 import { useRoute } from "../lib/useRoute";
 import { useAtlas } from "../store";
+import { formatDuration, formatQuantity } from "../lib/read";
 
 function Endpoint({ label, id, dot }: { label: string; id: string | null; dot: string }) {
   const data = useAtlas((s) => s.data)!;
@@ -67,7 +68,7 @@ export function RoutePanel() {
               <>
                 <div className="flex items-baseline gap-2">
                   <span className="text-[20px] font-semibold tracking-tight text-ink tabular-nums">{formatDuration(result.minutes, lang)}</span>
-                  <span className="text-[13px] text-muted tabular-nums">{formatNumber(result.km, lang, 1)} km</span>
+                  <span className="text-[13px] text-muted tabular-nums">{formatQuantity(result.km, "km", lang)}</span>
                   <span className="ml-auto text-[11px] text-faint">{t("fastest", lang)}</span>
                 </div>
                 <ol className="mt-2 space-y-0.5">
@@ -78,7 +79,7 @@ export function RoutePanel() {
                         <button onClick={() => select(s.roadId)} className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[12.5px] hover:bg-hover">
                           <span className="min-w-14 rounded-md border border-line px-1.5 py-px text-center text-[10.5px] font-semibold text-muted">{road?.ref}</span>
                           <span className="flex-1 truncate text-ink">{road ? displayName(road, lang) : ""}</span>
-                          <span className="text-[11.5px] text-faint tabular-nums">{formatNumber(s.km, lang, 1)} km</span>
+                          <span className="text-[11.5px] text-faint tabular-nums">{formatQuantity(s.km, "km", lang)}</span>
                         </button>
                       </li>
                     );

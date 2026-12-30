@@ -1,0 +1,14 @@
+{
+  "_comment": "How each kind of card belongs (M312), read by the build (pipeline/atlas/belong.py, which writes `ancestors` and `state` by it) and by the site's test (src/lib/read/contract.ts, which holds the built data to it). located: belongs where it lies. anchored: belongs to the body its own record names, read from the field given. declared: of the anchored kinds, those whose record names a state or territory itself. stateless: stands above or between states and has no `state`. stated: always has a `state`. A new kind of card is added here before it is built: a kind in none of located, anchored and stateless is a build error.",
+  "located": ["division", "place", "natural", "route"],
+  "anchored": { "person": "state", "force": "state", "party": "home", "organization": "based", "order": "order.issuer" },
+  "declared": ["person", "force"],
+  "stateless": ["bloc", "conflict"],
+  "stated": ["division", "place", "person", "force", "party", "organization"],
+  "pictures": {
+    "person": { "portrait": "pipeline/tools/portraits.py make", "portrait_thumb": "the build's thumbnail step" },
+    "force": { "image": "the build's insignia step" },
+    "order": { "image": "pipeline/tools/medals.py make" },
+    "company": { "logo": "pipeline/tools/logos.py make", "logo_mark": "pipeline/tools/logos.py make" }
+  }
+}

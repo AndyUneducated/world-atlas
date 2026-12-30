@@ -2,13 +2,7 @@ import clsx from "clsx";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
 import { Fragment, useContext, useMemo, useState, type ReactNode } from "react";
-import {
-  displayName,
-  formatNumber,
-  shortName,
-  t,
-  type StringKey,
-} from "../lib/i18n";
+import { displayName, shortName, t, type StringKey } from "../lib/i18n";
 import {
   governmentSeats,
   majority,
@@ -39,7 +33,7 @@ import {
   Sub,
   useCardOpen,
 } from "./CardParts";
-import { Emblem, hasEmblem } from "./Emblem";
+import { Emblem } from "./Emblem";
 import { LinkedText } from "./LinkedText";
 import { PersonList, PersonName } from "./Person";
 import { Hemicycle } from "./Hemicycle";
@@ -49,26 +43,29 @@ import {
   OfficesHeldSection,
   OrgansSection,
 } from "./PartyOrg";
+import { accentColor, formatNumber, formatQuantity, hasFlag, parentOf, stateOf } from "../lib/read";
+import { useAccent } from "./EntityMark";
 
 const COUNCILS_SHOWN = 6;
 /** Parties with no seat are listed one by one from this share of the vote (%); the rest share a line. */
 const MINOR_VOTE = 3;
-const pct = (v: number, lang: Lang) => `${formatNumber(v, lang, 1)}%`;
+const pct = (v: number, lang: Lang) => formatQuantity(v, "percent", lang);
 
 function PartyChip({ party, lang }: { party: Entity; lang: Lang }) {
   const select = useAtlas((s) => s.select);
+  const color = useAccent(party);
   return (
     <button
       onClick={() => select(party.id)}
       className="inline-flex max-w-full items-center gap-1.5 rounded-xl border px-2 py-px text-left text-[12px] leading-snug text-ink transition-colors hover:bg-hover"
       style={{
-        borderColor: `color-mix(in srgb, ${party.color} 40%, transparent)`,
-        background: `color-mix(in srgb, ${party.color} 10%, transparent)`,
+        borderColor: `color-mix(in srgb, ${color} 40%, transparent)`,
+        background: `color-mix(in srgb, ${color} 10%, transparent)`,
       }}
     >
       <span
         className="size-2 shrink-0 rounded-full"
-        style={{ background: party.color }}
+        style={{ background: color }}
       />
       <span className="min-w-0 break-words">{shortName(party, lang)}</span>
     </button>
@@ -165,7 +162,7 @@ export function PartiesSection({
         key: p.id,
         party: p,
         name: displayName(p, lang),
-        color: p.color ?? NON_PARTISAN,
+        color: accentColor(data, p),
         family: p.family?.[lang],
         standing,
         seats: won,
@@ -305,7 +302,7 @@ function FixedChamberView({
               </span>
               <span className="text-ink tabular-nums">{g.seats}</span>
               <span className="text-right text-faint tabular-nums">
-                {Math.round((100 * g.seats) / leg.seats)}%
+                {pct((100 * g.seats) / leg.seats, lang)}
               </span>
             </>
           );
@@ -486,7 +483,7 @@ function ChamberView({
       chamber.parties.map((p) => ({
         id: p.id,
         seats: p.seats,
-        color: data.entities[p.id]?.color,
+        color: data.entities[p.id] && accentColor(data, data.entities[p.id]),
         order: data.entities[p.id]?.spectrum ?? 0,
       })),
     [data, chamber],
@@ -524,7 +521,7 @@ function ChamberView({
                 <span className="flex min-w-0 items-start gap-2">
                   <span
                     className="mt-[5px] size-2.5 shrink-0 rounded-full"
-                    style={{ background: party.color }}
+                    style={{ background: accentColor(data, party) }}
                   />
                   <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
                     <span className="text-ink">{displayName(party, lang)}</span>
@@ -564,7 +561,7 @@ function ChamberView({
                   <span
                     key={p.id}
                     className="size-2.5 rounded-full ring-1 ring-white/70"
-                    style={{ background: data.entities[p.id]?.color }}
+                    style={{ background: data.entities[p.id] && accentColor(data, data.entities[p.id]) }}
                   />
                 ))}
               </span>
@@ -785,7 +782,7 @@ function Cabinet({
     ...L.cabinet.map((c) => ({
       key: c.id,
       n: c.seats,
-      color: data.entities[c.id]?.color,
+      color: data.entities[c.id] && accentColor(data, data.entities[c.id]),
       label: data.entities[c.id] ? shortName(data.entities[c.id], lang) : c.id,
     })),
     ...(experts
@@ -1102,7 +1099,7 @@ export function ElectionSection({
 }) {
   const select = useAtlas((s) => s.select);
   const E = entity.election;
-  const city = data.entities[entity.parent ?? ""];
+  const city = parentOf(data, entity);
   // a district of a city whose council is appointed holds no election: say who runs it instead (M273)
   if (!E && entity.subtype === "borough" && city?.council && "appointed" in city.council)
     return (
@@ -1118,7 +1115,7 @@ export function ElectionSection({
     );
   if (!E?.vote.length) return null;
   const max = E.vote[0].vote;
-  const national = data.entities[entity.parent ?? ""]?.subtype === "country";
+  const national = parentOf(data, entity)?.subtype === "country";
   return (
     <Section
       title={t(E.council ? "councilElectionTitle" : national ? "nationalElectionTitle" : "electionTitle", lang)}
@@ -1139,7 +1136,7 @@ export function ElectionSection({
                 <span className="h-1.5 overflow-hidden rounded-full bg-hover">
                   <motion.span
                     className="block h-full rounded-full"
-                    style={{ background: p.color }}
+                    style={{ background: accentColor(data, p) }}
                     initial={{ width: 0 }}
                     animate={{ width: `${(100 * v.vote) / max}%` }}
                     transition={{
@@ -1234,6 +1231,7 @@ function SeatRow({
   label?: Localized;
   lang: Lang;
 }) {
+  const color = useAccent(party);
   const select = useAtlas((s) => s.select);
   const chamber =
     at.legislature ??
@@ -1251,7 +1249,7 @@ function SeatRow({
         className="group w-full rounded-lg px-2 py-1.5 text-left hover:bg-hover"
       >
         <span className="flex items-center gap-2 text-[13px]">
-          {hasEmblem(at) ? (
+          {hasFlag(at) ? (
             <Emblem entity={at} size={20} className="shrink-0" />
           ) : (
             <span className="size-2 shrink-0 rounded-full bg-faint" />
@@ -1286,7 +1284,7 @@ function SeatRow({
         <span className="mt-1 ml-7 block h-1 overflow-hidden rounded-full bg-hover">
           <span
             className="block h-full rounded-full"
-            style={{ width: `${(100 * seats) / of}%`, background: party.color }}
+            style={{ width: `${(100 * seats) / of}%`, background: color }}
           />
         </span>
       </button>
@@ -1358,7 +1356,7 @@ export function PartySections({
   const [allCouncils, setAllCouncils] = useCardOpen("councils");
   if (entity.kind !== "party") return null;
   const show = (p: PartyPart) => !part || part === p;
-  const color = entity.color ?? "var(--ui-accent)";
+  const color = accentColor(data, entity);
   const held = entity.seats ?? [];
   const national = (entity.territories ?? []).some(
     (id) => data.entities[id]?.subtype === "country",
@@ -1380,7 +1378,7 @@ export function PartySections({
   const backers = (entity.backers ?? [])
     .map((id) => data.entities[id])
     .filter(Boolean);
-  const home = entity.home ? data.entities[entity.home] : undefined;
+  const home = stateOf(data, entity);
   const hq = entity.hq ? data.entities[entity.hq] : undefined;
   const heads = entity.leadership?.orgs ?? [];
   const withHead = (name: Localized): ReactNode => {
@@ -1635,7 +1633,7 @@ export function PartySections({
         </Section>
       )}
       {show("positions") && entity.secession && (
-        <Section title={t(data.entities[data.entities[entity.home ?? ""]?.nation?.bloc ?? ""]?.nation ? "stayOrLeave" : "secession", lang)}>
+        <Section title={t(data.entities[home?.nation?.bloc ?? ""]?.nation ? "stayOrLeave" : "secession", lang)}>
           <p className="text-[13px] leading-relaxed text-ink">
             {entity.secession[lang]}
           </p>
@@ -1686,7 +1684,7 @@ export function PartySections({
                 <li key={b.at} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] hover:bg-hover">
                   {/* the place and the person are two links side by side (a button cannot hold another) */}
                   <button onClick={() => select(b.at)} className="flex min-w-0 flex-1 items-center gap-2 text-left">
-                    {hasEmblem(at) && (
+                    {hasFlag(at) && (
                       <Emblem entity={at} size={20} className="shrink-0" />
                     )}
                     <span className="min-w-0 flex-1 break-words leading-snug text-muted">
@@ -1885,7 +1883,7 @@ function EntityGrid({
               onClick={() => select(a.id)}
               className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] text-ink hover:bg-hover"
             >
-              {hasEmblem(a) ? (
+              {hasFlag(a) ? (
                 <Emblem entity={a} size={22} className="shrink-0" />
               ) : (
                 <span className="size-2 shrink-0 rounded-full bg-faint" />

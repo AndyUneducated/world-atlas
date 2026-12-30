@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { displayName, t } from "../lib/i18n";
+import { ancestorsOf } from "../lib/read";
 import type { AtlasData, Entity, PlateStyle } from "../lib/types";
 import { useAtlas } from "../store";
 import { Lightbox } from "./Lightbox";
@@ -9,7 +10,7 @@ const PlateArt = lazy(() => import("./PlateArt"));
 /** The look of an entity's plate: its state's style, changed by what the state gives the nearest of the entity's
  * divisions (a territory of China has its own colours). Null where the state issues none. */
 export function plateStyle(data: AtlasData, entity: Entity): PlateStyle | null {
-  const chain = [entity, ...(entity.ancestors ?? []).map((id) => data.entities[id])].filter(Boolean);
+  const chain = [entity, ...ancestorsOf(data, entity)];
   const plates = chain.find((e) => e.plates)?.plates;
   if (!plates?.style) return null;
   const own = chain.find((e) => plates.styles?.[e.id]);

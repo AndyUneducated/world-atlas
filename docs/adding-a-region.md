@@ -117,7 +117,8 @@ python pipeline/tools/pools.py check
 以城市的等效半径为单位（东、北为正）。需要重建该地区。
 
 每个区县的名片要和别处一样满（verify 的「cards of a level are equally full」）：两段文字，合计 280 字以上，点名区内的
-地点时用 `[[编号]]`；行业写在 `traits`，经济、人口、气候和选举由构建算出，各区相加等于所在的市。地点搬家或改划区县以后，
+地点时用 `[[编号]]`，编号必须是一张存在的名片（M312：`build.py --lint` 和 verify 都会拦下指向不存在名片的链接；
+街道的编号随地区重建而变，重建后写了街道链接的名片要重跑 `--lint`，街道没了就改成用文字说）；行业写在 `traits`，经济、人口、气候和选举由构建算出，各区相加等于所在的市。地点搬家或改划区县以后，
 跑 `python pipeline/placecheck.py` 看有没有压在一起。
 
 ## 10. 武装力量
@@ -147,7 +148,7 @@ python pipeline/tools/portraits.py make <要重画的编号 …>
 
 ## 12. 勋章
 
-`world/people/orders/<国家>.yaml`，然后 `python pipeline/tools/medals.py make`。
+`world/people/orders/<国家>.yaml`，每条写颁授者 `issuer:`（国家、领地、省或联盟的编号；M312 起不再叫 `state`），然后 `python pipeline/tools/medals.py make`。
 
 ## 13. 冲突
 
@@ -157,7 +158,7 @@ python pipeline/tools/portraits.py make <要重画的编号 …>
 ## 14. 收尾
 
 ```sh
-python pipeline/build.py && python pipeline/verify.py && python pipeline/tiles.py   # 即 npm run data
+python pipeline/build.py && python pipeline/verify.py && npm run test:site && python pipeline/tiles.py   # 即 npm run data
 npm run data:linux        # 用 Linux 容器构建，数字以它为准（卡片里写的长度、面积都按它）
 npx tsc -b && npm run dev # 浏览器里看一遍
 ```
@@ -182,6 +183,12 @@ npx tsc -b && npm run dev # 浏览器里看一遍
 7. **手写的车站写进铁路的 `via`**（写地点编号，不写城市编号），不然同一座城会有两座车站。
 8. **新的类型先起名**：给部队、勋章、组织、地点、语言等加一种新类型（或新语言）时，同时在网站的名称表里加中英文名
    （多数在 `src/lib/i18n.ts`，清单见 `pipeline/atlas/labels.py`）。漏了的话 `build.py --lint` 和 `verify.py` 会报错，不会再悄悄显示成别的名字。
+   探索栏里按类型分组的（`src/lib/explore-groups.json`）还要在同一行写英文复数 `many`，`npm run test:site` 会查。
+9. **新地区不用为「所属」「颜色」「徽标」写任何东西**（M312）：每张名片属于哪个国家或领地（`state`）由构建按位置或名片点名的机构算出，
+   颜色和徽标由网站的读取层按规则读（`docs/engineering.md`「读取层」）。只有新增一种名片（新的 `kind`）时，要在 `src/lib/read/belonging.json` 登记它怎样归属。
+   人物列表里的小头像（`public/portraits/thumb/`）由构建从肖像生成，不入库，不用手工做。
+   领地或省的名片写了 `symbols`（区花、区鸟等）的，要同时写 `emblems_as: {zh: 区, en: Territorial}`，说明本地怎么称呼它们（区、州、省）；`--check` 会查。
+   岛上跨城的公路和山河归哪一国由构建按形状算；占比正好落在细屑界线附近的，构建会报错，要把线或边界挪开一点。
 
 ## 联盟式的地区
 

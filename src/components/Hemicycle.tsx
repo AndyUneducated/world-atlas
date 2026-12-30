@@ -1,8 +1,9 @@
 import { motion } from "motion/react";
 import { useMemo } from "react";
-import { formatNumber, t } from "../lib/i18n";
+import { t } from "../lib/i18n";
 import { majority } from "../lib/politics";
 import type { Lang } from "../lib/types";
+import { formatNumber } from "../lib/read";
 
 const W = 320;
 const R = 150;

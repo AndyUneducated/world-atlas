@@ -224,7 +224,7 @@ def annotate(world, entities: dict) -> list[str]:
         body["parent"] = f.get("parent")
         body["children"] = sorted(kids.get(fid, []), key=lambda k: list(by_id).index(k))
         e = {"id": fid, "kind": "force", "subtype": f.get("type"), "status": "canon", "names": f["names"],
-             "state": st["id"], "ancestors": [*(st.get("ancestors") or []), st["id"]],
+             "state": st["id"], "ancestors": [st["id"], *(st.get("ancestors") or [])],
              "notes": f.get("notes"), "force": body}
         if f.get("flag") is not None:
             e["flag"] = f["flag"]

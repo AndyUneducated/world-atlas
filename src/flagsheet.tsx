@@ -10,6 +10,7 @@ import { LicencePlate } from "./components/LicencePlate";
 import { CHARGES } from "./lib/charges";
 import { cityFlag, FLAG_LAYOUTS } from "./lib/cityFlags";
 import { BASE_URL, EMPTY_FC } from "./lib/data";
+import { hasFlag, isWithin, stateOf, withFlag, type FlagSpec } from "./lib/read";
 import { LAYER_FILES, type AtlasData, type Entity } from "./lib/types";
 import { useAtlas } from "./store";
 import "./index.css";
@@ -18,14 +19,11 @@ const q = new URLSearchParams(location.search);
 const pick = q.get("c") ?? "";
 
 function members(data: AtlasData): [string, Entity[]][] {
-  const all = Object.values(data.entities).filter((e) => e.flag);
+  const all = Object.values(data.entities).filter(hasFlag);
   const under = (id: string) =>
     all.filter(
       (e) =>
-        e.id === id ||
-        e.ancestors?.includes(id) ||
-        e.home === id ||
-        data.entities[e.home ?? ""]?.ancestors?.includes(id),
+        isWithin(e, id) || isWithin(stateOf(data, e) ?? e, id),
     );
   if (pick === "parties")
     return [["parties", all.filter((e) => e.kind === "party")]];
@@ -154,7 +152,7 @@ function Records({
   list,
 }: {
   data: AtlasData;
-  list: { id: string; flag: Entity["flag"]; era?: string }[];
+  list: { id: string; flag: FlagSpec | undefined; era?: string }[];
 }) {
   return (
     <div
@@ -166,14 +164,8 @@ function Records({
       }}
     >
       {list.map((r) => {
-        const e = {
-          ...(data.entities[r.id] ?? {
-            id: r.id,
-            names: { zh: r.id, en: r.id },
-            kind: "division",
-          }),
-          flag: r.flag,
-        } as Entity;
+        // a record of a card not built yet is drawn as a city's flag would be
+        const e = withFlag(data.entities[r.id] ?? { id: r.id, names: { zh: r.id, en: r.id }, kind: "division", subtype: "locality" }, r.flag);
         return (
           <figure
             key={r.id}
@@ -214,7 +206,7 @@ function Sheet({
   records,
 }: {
   data: AtlasData;
-  records?: { id: string; flag: Entity["flag"]; era?: string }[];
+  records?: { id: string; flag: FlagSpec | undefined; era?: string }[];
 }) {
   if (records) return <Records data={data} list={records} />;
   if (pick === "plates") return <Plates data={data} />;
@@ -273,7 +265,7 @@ async function loadSheet(): Promise<AtlasData> {
   const get = (f: string) => fetch(`${BASE_URL}data/${f}`).then((r) => r.json());
   const [manifest, entities] = await Promise.all([get("manifest.json"), get("entities.json")]);
   const layers = Object.fromEntries(LAYER_FILES.map((n) => [n, EMPTY_FC])) as AtlasData["layers"];
-  return { manifest, entities, layers, colors: {}, graph: { nodes: [], edges: [] } as unknown as AtlasData["graph"] };
+  return { manifest, entities, layers, graph: { nodes: [], edges: [] } as unknown as AtlasData["graph"] };
 }
 
 loadSheet().then(async (data) => {

@@ -1,4 +1,6 @@
 import type { Feature, FeatureCollection } from "geojson";
+import { formatDistance } from "./read";
+import type { Lang } from "./types";
 import { EMPTY_FC } from "./data";
 
 const RADIUS_KM = 6371.0088;
@@ -17,13 +19,8 @@ export function pathKm(points: [number, number][]) {
   return total;
 }
 
-export function formatKm(km: number) {
-  if (km < 1) return `${Math.round(km * 1000)} m`;
-  return `${km < 10 ? km.toFixed(2) : km < 100 ? km.toFixed(1) : Math.round(km)} km`;
-}
-
 /** Line, vertices with cumulative distance labels, and the rubber-band segment to the cursor. */
-export function measureFeatures(points: [number, number][] | null, cursor: [number, number] | null): FeatureCollection {
+export function measureFeatures(points: [number, number][] | null, cursor: [number, number] | null, lang: Lang): FeatureCollection {
   if (!points?.length) return EMPTY_FC;
   const features: Feature[] = [];
   if (points.length > 1) features.push({ type: "Feature", properties: { kind: "line" }, geometry: { type: "LineString", coordinates: points } });
@@ -31,7 +28,7 @@ export function measureFeatures(points: [number, number][] | null, cursor: [numb
   let total = 0;
   points.forEach((p, i) => {
     if (i > 0) total += haversineKm(points[i - 1], p);
-    features.push({ type: "Feature", properties: { kind: "vertex", label: i > 0 ? formatKm(total) : "" }, geometry: { type: "Point", coordinates: p } });
+    features.push({ type: "Feature", properties: { kind: "vertex", label: i > 0 ? formatDistance(total, lang) : "" }, geometry: { type: "Point", coordinates: p } });
   });
   return { type: "FeatureCollection", features };
 }

@@ -178,7 +178,7 @@ export function MapView() {
   routeRef.current = routeFc;
 
   const measure = useAtlas((s) => s.measure);
-  const measureFc = () => measureFeatures(useAtlas.getState().measure, null);
+  const measureFc = () => measureFeatures(useAtlas.getState().measure, null, useAtlas.getState().lang);
   const highlight = useAtlas((s) => s.highlight);
   const highlightFc = (): FeatureCollection => {
     const h = useAtlas.getState().highlight;
@@ -285,7 +285,7 @@ export function MapView() {
       const measure = useAtlas.getState().measure;
       if (measure) {
         clearHover();
-        (map.getSource("measure") as GeoJSONSource | undefined)?.setData(measureFeatures(measure, cursor));
+        (map.getSource("measure") as GeoJSONSource | undefined)?.setData(measureFeatures(measure, cursor, useAtlas.getState().lang));
         map.getCanvas().style.cursor = "crosshair";
         return;
       }

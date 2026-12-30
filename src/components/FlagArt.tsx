@@ -3,6 +3,7 @@ import { cityFlag } from "../lib/cityFlags";
 import { TERRITORY_COLOR } from "../lib/emblems";
 import { FLAGS } from "../lib/flags";
 import { NATION_FLAGS, type NationFlag } from "../lib/nationFlags";
+import { flagOf, parentOf } from "../lib/read";
 import type { Entity } from "../lib/types";
 import { useAtlas } from "../store";
 
@@ -19,10 +20,11 @@ function useSvgId() {
 export default function FlagArt({ entity, size, className }: Props & { entity: Entity }) {
   const id = useSvgId();
   const territoryFlag = useAtlas((s) => {
-    const parent = s.data?.entities[entity.parent ?? ""];
-    return typeof parent?.flag === "string" ? parent.flag : undefined;
+    const parent = s.data && parentOf(s.data, entity);
+    const above = parent && flagOf(parent);
+    return typeof above === "string" ? above : undefined;
   });
-  const flag = entity.flag;
+  const flag = flagOf(entity);
   const nation = typeof flag === "string" ? NATION_FLAGS[flag] : undefined;
   if (nation) return <NationFlagSvg flag={nation} id={id} size={size} className={className} />;
   const art = typeof flag === "string" ? FLAGS[flag]?.(id) : flag ? cityFlag(flag, id, entity.names, territoryFlag) : null;

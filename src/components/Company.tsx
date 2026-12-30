@@ -1,84 +1,36 @@
 import { useState, type ReactNode } from "react";
 import { BASE_URL } from "../lib/data";
-import { displayName, formatNumber, shortName, t } from "../lib/i18n";
+import { displayName, shortName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang } from "../lib/types";
 import { useAtlas } from "../store";
 import { EntityLink, Section } from "./CardParts";
 import { Lightbox } from "./Lightbox";
 import { LINK } from "./LinkedText";
 import { PersonName } from "./Person";
+import { formatNumber, logoOf, ownState } from "../lib/read";
+import { EntityMark, LOGO_PLATE } from "./EntityMark";
 
 /** Companies (M300): a company's own facts and lists on its card, and the ways into it from the cards it touches,
  * a state's or city's (its companies), a factory's, a bank's or a railway's (the company it belongs to). */
 
-const SHAPES = ["square", "circle", "hex", "shield"] as const;
-/** Up to three letters for a company's mark: the capitals of its short English name, or its first letters. */
-function monogram(e: Entity) {
-  const name = (e.short_names?.en ?? e.names.en ?? "").replace(/[^\p{L}\p{N} &-]/gu, "");
-  const words = name.split(/[\s&-]+/).filter((w) => w && !/^(of|the|and|de|van|der|den)$/i.test(w));
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return words.slice(0, 3).map((w) => w[0]).join("").toUpperCase();
-}
-const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-
-/** A company's mark where no logo has been drawn for it: its colour and its initials, in one of four outlines. */
-function Monogram({ entity, size, className }: { entity: Entity; size: number; className?: string }) {
-  const color = entity.color ?? "#334155";
-  // white letters on a dark colour, dark ones on a light colour (relative luminance, sRGB)
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-  const ink = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#111827" : "#fff";
-  const text = monogram(entity);
-  const shape = SHAPES[hash(entity.id) % SHAPES.length];
-  const outline =
-    shape === "circle" ? <circle cx="20" cy="20" r="19" fill={color} /> :
-    shape === "hex" ? <path d="M20 1 36.5 10.5v19L20 39 3.5 29.5v-19Z" fill={color} /> :
-    shape === "shield" ? <path d="M3 3h34v19c0 9-7.5 14.5-17 17C10.5 36.5 3 31 3 22Z" fill={color} /> :
-    <rect x="1" y="1" width="38" height="38" rx="8" fill={color} />;
-  return (
-    <svg viewBox="0 0 40 40" width={size} height={size} className={className} role="img" aria-hidden>
-      {outline}
-      <text x="20" y={shape === "shield" ? 19.5 : 20.5} textAnchor="middle" dominantBaseline="central" fill={ink} fontWeight="700"
-        fontSize={text.length > 2 ? 13 : text.length > 1 ? 16 : 20} letterSpacing={text.length > 1 ? 0.3 : 0} style={{ fontFamily: "Inter Variable, system-ui, sans-serif" }}>
-        {text}
-      </text>
-    </svg>
-  );
-}
-
-/** The pale ground every logo stands on, in the light theme and the dark alike: a logo is drawn for paper. */
-const PLATE = "#fbfaf7";
-
-/** A company's mark for small places (lists, the card's head): its logo's mark on a pale tile, `size` px square. */
-export function CompanyLogo({ entity, size, className }: { entity: Entity; size: number; className?: string }) {
-  if (!entity.logo_mark) return <Monogram entity={entity} size={size} className={className} />;
-  return (
-    <span className={`inline-grid place-items-center ${className ?? ""}`} style={{ width: size, height: size, background: PLATE, borderRadius: size * 0.22 }}>
-      <img src={`${BASE_URL}${entity.logo_mark}`} alt="" width={size * 0.76} height={size * 0.76} loading="lazy" draggable={false} />
-    </span>
-  );
-}
-
 /** A company's whole logo on its card, on a pale plate; a click opens it large, as a flag opens. */
 export function CompanyLogoPlate({ entity, lang }: { entity: Entity; lang: Lang }) {
   const [open, setOpen] = useState(false);
-  if (!entity.logo) return null;
-  const src = `${BASE_URL}${entity.logo}`;
+  const src = `${BASE_URL}${logoOf(entity)}`;
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} aria-label={`${displayName(entity, lang)} · ${t("enlarge", lang)}`}
-        className="grid w-full cursor-zoom-in place-items-center rounded-2xl px-6 py-5 shadow-sm transition-transform hover:scale-[1.01]" style={{ background: PLATE }}>
+        className="grid w-full cursor-zoom-in place-items-center rounded-2xl px-6 py-5 shadow-sm transition-transform hover:scale-[1.01]" style={{ background: LOGO_PLATE }}>
         <img src={src} alt={displayName(entity, lang)} className="max-h-[84px] w-auto max-w-full" draggable={false} />
       </button>
       <Lightbox open={open} onClose={() => setOpen(false)} caption={displayName(entity, lang)}>
-        <div className="grid place-items-center rounded-3xl p-10 drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]" style={{ background: PLATE, width: Math.min(window.innerWidth - 48, 760) }}>
+        <div className="grid place-items-center rounded-3xl p-10 drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]" style={{ background: LOGO_PLATE, width: Math.min(window.innerWidth - 48, 760) }}>
           <img src={src} alt="" className="max-h-[46vh] w-full object-contain" draggable={false} />
         </div>
       </Lightbox>
     </>
   );
 }
-
-export const isCompany = (e?: Entity) => e?.kind === "organization" && e.subtype === "company";
 
 /** The rows a company adds to an organisation's basic facts. */
 export function companyRows(data: AtlasData, entity: Entity, lang: Lang): [string, ReactNode][] {
@@ -104,7 +56,7 @@ function CompanyRow({ data, id, lang, right }: { data: AtlasData; id: string; la
   return (
     <li className="flex items-center justify-between gap-3">
       <button onClick={() => select(k.id)} className={`flex min-w-0 items-center gap-2 text-left ${LINK}`}>
-        {isCompany(k) && <CompanyLogo entity={k} size={16} className="shrink-0" />}
+        <EntityMark entity={k} size="inline" />
         <span className="min-w-0">{displayName(k, lang)}</span>
       </button>
       {right?.(k) && <span className="shrink-0 text-[12px] text-faint">{right(k)}</span>}
@@ -144,8 +96,7 @@ export function CompaniesOf({ data, entity, lang }: { data: AtlasData; entity: E
   const c = entity.companies;
   if (!c) return null;
   const from = (e: Entity) => {
-    const unit = data.entities[e.company?.unit ?? ""];
-    return unit ? shortName(unit, lang) : undefined;
+    return shortName(ownState(data, e), lang);
   };
   return (
     <>

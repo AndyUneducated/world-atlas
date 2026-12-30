@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { BASE_URL } from "../lib/data";
-import { displayName, t } from "../lib/i18n";
+import { t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
-import { EntityLink, Groups, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
+import { formatDate, formatQuantity, formatSpan, formatWhen, parentOf, personSeats, stateOf, yearOf } from "../lib/read";
+import { EntityLink, Groups, Rows, Section, type GroupDef } from "./CardParts";
 import { NOW } from "../lib/people";
 import { LINK, LinkedText } from "./LinkedText";
 import { HonourLine } from "./Order";
@@ -35,39 +35,6 @@ export function PersonList({ names, lang }: { names: Localized[]; lang: Lang }) 
 }
 
 
-/** The portrait (M216), 3:4, opening large; the person's initial on their accent while there is none or it does not load. */
-export function Portrait({ entity, accent }: { entity: Entity; accent: string }) {
-  const lang = useAtlas((s) => s.lang);
-  const width = 72;
-  const height = 96;
-  const initial = (
-    <span
-      className="grid shrink-0 place-items-center rounded-xl text-[26px] font-semibold text-white shadow-sm"
-      style={{ width, height, background: `linear-gradient(135deg, ${accent}, ${accent}bb)` }}
-    >
-      {entity.names.zh.slice(0, 1)}
-    </span>
-  );
-  if (!entity.portrait) return initial;
-  // large: the picture's own 768×1024 at most, fitted inside the window (the card shows the same file, scaled down)
-  const big = Math.min(768, window.innerWidth - 48, ((window.innerHeight - 96) * 3) / 4);
-  return (
-    <ZoomImage
-      src={`${BASE_URL}${entity.portrait}`}
-      caption={displayName(entity, lang)}
-      className="shrink-0 cursor-zoom-in transition-transform duration-200 hover:scale-[1.03]"
-      thumb={{ width, height, lazy: true, className: "rounded-xl object-cover shadow-md" }}
-      large={{ width: big, height: (big * 4) / 3 }}
-      fallback={initial}
-    />
-  );
-}
-
-const ymd = (date: string, lang: Lang) => {
-  const [y, m, d] = date.split("-").map(Number);
-  return lang === "zh" ? `${y} 年 ${m} 月 ${d} 日` : new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-};
-
 /** A person's card (M205), the same parts in the same order for everyone, the life first as every card's overview
  * is (M287); a part they have nothing for is left out. */
 export function PersonSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
@@ -77,7 +44,7 @@ export function PersonSections({ data, entity, lang }: { data: AtlasData; entity
   const place = (id?: string) => {
     const e = id ? data.entities[id] : undefined;
     if (!e) return null;
-    const parent = e.parent ? data.entities[e.parent] : undefined;
+    const parent = parentOf(data, e);
     const up = parent && parent.subtype !== "country" ? parent.id : "";
     // 上奥斯塔瓦省科洛夫纳 · Kolovna, Upper Ostava
     const text = !up ? `[[${e.id}]]` : lang === "zh" ? `[[${up}]][[${e.id}]]` : `[[${e.id}]], [[${up}]]`;
@@ -85,15 +52,15 @@ export function PersonSections({ data, entity, lang }: { data: AtlasData; entity
   };
   const born = f.born;
   const died = f.died;
-  const age = born ? (died ? Number(died.date.slice(0, 4)) : NOW) - Number(born.date.slice(0, 4)) : null;
+  const age = born ? (died ? yearOf(died.date) : NOW) - yearOf(born.date) : null;
   // M247: the bodies their roles are in (a force, a party, an organisation, a city), other than the state itself
-  const serves = [...new Set((entity.roles ?? []).map((r) => r.at).filter((id): id is string => !!id && id !== entity.state && !!data.entities[id]))];
+  const serves = personSeats(entity).filter((id) => id !== stateOf(data, entity)?.id && !!data.entities[id]);
   const basic: [string, ReactNode][] = [
-    ...(born ? [[t("personBorn", lang), <>{ymd(born.date, lang)}{born.place ? (lang === "zh" ? "，" : ", ") : ""}{place(born.place)}</>] as [string, ReactNode]] : []),
+    ...(born ? [[t("personBorn", lang), <>{formatDate(born.date, lang)}{born.place ? (lang === "zh" ? "，" : ", ") : ""}{place(born.place)}</>] as [string, ReactNode]] : []),
     ...(died
-      ? [[t("personDied", lang), <>{ymd(died.date, lang)}{died.place ? (lang === "zh" ? "，" : ", ") : ""}{place(died.place)}{age !== null ? ` (${age})` : ""}</>] as [string, ReactNode]]
+      ? [[t("personDied", lang), <>{formatDate(died.date, lang)}{died.place ? (lang === "zh" ? "，" : ", ") : ""}{place(died.place)}{age !== null ? ` (${age})` : ""}</>] as [string, ReactNode]]
       : age !== null
-        ? [[t("personAge", lang), lang === "zh" ? `${age} 岁` : String(age)] as [string, ReactNode]]
+        ? [[t("personAge", lang), formatQuantity(age, "years", lang)] as [string, ReactNode]]
         : []),
     ...(died?.burial ? [[t("personBurial", lang), linked(died.burial)] as [string, ReactNode]] : []),
     ...(f.sex ? [[t("personSex", lang), t(f.sex === "f" ? "personFemale" : "personMale", lang)] as [string, ReactNode]] : []),
@@ -161,7 +128,7 @@ export function PersonSections({ data, entity, lang }: { data: AtlasData; entity
                     <li key={i} className="flex items-baseline justify-between gap-3">
                       <span className="font-medium text-ink">{linked(p)}</span>
                       <span className="shrink-0 text-[12px] text-muted tabular-nums">
-                        {p.until ? `${p.since}–${p.until}` : lang === "zh" ? `${p.since} 起` : `since ${p.since}`}
+                        {formatSpan(p.since, p.until, lang, "figures")}
                       </span>
                     </li>
                   ))}
@@ -183,7 +150,7 @@ export function PersonSections({ data, entity, lang }: { data: AtlasData; entity
               <ol className="space-y-1 text-[13px] leading-snug">
                 {f.career.map((c, i) => (
                   <li key={i} className="flex gap-3">
-                    <span className="w-[6.5em] shrink-0 text-accent tabular-nums">{c.when.replace("今", lang === "zh" ? "今" : "now")}</span>
+                    <span className="w-[6.5em] shrink-0 text-accent tabular-nums">{formatWhen(c.when, lang)}</span>
                     <span className="min-w-0 text-ink">{linked(c)}</span>
                   </li>
                 ))}

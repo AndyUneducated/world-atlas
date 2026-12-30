@@ -334,13 +334,8 @@ export async function loadAtlas(report: (p: LoadProgress) => void = () => {}, si
     ]);
     const layers = Object.fromEntries(LAYER_FILES.map((name, i) => [name, layerData[i]])) as Record<LayerFile, FeatureCollection>;
 
-    const colors: Record<string, string> = {};
-    for (const f of layers.divisions.features) {
-      const p = f.properties as { id: string; color?: string };
-      if (p.color) colors[p.id] = p.color;
-    }
     // no prototype: an id from a link (#sel=constructor) finds nothing rather than Object's members
-    return { manifest, entities: Object.assign(Object.create(null) as Record<string, Entity>, entities), layers, colors, graph };
+    return { manifest, entities: Object.assign(Object.create(null) as Record<string, Entity>, entities), layers, graph };
   } finally {
     stop.abort();
   }

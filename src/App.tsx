@@ -14,6 +14,8 @@ import { SearchBox } from "./components/SearchBox";
 import { StatusBar } from "./components/StatusBar";
 import { loadAtlas, LoadError, type LoadProgress } from "./lib/data";
 import { useAtlas } from "./store";
+import { t } from "./lib/i18n";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 
 export default function App() {
   const data = useAtlas((s) => s.data);
@@ -60,9 +62,13 @@ export default function App() {
       {data && (
         <div className="pointer-events-none absolute inset-0 z-10">
           <aside className="absolute top-3 bottom-14 left-3 flex w-[min(400px,calc(100vw-76px))] flex-col gap-2">
-            <SearchBox />
+            <ErrorBoundary name={t("searchBroken", lang)} resetKey="search" retry={t("loadRetry", lang)}>
+              <SearchBox />
+            </ErrorBoundary>
             <RoutePanel />
-            <InfoCard />
+            <ErrorBoundary name={t("cardBroken", lang)} resetKey={selectedId ?? ""} retry={t("loadRetry", lang)}>
+              <InfoCard />
+            </ErrorBoundary>
           </aside>
 
           <div className="absolute top-3 right-3 z-20">

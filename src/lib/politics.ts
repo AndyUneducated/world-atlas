@@ -1,4 +1,5 @@
 import type { ElectoralSystem, Lang, Legislature, PartyAxis, Seating } from "./types";
+import { formatQuantity } from "./read";
 
 export const SYSTEM_NAMES: Record<ElectoralSystem, Record<Lang, string>> = {
   mmp: { zh: "混合成员比例制", en: "Mixed-member proportional" },
@@ -10,7 +11,7 @@ export const SYSTEM_NAMES: Record<ElectoralSystem, Record<Lang, string>> = {
 
 /** How a parliament is elected, in a sentence or two. */
 export function systemText(l: Legislature, lang: Lang): string {
-  const th = l.threshold !== undefined ? `${Math.round(l.threshold * 100)}%` : "";
+  const th = l.threshold !== undefined ? formatQuantity(l.threshold * 100, "percent", lang) : "";
   const zh = lang === "zh";
   switch (l.system) {
     case "mmp": {

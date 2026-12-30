@@ -8,6 +8,8 @@ from pathlib import Path
 
 
 # shared with the site: src/lib/people-rules.json
+from . import thumbs  # noqa: E402
+
 RULES = json.loads((Path(__file__).resolve().parents[2] / "src" / "lib" / "people-rules.json").read_text(encoding="utf-8"))
 PLACEHOLDER = re.compile(RULES["placeholder"])  # a withheld name or a rule, not a person
 
@@ -406,7 +408,7 @@ def annotate(world, entities: dict) -> list[str]:
         p, rs = reg[pid], person_roles.get(reg[pid]["en"], [])
         carded.add(pid)
         main = main_seat(card, rs, entities)
-        e = {"id": pid, "kind": "person", "subtype": main["role"] if main else "other", "status": "canon",
+        e = {"id": pid, "kind": "person", "subtype": main["role"] if main else RULES["unseated"], "status": "canon",
              "names": {"zh": p["zh"], "en": p["en"], **(card.get("local") or {})},
              "roles": sorted({(r["at"], r["role"]): {"at": r["at"], "role": r["role"]} for r in rs if r["role"]}.values(),
                              key=lambda r: ((r["at"], r["role"]) != ((main or {}).get("at"), (main or {}).get("role")), ROLE_ORDER.index(r["role"]))),
@@ -414,9 +416,10 @@ def annotate(world, entities: dict) -> list[str]:
              "state": card.get("state"), **({"notes": card["notes"]} if "notes" in card else {}),
              "person": {k: card[k] for k in CARD_KEYS if k in card and k not in ("id", "local", "state", "notes", "look")}}
         if (st := entities.get(card.get("state") or "")):  # under their state, as its cities are: scope, explore, search
-            e["ancestors"] = [*(st.get("ancestors") or []), st["id"]]
+            e["ancestors"] = [st["id"], *(st.get("ancestors") or [])]  # nearest first, as every card's (M312)
         if (PORTRAITS / f"{pid}.webp").exists():
             e["portrait"] = f"portraits/{pid}.webp"
+            e["portrait_thumb"] = thumbs.path_for(pid)  # drawn by the build from the portrait (atlas/thumbs.py)
         entities[pid] = e
     for card in world.person_cards:  # once every card's entity exists, so a card may link a person whose card comes later
         if card.get("id") in carded and entities.get(card["id"], {}).get("kind") == "person":

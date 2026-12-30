@@ -97,12 +97,15 @@ interface EntityStats {
 }
 
 interface OrderFacts {
+  /** Who awards it: a state, a territory, a province or a union of states. Read it with issuerOf. */
+  issuer: string;
   precedence?: number;
   established?: number;
   grades?: Localized[];
-  awarded_for?: Localized;
-  design?: Localized;
-  ribbon?: { color: string; w: number }[];
+  /** What it is awarded for, how it looks and its ribbon's stripes: every order has them (pipeline/atlas/orders.py). */
+  awarded_for: Localized;
+  design: Localized;
+  ribbon: { color: string; w: number }[];
 }
 
 /** An armed force (M229): a state's armed forces (level 0), a service or independent force (1), or a command, district,
@@ -150,6 +153,9 @@ interface PersonFacts {
   honours?: (Localized & { order?: string; grade?: number })[];
 }
 
+/** A card as the components see it. The fields that say where it belongs, what colour and mark it has and what
+ * is written after a person's name are not here: they are in src/lib/read/raw.ts, and are read through the
+ * functions of src/lib/read (M312). */
 export interface Entity {
   id: string;
   kind: EntityKind;
@@ -188,28 +194,16 @@ export interface Entity {
   area_km2?: number;
   notes?: Localized;
   motto?: Localized;
-  parent?: string;
-  ancestors?: string[];
-  /** People (M204): the state whose card they belong to, their roles on other cards, the card's parts and portrait. */
-  state?: string;
-  portrait?: string;
-  roles?: { at: string; role: string }[];
-  /** A person's line (M311): the post written after their name, from their own card: the first they hold, or for
-   * one who holds none the first they held ("Former ..."). Unset for a person with no post. Read it with personPost. */
-  post?: Localized & { since: string; until?: string };
   person?: PersonFacts;
   /** Orders and decorations (M221): the order's facts, a picture of its highest grade, and the holders read from the
    * person cards (grade: an index into grades). */
   order?: OrderFacts;
-  image?: string;
   holders?: { id: string; grade?: number; years?: number[]; times?: number }[];
   force?: ForceFacts;
   /** Wars and conflicts (M268): the sides, years, ground and what they cost. */
   conflict?: ConflictFacts;
   /** A place's garrisons (M229): the forces that list it. */
   garrisons?: string[];
-  /** M247: the district or county a place stands in, where its city has them. */
-  ward?: string;
   children?: string[];
   /** A city's id; for China and the United States, whose cities are not on the map, the capital's names. */
   capital?: string | Localized | null;
@@ -241,16 +235,8 @@ export interface Entity {
   ring?: boolean;
   ends_at_network?: boolean;
   segments?: RouteSegment[];
-  /** #RRGGBB; set on cities, used for map tint and card accents. */
-  color?: string;
-  /** Territories: a design in lib/flags.tsx; states: one in lib/nationFlags.tsx; cities, provinces, parties and
-   * organisations: a layout from lib/cityFlags.tsx and its tinctures. */
-  flag?: string | CityFlagSpec;
   /** What the flag's colours and charges stand for. */
   flag_notes?: { zh: string; en: string };
-  /** Places: the division the place stands in, and whose flag heads its card. */
-  in?: string;
-  emblem_of?: string;
   /** Stations: the railway and metro lines that stop there. */
   lines?: string[];
   /** Streets and city roads: the named streets or routes they meet, in order from one end (M137). */
@@ -332,11 +318,7 @@ export interface Entity {
   /** Where its vote is strongest and weakest, from the model's leanings. */
   base?: { strong: Localized[]; weak: Localized[] };
   history?: Localized;
-  /** Parties of a nation's fixed chamber: that nation; they stand in no election. */
-  seated?: string;
-  /** Parties of a fixed-chamber state that hold no seat there: the state. */
-  based?: string;
-  /** A company's own facts (M300, pipeline/atlas/companies.py); `unit` is the state or territory it is based in. */
+  /** A company's own facts (M300, pipeline/atlas/companies.py). */
   company?: {
     tier: "giant" | "large" | "pillar";
     sector: Localized;
@@ -350,17 +332,12 @@ export interface Entity {
     hq_city?: string;
     chief?: { title: Localized; holder: Localized };
     products?: Localized;
-    unit?: string;
   };
-  /** A company's logo (M309): the whole of it and its mark for small places, files under public/. */
-  logo?: string;
-  logo_mark?: string;
   /** A place or a line: the company it belongs to. */
   operated_by?: string;
   /** A state, territory or city: its companies, largest first, and those from elsewhere at work there. */
   companies?: { home?: string[]; guest?: string[] };
-  /** Where the party is strongest (or sits), its standing there and its headquarters city. */
-  home?: string;
+  /** A party's standing in its state and its headquarters city. */
   standing?: "lead" | "coalition" | "allied" | "majority" | "opposition" | "extra" | "illegal";
   hq?: string;
   legal_status?: Localized;
@@ -769,7 +746,5 @@ export interface AtlasData {
   manifest: Manifest;
   entities: Record<string, Entity>;
   layers: Record<LayerFile, FeatureCollection>;
-  /** Map colour per division: each city's own, inherited by its districts. */
-  colors: Record<string, string>;
   graph: RoadGraph;
 }

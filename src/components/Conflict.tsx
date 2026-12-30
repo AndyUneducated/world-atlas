@@ -4,8 +4,10 @@ import { BASE_URL } from "../lib/data";
 import { displayName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang, Localized, WarStatus } from "../lib/types";
 import { useAtlas } from "../store";
-import { EntityLink, Groups, InsigniaIcon, Paragraphs, Rows, Section, Sub, ZoomImage, type GroupDef } from "./CardParts";
-import { Emblem, hasEmblem } from "./Emblem";
+import { formatSpan, pictureOf } from "../lib/read";
+import { EntityLink, Groups, Paragraphs, Rows, Section, Sub, type GroupDef } from "./CardParts";
+import { EntityMark } from "./EntityMark";
+import { ZoomImage } from "./Lightbox";
 
 const WAR_STATUS: Record<WarStatus, { key: "warStatusActive" | "warStatusCeasefire" | "warStatusFrozen" | "warStatusDispute" | "warStatusEnded"; className: string }> = {
   active: { key: "warStatusActive", className: "bg-rose-500/15 text-rose-500" },
@@ -21,24 +23,15 @@ export function WarStatusTag({ status, lang }: { status: WarStatus; lang: Lang }
   return <span className={clsx("shrink-0 rounded-lg px-1.5 py-px text-[10.5px] leading-tight font-semibold", s.className)}>{t(s.key, lang)}</span>;
 }
 
-function years(start: string, end: string | undefined, lang: Lang): string {
-  const y = (v: string) => {
-    const [yy, mm] = v.split(".");
-    if (!mm) return lang === "zh" ? `${yy} 年` : yy;
-    return lang === "zh" ? `${yy} 年 ${Number(mm)} 月` : `${new Date(2000, Number(mm) - 1).toLocaleString("en", { month: "long" })} ${yy}`;
-  };
-  if (!end) return t("conflictSince", lang).replace("{y}", lang === "zh" ? start.split(".")[0] : y(start));
-  return `${y(start)} – ${y(end)}`;
-}
-
 /** The painting of a conflict (M269) or of a wonder (M308), 4:3, opening large. */
 export function ConflictImage({ entity }: { entity: Entity }) {
   const lang = useAtlas((s) => s.lang);
-  if (!entity.image) return null;
+  const picture = pictureOf(entity);
+  if (!picture) return null;
   const w = Math.min(1024, window.innerWidth - 48, (window.innerHeight - 120) * (4 / 3));
   return (
     <ZoomImage
-      src={`${BASE_URL}${entity.image}`}
+      src={`${BASE_URL}${picture}`}
       caption={displayName(entity, lang)}
       className="group relative -mx-5 mb-1 block w-[calc(100%+2.5rem)] cursor-zoom-in overflow-hidden"
       thumb={{ lazy: true, className: "aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" }}
@@ -59,9 +52,8 @@ export function ConflictSections({ data, entity, lang }: { data: AtlasData; enti
   const link = (id: string) => {
     const e = data.entities[id];
     if (!e) return null;
-    // a state under its flag and short name, a force under its insignia, anything else by its full name
-    const icon = e.kind === "division" && hasEmblem(e) ? <Emblem entity={e} size={16} className="shrink-0" /> : e.kind === "force" && e.image ? <InsigniaIcon entity={e} width={13} /> : undefined;
-    return <EntityLink key={id} data={data} id={id} lang={lang} icon={icon} label={e.kind === "division" ? undefined : displayName(e, lang)} className="inline-flex items-center gap-1.5" />;
+    // each under its mark; a state by its short name, anything else by its full name
+    return <EntityLink key={id} data={data} id={id} lang={lang} icon={<EntityMark entity={e} size="inline" />} label={e.kind === "division" ? undefined : displayName(e, lang)} className="inline-flex items-center gap-1.5" />;
   };
   const list = (ids?: string[]) =>
     ids?.length ? (
@@ -73,7 +65,7 @@ export function ConflictSections({ data, entity, lang }: { data: AtlasData; enti
     ) : null;
   const basic: [string, ReactNode][] = [
     [t("conflictStatus", lang), <WarStatusTag status={c.status} lang={lang} />],
-    [t("conflictYears", lang), years(c.start, c.end, lang)],
+    [t("conflictYears", lang), formatSpan(c.start, c.end, lang)],
   ];
   if (c.places?.length)
     basic.push([

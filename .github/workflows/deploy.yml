@@ -40,6 +40,10 @@ jobs:
       - name: Type check
         run: npx tsc -b
 
+      # M312: no component reads a card's raw fields past the reading layer (src/lib/read)
+      - name: Check the reading layer
+        run: npm run check:layer
+
       - name: Install pipeline dependencies
         run: pip install -r pipeline/requirements.txt
 
@@ -60,6 +64,10 @@ jobs:
 
       - name: Check map data
         run: python pipeline/verify.py
+
+      # M312: every reader of the site run over every card just built
+      - name: Test the site against the data
+        run: npm run test:site
 
       - name: Cache tippecanoe
         id: tippecanoe

@@ -1,25 +1,6 @@
-import { ROUTE_COLORS, TERRITORY_COLOR } from "./emblems";
 import type { AtlasData, Entity, Lang } from "./types";
-import { displayName, shortName, t } from "./i18n";
-import { linkPattern } from "./people";
-
-export function accentColor(data: AtlasData, e: Entity): string | undefined {
-  if (e.kind === "route") return e.color ?? ROUTE_COLORS[e.network ?? ""];
-  if (e.kind === "party") return e.color;
-  if (e.kind === "person") {
-    // their party's colour where the party line links one, else their state's
-    const party = [...(e.person?.party?.zh ?? "").matchAll(linkPattern())].map((m) => m[1]).find((id) => id.startsWith("pty_"));
-    return (party && data.entities[party]?.color) || data.colors[e.state ?? ""] || TERRITORY_COLOR;
-  }
-  if (e.kind === "force") return e.force?.colour ?? data.colors[e.state ?? ""];
-  if (e.kind === "order") return e.order?.ribbon?.[Math.floor((e.order.ribbon.length - 1) / 2)]?.color ?? data.colors[e.state ?? ""];
-  if (e.subtype === "station") {
-    const line = data.entities[e.lines?.[0] ?? ""];
-    return line?.color ?? ROUTE_COLORS.intercity_rail;
-  }
-  if (e.kind === "place" || e.subtype === "dependency") return TERRITORY_COLOR;
-  return data.colors[e.id];
-}
+import { displayName, t } from "./i18n";
+import { holdsNoLand, isRegistryCountry } from "./read/belong";
 
 const channels = (color: string) => {
   const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color);
@@ -55,26 +36,6 @@ export function accentMark(accent: string, theme: "light" | "dark"): string {
   return `#${from.map((v, i) => Math.round(v * 0.55 + to[i] * 0.45).toString(16).padStart(2, "0")).join("")}`;
 }
 
-/** A state that controls none of the land it claims: the government in exile. */
-export const holdsNoLand = (e: Entity) => !!e.uncontrolled?.includes("area");
-
-/** Breadcrumb chain from the outermost ancestor down to the entity itself. A state that holds no land is no
- * one's ancestor here. */
-export function lineage(data: AtlasData, e: Entity): Entity[] {
-  const chain = (e.ancestors ?? []).map((id) => data.entities[id]).filter((a) => a && !holdsNoLand(a)).reverse();
-  const ward = e.ward ? data.entities[e.ward] : undefined;  // M247: a place's district or county, after its city
-  return [...chain, ...(ward ? [ward] : []), e];
-}
-
-/** China and the United States, from the registry rather than drawn on the map. */
-export const isRegistryCountry = (e: Entity) => e.id.startsWith("country:");
-
-/** The state an organisation belongs to: the one it is based in, or that the city or province it is based in lies in;
- * in China and the United States the territory (M286). */
-export function orgState(data: AtlasData, e: Entity): Entity | undefined {
-  return e.ancestors?.map((id) => data.entities[id]).find((a) => a && (a.parent?.startsWith("country:") || (a.subtype === "country" && !isRegistryCountry(a))));
-}
-
 /** The islands of states (Ranova, Vedra): each region that is not a territory, by its root, with the states holding
  * land on it by numeric code — every country there but the government in exile, which holds none. */
 export function islands(data: AtlasData): { root: Entity; states: Entity[] }[] {
@@ -94,14 +55,6 @@ export function islands(data: AtlasData): { root: Entity; states: Entity[] }[] {
  * state that claims all of it, and the data names no island there, so that one name comes from the strings. */
 export function islandName(root: Entity, lang: Lang): string {
   return root.kind === "natural" ? displayName(root, lang) : t("ranovaIsland", lang);
-}
-
-export function pathLabel(data: AtlasData, e: Entity, lang: Lang): string {
-  return lineage(data, e)
-    .slice(0, -1)
-    .filter((x) => x.kind === "division" && !isRegistryCountry(x))
-    .map((x) => shortName(x, lang))
-    .join(" · ");
 }
 
 /** A wonder's own name: on a line, that of the structure it is. */

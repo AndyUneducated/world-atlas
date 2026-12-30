@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { formatNumber } from "../lib/i18n";
 import type { Climate, Lang } from "../lib/types";
+import { formatNumber, formatQuantity, unitName } from "../lib/read";
 
 const HI = "#f97316";
 const LO = "#0ea5e9";
@@ -47,7 +47,7 @@ function sky(hours: number) {
 }
 
 const niceCeil = (v: number) => [25, 50, 100, 150, 200, 300, 400, 500, 600, 800].find((s) => s >= v) ?? Math.ceil(v / 200) * 200;
-const deg = (v: number, lang: Lang) => `${formatNumber(v, lang, 1)}°`;
+const deg = (v: number, lang: Lang) => formatQuantity(v, "degree", lang);
 
 /** Monthly highs and lows over precipitation bars, with a strip of day length under the months; hovering
  * a month reads out its figures. */
@@ -67,7 +67,7 @@ export function Climograph({ climate, lang }: { climate: Climate; lang: Lang }) 
     .map(([px, py]) => `L${px.toFixed(1)} ${py.toFixed(1)}`)
     .join("")}Z`;
   const tTicks = Array.from({ length: (tMax - tMin) / 5 + 1 }, (_, k) => tMin + 5 * k).filter((_, k, a) => a.length <= 7 || k % 2 === 0);
-  const unit = lang === "zh" ? { mm: "毫米", h: "小时" } : { mm: "mm", h: "h" };
+  const unit = { mm: unitName("mm", lang), h: unitName("hours", lang) };
 
   return (
     <div>

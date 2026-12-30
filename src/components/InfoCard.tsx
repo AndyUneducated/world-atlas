@@ -24,58 +24,34 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { animate, AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
+import { animate, AnimatePresence, motion, useMotionValue } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { CardTabs, EntityLink, NotApplicable, Paragraphs, PartOf, Rows, ScrollArea, scrollerOf, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
 import { IndicatorRows, indicatorReference, type Reference } from "./Indicators";
-import { CompaniesOf, CompanyLists, CompanyLogo, CompanyLogoPlate, companyRows, isCompany, OperatedBy } from "./Company";
-import { Emblem, Flag, hasEmblem } from "./Emblem";
+import { CompaniesOf, CompanyLists, CompanyLogoPlate, companyRows, OperatedBy } from "./Company";
+import { Emblem, Flag } from "./Emblem";
 import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections, STANDING_KEYS } from "./Politics";
 import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
 import { LicencePlate } from "./LicencePlate";
-import { Lightbox } from "./Lightbox";
-import { PersonName, PersonSections, Portrait } from "./Person";
+import { PersonName, PersonSections } from "./Person";
 import { ConflictImage, ConflictSections } from "./Conflict";
-import { ForceList, ForceSections, Insignia, zoneForces } from "./Force";
-import { OrderImage, OrderSections } from "./Order";
+import { ForceList, ForceSections, zoneForces } from "./Force";
+import { OrderSections } from "./Order";
 import { RouteTimeline } from "./RouteTimeline";
 import { RelationsSection, relationSummary } from "./Relations";
 import { Climograph } from "./Climograph";
 import { climateName } from "../lib/climate";
 import { useMobile } from "../lib/viewport";
-import { accentColor, accentMark, inkOn, lineage, orgState, wonderName } from "../lib/entity";
-import { NOW, personPostSince } from "../lib/people";
-import { displayName, formatDuration, formatNumber, formatPopulation, formatUsd, kindLabel, NAME_LANG_LABELS, NAME_TAGS, scaleNumber, shortName, t, type StringKey } from "../lib/i18n";
-import { hasShield } from "../lib/shields";
-import { RouteShield } from "./RouteShield";
+import { accentMark, wonderName } from "../lib/entity";
+import { NOW } from "../lib/people";
+import { displayName, typeName, NAME_LANG_LABELS, NAME_TAGS, shortName, t, type StringKey } from "../lib/i18n";
 import { ETHNIC_GROUPS, NAME_LANGS, type AtlasData, type Entity, type Lang } from "../lib/types";
 import { useAtlas } from "../store";
-import { EntityIcon } from "./EntityIcon";
-
-/** Emblem holder that leans towards the pointer and glows in the entity colour. */
-function TiltBadge({ glow, children }: { glow: string; children: React.ReactNode }) {
-  const rx = useSpring(0, { stiffness: 260, damping: 18 });
-  const ry = useSpring(0, { stiffness: 260, damping: 18 });
-  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    ry.set(((e.clientX - r.left) / r.width - 0.5) * 26);
-    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 26);
-  };
-  return (
-    <div className="relative shrink-0" onPointerMove={onMove} onPointerLeave={() => (rx.set(0), ry.set(0))}>
-      <div className="absolute inset-1 rounded-full opacity-50 blur-xl" style={{ background: glow }} />
-      <motion.div
-        initial={{ scale: 0.6, rotate: -10, opacity: 0 }}
-        animate={{ scale: 1, rotate: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.05 }}
-        style={{ rotateX: rx, rotateY: ry, transformPerspective: 380 }}
-        className="relative"
-      >
-        {children}
-      </motion.div>
-    </div>
-  );
-}
+import { EntityMark, FlagLightbox, HeadFlag } from "./EntityMark";
+import {
+  accentColor, acrossLabel, ancestorsOf, formatDate, formatDuration, formatNumber, formatPopulation, formatQuantity, formatQuantityRange, formatUsd, fliesFlagOf, hasFlag, isCompany, issuerOf, lineage,
+  holdsNoLand, headLine, nearestAbove, parentOf, personPostSince, pictureOf, quantity, scaleNumber, seatOf, spansOf, stateOf, unitName, yearOf,
+} from "../lib/read";
 
 type StatItem = { label: string; value: string; unit?: string; icon: LucideIcon };
 
@@ -105,20 +81,20 @@ function scaledSpan([lo, hi]: [number, number], lang: Lang, unit: string): { val
 }
 
 function lengthStat(e: Entity, lang: Lang): StatItem[] {
-  return e.stats?.length_km ? [{ label: t("length", lang), value: formatNumber(e.stats.length_km, lang, 1), unit: "km", icon: Ruler }] : [];
+  return e.stats?.length_km ? [{ label: t("length", lang), ...quantity(e.stats.length_km, "km", lang), icon: Ruler }] : [];
 }
 
 function areaStat(e: Entity, lang: Lang): StatItem[] {
   const label = t("area", lang);
   if (e.area_km2)
-    return [{ label, value: formatNumber(e.area_km2, lang), unit: e.uncontrolled?.includes("area") ? `km² · ${t("uncontrolledShort", lang)}` : "km²", icon: LandPlot }];
+{
+    const q = quantity(e.area_km2, "km2", lang);
+    return [{ label, value: q.value, unit: holdsNoLand(e) ? `${q.unit} · ${t("uncontrolledShort", lang)}` : q.unit, icon: LandPlot }];
+  }
   const mapped = e.stats?.area_km2_mapped;
   if (!mapped) return [];
-  if (mapped < 1) {
-    const ha = mapped * 100;
-    return [{ label, value: formatNumber(ha, lang, ha < 10 ? 1 : 0), unit: t("hectares", lang), icon: LandPlot }];
-  }
-  return [{ label, value: formatNumber(mapped, lang, 1), unit: "km²", icon: LandPlot }];
+  // a site under a square kilometre is measured in hectares
+  return [{ label, ...(mapped < 1 ? quantity(mapped * 100, "ha", lang) : quantity(mapped, "km2", lang)), icon: LandPlot }];
 }
 
 function gdpStat(usd: number, lang: Lang): StatItem {
@@ -129,20 +105,20 @@ function gdpStat(usd: number, lang: Lang): StatItem {
 /** The headline figures: roads by length, lanes and traffic; railways by length, speed and riders;
  * divisions by people, area and GDP; natural features and places by what they are measured in. */
 function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
-  const years = lang === "zh" ? "年" : "years";
   if (e.kind === "person") {
     const born = e.person?.born;
-    const since = Number.parseInt(personPostSince(e) ?? "");
+    const since = personPostSince(e);
+    const inPost = since === undefined ? 0 : NOW - yearOf(since);
     return [
-      ...(born && !e.person?.died ? [{ label: t("personAge", lang), value: String(NOW - Number(born.date.slice(0, 4))), unit: lang === "zh" ? "岁" : years, icon: Users }] : []),
-      ...(!e.person?.died && NOW - since >= 1 ? [{ label: t("statInPost", lang), value: String(NOW - since), unit: lang === "en" && NOW - since === 1 ? "year" : years, icon: CalendarDays }] : []),
+      ...(born && !e.person?.died ? [{ label: t("personAge", lang), ...quantity(NOW - yearOf(born.date), "years", lang), icon: Users }] : []),
+      ...(!e.person?.died && inPost >= 1 ? [{ label: t("statInPost", lang), ...quantity(inPost, "yearSpan", lang), icon: CalendarDays }] : []),
     ];
   }
   if (e.kind === "order") {
     const people = new Set((e.holders ?? []).map((h) => h.id).filter((id) => data.entities[id]?.kind === "person"));
     const living = [...people].filter((id) => !data.entities[id].person?.died).length;
     return [
-      ...(e.order?.established ? [{ label: t("orderEstablished", lang), value: String(e.order.established), icon: CalendarDays }] : []),
+      ...(e.order?.established ? [{ label: t("orderEstablished", lang), value: formatDate(e.order.established, lang, "figures"), icon: CalendarDays }] : []),
       ...(e.order?.precedence ? [{ label: t("orderPrecedence", lang), value: lang === "zh" ? `第 ${e.order.precedence}` : `No. ${e.order.precedence}`, icon: ListOrdered }] : []),
       ...(people.size ? [{ label: t("statLivingHolders", lang), value: String(living), unit: t("membersUnit", lang), icon: Users }] : []),
     ];
@@ -151,7 +127,7 @@ function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
     const f = e.force;
     return [
       ...(f?.strength ? [{ label: t("forceStrength", lang), value: formatNumber(f.strength, lang), unit: t("membersUnit", lang), icon: Users }] : []),
-      ...(f?.founded ? [{ label: t("forceFounded", lang), value: String(f.founded).split(".")[0], icon: CalendarDays }] : []),
+      ...(f?.founded ? [{ label: t("forceFounded", lang), value: formatDate(yearOf(f.founded), lang, "figures"), icon: CalendarDays }] : []),
     ];
   }
   if (e.kind === "party") {
@@ -166,11 +142,11 @@ function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
       return [
         { label: t("members", lang), value: formatNumber(e.members ?? 0, lang), unit: t("membersUnit", lang), icon: Users },
         { label: t("statNational", lang), value: String(row?.seats ?? 0), unit: lang === "zh" ? `席 · 共 ${nation.legislature.seats} 席` : `of ${nation.legislature.seats} seats`, icon: Landmark },
-        { label: t("statVote", lang), value: `${formatNumber(row?.vote ?? 0, lang, 1)}%`, unit: shortName(nation, lang), icon: ChartNoAxesColumn },
+        { label: t("statVote", lang), value: formatQuantity(row?.vote ?? 0, "percent", lang), unit: shortName(nation, lang), icon: ChartNoAxesColumn },
       ];
     }
     // a party of a fixed-chamber state: its seats in that chamber, if any, and where it stands
-    const state = e.seated ?? e.based;
+    const state = stateOf(data, e)?.id;
     const chamber = state ? data.entities[state]?.nation?.legislature : undefined;
     if (state && chamber && "groups" in chamber) {
       const seats = held.filter((s) => s.at === state).reduce((a, s) => a + s.seats, 0);
@@ -218,16 +194,16 @@ function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
   if (e.economy) out.push(gdpStat(e.economy.gdp_usd, lang));
   else if (na("economy")) out.push({ label: t("gdp", lang), value: t("notApplicable", lang), icon: Banknote });
   if ((e.kind === "division" || e.kind === "bloc") && e.stats?.density_per_km2)
-    out.push({ label: t("density", lang), value: formatNumber(e.stats.density_per_km2, lang, e.stats.density_per_km2 < 10 ? 1 : 0), unit: t("perKm2", lang), icon: ChartNoAxesColumn });
+    out.push({ label: t("density", lang), ...quantity(e.stats.density_per_km2, "perKm2", lang), icon: ChartNoAxesColumn });
   out.push(...lengthStat(e, lang));
-  if (e.stats?.skyways_km) out.push({ label: t("skyways", lang), value: formatNumber(e.stats.skyways_km, lang, 1), unit: "km", icon: Ruler });
-  if (e.stats?.bridge_km) out.push({ label: t("seaBridge", lang), value: formatNumber(e.stats.bridge_km, lang, 1), unit: "km", icon: Ruler });
-  if (e.stats?.undersea_tunnel_km) out.push({ label: t("underseaTunnel", lang), value: formatNumber(e.stats.undersea_tunnel_km, lang, 1), unit: "km", icon: Ruler });
-  if (e.stats?.elevation_m) out.push({ label: t("elevation", lang), value: formatNumber(e.stats.elevation_m, lang), unit: "m", icon: Mountain });
-  if (e.stats?.prominence_m) out.push({ label: t("prominence", lang), value: formatNumber(e.stats.prominence_m, lang), unit: "m", icon: Mountain });
-  if (e.stats?.width_km) out.push({ label: t("width", lang), value: formatNumber(e.stats.width_km, lang, 1), unit: "km", icon: Ruler });
-  if (e.stats?.drainage_km2) out.push({ label: t("drainage", lang), value: formatNumber(e.stats.drainage_km2, lang), unit: "km²", icon: Droplets });
-  if (e.stats?.elev_max_m) out.push({ label: t("maxElevation", lang), value: formatNumber(e.stats.elev_max_m, lang), unit: "m", icon: Mountain });
+  if (e.stats?.skyways_km) out.push({ label: t("skyways", lang), ...quantity(e.stats.skyways_km, "km", lang), icon: Ruler });
+  if (e.stats?.bridge_km) out.push({ label: t("seaBridge", lang), ...quantity(e.stats.bridge_km, "km", lang), icon: Ruler });
+  if (e.stats?.undersea_tunnel_km) out.push({ label: t("underseaTunnel", lang), ...quantity(e.stats.undersea_tunnel_km, "km", lang), icon: Ruler });
+  if (e.stats?.elevation_m) out.push({ label: t("elevation", lang), ...quantity(e.stats.elevation_m, "m", lang), icon: Mountain });
+  if (e.stats?.prominence_m) out.push({ label: t("prominence", lang), ...quantity(e.stats.prominence_m, "m", lang), icon: Mountain });
+  if (e.stats?.width_km) out.push({ label: t("width", lang), ...quantity(e.stats.width_km, "km", lang), icon: Ruler });
+  if (e.stats?.drainage_km2) out.push({ label: t("drainage", lang), ...quantity(e.stats.drainage_km2, "km2", lang), icon: Droplets });
+  if (e.stats?.elev_max_m) out.push({ label: t("maxElevation", lang), ...quantity(e.stats.elev_max_m, "m", lang), icon: Mountain });
   return out.slice(0, 3);
 }
 
@@ -236,13 +212,14 @@ function speedText(speed: NonNullable<Entity["speed"]>, lang: Lang) {
   if (speed.limits.includes(null)) {
     if (!nums.length) return t("noLimit", lang);
     const lo = Math.min(...nums);
-    return `${t("noLimit", lang)} · ${lang === "zh" ? `${t("inPlaces", lang)} ${lo} km/h` : `${lo} km/h ${t("inPlaces", lang)}`}`;
+    const limit = formatQuantity(lo, "kmh", lang);
+    return `${t("noLimit", lang)} · ${lang === "zh" ? `${t("inPlaces", lang)} ${limit}` : `${limit} ${t("inPlaces", lang)}`}`;
   }
-  const [lo, hi] = [Math.min(...nums), Math.max(...nums)];
-  return `${lo === hi ? lo : `${lo}–${hi}`} km/h`;
+  return formatQuantityRange(Math.min(...nums), Math.max(...nums), "kmh", lang);
 }
 
-const pct = (part: number, whole: number) => (whole > 0 ? Math.round((100 * part) / whole) : 0);
+/** A part's share of a whole, in per cent. */
+const share = (part: number, whole: number) => (whole > 0 ? (100 * part) / whole : 0);
 
 function EngineeringSection({ entity, lang }: { entity: Entity; lang: Lang }) {
   const eng = entity.engineering;
@@ -254,18 +231,19 @@ function EngineeringSection({ entity, lang }: { entity: Entity; lang: Lang }) {
       </Section>
     );
   const total = entity.stats?.length_km ?? eng.length_km;
+  const pct = (part: number) => formatQuantity(share(part, eng.length_km), "percent", lang);
   const rows: [string, React.ReactNode][] = [];
-  if (Math.abs(total - eng.length_km) > Math.max(1, total * 0.02)) rows.push([t("builtHere", lang), `${formatNumber(eng.length_km, lang, 1)} km`]);
+  if (Math.abs(total - eng.length_km) > Math.max(1, total * 0.02)) rows.push([t("builtHere", lang), formatQuantity(eng.length_km, "km", lang)]);
   rows.push([
     t("bridges", lang),
     <>
-      {formatNumber(eng.bridge_km, lang, 1)} km <span className="text-faint">· {pct(eng.bridge_km, eng.length_km)}%</span>
+      {formatQuantity(eng.bridge_km, "km", lang)} <span className="text-faint">· {pct(eng.bridge_km)}</span>
       {eng.river_bridges > 0 && <span className="text-faint"> · {eng.river_bridges} {t("riverBridges", lang)}</span>}
     </>,
   ]);
-  rows.push([t("tunnels", lang), <>{formatNumber(eng.tunnel_km, lang, 1)} km <span className="text-faint">· {pct(eng.tunnel_km, eng.length_km)}%</span></>]);
+  rows.push([t("tunnels", lang), <>{formatQuantity(eng.tunnel_km, "km", lang)} <span className="text-faint">· {pct(eng.tunnel_km)}</span></>]);
   if (eng.snow_shed_km)
-    rows.push([t("snowSheds", lang), <>{formatNumber(eng.snow_shed_km, lang, 1)} km <span className="text-faint">· {pct(eng.snow_shed_km, eng.length_km)}%</span></>]);
+    rows.push([t("snowSheds", lang), <>{formatQuantity(eng.snow_shed_km, "km", lang)} <span className="text-faint">· {pct(eng.snow_shed_km)}</span></>]);
   rows.push([
     t("construction", lang),
     <>
@@ -279,20 +257,20 @@ function EngineeringSection({ entity, lang }: { entity: Entity; lang: Lang }) {
   rows.push([t("upkeep", lang), `${formatUsd(eng.upkeep_usd_per_year, lang)}${t("perYear", lang)}`]);
   for (const [kind, key] of [["bridge", "longestBridge"], ["tunnel", "longestTunnel"], ["snow_shed", "longestSnowShed"]] as const) {
     const s = entity.structures?.[kind];
-    if (s) rows.push([t(key, lang), <>{s.names[lang]} <span className="text-faint">· {formatNumber(s.km, lang, 1)} km</span></>]);
+    if (s) rows.push([t(key, lang), <>{s.names[lang]} <span className="text-faint">· {formatQuantity(s.km, "km", lang)}</span></>]);
   }
-  if (entity.tech && eng.max_grade_permille) rows.push([t("maxGrade", lang), `${formatNumber(eng.max_grade_permille, lang)}‰`]);
-  const structures = pct(eng.bridge_km + eng.tunnel_km, eng.length_km);
+  if (entity.tech && eng.max_grade_permille) rows.push([t("maxGrade", lang), formatQuantity(eng.max_grade_permille, "permille", lang)]);
+  const structures = pct(eng.bridge_km + eng.tunnel_km);
   return (
     <Section title={t("engineeringTitle", lang)}>
       <div className="mb-3 flex items-center gap-3">
         <div className="flex h-2 flex-1 overflow-hidden rounded-full bg-hover">
-          <span className="h-full bg-sky-500" style={{ width: `${pct(eng.bridge_km, eng.length_km)}%` }} />
-          <span className="h-full bg-stone-500" style={{ width: `${pct(eng.tunnel_km, eng.length_km)}%` }} />
-          {eng.snow_shed_km ? <span className="h-full bg-stone-300" style={{ width: `${pct(eng.snow_shed_km, eng.length_km)}%` }} /> : null}
+          <span className="h-full bg-sky-500" style={{ width: `${share(eng.bridge_km, eng.length_km)}%` }} />
+          <span className="h-full bg-stone-500" style={{ width: `${share(eng.tunnel_km, eng.length_km)}%` }} />
+          {eng.snow_shed_km ? <span className="h-full bg-stone-300" style={{ width: `${share(eng.snow_shed_km, eng.length_km)}%` }} /> : null}
         </div>
         <span className="text-[12px] text-muted tabular-nums">
-          {lang === "zh" ? "桥隧比" : "Structures"} <span className="font-semibold text-ink">{structures}%</span>
+          {lang === "zh" ? "桥隧比" : "Structures"} <span className="font-semibold text-ink">{structures}</span>
         </span>
       </div>
       {entity.straight && <p className="mb-2 text-[12.5px] font-medium text-accent">{t("straightLine", lang)}</p>}
@@ -305,9 +283,9 @@ function TechSection({ entity, lang }: { entity: Entity; lang: Lang }) {
   const tech = entity.tech;
   if (!tech) return null;
   const rows: [string, string][] = [];
-  if (tech.operating_speed_kmh) rows.push([t("operatingSpeed", lang), `${tech.operating_speed_kmh} km/h`]);
-  if (tech.design_speed_kmh) rows.push([t("designSpeed", lang), `${tech.design_speed_kmh} km/h`]);
-  if (tech.gauge_mm) rows.push([t("gauge", lang), `${formatNumber(tech.gauge_mm, lang)} mm${tech.gauge_mm === 1435 ? ` · ${t("standardGauge", lang)}` : ""}`]);
+  if (tech.operating_speed_kmh) rows.push([t("operatingSpeed", lang), formatQuantity(tech.operating_speed_kmh, "kmh", lang)]);
+  if (tech.design_speed_kmh) rows.push([t("designSpeed", lang), formatQuantity(tech.design_speed_kmh, "kmh", lang)]);
+  if (tech.gauge_mm) rows.push([t("gauge", lang), `${formatQuantity(tech.gauge_mm, "mm", lang)}${tech.gauge_mm === 1435 ? ` · ${t("standardGauge", lang)}` : ""}`]);
   if (tech.electrification) rows.push([t("power", lang), `${tech.electrification} · ${t("overhead", lang)}`]);
   if (tech.power) rows.push([t("power", lang), `${tech.power.voltage} · ${t(tech.power.supply === "overhead" ? "overhead" : "thirdRail", lang)}`]);
   if (tech.tube) rows.push([t("tube", lang), tech.tube[lang]]);
@@ -324,15 +302,15 @@ function TechSection({ entity, lang }: { entity: Entity; lang: Lang }) {
   }
   if (tech.signalling) rows.push([t("signalling", lang), tech.signalling]);
   if (tech.tracks) rows.push([t("tracks", lang), lang === "zh" ? (tech.tracks === 2 ? "双线" : `${tech.tracks} 线`) : tech.tracks === 2 ? "Double track" : `${tech.tracks} tracks`]);
-  if (tech.min_curve_radius_m) rows.push([t("minCurve", lang), `${formatNumber(tech.min_curve_radius_m, lang)} m`]);
-  if (tech.axle_load_t) rows.push([t("axleLoad", lang), `${formatNumber(tech.axle_load_t, lang, 1)} t`]);
+  if (tech.min_curve_radius_m) rows.push([t("minCurve", lang), formatQuantity(tech.min_curve_radius_m, "m", lang)]);
+  if (tech.axle_load_t) rows.push([t("axleLoad", lang), formatQuantity(tech.axle_load_t, "t", lang)]);
   if (tech.train?.net_t && tech.train.wagons) {
     const { names, net_t, wagons } = tech.train;
     rows.push([
       t("trainModel", lang),
       lang === "zh"
-        ? `${names.zh} · ${wagons} 节${tech.tube ? "货运舱" : "车皮"}，每列净载 ${formatNumber(net_t, lang)} 吨`
-        : `${names.en} · ${wagons} ${tech.tube ? "capsules" : "wagons"}, ${formatNumber(net_t, lang)} t net a train`,
+        ? `${names.zh} · ${wagons} 节${tech.tube ? "货运舱" : "车皮"}，每列净载 ${formatQuantity(net_t, "t", lang)}`
+        : `${names.en} · ${wagons} ${tech.tube ? "capsules" : "wagons"}, ${formatQuantity(net_t, "t", lang)} net a train`,
     ]);
   }
   if (tech.train?.seats && tech.formation) {
@@ -371,9 +349,9 @@ function RoadSection({ entity, lang }: { entity: Entity; lang: Lang }) {
     ...(entity.speed?.limits.length ? [[t("speedLimit", lang), speedText(entity.speed, lang)] as [string, string]] : []),
     [
       t("crossSection", lang),
-      `${t("laneWidth", lang)} ${xs.lane_m} m · ${t("emergencyLane", lang)} ${xs.shoulder_m} m · ${t("median", lang)} ${xs.median_m} m`,
+      `${t("laneWidth", lang)} ${formatQuantity(xs.lane_m, "m", lang)} · ${t("emergencyLane", lang)} ${formatQuantity(xs.shoulder_m, "m", lang)} · ${t("median", lang)} ${formatQuantity(xs.median_m, "m", lang)}`,
     ],
-    [t("roadbedWidth", lang), `${span(road.width_m, (v) => formatNumber(v, lang, 1))} m`],
+    [t("roadbedWidth", lang), formatQuantityRange(road.width_m[0], road.width_m[1], "m", lang)],
     [t("driveTime", lang), formatDuration(road.drive_min, lang)],
     [t("dailyTraffic", lang), `${span(road.aadt, (v) => formatPopulation(v, lang))} ${t("vehiclesPerDay", lang)}`],
   ];
@@ -393,7 +371,7 @@ function ServiceSection({ entity, lang }: { entity: Entity; lang: Lang }) {
     ? [
         [t("runTime", lang), formatDuration(s.fastest_min, lang)],
         [t("loadedTrains", lang), lang === "zh" ? `每天 ${s.loaded_trains_per_day} 列` : `${s.loaded_trains_per_day} a day`],
-        [t("freightVolume", lang), lang === "zh" ? `${formatPopulation(s.freight_t_per_year!, lang)}吨` : `${formatPopulation(s.freight_t_per_year!, lang)} t`],
+        [t("freightVolume", lang), `${formatPopulation(s.freight_t_per_year!, lang)} ${unitName("t", lang)}`],
       ]
     : [
         [t("fastestRun", lang), <>{formatDuration(s.fastest_min, lang)} <span className="text-faint">· {t("nonStop", lang)}</span></>],
@@ -518,9 +496,8 @@ function ClimateSection({ data, entity, lang }: { data: AtlasData; entity: Entit
       </Section>
     );
   }
-  const deg = (v: number) => `${formatNumber(v, lang, 1)} °C`;
-  const days = (n: number) => (lang === "zh" ? `${n} 天` : `${n} days`);
-  const hours = (v: number) => formatNumber(v, lang, 1);
+  const deg = (v: number) => formatQuantity(v, "celsius", lang);
+  const days = (n: number) => formatQuantity(n, "days", lang);
   const at = c.at ? data.entities[c.at] : undefined;
   const rows: [string, ReactNode][] = [
     [
@@ -530,8 +507,8 @@ function ClimateSection({ data, entity, lang }: { data: AtlasData; entity: Entit
       </>,
     ],
     [t("meanTemp", lang), deg(c.mean_c)],
-    [t("annualPrecip", lang), `${formatNumber(c.precip_mm, lang)} ${lang === "zh" ? "毫米" : "mm"}`],
-    [t("annualSun", lang), `${formatNumber(c.sun_h, lang)} ${lang === "zh" ? "小时" : "hours"}`],
+    [t("annualPrecip", lang), formatQuantity(c.precip_mm, "mm", lang)],
+    [t("annualSun", lang), formatQuantity(c.sun_h, "hours", lang)],
     [
       t("recordTemps", lang),
       <>
@@ -542,7 +519,7 @@ function ClimateSection({ data, entity, lang }: { data: AtlasData; entity: Entit
       ? [t("polarDays", lang), `${days(c.polar_night_days)} / ${days(c.midnight_sun_days)}`]
       : [
           t("dayRange", lang),
-          `${hours(Math.min(...c.months.daylight))}–${hours(Math.max(...c.months.daylight))} ${lang === "zh" ? "小时（月平均）" : "hours (monthly mean)"}`,
+          `${formatQuantityRange(Math.min(...c.months.daylight), Math.max(...c.months.daylight), "hours", lang)}${t("monthlyMean", lang)}`,
         ],
   ];
   return (
@@ -571,7 +548,7 @@ function PlatesSection({ data, entity, lang }: { data: AtlasData; entity: Entity
   const plates = entity.plates;
   if (!plates) {
     if (!entity.plate_sample) return null;
-    const from = entity.plate ? undefined : (entity.ancestors ?? []).map((id) => data.entities[id]).find((e) => e?.plate);
+    const from = entity.plate ? undefined : nearestAbove(data, entity, (e) => !!e.plate);
     return (
       <Section title={t("plates", lang)}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -624,8 +601,8 @@ function PlatesSection({ data, entity, lang }: { data: AtlasData; entity: Entity
 
 /** What a city is the capital of: its state (even where it lies in a province), its province or its territory. */
 function capitalKind(data: AtlasData, city: Entity): StringKey {
-  if (city.ancestors?.some((id) => data.entities[id]?.subtype === "country" && data.entities[id].capital === city.id)) return "nationCapital";
-  const parent = data.entities[city.parent ?? ""];
+  if (ancestorsOf(data, city).some((a) => a.subtype === "country" && a.capital === city.id)) return "nationCapital";
+  const parent = parentOf(data, city);
   return parent?.subtype === "country" ? "nationCapital" : parent?.title ? "provinceCapital" : "capitalOf";
 }
 
@@ -651,7 +628,7 @@ function ChildList({ data, entity, lang }: { data: AtlasData; entity: Entity; la
   const kids = ids.map((id) => data.entities[id]).filter((k): k is Entity => !!k?.bbox);
   if (!kids.length) return null;
   const max = Math.max(...kids.map((k) => k.population ?? 0), 1);
-  const lineColor = accentColor(data, entity) ?? "var(--ui-accent)";
+  const lineColor = accentColor(data, entity);
   const title = isLine
     ? `${t("stations", lang)} · ${kids.length}`
     : isStation
@@ -664,7 +641,7 @@ function ChildList({ data, entity, lang }: { data: AtlasData; entity: Entity; la
       <ul className={clsx("-mx-2", isLine ? "relative" : "space-y-0.5")}>
         {isLine && <span className="absolute top-3 bottom-3 left-[11px] w-[3px] rounded-full opacity-70" style={{ background: lineColor }} />}
         {kids.map((k) => {
-          const accent = accentColor(data, k) ?? "var(--ui-accent)";
+          const accent = accentColor(data, k);
           const others = isLine ? (k.lines ?? []).filter((l) => l !== entity.id).map((l) => data.entities[l]).filter(Boolean) : [];
           return (
             <li key={k.id} className="relative">
@@ -672,7 +649,7 @@ function ChildList({ data, entity, lang }: { data: AtlasData; entity: Entity; la
                 <div className="flex items-center gap-2">
                   {isLine ? (
                     <span className="relative size-[9px] shrink-0 rounded-full border-2 bg-panel-solid" style={{ borderColor: others.length ? "var(--ui-ink)" : lineColor }} />
-                  ) : hasEmblem(k) ? (
+                  ) : hasFlag(k) ? (
                     <Emblem entity={k} size={22} className="-my-0.5 shrink-0 transition-transform group-hover:scale-110" />
                   ) : (
                     <span className="size-2 shrink-0 rounded-full" style={{ background: accent }} />
@@ -684,7 +661,7 @@ function ChildList({ data, entity, lang }: { data: AtlasData; entity: Entity; la
                   {k.population ? <span className="text-[12px] text-muted tabular-nums">{formatPopulation(k.population, lang)}</span> : null}
                 </div>
                 {entity.kind !== "route" && k.population ? (
-                  <div className={clsx("mt-1 h-1 overflow-hidden rounded-full bg-hover", hasEmblem(k) ? "ml-[30px]" : "ml-4")}>
+                  <div className={clsx("mt-1 h-1 overflow-hidden rounded-full bg-hover", hasFlag(k) ? "ml-[30px]" : "ml-4")}>
                     <div className="h-full rounded-full opacity-80" style={{ width: `${(100 * k.population) / max}%`, background: accent }} />
                   </div>
                 ) : null}
@@ -701,23 +678,27 @@ function ChildList({ data, entity, lang }: { data: AtlasData; entity: Entity; la
  * above it; a person, order, force, party or organisation in its state, under the kind of thing it is there. */
 function PartOfSection({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
   const under = (state: string | undefined, kind: StringKey, ...below: string[]) => (state && data.entities[state] ? [state, { label: t(kind, lang) }, ...below] : []);
-  if (entity.kind === "person") return <PartOf data={data} lang={lang} chain={under(entity.state, "pathPeople")} />;
-  if (entity.kind === "order") return <PartOf data={data} lang={lang} chain={under(entity.state, "pathOrders")} />;
-  if (entity.kind === "party") return <PartOf data={data} lang={lang} chain={under(entity.home, "pathParties")} />;
-  if (entity.kind === "organization") return <PartOf data={data} lang={lang} chain={under(orgState(data, entity)?.id, "pathOrgs")} />;
+  const state = stateOf(data, entity)?.id;
+  if (entity.kind === "person") return <PartOf data={data} lang={lang} chain={under(state, "pathPeople")} />;
+  // an order under who awards it: a state, a province, a union of states
+  if (entity.kind === "order") return <PartOf data={data} lang={lang} chain={under(issuerOf(data, entity)?.id, "pathOrders")} />;
+  if (entity.kind === "party") return <PartOf data={data} lang={lang} chain={under(state, "pathParties")} />;
+  if (entity.kind === "organization") return <PartOf data={data} lang={lang} chain={under(state, "pathOrgs")} />;
   if (entity.kind === "force") {
     // state › armed forces › the forces above it
     const above: string[] = [];
     for (let p = entity.force?.parent ?? null; p && data.entities[p] && !above.includes(p); p = data.entities[p].force?.parent ?? null) above.unshift(p);
-    return <PartOf data={data} lang={lang} chain={under(entity.state, "pathForces", ...above)} />;
+    return <PartOf data={data} lang={lang} chain={under(state, "pathForces", ...above)} />;
   }
-  return <PartOf data={data} lang={lang} chain={lineage(data, entity).slice(0, -1).map((e) => e.id)} mapped />;
+  // what it lies under, outermost first; then, for a road or range that crosses several states, those
+  const across = spansOf(data, entity);
+  return <PartOf data={data} lang={lang} chain={[...lineage(data, entity).slice(0, -1).map((e) => e.id), ...(across.length ? [{ label: acrossLabel(across, lang) }] : [])]} mapped />;
 }
 
 /** The flag, its proportions and tinctures and what they stand for; the flag opens full size. */
 function FlagSection({ entity, lang }: { entity: Entity; lang: Lang }) {
   const [open, setOpen] = useState(false);
-  if (!hasEmblem(entity)) return null;
+  if (!hasFlag(entity)) return null;
   return (
     <Section title={t(entity.motto ? "symbols" : "flag", lang)}>
       {entity.motto && (
@@ -732,15 +713,6 @@ function FlagSection({ entity, lang }: { entity: Entity; lang: Lang }) {
       {entity.flag_notes && <Paragraphs text={entity.flag_notes[lang]} className="mt-3.5 text-[13px] leading-relaxed text-ink" />}
       <FlagLightbox entity={entity} lang={lang} open={open} onClose={() => setOpen(false)} />
     </Section>
-  );
-}
-
-/** An entity's flag, large, over the page: from the flag section or the badge at the top of the card. */
-function FlagLightbox({ entity, lang, open, onClose }: { entity: Entity; lang: Lang; open: boolean; onClose: () => void }) {
-  return (
-    <Lightbox open={open} onClose={onClose} caption={displayName(entity, lang)}>
-      <Flag entity={entity} size={Math.min(window.innerWidth - 48, 720)} className="drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]" />
-    </Lightbox>
   );
 }
 
@@ -791,7 +763,11 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
   const select = useAtlas((s) => s.select);
   const setRoute = useAtlas((s) => s.setRoute);
   const routable = data.graph.places[entity.id] !== undefined;
-  const accent = accentColor(data, entity) ?? "var(--ui-accent)";
+  const accent = accentColor(data, entity);
+  // over the name: what kind of thing the card is; for a person their post, and for one who holds and held none
+  // the kind again (DECISIONS M311: such a card is headed 人物; there is no post to show, which is not a gap)
+  const over = headLine(entity, lang);
+  const flown = fliesFlagOf(data, entity);
   // the accent where it is drawn small and has to be seen: a white ribbon's on a white card is not
   const mark = accentMark(accent, theme);
   const items = stats(entity, lang, data);
@@ -802,10 +778,8 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
   const names = NAME_LANGS.filter((l) => entity.names[l]);
   const party = entity.kind === "party";
 
-  const badgeOwner = entity.kind === "place" && entity.emblem_of ? data.entities[entity.emblem_of] : entity;
-  const [flagOpen, setFlagOpen] = useState(false);
-  const city = entity.subtype === "borough" && entity.parent ? data.entities[entity.parent] : undefined;
-  const isCapital = data.entities[entity.parent ?? ""]?.capital === entity.id;
+  const city = entity.subtype === "borough" ? parentOf(data, entity) : undefined;
+  const isCapital = parentOf(data, entity)?.capital === entity.id;
   const back = useAtlas((s) => s.back.at(-1));
   const goBack = useAtlas((s) => s.goBack);
   const backTo = back?.list ? t(back.list.query ? "backToResults" : "backToExplore", lang) : back?.id && data.entities[back.id] ? displayName(data.entities[back.id], lang) : null;
@@ -838,7 +812,6 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
   return (
     <div style={{ "--card-accent": mark } as CSSProperties}>
       <StickyBar entity={entity} lang={lang} head={head} />
-      {badgeOwner && hasEmblem(badgeOwner) && <FlagLightbox entity={badgeOwner} lang={lang} open={flagOpen} onClose={() => setFlagOpen(false)} />}
       <div ref={head} className={clsx("relative overflow-hidden px-5 pb-4", back ? "pt-3" : "pt-5")}>
         <div className="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-[0.2]" style={{ background: `linear-gradient(180deg, ${accent}, transparent)` }} />
         {back && (
@@ -852,39 +825,18 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
           </button>
         )}
         <div className="relative flex items-start gap-3.5">
-          {entity.kind === "person" ? (
-            <Portrait entity={entity} accent={accent} />
-          ) : entity.kind === "order" ? (
-            <OrderImage entity={entity} />
-          ) : entity.kind === "force" && entity.image ? (
-            <Insignia entity={entity} />
-          ) : isCompany(entity) ? (
-            <CompanyLogo entity={entity} size={56} className="mt-1 shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.3)]" />
-          ) : badgeOwner && hasEmblem(badgeOwner) ? (
-            <button onClick={() => setFlagOpen(true)} className="shrink-0 cursor-zoom-in" aria-label={t("enlarge", lang)}>
-              <TiltBadge glow={accent}>
-                <Emblem entity={badgeOwner} size={64} className="drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]" />
-              </TiltBadge>
-            </button>
-          ) : hasShield(entity) ? (
-            <span className="mt-1 grid h-12 shrink-0 place-items-center drop-shadow-[0_3px_8px_rgba(0,0,0,0.25)]">
-              <RouteShield entity={entity} height={44} />
-            </span>
-          ) : (
-            <span className="relative mt-1 shrink-0">
-              <span className="grid size-12 place-items-center rounded-2xl shadow-sm" style={{ background: `linear-gradient(135deg, ${accent}, color-mix(in srgb, ${accent} 73%, transparent))`, color: inkOn(accent) }}>
-                <EntityIcon entity={entity} className="size-5" />
-              </span>
-              {city && hasEmblem(city) && (
-                <button onClick={() => select(city.id)} className="absolute -right-3 -bottom-1.5 transition-transform hover:scale-110" title={displayName(city, lang)}>
-                  <Emblem entity={city} size={26} className="drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]" />
-                </button>
-              )}
-            </span>
-          )}
+          <span className="relative flex shrink-0">
+            {/* a place that flies another card's flag is headed by it; everything else by its own mark */}
+            {flown ? <HeadFlag entity={flown} glow={accent} /> : <EntityMark entity={entity} size="head" />}
+            {city && hasFlag(city) && (
+              <button onClick={() => select(city.id)} className="absolute -right-3 -bottom-1.5 transition-transform hover:scale-110" title={displayName(city, lang)}>
+                <Emblem entity={city} size={26} className="drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]" />
+              </button>
+            )}
+          </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-medium tracking-wide text-muted uppercase">{kindLabel(entity, lang)}</span>
+              <span className="text-[11px] font-medium tracking-wide text-muted uppercase">{over}</span>
               {isCapital && (
                 <span className="flex items-center gap-1 rounded-full bg-amber-400/15 px-1.5 py-px text-[10.5px] font-semibold text-amber-500">
                   <Star className="size-2.5 fill-current" />
@@ -940,13 +892,13 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
         </div>
       )}
 
-      {isCompany(entity) && entity.logo && (
+      {isCompany(entity) && (
         <div className="px-5 pb-3">
           <CompanyLogoPlate entity={entity} lang={lang} />
         </div>
       )}
       {/* a conflict's painting (M269) and a wonder's (M308) */}
-      {(entity.kind === "conflict" || entity.wonder) && entity.kind !== "force" && entity.image && (
+      {pictureOf(entity) && (
         <div className="px-5 pb-3">
           <ConflictImage entity={entity} />
         </div>
@@ -1221,11 +1173,12 @@ function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: 
   if (entity.kind !== "organization") return null;
   const link = (id: string) => <EntityLink key={id} data={data} id={id} lang={lang} />;
   // "based in" where that is a city or province: the state itself is the card's last section
+  const seat = seatOf(data, entity);
   const rows: [string, ReactNode][] = [
     ...(entity.head ? [[entity.head.title[lang], <PersonName name={entity.head.name} lang={lang} />] as [string, ReactNode]] : []),
-    ...(entity.based && entity.based !== orgState(data, entity)?.id ? [[t("orgBased", lang), link(entity.based)] as [string, ReactNode]] : []),
+    ...(seat ? [[t("orgBased", lang), link(seat.id)] as [string, ReactNode]] : []),
     ...(entity.hq ? [[t("orgHq", lang), link(entity.hq)] as [string, ReactNode]] : []),
-    ...(entity.founded ? [[t("orgFounded", lang), String(entity.founded)] as [string, ReactNode]] : []),
+    ...(entity.founded ? [[t("orgFounded", lang), formatDate(entity.founded, lang)] as [string, ReactNode]] : []),
     ...companyRows(data, entity, lang),
     ...(entity.parties?.length ? [[t("orgParties", lang), <span className="flex flex-wrap gap-x-2">{entity.parties.map(link)}</span>] as [string, ReactNode]] : []),
   ];
@@ -1249,7 +1202,7 @@ function UnitStandingSection({ entity, lang }: { entity: Entity; lang: Lang }) {
     ...(entity.citizenship ? [[t("citizenship", lang), t(CITIZEN[entity.citizenship], lang)] as [string, ReactNode]] : []),
   ];
   return (
-    <Section title={kindLabel(entity, lang)}>
+    <Section title={typeName(entity, lang)}>
       <Rows rows={rows} ddClassName="text-ink" />
     </Section>
   );

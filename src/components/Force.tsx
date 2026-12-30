@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from "react";
-import { BASE_URL } from "../lib/data";
-import { displayName, formatNumber, kindLabel, t } from "../lib/i18n";
+import { displayName, typeName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang } from "../lib/types";
 import { useAtlas } from "../store";
-import { EntityLink, Groups, InsigniaIcon, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
+import { EntityLink, Groups, Rows, Section, type GroupDef } from "./CardParts";
+import { EntityMark } from "./EntityMark";
 import { LINK, LinkedText } from "./LinkedText";
 import { HonourLine } from "./Order";
+import { formatDate, formatNumber, isWithin, stateOf } from "../lib/read";
 
 /** An armed force's card (M229): the same parts for every force, from a state's armed forces down to a district or a
  * fleet, its motto and what it is first as every card's overview is (M287); a part it has nothing for is left out. */
@@ -19,10 +20,7 @@ export function ForceSections({ data, entity, lang }: { data: AtlasData; entity:
   };
   const basic: [string, ReactNode][] = [];
   if (f.founded) {
-    const [y, mo] = String(f.founded).split(".");
-    const month = mo ? Number(mo) : 0;
-    const en = month ? `${new Date(2000, month - 1).toLocaleString("en", { month: "long" })} ${y}` : y;
-    basic.push([t("forceFounded", lang), lang === "zh" ? `${y} 年${month ? ` ${month} 月` : ""}` : en]);
+    basic.push([t("forceFounded", lang), formatDate(f.founded, lang)]);
   }
   if (f.hq) basic.push([t("forceHq", lang), link(f.hq)]);
   if (f.strength) basic.push([t("forceStrength", lang), lang === "zh" ? `约 ${formatNumber(f.strength, lang)} 人` : `about ${formatNumber(f.strength, lang)}`]);
@@ -161,10 +159,10 @@ export function ForceSections({ data, entity, lang }: { data: AtlasData; entity:
                 {kids.map((k) => (
                   <li key={k.id} className="flex items-center justify-between gap-3">
                     <span className="flex min-w-0 items-center gap-2">
-                      <InsigniaIcon entity={k} />
+                      <EntityMark entity={k} size="inline" />
                       <span className="min-w-0">{link(k.id)}</span>
                     </span>
-                    <span className="shrink-0 text-[12px] text-faint">{kindLabel(k, lang)}</span>
+                    <span className="shrink-0 text-[12px] text-faint">{typeName(k, lang)}</span>
                   </li>
                 ))}
               </ul>
@@ -176,7 +174,7 @@ export function ForceSections({ data, entity, lang }: { data: AtlasData; entity:
                 {garrisons.map((g) => (
                   <li key={g.id} className="flex items-baseline justify-between gap-3">
                     <span className="min-w-0">{link(g.id)}</span>
-                    <span className="shrink-0 text-[12px] text-faint">{kindLabel(g, lang)}</span>
+                    <span className="shrink-0 text-[12px] text-faint">{typeName(g, lang)}</span>
                   </li>
                 ))}
               </ul>
@@ -217,10 +215,10 @@ export function ForceList({ data, ids, title, lang }: { data: AtlasData; ids: st
         {list.map((k) => (
           <li key={k.id} className="flex items-center justify-between gap-3">
             <button onClick={() => select(k.id)} className={`flex min-w-0 items-center gap-2 text-left ${LINK}`}>
-              <InsigniaIcon entity={k} />
+              <EntityMark entity={k} size="inline" />
               <span className="min-w-0">{displayName(k, lang)}</span>
             </button>
-            <span className="shrink-0 text-[12px] text-faint">{kindLabel(k, lang)}</span>
+            <span className="shrink-0 text-[12px] text-faint">{typeName(k, lang)}</span>
           </li>
         ))}
       </ul>
@@ -232,27 +230,10 @@ export function ForceList({ data, ids, title, lang }: { data: AtlasData; ids: st
  * city, one of its districts; outermost commands first. */
 export function zoneForces(data: AtlasData, entity: Entity): string[] {
   if (entity.kind !== "division" || entity.subtype === "country") return [];
-  const mine = new Set([entity.id, ...(entity.ancestors ?? [])]);
   const below = new Set(entity.children ?? []);
+  const covers = (f: Entity) => (f.force?.zone ?? []).some((d) => isWithin(entity, d) || below.has(d));
   return Object.values(data.entities)
-    .filter((f) => f.kind === "force" && f.state && mine.has(f.state) && (f.force?.zone ?? []).some((d) => mine.has(d) || below.has(d)))
+    .filter((f) => f.kind === "force" && isWithin(entity, stateOf(data, f)?.id ?? "") && covers(f))
     .sort((a, b) => (a.force?.level ?? 0) - (b.force?.level ?? 0))
     .map((f) => f.id);
-}
-
-/** A force's insignia (M266), drawn by rule at build time; it opens large like a flag or an order. */
-export function Insignia({ entity }: { entity: Entity }) {
-  const lang = useAtlas((s) => s.lang);
-  if (!entity.image) return null;
-  const size = 60;
-  const big = Math.min(520, window.innerHeight - 140, (window.innerWidth - 48) * 1.2);
-  return (
-    <ZoomImage
-      src={`${BASE_URL}${entity.image}`}
-      caption={displayName(entity, lang)}
-      className="shrink-0 cursor-zoom-in transition-transform duration-200 hover:scale-[1.04]"
-      thumb={{ width: size, height: size * 1.2, className: "drop-shadow-[0_6px_14px_rgba(0,0,0,0.3)]" }}
-      large={{ width: big / 1.2, height: big, className: "drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]" }}
-    />
-  );
 }

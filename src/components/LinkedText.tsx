@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from "react";
 import { displayName } from "../lib/i18n";
 import { linkPattern, personNames } from "../lib/people";
+import { isWithin, stateOf } from "../lib/read";
 import type { AtlasData, Lang } from "../lib/types";
 import { useAtlas } from "../store";
 
@@ -23,10 +24,12 @@ function link(text: string, lang: Lang, data: AtlasData, self: string | undefine
   const names = personNames(data)[lang];
   // "3rd Infantry Division" is a name several states' armies could use: it links only on a card of the force's own state
   const card = data.entities[useAtlas.getState().selectedId ?? ""];
-  const home = card && (card.kind === "bloc" || card.kind === "conflict" ? undefined : (card.state ?? [card.id, ...(card.ancestors ?? [])].find((a) => data.entities[a]?.subtype === "country")));
+  // (a card of the force's state, or of something that is part of it: a Chinese territory's city, for a Chinese division)
+  const home = card && stateOf(data, card);
   const elsewhere = (id: string, name: string) => {
     const e = data.entities[id];
-    return e?.kind === "force" && !!home && e.state !== home && /^(?:\d|第)/.test(name);
+    const theirs = e?.kind === "force" ? stateOf(data, e) : undefined;
+    return !!theirs && !!home && !isWithin(home, theirs.id) && /^(?:\d|第)/.test(name);
   };
   const button = (key: string | number, id: string, label: string) => (
     <button key={key} onClick={() => select(id)} className={LINK}>
@@ -51,8 +54,9 @@ function link(text: string, lang: Lang, data: AtlasData, self: string | undefine
   let last = 0;
   for (const m of text.matchAll(linkPattern())) {
     out.push(...plain(text.slice(last, m.index), last));
+    // the build lets no link through without its card (pipeline/atlas/belong.py link_errors)
     const e = data.entities[m[1]];
-    out.push(e ? button(m.index ?? 0, e.id, displayName(e, lang)) : m[1]);
+    out.push(button(m.index ?? 0, e.id, displayName(e, lang)));
     last = (m.index ?? 0) + m[0].length;
   }
   out.push(...plain(text.slice(last), last));

@@ -162,7 +162,7 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   person's id, so the people of a state do not all sit alike; a portrait that still came out too like another in
   its state is listed in `world/people/portrait-takes.yaml` and drawn again as a second take.
 - **Orders and decorations.** Each state's orders, medals, honorary titles and court honours are in
-  `world/people/orders/<state>.yaml` (type, precedence, founding year, grades, what they are given for, design,
+  `world/people/orders/<state>.yaml` (`issuer`: the state, territory, province or union that awards it; type, precedence, founding year, grades, what they are given for, design,
   ribbon stripes, origin, and the prompt for a picture of the highest grade); `world/people/honours.yaml` keeps each
   state's cult and pomp. The build ties every honour line of a person card to the order it names (the grade, years
   and repeats read from the line, so the line stays the one record) and lists the holders, by grade, on the order's
@@ -295,6 +295,66 @@ orders, conflicts) rebuilds no region. While a build writes `public/data` the la
 Adding a region, step by step, with the scaffold command `pipeline/new_region.py`:
 [`docs/adding-a-region.md`](docs/adding-a-region.md).
 
+### The site's reading layer
+
+The site reads a card's data through one layer, `src/lib/read/` (M312, `docs/engineering.md` §4). Each piece of
+information has one function, used by the card, every list, search and the explore panel, so the same card cannot
+read two ways in two places:
+
+| What | Reader | Rule |
+|:--|:--|:--|
+| Where a card belongs | `stateOf` / `ownState`, `lineage`, `ancestorsOf`, `parentOf` / `ownParent`, `whereOf`, `spansOf`, `isWithin`, `nearestAbove`, `pathLabel`, `issuerOf`, `seatOf` (`belong.ts`) | The build writes `ancestors` nearest first for every kind of card, and `state`: the state or territory the card is or is part of (`pipeline/atlas/belong.py`, by the rules of `src/lib/read/belonging.json`; none for a bloc, a conflict, an order a union awards). A road or range of an island that enters more than one state has `spans`, those states by their share of it, and no `state`; its card says "crossing A and B". An order names who awards it as `issuer`, in the sources and the data |
+| Colour | `accentColor` (`colour.ts`) | Always `#RRGGBB`: the card's own; else the one it takes from its network, its line or its party; else the own colour of the nearest thing it lies under, then its state's; else the atlas's. A division's is the colour the map draws it in |
+| Mark | `markOf`, drawn by `<EntityMark size>` (`mark.ts`, `components/EntityMark.tsx`) | A person's portrait (in a list its thumbnail), a force's insignia, an order's ribbon and medal, a company's logo, a flag, a road's shield, a railway or metro line's colour bar, another numbered road's number plate, else the icon of its type in the card's colour. A place that flies another card's flag (a ministry) has its type's icon as its mark; the flag heads its card through `fliesFlagOf` |
+| A person's line and place in a list | `personPost`, `personPostSince`, `headLine`, `personRank`, `personSeats` (`person.ts`) | The line is their own first post (M311); the place is by the seat they are filed under (`subtype`, in the order of `people-rules.json`) |
+| The line under a name in search | `resultLine` (`line.ts`) | A person: their state and post ("加州 · 州长"); anything else: where it lies, or for a card that lies in nothing what it is |
+| What a territory calls its emblems | `emblemsAs` (`line.ts`) | A city's are the city's (市花); a territory or province says in its record (`emblems_as`: 区, 州, 省) |
+| The name of a type | `typeName`, `typeHeading` (`src/lib/i18n.ts`) | One table per kind of card; a list's heading is the same row's plural |
+| Numbers and dates | `formatNumber`, `formatQuantity`, `quantity`, `formatDistance`, `formatDate`, `formatSpan`, `formatWhen` … (`format.ts`) | A measured figure to three significant digits below 100 and whole from 100 up (0.0561, 1.23, 12.3, 650), whatever the unit; metric units as symbols in both languages, time and age as words; a date written `YYYY`, `YYYY.MM` or `YYYY-MM-DD`, in full or in figures |
+
+**Components never read the fields behind a reader; they import the reader.** The sealed fields (`ancestors`,
+`parent`, `in`, `state`, `spans`, `home`, `seated`, `based`, `ward`, `color`, `post`, `roles`, `portrait`,
+`portrait_thumb`, `image`, `logo`, `logo_mark`, `flag`, `emblem_of`, `emblems_as`, and `company.unit`) are declared in `src/lib/read/raw.ts` and are
+not part of the `Entity` type the rest of the site sees, so reading one elsewhere does not compile. To give another
+field one reader: move it from `Entity` to `raw.ts`, list it in `src/lib/read/layer.json`, write the reader in that
+folder. A reader does not guess: what the build guarantees (a state for a person, a portrait, a name for a type) it
+takes as given, and throws on a card that breaks the guarantee. The checks that hold the layer:
+
+- `npm run check:layer` (`scripts/check-reading-layer.mjs`, part of `npm run build` and of CI). What is
+  guaranteed: `tsc` rejects a read of a sealed field from a value typed `Entity` (the mechanism); and in every file
+  outside the layer the script rejects a sealed name read as a property of anything (`.name`, `?.name`, a quoted
+  key), one destructured out of a cast (over any number of lines), an inline object type that names one (an
+  annotation, a parameter's type, an intersection, a cast), any cast or `any` (`as any`, `as unknown as`, a cast to
+  a written shape), a card copied through JSON, and the patterns of `layer.json` (`toLocaleString`, `new Date(`, a
+  unit typed after a value or set in its own element beside a formatted number, a mark drawn without `EntityMark`).
+  The places where the same word is something else are listed one by one in `layer.json`, and a stale entry fails.
+  What is not guaranteed: a field read through a type declared by name outside the layer that has it (`type Shape =
+  { state?: string }`), a card walked as a bag of keys (`Object.entries(e)`), a key passed as a variable to a
+  helper, `"state" in e`. A text check cannot tell these from honest code; they are left to review;
+- `npm run test:site` (`scripts/site-test.mjs`, in CI after verify and in `npm run data`): every reader run over
+  every card of the built data by the contract in `src/lib/read/contract.ts`, which reads how each kind belongs from
+  `belonging.json` (a state wherever one is due, nothing under a state that holds no land, a division's card colour
+  equal to its map colour, the mark its kind must have, a name for its type, dates the formatter can write, a card
+  behind every `[[id]]` link). Every function the layer exports must be exercised by the contract, on every card
+  it can be called on: an export the contract never reaches fails the test, so a reader that can throw cannot ship
+  untried;
+- on the data side, `pipeline/atlas/belong.py`: both builds stop, writing nothing, on a card with no rule for its
+  kind, ancestors out of order, a place under no division, anything lying under a landless state, a `state` other
+  than the rule gives, a link to no card, a road whose share across a border is too near the sliver tolerance to
+  call, or a source key that is not in the built data as written (`--text` carries card text and the registry's
+  records; anything else needs a full build); `--lint` lists the same, and verify runs them again with the pictures
+  (a portrait and its thumbnail for every person, an insignia for every force, a medal for every order, a logo for
+  every company, each a file).
+
+Should a card get through all of that and still fail to draw, an error boundary round the card, round the search
+box and round its lists (tried afresh when the search text or scope changes) shows "This card could not be shown"
+with its id and a way to try again, and the map goes on working. It is not a way to show a card
+with something missing; the checks above are the gate.
+
+Portrait thumbnails (`public/portraits/thumb/<id>.webp`, 96 px, about 25 MB in all) are made by the build from the
+portraits (`pipeline/atlas/thumbs.py`, in `--text` too), like the insignia, and are not in git; a build redraws
+only those older than their portrait.
+
 Small tools in `pipeline/tools/` read the sources or the last build, so checks need no build or browser.
 `import_csv.py` and `plot.py` need two more libraries: `pip install -r pipeline/requirements-tools.txt`.
 
@@ -331,8 +391,9 @@ the division it is filed under, every card picture present as a file, no link ma
 name in the site's tables for every type a card carries and an icon for every type of place (`pipeline/atlas/labels.py`: a type without one is refused by
 `build.py --lint` as soon as it is added to a list in the pipeline, and by verify when it turns up in the data).
 `verify.py --only <text>` reports only the checks whose title contains the text and `--all` lists every offender; a
-check that crashes is reported as failed and the others still run. CI type-checks the site and validates the
-sources first, then runs verify after every build and deploys only if it passes. Pushing to `main` runs the pipeline and
+check that crashes is reported as failed and the others still run. CI type-checks the site, checks its reading
+layer and validates the sources first, then runs verify and the site test after every build and deploys only if
+they pass. Pushing to `main` runs the pipeline and
 deploys to GitHub Pages through `.github/workflows/deploy.yml`; CI keeps `.cache` between
 runs, so only the regions that changed are rebuilt.
 
@@ -349,7 +410,8 @@ entry in `world/people/looks.yaml`, takes the seed from the person's id (and its
 `world/people/portrait-takes.yaml`), and runs Z-Image-Turbo through
 [mflux](https://github.com/filipstrand/mflux) from a separate environment, `$PORTRAIT_GEN` (default `~/.portrait-gen`:
 a venv with mflux and its `batch.py`). The 768×1024 PNG originals stay there; the site gets the same size as WebP in
-`public/portraits/`, one file for the card and the enlarged view, loaded only when a card is opened.
+`public/portraits/`, one file for the card and the enlarged view, loaded only when a card is opened; lists show the
+96 px thumbnail the build makes from it.
 `pipeline/tools/medals.py make` draws the orders the same way: the order's `image` line after `_medal_style` in
 `looks.yaml`, square 768×768, into `public/orders/`.
 

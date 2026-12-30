@@ -2,7 +2,8 @@ import { Eraser, Ruler, Undo2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import { t } from "../lib/i18n";
-import { formatKm, pathKm } from "../lib/measure";
+import { pathKm } from "../lib/measure";
+import { formatDistance } from "../lib/read";
 import { useAtlas } from "../store";
 
 const ICON_BTN = "grid size-8 place-items-center rounded-lg text-muted transition-colors hover:bg-hover hover:text-ink disabled:pointer-events-none disabled:opacity-35";
@@ -47,7 +48,7 @@ export function MeasurePanel() {
             <div className="text-[10.5px] font-semibold tracking-wider text-faint uppercase">{t("totalDistance", lang)}</div>
             <div className="flex items-baseline gap-2">
               <motion.span key={Math.round(km * 100)} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} className="text-[18px] leading-tight font-semibold tracking-tight text-ink tabular-nums">
-                {formatKm(km)}
+                {formatDistance(km, lang)}
               </motion.span>
               <span className="truncate text-[11.5px] text-muted max-sm:hidden">{hint}</span>
             </div>

@@ -1,9 +1,10 @@
 import type { Lang } from "../lib/types";
 import { t } from "../lib/i18n";
+import { formatQuantity } from "../lib/read";
 
 /** Speed-limit roundel, or the end-of-restrictions sign where the road has no limit. */
 export function SpeedSign({ kmh, size = 20, lang }: { kmh: number | null; size?: number; lang: Lang }) {
-  const label = kmh === null ? t("noLimit", lang) : `${kmh} km/h`;
+  const label = kmh === null ? t("noLimit", lang) : formatQuantity(kmh, "kmh", lang);
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} role="img" aria-label={label} className="shrink-0">
       <title>{label}</title>

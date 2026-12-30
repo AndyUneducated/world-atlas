@@ -1,13 +1,14 @@
 """Every type a card can carry has a name the site can show (M298).
 
-A card looks its type up in a table of names in the site's code (src/lib/i18n.ts and a few components). A type with
-no entry there does not fail: the card falls back to a general word, or to the raw id. That is how 326 regiments,
-battalions, garrisons and sectors came to be labelled "Armed forces" after M262 added their types to the pipeline
-only. Two checks close the gap:
+A card looks its type up in a table of names in the site's code (src/lib/i18n.ts and a few components). Until M312 a
+type with no entry there did not fail: the card fell back to a general word, or to the raw id. That is how 326
+regiments, battalions, garrisons and sectors came to be labelled "Armed forces" after M262 added their types to the
+pipeline only. Since M312 the site has no such fallback (typeName throws), so these two checks are what keeps a
+nameless type out of a build:
 
 - list_errors (world.validate: --check, --lint and every build): each list of allowed values in the pipeline is
   covered by its table, so a new type is refused until it has a name, before any card uses it;
-- data_errors (verify.py): each value in the built entities.json is covered, following i18n.ts kindLabel, which
+- data_errors (verify.py): each value in the built entities.json is covered, following i18n.ts typeName, which
   also catches values that come from no list (a place's subtype), a force, order or route with no type at all, and a
   person who is seated or holds a post but has no line after their name (M311: the line is `post`, from their card).
 
@@ -85,7 +86,7 @@ def list_errors() -> list[str]:
 
 
 def data_errors(ents: dict) -> list[str]:
-    """Each type in the built data, by the table kindLabel (i18n.ts) reads for that kind of card."""
+    """Each type in the built data, by the table typeName (i18n.ts) reads for that kind of card."""
     seen: dict[tuple[str, str, str], set[str]] = {}
 
     def add(what: str, file: str, const: str, value) -> None:
