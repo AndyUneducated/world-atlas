@@ -325,7 +325,9 @@ territory, label glyphs, model consistency, file sizes the browser and GitHub Pa
 build warnings: sites that overlap, ports off the coast, places outside every town), and the newer rules: the
 flag checks, every chamber with its building and its seats, licence plates, wonders that are still the world's
 first, every state, city, organisation and natural feature reachable in the explore list, every place inside
-the division it is filed under, every card picture present as a file, and no link markup left showing in any text.
+the division it is filed under, every card picture present as a file, no link markup left showing in any text, and a
+name in the site's tables for every type a card carries (`pipeline/atlas/labels.py`: a type without one is refused by
+`build.py --lint` as soon as it is added to a list in the pipeline, and by verify when it turns up in the data).
 `verify.py --only <text>` reports only the checks whose title contains the text and `--all` lists every offender; a
 check that crashes is reported as failed and the others still run. CI type-checks the site and validates the
 sources first, then runs verify after every build and deploys only if it passes. Pushing to `main` runs the pipeline and

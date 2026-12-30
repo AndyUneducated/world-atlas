@@ -110,10 +110,13 @@ FLAGS = ("north_viking", "viking_islands", "arctic_ocean", "everlong_summer", "c
 
 
 def ts_names(file: str, const: str) -> tuple[str, ...]:
-    """The keys of an object literal (or the strings of an array) declared as `const` in src/lib/<file>."""
+    """The keys of an object literal (or the strings of an array) declared as `const` in src/lib/<file>
+    (a path from src/lib, so "../components/Nation.tsx" too). A key may be quoted ("art-x-viking")."""
     src = (ROOT / "src" / "lib" / file).read_text(encoding="utf-8")
-    block = re.split(rf"(?:export )?const {const}\b", src, maxsplit=1)[1].split("\n};", 1)[0].split("] as const", 1)[0]
-    return tuple(re.findall(r'^  (\w+)(?::|,$)', block, flags=re.M)) or tuple(re.findall(r'"(\w+)"', block))
+    block = re.split(rf"^(?:export )?const {const}\b", src, maxsplit=1, flags=re.M)[1]
+    block = re.split(r"^\}", block, maxsplit=1, flags=re.M)[0].split("] as const", 1)[0]  # "};", "} as const;", "} satisfies …;"
+    keys = tuple(a or b for a, b in re.findall(r'^  (?:(\w+)(?::|,$)|"([\w-]+)":)', block, flags=re.M))
+    return keys or tuple(re.findall(r'"(\w+)"', block))
 
 
 # City flags: the layouts in src/lib/cityFlags.tsx and the charges in src/lib/charges.tsx and emblems.tsx.
@@ -775,7 +778,8 @@ class World:
         return out
 
     def validate(self) -> list[str]:
-        return (self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
+        from .labels import list_errors
+        return (list_errors() + self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
                 + self._line_errors() + self._feature_errors() + self._place_errors() + self._railway_errors()
                 + self._crossing_errors() + self._generator_errors() + self._politics_errors() + self._organization_errors())
 

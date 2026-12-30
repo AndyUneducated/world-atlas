@@ -842,7 +842,9 @@ export function LocalSymbolsSection({
       : entity.parent === "country:US"
         ? { zh: "州", en: "State" }
         : entity.title // a state's province, autonomous region … (M276)
-          ? { zh: entity.title.zh === "省" ? "省" : "区", en: "Provincial" }
+          ? entity.title.zh === "省"
+            ? { zh: "省", en: "Provincial" }
+            : { zh: "区", en: "Regional" }
           : { zh: "区", en: "Territorial" };
   return (
     <Section title={t("emblems", lang)}>

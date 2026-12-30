@@ -67,6 +67,9 @@ coast_guard 海岸警卫队、gendarmerie 宪兵、militia 民兵、peacekeeping
 command 司令部、fleet 舰队、flotilla 区舰队、army 集团军、corps 军、division 师、brigade 旅、
 air_command 空军司令部、regiment 团、battalion 营、garrison 警备或守备司令部、sector 前线或停火线地段、other。
 
+加新的 `type` 要改两处：`pipeline/atlas/military.py` 的 `TYPES`，和网站 `src/lib/i18n.ts` 的 `FORCE_TYPES`（名片上显示的中英文名）。
+只改前一处，`build.py --lint` 就会报错（M298；此前团、营、守备部队和地段的 326 张名片因此显示成「武装力量」）。
+
 ## 防区
 
 - 军区、战区、舰队等有防区的写 `zone`，用本国的行政区 id（省、市，或市下的区和县）。维德拉和拉诺瓦的每个城市都分了

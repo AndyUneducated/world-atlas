@@ -1405,6 +1405,13 @@ NUMBER_SYSTEMS = {"div_mj41d0": "十位是军区", "div_s07wh5": "番号故意�
 FORMATIONS = ("集团军", "军团", "师团", "军", "师", "旅", "联队")
 
 
+def check_labels(ents: dict) -> dict[str, list[str]]:
+    """M298: every type a card in the built data carries, and every allowed type in the pipeline's lists, has a name
+    in the site's tables (atlas/labels.py); without one a card shows a general word or the raw id."""
+    from atlas import labels
+    return {"every type on a card has a name (M298)": labels.list_errors() + labels.data_errors(ents)}
+
+
 def check_numbering(ents: dict) -> dict[str, list[str]]:
     """M277: a state that has a 1st and a 3rd brigade has a 2nd, or one of its force cards says what became of it:
     every number up to the highest of a kind of formation is a force with a card or is named in the state's force texts
@@ -1451,7 +1458,7 @@ def checks(world: World, ents: dict, manifest: dict) -> list:
         lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents),
         lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents),
         lambda: check_footholds(ents), lambda: check_links(ents), lambda: check_markup(ents), lambda: check_images(ents),
-        lambda: check_card_fields(world, ents), lambda: check_numbering(ents),
+        lambda: check_card_fields(world, ents), lambda: check_numbering(ents), lambda: check_labels(ents),
     ]
 
 
