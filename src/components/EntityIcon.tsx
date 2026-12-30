@@ -1,4 +1,4 @@
-import { Anchor, Amphora, Banknote, Bath, Beef, Beer, Bell, Bird, BrickWall, Briefcase, Building, Building2, BuildingComplex, Bus, Camera, Car, CarFront, Castle, Church, Citrus, Clapperboard, Construction, Crosshair, Crown, CupSoda, Dices, Drama, Drone, Droplets, Drum, Factory, FerrisWheel, Flag, Flame, FlaskConical, Flower2, Footprints, Fuel, GraduationCap, Grape, HandHeart, Handshake, Helicopter, Hospital, Hotel, House, HouseHeart, LandPlot, Landmark, LibraryBig, Lighthouse, Lock, Magnet, MapPin, Medal, MicVocal, Microchip, Milestone, MoonStar, Mountain, MountainSnow, Navigation2, Newspaper, Orbit, PawPrint, PersonStanding, Pickaxe, Plane, PlaneTakeoff, Presentation, Rabbit, Radar, Rocket, Route, Satellite, SatelliteDish, Scale, Server, Shell, Shield, ShieldHalf, Ship, ShipWheel, Shirt, ShoppingBag, ShoppingCart, Siren, Snowflake, Sparkle, Sparkles, Sprout, SquareParking, Store, Sun, Swords, Target, Telescope, Tent, ToothbrushSparkles, TrainFront, TramFront, Trees, Trophy, University, UserRound, Users, Utensils, Vault, Volleyball, Vote, Warehouse, Waves, WavesLadder, Wind, Wine, Wrench, Zap } from "lucide-react";
+import { Anchor, Amphora, Banknote, Bath, Beef, Beer, Bird, BrickWall, Briefcase, Building, Building2, BuildingComplex, Bus, Camera, Car, CarFront, Castle, Church, Citrus, Clapperboard, Construction, Crosshair, Crown, CupSoda, Dices, Drama, Drone, Droplets, Drum, Factory, FerrisWheel, Flag, Flame, FlaskConical, Flower2, Footprints, Fuel, GraduationCap, Grape, HandHeart, Handshake, Helicopter, Hospital, Hotel, House, HouseHeart, LandPlot, Landmark, LibraryBig, Lighthouse, Lock, Magnet, MapPin, Medal, MicVocal, Microchip, Milestone, MoonStar, Mountain, MountainSnow, Navigation2, Newspaper, Orbit, PawPrint, PersonStanding, Pickaxe, Plane, PlaneTakeoff, Presentation, Pyramid, Rabbit, Radar, Rocket, Route, Satellite, SatelliteDish, Scale, Server, Shell, Shield, ShieldHalf, Ship, ShipWheel, Shirt, ShoppingBag, ShoppingCart, Siren, Snowflake, Sparkle, Sparkles, Sprout, SquareParking, Store, Sun, Swords, Target, Telescope, Tent, ToothbrushSparkles, TrainFront, TramFront, Trees, Trophy, University, UserRound, Users, Utensils, Vault, Volleyball, Vote, Warehouse, Waves, WavesLadder, Wind, Wine, Wrench, Zap } from "lucide-react";
 import type { Entity } from "../lib/types";
 
 export function EntityIcon({ entity, className }: { entity: Entity; className?: string }) {
@@ -232,7 +232,7 @@ export function EntityIcon({ entity, className }: { entity: Entity; className?: 
       case "tower":
         return <BuildingComplex {...props} />;
       case "temple":
-        return <Bell {...props} />;
+        return <Pyramid {...props} />;
       case "exhibition_centre":
         return <Presentation {...props} />;
       case "government":
