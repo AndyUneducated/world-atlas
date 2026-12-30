@@ -1,8 +1,10 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { BASE_URL } from "../lib/data";
 import { displayName, formatNumber, shortName, t } from "../lib/i18n";
 import type { AtlasData, Entity, Lang } from "../lib/types";
 import { useAtlas } from "../store";
 import { EntityLink, Section } from "./CardParts";
+import { Lightbox } from "./Lightbox";
 import { LINK } from "./LinkedText";
 import { PersonName } from "./Person";
 
@@ -19,8 +21,8 @@ function monogram(e: Entity) {
 }
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-/** A company's mark, drawn from its colour and its initials: one of four outlines, the same for a company wherever it is shown. */
-export function CompanyLogo({ entity, size, className }: { entity: Entity; size: number; className?: string }) {
+/** A company's mark where no logo has been drawn for it: its colour and its initials, in one of four outlines. */
+function Monogram({ entity, size, className }: { entity: Entity; size: number; className?: string }) {
   const color = entity.color ?? "#334155";
   // white letters on a dark colour, dark ones on a light colour (relative luminance, sRGB)
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -40,6 +42,39 @@ export function CompanyLogo({ entity, size, className }: { entity: Entity; size:
         {text}
       </text>
     </svg>
+  );
+}
+
+/** The pale ground every logo stands on, in the light theme and the dark alike: a logo is drawn for paper. */
+const PLATE = "#fbfaf7";
+
+/** A company's mark for small places (lists, the card's head): its logo's mark on a pale tile, `size` px square. */
+export function CompanyLogo({ entity, size, className }: { entity: Entity; size: number; className?: string }) {
+  if (!entity.logo_mark) return <Monogram entity={entity} size={size} className={className} />;
+  return (
+    <span className={`inline-grid place-items-center ${className ?? ""}`} style={{ width: size, height: size, background: PLATE, borderRadius: size * 0.22 }}>
+      <img src={`${BASE_URL}${entity.logo_mark}`} alt="" width={size * 0.76} height={size * 0.76} loading="lazy" draggable={false} />
+    </span>
+  );
+}
+
+/** A company's whole logo on its card, on a pale plate; a click opens it large, as a flag opens. */
+export function CompanyLogoPlate({ entity, lang }: { entity: Entity; lang: Lang }) {
+  const [open, setOpen] = useState(false);
+  if (!entity.logo) return null;
+  const src = `${BASE_URL}${entity.logo}`;
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} aria-label={`${displayName(entity, lang)} · ${t("enlarge", lang)}`}
+        className="grid w-full cursor-zoom-in place-items-center rounded-2xl px-6 py-5 shadow-sm transition-transform hover:scale-[1.01]" style={{ background: PLATE }}>
+        <img src={src} alt={displayName(entity, lang)} className="max-h-[84px] w-auto max-w-full" draggable={false} />
+      </button>
+      <Lightbox open={open} onClose={() => setOpen(false)} caption={displayName(entity, lang)}>
+        <div className="grid place-items-center rounded-3xl p-10 drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]" style={{ background: PLATE, width: Math.min(window.innerWidth - 48, 760) }}>
+          <img src={src} alt="" className="max-h-[46vh] w-full object-contain" draggable={false} />
+        </div>
+      </Lightbox>
+    </>
   );
 }
 

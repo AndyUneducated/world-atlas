@@ -21,9 +21,13 @@ a person card. What only a company has sits in its `company` block:
 
 annotate() puts the block on the card and writes the links back: `subsidiaries` on the parent, `operated_by` on each
 site, `companies` on the state or territory (its own, then those from elsewhere working there) and on the hq city.
+Its logo (M309), when pipeline/tools/logos.py has drawn it, goes on the card as `logo` (the whole) and `logo_mark`.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
+LOGOS = Path(__file__).resolve().parents[2] / "public" / "logos"  # <id>.svg and <id>-mark.svg, by pipeline/tools/logos.py (M309)
 TIERS = ("giant", "large", "pillar")
 KEYS = ("tier", "sector", "form", "employees", "owner", "parent", "sites", "operates_in", "hq_city", "chief", "products")
 # A name that opens with one of these says nothing about whose it is: it needs the state's or place's name in front
@@ -172,6 +176,8 @@ def annotate(world, entities: dict) -> list[str]:
         if c.get("hq_city") in entities:
             cities.setdefault(c["hq_city"], []).append(oid)
         e["company"] = block
+        if (LOGOS / f"{oid}.svg").exists() and (LOGOS / f"{oid}-mark.svg").exists():
+            e["logo"], e["logo_mark"] = f"logos/{oid}.svg", f"logos/{oid}-mark.svg"
     for oid, ks in kids.items():
         entities[oid]["company"]["subsidiaries"] = sorted(ks, key=size)
     for unit in home.keys() | guest.keys():

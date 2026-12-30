@@ -348,6 +348,9 @@ export interface Entity {
     products?: Localized;
     unit?: string;
   };
+  /** A company's logo (M309): the whole of it and its mark for small places, files under public/. */
+  logo?: string;
+  logo_mark?: string;
   /** A place or a line: the company it belongs to. */
   operated_by?: string;
   /** A state, territory or city: its companies, largest first, and those from elsewhere at work there. */

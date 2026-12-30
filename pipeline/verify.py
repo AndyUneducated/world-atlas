@@ -1291,14 +1291,14 @@ def check_markup(ents: dict) -> dict[str, list[str]]:
     return {"no stray link brackets in any text": bad}
 
 
-IMAGE_DIRS = {"portraits": "person", "orders": "order", "conflicts": "conflict", "insignia": "force", "wonders": "wonder"}
+IMAGE_DIRS = {"portraits": "person", "orders": "order", "conflicts": "conflict", "insignia": "force", "wonders": "wonder", "logos": "company"}
 
 
 def check_images(ents: dict) -> dict[str, list[str]]:
     """Every picture a card names is a file the site ships (a portrait, medal, painting or insignia that was never
     added to git shows as a broken image), and every file in those folders belongs to a card."""
     public = OUT.parent
-    named = {e[k] for e in ents.values() for k in ("portrait", "image") if e.get(k)}
+    named = {e[k] for e in ents.values() for k in ("portrait", "image", "logo", "logo_mark") if e.get(k)}
     bad = [f"{p}: named by a card, no such file" for p in sorted(named) if not (public / p).is_file()]
     for folder, kind in IMAGE_DIRS.items():
         if (public / folder).is_dir():
@@ -1408,6 +1408,31 @@ NUMBER_SYSTEMS = {"div_mj41d0": "十位是军区", "div_s07wh5": "番号故意�
 FORMATIONS = ("集团军", "军团", "师团", "军", "师", "旅", "联队")
 
 
+LOGO_TAGS = {"svg", "path", "rect", "circle", "ellipse", "g", "polygon", "polyline", "line"}
+
+
+def check_logos(ents: dict) -> dict[str, list[str]]:
+    """M310: every company has its logo, and the logo files the site serves hold nothing but plain shapes: no script,
+    no link, no handler, no outside reference (the marks are written by hand in world/registry/logos; this is the check
+    on what was actually committed, whatever drew it)."""
+    from xml.etree import ElementTree
+    bad = [f"{e['id']} {e['names']['zh']}: no logo (pipeline/tools/logos.py make)" for e in ents.values()
+           if e.get("kind") == "organization" and e.get("subtype") == "company" and not (e.get("logo") and e.get("logo_mark"))]
+    folder = OUT.parent / "logos"
+    for f in sorted(folder.glob("*.svg")) if folder.is_dir() else []:
+        text = f.read_text(encoding="utf-8")
+        try:
+            root = ElementTree.fromstring(text)
+        except ElementTree.ParseError as err:
+            bad.append(f"logos/{f.name}: not well formed ({err})")
+            continue
+        tags = {el.tag.split("}")[-1] for el in root.iter()}
+        attrs = {k.split("}")[-1].lower() for el in root.iter() for k in el.attrib}
+        if tags - LOGO_TAGS or any(k.startswith("on") or k in ("href", "style", "src") for k in attrs) or "url(" in text or "<!" in text or "&" in text:
+            bad.append(f"logos/{f.name}: more than plain shapes ({', '.join(sorted(tags - LOGO_TAGS)) or 'an attribute, a reference or an entity'})")
+    return {"every company has a logo of plain shapes (M310)": bad}
+
+
 def check_labels(ents: dict) -> dict[str, list[str]]:
     """M298: every type a card in the built data carries, and every allowed type in the pipeline's lists, has a name
     in the site's tables (atlas/labels.py); without one a card shows a general word or the raw id."""
@@ -1461,7 +1486,7 @@ def checks(world: World, ents: dict, manifest: dict) -> list:
         lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents),
         lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents),
         lambda: check_footholds(ents), lambda: check_links(ents), lambda: check_markup(ents), lambda: check_images(ents),
-        lambda: check_card_fields(world, ents), lambda: check_numbering(ents), lambda: check_labels(ents),
+        lambda: check_card_fields(world, ents), lambda: check_numbering(ents), lambda: check_labels(ents), lambda: check_logos(ents),
     ]
 
 

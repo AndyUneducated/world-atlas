@@ -28,7 +28,7 @@ import { animate, AnimatePresence, motion, useMotionValue, useSpring } from "mot
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { CardTabs, EntityLink, NotApplicable, Paragraphs, PartOf, Rows, ScrollArea, scrollerOf, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
 import { IndicatorRows, indicatorReference, type Reference } from "./Indicators";
-import { CompaniesOf, CompanyLists, CompanyLogo, companyRows, isCompany, OperatedBy } from "./Company";
+import { CompaniesOf, CompanyLists, CompanyLogo, CompanyLogoPlate, companyRows, isCompany, OperatedBy } from "./Company";
 import { Emblem, Flag, hasEmblem } from "./Emblem";
 import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections, STANDING_KEYS } from "./Politics";
 import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
@@ -940,6 +940,11 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
         </div>
       )}
 
+      {isCompany(entity) && entity.logo && (
+        <div className="px-5 pb-3">
+          <CompanyLogoPlate entity={entity} lang={lang} />
+        </div>
+      )}
       {/* a conflict's painting (M269) and a wonder's (M308) */}
       {(entity.kind === "conflict" || entity.wonder) && entity.kind !== "force" && entity.image && (
         <div className="px-5 pb-3">
