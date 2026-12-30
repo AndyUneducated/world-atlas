@@ -1,5 +1,8 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
+import { displayName, t } from "../lib/i18n";
 import type { AtlasData, Entity, PlateStyle } from "../lib/types";
+import { useAtlas } from "../store";
+import { Lightbox } from "./Lightbox";
 
 const PlateArt = lazy(() => import("./PlateArt"));
 
@@ -13,15 +16,36 @@ export function plateStyle(data: AtlasData, entity: Entity): PlateStyle | null {
   return own ? { ...plates.style, ...plates.styles![own.id] } : plates.style;
 }
 
-/** A licence plate drawn whole, `size` px to the em (its height is about 1.6 em). */
-export function LicencePlate({ data, entity, text, style, size = 19 }: { data: AtlasData; entity: Entity; text: string; style?: Partial<PlateStyle>; size?: number }) {
+/** A licence plate drawn whole, `size` px to the em (its height is about 1.6 em). A click opens it large, as a flag
+ * opens (user's rule, 2026-12-29); `zoom={false}` for a plate inside something that is itself a button. */
+export function LicencePlate({ data, entity, text, style, size = 19, zoom = true }: { data: AtlasData; entity: Entity; text: string; style?: Partial<PlateStyle>; size?: number; zoom?: boolean }) {
+  const lang = useAtlas((s) => s.lang);
+  const [open, setOpen] = useState(false);
   const base = plateStyle(data, entity);
   if (!base) return <span className="font-mono text-[13px] font-semibold text-ink">{text}</span>;
+  const plain = <span className="font-mono text-[13px] font-semibold text-ink">{text}</span>;
+  const art = (px: number) => (
+    <Suspense fallback={plain}>
+      <PlateArt text={text} style={{ ...base, ...style }} entity={entity} data={data} size={px} />
+    </Suspense>
+  );
+  if (!zoom) {
+    return (
+      <span role="img" aria-label={text} className="inline-flex">
+        {art(size)}
+      </span>
+    );
+  }
+  // a plate is at most about 9 em wide: as large as the window allows, up to 72 px to the em
+  const large = Math.max(size, Math.min(72, (window.innerWidth - 64) / 9));
   return (
-    <span role="img" aria-label={text} className="inline-flex">
-      <Suspense fallback={<span className="font-mono text-[13px] font-semibold text-ink">{text}</span>}>
-        <PlateArt text={text} style={{ ...base, ...style }} entity={entity} data={data} size={size} />
-      </Suspense>
-    </span>
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex cursor-zoom-in rounded-[0.2em] transition-transform hover:scale-[1.03]" aria-label={`${text} · ${t("enlarge", lang)}`}>
+        {art(size)}
+      </button>
+      <Lightbox open={open} onClose={() => setOpen(false)} caption={`${displayName(entity, lang)} · ${text}`}>
+        <span className="inline-flex drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]">{open && art(large)}</span>
+      </Lightbox>
+    </>
   );
 }
