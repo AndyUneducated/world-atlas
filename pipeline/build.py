@@ -200,7 +200,7 @@ def place_wards(world: World, entities: dict) -> int:
 
 # keys the post-merge steps (economy, politics) write onto entities; --text clears them before running those again
 ANNOTATED_KEYS = ("economy", "demographics", "council", "legislature", "election", "government", "offices", "leadership",
-                  "garrisons")
+                  "garrisons", "companies", "operated_by")
 
 
 def slim(e: dict) -> dict:

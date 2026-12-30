@@ -22,6 +22,9 @@ const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >
 /** A company's mark, drawn from its colour and its initials: one of four outlines, the same for a company wherever it is shown. */
 export function CompanyLogo({ entity, size, className }: { entity: Entity; size: number; className?: string }) {
   const color = entity.color ?? "#334155";
+  // white letters on a dark colour, dark ones on a light colour (relative luminance, sRGB)
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const ink = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#111827" : "#fff";
   const text = monogram(entity);
   const shape = SHAPES[hash(entity.id) % SHAPES.length];
   const outline =
@@ -32,7 +35,7 @@ export function CompanyLogo({ entity, size, className }: { entity: Entity; size:
   return (
     <svg viewBox="0 0 40 40" width={size} height={size} className={className} role="img" aria-hidden>
       {outline}
-      <text x="20" y={shape === "shield" ? 19.5 : 20.5} textAnchor="middle" dominantBaseline="central" fill="#fff" fontWeight="700"
+      <text x="20" y={shape === "shield" ? 19.5 : 20.5} textAnchor="middle" dominantBaseline="central" fill={ink} fontWeight="700"
         fontSize={text.length > 2 ? 13 : text.length > 1 ? 16 : 20} letterSpacing={text.length > 1 ? 0.3 : 0} style={{ fontFamily: "Inter Variable, system-ui, sans-serif" }}>
         {text}
       </text>

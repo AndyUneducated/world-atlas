@@ -52,20 +52,31 @@ def errors(world, orgs: list[dict]) -> list[str]:
     out: list[str] = []
     comps = {o["id"]: o for o in orgs if o.get("org_type") == "company" and o.get("id")}
     lines = {**world.routes, **world.railways}
-    names: dict[str, str] = {}
-    for o in orgs:  # no two organisations of any kind share a name
+    names: dict[str, list[str]] = {}
+    for o in orgs:  # a company shares its name with no other organisation, in either language, whichever is written first
         for lang in ("zh", "en"):
-            n = (o.get("names") or {}).get(lang)
-            if n and o.get("org_type") == "company" and names.setdefault(f"{lang}:{n}", o.get("id")) != o.get("id"):
-                out.append(f"{o.get('id')}: another company is already called {n!r} ({names[f'{lang}:{n}']})")
-            elif n:
-                names.setdefault(f"{lang}:{n}", o.get("id"))
+            n = (o.get("names") or {}).get(lang) if isinstance(o.get("names"), dict) else None
+            if isinstance(n, str) and n.strip():
+                names.setdefault(f"{lang}:{n.strip().casefold()}", []).append(o.get("id"))
+    for key, ids in names.items():
+        if len(ids) > 1 and any(i in comps for i in ids):
+            out.append(f"companies: {' and '.join(map(str, ids))} are both called {key[3:]!r}")
     sited: dict[str, str] = {}
     for oid, o in comps.items():
         say = lambda m: out.append(f"companies: {oid} {(o.get('names') or {}).get('zh', '')}: {m}")
         c = o.get("company")
         if not isinstance(c, dict):
             say("needs a company block (tier, sector, form, employees)")
+            continue
+        shape = [f"{k} is {what}" for k, ok, what in (
+            ("sites", isinstance(c.get("sites", []), list) and all(isinstance(s, str) for s in c.get("sites", [])), "a list of ids"),
+            ("operates_in", isinstance(c.get("operates_in", []), list) and all(isinstance(s, str) for s in c.get("operates_in", [])), "a list of ids"),
+            ("parent", "parent" not in c or isinstance(c["parent"], str), "a company's id"),
+            ("hq_city", "hq_city" not in c or isinstance(c["hq_city"], str), "a division's id"),
+        ) if not ok]
+        if shape or not isinstance(o.get("based"), str) or not isinstance((o.get("names") or {}).get("zh") if isinstance(o.get("names"), dict) else None, str):
+            for m in shape or ["names and based are as for every organisation"]:
+                say(m)
             continue
         if bad := [k for k in c if k not in KEYS]:
             say(f"unknown keys in company: {', '.join(bad)}")
@@ -86,15 +97,15 @@ def errors(world, orgs: list[dict]) -> list[str]:
         unit = unit_of(world, o.get("based", "")) if o.get("based") in world.divisions else None
         if unit is None:
             say("based is a state, a territory or a division inside one")
-        elif isinstance(n, int) and not c.get("operates_in"):
-            pop = world.divisions[unit].get("population") or 0
+        elif isinstance(n, int):
+            pop = sum(world.divisions[d].get("population") or 0 for d in {unit, *(d for d in c.get("operates_in") or [] if d in world.divisions)})
             if pop and n > MAX_SHARE * pop:
-                say(f"{n:,} employees is more than {MAX_SHARE:.0%} of {world.divisions[unit]['names']['zh']}'s {pop:,} people: "
+                say(f"{n:,} employees is more than {MAX_SHARE:.0%} of the {pop:,} people where it works: "
                     "fewer, or list where else it works (operates_in)")
         if "parent" in c:
-            seen, p = {oid}, c["parent"]
+            seen, p = {oid}, c["parent"] or ""
             while p is not None:
-                if p not in comps:
+                if p not in comps or not isinstance(comps[p].get("company"), dict):
                     say(f"parent {p} is not a company")
                     break
                 if p in seen:
@@ -107,8 +118,8 @@ def errors(world, orgs: list[dict]) -> list[str]:
                 say(f"site {s} is not a place or a line")
             elif sited.setdefault(s, oid) != oid:
                 say(f"site {s} already belongs to {sited[s]}")
-        if not isinstance(c.get("sites") or [], list) or len(set(c.get("sites") or [])) != len(c.get("sites") or []):
-            say("sites is a list without repeats")
+        if len(set(c.get("sites") or [])) != len(c.get("sites") or []):
+            say("sites lists each place once")
         for d in c.get("operates_in") or []:
             if d not in world.divisions or unit_of(world, d) != d:
                 say(f"operates_in {d} is not a state or a territory")
@@ -116,15 +127,16 @@ def errors(world, orgs: list[dict]) -> list[str]:
                 say("operates_in lists the other states and territories, not its own")
         if "hq_city" in c and (world.divisions.get(c["hq_city"]) or {}).get("subtype") not in ("locality", "borough"):
             say("hq_city is a city or a district")
+        elif "hq_city" in c and unit is not None and unit_of(world, c["hq_city"]) != unit:
+            say("hq_city lies in the state or territory the company is based in")
         if "chief" in c:
             ch = c["chief"]
             if not (isinstance(ch, dict) and _both(ch.get("title")) and _both(ch.get("holder")) and "name" not in ch):
                 say("chief gives a title and a holder, each in zh and en")
             if "leader" in o:
                 say("a company has a leader (with a person card) or a chief (a name only), not both")
-        for k in ("sector", "form", "owner", "products"):
-            if isinstance(c.get(k), dict) and any("[[" in str(v) for v in c[k].values()):
-                say(f"{k} is plain text: links go in notes and history")
+        if "[[" in str({k: c.get(k) for k in ("sector", "form", "owner", "products", "chief")}):
+            say("sector, form, owner, products and chief are plain text: links go in notes and history")
     return out
 
 
@@ -148,7 +160,7 @@ def annotate(world, entities: dict) -> list[str]:
             block["sites"] = sites
         for s in sites:
             entities[s]["operated_by"] = oid
-        if "parent" in c:
+        if c.get("parent") in comps:
             kids.setdefault(c["parent"], []).append(oid)
         unit = unit_of(world, o["based"])
         if unit in entities:
