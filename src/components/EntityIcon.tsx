@@ -1,4 +1,4 @@
-import { Anchor, Banknote, Bath, Beef, Beer, Bird, BrickWall, Briefcase, Building, Building2, Bus, Camera, Car, CarFront, Castle, Church, Citrus, Clapperboard, Construction, Crosshair, Crown, CupSoda, Dices, Drone, Droplets, Drum, Factory, FerrisWheel, Flag, Flame, FlaskConical, Flower2, Footprints, Fuel, GraduationCap, Grape, HandHeart, Handshake, Helicopter, Hospital, Hotel, House, HouseHeart, LandPlot, Landmark, Lighthouse, Lock, Magnet, MapPin, Medal, MicVocal, Microchip, MoonStar, Mountain, MountainSnow, Navigation2, Newspaper, Orbit, PawPrint, PersonStanding, Pickaxe, Plane, PlaneTakeoff, Rabbit, Radar, Rocket, Route, Satellite, SatelliteDish, Scale, Server, Shell, Shield, ShieldHalf, Ship, ShipWheel, Shirt, ShoppingBag, ShoppingCart, Siren, Snowflake, Sparkle, Sparkles, Sprout, SquareParking, Sun, Swords, Target, Telescope, Tent, ToothbrushSparkles, TrainFront, TramFront, Trees, Trophy, UserRound, Users, Utensils, Vault, Vote, Warehouse, Waves, WavesLadder, Wind, Wine, Wrench, Zap } from "lucide-react";
+import { Anchor, Amphora, Banknote, Bath, Beef, Beer, Bell, Bird, BrickWall, Briefcase, Building, Building2, BuildingComplex, Bus, Camera, Car, CarFront, Castle, Church, Citrus, Clapperboard, Construction, Crosshair, Crown, CupSoda, Dices, Drama, Drone, Droplets, Drum, Factory, FerrisWheel, Flag, Flame, FlaskConical, Flower2, Footprints, Fuel, GraduationCap, Grape, HandHeart, Handshake, Helicopter, Hospital, Hotel, House, HouseHeart, LandPlot, Landmark, LibraryBig, Lighthouse, Lock, Magnet, MapPin, Medal, MicVocal, Microchip, Milestone, MoonStar, Mountain, MountainSnow, Navigation2, Newspaper, Orbit, PawPrint, PersonStanding, Pickaxe, Plane, PlaneTakeoff, Presentation, Rabbit, Radar, Rocket, Route, Satellite, SatelliteDish, Scale, Server, Shell, Shield, ShieldHalf, Ship, ShipWheel, Shirt, ShoppingBag, ShoppingCart, Siren, Snowflake, Sparkle, Sparkles, Sprout, SquareParking, Store, Sun, Swords, Target, Telescope, Tent, ToothbrushSparkles, TrainFront, TramFront, Trees, Trophy, University, UserRound, Users, Utensils, Vault, Volleyball, Vote, Warehouse, Waves, WavesLadder, Wind, Wine, Wrench, Zap } from "lucide-react";
 import type { Entity } from "../lib/types";
 
 export function EntityIcon({ entity, className }: { entity: Entity; className?: string }) {
@@ -215,7 +215,29 @@ export function EntityIcon({ entity, className }: { entity: Entity; className?: 
         return <Trophy {...props} />;
       case "livestock_farm":
         return <Beef {...props} />;
-      default:
+      case "townhall":
+        return <University {...props} />;
+      case "marketplace":
+        return <Store {...props} />;
+      case "museum":
+        return <Amphora {...props} />;
+      case "library":
+        return <LibraryBig {...props} />;
+      case "stadium":
+        return <Volleyball {...props} />;
+      case "theatre":
+        return <Drama {...props} />;
+      case "plaza":
+        return <Milestone {...props} />;
+      case "tower":
+        return <BuildingComplex {...props} />;
+      case "temple":
+        return <Bell {...props} />;
+      case "exhibition_centre":
+        return <Presentation {...props} />;
+      case "government":
+        return <Landmark {...props} />;
+      default: // no place in the data lands here: the build checks that every place type has a case (atlas/labels.py)
         return <Landmark {...props} />;
     }
   }

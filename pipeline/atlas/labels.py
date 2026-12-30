@@ -12,8 +12,8 @@ only. Two checks close the gap:
   person whose first role has neither a title nor a name in ROLE_NAMES.
 
 SUBTYPE_LABELS is one table for places, features, organisations and divisions, so the check cannot tell a place
-filed under an organisation's type from one with a name of its own. Icons (EntityIcon.tsx) are not checked: a type
-without one gets the general landmark icon, by design.
+filed under an organisation's type from one with a name of its own. data_errors also asks that every type of place
+in the data has an icon of its own: a `case` in src/components/EntityIcon.tsx (else it gets the government icon).
 
 A table that cannot be found or read is itself an error, so renaming one cannot switch its check off.
 """
@@ -41,6 +41,21 @@ LISTS = (
     ("standing in an international", partyorg.STATUSES, "../components/PartyOrg.tsx", "INTL_STATUS"),
 )
 _TABLES: dict[tuple[str, str], frozenset[str]] = {}
+ICONS = W.ROOT / "src" / "components" / "EntityIcon.tsx"
+
+
+def icon_errors(ents: dict) -> list[str]:
+    """Every type of place in the data has a `case` in EntityIcon.tsx."""
+    import re
+    src = ICONS.read_text(encoding="utf-8") if ICONS.exists() else ""
+    place = src.split('entity.kind === "place"', 1)[-1].split("\n  }\n", 1)[0] if 'entity.kind === "place"' in src else ""
+    cases = set(re.findall(r'case "(\w+)":', place))
+    if not cases or cases & {"country", "river"}:  # nothing found, or the cut ran on into the divisions' and features' switch
+        return ["src/components/EntityIcon.tsx: the places' switch was not found (renamed or moved? update pipeline/atlas/labels.py)"]
+    types = {e.get("subtype") for e in ents.values() if e.get("kind") == "place"} - {None}
+    untyped = [f"{e['id']}: a place with no type, so it has no icon or label of its own" for e in ents.values() if e.get("kind") == "place" and not e.get("subtype")]
+    return untyped + [f"place type {t!r} has no icon of its own in src/components/EntityIcon.tsx" for t in sorted(types - cases)]
+
 
 
 def table(file: str, const: str) -> frozenset[str]:
@@ -112,4 +127,4 @@ def data_errors(ents: dict) -> list[str]:
             add("electoral system", "politics.ts", "SYSTEM_NAMES", (leg or {}).get("system"))
             for c in (leg or {}, *((leg or {}).get("chambers") or [])):
                 add("chamber basis", "../components/Politics.tsx", "BASIS_NAMES", c.get("basis"))
-    return untyped + [x for (what, file, const), values in sorted(seen.items()) for x in _missing(what, values, file, const)]
+    return untyped + icon_errors(ents) + [x for (what, file, const), values in sorted(seen.items()) for x in _missing(what, values, file, const)]
