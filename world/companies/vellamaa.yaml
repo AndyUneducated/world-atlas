@@ -1,0 +1,298 @@
+# Companies of the Kingdom of Vellamaa (M300). The block each company has is described in pipeline/atlas/companies.py
+# and docs/companies.md.
+companies:
+  - id: org_esnvbk  # 大船坞重工
+    names: {zh: "大船坞重工", en: "Suurtelakka Heavy Industries"}
+    short_names: {zh: "大船坞", en: "Suurtelakka"}
+    based: div_jxthx2
+    founded: 1874
+    color: "#1F3A4D"
+    company:
+      tier: giant
+      sector: {zh: "造船与海工", en: "Shipbuilding and offshore engineering"}
+      form: {zh: "上市公司，职工代表在董事会占三分之一席位", en: "Listed company; employees' representatives hold a third of the board seats"}
+      employees: 180000
+      owner: {zh: "皮赫拉保险持股一成四，是第一大股东；职工持股会持股一成", en: "Pihla Insurance is the largest shareholder, with fourteen per cent; the employees' share trust holds ten"}
+      hq_city: div_dhvzj5
+      sites: [poi_4rsz68, poi_502rfj, poi_h0y0ty]
+      operates_in: [div_cdmbhq, div_nyb354]
+      chief: {title: {zh: "首席执行官", en: "Chief Executive"}, holder: {zh: "里卡·瓦斯凯宁", en: "Riikka Vaskenen"}}
+      products: {zh: "破冰船、军舰、海缆船、采矿船、渡轮、海上平台，以及聚变堆的真空室和支架", en: "Icebreakers, warships, cable ships, mining vessels, ferries, offshore platforms, and vacuum vessels and supports for fusion reactors"}
+    notes:
+      zh: "大船坞重工有十八万人，真正在三座船厂上班的不到一成。[[poi_4rsz68]]造军舰和破冰船，[[poi_h0y0ty]]造渡轮；[[poi_502rfj]]的围墙和船台属于王国，公司只有经营合同，十年一签，每次续约都要由海军的人把工具清点一遍。其余的人做舱段、管系、海上平台和聚变堆的真空室，散在沿海几十家分厂，另有修船坞开在法尔肯诺德和雷冯。真空室和潜艇壳用同一批焊工，因为两样东西都不许漏，差别只在漏的方向。公司的账一半靠联盟的军舰订单，舰艇份额怎么分，公司和[[org_b43qnf]]的说法从来一致，到了谈工资才各坐一边。2046 年停工十七天以后，劳资协议里多了一条：谈判期间食堂照常开门，双方吃同一锅豌豆汤。卖给瓦尼亚的军舰年年有人在股东会上质问，董事会的回答年年一样长，记者已经不再抄了。"
+      en: "Suurtelakka Heavy Industries has 180,000 people, and fewer than one in ten of them work in its three shipyards. [[poi_4rsz68]] builds warships and icebreakers and [[poi_h0y0ty]] builds ferries; at [[poi_502rfj]] the walls and slipways belong to the Crown, and the company has only an operating contract, renewed every ten years after the navy has counted the tools. The rest make hull sections, pipework, offshore platforms and vacuum vessels for fusion reactors in dozens of branch works along the coast, and there are repair docks in Valkenoord and Revon. The same welders do the vacuum vessels and the submarine hulls, since neither may leak; the only difference is the direction. Half the company's income comes from Union warships. On how those orders should be shared out, management and [[org_b43qnf]] have always said the same thing, and they take opposite sides of the table only when it comes to pay. Since the seventeen-day stoppage of 2046 the labour agreement has had an extra clause: the canteen stays open during talks, and both sides eat from the same pot of pea soup. Every year someone at the shareholders' meeting asks about the warships sold to Vania. The board's answer is the same length each time, and reporters have stopped writing it down."
+    history: {zh: "1874 年，几位首都船东合资在[[div_dhvzj5]]的岬角下挖了第一座船坞，本想只修自己的船，修到第三年开始造新船。1979 年近海油田投产，公司改名重工，造起了钻井平台；1998 年接手王家海军造船厂的经营，后来又买下首都的渡轮厂。油气收尾时，平台车间差点关门，靠[[poi_qvb4rk]]的真空室活了下来。2046 年为夜班费停工十七天，联盟的防务委员亲自坐火车来谈。", en: "In 1874 a group of shipowners from the capital dug the first dock under the headland at [[div_dhvzj5]], meaning only to repair their own vessels; in the third year they began building new ones. When the offshore oilfields came on stream in 1979 the company took the name Heavy Industries and turned to drilling platforms. It took over the running of the Royal Naval Dockyard in 1998 and later bought the ferry yard in the capital. As the oil and gas wound down the platform shops nearly closed, and were saved by the vacuum vessel for [[poi_qvb4rk]]. In 2046 a dispute over night-shift pay stopped work for seventeen days, and the Union's defence commissioner came by train to negotiate in person."}
+  - id: org_e0qxed  # 泰赫蒂能源
+    names: {zh: "泰赫蒂能源", en: "Tähti Energia"}
+    short_names: {zh: "泰赫蒂", en: "Tähti"}
+    based: div_jxthx2
+    founded: 1994
+    color: "#5B2A86"
+    company:
+      tier: giant
+      sector: {zh: "聚变能源", en: "Fusion energy"}
+      form: {zh: "国家控股的股份公司", en: "Joint-stock company under state control"}
+      employees: 40000
+      owner: {zh: "王国政府持股六成七，其余由主权基金、市镇和职工持有", en: "The kingdom's government holds sixty-seven per cent; the Sovereign Fund, municipalities and employees hold the rest"}
+      hq_city: div_m2yg3f
+      sites: [poi_qvb4rk]
+      chief: {title: {zh: "总经理", en: "Managing Director"}, holder: {zh: "希拉尔·托雷拉", en: "Hillar Torela"}}
+      products: {zh: "聚变发电、供热，聚变电站的设计、建造和检修", en: "Fusion power and heat; the design, construction and overhaul of fusion plants"}
+    notes:
+      zh: "泰赫蒂能源靠一座电站出名，[[poi_qvb4rk]]却只用得上一千九百人。四万名员工里，一万四千在子公司[[org_txg4pj]]拉线材，其余是设计师、检修队、供热工和为二号机组招来的施工队。二号的工地停了四个月，公司没有遣散人，让他们轮流刷防锈漆、上课，董事会每月为这笔工资挨财政部一次骂。电站每四年停机换一次核心部件，检修队提前一年在一比一的木头模型里练，模型里的螺栓也要拧到规定的力矩。电卖给谁由市场定，唯独[[div_m2yg3f]]的「岸价电」写进了建站协议，比市价便宜一半，新任总经理都想改，都在第一次市民会上改了主意。公司内部开会忌说「点火」，说「上班」，据说是因为第一次试验点着以后，有人去开了香槟，回来时火已经灭了。检查归[[bld_2zedya]]管，两家隔一片港湾，公文坐班船来往。"
+      en: "Tähti Energia is known for one power station, and [[poi_qvb4rk]] needs only nineteen hundred people. Of its forty thousand staff, fourteen thousand draw wire at its subsidiary [[org_txg4pj]]; the rest are designers, overhaul crews, heating engineers and the builders taken on for the second unit. Work there has been at a standstill for four months. The company has laid nobody off, but has them take turns at painting on rustproofing and sitting in classrooms, and once a month the board is scolded by the Finance Ministry for the wage bill. Every four years the station shuts down to have its core components replaced, and the crews practise for a year beforehand in a full-size wooden model, where even the bolts have to be tightened to the proper torque. The market decides who buys the power, except for ‘shore-price power’ in [[div_m2yg3f]], half the going rate, which was written into the agreement to build the station; every new managing director means to change it, and every one has changed his or her mind at the first public meeting. Inside the company nobody says ‘ignition’ at a meeting. They say ‘clocking on’, supposedly because after the first successful test someone went to open the champagne and came back to find the fire out. Inspection is the business of [[bld_2zedya]], across the harbour, and the paperwork goes to and fro on the staff ferry."
+    history: {zh: "1994 年，议会拨出一笔油气收入，把海尔米林大学和王家理工学院的两个等离子体研究组并成一家国有公司，选址定在岩石稳、水又深的星峡湾。头二十年它只花钱，三届政府都有人提议关掉。2019 年它买下做超导线材的星峡湾超导，线圈的难题才算解决。2031 年 3 月 4 日，[[poi_qvb4rk]]并网，公司头一次开出了电费单。二号机组的底板浇好以后，工程因出资之争停在原地。", en: "In 1994 parliament set aside some of the oil and gas revenue to merge two plasma research groups, from the University of Helmilinn and the Royal Institute of Technology, into one state company, and chose Star Fjord for its steady rock and deep water. For its first twenty years it did nothing but spend, and under three governments in turn somebody proposed closing it. The problem of the coils was solved only after 2019, when it bought the wire maker Starfjord Superconductors. On 4 March 2031 [[poi_qvb4rk]] joined the grid, and the company sent out its first electricity bill. The base slab of a second unit has since been poured, but a quarrel over who is to pay has halted the work there."}
+  - id: org_32re66  # 韦拉马主权基金
+    names: {zh: "韦拉马主权基金", en: "Sovereign Fund of Vellamaa"}
+    short_names: {zh: "主权基金", en: "Sovereign Fund"}
+    based: div_jxthx2
+    founded: 1982
+    color: "#B08D2E"
+    company:
+      tier: giant
+      sector: {zh: "投资", en: "Investment"}
+      form: {zh: "国有基金，对王国议会负责", en: "State fund, answerable to parliament"}
+      employees: 2000
+      owner: {zh: "韦拉马王国；本金不得动用，每年动用多少收益由王国议会决定", en: "The Kingdom of Vellamaa; the capital may not be touched, and parliament decides each year how much of the return is spent"}
+      hq_city: div_0sx030
+      sites: [bld_thm0y4]
+      operates_in: [div_xrstms]
+      chief: {title: {zh: "董事会主席", en: "Chair of the Board"}, holder: {zh: "韦诺·希尔瓦利克", en: "Vieno Hirvallik"}}
+      products: {zh: "股票、债券、不动产和对本国新产业的长期投资，总额约 1.9 万亿联盟马克", en: "Shares, bonds, property and long-term stakes in new industries at home, about 1.9 trillion Union marks in all"}
+    notes:
+      zh: "韦拉马主权基金只有两千人，联盟里的大公司却有一半在股东名册上写着它的名字。七百来人坐在[[bld_thm0y4]]，由总裁[[per_wbmjrh]]带着管 1.9 万亿马克；其余的人在卡斯基梅克看新厂，或者在科普曼斯堡和奥斯特蒙德的办公室里读别人的年报。它给自己定了规矩：不派人当经理，不要公司的车，开股东会必须坐普通车厢去。最尴尬的一笔是[[org_d9zm4f]]，王国为芯片补贴把斯特罗姆兰告上法院，基金却是这家公司的第一大股东，持股一成二；法院受理那天股价跌了，财政部赢不赢都要亏一点。[[org_b43qnf]]想在董事会里要一把椅子，提了十七次，会议室里真有一把空着的，职员拿来放雨衣。每年秋天议会定动用多少收益，那几周大楼不接待任何议员，电梯口贴着一张纸：请等初雪。"
+      en: "The Sovereign Fund of Vellamaa has only two thousand people, yet half of the Union's big companies have its name on their register of shareholders. About seven hundred of them sit in [[bld_thm0y4]], where the president, [[per_wbmjrh]], looks after 1.9 trillion marks; the others keep an eye on new factories in Kaskimäk, or read other people's annual reports in offices in Koopmansborg and Oostermond. The fund makes its own rules: it puts nobody in to manage, accepts no company cars, and travels to shareholders' meetings in ordinary carriages. Its most awkward holding is [[org_d9zm4f]]. The kingdom has taken Stroomland to court over chip subsidies, and the fund is that company's largest shareholder, with twelve per cent; on the day the court took the case the shares fell, and whether the Finance Ministry wins or loses it will be a little out of pocket. [[org_b43qnf]] has asked seventeen times for a chair on the board. There is in fact an empty one in the boardroom, and the staff put their raincoats on it. Each autumn, in the weeks when parliament settles how much of the return may be spent, the building receives no members at all, and a sheet of paper by the lifts reads: please wait for the first snow."
+    history: {zh: "1979 年近海油田投产，钱来得太快，首都的房价三年翻了一番。1982 年，社会民主工人党政府立法设立基金，规定油气收入先存起来，王冠保守党上台后又加了提用上限，两党至今都说主意是自己的。1990 年代起它开始买外国股票。2041 年它列出向交战双方出售军火的公司，逐一卖掉，名单公布后，投资部的电话响了三天。如今油田都已封井，本金不会再有新的进账。", en: "When the offshore oilfields came on stream in 1979 the money arrived too fast, and house prices in the capital doubled in three years. In 1982 a Social Democratic Workers' government passed the law that set up the fund and had the oil and gas revenue put away first; the Crown Conservatives, once in office, added a limit on withdrawals, and both parties still say the idea was theirs. It began buying foreign shares in the 1990s. In 2041 it drew up a list of the companies that supplied arms to both sides of a war and sold them one by one; after the list was published the telephones in the investment department rang for three days. The wells are all capped now, and nothing more will be paid into the capital."}
+  - id: org_ywd25x  # 韦拉马银行
+    names: {zh: "韦拉马银行", en: "Bank of Vellamaa"}
+    short_names: {zh: "韦拉马银行", en: "Vellamaa Bank"}
+    based: div_jxthx2
+    founded: 1704
+    color: "#14456B"
+    company:
+      tier: large
+      sector: {zh: "银行", en: "Banking"}
+      form: {zh: "上市公司，王国保留监管部门和一股特别股", en: "Listed company; the Crown keeps the supervisory side and one special share"}
+      employees: 46000
+      owner: {zh: "商业部公开上市；监管部门和金库归王国，行长由女王按政府提名任命", en: "The commercial side is publicly listed; the supervisory side and the vault belong to the kingdom, and the governor is appointed by the queen on the government's nomination"}
+      hq_city: div_0sx030
+      sites: [bld_we1sme]
+      chief: {title: {zh: "商业部总经理", en: "Managing Director, Commercial Bank"}, holder: {zh: "克里斯特扬·萨塔马宁", en: "Kristjan Satamanen"}}
+      products: {zh: "存贷款、船舶抵押贷款、企业融资和外汇", en: "Deposits and loans, ship mortgages, corporate finance and foreign exchange"}
+    notes:
+      zh: "韦拉马银行一块招牌下面是两家单位。[[bld_we1sme]]的东楼梯通向监管部门和金库，归王国所有，由行长[[per_w4h7yd]]主管；西楼梯通向上市的商业部，四万六千人几乎全在这边，管分行、船舶贷款和企业的账。两边的人不许在同一层楼吃午饭，门卫认得每一张脸。自己监管自己说不过去，所以商业部的账由科普曼斯堡的联盟中央银行来查，检查员自己带茶壶来，连热水也不肯用银行的。老客户多是船东，贷款合同里至今有一条，船名改了要重新签字，因为十八世纪有人改了船名就不还钱。纸币早已不印，旧克朗上的行徽，一只锚压着一枚银币，如今只在支票簿和柜台的铜牌上。同[[org_v3nxex]]的分工是不成文的：有船的来这里，有存折的去邮局。商业部想改个新名字已有二十年，每次都被股东大会否掉，理由是老人们会以为银行关了。"
+      en: "Under the one signboard the Bank of Vellamaa is two institutions. The east staircase of [[bld_we1sme]] leads to the supervisory side and the vault, which belong to the kingdom and are the charge of the governor, [[per_w4h7yd]]; the west staircase leads to the listed commercial bank, where nearly all the forty-six thousand staff work, looking after branches, ship loans and company accounts. The two sides may not eat lunch on the same floor, and the doorkeepers know every face. As it would not do for the bank to supervise itself, the commercial books are examined by the Union Central Bank in Koopmansborg, whose inspectors bring their own teapot and will not so much as accept the bank's hot water. Many of the oldest customers are shipowners, and loan contracts still require a fresh signature if a ship changes its name, because in the eighteenth century there were men who renamed the ship and stopped paying. The bank no longer prints notes. Its badge from the old crown notes, an anchor resting on a silver coin, survives on chequebooks and on the brass plates at the counters. The division of labour with [[org_v3nxex]] is unwritten: people with ships come here, people with savings books go to the post office. The commercial side has wanted a new name for twenty years, and every time the shareholders vote it down, on the grounds that old people would think the bank had closed."
+    history: {zh: "1704 年，国王为造军舰缺钱，特许海尔米林的船东和银商合办一家银行，收银锭，发纸票，票上印着行徽。堤坝战争丢掉了东部的分行，1849 年以后议会接手，它成了王国的中央银行，同时照旧替商人存钱放款。2006 年克朗退出，定利率的权力交给联盟，银行只剩下监管和金库；商业部同年分开记账，次年上市。", en: "In 1704 the king, short of money for warships, gave the shipowners and silver merchants of Helmilinn a charter for a bank that took in bullion and issued paper notes bearing its badge. The Dike War cost it its branches in the east. After 1849 parliament took charge and it became the kingdom's central bank, while still taking deposits and lending to merchants as before. In 2006 the crown was withdrawn from circulation and the power to set interest rates passed to the Union, leaving the central bank with supervision and the vault; the commercial side was given separate books that year and floated the next."}
+  - id: org_kp91dt  # 劳达钢铁
+    names: {zh: "劳达钢铁", en: "Rauda Steel"}
+    short_names: {zh: "劳达", en: "Rauda"}
+    based: div_jxthx2
+    founded: 1868
+    color: "#C4501B"
+    company:
+      tier: large
+      sector: {zh: "特种钢", en: "Special steels"}
+      form: {zh: "上市公司", en: "Listed company"}
+      employees: 34000
+      hq_city: div_dhvzj5
+      sites: [poi_w18bxf]
+      chief: {title: {zh: "首席执行官", en: "Chief Executive"}, holder: {zh: "乌多·劳达宁", en: "Udo Raudanen"}}
+      products: {zh: "船板、低温钢和超导带材用的基带钢", en: "Ship plate, cryogenic steel and substrate strip for superconducting tape"}
+    notes:
+      zh: "劳达钢铁有两种顾客，一种按船买，一种按卷买。[[poi_w18bxf]]一年出二百六十万吨船板，十公里外的[[org_esnvbk]]收走大半，板子送到时还是热的，两家每天用同一张时刻表。另一种是给[[org_txg4pj]]轧的基带，薄得像纸，一年不过几千吨，利润却和半个船板车间相当，轧它的那条线设在城外，工人进门先换鞋。公司三万四千人，炉前只占一小部分，多数人在剪切中心、废钢场和铁路专用线上。废钢里有一样是老平台，拆下来的油气设施回炉，变成新船的底板，炉长会在板角打一个小小的井架。山那边的[[poi_56jsyq]]论公斤卖钢，瞧不起论吨卖的，劳达轧机里的轴承却只能向它买，采购员每次过山都先挨一顿奚落，再在订单上签字。改用氢气以后最怕停电，公司同电网签的合同厚过劳资协议。[[org_b43qnf]]的主席是从这里的炉前走出去的，谈工资时，董事会得先听他讲一遍当年的炉温。"
+      en: "Rauda Steel has two kinds of customer: those who buy by the ship and those who buy by the coil. [[poi_w18bxf]] turns out 2.6 million tonnes of ship plate a year, and more than half of it goes to [[org_esnvbk]] ten kilometres away; the plate arrives still hot, and the two firms run to a single daily timetable. The other product is the substrate strip it rolls for [[org_txg4pj]], thin as paper. It amounts to only a few thousand tonnes a year but earns as much as half the plate mill, and the line that rolls it stands outside the city, where workers change their shoes at the door. Of the 34,000 employees only a small part work at the furnaces; most are in cutting centres, scrapyards and on the works railway. Some of the scrap is old platforms: dismantled oil and gas gear is melted down and becomes the bottom plates of new ships, and the furnace master stamps a tiny derrick in the corner. Over the mountains [[poi_56jsyq]] sells its steel by the kilo and looks down on people who sell it by the tonne. Yet the bearings in Rauda's rolling mill can be had only from there, and Rauda's buyers cannot cross the mountains to sign an order without being teased first. Since the change to hydrogen a power cut has been the great fear, and the contract with the grid is thicker than the labour agreement. The president of [[org_b43qnf]] came from the furnaces here, so at pay talks the board must first hear him recall how hot they used to run."
+    history: {zh: "岬角的铁矿早就挖空，王家的炼炉却没有拆。1868 年，一位铸锚师傅的儿子带着六个合伙人租下它们，改烧进口矿石，几年后隔壁开挖船坞，船板从此不愁销路。二十世纪它建起焦炉和宽板轧机，成了全城第二大雇主。2041 年改用氢气炼铁，裁掉九百个岗位，没有推一个人出门，焦炉工都送去重新上学。", en: "The iron ore in the headland had long been worked out, but the royal furnaces had never been pulled down. In 1868 the son of an anchor-founder leased them with six partners and fed them on imported ore; a few years later digging began on a dock next door, and there was never again any trouble selling ship plate. In the twentieth century the company built coke ovens and a wide plate mill and became the second-largest employer in the city. In 2041 it went over to making iron with hydrogen. Nine hundred posts disappeared but nobody was shown the door: the coke-oven men were all sent back to school."}
+  - id: org_6afbrw  # 科斯基电力
+    names: {zh: "科斯基电力", en: "Koski Voima"}
+    short_names: {zh: "科斯基", en: "Koski"}
+    based: div_jxthx2
+    founded: 1921
+    color: "#1E7F8C"
+    company:
+      tier: large
+      sector: {zh: "水电", en: "Hydropower"}
+      form: {zh: "两百个市镇合股", en: "Owned jointly by two hundred municipalities"}
+      employees: 9000
+      owner: {zh: "两百个市、县和村镇，按 1921 年的人口分股，股份不得卖给私人", en: "Two hundred cities, counties and townships, with shares fixed by their population in 1921; none may be sold to a private owner"}
+      hq_city: div_g3gsr2
+      sites: [poi_5kvyxz]
+      chief: {title: {zh: "总经理", en: "Managing Director"}, holder: {zh: "海尔卡·维尔塔斯泰", en: "Helka Virtaste"}}
+      products: {zh: "水电、抽水蓄能和地方配电", en: "Hydropower, pumped storage and local distribution"}
+    notes:
+      zh: "科斯基电力的股东大会要租冰球馆来开：两百个市镇各派一人，小村的代表和大城的市长坐同样的塑料椅。股份按 1921 年的人口分，后来搬空的村子因此富得出奇，有一个只剩四十户的地方，分红抵掉全部地方税还有余，拿去给每家换了窗。分红不发现金，直接从居民的税单上扣，所以每年二月，[[div_jxthx2]]一半的人是从税单上知道去年雨水好不好的。公司最值钱的家当是[[poi_5kvyxz]]，夜里低价买进[[org_e0qxed]]用不完的电，把水抽上山，白天再放下来卖，两家都说自己让了步。老磨坊村的后人持有一份单独的水库股，那是 1964 年搬迁时换来的，他们开会时坐第一排。同在库宁梅克的[[org_r0wz74]]归国家管，办公楼隔一条街，午饭时两边的工程师在同一家馆子里交换水位，然后各自回去报价。想拆公司上市的人出过三回，每回都败在同一个问题上：那税谁来交。"
+      en: "Koski Voima has to hire an ice-hockey hall for its general meeting. Two hundred municipalities send one delegate each, and the delegate from a hamlet sits on the same plastic chair as the mayor of a city. Shares were allotted by the population of 1921, so villages that have since emptied are astonishingly rich: one place of forty households found its dividend covered all its local taxes with something over, and spent the rest on new windows for everybody. The dividend is not paid in cash but taken straight off residents' tax bills, which is how, each February, half of [[div_jxthx2]] learns whether last year was a wet one. The company's most valuable property is [[poi_5kvyxz]]: at night it buys cheaply the power that [[org_e0qxed]] cannot use, pumps water up the mountain, and by day lets it down again and sells the current, and each firm says it is the one that gave way. The descendants of the people of Old Mill hold a separate block of reservoir shares, granted when they were moved in 1964, and sit in the front row. [[org_r0wz74]], also in Kuninmäk, belongs to the state. Its offices are across the street, and at lunchtime engineers from both sides swap reservoir levels in the same restaurant, then go back and put in rival bids. Three times someone has proposed breaking the company up and floating it, and three times the plan has failed on the same question: then who will pay the tax?"
+    history: {zh: "1921 年，二十三个用不起电的乡镇凑钱买下一座破产的磨坊电站，讲好谁也不许把股份卖给私人。此后别的地方带着自己的急流和债务陆续加入，到 1950 年代凑满两百家，从此不再收新股东。1964 年在星峡湾东面的山里蓄水，迁走一个村子。[[poi_qvb4rk]] 2031 年并网以后，那里的电站改为夜抽昼放，公司第一次开始买电。", en: "In 1921 twenty-three townships too poor to pay for electricity clubbed together to buy the power station of a bankrupt mill, and agreed that nobody should ever sell a share to a private owner. Other places joined in turn, bringing their rapids and their debts, until in the 1950s there were two hundred and the list was closed. In 1964 the company flooded a valley in the mountains east of Star Fjord and moved a village out of it. After [[poi_qvb4rk]] joined the grid in 2031 the stations there were switched to pumping by night and generating by day, and for the first time the company began to buy power."}
+  - id: org_v2ps4g  # 马亚凯拉航运
+    names: {zh: "马亚凯拉航运", en: "Majakela Lines"}
+    short_names: {zh: "马亚凯拉", en: "Majakela"}
+    based: div_jxthx2
+    founded: 1883
+    color: "#D9822B"
+    company:
+      tier: large
+      sector: {zh: "航运", en: "Shipping"}
+      form: {zh: "上市公司，创始家族控股", en: "Listed company controlled by the founding family"}
+      employees: 26000
+      owner: {zh: "马亚凯拉家族持有五成二的表决权", en: "The Majakela family holds fifty-two per cent of the votes"}
+      hq_city: div_qy0dwq
+      chief: {title: {zh: "董事长", en: "Chairman"}, holder: {zh: "埃里克·马亚凯拉", en: "Eerik Majakela"}}
+      products: {zh: "破冰货船、冰级散货船和北方航道的定期班轮", en: "Icebreaking freighters, ice-class bulk carriers and scheduled services on the northern route"}
+    notes:
+      zh: "别家的货轮冬天跟在破冰船后面排队，马亚凯拉的船自己破冰，船头厚得像铁砧，船壳漆成橙色，为的是在雪里好找。北方航道一月照样有它的班期，运费是夏天的三倍，晚到一天退一成，十年里退过六次。船多半由[[org_esnvbk]]造，主机是[[org_qq6ga3]]的；往北走以前在[[div_grckrb]]加氢、换船员，每人领一副[[poi_xf66ax]]的手套，丢了一只要自己写信去配。家族立过一条规矩：想进董事会的子孙得先在船上过两个冬天，其中一个在机舱，现任董事长的弟弟只过了一个，如今管食堂。公司不肯像别的船东那样改挂法尔肯诺德的旗，说挂那面旗的船有一大半没见过冰，工会为此少罢过几次工。常有人问[[per_w4h7yd]]是不是他家的人，两边都说不是，只是祖上都住在灯塔边。她主张加息那年，梅里内姆的船东写歌嘲笑她，副歌据说就出自这家公司的圣诞晚会。"
+      en: "In winter other firms' freighters queue behind an icebreaker. Majakela's break their own way, with bows as thick as an anvil and hulls painted orange so as to be easy to find in snow. Its northern sailings keep to the timetable even in January, at three times the summer rate, with a tenth refunded for each day late; it has had to refund six times in ten years. Most of the ships are built by [[org_esnvbk]] and have engines by [[org_qq6ga3]]. Before heading north they take on hydrogen and change crews at [[div_grckrb]], where every hand is issued with a pair of gloves from [[poi_xf66ax]] and must write in for a replacement if one is lost. The family has a rule that any descendant who wants a seat on the board must first spend two winters at sea, one of them in the engine room. The present chairman's brother managed only one, and now runs the canteens. Unlike other owners the company will not move its ships to the flag of Valkenoord, saying that most of the vessels under it have never seen ice, and the unions have struck a few times fewer on that account. People often ask whether [[per_w4h7yd]] is one of the family. Both sides say not; it is only that their forebears all lived beside a lighthouse. In the year she argued for higher interest rates the shipowners of Merinem wrote a song making fun of her, and the chorus is said to come from this company's Christmas party."
+    history: {zh: "[[div_qy0dwq]]的领航员尤霍·马亚凯拉 1883 年用一条旧捕鲸船运盐和鱼，专走别人歇冬的月份。二十世纪初公司上市，家族留下过半的表决权。1970 年代它订了第一条不靠破冰船开路的货轮，下水后有人笑它像熨斗，这个绰号后来成了船型的名字。2030 年代起船队改烧氢，北方航道从此全年开班。", en: "In 1883 Juho Majakela, a pilot at [[div_qy0dwq]], began carrying salt and fish in an old whaler, sailing in the very months when others laid up for the winter. The company was floated early in the twentieth century, the family keeping more than half the votes. In the 1970s it ordered its first freighter that needed no icebreaker ahead of it. When it was launched people laughed that it looked like a flat-iron, and the nickname later became the name of the class. In the 2030s the fleet began changing over to hydrogen, and since then the northern service has run all year round."}
+  - id: org_124zpy  # 皮赫拉保险
+    names: {zh: "皮赫拉保险", en: "Pihla Insurance"}
+    short_names: {zh: "皮赫拉", en: "Pihla"}
+    based: div_jxthx2
+    founded: 1898
+    color: "#A8322D"
+    company:
+      tier: large
+      sector: {zh: "保险与养老金", en: "Insurance and pensions"}
+      form: {zh: "互助制，归投保人所有", en: "Mutual society owned by its policyholders"}
+      employees: 21000
+      owner: {zh: "全体投保人；一人一票，选出一百二十名代表", en: "All its policyholders, who elect 120 delegates on the principle of one member, one vote"}
+      hq_city: div_0sx030
+      chief: {title: {zh: "总经理", en: "Managing Director"}, holder: {zh: "萨拉·约盖莱宁", en: "Saara Jogelainen"}}
+      products: {zh: "职业养老金、人寿、住房和农林保险", en: "Occupational pensions, and life, home, farm and forest insurance"}
+    notes:
+      zh: "王国的养老金分两层，基本的一份由[[bld_4mqfc8]]发，另一份按工资攒的职业养老金几乎全在皮赫拉手里，所以每个上过班的人都是它的主人，多数人到了六十岁才想起这件事。公司没有股票，投保人四年选一次代表，一人一票，投票率常年只有一成多，2045 年要改算法那次却到了七成。钱投得很稳，[[org_esnvbk]]的第一大股东就是它，船厂罢工时，它一边替罢工的焊工管养老金，一边替他们的养老金亏钱。算错账在这里是大事，多扣或少付的钱要加一成补回去，这一成从算错的那个部门的圣诞晚会经费里出，所以晚会的菜年年不一样。[[bld_h90tmb]]建成以后，派人去测摇晃的也是它，测量员没有留下吃午饭，保单却签了。每个新投保的家庭会收到一棵花楸树苗，这是创始人的姓，也是国花；住公寓的人没处种，苗圃就在城外替他们种着，牌子上写名字，退休那天可以去摘果子。"
+      en: "Pensions in the kingdom come in two layers. The basic one is paid by [[bld_4mqfc8]]; the other, saved up out of wages through an occupational scheme, is almost entirely in Pihla's hands, so that everyone who has ever had a job is one of its owners, though most remember it only at sixty. The society has no shares. Policyholders elect delegates every four years, one member, one vote. Turnout is usually little over a tenth, but in 2045, when the formula was to be changed, it reached seventy per cent. The money is cautiously invested. Pihla is the largest shareholder in [[org_esnvbk]], and when the yard is on strike it looks after the welders' pensions with one hand and loses money for those same pensions with the other. A wrong sum is a serious matter here. Anyone overcharged or underpaid gets the money back with a tenth added, and the tenth comes out of the Christmas party fund of the department that made the mistake, so the food at the party varies a good deal from year to year. It was Pihla, too, that sent someone to measure the sway of [[bld_h90tmb]] when it was finished; the surveyor did not stay for lunch, but the policy was signed. Every newly insured household is sent a rowan sapling, the rowan being both the founder's name and the national flower. People in flats have nowhere to plant one, so a nursery outside the city grows it for them under a label with their name, and on the day they retire they may go and pick the berries."
+    history: {zh: "1898 年初，三条渔船一夜没有回来，女教师希尔雅·皮赫拉挨家收钱，替十九个寡妇凑出第一笔抚恤，当年春天正式登记成互助会。大罢工以后工会把会员的储金交给它管，二十世纪中期，全国工资协议又把职业养老金定为人人都有，它从此有了全国的账本。2036 年两家小养老金会并了进来。", en: "One night early in 1898 three fishing boats failed to come home. A schoolteacher, Hilja Pihla, went from door to door and collected the first relief money for nineteen widows, and had the mutual society registered that spring. After the great strike the unions handed it their members' savings to look after. In the middle of the twentieth century the national wage agreement made occupational pensions universal, and from then on it kept the whole country's accounts. Two smaller pension societies merged with it in 2036."}
+  - id: org_ex3qpa  # 尤雷拉林业
+    names: {zh: "尤雷拉林业", en: "Juurela Forest Industries"}
+    short_names: {zh: "尤雷拉", en: "Juurela"}
+    based: div_jxthx2
+    founded: 1889
+    color: "#2F6B3A"
+    company:
+      tier: large
+      sector: {zh: "林业与纸浆", en: "Forestry and pulp"}
+      form: {zh: "上市公司，林农合作社持股两成", en: "Listed company; the forest owners' co-operatives hold twenty per cent"}
+      employees: 29000
+      hq_city: div_g3gsr2
+      sites: [poi_wpf947]
+      chief: {title: {zh: "首席执行官", en: "Chief Executive"}, holder: {zh: "桑泰里·梅特塞拉", en: "Santeri Metsela"}}
+      products: {zh: "纸浆、包装膜、锯材和建筑板材", en: "Pulp, packaging film, sawn timber and building boards"}
+    notes:
+      zh: "尤雷拉自己的林子不多，它靠的是几万户林农，每家一条长条地，树龄、朝向和脾气都不一样。收购员因此是公司最要紧的人，要会看树，也要会喝咖啡，合同在厨房桌上签，签完还得陪主人去林子里认一遍边界。最小的一处厂子是[[poi_wpf947]]，三百人，论产值可以不提，公司年报却总拿它当封面，因为王家歌剧院墙上的板子是它做的。大头在湖区：[[div_b1wmfw]]的报纸生意没有了，公司关掉一座纸厂，另一座改做包装膜和衣料，老工人说纸浆还是那锅纸浆，只是不再印坏消息。股东大会上林农坐左边，基金经理坐右边，前者嫌木价低，后者嫌木价高，董事长念报告时两边轮流叹气。甲虫近年往北来，公司抢着收病树，木价跌了四成，它答应按旧价再收两年，股票那天跌了，林农送来一车蘑菇。[[org_b43qnf]]的森林与造纸工会有个惯例，每关一条生产线，就在厂门口种一棵云杉，由最后一班的工头培土。"
+      en: "Juurela owns little forest of its own. It depends on tens of thousands of small owners, each with one long strip of land and with trees of a different age, aspect and temper. Its buyers are therefore the people who matter most: they must know timber and be able to drink coffee, for contracts are signed at the kitchen table, after which the owner has to be accompanied into the woods to go over the boundaries once more. The smallest of its works is [[poi_wpf947]], with three hundred people. Its output hardly signifies, yet it is always on the cover of the annual report, because the panels on the walls of the Royal Opera were made there. The bulk of the business is in the lakes. When the newsprint trade at [[div_b1wmfw]] died the company closed one paper mill and turned another over to packaging film and textiles; the old hands say it is the same vat of pulp, only it no longer prints bad news. At the general meeting forest owners sit on the left and fund managers on the right. The first complain that timber is too cheap and the second that it is too dear, and they sigh by turns while the report is read. In recent years beetles have been spreading north, and in the rush to buy up diseased trees the price of timber has fallen by two fifths. The company promised to go on paying the old price for two years more; its shares fell that day, and the forest owners sent a cartload of mushrooms. The forest and paper workers of [[org_b43qnf]] have a custom that whenever a production line is closed a spruce is planted at the gate, and the foreman of the last shift treads in the earth."
+    history: {zh: "1889 年，木材商奥古斯特·尤雷拉在[[div_g3gsr2]]开了收购站，把山这边的原木卖给山那边的船厂，十年后进到湖区造纸。二十世纪它一路买下锯木厂，全岛的报纸有一段时间多半用它的纸。1970 年代家族卖掉股份，公司上市。2030 年代没人买报纸了，它关掉一座纸厂，改做包装膜，又往建筑板材上投钱。", en: "In 1889 the timber merchant August Juurela opened a buying station at [[div_g3gsr2]] and sold logs from this side of the mountains to the shipyards on the other; ten years later he went into papermaking in the lakes. Through the twentieth century the company bought up one sawmill after another, and for a time most of the island's newspapers were printed on its paper. The family sold its shares in the 1970s and the company was floated. In the 2030s, when nobody bought newspapers any more, it closed one paper mill, went over to packaging film, and put its money into building boards."}
+  - id: org_9p1zcx  # 凯斯莱矿业
+    names: {zh: "凯斯莱矿业", en: "Kaisle Mining"}
+    short_names: {zh: "凯斯莱", en: "Kaisle"}
+    based: div_jxthx2
+    founded: 1912
+    color: "#6B4A3A"
+    company:
+      tier: large
+      sector: {zh: "采矿", en: "Mining"}
+      form: {zh: "国有企业，归工业与贸易部", en: "State-owned, under the Ministry of Industry and Trade"}
+      employees: 17000
+      owner: {zh: "韦拉马王国", en: "The Kingdom of Vellamaa"}
+      hq_city: div_dhvzj5
+      chief: {title: {zh: "总经理", en: "Managing Director"}, holder: {zh: "塔皮奥·图利萨尔姆", en: "Tapio Tuulisalm"}}
+      products: {zh: "铁矿砂、铅锌、钨、铌和其他稀有金属", en: "Iron ore, lead and zinc, tungsten, niobium and other rare metals"}
+    notes:
+      zh: "凯斯莱的矿都在山里，总部却在海边，因为当年管矿的是海军。铁矿砂从山地坐火车下来，一半往东南去了[[poi_56jsyq]]，一半运到西海岸装驳船，送给[[org_kp91dt]]，不够的再从外国买。铁矿养人，赚钱的是另外几样：[[div_jwfnsr]]的钨和铌一年装不满几列车，聚变装置和特种钢厂却离不了；价钱由利赫特费尔德的买家报，矿工的奖金于是跟着芯片走，食堂的黑板上写着当天的铌价和当天的汤。眼下最难办的是[[div_znvmxj]]那座新矿，公司说能带来九百个工作，保护区的人说山坡属于雷鸟；中微子实验室全天都在等粒子，要求爆破避开他们，两边谈到现在只谈妥了节假日。它是国有企业，利润上缴，井口关不关却要议会点头，所以有两座早该停的矿还开着，各有一位当地议员。井下的矿灯编号跟人走一辈子，退休时带回家，挂在屋檐下，家里有人下井才点。"
+      en: "Kaisle's mines are in the mountains and its head office is by the sea, because in the early days it was the navy that ran them. Iron ore comes down from the hills by train. Half goes south-east to [[poi_56jsyq]] and half to the west coast, where it is loaded on barges for [[org_kp91dt]]; whatever is lacking has to be bought abroad. Iron gives the jobs, but the money is in other things. The tungsten and niobium of [[div_jwfnsr]] fill only a few trains a year, yet fusion plants and special-steel makers cannot do without them. The price is set by buyers in Lichtveld, so miners' bonuses follow the chip trade, and the canteen blackboard shows the day's niobium price beside the day's soup. The hardest question at present is the new mine at [[div_znvmxj]]. The company promises nine hundred jobs, and the friends of the reserve say the slope belongs to the ptarmigan; the neutrino laboratory, which waits for its particles round the clock, wants no blasting while it waits, and so far the two have managed to agree only on public holidays. As a state enterprise Kaisle hands over its profits, but closing a shaft needs parliament's consent, and two mines that should have shut long ago are still open, each with a local member to speak for it. A miner keeps the same lamp number for a whole working life and takes the lamp home on retirement, to hang under the eaves and be lit only when someone in the family is underground."
+    history: {zh: "1912 年，海军担心造舰的铁要看外国脸色，出钱在库拉山脉东坡的凯斯莱谷开矿，总部设在[[div_dhvzj5]]的船坞旁边，两次改组以后归了工业部。1950 年代起它接管霍贝梅克一带的老矿，1998 年关掉银矿的主脉，转去采铅锌和稀有金属。2031 年聚变并网，铌的价钱翻了三倍，公司还清了四十年的旧债。", en: "In 1912 the navy, uneasy at depending on foreigners for the iron in its ships, paid for a mine in the Kaisle valley on the eastern slope of the Kuura Mountains and put the head office beside the docks at [[div_dhvzj5]]; after two reorganisations it passed to the Ministry of Industry. From the 1950s it took over the old mines around Hobemäk, and in 1998 it closed the main silver lode there and turned to lead, zinc and rare metals. When fusion power joined the grid in 2031 the price of niobium trebled, and the company paid off forty years of debt."}
+  - id: org_txg4pj  # 星峡湾超导
+    names: {zh: "星峡湾超导", en: "Starfjord Superconductors"}
+    short_names: {zh: "星峡湾", en: "Starfjord"}
+    based: div_jxthx2
+    founded: 2006
+    color: "#3D5AA8"
+    company:
+      tier: large
+      sector: {zh: "超导材料", en: "Superconducting materials"}
+      form: {zh: "上市公司，母公司控股", en: "Listed company controlled by its parent"}
+      employees: 14000
+      owner: {zh: "泰赫蒂能源持股五成五；主权基金持股一成", en: "Tähti Energia holds fifty-five per cent and the Sovereign Fund ten"}
+      parent: org_e0qxed
+      hq_city: div_m2yg3f
+      sites: [poi_vdcj2d]
+      chief: {title: {zh: "首席执行官", en: "Chief Executive"}, holder: {zh: "文拉·库拉拉", en: "Venla Kuurala"}}
+      products: {zh: "超导带材和线缆，用在聚变线圈、磁悬浮、医院扫描仪和船用电机上", en: "Superconducting tape and cable for fusion coils, maglev lines, hospital scanners and ship motors"}
+    notes:
+      zh: "星峡湾超导的货按公里卖，验货按厘米验，十二公里长的一卷断了一处，整卷就成了废品，剪成书签送给参观的学生。拉线的[[poi_vdcj2d]]有四千二百人，其余近一万人做绕线、低温设备和现场安装，常年跟着磁悬浮工地和医院跑。最大的客户是母公司[[org_e0qxed]]，二号机组停工以后，订好的带材在仓库里占了三排架子，董事会里母公司的人不好意思催，独立董事替他们催。全套配方只有六个人知道，按规定不能同乘一趟火车，也不能同时休假，公司因此养着一位专门排行程的秘书，她不知道配方，却知道这六个人什么时候想见谁。主权基金出钱在这里扶持超导芯片，斯特罗姆兰说是补贴，联盟的审查官每年春天来查账，公司索性给他留了一张固定的办公桌，抽屉里备着薄荷糖。基带钢由[[org_kp91dt]]供应，两家的质检员通了十五年信，去年才头一次见面，见面后谈的还是表面粗糙度。"
+      en: "Starfjord Superconductors sells by the kilometre and inspects by the centimetre. A reel is twelve kilometres long, and if it breaks in one place the whole of it is scrap, to be cut up into bookmarks for visiting schoolchildren. [[poi_vdcj2d]], where the tape is drawn, has 4,200 workers; the other ten thousand or so wind coils, build cryogenic plant and install it, following maglev sites and hospitals about all year. The largest customer is the parent company, [[org_e0qxed]]. Since work stopped on the second reactor the tape ordered for it has filled three rows of shelving in the warehouse; the parent's people on the board are too embarrassed to press for collection, so the independent directors do it for them. Only six people know the whole recipe. They are forbidden to travel by the same train or to take their holidays together, and the company employs a secretary just to arrange their movements, who does not know the recipe but does know which of the six is hoping to run into whom. The Sovereign Fund pays for work on superconducting chips here. Stroomland calls that a subsidy, and a Union auditor comes every spring to go through the books; the company has given up and assigned him a permanent desk, with peppermints in the drawer. The substrate steel comes from [[org_kp91dt]]. The two firms' inspectors corresponded for fifteen years before they met for the first time last year, when they went on talking about surface roughness."
+    history: {zh: "2006 年，王家理工学院的一位讲师带着三个学生到[[div_m2yg3f]]，租下鲱鱼加工厂的冷库做超导带材，头一年只拉出四十米合格品。2019 年被[[org_e0qxed]]买下，搬进城北的新厂，为一号机组供线圈。机组并网后订单从四面八方来，2034 年公司在母公司控股之下单独上市，募来的钱全用在第二车间上。", en: "In 2006 a lecturer from the Royal Institute of Technology came to [[div_m2yg3f]] with three students and rented the cold store of a herring factory to make superconducting tape; the first year yielded forty metres fit for use. In 2019 [[org_e0qxed]] bought the firm and moved it into a new works north of the city to supply the coils for the first reactor. Once that was on the grid orders came from every side, and in 2034 the company was floated separately, with the parent keeping control; all the money raised went into a second workshop."}
+  - id: org_wh2zz5  # 卡亚卡宁海工
+    names: {zh: "卡亚卡宁海工", en: "Kajakanen Offshore"}
+    short_names: {zh: "卡亚卡宁", en: "Kajakanen"}
+    based: div_jxthx2
+    founded: 1976
+    color: "#F2B705"
+    company:
+      tier: large
+      sector: {zh: "海洋工程", en: "Marine engineering"}
+      form: {zh: "上市公司，创始家族持股两成", en: "Listed company; the founding family holds twenty per cent"}
+      employees: 23000
+      hq_city: div_qy0dwq
+      operates_in: [div_xrstms, div_a78y7e]
+      chief: {title: {zh: "董事长", en: "Chairman"}, holder: {zh: "亨里·卡亚卡宁", en: "Henri Kajakanen"}}
+      products: {zh: "海上风机基础、海底电缆敷设和旧平台拆除", en: "Foundations for offshore wind turbines, submarine cable-laying and the removal of old platforms"}
+    notes:
+      zh: "卡亚卡宁的活有一半在水面以下，验收时客户只能看录像，所以公司最出名的部门是摄像组。它给风机打桩、放基础，从[[poi_s0cdps]]装船，卡里群岛外面的桩有不少是它打的；另一半生意是敷缆，[[poi_8c3wr4]]把海缆盘进船舱，后面几千公里归它的船去放，船速比人走路还慢，船员在甲板上种番茄。放电缆最怕渔船，公司在每个渔港养着一位联络员，多半是退休船长，工作是喝酒和画线，画在海图上的那种。风大时全公司停下来等，[[div_qy0dwq]]的港口广播报六米浪，酒馆里就坐满穿黄色工装的人，等风的日子照付七成工资，这是工会用两次罢工换来的。它拆旧平台，也替采矿公司放管子，自己不挖海底，[[org_02a3qk]]仍买了一股它的股票，好每年在股东大会上发言五分钟，董事长每次都给他们留第一个。同对岸的[[org_6ksfyz]]抢了三十年标，两家共用一条起重船，谁中标谁先用。"
+      en: "Half of Kajakanen's work lies under water, where a client can inspect it only on film, and so the best-known department in the company is the camera crew. It drives piles and sets foundations for wind turbines, loading at [[poi_s0cdps]]; a good many of those off the Kari Isles are its work. The other half of the business is cable. [[poi_8c3wr4]] coils the cable into the hold, and the thousands of kilometres after that are for Kajakanen's ships, which pay it out at less than walking pace while the crew grow tomatoes on deck. What a cable-layer fears most is fishing boats, and in every fishing port the company keeps a liaison officer, usually a retired skipper, whose job is to drink with people and draw lines, on charts. In a gale the whole firm stops to wait. When the harbour broadcast at [[div_qy0dwq]] gives six-metre waves the pubs fill with people in yellow overalls, on seventy per cent of their wages, a right the union won with two strikes. The company takes down old platforms and lays pipes for mining firms but does not dig up the seabed itself. [[org_02a3qk]] has bought one share all the same, so as to speak for five minutes at each annual meeting, and the chairman always calls on it first. It has been bidding against [[org_6ksfyz]] across the water for thirty years; the two share one crane ship, and whoever wins the contract has first use of it."
+    history: {zh: "1976 年，潜水员奥拉维·卡亚卡宁用一条旧拖网船替石油公司割缆绳、找掉下海的扳手。三年后油田投产，他有了四十名潜水员，此后二十年替平台装导管架、铺油管。油气收尾时公司裁掉三分之一的人，靠拆平台撑住；2022 年[[poi_s0cdps]]开港，它把打导管架的锤子改来打风机的桩，几年后又买下两条敷缆船。", en: "In 1976 the diver Olavi Kajakanen began cutting cables and finding dropped spanners for the oil companies from an old trawler. When the oilfields came on stream three years later he had forty divers, and for the next twenty years the firm set platform jackets and laid oil pipes. As oil and gas wound down it let a third of its people go and kept afloat by dismantling platforms. When [[poi_s0cdps]] opened in 2022 it took the hammers it had used on jackets and turned them on the piles of wind turbines, and a few years later it bought two cable ships."}
+  - id: org_v3nxex  # 韦拉马王家邮政储蓄
+    names: {zh: "韦拉马王家邮政储蓄", en: "Royal Postal Savings of Vellamaa"}
+    short_names: {zh: "邮政储蓄", en: "Postal Savings"}
+    based: div_jxthx2
+    founded: 1886
+    color: "#8E1B3A"
+    company:
+      tier: large
+      sector: {zh: "银行", en: "Banking"}
+      form: {zh: "国有银行，存款由王国担保", en: "State bank, with deposits guaranteed by the kingdom"}
+      employees: 18000
+      owner: {zh: "韦拉马王国", en: "The Kingdom of Vellamaa"}
+      hq_city: div_0sx030
+      chief: {title: {zh: "行长", en: "President"}, holder: {zh: "利纳·拉海拉", en: "Liina Lahela"}}
+      products: {zh: "储蓄、汇款、住房贷款和小额贷款", en: "Savings, money transfers, home loans and small loans"}
+    notes:
+      zh: "邮政储蓄没有一家自己的分行，每个邮局的第三个窗口就是它。渔村、林场和外岛上，别的银行早已撤走，法律却规定离最近的柜台不得超过一小时路程，风停渡轮的日子不算。柜员大多兼着送信，知道谁家盖船屋、谁家儿子要结婚，贷款审查表上有一栏「本局意见」，常常比信用分管用，坏账多年来是全国最低的。每个新生儿名下有一本存折，王室存进第一笔二十马克，封面印着女王的签名；孩子满十八岁那天可以取，多数人忘了，有一位退休木匠六十二岁才来取，柜员替他把利息算到分。大企业的生意归[[org_ywd25x]]，它从不去争，倒是[[org_smfj4a]]年年来争，要它别关窗口。监管它的也是那座楼里的人，行长[[per_w4h7yd]]的母亲当过汇款窗口的柜员，检查报告因此写得格外严。每年发养老金那天，邮局多煮一壶咖啡，排队的老人不急着轮到自己。"
+      en: "Postal Savings has not one branch of its own; it is the third window in every post office. Other banks have long since left the fishing villages, forest settlements and outer islands, but by law nobody may live more than an hour from one of its counters, not counting days when the wind stops the ferry. Most of its tellers also deliver the letters. They know who is building a boathouse and whose son is getting married, and the box on the loan form headed ‘Opinion of this office’ often counts for more than the credit score. Its bad debts have for years been the lowest in the country. Every newborn child has a savings book with the queen's signature on the cover and a first deposit of twenty marks from the royal house. The money may be drawn at eighteen, but most people forget; one retired carpenter came in for his at sixty-two, and the teller worked out the interest to the last penny. Big business belongs to [[org_ywd25x]] and Postal Savings has never competed for it. The one that does come to fight, every year, is [[org_smfj4a]], which wants no window closed. It is supervised from that same bank's building. The governor there, [[per_w4h7yd]], is the daughter of a woman who worked at a money-order window, and the inspection reports are all the stricter for it. On pension day each post office brews an extra pot of coffee, and the old people in the queue are in no hurry to reach the front."
+    history: {zh: "1886 年，议会见渔民把钱缝在褥子里，沉一条船就沉一家的积蓄，便准邮局收存款，最低一枚硬币，王室同意借出「王家」二字。二十世纪它把存款借给住房合作社，盖起了大半个郊区。2006 年换马克，邮递员背着新钞去了外岛。2030 年一家储蓄银行被监管关闭，储户一夜之间转到它名下，存款一分没少。", en: "In 1886 parliament, seeing that fishermen sewed their money into their mattresses and that a boat going down could take a family's savings with it, allowed post offices to accept deposits, from a single coin upwards, and the royal house agreed to lend the word ‘Royal’. In the twentieth century the bank lent its deposits to housing co-operatives and built the greater part of the suburbs. When the mark came in in 2006, postmen carried the new notes out to the islands on their backs. In 2030 the regulator closed a savings bank, and its customers were moved to Postal Savings overnight without losing a penny."}
+  - id: org_r0wz74  # 北光水电
+    names: {zh: "北光水电", en: "Pohjanvalo Hydro"}
+    short_names: {zh: "北光", en: "Pohjanvalo"}
+    based: div_jxthx2
+    founded: 1936
+    color: "#2E8B6F"
+    company:
+      tier: large
+      sector: {zh: "水力发电", en: "Hydroelectric power"}
+      form: {zh: "国有企业，归能源与气候部", en: "State-owned, under the Ministry of Energy and Climate"}
+      employees: 12000
+      owner: {zh: "韦拉马王国", en: "The Kingdom of Vellamaa"}
+      hq_city: div_g3gsr2
+      sites: [poi_mwsf74]
+      chief: {title: {zh: "总经理", en: "Managing Director"}, holder: {zh: "马格努斯·卡莫斯梅茨", en: "Magnus Kaamosmets"}}
+      products: {zh: "水电，供给铝厂、北岸城市和联盟电网", en: "Hydropower for the aluminium works, the northern cities and the Union grid"}
+    notes:
+      zh: "北光水电管着北部几条大河上的梯级电站，同一股水从雪线到海边要发七八次电，值班员说送水就像递一只碗，上一级洒了，下一级就要饿肚子。总部设在南面的库宁梅克，因为筹建处的人不肯搬去北岸，北岸的人至今拿这件事开玩笑，每次开会都给他们寄厚袜子。水多半来自[[nat_gwy637]]和周围的雪原，冰化得快，近年发的电比计划多，公司把多出来的利润单独记一本账，封面写着「借来的」，预备三十年以后河水变瘦时用。最大的主顾是[[poi_zgsxws]]，隧道里的老电站供它六成，剩下的四成由北光补上，合同几时到期，[[bld_ehcgm6]]比两家都紧张。它是国家的，电价归部里批，不能像对街的[[org_6afbrw]]那样把利润发给市镇，北岸的县长们因此每年写同一封信：水是我们的，灯是你们的。各站之间有一条内部电话线，冬天大雪封路时，值班员用它下棋，最长的一盘下了两个月。"
+      en: "Pohjanvalo Hydro runs the stepped power stations on the big rivers of the north, where the same water generates seven or eight times between the snowline and the sea. The operators say that passing it on is like handing down a bowl: if the one above spills, the one below goes hungry. The head office is in the south, in Kuninmäk, because the people who planned the company refused to move to the North Shore; the north still jokes about it, and posts them thick socks before every meeting. Most of the water comes from [[nat_gwy637]] and the snowfields around it. The ice is melting fast and output has lately run ahead of plan. The company enters the extra profit in a separate ledger with ‘Borrowed’ on the cover, to be used in thirty years' time when the rivers grow thin. Its largest customer is [[poi_zgsxws]]: an old station inside the mountain supplies six tenths of the works' power and Pohjanvalo makes up the other four, and [[bld_ehcgm6]] is more nervous than either of them about when the contract runs out. As the company is the state's, the ministry approves its prices, and it cannot hand its profits to the municipalities as [[org_6afbrw]] does across the street. So every year the county heads of the north write the same letter: the water is ours and the lights are yours. A private telephone line links the stations, and when snow closes the roads the operators play chess over it. The longest game lasted two months."
+    history: {zh: "1936 年，政府为正在筹建的铝厂找电，成立北光水电，第一座坝两年后与[[poi_zgsxws]]同时开工发电。1950 到 1970 年代，它在北部的河上一级接一级地筑坝，工人住过的木板房后来成了三个村子。1990 年代绿党和渔民拦下最后一座大坝，公司从此只换机组，不再占新的山谷。如今它最忙的部门是修鱼道的。", en: "In 1936 the government, looking for power for an aluminium works then being planned, founded Pohjanvalo Hydro, whose first dam began generating two years later, as [[poi_zgsxws]] opened. From the 1950s to the 1970s it built one dam above another on the northern rivers, and the workmen's plank huts became three villages. In the 1990s the Greens and the fishermen stopped the last of the big dams, and since then the company has replaced turbines and taken no new valleys. Its busiest department today is the one that builds fish ladders."}
+  - id: org_qq6ga3  # 塔梅佩尔德机械
+    names: {zh: "塔梅佩尔德机械", en: "Tammepeld Machinery"}
+    short_names: {zh: "塔梅佩尔德", en: "Tammepeld"}
+    based: div_jxthx2
+    founded: 1903
+    color: "#4A5A2A"
+    company:
+      tier: large
+      sector: {zh: "船用发动机与重型机械", en: "Marine engines and heavy machinery"}
+      form: {zh: "上市公司，创始家族基金会持股三成", en: "Listed company; the founding family's foundation holds thirty per cent"}
+      employees: 25000
+      hq_city: div_dhvzj5
+      operates_in: [div_nyb354, div_hpmerr]
+      chief: {title: {zh: "首席执行官", en: "Chief Executive"}, holder: {zh: "奥特·卡塔亚宁", en: "Ott Katajanen"}}
+      products: {zh: "船用氢发动机和柴油机、推进器、绞车和甲板机械", en: "Marine hydrogen and diesel engines, thrusters, winches and deck machinery"}
+    notes:
+      zh: "世界上的破冰船有一半装着塔梅佩尔德的发动机，公司的卖点从来不是省油，是撞上冰以后不熄火。总部和试车台在[[div_dhvzj5]]，总装厂却设在城外的海边，因为一台主机有三层楼高，市区的街转不过弯，造好了只能用驳船拖进[[poi_m8sqb9]]，再吊进船坞，同城的[[org_esnvbk]]一年要收几十台。出厂前每台机器都要「吃冰」：往负载上突然加一下，再加一下，连加三百次，试车工听声音签字。轴承向[[poi_5m48d9]]买，对方年年涨价，公司年年说要自己做，至今没有做。它在北冰洋领地和雷冯都有服务站，修理工冬天出门带两样东西，扳手和睡袋。[[poi_j1pfn0]]那条六十岁的「耐心」还用着它的老柴油机，这个型号早已停产，公司特意留下一位七十三岁的师傅，每年夏天坐火车去看它一次，零件照成本价算，他自己的车票从不报销，说那是探亲。工会同意机器人装配，条件是试车的耳朵必须是人的。"
+      en: "Half of the world's icebreakers have Tammepeld engines, and what sells them has never been economy but the fact that they do not stall on hitting ice. The head office and test beds are in [[div_dhvzj5]], but the assembly works is on the shore outside the city: a main engine is three storeys high and cannot get round the corners of the streets, so each finished one is brought by barge into [[poi_m8sqb9]] and lifted into the docks. [[org_esnvbk]], in the same city, takes several dozen a year. Before it leaves, every engine has to ‘eat ice’: the load is slammed on, and slammed on again, three hundred times over, and the tester signs for it by ear. The bearings are bought from [[poi_5m48d9]], which puts up its price every year; every year the company says it will make its own, and it has not done so yet. It has service stations in the Arctic Ocean Territory and in Revon, whose fitters never set out in winter without two things, a spanner and a sleeping bag. The sixty-year-old Patience at [[poi_j1pfn0]] still runs on one of its old diesels. The model went out of production long ago, but the company has kept on a craftsman of seventy-three who goes by train to look it over every summer. Parts are charged at cost; his own fare he never claims, since he calls it visiting family. The union accepted assembly by robot on condition that the ears on the test bed remain human."
+    history: {zh: "1903 年，船厂机修工卡雷尔·塔梅佩尔德辞了工，在岬角后面租一间铁匠铺，替渔船改装蒸汽机。他的第一台船用柴油机 1921 年装上海军的破冰船，撞冰时别的机器都停了，只有它还转，订单从此跟着冰走。家族后来把股份交给基金会，公司上市。2030 年代它造出烧氢的主机，老柴油机的零件仍旧供应。", en: "In 1903 Kaarel Tammepeld, a fitter at the shipyard, gave in his notice, rented a smithy behind the headland, and began converting steam engines for fishing boats. His first marine diesel went into a naval icebreaker in 1921. When it struck ice every other machine aboard stopped and that one kept turning, and orders have followed the ice ever since. The family later put its shares into a foundation, and the company was floated. In the 2030s it brought out a main engine that burns hydrogen, while continuing to supply parts for the old diesels."}

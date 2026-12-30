@@ -8120,8 +8120,25 @@ organizations:
   - id: org_sz3rtg
     names: {zh: 戈尔纳瓦矿业财团, en: Gornava Mining Consortium}
     short_names: {zh: 矿业财团, en: GMC}
-    org_type: business
+    org_type: company
     based: div_e4j47k
+    company:
+      tier: large
+      sector:
+        zh: 采矿与冶炼
+        en: Mining and smelting
+      form:
+        zh: 私人财团
+        en: Private consortium
+      employees: 40000
+      sites: [poi_rkps5c, poi_j130tx]
+      owner:
+        zh: 成员公司和省里的家族企业共同持股
+        en: Held jointly by its member companies and family firms of the province
+      hq_city: div_gx5jzj
+      products:
+        zh: 铁、铜、铅锌和电池金属的开采、冶炼与运输
+        en: Mining, smelting and transport of iron, copper, lead, zinc and battery metals
     leader:
       title: {zh: 总裁, en: Chief Executive}
       name: {zh: 拉德卡·费多维奇, en: Radka Fedovich}
@@ -8404,10 +8421,27 @@ organizations:
         Each Labour Day the federation holds a march in Kastra, the sector unions'' columns carrying their banners past the reviewing stand in front of the Presidential Palace, and President Lukash Dolinek himself presents gold gear badges to ''model workers''. Holders of the badge move up the queue for flats.'}
     history: {zh: 联合会的前身是独立战争时期港口和铁路工人的罢工委员会，建国后由各行业工会合并而成，曾有过几个与它并立的独立工会。祖国复兴党执政以后，联合会修改章程，把「支持国家复兴事业」写进宗旨，独立工会先后被并入或因「登记手续不全」而解散。, en: 'The federation grew out of the strike committees of port and railway workers in the war of independence and was formed after independence by merging the sector unions; for a time several independent unions stood beside it. After the Homeland Renewal Party came to power the federation rewrote its statutes to include ''support for the cause of national renewal'' among its aims, and the independent unions were merged into it or dissolved one by one for ''incomplete registration''.'}
   - id: org_1p86wb
-    names: {zh: 国家投资控股公司, en: State Investment Holding}
+    names: {zh: 卡斯特里亚国家投资控股公司, en: State Investment Holding of Kastria}
     short_names: {zh: 国投控股, en: State Holding}
-    org_type: business
+    org_type: company
     based: div_srn7wv
+    company:
+      tier: giant
+      sector:
+        zh: 国有资产：矿山、电力、银行、通信、港口、军工
+        en: 'State holdings: mines, power, banking, telecoms, ports and arms'
+      form:
+        zh: 国有
+        en: State-owned
+      employees: 200000
+      sites: [poi_tf413n]
+      owner:
+        zh: 卡斯特里亚国家，由财政部代表行使股东权利；董事长由经济和投资部长兼任
+        en: The state of Kastria, with the finance ministry exercising the shareholder's rights; the economy and investment minister chairs the board
+      hq_city: div_yej1sb
+      products:
+        zh: 港口、碾米、采矿、发电与电网、移动通信、银行、弹药、度假酒店的股份；人数含下属公司
+        en: Ports, rice milling, mining, power and the grid, mobile telephony, banking, ammunition and stakes in resort hotels; the headcount includes subsidiaries
     leader:
       title: {zh: 总裁, en: Chief Executive}
       name: {zh: 托马什·茹帕涅克, en: Tomash Zhupanek}
@@ -8651,8 +8685,26 @@ organizations:
   - id: org_f6k1yg
     names: {zh: 塞韦尔纳合作社联盟, en: Severnan Co-operative Union}
     short_names: {zh: 合作社联盟, en: Co-operative Union}
-    org_type: business
+    org_type: company
     based: div_a78y7e
+    company:
+      tier: giant
+      sector:
+        zh: 渔业、林业、零售、住房、银行和能源
+        en: Fishing, forestry, retail, housing, banking and energy
+      form:
+        zh: 合作社联盟
+        en: Union of co-operatives
+      employees: 120000
+      owner:
+        zh: 一千多家成员合作社，约二百万社员；各社一人一票选举理事会，盈余按社员的交易额返还
+        en: More than a thousand member co-operatives with some two million members; each elects its board by one member, one vote, and returns its surplus in proportion to members' dealings
+      hq_city: div_4wtt3s
+      sites:
+      - poi_s3zx4c
+      products:
+        zh: 鱼的收购和加工、林业、连锁超市、合作住房、银行和能源
+        en: Buying and processing fish, forestry, a supermarket chain, co-operative housing, banking and energy
     hq: poi_s3zx4c
     leader:
       title: {zh: 总干事, en: Director-General}
@@ -8940,8 +8992,26 @@ organizations:
   - id: org_qzrzhv
     names: {zh: 马罗瓦托铬镍联合企业, en: Marovato Chrome and Nickel Combine}
     short_names: {zh: 铬镍联合企业, en: Marovato Combine}
-    org_type: business
+    org_type: company
     based: div_cq4dgt
+    company:
+      tier: giant
+      sector:
+        zh: 采矿与冶炼
+        en: Mining and smelting
+      form:
+        zh: 国营
+        en: State enterprise
+      employees: 42000
+      owner:
+        zh: 国家，直接隶属矿业部
+        en: The state, directly under the Ministry of Mines
+      hq_city: div_cq4dgt
+      sites:
+      - poi_bg3kg7
+      products:
+        zh: 铬矿石、铬铁和镍锍，大部分铬镍卖给中国
+        en: Chrome ore, ferrochrome and nickel matte; most of it is sold to China
     leader:
       title: {zh: 总经理, en: Director-General}
       name: {zh: 马米蒂亚纳·翁贾贝, en: Mamitiana Onjabe}
@@ -9096,8 +9166,28 @@ organizations:
   - id: org_p6btwk
     names: {zh: 福罗纳钢铁与兵工联合体, en: Forona Steel and Arms Combine}
     short_names: {zh: 福罗纳联合体, en: Forona Combine}
-    org_type: business
+    org_type: company
     based: div_2xgnjq
+    company:
+      tier: giant
+      sector:
+        zh: 钢铁与军工
+        en: Steel and armaments
+      form:
+        zh: 国家所有
+        en: State-owned
+      employees: 60000
+      owner:
+        zh: 国家，直属国防部
+        en: The state, directly under the defence ministry
+      hq_city: div_2xgnjq
+      sites:
+      - poi_gjjw4m
+      - poi_xexd4c
+      - poi_y3xtbb
+      products:
+        zh: 铁矿石、钢材、自行火炮、装甲车外壳、迫击炮弹、轻武器和军用卡车
+        en: Iron ore, steel, self-propelled guns, armoured vehicle hulls, mortar bombs, small arms and military lorries
     leader:
       title: {zh: 总监, en: Director}
       name: {zh: 费特拉·埃里尼里亚纳, en: Fetra Heriniriana}
@@ -9174,8 +9264,24 @@ organizations:
   - id: org_kab0z4
     names: {zh: 鹿鸣瓷茶会馆, en: Luming Porcelain and Tea Guild}
     short_names: {zh: 瓷茶会馆, en: Luming Guild}
-    org_type: business
+    org_type: company
     based: div_k1g6r6
+    company:
+      tier: large
+      sector:
+        zh: 瓷器和茶叶贸易
+        en: Porcelain and tea trade
+      form:
+        zh: 商人行会，在户部登记
+        en: Merchants' guild registered with the Ministry of Revenue
+      employees: 9000
+      owner:
+        zh: 约三百家窑户、茶园主和商号；员工数含会员的雇工
+        en: About three hundred kiln owners, tea growers and trading houses; the staff figure includes members' workers
+      hq_city: div_k1g6r6
+      products:
+        zh: 青瓷和山茶，承办王朝瓷茶外销的大半
+        en: Celadon and hill tea; it handles more than half of the dynasty's porcelain and tea exports
     leader:
       title: {zh: 会首, en: Guild Master}
       name: {zh: 常宜室, en: Chang Yishi}
@@ -9200,8 +9306,29 @@ organizations:
   - id: org_c0t32v
     names: {zh: 贝洛瓦海湾控股, en: Belova Bay Holdings}
     short_names: {zh: 海湾控股, en: Bay Holdings}
-    org_type: business
+    org_type: company
     based: div_xfvevz
+    company:
+      tier: giant
+      sector:
+        zh: 银行、保险、港口、航运、地产、制糖与传媒
+        en: Banking, insurance, ports, shipping, property, sugar and media
+      form:
+        zh: 家族控股的股份公司
+        en: Joint-stock company controlled by one family
+      employees: 38000
+      owner:
+        zh: 董事长马赫里·兰德里亚的家族持有控股权，另有约二千四百名登记股东
+        en: The family of the chairman, Mahery Randria, holds control; there are some 2,400 registered shareholders
+      hq_city: div_xfvevz
+      sites:
+      - bld_6mw8xf
+      - poi_p0th8q
+      operates_in:
+      - div_r9whm0
+      products:
+        zh: 银行和保险、集装箱码头、船运、软件园、写字楼、蔗糖、海湾电视台
+        en: Banking and insurance, container terminals, shipping, a software park, offices, sugar and Bay Television
     leader:
       title: {zh: 董事长, en: Chair}
       name: {zh: 马赫里·兰德里亚, en: Mahery Randria}
@@ -9330,8 +9457,26 @@ organizations:
   - id: org_555brs
     names: {zh: 九氏族蓝宝石合作社, en: Nine Clans Sapphire Co-operative}
     short_names: {zh: 蓝宝石合作社, en: Sapphire Co-op}
-    org_type: business
+    org_type: company
     based: div_ht80hm
+    company:
+      tier: pillar
+      sector:
+        zh: 宝石开采
+        en: Gem mining
+      form:
+        zh: 氏族共有，合作社受托经营
+        en: Owned in common by the clans and worked in trust by the co-operative
+      employees: 6800
+      owner:
+        zh: 阿拉齐纳的九个氏族
+        en: The nine clans of Alatsina
+      hq_city: div_3jg5nn
+      sites:
+      - poi_p1mcrz
+      products:
+        zh: 蓝宝石原石和少量切磨宝石
+        en: Rough sapphires and a small number of cut stones
     leader:
       title: {zh: 总管, en: Steward}
       name: {zh: 宗博·伊特拉索阿, en: Zombo Itrasoa}
@@ -9460,8 +9605,26 @@ organizations:
   - id: org_zj0a7j
     names: {zh: 梅纳瓦利国家黄金公司, en: Menavaly National Gold Company}
     short_names: {zh: 国家黄金公司, en: National Gold}
-    org_type: business
+    org_type: company
     based: div_8p600p
+    company:
+      tier: large
+      sector:
+        zh: 黄金开采与冶炼
+        en: Gold mining and smelting
+      form:
+        zh: 军政府所有，由现役和退役军官经营
+        en: Owned by the military government and run by serving and retired officers
+      employees: 8000
+      owner:
+        zh: 名义上归矿业与能源部，实际由国家拯救委员会直接控制
+        en: Nominally the Ministry of Mines and Energy; in practice the National Salvation Committee
+      hq_city: div_8p600p
+      sites:
+      - poi_3asrf7
+      products:
+        zh: 金条和首饰坯料，估计年产约六吨
+        en: Bullion and jewellery blanks, an estimated six tonnes a year
     leader:
       title: {zh: 董事长, en: Chair}
       name: {zh: 里安乔·哈西卡, en: Rianjo Hasyka}
@@ -9486,8 +9649,27 @@ organizations:
   - id: org_3vhgz0
     names: {zh: 努西拉国家石油公司, en: Nusira National Petroleum Company}
     short_names: {zh: 国家石油公司, en: Nusira Petroleum}
-    org_type: business
+    org_type: company
     based: div_s55y1p
+    company:
+      tier: giant
+      sector:
+        zh: 石油与天然气、炼化、油轮运输
+        en: Oil and gas, refining and tankers
+      form:
+        zh: 国有，由王室掌管
+        en: State-owned and run by the royal house
+      employees: 14000
+      owner:
+        zh: 苏丹国全资；董事会由苏丹任命，王室成员和近亲占多数
+        en: Wholly owned by the sultanate; the Sultan appoints the board, on which the royal family and close relatives have a majority
+      hq_city: div_s55y1p
+      sites:
+      - bld_s0gev6
+      - poi_2xgyka
+      products:
+        zh: 群岛近海的原油和天然气，汽油、柴油和航空煤油，油轮运输
+        en: Crude oil and gas from the waters around the islands; petrol, diesel and jet fuel; tanker transport
     leader:
       title: {zh: 董事长, en: Chair}
       name: {zh: 赛义夫·本·哈米迪亲王, en: Prince Saif bin Hamidi}
@@ -9642,8 +9824,26 @@ organizations:
   - id: org_1ytbxz
     names: {zh: 安博维香草出口联合会, en: 'Ambovy Vanilla Exporters'' Union'}
     short_names: {zh: 香草出口联合会, en: Vanilla Exporters}
-    org_type: business
+    org_type: company
     based: div_3j9c24
+    company:
+      tier: pillar
+      sector:
+        zh: 香草贸易
+        en: Vanilla trade
+      form:
+        zh: 出口商联合会，理事会由「三家族」把持
+        en: Exporters' association whose council is held by the Three Families
+      employees: 7000
+      owner:
+        zh: 约一百四十家会员种植园和出口商；员工数含会员的雇工，秘书处只有约六十人
+        en: About a hundred and forty member plantations and exporters; the staff figure includes members' workers, and the secretariat has only about sixty people
+      hq_city: div_3j9c24
+      sites:
+      - bld_3r0b01
+      products:
+        zh: 香草荚的认证、分级和出口，年出口额约一亿二千万美元
+        en: Certification, grading and export of vanilla pods, worth about 120 million US dollars a year
     leader:
       title: {zh: 会长, en: President}
       name: {zh: 塔法扎拉·埃里亚瓦纳, en: Tafazara Heriavana}
@@ -9746,8 +9946,27 @@ organizations:
   - id: org_67szwe
     names: {zh: 萨拉卡海角娱乐公司, en: Saraka Cape Leisure Company}
     short_names: {zh: 海角公司, en: Cape Leisure}
-    org_type: business
+    org_type: company
     based: div_nxg2c2
+    company:
+      tier: large
+      sector:
+        zh: 博彩、酒店与赛事
+        en: Casinos, hotels and motor racing
+      form:
+        zh: 特许私营公司，股东是亲王家族的世交和大公家族
+        en: Private company under state licence, owned by old friends of the princely family and by the family itself
+      employees: 11000
+      owner:
+        zh: 亲王家族的世交占多数，大公家族持有一部分股份
+        en: Old friends of the princely family hold most of the shares and the princely family some
+      hq_city: div_nxg2c2
+      sites:
+      - bld_7tkxjx
+      - bld_gmx3wq
+      products:
+        zh: 两张赌场牌照、四家豪华酒店、游艇码头和萨拉卡大奖赛
+        en: Two casino licences, four luxury hotels, the marina and the Saraka Grand Prix
     leader:
       title: {zh: 总裁, en: Chief Executive}
       name: {zh: 里亚基索阿·雷尼拉卡纳, en: Riakisoa Renilakana}
@@ -10353,8 +10572,35 @@ organizations:
   - id: org_ycdhe0   # 北冰洋公共银行
     names: {zh: "北冰洋公共银行", en: "Arctic Ocean Public Bank"}
     short_names: {zh: "公共银行", en: "AOPB"}
-    org_type: business
+    org_type: company
     based: div_p808br
+    company:
+      tier: giant
+      sector:
+        zh: 银行
+        en: Banking
+      form:
+        zh: 领地公有
+        en: Publicly owned by the territory
+      employees: 6000
+      owner:
+        zh: 北冰洋领地（全资）
+        en: The Arctic Ocean Territory (wholly owned)
+      hq_city: div_8besy9
+      sites:
+      - bld_d07900
+      - bld_29jpkg
+      - bld_c5n4zq
+      - bld_t78tde
+      - bld_ng8j4c
+      - bld_atmxv2
+      operates_in:
+      - div_nwm019
+      - div_fbfqv9
+      - div_raat4g
+      products:
+        zh: 商业银行、投资银行、私人银行、资产托管
+        en: Commercial banking, investment banking, private banking and custody
     hq: bld_d07900
     leader:
       title: {zh: "行长", en: "Governor"}
@@ -10564,8 +10810,28 @@ organizations:
   - id: org_gxr8we   # 群岛银行
     names: {zh: "群岛银行", en: "Islands Bank"}
     short_names: {zh: "群岛银行", en: "IB"}
-    org_type: business
+    org_type: company
     based: div_3cvg2q
+    company:
+      tier: giant
+      sector:
+        zh: 银行
+        en: Banking
+      form:
+        zh: 股份制
+        en: Joint-stock company
+      employees: 7400
+      owner:
+        zh: 约三千一百名股东，创始船主的后代不享特权
+        en: About 3,100 shareholders; descendants of the founding shipowners have no privileges
+      hq_city: div_3cvg2q
+      sites:
+      - bld_kqvbk1
+      operates_in:
+      - div_nwm019
+      products:
+        zh: 船舶贷款、储蓄、离岸信托
+        en: Ship loans, savings and offshore trusts
     hq: bld_kqvbk1
     leader:
       title: {zh: "行长", en: "Chief Executive"}
@@ -10590,8 +10856,26 @@ organizations:
   - id: org_pebt7j
     names: {zh: "圣山修道院公仓", en: "Common Cellar of the Holy Mount"}
     short_names: {zh: "公仓", en: "Common Cellar"}
-    org_type: business
+    org_type: company
     based: div_resgrm
+    company:
+      tier: pillar
+      sector:
+        zh: 农产与圣像
+        en: Farm produce and icons
+      form:
+        zh: 十二座修道院共有
+        en: Owned in common by twelve monasteries
+      employees: 1000
+      owner:
+        zh: 圣山的十二座修道院，按修士人数分账
+        en: The twelve monasteries of the Holy Mount, sharing by number of monks
+      hq_city: div_resgrm
+      sites:
+      - bld_6aps76
+      products:
+        zh: 每年约六万瓶葡萄酒、四十吨橄榄油，以及蜂蜜、手抄圣书和圣像
+        en: About 60,000 bottles of wine and forty tonnes of olive oil a year, with honey, hand-copied scriptures and icons
     leader:
       title: {zh: "管窖修士", en: "Brother Cellarer"}
       name: {zh: "拉坎加雷纳·雷尼帕察", en: "Lakangarena Renipatsa"}
@@ -10614,8 +10898,28 @@ organizations:
   - id: org_c8qeb6
     names: {zh: "军团合作社总社", en: "Central Union of Legion Co-operatives"}
     short_names: {zh: "军团合作社", en: "Legion Co-ops"}
-    org_type: business
+    org_type: company
     based: div_a1sa6r
+    company:
+      tier: giant
+      sector:
+        zh: 商业、农场、工厂
+        en: Trade, farms and factories
+      form:
+        zh: 军团所有的合作社总社
+        en: Central co-operative union owned by the Legion
+      employees: 50000
+      owner:
+        zh: 大天使米迦勒军团；社员约二十六万人，须是宣过誓的军团员及其家属
+        en: The Legion of the Archangel Michael; some 260,000 members, who must be sworn legionaries or their families
+      hq_city: div_a1sa6r
+      sites:
+      - bld_ahppp1
+      - bld_vrjxwq
+      - bld_102a2r
+      products:
+        zh: 稻谷和渔获的定额收购、合作社市场、水泥，以及经梅纳瓦利转口的鱼罐头
+        en: Quota purchase of rice and fish, co-operative markets, cement, and tinned fish re-exported through Menavaly
     hq: bld_ahppp1
     leader:
       title: {zh: "社长", en: "President"}
@@ -10677,8 +10981,24 @@ organizations:
   - id: org_q5d3h2
     names: {zh: "北岭驼帮", en: "North Ridge Pack Trains"}
     short_names: {zh: "驼帮", en: "Pack Trains"}
-    org_type: business
+    org_type: company
     based: div_0ehtbq
+    company:
+      tier: pillar
+      sector:
+        zh: 驮队运输
+        en: Pack transport
+      form:
+        zh: 村社合办的驼帮，赶驼计入劳役
+        en: Pack-train band of the village communities; driving counts as labour service
+      employees: 460
+      owner:
+        zh: 北岭各村社，按当年出驼的头数分份
+        en: The villages of the North Ridge, in shares by the animals each first put in
+      hq_city: div_0ehtbq
+      products:
+        zh: 十四队、约三千二百头维洛纳驼：秋收运粮，平日把驼毛驮到安西拉换药品和燃料
+        en: 'Fourteen trains of about 3,200 vilonas: grain at harvest, and wool to Ansira in exchange for medicine and fuel'
     hq: bld_24t5w9
     leader:
       title: {zh: "驼头", en: "Master of the Trains"}
@@ -10714,8 +11034,26 @@ organizations:
   - id: org_ajk1cz
     names: {zh: "采珠人合作社", en: "Pearl Divers' Co-operative"}
     short_names: {zh: "珍珠合作社", en: "Pearl Co-op"}
-    org_type: business
+    org_type: company
     based: div_34d3z5
+    company:
+      tier: pillar
+      sector:
+        zh: 采珠与珍珠加工
+        en: Pearl diving and working
+      form:
+        zh: 合作社，社长每年抽签产生
+        en: Co-operative whose president is drawn by lot each year
+      employees: 2300
+      owner:
+        zh: 约二千三百名社员，一人一票
+        en: Some 2,300 members with one vote each
+      hq_city: div_34d3z5
+      sites:
+      - bld_3fvt6x
+      products:
+        zh: 九等天然珍珠、珍珠贝制品和抽签用的签牌
+        en: Natural pearls in nine grades, mother-of-pearl goods and the tokens used for drawing lots
     hq: bld_3fvt6x
     leader:
       title: {zh: "社长（抽签产生）", en: "President (drawn by lot)"}
@@ -10965,8 +11303,27 @@ organizations:
   - id: org_rvtw2y
     names: {zh: "伊纳拉潟湖珍珠合作社", en: "Inara Lagoon Pearl Co-operative"}
     short_names: {zh: "珍珠合作社", en: "Pearl Co-op"}
-    org_type: business
+    org_type: company
     based: div_t4rn8w
+    company:
+      tier: pillar
+      sector:
+        zh: 珍珠养殖
+        en: Pearl farming
+      form:
+        zh: 母系氏族持股的合作社，股份由母亲传给女儿
+        en: Co-operative held by the matrilineal clans, its shares passing from mother to daughter
+      employees: 7000
+      owner:
+        zh: 三十一家养殖场的女儿们，共一千二百多股；员工数含各养殖场的人手
+        en: The daughters of thirty-one farms, with more than 1,200 shares; the staff figure includes those who work on the farms
+      hq_city: div_t4rn8w
+      sites:
+      - bld_qsbwfp
+      - bld_t9kkpq
+      products:
+        zh: 黑珍珠的统一分级、定价和海外拍卖
+        en: Joint grading, pricing and overseas auction of black pearls
     hq: bld_qsbwfp
     leader:
       title: {zh: "理事长", en: "Chair"}
@@ -11115,8 +11472,23 @@ organizations:
   - id: org_h9q3qd  # 全景监狱技术公司
     names: {zh: "全景监狱技术公司", en: "Panopticon Technologies"}
     short_names: {zh: "全景监狱", en: "Panopticon"}
-    org_type: business
+    org_type: company
     based: div_35n7cb
+    company:
+      tier: large
+      sector:
+        zh: 监控与数据分析
+        en: Surveillance and data analysis
+      form:
+        zh: 上市公司，董事由创始人提名
+        en: Listed company; the founder nominates the directors
+      employees: 2600
+      hq_city: div_35n7cb
+      sites:
+      - bld_xmr168
+      products:
+        zh: 人脸比对，供检查站、拘押中心、巡逻无人机、停车场和学校点名使用；员工工牌与场所监控
+        en: Face matching for checkpoints, detention centres, patrol drones, car parks and school registers; staff badges and workplace monitoring
     hq: bld_xmr168
     leader:
       title: {zh: "创始人、董事长", en: "Founder and Chairman"}
@@ -11228,8 +11600,27 @@ organizations:
   - id: org_pe6w57  # 马索沃利稀土石墨进出口总公司
     names: {zh: "马索沃利稀土石墨进出口总公司", en: "Masovoly Rare-Earth and Graphite Import-Export Corporation"}
     short_names: {zh: "稀土石墨总公司", en: "REGIEC"}
-    org_type: business
+    org_type: company
     based: div_gt2h78
+    company:
+      tier: large
+      sector:
+        zh: 矿产外贸
+        en: Mineral exports
+      form:
+        zh: 国营，业务归对外经济部
+        en: State-owned, under the Ministry of External Economic Relations
+      employees: 700
+      owner:
+        zh: 国家；人事由劳动党组织指导部审批
+        en: The state; appointments are approved by the Party's Organisation and Guidance Department
+      hq_city: div_gt2h78
+      sites:
+      - poi_ta27z8
+      - poi_7x11w9
+      products:
+        zh: 稀土精矿和鳞片石墨，经兄弟铁路和不公开的海路出口
+        en: Rare-earth concentrate and flake graphite, exported by the Fraternity Railway and by undisclosed sea routes
     leader:
       title: {zh: "总经理", en: "General Manager"}
       name: {zh: "坦泰利哈里·贝扎梅纳", en: "Tantelihary Bezamena"}
@@ -11335,8 +11726,26 @@ organizations:
   - id: org_kcz9bx  # 贾巴勒山口商队行会
     names: {zh: "贾巴勒山口商队行会", en: "Jabal Pass Caravaners' Guild"}
     short_names: {zh: "商队行会", en: "Caravaners' Guild"}
-    org_type: business
+    org_type: company
     based: div_2e6j0g
+    company:
+      tier: pillar
+      sector:
+        zh: 商队与过境运输
+        en: Caravans and transit haulage
+      form:
+        zh: 赶骡人和卡车主的行会
+        en: Guild of muleteers and lorry owners
+      employees: 1200
+      owner:
+        zh: 约三百户赶骡人和一百一十多位卡车主，每户每车一票
+        en: About three hundred muleteer households and more than 110 lorry owners, one vote each
+      hq_city: div_2e6j0g
+      sites:
+      - bld_8t134p
+      products:
+        zh: 运盐、布和柴油进山，运羊皮、花生和蜂蜜出山，不接武器和违禁品
+        en: Salt, cloth and diesel into the mountains, hides, groundnuts and honey out; no arms or contraband
     hq: bld_8t134p
     leader:
       title: {zh: "行首", en: "Guild Master"}
@@ -11495,8 +11904,27 @@ organizations:
   - id: org_mxqj25  # 圣城茶香公栈
     names: {zh: "圣城茶香公栈", en: "Holy City Tea and Vanilla Depot"}
     short_names: {zh: "茶香公栈", en: "The Depot"}
-    org_type: business
+    org_type: company
     based: div_0a6gt7
+    company:
+      tier: pillar
+      sector:
+        zh: 对外贸易
+        en: Foreign trade
+      form:
+        zh: 教团所有，收入全部上交圣库
+        en: Owned by the faith community, with all takings paid into the Sacred Treasury
+      employees: 3000
+      owner:
+        zh: 教团；由圣库的司库使徒指派栈务会；员工数含轮换的采茶劳动队
+        en: The community; the Treasurer of the Sacred Treasury names the depot's board; the staff figure includes the rotating tea-picking brigades
+      hq_city: div_0a6gt7
+      sites:
+      - bld_afzqx2
+      - bld_tt5394
+      products:
+        zh: 每年约一千一百吨茶和十九吨香草，卖给洛哈瓦托和安博哈拉的商人
+        en: About 1,100 tonnes of tea and nineteen tonnes of vanilla a year, sold to merchants from Lohavato and Ambohara
     hq: bld_afzqx2
     leader:
       title: {zh: "栈长", en: "Depot Steward"}
@@ -11582,8 +12010,24 @@ organizations:
   - id: org_ce0bfg  # 卡里咖啡收购合作社
     names: {zh: "卡里咖啡收购合作社", en: "Kary Coffee Buying Co-operative"}
     short_names: {zh: "咖啡合作社", en: "Coffee Co-op"}
-    org_type: business
+    org_type: company
     based: div_ctv1dd
+    company:
+      tier: pillar
+      sector:
+        zh: 咖啡
+        en: Coffee
+      form:
+        zh: 合作社，由村民代表和革命委员会后勤部共管
+        en: Co-operative run jointly by village delegates and the Revolutionary Committee's logistics department
+      employees: 4000
+      owner:
+        zh: 约五千四百户交豆的人家；员工数含收购季的季节工
+        en: About 5,400 households that deliver beans; the staff figure includes seasonal workers in the buying season
+      hq_city: div_ctv1dd
+      products:
+        zh: 每年约三百二十吨生豆，换回盐、药品、电池和雨靴
+        en: About 320 tonnes of green coffee a year, exchanged for salt, medicine, batteries and rubber boots
     leader:
       title: {zh: "主任", en: Director}
       name: {zh: "瓦托马赫里·塔尼马哈佐", en: "Vatomahery Tanimahazo"}
@@ -11599,8 +12043,24 @@ organizations:
   - id: org_exybat  # 茶农合作社联合会
     names: {zh: "茶农合作社联合会", en: "Federation of Tea Growers' Cooperatives"}
     short_names: {zh: "茶农联合会", en: FTGC}
-    org_type: business
+    org_type: company
     based: div_mt8f0c
+    company:
+      tier: pillar
+      sector:
+        zh: 茶叶
+        en: Tea
+      form:
+        zh: 合作社联盟
+        en: Federation of co-operatives
+      employees: 24000
+      owner:
+        zh: 一百一十八个合作社的九千四百多户茶农；员工数按各户务茶的人计
+        en: More than 9,400 tea-growing households in 118 co-operatives; the staff figure counts everyone in them who works in tea
+      hq_city: div_mt8f0c
+      products:
+        zh: 统一收青、制茶和议价，经手全国约四成的青叶
+        en: Joint buying, processing and bargaining for about two fifths of the country's green leaf
     leader:
       title: {zh: "主席", en: President}
       name: {zh: "坦泰利索阿·泰洛贝", en: "Tantelisoa Telobe"}

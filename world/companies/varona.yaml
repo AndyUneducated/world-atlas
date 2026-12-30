@@ -1,0 +1,121 @@
+# Companies of the Merchant Republic of Varona (M302). The block each company has is described in
+# pipeline/atlas/companies.py and docs/companies.md.
+companies:
+  - id: org_njqcc5  # 莫雷蒂兄弟商行
+    names: {zh: "莫雷蒂兄弟商行", en: "Fratelli Moretti"}
+    short_names: {zh: "莫雷蒂", en: "Moretti"}
+    based: div_hxyyfe
+    founded: 1871
+    color: "#6B2E1A"
+    company:
+      tier: large
+      sector: {zh: "大宗商品贸易与航运金融", en: "Commodity trading and shipping finance"}
+      form: {zh: "家族合伙，合伙人负无限责任", en: "Family partnership with unlimited liability"}
+      employees: 8000
+      owner: {zh: "十一名合伙人，都姓莫雷蒂或者娶了、嫁了莫雷蒂", en: "Eleven partners, all of them Morettis or married to one"}
+      hq_city: div_9gzdds
+      sites: [bld_spk4ey]
+      operates_in: [div_3w5wwh, div_sh6pkn, div_gd73a5, div_4f0pgt, div_t5zph6]
+      chief: {title: {zh: "合伙人会议主席", en: "Chair of the Partners"}, holder: {zh: "比安卡·莫雷蒂", en: "Bianca Moretti"}}
+      products: {zh: "香料、茶叶、咖啡、可可的现货，以及押货贷款和运费垫款", en: "Spices, tea, coffee and cocoa for immediate delivery, loans against cargo and advances on freight"}
+    notes:
+      zh: "每天上午九点五十分，莫雷蒂兄弟商行的伙计把一张手写的价目表贴到[[bld_spk4ey]]的门厅里，十分钟以后开市的钟响，香料、茶叶和咖啡的现货价便从那张纸上的数字走起。交易所的楼和地是商行的产业，规则由会员定，商行只收房租，另外保留贴那张纸的权利；别家商行抗议过多次，也照抄了多次。它的合伙人负无限责任，亏了要拿自己的房子赔，所以每个人的卧室里都挂着房契的复印件。咖啡从[[div_sh6pkn]]买，品豆师一喝就知道里面混着[[org_ce0bfg]]的豆子，评语写「山味」，价钱加半成，麻袋上印的产地不改。它也借钱给船东，拿船上的货作押，船没到港以前货归它，[[org_v96c5h]]一年里有三个月是替它运自己的东西。[[org_v5dw4x]]骂它吃两头，比安卡·莫雷蒂回答说是三头，还有仓租。家里开会用的长桌少一把椅子，历来不补，提醒大家总有一个人的主意会错。"
+      en: "At ten to ten every morning a clerk from Fratelli Moretti pins a handwritten price list in the entrance hall of [[bld_spk4ey]]. Ten minutes later the opening bell rings, and the day's prices for spices, tea and coffee set off from the figures on that sheet. The firm owns the building and the land. The members make the rules, and Moretti takes only the rent and the right to pin up its list. Other houses have protested many times and copied it as often. The partners' liability is unlimited, so if the firm loses money they pay with their own homes, and each keeps a copy of the title deeds on the bedroom wall. The coffee is bought in [[div_sh6pkn]]. The tasters know at one sip that beans from the [[org_ce0bfg]] are mixed in. They write 'mountain character' and add five per cent to the price, and the origin printed on the sacks stays as it is. The firm also lends to shipowners against the cargo on board, which belongs to Moretti until the ship is in, so that for three months of the year [[org_v96c5h]] is in effect carrying Moretti's own goods. The [[org_v5dw4x]] says that it eats at both ends. Bianca Moretti answers that there are three ends, counting storage. The long table for family meetings has always been one chair short, as a reminder that somebody's idea is bound to be wrong."
+    history: {zh: "1871 年，三兄弟凑钱买下一船受潮的胡椒，摊在教堂屋顶上晒干，卖了好价钱，神父分走一成。1928 年他们盖起交易所大楼，原打算自己用，后来发现收别人的租更稳当。2017 年联合共和国的钞票作废，商行改用胡椒记账，记了七个月，直到达克特发行。2034 年一名合伙人赌可可涨价赌输了，三户人家卖了房子，商行没有欠外人一分钱。", en: "In 1871 three brothers bought a shipload of damp pepper, dried it on the roof of the church and sold it well, and the priest took a tenth. In 1928 they put up the exchange building for their own use, then found it safer to live on other people's rent. When the United Republic's banknotes became worthless in 2017 the firm kept its books in pepper for seven months, until the ducat was issued. In 2034 a partner bet on a rise in cocoa and lost. Three households sold their homes, and the firm owed no outsider a penny."}
+  - id: org_fb08te  # 瓦罗纳船厂
+    names: {zh: "瓦罗纳船厂", en: "Varona Shipyards"}
+    short_names: {zh: "瓦船", en: "Varona Yards"}
+    based: div_hxyyfe
+    founded: 1887
+    color: "#37506B"
+    company:
+      tier: large
+      sector: {zh: "造船与修船", en: "Shipbuilding and repair"}
+      form: {zh: "家族合伙，由船东各家按船队大小认股", en: "Family partnership; the shipowning houses hold shares according to the size of their fleets"}
+      employees: 17000
+      hq_city: div_9gzdds
+      parent: org_qx3e21
+      sites: [poi_d6hw0p]
+      chief: {title: {zh: "总经理", en: "General Manager"}, holder: {zh: "法利·拉马尼特拉", en: "Faly Ramanitra"}}
+      products: {zh: "货轮、渔船和巡逻艇，船体大修和航次间的抢修", en: "Cargo ships, fishing boats and patrol boats, major refits and quick repairs between voyages"}
+    notes:
+      zh: "[[poi_d6hw0p]]有两座干船坞，瓦罗纳船厂的一切争吵都从谁先进坞开始。东家[[org_qx3e21]]的船按契约优先，外来的船付钱多，海军的船有命令，三样碰在一起时，坞长拿出一本磨破了皮的登记簿，照各船报到的钟点排，不看旗，也不看人。船厂一年的活有七成是修船，新船只占三成，可工人记得住的都是新船：下水那天全家都来，第一瓶酒由焊最后一道缝的人摔。船厂的工会是[[org_v5dw4x]]的台柱，2032 年罢工二十二天，争来两成工资，带头的焊工[[per_qxarv0]]如今是反对党领袖；总经理当年坐在谈判桌对面，办公室里仍留着他那顶忘了拿走的安全帽。龙门吊的横梁上有一排凹痕，是 2017 年八月吊钢板堵街时撞的，每次刷漆都绕过去。中国的一家船企投了三号车间，机器是新的，说明书翻成了三种文字，工人嫌翻得不好，自己又写了一份，贴在旁边。"
+      en: "[[poi_d6hw0p]] has two dry docks, and every quarrel at Varona Shipyards begins with who goes in first. Under the contract the ships of its owner, [[org_qx3e21]], have priority; foreign ships pay more; navy ships come with orders. When all three arrive together the dockmaster takes out a register with a worn cover and goes by the hour at which each reported, whatever its flag and whoever is asking. Seven tenths of the year's work is repair and only three tenths new ships, but it is the new ones that the workers remember. Families all come to a launch, and the first bottle is broken by whoever welded the last seam. The yard's union is the mainstay of the [[org_v5dw4x]]. In 2032 it struck for twenty-two days and won a rise of a fifth. The welder who led it, [[per_qxarv0]], is now Leader of the Opposition. The general manager sat across the table from him then, and still has in his office the safety helmet that Sakovola forgot to take away. A row of dents in the beam of a gantry crane dates from August 2017, when it was lifting steel plate to block the streets, and the painters go round them every time. A Chinese shipbuilder has invested in No. 3 shop. The machines are new and the manual was translated into three languages. The workers thought it badly done, and have written their own and pinned it up alongside."
+    history: {zh: "1887 年，几家船东嫌外面修船太贵，合伙挖了第一座干坞，挖出来的土填成了今天的船厂街。1961 年第二座干坞完工，开始造远洋货轮。2017 年八月驻军撤走，工人用龙门吊把钢板吊上街口，保住了港口，船厂头一次给所有人发了双薪。2032 年罢工之后，工会在坞期会议上有了一个席位，只能旁听，但散会要等他点头。", en: "In 1887 several shipowners who thought repairs elsewhere too dear joined to dig the first dry dock, and the earth from it became the ground of today's shipyard street. The second was finished in 1961, and the yard began to build ocean-going freighters. When the garrison left in August 2017 the workers used the gantry cranes to lift steel plate across the street corners and saved the port, and for the first time the yard paid everybody double. Since the strike of 2032 the union has had a seat at the docking meeting. Its man may only listen, but the meeting does not break up until he nods."}
+  - id: org_rase0j  # 达克特保险
+    names: {zh: "达克特保险", en: "Ducat Assurance"}
+    short_names: {zh: "达克特", en: "Ducat"}
+    based: div_hxyyfe
+    founded: 1894
+    color: "#B8860B"
+    company:
+      tier: large
+      sector: {zh: "海上保险", en: "Marine insurance"}
+      form: {zh: "船东互助社，一船一票", en: "Shipowners' mutual society, one vote for each ship"}
+      employees: 6000
+      owner: {zh: "入社的船东；年底有余额退给社员，有亏空由社员补缴", en: "The member shipowners, who share any surplus at the year's end and make good any deficit"}
+      hq_city: div_9gzdds
+      operates_in: [div_3w5wwh, div_4f0pgt, div_t5zph6, div_gebca7]
+      chief: {title: {zh: "理事长", en: "President of the Society"}, holder: {zh: "吴秀兰", en: "Goh Siew Lan"}}
+      products: {zh: "船壳险、货物险、战争险和船员抚恤", en: "Hull, cargo and war-risk cover, and compensation for crews"}
+    notes:
+      zh: "达克特保险没有股东，入社的船东彼此担保：一条船沉了，其余的船按吨位分摊，一船一票，万吨轮和渔船各算一票。社员因此互相盯得很紧，谁家的船舱盖生了锈，码头上的人还没看见，社里已经收到三封信。它的老对头是[[bld_yc6gc2]]，那边是全岛最老的保险行，保大船，讲门第；达克特当年就是被那边拒保的小船东办起来的。保险社大厅里有一块记船期和事故的黑板，达克特每天派两个学徒去抄，抄了一百多年，对方也从不擦快一点。战争险最难算，社里不看声明，只看各港拖轮晚上睡不睡觉；局势一紧，保费当天上午十点改，写在一张咖啡馆的点单上，用的还是老格式：船名、航线、几糖。理赔有一条硬规矩，抚恤金要在沉船的消息上黑板以前送到家属手里，送钱的人穿便服，进门先不说话。六千名雇员里有一千多名验船师，敲船板的小锤退休时可以带走。争赔款的官司都交给[[bld_7a2jp3]]，输赢各半，社里认为这个比例说明保单写得公道。"
+      en: "Ducat Assurance has no shareholders. The shipowners who belong to it stand surety for one another: when a ship is lost the rest share the cost by tonnage, but each ship has one vote, freighter and fishing boat alike. Members therefore keep a close eye on each other. If somebody's hatch covers are rusting, the society will have had three letters about it before anyone on the quay has noticed. Its old rival is the [[bld_yc6gc2]], the oldest insurer on the island, which takes large ships and good families; Ducat was founded by small owners it had turned away. In the Marine Society's hall is a board showing arrivals and accidents. Ducat has sent two apprentices to copy it every day for more than a century, and the other side has never wiped it any sooner. War risk is the hardest thing to price. Ducat ignores official statements and watches whether the tug crews in each port are sleeping at night. When things grow tense the premium is changed at ten the same morning, on a coffee-house order slip in the old form: ship, route, number of sugars. In claims it has one firm rule. Money for a drowned sailor's family must reach them before the news of the ship is on the board, and the person who brings it wears plain clothes and does not speak first on coming in. Over a thousand of the 6,000 staff are surveyors, who may keep the little hammer they sound the plates with when they retire. Disputes go to the [[bld_7a2jp3]]. Ducat wins about half, and takes this as proof that its policies are fairly worded."
+    history: {zh: "1894 年，十四个被老保险行拒保的小船东在码头一间叫「达克特」的咖啡馆里立了互保字据，那时一杯咖啡加一份字据正好收一枚旧金币。1937 年一场台风沉了二十三条社员的船，他们补缴了四年，没有一家退社。2017 年共和国给新货币取名达克特，社里写信去提醒名字是谁先用的，财政部回信附了一张新钞。2026 年它开始承保外国船。", en: "In 1894 fourteen small shipowners whom the old insurer had refused signed a mutual pledge in a quayside coffee house called the Ducat, where a cup of coffee and a signed pledge together cost exactly one old gold coin. In 1937 a typhoon sank twenty-three members' boats. The rest paid extra calls for four years, and nobody left. When the republic named its new currency the ducat in 2017, the society wrote to point out who had used the name first, and the finance ministry sent a new banknote with its reply. It has insured foreign ships since 2026."}
+  - id: org_3qnmsf  # 瓦罗纳商人银行
+    names: {zh: "瓦罗纳商人银行", en: "Merchants' Bank of Varona"}
+    short_names: {zh: "商人行", en: "Merchants' Bank"}
+    based: div_hxyyfe
+    founded: 1863
+    color: "#7A1128"
+    company:
+      tier: large
+      sector: {zh: "银行", en: "Banking"}
+      form: {zh: "商人公会所有，股份只能由三大商会的会员持有", en: "Owned by the merchant guilds; only members of the three great chambers may hold shares"}
+      employees: 11000
+      hq_city: div_9gzdds
+      chief: {title: {zh: "行长", en: "President"}, holder: {zh: "拉菲迪·安德里亚马西", en: "Rafidy Andriamasy"}}
+      products: {zh: "商业贷款、船舶抵押、存款、金库保管和信托", en: "Commercial loans, ship mortgages, deposits, vaults and trusts"}
+    notes:
+      zh: "瓦罗纳商人银行是一家商业银行，发钞票、管汇率的是[[bld_ddtyqt]]，那边每年派人来查一次账，来的人自带茶水，午饭也走回去吃，免得有人说闲话。商人银行倒不介意被查，它的账从 1863 年起没有断过一页，最早的几本记的是盐和绳子。它的股份只许三大商会的会员持有，大议会 75 席里有四十七名议员在股东名册上，其中三名是海员工党的，说是替工会的养老金拿着。讨论银行税的那天，议长照例请持股的议员回避，结果不足法定人数，议案从 2031 年排到今天。宪法要求执政官在任期内把商行的股份交给独立信托，受托的一向是这家银行的信托部，每季度给执政官寄一封信，信上只有一句：股份仍在。它给船东放款以船作押，[[org_qx3e21]]各家的船大半抵押在这里；普通人来借房贷，要先排三个月，柜台上的人会客气地告诉他们，船的价钱比较好估。"
+      en: "The Merchants' Bank of Varona is a commercial bank. Banknotes and the exchange rate are the business of the [[bld_ddtyqt]], which sends inspectors once a year. They bring their own tea and walk back for lunch, so that nobody can talk. The bank does not mind being inspected. Its ledgers run from 1863 without a page missing, and the earliest are kept in salt and rope. Only members of the three great chambers may own shares. Forty-seven of the 75 members of the Great Council are on the register, among them three from the Seafarers' Labour Party, who say they are holding theirs for the union pension fund. Whenever a tax on banks comes up, the Speaker asks members with shares to withdraw, as the rules require. That leaves too few for a quorum, and the bill has been waiting since 2031. The constitution obliges the Doge to put any shares in trading houses into an independent trust while in office. The trustee has always been this bank's trust department. Once a quarter it writes the Doge a letter of one sentence: the shares are still here. The bank lends to shipowners against their ships, and most of the vessels of the houses in [[org_qx3e21]] are mortgaged here. Ordinary people who want a home loan wait three months first, and are politely told at the counter that a ship is easier to value."
+    history: {zh: "1863 年，三个商会各出一只钱箱，合办了一家公会银行，三把锁要三个人同时来开。联合共和国收回发钞权以前，它的银票在西北各港都能用。2017 年八月，银行家连守住它的金库，十天没有少一箱钱，新成立的共和国把头一年的税款存在这里；第二年央行挂牌，这笔钱才搬走，运钞车跑了三个晚上。2044 年它的不良船贷升到一成，三大商会各补了一箱钱。", en: "In 1863 the three chambers each put in a strongbox and founded a guild bank, with three locks that three people had to open together. Until the United Republic took over the issue of money, its notes were accepted in every port of the north-west. In August 2017 the Bankers' Company of the City Guard held its vault for ten days without losing a box, and the new republic kept its first year's taxes there. The money was moved only when the central bank opened the next year, and it took the vans three nights. In 2044 bad ship loans rose to a tenth of its book, and each of the three chambers put in another box."}
+  - id: org_pf4qd5  # 卡西马罗仓储
+    names: {zh: "卡西马罗仓储", en: "Kasimaro Warehousing"}
+    short_names: {zh: "卡西马罗", en: "Kasimaro"}
+    based: div_hxyyfe
+    founded: 1903
+    color: "#4E6E58"
+    company:
+      tier: large
+      sector: {zh: "仓储物流", en: "Warehousing and logistics"}
+      form: {zh: "贸易商会所有", en: "Owned by the Trade Chamber"}
+      employees: 9000
+      hq_city: div_9gzdds
+      sites: [poi_189718]
+      chief: {title: {zh: "总经理", en: "General Manager"}, holder: {zh: "萨勒马·巴尔瓦尼", en: "Salma Barwani"}}
+      products: {zh: "保税仓、冷库、粮仓，以及分级、混装和换标签", en: "Bonded stores, cold stores and granaries, with grading, blending and relabelling"}
+    notes:
+      zh: "卡西马罗仓储的贴标车间在[[poi_189718]]第十四号仓，三百个人一天能换二十万张标签。可可进来时写着一个国家，出去时写着「瓦罗纳装运」，这在商法上没有一个字是假的。标签的措辞由一位退休的仲裁员把关，他只管两件事：不能写产自，也不能让人看不出没有写。几十座仓库里，买主和卖主常常互相在打仗，两批货只隔一道铁丝网，仓库的规矩是不许在过道里谈论对面是谁的。它归贸易商会所有，利润先付粮仓的开销：全城的存粮就放在这里，常年够吃六十天，由[[mil_1brpre]]同公司每月核对一次，公司的叉车司机多半也在连里，2033 年运粮船队被扣，他们上午开叉车，下午发配给票。[[org_v5dw4x]]的码头工人拒绝过一批发往[[div_hm0zqz]]的货，那批箱子至今还在第九号仓，仓租每年照算，商会每年照打官司。九千名雇员最怕的是八月，台风一断电，冷库里的虾要在六个小时内卖光，那几天全城都吃虾。"
+      en: "Kasimaro Warehousing's labelling shop is in No. 14 warehouse at [[poi_189718]], where 300 people can change 200,000 labels a day. Cocoa comes in marked with the name of a country and goes out marked 'Shipped from Varona', and in commercial law not one word of that is false. A retired arbitrator checks the wording. He sees to two things only: that no label says 'produce of', and that anyone can see that it does not. In these dozens of warehouses the owners of neighbouring lots are often at war with each other, with a wire fence between their goods, and it is a rule of the house not to discuss in the aisles whose is on the other side. The company belongs to the Trade Chamber, and its profits go first to the upkeep of the granaries. The city's grain is kept here, seldom more than sixty days' supply, and the [[mil_1brpre]] checks the figure with the company every month. Most of the forklift drivers serve in it too. When the grain convoy was held up in 2033 they drove forklifts in the morning and gave out ration tickets in the afternoon. Dockers of the [[org_v5dw4x]] once refused to handle a consignment for [[div_hm0zqz]]. The crates are still in No. 9 warehouse. Storage is charged on them every year, and every year the chamber goes to court about it. What the 9,000 employees dread is August. If a typhoon cuts the power, the prawns in the cold stores must be sold within six hours, and for the next few days the whole city eats prawns."
+    history: {zh: "1903 年，扛包工出身的蒂亚纳·卡西马罗在码头后面租下三间旧盐仓，替赶不上船的货主看货过夜。1968 年家族欠下贸易商会一大笔钱，用仓库抵了债，条件是招牌不改。2017 年起各国互相禁运，换标签的生意十年里长了六倍，公司搬进新的保税仓库区。2033 年运粮船队被扣十九天，存粮少了三分之一，此后粮仓的门要公司和卫队两把钥匙才能打开。", en: "In 1903 Tiana Kasimaro, who had begun as a porter, rented three old salt stores behind the quay to mind goods overnight for owners who had missed their ship. In 1968 the family owed the Trade Chamber a large sum and gave up the warehouses to settle it, on condition that the sign was not changed. After 2017 the countries of the island put embargoes on each other, the relabelling business grew sixfold in ten years, and the company moved into the new bonded zone. In 2033 the grain convoy was held up for nineteen days and the stores fell by a third. The granary doors have since needed two keys, one held by the company and one by the City Guard."}
+  - id: org_v96c5h  # 雷尼莱航运
+    names: {zh: "雷尼莱航运", en: "Renilay Lines"}
+    short_names: {zh: "雷尼莱", en: "Renilay"}
+    based: div_hxyyfe
+    founded: 1796
+    color: "#1E6091"
+    company:
+      tier: large
+      sector: {zh: "航运", en: "Shipping"}
+      form: {zh: "家族企业，瓦罗纳联合船东的成员", en: "Family company, a member house of the United Shipowners of Varona"}
+      employees: 14000
+      hq_city: div_9gzdds
+      parent: org_qx3e21
+      operates_in: [div_3w5wwh, div_gebca7, div_4f0pgt, div_r9whm0, div_t5zph6, div_gd73a5]
+      chief: {title: {zh: "船东、总裁", en: "Owner and President"}, holder: {zh: "托沃·雷尼莱", en: "Tovo Renilay"}}
+      products: {zh: "散货、冷藏货和岛际集装箱班轮", en: "Bulk cargo, refrigerated cargo and inter-island container services"}
+    notes:
+      zh: "雷尼莱航运有九十四条船，是[[org_qx3e21]]各家里最大的一家，开会时却坐在末席，因为座次按入伙的先后排，它晚到了一百多年。它的船一周之内会先后停靠互相交战的两个港口，船长随身带一份单子，写明进哪个港以前要把哪些报纸收起来，厨房里要不要藏起猪肉。单子每月更新，由公司里一位从前的外交官负责。一万四千名雇员里三分之二是外籍船员，工资比本地人低四成，[[org_v5dw4x]]每三年为这件事同[[org_b6173a]]谈一次，雷尼莱总是最后一个签字，也总是会签。在[[div_38z2mg]]的收费锚地，它一年要交三百多次钱，账上记作「风」，因为船长们说那和逆风一样，骂也没有用；2044 年锚地对峙，它有五条船被扣了二十六天，船员上岸踢球，同当地人结成两门亲事。家里的规矩是继承人先当三年水手，再到修船的坞里干一年，[[poi_d6hw0p]]的工头对他们格外严。老港里姓雷尼莱的还有不少鱼贩，家谱上算同宗，每年海神节坐同一条船。"
+      en: "Renilay Lines has ninety-four ships and is the largest house in the [[org_qx3e21]], yet at meetings it sits at the bottom of the table. Seats go by date of joining, and it came more than a century late. Its ships will call within one week at two ports that are at war with each other. Every captain carries a list saying which newspapers to put away before entering which harbour, and whether the galley should hide the pork. The list is revised each month by a former diplomat on the staff. Two thirds of its 14,000 employees are foreign seafarers, paid forty per cent less than local ones. The [[org_v5dw4x]] negotiates about this with the [[org_b6173a]] every three years, and Renilay is always the last to sign, but it always signs. At the toll anchorages of [[div_38z2mg]] it pays more than three hundred times a year. The books enter this as 'wind', because the captains say it is like a headwind and there is no use swearing at it. In the stand-off of 2044 five of its ships were held for twenty-six days. The crews went ashore to play football, and two marriages came of it. By family rule an heir must serve three years as a deckhand and then one in the repair docks, and the foremen at [[poi_d6hw0p]] are especially hard on them. There are also a good many fishmongers called Renilay in the old port. The family tree counts them as kin, and at the Sea Festival every year they all sail in the same boat."
+    history: {zh: "1796 年，渔民安德里·雷尼莱用一条双桅船替盐商跑沿海，两代人以后买得起第二条。1812 年它入伙联合船东，契约上的姓名拼错了一个字母，照规矩不能改，每年重抄时照错的抄。2017 年港口守住以后，它第一个宣布照常开船，当天出港的船上没有货，只为让人看见。2039 年它订了第一批只要九名船员的新船，工会把开工那天叫作九人节。", en: "In 1796 Andry Renilay, a fisherman, began carrying salt along the coast for merchants in a two-masted boat, and two generations went by before the family could afford a second. It joined the United Shipowners in 1812. One letter of the name was wrong in the contract, and since the rules allow no correction the mistake is copied out again every year. When the port had been held in 2017 it was the first to announce that it was sailing as usual. The ship that left that day carried no cargo and went only to be seen. In 2039 it ordered its first ships needing a crew of only nine, and the unions call the day work began on them Nine Men's Day."}

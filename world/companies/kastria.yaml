@@ -1,0 +1,215 @@
+# Companies of the Republic of Kastria (M302). The block each company has is described in docs/companies.md.
+# The State Investment Holding of Kastria (org_1p86wb), parent of several of these, is in world/politics.yaml.
+companies:
+  - id: org_hmpnhd  # 卡斯特里亚矿业总公司
+    names: {zh: "卡斯特里亚矿业总公司", en: "Kastrian Mining Corporation"}
+    short_names: {zh: "卡矿", en: "Kasmin"}
+    based: div_srn7wv
+    founded: 1946
+    color: "#A4552B"
+    company:
+      tier: giant
+      sector: {zh: "铜矿与铁矿", en: "Copper and iron mining"}
+      form: {zh: "国有，国投控股全资持有", en: "State-owned, wholly held by the State Investment Holding of Kastria"}
+      employees: 70000
+      parent: org_1p86wb
+      hq_city: div_rhrmnd
+      sites: [poi_f9dx93, poi_qvzqs1, poi_1jyj0q, poi_zn1dv4, bld_yqpxan]
+      chief: {title: {zh: "总经理", en: "General Director"}, holder: {zh: "博胡米尔·鲁德尼亚克", en: "Bohumil Rudnyak"}}
+      products: {zh: "铜精矿、阴极铜、铁矿石和少量稀有金属", en: "Copper concentrate, copper cathode, iron ore and small amounts of rare metals"}
+    notes:
+      zh: "矿业总公司管着克列梅拉山里所有的国营矿，总部却设在不出一块矿石的稻米之乡[[div_rhrmnd]]，和最近的矿井隔着一整道山。公司的说法是这里在列拉铁路上，去首都和港口都方便；矿工的说法是，家属们再也不能一夜之间围住总部。它名下有鲁多韦茨铜业公司和克列梅拉矿业公司，[[poi_qvzqs1]]的矿工分三班下几百米深的井，[[poi_1jyj0q]]的矿石用火车送往恰尔纳和山里的冶炼厂。[[div_srn7wv]]的出口收入有三分之一来自这家公司，所以财政部每天早上第一件事是看铜价。它的七万人里有近一万不挖矿，而是医生、教师、食堂厨师和体育馆管理员，在[[div_vc3ntb]]，孩子从出生到退休领的都是同一家单位的饭票。工会委员会负责分疗养券，也负责填「劳动纪律」分。井下有一条老规矩：换班时先出井的人要在黑板上写下自己的名字，再擦掉，黑板擦干净了，汽笛才能响。"
+      en: "The Mining Corporation runs every state mine in the Kremela Hills, yet its head office is in [[div_rhrmnd]], a rice town that has never produced a lump of ore and has a whole mountain range between it and the nearest shaft. The company says the town is on the Levina–Lazurna main line, handy for both the capital and the port; the miners say it means their families can no longer surround head office overnight. Beneath it are the Rudovets copper company and the Kremela mining company. At [[poi_qvzqs1]] three shifts go down shafts hundreds of metres deep, and the ore of [[poi_1jyj0q]] goes by train to Charna and to the smelters in the mountains. A third of the export earnings of [[div_srn7wv]] come from this one company, so the first thing the finance ministry looks at each morning is the copper price. Nearly ten thousand of its seventy thousand people mine nothing: they are doctors, teachers, canteen cooks and sports-hall caretakers, and in [[div_vc3ntb]] a person can live from birth to pension on one employer's meal tickets. The works union committee hands out the sanatorium vouchers and also fills in the score for labour discipline. Underground there is an old rule: at the change of shift each man who comes up writes his name on a blackboard and then wipes it off, and the siren may not sound until the board is clean."
+    history: {zh: "1946 年，共和国把王国留下的几座矿山收归国有，成立国家矿务局。国家铁路后来从铜矿修了一条重载线直通列维纳港，矿石不必再用卡车翻山。私有化年代矿务局被拆开，几座铁矿一度卖给私人；祖国复兴党执政后又把它们收回，2038 年合并成今天的总公司，归入[[org_1p86wb]]。2042 年一次塌方后矿工自发停工，带头的人被调离岗位，总部也在同一年搬到了里乔纳。", en: "In 1946 the republic nationalised the mines left by the kingdom and put them under a State Mining Office. The state railway later built a heavy-haul line from the copper mines straight to the port of Levina, so that ore no longer had to cross the mountains by lorry. In the years of privatisation the office was broken up and several iron mines were sold; once the Homeland Renewal Party was in power they were taken back, and in 2038 everything was merged into today's corporation under [[org_1p86wb]]. In 2042 miners downed tools after a rockfall. The leaders were moved to other posts, and in the same year head office moved to Richona."}
+  - id: org_6cbp2a  # 卡斯特里亚国家储蓄银行
+    names: {zh: "卡斯特里亚国家储蓄银行", en: "State Savings Bank of Kastria"}
+    short_names: {zh: "国储银行", en: "State Savings"}
+    based: div_srn7wv
+    founded: 1948
+    color: "#1F5C3F"
+    company:
+      tier: large
+      sector: {zh: "银行", en: "Banking"}
+      form: {zh: "国有，国投控股持有多数股份", en: "State-owned, controlled by the State Investment Holding of Kastria"}
+      employees: 32000
+      parent: org_1p86wb
+      hq_city: div_yej1sb
+      sites: [bld_gepajw]
+      chief: {title: {zh: "行长", en: "President"}, holder: {zh: "弗拉斯塔·布雷扎克", en: "Vlasta Brezak"}}
+      products: {zh: "工资账户、储蓄、住房贷款和国有企业贷款", en: "Salary accounts, savings, home loans and lending to state enterprises"}
+    notes:
+      zh: "在[[div_srn7wv]]，公务员、军人和教师的工资只能发到这家银行，换工作可以，换银行不行。每月十日是发薪日，全国的分行提前一小时开门，门口的队伍里既有将军的司机，也有乡村教师。总部[[bld_gepajw]]立在[[div_yej1sb]]的新区，审批贷款的屏幕分成两栏，左边是收入，右边是社会信用分，柜员私下说，她们只看右边那一栏；分数低的人连信用卡都办不了。每年秋天[[org_1p86wb]]发「复兴红利」，钱也从这里过账，那天的短信一发出去，银行的查询电话就会占线到半夜。它的另一半生意不在柜台上：老百姓的存款大多贷给了矿山、电厂和港口，利率由部长们在会上商定，坏账则写成「延期支持」。察尔塔的分行一直开着，因为不少阿尔沙韦提人抵制选举，却没有办法抵制养老金；柜台上的表格只有瓦尼亚语，经理便让会两种话的看门人坐到窗口旁边，替人填表。"
+      en: "Civil servants, soldiers and teachers in [[div_srn7wv]] can be paid into no other bank: one may change jobs, but not banks. Payday is the tenth of the month, when every branch opens an hour early and the queue outside may hold a general's driver and a village schoolteacher. At head office, [[bld_gepajw]] in the new quarter of [[div_yej1sb]], the screen on which loans are approved has two columns, income on the left and the social credit score on the right, and the clerks say privately that they read only the right-hand one; those with low scores cannot get so much as a credit card. The renewal bonus that [[org_1p86wb]] pays each autumn also passes through its books, and once that day's text message has gone out the enquiry line is engaged until midnight. The other half of the business is never seen at the counter. Most of the public's savings are lent to mines, power stations and ports, at rates ministers settle in a meeting, and bad debts are entered as extended support. The branches in Tsarta have never closed, for many Arshavetians boycott the elections but nobody can boycott a pension. The forms are in Vanian only, so the manager has the doorman, who speaks both languages, sit beside the window and fill them in."
+    history: {zh: "1948 年，政府把邮局的储蓄柜台分出来，成立国家储蓄银行，最早的客户是退伍军人，抚恤金就存在存折里。2030 年前后的经济危机中，储户连夜排队取钱，银行每天限额付款，前后撑了四十天。危机过后，几家倒闭的地方银行并入它的名下。2037 年政府规定公务员工资一律由它发放，次年银行归入[[org_1p86wb]]，贷款审批也接上了信用评分。", en: "In 1948 the government split the savings counters off from the post office to make a state savings bank, whose first customers were discharged soldiers with their pensions in a passbook. In the economic crisis around 2030 depositors queued through the night to withdraw their money, and the bank held out for forty days by capping each day's payments. Several failed local banks were merged into it afterwards. In 2037 the government ruled that all civil-service pay must go through it; the next year it was placed under [[org_1p86wb]], and its lending was connected to the credit score."}
+  - id: org_5wxyc7  # 卡斯特里亚国家电信
+    names: {zh: "卡斯特里亚国家电信", en: "Kastrian State Telecom"}
+    short_names: {zh: "卡电信", en: "Kastel"}
+    based: div_srn7wv
+    founded: 1952
+    color: "#5B2A86"
+    company:
+      tier: large
+      sector: {zh: "通讯", en: "Telecommunications"}
+      form: {zh: "国有，国投控股全资持有", en: "State-owned, wholly held by the State Investment Holding of Kastria"}
+      employees: 32000
+      parent: org_1p86wb
+      hq_city: div_yej1sb
+      chief: {title: {zh: "总经理", en: "General Director"}, holder: {zh: "拉迪姆·普罗科佩克", en: "Radim Prokopek"}}
+      products: {zh: "固定电话、宽带和国际线路；手机业务用「复兴移动通信」的牌子", en: "Fixed lines, broadband and international circuits; mobile service under the Revival Mobile name"}
+    notes:
+      zh: "国家电信是[[div_srn7wv]]唯一的运营商，手机用子公司「复兴移动通信」的牌子，电话、宽带和国际线路都归总公司。信号好得让外国人吃惊，山沟里的隧道也能满格，因为法律规定任何有摄像头的地方都必须有网络。公司在[[div_yej1sb]]的大楼有十二层，电梯里没有七楼的按钮，那一层的人工资由公司发，进门的卡却由国家安全总局发；过滤名单每天凌晨三点更新一次，全国的网络在那一分钟都会慢一下，夜猫子管它叫「点名」。《湖岸》的网页在国内打不开，已经是名单上最老的一条。买电话卡要刷身份证，信用分低的人月租要预付。装机工人倒是很受欢迎，他们是少数能走进每一户人家的陌生人，不少人练出了一门本事：进门先咳嗽一声，让主人有时间把另一台设备收起来。工会每年替他们争取鞋补，从不过问七楼。"
+      en: "State Telecom is the only operator in [[div_srn7wv]]. Mobile service is sold by a subsidiary, Revival Mobile, while telephones, broadband and the international lines belong to the parent. Foreigners are startled by how good the signal is, with full bars even in mountain tunnels, for the law says there must be a network wherever there is a camera. The company's building in [[div_yej1sb]] has twelve storeys, and the lift has no button for the seventh. The people on that floor are paid by the company, but their door passes come from the State Security Directorate. The filter list is updated at three every morning, and for that one minute the whole country's internet slows down; night owls call it roll-call. The website of The Lakeshore, which cannot be opened at home, is the oldest entry on the list. Buying a SIM card takes an identity card, and customers with low credit scores must pay their rental in advance. The fitters, on the other hand, are well liked. They are among the few strangers who enter every home, and many have acquired the same courtesy: a cough at the door, to give the household time to put the other device away. Their union wins them a boot allowance every year and never asks about the seventh floor."
+    history: {zh: "1952 年，邮电部的电话局单独成立国营公司，头十年的主要工程是把电话线拉到每一座边防哨所。1990 年代政府放开手机市场，来了两家私营公司，电信差点被挤垮。祖国复兴党执政以后，两家公司的牌照先后到期，没有续签，用户和基站在 2038 年并入「复兴移动通信」，全国只剩一家。2040 年察尔塔紧急状态开始的那天，那里的国际线路断了十一天。", en: "In 1952 the telephone office of the posts ministry became a state company of its own, and its chief task for ten years was to run a line to every frontier post. In the 1990s the mobile market was opened, two private firms came in, and the state company was almost driven under. After the Homeland Renewal Party took office both firms' licences ran out and were not renewed; in 2038 their customers and masts were folded into Revival Mobile, leaving a single operator. On the day the state of emergency began in Tsarta in 2040, the international lines there went dead for eleven days."}
+  - id: org_dpw0dv  # 卡斯特里亚电力
+    names: {zh: "卡斯特里亚电力", en: "Kastrian Power"}
+    short_names: {zh: "卡电", en: "Kaspower"}
+    based: div_srn7wv
+    founded: 1949
+    color: "#E0A100"
+    company:
+      tier: large
+      sector: {zh: "水电与热电", en: "Hydro and thermal power"}
+      form: {zh: "国有，国投控股全资持有", en: "State-owned, wholly held by the State Investment Holding of Kastria"}
+      employees: 28000
+      parent: org_1p86wb
+      hq_city: div_yej1sb
+      sites: [poi_qb92av, poi_z4zhx8, poi_smaaca]
+      chief: {title: {zh: "总经理", en: "General Director"}, holder: {zh: "斯坦尼斯拉娃·霍卢贝克", en: "Stanislava Holubek"}}
+      products: {zh: "电力和首都的集中供暖；输电归姐妹公司国家电网公司", en: "Electricity, and district heating for the capital; transmission belongs to its sister company, the state grid"}
+    notes:
+      zh: "卡斯特里亚电力只管发电，输电是姐妹公司国家电网公司的事，所以停电时两家总能指着对方。它的三座主要电站各有各的主人：[[poi_qb92av]]烧煤和天然气，保的是首都的暖气；[[poi_smaaca]]的电大多送进山里的数据中心；[[poi_z4zhx8]]是国家电视台最爱拍的一座，电却有一半卖给了邻国，买主是布拉什科和[[div_wnxb26]]北谷，用外币结算。合同里写着，断供一小时要赔三倍的钱，因此电不够的时候，先停的总是国内。调度室有一张停电顺序表，排在最前面的是三角洲的虾塘和察尔塔，排在最后的是总统府和医院；养虾人不知道有这张表，但[[div_rnrvkw]]家家都备着柴油机。枯水年，公司和农民争同一库水，农业部开会裁决，通常是稻子先喝，灯后亮。水电工人住在坝下的家属区，电费全免，屋里的灯从来不关，说是习惯了听机器的声音，也习惯了看见光。"
+      en: "Kastrian Power only generates. Transmission belongs to its sister company, the state grid, so in a blackout each can always point at the other. Its three main stations each serve a different master. [[poi_qb92av]] burns coal and gas to keep the capital warm; most of the output of [[poi_smaaca]] goes to the data centre in the mountains; and [[poi_z4zhx8]], the one state television most likes to film, sells half its power abroad, to Brashko and to the north valley of [[div_wnxb26]], for foreign currency. The contracts demand triple damages for every hour of lost supply, so when there is not enough to go round it is the country's own lights that go out first. The control room keeps a list of the order in which districts are cut off, with the prawn ponds of the delta and Tsarta at the top and the presidential palace and the hospitals at the bottom. The prawn farmers have never been told of it, but every household in [[div_rnrvkw]] owns a diesel engine. In dry years the company and the farmers compete for the same reservoir and the agriculture ministry sits in judgement; as a rule the rice drinks first and the lamps come on afterwards. The hydro workers live below the dam and pay nothing for electricity. They never switch their lights off, being used, they say, to the sound of the machines and the sight of the glow."
+    history: {zh: "1949 年，独立后收归国有的几座城市电厂合并成国营电力公司。1960 年代国家在普里莫拉的沼泽下游筑坝，它第一次有了自己的水电站。2030 年前后的危机中公司付不起煤钱，首都有一个冬天只供半天暖气，人们至今记得。2038 年输电部分拆给国家电网公司，剩下的电站归入[[org_1p86wb]]；次年与邻国签下长期售电合同，外汇从此比电更要紧。近年大坝开始加高，由中国企业施工。", en: "In 1949 the town power stations nationalised after independence were merged into a state electricity company. In the 1960s the state dammed the marshes at Primora, and the company had a hydro station of its own for the first time. In the crisis around 2030 it could not pay for coal, and people still remember the winter when the capital was heated for only half of each day. In 2038 transmission was split off to the state grid company and the stations that remained went to [[org_1p86wb]]; the next year it signed long-term contracts to sell power to the neighbours, and since then foreign exchange has mattered more than electricity. A Chinese firm has lately begun raising the dam."}
+  - id: org_n131sy  # 恰尔纳机械厂
+    names: {zh: "恰尔纳机械厂", en: "Charna Machine Works"}
+    short_names: {zh: "恰尔纳", en: "Charna"}
+    based: div_srn7wv
+    founded: 1940
+    color: "#4A5240"
+    company:
+      tier: large
+      sector: {zh: "弹药与军工", en: "Ammunition and arms"}
+      form: {zh: "国有军工：股份归国投控股，生产任务由国防部下达", en: "State arms enterprise: shares held by the State Investment Holding of Kastria, production orders set by the defence ministry"}
+      employees: 16000
+      parent: org_1p86wb
+      hq_city: div_yej1sb
+      sites: [poi_ye3z8y]
+      chief: {title: {zh: "厂长", en: "Works Director"}, holder: {zh: "亚罗米尔·克利梅克", en: "Yaromir Klimek"}}
+      products: {zh: "炮弹、枪弹和引信；目录上写的是绞肉机、水泵和农具", en: "Shells, small-arms ammunition and fuses; the catalogue lists mincers, water pumps and farm tools"}
+    notes:
+      zh: "它对外叫机械厂，目录上印着绞肉机、水泵和三种犁，谁都知道造的是炮弹。绞肉机倒是真的在做，每年两千台，用来发给退休职工和应付来访的外国代表团，质量极好，三十年不用磨刀。主厂区[[poi_ye3z8y]]在[[div_vbs66e]]城下的山谷里，几公里内不许拍照，地图上那一片标的是「夏季牧场」。厂长的办公室和销售处却在首都[[div_yej1sb]]，离国防部只隔两条街，因为订单、钢材和奖金都从那里来；厂长每星期坐两次火车去厂里。工人签保密协议，工资比坦克厂高两成，多出来的部分叫「安静费」。瓦尼亚说布拉什科国民卫队打的炮弹是它造的，厂方回答说，自己从没有卖过一颗炮弹给布拉什科，只卖过水泵，数量确实有点多。每间装药车间门口都有一只铜盘，进门的人先用手摸一下，放掉身上的静电，老工人管这叫「跟工厂握手」；铜盘每十年要换一只，都是被手磨薄的。"
+      en: "Abroad it is called a machine works, and its catalogue shows mincers, water pumps and three kinds of plough, but everybody knows that it makes shells. The mincers are real enough: two thousand a year, given to retiring workers and shown to visiting delegations, and so well made that the blades need no sharpening for thirty years. The main plant, [[poi_ye3z8y]], lies in the valley below [[div_vbs66e]]. No photographs may be taken within several kilometres, and maps mark the spot as summer pasture. The director's office and the sales department are in the capital, [[div_yej1sb]], two streets from the defence ministry, since that is where the orders, the steel and the bonuses come from; the director takes the train out to the works twice a week. Workers sign a secrecy pledge and earn a fifth more than at the tank factory, a difference known as quiet money. Vania says the shells fired by the Brashko National Guard are made here. The works replies that it has never sold a single shell to Brashko, only water pumps, though admittedly rather a lot of them. At the door of each filling shop hangs a copper plate, which everyone touches on the way in to discharge static. The old hands call it shaking hands with the factory, and every ten years the plate has to be replaced, worn thin by palms."
+    history: {zh: "独立战争时，恰尔纳的铁匠在山谷里替起义军翻装子弹，1940 年共和国成立，政府把十几间铁匠铺合成一座国营厂，为了瞒过外国观察员，挂了「机械厂」的牌子，从此没有改过。1983 年一座装药车间爆炸，四十一人遇难，此后车间之间都隔着土堤。2030 年危机时工厂半年发不出工资，工人领绞肉机抵账。2035 年布拉什科冲突爆发，订单翻了三倍；2039 年股份划归[[org_1p86wb]]。", en: "In the war of independence the blacksmiths of Charna reloaded cartridges for the insurgents in the valley. When the republic was founded in 1940 the government joined a dozen or so smithies into one state works and, to mislead foreign observers, hung up a sign saying Machine Works, which has never been changed. In 1983 a filling shop exploded, killing forty-one, and the shops have been separated by earth banks ever since. In the crisis of 2030 there were no wages for half a year and workers were paid in mincers. The Brashko conflict of 2035 tripled the orders, and in 2039 the shares passed to [[org_1p86wb]]."}
+  - id: org_m6r2cw  # 维洛加汽车
+    names: {zh: "维洛加汽车", en: "Viloga Motors"}
+    short_names: {zh: "维洛加", en: "Viloga"}
+    based: div_srn7wv
+    founded: 2037
+    color: "#B0122B"
+    company:
+      tier: large
+      sector: {zh: "电动车", en: "Electric vehicles"}
+      form: {zh: "合资：卡斯特里亚汽车厂五成一，一家中国企业四成九", en: "Joint venture: the Kastrian Automobile Factory fifty-one per cent, a Chinese company forty-nine"}
+      employees: 31000
+      hq_city: div_qcrw3y
+      sites: [poi_sys1rh, poi_2wd96a]
+      chief: {title: {zh: "总经理", en: "General Manager"}, holder: {zh: "博热娜·拉扎雷克", en: "Bozhena Lazarek"}}
+      products: {zh: "电动轿车、公共汽车和电池组", en: "Electric cars, buses and battery packs"}
+    notes:
+      zh: "维洛加汽车是政府最愿意请外宾参观的地方：[[poi_sys1rh]]的车间刷得雪白，参观路线用黄线画好，走完正好四十分钟。合资的一方是城西的[[poi_yjybgj]]，出土地和工人，三万一千名员工里有一半是从老厂转来的；另一方是一家中国企业，出生产线、电池和软件。总经理按约定由本国人担任，技术副总由中方派，两人的办公室门对门，中间的走廊叫「翻译街」。第一辆下线的车由总统坐着绕厂区开了一圈，那辆车如今停在大厅里，座椅上罩着塑料布，司机的脚印都没有擦。首都的新公交车几乎全是它造的，轿车却卖得慢：政府机关按计划买走三分之一，普通人嫌贵，出租车司机说冬天在高原上跑不远。城东的[[poi_2wd96a]]供应电机和线束。老厂的工人看不惯午饭也要刷卡，社会党的议员每年来开一次会，要求两边同工同酬，因为中方派来的技师工资是本地技工的三倍。"
+      en: "Viloga Motors is where the government most likes to take its foreign guests. The halls of [[poi_sys1rh]] are painted snow-white, and a yellow line on the floor marks a tour that takes exactly forty minutes. One partner is [[poi_yjybgj]] on the west side of the city, which supplied the land and the workers; half the thirty-one thousand staff came over from the old plant. The other is a Chinese company, which supplied the lines, the batteries and the software. By agreement the general manager is a Kastrian and the technical deputy is sent from China. Their offices face one another, and the corridor in between is known as Interpreters' Street. The President rode round the site in the first car off the line. It now stands in the entrance hall with plastic over the seats, and even the driver's footprints have not been wiped away. Almost all the capital's new buses are built here, but the cars sell slowly: government offices take a third of them under the plan, ordinary people find them dear, and taxi drivers say they do not go far on the plateau in winter. [[poi_2wd96a]], east of the city, supplies motors and wiring. Men from the old plant dislike having to swipe a card for lunch, and once a year the Socialist Party's deputies hold a meeting here to demand equal pay for equal work, since technicians sent from China earn three times what local fitters do."
+    history: {zh: "2036 年总统上任，把电动车列为「数字复兴」的头一批工程。2037 年卡斯特里亚汽车厂和中国企业签约，合资公司在[[div_qcrw3y]]城东成立，2039 年第一辆车下线，电视台直播了三个小时。零部件产业园随后在旁边建起来，入驻的企业要保证八成工人是本地人。2045 年公司第一次向拉诺瓦出口公共汽车，出口的那批车比国内的多装了一台暖风机。", en: "The President took office in 2036 and put electric cars among the first projects of the digital renewal. In 2037 the Kastrian Automobile Factory and the Chinese company signed their contract and the joint venture was set up on the east side of [[div_qcrw3y]]; in 2039 the first car came off the line, in a broadcast lasting three hours. The components park was then built next door, on condition that eight in ten workers were local. In 2045 the company exported buses for the first time, to Ranova; those buses had one heater more than the ones sold at home."}
+  - id: org_d7hrwd  # 沃伊采克集团
+    names: {zh: "沃伊采克集团", en: "Vojcek Group"}
+    short_names: {zh: "沃伊采克", en: "Vojcek"}
+    based: div_srn7wv
+    founded: 2003
+    color: "#7A1F3D"
+    company:
+      tier: giant
+      sector: {zh: "钢铁、媒体、地产", en: "Steel, media and property"}
+      form: {zh: "家族控股的私人财团", en: "Private conglomerate controlled by one family"}
+      employees: 60000
+      owner: {zh: "奥尔德里赫·沃伊采克和两个子女，经一家在卡尔米拉登记的公司持股", en: "Oldrich Vojcek and two of his children, through a company registered in Kalmira"}
+      hq_city: div_yej1sb
+      sites: [poi_qpdjjm]
+      chief: {title: {zh: "董事长", en: "Chairman"}, holder: {zh: "奥尔德里赫·沃伊采克", en: "Oldrich Vojcek"}}
+      products: {zh: "螺纹钢和型钢、民营电视频道、住宅区和购物中心", en: "Reinforcing bar and steel sections, private television channels, housing estates and shopping centres"}
+    notes:
+      zh: "沃伊采克集团最赚钱的不是钢，不是电视，也不是房子，而是老板的电话簿。奥尔德里赫·沃伊采克和总统相识于二十多年前的[[div_yej1sb]]市政府，一个卖钢筋，一个管工程，两人至今每个星期天一起去河边钓鱼，谁也不带手机。集团在克列梅拉山里有两座炼钢厂，矿石买自[[org_hmpnhd]]，价格由[[org_1p86wb]]出面「协调」；钢筋卖给政府工程，工程旁边的地皮再由集团盖成公寓。首都城郊的[[poi_qpdjjm]]是它的门面，信用分高的会员打折，广播不停提醒顾客按时纳税。它还拥有全国最大的民营电视台，执照上写明只能播娱乐节目，全国性的新闻仍由国家电视台独占；台里收视率最高的是一档相亲节目，嘉宾的信用分显示在屏幕右下角。钢厂没有罢过工，因为工资总在选举前涨一次。做生意的人都知道一个行情：沃伊采克什么时候被总统骂了，什么时候就该卖掉手里的股票，可惜到今天还没有人等到那一天。"
+      en: "What earns the Vojcek Group most is not steel, nor television, nor housing, but the owner's address book. Oldrich Vojcek met the President more than twenty years ago at the city hall of [[div_yej1sb]], when one was selling reinforcing bar and the other was in charge of public works, and the two still go fishing together on Sundays, neither of them carrying a telephone. The group has two steelworks in the Kremela Hills. It buys ore from [[org_hmpnhd]] at a price that [[org_1p86wb]] helps to coordinate, sells the bar to government projects, and builds flats on the land beside them. [[poi_qpdjjm]], on the edge of the capital, is its shop window, where members with high credit scores get a discount and the loudspeakers keep reminding customers to pay their taxes on time. It also owns the largest private broadcaster in the country, licensed for entertainment only, since national news remains the monopoly of state television; its most-watched programme is a matchmaking show in which each guest's credit score appears in the bottom right-hand corner. The steelworks have never had a strike, because wages always go up just before an election. Businessmen share one market tip: the day the President scolds Vojcek is the day to sell. So far nobody has lived to see it."
+    history: {zh: "2003 年，奥尔德里赫·沃伊采克用两辆旧卡车在首都收废铁起家，几年后在私有化中低价买下山里一座停产的炼钢厂，不久又买下第二座。2030 年的危机里他用现金收购地皮，也为新成立的祖国复兴党出了第一笔竞选经费。2036 年以后几家独立电视台执照到期停播，他买下它们的设备和演播室，办起了娱乐频道。2041 年复兴购物中心开业，剪彩的是总理。", en: "In 2003 Oldrich Vojcek began collecting scrap iron in the capital with two old lorries. A few years later he bought an idle steelworks in the mountains cheaply in the privatisations, and soon afterwards a second. In the crisis of 2030 he bought land for cash, and gave the newly founded Homeland Renewal Party its first campaign money. After 2036, when several independent television stations lost their licences and went off the air, he bought their equipment and studios and launched his entertainment channels. The Renewal Shopping Centre opened in 2041; the prime minister cut the ribbon."}
+  - id: org_03qzvb  # 卡斯特里亚铁路
+    names: {zh: "卡斯特里亚铁路", en: "Kastrian Railways"}
+    short_names: {zh: "卡铁", en: "Kasrail"}
+    based: div_srn7wv
+    founded: 1940
+    color: "#1D4E89"
+    company:
+      tier: large
+      sector: {zh: "铁路", en: "Railways"}
+      form: {zh: "国有，由交通部管理", en: "State-owned, run under the transport ministry"}
+      employees: 52000
+      hq_city: div_yej1sb
+      sites: [rte_z0mgt8, rte_j2fsjr]
+      chief: {title: {zh: "总裁", en: "President"}, holder: {zh: "伊沃·德拉贝克", en: "Ivo Drabek"}}
+      products: {zh: "矿石和集装箱货运、城际客运、机车检修", en: "Ore and container freight, intercity passenger trains, locomotive repair"}
+    notes:
+      zh: "老百姓和路牌上都还叫它「国家铁路」，这是它的老名字。它的时刻表有两本，一本挂在车站，一本锁在调度室，后一本才算数。[[rte_z0mgt8]]只跑货车，每天三列满载的重载列车把铜精矿送到[[poi_jy2344]]；维萨科的铁矿石则要借[[rte_j2fsjr]]去恰尔纳，矿石车一来，客车就在最近的会让站停下，列车长会按规定广播「前方为国家让路」。乘客学会了在恰尔纳以南带一本书，车上的小贩把那几个会让站叫作「自己的食堂」。[[div_yej1sb]]到瓦尼亚斯韦滕的直通列车是个例外，从来不让任何车，因为晚点一分钟都要由两国的外交部互相解释。五万二千名职工里有许多是铁路世家，住在铁路新村，孩子上铁路小学，信号工的儿子娶机车司机的女儿。独立战争时，铁路工人的罢工委员会是今天劳动者联合会的前身之一，现在的工会办公室里还挂着当年的罢工旗，只是旗下面的桌子上摆的是疗养院申请表。"
+      en: "The public, and the signs on the stations, still call it the State Railways, which is its old name. It keeps two timetables, one posted in the stations and one locked in the control room, and it is the second that counts. [[rte_z0mgt8]] carries freight only, three loaded heavy trains a day taking copper concentrate down to [[poi_jy2344]]. The iron ore of Visako, however, has to share [[rte_j2fsjr]] on its way to Charna, and when an ore train comes the passenger train pulls into the nearest loop while the guard announces, as the rules require, that it is giving way to the nation. Passengers have learned to bring a book for the stretch south of Charna, and the hawkers on board call those loops their own canteen. The through train between [[div_yej1sb]] and Sveten in Vania is the exception: it gives way to nothing, because a single minute's delay has to be explained by one foreign ministry to the other. Many of the fifty-two thousand staff come from railway families. They live in railway estates and send their children to railway schools, and signalmen's sons marry engine drivers' daughters. The railwaymen's strike committee in the war of independence was one of the forerunners of today's Workers' Federation. The strike banner of those days still hangs in the union office; on the desk beneath it lie application forms for the sanatorium."
+    history: {zh: "王国解体后，王家铁路在东南诸省的线路和机车留给了新共和国，1940 年成立国家铁路。此后二十多年里，它把列维纳到拉祖尔纳的干线改成双线电气化，又从鲁多韦茨另修了一条重载线直通港口。2030 年的危机中它停掉了十一条乡间支线，至今没有恢复。2040 年公司改用现名，由交通部直接管理；财政部想把它并入[[org_1p86wb]]，铁路工人在食堂里拒绝吃了一天午饭，这件事便搁了下来。", en: "When the kingdom broke up, the royal railway's lines and engines in the south-eastern provinces were left to the new republic, which founded its State Railways in 1940. Over the next two decades and more it rebuilt the main line from Levina to Lazurna as an electrified double track, and laid a separate heavy-haul line from Rudovets straight to the port. In the crisis of 2030 it closed eleven rural branches, none of which has reopened. In 2040 it took its present name, directly under the transport ministry. The finance ministry wanted it for [[org_1p86wb]]; the railwaymen refused their canteen lunch for one day, and the matter was put aside."}
+  - id: org_3dd97b  # 卡斯特里亚航空
+    names: {zh: "卡斯特里亚航空", en: "Kastrian Airlines"}
+    short_names: {zh: "卡航", en: "Kasair"}
+    based: div_srn7wv
+    founded: 1955
+    color: "#C9502E"
+    company:
+      tier: pillar
+      sector: {zh: "航空", en: "Air transport"}
+      form: {zh: "国有载旗航空公司", en: "State-owned flag carrier"}
+      employees: 9000
+      hq_city: div_yej1sb
+      chief: {title: {zh: "总经理", en: "General Director"}, holder: {zh: "雷娜塔·波瓦雷克", en: "Renata Povarek"}}
+      products: {zh: "国内和国际客运、航空货运、夏季包机", en: "Domestic and international flights, air cargo and summer charters"}
+    notes:
+      zh: "[[div_srn7wv]]的载旗航空在外国的安全名单上进进出出，像潮水一样有规律：检查组来之前，公司把零件换新，名字就从名单上划掉；检查组走后一年半，又会写回去。机长们说，飞机其实一直是同一批飞机。它的基地在[[poi_rz867y]]，每天飞[[div_w1m3ce]]、[[div_ktbmxc]]和塞韦尔纳，每周有几班去拉诺瓦的安博哈拉和萨希勒，去中国的航班每周三班，去程坐满做生意的人，回程的货舱装满监控摄像头。飞往斯韦滕的航线时开时停，公司干脆把这条线的空乘编成一个小组，停航时去餐厅端盘子。信用分低的人在柜台前要另交审批单，所以地勤练出了一种很轻的说话方式，不让后面排队的人听见。公司年年亏损，由国家预算补上，因为总统说过，没有自己的飞机就不像一个国家。飞机上的餐食只有河鱼烩饭，三十年没换过菜单，据说这是全公司唯一从未被检查组批评过的东西。"
+      en: "The flag carrier of [[div_srn7wv]] goes on and off foreign safety lists as regularly as the tide. Before the inspectors come the company fits new parts and its name is struck off; a year and a half after they leave it is written back in. The captains remark that the aircraft are the same ones throughout. From its base at [[poi_rz867y]] it flies daily to [[div_w1m3ce]], [[div_ktbmxc]] and Severna, a few times a week to Ambohara and Sahil in Ranova, and three times a week to China, going out full of businessmen and coming back with its hold full of surveillance cameras. The Sveten route opens and closes so often that its cabin crew have been made a unit of their own, and wait at table in the canteen whenever it is suspended. Passengers with low credit scores must hand in an extra permit at the desk, and the ground staff have developed a very soft way of speaking, so that the people behind in the queue do not hear. The company loses money every year and the state budget makes it good, for the President once said that a country without aircraft of its own hardly looks like a country. The only meal on board is river-fish rice. The menu has not changed in thirty years, and it is said to be the one thing in the company the inspectors have never criticised."
+    history: {zh: "1955 年，空军转让三架旧运输机，政府用它们开通了首都到列维纳的航线，头一批乘客自带小板凳。1970 年代公司第一次飞出本岛，去拉诺瓦。2030 年的危机里它半数飞机停飞，拆东补西，第一次上了外国的安全名单。2036 年以后国家出钱租来新机，2041 年开通中国航线；2044 年一架客机冲出列维纳的跑道，无人死亡，公司又上了一回名单。", en: "In 1955 the air force handed over three old transports, and the government used them to open a route from the capital to Levina; the first passengers brought their own stools. In the 1970s the company flew beyond the island for the first time, to Ranova. In the crisis of 2030 half its fleet was grounded and stripped to keep the other half flying, and it appeared on a foreign safety list for the first time. After 2036 the state paid to lease newer aircraft, and the China route opened in 2041. In 2044 an airliner ran off the runway at Levina. Nobody was killed, but the company was on the list once more."}
+  - id: org_vgxys8  # 科扎克重工
+    names: {zh: "科扎克重工", en: "Kozak Heavy Industries"}
+    short_names: {zh: "科扎克", en: "Kozak"}
+    based: div_srn7wv
+    founded: 1951
+    color: "#2F6F73"
+    company:
+      tier: large
+      sector: {zh: "重型机械", en: "Heavy machinery"}
+      form: {zh: "私有化后的上市公司，前厂长一家持股四成", en: "Listed company since privatisation; the former director's family holds forty per cent"}
+      employees: 27000
+      owner: {zh: "股票在卡尔米拉交易所上市；科扎克家族四成，职工股一成", en: "Listed on the Kalmira Exchange; the Kozak family holds forty per cent and the workers ten"}
+      hq_city: div_w1m3ce
+      chief: {title: {zh: "董事长", en: "Chairwoman"}, holder: {zh: "哈娜·科扎克", en: "Hana Kozak"}}
+      products: {zh: "港口起重机、矿山卡车、水闸闸门和挖泥船", en: "Port cranes, mining lorries, sluice gates and dredgers"}
+    notes:
+      zh: "科扎克重工的厂门上有两块牌子，新的写着家族的姓，旧的「列维纳国营重型机械厂」没有摘，漆还年年重刷。它造码头起重机、矿山卡车、水闸和挖泥船，[[div_w1m3ce]]的海堤加高一尺，厂里就多一份闸门订单；[[org_hmpnhd]]的矿车也有一半在这里大修。私有化时工厂卖给了自己的厂长，价钱等于厂里两台水压机，这件事本地人说了五十年，科扎克家从不否认，只说当时没有第二个人愿意接手一万张欠薪的工资条。工人因此分到一成股份，每年春天在装配大厅开股东会，坐的是工具箱，投票举扳手。公司把股票挂在[[poi_c71dhy]]，而不是国内，这是家族最精明的一步：外国股东一多，[[org_1p86wb]]想收回工厂就得先向半个岛解释。作为交换，公司每逢选举都给执政党的集会免费搭台，台子搭得很结实，会后拆下来，还能当吊车的配重用。"
+      en: "There are two signs over the gate of Kozak Heavy Industries. The new one bears the family's name; the old one, Levina State Heavy Machinery Works, was never taken down and is repainted every year. The firm builds dockside cranes, mining lorries, sluices and dredgers. Each time the sea wall at [[div_w1m3ce]] is raised by a foot the works gets another order for gates, and half the lorries of [[org_hmpnhd]] come here for overhaul. In the privatisation the plant was sold to its own director for the price of two of its hydraulic presses. Local people have been telling the story for fifty years and the Kozaks never deny it; they say only that nobody else was willing to take on ten thousand unpaid wage slips. The workers received a tenth of the shares as part of the deal. Each spring they hold a shareholders' meeting in the assembly hall, sitting on toolboxes and voting by raising a spanner. The family's shrewdest move was to list the shares on [[poi_c71dhy]] rather than at home: with so many foreign shareholders, [[org_1p86wb]] would have to explain itself to half the island before it could take the plant back. In return the company builds the platforms for the ruling party's rallies free of charge at every election. They are very solid platforms, and once dismantled they serve as counterweights for the cranes."
+    history: {zh: "1951 年，政府在列维纳建国营重型机械厂，修理战争中损坏的码头吊车。最兴旺时它有三万工人，自己的足球队两次拿过全国冠军。1990 年代工厂接不到订单，欠薪一年多，1997 年卖给了厂长兹代涅克·科扎克。他砍掉四成车间，专做港口和矿山设备。2034 年公司在卡尔米拉上市；2043 年他去世，女儿哈娜接任，她当年是厂里第一个考到吊车执照的女工。", en: "In 1951 the government built a state heavy-machinery works at Levina to repair dock cranes damaged in the war. In its heyday it had thirty thousand workers and a football team that was twice national champion. In the 1990s the orders dried up and wages fell more than a year behind; in 1997 it was sold to its director, Zdenek Kozak. He closed two shops in every five and concentrated on equipment for ports and mines. The company was listed in Kalmira in 2034. He died in 2043 and was succeeded by his daughter Hana, who had once been the first woman in the works to hold a crane driver's licence."}
+  - id: org_ee3hsw  # 蔚蓝数据
+    names: {zh: "蔚蓝数据", en: "Lazur Data"}
+    short_names: {zh: "蔚蓝", en: "Lazur"}
+    based: div_srn7wv
+    founded: 2040
+    color: "#1C8DB8"
+    company:
+      tier: large
+      sector: {zh: "数据中心与算力", en: "Data centres and computing power"}
+      form: {zh: "合办：国投控股五成一，外国投资人四成九", en: "Joint undertaking: the State Investment Holding of Kastria fifty-one per cent, foreign investors forty-nine"}
+      employees: 12000
+      hq_city: div_ktbmxc
+      chief: {title: {zh: "首席执行官", en: "Chief Executive"}, holder: {zh: "利布谢·霍尔尼亚克", en: "Libushe Hornyak"}}
+      products: {zh: "出租算力、数据存储和人工标注", en: "Rented computing power, data storage and manual labelling"}
+    notes:
+      zh: "蔚蓝数据的合同只有四页，其中一页写着：客户不必说明用途，公司也不会询问。它把机房建在[[div_ktbmxc]]城外种过橄榄的梯田上，高地夜里凉，省了一半的空调钱；电由[[org_dpw0dv]]按水电的成本价供应，比居民电价便宜一半，这才是外国客户肯来的原因。他们有动画公司、药厂、几家从不留地址的贸易商，据说还有岛上某个国家的税务局。它和国家安全总局山里的数据中心没有关系，这句话公司在每一份新闻稿的末尾都要重复一遍，于是人人都记住了。一万两千名员工里只有两千人管机器，其余的在城北几座旧宿舍楼里给图片和录音贴标签，按件计酬，大多是旅游淡季没活干的季节工，夏天端盘子，冬天教机器认盘子。旺季城里轮流停水，机房的冷却塔却不停，老城的居民为此写过联名信。公司的答复是送给老城一座喷泉，喷泉的水是循环的，旁边立着牌子，写明不可饮用。"
+      en: "A contract with Lazur Data runs to four pages, one of which states that the customer need not say what the work is for and the company will not ask. Its halls stand on terraces outside [[div_ktbmxc]] where olives used to grow. The nights are cool on the high ground, which halves the bill for air conditioning, and [[org_dpw0dv]] supplies electricity at the cost price of hydropower, half of what households pay; that is the real reason foreign customers come. They include animation studios, drug makers, several traders who never leave an address and, it is said, the tax office of one of the island's states. The company has no connection with the State Security Directorate's data centre in the mountains. It repeats this at the end of every press release, so that everybody remembers it. Only two thousand of its twelve thousand employees look after machines. The rest sit in old hostel blocks in the north of the city putting labels on pictures and recordings at piece rates. Most are seasonal workers with nothing to do outside the holiday months, who carry plates in summer and in winter teach machines to recognise plates. In high season the city's water is cut off district by district, but the cooling towers never stop, and the people of the old town once sent in a petition. The company replied by giving the old town a fountain. Its water is recirculated, and a sign beside it says that it is not for drinking."
+    history: {zh: "2040 年，[[org_1p86wb]]和一批外国投资人在复兴投资论坛上签约，成立蔚蓝数据，政府许诺二十年不涨电价。第一座机房 2042 年投产，占的是一片因缺水而荒掉的橄榄园。2046 年《湖岸》报道有诈骗团伙租用它的算力，公司否认，第二天在合同里加上了「不会询问」那一页。2048 年第三座机房建成，算力超过了首都所有机构的总和。", en: "In 2040 [[org_1p86wb]] and a group of foreign investors signed an agreement at the Renewal Investment Forum to set up Lazur Data, and the government promised not to raise its electricity price for twenty years. The first hall opened in 2042, in an olive grove abandoned for want of water. In 2046 The Lakeshore reported that a fraud ring was renting its computing power. The company denied it, and the next day added to its contracts the page saying that it will not ask. With the third hall, finished in 2048, it had more computing power than every institution in the capital put together."}

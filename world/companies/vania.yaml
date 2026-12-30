@@ -1,0 +1,284 @@
+# Companies of the Federal Republic of Vania (M302). The block each company has is described in pipeline/atlas/companies.py
+# and docs/companies.md. The Gornava Mining Consortium (org_sz3rtg) is in world/politics.yaml.
+companies:
+  - id: org_stzwgv  # 瓦尼亚联邦铁路
+    names: {zh: "瓦尼亚联邦铁路", en: "Vanian Federal Railways"}
+    short_names: {zh: "联邦铁路", en: "Federal Railways"}
+    based: div_mxk885
+    founded: 1972
+    color: "#1D4F91"
+    company:
+      tier: giant
+      sector: {zh: "铁路", en: "Railways"}
+      form: {zh: "联邦国有公司", en: "Federally owned company"}
+      employees: 120000
+      owner: {zh: "联邦政府全资，由联邦交通部代行股东权利", en: "Wholly owned by the federation; the Federal Ministry of Transport acts as shareholder"}
+      hq_city: div_y0425r
+      sites: [rte_khh7rz, rte_kyx6zh, rte_bcv4fc, poi_sv0q8m]
+      chief: {title: {zh: "总经理", en: "General Manager"}, holder: {zh: "兹登卡·科索瓦茨", en: "Zdenka Kosovac"}}
+      products: {zh: "干线客运和货运、线路养护、机车检修；海岸上的地方铁路和首都电车不归它管", en: "Main-line passenger and freight services, track maintenance and locomotive repair; the coastal local line and the capital's trams are not its business"}
+    notes:
+      zh: "瓦尼亚联邦铁路是全国最大的雇主，十二万人里有四万是养路工。它经营[[rte_khh7rz]]、[[rte_kyx6zh]]和[[rte_bcv4fc]]，也开[[rte_xr46mb]]瓦尼亚一侧的列车；高速线年年赚钱，赚来的钱大半填进了平原上的慢车。公司归联邦，戈尔纳瓦境内的维护费却大半由省里出，每年冬天两边都要为扫雪的账单吵一次。机车在[[poi_sv0q8m]]检修，道岔冻坏的时候要向军队借人，[[mil_aeyt42]]的抢修排和老工长们早就互相叫得出名字。铁路工人工会是公司里真正的第二个董事会：票价、班表和关站都要先问它，全线停工超过一个星期，交通部长多半保不住位子，至今已有四位部长这样离任。现任部长[[per_0tjkjh]]自己当过调度员和工会分会副主席，工人们说这回换不动了，她说正因为如此才难谈。通往[[div_2s5x7j]]的线路断在停火线前一站，那边几百名老职工的工龄档案仍锁在总公司的柜子里，每年照样往上加一年。"
+      en: "Vanian Federal Railways is the largest employer in the country, and forty thousand of its hundred and twenty thousand people look after the track. It runs [[rte_khh7rz]], [[rte_kyx6zh]] and [[rte_bcv4fc]], and the trains on the Vanian side of [[rte_xr46mb]]. The high-speed line makes money every year, most of which goes to keep the slow trains of the plain running. The company belongs to the federation, yet the province pays most of the upkeep inside Gornava, and each winter the two sides quarrel over the bill for clearing snow. Engines are overhauled at [[poi_sv0q8m]]; when points freeze and break, the railway borrows men from the army, and the repair platoon of [[mil_aeyt42]] and the old gangers have long been on first-name terms. The railway workers' union is in effect a second board. Fares, timetables and station closures are put to it first, and when the whole network stops for more than a week the transport minister seldom survives; four have left that way so far. The present minister, [[per_0tjkjh]], was once a dispatcher and a union branch vice-chair herself. The men say this one cannot be shifted; she says that is just what makes the talks hard. The line into [[div_2s5x7j]] ends one station short of the ceasefire line, but the service records of several hundred old employees on the far side are still locked in a cabinet at head office, and each year another year is added to them."
+    history: {zh: "前身是维德拉王国的王家铁路。王国解体后，各省各管一段，车到省界要换机车；1972 年联邦把它们收拢成一家公司，第一件事是统一时刻表。1981 年第一次全线罢工，十一天后交通部长辞职，从此成了惯例。2036 年布拉什科停火，东部平原干线被停火线截断，公司转而同中国企业合作改建穿过托尔卡的山区线。最近一次大罢工在 2045 年底，持续九天，次年三月内阁改组时部长换了人。", en: "The company descends from the royal railways of the Kingdom of Vidra. When the kingdom broke up each province ran its own stretch and trains changed engines at provincial borders; in 1972 the federation gathered them into one company, whose first act was a single timetable. The first strike across the whole network came in 1981, and the transport minister resigned after eleven days, which set the custom. In 2036 the Brashko ceasefire line cut the eastern trunk line across the plain, and the company turned to rebuilding the mountain line through Torka with Chinese firms. The latest great strike, at the end of 2045, lasted nine days; in the cabinet reshuffle of the following March the minister was replaced."}
+
+  - id: org_m1et9v  # 瓦尼亚联邦储蓄银行
+    names: {zh: "瓦尼亚联邦储蓄银行", en: "Federal Savings Bank of Vania"}
+    short_names: {zh: "联邦储蓄", en: "Federal Savings"}
+    based: div_mxk885
+    founded: 1972
+    color: "#2E6E4E"
+    company:
+      tier: large
+      sector: {zh: "银行", en: "Banking"}
+      form: {zh: "国有控股上市公司", en: "Listed company, majority state-owned"}
+      employees: 42000
+      owner: {zh: "联邦政府持股六成，其余在斯韦滕证券交易所上市", en: "Sixty per cent held by the federation, the rest listed on the Sveten Stock Exchange"}
+      hq_city: div_y0425r
+      sites: [bld_pp9neh]
+      chief: {title: {zh: "行长", en: "President"}, holder: {zh: "托米斯拉夫·格尔古里奇", en: "Tomislav Grgurich"}}
+      products: {zh: "储蓄、小额贷款、联邦养老金和农业补贴的发放", en: "Savings, small loans, and the payment of federal pensions and farm subsidies"}
+    notes:
+      zh: "瓦尼亚联邦储蓄银行在全国每个小城都有网点，大多开在邮局隔壁，门面漆成一样的绿色。退休金和农业补贴大多从它这里发，每月头几天各地网点提早一小时开门，柜员要先给老人们念一遍存折上的数字。总行在[[bld_pp9neh]]，楼高，利润却薄：法律规定人口不到五千的镇，网点关一处要经联邦议院点头，二十年来议院只点过三次头。[[org_xar81j]]说它是拿国库的钱同别人抢生意，它回答说，那三百多个亏本的网点，随时欢迎对方接手。[[div_2s5x7j]]停火线以南的老人仍领联邦的养老金，钱由它拨到北边的邮局，柜员按月过去坐几天，只认人，不问从哪条路来；它从前在布拉什科城里的分行，如今是[[bld_8aj3ea]]，年报里这处房产至今按原价列着，备注写「暂不能使用」。外来劳工可以在这里开户汇款，但因为没有完整的公民权，办不了住房贷款，银行的工会每年都把这一条写进谈判清单。"
+      en: "The Federal Savings Bank of Vania has a branch in every small town in the country, usually next door to the post office and always painted the same green. Most pensions and farm subsidies are paid through it, and in the first days of each month branches open an hour early so that the clerks can read old people the figures in their passbooks. Its head office is [[bld_pp9neh]]. The tower is high and the profits are thin, for by law no branch in a town of under five thousand people may close without the Federal Assembly's consent, which it has given three times in twenty years. [[org_xar81j]] says the bank competes with other people's business on the treasury's money; it replies that its rival is welcome at any time to take over the three hundred or so branches that run at a loss. Old people south of the ceasefire line in [[div_2s5x7j]] still draw federal pensions. The bank sends the money to the post offices on the northern side, where its clerks sit for a few days each month and check faces without asking which road anyone came by. Its former branch in the city of Brashko is now [[bld_8aj3ea]]; the annual report still lists the building at its old value, with the note 'temporarily unavailable'. Migrant workers may open accounts here and send money home, but without full citizenship they cannot have a mortgage, a point the bank's union puts on its list of demands every year."
+    history: {zh: "王国时代，王室邮政局在柜台上替人存钱，存折上印着王冠。1972 年联邦把储蓄业务从邮政分出来，单独设行，老存折盖一个十四颗星的章继续有效。1997 年银行上市，联邦留下六成股份，条件是小镇网点一处不减。2035 年布拉什科宣布独立，当地十九处网点一夜之间换了主人，银行用了两年把储户的账目从备份里一笔一笔补齐。", en: "Under the kingdom the Royal Post took savings over the counter, in passbooks printed with a crown. In 1972 the federation split the savings business from the post and made it a bank of its own, and the old passbooks stayed good once stamped with fourteen stars. The bank was listed in 1997, the federation keeping sixty per cent, on condition that no small-town branch was cut. When Brashko declared independence in 2035 its nineteen branches there changed hands overnight, and the bank spent two years restoring the depositors' accounts from backups, entry by entry."}
+
+  - id: org_xar81j  # 斯韦滕商业银行
+    names: {zh: "斯韦滕商业银行", en: "Svetenska Banka"}
+    short_names: {zh: "斯韦滕商行", en: "Svetenska"}
+    based: div_mxk885
+    founded: 1889
+    color: "#6B1F3A"
+    company:
+      tier: large
+      sector: {zh: "银行", en: "Banking"}
+      form: {zh: "上市公司", en: "Listed company"}
+      employees: 30000
+      hq_city: div_y0425r
+      chief: {title: {zh: "首席执行官", en: "Chief Executive"}, holder: {zh: "达尼察·武凯利奇", en: "Danitsa Vukelich"}}
+      products: {zh: "企业贷款、住房贷款、证券承销和外汇", en: "Corporate loans, mortgages, underwriting and foreign exchange"}
+    notes:
+      zh: "斯韦滕商业银行总行在首都的[[div_0b49qd]]，是城里人的银行：律师、公务员、医生和上市公司的工资账户多半开在这里。它不在十万人以下的城市设分行，平原上的人因此叫它「柏油路银行」，路铺到哪里它开到哪里；它的客户经理则爱说，[[org_8w2tpa]]的抵押品会自己走掉，指的是牛。两家互相看不上，却年年要坐到一张桌子上，因为粮食出口的外汇结算只有它能做。它的大客户是[[org_fnfc91]]和[[org_dmw9q7]]，行里有一间专门的会议室，桌子做得特别长，好放工程图。它也算得很清楚：下谷的产权在国际上不算数，它对[[div_sajfdg]]的房产一律不放贷，瓦尼亚统一阵线为此号召过两次抵制；[[div_e4j47k]]停缴联邦税以后，它把戈尔纳瓦市政债券的利率调高了半个百分点，省里说这是政治，它说这是算术。银行每年公布首都房价，市议会辩论廉租房时，左右两边引用的是同一张表。"
+      en: "Svetenska Banka has its head office in the capital's [[div_0b49qd]] and is the townsman's bank: lawyers, civil servants, doctors and most listed companies keep their payroll accounts here. It opens no branch in a city of under a hundred thousand people, so on the plain they call it the tarmac bank, since it goes only where the road is paved. Its account managers like to say that the collateral at [[org_8w2tpa]] can walk away by itself, meaning the cows. The two look down on each other, yet they must sit at one table every year, because only Svetenska can settle the foreign exchange for grain exports. Its great clients are [[org_fnfc91]] and [[org_dmw9q7]], and one meeting room has an extra-long table made for unrolling engineering drawings. It is exact in its reckoning. Title to land in the Lower Valley counts for nothing abroad, so it lends on no property in the [[div_sajfdg]], for which the Vanian Unity Front has twice called a boycott; and when [[div_e4j47k]] stopped paying federal tax it asked half a point more on Gornava's city bonds. The province called that politics; the bank called it arithmetic. Every year it publishes house prices in the capital, and when the city council argues about cheap housing both sides quote the same table."
+    history: {zh: "1889 年由斯韦滕商人行会的十二家会员凑股开办，起初只给行会里的人贴现票据。王国解体那几年，它把金库里的王国纸币按面值换给储户，几乎破产，也因此留住了首都的客户。1998 年它提出收购平原农民银行，被对方的社员大会以九比一否决。2020 年谷地战争开打后股价跌去一半，此后银行立下规矩，不在有争议的土地上放贷。", en: "It was opened in 1889 with shares subscribed by twelve members of the Sveten merchants' guild, and at first discounted bills only for guild members. In the years when the kingdom fell apart it exchanged the royal notes in its vault for depositors at face value, which nearly ruined it and kept it the capital's custom. In 1998 it offered to buy the Plains Farmers' Bank and was voted down nine to one by that bank's members. Its shares lost half their value after the valley war began in 2020, and it has since had a rule against lending on disputed land."}
+
+  - id: org_8w2tpa  # 平原农民银行
+    names: {zh: "平原农民银行", en: "Plains Farmers' Bank"}
+    short_names: {zh: "农民银行", en: "Farmers' Bank"}
+    based: div_mxk885
+    founded: 1924
+    color: "#C9971C"
+    company:
+      tier: large
+      sector: {zh: "合作银行", en: "Co-operative banking"}
+      form: {zh: "合作制，社员一人一票", en: "Co-operative; one member, one vote"}
+      employees: 16000
+      owner: {zh: "约六十万名入股社员，大多是农民", en: "About six hundred thousand share-holding members, most of them farmers"}
+      hq_city: div_6eyxxw
+      sites: [bld_jveq2y]
+      chief: {title: {zh: "行长", en: "President"}, holder: {zh: "斯蒂佩·马鲁尼奇", en: "Stipe Marunich"}}
+      products: {zh: "春耕贷款、农机贷款、粮食仓单抵押和农村储蓄", en: "Spring sowing loans, machinery loans, lending against grain in store, and rural savings"}
+    notes:
+      zh: "平原农民银行归存钱和借钱的人所有。每户入一股，不论地多地少都是一票；行长四年选一次，选举放在[[div_6eyxxw]]丰收集市的那个星期，社员代表卖完粮食顺路投票，候选人要站在车斗上讲话。现任行长斯蒂佩·马鲁尼奇种过三十年甜菜，竞选时只答应了一件事：信贷员每年至少下地两次。总行[[bld_jveq2y]]里还用着王国时代的柜台，来贷款的人先被问今年的雨水，再被问去年的收成，最后才谈利息。春天借，秋后还，枯水年只收利息、本金顺延，这是章程里写明的，银行因此比谁都关心[[poi_n6c92t]]的水位，农会去首都为灌溉用水请愿，大客车是它包的。买化肥的贷款直接付给[[org_9jnm5z]]，价格由银行代全体社员去谈，两家每年二月要僵上几个星期。大农场主近年抱怨一人一票不公平，他们的存款占了一半，票却不到百分之三；修改章程的提案三次上大会，三次没有通过。"
+      en: "The Plains Farmers' Bank belongs to the people who save and borrow there. Each household takes a share and has one vote however much land it farms. The president is elected every four years in the week of the harvest fair at [[div_6eyxxw]], when members' delegates sell their grain and vote on the way home, and candidates speak from the back of a trailer. The present one, Stipe Marunich, grew sugar beet for thirty years and made a single promise in his campaign: that every loan officer would walk the fields at least twice a year. The head office, [[bld_jveq2y]], still uses its counter from the days of the kingdom. A borrower is asked first about this year's rain, then about last year's harvest, and only then about interest. Money is lent in spring and repaid after harvest; in a dry year only the interest is due and the principal waits, as the statutes lay down. The bank therefore watches the water level at [[poi_n6c92t]] more closely than anyone, and when the farmers' unions go to the capital to petition over irrigation it hires the coaches. Fertiliser loans are paid straight to [[org_9jnm5z]] at a price the bank negotiates for all its members, and each February the two are deadlocked for weeks. Large landowners have begun to complain that one member, one vote is unfair, since they hold half the deposits and under three per cent of the votes. A change to the statutes has gone to the assembly three times and failed three times."
+    history: {zh: "1924 年平原上连着两年歉收，粮商压价收地，拉多诺一带的四十一个村合伙开了这家银行，第一笔贷款是十一袋麦种。联邦成立后它吸收了各县的信用社，成为全国性的合作银行。1998 年斯韦滕商业银行出价收购，社员代表在谷物交易所的大厅里投票，九成反对。2031 年大旱，银行把全部春耕贷款顺延一年，当年亏损，没有一户社员因此卖地。", en: "In 1924, after two failed harvests, grain merchants were buying up land cheaply, and forty-one villages round Radono founded the bank together; its first loan was eleven sacks of seed wheat. After the federation was formed it took in the credit unions of the counties and became a national co-operative bank. In 1998 Svetenska Banka made an offer for it, and the members' delegates, voting in the hall of the grain exchange, turned it down by nine in ten. In the great drought of 2031 it put off every sowing loan for a year. It made a loss, and no member household had to sell its land."}
+
+  - id: org_fnfc91  # 德拉甘工业
+    names: {zh: "德拉甘工业", en: "Dragan Industrija"}
+    short_names: {zh: "德拉甘", en: "Dragan"}
+    based: div_mxk885
+    founded: 1887
+    color: "#3A3F47"
+    company:
+      tier: giant
+      sector: {zh: "机床、汽车零件与军工", en: "Machine tools, car parts and armaments"}
+      form: {zh: "家族控股的上市公司", en: "Listed company controlled by the founding family"}
+      employees: 100000
+      owner: {zh: "德拉甘家族持有五成二的表决权，其余在斯韦滕证券交易所上市", en: "The Dragan family holds fifty-two per cent of the votes; the rest is listed on the Sveten Stock Exchange"}
+      hq_city: div_m8s5z2
+      sites: [poi_ekxm03, poi_mpw33h, poi_bk7ets]
+      chief: {title: {zh: "董事长", en: "Chairman"}, holder: {zh: "布拉尼米尔·德拉甘", en: "Branimir Dragan"}}
+      products: {zh: "车床和铣床、铸件、车桥和变速箱、火炮身管和装甲车底盘", en: "Lathes and milling machines, castings, axles and gearboxes, gun barrels and armoured-vehicle chassis"}
+    notes:
+      zh: "德拉甘工业是瓦尼亚最大的私营企业，五十多家工厂分布在六个省，论产值仍排在联邦有股份的利斯特万汽车公司之后，而后者正是它最大的客户。起家的[[poi_ekxm03]]和[[poi_mpw33h]]都在[[div_m8s5z2]]城西，如今订单少了，机床厂的工人减了一半；赚钱的是[[poi_bk7ets]]这样的零件厂，和几座不挂牌子的军工车间，国防军自行火炮的身管都在那里镗出来。工会算过一笔账：公司每在老城裁一个人，就在别处招两个，新人里有不少是来自南塔拉什和托尔卡、工资低一截的外来工人；公司说这是客户压价压出来的，汽车公司说自己从没规定过谁的工资。德拉甘家的人进公司前要先在铸造厂干满一年，用母亲的姓登记，车间里其实人人都知道。工匠节比赛打剪刀，董事长年年报名，最好的一次得过第四。[[org_xar81j]]是它的主办银行；社会民主联盟和瓦尼亚统一阵线都来厂门口拉票，家族两边都不捐款，只给城里的职业学校捐机床。"
+      en: "Dragan Industrija is the largest private company in Vania, with more than fifty factories in six provinces. By output it still comes second to the Listvan Motor Company, in which the federation has a stake and which is also its biggest customer. [[poi_ekxm03]] and [[poi_mpw33h]], where it began, stand on the west side of [[div_m8s5z2]]; orders have fallen and the machine tool works has half the men it had. The money is made in parts plants such as [[poi_bk7ets]], and in a few arms shops with no sign on the gate, where the barrels of the army's self-propelled guns are bored. The union has done the sum: for each job the company cuts in the old town it creates two elsewhere, many of them filled by workers from South Talash and Torka on lower pay. The company says its customers' prices force this; the motor company says it has never told anyone what to pay. A Dragan who wants to join the firm first spends a full year in the foundry, registered under the mother's surname, though everyone on the floor knows. The chairman enters the scissors-forging contest at the Craftsmen's Festival every year, and his best result so far is fourth. [[org_xar81j]] is the company's main bank. The Social Democratic Union and the Vanian Unity Front both canvass at the gates; the family gives money to neither, and gives machine tools to the town's vocational school."
+    history: {zh: "1887 年，铁匠伊沃·德拉甘在维塞尔纳集市边开了一间铺子，给农民打犁头。铁路修来以后他替机车修轮箍，1912 年建起机床厂，1931 年买下隔壁的铸造厂。联邦成立后新组建的国防军要自己的炮，德拉甘接了第一批身管的订单。1978 年它在利斯特万设零部件厂，跟着汽车业长大；1994 年上市，家族保留了多数表决权。2035 年布拉什科开战，军工订单翻了一番。", en: "In 1887 the blacksmith Ivo Dragan opened a forge beside Veselna's market and beat out ploughshares for farmers. When the railway came he repaired tyres for locomotive wheels; in 1912 he built the machine tool works, and in 1931 the firm bought the foundry next door. After the federation was formed its new armed forces wanted guns of their own, and Dragan took the first order for barrels. In 1978 it set up the parts works in Listvan and grew with the car industry; it was listed in 1994, the family keeping a majority of the votes. When fighting broke out over Brashko in 2035 its arms orders doubled."}
+
+  - id: org_c212zx  # 瓦尼亚联合通讯
+    names: {zh: "瓦尼亚联合通讯", en: "Vanian United Communications"}
+    short_names: {zh: "联合通讯", en: "United Comms"}
+    based: div_mxk885
+    founded: 1993
+    color: "#E06A1B"
+    company:
+      tier: large
+      sector: {zh: "电话、宽带与邮政", en: "Telephones, broadband and post"}
+      form: {zh: "国有控股上市公司", en: "Listed company, majority state-owned"}
+      employees: 70000
+      owner: {zh: "联邦政府持股五成一，其余在斯韦滕证券交易所上市", en: "Fifty-one per cent held by the federation, the rest listed on the Sveten Stock Exchange"}
+      hq_city: div_y0425r
+      chief: {title: {zh: "总裁", en: "President"}, holder: {zh: "米尔科·巴伦", en: "Mirko Balen"}}
+    notes:
+      zh: "瓦尼亚联合通讯把电话、宽带和邮政装在同一间屋子里。乡下的营业所通常只有一个柜台，左边收包裹，右边修手机，同一位职员上午骑车送信，下午爬杆接线；实在太小的村子由杂货店代办，像[[div_53yvyc]]那样，店主领一顶橙色的帽子和一笔补贴。七万名员工里四万是邮递员，信件一年比一年少，邮政靠宽带的利润养着，股东每年在大会上问一次能不能拆开，联邦代表每年投一次反对票。法律规定同一封信寄到全国任何地方都是一个价钱，[[div_e4j47k]]拒缴联邦税的这些年，送往高原的信也没有晚过一天，公司说邮票已经付过钱了。只有停火线过不去：寄往布拉什科城的信送到[[div_c5katn]]为止，存在分拣中心后面的一间库房里，按街道和门牌排好，已经排满了十一排架子。邮政与通信工会最怕的是自动取件柜，每装一百个就要同公司重谈一次岗位。[[org_m1et9v]]的柜台多半设在它隔壁，两家共用一把后门钥匙。"
+      en: "Vanian United Communications puts telephones, broadband and the post in one room. A country office usually has a single counter, parcels on the left and mobile phones mended on the right, and the same employee delivers letters by bicycle in the morning and climbs poles to join wires in the afternoon. Villages too small for that are served by the grocer, as in [[div_53yvyc]], who receives an orange cap and an allowance. Forty thousand of the seventy thousand staff are postmen and postwomen. Letters grow fewer each year and the post lives on the profits of broadband; every year at the general meeting shareholders ask whether the two might be separated, and every year the federation's representative votes against. By law a letter costs the same to anywhere in the country. All through the years in which [[div_e4j47k]] has withheld federal tax, letters to the highlands have not been a day late: the stamp, the company says, has been paid for. Only the ceasefire line stops them. Letters to the city of Brashko go no further than [[div_c5katn]], where they are kept in a storeroom behind the sorting centre, arranged by street and house number, and now fill eleven rows of shelves. What the postal and communications union fears most is the parcel locker, and for every hundred installed the company must negotiate jobs with it again. [[org_m1et9v]] usually has its counter next door, and the two share a key to the back door."
+    history: {zh: "王国的邮政和电报归王室邮政局管。联邦成立后，邮政和电话分成两家联邦机构，一家年年亏，一家年年赚。1993 年联邦议院决定把两家合并上市，用电话养邮政，工会以保住全部营业所为条件同意了。2009 年起公司把光缆拉进平原和海岸的村子，施工队走的就是邮递员的路线。2035 年布拉什科独立，公司失去了当地的线路和两千名职工。", en: "Under the kingdom letters and telegraphs belonged to the Royal Post. After the federation was formed, post and telephones became two federal agencies, one losing money every year and the other making it. In 1993 the Federal Assembly decided to merge and list them, so that the telephone would keep the post, and the unions agreed on condition that every office stayed open. From 2009 the company ran fibre into the villages of the plain and the coast, its crews following the postmen's rounds. With Brashko's independence in 2035 it lost its lines and two thousand employees there."}
+
+  - id: org_xt7ndh  # 瓦尼亚电力公司
+    names: {zh: "瓦尼亚电力公司", en: "Vanian Power Company"}
+    short_names: {zh: "瓦尼亚电力", en: "Vanian Power"}
+    based: div_mxk885
+    founded: 1973
+    color: "#F2B705"
+    company:
+      tier: large
+      sector: {zh: "电力与供热", en: "Electricity and heat"}
+      form: {zh: "联邦国有公司", en: "Federally owned company"}
+      employees: 34000
+      hq_city: div_y0425r
+      sites: [poi_wh8jaj, poi_f4d5xm]
+      chief: {title: {zh: "总经理", en: "General Manager"}, holder: {zh: "比塞尔卡·隆查尔", en: "Biserka Lonchar"}}
+      products: {zh: "发电、全国电力调度和售电，首都的集中供暖", en: "Generation, national dispatch and sale of electricity, and district heating in the capital"}
+    notes:
+      zh: "瓦尼亚的水电在山里，用电在平原，中间的输电线归沿途各省管，瓦尼亚电力公司的日子就过在这三句话之间。它发电、买电、卖电，全国的调度台也归它，可是铁塔和导线属于各省，电每过一道省界要付一次过网费，费率由省议会定，公司有四十个人专门在十几个省会之间谈价钱。[[div_4z3f6y]]的电最便宜，也最难谈：[[poi_f4d5xm]]是它同自治区合资修的，合同写明自治区先分一份电费，枯水年照付，[[per_m69400]]当能源厅长时定下的条款，它的法务部能背出来。平原上的电一部分向科洛夫纳的大坝买，放不放水却由农业和水利部决定，灌溉季节发电要让路。[[poi_wh8jaj]]烧天然气，替首都一半的人家供暖，绿色联邦要它改烧木屑，公司算出来要两千辆卡车的木屑，把账目原样寄给了市议会。每年第一场大雪那夜，总经理照规矩睡在调度室的行军床上，因为停电以后省里总说是电厂的事，电厂总说是线路的事，得有一个人先接电话。"
+      en: "Vania's hydropower is in the mountains, its demand is on the plain, and the lines between belong to the provinces they cross. Vanian Power lives within those three facts. It generates, buys and sells electricity and runs the national control room, but the pylons and wires are the provinces', and power pays a toll at every provincial border at a rate the provincial assembly sets; forty of the company's people do nothing but go from capital to capital haggling. Power from the [[div_4z3f6y]] is the cheapest and the hardest to bargain for. The company built [[poi_f4d5xm]] jointly with the autonomous region, whose share of the income is paid first, dry years included, and its lawyers can recite the terms [[per_m69400]] settled as energy minister. Some of the plain's electricity is bought from the dams at Kolovna, but when the water is let through is for the Ministry of Agriculture and Water to say, and in the irrigation season generation gives way. [[poi_wh8jaj]] burns natural gas and heats half the homes in the capital. The Green Federation wants it to burn wood chips instead; the company worked out that this would take two thousand lorry-loads and sent the calculation to the city council as it stood. On the night of the first heavy snow each year the general manager, by custom, sleeps on a camp bed in the control room. When the lights go out the provinces always blame the power stations and the power stations blame the lines, and somebody has to answer the telephone first."
+    history: {zh: "1972 年制宪时，各省答应把电厂交给联邦，但不肯交出线路，怕首都哪天拉闸；次年公司照这个折中办法成立。2007 年冬天一场暴风雪压断察赫维山谷所有的输电线，电厂和省里互相推责，这才有了全国统一的调度台。2016 年五号坝建成。2033 年联邦想把山区水电收入收归国库，自治区打了四年宪法官司并获胜，公司此后按判决和新合同分账。", en: "When the constitution was drafted in 1972 the provinces agreed to hand their power stations to the federation but would not give up the lines, for fear that the capital might one day pull the switch; the company was set up the next year on that compromise. In the winter of 2007 a blizzard brought down every line in the Tsakhvi valley, stations and provinces blamed one another, and a single national control room was the result. Dam No. 5 was finished in 2016. In 2033 the federation tried to take the income of the mountain stations for the treasury; the autonomous region fought it in the Constitutional Court for four years and won, and the company has since shared the money as the judgment and a new contract require."}
+
+  - id: org_b7wbb7  # 瓦尼亚航空
+    names: {zh: "瓦尼亚航空", en: "Vanian Airlines"}
+    short_names: {zh: "瓦航", en: "Vanian Air"}
+    based: div_mxk885
+    founded: 1974
+    color: "#0A3A82"
+    hq: bld_bmmafq
+    company:
+      tier: large
+      sector: {zh: "航空", en: "Aviation"}
+      form: {zh: "国有，联邦控股", en: "State-owned, with the federation in control"}
+      employees: 14000
+      owner: {zh: "联邦政府持股八成五，员工持股一成五", en: "Eighty-five per cent held by the federation, fifteen per cent by the staff"}
+      hq_city: div_g5sta5
+      chief: {title: {zh: "首席执行官", en: "Chief Executive"}, holder: {zh: "佐兰·帕夫利尼奇", en: "Zoran Pavlinich"}}
+      products: {zh: "客运、航空货运和飞机维修", en: "Passenger flights, air freight and aircraft maintenance"}
+    notes:
+      zh: "瓦尼亚航空是载旗航空公司，机身白色，机尾深蓝，斜着画一道金线，就是国旗中间那一道。总部[[bld_bmmafq]]不在首都，在[[div_g5sta5]]的跑道边，一万四千名员工里大半住在走路能听见发动机的地方，全城的孩子都分得清起飞和降落的声音。航线通往岛上每一个国家，包括没有几位旅客的[[div_wnxb26]]；谷地停火以后这条线每周两班，从不满座，也从不取消，外交部每年补一笔钱。[[poi_cbdrr9]]的两班飞机是另一种义务，雾散之前谁也不敢说哪天飞，机组总在行李架上替岛民捎几箱青菜。真正让它发愁的是卡尔米拉的梅里迪安航空，票价低，座位宽，去拉诺瓦的旅客一半宁可到那边转机；瓦航的回答是把货运做大，全国大部分航空货物都从它的货站过。新跑道获批以后，公司想多开夜航，城南居民要早一小时宵禁，空乘工会这次站在居民一边，因为他们自己也住在城南。"
+      en: "Vanian Airlines is the flag carrier. Its aircraft are white with a dark blue tail, and across the tail runs a slanting gold line, the one from the middle of the national flag. Its head office, [[bld_bmmafq]], is by the runway in [[div_g5sta5]], not in the capital. Most of the fourteen thousand staff live within earshot of the engines, and every child in the city can tell a take-off from a landing by the sound. It flies to every country on the island, including [[div_wnxb26]], where few passengers go; since the valley ceasefire there have been two flights a week, never full and never cancelled, and the foreign ministry pays towards them each year. The two weekly flights to [[poi_cbdrr9]] are a duty of another sort. Nobody will say which day they will go until the fog lifts, and the crews always carry a few boxes of green vegetables for the islanders in the overhead lockers. Its real worry is Meridian Air of Kalmira, whose fares are lower and seats wider, so that half the travellers to Ranova would rather change planes there. Vanian's answer has been freight, and most of the country's air cargo passes through its sheds. Now that a new runway has been approved the company wants more night flights, while residents in the south of the city want the curfew an hour earlier. This time the cabin crew union is on the residents' side, because that is where its members live."
+    history: {zh: "1974 年联邦用三架从王国空军接收来的螺旋桨运输机开航，第一条航线连接首都和布里亚涅，好让议员不必坐一整夜火车；其中一架如今停在总部门前的草坪上。1990 年代它开通拉诺瓦和中国的航线。2020 年谷地战争使岛上的航班停了七个月，公司靠联邦贷款熬过来，把一成五的股份分给了减薪的员工。2049 年联邦批准修建第三条跑道，它是最早提出申请的一家。", en: "In 1974 the federation began flying with three propeller transports taken over from the royal air force. The first route linked the capital and Briane, to spare members of parliament a whole night on the train; one of the three now stands on the lawn before the head office. In the 1990s the airline opened routes to Ranova and China. The valley war of 2020 stopped flights on the island for seven months. The company came through on a federal loan and gave fifteen per cent of its shares to staff who had taken pay cuts. In 2049 the federation approved a third runway, for which the airline had been the first to apply."}
+
+  - id: org_730t57  # 马尔科维奇重型机械
+    names: {zh: "马尔科维奇重型机械", en: "Markovich Heavy Machinery"}
+    short_names: {zh: "马尔科维奇", en: "Markovich"}
+    based: div_mxk885
+    founded: 1921
+    color: "#B5541C"
+    company:
+      tier: large
+      sector: {zh: "矿山设备与机车", en: "Mining equipment and locomotives"}
+      form: {zh: "上市公司", en: "Listed company"}
+      employees: 36000
+      hq_city: div_w694p3
+      chief: {title: {zh: "总裁", en: "President"}, holder: {zh: "温科·马托希奇", en: "Vinko Matoshich"}}
+      products: {zh: "矿井卷扬机、电铲、球磨机、货运电力机车和扫雪车", en: "Mine winders, electric shovels, ball mills, freight locomotives and railway snowploughs"}
+    notes:
+      zh: "马尔科维奇重型机械的厂区在[[div_w694p3]]城外的铁路边，这座城里人人造汽车，它是少数不造汽车的大厂，招工时总要多说一句：我们的东西一台顶你们一千辆。产品分两半，一半下矿井，一半上铁轨。高原上的卷扬机、电铲和球磨机大多出自这里，[[org_sz3rtg]]是它最大的客户，也是最会拖账的客户，公司索性在[[div_gx5jzj]]常驻一个两百人的修理队，坏了当天修，账一季度结一次。[[org_stzwgv]]的货运机车和扫雪车也是它造的，客运列车却用外国型号，厂里的工程师提起这件事总要叹气。交通部长恰好也姓马尔科维奇，两家并无亲戚关系，公司每次投标都在标书最后附一页声明，审计院的人说这是全国读得最仔细的一页纸。工厂的活按年排，汽车厂按分钟排，所以汽车工会罢工时这里照常开工，工人们下了班再去汽车厂门口的队伍里站着。绿色联邦要求关停污染矿山，它的工会每次都反对，近年自己的车间却开始造矿坑回填和水处理的设备。"
+      en: "The works of Markovich Heavy Machinery lie beside the railway outside [[div_w694p3]]. In a town where everyone makes cars it is one of the few big plants that does not, and its recruiters like to add that one of theirs is worth a thousand of the others'. Half of what it makes goes down mines and half goes on rails. Most of the winders, shovels and ball mills in the highlands come from here. The [[org_sz3rtg]] is its largest customer and its slowest payer, so the company keeps a repair crew of two hundred permanently in [[div_gx5jzj]]: breakdowns are mended the same day and the account is settled once a quarter. It also builds the freight locomotives and snowploughs of [[org_stzwgv]]. The passenger trains are foreign designs, a subject on which the works' engineers tend to sigh. The transport minister happens to be a Markovich too. The families are not related, and each of the company's bids ends with a page saying so, which the audit office calls the most carefully read sheet of paper in the country. Work here is planned by the year and at the car factory by the minute, so when the car workers strike this plant keeps going, and its workers join the picket at the car works when their shift ends. When the Green Federation calls for polluting mines to close, the union here objects every time, though of late its own shops have begun building equipment for filling pits and treating water."
+    history: {zh: "1921 年，矿井机械师安德烈·马尔科维奇在利斯特万租下一间锅炉房，给高原矿山修卷扬机，后来自己造。王家铁路缺机车，他接了修理活，从此有了第二门生意。联邦用贷款改建高原铁路时，它造出第一台国产电力机车。1996 年上市，创始人家族在此后十年里卖光了股份，名字留了下来。2036 年起，停火线截断东部铁路，机车订单少了三成，公司转向电池金属矿的设备。", en: "In 1921 the mine mechanic Andrey Markovich rented a boiler house in Listvan to repair winders for the highland mines, and later made his own. The royal railways were short of engines, he took on their repairs, and so had a second trade. When the federation rebuilt the highland line on borrowed money the firm produced the first electric locomotive made in the country. It was listed in 1996; within ten years the founder's family had sold all its shares, and the name stayed. After the ceasefire line cut the eastern railway in 2036 it lost three in ten of its locomotive orders and turned to equipment for battery-metal mines."}
+
+  - id: org_9jnm5z  # 泽连恰克化工
+    names: {zh: "泽连恰克化工", en: "Zelenchak Chemicals"}
+    short_names: {zh: "泽连恰克", en: "Zelenchak"}
+    based: div_mxk885
+    founded: 1956
+    color: "#5B8C2A"
+    company:
+      tier: large
+      sector: {zh: "化工与化肥", en: "Chemicals and fertiliser"}
+      form: {zh: "上市公司", en: "Listed company"}
+      employees: 22000
+      hq_city: div_6eyxxw
+      chief: {title: {zh: "首席执行官", en: "Chief Executive"}, holder: {zh: "娜达·布尔基奇", en: "Nada Brkich"}}
+      products: {zh: "氮肥、复合肥、农药、工业用酸和电池电解液", en: "Nitrogen and compound fertilisers, pesticides, industrial acids and battery electrolyte"}
+    notes:
+      zh: "平原上十块地里有九块撒的是泽连恰克的化肥，绿白相间的袋子空了以后还有许多用处，装土豆、堵门缝，稻草人身上也穿着。公司设在[[div_6eyxxw]]，厂区在下风向的铁路边，同粮库隔着编组站相望：运麦子出去的车皮，回头装化肥。它卖货不直接向农户收钱，钱由[[org_8w2tpa]]春天垫付、秋后扣回，所以每年二月两家谈价钱，等于替整个平原谈；谈不拢的那几年，农会把空袋子堆到公司门口，堆得比围墙还高。首席执行官娜达·布尔基奇是研究土壤的，上任后让推销员带着测土仪下乡，劝人少撒一成，董事会起初以为听错了。绿色联邦的账算得更远：雨水把氮肥冲进奥斯塔瓦河，再冲进米罗湖，湖边的藻一年比一年厚，下游的[[div_srn7wv]]也拿这件事在分水谈判里说话。公司承认一半，说另一半是城里的污水。2035 年以后它的货过不了停火线，布拉什科的农民改用卡斯特里亚的化肥，走私贩子偶尔还运几车绿白袋子过去，价钱翻一倍。"
+      en: "Nine fields in ten on the plain are spread with Zelenchak's fertiliser, and its green and white sacks have many uses once empty: they hold potatoes, stop draughts under doors and clothe scarecrows. The company is based in [[div_6eyxxw]], its works beside the railway on the downwind side, facing the grain stores across the marshalling yard, so that wagons which take wheat out bring fertiliser back. It does not collect from farmers directly. [[org_8w2tpa]] pays in spring and recovers the money after harvest, and when the two discuss the price each February they are in effect bargaining for the whole plain. In years when they could not agree, the farmers' unions have piled empty sacks at the company's gate higher than the wall. Its chief executive, Nada Brkich, is a soil scientist, who on taking office sent the salesmen out with testing kits to persuade people to spread a tenth less; the board at first thought it had misheard. The Green Federation reckons further downstream. Rain washes the nitrogen into the Ostava and on into Lake Miro, where the algae along the shore grow thicker every year, and [[div_srn7wv]] below raises the matter in the talks on sharing water. The company admits to half of it and says the other half is town sewage. Since 2035 its goods have not been able to cross the ceasefire line, and farmers in Brashko use Kastrian fertiliser, though smugglers still take over a few loads of green and white sacks at twice the price."
+    history: {zh: "1956 年，药剂师米洛·泽连恰克在拉多诺城边建了一座制酸厂，两年后开始造化肥。1970 年代三座大坝先后蓄水，灌溉地成倍增加，他的产量也跟着翻了三番。1988 年一座氨罐泄漏，厂边两个村子撤空了一个星期，此后公司把厂区搬到下风向，补偿金一直付到村民过世。1999 年上市。2032 年起给维德里纳的电池工厂供应电解液，如今占收入的四分之一。", en: "In 1956 the pharmacist Milo Zelenchak built an acid works on the edge of Radono, and two years later began making fertiliser. In the 1970s three great dams filled one after another, irrigated land multiplied, and his output doubled three times over. In 1988 an ammonia tank leaked and two villages by the works stood empty for a week; the company then moved the plant downwind and paid compensation to the villagers for the rest of their lives. It was listed in 1999. Since 2032 it has supplied electrolyte to the battery works at Vidrina, now a quarter of its income."}
+
+  - id: org_dmw9q7  # 斯塔尼奇建设
+    names: {zh: "斯塔尼奇建设", en: "Stanich Construction"}
+    short_names: {zh: "斯塔尼奇", en: "Stanich"}
+    based: div_mxk885
+    founded: 1948
+    color: "#8A6A3B"
+    company:
+      tier: large
+      sector: {zh: "工程建设", en: "Civil engineering"}
+      form: {zh: "家族企业，不上市", en: "Family company, unlisted"}
+      employees: 41000
+      owner: {zh: "斯塔尼奇家族三支各持三分之一，重大决定须三支都同意", en: "Three branches of the Stanich family hold a third each, and major decisions need all three"}
+      hq_city: div_731j92
+      chief: {title: {zh: "董事长", en: "Chairwoman"}, holder: {zh: "卡塔·斯塔尼奇", en: "Kata Stanich"}}
+      products: {zh: "水坝、公路、隧道和港口工程", en: "Dams, roads, tunnels and harbour works"}
+    notes:
+      zh: "全国的水坝和高速公路，有一半是斯塔尼奇建设修的。它从[[div_731j92]]的码头起家，总部至今是老城坡上一栋四层的楼，四万一千名员工里只有三百人在楼里上班，其余都住在工地。[[poi_n6c92t]]和[[poi_f4d5xm]]是它最得意的两件作品，[[rte_4x035c]]山区段的隧道也是它打的。它有一条老规矩，工程开工那天不剪彩，由工长念一遍历年死在工地上的人的名字，名单现在要念十几分钟，部长们也得站着听完。公司不上市，三支家人每年冬至关起门来吃一顿饭，饭后定下明年接什么、不接什么；外人只看得到结果，有时一桩大工程就这样没有了投标人。它最难堪的工地在[[rte_dgtk23]]：联邦冻结拨款以后，争议路段停工，路边生锈的机械都是它的，它每年向联邦寄一次账单，也向省里寄一次，两边都回信说该找对方。新建的[[rte_kyx6zh]]由中国企业担纲，它只分到引道和桥墩，工会为此去过联邦议院，董事长没有去，她说隧道洞口的石头是认得人的。"
+      en: "Stanich Construction built half of the country's dams and motorways. It began on the quays of [[div_731j92]], and its head office is still a four-storey house on the slope of the old town, where only three hundred of its forty-one thousand people work; the rest live on site. The two jobs it is proudest of are [[poi_n6c92t]] and [[poi_f4d5xm]], and it also drove the tunnels on the mountain section of [[rte_4x035c]]. By an old rule no ribbon is cut on the day work starts. Instead the foreman reads out the names of all who have died on the company's sites, a list that now takes more than ten minutes, and ministers have to stand and hear it to the end. The company is unlisted. Each winter solstice the three branches of the family dine behind closed doors and settle what to take on next year and what to refuse; outsiders see only the result, which is sometimes a great project with no bidder. Its most awkward site is on [[rte_dgtk23]]. Work on the disputed stretch stopped when the federation froze the money, and the machines rusting by the roadside are Stanich's. Every year it sends a bill to the federation and another to the province, and each writes back that it should ask the other. The new [[rte_kyx6zh]] was led by Chinese firms, and Stanich had only the approaches and the bridge piers. The union went to the Federal Assembly about it; the chairwoman did not, remarking that the rock at a tunnel mouth knows who cut it."
+    history: {zh: "1948 年，石匠兄弟三人在布里亚涅合伙修防波堤，大哥尼科·斯塔尼奇管账，两个弟弟下水。联邦成立之初要在科洛夫卡河上建坝，大公司嫌工期紧，他们接了下来，从阿尔沙韦提山村招了几千名工人，一干就是十几年。此后公路和隧道的活接连不断。2016 年五号坝完工；2040 年戈尔纳瓦停缴联邦税，次年高原公路停工，公司第一次裁员，裁的多是当年坝上工人的孙辈。", en: "In 1948 three brothers, stonemasons, went into partnership to build breakwaters at Briane; the eldest, Niko Stanich, kept the books and the other two went into the water. In the federation's first years dams were wanted on the Kolovka. Larger firms thought the time too short, and the brothers took the work, hired several thousand men from the Arshaveti mountain villages and stayed for more than a decade. Roads and tunnels followed without a break. Dam No. 5 was finished in 2016. In 2040 Gornava stopped paying federal tax, the following year work on the highland road halted, and the company laid people off for the first time, many of them grandchildren of the men who had built the dams."}
+
+  - id: org_a5t8w0  # 维德里纳循环
+    names: {zh: "维德里纳循环", en: "Vidrina Recycling"}
+    short_names: {zh: "维德里纳", en: "Vidrina"}
+    based: div_mxk885
+    founded: 2033
+    color: "#1E8C8A"
+    company:
+      tier: pillar
+      sector: {zh: "电池回收", en: "Battery recycling"}
+      form: {zh: "上市公司", en: "Listed company"}
+      employees: 9000
+      hq_city: div_m8s5z2
+      sites: [poi_1nw057]
+      operates_in: [div_a78y7e, div_b0atcb, div_j4b86b, div_srn7wv]
+      chief: {title: {zh: "首席执行官", en: "Chief Executive"}, holder: {zh: "亚斯娜·奥雷什科维奇", en: "Yasna Oreshkovich"}}
+      products: {zh: "回收的锂、镍、钴和铜，翻新后用于储能的旧电池", en: "Recovered lithium, nickel, cobalt and copper, and reconditioned batteries for storage"}
+    notes:
+      zh: "维德里纳循环回收全岛的旧电动车电池。橙色的防火箱从[[div_a78y7e]]、[[div_b0atcb]]和[[div_j4b86b]]运来，也从[[div_srn7wv]]经托尔卡的山路运来，过境时单据要写三遍：对海关它是废品，对环保部门它是危险品，对公司自己它是矿石。拆解和提炼在[[poi_1nw057]]，总部却留在[[div_m8s5z2]]，因为公司就是在那里一座停产的农机车间里开张的，第一批拆解工多是下岗的老钳工，他们把拆电池叫作「杀鱼」，刀要稳，顺序不能错。能用的电芯挑出来给村子做储能，不能用的化成金属粉，送回[[poi_npvh8f]]。公司最爱说一句话：我们是全国唯一不挖坑的矿。[[org_sz3rtg]]听了不高兴，金属价格一跌，先受不了的却是回收的一方，2047 年它就为此停过两个月的工。环保组织既拿它当榜样，又盯着它排进奥斯塔瓦河的水，公司把废水的数据每小时贴在厂门口的屏幕上，超标时数字变红，附近的中学拿这块屏幕上化学课。停火线那边的旧电池也有人送来，来路不问，只查电压。"
+      en: "Vidrina Recycling collects old electric-car batteries from the whole island. They come in orange fireproof boxes from [[div_a78y7e]], [[div_b0atcb]] and [[div_j4b86b]], and by the mountain road through Torka from [[div_srn7wv]]. At the border the papers are written three times over: to customs the load is scrap, to the environmental authorities it is dangerous goods, and to the company it is ore. Dismantling and refining are done at [[poi_1nw057]], but the head office has stayed in [[div_m8s5z2]], where the firm opened in a disused farm-machinery shop. Its first dismantlers were mostly laid-off fitters. They call opening a battery 'gutting a fish', since the knife must be steady and the order must be right. Cells that still work are picked out to store power for villages; the rest become metal powder and go back to [[poi_npvh8f]]. The company's favourite line is that it is the only mine in the country that digs no hole. The [[org_sz3rtg]] does not enjoy hearing it, though when metal prices fall it is the recycler who suffers first, and in 2047 it stopped work for two months for that reason. Environmental groups hold it up as an example and also watch the water it lets into the Ostava. It shows its waste-water readings hourly on a screen at the gate, where figures over the limit turn red, and the local secondary school uses the screen for chemistry lessons. Old batteries arrive from beyond the ceasefire line as well; nobody asks how they came, only what voltage they hold."
+    history: {zh: "2033 年，机械工程师安特·布尔列在维塞尔纳用遣散费和一笔市政府的贷款开办，头一年靠人工拆了四千块电池。2037 年它在维德里纳建厂，紧挨着原料和买主；次年一场仓库火灾烧了三天，此后全部改用防火箱运输。2044 年上市，用募来的钱在邻国设收集站。创办人 2048 年退休，把位子交给了当年招进来的第一位化学师。", en: "The mechanical engineer Ante Burle started it in Veselna in 2033 with his redundancy pay and a loan from the city, and in the first year four thousand batteries were taken apart by hand. In 2037 it built its plant at Vidrina, close to both its raw material and its buyer; the next year a warehouse fire burned for three days, and since then everything has travelled in fireproof boxes. It was listed in 2044 and spent the proceeds on collecting stations in neighbouring countries. The founder retired in 2048 and gave his place to the first chemist he had hired."}
+
+  - id: org_9jaba6  # 维什尼奇保险
+    names: {zh: "维什尼奇保险", en: "Vishnich Insurance"}
+    short_names: {zh: "维什尼奇", en: "Vishnich"}
+    based: div_mxk885
+    founded: 1893
+    color: "#A3262A"
+    company:
+      tier: large
+      sector: {zh: "保险", en: "Insurance"}
+      form: {zh: "互助制，归投保人所有", en: "Mutual, owned by its policyholders"}
+      employees: 19000
+      hq_city: div_y0425r
+      chief: {title: {zh: "总经理", en: "General Manager"}, holder: {zh: "克尔斯托·比兰季奇", en: "Krsto Bilandzhich"}}
+      products: {zh: "火灾、房屋、车辆、农作物和人寿保险", en: "Fire, home, motor, crop and life insurance"}
+    notes:
+      zh: "维什尼奇保险没有股东，投保就是入会，年底有盈余便按保费退回，退回的那张小额支票许多人家不去兑，压在玻璃板下面，说明这一年没有出事。会员每五年选一次代表，一百二十名代表再选总经理，竞选的人不许答应降保费，这是章程第九条。它从火灾起家，至今把一部分保费拿去给各地义务消防队买水带和水泵，[[div_54h0s5]]的木头街和布里亚涅海岸的松林是花钱最多的地方，公司算过，一根水带省下的赔款抵得上三百根。首都老街的门楣上还能看见它的铁牌，一只红水桶，从前没有铁牌的房子着火，救火队要先问一声。它也有不肯去的地方：停火线边的[[div_53yvyc]]，地里有雷，农机它不保，那里的农户自己凑了一本互助账，公司里的老人看了说，这不就是我们当年的样子；代表大会为要不要接过来投了两次票，都差几票。医疗保险归国家，它不做；人寿保险卖得最好的地方是军营周围，2035 年的那些赔款，它一笔也没有拖。"
+      en: "Vishnich Insurance has no shareholders. To take out a policy is to join, and in a good year the surplus goes back to members in proportion to their premiums. Many families never cash the small cheque; they keep it under the glass of a table, as proof that nothing happened that year. Members elect delegates every five years, and the hundred and twenty delegates choose the general manager. Candidates may not promise lower premiums, by article nine of the statutes. The company began with fire and still spends part of its income on hoses and pumps for volunteer brigades, most of all in the wooden streets of [[div_54h0s5]] and the pinewoods of the Briane coast; it has worked out that one hose saves the price of three hundred. Its iron plate, a red bucket, can still be seen over doors in the old streets of the capital, where a fire crew once stopped to enquire before saving a house without one. There are places it will not go. In [[div_53yvyc]], by the ceasefire line, the fields are mined and it does not insure farm machines. The farmers there keep a mutual book of their own, and old hands at the company, shown it, said that this was just how they themselves had started. The delegates have voted twice on taking it over, and each time it failed by a few votes. Health insurance belongs to the state and the company leaves it alone. Life insurance sells best around the barracks, and of the claims of 2035 it delayed not one."
+    history: {zh: "1893 年冬天，斯韦滕老城一条街烧了半条，蜡烛商洛夫罗·维什尼奇挨家收钱，约定谁家着火大家赔，第一年入会的有八十七户。王国末年它已在各省设分会，王国解体时各分会照旧互相赔付，联邦成立后合成一家。1996 年北方平原大洪水，赔款超过了全部准备金，会员代表投票决定当年不退盈余、保费加收一成，两年后还清。", en: "In the winter of 1893 half a street burned down in the old town of Sveten, and the chandler Lovro Vishnich went from door to door collecting money on the understanding that whoever had a fire would be paid by all. Eighty-seven households joined in the first year. By the last years of the kingdom it had branches in every province; when the kingdom broke up they went on paying one another's claims, and once the federation was formed they merged into one. The great flood on the northern plain in 1996 cost more than its entire reserve. The delegates voted to forgo that year's surplus and pay a tenth more in premiums, and the debt was cleared in two years."}
+
+  - id: org_nzed08  # 佩罗维奇传媒
+    names: {zh: "佩罗维奇传媒", en: "Perovich Media"}
+    short_names: {zh: "佩罗维奇", en: "Perovich"}
+    based: div_mxk885
+    founded: 1951
+    color: "#4B2E83"
+    company:
+      tier: large
+      sector: {zh: "报纸、电视与电影", en: "Newspapers, television and film"}
+      form: {zh: "家族企业", en: "Family company"}
+      employees: 11000
+      owner: {zh: "佩罗维奇家族全资", en: "Wholly owned by the Perovich family"}
+      hq_city: div_y0425r
+      sites: [poi_bawgk8]
+      chief: {title: {zh: "董事长", en: "Chairman"}, holder: {zh: "约西普·佩罗维奇", en: "Yosip Perovich"}}
+      products: {zh: "《首都邮报》《每日电讯》、佩罗维奇电视台、电视剧和印刷", en: "The Capital Post, the Daily Telegram, Perovich Television, television drama and printing"}
+    notes:
+      zh: "佩罗维奇传媒有两家全国性日报、一家电视台和[[poi_bawgk8]]。《首都邮报》给坐办公室的人看，《每日电讯》给坐早班车的人看，两家编辑部在[[bld_hc9d6t]]的上下两层，电梯里不谈头版；同一条新闻，楼上写「谈判」，楼下写「让步」，老板家里两份都订。大楼里的第三家是[[org_8khw77]]，不属于任何老板，佩罗维奇家三次想买，三次没有买成，如今只好替它印报，印刷费从不打折。约西普·佩罗维奇自己不写社论，但每次大选前请各党领袖到制片厂的旧影棚吃一顿饭，坐在当年拍国王加冕的那张长桌边，谁坐哪里第二天就有人写文章分析。他的电视台比公共的[[org_zq6ae2]]热闹，收视最高的是一部讲首都报社的电视剧，剧里的老板贪心又耳根软，他说演得不像，工会说演得太客气。广告收入每年都在跌，记者工会同他签过一份协议：版面可以减，驻各省的记者站不减，连[[div_5ztd7v]]的那一个也不减。"
+      en: "Perovich Media owns two national dailies, a television station and [[poi_bawgk8]]. The Capital Post is for people at desks and the Daily Telegram for people on the early bus. Their newsrooms are on two floors of [[bld_hc9d6t]], and nobody mentions the front page in the lift. The same story is 'talks' upstairs and 'concessions' downstairs, and the owner's household takes both. The third paper in the building, the [[org_8khw77]], has no proprietor. The Perovich family has tried three times to buy it and failed three times, and now has to be content with printing it, at full price. Yosip Perovich writes no leaders himself, but before each general election he invites the party leaders to dinner in an old sound stage at the studios, at the long table once used for filming a king's coronation, and by the next day someone has written an article on who sat where. His station is livelier than the public [[org_zq6ae2]]. Its most watched programme is a drama about a newspaper in the capital whose owner is greedy and easily led. He says it is nothing like him; the union says it is too kind. Advertising falls every year, and the journalists' union has a signed agreement with him that pages may be cut but the bureaux in the provinces may not, not even the one in [[div_5ztd7v]]."
+    history: {zh: "1951 年，排字工斯特万·佩罗维奇盘下一家破产的印刷所，印戏单和车票，三年后办起《每日电讯》，靠登火车晚点消息打开销路。联邦成立后他又办了《首都邮报》。1998 年联邦出售老电影厂，他的儿子买下它，用摄影棚开办电视台。谷地战争后，《斯韦滕晨报》的股东四散，家族出价收购，一位印刷商的遗孀却把股份捐给了基金会，这笔买卖就此落空。", en: "In 1951 the compositor Stevan Perovich took over a bankrupt printing shop that produced playbills and tickets, and three years later launched the Daily Telegram, which found its readers by printing news of late trains. After the federation was formed he added the Capital Post. When the federation sold the old film studios in 1998 his son bought them and used the stages to start a television station. After the valley war the shareholders of the Sveten Morning News were scattered and the family made an offer, but a printer's widow gave her shares to a foundation and the deal came to nothing."}
