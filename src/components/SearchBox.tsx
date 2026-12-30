@@ -552,18 +552,20 @@ export function SearchBox() {
         },
       ),
     );
-    // M300: companies, those at work across borders first, then under the state or territory each is based in,
+    // M300: companies, those at work in many states first, then under the state or territory each is based in,
     // largest first; a company's trade at the right
     const companies = Object.values(data.entities).filter((e) => isCompany(e) && e.company && inScope(e));
     const bySize = (a: Entity, b: Entity) => (b.company?.employees ?? 0) - (a.company?.employees ?? 0);
     const trade = (e: Entity) => e.company?.sector[lang];
-    const abroad = companies.filter((e) => e.company?.operates_in?.length).sort(bySize);
+    // "across borders" is for a company at work in three or more other states; one with a branch next door stays under its own
+    const wide = (e: Entity) => (e.company?.operates_in?.length ?? 0) >= 3;
+    const abroad = companies.filter(wide).sort(bySize);
     const homeUnits = [...new Set(companies.map((e) => e.company?.unit ?? ""))]
       .sort((a, b) => (stateAt.get(a) ?? 1e9) - (stateAt.get(b) ?? 1e9) || a.localeCompare(b));
     parts.companies = [
       ...sub("abroad", t("crossBorderCompanies", lang), abroad, trade),
       ...homeUnits.flatMap((u) =>
-        sub(u, data.entities[u] ? shortName(data.entities[u], lang) : "", companies.filter((e) => (e.company?.unit ?? "") === u && !e.company?.operates_in?.length).sort(bySize), trade),
+        sub(u, data.entities[u] ? shortName(data.entities[u], lang) : "", companies.filter((e) => (e.company?.unit ?? "") === u && !wide(e)).sort(bySize), trade),
       ),
     ];
     // M205: people under their state, in the order of their highest role (leaders first)
