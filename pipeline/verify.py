@@ -31,7 +31,7 @@ from shapely.geometry import Point, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import belong, people  # noqa: E402
+from atlas import belong, people, schema  # noqa: E402
 from atlas.common import OUT  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
 from atlas.region import check_expectations  # noqa: E402
@@ -142,7 +142,7 @@ def check_codes(ents: dict) -> dict[str, list[str]]:
     for eid, e in ents.items():
         c = e.get("codes") or {}
         if "zone" in c:
-            cap = ents.get(e.get("capital") if isinstance(e.get("capital"), str) else "")
+            cap = ents.get(e.get("capital") or "")
             if not cap or not cap.get("center"):
                 bad.append(f"{e['names']['zh']}: capital {e.get('capital')!r} is not a built entity")
                 continue
@@ -226,13 +226,13 @@ def check_parties(ents: dict) -> dict[str, list[str]]:
         if e.get("kind") != "party":
             continue
         L = e.get("leadership") or {}
-        if not e.get("leader_title") or len(L.get("core", [])) + len(e.get("departments", [])) < 4 or not L.get("orgs") or "secretary" in e:
+        if not (e.get("leader") or {}).get("title") or len(L.get("core", [])) + len(e.get("departments", [])) < 4 or not L.get("orgs") or "secretary" in e:
             out.append(f"{e['names']['zh']}: no leader's title or leadership")
             continue
-        names = [e["leader"]["en"], *([e["second"]["name"]["en"]] if "second" in e else []),
+        names = [e["leader"]["name"]["en"], *([e["second"]["name"]["en"]] if "second" in e else []),
                  *(d["head"]["name"]["en"] for d in e.get("departments", []) if d["head"]["name"]["en"] != "Identity unknown"),
                  *(x["name"]["en"] for x in L["core"] if x["name"]["en"] != "Identity unknown"
-                   and not (x["name"] == e["leader"] and ("党团" in x["title"]["zh"] or "州议会" in x["title"]["zh"])))]
+                   and not (x["name"] == e["leader"]["name"] and ("党团" in x["title"]["zh"] or "州议会" in x["title"]["zh"])))]
         if len(names) != len(set(names)):
             out.append(f"{e['names']['zh']}: one person holds two posts")
     return {"every party has a leadership": out}
@@ -284,7 +284,7 @@ def check_party_structure(ents: dict) -> dict[str, list[str]]:
         for big, small in zip(chain, chain[1:]):
             if big["size"] <= small["size"]:
                 order.append(f"{e['id']}: {big['names']['zh']} ({big['size']}) is not larger than {small['names']['zh']} ({small['size']})")
-        names = [e.get("leader"), (e.get("second") or {}).get("name"), (e.get("head") or {}).get("name")]
+        names = [((e.get("leader") or {}) if e["kind"] == "party" else {}).get("name"), (e.get("second") or {}).get("name"), (e.get("head") or {}).get("name")]
         bodies = {x["names"]["zh"] for x in ents.values() if x.get("kind") in ("party", "organization")}
         names += [p["name"] for p in (e.get("leadership") or {}).get("core", [])]
         names += [p["name"] for p in (e.get("leadership") or {}).get("orgs", []) if p["org"]["zh"] not in bodies]  # a wing that is a party of its own
@@ -369,12 +369,13 @@ def check_parity(world: World, ents: dict) -> dict[str, list[str]]:
                 out.append(f"{e['names']['zh']}: no council")
             if not {"flower", "tree"} <= set(e.get("symbols") or {}):
                 out.append(f"{e['names']['zh']}: no city flower and tree")
+        unelected = {p["id"] for p in world.politics.get("parties", []) if p.get("state")}  # parties that stand in no election
         for e in ents.values():
-            if e.get("kind") != "party" or not nations & {e.get("seated"), e.get("based"), *(e.get("territories") or [])}:
+            if e.get("kind") != "party" or not nations & set(e.get("territories") or []):
                 continue
             if not (e.get("reunification") or e.get("secession")):
                 out.append(f"{e['names']['zh']}: no stance on the island's question")
-            if (e.get("seated") or e.get("based")) and not e.get("legal_status"):
+            if e["id"] in unelected and not e.get("legal_status"):
                 out.append(f"{e['names']['zh']}: no legal status")
         # a road's via lists cities, a railway's its stations: a line belongs to the island when either is in its cities
         lines = [e for e in ents.values() if e.get("kind") == "route" and e.get("notes")
@@ -993,7 +994,6 @@ def check_flag_variety(ents: dict) -> dict[str, list[str]]:
     return {"flags varied": bad}
 
 
-EXPLORE_GROUPS = ROOT / "src" / "lib" / "explore-groups.json"
 EXPLORE_ROUTES = {"national_expressway", "territorial_expressway", "territorial_highway", "intercity_rail", "freight_rail", "metro"}
 
 
@@ -1098,8 +1098,6 @@ def check_plates(world: World, ents: dict) -> dict[str, list[str]]:
     return {"licence plates": bad}
 
 
-PEOPLE_COMPLETE = True  # everyone in scope has a card (M215, M219)
-STAFF_COMPLETE = True  # M248–M252: every force's key posts (staff role) have their cards
 
 
 def check_people(world: World, ents: dict) -> dict[str, list[str]]:
@@ -1113,14 +1111,9 @@ def check_people(world: World, ents: dict) -> dict[str, list[str]]:
     missing = [c.get("id") for c in world.person_cards if c.get("id") not in reg or c.get("id") not in ents]
     out = {"person registry (M203)": people.registry_errors(world.people, ents),
            "person cards (M204)": cards + [f"{m}: card not built (not registered, or the build is older than the card)" for m in missing]}
-    gaps = people.coverage(world, ents)
-    if not STAFF_COMPLETE:  # a force's key-post holders still being written state by state: they wait
-        by_en = {p["en"]: p["id"] for p in world.people}
-        staff_only = {by_en[en] for en, r in rs.items() if en in by_en and {x["role"] for x in r if x["role"]} == {"staff"}}
-        gaps = [g for g in gaps if g.split()[0] not in staff_only]
-    print(f"     person cards: {len(world.person_cards)} written, {len(gaps)} in scope still to write")
-    if PEOPLE_COMPLETE:
-        out["everyone in scope has a person card (M215)"] = gaps
+    # M313: everyone in scope has a card, every listed holder is registered, and a holder named only is no registered
+    # person; the builds stop on the same (build.py hold_to_schema), so there is no switch to turn it off here
+    out["every seat's holder is what its seat says: carded, registered or a name only (M215, M313)"] = people.seat_errors(world, ents)
     return out
 
 
@@ -1228,13 +1221,14 @@ def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
     """The search box's explore list reaches everything it is meant to (M177), by the rules SearchBox follows: every
     state sits under China, the United States or an island of states (an island region's bounds hold its centre);
     every first-level unit and city under one of those states; every natural feature, organisation and military
-    kind in a group of src/lib/explore-groups.json; and every route with a card in a road or rail group (a city road
+    kind in a group its type names (`explore` in schema/enums.json); and every route with a card in a road or rail group (a city road
     with a number as a city road, or on an island of states a secondary road)."""
-    groups = json.loads(EXPLORE_GROUPS.read_text(encoding="utf-8"))
+    listed = lambda enum, group=None: {k for k, row in schema.names(enum).items() if row.get("explore") and group in (None, row["explore"])}  # noqa: E731
+    groups = {"military": listed("place_type", "military"), "organizations": listed("org_type", "organizations")}
     bad = []
-    natural = {k for ks in groups["natural"].values() for k in ks}
+    natural = listed("natural_type")
     present = Counter(e.get("subtype") for e in ents.values())
-    bad += [f"explore-groups.json: no {k} in the data" for k in sorted(natural | set(groups["military"]) | set(groups["organizations"])) if not present[k]]
+    bad += [f"schema/enums.json: no {k} in the data" for k in sorted(natural | groups["military"] | groups["organizations"]) if not present[k]]
     states = set()
     for e in ents.values():
         if e.get("subtype") != "country" or not e.get("bbox"):
@@ -1257,7 +1251,7 @@ def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
         elif e.get("kind") == "natural" and st not in natural:
             bad.append(f"{name}: no explore group for {st}")
         elif e.get("kind") == "organization" and st == "company":  # M300: listed under the unit its card names, which the list reaches
-            if (e.get("company") or {}).get("unit") not in states | units:
+            if e.get("state") not in states | units:
                 bad.append(f"{name}: a company the explore list does not reach (based in no listed state or territory)")
         elif e.get("kind") == "organization" and (st not in groups["organizations"] or not any(a in states for a in e.get("ancestors") or [])):
             bad.append(f"{name}: an organisation the explore list does not reach")
@@ -1359,6 +1353,8 @@ CARD_FIELDS = {
                    "symbols", "religion"),
     "country": ("notes", "population", "economy", "demographics", "capital", "flag", "flag_notes", "short_names", "nation", "offices", "plates"),
 }
+# a field of CARD_FIELDS that is written one of two ways: a capital on the map (its id) or off it (its names, M313)
+CARD_FIELD_FORMS = {"capital": ("capital", "capital_name")}
 CARD_NOTES_MIN = {"borough": 280, "locality": 800, "dependency": 800, "country": 800}
 
 
@@ -1388,7 +1384,7 @@ def check_card_fields(world: World, ents: dict) -> dict[str, list[str]]:
         if d.get("kind") != "division" or d.get("subtype") not in CARD_FIELDS:
             continue
         name, na = f"{did} {d['names']['zh']}", d.get("na") or {}
-        lacks = [k for k in CARD_FIELDS[d["subtype"]] if not d.get(k) and k not in na and not (na and k in ("economy", "demographics", "population"))]
+        lacks = [k for k in CARD_FIELDS[d["subtype"]] if not any(d.get(f) for f in CARD_FIELD_FORMS.get(k, (k,))) and k not in na and not (na and k in ("economy", "demographics", "population"))]
         if len((d.get("notes") or {}).get("zh", "")) < CARD_NOTES_MIN[d["subtype"]]:
             lacks.append(f"{CARD_NOTES_MIN[d['subtype']]} characters of text")
         if d["subtype"] == "borough" and not d.get("election") and not (ents.get(d.get("parent"), {}).get("council") or {}).get("appointed"):
@@ -1445,11 +1441,21 @@ def check_logos(ents: dict) -> dict[str, list[str]]:
     return {"every company has a logo of plain shapes (M310)": bad}
 
 
-def check_labels(ents: dict) -> dict[str, list[str]]:
-    """M298: every type a card in the built data carries, and every allowed type in the pipeline's lists, has a name
-    in the site's tables (atlas/labels.py); without one a card shows a general word or the raw id."""
-    from atlas import labels
-    return {"every type on a card has a name (M298)": labels.list_errors() + labels.data_errors(ents)}
+def check_schema(ents: dict) -> dict[str, list[str]]:
+    """M313: the cards' definition holds together, every built card is as its kind's definition says (a type no
+    enumeration lists, and so with no name or icon on the site, is one of the faults it finds: M298), and the site's
+    generated types and tables are those the definition gives."""
+    import subprocess
+    stale = []
+    try:
+        gen = subprocess.run(["node", str(ROOT / "scripts" / "gen-schema.mjs"), "--check"], capture_output=True, text=True, timeout=120)
+        if gen.returncode:
+            stale = [(gen.stderr or gen.stdout).strip().splitlines()[0]]
+    except (OSError, subprocess.TimeoutExpired) as err:
+        stale = [f"scripts/gen-schema.mjs --check could not run: {err}"]
+    return {"the cards' definition holds together (M313)": schema.definition_errors(),
+            "every card is as its kind's definition says (M313)": schema.card_errors(ents),
+            "the site's generated types and tables are up to date (M313)": stale}
 
 
 def check_numbering(ents: dict) -> dict[str, list[str]]:
@@ -1498,7 +1504,7 @@ def checks(world: World, ents: dict, manifest: dict) -> list:
         lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents),
         lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents),
         lambda: check_footholds(ents), lambda: check_links(ents), lambda: check_markup(ents), lambda: check_images(ents),
-        lambda: check_card_fields(world, ents), lambda: check_numbering(ents), lambda: check_labels(ents), lambda: check_logos(ents),
+        lambda: check_card_fields(world, ents), lambda: check_numbering(ents), lambda: check_schema(ents), lambda: check_logos(ents),
         lambda: check_reading_contract(world, ents),
     ]
 

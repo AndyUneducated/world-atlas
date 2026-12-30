@@ -1,0 +1,93 @@
+{
+ "kind": "place",
+ "name": {
+  "zh": "地点",
+  "en": "Place"
+ },
+ "doc": "A building or site: written in world/places, placed and drawn by the region build.",
+ "type": {
+  "field": "subtype",
+  "enum": "place_type",
+  "named_by": "type"
+ },
+ "belongs": {
+  "how": "located",
+  "stated": true
+ },
+ "pictures": {},
+ "inputs": {
+  "offset_km": "Where it stands, from its district's centre.",
+  "at_km": "A fixed spot [x, y] in its region's frame, design km, for a place drawn at a real position (replaces offset_km).",
+  "site": "Its layout: what the region build draws.",
+  "access_road": "The road the build lays to it.",
+  "slot_km": "A member of a group: its slot from the group's anchor.",
+  "slot_angle_deg": "A member of a group: how its slot is turned.",
+  "group": "The group of places it is laid out with."
+ },
+ "fields": {
+  "subtype": "#place_type",
+  "status": "#card_status",
+  "short_names?": {
+   "$doc": "Its short name, where it has one: for lists, labels and the line under a card's name.",
+   "$sealed": "shortName",
+   "$type": "@Names"
+  },
+  "notes?": "text",
+  "source": "str",
+  "bbox": "@BBox",
+  "center": "@LngLat",
+  "in": {
+   "$doc": "The division it stands in, as its record names it: the first of its ancestors.",
+   "$sealed": "parentOf, ownParent",
+   "$type": "id:division"
+  },
+  "ancestors": {
+   "$sealed": "lineage, ancestorsOf, isWithin, nearestAbove",
+   "$type": "id:division[]"
+  },
+  "state": {
+   "$sealed": "stateOf, ownState",
+   "$type": "id:division"
+  },
+  "ward?": {
+   "$doc": "The district or county it stands in, where its city has them (M247).",
+   "$sealed": "lineage",
+   "$type": "id:division"
+  },
+  "stats?": {
+   "area_km2_mapped": "num",
+   "bridge_km?": "num"
+  },
+  "emblem_of?": {
+   "$doc": "The card whose flag heads its own (a ministry's state, a town hall's city).",
+   "$sealed": "fliesFlagOf",
+   "$type": "id:division|bloc"
+  },
+  "lines?": {
+   "$doc": "A station: the railway and metro lines that stop there.",
+   "$type": "id:route[]"
+  },
+  "garrisons?": {
+   "$doc": "The forces that list it (M229).",
+   "$type": "id:force[]"
+  },
+  "military?": {
+   "$doc": "A military or space facility: the unit stationed there and what the public may see of it.",
+   "unit": "text",
+   "branch": "text",
+   "equipment": "text",
+   "personnel": "int",
+   "access": "text"
+  },
+  "operated_by?": {
+   "$doc": "The company it belongs to.",
+   "$type": "id:organization"
+  },
+  "wonder?": "@Wonder",
+  "image?": {
+   "$doc": "A wonder's painting.",
+   "$sealed": "markOf, pictureOf",
+   "$type": "str"
+  }
+ }
+}

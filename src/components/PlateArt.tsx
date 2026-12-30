@@ -2,7 +2,7 @@ import { useId, type CSSProperties, type ReactNode } from "react";
 import { CHARGES } from "../lib/charges";
 import { cityFlag } from "../lib/cityFlags";
 import { FLAGS } from "../lib/flags";
-import { NATION_FLAGS } from "../lib/nationFlags";
+import { isFlagDesign, NATION_FLAGS } from "../lib/nationFlags";
 import { PLATE_MARKS } from "../lib/plateMarks";
 import type { AtlasData, Entity, PlateEmblem, PlateStyle } from "../lib/types";
 import { flagOf, parentOf } from "../lib/read";
@@ -16,11 +16,17 @@ const SHIELD = "M3 2h18v10c0 5.5-4.5 8.6-9 10-4.5-1.4-9-4.5-9-10z";
 
 /** A flag's middle (or the square `crop` gives: x, y, side), cut to a shield of arms. */
 function FlagShield({ entity, data, crop, id }: { entity: Entity; data: AtlasData; crop?: [number, number, number]; id: string }) {
+  // A division with no flag of its own (211 districts whose plate is their city's, of a state whose plates carry "own"
+  // arms) has an empty shield, as it had before M313: whose arms belong on such a plate is not settled (ROADMAP M317).
   const flag = flagOf(entity);
-  const nation = typeof flag === "string" ? NATION_FLAGS[flag] : undefined;
+  const nation = typeof flag === "string" && isFlagDesign(flag) ? NATION_FLAGS[flag] : undefined;
   const above = parentOf(data, entity);
   const parent = above && flagOf(above);
-  const art = nation ? nation.draw(id) : typeof flag === "string" ? FLAGS[flag]?.(id) : flag ? cityFlag(flag, id, entity.names, typeof parent === "string" ? parent : undefined) : null;
+  const art =
+    flag === undefined ? null
+    : nation ? nation.draw(id)
+    : typeof flag === "string" ? (isFlagDesign(flag) ? null : FLAGS[flag](id))
+    : cityFlag(flag, id, entity.names, typeof parent === "string" ? parent : undefined);
   const [w, h] = nation ? [nation.w, nation.h] : [60, 40];
   const side = Math.min(w, h);
   const [x, y, s] = crop ?? [(w - side) / 2, (h - side) / 2, side];
@@ -74,7 +80,7 @@ const Dot = () => <span style={{ width: "0.13em", height: "0.13em", borderRadius
 export default function PlateArt({ text, style: s, entity, data, size }: { text: string; style: PlateStyle; entity: Entity; data: AtlasData; size: number }) {
   const border = s.border ?? s.fg;
   const emblem = (at: "left" | "mid" | "right") =>
-    [s.emblem, s.emblem2].map((e, i) => (e && (e.at ?? "left") === at ? <PlateMark key={i} emblem={e} entity={entity} data={data} em={e.size ?? (e.tile ? 1.22 : 0.9)} /> : null));
+    [s.emblem, s.emblem2].map((e, i) => (e && (e.align ?? "left") === at ? <PlateMark key={i} emblem={e} entity={entity} data={data} em={e.size ?? (e.tile ? 1.22 : 0.9)} /> : null));
   const [prefix, ...rest] = text.split(" ");
   const font = s.font === "hanzi" ? HANZI_FONT : PLATE_FONT;
   const glyphs: CSSProperties = { fontFamily: font, letterSpacing: "0.05em" };
@@ -84,7 +90,7 @@ export default function PlateArt({ text, style: s, entity, data, size }: { text:
       {emblem("left")}
       {groups.map((g, i) => (
         <span key={i} style={{ display: "contents" }}>
-          {i > 0 && (s.emblem?.at === "mid" ? emblem("mid") : <Dot />)}
+          {i > 0 && (s.emblem?.align === "mid" ? emblem("mid") : <Dot />)}
           <span style={glyphs}>{g}</span>
         </span>
       ))}

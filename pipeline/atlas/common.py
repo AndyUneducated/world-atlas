@@ -114,9 +114,9 @@ def write_geojson(name, features):
 
 def place_offset(pl: dict, core, scale: float) -> tuple[float, float]:
     """A place's offset (real km) from its district centre `core` (real km): offset_km, or for a place
-    drawn at a real position, from its fixed spot `at` (design km)."""
-    if "at" in pl:
-        return pl["at"][0] * scale - core[0], pl["at"][1] * scale - core[1]
+    drawn at a real position, from its fixed spot `at_km` (design km)."""
+    if "at_km" in pl:
+        return pl["at_km"][0] * scale - core[0], pl["at_km"][1] * scale - core[1]
     ox, oy = pl.get("offset_km", (0, 0))
     return ox, oy
 

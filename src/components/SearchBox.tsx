@@ -4,16 +4,16 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { islandName, islands, wonderName } from "../lib/entity";
 import { displayName, otherName, shortName, t, typeHeading, typeName, type StringKey } from "../lib/i18n";
-import EXPLORE from "../lib/explore-groups.json";
+import { EXPLORE_TYPES, type ExploreGroup as ListedGroup } from "../lib/schema/tables.gen";
 import { SearchIndex } from "../lib/search";
 import { ROAD_NETWORKS } from "../lib/style";
-import type { Entity } from "../lib/types";
+import type { CardOf, Entity } from "../lib/types";
 import { useAtlas } from "../store";
 import { Emblem } from "./Emblem";
 import { EntityMark } from "./EntityMark";
 import { ErrorBoundary } from "./ErrorBoundary";
 import {
-  ancestorsOf, formatQuantity, formatSpan, hasFlag, holdsNoLand, isCompany, isRegistryCountry, issuerOf, isWithin, nearestAbove, onIsland, ownParent, ownState, parentOf, personPost, resultLine, personRank, yearOf,
+  ancestorsOf, extentOf, formatQuantity, formatSpan, hasFlag, holdsNoLand, isA, isRegistryCountry, issuerOf, isWithin, nearestAbove, onIsland, ownParent, ownState, parentOf, personPost, resultLine, personRank, yearOf,
 } from "../lib/read";
 
 /** The territories' road networks (China's, California's) and their city roads with a card, then the islands of states'
@@ -31,33 +31,17 @@ const ROAD_GROUPS = [
 ] as const;
 type RoadGroup = (typeof ROAD_GROUPS)[number];
 type RailGroup = "rail" | "maglevs";
-type NaturalGroup = keyof typeof EXPLORE.natural;
-const NATURAL_GROUPS = Object.keys(EXPLORE.natural) as NaturalGroup[];
-type ExploreGroup =
-  | "nations"
-  | "provinces"
-  | "cities"
-  | "districts"
-  | "blocs"
-  | "wonders"
-  | "buildings"
-  | "parties"
-  | "organizations"
-  | "companies"
-  | "people"
-  | "orders"
-  | "forces"
-  | "conflicts"
-  | "roads"
-  | "transit"
-  | "stations"
-  | "ports"
-  | NaturalGroup
-  | "airports"
-  | "military";
+type NaturalGroup = "mountains" | "waters" | "coasts" | "landforms";
+/** The groups of natural features, in the order of the cards' definition. */
+const NATURAL_GROUPS = (Object.keys(EXPLORE_TYPES) as ListedGroup[]).filter(
+  (g): g is NaturalGroup => EXPLORE_TYPES[g].kind === "natural",
+);
+/** The groups of the explore list: those the cards' definition gives (`explore` in schema/enums.json), and the wonders,
+ * which are cards of several kinds. */
+type ExploreGroup = ListedGroup | "wonders";
 /** M243: the explore list's six categories, each folding its groups, each group its subgroups. */
 type ExploreCategory = "wondersAll" | "places" | "politics" | "economy" | "militaryAll" | "transport" | "nature" | "built";
-const EXPLORE_CATEGORIES: { key: ExploreCategory; title: StringKey; groups: ExploreGroup[] }[] = [
+const EXPLORE_CATEGORIES = [
   // wonders are mountains, lines and places alike, so a category of their own, first
   { key: "wondersAll", title: "wonders", groups: ["wonders"] },
   { key: "places", title: "exploreCatPlaces", groups: ["nations", "provinces", "cities", "districts"] },
@@ -67,10 +51,17 @@ const EXPLORE_CATEGORIES: { key: ExploreCategory; title: StringKey; groups: Expl
   { key: "transport", title: "exploreCatTransport", groups: ["roads", "transit", "stations", "ports", "airports"] },
   { key: "nature", title: "exploreCatNature", groups: [...NATURAL_GROUPS] },
   { key: "built", title: "exploreBuildings", groups: ["buildings"] },
-];
-/** Named places shown in groups of their own, so not again under buildings. */
-const OWN_GROUP_PLACES = new Set(["station", "airport", "port", "heliport"]);
-const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
+] satisfies { key: ExploreCategory; title: StringKey; groups: ExploreGroup[] }[];
+/** Every group is in a category: a group the cards' definition adds and no category lists does not compile. */
+type Categorised = (typeof EXPLORE_CATEGORIES)[number]["groups"][number];
+((listed: [ExploreGroup] extends [Categorised] ? true : never) => listed)(true);
+/** The types of place shown in groups of their own (stations, ports, airports, military sites), so not again under
+ * buildings. */
+const OWN_GROUP_PLACES = new Set(
+  Object.entries(EXPLORE_TYPES).flatMap(([g, x]) => (x.kind === "place" && g !== "buildings" ? x.types : [])),
+);
+/** A title for every group: the list's own, and every group the cards' definition names. */
+const EXPLORE_TITLES: Record<ExploreGroup | ListedGroup, StringKey> = {
   nations: "exploreNations",
   provinces: "exploreProvinces",
   districts: "exploreDistricts",
@@ -97,7 +88,7 @@ const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
   military: "exploreMilitary",
 };
 /** The military sites the explore list shows: bases, missile sites, patrol bases and supply depots. */
-const MILITARY_SUBTYPES = new Set(EXPLORE.military);
+const MILITARY_SUBTYPES = new Set(EXPLORE_TYPES.military.types);
 /** Natural features listed by their area, largest first; the rest by length, then height, then name. */
 const BY_AREA = new Set([
   "lake",
@@ -116,7 +107,9 @@ type ExploreSub = { key: string; title?: string; rows: ExploreRow[] };
 /** Where the arrow keys stop in the explore list. Groups and subgroups fold under one key: the group's, or `group:sub`. */
 type ExploreStop =
   { kind: "fold"; key: string } | { kind: "item"; key: string; id: string };
-const byRef = (a: Entity, b: Entity) =>
+/** A company: an organisation with its `company` block. */
+type Company = CardOf<"organization"> & { company: NonNullable<CardOf<"organization">["company"]> };
+const byRef = (a: CardOf<"route">, b: CardOf<"route">) =>
   (a.ref ?? "").localeCompare(b.ref ?? "", "en", { numeric: true });
 const KIND_ORDER = ["natural", "place", "route"];
 
@@ -237,7 +230,7 @@ export function SearchBox() {
   const areas = useMemo(() => {
     if (!data) return [];
     const registry = Object.values(data.entities).filter(
-      (e) => e.subtype === "country" && e.bbox && isRegistryCountry(e),
+      (e) => isA(e, "division", "country") && isRegistryCountry(e),
     );
     const out: {
       key: string;
@@ -251,7 +244,7 @@ export function SearchBox() {
       nations: [e],
     }));
     const landless = Object.values(data.entities).filter(
-      (e) => e.subtype === "country" && e.bbox && holdsNoLand(e),
+      (e) => isA(e, "division", "country") && holdsNoLand(e),
     );
     for (const { root, states } of isles) {
       const nations = [...landless.filter((x) => x.id === root.id), ...states];
@@ -266,19 +259,19 @@ export function SearchBox() {
   }, [data, isles, lang]);
   /** Each state's first-level units (territories, provinces): China's in the order of the regions, the rest by code. */
   const divisionsOf = useMemo(() => {
-    const out = new Map<string, Entity[]>();
+    const out = new Map<string, CardOf<"division">[]>();
     if (!data) return out;
     const order = new Map(data.manifest.regions.map((r, i) => [r.id, i]));
     for (const e of Object.values(data.entities)) {
-      if (e.kind !== "division" || e.subtype !== "dependency") continue;
-      const n = nearestAbove(data, e, (a) => a.subtype === "country")?.id;
+      if (!isA(e, "division", "dependency")) continue;
+      const n = nearestAbove(data, e, (a) => isA(a, "division", "country"))?.id;
       if (n) out.set(n, [...(out.get(n) ?? []), e]);
     }
     for (const list of out.values())
       list.sort(
         (a, b) =>
           (order.get(a.id) ?? 1e9) - (order.get(b.id) ?? 1e9) ||
-          (a.codes?.admin ?? "").localeCompare(b.codes?.admin ?? ""),
+          (a.codes.admin ?? "").localeCompare(b.codes.admin ?? ""),
       );
     return out;
   }, [data]);
@@ -311,8 +304,8 @@ export function SearchBox() {
     return (e: Entity) =>
       !scope ||
       under(e) ||
-      !!e.territories?.some((id) => under(data?.entities[id])) ||
-      !!e.via?.some((id) => under(data?.entities[id]));
+      ((e.kind === "party" || e.kind === "route") && !!e.territories?.some((id) => under(data?.entities[id]))) ||
+      (e.kind === "route" && e.via.some((id) => under(data?.entities[id])));
   }, [scope, data]);
   const allHits = useMemo(
     () => (index ? index.search(query, Infinity, inScope) : []),
@@ -323,12 +316,11 @@ export function SearchBox() {
   const cities = useMemo(() => {
     if (!data || !explored) return [];
     return scopes.flatMap(({ e }) =>
-      (e.children ?? [])
-        .map((id) => data.entities[id])
-        .filter(
-          (c) =>
-            c?.kind === "division" && c.subtype === "locality" && inScope(c),
-        ),
+      e.kind === "division"
+        ? e.children
+            .map((id) => data.entities[id])
+            .filter((c): c is CardOf<"division"> => isA(c, "division", "locality") && inScope(c))
+        : [],
     );
   }, [data, explored, scopes, inScope]);
   /** Countries, each followed by its territories (China's territories, California). */
@@ -337,7 +329,7 @@ export function SearchBox() {
     [scopes, inScope],
   );
   const routes = useMemo(() => {
-    const out: Record<RoadGroup | RailGroup, Entity[]> = {
+    const out: Record<RoadGroup | RailGroup, CardOf<"route">[]> = {
       nationalExpressway: [],
       territorialExpressway: [],
       territorialHighway: [],
@@ -349,7 +341,7 @@ export function SearchBox() {
     };
     if (!data || !explored) return out;
     for (const e of Object.values(data.entities)) {
-      if (e.kind !== "route" || !e.bbox || !inScope(e)) continue;
+      if (e.kind !== "route" || !inScope(e)) continue;
       // railways split by technology: wheeled lines (conventional and high-speed), and maglevs (open-air and
       // vacuum, the vacuum heavy-haul lines too; the wheeled heavy-haul lines are railways)
       const rail =
@@ -368,16 +360,14 @@ export function SearchBox() {
                 : "cityRoads"
               : undefined
             : NETWORK_GROUPS.find((k) =>
-                (ROAD_NETWORKS[k] as readonly string[]).includes(
-                  e.network ?? "",
-                ),
+                (ROAD_NETWORKS[k] as readonly string[]).includes(e.network),
               );
       if (g) out[g].push(e);
     }
     for (const g of ROAD_GROUPS) out[g].sort(byRef);
     for (const g of ["rail", "maglevs"] as const)
       out[g].sort(
-        (a, b) => (b.stats?.length_km ?? 0) - (a.stats?.length_km ?? 0),
+        (a, b) => b.stats.length_km - a.stats.length_km,
       );
     return out;
   }, [data, explored, inScope]);
@@ -390,15 +380,16 @@ export function SearchBox() {
     );
     const owns = (r: Entity, id: string) =>
       id === r.id ||
-      (r.subtype !== "dependency" && !!states.get(r.id)?.has(id));
+      (!isA(r, "division", "dependency") && !!states.get(r.id)?.has(id));
     const home = (e: Entity) => {
       const own = territories.filter(
         (r) =>
           ancestorsOf(data, e).some((a) => owns(r, a.id)) ||
-          e.territories?.some((a) => owns(r, a)) ||
-          e.via?.some((v) =>
-            !!data.entities[v] && ancestorsOf(data, data.entities[v]).some((a) => owns(r, a.id)),
-          ),
+          (e.kind === "route" &&
+            (e.territories?.some((a) => owns(r, a)) ||
+              e.via.some((v) =>
+                !!data.entities[v] && ancestorsOf(data, data.entities[v]).some((a) => owns(r, a.id)),
+              ))),
       );
       return own.length === 1
         ? territories.indexOf(own[0])
@@ -406,52 +397,51 @@ export function SearchBox() {
     };
     const rank = (e: Entity) => home(e) * 10 + KIND_ORDER.indexOf(e.kind);
     return Object.values(data.entities)
-      .filter((e) => e.wonder && e.bbox && inScope(e))
+      .filter((e) => "wonder" in e && e.wonder && inScope(e))
       .sort((a, b) => rank(a) - rank(b));
   }, [data, explored, territories, areas, inScope]);
   /** Parties standing in the scope, most seats in its parliaments first, then in every parliament. */
   const partyList = useMemo(() => {
     if (!data || !explored) return [];
     const parliament = (id: string) => {
-      const at = data.entities[id];
-      return at?.subtype === "dependency" || at?.subtype === "country";
+      return isA(data.entities[id], "division", "dependency", "country");
     };
-    const seats = (e: Entity, scoped: boolean) =>
-      (e.seats ?? [])
+    const seats = (e: CardOf<"party">, scoped: boolean) =>
+      e.seats
         .filter(
           (s) => parliament(s.at) && (!scoped || inScope(data.entities[s.at])),
         )
         .reduce((a, s) => a + s.seats, 0);
     return Object.values(data.entities)
-      .filter((e) => e.kind === "party" && inScope(e))
+      .filter((e): e is CardOf<"party"> => isA(e, "party") && inScope(e))
       .map((e) => ({ e, seats: seats(e, true), total: seats(e, false) }))
       .sort(
         (a, b) =>
           b.seats - a.seats ||
-          (b.e.members ?? 0) - (a.e.members ?? 0) ||
+          b.e.members - a.e.members ||
           b.total - a.total,
       );
   }, [data, explored, inScope]);
   /** Every group's parts: subgroups that fold on their own where a group mixes kinds or places, else its rows. */
   const exploreParts = useMemo(() => {
-    const parts = {} as Record<ExploreGroup, ExploreSub[]>;
-    if (!data || !explored) return parts;
+    const none: Partial<Record<ExploreGroup, ExploreSub[]>> = {};
+    if (!data || !explored) return none;
     const all = Object.values(data.entities).filter(
-      (e) => e.bbox && inScope(e),
+      (e) => !!extentOf(e) && inScope(e),
     );
     const km = (v?: number) => (v ? formatQuantity(v, "km", lang) : undefined);
     const m = (v?: number) => (v ? formatQuantity(v, "m", lang) : undefined);
     const flat = (rows: ExploreRow[]): ExploreSub[] => [{ key: "", rows }];
-    const sub = (
+    const sub = <E extends Entity>(
       key: string,
       title: string,
-      list: Entity[],
-      right?: (e: Entity) => string | undefined,
+      list: E[],
+      right?: (e: E) => string | undefined,
     ): ExploreSub[] =>
       list.length
         ? [{ key, title, rows: list.map((e) => ({ e, right: right?.(e) })) }]
         : [];
-    const length = (e: Entity) => km(e.stats?.length_km);
+    const length = (e: CardOf<"route">) => km(e.stats.length_km);
     // states and their units, and cities, under China, the United States and each island
     const byArea = (list: Entity[]) =>
       areas.flatMap((a) =>
@@ -463,23 +453,23 @@ export function SearchBox() {
       );
     // M243: the states, then their first-level units (territories, provinces), then cities and their districts
     const unitIds = new Set(scopes.filter((x) => x.depth === 1).map((x) => x.e.id));
-    parts.nations = byArea(nationList.filter((e) => !unitIds.has(e.id)));
-    parts.provinces = byArea(nationList.filter((e) => unitIds.has(e.id)));
-    parts.cities = byArea(cities);
+    const list_nations: ExploreSub[] = byArea(nationList.filter((e) => !unitIds.has(e.id)));
+    const list_provinces: ExploreSub[] = byArea(nationList.filter((e) => unitIds.has(e.id)));
+    const list_cities: ExploreSub[] = byArea(cities);
     const cityOrder = new Map(cities.map((c, i) => [c.id, i]));
-    parts.districts = byArea(
+    const list_districts: ExploreSub[] = byArea(
       all
-        .filter((e) => e.kind === "division" && e.subtype === "borough")
-        .sort((a, b) => (cityOrder.get(parentOf(data, a)?.id ?? "") ?? 1e9) - (cityOrder.get(parentOf(data, b)?.id ?? "") ?? 1e9) || (a.codes?.admin ?? "").localeCompare(b.codes?.admin ?? "")),
+        .filter((e): e is CardOf<"division"> => isA(e, "division", "borough"))
+        .sort((a, b) => (cityOrder.get(parentOf(data, a)?.id ?? "") ?? 1e9) - (cityOrder.get(parentOf(data, b)?.id ?? "") ?? 1e9) || (a.codes.admin ?? "").localeCompare(b.codes.admin ?? "")),
     ).map((p) => ({ ...p, rows: p.rows.map((r) => ({ ...r, right: displayName(ownParent(data, r.e), lang) })) }));
-    parts.wonders = flat(wonders.map((e) => ({ e })));
-    parts.parties = flat(
+    const list_wonders: ExploreSub[] = flat(wonders.map((e) => ({ e })));
+    const list_parties: ExploreSub[] = flat(
       partyList.map((p) => ({
         e: p.e,
         right: `${p.seats} ${t("seatsUnit", lang)}`,
       })),
     );
-    parts.roads = ROAD_GROUPS.flatMap((g) =>
+    const list_roads: ExploreSub[] = ROAD_GROUPS.flatMap((g) =>
       sub(g, t(g, lang), routes[g], length),
     );
     // organisations by kind, each under the state it is based in
@@ -487,15 +477,15 @@ export function SearchBox() {
     const stateAt = new Map(scopes.map((x, i) => [x.e.id, i]));
     // cards under the one each belongs to (its state, or who awards it), the owners in the order of the scope choices
     // (an owner that is no scope choice, a province or a union that awards an order, after those that are)
-    const byOwner = (list: Entity[], ownerOf: (e: Entity) => Entity): [Entity, Entity[]][] => {
-      const groups = new Map<Entity, Entity[]>();
+    const byOwner = <E extends Entity>(list: E[], ownerOf: (e: E) => Entity): [Entity, E[]][] => {
+      const groups = new Map<Entity, E[]>();
       for (const e of list) groups.set(ownerOf(e), [...(groups.get(ownerOf(e)) ?? []), e]);
       return [...groups.entries()].sort(([a], [b]) => (stateAt.get(a.id) ?? 1e9) - (stateAt.get(b.id) ?? 1e9) || a.id.localeCompare(b.id));
     };
-    parts.organizations = EXPLORE.organizations.flatMap((k) =>
+    const list_organizations: ExploreSub[] = EXPLORE_TYPES.organizations.types.flatMap((k) =>
       sub(
         k,
-        typeHeading(k, lang),
+        typeHeading("organization", k, lang),
         Object.values(data.entities)
           .filter(
             (e) => e.kind === "organization" && e.subtype === k && inScope(e),
@@ -513,19 +503,19 @@ export function SearchBox() {
     );
     // M300: companies, those at work in many states first, then under the state or territory each is based in,
     // largest first; a company's trade at the right
-    const companies = Object.values(data.entities).filter((e) => isCompany(e) && e.company && inScope(e));
-    const bySize = (a: Entity, b: Entity) => (b.company?.employees ?? 0) - (a.company?.employees ?? 0);
-    const trade = (e: Entity) => e.company?.sector[lang];
+    const companies = Object.values(data.entities).filter((e): e is Company => isA(e, "organization", "company") && !!e.company && inScope(e));
+    const bySize = (a: Company, b: Company) => b.company.employees - a.company.employees;
+    const trade = (e: Company) => e.company.sector[lang];
     // "across borders" is for a company at work in three or more other states; one with a branch next door stays under its own
-    const wide = (e: Entity) => (e.company?.operates_in?.length ?? 0) >= 3;
+    const wide = (e: Company) => (e.company.operates_in?.length ?? 0) >= 3;
     const abroad = companies.filter(wide).sort(bySize);
-    parts.companies = [
+    const list_companies: ExploreSub[] = [
       ...sub("abroad", t("crossBorderCompanies", lang), abroad, trade),
       ...byOwner(companies.filter((e) => !wide(e)), state).flatMap(([owner, list]) => sub(owner.id, shortName(owner, lang), list.sort(bySize), trade)),
     ];
     // M205: people under their state, in the order of their highest role (leaders first)
-    const persons = Object.values(data.entities).filter((e) => e.kind === "person" && inScope(e));
-    parts.people = byOwner(persons, state).flatMap(([owner, list]) =>
+    const persons = Object.values(data.entities).filter((e): e is CardOf<"person"> => isA(e, "person") && inScope(e));
+    const list_people: ExploreSub[] = byOwner(persons, state).flatMap(([owner, list]) =>
       sub(
         owner.id,
         shortName(owner, lang),
@@ -534,35 +524,35 @@ export function SearchBox() {
       ),
     );
     // M221: the orders and decorations of each state, province or union that awards them, in its order of wear
-    const orders = Object.values(data.entities).filter((e) => e.kind === "order" && inScope(e));
-    parts.orders = byOwner(orders, (e) => issuerOf(data, e)).flatMap(([owner, list]) =>
+    const orders = Object.values(data.entities).filter((e): e is CardOf<"order"> => isA(e, "order") && inScope(e));
+    const list_orders: ExploreSub[] = byOwner(orders, (e) => issuerOf(data, e)).flatMap(([owner, list]) =>
       sub(
         owner.id,
         shortName(owner, lang),
-        list.sort((a, b) => (a.order?.precedence ?? 99) - (b.order?.precedence ?? 99)),
+        list.sort((a, b) => a.order.precedence - b.order.precedence),
         (e) => typeName(e, lang),
       ),
     );
     // M229: each state's armed forces, each force followed by those under it
-    const topForces = Object.values(data.entities).filter((e) => e.kind === "force" && !e.force?.parent && inScope(e));
-    const tree = (e: Entity): Entity[] => [e, ...(e.force?.children ?? []).map((id) => data.entities[id]).filter(Boolean).flatMap(tree)];
-    parts.forces = byOwner(topForces, state).flatMap(([owner, list]) => sub(owner.id, shortName(owner, lang), list.flatMap(tree), (e) => typeName(e, lang)));
+    const topForces = Object.values(data.entities).filter((e): e is CardOf<"force"> => isA(e, "force") && !e.force.parent && inScope(e));
+    const tree = (e: CardOf<"force">): CardOf<"force">[] => [e, ...e.force.children.map((id) => data.entities[id]).filter((c): c is CardOf<"force"> => isA(c, "force")).flatMap(tree)];
+    const list_forces: ExploreSub[] = byOwner(topForces, state).flatMap(([owner, list]) => sub(owner.id, shortName(owner, lang), list.flatMap(tree), (e) => typeName(e, lang)));
     // M268: wars and conflicts with a side in the scope, the fighting ones first, then by when they began
     const STATUS_ORDER = ["active", "ceasefire", "frozen", "dispute", "ended"];
-    parts.conflicts = flat(
+    const list_conflicts: ExploreSub[] = flat(
       Object.values(data.entities)
-        .filter((e) => e.kind === "conflict" && (!scope || e.conflict?.sides.some((s) => (s.states ?? []).some((id) => !!data.entities[id] && inScope(data.entities[id])))))
+        .filter((e): e is CardOf<"conflict"> => isA(e, "conflict") && (!scope || e.conflict.sides.some((s) => (s.states ?? []).some((id) => !!data.entities[id] && inScope(data.entities[id])))))
         .sort(
           (a, b) =>
-            STATUS_ORDER.indexOf(a.conflict!.status) - STATUS_ORDER.indexOf(b.conflict!.status) ||
-            a.conflict!.start.localeCompare(b.conflict!.start),
+            STATUS_ORDER.indexOf(a.conflict.status) - STATUS_ORDER.indexOf(b.conflict.status) ||
+            a.conflict.start.localeCompare(b.conflict.start),
         )
-        .map((e) => ({ e, right: formatSpan(yearOf(e.conflict!.start), e.conflict!.end === undefined ? undefined : yearOf(e.conflict!.end), lang, "figures") })),
+        .map((e) => ({ e, right: formatSpan(yearOf(e.conflict.start), e.conflict.end === undefined ? undefined : yearOf(e.conflict.end), lang, "figures") })),
     );
     // blocs: those with a member in the scope
     // M196: the states' blocs, then the party internationals (those with a member party in the scope)
-    const blocs = Object.values(data.entities).filter((e) => e.kind === "bloc");
-    const memberIn = (e: Entity) =>
+    const blocs = Object.values(data.entities).filter((e): e is CardOf<"bloc"> => isA(e, "bloc"));
+    const memberIn = (e: CardOf<"bloc">) =>
       (e.member_parties ?? []).some(
         (m) =>
           (m.status === "member" ||
@@ -570,7 +560,7 @@ export function SearchBox() {
             m.status === "associate") &&
           inScope(data.entities[m.id]),
       );
-    parts.blocs = [
+    const list_blocs: ExploreSub[] = [
       ...sub(
         "states",
         t("exploreStateBlocs", lang),
@@ -617,23 +607,23 @@ export function SearchBox() {
     const lineNo = (e: Entity) => Number(/(\d+)/.exec(e.names.zh)?.[1] ?? 0);
     const cityOf = (e: Entity) => nearestAbove(data, e, (a) => cityAt.has(a.id))?.id;
     const metro = all
-      .filter((e) => e.kind === "route" && e.network === "metro")
+      .filter((e): e is CardOf<"route"> => isA(e, "route", "metro"))
       .sort(
         (a, b) =>
           (cityAt.get(cityOf(a) ?? "") ?? 1e9) -
             (cityAt.get(cityOf(b) ?? "") ?? 1e9) || lineNo(a) - lineNo(b),
       );
-    parts.transit = [
+    const list_transit: ExploreSub[] = [
       ...sub("rail", t("exploreRail", lang), routes.rail, length),
       ...sub("maglevs", t("exploreMaglev", lang), routes.maglevs, length),
       ...sub("metro", t("exploreMetro", lang), metro, length),
     ];
     const of = (subtype: string) =>
-      all.filter((e) => e.kind === "natural" && e.subtype === subtype);
+      all.filter((e): e is CardOf<"natural"> => e.kind === "natural" && e.subtype === subtype);
     // each natural feature's figure: its area, else its length, else its height
-    const figure = (e: Entity): [number, string | undefined] => {
-      const s = e.stats ?? {};
-      if (BY_AREA.has(e.subtype ?? "") && s.area_km2_mapped)
+    const figure = (e: CardOf<"natural">): [number, string | undefined] => {
+      const s = e.stats;
+      if (BY_AREA.has(e.subtype) && s.area_km2_mapped)
         return [
           s.area_km2_mapped,
           formatQuantity(s.area_km2_mapped, "km2", lang),
@@ -643,11 +633,11 @@ export function SearchBox() {
       if (h) return [h, m(h)];
       return [0, undefined];
     };
-    for (const g of NATURAL_GROUPS)
-      parts[g] = EXPLORE.natural[g].flatMap((k) =>
+    const natural = (g: NaturalGroup): ExploreSub[] =>
+      EXPLORE_TYPES[g].types.flatMap((k) =>
         sub(
           k,
-          typeHeading(k, lang),
+          typeHeading("natural", k, lang),
           of(k).sort(
             (a, b) =>
               figure(b)[0] - figure(a)[0] ||
@@ -682,37 +672,66 @@ export function SearchBox() {
         );
     };
     const cityName = (e: Entity) => {
-      const c = nearestAbove(data, e, (a) => a.subtype === "locality");
+      const c = nearestAbove(data, e, (a) => isA(a, "division", "locality"));
       return c ? displayName(c, lang) : undefined;
     };
-    parts.airports = byRegion(
+    const list_airports: ExploreSub[] = byRegion(
       all
-        .filter((e) => e.subtype === "airport")
+        .filter((e) => isA(e, "place", "airport"))
         .sort((a, b) =>
           displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh"),
         ),
       cityName,
     );
     const byName = (a: Entity, b: Entity) => displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh");
-    parts.stations = byRegion(all.filter((e) => e.kind === "place" && e.subtype === "station").sort(byName), cityName);
-    parts.ports = byRegion(all.filter((e) => e.kind === "place" && e.subtype === "port").sort(byName), cityName);
+    const list_stations: ExploreSub[] = byRegion(all.filter((e) => isA(e, "place", "station")).sort(byName), cityName);
+    const list_ports: ExploreSub[] = byRegion(all.filter((e) => isA(e, "place", "port")).sort(byName), cityName);
     // every other named place: offices, factories, schools, palaces…, by kind within each territory or state
-    parts.buildings = byRegion(
+    const list_buildings: ExploreSub[] = byRegion(
       all
-        .filter((e) => e.kind === "place" && !OWN_GROUP_PLACES.has(e.subtype ?? "") && !MILITARY_SUBTYPES.has(e.subtype ?? ""))
+        .filter((e) => e.kind === "place" && !OWN_GROUP_PLACES.has(e.subtype))
         .sort((a, b) => typeName(a, lang).localeCompare(typeName(b, lang), lang) || byName(a, b)),
       (e) => typeName(e, lang),
     );
-    parts.military = byRegion(
+    const list_military: ExploreSub[] = byRegion(
       all
-        .filter((e) => MILITARY_SUBTYPES.has(e.subtype ?? ""))
+        .filter((e): e is CardOf<"place"> => e.kind === "place" && MILITARY_SUBTYPES.has(e.subtype))
         .sort(
           (a, b) =>
-            (a.subtype ?? "").localeCompare(b.subtype ?? "") ||
+            a.subtype.localeCompare(b.subtype) ||
             displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh"),
         ),
       (e) => typeName(e, lang),
     );
+    // Every group with its list, by name: a group the cards' definition adds (`explore` in schema/enums.json, a new
+    // kind's or a new type's) and this does not list does not compile, and neither does one listed here and not built.
+    const every: Record<ExploreGroup, ExploreSub[]> = {
+      nations: list_nations,
+      provinces: list_provinces,
+      cities: list_cities,
+      districts: list_districts,
+      wonders: list_wonders,
+      parties: list_parties,
+      roads: list_roads,
+      organizations: list_organizations,
+      companies: list_companies,
+      people: list_people,
+      orders: list_orders,
+      forces: list_forces,
+      conflicts: list_conflicts,
+      blocs: list_blocs,
+      transit: list_transit,
+      airports: list_airports,
+      stations: list_stations,
+      ports: list_ports,
+      buildings: list_buildings,
+      military: list_military,
+      mountains: natural("mountains"),
+      waters: natural("waters"),
+      coasts: natural("coasts"),
+      landforms: natural("landforms"),
+    };
+    const parts: Partial<Record<ExploreGroup, ExploreSub[]>> = every;
     return parts;
   }, [
     data,
@@ -1134,13 +1153,13 @@ export function SearchBox() {
                             )}
                           >
                             <EntityMark entity={e} size="row" />
-                            {g === "wonders" ? (
+                            {g === "wonders" && "wonder" in e && e.wonder ? (
                               <span className="min-w-0 flex-1 leading-snug">
                                 <span className="block">
                                   {wonderName(e, lang)}
                                 </span>
                                 <span className="block text-[11.5px] text-faint">
-                                  {e.wonder![lang]}
+                                  {e.wonder[lang]}
                                 </span>
                               </span>
                             ) : (

@@ -1,8 +1,8 @@
 """Where every card belongs, and what the site's reading layer may take for granted (M312).
 
 The site reads where a card belongs through one function each (src/lib/read/belong.ts: `lineage`, `stateOf`), so the
-build writes it one way for every kind of card. How each kind belongs is data, src/lib/read/belonging.json, which the
-site's test reads too:
+build writes it one way for every kind of card. How each kind belongs is data, `belongs` in the kind's definition
+(schema/kinds/<kind>.json, M313), which the site's test reads too:
 
 - `ancestors`: what the card lies under, nearest first, each step followed by that step's own ancestors (a place's
   city, then the city's province, then its state; a person's state, then what the state lies under). The modules
@@ -15,8 +15,8 @@ site's test reads too:
   of the registry and the states drawn on the map) and the territories of a registry country (China's territories,
   California). A card's state is the nearest of them on its way up:
     - a division, place, natural feature or route belongs where it lies: itself or the nearest of its ancestors;
-    - a person, force, party, organisation or order belongs to the body its own record names (belonging.json
-      `anchored`): that body or the nearest state-level body above it. A minister of China has China, an official
+    - a person, force, party, organisation or order belongs to the body its own record names (its definition's
+      `belongs.by`): that body or the nearest state-level body above it. A minister of China has China, an official
       of a Chinese territory the territory, an order of a province the province's state.
   A card with no state-level body on its way up has no `state`: a bloc, a conflict, an order a union of states
   awards, a road or a range that crosses several states of an island (which has `spans` instead). That is no gap.
@@ -25,16 +25,20 @@ site's test reads too:
 verify.py runs them again on the built data with `picture_errors`."""
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
+from . import schema
 from .people import RULES
 
 LINK = re.compile(RULES["link"])
-BELONGING = json.loads((Path(__file__).resolve().parents[2] / "src" / "lib" / "read" / "belonging.json").read_text(encoding="utf-8"))
-LOCATED, STATELESS, DECLARED, STATED = (tuple(BELONGING[k]) for k in ("located", "stateless", "declared", "stated"))
-ANCHORED: dict[str, str] = BELONGING["anchored"]
+# how each kind belongs: `belongs` in its definition (schema/kinds/<kind>.json), which the site's test reads too
+_BELONGS = {k: d["belongs"] for k, d in schema.load()["kinds"].items()}
+LOCATED = tuple(k for k, b in _BELONGS.items() if b["how"] == "located")
+STATELESS = tuple(k for k, b in _BELONGS.items() if b["how"] == "stateless")
+ANCHORED: dict[str, str] = {k: b["by"] for k, b in _BELONGS.items() if b["how"] == "anchored"}
+DECLARED = tuple(k for k in ANCHORED if _BELONGS[k].get("declared"))  # the record names a state or territory itself
+STATED = tuple(k for k, b in _BELONGS.items() if b.get("stated"))  # every card of the kind has a state
 # the layers that hold the shape of a route or natural feature a region files under its root, by the card's id
 SHAPE_LAYERS = ("roads", "rail", "route-shared", "ridges", "rivers-named")
 # A state holding less than this share of a shape's length does not hold it: the line only touches the border. Set
@@ -66,7 +70,7 @@ def landless(e: dict) -> bool:
 
 def state_of(e: dict, entities: dict, level: set[str]) -> str | None:
     """The state a card belongs to by the rule above, or None. Raises KeyError for a kind with no rule: a new kind
-    of card has to say how it belongs (belonging.json) before it is built."""
+    of card has to say how it belongs (schema/kinds/<kind>.json `belongs`) before it is built."""
     kind = e.get("kind")
     if kind in STATELESS:
         return None
@@ -201,7 +205,7 @@ def contract_errors(world, entities: dict, skip: set[str] = frozenset()) -> list
         anc = e.get("ancestors") or []
         kind = e.get("kind")
         if kind not in LOCATED and kind not in ANCHORED and kind not in STATELESS:
-            bad.append(f"{eid}: no rule says where a {kind!r} card belongs (src/lib/read/belonging.json)")
+            bad.append(f"{eid}: no rule says where a {kind!r} card belongs (schema/kinds/: `belongs`)")
             continue
         if missing := [a for a in anc if a not in entities]:
             bad.append(f"{eid}: ancestors name {missing[0]}, which is no card")
@@ -225,20 +229,33 @@ def contract_errors(world, entities: dict, skip: set[str] = frozenset()) -> list
             bad.append(f"{eid}: state is {e.get('state')}; the nearest state or territory on its way up is {want}")
         elif kind in STATED and not want and eid not in skip:
             bad.append(f"{eid}: a {kind} under no state or territory")
+        # the line after a person's name (personPost): there for everyone who is seated or holds a post (M311)
+        if kind == "person" and (e.get("roles") or (e.get("person") or {}).get("posts")) and not all((e.get("post") or {}).get(l) for l in ("zh", "en")):
+            bad.append(f"{eid}: a person who is seated or holds a post, with no line after their name")
     return bad + link_errors(entities, skip)
 
 
+def pictures_of(e: dict) -> dict[str, str]:
+    """The pictures a card must have (its kind's `pictures`, and those a `when` rule asks of its type): field → how
+    the picture is made."""
+    d = schema.kind(e["kind"])
+    out = dict(d.get("pictures") or {})
+    for rule in d.get("when", []):
+        if "if" in rule and all(e.get(k) in vs for k, vs in rule["if"].items()):
+            out.update(rule.get("pictures") or {})
+    return out
+
+
 def picture_errors(entities: dict, public: Path) -> list[str]:
-    """The pictures the site draws a card's mark from (belonging.json `pictures`): every person has a portrait and
-    its thumbnail, every force an insignia, every order its medal, every company its logo, each a file the site
-    ships. The site has nothing to draw in their place. Checked on a finished build (verify.py), not by --lint or
-    by the build itself: a card is written, and built, before its picture is drawn."""
+    """The pictures the site draws a card's mark from (`pictures` in the kind's definition): every person has a
+    portrait and its thumbnail, every force an insignia, every order its medal, every company its logo, each a file
+    the site ships. The site has nothing to draw in their place. Checked on a finished build (verify.py), not by
+    --lint or by the build itself: a card is written, and built, before its picture is drawn."""
     bad = []
     for eid, e in entities.items():
-        group = "company" if e.get("kind") == "organization" and e.get("subtype") == "company" else e.get("kind")
-        for key, how in (BELONGING["pictures"].get(group) or {}).items():
+        for key, how in pictures_of(e).items():
             if not e.get(key):
-                bad.append(f"{eid}: a {group} with no {key} ({how})")
+                bad.append(f"{eid}: a {e['kind']} ({e.get('subtype')}) with no {key} ({how})")
             elif not (public / e[key]).is_file():
                 bad.append(f"{eid}: its {key}, {e[key]}, is not a file ({how})")
     return bad

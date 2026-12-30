@@ -10,7 +10,7 @@ import math
 TYPE_SITE_KEYS = ("layout", "size_m", "rural", "variant")
 PATTERNS = ("row", "grid", "ring")
 GROUP_KEYS = {"group", "in", "type", "status", "anchor_km", "pattern", "spacing_m", "columns", "radius_m", "count", "angle_deg", "site", "members"}
-MEMBER_ONLY = ("in", "offset_km", "at", "slot_km", "slot_angle_deg", "group")  # the group gives a member its position
+MEMBER_ONLY = ("in", "offset_km", "at_km", "slot_km", "slot_angle_deg", "group")  # the group gives a member its position
 
 
 def type_name(t: dict) -> str:

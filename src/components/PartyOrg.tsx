@@ -1,13 +1,14 @@
 import clsx from "clsx";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
-import { shortName, t, type StringKey } from "../lib/i18n";
-import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
+import { shortName, t } from "../lib/i18n";
+import { INTL_STATUS } from "../lib/schema/tables.gen";
+import type { AtlasData, CardOf, Entity, IntlStatus, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
 import { Rows, Section, Sub, useCardOpen } from "./CardParts";
-import { Emblem } from "./Emblem";
+import { Emblem, FlagOrDot } from "./Emblem";
 import { LinkedText } from "./LinkedText";
-import { PersonName } from "./Person";
+import { PersonName, seatRow } from "./Seat";
 import { accentColor, formatNumber, formatQuantity, formatSpan, hasFlag, stateOf } from "../lib/read";
 
 const OFFICES_SHOWN = 8;
@@ -23,7 +24,7 @@ export function OrgansSection({
   entity,
   lang,
 }: {
-  entity: Entity;
+  entity: CardOf<"party"> | CardOf<"organization">;
   lang: Lang;
 }) {
   const organs = entity.organs ?? [];
@@ -39,9 +40,9 @@ export function OrgansSection({
             )}
             <p className="flex flex-wrap items-baseline gap-x-2 text-[13px] leading-snug">
               <span className="font-semibold text-ink">{o.names[lang]}</span>
-              {o.size > 0 && (
+              {o.size !== undefined && o.size > 0 && (
                 <span className="text-muted tabular-nums">
-                  {o.key === "congress" && o.size === entity.members
+                  {o.key === "congress" && entity.kind === "party" && o.size === entity.members
                     ? t("allMembers", lang)
                     : seats(o.size, lang)}
                 </span>
@@ -83,10 +84,10 @@ export function DepartmentsSection({
   entity,
   lang,
 }: {
-  entity: Entity;
+  entity: CardOf<"party">;
   lang: Lang;
 }) {
-  const deps = entity.departments ?? [];
+  const deps = entity.departments;
   if (!deps.length) return null;
   return (
     <Section title={`${t("departments", lang)} · ${deps.length}`}>
@@ -115,7 +116,7 @@ export function OfficesHeldSection({
   lang,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: CardOf<"party">;
   lang: Lang;
 }) {
   const select = useAtlas((s) => s.select);
@@ -188,14 +189,6 @@ export function OfficesHeldSection({
   );
 }
 
-const INTL_STATUS: Record<string, StringKey> = {
-  member: "intlMember",
-  observer: "intlObserver",
-  associate: "intlAssociate",
-  former: "intlFormer",
-  expelled: "intlExpelled",
-};
-
 /** The party international it belongs to (M196), as a row that opens the international's card. */
 export function InternationalSection({
   data,
@@ -203,33 +196,26 @@ export function InternationalSection({
   lang,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: CardOf<"party"> | CardOf<"organization">;
   lang: Lang;
 }) {
   const select = useAtlas((s) => s.select);
   const i = entity.international;
-  const intl = i && data.entities[i.id];
-  if (!i || !intl) return null;
+  if (!i) return null;
+  const intl = data.entities[i.id]; // an international's id: the build holds it to be a card (schema: id:bloc)
   return (
     <Section title={t("international", lang)}>
       <button
         onClick={() => select(intl.id)}
         className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-hover"
       >
-        {hasFlag(intl) ? (
-          <Emblem entity={intl} size={26} className="shrink-0" />
-        ) : (
-          <span
-            className="size-3 shrink-0 rounded-full"
-            style={{ background: accentColor(data, intl) }}
-          />
-        )}
+        <Emblem entity={intl} size={26} className="shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block text-[13px] font-medium leading-snug text-ink">
             {intl.names[lang]}
           </span>
           <span className="block text-[12px] text-muted">
-            {t(INTL_STATUS[i.status], lang)}
+            {INTL_STATUS[i.status][lang]}
             {i.since ? ` · ${formatSpan(i.since, undefined, lang)}` : ""}
           </span>
         </span>
@@ -245,22 +231,19 @@ export function InternationalMembers({
   lang,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: CardOf<"bloc">;
   lang: Lang;
 }) {
   const select = useAtlas((s) => s.select);
   const members = entity.member_parties ?? [];
-  const by = new Map<string, Entity[]>();
-  for (const m of members) {
-    const e = data.entities[m.id];
-    if (e) by.set(m.status, [...(by.get(m.status) ?? []), e]);
-  }
+  const by = new Map<IntlStatus, Entity[]>();
+  for (const m of members) by.set(m.status, [...(by.get(m.status) ?? []), data.entities[m.id]]);
   return (
     <Section>
       {[...by].map(([status, list]) => (
         <Sub
           key={status}
-          label={`${t(INTL_STATUS[status], lang)} · ${list.length}`}
+          label={`${INTL_STATUS[status][lang]} · ${list.length}`}
         >
           <ul className="-mx-2">
             {list.map((e) => {
@@ -271,14 +254,7 @@ export function InternationalMembers({
                     onClick={() => select(e.id)}
                     className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] hover:bg-hover"
                   >
-                    {hasFlag(e) ? (
-                      <Emblem entity={e} size={20} className="shrink-0" />
-                    ) : (
-                      <span
-                        className="size-2 shrink-0 rounded-full"
-                        style={{ background: accentColor(data, e) }}
-                      />
-                    )}
+                    <FlagOrDot entity={e} size={20} className="shrink-0" tint={accentColor(data, e)} />
                     <span className="min-w-0 flex-1 break-words leading-snug text-ink">
                       {e.names[lang]}
                     </span>
@@ -303,7 +279,7 @@ export function OrgProfileSection({
   entity,
   lang,
 }: {
-  entity: Entity;
+  entity: CardOf<"organization">;
   lang: Lang;
 }) {
   const rows: [string, ReactNode][] = [
@@ -323,9 +299,7 @@ export function OrgProfileSection({
       {officers.length > 0 && (
         <Section title={t("leadership", lang)}>
           <Rows
-            rows={officers.map(
-              (o) => [o.title[lang], <PersonName name={o.name} lang={lang} />] as [string, ReactNode],
-            )}
+            rows={officers.map((o) => seatRow(o, lang))}
             ddClassName="text-ink"
           />
         </Section>
@@ -341,7 +315,7 @@ export function OrgUnitsSection({
   lang,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: CardOf<"organization">;
   lang: Lang;
 }) {
   const select = useAtlas((s) => s.select);

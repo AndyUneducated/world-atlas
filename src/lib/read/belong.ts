@@ -1,15 +1,16 @@
 import type { AtlasData, Entity, Lang } from "../types";
-import { shortName } from "../i18n";
+import { typeOf } from "./kind";
+import { shortName } from "./names";
 import { raw } from "./raw";
 
 /** Where a card belongs (M312). The build writes it one way for every kind of card (pipeline/atlas/belong.py, by
- * the rules of ./belonging.json): `ancestors`, nearest first, and `state`, the state or territory the card is or is
+ * the `belongs` of each kind's definition, schema/kinds/<kind>.json): `ancestors`, nearest first, and `state`, the state or territory the card is or is
  * part of. Everything the site shows or decides about where a card belongs is read here. Nothing here guesses: what
  * the build guarantees is taken as given, and a card that breaks the guarantee is an error. */
 
 /** A state that controls none of the land it claims: the government in exile. Nothing lies in it (the build files
  * nothing located under one), though its own people, forces and orders belong to it. */
-export const holdsNoLand = (e: Entity) => !!e.uncontrolled?.includes("area");
+export const holdsNoLand = (e: Entity) => e.kind === "division" && !!e.uncontrolled?.includes("area");
 
 /** The ids of the registry's countries start with this (pipeline/atlas/world.py). */
 const REGISTRY = "country:";
@@ -32,7 +33,7 @@ export function stateOf(data: AtlasData, e: Entity): Entity | undefined {
   return id ? card(data, id, e, "state") : undefined;
 }
 
-/** The state of a card of a kind that always has one (belonging.json `stated`: a division, a place, a person, a
+/** The state of a card of a kind that always has one (`belongs.stated` in its definition: a division, a place, a person, a
  * force, a party, an organisation). */
 export function ownState(data: AtlasData, e: Entity): Entity {
   const state = stateOf(data, e);
@@ -56,7 +57,7 @@ export function parentOf(data: AtlasData, e: Entity): Entity | undefined {
  * district or city. */
 export function ownParent(data: AtlasData, e: Entity): Entity {
   const parent = parentOf(data, e);
-  if (!parent) throw new Error(`${e.id}: a ${e.subtype ?? e.kind} under nothing`);
+  if (!parent) throw new Error(`${e.id}: a ${typeOf(e)} under nothing`);
   return parent;
 }
 
@@ -120,9 +121,8 @@ export function onIsland(e: Entity): boolean {
 
 /** Who awards an order: a state, a territory, a province or a union of states. Every order has one. */
 export function issuerOf(data: AtlasData, order: Entity): Entity {
-  const id = order.order?.issuer;
-  if (!id) throw new Error(`${order.id}: no issuer (issuerOf is for orders)`);
-  return card(data, id, order, "issuer");
+  if (order.kind !== "order") throw new Error(`${order.id}: no issuer (issuerOf is for orders)`);
+  return card(data, order.order.issuer, order, "issuer");
 }
 
 /** Where an organisation works from, where that is not simply its state: a union of one city, a chamber of one

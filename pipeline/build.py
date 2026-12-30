@@ -26,7 +26,7 @@ from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import belong, cache, climate, common, companies, conflicts, economy, insignia, lint as lint_checks, military, orders, people, plates, politics, sites, thumbs, traffic  # noqa: E402
+from atlas import belong, cache, climate, common, companies, conflicts, economy, insignia, lint as lint_checks, military, orders, people, plates, politics, schema, sites, thumbs, traffic  # noqa: E402
 from atlas.common import OUT, log, warn, write_geojson  # noqa: E402
 from atlas.dem_tiles import TILE_PX, merge_dem_tiles, pack_dem_tiles, zoom_range  # noqa: E402
 from atlas.region import LAYERS, build_region  # noqa: E402
@@ -36,9 +36,9 @@ from atlas.world import TEXT_KEYS, World  # noqa: E402
 DEM_ARCHIVE = "terrain.pmtiles"
 PLACEMENT_FILE = "placement.pkl"
 WARNINGS_FILE = "warnings.json"  # a region's build warnings in its cache folder; all of them in the output
-# Source keys only the build reads (site layouts, routing options, crossings, operators), left out of entities.json.
-BUILD_ONLY_KEYS = ("site", "offset_km", "build_order", "tunnel_cost", "station_names", "access_road", "operators", "route_shield",
-                   "legs", "tunnel_names", "crossing", "undersea", "closed", "unlimited", "operator", "slot_km", "slot_angle_deg", "group")
+# Source keys only the build reads (site layouts, routing options, crossings, operators), left out of entities.json:
+# the inputs of each kind's definition (schema/kinds/<kind>.json `inputs`, M313).
+BUILD_ONLY_KEYS = schema.all_inputs()
 
 
 def base_entities(world: World) -> dict:
@@ -75,7 +75,7 @@ def annotate_states(world: World, entities: dict) -> None:
     nations = {sid: s["nation"] for sid, s in world.states.items() if sid in world.divisions}
     for bid, b in world.blocs.items():
         members = sorted((n for n, v in nations.items() if v.get("bloc") == bid), key=lambda n: world.divisions[n]["codes"]["numeric"])
-        entities[bid].update({"member_nations": members, "leader_nation": b["leader"],
+        entities[bid].update({"member_nations": members,
                               "population": sum(world.divisions[n].get("population", 0) for n in members)})
         if "nation" in b and members:  # M278: a union is shown as a state is, with its land
             area = sum(world.divisions[n].get("area_km2", 0) for n in members)
@@ -164,9 +164,10 @@ def refresh_text(world: World, lint: bool = False) -> None:
     conflicts.wonder_pictures(entities)  # M308
     settle_belonging(world, base, entities, lint)  # on the last build's layers: --text moves nothing on the map
     if lint:
-        return
+        return hold_to_schema(world, entities, lint)
     log(f"{thumbs.build(entities, OUT.parent)} portrait thumbnails drawn")  # M312: public/portraits/thumb/<id>.webp
     log(f"{place_wards(world, entities)} places placed in their wards")
+    hold_to_schema(world, entities)
     write_entities(entities)
     log(f"{military.write_zones(entities, OUT)} defence zones")
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
@@ -183,9 +184,9 @@ def layer_file(name: str) -> list:
     return json.loads(src.read_text(encoding="utf-8"))["features"] if src.exists() else []
 
 
-# source keys the build takes in and does not pass on, and those it rewrites (a person drawn for a head, a line's
-# stops and technology as built): every other key of a source record reaches entities.json as written
-SOURCE_KEYS_CONSUMED = ("traits", "membership")
+# source keys the build rewrites (a person drawn for a head, a line's stops and technology as built): every other key
+# of a source record that is a field of the card reaches entities.json as written (a kind's inputs, which the build
+# takes in and does not pass on, are left out by slim)
 SOURCE_KEYS_REWRITTEN = ("head", "nation", "tech", "via")
 
 
@@ -200,7 +201,7 @@ def source_key_errors(base: dict, entities: dict) -> list[str]:
         if built is None:
             continue
         for k, v in slim(src).items():
-            if k in SOURCE_KEYS_CONSUMED or k in SOURCE_KEYS_REWRITTEN:
+            if k in SOURCE_KEYS_REWRITTEN:
                 continue
             if k not in built or json.dumps(built[k], sort_keys=True, default=str) != json.dumps(v, sort_keys=True, default=str):
                 off.setdefault(k, []).append(eid)
@@ -222,6 +223,19 @@ def settle_belonging(world: World, base: dict, entities: dict, lint: bool = Fals
         warn(msg)
     if problems and not lint:
         sys.exit(f"build stopped: {len(problems)} problems in where cards belong, their links or their source keys (WARN above)")
+
+
+def hold_to_schema(world: World, entities: dict, lint: bool = False) -> None:
+    """M313: every card, as it is about to be written, against its kind's definition (schema/, atlas/schema.py). A
+    card that breaks it stops the build before entities.json is written: the site's types are generated from the same
+    definition, so a card outside it is one the site cannot read. --lint lists the problems with the rest."""
+    skip = lint_checks.UNBUILT if lint else frozenset()
+    problems = schema.card_errors({eid: slim(e) for eid, e in entities.items()}, skip=skip)
+    problems += people.seat_errors(world, entities)  # each seat's holder is what the seat says: a card, a registered person, a name
+    for msg in problems:
+        warn(msg)
+    if problems and not lint:
+        sys.exit(f"build stopped: {len(problems)} kinds of fault against the cards' definitions (WARN above; schema/kinds/)")
 
 
 def place_wards(world: World, entities: dict) -> int:
@@ -434,6 +448,7 @@ def main():
         settle_belonging(world, base, entities)
         log(f"{thumbs.build(entities, OUT.parent)} portrait thumbnails drawn")  # M312: public/portraits/thumb/<id>.webp
         log(f"{place_wards(world, entities)} places placed in their wards")
+        hold_to_schema(world, entities)
         write_entities(entities)
         log(f"{military.write_zones(entities, OUT)} defence zones")
         manifest = {

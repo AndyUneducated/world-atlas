@@ -15,7 +15,8 @@ import { useRoute } from "../lib/useRoute";
 import { buildStyle, DIVISION_LABEL_LAYERS, HIT_LAYERS, insigniaImageId, ZONE_LABEL_LAYERS, LANDFORM_LABEL_LAYERS, PLACE_LABEL_LAYER, SHIELD_LAYERS } from "../lib/style";
 import { drawShield, shieldImageId } from "../lib/shields";
 import { THEMES } from "../lib/themes";
-import type { Entity } from "../lib/types";
+import type { CardOf } from "../lib/types";
+import { extentOf, isA } from "../lib/read";
 import { writeUrl } from "../lib/url";
 import { initialView, useAtlas, useCursor } from "../store";
 
@@ -26,7 +27,7 @@ const CJK_FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sa
 /** Clicks this close to a line, label or point still hit it. */
 const HIT_SLOP_PX = 4;
 
-function addRouteShield(map: maplibregl.Map, id: string, routes: Map<string, Entity>) {
+function addRouteShield(map: maplibregl.Map, id: string, routes: Map<string, CardOf<"route">>) {
   const route = routes.get(id.slice(shieldImageId("").length));
   const s = route && drawShield(route, 2);
   if (!s) return;
@@ -218,7 +219,7 @@ export function MapView() {
       console.error(err ?? e);
     });
 
-    const routesByRef = new Map(Object.values(data.entities).filter((e) => e.kind === "route" && e.ref).map((e) => [e.ref!, e]));
+    const routesByRef = new Map(Object.values(data.entities).flatMap((e) => (e.kind === "route" && e.ref ? [[e.ref, e] as const] : [])));
     map.setMissingStyleImageResolver((id) => {
       if (map.hasImage(id)) return;
       if (id.startsWith(shieldImageId(""))) addRouteShield(map, id, routesByRef);
@@ -346,10 +347,11 @@ export function MapView() {
     setSourceData(map, "focus-outline", () => focusRef.current ?? EMPTY_FC);
 
     const entity = selectedId ? data.entities[selectedId] : undefined;
-    if (entity?.bbox && nonce > 0 && useAtlas.getState().fitSelection) {
-      map.fitBounds(entity.bbox, {
+    const extent = entity && extentOf(entity);
+    if (entity && extent && nonce > 0 && useAtlas.getState().fitSelection) {
+      map.fitBounds(extent.bbox, {
         padding: cardPadding(),
-        maxZoom: entity.subtype === "station" ? 14.5 : entity.kind === "place" ? 15.5 : entity.kind === "division" && entity.subtype === "borough" ? 11 : 10.5,
+        maxZoom: isA(entity, "place", "station") ? 14.5 : entity.kind === "place" ? 15.5 : isA(entity, "division", "borough") ? 11 : 10.5,
         duration: 1200,
         essential: true,
       });

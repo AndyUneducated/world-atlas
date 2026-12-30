@@ -8,41 +8,36 @@ from pathlib import Path
 
 
 # shared with the site: src/lib/people-rules.json
-from . import thumbs  # noqa: E402
+from . import schema, thumbs  # noqa: E402
 
 RULES = json.loads((Path(__file__).resolve().parents[2] / "src" / "lib" / "people-rules.json").read_text(encoding="utf-8"))
 PLACEHOLDER = re.compile(RULES["placeholder"])  # a withheld name or a rule, not a person
 
 
-def named_people(entities: dict, every_zh: dict[str, set[str]] | None = None) -> dict[str, dict]:
-    """Every person named in the built cards, by English name: each `name` of zh and en under a division, party,
-    organisation or international, each party's leader and each court's judges. Placeholders for withheld names
-    (Unknown …) are left out. every_zh, when given, collects each Chinese name a card gives an English name."""
-    out: dict[str, dict] = {}
+def _person(n) -> bool:
+    """A holder that is a person by name: zh and en written, and not a withheld name or a rule."""
+    return isinstance(n, dict) and isinstance(n.get("zh"), str) and isinstance(n.get("en"), str) and not PLACEHOLDER.match(n["en"])
 
-    def add(n):
-        if isinstance(n, dict) and isinstance(n.get("zh"), str) and isinstance(n.get("en"), str) and not PLACEHOLDER.match(n["en"]):
+
+def seated_people(e: dict):
+    """Everyone a card seats who is a person of the registry: schema.holders(e) without the seats whose holder is a
+    name only (a company's chief) and without withheld names. Where a card's seats are is said by its kind's
+    definition (schema/kinds/<kind>.json `seats`, M313), not found by looking for `name` keys."""
+    for holder, seat, box, path, title in schema.holders(e):
+        if seat["holder"] != "named" and _person(holder):
+            yield holder, seat, box, path, title
+
+
+def named_people(entities: dict, every_zh: dict[str, set[str]] | None = None) -> dict[str, dict]:
+    """Every person named in the built cards, by English name: each holder of a seat that is a person of the registry
+    (card or listed). Placeholders for withheld names (Unknown …) are left out. every_zh, when given, collects each
+    Chinese name a card gives an English name."""
+    out: dict[str, dict] = {}
+    for e in entities.values():
+        for n, *_ in seated_people(e):
             out.setdefault(n["en"], {"zh": n["zh"], "en": n["en"]})
             if every_zh is not None:
                 every_zh.setdefault(n["en"], set()).add(n["zh"])
-
-    def walk(x):
-        if isinstance(x, dict):
-            add(x.get("name"))
-            for k, v in x.items():
-                if k == "judges" and isinstance(v, list):
-                    for j in v:
-                        add(j)
-                walk(v)
-        elif isinstance(x, list):
-            for v in x:
-                walk(v)
-
-    for e in entities.values():
-        if e.get("kind") in ("division", "party", "organization", "bloc", "force"):
-            if e.get("kind") == "party":
-                add(e.get("leader"))
-            walk(e)
     return out
 
 
@@ -76,72 +71,27 @@ def registry_errors(registry: list[dict], entities: dict) -> list[str]:
 
 # M204: the roles that give a person a card (the user's scope, 2026-12-16): a state's or territory's leaders, former
 # leaders and heirs, ministers, judges, speakers, state offices (army, central bank, prosecutor …), the heads of the
-# provinces, party leaders and the heads of organisations and party internationals. Mayors, party officers and an
-# organisation's other officers keep their names on the cards they serve on, with no card of their own.
-CARD_ROLES = [
-    (r"^nation\.head$", "head"), (r"^government\.executive\.head$", "head"),
-    (r"^legislature\.head$", "head"), (r"^legislature\.governor$", "head"),
-    (r"^government\.executive\.deputy$", "deputy"), (r"^legislature\.deputy$", "deputy"),
-    (r"^nation\.heir$", "heir"), (r"^nation\.predecessors\[\]$", "former"),
-    (r"^government\.executive\.ministers\[\]$", "minister"), (r"^legislature\.ministers\[\]$", "minister"),
-    (r"^government\.judiciary$", "chief_justice"), (r"^legislature\.court$", "chief_justice"),
-    (r"^government\.judiciary\.judges\[\]$", "judge"), (r"^legislature\.court\.judges\[\]$", "judge"),
-    (r"^legislature\.speaker$", "speaker"), (r"^legislature\.upper\.speaker$", "speaker"),
-    (r"^legislature\.opposition$", "opposition"),
-    (r"^nation\.offices\[\]$", "office"), (r"^offices\[\]$", "office"), (r"^legislature\.agencies\[\]$", "office"),
-    (r"^council\.head$", "unit_head"),  # a province's governor; a city's council head is its mayor (M219)
-    (r"^leader$", "party_leader"), (r"^second$", "party_second"), (r"^head$", "org_head"),
-    (r"^force\.commander$", "commander"),  # M229: the commander of a state's armed forces, a service or a command
-    (r"^force\.offices\[\]$", "staff"),  # M248: a force's other key posts (deputy, chief of staff, commissar …)
-]
-ROLE_ORDER = RULES["role_order"]
+# provinces, party leaders and the heads of organisations and party internationals, the commanders and key posts of
+# the forces. Mayors' deputies, party officers and an organisation's other officers keep their names on the cards they
+# serve on, with no card of their own. Which seat gives which role is in each kind's definition: `role` on a seat of
+# schema/kinds/<kind>.json (holder: card); a seat without one is `listed`.
+# the roles, in the order a list ranks people by, and what a person no card seats is filed under: the person card's
+# types (schema/enums.json person_role), which the site's types and its ranking are generated from too
+UNSEATED = next(v for v, row in schema.names("person_role").items() if row.get("unseated"))
+ROLE_ORDER = [v for v in schema.values("person_role") if v != UNSEATED]
+PAIR = re.compile(r"·.+(和|与).+·")  # two co-chairs under one name: no card for a pair
 
 
 def roles(entities: dict) -> dict[str, list[dict]]:
-    """Each person's roles on the built cards, by English name: where (at), the role, its title as that card gives it
-    (a minister's is the ministry's name), the party it names and whether the role gives a card."""
-    pats = [(re.compile(p), r) for p, r in CARD_ROLES]
+    """Each person's roles on the built cards, by English name: where (at), the seat's path, the role it gives (None
+    for a seat that gives no card), its title as that card gives it (a minister's is the ministry's name) and the
+    party it names."""
     out: dict[str, list[dict]] = {}
-
-    def add(n, path, e, x):
-        if not (isinstance(n, dict) and isinstance(n.get("en"), str) and isinstance(n.get("zh"), str)) or PLACEHOLDER.match(n["en"]):
-            return
-        role = next((r for pat, r in pats if pat.match(path)), None)
-        if role == "unit_head" and e.get("subtype") == "locality":
-            role = "mayor"
-        elif role == "unit_head" and e.get("subtype") != "dependency":
-            role = None
-        if role in ("party_leader", "party_second") and e.get("kind") != "party" or role == "org_head" and e.get("kind") not in ("organization", "bloc"):
-            role = None
-        if role in ("commander", "staff") and e.get("kind") != "force":
-            role = None
-        union = e.get("kind") == "bloc" and e.get("nation")  # a union that governs as a state does: its ministers and judges too
-        if role not in (None, "party_leader", "party_second", "org_head", "commander", "staff") and e.get("kind") != "division" and not union:
-            role = None
-        if re.search(r"·.+(和|与).+·", n["zh"]):  # two co-chairs under one name: no card for a pair
-            role = None
-        title = (x or {}).get("ministry") or (x or {}).get("title") or {}
-        if e.get("kind") == "party" and path == "leader":
-            title = e.get("leader_title") or {}
-        out.setdefault(n["en"], []).append({"at": e["id"], "path": path, "role": role, "title": title, "party": (x or {}).get("party")})
-
-    def walk(x, path, e):
-        if isinstance(x, dict):
-            add(x.get("name"), path, e, x)
-            for k, v in x.items():
-                if k == "judges" and isinstance(v, list):
-                    for j in v:
-                        add(j, f"{path}.judges[]", e, None)
-                walk(v, f"{path}.{k}" if path else k, e)
-        elif isinstance(x, list):
-            for v in x:
-                walk(v, path + "[]", e)
-
     for e in entities.values():
-        if e.get("kind") in ("division", "party", "organization", "bloc", "force"):
-            if e.get("kind") == "party":
-                add(e.get("leader"), "leader", e, None)
-            walk(e, "", e)
+        for n, seat, box, path, title in seated_people(e):
+            role = None if PAIR.search(n["zh"]) else schema.role_of(seat, e)
+            out.setdefault(n["en"], []).append({"at": e["id"], "path": path.removesuffix(".name"), "role": role, "title": title or {},
+                                                "party": (box or {}).get("party")})
     return out
 
 
@@ -173,7 +123,7 @@ def seated(entities: dict, post: dict, at: str) -> bool:
     in); or the post names the card as also seating them (a commander who is by that post the city's head). A city
     or province is no organ of its state: a post held in one answers a seat on the state's card only by `also`."""
     body = entities.get(post.get("body") or "") or {}
-    over = [] if body.get("kind") == "division" else [*(body.get("ancestors") or []), body.get("state"), body.get("home"),
+    over = [] if body.get("kind") == "division" else [*(body.get("ancestors") or []), body.get("state"),
                                                       (body.get("force") or {}).get("parent")]
     return at == post.get("body") or at in (post.get("also") or []) or at in over
 
@@ -380,8 +330,6 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
 
 REGISTERED: set[str] = set()  # every registered person: a card may link one whose own card is not written yet
 
-CARD_KEYS = ("id", "state", "monarch", "local", "sex", "born", "died", "ethnicity", "language", "religion", "rank", "clergy",
-             "titles", "posts", "career", "party", "faction", "notes", "honours", "look")
 PORTRAITS = Path(__file__).resolve().parents[2] / "public" / "portraits"
 
 
@@ -403,18 +351,16 @@ def annotate(world, entities: dict) -> list[str]:
         if pid in carded:
             errors.append(f"{pid} has two cards")
             continue
-        if extra := set(card) - set(CARD_KEYS):
-            errors.append(f"{pid}: unknown keys {sorted(extra)}")
         p, rs = reg[pid], person_roles.get(reg[pid]["en"], [])
         carded.add(pid)
         main = main_seat(card, rs, entities)
-        e = {"id": pid, "kind": "person", "subtype": main["role"] if main else RULES["unseated"], "status": "canon",
+        e = {"id": pid, "kind": "person", "subtype": main["role"] if main else UNSEATED, "status": "canon",
              "names": {"zh": p["zh"], "en": p["en"], **(card.get("local") or {})},
              "roles": sorted({(r["at"], r["role"]): {"at": r["at"], "role": r["role"]} for r in rs if r["role"]}.values(),
                              key=lambda r: ((r["at"], r["role"]) != ((main or {}).get("at"), (main or {}).get("role")), ROLE_ORDER.index(r["role"]))),
              **({"post": post} if (post := line(card, entities)) else {}),  # its links are written out below
              "state": card.get("state"), **({"notes": card["notes"]} if "notes" in card else {}),
-             "person": {k: card[k] for k in CARD_KEYS if k in card and k not in ("id", "local", "state", "notes", "look")}}
+             "person": {k: card[k] for k in schema.shape_keys("PersonFacts") if k in card}}  # schema/types.json PersonFacts
         if (st := entities.get(card.get("state") or "")):  # under their state, as its cities are: scope, explore, search
             e["ancestors"] = [st["id"], *(st.get("ancestors") or [])]  # nearest first, as every card's (M312)
         if (PORTRAITS / f"{pid}.webp").exists():
@@ -424,7 +370,6 @@ def annotate(world, entities: dict) -> list[str]:
     for card in world.person_cards:  # once every card's entity exists, so a card may link a person whose card comes later
         if card.get("id") in carded and entities.get(card["id"], {}).get("kind") == "person":
             errors += card_errors(card, reg[card["id"]], person_roles.get(reg[card["id"]]["en"], []), entities, world.honours)
-    ids = {by_en[en] for en in by_en if by_en[en] in carded}
     # a link to a person with no card yet is written as their name
     def unlink(t):
         return {l: TOKEN.sub(lambda m: m.group(0) if m.group(1) in entities or not m.group(1).startswith("per_")
@@ -444,29 +389,42 @@ def annotate(world, entities: dict) -> list[str]:
             if isinstance(f.get(k), list):
                 f[k] = [unlink(x) for x in f[k]]
 
-    def mark(n):
-        if isinstance(n, dict) and isinstance(n.get("en"), str) and (pid := by_en.get(n["en"])) in carded:
-            n["id"] = pid
-
-    def walk(x):
-        if isinstance(x, dict):
-            mark(x.get("name"))
-            for k, v in x.items():
-                if k == "judges" and isinstance(v, list):
-                    for j in v:
-                        mark(j)
-                walk(v)
-        elif isinstance(x, list):
-            for v in x:
-                walk(v)
-
-    if ids:
-        for e in entities.values():
-            if e.get("kind") in ("division", "party", "organization", "bloc", "force"):
-                if e.get("kind") == "party":
-                    mark(e.get("leader"))
-                walk(e)
+    for e in entities.values():  # the id beside the name, on every seat a person with a card holds
+        for n, *_ in seated_people(e):
+            if (pid := by_en.get(n["en"])) in carded:
+                n["id"] = pid
     return errors
+
+
+def seat_errors(world, entities: dict) -> list[str]:
+    """M313: what each seat says of its holder holds (schema/kinds/<kind>.json `seats`, holder: card | listed | named).
+    - named (a name only, a company's chief): the name is no registered person's. One who is in the registry is a
+      person of the atlas, and their seat is one that says so (a company's `head`).
+    - card and listed: the holder is in the registry (run python pipeline/tools/people.py freeze).
+    - card: the holder has a person card, and the seat carries its id. A withheld name and a pair of co-chairs
+      under one name are no person and are left out.
+    Both builds stop on any of these and --lint lists them (build.py hold_to_schema)."""
+    by_en = {p["en"]: p["id"] for p in world.people}
+    out: dict[str, None] = {}
+    for e in entities.values():
+        for n, seat, _box, path, _title in schema.holders(e):
+            if not _person(n):
+                continue
+            at = f"{e['id']} `{path}`"
+            if seat["holder"] == "named":
+                if n["en"] in by_en:
+                    out[f"{at}: {by_en[n['en']]} is a registered person, and this seat's holder is a name only (holder: named): "
+                        f"seat them where a person is seated (a company's `head`), or the name is another's"] = None
+                continue
+            if n["en"] not in by_en:
+                out[f"{at}: its holder is not in world/people/registry.yaml (python pipeline/tools/people.py freeze)"] = None
+            elif schema.role_of(seat, e) and not PAIR.search(n["zh"]):
+                pid = by_en[n["en"]]
+                if (entities.get(pid) or {}).get("kind") != "person":
+                    out[f"{at}: the seat gives a card ({schema.role_of(seat, e)}) and {pid} has none yet (world/people/cards)"] = None
+                elif n.get("id") != pid:
+                    out[f"{at}: its holder {pid} has a card and the seat does not carry the id"] = None
+    return list(out)
 
 
 def coverage(world, entities: dict) -> list[str]:

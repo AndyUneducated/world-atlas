@@ -1,5 +1,5 @@
-import { headLine } from "./read";
-import { NAME_LANGS, type Entity } from "./types";
+import { headLine, shortName } from "./read";
+import { NAME_LANGS, type Entity, type NameLang } from "./types";
 
 interface Doc {
   entity: Entity;
@@ -74,25 +74,28 @@ export class SearchIndex {
 
   private constructor(entities: Entity[], pinyin: Pinyin) {
     this.docs = entities
-      .filter((e) => e.bbox || e.kind === "party" || e.kind === "organization" || e.kind === "person" || e.kind === "order" || e.kind === "force" || e.kind === "conflict")
       .map((e) => {
         const syllables = pinyin(e.names.zh, { toneType: "none", type: "array" });
+        const names: Partial<Record<NameLang, string>> = e.names;
+        const short = shortName(e, "en") === e.names.en ? undefined : shortName(e, "en");
         const latin = [
-          ...NAME_LANGS.filter((l) => l !== "zh").map((l) => e.names[l]),
-          e.short_names?.en,
+          ...NAME_LANGS.filter((l) => l !== "zh").map((l) => names[l]),
+          short,
           syllables.join(""),
           syllables.map((p) => p[0]).join(""),
-          e.ref,
+          e.kind === "route" ? e.ref : undefined,
         ]
           .filter((x): x is string => !!x)
           .map(norm);
-        const keys = [e.names.zh, e.short_names?.zh, e.plate, e.plate?.replace("·", ""), e.codes?.admin, e.codes?.city, e.codes?.alpha3, e.codes?.numeric, e.codes?.zone, e.codes?.iso3166_1?.alpha2, e.codes?.iso3166_1?.alpha3]
+        // a division is also found by its plate prefix and its codes
+        const codes = e.kind === "division" ? [e.plate, e.plate?.replace("·", ""), e.codes.admin, e.codes.city, e.codes.alpha3, e.codes.numeric, e.codes.zone, e.codes.iso3166_1?.alpha2, e.codes.iso3166_1?.alpha3] : [];
+        const keys = [e.names.zh, shortName(e, "zh") === e.names.zh ? undefined : shortName(e, "zh"), ...codes]
           .filter((x): x is string => !!x)
           .map(norm);
         const weight =
           // a force's subtype (district, division …) is not a division's: forces weigh by their level, higher first
-          (e.kind === "force" ? 12 - (e.force?.level ?? 2) * 3 : (KIND_WEIGHT[(e.kind === "route" ? e.class : e.subtype) ?? ""] ?? 5)) +
-          (e.population ? Math.log10(e.population) : 0);
+          (e.kind === "force" ? 12 - e.force.level * 3 : (KIND_WEIGHT[e.kind === "route" ? e.class : e.subtype] ?? 5)) +
+          ((e.kind === "division" || e.kind === "bloc") && e.population ? Math.log10(e.population) : 0);
         // found by the line over its name: what it is, and for a person their post
         const labels = [headLine(e, "zh"), headLine(e, "en")].map(norm);
         return { entity: e, keys: [...keys, ...latin], latin, labels, weight };

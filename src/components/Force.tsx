@@ -1,19 +1,19 @@
 import { useState, type ReactNode } from "react";
 import { displayName, typeName, t } from "../lib/i18n";
-import type { AtlasData, Entity, Lang } from "../lib/types";
+import type { AtlasData, CardOf, Entity, Lang } from "../lib/types";
 import { useAtlas } from "../store";
 import { EntityLink, Groups, Rows, Section, type GroupDef } from "./CardParts";
 import { EntityMark } from "./EntityMark";
 import { LINK, LinkedText } from "./LinkedText";
 import { HonourLine } from "./Order";
-import { formatDate, formatNumber, isWithin, stateOf } from "../lib/read";
+import { formatDate, formatNumber, isA, isWithin, ownState } from "../lib/read";
+import { seatRow } from "./Seat";
 
 /** An armed force's card (M229): the same parts for every force, from a state's armed forces down to a district or a
  * fleet, its motto and what it is first as every card's overview is (M287); a part it has nothing for is left out. */
-export function ForceSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+export function ForceSections({ data, entity, lang }: { data: AtlasData; entity: CardOf<"force">; lang: Lang }) {
   const [allZone, setAllZone] = useState(false);
   const f = entity.force;
-  if (!f) return null;
   const link = (id: string | undefined, label?: string): ReactNode => {
     const e = id ? data.entities[id] : undefined;
     return e ? <EntityLink data={data} id={e.id} lang={lang} label={label ?? displayName(e, lang)} /> : (label ?? null);
@@ -22,10 +22,12 @@ export function ForceSections({ data, entity, lang }: { data: AtlasData; entity:
   if (f.founded) {
     basic.push([t("forceFounded", lang), formatDate(f.founded, lang)]);
   }
-  if (f.hq) basic.push([t("forceHq", lang), link(f.hq)]);
+  // where its headquarters is: the base (hq, a place) where it names one, else the district, city or state (hq_in)
+  const hq = f.hq ?? f.hq_in;
+  if (hq) basic.push([t("forceHq", lang), link(hq)]);
   if (f.strength) basic.push([t("forceStrength", lang), lang === "zh" ? `约 ${formatNumber(f.strength, lang)} 人` : `about ${formatNumber(f.strength, lang)}`]);
   const zone = (f.zone ?? []).map((id) => data.entities[id]).filter(Boolean);
-  const people = [f.commander, ...(f.offices ?? [])].filter((x): x is NonNullable<typeof x> => !!x);
+  const people = [f.commander, ...f.offices];
   const kids = f.children.map((id) => data.entities[id]).filter(Boolean);
   const garrisons = (f.garrisons ?? []).map((id) => data.entities[id]).filter(Boolean);
   const text = "text-[13.5px] leading-relaxed text-ink";
@@ -78,7 +80,7 @@ export function ForceSections({ data, entity, lang }: { data: AtlasData; entity:
           {people.length > 0 && (
             <Section title={t("forceCommand", lang)}>
               <Rows
-                rows={people.map((p) => [p.title[lang] ?? p.title.zh, p.name.id && data.entities[p.name.id] ? link(p.name.id, p.name[lang]) : (p.name[lang] ?? p.name.zh)])}
+                rows={people.map((p) => seatRow(p, lang))}
                 ddClassName="text-ink"
               />
             </Section>
@@ -230,10 +232,10 @@ export function ForceList({ data, ids, title, lang }: { data: AtlasData; ids: st
  * city, one of its districts; outermost commands first. */
 export function zoneForces(data: AtlasData, entity: Entity): string[] {
   if (entity.kind !== "division" || entity.subtype === "country") return [];
-  const below = new Set(entity.children ?? []);
-  const covers = (f: Entity) => (f.force?.zone ?? []).some((d) => isWithin(entity, d) || below.has(d));
+  const below = new Set(entity.children);
+  const covers = (f: CardOf<"force">) => (f.force.zone ?? []).some((d) => isWithin(entity, d) || below.has(d));
   return Object.values(data.entities)
-    .filter((f) => f.kind === "force" && isWithin(entity, stateOf(data, f)?.id ?? "") && covers(f))
-    .sort((a, b) => (a.force?.level ?? 0) - (b.force?.level ?? 0))
+    .filter((f): f is CardOf<"force"> => isA(f, "force") && isWithin(entity, ownState(data, f).id) && covers(f))
+    .sort((a, b) => a.force.level - b.force.level)
     .map((f) => f.id);
 }

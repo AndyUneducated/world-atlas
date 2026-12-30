@@ -3,13 +3,13 @@ import { motion } from "motion/react";
 import { useMemo } from "react";
 import { chainage } from "../lib/entity";
 import { displayName, t } from "../lib/i18n";
-import type { AtlasData, BBox, Entity, Lang, LngLat, RouteSegment } from "../lib/types";
+import type { AtlasData, BBox, CardOf, Entity, Lang, LngLat, RouteSegment } from "../lib/types";
 import { cardPadding } from "../lib/viewport";
 import { useAtlas } from "../store";
 import { Section } from "./CardParts";
-import { Emblem } from "./Emblem";
+import { FlagOrDot } from "./Emblem";
 import { SpeedSign } from "./SpeedSign";
-import { accentColor, formatNumber, hasFlag, parentOf, quantity } from "../lib/read";
+import { accentColor, formatNumber, isA, parentOf, quantity } from "../lib/read";
 
 interface Group {
   key: string;
@@ -23,7 +23,7 @@ function groupByCity(data: AtlasData, segments: RouteSegment[]): Group[] {
   segments.forEach((seg, i) => {
     const district = seg.division ? data.entities[seg.division] : undefined;
     // a state's cities have no districts: the segment's division is the city itself
-    const city = district?.subtype === "locality" ? district : district && parentOf(data, district);
+    const city = isA(district, "division", "locality") ? district : district && parentOf(data, district);
     const last = groups[groups.length - 1];
     const row = { seg, district, key: `s${i}`, end: segments[i + 1]?.from_km ?? seg.from_km + seg.km };
     if (last && last.city?.id === city?.id) {
@@ -44,7 +44,7 @@ const union = (boxes: BBox[]): BBox => [
 ];
 
 /** Vertical, city-grouped list of the districts a route passes through, in travel order. */
-export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity: CardOf<"route">; lang: Lang }) {
   const map = useAtlas((s) => s.map);
   const highlight = useAtlas((s) => s.highlight);
   const setHighlight = useAtlas((s) => s.setHighlight);
@@ -54,7 +54,7 @@ export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity:
 
   const total = segments.reduce((s, x) => s + x.km, 0);
   const longest = Math.max(...segments.map((s) => s.km));
-  const districtCount = new Set(segments.flatMap((s) => (s.division && data.entities[s.division]?.subtype === "borough" ? [s.division] : []))).size;
+  const districtCount = new Set(segments.flatMap((s) => (s.division && isA(data.entities[s.division], "division", "borough") ? [s.division] : []))).size;
   const cityCount = new Set(groups.flatMap((g) => (g.city ? [g.city.id] : []))).size;
 
   const locate = (key: string, lines: LngLat[][], bbox: BBox) => {
@@ -117,7 +117,7 @@ export function RouteTimeline({ data, entity, lang }: { data: AtlasData; entity:
                 className={clsx("relative flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-hover", active === g.key && "bg-hover")}
               >
                 <span className="relative grid size-[26px] shrink-0 place-items-center">
-                  {g.city && hasFlag(g.city) ? <Emblem entity={g.city} size={24} /> : <span className="size-3 rounded-full" style={{ background: color }} />}
+                  {g.city ? <FlagOrDot entity={g.city} size={24} dot={3} tint={color} /> : <span className="size-3 rounded-full" style={{ background: color }} />}
                 </span>
                 <span className="min-w-0 flex-1 break-words text-[13.5px] leading-snug font-semibold text-ink">
                   {g.city ? <CardName entity={g.city} lang={lang} /> : t("route_water", lang)}

@@ -1,6 +1,7 @@
-import type { AtlasData, Entity, Lang } from "./types";
+import type { AtlasData, CardOf, Entity, Lang } from "./types";
 import { displayName, t } from "./i18n";
 import { holdsNoLand, isRegistryCountry } from "./read/belong";
+import { extentOf, isA } from "./read/kind";
 
 const channels = (color: string) => {
   const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color);
@@ -40,13 +41,16 @@ export function accentMark(accent: string, theme: "light" | "dark"): string {
  * land on it by numeric code — every country there but the government in exile, which holds none. */
 export function islands(data: AtlasData): { root: Entity; states: Entity[] }[] {
   const states = Object.values(data.entities)
-    .filter((e) => e.kind === "division" && e.subtype === "country" && !isRegistryCountry(e) && !holdsNoLand(e))
-    .sort((a, b) => (a.codes?.numeric ?? "").localeCompare(b.codes?.numeric ?? ""));
+    .filter((e): e is CardOf<"division"> => isA(e, "division", "country") && !isRegistryCountry(e) && !holdsNoLand(e))
+    .sort((a, b) => (a.codes.numeric ?? "").localeCompare(b.codes.numeric ?? ""));
   return data.manifest.regions.flatMap((r) => {
     const root = data.entities[r.id];
-    if (!root || root.subtype === "dependency") return [];
+    if (!root || isA(root, "division", "dependency")) return [];
     const [w, s, e, n] = r.bounds;
-    const inside = (x: Entity) => !!x.center && x.center[0] >= w && x.center[0] <= e && x.center[1] >= s && x.center[1] <= n;
+    const inside = (x: Entity) => {
+      const c = extentOf(x)?.center;
+      return !!c && c[0] >= w && c[0] <= e && c[1] >= s && c[1] <= n;
+    };
     return [{ root, states: states.filter(inside) }];
   });
 }
@@ -59,8 +63,8 @@ export function islandName(root: Entity, lang: Lang): string {
 
 /** A wonder's own name: on a line, that of the structure it is. */
 export function wonderName(e: Entity, lang: Lang): string {
-  const s = e.wonder?.structure;
-  return (s && e.structures?.[s]?.names[lang]) || displayName(e, lang);
+  const s = e.kind === "route" ? e.wonder?.structure : undefined;
+  return (e.kind === "route" && s && e.structures?.[s]?.names[lang]) || displayName(e, lang);
 }
 
 /** Chainage in the GB style, e.g. 12.4 km -> "K12+400". */

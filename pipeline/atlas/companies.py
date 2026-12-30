@@ -2,7 +2,7 @@
 
 A company is an organisation (politics.yaml's kind of entity) of org_type "company", written in world/companies/*.yaml
 and merged into the politics model on load, so that everything an organisation has applies: names, notes (200
-characters and more), history, colour, the parties it stands with, a building as hq, and for the largest a leader with
+characters and more), history, colour, the parties it stands with, a building as hq, and for the largest a head with
 a person card. What only a company has sits in its `company` block:
 
     company:
@@ -14,9 +14,9 @@ a person card. What only a company has sits in its `company` block:
       parent: org_xxxxxx                # optional: the company it is a subsidiary of
       sites: [poi_…, bld_…, rte_…]      # optional: places and lines that are its (a site has one company)
       operates_in: [div_…]              # optional: the other states and territories it works in
-      hq_city: div_…                    # optional: the city its head office is in
-      chief: {title: {zh, en}, holder: {zh, en}} # optional: its head by name only, no person card (a `leader` has one);
-                                        # `holder`, not `name`: every `name` on a card is a person with a card
+      hq_in: div_…                      # optional: the city its head office is in (`hq`, on the record, is the building)
+      chief: {title: {zh, en}, name: {zh, en}}   # optional: its head by name only, with no person card (a `head` has one):
+                                        # the company's definition says so (schema/kinds/organization.json seats)
       products: {zh, en}                # optional: what it makes or sells
 
 annotate() puts the block on the card and writes the links back: `subsidiaries` on the parent, `operated_by` on each
@@ -27,9 +27,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from . import schema
+
 LOGOS = Path(__file__).resolve().parents[2] / "public" / "logos"  # <id>.svg and <id>-mark.svg, by pipeline/tools/logos.py (M309)
-TIERS = ("giant", "large", "pillar")
-KEYS = ("tier", "sector", "form", "employees", "owner", "parent", "sites", "operates_in", "hq_city", "chief", "products")
+TIERS = schema.values("company_tier")
 # A name that opens with one of these says nothing about whose it is: it needs the state's or place's name in front
 # (user's rule, 2026-12-29). 联盟 (the Ilmaran Union's own word) is no such opening.
 GENERIC = ("联合", "国家", "人民", "中央", "通用", "第一", "国际", "共和国", "王国", "大公国", "联邦", "国营", "国有", "全国")
@@ -76,14 +77,12 @@ def errors(world, orgs: list[dict]) -> list[str]:
             ("sites", isinstance(c.get("sites", []), list) and all(isinstance(s, str) for s in c.get("sites", [])), "a list of ids"),
             ("operates_in", isinstance(c.get("operates_in", []), list) and all(isinstance(s, str) for s in c.get("operates_in", [])), "a list of ids"),
             ("parent", "parent" not in c or isinstance(c["parent"], str), "a company's id"),
-            ("hq_city", "hq_city" not in c or isinstance(c["hq_city"], str), "a division's id"),
+            ("hq_in", "hq_in" not in c or isinstance(c["hq_in"], str), "a division's id"),
         ) if not ok]
         if shape or not isinstance(o.get("based"), str) or not isinstance((o.get("names") or {}).get("zh") if isinstance(o.get("names"), dict) else None, str):
             for m in shape or ["names and based are as for every organisation"]:
                 say(m)
             continue
-        if bad := [k for k in c if k not in KEYS]:
-            say(f"unknown keys in company: {', '.join(bad)}")
         if c.get("tier") not in TIERS:
             say(f"tier is one of {', '.join(TIERS)}")
         for k in ("sector", "form"):
@@ -129,16 +128,16 @@ def errors(world, orgs: list[dict]) -> list[str]:
                 say(f"operates_in {d} is not a state or a territory")
             elif d == unit:
                 say("operates_in lists the other states and territories, not its own")
-        if "hq_city" in c and (world.divisions.get(c["hq_city"]) or {}).get("subtype") not in ("locality", "borough"):
-            say("hq_city is a city or a district")
-        elif "hq_city" in c and unit is not None and unit_of(world, c["hq_city"]) != unit:
-            say("hq_city lies in the state or territory the company is based in")
+        if "hq_in" in c and (world.divisions.get(c["hq_in"]) or {}).get("subtype") not in ("locality", "borough"):
+            say("hq_in is a city or a district")
+        elif "hq_in" in c and unit is not None and unit_of(world, c["hq_in"]) != unit:
+            say("hq_in lies in the state or territory the company is based in")
         if "chief" in c:
             ch = c["chief"]
-            if not (isinstance(ch, dict) and _both(ch.get("title")) and _both(ch.get("holder")) and "name" not in ch):
-                say("chief gives a title and a holder, each in zh and en")
-            if "leader" in o:
-                say("a company has a leader (with a person card) or a chief (a name only), not both")
+            if not (isinstance(ch, dict) and _both(ch.get("title")) and _both(ch.get("name")) and set(ch) == {"title", "name"}):
+                say("chief gives a title and a name, each in zh and en")
+            if "head" in o:
+                say("a company has a head (with a person card) or a chief (a name only), not both")
         if "[[" in str({k: c.get(k) for k in ("sector", "form", "owner", "products", "chief")}):
             say("sector, form, owner, products and chief are plain text: links go in notes and history")
     return out
@@ -157,7 +156,7 @@ def annotate(world, entities: dict) -> list[str]:
     cities: dict[str, list[str]] = {}
     for oid, o in comps.items():
         c, e = o["company"], entities[oid]
-        block = {k: c[k] for k in KEYS if k in c and k != "sites"}
+        block = {k: c[k] for k in schema.block_keys("organization", "company") if k in c and k != "sites"}
         sites = [s for s in c.get("sites") or [] if s in entities]
         out += [f"companies: {oid}: site {s} is not in the built data" for s in c.get("sites") or [] if s not in entities]
         if sites:
@@ -168,13 +167,12 @@ def annotate(world, entities: dict) -> list[str]:
             kids.setdefault(c["parent"], []).append(oid)
         unit = unit_of(world, o["based"])
         if unit in entities:
-            block["unit"] = unit
             home.setdefault(unit, []).append(oid)
         for d in c.get("operates_in") or []:
             if d in entities:
                 guest.setdefault(d, []).append(oid)
-        if c.get("hq_city") in entities:
-            cities.setdefault(c["hq_city"], []).append(oid)
+        if c.get("hq_in") in entities:
+            cities.setdefault(c["hq_in"], []).append(oid)
         e["company"] = block
         if (LOGOS / f"{oid}.svg").exists() and (LOGOS / f"{oid}-mark.svg").exists():
             e["logo"], e["logo_mark"] = f"logos/{oid}.svg", f"logos/{oid}-mark.svg"

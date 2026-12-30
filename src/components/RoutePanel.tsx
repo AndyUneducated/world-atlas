@@ -77,7 +77,7 @@ export function RoutePanel() {
                     return (
                       <li key={`${s.roadId}-${i}`}>
                         <button onClick={() => select(s.roadId)} className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[12.5px] hover:bg-hover">
-                          <span className="min-w-14 rounded-md border border-line px-1.5 py-px text-center text-[10.5px] font-semibold text-muted">{road?.ref}</span>
+                          <span className="min-w-14 rounded-md border border-line px-1.5 py-px text-center text-[10.5px] font-semibold text-muted">{road?.kind === "route" ? road.ref : undefined}</span>
                           <span className="flex-1 truncate text-ink">{road ? displayName(road, lang) : ""}</span>
                           <span className="text-[11.5px] text-faint tabular-nums">{formatQuantity(s.km, "km", lang)}</span>
                         </button>

@@ -37,7 +37,7 @@ companies:
     color: "#0B3C5D"            # 标志的底色
     hq: bld_xxxxxx              # 可选：总部大楼（已有的地点）
     parties: [pty_xxxxxx]       # 可选
-    leader: {title: {zh, en}, name: {zh, en}}   # 只有巨头的负责人：有人物名片和头像（M305）
+    head: {title: {zh, en}, name: {zh, en}}     # 只有巨头的负责人：有人物名片和头像（M305）
     company:
       tier: giant | large | pillar
       sector: {zh, en}
@@ -47,8 +47,8 @@ companies:
       parent: org_xxxxxx        # 可选：上级公司
       sites: [poi_…, bld_…, rte_…]   # 可选：它的工厂、大楼、电站、线路；一处只属于一家
       operates_in: [div_…]      # 可选：还在哪些国家和领地经营（不写本国）
-      hq_city: div_…            # 可选：总部所在的城市
-      chief: {title: {zh, en}, holder: {zh, en}}  # 可选：只写名字的负责人，不建人物名片
+      hq_in: div_…              # 可选：总部所在的城市（`hq` 是大楼，`hq_in` 是行政区）
+      chief: {title: {zh, en}, name: {zh, en}}    # 可选：只写名字的负责人，不建人物名片
       products: {zh, en}        # 可选
     notes: {zh, en}             # 概况：中文 200 字以上，可用 [[id]] 链接名片
     history: {zh, en}           # 由来
@@ -56,7 +56,7 @@ companies:
 
 写的时候注意：
 
-- **`chief` 里用 `holder`，不能用 `name`**：名片上凡是 `name` 都算一个要有人物名片的人。`leader` 和 `chief` 只能有一个。
+- **`head` 和 `chief` 写法相同**（`{title, name}`，M313）：`head` 的人有人物名片，`chief` 只有名字，这由企业的定义决定（`schema/kinds/organization.json` 的 `seats`：`company.chief.name` 是 `named`），不靠键名区分。两者只能有一个。
 - **链接只写 `[[id]]`**，英文里也一样，不带 `|标签`。`sector`、`form`、`owner`、`products` 是纯文字，不放链接。
 - **先读它名下那些地点的名片再写**，年份、产量、人数不要和已有名片打架。
 - **人数**：只在本国经营的企业，人数不超过本国人口的 12%；更多的要在 `operates_in` 里写明还在哪里经营。

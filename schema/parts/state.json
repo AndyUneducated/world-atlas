@@ -1,0 +1,90 @@
+{
+ "$doc": "A state's facts, on a state (a division) and on a union as close as a state (a bloc with a `nation` block, M278): included by both kinds.",
+ "fields": {
+  "population?": "int",
+  "area_km2?": "num",
+  "capital?": {
+   "$doc": "Its capital: a city on the map. Always an id; a capital that is not on the map is `capital_name`.",
+   "$type": "id:division"
+  },
+  "capital_name?": {
+   "$doc": "The names of a capital that is not on the map (China's, the United States').",
+   "$type": "text"
+  },
+  "climate_notes?": {
+   "$doc": "An overview of the climate across its land.",
+   "$type": "text"
+  },
+  "economy?": "@Economy",
+  "demographics?": "@Demographics",
+  "nation?": {
+   "$doc": "A state's card block.",
+   "$type": "@NationFacts",
+   "$source": "@NationWritten"
+  },
+  "government?": "@NationGovernment",
+  "offices?": {
+   "$doc": "A state's key offices outside the cabinet (armed forces, central bank, prosecutors), each with its holder.",
+   "$type": "@NamedSeat[]"
+  },
+  "plates?": "@Plates",
+  "member_nations?": {
+   "$doc": "A bloc: its member states; a country of the registry: the states it backs.",
+   "$type": "id:division[]"
+  }
+ },
+ "seats": [
+  {
+   "at": "nation.head.name",
+   "role": "head",
+   "holder": "card"
+  },
+  {
+   "at": "nation.heir.name",
+   "role": "heir",
+   "holder": "card"
+  },
+  {
+   "at": "nation.predecessors[].name",
+   "role": "former",
+   "holder": "card"
+  },
+  {
+   "at": "nation.offices[].name",
+   "role": "office",
+   "holder": "card"
+  },
+  {
+   "at": "government.executive.head.name",
+   "role": "head",
+   "holder": "card"
+  },
+  {
+   "at": "government.executive.deputy.name",
+   "role": "deputy",
+   "holder": "card"
+  },
+  {
+   "at": "government.executive.ministers[].name",
+   "title": "ministry",
+   "role": "minister",
+   "holder": "card"
+  },
+  {
+   "at": "government.judiciary.name",
+   "role": "chief_justice",
+   "holder": "card"
+  },
+  {
+   "at": "government.judiciary.judges[]",
+   "title": null,
+   "role": "judge",
+   "holder": "card"
+  },
+  {
+   "at": "offices[].name",
+   "role": "office",
+   "holder": "card"
+  }
+ ]
+}

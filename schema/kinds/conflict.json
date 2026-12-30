@@ -1,0 +1,41 @@
+{
+ "kind": "conflict",
+ "name": {
+  "zh": "冲突",
+  "en": "Conflict"
+ },
+ "doc": "A war or conflict (M268): written in world/conflicts.yaml, built by pipeline/atlas/conflicts.py.",
+ "type": {
+  "field": "subtype",
+  "enum": "war_status",
+  "named_by": "kind"
+ },
+ "belongs": {
+  "how": "stateless"
+ },
+ "pictures": {
+  "image": "pipeline/tools/paintings.py"
+ },
+ "fields": {
+  "names": "text",
+  "subtype": "#war_status",
+  "status": "#card_status",
+  "notes": "text",
+  "bbox": "@BBox",
+  "center": "@LngLat",
+  "image?": {
+   "$doc": "Its painting, a file under public/ (drawn after the card is written: required of a finished build, by `pictures`).",
+   "$sealed": "markOf, pictureOf",
+   "$type": "str"
+  },
+  "conflict": "@ConflictFacts"
+ },
+ "source": {
+  "$doc": "A conflict's record (world/conflicts.yaml). painting: what its picture shows, for the painting tool.",
+  "$extends": "@ConflictFacts",
+  "id": "str",
+  "names": "text",
+  "notes": "text",
+  "painting": "str"
+ }
+}

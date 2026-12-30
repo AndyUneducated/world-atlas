@@ -1,8 +1,8 @@
-import EXPLORE from "../explore-groups.json";
-import { typeHeading, typeName } from "../i18n";
+import { CHARGES } from "../charges";
+import { GLYPHS } from "../glyphs";
 import { linkPattern } from "../people";
-import type { AtlasData, Entity, Lang } from "../types";
-import BELONGING from "./belonging.json";
+import { EXPLORE_GROUP, EXPLORE_TYPES, KINDS, TYPE_PICTURES } from "../schema/tables.gen";
+import { FLAG_CHARGE_VALUES, GLYPH_VALUES, type AtlasData, type Entity, type EntityKind, type Lang } from "../types";
 import type { DateValue, MarkType } from "./index";
 import * as layer from "./index";
 import { raw } from "./raw";
@@ -15,15 +15,19 @@ import { raw } from "./raw";
  * notes each one used, and an export that was never used is itself a failure. A reader added to the layer without
  * its line in this contract does not pass.
  *
- * How each kind of card belongs is not restated here: it is read from ./belonging.json, the file the build writes
- * the data by. Returns the problems, each naming a card by its id; never a card's text. */
+ * How each kind of card belongs is not restated here: it is read from the kinds' definition (schema/kinds/<kind>.json
+ * `belongs`, through the generated KINDS), which the build writes the data by. Returns the problems, each naming a card by its id; never a card's text. */
 
 const LANGS: Lang[] = ["zh", "en"];
 const COLOUR = /^#[0-9a-fA-F]{6}$/;
-const [LOCATED, STATED, STATELESS] = [new Set(BELONGING.located), new Set(BELONGING.stated), new Set(BELONGING.stateless)];
-const ANCHORED: Record<string, string> = BELONGING.anchored;
-/** The mark of each kind of card whose mark is a picture the build guarantees (belonging.json `pictures`). */
-const PICTURE_MARK: Record<keyof typeof BELONGING.pictures, MarkType> = { person: "portrait", force: "insignia", order: "medal", company: "logo" };
+const located = (k: EntityKind) => KINDS[k].belongs.how === "located";
+const stateless = (k: EntityKind) => KINDS[k].belongs.how === "stateless";
+const stated = (k: EntityKind) => { const b = KINDS[k].belongs; return b.how !== "stateless" && b.stated; };
+/** The mark of a card whose mark is a picture the build guarantees (`pictures` in its kind's definition), by the picture's
+ * field: a kind given pictures there and no mark here fails below. */
+const PICTURE_MARK: Record<string, MarkType> = { "person.portrait": "portrait", "force.image": "insignia", "order.image": "medal", "organization.logo": "logo" };
+/** A picture that is no mark of its own: another's small copy, or a painting (read with pictureOf). */
+const COPIES = new Set(["person.portrait_thumb", "organization.logo_mark", "conflict.image"]);
 /** The divisions that always lie under another. */
 const UNDER = new Set(["dependency", "locality", "borough"]);
 /** The networks whose cards have a sentence made from their data (components/Relations.tsx), which says where they lie and how long they are. */
@@ -95,23 +99,31 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
     if (got !== want) bad.push(`format: wrote ${JSON.stringify(got)} where ${JSON.stringify(want)} is due`);
   }
 
+  // every picture the definitions ask for has its mark here
+  const pictured = [...Object.entries(KINDS).flatMap(([k, d]) => Object.keys(d.pictures).map((f) => `${k}.${f}`)), ...TYPE_PICTURES.flatMap((r) => Object.keys(r.pictures).map((f) => `${r.kind}.${f}`))];
+  for (const key of pictured) if (!(key in PICTURE_MARK) && !COPIES.has(key)) bad.push(`the definitions ask for the picture ${key}, and this contract does not say which mark it is (src/lib/read/contract.ts)`);
+
   for (const e of all) {
-    const group = L.isCompany(e) ? "company" : e.kind;
+    const type = L.typeOf(e);
+    const itself = (x: Entity): boolean => L.isA(x, x.kind) && (x.kind === "route" || L.isA(x, x.kind, x.subtype));
+    if (!itself(e)) bad.push(`${e.id}: isA does not hold for its own kind and type`);
+    if (!(type in EXPLORE_GROUP[e.kind])) bad.push(`${e.id}: its type ${type} is given no explore group (schema/enums.json)`);
+    const extent = L.extentOf(e);
+    if (located(e.kind) && !extent) bad.push(`${e.id}: a ${e.kind} with no place on the map`);
     // where it belongs
-    if (!LOCATED.has(e.kind) && !(e.kind in ANCHORED) && !STATELESS.has(e.kind)) bad.push(`${e.id}: no rule says where a ${e.kind} belongs (belonging.json)`);
     const above = attempt(e, "ancestorsOf", () => L.ancestorsOf(data, e));
     if (above?.length && attempt(e, "ancestorsOf", () => L.ancestorsOf(data, above[0]).map((a) => a.id).join()) !== above.slice(1).map((a) => a.id).join())
       bad.push(`${e.id}: what it lies under is not in order, nearest first`);
-    if (LOCATED.has(e.kind) && above?.some(L.holdsNoLand)) bad.push(`${e.id}: lies under a state that holds no land`);
+    if (located(e.kind) && above?.some(L.holdsNoLand)) bad.push(`${e.id}: lies under a state that holds no land`);
     if (above?.some((a) => !L.isWithin(e, a.id)) || !L.isWithin(e, e.id)) bad.push(`${e.id}: isWithin does not hold for what it lies under`);
     if (above?.length && L.nearestAbove(data, e, () => true) !== above[0]) bad.push(`${e.id}: nearestAbove does not start at the nearest`);
     const direct = raw(e).parent ?? raw(e).in;
     if (direct && attempt(e, "parentOf", () => L.parentOf(data, e)?.id) !== direct) bad.push(`${e.id}: its parent ${direct} is not the first thing it lies under`);
-    if (e.kind === "place" || (e.kind === "division" && UNDER.has(e.subtype ?? ""))) attempt(e, "ownParent", () => L.ownParent(data, e));
+    if (e.kind === "place" || (e.kind === "division" && UNDER.has(e.subtype))) attempt(e, "ownParent", () => L.ownParent(data, e));
     const state = attempt(e, "stateOf", () => L.stateOf(data, e));
-    if (state && !(state.kind === "division" && (state.subtype === "country" || state.subtype === "dependency"))) bad.push(`${e.id}: its state ${state.id} is no state or territory`);
-    if (STATED.has(e.kind)) attempt(e, "ownState", () => L.ownState(data, e));
-    if (STATELESS.has(e.kind) && state) bad.push(`${e.id}: a ${e.kind} belongs to no one state, but has ${state.id}`);
+    if (state && !L.isA(state, "division", "country", "dependency")) bad.push(`${e.id}: its state ${state.id} is no state or territory`);
+    if (stated(e.kind)) attempt(e, "ownState", () => L.ownState(data, e));
+    if (stateless(e.kind) && state) bad.push(`${e.id}: a ${e.kind} belongs to no one state, but has ${state.id}`);
     if (e.kind === "order") attempt(e, "issuerOf", () => L.issuerOf(data, e));
     attempt(e, "seatOf", () => L.seatOf(data, e));
     // a card across several states: two or more that hold land, and no one state
@@ -123,7 +135,7 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
     if (e.kind === "route") {
       if (!where) bad.push(`${e.id}: a route that lies in nothing and across nothing`);
       L.onIsland(e);
-      if (SENTENCED.has(e.network ?? "") && e.stats?.length_km === undefined) bad.push(`${e.id}: a street or road without its length`);
+      if (SENTENCED.has(e.network) && e.stats.length_km === undefined) bad.push(`${e.id}: a street or road without its length`);
     }
     attempt(e, "lineage", () => {
       if (L.lineage(data, e).at(-1) !== e) throw new Error("does not end at the card");
@@ -141,18 +153,20 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
 
     // its mark: the picture its kind always has; never another card's flag
     const mark = attempt(e, "markOf", () => L.markOf(e));
-    const want = group in PICTURE_MARK ? PICTURE_MARK[group as keyof typeof PICTURE_MARK] : undefined;
-    if (mark && want && mark.type !== want) bad.push(`${e.id}: a ${group} has the mark ${want}, this one ${mark.type}`);
+    const due = [...Object.keys(KINDS[e.kind].pictures), ...TYPE_PICTURES.filter((r) => r.kind === e.kind && r.types.includes(type)).flatMap((r) => Object.keys(r.pictures))];
+    const want = due.map((f) => PICTURE_MARK[`${e.kind}.${f}`]).find((m) => m);
+    if (mark && want && mark.type !== want) bad.push(`${e.id}: a ${type} ${e.kind} has the mark ${want}, this one ${mark.type}`);
     if (mark?.type === "medal" && !mark.ribbon.length) bad.push(`${e.id}: its ribbon has no stripes`);
     if (mark?.type === "flag" && (mark.of !== e || !L.hasFlag(e) || L.flagOf(e) === undefined)) bad.push(`${e.id}: its mark is a flag that is not its own`);
     attempt(e, "fliesFlagOf", () => L.fliesFlagOf(data, e));
-    if (group === "company") attempt(e, "logoOf", () => L.logoOf(e));
+    if (L.isCompany(e)) attempt(e, "logoOf", () => L.logoOf(e));
     attempt(e, "pictureOf", () => L.pictureOf(e));
-    if (e.symbols) for (const lang of LANGS) if (attempt(e, `emblemsAs (${lang})`, () => L.emblemsAs(e, lang).trim()) === "") bad.push(`${e.id}: emblemsAs (${lang}) is empty`);
+    if ("symbols" in e && e.symbols) for (const lang of LANGS) if (attempt(e, `emblemsAs (${lang})`, () => L.emblemsAs(e, lang).trim()) === "") bad.push(`${e.id}: emblemsAs (${lang}) is empty`);
 
     // the name of its type, and the line over its name
     for (const lang of LANGS) {
-      if (attempt(e, `typeName (${lang})`, () => typeName(e, lang).trim()) === "") bad.push(`${e.id}: typeName (${lang}) is empty`);
+      if (attempt(e, `typeName (${lang})`, () => L.typeName(e, lang).trim()) === "") bad.push(`${e.id}: typeName (${lang}) is empty`);
+      if (!L.displayName(e, lang).trim() || !L.shortName(e, lang).trim() || !L.otherName(e, lang).trim()) bad.push(`${e.id}: a name is empty (${lang})`);
       if (attempt(e, `headLine (${lang})`, () => L.headLine(e, lang).trim()) === "") bad.push(`${e.id}: headLine (${lang}) is empty`);
     }
 
@@ -162,24 +176,36 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
       attempt(e, "personRank", () => L.personRank(e));
       if (L.personSeats(e).some((id) => !id)) bad.push(`${e.id}: seated on a card with no id`);
       date(e, "post.since", L.personPostSince(e));
-      date(e, "born.date", e.person?.born?.date);
-      date(e, "died.date", e.person?.died?.date);
-      for (const [i, p] of (e.person?.posts ?? []).entries()) attempt(e, `posts[${i}]`, () => LANGS.forEach((lang) => L.formatSpan(p.since, p.until, lang, "figures")));
-      for (const [i, c] of (e.person?.career ?? []).entries()) attempt(e, `career[${i}].when`, () => LANGS.forEach((lang) => L.formatWhen(c.when, lang)));
+      date(e, "born.date", e.person.born.date);
+      date(e, "died.date", e.person.died?.date);
+      for (const [i, p] of (e.person.posts ?? []).entries()) attempt(e, `posts[${i}]`, () => LANGS.forEach((lang) => L.formatSpan(p.since, p.until, lang, "figures")));
+      for (const [i, c] of e.person.career.entries()) attempt(e, `career[${i}].when`, () => LANGS.forEach((lang) => L.formatWhen(c.when, lang)));
     }
 
     // dates
-    date(e, "order.established", e.order?.established);
-    date(e, "force.founded", e.force?.founded);
-    if (e.force?.founded !== undefined) attempt(e, "force.founded", () => L.yearOf(e.force!.founded!));
-    date(e, "founded", e.founded);
-    date(e, "international.since", e.international?.since);
-    if (e.international?.since !== undefined) attempt(e, "international.since", () => LANGS.forEach((lang) => L.formatSpan(e.international!.since!, undefined, lang)));
-    for (const [i, x] of (e.treaties ?? []).entries()) date(e, `treaties[${i}].year`, x.year);
-    if (e.conflict) {
+    if (e.kind === "order") date(e, "order.established", e.order.established);
+    if (e.kind === "force") {
+      const founded = e.force.founded;
+      date(e, "force.founded", founded);
+      attempt(e, "force.founded", () => L.yearOf(founded));
+    }
+    if (e.kind === "organization" || e.kind === "bloc") date(e, "founded", e.founded);
+    if (e.kind === "party" || e.kind === "organization") {
+      const since = e.international?.since;
+      date(e, "international.since", since);
+      if (since !== undefined) attempt(e, "international.since", () => LANGS.forEach((lang) => L.formatSpan(since, undefined, lang)));
+    }
+    if (e.kind === "bloc") for (const [i, x] of (e.treaties ?? []).entries()) date(e, `treaties[${i}].year`, x.year);
+    if (e.kind === "conflict") {
       const { start, end } = e.conflict;
       attempt(e, "conflict years", () => LANGS.forEach((lang) => L.formatSpan(start, end, lang)));
       attempt(e, "conflict years, in figures", () => LANGS.forEach((lang) => L.formatSpan(L.yearOf(start), end === undefined ? undefined : L.yearOf(end), lang, "figures")));
+    }
+
+    // the people it seats: each a name in both languages, and where it has an id, a person's card
+    for (const h of attempt(e, "seatedPeople", () => L.seatedPeople(e)) ?? []) {
+      if (!h.zh || !h.en) bad.push(`${e.id}: seats someone with no name in zh and en`);
+      if (h.id !== undefined && data.entities[h.id]?.kind !== "person") bad.push(`${e.id}: seats ${h.id}, which is no person's card`);
     }
 
     // links
@@ -200,14 +226,23 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
   if (!COLOUR.test(L.ATLAS_COLOR)) bad.push("the atlas's own colour is not #RRGGBB");
 
   // every heading of the explore panel's lists by type
-  for (const subtype of [...Object.values(EXPLORE.natural).flat(), ...EXPLORE.organizations])
-    for (const lang of LANGS) {
-      try {
-        if (!typeHeading(subtype, lang).trim()) bad.push(`type ${subtype}: an empty heading (${lang})`);
-      } catch (err) {
-        bad.push(`type ${subtype}: ${err instanceof Error ? err.message : String(err)}`);
+  for (const [group, { kind, types }] of Object.entries(EXPLORE_TYPES)) {
+    if (kind !== "natural" && group !== "organizations") continue; // the groups that list their types under headings (SearchBox)
+    for (const type of types)
+      for (const lang of LANGS) {
+        try {
+          if (kind !== "natural" && kind !== "organization") throw new Error(`a group of ${kind} is listed under type headings, which ${kind} has none of`);
+          if (!L.typeHeading(kind, type, lang).trim()) bad.push(`${kind} type ${type}: an empty heading (${lang})`);
+        } catch (err) {
+          bad.push(`${kind} type ${type}: ${err instanceof Error ? err.message : String(err)}`);
+        }
       }
-    }
+  }
+
+  // every charge and shield symbol the definition lists has its drawing (the designs and layouts of flags and the
+  // marks of plates are held to their lists by their tables' types)
+  for (const name of FLAG_CHARGE_VALUES) if (!CHARGES[name]) bad.push(`flag charge ${name} is listed (schema/enums.json flag_charge) and has no drawing (src/lib/charges.tsx)`);
+  for (const name of GLYPH_VALUES) if (!GLYPHS[name]) bad.push(`shield symbol ${name} is listed (schema/enums.json glyph) and has no drawing (src/lib/glyphs.ts)`);
 
   // every reader of the layer was exercised above
   for (const name of Object.keys(layer)) if (!used.has(name)) bad.push(`the layer exports ${name}, which this contract never exercises (src/lib/read/contract.ts)`);

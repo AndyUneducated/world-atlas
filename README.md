@@ -50,6 +50,7 @@ figures on the route cards are computed over the whole map.
 
 | Path | Contents |
 |:--|:--|
+| `schema/` | The cards' definition (M313): one file per kind of card, the shapes they share and every enumerated value with its names; the build's validation and the site's types and tables of names all come from it ([`docs/schema.md`](docs/schema.md)) |
 | `world/planet.yaml` | Planet and coordinate reference system |
 | `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
 | `world/divisions/` | Administrative divisions: territory, cities, districts |
@@ -295,6 +296,26 @@ orders, conflicts) rebuilds no region. While a build writes `public/data` the la
 Adding a region, step by step, with the scaffold command `pipeline/new_region.py`:
 [`docs/adding-a-region.md`](docs/adding-a-region.md).
 
+### One definition per kind of card
+
+What a card of each kind holds is said once, in `schema/` (M313, `docs/engineering.md` §7, [`docs/schema.md`](docs/schema.md)):
+`schema/kinds/<kind>.json` gives a kind's fields (required unless the key ends in `?`), the field that says what type
+of it a card is, how it belongs, its pictures, its seats (where the card names who holds an office, and whether the
+holder is a person with a card, a person of the registry or a name only) and the keys a source record may write
+besides; `schema/enums.json` gives every enumerated value with its zh/en name, icon and explore-panel group;
+`schema/types.json` the shapes kinds share. Both sides read it:
+
+- `npm run gen` (`scripts/gen-schema.mjs`) writes `src/lib/schema/*.gen.ts`: `Entity` as a union of the kinds' card
+  types told apart by `kind`, the tables of names, the icons, the explore groups, the seats. `npm run check:schema`
+  (the first step of `npm run build` and of CI) fails when they differ from what the definition gives.
+- `pipeline/atlas/schema.py` reads the same files: `--check` holds the definition to itself and every source record's
+  keys to its kind (a misspelt key, or a spelling a migration retired, is refused); `--lint`, `--text` and a full build
+  hold every card to its kind before `entities.json` is written, and stop on any fault; `verify.py` runs it again.
+  The pipeline's lists of allowed values (force types, organisation types, languages …) are read from the definition.
+- `npm run test:site` holds every built card to its kind a second time, in JavaScript, before running the readers.
+
+Adding a field, a type or a kind is: edit `schema/`, run `npm run gen`, fix what `tsc` and `--lint` then ask for.
+
 ### The site's reading layer
 
 The site reads a card's data through one layer, `src/lib/read/` (M312, `docs/engineering.md` §4). Each piece of
@@ -303,21 +324,24 @@ read two ways in two places:
 
 | What | Reader | Rule |
 |:--|:--|:--|
-| Where a card belongs | `stateOf` / `ownState`, `lineage`, `ancestorsOf`, `parentOf` / `ownParent`, `whereOf`, `spansOf`, `isWithin`, `nearestAbove`, `pathLabel`, `issuerOf`, `seatOf` (`belong.ts`) | The build writes `ancestors` nearest first for every kind of card, and `state`: the state or territory the card is or is part of (`pipeline/atlas/belong.py`, by the rules of `src/lib/read/belonging.json`; none for a bloc, a conflict, an order a union awards). A road or range of an island that enters more than one state has `spans`, those states by their share of it, and no `state`; its card says "crossing A and B". An order names who awards it as `issuer`, in the sources and the data |
+| Where a card belongs | `stateOf` / `ownState`, `lineage`, `ancestorsOf`, `parentOf` / `ownParent`, `whereOf`, `spansOf`, `isWithin`, `nearestAbove`, `pathLabel`, `issuerOf`, `seatOf` (`belong.ts`) | The build writes `ancestors` nearest first for every kind of card, and `state`: the state or territory the card is or is part of (`pipeline/atlas/belong.py`, by the `belongs` of each kind's definition in `schema/kinds/`; none for a bloc, a conflict, an order a union awards). A road or range of an island that enters more than one state has `spans`, those states by their share of it, and no `state`; its card says "crossing A and B". An order names who awards it as `issuer`, in the sources and the data |
 | Colour | `accentColor` (`colour.ts`) | Always `#RRGGBB`: the card's own; else the one it takes from its network, its line or its party; else the own colour of the nearest thing it lies under, then its state's; else the atlas's. A division's is the colour the map draws it in |
 | Mark | `markOf`, drawn by `<EntityMark size>` (`mark.ts`, `components/EntityMark.tsx`) | A person's portrait (in a list its thumbnail), a force's insignia, an order's ribbon and medal, a company's logo, a flag, a road's shield, a railway or metro line's colour bar, another numbered road's number plate, else the icon of its type in the card's colour. A place that flies another card's flag (a ministry) has its type's icon as its mark; the flag heads its card through `fliesFlagOf` |
-| A person's line and place in a list | `personPost`, `personPostSince`, `headLine`, `personRank`, `personSeats` (`person.ts`) | The line is their own first post (M311); the place is by the seat they are filed under (`subtype`, in the order of `people-rules.json`) |
+| A person's line and place in a list | `personPost`, `personPostSince`, `headLine`, `personRank`, `personSeats` (`person.ts`) | The line is their own first post (M311); the place is by the seat they are filed under (`subtype`, in the order of the person card's types, `schema/enums.json` `person_role`) |
 | The line under a name in search | `resultLine` (`line.ts`) | A person: their state and post ("加州 · 州长"); anything else: where it lies, or for a card that lies in nothing what it is |
 | What a territory calls its emblems | `emblemsAs` (`line.ts`) | A city's are the city's (市花); a territory or province says in its record (`emblems_as`: 区, 州, 省) |
-| The name of a type | `typeName`, `typeHeading` (`src/lib/i18n.ts`) | One table per kind of card; a list's heading is the same row's plural |
+| Names | `displayName`, `shortName`, `otherName`, `typeName`, `typeHeading` (`names.ts`) | A type's name comes from the kind's enumeration in `schema/enums.json` (generated tables); a list's heading is the same row's plural |
+| Kind and type | `isA`, `typeOf`, `extentOf` (`kind.ts`) | `Entity` is a union by `kind`; a component narrows to a kind before reading that kind's fields |
+| Who a card seats | `seatedPeople` (`seats.ts`), drawn by `seatRow` / `PersonName` (`components/Seat.tsx`) | By the seats the kind's definition lists; a holder links to their card exactly when they have one |
 | Numbers and dates | `formatNumber`, `formatQuantity`, `quantity`, `formatDistance`, `formatDate`, `formatSpan`, `formatWhen` … (`format.ts`) | A measured figure to three significant digits below 100 and whole from 100 up (0.0561, 1.23, 12.3, 650), whatever the unit; metric units as symbols in both languages, time and age as words; a date written `YYYY`, `YYYY.MM` or `YYYY-MM-DD`, in full or in figures |
 
 **Components never read the fields behind a reader; they import the reader.** The sealed fields (`ancestors`,
-`parent`, `in`, `state`, `spans`, `home`, `seated`, `based`, `ward`, `color`, `post`, `roles`, `portrait`,
-`portrait_thumb`, `image`, `logo`, `logo_mark`, `flag`, `emblem_of`, `emblems_as`, and `company.unit`) are declared in `src/lib/read/raw.ts` and are
-not part of the `Entity` type the rest of the site sees, so reading one elsewhere does not compile. To give another
-field one reader: move it from `Entity` to `raw.ts`, list it in `src/lib/read/layer.json`, write the reader in that
-folder. A reader does not guess: what the build guarantees (a state for a person, a portrait, a name for a type) it
+`parent`, `in`, `state`, `spans`, `based`, `ward`, `short_names`, `color`, `post`, `roles`, `portrait`,
+`portrait_thumb`, `image`, `logo`, `logo_mark`, `flag`, `emblem_of`, `emblems_as`) are the fields marked `$sealed` in
+the kinds' definitions (`schema/kinds/`); the generator leaves them out of the card types the rest of the site sees, so
+reading one elsewhere does not compile. To give another field one reader: mark it `$sealed` in its kind's definition,
+run `npm run gen`, write the reader in `src/lib/read/`. A reader does not guess: what the build guarantees (a state
+for a person, a portrait, a name for a type) it
 takes as given, and throws on a card that breaks the guarantee. The checks that hold the layer:
 
 - `npm run check:layer` (`scripts/check-reading-layer.mjs`, part of `npm run build` and of CI). What is
@@ -331,9 +355,9 @@ takes as given, and throws on a card that breaks the guarantee. The checks that 
   What is not guaranteed: a field read through a type declared by name outside the layer that has it (`type Shape =
   { state?: string }`), a card walked as a bag of keys (`Object.entries(e)`), a key passed as a variable to a
   helper, `"state" in e`. A text check cannot tell these from honest code; they are left to review;
-- `npm run test:site` (`scripts/site-test.mjs`, in CI after verify and in `npm run data`): every reader run over
-  every card of the built data by the contract in `src/lib/read/contract.ts`, which reads how each kind belongs from
-  `belonging.json` (a state wherever one is due, nothing under a state that holds no land, a division's card colour
+- `npm run test:site` (`scripts/site-test.mjs`, in CI after verify and in `npm run data`): every card held to its
+  kind's definition (`schema/`), then every reader run over every card of the built data by the contract in
+  `src/lib/read/contract.ts`, which reads how each kind belongs from the kinds' definitions (a state wherever one is due, nothing under a state that holds no land, a division's card colour
   equal to its map colour, the mark its kind must have, a name for its type, dates the formatter can write, a card
   behind every `[[id]]` link). Every function the layer exports must be exercised by the contract, on every card
   it can be called on: an export the contract never reaches fails the test, so a reader that can throw cannot ship
@@ -388,11 +412,11 @@ build warnings: sites that overlap, ports off the coast, places outside every to
 flag checks, every chamber with its building and its seats, licence plates, wonders that are still the world's
 first, every state, city, organisation and natural feature reachable in the explore list, every place inside
 the division it is filed under, every card picture present as a file, no link markup left showing in any text, and a
-name in the site's tables for every type a card carries and an icon for every type of place (`pipeline/atlas/labels.py`: a type without one is refused by
-`build.py --lint` as soon as it is added to a list in the pipeline, and by verify when it turns up in the data).
+definition that holds together with every card as its kind's definition says (`pipeline/atlas/schema.py`: a type with no name or icon is refused by
+`build.py --check` as soon as it is added to `schema/enums.json`, and a card of a type no enumeration lists stops the build).
 `verify.py --only <text>` reports only the checks whose title contains the text and `--all` lists every offender; a
-check that crashes is reported as failed and the others still run. CI type-checks the site, checks its reading
-layer and validates the sources first, then runs verify and the site test after every build and deploys only if
+check that crashes is reported as failed and the others still run. CI checks that the generated types are those the cards' definition gives, type-checks the site, checks its reading
+layer and validates the sources first (every record to its full depth), runs `--lint` on the built data, then runs verify and the site test after every build and deploys only if
 they pass. Pushing to `main` runs the pipeline and
 deploys to GitHub Pages through `.github/workflows/deploy.yml`; CI keeps `.cache` between
 runs, so only the regions that changed are rebuilt.

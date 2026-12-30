@@ -1,5 +1,6 @@
-import { hasShield } from "../shields";
-import type { AtlasData, CityFlagSpec, Entity } from "../types";
+import { hasShield, type Signed } from "../shields";
+import type { AtlasData, Entity, Flag } from "../types";
+import { isA, typeOf } from "./kind";
 import { raw, type RawEntity } from "./raw";
 
 /** What stands for a card wherever it is shown small (M312): its card's head, a search result, a row of the explore
@@ -24,7 +25,7 @@ export type Mark =
   | { type: "medal"; ribbon: { color: string; w: number }[]; src: string }
   | { type: "logo"; src: string }
   | { type: "flag"; of: Entity }
-  | { type: "shield" }
+  | { type: "shield"; of: Signed }
   | { type: "line" }
   | { type: "number"; ref: string }
   | { type: "icon" };
@@ -33,7 +34,7 @@ export type MarkType = Mark["type"];
 
 /** The kinds of card that may have a flag of their own. */
 const FLAG_BEARERS: Record<string, (e: Entity) => boolean> = {
-  division: (e) => e.subtype === "country" || e.subtype === "dependency" || e.subtype === "locality",
+  division: (e) => isA(e, "division", "country", "dependency", "locality"),
   party: () => true,
   bloc: () => true,
   organization: () => true,
@@ -43,7 +44,8 @@ const FLAG_BEARERS: Record<string, (e: Entity) => boolean> = {
 /** The classes of route that are lines on rails. */
 const RAIL_CLASSES: readonly string[] = ["rail", "metro"];
 
-export type FlagSpec = string | CityFlagSpec;
+/** A flag: a design drawn one by one, by its name, or a layout with its tinctures (schema/types.json Flag). */
+export type FlagSpec = Flag;
 
 /** A card's own flag: the design's name or the layout with its tinctures; undefined for a card with none. */
 export function flagOf(e: Entity): FlagSpec | undefined {
@@ -61,24 +63,23 @@ export function withFlag(e: Entity, flag: FlagSpec | undefined): Entity {
 /** A picture the build guarantees for a kind of card. */
 function picture(e: Entity, key: "portrait" | "portrait_thumb" | "image" | "logo" | "logo_mark"): string {
   const file = raw(e)[key];
-  if (!file) throw new Error(`${e.id}: a ${e.subtype === "company" ? "company" : e.kind} without its ${key}`);
+  if (!file) throw new Error(`${e.id}: a ${typeOf(e)} ${e.kind} without its ${key}`);
   return file;
 }
 
-export const isCompany = (e: Entity) => e.kind === "organization" && e.subtype === "company";
+export const isCompany = (e: Entity) => isA(e, "organization", "company");
 
 export function markOf(e: Entity): Mark {
   if (e.kind === "person") return { type: "portrait", src: picture(e, "portrait"), thumb: picture(e, "portrait_thumb") };
   if (e.kind === "force") return { type: "insignia", src: picture(e, "image") };
   if (e.kind === "order") {
-    if (!e.order) throw new Error(`${e.id}: an order without its facts`);
     return { type: "medal", ribbon: e.order.ribbon, src: picture(e, "image") };
   }
   if (isCompany(e)) return { type: "logo", src: picture(e, "logo_mark") };
   if (hasFlag(e)) return { type: "flag", of: e };
   if (e.kind === "route") {
-    if (hasShield(e)) return { type: "shield" };
-    if (RAIL_CLASSES.includes(e.class ?? "")) return { type: "line" };
+    if (hasShield(e)) return { type: "shield", of: e };
+    if (RAIL_CLASSES.includes(e.class)) return { type: "line" };
     if (e.ref) return { type: "number", ref: e.ref };
   }
   return { type: "icon" };
@@ -104,5 +105,5 @@ export function logoOf(company: Entity): string {
  * mark, not a painting. */
 export function pictureOf(e: Entity): string | undefined {
   if (e.kind === "force" || e.kind === "order") return undefined;
-  return e.kind === "conflict" || e.wonder ? raw(e).image : undefined;
+  return e.kind === "conflict" || ("wonder" in e && e.wonder) ? raw(e).image : undefined;
 }

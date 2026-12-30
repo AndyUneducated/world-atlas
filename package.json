@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && npm run check:layer && vite build",
+    "gen": "node scripts/gen-schema.mjs",
+    "check:schema": "node scripts/gen-schema.mjs --check",
+    "build": "npm run check:schema && tsc -b && npm run check:layer && vite build",
     "check:layer": "node scripts/check-reading-layer.mjs",
     "test:site": "node scripts/site-test.mjs",
     "preview": "vite preview",

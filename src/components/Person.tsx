@@ -1,51 +1,22 @@
 import type { ReactNode } from "react";
 import { t } from "../lib/i18n";
-import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
-import { useAtlas } from "../store";
-import { formatDate, formatQuantity, formatSpan, formatWhen, parentOf, personSeats, stateOf, yearOf } from "../lib/read";
+import type { AtlasData, CardOf, Lang, Localized } from "../lib/types";
+import { formatDate, formatQuantity, formatSpan, formatWhen, isA, parentOf, personSeats, stateOf, yearOf } from "../lib/read";
 import { EntityLink, Groups, Rows, Section, type GroupDef } from "./CardParts";
 import { NOW } from "../lib/people";
-import { LINK, LinkedText } from "./LinkedText";
+import { LinkedText } from "./LinkedText";
 import { HonourLine } from "./Order";
-
-/** A person's name wherever a card shows one (M205): a link to their card where they have one. */
-export function PersonName({ name, lang, className = "text-ink" }: { name: Localized; lang: Lang; className?: string }) {
-  const select = useAtlas((s) => s.select);
-  const has = useAtlas((s) => !!(name.id && s.data?.entities[name.id]));
-  if (!has) return <span className={className}>{name[lang]}</span>;
-  return (
-    <button onClick={() => select(name.id!)} className={`${className} text-left ${LINK}`}>
-      {name[lang]}
-    </button>
-  );
-}
-
-/** Several people, separated as the language separates a list. */
-export function PersonList({ names, lang }: { names: Localized[]; lang: Lang }) {
-  return (
-    <>
-      {names.map((n, i) => (
-        <span key={n.en}>
-          {i > 0 && (lang === "zh" ? "、" : ", ")}
-          <PersonName name={n} lang={lang} />
-        </span>
-      ))}
-    </>
-  );
-}
-
 
 /** A person's card (M205), the same parts in the same order for everyone, the life first as every card's overview
  * is (M287); a part they have nothing for is left out. */
-export function PersonSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+export function PersonSections({ data, entity, lang }: { data: AtlasData; entity: CardOf<"person">; lang: Lang }) {
   const f = entity.person;
-  if (entity.kind !== "person" || !f) return null;
   const linked = (x?: Localized) => (x ? <LinkedText text={x[lang]} data={data} lang={lang} self={entity.id} /> : null);
   const place = (id?: string) => {
     const e = id ? data.entities[id] : undefined;
     if (!e) return null;
     const parent = parentOf(data, e);
-    const up = parent && parent.subtype !== "country" ? parent.id : "";
+    const up = parent && !isA(parent, "division", "country") ? parent.id : "";
     // 上奥斯塔瓦省科洛夫纳 · Kolovna, Upper Ostava
     const text = !up ? `[[${e.id}]]` : lang === "zh" ? `[[${up}]][[${e.id}]]` : `[[${e.id}]], [[${up}]]`;
     return <LinkedText text={text} data={data} lang={lang} />;

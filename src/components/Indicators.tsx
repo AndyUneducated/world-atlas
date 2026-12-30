@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { shortName, t, type StringKey } from "../lib/i18n";
 import { islandName, islands } from "../lib/entity";
 import type { AtlasData, Entity, Lang } from "../lib/types";
-import { formatNumber, formatQuantity, isRegistryCountry, lineage } from "../lib/read";
+import { formatNumber, formatQuantity, isA, isRegistryCountry, lineage } from "../lib/read";
 
 /** The indicators drawn as a line of text with a thin bar: each one's bar runs over a fixed scale. */
 const SCALES = {
@@ -35,8 +35,10 @@ const HDI_TIERS: [number, { zh: string; en: string }][] = [
 type Figures = Partial<Record<IndicatorKey, number>>;
 
 function figuresOf(e: Entity): Figures {
-  const dm = e.demographics;
-  const ec = e.economy;
+  // the kinds that carry a land's figures: a division, and a union of states
+  const land = e.kind === "division" || e.kind === "bloc" ? e : undefined;
+  const dm = land?.demographics;
+  const ec = land?.economy;
   return { life_expectancy: dm?.life_expectancy, literacy: dm?.literacy, hdi: dm?.hdi, gini: ec?.gini, unemployment: ec?.unemployment, inflation: ec?.inflation };
 }
 
@@ -46,11 +48,11 @@ export type Reference = { label: string; figures: Figures };
 
 export function indicatorReference(data: AtlasData, e: Entity, lang: Lang): Reference | null {
   const top = lineage(data, e)[0];
-  if (top && top.id !== e.id && top.subtype === "country") {
+  if (top && top.id !== e.id && isA(top, "division", "country")) {
     const name = shortName(top, lang);
     return { label: lang === "zh" ? `${name}平均` : `${name} average`, figures: figuresOf(top) };
   }
-  if (e.subtype === "country" && !isRegistryCountry(e)) {
+  if (isA(e, "division", "country") && !isRegistryCountry(e)) {
     const isle = islands(data).find((i) => i.root.id === e.id || i.states.some((x) => x.id === e.id));
     if (!isle) return null;
     const { states } = isle;

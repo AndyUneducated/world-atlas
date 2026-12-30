@@ -1,0 +1,77 @@
+{
+ "kind": "person",
+ "name": {
+  "zh": "人物",
+  "en": "Person"
+ },
+ "doc": "A person with a card (M204): written in world/people/cards, built by pipeline/atlas/people.py.",
+ "type": {
+  "field": "subtype",
+  "enum": "person_role",
+  "named_by": "kind"
+ },
+ "belongs": {
+  "how": "anchored",
+  "by": "state",
+  "declared": true,
+  "stated": true
+ },
+ "pictures": {
+  "portrait": "pipeline/tools/portraits.py make",
+  "portrait_thumb": "the build's thumbnail step"
+ },
+ "fields": {
+  "subtype": "#person_role",
+  "status": "#card_status",
+  "notes": "text",
+  "state": {
+   "$doc": "The state or territory they serve, as their card names it.",
+   "$sealed": "stateOf, ownState",
+   "$type": "id:division"
+  },
+  "ancestors": {
+   "$doc": "Their state, then what it lies under.",
+   "$sealed": "lineage, ancestorsOf, isWithin, nearestAbove",
+   "$type": "id:division[]"
+  },
+  "post?": {
+   "$doc": "The post written after their name (M311), from their own card; absent for a person with no post at all.",
+   "$sealed": "personPost, personPostSince",
+   "zh": "str",
+   "en": "str",
+   "since": "str",
+   "until?": "str"
+  },
+  "roles": {
+   "$doc": "The seats other cards give them, the main one first.",
+   "$sealed": "personRank, personSeats",
+   "$list": {
+    "at": "id:division|bloc|party|organization|force",
+    "role": "#person_role"
+   }
+  },
+  "portrait?": {
+   "$doc": "A file under public/.",
+   "$sealed": "markOf",
+   "$type": "str"
+  },
+  "portrait_thumb?": {
+   "$sealed": "markOf",
+   "$type": "str"
+  },
+  "person": "@PersonFacts"
+ },
+ "source": {
+  "$doc": "A person's card (world/people/cards/*.yaml). look: how they are drawn, for the portrait tool only.",
+  "$extends": "@PersonFacts",
+  "id": "str",
+  "state": "id:division",
+  "local?": {
+   "$doc": "Their name in the languages of their state.",
+   "$map": "str",
+   "$keys": "#name_lang"
+  },
+  "notes": "text",
+  "look?": "str"
+ }
+}

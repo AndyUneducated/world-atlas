@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from "react";
 import { BASE_URL } from "../lib/data";
 import { displayName, shortName, t } from "../lib/i18n";
-import type { AtlasData, Entity, Lang } from "../lib/types";
+import type { AtlasData, CardOf, Entity, Lang } from "../lib/types";
 import { useAtlas } from "../store";
 import { EntityLink, Section } from "./CardParts";
 import { Lightbox } from "./Lightbox";
 import { LINK } from "./LinkedText";
-import { PersonName } from "./Person";
+import { seatRow } from "./Seat";
 import { formatNumber, logoOf, ownState } from "../lib/read";
 import { EntityMark, LOGO_PLATE } from "./EntityMark";
 
@@ -33,18 +33,19 @@ export function CompanyLogoPlate({ entity, lang }: { entity: Entity; lang: Lang 
 }
 
 /** The rows a company adds to an organisation's basic facts. */
-export function companyRows(data: AtlasData, entity: Entity, lang: Lang): [string, ReactNode][] {
+export function companyRows(data: AtlasData, entity: CardOf<"organization">, lang: Lang): [string, ReactNode][] {
   const c = entity.company;
   if (!c) return [];
   const link = (id: string) => <EntityLink key={id} data={data} id={id} lang={lang} />;
   return [
-    ...(c.chief && !entity.head ? [[c.chief.title[lang], <PersonName name={c.chief.holder} lang={lang} />] as [string, ReactNode]] : []),
+    // a company with no head of its own card names its chief (the build allows one or the other)
+    ...(c.chief ? [seatRow(c.chief, lang)] : []),
     [t("companySector", lang), c.sector[lang]],
     [t("companyForm", lang), c.form[lang]],
     ...(c.owner ? [[t("companyOwner", lang), c.owner[lang]] as [string, ReactNode]] : []),
     [t("companyEmployees", lang), formatNumber(c.employees, lang, 0)],
-    ...(c.parent && data.entities[c.parent] ? [[t("companyParent", lang), link(c.parent)] as [string, ReactNode]] : []),
-    ...(c.hq_city && data.entities[c.hq_city] ? [[t("companyHqCity", lang), link(c.hq_city)] as [string, ReactNode]] : []),
+    ...(c.parent ? [[t("companyParent", lang), link(c.parent)] as [string, ReactNode]] : []),
+    [t("companyHqCity", lang), link(c.hq_in)],
     ...(c.products ? [[t("companyProducts", lang), c.products[lang]] as [string, ReactNode]] : []),
   ];
 }
@@ -76,10 +77,10 @@ function IdList({ data, ids, title, lang, right }: { data: AtlasData; ids?: stri
   );
 }
 
-const sector = (lang: Lang) => (e: Entity) => e.company?.sector[lang];
+const sector = (lang: Lang) => (e: Entity) => (e.kind === "organization" ? e.company?.sector[lang] : undefined);
 
 /** A company's subsidiaries, its sites (factories, buildings, lines) and the other states it works in. */
-export function CompanyLists({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+export function CompanyLists({ data, entity, lang }: { data: AtlasData; entity: CardOf<"organization">; lang: Lang }) {
   const c = entity.company;
   if (!c) return null;
   return (
@@ -92,7 +93,7 @@ export function CompanyLists({ data, entity, lang }: { data: AtlasData; entity: 
 }
 
 /** On a state's, territory's or city's card: its own companies, largest first, then those from elsewhere at work there. */
-export function CompaniesOf({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+export function CompaniesOf({ data, entity, lang }: { data: AtlasData; entity: CardOf<"division">; lang: Lang }) {
   const c = entity.companies;
   if (!c) return null;
   const from = (e: Entity) => {
@@ -107,8 +108,8 @@ export function CompaniesOf({ data, entity, lang }: { data: AtlasData; entity: E
 }
 
 /** On a place's or a line's card: the company it belongs to. */
-export function OperatedBy({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+export function OperatedBy({ data, entity, lang }: { data: AtlasData; entity: CardOf<"place"> | CardOf<"route">; lang: Lang }) {
   const id = entity.operated_by;
-  if (!id || !data.entities[id]) return null;
+  if (!id) return null;
   return <IdList data={data} ids={[id]} title={t("operatedBy", lang)} lang={lang} right={sector(lang)} />;
 }

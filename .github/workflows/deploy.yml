@@ -37,6 +37,10 @@ jobs:
       - name: Install web dependencies
         run: npm ci
 
+      # M313: the site's generated types and tables are those the cards' definition (schema/) gives
+      - name: Check the generated types
+        run: npm run check:schema
+
       - name: Type check
         run: npx tsc -b
 
@@ -56,16 +60,21 @@ jobs:
         uses: actions/cache@v6
         with:
           path: .cache
-          key: atlas-${{ hashFiles('pipeline/**', 'world/**') }}
+          key: atlas-${{ hashFiles('pipeline/**', 'world/**', 'schema/**') }}
           restore-keys: atlas-
 
       - name: Build map data
         run: python pipeline/build.py
 
+      # every card check a build runs at its end, as a list with exit 1 on any (forces, people, orders, insignia,
+      # conflicts, the per-state registries): the build above warns of these and only verify would fail on them later
+      - name: Lint the cards
+        run: python pipeline/build.py --lint
+
       - name: Check map data
         run: python pipeline/verify.py
 
-      # M312: every reader of the site run over every card just built
+      # M313: every card just built held to its kind's definition; M312: every reader of the site run over every card
       - name: Test the site against the data
         run: npm run test:site
 

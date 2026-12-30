@@ -1,0 +1,215 @@
+{
+ "kind": "party",
+ "name": {
+  "zh": "政党",
+  "en": "Political party"
+ },
+ "doc": "A political party: written in world/politics.yaml, built by pipeline/atlas/politics.py and partyorg.py.",
+ "type": {
+  "field": "subtype",
+  "enum": "party_type",
+  "named_by": "type"
+ },
+ "belongs": {
+  "how": "anchored",
+  "by": "state",
+  "declared": true,
+  "stated": true
+ },
+ "pictures": {},
+ "inputs": {
+  "party_type": "What kind of party it is (M131): sets its usual offices.",
+  "targets": "Its target vote in each territory it stands in; a party that stands in no election writes `state` instead.",
+  "lean": "How its vote leans by district traits.",
+  "roll": "The electoral roll it stands on, where a territory has several.",
+  "second_office": "The title of its second office, where not its kind's usual one.",
+  "office_titles": "Its leadership's titles, where not its kind's usual ones."
+ },
+ "fields": {
+  "subtype": "#party_type",
+  "status": "#card_status",
+  "short_names": {
+   "$doc": "Its short name, where it has one: for lists, labels and the line under a card's name.",
+   "$sealed": "shortName",
+   "$type": "text"
+  },
+  "notes": "text",
+  "history": "text",
+  "color": {
+   "$sealed": "accentColor",
+   "$type": "color"
+  },
+  "flag": {
+   "$sealed": "flagOf, markOf",
+   "$type": "@Flag"
+  },
+  "flag_notes": {
+   "$doc": "What the flag's colours and charges stand for.",
+   "$type": "text"
+  },
+  "state": {
+   "$doc": "The state or territory it is a party of: the one its record names (a party that stands in no election) or where its vote is largest.",
+   "$sealed": "stateOf, ownState",
+   "$type": "id:division"
+  },
+  "hq_in": {
+   "$doc": "The city its head office is in.",
+   "$type": "id:division"
+  },
+  "spectrum": "num",
+  "family": "text",
+  "ideology": "text[]",
+  "axes": {
+   "$doc": "Expert-survey scales, 0 to 10: economic left–right, GAL–TAN, territorial self-rule–central rule, ecology–growth.",
+   "econ": "num",
+   "galtan": "num",
+   "autonomy": "num",
+   "green": "num"
+  },
+  "leader": {
+   "$doc": "Who leads the party; the title is the party's own word for it, or the usual one for its kind of party.",
+   "$type": "@Seat",
+   "$source": {
+    "name": "@Holder",
+    "title?": "text"
+   }
+  },
+  "second?": {
+   "$doc": "The party's second office, where its kind has one.",
+   "$type": "@Seat"
+  },
+  "leadership": {
+   "core": "@Seat[]",
+   "orgs": {
+    "$list": {
+     "$extends": "@Seat",
+     "org": "text"
+    }
+   }
+  },
+  "branches": {
+   "$doc": "Who leads the party in each territory it stands in.",
+   "$list": {
+    "at": "id:division",
+    "name": "@Holder"
+   }
+  },
+  "members": "int",
+  "youth_wing": "text",
+  "slogan": "text",
+  "policies": "text[]",
+  "allies?": "id:party[]",
+  "factions": {
+   "$list": {
+    "names": "text",
+    "notes": "text"
+   }
+  },
+  "organisation": {
+   "newspaper": "text",
+   "think_tank?": "text",
+   "unions?": "text",
+   "women?": "text"
+  },
+  "organs": {
+   "$type": "@Organ[]",
+   "$source": {
+    "$list": {
+     "$extends": "@Organ",
+     "size": "int | str",
+     "head?": "str | @SeatWritten"
+    }
+   }
+  },
+  "departments": {
+   "$list": {
+    "names": "text",
+    "head": "@Seat",
+    "notes?": "text"
+   },
+   "$source": {
+    "$list": {
+     "names": "text",
+     "title": "text",
+     "post?": "str",
+     "name?": "@Holder",
+     "notes?": "text"
+    }
+   }
+  },
+  "offices_held?": {
+   "$doc": "The posts its people hold in the states it stands in.",
+   "$list": {
+    "$extends": "@Seat",
+    "at": "id:division",
+    "body?": "text"
+   }
+  },
+  "international?": "@Membership",
+  "base": {
+   "$doc": "Where its vote is strongest and weakest, from the model's leanings.",
+   "strong": "text[]",
+   "weak": "text[]"
+  },
+  "standing": "#party_standing",
+  "legal_status?": "text",
+  "reunification?": "text",
+  "secession?": "text",
+  "backers?": {
+   "$doc": "States that back the party from outside.",
+   "$type": "id:division[]"
+  },
+  "trend?": {
+   "$doc": "Its vote at home over the last elections, oldest first, percent.",
+   "$type": "num[]"
+  },
+  "seats": {
+   "$doc": "Seats held in each parliament, assembly and council. upper: the second chamber; chamber: the index of a further chamber.",
+   "$list": {
+    "at": "id:division",
+    "seats": "int",
+    "of": "int",
+    "upper?": "bool",
+    "chamber?": "int"
+   }
+  },
+  "territories": "id:division[]"
+ },
+ "seats": [
+  {
+   "at": "leader.name",
+   "role": "party_leader",
+   "holder": "card"
+  },
+  {
+   "at": "second.name",
+   "role": "party_second",
+   "holder": "card"
+  },
+  {
+   "at": "leadership.core[].name",
+   "holder": "listed"
+  },
+  {
+   "at": "leadership.orgs[].name",
+   "holder": "listed"
+  },
+  {
+   "at": "departments[].head.name",
+   "holder": "listed"
+  },
+  {
+   "at": "organs[].head.name",
+   "holder": "listed"
+  },
+  {
+   "at": "branches[].name",
+   "title": null,
+   "holder": "listed"
+  },
+  {
+   "at": "offices_held[].name",
+   "holder": "listed"
+  }
+ ]
+}

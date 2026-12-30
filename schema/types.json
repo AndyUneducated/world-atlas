@@ -1,0 +1,851 @@
+{
+ "$doc": "The shapes several kinds of card share (docs/schema.md). `text` is {zh, en}; a key ending in `?` may be absent; every object is closed: a key not named here is an error.",
+ "Names": {
+  "$doc": "A card's name in each language it has one; zh and en always.",
+  "$map": "str",
+  "$keys": "#name_lang",
+  "$require": [
+   "zh",
+   "en"
+  ]
+ },
+ "Holder": {
+  "$doc": "Who holds a seat: their name, and `id`, their person card, exactly when they have one. A Holder is written only where the kind's definition lists a seat (`seats`).",
+  "zh": "str",
+  "en": "str",
+  "id?": "id:person"
+ },
+ "Seat": {
+  "$doc": "An office and its holder: the one shape wherever a card says who heads or holds something.",
+  "title": "text",
+  "name": "@Holder"
+ },
+ "PartySeat": {
+  "$doc": "A seat held for a party.",
+  "$extends": "@Seat",
+  "party": "id:party"
+ },
+ "NamedSeat": {
+  "$doc": "A seat of a named office or body (a central bank, an audit office): `names` is the body, `title` its holder's style.",
+  "$extends": "@Seat",
+  "names": "text"
+ },
+ "NoBranch": {
+  "$doc": "A branch of government a state does without, and what stands in its place.",
+  "none": "text"
+ },
+ "Faith": {
+  "names": "text",
+  "share": "num",
+  "color?": "color"
+ },
+ "BBox": {
+  "$tuple": [
+   "num",
+   "num",
+   "num",
+   "num"
+  ]
+ },
+ "LngLat": {
+  "$tuple": [
+   "num",
+   "num"
+  ]
+ },
+ "Group": {
+  "$doc": "A group of a chamber of fixed seats.",
+  "names": "text",
+  "seats": "int",
+  "color": "color",
+  "party?": "id:party"
+ },
+ "FixedChamber": {
+  "$doc": "A further chamber of fixed seats (M181): how it is filled and what it may do.",
+  "names": "text",
+  "seats": "int",
+  "groups": "@Group[]",
+  "notes": "text",
+  "basis": "#chamber_basis",
+  "powers": "text",
+  "quota?": {
+   "$map": "int",
+   "$keys": "id:division"
+  },
+  "sits?": "str",
+  "appointed_group?": {
+   "names": "text",
+   "color": "color"
+  },
+  "vacant_group?": {
+   "names": "text",
+   "color": "color"
+  },
+  "vacant?": "id:division[]"
+ },
+ "FixedLegislature": {
+  "$doc": "A legislature of fixed seats: its first chamber, then any further ones and how they settle a disagreement.",
+  "names": "text",
+  "seats": "int",
+  "groups": "@Group[]",
+  "notes?": "text",
+  "powers?": "text",
+  "sits?": "str",
+  "chambers?": "@FixedChamber[]",
+  "relations?": "text"
+ },
+ "SeatCount": {
+  "id": "id:party",
+  "seats": "int",
+  "vote": "num"
+ },
+ "Seating": {
+  "$doc": "The seats of a chamber by party, and the government (largest party first); under an elected executive, the chamber's majority.",
+  "names": "text",
+  "seats": "int",
+  "parties": "@SeatCount[]",
+  "government": "id:party[]",
+  "speaker": "@PartySeat",
+  "constituency?": {
+   "$doc": "mmp: seats won in constituencies, by party.",
+   "$map": "int",
+   "$keys": "id:party"
+  },
+  "overhang?": "int",
+  "reserved?": {
+   "$doc": "pr_reserved: seats elected by the reserved-language roll, and who won them.",
+   "$type": "int"
+  },
+  "reserved_won?": {
+   "$map": "int",
+   "$keys": "id:party"
+  },
+  "same_party?": {
+   "$doc": "top_two: general elections between two candidates of one party.",
+   "$type": "int"
+  }
+ },
+ "RunnerUp": {
+  "name?": "@Holder",
+  "party": "id:party",
+  "vote": "num"
+ },
+ "Head": {
+  "$doc": "The head of an executive: when elected by the voters, their share and who came second.",
+  "$extends": "@Seat",
+  "party": "id:party",
+  "vote?": "num",
+  "runner_up?": "@RunnerUp"
+ },
+ "Chamber": {
+  "$doc": "A parliament or council from the politics model.",
+  "$extends": "@Seating",
+  "turnout": "num",
+  "head": "@Head",
+  "elected?": {
+   "$doc": "The head is elected by the voters, not by the chamber.",
+   "$type": "bool"
+  }
+ },
+ "Court": {
+  "$doc": "The presiding judge, the bench's other judges and the law it applies.",
+  "$extends": "@Seat",
+  "names": "text",
+  "judges": "@Holder[]",
+  "law": "text",
+  "notes?": "text"
+ },
+ "Minister": {
+  "$doc": "A ministry and its minister; a minister without a party is a non-partisan expert.",
+  "ministry": "text",
+  "name": "@Holder",
+  "party?": "id:party",
+  "id?": "#ministry"
+ },
+ "Legislature": {
+  "$doc": "A territory's parliament, the government it formed and the territory's officeholders.",
+  "$extends": "@Chamber",
+  "system": "#electoral_system",
+  "threshold?": "num",
+  "system_notes?": "text",
+  "notes?": "text",
+  "governor?": {
+   "$doc": "Appointed by the central government; absent where the governor is elected (the head).",
+   "$extends": "@Seat",
+   "note?": "text"
+  },
+  "opposition": {
+   "$doc": "The leader of the largest party outside the government. The title is the territory's own word where it has one (an elected executive's minority leader), else the seat's usual title (title_default in the kind's seats).",
+   "$type": "@PartySeat"
+  },
+  "cabinet": {
+   "$doc": "Ministries held by each party in government.",
+   "$list": {
+    "id": "id:party",
+    "seats": "int"
+   }
+  },
+  "ministers": "@Minister[]",
+  "upper?": "@Seating",
+  "chambers?": "@FixedChamber[]",
+  "relations?": "text",
+  "court": "@Court",
+  "deputy": "@PartySeat",
+  "agencies": "@NamedSeat[]",
+  "deputy_speakers": "@PartySeat[]"
+ },
+ "Council": {
+  "$doc": "A city's or province's council, its speaker and the mayor or governor.",
+  "$extends": "@Chamber",
+  "notes?": "text",
+  "deputy?": "@PartySeat"
+ },
+ "AppointedCouncil": {
+  "$doc": "A city whose nation holds no elections: the body the nation appoints to run it, and its head.",
+  "appointed": {
+   "$const": true
+  },
+  "names": "text",
+  "notes?": "text",
+  "basis?": "text",
+  "head": "@Seat"
+ },
+ "Executive": {
+  "names": "text",
+  "notes?": "text",
+  "head?": {
+   "$extends": "@Seat",
+   "party?": "id:party"
+  },
+  "deputy?": {
+   "$extends": "@Seat",
+   "party?": "id:party"
+  },
+  "ministers": "@Minister[]"
+ },
+ "NationGovernment": {
+  "$doc": "A state without an elected parliament: its executive and judiciary, named by the politics model.",
+  "executive": "@Executive | @NoBranch",
+  "judiciary": "@Court | @NoBranch"
+ },
+ "War": {
+  "names": "text",
+  "role": "text",
+  "status": "#war_status",
+  "conflict?": "id:conflict"
+ },
+ "NationFacts": {
+  "$doc": "A state's card block (nation: in world/divisions and the registry).",
+  "ideology": "text[]",
+  "government": "text",
+  "head": "@Seat",
+  "heir?": {
+   "$doc": "The heir to a hereditary head of state, or the open question of the succession.",
+   "$type": "@Seat"
+  },
+  "predecessors?": {
+   "$doc": "Earlier holders of the head's office, oldest first.",
+   "$list": {
+    "$extends": "@Seat",
+    "note": "text"
+   }
+  },
+  "power": {
+   "$doc": "Who really holds power.",
+   "$type": "text"
+  },
+  "bloc?": "id:bloc | null",
+  "bloc_role?": "text",
+  "recognition": {
+   "$doc": "How many of the world's other states recognise it.",
+   "$type": "int"
+  },
+  "executive?": {
+   "$doc": "As the source writes it; the built executive is `government.executive`.",
+   "names": "text",
+   "notes": "text",
+   "head?": {
+    "title": "text"
+   },
+   "deputy?": {
+    "title": "text"
+   },
+   "ministries": "text[]"
+  },
+  "legislature?": "@FixedLegislature | @NoBranch",
+  "judiciary?": {
+   "$doc": "As the source writes it; the built court is `government.judiciary`.",
+   "names": "text",
+   "title": "text",
+   "law": "text",
+   "notes": "text",
+   "judges": "int"
+  },
+  "military": {
+   "active": "int",
+   "reserve": "int",
+   "strength": {
+    "$doc": "1 (token) to 5 (great power).",
+    "$enum": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "forces": {
+    "$list": {
+     "names": "text",
+     "branches": "#force_branch[]"
+    }
+   },
+   "service": "text",
+   "equipment": "text",
+   "budget_gdp?": "num"
+  },
+  "wars?": "@War[]",
+  "allies?": "id:division[]",
+  "rivals?": "id:division[]",
+  "backers?": "id:division[]",
+  "religion": "@Faith[]",
+  "freedom": {
+   "$doc": "0 (none) to 100 (full).",
+   "political": "int",
+   "civil": "int",
+   "press": "int",
+   "economic": "int"
+  },
+  "refugees": {
+   "hosted": "int",
+   "abroad": "int"
+  },
+  "symbols": {
+   "anthem": "text",
+   "flower": "text",
+   "animal": "text"
+  },
+  "culture?": {
+   "$doc": "What it may name of its holiday, dish and sport.",
+   "holiday?": "text",
+   "dish?": "text",
+   "sport?": "text"
+  },
+  "travel?": {
+   "$doc": "Travel advice: 1 normal precautions … 4 do not travel.",
+   "level": {
+    "$enum": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "note": "text"
+  },
+  "facts": {
+   "currency": "text",
+   "currency_code": "str",
+   "time_zone": "str",
+   "calling_code": "str",
+   "tld": "str",
+   "driving": "#driving",
+   "gini?": "num",
+   "unemployment?": "num",
+   "inflation?": "num",
+   "literacy?": "num"
+  },
+  "offices": {
+   "$doc": "As the source writes them; the built offices, each with its holder, are the card's `offices`.",
+   "$list": {
+    "names": "text",
+    "title": "text",
+    "name?": "@Holder"
+   }
+  },
+  "name_langs?": {
+   "$doc": "The share of each language among the names the politics model draws.",
+   "$map": "int",
+   "$keys": "#name_lang"
+  }
+ },
+ "Climate": {
+  "$doc": "From the climate model (world/climate.yaml): monthly normals, January first.",
+  "type": "str",
+  "months": {
+   "hi": "num[]",
+   "lo": "num[]",
+   "precip": "num[]",
+   "sun": "num[]",
+   "daylight": "num[]"
+  },
+  "mean_c": "num",
+  "precip_mm": "num",
+  "sun_h": "num",
+  "record": {
+   "hi": "num",
+   "lo": "num"
+  },
+  "polar_night_days": "int",
+  "midnight_sun_days": "int",
+  "elevation_m": "num",
+  "coast_km": "num",
+  "at?": {
+   "$doc": "Cities: the district whose climate this is (the most populous one).",
+   "$type": "id:division"
+  }
+ },
+ "Economy": {
+  "$doc": "From the economy model (world/economy.yaml; US dollars).",
+  "gdp_usd": "num",
+  "gdp_per_capita_usd": "num",
+  "median_income_usd?": "num",
+  "sectors": {
+   "primary": "num",
+   "secondary": "num",
+   "tertiary": "num"
+  },
+  "industries": "text[]",
+  "gini?": "num",
+  "unemployment?": "num",
+  "inflation?": "num"
+ },
+ "Demographics": {
+  "age": {
+   "$doc": "% under 15, 15–64, 65 and over.",
+   "$tuple": [
+    "num",
+    "num",
+    "num"
+   ]
+  },
+  "languages": {
+   "$doc": "% of residents by first language.",
+   "$map": "num",
+   "$keys": "#name_lang"
+  },
+  "ethnicity?": {
+   "$map": "num",
+   "$keys": "#ethnic_group"
+  },
+  "life_expectancy": "num",
+  "literacy": "num",
+  "hdi": "num"
+ },
+ "PlateEmblem": {
+  "$doc": "The sign on a licence plate: a drawn mark, a flag charge in one colour, or the arms cut from a flag. Sizes in em.",
+  "mark?": "#plate_mark",
+  "charge?": "#flag_charge",
+  "color?": "color",
+  "flag?": "id:division",
+  "own?": "bool",
+  "crop?": {
+   "$tuple": [
+    "num",
+    "num",
+    "num"
+   ]
+  },
+  "align?": "#plate_side",
+  "size?": "num",
+  "tile?": "color"
+ },
+ "PlateBand": {
+  "color": "color",
+  "fg?": "color",
+  "text?": "str",
+  "emblem?": "@PlateEmblem"
+ },
+ "PlateStrip": {
+  "color": "color",
+  "fg?": "color",
+  "text": "str"
+ },
+ "PlateStylePart": {
+  "$doc": "What differs on a division's or a series' plates from the state's.",
+  "bg?": "color",
+  "fg?": "color",
+  "border?": "color",
+  "serial_color?": "color",
+  "font?": "#plate_font",
+  "upright?": "bool",
+  "emblem?": "@PlateEmblem",
+  "emblem2?": "@PlateEmblem",
+  "band?": "@PlateBand",
+  "top?": "@PlateStrip",
+  "foot?": "@PlateStrip",
+  "arabic?": "bool",
+  "side?": "str"
+ },
+ "PlateStyle": {
+  "$doc": "How a state's licence plates look (world/registry/plates.yaml `style`).",
+  "$extends": "@PlateStylePart",
+  "bg": "color",
+  "fg": "color"
+ },
+ "Plates": {
+  "$doc": "A state's plate rule: its international vehicle code, the rule, a sample plate, how its plates look and special series.",
+  "intl": "str | null",
+  "rule": "text",
+  "notes": "text",
+  "level1": "#plate_level",
+  "sample": "str | null",
+  "style?": "@PlateStyle",
+  "styles?": {
+   "$map": "@PlateStylePart",
+   "$keys": "id:division"
+  },
+  "series?": {
+   "$list": {
+    "code?": "str",
+    "names": "text",
+    "sample": "str",
+    "in?": "id:division",
+    "style?": "@PlateStylePart"
+   }
+  }
+ },
+ "CityFlagSpec": {
+  "$doc": "A drawn flag: a layout from lib/cityFlags.tsx, its tinctures in the layout's order and an optional charge.",
+  "layout": "#flag_layout",
+  "colors": "color[]",
+  "charge?": "#flag_charge",
+  "charge_color?": "color",
+  "outline?": "color",
+  "division?": "#flag_division",
+  "vertical?": "bool",
+  "ratio?": "num[]",
+  "charge_band?": "int",
+  "edge?": "#flag_edge",
+  "river?": "bool",
+  "charge_in?": "#flag_charge_in",
+  "legend?": "#name_lang",
+  "count?": "int",
+  "text?": "str",
+  "extra?": {
+   "$list": {
+    "charge": "#flag_charge",
+    "color": "color",
+    "x": "num",
+    "y": "num",
+    "size": "num"
+   }
+  }
+ },
+ "Wonder": {
+  "$doc": "One of its territory's wonders, and why.",
+  "zh": "str",
+  "en": "str"
+ },
+ "Honour": {
+  "$doc": "An honour as written, and (M221) the order it names and the grade, as the build read them from the line.",
+  "zh": "str",
+  "en": "str",
+  "order?": "id:order",
+  "grade?": "int"
+ },
+ "Engineering": {
+  "$doc": "Structure profile and cost estimate of the stretches built under a route (US dollars).",
+  "length_km": "num",
+  "bridge_km": "num",
+  "tunnel_km": "num",
+  "snow_shed_km?": "num",
+  "river_bridges": "int",
+  "stations?": "int",
+  "construction_usd": "num",
+  "upkeep_usd_per_year": "num",
+  "max_grade_permille": "num"
+ },
+ "RoadFacts": {
+  "$doc": "Expressways and territorial highways: lanes and traffic from the traffic model, [least, most] along the route.",
+  "lanes": {
+   "$tuple": [
+    "int",
+    "int"
+   ]
+  },
+  "cross_section": {
+   "lane_m": "num",
+   "shoulder_m": "num",
+   "median_m": "num"
+  },
+  "width_m": {
+   "$tuple": [
+    "num",
+    "num"
+   ]
+  },
+  "aadt": {
+   "$tuple": [
+    "int",
+    "int"
+   ]
+  },
+  "drive_min": "num",
+  "cruise_kmh": "num",
+  "operator": "text | null"
+ },
+ "FreightService": {
+  "$doc": "A heavy-haul line's service: loaded trains a day and net tonnes a year.",
+  "fastest_min": "num",
+  "operator": "text",
+  "loaded_trains_per_day": "num",
+  "freight_t_per_year": "num"
+ },
+ "HeadwayService": {
+  "$doc": "A passenger line that runs to a headway.",
+  "fastest_min": "num",
+  "operator": "text",
+  "ridership_per_year": "num",
+  "peak_headway_min": "num",
+  "trains_per_peak_hour": "num"
+ },
+ "TimetableService": {
+  "$doc": "A passenger line that runs to a fixed timetable: trains a day, both directions.",
+  "fastest_min": "num",
+  "operator": "text",
+  "ridership_per_year": "num",
+  "trains_per_day": "num"
+ },
+ "RailService": {
+  "$doc": "A railway's service, one of three kinds; each kind's figures are all required (a passenger line always has its riders).",
+  "$union": [
+   "@FreightService",
+   "@HeadwayService",
+   "@TimetableService"
+  ]
+ },
+ "RailTech": {
+  "operating_speed_kmh?": "num",
+  "design_speed_kmh": "num",
+  "gauge_mm?": "num",
+  "electrification?": "str",
+  "tube?": "text",
+  "levitation?": "text",
+  "propulsion?": "text",
+  "signalling": "str",
+  "formation?": {
+   "cars": "int",
+   "coupled?": "int",
+   "type?": "str"
+  },
+  "power?": {
+   "voltage": "str",
+   "supply": "#power_supply"
+  },
+  "tracks?": "int",
+  "min_curve_radius_m?": "num",
+  "axle_load_t?": "num",
+  "loaded_trains_per_day?": "num",
+  "trains_per_day?": "num",
+  "train?": {
+   "names": "@Names",
+   "seats?": "int",
+   "wagons?": "int",
+   "net_t?": "num"
+  }
+ },
+ "RouteSegment": {
+  "$doc": "One stretch of a route inside a single district, in travel order.",
+  "division": "id:division | null",
+  "from_km": "num",
+  "km": "num",
+  "bbox": "@BBox",
+  "lines": {
+   "$list": {
+    "$list": "@LngLat"
+   }
+  },
+  "speed_kmh": "num | null",
+  "lanes": "int",
+  "aadt": "int"
+ },
+ "Structure": {
+  "names": "text",
+  "km": "num"
+ },
+ "Organ": {
+  "$doc": "M195: an organ of a party or organisation, from its congress down.",
+  "key": "str",
+  "names": "text",
+  "size?": "int",
+  "term?": "int",
+  "chosen?": "text",
+  "meets?": "text",
+  "notes?": "text",
+  "head?": "@Seat"
+ },
+ "Membership": {
+  "$doc": "M196: the party international a party or organisation belongs to.",
+  "id": "id:bloc",
+  "status": "#intl_status",
+  "since?": "int"
+ },
+ "Flag": {
+  "$doc": "A flag: a design drawn one by one (lib/nationFlags.tsx, lib/flags.tsx), or a layout with its tinctures.",
+  "$union": [
+   "#flag_design",
+   "#territory_flag",
+   "@CityFlagSpec"
+  ]
+ },
+ "ForceFacts": {
+  "$doc": "What a force's record says of it, carried onto its card as written (its commander and other posts are seats).",
+  "founded": "str",
+  "hq?": {
+   "$doc": "The base its headquarters is in: a place. A force names this, `hq_in`, or both.",
+   "$type": "id:place"
+  },
+  "hq_in?": {
+   "$doc": "The district, city or state its headquarters is in, where it names no base.",
+   "$type": "id:division"
+  },
+  "zone?": "id:division[]",
+  "garrisons?": "id:place[]",
+  "strength": "int",
+  "equipment": "text",
+  "commander": "@Seat",
+  "offices": "@Seat[]",
+  "motto": "text",
+  "titles?": "text[]",
+  "honours?": "@Honour[]",
+  "ranks?": "text[]",
+  "uniform?": {
+   "zh": "str",
+   "en": "str",
+   "prompt": "str"
+  },
+  "colour?": "color",
+  "aliases?": {
+   "zh?": "str[]",
+   "en?": "str[]"
+  }
+ },
+ "PersonFacts": {
+  "$doc": "A person's card as written (world/people/cards), carried onto their card.",
+  "monarch?": "bool",
+  "sex": "#sex",
+  "born": {
+   "date": "str",
+   "place?": "id:division|place"
+  },
+  "died?": {
+   "date": "str",
+   "place": "id:division|place",
+   "burial": "text"
+  },
+  "ethnicity": "text",
+  "language?": "text",
+  "religion?": "text",
+  "rank?": "text",
+  "clergy?": "text",
+  "titles?": "text[]",
+  "posts?": {
+   "$doc": "M311: each post names the body it is held in; `also` the other cards it seats them on; `until` closes it.",
+   "$list": {
+    "zh": "str",
+    "en": "str",
+    "body": "id:division|bloc|party|organization|force",
+    "also?": "id[]",
+    "since": "str",
+    "until?": "str"
+   }
+  },
+  "career": {
+   "$list": {
+    "zh": "str",
+    "en": "str",
+    "when": "str"
+   }
+  },
+  "party?": "text",
+  "faction?": "text",
+  "honours?": "@Honour[]"
+ },
+ "OrderFacts": {
+  "$doc": "An order's facts as written.",
+  "precedence": "int",
+  "established?": "int",
+  "grades?": "text[]",
+  "awarded_for": "text",
+  "design": "text",
+  "ribbon": {
+   "$list": {
+    "color": "color",
+    "w": "num"
+   }
+  }
+ },
+ "ConflictFacts": {
+  "$doc": "A conflict's facts as written.",
+  "status": "#war_status",
+  "start": "str",
+  "end?": "str",
+  "places": "id:division[]",
+  "sides": {
+   "$list": {
+    "names": "text",
+    "role": "text",
+    "states?": "id:division[]",
+    "forces?": "id:force[]",
+    "commanders?": "id:person[]"
+   }
+  },
+  "cause": "text",
+  "result": "text",
+  "casualties": "text",
+  "refugees?": "text",
+  "terms?": "text",
+  "aliases?": {
+   "zh?": "str[]",
+   "en?": "str[]"
+  }
+ },
+ "SeatWritten": {
+  "$doc": "A seat as a source record may write it: the name may be left out, and the build then draws one.",
+  "title": "text",
+  "name?": "@Holder"
+ },
+ "NationWritten": {
+  "$doc": "A state's card block as its record writes it: the executive and judiciary in the record's own short form, which the build turns into `government`.",
+  "$extends": "@NationFacts",
+  "executive?": {
+   "$union": [
+    "@NoBranch",
+    {
+     "names": "text",
+     "notes": "text",
+     "head?": "@SeatWritten",
+     "deputy?": "@SeatWritten",
+     "ministries": "text[]"
+    }
+   ]
+  },
+  "judiciary?": {
+   "$union": [
+    "@NoBranch",
+    {
+     "names": "text",
+     "title": "text",
+     "law": "text",
+     "notes": "text",
+     "judges": "int"
+    }
+   ]
+  },
+  "legislature?": {
+   "$union": [
+    {
+     "$extends": "@FixedLegislature",
+     "chambers?": {
+      "$list": {
+       "$extends": "@FixedChamber",
+       "groups?": "@Group[]"
+      }
+     }
+    },
+    "@NoBranch"
+   ]
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "kind": "force",
+ "name": {
+  "zh": "部队",
+  "en": "Force"
+ },
+ "doc": "An armed force (M229): a state's armed forces (level 0), a service or independent force (1), a command, district, theatre or fleet (2), down to its regiments. Written in world/military, built by pipeline/atlas/military.py.",
+ "type": {
+  "field": "subtype",
+  "enum": "force_type",
+  "named_by": "type"
+ },
+ "belongs": {
+  "how": "anchored",
+  "by": "state",
+  "declared": true,
+  "stated": true
+ },
+ "pictures": {
+  "image": "the build's insignia step"
+ },
+ "fields": {
+  "subtype": "#force_type",
+  "status": "#card_status",
+  "notes": "text",
+  "state": {
+   "$doc": "The state it serves, as its record names it.",
+   "$sealed": "stateOf, ownState",
+   "$type": "id:division"
+  },
+  "ancestors": {
+   "$sealed": "lineage, ancestorsOf, isWithin, nearestAbove",
+   "$type": "id:division[]"
+  },
+  "bbox": "@BBox",
+  "center": "@LngLat",
+  "image": {
+   "$doc": "Its insignia, a file under public/: the build draws it for every force, so it is always there.",
+   "$sealed": "markOf, pictureOf",
+   "$type": "str"
+  },
+  "flag?": {
+   "$doc": "Its own flag, where its record gives one.",
+   "$sealed": "flagOf, markOf",
+   "$type": "@Flag"
+  },
+  "force": {
+   "$extends": "@ForceFacts",
+   "type": "#force_type",
+   "level": "int",
+   "parent": {
+    "$doc": "The force directly above it; null for a state's armed forces and independent forces.",
+    "$type": "id:force | null"
+   },
+   "children": "id:force[]"
+  }
+ },
+ "seats": [
+  {
+   "at": "force.commander.name",
+   "role": "commander",
+   "holder": "card"
+  },
+  {
+   "at": "force.offices[].name",
+   "role": "staff",
+   "holder": "card"
+  }
+ ],
+ "source": {
+  "$doc": "A force's record (world/military/*.yaml).",
+  "$extends": "@ForceFacts",
+  "id": "str",
+  "state": "id:division",
+  "parent?": "id:force",
+  "type": "#force_type",
+  "names": "@Names",
+  "notes": "text",
+  "flag?": "@Flag"
+ }
+}

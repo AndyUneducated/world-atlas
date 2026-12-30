@@ -1,8 +1,7 @@
 import { useId } from "react";
 import { cityFlag } from "../lib/cityFlags";
-import { TERRITORY_COLOR } from "../lib/emblems";
 import { FLAGS } from "../lib/flags";
-import { NATION_FLAGS, type NationFlag } from "../lib/nationFlags";
+import { isFlagDesign, NATION_FLAGS, type NationFlag } from "../lib/nationFlags";
 import { flagOf, parentOf } from "../lib/read";
 import type { Entity } from "../lib/types";
 import { useAtlas } from "../store";
@@ -25,9 +24,11 @@ export default function FlagArt({ entity, size, className }: Props & { entity: E
     return typeof above === "string" ? above : undefined;
   });
   const flag = flagOf(entity);
-  const nation = typeof flag === "string" ? NATION_FLAGS[flag] : undefined;
-  if (nation) return <NationFlagSvg flag={nation} id={id} size={size} className={className} />;
-  const art = typeof flag === "string" ? FLAGS[flag]?.(id) : flag ? cityFlag(flag, id, entity.names, territoryFlag) : null;
+  if (flag === undefined) throw new Error(`${entity.id}: has no flag to draw`);
+  // a design drawn one by one (a state's in its own proportions, a territory's on the 60×40 box), or a layout with its
+  // tinctures: each name is one the cards' definition lists, and the tables of drawings are typed by those lists (M313)
+  if (typeof flag === "string" && isFlagDesign(flag)) return <NationFlagSvg flag={NATION_FLAGS[flag]} id={id} size={size} className={className} />;
+  const art = typeof flag === "string" ? FLAGS[flag](id) : cityFlag(flag, id, entity.names, territoryFlag);
   return (
     <svg viewBox="-1 -1 62 42" width={size} height={(size * 2) / 3} className={className} role="img" aria-hidden>
       <defs>
@@ -42,7 +43,7 @@ export default function FlagArt({ entity, size, className }: Props & { entity: E
         </linearGradient>
       </defs>
       <g clipPath={`url(#${id}-flag)`}>
-        {art ?? <rect width="60" height="40" fill={TERRITORY_COLOR} />}
+        {art}
         <rect width="60" height="40" fill={`url(#${id}-cloth)`} />
       </g>
       <rect width="60" height="40" rx="2.2" fill="none" stroke="#000" strokeOpacity="0.22" strokeWidth="0.8" />

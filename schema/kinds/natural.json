@@ -1,0 +1,65 @@
+{
+ "kind": "natural",
+ "name": {
+  "zh": "自然地物",
+  "en": "Natural feature"
+ },
+ "doc": "A natural feature: written in world/features, drawn and measured by the region build.",
+ "type": {
+  "field": "subtype",
+  "enum": "natural_type",
+  "named_by": "type"
+ },
+ "belongs": {
+  "how": "located",
+  "stated": false
+ },
+ "pictures": {},
+ "inputs": {
+  "detect": "How the region build finds the feature on the generated land."
+ },
+ "fields": {
+  "subtype": "#natural_type",
+  "status": "#card_status",
+  "notes": "text",
+  "source": "str",
+  "bbox": "@BBox",
+  "center": "@LngLat",
+  "ancestors?": {
+   "$doc": "What it lies under, nearest first; an island that is a region's root lies under nothing.",
+   "$sealed": "lineage, ancestorsOf, isWithin, nearestAbove",
+   "$type": "id:division|natural[]"
+  },
+  "state?": {
+   "$sealed": "stateOf, ownState",
+   "$type": "id:division"
+  },
+  "spans?": {
+   "$doc": "The states it crosses, where it crosses several of an island, by their share of it; it then has no `state`.",
+   "$sealed": "whereOf, spansOf",
+   "$type": "id:division[]"
+  },
+  "stats": {
+   "area_km2_mapped?": "num",
+   "elev_max_m?": "num",
+   "elev_mean_m?": "num",
+   "elev_center_m?": "num",
+   "length_km?": "num",
+   "width_km?": "num",
+   "drainage_km2?": "num",
+   "islands?": "int",
+   "elevation_m?": "num",
+   "prominence_m?": "num"
+  },
+  "islands?": {
+   "$doc": "An archipelago: its islands.",
+   "$type": "id:natural[]"
+  },
+  "wonder?": "@Wonder",
+  "image?": {
+   "$doc": "A wonder's painting.",
+   "$sealed": "markOf, pictureOf",
+   "$type": "str"
+  }
+ }
+}

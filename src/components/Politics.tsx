@@ -7,22 +7,24 @@ import {
   governmentSeats,
   majority,
   PARTY_AXES,
-  SYSTEM_NAMES,
   systemText,
 } from "../lib/politics";
 import type {
   AtlasData,
+  CardOf,
   Chamber,
-  ChamberBasis,
+  Court,
   Entity,
   FixedChamber,
   FixedLegislature,
   Lang,
   Legislature,
   Localized,
-  Officeholder,
+  NamedSeat,
+  PartyStanding,
   Seating,
 } from "../lib/types";
+import { CHAMBER_BASIS, ELECTORAL_SYSTEM, PARTY_STANDING } from "../lib/schema/tables.gen";
 import { useAtlas } from "../store";
 import {
   EntityLink,
@@ -33,9 +35,9 @@ import {
   Sub,
   useCardOpen,
 } from "./CardParts";
-import { Emblem } from "./Emblem";
+import { Emblem, FlagOrDot } from "./Emblem";
 import { LinkedText } from "./LinkedText";
-import { PersonList, PersonName } from "./Person";
+import { PersonList, PersonName, seatRow } from "./Seat";
 import { Hemicycle } from "./Hemicycle";
 import {
   DepartmentsSection,
@@ -43,13 +45,18 @@ import {
   OfficesHeldSection,
   OrgansSection,
 } from "./PartyOrg";
-import { accentColor, formatNumber, formatQuantity, hasFlag, parentOf, stateOf } from "../lib/read";
+import { accentColor, formatNumber, formatQuantity, hasFlag, isA, parentOf, stateOf } from "../lib/read";
 import { useAccent } from "./EntityMark";
 
 const COUNCILS_SHOWN = 6;
 /** Parties with no seat are listed one by one from this share of the vote (%); the rest share a line. */
 const MINOR_VOTE = 3;
 const pct = (v: number, lang: Lang) => formatQuantity(v, "percent", lang);
+
+/** A card that may be a state: a division, or a bloc that is a union of states. */
+type Polity = CardOf<"division"> | CardOf<"bloc">;
+const nationOf = (e: Entity | undefined) =>
+  isA(e, "division") || isA(e, "bloc") ? e.nation : undefined;
 
 function PartyChip({ party, lang }: { party: Entity; lang: Lang }) {
   const select = useAtlas((s) => s.select);
@@ -96,7 +103,7 @@ function Tag({
 }
 
 /** Standings in the order the parties of a place are listed, those in power first. */
-const STANDING_ORDER: NonNullable<Entity["standing"]>[] = [
+const STANDING_ORDER: PartyStanding[] = [
   "lead",
   "coalition",
   "majority",
@@ -106,7 +113,7 @@ const STANDING_ORDER: NonNullable<Entity["standing"]>[] = [
   "illegal",
 ];
 const STANDING_TONES: Partial<
-  Record<NonNullable<Entity["standing"]>, "gov" | "mayor" | "plain">
+  Record<PartyStanding, "gov" | "mayor" | "plain">
 > = { lead: "gov", coalition: "gov", allied: "gov", majority: "gov" };
 
 /** Every party of a country, territory or state, with where it stands there, folded until opened: the
@@ -118,14 +125,14 @@ export function PartiesSection({
   lang,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: Polity;
   lang: Lang;
 }) {
   const select = useAtlas((s) => s.select);
   const [open, setOpen] = useCardOpen("parties");
-  const L = entity.legislature;
+  const L = entity.kind === "division" ? entity.legislature : undefined;
   const parties = Object.values(data.entities).filter(
-    (p) => p.kind === "party" && p.territories?.includes(entity.id),
+    (p): p is CardOf<"party"> => p.kind === "party" && p.territories.includes(entity.id),
   );
   const groups =
     entity.nation?.legislature && "groups" in entity.nation.legislature
@@ -133,11 +140,11 @@ export function PartiesSection({
       : [];
   type Row = {
     key: string;
-    party?: Entity;
+    party?: CardOf<"party">;
     name: string;
     color: string;
     family?: string;
-    standing?: NonNullable<Entity["standing"]>;
+    standing?: PartyStanding;
     seats: number;
   };
   let rows: Row[];
@@ -146,9 +153,8 @@ export function PartiesSection({
       const won =
         L?.parties.find((x) => x.id === p.id)?.seats ??
         p.seats
-          ?.filter((x) => x.at === entity.id)
-          .reduce((a, x) => a + x.seats, 0) ??
-        0;
+          .filter((x) => x.at === entity.id)
+          .reduce((a, x) => a + x.seats, 0);
       const standing: Row["standing"] = L
         ? L.head.party === p.id
           ? "lead"
@@ -163,7 +169,7 @@ export function PartiesSection({
         party: p,
         name: displayName(p, lang),
         color: accentColor(data, p),
-        family: p.family?.[lang],
+        family: p.family[lang],
         standing,
         seats: won,
       };
@@ -209,7 +215,7 @@ export function PartiesSection({
                   <span className="text-ink">{r.name}</span>
                   {r.standing && (
                     <Tag tone={STANDING_TONES[r.standing] ?? "plain"}>
-                      {t(STANDING_KEYS[r.standing], lang)}
+                      {PARTY_STANDING[r.standing][lang]}
                     </Tag>
                   )}
                   {r.family && (
@@ -244,24 +250,12 @@ export function PartiesSection({
   );
 }
 
-/** How a further chamber is filled (M181). */
-const BASIS_NAMES: Record<ChamberBasis, Localized> = {
-  elected: { zh: "选举产生", en: "Elected" },
-  delegated: { zh: "各单位派代表", en: "Delegated by the units" },
-  appointed: { zh: "任命", en: "Appointed" },
-  hereditary: { zh: "世袭", en: "Hereditary" },
-  ex_officio: { zh: "当然议员", en: "Ex officio" },
-  sortition: { zh: "抽签产生", en: "Chosen by lot" },
-  corporate: { zh: "按行业和团体选出", en: "Chosen by trades and bodies" },
-  mixed: { zh: "多种方式产生", en: "Filled several ways" },
-};
-
 /** A chamber of fixed seats: its seating, its groups and, for a further chamber, how it is filled and what it may do. */
 function FixedChamberView({
   leg,
   lang,
 }: {
-  leg: FixedChamber;
+  leg: FixedChamber | FixedLegislature;
   lang: Lang;
 }) {
   const select = useAtlas((s) => s.select);
@@ -280,7 +274,7 @@ function FixedChamberView({
       <BodyName
         name={leg.names[lang]}
         sub={[
-          leg.basis && BASIS_NAMES[leg.basis][lang],
+          "basis" in leg && CHAMBER_BASIS[leg.basis][lang],
           `${leg.seats} ${t("seatsUnit", lang)}`,
         ]
           .filter(Boolean)
@@ -329,7 +323,7 @@ function FixedChamberView({
           {leg.powers[lang]}
         </p>
       )}
-      {(leg.notes || !leg.basis) && (
+      {(leg.notes || !("basis" in leg)) && (
         <p className="mt-2.5 text-[12px] text-faint">
           {leg.notes?.[lang] ?? t("fixedSeats", lang)}
         </p>
@@ -480,12 +474,15 @@ function ChamberView({
   const [hover, setHover] = useState<string | null>(null);
   const seats = useMemo(
     () =>
-      chamber.parties.map((p) => ({
-        id: p.id,
-        seats: p.seats,
-        color: data.entities[p.id] && accentColor(data, data.entities[p.id]),
-        order: data.entities[p.id]?.spectrum ?? 0,
-      })),
+      chamber.parties.map((p) => {
+        const party = data.entities[p.id];
+        return {
+          id: p.id,
+          seats: p.seats,
+          color: party && accentColor(data, party),
+          order: isA(party, "party") ? party.spectrum : 0,
+        };
+      }),
     [data, chamber],
   );
   const listed = chamber.parties.filter((p) => p.seats || p.vote >= MINOR_VOTE);
@@ -721,12 +718,7 @@ export function CourtBody({
   court,
   lang,
 }: {
-  court: Officeholder & {
-    names: Localized;
-    judges: Localized[];
-    law?: Localized;
-    notes?: Localized;
-  };
+  court: Court;
   lang: Lang;
 }) {
   return (
@@ -741,10 +733,8 @@ export function CourtBody({
       />
       <Rows
         rows={[
-          ...(court.law
-            ? [[t("legalSystem", lang), court.law[lang]] as [string, ReactNode]]
-            : []),
-          [court.title[lang], <PersonName name={court.name} lang={lang} />],
+          [t("legalSystem", lang), court.law[lang]],
+          seatRow(court, lang),
           ...(court.judges.length
             ? [
                 [
@@ -854,7 +844,7 @@ export function OfficeRows({
   list,
   lang,
 }: {
-  list: (Officeholder & { names: Localized })[];
+  list: NamedSeat[];
   lang: Lang;
 }) {
   return (
@@ -879,7 +869,7 @@ export function LegislatureSection({
   lang,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: CardOf<"division">;
   lang: Lang;
 }) {
   const L = entity.legislature;
@@ -911,9 +901,7 @@ export function LegislatureSection({
               : []),
             holderRow(data, L.head.title, L.head, lang),
             ...runoffRow(data, L.head, lang),
-            ...(L.deputy
-              ? [holderRow(data, L.deputy.title, L.deputy, lang)]
-              : []),
+            holderRow(data, L.deputy.title, L.deputy, lang),
           ]}
         />
         <Cabinet data={data} L={L} lang={lang} />
@@ -921,7 +909,7 @@ export function LegislatureSection({
       <Branch label={t("legislature", lang)}>
         <BodyName
           name={L.names[lang]}
-          sub={`${SYSTEM_NAMES[L.system][lang]} · ${L.seats} ${t("seatsUnit", lang)}`}
+          sub={`${ELECTORAL_SYSTEM[L.system][lang]} · ${L.seats} ${t("seatsUnit", lang)}`}
         />
         <ChamberView
           data={data}
@@ -934,22 +922,15 @@ export function LegislatureSection({
           <Rows
             rows={[
               speakerRow,
-              ...(L.deputy_speakers ?? []).map((d) =>
+              ...L.deputy_speakers.map((d) =>
                 holderRow(data, d.title, d, lang),
               ),
-              ...(L.opposition
-                ? [
-                    holderRow(
-                      data,
-                      L.opposition.title ?? {
-                        zh: t("oppositionLeader", "zh"),
-                        en: t("oppositionLeader", "en"),
-                      },
-                      L.opposition,
-                      lang,
-                    ),
-                  ]
-                : []),
+              holderRow(
+                data,
+                L.opposition.title,
+                L.opposition,
+                lang,
+              ),
               ...majorityRows,
               [t("turnout", lang), pct(L.turnout, lang)],
               ...(L.overhang
@@ -967,7 +948,7 @@ export function LegislatureSection({
           <div className="mt-5">
             <BodyName
               name={L.upper.names[lang]}
-              sub={`${SYSTEM_NAMES[L.system][lang]} · ${L.upper.seats} ${t("seatsUnit", lang)}`}
+              sub={`${ELECTORAL_SYSTEM[L.system][lang]} · ${L.upper.seats} ${t("seatsUnit", lang)}`}
             />
             <ChamberView
               data={data}
@@ -998,7 +979,7 @@ export function LegislatureSection({
       <Branch label={t("judiciary", lang)}>
         <CourtBody court={L.court} lang={lang} />
       </Branch>
-      {L.agencies?.length ? (
+      {L.agencies.length ? (
         <Branch label={t("agencies", lang)}>
           <OfficeRows list={L.agencies} lang={lang} />
         </Branch>
@@ -1019,7 +1000,7 @@ export function CouncilSection({
   lang,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: CardOf<"division">;
   lang: Lang;
 }) {
   const c = entity.council;
@@ -1028,7 +1009,7 @@ export function CouncilSection({
     return (
       <Section title={t("politicsTitle", lang)} flat>
         <Branch label={t("executive", lang)}>
-          <Rows rows={[[c.head.title[lang], <PersonName name={c.head.name} lang={lang} />]]} />
+          <Rows rows={[seatRow(c.head, lang)]} />
         </Branch>
         <Branch label={t("cityBody", lang)}>
           <BodyName
@@ -1094,20 +1075,20 @@ export function ElectionSection({
   lang,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: CardOf<"division">;
   lang: Lang;
 }) {
   const select = useAtlas((s) => s.select);
   const E = entity.election;
   const city = parentOf(data, entity);
   // a district of a city whose council is appointed holds no election: say who runs it instead (M273)
-  if (!E && entity.subtype === "borough" && city?.council && "appointed" in city.council)
+  if (!E && entity.subtype === "borough" && isA(city, "division") && city.council && "appointed" in city.council)
     return (
       <Section title={t("politicsTitle", lang)}>
         <Rows
           rows={[
             [city.council.names[lang], <EntityLink key="city" data={data} id={city.id} lang={lang} />],
-            [city.council.head.title[lang], <PersonName key="head" name={city.council.head.name} lang={lang} />],
+            seatRow(city.council.head, lang),
           ]}
         />
         <p className="mt-2 text-[12px] text-muted">{t("noElection", lang)}</p>
@@ -1115,7 +1096,7 @@ export function ElectionSection({
     );
   if (!E?.vote.length) return null;
   const max = E.vote[0].vote;
-  const national = parentOf(data, entity)?.subtype === "country";
+  const national = isA(city, "division", "country");
   return (
     <Section
       title={t(E.council ? "councilElectionTitle" : national ? "nationalElectionTitle" : "electionTitle", lang)}
@@ -1222,8 +1203,8 @@ function SeatRow({
   label,
   lang,
 }: {
-  party: Entity;
-  at: Entity;
+  party: CardOf<"party">;
+  at: Polity;
   seats: number;
   of: number;
   vote?: number;
@@ -1233,14 +1214,15 @@ function SeatRow({
 }) {
   const color = useAccent(party);
   const select = useAtlas((s) => s.select);
+  const L = at.kind === "division" ? at.legislature : undefined;
+  const council = at.kind === "division" ? at.council : undefined;
   const chamber =
-    at.legislature ??
-    (at.council && !("appointed" in at.council) ? at.council : undefined);
-  const seating = upper ? at.legislature?.upper : chamber;
+    L ?? (council && !("appointed" in council) ? council : undefined);
+  const seating = upper ? L?.upper : chamber;
   const gov = seating?.government.includes(party.id);
   const head =
     !upper &&
-    (!at.legislature || chamber?.elected) &&
+    (!L || chamber?.elected) &&
     chamber?.head.party === party.id;
   return (
     <li>
@@ -1249,11 +1231,7 @@ function SeatRow({
         className="group w-full rounded-lg px-2 py-1.5 text-left hover:bg-hover"
       >
         <span className="flex items-center gap-2 text-[13px]">
-          {hasFlag(at) ? (
-            <Emblem entity={at} size={20} className="shrink-0" />
-          ) : (
-            <span className="size-2 shrink-0 rounded-full bg-faint" />
-          )}
+          <FlagOrDot entity={at} size={20} className="shrink-0" />
           <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
             <span className="text-ink">
               {shortName(at, lang)}
@@ -1328,11 +1306,11 @@ function Chips({
 
 /** The party's role in a territory: premier, leader of the opposition, or simply its leader there. */
 function branchRole(at: Entity, party: string, lang: Lang): string | null {
-  const L = at.legislature;
+  const L = at.kind === "division" ? at.legislature : undefined;
   if (!L) return null;
   if (L.head.party === party) return L.head.title[lang];
-  if (L.opposition?.party === party)
-    return L.opposition.title?.[lang] ?? t("oppositionLeader", lang);
+  if (L.opposition.party === party)
+    return L.opposition.title[lang];
   return null;
 }
 
@@ -1348,39 +1326,41 @@ export function PartySections({
   part,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: CardOf<"party">;
   lang: Lang;
   part?: PartyPart;
 }) {
   const select = useAtlas((s) => s.select);
   const [allCouncils, setAllCouncils] = useCardOpen("councils");
-  if (entity.kind !== "party") return null;
   const show = (p: PartyPart) => !part || part === p;
   const color = accentColor(data, entity);
-  const held = entity.seats ?? [];
-  const national = (entity.territories ?? []).some(
-    (id) => data.entities[id]?.subtype === "country",
+  const held = entity.seats;
+  const national = entity.territories.some((id) =>
+    isA(data.entities[id], "division", "country"),
   );
   const units = held
     .filter(
       (s) =>
-        data.entities[s.at]?.subtype === "dependency" &&
-        !entity.territories?.includes(s.at),
+        isA(data.entities[s.at], "division", "dependency") &&
+        !entity.territories.includes(s.at),
     )
     .sort((a, b) => b.seats / b.of - a.seats / a.of);
   const councils = held
-    .filter((s) => data.entities[s.at]?.subtype === "locality")
+    .filter((s) => isA(data.entities[s.at], "division", "locality"))
     .sort((a, b) => b.seats / b.of - a.seats / a.of);
   const allies = (entity.allies ?? [])
     .map((id) => data.entities[id])
     .filter(Boolean);
-  const org = entity.organisation ?? {};
+  const org = entity.organisation;
   const backers = (entity.backers ?? [])
     .map((id) => data.entities[id])
     .filter(Boolean);
   const home = stateOf(data, entity);
-  const hq = entity.hq ? data.entities[entity.hq] : undefined;
-  const heads = entity.leadership?.orgs ?? [];
+  // its state is a member of a union of states (a bloc that is itself a state)
+  const union = nationOf(home)?.bloc;
+  const inUnion = !!union && !!nationOf(data.entities[union]);
+  const hq = data.entities[entity.hq_in];
+  const heads = entity.leadership.orgs;
   const withHead = (name: Localized): ReactNode => {
     const h =
       heads.find((x) => x.org.zh === name.zh) ??
@@ -1433,7 +1413,7 @@ export function PartySections({
                     [
                       t("partyStanding", lang),
                       <span className="font-medium">
-                        {t(STANDING_KEYS[entity.standing], lang)}
+                        {PARTY_STANDING[entity.standing][lang]}
                         {home && (
                           <span className="font-normal text-muted">
                             {" "}
@@ -1450,13 +1430,13 @@ export function PartySections({
                     ] as [string, ReactNode],
                   ]
                 : []),
-              ...((entity.territories?.length ?? 0) > 1
+              ...(entity.territories.length > 1
                 ? [
                     [
                       t("partyActiveIn", lang),
                       <span className="flex flex-wrap gap-x-2.5 gap-y-1">
-                        {entity
-                          .territories!.map((id) => data.entities[id])
+                        {entity.territories
+                          .map((id) => data.entities[id])
                           .filter(Boolean)
                           .map((e) => (
                             <button
@@ -1479,22 +1459,8 @@ export function PartySections({
                     ],
                   ]
                 : []),
-              ...(entity.leader
-                ? [
-                    [
-                      entity.leader_title?.[lang] ?? t("partyLeader", lang),
-                      <PersonName name={entity.leader} lang={lang} />,
-                    ] as [string, ReactNode],
-                  ]
-                : []),
-              ...(entity.second
-                ? [
-                    [entity.second.title[lang], <PersonName name={entity.second.name} lang={lang} />] as [
-                      string,
-                      ReactNode,
-                    ],
-                  ]
-                : []),
+              seatRow(entity.leader, lang),
+              ...(entity.second ? [seatRow(entity.second, lang)] : []),
               ...(hq && part !== "profile"
                 ? [
                     [
@@ -1522,7 +1488,7 @@ export function PartySections({
                 : []),
             ]}
           />
-          {entity.ideology?.length ? (
+          {entity.ideology.length ? (
             <Sub label={t("ideology", lang)}>
               <Chips items={entity.ideology} color={color} lang={lang} />
             </Sub>
@@ -1560,39 +1526,35 @@ export function PartySections({
           />
         </Section>
       ) : null}
-      {show("positions") && (entity.axes || entity.spectrum !== undefined) && (
+      {show("positions") && (
         <Section title={t("positions", lang)}>
           <div className="space-y-2.5">
-            {entity.spectrum !== undefined && (
-              <Scale
-                label={t("spectrumLabel", lang)}
-                value={entity.spectrum}
-                min={-3}
-                max={3}
-                poles={[t("spectrumLeft", lang), t("spectrumRight", lang)]}
-                color={color}
-              />
-            )}
-            {entity.axes &&
-              PARTY_AXES.map((k) => {
-                const [label, lo, hi] = AXIS_KEYS[k];
-                return (
-                  <Scale
-                    key={k}
-                    label={t(label, lang)}
-                    value={entity.axes![k]}
-                    min={0}
-                    max={10}
-                    poles={[t(lo, lang), t(hi, lang)]}
-                    color={color}
-                  />
-                );
-              })}
+            <Scale
+              label={t("spectrumLabel", lang)}
+              value={entity.spectrum}
+              min={-3}
+              max={3}
+              poles={[t("spectrumLeft", lang), t("spectrumRight", lang)]}
+              color={color}
+            />
+            {PARTY_AXES.map((k) => {
+              const [label, lo, hi] = AXIS_KEYS[k];
+              return (
+                <Scale
+                  key={k}
+                  label={t(label, lang)}
+                  value={entity.axes[k]}
+                  min={0}
+                  max={10}
+                  poles={[t(lo, lang), t(hi, lang)]}
+                  color={color}
+                />
+              );
+            })}
           </div>
         </Section>
       )}
       {show("positions") &&
-        entity.base &&
         (entity.base.strong.length > 0 || entity.base.weak.length > 0) && (
           <Section title={t("voters", lang)}>
             {entity.base.strong.length > 0 && (
@@ -1607,7 +1569,7 @@ export function PartySections({
             )}
           </Section>
         )}
-      {show("positions") && entity.policies?.length ? (
+      {show("positions") && entity.policies.length ? (
         <Section title={t("policies", lang)}>
           <ul className="space-y-2">
             {entity.policies.map((p) => (
@@ -1633,14 +1595,14 @@ export function PartySections({
         </Section>
       )}
       {show("positions") && entity.secession && (
-        <Section title={t(data.entities[home?.nation?.bloc ?? ""]?.nation ? "stayOrLeave" : "secession", lang)}>
+        <Section title={t(inUnion ? "stayOrLeave" : "secession", lang)}>
           <p className="text-[13px] leading-relaxed text-ink">
             {entity.secession[lang]}
           </p>
         </Section>
       )}
       {show("organisation") && <OrgansSection entity={entity} lang={lang} />}
-      {show("organisation") && entity.leadership?.core.length ? (
+      {show("organisation") && entity.leadership.core.length ? (
         <LeadershipSection posts={entity.leadership.core} lang={lang} />
       ) : null}
       {show("organisation") && (
@@ -1651,7 +1613,7 @@ export function PartySections({
           <Rows rows={orgRows} />
         </Section>
       )}
-      {show("organisation") && entity.factions?.length ? (
+      {show("organisation") && entity.factions.length ? (
         <Section title={t("factions", lang)}>
           <ul className="space-y-3">
             {entity.factions.map((f) => (
@@ -1673,10 +1635,10 @@ export function PartySections({
           </ul>
         </Section>
       ) : null}
-      {show("organisation") && (entity.branches?.length ?? 0) > 1 && (
+      {show("organisation") && entity.branches.length > 1 && (
         <Section title={t("branches", lang)}>
           <ul className="-mx-2">
-            {entity.branches!.map((b) => {
+            {entity.branches.map((b) => {
               const at = data.entities[b.at];
               if (!at) return null;
               const role = branchRole(at, entity.id, lang);
@@ -1703,10 +1665,10 @@ export function PartySections({
         <Section>
           <Sub label={t(national ? "nationalSeats" : "territorialSeats", lang)}>
             <ul className="-mx-2">
-              {(entity.territories ?? []).map((tid) => {
+              {entity.territories.map((tid) => {
                 const at = data.entities[tid];
-                const L = at?.legislature;
-                if (!at) return null;
+                if (!isA(at, "division") && !isA(at, "bloc")) return null;
+                const L = at.kind === "division" ? at.legislature : undefined;
                 const fixed =
                   at.nation?.legislature && "groups" in at.nation.legislature
                     ? at.nation.legislature
@@ -1781,16 +1743,19 @@ export function PartySections({
           {units.length > 0 && (
             <Sub label={`${t("unitSeats", lang)} · ${units.length}`}>
               <ul className="-mx-2">
-                {units.map((s) => (
-                  <SeatRow
-                    key={s.at}
-                    party={entity}
-                    at={data.entities[s.at]}
-                    seats={s.seats}
-                    of={s.of}
-                    lang={lang}
-                  />
-                ))}
+                {units.map((s) => {
+                  const at = data.entities[s.at];
+                  return isA(at, "division") ? (
+                    <SeatRow
+                      key={s.at}
+                      party={entity}
+                      at={at}
+                      seats={s.seats}
+                      of={s.of}
+                      lang={lang}
+                    />
+                  ) : null;
+                })}
               </ul>
             </Sub>
           )}
@@ -1804,7 +1769,7 @@ export function PartySections({
                       : councils.slice(0, COUNCILS_SHOWN)
                     ).map((s) => {
                       const at = data.entities[s.at];
-                      return at ? (
+                      return isA(at, "division") ? (
                         <SeatRow
                           key={s.at}
                           party={entity}
@@ -1883,11 +1848,7 @@ function EntityGrid({
               onClick={() => select(a.id)}
               className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] text-ink hover:bg-hover"
             >
-              {hasFlag(a) ? (
-                <Emblem entity={a} size={22} className="shrink-0" />
-              ) : (
-                <span className="size-2 shrink-0 rounded-full bg-faint" />
-              )}
+              <FlagOrDot entity={a} size={22} className="shrink-0" />
               <span className="min-w-0 break-words leading-snug">
                 {shortName(a, lang)}
               </span>
@@ -1899,18 +1860,6 @@ function EntityGrid({
   );
 }
 
-export const STANDING_KEYS: Record<
-  NonNullable<Entity["standing"]>,
-  StringKey
-> = {
-  lead: "standingLead",
-  coalition: "standingLead",
-  majority: "standingLead",
-  allied: "standingAllied",
-  opposition: "standingOpposition",
-  extra: "standingExtra",
-  illegal: "standingIllegal",
-};
 const TREND_KEYS: StringKey[] = ["trendEarlier", "trendLast", "trendNow"];
 
 /** The party's vote at home over the last elections, oldest first, the latest in full colour. */

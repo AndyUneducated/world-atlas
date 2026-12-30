@@ -9,6 +9,8 @@ this machine (pipeline/tools/paintings.py)."""
 from __future__ import annotations
 
 import re
+
+from . import schema
 from pathlib import Path
 
 import yaml
@@ -17,12 +19,10 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "world" / "conflicts.yaml"
 IMAGES = ROOT / "public" / "conflicts"
 ID = re.compile(r"^cfl_[0-9a-hjkmnp-tv-z]{6}$")
-STATUS = ("active", "ceasefire", "frozen", "dispute", "ended")  # dispute: a quarrel between states without war
+STATUS = schema.values("war_status")  # dispute: a quarrel between states without war
 YEAR = re.compile(r"^\d{4}(\.(0[1-9]|1[0-2]))?$")
 TEXTS = ("notes", "cause", "result", "casualties")  # required
 OPTIONAL = ("refugees", "terms")
-KEYS = ("id", "names", "aliases", "status", "start", "end", "places", "sides", "painting", *TEXTS, *OPTIONAL)
-SIDE_KEYS = ("names", "states", "forces", "commanders", "role")
 
 
 def _both(t) -> bool:
@@ -54,8 +54,6 @@ def annotate(entities: dict) -> list[str]:
             errors.append(f"conflict id {cid!r} malformed or used twice")
             continue
         seen.add(cid)
-        if extra := set(c) - set(KEYS):
-            say(f"unknown keys {sorted(extra)}")
         if not _both(c.get("names")):
             say("names need zh and en")
             continue
@@ -97,8 +95,6 @@ def annotate(entities: dict) -> list[str]:
         if not sides:
             say("needs its sides")
         for i, s in enumerate(sides):
-            if extra := set(s) - set(SIDE_KEYS):
-                say(f"side {i + 1}: unknown keys {sorted(extra)}")
             if not _both(s.get("names")):
                 say(f"side {i + 1}: names need zh and en")
             sts = s.get("states") or []  # a side may be no state at all (a breakaway regime, a cartel, insurgents)
@@ -125,7 +121,7 @@ def annotate(entities: dict) -> list[str]:
         boxes = [entities[x]["bbox"] for x in [*(c.get("places") or []), *states] if (entities.get(x) or {}).get("bbox")]
         e = {"id": cid, "kind": "conflict", "subtype": c.get("status"), "status": "canon", "names": c["names"],
              "notes": c.get("notes"),
-             "conflict": {k: c[k] for k in ("status", "start", "end", "places", "sides", "cause", "result", "casualties", "refugees", "terms", "aliases") if k in c}}
+             "conflict": {k: c[k] for k in schema.shape_keys("ConflictFacts") if k in c}}  # schema/types.json ConflictFacts
         if boxes:
             e["bbox"] = [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
             e["center"] = [(e["bbox"][0] + e["bbox"][2]) / 2, (e["bbox"][1] + e["bbox"][3]) / 2]

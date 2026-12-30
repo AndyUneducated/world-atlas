@@ -6,8 +6,8 @@
 //                                                   the check failing)
 //
 // What is guaranteed, and by what:
-//   1. tsc: the sealed fields are not in the `Entity` type, so a read of one from a value typed Entity does not
-//      compile. This is the mechanism; everything below is a second net for the ways round a type.
+//   1. tsc: the sealed fields (`$sealed` in the cards' definition, schema/kinds/) are not in the generated card
+//      types, so a read of one from a value typed Entity does not compile. This is the mechanism; everything below is a second net for the ways round a type.
 //   2. this script, in every file of src/ outside the layer:
 //      - no sealed name is read as a property of anything: .name, ?.name, a quoted key;
 //      - no sealed name is destructured out of a cast (over any number of lines);
@@ -30,26 +30,30 @@
 // components to the layer.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { loadSchema, parse } from "./schema-lib.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const rules = JSON.parse(readFileSync(join(root, "src/lib/read/layer.json"), "utf8"));
 const problems = [];
 
-// 1. the list here and the fields kept out of Entity's type are the same list
-const rawSource = readFileSync(join(root, "src/lib/read/raw.ts"), "utf8");
-const block = /export interface SealedFields \{([\s\S]*?)\n\}/.exec(rawSource);
-if (!block) problems.push("src/lib/read/raw.ts: no `export interface SealedFields { … }` (renamed? update scripts/check-reading-layer.mjs)");
-const typed = new Set([...(block?.[1] ?? "").matchAll(/^  (\w+)\??:/gm)].map((m) => m[1]));
-const listed = new Set(Object.keys(rules.sealed));
-for (const f of typed) if (!listed.has(f)) problems.push(`src/lib/read/layer.json: sealed field \`${f}\` of raw.ts is not listed (add it with its reader)`);
-for (const f of listed) if (!typed.has(f)) problems.push(`src/lib/read/raw.ts: \`${f}\` is listed in layer.json but is not a field of SealedFields`);
-// and none of them is declared on Entity itself, where every component would see it again
-const types = readFileSync(join(root, "src/lib/types.ts"), "utf8");
-const entity = /export interface Entity \{([\s\S]*?)\n\}/.exec(types);
-if (!entity) problems.push("src/lib/types.ts: no `export interface Entity { … }` (renamed? update scripts/check-reading-layer.mjs)");
-for (const m of (entity?.[1] ?? "").matchAll(/^  (\w+)\??:/gm))
-  if (listed.has(m[1])) problems.push(`src/lib/types.ts: \`${m[1]}\` is declared on Entity; it has a reader (${rules.sealed[m[1]].reader}) and belongs in src/lib/read/raw.ts`);
+// 1. which fields are sealed is said by the cards' definition (`$sealed` in schema/kinds/<kind>.json, M313), from
+//    which scripts/gen-schema.mjs writes the types: a sealed field is in no card type a component sees. layer.json
+//    only lists, per field, the places where the same word is something else.
+const sealedBy = {};
+for (const d of Object.values(loadSchema().kinds))
+  for (const [k, v] of Object.entries(d.fields)) {
+    const node = parse(v);
+    if (node.sealed) sealedBy[k.replace(/\?$/, "")] = node.sealed;
+  }
+const listed = new Set(Object.keys(sealedBy));
+for (const f of Object.keys(rules.sealed)) if (!listed.has(f)) problems.push(`src/lib/read/layer.json: exceptions are listed for \`${f}\`, which no kind's definition seals (schema/kinds/: $sealed)`);
+const readerOf = (f) => sealedBy[f];
+const exceptOf = (f) => rules.sealed[f]?.except ?? {};
+// and the generated types are those the definition gives (a sealed field hand-added to a card type would show here)
+const gen = spawnSync(process.execPath, [join(root, "scripts/gen-schema.mjs"), "--check"], { encoding: "utf8" });
+if (gen.status !== 0) problems.push((gen.stderr || gen.stdout).trim().split("\n")[0]);
 
 // 2. no file outside the layer reads a sealed name, casts, or matches a ban
 const walk = (dir) =>
@@ -105,20 +109,20 @@ const bans = rules.bans.map((b) => ({ re: new RegExp(b.pattern, b.whole ? "gm" :
 let checked = 0;
 for (const path of files) {
   const rel = relative(root, path).replaceAll("\\", "/");
-  if (!given.length && rules.layer.some((p) => rel.startsWith(p))) continue;
+  if (!given.length && [...rules.layer, ...rules.generated].some((p) => rel.startsWith(p))) continue;
   checked++;
   const report = (i, line, why) => problems.push(`${rel}:${i + 1}: ${why}\n      ${line.trim().slice(0, 170)}`);
   const source = readFileSync(path, "utf8");
   const lines = source.split("\n");
   const code = uncommented(source);
   const lineOf = (at) => code.slice(0, at).split("\n").length - 1;
-  for (const m of code.matchAll(destructured)) report(lineOf(m.index), lines[lineOf(m.index)], `\`${m[1]}\` is destructured from a cast; it has a reader: ${rules.sealed[m[1]].reader} (src/lib/read)`);
+  for (const m of code.matchAll(destructured)) report(lineOf(m.index), lines[lineOf(m.index)], `\`${m[1]}\` is destructured from a cast; it has a reader: ${readerOf(m[1])} (src/lib/read)`);
   for (const m of code.matchAll(inlineType)) {
     const i = lineOf(m.index + m[0].length - 1);
     if (!given.length && rules.shapes.files.includes(rel)) continue;
     const ok = !given.length && rules.shapes.allow.find((a) => a.file === rel && lines[i].includes(a.has));
     if (ok) used.add(`shape|${ok.file}|${ok.has}`);
-    else report(i, lines[i], `an inline object type names \`${m[1]}\`, a sealed field of a card (${rules.sealed[m[1]].reader}); a shape that is no card is listed in layer.json \`shapes.allow\``);
+    else report(i, lines[i], `an inline object type names \`${m[1]}\`, a sealed field of a card (${readerOf(m[1])}); a shape that is no card is listed in layer.json \`shapes.allow\``);
   }
   for (const b of bans) if (b.whole && (given.length || !b.allow.includes(rel))) for (const m of code.matchAll(b.re)) report(lineOf(m.index), lines[lineOf(m.index)], b.why);
   code
@@ -127,10 +131,10 @@ for (const path of files) {
       const line = lines[i];
       for (const m of code.matchAll(property)) {
         const key = `${rel}: ${m[1]}`;
-        if (!given.length && rules.sealed[m[2]].except?.[key]) used.add(`${m[2]}|${key}`);
-        else report(i, line, `\`${m[2]}\` has a reader: ${rules.sealed[m[2]].reader} (src/lib/read)`);
+        if (!given.length && exceptOf(m[2])[key]) used.add(`${m[2]}|${key}`);
+        else report(i, line, `\`${m[2]}\` has a reader: ${readerOf(m[2])} (src/lib/read)`);
       }
-      for (const m of code.matchAll(quoted)) report(i, line, `\`${m[1]}\` has a reader: ${rules.sealed[m[1]].reader} (src/lib/read)`);
+      for (const m of code.matchAll(quoted)) report(i, line, `\`${m[1]}\` has a reader: ${readerOf(m[1])} (src/lib/read)`);
       if (casts.some((re) => re.test(code))) {
         const ok = !given.length && rules.casts.allow.find((a) => a.file === rel && code.includes(a.has));
         if (ok) used.add(`cast|${ok.file}|${ok.has}`);

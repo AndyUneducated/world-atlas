@@ -15,7 +15,7 @@ import os
 
 import numpy as np
 
-from . import partyorg
+from . import partyorg, schema
 from .common import largest_remainder as _hamilton, stable_seed, warn
 from .economy import rake
 from .world import World
@@ -390,7 +390,7 @@ class _People:
         self.unregistered: list[str] = []
         self.pools = model["names"]
         self.local = model.get("local_names", {})
-        self.taken = {p["leader"]["en"] for p in model["parties"]} | {leg["governor_name"]["en"] for leg in model["legislatures"].values() if "governor_name" in leg}
+        self.taken = {p["leader"]["name"]["en"] for p in model["parties"]} | {leg["governor_name"]["en"] for leg in model["legislatures"].values() if "governor_name" in leg}
         self.memo: dict[str, dict] = {}
         # M132: within one body (a state's offices, a territory's government, a city, a party) no two drawn people
         # share a family name or a given name, so that none of them look related. The names written in the data
@@ -398,9 +398,9 @@ class _People:
         self.groups: dict[str, tuple[set[str], set[str]]] = {}
         self.seeds: dict[str, list[dict]] = {}
         for p in model["parties"]:
-            self.seeds.setdefault(p["id"], []).append(p["leader"])
+            self.seeds.setdefault(p["id"], []).append(p["leader"]["name"])
             if p.get("targets"):
-                self.seeds.setdefault(max(p["targets"], key=p["targets"].get), []).append(p["leader"])
+                self.seeds.setdefault(max(p["targets"], key=p["targets"].get), []).append(p["leader"]["name"])
         for tid, leg in model["legislatures"].items():
             if "governor_name" in leg:
                 self.seeds.setdefault(tid, []).append(leg["governor_name"])
@@ -473,7 +473,7 @@ class _People:
             for a in e.get("ancestors") or []:  # nearest first
                 if a in states:
                     return a
-            if (h := e.get("home") or e.get("hq")) and h in states:
+            if (h := (e.get("state") if e.get("kind") == "party" else None) or e.get("hq_in")) and h in states:
                 return h
         return None
 
@@ -515,7 +515,7 @@ class _People:
         """The party's leader in a territory: its leader at home, where it is strongest; elsewhere the head
         of its territorial branch."""
         if tid == max(p["targets"], key=p["targets"].get):
-            return p["leader"]
+            return p["leader"]["name"]
         return self.draw(f"leader:{p['id']}:{tid}", _langs(self.entities, tid), where=tid)
 
 
@@ -536,12 +536,15 @@ def _trend(tid: str, share: dict[str, float]) -> dict[str, list[float]]:
     return {p: [round(100 * x[p], 1) for x in reversed(past)] for p in share}
 
 
+OPPOSITION_TITLE = schema.seat("division", "legislature.opposition.name")["title_default"]
+
+
 def _standing(world: World, entities: dict, pid: str, p: dict, home: str) -> str:
     """Where the party stands at home: it leads the government, sits in it, opposes it, or has no seats.
     A party of a fixed chamber leads if it is the largest group, unless it says otherwise."""
-    if p.get("based"):
+    if p.get("state") and not world.party_seated(p):
         return p["standing"]
-    if seated := p.get("seated"):
+    if seated := p.get("state"):
         groups = world.divisions[seated]["nation"]["legislature"]["groups"]
         return p.get("standing") or ("lead" if max(groups, key=lambda g: g["seats"]).get("party") == pid else "opposition")
     L = entities[home]["legislature"]
@@ -978,18 +981,18 @@ def _leadership(world: World, model: dict, entities: dict, people: "_People", pa
     for pid, p in parties.items():
         e = entities[pid]
         kind = PARTY_OFFICES[p["party_type"]]
-        home = e["home"]
+        home = e["state"]
         langs = _langs(entities, home)
         first = e.pop("_first")  # drawn as secretary:<pid>
-        avoid = {_given(p["leader"]), _given(first)}
+        avoid = {_given(p["leader"]["name"]), _given(first)}
         sits = any(entities[s["at"]].get("subtype") != "locality" for s in seats_held[pid])
-        state = p.get("seated")
+        state = p["state"] if world.party_seated(p) else None  # the state whose fixed chamber it sits in
         army = bool(state and world.divisions[state]["nation"].get("military"))
         posts: list[dict] = []
         # the state's key offices that are the party's own (马索沃利劳动党: 组织指导部部长 …), under their own names
         prefix = p["short_names"]["zh"]
         own = [o for o in entities.get(state, {}).get("offices", []) if state and o["names"]["zh"].startswith(prefix)
-               and o["name"] != p["leader"]]
+               and o["name"] != p["leader"]["name"]]
         covered = set()
         for o in own:
             unit = o["names"]["zh"][len(prefix):] + o["title"]["zh"]
@@ -1020,10 +1023,10 @@ def _leadership(world: World, model: dict, entities: dict, people: "_People", pa
             wanted += [(title, c["when"], k, c["title"]["en"]) for k in range(n)]
         # a leader who does not head the government leads the party in the legislature too
         head = entities[home].get("legislature", {}).get("head", {}).get("name")
-        leads_group = sits and not state and head != p["leader"]
+        leads_group = sits and not state and head != p["leader"]["name"]
         for i, (title, when, k, base) in enumerate(wanted):
             if leads_group and k == 0 and base in GROUP_LEADS:
-                name = p["leader"]
+                name = p["leader"]["name"]
             elif i == 0 and "second" not in e:
                 name = first
             elif when == "hidden":
@@ -1037,7 +1040,7 @@ def _leadership(world: World, model: dict, entities: dict, people: "_People", pa
         # an organisation that is also one of its state's key offices keeps that office's title and holder
         held = {o["names"]["zh"]: o for o in entities.get(state, {}).get("offices", [])} if state else {}
         # and one that is a party in its own right (马索沃利劳动党's 社会主义青年同盟) is headed by that party's leader
-        held |= {q["names"]["zh"]: {"title": entities[qid]["leader_title"], "name": q["leader"]} for qid, q in parties.items() if qid != pid}
+        held |= {q["names"]["zh"]: {"title": entities[qid]["leader"]["title"], "name": q["leader"]["name"]} for qid, q in parties.items() if qid != pid}
         heads = [{"title": held[org["zh"]]["title"], "org": org, "name": held[org["zh"]]["name"]} if org["zh"] in held else
                  {"title": {"zh": zh, "en": en}, "org": org, "name": people.draw(f"party:{pid}:org:{k}", langs, avoid, home)}
                  for k, org, (zh, en) in orgs]
@@ -1050,7 +1053,7 @@ def _organizations(world: World, model: dict, entities: dict, people: "_People")
     renames no one."""
     for o in model.get("organizations", []) or []:
         oid, based = o["id"], o["based"]
-        lead = o.get("leader")
+        lead = o.get("head")
         name = (lead or {}).get("name") or (people.draw("org:" + oid, _langs(entities, based), where=based) if lead else None)
         entities[oid] = {
             "id": oid, "kind": "organization", "subtype": o["org_type"], "status": o.get("status", "generated"),
@@ -1103,8 +1106,10 @@ def annotate(world: World, entities: dict) -> None:
             **({} if elected or "governor_name" not in leg else {"governor": {"title": leg["governor"], "name": leg["governor_name"],
                                                 **({"note": leg["governor_note"]} if "governor_note" in leg else {})}}),
             "speaker": {"title": leg["speaker"], "name": people.draw("speaker:" + tid, langs, where=tid), "party": gov[0]},
-            **({"opposition": {"name": people.leader(parties[opposition], tid), "party": opposition,
-                               **({"title": leg["minority"]} if elected else {})}} if opposition else {}),
+            # the seat's title: the territory's own word under an elected executive (its minority leader), else the
+            # seat's usual one, which its definition gives (schema/kinds/division.json seats: title_default)
+            **({"opposition": {"title": leg["minority"] if elected else dict(OPPOSITION_TITLE),
+                               "name": people.leader(parties[opposition], tid), "party": opposition}} if opposition else {}),
             "cabinet": [{"id": p, "seats": n} for p in ([gp] if elected else gov) if (n := sum(h == p for h in holder.values()))],
             "ministers": [],
             "court": {"names": leg["court"]["names"], "title": leg["court"]["title"], "name": people.draw("justice:" + tid, langs, where=tid), "judges": [],
@@ -1180,22 +1185,22 @@ def annotate(world: World, entities: dict) -> None:
                 if n:
                     seats_held[p].append({"at": cid, "seats": n, "of": sum(cw.values())})
     for pid, p in parties.items():
-        if seated := p.get("seated"):
+        if seated := (p["state"] if world.party_seated(p) else None):
             leg = world.divisions[seated]["nation"]["legislature"]
             seats_held[pid] += [{"at": seated, "seats": g["seats"], "of": leg["seats"]} for g in leg["groups"] if g.get("party") == pid]
             for i, ch in enumerate(leg.get("chambers", [])):
                 seats_held[pid] += [{"at": seated, "seats": g["seats"], "of": ch["seats"], "chamber": i} for g in ch.get("groups", []) if g.get("party") == pid]
-        state = seated or p.get("based")
+        state = p.get("state")  # written by a party that stands in no election
         home = state or max(p["targets"], key=p["targets"].get)
-        hq = p.get("hq") or world.divisions[home].get("capital")
+        hq = p.get("hq_in") or world.divisions[home].get("capital")
         entities[pid] = {
             "id": pid, "kind": "party", "subtype": "party", "status": "generated",
-            **{k: p[k] for k in ("names", "short_names", "color", "flag", "flag_notes", "spectrum", "family", "ideology", "axes", "leader",
-                                 "leader_title", "members", "youth_wing", "slogan", "policies", "allies", "factions", "organisation", "notes",
-                                 "history", "seated", "based", "legal_status", "reunification", "secession", "backers") if k in p},
-            "home": home,
+            **{k: p[k] for k in ("names", "short_names", "color", "flag", "flag_notes", "spectrum", "family", "ideology", "axes",
+                                 "members", "youth_wing", "slogan", "policies", "allies", "factions", "organisation", "notes",
+                                 "history", "legal_status", "reunification", "secession", "backers") if k in p},
+            "state": home,  # its state: the one it names, or where its vote is largest
             "standing": _standing(world, entities, pid, p, home),
-            **({"hq": hq} if hq else {}),
+            **({"hq_in": hq} if hq else {}),
             **({"trend": trends[home][pid]} if pid in trends.get(home, {}) else {}),
             "_first": people.draw("secretary:" + pid, _langs(entities, home), where=home),
             "branches": [] if state else [{"at": t, "name": people.leader(p, t)} for t in model["legislatures"] if t in p["targets"]],
@@ -1204,7 +1209,8 @@ def annotate(world: World, entities: dict) -> None:
             "seats": seats_held[pid],
         }
         kind = PARTY_OFFICES[p["party_type"]]
-        entities[pid]["leader_title"] = p.get("leader_title") or dict(zip(("zh", "en"), kind["leader"]))
+        # the party's leader, in the one shape of a seat; the party's kind gives the title where the party writes none
+        entities[pid]["leader"] = {"title": p["leader"].get("title") or dict(zip(("zh", "en"), kind["leader"])), "name": p["leader"]["name"]}
         if second := p.get("second_office") or (kind.get("second") and dict(zip(("zh", "en"), kind["second"]))):
             entities[pid]["second"] = {"title": second, "name": entities[pid]["_first"]}
     _appoint(model, entities, people, holders, parties)

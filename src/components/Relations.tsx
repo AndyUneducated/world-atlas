@@ -2,19 +2,20 @@ import { useMemo } from "react";
 import { Section } from "./CardParts";
 import { displayName, t } from "../lib/i18n";
 import { useAtlas } from "../store";
-import type { AtlasData, Entity, Lang } from "../lib/types";
-import { accentColor, acrossLabel, ancestorsOf, formatQuantity, whereOf } from "../lib/read";
+import type { AtlasData, CardOf, Entity, Lang } from "../lib/types";
+import { accentColor, acrossLabel, ancestorsOf, formatQuantity, isA, whereOf } from "../lib/read";
 
 /** What a street, a city road or a station meets (M137): built from the entity's own data and its neighbours',
  * for the cards that have no hand-written text. */
 
-const STREETS = new Set(["arterial_street", "collector_street"]);
 const NEARBY_KM = 1;
 const NEARBY_MAX = 6;
 
-const isStreet = (e: Entity) => e.kind === "route" && STREETS.has(e.network ?? "");
-const isCityRoad = (e: Entity) => e.kind === "route" && e.network === "municipal_road";
-const isStation = (e: Entity) => e.subtype === "station";
+type Route = CardOf<"route">;
+type Place = CardOf<"place">;
+const isStreet = (e: Entity) => isA(e, "route", "arterial_street", "collector_street");
+const isCityRoad = (e: Entity) => isA(e, "route", "municipal_road");
+const isStation = (e: Entity) => isA(e, "place", "station");
 
 const hasRelations = (e: Entity) => isStreet(e) || isCityRoad(e) || isStation(e);
 
@@ -35,10 +36,8 @@ function the(name: string) {
 }
 
 /** A street's or road's length; the build measures every one. */
-function km(e: Entity, lang: Lang) {
-  const length = e.stats?.length_km;
-  if (length === undefined) throw new Error(`${e.id}: a road without its length`);
-  return formatQuantity(length, "km", lang);
+function km(e: Route, lang: Lang) {
+  return formatQuantity(e.stats.length_km, "km", lang);
 }
 
 /** Where a street or road lies, as its sentence says it: "韦拉马的" / "in the Kingdom of Velama"; for a road across
@@ -115,13 +114,13 @@ function Pills({ ids, data, lang }: { ids: string[]; data: AtlasData; lang: Lang
 }
 
 /** The neighbouring stops on each line through a station, from the line's own stop order. */
-function Neighbours({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+function Neighbours({ data, entity, lang }: { data: AtlasData; entity: Place; lang: Lang }) {
   const select = useAtlas((s) => s.select);
   const rows = (entity.lines ?? [])
     .map((id) => data.entities[id])
-    .filter((l): l is Entity => !!l?.via?.includes(entity.id))
+    .filter((l): l is Route => isA(l, "route") && l.via.includes(entity.id))
     .map((line) => {
-      const via = line.via!;
+      const via = line.via;
       const i = via.indexOf(entity.id);
       const at = (k: number) => (line.ring ? via[(k + via.length) % via.length] : via[k]);
       const prev = i > 0 || line.ring ? at(i - 1) : undefined;
@@ -165,12 +164,12 @@ function distanceKm(a: [number, number], b: [number, number]) {
 /** Places within a kilometre of a station, nearest first. */
 function useNearby(data: AtlasData, entity: Entity): string[] {
   return useMemo(() => {
+    if (!isStation(entity)) return [];
     const c = entity.center;
-    if (!isStation(entity) || !c) return [];
     const out: [number, string][] = [];
     for (const e of Object.values(data.entities)) {
-      if (e.kind !== "place" || isStation(e) || !e.center) continue;
-      const d = distanceKm(c as [number, number], e.center as [number, number]);
+      if (e.kind !== "place" || isStation(e)) continue;
+      const d = distanceKm(c, e.center);
       if (d <= NEARBY_KM) out.push([d, e.id]);
     }
     return out.sort((a, b) => a[0] - b[0]).slice(0, NEARBY_MAX).map(([, id]) => id);
@@ -180,8 +179,8 @@ function useNearby(data: AtlasData, entity: Entity): string[] {
 export function RelationsSection({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
   const nearby = useNearby(data, entity);
   if (!hasRelations(entity)) return null;
-  const crosses = entity.crosses ?? [];
-  const along = entity.along ?? [];
+  const crosses = entity.kind === "route" ? (entity.crosses ?? []) : [];
+  const along = entity.kind === "route" ? (entity.along ?? []) : [];
   return (
     <>
       {isStation(entity) && <Neighbours data={data} entity={entity} lang={lang} />}

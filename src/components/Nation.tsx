@@ -14,7 +14,7 @@ import {
   type GroupDef,
 } from "./CardParts";
 import { WarStatusTag } from "./Conflict";
-import { Emblem } from "./Emblem";
+import { Emblem, FlagOrDot } from "./Emblem";
 import { LINK } from "./LinkedText";
 import {
   InternationalMembers,
@@ -34,18 +34,28 @@ import {
   type PartyPart,
 } from "./Politics";
 import { displayName, shortName, t, type StringKey } from "../lib/i18n";
+import { FORCE_BRANCH } from "../lib/schema/tables.gen";
 import type {
   AtlasData,
+  CardOf,
   Entity,
   Faith,
-  ForceBranch,
   Lang,
   Localized,
   NationFacts,
 } from "../lib/types";
 import { useAtlas } from "../store";
-import { PersonName } from "./Person";
-import { accentColor, emblemsAs, formatDate, formatPopulation, formatQuantity, hasFlag, isRegistryCountry, stateOf } from "../lib/read";
+import { PersonName, seatRow } from "./Seat";
+import { accentColor, emblemsAs, extentOf, formatDate, formatPopulation, formatQuantity, hasFlag, isA, isRegistryCountry, stateOf } from "../lib/read";
+
+/** A card that carries a state's facts (`nation`, `government`, `capital`, `economy` …): a division, or a bloc that is a
+ * union of states (M278). */
+export type StateCard = CardOf<"division"> | CardOf<"bloc">;
+
+/** The cards that come in groups (`isGroupedCard`). */
+export type GroupedCard = CardOf<"division"> | CardOf<"bloc"> | CardOf<"party"> | CardOf<"organization">;
+
+const isStateCard = (e: Entity | undefined): e is StateCard => isA(e, "division") || isA(e, "bloc");
 
 const STRENGTH: Localized[] = [
   { zh: "微弱", en: "Token" },
@@ -78,7 +88,7 @@ function StateChip({
   return (
     <button
       onClick={() => select(id)}
-      disabled={!e.bbox}
+      disabled={!extentOf(e)}
       className="flex items-center gap-1.5 rounded-full border border-line py-0.5 pr-2.5 pl-1 text-[12px] text-ink transition-colors enabled:hover:bg-hover"
       style={
         tone
@@ -86,14 +96,7 @@ function StateChip({
           : undefined
       }
     >
-      {hasFlag(e) ? (
-        <Emblem entity={e} size={18} className="shrink-0" />
-      ) : (
-        <span
-          className="ml-1 size-2 rounded-full"
-          style={{ background: accentColor(data, e) }}
-        />
-      )}
+      <FlagOrDot entity={e} size={18} className="shrink-0" tint={accentColor(data, e)} dotClassName="ml-1" />
       {shortName(e, lang)}
     </button>
   );
@@ -151,21 +154,15 @@ function IdentitySection({
   lang,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: StateCard;
   facts: NationFacts;
   lang: Lang;
 }) {
   const select = useAtlas((s) => s.select);
-  const capital =
-    typeof entity.capital === "string"
-      ? data.entities[entity.capital]
-      : undefined;
-  const capitalName =
-    entity.capital && typeof entity.capital === "object"
-      ? entity.capital[lang]
-      : undefined;
+  const capital = entity.capital ? data.entities[entity.capital] : undefined;
+  const capitalName = entity.capital_name?.[lang];
   const others = otherStates(data, entity);
-  const uncontrolled = entity.uncontrolled?.includes("capital") && (
+  const uncontrolled = entity.kind === "division" && entity.uncontrolled?.includes("capital") && (
     <span className="text-muted">{t("uncontrolled", lang)}</span>
   );
   const union = entity.kind === "bloc"; // a union (M278) is accredited to, not recognised
@@ -193,13 +190,8 @@ function IdentitySection({
       <Rows
         rows={[
           [t("governmentForm", lang), facts.government[lang]],
-          [facts.head.title[lang], <PersonName name={facts.head.name} lang={lang} />],
-          ...(facts.heir
-            ? ([[facts.heir.title[lang], <PersonName name={facts.heir.name} lang={lang} />]] as [
-                string,
-                ReactNode,
-              ][])
-            : []),
+          seatRow(facts.head, lang),
+          ...(facts.heir ? [seatRow(facts.heir, lang)] : []),
           ...(facts.predecessors?.length
             ? ([
                 [
@@ -269,7 +261,7 @@ function IdentitySection({
           ],
         ]}
       />
-      {union && entity.doctrine && <p className="mt-3 text-[13.5px] leading-relaxed text-ink">{entity.doctrine[lang]}</p>}
+      {entity.kind === "bloc" && <p className="mt-3 text-[13.5px] leading-relaxed text-ink">{entity.doctrine[lang]}</p>}
     </Section>
   );
 }
@@ -286,7 +278,7 @@ function GovernmentSection({
   facts,
   lang,
 }: {
-  entity: Entity;
+  entity: StateCard;
   facts: NationFacts;
   lang: Lang;
 }) {
@@ -430,28 +422,6 @@ function RelationsSection({
   );
 }
 
-/** Generic service branches (the forces' own names are proper nouns in the data). */
-const FORCE_BRANCH: Record<ForceBranch, { zh: string; en: string }> = {
-  army: { zh: "陆军", en: "Army" },
-  navy: { zh: "海军", en: "Navy" },
-  air_force: { zh: "空军", en: "Air Force" },
-  marines: { zh: "海军陆战队", en: "Marines" },
-  coast_guard: { zh: "海岸警卫队", en: "Coast Guard" },
-  air_defence: { zh: "防空部队", en: "Air Defence" },
-  special_forces: { zh: "特种部队", en: "Special Forces" },
-  gendarmerie: { zh: "宪兵", en: "Gendarmerie" },
-  border_guard: { zh: "边防部队", en: "Border Guard" },
-  paramilitary: { zh: "准军事部队", en: "Paramilitary" },
-  militia: { zh: "民兵", en: "Militia" },
-  guard: { zh: "警卫部队", en: "Guard" },
-  peacekeepers: { zh: "维和部队", en: "Peacekeepers" },
-  private_military: { zh: "私营军事部队", en: "Private Military" },
-  police: { zh: "警察", en: "Police" },
-  rocket_force: { zh: "火箭军", en: "Rocket Force" },
-  space_force: { zh: "太空军", en: "Space Force" },
-  cyber_force: { zh: "网络空间部队", en: "Cyberspace Force" },
-};
-
 function ArmedForces({
   facts,
   lang,
@@ -542,16 +512,16 @@ function ArmedForces({
 }
 
 /** M229: a state's top-level forces with a card, by Chinese name; a union's (M278) stand under its members' names. */
-function forceLinks(data: AtlasData, owner: Entity): Record<string, string> {
+function forceLinks(data: AtlasData, owner: StateCard): Record<string, string> {
   const out: Record<string, string> = {};
   const states = new Set(owner.kind === "bloc" ? owner.member_nations : [owner.id]);
-  for (const e of Object.values(data.entities)) if (e.kind === "force" && states.has(stateOf(data, e)?.id ?? "") && !e.force?.parent) out[e.names.zh] = e.id;
+  for (const e of Object.values(data.entities)) if (e.kind === "force" && states.has(stateOf(data, e)?.id ?? "") && !e.force.parent) out[e.names.zh] = e.id;
   return out;
 }
 
 /** M278: what a union as close as a state has besides a state's card: its members, its institutions and where they
  * sit, the treaties it stands on and who stays out of what. */
-function UnionSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+function UnionSections({ data, entity, lang }: { data: AtlasData; entity: CardOf<"bloc">; lang: Lang }) {
   const notes = (x: { notes?: Localized }) =>
     x.notes && <Paragraphs text={x.notes[lang]} className="mt-0.5 text-[12.5px] leading-relaxed text-muted" />;
   return (
@@ -760,6 +730,7 @@ function CultureSection({ facts, lang }: { facts: NationFacts; lang: Lang }) {
 }
 
 const TRAVEL_TONES = ["#10b981", "#f59e0b", "#f97316", "#f43f5e"];
+const TRAVEL_KEYS: StringKey[] = ["travel1", "travel2", "travel3", "travel4"];
 
 function TravelSection({ facts, lang }: { facts: NationFacts; lang: Lang }) {
   const tr = facts.travel;
@@ -775,7 +746,7 @@ function TravelSection({ facts, lang }: { facts: NationFacts; lang: Lang }) {
         }}
       >
         <span className="size-2 rounded-full" style={{ background: tone }} />
-        {t(`travel${tr.level}`, lang)}
+        {t(TRAVEL_KEYS[tr.level - 1], lang)}
       </span>
       <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
         {tr.note[lang]}
@@ -824,7 +795,7 @@ export function LocalSymbolsSection({
   entity,
   lang,
 }: {
-  entity: Entity;
+  entity: CardOf<"division">;
   lang: Lang;
 }) {
   const s = entity.symbols;
@@ -845,7 +816,7 @@ export function LocalSymbolsSection({
   );
 }
 
-function LocalFactsSection({ entity, lang }: { entity: Entity; lang: Lang }) {
+function LocalFactsSection({ entity, lang }: { entity: CardOf<"division">; lang: Lang }) {
   const f = entity.facts;
   if (!f) return null;
   return (
@@ -893,9 +864,8 @@ type SharedParts = {
 
 /** Every administrative division (country, territory, city, district), bloc and party comes in groups with jumps, in
  * the same order and with the same two heading levels; places and routes are one column. */
-export function isGroupedCard(e: Entity) {
+export function isGroupedCard(e: Entity): e is GroupedCard {
   return (
-    !!e.nation ||
     e.kind === "bloc" ||
     e.kind === "party" ||
     e.kind === "division" ||
@@ -906,7 +876,7 @@ export function isGroupedCard(e: Entity) {
 /** A territory's, city's or district's groups, in the order a nation's card uses (CIA World Factbook), without the
  * groups it has nothing for; cities and districts have no military and security group. */
 function divisionGroups(
-  entity: Entity,
+  entity: CardOf<"division">,
   lang: Lang,
   accent: string,
   shared: SharedParts,
@@ -916,7 +886,6 @@ function divisionGroups(
       key: "overview",
       title: t("about", lang),
       body: shared.about,
-      show: !!(entity.notes || entity.background),
     },
     {
       key: "politics",
@@ -935,7 +904,7 @@ function divisionGroups(
         entity.council ||
         entity.election ||
         entity.subtype === "borough" ||
-        entity.children?.length
+        entity.children.length
       ),
     },
     {
@@ -994,7 +963,7 @@ function divisionGroups(
 }
 
 function partyGroups(
-  entity: Entity,
+  entity: CardOf<"party">,
   lang: Lang,
   shared: SharedParts,
 ): GroupDef[] {
@@ -1013,25 +982,11 @@ function partyGroups(
       key: "positions",
       title: t("groupPositions", lang),
       body: shared.party("positions"),
-      show: !!(
-        entity.axes ||
-        entity.policies?.length ||
-        entity.base ||
-        entity.reunification ||
-        entity.secession
-      ),
     },
     {
       key: "organisation",
       title: t("organisation", lang),
       body: shared.party("organisation"),
-      show: !!(
-        entity.organs?.length ||
-        entity.youth_wing ||
-        entity.organisation ||
-        entity.factions?.length ||
-        (entity.branches?.length ?? 0) > 1
-      ),
     },
     {
       key: "seats",
@@ -1042,12 +997,6 @@ function partyGroups(
       key: "history",
       title: t("groupRelations", lang),
       body: shared.party("history"),
-      show: !!(
-        entity.history ||
-        entity.allies?.length ||
-        entity.backers?.length ||
-        entity.international
-      ),
     },
     {
       key: "symbols",
@@ -1059,7 +1008,119 @@ function partyGroups(
       key: "facts",
       title: t("basicFacts", lang),
       body: shared.party("facts"),
-      show: !!(entity.hq || entity.members),
+    },
+  ];
+}
+
+/** A state's groups (a country's, or a union's as close as a state), in the order of the CIA World Factbook. */
+function stateGroups(
+  data: AtlasData,
+  entity: StateCard,
+  f: NationFacts,
+  lang: Lang,
+  accent: string,
+  shared: SharedParts,
+): GroupDef[] {
+  return [
+    {
+      key: "overview",
+      title: t("about", lang),
+      body: (
+        <>
+          <IdentitySection
+            data={data}
+            entity={entity}
+            facts={f}
+            lang={lang}
+          />
+          {shared.about}
+        </>
+      ),
+    },
+    {
+      key: "politics",
+      title: t("groupPolitics", lang),
+      body: (
+        <>
+          {entity.kind === "division" && entity.legislature ? (
+            shared.legislature
+          ) : (
+            <GovernmentSection entity={entity} facts={f} lang={lang} />
+          )}
+          {entity.kind === "division" && (
+            <NotApplicable
+              entity={entity}
+              field="elections"
+              title={t("elections", lang)}
+              lang={lang}
+            />
+          )}
+          {entity.kind === "bloc" && <UnionSections data={data} entity={entity} lang={lang} />}
+          {shared.parties}
+          <RelationsSection data={data} facts={f} lang={lang} />
+          {shared.backed}
+          {shared.children}
+        </>
+      ),
+    },
+    {
+      key: "society",
+      title: t("groupSociety", lang),
+      body: (
+        <>
+          <ReligionSection
+            religion={f.religion}
+            lang={lang}
+            accent={accent}
+          />
+          <FreedomSection facts={f} lang={lang} />
+          <CultureSection facts={f} lang={lang} />
+          {shared.people}
+          <RefugeeSection facts={f} lang={lang} />
+        </>
+      ),
+    },
+    {
+      key: "economy",
+      title: t("economyTitle", lang),
+      body: shared.economy,
+    },
+    {
+      key: "military",
+      title: t("groupMilitary", lang),
+      body: (
+        <>
+          <ArmedForces facts={f} lang={lang} accent={accent} links={forceLinks(data, entity)} />
+          <WarsSection facts={f} lang={lang} />
+        </>
+      ),
+    },
+    {
+      key: "geography",
+      title: t("groupGeography", lang),
+      body: shared.climate,
+    },
+    {
+      key: "symbols",
+      title: t("symbols", lang),
+      body: (
+        <>
+          {shared.flag}
+          <SymbolsSection facts={f} lang={lang} />
+        </>
+      ),
+    },
+    {
+      key: "facts",
+      title: t("basicFacts", lang),
+      body: (
+        <>
+          <FactsSection facts={f} lang={lang} />
+          <TravelSection facts={f} lang={lang} />
+          {shared.zones}
+          {shared.codes}
+        </>
+      ),
     },
   ];
 }
@@ -1072,122 +1133,23 @@ export function CardGroups({
   shared,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: GroupedCard;
   lang: Lang;
   accent: string;
   shared: SharedParts;
 }) {
-  const f = entity.nation;
-  const groups: GroupDef[] = !f
-    ? entity.kind === "bloc"
-      ? entity.subtype === "international"
-        ? internationalGroups(data, entity, lang, accent, shared)
-        : blocGroups(data, entity, lang, accent, shared)
+  const groups: GroupDef[] =
+    entity.kind === "party"
+      ? partyGroups(entity, lang, shared)
       : entity.kind === "organization"
         ? organizationGroups(data, entity, lang, shared)
-        : entity.kind === "party"
-          ? partyGroups(entity, lang, shared)
-          : divisionGroups(entity, lang, accent, shared)
-    : [
-        {
-          key: "overview",
-          title: t("about", lang),
-          body: (
-            <>
-              <IdentitySection
-                data={data}
-                entity={entity}
-                facts={f}
-                lang={lang}
-              />
-              {shared.about}
-            </>
-          ),
-        },
-        {
-          key: "politics",
-          title: t("groupPolitics", lang),
-          body: (
-            <>
-              {entity.legislature ? (
-                shared.legislature
-              ) : (
-                <GovernmentSection entity={entity} facts={f} lang={lang} />
-              )}
-              <NotApplicable
-                entity={entity}
-                field="elections"
-                title={t("elections", lang)}
-                lang={lang}
-              />
-              {entity.kind === "bloc" && <UnionSections data={data} entity={entity} lang={lang} />}
-              {shared.parties}
-              <RelationsSection data={data} facts={f} lang={lang} />
-              {shared.backed}
-              {shared.children}
-            </>
-          ),
-        },
-        {
-          key: "society",
-          title: t("groupSociety", lang),
-          body: (
-            <>
-              <ReligionSection
-                religion={f.religion}
-                lang={lang}
-                accent={accent}
-              />
-              <FreedomSection facts={f} lang={lang} />
-              <CultureSection facts={f} lang={lang} />
-              {shared.people}
-              <RefugeeSection facts={f} lang={lang} />
-            </>
-          ),
-        },
-        {
-          key: "economy",
-          title: t("economyTitle", lang),
-          body: shared.economy,
-        },
-        {
-          key: "military",
-          title: t("groupMilitary", lang),
-          body: (
-            <>
-              <ArmedForces facts={f} lang={lang} accent={accent} links={forceLinks(data, entity)} />
-              <WarsSection facts={f} lang={lang} />
-            </>
-          ),
-        },
-        {
-          key: "geography",
-          title: t("groupGeography", lang),
-          body: shared.climate,
-        },
-        {
-          key: "symbols",
-          title: t("symbols", lang),
-          body: (
-            <>
-              {shared.flag}
-              <SymbolsSection facts={f} lang={lang} />
-            </>
-          ),
-        },
-        {
-          key: "facts",
-          title: t("basicFacts", lang),
-          body: (
-            <>
-              <FactsSection facts={f} lang={lang} />
-              <TravelSection facts={f} lang={lang} />
-              {shared.zones}
-              {shared.codes}
-            </>
-          ),
-        },
-      ];
+        : entity.nation
+          ? stateGroups(data, entity, entity.nation, lang, accent, shared)
+          : entity.kind === "bloc"
+            ? entity.subtype === "international"
+              ? internationalGroups(data, entity, lang, accent, shared)
+              : blocGroups(data, entity, lang, accent, shared)
+            : divisionGroups(entity, lang, accent, shared);
   return <Groups groups={groups} />;
 }
 
@@ -1205,7 +1167,7 @@ function MemberList({
   const select = useAtlas((s) => s.select);
   const members = ids
     .map((id) => data.entities[id])
-    .filter((e): e is Entity => !!e)
+    .filter(isStateCard)
     .sort(
       (a, b) =>
         Number(b.id === leader) - Number(a.id === leader) ||
@@ -1262,7 +1224,7 @@ function MemberList({
 
 function blocGroups(
   data: AtlasData,
-  entity: Entity,
+  entity: CardOf<"bloc">,
   lang: Lang,
   accent: string,
   shared: SharedParts,
@@ -1270,7 +1232,7 @@ function blocGroups(
   const ids = entity.member_nations ?? [];
   const members = ids
     .map((id) => data.entities[id])
-    .filter((e): e is Entity => !!e);
+    .filter(isStateCard);
   const area = members.reduce((a, m) => a + (m.area_km2 ?? 0), 0);
   const troops = members.reduce(
     (a, m) => a + (m.nation?.military.active ?? 0),
@@ -1303,17 +1265,13 @@ function blocGroups(
                 tone={accent}
               />
             </div>
-            {entity.doctrine && (
-              <p className="mt-3 text-[13.5px] leading-relaxed text-ink">
-                {entity.doctrine[lang]}
-              </p>
-            )}
-            {entity.motto && (
-              <p className="mt-2 text-[13px] text-muted">
-                {t("motto", lang)} ·{" "}
-                <span className="italic text-ink">{entity.motto[lang]}</span>
-              </p>
-            )}
+            <p className="mt-3 text-[13.5px] leading-relaxed text-ink">
+              {entity.doctrine[lang]}
+            </p>
+            <p className="mt-2 text-[13px] text-muted">
+              {t("motto", lang)} ·{" "}
+              <span className="italic text-ink">{entity.motto[lang]}</span>
+            </p>
             {leader && (
               <div className="mt-3 flex items-center gap-2 text-[13px]">
                 <span className="text-muted">{t("leaderNation", lang)}</span>
@@ -1356,7 +1314,7 @@ function blocGroups(
 /** A party international's card (M196): what it stands for, then its members by standing. */
 function internationalGroups(
   data: AtlasData,
-  entity: Entity,
+  entity: CardOf<"bloc">,
   lang: Lang,
   accent: string,
   shared: SharedParts,
@@ -1373,23 +1331,12 @@ function internationalGroups(
     ...(entity.founded
       ? [[t("orgFounded", lang), formatDate(entity.founded, lang)] as [string, ReactNode]]
       : []),
-    ...(entity.head
-      ? [
-          [entity.head.title[lang], <PersonName name={entity.head.name} lang={lang} />] as [
-            string,
-            ReactNode,
-          ],
-        ]
-      : []),
-    ...(entity.hq
+    ...(entity.head ? [seatRow(entity.head, lang)] : []),
+    ...(entity.hq_in
       ? [
           [
             t("orgHq", lang),
-            data.entities[entity.hq] ? (
-              <EntityLink data={data} id={entity.hq} lang={lang} />
-            ) : (
-              ""
-            ),
+            <EntityLink data={data} id={entity.hq_in} lang={lang} />,
           ] as [string, ReactNode],
         ]
       : []),
@@ -1413,17 +1360,13 @@ function internationalGroups(
                 tone={accent}
               />
             </div>
-            {entity.doctrine && (
-              <p className="mt-3 text-[13.5px] leading-relaxed text-ink">
-                {entity.doctrine[lang]}
-              </p>
-            )}
-            {entity.motto && (
-              <p className="mt-2 text-[13px] text-muted">
-                {t("motto", lang)} ·{" "}
-                <span className="italic text-ink">{entity.motto[lang]}</span>
-              </p>
-            )}
+            <p className="mt-3 text-[13.5px] leading-relaxed text-ink">
+              {entity.doctrine[lang]}
+            </p>
+            <p className="mt-2 text-[13px] text-muted">
+              {t("motto", lang)} ·{" "}
+              <span className="italic text-ink">{entity.motto[lang]}</span>
+            </p>
             {rows.length > 0 && (
               <div className="mt-3">
                 <Rows rows={rows} ddClassName="text-ink" />
@@ -1464,7 +1407,7 @@ function internationalGroups(
 /** An organisation's card (M197), in the order a party's uses: who it is, how it is organised, whom it stands with. */
 function organizationGroups(
   data: AtlasData,
-  entity: Entity,
+  entity: CardOf<"organization">,
   lang: Lang,
   shared: SharedParts,
 ): GroupDef[] {
@@ -1495,6 +1438,7 @@ function organizationGroups(
     {
       key: "history",
       title: t("groupRelations", lang),
+      show: !!(entity.history || entity.international),
       body: (
         <>
           <InternationalSection data={data} entity={entity} lang={lang} />
@@ -1508,7 +1452,6 @@ function organizationGroups(
           )}
         </>
       ),
-      show: !!(entity.history || entity.international),
     },
     {
       key: "symbols",
@@ -1526,14 +1469,15 @@ export function BackedSection({
   lang,
 }: {
   data: AtlasData;
-  entity: Entity;
+  entity: CardOf<"division">;
   lang: Lang;
 }) {
   const ids = isRegistryCountry(entity) ? (entity.member_nations ?? []) : [];
   if (!ids.length) return null;
   const byBloc = new Map<string, string[]>();
   for (const id of ids) {
-    const b = data.entities[id]?.nation?.bloc ?? "";
+    const backed = data.entities[id];
+    const b = (isStateCard(backed) ? backed.nation?.bloc : undefined) ?? "";
     byBloc.set(b, [...(byBloc.get(b) ?? []), id]);
   }
   return (

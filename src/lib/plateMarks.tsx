@@ -1,11 +1,12 @@
 /** Marks drawn for licence plates alone (M274): a territory's sign simplified from its flag so that it reads at the
  * size of a plate, on a 32×32 box. A style in world/registry/plates.yaml names one as `emblem: {mark: …}`. */
 import type { ReactNode } from "react";
+import type { PlateMark } from "./types";
 import { OAR_DISC, oarBlades } from "./chargesIlmara";
 
 const GOLD = "#F2C230";
 
-export const PLATE_MARKS: Record<string, ReactNode> = {
+export const PLATE_MARKS: Record<PlateMark, ReactNode> = {
   longship: (
     <>
       <path d="M3 20c4 5 22 5 26 0l1-5-3 3H6l-3-4z" fill={GOLD} />

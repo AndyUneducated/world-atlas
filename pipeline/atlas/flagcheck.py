@@ -212,7 +212,7 @@ def check(world, ents: dict, only: set[str] | None = None) -> dict[str, list[str
     def state_of(eid: str) -> str | None:
         e = ents.get(eid, {})
         chain = [eid, *(e.get("ancestors") or [])]
-        home = e.get("home") or e.get("based")
+        home = e.get("state") if e.get("kind") == "party" else e.get("based")
         if home:
             chain = [home, *(ents.get(home, {}).get("ancestors") or [])] + chain
         return next((a for a in chain if a in system), None)
@@ -311,7 +311,7 @@ def check(world, ents: dict, only: set[str] | None = None) -> dict[str, list[str
             elif isinstance(s, dict):
                 phrase = s.get("zh", "")
                 pool = text_of(src) + " " + text_of(ents.get(src.get("parent") or src.get("based") or "", {}))
-                home = ents.get(fid, {}).get("home")
+                home = ents[fid].get("state") if ents.get(fid, {}).get("kind") == "party" else None
                 pool += " " + text_of(ents.get(home or "", {}))
                 if len(phrase) < 2 or phrase not in pool:
                     res[R[7]].append(f"{fid}: {x.get('part')}: '{phrase}' is not in its card")

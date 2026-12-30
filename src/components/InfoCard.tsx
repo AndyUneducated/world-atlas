@@ -29,11 +29,13 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerE
 import { CardTabs, EntityLink, NotApplicable, Paragraphs, PartOf, Rows, ScrollArea, scrollerOf, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
 import { IndicatorRows, indicatorReference, type Reference } from "./Indicators";
 import { CompaniesOf, CompanyLists, CompanyLogoPlate, companyRows, OperatedBy } from "./Company";
-import { Emblem, Flag } from "./Emblem";
-import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections, STANDING_KEYS } from "./Politics";
-import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
+import { Emblem, Flag, FlagOrDot } from "./Emblem";
+import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections } from "./Politics";
+import { BackedSection, CardGroups } from "./Nation";
 import { LicencePlate } from "./LicencePlate";
-import { PersonName, PersonSections } from "./Person";
+import { PersonSections } from "./Person";
+import { assertNever } from "../lib/read/kind";
+import { seatRow } from "./Seat";
 import { ConflictImage, ConflictSections } from "./Conflict";
 import { ForceList, ForceSections, zoneForces } from "./Force";
 import { OrderSections } from "./Order";
@@ -44,12 +46,13 @@ import { climateName } from "../lib/climate";
 import { useMobile } from "../lib/viewport";
 import { accentMark, wonderName } from "../lib/entity";
 import { NOW } from "../lib/people";
-import { displayName, typeName, NAME_LANG_LABELS, NAME_TAGS, shortName, t, type StringKey } from "../lib/i18n";
-import { ETHNIC_GROUPS, NAME_LANGS, type AtlasData, type Entity, type Lang } from "../lib/types";
+import { displayName, shortName, t, type StringKey } from "../lib/i18n";
+import { NAME_LANG, PARTY_STANDING } from "../lib/schema/tables.gen";
+import { ETHNIC_GROUPS, NAME_LANGS, type AtlasData, type CardOf, type Entity, type Lang, type NaField, type Names } from "../lib/types";
 import { useAtlas } from "../store";
 import { EntityMark, FlagLightbox, HeadFlag } from "./EntityMark";
 import {
-  accentColor, acrossLabel, ancestorsOf, formatDate, formatDuration, formatNumber, formatPopulation, formatQuantity, formatQuantityRange, formatUsd, fliesFlagOf, hasFlag, isCompany, issuerOf, lineage,
+  accentColor, acrossLabel, ancestorsOf, extentOf, formatDate, formatDuration, formatNumber, formatPopulation, formatQuantity, formatQuantityRange, formatUsd, fliesFlagOf, hasFlag, isA, isCompany, issuerOf, lineage,
   holdsNoLand, headLine, nearestAbove, parentOf, personPostSince, pictureOf, quantity, scaleNumber, seatOf, spansOf, stateOf, unitName, yearOf,
 } from "../lib/read";
 
@@ -80,18 +83,20 @@ function scaledSpan([lo, hi]: [number, number], lang: Lang, unit: string): { val
   return { value: lo === hi ? f(lo) : `${f(lo)}–${f(hi)}`, unit: `${scale}${unit}` };
 }
 
-function lengthStat(e: Entity, lang: Lang): StatItem[] {
-  return e.stats?.length_km ? [{ label: t("length", lang), ...quantity(e.stats.length_km, "km", lang), icon: Ruler }] : [];
+/** A state's card block: a division's, and a union of states' (a bloc with `nation`), which has the same fields. */
+type Land = CardOf<"division"> | CardOf<"bloc">;
+
+function lengthStat(e: CardOf<"route"> | CardOf<"natural">, lang: Lang): StatItem[] {
+  return e.stats.length_km ? [{ label: t("length", lang), ...quantity(e.stats.length_km, "km", lang), icon: Ruler }] : [];
 }
 
-function areaStat(e: Entity, lang: Lang): StatItem[] {
+function areaStat(e: Land | CardOf<"natural"> | CardOf<"place">, lang: Lang): StatItem[] {
   const label = t("area", lang);
-  if (e.area_km2)
-{
+  if ((e.kind === "division" || e.kind === "bloc") && e.area_km2) {
     const q = quantity(e.area_km2, "km2", lang);
     return [{ label, value: q.value, unit: holdsNoLand(e) ? `${q.unit} · ${t("uncontrolledShort", lang)}` : q.unit, icon: LandPlot }];
   }
-  const mapped = e.stats?.area_km2_mapped;
+  const mapped = e.kind === "bloc" ? undefined : e.stats?.area_km2_mapped;
   if (!mapped) return [];
   // a site under a square kilometre is measured in hectares
   return [{ label, ...(mapped < 1 ? quantity(mapped * 100, "ha", lang) : quantity(mapped, "km2", lang)), icon: LandPlot }];
@@ -102,69 +107,50 @@ function gdpStat(usd: number, lang: Lang): StatItem {
   return { label: t("gdp", lang), value, unit: lang === "zh" ? `${unit}美元` : `${unit} USD`, icon: Banknote };
 }
 
-/** The headline figures: roads by length, lanes and traffic; railways by length, speed and riders;
- * divisions by people, area and GDP; natural features and places by what they are measured in. */
-function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
-  if (e.kind === "person") {
-    const born = e.person?.born;
-    const since = personPostSince(e);
-    const inPost = since === undefined ? 0 : NOW - yearOf(since);
+function partyStats(e: CardOf<"party">, lang: Lang, data: AtlasData): StatItem[] {
+  const held = e.seats;
+  const members: StatItem = { label: t("members", lang), value: formatNumber(e.members, lang), unit: t("membersUnit", lang), icon: Users };
+  const sum = (type: "dependency" | "locality") => {
+    const rows = held.filter((s) => isA(data.entities[s.at], "division", type));
+    return [rows.reduce((a, s) => a + s.seats, 0), rows.length];
+  };
+  const nation = held.map((s) => data.entities[s.at]).find((at): at is CardOf<"division"> => isA(at, "division", "country"));
+  const elected = nation?.legislature;
+  if (nation && elected) {
+    // its row in the chamber: a party seated only in the upper house has none, and then no figure for the chamber
+    const row = elected.parties.find((p) => p.id === e.id);
     return [
-      ...(born && !e.person?.died ? [{ label: t("personAge", lang), ...quantity(NOW - yearOf(born.date), "years", lang), icon: Users }] : []),
-      ...(!e.person?.died && inPost >= 1 ? [{ label: t("statInPost", lang), ...quantity(inPost, "yearSpan", lang), icon: CalendarDays }] : []),
+      members,
+      ...(row
+        ? [
+            { label: t("statNational", lang), value: String(row.seats), unit: lang === "zh" ? `席 · 共 ${elected.seats} 席` : `of ${elected.seats} seats`, icon: Landmark },
+            { label: t("statVote", lang), value: formatQuantity(row.vote, "percent", lang), unit: shortName(nation, lang), icon: ChartNoAxesColumn },
+          ]
+        : []),
     ];
   }
-  if (e.kind === "order") {
-    const people = new Set((e.holders ?? []).map((h) => h.id).filter((id) => data.entities[id]?.kind === "person"));
-    const living = [...people].filter((id) => !data.entities[id].person?.died).length;
+  // a party of a fixed-chamber state: its seats in that chamber, if any, and where it stands
+  const state = stateOf(data, e);
+  const chamber = state && (state.kind === "division" || state.kind === "bloc") ? state.nation?.legislature : undefined;
+  if (state && chamber && "groups" in chamber) {
+    const seats = held.filter((s) => s.at === state.id).reduce((a, s) => a + s.seats, 0);
     return [
-      ...(e.order?.established ? [{ label: t("orderEstablished", lang), value: formatDate(e.order.established, lang, "figures"), icon: CalendarDays }] : []),
-      ...(e.order?.precedence ? [{ label: t("orderPrecedence", lang), value: lang === "zh" ? `第 ${e.order.precedence}` : `No. ${e.order.precedence}`, icon: ListOrdered }] : []),
-      ...(people.size ? [{ label: t("statLivingHolders", lang), value: String(living), unit: t("membersUnit", lang), icon: Users }] : []),
+      members,
+      { label: t("statNational", lang), value: seats ? String(seats) : "—", unit: lang === "zh" ? `席 · 共 ${chamber.seats} 席` : `of ${chamber.seats} seats`, icon: Landmark },
+      { label: t("partyStanding", lang), value: PARTY_STANDING[e.standing][lang], unit: shortName(state, lang), icon: FlagIcon },
     ];
   }
-  if (e.kind === "force") {
-    const f = e.force;
-    return [
-      ...(f?.strength ? [{ label: t("forceStrength", lang), value: formatNumber(f.strength, lang), unit: t("membersUnit", lang), icon: Users }] : []),
-      ...(f?.founded ? [{ label: t("forceFounded", lang), value: formatDate(yearOf(f.founded), lang, "figures"), icon: CalendarDays }] : []),
-    ];
-  }
-  if (e.kind === "party") {
-    const held = e.seats ?? [];
-    const sum = (sub: string) => {
-      const rows = held.filter((s) => data.entities[s.at]?.subtype === sub);
-      return [rows.reduce((a, s) => a + s.seats, 0), rows.length];
-    };
-    const nation = held.map((s) => data.entities[s.at]).find((at) => at?.subtype === "country");
-    if (nation?.legislature) {
-      const row = nation.legislature.parties.find((p) => p.id === e.id);
-      return [
-        { label: t("members", lang), value: formatNumber(e.members ?? 0, lang), unit: t("membersUnit", lang), icon: Users },
-        { label: t("statNational", lang), value: String(row?.seats ?? 0), unit: lang === "zh" ? `席 · 共 ${nation.legislature.seats} 席` : `of ${nation.legislature.seats} seats`, icon: Landmark },
-        { label: t("statVote", lang), value: formatQuantity(row?.vote ?? 0, "percent", lang), unit: shortName(nation, lang), icon: ChartNoAxesColumn },
-      ];
-    }
-    // a party of a fixed-chamber state: its seats in that chamber, if any, and where it stands
-    const state = stateOf(data, e)?.id;
-    const chamber = state ? data.entities[state]?.nation?.legislature : undefined;
-    if (state && chamber && "groups" in chamber) {
-      const seats = held.filter((s) => s.at === state).reduce((a, s) => a + s.seats, 0);
-      return [
-        { label: t("members", lang), value: formatNumber(e.members ?? 0, lang), unit: t("membersUnit", lang), icon: Users },
-        { label: t("statNational", lang), value: seats ? String(seats) : "—", unit: lang === "zh" ? `席 · 共 ${chamber.seats} 席` : `of ${chamber.seats} seats`, icon: Landmark },
-        ...(e.standing ? [{ label: t("partyStanding", lang), value: t(STANDING_KEYS[e.standing], lang), unit: shortName(data.entities[state], lang), icon: FlagIcon }] : []),
-      ];
-    }
-    const [terr, nTerr] = sum("dependency");
-    const [city, nCity] = sum("locality");
-    const across = (n: number, zh: string) => (lang === "zh" ? `席 · ${n} 个${zh}` : `seats in ${n}`);
-    return [
-      { label: t("members", lang), value: formatNumber(e.members ?? 0, lang), unit: t("membersUnit", lang), icon: Users },
-      { label: t("statParliaments", lang), value: String(terr), unit: across(nTerr, "领地"), icon: Landmark },
-      { label: t("statCouncils", lang), value: String(city), unit: across(nCity, "城市"), icon: Building2 },
-    ];
-  }
+  const [terr, nTerr] = sum("dependency");
+  const [city, nCity] = sum("locality");
+  const across = (n: number, zh: string) => (lang === "zh" ? `席 · ${n} 个${zh}` : `seats in ${n}`);
+  return [
+    members,
+    { label: t("statParliaments", lang), value: String(terr), unit: across(nTerr, "领地"), icon: Landmark },
+    { label: t("statCouncils", lang), value: String(city), unit: across(nCity, "城市"), icon: Building2 },
+  ];
+}
+
+function routeStats(e: CardOf<"route">, lang: Lang): StatItem[] {
   if (e.road) {
     const [lo, hi] = e.road.lanes;
     return [
@@ -173,41 +159,100 @@ function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
       { label: t("dailyTraffic", lang), ...scaledSpan(e.road.aadt, lang, t("vehiclesPerDay", lang)), icon: Car },
     ];
   }
+  const out = lengthStat(e, lang);
   if (e.tech || e.service) {
-    const out = lengthStat(e, lang);
     if (e.tech?.operating_speed_kmh) out.push({ label: t("operatingSpeed", lang), value: String(e.tech.operating_speed_kmh), unit: "km/h", icon: Gauge });
-    if (e.service?.freight_t_per_year) {
+    if (e.service && "freight_t_per_year" in e.service) {
       const n = e.service.freight_t_per_year;
       out.push({ label: t("freightVolume", lang), ...scaledSpan([n, n], lang, t("tonnesPerYear", lang)), icon: TrainFront });
-    } else if (e.service?.ridership_per_year) {
+    } else if (e.service) {
       const n = e.service.ridership_per_year;
       out.push({ label: t("ridership", lang), ...scaledSpan([n, n], lang, t("tripsPerYear", lang)), icon: TrainFront });
     }
     return out;
   }
+  if (e.stats.undersea_tunnel_km) out.push({ label: t("underseaTunnel", lang), ...quantity(e.stats.undersea_tunnel_km, "km", lang), icon: Ruler });
+  return out;
+}
+
+function landStats(e: Land, lang: Lang): StatItem[] {
   const out: StatItem[] = [];
-  const na = (field: string) => !!e.na?.fields.includes(field);
+  const na = (field: NaField) => e.kind === "division" && !!e.na?.fields.includes(field);
   if (e.population) out.push({ label: t("population", lang), value: formatPopulation(e.population, lang), icon: Users });
   else if (na("population")) out.push({ label: t("population", lang), value: t("notApplicable", lang), icon: Users });
   out.push(...areaStat(e, lang));
-  if (e.stats?.islands) out.push({ label: t("islands", lang), value: formatNumber(e.stats.islands, lang), icon: Shell });
   if (e.economy) out.push(gdpStat(e.economy.gdp_usd, lang));
   else if (na("economy")) out.push({ label: t("gdp", lang), value: t("notApplicable", lang), icon: Banknote });
-  if ((e.kind === "division" || e.kind === "bloc") && e.stats?.density_per_km2)
-    out.push({ label: t("density", lang), ...quantity(e.stats.density_per_km2, "perKm2", lang), icon: ChartNoAxesColumn });
-  out.push(...lengthStat(e, lang));
-  if (e.stats?.skyways_km) out.push({ label: t("skyways", lang), ...quantity(e.stats.skyways_km, "km", lang), icon: Ruler });
-  if (e.stats?.bridge_km) out.push({ label: t("seaBridge", lang), ...quantity(e.stats.bridge_km, "km", lang), icon: Ruler });
-  if (e.stats?.undersea_tunnel_km) out.push({ label: t("underseaTunnel", lang), ...quantity(e.stats.undersea_tunnel_km, "km", lang), icon: Ruler });
-  if (e.stats?.elevation_m) out.push({ label: t("elevation", lang), ...quantity(e.stats.elevation_m, "m", lang), icon: Mountain });
-  if (e.stats?.prominence_m) out.push({ label: t("prominence", lang), ...quantity(e.stats.prominence_m, "m", lang), icon: Mountain });
-  if (e.stats?.width_km) out.push({ label: t("width", lang), ...quantity(e.stats.width_km, "km", lang), icon: Ruler });
-  if (e.stats?.drainage_km2) out.push({ label: t("drainage", lang), ...quantity(e.stats.drainage_km2, "km2", lang), icon: Droplets });
-  if (e.stats?.elev_max_m) out.push({ label: t("maxElevation", lang), ...quantity(e.stats.elev_max_m, "m", lang), icon: Mountain });
-  return out.slice(0, 3);
+  if (e.stats?.density_per_km2) out.push({ label: t("density", lang), ...quantity(e.stats.density_per_km2, "perKm2", lang), icon: ChartNoAxesColumn });
+  if (e.kind === "division") {
+    if (e.stats.skyways_km) out.push({ label: t("skyways", lang), ...quantity(e.stats.skyways_km, "km", lang), icon: Ruler });
+    if (e.stats.elev_max_m) out.push({ label: t("maxElevation", lang), ...quantity(e.stats.elev_max_m, "m", lang), icon: Mountain });
+  }
+  return out;
 }
 
-function speedText(speed: NonNullable<Entity["speed"]>, lang: Lang) {
+function naturalStats(e: CardOf<"natural">, lang: Lang): StatItem[] {
+  const out = areaStat(e, lang);
+  if (e.stats.islands) out.push({ label: t("islands", lang), value: formatNumber(e.stats.islands, lang), icon: Shell });
+  out.push(...lengthStat(e, lang));
+  if (e.stats.elevation_m) out.push({ label: t("elevation", lang), ...quantity(e.stats.elevation_m, "m", lang), icon: Mountain });
+  if (e.stats.prominence_m) out.push({ label: t("prominence", lang), ...quantity(e.stats.prominence_m, "m", lang), icon: Mountain });
+  if (e.stats.width_km) out.push({ label: t("width", lang), ...quantity(e.stats.width_km, "km", lang), icon: Ruler });
+  if (e.stats.drainage_km2) out.push({ label: t("drainage", lang), ...quantity(e.stats.drainage_km2, "km2", lang), icon: Droplets });
+  if (e.stats.elev_max_m) out.push({ label: t("maxElevation", lang), ...quantity(e.stats.elev_max_m, "m", lang), icon: Mountain });
+  return out;
+}
+
+/** The headline figures, three at most: roads by length, lanes and traffic; railways by length, speed and riders;
+ * divisions by people, area and GDP; natural features and places by what they are measured in. */
+function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
+  switch (e.kind) {
+    case "person": {
+      const { born, died } = e.person;
+      const since = personPostSince(e);
+      const inPost = since === undefined ? 0 : NOW - yearOf(since);
+      return [
+        ...(!died ? [{ label: t("personAge", lang), ...quantity(NOW - yearOf(born.date), "years", lang), icon: Users }] : []),
+        ...(!died && inPost >= 1 ? [{ label: t("statInPost", lang), ...quantity(inPost, "yearSpan", lang), icon: CalendarDays }] : []),
+      ];
+    }
+    case "order": {
+      const people = [...new Set(e.holders.map((h) => h.id))].map((id) => data.entities[id]).filter((p): p is CardOf<"person"> => isA(p, "person"));
+      const living = people.filter((p) => !p.person.died).length;
+      return [
+        ...(e.order.established ? [{ label: t("orderEstablished", lang), value: formatDate(e.order.established, lang, "figures"), icon: CalendarDays }] : []),
+        ...(e.order.precedence ? [{ label: t("orderPrecedence", lang), value: lang === "zh" ? `第 ${e.order.precedence}` : `No. ${e.order.precedence}`, icon: ListOrdered }] : []),
+        ...(people.length ? [{ label: t("statLivingHolders", lang), value: String(living), unit: t("membersUnit", lang), icon: Users }] : []),
+      ];
+    }
+    case "force": {
+      const f = e.force;
+      return [
+        ...(f.strength ? [{ label: t("forceStrength", lang), value: formatNumber(f.strength, lang), unit: t("membersUnit", lang), icon: Users }] : []),
+        ...(f.founded ? [{ label: t("forceFounded", lang), value: formatDate(yearOf(f.founded), lang, "figures"), icon: CalendarDays }] : []),
+      ];
+    }
+    case "party":
+      return partyStats(e, lang, data);
+    case "route":
+      return routeStats(e, lang);
+    case "division":
+    case "bloc":
+      return landStats(e, lang).slice(0, 3);
+    case "natural":
+      return naturalStats(e, lang).slice(0, 3);
+    case "place": {
+      const out = areaStat(e, lang);
+      if (e.stats?.bridge_km) out.push({ label: t("seaBridge", lang), ...quantity(e.stats.bridge_km, "km", lang), icon: Ruler });
+      return out;
+    }
+    case "organization":
+    case "conflict":
+      return [];
+  }
+}
+
+function speedText(speed: NonNullable<CardOf<"route">["speed"]>, lang: Lang) {
   const nums = speed.limits.filter((v): v is number => v !== null);
   if (speed.limits.includes(null)) {
     if (!nums.length) return t("noLimit", lang);
@@ -221,7 +266,7 @@ function speedText(speed: NonNullable<Entity["speed"]>, lang: Lang) {
 /** A part's share of a whole, in per cent. */
 const share = (part: number, whole: number) => (whole > 0 ? (100 * part) / whole : 0);
 
-function EngineeringSection({ entity, lang }: { entity: Entity; lang: Lang }) {
+function EngineeringSection({ entity, lang }: { entity: CardOf<"route">; lang: Lang }) {
   const eng = entity.engineering;
   if (!eng) return null;
   if (!eng.length_km)
@@ -230,7 +275,7 @@ function EngineeringSection({ entity, lang }: { entity: Entity; lang: Lang }) {
         <p className="text-[13px] text-muted">{t("nothingBuilt", lang)}</p>
       </Section>
     );
-  const total = entity.stats?.length_km ?? eng.length_km;
+  const total = entity.stats.length_km;
   const pct = (part: number) => formatQuantity(share(part, eng.length_km), "percent", lang);
   const rows: [string, React.ReactNode][] = [];
   if (Math.abs(total - eng.length_km) > Math.max(1, total * 0.02)) rows.push([t("builtHere", lang), formatQuantity(eng.length_km, "km", lang)]);
@@ -279,7 +324,7 @@ function EngineeringSection({ entity, lang }: { entity: Entity; lang: Lang }) {
   );
 }
 
-function TechSection({ entity, lang }: { entity: Entity; lang: Lang }) {
+function TechSection({ entity, lang }: { entity: CardOf<"route">; lang: Lang }) {
   const tech = entity.tech;
   if (!tech) return null;
   const rows: [string, string][] = [];
@@ -333,7 +378,7 @@ function TechSection({ entity, lang }: { entity: Entity; lang: Lang }) {
 
 const span = ([lo, hi]: [number, number], f: (v: number) => string) => (lo === hi ? f(lo) : `${f(lo)}–${f(hi)}`);
 
-function RoadSection({ entity, lang }: { entity: Entity; lang: Lang }) {
+function RoadSection({ entity, lang }: { entity: CardOf<"route">; lang: Lang }) {
   const road = entity.road;
   if (!road) return null;
   const [lo, hi] = road.lanes;
@@ -363,24 +408,24 @@ function RoadSection({ entity, lang }: { entity: Entity; lang: Lang }) {
   );
 }
 
-function ServiceSection({ entity, lang }: { entity: Entity; lang: Lang }) {
+function ServiceSection({ entity, lang }: { entity: CardOf<"route">; lang: Lang }) {
   const s = entity.service;
   if (!s) return null;
-  const freight = s.freight_t_per_year != null;
-  const rows: [string, React.ReactNode][] = freight
+  // a service is one of three kinds (schema/types.json RailService), each with all of its own figures
+  const rows: [string, React.ReactNode][] = "freight_t_per_year" in s
     ? [
         [t("runTime", lang), formatDuration(s.fastest_min, lang)],
         [t("loadedTrains", lang), lang === "zh" ? `每天 ${s.loaded_trains_per_day} 列` : `${s.loaded_trains_per_day} a day`],
-        [t("freightVolume", lang), `${formatPopulation(s.freight_t_per_year!, lang)} ${unitName("t", lang)}`],
+        [t("freightVolume", lang), `${formatPopulation(s.freight_t_per_year, lang)} ${unitName("t", lang)}`],
       ]
     : [
         [t("fastestRun", lang), <>{formatDuration(s.fastest_min, lang)} <span className="text-faint">· {t("nonStop", lang)}</span></>],
-        s.trains_per_day
+        "trains_per_day" in s
           ? [t("timetable", lang), lang === "zh" ? `每天 ${s.trains_per_day} 班` : `${s.trains_per_day} trains a day`]
           : [t("peakHeadway", lang), lang === "zh" ? `每 ${s.peak_headway_min} 分钟一班` : `every ${s.peak_headway_min} min`],
-        [t("ridership", lang), lang === "zh" ? `${formatPopulation(s.ridership_per_year ?? 0, lang)}人次` : formatPopulation(s.ridership_per_year ?? 0, lang)],
+        [t("ridership", lang), lang === "zh" ? `${formatPopulation(s.ridership_per_year, lang)}人次` : formatPopulation(s.ridership_per_year, lang)],
       ];
-  if (s.operator) rows.push([t("railOperator", lang), s.operator[lang]]);
+  rows.push([t("railOperator", lang), s.operator[lang]]);
   return (
     <Section title={t("serviceTitle", lang)}>
       <Rows rows={rows} />
@@ -388,7 +433,7 @@ function ServiceSection({ entity, lang }: { entity: Entity; lang: Lang }) {
   );
 }
 
-function MilitarySection({ entity, lang }: { entity: Entity; lang: Lang }) {
+function MilitarySection({ entity, lang }: { entity: CardOf<"place">; lang: Lang }) {
   const m = entity.military;
   if (!m) return null;
   const rows: [string, React.ReactNode][] = [
@@ -405,9 +450,9 @@ function MilitarySection({ entity, lang }: { entity: Entity; lang: Lang }) {
   );
 }
 
-function EconomySection({ entity, reference, lang, accent }: { entity: Entity; reference: Reference | null; lang: Lang; accent: string }) {
+function EconomySection({ entity, reference, lang, accent }: { entity: Land; reference: Reference | null; lang: Lang; accent: string }) {
   const ec = entity.economy;
-  if (!ec) return <NotApplicable entity={entity} field="economy" title={t("economyTitle", lang)} lang={lang} />;
+  if (!ec) return entity.kind === "division" ? <NotApplicable entity={entity} field="economy" title={t("economyTitle", lang)} lang={lang} /> : null;
   const s = ec.sectors;
   return (
     <Section title={t("economyTitle", lang)}>
@@ -448,12 +493,12 @@ function EconomySection({ entity, reference, lang, accent }: { entity: Entity; r
   );
 }
 
-function PeopleSection({ entity, reference, lang, accent }: { entity: Entity; reference: Reference | null; lang: Lang; accent: string }) {
+function PeopleSection({ entity, reference, lang, accent }: { entity: Land; reference: Reference | null; lang: Lang; accent: string }) {
   const dm = entity.demographics;
-  if (!dm) return <NotApplicable entity={entity} field="demographics" title={t("peopleTitle", lang)} lang={lang} />;
+  if (!dm) return entity.kind === "division" ? <NotApplicable entity={entity} field="demographics" title={t("peopleTitle", lang)} lang={lang} /> : null;
   const [young, working, old] = dm.age;
   const langs = NAME_LANGS.filter((l) => dm.languages[l] !== undefined)
-    .map((l) => ({ label: NAME_LANG_LABELS[l][lang], value: dm.languages[l]! }))
+    .map((l) => ({ label: NAME_LANG[l][lang], value: dm.languages[l]! }))
     .sort((a, b) => b.value - a.value);
   const eth = dm.ethnicity;
   const origins = eth
@@ -485,9 +530,9 @@ function PeopleSection({ entity, reference, lang, accent }: { entity: Entity; re
 }
 
 /** A territory's climate overview, or a district's or city's monthly normals as a climograph. */
-function ClimateSection({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+function ClimateSection({ data, entity, lang }: { data: AtlasData; entity: Land; lang: Lang }) {
   const select = useAtlas((s) => s.select);
-  const c = entity.climate;
+  const c = entity.kind === "division" ? entity.climate : undefined;
   if (!c) {
     if (!entity.climate_notes) return null;
     return (
@@ -544,11 +589,12 @@ function ClimateSection({ data, entity, lang }: { data: AtlasData; entity: Entit
 
 /** Licence plates, always drawn whole (M274). A state's card: its rule, a sample and its special series; a division's:
  * a plate of its own, with the prefix that marks it, or the plate of the city it belongs to. */
-function PlatesSection({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+function PlatesSection({ data, entity, lang }: { data: AtlasData; entity: Land; lang: Lang }) {
   const plates = entity.plates;
   if (!plates) {
-    if (!entity.plate_sample) return null;
-    const from = entity.plate ? undefined : nearestAbove(data, entity, (e) => !!e.plate);
+    if (entity.kind !== "division" || !entity.plate_sample) return null;
+    const above = entity.plate ? undefined : nearestAbove(data, entity, (e) => e.kind === "division" && !!e.plate);
+    const from = isA(above, "division") ? above : undefined;
     return (
       <Section title={t("plates", lang)}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -562,7 +608,7 @@ function PlatesSection({ data, entity, lang }: { data: AtlasData; entity: Entity
       </Section>
     );
   }
-  const own = Object.keys(plates.styles ?? {}).map((id) => data.entities[id]).filter((e) => e?.plate_sample);
+  const own = Object.keys(plates.styles ?? {}).map((id) => data.entities[id]).filter((e): e is CardOf<"division"> => isA(e, "division") && !!e.plate_sample);
   return (
     <Section title={t("plates", lang)}>
       {plates.sample && (
@@ -601,33 +647,37 @@ function PlatesSection({ data, entity, lang }: { data: AtlasData; entity: Entity
 
 /** What a city is the capital of: its state (even where it lies in a province), its province or its territory. */
 function capitalKind(data: AtlasData, city: Entity): StringKey {
-  if (ancestorsOf(data, city).some((a) => a.subtype === "country" && a.capital === city.id)) return "nationCapital";
+  if (ancestorsOf(data, city).some((a) => isA(a, "division", "country") && a.capital === city.id)) return "nationCapital";
   const parent = parentOf(data, city);
-  return parent?.subtype === "country" ? "nationCapital" : parent?.title ? "provinceCapital" : "capitalOf";
+  const above = isA(parent, "division") ? parent : undefined;
+  return above?.subtype === "country" ? "nationCapital" : above?.title ? "provinceCapital" : "capitalOf";
 }
 
 function codes(e: Entity, lang: Lang) {
-  const c = e.codes ?? {};
+  const c = e.kind === "division" ? e.codes : undefined;
   const out: [string, string][] = [];
-  if (c.alpha3) out.push([t("alphaCode", lang), c.alpha3]);
-  if (c.numeric) out.push([t("numericCode", lang), c.numeric]);
-  if (c.zone) out.push([t("zoneCode", lang), c.zone]);
-  if (c.admin) out.push([t("adminCode", lang), c.admin]);
-  if (c.city) out.push([t("cityCode", lang), c.city]);
-  if (e.plates?.intl) out.push([t("intlVehicleCode", lang), e.plates.intl]);
-  if (c.iso3166_1) out.push(["ISO 3166-1", `${c.iso3166_1.alpha2} · ${c.iso3166_1.alpha3} · ${c.iso3166_1.numeric}`]);
-  if (e.ref && e.kind === "route") out.push([lang === "zh" ? "路线编号" : "Route number", e.ref]);
+  if (c?.alpha3) out.push([t("alphaCode", lang), c.alpha3]);
+  if (c?.numeric) out.push([t("numericCode", lang), c.numeric]);
+  if (c?.zone) out.push([t("zoneCode", lang), c.zone]);
+  if (c?.admin) out.push([t("adminCode", lang), c.admin]);
+  if (c?.city) out.push([t("cityCode", lang), c.city]);
+  if ((e.kind === "division" || e.kind === "bloc") && e.plates?.intl) out.push([t("intlVehicleCode", lang), e.plates.intl]);
+  if (c?.iso3166_1) out.push(["ISO 3166-1", `${c.iso3166_1.alpha2} · ${c.iso3166_1.alpha3} · ${c.iso3166_1.numeric}`]);
+  if (e.kind === "route" && e.ref) out.push([lang === "zh" ? "路线编号" : "Route number", e.ref]);
   return out;
 }
 
-function ChildList({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+/** What a card lists under it: a division its divisions, a route what it runs through (a railway its stations), a
+ * station the lines that serve it. */
+function ChildList({ data, entity, lang }: { data: AtlasData; entity: CardOf<"division"> | CardOf<"route"> | CardOf<"place">; lang: Lang }) {
   const select = useAtlas((s) => s.select);
-  const isLine = entity.network === "intercity_rail" || entity.network === "freight_rail" || entity.network === "metro";
-  const isStation = entity.subtype === "station";
-  const ids = entity.kind === "route" ? (entity.via ?? []) : isStation ? (entity.lines ?? []) : (entity.children ?? []);
-  const kids = ids.map((id) => data.entities[id]).filter((k): k is Entity => !!k?.bbox);
+  const isLine = entity.kind === "route" && (entity.network === "intercity_rail" || entity.network === "freight_rail" || entity.network === "metro");
+  const isStation = isA(entity, "place", "station");
+  const ids = entity.kind === "route" ? entity.via : entity.kind === "division" ? entity.children : isStation ? (entity.lines ?? []) : [];
+  const kids = ids.map((id) => data.entities[id]).filter((k): k is Entity => !!k && !!extentOf(k));
   if (!kids.length) return null;
-  const max = Math.max(...kids.map((k) => k.population ?? 0), 1);
+  const people = (k: Entity) => ("population" in k ? k.population : undefined);
+  const max = Math.max(...kids.map(people).filter((n): n is number => n !== undefined), 1);
   const lineColor = accentColor(data, entity);
   const title = isLine
     ? `${t("stations", lang)} · ${kids.length}`
@@ -642,27 +692,26 @@ function ChildList({ data, entity, lang }: { data: AtlasData; entity: Entity; la
         {isLine && <span className="absolute top-3 bottom-3 left-[11px] w-[3px] rounded-full opacity-70" style={{ background: lineColor }} />}
         {kids.map((k) => {
           const accent = accentColor(data, k);
-          const others = isLine ? (k.lines ?? []).filter((l) => l !== entity.id).map((l) => data.entities[l]).filter(Boolean) : [];
+          const population = people(k);
+          const others = isLine && k.kind === "place" ? (k.lines ?? []).filter((l) => l !== entity.id).map((l) => data.entities[l]).filter(Boolean) : [];
           return (
             <li key={k.id} className="relative">
               <button onClick={() => select(k.id)} className="group w-full rounded-lg px-2 py-1.5 text-left hover:bg-hover">
                 <div className="flex items-center gap-2">
                   {isLine ? (
                     <span className="relative size-[9px] shrink-0 rounded-full border-2 bg-panel-solid" style={{ borderColor: others.length ? "var(--ui-ink)" : lineColor }} />
-                  ) : hasFlag(k) ? (
-                    <Emblem entity={k} size={22} className="-my-0.5 shrink-0 transition-transform group-hover:scale-110" />
                   ) : (
-                    <span className="size-2 shrink-0 rounded-full" style={{ background: accent }} />
+                    <FlagOrDot entity={k} size={22} className="-my-0.5 shrink-0 transition-transform group-hover:scale-110" tint={accent} />
                   )}
                   <span className="min-w-0 flex-1 break-words text-[13px] leading-snug text-ink">{displayName(k, lang)}</span>
                   {others.map((o) => (
                     <span key={o.id} title={displayName(o, lang)} className="h-1.5 w-3 shrink-0 rounded-full" style={{ background: accentColor(data, o) }} />
                   ))}
-                  {k.population ? <span className="text-[12px] text-muted tabular-nums">{formatPopulation(k.population, lang)}</span> : null}
+                  {population ? <span className="text-[12px] text-muted tabular-nums">{formatPopulation(population, lang)}</span> : null}
                 </div>
-                {entity.kind !== "route" && k.population ? (
+                {entity.kind !== "route" && population ? (
                   <div className={clsx("mt-1 h-1 overflow-hidden rounded-full bg-hover", hasFlag(k) ? "ml-[30px]" : "ml-4")}>
-                    <div className="h-full rounded-full opacity-80" style={{ width: `${(100 * k.population) / max}%`, background: accent }} />
+                    <div className="h-full rounded-full opacity-80" style={{ width: `${(100 * population) / max}%`, background: accent }} />
                   </div>
                 ) : null}
               </button>
@@ -687,7 +736,11 @@ function PartOfSection({ data, entity, lang }: { data: AtlasData; entity: Entity
   if (entity.kind === "force") {
     // state › armed forces › the forces above it
     const above: string[] = [];
-    for (let p = entity.force?.parent ?? null; p && data.entities[p] && !above.includes(p); p = data.entities[p].force?.parent ?? null) above.unshift(p);
+    for (let p = entity.force.parent; p && data.entities[p] && !above.includes(p); ) {
+      above.unshift(p);
+      const up = data.entities[p];
+      p = up.kind === "force" ? up.force.parent : null;
+    }
     return <PartOf data={data} lang={lang} chain={under(state, "pathForces", ...above)} />;
   }
   // what it lies under, outermost first; then, for a road or range that crosses several states, those
@@ -696,14 +749,15 @@ function PartOfSection({ data, entity, lang }: { data: AtlasData; entity: Entity
 }
 
 /** The flag, its proportions and tinctures and what they stand for; the flag opens full size. */
-function FlagSection({ entity, lang }: { entity: Entity; lang: Lang }) {
+function FlagSection({ entity, lang }: { entity: Land | CardOf<"party"> | CardOf<"organization">; lang: Lang }) {
   const [open, setOpen] = useState(false);
   if (!hasFlag(entity)) return null;
+  const motto = entity.kind === "division" || entity.kind === "bloc" ? entity.motto : undefined;
   return (
-    <Section title={t(entity.motto ? "symbols" : "flag", lang)}>
-      {entity.motto && (
+    <Section title={t(motto ? "symbols" : "flag", lang)}>
+      {motto && (
         <p className="mb-3 text-[13px] text-muted">
-          {t("motto", lang)} · <span className="italic text-ink">{entity.motto[lang]}</span>
+          {t("motto", lang)} · <span className="italic text-ink">{motto[lang]}</span>
         </p>
       )}
       <button onClick={() => setOpen(true)} className="group relative block w-full transition-transform duration-200 hover:scale-[1.01]" aria-label={t("enlarge", lang)}>
@@ -773,39 +827,49 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
   const items = stats(entity, lang, data);
   const codeRows = codes(entity, lang);
   // both look through every entity: once per card, not on every render
-  const reference = useMemo(() => (entity.economy || entity.demographics ? indicatorReference(data, entity, lang) : null), [data, entity, lang]);
-  const zoneForceIds = useMemo(() => zoneForces(data, entity), [data, entity]);
-  const names = NAME_LANGS.filter((l) => entity.names[l]);
-  const party = entity.kind === "party";
+  const reference = useMemo(
+    () => ((entity.kind === "division" || entity.kind === "bloc") && (entity.economy || entity.demographics) ? indicatorReference(data, entity, lang) : null),
+    [data, entity, lang],
+  );
+  const zoneForceIds = useMemo(() => (entity.kind === "division" ? zoneForces(data, entity) : []), [data, entity]);
+  // an order and a conflict are named in the two languages of the site alone
+  const written: Names = entity.names;
+  const names = NAME_LANGS.filter((l) => written[l]);
 
-  const city = entity.subtype === "borough" ? parentOf(data, entity) : undefined;
-  const isCapital = parentOf(data, entity)?.capital === entity.id;
+  const parent = parentOf(data, entity);
+  const city = isA(entity, "division", "borough") ? parent : undefined;
+  const isCapital = !!parent && (parent.kind === "division" || parent.kind === "bloc") && parent.capital === entity.id;
+  const wonder = "wonder" in entity ? entity.wonder : undefined;
   const back = useAtlas((s) => s.back.at(-1));
   const goBack = useAtlas((s) => s.goBack);
   const backTo = back?.list ? t(back.list.query ? "backToResults" : "backToExplore", lang) : back?.id && data.entities[back.id] ? displayName(data.entities[back.id], lang) : null;
 
   // streets, city roads and stations have no hand-written text: one sentence from their data instead (M137)
-  const summary = entity.notes || entity.background ? null : relationSummary(data, entity, lang);
-  const about = (entity.notes || entity.background || summary) && (
+  const background = entity.kind === "route" ? entity.background : undefined;
+  const summary = entity.notes || background || (entity.kind !== "route" && entity.kind !== "place") ? null : relationSummary(data, entity, lang);
+  const about = (entity.notes || background || summary) && (
     <Section title={t("about", lang)}>
       {entity.notes && <Paragraphs text={entity.notes[lang]} className="text-[13.5px] leading-relaxed text-ink" />}
       {summary && <Paragraphs text={summary} className="text-[13.5px] leading-relaxed text-ink" />}
-      {entity.background && (
+      {background && (
         <>
           <h4 className="mt-3 mb-1 text-[11px] font-semibold text-faint">{t("background", lang)}</h4>
-          <Paragraphs text={entity.background[lang]} className="text-[13px] leading-relaxed text-muted" />
+          <Paragraphs text={background[lang]} className="text-[13px] leading-relaxed text-muted" />
         </>
       )}
     </Section>
   );
-  const codeSection = (codeRows.length > 0 || entity.plates || entity.plate_sample) && (
+  // a state's card block (a division's, a union of states'), which the sections of a state's card are drawn from
+  const land = entity.kind === "division" || entity.kind === "bloc" ? entity : undefined;
+  const plated = !!land && !!(land.plates || (land.kind === "division" && land.plate_sample));
+  const codeSection = (codeRows.length > 0 || plated) && (
     <>
       {codeRows.length > 0 && (
         <Section title={t("codes", lang)}>
           <Rows rows={codeRows} ddClassName="font-mono text-[12.5px] text-ink" />
         </Section>
       )}
-      <PlatesSection data={data} entity={entity} lang={lang} />
+      {land && <PlatesSection data={data} entity={land} lang={lang} />}
     </>
   );
 
@@ -843,7 +907,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
                   {t(capitalKind(data, entity), lang)}
                 </span>
               )}
-              {entity.wonder && (
+              {wonder && (
                 <span className="flex items-center gap-1 rounded-full bg-violet-500/15 px-1.5 py-px text-[10.5px] font-semibold text-violet-500">
                   <Sparkles className="size-2.5" />
                   {t("wonder", lang)}
@@ -855,13 +919,13 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
               {names
                 .filter((l) => l !== lang)
                 .map((l) => (
-                  <li key={l} className="flex min-w-0 items-baseline gap-1.5 text-[12.5px]" title={NAME_LANG_LABELS[l][lang]}>
-                    <span className="shrink-0 text-[10px] font-semibold tracking-wide text-faint">{NAME_TAGS[l][lang]}</span>
-                    <span className="min-w-0 break-words text-muted">{entity.names[l]}</span>
+                  <li key={l} className="flex min-w-0 items-baseline gap-1.5 text-[12.5px]" title={NAME_LANG[l][lang]}>
+                    <span className="shrink-0 text-[10px] font-semibold tracking-wide text-faint">{NAME_LANG[l].tag[lang]}</span>
+                    <span className="min-w-0 break-words text-muted">{written[l]}</span>
                   </li>
                 ))}
             </ul>
-            {entity.person?.titles?.length ? (
+            {entity.kind === "person" && entity.person.titles?.length ? (
               <ul className="mt-2 flex flex-wrap gap-1">
                 {entity.person.titles.map((x) => (
                   <li key={x.zh} className="rounded-md border border-amber-400/40 bg-amber-400/10 px-1.5 py-px text-[11px] text-amber-600 dark:text-amber-400">
@@ -870,10 +934,10 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
                 ))}
               </ul>
             ) : null}
-            {entity.wonder && (
+            {wonder && (
               <p className="mt-2 text-[12.5px] leading-snug text-violet-500">
-                {entity.wonder.structure && <span className="font-semibold">{wonderName(entity, lang)} · </span>}
-                {entity.wonder[lang]}
+                {entity.kind === "route" && entity.wonder?.structure && <span className="font-semibold">{wonderName(entity, lang)} · </span>}
+                {wonder[lang]}
               </p>
             )}
           </div>
@@ -892,7 +956,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
         </div>
       )}
 
-      {isCompany(entity) && (
+      {entity.kind === "organization" && isCompany(entity) && (
         <div className="px-5 pb-3">
           <CompanyLogoPlate entity={entity} lang={lang} />
         </div>
@@ -914,7 +978,8 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
         <ForceSections data={data} entity={entity} lang={lang} />
       ) : entity.kind === "conflict" ? (
         <ConflictSections data={data} entity={entity} lang={lang} />
-      ) : isGroupedCard(entity) ? (
+      ) : entity.kind === "division" || entity.kind === "bloc" || entity.kind === "party" || entity.kind === "organization" ? (
+        // every division, bloc, party and organisation comes in groups; each part is drawn for the kinds that have it
         <CardGroups
           data={data}
           entity={entity}
@@ -922,57 +987,54 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
           accent={accent}
           shared={{
             about,
-            legislature: <LegislatureSection data={data} entity={entity} lang={lang} />,
-            council: <CouncilSection data={data} entity={entity} lang={lang} />,
-            election: <ElectionSection data={data} entity={entity} lang={lang} />,
-            people: <PeopleSection entity={entity} reference={reference} lang={lang} accent={accent} />,
-            economy: (
+            legislature: entity.kind === "division" && <LegislatureSection data={data} entity={entity} lang={lang} />,
+            council: entity.kind === "division" && <CouncilSection data={data} entity={entity} lang={lang} />,
+            election: entity.kind === "division" && <ElectionSection data={data} entity={entity} lang={lang} />,
+            people: land && <PeopleSection entity={land} reference={reference} lang={lang} accent={accent} />,
+            economy: land && (
               <>
-                <EconomySection entity={entity} reference={reference} lang={lang} accent={accent} />
-                <CompaniesOf data={data} entity={entity} lang={lang} />
+                <EconomySection entity={land} reference={reference} lang={lang} accent={accent} />
+                {land.kind === "division" && <CompaniesOf data={data} entity={land} lang={lang} />}
               </>
             ),
-            climate: <ClimateSection data={data} entity={entity} lang={lang} />,
-            children: <ChildList data={data} entity={entity} lang={lang} />,
-            backed: <BackedSection data={data} entity={entity} lang={lang} />,
+            climate: land && <ClimateSection data={data} entity={land} lang={lang} />,
+            children: entity.kind === "division" && <ChildList data={data} entity={entity} lang={lang} />,
+            backed: entity.kind === "division" && <BackedSection data={data} entity={entity} lang={lang} />,
             flag: <FlagSection entity={entity} lang={lang} />,
             zones: zoneForceIds.length > 0 && <ForceList data={data} ids={zoneForceIds} title={t("divisionZones", lang)} lang={lang} />,
             codes: codeSection,
-            parties: <PartiesSection data={data} entity={entity} lang={lang} />,
-            party: (part) => <PartySections data={data} entity={entity} lang={lang} part={part} />,
-            organization: <OrganizationSection data={data} entity={entity} lang={lang} />,
+            parties: land && <PartiesSection data={data} entity={land} lang={lang} />,
+            party: (part) => entity.kind === "party" && <PartySections data={data} entity={entity} lang={lang} part={part} />,
+            organization: entity.kind === "organization" && <OrganizationSection data={data} entity={entity} lang={lang} />,
           }}
         />
       ) : (
+        // a place, a route or a natural feature: one column
         <>
           {about}
-
-          <PartySections data={data} entity={entity} lang={lang} />
-          {party && <FlagSection entity={entity} lang={lang} />}
-          <LegislatureSection data={data} entity={entity} lang={lang} />
-          <CouncilSection data={data} entity={entity} lang={lang} />
-          <ElectionSection data={data} entity={entity} lang={lang} />
-          {!entity.segments?.length && <ChildList data={data} entity={entity} lang={lang} />}
-          <RelationsSection data={data} entity={entity} lang={lang} />
-          <OrganizationSection data={data} entity={entity} lang={lang} />
-          <UnitStandingSection entity={entity} lang={lang} />
-          <PeopleSection entity={entity} reference={reference} lang={lang} accent={accent} />
-          <EconomySection entity={entity} reference={reference} lang={lang} accent={accent} />
-          <CompaniesOf data={data} entity={entity} lang={lang} />
-          <OperatedBy data={data} entity={entity} lang={lang} />
-          <ClimateSection data={data} entity={entity} lang={lang} />
-
-          {entity.segments?.length ? <RouteTimeline data={data} entity={entity} lang={lang} /> : null}
-          <BackedSection data={data} entity={entity} lang={lang} />
-
-          <MilitarySection entity={entity} lang={lang} />
-          {entity.garrisons?.length ? <ForceList data={data} ids={entity.garrisons} title={t("placeGarrison", lang)} lang={lang} /> : null}
-          <RoadSection entity={entity} lang={lang} />
-          <ServiceSection entity={entity} lang={lang} />
-          <TechSection entity={entity} lang={lang} />
-          <EngineeringSection entity={entity} lang={lang} />
-          {!party && <FlagSection entity={entity} lang={lang} />}
-          <LocalSymbolsSection entity={entity} lang={lang} />
+          {entity.kind === "route" ? (
+            <>
+              {!entity.segments?.length && <ChildList data={data} entity={entity} lang={lang} />}
+              <RelationsSection data={data} entity={entity} lang={lang} />
+              <OperatedBy data={data} entity={entity} lang={lang} />
+              {entity.segments?.length ? <RouteTimeline data={data} entity={entity} lang={lang} /> : null}
+              <RoadSection entity={entity} lang={lang} />
+              <ServiceSection entity={entity} lang={lang} />
+              <TechSection entity={entity} lang={lang} />
+              <EngineeringSection entity={entity} lang={lang} />
+            </>
+          ) : entity.kind === "place" ? (
+            <>
+              <ChildList data={data} entity={entity} lang={lang} />
+              <RelationsSection data={data} entity={entity} lang={lang} />
+              <OperatedBy data={data} entity={entity} lang={lang} />
+              <MilitarySection entity={entity} lang={lang} />
+              {entity.garrisons?.length ? <ForceList data={data} ids={entity.garrisons} title={t("placeGarrison", lang)} lang={lang} /> : null}
+            </>
+          ) : entity.kind === "natural" ? null : (
+            // every kind of card has its sections named above: a kind the definition adds and this does not draw does not compile
+            assertNever(entity)
+          )}
           {codeSection}
         </>
       )}
@@ -1169,13 +1231,12 @@ function BottomSheet({ data, entity, lang }: { data: AtlasData; entity: Entity; 
 }
 
 /** An organisation's facts (M149): its leader, where it works, its headquarters and the parties it stands with. */
-function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
-  if (entity.kind !== "organization") return null;
+function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: CardOf<"organization">; lang: Lang }) {
   const link = (id: string) => <EntityLink key={id} data={data} id={id} lang={lang} />;
   // "based in" where that is a city or province: the state itself is the card's last section
   const seat = seatOf(data, entity);
   const rows: [string, ReactNode][] = [
-    ...(entity.head ? [[entity.head.title[lang], <PersonName name={entity.head.name} lang={lang} />] as [string, ReactNode]] : []),
+    ...(entity.head ? [seatRow(entity.head, lang)] : []),
     ...(seat ? [[t("orgBased", lang), link(seat.id)] as [string, ReactNode]] : []),
     ...(entity.hq ? [[t("orgHq", lang), link(entity.hq)] as [string, ReactNode]] : []),
     ...(entity.founded ? [[t("orgFounded", lang), formatDate(entity.founded, lang)] as [string, ReactNode]] : []),
@@ -1190,20 +1251,4 @@ function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: 
       <CompanyLists data={data} entity={entity} lang={lang} />
     </>
   ) : null;
-}
-
-/** A state's first-level unit (M149): how it stands towards the state's government and its residents' citizenship. */
-function UnitStandingSection({ entity, lang }: { entity: Entity; lang: Lang }) {
-  if (entity.kind !== "division" || (!entity.stance && !entity.citizenship)) return null;
-  const STANCE = { loyal: "stanceLoyal", autonomy: "stanceAutonomy", dispute: "stanceDispute", de_facto: "stanceDeFacto", insurgency: "stanceInsurgency" } as const;
-  const CITIZEN = { full: "citizenshipFull", partial: "citizenshipPartial", none: "citizenshipNone" } as const;
-  const rows: [string, ReactNode][] = [
-    ...(entity.stance ? [[t("stance", lang), t(STANCE[entity.stance], lang)] as [string, ReactNode]] : []),
-    ...(entity.citizenship ? [[t("citizenship", lang), t(CITIZEN[entity.citizenship], lang)] as [string, ReactNode]] : []),
-  ];
-  return (
-    <Section title={typeName(entity, lang)}>
-      <Rows rows={rows} ddClassName="text-ink" />
-    </Section>
-  );
 }

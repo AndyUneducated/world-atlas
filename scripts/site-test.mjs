@@ -1,4 +1,6 @@
-// The site's test (M312): every reader of src/lib/read run over every card of the built data, by the contract in
+// The site's test (M312, M313): every card of the built data held to its kind's definition (schema/, by the checker
+// of scripts/schema-lib.mjs: the same definition the site's types are generated from, so a card that passes is one
+// those types describe), then every reader of src/lib/read run over every card, by the contract in
 // src/lib/read/contract.ts. Needs a build in public/data (or --data <folder> with entities.json, manifest.json and divisions.geojson).
 //
 //   node scripts/site-test.mjs
@@ -9,6 +11,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
+import { checker, loadSchema } from "./schema-lib.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const at = process.argv.indexOf("--data");
@@ -23,13 +26,24 @@ const read = (name) => {
 };
 const data = { manifest: read("manifest.json"), entities: read("entities.json"), layers: {}, graph: { nodes: [], edges: [], roads: [], places: {} } };
 
+// 1. every card parses against its kind (one line per kind, field and fault, as the build reports them)
+const cardProblems = checker(loadSchema());
+const faults = new Map();
+for (const e of Object.values(data.entities))
+  for (const [path, message] of cardProblems(e, data.entities)) {
+    const key = `${e.kind} \`${path}\` ${message.replace(/names \S+, /, "names an id, ")}`;
+    faults.set(key, [...(faults.get(key) ?? []), e.id]);
+  }
+const parseProblems = [...faults].map(([key, ids]) => `schema: ${key}: ${ids.length} card${ids.length > 1 ? "s" : ""} (first: ${ids[0]})`);
+
+// 2. every reader gives what it must
 const server = await createServer({ root, configFile: false, appType: "custom", logLevel: "error", server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true } });
 // the colour the map draws each division in
 const mapColours = Object.fromEntries(read("divisions.geojson").features.map((f) => [f.properties.id, f.properties.color]).filter(([, c]) => c));
 let problems;
 try {
   const { checkContract } = await server.ssrLoadModule("/src/lib/read/contract.ts");
-  problems = checkContract(data, mapColours);
+  problems = [...parseProblems, ...checkContract(data, mapColours)];
 } finally {
   await server.close();
 }
@@ -42,4 +56,4 @@ if (problems.length) {
   if (process.env.GITHUB_ACTIONS) console.log(`::error title=site test::${problems.length} problems, first: ${problems[0]}`);
   process.exit(1);
 }
-console.log(`site test ok: every reader gave what it must for ${n} cards`);
+console.log(`site test ok: ${n} cards are each as their kind's definition says, and every reader gave what it must for them`);

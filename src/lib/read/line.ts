@@ -1,4 +1,5 @@
-import { shortName, typeName } from "../i18n";
+import { isA } from "./kind";
+import { shortName, typeName } from "./names";
 import type { AtlasData, Entity, Lang, Localized } from "../types";
 import { ownState, pathLabel } from "./belong";
 import { personPost } from "./person";
@@ -19,7 +20,7 @@ const CITY_EMBLEMS: Localized = { zh: "市", en: "City" };
 /** What a card with emblems (`symbols`) calls them: a city 市花 / City flower; a territory or province by its own
  * usage, which its record gives (区, 州, 省: world/divisions `emblems_as`, required by the build). */
 export function emblemsAs(e: Entity, lang: Lang): string {
-  if (e.subtype === "locality") return CITY_EMBLEMS[lang];
+  if (isA(e, "division", "locality")) return CITY_EMBLEMS[lang];
   const own = raw(e).emblems_as;
   if (!own) throw new Error(`${e.id}: has emblems and does not say what it calls them (emblems_as)`);
   return own[lang];

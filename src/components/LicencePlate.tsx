@@ -11,7 +11,7 @@ const PlateArt = lazy(() => import("./PlateArt"));
  * divisions (a territory of China has its own colours). Null where the state issues none. */
 export function plateStyle(data: AtlasData, entity: Entity): PlateStyle | null {
   const chain = [entity, ...ancestorsOf(data, entity)];
-  const plates = chain.find((e) => e.plates)?.plates;
+  const plates = chain.flatMap((e) => ((e.kind === "division" || e.kind === "bloc") && e.plates ? [e.plates] : []))[0];
   if (!plates?.style) return null;
   const own = chain.find((e) => plates.styles?.[e.id]);
   return own ? { ...plates.style, ...plates.styles![own.id] } : plates.style;

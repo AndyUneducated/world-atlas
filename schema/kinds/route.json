@@ -1,0 +1,140 @@
+{
+ "kind": "route",
+ "name": {
+  "zh": "线路",
+  "en": "Route"
+ },
+ "doc": "A road, street, railway or metro line: written in world/transport or generated with its city, built by the region build.",
+ "type": {
+  "field": "network",
+  "enum": "network",
+  "named_by": "type"
+ },
+ "belongs": {
+  "how": "located",
+  "stated": false
+ },
+ "pictures": {},
+ "inputs": {
+  "line": "A railway: its stations and how it runs between them.",
+  "legs": "A road: its legs between cities.",
+  "build_order": "The order the region build lays lines out in.",
+  "tunnel_cost": "How readily the line tunnels.",
+  "structure_names": "The names of its longest bridge and tunnel (written into structures).",
+  "tunnel_names": "Names for its tunnels.",
+  "station_names": "Names for its stations.",
+  "operator": "Who runs it, where not its territory's operator (written into road/service).",
+  "crossing": "A line between territories: where it crosses.",
+  "undersea": "A line between territories: its undersea stretch.",
+  "closed": "A stretch closed to traffic.",
+  "unlimited": "A road with no speed limit."
+ },
+ "fields": {
+  "network": "#network",
+  "class": "#route_class",
+  "source?": "str",
+  "notes?": "text",
+  "bbox": "@BBox",
+  "center": "@LngLat",
+  "ancestors": {
+   "$sealed": "lineage, ancestorsOf, isWithin, nearestAbove",
+   "$type": "id:division|natural[]"
+  },
+  "state?": {
+   "$sealed": "stateOf, ownState",
+   "$type": "id:division"
+  },
+  "spans?": {
+   "$doc": "The states it crosses, where it crosses several of an island, by their share of it; it then has no `state`.",
+   "$sealed": "whereOf, spansOf",
+   "$type": "id:division[]"
+  },
+  "color?": {
+   "$doc": "A railway's or metro line's own colour.",
+   "$sealed": "accentColor",
+   "$type": "color"
+  },
+  "stats": {
+   "length_km": "num",
+   "undersea_tunnel_km?": "num"
+  },
+  "ref?": "str",
+  "maglev?": {
+   "$doc": "An intercity railway built as a maglev line: true in a vacuum tube, open in the open air.",
+   "$type": {
+    "$enum": [
+     true,
+     "open"
+    ]
+   }
+  },
+  "conventional?": {
+   "$doc": "A wheeled railway under 400 km/h.",
+   "$type": "bool"
+  },
+  "via": {
+   "$doc": "The cities a road passes, a railway's stations, in order.",
+   "$type": "id:division|place[]"
+  },
+  "ring?": "bool",
+  "ends_at_network?": "bool",
+  "straight?": "bool",
+  "segments?": "@RouteSegment[]",
+  "crosses?": {
+   "$doc": "Streets and city roads: the named streets or routes they meet, in order from one end (M137).",
+   "$type": "id:route[]"
+  },
+  "along?": {
+   "$doc": "Streets: the landmark sites on them, in order from one end (M137).",
+   "$type": "id:place[]"
+  },
+  "shield?": {
+   "$doc": "Territorial routes: the symbol on the route shield (src/lib/glyphs.ts).",
+   "$type": "#glyph"
+  },
+  "shield_style?": "#shield_style",
+  "territories?": {
+   "$doc": "Routes between territories: the two they join.",
+   "$type": "id:division[]"
+  },
+  "engineering?": "@Engineering",
+  "background?": {
+   "$doc": "Why and how the line was built.",
+   "$type": "text"
+  },
+  "structures?": {
+   "$doc": "The longest bridge, tunnel and snow shed built under the line.",
+   "$map": "@Structure",
+   "$keys": "#structure_kind"
+  },
+  "wonder?": {
+   "$doc": "On a line the wonder is one of its structures.",
+   "$extends": "@Wonder",
+   "structure?": "#structure_kind"
+  },
+  "image?": {
+   "$doc": "A wonder's painting.",
+   "$sealed": "markOf, pictureOf",
+   "$type": "str"
+  },
+  "speed?": {
+   "$doc": "Limits along the route, km/h, highest first; null means no limit.",
+   "limits": {
+    "$list": "num | null"
+   }
+  },
+  "tech?": {
+   "$type": "@RailTech",
+   "$source": {
+    "$extends": "@RailTech",
+    "signalling?": "str"
+   }
+  },
+  "road?": "@RoadFacts",
+  "service?": "@RailService",
+  "operated_by?": {
+   "$doc": "The company it belongs to.",
+   "$type": "id:organization"
+  }
+ }
+}

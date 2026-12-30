@@ -8,7 +8,8 @@ const PLACEHOLDER = new RegExp(RULES.placeholder); // a withheld name or a rule,
 
 export const linkPattern = () => new RegExp(RULES.link, "g");
 
-import type { AtlasData, Entity } from "./types";
+import { seatedPeople } from "./read/seats";
+import type { AtlasData, Holder } from "./types";
 
 type NameIndex = { re: RegExp | null; ids: Map<string, string | null> };
 const indexes = new WeakMap<object, Record<"zh" | "en", NameIndex>>();
@@ -20,35 +21,25 @@ export function personNames(data: AtlasData): Record<"zh" | "en", NameIndex> {
   const cached = indexes.get(data.entities);
   if (cached) return cached;
   const ids = { zh: new Map<string, string | null>(), en: new Map<string, string | null>() };
-  const add = (n: unknown) => {
-    if (!n || typeof n !== "object") return;
-    const { zh, en, id } = n as { zh?: unknown; en?: unknown; id?: unknown };
-    if (typeof zh !== "string" || typeof en !== "string" || PLACEHOLDER.test(en)) return;
-    const pid = typeof id === "string" && data.entities[id] ? id : null;
+  const add = ({ zh, en, id }: Holder) => {
+    if (PLACEHOLDER.test(en)) return;
+    const pid = id ?? null; // a holder's id is their card (the build writes it only for a card that exists)
     if (zh.length >= 3 && !ids.zh.get(zh)) ids.zh.set(zh, pid);
     if (/\s/.test(en.trim()) && !ids.en.get(en)) ids.en.set(en, pid);
   };
-  const walk = (x: unknown): void => {
-    if (Array.isArray(x)) x.forEach(walk);
-    else if (x && typeof x === "object") {
-      const o = x as Record<string, unknown>;
-      add(o.name);
-      if (Array.isArray(o.judges)) o.judges.forEach(add);
-      for (const v of Object.values(o)) if (v && typeof v === "object") walk(v);
-    }
-  };
-  for (const e of Object.values(data.entities) as Entity[]) {
-    if (e.kind === "person") add({ ...e.names, id: e.id });
-    else if (e.kind === "division" || e.kind === "party" || e.kind === "organization" || e.kind === "bloc" || e.kind === "force") walk(e);
+  // everyone a card seats, by the seats its kind's definition lists (M313), and everyone with a card
+  for (const e of Object.values(data.entities)) {
+    if (e.kind === "person") add({ zh: e.names.zh, en: e.names.en, id: e.id });
+    else seatedPeople(e).forEach(add);
   }
   // M229: a force's name and its other names link its card wherever a text gives them in full (the build checks that
   // no name belongs to two forces); a person's name of the same spelling keeps the link
   const forces = { zh: new Map<string, string | null>(), en: new Map<string, string | null>() };
   const put = (m: Map<string, string | null>, n: string, id: string) => m.set(n, m.has(n) && m.get(n) !== id ? null : id);
-  for (const e of Object.values(data.entities) as Entity[]) {
+  for (const e of Object.values(data.entities)) {
     if (e.kind !== "force") continue;
-    for (const zh of [e.names.zh, ...(e.force?.aliases?.zh ?? [])]) if (zh.length >= 3) put(forces.zh, zh, e.id);
-    for (const en of [e.names.en, ...(e.force?.aliases?.en ?? [])]) if (/\s/.test(en.trim())) put(forces.en, en, e.id);
+    for (const zh of [e.names.zh, ...(e.force.aliases?.zh ?? [])]) if (zh.length >= 3) put(forces.zh, zh, e.id);
+    for (const en of [e.names.en, ...(e.force.aliases?.en ?? [])]) if (/\s/.test(en.trim())) put(forces.en, en, e.id);
   }
   for (const l of ["zh", "en"] as const) for (const [n, id] of forces[l]) if (id && !ids[l].get(n)) ids[l].set(n, id);
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

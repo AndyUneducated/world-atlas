@@ -4,10 +4,12 @@ order. The honour lines stay the one source: the order, grade and years are read
 from __future__ import annotations
 
 import re
+
+from . import schema
 from pathlib import Path
 
 IMAGES = Path(__file__).resolve().parents[2] / "public" / "orders"
-TYPES = ("order", "medal", "title", "commemorative", "court", "service")
+TYPES = schema.values("order_type")  # schema/enums.json, with their names
 # a year, not an amount or a count: not followed by 万, 元, 人, 名, 枚 …
 YEAR = re.compile(r"(?<!\d)(1[7-9]\d\d|20[0-5]\d)(?!\d)(?!\s*[万亿元人名枚点米])")
 TIMES = re.compile(r"^\D{0,4}?[×x](\d+)|^\D{0,4}?(\d+)\s*次")  # right after the order and grade: ×3, 3次
@@ -47,7 +49,7 @@ def annotate(world, entities: dict) -> list[str]:
              # issuer: who awards it (a state, a territory, a province, a union of states); the state it belongs to
              # is worked out from that as every card's is (belong.py)
              "order": {"issuer": st["id"],
-                       **{k: o[k] for k in ("precedence", "established", "grades", "awarded_for", "design", "ribbon") if k in o}},
+                       **{k: o[k] for k in schema.shape_keys("OrderFacts") if k in o}},
              "holders": []}
         if (IMAGES / f"{oid}.webp").exists():
             e["image"] = f"orders/{oid}.webp"

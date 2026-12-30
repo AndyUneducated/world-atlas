@@ -1,5 +1,8 @@
 import { GLYPHS } from "./glyphs";
-import type { Entity } from "./types";
+import type { CardOf, Entity } from "./types";
+
+/** What a route shield is drawn from: the route's number, its network and the symbol and design of its shield. */
+export type Signed = Pick<CardOf<"route">, "id" | "ref" | "network" | "shield" | "shield_style">;
 
 /**
  * Route shields, drawn on a canvas so the map (as a style image) and the cards (as an <img>) share them.
@@ -37,7 +40,7 @@ function parseRef(ref: string) {
   return r ? { series: r[1], region: "", number: r[2] } : null;
 }
 
-export const hasShield = (e: Entity) => e.kind === "route" && !!e.ref && !!parseRef(e.ref) && /^(national|territorial)_/.test(e.network ?? "");
+export const hasShield = (e: Entity) => e.kind === "route" && !!e.ref && !!parseRef(e.ref) && /^(national|territorial)_/.test(e.network);
 
 function canvas(w: number, h: number, ratio: number) {
   const c = document.createElement("canvas");
@@ -317,10 +320,10 @@ function spade(number: string, glyph: string | undefined, ratio: number): Shield
 
 const STYLES = { crest: territorial, maritime, polar, tropic, spade };
 
-export function drawShield(route: Entity, ratio = 2): Shield | null {
+export function drawShield(route: Signed, ratio = 2): Shield | null {
   const p = route.ref ? parseRef(route.ref) : null;
   if (!p) return null;
-  if (route.network?.startsWith("national_")) return national(p.series, p.region, p.number, ratio);
+  if (route.network.startsWith("national_")) return national(p.series, p.region, p.number, ratio);
   return STYLES[route.shield_style ?? "crest"](p.number, route.shield, ratio);
 }
 
@@ -330,7 +333,7 @@ export const shieldImageId = (ref: string) => `rshield|${ref}`;
 const urls = new Map<string, { src: string; width: number; height: number }>();
 
 /** The shield as an image URL for the cards and lists, cached per route. */
-export function shieldUrl(route: Entity) {
+export function shieldUrl(route: Signed) {
   const hit = urls.get(route.id);
   if (hit) return hit;
   const s = drawShield(route, 3);

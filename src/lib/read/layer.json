@@ -1,14 +1,13 @@
 {
-  "_comment": "The reading layer's boundary (M312, docs/engineering.md §4), enforced by scripts/check-reading-layer.mjs (npm run check:layer, part of npm run build and of CI). `sealed`: the fields of a card that have a reader; the list must be the fields of SealedFields in raw.ts, which keeps them out of the type every component sees, so tsc rejects a plain read of any of them. Each name is also banned as a property anywhere outside the layer (.name, ?.name, [\"name\"], and as a key taken out by destructuring a cast), whatever the type of what it is read from; `except` lists the places where the same word is a field of something that is not a card, as `file: receiver` with what it is. `shapes`: an inline object type naming a sealed field is banned (it would give a card a second, unsealed type); src/lib/types.ts, where the data's types are declared, is exempt, and the inline shapes of things that are no card are listed. `casts`: the ways round a type (as any, as unknown as, a cast to a written shape, an `any` annotation, a key cast to keyof Entity) are banned outright outside the layer; `allow` lists the lines that cast something that is not a card, by file and a piece of the line. `bans`: what a type cannot seal, by pattern. The type is the mechanism and these are a second net: a type declared by name outside the layer that has a sealed field, a card walked as a bag of keys (Object.entries(e)), a key passed as a variable to a helper, or `\"state\" in e` is not something a text check can tell from honest code, and is left to review. To give a field one reader: move it from Entity (types.ts) to SealedFields, add it here, write the reader in this folder.",
+  "_comment": "The reading layer's boundary (M312, docs/engineering.md §4), enforced by scripts/check-reading-layer.mjs (npm run check:layer, part of npm run build and of CI). Which fields of a card have a reader is said in the cards' definition: a field marked `$sealed` in schema/kinds/<kind>.json, with its readers (M313); scripts/gen-schema.mjs leaves each out of the type every component sees, so tsc rejects a plain read of any of them. Each sealed name is also banned as a property anywhere outside the layer (.name, ?.name, [\"name\"], and as a key taken out by destructuring a cast), whatever the type of what it is read from; `sealed.<field>.except` lists the places where the same word is a field of something that is not a card, as `file: receiver` with what it is. `generated`: the files scripts/gen-schema.mjs writes, which declare the types and are not checked. `shapes`: an inline object type naming a sealed field is banned (it would give a card a second, unsealed type); src/lib/types.ts, where the data's other types are declared, is exempt, and the inline shapes of things that are no card are listed. `casts`: the ways round a type (as any, as unknown as, a cast to a written shape, an `any` annotation, a key cast to keyof Entity) are banned outright outside the layer; `allow` lists the lines that cast something that is not a card, by file and a piece of the line. `bans`: what a type cannot seal, by pattern. The type is the mechanism and these are a second net: a type declared by name outside the layer that has a sealed field, a card walked as a bag of keys (Object.entries(e)), a key passed as a variable to a helper, or `\"state\" in e` is not something a text check can tell from honest code, and is left to review. To give a field one reader: mark it `$sealed` in its kind's definition, run `npm run gen`, write the reader in this folder.",
   "layer": [
     "src/lib/read/"
   ],
+  "generated": [
+    "src/lib/schema/"
+  ],
   "sealed": {
-    "ancestors": {
-      "reader": "lineage, ancestorsOf, isWithin, nearestAbove"
-    },
     "parent": {
-      "reader": "parentOf, ownParent",
       "except": {
         "src/components/Company.tsx: c": "a company's parent company (Entity.company.parent)",
         "src/components/InfoCard.tsx: force": "the force above a force (ForceFacts.parent)",
@@ -17,14 +16,12 @@
       }
     },
     "in": {
-      "reader": "parentOf, ownParent",
       "except": {
         "src/components/InfoCard.tsx: s": "the division a plate series is issued in (plates.series[].in)",
         "src/flagsheet.tsx: s": "the division a plate series is issued in (plates.series[].in)"
       }
     },
     "state": {
-      "reader": "stateOf, ownState",
       "except": {
         "src/components/Loader.tsx: p": "the state of the download (LoadProgress.state)",
         "src/components/Loader.tsx: progress": "the state of the download (LoadProgress.state)",
@@ -34,23 +31,7 @@
         "src/components/ErrorBoundary.tsx: this": "a React component's own state"
       }
     },
-    "home": {
-      "reader": "stateOf, ownState",
-      "except": {
-        "src/components/Company.tsx: c": "a division's own companies (Entity.companies.home)"
-      }
-    },
-    "seated": {
-      "reader": "stateOf, ownState"
-    },
-    "based": {
-      "reader": "seatOf"
-    },
-    "ward": {
-      "reader": "lineage"
-    },
     "color": {
-      "reader": "accentColor",
       "except": {
         "src/components/CardParts.tsx: p": "a share of a bar (Share.color)",
         "src/components/CardParts.tsx: r": "a share of a bar (Share.color)",
@@ -67,47 +48,18 @@
         "src/lib/style.ts: coast": "the map theme's coast line"
       }
     },
-    "post": {
-      "reader": "personPost, personPostSince, headLine"
-    },
-    "roles": {
-      "reader": "personRank, personSeats"
-    },
-    "portrait": {
-      "reader": "markOf"
-    },
-    "portrait_thumb": {
-      "reader": "markOf"
-    },
-    "image": {
-      "reader": "markOf, pictureOf"
-    },
     "logo": {
-      "reader": "markOf, logoOf",
       "except": {
         "src/components/EntityMark.tsx: s": "the size a logo is drawn at"
       }
     },
-    "logo_mark": {
-      "reader": "markOf"
-    },
     "flag": {
-      "reader": "flagOf, hasFlag, markOf",
       "except": {
         "src/components/EntityMark.tsx: s": "the size a flag is drawn at",
         "src/components/Nation.tsx: shared": "the flag section of a card, a piece of the page",
         "src/components/PlateArt.tsx: emblem": "the card whose flag a plate carries (PlateEmblem.flag)",
         "src/flagsheet.tsx: r": "a design record's flag, drawn through withFlag"
       }
-    },
-    "emblem_of": {
-      "reader": "fliesFlagOf"
-    },
-    "spans": {
-      "reader": "spansOf, whereOf"
-    },
-    "emblems_as": {
-      "reader": "emblemsAs"
     }
   },
   "casts": {
@@ -147,11 +99,6 @@
         "file": "src/lib/focus.ts",
         "has": "f.properties as {",
         "what": "a map feature's properties"
-      },
-      {
-        "file": "src/lib/people.ts",
-        "has": "n as { zh?: unknown; en?: unknown; id?: unknown }",
-        "what": "a name found while walking a card's data"
       },
       {
         "file": "src/lib/style.ts",

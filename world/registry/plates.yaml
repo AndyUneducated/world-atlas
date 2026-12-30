@@ -5,7 +5,7 @@
 #   (no I or O), X either, H a Heavenly Stem, anything else as it stands; a | parts whole wordings to choose from.
 # style: how the plate is drawn (src/components/PlateArt.tsx): bg, fg, border (fg unless given), serial_color, font (hanzi),
 #   upright; emblem and emblem2: {mark (src/lib/plateMarks.tsx) | charge, color | flag: a division's id, crop: [x, y, side] |
-#   own: the division's own arms; at: left, mid or right; size; tile: a coloured square behind it}; band (left): {color, text,
+#   own: the division's own arms; align: left, mid or right; size; tile: a coloured square behind it}; band (left): {color, text,
 #   emblem}; top and foot strips: {color, text, fg}; arabic: the serial again in Eastern Arabic numerals; side: a word on the right.
 # styles: what differs for one of the state's divisions and everything in it. series: other plates, each with a whole sample (in: whose look
 #   it starts from, one of `styles`).
@@ -987,7 +987,7 @@ states:
     level1: "latin2"
     level2: "digit"
     serial: "NNNN LL"
-    style: {"bg": "#FFFFFF", "fg": "#111111", "emblem": {"flag": "div_srn7wv", "at": "mid", "size": 0.9, "crop": [12, 2, 36]}}
+    style: {"bg": "#FFFFFF", "fg": "#111111", "emblem": {"flag": "div_srn7wv", "align": "mid", "size": 0.9, "crop": [12, 2, 36]}}
     rule:
       zh: "省两个字母，城市一个数字（首府为 1），再加六位序号"
       en: "Two letters for the province, one digit for the city (1 for the capital), then a serial of six"
@@ -1146,7 +1146,7 @@ states:
     level1: "special"
     level2: "none"
     serial: "NNNNN"
-    style: {"bg": "#FFFFFF", "fg": "#111111", "emblem": {"flag": "div_mxk885", "size": 1}, "emblem2": {"flag": "div_srn7wv", "at": "right", "size": 1, "crop": [12, 2, 36]}}
+    style: {"bg": "#FFFFFF", "fg": "#111111", "emblem": {"flag": "div_mxk885", "size": 1}, "emblem2": {"flag": "div_srn7wv", "align": "right", "size": 1, "crop": [12, 2, 36]}}
     special: "MP"
     rule:
       zh: "共管市专用 MP 系列，再加五位序号"
@@ -1169,7 +1169,7 @@ states:
       - {"code": "U", "names": {"zh": "联盟机关", "en": "Union bodies"}, "sample": "U 0417", "style": {"bg": "#1466A8", "fg": "#F2B705", "border": "#F2B705", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
       - {"code": "CD", "names": {"zh": "代表团和使团", "en": "Delegations and missions"}, "sample": "CD 12 305", "style": {"fg": "#1466A8", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
       - {"code": "UF", "names": {"zh": "联合部队", "en": "Joint forces"}, "sample": "UF A 2281", "style": {"bg": "#1A1A1A", "fg": "#FFFFFF", "band": {"color": "#1A1A1A", "emblem": {"mark": "ilmara_oars"}}}}
-      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "KOP 731 EV", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "at": "right", "tile": "#2E9E5B"}, "band": {"color": "#1466A8", "text": "SL", "emblem": {"mark": "ilmara_oars"}}}}
+      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "KOP 731 EV", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "align": "right", "tile": "#2E9E5B"}, "band": {"color": "#1466A8", "text": "SL", "emblem": {"mark": "ilmara_oars"}}}}
     rule:
       zh: "全联盟一种格式：城市代码三个字母（联盟区是 UD），三位数字，两个字母（不用 I 和 O）；左侧色带上是盟徽和国家代码"
       en: "One format for the whole Union: three letters for the city (UD for the Union District), three digits and two letters (no I or O), with the Union's emblem and the state's code on a band at the left"
@@ -1187,7 +1187,7 @@ states:
       - {"code": "U", "names": {"zh": "联盟机关", "en": "Union bodies"}, "sample": "U 0417", "style": {"bg": "#1466A8", "fg": "#F2B705", "border": "#F2B705", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
       - {"code": "CD", "names": {"zh": "代表团和使团", "en": "Delegations and missions"}, "sample": "CD 12 305", "style": {"fg": "#1466A8", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
       - {"code": "UF", "names": {"zh": "联合部队", "en": "Joint forces"}, "sample": "UF F 3107", "style": {"bg": "#1A1A1A", "fg": "#FFFFFF", "band": {"color": "#1A1A1A", "emblem": {"mark": "ilmara_oars"}}}}
-      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "RAU 605 HV", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "at": "right", "tile": "#2E9E5B"}}}
+      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "RAU 605 HV", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "align": "right", "tile": "#2E9E5B"}}}
     rule:
       zh: "城市三个字母（联盟区两个字母 UD），再加三位数字和两个字母（不用 I 和 O）；区县沿用所在市的车牌"
       en: "Three letters for the city (two, UD, for the Union District), then three digits and two letters (no I or O); districts and counties use their city's plate"
@@ -1229,7 +1229,7 @@ states:
       - {"code": "U", "names": {"zh": "联盟机关", "en": "Union bodies"}, "sample": "U 2204", "style": {"bg": "#1466A8", "fg": "#F2B705", "border": "#F2B705", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
       - {"code": "CD", "names": {"zh": "代表团和使团", "en": "Delegations and missions"}, "sample": "CD 07 118", "style": {"fg": "#1466A8", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
       - {"code": "UF", "names": {"zh": "联合部队", "en": "Joint forces"}, "sample": "UF A 2281", "style": {"bg": "#1A1A1A", "fg": "#FFFFFF", "band": {"color": "#1A1A1A", "emblem": {"mark": "ilmara_oars"}}}}
-      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "OST 219 KM", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "at": "right", "tile": "#2E9E5B"}}}
+      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "OST 219 KM", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "align": "right", "tile": "#2E9E5B"}}}
     rule:
       zh: "城市三个字母，再加三位数字和两个字母（不用 I 和 O）；区县沿用所在市的车牌"
       en: "Three letters for the city, then three digits and two letters (no I or O); districts and counties use their city's plate"
@@ -1266,7 +1266,7 @@ states:
       - {"code": "U", "names": {"zh": "联盟机关", "en": "Union bodies"}, "sample": "U 3310", "style": {"bg": "#1466A8", "fg": "#F2B705", "border": "#F2B705", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
       - {"code": "CD", "names": {"zh": "代表团和使团", "en": "Delegations and missions"}, "sample": "CD 21 064", "style": {"fg": "#1466A8", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
       - {"code": "UF", "names": {"zh": "联合部队", "en": "Joint forces"}, "sample": "UF A 0916", "style": {"bg": "#1A1A1A", "fg": "#FFFFFF", "band": {"color": "#1A1A1A", "emblem": {"mark": "ilmara_oars"}}}}
-      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "REV 480 PA", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "at": "right", "tile": "#2E9E5B"}}}
+      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "REV 480 PA", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "align": "right", "tile": "#2E9E5B"}}}
     rule:
       zh: "城市三个字母，再加三位数字和两个字母（不用 I 和 O）；区县沿用所在市的车牌"
       en: "Three letters for the city, then three digits and two letters (no I or O); districts and counties use their city's plate"
@@ -1297,7 +1297,7 @@ states:
       - {"code": "U", "names": {"zh": "联盟机关", "en": "Union bodies"}, "sample": "U 4052", "style": {"bg": "#1466A8", "fg": "#F2B705", "border": "#F2B705", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
       - {"code": "CD", "names": {"zh": "代表团和使团", "en": "Delegations and missions"}, "sample": "CD 15 227", "style": {"fg": "#1466A8", "band": {"color": "#1466A8", "emblem": {"mark": "ilmara_oars"}}}}
       - {"code": "UF", "names": {"zh": "联合部队", "en": "Joint forces"}, "sample": "UF L 4410", "style": {"bg": "#1A1A1A", "fg": "#FFFFFF", "band": {"color": "#1A1A1A", "emblem": {"mark": "ilmara_oars"}}}}
-      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "HER 137 ZE", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "at": "right", "tile": "#2E9E5B"}}}
+      - {"names": {"zh": "电动和氢能车", "en": "Electric and hydrogen vehicles"}, "sample": "HER 137 ZE", "style": {"emblem2": {"charge": "lightning", "color": "#FFFFFF", "align": "right", "tile": "#2E9E5B"}}}
     rule:
       zh: "城市三个字母，再加三位数字和两个字母（不用 I 和 O）；区县沿用所在市的车牌"
       en: "Three letters for the city, then three digits and two letters (no I or O); districts and counties use their city's plate"

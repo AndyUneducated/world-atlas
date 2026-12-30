@@ -33,71 +33,12 @@
 import type { ReactNode } from "react";
 import { CHARGES } from "./charges";
 import { FLAGS, star } from "./flags";
-import { NATION_FLAGS } from "./nationFlags";
-import type { CityFlagSpec, Entity } from "./types";
+import { isFlagDesign, NATION_FLAGS, type NationFlag } from "./nationFlags";
+import type { CityFlagSpec, Entity, FlagDesign, FlagLayout, TerritoryFlag } from "./types";
 
 const W = 60;
 const H = 40;
 
-export const FLAG_LAYOUTS = [
-  "ensign",
-  "banner",
-  "horizon",
-  "border",
-  "ivuran",
-  "sun_canton",
-  "seal",
-  "nordic",
-  "bands",
-  "hoist",
-  "diagonal",
-  "mirror",
-  "quartered",
-  "saltire",
-  "greek_cross",
-  "chevron",
-  "chief",
-  "canton",
-  "pall",
-  "stripes",
-  "checky",
-  "rings",
-  "tricolour_arms",
-  "shield",
-  "wide_center",
-  "dancetty",
-  "wavy_bars",
-  "star_ring",
-  "sunburst",
-  "gyronny",
-  "fimbriated",
-  "bend",
-  "bordure_disc",
-  "badge",
-  "initials",
-  "wordmark",
-  "swoosh",
-  "split_disc",
-  "arc",
-  "aurora",
-  "soviet_stripe",
-  "lozenge",
-  "pale",
-  "spanish_fess",
-  "bicolour_arms",
-  "paly",
-  "lozengy",
-  "bend_sinister",
-  "per_saltire",
-  "triangle_stars",
-  "canton_stars",
-  "cross_canton",
-  "base_wave",
-  "chief_stars",
-  "offset_disc",
-  "serrated_hoist",
-  "quarterly_cross",
-] as const;
 
 interface Ctx {
   id: string;
@@ -136,8 +77,9 @@ function Charge({
   size: number;
   outline?: string;
 }) {
-  const draw = name ? CHARGES[name] : undefined;
-  if (!draw) return null;
+  if (!name) return null;
+  const draw = CHARGES[name];
+  if (!draw) throw new Error(`charge ${JSON.stringify(name)} has no drawing (src/lib/charges.tsx; the site's test holds the drawings to schema/enums.json flag_charge)`);
   const key = `${id}-${name}-${Math.round(x * 10)}-${Math.round(y * 10)}`;
   const box = (s: number) => ({
     x: x - s * 0.6,
@@ -1443,7 +1385,8 @@ function quarterlyCross(c: Ctx) {
   );
 }
 
-const LAYOUTS: Record<(typeof FLAG_LAYOUTS)[number], (c: Ctx) => ReactNode> = {
+/** Every layout by its name: the names are the definition's (schema/enums.json flag_layout). */
+const LAYOUTS: Record<FlagLayout, (c: Ctx) => ReactNode> = {
   ensign,
   banner,
   horizon,
@@ -1503,31 +1446,21 @@ const LAYOUTS: Record<(typeof FLAG_LAYOUTS)[number], (c: Ctx) => ReactNode> = {
   quarterly_cross: quarterlyCross,
 };
 
-/** A city's flag on the 60×40 box, or null if its layout is unknown. */
+/** A drawn flag on the 60×40 box. Its layout is one the definition lists, so it has a drawing. */
 export function cityFlag(
   spec: CityFlagSpec,
   id: string,
   names: Entity["names"],
-  territoryFlag?: string,
+  territoryFlag?: FlagDesign | TerritoryFlag,
 ): ReactNode {
-  const draw = LAYOUTS[spec.layout as keyof typeof LAYOUTS];
-  if (!draw) return null;
+  const draw = LAYOUTS[spec.layout];
   // the parent's flag for an ensign's canton: a territory's drawing, or a state's own flag stretched to the canton
-  const nation = territoryFlag ? NATION_FLAGS[territoryFlag] : undefined;
-  const territory = territoryFlag
-    ? (FLAGS[territoryFlag] ??
-      (nation &&
-        ((tid: string) => (
-          <svg
-            width={W}
-            height={H}
-            viewBox={`0 0 ${nation.w} ${nation.h}`}
-            preserveAspectRatio="none"
-          >
-            {nation.draw(tid)}
-          </svg>
-        ))))
-    : undefined;
+  const stretched = (nation: NationFlag) => (tid: string) => (
+    <svg width={W} height={H} viewBox={`0 0 ${nation.w} ${nation.h}`} preserveAspectRatio="none">
+      {nation.draw(tid)}
+    </svg>
+  );
+  const territory = territoryFlag === undefined ? undefined : isFlagDesign(territoryFlag) ? stretched(NATION_FLAGS[territoryFlag]) : FLAGS[territoryFlag];
   const ctx: Ctx = { id, spec, names, territory };
   return (
     <>

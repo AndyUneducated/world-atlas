@@ -4,6 +4,7 @@
  * `id` keeps gradient and clip ids unique when several flags are on the page.
  */
 import type { ReactNode } from "react";
+import type { TerritoryFlag } from "./types";
 
 const W = 60;
 const H = 40;
@@ -184,7 +185,7 @@ function california() {
   );
 }
 
-export const FLAGS: Record<string, (id: string) => ReactNode> = {
+export const FLAGS: Record<TerritoryFlag, (id: string) => ReactNode> = {
   north_viking: northViking,
   viking_islands: vikingIslands,
   arctic_ocean: arcticOcean,

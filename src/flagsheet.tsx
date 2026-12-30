@@ -8,7 +8,8 @@ import { createRoot } from "react-dom/client";
 import { Flag } from "./components/Emblem";
 import { LicencePlate } from "./components/LicencePlate";
 import { CHARGES } from "./lib/charges";
-import { cityFlag, FLAG_LAYOUTS } from "./lib/cityFlags";
+import { cityFlag } from "./lib/cityFlags";
+import { FLAG_LAYOUT_VALUES } from "./lib/types";
 import { BASE_URL, EMPTY_FC } from "./lib/data";
 import { hasFlag, isWithin, stateOf, withFlag, type FlagSpec } from "./lib/read";
 import { LAYER_FILES, type AtlasData, type Entity } from "./lib/types";
@@ -50,17 +51,17 @@ function Plates({ data }: { data: AtlasData }) {
   return (
     <div style={{ padding: 16, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(430px, 1fr))", gap: 10 }}>
       {all
-        .filter((e) => e.plates?.sample)
-        .map((e) => (
+        .flatMap((e) => ((e.kind === "division" || e.kind === "bloc") && e.plates?.sample ? [{ e, plates: e.plates, sample: e.plates.sample }] : []))
+        .map(({ e, plates, sample }) => (
           <figure key={e.id} style={{ margin: 0, background: "#fff", padding: 10, borderRadius: 8 }}>
             <figcaption style={{ font: "12px system-ui", marginBottom: 6 }}>{e.names.zh}</figcaption>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
-              <LicencePlate data={data} entity={e} text={e.plates!.sample!} size={24} />
-              {(e.children ?? []).slice(0, 5).map((id) => {
+              <LicencePlate data={data} entity={e} text={sample} size={24} />
+              {(e.kind === "division" ? e.children : []).slice(0, 5).map((id) => {
                 const c = data.entities[id];
-                return c?.plate_sample && <LicencePlate key={id} data={data} entity={c} text={c.plate_sample} size={19} />;
+                return c.kind === "division" && c.plate_sample && <LicencePlate key={id} data={data} entity={c} text={c.plate_sample} size={19} />;
               })}
-              {e.plates!.series?.map((s) => (
+              {plates.series?.map((s) => (
                 <LicencePlate key={s.names.en} data={data} entity={data.entities[s.in ?? ""] ?? e} text={s.sample} style={s.style} size={19} />
               ))}
             </div>
@@ -123,7 +124,7 @@ function Layouts() {
         gap: 8,
       }}
     >
-      {FLAG_LAYOUTS.map((l) => (
+      {FLAG_LAYOUT_VALUES.map((l) => (
         <figure key={l} style={{ margin: 0 }}>
           <svg viewBox="0 0 60 40" width={132} height={88}>
             {cityFlag(

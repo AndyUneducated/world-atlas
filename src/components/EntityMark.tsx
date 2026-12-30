@@ -140,7 +140,7 @@ function HeadMark({ entity, mark, accent }: { entity: Entity; mark: Mark; accent
     case "shield":
       return (
         <span className="mt-1 grid h-12 shrink-0 place-items-center drop-shadow-[0_3px_8px_rgba(0,0,0,0.25)]">
-          <RouteShield entity={entity} height={44} />
+          <RouteShield entity={mark.of} height={44} />
         </span>
       );
     case "line":
@@ -189,7 +189,7 @@ export function EntityMark({ entity, size }: { entity: Entity; size: MarkSize })
       case "flag":
         return <Flag entity={mark.of} size={s.flag} />;
       case "shield":
-        return <RouteShield entity={entity} height={s.shield} maxWidth={s.column} />;
+        return <RouteShield entity={mark.of} height={s.shield} maxWidth={s.column} />;
       case "line":
         return <LineBar color={accent} width={s.bar[0]} height={s.bar[1]} />;
       case "number":

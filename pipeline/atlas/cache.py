@@ -15,6 +15,7 @@ from .world import ROOT
 CACHE_DIR = ROOT / ".cache"
 REGION_DIR = CACHE_DIR / "regions"
 CODE_DIR = Path(__file__).resolve().parent
+SCHEMA_DIR = CODE_DIR.parents[1] / "schema"
 IMPORT = re.compile(r"^\s*from \.(\w+) import|^\s*from \. import ([^\n(]+|\([^)]*\))", re.M)
 
 
@@ -45,6 +46,11 @@ def _code_digest(modules: tuple[str, ...]) -> str:
     h = hashlib.sha256()
     for m in modules:
         h.update((CODE_DIR / f"{m}.py").read_bytes())
+    # the cards' definition (schema/, M313) is read by that code as data: an enumeration or a field edited there
+    # changes what a region builds as surely as an edit to the code does
+    for p in sorted(SCHEMA_DIR.rglob("*.json")):
+        h.update(p.relative_to(SCHEMA_DIR).as_posix().encode())
+        h.update(p.read_bytes())
     return h.hexdigest()
 
 

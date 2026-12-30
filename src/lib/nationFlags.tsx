@@ -7,6 +7,7 @@
 import type { ReactNode } from "react";
 import { falconDisplayed, OAR_DISC, oarBlades, oathHand, pearlCrown } from "./chargesIlmara";
 import { star, waves } from "./flags";
+import type { FlagDesign, TerritoryFlag } from "./types";
 
 export interface NationFlag {
   w: number;
@@ -1373,7 +1374,9 @@ function valkenoord() {
   );
 }
 
-export const NATION_FLAGS: Record<string, NationFlag> = {
+/** Every design by its name: the names are the definition's (schema/enums.json flag_design), so one without a drawing,
+ * or a drawing under a name the definition does not list, does not compile. */
+export const NATION_FLAGS: Record<FlagDesign, NationFlag> = {
   communist_canton: { w: 60, h: 40, draw: communistCanton },
   maoist_banner: { w: 60, h: 40, draw: maoistBanner },
   communist_centre: { w: 60, h: 40, draw: communistCentre },
@@ -1441,3 +1444,6 @@ export const NATION_FLAGS: Record<string, NationFlag> = {
   revon: { w: 40, h: 40, draw: revon },
   valkenoord: { w: 60, h: 40, draw: valkenoord },
 };
+
+/** Whether a flag named by a card is one of these designs (else it is a territory's, src/lib/flags.tsx). */
+export const isFlagDesign = (name: FlagDesign | TerritoryFlag): name is FlagDesign => name in NATION_FLAGS;

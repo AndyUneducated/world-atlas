@@ -1,0 +1,69 @@
+{
+ "kind": "order",
+ "name": {
+  "zh": "勋章",
+  "en": "Order"
+ },
+ "doc": "An order or decoration (M221): written in world/people/orders, built by pipeline/atlas/orders.py.",
+ "type": {
+  "field": "subtype",
+  "enum": "order_type",
+  "named_by": "type"
+ },
+ "belongs": {
+  "how": "anchored",
+  "by": "order.issuer",
+  "declared": false,
+  "stated": false
+ },
+ "pictures": {
+  "image": "pipeline/tools/medals.py make"
+ },
+ "fields": {
+  "names": "text",
+  "subtype": "#order_type",
+  "status": "#card_status",
+  "notes": "text",
+  "state?": {
+   "$doc": "The state or territory of its issuer; none for an order a union of states awards.",
+   "$sealed": "stateOf, ownState",
+   "$type": "id:division"
+  },
+  "ancestors": {
+   "$doc": "Its issuer, then what the issuer lies under.",
+   "$sealed": "lineage, ancestorsOf, isWithin, nearestAbove",
+   "$type": "id:division|bloc[]"
+  },
+  "image?": {
+   "$doc": "Its medal, a file under public/.",
+   "$sealed": "markOf, pictureOf",
+   "$type": "str"
+  },
+  "order": {
+   "$extends": "@OrderFacts",
+   "issuer": {
+    "$doc": "Who awards it: a state, a territory, a province or a union of states. Reader: issuerOf.",
+    "$type": "id:division|bloc"
+   }
+  },
+  "holders": {
+   "$doc": "Who holds it, read from the person and force cards (grade: an index into grades).",
+   "$list": {
+    "id": "id:person|force",
+    "grade?": "int",
+    "years?": "int[]",
+    "times?": "int"
+   }
+  }
+ },
+ "source": {
+  "$doc": "An order's record (world/people/orders/*.yaml). image: what its medal looks like, for the medal tool.",
+  "$extends": "@OrderFacts",
+  "id": "str",
+  "issuer": "id:division|bloc",
+  "names": "text",
+  "type": "#order_type",
+  "notes": "text",
+  "image": "str"
+ }
+}

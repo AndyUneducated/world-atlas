@@ -37,16 +37,15 @@ python pipeline/new_region.py <地区> --zh 岛名 --en "Island Name" --lonlat <
 
 ## 2. 新语言（如果有）
 
-新语言目前要在这些地方登记，漏一处就会报错或显示成代码：
+新语言要在这些地方登记，漏一处就会报错：
 
 | 位置 | 内容 |
 |:--|:--|
-| `pipeline/atlas/world.py` `NAME_LANGS`、`NATIVE_LANGS` | 语言标签 |
+| `schema/enums.json` `name_lang` | 语言标签、中英文名称和名片上的缩写（`tag`）；加完跑 `npm run gen`。管线的 `NAME_LANGS` 和网站的类型、名称表都从这里来（M313） |
+| `pipeline/atlas/world.py` `NATIVE_LANGS` | 可作本国语言的标签 |
 | `pipeline/atlas/pools.py` `LANGS` | 姓名库语言 |
 | `pipeline/atlas/politics.py` 语言显示名 | 中英文名称 |
 | `pipeline/import_csv.py` 列名 | 仅用 CSV 导入时需要 |
-| `src/lib/types.ts` `NAME_LANGS` | 与 Python 一致 |
-| `src/lib/i18n.ts` 语言名和缩写 | 名片上的「瓦」「拉」等 |
 | `world/economy.yaml` `languages_more` | **加在末尾**，顺序变了会改动其他地区的数字 |
 | `world/names/streets.yaml` `<语言>_words` | 街道用词 |
 
@@ -181,14 +180,18 @@ npx tsc -b && npm run dev # 浏览器里看一遍
    先画二三十张，拿名片对照肤色、发色、性别、军帽，没问题再画其余的；移民多的国家要在 `looks.yaml` 写 `base`（见 [people-research.md](people-research.md) 五）。
 6. **画框四周留够海**：海岸离画框边缘至少留 30 个设计单位，以后要加小岛或延长海角才有地方；框架上线以后不能改。
 7. **手写的车站写进铁路的 `via`**（写地点编号，不写城市编号），不然同一座城会有两座车站。
-8. **新的类型先起名**：给部队、勋章、组织、地点、语言等加一种新类型（或新语言）时，同时在网站的名称表里加中英文名
-   （多数在 `src/lib/i18n.ts`，清单见 `pipeline/atlas/labels.py`）。漏了的话 `build.py --lint` 和 `verify.py` 会报错，不会再悄悄显示成别的名字。
-   探索栏里按类型分组的（`src/lib/explore-groups.json`）还要在同一行写英文复数 `many`，`npm run test:site` 会查。
+8. **新的类型只在一处登记**（M313）：给部队、勋章、组织、地点、语言等加一种新类型时，在 `schema/enums.json` 对应的枚举里加一行，
+   写中英文名称；名片的类型还要有图标和探索栏分组（或写 `null` 表示不列）。然后 `npm run gen`。管线的名单、网站的名称表和图标都从这一行来；
+   漏了名称或图标 `build.py --check` 报错，没重新生成 `npm run build` 和 CI 报错。探索栏里按类型分小组的（自然地物、组织）同一行还要写英文复数 `many`，`npm run test:site` 会查。
+   新字段、新的一种名片怎么加见 [schema.md](schema.md)。
 9. **新地区不用为「所属」「颜色」「徽标」写任何东西**（M312）：每张名片属于哪个国家或领地（`state`）由构建按位置或名片点名的机构算出，
-   颜色和徽标由网站的读取层按规则读（`docs/engineering.md`「读取层」）。只有新增一种名片（新的 `kind`）时，要在 `src/lib/read/belonging.json` 登记它怎样归属。
+   颜色和徽标由网站的读取层按规则读（`docs/engineering.md`「读取层」）。只有新增一种名片（新的 `kind`）时，要在它的定义 `schema/kinds/<kind>.json` 里写 `belongs`（怎样归属）。
    人物列表里的小头像（`public/portraits/thumb/`）由构建从肖像生成，不入库，不用手工做。
    领地或省的名片写了 `symbols`（区花、区鸟等）的，要同时写 `emblems_as: {zh: 区, en: Territorial}`，说明本地怎么称呼它们（区、州、省）；`--check` 会查。
    岛上跨城的公路和山河归哪一国由构建按形状算；占比正好落在细屑界线附近的，构建会报错，要把线或边界挪开一点。
+10. **一个概念一种写法**（M313，旧写法 `--check` 会拒绝）：谁担任职务一律写 `{title, name}`（政党的 `leader`、组织和企业的 `head`、企业的 `chief`、部队的 `commander`）；
+   `hq` 是大楼或基地（地点），`hq_in` 是所在的行政区；不参加选举的政党写 `state: <国家>`（不再写 `seated` / `based`）；
+   `capital` 只写地图上的城市编号；地点的固定位置写 `at_km`；阵营的盟主写 `leader_nation`。见 [schema.md](schema.md)。
 
 ## 联盟式的地区
 

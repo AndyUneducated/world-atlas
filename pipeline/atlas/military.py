@@ -7,12 +7,11 @@ from __future__ import annotations
 
 import json
 import re
+
+from . import schema
 from pathlib import Path
 
-TYPES = ("armed_forces", "service", "guard", "special", "border", "coast_guard", "gendarmerie", "militia", "peacekeeping",
-         "theatre", "district",
-         "command", "fleet", "army", "corps", "division", "brigade", "flotilla", "air_command",
-         "regiment", "battalion", "garrison", "sector", "other")
+TYPES = schema.values("force_type")  # the kinds of force: schema/enums.json, with their names
 # M240: forces go to level 2 (a division under a district under a service); a force with a defence zone of its own
 # may go one level further, a front-line regiment or a garrison holding its own ground. M262: every force may go to
 # level 3 (the regiments and battalions of a filled-in division), and none further
@@ -33,8 +32,6 @@ NAVY = re.compile(r"海军|Navy|Naval|舰队|Fleet|水师")
 ID = re.compile(r"^mil_[0-9a-hjkmnp-tv-z]{6}$")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 YEAR = re.compile(r"^\d{4}(\.(0[1-9]|1[0-2]))?$")
-KEYS = ("id", "state", "parent", "type", "names", "aliases", "founded", "hq", "zone", "garrisons", "strength", "equipment",
-        "commander", "offices", "motto", "titles", "honours", "ranks", "uniform", "flag", "colour", "notes")
 
 
 def _both(t) -> bool:
@@ -71,8 +68,6 @@ def annotate(world, entities: dict) -> list[str]:
     names: dict[tuple[str, str], str] = {}
     for fid, f in by_id.items():
         say = lambda m, fid=fid, f=f: errors.append(f"{fid} {(f.get('names') or {}).get('zh', '')}: {m}")  # noqa: E731
-        if extra := set(f) - set(KEYS):
-            say(f"unknown keys {sorted(extra)}")
         st = f.get("state")
         if (entities.get(st or "") or {}).get("subtype") != "country":
             say(f"state {st} is not a state")
@@ -99,11 +94,16 @@ def annotate(world, entities: dict) -> list[str]:
             say("founded is YYYY or 'YYYY.MM'")
         elif "founded" in f and int(str(f["founded"])[:4]) > world_now():
             say(f"founded {f['founded']}, after the present year")
-        hq = f.get("hq")
-        if not hq or hq not in entities:
-            say(f"hq {hq} is not on the map")
-        elif not _within(entities, hq, st):
-            say(f"hq {hq} is outside its state")
+        # where its headquarters is (M313): `hq` the base, a place; `hq_in` the district, city or state; at least one
+        if not f.get("hq") and not f.get("hq_in"):
+            say("names where its headquarters is: hq (its base, a place) or hq_in (the district, city or state)")
+        for key, kind in (("hq", "place"), ("hq_in", "division")):
+            if (at := f.get(key)) is None:
+                continue
+            if (entities.get(at) or {}).get("kind") != kind:
+                say(f"{key} {at} is not a {kind} on the map (hq is a place, hq_in a division)")
+            elif not _within(entities, at, st):
+                say(f"{key} {at} is outside its state")
         for d in f.get("zone") or []:
             if (entities.get(d) or {}).get("kind") != "division":
                 say(f"zone {d} is not a division")
@@ -217,9 +217,8 @@ def annotate(world, entities: dict) -> list[str]:
         st = entities.get(f.get("state") or "")
         if not st or st.get("subtype") != "country" or not _both(f.get("names")):
             continue
-        hq = entities.get(f.get("hq") or "") or {}
-        body = {k: f[k] for k in ("type", "founded", "hq", "zone", "garrisons", "strength", "equipment", "commander", "offices",
-                                   "motto", "titles", "honours", "ranks", "uniform", "colour", "aliases") if k in f}
+        hq = entities.get(f.get("hq") or f.get("hq_in") or "") or {}
+        body = {k: f[k] for k in ("type", *schema.shape_keys("ForceFacts")) if k in f}  # the record's facts: schema/types.json ForceFacts
         body["level"] = level(fid) or 0
         body["parent"] = f.get("parent")
         body["children"] = sorted(kids.get(fid, []), key=lambda k: list(by_id).index(k))

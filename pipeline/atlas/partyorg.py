@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import math
 
+from . import schema
+
 L = lambda zh, en: {"zh": zh, "en": en}  # noqa: E731
 
 
@@ -220,7 +222,7 @@ def structure(entities: dict, people, parties: dict, langs_of) -> None:
     for pid, p in parties.items():
         e = entities[pid]
         members = int(p.get("members") or 0)
-        home = e["home"]
+        home = e["state"]
         langs = langs_of(entities, home)
         core = e.get("leadership", {}).get("core", [])
         by_post = {}
@@ -242,7 +244,7 @@ def structure(entities: dict, people, parties: dict, langs_of) -> None:
             n = (count[size] if size in count else SIZE[size](members)) if isinstance(size, str) else int(size)
             head = None
             if (h := o.get("head")) == "leader":
-                head = {"title": e["leader_title"], "name": p["leader"]}
+                head = {"title": e["leader"]["title"], "name": p["leader"]["name"]}
             elif h == "second" and e.get("second"):
                 head = e["second"]
             elif isinstance(h, str) and h.startswith("post:") and (post := holder(h[5:])):
@@ -296,11 +298,11 @@ def nation_parties(world, entities: dict, parties: dict) -> None:
         if not n or not ex or "ministers" not in ex or n.get("executive", {}).get("partisan") is False:
             continue
         groups = {g["party"]: g["seats"] for g in n.get("legislature", {}).get("groups", []) if g.get("party")}
-        gov = sorted((pid for pid, p in parties.items() if entities[pid]["home"] == nid and entities[pid]["standing"] in GOVERNING),
+        gov = sorted((pid for pid, p in parties.items() if entities[pid]["state"] == nid and entities[pid]["standing"] in GOVERNING),
                      key=lambda pid: (entities[pid]["standing"] != "lead", -groups.get(pid, 0)))
         if not gov:
             continue
-        allied = [pid for pid in parties if entities[pid]["home"] == nid and entities[pid]["standing"] == "allied"]
+        allied = [pid for pid in parties if entities[pid]["state"] == nid and entities[pid]["standing"] == "allied"]
         if ex.get("head"):
             ex["head"]["party"] = gov[0]
         if ex.get("deputy"):
@@ -369,7 +371,7 @@ def offices_held(entities: dict, parties: dict) -> None:
             entities[pid]["offices_held"] = posts
 
 
-STATUSES = ("member", "observer", "associate", "former", "expelled")
+STATUSES = schema.values("intl_status")
 
 
 def internationals(world, entities: dict, parties: dict) -> None:
@@ -386,7 +388,7 @@ def internationals(world, entities: dict, parties: dict) -> None:
         for k in ("head",):
             if k in intl:
                 e[k] = intl[k]
-        homes = {entities[m["id"]].get("home") or entities[m["id"]].get("based") for m in members if m["status"] in ("member", "observer", "associate")}
+        homes = {entities[m["id"]]["state" if entities[m["id"]]["kind"] == "party" else "based"] for m in members if m["status"] in ("member", "observer", "associate")}
         boxes = [entities[h]["bbox"] for h in homes if h and entities.get(h, {}).get("bbox")]
         if boxes:
             box = [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]

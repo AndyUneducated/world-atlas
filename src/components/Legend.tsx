@@ -4,7 +4,8 @@ import { t, type StringKey } from "../lib/i18n";
 import { DENSITY_BREAKS } from "../lib/style";
 import { BUILDING_CLASSES, LANDCOVER_CLASSES, THEMES, type MapTheme } from "../lib/themes";
 import { unitName } from "../lib/read";
-import type { Entity, Lang } from "../lib/types";
+import type { Signed } from "../lib/shields";
+import type { Glyph, Lang, Network } from "../lib/types";
 import { useAtlas, zonesShown, type LayerToggles } from "../store";
 import { RouteShield } from "./RouteShield";
 
@@ -35,9 +36,7 @@ function LineSwatch({ color, casing, width = 3, dash }: { color: string; casing?
   );
 }
 
-const sampleRoute = (id: string, ref: string, network: string, shield?: string): Entity => ({
-  id, kind: "route", status: "canon", names: { zh: ref, en: ref }, ref, network, shield,
-});
+const sampleRoute = (id: string, ref: string, network: Network, shield?: Glyph): Signed => ({ id, ref, network, shield });
 
 function Ramp({ colors, ticks }: { colors: string[]; ticks: string[] }) {
   return (
@@ -76,7 +75,7 @@ function ElevationRamp({ relief }: { relief: [number, string][] }) {
   );
 }
 
-const ROADS: { key: keyof LayerToggles; style: (m: MapTheme) => { fill: string; casing: string }; sample?: Entity; height?: number }[] = [
+const ROADS: { key: keyof LayerToggles; style: (m: MapTheme) => { fill: string; casing: string }; sample?: Signed; height?: number }[] = [
   { key: "nationalExpressway", style: (m) => m.nationalExpressway, sample: sampleRoute("legend:g", "NVI-G1", "national_expressway") },
   { key: "territorialExpressway", style: (m) => m.territorialExpressway, sample: sampleRoute("legend:s", "NVI-S1", "territorial_expressway", "wheat") },
   { key: "territorialHighway", style: (m) => m.territorialExpressway, sample: sampleRoute("legend:p", "NVI-S101", "territorial_highway", "lighthouse"), height: 14 },

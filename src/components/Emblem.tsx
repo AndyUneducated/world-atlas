@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { lazy, Suspense } from "react";
 import { TERRITORY_COLOR } from "../lib/emblems";
 import { hasFlag } from "../lib/read";
@@ -32,4 +33,12 @@ export function Flag(props: Props & { entity: Entity }) {
 /** The flag of a card that has one (src/lib/read/mark.ts flagOf), or nothing. */
 export function Emblem(props: Props & { entity: Entity }) {
   return hasFlag(props.entity) ? <Flag {...props} /> : null;
+}
+
+/** A card in a list of states, cities, parties or bodies (M313): its flag, or, for a card that has none (a district,
+ * a body without a flag), a dot. The one place that choice is made: a list says only how large the flag is and what
+ * colour and size the dot is (`tint`: the card's own colour, or none for the list's plain grey). */
+export function FlagOrDot({ entity, size, tint, dot = 2, className, dotClassName }: Props & { entity: Entity; tint?: string; dot?: 2 | 3; dotClassName?: string }) {
+  if (hasFlag(entity)) return <Flag entity={entity} size={size} className={className} />;
+  return <span className={clsx("shrink-0 rounded-full", dot === 3 ? "size-3" : "size-2", !tint && "bg-faint", dotClassName)} style={tint ? { background: tint } : undefined} />;
 }

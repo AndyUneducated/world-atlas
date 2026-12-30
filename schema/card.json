@@ -1,0 +1,21 @@
+{
+ "$doc": "What every card has, whatever its kind (docs/schema.md). Each kind's own definition is schema/kinds/<kind>.json.",
+ "fields": {
+  "id": {
+   "$doc": "Its id: a prefix for what it is and six characters (pipeline/new_id.py); China and the United States are country:CN, country:US.",
+   "$type": "str"
+  },
+  "kind": {
+   "$doc": "Which kind of card it is: decides which definition it is held to.",
+   "$type": "str"
+  },
+  "names": {
+   "$doc": "Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's.",
+   "$type": "@Names"
+  },
+  "status?": {
+   "$doc": "Left off the 50,000 generated city streets, which are all `generated`.",
+   "$type": "#card_status"
+  }
+ }
+}

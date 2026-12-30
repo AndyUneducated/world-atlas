@@ -31,8 +31,9 @@ from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from atlas import schema  # noqa: E402
 from atlas.world import (DETECT_KINDS, FEATURE_SUBTYPES, HARBOUR_TERMINALS, NETWORK_CLASS, PARENT_SUBTYPES,  # noqa: E402
-                         RAIL_NETWORKS, ROOT, SITE_LAYOUTS, WORLD_DIR, World, ts_names)
+                         RAIL_NETWORKS, ROOT, SITE_LAYOUTS, WORLD_DIR, World)
 import add_places  # noqa: E402
 from new_id import mint  # noqa: E402
 
@@ -49,7 +50,7 @@ REF_PATTERNS = {
 NETWORKS = {n: (NETWORK_CLASS[n], pattern) for n, pattern in REF_PATTERNS.items()}
 
 
-GLYPHS = ts_names("glyphs.ts", "GLYPHS")
+GLYPHS = schema.values("glyph")  # the symbols a route shield may bear (schema/enums.json; drawn in src/lib/glyphs.ts)
 
 
 @dataclass
@@ -532,7 +533,7 @@ ORDER = {
     "features": ["id", "subtype", "status", "detect", "names", "notes"],
     "routes": ["id", "ref", "build_order", "network", "class", "status", "names", "notes", "background", "ring", "straight",
                "ends_at_network", "tunnel_cost", "legs", "shield", "via"],
-    "places": ["id", "slot", "type", "subtype", "status", "names", "short_names", "notes", "in", "offset_km", "at", "emblem_of", "site"],
+    "places": ["id", "slot", "type", "subtype", "status", "names", "short_names", "notes", "in", "offset_km", "at_km", "emblem_of", "site"],
     "railways": ["id", "network", "conventional", "maglev", "status", "names", "notes", "background", "color", "tech",
                  "tunnel_cost", "via", "station_names"],
 }

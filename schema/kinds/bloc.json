@@ -1,0 +1,125 @@
+{
+ "kind": "bloc",
+ "name": {
+  "zh": "阵营",
+  "en": "Bloc"
+ },
+ "doc": "A bloc of states or a party international: written in world/registry/blocs.yaml and internationals.yaml. A union as close as a state (one with a `nation` block, M278) carries a state's facts too.",
+ "type": {
+  "field": "subtype",
+  "enum": "bloc_type",
+  "named_by": "type"
+ },
+ "belongs": {
+  "how": "stateless"
+ },
+ "pictures": {},
+ "include": [
+  "state"
+ ],
+ "when": [
+  {
+   "if": {
+    "subtype": [
+     "international"
+    ]
+   },
+   "require": [
+    "founded",
+    "history",
+    "hq_in",
+    "head",
+    "member_parties"
+   ]
+  },
+  {
+   "if": {
+    "subtype": [
+     "bloc"
+    ]
+   },
+   "forbid": [
+    "member_parties"
+   ]
+  }
+ ],
+ "inputs": {
+  "membership": "An international: its member parties as written (built as member_parties, and as international on each member)."
+ },
+ "fields": {
+  "subtype": "#bloc_type",
+  "status": "#card_status",
+  "short_names": {
+   "$doc": "Its short name, where it has one: for lists, labels and the line under a card's name.",
+   "$sealed": "shortName",
+   "$type": "text"
+  },
+  "notes": "text",
+  "source": "str",
+  "bbox": "@BBox",
+  "center": "@LngLat",
+  "color": {
+   "$sealed": "accentColor",
+   "$type": "color"
+  },
+  "flag": {
+   "$sealed": "flagOf, markOf",
+   "$type": "@Flag"
+  },
+  "flag_notes": "text",
+  "motto": "text",
+  "doctrine": "text",
+  "founded?": "int",
+  "history?": "text",
+  "hq_in?": {
+   "$doc": "An international: the city its secretariat sits in.",
+   "$type": "id:division"
+  },
+  "head?": "@Seat",
+  "leader_nation?": {
+   "$doc": "The leading state.",
+   "$type": "id:division"
+  },
+  "member_parties?": {
+   "$doc": "An international's members (M196).",
+   "$list": {
+    "id": "id:party|organization",
+    "status": "#intl_status",
+    "since?": "int"
+   }
+  },
+  "stats?": {
+   "density_per_km2": "num"
+  },
+  "institutions?": {
+   "$doc": "A union's bodies and where each sits.",
+   "$list": {
+    "names": "text",
+    "seat?": "id:division",
+    "notes": "text"
+   }
+  },
+  "treaties?": {
+   "$list": {
+    "names": "text",
+    "year": "int",
+    "notes": "text"
+   }
+  },
+  "opt_outs?": {
+   "$doc": "What single members stay out of.",
+   "$list": {
+    "state": "id:division",
+    "names": "text",
+    "notes": "text"
+   }
+  }
+ },
+ "seats": [
+  {
+   "at": "head.name",
+   "role": "org_head",
+   "holder": "card"
+  }
+ ]
+}

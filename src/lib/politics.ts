@@ -1,13 +1,5 @@
-import type { ElectoralSystem, Lang, Legislature, PartyAxis, Seating } from "./types";
+import type { Lang, Legislature, PartyAxis, Seating } from "./types";
 import { formatQuantity } from "./read";
-
-export const SYSTEM_NAMES: Record<ElectoralSystem, Record<Lang, string>> = {
-  mmp: { zh: "混合成员比例制", en: "Mixed-member proportional" },
-  fptp: { zh: "单议席选区制", en: "First past the post" },
-  pr_reserved: { zh: "比例代表制附保留议席", en: "Proportional, with reserved seats" },
-  pr_regional: { zh: "分区比例代表制", en: "Regional proportional" },
-  top_two: { zh: "前两名初选制", en: "Top-two primary" },
-};
 
 /** How a parliament is elected, in a sentence or two. */
 export function systemText(l: Legislature, lang: Lang): string {

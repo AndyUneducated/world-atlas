@@ -1,0 +1,189 @@
+{
+ "kind": "organization",
+ "name": {
+  "zh": "组织",
+  "en": "Organisation"
+ },
+ "doc": "An organisation other than a party (M149): a union, a business group, a church, a paper, an armed group; a company (M300) is one too, with its `company` block. Written in world/politics.yaml and world/companies, built by pipeline/atlas/politics.py, partyorg.py and companies.py.",
+ "type": {
+  "field": "subtype",
+  "enum": "org_type",
+  "named_by": "type"
+ },
+ "belongs": {
+  "how": "anchored",
+  "by": "based",
+  "declared": false,
+  "stated": true
+ },
+ "pictures": {},
+ "when": [
+  {
+   "if": {
+    "subtype": [
+     "company"
+    ]
+   },
+   "require": [
+    "company"
+   ],
+   "pictures": {
+    "logo": "pipeline/tools/logos.py make",
+    "logo_mark": "pipeline/tools/logos.py make"
+   }
+  },
+  {
+   "unless": {
+    "subtype": [
+     "company"
+    ]
+   },
+   "forbid": [
+    "company",
+    "logo",
+    "logo_mark"
+   ]
+  }
+ ],
+ "inputs": {
+  "org_type": "What kind of organisation it is (built as subtype)."
+ },
+ "fields": {
+  "subtype": "#org_type",
+  "status": "#card_status",
+  "short_names": {
+   "$doc": "Its short name, where it has one: for lists, labels and the line under a card's name.",
+   "$sealed": "shortName",
+   "$type": "text"
+  },
+  "notes": "text",
+  "history?": "text",
+  "color": {
+   "$sealed": "accentColor",
+   "$type": "color"
+  },
+  "flag?": {
+   "$sealed": "flagOf, markOf",
+   "$type": "@Flag"
+  },
+  "flag_notes?": "text",
+  "founded?": "int",
+  "based": {
+   "$doc": "The state, province or city it works from, which need not be its state (a union of one city).",
+   "$sealed": "seatOf",
+   "$type": "id:division"
+  },
+  "ancestors": {
+   "$sealed": "lineage, ancestorsOf, isWithin, nearestAbove",
+   "$type": "id:division[]"
+  },
+  "state": {
+   "$sealed": "stateOf, ownState",
+   "$type": "id:division"
+  },
+  "hq?": {
+   "$doc": "The building its headquarters is in. (`hq` is a building on every kind; the division is `hq_in`.)",
+   "$type": "id:place"
+  },
+  "head?": {
+   "$doc": "Who heads it, where it names anyone: a person with a card.",
+   "$type": "@Seat",
+   "$source": "@SeatWritten"
+  },
+  "parties?": {
+   "$doc": "The parties it stands with.",
+   "$type": "id:party[]"
+  },
+  "international?": "@Membership",
+  "organs?": {
+   "$type": "@Organ[]",
+   "$source": {
+    "$list": {
+     "$extends": "@Organ",
+     "head?": "@SeatWritten"
+    }
+   }
+  },
+  "officers?": {
+   "$type": "@Seat[]",
+   "$source": {
+    "$list": {
+     "title": "text",
+     "name?": "@Holder",
+     "hidden?": "bool"
+    }
+   }
+  },
+  "units?": {
+   "$list": {
+    "names": "text",
+    "kind": "text",
+    "notes?": "text",
+    "at?": "id:division"
+   }
+  },
+  "profile?": {
+   "$list": {
+    "label": "text",
+    "value": "text"
+   }
+  },
+  "company?": {
+   "$doc": "A company's own facts (M300).",
+   "tier": "#company_tier",
+   "sector": "text",
+   "form": "text",
+   "employees": "int",
+   "owner?": "text",
+   "parent?": {
+    "$doc": "The company it is a subsidiary of.",
+    "$type": "id:organization"
+   },
+   "subsidiaries?": {
+    "$doc": "The companies that name it as their parent.",
+    "$type": "id:organization[]",
+    "$source": "built"
+   },
+   "sites?": "id:place|route[]",
+   "operates_in?": "id:division[]",
+   "hq_in": {
+    "$doc": "The city its head office is in.",
+    "$type": "id:division"
+   },
+   "chief?": {
+    "$doc": "A company's head by name only, with no person card (a company has a `head` or a `chief`, not both).",
+    "title": "text",
+    "name": "text"
+   },
+   "products?": "text"
+  },
+  "logo?": {
+   "$doc": "A company's logo, whole and as a mark for small places (M309).",
+   "$sealed": "markOf, logoOf",
+   "$type": "str"
+  },
+  "logo_mark?": {
+   "$sealed": "markOf, logoOf",
+   "$type": "str"
+  }
+ },
+ "seats": [
+  {
+   "at": "head.name",
+   "role": "org_head",
+   "holder": "card"
+  },
+  {
+   "at": "organs[].head.name",
+   "holder": "listed"
+  },
+  {
+   "at": "officers[].name",
+   "holder": "listed"
+  },
+  {
+   "at": "company.chief.name",
+   "holder": "named"
+  }
+ ]
+}

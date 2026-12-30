@@ -15,8 +15,8 @@ import {
 import { ChevronRight } from "lucide-react";
 import { inkOn } from "../lib/entity";
 import { shortName, t } from "../lib/i18n";
-import { formatNumber, formatQuantity } from "../lib/read";
-import type { AtlasData, Entity, Lang } from "../lib/types";
+import { extentOf, formatNumber, formatQuantity } from "../lib/read";
+import type { AtlasData, CardOf, Entity, Lang, NaField } from "../lib/types";
 import { registerCardScroller, useAtlas } from "../store";
 import { EntityMark } from "./EntityMark";
 import { LINK, LinkedText } from "./LinkedText";
@@ -183,7 +183,7 @@ export function Section({ title, flat, children }: { title?: string; flat?: bool
 }
 
 /** A section whose figures do not apply to the entity (its na: fields), with the reason in their place. */
-export function NotApplicable({ entity, field, title, lang }: { entity: Entity; field: string; title: string; lang: Lang }) {
+export function NotApplicable({ entity, field, title, lang }: { entity: CardOf<"division">; field: NaField; title: string; lang: Lang }) {
   if (!entity.na?.fields.includes(field)) return null;
   return (
     <Section title={title}>
@@ -404,7 +404,7 @@ export function PartOf({ data, lang, chain, mapped }: { data: AtlasData; lang: L
     <Section title={t("locatedIn", lang)}>
       <ol className="-mx-1 flex flex-wrap items-center gap-y-1">
         {steps.map((c, i) => {
-          const opens = "label" in c || !mapped || !!c.bbox;
+          const opens = "label" in c || !mapped || !!extentOf(c);
           return (
             <li key={i} className="flex items-center">
               {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-faint" />}

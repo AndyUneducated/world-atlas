@@ -8,21 +8,22 @@ from pathlib import Path
 
 import yaml
 
-from . import placeforms
+from . import placeforms, schema
 
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIR = ROOT / "world"
 
 ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org|per|mil|cfl)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$|^intl:[a-z]+$")
 B32 = "0123456789abcdefghjkmnpqrstvwxyz"  # the alphabet of an id's six characters
-# Name languages, as NAME_LANGS in src/lib/types.ts: Chinese and English are required, the conlangs optional.
-NAME_LANGS = ("zh", "en", "art-x-viking", "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "es", "art-x-ranova", "art-x-kasiri",
-              "art-x-vanian", "art-x-arshaveti", "art-x-halvic", "art-x-meersk")
+# The lists of allowed values below that a card carries come from the cards' definition (schema/enums.json, M313):
+# one list, which the site's types and tables of names are generated from too.
+# Name languages: Chinese and English are required, the conlangs optional.
+NAME_LANGS = schema.values("name_lang")
 REQUIRED_LANGS, CONLANGS = NAME_LANGS[:2], NAME_LANGS[2:]
 # The levels: a state (country: China, the United States, a nation of Ranova, the government in exile) has
 # no parent; a territory (dependency) is a country's; a city (locality) is a territory's or a state's; a
 # district (borough) is a territory's city's, or a state's city's (M238: a ward drawn over the city after its layout).
-DIVISION_SUBTYPES = ("country", "dependency", "locality", "borough")
+DIVISION_SUBTYPES = schema.values("division_type")
 PARENT_SUBTYPES = {"country": (), "dependency": ("country",), "locality": ("dependency", "country"), "borough": ("locality",)}
 # World Geographic Code (docs/codes.md, M168): the globe in 10° zones, rows A–R from the south, columns 01–36
 # from 180°W (K04 = 10°–20°N, 150°–140°W). A state or territory has a three-letter code, a numeric code (its
@@ -46,14 +47,14 @@ def zone_digits(zone: str) -> str:
 # first-level unit of a state (a province, an autonomous region, a colony: subtype dependency, its kind in title).
 STATE_UNITS = ("country", "dependency")
 # How a first-level unit stands towards its state's government, and its residents' citizenship (M149).
-STANCES = ("loyal", "autonomy", "dispute", "de_facto", "insurgency")
+STANCES = schema.values("stance")
 # Organisations other than parties (politics.yaml organizations:, M149): what kind each is.
-ORG_TYPES = ("union", "business", "religious", "media", "ngo", "armed", "company", "other")  # company: M300, world/companies/
-CITIZENSHIP = ("full", "partial", "none")
+ORG_TYPES = schema.values("org_type")  # company: M300, world/companies/
+CITIZENSHIP = schema.values("citizenship")
 # What a state may mark not applicable (na:), giving the reason: a government in exile has no people of its own.
-NA_FIELDS = ("population", "traits", "climate", "density", "economy", "demographics", "elections")
+NA_FIELDS = schema.values("na_field")
 # What a state may claim without controlling it (uncontrolled:); its card marks them so.
-UNCONTROLLED_FIELDS = ("capital", "area")
+UNCONTROLLED_FIELDS = schema.values("uncontrolled")
 
 
 
@@ -82,8 +83,7 @@ RAIL_NETWORKS = ("intercity_rail", "freight_rail")
 # operating speed of each rail tier, km/h: [floor, ceiling)
 RAIL_TIER_SPEEDS = {"conventional": (80, 400), "high_speed": (400, 500), "maglev": (500, 10**6), "vacuum": (600, 10**6)}
 # Road networks and the class of road each builds (generated feeders and access roads are municipal roads).
-NETWORK_CLASS = {"national_expressway": "motorway", "territorial_expressway": "motorway", "territorial_highway": "primary",
-                 "municipal_road": "secondary"}
+NETWORK_CLASS = {k: row["class"] for k, row in schema.names("network").items() if k.endswith(("_expressway", "_highway", "_road"))}
 # Road networks whose cards list the districts they pass through (segments) and need a 400-character intro.
 SEGMENTED_NETWORKS = ("national_expressway", "territorial_expressway", "territorial_highway")
 # Lines whose cards carry a construction background, and who runs them (operators in the territory record).
@@ -95,46 +95,35 @@ OPERATOR_KINDS = tuple(dict.fromkeys(OPERATOR_KIND.values()))
 TEXT_KEYS = ("notes", "background", "motto", "military", "traits", "wonder", "flag", "flag_notes", "climate_notes", "nation", "bloc",
              "symbols", "emblems_as", "facts", "religion")
 # A territory's or city's emblems (symbols:), and a territory's basic facts (facts:).
-LOCAL_SYMBOLS = ("anthem", "flower", "tree", "animal", "bird")
+LOCAL_SYMBOLS = schema.values("local_symbol")
 LOCAL_FACTS = ("calling_code", "time_zone", "driving")
 # A wonder on a line is one of its built structures (named in the build); elsewhere it is the entity itself.
-WONDER_STRUCTURES = ("bridge", "tunnel", "snow_shed")
+WONDER_STRUCTURES = schema.values("structure_kind")
 # A nation's armed and security forces are proper names (CIA: military and security forces); each lists its
 # service branches from these generic types, which the card localises (src/components/Nation.tsx).
-FORCE_BRANCHES = ("army", "navy", "air_force", "marines", "coast_guard", "air_defence", "special_forces", "gendarmerie",
-                  "border_guard", "paramilitary", "militia", "guard", "peacekeepers", "private_military", "police",
-                  "rocket_force", "space_force", "cyber_force")
+FORCE_BRANCHES = schema.values("force_branch")
 TRAIT_KEYS = ("industries", "heritage", "age", "income", "ethnicity", "founded")
-ROUTE_SHIELDS = ("crest", "maritime", "polar", "tropic", "spade")  # territorial route shield designs, see src/lib/shields.ts
-FLAGS = ("north_viking", "viking_islands", "arctic_ocean", "everlong_summer", "california")  # territory flag designs, see src/lib/flags.tsx
+ROUTE_SHIELDS = schema.values("shield_style")  # territorial route shield designs, see src/lib/shields.ts
+FLAGS = schema.values("territory_flag")  # territory flag designs, drawn in src/lib/flags.tsx
 
 
-def ts_names(file: str, const: str) -> tuple[str, ...]:
-    """The keys of an object literal (or the strings of an array) declared as `const` in src/lib/<file>
-    (a path from src/lib, so "../components/Nation.tsx" too). A key may be quoted ("art-x-viking")."""
-    src = (ROOT / "src" / "lib" / file).read_text(encoding="utf-8")
-    block = re.split(rf"^(?:export )?const {const}\b", src, maxsplit=1, flags=re.M)[1]
-    block = re.split(r"^\}", block, maxsplit=1, flags=re.M)[0].split("] as const", 1)[0]  # "};", "} as const;", "} satisfies …;"
-    keys = tuple(a or b for a, b in re.findall(r'^  (?:(\w+)(?::|,$)|"([\w-]+)":)', block, flags=re.M))
-    return keys or tuple(re.findall(r'"(\w+)"', block))
-
-
-# City flags: the layouts in src/lib/cityFlags.tsx and the charges in src/lib/charges.tsx and emblems.tsx.
-FLAG_LAYOUTS = ts_names("cityFlags.tsx", "FLAG_LAYOUTS")
-# State flags, each its own drawing in src/lib/nationFlags.tsx.
-NATION_FLAGS = ts_names("nationFlags.tsx", "NATION_FLAGS")
+# City flags: the layouts src/lib/cityFlags.tsx draws; state flags, each its own drawing in src/lib/nationFlags.tsx; the
+# charges src/lib/emblems.tsx, charges.tsx and chargesHeraldic.tsx draw. The site's tables are typed by the same
+# lists (src/lib/schema/cards.gen.ts), so a name with no drawing does not compile.
+FLAG_LAYOUTS = schema.values("flag_layout")
+NATION_FLAGS = schema.values("flag_design")
+FLAG_CHARGES = schema.values("flag_charge")
 # A state's card block (nation: in a region's nation, a government in exile or a country): kinds of state and the facts it lists.
 NATION_KEYS = ("ideology", "government", "head", "power", "bloc", "bloc_role", "recognition", "executive", "legislature", "judiciary", "military", "wars",
                "allies", "rivals", "backers", "religion", "freedom", "refugees", "symbols", "facts", "heir", "predecessors", "offices",
                "culture", "travel", "name_langs")
-FLAG_CHARGES = ts_names("emblems.tsx", "MOTIFS") + ts_names("charges.tsx", "NEW") + ts_names("charges.tsx", "CALIFORNIA") + ts_names("charges.tsx", "MORE") + ts_names("chargesHeraldic.tsx", "HERALDIC")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
-POLITICS_SYSTEMS = ("mmp", "fptp", "pr_reserved", "pr_regional", "top_two")
+POLITICS_SYSTEMS = schema.values("electoral_system")
 # a party's place on the scales of expert party surveys, 0 to 10: economic left to right, social
 # green-alternative-libertarian to traditional-authoritarian-nationalist, the territory's self-rule to
 # the centre's, and ecology to growth
-PARTY_AXES = ("econ", "galtan", "autonomy", "green")
-PARTY_ORGANISATION = ("newspaper", "think_tank", "unions", "women")
+PARTY_AXES = schema.values("party_axis")
+PARTY_ORGANISATION = schema.values("party_organisation")
 # what kind of party it is (M131): sets the leader's title when the party gives none, its second office and the
 # rest of its leadership (politics.PARTY_OFFICES)
 PARTY_TYPES = ("leninist", "socialist", "centre", "grassroots", "community", "front", "us", "religious", "monarchist",
@@ -143,10 +132,10 @@ PARTY_TYPES = ("leninist", "socialist", "centre", "grassroots", "community", "fr
 # holds the majority in a parliament that forms no government, opposes it, or holds no seats; a party of a
 # fixed-chamber state with no seat there is lawful but unseated (extra), outlawed, clandestine, in exile or
 # an armed organisation
-PARTY_STANDINGS = ("lead", "coalition", "allied", "majority", "opposition", "extra")
+PARTY_STANDINGS = tuple(v for v, row in schema.names("party_standing").items() if row.get("seated"))
 # a party with no seat is lawful outside the chamber, or illegal at home and seated abroad (the atlas lists no
 # underground or armed groups: an outlawed party works from exile and backs them from there)
-UNSEATED_STANDINGS = ("extra", "illegal")
+UNSEATED_STANDINGS = tuple(v for v, row in schema.names("party_standing").items() if row.get("unseated"))
 STREET_STYLES = ("planned", "mixed", "organic")
 # a nation's own language for its street names and figures: the first of these its capital is named in, a minority
 # language before the island's common one (Kasiri before Ranovan, Arshavetian before Vanian); each has a pool of
@@ -157,7 +146,7 @@ BUILDING_MIX_KEYS = ("slabs", "towers", "perimeter", "houses", "podium", "indust
 DETECT_KINDS = ("island", "bay", "fjord", "cape", "strait", "estuary", "river", "peak", "pass", "glacier")
 # Natural feature subtypes: the detected landforms, those the generator draws (ranges, ridges, volcanoes,
 # plateaus, lakes) and named groups of islands (archipelago).
-FEATURE_SUBTYPES = ("mountain_range", "ridge", "volcano", "plateau", "lake", "archipelago", *DETECT_KINDS)
+FEATURE_SUBTYPES = schema.values("natural_type")
 STRUCTURE_KINDS = ("bridge", "tunnel")  # a line's structure_names: its longest bridge or tunnel
 
 
@@ -205,7 +194,7 @@ class ValidationError(Exception):
 
 # How a further chamber of a legislature is filled (M181): by election, by the delegations of a state's units, by
 # appointment, by birth, by office, by lot, by the trades and bodies of a corporate state, or by several of these.
-CHAMBER_BASES = ("elected", "delegated", "appointed", "hereditary", "ex_officio", "sortition", "corporate", "mixed")
+CHAMBER_BASES = schema.values("chamber_basis")
 
 
 def chamber_errors(leg: dict) -> list[str]:
@@ -611,9 +600,14 @@ class World:
             out.append("a state's flag is one of the drawings in src/lib/nationFlags.tsx")
         if not both(d.get("flag_notes")):
             out.append("a flag needs flag_notes (zh, en): what its colours and charges stand for")
-        cap = d.get("capital")
-        if not (self.divisions.get(cap, {}).get("subtype") == "locality" if isinstance(cap, str) else both(cap)):
-            out.append("capital is a city on the map, or the names (zh, en) of a capital off it")
+        # `capital` is a city on the map; a state whose capital is not on it (China, the United States) gives its
+        # names instead, as `capital_name` (M313: one field, one type)
+        if ("capital" in d) == ("capital_name" in d):
+            out.append("a state names its capital: capital (a city on the map) or, where it is off the map, capital_name (zh, en)")
+        elif "capital" in d and self.divisions.get(d["capital"] if isinstance(d["capital"], str) else "", {}).get("subtype") != "locality":
+            out.append("capital is a city on the map (the names of a capital off the map go in capital_name)")
+        elif "capital_name" in d and not both(d["capital_name"]):
+            out.append("capital_name gives the names (zh, en) of a capital that is not on the map")
         out += self._code_errors(d)
         if "population" in skip:
             if "population" in d:
@@ -664,8 +658,8 @@ class World:
             if not HEX.match(str(b.get("color", ""))):
                 out.append(f"{bid}: color must be #RRGGBB")
             members = [did for did, d in self.divisions.items() if d.get("nation", {}).get("bloc") == bid]
-            if b.get("leader") not in members:
-                out.append(f"{bid}: leader must be one of its member nations")
+            if b.get("leader_nation") not in members:
+                out.append(f"{bid}: leader_nation must be one of its member nations")
             if not all(isinstance(b.get(k), dict) and all(b[k].get(lang) for lang in REQUIRED_LANGS) for k in ("short_names", "motto", "doctrine")):
                 out.append(f"{bid}: short_names, motto and doctrine need zh and en")
             # M278: a union as close as a state gives a state's card block (nation:) and its capital, and is shown as one
@@ -770,8 +764,8 @@ class World:
                 out.append(f"{iid}: an international's card (notes) needs zh of at least 500 characters, and en")
             if not HEX.match(str(i.get("color", ""))):
                 out.append(f"{iid}: color must be #RRGGBB")
-            if i.get("hq") not in self.divisions:
-                out.append(f"{iid}: hq is the division (a city) its secretariat sits in")
+            if i.get("hq_in") not in self.divisions:
+                out.append(f"{iid}: hq_in is the division (a city) its secretariat sits in")
             if not all(isinstance(i.get(k), dict) and all(i[k].get(lang) for lang in REQUIRED_LANGS) for k in ("short_names", "motto", "doctrine")):
                 out.append(f"{iid}: short_names, motto and doctrine need zh and en")
             if i.get("flag") not in NATION_FLAGS or not all((i.get("flag_notes") or {}).get(lang) for lang in REQUIRED_LANGS):
@@ -788,7 +782,7 @@ class World:
                     out.append(f"{iid}: {mid} already belongs to {seen[mid]}")
                 seen[mid] = iid
                 p = parties.get(mid)
-                if p and m.get("status") == "member" and not (p.get("seated") or p.get("based")):
+                if p and m.get("status") == "member" and not p.get("state"):
                     home = max(p.get("targets", {"": 1}), key=p.get("targets", {"": 1}).get)
                     if self.divisions.get(home, {}).get("parent") in self.countries:
                         out.append(f"{iid}: {mid} is a party of a territory or state of China or the United States; it may only observe")
@@ -796,9 +790,42 @@ class World:
                 out.append(f"{iid}: needs full members")
         return out
 
+    def _source_key_errors(self) -> list[str]:
+        """M313: every source record is as its kind's definition says, to its full depth (schema/kinds/<kind>.json:
+        the card's fields as a record writes them and the kind's inputs, or the record's own shape `source`), and a
+        state's plate styles are as their shape says. One line per kind, path and fault, with how many records and
+        the first of them. No text of a record is printed."""
+        import yaml as _yaml  # noqa: PLC0415
+        conflicts = (_yaml.safe_load((self.root / "conflicts.yaml").read_text(encoding="utf-8")) or {}).get("conflicts") or []
+        by_id = lambda records: {str(r.get("id", "?")): r for r in records if isinstance(r, dict)}  # noqa: E731
+        groups = (("division", {**self.divisions, **self.countries}), ("natural", self.features), ("route", {**self.routes, **self.railways}),
+                  ("place", self.places), ("bloc", {**self.blocs, **self.internationals}),
+                  ("party", by_id(self.politics.get("parties", []) or [])), ("organization", by_id(self.politics.get("organizations", []) or [])),
+                  ("force", by_id(self.forces)), ("person", by_id(self.person_cards)), ("order", by_id(self.orders)), ("conflict", by_id(conflicts)))
+        found: dict[str, list[str]] = {}
+        for kind, records in groups:
+            for rid, r in records.items():
+                for e in schema.source_errors(kind, r, "\0"):
+                    found.setdefault(f"{kind} record{e[1:]}", []).append(rid)
+        plates = (_yaml.safe_load((self.root / "registry" / "plates.yaml").read_text(encoding="utf-8")) or {}).get("states") or {}
+        for sid, st in (plates.items() if isinstance(plates, dict) else []):
+            for what, style, shape in ((["style"], (st or {}).get("style"), "PlateStyle"),
+                                       *((["styles", k], v, "PlateStylePart") for k, v in ((st or {}).get("styles") or {}).items()),
+                                       *((["series", str(i)], x.get("style"), "PlateStylePart") for i, x in enumerate((st or {}).get("series") or []))):
+                if style is not None:
+                    for e in schema.value_errors(style, shape, "\0"):
+                        found.setdefault(f"plates.yaml {what[0]}{e[1:]}", []).append(sid)
+        return [f"{msg}: {len(ids)} record{'s' if len(ids) > 1 else ''} (first: {ids[0]})" for msg, ids in sorted(found.items())]
+
+    def party_seated(self, p: dict) -> bool:
+        """Whether a party that stands in no election (it names its `state`) holds a group of that state's fixed
+        chamber: said once, by the chamber's groups naming it."""
+        fl = ((self.divisions.get(p.get("state") or "") or {}).get("nation") or {}).get("legislature") or {}
+        groups = [*fl.get("groups", []), *(g for c in fl.get("chambers", []) for g in c.get("groups", []))]
+        return any(g.get("party") == p.get("id") for g in groups)
+
     def validate(self) -> list[str]:
-        from .labels import list_errors
-        return (list_errors() + self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
+        return (schema.definition_errors() + self._source_key_errors() + self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
                 + self._line_errors() + self._feature_errors() + self._place_errors() + self._railway_errors()
                 + self._crossing_errors() + self._generator_errors() + self._politics_errors() + self._organization_errors())
 
@@ -956,6 +983,8 @@ class World:
                 errors.append(f"{rid}: a {r['network']} road has class {NETWORK_CLASS[r['network']]}")
             if str(r.get("network", "")).startswith("territorial_") and not r.get("shield"):
                 errors.append(f"{rid}: a territorial route needs a shield symbol (shield: <glyph>, see src/lib/shields.ts)")
+            if r.get("shield") is not None and r["shield"] not in schema.values("glyph"):
+                errors.append(f"{rid}: shield {r['shield']!r} is not a symbol the site draws (schema/enums.json glyph, src/lib/glyphs.ts)")
         return errors
 
     def _line_errors(self) -> list[str]:
@@ -1007,9 +1036,11 @@ class World:
         for pid, p in self.places.items():
             if p.get("in") not in self.divisions:
                 errors.append(f"{pid}: 'in' must name a division")
-            if "at" in p and ("offset_km" in p or not (isinstance(p["at"], list) and len(p["at"]) == 2
-                                                       and all(isinstance(v, (int, float)) for v in p["at"]))):
-                errors.append(f"{pid}: at is a fixed spot [x, y] (design km) and replaces offset_km")
+            if "at" in p:
+                errors.append(f"{pid}: a place's fixed spot is written at_km: [x, y]; `at` names a card (M313)")
+            if "at_km" in p and ("offset_km" in p or not (isinstance(p["at_km"], list) and len(p["at_km"]) == 2
+                                                          and all(isinstance(v, (int, float)) for v in p["at_km"]))):
+                errors.append(f"{pid}: at_km is a fixed spot [x, y] (design km) and replaces offset_km")
             if "short_names" in p and not (isinstance(p["short_names"], dict) and p["short_names"].get("zh") and p["short_names"].get("en")):
                 errors.append(f"{pid}: short_names (the map label; the card shows the full names) needs zh and en")
             if p.get("subtype") == "government" and "short_names" in p and len(p.get("notes", {}).get("zh", "")) < 100:
@@ -1248,9 +1279,9 @@ class World:
                 errors.append(f"politics: {oid}: based names the division it works in")
             if len((o.get("notes") or {}).get("zh", "")) < 200 or not (o.get("notes") or {}).get("en"):
                 errors.append(f"politics: {oid}: notes need zh (at least 200 characters) and en")
-            if (lead := o.get("leader")) is not None and not (all(lead.get("title", {}).get(lang) for lang in REQUIRED_LANGS)
-                                                              and (lead.get("name") is None or all(lead["name"].get(lang) for lang in REQUIRED_LANGS))):
-                errors.append(f"politics: {oid}: leader gives a title (zh, en) and optionally a name (zh, en)")
+            if (lead := o.get("head")) is not None and not (isinstance(lead, dict) and set(lead) <= {"title", "name"} and all(lead.get("title", {}).get(lang) for lang in REQUIRED_LANGS)
+                                                            and (lead.get("name") is None or all(lead["name"].get(lang) for lang in REQUIRED_LANGS))):
+                errors.append(f"politics: {oid}: head is a seat: a title (zh, en) and optionally a name (zh, en; drawn where none is written)")
             if "hq" in o and o["hq"] not in self.places:
                 errors.append(f"politics: {oid}: hq is a place (its building)")
             if bad := [p for p in o.get("parties", []) if p not in parties]:
@@ -1374,9 +1405,12 @@ class World:
             if not ID_PATTERN.match(pid) or not pid.startswith("pty_") or pid in self.entities or pid in ids:
                 errors.append(f"politics: {pid}: a party id is pty_ and unique among all ids")
             ids.add(pid)
-            for k in ("names", "short_names", "family", "leader", "youth_wing", "slogan", "notes", "history", "flag_notes"):
+            for k in ("names", "short_names", "family", "youth_wing", "slogan", "notes", "history", "flag_notes"):
                 if not all(p.get(k, {}).get(lang) for lang in REQUIRED_LANGS):
                     errors.append(f"politics: {pid}: {k} needs zh and en")
+            lead = p.get("leader")
+            if not (isinstance(lead, dict) and set(lead) <= {"name", "title"} and both(lead.get("name")) and ("title" not in lead or both(lead["title"]))):
+                errors.append(f"politics: {pid}: leader is a seat: name (zh, en) and, where the party has its own word for it, title (zh, en)")
             if not HEX.match(str(p.get("color", ""))):
                 errors.append(f"politics: {pid}: color must be #RRGGBB")
             errors += [f"politics: {pid}: flag {e}" for e in self._flag_errors(p, drawn_ok=True)]
@@ -1390,20 +1424,20 @@ class World:
                 errors.append(f"politics: {pid}: office_titles lists the leadership's titles, each in zh and en")
             if "second_office" in p and not both(p["second_office"]):
                 errors.append(f"politics: {pid}: second_office is the title of the party's second office, in zh and en")
-            if seated := p.get("seated"):
-                fl = self.divisions.get(seated, {}).get("nation", {}).get("legislature", {})
-                groups = [*fl.get("groups", []), *(g for c in fl.get("chambers", []) for g in c.get("groups", []))]
-                if "targets" in p or "based" in p or seated not in self.states or not any(g.get("party") == pid for g in groups):
-                    errors.append(f"politics: {pid}: a seated party holds one or more groups of a state's fixed legislature and stands in no election")
-                if p.get("standing", "lead") not in PARTY_STANDINGS:
-                    errors.append(f"politics: {pid}: standing is one of {', '.join(PARTY_STANDINGS)}")
-            elif based := p.get("based"):
+            if old := [k for k in ("seated", "based", "home") if k in p]:
+                errors.append(f"politics: {pid}: {old[0]} is no longer written: a party that stands in no election names its state as `state` (M313)")
+            if (based := p.get("state")) is not None:
+                # a party that stands in no election names its state; it is seated if a group of that state's fixed
+                # chamber names it (party_seated), and that decides which standings it may have
                 if "targets" in p or based not in self.states:
-                    errors.append(f"politics: {pid}: based names the state of a party that holds no seat and stands in no election")
-                if p.get("standing") not in UNSEATED_STANDINGS:
-                    errors.append(f"politics: {pid}: a party with no seat has a standing of {', '.join(UNSEATED_STANDINGS)}")
-                if p.get("standing") == "illegal" and ("hq" not in p or based in [p["hq"], *self.ancestors(p["hq"])]):
-                    errors.append(f"politics: {pid}: an illegal party works from exile, so its hq is a city outside {based}")
+                    errors.append(f"politics: {pid}: state names the state of a party that stands in no election (one with targets has none: its home follows from them)")
+                elif self.party_seated(p):
+                    if p.get("standing", "lead") not in PARTY_STANDINGS:
+                        errors.append(f"politics: {pid}: standing is one of {', '.join(PARTY_STANDINGS)}")
+                elif p.get("standing") not in UNSEATED_STANDINGS:
+                    errors.append(f"politics: {pid}: a party with no seat (no group of its state's chamber names it) has a standing of {', '.join(UNSEATED_STANDINGS)}")
+                if not self.party_seated(p) and p.get("standing") == "illegal" and ("hq_in" not in p or based in [p["hq_in"], *self.ancestors(p["hq_in"])]):
+                    errors.append(f"politics: {pid}: an illegal party works from exile, so its hq_in is a city outside {based}")
             elif "standing" in p or not p.get("targets") or set(p["targets"]) - set(legs):
                 errors.append(f"politics: {pid}: targets name only territories with a legislature; its standing follows from the result")
             for k in ("legal_status", "reunification", "secession"):
@@ -1411,8 +1445,8 @@ class World:
                     errors.append(f"politics: {pid}: {k} needs zh and en")
             if bad := [x for x in p.get("backers", []) if x not in self.entities]:
                 errors.append(f"politics: {pid}: unknown backers {', '.join(bad)}")
-            if "hq" in p and self.divisions.get(p["hq"], {}).get("subtype") not in ("locality", "borough"):
-                errors.append(f"politics: {pid}: hq is a city or district")
+            if "hq_in" in p and self.divisions.get(p["hq_in"], {}).get("subtype") not in ("locality", "borough"):
+                errors.append(f"politics: {pid}: hq_in is a city or district (the city its head office is in)")
             if len(p.get("policies", [])) < 3 or not all(all(x.get(lang) for lang in REQUIRED_LANGS) for x in p.get("policies", [])):
                 errors.append(f"politics: {pid}: at least three policies, each in zh and en")
             # M116: every party's card at least 800 characters (the fixed-chamber states' parties once had 450)
@@ -1436,10 +1470,10 @@ class World:
         for p in pol.get("parties", []):
             if bad := [a for a in p.get("allies", []) if a not in ids]:
                 errors.append(f"politics: {p.get('id')}: unknown allies {', '.join(bad)}")
-        seated = {p.get("id"): p.get("seated") for p in pol.get("parties", [])}
+        seated = {p.get("id"): p.get("state") for p in pol.get("parties", [])}
         for did, d in self.divisions.items():
             fl = d.get("nation", {}).get("legislature", {})
             for g in [*fl.get("groups", []), *(g for c in fl.get("chambers", []) for g in c.get("groups", []))]:
                 if "party" in g and seated.get(g["party"]) != did:
-                    errors.append(f"politics: {did}: legislature group {g['names'].get('en')} names {g['party']}, which is not a party seated there")
+                    errors.append(f"politics: {did}: legislature group {g['names'].get('en')} names {g['party']}, which is not a party of that state (its `state`)")
         return errors

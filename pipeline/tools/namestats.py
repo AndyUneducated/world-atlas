@@ -62,7 +62,7 @@ def state_of(p: dict, ents: dict, nations: set[str]) -> str:
         d = m.group(1)
         if d[:4] in ("pty_", "org_"):
             o = ents.get(d, {})
-            d = o.get("home") or o.get("hq") or (o.get("territories") or [None])[0] or o.get("state") or d
+            d = o.get("state") or d
         if d in nations:
             return d
         anc = (ents.get(d) or {}).get("ancestors") or []

@@ -111,7 +111,7 @@ def brief(state: str) -> dict:
            "people": [], "places": [], "parties": [], "organisations": []}
     for en, rs in roles.items():
         mine = [r for r in rs if r["role"] and (under(ents[r["at"]]) or ents[r["at"]].get("kind") in ("party", "organization", "bloc")
-                and (ents[r["at"]].get("home") == state or ents[r["at"]].get("based") == state or under(ents.get(ents[r["at"]].get("home") or ents[r["at"]].get("based") or "", {}))))]
+                and (ents[r["at"]].get("state") == state or ents[r["at"]].get("based") == state or under(ents.get(ents[r["at"]].get("based") or ents[r["at"]].get("state") or "", {}))))]
         if not mine or en not in reg:
             continue
         p = reg[en]
@@ -123,7 +123,7 @@ def brief(state: str) -> dict:
         if e.get("kind") == "division" and under(e) and e["id"] != state:
             out["places"].append({"id": e["id"], "zh": e["names"]["zh"], "en": e["names"]["en"], "subtype": e.get("subtype"),
                                   "founded": (e.get("traits") or {}).get("founded")})
-        elif e.get("kind") == "party" and (e.get("home") == state or under(ents.get(e.get("home") or "", {}))):
+        elif e.get("kind") == "party" and (e.get("state") == state or under(ents.get(e.get("state") or "", {}))):
             out["parties"].append({"id": e["id"], "zh": e["names"]["zh"], "en": e["names"]["en"]})
         elif e.get("kind") == "organization" and (e.get("based") == state or under(e)):
             out["organisations"].append({"id": e["id"], "zh": e["names"]["zh"], "en": e["names"]["en"]})

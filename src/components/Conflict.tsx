@@ -2,25 +2,26 @@ import clsx from "clsx";
 import type { ReactNode } from "react";
 import { BASE_URL } from "../lib/data";
 import { displayName, t } from "../lib/i18n";
-import type { AtlasData, Entity, Lang, Localized, WarStatus } from "../lib/types";
+import { WAR_STATUS } from "../lib/schema/tables.gen";
+import type { AtlasData, CardOf, Entity, Lang, Localized, WarStatus } from "../lib/types";
 import { useAtlas } from "../store";
 import { formatSpan, pictureOf } from "../lib/read";
 import { EntityLink, Groups, Paragraphs, Rows, Section, Sub, type GroupDef } from "./CardParts";
 import { EntityMark } from "./EntityMark";
 import { ZoomImage } from "./Lightbox";
 
-const WAR_STATUS: Record<WarStatus, { key: "warStatusActive" | "warStatusCeasefire" | "warStatusFrozen" | "warStatusDispute" | "warStatusEnded"; className: string }> = {
-  active: { key: "warStatusActive", className: "bg-rose-500/15 text-rose-500" },
-  ceasefire: { key: "warStatusCeasefire", className: "bg-amber-500/15 text-amber-600" },
-  frozen: { key: "warStatusFrozen", className: "bg-sky-500/15 text-sky-600" },
-  dispute: { key: "warStatusDispute", className: "bg-violet-500/15 text-violet-600" },
-  ended: { key: "warStatusEnded", className: "bg-hover text-muted" },
+/** The colours of each standing's tag; its name is the generated WAR_STATUS (schema/enums.json war_status). */
+const WAR_STATUS_TONE: Record<WarStatus, string> = {
+  active: "bg-rose-500/15 text-rose-500",
+  ceasefire: "bg-amber-500/15 text-amber-600",
+  frozen: "bg-sky-500/15 text-sky-600",
+  dispute: "bg-violet-500/15 text-violet-600",
+  ended: "bg-hover text-muted",
 };
 
 /** How a war stands, as a small coloured tag: on a conflict's card and in a state's list of wars. */
 export function WarStatusTag({ status, lang }: { status: WarStatus; lang: Lang }) {
-  const s = WAR_STATUS[status];
-  return <span className={clsx("shrink-0 rounded-lg px-1.5 py-px text-[10.5px] leading-tight font-semibold", s.className)}>{t(s.key, lang)}</span>;
+  return <span className={clsx("shrink-0 rounded-lg px-1.5 py-px text-[10.5px] leading-tight font-semibold", WAR_STATUS_TONE[status])}>{WAR_STATUS[status][lang]}</span>;
 }
 
 /** The painting of a conflict (M269) or of a wonder (M308), 4:3, opening large. */
@@ -46,9 +47,8 @@ function Txt({ text, lang }: { text?: Localized; lang: Lang }) {
 }
 
 /** A conflict's card (M268): who fights whom, since when and where, what started it, what it cost and how it stands. */
-export function ConflictSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+export function ConflictSections({ data, entity, lang }: { data: AtlasData; entity: CardOf<"conflict">; lang: Lang }) {
   const c = entity.conflict;
-  if (!c) return null;
   const link = (id: string) => {
     const e = data.entities[id];
     if (!e) return null;
@@ -150,8 +150,7 @@ export function ConflictSections({ data, entity, lang }: { data: AtlasData; enti
 }
 
 /** The ids a conflict lights up on the map: its states and its forces' defence zones. */
-export function conflictFocusIds(entity: Entity): string[] {
+export function conflictFocusIds(entity: CardOf<"conflict">): string[] {
   const c = entity.conflict;
-  if (!c) return [];
-  return [...new Set([...(c.places ?? []), ...c.sides.flatMap((s) => [...(s.states ?? []), ...(s.forces ?? [])])])];
+  return [...new Set([...c.places, ...c.sides.flatMap((s) => [...(s.states ?? []), ...(s.forces ?? [])])])];
 }

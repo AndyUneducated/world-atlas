@@ -1,5 +1,4 @@
-import { onIsland } from "./read/belong";
-import type { Entity, Lang, Localized, NameLang } from "./types";
+import type { Lang } from "./types";
 
 const STRINGS = {
   searchPlaceholder: { zh: "搜索地点、道路、车站、山川", en: "Search places, roads, stations, landforms" },
@@ -80,11 +79,6 @@ const STRINGS = {
   conflictRefugees: { zh: "难民", en: "Refugees" },
   conflictGroupSides: { zh: "交战各方", en: "Sides" },
   conflictGroupStory: { zh: "起因与结果", en: "Cause and outcome" },
-  warStatusActive: { zh: "交战中", en: "Active" },
-  warStatusCeasefire: { zh: "停火", en: "Ceasefire" },
-  warStatusDispute: { zh: "争端", en: "Dispute" },
-  warStatusFrozen: { zh: "冻结", en: "Frozen" },
-  warStatusEnded: { zh: "已结束", en: "Ended" },
   // M246: the "Part of" row of people, orders, forces, parties and organisations, and an order's neighbours in wear
   pathPeople: { zh: "人物", en: "People" },
   pathOrders: { zh: "勋章与荣誉", en: "Orders and honours" },
@@ -158,16 +152,6 @@ const STRINGS = {
   orgHq: { zh: "总部", en: "Headquarters" },
   orgFounded: { zh: "成立", en: "Founded" },
   orgParties: { zh: "关联政党", en: "Parties" },
-  stance: { zh: "对中央立场", en: "Stance towards the centre" },
-  citizenship: { zh: "居民公民权", en: "Residents' citizenship" },
-  stanceLoyal: { zh: "服从中央", en: "Loyal" },
-  stanceAutonomy: { zh: "依法高度自治", en: "Autonomous by law" },
-  stanceDispute: { zh: "宪制争议", en: "In constitutional dispute" },
-  stanceDeFacto: { zh: "事实独立", en: "Independent in fact" },
-  stanceInsurgency: { zh: "武装叛乱或戒严", en: "Insurgency or martial law" },
-  citizenshipFull: { zh: "完整", en: "Full" },
-  citizenshipPartial: { zh: "部分", en: "Partial" },
-  citizenshipNone: { zh: "无", en: "None" },
   motto: { zh: "格言", en: "Motto" },
   subdivisions: { zh: "下辖", en: "Subdivisions" },
   passesThrough: { zh: "途经", en: "Passes through" },
@@ -480,7 +464,6 @@ const STRINGS = {
   hideMinisters: { zh: "收起", en: "Hide" },
   judges: { zh: "法官", en: "Judges" },
   cabinet: { zh: "内阁部长", en: "Cabinet" },
-  oppositionLeader: { zh: "反对党领袖", en: "Leader of the Opposition" },
   councilElectionTitle: { zh: "市议会选举", en: "City council election" },
   noElection: { zh: "本区不举行选举，由所在市的机构管理", en: "No elections are held here: the district is run by its city's authorities" },
   electionTitle: { zh: "领地选举", en: "Territorial election" },
@@ -533,10 +516,6 @@ const STRINGS = {
   allMembers: { zh: "全体党员", en: "All members" },
   international: { zh: "所属国际组织", en: "International" },
   intlMember: { zh: "正式成员", en: "Full member" },
-  intlObserver: { zh: "观察员", en: "Observer" },
-  intlAssociate: { zh: "联系成员", en: "Associate" },
-  intlFormer: { zh: "已退出", en: "Former member" },
-  intlExpelled: { zh: "被开除", en: "Expelled" },
   orgFigures: { zh: "规模", en: "Figures" },
   orgUnits: { zh: "下属单位", en: "Units" },
   groupSeatsOffices: { zh: "议席与要职", en: "Seats and offices" },
@@ -546,7 +525,6 @@ const STRINGS = {
   internationalKind: { zh: "政党国际", en: "Party international" },
   intlStates: { zh: "覆盖国家和地区", en: "States and territories" },
   showLeadership: { zh: "全部领导层", en: "The whole leadership" },
-  partyLeader: { zh: "党首", en: "Leader" },
   youthWing: { zh: "青年组织", en: "Youth wing" },
   slogan: { zh: "口号", en: "Slogan" },
   members: { zh: "党员", en: "Members" },
@@ -568,11 +546,6 @@ const STRINGS = {
   otherParties: { zh: "其他政党", en: "Other parties" },
   showFewer: { zh: "收起", en: "Show fewer" },
   partyStanding: { zh: "地位", en: "Standing" },
-  standingLead: { zh: "执政党", en: "Governing party" },
-  standingAllied: { zh: "参政党", en: "Allied party" },
-  standingOpposition: { zh: "反对党", en: "Opposition" },
-  standingExtra: { zh: "议会外政党", en: "Outside parliament" },
-  standingIllegal: { zh: "非法组织", en: "Illegal organisation" },
   legalStatus: { zh: "合法地位", en: "Legal status" },
   partyHq: { zh: "总部", en: "Headquarters" },
   partyActiveIn: { zh: "活动地区", en: "Active in" },
@@ -667,301 +640,7 @@ const STRINGS = {
 export type StringKey = keyof typeof STRINGS;
 export const t = (key: StringKey, lang: Lang) => STRINGS[key][lang];
 
-export const NAME_LANG_LABELS: Record<NameLang, Record<Lang, string>> = {
-  zh: { zh: "中文", en: "Chinese" },
-  en: { zh: "英语", en: "English" },
-  "art-x-viking": { zh: "维京语", en: "Viking" },
-  "art-x-buckham": { zh: "巴克汉姆语", en: "Buckham" },
-  "art-x-tavrunaq": { zh: "塔夫鲁纳克语", en: "Tavrunaq" },
-  "art-x-ivuran": { zh: "伊武兰语", en: "Ivuran" },
-  es: { zh: "西班牙语", en: "Spanish" },
-  "art-x-ranova": { zh: "拉诺瓦语", en: "Ranovan" },
-  "art-x-kasiri": { zh: "卡西里语", en: "Kasiri" },
-  "art-x-vanian": { zh: "瓦尼亚语", en: "Vanian" },
-  "art-x-arshaveti": { zh: "阿尔沙韦提语", en: "Arshavetian" },
-  "art-x-halvic": { zh: "哈尔维语", en: "Halvic" },
-  "art-x-meersk": { zh: "梅斯克语", en: "Meersk" },
-};
-
-/** Short tags for the names under a card's title. */
-export const NAME_TAGS: Record<NameLang, Record<Lang, string>> = {
-  zh: { zh: "中", en: "ZH" },
-  en: { zh: "英", en: "EN" },
-  "art-x-viking": { zh: "维", en: "VIK" },
-  "art-x-buckham": { zh: "巴", en: "BCK" },
-  "art-x-tavrunaq": { zh: "塔", en: "TAV" },
-  "art-x-ivuran": { zh: "伊", en: "IVR" },
-  es: { zh: "西", en: "ES" },
-  "art-x-ranova": { zh: "拉", en: "RNV" },
-  "art-x-kasiri": { zh: "卡", en: "KSR" },
-  "art-x-vanian": { zh: "瓦", en: "VAN" },
-  "art-x-arshaveti": { zh: "阿", en: "ARS" },
-  "art-x-halvic": { zh: "哈", en: "HAL" },
-  "art-x-meersk": { zh: "梅", en: "MRS" },
-};
-
-/** Cities and districts under special rules (special_status in world/divisions). */
-const SPECIAL_LABELS: Record<string, Record<Lang, string>> = {
-  free_trade_zone: { zh: "自由贸易区", en: "Free trade zone" },
-  financial_zone: { zh: "金融特区", en: "Financial zone" },
-  autonomous_region: { zh: "原住民自治区", en: "Indigenous autonomous region" },
-  nature_reserve: { zh: "生态保护区", en: "Nature reserve" },
-  ice_cap_zone: { zh: "冰盖管理区", en: "Ice cap zone" },
-  mining_zone: { zh: "矿区管理区", en: "Mining zone" },
-  commune: { zh: "公社", en: "Commune" },
-  free_state: { zh: "自由邦", en: "Free state" },
-  special_city: { zh: "特别自治市", en: "Special autonomous city" },
-  commonwealth: { zh: "联合邦", en: "Commonwealth" },
-  national_park: { zh: "国家公园管理区", en: "National park" },
-  union_district: { zh: "联盟直辖区", en: "Union district" },
-  military_zone: { zh: "军事管理区", en: "Military zone" },
-};
-
-/** `many`: the English plural, for a type that heads a list in the explore panel (src/lib/explore-groups.json). */
-const SUBTYPE_LABELS: Record<string, Record<Lang, string> & { many?: string }> = {
-  country: { zh: "国家", en: "Country" },
-  bloc: { zh: "阵营", en: "Bloc" },
-  international: { zh: "政党国际", en: "Party international" },
-  dependency: { zh: "领地", en: "Territory" },
-  locality: { zh: "市", en: "City" },
-  borough: { zh: "区", en: "District" },
-  party: { zh: "政党", en: "Political party" },
-  union: { zh: "工会", en: "Trade union", many: "Trade unions" },
-  business: { zh: "商会与财团", en: "Business group", many: "Business groups" },
-  company: { zh: "企业", en: "Company" },
-  religious: { zh: "宗教团体", en: "Religious body", many: "Religious bodies" },
-  media: { zh: "媒体", en: "Media", many: "Media" },
-  ngo: { zh: "非政府组织", en: "Non-governmental organisation", many: "Non-governmental organisations" },
-  armed: { zh: "武装组织", en: "Armed group", many: "Armed groups" },
-  other: { zh: "组织", en: "Organisation" },
-  mountain_range: { zh: "山脉", en: "Mountain range", many: "Mountain ranges" },
-  ridge: { zh: "山岭", en: "Ridge", many: "Ridges" },
-  plateau: { zh: "高原", en: "Plateau", many: "Plateaus" },
-  archipelago: { zh: "群岛", en: "Archipelago", many: "Archipelagos" },
-  volcano: { zh: "火山", en: "Volcano", many: "Volcanoes" },
-  river: { zh: "河流", en: "River", many: "Rivers" },
-  lake: { zh: "湖泊", en: "Lake", many: "Lakes" },
-  bay: { zh: "海湾", en: "Bay", many: "Bays" },
-  fjord: { zh: "峡湾", en: "Fjord", many: "Fjords" },
-  cape: { zh: "岬角", en: "Cape", many: "Capes" },
-  strait: { zh: "海峡", en: "Strait", many: "Straits" },
-  island: { zh: "岛屿", en: "Island", many: "Islands" },
-  estuary: { zh: "河口", en: "Estuary", many: "Estuaries" },
-  peak: { zh: "山峰", en: "Peak", many: "Peaks" },
-  pass: { zh: "山口", en: "Mountain pass", many: "Mountain passes" },
-  glacier: { zh: "冰川", en: "Glacier", many: "Glaciers" },
-  government: { zh: "政府机关", en: "Government" },
-  plaza: { zh: "广场", en: "Square" },
-  museum: { zh: "博物馆", en: "Museum" },
-  theatre: { zh: "剧院", en: "Theatre" },
-  library: { zh: "图书馆", en: "Library" },
-  townhall: { zh: "市政厅", en: "City hall" },
-  tower: { zh: "塔", en: "Tower" },
-  university: { zh: "大学", en: "University" },
-  college: { zh: "学院", en: "College" },
-  research_institute: { zh: "科研机构", en: "Research institute" },
-  observatory: { zh: "天文台", en: "Observatory" },
-  office: { zh: "办公楼", en: "Office building" },
-  bank: { zh: "银行", en: "Bank" },
-  dome: { zh: "穹顶", en: "Dome" },
-  data_centre: { zh: "数据中心", en: "Data centre" },
-  vault: { zh: "金库", en: "Vault" },
-  mine: { zh: "矿山", en: "Mine" },
-  seed_vault: { zh: "种子库", en: "Seed vault" },
-  cultural_site: { zh: "文化遗址", en: "Heritage site" },
-  castle: { zh: "城堡遗址", en: "Fort" },
-  temple: { zh: "寺庙", en: "Temple" },
-  canteen: { zh: "公共食堂", en: "Public canteen" },
-  housing: { zh: "住宅区", en: "Housing estate" },
-  botanic_garden: { zh: "植物园", en: "Botanic garden" },
-  naval_base: { zh: "海军基地", en: "Naval base" },
-  hospital: { zh: "医院", en: "Hospital" },
-  stadium: { zh: "体育场馆", en: "Stadium" },
-  marketplace: { zh: "市场", en: "Market" },
-  exhibition_centre: { zh: "会展中心", en: "Exhibition centre" },
-  school: { zh: "学校", en: "School" },
-  winery: { zh: "酒庄", en: "Winery" },
-  logistics_park: { zh: "物流园", en: "Logistics park" },
-  industrial_park: { zh: "产业园", en: "Industrial park" },
-  theme_park: { zh: "主题乐园", en: "Theme park" },
-  hotel: { zh: "酒店", en: "Hotel" },
-  golf_course: { zh: "高尔夫球场", en: "Golf course" },
-  ski_resort: { zh: "滑雪场", en: "Ski area" },
-  park: { zh: "公园", en: "Park" },
-  nature_reserve: { zh: "自然保护区", en: "Nature reserve" },
-  lighthouse: { zh: "灯塔", en: "Lighthouse" },
-  power_station: { zh: "发电站", en: "Power station" },
-  tracking_station: { zh: "航天测控站", en: "Spacecraft tracking station" },
-  radar_station: { zh: "雷达站", en: "Radar station" },
-  station: { zh: "车站", en: "Station" },
-  airport: { zh: "机场", en: "Airport" },
-  port: { zh: "港口", en: "Port" },
-  ferry_terminal: { zh: "客运码头", en: "Ferry terminal" },
-  spaceport: { zh: "航天发射场", en: "Spaceport" },
-  air_base: { zh: "空军基地", en: "Air base" },
-  missile_site: { zh: "导弹阵地", en: "Missile site" },
-  ground_station: { zh: "卫星地面站", en: "Satellite ground station" },
-  laser_station: { zh: "激光站", en: "Laser station" },
-  command_centre: { zh: "指挥中心", en: "Command centre" },
-  military_base: { zh: "军营", en: "Garrison" },
-  training_range: { zh: "训练场", en: "Training range" },
-  training_centre: { zh: "训练中心", en: "Training centre" },
-  test_site: { zh: "试验场", en: "Test site" },
-  factory: { zh: "工厂", en: "Factory" },
-  depot: { zh: "后勤基地", en: "Supply depot" },
-  heliport: { zh: "直升机场", en: "Heliport" },
-  launch_track: { zh: "电磁发射场", en: "Electromagnetic launcher" },
-  mansion: { zh: "豪宅", en: "Mansion" },
-  headquarters: { zh: "公司总部", en: "Company headquarters" },
-  detention_centre: { zh: "拘押中心", en: "Detention centre" },
-  border_crossing: { zh: "口岸", en: "Border crossing" },
-  police_station: { zh: "警察局", en: "Police station" },
-  studio: { zh: "片场", en: "Film studio" },
-  patrol_base: { zh: "巡逻基地", en: "Patrol base" },
-  vehicle_depot: { zh: "车辆段", en: "Vehicle depot" },
-  vineyard: { zh: "葡萄园", en: "Vineyard" },
-  racetrack: { zh: "赛车场", en: "Racing circuit" },
-  chip_fab: { zh: "晶圆厂", en: "Chip fab" },
-  zoo: { zh: "动物园", en: "Zoo" },
-  dental_clinic: { zh: "牙科诊所", en: "Dental clinic" },
-  shopping_mall: { zh: "购物中心", en: "Shopping centre" },
-  supermarket: { zh: "超市", en: "Supermarket" },
-  fuel_station: { zh: "加油站", en: "Filling station" },
-  apartment: { zh: "公寓", en: "Apartment complex" },
-  fashion_house: { zh: "时装楼", en: "Fashion house" },
-  swimming_pool: { zh: "泳池", en: "Swimming pool" },
-  statue: { zh: "塑像", en: "Statue" },
-  air_purification: { zh: "空气净化站", en: "Air purification plant" },
-  beauty_centre: { zh: "美容护理中心", en: "Beauty and care centre" },
-  dessert_shop: { zh: "甜品工坊", en: "Dessert workshop" },
-  brewery: { zh: "啤酒厂", en: "Brewery" },
-  photo_studio: { zh: "摄影工作室", en: "Photo studio" },
-  orchard: { zh: "种植园", en: "Plantation" },
-  armoury: { zh: "武器库", en: "Armoury" },
-  shooting_range: { zh: "靶场", en: "Shooting range" },
-  car_workshop: { zh: "改装车间", en: "Tuning workshop" },
-  checkpoint: { zh: "检查站", en: "Checkpoint" },
-  car_park: { zh: "停车场", en: "Car park" },
-  transfer_station: { zh: "转运站", en: "Transfer station" },
-  sports_ground: { zh: "运动场", en: "Sports ground" },
-  livestock_farm: { zh: "养殖场", en: "Livestock farm" },
-  church: { zh: "教堂", en: "Church" },
-  mosque: { zh: "清真寺", en: "Mosque" },
-  monastery: { zh: "修道院", en: "Monastery" },
-  sacred_site: { zh: "圣地", en: "Sacred site" },
-  refugee_camp: { zh: "难民营", en: "Refugee camp" },
-  casino: { zh: "赌场", en: "Casino" },
-  court: { zh: "法院", en: "Court" },
-  militant_camp: { zh: "武装营地", en: "Militant camp" },
-  marina: { zh: "游艇会", en: "Marina" },
-  banquet_hall: { zh: "宴会厅", en: "Banquet hall" },
-  spa: { zh: "温泉浴场", en: "Spa" },
-  riding_centre: { zh: "马术俱乐部", en: "Riding club" },
-  hunting_ground: { zh: "狩猎场", en: "Hunting ground" },
-  club: { zh: "俱乐部", en: "Club" },
-};
-
-const NETWORK_LABELS: Record<string, Record<Lang, string>> = {
-  national_expressway: { zh: "国家高速公路", en: "National expressway" },
-  territorial_expressway: { zh: "领地高速公路", en: "Territorial expressway" },
-  territorial_highway: { zh: "领地普通公路", en: "Territorial highway" },
-  municipal_road: { zh: "城市公路", en: "City road" },
-  arterial_street: { zh: "城市主干道", en: "Arterial street" },
-  collector_street: { zh: "城市次干道", en: "Collector street" },
-  intercity_rail: { zh: "高速铁路", en: "High-speed railway" },
-  freight_rail: { zh: "真空磁悬浮重载铁路", en: "Vacuum maglev heavy-haul railway" },
-  metro: { zh: "地铁线路", en: "Metro line" },
-};
-
-/** The kinds of armed force (M229). Every type in pipeline/atlas/military.py TYPES needs a name here: the build
- * checks it (pipeline/atlas/labels.py), as it does the other tables of names a card looks its type up in. */
-const FORCE_TYPES: Record<string, Localized> = {
-  armed_forces: { zh: "武装力量", en: "Armed forces" },
-  service: { zh: "军种", en: "Service" },
-  guard: { zh: "警卫部队", en: "Guard" },
-  special: { zh: "特种部队", en: "Special forces" },
-  border: { zh: "边防部队", en: "Border force" },
-  coast_guard: { zh: "海岸警卫队", en: "Coast guard" },
-  peacekeeping: { zh: "维和部队", en: "Peacekeepers" },
-  gendarmerie: { zh: "宪兵", en: "Gendarmerie" },
-  militia: { zh: "民兵", en: "Militia" },
-  theatre: { zh: "战区", en: "Theatre command" },
-  district: { zh: "军区", en: "Military district" },
-  command: { zh: "司令部", en: "Command" },
-  fleet: { zh: "舰队", en: "Fleet" },
-  army: { zh: "集团军", en: "Army" },
-  corps: { zh: "军", en: "Corps" },
-  division: { zh: "师", en: "Division" },
-  brigade: { zh: "旅", en: "Brigade" },
-  flotilla: { zh: "区舰队", en: "Flotilla" },
-  air_command: { zh: "空军司令部", en: "Air command" },
-  regiment: { zh: "团", en: "Regiment" },
-  battalion: { zh: "营", en: "Battalion" },
-  garrison: { zh: "守备部队", en: "Garrison" },
-  sector: { zh: "地段", en: "Sector" },
-  other: { zh: "部队", en: "Force" },
-};
-
-/** The kinds of honour (M221). */
-const ORDER_TYPES: Record<string, Localized> = {
-  order: { zh: "勋章", en: "Order" },
-  medal: { zh: "奖章", en: "Medal" },
-  title: { zh: "荣誉称号", en: "Honorary title" },
-  commemorative: { zh: "纪念章", en: "Commemorative medal" },
-  court: { zh: "宫廷荣衔", en: "Court honour" },
-  service: { zh: "服役章", en: "Service medal" },
-};
-
-/** A row of a table of names, or an error: a type the build let through without a name (pipeline/atlas/labels.py
- * checks every table against the pipeline's lists and against the built data, so this does not happen in a build
- * that passed). */
-function named<T>(table: Record<string, T>, key: string | undefined, what: string): T {
-  const row = table[key ?? ""];
-  if (!row) throw new Error(`no name for ${what} ${JSON.stringify(key)} (src/lib/i18n.ts)`);
-  return row;
-}
-
-/** The name of the kind of thing a card is (M312): the one place a type is turned into words, for the card's head,
- * the lists, search and the explore panel. Every card has one. A person's is "人物"; what is written after a
- * person's name is their post, read with personPost. */
-export function typeName(e: Entity, lang: Lang): string {
-  if (e.kind === "route") {
-    if (e.maglev) return STRINGS[e.maglev === "open" ? "maglevOpenLine" : "maglevLine"][lang];
-    if (e.conventional) return STRINGS[e.network === "freight_rail" ? "conventionalFreight" : "conventionalLine"][lang];
-    // on an island of states (Ranova, Vedra) the highways are trunk roads and the numbered branches secondary roads:
-    // there are no territories there; a territory's routes sit under China or the United States
-    if (onIsland(e) && e.network === "territorial_highway") return STRINGS.trunkRoad[lang];
-    if (onIsland(e) && e.network === "municipal_road" && e.ref) return STRINGS.secondaryRoad[lang];
-    return named(NETWORK_LABELS, e.network, "network")[lang];
-  }
-  if (e.subtype === "station") return STRINGS[e.source === "generated:metro" ? "metroStation" : "railStation"][lang];
-  if (e.special_status) return named(SPECIAL_LABELS, e.special_status, "special status")[lang];
-  if (e.kind === "person") return STRINGS.person[lang];
-  if (e.kind === "order") return named(ORDER_TYPES, e.subtype, "order type")[lang];
-  if (e.kind === "force") return named(FORCE_TYPES, e.subtype, "force type")[lang];
-  if (e.kind === "conflict") return STRINGS.conflict[lang];
-  if (e.title) return e.title[lang]; // a state's first-level unit: 省, 自治区, 殖民地 …
-  return named(SUBTYPE_LABELS, e.subtype, `${e.kind} type`)[lang];
-}
-
-/** The heading over a list of cards of one type (the explore panel's subgroups): the type's own name, in English
- * its plural (`many` in the same row of SUBTYPE_LABELS, so the heading and the card cannot name a type two ways). */
-export function typeHeading(subtype: string, lang: Lang): string {
-  const row = named(SUBTYPE_LABELS, subtype, "type");
-  if (lang === "zh") return row.zh;
-  if (!row.many) throw new Error(`no plural for type ${JSON.stringify(subtype)} (src/lib/i18n.ts SUBTYPE_LABELS)`);
-  return row.many;
-}
-
-export function displayName(e: Entity, lang: Lang): string {
-  return e.names[lang] ?? e.names.zh;
-}
-
-/** The short name where there is one (a territory's or party's), else the full name. */
-export function shortName(e: Entity, lang: Lang): string {
-  return e.short_names?.[lang] ?? displayName(e, lang);
-}
-
-export function otherName(e: Entity, lang: Lang): string {
-  return lang === "zh" ? e.names.en : e.names.zh;
-}
+// The tables of names a card's type, language or standing is looked up in are generated from the cards' definition
+// (schema/enums.json → src/lib/schema/tables.gen.ts, M313); the names of the cards themselves and of their types are
+// read in src/lib/read/names.ts.
+export { displayName, otherName, shortName, typeHeading, typeName } from "./read/names";

@@ -1,0 +1,297 @@
+{
+ "kind": "division",
+ "name": {
+  "zh": "行政区",
+  "en": "Division"
+ },
+ "doc": "A state, a territory or first-level unit, a city or a district: written in world/divisions (China and the United States in world/registry/countries.yaml), drawn by the region build; its government and economy come from the models.",
+ "type": {
+  "field": "subtype",
+  "enum": "division_type",
+  "named_by": "type"
+ },
+ "belongs": {
+  "how": "located",
+  "stated": true
+ },
+ "pictures": {},
+ "include": [
+  "state"
+ ],
+ "inputs": {
+  "traits": "What the models read of it (industries, heritage, age, income, ethnicity, founded); taken in by the build.",
+  "operators": "A territory: who runs its expressways, highways and railways (written onto each line's card).",
+  "route_shield": "A territory: the design of its route shields (written onto each route's card as shield_style)."
+ },
+ "when": [
+  {
+   "if": {
+    "subtype": [
+     "country"
+    ]
+   },
+   "require": [
+    "nation",
+    "offices",
+    "plates"
+   ]
+  },
+  {
+   "unless": {
+    "subtype": [
+     "country"
+    ]
+   },
+   "require": [
+    "parent"
+   ],
+   "forbid": [
+    "nation",
+    "government",
+    "offices",
+    "plates",
+    "capital_name",
+    "uncontrolled",
+    "na"
+   ]
+  },
+  {
+   "if": {
+    "subtype": [
+     "country"
+    ]
+   },
+   "forbid": [
+    "parent",
+    "title",
+    "stance",
+    "citizenship"
+   ]
+  },
+  {
+   "lacks": [
+    "na"
+   ],
+   "require": [
+    "population",
+    "economy",
+    "demographics"
+   ]
+  }
+ ],
+ "fields": {
+  "subtype": "#division_type",
+  "status": "#card_status",
+  "short_names?": {
+   "$doc": "Its short name, where it has one: for lists, labels and the line under a card's name.",
+   "$sealed": "shortName",
+   "$type": "text"
+  },
+  "notes": "text",
+  "source": "str",
+  "bbox": "@BBox",
+  "center": "@LngLat",
+  "parent?": {
+   "$doc": "The division directly above it, as its record names it: the first of its ancestors. A state has none.",
+   "$sealed": "parentOf, ownParent",
+   "$type": "id:division"
+  },
+  "ancestors": {
+   "$sealed": "lineage, ancestorsOf, isWithin, nearestAbove",
+   "$type": "id:division[]"
+  },
+  "state": {
+   "$doc": "The state or territory it is, or is part of.",
+   "$sealed": "stateOf, ownState",
+   "$type": "id:division"
+  },
+  "children": "id:division[]",
+  "codes": {
+   "$doc": "World Geographic Code (docs/codes.md); China and the United States keep their ISO 3166-1 code.",
+   "alpha3?": "str",
+   "numeric?": "str",
+   "zone?": "str",
+   "admin?": "str",
+   "city?": "str",
+   "iso3166_1?": {
+    "alpha2": "str",
+    "alpha3": "str",
+    "numeric": "str"
+   }
+  },
+  "plate?": {
+   "$doc": "Licence plates (M189): its plate prefix.",
+   "$type": "str"
+  },
+  "plate_sample?": {
+   "$doc": "A whole plate of the division's, its own or its city's (M274).",
+   "$type": "str"
+  },
+  "motto?": "text",
+  "na?": {
+   "$doc": "Fields that do not apply to it (a government in exile's population, economy, elections), and why.",
+   "fields": "#na_field[]",
+   "note": "text"
+  },
+  "title?": {
+   "$doc": "A first-level unit of a state (M149): its kind in the state's own word (省 / 自治区 / 殖民地 …).",
+   "$type": "text"
+  },
+  "stance?": "#stance",
+  "citizenship?": "#citizenship",
+  "uncontrolled?": {
+   "$doc": "What a state claims but does not control.",
+   "$type": "#uncontrolled[]"
+  },
+  "special_status?": "#special_status",
+  "stats": {
+   "area_km2_mapped?": "num",
+   "elev_max_m?": "num",
+   "elev_mean_m?": "num",
+   "elev_center_m?": "num",
+   "density_per_km2?": "num",
+   "skyways_km?": "num"
+  },
+  "color?": {
+   "$sealed": "accentColor",
+   "$type": "color"
+  },
+  "flag?": {
+   "$sealed": "flagOf, markOf",
+   "$type": "@Flag"
+  },
+  "flag_notes?": "text",
+  "emblems_as?": {
+   "$doc": "A territory or province with emblems: what it calls them (区花, 州花, 省花).",
+   "$sealed": "emblemsAs",
+   "$type": "text"
+  },
+  "climate?": "@Climate",
+  "legislature?": "@Legislature",
+  "council?": "@Council | @AppointedCouncil",
+  "election?": {
+   "$doc": "A district: how it voted in the territorial election, or (`council`) in its city council's.",
+   "turnout": "num",
+   "vote": {
+    "$list": {
+     "id": "id:party",
+     "vote": "num"
+    }
+   },
+   "council?": "bool"
+  },
+  "symbols?": {
+   "$map": "text",
+   "$keys": "#local_symbol"
+  },
+  "facts?": {
+   "$doc": "A territory: the calling code, time zone and side of the road.",
+   "calling_code?": "str",
+   "time_zone?": "str",
+   "driving?": "#driving"
+  },
+  "religion?": {
+   "$doc": "A territory: % of residents by faith.",
+   "$type": "@Faith[]"
+  },
+  "companies?": {
+   "$doc": "Its companies, largest first, and those from elsewhere at work there.",
+   "home?": "id:organization[]",
+   "guest?": "id:organization[]"
+  },
+  "wonder?": "@Wonder",
+  "image?": {
+   "$doc": "A wonder's painting.",
+   "$sealed": "markOf, pictureOf",
+   "$type": "str"
+  }
+ },
+ "seats": [
+  {
+   "at": "legislature.head.name",
+   "role": "head",
+   "holder": "card"
+  },
+  {
+   "at": "legislature.head.runner_up.name",
+   "title": null,
+   "holder": "listed"
+  },
+  {
+   "at": "legislature.governor.name",
+   "role": "head",
+   "holder": "card"
+  },
+  {
+   "at": "legislature.deputy.name",
+   "role": "deputy",
+   "holder": "card"
+  },
+  {
+   "at": "legislature.ministers[].name",
+   "title": "ministry",
+   "role": "minister",
+   "holder": "card"
+  },
+  {
+   "at": "legislature.court.name",
+   "role": "chief_justice",
+   "holder": "card"
+  },
+  {
+   "at": "legislature.court.judges[]",
+   "title": null,
+   "role": "judge",
+   "holder": "card"
+  },
+  {
+   "at": "legislature.speaker.name",
+   "role": "speaker",
+   "holder": "card"
+  },
+  {
+   "at": "legislature.upper.speaker.name",
+   "role": "speaker",
+   "holder": "card"
+  },
+  {
+   "at": "legislature.opposition.name",
+   "role": "opposition",
+   "holder": "card",
+   "title_default": {
+    "zh": "反对党领袖",
+    "en": "Leader of the Opposition"
+   }
+  },
+  {
+   "at": "legislature.agencies[].name",
+   "role": "office",
+   "holder": "card"
+  },
+  {
+   "at": "legislature.deputy_speakers[].name",
+   "holder": "listed"
+  },
+  {
+   "at": "council.head.name",
+   "role": {
+    "locality": "mayor",
+    "dependency": "unit_head"
+   },
+   "holder": "card"
+  },
+  {
+   "at": "council.head.runner_up.name",
+   "title": null,
+   "holder": "listed"
+  },
+  {
+   "at": "council.deputy.name",
+   "holder": "listed"
+  },
+  {
+   "at": "council.speaker.name",
+   "holder": "listed"
+  }
+ ]
+}

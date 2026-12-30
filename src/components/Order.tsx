@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { displayName, shortName, t } from "../lib/i18n";
-import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
+import type { AtlasData, CardOf, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
 import { EntityLink, Groups, Rows, Section, type GroupDef } from "./CardParts";
 import { EntityMark, RibbonBar } from "./EntityMark";
 import { LINK, LinkedText } from "./LinkedText";
-import { formatDate, issuerOf, personPost, stateOf } from "../lib/read";
+import { formatDate, isA, issuerOf, personPost, stateOf } from "../lib/read";
 
 /** What follows an order's name in an honour line: a grade in the line's own type, then the times and years in
  * brackets set smaller and muted, so that a long list of years (an honour received many times) reads as a note. */
@@ -57,24 +57,23 @@ export function HonourLine({ data, line, lang, self }: { data: AtlasData; line: 
 
 /** An order's card (M221): the same parts for every order, how it came about first as every card's overview is
  * (M287); a part it has nothing for is left out. */
-export function OrderSections({ data, entity, lang }: { data: AtlasData; entity: Entity; lang: Lang }) {
+export function OrderSections({ data, entity, lang }: { data: AtlasData; entity: CardOf<"order">; lang: Lang }) {
   const f = entity.order;
-  if (!f) return null;
   const issuer = issuerOf(data, entity);
   // M229: forces hold an order too; they are listed apart from the people
-  const holders = (entity.holders ?? []).filter((h) => data.entities[h.id]?.kind !== "force");
-  const units = (entity.holders ?? []).filter((h) => data.entities[h.id]?.kind === "force");
+  const holders = entity.holders.filter((h) => data.entities[h.id].kind !== "force");
+  const units = entity.holders.filter((h) => data.entities[h.id].kind === "force");
   // people, not entries: one person may hold two grades of the same order
   const people = [...new Set(holders.map((h) => h.id))];
-  const living = people.filter((id) => !data.entities[id]?.person?.died).length;
+  const living = people.filter((id) => { const p = data.entities[id]; return isA(p, "person") && !p.person.died; }).length;
   const link = (id: string, label: string): ReactNode => <EntityLink data={data} id={id} lang={lang} label={label} />;
   const basic: [string, ReactNode][] = [];
   if (f.established) basic.push([t("orderEstablished", lang), formatDate(f.established, lang)]);
   if (f.precedence) basic.push([t("orderPrecedence", lang), lang === "zh" ? `${shortName(issuer, lang)}第 ${f.precedence} 位` : `No. ${f.precedence} in ${shortName(issuer, lang)}'s order of wear`]);
   // M246: its neighbours in its issuer's order of wear
   const ladder = Object.values(data.entities)
-    .filter((o) => o.kind === "order" && issuerOf(data, o) === issuer && o.order?.precedence)
-    .sort((a, b) => a.order!.precedence! - b.order!.precedence!);
+    .filter((o): o is CardOf<"order"> => isA(o, "order") && issuerOf(data, o) === issuer)
+    .sort((a, b) => a.order.precedence - b.order.precedence);
   const at = ladder.findIndex((o) => o.id === entity.id);
   if (at > 0) basic.push([t("orderHigher", lang), link(ladder[at - 1].id, displayName(ladder[at - 1], lang))]);
   if (at >= 0 && at < ladder.length - 1) basic.push([t("orderLower", lang), link(ladder[at + 1].id, displayName(ladder[at + 1], lang))]);
