@@ -1291,7 +1291,7 @@ def check_markup(ents: dict) -> dict[str, list[str]]:
     return {"no stray link brackets in any text": bad}
 
 
-IMAGE_DIRS = {"portraits": "person", "orders": "order", "conflicts": "conflict", "insignia": "force"}
+IMAGE_DIRS = {"portraits": "person", "orders": "order", "conflicts": "conflict", "insignia": "force", "wonders": "wonder"}
 
 
 def check_images(ents: dict) -> dict[str, list[str]]:

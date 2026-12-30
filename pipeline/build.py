@@ -159,6 +159,7 @@ def refresh_text(world: World, lint: bool = False) -> None:
             warn(msg)
     for msg in conflicts.annotate(entities):  # M268
         warn(msg)
+    conflicts.wonder_pictures(entities)  # M308
     if lint:
         return
     log(f"{place_wards(world, entities)} places placed in their wards")
@@ -358,6 +359,7 @@ def main():
         warn(msg)
     for msg in conflicts.annotate(entities):  # M268
         warn(msg)
+    conflicts.wonder_pictures(entities)  # M308
     dem_bounds = [f(r["frame_bounds"][i] for r in regions) for i, f in enumerate((min, min, max, max))]
     # the old output is set aside while the new one is written, and put back if any step of that fails
     prev = cache.CACHE_DIR / "data.prev"  # not under public/, which the site build copies whole

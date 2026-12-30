@@ -156,3 +156,16 @@ def annotate(entities: dict) -> list[str]:
         for st in sorted(listed.get(cid, set()) - named):
             errors.append(f"{cid} {c['names']['zh']}: {st} lists the war but is on no side")
     return errors
+
+
+WONDER_IMAGES = IMAGES.parent / "wonders"
+
+
+def wonder_pictures(entities: dict) -> None:
+    """M308: a wonder's oil painting, public/wonders/<id>.webp (pipeline/tools/paintings.py, scenes in
+    world/wonders.yaml), is put on its card as `image` when the file is there."""
+    for eid, e in entities.items():
+        if e.get("wonder") and e.get("kind") != "force" and (WONDER_IMAGES / f"{eid}.webp").exists():
+            e["image"] = f"wonders/{eid}.webp"
+        elif str(e.get("image", "")).startswith("wonders/"):  # no longer a wonder, or its file is gone
+            del e["image"]

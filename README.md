@@ -20,7 +20,8 @@ rich island of 420,000 km² north-west of Vedra whose four states form a strong 
 parliament, court, currency, joint forces and capital district. Every place, route, party and
 organisation has a card, as do 252 large companies (their own kind of card: `docs/companies.md`), and so do almost 6,500 people (heads of state and government, ministers, judges, state
 officers, party leaders, commanders and their staffs), each with a career from birth and a portrait drawn by a
-local image model; the 1,527 armed forces, 339 orders and decorations and 16 wars and conflicts have cards too.
+local image model; the 1,527 armed forces, 339 orders and decorations and 16 wars and conflicts have cards too. The 77 wonders and the 16 wars
+each have an oil painting by the same local model (`pipeline/tools/paintings.py`; the wonders' scenes are in `world/wonders.yaml`).
 
 Live site: https://world.anning.org/
 

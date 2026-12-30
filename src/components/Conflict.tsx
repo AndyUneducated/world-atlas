@@ -31,7 +31,7 @@ function years(start: string, end: string | undefined, lang: Lang): string {
   return `${y(start)} – ${y(end)}`;
 }
 
-/** The painting of a conflict (M269), 4:3, opening large. */
+/** The painting of a conflict (M269) or of a wonder (M308), 4:3, opening large. */
 export function ConflictImage({ entity }: { entity: Entity }) {
   const lang = useAtlas((s) => s.lang);
   if (!entity.image) return null;

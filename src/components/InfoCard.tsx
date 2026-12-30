@@ -940,7 +940,8 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
         </div>
       )}
 
-      {entity.kind === "conflict" && entity.image && (
+      {/* a conflict's painting (M269) and a wonder's (M308) */}
+      {(entity.kind === "conflict" || entity.wonder) && entity.kind !== "force" && entity.image && (
         <div className="px-5 pb-3">
           <ConflictImage entity={entity} />
         </div>
