@@ -31,6 +31,7 @@ import { hasShield } from "../lib/shields";
 import { RouteShield } from "./RouteShield";
 import type { Entity, Lang } from "../lib/types";
 import { useAtlas } from "../store";
+import { CompanyLogo, isCompany } from "./Company";
 import { Emblem, hasEmblem } from "./Emblem";
 import { EntityIcon } from "./EntityIcon";
 
@@ -61,6 +62,7 @@ type ExploreGroup =
   | "buildings"
   | "parties"
   | "organizations"
+  | "companies"
   | "people"
   | "orders"
   | "forces"
@@ -73,12 +75,13 @@ type ExploreGroup =
   | "airports"
   | "military";
 /** M243: the explore list's six categories, each folding its groups, each group its subgroups. */
-type ExploreCategory = "wondersAll" | "places" | "politics" | "militaryAll" | "transport" | "nature" | "built";
+type ExploreCategory = "wondersAll" | "places" | "politics" | "economy" | "militaryAll" | "transport" | "nature" | "built";
 const EXPLORE_CATEGORIES: { key: ExploreCategory; title: StringKey; groups: ExploreGroup[] }[] = [
   // wonders are mountains, lines and places alike, so a category of their own, first
   { key: "wondersAll", title: "wonders", groups: ["wonders"] },
   { key: "places", title: "exploreCatPlaces", groups: ["nations", "provinces", "cities", "districts"] },
   { key: "politics", title: "exploreCatPolitics", groups: ["blocs", "parties", "organizations", "people", "orders"] },
+  { key: "economy", title: "exploreCatEconomy", groups: ["companies"] },
   { key: "militaryAll", title: "exploreCatMilitary", groups: ["conflicts", "forces", "military"] },
   { key: "transport", title: "exploreCatTransport", groups: ["roads", "transit", "stations", "ports", "airports"] },
   { key: "nature", title: "exploreCatNature", groups: [...NATURAL_GROUPS] },
@@ -100,6 +103,7 @@ const EXPLORE_TITLES: Record<ExploreGroup, StringKey> = {
   roads: "exploreRoads",
   transit: "exploreTransit",
   organizations: "exploreOrganizations",
+  companies: "exploreCompanies",
   people: "explorePeople",
   orders: "exploreOrders",
   forces: "exploreForces",
@@ -548,6 +552,20 @@ export function SearchBox() {
         },
       ),
     );
+    // M300: companies, those at work across borders first, then under the state or territory each is based in,
+    // largest first; a company's trade at the right
+    const companies = Object.values(data.entities).filter((e) => isCompany(e) && e.company && inScope(e));
+    const bySize = (a: Entity, b: Entity) => (b.company?.employees ?? 0) - (a.company?.employees ?? 0);
+    const trade = (e: Entity) => e.company?.sector[lang];
+    const abroad = companies.filter((e) => e.company?.operates_in?.length).sort(bySize);
+    const homeUnits = [...new Set(companies.map((e) => e.company?.unit ?? ""))]
+      .sort((a, b) => (stateAt.get(a) ?? 1e9) - (stateAt.get(b) ?? 1e9) || a.localeCompare(b));
+    parts.companies = [
+      ...sub("abroad", t("crossBorderCompanies", lang), abroad, trade),
+      ...homeUnits.flatMap((u) =>
+        sub(u, data.entities[u] ? shortName(data.entities[u], lang) : "", companies.filter((e) => (e.company?.unit ?? "") === u && !e.company?.operates_in?.length).sort(bySize), trade),
+      ),
+    ];
     // M205: people under their state, in the order of their highest role (leaders first)
     const rank = (e: Entity) => roleRank(e.roles?.[0]?.role);
     const persons = Object.values(data.entities).filter((e) => e.kind === "person" && inScope(e));
@@ -1216,6 +1234,8 @@ export function SearchBox() {
                                 size={20}
                                 className="shrink-0"
                               />
+                            ) : g === "companies" ? (
+                              <CompanyLogo entity={e} size={24} className="mx-0.5 shrink-0" />
                             ) : g === "wonders" ? (
                               <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-violet-500">
                                 <EntityIcon entity={e} className="size-3.5" />

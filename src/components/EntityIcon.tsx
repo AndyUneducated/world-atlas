@@ -11,6 +11,7 @@ export function EntityIcon({ entity, className }: { entity: Entity; className?: 
     if (entity.subtype === "media") return <Newspaper {...props} />;
     if (entity.subtype === "religious") return <Church {...props} />;
     if (entity.subtype === "business") return <Briefcase {...props} />;
+    if (entity.subtype === "company") return <Building2 {...props} />;
     if (entity.subtype === "armed") return <Swords {...props} />;
     if (entity.subtype === "ngo") return <HandHeart {...props} />;
     return <Users {...props} />;

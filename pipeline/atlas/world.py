@@ -48,7 +48,7 @@ STATE_UNITS = ("country", "dependency")
 # How a first-level unit stands towards its state's government, and its residents' citizenship (M149).
 STANCES = ("loyal", "autonomy", "dispute", "de_facto", "insurgency")
 # Organisations other than parties (politics.yaml organizations:, M149): what kind each is.
-ORG_TYPES = ("union", "business", "religious", "media", "ngo", "armed", "other")
+ORG_TYPES = ("union", "business", "religious", "media", "ngo", "armed", "company", "other")  # company: M300, world/companies/
 CITIZENSHIP = ("full", "partial", "none")
 # What a state may mark not applicable (na:), giving the reason: a government in exile has no people of its own.
 NA_FIELDS = ("population", "traits", "climate", "density", "economy", "demographics", "elections")
@@ -277,7 +277,7 @@ class World:
         # each state's armed forces (M229), one file per state: services, commands, districts and fleets
         self.forces: list[dict] = [f for p in sorted((root / "military").glob("*.yaml"))
                                    for f in (yaml.load(p.read_text(encoding="utf-8"), Loader=_TextDates) or {}).get("forces") or []]
-        self.structure_errors = self._merge_structure(root / "party-structure")
+        self.structure_errors = self._merge_companies(root / "companies") + self._merge_structure(root / "party-structure")
         self.flag_record_errors = self._merge_flag_records(root / "registry" / "flags")
         # every state: the countries of the registry and the states drawn on the map (subtype country)
         self.states = {i: e for i, e in self.entities.items() if e.get("subtype") == "country"}
@@ -683,6 +683,21 @@ class World:
                 out.append(f"{bid}: a bloc's flag is one of the drawings in src/lib/nationFlags.tsx")
             if not all((b.get("flag_notes") or {}).get(lang) for lang in REQUIRED_LANGS):
                 out.append(f"{bid}: a flag needs flag_notes (zh, en): what its colours and charges stand for")
+        return out
+
+    def _merge_companies(self, folder: Path) -> list[str]:
+        """world/companies/*.yaml (M300): the companies, kept apart from politics.yaml and added to its organisations
+        here as org_type company, so that all an organisation has applies to them (atlas/companies.py)."""
+        out, seen = [], {o.get("id") for o in self.politics.get("organizations", []) or []}
+        for path in sorted(folder.glob("*.yaml")) if folder.exists() else []:
+            for c in (_load(path) or {}).get("companies", []) or []:
+                if c.get("org_type", "company") != "company":
+                    out.append(f"{path.name}: {c.get('id')}: a company's org_type is company (or left out)")
+                if c.get("id") in seen:
+                    out.append(f"{path.name}: {c.get('id')} is already an organisation")
+                    continue
+                seen.add(c.get("id"))
+                self.politics.setdefault("organizations", []).append({**c, "org_type": "company"})
         return out
 
     PARTY_STRUCTURE_KEYS = ("organs", "departments")
@@ -1242,7 +1257,8 @@ class World:
                 errors += [f"politics: {oid}: flag {e}" for e in self._flag_errors(o, drawn_ok=True)]
                 if not all((o.get("flag_notes") or {}).get(lang) for lang in REQUIRED_LANGS):
                     errors.append(f"politics: {oid}: a flag needs flag_notes in zh and en")
-        return errors
+        from . import companies
+        return errors + companies.errors(self, pol.get("organizations", []) or [])
 
     def _politics_errors(self) -> list[str]:
         """world/politics.yaml: every legislature in a territory with a known system, every party with a flag,

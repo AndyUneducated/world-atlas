@@ -26,7 +26,7 @@ from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import cache, climate, common, conflicts, economy, insignia, lint as lint_checks, military, orders, people, plates, politics, sites, traffic  # noqa: E402
+from atlas import cache, climate, common, companies, conflicts, economy, insignia, lint as lint_checks, military, orders, people, plates, politics, sites, traffic  # noqa: E402
 from atlas.common import OUT, log, warn, write_geojson  # noqa: E402
 from atlas.dem_tiles import TILE_PX, merge_dem_tiles, pack_dem_tiles, zoom_range  # noqa: E402
 from atlas.region import LAYERS, build_region  # noqa: E402
@@ -143,6 +143,8 @@ def refresh_text(world: World, lint: bool = False) -> None:
                 e.pop(k, None)
     economy.annotate(world, entities)
     politics.annotate(world, entities)
+    for msg in companies.annotate(world, entities):  # M300
+        warn(msg)
     plates.annotate(world, entities)
     for msg in military.annotate(world, entities):
         warn(msg)
@@ -341,6 +343,8 @@ def main():
     economy.annotate(world, entities)
     climate.annotate(world, entities, layers["divisions"])
     politics.annotate(world, entities)
+    for msg in companies.annotate(world, entities):  # M300
+        warn(msg)
     plates.annotate(world, entities)
     for msg in military.annotate(world, entities):
         warn(msg)

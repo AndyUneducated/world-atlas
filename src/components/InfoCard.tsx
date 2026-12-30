@@ -28,6 +28,7 @@ import { animate, AnimatePresence, motion, useMotionValue, useSpring } from "mot
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { CardTabs, EntityLink, NotApplicable, Paragraphs, PartOf, Rows, ScrollArea, scrollerOf, Section, ShareBar, ShareRows, Sub, useCardScroll } from "./CardParts";
 import { IndicatorRows, indicatorReference, type Reference } from "./Indicators";
+import { CompaniesOf, CompanyLists, CompanyLogo, companyRows, isCompany, OperatedBy } from "./Company";
 import { Emblem, Flag, hasEmblem } from "./Emblem";
 import { CouncilSection, ElectionSection, LegislatureSection, PartiesSection, PartySections, STANDING_KEYS } from "./Politics";
 import { BackedSection, CardGroups, isGroupedCard, LocalSymbolsSection } from "./Nation";
@@ -857,6 +858,8 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
             <OrderImage entity={entity} />
           ) : entity.kind === "force" && entity.image ? (
             <Insignia entity={entity} />
+          ) : isCompany(entity) ? (
+            <CompanyLogo entity={entity} size={56} className="mt-1 shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.3)]" />
           ) : badgeOwner && hasEmblem(badgeOwner) ? (
             <button onClick={() => setFlagOpen(true)} className="shrink-0 cursor-zoom-in" aria-label={t("enlarge", lang)}>
               <TiltBadge glow={accent}>
@@ -965,7 +968,12 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
             council: <CouncilSection data={data} entity={entity} lang={lang} />,
             election: <ElectionSection data={data} entity={entity} lang={lang} />,
             people: <PeopleSection entity={entity} reference={reference} lang={lang} accent={accent} />,
-            economy: <EconomySection entity={entity} reference={reference} lang={lang} accent={accent} />,
+            economy: (
+              <>
+                <EconomySection entity={entity} reference={reference} lang={lang} accent={accent} />
+                <CompaniesOf data={data} entity={entity} lang={lang} />
+              </>
+            ),
             climate: <ClimateSection data={data} entity={entity} lang={lang} />,
             children: <ChildList data={data} entity={entity} lang={lang} />,
             backed: <BackedSection data={data} entity={entity} lang={lang} />,
@@ -992,6 +1000,8 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
           <UnitStandingSection entity={entity} lang={lang} />
           <PeopleSection entity={entity} reference={reference} lang={lang} accent={accent} />
           <EconomySection entity={entity} reference={reference} lang={lang} accent={accent} />
+          <CompaniesOf data={data} entity={entity} lang={lang} />
+          <OperatedBy data={data} entity={entity} lang={lang} />
           <ClimateSection data={data} entity={entity} lang={lang} />
 
           {entity.segments?.length ? <RouteTimeline data={data} entity={entity} lang={lang} /> : null}
@@ -1210,12 +1220,16 @@ function OrganizationSection({ data, entity, lang }: { data: AtlasData; entity: 
     ...(entity.based && entity.based !== orgState(data, entity)?.id ? [[t("orgBased", lang), link(entity.based)] as [string, ReactNode]] : []),
     ...(entity.hq ? [[t("orgHq", lang), link(entity.hq)] as [string, ReactNode]] : []),
     ...(entity.founded ? [[t("orgFounded", lang), String(entity.founded)] as [string, ReactNode]] : []),
+    ...companyRows(data, entity, lang),
     ...(entity.parties?.length ? [[t("orgParties", lang), <span className="flex flex-wrap gap-x-2">{entity.parties.map(link)}</span>] as [string, ReactNode]] : []),
   ];
   return rows.length ? (
-    <Section title={t("basicFacts", lang)}>
-      <Rows rows={rows} ddClassName="text-ink" />
-    </Section>
+    <>
+      <Section title={t("basicFacts", lang)}>
+        <Rows rows={rows} ddClassName="text-ink" />
+      </Section>
+      <CompanyLists data={data} entity={entity} lang={lang} />
+    </>
   ) : null;
 }
 

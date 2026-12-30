@@ -1254,6 +1254,9 @@ def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
             bad.append(f"{name}: a city under no listed state or unit")
         elif e.get("kind") == "natural" and st not in natural:
             bad.append(f"{name}: no explore group for {st}")
+        elif e.get("kind") == "organization" and st == "company":  # M300: listed under the unit its card names, which the list reaches
+            if (e.get("company") or {}).get("unit") not in states | units:
+                bad.append(f"{name}: a company the explore list does not reach (based in no listed state or territory)")
         elif e.get("kind") == "organization" and (st not in groups["organizations"] or not any(a in states for a in e.get("ancestors") or [])):
             bad.append(f"{name}: an organisation the explore list does not reach")
         elif e.get("kind") == "route" and e.get("notes") and e.get("ref") and e.get("network") not in EXPLORE_ROUTES | {"municipal_road"}:

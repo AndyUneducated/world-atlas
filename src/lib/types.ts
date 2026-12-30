@@ -332,6 +332,26 @@ export interface Entity {
   seated?: string;
   /** Parties of a fixed-chamber state that hold no seat there: the state. */
   based?: string;
+  /** A company's own facts (M300, pipeline/atlas/companies.py); `unit` is the state or territory it is based in. */
+  company?: {
+    tier: "giant" | "large" | "pillar";
+    sector: Localized;
+    form: Localized;
+    employees: number;
+    owner?: Localized;
+    parent?: string;
+    subsidiaries?: string[];
+    sites?: string[];
+    operates_in?: string[];
+    hq_city?: string;
+    chief?: { title: Localized; holder: Localized };
+    products?: Localized;
+    unit?: string;
+  };
+  /** A place or a line: the company it belongs to. */
+  operated_by?: string;
+  /** A state, territory or city: its companies, largest first, and those from elsewhere at work there. */
+  companies?: { home?: string[]; guest?: string[] };
   /** Where the party is strongest (or sits), its standing there and its headquarters city. */
   home?: string;
   standing?: "lead" | "coalition" | "allied" | "majority" | "opposition" | "extra" | "illegal";
