@@ -156,6 +156,47 @@ MILITARY = ("司令", "参谋长", "元帅", "将军", "指挥官", "总指挥",
 HQ = re.compile(r"司令部|统帅部")
 
 
+BODIES = ("division", "force", "organization", "party", "bloc")  # the kinds of card a post is held in
+FORMER = {"zh": "前{}", "en": "Former {}"}  # how a post no longer held reads after a name
+
+
+def closed(post: dict) -> bool:
+    """A post no longer held: it has an `until`."""
+    return post.get("until") is not None
+
+
+def seated(entities: dict, post: dict, at: str) -> bool:
+    """Whether a post is the one a card seats the person in (M311): it is held in that body; or in an organ of it (a
+    force, organisation or party the card stands directly over: the force above, the state, the place it is based
+    in); or the post names the card as also seating them (a commander who is by that post the city's head). A city
+    or province is no organ of its state: a post held in one answers a seat on the state's card only by `also`."""
+    body = entities.get(post.get("body") or "") or {}
+    over = [] if body.get("kind") == "division" else [*(body.get("ancestors") or []), body.get("state"), body.get("home"),
+                                                      (body.get("force") or {}).get("parent")]
+    return at == post.get("body") or at in (post.get("also") or []) or at in over
+
+
+def main_seat(card: dict, person_roles: list[dict], entities: dict) -> dict | None:
+    """The seat a person is filed by (their subtype, their place in a list): the one their first post is, so that it
+    agrees with the line after their name; of several that post answers, and for a person whose first post no card
+    seats, the highest in ROLE_ORDER."""
+    seats = [r for r in person_roles if r["role"]]
+    first = next((p for p in card.get("posts") or [] if isinstance(p, dict) and not closed(p)), None)
+    mine = [r for r in seats if first and r["role"] != "former" and seated(entities, first, r["at"])]
+    return min(mine or seats, key=lambda r: ROLE_ORDER.index(r["role"]), default=None)
+
+
+def line(card: dict, entities: dict) -> dict | None:
+    """What is written after a person's name (M311): the first post they hold on their own card, or, for one who
+    holds none, the first they held, with its dates. None for a person with no post at all."""
+    posts = [p for p in card.get("posts") or [] if isinstance(p, dict)]
+    post = next((p for p in posts if not closed(p)), posts[0] if posts else None)
+    if not post:
+        return None
+    return {**{l: FORMER[l].format(post.get(l) or "") if closed(post) else post.get(l) or "" for l in LANG_PAIR},
+            **{k: post[k] for k in ("since", "until") if post.get(k) is not None}}
+
+
 def render(text: str, entities: dict, lang: str) -> str:
     """Text with each [[id]] link written out as that entity's name."""
     return TOKEN.sub(lambda m: ((entities.get(m.group(1)) or {}).get("names") or {}).get(lang, m.group(1)), text)
@@ -217,10 +258,20 @@ def _date_errors(card: dict, born: dict, entities: dict, say) -> list[str]:
         prev = a
         if i and a - by < 5:
             say(f"career[{i}] {c['when']}: aged {a - by}")
+    past = False
+    when = lambda s: tuple(int(x) for x in s.split("."))  # noqa: E731
     for i, p in enumerate(card.get("posts") or []):
-        since = str(p.get("since", ""))
+        since, until = str(p.get("since", "")), p.get("until")
         if not re.match(rf"^{DATE}$", since) or not by + 18 <= _year(since) <= last:
             say(f"posts[{i}].since is YYYY or YYYY.MM, from age 18")
+        elif "until" in p and not (isinstance(until, str) and re.match(rf"^{DATE}$", until) and when(since)[:len(when(until))] <= when(until)
+                                   and _year(until) <= last):
+            say(f"posts[{i}].until is \"YYYY\" or \"YYYY.MM\" in quotes, not before since")
+        if not closed(p) and past:
+            say(f"posts[{i}] is held now and comes after a post that is closed: the posts held come first")
+        past = past or closed(p)
+        if not closed(p) and card.get("died"):
+            say(f"posts[{i}]: the dead hold no post; close it with until")
     return []
 
 
@@ -260,18 +311,38 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
         say("born.date is YYYY-MM-DD")
     else:
         out += _date_errors(card, born, entities, say)
-    died = card.get("died")
-    posts = " ".join(render(p.get("zh") or "", entities, "zh") for p in card.get("posts") or [])
-    if not died:
-        for r in person_roles:
-            if r["role"] in (None, "former", "judge"):
-                continue
-            want = (r["title"] or {}).get("zh", "")
-            want = want.split("（")[0]
-            if want and want not in posts:
-                say(f"no post names {want} ({entities[r['at']]['names']['zh']})")
-        if any(r["role"] == "judge" for r in person_roles) and "法官" not in posts and "大法官" not in posts:
-            say("a judge's posts name 法官")
+    # M311: a post is held in a body, by its id; the card that seats a person is tied to their post by that id, and
+    # the title the card gives is in that post's own words
+    mine = card.get("posts") or []
+    for i, p in enumerate(mine):
+        if (entities.get(p.get("body") or "") or {}).get("kind") not in BODIES:
+            say(f"posts[{i}].body is the card of the body the post is held in")
+        if extra := set(p) - {"body", "also", "zh", "en", "since", "until"}:
+            say(f"posts[{i}]: unknown keys {sorted(extra)}")
+        for a in p.get("also") or []:
+            if not any(r["at"] == a and r["role"] for r in person_roles):
+                say(f"posts[{i}].also names {a}, whose card does not seat them")
+    posts = " ".join(render(p.get("zh") or "", entities, "zh") for p in mine)
+    for r in person_roles:
+        if not r["role"]:
+            continue
+        held = [p for p in mine if seated(entities, p, r["at"])]
+        where = entities[r["at"]]["names"]["zh"]
+        if r["role"] == "former":
+            if not any(closed(p) for p in held):
+                say(f"{where} names them a former holder; no closed post of theirs is held in it")
+            continue
+        if card.get("died"):
+            continue
+        held = [p for p in held if not closed(p)]
+        if not held:
+            say(f"{where} seats them ({r['role']}); no post they hold is in it or in an organ of it")
+        want = (r["title"] or {}).get("zh", "").split("（")[0]
+        if held and want and r["role"] != "judge" and not any(want in render(p.get("zh") or "", entities, "zh") for p in held):
+            say(f"no post in {where} names {want}")
+    if not card.get("died") and any(r["role"] == "judge" for r in person_roles) and "法官" not in posts and "大法官" not in posts:
+        say("a judge's posts name 法官")
+
     parties = {r["party"] for r in person_roles if r.get("party")} | {r["at"] for r in person_roles if r["role"] == "party_leader"}
     for p in parties:
         if f"[[{p}]]" not in (card.get("party") or {}).get("zh", ""):
@@ -314,7 +385,9 @@ PORTRAITS = Path(__file__).resolve().parents[2] / "public" / "portraits"
 
 def annotate(world, entities: dict) -> list[str]:
     """M204: a person entity for each card in world/people/cards/ (kind person), and on every card that names a person
-    with one, their id beside the name, so the site can open it. Returns the cards' errors (the build warns them)."""
+    with one, their id beside the name, so the site can open it. Returns the cards' errors (the build warns them).
+    M311: `post` is what the site writes after the person's name, from their own card; `roles` says only where other
+    cards seat them and as what (the seat's title is that card's wording, not the person's)."""
     reg = {p["id"]: p for p in world.people}
     REGISTERED.update(reg)
     by_en = {p["en"]: p["id"] for p in world.people}
@@ -332,11 +405,12 @@ def annotate(world, entities: dict) -> list[str]:
             errors.append(f"{pid}: unknown keys {sorted(extra)}")
         p, rs = reg[pid], person_roles.get(reg[pid]["en"], [])
         carded.add(pid)
-        main = min((r for r in rs if r["role"]), key=lambda r: ROLE_ORDER.index(r["role"]), default=None)
+        main = main_seat(card, rs, entities)
         e = {"id": pid, "kind": "person", "subtype": main["role"] if main else "other", "status": "canon",
              "names": {"zh": p["zh"], "en": p["en"], **(card.get("local") or {})},
-             "roles": sorted({(r["at"], r["role"], (r["title"] or {}).get("zh")): {"at": r["at"], "role": r["role"], "title": r["title"]}
-                              for r in rs if r["role"]}.values(), key=lambda r: ROLE_ORDER.index(r["role"])),
+             "roles": sorted({(r["at"], r["role"]): {"at": r["at"], "role": r["role"]} for r in rs if r["role"]}.values(),
+                             key=lambda r: ((r["at"], r["role"]) != ((main or {}).get("at"), (main or {}).get("role")), ROLE_ORDER.index(r["role"]))),
+             **({"post": post} if (post := line(card, entities)) else {}),  # its links are written out below
              "state": card.get("state"), **({"notes": card["notes"]} if "notes" in card else {}),
              "person": {k: card[k] for k in CARD_KEYS if k in card and k not in ("id", "local", "state", "notes", "look")}}
         if (st := entities.get(card.get("state") or "")):  # under their state, as its cities are: scope, explore, search
@@ -357,6 +431,8 @@ def annotate(world, entities: dict) -> list[str]:
         e = entities[pid]
         if e.get("notes"):
             e["notes"] = unlink(e["notes"])
+        if e.get("post"):
+            e["post"] = {**e["post"], **{l: render(unlink(e["post"])[l], entities, l) for l in LANG_PAIR}}
         f = e["person"]
         for k in ("ethnicity", "language", "religion", "rank", "clergy", "party", "faction"):
             if isinstance(f.get(k), dict):

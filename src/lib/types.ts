@@ -141,7 +141,8 @@ interface PersonFacts {
   rank?: Localized;
   clergy?: Localized;
   titles?: Localized[];
-  posts?: (Localized & { since: string })[];
+  /** M311: each post names the body it is held in; `also` the other cards it seats them on; `until` closes it. */
+  posts?: (Localized & { body: string; also?: string[]; since: string; until?: string })[];
   career?: (Localized & { when: string })[];
   party?: Localized;
   faction?: Localized;
@@ -192,7 +193,10 @@ export interface Entity {
   /** People (M204): the state whose card they belong to, their roles on other cards, the card's parts and portrait. */
   state?: string;
   portrait?: string;
-  roles?: { at: string; role: string; title: Localized }[];
+  roles?: { at: string; role: string }[];
+  /** A person's line (M311): the post written after their name, from their own card: the first they hold, or for
+   * one who holds none the first they held ("Former ..."). Unset for a person with no post. Read it with personPost. */
+  post?: Localized & { since: string; until?: string };
   person?: PersonFacts;
   /** Orders and decorations (M221): the order's facts, a picture of its highest grade, and the holders read from the
    * person cards (grade: an index into grades). */

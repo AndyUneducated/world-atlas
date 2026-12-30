@@ -44,7 +44,7 @@ import { Climograph } from "./Climograph";
 import { climateName } from "../lib/climate";
 import { useMobile } from "../lib/viewport";
 import { accentColor, accentMark, inkOn, lineage, orgState, wonderName } from "../lib/entity";
-import { NOW } from "../lib/people";
+import { NOW, personPostSince } from "../lib/people";
 import { displayName, formatDuration, formatNumber, formatPopulation, formatUsd, kindLabel, NAME_LANG_LABELS, NAME_TAGS, scaleNumber, shortName, t, type StringKey } from "../lib/i18n";
 import { hasShield } from "../lib/shields";
 import { RouteShield } from "./RouteShield";
@@ -132,7 +132,7 @@ function stats(e: Entity, lang: Lang, data: AtlasData): StatItem[] {
   const years = lang === "zh" ? "年" : "years";
   if (e.kind === "person") {
     const born = e.person?.born;
-    const since = Number.parseInt(e.person?.posts?.[0]?.since ?? "");
+    const since = Number.parseInt(personPostSince(e) ?? "");
     return [
       ...(born && !e.person?.died ? [{ label: t("personAge", lang), value: String(NOW - Number(born.date.slice(0, 4))), unit: lang === "zh" ? "岁" : years, icon: Users }] : []),
       ...(!e.person?.died && NOW - since >= 1 ? [{ label: t("statInPost", lang), value: String(NOW - since), unit: lang === "en" && NOW - since === 1 ? "year" : years, icon: CalendarDays }] : []),

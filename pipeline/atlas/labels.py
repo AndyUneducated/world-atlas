@@ -9,7 +9,7 @@ only. Two checks close the gap:
   covered by its table, so a new type is refused until it has a name, before any card uses it;
 - data_errors (verify.py): each value in the built entities.json is covered, following i18n.ts kindLabel, which
   also catches values that come from no list (a place's subtype), a force, order or route with no type at all, and a
-  person whose first role has neither a title nor a name in ROLE_NAMES.
+  person who is seated or holds a post but has no line after their name (M311: the line is `post`, from their card).
 
 SUBTYPE_LABELS is one table for places, features, organisations and divisions, so the check cannot tell a place
 filed under an organisation's type from one with a name of its own. data_errors also asks that every type of place
@@ -98,8 +98,8 @@ def data_errors(ents: dict) -> list[str]:
         kind, sub = e.get("kind"), e.get("subtype")
         if kind in ("force", "order") and not sub or kind == "route" and not e.get("network"):
             untyped.append(f"{e['id']}: a {kind} with no {'network' if kind == 'route' else 'type'}, so its card has no proper label")
-        if kind == "person" and e.get("roles") and not (e["roles"][0].get("title") or {}).get("zh"):
-            add("role without a title", I18N, "ROLE_NAMES", e["roles"][0].get("role"))  # else the card says only "Person"
+        if kind == "person" and (e.get("roles") or (e.get("person") or {}).get("posts")) and not all((e.get("post") or {}).get(l) for l in ("zh", "en")):
+            untyped.append(f"{e['id']}: a person who is seated or holds a post, with no line after their name")
         if kind == "force":
             add("force type", I18N, "FORCE_TYPES", sub)
         elif kind == "order":

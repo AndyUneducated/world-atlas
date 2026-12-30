@@ -84,7 +84,7 @@ air_command 空军司令部、regiment 团、battalion 营、garrison 警备或�
 ## 指挥官
 
 - 每张部队名片的指挥官都要有人物名片。已经有名片的人（国家名片「要职」里的总参谋长、国防军司令等）直接沿用，
-  确认他的 `posts` 里有这个职务名。
+  确认他的 `posts` 里有这个职务，这一条的 `body` 写这支部队的编号（M311：部队名片点名的人，按编号和本人的职务核对）。
 - 新人物：`python pipeline/new_id.py per N` 取号，用登记脚本写进 `world/people/registry.yaml`
   （`written: true`），名片写进 `<国家>-mil.yaml`。
 - 名片丰富程度和其他人物一样：完整的出生、学历、逐级任职履历（写到营、旅、军区一级的具体单位名），

@@ -102,7 +102,13 @@ def brief(state: str) -> dict:
     under = lambda e: state in (e.get("ancestors") or []) or e.get("id") == state  # noqa: E731
     roles = P.roles(ents)
     texts = [(e["id"], e["names"]["zh"], (e.get("notes") or {}).get("zh", "")) for e in ents.values() if e.get("notes")]
-    out = {"state": {"id": state, "zh": st["names"]["zh"], "en": st["names"]["en"]}, "people": [], "places": [], "parties": [], "organisations": []}
+    out = {"state": {"id": state, "zh": st["names"]["zh"], "en": st["names"]["en"]},
+           # M311: how the roles below become the card's posts, so a new card is written in the shape the build checks
+           "posts": "One line per post, held ones first, the main one first: {body: <id>, zh, en, since}. body is the card of the body the "
+                    "post is held in: for a role below, its `at` (or the card of an organ of it); write the role's title in the post's "
+                    "words. A post that by itself seats the person on another card too (a commander who is the city's head) adds "
+                    "also: [<that card's id>]. A former holder's post is closed with until. See docs/people-research.md.",
+           "people": [], "places": [], "parties": [], "organisations": []}
     for en, rs in roles.items():
         mine = [r for r in rs if r["role"] and (under(ents[r["at"]]) or ents[r["at"]].get("kind") in ("party", "organization", "bloc")
                 and (ents[r["at"]].get("home") == state or ents[r["at"]].get("based") == state or under(ents.get(ents[r["at"]].get("home") or ents[r["at"]].get("based") or "", {}))))]

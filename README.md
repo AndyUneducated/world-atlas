@@ -149,7 +149,8 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   honours; rank, clerical rank and titles only where they apply. Card text links a place, party or
   organisation as `[[id]]`; every full name of a person with a card is a link wherever any card's text names them
   (found in the site, longest name first). The build checks
-  dates, ages, birthplaces, that every office the cards give a person is among their posts, each
+  dates, ages, birthplaces, that every office the cards give a person is among their posts (tied by the id of the
+  body each post is held in, M311; the line after a person's name is their own first post), each
   state's rules for titles and honours (`world/people/honours.yaml`), and that everyone in scope has
   a card. How people are named (name pools, the eight things a name follows, Chinese spellings) is in
   [`docs/names.md`](docs/names.md), with the wording every card shares (fixed fields, honours, the full names of

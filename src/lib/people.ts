@@ -23,6 +23,18 @@ const indexes = new WeakMap<object, Record<"zh" | "en", NameIndex>>();
 /** Every officeholder's full name in each language, longest first, for finding names in card text (M218). The names of
  * people without a card are in it too, as null, so that a shorter name inside a longer one is never linked by mistake
  * (里沃·兰德里亚 inside 里沃·兰德里亚纳索洛). Short or one-word names are left out: too likely to be words. */
+/** What is written after a person's name, wherever it is written: the card's head, a list of an order's holders,
+ * the explore panel, search (M311). The build takes it from the person's own card (`post`); nothing else is read
+ * for it, so the places cannot disagree. Undefined for a person with no post, who then has no such line. */
+export function personPost(e: Entity, lang: "zh" | "en"): string | undefined {
+  return e.post?.[lang];
+}
+
+/** Since when a person has held the post after their name; undefined for one who holds none (a former holder). */
+export function personPostSince(e: Entity): string | undefined {
+  return e.post && !e.post.until ? e.post.since : undefined;
+}
+
 export function personNames(data: AtlasData): Record<"zh" | "en", NameIndex> {
   const cached = indexes.get(data.entities);
   if (cached) return cached;

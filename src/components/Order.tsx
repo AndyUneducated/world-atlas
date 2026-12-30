@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BASE_URL } from "../lib/data";
 import { displayName, shortName, t } from "../lib/i18n";
+import { personPost } from "../lib/people";
 import type { AtlasData, Entity, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
 import { EntityLink, Groups, Rows, Section, ZoomImage, type GroupDef } from "./CardParts";
@@ -225,7 +226,7 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
                             <li key={i} className="flex items-baseline justify-between gap-3">
                               <span className="min-w-0">
                                 {link(p.id, displayName(p, lang))}
-                                {p.roles?.[0]?.title && <span className="ml-1.5 text-[12px] text-faint">{p.roles[0].title[lang]}</span>}
+                                {personPost(p, lang) && <span className="ml-1.5 text-[12px] text-faint">{personPost(p, lang)}</span>}
                               </span>
                               <span
                                 // a long list of years (an honour received many times) wraps onto a second line

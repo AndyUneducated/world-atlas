@@ -1,3 +1,4 @@
+import { personPost } from "./people";
 import type { Entity, Lang, Localized, NameLang } from "./types";
 
 const STRINGS = {
@@ -103,6 +104,7 @@ const STRINGS = {
   zones: { zh: "军队防区", en: "Defence zones" },
   personBasic: { zh: "基本资料", en: "Basic facts" },
   personPosts: { zh: "现任职务", en: "Current posts" },
+  personPastPosts: { zh: "曾任职务", en: "Former posts" },
   personCareer: { zh: "履历", en: "Career" },
   personPartyFaction: { zh: "党籍和派系", en: "Party and faction" },
   personHonours: { zh: "荣誉和勋章", en: "Honours" },
@@ -906,13 +908,6 @@ const FORCE_TYPES: Record<string, Localized> = {
   other: { zh: "部队", en: "Force" },
 };
 
-/** What a person is called whose first role carries no title of its own (M298): a court lists its judges and a
- * legislature its opposition leader by name only. The build checks that every such role has a name here. */
-const ROLE_NAMES: Record<string, Localized> = {
-  judge: { zh: "法官", en: "Judge" },
-  opposition: { zh: "反对党领袖", en: "Leader of the Opposition" },
-};
-
 /** The kinds of honour (M221). */
 const ORDER_TYPES: Record<string, Localized> = {
   order: { zh: "勋章", en: "Order" },
@@ -934,7 +929,7 @@ export function kindLabel(e: Entity, lang: Lang): string {
   if (e.subtype === "station" && e.source === "generated:metro") return STRINGS.metroStation[lang];
   if (e.subtype === "station") return STRINGS.railStation[lang];
   if (e.special_status && SPECIAL_LABELS[e.special_status]) return SPECIAL_LABELS[e.special_status][lang];
-  if (e.kind === "person") return e.roles?.[0]?.title?.[lang] || ROLE_NAMES[e.roles?.[0]?.role ?? ""]?.[lang] || STRINGS.person[lang];
+  if (e.kind === "person") return personPost(e, lang) ?? STRINGS.person[lang];
   if (e.kind === "order") return ORDER_TYPES[e.subtype ?? ""]?.[lang] ?? STRINGS.exploreOrders[lang];
   if (e.kind === "force") return FORCE_TYPES[e.subtype ?? ""]?.[lang] ?? STRINGS.exploreForces[lang];
   if (e.kind === "conflict") return STRINGS.conflict[lang];

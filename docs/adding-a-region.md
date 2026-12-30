@@ -128,6 +128,9 @@ python pipeline/tools/pools.py check
 
 ## 11. 人物和肖像
 
+人物名片的职务（`posts`）每条都写所在机构的编号（`body`），`people.py brief` 给出的每个职位的 `at` 就是它；写法见 `docs/people-research.md`。
+国家、政党、部队名片点名的每个人，`people.py lint` 和 `build.py --lint` 都按编号核对本人名片上有没有这一条，没有就不通过。
+
 ```sh
 python pipeline/tools/people.py freeze                 # 把构建里抽到名字的官员登记进 registry.yaml
 python pipeline/tools/people.py brief <国家编号>         # 该国要写名片的人、职务、地点、政党（给写名片的人看）

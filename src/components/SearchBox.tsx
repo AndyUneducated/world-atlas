@@ -23,7 +23,7 @@ import {
   type StringKey,
 } from "../lib/i18n";
 import EXPLORE from "../lib/explore-groups.json";
-import { roleRank } from "../lib/people";
+import { personPost, roleRank } from "../lib/people";
 import { RibbonBar } from "./Order";
 import { SearchIndex } from "../lib/search";
 import { ROAD_NETWORKS } from "../lib/style";
@@ -580,7 +580,7 @@ export function SearchBox() {
           sid,
           data.entities[sid] ? shortName(data.entities[sid], lang) : "",
           list.sort((a, b) => rank(a) - rank(b) || displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh")),
-          (e) => e.roles?.[0]?.title?.[lang],
+          (e) => personPost(e, lang),
         ),
       );
     // M221: each state's orders and decorations, in its order of wear

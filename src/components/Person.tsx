@@ -147,22 +147,28 @@ export function PersonSections({ data, entity, lang }: { data: AtlasData; entity
     },
     {
       key: "posts",
-      title: t("personPosts", lang),
+      title: t(f.posts?.some((p) => !p.until) ? "personPosts" : "personPastPosts", lang),
       show: !!(f.posts?.length),
       body: (
         <>
-          {f.posts?.length ? (
-            <Section title={t("personPosts", lang)}>
-              <ul className="space-y-1 text-[13px]">
-                {f.posts.map((p, i) => (
-                  <li key={i} className="flex items-baseline justify-between gap-3">
-                    <span className="font-medium text-ink">{linked(p)}</span>
-                    <span className="shrink-0 text-[12px] text-muted tabular-nums">{lang === "zh" ? `${p.since} 起` : `since ${p.since}`}</span>
-                  </li>
-                ))}
-              </ul>
-            </Section>
-          ) : null}
+          {/* M311: the posts they hold, then the ones they held (a former holder's card has only those) */}
+          {([["personPosts", false], ["personPastPosts", true]] as const).map(([title, closed]) => {
+            const posts = (f.posts ?? []).filter((p) => !!p.until === closed);
+            return posts.length ? (
+              <Section key={title} title={t(title, lang)}>
+                <ul className="space-y-1 text-[13px]">
+                  {posts.map((p, i) => (
+                    <li key={i} className="flex items-baseline justify-between gap-3">
+                      <span className="font-medium text-ink">{linked(p)}</span>
+                      <span className="shrink-0 text-[12px] text-muted tabular-nums">
+                        {p.until ? `${p.since}–${p.until}` : lang === "zh" ? `${p.since} 起` : `since ${p.since}`}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            ) : null;
+          })}
         </>
       ),
     },
