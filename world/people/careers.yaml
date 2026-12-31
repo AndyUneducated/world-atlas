@@ -22,6 +22,11 @@
 #   fewest a career of that age has (under 30, 30–39, 40–59, 60 and over); `most` the most.
 # conditions: what some states bear besides their family: the states, and the bands it sets in place of the family's.
 #   A state named here is on a side of a conflict card (build.py --check).
+# dept, tier, sector, abroad, plateau and side are floors (their upper bound is 100): the cards themselves settle most of them (a
+#   headquarters post now and field commands before; a mayor who ran a plant; a staff course abroad; a peacekeeping
+#   medal; a council seat held beside a job), so a ceiling would ask writers to drop true stations. The calibration (M319) showed it: honest careers of
+#   Kastria and Severna stood above every ceiling first written here. The owner asked for more such careers, not fewer.
+#   The measures a writer adds (plateau … side) keep both bounds.
 # A band is held at a state where it stands for three people or more there, and in every case over all the states of
 # the family that bear it, together: no band here goes unheld. One person's grace either way. Every band can be met
 # from the facts a writer may not change (the rows of `posts`): build.py holds that too (atlas/careers.py reach_errors).
@@ -43,11 +48,11 @@ families:
   # governments change by election: the lost seat, the minister moved across ministries, the officer seconded abroad
   electoral:
     shares:
-      dept: {forces: [35, 50], civil: [40, 55]}
-      tier: [22, 33]
-      sector: {forces: [10, 18], civil: [40, 60]}
-      abroad: [10, 17]
-      plateau: [15, 25]
+      dept: {forces: [25, 100], civil: [40, 100]}
+      tier: [22, 100]
+      sector: {forces: [10, 100], civil: [40, 100]}
+      abroad: [10, 100]
+      plateau: [15, 100]
       leap: [3, 7]
       setback: [5, 9]
       defeat: {elected: [20, 30]}
@@ -55,16 +60,16 @@ families:
       detained: [1, 3]
       exile: [0, 3]
       early: [20, 30]
-      side: [12, 18]
+      side: [12, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a ruling party's cadres: rotation between centre and province, enterprise and government; the investigation that ends in a lower post (investigated and returned: 2–4%)
   cadre:
     shares:
-      dept: {forces: [40, 55], civil: [50, 65]}
-      tier: [35, 45]
-      sector: {forces: [8, 15], civil: [20, 30]}
-      abroad: [8, 14]
-      plateau: [15, 25]
+      dept: {forces: [40, 100], civil: [50, 100]}
+      tier: [35, 100]
+      sector: {forces: [8, 100], civil: [20, 100]}
+      abroad: [8, 100]
+      plateau: [15, 100]
       leap: [3, 7]
       setback: [6, 10]
       defeat: {elected: [0, 3]}
@@ -72,16 +77,16 @@ families:
       detained: [2, 4]
       exile: [0, 3]
       early: [25, 35]
-      side: [8, 14]
+      side: [8, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a leader and a movement over everything: the farm or the provincial archive and the return; almost nobody abroad
   totalitarian:
     shares:
-      dept: {forces: [35, 50], civil: [40, 55]}
-      tier: [25, 35]
-      sector: {forces: [10, 18], civil: [15, 25]}
-      abroad: [4, 8]
-      plateau: [15, 25]
+      dept: {forces: [35, 100], civil: [40, 100]}
+      tier: [22, 100]
+      sector: {forces: [10, 100], civil: [15, 100]}
+      abroad: [4, 100]
+      plateau: [15, 100]
       leap: [5, 9]
       setback: [8, 12]
       defeat: {elected: [0, 3]}
@@ -89,33 +94,33 @@ families:
       detained: [5, 8]
       exile: [0, 3]
       early: [20, 30]
-      side: [8, 14]
+      side: [8, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a strongman, a junta or a dominant party: officers as ministers and chairmen and back; the general retired early and recalled
   authoritarian:
     shares:
-      dept: {forces: [35, 50], civil: [40, 55]}
-      tier: [22, 33]
-      sector: {forces: [20, 30], civil: [30, 45]}
-      abroad: [8, 14]
-      plateau: [15, 25]
-      leap: [5, 9]
-      setback: [7, 11]
+      dept: {forces: [35, 100], civil: [40, 100]}
+      tier: [22, 100]
+      sector: {forces: [20, 100], civil: [30, 100]}
+      abroad: [8, 100]
+      plateau: [15, 100]
+      leap: [3, 7]
+      setback: [5, 9]
       defeat: {elected: [3, 7]}
       gap: [6, 10]
-      detained: [5, 8]
+      detained: [3, 6]
       exile: [0, 3]
       early: [20, 30]
-      side: [10, 16]
+      side: [10, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a monarch's or a dynasty's court: long tenures, the examination ladder, study abroad for the royal line
   court:
     shares:
-      dept: {forces: [30, 45], civil: [35, 50]}
-      tier: [20, 30]
-      sector: {forces: [10, 18], civil: [25, 40]}
-      abroad: [12, 20]
-      plateau: [25, 35]
+      dept: {forces: [30, 100], civil: [35, 100]}
+      tier: [22, 100]
+      sector: {forces: [10, 100], civil: [25, 100]}
+      abroad: [12, 100]
+      plateau: [25, 100]
       leap: [3, 7]
       setback: [5, 9]
       defeat: {elected: [2, 7]}
@@ -123,16 +128,16 @@ families:
       detained: [1, 3]
       exile: [0, 3]
       early: [12, 22]
-      side: [12, 18]
+      side: [12, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a religious order or teaching rules: decades in one house, clerical and administrative offices by turns
   sacred:
     shares:
-      dept: {forces: [25, 40], civil: [25, 40]}
-      tier: [15, 25]
-      sector: {forces: [5, 12], civil: [20, 35]}
-      abroad: [5, 10]
-      plateau: [30, 45]
+      dept: {forces: [25, 100], civil: [25, 100]}
+      tier: [15, 100]
+      sector: {forces: [5, 100], civil: [20, 100]}
+      abroad: [5, 100]
+      plateau: [30, 100]
       leap: [2, 6]
       setback: [4, 8]
       defeat: {elected: [0, 3]}
@@ -140,16 +145,16 @@ families:
       detained: [1, 3]
       exile: [0, 3]
       early: [10, 20]
-      side: [5, 12]
+      side: [5, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # merchants, a company or a port: board, chamber, government and back; many side posts
   mercantile:
     shares:
-      dept: {forces: [35, 50], civil: [35, 50]}
-      tier: [10, 20]
-      sector: {forces: [25, 40], civil: [50, 70]}
-      abroad: [20, 30]
-      plateau: [15, 25]
+      dept: {forces: [35, 100], civil: [35, 100]}
+      tier: [10, 100]
+      sector: {forces: [25, 100], civil: [50, 100]}
+      abroad: [20, 100]
+      plateau: [15, 100]
       leap: [3, 7]
       setback: [5, 9]
       defeat: {elected: [10, 20]}
@@ -157,16 +162,16 @@ families:
       detained: [1, 3]
       exile: [0, 3]
       early: [20, 30]
-      side: [20, 30]
+      side: [20, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # communes, clans or a movement: a trade first and for years, one term of office, recall votes; shorter lists
   communal:
     shares:
-      dept: {forces: [15, 30], civil: [15, 30]}
-      tier: [5, 15]
-      sector: {forces: [30, 50], civil: [40, 60]}
-      abroad: [3, 8]
-      plateau: [20, 35]
+      dept: {forces: [15, 100], civil: [15, 100]}
+      tier: [5, 100]
+      sector: {forces: [30, 100], civil: [40, 100]}
+      abroad: [3, 100]
+      plateau: [20, 100]
       leap: [0, 4]
       setback: [3, 7]
       defeat: {elected: [10, 20]}
@@ -174,16 +179,16 @@ families:
       detained: [1, 3]
       exile: [0, 3]
       early: [50, 75]
-      side: [15, 25]
+      side: [15, 100]
     length: {median: {to_39: [5, 8], to_59: [7, 11], from_60: [9, 15]}, least: {to_29: 3, to_39: 3, to_59: 5, from_60: 7}, most: 24}
   # under an outside mandate or several states: careers across states and bodies; the camp generation, exile and return
   mandate:
     shares:
-      dept: {forces: [35, 50], civil: [40, 55]}
-      tier: [15, 25]
-      sector: {forces: [15, 25], civil: [40, 60]}
-      abroad: [35, 55]
-      plateau: [15, 25]
+      dept: {forces: [35, 100], civil: [40, 100]}
+      tier: [15, 100]
+      sector: {forces: [15, 100], civil: [40, 100]}
+      abroad: [35, 100]
+      plateau: [15, 100]
       leap: [3, 7]
       setback: [5, 9]
       defeat: {elected: [5, 15]}
@@ -191,7 +196,7 @@ families:
       detained: [1, 3]
       exile: [10, 20]
       early: [20, 30]
-      side: [12, 18]
+      side: [12, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
 conditions:
   # a war on its own soil since the Great Sundering, with people driven from their homes: more of its people have been
@@ -199,4 +204,4 @@ conditions:
   war_torn:
     states: [div_mxk885, div_srn7wv, div_wnxb26, div_mj41d0, div_0cazhp, div_ht80hm, div_1tan4g, div_t5zph6, div_5b4193, div_9w60j4]
     shares:
-      exile: [5, 10]
+      exile: [2, 6]

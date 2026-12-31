@@ -390,7 +390,8 @@ MEASURES = {
     "setback": lambda es: any(e.get("step") in ("down", "aside") or e.kind == "removed" for e in es),
     "defeat": lambda es: any(e.kind == "defeated" for e in es),
     "gap": lambda es: any(e.kind in ("idle", "sick", "care", "sabbatical") for e in es),
-    "detained": lambda es: any(e.kind == "detained" and any(p.start >= e.end for p in _posts(es)) for e in es),  # and came back to a post
+    # and came back to a post, or kept one through it (a party's chairman held and released)
+    "detained": lambda es: any(e.kind == "detained" and any(p.start >= e.end or p.end > e.end for p in _posts(es)) for e in es),
     "exile": lambda es: any(e.kind == "exile" for e in es),
     "early": lambda es: any(e.kind == "early" for e in es),
     "side": lambda es: any(e.kind == "side" and not e.open for e in es) or sum(1 for e in es if e.kind == "side" and e.open) > _beside(es),
@@ -563,7 +564,7 @@ def _apportion(total: int, weights: dict[str, int], floors: dict[str, int] | Non
     return out
 
 
-def quotas(world, cards: dict, state: str, lanes: dict[str, list[str]]) -> dict[str, dict]:
+def quotas(world, cards: dict, state: str, lanes: dict[str, list[str]], settled: frozenset[str] = frozenset()) -> dict[str, dict]:
     """What each writer of one state must hit, as counts of people: lane (a writer's name, or one pass of a writer
     through a long file) → its quota. A lane is the ids of its people: whole files, or a run of one file's cards.
     All the lanes of a state are shared out together, so that lanes that each pass leave the state inside its band: for each
@@ -571,8 +572,10 @@ def quotas(world, cards: dict, state: str, lanes: dict[str, list[str]]) -> dict[
     (allowed), its target the middle of the band; the target is shared among the lanes by their people, none below
     what its fixed facts force (FORCED); and only as many lanes are given one more or one fewer as the state's range
     has room for above and below the target, the largest lanes first. The rest hit their number exactly. Raises
-    ValueError where the fixed facts already pass the band (reach_errors says the same of the state), where an id
-    is no person of the state, or is in two lanes."""
+    A state written in rounds names the lanes already written (`settled`): their counts are what their careers
+    hold, and the lanes still to write are given what is left of the state's range. Raises
+    ValueError where the fixed facts already pass the band (reach_errors says the same of the state), where the
+    lanes already written leave the others no way into the band, where an id is no person of the state, or is in two lanes."""
     held_to = bands(world, state)
     if held_to is None:
         raise ValueError(f"{state} has no family of regime")
@@ -600,14 +603,25 @@ def quotas(world, cards: dict, state: str, lanes: dict[str, list[str]]) -> dict[
             if sum(forced.values()) > hi:
                 raise ValueError(f"{m}{'' if pop == 'all' else ' ' + pop}: the fixed facts already put {sum(forced.values())} of these {n} people under the measure and "
                                  f"the band ({band[0]}–{band[1]}%) lets {hi} pass: no quota can be met (atlas/careers.py reach_errors)")
-            target = min(max(round((band[0] + band[1]) / 2 * n / 100), lo, sum(forced.values())), hi)
-            share = _apportion(target, {lane: len(v) for lane, v in over.items()}, forced)
-            largest = sorted(lanes, key=lambda lane: (-len(over[lane]), lane))
+            written = {lane: sum(1 for p in over[lane] if MEASURES[m](entries(p))) for lane in lanes if lane in settled}
+            if any(not typed(p) for lane in written for p in people[lane]):
+                raise ValueError("a lane named as written has a career that is not typed")
+            open_ = {lane: len(v) for lane, v in over.items() if lane not in settled}
+            done = sum(written.values())
+            need, room = sum(forced[lane] for lane in open_), sum(open_.values())
+            if settled and (done + need > hi or done + room < lo):
+                raise ValueError(f"{m}{'' if pop == 'all' else ' ' + pop}: the lanes already written hold {done} and the state's range is {lo}–{hi} of {n}: the "
+                                 f"{room} people still to write ({need} of them fixed) cannot bring it in; a written lane goes back to its writer")
+            floor_only = band[1] >= 100  # a floor: the lanes reach it, and beyond it write what the cards say
+            target = min(max(lo if floor_only else round((band[0] + band[1]) / 2 * n / 100), lo, done + need), hi, done + room)
+            share = {**written, **_apportion(target - done, open_, {lane: forced[lane] for lane in open_})}
+            largest = sorted(open_, key=lambda lane: (-len(over[lane]), lane))
             more = [lane for lane in largest if share[lane] < len(over[lane])][: hi - target]
             fewer = [lane for lane in largest if share[lane] > forced[lane]][: target - lo]
             for lane in lanes:
                 out[lane]["measures"].setdefault(m, {})[pop] = {
-                    "of": len(over[lane]), "from": share[lane] - (lane in fewer), "to": share[lane] + (lane in more), "forced": forced[lane],
+                    "of": len(over[lane]), "from": share[lane] - (lane in fewer and not floor_only),
+                    "to": len(over[lane]) if floor_only and lane not in settled else share[lane] + (lane in more), "forced": forced[lane],
                     "band": band, "from_age": (floors.get(m) or {}).get("from_age", 0), "state": {"of": n, "from": lo, "to": hi}}
     return out
 
@@ -907,6 +921,8 @@ MAY_HAVE_BODY = ("study", "early", "post", "side", "event")   # an event's body 
 MAY_HAVE_RANK = ("post", "side")                             # a rank is the person's, whatever line the entry is in
 SERVED_ABROAD = ("mission",)                                  # a line that is by its nature served outside the person's state
 FALLS = ("removed", "detained")                               # between two ranks, what lets the later be the lower
+KEEPS_ITS_OWN = ("party", "organization")                    # a body that keeps its office-holder while the state detains them
+CHILD = 16                                                    # an exile before this age is a child carried out of a war
 KEYS = ("when", "kind", "step", "line", "tier", "abroad", "body", "rank", "zh", "en")   # the order an entry's keys are written in
 
 
@@ -1069,10 +1085,18 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
     elif died and (d := str((p.get("died") or {}).get("date", ""))[:7].replace("-", ".")) != f"{died[0].a[0]}.{died[0].a[1] or 0:02d}":
         say(f"career[{died[0].i}]: `died` is dated the month of died.date ({d})")
 
+    # 4, second half. an exile is war, persecution, expulsion: a child's is a war's, and says which
+    for e in es:
+        if e.kind == "exile" and by is not None and e.start - by < CHILD and not any(i in atlas.conflicts for lang in ("zh", "en") for i in LINK.findall(e.get(lang) or "")):
+            say(f"career[{e.i}]: an exile at {e.start - by} links the conflict the child was carried out of ([[cfl_…]]); a family's move for a flood, a dam or a "
+                f"closed plant is no exile: it is a clause of the schooling entry")
+
     # 5. a break shares no time with work, nor with another break
     for i, e in enumerate(es):
         if e.kind in BREAKS:
             for f in es:
+                if e.kind == "detained" and f.kind in WORK and atlas.kind(f.get("body")) in KEEPS_ITS_OWN:
+                    continue  # a party or an organisation keeps its leader while the state holds them
                 if f is not e and (f.kind in WORK or (f.kind in BREAKS and f.i > e.i)) and overlap(e, f):
                     say(f"career[{e.i}] ({e.kind}, {e.get('when')}) shares time with career[{f.i}] ({f.kind}, {f.get('when')}): a break is not "
                         f"held beside work or another break (touching years are fine)")
@@ -1101,7 +1125,7 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
                 + (" (or, a contest lost in office, inside one)" if e.kind == "defeated" else ""))
 
     # 8. with an open post, no open break
-    if any(e.open for e in posts_):
+    if any(e.open and atlas.kind(e.get("body")) not in KEEPS_ITS_OWN for e in posts_):
         for e in es:
             if e.open and e.kind in BREAKS:
                 say(f"career[{e.i}]: {e.kind} to the present, and the person holds a post now: one of the two has ended")
@@ -1119,12 +1143,19 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
         answers[j] = mine[0]
     answered = {e.i for e in answers.values()}
     # of the posts the card holds now the first is the main one (docs: 现任的排在前，第一条是主要职务) and is a `post`; the
-    # others are held beside it and are `side`. So nothing a card fixes decides `sector` or `side` either way.
+    # others are `side` if taken up beside it, `post` if older than it. The card decides, not the writer.
     now_rows = [j for j, r in enumerate(rows) if r.get("until") is None]
     for n, j in enumerate(now_rows):
-        if j in answers and answers[j].kind != ("post" if n == 0 else "side") and not (n and answers[j] is answers.get(now_rows[0])):
+        if j not in answers or (n and answers[j] is answers.get(now_rows[0])):
+            continue
+        # held beside the main post from the day it was taken up: a side post. Held before the main post began (a
+        # member of parliament since 2039 who became minister in 2047): it was their post then, and is one still.
+        older = n and now_rows[0] in answers and _after(answers[now_rows[0]].a, answers[j].a)
+        want = "post" if n == 0 or older else "side"
+        if answers[j].kind != want:
             say(f"career[{answers[j].i}] answers posts[{j}], " + ("the first post the card holds now: it is the main one, kind post" if n == 0 else
-                "a post the card holds now beside its first: kind side (the first row of `posts` is the main post)"))
+                "a post the card holds now that began before its main post did: kind post (it was their post then)" if older else
+                "a post the card holds now, taken up beside its main post: kind side (the first row of `posts` is the main post)"))
     for j, mine in answers.items():
         # a state, a province or a city is no one unit: a member of its parliament who is later its minister holds
         # both, and each row has its entry. A force, a party, a body is: a later full post there that the card does
@@ -1190,6 +1221,13 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
                 say(f"career[{e.i}].abroad {eid}: abroad is another state-level body: not the person's own state, what it lies under or what lies in it, and not a town or province")
             elif k == "organization" and (atlas.cards[eid].get("state") in own_states):
                 say(f"career[{e.i}].abroad {eid} is an organisation of the person's own state: abroad is a host outside it")
+
+    # every link of an entry is to a card: a party international, or anything else without a card, is named in words
+    # (the site would show the brackets; verify.py refuses them in the built text, this says so before a build)
+    link_any = re.compile(r"\[\[([^\[\]]+)\]\]")
+    for e in es:
+        for target in sorted({t for lang in ("zh", "en") for t in link_any.findall(e.get(lang) or "")} - set(atlas.cards)):
+            say(f"career[{e.i}] links [[{target}]], which is no card: name it in words")
 
     # 15. a war is named by its link, in its years
     linked_wars: set[str] = set()

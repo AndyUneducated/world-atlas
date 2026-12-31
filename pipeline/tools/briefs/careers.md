@@ -86,8 +86,9 @@ WHAT IS SETTLED and your career must agree with:
   `body` and `when: "<since>–今"`, or `"<since>–<until>"` for a closed row. Two rows with the same body and the same
   start (a chairman who is also commander-in-chief from one day) are answered by one entry that names both offices.
   Of the posts a card holds now, the first row is the main one: its entry is kind post. Every other row held now is
-  held beside it: its entry is kind side (a minister who is also a member of parliament, a militia commander who is
-  a headmaster: the row order decides, not you). These do not count toward your `side` number. In a force, a party
+  kind side if it began when or after the main post began (held beside it), and kind post if it began before (a
+  member of parliament since 2039 who became minister in 2047 was a member first: that entry is a post). The rows
+  decide, not you. These do not count toward your `side` number. In a force, a party
   or an organisation, no other full post starts after the one the card holds there now;
 - every honour year: at or after the first job, and never strictly inside a `detained` or `idle` entry: put breaks
   elsewhere. A campaign medal (the pack shows `given_for`) needs an entry that links that war;
@@ -97,6 +98,9 @@ WHAT IS SETTLED and your career must agree with:
   stands only on a post whose step is `down`, or after a `removed` or a `detained` between the two. That holds for
   generals too: one reduced in rank is written that way, and the card's rank is then the last one stated;
 - what `notes` says of their past (a trade, a school, a war, a number of years): keep it true;
+- the stations of the career as it stands now (unit, office, years): they are true unless a fixed fact or another
+  card contradicts them. You add stations between them, divide a long one, and add turns beside them; you never
+  lay a dismissal, a detention or a different job over a command or an office the old career gives;
 - the party line's years (joined, left): an `event` entry at that year, or none, never another year. An `event` that
   links one party says `body: pty_…` (it cannot be dated before the party was founded; someone who belonged to what
   the party grew out of joined that, in words, as their party line says);
@@ -120,7 +124,9 @@ kind:   on every entry. A span of time: study early post side idle sick care sab
           idle      out of work, awaiting assignment, between seats        sick  illness or wounds
           care      raising a child or nursing a relative (nobody named)    sabbatical  a chosen break
           detained  suspended, investigated, interned, jailed, sent to labour
-          exile     out of their country or home province; `abroad` says where when it was another state
+          exile     driven out of their country or home province by war, persecution, expulsion or defection;
+                    `abroad` says where when it was another state. A child's exile (before 16) links the war.
+                    A family's move for a flood, a dam, a closed plant is not exile: a clause of `study`
           retired   retired or in the reserve (a post may follow: a recall)
           born      first, at the month of born.date; may say what the parents did, in a clause, no names
           defeated  lost an election, a confidence vote, a leadership contest, a recall
@@ -130,6 +136,11 @@ kind:   on every entry. A span of time: study early post side idle sick care sab
         Promotion, transfer and demotion are not kinds: they are how a post stands to the one before (`step`).
 step:   up leap level aside down, on every post after the first, against the post before it (never on the first post,
         never on anything that is not a post). leap: over a rung, or years early. aside: same grade, less in fact.
+        Judge the same move the same way for everyone: a battalion at 29 is `up` for all or `leap` for none. `up` is a
+        higher grade, not merely the next job: a move to another unit, staff or city at the same grade is `level`
+        (an officer's career has several), and so is opening one's own firm or changing employer at the same
+        standing. `leap` needs three years' lead on the others or a rung skipped, and the text shows it. `aside`
+        needs a cause the entry names, close in time. In a career of twelve posts expect three to five `level`.
 line:   on post, side and early (optional on exile). One of, by sector: {LINES}
         What each line is:
           command       command and staff of units and headquarters: the ordinary line of an officer
@@ -172,6 +183,21 @@ line:   on post, side and early (optional on exile). One of, by sector: {LINES}
           13. A chaplain or a commissar in a force: `political`. A seat on a party's military commission: `party`.
           14. A militia or reserve officer who has a civilian job: each is typed by what it is; which is the post
               and which the side follows the rows of `posts` now, and your judgment before.
+          15. Centre is the ministry, the general staff and a service's own headquarters (Land Forces, Navy, Air
+              Force, Border Troops, a security directorate). An operational command under a service (a fleet, an
+              air command, a military district, a corps) is `local`, its headquarters included. A project office
+              or directorate inside a service headquarters is `centre`.
+          16. Conscript service before a career is `early`, line `service`, whatever the arm.
+          17. A unit is typed by what it is, the same for everyone in it: border troops `guard`, a reconnaissance
+              or intelligence directorate `intelligence`, a close-protection section `guard`, special forces
+              units `command`. Read how the finished careers of your state type a unit before you type it.
+          18. A tour on a headquarters staff at the same grade is `level`, for everyone. A coast guard under an
+              interior ministry is `guard`. A tour on a ceasefire line or with observers is `mission` with `abroad`,
+              whoever's battalion it is. A serving officer posted to the defence ministry is `executive`, centre.
+              A party's group leader or spokesman in an assembly is a `post`, line `assembly`, centre.
+          19. Do not divide a long post by inventing a title for its second half; divide it only by a real change
+              of office the cards or the old career give, or leave it long (it then counts as a plateau, which is
+              true). Do not give several people the same invented deed, injury or side job.
           11. Work at home for an international body: `organisation`, without `abroad`. Service in the bodies of a
               state the person's own state came out of, before it did (the United Republic before 2017), is not
               abroad: it was their country.
@@ -207,6 +233,10 @@ the academy), each with the unit, and where it matters why they moved or what wa
 
 THE MIX FOR YOUR FILES, as counts of people (not percentages; the self-check counts them from the fields):
 {QUOTA}
+Where a line says "at least" (dept, tier, sector, abroad, plateau, side) the number is a floor, not a target to stop at: reach it,
+and beyond it write exactly what the cards say (the posts, the notes, the medals, what other cards say of them, the
+stations the old career had). Never drop or retype a true station to keep one of these low, and never add a
+crossing the person's life gives no reason for once the floor is met. The other lines are ranges: land inside them.
 What each counts: dept: two lines of one sector among their posts. tier: posts at the centre and local posts.
 sector: posts in two sectors. abroad: any entry with `abroad`. plateau (passed over, or settled): a post that ended
 after nine years or more in it; or a post held now for nine years or more that was reached by a step `level` or
@@ -216,6 +246,12 @@ sick, care or sabbatical. detained: a `detained` with a post after it. exile: an
 side: a `side` that has ended, or one held now that answers no row of `posts` (the posts a card holds now beside
 its first are fixed and are not counted). forces / civil / elected are the populations the pack gives each person (civil counts everyone not
 of the forces).
+No two of your people share a plot: not every detention is an accident, a suspension of some months and a return at
+the same grade; some end a career, some end in a court, some are never explained. Not every `care` is a father's
+stroke. Use the unit's and the office's names exactly as their cards and the other careers of the state write them
+(the pack has them): never a second English name for a college, a department or a party.
+A detention may run beside a post held in a party or an organisation (a party keeps its chairman in gaol), never
+beside one in a state body or a force.
 Spread them: no person carries more than three of the rare ones (leap, setback, defeat, gap, detained, exile); at
 least a third of your people carry none of the rare ones and still have a fuller, more specific list. Give the
 unusual turns to people whose notes, age and post make them likely; never to all the women, all of one ethnicity, or

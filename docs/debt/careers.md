@@ -2,7 +2,7 @@
 
 M318 把履历从「带年份的句子」改成「一条一条的记录」：每一条写明种类（`kind`），该写的还有上下任关系（`step`）、条线（`line`）、中央还是地方（`tier`）、在哪国或哪个机构任职（`abroad`）、所在机构的名片（`body`）、晋升到的军衔（`rank`）。规则见 [people-research.md](../people-research.md) 第六节，检查在 `pipeline/atlas/careers.py`。检查查出的旧内容分三类记在这里；新写的内容犯同样的错直接报错。
 
-## career_untyped：还没有逐条标明种类的履历（只计数，6,486 人）
+## career_untyped：还没有逐条标明种类的履历（只计数，6,164 人；M319 卡斯特里亚 236 人、塞韦尔纳 86 人已改写）
 
 检查：「every typed career passes the rules of a career (M318)」（`careers.career_errors`）只管「每一条都有 `kind`」的履历；有一条没有 `kind` 的履历算**未标明**，不受那二十条规则约束，也不计入各国的比例。未标明的履历不另列名单：哪些人在内，数据本身就说明了（`careers.untyped()`），`world/registry/debt-ceiling.yaml` 只钉人数，和 `picture_before_recipes` 一样。
 

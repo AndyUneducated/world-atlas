@@ -18,7 +18,7 @@ Careers (M318; docs/people-research.md 第六节, pipeline/atlas/careers.py):
     python pipeline/tools/people.py careers --unchanged-outside-career <commit> [--only-these] <cards.yaml …>
                                              # that last check alone, for whoever takes a writer's work in; with
                                              # --only-these, also that no other file of the repository has changed
-    python pipeline/tools/people.py quota <state id> <out dir> <lane>=<cards.yaml>[,<cards.yaml>…] …
+    python pipeline/tools/people.py quota <state id> <out dir> [--written <lane>,<lane>] <lane>=<cards.yaml>[,<cards.yaml>…] …
                                              # every writer's counts for one state, shared out together so that
                                              # lanes that pass leave the state in its band: <out dir>/<lane>.json.
                                              # A long file is taken in passes: <lane>=<cards.yaml>#1-45 is its first
@@ -393,6 +393,10 @@ def quota(args: list[str]) -> int:
     """Every writer's quota for one state, written to <out dir>/<lane>.json (atlas.careers.quotas); prints one line a
     lane and measure."""
     from atlas import careers as C
+    settled = frozenset()
+    if "--written" in args:  # the lanes of the state that are already written: their counts stand, the others share what is left
+        at = args.index("--written")
+        settled, args = frozenset(args[at + 1].split(",")), args[:at] + args[at + 2:]
     if len(args) < 3 or any("=" not in a for a in args[2:]):
         sys.exit("usage: people.py quota <state id> <out dir> <lane>=<cards.yaml>[,<cards.yaml>…] …   (all the lanes of the state in one call)")
     from atlas import filing
@@ -417,7 +421,7 @@ def quota(args: list[str]) -> int:
         lanes[lane] = ids
     ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
     try:
-        quotas = C.quotas(world, ents, state, lanes)
+        quotas = C.quotas(world, ents, state, lanes, settled)
     except ValueError as err:
         sys.exit(str(err))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -561,6 +565,8 @@ def brief_careers(args: list[str]) -> str:
         for pop, want in per.items():
             who = "" if pop == "all" else f" {pop}"
             rng = str(want["from"]) if want["from"] == want["to"] else f"{want['from']}–{want['to']}"
+            if want["band"][1] >= 100:
+                rng = f"at least {want['from']}"
             mix.append(f"  {m}{who}: {rng} of {want['of']}" + (f" (of those aged {want['from_age']} or more)" if want.get("from_age") else "")
                        + (f"; {want['forced']} of them already count by their closed rows of `posts`" if want.get("forced") else ""))
     e = world.entities[state]
