@@ -1,5 +1,6 @@
 import { PERSON_ROLE_VALUES } from "../types";
-import type { AtlasData, CardOf, Entity } from "../types";
+import type { AtlasData, CardOf, CareerKind, Entity, Lang, PersonFactsSealed } from "../types";
+import { CAREER_KIND } from "../schema/tables.gen";
 import { typeName } from "./names";
 import { raw } from "./raw";
 
@@ -46,4 +47,35 @@ export function personRank(e: Entity): number {
 /** The cards that seat a person (the bodies they hold a seat or post on), each once, in the order of their seats. */
 export function personSeats(e: Entity): string[] {
   return [...new Set((raw(e).roles ?? []).map((r) => r.at))];
+}
+
+/** One line of a person's career as the card shows it (M318). */
+export type CareerLine = {
+  /** When, as the card writes it: one date or a span (`formatWhen`). */
+  when: string;
+  /** The entry's words, with their [[links]]. */
+  text: string;
+  /** What the entry is; absent on a career written before M318 that no one has typed yet. */
+  kind?: CareerKind;
+  /** The kind's name, for the kinds that are not ordinary work (a break, an investigation, exile, retirement, a lost
+   * election, a dismissal, a resignation): set before the text as a small label. The others are said by the text. */
+  tag?: string;
+  /** A post held beside the main one: the row is set in the muted colour. */
+  beside: boolean;
+};
+
+/** A person's career, line by line (M318): the one reader of `person.career`. Each entry says what it is (`kind`);
+ * which kinds are labelled is the enumeration's own (`label` in schema/enums.json career_kind). The entry's other
+ * fields (`step`, `line`, `tier`, `rank`, `abroad`, `body`) are the build's, for its checks: no card shows them.
+ * An entry without a kind (a career not yet typed, which the build counts as debt) has no label: a field that is
+ * absent is not shown, and nothing stands in for it. */
+export function careerOf(e: CardOf<"person">, lang: Lang): CareerLine[] {
+  // the build holds every person's card to the definition: `career` is a list (schema/types.json PersonFacts)
+  const career = (e.person as typeof e.person & PersonFactsSealed).career;
+  if (!Array.isArray(career)) throw new Error(`${e.id}: a person's card has a career`);
+  return career.map((c) => {
+    const row = c.kind === undefined ? undefined : CAREER_KIND[c.kind];
+    if (c.kind !== undefined && !row) throw new Error(`${e.id}: ${c.kind} is no kind of career entry`);
+    return { when: c.when, text: c[lang], ...(c.kind ? { kind: c.kind } : {}), ...(row?.label ? { tag: row[lang] } : {}), beside: c.kind === "side" };
+  });
 }

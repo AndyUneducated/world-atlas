@@ -45,7 +45,7 @@ import {
   OfficesHeldSection,
   OrgansSection,
 } from "./PartyOrg";
-import { accentColor, formatNumber, formatQuantity, hasFlag, isA, nameIn, ownState, parentOf, partyUnitWords, stateOf, unitWords, type Named, type UnitWord } from "../lib/read";
+import { accentColor, formatDate, formatNumber, formatQuantity, hasFlag, isA, nameIn, ownState, parentOf, partyUnitWords, stateOf, unitWords, type Named, type UnitWord } from "../lib/read";
 import { useAccent } from "./EntityMark";
 
 const COUNCILS_SHOWN = 6;
@@ -1382,6 +1382,8 @@ export function PartySections({
     );
   };
   const orgRows: [string, ReactNode][] = [
+    // M318: every party says the year it was founded
+    [t("orgFounded", lang), formatDate(entity.founded, lang)] as [string, ReactNode],
     ...(entity.youth_wing
       ? [
           [t("youthWing", lang), withHead(entity.youth_wing)] as [

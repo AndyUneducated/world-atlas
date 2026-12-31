@@ -1221,7 +1221,7 @@ def annotate(world: World, entities: dict) -> None:
             "id": pid, "kind": "party", "subtype": "party", "status": "generated",
             **{k: p[k] for k in ("names", "short_names", "color", "flag", "flag_notes", "spectrum", "family", "ideology", "axes",
                                  "members", "youth_wing", "slogan", "policies", "allies", "factions", "organisation", "notes",
-                                 "history", "legal_status", "reunification", "secession", "backers") if k in p},
+                                 "history", "founded", "legal_status", "reunification", "secession", "backers") if k in p},
             "state": home,  # its state: the one it names, or where its vote is largest
             "standing": _standing(world, entities, pid, p, home),
             **({"hq_in": hq} if hq else {}),

@@ -17,6 +17,7 @@
 //      - no cast or `any` (as any, as unknown as, a cast to a written shape, an `any` annotation, keyof Entity);
 //      - no card copied out of its type (JSON.parse(JSON.stringify(…)), structuredClone);
 //      - not the raw type itself, nor the patterns of layer.json.
+//      The same holds for a field of a shared shape marked `$sealed` in schema/types.json (M318: `career`).
 //      Comments are taken out first (block comments too, and not the text of a template literal, which is code's
 //      own text). An exception is a named place where the same word is something else; one that no longer matches
 //      anything is itself a failure, so the list cannot rot.
@@ -32,7 +33,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { loadSchema, parse } from "./schema-lib.mjs";
+import { loadSchema, parse, sealedInShapes } from "./schema-lib.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const rules = JSON.parse(readFileSync(join(root, "src/lib/read/layer.json"), "utf8"));
@@ -47,6 +48,8 @@ for (const d of Object.values(loadSchema().kinds))
     const node = parse(v);
     if (node.sealed) sealedBy[k.replace(/\?$/, "")] = node.sealed;
   }
+// and a field of a shared shape that has a reader (schema/types.json, M318: a person's career)
+Object.assign(sealedBy, sealedInShapes(loadSchema()));
 const listed = new Set(Object.keys(sealedBy));
 for (const f of Object.keys(rules.sealed)) if (!listed.has(f)) problems.push(`src/lib/read/layer.json: exceptions are listed for \`${f}\`, which no kind's definition seals (schema/kinds/: $sealed)`);
 const readerOf = (f) => sealedBy[f];

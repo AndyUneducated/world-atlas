@@ -159,6 +159,21 @@
 - **改军衔要重画肖像，而且在同一次提交之前**：军衔是肖像的依据。因改动而过期的图不进欠账名单（M324 第一版为此开过一类 `picture_rank_raised`，复审删掉了）。
 - **欠账的两条收紧**（M324 复审）：逐条列的类别按案例本身和上一次提交比，不许划掉一条再补进另一条；新的一类必须带着一条上一次提交没有的检查进来（`debt.py` 的 `SETTLED_BY`），旧检查因为这次改动新查出的问题是这次改动自己的错，要改掉。M324 的三条新检查各开了一类，装的是方案写明不动的旧内容（`docs/debt/ranks.md`）。
 
+## 履历是记录（M318）
+
+人物的履历原来是一串带年份的句子：条数、是不是跨过部门、有没有挫折，全凭写的人，检查只看得到日期。M318 把它做成记录和检查（细则在 [`people-research.md`](people-research.md) 第六节「履历」）：
+
+- **每一条说明自己是什么**（`kind`，17 种），该写的还有职务与上一任的关系（`step`）、条线（`line`，33 条，各属一个部门）、中央还是地方（`tier`）、在哪国（`abroad`）、机构的名片（`body`）、本人晋到的军衔（`rank`，建在 M324 的军衔序列上：必须是某张序列的一级，`ranks.career_errors` 把它和文字里写明的将官军衔一起核对；军衔是人的、`step` 是职务的，两者分开）。原因、没有名片的单位、当时的事仍然是文字。
+- **比例是算出来的，不是写上去的**：没有「这份履历很丰富」的标记。跨条线、跨部门、出国、受挫、落选、停顿、受审查后复出等十三项，由上面的字段数出来，和 `world/people/careers.yaml` 里本国体制（`nation.regime`，M324 的那个字段；自治的领地写自己的 `regime`，没有另立一张国家到体制的表）的比例带比较。
+- **没有开关，也没有国家名单**：规则和比例只对「每一条都有 `kind`」的履历生效，所以还没改写的国家什么都不受约束；还没改写的人是只计数的欠账（`career_untyped`，逐人和上一次提交比，只降不升）。有 20 人的名片不改写，这一类最终停在 20，`kind` 因此在定义里一直可选；代码里没有任何一处点他们的名。
+- **顺带立下的事实**：49 个国家级单位和 177 个政党的成立年份（`founded`，任职、履历条目和入党年份不能早于它）、15 枚战役奖章为哪场战争颁发（`conflict`）、履历里 1,519 处用文字写的战争改成链接。
+- **复审留下的两条做法**（M318 复审，`scratch/m318/REVIEW.md`）：一条比例带放进表里之前，先由检查证明它能从固定事实达到（第一版的「长期不动」把现任职务算了进去，20 个国家在动笔之前就超限）；成批写作时「只许改某一栏」是一条命令查的，不写在任务书里靠自觉（`people.py careers --base`）。
+- **读取**：`person.career` 是封存的字段，只通过 `careerOf` 读（`src/lib/read/person.ts`）；封存原来只管名片顶层的字段，现在共享形状（`schema/types.json`）里的字段也可以标 `$sealed`（生成器、`check:layer`、网站测试都认）。名片上十种「不是平常任职」的条目前面有一个淡色小标签，兼任的一行用淡色；别的字段名片不显示，留给检查。
+- **三样保证**：
+  1. 检查（`atlas/checks.py` 十二行，另有 `debt.py` 的计数）：只需源文件的（`--check`）有 `careers.file_errors`、`founding_errors`、`join_errors`（入党不早于建党）、`succession_errors`、`award_errors`、`war_name_errors`（冲突的英文名不带冠词）、`commander_errors`（冲突的指挥官当时已成年）、`example_errors`（文档和任务书里的例子通过规则）；需要名片的（`--lint`、构建、`verify.py`）有 `careers.career_errors`（逐人规则）、`share_errors`（比例和条数的中位数，按国家、再按体制合起来）、`reach_errors`（每条比例带都能从写手不能改的事实达到）、`seat_errors`（一个席位同时只有一个人）；定义检查拒绝未知的 `kind`、`line`；`check:layer` 和 `tsc` 拒绝组件直接读 `career`。
+  2. 入口：`pipeline/new_card.py person` 给出文件时打印履历的写法；`people.py brief` 的 JSON 带 `career` 一段和本国的比例带；`people.py lint` 对新名片跑全部履历规则；`pipeline/new_region.py` 的国家模板写明 `nation.regime`、`founded` 和 `war_torn`；成批改写用任务书 `pipeline/tools/briefs/careers.md`（`people.py brief-careers` 填）、`people.py quota`（一国的全部写手一起分，各人达标则全国在带里）、`pack`、`careers`（自查，规则不比构建少；`--base <提交>` 同时核对除 `career` 以外什么都没改）。
+  3. 规则：`people-research.md` 第六节「履历」、`writing.md` 第三节（条数按年龄，一条规则）、`schema.md`「国家和地区的特性」、`adding-a-region.md` 第 11 节、`docs/debt/careers.md`。
+
 ## 迁移脚本只记一次改动（M324 复审）
 
 `pipeline/tools/migrations/` 里的每个脚本记的是一次改动：它带着当时的决定（数据文件），在引入它的那次提交上再跑一遍是 0 处。**以后的阶段改了同样的行，旧脚本不再重跑，也不为了让它「仍然是 0」去改它的数据文件**（M324 第一版给 `m317_figures.yaml` 加过一个 `later` 键，复审删掉了）。验收时只跑本阶段的迁移脚本；要重放一个阶段，从它自己那次提交的前一个状态开始（`m324_ranks.py` 可以用 `M324_FROM=<存着某次提交的 world/ 的目录>` 从那次提交的文字重放，中途不把工作区退回旧状态）。

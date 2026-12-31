@@ -44,6 +44,15 @@ def landless(d: dict) -> bool:
     return "area" in (d.get("uncontrolled") or [])
 
 
+def regime_of(world, sid: str) -> str | None:
+    """The family of a state-level body's regime (schema/enums.json regime): a state's `nation.regime` (M324); a
+    territory that is a state-level body has no `nation` and says its own `regime` (M318). The one reader of both:
+    the bands of general officers (atlas/ranks.py) read a state's, the shares of careers (atlas/careers.py) either."""
+    d = world.entities.get(sid) or {}
+    nation = d.get("nation")
+    return nation.get("regime") if isinstance(nation, dict) else d.get("regime")
+
+
 def name(world, eid: str) -> str:
     e = world.entities.get(eid) or {}
     return f"{eid} {(e.get('names') or {}).get('zh', '')}".strip()
@@ -83,6 +92,18 @@ def errors(world) -> list[str]:
         elif "road_system" in d:
             out.append(f"{name(world, did)}: road_system is a state-level body's (a state, or a territory of a state that is not on the map); "
                        f"this is part of {name(world, next((a for a in world.ancestors(did) if a in level), ''))}")
+        # M318: a state-level body says the year it was founded (no post or career entry in it starts earlier:
+        # atlas/careers.py), and a territory among them the family of its own government; nothing else says either
+        founded = d.get("founded")
+        if did in level and not (isinstance(founded, int) and not isinstance(founded, bool) and -3000 <= founded <= 2049):
+            out.append(f"{name(world, did)}: no founded: a state-level body says the year the present state or territory was founded "
+                       f"(founded: <year>, on its record in {d.get('_source')})")
+        elif did not in level and "founded" in d and did in world.divisions:
+            out.append(f"{name(world, did)}: founded is a state-level body's (a town's age is traits.founded)")
+        if "regime" in d and (did not in level or isinstance(d.get("nation"), dict)):
+            out.append(f"{name(world, did)}: regime is written by a territory that is a state-level body (a state says nation.regime)")
+        elif "regime" in d and d["regime"] not in schema.values("regime"):
+            out.append(f"{name(world, did)}: regime is one of {', '.join(schema.values('regime'))}")
         if d.get("subtype") == "dependency" and d.get("unit_type") not in schema.values("unit_type"):
             out.append(f"{name(world, did)}: no unit_type: a first-level unit says what kind it is, one of {', '.join(schema.values('unit_type'))} "
                        f"(schema/enums.json unit_type; in {d.get('_source')})")

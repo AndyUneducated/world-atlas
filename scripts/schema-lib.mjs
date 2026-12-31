@@ -71,6 +71,17 @@ export function parse(t) {
   };
 }
 
+/** The fields of the shared shapes (schema/types.json) that have a reader: {field: readers} (M318). A shape's field
+ * marked `$sealed` is left out of the shape a component sees, as a kind's own sealed fields are left out of its card. */
+export function sealedInShapes(schema) {
+  const out = {};
+  for (const t of Object.values(schema.types)) {
+    const node = parse(t);
+    if (node.t === "obj") for (const [k, f] of Object.entries(node.fields)) if (f.type.sealed) out[k] = f.type.sealed;
+  }
+  return out;
+}
+
 /** A checker of built cards against the definition: cardProblems(card, cards) → [[path, message]]. */
 export function checker(schema) {
   const types = Object.fromEntries(Object.entries(schema.types).map(([k, v]) => [k, parse(v)]));

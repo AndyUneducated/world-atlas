@@ -1,9 +1,12 @@
 # How many cases each class of known debt has (M314, pipeline/atlas/debt.py). These numbers only go down: a list in
 # debt.yaml longer than its pin fails the build, a shorter one fails until its pin is lowered to it, and a pin
 # higher than in the commit before (or a class that was emptied and is back) fails verify.py and CI. A new fault
-# is fixed, not listed. picture_before_recipes has no list in debt.yaml: its cases are the recipes that say so.
+# is fixed, not listed. picture_before_recipes has no list in debt.yaml: its cases are the recipes that say so; nor has
+# career_untyped (M318): its cases are the careers that have an entry without a `kind`.
 rank_out_of_band: 12
 career_rank_order: 9
 rank_word_foreign: 54
 picture_stale: 24
 picture_before_recipes: 6767
+career_untyped: 6486
+post_before_founded: 1

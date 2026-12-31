@@ -25,7 +25,8 @@ counted. A rank is matched to the longest rung it contains; of two as long, to t
 
     errors(world)         the table, the fields, the ladders, regular strength against `active`, and every state
                           against its band (known debt: rank_out_of_band)
-    career_errors(world)  the ranks a career states rise with its years and do not pass the card's rank
+    career_errors(world)  the ranks a career states rise with its years and do not pass the card's rank (in its words,
+                          and in an entry's `rank` field, M318: atlas/careers.py holds that field to the ladders)
     word_errors(world)    English text names a rank as the state's own ladder does
 
 All three need only the sources (build.py --check). No state, regime or rank is named here: the families are the
@@ -311,10 +312,17 @@ def stated_ranks(text: str, start: int, names: list[str]) -> list[tuple[int, str
     return out
 
 
+FALLS = ("removed", "detained")  # between two ranks a career states, what lets the later be the lower (atlas/careers.py rule 11)
+
+
 def career_errors(world) -> list[str]:
     """The general officers' ranks a person's career states rise with the years, none of them is above the rank on
     the card, and a career that states such ranks states the card's too: the card's rank is reached in it. Read
-    from the Chinese text of the career, to hold two things the author wrote to each other, the entries and `rank`.
+    from the Chinese text of the career, to hold two things the author wrote to each other, the entries and `rank`;
+    and from the `rank` field of an entry (M318). A general can be reduced: a rank an entry states as a field may
+    be below the one before where that entry is a post whose `step` is `down`, or a `removed` or a `detained`
+    stands between the two (the same rule as atlas/careers.py holds every rank to); the card's rank is then the
+    last the career states, not the highest. A fall said only in words is not let through.
     Only graded rungs are read (a rung a reform took off the ladder among them: its `until` keeps its grade
     known); ranks below general, and honorary, former and enlisted ranks, are left alone. Known debt:
     career_rank_order (careers written before M324; docs/debt/ranks.md)."""
@@ -327,20 +335,36 @@ def career_errors(world) -> list[str]:
             continue
         own = rung_of(rank, state_rungs(world, sid, by_state))
         top = graded[sid].get(own["zh"], -1) if own else -1
-        seen: list[tuple[int, int, str]] = []
-        for c in p.get("career") or []:
+        career = [c for c in p.get("career") or [] if isinstance(c, dict)]
+        seen: list[tuple[int, int, str, int, bool]] = []  # year, grade, rung, the entry's place, stated as a field
+        for i, c in enumerate(career):
             m = re.match(r"(\d{4})", str(c.get("when", "")))
-            if m and isinstance(c.get("zh"), str):
-                seen += [(year, graded[sid][z], z) for year, z in stated_ranks(c["zh"], int(m.group(1)), list(graded[sid]))]
+            if m and isinstance(c.get("zh"), str):  # a rank the words give that is the entry's own `rank` is read once, as the field
+                seen += [(year, graded[sid][z], z, i, False) for year, z in stated_ranks(c["zh"], int(m.group(1)), list(graded[sid])) if z != c.get("rank")]
+            # M318: an entry may state the rank reached as a field (`rank`, a rung's exact name: atlas/careers.py holds
+            # it to the ladders); it is read with the ranks the words state
+            if m and c.get("rank") in graded[sid]:
+                seen.append((int(m.group(1)), graded[sid][c["rank"]], c["rank"], i, True))
         if not seen:
             continue
-        seen.sort(key=lambda x: x[0])
-        for (y1, n1, z1), (y2, n2, z2) in zip(seen, seen[1:]):
-            if n2 < n1 and y2 > y1:
+        seen.sort(key=lambda x: (x[0], x[3]))
+        fell = False
+        # reduced below general officer: the last `rank` the career states is no graded rung, on a post that is `down` or
+        # after a removal (atlas/careers.py holds that rank to the card's, rule 12): the generals' ranks before it stand
+        ranked = [i for i, c in enumerate(career) if c.get("rank")]
+        if ranked and seen and ranked[-1] > seen[-1][3] and career[ranked[-1]].get("rank") not in graded[sid] and (
+                career[ranked[-1]].get("step") == "down" or any(c.get("kind") in FALLS for c in career[seen[-1][3] + 1:ranked[-1]])):
+            continue
+        for (y1, n1, z1, i1, _), (y2, n2, z2, i2, field) in zip(seen, seen[1:]):
+            if n2 < n1 and (y2 > y1 or (y2 == y1 and i2 > i1 and field)):
+                if field and (career[i2].get("step") == "down" or any(c.get("kind") in FALLS for c in career[i1 + 1:i2])):
+                    fell = True
+                    continue
                 failing[f"{p['id']} order"] = (f"{p['id']}: its career states {z1} in {y1} and {z2}, a lower rank, in {y2}: the ranks a career states "
-                                              f"rise with the years (docs/military.md「将官和兵力」)")
+                                              f"rise with the years, unless the later is the `rank` of a post whose step is down or follows a removal "
+                                              f"(docs/military.md「将官和兵力」)")
                 break
-        high = max(seen, key=lambda x: x[1])
+        high = seen[-1] if fell else max(seen, key=lambda x: x[1])
         if high[1] > top:
             failing[f"{p['id']} above"] = (f"{p['id']}: its career states {high[2]} ({high[0]}), above the card's rank {rank}: the card's rank is the "
                                           f"highest its career reaches")

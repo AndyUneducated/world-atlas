@@ -265,7 +265,17 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
       date(e, "born.date", e.person.born.date);
       date(e, "died.date", e.person.died?.date);
       for (const [i, p] of (e.person.posts ?? []).entries()) attempt(e, `posts[${i}]`, () => LANGS.forEach((lang) => L.formatSpan(p.since, p.until, lang, "figures")));
-      for (const [i, c] of e.person.career.entries()) attempt(e, `career[${i}].when`, () => LANGS.forEach((lang) => L.formatWhen(c.when, lang)));
+      // M318: the career through its reader, in both languages; a labelled kind has its label, and no other has one
+      for (const lang of LANGS) {
+        const lines = attempt(e, "careerOf", () => L.careerOf(e, lang)) ?? [];
+        if (!lines.length) bad.push(`${e.id}: has no career`);
+        for (const [i, c] of lines.entries()) {
+          attempt(e, `career[${i}].when`, () => L.formatWhen(c.when, lang));
+          if (!c.text.trim()) bad.push(`${e.id}: career[${i}] has no text in ${lang}`);
+          if (c.tag !== undefined && !c.tag.trim()) bad.push(`${e.id}: career[${i}] has an empty label`);
+          if (c.beside !== (c.kind === "side")) bad.push(`${e.id}: career[${i}] is set beside the main line and is no side post (or the reverse)`);
+        }
+      }
     }
 
     // dates
@@ -278,7 +288,8 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
       date(e, "force.founded", founded);
       attempt(e, "force.founded", () => L.yearOf(founded));
     }
-    if (e.kind === "organization" || e.kind === "bloc") date(e, "founded", e.founded);
+    if (e.kind === "organization" || e.kind === "bloc" || e.kind === "party") date(e, "founded", e.founded);
+    if (e.kind === "division") date(e, "founded", e.founded);
     if (e.kind === "party" || e.kind === "organization") {
       const since = e.international?.since;
       date(e, "international.since", since);

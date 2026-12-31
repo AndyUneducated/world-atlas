@@ -213,6 +213,10 @@ function IdentitySection({
               ] as [string, ReactNode][])
             : []),
           [t("powerHolder", lang), facts.power[lang]],
+          // M318: a state says the year it was founded
+          ...(entity.kind === "division" && entity.founded !== undefined
+            ? ([[t("orgFounded", lang), formatDate(entity.founded, lang)]] as [string, ReactNode][])
+            : []),
           ...(capital
             ? ([
                 [
@@ -827,6 +831,10 @@ function LocalFactsSection({ entity, lang }: { entity: CardOf<"division">; lang:
     <Section title={t("basicFacts", lang)}>
       <Rows
         rows={[
+          // M318: a territory that governs itself says the year it was founded
+          ...(entity.founded !== undefined
+            ? [[t("orgFounded", lang), formatDate(entity.founded, lang)] as [string, ReactNode]]
+            : []),
           ...(f.time_zone
             ? [[t("timeZone", lang), f.time_zone] as [string, ReactNode]]
             : []),

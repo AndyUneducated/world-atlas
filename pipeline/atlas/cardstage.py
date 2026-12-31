@@ -135,6 +135,8 @@ def forces(b: Build) -> None:
       writes=("cards", "kind:person", "branches", "council", "departments", "force", "government", "head", "leader", "leadership", "legislature",
               "nation", "officers", "offices", "offices_held", "organs", "second"))
 def persons(b: Build) -> None:
+    # M318: a career names a war by its link, and the conflicts' cards are made by a later step
+    people.REGISTERED.update(str(c.get("id")) for c in conflicts.load() if isinstance(c, dict))
     for msg in people.annotate(b.world, b.cards):
         warn(msg)
 

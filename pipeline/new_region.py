@@ -271,9 +271,16 @@ features:
 #                                 a state the generator's streets.nation_naming names: whose names its streets bear
 #   traits: {{…, military_power: false}}  every state: true for a military power (its level-2 forces are filled in
 #                                 from 1,000 strong), false for the rest; leaving it out is refused
-#   nation: {{regime: electoral, …}}       every state that has forces: the family of its regime (schema/enums.json regime). Its
-#                                 general officers are held to the band of that regime and of its regular strength
-#                                 (world/registry/rank-bands.yaml), whatever its ranks are called
+#   nation: {{regime: electoral, …}}       every state that has forces or people's cards: the family of its regime (schema/enums.json
+#                                 regime). Its general officers are held to the band of that regime and of its regular strength
+#                                 (world/registry/rank-bands.yaml), whatever its ranks are called; its people's careers to the
+#                                 shares of that family (world/people/careers.yaml, M318: how many cross departments, go
+#                                 abroad, lose an election, are investigated and return). A territory that is a state-level
+#                                 body has no nation block and writes `regime:` on its own record
+#   founded: 2017                 every state-level body: the year the present state was founded (M318). No post and no
+#                                 career entry held in it starts earlier; a party says its own `founded` (world/politics.yaml)
+#   a state whose people were driven from their homes by a war on its soil is added to `conditions.war_torn.states` of
+#                                 world/people/careers.yaml (it must be on a side of a conflict card): more of them have been in exile
 #   nation: {{military: {{active: N, …}}}}  the sum of its top-level forces that say regular: true (the check holds the two together)
 #   nation: {{military: {{rank_inflation: {{zh, en}}}}}}  only a state whose ranks are inflated on purpose: the sentence its card shows;
 #                                 it must then be above its band. Its card does not list a force's branches: the build

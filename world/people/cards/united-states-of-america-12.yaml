@@ -16,9 +16,9 @@ cards:
     posts:
       - {body: country:US, zh: "美利坚合众国总统", en: "President of the United States", since: "2049.01"}
     career:
-      - {when: "1985.10", zh: "生于肯塔基州莱克星顿，父亲是赛马场的兽医，母亲在县图书馆工作", en: "Born in Lexington, Kentucky; his father was a racetrack veterinarian, his mother worked at the county library"}
-      - {when: "2003–2007", zh: "肯塔基大学历史系毕业，获文学学士学位", en: "Studied history at the University of Kentucky; Bachelor of Arts"}
-      - {when: "2007–2010", zh: "范德比尔特大学法学院毕业，获法律博士学位", en: "Law School of Vanderbilt University; Juris Doctor"}
+      - {when: "1985.10", kind: born, zh: "生于肯塔基州莱克星顿，父亲是赛马场的兽医，母亲在县图书馆工作", en: "Born in Lexington, Kentucky; his father was a racetrack veterinarian, his mother worked at the county library"}
+      - {when: "2003–2007", kind: study, zh: "肯塔基大学历史系毕业，获文学学士学位", en: "Studied history at the University of Kentucky; Bachelor of Arts"}
+      - {when: "2007–2010", kind: study, zh: "范德比尔特大学法学院毕业，获法律博士学位", en: "Law School of Vanderbilt University; Juris Doctor"}
       - {when: "2010–2015", zh: "美国陆军军法署军法官，驻肯塔基州诺克斯堡，退役时为上尉", en: "Judge advocate in the US Army Judge Advocate General's Corps at Fort Knox, Kentucky; left the Army as a captain"}
       - {when: "2015–2022", zh: "路易斯维尔的奥尔德姆与普赖斯律师事务所律师、合伙人，主要代理农场和小企业", en: "Lawyer, then partner, at Oldham & Ashcombe in Louisville, acting mostly for farms and small businesses"}
       - {when: "2023–2028", zh: "肯塔基州众议院议员", en: "Member of the Kentucky House of Representatives"}
@@ -26,7 +26,7 @@ cards:
       - {when: "2035.12–2043.12", zh: "肯塔基州州长，连任一次，任内推行州医疗补助改革和乡村宽带工程", en: "Governor of Kentucky for two terms; carried a reform of the state's Medicaid programme and a rural broadband scheme"}
       - {when: "2044–2047", zh: "华盛顿的边疆政策研究所理事会主席，在两所州立大学兼课讲授州政府", en: "Chairman of the board of the Frontier Policy Institute in Washington; taught state government at two state universities"}
       - {when: "2047.04–2048.11", zh: "宣布参选总统，赢得共和党初选，2048 年 11 月当选总统", en: "Announced his candidacy for President, won the Republican primaries and was elected in November 2048"}
-      - {when: "2049.01–今", zh: "美利坚合众国总统", en: "President of the United States"}
+      - {when: "2049.01–今", kind: post, body: country:US, zh: "美利坚合众国总统", en: "President of the United States"}
     party: {zh: "共和党（2008 年登记）", en: "Republican Party (registered 2008)"}
     notes:
       zh: "雷蒙德·阿什科姆在肯塔基州的马场边长大，读完法学院后在陆军当了五年军法官，之后在路易斯维尔做律师，替农场主和小商户打官司。他从州众议院起步，在国会众议院坐了六年，2035 年当选肯塔基州州长并连任一次，任内以医疗补助改革和乡村宽带工程知名。卸任后他主持华盛顿的一家政策研究所，2048 年赢得共和党提名并当选总统，2049 年 1 月就职。他按宪法兼任国家元首和政府首脑。他讲话慢，好用赛马和天气打比方，每年肯塔基赛马会那天都回莱克星顿。"
@@ -46,8 +46,8 @@ cards:
       - {body: country:US, zh: "美利坚合众国副总统", en: "Vice President of the United States", since: "2049.01"}
       - {body: country:US, zh: "国会参议院议长（依宪法兼任）", en: "President of the Senate (ex officio)", since: "2049.01"}
     career:
-      - {when: "1990.03", zh: "生于亚利桑那州菲尼克斯，父亲开一家汽车修理厂，母亲是小学教师", en: "Born in Phoenix, Arizona; her father ran a car repair shop, her mother taught primary school"}
-      - {when: "2008–2012", zh: "亚利桑那州立大学护理学院毕业，获护理学学士学位", en: "College of Nursing of Arizona State University; Bachelor of Science in Nursing"}
+      - {when: "1990.03", kind: born, zh: "生于亚利桑那州菲尼克斯，父亲开一家汽车修理厂，母亲是小学教师", en: "Born in Phoenix, Arizona; her father ran a car repair shop, her mother taught primary school"}
+      - {when: "2008–2012", kind: study, zh: "亚利桑那州立大学护理学院毕业，获护理学学士学位", en: "College of Nursing of Arizona State University; Bachelor of Science in Nursing"}
       - {when: "2012–2022", zh: "菲尼克斯圣路加医院急诊科护士、护士长", en: "Emergency nurse, then charge nurse, at St Luke's Hospital, Phoenix"}
       - {when: "2020–2022", zh: "在职读完亚利桑那州立大学公共管理硕士", en: "Took a Master of Public Administration at Arizona State University while working"}
       - {when: "2023–2028", zh: "菲尼克斯市议会议员", en: "Member of the Phoenix City Council"}
@@ -72,8 +72,8 @@ cards:
     posts:
       - {body: country:US, zh: "国务院国务卿", en: "Secretary of State", since: "2049.01"}
     career:
-      - {when: "1982.11", zh: "生于马萨诸塞州波士顿，父亲是码头的报关员", en: "Born in Boston, Massachusetts; her father was a customs broker on the docks"}
-      - {when: "2000–2006", zh: "乔治城大学外交学院毕业，获外交学学士学位；塔夫茨大学弗莱彻法律与外交学院硕士", en: "School of Foreign Service, Georgetown University, Bachelor of Science in Foreign Service; master's degree at the Fletcher School of Law and Diplomacy, Tufts University"}
+      - {when: "1982.11", kind: born, zh: "生于马萨诸塞州波士顿，父亲是码头的报关员", en: "Born in Boston, Massachusetts; her father was a customs broker on the docks"}
+      - {when: "2000–2006", kind: study, zh: "乔治城大学外交学院毕业，获外交学学士学位；塔夫茨大学弗莱彻法律与外交学院硕士", en: "School of Foreign Service, Georgetown University, Bachelor of Science in Foreign Service; master's degree at the Fletcher School of Law and Diplomacy, Tufts University"}
       - {when: "2007–2019", zh: "进入国务院外交部门，先后在东亚与太平洋事务局、经济事务局任职，中间两度派驻驻华使馆经济处", en: "Joined the Foreign Service; served in the Bureau of East Asian and Pacific Affairs and the economic bureau, with two tours in the economic section of the embassy in Beijing"}
       - {when: "2020–2023", zh: "美国驻安博哈拉大使馆政治参赞，是联合共和国解体后该使馆的第一批外交官之一", en: "Political counsellor at the US embassy in Ambohara, one of its first diplomats after the break-up of the United Republic"}
       - {when: "2023–2026", zh: "美国驻努西拉领事馆领事", en: "Consul at the US consulate in Nusira"}
@@ -81,7 +81,7 @@ cards:
       - {when: "2037–2040", zh: "国务院东亚与太平洋事务局助理国务卿", en: "Assistant Secretary of State for East Asian and Pacific Affairs"}
       - {when: "2040–2043", zh: "美国驻安博哈拉大使", en: "US Ambassador to Ambohara"}
       - {when: "2043–2048", zh: "从外交部门退休，任华盛顿的大西洋两岸研究会会长", en: "Retired from the Foreign Service; president of the Transatlantic Studies Council in Washington"}
-      - {when: "2049.01–今", zh: "国务院国务卿", en: "Secretary of State"}
+      - {when: "2049.01–今", kind: post, body: country:US, zh: "国务院国务卿", en: "Secretary of State"}
     party: {zh: "无党派（职业外交官出身，登记为独立选民）", en: "Non-partisan (a career diplomat, registered as an independent voter)"}
     notes:
       zh: "哈丽特·登普西在国务院干了三十六年职业外交官，是本届内阁里少有的非政治人物。她长期跑东亚和拉诺瓦两条线，两次派驻北京，联合共和国解体后不久就到安博哈拉建馆，后来又回去当大使，熟悉盟约同盟各国的政界人物。退休后她在华盛顿主持一家研究会，2049 年被提名为国务卿，参议院以较大多数确认。她讲话简短，被称为「电报体」；她会说普通话，在拉诺瓦学过一点拉诺瓦语，坚持亲自回复驻外使馆的长电报。"
@@ -100,14 +100,14 @@ cards:
     posts:
       - {body: country:US, zh: "财政部长", en: "Secretary of the Treasury", since: "2049.01"}
     career:
-      - {when: "1981.06", zh: "生于康涅狄格州格林尼治，父亲是保险公司的精算师", en: "Born in Greenwich, Connecticut; his father was an insurance actuary"}
-      - {when: "1999–2003", zh: "普林斯顿大学经济系毕业，获文学学士学位", en: "Studied economics at Princeton University; Bachelor of Arts"}
+      - {when: "1981.06", kind: born, zh: "生于康涅狄格州格林尼治，父亲是保险公司的精算师", en: "Born in Greenwich, Connecticut; his father was an insurance actuary"}
+      - {when: "1999–2003", kind: study, zh: "普林斯顿大学经济系毕业，获文学学士学位", en: "Studied economics at Princeton University; Bachelor of Arts"}
       - {when: "2003–2005", zh: "纽约联邦储备银行研究部分析员", en: "Analyst in the research department of the Federal Reserve Bank of New York"}
       - {when: "2005–2007", zh: "宾夕法尼亚大学沃顿商学院毕业，获工商管理硕士学位", en: "Wharton School of the University of Pennsylvania; Master of Business Administration"}
       - {when: "2007–2024", zh: "纽约的哈特菲尔德–默瑟投资银行债券交易员、固定收益部主管、合伙人", en: "Bond trader, head of fixed income and partner at Hatfield Mercer, a New York investment bank"}
       - {when: "2025–2048", zh: "创办安斯沃思资本管理公司，任首席执行官和首席投资官，以国债和利率交易为主", en: "Founded Lamb Capital Management and was its chief executive and chief investment officer, trading mainly Treasuries and interest rates"}
       - {when: "2047–2048", zh: "阿什科姆竞选团队全国财务主席", en: "National finance chairman of the Ashcombe campaign"}
-      - {when: "2049.01–今", zh: "财政部长", en: "Secretary of the Treasury"}
+      - {when: "2049.01–今", kind: post, body: country:US, zh: "财政部长", en: "Secretary of the Treasury"}
     party: {zh: "共和党（2004 年登记）", en: "Republican Party (registered 2004)"}
     notes:
       zh: "安德鲁·兰姆是华尔街出身的债券交易员，在一家投资银行做了十七年，后来自己创办对冲基金，管理的资产一度超过四百亿美元。他在 2048 年的选举中替阿什科姆筹款，就任财政部长前按规定把基金股份放进盲目信托。他主张压缩财政赤字和延长国债期限，在国会听证时常常不看稿子报出利率曲线上的数字。他年轻时在纽约联储做过两年分析员，至今把当年的工作证挂在办公室里。周末他在康涅狄格海边开帆船。"
@@ -125,15 +125,15 @@ cards:
     posts:
       - {body: mil_7gsnm5, zh: "国防部长", en: "Secretary of Defense", since: "2049.01"}
     career:
-      - {when: "1987.09", zh: "生于科罗拉多州科罗拉多斯普林斯，父亲是美国空军的飞机维修军士", en: "Born in Colorado Springs, Colorado; her father was a US Air Force aircraft maintenance sergeant"}
-      - {when: "2005–2009", zh: "美国空军学院航空工程专业毕业，获理学学士学位，授空军少尉", en: "Studied aeronautical engineering at the US Air Force Academy; Bachelor of Science; commissioned second lieutenant"}
+      - {when: "1987.09", kind: born, zh: "生于科罗拉多州科罗拉多斯普林斯，父亲是美国空军的飞机维修军士", en: "Born in Colorado Springs, Colorado; her father was a US Air Force aircraft maintenance sergeant"}
+      - {when: "2005–2009", kind: study, zh: "美国空军学院航空工程专业毕业，获理学学士学位，授空军少尉", en: "Studied aeronautical engineering at the US Air Force Academy; Bachelor of Science; commissioned second lieutenant"}
       - {when: "2009–2020", zh: "飞行训练后任美国空军第 12 空运联队第 4 空运中队运输机飞行员、飞行教官，参加过多次海外空运任务", en: "After flight training, transport pilot and instructor in the 4th Airlift Squadron of the 12th Airlift Wing, US Air Force, flying many overseas airlift missions"}
       - {when: "2020–2021", zh: "美国空军指挥与参谋学院毕业", en: "Graduated from the US Air Force's Air Command and Staff College"}
       - {when: "2021–2032", zh: "第 12 空运联队第 4 空运中队中队长、联队副联队长，后任美国空军空军机动司令部作战计划处处长", en: "Commander of the 4th Airlift Squadron and vice-commander of the 12th Airlift Wing, then chief of operational planning at Air Mobility Command"}
       - {when: "2032–2038", zh: "空军第 12 空运联队联队长，晋升准将；后任空军部采购副助理部长帮办", en: "Commander of the 12th Airlift Wing, promoted brigadier general; then deputy assistant secretary for acquisition in the Department of the Air Force"}
       - {when: "2038–2044", zh: "美国运输司令部副司令、参谋长联席会议联合参谋部后勤部部长，晋升中将，2044 年退役", en: "Deputy Commander of US Transportation Command and Director for Logistics on the Joint Staff; promoted lieutenant general; retired 2044"}
       - {when: "2044–2048", zh: "航空航天公司董事，在乔治·华盛顿大学讲授国防采购", en: "Director of aerospace companies; taught defence acquisition at George Washington University"}
-      - {when: "2049.01–今", zh: "国防部长，国会为她通过退役军人任职年限的豁免", en: "Secretary of Defense, after Congress passed a waiver of the waiting period for retired officers"}
+      - {when: "2049.01–今", kind: post, body: mil_7gsnm5, zh: "国防部长，国会为她通过退役军人任职年限的豁免", en: "Secretary of Defense, after Congress passed a waiver of the waiting period for retired officers"}
     party: {zh: "无党派（军人出身，未登记政党）", en: "Non-partisan (a former officer, registered with no party)"}
     notes:
       zh: "安杰拉·豪厄尔是空军军士的女儿，在空军学院学航空工程，此后三十五年都在空运和后勤系统：开过运输机，带过空运联队，管过采购，最后在联合参谋部当后勤部部长，以中将军衔退役。她退役不满七年，国会为她的任命专门通过了豁免，参议院以较多票数确认。她主张把军费更多投到运输、弹药储备和船厂，同时削减重复的指挥机构。她说话直接，常把「先算油料」挂在嘴上，周末还开一架老式单引擎飞机。"
@@ -154,15 +154,15 @@ cards:
     posts:
       - {body: country:US, zh: "司法部长（联邦总检察长）", en: "Attorney General (head of the Department of Justice)", since: "2049.02"}
     career:
-      - {when: "1988.02", zh: "生于伊利诺伊州芝加哥，父亲是芝加哥警察局的警长", en: "Born in Chicago, Illinois; her father was a sergeant in the Chicago Police Department"}
-      - {when: "2006–2010", zh: "圣母大学政治学系毕业，获文学学士学位", en: "Studied political science at the University of Notre Dame; Bachelor of Arts"}
-      - {when: "2010–2013", zh: "芝加哥大学法学院毕业，获法律博士学位", en: "University of Chicago Law School; Juris Doctor"}
+      - {when: "1988.02", kind: born, zh: "生于伊利诺伊州芝加哥，父亲是芝加哥警察局的警长", en: "Born in Chicago, Illinois; her father was a sergeant in the Chicago Police Department"}
+      - {when: "2006–2010", kind: study, zh: "圣母大学政治学系毕业，获文学学士学位", en: "Studied political science at the University of Notre Dame; Bachelor of Arts"}
+      - {when: "2010–2013", kind: study, zh: "芝加哥大学法学院毕业，获法律博士学位", en: "University of Chicago Law School; Juris Doctor"}
       - {when: "2013–2015", zh: "联邦第七巡回上诉法院法官助理", en: "Law clerk at the US Court of Appeals for the Seventh Circuit"}
       - {when: "2015–2027", zh: "伊利诺伊北区联邦检察官办公室助理检察官，后任刑事部有组织犯罪组组长", en: "Assistant US Attorney for the Northern District of Illinois, later head of the organised crime section of its criminal division"}
       - {when: "2027–2033", zh: "伊利诺伊北区联邦检察官", en: "US Attorney for the Northern District of Illinois"}
       - {when: "2033–2049", zh: "芝加哥的卡尼与霍尔特律师事务所合伙人、白领犯罪与调查部主管", en: "Partner and head of white-collar crime and investigations at Kearney & Holt in Chicago"}
       - {when: "2048", zh: "阿什科姆竞选团队法律顾问", en: "Counsel to the Ashcombe campaign"}
-      - {when: "2049.02–今", zh: "司法部长（联邦总检察长）", en: "Attorney General"}
+      - {when: "2049.02–今", kind: post, body: country:US, zh: "司法部长（联邦总检察长）", en: "Attorney General"}
     party: {zh: "共和党（2014 年登记）", en: "Republican Party (registered 2014)"}
     notes:
       zh: "伊莫金·加拉格尔是芝加哥警长的女儿，做了将近二十年联邦检察官，专办有组织犯罪和地方官员的贪污案，后来在律所带白领犯罪团队。她 2049 年 2 月就任司法部长，参议院确认时以 54 票对 46 票通过。她在任上把联邦检察官办公室的人手优先投向芬太尼走私和网络诈骗。她讲究程序，起诉书要亲自过目，下属说她改起文件来比法官还严。她每年在芝加哥马拉松的终点给跑步的警察家属发水。"
@@ -181,14 +181,14 @@ cards:
     posts:
       - {body: country:US, zh: "内政部长", en: "Secretary of the Interior", since: "2049.01"}
     career:
-      - {when: "1984.07", zh: "生于蒙大拿州比林斯，家里在黄石河谷经营牧场", en: "Born in Billings, Montana, to a family ranching in the Yellowstone valley"}
-      - {when: "2002–2006", zh: "蒙大拿州立大学草地科学专业毕业，获理学学士学位", en: "Studied range science at Montana State University; Bachelor of Science"}
+      - {when: "1984.07", kind: born, zh: "生于蒙大拿州比林斯，家里在黄石河谷经营牧场", en: "Born in Billings, Montana, to a family ranching in the Yellowstone valley"}
+      - {when: "2002–2006", kind: study, zh: "蒙大拿州立大学草地科学专业毕业，获理学学士学位", en: "Studied range science at Montana State University; Bachelor of Science"}
       - {when: "2006–2018", zh: "回家经营牧场，兼任县牧草保护区委员会委员", en: "Ran the family ranch and sat on the county grazing district board"}
       - {when: "2019–2026", zh: "蒙大拿州众议院议员，州众议院自然资源委员会主席", en: "Member of the Montana House of Representatives; chaired its Natural Resources Committee"}
       - {when: "2027–2036", zh: "蒙大拿州畜牧者协会会长，代表牧场主同联邦土地管理局谈判放牧许可", en: "President of the Montana Stockgrowers' Association, negotiating grazing permits with the Bureau of Land Management for ranchers"}
       - {when: "2037.01–2045.01", zh: "蒙大拿州州长，连任一次", en: "Governor of Montana for two terms"}
       - {when: "2045–2048", zh: "回到牧场，兼任西部各州州长协会的土地政策顾问", en: "Returned to the ranch; adviser on land policy to the Western Governors' Association"}
-      - {when: "2049.01–今", zh: "内政部长", en: "Secretary of the Interior"}
+      - {when: "2049.01–今", kind: post, body: country:US, zh: "内政部长", en: "Secretary of the Interior"}
     party: {zh: "共和党（2004 年登记）", en: "Republican Party (registered 2004)"}
     notes:
       zh: "马尔科姆·埃默里希是蒙大拿的牧场主，干了十几年牧场后进州议会，又当了九年畜牧者协会会长，同联邦土地管理局为放牧许可打过多年交道。他当了两届蒙大拿州州长，任内扩大了州属林地的间伐和防火工程。2049 年任内政部长后，他主张向牧场、矿业和能源开放更多联邦土地，同时增加国家公园的维修拨款，两方面都受到批评。他戴一顶旧牛仔帽进办公室，内政部大楼的人说那顶帽子比他的副部长还常出现在会议照片里。"
@@ -205,13 +205,13 @@ cards:
     posts:
       - {body: country:US, zh: "农业部长", en: "Secretary of Agriculture", since: "2049.01"}
     career:
-      - {when: "1979.04", zh: "生于艾奥瓦州埃姆斯附近的农场，家里种玉米和大豆、养猪", en: "Born on a farm near Ames, Iowa, where the family grew corn and soybeans and raised hogs"}
-      - {when: "1997–2001", zh: "艾奥瓦州立大学农学系毕业，获理学学士学位", en: "Studied agronomy at Iowa State University; Bachelor of Science"}
+      - {when: "1979.04", kind: born, zh: "生于艾奥瓦州埃姆斯附近的农场，家里种玉米和大豆、养猪", en: "Born on a farm near Ames, Iowa, where the family grew corn and soybeans and raised hogs"}
+      - {when: "1997–2001", kind: study, zh: "艾奥瓦州立大学农学系毕业，获理学学士学位", en: "Studied agronomy at Iowa State University; Bachelor of Science"}
       - {when: "2001–2038", zh: "回乡务农，把家里的农场扩大到约一千二百公顷，兼任县农场局主席和乡村电力合作社理事", en: "Farmed at home, growing the family farm to about 1,200 hectares; chairman of the county Farm Bureau and director of the rural electric co-operative"}
       - {when: "2030–2038", zh: "艾奥瓦州农场局联合会主席", en: "President of the Iowa Farm Bureau Federation"}
       - {when: "2039–2047", zh: "美国国会众议员（艾奥瓦州第 4 选区），众议院农业委员会委员，2043 年起任该委员会大宗商品小组委员会首席委员", en: "US Representative for Iowa's 4th district; member of the House Agriculture Committee, ranking member of its commodities subcommittee from 2043"}
       - {when: "2047–2048", zh: "不再竞选连任，回到农场，任艾奥瓦州立大学农业政策中心顾问委员会主席", en: "Did not run again and went back to the farm; chaired the advisory board of the agricultural policy centre at Iowa State University"}
-      - {when: "2049.01–今", zh: "农业部长", en: "Secretary of Agriculture"}
+      - {when: "2049.01–今", kind: post, body: country:US, zh: "农业部长", en: "Secretary of Agriculture"}
     party: {zh: "共和党（2000 年登记）", en: "Republican Party (registered 2000)"}
     notes:
       zh: "埃里克·肯特是本届内阁年纪最大的成员，种了将近四十年地，从县农场局一路做到艾奥瓦州农场局联合会主席，六十岁才进国会。他在众议院农业委员会坐了八年，参与起草了两部农业法案。任农业部长后，他着力扩大农产品出口，包括向拉诺瓦的盟约同盟各国卖粮和化肥，同时为受干旱影响的中西部农户争取补贴。他至今每年春天回家看播种，办公室的窗台上摆着一罐自家地里的土。"
@@ -228,14 +228,14 @@ cards:
     posts:
       - {body: country:US, zh: "商务部长", en: "Secretary of Commerce", since: "2049.02"}
     career:
-      - {when: "1994.08", zh: "生于加利福尼亚自治州的[[div_35n7cb]]，父母都是半导体厂的工程师，十二岁随家迁到得克萨斯州奥斯汀", en: "Born in [[div_35n7cb]] in the California Autonomous State to two semiconductor engineers; moved with them to Austin, Texas, at twelve"}
-      - {when: "2012–2016", zh: "麻省理工学院电气工程与计算机科学系毕业，获理学学士学位", en: "Studied electrical engineering and computer science at the Massachusetts Institute of Technology; Bachelor of Science"}
+      - {when: "1994.08", kind: born, zh: "生于加利福尼亚自治州的[[div_35n7cb]]，父母都是半导体厂的工程师，十二岁随家迁到得克萨斯州奥斯汀", en: "Born in [[div_35n7cb]] in the California Autonomous State to two semiconductor engineers; moved with them to Austin, Texas, at twelve"}
+      - {when: "2012–2016", kind: study, zh: "麻省理工学院电气工程与计算机科学系毕业，获理学学士学位", en: "Studied electrical engineering and computer science at the Massachusetts Institute of Technology; Bachelor of Science"}
       - {when: "2016–2019", zh: "奥斯汀的派恩克雷斯特半导体公司芯片设计工程师", en: "Chip design engineer at Pinecrest Semiconductor in Austin"}
       - {when: "2019–2021", zh: "哈佛商学院毕业，获工商管理硕士学位", en: "Harvard Business School; Master of Business Administration"}
       - {when: "2021–2036", zh: "派恩克雷斯特半导体公司产品经理、晶圆厂运营副总裁、首席运营官", en: "Product manager, vice-president for fab operations and chief operating officer of Pinecrest Semiconductor"}
       - {when: "2036–2048", zh: "达拉斯的物流软件公司路网科技首席执行官，带公司上市", en: "Chief executive of Routegrid, a Dallas logistics software company, which she took public"}
       - {when: "2045–2048", zh: "得克萨斯州州长经济发展顾问委员会委员", en: "Member of the Texas Governor's economic development advisory council"}
-      - {when: "2049.02–今", zh: "商务部长", en: "Secretary of Commerce"}
+      - {when: "2049.02–今", kind: post, body: country:US, zh: "商务部长", en: "Secretary of Commerce"}
     party: {zh: "共和党（2040 年登记，此前是独立选民）", en: "Republican Party (registered 2040; earlier an independent)"}
     notes:
       zh: "丽贝卡·梅里尔生在加利福尼亚自治州，父母是半导体工程师，十二岁随家搬到得克萨斯。她学电气工程出身，在一家奥斯汀的芯片公司从设计工程师做到首席运营官，后来执掌一家物流软件公司十二年。她是内阁里唯一的科技企业高管，主管出口管制和芯片补贴，主张把晶圆厂和封装厂留在本土，对向中国出口先进芯片持严格立场。她和加州科技界的人打交道多，但自称「早就是得克萨斯人了」。她业余跑超级马拉松。"
@@ -252,13 +252,13 @@ cards:
     posts:
       - {body: country:US, zh: "劳工部长", en: "Secretary of Labor", since: "2049.03"}
     career:
-      - {when: "1986.12", zh: "生于宾夕法尼亚州匹兹堡，父亲是钢铁厂的轧钢工", en: "Born in Pittsburgh, Pennsylvania; her father was a steel mill roller"}
-      - {when: "2004–2008", zh: "宾夕法尼亚州立大学劳资关系专业毕业，获理学学士学位", en: "Studied labour and employment relations at Penn State; Bachelor of Science"}
+      - {when: "1986.12", kind: born, zh: "生于宾夕法尼亚州匹兹堡，父亲是钢铁厂的轧钢工", en: "Born in Pittsburgh, Pennsylvania; her father was a steel mill roller"}
+      - {when: "2004–2008", kind: study, zh: "宾夕法尼亚州立大学劳资关系专业毕业，获理学学士学位", en: "Studied labour and employment relations at Penn State; Bachelor of Science"}
       - {when: "2008–2025", zh: "西宾夕法尼亚建筑行业工会理事会组织员、谈判代表、学徒培训项目主任", en: "Organiser, negotiator and director of apprenticeships for the Western Pennsylvania Building Trades Council"}
       - {when: "2025–2034", zh: "西宾夕法尼亚建筑行业工会理事会执行主席", en: "Executive president of the Western Pennsylvania Building Trades Council"}
       - {when: "2035–2039", zh: "宾夕法尼亚州劳工与工业厅厅长", en: "Pennsylvania Secretary of Labor and Industry"}
       - {when: "2041–2049.01", zh: "美国国会众议员（宾夕法尼亚州第 14 选区），众议院教育与劳工委员会委员", en: "US Representative for Pennsylvania's 14th district; member of the House Education and the Workforce Committee"}
-      - {when: "2049.03–今", zh: "劳工部长，参议院以 61 票确认，有十余名民主党参议员投赞成票", en: "Secretary of Labor, confirmed by the Senate with 61 votes, more than ten of them Democratic"}
+      - {when: "2049.03–今", kind: post, body: country:US, zh: "劳工部长，参议院以 61 票确认，有十余名民主党参议员投赞成票", en: "Secretary of Labor, confirmed by the Senate with 61 votes, more than ten of them Democratic"}
     party: {zh: "共和党（2039 年登记，此前是民主党人）", en: "Republican Party (registered 2039; earlier a Democrat)"}
     notes:
       zh: "乔丹·沃特斯是匹兹堡轧钢工的女儿，在建筑行业工会干了二十六年，从组织员做到理事会执行主席，主持过西宾夕法尼亚最大的学徒培训项目。她原是民主党人，当过一届州劳工与工业厅厅长，2039 年改登记为共和党，以工会支持的共和党人身份当选国会众议员。任劳工部长后她把重点放在学徒制、制造业回流和工地安全上，参议院确认时得到十余名民主党人的票。她说话带浓重的匹兹堡口音，办公桌上放着父亲的安全帽。"
@@ -275,15 +275,15 @@ cards:
     posts:
       - {body: country:US, zh: "卫生与公众服务部长", en: "Secretary of Health and Human Services", since: "2049.02"}
     career:
-      - {when: "1983.05", zh: "生于佐治亚州亚特兰大，父亲是邮递员，母亲是护理员", en: "Born in Atlanta, Georgia; his father was a mail carrier, his mother a nursing aide"}
-      - {when: "2001–2005", zh: "莫尔豪斯学院生物系毕业，获理学学士学位", en: "Studied biology at Morehouse College; Bachelor of Science"}
+      - {when: "1983.05", kind: born, zh: "生于佐治亚州亚特兰大，父亲是邮递员，母亲是护理员", en: "Born in Atlanta, Georgia; his father was a mail carrier, his mother a nursing aide"}
+      - {when: "2001–2005", kind: study, zh: "莫尔豪斯学院生物系毕业，获理学学士学位", en: "Studied biology at Morehouse College; Bachelor of Science"}
       - {when: "2005–2009", zh: "埃默里大学医学院毕业，获医学博士学位", en: "Emory University School of Medicine; Doctor of Medicine"}
       - {when: "2009–2014", zh: "格雷迪纪念医院内科住院医师、感染科专科医师", en: "Resident in internal medicine and fellow in infectious diseases at Grady Memorial Hospital"}
       - {when: "2014–2027", zh: "疾病控制与预防中心流行病情报官，后任国家传染病中心呼吸道疾病处处长", en: "Epidemic intelligence officer at the Centers for Disease Control and Prevention, later chief of the respiratory diseases branch of its infectious diseases centre"}
       - {when: "2027–2035", zh: "埃默里大学罗林斯公共卫生学院教授、流行病学系主任", en: "Professor and chair of epidemiology at the Rollins School of Public Health, Emory University"}
       - {when: "2035–2043", zh: "佐治亚州公共卫生厅厅长", en: "Commissioner of the Georgia Department of Public Health"}
       - {when: "2043–2049", zh: "亚特兰大的皮德蒙特山区医疗系统总裁兼首席执行官", en: "President and chief executive of the Piedmont Highlands health system in Atlanta"}
-      - {when: "2049.02–今", zh: "卫生与公众服务部长", en: "Secretary of Health and Human Services"}
+      - {when: "2049.02–今", kind: post, body: country:US, zh: "卫生与公众服务部长", en: "Secretary of Health and Human Services"}
     party: {zh: "共和党（2035 年登记）", en: "Republican Party (registered 2035)"}
     notes:
       zh: "德里克·马丁是亚特兰大邮递员的儿子，感染科医生出身，在疾病控制与预防中心做了十三年流行病调查，后来教书、当佐治亚州公共卫生厅厅长，再去管一个有十几家医院的医疗系统。他就任卫生与公众服务部长后主张降低处方药价格、扩充乡村医院的急诊，同时收紧医疗补助的资格审核，在两党都有批评者。他是本届内阁少有的医生，发言时喜欢先讲病例再讲政策。他在家乡的教会唱诗班唱男低音。"
@@ -302,14 +302,14 @@ cards:
     posts:
       - {body: country:US, zh: "住房和城市发展部长", en: "Secretary of Housing and Urban Development", since: "2049.02"}
     career:
-      - {when: "1991.01", zh: "生于威斯康星州密尔沃基，父亲是酿酒厂的会计，母亲做房屋中介", en: "Born in Milwaukee, Wisconsin; her father was a brewery accountant, her mother an estate agent"}
-      - {when: "2009–2013", zh: "威斯康星大学麦迪逊分校城市与区域规划专业毕业，获文学学士学位", en: "Studied urban and regional planning at the University of Wisconsin–Madison; Bachelor of Arts"}
+      - {when: "1991.01", kind: born, zh: "生于威斯康星州密尔沃基，父亲是酿酒厂的会计，母亲做房屋中介", en: "Born in Milwaukee, Wisconsin; her father was a brewery accountant, her mother an estate agent"}
+      - {when: "2009–2013", kind: study, zh: "威斯康星大学麦迪逊分校城市与区域规划专业毕业，获文学学士学位", en: "Studied urban and regional planning at the University of Wisconsin–Madison; Bachelor of Arts"}
       - {when: "2013–2019", zh: "密尔沃基市城市发展局规划师", en: "Planner at the Milwaukee Department of City Development"}
       - {when: "2019–2021", zh: "西北大学凯洛格管理学院毕业，获工商管理硕士学位", en: "Kellogg School of Management, Northwestern University; Master of Business Administration"}
       - {when: "2021–2034", zh: "创办布兰特–科尔房地产开发公司，在威斯康星和明尼苏达开发中低收入住房和旧厂房改造项目", en: "Founded Brandt Kohl Development, building low- and middle-income housing and converting old factories in Wisconsin and Minnesota"}
       - {when: "2035–2043", zh: "威斯康星州住房与经济发展局执行主任", en: "Executive director of the Wisconsin Housing and Economic Development Authority"}
       - {when: "2043–2048", zh: "回到布兰特–科尔公司任董事长，兼任全国住房建筑商协会理事", en: "Chairman of Brandt Kohl Development again; director of the National Association of Home Builders"}
-      - {when: "2049.02–今", zh: "住房和城市发展部长", en: "Secretary of Housing and Urban Development"}
+      - {when: "2049.02–今", kind: post, body: country:US, zh: "住房和城市发展部长", en: "Secretary of Housing and Urban Development"}
     party: {zh: "共和党（2016 年登记）", en: "Republican Party (registered 2016)"}
     notes:
       zh: "罗莎琳德·布兰特当过城市规划师，后来自己开发房地产，专做中低收入住房和旧厂房改造，在密尔沃基把几座废弃的酿酒厂改成了公寓。她管过八年威斯康星州的住房与经济发展局。任住房和城市发展部长后，她主张放宽地方的分区限制、加快审批来增加住房供给，同时削减部分公共住房的直接拨款，城市市长们对后者批评很多。她随身带一把卷尺，视察工地时常亲自量房间的面积。"
@@ -326,14 +326,14 @@ cards:
     posts:
       - {body: country:US, zh: "交通部长", en: "Secretary of Transportation", since: "2049.02"}
     career:
-      - {when: "1996.06", zh: "生于得克萨斯州达拉斯，父亲是卡车司机，母亲是墨西哥裔的学校食堂主管", en: "Born in Dallas, Texas; her father was a truck driver, her Mexican-American mother ran a school canteen"}
-      - {when: "2014–2018", zh: "得克萨斯农工大学土木工程系毕业，获理学学士学位，后在职读完硕士", en: "Studied civil engineering at Texas A&M University; Bachelor of Science, later a master's degree while working"}
+      - {when: "1996.06", kind: born, zh: "生于得克萨斯州达拉斯，父亲是卡车司机，母亲是墨西哥裔的学校食堂主管", en: "Born in Dallas, Texas; her father was a truck driver, her Mexican-American mother ran a school canteen"}
+      - {when: "2014–2018", kind: study, zh: "得克萨斯农工大学土木工程系毕业，获理学学士学位，后在职读完硕士", en: "Studied civil engineering at Texas A&M University; Bachelor of Science, later a master's degree while working"}
       - {when: "2018–2030", zh: "得克萨斯州交通厅达拉斯区工程师、桥梁设计科科长", en: "Engineer and head of bridge design in the Dallas district of the Texas Department of Transportation"}
       - {when: "2030–2036", zh: "得克萨斯州交通厅达拉斯区总工程师，主持州际公路立交改建工程", en: "District engineer of the Dallas district of the Texas Department of Transportation, in charge of rebuilding interstate interchanges"}
       - {when: "2036–2039", zh: "得克萨斯州交通厅副执行主任", en: "Deputy executive director of the Texas Department of Transportation"}
       - {when: "2039–2045", zh: "得克萨斯州交通厅执行主任", en: "Executive director of the Texas Department of Transportation"}
       - {when: "2045–2049", zh: "达拉斯–沃思堡国际机场首席执行官", en: "Chief executive of Dallas Fort Worth International Airport"}
-      - {when: "2049.02–今", zh: "交通部长", en: "Secretary of Transportation"}
+      - {when: "2049.02–今", kind: post, body: country:US, zh: "交通部长", en: "Secretary of Transportation"}
     party: {zh: "无党派（技术官员出身，登记为独立选民）", en: "Non-partisan (a career engineer, registered as an independent voter)"}
     notes:
       zh: "劳拉·詹宁斯是卡车司机的女儿，土木工程师出身，在得克萨斯州交通厅干了二十七年，从桥梁设计做到执行主任，之后管理达拉斯–沃思堡国际机场。她是本届内阁最年轻的成员之一，也是两名不属任何政党的部长之一。任交通部长后，她主持空中交通管制系统的更新和州际公路桥梁的维修计划，对卡车自动驾驶的推广持审慎态度。她能用西班牙语接受采访，每次空难或重大事故都亲自到现场。"
@@ -352,14 +352,14 @@ cards:
     posts:
       - {body: country:US, zh: "能源部长", en: "Secretary of Energy", since: "2049.02"}
     career:
-      - {when: "1980.10", zh: "生于俄克拉何马州塔尔萨，父亲是油田的钻井队长", en: "Born in Tulsa, Oklahoma; his father was an oilfield drilling foreman"}
-      - {when: "1998–2002", zh: "塔尔萨大学石油工程系毕业，获理学学士学位", en: "Studied petroleum engineering at the University of Tulsa; Bachelor of Science"}
+      - {when: "1980.10", kind: born, zh: "生于俄克拉何马州塔尔萨，父亲是油田的钻井队长", en: "Born in Tulsa, Oklahoma; his father was an oilfield drilling foreman"}
+      - {when: "1998–2002", kind: study, zh: "塔尔萨大学石油工程系毕业，获理学学士学位", en: "Studied petroleum engineering at the University of Tulsa; Bachelor of Science"}
       - {when: "2002–2021", zh: "红叉能源公司油藏工程师、二叠纪盆地作业区经理", en: "Reservoir engineer and Permian Basin operations manager at Red Fork Energy"}
       - {when: "2021–2024", zh: "红叉能源公司努西拉海上油田项目总经理，常驻努西拉", en: "General manager of Red Fork Energy's offshore oilfield project in Nusira, based there"}
       - {when: "2024–2029", zh: "红叉能源公司国际业务高级副总裁", en: "Senior vice-president for international operations at Red Fork Energy"}
       - {when: "2029–2042", zh: "红叉能源公司总裁兼首席执行官", en: "President and chief executive of Red Fork Energy"}
       - {when: "2043–2049", zh: "当选俄克拉何马州公司委员会委员，主管油气和电力监管", en: "Elected member of the Oklahoma Corporation Commission, regulating oil, gas and electricity"}
-      - {when: "2049.02–今", zh: "能源部长", en: "Secretary of Energy"}
+      - {when: "2049.02–今", kind: post, body: country:US, zh: "能源部长", en: "Secretary of Energy"}
     party: {zh: "共和党（2002 年登记）", en: "Republican Party (registered 2002)"}
     notes:
       zh: "伯纳德·菲茨杰拉德是塔尔萨钻井队长的儿子，石油工程师出身，在一家中型石油公司干了四十年，2020 年代初常驻拉诺瓦的努西拉管海上油田，后来当了十三年首席执行官。卸任后他当选俄克拉何马州公司委员会委员，管油气和电力监管。任能源部长后，他主张扩大油气开采和核电，延长老核电站的寿命，同时管着部里的国家实验室和核武器库存。他至今记得努西拉港口的潮汐表，偶尔在会上用石油工人的行话。"
@@ -376,15 +376,15 @@ cards:
     posts:
       - {body: country:US, zh: "教育部长", en: "Secretary of Education", since: "2049.02"}
     career:
-      - {when: "1992.04", zh: "生于田纳西州纳什维尔，父亲是乡村音乐唱片公司的录音师，母亲是中学英语教师", en: "Born in Nashville, Tennessee; her father was a sound engineer for a country music label, her mother a secondary-school English teacher"}
-      - {when: "2010–2014", zh: "田纳西大学诺克斯维尔分校英语教育专业毕业，获理学学士学位", en: "Studied English education at the University of Tennessee, Knoxville; Bachelor of Science"}
+      - {when: "1992.04", kind: born, zh: "生于田纳西州纳什维尔，父亲是乡村音乐唱片公司的录音师，母亲是中学英语教师", en: "Born in Nashville, Tennessee; her father was a sound engineer for a country music label, her mother a secondary-school English teacher"}
+      - {when: "2010–2014", kind: study, zh: "田纳西大学诺克斯维尔分校英语教育专业毕业，获理学学士学位", en: "Studied English education at the University of Tennessee, Knoxville; Bachelor of Science"}
       - {when: "2014–2023", zh: "纳什维尔一所公立中学英语教师、教研组长", en: "English teacher and head of department at a public high school in Nashville"}
       - {when: "2023–2028", zh: "在职读完范德比尔特大学皮博迪教育学院教育领导学博士", en: "Doctorate in educational leadership at Peabody College, Vanderbilt University, while working"}
       - {when: "2028–2034", zh: "纳什维尔都会区公立学校系统中学校长、学区副总监", en: "High school principal and deputy superintendent in Metro Nashville Public Schools"}
       - {when: "2034–2039", zh: "田纳西州默弗里斯伯勒学区总监", en: "Superintendent of the Murfreesboro school district, Tennessee"}
       - {when: "2039–2045", zh: "田纳西州教育厅厅长，推行教师绩效评估和州内特许学校扩建", en: "Commissioner of the Tennessee Department of Education, introducing teacher evaluations and more charter schools"}
       - {when: "2045–2049", zh: "坎伯兰河谷州立大学校长", en: "President of Cumberland Valley State University"}
-      - {when: "2049.02–今", zh: "教育部长", en: "Secretary of Education"}
+      - {when: "2049.02–今", kind: post, body: country:US, zh: "教育部长", en: "Secretary of Education"}
     party: {zh: "共和党（2014 年登记）", en: "Republican Party (registered 2014)"}
     notes:
       zh: "萨曼莎·乔治在纳什维尔的公立中学教了九年英语，之后当校长、学区总监，又做了六年田纳西州教育厅厅长，再去一所州立大学当校长。她就任教育部长时，总统要求把联邦教育部的大部分职能下放给各州，她主持了助学贷款业务移交财政部和若干补助项目合并为整笔拨款的方案，教师工会强烈反对。她仍自称「英语老师」，每学期挑一所学校去上一节课，讲的总是同一首狄金森的诗。"
@@ -404,15 +404,15 @@ cards:
     posts:
       - {body: country:US, zh: "退伍军人事务部长", en: "Secretary of Veterans Affairs", since: "2049.02"}
     career:
-      - {when: "1989.11", zh: "生于得克萨斯州圣安东尼奥，父亲是美国陆军军医部队的士官", en: "Born in San Antonio, Texas; her father was a non-commissioned officer in the US Army Medical Department"}
-      - {when: "2007–2011", zh: "美国陆军军官学校毕业，获理学学士学位，授陆军少尉", en: "US Military Academy at West Point; Bachelor of Science; commissioned second lieutenant"}
+      - {when: "1989.11", kind: born, zh: "生于得克萨斯州圣安东尼奥，父亲是美国陆军军医部队的士官", en: "Born in San Antonio, Texas; her father was a non-commissioned officer in the US Army Medical Department"}
+      - {when: "2007–2011", kind: study, zh: "美国陆军军官学校毕业，获理学学士学位，授陆军少尉", en: "US Military Academy at West Point; Bachelor of Science; commissioned second lieutenant"}
       - {when: "2011–2022", zh: "美国陆军第 3 步兵师第 2 旅第 26 支援营医疗连排长、连长，后任师医务处参谋", en: "Platoon leader and commander of the medical company of the 26th Support Battalion, 2nd Brigade, 3rd Infantry Division, US Army, then a staff officer in the division surgeon's office"}
       - {when: "2022–2024", zh: "美国陆军指挥与参谋学院毕业，在职获得医疗管理硕士学位", en: "Graduated from the US Army Command and General Staff College; master's degree in health administration"}
       - {when: "2024–2034", zh: "陆军第 3 步兵师第 26 支援营营长，两度随部队海外部署，后任第 1 医疗旅旅长", en: "Commander of the 26th Support Battalion, 3rd Infantry Division, with two overseas deployments, then commander of the 1st Medical Brigade"}
       - {when: "2034–2039", zh: "美国陆军医疗司令部参谋长，晋升准将；后任布鲁克陆军医疗中心司令", en: "Chief of staff of US Army Medical Command, promoted brigadier general; then commander of Brooke Army Medical Center"}
       - {when: "2039–2043", zh: "陆军医疗司令部副司令，晋升少将，2043 年退役", en: "Deputy commander of Army Medical Command, promoted major general; retired 2043"}
       - {when: "2043–2049", zh: "创办「回家之路」退伍军人基金会，帮助伤残退伍军人就业和戒除药物依赖", en: "Founded the Road Home Veterans Foundation, helping disabled veterans find work and overcome drug dependence"}
-      - {when: "2049.02–今", zh: "退伍军人事务部长", en: "Secretary of Veterans Affairs"}
+      - {when: "2049.02–今", kind: post, body: country:US, zh: "退伍军人事务部长", en: "Secretary of Veterans Affairs"}
     party: {zh: "无党派（军人出身，2043 年起登记为共和党选民）", en: "Non-partisan in office (a former officer, registered Republican since 2043)"}
     notes:
       zh: "埃普丽尔·布鲁尔是陆军军医士官的女儿，西点军校毕业后在陆军医疗系统干了三十二年，带过支援营和医疗旅，两度随部队海外部署，最后任陆军医疗司令部副司令，以少将军衔退役。退役后她创办基金会，帮伤残退伍军人找工作、戒除止痛药依赖。任退伍军人事务部长后，她把缩短退伍军人医院的候诊时间作为首要目标，每个月公布各地医院的候诊天数。她在部里的走廊上挂了一块牌子，写着当天全国候诊最久的那家医院的名字。"
@@ -432,14 +432,14 @@ cards:
     posts:
       - {body: country:US, zh: "国土安全部长", en: "Secretary of Homeland Security", since: "2049.01"}
     career:
-      - {when: "1984.01", zh: "生于得克萨斯州埃尔帕索，父亲是铁路公司的调度员", en: "Born in El Paso, Texas; his father was a railway dispatcher"}
-      - {when: "2002–2006", zh: "得克萨斯大学埃尔帕索分校刑事司法专业毕业，获文学学士学位", en: "Studied criminal justice at the University of Texas at El Paso; Bachelor of Arts"}
+      - {when: "1984.01", kind: born, zh: "生于得克萨斯州埃尔帕索，父亲是铁路公司的调度员", en: "Born in El Paso, Texas; his father was a railway dispatcher"}
+      - {when: "2002–2006", kind: study, zh: "得克萨斯大学埃尔帕索分校刑事司法专业毕业，获文学学士学位", en: "Studied criminal justice at the University of Texas at El Paso; Bachelor of Arts"}
       - {when: "2007–2022", zh: "边境巡逻队埃尔帕索区巡逻员、监督巡逻员、站长", en: "Agent, supervisory agent and station chief in the El Paso sector of the Border Patrol"}
       - {when: "2022–2032", zh: "边境巡逻队总部行动处副处长，后任图森区副区长、拉雷多区区长", en: "Deputy head of operations at Border Patrol headquarters, then deputy chief of the Tucson sector and chief of the Laredo sector"}
       - {when: "2032–2039", zh: "海关与边境保护局边境巡逻队副总长", en: "Deputy Chief of the Border Patrol, Customs and Border Protection"}
       - {when: "2039–2043", zh: "海关与边境保护局边境巡逻队总长", en: "Chief of the Border Patrol, Customs and Border Protection"}
       - {when: "2043–2048", zh: "得克萨斯州州长办公室国土安全主任", en: "Director of homeland security in the office of the Governor of Texas"}
-      - {when: "2049.01–今", zh: "国土安全部长", en: "Secretary of Homeland Security"}
+      - {when: "2049.01–今", kind: post, body: country:US, zh: "国土安全部长", en: "Secretary of Homeland Security"}
     party: {zh: "共和党（2043 年登记）", en: "Republican Party (registered 2043)"}
     notes:
       zh: "哈罗德·萨瑟兰在埃尔帕索长大，二十三岁当边境巡逻员，在边境干了三十六年，从巡逻员一直做到边境巡逻队总长。退休后他在得克萨斯州州长办公室主管国土安全。他是本届政府边境政策的执行者，主持扩建边境屏障、增加遣返航班和拘留床位，受到移民权益团体和部分民主党议员的强烈批评，也有人指出他在任上增加了边境的搜救站。他说一口边境西班牙语，周末仍骑马去埃尔帕索郊外的旧巡逻路线。"
@@ -459,15 +459,15 @@ cards:
     posts:
       - {body: country:US, zh: "美国最高法院首席大法官", en: "Chief Justice of the United States", since: "2043.10"}
     career:
-      - {when: "1976.03", zh: "生于弗吉尼亚州里士满，父亲是州上诉法院的书记官", en: "Born in Richmond, Virginia; his father was clerk of the state court of appeals"}
-      - {when: "1994–1998", zh: "弗吉尼亚大学历史系毕业，获文学学士学位", en: "Studied history at the University of Virginia; Bachelor of Arts"}
+      - {when: "1976.03", kind: born, zh: "生于弗吉尼亚州里士满，父亲是州上诉法院的书记官", en: "Born in Richmond, Virginia; his father was clerk of the state court of appeals"}
+      - {when: "1994–1998", kind: study, zh: "弗吉尼亚大学历史系毕业，获文学学士学位", en: "Studied history at the University of Virginia; Bachelor of Arts"}
       - {when: "1998–2001", zh: "耶鲁大学法学院毕业，获法律博士学位，任《耶鲁法学杂志》编辑", en: "Yale Law School, Juris Doctor; editor of the Yale Law Journal"}
       - {when: "2001–2003", zh: "联邦第四巡回上诉法院法官助理、美国最高法院大法官助理", en: "Law clerk at the US Court of Appeals for the Fourth Circuit, then to a justice of the Supreme Court"}
       - {when: "2003–2009", zh: "司法部法律顾问办公室律师、副助理司法部长", en: "Attorney and Deputy Assistant Attorney General in the Office of Legal Counsel, Department of Justice"}
       - {when: "2009–2016", zh: "华盛顿的哈洛兰与皮克林律师事务所上诉业务合伙人，在最高法院出庭辩论二十余次", en: "Appellate partner at Halloran & Pickering in Washington; argued more than twenty cases before the Supreme Court"}
       - {when: "2016–2032", zh: "联邦第四巡回上诉法院法官", en: "Judge of the US Court of Appeals for the Fourth Circuit"}
       - {when: "2032.10–2043.10", zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
-      - {when: "2043.10–今", zh: "由总统提名、参议院确认，升任美国最高法院首席大法官", en: "Nominated by the President and confirmed by the Senate as Chief Justice of the United States"}
+      - {when: "2043.10–今", kind: post, body: country:US, zh: "由总统提名、参议院确认，升任美国最高法院首席大法官", en: "Nominated by the President and confirmed by the Senate as Chief Justice of the United States"}
     party: {zh: "无党派（联邦法官不参加政党活动）", en: "Non-partisan (federal judges take no part in party politics)"}
     notes:
       zh: "布拉德·巴特勒是里士满一位法院书记官的儿子，耶鲁法学院毕业后在司法部法律顾问办公室和华盛顿的律所做上诉律师，四十岁出任第四巡回上诉法院法官，在那里坐了十六年。2032 年他被提名为最高法院大法官，2043 年升任首席大法官，主持法庭已七年。他的判决书以短著称，常常只有对手的一半长；他主张法院只就必须裁决的问题作出裁决，在几宗涉及总统权力的案件中投了关键的一票。他收集弗吉尼亚的旧地图。"
@@ -484,14 +484,14 @@ cards:
     posts:
       - {body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court", since: "2023.10"}
     career:
-      - {when: "1973.07", zh: "生于纽约州纽约市布鲁克林，父亲开一家五金店", en: "Born in Brooklyn, New York City; her father kept a hardware store"}
-      - {when: "1991–1995", zh: "康奈尔大学政府系毕业，获文学学士学位", en: "Studied government at Cornell University; Bachelor of Arts"}
-      - {when: "1995–1998", zh: "哥伦比亚大学法学院毕业，获法律博士学位", en: "Columbia Law School; Juris Doctor"}
+      - {when: "1973.07", kind: born, zh: "生于纽约州纽约市布鲁克林，父亲开一家五金店", en: "Born in Brooklyn, New York City; her father kept a hardware store"}
+      - {when: "1991–1995", kind: study, zh: "康奈尔大学政府系毕业，获文学学士学位", en: "Studied government at Cornell University; Bachelor of Arts"}
+      - {when: "1995–1998", kind: study, zh: "哥伦比亚大学法学院毕业，获法律博士学位", en: "Columbia Law School; Juris Doctor"}
       - {when: "1998–2000", zh: "联邦纽约南区地区法院法官助理", en: "Law clerk at the US District Court for the Southern District of New York"}
       - {when: "2000–2011", zh: "纽约的民权律师事务所律师，后任纽约大学法学院教授，讲授宪法和劳动法", en: "Lawyer at a civil rights practice in New York, then professor at New York University School of Law, teaching constitutional and labour law"}
       - {when: "2011–2017", zh: "联邦纽约东区地区法院法官", en: "Judge of the US District Court for the Eastern District of New York"}
       - {when: "2017–2023", zh: "联邦第二巡回上诉法院法官", en: "Judge of the US Court of Appeals for the Second Circuit"}
-      - {when: "2023.10–今", zh: "美国最高法院大法官，现为资历最深的大法官", en: "Associate Justice of the Supreme Court, now the most senior associate justice"}
+      - {when: "2023.10–今", kind: post, body: country:US, zh: "美国最高法院大法官，现为资历最深的大法官", en: "Associate Justice of the Supreme Court, now the most senior associate justice"}
     party: {zh: "无党派（联邦法官不参加政党活动）", en: "Non-partisan (federal judges take no part in party politics)"}
     notes:
       zh: "卡罗尔·埃弗里特是布鲁克林五金店老板的女儿，做过民权律师和法学教授，三十八岁出任联邦地区法官，后升第二巡回上诉法院法官，2023 年起任最高法院大法官，是在任时间最长、年纪最大的大法官。她在法院的自由派一翼，写过多份关于劳工权利和投票权的反对意见，常在宣判时当庭朗读反对意见的摘要。她拒绝讨论退休的问题。她每天早上在最高法院地下的健身房锻炼，书记员们说她的平板支撑比他们都久。"
@@ -508,14 +508,14 @@ cards:
     posts:
       - {body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court", since: "2030.01"}
     career:
-      - {when: "1979.02", zh: "生于密苏里州圣路易斯，父亲是啤酒厂的工程师", en: "Born in St. Louis, Missouri; her father was an engineer at a brewery"}
-      - {when: "1997–2001", zh: "圣路易斯大学哲学系毕业，获文学学士学位", en: "Studied philosophy at Saint Louis University; Bachelor of Arts"}
-      - {when: "2001–2004", zh: "芝加哥大学法学院毕业，获法律博士学位", en: "University of Chicago Law School; Juris Doctor"}
+      - {when: "1979.02", kind: born, zh: "生于密苏里州圣路易斯，父亲是啤酒厂的工程师", en: "Born in St. Louis, Missouri; her father was an engineer at a brewery"}
+      - {when: "1997–2001", kind: study, zh: "圣路易斯大学哲学系毕业，获文学学士学位", en: "Studied philosophy at Saint Louis University; Bachelor of Arts"}
+      - {when: "2001–2004", kind: study, zh: "芝加哥大学法学院毕业，获法律博士学位", en: "University of Chicago Law School; Juris Doctor"}
       - {when: "2004–2006", zh: "联邦第八巡回上诉法院法官助理", en: "Law clerk at the US Court of Appeals for the Eighth Circuit"}
       - {when: "2006–2018", zh: "密苏里东区联邦助理检察官，后任刑事上诉组组长", en: "Assistant US Attorney for the Eastern District of Missouri, later head of its criminal appeals unit"}
       - {when: "2018–2023", zh: "密苏里州总检察长办公室首席副检察长，主管州政府的上诉诉讼", en: "Chief deputy in the office of the Missouri Attorney General, handling the state's appeals"}
       - {when: "2023–2030", zh: "联邦第八巡回上诉法院法官", en: "Judge of the US Court of Appeals for the Eighth Circuit"}
-      - {when: "2030.01–今", zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
+      - {when: "2030.01–今", kind: post, body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
     party: {zh: "无党派（联邦法官不参加政党活动）", en: "Non-partisan (federal judges take no part in party politics)"}
     notes:
       zh: "杰西卡·鲍恩学哲学出身，当了十二年联邦检察官，又在密苏里州总检察长办公室主管上诉，四十四岁出任第八巡回上诉法院法官，2030 年起任最高法院大法官。她是法院保守派中最讲求原意解释的一位，判决书里常引十八世纪的字典和制宪会议的记录。在刑事程序案件中她却常站在被告一边，坚持对搜查令和陪审团权利作严格解释。她业余在圣路易斯的天主教堂唱诗班唱女低音。"
@@ -532,14 +532,14 @@ cards:
     posts:
       - {body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court", since: "2034.08"}
     career:
-      - {when: "1982.10", zh: "生于密歇根州底特律附近的哈姆特拉姆克，父亲是汽车装配厂工人", en: "Born in Hamtramck, near Detroit, Michigan; her father worked on a car assembly line"}
-      - {when: "2000–2004", zh: "密歇根大学经济系毕业，获文学学士学位", en: "Studied economics at the University of Michigan; Bachelor of Arts"}
-      - {when: "2004–2007", zh: "密歇根大学法学院毕业，获法律博士学位", en: "University of Michigan Law School; Juris Doctor"}
+      - {when: "1982.10", kind: born, zh: "生于密歇根州底特律附近的哈姆特拉姆克，父亲是汽车装配厂工人", en: "Born in Hamtramck, near Detroit, Michigan; her father worked on a car assembly line"}
+      - {when: "2000–2004", kind: study, zh: "密歇根大学经济系毕业，获文学学士学位", en: "Studied economics at the University of Michigan; Bachelor of Arts"}
+      - {when: "2004–2007", kind: study, zh: "密歇根大学法学院毕业，获法律博士学位", en: "University of Michigan Law School; Juris Doctor"}
       - {when: "2007–2009", zh: "密歇根州最高法院法官助理", en: "Law clerk at the Michigan Supreme Court"}
       - {when: "2009–2021", zh: "底特律的格拉博夫斯基与霍尔布鲁克律师事务所律师、合伙人，主要办理破产重组和劳资合同案件", en: "Lawyer and partner at Grabowski & Holbrook in Detroit, mostly in bankruptcy reorganisation and labour contract cases"}
       - {when: "2021–2027", zh: "联邦密歇根东区地区法院法官", en: "Judge of the US District Court for the Eastern District of Michigan"}
       - {when: "2027–2034", zh: "联邦第六巡回上诉法院法官", en: "Judge of the US Court of Appeals for the Sixth Circuit"}
-      - {when: "2034.08–今", zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
+      - {when: "2034.08–今", kind: post, body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
     party: {zh: "无党派（联邦法官不参加政党活动）", en: "Non-partisan (federal judges take no part in party politics)"}
     notes:
       zh: "帕特里夏·科瓦尔斯基是底特律汽车工人的女儿，在律所办了十二年破产重组和劳资合同案件，后任联邦地区法官和第六巡回上诉法院法官，2034 年起任最高法院大法官。她是法院里的中间派，在商业和破产案件中常写出多数意见，在社会议题上有时同自由派、有时同保守派投票，几次成为五比四判决中的关键一票。她的判决书里常有具体的数字和表格。她会做波兰饺子，每年圣诞节给法院的工作人员送一盒。"
@@ -556,14 +556,14 @@ cards:
     posts:
       - {body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court", since: "2038.10"}
     career:
-      - {when: "1986.05", zh: "生于佛罗里达州塔彭斯普林斯，父亲是采海绵的潜水员，后来开了一家餐馆", en: "Born in Tarpon Springs, Florida; his father was a sponge diver who later opened a restaurant"}
-      - {when: "2004–2008", zh: "佛罗里达大学政治学系毕业，获文学学士学位", en: "Studied political science at the University of Florida; Bachelor of Arts"}
+      - {when: "1986.05", kind: born, zh: "生于佛罗里达州塔彭斯普林斯，父亲是采海绵的潜水员，后来开了一家餐馆", en: "Born in Tarpon Springs, Florida; his father was a sponge diver who later opened a restaurant"}
+      - {when: "2004–2008", kind: study, zh: "佛罗里达大学政治学系毕业，获文学学士学位", en: "Studied political science at the University of Florida; Bachelor of Arts"}
       - {when: "2008–2011", zh: "哈佛大学法学院毕业，获法律博士学位，任《哈佛法律评论》编辑", en: "Harvard Law School, Juris Doctor; editor of the Harvard Law Review"}
       - {when: "2011–2013", zh: "联邦第十一巡回上诉法院法官助理、美国最高法院大法官助理", en: "Law clerk at the US Court of Appeals for the Eleventh Circuit, then to a justice of the Supreme Court"}
       - {when: "2013–2023", zh: "佛罗里达中区联邦助理检察官，办理毒品走私和洗钱案件", en: "Assistant US Attorney for the Middle District of Florida, prosecuting drug smuggling and money laundering"}
       - {when: "2023–2029", zh: "佛罗里达州副总检察长，主管州政府在联邦法院的上诉", en: "Solicitor General of Florida, arguing the state's appeals in federal courts"}
       - {when: "2029–2038", zh: "联邦第十一巡回上诉法院法官", en: "Judge of the US Court of Appeals for the Eleventh Circuit"}
-      - {when: "2038.10–今", zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
+      - {when: "2038.10–今", kind: post, body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
     party: {zh: "无党派（联邦法官不参加政党活动）", en: "Non-partisan (federal judges take no part in party politics)"}
     notes:
       zh: "埃弗里特·佩特拉基斯是佛罗里达一个希腊裔海绵潜水员的儿子，哈佛法学院毕业后当了十年联邦检察官，办毒品走私和洗钱案，又任佛罗里达州副总检察长，四十三岁出任第十一巡回上诉法院法官，2038 年起任最高法院大法官。他属于法院的保守派，在联邦与州权力划分的案件中主张限制联邦政府的管辖范围。口头辩论时他问的问题最多，常连续追问同一位律师。他每年主显节回塔彭斯普林斯，看年轻人跳进河里抢十字架，妹妹[[per_n1947e]]是陆军第 5 军的军长。"
@@ -580,14 +580,14 @@ cards:
     posts:
       - {body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court", since: "2041.04"}
     career:
-      - {when: "1981.12", zh: "生于北卡罗来纳州达勒姆，父亲是烟草仓库的工人，母亲是教堂的风琴手", en: "Born in Durham, North Carolina; his father worked in a tobacco warehouse, his mother was a church organist"}
-      - {when: "1999–2003", zh: "北卡罗来纳中央大学历史系毕业，获文学学士学位", en: "Studied history at North Carolina Central University; Bachelor of Arts"}
-      - {when: "2003–2006", zh: "杜克大学法学院毕业，获法律博士学位", en: "Duke University School of Law; Juris Doctor"}
+      - {when: "1981.12", kind: born, zh: "生于北卡罗来纳州达勒姆，父亲是烟草仓库的工人，母亲是教堂的风琴手", en: "Born in Durham, North Carolina; his father worked in a tobacco warehouse, his mother was a church organist"}
+      - {when: "1999–2003", kind: study, zh: "北卡罗来纳中央大学历史系毕业，获文学学士学位", en: "Studied history at North Carolina Central University; Bachelor of Arts"}
+      - {when: "2003–2006", kind: study, zh: "杜克大学法学院毕业，获法律博士学位", en: "Duke University School of Law; Juris Doctor"}
       - {when: "2006–2014", zh: "北卡罗来纳州达勒姆县助理地区检察官，后任重罪组组长", en: "Assistant district attorney for Durham County, North Carolina, later head of its felony unit"}
       - {when: "2014–2022", zh: "北卡罗来纳州高等法院法官", en: "Judge of the North Carolina Superior Court"}
       - {when: "2022–2029", zh: "北卡罗来纳州最高法院法官", en: "Justice of the Supreme Court of North Carolina"}
       - {when: "2029–2041", zh: "联邦第四巡回上诉法院法官", en: "Judge of the US Court of Appeals for the Fourth Circuit"}
-      - {when: "2041.04–今", zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
+      - {when: "2041.04–今", kind: post, body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
     party: {zh: "无党派（联邦法官不参加政党活动）", en: "Non-partisan (federal judges take no part in party politics)"}
     notes:
       zh: "达内尔·普林斯是达勒姆一个烟草仓库工人的儿子，从县检察官起步，先后当过北卡罗来纳州高等法院法官、州最高法院法官和第四巡回上诉法院法官，是九位大法官中唯一做过州初审法官的人。他 2041 年进入最高法院，在刑事量刑和死刑案件上常表示疑虑，在宗教自由案件上则站在保守派一边。他说当初审法官的八年教会他「每份判决背后都有一个坐在被告席上的人」。他在教堂弹钢琴，是母亲教的。"
@@ -604,13 +604,13 @@ cards:
     posts:
       - {body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court", since: "2044.11"}
     career:
-      - {when: "1989.09", zh: "生于印第安纳州印第安纳波利斯，父亲是保险公司的理赔员，母亲是护士", en: "Born in Indianapolis, Indiana; her father was an insurance claims adjuster, her mother a nurse"}
-      - {when: "2007–2011", zh: "印第安纳州的胡西尔学院英语系毕业，获文学学士学位", en: "Studied English at Hoosier College, Indiana; Bachelor of Arts"}
-      - {when: "2011–2014", zh: "芝加哥大学法学院毕业，获法律博士学位", en: "University of Chicago Law School; Juris Doctor"}
+      - {when: "1989.09", kind: born, zh: "生于印第安纳州印第安纳波利斯，父亲是保险公司的理赔员，母亲是护士", en: "Born in Indianapolis, Indiana; her father was an insurance claims adjuster, her mother a nurse"}
+      - {when: "2007–2011", kind: study, zh: "印第安纳州的胡西尔学院英语系毕业，获文学学士学位", en: "Studied English at Hoosier College, Indiana; Bachelor of Arts"}
+      - {when: "2011–2014", kind: study, zh: "芝加哥大学法学院毕业，获法律博士学位", en: "University of Chicago Law School; Juris Doctor"}
       - {when: "2014–2016", zh: "联邦第七巡回上诉法院法官助理、美国最高法院大法官助理", en: "Law clerk at the US Court of Appeals for the Seventh Circuit, then to a justice of the Supreme Court"}
       - {when: "2016–2032", zh: "圣母大学法学院教授，讲授联邦法院和成文法解释", en: "Professor at Notre Dame Law School, teaching federal courts and statutory interpretation"}
       - {when: "2032–2044", zh: "联邦第七巡回上诉法院法官", en: "Judge of the US Court of Appeals for the Seventh Circuit"}
-      - {when: "2044.11–今", zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
+      - {when: "2044.11–今", kind: post, body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
     party: {zh: "无党派（联邦法官不参加政党活动）", en: "Non-partisan (federal judges take no part in party politics)"}
     notes:
       zh: "珍妮特·奥格尔维在圣母大学法学院教了十六年联邦法院和成文法解释，是有名的文本主义学者，四十三岁出任第七巡回上诉法院法官，2044 年起任最高法院大法官，是九人中唯一的学者出身。她坚持按法律条文的字面意思判案，在行政机关规章的案件中多次投票限制联邦机构的解释权。她写判决时爱用短句，常举日常生活的例子说明一个词的意思。她有五个孩子，在华盛顿的家里每周日晚上全家一起读书。"
@@ -627,14 +627,14 @@ cards:
     posts:
       - {body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court", since: "2046.07"}
     career:
-      - {when: "1993.03", zh: "生于华盛顿州西雅图，父亲是飞机制造厂的工程师，母亲是公设辩护律师", en: "Born in Seattle, Washington; her father was an aircraft engineer, her mother a public defender"}
-      - {when: "2011–2015", zh: "华盛顿大学哲学系毕业，获文学学士学位", en: "Studied philosophy at the University of Washington; Bachelor of Arts"}
-      - {when: "2015–2018", zh: "斯坦福大学法学院毕业，获法律博士学位", en: "Stanford Law School; Juris Doctor"}
+      - {when: "1993.03", kind: born, zh: "生于华盛顿州西雅图，父亲是飞机制造厂的工程师，母亲是公设辩护律师", en: "Born in Seattle, Washington; her father was an aircraft engineer, her mother a public defender"}
+      - {when: "2011–2015", kind: study, zh: "华盛顿大学哲学系毕业，获文学学士学位", en: "Studied philosophy at the University of Washington; Bachelor of Arts"}
+      - {when: "2015–2018", kind: study, zh: "斯坦福大学法学院毕业，获法律博士学位", en: "Stanford Law School; Juris Doctor"}
       - {when: "2018–2020", zh: "联邦第九巡回上诉法院法官助理、美国最高法院大法官助理", en: "Law clerk at the US Court of Appeals for the Ninth Circuit, then to a justice of the Supreme Court"}
       - {when: "2020–2030", zh: "联邦公设辩护人办公室西雅图分部律师，后任上诉组主管", en: "Lawyer in the Seattle office of the Federal Public Defender, later head of its appeals unit"}
       - {when: "2030–2037", zh: "司法部首席政府律师办公室助理首席政府律师，在最高法院代表联邦政府出庭辩论十八次", en: "Assistant to the Solicitor General in the Department of Justice; argued eighteen cases before the Supreme Court for the federal government"}
       - {when: "2037–2046", zh: "联邦第九巡回上诉法院法官", en: "Judge of the US Court of Appeals for the Ninth Circuit"}
-      - {when: "2046.07–今", zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
+      - {when: "2046.07–今", kind: post, body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court"}
     party: {zh: "无党派（联邦法官不参加政党活动）", en: "Non-partisan (federal judges take no part in party politics)"}
     notes:
       zh: "米歇尔·戴的母亲是公设辩护律师，她自己也当了十年联邦公设辩护人，替请不起律师的被告上诉，后来在首席政府律师办公室代表联邦政府出庭，四十四岁出任第九巡回上诉法院法官，2046 年起任最高法院大法官。她属于法院的自由派，是唯一做过刑事辩护律师的大法官，在搜查、认罪协议和律师权利的案件中写过多份反对意见。口头辩论时她发言不多，但常在最后提出一个让双方都难回答的假设。她周末在切萨皮克湾划皮划艇。"
@@ -653,15 +653,15 @@ cards:
     posts:
       - {body: country:US, zh: "美国最高法院大法官", en: "Associate Justice of the Supreme Court", since: "2049.10"}
     career:
-      - {when: "1995.08", zh: "生于亚拉巴马州伯明翰，父亲是钢管厂的车间主任，母亲是教会学校的老师", en: "Born in Birmingham, Alabama; his father was a pipe mill foreman, his mother taught at a church school"}
-      - {when: "2013–2017", zh: "奥本大学历史系毕业，获文学学士学位", en: "Studied history at Auburn University; Bachelor of Arts"}
-      - {when: "2017–2020", zh: "弗吉尼亚大学法学院毕业，获法律博士学位", en: "University of Virginia School of Law; Juris Doctor"}
+      - {when: "1995.08", kind: born, zh: "生于亚拉巴马州伯明翰，父亲是钢管厂的车间主任，母亲是教会学校的老师", en: "Born in Birmingham, Alabama; his father was a pipe mill foreman, his mother taught at a church school"}
+      - {when: "2013–2017", kind: study, zh: "奥本大学历史系毕业，获文学学士学位", en: "Studied history at Auburn University; Bachelor of Arts"}
+      - {when: "2017–2020", kind: study, zh: "弗吉尼亚大学法学院毕业，获法律博士学位", en: "University of Virginia School of Law; Juris Doctor"}
       - {when: "2020–2022", zh: "联邦第十一巡回上诉法院法官助理、美国最高法院大法官助理", en: "Law clerk at the US Court of Appeals for the Eleventh Circuit, then to a justice of the Supreme Court"}
       - {when: "2022–2032", zh: "华盛顿的皮克林与萨克雷律师事务所律师、上诉业务合伙人", en: "Lawyer and appellate partner at Pickering & Thackeray in Washington"}
       - {when: "2032–2036", zh: "亚拉巴马州副总检察长", en: "Solicitor General of Alabama"}
       - {when: "2036–2042", zh: "肯塔基州的奥尔德姆与普赖斯律师事务所上诉业务主管，曾代理阿什科姆任内的肯塔基州政府", en: "Head of appellate practice at Oldham & Price in Kentucky; represented the state of Kentucky under Governor Ashcombe"}
       - {when: "2042–2049", zh: "联邦第十一巡回上诉法院法官", en: "Judge of the US Court of Appeals for the Eleventh Circuit"}
-      - {when: "2049.10–今", zh: "由总统[[per_s0pq0q]]提名、参议院以 52 票对 48 票确认，任美国最高法院大法官", en: "Nominated by President [[per_s0pq0q]] and confirmed by the Senate 52 to 48 as Associate Justice of the Supreme Court"}
+      - {when: "2049.10–今", kind: post, body: country:US, zh: "由总统[[per_s0pq0q]]提名、参议院以 52 票对 48 票确认，任美国最高法院大法官", en: "Nominated by President [[per_s0pq0q]] and confirmed by the Senate 52 to 48 as Associate Justice of the Supreme Court"}
     party: {zh: "无党派（联邦法官不参加政党活动）", en: "Non-partisan (federal judges take no part in party politics)"}
     notes:
       zh: "乔舒亚·戴维是最高法院最年轻的大法官，出身伯明翰的钢管厂工人家庭，做过上诉律师和亚拉巴马州副总检察长。他在肯塔基一家律所主持上诉业务时代理过阿什科姆任州长时的州政府，因此认识了阿什科姆。2042 年起任第十一巡回上诉法院法官，2049 年成为阿什科姆总统提名的第一位大法官，参议院确认投票基本按党派划线。他属于法院的保守派，入院一年多来写的判决还不多。他在教会教主日学，喜欢钓鲈鱼。"
@@ -679,16 +679,16 @@ cards:
       - {body: country:US, zh: "国会众议院议长", en: "Speaker of the House of Representatives", since: "2049.01"}
       - {body: country:US, zh: "国会众议员（俄亥俄州第 8 选区）", en: "US Representative for Ohio's 8th district", since: "2029.01"}
     career:
-      - {when: "1988.08", zh: "生于俄亥俄州代顿，家里在城郊经营三家五金店", en: "Born in Dayton, Ohio, to a family that ran three hardware stores in the suburbs"}
-      - {when: "2006–2010", zh: "迈阿密大学（俄亥俄）会计系毕业，获理学学士学位", en: "Studied accounting at Miami University, Ohio; Bachelor of Science"}
+      - {when: "1988.08", kind: born, zh: "生于俄亥俄州代顿，家里在城郊经营三家五金店", en: "Born in Dayton, Ohio, to a family that ran three hardware stores in the suburbs"}
+      - {when: "2006–2010", kind: study, zh: "迈阿密大学（俄亥俄）会计系毕业，获理学学士学位", en: "Studied accounting at Miami University, Ohio; Bachelor of Science"}
       - {when: "2010–2020", zh: "回家族的卡特赖特五金公司任会计、总经理，把店铺扩展到七家", en: "Accountant, then general manager, of the family's Garrett Hardware, growing it to seven stores"}
       - {when: "2017–2020", zh: "代顿郊区凯特灵市议会议员", en: "Member of the city council of Kettering, a Dayton suburb"}
       - {when: "2021–2028", zh: "俄亥俄州众议院议员，2025 年起任州众议院财政委员会主席", en: "Member of the Ohio House of Representatives; chaired its Finance Committee from 2025"}
-      - {when: "2029.01–今", zh: "美国国会众议员（俄亥俄州第 8 选区），连选连任十一次", en: "US Representative for Ohio's 8th district, re-elected eleven times"}
+      - {when: "2029.01–今", kind: post, body: country:US, zh: "美国国会众议员（俄亥俄州第 8 选区），连选连任十一次", en: "US Representative for Ohio's 8th district, re-elected eleven times"}
       - {when: "2035–2041", zh: "众议院筹款委员会委员", en: "Member of the House Ways and Means Committee"}
       - {when: "2041–2047", zh: "众议院共和党会议主席", en: "Chair of the House Republican Conference"}
       - {when: "2047.01–2049.01", zh: "众议院多数党领袖", en: "House Majority Leader"}
-      - {when: "2049.01–今", zh: "以 218 票当选国会众议院议长", en: "Elected Speaker of the House of Representatives with 218 votes"}
+      - {when: "2049.01–今", kind: post, body: country:US, zh: "以 218 票当选国会众议院议长", en: "Elected Speaker of the House of Representatives with 218 votes"}
     party: {zh: "共和党（2006 年登记）", en: "Republican Party (registered 2006)"}
     notes:
       zh: "惠特尼·加勒特是代顿五金店家族的女儿，学会计出身，管了十年家族生意，再从市议会、州众议院一路进入国会，在众议院坐了二十二年。她在筹款委员会参与过税法改写，后来任共和党会议主席和多数党领袖，2049 年 1 月当选议长。共和党在众议院只比民主党多一席，她几乎每一次表决都要亲自点票，被称为「计算器」。她每个周五飞回代顿，周六早上仍在自家最老的那家五金店站柜台。"
@@ -705,14 +705,14 @@ cards:
     posts:
       - {body: country:US, zh: "联邦储备委员会主席", en: "Chair of the Board of Governors of the Federal Reserve", since: "2046.05"}
     career:
-      - {when: "1983.02", zh: "生于宾夕法尼亚州费城，父亲是中学数学教师，母亲是图书馆员", en: "Born in Philadelphia, Pennsylvania; her father taught secondary-school mathematics, her mother was a librarian"}
-      - {when: "2001–2005", zh: "斯沃斯莫尔学院经济学与数学专业毕业，获文学学士学位", en: "Studied economics and mathematics at Swarthmore College; Bachelor of Arts"}
+      - {when: "1983.02", kind: born, zh: "生于宾夕法尼亚州费城，父亲是中学数学教师，母亲是图书馆员", en: "Born in Philadelphia, Pennsylvania; her father taught secondary-school mathematics, her mother was a librarian"}
+      - {when: "2001–2005", kind: study, zh: "斯沃斯莫尔学院经济学与数学专业毕业，获文学学士学位", en: "Studied economics and mathematics at Swarthmore College; Bachelor of Arts"}
       - {when: "2005–2010", zh: "麻省理工学院经济系毕业，获经济学博士学位", en: "Department of Economics, Massachusetts Institute of Technology; PhD in economics"}
       - {when: "2010–2020", zh: "联邦储备委员会研究与统计司经济学家、货币政策处处长", en: "Economist and head of the monetary policy section in the Division of Research and Statistics of the Federal Reserve Board"}
       - {when: "2020–2036", zh: "卡内基梅隆大学经济学教授，研究通胀预期和银行挤兑", en: "Professor of economics at Carnegie Mellon University, working on inflation expectations and bank runs"}
       - {when: "2036–2042", zh: "克利夫兰联邦储备银行行长兼首席执行官", en: "President and chief executive of the Federal Reserve Bank of Cleveland"}
       - {when: "2042.06–2046.05", zh: "联邦储备委员会理事、副主席", en: "Governor and Vice Chair of the Federal Reserve Board"}
-      - {when: "2046.05–今", zh: "联邦储备委员会主席，2050 年获连任提名", en: "Chair of the Federal Reserve Board; renominated in 2050"}
+      - {when: "2046.05–今", kind: post, body: country:US, zh: "联邦储备委员会主席，2050 年获连任提名", en: "Chair of the Federal Reserve Board; renominated in 2050"}
     party: {zh: "无党派（央行官员，不参加政党活动）", en: "Non-partisan (as a central banker, takes no part in party politics)"}
     notes:
       zh: "劳伦·帕森斯是麻省理工学院的经济学博士，在联储研究部门干了十年，又当了十六年教授，研究通胀预期和银行挤兑，此后任克利夫兰联储行长和联储理事，2046 年起任联邦储备委员会主席。她任内的联储一面压通胀，一面避免利率过快上升拖垮地区银行。阿什科姆总统曾公开要求更快降息，她坚持按数据决策，2050 年仍获连任提名。她讲话谨慎，记者说她的新闻发布会「每个形容词都经过委员会表决」。她周末在费城的贵格会聚会所静坐。"
@@ -730,8 +730,8 @@ cards:
     posts:
       - {body: mil_7gsnm5, zh: "参谋长联席会议主席", en: "Chairman of the Joint Chiefs of Staff", since: "2049.10"}
     career:
-      - {when: "1990.07", zh: "生于弗吉尼亚州诺福克，父亲是美国海军的潜艇军士长", en: "Born in Norfolk, Virginia; her father was a submarine chief petty officer in the US Navy"}
-      - {when: "2008–2012", zh: "美国海军学院系统工程专业毕业，获理学学士学位，授海军少尉", en: "Studied systems engineering at the US Naval Academy; Bachelor of Science; commissioned ensign"}
+      - {when: "1990.07", kind: born, zh: "生于弗吉尼亚州诺福克，父亲是美国海军的潜艇军士长", en: "Born in Norfolk, Virginia; her father was a submarine chief petty officer in the US Navy"}
+      - {when: "2008–2012", kind: study, zh: "美国海军学院系统工程专业毕业，获理学学士学位，授海军少尉", en: "Studied systems engineering at the US Naval Academy; Bachelor of Science; commissioned ensign"}
       - {when: "2012–2023", zh: "美国大西洋舰队第 2 驱逐舰中队驱逐舰「哈洛兰」号、导弹巡洋舰「彭伯顿角」号上的分队长、作战部门长、副舰长", en: "Division officer, operations officer and executive officer aboard the destroyer Halloran and the guided-missile cruiser Pemberton Point of Destroyer Squadron 2, US Atlantic Fleet"}
       - {when: "2023–2024", zh: "美国海军战争学院毕业，获国家安全研究硕士学位", en: "Graduated from the US Naval War College with a master's degree in national security studies"}
       - {when: "2024–2032", zh: "驱逐舰「哈洛兰」号舰长，后任美国太平洋舰队第 15 驱逐舰中队中队长", en: "Commanding officer of the destroyer Halloran, then commander of Destroyer Squadron 15, US Pacific Fleet"}
@@ -740,7 +740,7 @@ cards:
       - {when: "2042–2045", zh: "参谋长联席会议联合参谋部主任", en: "Director of the Joint Staff"}
       - {when: "2045–2047", zh: "海军作战部副部长，晋升海军上将", en: "Vice Chief of Naval Operations, promoted admiral"}
       - {when: "2047–2049.09", zh: "美国印度–太平洋司令部司令", en: "Commander of US Indo-Pacific Command"}
-      - {when: "2049.10–今", zh: "参谋长联席会议主席，是第一位担任此职的女性", en: "Chairman of the Joint Chiefs of Staff, the first woman to hold the post"}
+      - {when: "2049.10–今", kind: post, body: mil_7gsnm5, zh: "参谋长联席会议主席，是第一位担任此职的女性", en: "Chairman of the Joint Chiefs of Staff, the first woman to hold the post"}
     party: {zh: "无党派（现役军人不参加政党活动）", en: "Non-partisan (serving officers take no part in party politics)"}
     notes:
       zh: "玛丽·库克是诺福克一位潜艇军士长的女儿，海军学院毕业后在水面舰艇上干了二十年，当过驱逐舰舰长和驱逐舰中队中队长，后来指挥航母打击群和第 7 舰队，任过联合参谋部主任、海军作战部副部长和印度–太平洋司令部司令，2049 年 10 月出任参谋长联席会议主席，是第一位担任此职的女性。她在太平洋服役多年，熟悉中国海军，主张保持海上危机沟通渠道。她说话低沉，开会从不超过四十分钟。"
@@ -761,16 +761,16 @@ cards:
     posts:
       - {body: country:US, zh: "中央情报局局长", en: "Director of the Central Intelligence Agency", since: "2049.02"}
     career:
-      - {when: "1985.05", zh: "生于明尼苏达州德卢斯，父亲是湖区货轮的大副", en: "Born in Duluth, Minnesota; her father was first mate on a Great Lakes freighter"}
-      - {when: "2003–2007", zh: "明尼苏达大学俄语与历史专业毕业，获文学学士学位", en: "Studied Russian and history at the University of Minnesota; Bachelor of Arts"}
-      - {when: "2007–2009", zh: "约翰斯·霍普金斯大学高级国际研究学院毕业，获硕士学位", en: "School of Advanced International Studies, Johns Hopkins University; master's degree"}
+      - {when: "1985.05", kind: born, zh: "生于明尼苏达州德卢斯，父亲是湖区货轮的大副", en: "Born in Duluth, Minnesota; her father was first mate on a Great Lakes freighter"}
+      - {when: "2003–2007", kind: study, zh: "明尼苏达大学俄语与历史专业毕业，获文学学士学位", en: "Studied Russian and history at the University of Minnesota; Bachelor of Arts"}
+      - {when: "2007–2009", kind: study, zh: "约翰斯·霍普金斯大学高级国际研究学院毕业，获硕士学位", en: "School of Advanced International Studies, Johns Hopkins University; master's degree"}
       - {when: "2009–2018", zh: "中央情报局情报处俄罗斯与东欧分析员，后改学普通话，转入东亚分析处", en: "Analyst on Russia and Eastern Europe in the CIA's Directorate of Intelligence; later learned Mandarin and moved to East Asian analysis"}
       - {when: "2018–2031", zh: "转入行动处，先后在东亚和拉诺瓦的几个站工作，后任驻安博哈拉站站长", en: "Moved to the Directorate of Operations and served in several stations in East Asia and on Ranova, later as chief of station in Ambohara"}
       - {when: "2031–2037", zh: "行动处东亚处处长", en: "Chief of the East Asia division of the Directorate of Operations"}
       - {when: "2037–2041", zh: "行动处副处长", en: "Deputy Director for Operations"}
       - {when: "2041–2044", zh: "行动处处长，2044 年退休", en: "Deputy Director for Operations (head of the directorate); retired 2044"}
       - {when: "2044–2049", zh: "乔治城大学外交学院兼职教授，众议院情报常设特别委员会顾问", en: "Adjunct professor at the Georgetown School of Foreign Service; adviser to the House Permanent Select Committee on Intelligence"}
-      - {when: "2049.02–今", zh: "中央情报局局长", en: "Director of the Central Intelligence Agency"}
+      - {when: "2049.02–今", kind: post, body: country:US, zh: "中央情报局局长", en: "Director of the Central Intelligence Agency"}
     party: {zh: "无党派（情报官员出身，未登记政党）", en: "Non-partisan (a career intelligence officer, registered with no party)"}
     notes:
       zh: "杰奎琳·沃茨是德卢斯一位货轮大副的女儿，在中央情报局干了三十五年，先做俄罗斯分析，后来改学普通话转做东亚，再转入行动处，在东亚和拉诺瓦的几个站工作过，当过驻安博哈拉站站长，最后任行动处处长。她是几十年来第一位从局内升上来的局长，参议院确认时得到两党支持。外界认为她主持了对拉诺瓦盟约同盟的情报合作，局方对此不予置评。她极少公开讲话，办公室里只挂着一张苏必利尔湖的照片。"
@@ -791,8 +791,8 @@ cards:
       - {body: mil_fs8wcx, zh: "国民警卫局局长", en: "Chief of the National Guard Bureau", since: "2048.08"}
       - {body: country:US, zh: "参谋长联席会议成员", en: "Member of the Joint Chiefs of Staff", since: "2048.08"}
     career:
-      - {when: "1988.12", zh: "生于密西西比州杰克逊，父亲是县公路局的养路工，母亲是小学教师", en: "Born in Jackson, Mississippi; his father worked on the county roads, his mother taught primary school"}
-      - {when: "2007–2011", zh: "杰克逊州立大学土木工程系毕业，获理学学士学位，参加预备军官训练团，授陆军国民警卫队少尉", en: "Studied civil engineering at Jackson State University; Bachelor of Science; commissioned second lieutenant in the Army National Guard through the Reserve Officers' Training Corps"}
+      - {when: "1988.12", kind: born, zh: "生于密西西比州杰克逊，父亲是县公路局的养路工，母亲是小学教师", en: "Born in Jackson, Mississippi; his father worked on the county roads, his mother taught primary school"}
+      - {when: "2007–2011", kind: study, zh: "杰克逊州立大学土木工程系毕业，获理学学士学位，参加预备军官训练团，授陆军国民警卫队少尉", en: "Studied civil engineering at Jackson State University; Bachelor of Science; commissioned second lieutenant in the Army National Guard through the Reserve Officers' Training Corps"}
       - {when: "2011–2021", zh: "密西西比陆军国民警卫队第 158 装甲旅第 1 工兵营 A 连排长、连长，同时在州交通厅任工程师", en: "Platoon leader and commander of A Company, 1st Engineer Battalion, 158th Armored Brigade, Mississippi Army National Guard, while working as an engineer for the state transportation department"}
       - {when: "2021–2032", zh: "第 158 装甲旅第 1 工兵营营长，随部队海外部署一年，后任旅副旅长；转为全职国民警卫队军官", en: "Commander of the 1st Engineer Battalion of the 158th Armored Brigade, deployed overseas for a year, then deputy brigade commander; became a full-time Guard officer"}
       - {when: "2029", zh: "率工兵营在墨西哥湾沿岸飓风灾区抢修道路和堤防", en: "Led the engineer battalion in repairing roads and levees on the hurricane-struck Gulf Coast"}
@@ -820,15 +820,15 @@ cards:
     posts:
       - {body: country:US, zh: "联邦调查局局长", en: "Director of the Federal Bureau of Investigation", since: "2049.02"}
     career:
-      - {when: "1990.09", zh: "生于马里兰州巴尔的摩，父亲是港口的装卸工，母亲是市法院的书记员", en: "Born in Baltimore, Maryland; her father was a longshoreman, her mother a clerk at the city court"}
-      - {when: "2008–2012", zh: "摩根州立大学会计系毕业，获理学学士学位", en: "Studied accounting at Morgan State University; Bachelor of Science"}
-      - {when: "2012–2015", zh: "马里兰大学法学院毕业，获法律博士学位", en: "University of Maryland School of Law; Juris Doctor"}
+      - {when: "1990.09", kind: born, zh: "生于马里兰州巴尔的摩，父亲是港口的装卸工，母亲是市法院的书记员", en: "Born in Baltimore, Maryland; her father was a longshoreman, her mother a clerk at the city court"}
+      - {when: "2008–2012", kind: study, zh: "摩根州立大学会计系毕业，获理学学士学位", en: "Studied accounting at Morgan State University; Bachelor of Science"}
+      - {when: "2012–2015", kind: study, zh: "马里兰大学法学院毕业，获法律博士学位", en: "University of Maryland School of Law; Juris Doctor"}
       - {when: "2016–2027", zh: "联邦调查局特工，在巴尔的摩外勤办公室和纽约外勤办公室办理金融诈骗和有组织犯罪案件", en: "FBI special agent in the Baltimore and New York field offices, working financial fraud and organised crime"}
       - {when: "2027–2036", zh: "联邦调查局总部刑事调查处金融犯罪科科长，后任反恐处副助理局长", en: "Head of the financial crimes section of the Criminal Investigative Division at FBI headquarters, later Deputy Assistant Director of the Counterterrorism Division"}
       - {when: "2036–2040", zh: "联邦调查局巴尔的摩外勤办公室主管特别探员", en: "Special Agent in Charge of the FBI's Baltimore field office"}
       - {when: "2040–2046", zh: "联邦调查局助理局长（反恐处），后任刑事、网络、应急响应与服务处执行助理局长，2046 年退休", en: "Assistant Director for Counterterrorism, then Executive Assistant Director of the Criminal, Cyber, Response and Services Branch; retired 2046"}
       - {when: "2046–2049", zh: "巴尔的摩一家企业安全咨询公司合伙人", en: "Partner at a corporate security consultancy in Baltimore"}
-      - {when: "2049.02–今", zh: "联邦调查局局长，任期十年", en: "Director of the Federal Bureau of Investigation, for a ten-year term"}
+      - {when: "2049.02–今", kind: post, body: country:US, zh: "联邦调查局局长，任期十年", en: "Director of the Federal Bureau of Investigation, for a ten-year term"}
     party: {zh: "无党派（执法官员出身，登记为独立选民）", en: "Non-partisan (a career law enforcement officer, registered as an independent voter)"}
     notes:
       zh: "黛蒙德·赖特是巴尔的摩码头工人的女儿，学会计和法律出身，在联邦调查局干了三十年，从查金融诈骗的特工做到反恐处助理局长和执行助理局长。她 2049 年回来出任局长，是第一位担任此职的非洲裔女性。她把网络诈骗、芬太尼贩运网络和针对选举官员的威胁列为优先，同时被国会两党追问调查是否受政治影响，她在听证会上的标准回答是「证据走到哪里，我们就到哪里」。她每年在巴尔的摩给高中生讲会计课。"
@@ -849,14 +849,14 @@ cards:
       - {body: country:US, zh: "联邦选举委员会主席", en: "Chair of the Federal Election Commission", since: "2050.01"}
       - {body: country:US, zh: "联邦选举委员会委员", en: "Commissioner of the Federal Election Commission", since: "2044.07"}
     career:
-      - {when: "1978.01", zh: "生于俄亥俄州哥伦布，父亲是州议会的速记员", en: "Born in Columbus, Ohio; his father was a stenographer in the state legislature"}
-      - {when: "1996–2000", zh: "俄亥俄州立大学政治学系毕业，获文学学士学位", en: "Studied political science at Ohio State University; Bachelor of Arts"}
-      - {when: "2000–2003", zh: "俄亥俄州立大学莫里茨法学院毕业，获法律博士学位", en: "Moritz College of Law, Ohio State University; Juris Doctor"}
+      - {when: "1978.01", kind: born, zh: "生于俄亥俄州哥伦布，父亲是州议会的速记员", en: "Born in Columbus, Ohio; his father was a stenographer in the state legislature"}
+      - {when: "1996–2000", kind: study, zh: "俄亥俄州立大学政治学系毕业，获文学学士学位", en: "Studied political science at Ohio State University; Bachelor of Arts"}
+      - {when: "2000–2003", kind: study, zh: "俄亥俄州立大学莫里茨法学院毕业，获法律博士学位", en: "Moritz College of Law, Ohio State University; Juris Doctor"}
       - {when: "2003–2015", zh: "哥伦布的律师事务所律师，代理工会和地方候选人的选举法案件", en: "Lawyer at a Columbus firm, handling election law cases for unions and local candidates"}
       - {when: "2015–2023", zh: "俄亥俄州州务卿办公室选举处处长、助理州务卿", en: "Director of elections and Assistant Secretary of State in the office of the Ohio Secretary of State"}
       - {when: "2023–2044", zh: "华盛顿的兰福德与昆兰律师事务所创始合伙人，专做竞选财务合规，多年任民主党全国委员会的选举法律师", en: "Founding partner of Stone & Quinlan in Washington, specialising in campaign finance compliance; for many years election counsel to the Democratic National Committee"}
-      - {when: "2044.07–今", zh: "联邦选举委员会委员（民主党席位）", en: "Commissioner of the Federal Election Commission (Democratic seat)"}
-      - {when: "2050.01–今", zh: "按两党轮值任联邦选举委员会主席，任期一年", en: "Chair of the Federal Election Commission for one year under the rotation between the parties"}
+      - {when: "2044.07–今", kind: post, body: country:US, zh: "联邦选举委员会委员（民主党席位）", en: "Commissioner of the Federal Election Commission (Democratic seat)"}
+      - {when: "2050.01–今", kind: post, body: country:US, zh: "按两党轮值任联邦选举委员会主席，任期一年", en: "Chair of the Federal Election Commission for one year under the rotation between the parties"}
     party: {zh: "民主党（1996 年登记）", en: "Democratic Party (registered 1996)"}
     notes:
       zh: "马特·斯通做了四十多年选举法律师，在俄亥俄州州务卿办公室管过八年选举，又在华盛顿创办专做竞选财务合规的律所，长期替民主党全国委员会处理选举法事务。2044 年他被任命为联邦选举委员会的民主党委员，2050 年按两党轮值出任主席，一年后交给共和党委员。委员会六席两党各半，他常说「四票才能办事」，花很多时间同共和党同僚谈妥意见。他是现任联邦要员中少有的民主党人，收集历届总统竞选的徽章。"
@@ -873,14 +873,14 @@ cards:
     posts:
       - {body: country:US, zh: "政府问责局总审计长", en: "Comptroller General of the United States (head of the Government Accountability Office)", since: "2045.12"}
     career:
-      - {when: "1982.08", zh: "生于明尼苏达州明尼阿波利斯，父亲是面粉厂的会计", en: "Born in Minneapolis, Minnesota; his father was an accountant at a flour mill"}
-      - {when: "2000–2004", zh: "圣奥拉夫学院会计与经济学专业毕业，获文学学士学位，后取得注册会计师资格", en: "Studied accounting and economics at St. Olaf College; Bachelor of Arts; later qualified as a certified public accountant"}
+      - {when: "1982.08", kind: born, zh: "生于明尼苏达州明尼阿波利斯，父亲是面粉厂的会计", en: "Born in Minneapolis, Minnesota; his father was an accountant at a flour mill"}
+      - {when: "2000–2004", kind: study, zh: "圣奥拉夫学院会计与经济学专业毕业，获文学学士学位，后取得注册会计师资格", en: "Studied accounting and economics at St. Olaf College; Bachelor of Arts; later qualified as a certified public accountant"}
       - {when: "2004–2007", zh: "明尼阿波利斯的会计师事务所审计员", en: "Auditor at an accounting firm in Minneapolis"}
       - {when: "2007–2022", zh: "政府问责局国防采购审计组审计员、组长，审计过多个武器项目", en: "Auditor and team leader in the defence acquisition group of the Government Accountability Office, auditing many weapons programmes"}
       - {when: "2017–2019", zh: "在职读完乔治·华盛顿大学公共管理硕士", en: "Master of Public Administration at George Washington University, while working"}
       - {when: "2022–2034", zh: "政府问责局采购与资源管理处主任", en: "Director of acquisition and sourcing management at the Government Accountability Office"}
       - {when: "2034–2045", zh: "政府问责局首席运营官", en: "Chief Operating Officer of the Government Accountability Office"}
-      - {when: "2045.12–今", zh: "由总统提名、参议院确认，任政府问责局总审计长，任期十五年", en: "Nominated by the President and confirmed by the Senate as Comptroller General, for a fifteen-year term"}
+      - {when: "2045.12–今", kind: post, body: country:US, zh: "由总统提名、参议院确认，任政府问责局总审计长，任期十五年", en: "Nominated by the President and confirmed by the Senate as Comptroller General, for a fifteen-year term"}
     party: {zh: "无党派（审计官员，不参加政党活动）", en: "Non-partisan (as an auditor, takes no part in party politics)"}
     notes:
       zh: "韦斯利·林德奎斯特是明尼阿波利斯面粉厂会计的儿子，注册会计师出身，在国会的审计机构干了将近四十年，从审计武器项目的审计员做到首席运营官，2045 年出任总审计长，任期到 2060 年。他主持的报告每年列出联邦政府的「高风险清单」，指出国防采购和医疗补助里的浪费，两党议员都常引用。他说话温和，讲数字从不四舍五入，报告里每句话都要附出处。他在华盛顿郊外的家里自己做腌鲱鱼。"

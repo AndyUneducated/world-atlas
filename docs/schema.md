@@ -145,6 +145,11 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 | 番号怎样排、公路编号里不连排的 | `world/registry/numbering.yaml`（`system`、`absent`；`roads`） | 有话要说的国家 | `military.numbering`、`traits.road_refs` | — |
 | 军衔序列：军官 `ranks`、士官级 `enlisted_ranks` | 该国武装力量或军种的部队记录（`world/military/`） | 有部队的国家要有 `ranks`；有人写 `rank_standing: enlisted` 的国家要有 `enlisted_ranks` | `military.rank_errors` | — |
 | 体制家族 `nation.regime`（M324） | 国家记录的 `nation` | 有部队的每个国家（九个家族之一，`schema/enums.json` 的 `regime`） | `ranks.stated` | — |
+| 体制家族，用在人物履历上（M318） | 同一个字段：国家的 `nation.regime`；不在地图上的国家的领地没有 `nation`，写在自己记录的 `regime` 上（别的记录写了 `--check` 拒绝） | 有人物名片的每个国家级单位 | `traits.regime_of`（`careers.bands`） | — |
+| 成立年份 `founded`（M318） | 国家级单位的记录（顶层的 `founded`，和联盟、组织、政党的写法一样；城镇的年代是另一回事，写 `traits.founded`）；政党的记录 | 每个国家级单位；每个政党 | `careers.founded_of`（任职和履历条目不早于所在机构的成立年份） | 政党名片显示成立年份 |
+| 人物履历的比例带（M318） | `world/people/careers.yaml`：十三项指标各按谁算、九个体制家族各自的带和条数、`conditions`（受战争影响的国家流亡的带，名单里的国家必须是冲突名片的一方） | 九个家族各写全十三项 | `careers.bands`、`careers.share_errors` | — |
+| 人物算哪一类人（M318） | `schema/enums.json` `person_role` 各值的 `careers`：`forces` / `elected` / `civil` | 每个值 | `careers.population` | — |
+| 战役奖章为哪场战争颁发 `conflict`（M318） | 勋章记录 | 只为一场战争颁发的奖章 | `careers.award_errors`、`careers.career_errors` 第 18 条 | — |
 | 正规兵力：`regular: true / false`（M324） | 每支没有上级的部队的记录；国家的 `nation.military.active` 必须等于写 `true` 的部队兵力之和 | 每支没有上级的部队必写，别的部队不能写 | `ranks.errors` | — |
 | 军衔膨胀的那句话 `nation.military.rank_inflation: {zh, en}`（M324） | 国家记录的 `nation.military` | 只有故意超出本档的国家；写了而没有超出，报错 | `ranks.stated`、`ranks.errors` | `Nation.tsx` 在「军事」一栏显示 |
 | 将官级的档次 `ranks[].grade`，特设 `personal`、取消 `until`、专用服装 `uniform`；没有将官级 `ranks_ungraded: below_general`（M324） | 军衔序列所在的部队记录 | 每张序列：相当于将官的每一级写档次（自有称号按相当于什么写），或写明没有 | `ranks.ladders`、`ranks.generals`、`pictures.rank_dress` | `Force.tsx` 把取消的一级标出年份 |

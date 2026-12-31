@@ -94,7 +94,7 @@ OPERATOR_KINDS = tuple(dict.fromkeys(OPERATOR_KIND.values()))
 # Card text, traits and flags: no region build reads them, so they stay out of a region's cache key and
 # build.py takes them from the sources after the regions are merged.
 TEXT_KEYS = ("notes", "background", "motto", "military", "traits", "wonder", "records", "flag", "flag_notes", "climate_notes", "nation", "bloc",
-             "symbols", "unit_type", "road_system", "serves", "facts", "religion")
+             "symbols", "unit_type", "road_system", "serves", "facts", "religion", "founded", "regime")
 # A territory's or city's emblems (symbols:), and a territory's basic facts (facts:).
 LOCAL_SYMBOLS = schema.values("local_symbol")
 LOCAL_FACTS = ("calling_code", "time_zone", "driving")

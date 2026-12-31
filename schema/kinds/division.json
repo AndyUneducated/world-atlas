@@ -176,6 +176,14 @@
    "$sealed": "roadClass",
    "$type": "#road_system"
   },
+  "founded?": {
+   "$doc": "A state-level body (a state; a territory of a state that is not on the map): the year the present state or territory was founded (M318), as a bloc, an organisation and a party say theirs. Required on each of them, and on nothing else (atlas/traits.py); no post and no career entry held in it starts earlier (atlas/careers.py). A town's age is another thing: `traits.founded`, which the models read.",
+   "$type": "int"
+  },
+  "regime?": {
+   "$doc": "A territory that is a state-level body (a territory of a state that is not on the map): the family of its own government (M318), as a state says it in `nation.regime`. Required on each of them that has a person's card, and on nothing else (atlas/traits.py): its people's careers are held to the shares of that family (world/people/careers.yaml).",
+   "$type": "#regime"
+  },
   "stance?": "#stance",
   "citizenship?": "#citizenship",
   "uncontrolled?": {

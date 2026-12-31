@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 
-from . import belong, debt, figures, insignia, linux, lint, military, numerics, orders, partyorg, people, pictures, pipeline, ranks, schema, traits
+from . import belong, careers, debt, figures, insignia, linux, lint, military, numerics, orders, partyorg, people, pictures, pipeline, ranks, schema, traits
 from .cardstage import SOURCE_KEYS_REWRITTEN, slim
 from .pipeline import Have, check
 from .world import TEXT_KEYS
@@ -65,6 +65,47 @@ def _career_ranks(h: Have) -> list[str]:
 @check("English text names a rank as the state's own ladder does (M324)", *SOURCES)
 def _rank_words(h: Have) -> list[str]:
     return ranks.word_errors(h.world)
+
+
+# M318: a career is a list of records. The table of what each family of regimes holds, and what needs only the sources
+@check("the table of careers states every measure for every family of regimes (M318)", *SOURCES)
+def _career_table(h: Have) -> list[str]:
+    return careers.file_errors(h.world)
+
+
+@check("no post starts before its body was founded (M318)", *SOURCES)
+def _founding(h: Have) -> list[str]:
+    return careers.founding_errors(h.world)
+
+
+@check("nobody joined a party before it was founded (M318)", *SOURCES)
+def _joined(h: Have) -> list[str]:
+    return careers.join_errors(h.world)
+
+
+@check("a seat's former holders follow one another (M318)", *SOURCES)
+def _succession(h: Have) -> list[str]:
+    return careers.succession_errors(h.world)
+
+
+@check("a campaign medal is not dated before its war (M318)", *SOURCES)
+def _campaign_medals(h: Have) -> list[str]:
+    return careers.award_errors(h.world)
+
+
+@check("a conflict's English name carries no article (M318)", *SOURCES)
+def _war_names(h: Have) -> list[str]:
+    return careers.war_name_errors(h.world)
+
+
+@check("a conflict's commanders were of age in its years (M318)", *SOURCES)
+def _war_commanders(h: Have) -> list[str]:
+    return careers.commander_errors(h.world)
+
+
+@check("the career entries the documents show writers pass the rules (M318)", *SOURCES)
+def _career_examples(h: Have) -> list[str]:
+    return careers.example_errors(h.world)
 
 
 @check("a region has what it needs to be built", *SOURCES)
@@ -149,6 +190,26 @@ def _seats(h: Have) -> list[str]:
 @check("a rank is one of its state's ladder (M229)", *CARDS)
 def _ranks(h: Have) -> list[str]:
     return military.rank_errors(h.world, h.cards)
+
+
+@check("every typed career passes the rules of a career (M318)", *CARDS)
+def _careers(h: Have) -> list[str]:
+    return careers.career_errors(h.world, h.cards)
+
+
+@check("each state's careers are within the shares of its family of regimes (M318)", *CARDS)
+def _career_shares(h: Have) -> list[str]:
+    return careers.share_errors(h.world, h.cards)
+
+
+@check("every band of careers can be met from the facts a writer may not change (M318)", *CARDS)
+def _career_reach(h: Have) -> list[str]:
+    return careers.reach_errors(h.world, h.cards)
+
+
+@check("a seat has one holder at a time (M318)", *CARDS)
+def _one_holder(h: Have) -> list[str]:
+    return careers.seat_errors(h.world, h.cards)
 
 
 # M314: facts are fields. A force's arm, number and echelon, a person's honours and party, a record a card claims and a

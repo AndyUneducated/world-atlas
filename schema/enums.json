@@ -1144,30 +1144,65 @@
   }
  },
  "person_role": {
-  "doc": "What a person is filed under: the seat their first post is, in the order of precedence a list puts them in; `other` for one no card seats. A person's card is headed 人物; what is written after their name is their post. The roles are in the order a list ranks people by.",
+  "doc": "What a person is filed under: the seat their first post is, in the order of precedence a list puts them in; `other` for one no card seats. A person's card is headed 人物; what is written after their name is their post. The roles are in the order a list ranks people by. `careers`: the population the holder is counted in for the shares of careers (M318, world/people/careers.yaml): forces, elected (who can lose an election; counted with civil for every measure but `defeat`), or civil.",
   "names": false,
   "icon": "UserRound",
   "explore": "people",
   "values": {
-   "head": {},
-   "deputy": {},
-   "heir": {},
-   "former": {},
-   "speaker": {},
-   "opposition": {},
-   "minister": {},
-   "chief_justice": {},
-   "judge": {},
-   "office": {},
-   "commander": {},
-   "staff": {},
-   "unit_head": {},
-   "mayor": {},
-   "party_leader": {},
-   "party_second": {},
-   "org_head": {},
+   "head": {
+    "careers": "elected"
+   },
+   "deputy": {
+    "careers": "elected"
+   },
+   "heir": {
+    "careers": "civil"
+   },
+   "former": {
+    "careers": "elected"
+   },
+   "speaker": {
+    "careers": "elected"
+   },
+   "opposition": {
+    "careers": "elected"
+   },
+   "minister": {
+    "careers": "elected"
+   },
+   "chief_justice": {
+    "careers": "civil"
+   },
+   "judge": {
+    "careers": "civil"
+   },
+   "office": {
+    "careers": "civil"
+   },
+   "commander": {
+    "careers": "forces"
+   },
+   "staff": {
+    "careers": "forces"
+   },
+   "unit_head": {
+    "careers": "civil"
+   },
+   "mayor": {
+    "careers": "elected"
+   },
+   "party_leader": {
+    "careers": "elected"
+   },
+   "party_second": {
+    "careers": "elected"
+   },
+   "org_head": {
+    "careers": "civil"
+   },
    "other": {
-    "unseated": true
+    "unseated": true,
+    "careers": "civil"
    }
   }
  },
@@ -3204,6 +3239,255 @@
   "names": false,
   "values": {
    "below_general": {}
+  }
+ },
+ "career_kind": {
+  "doc": "What an entry of a person's career is (M318, a career entry's `kind`; docs/people-research.md 第六节). `class`: state (a span of the person's time) or turn (a dated event that ends or redirects a state). `label`: the site sets the kind's name before the entry's text as a small label (the kinds that are not ordinary work); the others are said by the text. Promotion, transfer and demotion are no kinds: they are how one post stands to the one before (`step`). atlas/careers.py holds every typed career to the rules.",
+  "names": true,
+  "values": {
+   "born": {
+    "zh": "出生",
+    "en": "Born",
+    "class": "turn"
+   },
+   "study": {
+    "zh": "求学",
+    "en": "Study",
+    "class": "state"
+   },
+   "early": {
+    "zh": "早年工作",
+    "en": "Early work",
+    "class": "state"
+   },
+   "post": {
+    "zh": "任职",
+    "en": "Post",
+    "class": "state"
+   },
+   "side": {
+    "zh": "兼任",
+    "en": "Also",
+    "class": "state"
+   },
+   "idle": {
+    "zh": "赋闲",
+    "en": "Without post",
+    "class": "state",
+    "label": true
+   },
+   "sick": {
+    "zh": "病伤",
+    "en": "Illness or wounds",
+    "class": "state",
+    "label": true
+   },
+   "care": {
+    "zh": "照料家人",
+    "en": "Family care",
+    "class": "state",
+    "label": true
+   },
+   "sabbatical": {
+    "zh": "休整",
+    "en": "Sabbatical",
+    "class": "state",
+    "label": true
+   },
+   "detained": {
+    "zh": "受审查",
+    "en": "Under investigation or detained",
+    "class": "state",
+    "label": true
+   },
+   "exile": {
+    "zh": "流亡",
+    "en": "Exile",
+    "class": "state",
+    "label": true
+   },
+   "retired": {
+    "zh": "退休",
+    "en": "Retired",
+    "class": "state",
+    "label": true
+   },
+   "defeated": {
+    "zh": "落选",
+    "en": "Defeated",
+    "class": "turn",
+    "label": true
+   },
+   "removed": {
+    "zh": "免职",
+    "en": "Removed",
+    "class": "turn",
+    "label": true
+   },
+   "resigned": {
+    "zh": "辞职",
+    "en": "Resigned",
+    "class": "turn",
+    "label": true
+   },
+   "event": {
+    "zh": "事件",
+    "en": "Event",
+    "class": "turn"
+   },
+   "died": {
+    "zh": "去世",
+    "en": "Died",
+    "class": "turn"
+   }
+  }
+ },
+ "career_step": {
+  "doc": "How a post stands to the last post before it (a career entry's `step`, M318): up: a higher post or rank, in turn; leap: higher, out of turn: over a rung, or years early; level: the same grade: a rotation, a transfer, a return at the old level; aside: the same grade on paper and less in fact: a sinecure, an inspectorate; down: a lower post or rank. On every `post` after the person's first.",
+  "names": false,
+  "values": {
+   "up": {},
+   "leap": {},
+   "level": {},
+   "aside": {},
+   "down": {}
+  }
+ },
+ "career_sector": {
+  "doc": "The sectors the lines of work belong to (M318; career_line's `sector`). `tier`: a post in it says whether it is at the centre or local.",
+  "names": false,
+  "values": {
+   "forces": {
+    "tier": true
+   },
+   "security": {
+    "tier": true
+   },
+   "government": {
+    "tier": true
+   },
+   "justice": {
+    "tier": true
+   },
+   "economy": {},
+   "learning": {},
+   "faith": {},
+   "society": {},
+   "international": {},
+   "labour": {}
+  }
+ },
+ "career_line": {
+  "doc": "The line of work of a career entry (`line` on a post, a side post and early work; M318), each in one sector (`sector`, career_sector). An officer alternating command and staff tours stays in `command`; a member of parliament who becomes a minister changes line, not sector; a lawyer who becomes a member changes sector. command: command and staff of units and headquarters. support: logistics, engineers, signals, medical, cyber. political: commissars, chaplains, personnel, discipline. training: on the staff of a school. secret: security and intelligence services. guard: a leader's guard, border, gendarmerie. executive: head's office, cabinet office, a court household, governorships, mayoralties, the defence portfolio held by a civilian. finance: finance, planning, trade, the central bank. interior: interior, justice ministry, local administration, the civil service. social: education, health, welfare, culture. works: industry, transport, energy, farming, environment. party: party and movement apparatus, youth league. assembly: member of a parliament or council. association: NGO, chamber, charity. practice: law, medicine, engineering in private practice. organisation: an international body, a bloc's headquarters. mission: peacekeeping, observers, a trust administration: always served abroad (the entry says `abroad`); work at home for an international body is organisation. manual: factory, mine, port, farm, boat. service: shop, office, driving.",
+  "names": false,
+  "values": {
+   "command": {
+    "sector": "forces"
+   },
+   "support": {
+    "sector": "forces"
+   },
+   "intelligence": {
+    "sector": "forces"
+   },
+   "political": {
+    "sector": "forces"
+   },
+   "training": {
+    "sector": "forces"
+   },
+   "police": {
+    "sector": "security"
+   },
+   "secret": {
+    "sector": "security"
+   },
+   "guard": {
+    "sector": "security"
+   },
+   "executive": {
+    "sector": "government"
+   },
+   "finance": {
+    "sector": "government"
+   },
+   "foreign": {
+    "sector": "government"
+   },
+   "interior": {
+    "sector": "government"
+   },
+   "social": {
+    "sector": "government"
+   },
+   "works": {
+    "sector": "government"
+   },
+   "party": {
+    "sector": "government"
+   },
+   "assembly": {
+    "sector": "government"
+   },
+   "bench": {
+    "sector": "justice"
+   },
+   "prosecution": {
+    "sector": "justice"
+   },
+   "state_enterprise": {
+    "sector": "economy"
+   },
+   "business": {
+    "sector": "economy"
+   },
+   "banking": {
+    "sector": "economy"
+   },
+   "academia": {
+    "sector": "learning"
+   },
+   "school": {
+    "sector": "learning"
+   },
+   "media": {
+    "sector": "learning"
+   },
+   "clergy": {
+    "sector": "faith"
+   },
+   "union": {
+    "sector": "society"
+   },
+   "cooperative": {
+    "sector": "society"
+   },
+   "association": {
+    "sector": "society"
+   },
+   "practice": {
+    "sector": "society"
+   },
+   "organisation": {
+    "sector": "international"
+   },
+   "mission": {
+    "sector": "international"
+   },
+   "manual": {
+    "sector": "labour"
+   },
+   "service": {
+    "sector": "labour"
+   }
+  }
+ },
+ "career_tier": {
+  "doc": "Where a post in the forces, security, government or justice is held (a career entry's `tier`, M318): centre: national headquarters, a ministry, the general staff, a national party organ; local: a province, city, district or field unit.",
+  "names": false,
+  "values": {
+   "centre": {},
+   "local": {}
   }
  }
 }

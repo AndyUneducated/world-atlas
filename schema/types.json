@@ -913,10 +913,19 @@
    }
   },
   "career": {
+   "$doc": "Their life as a list of records (M318), in order of time. `kind` says what an entry is; `step` how a post stands to the post before it; `line` its line of work; `tier` centre or local; `abroad` the host where it was served outside their own state; `body` the card of the unit, school or body; `rank` the rung reached (the ladder's own zh). Which entry has which is held by atlas/careers.py (docs/people-research.md 第六节). `kind` is optional only while careers written before M318 stand untyped: they are counted debt (career_untyped, docs/debt/careers.md); a career with a kind on every entry is typed and held to every rule.",
+   "$sealed": "careerOf",
    "$list": {
+    "when": "str",
+    "kind?": "#career_kind",
+    "step?": "#career_step",
+    "line?": "#career_line",
+    "tier?": "#career_tier",
+    "abroad?": "id:division|bloc|organization",
+    "body?": "id:division|bloc|party|organization|force|place",
+    "rank?": "str",
     "zh": "str",
-    "en": "str",
-    "when": "str"
+    "en": "str"
    }
   },
   "party?": "text",
@@ -959,6 +968,10 @@
   "abroad?": {
    "$doc": "Its name on a foreigner's card (梅纳瓦利红星勋章 / Order of the Red Star of Menavaly); it holds the order's own name. Written once a foreigner holds it.",
    "$type": "text"
+  },
+  "conflict?": {
+   "$doc": "The war it is given for, where it is a campaign medal (M318): a holder's career has an entry that links the conflict, and no award is dated before the war began (atlas/careers.py).",
+   "$type": "id:conflict"
   },
   "awarded_for": "text",
   "design": "text",

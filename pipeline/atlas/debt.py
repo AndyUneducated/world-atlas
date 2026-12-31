@@ -55,6 +55,9 @@ CLASSES = {
     "career_rank_order": "docs/debt/ranks.md",
     "rank_word_foreign": "docs/debt/ranks.md",
     "picture_before_recipes": "docs/debt/pictures.md",
+    "career_untyped": "docs/debt/careers.md",
+    "post_before_founded": "docs/debt/careers.md",
+    "succession_clash": "docs/debt/careers.md",
 }
 
 
@@ -65,6 +68,9 @@ SETTLED_BY = {
     "rank_out_of_band": "a state's general officers are within the band of its regime and regular strength (M324)",
     "career_rank_order": "the ranks a career states rise with its years and do not pass the card's rank (M324)",
     "rank_word_foreign": "English text names a rank as the state's own ladder does (M324)",
+    "career_untyped": "every typed career passes the rules of a career (M318)",
+    "post_before_founded": "no post starts before its body was founded (M318)",
+    "succession_clash": "a seat's former holders follow one another (M318)",
 }
 CHECKS = Path(__file__).resolve().parent / "checks.py"
 
@@ -83,6 +89,19 @@ def _pictures_before_recipes(show=None) -> set[str] | None:
 # are kept). Their pin is the number of cases, and the ratchet holds the cases themselves: none that the commit before
 # did not have (a count alone would let one picture be redrawn and another entered by hand in its place).
 COUNTED = {"picture_before_recipes": (_pictures_before_recipes, "world/registry/pictures/*.yaml, `made: before-recipes`")}
+
+
+def counted(name: str, cases_of, kept: str) -> None:
+    """Register a counted class from the module whose data holds its cases (M318: atlas/careers.py registers
+    career_untyped). The class is one of CLASSES; `cases_of(show=None)` gives its cases, today's or another commit's
+    (as _pictures_before_recipes does); `kept` says where they are kept. The module registers itself when it is
+    imported, and atlas/checks.py imports every module that has a check: so this module does not import the
+    modules of the cards stage, and an edit to one of them does not make the map out of date (atlas/cache.py
+    takes a function's own imports for the map's code too). A class pinned and not registered fails loudly
+    (file_errors: a pin without a list)."""
+    if name not in CLASSES:
+        raise KeyError(f"{name} is not a registered class of debt (atlas/debt.py CLASSES)")
+    COUNTED[name] = (cases_of, kept)
 
 
 def _read(path: Path) -> dict:
@@ -129,6 +148,10 @@ def file_errors() -> list[str]:
             out.append(f"{where} lists a case twice")
         out += _pin_errors(where, len(cases), pins.get(name))
     for name, (cases_of, kept) in COUNTED.items():
+        if name in SETTLED_BY and f'"{SETTLED_BY[name]}"' not in CHECKS.read_text(encoding="utf-8"):
+            out.append(f"{kept}: {name}: the check that settles it ({SETTLED_BY[name]!r}, atlas/debt.py SETTLED_BY) is not registered in atlas/checks.py")
+        if not (ROOT / CLASSES[name]).exists():
+            out.append(f"{kept}: {name}: {CLASSES[name]}, which says what its cases are, is not in the repository")
         if n := len(cases_of()):
             out += _pin_errors(f"{kept}: {name}", n, pins.get(name))
         elif name in pins:
@@ -185,7 +208,7 @@ def ratchet_errors(base: str | None = None) -> list[str]:
     # old check newly finds are the change's own, and are fixed
     checks = show("pipeline/atlas/checks.py")
     for name in now:
-        if name in before or name in known or name in COUNTED:
+        if name in before or name in known or (name in COUNTED and name not in SETTLED_BY):
             continue
         if name not in SETTLED_BY:
             out.append(f"world/registry/debt-ceiling.yaml: {name} is new and names no check of its own (atlas/debt.py SETTLED_BY): a class of debt "
@@ -205,8 +228,8 @@ def ratchet_errors(base: str | None = None) -> list[str]:
     for name, (cases_of, kept) in COUNTED.items():
         then = cases_of(lambda path: (r.stdout if (r := show(path)).returncode == 0 else None))
         if then is not None and (new := sorted(cases_of() - then)):
-            out.append(f"{kept}: {name}: {len(new)} cases that {base} did not have (first: {new[0]}): the cases only shrink; a picture is "
-                       f"entered by the tool that draws it, with its recipe")
+            out.append(f"{kept}: {name}: {len(new)} cases that {base} did not have (first: {new[0]}): the cases only shrink; a new case is "
+                       f"mended, not counted (a picture is entered by the tool that draws it, with its recipe; a new career says what each entry is)")
     return out
 
 

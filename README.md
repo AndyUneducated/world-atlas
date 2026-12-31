@@ -156,6 +156,16 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   a card. How people are named (name pools, the eight things a name follows, Chinese spellings) is in
   [`docs/names.md`](docs/names.md), with the wording every card shares (fixed fields, honours, the full names of
   forces and institutions). A part a card has nothing for is left out: the site shows a section only when the card fills it.
+  A career is a list of records (M318): each entry says what it is (`kind`: born, study, early work, post, side post,
+  a break, an investigation, exile, retirement, a lost election, a dismissal, a resignation …), and a post its line of
+  work, centre or local, how it stands to the post before, the card of its body and the rank reached. From those
+  fields the build holds every typed career to its rules and each state's people to the mix of its family of
+  regime (`world/people/careers.yaml`: how many cross departments and sectors, go abroad, are passed over, lose an
+  election, are investigated and return; every band is held at the state and over the family, and must be one the
+  rows of `posts` leave room for), in `pipeline/atlas/careers.py`; a seat has one holder at a time, and nobody joins a
+  party before it was founded; a writer of careers changes `career` and nothing else, which
+  `pipeline/tools/people.py careers --base <commit>` checks; careers written before M318 are counted
+  debt until rewritten ([`docs/people-research.md`](docs/people-research.md) 第六节, [`docs/debt/careers.md`](docs/debt/careers.md)).
   The rules the site and the build share (the world's present year, 2050; the order of a person's roles;
   the `[[id]]` link pattern) are in one file, `src/lib/people-rules.json`. The portrait at the top of a
   person's card, like the flag at the top of a place's, opens large on a click. Each portrait's pose, light,
@@ -361,6 +371,7 @@ read two ways in two places:
 | Where a card belongs | `stateOf` / `ownState`, `lineage`, `ancestorsOf`, `parentOf` / `ownParent`, `whereOf`, `spansOf`, `isWithin`, `nearestAbove`, `pathLabel`, `issuerOf`, `seatOf` (`belong.ts`) | The build writes `ancestors` nearest first for every kind of card, and `state`: the state or territory the card is or is part of (`pipeline/atlas/belong.py`, by the `belongs` of each kind's definition in `schema/kinds/`; none for a bloc, a conflict, an order a union awards). A road or range of an island that enters more than one state has `spans`, those states by their share of it, and no `state`; its card says "crossing A and B". An order names who awards it as `issuer`, in the sources and the data |
 | Colour | `accentColor` (`colour.ts`) | Always `#RRGGBB`: the card's own; else the one it takes from its network, its line or its party; else the own colour of the nearest thing it lies under, then its state's; else the atlas's. A division's is the colour the map draws it in |
 | Mark | `markOf`, drawn by `<EntityMark size>` (`mark.ts`, `components/EntityMark.tsx`) | A person's portrait (in a list its thumbnail), a force's insignia, an order's ribbon and medal, a company's logo, a flag, a road's shield, a railway or metro line's colour bar, another numbered road's number plate, else the icon of its type in the card's colour. A place that flies another card's flag (a ministry) has its type's icon as its mark; the flag heads its card through `fliesFlagOf` |
+| A person's career | `careerOf` (`person.ts`) | Line by line (M318): each entry's date and words, what it is (`kind`), the kind's name as a small label for the kinds that are not ordinary work (`label` in `schema/enums.json` `career_kind`), and whether it runs beside the main line (`side`). `career` is sealed inside the shared shape `PersonFacts`; the entry's other fields are the build's |
 | A person's line and place in a list | `personPost`, `personPostSince`, `headLine`, `personRank`, `personSeats` (`person.ts`) | The line is their own first post (M311); the place is by the seat they are filed under (`subtype`, in the order of the person card's types, `schema/enums.json` `person_role`) |
 | A person's party | `partyOf` (`person.ts`) | The first of the parties their card says are theirs (`member_of`, M314); their colour is that party's. One with none of them says why on the card: `independent`, or `other_party` (theirs has no card). The party line is words (it links parties they left or may not join too) and is never read for it |
 | The line under a name in search | `resultLine` (`line.ts`) | A person: their state and post ("加州 · 州长"); anything else: where it lies, or for a card that lies in nothing what it is |

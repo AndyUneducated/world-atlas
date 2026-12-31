@@ -34,7 +34,7 @@ export type ForceType = (typeof FORCE_TYPE_VALUES)[number];
 /** The kinds of honour (M221). */
 export const ORDER_TYPE_VALUES = ["order", "medal", "title", "commemorative", "court", "service"] as const;
 export type OrderType = (typeof ORDER_TYPE_VALUES)[number];
-/** What a person is filed under: the seat their first post is, in the order of precedence a list puts them in; `other` for one no card seats. A person's card is headed 人物; what is written after their name is their post. The roles are in the order a list ranks people by. */
+/** What a person is filed under: the seat their first post is, in the order of precedence a list puts them in; `other` for one no card seats. A person's card is headed 人物; what is written after their name is their post. The roles are in the order a list ranks people by. `careers`: the population the holder is counted in for the shares of careers (M318, world/people/careers.yaml): forces, elected (who can lose an election; counted with civil for every measure but `defeat`), or civil. */
 export const PERSON_ROLE_VALUES = ["head", "deputy", "heir", "former", "speaker", "opposition", "minister", "chief_justice", "judge", "office", "commander", "staff", "unit_head", "mayor", "party_leader", "party_second", "org_head", "other"] as const;
 export type PersonRole = (typeof PERSON_ROLE_VALUES)[number];
 /** How a war stands. */
@@ -182,6 +182,21 @@ export type Regime = (typeof REGIME_VALUES)[number];
 /** Why a rank ladder has no graded rung (a force's `ranks_ungraded`, M324; atlas/ranks.py): below_general: no rung of it stands for a general officer's grade (a border guard whose highest rank is a colonel, a guard of a few hundred under a captain). A ladder that has such a rung grades it, whatever the rung is called: titles of a force's own are graded by what they stand for. */
 export const RANKS_UNGRADED_VALUES = ["below_general"] as const;
 export type RanksUngraded = (typeof RANKS_UNGRADED_VALUES)[number];
+/** What an entry of a person's career is (M318, a career entry's `kind`; docs/people-research.md 第六节). `class`: state (a span of the person's time) or turn (a dated event that ends or redirects a state). `label`: the site sets the kind's name before the entry's text as a small label (the kinds that are not ordinary work); the others are said by the text. Promotion, transfer and demotion are no kinds: they are how one post stands to the one before (`step`). atlas/careers.py holds every typed career to the rules. */
+export const CAREER_KIND_VALUES = ["born", "study", "early", "post", "side", "idle", "sick", "care", "sabbatical", "detained", "exile", "retired", "defeated", "removed", "resigned", "event", "died"] as const;
+export type CareerKind = (typeof CAREER_KIND_VALUES)[number];
+/** How a post stands to the last post before it (a career entry's `step`, M318): up: a higher post or rank, in turn; leap: higher, out of turn: over a rung, or years early; level: the same grade: a rotation, a transfer, a return at the old level; aside: the same grade on paper and less in fact: a sinecure, an inspectorate; down: a lower post or rank. On every `post` after the person's first. */
+export const CAREER_STEP_VALUES = ["up", "leap", "level", "aside", "down"] as const;
+export type CareerStep = (typeof CAREER_STEP_VALUES)[number];
+/** The sectors the lines of work belong to (M318; career_line's `sector`). `tier`: a post in it says whether it is at the centre or local. */
+export const CAREER_SECTOR_VALUES = ["forces", "security", "government", "justice", "economy", "learning", "faith", "society", "international", "labour"] as const;
+export type CareerSector = (typeof CAREER_SECTOR_VALUES)[number];
+/** The line of work of a career entry (`line` on a post, a side post and early work; M318), each in one sector (`sector`, career_sector). An officer alternating command and staff tours stays in `command`; a member of parliament who becomes a minister changes line, not sector; a lawyer who becomes a member changes sector. command: command and staff of units and headquarters. support: logistics, engineers, signals, medical, cyber. political: commissars, chaplains, personnel, discipline. training: on the staff of a school. secret: security and intelligence services. guard: a leader's guard, border, gendarmerie. executive: head's office, cabinet office, a court household, governorships, mayoralties, the defence portfolio held by a civilian. finance: finance, planning, trade, the central bank. interior: interior, justice ministry, local administration, the civil service. social: education, health, welfare, culture. works: industry, transport, energy, farming, environment. party: party and movement apparatus, youth league. assembly: member of a parliament or council. association: NGO, chamber, charity. practice: law, medicine, engineering in private practice. organisation: an international body, a bloc's headquarters. mission: peacekeeping, observers, a trust administration: always served abroad (the entry says `abroad`); work at home for an international body is organisation. manual: factory, mine, port, farm, boat. service: shop, office, driving. */
+export const CAREER_LINE_VALUES = ["command", "support", "intelligence", "political", "training", "police", "secret", "guard", "executive", "finance", "foreign", "interior", "social", "works", "party", "assembly", "bench", "prosecution", "state_enterprise", "business", "banking", "academia", "school", "media", "clergy", "union", "cooperative", "association", "practice", "organisation", "mission", "manual", "service"] as const;
+export type CareerLine = (typeof CAREER_LINE_VALUES)[number];
+/** Where a post in the forces, security, government or justice is held (a career entry's `tier`, M318): centre: national headquarters, a ministry, the general staff, a national party organ; local: a province, city, district or field unit. */
+export const CAREER_TIER_VALUES = ["centre", "local"] as const;
+export type CareerTier = (typeof CAREER_TIER_VALUES)[number];
 
 // ---- shared shapes (schema/types.json) ----
 /** A card's name in each language it has one; zh and en always. */
@@ -926,14 +941,26 @@ export type PersonFacts = {
     since: string;
     until?: string;
   }[];
-  career: {
-    zh: string;
-    en: string;
-    when: string;
-  }[];
   party?: Localized;
   faction?: Localized;
   honours?: Honour[];
+};
+
+/** PersonFacts's fields that are read through src/lib/read only. */
+export type PersonFactsSealed = {
+  /** Readers: careerOf. */
+  career: {
+    when: string;
+    kind?: CareerKind;
+    step?: CareerStep;
+    line?: CareerLine;
+    tier?: CareerTier;
+    abroad?: string;
+    body?: string;
+    rank?: string;
+    zh: string;
+    en: string;
+  }[];
 };
 
 /** An order's facts as written. */
@@ -960,6 +987,8 @@ export type OrderFacts = {
   inscribed?: true;
   /** Its name on a foreigner's card (梅纳瓦利红星勋章 / Order of the Red Star of Menavaly); it holds the order's own name. Written once a foreigner holds it. */
   abroad?: Localized;
+  /** The war it is given for, where it is a campaign medal (M318): a holder's career has an entry that links the conflict, and no award is dated before the war began (atlas/careers.py). */
+  conflict?: string;
   awarded_for: Localized;
   design: Localized;
   ribbon: {
@@ -1186,6 +1215,10 @@ export interface DivisionCard {
     fields: NaField[];
     note: Localized;
   };
+  /** A state-level body (a state; a territory of a state that is not on the map): the year the present state or territory was founded (M318), as a bloc, an organisation and a party say theirs. Required on each of them, and on nothing else (atlas/traits.py); no post and no career entry held in it starts earlier (atlas/careers.py). A town's age is another thing: `traits.founded`, which the models read. */
+  founded?: number;
+  /** A territory that is a state-level body (a territory of a state that is not on the map): the family of its own government (M318), as a state says it in `nation.regime`. Required on each of them that has a person's card, and on nothing else (atlas/traits.py): its people's careers are held to the shares of that family (world/people/careers.yaml). */
+  regime?: Regime;
   stance?: Stance;
   citizenship?: Citizenship;
   /** What a state claims but does not control. */
@@ -1481,6 +1514,8 @@ export interface PartyCard {
   status: CardStatus;
   notes: Localized;
   history: Localized;
+  /** The year it was founded (M318): no career entry in it and no post held in it starts earlier (atlas/careers.py). */
+  founded: number;
   /** What the flag's colours and charges stand for. */
   flag_notes: Localized;
   /** The city its head office is in. */

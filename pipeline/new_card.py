@@ -63,6 +63,10 @@ def main() -> None:
         if new := not path.exists():
             path.write_text(header(world, args.kind, args.state), encoding="utf-8")
         print(f"{path.relative_to(ROOT)}: {n}{' (created)' if new else ''}")
+    if args.kind == "person":  # M318: a career is a list of records; a card written now is typed
+        print("career: one line an entry, {when, kind, step, line, tier, abroad, body, rank, zh, en}: kind on every entry (born first), line on a post, "
+              "tier in the forces, security, government and justice, step on every post after the first, body on the entry that answers a row of "
+              "posts. Rules: docs/people-research.md 第六节「履历」; check: python pipeline/tools/people.py careers <file>")
     if args.kind == "force":  # M316: a force states its place in its state's order of precedence; the next free ones
         taken = [f["precedence"] for f in world.forces if f.get("state") == args.state]
         first = max(taken, default=0) + 1

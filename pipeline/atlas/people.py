@@ -197,9 +197,19 @@ def _texts(card: dict):
         yield "died.burial", card["died"]["burial"]
 
 
-# the youngest a card may make a person (docs/writing.md 第三节): at an entry of the career after the birth (schooling
-# is from 5; work is from 14, which waits for entries that say which they are, M318), and on taking a post
+# the youngest a card may make a person (docs/people-research.md 第六节): at an entry of the career after the birth,
+# and on taking a post. M318: an entry that says what it is (`kind`) is held by its kind: schooling from 5; early work
+# and every dated turn from 14; a post or a side post from 18, like a row of `posts` (a job at fifteen is `early`);
+# an exile and an illness at any age (a child is carried out, a child falls ill). An entry that does not say yet (a
+# career written before M318: counted debt) is held to the youngest of them, as before.
 FROM_AGE = {"career": 5, "post": 18}
+KIND_FROM_AGE = {"study": 5, "exile": 0, "sick": 0, "post": 18, "side": 18}
+WORK_FROM_AGE = 14
+
+
+def from_age(kind: str | None) -> int:
+    """The youngest a person may be at a career entry of this kind (None: one that does not say what it is)."""
+    return FROM_AGE["career"] if kind is None else KIND_FROM_AGE.get(kind, WORK_FROM_AGE)
 
 
 def _date_errors(card: dict, born: dict, entities: dict, say) -> list[str]:
@@ -232,8 +242,9 @@ def _date_errors(card: dict, born: dict, entities: dict, say) -> list[str]:
         if a < prev:
             say(f"career[{i}] {c['when']} comes before the entry above it")
         prev = a
-        if i and a - by < FROM_AGE["career"]:
-            say(f"career[{i}] {c['when']}: aged {a - by}; after the birth, a career starts with schooling, from {FROM_AGE['career']} (work is from 14: docs/writing.md 第三节)")
+        if i and c.get("kind") != "born" and a - by < (least := from_age(c.get("kind"))):
+            say(f"career[{i}] {c['when']}: aged {a - by}; " + (f"an entry of kind {c['kind']} is from {least}" if c.get("kind") else f"after the birth, a career starts with schooling, from {least}")
+                + " (schooling from 5, early work and every dated turn from 14, a post or side post from 18: docs/people-research.md 第六节)")
     past = False
     when = lambda s: tuple(int(x) for x in s.split("."))  # noqa: E731
     for i, p in enumerate(card.get("posts") or []):
@@ -400,7 +411,10 @@ def party_errors(world, entities: dict) -> list[str]:
     return out
 
 
-REGISTERED: set[str] = set()  # every registered person: a card may link one whose own card is not written yet
+# every registered person, and every conflict of the atlas (M318: a war is named by its link; the step that makes the
+# people's cards adds them, atlas/cardstage.py): a card may link one whose own card is not written yet, or is made by a
+# later step (belong.contract_errors holds every link to its card at the end)
+REGISTERED: set[str] = set()
 
 PORTRAITS = Path(__file__).resolve().parents[2] / "public" / "portraits"
 

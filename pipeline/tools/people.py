@@ -8,6 +8,25 @@
     python pipeline/tools/people.py register per_xxxxxx 中文名 "English Name" [per_… 中文名 "English Name" …]
                                              # register written people (ids from `pipeline/new_id.py per N`)
 
+Careers (M318; docs/people-research.md 第六节, pipeline/atlas/careers.py):
+
+    python pipeline/tools/people.py careers <cards.yaml …> [--quota <quota.json>] [--base <commit>]
+                                             # the self-check of whoever writes careers in these files: the card's shape,
+                                             # every rule of a typed career, with --quota the mix, and with --base that
+                                             # nothing but `career` has changed since that commit. Builds and writes
+                                             # nothing; prints ids and rules, never a card's text; ends `N problems`
+    python pipeline/tools/people.py careers --unchanged-outside-career <commit> [--only-these] <cards.yaml …>
+                                             # that last check alone, for whoever takes a writer's work in; with
+                                             # --only-these, also that no other file of the repository has changed
+    python pipeline/tools/people.py quota <state id> <out dir> <lane>=<cards.yaml>[,<cards.yaml>…] …
+                                             # every writer's counts for one state, shared out together so that
+                                             # lanes that pass leave the state in its band: <out dir>/<lane>.json.
+                                             # A long file is taken in passes: <lane>=<cards.yaml>#1-45 is its first
+                                             # 45 cards in file order (one lane a pass; passes of a file never run at once)
+    python pipeline/tools/people.py pack <cards.yaml …> [--quota <quota.json>]   # what a writer of those files (of that pass) reads (JSON)
+    python pipeline/tools/people.py brief-careers <state id> <cards.yaml …> --quota <quota.json> --base <commit>
+                                             # the writer's brief (pipeline/tools/briefs/careers.md) filled in for them
+
 A drawn person (a minister, a judge, a mayor …) is registered under the draw keys that give that name, and from then on
 the build takes the name from here instead of drawing it, so that nothing added later renames anyone. A person written
 in the data (a party leader, a head of state, a named officeholder) is registered by name (written: true). freeze runs
@@ -16,6 +35,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -131,7 +151,20 @@ def brief(state: str) -> dict:
                    "enlisted adviser's grade). A general officer's rank counts toward the state's band: how many generals it "
                    "has and how high its highest rank stands are held to its regime and strength (world/registry/rank-bands.yaml; "
                    "build.py --check names the state when a card takes it out of band). See docs/military.md「将官和兵力」.",
+           # M318: a career is a list of records, so a new card is written typed, in the shape the build checks
+           "career": "One line per entry, in order of time, keys in this order: {when, kind, step, line, tier, abroad, body, rank, zh, en}. kind on every "
+                     "entry (born first, at the birth month; study, early, post, side, idle, sick, care, sabbatical, detained, exile, retired; the dated "
+                     "turns defeated, removed, resigned, event; died last). On a post: line (its line of work), tier (centre | local, in the forces, "
+                     "security, government and justice, unless served abroad), step on every post after the first (up, leap, level, aside, down), rank "
+                     "where one is reached (the ladder's exact zh), body where the unit has a card (always on the entry that answers a row of posts: "
+                     "same body, when = <since>–今). abroad: the host state, bloc or body, on anything served outside the state. A war is named by its "
+                     "link ([[cfl_…]]). No two years in a row uncovered after the first job. Check with `python pipeline/tools/people.py careers <file>`; "
+                     "the mix the state's careers are held to is `career_bands` below (percent, by population). See docs/people-research.md 第六节.",
+           "career_bands": None,
            "people": [], "places": [], "parties": [], "organisations": [], "orders": []}
+    from atlas import careers as C
+    from atlas.world import World
+    out["career_bands"] = C.bands(World(), state)
     for en, rs in roles.items():
         mine = [r for r in rs if r["role"] and (under(ents[r["at"]]) or ents[r["at"]].get("kind") in ("party", "organization", "bloc")
                 and (ents[r["at"]].get("state") == state or ents[r["at"]].get("based") == state or under(ents.get(ents[r["at"]].get("based") or ents[r["at"]].get("state") or "", {}))))]
@@ -195,8 +228,358 @@ def lint(paths: list[str]) -> int:
     for m in O.honour_errors(these, ents) + P.party_errors(these, ents):
         if m.split(" ")[0].rstrip(":") in mine:
             print(m); bad += 1
+    from atlas import careers as C
+    # M318: a card written now says what each entry of its career is, and passes the rules of a career. A career the
+    # commit before already had untyped is counted debt (career_untyped), as the build takes it: not a finding here
+    show = lambda rel: (r.stdout if (r := subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True, text=True)).returncode == 0 else None)  # noqa: E731
+    counted = C.untyped(show) or set()
+    for c in cards:
+        if not C.typed(c) and c.get("id") not in counted:
+            print(f"{c.get('id')}: its career has an entry without a kind: a new card's career is typed (docs/people-research.md 第六节)"); bad += 1
+    for m in C.career_errors(these_world(world, cards), ents, mine):
+        print(m); bad += 1
     print(f"{len(cards)} cards, {bad} problems")
     return bad
+
+
+def these_world(world, cards: list[dict]):
+    """The world with these cards in place of the ones on file with the same ids (a copy: the world is not changed)."""
+    import copy
+    mine = {c.get("id") for c in cards}
+    w = copy.copy(world)
+    w.person_cards = cards + [c for c in world.person_cards if c.get("id") not in mine]
+    return w
+
+
+def _files(paths: list[str]) -> list[Path]:
+    """The person card files named, which are files of world/people/cards."""
+    from atlas import filing
+    folder = (ROOT / "world" / filing.FOLDERS["person"].path).resolve()
+    out = [Path(p).resolve() for p in paths]
+    if bad := [str(p) for p in out if p.parent != folder or not p.is_file()]:
+        sys.exit(f"not a file of world/{filing.FOLDERS['person'].path}/: {', '.join(bad)}")
+    return out
+
+
+def _load_world():
+    from atlas.world import World
+    try:
+        return World()
+    except Exception as err:  # noqa: BLE001  a file that does not parse is the writer's first problem
+        sys.exit(f"the sources do not load: {type(err).__name__}: {str(err)[:300]}\n"
+                 "If the file named is yours, mend it. If it is another writer's, it is in the middle of an edit: wait a minute and run again.\n1 problems")
+
+
+def _not_private(world, paths: list[Path]) -> None:
+    """Stop on a file all of whose people are on the list of people the tools leave out (private_ids.py): it is
+    nobody's to check, pack or write. By the list, not by a name."""
+    import private_ids
+    from atlas import filing
+    private = private_ids.read()
+    key = filing.FOLDERS["person"].key
+    for p in paths:
+        ids = {c.get("id") for c in world.filed["person"][p].get(key) or []}
+        if ids and ids <= private:
+            sys.exit("one of the files named holds only people the tools leave out: it is nobody's to check, pack or write\n1 problems")
+
+
+def _show(commit: str):
+    """path from the repository's root → that file's text in a commit, None where it has none."""
+    return lambda rel: (r.stdout if (r := subprocess.run(["git", "show", f"{commit}:{rel}"], cwd=ROOT, capture_output=True, text=True)).returncode == 0 else None)
+
+
+def unchanged_outside_career(commit: str, paths: list[Path], only_these: bool = False) -> list[str]:
+    """The findings of atlas.careers.outside_career_errors for these files against a commit; with `only_these`, also
+    every other path of the repository that differs from that commit (tracked or new; what git ignores is not seen)."""
+    from atlas import careers as C
+    if subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}"], cwd=ROOT, capture_output=True).returncode:
+        sys.exit(f"{commit} is no commit of this repository\n1 problems")
+    show, found = _show(commit), []
+    for p in paths:
+        rel = p.relative_to(ROOT).as_posix()
+        found += C.outside_career_errors(rel, show(rel), p.read_text(encoding="utf-8"))
+    if only_these:
+        mine = {p.relative_to(ROOT).as_posix() for p in paths}
+        git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\0")  # noqa: E731
+        other = sorted({x for x in [*git("diff", "--name-only", "-z", commit), *git("ls-files", "--others", "--exclude-standard", "-z")] if x} - mine)
+        found += [f"{rel}: changed since {commit[:10]} and is none of the files named" for rel in other]
+    return found
+
+
+def careers_check(args: list[str]) -> int:
+    """The self-check of a writer of careers (M318): the cards of these files against their shape, the rules every
+    card is held to, every rule of a typed career, and with --quota the mix the files must hit. Reads the last build
+    for what the cards do not say themselves (which card is of which kind, who is seated where); builds and writes
+    nothing. Prints ids and rules, never a card's text."""
+    from atlas import careers as C
+    from atlas import filing, ranks, schema
+    from atlas import orders as O
+    from atlas import people as P
+    def option(name: str, what: str) -> str | None:
+        nonlocal args
+        if name not in args:
+            return None
+        at = args.index(name)
+        if at + 1 >= len(args):
+            sys.exit(f"{name} takes {what}")
+        value, args = args[at + 1], args[:at] + args[at + 2:]
+        return value
+
+    only_these = "--only-these" in args
+    args = [a for a in args if a != "--only-these"]
+    alone = option("--unchanged-outside-career", "a commit")
+    base = option("--base", "a commit: the one the files were before the writer began")
+    quota_file = Path(q) if (q := option("--quota", "the file `people.py quota` wrote")) else None
+    if not args:
+        sys.exit("usage: people.py careers <cards.yaml …> [--quota <quota.json>] [--base <commit>]\n"
+                 "       people.py careers --unchanged-outside-career <commit> [--only-these] <cards.yaml …>")
+    paths = _files(args)
+    world = _load_world()
+    _not_private(world, paths)
+    if alone is not None:
+        found = unchanged_outside_career(alone, paths, only_these)
+        for m in found:
+            print(m)
+        print(f"{len(paths)} files, {len(found)} problems")
+        return len(found)
+    ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
+    reg = {p["id"]: p for p in load()}
+    P.REGISTERED.update(reg)
+    P.REGISTERED.update(C.conflicts(world))
+    key = filing.FOLDERS["person"].key
+    cards = [c for p in paths for c in world.filed["person"][p].get(key) or []]
+    if quota_file is not None and (only := set(json.loads(quota_file.read_text(encoding="utf-8")).get("ids") or [])):
+        cards = [c for c in cards if c.get("id") in only] or cards  # a pass of a long file: its people; the rest of the file is another pass's
+    mine = {c.get("id") for c in cards}
+    roles = P.roles(ents)
+    found: list[str] = []
+    for c in cards:
+        pid = c.get("id")
+        if pid not in reg:
+            found.append(f"{pid}: not in the registry")
+            continue
+        found += schema.source_errors("person", c, pid)
+        # the rules every card is held to (dates, ages, links, posts); the person's name is left out of the line
+        found += [f"{pid}: {m.split(': ', 1)[1] if ': ' in m else m}" for m in P.card_errors(c, reg[pid], roles.get(reg[pid]["en"], []), ents, world.honours)]
+        if not C.typed(c):
+            untyped = [i for i, e in enumerate(c.get("career") or []) if not (isinstance(e, dict) and e.get("kind"))]
+            found.append(f"{pid}: career[{', '.join(map(str, untyped[:6]))}{' …' if len(untyped) > 6 else ''}] has no kind: the career is not typed")
+    found += C.career_errors(world, ents, mine)
+    for m in [*O.honour_errors(world, ents), *P.party_errors(world, ents), *ranks.career_errors(world), *C.award_errors(world), *C.founding_errors(world),
+              *C.join_errors(world)]:
+        if m.split(" ")[0].rstrip(":") in mine:
+            found.append(m)
+    found += [m for m in C.seat_errors(world, ents) if any(pid in m for pid in mine)]  # a seat's line names the body first, then the two people
+    if base is not None:
+        found += unchanged_outside_career(base, paths)
+    if quota_file is not None:
+        q = json.loads(quota_file.read_text(encoding="utf-8"))
+        if sorted(q.get("files") or []) != sorted(p.name for p in paths):
+            found.append(f"quota: {quota_file.name} is the quota of {', '.join(q.get('files') or [])}; the files checked are {', '.join(p.name for p in paths)}")
+        else:
+            lane = [c for c in cards if c.get("id") in set(q["ids"])]
+            found += C.quota_errors(world, ents, lane, q)
+            for m, per in q["measures"].items():  # the counts as they stand, for the writer's report
+                for pop, want in per.items():
+                    k, n = C.counted(world, ents, [c for c in lane if C.typed(c)], m, pop)
+                    print(f"  {m}{'' if pop == 'all' else ' ' + pop}: {k} of {n} (wanted {want['from']}–{want['to']})")
+    for m in found:
+        print(m)
+    print(f"{len(cards)} people, {len(found)} problems")
+    return len(found)
+
+
+def quota(args: list[str]) -> int:
+    """Every writer's quota for one state, written to <out dir>/<lane>.json (atlas.careers.quotas); prints one line a
+    lane and measure."""
+    from atlas import careers as C
+    if len(args) < 3 or any("=" not in a for a in args[2:]):
+        sys.exit("usage: people.py quota <state id> <out dir> <lane>=<cards.yaml>[,<cards.yaml>…] …   (all the lanes of the state in one call)")
+    from atlas import filing
+    state, out_dir = args[0], Path(args[1])
+    world = _load_world()
+    key, lanes = filing.FOLDERS["person"].key, {}
+    for a in args[2:]:
+        lane, ids = a.split("=", 1)[0], []
+        if lane in lanes:
+            sys.exit(f"{lane} is named twice: a lane is given once, its files joined by commas")
+        for part in a.split("=", 1)[1].split(","):
+            name, _, span = part.partition("#")
+            (path,) = _files([name])
+            _not_private(world, [path])
+            cards = [c.get("id") for c in world.filed["person"][path].get(key) or []]
+            if span:
+                m = re.fullmatch(r"(\d+)-(\d+)", span)
+                if not m or not 1 <= int(m[1]) <= int(m[2]) <= len(cards):
+                    sys.exit(f"{part}: a pass is <file>#<first>-<last>, cards counted from 1 in file order ({path.name} has {len(cards)})")
+                cards = cards[int(m[1]) - 1:int(m[2])]
+            ids += cards
+        lanes[lane] = ids
+    ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
+    try:
+        quotas = C.quotas(world, ents, state, lanes)
+    except ValueError as err:
+        sys.exit(str(err))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    left = sum(1 for c in world.person_cards if c.get("state") == state) - sum(len(ids) for ids in lanes.values())
+    if left:
+        print(f"note: {left} people of {state} are in no lane: the state's band is shared out over the lanes named, as if they were the state")
+    for lane, q in quotas.items():
+        (out_dir / f"{lane}.json").write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{lane} ({q['people']} people): " + "; ".join(
+            f"{m}{'' if pop == 'all' else ' ' + pop} {w['from'] if w['from'] == w['to'] else str(w['from']) + '–' + str(w['to'])}/{w['of']}"
+            for m, per in q["measures"].items() for pop, w in per.items()))
+    first = next(iter(quotas.values()))
+    print("state: " + "; ".join(f"{m}{'' if pop == 'all' else ' ' + pop} {w['state']['from']}–{w['state']['to']}/{w['state']['of']}" for m, per in first["measures"].items() for pop, w in per.items()))
+    return 0
+
+
+def pack(args: list[str]) -> dict:
+    """What a writer of careers reads for these files (M318): per person the fixed facts, the present career, their
+    notes and what other cards say of them; and of their state its places, forces, parties, organisations, orders,
+    rank ladders and wars, with the hosts an `abroad` may name. The people on the private list (private_ids.py) are
+    left out, as subjects and as what others say."""
+    import re
+    import private_ids
+    from atlas import careers as C
+    from atlas import filing, schema, traits
+    private = private_ids.read()
+    only = None
+    if "--quota" in args:  # a pass of a long file: the people of that quota
+        at = args.index("--quota")
+        if at + 1 >= len(args):
+            sys.exit("--quota takes the file `people.py quota` wrote")
+        only, args = set(json.loads(Path(args[at + 1]).read_text(encoding="utf-8")).get("ids") or []), args[:at] + args[at + 2:]
+    paths = _files(args)
+    world = _load_world()
+    _not_private(world, paths)
+    ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
+    key = filing.FOLDERS["person"].key
+    cards = [c for p in paths for c in world.filed["person"][p].get(key) or [] if c.get("id") not in private and (only is None or c.get("id") in only)]
+    file_of = {c.get("id"): p.name for p in paths for c in world.filed["person"][p].get(key) or []}
+    states = sorted({c.get("state") for c in cards})
+    name = lambda i: {"id": i, **{l: ((ents.get(i) or {}).get("names") or {}).get(l) for l in ("zh", "en")}}  # noqa: E731
+    founded = C.founded_of(world)
+    wars = C.conflicts(world)
+    orders = {o.get("id"): o for o in world.orders}
+    link = re.compile(r"\[\[(" + schema.ids()["loose"] + r")\]\]")
+    said: dict[str, list] = {}
+    for q in world.person_cards:
+        if q.get("id") in private:
+            continue
+        for e in q.get("career") or []:
+            for other in set(link.findall(str(e.get("zh", "")))):
+                if other in file_of and other != q.get("id"):
+                    said.setdefault(other, []).append({"by": q.get("id"), "when": e.get("when"), **({"body": e["body"]} if e.get("body") else {}), "zh": e.get("zh")})
+        for r in q.get("posts") or []:
+            for other in set(link.findall(str(r.get("zh", "")))):
+                if other in file_of and other != q.get("id"):
+                    said.setdefault(other, []).append({"by": q.get("id"), "post": True, "since": r.get("since"), "body": r.get("body"), "zh": r.get("zh")})
+    commands = {}
+    for cid, c in wars.items():
+        for side in c.get("sides") or []:
+            for pid in side.get("commanders") or []:
+                commands.setdefault(pid, []).append(cid)
+    out = {"states": [], "people": [], "wars": [], "abroad": {}}
+    for c in cards:
+        pid = c.get("id")
+        card = ents.get(pid) or {}
+        out["people"].append({
+            "id": pid, "file": file_of[pid], **{l: (card.get("names") or {}).get(l) for l in ("zh", "en")}, "age": C.age(c), "population": C.population(ents, pid),
+            "fixed": {k: c[k] for k in ("sex", "born", "died", "ethnicity", "religion", "rank", "rank_standing", "posts", "party", "member_of", "faction", "titles", "clergy") if k in c},
+            "honours": [{**h, **({"given_for": orders[h["order"]]["conflict"]} if (orders.get(h.get("order")) or {}).get("conflict") else {})} for h in c.get("honours") or []],
+            "notes": c.get("notes"), "career": c.get("career"),
+            "said_of_them": {"entries": said.get(pid, []), "commander_in": commands.get(pid, []),
+                             "seated_by": [{"at": r["at"], "role": r["role"]} for r in card.get("roles") or []]}})
+    level = traits.state_level(world)
+    for sid in states:
+        under = lambda e: sid in (e.get("ancestors") or []) or e.get("state") == sid  # noqa: E731
+        held_to = C.bands(world, sid)
+        ladders = [{"force": f.get("id"), "zh": (f.get("names") or {}).get("zh"), **{k: [r.get("zh") for r in f[k]] for k in ("ranks", "enlisted_ranks") if isinstance(f.get(k), list)}}
+                   for f in world.forces if f.get("state") == sid and (isinstance(f.get("ranks"), list) or isinstance(f.get("enlisted_ranks"), list))]
+        out["states"].append({
+            **name(sid), "founded": founded.get(sid), "family": (held_to or {}).get("family"), "conditions": (held_to or {}).get("conditions"), "bands": held_to,
+            "places": [{**name(i), "subtype": e.get("subtype"), **({"founded": founded[i]} if i in founded else {})} for i, e in ents.items() if e.get("kind") == "division" and i != sid and sid in (e.get("ancestors") or [])],
+            # every place of the state that has a card, of whatever type (ministries, courts, schools, plants, bases …): a
+            # `body` may name any of them, and the writer chooses; no list of types is kept here
+            "sites": [{**name(i), "subtype": e.get("subtype"), **({"in": e["ancestors"][0]} if e.get("ancestors") else {})} for i, e in ents.items() if e.get("kind") == "place" and under(e)],
+            "forces": [{**name(f.get("id")), "founded": f.get("founded"), "parent": f.get("parent")} for f in world.forces if f.get("state") == sid],
+            "parties": [{**name(i), "founded": founded.get(i)} for i, e in ents.items() if e.get("kind") == "party" and e.get("state") == sid],
+            "organisations": [{**name(i), **({"founded": founded[i]} if i in founded else {})} for i, e in ents.items() if e.get("kind") == "organization" and under(e)],
+            "orders": [{**name(o.get("id")), **{k: o[k] for k in ("established", "award_years", "conflict") if k in o}} for o in world.orders if o.get("issuer") == sid],
+            "ladders": ladders})
+    sides = C.conflict_sides(world)
+    for cid, c in wars.items():
+        out["wars"].append({**name(cid), "start": c.get("start"), "end": c.get("end"), "a_side": sorted(s for s in states if cid in sides.get(s, set()))})
+    own = {x for s in states for x in (s, *world.ancestors(s))} | {x for x in level if any(s in world.ancestors(x) for s in states)}
+    out["abroad"] = {"states": [name(i) for i in sorted(level - own)], "blocs": [name(i) for i, e in ents.items() if e.get("kind") == "bloc"],
+                     # every organisation that is not of the person's state, of whatever type (companies, media, churches,
+                     # unions, international bodies), with its type and its state
+                     "organisations_based_outside": [{**name(i), "subtype": e.get("subtype"), "state": e.get("state")} for i, e in ents.items()
+                                                     if e.get("kind") == "organization" and e.get("state") not in own]}
+    return out
+
+
+def brief_careers(args: list[str]) -> str:
+    """The writer's brief (pipeline/tools/briefs/careers.md) filled in for one state's files and their quota."""
+    from atlas import careers as C
+    from atlas import schema
+    usage = "usage: people.py brief-careers <state id> <cards.yaml …> --quota <quota.json> --base <commit>"
+    for name in ("--quota", "--base"):
+        if name not in args or args.index(name) + 1 >= len(args):
+            sys.exit(usage)
+    at = args.index("--quota")
+    quota_file, args = args[at + 1], args[:at] + args[at + 2:]
+    at = args.index("--base")
+    base, args = args[at + 1], args[:at] + args[at + 2:]
+    state, paths = args[0], _files(args[1:])
+    q = json.loads(Path(quota_file).read_text(encoding="utf-8"))
+    world = _load_world()
+    _not_private(world, paths)
+    held_to = C.bands(world, state)
+    if held_to is None or q.get("state") != state:
+        sys.exit(f"{state} has no family of regime, or {quota_file} is another state's quota")
+    template = (ROOT / "pipeline" / "tools" / "briefs" / "careers.md").read_text(encoding="utf-8")
+    body = template.rsplit("<!-- BRIEF -->", 1)[1]
+    per_family = lambda table: next((ln.split("|", 2)[2].strip().rstrip("|").strip() for ln in template.split(f"<!-- {table} -->", 1)[1].split("<!--", 1)[0].splitlines()  # noqa: E731
+                                     if ln.startswith(f"| {held_to['family']} |")), None)
+    flavour, reasons = per_family("FLAVOUR"), per_family("REASONS")
+    if flavour is None or reasons is None:
+        sys.exit(f"pipeline/tools/briefs/careers.md has no FLAVOUR or REASONS row for the family {held_to['family']}")
+    rel = [p.relative_to(ROOT).as_posix() for p in paths]
+    lines = "; ".join(f"{sec}: {', '.join(l for l, row in schema.names('career_line').items() if row['sector'] == sec)}" for sec in schema.values("career_sector"))
+    rungs = lambda f, k: " < ".join(r["zh"] for r in f[k] if "until" not in r)  # noqa: E731
+    ladders = "; ".join(f"{(f.get('names') or {}).get('zh')}: " + " | ".join(([rungs(f, "ranks")] if isinstance(f.get("ranks"), list) else [])
+                                                                          + ([f"enlisted: {rungs(f, 'enlisted_ranks')}"] if isinstance(f.get("enlisted_ranks"), list) else []))
+                        for f in world.forces if f.get("state") == state and (isinstance(f.get("ranks"), list) or isinstance(f.get("enlisted_ranks"), list)))
+    ln = held_to["length"]
+    length = (f"under 40: {ln['median']['to_39'][0]}–{ln['median']['to_39'][1]} entries; 40–59: {ln['median']['to_59'][0]}–{ln['median']['to_59'][1]}; 60 and over: "
+              f"{ln['median']['from_60'][0]}–{ln['median']['from_60'][1]} (these are the medians your people of each age must land in; nobody under 30 has fewer than "
+              f"{ln['least']['to_29']}, under 40 fewer than {ln['least']['to_39']}, under 60 fewer than {ln['least']['to_59']}, older fewer than {ln['least']['from_60']}; nobody more than {ln['most']})")
+    mix = []
+    for m, per in q["measures"].items():
+        for pop, want in per.items():
+            who = "" if pop == "all" else f" {pop}"
+            rng = str(want["from"]) if want["from"] == want["to"] else f"{want['from']}–{want['to']}"
+            mix.append(f"  {m}{who}: {rng} of {want['of']}" + (f" (of those aged {want['from_age']} or more)" if want.get("from_age") else "")
+                       + (f"; {want['forced']} of them already count by their closed rows of `posts`" if want.get("forced") else ""))
+    e = world.entities[state]
+    from atlas import filing
+    key = filing.FOLDERS["person"].key
+    in_files = [c.get("id") for p in paths for c in world.filed["person"][p].get(key) or []]
+    ids = q.get("ids") or in_files
+    whose = ("every person of these files" if set(ids) == set(in_files) else
+             f"a pass of a long file: the {len(ids)} people from {ids[0]} to {ids[-1]} in file order, and nobody else. The other people of the file are another "
+             f"pass's: do not touch their careers (whoever takes your work in compares them with a copy made before you began)")
+    fill = {"WHOSE": whose,"FILES": "\n".join(f"  {r}" for r in rel), "FILES_ARGS": " ".join(rel), "STATE_ZH": e["names"]["zh"], "STATE_EN": e["names"]["en"], "STATE_ID": state,
+            "FAMILY": held_to["family"], "CONDITIONS": "".join(f", {c}" for c in held_to["conditions"]), "LINES": lines, "LADDERS": ladders or "none (no force of the state has a ladder)",
+            "LENGTH": length, "QUOTA": "\n".join(mix), "QUOTA_FILE": quota_file, "BASE": base, "LANE": str(q.get("lane") or state), "REGIME_NOTE": reasons, "FLAVOUR": flavour, "PEOPLE": str(q["people"])}
+    for k, v in fill.items():
+        body = body.replace("{" + k + "}", v)
+    import re
+    if left := re.findall(r"\{[A-Z_]+\}", body):
+        sys.exit(f"pipeline/tools/briefs/careers.md: {', '.join(sorted(set(left)))} is not filled")
+    return body.strip() + "\n"
 
 
 def register(args: list[str]) -> int:
@@ -237,6 +620,16 @@ def main():
         sys.exit(1 if lint(sys.argv[2:]) else 0)
     if cmd == "brief":
         print(json.dumps(brief(sys.argv[2]), ensure_ascii=False, indent=1))
+        return
+    if cmd == "careers":
+        sys.exit(1 if careers_check(sys.argv[2:]) else 0)
+    if cmd == "quota":
+        sys.exit(quota(sys.argv[2:]))
+    if cmd == "pack":
+        print(json.dumps(pack(sys.argv[2:]), ensure_ascii=False, indent=1))
+        return
+    if cmd == "brief-careers":
+        print(brief_careers(sys.argv[2:]), end="")
         return
     if cmd not in ("freeze", "check"):
         sys.exit(__doc__)

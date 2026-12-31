@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { t } from "../lib/i18n";
 import type { AtlasData, CardOf, Lang, Localized } from "../lib/types";
-import { formatDate, formatQuantity, formatSpan, formatWhen, isA, parentOf, personSeats, stateOf, yearOf } from "../lib/read";
+import { careerOf, formatDate, formatQuantity, formatSpan, formatWhen, isA, parentOf, personSeats, stateOf, yearOf } from "../lib/read";
 import { EntityLink, Groups, Rows, Section, type GroupDef } from "./CardParts";
 import { NOW } from "../lib/people";
 import { LinkedText } from "./LinkedText";
@@ -12,6 +12,8 @@ import { HonourLine } from "./Order";
 export function PersonSections({ data, entity, lang }: { data: AtlasData; entity: CardOf<"person">; lang: Lang }) {
   const f = entity.person;
   const linked = (x?: Localized) => (x ? <LinkedText text={x[lang]} data={data} lang={lang} self={entity.id} /> : null);
+  // M318: the career is read through its one reader (what each line is, which lines are labelled, which run beside)
+  const career = careerOf(entity, lang);
   const place = (id?: string) => {
     const e = id ? data.entities[id] : undefined;
     if (!e) return null;
@@ -113,16 +115,20 @@ export function PersonSections({ data, entity, lang }: { data: AtlasData; entity
     {
       key: "career",
       title: t("personCareer", lang),
-      show: !!(f.career?.length),
+      show: career.length > 0,
       body: (
         <>
-          {f.career?.length ? (
+          {career.length ? (
             <Section title={t("personCareer", lang)}>
               <ol className="space-y-1 text-[13px] leading-snug">
-                {f.career.map((c, i) => (
+                {career.map((c, i) => (
                   <li key={i} className="flex gap-3">
                     <span className="w-[6.5em] shrink-0 text-accent tabular-nums">{formatWhen(c.when, lang)}</span>
-                    <span className="min-w-0 text-ink">{linked(c)}</span>
+                    {/* a post held beside the main one is set in the muted colour; a break, a dismissal and the like carry their kind as a small label */}
+                    <span className={c.beside ? "min-w-0 text-muted" : "min-w-0 text-ink"}>
+                      {c.tag ? <span className="mr-1.5 rounded-md border border-line px-1.5 py-px align-[1px] text-[10.5px] font-medium text-muted">{c.tag}</span> : null}
+                      <LinkedText text={c.text} data={data} lang={lang} self={entity.id} />
+                    </span>
                   </li>
                 ))}
               </ol>

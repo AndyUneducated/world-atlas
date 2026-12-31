@@ -14,7 +14,7 @@
 // tsc and `python pipeline/build.py --lint` then ask for.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadSchema, parse, ROOT } from "./schema-lib.mjs";
+import { loadSchema, parse, ROOT, sealedInShapes } from "./schema-lib.mjs";
 
 const schema = loadSchema();
 const OUT = join(ROOT, "src/lib/schema");
@@ -26,6 +26,8 @@ const key = (k) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : lit(k));
 const doc = (text, pad) => (text ? `${pad}/** ${text.replace(/\*\//g, "* /")} */\n` : "");
 
 // ---- types ------------------------------------------------------------------------------------------------------------
+// `sealedToo`: set while a shape's sealed fields are written out (the type the reading layer alone sees)
+let sealedToo = false;
 function ts(node, pad = "") {
   switch (node.t) {
     case "str":
@@ -63,6 +65,7 @@ function ts(node, pad = "") {
     }
     case "obj": {
       const body = Object.entries(node.fields)
+        .filter(([, f]) => sealedToo || !f.type.sealed)
         .map(([k, f]) => `${doc(f.type.doc, pad + "  ")}${pad}  ${key(k)}${f.required ? "" : "?"}: ${ts(f.type, pad + "  ")};\n`)
         .join("");
       const own = Object.keys(node.fields).length ? `{\n${body}${pad}}` : "";
@@ -83,6 +86,14 @@ function cards() {
   for (const [name, t] of Object.entries(schema.types)) {
     const node = parse(t);
     out += `${doc(node.doc, "")}export type ${name} = ${ts(node)};\n\n`;
+    // M318: a field of a shared shape may have a reader too (`$sealed`): it is left out of the shape a component sees and
+    // written here, for the reading layer alone
+    const hidden = node.t === "obj" ? Object.entries(node.fields).filter(([, f]) => f.type.sealed) : [];
+    if (hidden.length) {
+      sealedToo = true;
+      out += `/** ${name}'s fields that are read through src/lib/read only. */\nexport type ${name}Sealed = {\n${hidden.map(([k, f]) => `  /** Readers: ${f.type.sealed}. */\n  ${key(k)}${f.required ? "" : "?"}: ${ts(f.type, "  ")};\n`).join("")}};\n\n`;
+      sealedToo = false;
+    }
   }
   out += "// ---- the kinds of card (schema/kinds/*.json) ----\n";
   const sealedTypes = {};
@@ -123,8 +134,9 @@ function tables() {
     const wordKeys = [...new Set(rows.flatMap((r) => Object.keys(r.words ?? {})))];
     const whole = wordKeys.every((k) => rows.every((r) => r.words && k in r.words));
     const wordsType = wordKeys.length ? ` & { words: ${whole ? "" : "Partial<"}Record<${wordKeys.map(lit).join(" | ")}, Word>${whole ? "" : ">"} }` : "";
-    const extra = (rows.some((r) => r.tag) ? " & { tag: Localized }" : "") + wordsType;
-    const row = (r) => `{ zh: ${lit(r.zh)}, en: ${lit(r.en)}${r.many ? `, many: ${lit(r.many)}` : ""}${r.tag ? `, tag: { zh: ${lit(r.tag.zh)}, en: ${lit(r.tag.en)} }` : ""}${wordKeys.length ? `, words: ${lit(r.words ?? {})}` : ""} }`;
+    // `label`: the site sets the value's name before what it describes as a small label (M318: a career entry's kind)
+    const extra = (rows.some((r) => r.tag) ? " & { tag: Localized }" : "") + (rows.some((r) => r.label) ? " & { label?: true }" : "") + wordsType;
+    const row = (r) => `{ zh: ${lit(r.zh)}, en: ${lit(r.en)}${r.many ? `, many: ${lit(r.many)}` : ""}${r.tag ? `, tag: { zh: ${lit(r.tag.zh)}, en: ${lit(r.tag.en)} }` : ""}${r.label ? ", label: true" : ""}${wordKeys.length ? `, words: ${lit(r.words ?? {})}` : ""} }`;
     body += `${doc(en.doc, "")}export const ${upper(name)}: Record<${pascal(name)}, Name${extra}> = {\n${Object.entries(en.values).map(([v, r]) => `  ${key(v)}: ${row(r)},\n`).join("")}};\n\n`;
   }
   const flags = (enumName, flag) => Object.entries(schema.enums[enumName].values).filter(([, r]) => r[flag]).map(([v]) => v);
@@ -165,6 +177,7 @@ function tables() {
   body += "};\n\n";
   const sealed = {};
   for (const d of Object.values(kinds)) for (const [k, v] of Object.entries(d.fields)) if (parse(v).sealed) sealed[k.replace(/\?$/, "")] = parse(v).sealed;
+  for (const [k, readers] of Object.entries(sealedInShapes(schema))) sealed[k] = readers;
   body += `/** The fields that have a reader in src/lib/read (\`$sealed\` in the definitions), with their readers. */\nexport const SEALED: Record<string, string> = ${JSON.stringify(sealed, null, 2)};\n`;
   return `${HEAD}import type { ${[...imports].sort().join(", ")} } from "./cards.gen";\n\n${body}`;
 }

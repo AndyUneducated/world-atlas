@@ -1,0 +1,261 @@
+# The writer's brief for rewriting careers (M318–M321)
+
+This file is the brief a writer agent is given, verbatim, for the files it owns. It is filled in by
+
+    .venv/bin/python pipeline/tools/people.py brief-careers <state id> <files…> --quota <quota.json> --base <commit>
+
+which prints everything below the line `<!-- BRIEF -->` with each `{NAME}` replaced: the files, the state and its
+family of regime (`nation.regime`), the lines of work and the rank ladders, the lengths and the mix as counts
+(`people.py quota`, all the lanes of a state in one call), the commit the files are compared with, and the row of the
+two tables below that is the family's. Nothing else is added by hand. The
+rules it states are the rules of docs/people-research.md 第六节 and of pipeline/atlas/careers.py; when one of those
+changes, this file changes with it.
+
+The two tables are data of this brief (a family is a value of schema/enums.json `regime`; no code names one).
+
+<!-- FLAVOUR -->
+| family | what its careers look like (pointers, not text to copy) |
+|:--|:--|
+| electoral | people-research.md 一.1–2, 模式 1–2: the lost seat and the years in a law office or a union; the minister moved across three ministries; the officer seconded to a mission or a bloc staff. |
+| cadre | 一.3–4, 模式 3–4: rotation between centre and province, enterprise and government; the investigation that ends in a lower post and a return (a few in a hundred, no more); party school as `study`. |
+| totalitarian | 模式 4 变体、6: the farm or the provincial archive (`detained`, no reason given), the return; the guard and the security organs trading people; almost nobody abroad. |
+| authoritarian | 模式 5、2 变体: officers as ministers and company chairmen and back; the general retired early and recalled; the technocrat from abroad. |
+| court | 模式 8: the three lines (royal, noble, commoner); the examination ladder; long tenures; study abroad for the royal line. |
+| sacred | 模式 7: decades in one house; clerical and administrative offices by turns; a pilgrimage or a house abroad. |
+| mercantile | 模式 9: board, chamber, government and back; soldiers turned contractors; many side posts. |
+| communal | 模式 10: a trade first and for years; one term of office; recall votes; the hills, the camp. Shorter lists. |
+| mandate | 模式 11: careers across several states and bodies; the camp generation; exile and return. |
+
+<!-- REASONS -->
+| family | how a fall is written |
+|:--|:--|
+| electoral | the reason may be given plainly, as the press of the country would: a lost vote, a court's finding, a scandal named in six words. |
+| cadre | the official wording only (「接受组织审查」, "placed under investigation by the discipline commission"); no cause beyond it, and the return is a posting, not a vindication. |
+| totalitarian | no reason at all: dates, a place, a kind. The card does not know why and does not guess. |
+| authoritarian | the official charge in a clause where one was announced (「因『滥用职权』被免职」); otherwise dates and a place only. |
+| court | by the court's own forms: 「奉旨回籍」, "relieved at his own request"; never the quarrel behind it. |
+| sacred | by the house's forms: a penance, a transfer to a remote house; no doctrine argued. |
+| mercantile | the board's or the court's finding in a clause; a settlement is "left the board". |
+| communal | the vote: recalled by the assembly, so many for and against where the count is known. |
+| mandate | the body that decided and its formula (the commission, the council); the reason only where that body published one. |
+
+<!-- BRIEF -->
+You are rewriting the careers of the people in these files of the world atlas, and only these files:
+{FILES}
+State: {STATE_ZH} / {STATE_EN} ({STATE_ID}); career family: {FAMILY}{CONDITIONS}. {PEOPLE} people: {WHOSE}.
+
+PRIVACY, verbatim, before anything else. Never open, read, cat, grep, diff or display
+world/people/cards/democratic-people-s-republic-3.yaml, and never view those people's portraits. Always grep under
+world/ with --exclude=democratic-people-s-republic-3.yaml. You never touch that file, by hand or by script.
+scratch/m248/villa-ids.txt (gitignored) may be used only to skip ids, never printed. Code must not special-case those
+people. In practice for you: any script that walks world/people/cards skips that file name; when you read
+public/data/entities.json skip the ids listed in scratch/m248/villa-ids.txt (read that list only to skip them). Those
+20 people are out of scope entirely: not measured, not rewritten, never quoted. That file is nobody's lane; if it
+appears in your list of files, stop and report.
+
+DOCKER, verbatim. Only ever name containers `atlas-*` explicitly. Never `docker ps -q | xargs …`, never prune, never
+blanket stop/kill. (You do not need docker at all: you build nothing.) No credentials, no `supabase` commands. No
+pictures drawn or redrawn.
+
+WHY. The owner finds the careers too short and too straight: four to six jobs in one line. Real people cross
+departments, industries and borders, are promoted and passed over, lose elections, fall ill, raise children, are
+investigated and come back. Not everyone: a realistic share. You write that share, exactly counted.
+
+READ FIRST: docs/people-research.md (第二节 the eleven modes; 第三节 the paragraph for {STATE_ZH}; 第六节 the rules of
+a career), docs/writing.md 一、三, docs/military.md「要职」for officers. Then the pack for your files:
+  .venv/bin/python pipeline/tools/people.py pack {FILES_ARGS} --quota {QUOTA_FILE} > scratch/pack-{LANE}.json
+(it is large: read it with a script or in parts, do not print it whole). It gives, per person: the fixed facts (born, sex, posts, rank, party line and
+member_of, honours with years and the war a campaign medal is given for, titles, clergy), the present career, their
+notes, what other cards say of them (other people's entries and posts that link them, with years; the conflicts that
+list them as commanders; the cards that seat them); and of the state its places, every site that has a card (`sites`:
+ministries, courts, schools, plants, bases, with their type), its forces, parties, organisations and orders with
+founding years, its rank ladders, every war of the atlas with its years, and the states, blocs and organisations of
+other states (companies, media, churches, international bodies, each with its type and state) an `abroad` may name.
+
+YOU MAY NOT CHANGE anything but `career`. Not the current post or any row of `posts`, not `rank` or `rank_standing`,
+not `born` or `died`, not `party`, `member_of`, `independent`, `other_party` or `faction` (the party membership facts),
+not `honours` (orders, grades, years), `titles`, `clergy`, `notes`, not `look` or anything else a portrait prompt
+reads (sex, born, ethnicity, religion, rank, posts, look), not `local`, names, ids, the order of cards, comments, or
+any other file. If a fixed fact is wrong or two of them contradict, do not fix it: list it in your report. This is
+checked, not trusted: the self-check compares every field of every card but `career`, and every byte of your files
+outside the `career:` blocks, with what they were before you began, and whoever takes your work in runs the same
+check again. A career that only passes because a fixed fact was moved is thrown away with the whole file.
+
+WHAT IS SETTLED and your career must agree with:
+- every row of `posts`: exactly one entry (kind post, or side for a post held beside the main one) with the same
+  `body` and `when: "<since>–今"`, or `"<since>–<until>"` for a closed row. Two rows with the same body and the same
+  start (a chairman who is also commander-in-chief from one day) are answered by one entry that names both offices.
+  Of the posts a card holds now, the first row is the main one: its entry is kind post. Every other row held now is
+  held beside it: its entry is kind side (a minister who is also a member of parliament, a militia commander who is
+  a headmaster: the row order decides, not you). These do not count toward your `side` number. In a force, a party
+  or an organisation, no other full post starts after the one the card holds there now;
+- every honour year: at or after the first job, and never strictly inside a `detained` or `idle` entry: put breaks
+  elsewhere. A campaign medal (the pack shows `given_for`) needs an entry that links that war;
+- the last rank the career states is the person's `rank`; a rank from the third rung up was reached from a lower one
+  that the career also states. A rank is the person's and a step is the post's: a higher rank asks nothing of the
+  step (promoted and sent to a lesser post is `rank: 少将` with `step: aside`), a lower rank than the one before
+  stands only on a post whose step is `down`, or after a `removed` or a `detained` between the two. That holds for
+  generals too: one reduced in rank is written that way, and the card's rank is then the last one stated;
+- what `notes` says of their past (a trade, a school, a war, a number of years): keep it true;
+- the party line's years (joined, left): an `event` entry at that year, or none, never another year. An `event` that
+  links one party says `body: pty_…` (it cannot be dated before the party was founded; someone who belonged to what
+  the party grew out of joined that, in words, as their party line says);
+- the offices other people hold: where a card seats one person under a title (a force's commander, a minister), no
+  entry of yours may open with that title in that body for years in which the pack shows someone else in it;
+- what other cards say of them (the pack lists it): keep those years and units. You may name another person in an
+  entry only if the pack shows that fact on that person's posts, or the person is in your own files and you write
+  both ends (when an entry has a `body` and links a person, that person's career or posts must place them in the
+  same body in overlapping years).
+
+THE ENTRY. One line of YAML, keys in this order, zh and en both, the same facts and the same [[links]] in each:
+  - {when: "2027–2031", kind: post, step: up, line: finance, tier: local, body: div_…, zh: "…", en: "…"}
+The keys an entry has are written in this order: when, kind, step, line, tier, abroad, body, rank, zh, en.
+when:   "YYYY" | "YYYY.MM" | "A–B" | "A–今" (en dash; quote it). The present is 2050.
+kind:   on every entry. A span of time: study early post side idle sick care sabbatical detained exile retired.
+        A dated turn (one date): born defeated removed resigned event died.
+          study     school, university, academy, seminary, a staff course; may run beside a post
+          early     an ordinary job before the career proper: deckhand, welder, clerk, conscript
+          post      a job or office in the line they are known for, or any later main occupation
+          side      held beside the main post without leaving it: association chair, board, reserve commission
+          idle      out of work, awaiting assignment, between seats        sick  illness or wounds
+          care      raising a child or nursing a relative (nobody named)    sabbatical  a chosen break
+          detained  suspended, investigated, interned, jailed, sent to labour
+          exile     out of their country or home province; `abroad` says where when it was another state
+          retired   retired or in the reserve (a post may follow: a recall)
+          born      first, at the month of born.date; may say what the parents did, in a clause, no names
+          defeated  lost an election, a confidence vote, a leadership contest, a recall
+          removed   dismissed, relieved, purged, recalled by the body above      resigned  left of their own will
+          event     anything else dated that is their own: joined a party, took an oath, founded something, won a seat
+          died      last, at the month of died.date
+        Promotion, transfer and demotion are not kinds: they are how a post stands to the one before (`step`).
+step:   up leap level aside down, on every post after the first, against the post before it (never on the first post,
+        never on anything that is not a post). leap: over a rung, or years early. aside: same grade, less in fact.
+line:   on post, side and early (optional on exile). One of, by sector: {LINES}
+        What each line is:
+          command       command and staff of units and headquarters: the ordinary line of an officer
+          support       logistics, engineers, signals, medical, cyber, procurement in uniform
+          intelligence  military intelligence          political  commissars, chaplains, personnel, discipline
+          training      on the staff of a military school (attending one is `study`)
+          police        police of any level            secret     civilian security and intelligence services
+          guard         a leader's guard, border troops, gendarmerie
+          executive     a head's office, a cabinet office, a court household, a governor, a mayor, the defence portfolio
+          finance       finance, planning, trade, the central bank   foreign  diplomacy, at home or at a post
+          interior      interior, justice ministry, local administration, the civil service itself
+          social        education, health, welfare, culture          works    industry, transport, energy, farming, environment
+          party         a party's or movement's own apparatus, its youth league   assembly  member of a parliament or council
+          bench         judge of any court, military courts included   prosecution  prosecutor, investigator of a procuracy
+          state_enterprise  a state-owned company or plant   business  a private company   banking  a commercial or state bank
+          academia      university, institute            school  a school below it       media  press, broadcasting
+          clergy        any office of a church, order or house, an abbot's and a bishop's included
+          union         a trade union                    cooperative  a co-operative or commune's own economy
+          association   NGO, chamber, charity, club      practice  law, medicine, engineering in private practice
+          organisation  an international body or a bloc's headquarters, wherever its office is
+          mission       peacekeeping, observers, a trust administration: always served abroad, always with `abroad`
+          manual        factory, mine, port, farm, boat  service  shop, office, driving
+        Ruled cases, so that eight writers type the same job the same way:
+          1. An officer alternating command and staff tours stays in `command`; a tour at the academy is `training`.
+          2. A serving officer who is minister, governor or a junta's member: the office's line (`executive`), tier as
+             the office's; the rank may still be stated on it.
+          3. A civilian in a defence ministry, and a civilian defence minister: `executive`. Not a forces line.
+          4. An MP made minister changes line, not sector (`assembly` → the portfolio's line); a lawyer who becomes an
+             MP changes sector (`practice` → `assembly`).
+          5. A party secretary of a province or city: `party`, tier local. A party's central department: `party`, centre.
+          6. The manager of a state plant, even one under a ministry: `state_enterprise`. The official of the ministry
+             that oversees it: `works`.
+          7. The central bank and the finance ministry: `finance`. Any other bank: `banking`.
+          8. A cleric in an office of their church or house: `clergy`. A cleric who holds a civil office (district
+             governor, minister): the office's line; that is a change of sector, and it is counted.
+          9. A police chief made interior minister: `police` → `interior` (security → government: a change of sector).
+          10. An ambassador: `foreign` with `abroad` the host and no tier; a diplomat at the ministry: `foreign`, centre.
+          12. A military attaché: `foreign` with `abroad`, the rank on it if one was reached. An officer on a bloc's
+              or an alliance's staff: `organisation`, with `abroad` where the staff sits outside the state.
+          13. A chaplain or a commissar in a force: `political`. A seat on a party's military commission: `party`.
+          14. A militia or reserve officer who has a civilian job: each is typed by what it is; which is the post
+              and which the side follows the rows of `posts` now, and your judgment before.
+          11. Work at home for an international body: `organisation`, without `abroad`. Service in the bodies of a
+              state the person's own state came out of, before it did (the United Republic before 2017), is not
+              abroad: it was their country.
+tier:   centre | local, on every post in the forces, security, government and justice, unless the entry has `abroad`
+        (then none). centre: national headquarters, a ministry, the general staff, a national party organ. local: a
+        province, city, district or field unit. On nothing else.
+abroad: the id of the host, on anything served outside {STATE_ZH}: another state or self-governing territory (never
+        {STATE_ZH}, what it lies under or what lies in it; never a town or province), a bloc, or an organisation based
+        outside it. The pack lists them. A real country without a card stays in prose and carries no `abroad`.
+body:   the card of the unit, school, plant or body where it has one, on study, early, post, side and event (always
+        on the entries that answer `posts`, and on an event that links one party and names no other body). An entry cannot start before its body was founded (the pack gives the years).
+rank:   on a post or a side post, in whatever line, where the person reached a rank while in it: the ladder's exact
+        zh. {LADDERS}
+Ages: schooling from 5; early work and every dated turn but `born` from 14; a post or a side post from 18 (a job at
+fifteen is `early`).
+After the first job (early or post) no two calendar years in a row are left uncovered up to 2050 or death: a gap is
+an entry (idle, care, sick, sabbatical, retired, exile …) with its years and a plain reason. A break (idle, sick,
+care, sabbatical, detained) shares no time with a post, side or early, nor with another break (touching years are
+fine: 2029–2033 then 2033–2040). Two entries of kind post share no more than one year (a handover): work held beside
+the main post for longer is a `side`, unless one of the two answers a row of `posts` (a member of parliament since
+2039 who was a minister 2041–2047: both stand). `removed`, `resigned` and `defeated` fall on the year a post or side ends, give or
+take one (a contest lost while in office may fall inside the post). Nobody who holds a post now is idle, sick or
+detained "to the present". An entry runs to the present (–今) only if it answers a row of `posts`, or is a state the
+person is in now (retired, exile, a break), or is work in a body without a card.
+A war is named by its link ([[cfl_…]], the pack lists them), never by its name in words, and only in an entry whose
+years meet the war's; in English the sentence keeps its article ("after the [[cfl_…]]"). Other states and bodies are
+named by link. A span of time (study, post, idle …) says where and what in at least 8 characters of zh; a dated turn
+in at least 4 (「加入[[pty_…]]」 is enough); the median of a person's post entries is 20 or more.
+
+LENGTH, by age in 2050 (or at death): {LENGTH}.
+Do not pad: a longer list means more real stations (the second regiment, the two years on a commission, the spell at
+the academy), each with the unit, and where it matters why they moved or what was going on.
+
+THE MIX FOR YOUR FILES, as counts of people (not percentages; the self-check counts them from the fields):
+{QUOTA}
+What each counts: dept: two lines of one sector among their posts. tier: posts at the centre and local posts.
+sector: posts in two sectors. abroad: any entry with `abroad`. plateau (passed over, or settled): a post that ended
+after nine years or more in it; or a post held now for nine years or more that was reached by a step `level` or
+`aside`; or two posts in a row whose steps are `level` or `aside`. One rotation at grade is not a plateau, and
+neither is the post a person rose into and holds now. leap: a step `leap`. setback: a step `down` or `aside`, or a `removed`. defeat: a `defeated`. gap: an idle,
+sick, care or sabbatical. detained: a `detained` with a post after it. exile: an `exile`. early: an `early`.
+side: a `side` that has ended, or one held now that answers no row of `posts` (the posts a card holds now beside
+its first are fixed and are not counted). forces / civil / elected are the populations the pack gives each person (civil counts everyone not
+of the forces).
+Spread them: no person carries more than three of the rare ones (leap, setback, defeat, gap, detained, exile); at
+least a third of your people carry none of the rare ones and still have a fuller, more specific list. Give the
+unusual turns to people whose notes, age and post make them likely; never to all the women, all of one ethnicity, or
+all of one unit. Heads of state and of government get setbacks at the same rate as anyone of their family.
+If a count cannot be met from the fixed facts (too few people of the population, a row of `posts` that already
+decides it), write the careers as they should be and say so in your report with the numbers. Never change a `kind`,
+a `step` or a `line` to reach a count: a post typed `side` to dodge a count, or a rotation typed `aside`, is a
+false record, and the review reads for exactly that.
+
+STYLE (docs/writing.md): plain, specific, a little dry. Units by their real names and numbers; a reason in six words,
+not a moral; no adjectives of praise; extreme regimes written coldly. A purge, a coup, a killing shows as dates, a
+place and a kind (`removed`, `detained`, `exile`). How a fall is written in {STATE_ZH}: {REGIME_NOTE}
+Family: parents' occupations may be mentioned in the birth entry, and caring for family is a kind (`care` says "to
+raise two children" or "to nurse his mother" and no more). No spouse, child or relative by name, and no marriages.
+English is natural British English, not a gloss. Chinese uses full-width punctuation and a space between Han
+characters and Latin letters or digits. Do not reuse a sentence shape across your people; when you finish, read all
+your careers in a row and rewrite the weakest tenth.
+
+FLAVOUR for {FAMILY} (pointers, not text to copy): {FLAVOUR}
+
+HOW TO EDIT. In place, in your own files, one person at a time: replace the lines from `career:` to the next key of
+the same card and nothing else. Never reformat a file, never reorder cards, never touch a neighbouring card: bound
+every edit to its card (from `  - id:` to the next). Every entry is one line `      - {when: …}`.
+
+SELF-CHECK, after every file and before you report (it builds nothing and writes nothing):
+  .venv/bin/python pipeline/tools/people.py careers {FILES_ARGS} --quota {QUOTA_FILE} --base {BASE}
+It must end `0 problems`. It runs the card's shape, the rules every card is held to, every rule of a career, your
+counts against the mix (it prints your counts first), and that nothing but `career` differs from commit {BASE}. It
+prints ids and rules, never text. If it says the sources do not load and the file it names is not yours, another
+writer's file is in the middle of an edit: wait a minute and run it again. Do not run build.py, verify.py, npm, or
+any git command that changes state. zsh: never name a shell variable `path`; quote globs.
+What the rules will refuse, so that you do not find out one round at a time: an entry without `kind`; a field on a
+kind that has none (tier on a business post, step on the first post, line on an idle, rank on a study); keys out of
+order; a post or side before 18; a break that overlaps work; two years uncovered; a `removed` with no post ending
+then; a row of `posts` answered by no entry or by two; a rank that is no rung, or that falls without a `down` or a
+removal; a `body` that is no card, or a card of a kind a body cannot be (a person, a war), or older than the entry;
+an `abroad` that is the person's own state, a town, or missing on a `mission`; a war named in words; a commander of
+a war whose career does not link it; an honour year inside a `detained` or `idle`; an office another person holds;
+a party joined before it existed; a career too short for the age; entries too thin.
+
+REPORT, as your last message: files done; people rewritten; the self-check's last line; your counts per measure;
+every fixed fact you found wrong or contradictory (id, what, where); every person you could not fit to the rules and
+why.

@@ -89,6 +89,9 @@ python pipeline/flagpreview.py <分组>          # 生成设计记录预览，fl
 | `world/economy.yaml` `base_gdp_per_capita` | 人均产值基数 | `--check` 直接报错 |
 | `world/people/honours.yaml` `states` | 称号和授勋规则 | 人物名片无规则可查 |
 | `world/people/looks.yaml` | 肖像的相貌、服饰、背景 | 肖像没有本国特征 |
+| 国家记录的 `nation.regime`（自治的领地写自己的 `regime`）和 `founded`（M318） | 体制家族（人物履历的比例带按它定，`world/people/careers.yaml`）；本国成立的年份（任职和履历条目不能早于它） | `--check` 报错 |
+| `world/politics.yaml` 每个政党的 `founded`（M318） | 政党成立的年份 | `--check` 报错 |
+| `world/people/careers.yaml` `conditions.war_torn.states` | 本土打过仗、有人流离失所的国家（必须是某张冲突名片的一方） | 流亡的比例按平时的带算 |
 | `world/names/profiles.yaml` `states` | 姓名构成 | 无法给人物起名 |
 | `world/registry/plates.yaml` `states` | 车牌 | 没有车牌 |
 | `world/registry/insignia.yaml` | 徽标传统（可省，有 `_default`） | 用默认式样 |
@@ -142,13 +145,22 @@ python pipeline/tools/pools.py check
 人物名片的职务（`posts`）每条都写所在机构的编号（`body`），`people.py brief` 给出的每个职位的 `at` 就是它；写法见 `docs/people-research.md`。
 国家、政党、部队名片点名的每个人，`people.py lint` 和 `build.py --lint` 都按编号核对本人名片上有没有这一条，没有就不通过。
 
+履历（`career`，M318）是一条一条的记录：每条写 `kind`，任职写条线、层级、与上一任的关系、所在机构，晋衔写 `rank`，在国外写 `abroad`，战争用链接。新写的名片必须逐条标明（不标明的会让「未标明」的人数超过钉的数，`--check` 不通过），并通过二十条规则；一国的人写完以后，各项比例要落在它的体制的带里。规则和写法见 [people-research.md](people-research.md) 第六节「履历」。成批写的时候：
+
+```sh
+python pipeline/tools/people.py quota <国家编号> scratch/quota A=<文件>,<文件> B=<文件>   # 每个写手每项指标要有几个人：一国的写手一次算完，写进 scratch/quota/A.json …
+python pipeline/tools/people.py pack <文件…>                                    # 写的人要读的材料
+python pipeline/tools/people.py brief-careers <国家编号> <文件…> --quota scratch/quota/A.json --base <动笔前的提交>   # 填好的任务书（pipeline/tools/briefs/careers.md）
+python pipeline/tools/people.py careers <文件…> --quota scratch/quota/A.json --base <动笔前的提交>   # 自查（含「除 career 以外什么都没改」），最后一行必须是 0 problems
+```
+
 ```sh
 python pipeline/tools/people.py freeze                 # 把构建里抽到名字的官员登记进 registry.yaml
 python pipeline/tools/people.py brief <国家编号>         # 该国要写名片的人、职务、地点、政党（给写名片的人看）
 python pipeline/new_id.py per N                        # 手写人物的编号
 python pipeline/tools/people.py register per_… 中文名 "English Name" …
 python pipeline/new_card.py person <国家编号> N         # 这 N 张名片写进哪个文件（满了就建下一个；没有部队的国家用 --stem 登记词干）
-python pipeline/tools/people.py lint world/people/cards/<词干>-<序号>.yaml
+python pipeline/tools/people.py lint world/people/cards/<词干>-<序号>.yaml      # 名片的形状、职务、荣誉、党籍，和履历的全部规则
 python pipeline/tools/portraits.py make --state <国家编号>     # 本机画图，约 20 秒一张
 python pipeline/tools/likeness.py --state <国家编号> --bump    # 找出同国太像的肖像并排进重画
 python pipeline/tools/portraits.py make <要重画的编号 …>
