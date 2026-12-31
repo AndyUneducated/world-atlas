@@ -17,6 +17,7 @@
     },
     "in": {
       "except": {
+        "src/components/Force.tsx: apart": "the forces a force's people are counted in (ForceFacts.strength_apart.in)",
         "src/components/InfoCard.tsx: s": "the division a plate series is issued in (plates.series[].in)",
         "src/flagsheet.tsx: s": "the division a plate series is issued in (plates.series[].in)"
       }
@@ -152,6 +153,14 @@
       "allow": [
         "src/lib/i18n.ts"
       ]
+    },
+    {
+      "words": "roads",
+      "why": "a road or a street is called by typeName (src/lib/read/names.ts; for a road, what its state's road system calls its class: roadClass), never by a class word typed in a sentence (M317: every secondary road of an island read 城市公路 / city road). The words are not listed here: scripts/check-reading-layer.mjs takes them from schema/enums.json (every road system's words, every network's name), so a road system added there is known here"
+    },
+    {
+      "pattern": "all\\s*\\.filter\\(\\(e\\) => isA\\(e, \"place\", \"",
+      "why": "an explore group lists the places of the types the cards' definition gives it (EXPLORE_TYPES[group].types, schema/enums.json `explore`), never of one type named in the component (M317: a type added to a group was not listed)"
     },
     {
       "pattern": "company\\??\\.unit\\b",

@@ -1,0 +1,363 @@
+# M317 (m317_content.py): figures, records and strengths (docs/debt/figure-conflicts.md as it stood at 3ab7eda8).
+# In order: 12 figures and 2 records typed in prose become tokens, with the same figure on six other cards and the
+# sentences the map no longer bears out (the Nizhdol road's course and its old sign); `strength_apart` on 33 forces
+# whose people the force above does not count, and one strength raised (the six services of mil_7gsnm5 make
+# 1,323,400); then by hand: a birth year a death "aged 72" bears out, and posts the careers state.
+# The roads' sentences call each road what its state's road system calls it (m317_rest.yaml does the same on
+# every other card of the two islands).
+# After the review (scratch/m317/REVIEW.md B2, S4): every `double_counted` names the force its people are counted in (`in`); the three direct
+# units of the Marovato district hold apart the reservists their own cards count (9,800 of whom 1,700 stand, 4,200 of whom 1,100, 13,000 of
+# whom 900), so that the district's 34,000 is the two armies' 30,000 and 4,000 of its own, as its card says; and two strengths of Vania rise
+# to hold the troops lent out of them (the 3rd Mountain Division its 7th Brigade, the Army the rotating battalions).
+edits:
+- id: nat_5waqej
+  old: 皮卢岛以东，面积约 2900 平方公里
+  new: 皮卢岛以东，面积约 {{stats.area_km2_mapped~100}} 平方公里
+- id: nat_5waqej
+  old: covers about 2,900 km²
+  new: covers about {{stats.area_km2_mapped~100}} km²
+- id: nat_5waqej
+  old: 平均海拔约 170 米，像一块从海里抬起的台地
+  new: 平均海拔约 {{stats.elev_mean_m~10}} 米，像一块从海里抬起的台地
+- id: nat_5waqej
+  old: with an average height of about 170 m
+  new: with an average height of about {{stats.elev_mean_m~10}} m
+- id: nat_e7syqw
+  old: 瓦希拉群岛的主岛，面积约 250 平方公里
+  new: 瓦希拉群岛的主岛，面积约 {{stats.area_km2_mapped~10}} 平方公里
+- id: nat_e7syqw
+  old: the main island of the Vahira Islands, about 250 km²
+  new: the main island of the Vahira Islands, about {{stats.area_km2_mapped~10}} km²
+- id: nat_zhnfs6
+  old: 瓦希拉群岛的东侧，面积约 140 平方公里
+  new: 瓦希拉群岛的东侧，面积约 {{stats.area_km2_mapped~10}} 平方公里
+- id: nat_zhnfs6
+  old: the eastern side of the Vahira Islands, about 140 km²
+  new: the eastern side of the Vahira Islands, about {{stats.area_km2_mapped~10}} km²
+- id: nat_z1x5j4
+  old: 瓦希拉群岛的西南，面积约 130 平方公里
+  new: 瓦希拉群岛的西南，面积约 {{stats.area_km2_mapped~10}} 平方公里
+- id: nat_z1x5j4
+  old: the south-west of the Vahira Islands, about 130 km²
+  new: the south-west of the Vahira Islands, about {{stats.area_km2_mapped~10}} km²
+- id: nat_4z65yt
+  old: 总面积约 520 平方公里，最高处在塔鲁卡岛，海拔 245 米
+  new: 总面积约 {{stats.area_km2_mapped~10}} 平方公里，最高处在塔鲁卡岛，海拔 {{nat_zhnfs6.stats.elev_max_m~1}} 米
+- id: nat_4z65yt
+  old: about 520 km² in all and rising to 245 m on Taruka
+  new: about {{stats.area_km2_mapped~10}} km² in all and rising to {{nat_zhnfs6.stats.elev_max_m~1}} m on Taruka
+- id: nat_9fy0x5
+  old: 围成的海湾，面积约 450 平方公里
+  new: 围成的海湾，面积约 {{stats.area_km2_mapped~10}} 平方公里
+- id: nat_9fy0x5
+  old: enclosed by the three Vahira Islands, about 450 km²
+  new: enclosed by the three Vahira Islands, about {{stats.area_km2_mapped~10}} km²
+- id: poi_gb80dh
+  old: 塔鲁卡岛面积约 140 平方公里
+  new: 塔鲁卡岛面积约 {{nat_zhnfs6.stats.area_km2_mapped~10}} 平方公里
+- id: poi_gb80dh
+  old: Taruka Island covers about 140 km²
+  new: Taruka Island covers about {{nat_zhnfs6.stats.area_km2_mapped~10}} km²
+- id: div_ykkw7q
+  old: 名字意为「远方的岩石」，总面积约 500 平方公里
+  new: 名字意为「远方的岩石」，陆地面积合计约 {{nat_4z65yt.stats.area_km2_mapped~10}} 平方公里
+- id: div_ykkw7q
+  old: together they cover about 500 km²
+  new: together they have about {{nat_4z65yt.stats.area_km2_mapped~10}} km² of land
+- id: nat_y6cx46
+  old: 面积约 1520 平方公里
+  new: 面积约 {{stats.area_km2_mapped~10}} 平方公里
+- id: nat_y6cx46
+  old: an area of about 1520 km²
+  new: an area of about {{stats.area_km2_mapped~10}} km²
+- id: nat_7mhm8e
+  old: 皮图库维特群岛中的海峡，宽约 5 公里
+  new: 皮图库维特群岛中的海峡，宽约 {{stats.width_km~1}} 公里
+- id: nat_7mhm8e
+  old: A strait in the Pitukuviit Islands, about 5 km wide
+  new: A strait in the Pitukuviit Islands, about {{stats.width_km~1}} km wide
+- id: nat_b1fv64
+  old: 东南隔着宽约 5 公里的皮图克马苏克海峡
+  new: 东南隔着宽约 {{nat_7mhm8e.stats.width_km~1}} 公里的皮图克马苏克海峡
+- id: nat_b1fv64
+  old: it faces Naukkaq Island across the Pitukmasuq Strait, about 5 km wide
+  new: it faces Naukkaq Island across the Pitukmasuq Strait, about {{nat_7mhm8e.stats.width_km~1}} km wide
+- id: nat_dstxyg
+  old: 皮图克尤阿克岛东南，隔着宽约 5 公里
+  new: 皮图克尤阿克岛东南，隔着宽约 {{nat_7mhm8e.stats.width_km~1}} 公里
+- id: nat_dstxyg
+  old: Pitukjuaq, across the Pitukmasuq Strait, about 5 km wide
+  new: Pitukjuaq, across the Pitukmasuq Strait, about {{nat_7mhm8e.stats.width_km~1}} km wide
+- id: nat_554jpc
+  old: 两岛之间的皮图克马苏克海峡宽约 5 公里
+  new: 两岛之间的皮图克马苏克海峡宽约 {{nat_7mhm8e.stats.width_km~1}} 公里
+- id: nat_554jpc
+  old: the Pitukmasuq Strait between the two islands is about 5 km wide
+  new: the Pitukmasuq Strait between the two islands is about {{nat_7mhm8e.stats.width_km~1}} km wide
+- id: div_zq16x4
+  old: 皮图克马苏克海峡宽约 5 公里
+  new: 皮图克马苏克海峡宽约 {{nat_7mhm8e.stats.width_km~1}} 公里
+- id: div_zq16x4
+  old: The Pitukmasuq Strait between them, about 5 km wide
+  new: The Pitukmasuq Strait between them, about {{nat_7mhm8e.stats.width_km~1}} km wide
+- id: rte_nswmxp
+  old: 领道 N05A-S107，全长约 760 公里
+  new: 干线公路 N05A-S107，全长约 {{stats.length_km~10}} 公里
+- id: rte_nswmxp
+  old: territorial highway N05A-S107, about 760 km long
+  new: trunk road N05A-S107, about {{stats.length_km~10}} km long
+- id: rte_q4mx9d
+  old: 市道 VAN-X3，全长约 110 公里
+  new: 次级公路 VAN-X3，全长约 {{stats.length_km~1}} 公里
+- id: rte_q4mx9d
+  old: city road VAN-X3, about 110 km long
+  new: secondary road VAN-X3, about {{stats.length_km~1}} km long
+- id: rte_k2rt8b
+  old: 市道 KAS-X1，全长约 120 公里
+  new: 次级公路 KAS-X1，全长约 {{stats.length_km~10}} 公里
+- id: rte_k2rt8b
+  old: city road KAS-X1, about 120 km long
+  new: secondary road KAS-X1, about {{stats.length_km~10}} km long
+- id: rte_t5pa1n
+  old: 市道 TRV-X1，全长约 40 公里，从特里瓦莱的首都梅杜里出发，向西北穿过中谷盆地边上的村庄和高山牧场，到达下谷停火线口岸
+  new: 次级公路 TRV-X1，全长约 {{stats.length_km~10}} 公里，从特里瓦莱的首都梅杜里出发，先向西上到中谷盆地边上的村庄和高山牧场，再绕着山坡折向北，最后转回东面，到达下谷停火线口岸
+- id: rte_t5pa1n
+  old: city road TRV-X1, about 40 km long. From Meduri, the capital of Trivale, it runs north-west past the villages and high pastures on the edge of the Middle Valley basin to the Lower Valley Ceasefire Line Crossing
+  new: secondary road TRV-X1, about {{stats.length_km~10}} km long. From Meduri, the capital of Trivale, it climbs west to the villages and high pastures on the edge of the Middle Valley basin, bends north round the mountainside and turns back east to the Lower Valley Ceasefire Line Crossing
+- id: rte_t5pa1n
+  old: 上面写着「尼日多尔 30 公里」
+  new: 上面写着「尼日多尔 50 公里」
+- id: rte_t5pa1n
+  old: an old sign still reads 'Nizhdol 30 km'
+  new: an old sign still reads 'Nizhdol 50 km'
+- id: nat_prhp24
+  old: 瓦洛高速铁路以约 75 公里长的洛米西鲁河特大桥跨过河流和两岸的低地，这是领地最长的铁路桥。
+  new: 瓦洛高速铁路以约 {{rte_px6pnc.structures.bridge.km~1}} 公里长的洛米西鲁河特大桥跨过河流和两岸的低地，这是{{rte_px6pnc.record:longest_wheeled_railway_bridge@region}}。
+- id: nat_prhp24
+  old: about 75 km long and the longest railway bridge in the territory
+  new: about {{rte_px6pnc.structures.bridge.km~1}} km long and the {{rte_px6pnc.record:longest_wheeled_railway_bridge@region}}
+- id: mil_ws39as
+  old: '    strength: 12000
+
+    '
+  new: "    strength: 12000\n    strength_apart: {count: 12000, as: reserve}\n"
+- id: mil_nvt7z2
+  old: '    strength: 3600
+
+    '
+  new: "    strength: 3600\n    strength_apart: {count: 3600, as: double_counted, in: mil_przeg1}\n"
+- id: mil_9f8r2c
+  old: '    strength: 3300
+
+    '
+  new: "    strength: 3300\n    strength_apart: {count: 3300, as: double_counted, in: mil_xfvz7g}\n"
+- id: mil_pcztdz
+  old: '    strength: 3300
+
+    '
+  new: "    strength: 3300\n    strength_apart: {count: 3300, as: double_counted, in: mil_xfvz7g}\n"
+- id: mil_989y4w
+  old: '    strength: 3800
+
+    '
+  new: "    strength: 3800\n    strength_apart: {count: 3800, as: double_counted, in: mil_przeg1}\n"
+- id: mil_pty9r2
+  old: '    strength: 2900
+
+    '
+  new: "    strength: 2900\n    strength_apart: {count: 2900, as: double_counted, in: mil_xv0fnz}\n"
+- id: mil_d8wrak
+  old: '    strength: 2800
+
+    '
+  new: "    strength: 2800\n    strength_apart: {count: 2800, as: double_counted, in: mil_xv0fnz}\n"
+- id: mil_9cfnr6
+  old: '    strength: 120
+
+    '
+  new: "    strength: 120\n    strength_apart: {count: 120, as: double_counted, in: [mil_v68ybb, mil_p5bdah]}\n"
+- id: mil_ffz9eg
+  old: '    strength: 4800
+
+    '
+  new: "    strength: 4800\n    strength_apart: {count: 3600, as: double_counted, in: mil_3nga8e}\n"
+- id: mil_3d2j0p
+  old: '    strength: 3800
+
+    '
+  new: "    strength: 3800\n    strength_apart: {count: 1700, as: double_counted, in: mil_z9zhwt}\n"
+- id: mil_vcq275
+  old: '    strength: 1200
+
+    '
+  new: "    strength: 1200\n    strength_apart: {count: 640, as: double_counted, in: mil_z9zhwt}\n"
+- id: mil_1trfec
+  old: '    strength: 900
+
+    '
+  new: "    strength: 900\n    strength_apart: {count: 600, as: separate_roll}\n"
+- id: mil_y6j1cm
+  old: '    strength: 22000
+
+    '
+  new: "    strength: 22000\n    strength_apart: {count: 22000, as: separate_roll}\n"
+- id: mil_e4kcge
+  old: '    strength: 380000
+
+    '
+  new: "    strength: 380000\n    strength_apart: {count: 380000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}\n"
+- id: mil_yk6j7d
+  old: '    strength: 330000
+
+    '
+  new: "    strength: 330000\n    strength_apart: {count: 330000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}\n"
+- id: mil_00ya7t
+  old: '    strength: 300000
+
+    '
+  new: "    strength: 300000\n    strength_apart: {count: 300000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}\n"
+- id: mil_kmb0ge
+  old: '    strength: 300000
+
+    '
+  new: "    strength: 300000\n    strength_apart: {count: 300000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}\n"
+- id: mil_y7qa4g
+  old: '    strength: 260000
+
+    '
+  new: "    strength: 260000\n    strength_apart: {count: 260000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}\n"
+- id: mil_ggyzcs
+  old: '    strength: 52000
+
+    '
+  new: "    strength: 52000\n    strength_apart: {count: 52000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}\n"
+- id: mil_29vv7h
+  old: '    strength: 17000
+
+    '
+  new: "    strength: 17000\n    strength_apart: {count: 17000, as: double_counted, in: mil_xn7qsy}\n"
+- id: mil_hrgegb
+  old: '    strength: 13000
+
+    '
+  new: "    strength: 13000\n    strength_apart: {count: 13000, as: double_counted, in: mil_xn7qsy}\n"
+- id: mil_xgmfer
+  old: '    strength: 12000
+
+    '
+  new: "    strength: 12000\n    strength_apart: {count: 12000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_9m67er
+  old: '    strength: 900
+
+    '
+  new: "    strength: 900\n    strength_apart: {count: 900, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_m4ecx2
+  old: '    strength: 70000
+
+    '
+  new: "    strength: 70000\n    strength_apart: {count: 70000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_ztmzhb
+  old: '    strength: 42000
+
+    '
+  new: "    strength: 42000\n    strength_apart: {count: 42000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_raphwx
+  old: '    strength: 2000
+
+    '
+  new: "    strength: 2000\n    strength_apart: {count: 2000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_44c45d
+  old: '    strength: 1500
+
+    '
+  new: "    strength: 1500\n    strength_apart: {count: 1500, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_gyqjwc
+  old: '    strength: 380000
+
+    '
+  new: "    strength: 380000\n    strength_apart: {count: 380000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_s3spaa
+  old: '    strength: 3200
+
+    '
+  new: "    strength: 3200\n    strength_apart: {count: 3200, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_t4mctc
+  old: '    strength: 72000
+
+    '
+  new: "    strength: 72000\n    strength_apart: {count: 72000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_ph0v97
+  old: '    strength: 150000
+
+    '
+  new: "    strength: 150000\n    strength_apart: {count: 150000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_w19xfa
+  old: '    strength: 128000
+
+    '
+  new: "    strength: 128000\n    strength_apart: {count: 128000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}\n"
+- id: mil_7gsnm5
+  old: '    strength: 1320000
+
+    '
+  new: '    strength: 1324000
+
+    '
+- id: mil_42b6ab
+  old: '    strength: 6600
+
+    '
+  new: "    strength: 6600\n    strength_apart: {count: 6600, as: double_counted, in: [mil_cn9k0e, mil_n0f433]}\n"
+- id: per_ekpxt5
+  old: 'born: {date: "1878-03-11",'
+  new: 'born: {date: "1902-03-11",'
+- id: per_ekpxt5
+  old: '{when: "1878.03",'
+  new: '{when: "1902.03",'
+- id: per_ekpxt5
+  old: '{when: "1896–1925",'
+  new: '{when: "1921–1925",'
+- id: per_0s5sqh
+  old: '      - {body: div_r9whm0, zh: "共产党总书记、国家主席", en: "General Secretary of the Communist Party and President", since: "2021.03", until: "2040.10"}
+
+    '
+  new: "      - {body: div_r9whm0, zh: \"共产党总书记\", en: \"General Secretary of the Communist Party\", since: \"2021.03\", until: \"2040.10\"}\n      - {body: div_r9whm0, zh: \"国家主席\", en: \"President\", since: \"2021.03\", until: \"2041.03\"}\n      - {body: div_r9whm0, zh: \"部长会议主席\", en: \"Chairman of the Council of Ministers\", since: \"2017.10\", until: \"2021.03\"}\n"
+- id: per_eca7za
+  old: '      - {body: div_p735rv, zh: "联合共和国总统", en: "President of the United Republic", since: "2010.09", until: "2017.11"}
+
+    '
+  new: "      - {body: div_p735rv, zh: \"联合共和国总统\", en: \"President of the United Republic\", since: \"2010.09\", until: \"2017.11\"}\n      - {body: div_p735rv, zh: \"流亡总统\", en: \"President in exile\", since: \"2017.11\", until: \"2022.03\"}\n      - {body: div_p735rv, zh: \"国民议会议长\", en: \"Speaker of the National Assembly\", since: \"2005\", until: \"2010\"}\n      - {body: div_p735rv, zh: \"外交部长\", en: \"Minister of Foreign Affairs\", since: \"2000\", until: \"2005\"}\n      - {body: div_p735rv, zh: \"内政部长\", en: \"Minister of the Interior\", since: \"1994\", until: \"1999\"}\n"
+- id: per_1phxn6
+  old: '      - {body: div_nyb354, zh: "邦联主席", en: "President of the Confederation", since: "2049.01", until: "2049.12"}
+
+    '
+  new: "      - {body: div_nyb354, zh: \"邦联主席\", en: \"President of the Confederation\", since: \"2049.01\", until: \"2049.12\"}\n      - {body: div_nyb354, zh: \"邦联主席\", en: \"President of the Confederation\", since: \"2042.01\", until: \"2042.12\"}\n      - {body: div_nyb354, zh: \"联邦委员、外交事务部部长\", en: \"Federal Councillor, head of the Department of Foreign Affairs\", since: \"2037.01\", until: \"2049.12\"}\n"
+- id: mil_1xjtb1
+  old: '    strength: 9800
+
+    '
+  new: "    strength: 9800\n    strength_apart: {count: 8100, as: reserve}\n"
+- id: mil_vk31kb
+  old: '    strength: 4200
+
+    '
+  new: "    strength: 4200\n    strength_apart: {count: 3100, as: reserve}\n"
+- id: mil_t5jmjg
+  old: '    strength: 13000
+
+    '
+  new: "    strength: 13000\n    strength_apart: {count: 12100, as: reserve}\n"
+- id: mil_3nga8e
+  old: '    strength: 7000
+
+    '
+  new: '    strength: 8500
+
+    '
+- id: mil_z9zhwt
+  old: '    strength: 69000
+
+    '
+  new: '    strength: 73000
+
+    '

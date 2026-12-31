@@ -55,7 +55,7 @@
     "id": "id:person|force",
     "grade?": "str",
     "ungraded?": {
-     "$doc": "Holds a graded order without a grade as the order says it may be held (`order.ungraded`). A holder with neither this nor a grade, on an order with grades, is one whose grade the cards do not record (known debt: honour_without_grade).",
+     "$doc": "Holds a graded order without a grade as the order says it may be held (`order.ungraded`). Every holder of an order with grades has this or a grade (atlas/orders.py honour_errors).",
      "$const": true
     },
     "years?": "int[]"

@@ -52,12 +52,21 @@ def at_home(entities: dict, issuer: str, state: str) -> bool:
             or (by.get("kind") == "bloc" and state in (by.get("member_nations") or [])))
 
 
-def goes_ungraded(entities: dict, facts: dict, state: str | None) -> bool:
-    """Whether a holder of that state may hold the order without one of its grades: the order says that is a way of
-    holding it (`ungraded`), and for whom (`holders`: any holder, or the issuer's own people, for whom the order
-    is at_home, as where the grades are for foreigners)."""
+# `ungraded.holders` (schema/enums.json ungraded_holders) → the kinds of holder it lets go without a grade, and whether
+# only those for whom the order is their own state's to give (at_home)
+UNGRADED = {"any": (HOLDERS, False), "own": (HOLDERS, True), "own_units": (("force",), True)}
+
+
+def goes_ungraded(entities: dict, facts: dict, state: str | None, kind: str) -> bool:
+    """Whether a holder of that kind (person, force) and state may hold the order without one of its grades: the
+    order says that is a way of holding it (`ungraded`), and for whom (`holders`: any holder; the issuer's own, for
+    whom the order is at_home, as where the grades are for foreigners; or the issuer's own units alone, as where a
+    unit is honoured as a body and its people each in a grade)."""
     u = facts.get("ungraded")
-    return bool(u) and (u.get("holders") == "any" or (u.get("holders") == "own" and at_home(entities, facts["issuer"], state or "")))
+    if not u:
+        return False
+    kinds, own = UNGRADED[u["holders"]]
+    return kind in kinds and (not own or at_home(entities, facts["issuer"], state or ""))
 
 
 # what a record's words may not say, because a field says it (M314 review B1). A count of conferrals is the number
@@ -241,7 +250,7 @@ def holders(entities: dict) -> dict[str, list[dict]]:
             # without a grade on an order that has grades: `ungraded` where the order says that is a way for this
             # holder to hold it (goes_ungraded); neither where it is a known fault (debt: honour_without_grade)
             f = orders[h["order"]]["order"]
-            plain = "grade" not in h and bool(f.get("grades")) and goes_ungraded(entities, f, state_of(p))
+            plain = "grade" not in h and bool(f.get("grades")) and goes_ungraded(entities, f, state_of(p), p["kind"])
             out[h["order"]].append({"id": p["id"], **({"grade": h["grade"]} if "grade" in h else {}), **({"ungraded": True} if plain else {}),
                                     **({"years": years} if years else {})})
     for oid, held in out.items():
@@ -270,11 +279,12 @@ def honour_errors(world, entities: dict) -> list[str]:
       added) is written exactly for a grade of an order whose grades are bars (grade_style device), and is not
       before the medal.
     - The words of a record say how and for what, not when or how often (prose_errors).
-    - Each year is from the order's establishment on (known debt: award_before_established), not after the
+    - Each year is from the order's establishment on (known debt: award_before_established), one of the order's
+      `award_years` where it is given only on set occasions (a bar's year too), not after the
       holder's death unless the record says `posthumous`, and not after the atlas's present; the years are in order and none twice (so ×N is the number
       of years, by construction). An honour gives its year. Known debt: honour_without_year.
     The order's own record: its grades have keys, each once; `abroad` holds the order's own name (the link stands
-    where the name does)."""
+    where the name does); `award_years` are in order, from its establishment to the present."""
     from .people import NOW, _year  # noqa: PLC0415
     out: list[str] = []
     orders = {k: e for k, e in entities.items() if e.get("kind") == "order"}
@@ -289,6 +299,12 @@ def honour_errors(world, entities: dict) -> list[str]:
             out.append(f"{oid}: `ungraded` says what holding the order without one of its grades is; it has no grades")
         if f.get("grade_style") and not keys:
             out.append(f"{oid}: `grade_style` says how its grades are written; it has no grades")
+        if "award_years" in f:
+            given = f["award_years"]
+            if not given or sorted(set(given)) != given:
+                out.append(f"{oid}: `award_years` lists each year the honour was given, in order, none twice")
+            elif given[-1] > NOW or ("established" in f and given[0] < f["established"]):
+                out.append(f"{oid}: `award_years` are the years it was given: none before it was established ({f.get('established')}), none after {NOW}, the atlas's present")
     by_name = sorted(orders.values(), key=lambda o: -len(o["names"]["zh"]))
     no_grade: dict[str, str] = {}
     no_year: dict[str, str] = {}
@@ -336,12 +352,13 @@ def honour_errors(world, entities: dict) -> list[str]:
             if "grade" in h and h["grade"] not in gs:
                 out.append(f"{at}: {h['grade']!r} is not a grade of {label} ({', '.join(gs) or 'it has none'})")
                 continue
-            if "grade" not in h and gs and not goes_ungraded(entities, f, state):
-                whom = (" by its issuer's own people, and this holder is not one of them" if (f.get("ungraded") or {}).get("holders") == "own" else "")
+            if "grade" not in h and gs and not goes_ungraded(entities, f, state, kind):
+                whom = {"own": " by its issuer's own people and units, and this holder is not one of them",
+                        "own_units": " by its issuer's own units, and this holder is not one of them", "any": ""}[f["ungraded"]["holders"]] if "ungraded" in f else ""
                 no_grade[f"{hid} {o['id']} {years[0] if years else ''}".strip()] = (
                     f"{at}: {label} is held in one of its grades ({', '.join(gs)}); write `grade`"
                     + (f" (it is held without one only{whom})" if "ungraded" in f else
-                       ", or, if the order is also held without one, say what that is and by whom on the order (`ungraded: {zh, en, holders: own | any}`)"))
+                       ", or, if the order is also held without one, say what that is and by whom on the order (`ungraded: {zh, en, holders: own | own_units | any}`)"))
             if "inscription" in h and not f.get("inscribed"):
                 out.append(f"{at}: `inscription` (the words the award bears) is written for an order whose record says `inscribed: true`; {label} does not")
             elif f.get("inscribed") and "inscription" not in h:
@@ -357,6 +374,11 @@ def honour_errors(world, entities: dict) -> list[str]:
             for y in years:
                 if since and y < since:
                     early[f"{hid} {o['id']} {y}"] = f"{at}: {label} was established in {since}, after its award in {y}"
+                elif "award_years" in f and y not in f["award_years"]:
+                    out.append(f"{at}: {label} was given in {', '.join(map(str, f['award_years']))} (its `award_years`) and in no other year; this award is dated {y}")
+            for y in added:  # a bar or device is given on the order's occasions too
+                if "award_years" in f and y not in f["award_years"]:
+                    out.append(f"{at}: {label} was given in {', '.join(map(str, f['award_years']))} (its `award_years`) and in no other year; its bar is dated {y}")
     out += debt.settle("honour_without_grade", no_grade)
     out += debt.settle("honour_without_year", no_year)
     out += debt.settle("award_before_established", early)

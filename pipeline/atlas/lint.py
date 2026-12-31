@@ -30,3 +30,39 @@ def source_errors(world: World) -> list[str]:
         elif g.get("states"):
             bad.append(f"region {region}: an island of states needs ref_owner, its landmass code (docs/codes.md)")
     return bad  # the registries with an entry per state are held by atlas/traits.py, in --check (M315)
+
+
+STREETS = ("arterial", "collector")  # the classes of network (schema/enums.json network, `class`) that are a city's streets
+
+
+def street_link_errors(world: World, cards: dict) -> list[str]:
+    """M317: a division's text links a city street only where the street runs. A street's card says where that is:
+    `via`, the city (or the districts) it runs through, and its ancestors, the divisions it lies inside. A link is
+    held where the linking division is one the street runs through or lies inside (the city itself, its state, its
+    province: a street of theirs), or is a district of a city the street runs through (its parent is in `via`).
+    A city that links a street of another city of the same state is refused, as a district is: being under the same
+    state is not having the street. (A street is known by a number made of its city and its name, so a link written
+    for 'the street of that name here' can come to point at a street of the same name in another town when streets
+    are regenerated; 17 districts' notes did.)
+    The named limit: a street's card names its city, not the districts of the city it passes through, so a
+    district's link to a street elsewhere in its own city is not seen; whether the street crosses this district
+    is geometry, which differs by a hair between machines. Links from cards that are not divisions are not held."""
+    import re  # noqa: PLC0415
+    from . import figures, schema  # noqa: PLC0415
+    street = {n for n, row in schema.names("network").items() if row.get("class") in STREETS}
+    link = re.compile(r"\[\[(rte_[0-9a-z]{6})\]\]")
+    out = []
+    for did, rec in world.divisions.items():
+        if did not in cards:
+            continue
+        seen = set()
+        for box, key, at, _lang in figures.texts(rec):
+            for sid in link.findall(box[key]):
+                s = cards.get(sid) or {}
+                via = s.get("via") or []
+                if s.get("network") in street and sid not in seen and not (did in via or did in (s.get("ancestors") or []) or rec.get("parent") in via):
+                    seen.add(sid)
+                    towns = "、".join(cards[v]["names"]["zh"] for v in via if v in cards)
+                    out.append(f"{did} {rec['names']['zh']} {at}: links {sid} {s['names']['zh']}, a street of {towns}, which does not run in this division or in the city it is a "
+                               f"district of: link a street that runs here, or name the street without a link")
+    return out

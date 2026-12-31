@@ -118,7 +118,7 @@ def brief(state: str) -> dict:
            "honours": "One record per honour, not a sentence: {order: <id of an order below>, grade: <a key of its grades>, years: [each year]}, with "
                       "manner: {zh, en} (how it was conferred) and note: {zh, en} (what for) where the card says more. An honour with no card "
                       "(a society's prize) gives name: {zh, en} in place of order. A decoration of the person's own state is always an `order`; "
-                      "an order with grades is held in one unless its `ungraded` lets this holder go without. When and how often are fields, never "
+                      "an order with grades is held in one unless its `ungraded` lets this holder go without (holders: own_units lets its units, never a person). When and how often are fields, never "
                       "words: every conferral is a year of `years` (no 两次：, twice:, ×N in manner or note), and a bar or device added later is "
                       "grade + grade_years: [year] on an order whose grades are devices. The build writes the sentence. See docs/people-research.md 第六节.",
            "party": "The party line is words; link each party that has a card ([[pty_…]]). If it links any, write member_of beside it: the linked "

@@ -1,7 +1,7 @@
 # 企业（M300）
 
 每个国家和领地的大型企业，以及少数跨国经营的。企业是「组织」的一种（`org_type: company`），所以组织有的它都有：名称、简称、
-概况（中文 200 字以上）、由来、颜色、总部大楼（`hq`）、站在一起的政党（`parties`）；它独有的写在 `company` 块里。
+概况（中文 300–450 字，写法见 [writing.md](writing.md) 第六节；构建对所有组织共用的下限是 200 字）、由来、颜色、总部大楼（`hq`）、站在一起的政党（`parties`）；它独有的写在 `company` 块里。
 规则和检查在 `pipeline/atlas/companies.py`，网站部分在 `src/components/Company.tsx`。
 
 ## 范围（用户 2026-12-29 定）
@@ -50,7 +50,7 @@ companies:
       hq_in: div_…              # 可选：总部所在的城市（`hq` 是大楼，`hq_in` 是行政区）
       chief: {title: {zh, en}, name: {zh, en}}    # 可选：只写名字的负责人，不建人物名片
       products: {zh, en}        # 可选
-    notes: {zh, en}             # 概况：中文 200 字以上，可用 [[id]] 链接名片
+    notes: {zh, en}             # 概况：中文 300–450 字（writing.md），可用 [[id]] 链接名片
     history: {zh, en}           # 由来
 ```
 

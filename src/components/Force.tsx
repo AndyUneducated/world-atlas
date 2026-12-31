@@ -8,6 +8,7 @@ import { LINK, LinkedText } from "./LinkedText";
 import { HonourLine } from "./Order";
 import { formatDate, formatNumber, isA, isWithin, ownState } from "../lib/read";
 import { seatRow } from "./Seat";
+import { STRENGTH_APART } from "../lib/schema/tables.gen";
 
 /** An armed force's card (M229): the same parts for every force, from a state's armed forces down to a district or a
  * fleet, its motto and what it is first as every card's overview is (M287); a part it has nothing for is left out. */
@@ -26,6 +27,25 @@ export function ForceSections({ data, entity, lang }: { data: AtlasData; entity:
   const hq = f.hq ?? f.hq_in;
   if (hq) basic.push([t("forceHq", lang), link(hq)]);
   if (f.strength) basic.push([t("forceStrength", lang), lang === "zh" ? `约 ${formatNumber(f.strength, lang)} 人` : `about ${formatNumber(f.strength, lang)}`]);
+  // of them, those the force above does not count in its own total, and why (M317)
+  if (f.strength_apart) {
+    const apart = f.strength_apart;
+    // the forces they are counted in (`in`, written with double_counted), each a link
+    const counted = (typeof apart.in === "string" ? [apart.in] : (apart.in ?? [])).map((id, i) => (
+      <span key={id}>
+        {i ? (lang === "zh" ? "、" : ", ") : lang === "zh" ? "：" : ": "}
+        {link(id)}
+      </span>
+    ));
+    basic.push([
+      t("forceStrengthApart", lang),
+      <>
+        {lang === "zh" ? `${formatNumber(apart.count, lang)} 人（${STRENGTH_APART[apart.as].zh}` : `${formatNumber(apart.count, lang)} (${STRENGTH_APART[apart.as].en.toLowerCase()}`}
+        {counted}
+        {lang === "zh" ? "）" : ")"}
+      </>,
+    ]);
+  }
   const zone = (f.zone ?? []).map((id) => data.entities[id]).filter(Boolean);
   const people = [f.commander, ...f.offices];
   const kids = f.children.map((id) => data.entities[id]).filter(Boolean);

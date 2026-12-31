@@ -107,7 +107,9 @@ def forces_skeleton(state: str, zh: str, en: str, ids: list[str]) -> str:
     person = "{title: {zh: TODO, en: TODO}, name: {zh: TODO, en: TODO}}"
     common = f"""    founded: "TODO"            # YYYY or 'YYYY.MM'
     hq_in: {state}             # or hq: the base (a place)
-    strength: 0                # TODO; the forces under a force are together no stronger than it
+    strength: 0                # TODO; the forces under a force are together no stronger than it. People of a lower force whom the
+                               # total above does not count: strength_apart: {{count: N, as: separate_roll | reserve}} on that force, or
+                               # {{count: N, as: double_counted, in: <the force or [forces] they are counted in>}} (docs/military.md)
     commander: {person}
     offices: []
     motto: {{zh: TODO, en: TODO}}
@@ -227,6 +229,14 @@ features:
 #                                 from 1,000 strong), false for the rest; leaving it out is refused
 #   unit_type: province           every first-level unit of a state (schema/enums.json unit_type): its kind names its
 #                                 card, its capital and its emblems
+# A state's names (M323; `--check` holds them, atlas/traits.py name_errors):
+#   names: {{zh, en}}             the full name says the same in both: a word for what kind of body it is or what it
+#                                 says of itself (共和国 / Republic, 国家 / National, 联合会 / Federation …) that stands in
+#                                 one stands in the other. A word of that kind the table lacks is added to it
+#                                 (schema/card.json generic_name_words.terms). A land's name that holds such a word
+#                                 (an island called …岛) is read whole when it is the short name, so write one
+#   short_names: {{zh, en}}       a shorter form of the full name, made of it: the zh one of its characters in their
+#                                 order, the en one of its words. An epithet the full name lacks is not a short name
 # and one entry for each state in world/registry/files.yaml (the stem its people's and forces' files are named by:
 # `python pipeline/new_card.py` and `new_region.py forces` write it), world/people/honours.yaml (pomp, cult), world/people/looks.yaml,
 # world/names/profiles.yaml (langs), world/registry/plates.yaml and world/registry/flag-system.yaml. A language the

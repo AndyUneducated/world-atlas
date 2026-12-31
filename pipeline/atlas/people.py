@@ -197,6 +197,11 @@ def _texts(card: dict):
         yield "died.burial", card["died"]["burial"]
 
 
+# the youngest a card may make a person (docs/writing.md 第三节): at an entry of the career after the birth (schooling
+# is from 5; work is from 14, which waits for entries that say which they are, M318), and on taking a post
+FROM_AGE = {"career": 5, "post": 18}
+
+
 def _date_errors(card: dict, born: dict, entities: dict, say) -> list[str]:
     """Dates in order, ages possible, the birthplace founded by the birth year."""
     by = _year(born["date"])
@@ -227,14 +232,14 @@ def _date_errors(card: dict, born: dict, entities: dict, say) -> list[str]:
         if a < prev:
             say(f"career[{i}] {c['when']} comes before the entry above it")
         prev = a
-        if i and a - by < 5:
-            say(f"career[{i}] {c['when']}: aged {a - by}")
+        if i and a - by < FROM_AGE["career"]:
+            say(f"career[{i}] {c['when']}: aged {a - by}; after the birth, a career starts with schooling, from {FROM_AGE['career']} (work is from 14: docs/writing.md 第三节)")
     past = False
     when = lambda s: tuple(int(x) for x in s.split("."))  # noqa: E731
     for i, p in enumerate(card.get("posts") or []):
         since, until = str(p.get("since", "")), p.get("until")
-        if not re.match(rf"^{DATE}$", since) or not by + 18 <= _year(since) <= last:
-            say(f"posts[{i}].since is YYYY or YYYY.MM, from age 18")
+        if not re.match(rf"^{DATE}$", since) or not by + FROM_AGE["post"] <= _year(since) <= last:
+            say(f"posts[{i}].since is YYYY or YYYY.MM, from age {FROM_AGE['post']}")
         elif "until" in p and not (isinstance(until, str) and re.match(rf"^{DATE}$", until) and when(since)[:len(when(until))] <= when(until)
                                    and _year(until) <= last):
             say(f"posts[{i}].until is \"YYYY\" or \"YYYY.MM\" in quotes, not before since")

@@ -19,8 +19,8 @@ What may not stand there, all of it taken from the data, so that a new region's 
   each word of a name that is no ordinary word (China of People's Republic of China) and its inflections (Chinese);
 - every code that identifies a state or a land: ISO 3166-1, the World Geographic Code's letters and number, a
   landmass's code, a region's key.
-  What an ordinary word is, and which endings a Chinese name loses, are lists in schema/card.json
-  (`generic_name_words`). The data has no demonyms; the inflections stand in for them.
+  What an ordinary word is, and which endings a Chinese name loses, come from one table, schema/card.json
+  `generic_name_words` (atlas/namewords.py). The data has no demonyms; the inflections stand in for them.
 
 Nothing is exempt for being a value of an enumeration: a flag design named after its state is a state's name where
 code tests it. The only exceptions are the registered ones (scripts/state-names.json): each names the file, the name,
@@ -34,7 +34,7 @@ import re
 import tokenize
 from pathlib import Path
 
-from . import schema
+from . import namewords, schema
 
 ROOT = Path(__file__).resolve().parents[2]
 EXCEPTIONS = ROOT / "scripts" / "state-names.json"
@@ -44,8 +44,7 @@ ALSO = ("vite.config.ts", "index.html")
 SKIPPED = ("pipeline/tools/migrations/", "src/lib/schema/", "scripts/state-names.json")
 CJK = re.compile(r"[\u3400-\u9fff]")
 WORD = re.compile(r"[A-Za-z][a-z]+|[A-Z]+(?![a-z])")
-LATIN_WORD = re.compile(r"[^\W\d_]+")
-INFLECTED = r"(?:n|ns|an|ans|ian|ians|ese|i|is|ite|ites|ish|er|ers)"
+LATIN_WORD = namewords.LATIN_WORD
 TAKEN_APART = re.compile(r"\.split\(|\.partition\(|startswith\(|startsWith\(|endswith\(|endsWith\(|\.slice\(|\.removeprefix\(")
 
 
@@ -63,8 +62,7 @@ def _stems(name: str, endings: list[str]) -> set[str]:
 def table(world) -> dict:
     """What the code may not use, each with what it names: {cjk: {text: what}, phrases: {lower text: what},
     words: {lower word: what}, codes: {code: what}, numbers: {digits: what}}."""
-    generic = schema.load()["card"]["generic_name_words"]
-    plain_zh, plain_latin = set(generic["zh"]), set(generic["latin"])
+    plain_zh, plain_latin, endings = set(namewords.table()["zh"]), namewords.latin(), namewords.endings()
     t: dict[str, dict[str, str]] = {"cjk": {}, "phrases": {}, "words": {}, "codes": {}, "numbers": {}}
 
     def name(text, what: str) -> None:
@@ -72,7 +70,7 @@ def table(world) -> dict:
             return
         text = text.strip()
         if CJK.search(text):
-            for stem in _stems(text, generic["zh_endings"]):
+            for stem in _stems(text, endings):
                 if stem not in plain_zh and len(stem) >= 2:
                     t["cjk"].setdefault(stem, what)
             return
@@ -119,19 +117,15 @@ class Matcher:
         self.marked = set(ids["marked"])
         self.cjk = re.compile("|".join(sorted(map(re.escape, t["cjk"]), key=len, reverse=True))) if t["cjk"] else None
         self.phrase = re.compile(r"(?<![^\W\d_])(?:" + "|".join(sorted(map(re.escape, t["phrases"]), key=len, reverse=True)) + r")(?![^\W\d_])", re.I) if t["phrases"] else None
-        # a word of a name, or its stem (the word without its last vowels) with an ending of an inflection
-        self.stems = {}
-        for w in t["words"]:
-            stem = re.sub(r"[aeiouy]+$", "", w)
-            self.stems[w] = stem if len(stem) >= 4 else w
-        alts = [rf"{re.escape(w)}s?|{re.escape(self.stems[w])}[aeiouy]{{0,2}}{INFLECTED}" for w in sorted(t["words"], key=len, reverse=True)]
+        # a word of a name, or another form of it (namewords.word_forms: the one rule, which the name check shares)
+        alts = [namewords.word_forms(w) for w in sorted(t["words"], key=len, reverse=True)]
         self.word = re.compile(r"(?<![^\W\d_])(?:" + "|".join(alts) + r")(?![^\W\d_])", re.I) if alts else None
         self.code = re.compile(r"(?<![0-9A-Za-z])(?:" + "|".join(sorted(map(re.escape, t["codes"]), key=len, reverse=True)) + r")(?![0-9A-Za-z])") if t["codes"] else None
         self.number = re.compile(r"(?<![0-9.])(?:" + "|".join(sorted(t["numbers"], key=len, reverse=True)) + r")(?![0-9.])") if t["numbers"] else None
 
     def of_word(self, found: str) -> str:
         f = found.lower()
-        hit = next((w for w in self.t["words"] if f == w or f == w + "s" or f.startswith(self.stems[w])), found)
+        hit = next((w for w in self.t["words"] if re.fullmatch(namewords.word_forms(w), f)), found)
         return self.t["words"].get(hit, "a state's name")
 
     def in_text(self, text: str) -> list[tuple[str, str]]:

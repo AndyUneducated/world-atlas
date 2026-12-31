@@ -164,7 +164,7 @@ python pipeline/tools/portraits.py make <要重画的编号 …>
 
 `world/people/orders/<国家>.yaml`，每条写颁授者 `issuer:`（国家、领地、省或联盟的编号；M312 起不再叫 `state`），然后 `python pipeline/tools/medals.py make`。
 分级的勋章每一级写 `{key, zh, en}`（M314）：`key` 是小写英文加下划线（`first_class`、`grand_cross`），人物和部队的荣誉记录用它指明等级，改了 `key` 要同时改持有者的记录（`--lint` 会报）。
-可选的几项：`ungraded: {zh, en, holders: own | any}`（不带等级也是一种持有方式时，这种持有叫什么、谁可以这样持有：`own` 是颁授者自己的人，`any` 是任何人；不写就表示必须带等级）、`grade_style`（`in`：英文写 in Gold；`device`：等级是奖章发下来以后再加的饰条或缀饰，持有者写 `grade_years`）、`inscribed: true`（每一件有自己的题字）、`abroad: {zh, en}`（在外国人名片上的名称，里面要包含勋章自己的名称；第一次有外国人获授时写，没写构建会报）。
+可选的几项：`ungraded: {zh, en, holders: own | own_units | any}`（不带等级也是一种持有方式时，这种持有叫什么、谁可以这样持有：`own` 是颁授者自己的人和部队，`own_units` 只限颁授者自己的部队（集体授予部队而不分级的勋章写这个，本国的人物漏写等级仍然报错），`any` 是任何人；不写就表示必须带等级）、`award_years: [年份…]`（只在固定的场合颁发的纪念章、周年章：列出每一次颁发的年份，持有者记录里出现别的年份构建不通过；不写就表示设立以后任何一年都可以授）、`grade_style`（`in`：英文写 in Gold；`device`：等级是奖章发下来以后再加的饰条或缀饰，持有者写 `grade_years`）、`inscribed: true`（每一件有自己的题字）、`abroad: {zh, en}`（在外国人名片上的名称，里面要包含勋章自己的名称；第一次有外国人获授时写，没写构建会报）。
 
 ## 13. 冲突
 
@@ -213,6 +213,7 @@ npx tsc -b && npm run dev # 浏览器里看一遍
    人物列表里的小头像（`public/portraits/thumb/`）由构建从肖像生成，不入库，不用手工做。
    一级单位（领地、省、自治区……）写 `unit_type`（它是哪一种，`schema/enums.json` 的 `unit_type`）：名片的类型、首府、区花省花的叫法都从这一种来，不再各写一份文字；`--check` 会查。
    岛上跨城的公路和山河归哪一国由构建按形状算；占比正好落在细屑界线附近的，构建会报错，要把线或边界挪开一点。
+   国名的全称和简称要对得上（M323，`docs/schema.md`「全称和简称」）：中英文全称的政体词、修饰词和地形词一一对应（词表是 `schema/card.json` 的 `generic_name_words.terms`，新词加进去；地名里含有表中词的国家要写简称），简称由全称的字词构成；`--check` 不通过会指出是哪个国家、读出了哪些词。
 10. **国家和地区的特性写在它自己的记录上**（M315，`docs/schema.md`「国家和地区的特性」有完整的表；缺了 `build.py --check` 报错并指出是哪个国家、哪一项）。新地区要写的：
    - 每个国家（和不在地图上的国家的每块领地）：`road_system`（它怎样称呼各级公路：`trunk` 干线 / 次级，`tiered` 国家 / 领地 / 市；新的叫法在 `schema/enums.json` 的 `road_system` 加一行）。
    - 生成器的 `streets.nation_naming` 点了名的国家：`street_names: {people: <语言>, words: <语言>}`（街名用谁的人名库、用哪种语言的地名词根）。

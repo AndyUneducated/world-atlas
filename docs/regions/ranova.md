@@ -58,6 +58,7 @@
 - 街道命名（M146）：每个国家只用本国的城市、地貌、人物和象征命名街道，首都另有一条以盟国命名的大道；各国的政体分类在 `world/generator/ranova.yaml` 的 `streets.nation_naming.nations`，各类的主题权重和人物称号在同一处的 `classes`，新增的词表（revolution、fatherland、christian、islamic、buddhist、royal、millennial、solar、commune、dynasty、company）在 `world/names/streets.yaml`。
 - 路名词表扩充（M147）：拉诺瓦专用词表 ranova_flora、ranova_fauna、ranova_land、ranova_trades、ranova_culture，以及地名式词干 ranova_words、kasiri_words（各国按首都的语言取用，分类权重里写作 native），都在 `world/names/streets.yaml`。名片若举例具体路名，改词表后要核对这些路名是否还在（Linux 构建为准）。
 - 国家简称（M148，用户 2026-12-06 选方案 A）：简称取国名里的地名，不带政体词（米拉卡、阿瓦拉齐）；国名里没有可单独用的地名的，用最有辨识度的专名（黎明国、太阳神国、大天使国、转轮王国、伊索卡解放区）；不和岛名、地貌名撞；英文与中文对应。和首都同名不处理（国名本就取自首都）。M148 改了五个：流亡政府「拉诺瓦」→「联合共和国 / United Republic」（不再和岛名撞），坦德罗「坦德罗圣山」→「坦德罗 / Tendro」（不再和山名撞），大衡英文「Heng」→「Great Heng」，「军团国」→「大天使国 / Archangel State」，「转轮国 / Dharma Wheel」→「转轮王国 / Dharma Kingdom」。名片里用旧简称指国家的地方同步改了，指山的「坦德罗圣山」不动。
+- 改名（M323，用户 2026-12-30）：民族军团国的全称改为「大天使米迦勒民族军团国 / National Legionary State of the Archangel Michael」（简称大天使国不变；「民族军团国」仍是通行的中间称呼）；转轮无边法王国的简称「转轮王国」改为「法王国」（英文 Dharma Kingdom 不变）；黎明国的全称改为「最后黎明之至圣千年神国暨新天新地 / Most Holy Millennial Realm of the Last Dawn and of the New Heaven and New Earth」，只用在国家记录的名称和本国概况第一句，别处一律「黎明国 / Dawn Realm」（「黎明千年国」「千年国」不再用）；伊瓦洛的英文全称改为 Federation of the Free Communes of Ivalo；梅纳瓦利的英文全称改为 National Salvation Republic of Menavaly。上面 M148 一条里的「转轮王国」是当时的写法。
 - （用户 2026-12-09）拉诺瓦 31 国都不设省，国家下面直接是市，市就是一级行政区；市政府和市议会就是一级政府和议会。以后不为拉诺瓦各国划省。维德拉的塞韦尔纳、特里瓦莱、塔拉什、卡尔米拉同样不设省（M186）。
 
 ## 已核对（M239–M240 写区县和防区时发现，2026-12-19；用户同意后按建议改正）

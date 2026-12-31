@@ -47,6 +47,7 @@ CLASSES = {
     "figure_in_prose": "docs/debt/figure-conflicts.md",
     "record_in_prose": "docs/debt/figure-conflicts.md",
     "strength_below_exceeds": "docs/debt/figure-conflicts.md",
+    "counted_in_exceeds": "docs/debt/figure-conflicts.md",
     "picture_stale": "docs/debt/pictures.md",
     "picture_before_recipes": "docs/debt/pictures.md",
 }

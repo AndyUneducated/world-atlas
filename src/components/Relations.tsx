@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Section } from "./CardParts";
-import { displayName, t } from "../lib/i18n";
+import { displayName, t, typeName } from "../lib/i18n";
 import { useAtlas } from "../store";
 import type { AtlasData, CardOf, Entity, Lang } from "../lib/types";
 import { accentColor, acrossLabel, ancestorsOf, formatQuantity, isA, whereOf } from "../lib/read";
@@ -16,6 +16,13 @@ type Place = CardOf<"place">;
 const isStreet = (e: Entity) => isA(e, "route", "arterial_street", "collector_street");
 const isCityRoad = (e: Entity) => isA(e, "route", "municipal_road");
 const isStation = (e: Entity) => isA(e, "place", "station");
+
+/** "a secondary road", "an arterial street": the name of the card's type (typeName: for a road, what its state's road
+ * system calls its class) as an English sentence says it. The sentence never names a class itself. */
+function aKind(data: AtlasData, e: Entity): string {
+  const kind = typeName(data, e, "en").toLowerCase();
+  return `${/^[aeiou]/.test(kind) ? "an" : "a"} ${kind}`;
+}
 
 const hasRelations = (e: Entity) => isStreet(e) || isCityRoad(e) || isStation(e);
 
@@ -58,16 +65,15 @@ export function relationSummary(data: AtlasData, e: Entity, lang: Lang): string 
     const n = e.crosses?.length ?? 0;
     const along = names(data, e.along?.slice(0, 3), lang);
     const more = (e.along?.length ?? 0) - along.length;
-    const arterial = e.network === "arterial_street";
     if (zh)
       return (
-        `${name}是${lies(data, e, lang)}一条城市${arterial ? "主干道" : "次干道"}，全长约 ${km(e, lang)}，经过${list(through, lang)}` +
+        `${name}是${lies(data, e, lang)}一条${typeName(data, e, lang)}，全长约 ${km(e, lang)}，经过${list(through, lang)}` +
         (n ? `，沿途与 ${n} 条街道相交` : "") +
         (along.length ? `，沿街有${list(along, lang)}${more > 0 ? `等 ${along.length + more} 处地标` : ""}` : "") +
         "。"
       );
     return (
-      `${name} is ${arterial ? "an arterial" : "a collector"} street ${lies(data, e, lang)}, about ${km(e, lang)} long, ` +
+      `${name} is ${aKind(data, e)} ${lies(data, e, lang)}, about ${km(e, lang)} long, ` +
       `running through ${list(through, lang)}` +
       (n ? `; it crosses ${n} named street${n > 1 ? "s" : ""}` : "") +
       (along.length ? `${n ? " and" : ";"} passes ${list(along, lang)}${more > 0 ? ` and ${more} other landmark${more > 1 ? "s" : ""}` : ""}` : "") +
@@ -80,8 +86,8 @@ export function relationSummary(data: AtlasData, e: Entity, lang: Lang): string 
     const route = zh
       ? via.length === 2 ? `连接${via[0]}和${via[1]}` : `途经${list(via, lang)}`
       : via.length === 2 ? `linking ${via[0]} and ${via[1]}` : `running through ${list(via, lang)}`;
-    if (zh) return `${name}是${lies(data, e, lang)}一条城市公路，全长约 ${km(e, lang)}，${route}${n ? `，沿途与 ${n} 条道路相交` : ""}。`;
-    return `${name} is a city road ${lies(data, e, lang)}, about ${km(e, lang)} long, ${route}${n ? `, meeting ${n} other road${n > 1 ? "s" : ""}` : ""}.`;
+    if (zh) return `${name}是${lies(data, e, lang)}一条${typeName(data, e, lang)}，全长约 ${km(e, lang)}，${route}${n ? `，沿途与 ${n} 条道路相交` : ""}。`;
+    return `${name} is ${aKind(data, e)} ${lies(data, e, lang)}, about ${km(e, lang)} long, ${route}${n ? `, meeting ${n} other road${n > 1 ? "s" : ""}` : ""}.`;
   }
   if (isStation(e)) {
     const lines = names(data, e.lines, lang);

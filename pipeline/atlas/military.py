@@ -583,12 +583,75 @@ def numbering_errors(world, entities: dict) -> list[str]:
 
 
 def strength_errors(world, entities: dict) -> list[str]:
-    """The forces directly under a force are together no stronger than it."""
+    """The forces directly under a force are together no stronger than it, each counted without the people it says
+    the total above leaves out (`strength_apart`, M317: counted in another force, on a roll of their own, reservists).
+
+    - What is held apart is part of the force's strength: more than none, no more than the strength, and written
+      only where there is a force above whose total it is left out of.
+    - `double_counted` says in which force the people are counted (`in`: one force or several), and no other reason
+      does. Each is a force of the same state and is neither the force itself nor in its line above or below. The
+      people counted into a force are its own, beside the forces under it: so the forces named together (every set
+      of them that shares a force is one pool) are strong enough for the forces under them, each less what it holds
+      apart, and all that is counted into them. Known debt: counted_in_exceeds (the pools whose figures do not yet
+      add up; docs/debt/figure-conflicts.md).
+    That the people of `separate_roll` and `reserve` are indeed on another roll is the author's word; no figure is
+    read for it."""
     forces = _forces(entities)
-    over = {}
+    out, over = [], {}
+    apart = lambda f: (f["force"].get("strength_apart") or {}).get("count", 0)  # noqa: E731
+    strength = lambda fid: forces[fid]["force"]["strength"]  # noqa: E731
+
+    def line(fid: str) -> set[str]:
+        up = set()
+        while (fid := forces[fid]["force"].get("parent")) in forces:
+            up.add(fid)
+        return up
+    into: dict[str, list[str]] = {}  # a force → the forces that count people in it
     for fid, e in forces.items():
-        below = sum(forces[k]["force"]["strength"] for k in e["force"]["children"])
+        if "strength_apart" in e["force"]:
+            held = e["force"]["strength_apart"]
+            n, at = held["count"], f"{fid} {e['names']['zh']}"
+            if not 0 < n <= e["force"]["strength"]:
+                out.append(f"{at}: strength_apart.count {n:,} is part of its strength ({e['force']['strength']:,}): more than none, no more than all")
+            if not e["force"].get("parent"):
+                out.append(f"{at}: strength_apart says how many of its people the force above does not count; it has no force above it")
+            named = held.get("in")
+            targets = [named] if isinstance(named, str) else list(named or [])
+            if (held["as"] == "double_counted") != bool(targets):
+                out.append(f"{at}: strength_apart `as: double_counted` says in which force its people are counted (`in: mil_…`, or a list), and no other reason does")
+            elif bad := [x for x in targets if x not in forces or x == fid or x in line(fid) or fid in line(x) or forces[x].get("state") != e.get("state")]:
+                out.append(f"{at}: strength_apart.in {', '.join(bad)}: a force of the same state, and not this force or one above or below it "
+                           f"(the people of a force under another are in its strength already)")
+            elif len(set(targets)) != len(targets):
+                out.append(f"{at}: strength_apart.in names a force twice")
+            else:
+                for x in targets:
+                    into.setdefault(x, []).append(fid)
+        below = sum(strength(k) - apart(forces[k]) for k in e["force"]["children"])
         if below > e["force"]["strength"]:
+            held = sum(apart(forces[k]) for k in e["force"]["children"])
             over[fid] = (f"{fid} {e['names']['zh']}: {e['force']['strength']:,} strong, and the {len(e['force']['children'])} forces under it "
-                         f"are {below:,} together")
-    return debt.settle("strength_below_exceeds", over)
+                         f"are {below:,} together" + (f" ({held:,} more are held apart)" if held else "")
+                         + ": raise its strength, lower theirs, or, where one's people are counted elsewhere, say so on that force (strength_apart: {count, as})")
+    out += debt.settle("strength_below_exceeds", over)
+    # the pools: forces named together by one counting force are one pool, and pools that share a force are one
+    pool_of: dict[str, set[str]] = {}
+    for fid in {f for fs in into.values() for f in fs}:
+        named = forces[fid]["force"]["strength_apart"]["in"]
+        merged = set([named] if isinstance(named, str) else named)
+        for x in list(merged):
+            merged |= pool_of.get(x, set())
+        for x in merged:
+            pool_of[x] = merged
+    short = {}
+    for pool in {frozenset(p) for p in pool_of.values()}:
+        counting = sorted({f for x in pool for f in into.get(x, [])})
+        have = sum(strength(x) for x in pool)
+        under = sum(strength(k) - apart(forces[k]) for x in pool for k in forces[x]["force"]["children"])
+        counted = sum(apart(forces[f]) for f in counting)
+        if under + counted > have:
+            names = "、".join(forces[x]["names"]["zh"] for x in sorted(pool))
+            short[" ".join(sorted(pool))] = (f"{names}: {have:,} strong together; the forces under them are {under:,} and {counted:,} more are counted in them "
+                                             f"(strength_apart.in of {', '.join(counting[:4])}{' …' if len(counting) > 4 else ''}): the people counted in a force are its own, "
+                                             f"beside the forces under it. Raise the strengths, lower the counts, or name the forces they are really counted in")
+    return out + debt.settle("counted_in_exceeds", short)

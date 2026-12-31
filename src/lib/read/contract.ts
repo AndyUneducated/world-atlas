@@ -246,6 +246,7 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
         const holder = data.entities[h.id];
         if (holder?.kind !== "person" && holder?.kind !== "force") bad.push(`${e.id}: its holder ${h.id} is no person or force`);
         if (h.grade !== undefined && !keys.has(h.grade)) bad.push(`${e.id}: ${h.id} holds it in the grade ${h.grade}, which it does not have`);
+        if (keys.size && h.grade === undefined && !h.ungraded) bad.push(`${e.id}: ${h.id} holds it in none of its grades, and not in the way the order says it is held without one (the card would not list this holder)`);
         if (h.ungraded && (h.grade !== undefined || !e.order.ungraded)) bad.push(`${e.id}: ${h.id} is marked as holding it without a grade, and the order has no such way of holding it (or the holder has a grade)`);
       }
     }
@@ -268,7 +269,10 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
     }
 
     // dates
-    if (e.kind === "order") date(e, "order.established", e.order.established);
+    if (e.kind === "order") {
+      date(e, "order.established", e.order.established);
+      for (const y of e.order.award_years ?? []) date(e, "order.award_years", y);
+    }
     if (e.kind === "force") {
       const founded = e.force.founded;
       date(e, "force.founded", founded);

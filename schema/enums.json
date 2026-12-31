@@ -525,7 +525,7 @@
     "zh": "直升机场",
     "en": "Heliport",
     "icon": "Helicopter",
-    "explore": null
+    "explore": "airports"
    },
    "launch_track": {
     "zh": "电磁发射场",
@@ -2033,10 +2033,11 @@
   }
  },
  "ungraded_holders": {
-  "doc": "Who may hold an order without one of its grades (an order's `ungraded.holders`, atlas/orders.py goes_ungraded). own: the issuer's own people. any: any holder.",
+  "doc": "Who may hold an order without one of its grades (an order's `ungraded.holders`, atlas/orders.py goes_ungraded). own: the issuer's own people and units. own_units: the issuer's own units only (an award made to a unit as a body, on its colours); a person of the issuer's state still holds it in a grade. any: any holder.",
   "names": false,
   "values": {
    "own": {},
+   "own_units": {},
    "any": {}
   }
  },
@@ -3103,6 +3104,24 @@
     "zh": "地铁站",
     "en": "Metro station",
     "icon": "TramFront"
+   }
+  }
+ },
+ "strength_apart": {
+  "doc": "Why part of a force's strength is not in the total of the force above it (a force's `strength_apart.as`, M317; atlas/military.py strength_errors). double_counted: the same people are in another force's figure, and `in` names that force or those forces (a joint command manned by the services, a brigade lent to it, a unit counted with its division). separate_roll: they stand on a roll the force above does not keep (levies serving by turns, volunteers, auxiliaries). reserve: reservists, where the force above counts its standing people.",
+  "names": true,
+  "values": {
+   "double_counted": {
+    "zh": "已计入别的部队",
+    "en": "Counted in another force"
+   },
+   "separate_roll": {
+    "zh": "另册登记",
+    "en": "On a separate roll"
+   },
+   "reserve": {
+    "zh": "预备役",
+    "en": "Reserve"
    }
   }
  },

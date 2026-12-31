@@ -52,7 +52,7 @@ figures on the route cards are computed over the whole map.
 |:--|:--|
 | `schema/` | The cards' definition (M313): one file per kind of card, the shapes they share and every enumerated value with its names; the build's validation and the site's types and tables of names all come from it ([`docs/schema.md`](docs/schema.md)) |
 | `world/planet.yaml` | Planet and coordinate reference system |
-| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, insignia traditions (`insignia.yaml`), how forces are numbered (`numbering.yaml`), the file stem of each state (`files.yaml`), the known debt the fact checks let stand until M317 (`debt.yaml`), and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
+| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, insignia traditions (`insignia.yaml`), how forces are numbered (`numbering.yaml`), the file stem of each state (`files.yaml`), the known debt the checks let stand (`debt.yaml`: since M317 pictures to redraw and two pools of forces whose strengths M324 settles), and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
 | `world/divisions/` | Administrative divisions: territory, cities, districts |
 | `world/features/` | Natural features: mountain ranges, rivers, lakes, coastal landforms (bays, fjords, capes, straits, islands, river mouths), peaks, passes and glaciers |
 | `world/transport/` | Numbered routes (expressways, highways, cross-territory `G-XTR-…`), intercity railways and engineering standards |

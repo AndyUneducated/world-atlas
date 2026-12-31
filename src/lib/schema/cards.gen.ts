@@ -85,8 +85,8 @@ export type ShieldStyle = (typeof SHIELD_STYLE_VALUES)[number];
 /** The side of the road. */
 export const DRIVING_VALUES = ["left", "right"] as const;
 export type Driving = (typeof DRIVING_VALUES)[number];
-/** Who may hold an order without one of its grades (an order's `ungraded.holders`, atlas/orders.py goes_ungraded). own: the issuer's own people. any: any holder. */
-export const UNGRADED_HOLDERS_VALUES = ["own", "any"] as const;
+/** Who may hold an order without one of its grades (an order's `ungraded.holders`, atlas/orders.py goes_ungraded). own: the issuer's own people and units. own_units: the issuer's own units only (an award made to a unit as a body, on its colours); a person of the issuer's state still holds it in a grade. any: any holder. */
+export const UNGRADED_HOLDERS_VALUES = ["own", "own_units", "any"] as const;
 export type UngradedHolders = (typeof UNGRADED_HOLDERS_VALUES)[number];
 /** How a holder's card writes a grade with its order's name (M314, atlas/orders.py GRADED). class: after the name (一级 / , First Class), and what an order that says nothing uses. in: as class, the English with `in` (Cross of Honour in Gold). device: the grades are bars added to the plain medal, written in the brackets with the year each was added. */
 export const GRADE_STYLE_VALUES = ["class", "in", "device"] as const;
@@ -167,6 +167,9 @@ export type UnitType = (typeof UNIT_TYPE_VALUES)[number];
 /** What a station serves (M315; before it the site told a metro station by its `source`): written on every station (`serves`; a railway's own `service` is its trains, another thing), by the region build on the stations it lays out. The value's name heads the station's card and its icon is the card's; the build holds it to the lines that stop there (a metro station's are metro lines, a railway station's are not). */
 export const STATION_SERVICE_VALUES = ["rail", "metro"] as const;
 export type StationService = (typeof STATION_SERVICE_VALUES)[number];
+/** Why part of a force's strength is not in the total of the force above it (a force's `strength_apart.as`, M317; atlas/military.py strength_errors). double_counted: the same people are in another force's figure, and `in` names that force or those forces (a joint command manned by the services, a brigade lent to it, a unit counted with its division). separate_roll: they stand on a roll the force above does not keep (levies serving by turns, volunteers, auxiliaries). reserve: reservists, where the force above counts its standing people. */
+export const STRENGTH_APART_VALUES = ["double_counted", "separate_roll", "reserve"] as const;
+export type StrengthApart = (typeof STRENGTH_APART_VALUES)[number];
 /** A rank that is not a rung of the officers' ladder of the person's state (M315; before it two regular expressions read it from the rank's words): honorary (a sovereign's, a patron's), former (kept from an earlier service), enlisted (a senior enlisted adviser's grade). Written on the person's record (`rank_standing`); atlas/military.py rank_errors holds a rank without one to the ladders. */
 export const RANK_STANDING_VALUES = ["honorary", "former", "enlisted"] as const;
 export type RankStanding = (typeof RANK_STANDING_VALUES)[number];
@@ -827,6 +830,13 @@ export type ForceFacts = {
   zone?: string[];
   garrisons?: string[];
   strength: number;
+  /** Of `strength`, the people the total of the force above does not count (M317), and why (`as`: they are counted in another force's strength, named in `in`; they stand on a roll of their own; they are reservists). The forces under a force, less what each holds apart, are together no stronger than it (atlas/military.py strength_errors). Written only by a force that has one above it. */
+  strength_apart?: {
+    count: number;
+    as: StrengthApart;
+    /** For `double_counted`, and only for it: the force or forces whose strength these people are counted in (not this force's own line above or below). Held: together they are strong enough for all that is counted into them beside their own forces (atlas/military.py strength_errors). */
+    in?: string | string[];
+  };
   /** What kind of troops it is itself (M314), the most particular first; beside what its type gives. Not inherited. */
   arms?: ForceArm[];
   /** Its own number (M314): the 3 of 第 3 步兵师. The name's wording is held to it (atlas/military.py name_errors). */
@@ -896,6 +906,8 @@ export type PersonFacts = {
 export type OrderFacts = {
   precedence: number;
   established?: number;
+  /** The years it has been given, for an honour given only on set occasions (an anniversary medal, a jubilee medal): every one, in order. An award dated in any other year fails the build (atlas/orders.py honour_errors). Left out, it may be given in any year from `established` on. */
+  award_years?: number[];
   /** Its grades, highest first; `key` is what a holder's record names the grade by. */
   grades?: {
     key: string;
@@ -904,7 +916,7 @@ export type OrderFacts = {
   }[];
   /** How a holder's card writes a grade with the order's name, where not as a class after it. */
   grade_style?: GradeStyle;
-  /** That the order is also held without one of its grades: what that is called (the heading its holders stand under) and who may hold it so. `holders: own` — the issuer's own people (those for whom the order is their own state's to give), as where the grades are for foreigners; `any` — any holder, as the plain medal bars are added to. An order with grades and without this is always held in a grade; a holder outside `holders` too (atlas/orders.py goes_ungraded). */
+  /** That the order is also held without one of its grades: what that is called (the heading its holders stand under) and who may hold it so. `holders: own` — the issuer's own people (those for whom the order is their own state's to give), as where the grades are for foreigners; `own_units` — the issuer's own units alone (the order goes to a unit as a body, without a grade; its own people hold it in a grade like anyone); `any` — any holder, as the plain medal bars are added to. An order with grades and without this is always held in a grade; a holder outside `holders` too (atlas/orders.py goes_ungraded). */
   ungraded?: {
     zh: string;
     en: string;
@@ -951,13 +963,18 @@ export type SeatWritten = {
   name?: Holder;
 };
 
+/** The head of a government or the deputy, as a state's record may write the seat. `party` is the party the seat is held for, where the record says so (a speaker both sides of a coalition agreed on, a head of government from a junior partner); a party of this state. Left out, the build gives the head to the leading governing party and the deputy to its first partner (atlas/partyorg.py nation_parties). */
+export type GovernmentSeatWritten = SeatWritten & {
+  party?: string;
+};
+
 /** A state's card block as its record writes it: the executive and judiciary in the record's own short form, which the build turns into `government`. */
 export type NationWritten = NationFacts & {
   executive?: NoBranch | {
     names: Localized;
     notes: Localized;
-    head?: SeatWritten;
-    deputy?: SeatWritten;
+    head?: GovernmentSeatWritten;
+    deputy?: GovernmentSeatWritten;
     ministries: Localized[];
   };
   judiciary?: NoBranch | {
@@ -1320,7 +1337,7 @@ export interface OrderCard {
   holders: {
     id: string;
     grade?: string;
-    /** Holds a graded order without a grade as the order says it may be held (`order.ungraded`). A holder with neither this nor a grade, on an order with grades, is one whose grade the cards do not record (known debt: honour_without_grade). */
+    /** Holds a graded order without a grade as the order says it may be held (`order.ungraded`). Every holder of an order with grades has this or a grade (atlas/orders.py honour_errors). */
     ungraded?: true;
     years?: number[];
   }[];

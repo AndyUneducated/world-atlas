@@ -794,6 +794,15 @@
   "zone?": "id:division[]",
   "garrisons?": "id:place[]",
   "strength": "int",
+  "strength_apart?": {
+   "$doc": "Of `strength`, the people the total of the force above does not count (M317), and why (`as`: they are counted in another force's strength, named in `in`; they stand on a roll of their own; they are reservists). The forces under a force, less what each holds apart, are together no stronger than it (atlas/military.py strength_errors). Written only by a force that has one above it.",
+   "count": "int",
+   "as": "#strength_apart",
+   "in?": {
+    "$doc": "For `double_counted`, and only for it: the force or forces whose strength these people are counted in (not this force's own line above or below). Held: together they are strong enough for all that is counted into them beside their own forces (atlas/military.py strength_errors).",
+    "$type": "id:force | id:force[]"
+   }
+  },
   "arms?": {
    "$doc": "What kind of troops it is itself (M314), the most particular first; beside what its type gives. Not inherited.",
    "$type": "#force_arm[]"
@@ -879,6 +888,10 @@
   "$doc": "An order's facts as written.",
   "precedence": "int",
   "established?": "int",
+  "award_years?": {
+   "$doc": "The years it has been given, for an honour given only on set occasions (an anniversary medal, a jubilee medal): every one, in order. An award dated in any other year fails the build (atlas/orders.py honour_errors). Left out, it may be given in any year from `established` on.",
+   "$type": "int[]"
+  },
   "grades?": {
    "$doc": "Its grades, highest first; `key` is what a holder's record names the grade by.",
    "$list": {
@@ -892,7 +905,7 @@
    "$type": "#grade_style"
   },
   "ungraded?": {
-   "$doc": "That the order is also held without one of its grades: what that is called (the heading its holders stand under) and who may hold it so. `holders: own` — the issuer's own people (those for whom the order is their own state's to give), as where the grades are for foreigners; `any` — any holder, as the plain medal bars are added to. An order with grades and without this is always held in a grade; a holder outside `holders` too (atlas/orders.py goes_ungraded).",
+   "$doc": "That the order is also held without one of its grades: what that is called (the heading its holders stand under) and who may hold it so. `holders: own` — the issuer's own people (those for whom the order is their own state's to give), as where the grades are for foreigners; `own_units` — the issuer's own units alone (the order goes to a unit as a body, without a grade; its own people hold it in a grade like anyone); `any` — any holder, as the plain medal bars are added to. An order with grades and without this is always held in a grade; a holder outside `holders` too (atlas/orders.py goes_ungraded).",
    "zh": "str",
    "en": "str",
    "holders": "#ungraded_holders"
@@ -943,6 +956,11 @@
   "title": "text",
   "name?": "@Holder"
  },
+ "GovernmentSeatWritten": {
+  "$doc": "The head of a government or the deputy, as a state's record may write the seat. `party` is the party the seat is held for, where the record says so (a speaker both sides of a coalition agreed on, a head of government from a junior partner); a party of this state. Left out, the build gives the head to the leading governing party and the deputy to its first partner (atlas/partyorg.py nation_parties).",
+  "$extends": "@SeatWritten",
+  "party?": "id:party"
+ },
  "NationWritten": {
   "$doc": "A state's card block as its record writes it: the executive and judiciary in the record's own short form, which the build turns into `government`.",
   "$extends": "@NationFacts",
@@ -952,8 +970,8 @@
     {
      "names": "text",
      "notes": "text",
-     "head?": "@SeatWritten",
-     "deputy?": "@SeatWritten",
+     "head?": "@GovernmentSeatWritten",
+     "deputy?": "@GovernmentSeatWritten",
      "ministries": "text[]"
     }
    ]

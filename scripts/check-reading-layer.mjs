@@ -105,7 +105,22 @@ const TYPE_WORD = "(?:string|number|boolean|unknown|any|never|null|undefined|[A-
 const inlineType = new RegExp(`(?::|&|\\bas\\b|<|\\|)\\s*\\{[^{}]*?\\b(${fields.join("|")})(?:\\?\\s*:|\\s*:\\s*${TYPE_WORD}\\s*[;,}|&\\[])`, "g");
 const casts = rules.casts.patterns.map((p) => new RegExp(p));
 // `whole`: matched over the whole file, so a pattern may run from one line to the next
-const bans = rules.bans.map((b) => ({ re: new RegExp(b.pattern, b.whole ? "gm" : ""), why: b.why, allow: b.allow ?? [], whole: !!b.whole }));
+// `words: "roads"`: the ban's pattern is made from the definition, not typed: the name of every class of road in every road
+// system and of every network (schema/enums.json), in zh anywhere and in en where a sentence says "is a …" of it
+const enums = JSON.parse(readFileSync(join(root, "schema/enums.json"), "utf8"));
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function roadWords() {
+  const rows = [...Object.values(enums.network.values), ...Object.values(enums.road_system.values).flatMap((v) => Object.values(v.words))];
+  const zh = [...new Set(rows.map((r) => r.zh))].sort((a, b) => b.length - a.length).map(escape);
+  const en = [...new Set(rows.map((r) => r.en.toLowerCase()))].sort((a, b) => b.length - a.length).map(escape);
+  return `${zh.join("|")}|\\b(?:is|are) an? (?:${en.join("|")})\\b`;
+}
+const patternOf = (b) => {
+  if (b.words === "roads") return roadWords();
+  if (typeof b.pattern !== "string") throw new Error(`src/lib/read/layer.json: a ban has a pattern, or words: "roads"`);
+  return b.pattern;
+};
+const bans = rules.bans.map((b) => ({ re: new RegExp(patternOf(b), b.whole ? "gm" : ""), why: b.why, allow: b.allow ?? [], whole: !!b.whole }));
 let checked = 0;
 for (const path of files) {
   const rel = relative(root, path).replaceAll("\\", "/");

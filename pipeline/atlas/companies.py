@@ -1,8 +1,8 @@
 """Companies (M300): the large enterprises of each state and territory, and the few that work across borders.
 
 A company is an organisation (politics.yaml's kind of entity) of org_type "company", written in world/companies/*.yaml
-and merged into the politics model on load, so that everything an organisation has applies: names, notes (200
-characters and more), history, colour, the parties it stands with, a building as hq, and for the largest a head with
+and merged into the politics model on load, so that everything an organisation has applies: names, notes (300 to 450
+characters: docs/writing.md; the build's floor for every organisation is 200), history, colour, the parties it stands with, a building as hq, and for the largest a head with
 a person card. What only a company has sits in its `company` block:
 
     company:

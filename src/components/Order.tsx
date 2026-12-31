@@ -50,6 +50,7 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
   const link = (id: string, label: string): ReactNode => <EntityLink data={data} id={id} lang={lang} label={label} />;
   const basic: [string, ReactNode][] = [];
   if (f.established) basic.push([t("orderEstablished", lang), formatDate(f.established, lang)]);
+  if (f.award_years) basic.push([t("orderAwardYears", lang), f.award_years.map((y) => formatDate(y, lang)).join(lang === "zh" ? "、" : ", ")]);
   if (f.precedence) basic.push([t("orderPrecedence", lang), lang === "zh" ? `${shortName(issuer, lang)}第 ${f.precedence} 位` : `No. ${f.precedence} in ${shortName(issuer, lang)}'s order of wear`]);
   // M246: its neighbours in its issuer's order of wear
   const ladder = Object.values(data.entities)
@@ -63,15 +64,13 @@ export function OrderSections({ data, entity, lang }: { data: AtlasData; entity:
   const grades = f.grades ?? [];
   // holders under their grade (by its key), highest first; a single-class honour in one list. After the grades,
   // those who hold a graded order without one as the order says it may be held (the build marks them `ungraded`),
-  // under what the order calls that (`ungraded`: the plain medal, the form given to its own people). Last, those
-  // whose grade the cards do not record: each is a known fault the build names (world/registry/debt.yaml
-  // honour_without_grade, docs/debt/honours.md), and the heading says so rather than let them read as holders of
-  // the lowest grade. That heading, and its two words in i18n, go when that class of debt is empty (M317).
+  // under what the order calls that (`ungraded`: the plain medal, the form given to its own people, the award a unit
+  // bears as a body). Every holder of a graded order is in one of the two: the build holds each record to it
+  // (atlas/orders.py honour_errors) and the site's test each card (contract.ts).
   const byGrade: { title?: string; list: typeof holders }[] = grades.length
     ? [
         ...grades.map((g) => ({ title: g[lang], list: holders.filter((h) => h.grade === g.key) })),
         { title: f.ungraded?.[lang], list: holders.filter((h) => h.ungraded) },
-        { title: t("orderGradeNotRecorded", lang), list: holders.filter((h) => h.grade === undefined && !h.ungraded) },
       ]
     : [{ list: holders }];
   const groups: GroupDef[] = [

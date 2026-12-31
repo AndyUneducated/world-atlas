@@ -303,7 +303,7 @@ function tsiala() {
   );
 }
 
-/** The Realm of the Dawn: a pennant shading from crimson to gold, the half sun rising at the hoist. */
+/** The Dawn Realm: a pennant shading from crimson to gold, the half sun rising at the hoist. */
 function dawn(id: string) {
   const rays = Array.from(
     { length: 11 },

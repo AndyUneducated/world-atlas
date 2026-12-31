@@ -30,7 +30,7 @@ from shapely.geometry import Point, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import belong, cardstage, checks, mapstage, people, pipeline, schema, traits  # noqa: E402, F401  (checks registers the table)
+from atlas import belong, cardstage, checks, mapstage, namewords, people, pipeline, schema, traits  # noqa: E402, F401  (checks registers the table)
 from atlas.common import OUT  # noqa: E402
 from atlas.pipeline import Have  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
@@ -910,7 +910,7 @@ def check_chambers(ents: dict) -> dict[str, list[str]]:
     # A body named for another polity than the card's place is not the place's body under its name: a de facto regime
     # whose name is the place's short name with a state's ending (schema/card.json generic_name_words) that the card's
     # own name does not have. M315: this was the one name, written here.
-    polity = sorted(schema.load()["card"]["generic_name_words"]["zh_endings"], key=len, reverse=True)
+    polity = sorted(namewords.endings(), key=len, reverse=True)
 
     def another(z: str, e: dict) -> bool:
         short = (e.get("short_names") or {}).get("zh")

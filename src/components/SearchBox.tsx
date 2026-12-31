@@ -650,17 +650,16 @@ export function SearchBox() {
       const c = nearestAbove(data, e, (a) => isA(a, "division", "locality"));
       return c ? displayName(c, lang) : undefined;
     };
-    const list_airports: ExploreSub[] = byRegion(
-      all
-        .filter((e) => isA(e, "place", "airport"))
-        .sort((a, b) =>
-          displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh"),
-        ),
-      cityName,
-    );
     const byName = (a: Entity, b: Entity) => displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh");
-    const list_stations: ExploreSub[] = byRegion(all.filter((e) => isA(e, "place", "station")).sort(byName), cityName);
-    const list_ports: ExploreSub[] = byRegion(all.filter((e) => isA(e, "place", "port")).sort(byName), cityName);
+    // the places of a group are those of the types the cards' definition gives it (schema/enums.json `explore`), not
+    // of one type named here: a type the definition adds to a group is listed with it (M317: heliports were in none)
+    const placesOf = (group: "airports" | "stations" | "ports"): ExploreSub[] => {
+      const types = new Set(EXPLORE_TYPES[group].types);
+      return byRegion(all.filter((e) => e.kind === "place" && types.has(e.subtype)).sort(byName), cityName);
+    };
+    const list_airports = placesOf("airports");
+    const list_stations = placesOf("stations");
+    const list_ports = placesOf("ports");
     // every other named place: offices, factories, schools, palaces…, by kind within each territory or state
     const list_buildings: ExploreSub[] = byRegion(
       all

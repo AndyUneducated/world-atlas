@@ -324,11 +324,21 @@ def nation_parties(world, entities: dict, parties: dict) -> None:
     the deputy from its first partner, the ministries shared out among the governing parties by their seats (D'Hondt,
     in the order the cabinet lists them, the leading party first); an allied party of a front (allied) takes one of
     the last ministries. A nation's executive may say partisan: false (a junta, a royal or clerical government), and a
-    ministry nonpartisan: true; those posts stay without a party."""
+    ministry nonpartisan: true; those posts stay without a party. The head's or the deputy's seat is held for the
+    party the state's record writes on it (schema GovernmentSeatWritten `party`), where it writes one: that is a fact
+    of the seat, taken before any rule and whatever parties govern (a government that is not of parties may still
+    say which party one seat is held for: that is meant); the rule above is only what the build draws
+    where the record is silent (seat_party_errors holds every seat's party, written or drawn, to the state)."""
     for nid, d in world.divisions.items():
         n = d.get("nation")
         ex = (entities.get(nid, {}).get("government") or {}).get("executive")
-        if not n or not ex or "ministers" not in ex or n.get("executive", {}).get("partisan") is False:
+        if not n or not ex:
+            continue
+        written = n.get("executive", {})
+        for k in ("head", "deputy"):
+            if ex.get(k) and (written.get(k) or {}).get("party"):
+                ex[k]["party"] = written[k]["party"]
+        if "ministers" not in ex or written.get("partisan") is False:
             continue
         groups = {g["party"]: g["seats"] for g in n.get("legislature", {}).get("groups", []) if g.get("party")}
         gov = sorted((pid for pid, p in parties.items() if entities[pid]["state"] == nid and entities[pid]["standing"] in GOVERNING),
@@ -336,10 +346,9 @@ def nation_parties(world, entities: dict, parties: dict) -> None:
         if not gov:
             continue
         allied = [pid for pid in parties if entities[pid]["state"] == nid and entities[pid]["standing"] == "allied"]
-        if ex.get("head"):
-            ex["head"]["party"] = gov[0]
-        if ex.get("deputy"):
-            ex["deputy"]["party"] = gov[1] if len(gov) > 1 else gov[0]
+        for k, drawn in (("head", gov[0]), ("deputy", gov[1] if len(gov) > 1 else gov[0])):
+            if ex.get(k) and "party" not in ex[k]:
+                ex[k]["party"] = drawn
         specs = n.get("executive", {}).get("ministries", [])
         free = [i for i, m in enumerate(ex["ministers"]) if not (i < len(specs) and isinstance(specs[i], dict) and specs[i].get("nonpartisan"))]
         tail = free[-len(allied):] if allied and len(free) >= 8 else []
@@ -348,6 +357,26 @@ def nation_parties(world, entities: dict, parties: dict) -> None:
         rest = [i for i in free if i not in tail]
         for i, p in zip(rest, _dhondt({p: max(groups.get(p, 0), 1) for p in gov}, len(rest))):
             ex["ministers"][i]["party"] = p
+
+
+def seat_party_errors(world, entities: dict) -> list[str]:
+    """M317: the party a seat of a state's government is held for (its head's, its deputy's, a minister's) is a
+    party card of that state. The build draws such parties from the state's own (nation_parties), and since M317 a
+    state's record may write the head's or the deputy's itself (GovernmentSeatWritten `party`): one written for a
+    party of another state, or for an id that is no party, would colour the seat for a party that does not sit
+    there. Read on the built cards: by then the record's own executive block has been turned into `government`."""
+    out = []
+    for nid in world.divisions:
+        ex = ((entities.get(nid) or {}).get("government") or {}).get("executive") or {}
+        seats = [(k, ex[k]) for k in ("head", "deputy") if isinstance(ex.get(k), dict)]
+        seats += [(f"ministers[{i}]", m) for i, m in enumerate(ex.get("ministers") or [])]
+        for where, seat in seats:
+            pid = seat.get("party")
+            party = entities.get(pid) or {}
+            if pid is not None and (party.get("kind") != "party" or party.get("state") != nid):
+                out.append(f"{nid}: government.executive.{where} is held for {pid}, which is not a party of this state "
+                           f"(a party the record writes on its head's or deputy's seat, `nation.executive.<seat>.party`, is one of the state's own)")
+    return out
 
 
 def _minister_title(ministry: dict) -> dict:

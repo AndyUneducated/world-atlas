@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 
-from . import belong, debt, figures, insignia, linux, lint, military, numerics, orders, people, pictures, pipeline, schema, traits
+from . import belong, debt, figures, insignia, linux, lint, military, numerics, orders, partyorg, people, pictures, pipeline, schema, traits
 from .cardstage import SOURCE_KEYS_REWRITTEN, slim
 from .pipeline import Have, check
 from .world import TEXT_KEYS
@@ -45,6 +45,11 @@ def _numerics(h: Have) -> list[str]:
 @check("the record of the Linux build is there, and is a Linux build's (M316)", *SOURCES)
 def _linux_record(h: Have) -> list[str]:
     return linux.form_errors()
+
+
+@check("a short name is made of its full name, and the full name says the same in both languages (M323)", *SOURCES)
+def _names(h: Have) -> list[str]:
+    return traits.name_errors(h.world)
 
 
 @check("a region has what it needs to be built", *SOURCES)
@@ -136,6 +141,7 @@ def _ranks(h: Have) -> list[str]:
 for _name, _fn in (
     ("each honour is a record its order bears out (M314)", orders.honour_errors),
     ("a person's party is a field, tied to their party line (M314)", people.party_errors),
+    ("a seat of a state's government is held for a party of that state (M317)", partyorg.seat_party_errors),
     ("a force's name agrees with its number and echelon (M314)", military.name_errors),
     ("a state's forces are numbered as its numbering says (M314)", military.numbering_errors),
     ("the forces under a force are not stronger than it (M314)", military.strength_errors),
@@ -145,6 +151,8 @@ for _name, _fn in (
     ("a record card text claims is a token (M314)", figures.claim_errors),
     ("no token is left unfilled (M314)", figures.unfilled_errors),
     ("a road is of a class its state's road system names; a station serves what its lines are (M315)", traits.card_errors),
+    ("card text calls a road what its state's road system calls it (M317)", traits.road_word_errors),
+    ("a division's text links only streets that run in it or in its city (M317)", lint.street_link_errors),
 ):
     check(_name, *CARDS)(lambda h, fn=_fn: fn(h.world, h.cards))
 

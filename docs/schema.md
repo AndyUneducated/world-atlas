@@ -67,6 +67,8 @@ head:
 
 部长一行以部门为题（`ministry`），法官是法院之下的一串 `Holder`（没有各自的头衔），席位里用 `title` 一栏写明。
 
+**席位归哪个党**（M317）：政府首脑、副职和各部部长的席位带 `party`。源文件一般不写，构建按执政各党分配（首脑归第一执政党，副职归它的第一个伙伴，各部按议席分）；确实不按这条规则的席位（两党共同推举的议长出自第三个党），在国家记录的 `nation.executive.head` 或 `deputy` 上写 `party: pty_…`（`GovernmentSeatWritten`），构建以它为准。检查 `partyorg.seat_party_errors`：每个席位名下的政党都是本国的政党；`people.party_errors`：席位的党是任职者 `member_of` 里的党。组织、政党负责人的席位不接受 `party`。
+
 ## 一个概念一种写法
 
 | 概念 | 写法 |
@@ -126,7 +128,7 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 - 范围的词写在纪录记号旁边（`世界上{{record:…@region}}`）：范围由记号写。
 - 线路、自然地物、行政区的 `wonder` 里不在记号内的「最长、最短、最快、最高、最大」（longest … largest）。
 - 查不出的：用汉字写的数（全长约七百公里；但英文那边的数被构建纠正时，迁移把汉字也换成了记号）；上面没列的句式；提到别的名片的数而不写记号（兵力除外）；`RECORDS` 里没有的纪录说法（世界最大的公共食堂这类量不了的，仍是 `wonder` 里的文字）；群岛领地里说某一座岛的「全岛」（那里地区的词是「领地」）；由地区构建从生成器的 `lines` 画出的地铁线（没有自己的源记录，`cardcheck.check_generated_line_records`，留到 M316）。
-- 查出来而一时定不了的列在 `world/registry/debt.yaml` 的 `figure_in_prose`（一张名片的一个字段算一条）、`record_in_prose`，逐条的说明在 `docs/debt/figure-conflicts.md`，M317 清空。
+- M314 查出来而当时定不了的（`figure_in_prose` 12 条、`record_in_prose` 2 条）已在 M317 全部改掉，这两类欠账清空，不能再回来：新写的正文出同样的错直接报错（`docs/debt/figure-conflicts.md` 记着是怎样改的）。
 
 ## 国家和地区的特性（M315）
 
@@ -137,6 +139,7 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 | 不画在地图上 | 写在哪个文件：`world/registry/countries.yaml` 就是这些国家的登记表，在里面就是；源文件不写别的。构建在它们的名片上写 `off_map: true` 给网站读（源文件写这个键 `--check` 拒绝） | — | `World.off_map(id)`、`World.off_map_states()` | `offMap(e)` |
 | 公路体系 `road_system` | 国家级单位的记录：地图上的每个国家；不在地图上的国家的每块领地；不在地图上的国家自己只在有归它名下的公路时写 | 地图上的全部国家级单位；名下有公路的 | `traits.road_system_of` | `roadClass(data, route)`、`roadClasses()` |
 | 一级单位的种类 `unit_type` | 一级单位（`dependency`）的记录 | 全部一级单位 | `schema.names("unit_type")` | `unitWords(e, 哪个词, lang)` |
+| 国名用的词 | `schema/card.json` 的 `generic_name_words.terms`：每个词的中文和英文（共和国 / Republic、国家 / National、群岛 / Islands……）。同一张表给代码检查提供中文词尾和普通英文词（`atlas/namewords.py`） | 国家、领地、一级单位全称里的政体词、修饰词和地形词；专名（地名、族名）不登记 | `traits.name_errors`、`codecheck` | — |
 | 是不是军事强国 `traits.military_power: true / false` | 国家记录 | 每个写了 `traits` 的国家（不写不算「不是」，`--check` 报错） | `military.annotate` | — |
 | 街名的语言 `street_names: {people, words}` | 国家记录 | 生成器 `streets.nation_naming` 点名的国家 | `World.street_naming` | — |
 | 番号怎样排、公路编号里不连排的 | `world/registry/numbering.yaml`（`system`、`absent`；`roads`） | 有话要说的国家 | `military.numbering`、`traits.road_refs` | — |
@@ -165,6 +168,19 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
   - 例外只有登记过的 `scripts/state-names.json`：每条写文件、名字、理由，以及**它所在的那一行原文**（`line`）或**在这个文件里出现的次数**（`count`），不能登记整个文件。同一个文件里再多用一次就不过；登记了而对不上的也不过。现有 81 条：各国国旗、领地旗、车牌徽记的画（表的键和画它的函数，62 条按次数）、语言和货币的写法（`zh-CN`、`US$`）、现实地名和族裔词的拒绝名单、旧代码的拒绝名单、标准的名称 ISO。
   - `npm run check:layer` 对 `src/` 再查一遍不需要读数据的部分（编号字面值和 `country:`）。
 - **加一项特性**：写在记录上 → 在 `schema/`（字段或枚举）或所在登记表的检查里定义 → 在上表和 `traits.py` 加一行 → 读取函数写在 `traits.py`（管线）和 `src/lib/read/region.ts`（网站）。
+
+## 全称和简称（M323）
+
+国家、领地、一级单位、阵营和政党国际的名字写两样：`names`（全称）和 `short_names`（简称，可以没有）。`build.py --check` 查两条（`traits.name_errors`）：
+
+1. **全称两种文字说的是同一件事**，查每个国家、登记的国家（中国、美国）和一级单位，有没有简称都查。国名用的词只有一张表：`schema/card.json` 的 `generic_name_words.terms`，每行 `{zh, en: [英文的一种或几种说法]}`，收政体词（共和国、联邦、王国、自由邦……）、修饰词（国家、民族、人民、伊斯兰、拯救……）和地形词（群岛、岛、海岸、高原、谷、湖……）。中文全称里出现的表中词，英文全称里必须有它的英文；英文全称里出现的，中文也必须有；除去这些词以后，两边要么都还有专名，要么都没有。中文全称按所有可能的切法读（表里的词只要整个出现就一定被读到，单独读或读在更长的词里：「太阳神国度」读成 太阳神 + 国度），有一种读法和英文全称逐词对得上就通过。原来「梅纳瓦利国家拯救共和国」的英文没有 National，「伊瓦洛自由公社联合会」的英文没有 Federation，M323 补上了。
+   - 地名里正好含有表中词的（「北维京岛」里的「岛」，一个叫「自由港」的地方）：简称如果整个出现在中英文全称里，就当作这块土地的名字整体读，不拆开。所以这样的国家要写简称。
+   - 新国名用了表里没有的政体词或修饰词：把它加进这张表（一处，代码检查和这条检查同时认得）。
+2. **简称由全称构成**，查每个写了简称的国家、领地、阵营和政党国际。中文简称的每个字按顺序出现在中文全称里（「中国」之于「中华人民共和国」，「法王国」之于「转轮无边法王国」）；英文简称的每个词是英文全称里的词，或同一个词的另一种形式。「另一种形式」只有一条规则（`namewords.word_forms`，代码检查认国名的变形用的是同一条）：复数 s，或去掉词尾元音后的词干（至少四个字母）加上 -n、-an、-ian、-ese、-i、-ite、-ish、-er 一类词尾（Tsimarovo / Tsimarovan）。带着全称里没有的字的简称不通过：原来「民族军团国」简称「大天使国」，M323 把全称改成了「大天使米迦勒民族军团国」。
+
+检查看不见的，都是有意写明的限度：专名本身是否对应（「拉诺瓦」和 Ranova 不比较；被当作土地名字的简称也不再拆开核对）；表里没有登记的词；第三种文字的名字；阵营和政党国际的全称（它们用的是另一类词，只查简称）；企业、组织、政党的简称（商号或另一类缩写，不查）；中文简称只查字序，用全称里的字拼出的不好的缩写查不出（「转轮王国」按这条是通过的）；词干不足四个字母的词形变化认不出（Peru / Peruvian），遇到时把简称写成全称里的原词。
+
+改国名用迁移脚本整体替换（`pipeline/tools/migrations/m323_names.py` 是样子）：全称只写在国家记录的 `names` 和本国概况的第一句，别处用简称或通行的中间称呼。
 
 ## 加一个字段
 
