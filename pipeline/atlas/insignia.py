@@ -801,7 +801,7 @@ def _submarine():
     return [(g, "main"), (_waves()[0][0].intersection(box(-1, 0.45, 1, 1)), "second")]
 
 
-# Ilmara (伊尔马拉岛): the Union's oars and the four states' devices, after src/lib/chargesIlmara.tsx
+# Ilmara (伊尔马拉岛): the Union's oars and the four states' devices, after src/lib/chargesOars.tsx
 
 def _outline(d: str, w=48.0) -> Polygon:
     """An SVG path (M, L, H, V, C and Z, absolute) on a w×w box as a polygon in the unit box."""
@@ -1065,16 +1065,16 @@ def roman(n):
     return out
 
 
-CN_DIGITS = "〇一二三四五六七八九"
+HANZI_DIGITS = "〇一二三四五六七八九"
 
 
-def chinese(n):
+def hanzi(n):
     if n < 10:
-        return CN_DIGITS[n]
+        return HANZI_DIGITS[n]
     if n < 20:
-        return "十" + (CN_DIGITS[n % 10] if n % 10 else "")
+        return "十" + (HANZI_DIGITS[n % 10] if n % 10 else "")
     if n < 100:
-        return CN_DIGITS[n // 10] + "十" + (CN_DIGITS[n % 10] if n % 10 else "")
+        return HANZI_DIGITS[n // 10] + "十" + (HANZI_DIGITS[n % 10] if n % 10 else "")
     return str(n)
 
 
@@ -1404,12 +1404,12 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
     if numbered:
         x, y, size = NUMBER_AT[shp_kind]
         style = t.get("numerals", "roman")
-        s = chinese(n) if style == "chinese" else roman(n) if style == "roman" and n < 40 else str(n)
-        if style == "chinese":
+        s = hanzi(n) if style == "hanzi" else roman(n) if style == "roman" and n < 40 else str(n)
+        if style == "hanzi":
             size *= 0.9
         num_ground = svc_colour if (svc_colour and lv >= 2 and div != "chief") else ground
         nc = max([metal, light, dark], key=lambda c: contrast(c, num_ground))
-        font = "Noto Serif SC, Songti SC, serif" if style == "chinese" else "Georgia, 'Times New Roman', serif"
+        font = "Noto Serif SC, Songti SC, serif" if style == "hanzi" else "Georgia, 'Times New Roman', serif"
         if shp_kind == "roundel":
             half = max(0, len(s) - 2) * size * 0.3  # a third figure widens the disc into a pill
             d = disc(x, y - size * 0.35, size * 0.75)
@@ -1417,7 +1417,7 @@ def compose(f: dict, by_id: dict, t: dict, taken: dict, used: dict, main_top: st
             nc = max([field, dark, light], key=lambda c: contrast(c, metal))
         else:
             # the number's box: where it crosses more than one colour, or one it does not stand out on, a plaque
-            wbox = len(s) * size * (0.95 if style == "chinese" else 0.62) / 2 + 1.5
+            wbox = len(s) * size * (0.95 if style == "hanzi" else 0.62) / 2 + 1.5
             tb = box(x - wbox, y - size * 0.8, x + wbox, y + size * 0.15)
             vis = b.visible(tb)
             cols = [c for c, a in vis.items() if a > 0.08 * tb.area]

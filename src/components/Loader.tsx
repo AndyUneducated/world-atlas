@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { LoadError, LoadProgress } from "../lib/data";
 import { t, type StringKey } from "../lib/i18n";
-import QUOTES from "../lib/quotes.json";
+import QUOTES from "../../world/quotes.json";
 import type { Lang } from "../lib/types";
 import { useAtlas } from "../store";
 import { formatQuantity } from "../lib/read";
@@ -43,7 +43,7 @@ function status(p: LoadProgress, lang: Lang, troubled: boolean): { line: string;
 }
 
 /** A sentence from a card with the card's name under it, a new one every few seconds, in an order drawn afresh on
- * each visit. They come with the page (lib/quotes.json) and not with the data it is waiting for. */
+ * each visit. They come with the page (world/quotes.json, data: the build holds each to its card) and not with the data it is waiting for. */
 function Quote({ lang }: { lang: Lang }) {
   const still = useReducedMotion();
   const [order] = useState(() => QUOTES.map((_, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(([, i]) => i));

@@ -31,7 +31,7 @@ from shapely.geometry import Point, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import belong, facts, people, schema  # noqa: E402
+from atlas import belong, facts, people, schema, traits  # noqa: E402
 from atlas.common import OUT  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
 from atlas.region import check_expectations  # noqa: E402
@@ -47,8 +47,6 @@ MINISTRIES = ("对外事务部", "财政部", "司法部", "公共安全部", "�
 # kana and hangul.
 LOCAL_GLYPHS = ((0x3040, 0x30FF), (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xAC00, 0xD7AF), (0xF900, 0xFAFF))
 LABEL_KEY = re.compile(r"^(name_|ref$|short)")
-REAL_REF = r"(I|US|SR)-\d{1,3}|[A-Z]\d{1,2}"
-MILITARY_REF = r"MAS-PA\d{4}"
 # metres per degree of longitude at the equator and of latitude, for the checks measured in metres
 M_PER_DEG_LON, M_PER_DEG_LAT = 111320, 110574
 
@@ -174,14 +172,15 @@ def check_codes(ents: dict) -> dict[str, list[str]]:
 
 
 def check_numbers(ents: dict) -> dict[str, list[str]]:
-    """Route numbers run 1, 2, 3… (territorial highways 101, 102…) with no gaps, and no code uses the old OT.
-    California's real-world numbers (I-5, US-101, SR-1, county routes such as G4) and Masovoly's People's Army
-    road codes (MAS-PA7351, random four digits) are not a sequence."""
+    """Route numbers run 1, 2, 3… (territorial highways 101, 102…) with no gaps, and no code uses the old OT. The
+    numbers a state says are no sequence (world/registry/numbering.yaml `roads`: real-world numbers, military road
+    codes) are left out, on that state's roads only (M315: they were patterns here, let pass for every state)."""
     series = defaultdict(list)
     old = []
     for eid, e in ents.items():
         ref = e.get("ref") or ""
-        if re.fullmatch(REAL_REF, ref) or re.fullmatch(MILITARY_REF, ref):
+        own = traits.road_refs(traits.road_system_of(e, ents)[0]).get(e.get("network")) if e.get("kind") == "route" else None
+        if own and re.fullmatch(own, ref):
             continue
         if m := re.fullmatch(r"(.*?)(\d+)", ref):
             series[(m.group(1), e.get("network"))].append(int(m.group(2)))
@@ -238,8 +237,8 @@ def check_parties(ents: dict) -> dict[str, list[str]]:
     return {"every party has a leadership": out}
 
 
-CN_DIGIT = {"零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
-CN_UNIT = {"十": 10, "百": 100, "千": 1000}
+HANZI_DIGIT = {"零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+HANZI_UNIT = {"十": 10, "百": 100, "千": 1000}
 
 
 def cn_number(s: str) -> float | None:
@@ -256,10 +255,10 @@ def cn_number(s: str) -> float | None:
             return float(s) * mult
         total, cur = 0, 0
         for ch in s:
-            if ch in CN_DIGIT:
-                cur = CN_DIGIT[ch]
-            elif ch in CN_UNIT:
-                total += (cur or 1) * CN_UNIT[ch]
+            if ch in HANZI_DIGIT:
+                cur = HANZI_DIGIT[ch]
+            elif ch in HANZI_UNIT:
+                total += (cur or 1) * HANZI_UNIT[ch]
                 cur = 0
             else:
                 return None
@@ -309,21 +308,24 @@ def check_party_structure(ents: dict) -> dict[str, list[str]]:
 
 OWN_FLAG = re.compile(r"[^。\n]*(?:市旗|党旗|会旗|城旗|区旗|省旗|州旗|队旗|教旗|旗面)[^。\n]*")
 FLAG_LOOKS = re.compile(r"[红蓝白黄金绿黑紫橙银]色|[红蓝白黄绿黑紫橙]底|十字|五角星|星星|图案|条纹|徽章|旗徽|镶边")
-# Sentences kept on purpose: Viking Port's card tells how the territory's cross came from its own flag (M194).
-FLAG_TEXT_KEPT = {"div_m41gwn"}
 
 
 def check_flag_text(world: World) -> dict[str, list[str]]:
     """M194: a city's, party's or organisation's card says how its flag is used, never what it looks like: the flag's
-    own notes (flag_notes) describe it, so the two cannot disagree when the flag is redrawn."""
+    own notes (flag_notes) describe it, so the two cannot disagree when the flag is redrawn. A sentence that tells of
+    the flag of the unit a city lies in (领地旗上的十字取自本市市旗) describes that flag, not the city's: it is known by
+    the word for that flag, which is the unit's own kind (its `unit_type`'s name, or 国 for a state) and 旗. M315:
+    this was a list of ids here."""
     items = [(i, d) for i, d in world.divisions.items() if d.get("subtype") == "locality"]
     items += [(p["id"], p) for p in world.politics.get("parties", []) + (world.politics.get("organizations") or [])]
     bad = []
     for i, d in items:
-        if i in FLAG_TEXT_KEPT:
-            continue
+        above = world.divisions.get(d.get("parent") or "") or (world.states.get(d.get("parent") or "") or {})
+        kind = schema.names("unit_type").get(above.get("unit_type"), {}).get("zh") or ("国" if above.get("subtype") == "country" else None)
         for k in ("notes", "history"):
             for m in OWN_FLAG.finditer((d.get(k) or {}).get("zh", "")):
+                if kind and f"{kind}旗" in m.group(0):
+                    continue  # it tells of the flag of the unit above it
                 if FLAG_LOOKS.search(m.group(0)):
                     bad.append(f"{i} {k}: {m.group(0)[:60]}")
     return {"cards do not describe their own flag (M194)": bad}
@@ -335,11 +337,11 @@ def check_flag_records(world: World, ents: dict) -> dict[str, list[str]]:
 
 
 def check_parity(world: World, ents: dict) -> dict[str, list[str]]:
-    """Every island of nations carries what Ranova's has (M157): each nation with cities its key offices, backers
-    and at least 20 places besides its government buildings; each city its council or appointed body and its
-    flower and tree; each party its stance on the island's question (reunification on Ranova, secession on
-    Vedra), and a party that holds a fixed seat or none its legal status; each island at least five trunk roads
-    and three railways with cards."""
+    """Every island of nations carries what the first of them was given (M157): each nation with cities its key
+    offices, backers and at least 20 places besides its government buildings; each city its council or appointed
+    body and its flower and tree; each party its stance on the island's question (reunification on one island,
+    secession on another), and a party that holds a fixed seat or none its legal status; each island at least five
+    trunk roads and three railways with cards."""
     out = []
     for spec in world.generators:
         if not world.island_rooted(spec):
@@ -385,11 +387,12 @@ def check_parity(world: World, ents: dict) -> dict[str, list[str]]:
         rails = sum(e.get("network") in ("intercity_rail", "freight_rail") for e in lines)
         if roads < 5 or rails < 3:
             out.append(f"{ents.get(spec['territory'], {}).get('names', {}).get('zh', spec['territory'])}: {roads} trunk roads and {rails} railways with cards (at least 5 and 3)")
-    return {"every island of nations has what Ranova's has": out}
+    return {"every island of nations has what the first was given": out}
 
 
-# Per-island floors against Ranova (M167): a new island of nations must not fall far behind the first one.
-PARITY_PLACES = 0.6  # places per million people, as a share of Ranova's
+# Per-island floors against the yardstick island (M167; which region that is, is the region's trait: `yardstick: true`
+# in its generator, M315): a new island of nations must not fall far behind it.
+PARITY_PLACES = 0.6  # places per million people, as a share of the yardstick's
 PARITY_KINDS = {"hospital": 0.5, "power_station": 0.5, "factory": 0.5, "office": 0.5, "hotel": 0.5, "marketplace": 0.5,
                 "school": 0.5, "air_base": 0.5, "heliport": 0.5, "lighthouse": 0.5, "depot": 0.5}
 PARITY_SECONDARY_ROADS = 4  # named secondary roads with cards
@@ -398,18 +401,20 @@ PARITY_CARD_ZH = 400  # characters in an airport's or a port's card
 
 
 def check_island_parity(world: World, ents: dict) -> dict[str, list[str]]:
-    """Every island of nations keeps up with Ranova (M167): places per million people, the key kinds of place per
-    million (hospitals, power stations, factories, offices, hotels, markets, schools, air bases, heliports,
-    lighthouses, depots) at least half Ranova's rate, at least four named secondary roads, ten organisations,
-    and every civil airport's and port's card at least 400 characters."""
+    """Every island of nations keeps up with the yardstick island (M167): places per million people, the key kinds
+    of place per million (hospitals, power stations, factories, offices, hotels, markets, schools, air bases,
+    heliports, lighthouses, depots) at least half the yardstick's rate, at least four named secondary roads, ten
+    organisations, and every civil airport's and port's card at least 400 characters."""
     islands = {}
-    for spec in world.generators:  # an island whose own states are its countries (not China's or the United States')
+    for spec in world.generators:  # an island whose own states are its countries (not the territories of a state off the map)
         within = {spec["territory"]} | world.region_members(spec)
-        nations = {k for k in within if ents.get(k, {}).get("subtype") == "country" and not k.startswith("country:")}
+        nations = {k for k in within if ents.get(k, {}).get("subtype") == "country" and not world.off_map(k)}
         if nations:
             islands[spec["_region"]] = (spec, nations)
-    if "ranova" not in islands:
-        return {"every island keeps up with Ranova": []}
+    yardstick = next(s["_region"] for s in world.generators if s.get("yardstick"))  # exactly one: traits.region_errors
+    if yardstick not in islands:
+        return {"every island keeps up with the yardstick island": [f"the yardstick region {yardstick} is no island of nations"]}
+    names = {r["key"]: r["names"]["zh"] for r in traits.region_records(world, ents)}
 
     def tally(nations):
         pop = sum(ents[n].get("population") or 0 for n in nations) / 1e6
@@ -426,12 +431,12 @@ def check_island_parity(world: World, ents: dict) -> dict[str, list[str]]:
                  and len((e.get("notes") or {}).get("zh", "")) < PARITY_CARD_ZH]
         return pop, rest, kinds, len(roads), len(orgs), short
 
-    rpop, rrest, rkinds, *_ = tally(islands["ranova"][1])
+    rpop, rrest, rkinds, *_ = tally(islands[yardstick][1])
     out = []
     for name, (spec, nations) in islands.items():
         pop, rest, kinds, roads, orgs, short = tally(nations)
-        island = (spec.get("island_names") or ents.get(spec["territory"], {}).get("names") or {}).get("zh", name)
-        if name != "ranova":
+        island = names[name]
+        if name != yardstick:
             if rest < PARITY_PLACES * rrest / rpop * pop:
                 out.append(f"{island}: {rest} places for {pop:.0f} million people (at least {PARITY_PLACES * rrest / rpop * pop:.0f})")
             for k, share in PARITY_KINDS.items():
@@ -443,7 +448,7 @@ def check_island_parity(world: World, ents: dict) -> dict[str, list[str]]:
         if orgs < PARITY_ORGANIZATIONS:
             out.append(f"{island}: {orgs} organisations (at least {PARITY_ORGANIZATIONS})")
         out += [f"{island}: {n}'s card is under {PARITY_CARD_ZH} characters" for n in short]
-    return {"every island keeps up with Ranova": out}
+    return {"every island keeps up with the yardstick island": out}
 
 
 def check_stations(ents: dict) -> dict[str, list[str]]:
@@ -791,8 +796,9 @@ def check_shared(ents: dict) -> dict[str, list[str]]:
     return {"no shared alignments": bad}
 
 
-FETCH_MAX_MB = 100  # one JSON file the site fetches and parses whole (main-thread parse time, memory)
-STARTUP_MAX_MB = 160  # all of them together, read before the map is usable (about 41 MB as gzip sends it, M286)
+# The user relaxed both on 2026-12-30 (quality first: nothing is cut from the data to fit them; before that 100 and 160).
+FETCH_MAX_MB = 150  # one JSON file the site fetches and parses whole (main-thread parse time, memory)
+STARTUP_MAX_MB = 240  # all of them together, read before the map is usable (about 60 MB as gzip sends it at the ceiling)
 PAGES_MAX_MB = 1000  # GitHub Pages site limit
 PAGES_SHARE = 0.7  # what the data may take before tiles.py, leaving room for atlas.pmtiles and the app
 
@@ -901,8 +907,14 @@ def check_chambers(ents: dict) -> dict[str, list[str]]:
     out: dict[str, list[str]] = {"chamber building": [], "second chamber": [], "chamber seats": [], "plain institution names": []}
     # A legislature, government or council is named without its place (国民议会, 省议会, 市议会, 领地议会): its own card
     # stands under the place's name, and the site puts the place in front wherever it shows it elsewhere (2026-12-09).
-    # The one exception is a regime whose own name is a place's (Brashko's de facto government).
-    own_name = {"布拉什科共和国政府（事实政权）"}
+    # A body named for another polity than the card's place is not the place's body under its name: a de facto regime
+    # whose name is the place's short name with a state's ending (schema/card.json generic_name_words) that the card's
+    # own name does not have. M315: this was the one name, written here.
+    polity = sorted(schema.load()["card"]["generic_name_words"]["zh_endings"], key=len, reverse=True)
+
+    def another(z: str, e: dict) -> bool:
+        short = (e.get("short_names") or {}).get("zh")
+        return bool(short) and z.startswith(short) and not z.startswith(e["names"]["zh"]) and any(z[len(short):].startswith(x) for x in polity)
     for e in ents.values():
         if e.get("kind") != "division":
             continue
@@ -913,7 +925,7 @@ def check_chambers(ents: dict) -> dict[str, list[str]]:
         places = {x for x in (e["names"]["zh"], (e.get("short_names") or {}).get("zh")) if x}
         for b in bodies:
             z = (b.get("names") or {}).get("zh")
-            if z and z not in own_name and any(z.startswith(pl) for pl in places):
+            if z and not another(z, e) and any(z.startswith(pl) for pl in places):
                 out["plain institution names"].append(f"{e['names']['zh']}: {z} carries its place's name")
     places: dict[str, set[str]] = {}
     for e in ents.values():
@@ -1053,7 +1065,7 @@ def check_forces(world: World, ents: dict) -> dict[str, list[str]]:
     work = json.loads(json.dumps({k: v for k, v in ents.items() if v.get("kind") != "force"}))
     for e in work.values():
         e.pop("garrisons", None)
-    bad = M.annotate(world, work) + M.rank_errors(ents)
+    bad = M.annotate(world, work) + M.rank_errors(world, ents)
     zf = OUT / "zones.geojson"
     drawn = {f["properties"].get("id") for f in json.loads(zf.read_text(encoding="utf-8"))["features"]} if zf.exists() else set()
     bad += [f"{e['id']} {e['names']['zh']}: its defence zone is not in zones.geojson" for e in ents.values()
@@ -1121,8 +1133,9 @@ def check_links(ents: dict) -> dict[str, list[str]]:
 
 
 def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
-    """The search box's explore list reaches everything it is meant to (M177), by the rules SearchBox follows: every
-    state sits under China, the United States or an island of states (an island region's bounds hold its centre);
+    """The search box's explore list reaches everything it is meant to (M177), by what the site's readers are given:
+    every state is off the map (listed first), or holds land in a region or is the root of one (manifest.json
+    `regions[].states`, `id`; src/lib/read/region.ts);
     every first-level unit and city under one of those states; every natural feature, organisation and military
     kind in a group its type names (`explore` in schema/enums.json); and every route with a card in a road or rail group (a city road
     with a number as a city road, or on an island of states a secondary road)."""
@@ -1133,17 +1146,14 @@ def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
     present = Counter(e.get("subtype") for e in ents.values())
     bad += [f"schema/enums.json: no {k} in the data" for k in sorted(natural | groups["military"] | groups["organizations"]) if not present[k]]
     states = set()
+    in_regions = {s for r in manifest["regions"] for s in [r["id"], *r["states"]]}
     for e in ents.values():
         if e.get("subtype") != "country" or not e.get("bbox"):
             continue
-        if e["id"].startswith("country:") or any(r["id"] == e["id"] for r in manifest["regions"]):
-            states.add(e["id"])
-            continue
-        x, y = e.get("center") or (None, None)
-        if x is not None and any(ents.get(r["id"], {}).get("subtype") != "dependency" and r["bounds"][0] <= x <= r["bounds"][2] and r["bounds"][1] <= y <= r["bounds"][3] for r in manifest["regions"]):
+        if e.get("off_map") or e["id"] in in_regions:
             states.add(e["id"])
         else:
-            bad.append(f"{e['names']['zh']}: a state on no island of the regions")
+            bad.append(f"{e['names']['zh']}: a state in no region")
     units = {e["id"] for e in ents.values() if e.get("subtype") == "dependency" and any(a in states for a in e.get("ancestors") or [])}
     for e in ents.values():
         name, st = e["names"]["zh"], e.get("subtype")
@@ -1362,6 +1372,19 @@ def check_facts(world: World, ents: dict) -> dict[str, list[str]]:
             "known debt only shrinks (M314)": debt.ratchet_errors()}
 
 
+def check_traits(world: World, manifest: dict, ents: dict) -> dict[str, list[str]]:
+    """M315: a state's traits are data. No code names a state, a region or a card (atlas/codecheck.py); every state,
+    first-level unit and region has the traits it must have (atlas/traits.py); and the regions the site reads
+    (manifest.json) are the ones the sources give, with the name of their land and their states."""
+    from atlas import codecheck
+    want = {r["key"]: r for r in traits.region_records(world, ents)}
+    got = {r.get("key"): {k: r.get(k) for k in ("key", "names", "states")} for r in manifest["regions"]}
+    stale = [f"manifest.json: region {k} is not as the sources give it (names, states): run build.py --text" for k in sorted(set(want) | set(map(str, got)))
+             if want.get(k) != got.get(k)]
+    return {"no code names a state (M315)": codecheck.errors(world),
+            "every state and region has its traits (M315)": traits.definition_errors() + traits.errors(world) + stale}
+
+
 def checks(world: World, ents: dict, manifest: dict) -> list:
     """Every check, in the order it is reported. Each returns {title: [offenders]}."""
     return [
@@ -1377,7 +1400,7 @@ def checks(world: World, ents: dict, manifest: dict) -> list:
         lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents),
         lambda: check_footholds(ents), lambda: check_links(ents), lambda: check_markup(ents), lambda: check_images(ents),
         lambda: check_card_fields(world, ents), lambda: check_schema(ents), lambda: check_logos(ents),
-        lambda: check_reading_contract(world, ents), lambda: check_facts(world, ents),
+        lambda: check_reading_contract(world, ents), lambda: check_facts(world, ents), lambda: check_traits(world, manifest, ents),
     ]
 
 

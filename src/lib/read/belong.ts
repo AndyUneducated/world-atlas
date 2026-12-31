@@ -12,21 +12,15 @@ import { raw } from "./raw";
  * nothing located under one), though its own people, forces and orders belong to it. */
 export const holdsNoLand = (e: Entity) => e.kind === "division" && !!e.uncontrolled?.includes("area");
 
-/** The ids of the registry's countries start with this (pipeline/atlas/world.py). */
-const REGISTRY = "country:";
-
-/** China and the United States, from the registry rather than drawn on the map. */
-export const isRegistryCountry = (e: Entity) => e.id.startsWith(REGISTRY);
-
 const card = (data: AtlasData, id: string, of: Entity, what: string): Entity => {
   const e = data.entities[id];
   if (!e) throw new Error(`${of.id}: its ${what}, ${id}, is no card`);
   return e;
 };
 
-/** The state or territory a card is, or is part of: a state's city has the state, a place in a Chinese territory
- * the territory, a minister of China has China, a party the state it is a party of, an order of a province the
- * province's state; a state or territory has itself. Undefined for what belongs to no one state: a bloc, a
+/** The state or territory a card is, or is part of: a state's city has the state, a place in a territory of a state
+ * that is off the map the territory, a minister of such a state the state, a party the state it is a party of, an
+ * order of a province the province's state; a state or territory has itself. Undefined for what belongs to no one state: a bloc, a
  * conflict, an order a union of states awards, a road or a range that crosses several states of an island. */
 export function stateOf(data: AtlasData, e: Entity): Entity | undefined {
   const id = raw(e).state;
@@ -100,23 +94,17 @@ export function acrossLabel(states: Entity[], lang: Lang): string {
   return lang === "zh" ? `跨${names.join("、")}` : `crossing ${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 }
 
-/** Where a card lies, in words, for the line under its name: the divisions it lies in, outermost first, by their
- * short names ("北冰洋 · 努卡塔克市"); for a card across several states, those ("跨瓦尼亚、米罗港"). Empty for a card
- * that lies in nothing, or in nothing but China or the United States. */
+/** Where a card lies, in words, for the line under its name: the divisions on the map it lies in, outermost first,
+ * by their short names ("北冰洋 · 努卡塔克市"); for a card across several states, those ("跨瓦尼亚、米罗港"). Empty for
+ * a card that lies in nothing on the map: a state, or what lies in nothing but a state that is off the map. */
 export function pathLabel(data: AtlasData, e: Entity, lang: Lang): string {
   const across = spansOf(data, e);
   if (across.length) return acrossLabel(across, lang);
   return lineage(data, e)
     .slice(0, -1)
-    .filter((x) => x.kind === "division" && !isRegistryCountry(x))
+    .filter((x) => x.kind === "division" && !raw(x).off_map)
     .map((x) => shortName(x, lang))
     .join(" · ");
-}
-
-/** A route on an island of states rather than in a territory: it lies under no registry country (China, the
- * United States). */
-export function onIsland(e: Entity): boolean {
-  return !(raw(e).ancestors ?? []).some((id) => id.startsWith(REGISTRY));
 }
 
 /** Who awards an order: a state, a territory, a province or a union of states. Every order has one. */

@@ -2,7 +2,7 @@
  * size of a plate, on a 32×32 box. A style in world/registry/plates.yaml names one as `emblem: {mark: …}`. */
 import type { ReactNode } from "react";
 import type { PlateMark } from "./types";
-import { OAR_DISC, oarBlades } from "./chargesIlmara";
+import { OAR_DISC, oarBlades } from "./chargesOars";
 
 const GOLD = "#F2C230";
 

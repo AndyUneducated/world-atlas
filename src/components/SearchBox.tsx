@@ -2,34 +2,23 @@ import clsx from "clsx";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { islandName, islands, wonderName } from "../lib/entity";
+import { wonderName } from "../lib/entity";
 import { displayName, otherName, shortName, t, typeHeading, typeName, type StringKey } from "../lib/i18n";
 import { EXPLORE_TYPES, type ExploreGroup as ListedGroup } from "../lib/schema/tables.gen";
 import { SearchIndex } from "../lib/search";
-import { ROAD_NETWORKS } from "../lib/style";
 import type { CardOf, Entity } from "../lib/types";
 import { useAtlas } from "../store";
 import { Emblem } from "./Emblem";
 import { EntityMark } from "./EntityMark";
 import { ErrorBoundary } from "./ErrorBoundary";
 import {
-  ancestorsOf, extentOf, formatQuantity, formatSpan, hasFlag, holdsNoLand, isA, isRegistryCountry, issuerOf, isWithin, nearestAbove, onIsland, ownParent, ownState, parentOf, personPost, resultLine, personRank, yearOf,
+  ancestorsOf, extentOf, formatQuantity, formatSpan, hasFlag, holdsNoLand, isA, issuerOf, isWithin, landName, nearestAbove, offMap, ownParent, ownState, parentOf, personPost, resultLine, personRank,
+  roadClass, roadClasses, sharedLands, yearOf,
 } from "../lib/read";
 
-/** The territories' road networks (China's, California's) and their city roads with a card, then the islands of states'
- * trunk and secondary roads. */
-const NETWORK_GROUPS = [
-  "nationalExpressway",
-  "territorialExpressway",
-  "territorialHighway",
-] as const;
-const ROAD_GROUPS = [
-  ...NETWORK_GROUPS,
-  "cityRoads",
-  "trunkRoads",
-  "secondaryRoads",
-] as const;
-type RoadGroup = (typeof ROAD_GROUPS)[number];
+/** The roads are listed by class, as each state's road system names its classes (roadClasses: schema/enums.json
+ * road_system), one system after another. */
+const ROAD_GROUPS = roadClasses();
 type RailGroup = "rail" | "maglevs";
 type NaturalGroup = "mountains" | "waters" | "coasts" | "landforms";
 /** The groups of natural features, in the order of the cards' definition. */
@@ -195,7 +184,7 @@ export function SearchBox() {
   useEffect(() => {
     if (!data) return;
     let cancelled = false;
-    SearchIndex.create(Object.values(data.entities)).then(
+    SearchIndex.create(data).then(
       (made) => !cancelled && setIndex(made),
       (err) => console.error("Search index failed to load", err),
     );
@@ -223,15 +212,13 @@ export function SearchBox() {
         : [],
     [data],
   );
-  /** The islands of states, each with the states holding land on it by numeric code. */
-  const isles = useMemo(() => (data ? islands(data) : []), [data]);
-  /** The parts of the world the lists fall into: China, the United States, then each island of states, its states by
-   * number (a state that holds no land with the island it governs from). */
+  /** The lands several states share, each with the states holding land on it by numeric code. */
+  const isles = useMemo(() => (data ? sharedLands(data) : []), [data]);
+  /** The parts of the world the lists fall into: the states that are off the map, then each shared land, its states by
+   * number (a state that holds no land with the land it claims). */
   const areas = useMemo(() => {
     if (!data) return [];
-    const registry = Object.values(data.entities).filter(
-      (e) => isA(e, "division", "country") && isRegistryCountry(e),
-    );
+    const registry = Object.values(data.entities).filter(offMap);
     const out: {
       key: string;
       title: string;
@@ -246,11 +233,11 @@ export function SearchBox() {
     const landless = Object.values(data.entities).filter(
       (e) => isA(e, "division", "country") && holdsNoLand(e),
     );
-    for (const { root, states } of isles) {
-      const nations = [...landless.filter((x) => x.id === root.id), ...states];
+    for (const { region, states } of isles) {
+      const nations = [...landless.filter((x) => x.id === region.id), ...states];
       out.push({
-        key: root.id,
-        title: islandName(root, lang),
+        key: region.id,
+        title: landName(region, lang),
         island: true,
         nations,
       });
@@ -329,13 +316,8 @@ export function SearchBox() {
     [scopes, inScope],
   );
   const routes = useMemo(() => {
-    const out: Record<RoadGroup | RailGroup, CardOf<"route">[]> = {
-      nationalExpressway: [],
-      territorialExpressway: [],
-      territorialHighway: [],
-      cityRoads: [],
-      trunkRoads: [],
-      secondaryRoads: [],
+    const out: Record<string, CardOf<"route">[]> & Record<RailGroup, CardOf<"route">[]> = {
+      ...Object.fromEntries(ROAD_GROUPS.map((g) => [g.key, []])),
       rail: [],
       maglevs: [],
     };
@@ -346,25 +328,18 @@ export function SearchBox() {
       // vacuum, the vacuum heavy-haul lines too; the wheeled heavy-haul lines are railways)
       const rail =
         e.network === "intercity_rail" || e.network === "freight_rail";
-      // on an island of states: the highways are trunk roads, and the numbered branches with a card secondary roads
+      // a road under the class its state's road system gives it (a trunk road, a territorial highway); of the roads
+      // below the highways (municipal_road) only the numbered ones with a card are listed
       const g = rail
         ? e.maglev || (e.network === "freight_rail" && !e.conventional)
           ? "maglevs"
           : "rail"
-        : onIsland(e) && e.network === "territorial_highway"
-          ? "trunkRoads"
-          : e.network === "municipal_road"
-            ? e.ref && e.notes
-              ? onIsland(e)
-                ? "secondaryRoads"
-                : "cityRoads"
-              : undefined
-            : NETWORK_GROUPS.find((k) =>
-                (ROAD_NETWORKS[k] as readonly string[]).includes(e.network),
-              );
+        : e.network === "municipal_road" && !(e.ref && e.notes)
+          ? undefined
+          : roadClass(data, e)?.key;
       if (g) out[g].push(e);
     }
-    for (const g of ROAD_GROUPS) out[g].sort(byRef);
+    for (const g of ROAD_GROUPS) out[g.key].sort(byRef);
     for (const g of ["rail", "maglevs"] as const)
       out[g].sort(
         (a, b) => b.stats.length_km - a.stats.length_km,
@@ -470,7 +445,7 @@ export function SearchBox() {
       })),
     );
     const list_roads: ExploreSub[] = ROAD_GROUPS.flatMap((g) =>
-      sub(g, t(g, lang), routes[g], length),
+      sub(g.key, g.heading[lang], routes[g.key], length),
     );
     // organisations by kind, each under the state it is based in
     const state = (e: Entity) => ownState(data, e);
@@ -530,13 +505,13 @@ export function SearchBox() {
         owner.id,
         shortName(owner, lang),
         list.sort((a, b) => a.order.precedence - b.order.precedence),
-        (e) => typeName(e, lang),
+        (e) => typeName(data, e, lang),
       ),
     );
     // M229: each state's armed forces, each force followed by those under it
     const topForces = Object.values(data.entities).filter((e): e is CardOf<"force"> => isA(e, "force") && !e.force.parent && inScope(e));
     const tree = (e: CardOf<"force">): CardOf<"force">[] => [e, ...e.force.children.map((id) => data.entities[id]).filter((c): c is CardOf<"force"> => isA(c, "force")).flatMap(tree)];
-    const list_forces: ExploreSub[] = byOwner(topForces, state).flatMap(([owner, list]) => sub(owner.id, shortName(owner, lang), list.flatMap(tree), (e) => typeName(e, lang)));
+    const list_forces: ExploreSub[] = byOwner(topForces, state).flatMap(([owner, list]) => sub(owner.id, shortName(owner, lang), list.flatMap(tree), (e) => typeName(data, e, lang)));
     // M268: wars and conflicts with a side in the scope, the fighting ones first, then by when they began
     const STATUS_ORDER = ["active", "ceasefire", "frozen", "dispute", "ended"];
     const list_conflicts: ExploreSub[] = flat(
@@ -690,8 +665,8 @@ export function SearchBox() {
     const list_buildings: ExploreSub[] = byRegion(
       all
         .filter((e) => e.kind === "place" && !OWN_GROUP_PLACES.has(e.subtype))
-        .sort((a, b) => typeName(a, lang).localeCompare(typeName(b, lang), lang) || byName(a, b)),
-      (e) => typeName(e, lang),
+        .sort((a, b) => typeName(data, a, lang).localeCompare(typeName(data, b, lang), lang) || byName(a, b)),
+      (e) => typeName(data, e, lang),
     );
     const list_military: ExploreSub[] = byRegion(
       all
@@ -701,7 +676,7 @@ export function SearchBox() {
             a.subtype.localeCompare(b.subtype) ||
             displayName(a, "zh").localeCompare(displayName(b, "zh"), "zh"),
         ),
-      (e) => typeName(e, lang),
+      (e) => typeName(data, e, lang),
     );
     // Every group with its list, by name: a group the cards' definition adds (`explore` in schema/enums.json, a new
     // kind's or a new type's) and this does not list does not compile, and neither does one listed here and not built.

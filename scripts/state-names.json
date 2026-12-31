@@ -1,0 +1,491 @@
+{
+ "_comment": "The registered exceptions to `no code names a state` (M315, docs/engineering.md 原则 6; pipeline/atlas/codecheck.py runs in build.py --check and verify.py). Each entry: the file, the name as the check reports it, why it is no state's trait, and either `line` (the exact line it stands on) or `count` (how many times it stands in the file). A second use in the same file fails; an entry that matches nothing any more fails. A trait of a state never belongs here: it goes on the state's record (docs/schema.md 「国家和地区的特性」).",
+ "allow": [
+  {
+   "file": "src/lib/flags.tsx",
+   "name": "arctic Ocean",
+   "count": 2,
+   "why": "The drawing of a territory's flag: the key of the table of designs (schema/enums.json territory_flag) and the function that draws it. Data chooses the design; the code tests none of them."
+  },
+  {
+   "file": "src/lib/flags.tsx",
+   "name": "arctic ocean",
+   "count": 1,
+   "why": "The drawing of a territory's flag: the key of the table of designs (schema/enums.json territory_flag) and the function that draws it. Data chooses the design; the code tests none of them."
+  },
+  {
+   "file": "src/lib/flags.tsx",
+   "name": "california",
+   "count": 2,
+   "why": "The drawing of a territory's flag: the key of the table of designs (schema/enums.json territory_flag) and the function that draws it. Data chooses the design; the code tests none of them."
+  },
+  {
+   "file": "src/lib/flags.tsx",
+   "name": "viking Islands",
+   "count": 2,
+   "why": "The drawing of a territory's flag: the key of the table of designs (schema/enums.json territory_flag) and the function that draws it. Data chooses the design; the code tests none of them."
+  },
+  {
+   "file": "src/lib/flags.tsx",
+   "name": "viking islands",
+   "count": 1,
+   "why": "The drawing of a territory's flag: the key of the table of designs (schema/enums.json territory_flag) and the function that draws it. Data chooses the design; the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "alatsina",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "ambaro",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "ambohara",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "ambovy",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "avaratsy",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "belova",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "china",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "covenant League",
+   "count": 2,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "covenant league",
+   "count": 1,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "green Network",
+   "count": 2,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "green network",
+   "count": 1,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "heng",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "ilmaran Union",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "ilmaran union",
+   "count": 2,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "inara",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "isoka",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "jabaliya",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "kabola",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "kalmira",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "kastria",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "katora",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "lohavato",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "mahavelo",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "many Fires",
+   "count": 2,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "many fires",
+   "count": 1,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "masovoly",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "menavaly",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "miraka",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "miroport",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "nusira",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "origin Axis",
+   "count": 2,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "origin Federation",
+   "count": 2,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "origin axis",
+   "count": 1,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "origin federation",
+   "count": 1,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "revon",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "sahiliya",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "samay",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "saraka",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "secular Accord",
+   "count": 2,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "secular accord",
+   "count": 1,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "severna",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "shura",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "social Federation",
+   "count": 2,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "social federation",
+   "count": 1,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "stroomland",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "talash",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "tendro",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "trivale",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "tsiala",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "tsimarovo",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "united Republic",
+   "count": 2,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "united republic",
+   "count": 1,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "valkenoord",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "vania",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "varona",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/nationFlags.tsx",
+   "name": "vellamaa",
+   "count": 3,
+   "why": "The drawing of a state's flag: the key of the table of designs (schema/enums.json flag_design) and the function that draws it, named for the design, which bears its state's name. Data chooses the design (`flag:` on the record); the code tests none of them."
+  },
+  {
+   "file": "src/lib/plateMarks.tsx",
+   "name": "ilmara",
+   "count": 1,
+   "why": "The drawing of a plate mark, keyed by the mark's name (schema/enums.json plate_mark), which data chooses (world/registry/plates.yaml)."
+  },
+  {
+   "file": "index.html",
+   "name": "CN",
+   "line": "<html lang=\"zh-CN\" data-theme=\"light\">",
+   "why": "The page's language tag (zh-CN): the browser's name for a language."
+  },
+  {
+   "file": "pipeline/atlas/pools.py",
+   "name": "中国",
+   "line": "REAL = re.compile(r\"马达加斯加|非洲|印度|阿拉伯|中国|美国|\\b(?:Madagascar|Africa|India|Arab|China|America)\\b\")",
+   "why": "REAL: the words of real places that a name's gloss must not use; a list of the real world's names to refuse, not a branch on a state of the atlas."
+  },
+  {
+   "file": "pipeline/atlas/pools.py",
+   "name": "美国",
+   "line": "REAL = re.compile(r\"马达加斯加|非洲|印度|阿拉伯|中国|美国|\\b(?:Madagascar|Africa|India|Arab|China|America)\\b\")",
+   "why": "REAL: the words of real places that a name's gloss must not use; a list of the real world's names to refuse, not a branch on a state of the atlas."
+  },
+  {
+   "file": "pipeline/atlas/pools.py",
+   "name": "China",
+   "line": "REAL = re.compile(r\"马达加斯加|非洲|印度|阿拉伯|中国|美国|\\b(?:Madagascar|Africa|India|Arab|China|America)\\b\")",
+   "why": "REAL: the words of real places that a name's gloss must not use; a list of the real world's names to refuse, not a branch on a state of the atlas."
+  },
+  {
+   "file": "pipeline/atlas/pools.py",
+   "name": "America",
+   "line": "REAL = re.compile(r\"马达加斯加|非洲|印度|阿拉伯|中国|美国|\\b(?:Madagascar|Africa|India|Arab|China|America)\\b\")",
+   "why": "REAL: the words of real places that a name's gloss must not use; a list of the real world's names to refuse, not a branch on a state of the atlas."
+  },
+  {
+   "file": "pipeline/cardcheck.py",
+   "name": "US",
+   "line": "(\"usd\", r\"(?:US)?\\$\\s?\" + EN_NUM + r\"\\s?(billion|million)?|\" + EN_NUM + r\"\\s?(billion|million)? (?:US )?dollars\")]",
+   "why": "The dollar sign as card text writes it (US$): a currency's symbol, not the state."
+  },
+  {
+   "file": "pipeline/tools/portraits.py",
+   "name": "Chinese",
+   "line": "SKIN = re.compile(r\"\\b(brown|dark|black|olive|bronze|copper|golden)[- ]skin|\\b(African|Asian|Austronesian|Chinese|Latin American|South American|Mexican|Spanish|Southern European)\\b\", re.I)",
+   "why": "The portrait tool's list of words that say a complexion or a broad descent in a card's `look` text: words of the real world, which decide nothing about a state."
+  },
+  {
+   "file": "pipeline/tools/portraits.py",
+   "name": "American",
+   "line": "SKIN = re.compile(r\"\\b(brown|dark|black|olive|bronze|copper|golden)[- ]skin|\\b(African|Asian|Austronesian|Chinese|Latin American|South American|Mexican|Spanish|Southern European)\\b\", re.I)",
+   "why": "The portrait tool's list of words that say a complexion or a broad descent in a card's `look` text: words of the real world, which decide nothing about a state."
+  },
+  {
+   "file": "pipeline/tools/portraits.py",
+   "name": "chinese",
+   "line": "BROAD = {\"east asian\", \"white\", \"black\", \"latina\", \"latino\", \"han chinese\", \"chinese\"}",
+   "why": "The portrait tool's list of words that say a complexion or a broad descent in a card's `look` text: words of the real world, which decide nothing about a state."
+  },
+  {
+   "file": "pipeline/verify.py",
+   "name": "CN",
+   "line": "OLD_CODES = re.compile(r\"(?<![A-Za-z0-9-])(?:[SGXP]-[A-Z]{2,3}-\\d+|PA-\\d{4}|\\+89\\d\\d|\\+85[1478]|(?:CN|US)-[A-Z]{2}|(?:VA|KS)-\\d\\d)(?![A-Za-z0-9])\")",
+   "why": "OLD_CODES: the forms of codes given up in M168, refused wherever card text still writes one; a pattern of retired writings, which decides nothing by state."
+  },
+  {
+   "file": "pipeline/verify.py",
+   "name": "US",
+   "line": "OLD_CODES = re.compile(r\"(?<![A-Za-z0-9-])(?:[SGXP]-[A-Z]{2,3}-\\d+|PA-\\d{4}|\\+89\\d\\d|\\+85[1478]|(?:CN|US)-[A-Z]{2}|(?:VA|KS)-\\d\\d)(?![A-Za-z0-9])\")",
+   "why": "OLD_CODES: the forms of codes given up in M168, refused wherever card text still writes one; a pattern of retired writings, which decides nothing by state."
+  },
+  {
+   "file": "src/App.tsx",
+   "name": "CN",
+   "line": "document.documentElement.lang = lang === \"zh\" ? \"zh-CN\" : \"en\";",
+   "why": "The page's language tag (zh-CN): the browser's name for a language."
+  },
+  {
+   "file": "src/components/InfoCard.tsx",
+   "name": "ISO",
+   "line": "if (c?.iso3166_1) out.push([\"ISO 3166-1\", `${c.iso3166_1.alpha2} · ${c.iso3166_1.alpha3} · ${c.iso3166_1.numeric}`]);",
+   "why": "The name of the standard a country code follows (ISO 3166-1), which happens to be one state's three-letter code."
+  },
+  {
+   "file": "src/lib/read/contract.ts",
+   "name": "US",
+   "line": "[\"US$3.12 billion\", (L) => L.formatUsd(3.12e9, \"en\")],",
+   "why": "The dollar sign in the formatter's expected output (US$): a currency's symbol."
+  },
+  {
+   "file": "src/lib/read/format.ts",
+   "name": "CN",
+   "line": "const LOCALE: Record<Lang, string> = { zh: \"zh-CN\", en: \"en-US\" };",
+   "why": "A locale tag for number formatting (zh-CN, en-US) and the dollar sign (US$): the browser's names for a language and a currency's symbol, not states of the atlas."
+  },
+  {
+   "file": "src/lib/read/format.ts",
+   "name": "US",
+   "line": "const LOCALE: Record<Lang, string> = { zh: \"zh-CN\", en: \"en-US\" };",
+   "why": "A locale tag for number formatting (zh-CN, en-US) and the dollar sign (US$): the browser's names for a language and a currency's symbol, not states of the atlas."
+  },
+  {
+   "file": "src/lib/read/format.ts",
+   "name": "US",
+   "line": "return lang === \"zh\" ? `${value} ${unit}美元` : `US$${value}${unit && ` ${unit}`}`;",
+   "why": "A locale tag for number formatting (zh-CN, en-US) and the dollar sign (US$): the browser's names for a language and a currency's symbol, not states of the atlas."
+  },
+  {
+   "file": "src/lib/read/layer.json",
+   "name": "country:",
+   "line": "\"pattern\": \"[\\\"'`](?:div|nat|rte|poi|bld|pty|org|per|mil|cfl|ord)_[0-9a-hjkmnp-tv-z]{6}[\\\"'`]|[\\\"'`]country:|startsWith\\\\(\\\\s*[\\\"'`](?:bloc|intl):\",",
+   "why": "The reading-layer check's own pattern for a card's id and the id marker: it has to spell what it refuses."
+  },
+  {
+   "file": "src/lib/style.ts",
+   "name": "US",
+   "line": "[\"concat\", [\"number-format\", [\"get\", \"elev\"], { locale: \"en-US\" }], \" m\"],",
+   "why": "A locale tag for the map's number formatting (en-US): the browser's name for a language."
+  }
+ ]
+}

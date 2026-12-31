@@ -11,9 +11,9 @@ build writes it one way for every kind of card. How each kind belongs is data, `
   holds the land (an island of several states, or the claim of a government in exile), `settle` files each under the
   one state its shape lies in, or, when it crosses several, leaves it under the island and lists the states it
   crosses in `spans`. Nothing is left lying in a state that controls no land.
-- `state`: the state or territory the card is, or is part of. The state-level bodies are every state (the countries
-  of the registry and the states drawn on the map) and the territories of a registry country (China's territories,
-  California). A card's state is the nearest of them on its way up:
+- `state`: the state or territory the card is, or is part of. The state-level bodies are every state and the
+  territories of a state that is not drawn on the map (`off_map`; atlas/traits.py). A card's state is the nearest of
+  them on its way up:
     - a division, place, natural feature or route belongs where it lies: itself or the nearest of its ancestors;
     - a person, force, party, organisation or order belongs to the body its own record names (its definition's
       `belongs.by`): that body or the nearest state-level body above it. A minister of China has China, an official
@@ -28,7 +28,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from . import schema
+from . import schema, traits
 from .people import RULES
 
 LINK = re.compile(RULES["link"])
@@ -59,13 +59,14 @@ def anchor(e: dict) -> str | None:
 
 
 def state_level(world) -> set[str]:
-    """The ids of the state-level bodies: every state, and the territories of the registry's countries."""
-    return set(world.states) | {did for did, d in world.divisions.items() if d.get("parent") in world.countries}
+    """The ids of the state-level bodies: every state, and the territories of a state that is not on the map
+    (atlas/traits.py)."""
+    return traits.state_level(world)
 
 
 def landless(e: dict) -> bool:
     """A state that controls none of the land it claims (a government in exile): nothing lies in it."""
-    return "area" in (e.get("uncontrolled") or [])
+    return traits.landless(e)
 
 
 def state_of(e: dict, entities: dict, level: set[str]) -> str | None:

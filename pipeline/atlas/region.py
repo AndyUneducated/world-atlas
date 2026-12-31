@@ -992,7 +992,7 @@ def _railways(x: SimpleNamespace) -> None:
                 # a city's core district takes the city's name (维京港站); on Ranova the top unit is a state, so its
                 # capital's station takes the capital's own name, not the state's
                 by_city = i == core[ci] and cities[ci].get("subtype") not in STATE_UNITS
-                stem = world.places[v]["names"] if v in place_at else bare_name(cities[ci] if by_city else districts[i])
+                stem = world.places[v]["names"] if v in place_at else bare_name(cities[ci] if by_city else districts[i], x.spec.get("city_endings"))
                 stations[sid] = {"names": dict(stem) if written else rail_station_names(stem, freight), "xy": (pt.x, pt.y), "district": i, "lines": [], "freight": freight}
             stations[sid]["names"].update(r.get("station_names", {}).get(v, {}))
             stations[sid]["lines"].append(r["id"])
@@ -1679,7 +1679,7 @@ def _export_rail(x: SimpleNamespace) -> None:
         d = districts[st["district"]]
         entities[sid] = {"id": sid, "kind": "place", "subtype": "station", "status": "generated", "names": st["names"], "in": d["id"],
                          "lines": lines, "ancestors": [d["id"], *world.ancestors(d["id"])],
-                         "source": "generated:railways" if rail else "generated:metro",
+                         "source": "generated:railways" if rail else "generated:metro", "serves": "rail" if rail else "metro",
                          "center": [lon, lat], "bbox": [lon - 0.004, lat - 0.002, lon + 0.004, lat + 0.002]}
 
 

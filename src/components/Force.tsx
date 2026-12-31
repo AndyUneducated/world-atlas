@@ -164,7 +164,7 @@ export function ForceSections({ data, entity, lang }: { data: AtlasData; entity:
                       <EntityMark entity={k} size="inline" />
                       <span className="min-w-0">{link(k.id)}</span>
                     </span>
-                    <span className="shrink-0 text-[12px] text-faint">{typeName(k, lang)}</span>
+                    <span className="shrink-0 text-[12px] text-faint">{typeName(data, k, lang)}</span>
                   </li>
                 ))}
               </ul>
@@ -176,7 +176,7 @@ export function ForceSections({ data, entity, lang }: { data: AtlasData; entity:
                 {garrisons.map((g) => (
                   <li key={g.id} className="flex items-baseline justify-between gap-3">
                     <span className="min-w-0">{link(g.id)}</span>
-                    <span className="shrink-0 text-[12px] text-faint">{typeName(g, lang)}</span>
+                    <span className="shrink-0 text-[12px] text-faint">{typeName(data, g, lang)}</span>
                   </li>
                 ))}
               </ul>
@@ -220,7 +220,7 @@ export function ForceList({ data, ids, title, lang }: { data: AtlasData; ids: st
               <EntityMark entity={k} size="inline" />
               <span className="min-w-0">{displayName(k, lang)}</span>
             </button>
-            <span className="shrink-0 text-[12px] text-faint">{typeName(k, lang)}</span>
+            <span className="shrink-0 text-[12px] text-faint">{typeName(data, k, lang)}</span>
           </li>
         ))}
       </ul>

@@ -7,13 +7,22 @@ export type Appearance = "auto" | ThemeId;
 // The cards: their types are generated from the cards' definition (schema/, M313) by scripts/gen-schema.mjs. `Entity` is
 // the union of the kinds of card, told apart by `kind`; the fields that have a reader (src/lib/read) are not in it.
 export * from "./schema/cards.gen";
-import { ETHNIC_GROUP_VALUES, NAME_LANG_VALUES, type BBox, type Entity, type LngLat } from "./schema/cards.gen";
+import { ETHNIC_GROUP_VALUES, NAME_LANG_VALUES, type BBox, type Entity, type LngLat, type Localized } from "./schema/cards.gen";
 
 export const NAME_LANGS = NAME_LANG_VALUES;
 export const ETHNIC_GROUPS = ETHNIC_GROUP_VALUES;
 
-interface Region {
+/** A region of the map as the build lays it out (manifest.json; pipeline/atlas/traits.py region_records). Read through
+ * src/lib/read/region.ts. */
+export interface Region {
+  /** The card the region is rooted on: a territory, an island, or the state that claims all of it. */
   id: string;
+  /** Its key: the name of its generator (world/generator/<key>.yaml). */
+  key: string;
+  /** What its land is called: the island's name, the territory's. */
+  names: Localized;
+  /** The state-level bodies that hold land in it, by code. */
+  states: string[];
   bounds: BBox;
   frame_bounds: BBox;
   center: LngLat;

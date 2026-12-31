@@ -6,7 +6,7 @@ merged world still passes the build's own validation. Messages are in Chinese.
     python pipeline/import_csv.py divisions.csv              # kind from the file name
     python pipeline/import_csv.py rows.csv --kind places     # or given explicitly
     python pipeline/import_csv.py rows.csv --check           # validate only, write nothing
-    python pipeline/import_csv.py rows.csv --into world/features/cn-nv-coast.yaml
+    python pipeline/import_csv.py rows.csv --into world/features/<region>-coast.yaml   # where new rows go
 
 A row with an empty id creates an entity (a permanent id is minted). A row with an existing
 id updates it: filled cells overwrite, empty cells keep the current value, "-" removes it.
@@ -31,7 +31,7 @@ from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import schema  # noqa: E402
+from atlas import military, schema  # noqa: E402
 from atlas.world import (DETECT_KINDS, FEATURE_SUBTYPES, HARBOUR_TERMINALS, NETWORK_CLASS, PARENT_SUBTYPES,  # noqa: E402
                          RAIL_NETWORKS, ROOT, SITE_LAYOUTS, WORLD_DIR, World)
 import add_places  # noqa: E402
@@ -43,11 +43,13 @@ OWNER = r"(?:[A-Z]{3}|[A-R]\d\d[A-Z])"  # a state's or territory's code, or a la
 REF_PATTERNS = {
     "national_expressway": OWNER + r"-G\d{1,2}",
     "territorial_expressway": OWNER + r"-S\d{1,2}",
-    "territorial_highway": OWNER + r"-S[1-9]\d{2}|(I|US|SR)-\d{1,3}",  # California: real numbers
-    # California's county routes (G4) and Masovoly's People's Army road codes (MAS-PA7351), as verify.py's REAL_REF and MILITARY_REF
-    "municipal_road": OWNER + r"-X\d{1,3}|[A-Z]\d{1,2}|MAS-PA\d{4}",
+    "territorial_highway": OWNER + r"-S[1-9]\d{2}",
+    "municipal_road": OWNER + r"-X\d{1,3}",
 }
-NETWORKS = {n: (NETWORK_CLASS[n], pattern) for n, pattern in REF_PATTERNS.items()}
+# and the numbers a state says are its own and no sequence (world/registry/numbering.yaml `roads`, M315): a row may
+# bear any of them (verify.py holds each to the roads of the state that says it)
+OWN_REFS = [row["roads"]["refs"] for row in military.numbering().values() if isinstance(row, dict) and "roads" in row]
+NETWORKS = {n: (NETWORK_CLASS[n], "|".join([pattern, *(refs[n] for refs in OWN_REFS if n in refs)])) for n, pattern in REF_PATTERNS.items()}
 
 
 GLYPHS = schema.values("glyph")  # the symbols a route shield may bear (schema/enums.json; drawn in src/lib/glyphs.ts)
@@ -63,20 +65,11 @@ class Col:
     required: bool = False  # for new rows
 
 
+# a name in each language a card may be named in (schema/enums.json name_lang): Chinese and English are required
 NAMES = [
     Col("name_zh", "中文名", "names.zh", required=True),
     Col("name_en", "英文名", "names.en", required=True),
-    Col("name_viking", "维京语名", "names.art-x-viking"),
-    Col("name_buckham", "巴克汉姆语名", "names.art-x-buckham"),
-    Col("name_tavrunaq", "塔夫鲁纳克语名", "names.art-x-tavrunaq"),
-    Col("name_ivuran", "伊武兰语名", "names.art-x-ivuran"),
-    Col("name_es", "西班牙语名", "names.es"),
-    Col("name_ranova", "拉诺瓦语名", "names.art-x-ranova"),
-    Col("name_kasiri", "卡西里语名", "names.art-x-kasiri"),
-    Col("name_vanian", "瓦尼亚语名", "names.art-x-vanian"),
-    Col("name_arshaveti", "阿尔沙韦提语名", "names.art-x-arshaveti"),
-    Col("name_halvic", "哈尔维语名", "names.art-x-halvic"),
-    Col("name_meersk", "梅斯克语名", "names.art-x-meersk"),
+    *(Col(f"name_{lang.removeprefix('art-x-')}", f"{row['zh']}名", f"names.{lang}") for lang, row in schema.names("name_lang").items() if lang not in ("zh", "en")),
 ]
 NOTES = [Col("notes_zh", "中文简介", "notes.zh"), Col("notes_en", "英文简介", "notes.en")]
 # why and how a line was built; required on expressways, territorial highways and railways (BACKGROUND_NETWORKS)
@@ -85,7 +78,7 @@ HEAD = [Col("id", "编号"), Col("status", "状态", "status", "choice", STATUSE
 
 KINDS = {
     "divisions": {
-        "label": "行政区", "folder": "divisions", "key": "divisions", "prefix": "div", "default": "cn-nv.yaml",
+        "label": "行政区", "folder": "divisions", "key": "divisions", "prefix": "div",
         "cols": HEAD + [
             Col("subtype", "类型", "subtype", "choice", ("locality", "borough"), required=True),
             Col("parent", "上级", "parent", "ref", required=True),
@@ -102,7 +95,7 @@ KINDS = {
         ],
     },
     "features": {
-        "label": "自然要素", "folder": "features", "key": "features", "prefix": "nat", "default": "cn-nv-natural.yaml",
+        "label": "自然要素", "folder": "features", "key": "features", "prefix": "nat",
         "cols": HEAD + [
             Col("subtype", "类型", "subtype", "choice", FEATURE_SUBTYPES, required=True),
             *NAMES,
@@ -112,7 +105,7 @@ KINDS = {
         ],
     },
     "routes": {
-        "label": "道路", "folder": "transport", "key": "routes", "prefix": "rte", "default": "cn-nv-roads.yaml",
+        "label": "道路", "folder": "transport", "key": "routes", "prefix": "rte",
         "cols": HEAD + [
             Col("ref", "编号牌", "ref", required=True),
             Col("network", "等级", "network", "choice", tuple(NETWORKS), required=True),
@@ -129,7 +122,7 @@ KINDS = {
         ],
     },
     "places": {
-        "label": "地标", "folder": "places", "key": "places", "prefix": "poi", "default": "cn-nv-places.yaml",
+        "label": "地标", "folder": "places", "key": "places", "prefix": "poi",
         "cols": HEAD + [
             Col("subtype", "类型", "subtype"),
             Col("type", "建筑类型", "type"),
@@ -149,7 +142,7 @@ KINDS = {
         ],
     },
     "railways": {
-        "label": "铁路", "folder": "transport", "key": "railways", "prefix": "rte", "default": "cn-nv-rail.yaml",
+        "label": "铁路", "folder": "transport", "key": "railways", "prefix": "rte",
         "cols": HEAD + [
             Col("network", "线路类型", "network", "choice", RAIL_NETWORKS, required=True),
             *NAMES,
@@ -431,7 +424,7 @@ class Importer:
             self.problems.add(self.where(i, "admin_code"), "行政区必须有区划代码")
         elif isinstance(code, str):
             if not re.fullmatch(r"[A-Z]{3}(-\d\d)+", code):
-                self.problems.add(self.where(i, "admin_code"), f"“{code}”应为上级代码加两位序号，如 VAN-01-03")
+                self.problems.add(self.where(i, "admin_code"), f"“{code}”应为上级代码加两位序号，如 ABC-01-03")
             elif is_new and code in used:
                 self.problems.add(self.where(i, "admin_code"), f"区划代码 {code} 已被使用")
             self.new_codes[eid] = code
@@ -659,7 +652,7 @@ def main():
     ap = argparse.ArgumentParser(description="把 CSV 导入 world/ 下的 YAML")
     ap.add_argument("csv", type=Path)
     ap.add_argument("--kind", choices=KINDS)
-    ap.add_argument("--into", type=Path, help="新条目写入的 YAML 文件（默认为该类的主文件）")
+    ap.add_argument("--into", type=Path, help="新条目写入的 YAML 文件（有新增条目时必填：world/<类>/<地区>….yaml）")
     ap.add_argument("--check", action="store_true", help="只校验，不写入")
     ap.add_argument("--drop-comments", action="store_true", help="更新的条目里有注释时，不再询问，直接删去注释写入")
     args = ap.parse_args()
@@ -680,7 +673,9 @@ def main():
         sys.exit(1)
 
     spec = KINDS[kind]
-    into = (args.into or WORLD_DIR / spec["folder"] / spec["default"]).resolve()
+    if args.into is None and any(is_new for _eid, is_new, _changes, _extras in plans):
+        sys.exit(f"有新增的条目：请用 --into 指定写入 world/{spec['folder']}/ 下的哪个文件（每个地区有自己的文件）")
+    into = (args.into or WORLD_DIR / spec["folder"]).resolve()
     if not into.is_relative_to(WORLD_DIR / spec["folder"]):
         sys.exit(f"--into 必须是 world/{spec['folder']}/ 下的文件")
     with tempfile.TemporaryDirectory() as tmp:

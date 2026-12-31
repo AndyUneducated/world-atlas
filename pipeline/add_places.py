@@ -160,7 +160,7 @@ def main():
     world = World()
     groups = raw_groups()
     if "in" not in b and b.get("group") not in groups:
-        sys.exit("in names the district (id or Chinese name)")
+        sys.exit("in names the district (id or its name in zh)")
     did = placecheck.district_id(world, str(b.get("in") or groups[b["group"]][1]["in"]))
     types = world.building_types
     for m in [b, *items]:

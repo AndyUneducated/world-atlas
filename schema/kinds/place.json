@@ -24,6 +24,28 @@
   "slot_angle_deg": "A member of a group: how its slot is turned.",
   "group": "The group of places it is laid out with."
  },
+ "when": [
+  {
+   "if": {
+    "subtype": [
+     "station"
+    ]
+   },
+   "require": [
+    "serves"
+   ]
+  },
+  {
+   "unless": {
+    "subtype": [
+     "station"
+    ]
+   },
+   "forbid": [
+    "serves"
+   ]
+  }
+ ],
  "fields": {
   "subtype": "#place_type",
   "status": "#card_status",
@@ -66,6 +88,10 @@
   "lines?": {
    "$doc": "A station: the railway and metro lines that stop there.",
    "$type": "id:route[]"
+  },
+  "serves?": {
+   "$doc": "A station: what it serves, the railway or the metro (M315). Required on every station; held to its lines by the build.",
+   "$type": "#station_service"
   },
   "garrisons?": {
    "$doc": "The forces that list it (M229).",

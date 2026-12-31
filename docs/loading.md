@@ -1,7 +1,7 @@
 # First load: what the waiting screen says and when it reconnects (M288, M290)
 
 Code: `src/lib/data.ts` (all logic, thresholds in `LOAD`), `src/components/Loader.tsx` (words, bar), `src/lib/i18n.ts`.
-The sentences shown while waiting are in `src/lib/quotes.json`; `data/sizes.json` is written by `vite.config.ts`.
+The sentences shown while waiting are in `world/quotes.json` (data; the build checks each id and name against its card); `data/sizes.json` is written by `vite.config.ts`.
 
 ## What the screen says
 

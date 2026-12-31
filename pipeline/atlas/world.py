@@ -13,14 +13,14 @@ from . import figures, placeforms, schema
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIR = ROOT / "world"
 
-ID_PATTERN = re.compile(r"^(div|nat|rte|poi|bld|pty|org|per|mil|cfl)_[0-9a-hjkmnp-tv-z]{6}$|^country:[A-Z]{2}$|^bloc:[a-z]+$|^intl:[a-z]+$")
+ID_PATTERN = re.compile(schema.ids()["source"])  # the grammar of an id: schema/card.json `ids`
 B32 = "0123456789abcdefghjkmnpqrstvwxyz"  # the alphabet of an id's six characters
 # The lists of allowed values below that a card carries come from the cards' definition (schema/enums.json, M313):
 # one list, which the site's types and tables of names are generated from too.
 # Name languages: Chinese and English are required, the conlangs optional.
 NAME_LANGS = schema.values("name_lang")
 REQUIRED_LANGS, CONLANGS = NAME_LANGS[:2], NAME_LANGS[2:]
-# The levels: a state (country: China, the United States, a nation of Ranova, the government in exile) has
+# The levels: a state (country: one of the registry's, off the map; one drawn on it; a government in exile) has
 # no parent; a territory (dependency) is a country's; a city (locality) is a territory's or a state's; a
 # district (borough) is a territory's city's, or a state's city's (M238: a ward drawn over the city after its layout).
 DIVISION_SUBTYPES = schema.values("division_type")
@@ -93,7 +93,7 @@ OPERATOR_KINDS = tuple(dict.fromkeys(OPERATOR_KIND.values()))
 # Card text, traits and flags: no region build reads them, so they stay out of a region's cache key and
 # build.py takes them from the sources after the regions are merged.
 TEXT_KEYS = ("notes", "background", "motto", "military", "traits", "wonder", "records", "flag", "flag_notes", "climate_notes", "nation", "bloc",
-             "symbols", "emblems_as", "facts", "religion")
+             "symbols", "unit_type", "road_system", "serves", "facts", "religion")
 # A territory's or city's emblems (symbols:), and a territory's basic facts (facts:).
 LOCAL_SYMBOLS = schema.values("local_symbol")
 LOCAL_FACTS = ("calling_code", "time_zone", "driving")
@@ -102,7 +102,7 @@ WONDER_STRUCTURES = schema.values("structure_kind")
 # A nation's armed and security forces are proper names (CIA: military and security forces); each lists its
 # service branches from these generic types, which the card localises (src/components/Nation.tsx).
 FORCE_BRANCHES = schema.values("force_branch")
-TRAIT_KEYS = ("industries", "heritage", "age", "income", "ethnicity", "founded")
+TRAIT_KEYS = ("industries", "heritage", "age", "income", "ethnicity", "founded", "military_power")
 ROUTE_SHIELDS = schema.values("shield_style")  # territorial route shield designs, see src/lib/shields.ts
 FLAGS = schema.values("territory_flag")  # territory flag designs, drawn in src/lib/flags.tsx
 
@@ -126,7 +126,7 @@ PARTY_AXES = schema.values("party_axis")
 PARTY_ORGANISATION = schema.values("party_organisation")
 # what kind of party it is (M131): sets the leader's title when the party gives none, its second office and the
 # rest of its leadership (politics.PARTY_OFFICES)
-PARTY_TYPES = ("leninist", "socialist", "centre", "grassroots", "community", "front", "us", "religious", "monarchist",
+PARTY_TYPES = ("leninist", "socialist", "centre", "grassroots", "community", "front", "convention", "religious", "monarchist",
                "traditional", "armed", "regime")
 # where a party stands at home: leads the government, sits in it, is a licensed partner of the ruling party,
 # holds the majority in a parliament that forms no government, opposes it, or holds no seats; a party of a
@@ -137,10 +137,6 @@ PARTY_STANDINGS = tuple(v for v, row in schema.names("party_standing").items() i
 # underground or armed groups: an outlawed party works from exile and backs them from there)
 UNSEATED_STANDINGS = tuple(v for v, row in schema.names("party_standing").items() if row.get("unseated"))
 STREET_STYLES = ("planned", "mixed", "organic")
-# a nation's own language for its street names and figures: the first of these its capital is named in, a minority
-# language before the island's common one (Kasiri before Ranovan, Arshavetian before Vanian); each has a pool of
-# names in politics.yaml and place-like stems in world/names/streets.yaml (<language>_words)
-NATIVE_LANGS = ("art-x-kasiri", "art-x-ranova", "art-x-arshaveti", "art-x-vanian", "art-x-halvic", "art-x-meersk")
 BUILDING_MIX_KEYS = ("slabs", "towers", "perimeter", "houses", "podium", "industrial", "civic", "park")
 # Landforms the generator detects and names by location (see pipeline/atlas/coast.py).
 DETECT_KINDS = ("island", "bay", "fjord", "cape", "strait", "estuary", "river", "peak", "pass", "glacier")
@@ -336,6 +332,17 @@ class World:
     def island_rooted(self, spec: dict) -> bool:
         return spec["territory"] in self.features
 
+    def off_map_states(self) -> dict[str, dict]:
+        """The states that are not drawn on the map: those written in world/registry/countries.yaml, the registry of
+        them (M315: that file is the one home of the fact; the build writes `off_map: true` on their cards for the
+        site, and nothing else decides it, by id or otherwise). Only their territories are on the map, and each
+        territory is a state-level body of its own."""
+        return self.countries
+
+    def off_map(self, sid: str | None) -> bool:
+        """Whether a state is one of them."""
+        return sid in self.countries
+
     def region_members(self, spec: dict) -> set[str]:
         """A region's territory, its top divisions and everything under them, and the states whose provinces
         (first-level units) are among its top divisions."""
@@ -391,11 +398,11 @@ class World:
             people = [{"zh": bare(p["name"]["zh"]), "en": bare(p["name"]["en"])} for p in nat.get("predecessors") or []]
             if cls.get("head") and nat.get("head", {}).get("name"):
                 people.append({"zh": bare(nat["head"]["name"]["zh"]), "en": bare(nat["head"]["name"]["en"])})
-            cap = self.divisions.get(n.get("capital"), {})
-            lang = next((k for k in NATIVE_LANGS if cap.get("names", {}).get(k)), "art-x-ranova")
-            own = local.get(nid) or {}
-            lang = lang if lang in own else next(iter(own), lang)
-            pool = own.get(lang) or pools.get(lang)
+            # whose names its streets bear and in which language its place-like stems are: the nation's own record
+            # says (`street_names`, M315; traits.errors requires it of every nation named here)
+            says = n["street_names"]
+            lang = says["people"]
+            pool = (local.get(nid) or {}).get(lang) or pools.get(lang)
             rng = __import__("numpy").random.default_rng(int(hashlib.sha1(f"streets:{nid}".encode()).hexdigest()[:8], 16))
             titles = cls.get("titles") or []
             for k in range(cls.get("figures", 0) if titles and pool else 0):
@@ -420,8 +427,8 @@ class World:
             # plain family names (拉科托街): the name pool's, without a given name, so no living person is meant
             surnames = [{"zh": f[0], "en": f[1]} if lang == "zh" else {"zh": f[1], "en": f[0]} for f in (pool or {}).get("family", [])
                         if not REAL_PLACE_WORDS.search(f[0] + f[1])] if cls["weights"].get("surnames") else []
-            # place-like stems in the capital's language (world/names/streets.yaml: kasiri_words, ranova_words, …)
-            native = next((f"{k.removeprefix('art-x-')}_words" for k in NATIVE_LANGS if cap.get("names", {}).get(k)), None)
+            # place-like stems in the nation's language (world/names/streets.yaml: <language>_words)
+            native = f"{says['words'].removeprefix('art-x-')}_words" if "words" in says else None
             out[nid] = {"weights": cls["weights"], "people": people, "symbols": symbols, "surnames": surnames, "ally": ally,
                         "capital": n.get("capital"), "native": native}
         return out
@@ -456,8 +463,6 @@ class World:
             out.append(f"symbols name any of {', '.join(LOCAL_SYMBOLS)} (zh, en)")
         # M312: what a territory or province calls its emblems (区花, 州花, 省花) is its own usage, so it says so; a
         # city's are always the city's (市花), and say nothing
-        if (d["subtype"] == "dependency" and "symbols" in d) != ("emblems_as" in d) or "emblems_as" in d and not both(d["emblems_as"]):
-            out.append("a territory or province with symbols says what it calls them: emblems_as: {zh: 区, en: Territorial}; nothing else has emblems_as")
         f = d.get("facts", {})
         if not isinstance(f, dict) or set(f) - set(LOCAL_FACTS) or d["subtype"] != "dependency" and f \
                 or not all(isinstance(f[k], str) for k in ("calling_code", "time_zone") if k in f) or f.get("driving", "right") not in ("left", "right"):
@@ -469,14 +474,14 @@ class World:
         return out
 
     def _code_errors(self, d: dict) -> list[str]:
-        """A state's or territory's codes (docs/codes.md): China and the United States their ISO 3166-1 code, every
-        other one a three-letter code, a numeric code from its zone and serial, and the calling code and domain
-        that follow from them (or none, — or 无)."""
+        """A state's or territory's codes (docs/codes.md): a state that is not on the map (`off_map`) its ISO 3166-1
+        code, every other one a three-letter code, a numeric code from its zone and serial, and the calling code and
+        domain that follow from them (or none, — or 无)."""
         codes = d.get("codes", {})
-        if d["id"].startswith("country:"):
+        if self.off_map(d["id"]):
             iso = codes.get("iso3166_1", {})
             ok = re.fullmatch(r"[A-Z]{2}", str(iso.get("alpha2", ""))) and ALPHA3.fullmatch(str(iso.get("alpha3", ""))) and re.fullmatch(r"\d{3}", str(iso.get("numeric", "")))
-            return [] if set(codes) == {"iso3166_1"} and ok else ["a real country's codes are its ISO 3166-1 code (alpha2, alpha3, numeric)"]
+            return [] if set(codes) == {"iso3166_1"} and ok else ["a state that is off the map keeps the code of the standard for country codes: codes.iso3166_1 (alpha2, alpha3, numeric)"]
         out = []
         zone, num = str(codes.get("zone", "")), str(codes.get("numeric", ""))
         if set(codes) != {"alpha3", "numeric", "zone"} or not ALPHA3.fullmatch(str(codes.get("alpha3", ""))) or not ZONE.fullmatch(zone) \
@@ -582,9 +587,9 @@ class World:
         return out
 
     def _state_errors(self, d: dict) -> list[str]:
-        """What every state gives, the same for China, the United States, the nations of Ranova and the
-        government in exile: its card block, colour, flag, capital, codes (ISO 3166-1 for China and the United States, the World Geographic
-        Code for the rest), people, land and traits,
+        """What every state gives, the same for one off the map, one drawn on it and a government in exile: its
+        card block, colour, flag, capital, codes (ISO 3166-1 for a state off the map, the World Geographic Code for
+        the rest), people, land and traits,
         and its climate in words where the map draws none of its cities; what it marks not applicable (na:)
         it leaves out."""
         out = self._nation_errors(d)
@@ -600,10 +605,10 @@ class World:
             out.append("a state's flag is one of the drawings in src/lib/nationFlags.tsx")
         if not both(d.get("flag_notes")):
             out.append("a flag needs flag_notes (zh, en): what its colours and charges stand for")
-        # `capital` is a city on the map; a state whose capital is not on it (China, the United States) gives its
-        # names instead, as `capital_name` (M313: one field, one type)
-        if ("capital" in d) == ("capital_name" in d):
-            out.append("a state names its capital: capital (a city on the map) or, where it is off the map, capital_name (zh, en)")
+        # `capital` is a city on the map; a state that is not on it (`off_map`) gives its capital's names instead, as
+        # `capital_name` (M313: one field, one type)
+        if ("capital" in d) == ("capital_name" in d) or ("capital_name" in d) != self.off_map(d["id"]):
+            out.append("a state names its capital: capital (a city on the map) or, where the state is off the map (world/registry/countries.yaml), capital_name (zh, en)")
         elif "capital" in d and self.divisions.get(d["capital"] if isinstance(d["capital"], str) else "", {}).get("subtype") != "locality":
             out.append("capital is a city on the map (the names of a capital off the map go in capital_name)")
         elif "capital_name" in d and not both(d["capital_name"]):
@@ -646,6 +651,8 @@ class World:
                 out.append(f"{key} {traits[key]} not in world/economy.yaml")
         if "founded" in traits and not (isinstance(traits["founded"], int) and -3000 <= traits["founded"] <= 2049):
             out.append("founded is the year the place was founded (an integer, negative before year 1)")
+        if "military_power" in traits and not isinstance(traits["military_power"], bool):
+            out.append("military_power is true (a military power: its level-2 forces are filled in from 1,000 strong) or false")
         if "ethnicity" in traits and traits["ethnicity"] not in econ.get("ethnicity", {}).get("profiles", {}):
             out.append(f"ethnicity {traits['ethnicity']} not in world/economy.yaml")
         return out
@@ -784,8 +791,8 @@ class World:
                 p = parties.get(mid)
                 if p and m.get("status") == "member" and not p.get("state"):
                     home = max(p.get("targets", {"": 1}), key=p.get("targets", {"": 1}).get)
-                    if self.divisions.get(home, {}).get("parent") in self.countries:
-                        out.append(f"{iid}: {mid} is a party of a territory or state of China or the United States; it may only observe")
+                    if self.off_map(sov := self.divisions.get(home, {}).get("parent")):
+                        out.append(f"{iid}: {mid} is a party of a territory of {self.states[sov]['names']['en']}, a state that is not on the map; it may only observe")
             if not any(m.get("status") == "member" for m in i.get("membership", [])):
                 out.append(f"{iid}: needs full members")
         return out
@@ -830,7 +837,8 @@ class World:
         return any(g.get("party") == p.get("id") for g in groups)
 
     def validate(self) -> list[str]:
-        return (schema.definition_errors() + self._source_key_errors() + figures.source_errors(self) + self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
+        from . import codecheck, traits  # noqa: PLC0415  (they read the world; nothing here reads them back)
+        return (schema.definition_errors() + traits.definition_errors() + codecheck.errors(self) + traits.errors(self) + self._source_key_errors() + figures.source_errors(self) + self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
                 + self._line_errors() + self._feature_errors() + self._place_errors() + self._railway_errors()
                 + self._crossing_errors() + self._generator_errors() + self._politics_errors() + self._organization_errors())
 
@@ -896,7 +904,7 @@ class World:
             if d["subtype"] not in DIVISION_SUBTYPES:
                 errors.append(f"{did}: unknown subtype {d['subtype']}")
                 continue
-            if d["subtype"] != "country" and {"symbols", "emblems_as", "facts", "religion"} & set(d):
+            if d["subtype"] != "country" and {"symbols", "facts", "religion"} & set(d):
                 errors += [f"{did}: {e}" for e in self._local_errors(d)]
             if d["subtype"] == "country":
                 parent = {"codes": {}}
@@ -919,8 +927,6 @@ class World:
             elif d["subtype"] == "dependency" and d.get("flag") not in FLAGS:
                 errors.append(f"{did}: a territory needs a flag, one of {', '.join(FLAGS)}")
             if d["subtype"] == "dependency":
-                if "title" in d and not (isinstance(d["title"], dict) and all(d["title"].get(lang) for lang in REQUIRED_LANGS)):
-                    errors.append(f"{did}: title names the kind of unit (zh, en): 省 / Province, 自治区 / Autonomous Region, …")
                 if "stance" in d and d["stance"] not in STANCES:
                     errors.append(f"{did}: stance is one of {', '.join(STANCES)}")
                 if "citizenship" in d and d["citizenship"] not in CITIZENSHIP:

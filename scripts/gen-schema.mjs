@@ -111,12 +111,20 @@ function tables() {
   const kinds = schema.kinds;
   const imports = new Set(["EntityKind", "Localized"]);
   let body = "";
+  body += `/** An id where text names one, a [[link]] or a {{token}} (schema/card.json \`ids.loose\`): the grammar's one home. */\nexport const ID_LOOSE = ${lit(schema.card.ids.loose)};\n\n`;
   body += "/** A row of a table of names: the name in both languages; `many`, the English plural where a list is headed by it. */\nexport type Name = Localized & { many?: string };\n\n";
+  body += "/** A word a value of an enumeration has for something else (`words` in schema/enums.json); `heading`, what a list of them is headed. */\nexport type Word = Localized & { heading?: Localized };\n\n";
   for (const [name, en] of Object.entries(schema.enums)) {
     if (!en.names) continue;
     imports.add(pascal(name));
-    const extra = Object.values(en.values).some((r) => r.tag) ? " & { tag: Localized }" : "";
-    const row = (r) => `{ zh: ${lit(r.zh)}, en: ${lit(r.en)}${r.many ? `, many: ${lit(r.many)}` : ""}${r.tag ? `, tag: { zh: ${lit(r.tag.zh)}, en: ${lit(r.tag.en)} }` : ""} }`;
+    const rows = Object.values(en.values);
+    // `words`: what a value calls other things (a road system its networks, a kind of unit its capital), by key. Where
+    // every value has every key the table is whole, and a reader may take any word of any value
+    const wordKeys = [...new Set(rows.flatMap((r) => Object.keys(r.words ?? {})))];
+    const whole = wordKeys.every((k) => rows.every((r) => r.words && k in r.words));
+    const wordsType = wordKeys.length ? ` & { words: ${whole ? "" : "Partial<"}Record<${wordKeys.map(lit).join(" | ")}, Word>${whole ? "" : ">"} }` : "";
+    const extra = (rows.some((r) => r.tag) ? " & { tag: Localized }" : "") + wordsType;
+    const row = (r) => `{ zh: ${lit(r.zh)}, en: ${lit(r.en)}${r.many ? `, many: ${lit(r.many)}` : ""}${r.tag ? `, tag: { zh: ${lit(r.tag.zh)}, en: ${lit(r.tag.en)} }` : ""}${wordKeys.length ? `, words: ${lit(r.words ?? {})}` : ""} }`;
     body += `${doc(en.doc, "")}export const ${upper(name)}: Record<${pascal(name)}, Name${extra}> = {\n${Object.entries(en.values).map(([v, r]) => `  ${key(v)}: ${row(r)},\n`).join("")}};\n\n`;
   }
   const flags = (enumName, flag) => Object.entries(schema.enums[enumName].values).filter(([, r]) => r[flag]).map(([v]) => v);
@@ -178,7 +186,18 @@ function icons() {
   const special = schema.enums.special_status.icon;
   used.add(special);
   body += `\n/** A city under special rules (special_status). */\nexport const SPECIAL_STATUS_ICON: LucideIcon = ${special};\n`;
-  return `${HEAD}import { ${[...used].sort().join(", ")}, type LucideIcon } from "lucide-react";\nimport type { EntityKind } from "./cards.gen";\n\n${body}`;
+  const iconTypes = [];
+  // an enumeration that is no kind's type and gives each value an icon: a card's icon by another of its facts
+  for (const name of ["station_service"]) {
+    const rows = Object.entries(schema.enums[name].values).map(([v, r]) => {
+      if (!r.icon) throw new Error(`schema/enums.json: ${name}.${v} has no icon`);
+      used.add(r.icon);
+      return `${key(v)}: ${r.icon}`;
+    });
+    body += `\n/** ${schema.enums[name].doc.split(":")[0]}: the icon of each. */\nexport const ${upper(name)}_ICON: Record<${pascal(name)}, LucideIcon> = { ${rows.join(", ")} };\n`;
+    iconTypes.push(pascal(name));
+  }
+  return `${HEAD}import { ${[...used].sort().join(", ")}, type LucideIcon } from "lucide-react";\nimport type { ${["EntityKind", ...iconTypes].sort().join(", ")} } from "./cards.gen";\n\n${body}`;
 }
 
 const files = { "cards.gen.ts": cards(), "tables.gen.ts": tables(), "icons.gen.ts": icons() };

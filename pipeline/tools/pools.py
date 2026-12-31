@@ -2,7 +2,8 @@
 
     python pipeline/tools/pools.py check [files…]   # every problem, exit 1 if any
     python pipeline/tools/pools.py count            # names per language and part
-    python pipeline/tools/pools.py ranova Rakoto Volana:f …   # the Chinese spelling of Ranovan words
+    python pipeline/tools/pools.py spell <language> Rakoto Volana:f …   # the Chinese spelling of words of a language spelled by rule
+                                                                        # (world/names/languages.yaml zh_spelling)
 """
 from __future__ import annotations
 
@@ -10,8 +11,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from atlas import pools  # noqa: E402
-from atlas.translit import ranova  # noqa: E402
+from atlas import languages, pools  # noqa: E402
+from atlas.translit import SPELLERS  # noqa: E402
 
 
 def main() -> None:
@@ -27,10 +28,10 @@ def main() -> None:
         for lang, c in sorted(pools.summary().items()):
             print(lang, ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
         return
-    if cmd == "ranova":
-        for a in args:
+    if cmd == "spell" and args and (rule := languages.row(args[0])["zh_spelling"]):
+        for a in args[1:]:
             w, _, sex = a.partition(":")
-            print(w, ranova(w, sex or "u"))
+            print(w, SPELLERS[rule](w, sex or "u"))
         return
     sys.exit(__doc__)
 

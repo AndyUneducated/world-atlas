@@ -190,7 +190,7 @@ def annotate(world: World, entities: dict) -> None:
         total = _sum(below)
         entities[did]["economy"], entities[did]["demographics"] = _card(total, lead, model)
         entities[did].setdefault("population", total["population"])  # territories give none of their own
-    for cid in world.countries:
+    for cid in world.off_map_states():  # their figures are national ones, not sums over what the map draws
         if cid in entities:
             p = _district(world, cid, model)
             entities[cid]["economy"], entities[cid]["demographics"] = _card(p, p["lead"], model)

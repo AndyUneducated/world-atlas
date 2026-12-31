@@ -45,7 +45,7 @@ import {
   OfficesHeldSection,
   OrgansSection,
 } from "./PartyOrg";
-import { accentColor, formatNumber, formatQuantity, hasFlag, isA, parentOf, stateOf } from "../lib/read";
+import { accentColor, formatNumber, formatQuantity, hasFlag, isA, ownState, parentOf, partyUnitWords, stateOf, unitWords, type UnitWord } from "../lib/read";
 import { useAccent } from "./EntityMark";
 
 const COUNCILS_SHOWN = 6;
@@ -1099,7 +1099,7 @@ export function ElectionSection({
   const national = isA(city, "division", "country");
   return (
     <Section
-      title={t(E.council ? "councilElectionTitle" : national ? "nationalElectionTitle" : "electionTitle", lang)}
+      title={E.council ? t("councilElectionTitle", lang) : national ? t("nationalElectionTitle", lang) : unitWords(ownState(data, entity), "election", lang)}
     >
       <ul className="-mx-1 space-y-0.5">
         {E.vote.map((v, i) => {
@@ -1184,11 +1184,12 @@ function Scale({
 
 const AXIS_KEYS: Record<
   (typeof PARTY_AXES)[number],
-  [StringKey, StringKey, StringKey]
+  // the axis, its two poles, and where the low pole is a first-level unit's own word, which word (unit_type words)
+  [StringKey, StringKey, StringKey, UnitWord?]
 > = {
   econ: ["axisEcon", "spectrumLeft", "spectrumRight"],
   galtan: ["axisGaltan", "poleLibertarian", "poleTraditional"],
-  autonomy: ["axisAutonomy", "poleSelfRule", "poleCentral"],
+  autonomy: ["axisAutonomy", "poleSelfRule", "poleCentral", "self_rule"],
   green: ["axisGreen", "poleEcology", "poleGrowth"],
 };
 
@@ -1338,6 +1339,9 @@ export function PartySections({
   const national = entity.territories.some((id) =>
     isA(data.entities[id], "division", "country"),
   );
+  // a party of territories: what is theirs (seats, leaders, self-rule) is called as that kind of unit calls it;
+  // undefined for a party of a state
+  const unitWord = (what: UnitWord) => partyUnitWords(data, entity, what, lang);
   const units = held
     .filter(
       (s) =>
@@ -1538,7 +1542,7 @@ export function PartySections({
               color={color}
             />
             {PARTY_AXES.map((k) => {
-              const [label, lo, hi] = AXIS_KEYS[k];
+              const [label, lo, hi, ofUnit] = AXIS_KEYS[k];
               return (
                 <Scale
                   key={k}
@@ -1546,7 +1550,7 @@ export function PartySections({
                   value={entity.axes[k]}
                   min={0}
                   max={10}
-                  poles={[t(lo, lang), t(hi, lang)]}
+                  poles={[(ofUnit && unitWord(ofUnit)) ?? t(lo, lang), t(hi, lang)]}
                   color={color}
                 />
               );
@@ -1636,7 +1640,7 @@ export function PartySections({
         </Section>
       ) : null}
       {show("organisation") && entity.branches.length > 1 && (
-        <Section title={t("branches", lang)}>
+        <Section title={unitWord("leaders") ?? t("branches", lang)}>
           <ul className="-mx-2">
             {entity.branches.map((b) => {
               const at = data.entities[b.at];
@@ -1663,7 +1667,7 @@ export function PartySections({
       )}
       {show("seats") && (
         <Section>
-          <Sub label={t(national ? "nationalSeats" : "territorialSeats", lang)}>
+          <Sub label={unitWord("seats") ?? t("nationalSeats", lang)}>
             <ul className="-mx-2">
               {entity.territories.map((tid) => {
                 const at = data.entities[tid];

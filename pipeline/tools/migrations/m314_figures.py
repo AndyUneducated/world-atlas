@@ -22,7 +22,8 @@ scratch/m314/figure-conflicts.auto.txt (written when there is anything to migrat
 
 The cards of lines, natural features, divisions and places are rewritten from their text in the last commit (git
 HEAD; the file itself where there is no repository): the result is a function of that prose and of this script, so
-a replay from HEAD gives the same files, and once the result is committed there is nothing left to do. Force records
+a replay from HEAD gives the same files, and once the result is committed there is nothing left to do (the records a
+card declares are kept as they stand). Force records
 are edited where they stand. The figures are those of the last build on this machine, except where
 m314_figures_by_hand.json gives the Linux build's (the build CI deploys, which the text was written from).
 
@@ -333,6 +334,10 @@ def plan(world, entities: dict) -> tuple[Plan, dict]:
         if home not in speech:
             speech[home] = figures.Speech(world, home)
         claims(p, world, standing, eid, e, work, speech[home])
+        # a record the card already declares stands (M315 fix: on text that is already migrated, which is what HEAD
+        # holds once the migration is committed, no claim is left in words to find it by, and the script took the
+        # declaration for gone and struck all 44 of them off)
+        work["records"] = [*(was.get("records") or []), *(r for r in work["records"] if r not in (was.get("records") or []))]
         quotes(p, eid, {**e, "records": work["records"]}, work)
         headcounts(p, e["kind"], eid, e["names"]["zh"], work, strength)
         for path, _, text in boxes(work):

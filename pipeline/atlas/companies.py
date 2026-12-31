@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from . import schema
+from . import schema, traits
 
 LOGOS = Path(__file__).resolve().parents[2] / "public" / "logos"  # <id>.svg and <id>-mark.svg, by pipeline/tools/logos.py (M309)
 TIERS = schema.values("company_tier")
@@ -42,14 +42,9 @@ def _both(x) -> bool:
 
 
 def unit_of(world, did: str) -> str | None:
-    """The state or territory a division lies in (itself, if it is one)."""
-    for d in (did, *world.ancestors(did)):
-        dv = world.divisions.get(d) or {}
-        if dv.get("subtype") == "country" and not d.startswith("country:"):
-            return d
-        if dv.get("subtype") == "dependency" and dv.get("parent", "").startswith("country:"):
-            return d
-    return None
+    """The state or territory drawn on the map that a division lies in (itself, if it is one)."""
+    level = traits.state_level(world)
+    return next((d for d in (did, *world.ancestors(did)) if d in level and d in world.divisions and not world.off_map(d)), None)
 
 
 def errors(world, orgs: list[dict]) -> list[str]:

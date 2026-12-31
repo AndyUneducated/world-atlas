@@ -1,8 +1,7 @@
 import clsx from "clsx";
 import { shortName, t, type StringKey } from "../lib/i18n";
-import { islandName, islands } from "../lib/entity";
 import type { AtlasData, Entity, Lang } from "../lib/types";
-import { formatNumber, formatQuantity, isA, isRegistryCountry, lineage } from "../lib/read";
+import { formatNumber, formatQuantity, isA, isShared, landName, lineage, regionOf, sharedLands } from "../lib/read";
 
 /** The indicators drawn as a line of text with a thin bar: each one's bar runs over a fixed scale. */
 const SCALES = {
@@ -42,8 +41,8 @@ function figuresOf(e: Entity): Figures {
   return { life_expectancy: dm?.life_expectancy, literacy: dm?.literacy, hdi: dm?.hdi, gini: ec?.gini, unemployment: ec?.unemployment, inflation: ec?.inflation };
 }
 
-/** What an entity's indicators are set against: the country it lies in, or for a state on an island of states the
- * mean of that island's states. China and the United States, and the states themselves, have nothing above them. */
+/** What an entity's indicators are set against: the country it lies in, or for a state on a land several states
+ * share the mean of that land's states. A state that is off the map has nothing above it. */
 export type Reference = { label: string; figures: Figures };
 
 export function indicatorReference(data: AtlasData, e: Entity, lang: Lang): Reference | null {
@@ -52,11 +51,12 @@ export function indicatorReference(data: AtlasData, e: Entity, lang: Lang): Refe
     const name = shortName(top, lang);
     return { label: lang === "zh" ? `${name}平均` : `${name} average`, figures: figuresOf(top) };
   }
-  if (isA(e, "division", "country") && !isRegistryCountry(e)) {
-    const isle = islands(data).find((i) => i.root.id === e.id || i.states.some((x) => x.id === e.id));
+  const region = isA(e, "division", "country") ? regionOf(data, e) : undefined;
+  if (region && isShared(region)) {
+    const isle = sharedLands(data).find((x) => x.region === region);
     if (!isle) return null;
     const { states } = isle;
-    const name = islandName(isle.root, lang);
+    const name = landName(region, lang);
     const figures: Figures = {};
     for (const k of Object.keys(SCALES) as IndicatorKey[]) {
       const values = states.map((s) => figuresOf(s)[k]).filter((v): v is number => v !== undefined);

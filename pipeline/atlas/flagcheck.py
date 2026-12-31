@@ -38,9 +38,12 @@ MAX_COLOURS = 4
 MIN_CONTRAST = 1.7  # WCAG contrast ratio between a charge and what it is drawn on (a white charge on mid-blue is ~5)
 PALETTE_DELTA = 0.13  # how far (in RGB, 0–1) a colour may sit from the palette colour it stands for
 TEXT_LAYOUTS = {"seal", "badge", "initials", "wordmark"}
-# states whose flags may copy real fascist symbols, the Nazi flag's layout included (the owner's decision, 2026-12-18);
-# a record opts in with real_model: <state id>
-REAL_MODEL_STATES = {"div_rbcxzz"}
+# A state whose flags may copy real fascist symbols, the Nazi flag's layout included (the owner's decision,
+# 2026-12-18), says so in its flag system (world/registry/flag-system.yaml `real_models: true`, M315); a record of
+# its flags opts in with real_model: <state id>. A state whose places' flags may carry letters and icon charges (a
+# parody of the seal on a bedsheet) says `place_flags: {letters: true, icons: true}` there.
+SYSTEM_KEYS = {"id", "family", "stance", "ratio", "palette", "city_rules", "party_rules", "real_models", "place_flags"}
+PLACE_FLAGS = {"letters", "icons"}
 # inheritance made visible: the element named and the layouts (or test) that show it
 SHOWS = {
     "cross": {"nordic", "cross_canton", "greek_cross", "fimbriated", "quarterly_cross", "saltire"},
@@ -176,6 +179,36 @@ def load_system() -> dict[str, dict]:
     return {s["id"]: s for s in (doc or {}).get("systems", [])}
 
 
+def system_errors(world=None) -> list[str]:
+    """Each flag system is that of a card that exists, and every state-level body has one; it holds only what a flag
+    system has, and its two permissions are written as such (M315: they were lists of states in this module). A flag
+    record that names a state as its real model (`real_model`) is held to that state's permission (`real_models`), so
+    the permission cannot be struck off while a flag still leans on it."""
+    out, system = [], load_system()
+    if world is not None:
+        from . import traits  # noqa: PLC0415
+        for sid in system:
+            if sid not in world.divisions and not world.off_map(sid) and sid not in world.blocs:
+                out.append(f"world/registry/flag-system.yaml: {sid} is no state, division or bloc of the world")
+        for sid in sorted(traits.state_level(world) - set(system)):
+            out.append(f"{traits.name(world, sid)}: not in world/registry/flag-system.yaml: its flag family, palette and proportions, which its "
+                       f"cities', parties' and organisations' flags are held to")
+    for fid, r in load_records().items():
+        if "real_model" in r and not (system.get(r["real_model"]) or {}).get("real_models"):
+            out.append(f"world/registry/flags/{r.get('_file')}: {fid} names {r['real_model']} as its real model, and that state's flag system "
+                       f"does not allow real models (world/registry/flag-system.yaml real_models: true)")
+    for sid, s in system.items():
+        where = f"world/registry/flag-system.yaml: {sid}"
+        if extra := sorted(set(s) - SYSTEM_KEYS):
+            out.append(f"{where}: unknown keys {', '.join(extra)} (a flag system has {', '.join(sorted(SYSTEM_KEYS))})")
+        if "real_models" in s and s["real_models"] is not True:
+            out.append(f"{where}: real_models: true lets its flags model real ones; a state that may not leaves it out")
+        pf = s.get("place_flags")
+        if pf is not None and not (isinstance(pf, dict) and pf and set(pf) <= PLACE_FLAGS and all(v is True for v in pf.values())):
+            out.append(f"{where}: place_flags says what its places' flags may carry besides: {{letters: true, icons: true}}, either or both")
+    return out
+
+
 def spec_colours(f: dict) -> list[str]:
     cs = list(f.get("colors", []))
     if f.get("charge") and f.get("charge_color"):
@@ -218,8 +251,9 @@ def check(world, ents: dict, only: set[str] | None = None) -> dict[str, list[str
             chain = [home, *(ents.get(home, {}).get("ancestors") or [])] + chain
         return next((a for a in chain if a in system), None)
 
-    def is_ca(eid: str) -> bool:
-        return state_of(eid) == "div_x2z14w" or "div_x2z14w" in (ents.get(eid, {}).get("ancestors") or [])
+    def place_flags(eid: str, what: str) -> bool:
+        """Whether the flag system of the place's state lets its places' flags carry this (letters, icons)."""
+        return bool((system.get(state_of(eid)) or {}).get("place_flags", {}).get(what))
 
     sigs: dict[tuple, str] = {}
     eras: dict[str, list[tuple[int, int, str]]] = {}
@@ -275,9 +309,9 @@ def check(world, ents: dict, only: set[str] | None = None) -> dict[str, list[str
             if contrast(fg, under) < MIN_CONTRAST:
                 res[R[3]].append(f"{fid}: charge {f['charge']} {fg} on {under}: contrast {contrast(fg, under):.2f} < {MIN_CONTRAST}")
         # 4. letters and icon charges
-        if f.get("text") and not (f["layout"] in TEXT_LAYOUTS and (kind != "place" or is_ca(fid))) and not r.get("exception"):
+        if f.get("text") and not (f["layout"] in TEXT_LAYOUTS and (kind != "place" or place_flags(fid, "letters"))) and not r.get("exception"):
             res[R[4]].append(f"{fid}: letters on a {f['layout']} flag")
-        if kind == "place" and not is_ca(fid) and (bad := charges & icons):
+        if kind == "place" and not place_flags(fid, "icons") and (bad := charges & icons):
             res[R[4]].append(f"{fid}: icon charge {', '.join(sorted(bad))} on a place's flag")
         # 5. inheritance visible
         inh = r.get("inherits")
@@ -329,7 +363,7 @@ def check(world, ents: dict, only: set[str] | None = None) -> dict[str, list[str
         disc_on = {"offset_disc": 1, "bordure_disc": 1, "rings": 1, "lozenge": 2, "per_saltire": 2, "paly": 2, "quarterly_cross": 3}
         if lay in disc_on and len(f["colors"]) > disc_on[lay] and named(f["colors"][0]) == "red" and named(f["colors"][disc_on[lay]]) == "white" \
                 and named(f.get("charge_color", "#FFFFFF")) == "black" \
-                and not (r.get("real_model") in REAL_MODEL_STATES and r.get("real_model") == st):
+                and not (system.get(r.get("real_model"), {}).get("real_models") and r.get("real_model") == st):
             res[R[8]].append(f"{fid}: a black device on a white disc on red is the Nazi flag's layout")
         if (fam, seq) in REAL and not r.get("exception"):
             res[R[8]].append(f"{fid}: {lay} {seq} is a well-known real flag")

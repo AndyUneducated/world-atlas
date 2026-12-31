@@ -11,6 +11,8 @@
 divisions:
 - id: div_hpmerr
   subtype: dependency
+  road_system: tiered
+  unit_type: territory
   parent: country:CN
   status: generated
   names:
@@ -41,7 +43,6 @@ divisions:
     zh: "几乎全境都是苔原气候，只有内陆少数河谷夏天够暖，长得出稀疏的针叶林。南岸受暖流照拂，首府努卡塔克一月平均约零下 13 度，七月约 7 度，海港终年不冻；越往内陆冬天越冷、夏天越暖，考尔尼克一月平均零下 21 度，最低纪录零下 44 度，七月午后却能到 15 度。东北的西尔米冰盖年平均零下 13 度。降水很少，一年 260 到 580 毫米，大多以雪的形式落下，八九月最多。南岸城市每年有约 70 天极夜、83 天极昼，北方的西尔米瓦克极夜长达 99 天、极昼 109 天。"
     en: "Nearly all the land has a tundra climate; only a few inland valleys are warm enough in summer for sparse conifers. The warm current softens the south coast: the capital Nuqattaaq averages about −13 °C in January and 7 °C in July, and its harbour never freezes. Inland the winters grow colder and the summers warmer: Qaurniq averages −21 °C in January with a record low of −44 °C, yet July afternoons reach 15 °C. The Sirmi Ice Cap in the north-east averages −13 °C over the year. Precipitation is scant, 260 to 580 mm a year and mostly snow, heaviest in August and September. The south-coast cities have about 70 days of polar night and 83 of midnight sun; in Sirmivak in the north the polar night lasts 99 days and the midnight sun 109."
   traits: { industries: [finance, datacenter, mining, tourism] }
-  emblems_as: {"zh": "区", "en": "Territorial"}
   symbols: {"anthem": {"zh": "《回光之歌》", "en": "Song of the Returning Light"}, "flower": {"zh": "紫花虎耳草", "en": "Purple saxifrage"}, "animal": {"zh": "驯鹿", "en": "Reindeer"}, "bird": {"zh": "雪鸮", "en": "Snowy owl"}}
   facts: {"calling_code": "+172001", "time_zone": "UTC+01:00", "driving": "right"}
   religion:

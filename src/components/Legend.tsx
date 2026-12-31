@@ -4,6 +4,7 @@ import { t, type StringKey } from "../lib/i18n";
 import { DENSITY_BREAKS } from "../lib/style";
 import { BUILDING_CLASSES, LANDCOVER_CLASSES, THEMES, type MapTheme } from "../lib/themes";
 import { unitName } from "../lib/read";
+import { STATION_SERVICE } from "../lib/schema/tables.gen";
 import type { Signed } from "../lib/shields";
 import type { Glyph, Lang, Network } from "../lib/types";
 import { useAtlas, zonesShown, type LayerToggles } from "../store";
@@ -76,9 +77,9 @@ function ElevationRamp({ relief }: { relief: [number, string][] }) {
 }
 
 const ROADS: { key: keyof LayerToggles; style: (m: MapTheme) => { fill: string; casing: string }; sample?: Signed; height?: number }[] = [
-  { key: "nationalExpressway", style: (m) => m.nationalExpressway, sample: sampleRoute("legend:g", "NVI-G1", "national_expressway") },
-  { key: "territorialExpressway", style: (m) => m.territorialExpressway, sample: sampleRoute("legend:s", "NVI-S1", "territorial_expressway", "wheat") },
-  { key: "territorialHighway", style: (m) => m.territorialExpressway, sample: sampleRoute("legend:p", "NVI-S101", "territorial_highway", "lighthouse"), height: 14 },
+  { key: "nationalExpressway", style: (m) => m.nationalExpressway, sample: sampleRoute("legend:g", "ATL-G1", "national_expressway") },
+  { key: "territorialExpressway", style: (m) => m.territorialExpressway, sample: sampleRoute("legend:s", "ATL-S1", "territorial_expressway", "wheat") },
+  { key: "territorialHighway", style: (m) => m.territorialExpressway, sample: sampleRoute("legend:p", "ATL-S101", "territorial_highway", "lighthouse"), height: 14 },
   { key: "cityRoads", style: (m) => m.cityRoad },
 ];
 
@@ -119,8 +120,8 @@ function LegendBody({ m, layers, lang }: { m: MapTheme; layers: LayerToggles; la
               />
             )}
             {layers.metro && <Row label={t("metro", lang)} swatch={<LineSwatch color="#E4453A" casing={m.rail.metroCasing} width={2.5} />} />}
-            {layers.railways && <Row label={t("railStation", lang)} swatch={<span className="size-2.5 rounded-full" style={{ background: m.rail.station, boxShadow: `0 0 0 2px ${m.rail.stationStroke}` }} />} />}
-            {layers.metro && <Row label={t("metroStation", lang)} swatch={<span className="size-2 rounded-full" style={{ background: m.rail.station, boxShadow: "0 0 0 1.8px #E4453A" }} />} />}
+            {layers.railways && <Row label={STATION_SERVICE.rail[lang]} swatch={<span className="size-2.5 rounded-full" style={{ background: m.rail.station, boxShadow: `0 0 0 2px ${m.rail.stationStroke}` }} />} />}
+            {layers.metro && <Row label={STATION_SERVICE.metro[lang]} swatch={<span className="size-2 rounded-full" style={{ background: m.rail.station, boxShadow: "0 0 0 1.8px #E4453A" }} />} />}
             {layers.metro && <Row label={t("transferStation", lang)} swatch={<span className="size-2.5 rounded-full" style={{ background: m.rail.station, boxShadow: `0 0 0 2px ${m.rail.stationStroke}` }} />} />}
           </ul>
         </section>

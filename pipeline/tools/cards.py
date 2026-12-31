@@ -47,7 +47,7 @@ def text(e: dict, lang: str) -> str:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("targets", nargs="+", help="entity ids or source files under world/")
-    ap.add_argument("--min", type=int, default=0, help="flag Chinese notes shorter than this many characters")
+    ap.add_argument("--min", type=int, default=0, help="flag zh notes shorter than this many characters")
     ap.add_argument("--flags", action="store_true", help="list only entities with something to check")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
@@ -75,7 +75,7 @@ def main():
         if zh and not en:
             flags.append("no English")
         elif zh and len(en) < 1.2 * len(CJK.findall(zh)):
-            flags.append(f"English short ({len(en)} chars for {len(CJK.findall(zh))} Chinese)")
+            flags.append(f"English short ({len(en)} chars for {len(CJK.findall(zh))} of zh)")
         years = sorted({m.group(0) for m in YEAR.finditer(zh + "\n" + en)})
         if years:
             flags.append("years: " + ", ".join(years[:6]))

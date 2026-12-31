@@ -5,21 +5,21 @@
 #   Extra rows under `tags_by` add tags when their pattern also matches (高原 → highland …).
 # states: for each state, the languages of people with no card (shares), the tags its people's names lean to in each
 #   language, the layers some of them take (by share, birth years, sex or religion), and its overseas-Chinese dialects.
-# forms: plain (given·family), chinese (family+given), japanese, patronymic (given·father's given), double (two
+# forms: plain (given·family), family_first (family+given, as Chinese names are written), japanese, patronymic (given·father's given), double (two
 #   surnames), monastic (尊者+dharma name), single (one name).
 
 ethnicities:
-  - {match: "衡人|拉诺瓦裔衡人", lang: zh, form: chinese, given_layer: heng, family_layer: heng, tags: [heng]}
+  - {match: "衡人|拉诺瓦裔衡人", lang: zh, form: family_first, given_layer: heng, family_layer: heng, tags: [heng]}
   - {match: "日裔美国人|日本", lang: ja, form: japanese, tags: [modern]}
-  - {match: "壮族", lang: zh, form: chinese, given_layer: zhuang}
-  - {match: "蒙古族", lang: zh, form: chinese, given_layer: mongol}
-  - {match: "藏族", lang: zh, form: chinese, given_layer: tibetan}
-  - {match: "维吾尔族", lang: zh, form: chinese, given_layer: uyghur}
-  - {match: "回族", lang: zh, form: chinese, given_layer: hui}
-  - {match: "土家族", lang: zh, form: chinese, given_layer: tujia}
+  - {match: "壮族", lang: zh, form: family_first, given_layer: zhuang}
+  - {match: "蒙古族", lang: zh, form: family_first, given_layer: mongol}
+  - {match: "藏族", lang: zh, form: family_first, given_layer: tibetan}
+  - {match: "维吾尔族", lang: zh, form: family_first, given_layer: uyghur}
+  - {match: "回族", lang: zh, form: family_first, given_layer: hui}
+  - {match: "土家族", lang: zh, form: family_first, given_layer: tujia}
   - {match: "华裔美国人", lang: en, tags: [asian_american]}
-  - {match: "汉族|满族|朝鲜族|彝族|苗族|畲族|白族|黎族|哈萨克族|瑶族|土族", lang: zh, form: chinese}
-  - {match: "华裔|华人", lang: zh, form: chinese, diaspora: true}
+  - {match: "汉族|满族|朝鲜族|彝族|苗族|畲族|白族|黎族|哈萨克族|瑶族|土族", lang: zh, form: family_first}
+  - {match: "华裔|华人", lang: zh, form: family_first, diaspora: true}
   - {match: "哈伊达尔|改宗伊斯兰", lang: art-x-vanian, given_layer: haydar, family_layer: haydar}
   - {match: "阿尔沙韦提|托尔卡|塔拉什岛民", lang: art-x-arshaveti}
   - {match: "瓦尼亚|卡斯特里亚|塞韦尔纳|特里瓦莱|卡尔米拉|米罗港", lang: art-x-vanian}
@@ -83,6 +83,17 @@ tags_by:  # language → pattern → tags added
 # A layer row: layer (given-name layer) or family_layer, the share of people who take it, and optionally the birth
 # years (born), the person's sex, and a pattern their card's religion must match. Rows are tried in order; the first
 # whose share comes up applies.
+clans:  # a clan an ethnicity names (zh) → the layer of the name pools its family names are in (atlas/naming.py clans_and_layers)
+  拉诺齐: clan_ranotsy
+  伊特拉索阿: clan_itrasoa
+  瓦洛哈: clan_valoha
+  安齐瓦: clan_antsiva
+  法里瓦: clan_fariva
+  安多希: clan_andohy
+  安巴托: clan_ambato
+  安塔洛: clan_antalo
+  曼加西: clan_mangasy
+
 states:
   div_mj41d0:  # 安博哈拉基督教联邦
     langs: {art-x-ranova: 84, art-x-kasiri: 8, zh: 8}
@@ -207,7 +218,7 @@ states:
       - {layer: christian_catholic, share: 0.7}
   div_st5cb2:  # 大衡王朝
     langs: {zh: 75, art-x-ranova: 25}
-    zh_heng: true                 # its Chinese are 衡人 (heng layers)
+    state_layer: {zh: {layer: heng, tags: [heng], uncarded: true}}                 # its Chinese are 衡人 (heng layers)
     tags: {art-x-ranova: [west, south]}
   div_q7nhd9:  # 民族军团国
     langs: {art-x-ranova: 97, zh: 3}
@@ -229,9 +240,11 @@ states:
     langs: {zh: 100}
   country:US:
     langs: {en: 82, es: 18}
+    double_surname: 0.3
   div_x2z14w:  # 加利福尼亚自治州
     langs: {en: 62, es: 30, zh: 8}
     tags: {en: [west]}
+    double_surname: 0.3
   div_fbfqv9:  # 北维京岛领地
     langs: {zh: 52, art-x-viking: 30, art-x-buckham: 18}
   div_raat4g:  # 维京群岛领地
@@ -263,7 +276,7 @@ states:
     tags: {art-x-arshaveti: [isle, hearth]}
   div_4z3k75:  # 哈伊达尔谷省（瓦尼亚）
     langs: {art-x-vanian: 100}
-    haydar: true
+    state_layer: {art-x-vanian: {layer: haydar}}
   div_jxthx2:  # 韦拉马王国
     langs: {art-x-halvic: 92, art-x-meersk: 5, en: 3}
     tags: {art-x-halvic: [coast, inland, native, church, nature, revival, intl], art-x-meersk: [lowland, native, reformed]}
@@ -277,6 +290,7 @@ states:
   div_cdmbhq:  # 法尔肯诺德大公国
     langs: {art-x-meersk: 84, art-x-halvic: 4, en: 9, es: 3}
     tags: {art-x-meersk: [south, noble, trade, native, catholic, nature, revival, intl], art-x-halvic: [coast, native, church]}
+    double_surname: 1
   div_gddf5j:  # 联盟区（韦拉马）：公务员来自四国，按各自的国籍取名
     langs: {art-x-halvic: 48, art-x-meersk: 36, en: 12, art-x-ranova: 2, zh: 2}
     diaspora: [cantonese, hokkien]

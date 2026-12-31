@@ -1,6 +1,6 @@
 """Start a new region: the skeleton files, named as the pipeline expects, with fresh ids and the codes worked out.
 
-    python pipeline/new_region.py <region> --zh 岛名 --en "Island Name" --lonlat -120 30 [--like vedra] [--dry-run]
+    python pipeline/new_region.py <region> --zh 岛名 --en "Island Name" --lonlat -120 30 --like <region> [--dry-run]
 
 <region> is the short name every file of the region carries (lower case, e.g. `tavro`). The region is an island of
 states rooted on the island itself (a natural feature), as Vedra is. Written:
@@ -142,12 +142,12 @@ def scaffold_forces(argv: list[str]) -> None:
     ap = argparse.ArgumentParser(prog="new_region.py forces", description="The skeleton of a state's armed forces (M314 shape).")
     ap.add_argument("state", help="the state's id (a division of subtype country)")
     ap.add_argument("file", help="the file's name under world/military/, without .yaml")
-    ap.add_argument("--zh", required=True, help="the armed forces' Chinese name, as the state's card lists it")
+    ap.add_argument("--zh", required=True, help="the armed forces' name in zh, as the state's card lists it")
     ap.add_argument("--en", required=True)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
     world = World()
-    if (world.divisions.get(args.state) or world.countries.get(args.state) or {}).get("subtype") != "country":
+    if (world.states.get(args.state) or {}).get("subtype") != "country":
         sys.exit(f"{args.state} is not a state (a division of subtype country)")
     out = ROOT / "world" / "military" / f"{args.file}.yaml"
     if out.exists():
@@ -166,10 +166,10 @@ def main():
         return scaffold_forces(sys.argv[2:])
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("region")
-    ap.add_argument("--zh", required=True, help="the island's Chinese name")
+    ap.add_argument("--zh", required=True, help="the island's name in zh")
     ap.add_argument("--en", required=True, help="the island's English name")
     ap.add_argument("--lonlat", nargs=2, type=float, required=True, metavar=("LON", "LAT"), help="the frame's centre")
-    ap.add_argument("--like", default="vedra", help="the region whose general settings and climate to start from")
+    ap.add_argument("--like", required=True, help="the region whose general settings and climate to start from (a generator's name)")
     ap.add_argument("--dry-run", action="store_true", help="print what would be written")
     args = ap.parse_args()
     world = World()
@@ -203,8 +203,22 @@ features:
 """,
         f"world/divisions/{region}.yaml": f"""# Administrative divisions of {args.en} ({args.zh}). Design: docs/regions/{region}-design.md.
 # A state is `subtype: country` with no parent; its cities are `subtype: locality` with `parent: <state id>`.
-# Copy a state of world/divisions/vedra.yaml for every field a state card carries (codes, flag, traits, nation …);
+# Copy a state of world/divisions/{args.like}.yaml for every field a state card carries (codes, flag, traits, nation …);
 # ids come from `python pipeline/new_id.py div N`. `python pipeline/build.py --lint` lists what is still missing.
+#
+# What a state does differently is written on its own record, never in code (M315; docs/schema.md 「国家和地区的特性」;
+# `python pipeline/build.py --check` names the state and the trait when one is missing):
+#   road_system: trunk            every state: what it calls the classes of its roads (schema/enums.json road_system)
+#   street_names: {{people: <language>, words: <language>}}
+#                                 a state the generator's streets.nation_naming names: whose names its streets bear
+#   traits: {{…, military_power: false}}  every state: true for a military power (its level-2 forces are filled in
+#                                 from 1,000 strong), false for the rest; leaving it out is refused
+#   unit_type: province           every first-level unit of a state (schema/enums.json unit_type): its kind names its
+#                                 card, its capital and its emblems
+# and one entry for each state in world/people/honours.yaml (pomp, cult), world/people/looks.yaml,
+# world/names/profiles.yaml (langs), world/registry/plates.yaml and world/registry/flag-system.yaml. A language the
+# region brings has a row in world/names/languages.yaml that states every key (null where it has no such word).
+# No code names the region or a state of it: what is its own goes on these records (pipeline/atlas/codecheck.py).
 divisions: []
 """,
         f"docs/regions/{region}-design.md": f"""# {args.zh}（{args.en}）设计稿

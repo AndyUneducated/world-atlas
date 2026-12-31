@@ -19,7 +19,7 @@
 地区名是所有文件共用的短名（小写，如 `vedra`）。文件靠前缀 `<地区>-` 归到地区名下，所以新地区名不能是已有地区名的前缀，反过来也不行。
 
 ```sh
-python pipeline/new_region.py <地区> --zh 岛名 --en "Island Name" --lonlat <经度> <纬度> [--like vedra]
+python pipeline/new_region.py <地区> --zh 岛名 --en "Island Name" --lonlat <经度> <纬度> --like <已有地区>
 ```
 
 它会：分配岛屿根地物的编号，按中心点算出网格区和陆块码（`ref_owner`，见 [codes.md](codes.md)），
@@ -123,7 +123,7 @@ python pipeline/tools/pools.py check
 ## 10. 武装力量
 
 `world/military/<国家英文名的短横线写法>.yaml`，规则见 [military.md](military.md)。编号 `python pipeline/new_id.py mil N`。
-军事强国（L2 部队满 1,000 人就要写到 L3）的名单在 `pipeline/atlas/military.py` 的 `POWERS`，新地区有的话加进去。
+军事强国（L2 部队满 1,000 人就要写到 L3）写在国家自己的记录上：`traits.military_power: true`（M315，代码里不再有名单）。
 起步用脚手架：`python pipeline/new_region.py forces <国家编号> <文件名> --zh 某国国防军 --en "…"` 写出 `world/military/<文件名>.yaml`，里面是按新结构写好的三条记录（武装力量整体、一个写明 `branch` 的军种、一个写明 `arms` 和 `number` 的旅），编号已取好，文字是 TODO。
 部队是什么写成字段（M314，`military.md`「军种、兵种、编制、番号」）：军种 `branch`（每个军种必写，树顶的部队类型给不出军种的也必写）、兵种 `arms`、
 编制 `echelon`、番号 `number`、联盟部队的 `union`；名字不当数据读，只和字段核对。徽标的国家传统写在 `world/registry/insignia.yaml`（键是国家或联盟的编号，
@@ -197,9 +197,18 @@ npx tsc -b && npm run dev # 浏览器里看一遍
 9. **新地区不用为「所属」「颜色」「徽标」写任何东西**（M312）：每张名片属于哪个国家或领地（`state`）由构建按位置或名片点名的机构算出，
    颜色和徽标由网站的读取层按规则读（`docs/engineering.md`「读取层」）。只有新增一种名片（新的 `kind`）时，要在它的定义 `schema/kinds/<kind>.json` 里写 `belongs`（怎样归属）。
    人物列表里的小头像（`public/portraits/thumb/`）由构建从肖像生成，不入库，不用手工做。
-   领地或省的名片写了 `symbols`（区花、区鸟等）的，要同时写 `emblems_as: {zh: 区, en: Territorial}`，说明本地怎么称呼它们（区、州、省）；`--check` 会查。
+   一级单位（领地、省、自治区……）写 `unit_type`（它是哪一种，`schema/enums.json` 的 `unit_type`）：名片的类型、首府、区花省花的叫法都从这一种来，不再各写一份文字；`--check` 会查。
    岛上跨城的公路和山河归哪一国由构建按形状算；占比正好落在细屑界线附近的，构建会报错，要把线或边界挪开一点。
-10. **事实写成字段**（M314，旧写法 `--check` 会拒绝）：人物和部队的荣誉每条是一条记录（`order` 勋章编号或 `name`、`grade` 等级的 key、`years`），句子由构建写出；
+10. **国家和地区的特性写在它自己的记录上**（M315，`docs/schema.md`「国家和地区的特性」有完整的表；缺了 `build.py --check` 报错并指出是哪个国家、哪一项）。新地区要写的：
+   - 每个国家（和不在地图上的国家的每块领地）：`road_system`（它怎样称呼各级公路：`trunk` 干线 / 次级，`tiered` 国家 / 领地 / 市；新的叫法在 `schema/enums.json` 的 `road_system` 加一行）。
+   - 生成器的 `streets.nation_naming` 点了名的国家：`street_names: {people: <语言>, words: <语言>}`（街名用谁的人名库、用哪种语言的地名词根）。
+   - 每个国家的 `traits.military_power: true` 或 `false`（必写）。公路编号不连排的（沿用现实编号、军用代号）：`world/registry/numbering.yaml` 该国的 `roads`。
+   - 以国家为键的几张表各加一条：`world/people/honours.yaml`（`pomp`、`cult` 都写）、`world/people/looks.yaml`、`world/names/profiles.yaml`（`langs` 必写；有西语的写 `double_surname`）、`world/registry/plates.yaml`、`world/registry/flag-system.yaml`。
+   - 新语言：`schema/enums.json` 的 `name_lang` 加一个值，`world/names/languages.yaml` 加一行，每一项都写（车站、货运站、地铁线的叫法，街名的拼法，人名的组成和规则；没有的写 `null`）。城市名后面带着本地区土地的名字的，在生成器写 `city_endings`。
+   - 有人写 `rank_standing: enlisted` 的国家，在武装力量的记录上写 `enlisted_ranks`（士官级的叫法）。
+   - 地区的根是一个不控制土地的国家（声称全岛的流亡政府）时，生成器写 `island_names`；根是岛或领地时不写，土地的名字就是根名片的名字。
+   - **代码里不许出现任何国家、领地、阵营、地区的编号、名字（任何语言、任何大小写、词干和变形）和代码**（`pipeline/`、`src/`、`scripts/`，连 JSON、正则和文件名；`build.py --check` 用数据里的名字逐个查）。给新国家画的旗以国名命名时，在 `scripts/state-names.json` 登记这个文件里出现的次数。新国家要有不一样的行为，就给它的记录加一项特性、在 `schema/` 里定义、在 `pipeline/atlas/traits.py` 和 `src/lib/read/region.ts` 里读。
+11. **事实写成字段**（M314，旧写法 `--check` 会拒绝）：人物和部队的荣誉每条是一条记录（`order` 勋章编号或 `name`、`grade` 等级的 key、`years`），句子由构建写出；
    勋章记录的每个等级写 `key`，有外国人获授的勋章写 `abroad`（在国外的名称）；人物的 `party` 一栏链接了政党，就写 `member_of`（哪些是本人所属的；`[]` 时再写 `independent: true` 或 `other_party`）。写法见 `docs/people-research.md` 第六节。
    部队的军种、兵种、编制、番号、是否联盟部队是字段（`branch`、`arms`、`echelon`、`number`、`union`，见 `military.md`），名字里写了番号而没写 `number`、军种没写 `branch`，`--lint` 不通过；
    正文里引用本名片字段的数字和纪录写记号（`{{stats.length_km}}`、`{{record:…}}`，见 `schema.md`「正文里的数字和纪录」）。

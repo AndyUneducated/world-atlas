@@ -329,13 +329,13 @@ def _lang(rng: np.random.Generator, langs: dict[str, float], pools: dict) -> str
     return pool[int(rng.choice(len(pool), p=weights / weights.sum()))]
 
 
-LANG_NAMES = {
-    "zh": ("中文", "Chinese"), "art-x-viking": ("维京语", "Viking"), "art-x-buckham": ("巴克汉姆语", "Buckham"),
-    "en": ("英语", "English"), "art-x-tavrunaq": ("塔夫鲁纳克语", "Tavrunaq"), "art-x-ivuran": ("伊武兰语", "Ivuran"),
-    "es": ("西班牙语", "Spanish"), "art-x-ranova": ("拉诺瓦语", "Ranovan"), "art-x-kasiri": ("卡西里语", "Kasiri"),
-    "art-x-vanian": ("瓦尼亚语", "Vanian"), "art-x-arshaveti": ("阿尔沙韦提语", "Arshavetian"),
-    "art-x-halvic": ("哈尔维语", "Halvic"), "art-x-meersk": ("梅斯克语", "Meersk"),
-}
+def _body(key: str) -> str:
+    """The body a draw key belongs to, its second part (office:div_x…:3 belongs to div_x…): the id the key names, read
+    by the grammar of an id (schema.id_in), else the part as written (a key that names no card)."""
+    return schema.id_in(key) or (key.split(":")[1] if ":" in key else key)
+
+
+LANG_NAMES = {lang: (row["zh"], row["en"]) for lang, row in schema.names("name_lang").items()}  # one list: schema/enums.json
 # features read the same both ways: a negative lean is a lean towards the other pole
 BIPOLAR = {
     "urban": ({"zh": "城市选民", "en": "City dwellers"}, {"zh": "乡村选民", "en": "Rural voters"}),
@@ -425,16 +425,14 @@ class _People:
         kept. A territory's local_names (where) add to the pools there and nowhere else."""
         if key not in self.memo and key in self.registered:
             name = self.memo[key] = dict(self.registered[key])
-            parts = key.split(":")
-            given_used, family_used = self._group(":".join(parts[1:3]) if parts[1:2] == ["country"] else parts[1] if len(parts) > 1 else key)
+            given_used, family_used = self._group(_body(key))
             given_used.add(_given(name))
             family_used.add(_family(name))
             if avoid is not None:
                 avoid.add(_given(name))
         if key not in self.memo and (name := self._from_profiles(key, where)):
             self.unregistered.append(key)
-            parts = key.split(":")
-            given_used, family_used = self._group(":".join(parts[1:3]) if parts[1:2] == ["country"] else parts[1] if len(parts) > 1 else key)
+            given_used, family_used = self._group(_body(key))
             self.memo[key] = name
             given_used.add(_given(name))
             family_used.add(_family(name))
@@ -443,8 +441,7 @@ class _People:
         if key not in self.memo:
             self.unregistered.append(key)
             pools = self.pools | self.local.get(where, {})
-            parts = key.split(":")
-            given_used, family_used = self._group(":".join(parts[1:3]) if parts[1:2] == ["country"] else parts[1] if len(parts) > 1 else key)
+            given_used, family_used = self._group(_body(key))
             for i in range(AVOID_TRIES):
                 rng = _rng(key if i == 0 else f"{key}~{i}")
                 lang = _lang(rng, langs, pools)
@@ -494,8 +491,7 @@ class _People:
         if key in self.registered or not (state := self._profile_state(key, where)):
             return None
         from .naming import build_profile
-        parts = key.split(":")
-        given_used, family_used = self._group(":".join(parts[1:3]) if parts[1:2] == ["country"] else parts[1] if len(parts) > 1 else key)
+        given_used, family_used = self._group(_body(key))
         namer = self._namer()
         for i in range(AVOID_TRIES):
             rng = _rng(f"profile:{key}" if i == 0 else f"profile:{key}~{i}")
@@ -684,8 +680,8 @@ def _offices(world: World, model: dict, entities: dict, people: "_People") -> No
     for nid, d in world.divisions.items():
         if d.get("nation", {}).get("offices"):
             _key_offices(entities, people, nid, d["nation"])
-    # the countries last of all, so that naming them takes no one else's name
-    for cid, c in world.countries.items():
+    # the states that are off the map last of all, so that naming them takes no one else's name
+    for cid, c in world.off_map_states().items():
         if n := c.get("nation"):
             _government(entities, people, cid, n)
             if n.get("offices"):
@@ -907,12 +903,29 @@ def _key_offices(entities: dict, people: "_People", nid: str, n: dict) -> None:
                                  "name": o.get("name") or people.draw(f"office:{nid}:{i}", langs, avoid, nid)} for i, o in enumerate(n["offices"])]
 
 
+def _group_leads() -> frozenset[str]:
+    """The titles (en) of the posts that lead a party's group in a legislature, in any type's template: a party that
+    writes its own office_titles leads its group by the same post. A title with a unit's word in it is read with each
+    kind of unit's word (Leader in the State Legislature)."""
+    out = set()
+    for kind in PARTY_OFFICES.values():
+        for c in kind["core"]:
+            if c["leads"]:
+                en = c["title"]["en"]
+                # a kind of unit with no such word is refused by --check (traits.definition_errors), not here
+                out |= {en.format(unit=w["en"]) for row in schema.names("unit_type").values() if (w := (row.get("words") or {}).get("adjective"))} if "{" in en else {en}
+    return frozenset(out)
+
+
 # Party offices by type (M131). "leader" is the leader's title where the party gives none; "second" the office drawn
 # as secretary:<pid> before the rest were added, so adding them renames no one (a type without one gives that draw to
 # its first post); "core" the rest: (zh, en, how many, when) with "seats" (the party sits in a legislature), "army"
 # (it rules a state with an army) or "hidden" (the holder's name is not known). A party's own office_titles replace
 # its type's core.
-_P = lambda zh, en, n=1, when=None: {"title": {"zh": zh, "en": en}, "n": n, "when": when}
+# `leads`: the post leads the party's group in the legislature (its leader holds it where he heads no government);
+# `where_elected`: what the post is called for a party in or out of government where the legislature's head is
+# elected apart from it (legislature.elected): the majority's and the minority's.
+_P = lambda zh, en, n=1, when=None, leads=False, where_elected=None: {"title": {"zh": zh, "en": en}, "n": n, "when": when, "leads": leads, "where_elected": where_elected}  # noqa: E731
 PARTY_OFFICES = {
     "leninist": {"leader": ("总书记", "General Secretary"), "second": ("书记处常务书记", "Standing Secretary of the Secretariat"), "core": [
         _P("政治局常委", "Member of the Politburo Standing Committee", (3, 5)), _P("书记处书记", "Secretary of the Secretariat", 2),
@@ -922,27 +935,29 @@ PARTY_OFFICES = {
         _P("纪律检查委员会书记", "Secretary of the Discipline Inspection Commission"), _P("党校校长", "President of the Party School"),
         _P("中央军事委员会副主席", "Vice-Chairman of the Central Military Commission", 1, "army")]},
     "socialist": {"leader": ("主席", "Chair"), "second": ("总书记", "General Secretary"), "core": [
-        _P("副主席", "Deputy Chair", 2), _P("副总书记", "Deputy General Secretary"), _P("议会党团主席", "Chair of the Parliamentary Group", 1, "seats"),
+        _P("副主席", "Deputy Chair", 2), _P("副总书记", "Deputy General Secretary"), _P("议会党团主席", "Chair of the Parliamentary Group", 1, "seats", leads=True),
         _P("党鞭", "Chief Whip", 1, "seats"), _P("司库", "Treasurer"), _P("全国执行委员会主席", "Chair of the National Executive Committee"),
         _P("政策委员会主席", "Chair of the Policy Committee")]},
     "centre": {"leader": ("主席", "Chair"), "second": ("秘书长", "Secretary-General"), "core": [
-        _P("副主席", "Deputy Chair", 2), _P("副秘书长", "Deputy Secretary-General"), _P("议会党团主席", "Chair of the Parliamentary Group", 1, "seats"),
+        _P("副主席", "Deputy Chair", 2), _P("副秘书长", "Deputy Secretary-General"), _P("议会党团主席", "Chair of the Parliamentary Group", 1, "seats", leads=True),
         _P("党鞭", "Chief Whip", 1, "seats"), _P("司库", "Treasurer"), _P("竞选总干事", "Campaign Director"),
         _P("财务委员会主席", "Chair of the Finance Committee")]},
     "grassroots": {"leader": ("联合主席", "Co-Chair"), "second": ("总协调人", "National Coordinator"), "core": [
-        _P("联合主席", "Co-Chair"), _P("议会党团联合主席", "Co-Chair of the Parliamentary Group", 2, "seats"), _P("司库", "Treasurer"),
+        _P("联合主席", "Co-Chair"), _P("议会党团联合主席", "Co-Chair of the Parliamentary Group", 2, "seats", leads=True), _P("司库", "Treasurer"),
         _P("政策委员会召集人", "Convenor of the Policy Committee"), _P("党员大会主持人", "Chair of the Members' Assembly"),
         _P("地方组织协调人", "Coordinator of the Local Groups")]},
     "community": {"leader": ("主席", "Chair"), "second": ("秘书长", "Secretary-General"), "core": [
-        _P("副主席", "Deputy Chair", 2), _P("副秘书长", "Deputy Secretary-General"), _P("议会党团主席", "Chair of the Parliamentary Group", 1, "seats"),
+        _P("副主席", "Deputy Chair", 2), _P("副秘书长", "Deputy Secretary-General"), _P("议会党团主席", "Chair of the Parliamentary Group", 1, "seats", leads=True),
         _P("司库", "Treasurer"), _P("地方支部联络人", "Liaison Officer for the Branches")]},
     "front": {"leader": ("主席", "Chair"), "second": ("秘书长", "Secretary-General"), "core": [
         _P("常务副主席", "Executive Vice-Chair"), _P("副主席", "Vice-Chair", (2, 3)), _P("副秘书长", "Deputy Secretary-General"),
         _P("办公厅主任", "Director of the General Office")]},
-    "us": {"leader": ("主席", "Chair"), "second": ("执行主任", "Executive Director"), "core": [
+    "convention": {"leader": ("主席", "Chair"), "second": ("执行主任", "Executive Director"), "core": [
         _P("副主席", "Vice-Chair"), _P("秘书", "Secretary"), _P("财务主管", "Treasurer"), _P("法律顾问", "General Counsel"),
         _P("全国委员会男委员", "National Committeeman"), _P("全国委员会女委员", "National Committeewoman"),
-        _P("州议会党团领袖", "Leader in the State Legislature", 1, "seats"), _P("党鞭", "Whip", 1, "seats")]},
+        _P("{unit}议会党团领袖", "Leader in the {unit} Legislature", 1, "seats", leads=True,
+           where_elected=({"zh": "{unit}议会多数党领袖", "en": "Majority Leader"}, {"zh": "{unit}议会少数党领袖", "en": "Minority Leader"})),
+        _P("党鞭", "Whip", 1, "seats")]},
     "religious": {"leader": ("首座", "Head"), "core": [
         _P("副首座", "Deputy Head"), _P("总管事", "Steward"), _P("司库", "Treasurer"), _P("戒律长老", "Elder of Discipline"),
         _P("宣教主管", "Head of Mission"), _P("对外联络人", "Liaison Officer")]},
@@ -961,12 +976,14 @@ PARTY_OFFICES = {
 }
 HIDDEN_NAME = {"zh": "身份不详", "en": "Identity unknown"}
 # the posts that lead the party in a legislature, which a leader outside government holds in person
-GROUP_LEADS = ("Chair of the Parliamentary Group", "Co-Chair of the Parliamentary Group", "Leader in the State Legislature")
 # a ruling party's posts that its state's key offices already hold: (word in the office, generic post it stands for)
 STATE_COVERS = (("组织", "组织部部长"), ("宣传", "宣传部部长"), ("军事委员会副主席", "中央军事委员会副主席"))
 # the outer organisations' heads, one for each the party names
 ORG_HEADS = {"newspaper": ("总编辑", "Editor-in-Chief"), "think_tank": ("主任", "Director"), "women": ("主任", "Chair"),
              "unions": ("主席", "President")}
+
+
+GROUP_LEADS = _group_leads()
 
 
 def _first_of(names: dict) -> dict:
@@ -1004,9 +1021,9 @@ def _leadership(world: World, model: dict, entities: dict, people: "_People", pa
                 if core and core[-1]["title"] == t:
                     core[-1]["n"] += 1
                 else:
-                    core.append(_P(t["zh"], t["en"]))
+                    core.append(_P(t["zh"], t["en"], leads=t["en"] in GROUP_LEADS))
         else:
-            core = kind["core"]
+            core = partyorg.worded(kind["core"], entities[home], pid)
         if "党校" in p.get("organisation", {}).get("think_tank", {}).get("zh", ""):  # its think tank is the party school
             covered.add("党校校长")
         wanted = []
@@ -1017,15 +1034,15 @@ def _leadership(world: World, model: dict, entities: dict, people: "_People", pa
             if isinstance(n, tuple):
                 n = n[0] + stable_seed(f"posts:{pid}:{c['title']['en']}") % (n[1] - n[0] + 1)
             title = c["title"]
-            if p["party_type"] == "us" and title["en"] == "Leader in the State Legislature":
-                title = ({"zh": "州议会多数党领袖", "en": "Majority Leader"} if pid in entities[home].get("legislature", {}).get("government", [])
-                         else {"zh": "州议会少数党领袖", "en": "Minority Leader"})
-            wanted += [(title, c["when"], k, c["title"]["en"]) for k in range(n)]
+            if c.get("where_elected") and entities[home].get("legislature", {}).get("elected"):
+                # the head of the legislature's government is elected apart: the group's leader is the majority's or the minority's
+                title = c["where_elected"][0 if pid in entities[home]["legislature"].get("government", []) else 1]
+            wanted += [(title, c["when"], k, bool(c.get("leads"))) for k in range(n)]
         # a leader who does not head the government leads the party in the legislature too
         head = entities[home].get("legislature", {}).get("head", {}).get("name")
         leads_group = sits and not state and head != p["leader"]["name"]
-        for i, (title, when, k, base) in enumerate(wanted):
-            if leads_group and k == 0 and base in GROUP_LEADS:
+        for i, (title, when, k, leads) in enumerate(wanted):
+            if leads_group and k == 0 and leads:
                 name = p["leader"]["name"]
             elif i == 0 and "second" not in e:
                 name = first

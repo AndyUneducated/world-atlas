@@ -649,7 +649,7 @@ const NEW: Record<string, (cut: string) => ReactNode> = {
 };
 
 /** Charges of the California Autonomous State's cities. */
-const CALIFORNIA: Record<string, (cut: string) => ReactNode> = {
+const PARODY_CHARGES: Record<string, (cut: string) => ReactNode> = {
   /** A microchip: a square die with pins on all four sides and a circuit trace on its face. */
   chip: (cut) => (
     <g>
@@ -1007,7 +1007,7 @@ const MORE: Record<string, (cut: string) => ReactNode> = {
 export const CHARGES: Record<string, (cut: string) => ReactNode> = {
   ...MOTIFS,
   ...NEW,
-  ...CALIFORNIA,
+  ...PARODY_CHARGES,
   ...MORE,
   ...HERALDIC,
 };
@@ -1244,7 +1244,7 @@ export const CHARGE_GROUPS: Record<string, string[]> = {
   ],
   wreaths: ["laurel", "laurel_wreath", "oak_wreath", "roundel_ring"],
   /** Ilmara: the Union's oars (kept for the Union and its District), the three national devices, and town charges. */
-  ilmara: [
+  oars: [
     "union_oars",
     "union_oars_ground",
     "pearl_crown",

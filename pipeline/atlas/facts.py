@@ -24,6 +24,8 @@ def checks() -> list:
     out += [military.name_errors, military.numbering_errors, military.strength_errors, insignia.registry_errors]
     from . import figures  # noqa: PLC0415  records hold, figures and records are tokens, no token is left unfilled
     out += figures.CHECKS
+    from . import traits  # noqa: PLC0415  M315: a road is of a class its state's road system names; a station serves what its lines are
+    out.append(traits.card_errors)
     return out
 
 

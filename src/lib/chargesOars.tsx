@@ -138,7 +138,7 @@ export function oathHand(fill: string): ReactNode {
   );
 }
 
-export const ILMARA_CHARGES: Record<string, Draw> = {
+export const OAR_CHARGES: Record<string, Draw> = {
   /** The Union's oars alone: four blades to the four winds, the centre left open. */
   union_oars: () => oarBlades(24, 24, OAR_SCALE, W),
   /** The bed the Union's oars lie on where the field is light: the disc at the centre and a wider shadow of each blade. */

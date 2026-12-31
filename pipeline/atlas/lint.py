@@ -3,18 +3,9 @@ instead of at the end of a build (docs/adding-a-region.md). build.py --lint runs
 of the last steps of a build (forces, people, orders, insignia, conflicts)."""
 from __future__ import annotations
 
-from .world import ROOT, World, load_yaml, zone_of
+from .world import ROOT, World, zone_of
 
 UNBUILT: set[str] = set()  # build.py --lint: entities of the sources the last build does not have yet
-
-# registries with one entry per state drawn on the map: file, the key its states sit under ("" = top level), and
-# what a state left out of it silently gets
-PER_STATE = (
-    ("world/people/honours.yaml", "states", "no titles or honours rules for its people's cards"),
-    ("world/people/looks.yaml", "", "portraits drawn with no dress, setting or look of its own"),
-    ("world/names/profiles.yaml", "states", "no name profile: its people cannot be named"),
-    ("world/registry/plates.yaml", "states", "no number plates"),
-)
 
 
 def source_errors(world: World) -> list[str]:
@@ -40,9 +31,4 @@ def source_errors(world: World) -> list[str]:
                 bad.append(f"region {region}: ref_owner {owner} does not start with {zone}, the zone its frame is centred in (docs/codes.md)")
         elif g.get("states"):
             bad.append(f"region {region}: an island of states needs ref_owner, its landmass code (docs/codes.md)")
-    mapped = sorted(i for i in world.states if i.startswith("div_"))
-    for path, key, effect in PER_STATE:
-        doc = load_yaml((ROOT / path).read_text(encoding="utf-8")) or {}
-        have = doc.get(key) or {} if key else doc
-        bad += [f"{sid} {world.entities[sid]['names']['zh']}: not in {path} ({effect})" for sid in mapped if sid not in have]
-    return bad
+    return bad  # the registries with an entry per state are held by atlas/traits.py, in --check (M315)

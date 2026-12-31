@@ -53,7 +53,7 @@ import { useAtlas } from "../store";
 import { EntityMark, FlagLightbox, HeadFlag } from "./EntityMark";
 import {
   accentColor, acrossLabel, ancestorsOf, extentOf, formatDate, formatDuration, formatNumber, formatPopulation, formatQuantity, formatQuantityRange, formatUsd, fliesFlagOf, hasFlag, isA, isCompany, issuerOf, lineage,
-  holdsNoLand, headLine, nearestAbove, parentOf, personPostSince, pictureOf, quantity, scaleNumber, seatOf, spansOf, stateOf, unitName, yearOf,
+  holdsNoLand, headLine, nearestAbove, ownParent, parentOf, personPostSince, pictureOf, quantity, scaleNumber, partyUnitWords, seatOf, spansOf, stateOf, unitName, unitWords, yearOf, type UnitWord,
 } from "../lib/read";
 
 type StatItem = { label: string; value: string; unit?: string; icon: LucideIcon };
@@ -142,11 +142,18 @@ function partyStats(e: CardOf<"party">, lang: Lang, data: AtlasData): StatItem[]
   }
   const [terr, nTerr] = sum("dependency");
   const [city, nCity] = sum("locality");
-  const across = (n: number, zh: string) => (lang === "zh" ? `席 · ${n} 个${zh}` : `seats in ${n}`);
+  // a party of territories: their parliaments are called as that kind of unit calls its own (partyUnitWords)
+  const word = (what: UnitWord) => {
+    const w = partyUnitWords(data, e, what, lang);
+    if (w === undefined) throw new Error(`${e.id}: a party of a state with no seat in its chamber and no fixed chamber`);
+    return w;
+  };
+  // "席 · 3 个领地" / "seats in 3": Chinese counts them by their word (the unit's own, a city's), English gives the number
+  const across = (n: number, counted: () => string) => (lang === "zh" ? `席 · ${n} 个${counted()}` : `seats in ${n}`);
   return [
     members,
-    { label: t("statParliaments", lang), value: String(terr), unit: across(nTerr, "领地"), icon: Landmark },
-    { label: t("statCouncils", lang), value: String(city), unit: across(nCity, "城市"), icon: Building2 },
+    { label: word("parliaments"), value: String(terr), unit: across(nTerr, () => word("counted")), icon: Landmark },
+    { label: t("statCouncils", lang), value: String(city), unit: across(nCity, () => t("citiesCounted", lang)), icon: Building2 },
   ];
 }
 
@@ -645,12 +652,12 @@ function PlatesSection({ data, entity, lang }: { data: AtlasData; entity: Land; 
   );
 }
 
-/** What a city is the capital of: its state (even where it lies in a province), its province or its territory. */
-function capitalKind(data: AtlasData, city: Entity): StringKey {
-  if (ancestorsOf(data, city).some((a) => isA(a, "division", "country") && a.capital === city.id)) return "nationCapital";
-  const parent = parentOf(data, city);
-  const above = isA(parent, "division") ? parent : undefined;
-  return above?.subtype === "country" ? "nationCapital" : above?.title ? "provinceCapital" : "capitalOf";
+/** What a city is the capital of, in words: its state's (even where it lies in a province), or its first-level
+ * unit's, called as that kind of unit calls its capital (领地首府, 州首府, 首府: unitWords). */
+function capitalKind(data: AtlasData, city: Entity, lang: Lang): string {
+  if (ancestorsOf(data, city).some((a) => isA(a, "division", "country") && a.capital === city.id)) return t("nationCapital", lang);
+  const above = ownParent(data, city);
+  return isA(above, "division", "country") ? t("nationCapital", lang) : unitWords(above, "capital", lang);
 }
 
 function codes(e: Entity, lang: Lang) {
@@ -820,7 +827,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
   const accent = accentColor(data, entity);
   // over the name: what kind of thing the card is; for a person their post, and for one who holds and held none
   // the kind again (DECISIONS M311: such a card is headed 人物; there is no post to show, which is not a gap)
-  const over = headLine(entity, lang);
+  const over = headLine(data, entity, lang);
   const flown = fliesFlagOf(data, entity);
   // the accent where it is drawn small and has to be seen: a white ribbon's on a white card is not
   const mark = accentMark(accent, theme);
@@ -904,7 +911,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
               {isCapital && (
                 <span className="flex items-center gap-1 rounded-full bg-amber-400/15 px-1.5 py-px text-[10.5px] font-semibold text-amber-500">
                   <Star className="size-2.5 fill-current" />
-                  {t(capitalKind(data, entity), lang)}
+                  {capitalKind(data, entity, lang)}
                 </span>
               )}
               {wonder && (

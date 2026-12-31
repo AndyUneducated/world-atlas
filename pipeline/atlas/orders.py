@@ -17,7 +17,8 @@ IMAGES = Path(__file__).resolve().parents[2] / "public" / "orders"
 TYPES = schema.values("order_type")  # schema/enums.json, with their names
 LANGS = ("zh", "en")
 HOLDERS = ("person", "force")  # the kinds of card that hold honours, each in the block named after its kind
-FACTS = ("order", "grade", "years", "grade_years", "posthumous")  # of a record, what its holder's card carries beside the sentence
+# of a record, what its holder's card carries beside the sentence: all of it (schema/types.json HonourRecord)
+FACTS = tuple(k for k in schema.shape_keys("HonourRecord"))
 # the notation (docs/names.md 第九节): what joins the parts in the brackets, the years, and how a card says an order
 # is another state's
 SEP = {"zh": "，", "en": ", "}
@@ -207,9 +208,9 @@ def annotate(world, entities: dict) -> list[str]:
 
 
 def _card(h, holder: dict, orders: dict, entities: dict) -> dict | None:
-    """One honour as its holder's card carries it: the facts of the record (FACTS) and the sentence. The record's
-    words (its name, inscription, manner and note) are in the sentence and are not carried a second time. None for
-    a record that cannot be written out: honour_errors stops the build on it."""
+    """One honour as its holder's card carries it: the record whole (FACTS: the order or the honour's name, grade,
+    years, inscription, manner, note) and the sentence the build writes of it. None for a record that cannot be
+    written out: honour_errors stops the build on it."""
     if isinstance(h, dict) and "title" in h:
         return h  # a card built before (verify.py runs this over the built data)
     if not _sound(h, orders):

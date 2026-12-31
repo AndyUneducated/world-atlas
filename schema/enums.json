@@ -2839,5 +2839,285 @@
     "en": "Region"
    }
   }
+ },
+ "road_system": {
+  "doc": "What a state calls the classes of its roads (M315): a trait of the state, written on every state and on each territory of a state that is not on the map (`road_system`); a route is called what the system of its state calls its `network`. `words`: for each network the system has, its name on a card and, as `heading`, what its list in the explore panel is headed, in the order the panel lists them. A network a system does not name is one its states do not build: a route there fails the build. Reader: roadClass (src/lib/read/region.ts); atlas/traits.py.",
+  "names": true,
+  "values": {
+   "tiered": {
+    "zh": "国家、领地两级公路",
+    "en": "National and territorial roads",
+    "words": {
+     "national_expressway": {
+      "zh": "国家高速公路",
+      "en": "National expressway",
+      "heading": {
+       "zh": "国家高速",
+       "en": "National expressways"
+      }
+     },
+     "territorial_expressway": {
+      "zh": "领地高速公路",
+      "en": "Territorial expressway",
+      "heading": {
+       "zh": "领地高速",
+       "en": "Territorial expressways"
+      }
+     },
+     "territorial_highway": {
+      "zh": "领地普通公路",
+      "en": "Territorial highway",
+      "heading": {
+       "zh": "领道",
+       "en": "Territorial highways"
+      }
+     },
+     "municipal_road": {
+      "zh": "城市公路",
+      "en": "City road",
+      "heading": {
+       "zh": "市道",
+       "en": "City roads"
+      }
+     }
+    }
+   },
+   "trunk": {
+    "zh": "干线和次级公路",
+    "en": "Trunk and secondary roads",
+    "words": {
+     "territorial_expressway": {
+      "zh": "高速公路",
+      "en": "Expressway",
+      "heading": {
+       "zh": "高速公路",
+       "en": "Expressways"
+      }
+     },
+     "territorial_highway": {
+      "zh": "干线公路",
+      "en": "Trunk road",
+      "heading": {
+       "zh": "干线公路",
+       "en": "Trunk roads"
+      }
+     },
+     "municipal_road": {
+      "zh": "次级公路",
+      "en": "Secondary road",
+      "heading": {
+       "zh": "次级公路",
+       "en": "Secondary roads"
+      }
+     }
+    }
+   }
+  }
+ },
+ "unit_type": {
+  "doc": "What kind of first-level unit a division under a state is, in the state's own word (M315; before it a free `title`, and `emblems_as` beside it): written on every first-level unit (`unit_type`). The value's name heads its card; `words` are what the site calls the things of such a unit: its capital, its emblems (区花, State flower), and for a unit that is a state-level body of its own (a territory, an autonomous state) its election, its seats, its self-rule on a party's scale, its parties' leaders and its parliament; `adjective` is the word a body of the unit is named with (州委员会, State Committee), `local_party` what its parties call their local branches. Readers: unitWords, partyUnitWords (src/lib/read/region.ts).",
+  "names": true,
+  "values": {
+   "territory": {
+    "zh": "领地",
+    "en": "Territory",
+    "many": "Territories",
+    "words": {
+     "adjective": {
+      "zh": "领地",
+      "en": "Territorial"
+     },
+     "capital": {
+      "zh": "领地首府",
+      "en": "Territorial capital"
+     },
+     "emblems": {
+      "zh": "区",
+      "en": "Territorial"
+     },
+     "election": {
+      "zh": "领地选举",
+      "en": "Territorial election"
+     },
+     "seats": {
+      "zh": "领地议会议席",
+      "en": "Parliament seats"
+     },
+     "self_rule": {
+      "zh": "领地自治",
+      "en": "Territory"
+     },
+     "leaders": {
+      "zh": "各领地负责人",
+      "en": "Territorial leaders"
+     },
+     "parliaments": {
+      "zh": "领地议会",
+      "en": "Parliament"
+     },
+     "counted": {
+      "zh": "领地",
+      "en": "territories"
+     }
+    }
+   },
+   "autonomous_state": {
+    "zh": "自治州",
+    "en": "Autonomous State",
+    "many": "Autonomous States",
+    "words": {
+     "adjective": {
+      "zh": "州",
+      "en": "State"
+     },
+     "local_party": {
+      "zh": "县党部",
+      "en": "county parties"
+     },
+     "capital": {
+      "zh": "州首府",
+      "en": "State capital"
+     },
+     "emblems": {
+      "zh": "州",
+      "en": "State"
+     },
+     "election": {
+      "zh": "州选举",
+      "en": "State election"
+     },
+     "seats": {
+      "zh": "州议会议席",
+      "en": "Seats in the legislature"
+     },
+     "self_rule": {
+      "zh": "州自治",
+      "en": "State"
+     },
+     "leaders": {
+      "zh": "各州负责人",
+      "en": "State leaders"
+     },
+     "parliaments": {
+      "zh": "州议会",
+      "en": "Legislature"
+     },
+     "counted": {
+      "zh": "州",
+      "en": "states"
+     }
+    }
+   },
+   "province": {
+    "zh": "省",
+    "en": "Province",
+    "many": "Provinces",
+    "words": {
+     "adjective": {
+      "zh": "省",
+      "en": "Provincial"
+     },
+     "capital": {
+      "zh": "首府",
+      "en": "Seat of the province"
+     },
+     "emblems": {
+      "zh": "省",
+      "en": "Provincial"
+     }
+    }
+   },
+   "autonomous_region": {
+    "zh": "自治区",
+    "en": "Autonomous Region",
+    "many": "Autonomous Regions",
+    "words": {
+     "adjective": {
+      "zh": "自治区",
+      "en": "Regional"
+     },
+     "capital": {
+      "zh": "首府",
+      "en": "Seat of the province"
+     },
+     "emblems": {
+      "zh": "区",
+      "en": "Regional"
+     }
+    }
+   },
+   "colony": {
+    "zh": "殖民地",
+    "en": "Colony",
+    "many": "Colonies",
+    "words": {
+     "adjective": {
+      "zh": "殖民地",
+      "en": "Colonial"
+     },
+     "capital": {
+      "zh": "首府",
+      "en": "Seat of the province"
+     },
+     "emblems": {
+      "zh": "区",
+      "en": "Regional"
+     }
+    }
+   },
+   "occupied_zone": {
+    "zh": "占领区",
+    "en": "Occupied Zone",
+    "many": "Occupied Zones",
+    "words": {
+     "adjective": {
+      "zh": "占领区",
+      "en": "Zone"
+     },
+     "capital": {
+      "zh": "首府",
+      "en": "Seat of the province"
+     },
+     "emblems": {
+      "zh": "区",
+      "en": "Regional"
+     }
+    }
+   }
+  }
+ },
+ "station_service": {
+  "doc": "What a station serves (M315; before it the site told a metro station by its `source`): written on every station (`serves`; a railway's own `service` is its trains, another thing), by the region build on the stations it lays out. The value's name heads the station's card and its icon is the card's; the build holds it to the lines that stop there (a metro station's are metro lines, a railway station's are not).",
+  "names": true,
+  "values": {
+   "rail": {
+    "zh": "铁路车站",
+    "en": "Railway station",
+    "icon": "TrainFront"
+   },
+   "metro": {
+    "zh": "地铁站",
+    "en": "Metro station",
+    "icon": "TramFront"
+   }
+  }
+ },
+ "rank_standing": {
+  "doc": "A rank that is not a rung of the officers' ladder of the person's state (M315; before it two regular expressions read it from the rank's words): honorary (a sovereign's, a patron's), former (kept from an earlier service), enlisted (a senior enlisted adviser's grade). Written on the person's record (`rank_standing`); atlas/military.py rank_errors holds a rank without one to the ladders.",
+  "names": true,
+  "values": {
+   "honorary": {
+    "zh": "荣誉军衔",
+    "en": "Honorary rank"
+   },
+   "former": {
+    "zh": "原衔",
+    "en": "Former rank"
+   },
+   "enlisted": {
+    "zh": "士官",
+    "en": "Enlisted grade"
+   }
+  }
  }
 }

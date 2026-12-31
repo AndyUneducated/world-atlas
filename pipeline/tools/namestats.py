@@ -56,7 +56,7 @@ def state_of(p: dict, ents: dict, nations: set[str]) -> str:
     if (e := ents.get(p["id"])) and e.get("state"):
         return e["state"]
     for k in p.get("keys") or []:
-        m = re.search(r"((?:div|pty|org)_[0-9a-z]{6}|country:[A-Z]+)", k)
+        m = re.search("(" + schema.ids()["loose"] + ")", k)  # the id the key names (schema/card.json `ids`)
         if not m:
             continue
         d = m.group(1)
@@ -118,7 +118,7 @@ def main() -> None:
             for z, e in zip(zs, es):
                 words[e][z] += 1
     multi = {e: c for e, c in words.items() if len(c) > 1}
-    print(f"\n[spelling] {len(multi)} of {len(words)} romanized words have more than one Chinese spelling "
+    print(f"\n[spelling] {len(multi)} of {len(words)} romanized words have more than one spelling in zh "
           f"({sum(sum(c.values()) - c.most_common(1)[0][1] for c in multi.values())} uses differ from the commonest)")
     for e, c in sorted(multi.items(), key=lambda x: -sum(x[1].values()))[: None if args.spelling else 10]:
         print("  ", e, ", ".join(f"{k} {v}" for k, v in c.most_common()))

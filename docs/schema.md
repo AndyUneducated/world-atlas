@@ -74,7 +74,9 @@ head:
 | 总部 | `hq` 一律是地点（大楼、基地）；`hq_in` 一律是行政区（城市、区，部队也可以是国家）。部队两者至少写一个 |
 | 属于哪里 | 构建产出 `state`、`ancestors`、`spans`（M312）。源文件里：行政区写 `parent`（上一级行政区），地点写 `in`（所在的行政区），人物、部队写 `state`，不参加选举的政党写 `state`，组织写 `based`（活动所在的行政区，可以是一座城），勋章写 `issuer`（颁授者）。`parent` 也用于同类的上级：部队的上级部队、企业的母公司 |
 | `at` | 只表示「在哪张名片上」（政党在某地的席位、分支、职务，气候所取的区）。地点的固定位置写 `at_km`（只供构建读），车牌徽记靠哪一边写 `align` |
-| 首都 | `capital` 一律是地图上的城市编号；首都不在地图上的（中国、美国）写 `capital_name: {zh, en}` |
+| 首都 | `capital` 一律是地图上的城市编号；不画在地图上的国家（`off_map`）写 `capital_name: {zh, en}` |
+| 一级单位是哪一种 | `unit_type`（枚举：领地、自治州、省、自治区、殖民地、占领区），名片的类型、首府和区花省花的叫法都从它来（M315，原来的 `title`、`emblems_as` 两处文字删除） |
+| 车站是哪一种 | `serves`（枚举 `station_service`：铁路 / 地铁），每座车站必填；不看 `source` |
 
 ## 正文里的数字和纪录（M314）
 
@@ -125,6 +127,43 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 - 线路、自然地物、行政区的 `wonder` 里不在记号内的「最长、最短、最快、最高、最大」（longest … largest）。
 - 查不出的：用汉字写的数（全长约七百公里；但英文那边的数被构建纠正时，迁移把汉字也换成了记号）；上面没列的句式；提到别的名片的数而不写记号（兵力除外）；`RECORDS` 里没有的纪录说法（世界最大的公共食堂这类量不了的，仍是 `wonder` 里的文字）；群岛领地里说某一座岛的「全岛」（那里地区的词是「领地」）；由地区构建从生成器的 `lines` 画出的地铁线（没有自己的源记录，`cardcheck.check_generated_line_records`，留到 M316）。
 - 查出来而一时定不了的列在 `world/registry/debt.yaml` 的 `figure_in_prose`（一张名片的一个字段算一条）、`record_in_prose`，逐条的说明在 `docs/debt/figure-conflicts.md`，M317 清空。
+
+## 国家和地区的特性（M315）
+
+一个国家、一块领地、一个地区做得和别处不一样的地方，都是它自己记录上的数据，或一张以国家为键的登记表里的一条；**代码里不出现任何国家、领地、阵营、地区的编号、名字和编号前缀**（`docs/engineering.md` 第 6 条）。每项特性只有一个出处：
+
+| 特性 | 写在哪（唯一出处） | 谁必须有 | 管线怎么读 | 网站怎么读 |
+|:--|:--|:--|:--|:--|
+| 不画在地图上 | 写在哪个文件：`world/registry/countries.yaml` 就是这些国家的登记表，在里面就是；源文件不写别的。构建在它们的名片上写 `off_map: true` 给网站读（源文件写这个键 `--check` 拒绝） | — | `World.off_map(id)`、`World.off_map_states()` | `offMap(e)` |
+| 公路体系 `road_system` | 国家级单位的记录：地图上的每个国家；不在地图上的国家的每块领地；不在地图上的国家自己只在有归它名下的公路时写 | 地图上的全部国家级单位；名下有公路的 | `traits.road_system_of` | `roadClass(data, route)`、`roadClasses()` |
+| 一级单位的种类 `unit_type` | 一级单位（`dependency`）的记录 | 全部一级单位 | `schema.names("unit_type")` | `unitWords(e, 哪个词, lang)` |
+| 是不是军事强国 `traits.military_power: true / false` | 国家记录 | 每个写了 `traits` 的国家（不写不算「不是」，`--check` 报错） | `military.annotate` | — |
+| 街名的语言 `street_names: {people, words}` | 国家记录 | 生成器 `streets.nation_naming` 点名的国家 | `World.street_naming` | — |
+| 番号怎样排、公路编号里不连排的 | `world/registry/numbering.yaml`（`system`、`absent`；`roads`） | 有话要说的国家 | `military.numbering`、`traits.road_refs` | — |
+| 军衔序列：军官 `ranks`、士官级 `enlisted_ranks` | 该国武装力量或军种的部队记录（`world/military/`） | 有部队的国家要有 `ranks`；有人写 `rank_standing: enlisted` 的国家要有 `enlisted_ranks` | `military.rank_errors` | — |
+| 车牌 | `world/registry/plates.yaml` | 地图上的每个国家 | `plates.py` | `LicencePlate` |
+| 旗帜体系（色板、比例；`real_models`、`place_flags`） | `world/registry/flag-system.yaml` | 每个国家级单位都有一条；每条的编号必须是存在的国家、行政区或阵营；有旗记录写了 `real_model: <国家>` 时那个国家必须有 `real_models: true` | `flagcheck.py` | — |
+| 取名（`langs` 各语言的比例、层 `state_layer` / `layers` / `clans`、`double_surname`） | `world/names/profiles.yaml` | 地图上的每个国家；`langs` 必写；`langs` 里有双姓语言（现在是西语）的必写 `double_surname`（都用双姓写 1） | `naming.py` | — |
+| 头衔和荣誉的规矩（`pomp`、`cult`） | `world/people/honours.yaml` | 地图上的每个国家，两项都必写 | `people.py` | — |
+| 一种语言的叫法和取名法 | `world/names/languages.yaml`，每种语言一行 | 每种语言（`name_lang` 的值和只用于人名的 ja、pli、foreign），每一项都要写，没有这个词就写 `null` | `languages.py`（`row`、`named`） | — |
+| 肖像的穿着和背景 | `world/people/looks.yaml` | 地图上的每个国家 | 肖像工具 | — |
+| 地区：土地叫什么 | 根是岛或领地：根名片的 `names`；根是不控制土地的国家：生成器的 `island_names` | 每个地区 | `traits.region_records` | `landName(region, lang)` |
+| 地区：纪录范围的词 `called` | 生成器 | 每个地区 | `figures.py` | — |
+| 地区：比较基准 `yardstick: true` | 生成器 | 恰好一个地区 | `verify.check_island_parity` | — |
+| 地区：上面有哪些国家 | 构建算出，写进 `manifest.json` 的 `regions[].states` | — | `traits.region_records` | `regionOf`、`sharedLands`、`isShared` |
+
+- **公路体系**（`schema/enums.json` 的 `road_system`）：每个体系给它用到的每一级公路（`network`）一个名称（名片上的类型）和一个 `heading`（探索栏的小标题）。一条公路按它所在国家的体系称呼（跨国的按所跨的第一个国家，所跨各国必须同一体系）。体系没有命名的那一级，这个国家就不能有这样的公路，构建报错。新的叫法：在枚举里加一个体系，`npm run gen`。
+- **一级单位的种类**（`unit_type`）：每个值带名称和 `words`（`capital` 首府、`emblems` 区花省花的前缀、`adjective` 给它的机构起名用的词如「州委员会」的「州」；自己就是国家级单位的那几种还要有 `election`、`seats`、`self_rule`、`leaders`、`parliaments`、`counted`；`local_party` 是它的政党怎样称呼地方党部，政党类型的模板用到而没有这个词时构建报错）。政党类型 `convention`（代表大会加委员会的政党，原名 `us`）的机构名和职务名里的「州」「县党部」都从这里取。
+- **语言的一行**（`world/names/languages.yaml`，M315）：车站、货运站、地铁线在这种语言里怎么叫（`station`、`freight_station`、`metro_line`），城市名用来给车站命名时去掉的词尾（`city_endings`；一个地区自己的词尾，比如城市名后面带的岛名，写在该地区生成器的 `city_endings`），街名的拼法（`street`：`stem_first` / `word_first` / `compound`），人名的组成（`person.form`）和适用的取名规则（`person.rules`，规则是 `naming.py` 里按名字登记的函数），按规则音译成中文的规则（`zh_spelling`）。没有的词写 `null`，这是明说「这种语言没有这个叫法」，不是默认值；少一行或少一项 `--check` 报错。代码里不再有按语言代码写的分支和表。
+- **没有默认值**：代码读一项特性时不给「没写就当作……」的值。`military_power`、`double_surname`、`pomp`、`cult`、`langs` 都必须写明；只有「许可」是不写就等于没有（`real_models`、`place_flags`），「偏离常规才写」的是档案里的层和比例（`layers`、`clans`、`diaspora`、`village_share` 等，不写就是这个国家没有这种人名）。
+- **缺了怎样报错**：`pipeline/atlas/traits.py` 的 `errors`（`build.py --check`）逐个国家、逐项核对，报错写明国家的编号和名称、缺哪一项、写在哪个文件；`card_errors`（构建和 `verify.py`，登记在 `facts.checks()`）查建好的名片：每条有名片的公路是它所在国家的体系命名的一级，车站的 `serves` 和所停线路一致，每个地图上的国家级单位都在一个地区里，`world/quotes.json`（载入时显示的句子）里的每个编号都是名片、抄的名字和名片一致。
+- **代码里不点名**：`pipeline/atlas/codecheck.py`（`build.py --check`、`verify.py`）。
+  - 查哪里：`pipeline/`、`src/`、`scripts/` 下的 `.py`、`.ts`、`.tsx`、`.mjs`、`.json`，加 `vite.config.ts`、`index.html`；每个文件里的字符串、正则字面量、标识符、数字（注释和文档字符串不查），并排或用 `+` 拼起来的字符串合起来再查一遍；文件名也查。不查 `pipeline/tools/migrations/`、生成的 `src/lib/schema/` 和登记表自己。
+  - 查什么（都从数据里取，新地区的名字加进来当天就在查）：名片编号和拆开写的编号标记（`country` 旁边有 `split`、`startswith`）；每个国家、一级单位、阵营、政党国际、地区土地的**每一种语言**的名称和简称，不分大小写；中文名去掉通用词尾后的词干（拉诺瓦岛 → 拉诺瓦）；名称里不是普通词的每个词（People's Republic of China 的 China）和它的变形（Chinese）；能认出一个国家的代码（ISO 3166-1、三字母代码、数字代码、陆块码、地区的键）。哪些是普通词、哪些是通用词尾，写在 `schema/card.json` 的 `generic_name_words`。数据里没有「某国人」这样的称呼，用变形代替。
+  - 枚举值不豁免：旗的图样以国家命名（`china`），代码里拿它来比较就是在认国家。
+  - 例外只有登记过的 `scripts/state-names.json`：每条写文件、名字、理由，以及**它所在的那一行原文**（`line`）或**在这个文件里出现的次数**（`count`），不能登记整个文件。同一个文件里再多用一次就不过；登记了而对不上的也不过。现有 81 条：各国国旗、领地旗、车牌徽记的画（表的键和画它的函数，62 条按次数）、语言和货币的写法（`zh-CN`、`US$`）、现实地名和族裔词的拒绝名单、旧代码的拒绝名单、标准的名称 ISO。
+  - `npm run check:layer` 对 `src/` 再查一遍不需要读数据的部分（编号字面值和 `country:`）。
+- **加一项特性**：写在记录上 → 在 `schema/`（字段或枚举）或所在登记表的检查里定义 → 在上表和 `traits.py` 加一行 → 读取函数写在 `traits.py`（管线）和 `src/lib/read/region.ts`（网站）。
 
 ## 加一个字段
 

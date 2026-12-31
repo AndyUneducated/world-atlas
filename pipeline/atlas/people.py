@@ -8,9 +8,10 @@ from pathlib import Path
 
 
 # shared with the site: src/lib/people-rules.json
-from . import schema, thumbs  # noqa: E402
+from . import schema, thumbs, traits  # noqa: E402
 
 RULES = json.loads((Path(__file__).resolve().parents[2] / "src" / "lib" / "people-rules.json").read_text(encoding="utf-8"))
+RULES["link"] = r"\[\[(" + schema.ids()["loose"] + r")\]\]"  # a [[link]] in card text; the id's grammar is schema/card.json `ids`
 PLACEHOLDER = re.compile(RULES["placeholder"])  # a withheld name or a rule, not a person
 
 
@@ -103,6 +104,19 @@ NOW = RULES["now"]  # the world's present year (DECISIONS, 2026-12-16)
 DATE = r"\d{4}(?:\.(?:0[1-9]|1[0-2]))?"
 WHEN = re.compile(rf"^({DATE})(?:–({DATE}|今))?$")
 TOKEN = re.compile(RULES["link"])
+
+
+def retired_wording() -> dict[str, str]:
+    """field → the pattern of its given-up wordings (world/people/wording.yaml `retired`)."""
+    import yaml  # noqa: PLC0415
+    global _RETIRED
+    if _RETIRED is None:
+        path = Path(__file__).resolve().parents[2] / "world" / "people" / "wording.yaml"
+        _RETIRED = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("retired") or {}
+    return _RETIRED
+
+
+_RETIRED: dict | None = None
 LANG_PAIR = ("zh", "en")
 MILITARY = ("司令", "参谋长", "元帅", "将军", "指挥官", "总指挥", "卫队长", "统帅")
 HQ = re.compile(r"司令部|统帅部")
@@ -313,11 +327,11 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
                    for r in person_roles if r["role"] not in (None, "former"))
     if military and not card.get("rank"):
         say("a military role needs a rank")
-    cap = {"low": 4, "normal": 10, "high": 200}.get(rules.get("pomp", "normal"), 10)
-    if len(card.get("honours") or []) > cap:
+    cap = traits.POMP.get(rules.get("pomp"))  # stated by every state's rules (traits.errors); none is taken for usual
+    if cap is not None and len(card.get("honours") or []) > cap:
         say(f"{len(card['honours'])} honours where {state} gives at most {cap}")
     # M259: one wording for the fixed fields (docs/names.md 第九节); the notation of honours is the build's (orders.written)
-    for k, bad in (("religion", r"^(无宗教信仰|无)(（|$)|^基督教（路德宗）"), ("language", r"中文"), ("ethnicity", r"^拉诺瓦(高原|西海岸)人")):
+    for k, bad in retired_wording().items():  # the given-up wordings are data (world/people/wording.yaml)
         if re.search(bad, ((card.get(k) or {}).get("zh") or "")):
             say(f"{k} {((card.get(k) or {}).get('zh'))!r} is not in the agreed wording (M259)")
     return out

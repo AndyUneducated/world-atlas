@@ -2,8 +2,8 @@ import { t } from "../i18n";
 import {
   BLOC_TYPE, DIVISION_TYPE, FORCE_TYPE, KINDS, NATURAL_TYPE, NETWORK, ORDER_TYPE, ORG_TYPE, PARTY_TYPE, PLACE_TYPE, SPECIAL_STATUS, TYPE_NAMES, type Name,
 } from "../schema/tables.gen";
-import type { Entity, Lang } from "../types";
-import { onIsland } from "./belong";
+import type { AtlasData, Entity, Lang } from "../types";
+import { roadClass, stationService, unitWords } from "./region";
 import { raw } from "./raw";
 
 /** A card's names, and the name of the kind of thing it is (M312, M313). Every table of type names is generated
@@ -53,18 +53,17 @@ function typeRow(e: Entity): Name {
 /** The name of the kind of thing a card is (M312): the one place a type is turned into words, for the card's head,
  * the lists, search and the explore panel. Every card has one. A person's is "人物"; what is written after a
  * person's name is their post, read with personPost. */
-export function typeName(e: Entity, lang: Lang): string {
+export function typeName(data: AtlasData, e: Entity, lang: Lang): string {
   if (e.kind === "route") {
     if (e.maglev) return t(e.maglev === "open" ? "maglevOpenLine" : "maglevLine", lang);
     if (e.conventional) return t(e.network === "freight_rail" ? "conventionalFreight" : "conventionalLine", lang);
-    // on an island of states (Ranova, Vedra) the highways are trunk roads and the numbered branches secondary roads:
-    // there are no territories there; a territory's routes sit under China or the United States
-    if (onIsland(e) && e.network === "territorial_highway") return t("trunkRoad", lang);
-    if (onIsland(e) && e.network === "municipal_road" && e.ref) return t("secondaryRoad", lang);
+    // a road is called what its state calls roads of its class (a trunk road, a territorial highway): roadClass
+    const road = roadClass(data, e);
+    if (road) return road[lang];
   }
-  if (e.kind === "place" && e.subtype === "station") return t(e.source === "generated:metro" ? "metroStation" : "railStation", lang);
+  if (e.kind === "place" && e.subtype === "station") return stationService(e, lang); // 地铁站, 铁路车站
   if (e.kind === "division" && e.special_status) return SPECIAL_STATUS[e.special_status][lang];
-  if (e.kind === "division" && e.title) return e.title[lang]; // a state's first-level unit: 省, 自治区, 殖民地 …
+  if (e.kind === "division" && e.subtype === "dependency") return unitWords(e, "name", lang); // a first-level unit: 领地, 自治州, 省 …
   return typeRow(e)[lang];
 }
 

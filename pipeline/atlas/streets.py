@@ -25,6 +25,7 @@ import shapely
 from shapely.geometry import LineString, MultiPoint, Point
 from shapely.ops import substring
 
+from . import languages
 from .world import NAME_LANGS, load_yaml
 
 CLASSES = ("arterial", "collector", "local")
@@ -256,10 +257,19 @@ def _row(s: str) -> dict:
     return {lang: x.strip() for lang, x in zip(NAME_LANGS, s.split("|")) if x.strip() != "-"}
 
 
+# How a language puts a street's stem and its word for the street together: the rules a language's row chooses from by
+# name (world/names/languages.yaml `street`).
+STREET_RULES = {
+    "stem_first": lambda stem, word: f"{stem} {word}",
+    "word_first": lambda stem, word: f"{word} {stem}",
+    "compound": lambda stem, word: "-".join(stem.split()) + "-" + word.capitalize() if " " in stem else stem + word,
+}
+
+
 class Namer:
     """Street names in Chinese, English and the city's own languages, from stems and class suffixes, unique within a city."""
 
-    def __init__(self, path: Path, places: list[dict], langs: tuple[str, ...] = ("art-x-viking", "art-x-buckham"),
+    def __init__(self, path: Path, places: list[dict], langs: tuple[str, ...],
                  styles: dict | None = None, themes: dict | None = None, numbered_max: int | None = None):
         """themes: stems for themes of this city alone (a nation's people and symbols); numbered_max: the highest
         ordinal of a numbered street (经十二路); without it a city that runs out of names numbers on."""
@@ -291,23 +301,12 @@ class Namer:
         en = f"{stem['en']} {suffix['en']}" + (f" {n}" if n else "")
         out = {"zh": zh, "en": en}
         num = f" {roman(n)}" if n else ""
-        v = stem.get("art-x-viking")
-        if v and "art-x-viking" in self.langs:
-            vs = suffix["art-x-viking"]
-            viking = "-".join(v.split()) + "-" + vs.capitalize() if " " in v else v + vs
-            out["art-x-viking"] = viking + num
-        b = stem.get("art-x-buckham")
-        if b and "art-x-buckham" in self.langs:
-            out["art-x-buckham"] = f"{suffix['art-x-buckham']} {b}" + num
-        t = stem.get("art-x-tavrunaq")
-        if t and "art-x-tavrunaq" in self.langs and suffix.get("art-x-tavrunaq"):
-            out["art-x-tavrunaq"] = f"{t} {suffix['art-x-tavrunaq']}" + num
-        iv = stem.get("art-x-ivuran")
-        if iv and "art-x-ivuran" in self.langs and suffix.get("art-x-ivuran"):
-            out["art-x-ivuran"] = f"{suffix['art-x-ivuran']} {iv}" + num
-        es = stem.get("es")
-        if es and "es" in self.langs and suffix.get("es"):
-            out["es"] = f"{suffix['es']} {es}" + num
+        # the city's own languages: each puts the stem and its word for the street together by its own rule
+        # (world/names/languages.yaml `street`); a language with none, or with no word for this class, gives no name
+        for lang in self.langs:
+            rule, s, word = languages.row(lang)["street"], stem.get(lang), suffix.get(lang)
+            if rule in STREET_RULES and s and word:
+                out[lang] = STREET_RULES[rule](s, word) + num
         return out
 
     def theme(self, style: str, rng: np.random.Generator) -> str:

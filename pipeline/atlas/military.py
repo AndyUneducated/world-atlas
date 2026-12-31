@@ -27,10 +27,10 @@ TYPES = schema.values("force_type")  # the kinds of force: schema/enums.json, wi
 MAX_LEVEL = 3
 MAX_ZONE_LEVEL = 3
 # M262: a force big enough to have subunits has them: armed forces and services of 1,000 or more, level-2 forces of
-# 5,000 or more, and in the military powers (POWERS: add a new region's here) every level-2 force of 1,000 or more.
+# 5,000 or more, and in a military power every level-2 force of 1,000 or more. Which states are military powers is
+# written on their records (`traits.military_power: true`, M315).
 FILL_MIN = {0: 1000, 1: 1000, 2: 5000}
 FILL_DEEP = 1000
-POWERS = {"country:CN", "country:US", "div_mxk885", "div_srn7wv", "div_s07wh5", "div_rbcxzz", "div_r9whm0"}
 # M314: what a type gives its forces of itself, what colours a zone and what marks its name are the definition's
 # (schema/enums.json: `arms`, `branch`, `echelon`, `zone` on force_type's values; `zone` on force_branch's; `mark` and
 # `series` on force_echelon's)
@@ -39,8 +39,10 @@ BRANCH = schema.names("force_branch")
 ECHELON = schema.names("force_echelon")
 ARM = schema.names("force_arm")
 NUMBERING = Path(__file__).resolve().parents[2] / "world" / "registry" / "numbering.yaml"
-HONORARY = re.compile(r"（(?:荣誉|名誉)军衔）|（原衔）")
-ENLISTED = re.compile(r"军士|士官|准尉|Sergeant|Petty Officer|Warrant Officer|Sergeant Major|Master Chief")
+# M315: whether a rank is honorary, former or an enlisted grade is a field of the person's record (`rank_standing`).
+# A rank's words are read only to hold them to it: the two notes a card writes after such a rank, each with the
+# standing it says (the same fact written twice by the author, so the check compares; it is no source)
+STANDING_NOTE = {"（荣誉军衔）": "honorary", "（名誉军衔）": "honorary", "（原衔）": "former"}
 ID = re.compile(r"^mil_[0-9a-hjkmnp-tv-z]{6}$")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 YEAR = re.compile(r"^\d{4}(\.(0[1-9]|1[0-2]))?$")
@@ -150,9 +152,11 @@ def annotate(world, entities: dict) -> list[str]:
             for i, o in enumerate(f.get(k) or []):
                 if not (isinstance(o, dict) and _both(o.get("title")) and _both(o.get("name"))):
                     say(f"{k}[{i}] gives a title and a name (zh, en)")
-        for k in ("titles", "ranks"):  # its honours are records (schema/types.json Honour; atlas/orders.py holds them)
+        for k in ("titles", "ranks", "enlisted_ranks"):  # its honours are records (schema/types.json Honour; atlas/orders.py holds them)
             if k in f and not (isinstance(f[k], list) and all(_both(x) for x in f[k])):
                 say(f"{k} is a list of zh and en texts")
+        if "enlisted_ranks" in f and lv not in (0, 1):
+            say("a ladder of enlisted grades belongs to the armed forces or a service")
         if "ranks" in f and lv not in (0, 1):
             say("a rank ladder belongs to the armed forces or a service")
         u = f.get("uniform")
@@ -236,7 +240,11 @@ def annotate(world, entities: dict) -> list[str]:
         lv, n = level(fid), f.get("strength")
         if kids.get(fid) or lv is None or not isinstance(n, int):
             continue
-        floor = FILL_DEEP if lv == 2 and f.get("state") in POWERS else FILL_MIN.get(lv)
+        power = ((world.states.get(f.get("state")) or {}).get("traits") or {}).get("military_power")
+        if power is None and lv == 2 and n >= FILL_DEEP:  # only a state that states it is held to either rule
+            errors.append(f"{fid} {f['names']['zh']}: its state {f.get('state')} does not say whether it is a military power (traits.military_power)")
+            continue
+        floor = FILL_DEEP if lv == 2 and power else FILL_MIN.get(lv)
         if floor and n >= floor:
             errors.append(f"{fid} {f['names']['zh']}: {n:,} strong at level {lv} but has no subunits (M262)")
     def up(fid: str):
@@ -370,16 +378,29 @@ def write_zones(entities: dict, out: Path) -> int:
     return len(feats) // 2
 
 
-def rank_errors(entities: dict) -> list[str]:
+def rank_errors(world, entities: dict) -> list[str]:
     """Every commander's card gives a rank from a ladder of their state's armed forces or of the service they serve
-    in, so that uniforms and ranks stay one system within a state."""
+    in, so that uniforms and ranks stay one system within a state. A member of a force's staff may bear a rank that
+    is no rung of those ladders, and then their record says which kind it is (`rank_standing`, M315): honorary,
+    former, or an enlisted grade (the ladders list the officers)."""
     ladders: dict[str, list[str]] = {}
+    enlisted: dict[str, list[str]] = {}
     for e in entities.values():
         if e.get("kind") == "force":
             ladders.setdefault(e["state"], []).extend(r["zh"] for r in e["force"].get("ranks") or [])
+            enlisted.setdefault(e["state"], []).extend(r["zh"] for r in e["force"].get("enlisted_ranks") or [])
     out = []
     for p in entities.values():
-        if p.get("kind") != "person" or not any(r.get("role") in ("commander", "staff") for r in p.get("roles") or []):
+        if p.get("kind") != "person":
+            continue
+        own, rank_zh = (p.get("person") or {}).get("rank_standing"), ((p.get("person") or {}).get("rank") or {}).get("zh", "")
+        said = next((s for note, s in STANDING_NOTE.items() if note in rank_zh), None)
+        if own is not None and not rank_zh:
+            out.append(f"{p['id']} {p['names']['zh']}: rank_standing {own}, and no rank")
+        elif said != own and (said or own in STANDING_NOTE.values()):
+            out.append(f"{p['id']} {p['names']['zh']}: rank {rank_zh!r} and rank_standing {own!r} do not agree (an honorary rank is written "
+                       f"…（荣誉军衔） with rank_standing: honorary, a former one …（原衔） with rank_standing: former)")
+        if not any(r.get("role") in ("commander", "staff") for r in p.get("roles") or []):
             continue
         for r in p["roles"]:
             if r.get("role") not in ("commander", "staff"):
@@ -388,14 +409,20 @@ def rank_errors(entities: dict) -> list[str]:
             rank = ((p.get("person") or {}).get("rank") or {}).get("zh", "")
             if r["role"] == "staff" and not rank:  # M248: a civilian on a force's staff (a minister, a chaplain) has none
                 continue
-            if r["role"] == "staff" and ENLISTED.search(rank + " " + ((p.get("person") or {}).get("rank") or {}).get("en", "")):
-                continue  # a senior enlisted adviser's grade: the ladders list the officers
-            if r["role"] == "staff" and HONORARY.search(rank):
-                continue  # an honorary or former rank (a sultan's, a retired officer's) is not the force's ladder
+            if r["role"] == "staff" and own == "enlisted":
+                # a senior enlisted adviser's grade: no rung of the officers' ladder, and one of the enlisted grades
+                # the state's forces list (enlisted_ranks), so that the field cannot wave any rank through
+                if not any(x in rank for x in enlisted.get(st, [])):
+                    out.append(f"{p['id']} {p['names']['zh']}: rank_standing enlisted, and rank {rank} is none of the enlisted grades of "
+                               f"{entities[st]['names']['zh']} (enlisted_ranks: on its armed forces or the service)")
+                continue
+            if r["role"] == "staff" and own:
+                continue  # an honorary or a former rank (each held to the note in the rank's words): no rung of the officers' ladder
             if not ladders.get(st):
                 out.append(f"{p['id']} {p['names']['zh']}: {entities[st]['names']['zh']} has no rank ladder (ranks: on its armed forces)")
             elif not any(x in rank for x in ladders[st]):
-                out.append(f"{p['id']} {p['names']['zh']}: rank {rank or '(none)'} is not on the ladders of {entities[st]['names']['zh']}")
+                out.append(f"{p['id']} {p['names']['zh']}: rank {rank or '(none)'} is not on the ladders of {entities[st]['names']['zh']} "
+                           f"(a rank of the staff that is no rung of them says which kind it is: rank_standing: honorary | former | enlisted)")
     return out
 
 
@@ -505,11 +532,14 @@ def numbering_errors(world, entities: dict) -> list[str]:
     series = [k for k, row in ECHELON.items() if row.get("series")]
     for key, row in table.items():
         where = f"world/registry/numbering.yaml: {key}"
+        if not isinstance(row, dict) or set(row) - {"system", "absent", "roads"} or not row:
+            out.append(f"{where} gives `system` (zh, en: how its forces' numbers run) or `absent` (echelon: the numbers no card bears), "
+                       f"and `roads` where its road numbers are no sequence")
+            continue
+        if set(row) == {"roads"}:
+            continue  # nothing about its forces: its roads' numbers are held by atlas/traits.py
         if key not in owners:
             out.append(f"{where} is not a state or union that has forces")
-        if not isinstance(row, dict) or set(row) - {"system", "absent"} or not row:
-            out.append(f"{where} gives `system` (zh, en: how its numbers run) or `absent` (echelon: the numbers no card bears)")
-            continue
         if "system" in row and not _both(row["system"]):
             out.append(f"{where}: system says in zh and en how its numbers run")
         for ech, ns in (row.get("absent") or {}).items():

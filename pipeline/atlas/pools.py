@@ -17,14 +17,15 @@ import collections
 import re
 from pathlib import Path
 
+from . import languages, schema
+from .translit import SPELLERS
 from .world import load_yaml
-
-from .translit import ranova
 
 ROOT = Path(__file__).resolve().parents[2]
 POOLS = ROOT / "world" / "names" / "pools"
-LANGS = {"zh", "en", "es", "ja", "art-x-ranova", "art-x-kasiri", "art-x-vanian", "art-x-arshaveti", "art-x-halvic", "art-x-meersk", "art-x-viking",
-         "art-x-buckham", "art-x-tavrunaq", "art-x-ivuran", "pli", "foreign"}
+# the languages a pool may be of: those a card may be named in (schema/enums.json name_lang) and three that only people
+# are named in (Japanese, Pali for dharma names, and the pool of foreigners' names)
+LANGS = set(languages.all_langs())
 FEMININE = re.compile(r"[娜娅莉妮琳丽黛莎蕾]")  # characters a transcribed man's name does not use
 CJK = re.compile(r"[\u3400-\u9fff·]+")
 REAL = re.compile(r"马达加斯加|非洲|印度|阿拉伯|中国|美国|\b(?:Madagascar|Africa|India|Arab|China|America)\b")
@@ -74,7 +75,7 @@ def errors(paths: list[Path] | None = None) -> list[str]:
                 out.append(f"{where}: o (the name as written) is missing")
                 continue
             if not zh or not isinstance(zh, str) or not CJK.fullmatch(zh):
-                out.append(f"{where}: zh must be Chinese characters")
+                out.append(f"{where}: zh must be written in Han characters")
                 continue
             if kind == "given" and e.get("sex") not in ("m", "f", "u"):
                 out.append(f"{where}: sex is m, f or u")
@@ -92,8 +93,8 @@ def errors(paths: list[Path] | None = None) -> list[str]:
                 out.append(f"{where}: names a real place")
             if lang not in ("zh", "ja") and e.get("sex") == "m" and FEMININE.search(zh):
                 out.append(f"{where}: a man's name does not use 娜娅莉妮琳丽黛莎蕾")
-            if lang == "art-x-ranova" and not re.search(r"[^a-zA-Z'\- ]", o):
-                want = "".join(ranova(w, e.get("sex", "u") if kind == "given" else "u") for w in re.split(r"[-' ]", o) if w)
+            if (spell := SPELLERS.get(languages.row(lang)["zh_spelling"])) and not re.search(r"[^a-zA-Z'\- ]", o):  # a language spelled by rule
+                want = "".join(spell(w, e.get("sex", "u") if kind == "given" else "u") for w in re.split(r"[-' ]", o) if w)
                 if zh != want:
                     out.append(f"{where}: zh {zh} should be {want} (pipeline/atlas/translit.py)")
             # Chinese and Japanese homophones written differently are different names (梓涵, 子涵)
@@ -104,7 +105,7 @@ def errors(paths: list[Path] | None = None) -> list[str]:
             zh_of[(lang, o)].add(zh)
     for (lang, o), zs in zh_of.items():
         if len(zs) > 1 and lang not in ("zh", "ja"):
-            out.append(f"{lang} {o}: spelled {'、'.join(sorted(zs))}; one name has one Chinese spelling")
+            out.append(f"{lang} {o}: spelled {'、'.join(sorted(zs))}; one name has one spelling in zh")
     return out
 
 

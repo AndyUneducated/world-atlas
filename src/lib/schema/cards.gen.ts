@@ -158,6 +158,18 @@ export type RecordKind = (typeof RECORD_KIND_VALUES)[number];
 /** Where a record holds: the whole world, or the region (the island or territory, world/generator/<name>.yaml) its card is built in. A {{record:…}} token writes the scope's words: the world's are `called` here, a region's are `called` in its generator file (word, name, …: the forms a token may ask for); `also` lists other words for the scope, which are refused before a record's name. */
 export const RECORD_SCOPE_VALUES = ["world", "region"] as const;
 export type RecordScope = (typeof RECORD_SCOPE_VALUES)[number];
+/** What a state calls the classes of its roads (M315): a trait of the state, written on every state and on each territory of a state that is not on the map (`road_system`); a route is called what the system of its state calls its `network`. `words`: for each network the system has, its name on a card and, as `heading`, what its list in the explore panel is headed, in the order the panel lists them. A network a system does not name is one its states do not build: a route there fails the build. Reader: roadClass (src/lib/read/region.ts); atlas/traits.py. */
+export const ROAD_SYSTEM_VALUES = ["tiered", "trunk"] as const;
+export type RoadSystem = (typeof ROAD_SYSTEM_VALUES)[number];
+/** What kind of first-level unit a division under a state is, in the state's own word (M315; before it a free `title`, and `emblems_as` beside it): written on every first-level unit (`unit_type`). The value's name heads its card; `words` are what the site calls the things of such a unit: its capital, its emblems (区花, State flower), and for a unit that is a state-level body of its own (a territory, an autonomous state) its election, its seats, its self-rule on a party's scale, its parties' leaders and its parliament; `adjective` is the word a body of the unit is named with (州委员会, State Committee), `local_party` what its parties call their local branches. Readers: unitWords, partyUnitWords (src/lib/read/region.ts). */
+export const UNIT_TYPE_VALUES = ["territory", "autonomous_state", "province", "autonomous_region", "colony", "occupied_zone"] as const;
+export type UnitType = (typeof UNIT_TYPE_VALUES)[number];
+/** What a station serves (M315; before it the site told a metro station by its `source`): written on every station (`serves`; a railway's own `service` is its trains, another thing), by the region build on the stations it lays out. The value's name heads the station's card and its icon is the card's; the build holds it to the lines that stop there (a metro station's are metro lines, a railway station's are not). */
+export const STATION_SERVICE_VALUES = ["rail", "metro"] as const;
+export type StationService = (typeof STATION_SERVICE_VALUES)[number];
+/** A rank that is not a rung of the officers' ladder of the person's state (M315; before it two regular expressions read it from the rank's words): honorary (a sovereign's, a patron's), former (kept from an earlier service), enlisted (a senior enlisted adviser's grade). Written on the person's record (`rank_standing`); atlas/military.py rank_errors holds a rank without one to the ladders. */
+export const RANK_STANDING_VALUES = ["honorary", "former", "enlisted"] as const;
+export type RankStanding = (typeof RANK_STANDING_VALUES)[number];
 
 // ---- shared shapes (schema/types.json) ----
 /** A card's name in each language it has one; zh and en always. */
@@ -631,10 +643,18 @@ export type RecordHeld = {
   scope: RecordScope;
 };
 
-/** An honour on its holder's card (M314): the facts of the record and the sentence the build wrote of it (atlas/orders.py `written`). The record's words (name, inscription, manner, note) are in the sentence, not carried twice. */
+/** An honour on its holder's card (M314): the record whole, as its source states it (the order or the honour's name, grade, years, inscription, manner, note), and the sentence the build wrote of it (atlas/orders.py `written`: `title`, `detail`). What the site shows is the sentence; the record is the facts behind it (M315: the record's words were left off the card for a size limit the user lifted, and are back). */
 export type Honour = {
   /** The order's card. A decoration of the holder's own state always has one. */
   order?: string;
+  /** The honour's name, where it has no card: a learned society's prize, a foreign medal the atlas has not drawn. */
+  name?: Localized;
+  /** The words the award bears, for an order whose every award has its own (inscribed: true). */
+  inscription?: Localized;
+  /** How it was conferred, written before the years: 集体授予 / unit award. */
+  manner?: Localized;
+  /** What it was for, written after the years. */
+  note?: Localized;
   /** The grade held: a `key` of the order's grades. */
   grade?: string;
   /** The year of each conferral, in order; two or more are written ×N. */
@@ -818,6 +838,8 @@ export type ForceFacts = {
   titles?: Localized[];
   honours?: Honour[];
   ranks?: Localized[];
+  /** The enlisted grades its senior enlisted advisers bear (M315), beside `ranks`, the officers' ladder: a person whose record says rank_standing: enlisted bears one of them (atlas/military.py rank_errors). */
+  enlisted_ranks?: Localized[];
   uniform?: {
     zh: string;
     en: string;
@@ -847,6 +869,8 @@ export type PersonFacts = {
   language?: Localized;
   religion?: Localized;
   rank?: Localized;
+  /** Their rank is no rung of the officers' ladder of their state (M315): honorary, former, or an enlisted grade. The build's rank check reads it (atlas/military.py rank_errors) in place of the rank's words. */
+  rank_standing?: RankStanding;
   clergy?: Localized;
   titles?: Localized[];
   /** M311: each post names the body it is held in; `also` the other cards it seats them on; `until` closes it. */
@@ -963,7 +987,7 @@ export interface BlocCard {
   area_km2?: number;
   /** Its capital: a city on the map. Always an id; a capital that is not on the map is `capital_name`. */
   capital?: string;
-  /** The names of a capital that is not on the map (China's, the United States'). */
+  /** The names of a capital that is not on the map: that of a state that is itself not on it (`off_map`). */
   capital_name?: Localized;
   /** An overview of the climate across its land. */
   climate_notes?: Localized;
@@ -975,7 +999,7 @@ export interface BlocCard {
   /** A state's key offices outside the cabinet (armed forces, central bank, prosecutors), each with its holder. */
   offices?: NamedSeat[];
   plates?: Plates;
-  /** A bloc: its member states; a country of the registry: the states it backs. */
+  /** A bloc: its member states; a state that is not on the map (`off_map`): the states that name it among their backers. */
   member_nations?: string[];
   subtype: BlocType;
   status: CardStatus;
@@ -1022,6 +1046,9 @@ export interface BlocCard {
 }
 /** A bloc's fields that are read through src/lib/read only. */
 export interface BlocSealed {
+  /** Readers: offMap. */
+  /** A state that is not drawn on the map (M315; before it the code told one by the `country:` of its id): a country of the world as it is. The fact has one home, the file it is written in (world/registry/countries.yaml, the registry of such states); the build writes this key on its card and a source may not. Only its territories are on the map, and each of them is a state-level body of its own (a card there belongs to the territory); it keeps its ISO 3166-1 code and names its capital in `capital_name`. Readers: World.off_map (pipeline), offMap (src/lib/read/region.ts). */
+  off_map?: true;
   /** Readers: shortName. */
   /** Its short name, where it has one: for lists, labels and the line under a card's name. */
   short_names: Localized;
@@ -1064,7 +1091,7 @@ export interface DivisionCard {
   area_km2?: number;
   /** Its capital: a city on the map. Always an id; a capital that is not on the map is `capital_name`. */
   capital?: string;
-  /** The names of a capital that is not on the map (China's, the United States'). */
+  /** The names of a capital that is not on the map: that of a state that is itself not on it (`off_map`). */
   capital_name?: Localized;
   /** An overview of the climate across its land. */
   climate_notes?: Localized;
@@ -1076,7 +1103,7 @@ export interface DivisionCard {
   /** A state's key offices outside the cabinet (armed forces, central bank, prosecutors), each with its holder. */
   offices?: NamedSeat[];
   plates?: Plates;
-  /** A bloc: its member states; a country of the registry: the states it backs. */
+  /** A bloc: its member states; a state that is not on the map (`off_map`): the states that name it among their backers. */
   member_nations?: string[];
   subtype: DivisionType;
   status: CardStatus;
@@ -1108,8 +1135,6 @@ export interface DivisionCard {
     fields: NaField[];
     note: Localized;
   };
-  /** A first-level unit of a state (M149): its kind in the state's own word (省 / 自治区 / 殖民地 …). */
-  title?: Localized;
   stance?: Stance;
   citizenship?: Citizenship;
   /** What a state claims but does not control. */
@@ -1156,6 +1181,9 @@ export interface DivisionCard {
 }
 /** A division's fields that are read through src/lib/read only. */
 export interface DivisionSealed {
+  /** Readers: offMap. */
+  /** A state that is not drawn on the map (M315; before it the code told one by the `country:` of its id): a country of the world as it is. The fact has one home, the file it is written in (world/registry/countries.yaml, the registry of such states); the build writes this key on its card and a source may not. Only its territories are on the map, and each of them is a state-level body of its own (a card there belongs to the territory); it keeps its ISO 3166-1 code and names its capital in `capital_name`. Readers: World.off_map (pipeline), offMap (src/lib/read/region.ts). */
+  off_map?: true;
   /** Readers: shortName. */
   /** Its short name, where it has one: for lists, labels and the line under a card's name. */
   short_names?: Localized;
@@ -1167,13 +1195,16 @@ export interface DivisionSealed {
   /** Readers: stateOf, ownState. */
   /** The state or territory it is, or is part of. */
   state: string;
+  /** Readers: unitWords. */
+  /** A first-level unit of a state: what kind it is in the state's own word (领地, 自治州, 省, 自治区, 殖民地 …), which heads its card and names its capital and its emblems (M315; before it `title` and `emblems_as`). Required on every first-level unit. */
+  unit_type?: UnitType;
+  /** Readers: roadClass. */
+  /** A state-level body (a state; a territory of a state that is not on the map): what it calls the classes of its roads (M315). Required on each of them (atlas/traits.py). */
+  road_system?: RoadSystem;
   /** Readers: accentColor. */
   color?: string;
   /** Readers: flagOf, markOf. */
   flag?: Flag;
-  /** Readers: emblemsAs. */
-  /** A territory or province with emblems: what it calls them (区花, 州花, 省花). */
-  emblems_as?: Localized;
   /** Readers: markOf, pictureOf. */
   /** A wonder's painting. */
   image?: string;
@@ -1556,6 +1587,8 @@ export interface PlaceCard {
   };
   /** A station: the railway and metro lines that stop there. */
   lines?: string[];
+  /** A station: what it serves, the railway or the metro (M315). Required on every station; held to its lines by the build. */
+  serves?: StationService;
   /** The forces that list it (M229). */
   garrisons?: string[];
   /** A military or space facility: the unit stationed there and what the public may see of it. */
@@ -1601,11 +1634,11 @@ export interface RouteCard {
   kind: "route";
   /** Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's. */
   names: Names;
-  /** Left off the 50,000 generated city streets, which are all `generated`. */
-  status?: CardStatus;
+  /** Whether the card is canon, a draft, or generated by the build. On every card. */
+  status: CardStatus;
   network: Network;
   class: RouteClass;
-  source?: string;
+  source: string;
   notes?: Localized;
   bbox: BBox;
   center: LngLat;
@@ -1680,6 +1713,8 @@ export type CardOf<K extends EntityKind> = Extract<Entity, { kind: K }>;
 /** Every sealed field of any kind, each as optional: what the readers of src/lib/read see of a card they are handed
  * without knowing its kind. A reader that needs a field its kind guarantees says so and throws if it is absent. */
 export interface SealedFields {
+  /** Readers: offMap. */
+  off_map?: true;
   /** Readers: shortName. */
   short_names?: Localized | Names;
   /** Readers: accentColor. */
@@ -1694,8 +1729,10 @@ export interface SealedFields {
   ancestors?: string[];
   /** Readers: stateOf, ownState. */
   state?: string;
-  /** Readers: emblemsAs. */
-  emblems_as?: Localized;
+  /** Readers: unitWords. */
+  unit_type?: UnitType;
+  /** Readers: roadClass. */
+  road_system?: RoadSystem;
   /** Readers: whereOf, spansOf. */
   spans?: string[];
   /** Readers: seatOf. */

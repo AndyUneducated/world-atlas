@@ -1,7 +1,7 @@
 """Build map data from world/ sources into public/data/.
 
     python pipeline/build.py                # full build; regions whose sources and code are unchanged come from .cache
-    python pipeline/build.py --only cn-vk   # rebuild just this region; the others come from .cache, even if out of date
+    python pipeline/build.py --only <region>  # rebuild just this region (a generator's name); the others come from .cache, even if out of date
     python pipeline/build.py --text         # only card text, party cards or party targets changed: refresh them in seconds
     python pipeline/build.py --check        # validate sources only
 
@@ -26,7 +26,7 @@ from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import belong, cache, climate, common, companies, conflicts, economy, facts, figures, insignia, lint as lint_checks, military, orders, people, plates, politics, schema, sites, thumbs, traffic  # noqa: E402
+from atlas import belong, cache, climate, common, companies, conflicts, economy, facts, figures, insignia, lint as lint_checks, military, orders, people, plates, politics, schema, sites, thumbs, traffic, traits  # noqa: E402
 from atlas.common import OUT, log, warn, write_geojson  # noqa: E402
 from atlas.dem_tiles import TILE_PX, merge_dem_tiles, pack_dem_tiles, zoom_range  # noqa: E402
 from atlas.region import LAYERS, build_region  # noqa: E402
@@ -46,8 +46,10 @@ def base_entities(world: World) -> dict:
     for eid, e in world.entities.items():
         ent = {k: v for k, v in e.items() if not k.startswith("_") and k not in ("detect", "line", "structure_names")}
         ent["source"] = e.get("_source")
-        if eid in world.divisions or eid in world.countries:
+        if eid in world.divisions or world.off_map(eid):
             ent["kind"] = "division"
+            if world.off_map(eid):
+                ent["off_map"] = True  # the one fact the site needs of the registry: it is written here and nowhere else
             ent["ancestors"] = world.ancestors(eid)
             ent["children"] = [c["id"] for c in sorted(world.children(eid), key=lambda d: d.get("codes", {}).get("admin", ""))]
         elif eid in world.features:
@@ -65,9 +67,9 @@ def base_entities(world: World) -> dict:
 
 
 def annotate_states(world: World, entities: dict) -> None:
-    """A bloc spans its member nations and China and the United States their territories, so they open on the
-    map; a bloc lists its members and a country the nations it backs (nation.backers). China's and the United
-    States' densities, from their national figures."""
+    """A bloc spans its member nations and a state that is not on the map its territories, so they open on the
+    map; a bloc lists its members and such a state the nations it backs (nation.backers), and its density is from
+    its national figures."""
     def union(ids):
         boxes = [entities[i]["bbox"] for i in ids if entities.get(i, {}).get("bbox")]
         return [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)] if boxes else None
@@ -84,25 +86,60 @@ def annotate_states(world: World, entities: dict) -> None:
         if box := union(members):
             entities[bid]["bbox"] = box
             entities[bid]["center"] = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]
-    for cid in world.countries:
+    for cid, c in world.off_map_states().items():
         backed = sorted(n for n, v in nations.items() if cid in v.get("backers", []))
         if backed:
             entities[cid]["member_nations"] = backed
         if box := union([did for did, d in world.divisions.items() if d.get("parent") == cid]):
             entities[cid]["bbox"] = box
             entities[cid]["center"] = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]
-        c = world.countries[cid]
         entities[cid].setdefault("stats", {})["density_per_km2"] = round(c["population"] / c["area_km2"], 1)
 
 
 def copy_text(base: dict, entities: dict) -> None:
-    """Card text from the sources onto built entities (a cached region may carry text older than the sources)."""
+    """Card text from the sources onto built entities (a cached region may carry text older than the sources). A text
+    key the source no longer states goes from the card: that is right only because a text key is the sources' alone,
+    which `text_key_errors` holds every build to."""
     for eid, e in base.items():
         for k in TEXT_KEYS:
             if k in e:
                 entities[eid][k] = e[k]
             else:
                 entities[eid].pop(k, None)
+
+
+def text_key_errors(base: dict, entities: dict) -> list[str]:
+    """A text key (atlas/world.py TEXT_KEYS) is the sources' alone: no step of the build may write one onto a card
+    whose source does not state it. --text takes every text key from the sources and takes off the ones they lack, so
+    a key that a builder also wrote (a railway's `service`, had it been made a text key) would be there after a full
+    build and gone after a refresh. Run by both builds on the cards as they are about to be written."""
+    off: dict[str, list[str]] = {}
+    for eid, src in base.items():
+        for k in TEXT_KEYS:
+            if k in entities.get(eid, {}) and k not in src:
+                off.setdefault(k, []).append(eid)
+    return [f"text key {k!r} is on {len(ids)} cards whose sources do not state it (first: {ids[0]}): a step of the build writes it, so "
+            f"--text would take it off again; it is no text key (atlas/world.py TEXT_KEYS), or the builder must not write it"
+            for k, ids in sorted(off.items())]
+
+
+# What the steps --text runs again write, and may therefore leave off a card that had it (a council the sources no
+# longer give, a road that no longer spans two states). Any other key a refresh would remove from a card of the last
+# build stops it: a refresh never takes away what only a full build can put back.
+REFRESHED_KEYS = ("plate", "plate_sample", "plates", "spans", "ward", "state", "member_nations", "population", "area_km2",
+                  "stats", "bbox", "center", "image")
+
+
+def removed_key_errors(before: dict[str, set], entities: dict) -> list[str]:
+    """--text only: the keys each card of the last build had are still there, but for the text keys the sources dropped
+    and what the steps run again write."""
+    gone: dict[str, list[str]] = {}
+    for eid, keys in before.items():
+        for k in keys - set(entities.get(eid, {})):
+            if k not in TEXT_KEYS and k not in ANNOTATED_KEYS and k not in REFRESHED_KEYS:
+                gone.setdefault(k, []).append(eid)
+    return [f"--text would remove {k!r} from {len(ids)} cards of the last build (first: {ids[0]}), which only a full build writes: "
+            f"run a full build, or stop the refresh from clearing it" for k, ids in sorted(gone.items())]
 
 
 def refresh_text(world: World, lint: bool = False) -> None:
@@ -119,6 +156,7 @@ def refresh_text(world: World, lint: bool = False) -> None:
     if not path.exists() and not lint:
         sys.exit("--text needs a finished build in public/data; run a full build first")
     entities = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    last = {eid: set(e) for eid, e in entities.items() if e.get("kind") not in ("party", "organization", "person", "order", "force", "conflict")}
     base = base_entities(world)
     # blocs and party internationals come from the registry alone (no region draws them): a new one is added as is
     for eid in [k for k in base.keys() - entities.keys() if lint or k in world.blocs or k in world.internationals]:
@@ -130,7 +168,7 @@ def refresh_text(world: World, lint: bool = False) -> None:
     copy_text(base, entities)
     # what no region builds comes whole from the sources, as in a full build (which starts from them and lets each
     # region overwrite what it built): the registry's countries, the blocs and the party internationals
-    for eid in (*world.countries, *world.blocs, *world.internationals):
+    for eid in (*world.off_map_states(), *world.blocs, *world.internationals):
         entities[eid] = dict(base[eid])
     annotate_states(world, entities)
     # as a full build would: parties and organisations come only from politics, and what the post-merge steps
@@ -154,7 +192,7 @@ def refresh_text(world: World, lint: bool = False) -> None:
         warn(msg)
     for msg in orders.annotate(world, entities):
         warn(msg)
-    for msg in military.rank_errors(entities):
+    for msg in military.rank_errors(world, entities):
         warn(msg)
     with tempfile.TemporaryDirectory() as scratch:
         for msg in insignia.build(entities, Path(scratch) if lint else OUT.parent, world.forces):  # M266: public/insignia/<id>.svg
@@ -164,6 +202,10 @@ def refresh_text(world: World, lint: bool = False) -> None:
     conflicts.wonder_pictures(entities)  # M308
     settle_belonging(world, base, entities, lint)  # on the last build's layers: --text moves nothing on the map
     fill_figures(world, entities, lint)
+    for msg in (gone := removed_key_errors(last, entities)):
+        warn(msg)
+    if gone and not lint:
+        sys.exit(f"build stopped: --text would remove {len(gone)} keys only a full build writes (WARN above)")
     if lint:
         hold_to_facts(world, entities, lint)
         return hold_to_schema(world, entities, lint)
@@ -175,6 +217,7 @@ def refresh_text(world: World, lint: bool = False) -> None:
     log(f"{military.write_zones(entities, OUT)} defence zones")
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     manifest["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    manifest["regions"] = traits.write_regions(world, entities, manifest["regions"])  # each region's traits, as a full build writes them
     with open(OUT / "manifest.json", "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     log("card text, economy, elections, forces, people, orders and conflicts refreshed in entities.json")
@@ -226,6 +269,7 @@ def settle_belonging(world: World, base: dict, entities: dict, lint: bool = Fals
     belong.annotate(world, entities)
     problems += belong.contract_errors(world, entities, skip=skip)
     problems += source_key_errors({k: v for k, v in base.items() if k not in skip}, entities)
+    problems += text_key_errors(base, entities)
     for msg in problems:
         warn(msg)
     if problems and not lint:
@@ -303,16 +347,21 @@ ANNOTATED_KEYS = ("economy", "demographics", "council", "legislature", "election
 
 
 def slim(e: dict) -> dict:
-    """An entity as the site reads it: without the keys only the build reads, nor, on the 50,000 city streets, those
-    that say the same on every one of them."""
-    street = str(e.get("network", "")).endswith("_street")
-    return {k: v for k, v in e.items()
-            if k not in BUILD_ONLY_KEYS and not (street and (k == "source" or (k == "status" and v == "generated")))}
+    """An entity as the site reads it: without the keys only the build reads (each kind's `inputs`). Every other key
+    of a card is written on every card alike (from 2026-12-23 to M315 the city streets went without `source` and
+    `status` to save room; the user lifted that limit, and a street is a card like any other)."""
+    return {k: v for k, v in e.items() if k not in BUILD_ONLY_KEYS}
 
 
 def write_entities(entities: dict) -> None:
-    """entities.json, as slim() leaves each entity."""
-    out = {eid: slim(e) for eid, e in entities.items()}
+    """entities.json, as slim() leaves each entity, its keys in the order of its kind's definition (then any other by
+    name): the two builds assemble a card in different orders, and are held to the same bytes."""
+    orders = {k: schema.key_order(k) for k in schema.kinds()}
+
+    def ordered(e: dict) -> dict:
+        place = orders.get(e.get("kind"), {})
+        return {k: e[k] for k in sorted(e, key=lambda k: (place.get(k, len(place)), k))}
+    out = {eid: ordered(slim(e)) for eid, e in entities.items()}
     tmp = OUT / "entities.json.tmp"  # written whole, then swapped in: a failure leaves the last good file
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
@@ -360,7 +409,7 @@ def main():
                     help="refresh everything a build does after the regions (card text, economy, elections, forces, "
                          "people, orders, conflicts) in the last build, without rebuilding regions (seconds)")
     ap.add_argument("--fresh", action="store_true", help="ignore cached stages and regions and recompute everything")
-    ap.add_argument("--only", nargs="+", metavar="REGION", help="rebuild only these regions (generator name, e.g. cn-vk)")
+    ap.add_argument("--only", nargs="+", metavar="REGION", help="rebuild only these regions (a generator's name: world/generator/<name>.yaml)")
     ap.add_argument("--jobs", type=int, default=min(os.cpu_count() or 4, 8),
                     help="regions built at once, one process each (default: one per core, at most 8)")
     args = ap.parse_args()
@@ -451,7 +500,7 @@ def main():
         warn(msg)
     for msg in orders.annotate(world, entities):
         warn(msg)
-    for msg in military.rank_errors(entities):
+    for msg in military.rank_errors(world, entities):
         warn(msg)
     for msg in insignia.build(entities, OUT.parent, world.forces):  # M266: public/insignia/<id>.svg
         warn(msg)
@@ -470,9 +519,6 @@ def main():
         shutil.rmtree(staging)
         log(f"  {n} terrain tiles to zoom {zooms[-1]} in {DEM_ARCHIVE} ({open_water} open water, "
             f"{(OUT / DEM_ARCHIVE).stat().st_size / 1e6:.0f} MB)")
-        # the named streets are drawn from the tiles: this copy only answers clicks and lights a street up, by its id
-        layers["streets-named"] = [{"type": "Feature", "properties": {"id": f["properties"]["id"]}, "geometry": f["geometry"]}
-                                   for f in layers["streets-named"]]
         for name, feats in layers.items():
             write_geojson(f"{name}.geojson", feats)
         with open(OUT / "graph.json", "w", encoding="utf-8") as f:
@@ -489,7 +535,7 @@ def main():
         manifest = {
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "planet": world.planet,
-            "regions": regions,
+            "regions": traits.write_regions(world, entities, regions),  # with each region's traits (M315): key, names, states
             "dem": {"url": DEM_ARCHIVE, "encoding": "terrarium", "tileSize": TILE_PX, "minzoom": zooms.start, "maxzoom": zooms[-1],
                     "bounds": dem_bounds},
             "layers": sorted(layers),

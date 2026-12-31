@@ -1,7 +1,5 @@
-import type { AtlasData, CardOf, Entity, Lang } from "./types";
-import { displayName, t } from "./i18n";
-import { holdsNoLand, isRegistryCountry } from "./read/belong";
-import { extentOf, isA } from "./read/kind";
+import type { Entity, Lang } from "./types";
+import { displayName } from "./i18n";
 
 const channels = (color: string) => {
   const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color);
@@ -35,30 +33,6 @@ export function accentMark(accent: string, theme: "light" | "dark"): string {
   if (l === null || (Math.max(l, p) + 0.05) / (Math.min(l, p) + 0.05) >= 2) return accent;
   const [from, to] = [channels(accent)!, channels(ink)!];
   return `#${from.map((v, i) => Math.round(v * 0.55 + to[i] * 0.45).toString(16).padStart(2, "0")).join("")}`;
-}
-
-/** The islands of states (Ranova, Vedra): each region that is not a territory, by its root, with the states holding
- * land on it by numeric code — every country there but the government in exile, which holds none. */
-export function islands(data: AtlasData): { root: Entity; states: Entity[] }[] {
-  const states = Object.values(data.entities)
-    .filter((e): e is CardOf<"division"> => isA(e, "division", "country") && !isRegistryCountry(e) && !holdsNoLand(e))
-    .sort((a, b) => (a.codes.numeric ?? "").localeCompare(b.codes.numeric ?? ""));
-  return data.manifest.regions.flatMap((r) => {
-    const root = data.entities[r.id];
-    if (!root || isA(root, "division", "dependency")) return [];
-    const [w, s, e, n] = r.bounds;
-    const inside = (x: Entity) => {
-      const c = extentOf(x)?.center;
-      return !!c && c[0] >= w && c[0] <= e && c[1] >= s && c[1] <= n;
-    };
-    return [{ root, states: states.filter(inside) }];
-  });
-}
-
-/** An island's name: its own where the region is rooted on the island (Vedra). Ranova's region is rooted on the
- * state that claims all of it, and the data names no island there, so that one name comes from the strings. */
-export function islandName(root: Entity, lang: Lang): string {
-  return root.kind === "natural" ? displayName(root, lang) : t("ranovaIsland", lang);
 }
 
 /** A wonder's own name: on a line, that of the structure it is. */

@@ -120,6 +120,10 @@ def brief(state: str) -> dict:
                     "parties that are theirs, the main one first; or [] if none is, and then why: independent: true (of no party: one they left, "
                     "one they may not join) or other_party: {zh, en} (their party has no card). A party a role "
                     "below seats them for is in member_of, unless they belong to none and their line links it.",
+           # M315: whether a rank is off the officers' ladder is a field, not read from the rank's words
+           "rank": "A commander's rank is a rung of a ladder of the state's forces. A member of a staff whose rank is none says which kind it "
+                   "is beside it: rank_standing: honorary (the rank then ends （荣誉军衔）), former (ends （原衔）) or enlisted (a senior "
+                   "enlisted adviser's grade). See docs/military.md.",
            "people": [], "places": [], "parties": [], "organisations": [], "orders": []}
     for en, rs in roles.items():
         mine = [r for r in rs if r["role"] and (under(ents[r["at"]]) or ents[r["at"]].get("kind") in ("party", "organization", "bloc")

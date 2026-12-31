@@ -1,5 +1,5 @@
 import { headLine, shortName } from "./read";
-import { NAME_LANGS, type Entity, type NameLang } from "./types";
+import { NAME_LANGS, type AtlasData, type Entity, type NameLang } from "./types";
 
 interface Doc {
   entity: Entity;
@@ -67,13 +67,13 @@ export class SearchIndex {
   private docs: Doc[];
 
   /** pinyin-pro carries a large dictionary, so it is loaded on demand. */
-  static async create(entities: Entity[]): Promise<SearchIndex> {
+  static async create(data: AtlasData): Promise<SearchIndex> {
     const { pinyin } = await import("pinyin-pro");
-    return new SearchIndex(entities, pinyin);
+    return new SearchIndex(data, pinyin);
   }
 
-  private constructor(entities: Entity[], pinyin: Pinyin) {
-    this.docs = entities
+  private constructor(data: AtlasData, pinyin: Pinyin) {
+    this.docs = Object.values(data.entities)
       .map((e) => {
         const syllables = pinyin(e.names.zh, { toneType: "none", type: "array" });
         const names: Partial<Record<NameLang, string>> = e.names;
@@ -97,7 +97,7 @@ export class SearchIndex {
           (e.kind === "force" ? 12 - e.force.level * 3 : (KIND_WEIGHT[e.kind === "route" ? e.class : e.subtype] ?? 5)) +
           ((e.kind === "division" || e.kind === "bloc") && e.population ? Math.log10(e.population) : 0);
         // found by the line over its name: what it is, and for a person their post
-        const labels = [headLine(e, "zh"), headLine(e, "en")].map(norm);
+        const labels = [headLine(data, e, "zh"), headLine(data, e, "en")].map(norm);
         return { entity: e, keys: [...keys, ...latin], latin, labels, weight };
       });
   }

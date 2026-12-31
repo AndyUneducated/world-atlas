@@ -12,8 +12,8 @@ export function personPost(e: Entity, lang: "zh" | "en"): string | undefined {
 
 /** The line over a card's name, and what search finds a card by besides its name: the kind of thing it is; for a
  * person their post, and for a person who holds and held none the kind again (DECISIONS M311). */
-export function headLine(e: Entity, lang: "zh" | "en"): string {
-  return personPost(e, lang) ?? typeName(e, lang);
+export function headLine(data: AtlasData, e: Entity, lang: "zh" | "en"): string {
+  return personPost(e, lang) ?? typeName(data, e, lang);
 }
 
 /** Since when a person has held the post after their name; undefined for one who holds none (a former holder). */

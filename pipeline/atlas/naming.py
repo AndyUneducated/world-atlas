@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from . import languages
 from . import pools as P
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,7 +88,7 @@ class Namer:
     def compose(self, prof: Profile, g: dict, f: dict | None, f2: dict | None = None) -> dict:
         """The name as the language writes it: Chinese and Japanese family name first with no dot; a monk's 尊者 before
         the dharma name; others given name first, joined by a dot in Chinese."""
-        if prof.form == "chinese":
+        if prof.form == "family_first":
             return {"zh": f["zh"] + g["zh"], "en": f"{f['o']} {g['o']}"}
         if prof.form == "japanese":
             return {"zh": f["zh"] + g["zh"], "en": f"{g['o']} {f['o']}"}
@@ -119,8 +120,103 @@ class Namer:
         raise ValueError(f"naming: no free name for {prof}")
 
 
-CLANS = {"拉诺齐": "clan_ranotsy", "伊特拉索阿": "clan_itrasoa", "瓦洛哈": "clan_valoha", "安齐瓦": "clan_antsiva",
-         "法里瓦": "clan_fariva", "安多希": "clan_andohy", "安巴托": "clan_ambato", "安塔洛": "clan_antalo", "曼加西": "clan_mangasy"}
+CHRISTIAN = re.compile(r"新教|天主教|基督|东正|教会")
+MUSLIM = re.compile(r"伊斯兰|穆斯林")
+
+
+@dataclass
+class Told:
+    """What a rule of naming is told of the person and of their state's profile."""
+    state: str
+    st: dict            # the state's profile (world/names/profiles.yaml states)
+    rule: dict          # the row of `ethnicities` their card's ethnicity matched, or {}
+    ethnicity: str | None
+    religion: str | None
+    sex: str
+    born: int
+    rng: np.random.Generator
+    person: dict        # the language's own row (world/names/languages.yaml person)
+    clans: dict         # world/names/profiles.yaml clans
+
+
+def _state_layer(p: Profile, t: Told) -> bool:
+    """Where the state's profile gives the language one layer of the pools for every name (`state_layer`: the names of
+    a court, of a valley), the given and the family name come from it, with the tags it gives. `uncarded`: only for
+    people whose card states no ethnicity, and for those whose ethnicity names the same layer. Settles the name: the
+    rules after it do not apply."""
+    own = (t.st.get("state_layer") or {}).get(p.lang)
+    if not own or (own.get("uncarded") and t.ethnicity and t.rule.get("family_layer") != own["layer"]):
+        return False
+    p.layer, p.family_layer, p.tags = own["layer"], own["layer"], p.tags + list(own.get("tags") or [])
+    return True
+
+
+def _dialect_layers(p: Profile, t: Told) -> None:
+    """A name of an overseas dialect group (the state's `diaspora`): the family name from the dialect's layer, the
+    given name too for most of the old and some of the young."""
+    if t.st.get("diaspora") and (t.rule.get("diaspora") or t.ethnicity is None):
+        dialect = t.st["diaspora"][int(t.rng.integers(len(t.st["diaspora"])))]
+        p.family_layer = dialect
+        if t.rng.random() < (0.8 if t.born < 1985 else 0.35):
+            p.layer = dialect
+
+
+def _house_name(p: Profile, t: Told) -> None:
+    """A house or clan name instead of the father's name, for the share of people the language's row gives."""
+    if t.rng.random() < t.person["house_name_share"]:
+        p.form = "plain"
+
+
+def _double_surname(p: Profile, t: Told) -> None:
+    """Two surnames, as often as the state's profile says (`double_surname`: 1 where every such name has two). A state
+    whose people can bear such a name and whose profile does not say is refused (profile_errors, and here)."""
+    if "double_surname" not in t.st:
+        raise ValueError(f"world/names/profiles.yaml: {t.state} names someone in a language of two surnames and does not state double_surname")
+    share = t.st["double_surname"]
+    p.form = "double" if share >= 1 or t.rng.random() < share else "plain"
+
+
+def _muslims_take_no_christian_name(p: Profile, t: Told) -> None:
+    if t.religion and not CHRISTIAN.search(t.religion) and MUSLIM.search(t.religion):
+        p.avoid_tags += ["catholic", "protestant"]
+
+
+def _clans_and_layers(p: Profile, t: Told) -> None:
+    """The family name of a clan (the one the ethnicity names, else one of the state's `clans`), of a village or of a
+    merchant house, an alias, and the layers the state's profile gives by share, birth year, sex and religion."""
+    st, rng = t.st, t.rng
+    clans = st.get("clans")
+    if clans:
+        named = next((c for zh, c in t.clans.items() if t.ethnicity and zh in t.ethnicity), None)
+        p.family_layer = named or clans[int(rng.integers(len(clans)))]
+        if rng.random() < st.get("clan_given_share", 0):
+            p.layer = p.family_layer
+    if st.get("village_share") and rng.random() < st["village_share"]:
+        p.family_layer = "sun_village"
+        if rng.random() < 0.5:
+            p.layer = "sun_village"
+    if st.get("merchant_share") and rng.random() < st["merchant_share"]:
+        p.family_layer = "merchant"
+    if st.get("alias_share") and rng.random() < st["alias_share"]:
+        p.layer, p.form = "alias", "single"
+    for row in st.get("layers") or []:
+        if "born" in row and not row["born"][0] <= t.born <= row["born"][1]:
+            continue
+        if "sex" in row and row["sex"] != t.sex:
+            continue
+        if "religion" in row and not (t.religion and re.search(row["religion"], t.religion)):
+            continue
+        if "religion" not in row and t.religion is not None and row.get("any_religion") is not True:
+            continue  # a row with no religion is for people whose religion is not known (no card)
+        if rng.random() < row["share"]:
+            p.layer = row["layer"]
+            break
+
+
+# The customs of naming a language's row may name (world/names/languages.yaml person.rules), M315: which language
+# follows which is said there, so no rule asks what language it is given.
+RULES = {"state_layer": _state_layer, "dialect_layers": _dialect_layers, "house_name": _house_name, "double_surname": _double_surname,
+         "muslims_take_no_christian_name": _muslims_take_no_christian_name, "clans_and_layers": _clans_and_layers}
 
 
 def _choice(rng: np.random.Generator, shares: dict[str, float]) -> str:
@@ -141,59 +237,46 @@ def build_profile(namer: Namer, rng: np.random.Generator, state: str, sex: str =
         rule = next((r for r in prof_all.get("ethnicities") or [] if re.search(r["match"], ethnicity)), {})
         lang = rule.get("lang") or lang
     if not lang:
-        lang = _choice(rng, st.get("langs") or {"zh": 1})
-    form = rule.get("form") or (st.get("form") if lang == "pli" else None) or {"zh": "chinese", "ja": "japanese", "art-x-kasiri": "patronymic", "pli": "monastic"}.get(lang, "plain")
+        if not st.get("langs"):
+            raise ValueError(f"world/names/profiles.yaml: {where or state} has no langs: the languages its people are named in, by share")
+        lang = _choice(rng, st["langs"])
+    person = languages.row(lang)["person"]
+    form = rule.get("form") or (st.get("form") if person.get("state_form") else None) or person["form"]
     tags = list((st.get("tags") or {}).get(lang, [])) + list(rule.get("tags") or [])
     for pat, add in ((prof_all.get("tags_by") or {}).get(lang) or {}).items():
         if ethnicity and re.search(pat, ethnicity):
             tags += add
     p = Profile(state=state, lang=lang, sex=sex, born=born, tags=tags, form=form,
                 layer=rule.get("given_layer"), family_layer=rule.get("family_layer"), avoid_tags=list(st.get("avoid_tags") or []))
-    if religion and re.search(r"新教|天主教|基督|东正|教会", religion):
-        p.avoid_tags.append("islamic")  # a Christian Kasiri or Haydari takes no Islamic name
-    elif religion and re.search(r"伊斯兰|穆斯林", religion) and lang == "art-x-ranova":
-        p.avoid_tags += ["catholic", "protestant"]
-    if lang == "zh" and (st.get("zh_heng") and not ethnicity or rule.get("family_layer") == "heng"):
-        p.layer, p.family_layer, p.tags = "heng", "heng", p.tags + ["heng"]
-    elif lang == "zh" and st.get("diaspora") and (rule.get("diaspora") or ethnicity is None):
-        dialect = st["diaspora"][int(rng.integers(len(st["diaspora"])))]
-        p.family_layer = dialect
-        if rng.random() < (0.8 if born < 1985 else 0.35):
-            p.layer = dialect
-    elif lang == "art-x-vanian" and st.get("haydar"):
-        p.layer, p.family_layer = "haydar", "haydar"
-    elif lang == "art-x-kasiri" and rng.random() < 0.35:
-        p.form = "plain"  # a coastal house or clan name instead of the father's name
-    elif lang == "es":
-        p.form = "double" if state not in ("country:US", "div_x2z14w") or rng.random() < 0.3 else "plain"
-    if lang == "art-x-ranova":
-        clans = st.get("clans")
-        if clans:
-            named = next((c for zh, c in CLANS.items() if ethnicity and zh in ethnicity), None)
-            p.family_layer = named or clans[int(rng.integers(len(clans)))]
-            if rng.random() < st.get("clan_given_share", 0):
-                p.layer = p.family_layer
-        if st.get("village_share") and rng.random() < st["village_share"]:
-            p.family_layer = "sun_village"
-            if rng.random() < 0.5:
-                p.layer = "sun_village"
-        if st.get("merchant_share") and rng.random() < st["merchant_share"]:
-            p.family_layer = "merchant"
-        if st.get("alias_share") and rng.random() < st["alias_share"]:
-            p.layer, p.form = "alias", "single"
-        for row in st.get("layers") or []:
-            if "born" in row and not row["born"][0] <= born <= row["born"][1]:
-                continue
-            if "sex" in row and row["sex"] != sex:
-                continue
-            if "religion" in row and not (religion and re.search(row["religion"], religion)):
-                continue
-            if "religion" not in row and religion is not None and row.get("any_religion") is not True:
-                continue  # a row with no religion is for people whose religion is not known (no card)
-            if rng.random() < row["share"]:
-                p.layer = row["layer"]
-                break
+    if religion and CHRISTIAN.search(religion):
+        p.avoid_tags.append("islamic")  # a Christian of any people takes no Islamic name
+    # the customs of the language, in the order its row gives them (world/names/languages.yaml person.rules)
+    told = Told(state=state, st=st, rule=rule, ethnicity=ethnicity, religion=religion, sex=sex, born=born, rng=rng,
+                person=person, clans=prof_all.get("clans") or {})
+    for name in person["rules"]:
+        if RULES[name](p, told):
+            break  # the rule settled the name
     return p
+
+
+def trait_errors(profiles: Path = PROFILES) -> list[str]:
+    """What a state's profile says of its own custom is written as such (build.py --check, atlas/traits.py)."""
+    doc = (yaml.safe_load(open(profiles, encoding="utf-8")) or {}) if profiles.exists() else {}
+    out = []
+    for sid, st in (doc.get("states") or {}).items():
+        st = st or {}
+        if not (isinstance(st.get("langs"), dict) and st["langs"]):
+            out.append(f"world/names/profiles.yaml: {sid}: no langs: the languages its people are named in, by share")
+        share = st.get("double_surname")
+        if share is not None and not (isinstance(share, (int, float)) and not isinstance(share, bool) and 0 <= share <= 1):
+            out.append(f"world/names/profiles.yaml: {sid}: double_surname is the share of its Spanish names that have two surnames (0 to 1)")
+        if share is None and set(languages.with_rule("double_surname")) & set(st.get("langs") or {}):
+            out.append(f"world/names/profiles.yaml: {sid}: names people in a language of two surnames and does not state double_surname (the "
+                       f"share of those names with two surnames: 1 where they all have)")
+    clans = doc.get("clans")
+    if not (isinstance(clans, dict) and all(isinstance(k, str) and isinstance(v, str) for k, v in clans.items())):
+        out.append("world/names/profiles.yaml: clans maps a clan an ethnicity names to the layer of its family names")
+    return out
 
 
 def profile_errors(namer: Namer, states_with_people: set[str]) -> list[str]:
@@ -222,12 +305,15 @@ def profile_errors(namer: Namer, states_with_people: set[str]) -> list[str]:
         for lang, ts in (st.get("tags") or {}).items():
             if bad := set(ts) - namer.tags.get(lang, set()):
                 out.append(f"{sid}: tags {sorted(bad)} are not in the {lang} pools")
-        for row in st.get("layers") or []:
-            if ("art-x-ranova", row["layer"]) not in layers:
-                out.append(f"{sid}: art-x-ranova has no layer {row['layer']}")
-        for c in st.get("clans") or []:
-            if ("art-x-ranova", c) not in layers:
-                out.append(f"{sid}: art-x-ranova has no layer {c}")
+        for layered in languages.with_rule("clans_and_layers"):  # the languages whose names come in layers by region and clan
+            for lay in [row["layer"] for row in st.get("layers") or []] + list(st.get("clans") or []):
+                if (layered, lay) not in layers:
+                    out.append(f"{sid}: {layered} has no layer {lay}")
+        for lang, own in (st.get("state_layer") or {}).items():
+            if not (isinstance(own, dict) and set(own) <= {"layer", "tags", "uncarded"} and (lang, own.get("layer")) in layers):
+                out.append(f"{sid}: state_layer.{lang} gives a layer of the {lang} pools (layer), and may give tags and uncarded: true")
+            elif "state_layer" not in languages.row(lang)["person"]["rules"]:
+                out.append(f"{sid}: state_layer.{lang}, and {lang} is not named by that rule (world/names/languages.yaml person.rules)")
         for d in st.get("diaspora") or []:
             if ("zh", d) not in layers:
                 out.append(f"{sid}: zh has no layer {d}")

@@ -155,6 +155,10 @@
     {
       "pattern": "JSON\\.parse\\(\\s*JSON\\.stringify\\(|\\bstructuredClone\\(",
       "why": "a card copied through JSON or structuredClone leaves its type, and its sealed fields with it; read through src/lib/read"
+    },
+    {
+      "pattern": "[\"'`](?:div|nat|rte|poi|bld|pty|org|per|mil|cfl|ord)_[0-9a-hjkmnp-tv-z]{6}[\"'`]|[\"'`]country:|startsWith\\(\\s*[\"'`](?:bloc|intl):",
+      "why": "no code names a card or tells a state by its id (M315, docs/engineering.md 原则 6): what a state does differently is a trait on its record, read through src/lib/read/region.ts (offMap, regionOf, roadClass, unitWords). pipeline/atlas/codecheck.py holds all of src/, scripts/ and pipeline/ to this with the names of every state as well (build.py --check); this pattern is the part that needs no data"
     }
   ],
   "shapes": {

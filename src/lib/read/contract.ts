@@ -2,7 +2,7 @@ import { CHARGES } from "../charges";
 import { GLYPHS } from "../glyphs";
 import { linkPattern } from "../people";
 import { EXPLORE_GROUP, EXPLORE_TYPES, KINDS, TYPE_PICTURES } from "../schema/tables.gen";
-import { FLAG_CHARGE_VALUES, GLYPH_VALUES, type AtlasData, type Entity, type EntityKind, type Lang } from "../types";
+import { FLAG_CHARGE_VALUES, GLYPH_VALUES, FLAG_DESIGN_VALUES, type AtlasData, type Entity, type EntityKind, type Lang } from "../types";
 import type { DateValue, MarkType } from "./index";
 import * as layer from "./index";
 import { raw } from "./raw";
@@ -79,6 +79,31 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
     },
   });
   const all = Object.values(data.entities);
+  // the regions (M315): each has a root card, a name for its land and states that are cards; a shared land lists its
+  // states once; the explore panel's road groups are those the road systems name
+  const roadKeys = new Set<string>();
+  try {
+    for (const g of L.roadClasses()) {
+      if (!g.heading.zh.trim() || !g.heading.en.trim()) bad.push(`road class ${g.key}: no heading`);
+      roadKeys.add(g.key);
+    }
+    const held = new Map<string, string>();
+    for (const region of L.regionsOf(data)) {
+      if (!data.entities[region.id]) bad.push(`region ${region.key}: its root ${region.id} is no card`);
+      for (const lang of LANGS) if (!L.landName(region, lang)?.trim()) bad.push(`region ${region.key}: its land has no name (${lang})`);
+      if (!region.states.length) bad.push(`region ${region.key}: no state holds land in it`);
+      for (const id of region.states) {
+        const s = data.entities[id];
+        if (!s || !L.isA(s, "division", "country", "dependency") || L.holdsNoLand(s) || L.offMap(s)) bad.push(`region ${region.key}: its state ${id} is no state or territory that holds land on the map`);
+        if (held.has(id)) bad.push(`${id}: holds land in two regions (${held.get(id)}, ${region.key})`);
+        held.set(id, region.key);
+      }
+      if (L.isShared(region) && region.states.includes(region.id)) bad.push(`region ${region.key}: shared, and rooted on one of its own states`);
+    }
+    if (L.sharedLands(data).some((x) => x.states.length !== x.region.states.length)) bad.push("a shared land does not list every one of its states");
+  } catch (err) {
+    bad.push(`regions: ${err instanceof Error ? err.message : String(err)}`);
+  }
   /** Runs a reader; a reader that throws has met a card the build should not have let through. */
   const attempt = <T>(e: Entity, what: string, run: () => T): T | undefined => {
     try {
@@ -123,18 +148,24 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
     const state = attempt(e, "stateOf", () => L.stateOf(data, e));
     if (state && !L.isA(state, "division", "country", "dependency")) bad.push(`${e.id}: its state ${state.id} is no state or territory`);
     if (stated(e.kind)) attempt(e, "ownState", () => L.ownState(data, e));
+    // a state-level body on the map that holds land lies in a region; what lies in nothing on the map lies in none
+    const region = attempt(e, "regionOf", () => L.regionOf(data, e));
+    if (state === e && !L.offMap(e) && !L.holdsNoLand(e) && !region) bad.push(`${e.id}: a state or territory on the map that is in no region`);
+    if (L.offMap(e) && region) bad.push(`${e.id}: a state that is off the map, and in region ${region.key}`);
     if (stateless(e.kind) && state) bad.push(`${e.id}: a ${e.kind} belongs to no one state, but has ${state.id}`);
     if (e.kind === "order") attempt(e, "issuerOf", () => L.issuerOf(data, e));
     attempt(e, "seatOf", () => L.seatOf(data, e));
     // a card across several states: two or more that hold land, and no one state
     const across = attempt(e, "spansOf", () => L.spansOf(data, e)) ?? [];
-    if (across.length === 1 || across.some((s) => L.holdsNoLand(s) || L.isRegistryCountry(s))) bad.push(`${e.id}: spans what is not two or more states that hold land`);
+    if (across.length === 1 || across.some((s) => L.holdsNoLand(s) || L.offMap(s))) bad.push(`${e.id}: spans what is not two or more states that hold land`);
     if (across.length && state) bad.push(`${e.id}: spans several states and has one state too`);
     if (across.length) for (const lang of LANGS) if (!L.acrossLabel(across, lang).trim()) bad.push(`${e.id}: nothing written for the states it crosses`);
     const where = attempt(e, "whereOf", () => L.whereOf(data, e));
     if (e.kind === "route") {
       if (!where) bad.push(`${e.id}: a route that lies in nothing and across nothing`);
-      L.onIsland(e);
+      // a road is of a class its state's road system names, with a heading that is one of the explore panel's
+      const road = attempt(e, "roadClass", () => L.roadClass(data, e));
+      if (road && (!road.zh.trim() || !road.en.trim() || !roadKeys.has(road.key))) bad.push(`${e.id}: its road class ${road.key} has no name, or is no group of the explore panel`);
       if (SENTENCED.has(e.network) && e.stats.length_km === undefined) bad.push(`${e.id}: a street or road without its length`);
     }
     attempt(e, "lineage", () => {
@@ -165,9 +196,21 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
 
     // the name of its type, and the line over its name
     for (const lang of LANGS) {
-      if (attempt(e, `typeName (${lang})`, () => L.typeName(e, lang).trim()) === "") bad.push(`${e.id}: typeName (${lang}) is empty`);
+      if (attempt(e, `typeName (${lang})`, () => L.typeName(data, e, lang).trim()) === "") bad.push(`${e.id}: typeName (${lang}) is empty`);
       if (!L.displayName(e, lang).trim() || !L.shortName(e, lang).trim() || !L.otherName(e, lang).trim()) bad.push(`${e.id}: a name is empty (${lang})`);
-      if (attempt(e, `headLine (${lang})`, () => L.headLine(e, lang).trim()) === "") bad.push(`${e.id}: headLine (${lang}) is empty`);
+      if (attempt(e, `headLine (${lang})`, () => L.headLine(data, e, lang).trim()) === "") bad.push(`${e.id}: headLine (${lang}) is empty`);
+      // a party of first-level units has their word for each thing of theirs; a party of a state has none
+      if (e.kind === "party")
+        for (const what of ["seats", "leaders", "self_rule", "parliaments", "counted"] as const) {
+          const w = attempt(e, `partyUnitWords ${what} (${lang})`, () => L.partyUnitWords(data, e, what, lang));
+          if (w !== undefined && !w.trim()) bad.push(`${e.id}: partyUnitWords ${what} (${lang}) is empty`);
+        }
+      if (L.isA(e, "place", "station") && attempt(e, `stationService (${lang})`, () => L.stationService(e, lang).trim()) === "") bad.push(`${e.id}: stationService (${lang}) is empty`);
+      // a first-level unit has a word for its capital and its emblems; one that is a state-level body of its own
+      // (its own state) for its election, seats, self-rule, leaders and parliament too
+      if (L.isA(e, "division", "dependency"))
+        for (const what of ["name", "capital", "emblems", ...(state === e ? (["election", "seats", "self_rule", "leaders", "parliaments", "counted"] as const) : [])] as const)
+          if (attempt(e, `unitWords ${what} (${lang})`, () => L.unitWords(e, what, lang).trim()) === "") bad.push(`${e.id}: unitWords ${what} (${lang}) is empty`);
     }
 
     // honours (M314): the sentence the build wrote of each record links its order where the order's name stands,
@@ -180,6 +223,9 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
           if (h.detail && !/^[（(].+[）)]$/.test(h.detail[lang])) bad.push(`${e.id}: honours[${i}].detail (${lang}) is not the brackets`);
         }
         if (h.order && data.entities[h.order]?.kind !== "order") bad.push(`${e.id}: honours[${i}] names ${h.order}, which is no order`);
+        // the record behind the sentence is on the card whole: an honour is of an order or has its own name
+        if (!h.order === !h.name) bad.push(`${e.id}: honours[${i}] names an order or, having none, the honour (one of the two)`);
+        for (const key of ["name", "inscription", "manner", "note"] as const) if (h[key] && LANGS.some((lang) => !h[key]?.[lang]?.trim())) bad.push(`${e.id}: honours[${i}].${key} is not written in both languages`);
       }
     }
     if (e.kind === "order") {
@@ -249,7 +295,8 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
 
   // a card drawn with another flag (the design sheet) keeps everything else
   const flagged = all.find(L.hasFlag);
-  if (flagged && L.flagOf(L.withFlag(flagged, "china")) !== "china") bad.push("withFlag does not give the card the flag");
+  const another = FLAG_DESIGN_VALUES[0]; // any drawn design
+  if (flagged && L.flagOf(L.withFlag(flagged, another)) !== another) bad.push("withFlag does not give the card the flag");
   if (!COLOUR.test(L.ATLAS_COLOR)) bad.push("the atlas's own colour is not #RRGGBB");
 
   // every heading of the explore panel's lists by type

@@ -8,8 +8,14 @@
    "$type": "id:division"
   },
   "capital_name?": {
-   "$doc": "The names of a capital that is not on the map (China's, the United States').",
+   "$doc": "The names of a capital that is not on the map: that of a state that is itself not on it (`off_map`).",
    "$type": "text"
+  },
+  "off_map?": {
+   "$doc": "A state that is not drawn on the map (M315; before it the code told one by the `country:` of its id): a country of the world as it is. The fact has one home, the file it is written in (world/registry/countries.yaml, the registry of such states); the build writes this key on its card and a source may not. Only its territories are on the map, and each of them is a state-level body of its own (a card there belongs to the territory); it keeps its ISO 3166-1 code and names its capital in `capital_name`. Readers: World.off_map (pipeline), offMap (src/lib/read/region.ts).",
+   "$sealed": "offMap",
+   "$type": {"$const": true},
+   "$source": "built"
   },
   "climate_notes?": {
    "$doc": "An overview of the climate across its land.",
@@ -29,7 +35,7 @@
   },
   "plates?": "@Plates",
   "member_nations?": {
-   "$doc": "A bloc: its member states; a country of the registry: the states it backs.",
+   "$doc": "A bloc: its member states; a state that is not on the map (`off_map`): the states that name it among their backers.",
    "$type": "id:division[]"
   }
  },

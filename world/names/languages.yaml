@@ -1,0 +1,156 @@
+# What each language of the atlas calls the things the build names, and how it puts a name together (M315; before it
+# these were tables and branches in pipeline/atlas/city.py, streets.py and naming.py, one line per language). Read by
+# pipeline/atlas/languages.py; `python pipeline/build.py --check` fails when a language has no row or a row lacks a key.
+#
+# Every language a card may be named in (schema/enums.json name_lang) and every language of a name pool
+# (world/names/pools) has a row, and every row states every key. `null` is a statement: the language has no such
+# word, and what the build names bears no name in it (a railway station in a language with `station: null`). To give
+# a language its word, write it here; nothing else changes.
+#
+#   station, freight_station   a railway station and a freight yard named after a place: "{}" is the place's name
+#   metro_line                 a metro line: the system's name, then the line's number
+#   city_endings               what is dropped from a city's name where a station is named after it (市, City), the
+#                              longest first; a region adds its own (the generator's city_endings: the name of the
+#                              land its cities carry)
+#   street                     how a street's name is put together from its stem and its word for street:
+#                              stem_first "{stem} {word}", word_first "{word} {stem}", compound (one word; a stem of
+#                              several words is hyphenated and the word capitalised). zh and en are written by their
+#                              own rule (the number of a numbered street stands inside the name)
+#   person.form                how a person's name is put together (atlas/naming.py Namer.compose): family_first, japanese,
+#                              patronymic, monastic, plain (family_first: the family name first and no dot, as Chinese names are written). state_form: true where a state's profile may say otherwise
+#   person.rules               the customs of naming that apply, in order (atlas/naming.py RULES), each reading what
+#                              the state's profile says of it (world/names/profiles.yaml)
+#   person.spelling            the rule that writes a name from its English form in the language's own letters
+#                              (pipeline/tools/rename.py SPELLINGS)
+#   zh_spelling           the rule that spells its words in Chinese (atlas/translit.py SPELLERS); a pool entry of
+#                              such a language has the spelling its rule gives
+languages:
+  zh:
+    station: "{}站"
+    freight_station: "{}货运站"
+    metro_line: "{}{}号线"
+    city_endings: [原住民自治区, 自由贸易区, 金融特区, 公社, 市]
+    street: own
+    person: {form: family_first, rules: [state_layer, dialect_layers], spelling: null}
+    zh_spelling: null
+  en:
+    station: "{} Station"
+    freight_station: "{} Freight Yard"
+    metro_line: "{} Line {}"
+    city_endings: [" Indigenous Autonomous Region", " Free Trade Zone", " Financial Zone", " Commune", " City"]
+    street: own
+    person: {form: plain, rules: [], spelling: null}
+    zh_spelling: null
+  art-x-viking:
+    station: "Bahnhof {}"
+    freight_station: "Güterbahnhof {}"
+    metro_line: "{} Linie {}"
+    city_endings: []
+    street: compound
+    person: {form: plain, rules: [], spelling: null}
+    zh_spelling: null
+  art-x-buckham:
+    station: "Stazione di {}"
+    freight_station: "Scalo merci di {}"
+    metro_line: "{} Linea {}"
+    city_endings: []
+    street: word_first
+    person: {form: plain, rules: [], spelling: null}
+    zh_spelling: null
+  art-x-tavrunaq:
+    station: "{} Sukkaniq"
+    freight_station: "{} Usirvik"
+    metro_line: "{} Ingiut {}"
+    city_endings: []
+    street: stem_first
+    person: {form: plain, rules: [], spelling: null}
+    zh_spelling: null
+  art-x-ivuran:
+    station: "Taluvan {}"
+    freight_station: "Lumataluvan {}"
+    metro_line: "{} Lorai {}"
+    city_endings: []
+    street: word_first
+    person: {form: plain, rules: [], spelling: null}
+    zh_spelling: null
+  es:
+    station: "Estación {}"
+    freight_station: "Estación de carga {}"
+    metro_line: "{} Línea {}"
+    city_endings: []
+    street: word_first
+    person: {form: plain, rules: [double_surname], spelling: null}
+    zh_spelling: null
+  art-x-ranova:
+    station: null
+    freight_station: null
+    metro_line: null
+    city_endings: []
+    street: null
+    person: {form: plain, rules: [muslims_take_no_christian_name, clans_and_layers], spelling: null}
+    zh_spelling: syllabic
+  art-x-kasiri:
+    station: null
+    freight_station: null
+    metro_line: null
+    city_endings: []
+    street: null
+    person: {form: patronymic, rules: [house_name], house_name_share: 0.35, spelling: null}
+    zh_spelling: null
+  art-x-vanian:
+    station: null
+    freight_station: null
+    metro_line: null
+    city_endings: []
+    street: null
+    person: {form: plain, rules: [state_layer], spelling: south_slavic_latin}
+    zh_spelling: null
+  art-x-arshaveti:
+    station: null
+    freight_station: null
+    metro_line: null
+    city_endings: []
+    street: null
+    person: {form: plain, rules: [], spelling: null}
+    zh_spelling: null
+  art-x-halvic:
+    station: null
+    freight_station: null
+    metro_line: null
+    city_endings: []
+    street: null
+    person: {form: plain, rules: [], spelling: null}
+    zh_spelling: null
+  art-x-meersk:
+    station: null
+    freight_station: null
+    metro_line: null
+    city_endings: []
+    street: null
+    person: {form: plain, rules: [], spelling: null}
+    zh_spelling: null
+  # the languages only people are named in (no card bears a name in them)
+  ja:
+    station: null
+    freight_station: null
+    metro_line: null
+    city_endings: []
+    street: null
+    person: {form: japanese, rules: [], spelling: null}
+    zh_spelling: null
+  pli:
+    station: null
+    freight_station: null
+    metro_line: null
+    city_endings: []
+    street: null
+    person: {form: monastic, state_form: true, rules: [], spelling: null}
+    zh_spelling: null
+  foreign:
+    station: null
+    freight_station: null
+    metro_line: null
+    city_endings: []
+    street: null
+    person: {form: plain, rules: [], spelling: null}
+    zh_spelling: null

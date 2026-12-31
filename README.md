@@ -337,7 +337,8 @@ read two ways in two places:
 | A person's line and place in a list | `personPost`, `personPostSince`, `headLine`, `personRank`, `personSeats` (`person.ts`) | The line is their own first post (M311); the place is by the seat they are filed under (`subtype`, in the order of the person card's types, `schema/enums.json` `person_role`) |
 | A person's party | `partyOf` (`person.ts`) | The first of the parties their card says are theirs (`member_of`, M314); their colour is that party's. One with none of them says why on the card: `independent`, or `other_party` (theirs has no card). The party line is words (it links parties they left or may not join too) and is never read for it |
 | The line under a name in search | `resultLine` (`line.ts`) | A person: their state and post ("加州 · 州长"); anything else: where it lies, or for a card that lies in nothing what it is |
-| What a territory calls its emblems | `emblemsAs` (`line.ts`) | A city's are the city's (市花); a territory or province says in its record (`emblems_as`: 区, 州, 省) |
+| What a territory calls its emblems | `emblemsAs` (`line.ts`) | A city's are the city's (市花); a territory or province calls them as its kind of unit does (`unit_type`: 区, 州, 省) |
+| What a state or region does differently | `offMap`, `regionOf` / `regionsOf`, `sharedLands`, `isShared`, `landName`, `roadClass` / `roadClasses`, `unitWords`, `partyUnitWords`, `stationService` (`region.ts`) | A state's traits are data (M315): whether it is drawn on the map (`off_map`, written by the build for the states of `world/registry/countries.yaml`), what it calls the classes of its roads (`road_system`), what kind a first-level unit is and what it calls its capital, election and seats (`unit_type`), what a station serves (`serves`), and the regions with the name of their land and their states (`manifest.json` `regions`). No code tells a state by its id, its name in any language or its code: `pipeline/atlas/codecheck.py` fails `build.py --check` when it does (exceptions are registered by exact line or count in `scripts/state-names.json`) |
 | Names | `displayName`, `shortName`, `otherName`, `typeName`, `typeHeading` (`names.ts`) | A type's name comes from the kind's enumeration in `schema/enums.json` (generated tables); a list's heading is the same row's plural |
 | Kind and type | `isA`, `typeOf`, `extentOf` (`kind.ts`) | `Entity` is a union by `kind`; a component narrows to a kind before reading that kind's fields |
 | Who a card seats | `seatedPeople` (`seats.ts`), drawn by `seatRow` / `PersonName` (`components/Seat.tsx`) | By the seats the kind's definition lists; a holder links to their card exactly when they have one |
@@ -345,7 +346,7 @@ read two ways in two places:
 
 **Components never read the fields behind a reader; they import the reader.** The sealed fields (`ancestors`,
 `parent`, `in`, `state`, `spans`, `based`, `ward`, `short_names`, `color`, `post`, `roles`, `portrait`,
-`portrait_thumb`, `image`, `logo`, `logo_mark`, `flag`, `emblem_of`, `emblems_as`) are the fields marked `$sealed` in
+`portrait_thumb`, `image`, `logo`, `logo_mark`, `flag`, `emblem_of`, `unit_type`, `road_system`, `off_map`) are the fields marked `$sealed` in
 the kinds' definitions (`schema/kinds/`); the generator leaves them out of the card types the rest of the site sees, so
 reading one elsewhere does not compile. To give another field one reader: mark it `$sealed` in its kind's definition,
 run `npm run gen`, write the reader in `src/lib/read/`. A reader does not guess: what the build guarantees (a state

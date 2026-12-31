@@ -29,10 +29,23 @@
   "closed": "A stretch closed to traffic.",
   "unlimited": "A road with no speed limit."
  },
+ "when": [
+  {
+   "if": {
+    "network": [
+     "intercity_rail",
+     "freight_rail"
+    ]
+   },
+   "require": [
+    "service"
+   ]
+  }
+ ],
  "fields": {
   "network": "#network",
   "class": "#route_class",
-  "source?": "str",
+  "source": "str",
   "notes?": "text",
   "bbox": "@BBox",
   "center": "@LngLat",

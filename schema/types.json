@@ -543,10 +543,26 @@
   "scope": "#record_scope"
  },
  "Honour": {
-  "$doc": "An honour on its holder's card (M314): the facts of the record and the sentence the build wrote of it (atlas/orders.py `written`). The record's words (name, inscription, manner, note) are in the sentence, not carried twice.",
+  "$doc": "An honour on its holder's card (M314): the record whole, as its source states it (the order or the honour's name, grade, years, inscription, manner, note), and the sentence the build wrote of it (atlas/orders.py `written`: `title`, `detail`). What the site shows is the sentence; the record is the facts behind it (M315: the record's words were left off the card for a size limit the user lifted, and are back).",
   "order?": {
    "$doc": "The order's card. A decoration of the holder's own state always has one.",
    "$type": "id:order"
+  },
+  "name?": {
+   "$doc": "The honour's name, where it has no card: a learned society's prize, a foreign medal the atlas has not drawn.",
+   "$type": "text"
+  },
+  "inscription?": {
+   "$doc": "The words the award bears, for an order whose every award has its own (inscribed: true).",
+   "$type": "text"
+  },
+  "manner?": {
+   "$doc": "How it was conferred, written before the years: 集体授予 / unit award.",
+   "$type": "text"
+  },
+  "note?": {
+   "$doc": "What it was for, written after the years.",
+   "$type": "text"
   },
   "grade?": {
    "$doc": "The grade held: a `key` of the order's grades.",
@@ -796,6 +812,10 @@
    "$source": "@HonourRecord[]"
   },
   "ranks?": "text[]",
+  "enlisted_ranks?": {
+   "$doc": "The enlisted grades its senior enlisted advisers bear (M315), beside `ranks`, the officers' ladder: a person whose record says rank_standing: enlisted bears one of them (atlas/military.py rank_errors).",
+   "$type": "text[]"
+  },
   "uniform?": {
    "zh": "str",
    "en": "str",
@@ -824,6 +844,10 @@
   "language?": "text",
   "religion?": "text",
   "rank?": "text",
+  "rank_standing?": {
+   "$doc": "Their rank is no rung of the officers' ladder of their state (M315): honorary, former, or an enlisted grade. The build's rank check reads it (atlas/military.py rank_errors) in place of the rank's words.",
+   "$type": "#rank_standing"
+  },
   "clergy?": "text",
   "titles?": "text[]",
   "posts?": {

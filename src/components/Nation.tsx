@@ -46,7 +46,7 @@ import type {
 } from "../lib/types";
 import { useAtlas } from "../store";
 import { PersonName, seatRow } from "./Seat";
-import { accentColor, emblemsAs, extentOf, formatDate, formatPopulation, formatQuantity, hasFlag, isA, isRegistryCountry, stateOf } from "../lib/read";
+import { accentColor, emblemsAs, extentOf, formatDate, formatPopulation, formatQuantity, hasFlag, isA, landName, offMap, regionOf, regionsOf, stateOf } from "../lib/read";
 
 /** A card that carries a state's facts (`nation`, `government`, `capital`, `economy` …): a division, or a bloc that is a
  * union of states (M278). */
@@ -174,8 +174,8 @@ function IdentitySection({
   return (
     <Section>
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
-        {/* a country stands outside the islands' blocs, not neutral among them */}
-        {(facts.bloc || (entity.kind !== "bloc" && !isRegistryCountry(entity))) && (
+        {/* a state that is off the map stands outside the islands' blocs, not neutral among them */}
+        {(facts.bloc || (entity.kind !== "bloc" && !offMap(entity))) && (
           <BlocBadge data={data} facts={facts} lang={lang} />
         )}
         {facts.ideology.map((i) => (
@@ -1462,7 +1462,8 @@ function organizationGroups(
   ];
 }
 
-/** Countries: the island nations they back, grouped by bloc. */
+/** A state that others name among their backers: the nations it backs, land by land (the island each is on), grouped
+ * by bloc. */
 export function BackedSection({
   data,
   entity,
@@ -1472,17 +1473,22 @@ export function BackedSection({
   entity: CardOf<"division">;
   lang: Lang;
 }) {
-  const ids = isRegistryCountry(entity) ? (entity.member_nations ?? []) : [];
+  const ids = entity.member_nations ?? [];
   if (!ids.length) return null;
-  const byBloc = new Map<string, string[]>();
-  for (const id of ids) {
-    const backed = data.entities[id];
-    const b = (isStateCard(backed) ? backed.nation?.bloc : undefined) ?? "";
-    byBloc.set(b, [...(byBloc.get(b) ?? []), id]);
-  }
-  return (
-    <Section title={t("backedNations", lang)}>
-      <p className="mb-2.5 text-[12px] text-faint">{t("backedNote", lang)}</p>
+  // by the land each backed nation is on, in the regions' order, then by its bloc
+  const lands = regionsOf(data)
+    .map((region) => ({ region, ids: ids.filter((id) => data.entities[id] && regionOf(data, data.entities[id]) === region) }))
+    .filter((x) => x.ids.length);
+  return lands.map(({ region, ids }, i) => {
+    const byBloc = new Map<string, string[]>();
+    for (const id of ids) {
+      const backed = data.entities[id];
+      const b = (isStateCard(backed) ? backed.nation?.bloc : undefined) ?? "";
+      byBloc.set(b, [...(byBloc.get(b) ?? []), id]);
+    }
+    return (
+    <Section key={region.key} title={t("backedNations", lang).replace("{land}", landName(region, lang))}>
+      {i === 0 && <p className="mb-2.5 text-[12px] text-faint">{t("backedNote", lang)}</p>}
       {[...byBloc].map(([b, list]) => {
         const bloc = data.entities[b];
         return (
@@ -1505,5 +1511,6 @@ export function BackedSection({
         );
       })}
     </Section>
-  );
+    );
+  });
 }

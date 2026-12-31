@@ -42,6 +42,37 @@ SIZE = {
 }
 
 
+def unit_words(home: dict, pid: str) -> dict[str, dict]:
+    """What a party's templates call the bodies of the first-level unit it is a party of: {unit, local} → {zh, en},
+    from the unit's kind (schema/enums.json unit_type words `adjective`, `local_party`). A template that asks for a
+    word its home has none of is an error naming the party and the word."""
+    words = (schema.names("unit_type").get(home.get("unit_type")) or {}).get("words") or {}
+
+    class Asked(dict):
+        def __missing__(self, key):
+            raise ValueError(f"{pid}: its party type's template names the {key} of its home, and {home.get('id')} "
+                             f"({home.get('unit_type') or home.get('subtype')}) has no such word (schema/enums.json unit_type words)")
+    return Asked({k: words[w] for k, w in (("unit", "adjective"), ("local", "local_party")) if w in words})
+
+
+def worded(template, home: dict, pid: str):
+    """A template with the words of the party's home in place of its braces ({unit}委员会 → 州委员会), in both
+    languages; a template with no braces is given back as it is."""
+    asked = unit_words(home, pid)
+
+    def fill(o, lang=None):
+        if isinstance(o, dict) and set(o) >= {"zh", "en"} and all(isinstance(o[l], str) for l in ("zh", "en")):
+            return {**o, **{l: fill(o[l], l) for l in ("zh", "en")}}
+        if isinstance(o, dict):
+            return {k: fill(v, lang) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return type(o)(fill(v, lang) for v in o)
+        if isinstance(o, str) and lang and "{" in o:
+            return o.format_map({k: asked[k][lang] for k in ("unit", "local") if "{" + k + "}" in o})
+        return o
+    return fill(template)
+
+
 def _O(key, zh, en, size, term, chosen, meets, head=None):
     return {"key": key, "names": L(zh, en), "size": size, "term": term, "chosen": chosen, "meets": meets, "head": head}
 
@@ -97,10 +128,12 @@ PARTY_ORGANS = {
         _O("executive", "联合主席团", "Co-Chairs' Board", "small", 2, C("由党员大会选举，男女各半", "Elected by the Members' Assembly, half women"), C("每周一次", "Weekly"), "leader"),
         _O("tribunal", "调解委员会", "Mediation Panel", "tribunal", 2, C("由党员大会抽签产生", "Drawn by lot at the Members' Assembly"), C("按需召开", "As needed")),
     ],
-    "us": [
-        _O("congress", "全国代表大会", "National Convention", "congress", 4, C("由各县党部的初选选出", "Chosen in the county parties' primaries"), EVERY(4)),
-        _O("committee", "州委员会", "State Committee", "council", 4, C("由各县党部选举", "Elected by the county parties"), C("每季度一次", "Quarterly"), "leader"),
-        _O("executive", "执行委员会", "Executive Committee", "executive", 2, C("由州委员会选举", "Elected by the State Committee"), C("每月一次", "Monthly"), "leader"),
+    # a party of a convention and a committee, in a first-level unit: the unit's own words stand where the braces are
+    # (unit_words: its kind's `adjective` and `local_party`, schema/enums.json unit_type), M315
+    "convention": [
+        _O("congress", "全国代表大会", "National Convention", "congress", 4, C("由各{local}的初选选出", "Chosen in the {local}' primaries"), EVERY(4)),
+        _O("committee", "{unit}委员会", "{unit} Committee", "council", 4, C("由各{local}选举", "Elected by the {local}"), C("每季度一次", "Quarterly"), "leader"),
+        _O("executive", "执行委员会", "Executive Committee", "executive", 2, C("由{unit}委员会选举", "Elected by the {unit} Committee"), C("每月一次", "Monthly"), "leader"),
     ],
     "religious": [
         _O("congress", "信众大会", "Assembly of the Faithful", "congress", 4, FROM_BRANCHES, EVERY(4)),
@@ -180,7 +213,7 @@ PARTY_DEPARTMENTS = {
                    _D("传播组", "Communications Team", "协调人", "Coordinator"),
                    _D("财务组", "Finance Team", "司库", "Treasurer", "Treasurer"),
                    _D("行动组", "Campaigns and Actions Team", "协调人", "Coordinator")],
-    "us": [_D("竞选委员会", "Campaign Committee", "主任", "Director"),
+    "convention": [_D("竞选委员会", "Campaign Committee", "主任", "Director"),
            _D("筹款委员会", "Finance Committee", "主任", "Chair", "Treasurer"),
            _D("通讯办公室", "Communications Office", "主任", "Director"),
            _D("法律顾问办公室", "Office of the General Counsel", "法律顾问", "General Counsel", "General Counsel"),
@@ -239,7 +272,7 @@ def structure(entities: dict, people, parties: dict, langs_of) -> None:
             return None
 
         organs = []
-        for o in p.get("organs") or PARTY_ORGANS[p["party_type"]]:
+        for o in p.get("organs") or worded(PARTY_ORGANS[p["party_type"]], entities[home], pid):
             size = o["size"]
             n = (count[size] if size in count else SIZE[size](members)) if isinstance(size, str) else int(size)
             head = None

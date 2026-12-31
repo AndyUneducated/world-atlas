@@ -1,4 +1,5 @@
 import RULES from "./people-rules.json";
+import { ID_LOOSE } from "./schema/tables.gen";
 
 /** The person cards' shared rules (people-rules.json, also read by pipeline/atlas/people.py). */
 export const NOW: number = RULES.now;
@@ -6,7 +7,7 @@ export const NOW: number = RULES.now;
 /** A [[id]] link in card text, matched globally; group 1 is the id. A new RegExp each call: a global one keeps state. */
 const PLACEHOLDER = new RegExp(RULES.placeholder); // a withheld name or a rule, not a person
 
-export const linkPattern = () => new RegExp(RULES.link, "g");
+export const linkPattern = () => new RegExp(`\\[\\[(${ID_LOOSE})\\]\\]`, "g");
 
 import { seatedPeople } from "./read/seats";
 import type { AtlasData, Holder } from "./types";

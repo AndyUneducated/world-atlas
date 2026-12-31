@@ -5,7 +5,7 @@
  * `id` keeps gradient and clip ids unique when several flags are on the page.
  */
 import type { ReactNode } from "react";
-import { falconDisplayed, OAR_DISC, oarBlades, oathHand, pearlCrown } from "./chargesIlmara";
+import { falconDisplayed, OAR_DISC, oarBlades, oathHand, pearlCrown } from "./chargesOars";
 import { star, waves } from "./flags";
 import type { FlagDesign, TerritoryFlag } from "./types";
 

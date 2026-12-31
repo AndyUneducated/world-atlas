@@ -4,7 +4,7 @@ A Ranovan name is read syllable by syllable, as the atlas has always written it 
 拉钦巴 Ratsimba): an onset (b d f g h j k l m n p r s t v z, ts) and a vowel (a e i o, y read i) make one syllable; ai and
 ao make one (奈 nai, 劳 lao); a nasal before a stop or ts closes the syllable before it (兰 ran + 德拉 dra, 钦 tsim + 巴
 ba, 宁 nin + 措阿 tsoa); dr and tr give 德 and 特 before the r syllable; a word-initial he is 埃 (Hery 埃里); a woman's
-name ending in na ends in 娜. `ranova(name, sex)` gives the spelling; names written before M253 that read otherwise
+name ending in na ends in 娜. `syllabic(name, sex)` gives the spelling (`SPELLERS[language]`); names written before M253 that read otherwise
 keep their spelling (world/names/pools/ranova.yaml may give an entry's zh by hand, and verify only checks new names).
 """
 from __future__ import annotations
@@ -72,8 +72,8 @@ def _cv(on: str, v: str) -> str:
     return CV[on]["aeio".index(v)] if on else V[v]
 
 
-def ranova(name: str, sex: str = "u") -> str:
-    """The Chinese spelling of a Ranovan word (a given name or a family name)."""
+def syllabic(name: str, sex: str = "u") -> str:
+    """The Chinese spelling of a word of a language read syllable by syllable (a given name or a family name)."""
     syl, out = _syllables(name), []
     for k, (on, v, closed) in enumerate(syl):
         nxt = syl[k + 1] if k + 1 < len(syl) else None
@@ -96,8 +96,14 @@ def ranova(name: str, sex: str = "u") -> str:
     return s
 
 
-if __name__ == "__main__":  # python pipeline/atlas/translit.py Rakotondrabe Voahangy:f
+# The rules that spell a language's words in Chinese, by name (M315). Which language is spelled by which is said in
+# the language's own row (world/names/languages.yaml zh_spelling), so no module has to say which language it
+# means; a pool entry of such a language has the spelling its rule gives.
+SPELLERS = {"syllabic": syllabic}
+
+
+if __name__ == "__main__":  # python pipeline/atlas/translit.py <rule> Rakotondrabe Voahangy:f
     import sys
-    for a in sys.argv[1:]:
+    for a in sys.argv[2:]:
         n, _, sx = a.partition(":")
-        print(n, ranova(n, sx or "u"))
+        print(n, SPELLERS[sys.argv[1]](n, sx or "u"))

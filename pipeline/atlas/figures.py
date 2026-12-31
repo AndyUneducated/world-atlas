@@ -40,7 +40,7 @@ from typing import Callable
 from . import debt, schema
 
 TOKEN = re.compile(r"\{\{(.*?)\}\}")
-ID = r"(?:[a-z]+_[0-9a-z]{6}|country:[A-Z]{2})"
+ID = "(?:" + schema.ids()["loose"] + ")"  # the grammar of an id: schema/card.json `ids`
 PATH = re.compile(r"^(?P<path>[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*)(?:(?P<op>[/*])(?P<by>\d+(?:\.\d+)?))?(?:~(?P<step>\d+(?:\.\d+)?)(?P<way>[+-])?)?$")
 RECORD = re.compile(r"^(?:(?P<card>" + ID + r")\.)?record:(?P<key>[a-z][a-z0-9_]*)@(?P<scope>[a-z_]+)(?::(?P<form>[a-z_]+))?$")
 LANGS = ("zh", "en")

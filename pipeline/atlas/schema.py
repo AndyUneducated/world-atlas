@@ -66,6 +66,25 @@ def load() -> dict:
             "enums": {k: v for k, v in _read(DIR / "enums.json").items() if not k.startswith("$")}, "parts": parts, "kinds": kinds}
 
 
+def ids() -> dict[str, str]:
+    """The grammar of an id (schema/card.json `ids`): `source`, a source record's id whole; `loose`, an id named in
+    text (a [[link]], a {{token}})."""
+    return {k: v for k, v in load()["card"]["ids"].items() if not k.startswith("$")}  # source, loose, written, marked
+
+
+def id_in(key: str) -> str | None:
+    """The id a compound key names after its first part (office:div_x2…:3, deputy:country:XX), read by the grammar
+    once, so that no caller splits a key on its colons and has to know which ids hold one."""
+    m = re.match(r"[^:]*:(" + ids()["loose"] + r"|(?:bloc|intl):[a-z]+)(?::|$)", key)
+    return m.group(1) if m else None
+
+
+def key_order(kind_name: str) -> dict[str, int]:
+    """The place of each field of a kind in a written card: the definition's own order. Both builds write a card's
+    keys in it (build.write_entities), so the same cards are the same bytes whichever build wrote them."""
+    return {k.rstrip("?"): i for i, k in enumerate(kind(kind_name)["fields"])}
+
+
 def kinds() -> tuple[str, ...]:
     return tuple(load()["kinds"])
 

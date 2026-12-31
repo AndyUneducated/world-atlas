@@ -9,7 +9,8 @@ from shapely import affinity
 from shapely.geometry import LineString, Point
 
 from . import buildings, streets
-from .world import CONLANGS, ROOT, World
+from . import languages
+from .world import CONLANGS, NAME_LANGS, ROOT, World
 from .common import derived_id, log, place_name, place_offset, stable_seed, warn
 from .sites import core_zone, landmark_sites, main_axis
 
@@ -172,45 +173,30 @@ def build_buildings(street_out, seed) -> tuple[list, list]:
 
 # Districts whose special status keeps them all but unsettled: arterials and collectors only.
 UNSETTLED = ("nature_reserve", "ice_cap_zone", "national_park")
-# Administrative suffixes dropped when a station or line is named after a city, longest first.
-CITY_SUFFIXES = {"zh": ("原住民自治区", "自由贸易区", "金融特区", "公社", "市"),
-                 "en": (" Indigenous Autonomous Region", " Free Trade Zone", " Financial Zone", " Commune", " City"),
-                 "art-x-viking": (" Frei auf Hea", " auf Hea"), "art-x-buckham": (" Libre en Teatu", " en Teatu"),
-                 "art-x-tavrunaq": (" Nalliqut",), "art-x-ivuran": (), "es": ()}
-# Railway station and metro line names in each language besides Chinese and English.
-STATION_NAMES = {"art-x-viking": "Bahnhof {}", "art-x-buckham": "Stazione di {}", "art-x-tavrunaq": "{} Sukkaniq",
-                 "art-x-ivuran": "Taluvan {}", "es": "Estación {}"}
-FREIGHT_STATION_NAMES = {"art-x-viking": "Güterbahnhof {}", "art-x-buckham": "Scalo merci di {}", "art-x-tavrunaq": "{} Usirvik",
-                         "art-x-ivuran": "Lumataluvan {}", "es": "Estación de carga {}"}
-METRO_LINE_NAMES = {"art-x-viking": "{} Linie {}", "art-x-buckham": "{} Linea {}", "art-x-tavrunaq": "{} Ingiut {}",
-                    "art-x-ivuran": "{} Lorai {}", "es": "{} Línea {}"}
+# What a station, a freight yard and a metro line are called in each language, and what is dropped from a city's name
+# where one is named after it, are each language's own row (world/names/languages.yaml, M315) and, for the name of the
+# land a region's cities carry, the region's (its generator's city_endings).
 METRO_COLORS = ("#E4453A", "#2F80ED", "#F2A33A", "#27AE60", "#9B51E0", "#00A3A3", "#EB5E9B", "#8D6E63")
 
 
-def bare_name(d: dict) -> dict:
+def bare_name(d: dict, own_endings: dict | None = None) -> dict:
     """A city's or district's name without its administrative suffix or special kind (维京港市 -> 维京港,
-    沙洲区 -> 沙洲, 乌库利特矿区管理区 -> 乌库利特矿区)."""
+    沙洲区 -> 沙洲, 乌库利特矿区管理区 -> 乌库利特矿区). A city's name loses the ending its language's row lists
+    (市, City) or one of its region's own (`own_endings`: the generator's city_endings), the longest that fits."""
     if d["subtype"] == "borough":
         return {**place_name(d["names"]), **{k: d["names"][k] for k in CONLANGS if d["names"].get(k)}}
     out = {}
-    for lang, sufs in CITY_SUFFIXES.items():
+    for lang in NAME_LANGS:
         v = d["names"].get(lang)
         if v:
-            out[lang] = next((v[: -len(s)] for s in sufs if v.endswith(s) and len(v) > len(s)), v)
+            endings = sorted([*languages.row(lang)["city_endings"], *((own_endings or {}).get(lang) or [])], key=len, reverse=True)
+            out[lang] = next((v[: -len(s)] for s in endings if v.endswith(s) and len(v) > len(s)), v)
     return out
 
 
 def rail_station_names(stem: dict, freight: bool = False) -> dict:
-    if freight:
-        out = {"zh": stem["zh"] + "货运站", "en": f"{stem['en']} Freight Yard"}
-        formats = FREIGHT_STATION_NAMES
-    else:
-        out = {"zh": stem["zh"] + "站", "en": f"{stem['en']} Station"}
-        formats = STATION_NAMES
-    for lang, fmt in formats.items():
-        if stem.get(lang):
-            out[lang] = fmt.format(stem[lang])
-    return out
+    """A station named after a place, in every language that has the word (world/names/languages.yaml)."""
+    return languages.named(stem, "freight_station" if freight else "station")
 
 
 def metro_station_names(stem: dict, langs: tuple[str, ...] = CONLANGS) -> dict:
@@ -412,10 +398,7 @@ def build_metro(mp: dict, world: World, seed, s, cities, districts, district_cit
 
         sysn = system["names"]
         for a, (k, ln, i) in enumerate(specs):
-            names = {"zh": f"{sysn['zh']}{k}号线", "en": f"{sysn['en']} Line {k}"}
-            for lang, fmt in METRO_LINE_NAMES.items():
-                if sysn.get(lang):
-                    names[lang] = fmt.format(sysn[lang], k)
+            names = languages.named(sysn, "metro_line", k)
             out.append({"id": line_ids[a], "city": cid, "n": k, "names": names, "geom": geoms[a],
                         "color": ln.get("color", METRO_COLORS[(k - 1) % len(METRO_COLORS)]),
                         "stations": [sid_of[key] for key in line_keys[a]], **({"notes": ln["notes"]} if "notes" in ln else {})})

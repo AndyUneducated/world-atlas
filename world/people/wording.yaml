@@ -1,0 +1,7 @@
+# Wordings of a person card's fixed fields that were given up for one agreed wording (M259, docs/names.md 第九节).
+# The build refuses a card whose field matches (pipeline/atlas/people.py): each entry is a regular expression read
+# against the field's Chinese. Data, not code (M315): it names peoples and faiths of the world.
+retired:
+  religion: "^(无宗教信仰|无)(（|$)|^基督教（路德宗）"
+  language: "中文"
+  ethnicity: "^拉诺瓦(高原|西海岸)人"

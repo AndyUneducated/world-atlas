@@ -8,6 +8,8 @@
 divisions:
 - id: div_mxk885
   subtype: country
+  road_system: trunk
+  street_names: {people: art-x-vanian, words: art-x-vanian}
   status: generated
   names: {zh: 瓦尼亚联邦共和国, en: Federal Republic of Vania, art-x-vanian: Federativna Republika Vania}
   short_names: {zh: 瓦尼亚, en: Vania}
@@ -44,6 +46,7 @@ divisions:
     industries: [government, manufacturing, finance]
     heritage: vania
     age: vedra_mid
+    military_power: true
   nation:
     ideology:
     - {zh: 联邦制, en: Federalism}
@@ -218,11 +221,11 @@ divisions:
       driving: right
 - id: div_w802hc
   subtype: dependency
+  unit_type: province
   parent: div_mxk885
   status: generated
   names: {zh: 斯韦滕省, en: Sveten Province, art-x-vanian: Svetenska Oblast}
   motto: {"zh": "凡事可议", "en": "Everything can be talked through"}
-  title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
   notes: {zh: '斯韦滕省是瓦尼亚联邦的首都省，位于维德拉岛东北部平原的北段，面积约 2.6 万平方公里，人口约 600 万，下辖斯韦滕、维塞尔纳、扎尔诺韦茨、卢科温、斯特雷利诺和亚森科沃六个市，省会就是联邦首都斯韦滕。全省地势平坦，西面是戈尔纳瓦高原的缓坡，西南远处可以望见西涅戈尔山脉的雪顶，发源于戈尔纳瓦高原的奥斯塔瓦河从西向东南穿过省境，还有几条支流从省内流过。
@@ -262,7 +265,6 @@ divisions:
     industries: [government, finance, media]
     heritage: vania_global
     age: vedra_mid
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《联邦广场的早晨》", "en": "Morning on Federation Square"}, "flower": {"zh": "香堇菜", "en": "Sweet violet"}, "tree": {"zh": "银椴", "en": "Silver lime"}, "bird": {"zh": "乌鸫", "en": "Blackbird"}}
   religion:
   - names: {zh: 天主教, en: Catholic}
@@ -557,11 +559,11 @@ divisions:
     founded: 1400
 - id: div_zg1s5y
   subtype: dependency
+  unit_type: province
   parent: div_mxk885
   status: generated
   names: {zh: 上奥斯塔瓦省, en: Upper Ostava Province, art-x-vanian: Gornja Ostava}
   motto: {"zh": "先有耐心，后有收成", "en": "First patience, then the harvest"}
-  title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
   notes: {zh: '上奥斯塔瓦省位于维德拉岛东北部平原的中段，奥斯塔瓦河从西北的戈尔纳瓦高原流下，经过斯韦滕省后转向东南，沿着本省的西缘流过，面积约 3.8 万平方公里，人口约 230 万，下辖拉多诺、科洛夫纳、德雷日察和托明四个市，省会拉多诺。全省大部分是肥沃的冲积平原，被称为瓦尼亚的粮仓，小麦、甜菜和向日葵一望无际，奶牛场和面粉厂沿河分布。
@@ -605,7 +607,6 @@ divisions:
     industries: [agriculture, hydropower, food]
     heritage: vania
     age: vedra_mid
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《奥斯塔瓦河边的麦子》", "en": "Wheat by the Ostava"}, "flower": {"zh": "麦仙翁", "en": "Corncockle"}, "tree": {"zh": "梨树", "en": "Pear"}, "bird": {"zh": "白鹳", "en": "White stork"}}
   religion:
   - names: {zh: 天主教, en: Catholic}
@@ -812,11 +813,11 @@ divisions:
     founded: 1250
 - id: div_75fr4y
   subtype: dependency
+  unit_type: province
   parent: div_mxk885
   status: generated
   names: {zh: 米罗湖省, en: Lake Miro Province, art-x-vanian: Mirsko Ozero}
   motto: {"zh": "靠双手，靠湖水", "en": "By our hands and by the lake"}
-  title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
   notes: {zh: '米罗湖省位于维德拉岛东部，东北接上奥斯塔瓦省，西南邻托尔卡自治区，东南是布拉什科省和米罗港共管市，省境的东南角只碰到米罗湖西北岸的一角，湖的大部分水面和湖岸属于布拉什科省，如今在分离政权手里，面积约 2.4 万平方公里，人口约 220 万，下辖利斯特万、鲁萨尔斯克、维德里纳和奥泽列茨四个市，省会利斯特万。奥斯塔瓦河穿过本省流入米罗湖，再从湖的南端流出，进入卡斯特里亚的三角洲，湖东北岸的米罗港由两国共管。
@@ -856,7 +857,6 @@ divisions:
     industries: [manufacturing, automotive, logistics]
     heritage: vania
     age: vedra_mid
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《冰上的风筝》", "en": "Kites over the Ice"}, "flower": {"zh": "勿忘草", "en": "Forget-me-not"}, "tree": {"zh": "爆竹柳", "en": "Crack willow"}, "bird": {"zh": "疣鼻天鹅", "en": "Mute swan"}}
   religion:
   - names: {zh: 天主教, en: Catholic}
@@ -1063,11 +1063,11 @@ divisions:
     founded: 1400
 - id: div_0pnwr3
   subtype: dependency
+  unit_type: province
   parent: div_mxk885
   status: generated
   names: {zh: 布里亚涅海岸省, en: Briane Coast Province, art-x-vanian: Brianski Bereg}
   motto: {"zh": "背靠山，面朝海", "en": "The mountains behind us, the sea before us"}
-  title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
   notes: {zh: '布里亚涅海岸省位于维德拉岛西南海岸的北段，背靠西涅戈尔山脉，面朝大海，面积约 3 万平方公里，人口约 280 万，下辖布里亚涅、波莫里扬、斯卡利纳、洛扎维和加莱亚五个市，省会布里亚涅。这是一段典型的地中海式海岸：夏天干燥少雨，冬天多雨温和，海岸线被淹没的河谷切成一个个深湾，山坡上是橄榄树、葡萄园和灌木丛。
@@ -1111,7 +1111,6 @@ divisions:
     industries: [port, tourism, wine]
     heritage: vania
     age: vedra_mid
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《扇贝湾》", "en": "Scallop Bay"}, "flower": {"zh": "迷迭香", "en": "Rosemary"}, "tree": {"zh": "草莓树", "en": "Strawberry tree"}, "bird": {"zh": "鸬鹚", "en": "Cormorant"}}
   religion:
   - names: {zh: 天主教, en: Catholic}
@@ -1343,11 +1342,11 @@ divisions:
     founded: 1300
 - id: div_w5hpxh
   subtype: dependency
+  unit_type: province
   parent: div_mxk885
   status: generated
   names: {zh: 斯特拉日岛省, en: Strazh Island Province, art-x-vanian: Ostrov Strazh}
   motto: {"zh": "风再大，哨不撤", "en": "However hard the wind, the watch stays"}
-  title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
   notes: {zh: '斯特拉日岛省是瓦尼亚东北远海上的一组岛屿，由斯特拉日岛和北面的一个小岛组成，离本岛东北海岸数百公里，面积约 4000 平方公里，人口约 11 万，下辖斯特拉日和马亚奇两个市，省会斯特拉日。岛上多岩石和草地，冬天风大浪高，夏天凉爽多雾，几乎没有树。
@@ -1391,7 +1390,6 @@ divisions:
     industries: [defence, fishing]
     heritage: vania
     age: vedra_young
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《点灯》", "en": "Lighting the Lamp"}, "flower": {"zh": "辣根菜", "en": "Scurvygrass"}, "tree": {"zh": "匍匐柳", "en": "Creeping willow"}, "animal": {"zh": "灰海豹", "en": "Grey seal"}}
   religion:
   - names: {zh: 天主教, en: Catholic}
@@ -1510,11 +1508,11 @@ divisions:
     founded: 1710
 - id: div_h5trac
   subtype: dependency
+  unit_type: province
   parent: div_mxk885
   status: generated
   names: {zh: 新韦斯纳岛省, en: Novovesna Island Province, art-x-vanian: Ostrov Novovesna}
   motto: {"zh": "权利年年重举", "en": "Our rights, raised anew each year"}
-  title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
   notes: {zh: '新韦斯纳岛省是瓦尼亚西北远海上的一个小岛，离本岛西北海岸一百多公里，面积约 2500 平方公里，人口约 8 万，全省只有新韦斯纳一个市。岛上地势起伏，西岸是陡峭的海崖，东岸是避风的海湾和沙滩，气候温和多风，牧场和石墙围起来的小块田地一直延伸到海边。
@@ -1558,7 +1556,6 @@ divisions:
     industries: [fishing, tourism]
     heritage: vania
     age: vedra_mid
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《新的春天》", "en": "A New Spring"}, "flower": {"zh": "黄水仙", "en": "Wild daffodil"}, "tree": {"zh": "接骨木", "en": "Elder"}, "bird": {"zh": "刀嘴海雀", "en": "Razorbill"}}
   religion:
   - names: {zh: 天主教, en: Catholic}
@@ -1621,11 +1618,11 @@ divisions:
     founded: 1600
 - id: div_4z3f6y
   subtype: dependency
+  unit_type: autonomous_region
   parent: div_mxk885
   status: generated
   names: {zh: 阿尔沙韦提自治区, en: Arshaveti Autonomous Region, art-x-arshaveti: Arshavetis Avtonomia}
   motto: {"zh": "火不熄，话不断", "en": "The fire unquenched, the language unbroken"}
-  title: {zh: 自治区, en: Autonomous Region}
   stance: autonomy
   citizenship: full
   notes: {zh: '阿尔沙韦提自治区位于维德拉岛中部的西涅戈尔山脉腹地，是阿尔沙韦提人的家园，面积约 2.8 万平方公里，人口约 90 万，下辖察赫维、洛米斯格里和科拉什韦蒂三个市，首府察赫维。全岛最高的别洛韦尔赫山就在自治区境内，海拔四千多米，山顶终年积雪，冰川下面的山谷里散布着石砌的村庄、牧场和瞭望塔。
@@ -1665,7 +1662,6 @@ divisions:
     industries: [pastoral, hydropower, pilgrimage]
     heritage: arshaveti
     age: vedra_young
-  emblems_as: {"zh": "区", "en": "Regional"}
   symbols: {"anthem": {"zh": "《七天七夜》", "en": "Seven Days and Seven Nights"}, "flower": {"zh": "高山银莲花", "en": "Alpine anemone"}, "tree": {"zh": "东方水青冈", "en": "Oriental beech"}, "animal": {"zh": "羱羊", "en": "Ibex"}}
   religion:
   - names: {zh: 圣火信仰, en: Hearth faith}
@@ -1826,11 +1822,11 @@ divisions:
     founded: 700
 - id: div_wmwqa0
   subtype: dependency
+  unit_type: autonomous_region
   parent: div_mxk885
   status: generated
   names: {zh: 卡梅尼群岛自治区, en: Kameni Isles Autonomous Region, art-x-vanian: Kamenski Ostrovi}
   motto: {"zh": "石头的岛，自己的海", "en": "Islands of stone, a sea of our own"}
-  title: {zh: 自治区, en: Autonomous Region}
   stance: autonomy
   citizenship: full
   notes: {zh: '卡梅尼群岛自治区是维德拉岛西南外海的一串岩石岛屿，由大卡梅尼岛和周围几个小岛组成，面积约 6000 平方公里，人口约 35 万，下辖卡梅尼、里巴尔纳和索兰卡三个市，首府卡梅尼。群岛的名字意思是「石头」，岛上多是石灰岩山丘，海岸布满洞穴和小海湾，夏天干燥炎热，冬天风大。
@@ -1874,7 +1870,6 @@ divisions:
     industries: [fishing, tourism, shipbuilding]
     heritage: vania
     age: vedra_mid
-  emblems_as: {"zh": "区", "en": "Regional"}
   symbols: {"anthem": {"zh": "《开海》", "en": "Opening the Sea"}, "flower": {"zh": "海茴香", "en": "Rock samphire"}, "tree": {"zh": "乳香黄连木", "en": "Mastic tree"}, "animal": {"zh": "章鱼", "en": "Octopus"}}
   religion:
   - names: {zh: 天主教, en: Catholic}
@@ -2032,11 +2027,11 @@ divisions:
     founded: 1350
 - id: div_e4j47k
   subtype: dependency
+  unit_type: province
   parent: div_mxk885
   status: generated
   names: {zh: 戈尔纳瓦高原省, en: Gornava Highlands Province, art-x-vanian: Gornavska Visina}
   motto: {"zh": "石头比金子硬", "en": "Stone is harder than gold"}
-  title: {zh: 省, en: Province}
   stance: dispute
   citizenship: full
   notes: {zh: '戈尔纳瓦高原省位于维德拉岛西北部，西面和北面与塞韦尔纳相接，东面是首都所在的斯韦滕省，南面是布里亚涅海岸省，是瓦尼亚面积最大的省份，约 6 万平方公里，人口约 140 万，下辖戈尔纳瓦、鲁达诺夫、若尔特诺和斯维内茨四个市，省会戈尔纳瓦。高原平均海拔一千八百多米，森林和高山牧场之间散布着露天矿坑，冬天漫长寒冷，夏天短暂凉爽。
@@ -2076,7 +2071,6 @@ divisions:
     industries: [mining, manufacturing, forestry]
     heritage: vania
     age: vedra_mid
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《下井的人》", "en": "Those Who Go Below"}, "flower": {"zh": "山金车", "en": "Arnica"}, "tree": {"zh": "山松", "en": "Mountain pine"}, "animal": {"zh": "旱獭", "en": "Marmot"}}
   religion:
   - names: {zh: 天主教, en: Catholic}
@@ -2283,11 +2277,11 @@ divisions:
     founded: 1450
 - id: div_4z3k75
   subtype: dependency
+  unit_type: province
   parent: div_mxk885
   status: generated
   names: {zh: 哈伊达尔谷省, en: Haydar Valley Province, art-x-vanian: Haydarska Dolina}
   motto: {"zh": "轮到谁家，谁家开闸", "en": "Each house opens the sluice in its turn"}
-  title: {zh: 省, en: Province}
   stance: dispute
   citizenship: full
   notes: {zh: '哈伊达尔谷省位于维德拉岛西南海岸的中段，夹在西涅戈尔山脉和大海之间，是一条长长的河谷和海岸平原，面积约 2 万平方公里，人口约 110 万，下辖哈伊达尔、阿米诺沃和卡迪里纳三个市，省会哈伊达尔。谷地比四周的山暖和，夏天晴朗干燥，种满了杏树、石榴、无花果和椰枣，是瓦尼亚最大的水果产地。
@@ -2331,7 +2325,6 @@ divisions:
     industries: [agriculture, orchard, trade]
     heritage: vania
     age: vedra_young
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《水钟》", "en": "The Water Clock"}, "flower": {"zh": "杏花", "en": "Apricot blossom"}, "tree": {"zh": "悬铃木", "en": "Plane tree"}, "bird": {"zh": "戴胜", "en": "Hoopoe"}}
   religion:
   - names: {zh: 逊尼派伊斯兰教, en: Sunni Islam}
@@ -2489,11 +2482,11 @@ divisions:
     founded: 1080
 - id: div_2s5x7j
   subtype: dependency
+  unit_type: province
   parent: div_mxk885
   status: generated
   names: {zh: 布拉什科省, en: Brashko Province, art-x-vanian: Brashko}
   motto: {"zh": "土地在这里，我们也在这里", "en": "The land is here, and so are we"}
-  title: {zh: 省, en: Province}
   stance: de_facto
   citizenship: full
   notes: {zh: '布拉什科省位于维德拉岛东部海岸，北接米罗湖省，南面与卡斯特里亚接壤，面积约 2.6 万平方公里，人口约 90 万，下辖布拉什科、戈拉日和乌兹达尔三个市，省会布拉什科。这里是一片起伏的丘陵和沿海平原，种着小麦和甜菜，东面是大海，南面的丘陵过去是瓦尼亚和卡斯特里亚的边境。
@@ -2537,7 +2530,6 @@ divisions:
     industries: [agriculture, contraband, arms]
     heritage: vania
     age: vedra_mid
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《第一道犁沟》", "en": "The First Furrow"}, "flower": {"zh": "亚麻花", "en": "Flax flower"}, "tree": {"zh": "李树", "en": "Plum"}, "animal": {"zh": "野兔", "en": "Hare"}}
   religion:
   - names: {zh: 天主教, en: Catholic}
@@ -2698,11 +2690,11 @@ divisions:
     founded: 1300
 - id: div_g113sd
   subtype: dependency
+  unit_type: colony
   parent: div_mxk885
   status: generated
   names: {zh: 南塔拉什殖民地, en: South Talash Colony, art-x-arshaveti: Samkhret Talashi}
   motto: {"zh": "自己的岛，自己做主", "en": "Our island, ours to decide"}
-  title: {zh: 殖民地, en: Colony}
   stance: de_facto
   citizenship: none
   notes: {zh: '南塔拉什殖民地占据维德拉岛南面塔拉什岛的南半部，北半部是塔拉什共和国，面积约 8900 平方公里，人口约 45 万，下辖佐瓦里和西瓦图里两个市，首府佐瓦里。岛上多丘陵和海湾，气候温暖，雨水不多，岛民说阿尔沙韦提语的一种海岛方言，以捕鱼、采珠和种植为生。
@@ -2742,7 +2734,6 @@ divisions:
     industries: [fishing, agriculture]
     heritage: arshaveti_island
     age: vedra_young
-  emblems_as: {"zh": "区", "en": "Regional"}
   symbols: {"anthem": {"zh": "《采珠人之歌》", "en": "Song of the Pearl Divers"}, "flower": {"zh": "海滩牵牛", "en": "Beach morning glory"}, "tree": {"zh": "椰子树", "en": "Coconut palm"}, "animal": {"zh": "珠母贝", "en": "Pearl oyster"}}
   religion:
   - names: {zh: 圣火信仰, en: Hearth faith}
@@ -2854,11 +2845,11 @@ divisions:
     founded: 1000
 - id: div_5ztd7v
   subtype: dependency
+  unit_type: autonomous_region
   parent: div_mxk885
   status: generated
   names: {zh: 托尔卡自治区, en: Torka Autonomous Region, art-x-arshaveti: Torkis Avtonomia}
   motto: {"zh": "一声长调，人人平安", "en": "One long note: all is well"}
-  title: {zh: 自治区, en: Autonomous Region}
   stance: insurgency
   citizenship: partial
   notes: {zh: '托尔卡自治区位于维德拉岛中南部的山区，南面是下谷和特里瓦莱，东南是察尔塔，东面是布拉什科，东北是米罗湖省和上奥斯塔瓦省，面积约 2.2 万平方公里，人口约 50 万，下辖托尔卡和杜赫瓦两个市，首府托尔卡。这是西涅戈尔山脉南段的一片高山和森林，山谷深窄，交通不便，居民是阿尔沙韦提人的一支，以放牧、伐木为生。
@@ -2902,7 +2893,6 @@ divisions:
     industries: [pastoral, forestry, contraband]
     heritage: arshaveti
     age: vedra_young
-  emblems_as: {"zh": "区", "en": "Regional"}
   symbols: {"anthem": {"zh": "《山谷的回声》", "en": "Echo in the Valleys"}, "flower": {"zh": "獐耳细辛", "en": "Liverleaf"}, "tree": {"zh": "山榆", "en": "Wych elm"}, "animal": {"zh": "长角牛", "en": "Longhorn cattle"}}
   religion:
   - names: {zh: 圣火信仰, en: Hearth faith}
@@ -3017,11 +3007,11 @@ divisions:
     founded: 400
 - id: div_sajfdg
   subtype: dependency
+  unit_type: occupied_zone
   parent: div_mxk885
   status: generated
   names: {zh: 下谷占领区, en: Lower Valley Occupied Zone, art-x-vanian: Donja Dolina}
   motto: {"zh": "暂时代管，秩序为先", "en": "Held for the time being; order first"}
-  title: {zh: 占领区, en: Occupied Zone}
   stance: insurgency
   citizenship: none
   notes: {zh: '下谷占领区位于维德拉岛中南部，是特里瓦莱三条山谷中最下游的一段河谷，不临海，河水出谷后向西南穿过托尔卡的山地入海；西面和北面是托尔卡，东面是察尔塔，东南隔停火线与特里瓦莱相望，面积约 10500 平方公里，人口约 32 万，下辖尼日多尔和普雷韦斯两个市，首府尼日多尔。谷底海拔一千二百到一千四百米左右，夏天短而凉，冬天多雪，土地却很肥沃，过去是特里瓦莱的粮仓和葡萄酒产区。
@@ -3065,7 +3055,6 @@ divisions:
     industries: [agriculture, security]
     heritage: vania_mixed
     age: vedra_young
-  emblems_as: {"zh": "区", "en": "Regional"}
   symbols: {"anthem": {"zh": "无（军政署的典礼奏联邦国歌）", "en": "None (the administration's ceremonies play the federal anthem)"}, "flower": {"zh": "葡萄风信子", "en": "Grape hyacinth"}, "tree": {"zh": "欧楂", "en": "Medlar"}, "bird": {"zh": "家燕", "en": "Barn swallow"}}
   religion:
   - names: {zh: 天主教, en: Catholic}
@@ -3180,6 +3169,8 @@ divisions:
     founded: 1200
 - id: div_srn7wv
   subtype: country
+  road_system: trunk
+  street_names: {people: art-x-vanian, words: art-x-vanian}
   status: generated
   names: {zh: 卡斯特里亚共和国, en: Republic of Kastria, art-x-vanian: Republika Kastria}
   short_names: {zh: 卡斯特里亚, en: Kastria}
@@ -3220,6 +3211,7 @@ divisions:
     industries: [mining, manufacturing, datacenter]
     heritage: vania
     age: vedra_mid
+    military_power: true
   nation:
     ideology:
     - {zh: 主导党威权, en: Dominant-party authoritarianism}
@@ -3354,11 +3346,11 @@ divisions:
       driving: right
 - id: div_f1bek0
   subtype: dependency
+  unit_type: province
   parent: div_srn7wv
   status: generated
   names: {zh: 卡斯特拉省, en: Kastra Province, art-x-vanian: Kastrska Oblast}
   motto: {"zh": "要塞在，国家在", "en": "While the fortress stands, the nation stands"}
-  title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
   notes: {zh: '卡斯特拉省是卡斯特里亚的首都省，位于维德拉岛东南部的中心，北面是察尔塔自治区，东北是奥斯塔瓦三角洲，东面是克列梅拉山，东南是拉祖尔纳海岸，西北是特里瓦莱，面积约 3.2 万平方公里，人口约 400 万，下辖卡斯特拉、维洛加、斯拉夫纳、泰尔纳、博罗维和恰尔纳六个市，省会就是首都卡斯特拉。全省大半是高原和山地，首都坐落在一片海拔近两千米的盆地里，西面和西南面的西涅戈尔山脉高过三千五百米，只有西面泰尔纳一带的河谷低一些、暖和一些。高处的夏天短而凉爽，冬天寒冷，雨雪多落在冬季。
@@ -3402,7 +3394,6 @@ divisions:
     industries: [government, datacenter, security]
     heritage: vania
     age: vedra_mid
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《要塞之下》", "en": "Below the Fortress"}, "flower": {"zh": "唐菖蒲", "en": "Sword lily"}, "tree": {"zh": "雪松", "en": "Cedar"}, "bird": {"zh": "苍鹰", "en": "Goshawk"}}
   religion:
   - names: {zh: 新教, en: Protestant}
@@ -3672,11 +3663,11 @@ divisions:
     founded: 1600
 - id: div_vwt90n
   subtype: dependency
+  unit_type: province
   parent: div_srn7wv
   status: generated
   names: {zh: 奥斯塔瓦三角洲省, en: Ostava Delta Province, art-x-vanian: Delta Ostave}
   motto: {"zh": "水来是田，水断是盐", "en": "With the water, fields; without it, salt"}
-  title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
   notes: {zh: '奥斯塔瓦三角洲省位于维德拉岛东部海岸，省境西北伸到米罗湖的南端，奥斯塔瓦河就在这里流出米罗湖、进入本省，再穿过一片广阔的冲积平原入海，北面与瓦尼亚的布拉什科接壤，两国边界从湖的南端横穿而过，西面是察尔塔自治区，南面是克列梅拉山，西南是卡斯特拉省，面积约 3 万平方公里，人口约 220 万，下辖列维纳、里乔纳、卡纳尔斯克和普里莫拉四个市，省会列维纳。三角洲地势低平，河道和运河纵横，稻田、鱼塘和芦苇荡一直延伸到海边。
@@ -3720,7 +3711,6 @@ divisions:
     industries: [rice, port, fishing]
     heritage: vania
     age: vedra_young
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《入海的河》", "en": "The River Meets the Sea"}, "flower": {"zh": "稻花", "en": "Rice blossom"}, "tree": {"zh": "沙枣", "en": "Oleaster"}, "bird": {"zh": "白琵鹭", "en": "Spoonbill"}}
   religion:
   - names: {zh: 新教, en: Protestant}
@@ -3921,11 +3911,11 @@ divisions:
     founded: 1500
 - id: div_hcsm26
   subtype: dependency
+  unit_type: province
   parent: div_srn7wv
   status: generated
   names: {zh: 拉祖尔纳海岸省, en: Lazurna Coast Province, art-x-vanian: Lazurni Bereg}
   motto: {"zh": "海岸属于众人", "en": "The shore belongs to everyone"}
-  title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
   notes: {zh: '拉祖尔纳海岸省位于维德拉岛的东南端，西南和东南两面临海，西北是卡斯特拉省，东北是克列梅拉山，面积约 2.2 万平方公里，人口约 130 万，下辖拉祖尔纳、帕米亚和泽拉蒂三个市，省会拉祖尔纳。省名的意思是「天蓝色的海岸」：这里有全岛最温暖的冬天和最长的晴天，海岸线上布满沙滩、悬崖和小海湾，山坡上种着葡萄、柑橘和橄榄。
@@ -3973,7 +3963,6 @@ divisions:
     industries: [tourism, luxury, port]
     heritage: vania
     age: vedra_old
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《天蓝色的海岸》", "en": "The Azure Coast"}, "flower": {"zh": "银荆", "en": "Mimosa"}, "tree": {"zh": "柠檬树", "en": "Lemon tree"}, "animal": {"zh": "海马", "en": "Seahorse"}}
   religion:
   - names: {zh: 新教, en: Protestant}
@@ -4131,11 +4120,11 @@ divisions:
     founded: 1250
 - id: div_v2k2ha
   subtype: dependency
+  unit_type: province
   parent: div_srn7wv
   status: generated
   names: {zh: 克列梅拉山省, en: Kremela Hills Province, art-x-vanian: Kremelska Gora}
   motto: {"zh": "山不多言", "en": "The mountain says little"}
-  title: {zh: 省, en: Province}
   stance: loyal
   citizenship: full
   notes: {zh: '克列梅拉山省位于维德拉岛东南部的东海岸，克列梅拉山从北向南纵贯全省，西面是卡斯特拉省，北面是奥斯塔瓦三角洲，西南是拉祖尔纳海岸，面积约 2.8 万平方公里，人口约 90 万，下辖克列梅拉、鲁多韦茨和维萨科三个市，省会克列梅拉。山地平均海拔一千米左右，森林茂密，河谷深切，东坡陡峭地插入大海。
@@ -4179,7 +4168,6 @@ divisions:
     industries: [mining, datacenter, security]
     heritage: vania
     age: vedra_mid
-  emblems_as: {"zh": "省", "en": "Provincial"}
   symbols: {"anthem": {"zh": "《铜与枫》", "en": "Copper and Maple"}, "flower": {"zh": "白芷", "en": "Angelica"}, "tree": {"zh": "红枫", "en": "Red maple"}, "animal": {"zh": "狼", "en": "Wolf"}}
   religion:
   - names: {zh: 新教, en: Protestant}
@@ -4337,11 +4325,11 @@ divisions:
     founded: 1100
 - id: div_z356kj
   subtype: dependency
+  unit_type: autonomous_region
   parent: div_srn7wv
   status: generated
   names: {zh: 察尔塔自治区, en: Tsarta Autonomous Region, art-x-arshaveti: Tsartis Avtonomia}
   motto: {"zh": "约定还在", "en": "The promise still stands"}
-  title: {zh: 自治区, en: Autonomous Region}
   stance: dispute
   citizenship: partial
   notes: {zh: '察尔塔自治区位于维德拉岛东南部的山区，西涅戈尔山脉的南段从这里伸入卡斯特里亚，北面和西北面与瓦尼亚的布拉什科和托尔卡相邻，西面是下谷占领区和特里瓦莱，东面是奥斯塔瓦三角洲，南面是卡斯特拉省，面积约 1.8 万平方公里，人口约 60 万，下辖察尔塔和阿赫塔里两个市，首府察尔塔。居民大多是阿尔沙韦提人，说阿尔沙韦提语，信仰圣火，山谷里的石头村庄和火坛与西北方瓦尼亚境内的同族几乎一模一样。
@@ -4385,7 +4373,6 @@ divisions:
     industries: [pastoral, agriculture]
     heritage: arshaveti
     age: vedra_young
-  emblems_as: {"zh": "区", "en": "Regional"}
   symbols: {"anthem": {"zh": "《先祖的火》", "en": "Fire of the Forebears"}, "flower": {"zh": "长生草", "en": "Houseleek"}, "tree": {"zh": "朴树", "en": "Hackberry"}, "animal": {"zh": "山地牧羊犬", "en": "Mountain sheepdog"}}
   religion:
   - names: {zh: 圣火信仰, en: Hearth faith}
@@ -4497,6 +4484,8 @@ divisions:
     founded: 800
 - id: div_wnxb26
   subtype: country
+  road_system: trunk
+  street_names: {people: art-x-arshaveti, words: art-x-arshaveti}
   status: generated
   names: {zh: 特里瓦莱共和国, en: Republic of Trivale, art-x-vanian: Republika Trivale}
   short_names: {zh: 特里瓦莱, en: Trivale}
@@ -4515,6 +4504,7 @@ divisions:
     industries: [agriculture, trade, pilgrimage]
     heritage: vania_mixed
     age: vedra_young
+    military_power: false
   nation:
     ideology:
     - {zh: 教派分权, en: Confessional power-sharing}
@@ -4779,6 +4769,8 @@ divisions:
     founded: 1050
 - id: div_a78y7e
   subtype: country
+  road_system: trunk
+  street_names: {people: art-x-vanian, words: art-x-vanian}
   status: generated
   names: {zh: 塞韦尔纳共和国, en: Republic of Severna, art-x-vanian: Republika Severna}
   short_names: {zh: 塞韦尔纳, en: Severna}
@@ -4797,6 +4789,7 @@ divisions:
     industries: [fishing, wind, shipbuilding]
     heritage: vania
     age: vedra_old
+    military_power: false
   nation:
     ideology:
     - {zh: 社会民主主义, en: Social democracy}
@@ -5130,6 +5123,8 @@ divisions:
     founded: 1600
 - id: div_pz96n8
   subtype: country
+  road_system: trunk
+  street_names: {people: art-x-arshaveti, words: art-x-arshaveti}
   status: generated
   names: {zh: 塔拉什共和国, en: Republic of Talash, art-x-arshaveti: Talashis Respublika}
   short_names: {zh: 塔拉什, en: Talash}
@@ -5148,6 +5143,7 @@ divisions:
     industries: [fishing, tourism, agriculture]
     heritage: arshaveti_island
     age: vedra_mid
+    military_power: false
   nation:
     ideology:
     - {zh: 抽签民主, en: Sortition democracy}
@@ -5366,6 +5362,8 @@ divisions:
     founded: 800
 - id: div_b0atcb
   subtype: country
+  road_system: trunk
+  street_names: {people: art-x-vanian, words: art-x-vanian}
   status: generated
   names: {zh: 卡尔米拉城邦, en: City-State of Kalmira, art-x-vanian: Grad Kalmira}
   short_names: {zh: 卡尔米拉, en: Kalmira}
@@ -5384,6 +5382,7 @@ divisions:
     industries: [finance, datacenter, port]
     heritage: vania_global
     age: vedra_old
+    military_power: false
   nation:
     ideology:
     - {zh: 技术官僚统治, en: Technocracy}
@@ -5545,6 +5544,8 @@ divisions:
     founded: 1350
 - id: div_j4b86b
   subtype: country
+  road_system: trunk
+  street_names: {people: art-x-vanian, words: art-x-vanian}
   status: generated
   names: {zh: 米罗港共管市, en: Condominium of Miroport, art-x-vanian: Kondominium Miroport}
   short_names: {zh: 米罗港, en: Miroport}
@@ -5585,6 +5586,7 @@ divisions:
     industries: [trade, media, logistics]
     heritage: vania_global
     age: vedra_mid
+    military_power: false
   nation:
     ideology:
     - {zh: 两国共管, en: Condominium}
