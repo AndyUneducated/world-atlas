@@ -10,6 +10,7 @@ forces:
   - id: mil_7pyr3q
     precedence: 7
     state: div_q7nhd9
+    regular: true
     type: armed_forces
     arms: [legionary]
     names: {zh: 民族军团军, en: National Legionary Army}
@@ -58,9 +59,9 @@ forces:
       - {zh: 军团教官, en: Legionary Instructor}
       - {zh: 旗长, en: Banner Leader}
       - {zh: 营旗长, en: Battalion Banner Leader}
-      - {zh: 副司令, en: Assistant Commander}
-      - {zh: 军团司令, en: Legionary Commander}
-      - {zh: 佳音司令, en: Commander of the Annunciation}
+      - {zh: 副司令, en: Assistant Commander, grade: brigadier}
+      - {zh: 军团司令, en: Legionary Commander, grade: major_general}
+      - {zh: 佳音司令, en: Commander of the Annunciation, grade: lieutenant_general}
     uniform:
       zh: 深绿色衬衫外穿黑色或深灰色呢上衣，肩章，斜挎一条黑色皮带；左胸一枚黑色铁栅形三重十字徽章，绿色船形帽。军官在宣誓纪念日外披黑色长斗篷。
       en: A dark green shirt under a black or dark grey wool coat with shoulder boards and a black leather cross-strap; a small black grille-shaped triple-cross badge on the left chest and a green side cap. On oath days officers wear a long black cloak over it.
@@ -69,7 +70,7 @@ forces:
       zh: 轻步兵武器、八十毫米和一百二十毫米迫击炮、约一百辆加装机枪的改装皮卡，少量从梅纳瓦利经海路走私来的无后坐力炮和便携式防空导弹；海岸巡逻队有六艘旧巡逻艇。
       en: Light infantry weapons, 80 mm and 120 mm mortars, about a hundred pick-ups mounted with machine guns, and a few recoilless guns and shoulder-fired air-defence missiles smuggled in by sea from Menavaly; the Coastal Patrol has six old patrol boats.
     notes:
-      zh: "民族军团军是 2018 年 1 月创团队长[[per_wqh5tr]]大殡之后，由大天使兄弟会的武装巢和投奔兄弟会的联合共和国西海岸部队合编而成的，第一任总司令是带着整连人马投奔兄弟会的科班军官[[per_w28kqr]]。现役约九千人，男子十八岁起服二十四个月兵役，凡在地宫中宣过誓的军团员终身编入预备役，所以军团自称「全国皆兵、全民守夜」。军队按兄弟会的旧制编成巢、旗和营旗，最高军衔「佳音司令」全国只有两人。由于圣约同盟的武器禁运，枪炮和燃料几乎都经海路从梅纳瓦利走私而来。总司令[[per_va49kh]]每年殉道者大殡日带全军军官手持蜡烛走在游行队伍的最前面。"
+      zh: "民族军团军是 2018 年 1 月创团队长[[per_wqh5tr]]大殡之后，由大天使兄弟会的武装巢和投奔兄弟会的联合共和国西海岸部队合编而成的，第一任总司令是带着整连人马投奔兄弟会的科班军官[[per_w28kqr]]。现役约 {{force.strength}} 人，男子十八岁起服二十四个月兵役，凡在地宫中宣过誓的军团员终身编入预备役，所以军团自称「全国皆兵、全民守夜」。军队按兄弟会的旧制编成巢、旗和营旗，最高军衔「佳音司令」全国只有两人。由于圣约同盟的武器禁运，枪炮和燃料几乎都经海路从梅纳瓦利走私而来。总司令[[per_va49kh]]每年殉道者大殡日带全军军官手持蜡烛走在游行队伍的最前面。"
       en: "The National Legionary Army was formed after the great funeral of the founding Captain, [[per_wqh5tr]], in January 2018, from the Brotherhood of the Archangel's armed nests and the United Republic west-coast troops who had gone over to it; its first commander was the trained officer who brought his whole company over, [[per_w28kqr]]. It has some nine thousand regulars. Men serve twenty-four months from eighteen, and every legionary who has taken the oath in the crypt stays in the reserve for life, so the Legion calls itself 'a nation in arms, a people at vigil'. The army keeps the Brotherhood's old units of nests, banners and battalion banners, and only two men in the country hold its highest rank, Commander of the Annunciation. Under the Covenant League's arms embargo nearly all its guns and fuel are smuggled in by sea from Menavaly. Every Great Funeral Day the Commander-in-Chief, [[per_va49kh]], leads the army's officers at the head of the procession, candles in hand."
 
   - id: mil_a8p4wa
@@ -237,6 +238,7 @@ forces:
   - id: mil_jhmg5z
     precedence: 12
     state: div_q7nhd9
+    regular: false
     type: guard
     names: {zh: 铁卫团, en: Iron Guard}
     aliases: {zh: [民族军团国铁卫团, 铁卫团总部], en: [Iron Guard of the National Legionary State, Iron Guard headquarters]}
@@ -274,8 +276,8 @@ forces:
       - {zh: 卫队巢长, en: Guard Nest Leader}
       - {zh: 卫队旗长, en: Guard Banner Leader}
       - {zh: 大队长, en: Detachment Leader}
-      - {zh: 副总指挥, en: Deputy Commander}
-      - {zh: 总指挥, en: Commander}
+      - {zh: 副总指挥, en: Deputy Commander, grade: brigadier}
+      - {zh: 总指挥, en: Commander, grade: major_general}
     uniform:
       zh: 深绿色衬衫、黑色呢上衣和马裤、黑色高筒靴，两条黑色斜挎带交叉于胸前，头戴黑色羔皮高帽，帽前一枚银色三重十字。
       en: A dark green shirt, a black wool tunic and breeches and tall black boots, two black cross-straps crossing on the chest, and a tall black lambskin cap with a silver triple cross on the front.

@@ -9,6 +9,7 @@ forces:
   - id: mil_msq3fx
     precedence: 31
     state: div_mj41d0
+    regular: true
     type: armed_forces
     names: {zh: 安博哈拉联邦武装部队, en: Ambohara Federal Armed Forces}
     aliases: {zh: [安博哈拉联邦军, 联邦武装部队总参谋部], en: [Ambohara Federal Forces, General Staff of the Federal Armed Forces]}
@@ -43,10 +44,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 橄榄绿常服，肩章，左胸一到两排勋表，右胸佩所属部队的金属胸章。帽徽是金色的高原十字，十字下方一条弧线排着十颗小星，代表十个联邦市。
@@ -56,7 +57,7 @@ forces:
       zh: 主战坦克约一百八十辆，步兵战车和装甲输送车约六百辆，自行火炮和多管火箭炮约一百五十门；两支舰队共四艘护卫舰、十余艘导弹艇和巡逻艇；三个喷气战斗机中队、一个运输航空联队和一个无人机大队；覆盖全境的防空导弹网和远程预警雷达。装备多由美国和圣约同盟的伙伴国提供。
       en: About 180 main battle tanks, some 600 infantry fighting vehicles and armoured personnel carriers, and around 150 self-propelled guns and rocket launchers; four frigates and more than ten missile and patrol boats in two fleets; three jet fighter squadrons, a transport wing and a drone group; an air-defence missile network and long-range early-warning radar covering the whole country. Most of it comes from the United States and the League's partners abroad.
     notes:
-      zh: "安博哈拉联邦武装部队成立于 2017 年 6 月，由联合共和国高原军区的部队改编而成，立国八个月后就投入了高原战争。它是拉诺瓦岛上规模最大的军队：现役约八万五千人，预备役约十二万人，十八至二十五岁的男性服十八个月义务兵役，出于宗教良心拒服兵役的人可以在教会医院和学校服二十四个月替代役。总参谋长统辖陆、海、空三军和特种作战司令部，由联邦总统提名、联邦议会国防委员会听证后任命；联合指挥所设在首都郊外的地下工事里。每个营都配有随军牧师，新教和天主教的牧师由教会联合会推荐，按营里士兵的信仰比例派驻。军费常年占国内生产总值近百分之五，一半以上花在北部停火线和南部边境上。"
+      zh: "安博哈拉联邦武装部队成立于 2017 年 6 月，由联合共和国高原军区的部队改编而成，立国八个月后就投入了高原战争。它是拉诺瓦岛上规模最大的军队：现役约 {{force.strength}} 人，预备役约十二万人，十八至二十五岁的男性服十八个月义务兵役，出于宗教良心拒服兵役的人可以在教会医院和学校服二十四个月替代役。总参谋长统辖陆、海、空三军和特种作战司令部，由联邦总统提名、联邦议会国防委员会听证后任命；联合指挥所设在首都郊外的地下工事里。每个营都配有随军牧师，新教和天主教的牧师由教会联合会推荐，按营里士兵的信仰比例派驻。军费常年占国内生产总值近百分之五，一半以上花在北部停火线和南部边境上。"
       en: "The Ambohara Federal Armed Forces were formed in June 2017 from the units of the United Republic's Highland Military District and went into the Highland War eight months after the Federation was founded. They are the largest armed forces on Ranova: about 85,000 regulars and 120,000 reservists, with eighteen months' national service for men aged 18 to 25 and twenty-four months of alternative service in church hospitals and schools for conscientious objectors on religious grounds. The Chief of the General Staff commands the Army, Navy, Air Force and the Special Operations Command and is appointed on the Federal President's nomination after a hearing in the Federal Assembly's defence committee; the joint command post lies in an underground works outside the capital. Every battalion has a chaplain, Protestant and Catholic chaplains being recommended by the Council of Churches in proportion to the faiths of the soldiers. Defence takes close to five per cent of GDP, more than half of it spent on the northern ceasefire line and the southern border."
 
   - id: mil_d37ky3
@@ -212,9 +213,9 @@ forces:
       - {zh: 海军少校, en: Lieutenant Commander}
       - {zh: 海军中校, en: Commander}
       - {zh: 海军上校, en: Captain}
-      - {zh: 海军准将, en: Commodore}
-      - {zh: 海军少将, en: Rear Admiral}
-      - {zh: 海军中将, en: Vice Admiral}
+      - {zh: 海军准将, en: Commodore, grade: brigadier}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+      - {zh: 海军中将, en: Vice Admiral, grade: lieutenant_general}
     uniform:
       zh: 深蓝色海军常服，袖口金色袖章，白顶大檐帽，帽徽是锚上压着高原十字；热带季节穿白色立领礼服。
       en: A dark navy-blue service uniform with gold sleeve rings and a white-topped peaked cap whose badge shows the Highland Cross on an anchor; in the hot season, white high-collared dress.
@@ -325,6 +326,7 @@ forces:
     state: div_mj41d0
     parent: mil_y2pvfj
     type: air_command
+    branch: air_defence
     arms: [air_defence, air]
     names: {zh: 安博哈拉联邦空军防空司令部, en: Air Defence Command}
     aliases: {zh: [联邦空军防空司令部], en: [Federal Air Defence Command]}
@@ -384,6 +386,7 @@ forces:
   - id: mil_2jrqjt
     precedence: 42
     state: div_mj41d0
+    regular: false
     type: gendarmerie
     arms: [guard]
     names: {zh: 安博哈拉国民警卫队, en: Ambohara National Guard}
@@ -413,8 +416,8 @@ forces:
       - {zh: 国民警卫队少校, en: "Major, National Guard"}
       - {zh: 国民警卫队中校, en: "Lieutenant Colonel, National Guard"}
       - {zh: 国民警卫队上校, en: "Colonel, National Guard"}
-      - {zh: 国民警卫队准将, en: "Brigadier General, National Guard"}
-      - {zh: 国民警卫队少将, en: "Major General, National Guard"}
+      - {zh: "国民警卫队准将", en: "Brigadier General, National Guard", grade: brigadier}
+      - {zh: "国民警卫队少将", en: "Major General, National Guard", grade: major_general}
     uniform:
       zh: 橄榄色制服，黑色贝雷帽，帽徽是银色盾牌上的十颗星，左肩挂白色饰绳；检查站执勤时穿反光背心。
       en: An olive uniform with a black beret whose badge is ten stars on a silver shield and a white lanyard on the left shoulder; at checkpoints, a reflective vest.

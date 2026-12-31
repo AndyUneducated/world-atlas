@@ -128,7 +128,9 @@ def brief(state: str) -> dict:
            # M315: whether a rank is off the officers' ladder is a field, not read from the rank's words
            "rank": "A commander's rank is a rung of a ladder of the state's forces. A member of a staff whose rank is none says which kind it "
                    "is beside it: rank_standing: honorary (the rank then ends （荣誉军衔）), former (ends （原衔）) or enlisted (a senior "
-                   "enlisted adviser's grade). See docs/military.md.",
+                   "enlisted adviser's grade). A general officer's rank counts toward the state's band: how many generals it "
+                   "has and how high its highest rank stands are held to its regime and strength (world/registry/rank-bands.yaml; "
+                   "build.py --check names the state when a card takes it out of band). See docs/military.md「将官和兵力」.",
            "people": [], "places": [], "parties": [], "organisations": [], "orders": []}
     for en, rs in roles.items():
         mine = [r for r in rs if r["role"] and (under(ents[r["at"]]) or ents[r["at"]].get("kind") in ("party", "organization", "bloc")

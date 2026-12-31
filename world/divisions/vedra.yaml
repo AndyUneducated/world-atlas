@@ -134,17 +134,15 @@ divisions:
       law: {zh: 联邦宪法, en: The Federal Constitution}
       judges: 12
       notes: {zh: 十二名法官由联邦议院和联邦参议院各选六名，每年要裁决几十起联邦与各单位的权限争议。, en: 'Its twelve judges are chosen six by the Federal Assembly and six by the Federal Senate, and it rules on dozens of disputes between the federation and its units each year.'}
+    regime: electoral
     military:
       active: 118000
       reserve: 210000
       strength: 4
       forces:
       - names: {zh: 联邦国防军, en: Federal Armed Forces}
-        branches: [army, navy, air_force, marines]
       - names: {zh: 联邦边防和海岸警卫队, en: Federal Border and Coast Guard}
-        branches: [border_guard, coast_guard]
       - names: {zh: 下谷军政署警备部队, en: Lower Valley Administration Garrison}
-        branches: [gendarmerie]
       service: {zh: 18–27 岁公民须服 9 个月兵役，可改服 12 个月社会服务, en: Citizens of 18–27 serve 9 months of military service or 12 months of civilian service}
       equipment: {zh: 坦克、自行火炮、战斗机、无人机和一支以斯特拉日岛为基地的近海舰队，大多为本国和外国合作生产。, en: 'Tanks, self-propelled guns, fighters, drones and a coastal fleet based on Strazh Island, much of it built at home or under licence.'}
       budget_gdp: 2.1
@@ -3267,17 +3265,15 @@ divisions:
       law: {zh: 共和国宪法, en: The Constitution of the Republic}
       judges: 9
       notes: {zh: 九名法官由总统提名、国民议会批准，近十年没有作出过一项不利于政府的判决。, en: Its nine judges are nominated by the president and confirmed by the National Assembly; in ten years it has not ruled against the government once.}
+    regime: authoritarian
     military:
       active: 86000
       reserve: 150000
       strength: 3
       forces:
       - names: {zh: 卡斯特里亚国民军, en: Kastrian National Army}
-        branches: [army, air_force, navy]
       - names: {zh: 国家安全总局特勤部队, en: State Security Special Forces}
-        branches: [special_forces, police]
       - names: {zh: 边防部队, en: Border Troops}
-        branches: [border_guard]
       service: {zh: 18–27 岁男子须服 12 个月兵役, en: Men of 18–27 serve 12 months of compulsory military service}
       equipment: {zh: 以装甲车、直升机和防空系统为主，无人机和监控设备从中国购买。, en: 'Mostly armoured vehicles, helicopters and air defences; drones and surveillance equipment are bought from China.'}
       budget_gdp: 2.6
@@ -4558,15 +4554,14 @@ divisions:
       law: {zh: 共和国宪法与三个共同体的家事法, en: The Constitution and the family laws of the three communities}
       judges: 9
       notes: {zh: 九名法官三个共同体各三名，婚姻、继承等家事案件按当事人所属共同体的法律审理。, en: 'Three of its nine judges come from each community, and family cases such as marriage and inheritance are tried under the law of the parties'' own community.'}
+    regime: electoral
     military:
       active: 12000
       reserve: 40000
       strength: 2
       forces:
       - names: {zh: 共和国国防军, en: Republican Defence Force}
-        branches: [army, air_defence]
       - names: {zh: 边防和海岸警卫队, en: Border and Coast Guard}
-        branches: [border_guard, coast_guard]
       service: {zh: 19–25 岁男子须服 10 个月兵役，三个共同体的士兵编在同一个连, en: Men of 19–25 serve 10 months; soldiers of all three communities serve in the same companies}
       equipment: {zh: 轻型装甲车、迫击炮和便携式防空导弹，没有战斗机。, en: 'Light armour, mortars and portable air-defence missiles; no combat aircraft.'}
       budget_gdp: 3.0
@@ -4864,17 +4859,15 @@ divisions:
       law: {zh: 共和国宪法, en: The Constitution of the Republic}
       judges: 7
       notes: {zh: 七名法官终身任职到七十岁，近年最受关注的判决是难民的福利资格案。, en: Its seven judges serve until seventy; its most watched recent ruling concerned refugees' right to benefits.}
+    regime: electoral
     military:
       active: 18000
       reserve: 60000
       strength: 2
       forces:
       - names: {zh: 塞韦尔纳国防军, en: Severnan Defence Force}
-        branches: [army, navy, air_force]
       - names: {zh: 海岸警卫队, en: Coast Guard}
-        branches: [coast_guard]
       - names: {zh: 维和营, en: Peacekeeping Battalion}
-        branches: [peacekeepers]
       service: {zh: 19 岁起可选择服 9 个月兵役或社会服务，无强制兵役, en: 'From 19, nine months of military or civilian service by choice; no conscription'}
       equipment: {zh: 巡逻舰、潜艇、少量战斗机和一支在下谷停火线执勤的维和营。, en: 'Patrol ships, submarines, a few fighters and a peacekeeping battalion on the Lower Valley ceasefire line.'}
       budget_gdp: 1.3
@@ -5200,15 +5193,14 @@ divisions:
       law: {zh: 共和国基本法, en: The Basic Law of the Republic}
       judges: 7
       notes: {zh: 七名职业法官审理法律问题，事实问题交给抽签产生的陪审团。, en: Seven professional judges decide points of law; questions of fact go to juries drawn by lot.}
+    regime: communal
     military:
-      active: 1500
+      active: 1000
       reserve: 6000
       strength: 1
       forces:
       - names: {zh: 塔拉什海岸警卫队, en: Talash Coast Guard}
-        branches: [coast_guard]
       - names: {zh: 公民防卫队, en: Citizens' Defence Corps}
-        branches: [militia]
       service: {zh: 无兵役；18–40 岁公民每年参加一周民防训练, en: No military service; citizens of 18–40 train in civil defence for one week a year}
       equipment: {zh: 巡逻艇和轻武器，没有重型装备。, en: Patrol boats and small arms; no heavy weapons.}
       budget_gdp: 0.6
@@ -5431,13 +5423,13 @@ divisions:
       law: {zh: 城邦宪章与商法, en: The City Charter and the commercial code}
       judges: 5
       notes: {zh: 五名法官中两名从外国聘请，以示公正；它也是岛上各国企业最常用的仲裁机构。, en: Two of its five judges are hired from abroad to show impartiality; it is also the arbitration court most used by firms from every state on the island.}
+    regime: mercantile
     military:
       active: 3000
       reserve: 2000
       strength: 1
       forces:
       - names: {zh: 城邦卫队, en: City Guard}
-        branches: [guard, coast_guard]
       service: {zh: 无兵役，城邦卫队为职业部队, en: No military service; the City Guard is a professional force}
       equipment: {zh: 巡逻艇、装甲警车和全岛最密的监控摄像网络。, en: 'Patrol boats, armoured police vehicles and the densest camera network on the island.'}
       budget_gdp: 0.4
@@ -5624,13 +5616,13 @@ divisions:
       law: {zh: 共管条约, en: The Condominium Treaty}
       judges: 6
       notes: {zh: 两国各派三名法官，专门裁决两国法域之间的管辖权争议；一般案件仍由两国各自的法院审理。, en: 'Each state sends three judges, who rule only on disputes over which state''s courts have jurisdiction; ordinary cases go to the two states'' own courts.'}
+    regime: mandate
     military:
       active: 0
       reserve: 0
       strength: 1
       forces:
       - names: {zh: 两国警察, en: The two police forces}
-        branches: [police]
       service: {zh: 无兵役；居民按所选国籍在瓦尼亚或卡斯特里亚服役, en: No military service of its own; residents serve in Vania or Kastria by the nationality they chose}
       equipment: {zh: 城市非军事化，只有两国的警察。, en: The city is demilitarised; only the two states' police are present.}
       budget_gdp: 0

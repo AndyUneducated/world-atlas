@@ -2,13 +2,15 @@
 # three communities serve in the same companies: two mountain infantry brigades (the 1st on the Lower Valley ceasefire
 # line, the 2nd in the north and south valleys) and an air-defence battalion; no aircraft, no divisions. Brigade
 # commands rotate among the Catholic, Muslim and Hearth communities by a rule written down in the 2030s; the
-# Commander-in-Chief and his two deputies must come from the three communities. Only two generals: the
-# Commander-in-Chief (major general) and the commander of the 1st Brigade on the line (brigadier general). The Border
+# Commander-in-Chief and his two deputies must come from the three communities. Seven generals since 2049 (M324): the
+# Commander-in-Chief (lieutenant general), the Chief of Staff and the commander of the 1st Brigade on the line (major
+# generals), the two deputies, the commander of the 2nd Brigade and the head of conscription (brigadier generals). The Border
 # and Coast Guard belongs to the Ministry of the Interior and has its own ranks. Honours: pomp low.
 forces:
   - id: mil_56g3en
     precedence: 8
     state: div_wnxb26
+    regular: true
     type: armed_forces
     names: {zh: 共和国国防军, en: Republican Defence Force, art-x-vanian: "Republikanska obrana"}
     aliases: {zh: [特里瓦莱共和国国防军, 特里瓦莱国防军], en: [Trivalean Defence Force]}
@@ -41,8 +43,9 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 灰绿色常服，肩章，左胸一排勋表；右臂是三谷臂章，一块灰绿底上绣三条并排的白色山谷线。山地步兵戴深灰色毡制山地帽，军官帽徽是一口银色的井。士兵的识别牌上不写教派。
@@ -52,7 +55,7 @@ forces:
       zh: 轻型轮式装甲车约九十辆、八十一毫米和一百二十毫米迫击炮、便携式防空导弹，六架运输直升机停在梅杜里机场的一角；没有坦克，没有战斗机。
       en: About 90 light wheeled armoured vehicles, 81 mm and 120 mm mortars, portable air-defence missiles and six transport helicopters kept in a corner of Meduri Airport; no tanks and no combat aircraft.
     notes:
-      zh: "共和国国防军在 1940 年王国解体、三谷宣布独立时由北谷的天主教民兵、南谷的清真寺卫队和中谷的火守护卫队合编而成，建军协议规定三家的士兵编在同一个连里，这条规定一直沿用至今。它有一万二千名现役军人，十九到二十五岁的男子服十个月兵役，没有师，只有两个山地步兵旅和一个防空营。2020 年谷地战争中国防军守不住下谷，却守住了南北两个山口，让十几万下谷居民翻山撤出，三个共同体的议员因此一致投票向全军集体授予三谷勋章。按宪法，总司令和两名副总司令必须分属三个共同体；旅长的任命也按共同体轮流，2030 年代写进了国防部的规章。军中只用国语下口令，食堂同时做三种伙食，礼拜五、礼拜天和火节三天的值班表要提前三个月排好。"
+      zh: "共和国国防军在 1940 年王国解体、三谷宣布独立时由北谷的天主教民兵、南谷的清真寺卫队和中谷的火守护卫队合编而成，建军协议规定三家的士兵编在同一个连里，这条规定一直沿用至今。它有 {{force.strength}} 名现役军人，十九到二十五岁的男子服十个月兵役，没有师，只有两个山地步兵旅和一个防空营。2020 年谷地战争中国防军守不住下谷，却守住了南北两个山口，让十几万下谷居民翻山撤出，三个共同体的议员因此一致投票向全军集体授予三谷勋章。按宪法，总司令和两名副总司令必须分属三个共同体；旅长的任命也按共同体轮流，2030 年代写进了国防部的规章。军中只用国语下口令，食堂同时做三种伙食，礼拜五、礼拜天和火节三天的值班表要提前三个月排好。"
       en: "The Republican Defence Force was formed in 1940, when the kingdom broke up and the three valleys declared independence, from the Catholic militia of the north valley, the mosque guards of the south valley and the fire-keepers' guard of the middle valley. Its founding agreement put soldiers of all three communities in the same companies, and that rule still stands. It has 12,000 regulars, with men of 19 to 25 serving ten months, and no divisions: two mountain infantry brigades and an air-defence battalion. In the Valley War of 2020 it could not hold the Lower Valley but did hold the northern and southern passes, through which more than a hundred thousand of the valley's people escaped over the mountains; members of all three communities in the Assembly voted together to confer the Order of the Three Valleys on the whole force. By the constitution the Commander-in-Chief and the two Deputy Commanders-in-Chief must come from the three communities, and brigade commands rotate among them under a rule written into the defence ministry's regulations in the 2030s. Orders are given only in the national language, the messes cook three kinds of meals, and duty rosters for Friday, Sunday and the fire festival are drawn up three months ahead."
 
   - id: mil_14nb1y
@@ -87,8 +90,8 @@ forces:
       zh: 三个山地步兵营、一个迫击炮营和一个侦察连，轻型装甲车约四十辆；按停火协议，营地里的迫击炮和装甲车定期由国际观察团清点。
       en: Three mountain infantry battalions, a mortar battalion and a reconnaissance company, with about 40 light armoured vehicles; under the ceasefire agreement its mortars and armour are counted regularly by the international observer mission.
     notes:
-      zh: "第 1 山地步兵旅驻梅杜里以北的停火线前沿营地，平常就叫「第一步兵旅」，负责特里瓦莱一侧的全部哨位，士兵每两周换一次岗；线上的哨位和禁区编成[[mil_byb4rs]]，三个营轮流上线，旅的防区是整个首都辖区。2020 年谷地战争中，它的第 2 山地步兵营在下谷北口的公路上守了九天，当时的连长[[per_hc7rfr]]现在是国防部长。旅里每月派一名军官随[[per_83v1pt]]去老桥边参加停火会晤。因为离线最近，它是国防军里唯一由准将指挥的旅。"
-      en: "The 1st Mountain Infantry Brigade, usually just called the 1st Infantry Brigade, is based at the Ceasefire Line Forward Camp north of Meduri and mans every post on Trivale's side of the line, its soldiers relieved every two weeks; the posts and the restricted zone on the line form the [[mil_byb4rs]], to which its three battalions go up in turn, and the brigade's zone is the whole of the capital's territory. In the Valley War of 2020 its 2nd Mountain Infantry Battalion held the road at the northern mouth of the Lower Valley for nine days; one of its company commanders then, [[per_hc7rfr]], is now Minister of Defence. Each month the brigade sends an officer with [[per_83v1pt]] to the ceasefire meeting by the old bridge. Being nearest the line, it is the only brigade in the Defence Force commanded by a brigadier general."
+      zh: "第 1 山地步兵旅驻梅杜里以北的停火线前沿营地，平常就叫「第一步兵旅」，负责特里瓦莱一侧的全部哨位，士兵每两周换一次岗；线上的哨位和禁区编成[[mil_byb4rs]]，三个营轮流上线，旅的防区是整个首都辖区。2020 年谷地战争中，它的第 2 山地步兵营在下谷北口的公路上守了九天，当时的连长[[per_hc7rfr]]现在是国防部长。旅里每月派一名军官随[[per_83v1pt]]去老桥边参加停火会晤。因为离线最近，它是国防军里唯一由少将指挥的旅。"
+      en: "The 1st Mountain Infantry Brigade, usually just called the 1st Infantry Brigade, is based at the Ceasefire Line Forward Camp north of Meduri and mans every post on Trivale's side of the line, its soldiers relieved every two weeks; the posts and the restricted zone on the line form the [[mil_byb4rs]], to which its three battalions go up in turn, and the brigade's zone is the whole of the capital's territory. In the Valley War of 2020 its 2nd Mountain Infantry Battalion held the road at the northern mouth of the Lower Valley for nine days; one of its company commanders then, [[per_hc7rfr]], is now Minister of Defence. Each month the brigade sends an officer with [[per_83v1pt]] to the ceasefire meeting by the old bridge. Being nearest the line, it is the only brigade in the Defence Force commanded by a major general."
 
   - id: mil_gv4wb9
     precedence: 10
@@ -220,6 +223,7 @@ forces:
   - id: mil_7bd6mq
     precedence: 14
     state: div_wnxb26
+    regular: false
     type: border
     arms: [coastal, guard]
     names: {zh: 边防和海岸警卫队, en: Border and Coast Guard}
@@ -238,6 +242,7 @@ forces:
         name: {zh: "玛娅·凯里亚什维利", en: "Maia Keriashvili"}
     motto: {zh: "口岸开门，也要关门", en: "A crossing opens, and a crossing closes"}
     honours: []
+    ranks_ungraded: below_general
     ranks:
       - {zh: 边防少尉, en: Border Guard Second Lieutenant}
       - {zh: 边防中尉, en: Border Guard Lieutenant}
@@ -261,6 +266,7 @@ forces:
     state: div_wnxb26
     parent: mil_7bd6mq
     type: flotilla
+    branch: coast_guard
     arms: [coastal, border, guard]
     names: {zh: 边防和海岸警卫队海上支队, en: Maritime Squadron of the Border and Coast Guard}
     aliases: {zh: [萨兰巴尔海上支队], en: [Salambar Maritime Squadron]}

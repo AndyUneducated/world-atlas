@@ -167,12 +167,21 @@ export type UnitType = (typeof UNIT_TYPE_VALUES)[number];
 /** What a station serves (M315; before it the site told a metro station by its `source`): written on every station (`serves`; a railway's own `service` is its trains, another thing), by the region build on the stations it lays out. The value's name heads the station's card and its icon is the card's; the build holds it to the lines that stop there (a metro station's are metro lines, a railway station's are not). */
 export const STATION_SERVICE_VALUES = ["rail", "metro"] as const;
 export type StationService = (typeof STATION_SERVICE_VALUES)[number];
-/** Why part of a force's strength is not in the total of the force above it (a force's `strength_apart.as`, M317; atlas/military.py strength_errors). double_counted: the same people are in another force's figure, and `in` names that force or those forces (a joint command manned by the services, a brigade lent to it, a unit counted with its division). separate_roll: they stand on a roll the force above does not keep (levies serving by turns, volunteers, auxiliaries). reserve: reservists, where the force above counts its standing people. */
-export const STRENGTH_APART_VALUES = ["double_counted", "separate_roll", "reserve"] as const;
+/** Why part of a force's strength is not in the total of the force above it (a force's `strength_apart.as`, M317; atlas/military.py strength_errors). double_counted: the same people are in another force's figure, and `in` names that force or those forces (a joint command manned by the services, a brigade lent to it, a unit counted with its division). separate_roll: they stand on a roll the force above does not keep (levies serving by turns, volunteers, auxiliaries). reserve: reservists, where the force above counts its standing people. under_command (M324): a command's reason (a force whose type says it commands, `commands` on force_type's values): its people are those of the services named in `in`, placed under its command. Held: each service named is strong enough for its own formations and those of its branch under the commands together, and the services together for their own formations and all that the commands command. */
+export const STRENGTH_APART_VALUES = ["double_counted", "separate_roll", "reserve", "under_command"] as const;
 export type StrengthApart = (typeof STRENGTH_APART_VALUES)[number];
 /** A rank that is not a rung of the officers' ladder of the person's state (M315; before it two regular expressions read it from the rank's words): honorary (a sovereign's, a patron's), former (kept from an earlier service), enlisted (a senior enlisted adviser's grade). Written on the person's record (`rank_standing`); atlas/military.py rank_errors holds a rank without one to the ladders. */
 export const RANK_STANDING_VALUES = ["honorary", "former", "enlisted"] as const;
 export type RankStanding = (typeof RANK_STANDING_VALUES)[number];
+/** The grade of a general officers' rung of a rank ladder (a force's `ranks[].grade`, M324), lowest first: what the rung stands for, whatever it is called (a Generalmajor, a 少将 and a Brigadeführer are major_general; a ladder may lack a grade: no brigadier in a Soviet or a German one). A rung without one is below general. atlas/ranks.py counts a state's general officers by it and holds them to world/registry/rank-bands.yaml. */
+export const GENERAL_GRADE_VALUES = ["brigadier", "major_general", "lieutenant_general", "general", "army_general", "marshal", "grand_marshal"] as const;
+export type GeneralGrade = (typeof GENERAL_GRADE_VALUES)[number];
+/** The family of a state's regime (a state's `nation.regime`, M324): what kind of state it is for the rules that differ by it. world/registry/rank-bands.yaml gives each family its bands of general officers (atlas/ranks.py). electoral: governments change by election. cadre: a ruling party's cadres. totalitarian: a leader and a movement over everything. authoritarian: a strongman, a junta or a dominant party behind elections. court: a monarch's or a dynasty's court. sacred: a religious order or teaching rules. mercantile: merchants, a company or a port. communal: communes, clans or a movement without a state's offices. mandate: administered under an outside mandate or by several states. */
+export const REGIME_VALUES = ["electoral", "cadre", "totalitarian", "authoritarian", "court", "sacred", "mercantile", "communal", "mandate"] as const;
+export type Regime = (typeof REGIME_VALUES)[number];
+/** Why a rank ladder has no graded rung (a force's `ranks_ungraded`, M324; atlas/ranks.py): below_general: no rung of it stands for a general officer's grade (a border guard whose highest rank is a colonel, a guard of a few hundred under a captain). A ladder that has such a rung grades it, whatever the rung is called: titles of a force's own are graded by what they stand for. */
+export const RANKS_UNGRADED_VALUES = ["below_general"] as const;
+export type RanksUngraded = (typeof RANKS_UNGRADED_VALUES)[number];
 
 // ---- shared shapes (schema/types.json) ----
 /** A card's name in each language it has one; zh and en always. */
@@ -388,6 +397,8 @@ export type War = {
 export type NationFacts = {
   ideology: Localized[];
   government: Localized;
+  /** The family of its regime (M324): what kind of state it is for the rules that differ by it. A state that has forces states it (atlas/ranks.py: its general officers are held to the band of its regime and regular strength, world/registry/rank-bands.yaml). */
+  regime?: Regime;
   head: Seat;
   /** The heir to a hereditary head of state, or the open question of the succession. */
   heir?: Seat;
@@ -425,10 +436,14 @@ export type NationFacts = {
   military: {
     active: number;
     reserve: number;
+    /** The sentence that says its ranks are inflated (M324): it has more general officers, or a higher rank at the top, than the band of its regime and regular strength, and on purpose. A state that states it is held to be above its band (atlas/ranks.py: it cannot be claimed idly) and within the table's limits for such a state; the card shows the sentence in its military section, and no other text of the card need repeat it. */
+    rank_inflation?: Localized;
     /** 1 (token) to 5 (great power). */
     strength: 1 | 2 | 3 | 4 | 5;
+    /** Its armed and security forces by name, each with a force card at the top of a tree (world/military). */
     forces: {
       names: Localized;
+      /** The branches that serve in it: its top force's and those of every force under it (M324: written by the build from the force cards, atlas/military.py write_branches; a source that lists them is refused). */
       branches: ForceBranch[];
     }[];
     service: Localized;
@@ -830,11 +845,11 @@ export type ForceFacts = {
   zone?: string[];
   garrisons?: string[];
   strength: number;
-  /** Of `strength`, the people the total of the force above does not count (M317), and why (`as`: they are counted in another force's strength, named in `in`; they stand on a roll of their own; they are reservists). The forces under a force, less what each holds apart, are together no stronger than it (atlas/military.py strength_errors). Written only by a force that has one above it. */
+  /** Of `strength`, the people the total of the force above does not count (M317), and why (`as`: they are counted in another force's strength, named in `in`; they stand on a roll of their own; they are reservists; M324: they are the services' people under this command, the services named in `in`). The forces under a force, less what each holds apart, are together no stronger than it (atlas/military.py strength_errors). Written only by a force that has one above it. */
   strength_apart?: {
     count: number;
     as: StrengthApart;
-    /** For `double_counted`, and only for it: the force or forces whose strength these people are counted in (not this force's own line above or below). Held: together they are strong enough for all that is counted into them beside their own forces (atlas/military.py strength_errors). */
+    /** For `double_counted` and `under_command`, and only for them: the force or forces whose strength these people are counted in (not this force's own line above or below). Held (atlas/military.py strength_errors): for double_counted, together they are strong enough for all that is counted into them beside their own forces; for under_command, no service named has more of its branch under commands than it is strong, and the commands together command no more than the services have. */
     in?: string | string[];
   };
   /** What kind of troops it is itself (M314), the most particular first; beside what its type gives. Not inherited. */
@@ -847,7 +862,26 @@ export type ForceFacts = {
   motto: Localized;
   titles?: Localized[];
   honours?: Honour[];
-  ranks?: Localized[];
+  /** The officers' rank ladder, lowest first (on the armed forces or a service). M324: a rung of general officers states its `grade` (schema/enums.json general_grade), whatever the rung is called; atlas/ranks.py holds the grades to rise up the ladder and counts the state's generals by them. */
+  ranks?: {
+    zh: string;
+    en: string;
+    grade?: GeneralGrade;
+    /** A rank created by decree for one holder (M324): at most one person holds it, and it is not judged against the band's highest grade (it still counts as a general officer). */
+    personal?: boolean;
+    /** The year a reform took the rung off the ladder (M324): nobody holds it now; a career entry before that year may still state it, and the check of careers knows its grade. */
+    until?: number;
+    /** The dress of this rank alone, where it differs from the force's (M324): a portrait of its holder is drawn in it (atlas/pictures.py), in place of the force's uniform. */
+    uniform?: {
+      zh: string;
+      en: string;
+      prompt: string;
+    };
+  }[];
+  /** On a force with none above it, and only there (M324): whether its people are counted in its state's regular strength (`nation.military.active`): true for standing forces, false for a militia, a reserve, part-time volunteers, or a police or paramilitary the state counts apart. The state's `active` is the sum of its forces that say true (atlas/ranks.py); that figure picks the band of its general officers. */
+  regular?: boolean;
+  /** On a force whose ladder (`ranks`) has no graded rung (M324): that it ends below general officers' grades. */
+  ranks_ungraded?: RanksUngraded;
   /** The enlisted grades its senior enlisted advisers bear (M315), beside `ranks`, the officers' ladder: a person whose record says rank_standing: enlisted bears one of them (atlas/military.py rank_errors). */
   enlisted_ranks?: Localized[];
   uniform?: {

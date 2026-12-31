@@ -188,9 +188,7 @@ def annotate(world, entities: dict) -> list[str]:
             tops.setdefault(f.get("state"), set()).add(f["names"]["zh"])
     for st, have in tops.items():
         listed = {x["names"]["zh"] for x in (((entities.get(st) or {}).get("nation") or {}).get("military") or {}).get("forces") or []}
-        for n in sorted(listed - have):
-            errors.append(f"{st}: its card lists the force {n}, which has no force card at the top (no parent)")
-        for n in sorted(have - listed):
+        for n in sorted(have - listed):  # the other way (a listed force without a card) is write_branches', for every state and union
             errors.append(f"{st}: the force {n} has no parent but is not among the forces its state's card lists")
 
     # an other name may not be another force's own name either (it would then link neither)
@@ -305,6 +303,7 @@ def annotate(world, entities: dict) -> list[str]:
         elif hq.get("bbox"):
             e["bbox"] = hq["bbox"]
         entities[fid] = e
+    errors += write_branches(entities)
     # each place a force garrisons names it, the forces in their state's order of precedence
     for fid, f in sorted(by_id.items(), key=lambda kv: precedence(kv[1])):
         if fid not in entities:
@@ -312,6 +311,57 @@ def annotate(world, entities: dict) -> list[str]:
         for g in f.get("garrisons") or []:
             if (entities.get(g) or {}).get("kind") == "place":
                 entities[g].setdefault("garrisons", []).append(fid)
+    return errors
+
+
+def write_branches(entities: dict) -> list[str]:
+    """M324: the branches a state's card shows under each of its forces come from the force cards, the one place a
+    force's branch is written. Until M324 the state's record listed them a second time (`nation.military.forces[]
+    .branches`), and a quarter of the lists named a branch no force of the tree had. A force's line is the branch of
+    its top force and of every force under it, in the order of the enum; `joint` is left out where a service stands
+    in the tree (the services then say what serves in it), and a unit lent in whole from another force adds none. A union's card lists its joint forces, whose cards
+    stand under member states: they are found by the union their tree states. Returns the forces a card lists that
+    have no card at the top of a tree: without one there is nothing to say what they are."""
+    order = schema.values("force_branch")
+    tops: dict[tuple[str, str], str] = {}
+    for fid, e in sorted(entities.items()):
+        if e.get("kind") == "force" and not e["force"].get("parent"):
+            tops.setdefault((e["state"], e["names"]["zh"]), fid)
+            if e["force"].get("union"):
+                tops.setdefault((e["force"]["union"], e["names"]["zh"]), fid)
+
+    def lent(e: dict) -> bool:
+        held = e["force"].get("strength_apart") or {}
+        return held.get("as") == "double_counted" and held.get("count") == e["force"].get("strength")
+
+    def under(fid: str) -> tuple[set[str], bool]:
+        """(the branches of a force and of those under it, whether a service stands among them). A unit all of whose
+        people are counted in another force (lent in from another service) adds nothing: it is that force's."""
+        out, service = {entities[fid]["force"]["branch"]}, entities[fid].get("subtype") == "service"
+        for k in entities[fid]["force"]["children"]:
+            if k in entities and not lent(entities[k]):
+                more, s = under(k)
+                out, service = out | more, service or s
+        return out, service
+    errors = []
+    for eid, e in sorted(entities.items()):
+        mil = (e.get("nation") or {}).get("military") if isinstance(e.get("nation"), dict) else None
+        if not isinstance(mil, dict) or not mil.get("forces"):
+            continue
+        rows = []
+        for row in mil["forces"]:
+            top = tops.get((eid, (row.get("names") or {}).get("zh")))
+            if top is None:
+                # the row stays as written, without branches: the card is then not as its definition says, and the build stops on it
+                errors.append(f"{eid}: its card lists the force {(row.get('names') or {}).get('zh')}, which has no force card at the top of a tree "
+                              f"(world/military): its branches are the cards', so a listed force needs its card")
+                rows.append(row)
+                continue
+            have, service = under(top)
+            # `joint` says what a joint body is where no service under it says more (a joint staff, a joint command)
+            rows.append({**row, "branches": [b for b in order if b in have and (b != "joint" or not service)]})
+        # a new block: the source's own record is not written on
+        e["nation"] = {**e["nation"], "military": {**mil, "forces": rows}}
     return errors
 
 
@@ -582,6 +632,16 @@ def numbering_errors(world, entities: dict) -> list[str]:
     return out
 
 
+# the reasons a part of a force's strength is held apart that say in which force the people are (`in`)
+NAMES_WHERE = ("double_counted", "under_command")
+
+
+def _named(e: dict) -> list[str]:
+    """The forces a force's strength_apart names (`in`: one, or a list)."""
+    named = (e["force"].get("strength_apart") or {}).get("in")
+    return [named] if isinstance(named, str) else list(named or [])
+
+
 def strength_errors(world, entities: dict) -> list[str]:
     """The forces directly under a force are together no stronger than it, each counted without the people it says
     the total above leaves out (`strength_apart`, M317: counted in another force, on a roll of their own, reservists).
@@ -592,8 +652,13 @@ def strength_errors(world, entities: dict) -> list[str]:
       does. Each is a force of the same state and is neither the force itself nor in its line above or below. The
       people counted into a force are its own, beside the forces under it: so the forces named together (every set
       of them that shares a force is one pool) are strong enough for the forces under them, each less what it holds
-      apart, and all that is counted into them. Known debt: counted_in_exceeds (the pools whose figures do not yet
-      add up; docs/debt/figure-conflicts.md).
+      apart, and all that is counted into them.
+    - `under_command` (M324) is a command's reason, and only a force whose type commands may give it (force_type's
+      `commands`): a theatre or a unified command commands people who belong to the services it names in `in`. A
+      service's people stand in its own formations or in those under a command, so each service named is strong
+      enough for both together (the commands' formations by their branch), and the services together for their own
+      formations and all the commands command. The two debts of counted_in_exceeds were settled so in M324, by
+      lowering the commands' figures and saying where formations' people are counted twice.
     That the people of `separate_roll` and `reserve` are indeed on another roll is the author's word; no figure is
     read for it."""
     forces = _forces(entities)
@@ -606,7 +671,8 @@ def strength_errors(world, entities: dict) -> list[str]:
         while (fid := forces[fid]["force"].get("parent")) in forces:
             up.add(fid)
         return up
-    into: dict[str, list[str]] = {}  # a force → the forces that count people in it
+    into: dict[str, list[str]] = {}  # a force → the forces that count people in it (double_counted)
+    commanded: dict[str, list[str]] = {}  # a force → the commands whose people are its people (under_command)
     for fid, e in forces.items():
         if "strength_apart" in e["force"]:
             held = e["force"]["strength_apart"]
@@ -617,8 +683,11 @@ def strength_errors(world, entities: dict) -> list[str]:
                 out.append(f"{at}: strength_apart says how many of its people the force above does not count; it has no force above it")
             named = held.get("in")
             targets = [named] if isinstance(named, str) else list(named or [])
-            if (held["as"] == "double_counted") != bool(targets):
-                out.append(f"{at}: strength_apart `as: double_counted` says in which force its people are counted (`in: mil_…`, or a list), and no other reason does")
+            if held["as"] == "under_command" and not (TYPE.get(e["subtype"]) or {}).get("commands"):
+                out.append(f"{at}: strength_apart `as: under_command` is a command's reason, and its type {e['subtype']} is none "
+                           f"(schema/enums.json force_type: the types that say `commands`): a formation's people counted elsewhere are double_counted")
+            if (held["as"] in NAMES_WHERE) != bool(targets):
+                out.append(f"{at}: strength_apart `as: {' | '.join(NAMES_WHERE)}` says in which force its people are counted (`in: mil_…`, or a list), and no other reason does")
             elif bad := [x for x in targets if x not in forces or x == fid or x in line(fid) or fid in line(x) or forces[x].get("state") != e.get("state")]:
                 out.append(f"{at}: strength_apart.in {', '.join(bad)}: a force of the same state, and not this force or one above or below it "
                            f"(the people of a force under another are in its strength already)")
@@ -626,7 +695,7 @@ def strength_errors(world, entities: dict) -> list[str]:
                 out.append(f"{at}: strength_apart.in names a force twice")
             else:
                 for x in targets:
-                    into.setdefault(x, []).append(fid)
+                    (commanded if held["as"] == "under_command" else into).setdefault(x, []).append(fid)
         below = sum(strength(k) - apart(forces[k]) for k in e["force"]["children"])
         if below > e["force"]["strength"]:
             held = sum(apart(forces[k]) for k in e["force"]["children"])
@@ -634,17 +703,46 @@ def strength_errors(world, entities: dict) -> list[str]:
                          f"are {below:,} together" + (f" ({held:,} more are held apart)" if held else "")
                          + ": raise its strength, lower theirs, or, where one's people are counted elsewhere, say so on that force (strength_apart: {count, as})")
     out += debt.settle("strength_below_exceeds", over)
-    # the pools: forces named together by one counting force are one pool, and pools that share a force are one
-    pool_of: dict[str, set[str]] = {}
-    for fid in {f for fs in into.values() for f in fs}:
-        named = forces[fid]["force"]["strength_apart"]["in"]
-        merged = set([named] if isinstance(named, str) else named)
-        for x in list(merged):
-            merged |= pool_of.get(x, set())
-        for x in merged:
-            pool_of[x] = merged
+
+    def pools(counted: dict[str, list[str]]) -> set[frozenset]:
+        """The forces named together by one counting force are one pool, and pools that share a force are one."""
+        pool_of: dict[str, set[str]] = {}
+        for fid in sorted({f for fs in counted.values() for f in fs}):
+            named = forces[fid]["force"]["strength_apart"]["in"]
+            merged = set([named] if isinstance(named, str) else named)
+            for x in list(merged):
+                merged |= pool_of.get(x, set())
+            for x in merged:
+                pool_of[x] = merged
+        return {frozenset(p) for p in pool_of.values()}
     short = {}
-    for pool in {frozenset(p) for p in pool_of.values()}:
+    # under_command (M324): a command's people are the services' it names, placed under its command. Every person of a
+    # service stands in one formation, the service's own or one under a command, so the sums are whole: each service
+    # is strong enough for its own formations and those of its branch directly under the commands (by their `branch`),
+    # and the services together for their own formations and all that the commands command.
+    for pool in pools(commanded):
+        commands = sorted({f for x in pool for f in commanded.get(x, [])})
+        own = {x: sum(strength(k) - apart(forces[k]) for k in forces[x]["force"]["children"]) + sum(apart(forces[f]) for f in into.get(x, []))
+               for x in pool}
+        have, counted = sum(strength(x) for x in pool), sum(apart(forces[f]) for f in commands)
+        names = "、".join(forces[x]["names"]["zh"] for x in sorted(pool))
+        said = f"strength_apart `as: under_command` of {', '.join(commands[:4])}{' …' if len(commands) > 4 else ''}"
+        key = " ".join(sorted(pool))
+        if sum(own.values()) + counted > have:
+            short[key] = (f"{names}: {have:,} strong together; their own formations are {sum(own.values()):,} and {counted:,} of their people are said to be "
+                          f"under commands ({said}): together more than they have. Lower the commands' figures (a service's people are in its own "
+                          f"formations or under a command, not both)")
+            continue
+        for x in sorted(pool):
+            branch = forces[x]["force"]["branch"]
+            under = sum(strength(k) - apart(forces[k]) for f in commands if x in _named(forces[f]) for k in forces[f]["force"]["children"]
+                        if forces[k]["force"]["branch"] == branch)
+            if own[x] + under > strength(x):
+                short[key] = (f"{forces[x]['names']['zh']}: {strength(x):,} strong; its own formations are {own[x]:,} and the formations of its branch "
+                              f"({branch}) directly under the commands that name it {under:,} ({said}): together more than it has. Lower the "
+                              f"commands' formations, or, where a formation's people are another's, say so on it (strength_apart)")
+                break
+    for pool in pools(into):
         counting = sorted({f for x in pool for f in into.get(x, [])})
         have = sum(strength(x) for x in pool)
         under = sum(strength(k) - apart(forces[k]) for x in pool for k in forces[x]["force"]["children"])

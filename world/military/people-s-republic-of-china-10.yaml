@@ -14,6 +14,7 @@ forces:
   - id: mil_hr1nrb
     precedence: 242
     state: "country:CN"
+    regular: true
     type: armed_forces
     names: {zh: 中国人民解放军, en: People's Liberation Army}
     aliases: {en: [Chinese People's Liberation Army]}
@@ -57,9 +58,9 @@ forces:
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
       - {zh: 大校, en: Senior Colonel}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     uniform:
       zh: 松枝绿常服，大檐帽正中是红五星和金色「八一」字样的帽徽，肩章缀金星和枝叶，左胸勋表，右胸胸标和姓名牌；各军种在这套底色上用自己的颜色、领花和臂章区分，夏季换短袖衬衣，礼仪场合加金色绶带。
       en: A pine-green service uniform; the peaked cap carries the red star with the gold characters for 'August 1', the shoulder boards carry gold stars and sprays of leaves, with ribbon bars on the left breast and a badge and name tag on the right; each service marks itself on this base with its own colours, collar badges and sleeve patch, with short-sleeved shirts in summer and gold aiguillettes on ceremonial occasions.
@@ -68,7 +69,7 @@ forces:
       zh: 陆基、海基和空基三位一体的核力量，三艘核动力与常规动力航空母舰编成的三个航母编队，隐身战斗机和远程轰炸机，可重复使用的空天飞机，陆基中远程导弹，太空监视和反导拦截网络，以及数以万计的无人机和无人舰艇。
       en: A nuclear triad on land, at sea and in the air; three carrier groups built around nuclear and conventionally powered carriers; stealth fighters and long-range bombers; reusable spaceplanes; land-based intermediate and long-range missiles; a space surveillance and missile-defence network; and tens of thousands of drones and unmanned vessels.
     notes:
-      zh: "中国人民解放军诞生于 1927 年 8 月 1 日的南昌起义，是中国共产党领导的人民军队，由中共中央军事委员会和国家中央军事委员会统一领导和指挥，两个军委实际是一套班子，主席由国家主席[[per_zmjnjf]]兼任。军委下设陆军、海军、空军、火箭军、深空太空军、网络空间部队和联勤保障部队等军种和部队，作战指挥按东部、南部、西部、北部、中部和领地六个战区展开：「军委管总、战区主战、军种主建」。现役约二百万人，以志愿兵为主，义务兵服役两年。2016 年起它在中国的四块领地设立领地战区，马斯林山是全军最大的航天与寒区训练基地。在拉诺瓦岛，解放军不驻一兵一卒，只在使馆派驻武官。"
+      zh: "中国人民解放军诞生于 1927 年 8 月 1 日的南昌起义，是中国共产党领导的人民军队，由中共中央军事委员会和国家中央军事委员会统一领导和指挥，两个军委实际是一套班子，主席由国家主席[[per_zmjnjf]]兼任。军委下设陆军、海军、空军、火箭军、深空太空军、网络空间部队和联勤保障部队等军种和部队，作战指挥按东部、南部、西部、北部、中部和领地六个战区展开：「军委管总、战区主战、军种主建」。现役约 {{force.strength}} 人，以志愿兵为主，义务兵服役两年。2016 年起它在中国的四块领地设立领地战区，马斯林山是全军最大的航天与寒区训练基地。在拉诺瓦岛，解放军不驻一兵一卒，只在使馆派驻武官。"
       en: "The People's Liberation Army was born in the Nanchang Uprising of 1 August 1927 and is the people's army led by the Communist Party of China, under the unified leadership and command of the Party's and the State's Central Military Commissions, which are in practice one body chaired by the President, [[per_zmjnjf]]. Under the Commission are the Ground Force, Navy, Air Force, Rocket Force, Deep Space Force, Cyberspace Force and Joint Logistic Support Force, while operations are commanded through six theatres, Eastern, Southern, Western, Northern, Central and the Territories: 'the Commission runs the whole, the theatres fight, the services build'. It has about two million regulars, mostly volunteers, with conscripts serving two years. Since 2016 it has kept a Territories Theatre in China's four territories, and Maslin Mountain is its largest space and cold-weather training base. On Ranova it keeps not a single soldier, only defence attachés at its embassy."
 
   # ── Services ──
@@ -141,9 +142,9 @@ forces:
       - {zh: 海军中校, en: Commander}
       - {zh: 海军上校, en: Captain}
       - {zh: 海军大校, en: Senior Captain}
-      - {zh: 海军少将, en: Rear Admiral}
-      - {zh: 海军中将, en: Vice Admiral}
-      - {zh: 海军上将, en: Admiral}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+      - {zh: 海军中将, en: Vice Admiral, grade: lieutenant_general}
+      - {zh: 海军上将, en: Admiral, grade: general}
     uniform:
       zh: 冬季藏青色常服、夏季白色常服，大檐帽帽徽在八一五星外加一圈金锚和麦穗，肩章底色为藏青，领花是金锚；舰上穿海洋迷彩作训服，水兵戴飘带帽。
       en: Dark navy-blue service dress in winter and white in summer; the cap badge sets the August 1 star within a gold anchor and wheat ears, the shoulder boards are navy blue and the collar badges gold anchors; at sea, ocean-camouflage working dress, with ribboned caps for sailors.
@@ -344,8 +345,8 @@ forces:
     aliases: {zh: [中国人民解放军东部战区], en: [PLA Eastern Theatre Command]}
     founded: "2016.02"
     hq_in: "country:CN"
-    strength: 380000
-    strength_apart: {count: 380000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
+    strength: 277000
+    strength_apart: {count: 277000, as: under_command, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
     commander:
       title: {zh: 东部战区司令员, en: Commander of the Eastern Theatre Command}
       name: {zh: 郭金林, en: Guo Jinlin}
@@ -375,8 +376,8 @@ forces:
     aliases: {zh: [中国人民解放军南部战区], en: [PLA Southern Theatre Command]}
     founded: "2016.02"
     hq_in: "country:CN"
-    strength: 330000
-    strength_apart: {count: 330000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
+    strength: 235000
+    strength_apart: {count: 235000, as: under_command, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
     commander:
       title: {zh: 南部战区司令员, en: Commander of the Southern Theatre Command}
       name: {zh: 詹明亮, en: Zhan Mingliang}
@@ -406,8 +407,8 @@ forces:
     aliases: {zh: [中国人民解放军西部战区], en: [PLA Western Theatre Command]}
     founded: "2016.02"
     hq_in: "country:CN"
-    strength: 300000
-    strength_apart: {count: 300000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
+    strength: 180000
+    strength_apart: {count: 180000, as: under_command, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
     commander:
       title: {zh: 西部战区司令员, en: Commander of the Western Theatre Command}
       name: {zh: 乌力吉, en: Ulji}
@@ -437,8 +438,8 @@ forces:
     aliases: {zh: [中国人民解放军北部战区], en: [PLA Northern Theatre Command]}
     founded: "2016.02"
     hq_in: "country:CN"
-    strength: 300000
-    strength_apart: {count: 300000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
+    strength: 259000
+    strength_apart: {count: 259000, as: under_command, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
     commander:
       title: {zh: 北部战区司令员, en: Commander of the Northern Theatre Command}
       name: {zh: 东方雪松, en: Dongfang Xuesong}
@@ -468,8 +469,8 @@ forces:
     aliases: {zh: [中国人民解放军中部战区], en: [PLA Central Theatre Command]}
     founded: "2016.02"
     hq_in: "country:CN"
-    strength: 260000
-    strength_apart: {count: 260000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
+    strength: 245000
+    strength_apart: {count: 245000, as: under_command, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
     commander:
       title: {zh: 中部战区司令员, en: Commander of the Central Theatre Command}
       name: {zh: 华晓薇, en: Hua Xiaowei}
@@ -499,8 +500,8 @@ forces:
     aliases: {zh: [中国人民解放军领地战区], en: [PLA Territories Theatre Command]}
     founded: "2016.02"
     hq: poi_bkhms6
-    strength: 52000
-    strength_apart: {count: 52000, as: double_counted, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
+    strength: 48000
+    strength_apart: {count: 48000, as: under_command, in: [mil_n0wcyh, mil_bxqdb4, mil_f7tszv]}
     commander:
       title: {zh: 领地战区司令员, en: Commander of the Territories Theatre Command}
       name: {zh: 芦宇豪, en: Lu Yuhao}
@@ -532,7 +533,7 @@ forces:
     aliases: {zh: [东海舰队], en: [East Sea Fleet]}
     founded: "1955.07"
     hq_in: "country:CN"
-    strength: 70000
+    strength: 44000
     commander:
       title: {zh: 东部战区海军司令员, en: Commander of the Eastern Theatre Navy}
       name: {zh: 江琦, en: Jiang Qi}
@@ -591,7 +592,7 @@ forces:
     aliases: {zh: [南海舰队], en: [South Sea Fleet]}
     founded: "1949.05"
     hq_in: "country:CN"
-    strength: 90000
+    strength: 56000
     commander:
       title: {zh: 南部战区海军司令员, en: Commander of the Southern Theatre Navy}
       name: {zh: 寇晓彤, en: Kou Xiaotong}
@@ -652,7 +653,7 @@ forces:
     aliases: {zh: [北海舰队], en: [North Sea Fleet]}
     founded: "1960.08"
     hq_in: "country:CN"
-    strength: 60000
+    strength: 37500
     commander:
       title: {zh: 北部战区海军司令员, en: Commander of the Northern Theatre Navy}
       name: {zh: 易文博, en: Yi Wenbo}
@@ -1023,7 +1024,7 @@ forces:
     zone: [div_ykkw7q]
     colour: "#2F5D7C"
     garrisons: [poi_vvtz3y, poi_zmkwxe, poi_esfqre, poi_gb80dh, poi_2nzds5, poi_mdw6r5]
-    strength: 12000
+    strength: 7500
     commander:
       title: {zh: 长夏舰队司令员, en: Commander of the Everlong Summer Fleet}
       name: {zh: 卡努莉·塔努尔, en: Kanuli Tanur}
@@ -1041,13 +1042,14 @@ forces:
       zh: 海军第九潜艇支队（塔鲁卡洞库的十二个泊位），第三十一无人舰艇支队，海军航空兵第二十一舰载机师，第五定向能防空营，第一浮动保障平台，以及赫维拉岛外海的发电场和海底研究站。
       en: The 9th Submarine Flotilla (twelve berths in the Taruka pens), the 31st Unmanned Vessel Flotilla, the 21st Naval Air Division, the 5th Directed-Energy Air Defence Battalion and the 1st Floating Support Platform, with the power field and seabed research station off Hevila Island.
     notes:
-      zh: "长夏舰队是海军唯一驻在热带大洋上的舰队，以[[div_ykkw7q]]的三座岛为基地：瓦希拉岛上是舰队司令部、地下作战指挥中心和电磁弹射的岛屿机场，塔鲁卡岛的山体里是十二个泊位的潜艇洞库和无人舰艇船坞，赫维拉岛上是激光防空阵地和浮动平台。基地离最近的有人岛也有两百多公里，补给船从[[div_xazhxw]]的码头出发。官兵和文职技术人员约一万二千人，在基鲁迈联合邦的皮卢选区投票。舰队司令员[[per_rdvrfg]]生在基鲁迈岛，是第一位伊武兰族将领。"
-      en: "The Everlong Summer Fleet is the Navy's only fleet based on the tropical ocean, on the three islands of [[div_ykkw7q]]: fleet headquarters, the underground operations centre and the island airfield with its electromagnetic catapults on Vahira, the twelve-berth submarine pens and unmanned vessel docks inside the hills of Taruka, and the laser air-defence site and floating platform at Hevila. The base is more than two hundred kilometres from the nearest inhabited island, and its supply ships sail from the quay in [[div_xazhxw]]. Its twelve thousand sailors and civilian technicians vote in the Pilu constituency of the Commonwealth of Kirumai. Its commander, [[per_rdvrfg]], was born on Kirumai and is the first Ivuran admiral."
+      zh: "长夏舰队是海军唯一驻在热带大洋上的舰队，以[[div_ykkw7q]]的三座岛为基地：瓦希拉岛上是舰队司令部、地下作战指挥中心和电磁弹射的岛屿机场，塔鲁卡岛的山体里是十二个泊位的潜艇洞库和无人舰艇船坞，赫维拉岛上是激光防空阵地和浮动平台。基地离最近的有人岛也有两百多公里，补给船从[[div_xazhxw]]的码头出发。官兵和文职技术人员约 {{force.strength}} 人，在基鲁迈联合邦的皮卢选区投票。舰队司令员[[per_rdvrfg]]生在基鲁迈岛，是第一位伊武兰族将领。"
+      en: "The Everlong Summer Fleet is the Navy's only fleet based on the tropical ocean, on the three islands of [[div_ykkw7q]]: fleet headquarters, the underground operations centre and the island airfield with its electromagnetic catapults on Vahira, the twelve-berth submarine pens and unmanned vessel docks inside the hills of Taruka, and the laser air-defence site and floating platform at Hevila. The base is more than two hundred kilometres from the nearest inhabited island, and its supply ships sail from the quay in [[div_xazhxw]]. Its {{force.strength}} sailors and civilian technicians vote in the Pilu constituency of the Commonwealth of Kirumai. Its commander, [[per_rdvrfg]], was born on Kirumai and is the first Ivuran admiral."
 
   # ── People's Armed Police ──
   - id: mil_9zz062
     precedence: 273
     state: "country:CN"
+    regular: false
     type: gendarmerie
     names: {zh: 中国人民武装警察部队, en: People's Armed Police}
     aliases: {zh: [武警部队], en: [Chinese People's Armed Police Force]}
@@ -1079,9 +1081,9 @@ forces:
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
       - {zh: 大校, en: Senior Colonel}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     uniform:
       zh: 橄榄绿常服，大檐帽上是武警帽徽（盾牌、五星、长城和松枝），领花为金色盾牌，左臂佩「中国武警」臂章；执勤时穿深橄榄色作训服和防刺背心。
       en: An olive-green service uniform; the peaked cap carries the Armed Police badge of a shield, star, Great Wall and pine sprays, the collar badges are gold shields and the left sleeve bears the 'China Armed Police' patch; on duty, dark olive fatigues and a stab vest.

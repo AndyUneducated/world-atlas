@@ -10,6 +10,7 @@ forces:
   - id: mil_7vnxht
     precedence: 44
     state: div_srn7wv
+    regular: true
     type: armed_forces
     names: {zh: 卡斯特里亚国民军, en: Kastrian National Army, art-x-vanian: "Narodna vojska Kastrije"}
     aliases: {zh: [国民军总参谋部, 卡斯特里亚国民军总参谋部], en: [General Staff of the National Army, Kastrian General Staff]}
@@ -47,10 +48,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 深绿色常服，高帽顶的大檐帽，帽徽是一轮放射光芒的金色太阳；硬肩章，左胸几排勋表，领口别一枚金色小太阳徽。将官帽檐有两道金色橡叶，裤缝一道红色细条。
@@ -60,7 +61,7 @@ forces:
       zh: 主战坦克约二百二十辆、步兵战车和装甲运兵车约九百辆、自行火炮和火箭炮约二百门，作战和运输直升机约九十架、战斗机约四十架，两套中远程防空导弹系统，巡逻舰和导弹艇十余艘；无人机、雷达和监控设备从中国购买，装甲车大部分由恰尔纳装甲车辆厂制造。
       en: About 220 main battle tanks, some 900 infantry fighting vehicles and armoured personnel carriers, about 200 self-propelled guns and rocket launchers, about 90 combat and transport helicopters, some 40 fighters, two medium- and long-range air-defence systems and a dozen patrol ships and missile boats; drones, radars and surveillance equipment are bought from China, and most armoured vehicles are built by the Charna Armoured Vehicle Works.
     notes:
-      zh: "卡斯特里亚国民军的前身是 1938 年王国解体时[[per_8z4ham]]率卡斯特拉驻军起事组成的东南起义军，1940 年共和国成立时改称国民军。它有六万九千名现役军人（另有国家安全总局特勤部队和边防部队），十八到二十七岁的男子服十二个月兵役，入伍誓词里要对「宪法秩序和总统」宣誓。总参谋长由总统任命，不经议会听证，2040 年代以来历任总参谋长都是执政的[[pty_zp6ddf]]党员，军官入党被看作升迁的常规一步。布拉什科冲突以来，国民军在北部三角洲维持一条边境封锁线；察尔塔实行中央直接管理后，它和国家安全总局共同把守那里的山口和村口。每年五月建国日，国民军在卡斯特拉老城山顶要塞下举行阅兵，总统站在格鲁沙克墓前检阅。"
+      zh: "卡斯特里亚国民军的前身是 1938 年王国解体时[[per_8z4ham]]率卡斯特拉驻军起事组成的东南起义军，1940 年共和国成立时改称国民军。它有 {{force.strength}} 名现役军人（另有国家安全总局特勤部队和边防部队），十八到二十七岁的男子服十二个月兵役，入伍誓词里要对「宪法秩序和总统」宣誓。总参谋长由总统任命，不经议会听证，2040 年代以来历任总参谋长都是执政的[[pty_zp6ddf]]党员，军官入党被看作升迁的常规一步。布拉什科冲突以来，国民军在北部三角洲维持一条边境封锁线；察尔塔实行中央直接管理后，它和国家安全总局共同把守那里的山口和村口。每年五月建国日，国民军在卡斯特拉老城山顶要塞下举行阅兵，总统站在格鲁沙克墓前检阅。"
       en: "The Kastrian National Army began as the South-Eastern Insurgent Army that [[per_8z4ham]] raised from the Kastra garrison when the kingdom broke up in 1938, renamed the National Army when the republic was founded in 1940. It has 69,000 regulars (the State Security Special Forces and the Border Troops are separate), men of 18 to 27 serve twelve months, and the recruit's oath is sworn to 'the constitutional order and the President'. The Chief of the General Staff is appointed by the President without a parliamentary hearing; since the 2040s every holder has been a member of the ruling [[pty_zp6ddf]], and joining the party is seen as an ordinary step to promotion. Since the Brashko Conflict began the army has kept a border cordon in the northern delta, and since direct rule came to Tsarta it has held the passes and village entrances there jointly with State Security. Each May, on the founding day, it parades below the hilltop fortress in Kastra's old town, and the President takes the salute standing before Grushak's grave."
 
   - id: mil_cps1mm
@@ -364,8 +365,8 @@ forces:
       - {zh: 海军少校, en: Captain Third Rank}
       - {zh: 海军中校, en: Captain Second Rank}
       - {zh: 海军上校, en: Captain First Rank}
-      - {zh: 海军少将, en: Rear Admiral}
-      - {zh: 海军中将, en: Vice Admiral}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+      - {zh: 海军中将, en: Vice Admiral, grade: lieutenant_general}
     uniform:
       zh: 黑色海军常服，金色袖章，白顶大檐帽，帽徽是太阳压在铁锚上；夏季穿白色礼服。海军陆战队戴黑色贝雷帽，穿蓝白条纹海魂衫。
       en: A black naval service uniform with gold sleeve rings and a white-topped peaked cap whose badge is a sun over an anchor; white dress in summer. Marines wear a black beret and a blue-and-white striped undershirt.
@@ -561,6 +562,7 @@ forces:
   - id: mil_4nk54x
     precedence: 60
     state: div_srn7wv
+    regular: true
     type: special
     branch: special_forces
     arms: [security]
@@ -594,9 +596,9 @@ forces:
       - {zh: 国家安全总局少校, en: Major of State Security}
       - {zh: 国家安全总局中校, en: Lieutenant Colonel of State Security}
       - {zh: 国家安全总局上校, en: Colonel of State Security}
-      - {zh: 国家安全总局少将, en: Major General of State Security}
-      - {zh: 国家安全总局中将, en: Lieutenant General of State Security}
-      - {zh: 国家安全总局上将, en: General of State Security}
+      - {zh: 国家安全总局少将, en: Major General of State Security, grade: major_general}
+      - {zh: 国家安全总局中将, en: Lieutenant General of State Security, grade: lieutenant_general}
+      - {zh: 国家安全总局上将, en: General of State Security, grade: general}
     uniform:
       zh: 黑色制服和黑色贝雷帽，帽徽是一只银色的雕抓着太阳；执行任务时穿灰色城市迷彩、戴黑色面罩和头盔，臂章上只有编号，不写姓名。
       en: A black uniform and black beret whose badge is a silver eagle clutching the sun; on operations, grey urban camouflage with a black balaclava and helmet, and a sleeve patch carrying a number but no name.
@@ -806,6 +808,7 @@ forces:
   - id: mil_fmjgk8
     precedence: 67
     state: div_srn7wv
+    regular: true
     type: border
     names: {zh: 边防部队, en: Border Troops}
     aliases: {zh: [卡斯特里亚边防部队, 边防部队司令部], en: [Kastrian Border Troops, Border Troops headquarters]}

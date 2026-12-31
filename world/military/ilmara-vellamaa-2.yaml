@@ -8,6 +8,7 @@ forces:
   - id: mil_smfhnc
     precedence: 31
     state: div_jxthx2
+    regular: true
     type: army
     branch: army
     union: bloc:ilmara
@@ -49,10 +50,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     uniform:
       zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
       en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
@@ -326,6 +327,7 @@ forces:
   - id: mil_jffr7v
     precedence: 41
     state: div_jxthx2
+    regular: true
     type: special
     branch: special_forces
     union: bloc:ilmara
@@ -363,10 +365,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     uniform:
       zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
       en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
@@ -472,6 +474,7 @@ forces:
   - id: mil_jvh4ep
     precedence: 45
     state: div_jxthx2
+    regular: true
     type: guard
     names: {zh: 王家卫队, en: "Royal Guard"}
     aliases: {zh: ["韦拉马王家卫队"], en: ["Royal Guard of Vellamaa"]}
@@ -510,10 +513,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     uniform:
       zh: "礼服是深蓝色上衣、白色武装带、灰蓝长裤，筒帽上插一支白色海雕羽，帽徽是五颗珍珠的王冠；校官以上在左肩加一条银绦。日常勤务穿同色的短上衣和无羽饰的软帽。"
       en: "Full dress is a dark blue tunic with white crossbelts, grey-blue trousers and a shako with a single white sea-eagle plume and a badge of the crown with five pearls; field officers add a silver cord on the left shoulder. On daily duty a short jacket of the same blue is worn with a plain soft cap."
@@ -617,6 +620,7 @@ forces:
   - id: mil_ys9wnj
     precedence: 49
     state: div_jxthx2
+    regular: true
     type: coast_guard
     charge: crown_lighthouse
     names: {zh: 王国海岸警卫队, en: "Coast Guard of the Realm"}
@@ -653,10 +657,10 @@ forces:
       - {zh: 少校, en: Lieutenant Commander}
       - {zh: 中校, en: Commander}
       - {zh: 上校, en: Captain}
-      - {zh: 准将, en: Commodore}
-      - {zh: 少将, en: Rear Admiral}
-      - {zh: 中将, en: Vice Admiral}
-      - {zh: 上将, en: Admiral}
+      - {zh: 准将, en: Commodore, grade: brigadier}
+      - {zh: 少将, en: Rear Admiral, grade: major_general}
+      - {zh: 中将, en: Vice Admiral, grade: lieutenant_general}
+      - {zh: 上将, en: Admiral, grade: general}
     uniform:
       zh: "藏青色单排扣上衣，袖口是金色细环，外镶一道橙色窄边，左臂是王冠和灯塔章；白顶大檐帽。海上穿橙色救生工作服，直升机机组穿橙色飞行服。"
       en: "A navy-blue single-breasted jacket with narrow gold sleeve rings edged in orange, a badge of a crown over a lighthouse on the left sleeve, and a white-topped peaked cap; orange survival suits at sea and orange flying suits for the helicopter crews."
@@ -797,6 +801,7 @@ forces:
   - id: mil_0djx4b
     precedence: 54
     state: div_jxthx2
+    regular: false
     type: militia
     charge: rowan
     names: {zh: 王国乡土防卫军, en: "Home Defence Force of the Realm"}
@@ -834,10 +839,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     uniform:
       zh: "灰褐色翻领上衣，四个大口袋，左臂是五颗珍珠的王冠章，右臂缝所属防卫区的名字；深绿软帽，帽上别一枝银色花楸。后备军人的军服放在家里，每年复训时穿。"
       en: "A grey-brown jacket with an open collar and four large pockets, a crown with five pearls on the left sleeve and the name of the district on the right, and a dark green soft cap with a silver sprig of rowan; reservists keep theirs at home and wear it for the yearly refresher."

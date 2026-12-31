@@ -100,9 +100,6 @@ LOCAL_SYMBOLS = schema.values("local_symbol")
 LOCAL_FACTS = ("calling_code", "time_zone", "driving")
 # A wonder on a line is one of its built structures (named in the build); elsewhere it is the entity itself.
 WONDER_STRUCTURES = schema.values("structure_kind")
-# A nation's armed and security forces are proper names (CIA: military and security forces); each lists its
-# service branches from these generic types, which the card localises (src/components/Nation.tsx).
-FORCE_BRANCHES = schema.values("force_branch")
 TRAIT_KEYS = ("industries", "heritage", "age", "income", "ethnicity", "founded", "military_power")
 ROUTE_SHIELDS = schema.values("shield_style")  # territorial route shield designs, see src/lib/shields.ts
 FLAGS = schema.values("territory_flag")  # territory flag designs, drawn in src/lib/flags.tsx
@@ -115,7 +112,7 @@ FLAG_LAYOUTS = schema.values("flag_layout")
 NATION_FLAGS = schema.values("flag_design")
 FLAG_CHARGES = schema.values("flag_charge")
 # A state's card block (nation: in a region's nation, a government in exile or a country): kinds of state and the facts it lists.
-NATION_KEYS = ("ideology", "government", "head", "power", "bloc", "bloc_role", "recognition", "executive", "legislature", "judiciary", "military", "wars",
+NATION_KEYS = ("ideology", "government", "regime", "head", "power", "bloc", "bloc_role", "recognition", "executive", "legislature", "judiciary", "military", "wars",
                "allies", "rivals", "backers", "religion", "freedom", "refugees", "symbols", "facts", "heir", "predecessors", "offices",
                "culture", "travel", "name_langs")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -574,8 +571,8 @@ class World:
         if not both(mil.get("service")):
             out.append("nation: military.service gives the military service age and obligation (zh, en), as the CIA does")
         for f in mil.get("forces") or []:
-            if not (both(f.get("names")) and f.get("branches") and set(f["branches"]) <= set(FORCE_BRANCHES)):
-                out.append(f"nation: each military force has names (zh, en) and branches from {', '.join(FORCE_BRANCHES)}")
+            if not both(f.get("names")):
+                out.append("nation: each military force has names (zh, en); its branches are its force cards' (world/military), written by the build")
         for w in n.get("wars", []):
             if not (both(w.get("names")) and both(w.get("role")) and w.get("status") in ("active", "ceasefire", "frozen", "dispute", "ended")):
                 out.append("nation: each war has names, the nation's role (zh, en) and a status: active, ceasefire, frozen, dispute or ended")

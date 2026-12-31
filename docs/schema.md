@@ -144,6 +144,13 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 | 街名的语言 `street_names: {people, words}` | 国家记录 | 生成器 `streets.nation_naming` 点名的国家 | `World.street_naming` | — |
 | 番号怎样排、公路编号里不连排的 | `world/registry/numbering.yaml`（`system`、`absent`；`roads`） | 有话要说的国家 | `military.numbering`、`traits.road_refs` | — |
 | 军衔序列：军官 `ranks`、士官级 `enlisted_ranks` | 该国武装力量或军种的部队记录（`world/military/`） | 有部队的国家要有 `ranks`；有人写 `rank_standing: enlisted` 的国家要有 `enlisted_ranks` | `military.rank_errors` | — |
+| 体制家族 `nation.regime`（M324） | 国家记录的 `nation` | 有部队的每个国家（九个家族之一，`schema/enums.json` 的 `regime`） | `ranks.stated` | — |
+| 正规兵力：`regular: true / false`（M324） | 每支没有上级的部队的记录；国家的 `nation.military.active` 必须等于写 `true` 的部队兵力之和 | 每支没有上级的部队必写，别的部队不能写 | `ranks.errors` | — |
+| 军衔膨胀的那句话 `nation.military.rank_inflation: {zh, en}`（M324） | 国家记录的 `nation.military` | 只有故意超出本档的国家；写了而没有超出，报错 | `ranks.stated`、`ranks.errors` | `Nation.tsx` 在「军事」一栏显示 |
+| 将官级的档次 `ranks[].grade`，特设 `personal`、取消 `until`、专用服装 `uniform`；没有将官级 `ranks_ungraded: below_general`（M324） | 军衔序列所在的部队记录 | 每张序列：相当于将官的每一级写档次（自有称号按相当于什么写），或写明没有 | `ranks.ladders`、`ranks.generals`、`pictures.rank_dress` | `Force.tsx` 把取消的一级标出年份 |
+| 将官人数和最高军衔的规定（M324） | `world/registry/rank-bands.yaml`：按兵力分档的最高军衔上下限、每千人的将官数、各体制家族用哪一组 | 九个家族各指一组 | `ranks.band`、`ranks.errors`（`--check`） | — |
+| 国家名片上每支部队的军种 `nation.military.forces[].branches`（M324） | 不写：构建从部队名片的 `branch` 取（`military.write_branches`），源文件里写了 `--check` 拒绝 | — | `military.write_branches` | `Nation.tsx` 照旧读名片 |
+| 哪些类型的部队是指挥机关 `commands: true`（M324） | `schema/enums.json` 的 `force_type` 各值 | 只有它们能写 `strength_apart: {as: under_command}` | `military.strength_errors` | — |
 | 人物和部队的文件名词干 | `world/registry/files.yaml` | 有人物名片或部队的每个国家和领地 | `filing.py`（`World.file_stems`） | — |
 | 车牌 | `world/registry/plates.yaml` | 地图上的每个国家 | `plates.py` | `LicencePlate` |
 | 旗帜体系（色板、比例；`real_models`、`place_flags`） | `world/registry/flag-system.yaml` | 每个国家级单位都有一条；每条的编号必须是存在的国家、行政区或阵营；有旗记录写了 `real_model: <国家>` 时那个国家必须有 `real_models: true` | `flagcheck.py` | — |
@@ -159,7 +166,7 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 - **公路体系**（`schema/enums.json` 的 `road_system`）：每个体系给它用到的每一级公路（`network`）一个名称（名片上的类型）和一个 `heading`（探索栏的小标题）。一条公路按它所在国家的体系称呼（跨国的按所跨的第一个国家，所跨各国必须同一体系）。体系没有命名的那一级，这个国家就不能有这样的公路，构建报错。新的叫法：在枚举里加一个体系，`npm run gen`。
 - **一级单位的种类**（`unit_type`）：每个值带名称和 `words`（`capital` 首府、`emblems` 区花省花的前缀、`adjective` 给它的机构起名用的词如「州委员会」的「州」；自己就是国家级单位的那几种还要有 `election`、`seats`、`self_rule`、`leaders`、`parliaments`、`counted`；`local_party` 是它的政党怎样称呼地方党部，政党类型的模板用到而没有这个词时构建报错）。政党类型 `convention`（代表大会加委员会的政党，原名 `us`）的机构名和职务名里的「州」「县党部」都从这里取。
 - **语言的一行**（`world/names/languages.yaml`，M315）：车站、货运站、地铁线在这种语言里怎么叫（`station`、`freight_station`、`metro_line`），城市名用来给车站命名时去掉的词尾（`city_endings`；一个地区自己的词尾，比如城市名后面带的岛名，写在该地区生成器的 `city_endings`），街名的拼法（`street`：`stem_first` / `word_first` / `compound`），人名的组成（`person.form`）和适用的取名规则（`person.rules`，规则是 `naming.py` 里按名字登记的函数），按规则音译成中文的规则（`zh_spelling`）。没有的词写 `null`，这是明说「这种语言没有这个叫法」，不是默认值；少一行或少一项 `--check` 报错。代码里不再有按语言代码写的分支和表。
-- **没有默认值**：代码读一项特性时不给「没写就当作……」的值。`military_power`、`double_surname`、`pomp`、`cult`、`langs` 都必须写明；只有「许可」是不写就等于没有（`real_models`、`place_flags`），「偏离常规才写」的是档案里的层和比例（`layers`、`clans`、`diaspora`、`village_share` 等，不写就是这个国家没有这种人名）。
+- **没有默认值**：代码读一项特性时不给「没写就当作……」的值。`military_power`、`double_surname`、`pomp`、`cult`、`langs`、有部队的国家的 `nation.regime`、每支没有上级的部队的 `regular` 都必须写明；只有「许可」是不写就等于没有（`real_models`、`place_flags`），「偏离常规才写」的是档案里的层和比例（`layers`、`clans`、`diaspora`、`village_share` 等，不写就是这个国家没有这种人名）。
 - **缺了怎样报错**：`pipeline/atlas/traits.py` 的 `errors`（`build.py --check`）逐个国家、逐项核对，报错写明国家的编号和名称、缺哪一项、写在哪个文件；`card_errors`（构建和 `verify.py`，登记在 `facts.checks()`）查建好的名片：每条有名片的公路是它所在国家的体系命名的一级，车站的 `serves` 和所停线路一致，每个地图上的国家级单位都在一个地区里，`world/quotes.json`（载入时显示的句子）里的每个编号都是名片、抄的名字和名片一致。
 - **代码里不点名**：`pipeline/atlas/codecheck.py`（`build.py --check`、`verify.py`）。
   - 查哪里：`pipeline/`、`src/`、`scripts/` 下的 `.py`、`.ts`、`.tsx`、`.mjs`、`.json`，加 `vite.config.ts`、`index.html`；每个文件里的字符串、正则字面量、标识符、数字（注释和文档字符串不查），并排或用 `+` 拼起来的字符串合起来再查一遍；文件名也查。不查 `pipeline/tools/migrations/`、生成的 `src/lib/schema/` 和登记表自己。

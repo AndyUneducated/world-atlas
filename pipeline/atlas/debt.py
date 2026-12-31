@@ -11,7 +11,9 @@ The lists themselves are held (file_errors, a row of atlas/checks.py: every comm
 
 - a heading is a class registered here (CLASSES), each with the page in docs/debt/ that says what its cases are and
   what is proposed for them; an unknown heading silences nothing and fails;
-- the lists can only shrink: world/registry/debt-ceiling.yaml pins how many cases each class has. A list longer than
+- the lists can only shrink, case by case (M324: no case the commit before did not list, so one cannot be struck
+  off and another entered in its place), and a class comes in only with a check of its own that the commit before
+  did not have (SETTLED_BY): world/registry/debt-ceiling.yaml pins how many cases each class has. A list longer than
   its pin fails; a list shorter than its pin fails until the pin is lowered to it; and a pin may not be higher than
   it is in the commit before (ratchet_errors: verify.py against HEAD, CI against the commit it builds upon), nor a
   class appear there that the commit before did not have, unless its CLASSES did not register it either: a class comes
@@ -49,8 +51,22 @@ CLASSES = {
     "strength_below_exceeds": "docs/debt/figure-conflicts.md",
     "counted_in_exceeds": "docs/debt/figure-conflicts.md",
     "picture_stale": "docs/debt/pictures.md",
+    "rank_out_of_band": "docs/debt/ranks.md",
+    "career_rank_order": "docs/debt/ranks.md",
+    "rank_word_foreign": "docs/debt/ranks.md",
     "picture_before_recipes": "docs/debt/pictures.md",
 }
+
+
+# A class that comes in after M324 comes in with a check of its own: the title under which atlas/checks.py registers
+# the check that settles it. ratchet_errors refuses a new class whose check the commit before already had (an old
+# check's new faults are fixed, not listed) and file_errors one whose check is not registered at all.
+SETTLED_BY = {
+    "rank_out_of_band": "a state's general officers are within the band of its regime and regular strength (M324)",
+    "career_rank_order": "the ranks a career states rise with its years and do not pass the card's rank (M324)",
+    "rank_word_foreign": "English text names a rank as the state's own ladder does (M324)",
+}
+CHECKS = Path(__file__).resolve().parent / "checks.py"
 
 
 def _pictures_before_recipes(show=None) -> set[str] | None:
@@ -102,6 +118,8 @@ def file_errors() -> list[str]:
         if name in COUNTED:
             out.append(f"{where} is counted, not listed: its cases are kept in {COUNTED[name][1]}")
             continue
+        if name in SETTLED_BY and f'"{SETTLED_BY[name]}"' not in CHECKS.read_text(encoding="utf-8"):
+            out.append(f"{where}: the check that settles it ({SETTLED_BY[name]!r}, atlas/debt.py SETTLED_BY) is not registered in atlas/checks.py")
         if not (ROOT / CLASSES[name]).exists():
             out.append(f"{where}: {CLASSES[name]}, which says what is proposed for its cases, is not in the repository")
         if not isinstance(cases, list) or not cases or not all(isinstance(c, str) for c in cases):
@@ -163,6 +181,25 @@ def ratchet_errors(base: str | None = None) -> list[str]:
     known = _registered(code.stdout)
     out += [f"world/registry/debt-ceiling.yaml: {name} is a class {base} registers and has no case of: it was emptied, and does not come back"
             for name in now if name not in before and name in known]
+    # a class the commit before did not have comes in with a check that commit did not have either: the faults an
+    # old check newly finds are the change's own, and are fixed
+    checks = show("pipeline/atlas/checks.py")
+    for name in now:
+        if name in before or name in known or name in COUNTED:
+            continue
+        if name not in SETTLED_BY:
+            out.append(f"world/registry/debt-ceiling.yaml: {name} is new and names no check of its own (atlas/debt.py SETTLED_BY): a class of debt "
+                       f"comes in with the check that finds it")
+        elif checks.returncode == 0 and f'"{SETTLED_BY[name]}"' in checks.stdout:
+            out.append(f"world/registry/debt-ceiling.yaml: {name} is new, and the check that settles it was already registered in {base}: what an "
+                       f"old check finds after a change is that change's fault, fixed and not listed")
+    # the listed classes are held case by case, as the counted are: none that the commit before did not list
+    lists = show("world/registry/debt.yaml")
+    then = ((yaml.safe_load(lists.stdout) or {}).get("checks") or {}) if lists.returncode == 0 else {}
+    for name, cases in _lists().items():
+        if name in then and isinstance(cases, list) and (new := sorted(set(cases) - set(then[name] or []))):
+            out.append(f"world/registry/debt.yaml: {name} lists {len(new)} cases that {base} did not (first: {new[0]}): the lists only shrink, "
+                       f"case by case; a new fault is fixed, not listed in place of one that was struck off")
     out += [f"pipeline/atlas/debt.py: {name} is a class {base} registers, with {before[name]} cases, and is registered no more: a class leaves "
             f"the register once it is empty, and its cases are not moved to another name" for name in sorted(known - set(CLASSES)) if before.get(name)]
     for name, (cases_of, kept) in COUNTED.items():

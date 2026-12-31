@@ -11,6 +11,7 @@ forces:
   - id: mil_7gsnm5
     precedence: 167
     state: "country:US"
+    regular: true
     type: armed_forces
     names: {zh: 美国武装部队, en: United States Armed Forces}
     aliases: {zh: [美国军队], en: [US Armed Forces, US military]}
@@ -53,10 +54,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 各军种各穿本军种的常服；在联合司令部任职的军官也穿本军种的军服，左胸上方加一枚银色的国防部识别章，勋表按联合勋章在前、军种勋章在后排列。
@@ -170,10 +171,10 @@ forces:
       - {zh: 海军少校, en: Lieutenant Commander}
       - {zh: 海军中校, en: Commander}
       - {zh: 海军上校, en: Captain}
-      - {zh: 海军少将（下级）, en: Rear Admiral (lower half)}
-      - {zh: 海军少将, en: Rear Admiral}
-      - {zh: 海军中将, en: Vice Admiral}
-      - {zh: 海军上将, en: Admiral}
+      - {zh: 海军少将（下级）, en: Rear Admiral (lower half), grade: brigadier}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+      - {zh: 海军中将, en: Vice Admiral, grade: lieutenant_general}
+      - {zh: 海军上将, en: Admiral, grade: general}
     uniform:
       zh: 海军蓝常服：藏青色双排扣上衣，袖口金色袖章和星徽表示军衔，白色大檐帽、金色鹰锚帽徽；夏季穿白色立领常服，水兵戴白色水手帽。
       en: Navy service dress blues, a navy-blue double-breasted coat with gold sleeve stripes and a star, a white-topped combination cap with the gold eagle-and-anchor badge; summer whites with a high collar, and white "Dixie cup" hats for sailors.
@@ -425,10 +426,10 @@ forces:
       - {zh: 海岸警卫队少校, en: Lieutenant Commander}
       - {zh: 海岸警卫队中校, en: Commander}
       - {zh: 海岸警卫队上校, en: Captain}
-      - {zh: 海岸警卫队少将（下级）, en: Rear Admiral (lower half)}
-      - {zh: 海岸警卫队少将, en: Rear Admiral}
-      - {zh: 海岸警卫队中将, en: Vice Admiral}
-      - {zh: 海岸警卫队上将, en: Admiral}
+      - {zh: 海岸警卫队少将（下级）, en: Rear Admiral (lower half), grade: brigadier}
+      - {zh: 海岸警卫队少将, en: Rear Admiral, grade: major_general}
+      - {zh: 海岸警卫队中将, en: Vice Admiral, grade: lieutenant_general}
+      - {zh: 海岸警卫队上将, en: Admiral, grade: general}
     uniform:
       zh: 海岸警卫队蓝常服：比海军浅一号的蓝色单排扣上衣，袖口金色袖章上方是海岸警卫队盾徽而不是星，大檐帽上的帽徽多一面盾；工作时穿深蓝色作业服。
       en: Coast Guard service dress blue, a single-breasted coat a shade lighter than the Navy's, with the Coast Guard shield instead of a star above the gold sleeve stripes and a shield on the cap badge; the working uniform is dark blue.
@@ -477,8 +478,8 @@ forces:
     aliases: {zh: [印度–太平洋司令部, 印太司令部], en: [Indo-Pacific Command, INDOPACOM]}
     founded: "1947.01"
     hq_in: "country:US"
-    strength: 380000
-    strength_apart: {count: 380000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}
+    strength: 160000
+    strength_apart: {count: 160000, as: under_command, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}
     commander:
       title: {zh: 印度–太平洋司令部司令, en: "Commander, US Indo-Pacific Command"}
       name: {zh: 罗伯特·田中, en: Robert Tanaka}
@@ -509,7 +510,7 @@ forces:
     aliases: {zh: [太平洋舰队], en: [Pacific Fleet, PACFLT]}
     founded: "1907.04"
     hq_in: "country:US"
-    strength: 148000
+    strength: 124000
     commander:
       title: {zh: 太平洋舰队司令, en: "Commander, US Pacific Fleet"}
       name: {zh: 斯蒂芬·范德林登, en: Stephen VanderLinden}
@@ -541,6 +542,7 @@ forces:
     colour: "#2F5D8C"
     garrisons: [poi_5zfgr1]
     strength: 62000
+    strength_apart: {count: 62000, as: double_counted, in: [mil_0ynz0d, mil_bmdjpd, mil_sv11ge]}
     commander:
       title: {zh: 第 3 舰队司令, en: "Commander, US Third Fleet"}
       name: {zh: 杰西·达德利, en: Jesse Dudley}
@@ -569,6 +571,7 @@ forces:
     founded: "1943.03"
     hq_in: "country:US"
     strength: 27000
+    strength_apart: {count: 27000, as: double_counted, in: [mil_0ynz0d, mil_bmdjpd, mil_sv11ge]}
     commander:
       title: {zh: 第 7 舰队司令, en: "Commander, US Seventh Fleet"}
       name: {zh: 苏珊娜·白, en: Susanna Paek}
@@ -623,7 +626,7 @@ forces:
     founded: "2002.10"
     hq_in: "country:US"
     strength: 3200
-    strength_apart: {count: 3200, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}
+    strength_apart: {count: 3200, as: under_command, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}
     commander:
       title: {zh: 北方司令部司令, en: "Commander, US Northern Command"}
       name: {zh: 克丽丝滕·约翰逊, en: Kristen Johnson}
@@ -674,14 +677,15 @@ forces:
     precedence: 187
     state: "country:US"
     parent: mil_7gsnm5
-    type: special
+    type: command
+    arms: [special]
     branch: special_forces
     names: {zh: 美国特种作战司令部, en: United States Special Operations Command}
     aliases: {zh: [美国特种作战部队], en: [US Special Operations Command, SOCOM]}
     founded: "1987.04"
     hq_in: "country:US"
-    strength: 72000
-    strength_apart: {count: 72000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}
+    strength: 70000
+    strength_apart: {count: 70000, as: under_command, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}
     commander:
       title: {zh: 特种作战司令部司令, en: "Commander, US Special Operations Command"}
       name: {zh: 埃利亚斯·纳西尔, en: Elias Nasser}
@@ -715,8 +719,8 @@ forces:
     aliases: {zh: [美国战略部队], en: [US Strategic Command, STRATCOM]}
     founded: "1992.06"
     hq_in: "country:US"
-    strength: 150000
-    strength_apart: {count: 150000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}
+    strength: 84000
+    strength_apart: {count: 84000, as: under_command, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}
     commander:
       title: {zh: 战略司令部司令, en: "Commander, US Strategic Command"}
       name: {zh: 杰拉尔德·奥斯特伦德, en: Gerald Ostlund}
@@ -744,8 +748,8 @@ forces:
     aliases: {zh: [运输司令部], en: [Transportation Command, TRANSCOM]}
     founded: "1987.04"
     hq_in: "country:US"
-    strength: 128000
-    strength_apart: {count: 128000, as: double_counted, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}
+    strength: 86000
+    strength_apart: {count: 86000, as: under_command, in: [mil_qzvx4r, mil_pqarj0, mil_kwct6c, mil_02420s, mil_xfvdg3, mil_rdhrgz]}
     commander:
       title: {zh: 运输司令部司令, en: "Commander, US Transportation Command"}
       name: {zh: 阿达泽·奥卡福, en: Adaeze Okafor}
@@ -769,6 +773,7 @@ forces:
   - id: mil_fs8wcx
     precedence: 190
     state: "country:US"
+    regular: false
     type: militia
     arms: [guard]
     names: {zh: 美国国民警卫队, en: National Guard of the United States}
@@ -800,10 +805,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     uniform:
       zh: 与陆军、空军相同的军服，左肩佩本州国民警卫队的臂章，左胸上方加国民警卫局的识别章。
       en: The same uniforms as the Army and Air Force, with the state's Guard patch on the left sleeve and the National Guard Bureau identification badge above the left pocket.

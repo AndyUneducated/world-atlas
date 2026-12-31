@@ -10,7 +10,9 @@ forces:
   - id: mil_qjwyc0
     precedence: 7
     state: div_3zzzry
+    regular: true
     type: armed_forces
+    branch: private_military
     arms: [security]
     names: {zh: 卡托拉安全集团, en: Katora Security Group, art-x-ranova: "Vondrona Fiarovana Katora"}
     aliases: {zh: [卡托拉作战集团, 作战承包商, 卡托拉安全集团作战集团], en: [Katora Operations Group, Combat Contractors]}
@@ -49,8 +51,8 @@ forces:
       - {zh: 作战经理, en: Operations Manager (captain to major)}
       - {zh: 高级作战经理, en: Senior Operations Manager (lieutenant colonel)}
       - {zh: 部门总经理, en: Department General Manager (colonel)}
-      - {zh: 副作战总监, en: Deputy Director of Operations (brigadier)}
-      - {zh: 作战总监, en: Director of Operations (major general)}
+      - {zh: 副作战总监, en: Deputy Director of Operations (brigadier), grade: brigadier}
+      - {zh: 作战总监, en: Director of Operations (major general), grade: major_general}
     uniform:
       zh: 黑色战术服，左胸一枚小小的橙色六边形徽标，没有国徽和军衔章，职级写在胸前的魔术贴名牌上（如「OM-2」）；总部的管理人员穿不打领带的深色西装，别同样的橙色六边形徽标。阅兵时戴黑色贝雷帽，帽徽也是橙色六边形。
       en: Black tactical dress with a small orange hexagon on the left breast and no national crest or rank insignia; the company grade is printed on a hook-and-loop name tape on the chest (e.g. "OM-2"). Headquarters staff wear dark suits without ties and the same orange hexagon pin. On parade, a black beret with an orange hexagon badge.
@@ -59,7 +61,7 @@ forces:
       zh: 武装直升机和运输直升机、轻型攻击机、侦察和攻击无人机、远程雷达站、快艇和近海护卫艇，装甲越野车和城市作战训练村；人均装备全岛最精良。
       en: Helicopter gunships and transport helicopters, light attack aircraft, reconnaissance and strike drones, a long-range radar station, fast boats and offshore escort craft, armoured off-road vehicles and an urban-combat training village; the best equipment per head on the island.
     notes:
-      zh: "卡托拉安全集团既是拥有特许领的公司，也是特许领唯一的武装力量：2018 年 3 月由[[per_jdg12c]]和十一名退役军官在买下的联合共和国海军基地上创办，向本岛各国出售安保、培训和作战服务。现役约四千五百人，全是年满十八岁的签约雇员和承包商，来自全岛和岛外几十个国家，合同期满的前雇员编入约三千人的预备名册，一纸通知就可以召回。作战人员不按军衔而按公司职级编排，作战总监[[per_31gdgk]]指挥全部在役人员，向安全运营部高级副总裁[[per_2kgj12]]负责，董事长兼总督按特许状是最高统帅。集团下设陆上作战部、特种作战部、航空部和海上安保部，在外的部队按合同编成任务组，番号就是合同编号。国际组织多次指责它的雇员在南方战争和西岸战争中侵犯人权，集团拒绝接受任何外国法院的管辖，按与客户国家签订的协议把被控的雇员解约后移交。每年公司成立纪念日，全集团在航空站阅兵并举行空中表演。"
+      zh: "卡托拉安全集团既是拥有特许领的公司，也是特许领唯一的武装力量：2018 年 3 月由[[per_jdg12c]]和十一名退役军官在买下的联合共和国海军基地上创办，向本岛各国出售安保、培训和作战服务。现役约 {{force.strength}} 人，全是年满十八岁的签约雇员和承包商，来自全岛和岛外几十个国家，合同期满的前雇员编入约三千人的预备名册，一纸通知就可以召回。作战人员不按军衔而按公司职级编排，作战总监[[per_31gdgk]]指挥全部在役人员，向安全运营部高级副总裁[[per_2kgj12]]负责，董事长兼总督按特许状是最高统帅。集团下设陆上作战部、特种作战部、航空部和海上安保部，在外的部队按合同编成任务组，番号就是合同编号。国际组织多次指责它的雇员在南方战争和西岸战争中侵犯人权，集团拒绝接受任何外国法院的管辖，按与客户国家签订的协议把被控的雇员解约后移交。每年公司成立纪念日，全集团在航空站阅兵并举行空中表演。"
       en: "The Katora Security Group is both the company that owns the territory and its only armed force. It was founded in March 2018 by [[per_jdg12c]] and eleven other retired officers on the United Republic naval base they had bought, to sell security, training and combat services to the states of the main island. Its active roster of about 4,500 is made up entirely of contracted employees and contractors aged eighteen or over, from all over the island and dozens of countries beyond it; former employees whose contracts end go onto a reserve roster of about 3,000 and can be recalled by a single notice. Its fighters are graded not by military rank but by company grade; the Director of Operations, [[per_31gdgk]], commands all active personnel and reports to the Senior Vice-President for Security Operations, [[per_2kgj12]], and under the charter the Chairman and Governor is supreme commander. The group has four departments, Land Operations, Special Operations, Aviation and Maritime Security, and its units abroad are formed into task groups numbered after their contracts. International organisations have repeatedly accused its employees of human-rights abuses in the Southern War and the West Coast War; the group accepts the jurisdiction of no foreign court and, under its agreements with client states, terminates the contracts of accused employees and hands them over. Every year on the company's founding day the whole group parades at the air station, with an air display."
 
   - id: mil_cpt7yz
@@ -158,7 +160,7 @@ forces:
       zh: 六个特种作战小队，夜视和通信器材、消音武器、伞降和潜水装备，与航空部共用两架专门改装的运输直升机。
       en: Six special operations squads with night-vision and communications equipment, suppressed weapons and parachute and diving gear, sharing two specially converted transport helicopters with the Aviation Department.
     notes:
-      zh: "特种作战部只有约两百五十人，多是各国特种部队和伞兵部队的老兵，按合同执行人质营救、要人护卫、渗透侦察和突袭，平时驻[[poi_m3tfkf]]，为客户的特种部队办训练班。它的合同大多不公开，连集团年报里也只写合同编号。2034 年南线冲突中，它的两个小队乘直升机救出了被围的客户车队，全部门因此获得游隼勋章，集团里从此叫他们「游隼」。国际组织怀疑它参与了南方战争中几次没有人认领的暗杀，集团不予置评。"
+      zh: "特种作战部只有约 {{force.strength}} 人，多是各国特种部队和伞兵部队的老兵，按合同执行人质营救、要人护卫、渗透侦察和突袭，平时驻[[poi_m3tfkf]]，为客户的特种部队办训练班。它的合同大多不公开，连集团年报里也只写合同编号。2034 年南线冲突中，它的两个小队乘直升机救出了被围的客户车队，全部门因此获得游隼勋章，集团里从此叫他们「游隼」。国际组织怀疑它参与了南方战争中几次没有人认领的暗杀，集团不予置评。"
       en: "The Special Operations Department has only about {{force.strength}} people, most of them veterans of other countries' special forces and parachute units. Under contract they carry out hostage rescues, close protection of important persons, covert reconnaissance and raids; at home they are based at the [[poi_m3tfkf]], where they train clients' special forces. Most of their contracts are never made public, and even the group's annual report gives only their numbers. In 2034, in the Southern Front conflict, two of its squads flew in by helicopter and brought out a besieged client convoy; the whole department received the Peregrine Medal, and the group has called them the Peregrines ever since. International organisations suspect it of several unclaimed assassinations in the Southern War; the group makes no comment."
 
   - id: mil_0j4fwy
@@ -187,6 +189,7 @@ forces:
     motto: {zh: "合同到哪里，我们飞到哪里", en: "We fly wherever the contract goes"}
     honours:
       - {order: ord_9wx384, years: [2041], manner: {zh: "集体授予", en: "conferred on the department"}, note: {zh: "特许状二十周年空中表演", en: "for the air display on the charter's twentieth anniversary"}}
+    ranks_ungraded: below_general
     ranks:
       - {zh: 机组员, en: Aircrew Member}
       - {zh: 副驾驶, en: First Officer}

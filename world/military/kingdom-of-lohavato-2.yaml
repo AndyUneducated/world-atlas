@@ -8,6 +8,7 @@ forces:
   - id: mil_srzb6v
     precedence: 6
     state: div_gd73a5
+    regular: true
     type: armed_forces
     names: {zh: 洛哈瓦托皇家陆军, en: Royal Lohavato Army}
     aliases: {zh: [洛哈瓦托陆军, 洛哈瓦托皇家陆军司令部], en: [Lohavatan Army, Royal Lohavato Army Headquarters]}
@@ -39,9 +40,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier}
-      - {zh: 少将, en: Major General}
-      - {zh: 上将, en: General}
+      - {zh: 准将, en: Brigadier, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 橄榄色常服，肩章，一排勋表，一条橘黄色的绶带从左肩斜挎到右腰，和国服的斜挎带一样；大檐帽的帽徽是金色八辐法轮，下面托着一块巨石。
@@ -124,6 +126,7 @@ forces:
   - id: mil_vrx7fp
     precedence: 9
     state: div_gd73a5
+    regular: true
     type: guard
     names: {zh: 洛哈瓦托王室卫队, en: Royal Lohavato Guard}
     aliases: {zh: [洛哈瓦托王室卫队总部], en: [Lohavatan Royal Guard]}

@@ -10,6 +10,7 @@ forces:
   - id: mil_kzhp54
     precedence: 4
     state: div_7t7xz6
+    regular: true
     type: peacekeeping
     names: {zh: 安巴罗多国维和部队, en: Ambaro Multinational Peacekeeping Force}
     aliases: {zh: [安巴罗托管地多国维和部队, 安巴罗维和部队], en: [Multinational Peacekeeping Force in Ambaro, Ambaro peacekeeping force]}
@@ -44,8 +45,8 @@ forces:
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
       - {zh: 大校, en: Senior Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
     enlisted_ranks: [{zh: 准尉, en: Warrant Officer}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 各国分队穿本国的浅色野战服，统一戴浅蓝色贝雷帽，左臂佩白底蓝色橄榄枝的维和部队臂章，右臂佩本国国旗；车辆和头盔漆成白色，印黑色「维和」字样。
@@ -159,6 +160,7 @@ forces:
   - id: mil_hkrqvm
     precedence: 8
     state: div_7t7xz6
+    regular: false
     type: other
     branch: police
     arms: [police]
@@ -181,6 +183,7 @@ forces:
     motto: {zh: "我们是邻居，也是警察", en: "Neighbours first, police always"}
     honours:
       - {order: ord_fd17wc, years: [2040], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "在要塞地道查获未降者同盟藏匿的步枪", en: "for finding the rifles hidden by the League of the Unsurrendered in the fortress tunnels"}}
+    ranks_ungraded: below_general
     ranks:
       - {zh: 警员, en: Constable}
       - {zh: 高级警员, en: Senior Constable}
@@ -200,7 +203,7 @@ forces:
       zh: 手枪和少量霰弹枪，四十辆巡逻车、二十辆摩托车、三艘水警快艇和一个法医化验室；不配自动武器。
       en: Pistols and a few shotguns, forty patrol cars, twenty motorcycles, three marine police launches and a forensic laboratory; no automatic weapons.
     notes:
-      zh: "托管地警察在托管开始那年年底组建，是岛上唯一的执法力量，招募年满十八岁的本地居民，并由联合国警察和各国借调的国际警官带教和监督。如今约九百八十人中三分之二是本地人，中高级职位仍有约一半由国际警官担任。它负责城区和港口的治安、刑事侦查和水上巡逻，在[[poi_ggw1d4]]维持交换战俘和遗体时的秩序，并在难民营设有常驻的社区警岗。2040 年它在要塞地道里查获未降者同盟藏匿的步枪，此后又多次截获从卡托拉走私来的弹药。警务专员由国际委员会任命，现任是[[per_70ywv5]]。"
+      zh: "托管地警察在托管开始那年年底组建，是岛上唯一的执法力量，招募年满十八岁的本地居民，并由联合国警察和各国借调的国际警官带教和监督。如今约 {{force.strength}} 人中三分之二是本地人，中高级职位仍有约一半由国际警官担任。它负责城区和港口的治安、刑事侦查和水上巡逻，在[[poi_ggw1d4]]维持交换战俘和遗体时的秩序，并在难民营设有常驻的社区警岗。2040 年它在要塞地道里查获未降者同盟藏匿的步枪，此后又多次截获从卡托拉走私来的弹药。警务专员由国际委员会任命，现任是[[per_70ywv5]]。"
       en: "The Trust Territory Police were formed at the end of the trusteeship's first year and are the island's only law enforcement. They recruit local residents aged eighteen and over, trained and supervised by the UN Police and international officers seconded by member states. Today two-thirds of the roughly 980 officers are local, though international officers still hold about half the senior posts. They police the town and the port, investigate crime and patrol the water, keep order at the [[poi_ggw1d4]] when prisoners and remains are exchanged, and keep permanent community posts in the refugee camps. In 2040 they found the rifles hidden by the League of the Unsurrendered in the fortress tunnels, and they have since seized several shipments of ammunition smuggled from Katora. The Police Commissioner is appointed by the International Commission; the present one is [[per_70ywv5]]."
 
   - id: mil_9fry6w

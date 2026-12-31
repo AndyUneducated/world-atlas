@@ -13,6 +13,7 @@ forces:
   - id: mil_vgvy2c
     precedence: 5
     state: div_zw79v9
+    regular: true
     type: armed_forces
     names: {zh: 护法军, en: Dharma Protector Corps, art-x-ranova: "Miaramila ny Dharma"}
     aliases: {zh: [护法军总部, 转轮无边法王国护法军], en: [Dharma Protector Corps headquarters]}
@@ -56,8 +57,8 @@ forces:
       - {zh: 百长, en: Leader of a Hundred (gyapon)}
       - {zh: 翼长, en: Wing Leader (rupon)}
       - {zh: 营主, en: Battalion Master (dapon)}
-      - {zh: 副统领, en: Deputy Commander}
-      - {zh: 统领, en: Commander}
+      - {zh: 副统领, en: Deputy Commander, grade: brigadier}
+      - {zh: 统领, en: Commander, grade: major_general}
     uniform:
       zh: 士兵穿土黄色粗布野战短褂和绑腿，外披一条深紫红色毛呢披单，腰系素赭色腰带，脚穿红黑镶边的毡靴，头缠紫红色头巾；军官都是受戒僧人，剃发，把紫红色僧袍裹在野战短褂外面，腰带上挂一枚铜金刚杵徽。军衔不戴肩章，以腰带上垂下的藏红色流苏数目区分：什长一条，统领七条。
       en: Soldiers wear an ochre homespun field tunic and puttees under a deep maroon woollen shawl, a plain ochre sash, red-and-black trimmed felt boots and a maroon head-cloth; officers, all ordained monks, keep their heads shaven and wrap the maroon monastic robe over the field tunic, with a brass vajra badge on the sash. There are no shoulder boards; rank is shown by saffron tassels hanging from the sash, one for a Leader of Ten and seven for the Commander.
@@ -150,6 +151,7 @@ forces:
   - id: mil_n4x2k8
     precedence: 8
     state: div_zw79v9
+    regular: false
     type: border
     arms: [mountain]
     names: {zh: 关隘巡守队, en: Pass Wardens}
@@ -173,6 +175,7 @@ forces:
       - title: {zh: "关隘巡守队马匹与给养管事", en: "Steward of Horses and Supplies, Pass Wardens"}
         name: {zh: "尊者悉利乔帝", en: "Venerable Sirijoti"}
     motto: {zh: "山口即戒", en: "The pass is a precept"}
+    ranks_ungraded: below_general
     ranks:
       - {zh: 巡守什长, en: Warden Leader of Ten}
       - {zh: 巡守百长, en: Warden Leader of a Hundred}
@@ -285,6 +288,7 @@ forces:
   - id: mil_h8q3r6
     precedence: 12
     state: div_zw79v9
+    regular: false
     type: guard
     names: {zh: 白伞侍卫, en: White Parasol Guard}
     aliases: {zh: [白伞宫侍卫, 法王白伞侍卫], en: [Guard of the White Parasol Palace]}
@@ -306,6 +310,7 @@ forces:
       - title: {zh: "白伞侍卫执杖师", en: "Master of the Staff, White Parasol Guard"}
         name: {zh: "尊者维拉提婆", en: "Venerable Vīradeva"}
     motto: {zh: "白伞所覆，诸恶不侵", en: "Under the white parasol no harm enters"}
+    ranks_ungraded: below_general
     ranks:
       - {zh: 侍卫什长, en: Leader of Ten of the Guard}
       - {zh: 侍卫百长, en: Leader of a Hundred of the Guard}
@@ -318,5 +323,5 @@ forces:
       zh: 包铁长杖和藏刀为主，宫内武库里有一批手枪和二十支步枪，出巡时由第一营负责外圈的枪械警戒。
       en: Mostly iron-shod staves and long knives, with a palace armoury of pistols and twenty rifles; on processions the 1st Battalion's riflemen keep the outer ring.
     notes:
-      zh: "白伞侍卫是白伞宫和法王本人的卫队，一百六十人全是受戒僧人，仿照高原大寺旧日的护寺僧（「朵朵」）组建：个子高大、肩头垫厚，手持长杖，在法会和出巡时开道、维持秩序。侍卫不归护法军统领指挥，直属法王侍从院，侍卫长由法王亲自任命。它的军衔与护法军同名，只在前面加「侍卫」二字。法王四岁坐床以来，侍卫一直随侍左右，白伞节出巡时轿子周围的内圈由侍卫负责，外圈由护法军第一营负责。"
+      zh: "白伞侍卫是白伞宫和法王本人的卫队，{{force.strength}} 人全是受戒僧人，仿照高原大寺旧日的护寺僧（「朵朵」）组建：个子高大、肩头垫厚，手持长杖，在法会和出巡时开道、维持秩序。侍卫不归护法军统领指挥，直属法王侍从院，侍卫长由法王亲自任命。它的军衔与护法军同名，只在前面加「侍卫」二字。法王四岁坐床以来，侍卫一直随侍左右，白伞节出巡时轿子周围的内圈由侍卫负责，外圈由护法军第一营负责。"
       en: "The White Parasol Guard protects the White Parasol Palace and the Dharma King in person. All 160 of its men are ordained monks, modelled on the guardian-monks (dob-dob) of the great highland monasteries of old: tall men with padded shoulders and long staves who clear the way and keep order at ceremonies and processions. The Guard does not answer to the Commander of the Corps but to the Household of the Dharma King, and its Captain is appointed by the Dharma King himself. Its ranks carry the Corps' names with 'of the Guard' added. It has attended the Dharma King since his enthronement at four; at the Festival of the White Parasol it keeps the inner ring round the palanquin, and the Corps' 1st Battalion the outer."

@@ -13,6 +13,7 @@ forces:
   - id: mil_j7w1rs
     precedence: 70
     state: div_mxk885
+    regular: true
     type: armed_forces
     names: {zh: 联邦国防军, en: Federal Armed Forces, art-x-vanian: "Savezna obrana"}
     aliases: {zh: [瓦尼亚联邦国防军, 联邦国防军总参谋部], en: [Vanian Federal Armed Forces]}
@@ -47,10 +48,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 灰绿色常服，肩章上是银色星徽，将官肩章镶金色橡叶边；贝雷帽，帽徽是围着十四颗星的麦穗花环；左胸一至两排勋表。
@@ -60,7 +61,7 @@ forces:
       zh: 约三百辆主战坦克、六百辆步兵战车和轮式装甲车、一百二十门自行火炮，四个山地步兵旅的全地形车和驮运骡队；海军八艘护卫舰、四艘潜艇和二十余艘巡逻舰艇；空军三个战斗机中队、一个运输联队、远程雷达网和两个无人机侦察中队。大部分装备在国内或按外国许可证生产。
       en: About 300 main battle tanks, 600 infantry fighting vehicles and wheeled armoured vehicles and 120 self-propelled guns, all-terrain carriers and pack-mule trains for four mountain infantry brigades; eight frigates, four submarines and more than twenty patrol craft in the navy; three fighter squadrons, a transport wing, a long-range radar network and two drone reconnaissance squadrons in the air force. Most of it is built at home or under foreign licence.
     notes:
-      zh: "联邦国防军在联邦成立后的 1971 年由各省的王国旧军和省防卫队合编而成，是维德拉岛上最大的军队，现役约十一万八千人，预备役约二十一万人。18 至 27 岁的公民须服九个月兵役，也可以改服十二个月社会服务，近年选社会服务的人已过半数。总参谋长统领全军，向联邦国防部长负责，战时指挥权移交联邦总理；出兵国外和延长戒严都须联邦议院表决。陆军之外，总参谋部直辖托尔卡、下谷和南塔拉什三个联合司令部，全军三分之一的兵力常年驻在这三处和布拉什科停火线上。现役军人不得加入政党，军官在议会作证时只讲事实，这一条从首任总参谋长起就写在军官誓词里。"
+      zh: "联邦国防军在联邦成立后的 1971 年由各省的王国旧军和省防卫队合编而成，是维德拉岛上最大的军队，现役约 {{force.strength}} 人，预备役约二十一万人。18 至 27 岁的公民须服九个月兵役，也可以改服十二个月社会服务，近年选社会服务的人已过半数。总参谋长统领全军，向联邦国防部长负责，战时指挥权移交联邦总理；出兵国外和延长戒严都须联邦议院表决。陆军之外，总参谋部直辖托尔卡、下谷和南塔拉什三个联合司令部，全军三分之一的兵力常年驻在这三处和布拉什科停火线上。现役军人不得加入政党，军官在议会作证时只讲事实，这一条从首任总参谋长起就写在军官誓词里。"
       en: "The Federal Armed Forces were formed in 1971, soon after the federation, by merging the provinces' old royal troops and provincial guards. They are the largest military on Vedra, with about 118,000 regulars and 210,000 reservists. Citizens of 18 to 27 serve nine months in uniform or twelve in civilian service, and in recent years more than half have chosen the latter. The Chief of the General Staff commands the whole force and answers to the Federal Minister of Defence; in war command passes to the Federal Chancellor, and any deployment abroad or extension of martial law needs a vote of the Federal Assembly. Besides the services, the General Staff runs three joint commands, for Torka, the Lower Valley and South Talash, and a third of the force is always posted there or on the Brashko ceasefire line. Serving soldiers may not join a party, and since the first Chief of the General Staff the officer's oath has bound them to give only facts when they testify to parliament."
 
   # ---- Army ----
@@ -489,9 +490,9 @@ forces:
       - {zh: 海军少校, en: Lieutenant Commander}
       - {zh: 海军中校, en: Commander}
       - {zh: 海军上校, en: Captain}
-      - {zh: 海军准将, en: Commodore}
-      - {zh: 海军少将, en: Rear Admiral}
-      - {zh: 海军中将, en: Vice Admiral}
+      - {zh: 海军准将, en: Commodore, grade: brigadier}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+      - {zh: 海军中将, en: Vice Admiral, grade: lieutenant_general}
     uniform:
       zh: 深蓝色双排扣海军常服，袖口金色袖章，白顶大檐帽，帽徽是锚和十四颗星；夏季穿白色常服，舰上穿深蓝色作训服。
       en: A dark blue double-breasted naval uniform with gold sleeve rings and a white-topped peaked cap whose badge is an anchor and fourteen stars; white uniform in summer and dark blue working dress at sea.
@@ -1188,6 +1189,7 @@ forces:
   - id: mil_hjvze1
     precedence: 108
     state: div_mxk885
+    regular: false
     type: border
     arms: [coastal, guard]
     names: {zh: 联邦边防和海岸警卫队, en: Federal Border and Coast Guard, art-x-vanian: "Savezna granična i obalna straža"}
@@ -1214,8 +1216,8 @@ forces:
       - {zh: 边防少校, en: Border Guard Major}
       - {zh: 边防中校, en: Border Guard Lieutenant Colonel}
       - {zh: 边防上校, en: Border Guard Colonel}
-      - {zh: 边防准将, en: Border Guard Brigadier}
-      - {zh: 边防少将, en: Border Guard Major General}
+      - {zh: 边防准将, en: Border Guard Brigadier, grade: brigadier}
+      - {zh: 边防少将, en: Border Guard Major General, grade: major_general}
     uniform:
       zh: 深蓝色制服配墨绿色领章，大檐帽上一道墨绿色帽墙，左臂是一只盾形臂章，盾上一座灯塔和十四颗星；海上人员穿深蓝色作训服和橙色救生背心。
       en: A dark blue uniform with dark green collar patches and a dark green band on the peaked cap, and a shield on the left sleeve bearing a lighthouse and fourteen stars; crews at sea wear dark blue working dress and orange life vests.
@@ -1321,6 +1323,7 @@ forces:
   - id: mil_7b759m
     precedence: 112
     state: div_mxk885
+    regular: false
     type: gendarmerie
     arms: [guard]
     names: {zh: 下谷军政署警备部队, en: Lower Valley Administration Garrison}

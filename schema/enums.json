@@ -1009,6 +1009,7 @@
    "theatre": {
     "zh": "战区",
     "en": "Theatre command",
+    "commands": true,
     "arms": [
      "command"
     ]
@@ -1023,6 +1024,7 @@
    "command": {
     "zh": "司令部",
     "en": "Command",
+    "commands": true,
     "arms": [
      "command"
     ]
@@ -1030,6 +1032,7 @@
    "fleet": {
     "zh": "舰队",
     "en": "Fleet",
+    "commands": true,
     "icon": "Anchor",
     "arms": [
      "naval"
@@ -3108,7 +3111,7 @@
   }
  },
  "strength_apart": {
-  "doc": "Why part of a force's strength is not in the total of the force above it (a force's `strength_apart.as`, M317; atlas/military.py strength_errors). double_counted: the same people are in another force's figure, and `in` names that force or those forces (a joint command manned by the services, a brigade lent to it, a unit counted with its division). separate_roll: they stand on a roll the force above does not keep (levies serving by turns, volunteers, auxiliaries). reserve: reservists, where the force above counts its standing people.",
+  "doc": "Why part of a force's strength is not in the total of the force above it (a force's `strength_apart.as`, M317; atlas/military.py strength_errors). double_counted: the same people are in another force's figure, and `in` names that force or those forces (a joint command manned by the services, a brigade lent to it, a unit counted with its division). separate_roll: they stand on a roll the force above does not keep (levies serving by turns, volunteers, auxiliaries). reserve: reservists, where the force above counts its standing people. under_command (M324): a command's reason (a force whose type says it commands, `commands` on force_type's values): its people are those of the services named in `in`, placed under its command. Held: each service named is strong enough for its own formations and those of its branch under the commands together, and the services together for their own formations and all that the commands command.",
   "names": true,
   "values": {
    "double_counted": {
@@ -3122,6 +3125,10 @@
    "reserve": {
     "zh": "预备役",
     "en": "Reserve"
+   },
+   "under_command": {
+    "zh": "各军种的人，归本部指挥",
+    "en": "People of the services, under its command"
    }
   }
  },
@@ -3141,6 +3148,62 @@
     "zh": "士官",
     "en": "Enlisted grade"
    }
+  }
+ },
+ "general_grade": {
+  "doc": "The grade of a general officers' rung of a rank ladder (a force's `ranks[].grade`, M324), lowest first: what the rung stands for, whatever it is called (a Generalmajor, a 少将 and a Brigadeführer are major_general; a ladder may lack a grade: no brigadier in a Soviet or a German one). A rung without one is below general. atlas/ranks.py counts a state's general officers by it and holds them to world/registry/rank-bands.yaml.",
+  "names": true,
+  "values": {
+   "brigadier": {
+    "zh": "准将级",
+    "en": "Brigadier's grade"
+   },
+   "major_general": {
+    "zh": "少将级",
+    "en": "Major general's grade"
+   },
+   "lieutenant_general": {
+    "zh": "中将级",
+    "en": "Lieutenant general's grade"
+   },
+   "general": {
+    "zh": "上将级",
+    "en": "General's grade"
+   },
+   "army_general": {
+    "zh": "大将级",
+    "en": "Army general's grade"
+   },
+   "marshal": {
+    "zh": "元帅级",
+    "en": "Marshal's grade"
+   },
+   "grand_marshal": {
+    "zh": "大元帅级",
+    "en": "Grand marshal's grade"
+   }
+  }
+ },
+ "regime": {
+  "doc": "The family of a state's regime (a state's `nation.regime`, M324): what kind of state it is for the rules that differ by it. world/registry/rank-bands.yaml gives each family its bands of general officers (atlas/ranks.py). electoral: governments change by election. cadre: a ruling party's cadres. totalitarian: a leader and a movement over everything. authoritarian: a strongman, a junta or a dominant party behind elections. court: a monarch's or a dynasty's court. sacred: a religious order or teaching rules. mercantile: merchants, a company or a port. communal: communes, clans or a movement without a state's offices. mandate: administered under an outside mandate or by several states.",
+  "names": false,
+  "values": {
+   "electoral": {},
+   "cadre": {},
+   "totalitarian": {},
+   "authoritarian": {},
+   "court": {},
+   "sacred": {},
+   "mercantile": {},
+   "communal": {},
+   "mandate": {}
+  }
+ },
+ "ranks_ungraded": {
+  "doc": "Why a rank ladder has no graded rung (a force's `ranks_ungraded`, M324; atlas/ranks.py): below_general: no rung of it stands for a general officer's grade (a border guard whose highest rank is a colonel, a guard of a few hundred under a captain). A ladder that has such a rung grades it, whatever the rung is called: titles of a force's own are graded by what they stand for.",
+  "names": false,
+  "values": {
+   "below_general": {}
   }
  }
 }

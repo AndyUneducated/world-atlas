@@ -8,6 +8,7 @@ forces:
   - id: mil_6vx0vf
     precedence: 14
     state: div_dmf47n
+    regular: true
     type: armed_forces
     names: {zh: 梅纳瓦利武装部队, en: Menavaly Armed Forces}
     aliases: {zh: [梅纳瓦利武装部队总参谋部], en: [Defence Staff of the Menavaly Armed Forces]}
@@ -56,9 +57,11 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
+      - {zh: 大将, en: General of the Army, grade: army_general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 橄榄绿常服和大檐帽，金色肩章和帽徽，帽徽是麦穗环绕的一颗红星；将官帽檐有两道金色橡叶，胸前挂满勋表，左肩一根金色饰绪。
@@ -68,7 +71,7 @@ forces:
       zh: 两个步兵师和一个空降旅的轻型装甲车（多数从齐马罗沃购进）、牵引火炮和迫击炮，陆航的武装直升机，空军一个攻击机中队和一个运输中队，梅纳瓦利雷达站。
       en: Light armoured vehicles (most bought from Tsimarovo), towed guns and mortars for two infantry divisions and an airborne brigade, the army aviation's helicopter gunships, the air force's single ground-attack squadron and a transport squadron, and the Menavaly radar station.
     notes:
-      zh: "梅纳瓦利武装部队 2017 年由联合共和国陆军西南军区和空军第 4 联队留在西南海岸的部队改编而成，2022 年 3 月由陆军将领发动政变，推翻文官政府，从此由国家拯救委员会统治，政变那一天被定为国家拯救日。武装部队约二万五百人，名义上实行 24 个月义务兵役，实际多是为了温饱来当兵的志愿者。它在南方战争中为齐马罗沃提供基地和过境通道，在南部边境清剿伊索卡游击队，又在首都执行宵禁，军官集团同时掌握着金矿和港口的收入。总参谋长由委员会任命，2045 年起由空军出身的[[per_g6ceej]]担任，是第一位非陆军出身的总参谋长。总参谋部大楼在首都的旧省督府旁边，国家拯救日的阅兵从大楼门前出发。"
+      zh: "梅纳瓦利武装部队 2017 年由联合共和国陆军西南军区和空军第 4 联队留在西南海岸的部队改编而成，2022 年 3 月由陆军将领发动政变，推翻文官政府，从此由国家拯救委员会统治，政变那一天被定为国家拯救日。武装部队约 {{force.strength}} 人，名义上实行 24 个月义务兵役，实际多是为了温饱来当兵的志愿者。它在南方战争中为齐马罗沃提供基地和过境通道，在南部边境清剿伊索卡游击队，又在首都执行宵禁，军官集团同时掌握着金矿和港口的收入。总参谋长由委员会任命，2045 年起由空军出身的[[per_g6ceej]]担任，是第一位非陆军出身的总参谋长。总参谋部大楼在首都的旧省督府旁边，国家拯救日的阅兵从大楼门前出发。"
       en: "The Menavaly Armed Forces were formed in 2017 from the units of the United Republic's South-Western Military Region and the 4th Wing of its air force that stayed on the south-west coast. In March 2022 army generals overthrew the civilian government in a coup, and the country has since been ruled by the National Salvation Committee; the day of the coup is kept as National Salvation Day. The forces number some 20,500; service is nominally compulsory for 24 months, but most soldiers are volunteers who joined to eat. They gave Tsimarovo bases and transit in the Southern War, hunt the Isoka guerrillas on the southern border and enforce the curfew in the capital, and the officer corps also takes the revenue of the gold mines and the port. The Chief of the Defence Staff is appointed by the committee; since 2045 the post has been held by [[per_g6ceej]], the first from outside the army. The General Staff Building stands next to the old governor's house in the capital, and the National Salvation Day parade sets off from its gate."
 
   - id: mil_er9mj8
@@ -292,8 +295,10 @@ forces:
       - {zh: 空军少校, en: Major (Air Force)}
       - {zh: 空军中校, en: Lieutenant Colonel (Air Force)}
       - {zh: 空军上校, en: Colonel (Air Force)}
-      - {zh: 空军准将, en: Brigadier General (Air Force)}
-      - {zh: 空军少将, en: Major General (Air Force)}
+      - {zh: 空军准将, en: Brigadier General (Air Force), grade: brigadier}
+      - {zh: 空军少将, en: Major General (Air Force), grade: major_general}
+      - {zh: 空军中将, en: Lieutenant General (Air Force), grade: lieutenant_general}
+      - {zh: 空军上将, en: General (Air Force), grade: general}
     uniform:
       zh: 浅蓝灰色常服，金色飞行章，大檐帽帽徽是展开的金翼托着红星；飞行员穿橄榄色飞行服，左臂佩攻击机中队的红土悬崖臂章。
       en: A light blue-grey service uniform with gold pilot's wings and a peaked cap whose badge is a red star on spread gold wings; aircrew wear olive flying suits with the ground-attack squadron's red-cliff patch on the left arm.
@@ -345,6 +350,7 @@ forces:
   - id: mil_0ydhn8
     precedence: 22
     state: div_dmf47n
+    regular: true
     type: gendarmerie
     names: {zh: 梅纳瓦利国家宪兵, en: Menavaly National Gendarmerie}
     aliases: {zh: [梅纳瓦利国家宪兵总部], en: [Menavaly National Gendarmerie Headquarters]}
@@ -382,8 +388,9 @@ forces:
       - {zh: 宪兵少校, en: Major of Gendarmerie}
       - {zh: 宪兵中校, en: Lieutenant Colonel of Gendarmerie}
       - {zh: 宪兵上校, en: Colonel of Gendarmerie}
-      - {zh: 宪兵准将, en: Brigadier General of Gendarmerie}
-      - {zh: 宪兵少将, en: Major General of Gendarmerie}
+      - {zh: 宪兵准将, en: Brigadier General of Gendarmerie, grade: brigadier}
+      - {zh: 宪兵少将, en: Major General of Gendarmerie, grade: major_general}
+      - {zh: 宪兵中将, en: Lieutenant General of Gendarmerie, grade: lieutenant_general}
     uniform:
       zh: 深蓝色制服和法式平顶军帽，帽上是银色火焰手榴弹徽，白色武装带和白手套；女宪兵戴深蓝色贝雷帽。
       en: A dark blue uniform with a French-style kepi bearing a silver flaming-grenade badge, a white belt and white gloves; women gendarmes wear a dark blue beret.

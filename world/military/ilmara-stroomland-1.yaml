@@ -9,6 +9,7 @@ forces:
   - id: mil_8xne93
     precedence: 1
     state: div_xrstms
+    regular: true
     type: army
     branch: army
     union: bloc:ilmara
@@ -60,10 +61,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（联盟蓝底，金色圆盘上四支白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
       en: "A dark grey-green service uniform, the old stand collar turned down, with the Union badge on the left sleeve (a gold disc with four white oars on Union blue) and a small flag of the wearer's own country on the right; a beret whose badge backing shows the branch (green for infantry, black for armour, red for artillery, purple for cyber, white for medical, dark blue for space, sky blue for the air force)."
@@ -72,7 +73,7 @@ forces:
       zh: "主战坦克约九十辆，步兵战车约二百五十辆，无人战斗车一百一十辆（装甲营和机械化营每营一个连），火箭炮三十六门，陆基导弹发射车二十四辆，另有一个工兵架桥分队和两千套堤防抢险器材。"
       en: "About 90 main battle tanks, 250 infantry fighting vehicles, 110 unmanned combat vehicles (a company in every armoured and mechanised battalion), 36 rocket launchers, 24 land-based missile launchers, an engineer bridging detachment and two thousand sets of dike-repair gear."
     notes:
-      zh: "东部军管着共和国境内的四个联盟陆军旅，一万两千五百人，司令部在斯滕堡城墙门区那栋石头楼的里进，旧要塞已经让给了游客。它在作战上听设在联盟区的[[mil_161dbn]]指挥，演习和值班由[[mil_0bqn23]]排定，西边的同级单位是[[mil_smfhnc]]；补给走[[mil_nspkpq]]的铁路仓库。2019 年《西尼拉海条约》签字以后，原共和国陆军的三个旅换了臂章，法尔肯诺德并进来两个营，2027 年起又有了雷冯的志愿兵，如今官兵里共和国人约占一半，点名用两种语言，骂人用三种。全岛最平的地方无险可守，它的本事是机动和铁路：命令下达四十八小时以内，任何一个旅都要能在本岛另一头下车。二月风暴那年它有六千人在堤上，从此水利总署的汛期值班表上固定留着它的一个座位。现任司令是[[per_jmnx7w]]。"
+      zh: "东部军管着共和国境内的四个联盟陆军旅，{{force.strength}} 人，司令部在斯滕堡城墙门区那栋石头楼的里进，旧要塞已经让给了游客。它在作战上听设在联盟区的[[mil_161dbn]]指挥，演习和值班由[[mil_0bqn23]]排定，西边的同级单位是[[mil_smfhnc]]；补给走[[mil_nspkpq]]的铁路仓库。2019 年《西尼拉海条约》签字以后，原共和国陆军的三个旅换了臂章，法尔肯诺德并进来两个营，2027 年起又有了雷冯的志愿兵，如今官兵里共和国人约占一半，点名用两种语言，骂人用三种。全岛最平的地方无险可守，它的本事是机动和铁路：命令下达四十八小时以内，任何一个旅都要能在本岛另一头下车。二月风暴那年它有六千人在堤上，从此水利总署的汛期值班表上固定留着它的一个座位。现任司令是[[per_jmnx7w]]。"
       en: "The Eastern Army runs the four Union land brigades in the republic, {{force.strength}} people, from the inner part of a stone building in Steenborg's Rampart Gate District; the old fortress has been left to the tourists. It answers for operations to the [[mil_161dbn]] in the Union District, takes its exercise and duty calendar from the [[mil_0bqn23]], has the [[mil_smfhnc]] as its opposite number and is supplied from the rail depots of the [[mil_nspkpq]]. After the Treaty of Sinilahe in 2019 the three brigades of the old national army changed their sleeve badges, two battalions came in from Valkenoord, and from 2027 volunteers arrived from Revon; today about half its people are citizens of the republic, the roll is called in two languages and the swearing is done in three. The flattest country on the island offers nothing to hide behind, so its craft is movement and the railway, and within forty-eight hours of an order any brigade must be stepping off the train at the other end of the island. In the year of the February storm it had six thousand people on the dikes, and since then the Water Authority has kept a chair for it in the flood-season duty room. Its commander is [[per_jmnx7w]]."
 
   - id: mil_ypt38h
@@ -134,7 +135,7 @@ forces:
       zh: "主战坦克四十四辆，步兵战车十四辆，无人战斗车一个连十二辆，抢修坦克四辆。"
       en: "44 main battle tanks, 14 infantry fighting vehicles, a company of 12 unmanned combat vehicles and four recovery tanks."
     notes:
-      zh: "第 41 装甲营驻斯滕堡城北，三个坦克连、一个无人战斗车连和一个支援连，九百五十人。新车长头一个月不许开炮，只坐在车库里听发动机，听出哪一缸不对才算入门，这个规矩是共和国陆军时代一位机修上士留下来的。营里每星期一轮着做四国的饭，轮到雷冯周的黑麦粥，剩得最多。2045 年它在海德坎普第一次用一个人带四辆无人战斗车完成夜间渡河，裁判组为该给谁记分争了两天。营长是[[per_cm4xws]]。"
+      zh: "第 41 装甲营驻斯滕堡城北，三个坦克连、一个无人战斗车连和一个支援连，{{force.strength}} 人。新车长头一个月不许开炮，只坐在车库里听发动机，听出哪一缸不对才算入门，这个规矩是共和国陆军时代一位机修上士留下来的。营里每星期一轮着做四国的饭，轮到雷冯周的黑麦粥，剩得最多。2045 年它在海德坎普第一次用一个人带四辆无人战斗车完成夜间渡河，裁判组为该给谁记分争了两天。营长是[[per_cm4xws]]。"
       en: "The 41st Armoured Battalion is stationed in the north of Steenborg: three tank companies, a company of unmanned combat vehicles and a support company, {{force.strength}} people. For their first month new tank commanders are not allowed to fire; they sit in the garage listening to engines, and only when they can tell which cylinder is wrong are they let in, a rule left by a staff sergeant fitter of the old national army. On Mondays the cookhouse takes the four countries in turn, and most is left over in the week of Revon's rye porridge. At Heidekamp in 2045 it was the first unit to cross a river at night with one person leading four unmanned vehicles, and the umpires argued for two days over who should get the points. The commanding officer is [[per_cm4xws]]."
 
   - id: mil_56d3f3
@@ -443,6 +444,7 @@ forces:
   - id: mil_3d0wqj
     precedence: 14
     state: div_xrstms
+    regular: true
     type: command
     branch: cyber_force
     arms: [signals]
@@ -483,10 +485,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（联盟蓝底，金色圆盘上四支白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
       en: "A dark grey-green service uniform, the old stand collar turned down, with the Union badge on the left sleeve (a gold disc with four white oars on Union blue) and a small flag of the wearer's own country on the right; a beret whose badge backing shows the branch (green for infantry, black for armour, red for artillery, purple for cyber, white for medical, dark blue for space, sky blue for the air force)."
@@ -495,7 +497,7 @@ forces:
       zh: "侦察和攻击无人机约四百六十架，无人艇九十四艘，移动电磁战车六十辆，两座互为备份的网络防御机房，一套供训练用的「整座城市」网络靶场。"
       en: "About 460 reconnaissance and strike drones, 94 unmanned surface vessels, 60 mobile electronic warfare vehicles, two cyber defence halls that back each other up, and a training range that simulates the network of an entire city."
     notes:
-      zh: "网络与无人系统司令部 2026 年设在斯万布鲁格，为的是离大学近，六千四百人管着联盟的网络防御、电磁战、无人机、无人艇和一间专门找自己毛病的实验室。它直接听[[mil_161dbn]]指挥，情报来自[[mil_dxsnbs]]，大型无人作战飞机则归法尔肯诺德的[[mil_5w1qvh]]，两家为谁管哪一种飞行器吵过三年，最后以翼展十米为界。2043 年卡斯特里亚的监控软件被揭露以后，议会给它加了一条：任何能自己选目标的系统，都要有一个叫得出名字的军官签字，理由必须写成别人可以检查的证明，这正是[[poi_cbs4x8]]一派数学家的主张。门不对外开，联盟日那天食堂和无人机操场例外。司令是[[per_07k9yn]]，顾问里有一位专管法律和伦理的雷冯人。"
+      zh: "网络与无人系统司令部 2026 年设在斯万布鲁格，为的是离大学近，{{force.strength}} 人管着联盟的网络防御、电磁战、无人机、无人艇和一间专门找自己毛病的实验室。它直接听[[mil_161dbn]]指挥，情报来自[[mil_dxsnbs]]，大型无人作战飞机则归法尔肯诺德的[[mil_5w1qvh]]，两家为谁管哪一种飞行器吵过三年，最后以翼展十米为界。2043 年卡斯特里亚的监控软件被揭露以后，议会给它加了一条：任何能自己选目标的系统，都要有一个叫得出名字的军官签字，理由必须写成别人可以检查的证明，这正是[[poi_cbs4x8]]一派数学家的主张。门不对外开，联盟日那天食堂和无人机操场例外。司令是[[per_07k9yn]]，顾问里有一位专管法律和伦理的雷冯人。"
       en: "The command was set up at Swaanbrugge in 2026 to be close to the university. Its {{force.strength}} people run the Union's cyber defence, electronic warfare, drones and unmanned boats, together with a laboratory whose whole purpose is to find fault with them. It answers directly to the [[mil_161dbn]] and gets its intelligence from the [[mil_dxsnbs]]. The large unmanned combat aircraft belong to the [[mil_5w1qvh]] in Valkenoord; the two argued for three years over who should have what and settled on a wingspan of ten metres. After the Kastrian surveillance software came to light in 2043, parliament added a rule: any system able to choose a target needs the signature of an officer with a name, whose reasons must be written as a proof that others can check, which is exactly what the mathematicians of the [[poi_cbs4x8]] had been asking for. Its doors stay shut to the public except on Union Day, when the canteen and the drone field are open. The commander is [[per_07k9yn]], and among the advisers is a Revonian who deals only with law and ethics."
 
   - id: mil_pzr3gp
@@ -586,7 +588,7 @@ forces:
       zh: "中型侦察无人机四十八架，小型集群无人机三百二十架，滑翔式静音无人机二十四架，另与试飞场合养活隼六只。"
       en: "48 medium reconnaissance drones, 320 small swarm drones, 24 silent glider drones, and six live falcons kept jointly with the test range."
     notes:
-      zh: "第 1 无人机联队驻在埃尔曾霍尔斯特的隼原区，九百八十人里真正叫飞行员的不到一百，其余是机务、数据员和管隼的人。跑道上最管用的仍是活隼，六只隼同试飞场合养，有编号、有口粮、有休假，每年考核一次。2045 年集群夜航像一万只蚊子，居民把枕头寄到国防部，联队从此晚上九点以后只飞滑翔机。它给东部军和水利总署看地形，也替林业公司找过火点，数据三天后自动删去人脸和车牌。新飞行员的第一课是绕开一只充气的牛，那只牛补过四十多次，联队的非正式徽章就是它。联队长是[[per_m48m2e]]。"
+      zh: "第 1 无人机联队驻在埃尔曾霍尔斯特的隼原区，{{force.strength}} 人里真正叫飞行员的不到一百，其余是机务、数据员和管隼的人。跑道上最管用的仍是活隼，六只隼同试飞场合养，有编号、有口粮、有休假，每年考核一次。2045 年集群夜航像一万只蚊子，居民把枕头寄到国防部，联队从此晚上九点以后只飞滑翔机。它给东部军和水利总署看地形，也替林业公司找过火点，数据三天后自动删去人脸和车牌。新飞行员的第一课是绕开一只充气的牛，那只牛补过四十多次，联队的非正式徽章就是它。联队长是[[per_m48m2e]]。"
       en: "The 1st Unmanned Air Wing is stationed on Elzenhorst's Falcon Field. Of its {{force.strength}} people fewer than a hundred are called pilots; the rest are fitters, data staff and falconers. Nothing keeps the runway clear like a live falcon, and the six that the wing keeps jointly with the test range have service numbers, rations, leave and an annual assessment. In 2045 its swarms sounded at night like ten thousand mosquitoes, the neighbours posted their pillows to the Ministry of Defence, and since then only gliders fly after nine. It surveys ground for the Eastern Army and the Water Authority and looks for hot spots for the forestry companies, and faces and number plates are wiped from its data after three days. A new pilot's first lesson is to steer round an inflatable cow. The cow has been patched more than forty times and is the wing's unofficial badge. The wing commander is [[per_m48m2e]]."
 
   - id: mil_93g2qy
@@ -677,12 +679,13 @@ forces:
       zh: "一间三百人的模拟指挥所，四十台各种来历的试验机器人，一个断网的算力机房，一面写满失败的墙。"
       en: "A simulated command post for three hundred, forty trial robots of various origins, a computing hall cut off from every network and a wall covered with failures."
     notes:
-      zh: "人工智能作战实验室借用斯万布鲁格的[[poi_wksj4r]]，四百五十人里军人不到一半。它不造武器，专门替别人的武器挑毛病：部队想用的每一套会作决定的系统，都要先在这里被骗一遍，骗得动就退回去。2043 年以后，每个项目还要过一道外行评审，评审组里有牧师、护士和一位养蜂人，听不懂就不批，十个项目里平均退回四个。院墙那边的[[poi_t7tjxe]]有人签名拒绝同它来往，也有人每星期三来上班，两拨人中午在同一家汤馆排队。走廊里那面墙记着历次失败，最有名的一条是把演习裁判的白旗认成了敌军的床单。主任是[[per_verf9m]]。"
+      zh: "人工智能作战实验室借用斯万布鲁格的[[poi_wksj4r]]，{{force.strength}} 人里军人不到一半。它不造武器，专门替别人的武器挑毛病：部队想用的每一套会作决定的系统，都要先在这里被骗一遍，骗得动就退回去。2043 年以后，每个项目还要过一道外行评审，评审组里有牧师、护士和一位养蜂人，听不懂就不批，十个项目里平均退回四个。院墙那边的[[poi_t7tjxe]]有人签名拒绝同它来往，也有人每星期三来上班，两拨人中午在同一家汤馆排队。走廊里那面墙记着历次失败，最有名的一条是把演习裁判的白旗认成了敌军的床单。主任是[[per_verf9m]]。"
       en: "The laboratory borrows the [[poi_wksj4r]] at Swaanbrugge, and fewer than half of its {{force.strength}} people are soldiers. It builds no weapons and picks holes in other people's: every system the forces want to use that makes decisions must first be tricked here, and if it can be tricked it goes back. Since 2043 each project must also pass a panel of lay people, among them a minister of the church, a nurse and a beekeeper; what they cannot follow is not approved, and on average four in ten are sent back. Over the wall, at the [[poi_t7tjxe]], some have signed a refusal to deal with it and others come to work in it every Wednesday, and at noon both queue at the same soup kitchen. The corridor wall records its failures, the best known being the time a system took an umpire's white flag for the enemy's bedsheet. The director is [[per_verf9m]]."
 
   - id: mil_1g6tyk
     precedence: 21
     state: div_xrstms
+    regular: true
     type: fleet
     branch: navy
     number: 3
@@ -727,10 +730,10 @@ forces:
       - {zh: "少校", en: "Lieutenant Commander"}
       - {zh: "中校", en: "Commander"}
       - {zh: "上校", en: "Captain"}
-      - {zh: "准将", en: "Commodore"}
-      - {zh: "少将", en: "Rear Admiral"}
-      - {zh: "中将", en: "Vice Admiral"}
-      - {zh: "上将", en: "Admiral"}
+      - {zh: "准将", en: "Commodore", grade: brigadier}
+      - {zh: "少将", en: "Rear Admiral", grade: major_general}
+      - {zh: "中将", en: "Vice Admiral", grade: lieutenant_general}
+      - {zh: "上将", en: "Admiral", grade: general}
     uniform:
       zh: "藏青双排扣，金色袖环，白顶大檐帽，帽徽是锚和四弧环；左臂盟徽臂章，右臂是本人国籍的小国旗。"
       en: "Navy-blue double-breasted dress with gold sleeve rings and a white-topped peaked cap whose badge is an anchor within a ring of four arcs; the Union badge on the left sleeve and a small flag of the wearer's own country on the right."
@@ -864,7 +867,7 @@ forces:
       zh: "巡逻艇八艘，港口拖船四艘，岸防雷达两部，消防船一艘，警犬十二条。"
       en: "Eight patrol boats, four harbour tugs, two coastal radars, a fireboat and 12 dogs."
     notes:
-      zh: "守备队管着红崖海军基地的灰门、码头、弹药库和消防船，九百五十人里有三分之一是文职，守门、开吊机、修水管。基地 1921 年由共和国海军建成，城墙还是更早的海防炮台，涨潮时海水能漫到最下面一排射击孔。它和白门里的海岸警卫队共用一条进港航道、一座加油码头和一口老锅炉，热水账年年要谈。鳕鱼之冬那九天，守备队的任务是不让任何一艘灰船解缆，也不让记者翻墙，第六天有个记者真翻了过来，队长[[per_vvgsvh]]给了他一条毯子和一碗汤，再从正门送出去。"
+      zh: "守备队管着红崖海军基地的灰门、码头、弹药库和消防船，{{force.strength}} 人里有三分之一是文职，守门、开吊机、修水管。基地 1921 年由共和国海军建成，城墙还是更早的海防炮台，涨潮时海水能漫到最下面一排射击孔。它和白门里的海岸警卫队共用一条进港航道、一座加油码头和一口老锅炉，热水账年年要谈。鳕鱼之冬那九天，守备队的任务是不让任何一艘灰船解缆，也不让记者翻墙，第六天有个记者真翻了过来，队长[[per_vvgsvh]]给了他一条毯子和一碗汤，再从正门送出去。"
       en: "The garrison runs the grey gate, the quays, the magazines and the fireboat of Roodeklif Naval Base, and a third of its {{force.strength}} people are civilians who mind doors, drive cranes and mend pipes. The base was built by the republic's navy in 1921 inside older coastal batteries, and at high tide the sea still reaches the lowest row of gunports. With the Coast Guard behind the white gate it shares one entrance channel, one fuelling jetty and one old boiler, and the bill for hot water has to be argued out every year. In the nine days of the Cod Winter its job was to see that no grey ship cast off and that no reporter climbed the wall. On the sixth day one did. [[per_vvgsvh]], who commands the garrison and was then its deputy, gave him a blanket and a bowl of soup and saw him out through the front gate."
 
   - id: mil_fyaqtx
@@ -900,6 +903,7 @@ forces:
   - id: mil_892xnz
     precedence: 27
     state: div_xrstms
+    regular: true
     type: guard
     names: {zh: "共和国卫队", en: "Republican Guard"}
     founded: "1850.03"
@@ -939,10 +943,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "青绿上衣、砖红领章、无羽饰的平顶帽；骑兵另加白色马裤和长靴，雨天披砖红里子的灰斗篷。"
       en: "A blue-green tunic with brick-red collar patches and a flat-topped cap without a plume; the cavalry add white breeches and tall boots, and in rain everyone wears a grey cape lined with brick red."
@@ -1016,6 +1020,7 @@ forces:
   - id: mil_vzbp8b
     precedence: 30
     state: div_xrstms
+    regular: true
     type: coast_guard
     charge: anchor
     names: {zh: "共和国海岸警卫队", en: "Coast Guard of the Republic"}
@@ -1055,10 +1060,10 @@ forces:
       - {zh: "少校", en: "Lieutenant Commander"}
       - {zh: "中校", en: "Commander"}
       - {zh: "上校", en: "Captain"}
-      - {zh: "准将", en: "Commodore"}
-      - {zh: "少将", en: "Rear Admiral"}
-      - {zh: "中将", en: "Vice Admiral"}
-      - {zh: "上将", en: "Admiral"}
+      - {zh: "准将", en: "Commodore", grade: brigadier}
+      - {zh: "少将", en: "Rear Admiral", grade: major_general}
+      - {zh: "中将", en: "Vice Admiral", grade: lieutenant_general}
+      - {zh: "上将", en: "Admiral", grade: general}
     uniform:
       zh: "藏青双排扣，银色袖环，白顶大檐帽，帽徽是锚和苍鹭；左袖一道青绿斜条，和船身上的一样，不佩盟徽。出海穿橙色救生服。"
       en: "Navy-blue double-breasted dress with silver sleeve rings and a white-topped peaked cap with an anchor and heron badge; on the left sleeve is a slanting blue-green stripe like the one on the ships, and no Union badge. Orange survival suits are worn at sea."
@@ -1067,7 +1072,7 @@ forces:
       zh: "远海巡逻船六艘，近岸巡逻船十四艘，橙色快艇四十艘，救生艇二十六艘，直升机九架，巡逻无人机十二架；船身一律刷一道青绿斜条。"
       en: "Six offshore patrol ships, 14 inshore patrol vessels, 40 orange fast boats, 26 lifeboats, nine helicopters and 12 patrol drones; every hull carries a slanting blue-green stripe."
     notes:
-      zh: "海岸警卫队是共和国自己的队伍，不归联盟，总部在罗德克利弗锚城墙区的白门里，和联盟的[[mil_1g6tyk]]做了邻居。四千人分成三个区队和一个航空队，管救生、渔业巡查、走私和海上污染。2047 年十一月，联盟渔业署砍掉配额以后，两国渔船在卡里海峡外互割渔网，它的船从这里开出去，同韦拉马的[[mil_ys9wnj]]对峙了九天，拖网船「盖斯耶号」倾覆，船上七人落水，卡里萨尔姆县的两条小船和岛民把他们捞了上来，其中两人没有救活。至今每年冬天两边各沿一条临时线巡航，电台里互相报一次天气。总监[[per_w5rt1m]]要求每份航海日志先写救了几个人，再写查了几条船。"
+      zh: "海岸警卫队是共和国自己的队伍，不归联盟，总部在罗德克利弗锚城墙区的白门里，和联盟的[[mil_1g6tyk]]做了邻居。{{force.strength}} 人分成三个区队和一个航空队，管救生、渔业巡查、走私和海上污染。2047 年十一月，联盟渔业署砍掉配额以后，两国渔船在卡里海峡外互割渔网，它的船从这里开出去，同韦拉马的[[mil_ys9wnj]]对峙了九天，拖网船「盖斯耶号」倾覆，船上七人落水，卡里萨尔姆县的两条小船和岛民把他们捞了上来，其中两人没有救活。至今每年冬天两边各沿一条临时线巡航，电台里互相报一次天气。总监[[per_w5rt1m]]要求每份航海日志先写救了几个人，再写查了几条船。"
       en: "The Coast Guard is the republic's own and not the Union's. Its headquarters are behind the white gate in Roodeklif's Anchor Rampart District, next door to the Union's [[mil_1g6tyk]]. Four thousand people in three districts and an air wing see to rescue, fisheries patrol, smuggling and pollution at sea. In November 2047, after the Union Fisheries Agency cut the quotas and the two countries' boats began cutting each other's nets beyond the Kari Strait, its ships sailed from here and faced the [[mil_ys9wnj]] of Vellamaa for nine days. The trawler Geesje capsized with seven aboard. Two small boats from Karisalm County and the islanders pulled them out of the water, and two could not be revived. Every winter since, each side has patrolled along its own provisional line, and once a day they read each other the weather over the radio. [[per_w5rt1m]], the commandant, wants every log to state how many people were rescued before it says how many boats were checked."
 
   - id: mil_d47nsk
@@ -1200,6 +1205,7 @@ forces:
   - id: mil_btftyg
     precedence: 35
     state: div_xrstms
+    regular: false
     type: militia
     charge: windmill
     names: {zh: "共和国后备军", en: "Reserve Army of the Republic"}
@@ -1237,10 +1243,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "灰绿夹克式常服，砖红领章，左臂共和国三角章，平日配便装衬衫也合规定；软檐作训帽，上堤时一律穿胶靴。"
       en: "A grey-green blouson with brick-red collar patches and the republic's triangular badge on the left sleeve, which may lawfully be worn over a civilian shirt; a soft field cap, and rubber boots for everyone on the dike."
@@ -1249,7 +1255,7 @@ forces:
       zh: "轮式装甲车六十辆，卡车四百辆，移动水泵九十台，沙袋机三十台，步枪和通信器材够装备一万人；其余战时由联盟仓库补足。"
       en: "60 wheeled armoured cars, 400 lorries, 90 mobile pumps, 30 sandbagging machines and rifles and radios for ten thousand; the rest would come from Union depots in war."
     notes:
-      zh: "1996 年共和国废除义务兵役，同一天成立后备军：现役骨干两千八百人，志愿后备四万五千人，年满十八岁就能报名，每年训练十八天，工资由国家和雇主各付一半。平时它归国防部，只有四国理事会一致同意才能交给[[mil_161dbn]]，至今没有交过。它真正上阵的地方是堤，2039 年二月风暴，两天里来了三万一千名后备兵，许多人没等通知，自己带着铁锹坐火车到了。后备军没有军营城，司令部在西花园区一栋旧税务所里，楼下至今有人进来问退税。司令是[[per_vmw5de]]，手下有教师、面包师、程序员和两位在任市议员。"
+      zh: "1996 年共和国废除义务兵役，同一天成立后备军：现役骨干 {{force.strength}} 人，志愿后备四万五千人，年满十八岁就能报名，每年训练十八天，工资由国家和雇主各付一半。平时它归国防部，只有四国理事会一致同意才能交给[[mil_161dbn]]，至今没有交过。它真正上阵的地方是堤，2039 年二月风暴，两天里来了三万一千名后备兵，许多人没等通知，自己带着铁锹坐火车到了。后备军没有军营城，司令部在西花园区一栋旧税务所里，楼下至今有人进来问退税。司令是[[per_vmw5de]]，手下有教师、面包师、程序员和两位在任市议员。"
       en: "The republic abolished conscription in 1996 and founded the Reserve Army on the same day: a permanent staff of 2,800 and 45,000 volunteers, open to anyone over eighteen, who train eighteen days a year on wages paid half by the state and half by the employer. In peacetime it is under the Ministry of Defence and can be handed to the [[mil_161dbn]] only if the Council of the four states agrees unanimously, which has never happened. Its real front is the dike. In the storm of February 2039 some 31,000 reservists turned out in two days, many of whom had not waited to be called and arrived by train with their own spades. It has no garrison town; headquarters is a former tax office in the West Garden District, where people still come in downstairs to ask about refunds. [[per_vmw5de]] commands teachers, bakers, programmers and two serving city councillors."
 
   - id: mil_2t10p5

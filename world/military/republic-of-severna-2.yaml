@@ -1,12 +1,13 @@
 # Armed forces (M229): Republic of Severna (div_a78y7e). A small conscript-free defence force of 18,000 that guards
 # the undersea cables and the northern sea lanes and staffs the Lower Valley observer mission; no divisions, two army
 # brigades, a navy of patrol ships and submarines and an air force of one fighter squadron. The Coast Guard and the
-# Peacekeeping Battalion are listed on the state's card on their own. Ranks follow the Nordic pattern: brigadier
-# general is the highest rank below the Chief of Defence, who alone is a major general.
+# Peacekeeping Battalion are listed on the state's card on their own. Ranks follow the Nordic pattern: major
+# general is the highest rank below the Chief of Defence, who alone is a lieutenant general (M324).
 forces:
   - id: mil_4h6b4w
     precedence: 7
     state: div_a78y7e
+    regular: true
     type: armed_forces
     names: {zh: 塞韦尔纳国防军, en: Severnan Defence Force, art-x-vanian: "Obrana Severny"}
     aliases: {zh: [塞韦尔纳国防军司令部], en: [Severnan Defence Force headquarters]}
@@ -36,8 +37,9 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 灰绿色常服，肩章，左胸一条勋表；冬季外加灰绿色呢大衣。军官帽徽是一盏白色的北方之灯。
@@ -47,8 +49,8 @@ forces:
       zh: 两个机械化旅的装甲车和自行火炮，六艘巡逻舰、两艘潜艇，一个战斗机中队和一个搜救直升机中队，北岬和雪岭两座远程雷达站。
       en: Armoured vehicles and self-propelled guns for two mechanised brigades, six patrol ships, two submarines, one fighter squadron, one search-and-rescue helicopter squadron and the long-range radars at North Cape and Snow Ridge.
     notes:
-      zh: "塞韦尔纳国防军在大分裂后的 2017 年由原联合共和国北方驻军改编而成，只有一万八千名现役军人，没有师，也没有义务兵：十九岁的公民可以在九个月兵役和社会服务之间自选。它的主要任务写在 2019 年的国防白皮书里：守护通往瓦尼亚的海底电缆和输电线，巡逻北方航道，并为下谷停火线国际观察团派兵。国防总司令由政府提名、议会国防委员会听证后任命，军衔为少将，是全军唯一的将官以上军衔。国防军总部设在首都东南的丘陵上，各军种司令部也在同一座院子里。"
-      en: "The Severnan Defence Force was formed in 2017, after the Sundering, from the United Republic's northern garrison. It has only 18,000 regulars, no divisions and no conscripts: at nineteen a citizen chooses between nine months of military service and civilian service. Its tasks are those set out in the 2019 defence white paper: guarding the undersea cables and power lines to Vania, patrolling the northern sea lanes and sending troops to the Lower Valley ceasefire observer mission. The Chief of Defence is nominated by the government and appointed after a hearing in the Assembly's defence committee; at major general they hold the force's highest rank. The Defence Force's headquarters is in the hills south-east of the capital, with the headquarters of each service in the same compound."
+      zh: "塞韦尔纳国防军在大分裂后的 2017 年由原联合共和国北方驻军改编而成，只有 {{force.strength}} 名现役军人，没有师，也没有义务兵：十九岁的公民可以在九个月兵役和社会服务之间自选。它的主要任务写在 2019 年的国防白皮书里：守护通往瓦尼亚的海底电缆和输电线，巡逻北方航道，并为下谷停火线国际观察团派兵。国防总司令由政府提名、议会国防委员会听证后任命，军衔为中将，是全军最高的军衔。国防军总部设在首都东南的丘陵上，各军种司令部也在同一座院子里。"
+      en: "The Severnan Defence Force was formed in 2017, after the Sundering, from the United Republic's northern garrison. It has only 18,000 regulars, no divisions and no conscripts: at nineteen a citizen chooses between nine months of military service and civilian service. Its tasks are those set out in the 2019 defence white paper: guarding the undersea cables and power lines to Vania, patrolling the northern sea lanes and sending troops to the Lower Valley ceasefire observer mission. The Chief of Defence is nominated by the government and appointed after a hearing in the Assembly's defence committee; as a lieutenant general they hold the force's highest rank. The Defence Force's headquarters is in the hills south-east of the capital, with the headquarters of each service in the same compound."
 
   - id: mil_2q7625
     precedence: 8
@@ -174,7 +176,8 @@ forces:
       - {zh: 海军少校, en: Commander}
       - {zh: 海军中校, en: Senior Commander}
       - {zh: 海军上校, en: Captain (Navy)}
-      - {zh: 海军准将, en: Commodore}
+      - {zh: 海军准将, en: Commodore, grade: brigadier}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
     uniform:
       zh: 深蓝色海军常服，袖口金色袖章，白顶大檐帽；舰上穿深蓝色作训服。
       en: A dark blue naval service uniform with gold sleeve rings and a white-topped peaked cap; dark blue working dress at sea.
@@ -222,6 +225,7 @@ forces:
   - id: mil_c9k98s
     precedence: 13
     state: div_a78y7e
+    regular: false
     type: coast_guard
     names: {zh: 海岸警卫队, en: Coast Guard}
     aliases: {zh: [塞韦尔纳海岸警卫队], en: [Severnan Coast Guard]}
@@ -247,7 +251,7 @@ forces:
       - {zh: 警卫队少校, en: Coast Guard Major}
       - {zh: 警卫队中校, en: Coast Guard Lieutenant Colonel}
       - {zh: 警卫队上校, en: Coast Guard Colonel}
-      - {zh: 警卫队准将, en: Coast Guard Commodore}
+      - {zh: 警卫队准将, en: Coast Guard Commodore, grade: brigadier}
     uniform:
       zh: 深蓝色制服，左臂一道橙色斜条和白色救生圈徽章。
       en: A dark blue uniform with an orange diagonal stripe and a white lifebuoy badge on the left sleeve.
@@ -262,6 +266,7 @@ forces:
   - id: mil_f60gmh
     precedence: 14
     state: div_a78y7e
+    regular: false
     type: peacekeeping
     names: {zh: 维和营, en: Peacekeeping Battalion}
     aliases: {zh: [塞韦尔纳维和营], en: [Severnan Peacekeeping Battalion]}

@@ -260,7 +260,7 @@ forces:
     aliases: {zh: ["「南方」战斗群", "武装党卫队南方战斗群"], en: ["Battle Group South", "Kampfgruppe South"]}
     founded: "2027.11"
     hq_in: div_pk3nyq
-    strength: 1350
+    strength: 2100
     commander:
       title: {zh: "战斗群指挥官", en: "Battle Group Commander"}
       name: {zh: "里沃扎纳哈里·拉赫里曼丁比", en: "Rivozanahary Raherimandimby"}
@@ -287,7 +287,7 @@ forces:
     aliases: {zh: ["「祖源」旅第 3 营", "武装党卫队第 3 摩托化步兵营"], en: ["3rd Battalion of the Origin Brigade", "3rd Motorised Infantry Battalion of the Armed Protection Squadron"]}
     founded: "2022.01"
     hq_in: div_pk3nyq
-    strength: 780
+    strength: 1200
     commander:
       title: {zh: "营长", en: "Battalion Commander"}
       name: {zh: "法亨德雷纳·拉索阿奈沃", en: "Fahendrena Rasoanaivo"}
@@ -313,7 +313,7 @@ forces:
     aliases: {zh: ["「祖源」旅炮兵营", "武装党卫队炮兵营"], en: ["Artillery Battalion of the Origin Brigade", "Armed Protection Squadron Artillery Battalion"]}
     founded: "2022.01"
     hq_in: div_pk3nyq
-    strength: 380
+    strength: 580
     commander:
       title: {zh: "营长", en: "Battalion Commander"}
       name: {zh: "马哈西纳·通蓬皮迪米哈贾", en: "Mahasina Tompompidimihaja"}
@@ -338,7 +338,7 @@ forces:
     aliases: {zh: ["「本土」战斗群", "武装党卫队本土战斗群"], en: ["Battle Group Homeland", "Kampfgruppe Homeland"]}
     founded: "2027.11"
     hq: poi_000jds
-    strength: 1650
+    strength: 2600
     commander:
       title: {zh: "战斗群指挥官", en: "Battle Group Commander"}
       name: {zh: "沃拉马赫法·沃尼费尼特拉", en: "Volamahefa Vonifenitra"}
@@ -365,7 +365,7 @@ forces:
     aliases: {zh: ["「祖源」旅第 1 营", "武装党卫队第 1 摩托化步兵营"], en: ["1st Battalion of the Origin Brigade", "1st Motorised Infantry Battalion of the Armed Protection Squadron"]}
     founded: "2022.01"
     hq: poi_000jds
-    strength: 720
+    strength: 1120
     commander:
       title: {zh: "营长", en: "Battalion Commander"}
       name: {zh: "恩贾基洛瓦·安德里安齐奥里", en: "Njakilova Andriantsiory"}
@@ -392,7 +392,7 @@ forces:
     aliases: {zh: ["「祖源」旅第 2 营", "武装党卫队第 2 摩托化步兵营"], en: ["2nd Battalion of the Origin Brigade", "2nd Motorised Infantry Battalion of the Armed Protection Squadron"]}
     founded: "2022.01"
     hq: poi_000jds
-    strength: 700
+    strength: 1080
     commander:
       title: {zh: "营长", en: "Battalion Commander"}
       name: {zh: "哈贾哈西纳·安德里安博罗纳", en: "Hajahasina Andriamborona"}
@@ -418,7 +418,7 @@ forces:
     aliases: {zh: ["领袖府警卫营", "元首警卫旗队领袖府警卫营"], en: ["Leader's Residence Guard Battalion", "Residence Battalion of the Leibstandarte"]}
     founded: "2018.04"
     hq: bld_xpzbw3
-    strength: 720
+    strength: 880
     commander:
       title: {zh: "营长", en: "Battalion Commander"}
       name: {zh: "韦洛拉希·埃林凯因戈", en: "Velolahy Herinkaingo"}
@@ -443,7 +443,7 @@ forces:
     aliases: {zh: ["国民大厅与仪仗营", "元首警卫旗队仪仗营"], en: ["Hall of the Nation and Ceremonial Battalion", "Ceremonial Battalion of the Leibstandarte"]}
     founded: "2019.11"
     hq: bld_mvwshh
-    strength: 640
+    strength: 780
     commander:
       title: {zh: "营长", en: "Battalion Commander"}
       name: {zh: "托乔佐·诺门博罗纳", en: "Tojozo Nomemborona"}
@@ -468,7 +468,7 @@ forces:
     aliases: {zh: ["普通党卫队北部总区部", "党卫队北部总区"], en: ["Oberabschnitt North", "Northern Main District of the Protection Squadron"]}
     founded: "2040.01"
     hq: poi_000jds
-    strength: 540
+    strength: 700
     commander:
       title: {zh: "总区领袖", en: "Main District Leader"}
       name: {zh: "哈贾洛瓦·沃希尼里纳", en: "Hajalova Vohinirina"}
@@ -477,8 +477,8 @@ forces:
         name: {zh: "法尼里哈里·托基亚拉马赫法", en: "Fanirihary Tokialamahefa"}
     motto: {zh: "每条街上都有一双黑色的眼睛", en: "A black eye on every street"}
     equipment:
-      zh: "首都、[[div_s0cxrv]]港和[[div_2xgnjq]]三个城市旗队的约五百四十名专职队员和五千多名兼职队员，轻武器、巡逻车和三个档案室。"
-      en: "About 540 full-time and over 5,000 part-time members in the three city standards of the capital, the port of [[div_s0cxrv]] and [[div_2xgnjq]], with small arms, patrol cars and three records offices."
+      zh: "首都、[[div_s0cxrv]]港和[[div_2xgnjq]]三个城市旗队的约 {{force.strength}} 名专职队员和五千多名兼职队员，轻武器、巡逻车和三个档案室。"
+      en: "About {{force.strength}} full-time and over 5,000 part-time members in the three city standards of the capital, the port of [[div_s0cxrv]] and [[div_2xgnjq]], with small arms, patrol cars and three records offices."
     notes:
       zh: "北部总区是总长[[per_afvhrh]] 2040 年仿照纳粹德国党卫队的「总区」设立的，统辖首都、[[div_s0cxrv]]港和[[div_2xgnjq]]三个城市旗队，三个旗队的人数占普通党卫队的大半。总区部和普通党卫队总部同在[[poi_000jds]]的一栋楼里，楼下是首都旗队的档案室，里面存着首都每条街的住户名册和告密记录。2038 年和 2046 年首都的抓捕名单都是从这里的档案室开出来的。总区领袖[[per_604x5y]]当过四年首都旗队的旗队长，他的办公室墙上挂着一张首都街区图，每个街区上插着一枚黑色图钉，代表那里的街区监视员。"
       en: "The Northern Main District was set up in 2040 by the Chief of the General Protection Squadron, [[per_afvhrh]], on the model of the Oberabschnitte of Nazi Germany's SS, over the three city standards of the capital, the port of [[div_s0cxrv]] and [[div_2xgnjq]], which hold most of the General Protection Squadron's members. Its headquarters shares a building at [[poi_000jds]] with that of the General Protection Squadron, above the capital standard's records office, which holds the register of the residents of every street in the capital and the informers' reports on them. The arrest lists of 2038 and 2046 in the capital were drawn up from that office. Its leader, [[per_604x5y]], led the capital standard for four years, and on his office wall hangs a street map of the capital with a black pin in every block for its block warden."
@@ -493,7 +493,7 @@ forces:
     aliases: {zh: ["普通党卫队南部总区部", "党卫队南部总区"], en: ["Oberabschnitt South", "Southern Main District of the Protection Squadron"]}
     founded: "2040.01"
     hq_in: div_vqr33a
-    strength: 320
+    strength: 420
     commander:
       title: {zh: "总区领袖", en: "Main District Leader"}
       name: {zh: "米亚林贾卡·拉索安帕纳希", en: "Mialinjaka Rasoampanahy"}
@@ -502,8 +502,8 @@ forces:
         name: {zh: "奥尼马赫法·索龙齐亚罗", en: "Onimahefa Sorontsiaro"}
     motto: {zh: "每条街上都有一双黑色的眼睛", en: "A black eye on every street"}
     equipment:
-      zh: "[[div_vqr33a]]和[[div_fv1vhe]]两个城市旗队的约三百二十名专职队员和两千多名兼职队员，轻武器、巡逻车、两个档案室和一个劳动登记处。"
-      en: "About 320 full-time and over 2,000 part-time members in the two city standards of [[div_vqr33a]] and [[div_fv1vhe]], with small arms, patrol cars, two records offices and a labour registry."
+      zh: "[[div_vqr33a]]和[[div_fv1vhe]]两个城市旗队的约 {{force.strength}} 名专职队员和两千多名兼职队员，轻武器、巡逻车、两个档案室和一个劳动登记处。"
+      en: "About {{force.strength}} full-time and over 2,000 part-time members in the two city standards of [[div_vqr33a]] and [[div_fv1vhe]], with small arms, patrol cars, two records offices and a labour registry."
     notes:
       zh: "南部总区统辖[[div_vqr33a]]和[[div_fv1vhe]]两个城市旗队，2040 年与北部总区同时设立，总区部设在[[div_vqr33a]]的旧畜牧局大楼里。这两座城市离被占牧区和非军事区最近，旗队除了街区监视和集会警卫，还要登记分到剑麻种植园和盐场的原住民劳工，贝拉纳旗队的劳动官与骷髅总队的劳动调配处合署办公。安塔诺旗队是党卫队最早的旗队之一，现任内政部长[[per_4kmg3x]]在 2018 至 2026 年当过它的旗队长。总区领袖[[per_ttptkm]]是安塔诺瘤牛市场的老牲口经纪人，至今每周六早上去市场转一圈，牲口贩子们说那是去收「消息税」。"
       en: "The Southern Main District, set up in 2040 together with the Northern, covers the two city standards of [[div_vqr33a]] and [[div_fv1vhe]], with its headquarters in the old livestock board building in [[div_vqr33a]]. These two cities lie closest to the occupied lands and the demilitarised zone, and besides watching the neighbourhoods and guarding rallies their standards register the Indigenous labourers sent to the sisal plantations and salt works; the Belana standard's labour officer shares an office with the Death's Head Units' labour allocation office. The Antano standard is one of the Squadron's oldest, and the present Minister of the Interior, [[per_4kmg3x]], led it in 2018–2026. The District Leader, [[per_ttptkm]], is an old livestock broker from the Antano zebu market and still walks round the market every Saturday morning; the dealers say he goes to collect his 'news tax'."
@@ -518,7 +518,7 @@ forces:
     aliases: {zh: ["第一航空联队飞行大队", "空军第一飞行大队"], en: ["Flying Group of the 1st Air Wing", "I Gruppe of the 1st Air Wing"]}
     founded: "2018.06"
     hq: poi_v7a0cj
-    strength: 640
+    strength: 1900
     commander:
       title: {zh: "飞行大队长", en: "Flying Group Commander"}
       name: {zh: "拉沃拉希·菲蒂亚拉诺", en: "Ravolahy Fitiarano"}
@@ -545,7 +545,7 @@ forces:
     aliases: {zh: ["帝国国防军空军防空导弹营", "空军第一防空导弹营"], en: ["1st Air-Defence Missile Battalion", "Air-Defence Missile Battalion of the Reich Defence Force Air Force"]}
     founded: "2020.03"
     hq: poi_z6aq5d
-    strength: 560
+    strength: 1400
     commander:
       title: {zh: "营长", en: "Battalion Commander"}
       name: {zh: "安德里尼艾纳·沃希拉尼特拉", en: "Andriniaina Vohilanitra"}

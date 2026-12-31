@@ -7,6 +7,7 @@ forces:
   - id: mil_qgbw17
     precedence: 3
     state: div_b0atcb
+    regular: true
     type: guard
     names: {zh: 城邦卫队, en: City Guard, art-x-vanian: "Gradska straža"}
     aliases: {zh: [卡尔米拉城邦卫队, 城邦卫队司令部], en: [Kalmiran City Guard, City Guard headquarters]}
@@ -39,7 +40,8 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier}
+      - {zh: 准将, en: Brigadier, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
     uniform:
       zh: 剪裁合身的深藏青色制服，肩章，左胸一排勋表；戴青绿色贝雷帽，帽徽是一只银色的正午之钟和一把角尺。右袖口有一条青绿色细条，袖上不缝国旗，只缝城邦的钟形纹章。
       en: A close-fitted dark navy uniform with shoulder boards and a row of ribbon bars, worn with a teal beret whose badge is a silver noon bell over a set square; a thin teal stripe at the right cuff, and on the sleeve not a flag but the city's bell emblem.
@@ -48,7 +50,7 @@ forces:
       zh: 十八艘巡逻艇、四十辆装甲警车、一个直升机分队的四架直升机，以及全岛最密的监控摄像网络（约四万个摄像头，由城邦卫队司令部监控中心管理）。
       en: Eighteen patrol boats, forty armoured police vehicles, four helicopters in a helicopter section, and the densest camera network on the island, about 40,000 cameras run by the Monitoring Centre at City Guard headquarters.
     notes:
-      zh: "城邦卫队在 1941 年商人买下港口、城邦独立后组建，起初是港务局的武装巡警，至今仍然是一支三千人的职业部队，卡尔米拉没有军队，也没有兵役。卫队长由专家委员会任命，按合同和指标管理：出警时间、港口事故、海上扣押和监控覆盖率每季度都公布在统计与预测局门口的报表上。城邦严守中立，卫队的条令写明它只负责城邦的海面、陆界和城区，不出境作战，也不与任何国家结盟演习。批评者说，卫队花在港口后面工人公寓外的时间比花在边界上的还多。"
+      zh: "城邦卫队在 1941 年商人买下港口、城邦独立后组建，起初是港务局的武装巡警，至今仍然是一支 {{force.strength}} 人的职业部队，卡尔米拉没有军队，也没有兵役。卫队长由专家委员会任命，按合同和指标管理：出警时间、港口事故、海上扣押和监控覆盖率每季度都公布在统计与预测局门口的报表上。城邦严守中立，卫队的条令写明它只负责城邦的海面、陆界和城区，不出境作战，也不与任何国家结盟演习。批评者说，卫队花在港口后面工人公寓外的时间比花在边界上的还多。"
       en: "The City Guard was formed in 1941, when the merchants had bought the port and the city became independent, out of the port authority's armed patrol, and it is still a professional force of 3,000; Kalmira has no army and no military service. Its Commandant is appointed by the Board of Experts and works to contract and targets: response times, harbour accidents, seizures at sea and camera coverage are published every quarter on the board outside the Office of Statistics and Forecasting. The city is strictly neutral, and the Guard's regulations confine it to the city's waters, land border and streets: it fights nowhere abroad and joins no other state's exercises. Critics say it spends more time outside the workers' blocks behind the port than on the border."
 
   - id: mil_6ntbky
@@ -146,5 +148,5 @@ forces:
       zh: 两个突击排、一个狙击组、一个水下排爆组和一个网络入侵应对组，两架直升机随时待命。
       en: Two assault platoons, a sniper team, an underwater bomb-disposal team and a network intrusion response team, with two helicopters on standby.
     notes:
-      zh: "快速反应分队在 2029 年一伙武装人员闯进数据洞穴入口以后组建，名字里的「九十秒」是专家委员会给它定的指标：金融区和数据洞穴内任何报警九十秒内到达。它只有一百六十人，其中一个组专门对付网络入侵，在卡尔米拉人看来这和对付持枪的人同样要紧。分队成立以来真正开过的枪不超过十次，演习却每周都有。"
+      zh: "快速反应分队在 2029 年一伙武装人员闯进数据洞穴入口以后组建，名字里的「九十秒」是专家委员会给它定的指标：金融区和数据洞穴内任何报警九十秒内到达。它只有 {{force.strength}} 人，其中一个组专门对付网络入侵，在卡尔米拉人看来这和对付持枪的人同样要紧。分队成立以来真正开过的枪不超过十次，演习却每周都有。"
       en: "The Rapid Response Unit was formed in 2029, after armed men forced their way into the entrance of the data caverns. The 'ninety seconds' of its motto is the target the Board of Experts set it: to reach any alarm in the financial district or the data caverns within ninety seconds. It has only {{force.strength}} people, one team of whom deals with network intrusions, which Kalmirans think as pressing as dealing with gunmen. It has fired its weapons in earnest fewer than ten times since it was formed, but it exercises every week."

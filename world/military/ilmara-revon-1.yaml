@@ -9,6 +9,7 @@ forces:
   - id: mil_1n61xm
     precedence: 1
     state: div_nyb354
+    regular: true
     type: command
     branch: air_defence
     arms: [air_defence, missile]
@@ -47,10 +48,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
       en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
@@ -221,6 +222,7 @@ forces:
   - id: mil_pjfpha
     precedence: 7
     state: div_nyb354
+    regular: true
     type: command
     branch: medical
     arms: [medical]
@@ -259,10 +261,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
       en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
@@ -401,7 +403,9 @@ forces:
   - id: mil_zxt6p8
     precedence: 12
     state: div_nyb354
+    regular: true
     type: armed_forces
+    branch: militia
     arms: [militia]
     names: {zh: "邦联民兵军", en: "Militia Army of the Confederation", art-x-halvic: "Maakaitsevägi"}
     aliases: {zh: ["民兵军"], en: ["the Militia"]}
@@ -450,9 +454,9 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "旅指挥官", en: "Brigadier"}
-      - {zh: "师指挥官", en: "Divisional Commander"}
-      - {zh: "军团指挥官", en: "Corps Commander"}
+      - {zh: "旅指挥官", en: "Brigadier", grade: brigadier}
+      - {zh: "师指挥官", en: "Divisional Commander", grade: major_general}
+      - {zh: "军团指挥官", en: "Corps Commander", grade: lieutenant_general}
     uniform:
       zh: "灰色野战服，领章用兵种颜色，袖口缝一条本州的色边；军官和士兵穿同一种料子，不佩勋表，胸前只许有射击章和滑雪章。冬季换白罩衣，军帽是带护耳的灰呢帽。"
       en: "Field-grey working dress with collar patches in the colour of the arm and a narrow band in the canton's colours at the cuff. Officers and soldiers wear the same cloth. There are no medal ribbons, only badges for shooting and skiing. In winter a white overall goes on top, with a grey felt cap with ear flaps."
@@ -696,6 +700,7 @@ forces:
   - id: mil_va1dbq
     precedence: 20
     state: div_nyb354
+    regular: true
     type: guard
     charge: oath_hand
     names: {zh: "州卫队", en: "Cantonal Guard"}
@@ -732,10 +737,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "十四州各穿本州旧式民兵服：深蓝、墨绿或暗红的高领呢外衣，配本州的宽边帽，苏西冯的帽檐最宽，波罗通图尔的是鹿皮，库尔达西尔德的帽上镶一道金线；人人一条宽皮带，执勤持长戟。"
       en: "Each canton wears its old militia dress, a high-collared woollen coat in dark blue, bottle green or dull red with the canton's own hat: Susivuon's has the widest brim, Porotuntur's is of deerskin and Kuldasild's has a line of gold. All wear a broad leather belt, and carry a halberd on duty."
@@ -750,6 +755,7 @@ forces:
   - id: mil_8r55dz
     precedence: 21
     state: div_nyb354
+    regular: true
     type: coast_guard
     charge: anchor
     names: {zh: "邦联湖海警卫队", en: "Lake and Coast Guard of the Confederation", art-x-halvic: "Järve- ja Rannavalvõ"}
@@ -786,10 +792,10 @@ forces:
       - {zh: "少校", en: "Lieutenant Commander"}
       - {zh: "中校", en: "Commander"}
       - {zh: "上校", en: "Captain"}
-      - {zh: "准将", en: "Commodore"}
-      - {zh: "少将", en: "Rear Admiral"}
-      - {zh: "中将", en: "Vice Admiral"}
-      - {zh: "上将", en: "Admiral"}
+      - {zh: "准将", en: "Commodore", grade: brigadier}
+      - {zh: "少将", en: "Rear Admiral", grade: major_general}
+      - {zh: "中将", en: "Vice Admiral", grade: lieutenant_general}
+      - {zh: "上将", en: "Admiral", grade: general}
     uniform:
       zh: "深蓝呢双排扣上衣，银色袖环，白顶帽的帽徽是一只救生圈；出海穿橙色连体救生服，背后印着船名。湖区的人戴灰帽，冬天外加羊皮背心。"
       en: "A dark blue double-breasted woollen jacket with silver sleeve rings and a white-topped cap whose badge is a lifebuoy; at sea orange immersion suits with the vessel's name on the back. The lakes branch wears a grey cap, with a sheepskin waistcoat in winter."

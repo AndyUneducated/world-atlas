@@ -560,7 +560,11 @@ NEAR = 0.15  # the migration's line between a figure the build corrects and one 
 ZQ = r"(?P<q>约|近|达|不到|超过)?"
 EQ = r"(?:(?P<q>about|some|roughly|around|a little over|just over|over|more than|nearly|almost|just under|a little under|under|less than|only about|only) )?"
 WAYS = {"-": ("a little over", "just over", "over", "more than", "超过"), "+": ("nearly", "almost", "just under", "a little under", "under", "less than", "近", "不到")}
-PEOPLE = {"zh": NUM + r"\s?(?P<wan>万)?(?:余|多)?\s?(?:人|名)",
+# M324: a head count written in Chinese numerals (四万四千人, 两千五百名) is a head count too: from a hundred up, so that
+# 三人 and 十几名 are not read as figures
+HAN_DIGITS = "〇零一二两三四五六七八九"
+HAN_NUM = rf"(?P<h>(?=[{HAN_DIGITS}十百千万]*[百千万])[{HAN_DIGITS}十][{HAN_DIGITS}十百千万]*)"
+PEOPLE = {"zh": r"(?:" + NUM + r"\s?(?P<wan>万)?|" + HAN_NUM + r")(?:余|多|来)?\s?(?:人|名)",
           "en": NUM + r"\s?(?:troops|personnel|men|strong|soldiers|sailors|airmen|marines|members|people|staff|officers and men)\b"}
 FORCE_LINK = re.compile(r"\[\[(mil_[0-9a-z]{6})\]\]")
 
@@ -585,9 +589,31 @@ class Quote:
     least: float = 0  # an exact quote counts from this value up (small numbers coincide)
 
 
+def han_number(s: str) -> int | None:
+    """四万四千 → 44000, 两千五百 → 2500, 一万二 → 12000 (a digit after a unit stands for the next unit down); None for
+    a string that is no number (几百, 数千)."""
+    digit = {c: i for i, c in enumerate("〇一二三四五六七八九")} | {"零": 0, "两": 2}
+    unit = {"十": 10, "百": 100, "千": 1000}
+    total = section = cur = 0
+    last = 1
+    for c in s:
+        if c in digit:
+            cur = digit[c]
+        elif c in unit:
+            section, cur, last = section + (cur or 1) * unit[c], 0, unit[c]
+        elif c == "万":
+            total, section, cur, last = total + (section + cur or 1) * 10000, 0, 0, 10000
+        else:
+            return None
+    return total + section + (cur * last // 10 if cur and last >= 100 and not s.endswith(("零", "〇")) and len(s) > 1 and s[-2] in "百千万" else cur)
+
+
 def read_number(m) -> float:
-    v = float(m["n"].replace(",", ""))
     g = m.groupdict()
+    if g.get("h"):
+        n = han_number(g["h"])
+        return float(n) if n is not None else float("nan")
+    v = float(m["n"].replace(",", ""))
     if g.get("wan"):
         v *= 1e4
     if g.get("k"):
@@ -851,12 +877,16 @@ def strengths(world) -> dict[str, int]:
     return {f["id"]: f["strength"] for f in world.forces if isinstance(f.get("strength"), int) and not isinstance(f["strength"], bool)}
 
 
-def headcounts(kind: str, rid: str, src: dict, strength: dict[str, int]):
+def headcounts(kind: str, rid: str, src: dict, strength: dict[str, int], active: dict[str, int] | None = None):
     """The typed head-counts in a record's zh and en text that are a force's strength: (path, lang, match, the id of
     the force whose strength it is, or None for the record's own). Detected from the sources alone (`strength` is a
     source field): in a force's own text, a count of people (N 人, N 名, N troops / personnel / strong …) equal to its
     `strength`, or any count after 全团 / 全旅 / 全队 … or 兵力; in any record's text, a count of people equal to
-    the strength of a force the same sentence links ([[mil_…]])."""
+    the strength of a force the same sentence links ([[mil_…]]); on the card of a person with a post in a force, a
+    count of people equal to that force's strength, or to the regular strength of the person's state (`active`:
+    state → nation.military.active; the last element is then the state's id). A count is digits or Chinese numerals
+    from a hundred up (M324). Not seen: English number words, and a figure that was already out of date when typed."""
+    commands = [p["body"] for p in src.get("posts") or [] if isinstance(p, dict) and p.get("body") in strength] if kind == "person" else []
     for box, k, at, lang in texts({a: b for a, b in src.items() if a != "names"}):
         if lang is None:
             continue
@@ -866,19 +896,26 @@ def headcounts(kind: str, rid: str, src: dict, strength: dict[str, int]):
             whole = re.compile(r"(?:全(?:军|师|旅|团|营|队|舰队|支队|联队|大队|中队|部队)|兵力(?:约|为|共)?)\s?" + PEOPLE["zh"]) if lang == "zh" else \
                 re.compile(r"(?:a|its|total|full) strength of (?:about |some )?" + NUM)
             for m in whole.finditer(s):
-                seen.add(m.span("n"))
+                seen.add(m.end())
                 yield at, lang, m, None
             for m in re.finditer(PEOPLE[lang], s):
-                if read_number(m) == strength[rid] and m.span("n") not in seen:
-                    seen.add(m.span("n"))
+                if read_number(m) == strength[rid] and m.end() not in seen:
+                    seen.add(m.end())
                     yield at, lang, m, None
         for start, sentence in sentences(s, lang):
             linked = [i for i in FORCE_LINK.findall(sentence) if i != rid and i in strength]
             for m in re.finditer(PEOPLE[lang], sentence) if linked else ():
                 of = [i for i in dict.fromkeys(linked) if strength[i] == read_number(m)]
-                span = (start + m.start("n"), start + m.end("n"))
-                if len(of) == 1 and span not in seen:
+                if len(of) == 1 and start + m.end() not in seen:
+                    seen.add(start + m.end())
                     yield at, lang, _Shifted(m, start), of[0]
+        # M324: on the card of a person with a post in a force, a count of people equal to that force's strength, or to
+        # the regular strength of the person's state, is that figure: a typed one stays behind when the figure changes
+        for m in re.finditer(PEOPLE[lang], s) if commands else ():
+            of = next((i for i in commands if strength[i] == read_number(m)), None) or (src.get("state") if (active or {}).get(src.get("state")) == read_number(m) else None)
+            if of and m.end() not in seen:
+                seen.add(m.end())
+                yield at, lang, m, of
 
 
 class _Shifted:
@@ -914,6 +951,7 @@ def quote_errors(world, entities: dict) -> list[str]:
     One case is one field of one card, however many times and in whichever language it is typed."""
     failing: dict[str, str] = {}
     strength = strengths(world)
+    active = {sid: n for sid, d in world.states.items() if isinstance(n := ((d.get("nation") or {}).get("military") or {}).get("active"), int) and n > 0}
     for kind, rid, src in sources(world):
         e = entities.get(rid)
         if e is None:
@@ -929,9 +967,11 @@ def quote_errors(world, entities: dict) -> list[str]:
                     if lang and st["names"].get(lang) and st["names"][lang] in box[k]:
                         failing.setdefault(f"{rid} structures.{sk}.names", f"{rid} {name} {at}: types the name of its longest {sk} "
                                                                            f"({st['names'][lang]}): write {{{{structures.{sk}.names}}}}")
-        for at, lang, m, of in headcounts(kind, rid, src, strength):
-            token = f"{{{{{of + '.' if of else ''}force.strength{tail_for(m) if m.groupdict().get('wan') else ''}}}}}"
-            failing.setdefault(f"{rid} {of or ''} force.strength".replace("  ", " "), f"{rid} {name} {at}: 「{m.group(0)}」 types the strength of {of or 'the force'}: write {token}")
+        for at, lang, m, of in headcounts(kind, rid, src, strength, active):
+            path = "nation.military.active" if of in active and of not in strength else "force.strength"
+            token = f"{{{{{of + '.' if of else ''}{path}{tail_for(m) if m.groupdict().get('wan') else ''}}}}}"
+            failing.setdefault(f"{rid} {of or ''} {path}".replace("  ", " "), f"{rid} {name} {at}: 「{m.group(0)}」 types the {'regular strength' if path != 'force.strength' else 'strength'} "
+                                                                             f"of {of or 'the force'}: write {token}")
     return debt.settle("figure_in_prose", failing)
 
 

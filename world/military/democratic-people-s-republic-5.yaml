@@ -9,6 +9,7 @@ forces:
   - id: mil_cfwhwd
     precedence: 59
     state: div_s07wh5
+    regular: true
     type: armed_forces
     names: {zh: 马索沃利人民军, en: Masovoly People's Army, art-x-ranova: "Tafika Vahoakan'i Masovoly"}
     aliases: {zh: [马索沃利人民军总司令部], en: [Supreme Command of the Masovoly People's Army]}
@@ -63,13 +64,13 @@ forces:
       - {zh: 中佐, en: Lieutenant Colonel}
       - {zh: 上佐, en: Colonel}
       - {zh: 大佐, en: Senior Colonel}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: Colonel General}
-      - {zh: 大将, en: General of the Army}
-      - {zh: 次帅, en: Vice-Marshal}
-      - {zh: 元帅, en: Marshal}
-      - {zh: 大元帅, en: Grand Marshal}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: Colonel General, grade: general}
+      - {zh: 大将, en: General of the Army, grade: army_general}
+      - {zh: 次帅, en: Vice-Marshal, grade: marshal}
+      - {zh: 元帅, en: Marshal, grade: marshal}
+      - {zh: 大元帅, en: Grand Marshal, grade: grand_marshal}
     uniform:
       zh: 深绿色立领常服和高顶大檐帽，帽徽是红太阳托着金星；将官的帽檐和肩章绣金色稻穗，胸前挂满勋章，阅兵时把勋章一直挂到腰带以下。
       en: A dark green high-collared service uniform and a high-crowned peaked cap whose badge is a red sun bearing a gold star; generals have gold rice-ear embroidery on the peak and shoulder boards and medals covering the chest, worn on parade down past the belt.
@@ -476,9 +477,9 @@ forces:
       - {zh: 海军中佐, en: Captain Second Rank}
       - {zh: 海军上佐, en: Captain First Rank}
       - {zh: 海军大佐, en: Senior Captain}
-      - {zh: 海军少将, en: Rear Admiral}
-      - {zh: 海军中将, en: Vice Admiral}
-      - {zh: 海军上将, en: Admiral}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+      - {zh: 海军中将, en: Vice Admiral, grade: lieutenant_general}
+      - {zh: 海军上将, en: Admiral, grade: general}
     uniform:
       zh: 黑色立领海军常服，白顶高帽配红太阳金星帽徽，袖口金色袖章；水兵戴带飘带的无檐帽，飘带上写着「人民军海军」。
       en: A black high-collared naval service uniform, a white-topped high cap with the red sun and gold star badge, and gold sleeve rings; sailors wear a ribboned cap whose ribbon reads 'People's Army Navy'.
@@ -705,12 +706,13 @@ forces:
       zh: 据称有一个旅的短程弹道导弹和公路机动发射车，存放在[[poi_ac6r6d]]的海岸山体坑道里；第 8 联队是唯一公开过番号的发射部队。
       en: Reportedly a brigade of short-range ballistic missiles and road-mobile launchers kept in the coastal tunnels at [[poi_ac6r6d]]; the 8th Regiment is the only launch unit whose number has been made public.
     notes:
-      zh: "战略火箭部队 2029 年由炮兵指导局的导弹研究所和第 8 联队组建，是人民军最年轻、最机密的军种，现役约九百人，驻首都东南郊海岸山体里的[[poi_ac6r6d]]。外国情报机构估计它拥有短程弹道导弹，但从未证实射程和数量；2036 年它进行了第一次公开报道的试射，全军种因此获授「共和国英雄」称号。第一任司令官是现任人民武力部长[[per_d23x60]]，她的继任者[[per_r2q8g2]]是导弹研究所出身的工程师。部队的官兵全部出自成分最好的家庭，探亲要经政治保卫部批准。"
+      zh: "战略火箭部队 2029 年由炮兵指导局的导弹研究所和第 8 联队组建，是人民军最年轻、最机密的军种，现役约 {{force.strength}} 人，驻首都东南郊海岸山体里的[[poi_ac6r6d]]。外国情报机构估计它拥有短程弹道导弹，但从未证实射程和数量；2036 年它进行了第一次公开报道的试射，全军种因此获授「共和国英雄」称号。第一任司令官是现任人民武力部长[[per_d23x60]]，她的继任者[[per_r2q8g2]]是导弹研究所出身的工程师。部队的官兵全部出自成分最好的家庭，探亲要经政治保卫部批准。"
       en: "The Strategic Rocket Forces were formed in 2029 from the Artillery Directorate's missile research institute and the 8th Regiment, and are the People's Army's youngest and most secret service, about nine hundred strong, based in the coastal hill tunnels at [[poi_ac6r6d]] in the capital's south-east outskirts. Foreign intelligence services believe they hold short-range ballistic missiles but have never established their range or number; in 2036 they made the first test launch the state has reported, and the whole service was made a Hero of the Republic. Their first commander was [[per_d23x60]], now Minister of the People's Armed Forces; her successor, [[per_r2q8g2]], is an engineer from the missile institute. Every man and woman in them comes from a family of the best background, and home leave needs the approval of the Political Security Department."
 
   - id: mil_a0dr2j
     precedence: 77
     state: div_s07wh5
+    regular: true
     type: guard
     names: {zh: 领袖保卫局, en: Leader's Guard Bureau}
     aliases: {zh: [领袖保卫局机关, 马索沃利领袖保卫局], en: [Masovoly Leader's Guard Bureau, Guard Bureau of the Leader]}
@@ -831,6 +833,7 @@ forces:
   - id: mil_j7wf8j
     precedence: 80
     state: div_s07wh5
+    regular: true
     type: gendarmerie
     names: {zh: 社会安全军, en: Masovoly Social Security Forces}
     aliases: {zh: [马索沃利社会安全军, 社会安全军司令部], en: [Social Security Troops of Masovoly, Social Security Forces of Masovoly]}
@@ -875,7 +878,7 @@ forces:
     state: div_s07wh5
     parent: mil_j7wf8j
     type: border
-    branch: internal_troops
+    branch: border_guard
     arms: [security]
     number: 3
     names: {zh: 社会安全军第 3 边防联队, en: 3rd Border Regiment of the Social Security Forces}
@@ -1016,6 +1019,7 @@ forces:
   - id: mil_5fxtfe
     precedence: 85
     state: div_s07wh5
+    regular: false
     type: militia
     arms: [guard]
     names: {zh: 一心团结赤卫队, en: One-Heart Unity Red Guards}

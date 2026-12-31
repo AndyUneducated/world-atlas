@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 
-from . import belong, debt, figures, insignia, linux, lint, military, numerics, orders, partyorg, people, pictures, pipeline, schema, traits
+from . import belong, debt, figures, insignia, linux, lint, military, numerics, orders, partyorg, people, pictures, pipeline, ranks, schema, traits
 from .cardstage import SOURCE_KEYS_REWRITTEN, slim
 from .pipeline import Have, check
 from .world import TEXT_KEYS
@@ -50,6 +50,21 @@ def _linux_record(h: Have) -> list[str]:
 @check("a short name is made of its full name, and the full name says the same in both languages (M323)", *SOURCES)
 def _names(h: Have) -> list[str]:
     return traits.name_errors(h.world)
+
+
+@check("a state's general officers are within the band of its regime and regular strength (M324)", *SOURCES)
+def _rank_bands(h: Have) -> list[str]:
+    return ranks.errors(h.world)
+
+
+@check("the ranks a career states rise with its years and do not pass the card's rank (M324)", *SOURCES)
+def _career_ranks(h: Have) -> list[str]:
+    return ranks.career_errors(h.world)
+
+
+@check("English text names a rank as the state's own ladder does (M324)", *SOURCES)
+def _rank_words(h: Have) -> list[str]:
+    return ranks.word_errors(h.world)
 
 
 @check("a region has what it needs to be built", *SOURCES)

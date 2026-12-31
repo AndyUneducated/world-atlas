@@ -7,6 +7,7 @@ forces:
   - id: mil_yyass0
     precedence: 4
     state: div_78xf6t
+    regular: true
     type: armed_forces
     names: {zh: 米拉卡皇家武装部队, en: Royal Miraka Armed Forces}
     aliases: {zh: [米拉卡国防参谋部, 米拉卡皇家武装部队司令部], en: [Miraka Defence Staff]}
@@ -36,8 +37,8 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier}
-      - {zh: 少将, en: Major General}
+      - {zh: 准将, en: Brigadier, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
     enlisted_ranks: [{zh: 准尉, en: Warrant Officer}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 深蓝色常服，肩章，一排勋表，帽徽是一顶小王冠下交叉的锚和步枪；热带季节穿白色短袖衬衫配深蓝色肩章。
@@ -80,10 +81,10 @@ forces:
       - {zh: 海军少校, en: Lieutenant Commander}
       - {zh: 海军中校, en: Commander}
       - {zh: 海军上校, en: Captain}
-      - {zh: 海军准将, en: Commodore}
-      - {zh: 海军少将, en: Rear Admiral}
-      - {zh: 海军中将, en: Vice Admiral}
-      - {zh: 海军上将, en: Admiral}
+      - {zh: 海军准将, en: Commodore, grade: brigadier}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+      - {zh: 海军中将, en: Vice Admiral, grade: lieutenant_general}
+      - {zh: 海军上将, en: Admiral, grade: general}
     uniform:
       zh: 英式深蓝色海军常服，袖口金色袖章，白顶大檐帽，帽徽是王冠下的锚；热带季节穿白色短袖制服和白色短裤、长筒白袜。
       en: A British-style dark navy-blue service uniform with gold sleeve lace and a white-topped peaked cap whose badge is an anchor beneath a crown; in the hot season, white short-sleeved tropical dress with white shorts and long white socks.
@@ -195,6 +196,7 @@ forces:
   - id: mil_xkapnz
     precedence: 9
     state: div_78xf6t
+    regular: true
     type: coast_guard
     names: {zh: 米拉卡海岸警卫队, en: Miraka Coast Guard}
     aliases: {zh: [米拉卡海岸警卫队司令部], en: [Mirakan Coast Guard]}
@@ -222,7 +224,7 @@ forces:
       - {zh: 少校（海岸警卫队）, en: Lieutenant Commander (Coast Guard)}
       - {zh: 中校（海岸警卫队）, en: Commander (Coast Guard)}
       - {zh: 上校（海岸警卫队）, en: Captain (Coast Guard)}
-      - {zh: 准将（海岸警卫队）, en: Commodore (Coast Guard)}
+      - {zh: 准将（海岸警卫队）, en: Commodore (Coast Guard), grade: brigadier}
     uniform:
       zh: 浅蓝色衬衫配深蓝色裤子和肩章，右袖一道红白两色斜条，白顶大檐帽的帽徽是救生圈托着王冠。
       en: A light blue shirt with dark blue trousers and shoulder boards, a red-and-white diagonal stripe on the right sleeve, and a white-topped peaked cap whose badge is a crown on a lifebuoy.

@@ -16,11 +16,13 @@ Nothing existing is overwritten. What comes next, step by step: docs/adding-a-re
 Once a state of the region is written, the skeleton of its armed forces, in the shape the build holds forces to
 (M314: what a force is is written as fields, never read from its name):
 
-    python pipeline/new_region.py forces <state id> --stem republic-of-somewhere --zh 某国国防军 --en "Defence Force of Somewhere" [--dry-run]
+    python pipeline/new_region.py forces <state id> --stem republic-of-somewhere --zh 某国国防军 --en "Defence Force of Somewhere" --strength 12000 [--dry-run]
 
 gives the state its file stem (world/registry/files.yaml, M316; leave --stem out if it has one) and writes
 world/military/<stem>-1.yaml: the armed forces as a whole (level 0), one service under it that states its
-`branch`, and one numbered brigade under that with its `arms` and its `number`, each with a fresh id. Every text is
+`branch`, and one numbered brigade under that with its `arms` and its `number`, each with a fresh id. The armed forces get the
+strength given, `regular: true`, and a rank ladder graded up to the highest grade their state's band allows (M324: the
+state's record must already say `nation.regime`; world/registry/rank-bands.yaml). Every text is
 TODO; `build.py --check` holds the records' form and `build.py --lint` (on a build that has the state) lists what the
 forces as cards still lack (docs/military.md).
 """
@@ -35,7 +37,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import filing  # noqa: E402
+from atlas import filing, schema  # noqa: E402
 from atlas.world import ROOT, World, zone_of  # noqa: E402
 from new_card import stemmed  # noqa: E402
 from new_id import mint, taken_ids  # noqa: E402
@@ -100,22 +102,60 @@ layout:
 """
 
 
-def forces_skeleton(state: str, zh: str, en: str, ids: list[str]) -> str:
+# the usual officers' ladder, lowest first: the rungs below general, and each general officers' rung by its grade
+# (schema/enums.json general_grade). A state that calls a rung otherwise renames it; the grade stays what the rung is.
+LADDER_BELOW = (("少尉", "Second Lieutenant"), ("中尉", "Lieutenant"), ("上尉", "Captain"), ("少校", "Major"), ("中校", "Lieutenant Colonel"), ("上校", "Colonel"))
+LADDER_GENERALS = {"brigadier": ("准将", "Brigadier General"), "major_general": ("少将", "Major General"), "lieutenant_general": ("中将", "Lieutenant General"),
+                   "general": ("上将", "General"), "army_general": ("大将", "Army General"), "marshal": ("元帅", "Marshal"),
+                   "grand_marshal": ("大元帅", "Grand Marshal")}
+
+
+def ladder_skeleton(world: World, state: str, strength: int) -> str:
+    """The `ranks:` block a new state's armed forces are born with (M324): the usual ladder up to the highest grade
+    the band of its regime and regular strength allows, each rung of general officers graded. A state that calls
+    its ranks otherwise renames the rungs and keeps the grades: a title of its own is graded by what it stands for."""
+    from atlas import ranks  # noqa: PLC0415
+    regime = ranks.stated(world, state)[0]
+    if regime not in schema.values("regime"):
+        sys.exit(f"{state} does not yet say what family its regime is of: write nation.regime ({' | '.join(schema.values('regime'))}) on its "
+                 f"record first (docs/military.md「将官和兵力」)")
+    band = ranks.band(regime, strength)
+    order = ranks.grades()
+    upto = order[:order.index(band["top"]) + 1] if band["top"] else []
+    lo, hi = band["generals"]
+    say = lambda g: g or "below general"  # noqa: E731
+    head = (f"    # its band (world/registry/rank-bands.yaml: regime {regime}, {strength:,} regular troops): its highest rank is of a grade from "
+            f"{say(band['floor'])} to {say(band['top'])},\n    # and it has {lo}–{hi} general officers among its people ({band['ratio'][0]}–{band['ratio'][1]} "
+            f"per thousand). build.py --check holds both, so its\n    # general officers need their cards before it passes; the strength is "
+            f"nation.military.active, the sum of its forces that say regular: true\n")
+    rungs = [f"      - {{zh: {zh}, en: {en}}}\n" for zh, en in LADDER_BELOW]
+    rungs += [f"      - {{zh: {LADDER_GENERALS[g][0]}, en: {LADDER_GENERALS[g][1]}, grade: {g}}}\n" for g in upto]
+    why = "" if upto else "    ranks_ungraded: below_general   # its ladder has no rung that stands for a general officer's grade, and says so\n"
+    return head + why + "    ranks:                     # lowest first; a rung that stands for a general officer's grade states it, whatever it is called\n" + "".join(rungs)
+
+
+def forces_skeleton(state: str, zh: str, en: str, ids: list[str], strength: int, ladder: str) -> str:
     """A state's first three forces, in the shape of M314: the type says what it can (the armed forces as a whole are
-    joint and a command), a service states its branch, a formation its arms and its own number."""
+    joint and a command), a service states its branch, a formation its arms and its own number. M324: the armed
+    forces state their strength and bear a rank ladder that is within the state's band (ladder_skeleton)."""
     top, service, brigade = ids
     person = "{title: {zh: TODO, en: TODO}, name: {zh: TODO, en: TODO}}"
     common = f"""    founded: "TODO"            # YYYY or 'YYYY.MM'
     hq_in: {state}             # or hq: the base (a place)
     strength: 0                # TODO; the forces under a force are together no stronger than it. People of a lower force whom the
                                # total above does not count: strength_apart: {{count: N, as: separate_roll | reserve}} on that force, or
-                               # {{count: N, as: double_counted, in: <the force or [forces] they are counted in>}} (docs/military.md)
+                               # {{count: N, as: double_counted, in: <the force or [forces] they are counted in>}}; a command whose
+                               # people are the services': {{count: N, as: under_command, in: [the services]}} (docs/military.md)
     commander: {person}
     offices: []
     motto: {{zh: TODO, en: TODO}}
     equipment: {{zh: TODO, en: TODO}}
     notes: {{zh: TODO, en: TODO}}
 """
+    todo = "    strength: 0                # TODO; the"
+    if todo not in common:
+        raise SystemExit("new_region.py: the template's strength line is not where forces_skeleton expects it")
+    top_common = common.replace(todo, f"    strength: {strength}{' ' * max(1, 17 - len(str(strength)))}# the")
     return f"""# Armed forces of {state} ({en}). Rules: docs/military.md. What a force is is written as fields: `branch` (its service:
 # stated, or its type's, or that of the service above it), `arms` (its own kinds of troops), `echelon` (where its
 # type is not one), `number` (its own; the name must say the same) and `union` (a union's joint force, on the top
@@ -126,9 +166,10 @@ forces:
     precedence: 1              # its place among the state's forces (M316): lists of forces are in this order; each its own number
     state: {state}
     type: armed_forces         # its type says it: branch joint, arm command. Its name is the one the state's card lists
+    regular: true              # its people are counted in the state's regular strength (nation.military.active is the sum of the top-level
+                               # forces that say true); false for a militia, a reserve, part-time volunteers, or a force counted apart
     names: {{zh: {zh}, en: {en}}}
-    ranks: []                  # TODO the rank ladder, lowest first
-{common}
+{ladder}{top_common}
   - id: {service}
     precedence: 2
     state: {state}
@@ -154,6 +195,7 @@ def scaffold_forces(argv: list[str]) -> None:
     ap.add_argument("--stem", help="the state's file stem, if world/registry/files.yaml has none yet: its English name in small letters and hyphens")
     ap.add_argument("--zh", required=True, help="the armed forces' name in zh, as the state's card lists it")
     ap.add_argument("--en", required=True)
+    ap.add_argument("--strength", required=True, type=int, help="how many people the armed forces have (the state's regular strength): the rank ladder is written for the band this puts the state in")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
     world = World()
@@ -166,7 +208,9 @@ def scaffold_forces(argv: list[str]) -> None:
     stemmed(world, args.state, args.stem)
     ((out, _),) = filing.places(world, "force", args.state, 3)
     taken = taken_ids(world)
-    body = forces_skeleton(args.state, args.zh, args.en, [mint("mil", taken) for _ in range(3)])
+    if args.strength < 1:
+        sys.exit("--strength is how many people the armed forces have, a whole number above 0")
+    body = forces_skeleton(args.state, args.zh, args.en, [mint("mil", taken) for _ in range(3)], args.strength, ladder_skeleton(world, args.state, args.strength))
     if args.dry_run:
         print(f"would write {out.relative_to(ROOT)}\n{body}")
     else:
@@ -227,6 +271,13 @@ features:
 #                                 a state the generator's streets.nation_naming names: whose names its streets bear
 #   traits: {{…, military_power: false}}  every state: true for a military power (its level-2 forces are filled in
 #                                 from 1,000 strong), false for the rest; leaving it out is refused
+#   nation: {{regime: electoral, …}}       every state that has forces: the family of its regime (schema/enums.json regime). Its
+#                                 general officers are held to the band of that regime and of its regular strength
+#                                 (world/registry/rank-bands.yaml), whatever its ranks are called
+#   nation: {{military: {{active: N, …}}}}  the sum of its top-level forces that say regular: true (the check holds the two together)
+#   nation: {{military: {{rank_inflation: {{zh, en}}}}}}  only a state whose ranks are inflated on purpose: the sentence its card shows;
+#                                 it must then be above its band. Its card does not list a force's branches: the build
+#                                 writes them from the force cards (M324)
 #   unit_type: province           every first-level unit of a state (schema/enums.json unit_type): its kind names its
 #                                 card, its capital and its emblems
 # A state's names (M323; `--check` holds them, atlas/traits.py name_errors):

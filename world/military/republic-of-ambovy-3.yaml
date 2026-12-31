@@ -7,6 +7,7 @@ forces:
   - id: mil_2t6mv7
     precedence: 15
     state: div_sh6pkn
+    regular: true
     type: armed_forces
     names: {zh: 安博维国民军, en: Ambovy National Army}
     aliases: {zh: [安博维国民军司令部], en: [Ambovian National Army]}
@@ -38,8 +39,9 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 绿褐色迷彩服，肩章，绿色贝雷帽上是一朵银色香草花；礼服是浅卡其色，配金色饰绳和白手套。
@@ -119,6 +121,7 @@ forces:
   - id: mil_cdt7fw
     precedence: 18
     state: div_sh6pkn
+    regular: false
     type: guard
     names: {zh: 安博维总统卫队, en: Ambovy Presidential Guard}
     aliases: {zh: [安博维总统卫队总部], en: [Ambovian Presidential Guard]}
@@ -153,6 +156,7 @@ forces:
   - id: mil_pg5wqd
     precedence: 19
     state: div_sh6pkn
+    regular: false
     type: other
     branch: private_military
     arms: [guard]
@@ -180,8 +184,8 @@ forces:
       - {zh: 班头, en: Section Boss}
       - {zh: 队长, en: Squad Captain}
       - {zh: 大队长, en: Group Leader}
-      - {zh: 副首领, en: Deputy Chief}
-      - {zh: 首领, en: Chief}
+      - {zh: 副首领, en: Deputy Chief, grade: brigadier}
+      - {zh: 首领, en: Chief, grade: major_general}
     uniform:
       zh: 黑色马球衫和卡其色工装裤，防弹背心，深色墨镜，左臂戴所属家族颜色的臂章：拉科托家族红色，拉马纳纳家族绿色，安德里亚家族蓝色；臂章上方缝一朵绿色香草花。不佩军衔，只在领口别一枚表示职级的小金属牌。
       en: Black polo shirts and khaki cargo trousers, body armour and dark sunglasses, with an armband on the left arm in the colour of the family served (red for the Rakoto family, green for the Ramanana, blue for the Andria) and a green vanilla flower sewn above it; no ranks, only a small metal tab at the collar showing the grade of command.

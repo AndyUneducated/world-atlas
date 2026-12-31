@@ -159,8 +159,10 @@ export function ForceSections({ data, entity, lang }: { data: AtlasData; entity:
             <Section title={t("forceRanks", lang)}>
               <ol className="flex flex-wrap gap-x-1.5 gap-y-1 text-[12.5px] text-ink">
                 {f.ranks.map((r, i) => (
-                  <li key={i} className="rounded-md bg-hover px-1.5 py-px">
+                  // a rung a reform took off the ladder stays in its place, marked with the year (M324)
+                  <li key={i} className={`rounded-md bg-hover px-1.5 py-px ${r.until ? "text-muted" : ""}`} title={r.until ? `${t("forceRankUntil", lang)} ${r.until}` : undefined}>
                     {r[lang]}
+                    {r.until ? ` (${t("forceRankUntil", lang)} ${r.until})` : ""}
                   </li>
                 ))}
               </ol>

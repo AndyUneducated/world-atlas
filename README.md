@@ -52,7 +52,7 @@ figures on the route cards are computed over the whole map.
 |:--|:--|
 | `schema/` | The cards' definition (M313): one file per kind of card, the shapes they share and every enumerated value with its names; the build's validation and the site's types and tables of names all come from it ([`docs/schema.md`](docs/schema.md)) |
 | `world/planet.yaml` | Planet and coordinate reference system |
-| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, insignia traditions (`insignia.yaml`), how forces are numbered (`numbering.yaml`), the file stem of each state (`files.yaml`), the known debt the checks let stand (`debt.yaml`: since M317 pictures to redraw and two pools of forces whose strengths M324 settles), and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
+| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, insignia traditions (`insignia.yaml`), how forces are numbered (`numbering.yaml`), the file stem of each state (`files.yaml`), the known debt the checks let stand (`debt.yaml`: since M324 only pictures to redraw, among them the portraits of the officers it promoted), how many general officers a state may have and how high its ranks may stand, by regime and strength (`rank-bands.yaml`, M324), and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
 | `world/divisions/` | Administrative divisions: territory, cities, districts |
 | `world/features/` | Natural features: mountain ranges, rivers, lakes, coastal landforms (bays, fjords, capes, straits, islands, river mouths), peaks, passes and glaciers |
 | `world/transport/` | Numbered routes (expressways, highways, cross-territory `G-XTR-…`), intercity railways and engineering standards |
@@ -188,8 +188,12 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   name (M314): its service (`branch`: stated, or its type's, or that of the force above it), its own kinds of troops
   (`arms`), its echelon, its own `number`, and the union whose joint force it is (`union`); the build holds the name's
   wording to the number and the echelon, holds each state's numbered formations to a run without gaps unless
-  `world/registry/numbering.yaml` accounts for them, and stops on a fault. The rules for writing them are in
-  `docs/military.md`.
+  `world/registry/numbering.yaml` accounts for them, and stops on a fault. A rank ladder grades its general officers'
+  rungs (M324: `grade`, what a rung stands for whatever it is called), a state says what family its regime is of
+  (`nation.regime`) and each of its top-level forces whether it is regular, and `build.py --check` holds each state's
+  generals to the band of its regime and regular strength (`world/registry/rank-bands.yaml`: a top rank between two
+  grades, a count per thousand troops); a state whose ranks are inflated on purpose says so in a sentence its card
+  shows, and must then be above its band. The branches a state's card shows under each force come from the force cards. The rules for writing them are in `docs/military.md`.
 - **First load.** The first visit downloads about 40 MB. The waiting screen shows sentences from the cards, the size
   downloaded, the speed and the time left, says when the network is slow, silent or gone, and reconnects by itself
   (`docs/loading.md`).

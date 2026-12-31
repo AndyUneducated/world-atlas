@@ -17,6 +17,7 @@ forces:
   - id: mil_0amb1e
     precedence: 14
     state: div_st5cb2
+    regular: true
     type: guard
     names: {zh: 禁军, en: Imperial Guards}
     aliases: {zh: [大衡禁军, 禁军殿前司], en: [Great Heng Imperial Guards, Palace Command of the Imperial Guards]}
@@ -57,13 +58,13 @@ forces:
       - {zh: 从四品·宣武将军, en: "Junior Fourth Rank, General Xuanwu"}
       - {zh: 正四品·明威将军, en: "Senior Fourth Rank, General Mingwei"}
       - {zh: 从三品·怀远将军, en: "Junior Third Rank, General Huaiyuan"}
-      - {zh: 正三品·昭武将军, en: "Senior Third Rank, General Zhaowu"}
-      - {zh: 从二品·镇国将军, en: "Junior Second Rank, General Zhenguo"}
-      - {zh: 从二品·定国将军, en: "Junior Second Rank, General Dingguo"}
-      - {zh: 正二品·骠骑将军, en: "Senior Second Rank, General Piaoqi"}
-      - {zh: 正二品·龙虎将军, en: "Senior Second Rank, General Longhu"}
-      - {zh: 从一品·荣禄大夫, en: "Junior First Rank, Grand Master of Glorious Emolument"}
-      - {zh: 正一品·特进光禄大夫, en: "Senior First Rank, Specially Advanced Grand Master of Splendid Happiness"}
+      - {zh: "正三品·昭武将军", en: "Senior Third Rank, General Zhaowu", grade: brigadier}
+      - {zh: "从二品·镇国将军", en: "Junior Second Rank, General Zhenguo", grade: major_general}
+      - {zh: "从二品·定国将军", en: "Junior Second Rank, General Dingguo", grade: major_general}
+      - {zh: "正二品·骠骑将军", en: "Senior Second Rank, General Piaoqi", grade: lieutenant_general}
+      - {zh: "正二品·龙虎将军", en: "Senior Second Rank, General Longhu", grade: lieutenant_general}
+      - {zh: "从一品·荣禄大夫", en: "Junior First Rank, Grand Master of Glorious Emolument", grade: general}
+      - {zh: "正一品·特进光禄大夫", en: "Senior First Rank, Specially Advanced Grand Master of Splendid Happiness", grade: general}
     uniform:
       zh: 礼服是鎏金札甲，罩在绛红色圆领战袍外，头戴插雉翎、垂红缨的凤翅盔，胸前缀按品级绣的补子（三四品虎豹、五品熊罴、六七品彪）；平时穿橄榄绿野战服，领口缀绛红领章，左臂一面黄底黑「衡」字的小旗徽。
       en: In full dress a gilt lamellar cuirass over a crimson round-collared war robe, with a phoenix-winged helmet bearing pheasant plumes and a red tassel, and on the chest a mandarin square embroidered by grade (tiger or leopard for the third and fourth ranks, bear for the fifth, panther for the sixth and seventh); on ordinary duty an olive field uniform with crimson collar tabs and a small yellow banner patch with a black character Heng on the left sleeve.
@@ -72,7 +73,7 @@ forces:
       zh: 约六十辆轮式装甲车、一个反坦克导弹连、捧日骑队一百二十匹马、六架通用直升机（承天城西南的禁军直升机场），以及承天军器监的枪械修造和礼仪甲胄作坊。
       en: About sixty wheeled armoured vehicles, an anti-tank missile company, the 120 horses of the Pengri mounted troop, six utility helicopters at the Guards' helicopter field south-west of Chengtian, and the gun workshops and ceremonial armourers of the Chengtian Arsenal.
     notes:
-      zh: "禁军是大衡王朝的天子亲军，2017 年 10 月太祖登极时由护卫承天书院的乡兵改编而成，平时由殿前司统领，殿前都指挥使直接听命于天子，不归兵部调遣。它下设左、右两卫和城守营：左卫是野战的营伍，右卫守宫城门禁和楠木建成的承天宫，城守营巡守宫墙外的宫城区和贡院区。禁军自己的员额是三千六百人，城守营里轮番上京的六百名府兵另记在府兵册上，不算在内。按宗室旧例，皇子要在禁军左卫当一段都头或营指挥，当今天子[[per_f0r32d]]和皇太子[[per_7kmw0j]]都在左卫操练过。每月初一朝会和冬至祭天时，禁军披鎏金札甲列队于承天殿前和圜丘下，殿试放榜那天由捧日骑队护送新科状元游街。承天军器监也归禁军管辖，除修造枪械外，还为全军打造礼仪甲胄。"
+      zh: "禁军是大衡王朝的天子亲军，2017 年 10 月太祖登极时由护卫承天书院的乡兵改编而成，平时由殿前司统领，殿前都指挥使直接听命于天子，不归兵部调遣。它下设左、右两卫和城守营：左卫是野战的营伍，右卫守宫城门禁和楠木建成的承天宫，城守营巡守宫墙外的宫城区和贡院区。禁军自己的员额是 {{force.strength}} 人，城守营里轮番上京的六百名府兵另记在府兵册上，不算在内。按宗室旧例，皇子要在禁军左卫当一段都头或营指挥，当今天子[[per_f0r32d]]和皇太子[[per_7kmw0j]]都在左卫操练过。每月初一朝会和冬至祭天时，禁军披鎏金札甲列队于承天殿前和圜丘下，殿试放榜那天由捧日骑队护送新科状元游街。承天军器监也归禁军管辖，除修造枪械外，还为全军打造礼仪甲胄。"
       en: "The Imperial Guards are the Son of Heaven's own army, formed in October 2017, when the founder took the throne, from the militia that had guarded the Chengtian Academy. They are run by the Palace Command, whose commander answers to the Emperor directly and not to the Ministry of War. There are two Guards and the City Garrison: the Left Guard is the field force, the Right Guard keeps the gates of the palace city and the nanmu-built Chengtian Palace, and the City Garrison patrols the Gongcheng and Gongyuan districts outside the palace walls. The Guards' own establishment is 3,600; the six hundred militiamen who serve in the City Garrison by turns are on the militia's rolls and are not counted in it. By custom each prince of the blood serves for a time as a company or battalion commander in the Left Guard; the present Emperor [[per_f0r32d]] and the Crown Prince [[per_7kmw0j]] both drilled there. At the audience on the first of each month and at the winter solstice sacrifice the Guards stand in gilt lamellar before the Hall of Chengtian and below the Round Altar, and on the day the palace examination results are posted their Pengri mounted troop escorts the top graduate through the streets. The Chengtian Arsenal also belongs to the Guards and makes, besides small arms, the ceremonial armour of the whole army."
 
   - id: mil_bmc2x8
@@ -184,12 +185,13 @@ forces:
       zh: 两个城守步兵都、一个骑巡都（六十匹马）、十二辆轮式装甲车、宫城外围和御道的监控网，以及会试期间封锁贡院的栅栏和号灯。
       en: Two city infantry companies, a mounted patrol company of sixty horses, twelve wheeled armoured vehicles, the camera network of the outer palace city and the imperial way, and the barriers and signal lamps used to seal the examination hall during the metropolitan examinations.
     notes:
-      zh: "城守营 2029 年由禁军左卫抽调两都组建，防区是都城的宫城区和贡院区：右卫守宫墙之内，城守营守宫墙之外的中轴线、六部街、太庙和御道，以及贡院和国子监一带。营里九百人只有三百是禁军的常备兵，其余六百是四府府兵按月轮番上京当值的，名册仍归府兵。会试那年它封锁贡院九天，号舍外每五十步一名兵，举人的考篮要经过两道搜检；冬至祭天前它清空御道两侧的街巷，圜丘下的仪仗也由它排定。西津区的码头和蕃馆由水师和市舶司看守，不在它的防区之内。营里的骑巡都每晚沿中轴线巡夜两遍，马蹄声是宫城区居民的更鼓。"
+      zh: "城守营 2029 年由禁军左卫抽调两都组建，防区是都城的宫城区和贡院区：右卫守宫墙之内，城守营守宫墙之外的中轴线、六部街、太庙和御道，以及贡院和国子监一带。营里 {{force.strength}} 人只有三百是禁军的常备兵，其余六百是四府府兵按月轮番上京当值的，名册仍归府兵。会试那年它封锁贡院九天，号舍外每五十步一名兵，举人的考篮要经过两道搜检；冬至祭天前它清空御道两侧的街巷，圜丘下的仪仗也由它排定。西津区的码头和蕃馆由水师和市舶司看守，不在它的防区之内。营里的骑巡都每晚沿中轴线巡夜两遍，马蹄声是宫城区居民的更鼓。"
       en: "The City Garrison was formed in 2029 from two companies drawn from the Left Guard; its zone is the capital's Gongcheng and Gongyuan districts. The Right Guard holds everything inside the palace walls, the City Garrison everything outside them: the central axis, the street of the Six Ministries, the Ancestral Temple and the imperial way, and the examination hall and the Imperial Academy. Of its nine hundred men only three hundred are regulars of the Guards; the other six hundred are militiamen of the four prefectures who come up to the capital for a month's duty in turn and stay on the militia's rolls. In an examination year it seals the examination hall for nine days, a soldier every fifty paces outside the cells and every candidate's basket searched twice; before the winter solstice sacrifice it clears the lanes along the imperial way and sets out the escort below the Round Altar. The quays and the foreign merchants' lodges of Xijin District belong to the Navy and the Maritime Trade Office and lie outside its zone. Its mounted company rides the central axis twice every night, and the people of Gongcheng tell the hours by the hoofbeats."
 
   - id: mil_ft7j77
     precedence: 18
     state: div_st5cb2
+    regular: true
     type: service
     branch: army
     arms: [border]
@@ -243,11 +245,11 @@ forces:
       - {zh: 从四品·宣武将军, en: "Junior Fourth Rank, General Xuanwu"}
       - {zh: 正四品·明威将军, en: "Senior Fourth Rank, General Mingwei"}
       - {zh: 从三品·怀远将军, en: "Junior Third Rank, General Huaiyuan"}
-      - {zh: 正三品·昭武将军, en: "Senior Third Rank, General Zhaowu"}
-      - {zh: 从二品·镇国将军, en: "Junior Second Rank, General Zhenguo"}
-      - {zh: 从二品·定国将军, en: "Junior Second Rank, General Dingguo"}
-      - {zh: 正二品·骠骑将军, en: "Senior Second Rank, General Piaoqi"}
-      - {zh: 正二品·龙虎将军, en: "Senior Second Rank, General Longhu"}
+      - {zh: "正三品·昭武将军", en: "Senior Third Rank, General Zhaowu", grade: brigadier}
+      - {zh: "从二品·镇国将军", en: "Junior Second Rank, General Zhenguo", grade: major_general}
+      - {zh: "从二品·定国将军", en: "Junior Second Rank, General Dingguo", grade: major_general}
+      - {zh: "正二品·骠骑将军", en: "Senior Second Rank, General Piaoqi", grade: lieutenant_general}
+      - {zh: "正二品·龙虎将军", en: "Senior Second Rank, General Longhu", grade: lieutenant_general}
     uniform:
       zh: 礼服是黑漆铁札甲，罩在石青色战袍外，头戴插黑翎的圆顶盔，胸前缀品级补子，两镇各以本镇方色的盔缨区分（第一镇青、第二镇赤）；野战时穿土褐色迷彩服和黑色钢盔，左臂一面黑底白「衡」字圆章。
       en: In full dress a black-lacquered iron lamellar cuirass over a slate-blue war robe and a round helmet with black plumes, a rank square on the chest, the two garrisons told apart by the colour of their helmet tassels (azure for the First, vermilion for the Second); in the field earth-brown camouflage, a black steel helmet and a round black patch with a white character Heng on the left sleeve.
@@ -460,6 +462,7 @@ forces:
   - id: mil_rd16ka
     precedence: 24
     state: div_st5cb2
+    regular: true
     type: service
     branch: navy
     arms: [naval]
@@ -502,9 +505,9 @@ forces:
       - {zh: 从四品·宣武将军, en: "Junior Fourth Rank, General Xuanwu"}
       - {zh: 正四品·明威将军, en: "Senior Fourth Rank, General Mingwei"}
       - {zh: 从三品·怀远将军, en: "Junior Third Rank, General Huaiyuan"}
-      - {zh: 正三品·昭武将军, en: "Senior Third Rank, General Zhaowu"}
-      - {zh: 从二品·镇国将军, en: "Junior Second Rank, General Zhenguo"}
-      - {zh: 从二品·定国将军, en: "Junior Second Rank, General Dingguo"}
+      - {zh: "正三品·昭武将军", en: "Senior Third Rank, General Zhaowu", grade: brigadier}
+      - {zh: "从二品·镇国将军", en: "Junior Second Rank, General Zhenguo", grade: major_general}
+      - {zh: "从二品·定国将军", en: "Junior Second Rank, General Dingguo", grade: major_general}
     uniform:
       zh: 礼服是白漆鱼鳞甲，罩在深蓝色战袍外，袍摆绣海水江崖纹，头戴插白翎的凤翅盔，胸前缀品级补子；舰上穿深蓝色作训服和船形帽，帽前一枚银色锚衔「衡」字的帽徽。
       en: In full dress white-lacquered fish-scale armour over a deep blue war robe embroidered at the hem with waves and rocks, a phoenix-winged helmet with white plumes and a rank square on the chest; at sea deep blue working dress and a side cap with a silver badge of an anchor bearing the character Heng.
@@ -623,6 +626,7 @@ forces:
   - id: mil_p70f0x
     precedence: 28
     state: div_st5cb2
+    regular: false
     type: militia
     names: {zh: 府兵, en: Prefectural Militia}
     aliases: {zh: [大衡府兵, 四府府兵, 府兵都总管府], en: [Great Heng Prefectural Militia, Militia of the Four Prefectures]}
@@ -664,8 +668,8 @@ forces:
       - {zh: 从四品·宣武将军, en: "Junior Fourth Rank, General Xuanwu"}
       - {zh: 正四品·明威将军, en: "Senior Fourth Rank, General Mingwei"}
       - {zh: 从三品·怀远将军, en: "Junior Third Rank, General Huaiyuan"}
-      - {zh: 正三品·昭武将军, en: "Senior Third Rank, General Zhaowu"}
-      - {zh: 从二品·定国将军, en: "Junior Second Rank, General Dingguo"}
+      - {zh: "正三品·昭武将军", en: "Senior Third Rank, General Zhaowu", grade: brigadier}
+      - {zh: "从二品·定国将军", en: "Junior Second Rank, General Dingguo", grade: major_general}
     uniform:
       zh: 府兵穿靛蓝色粗布短褂和长裤，戴竹编斗笠，斗笠上缀一枚黑底白字的府名圆章；集训和戍守时换橄榄绿作训服，左臂缠本府颜色的臂带；只有总管以上的军官在大典上披皮札甲、戴插黑翎的毡盔。
       en: Militiamen wear an indigo homespun jacket and trousers and a woven bamboo hat bearing a round black badge with the prefecture's name in white; for training and garrison duty they change into olive fatigues with an armband in their prefecture's colour; only officers from commander up wear leather lamellar and a felt helmet with black plumes at state ceremonies.
@@ -674,7 +678,7 @@ forces:
       zh: 各县武库里的步枪、轻机枪和迫击炮，一百多辆征用卡车，少量退役的轮式装甲车；每年秋收后在稷丰校场集训一个月。
       en: Rifles, light machine guns and mortars in the county armouries, over a hundred requisitioned trucks and a few retired wheeled armoured vehicles; a month's training on the Jifeng range after each harvest.
     notes:
-      zh: "府兵沿用唐代「寓兵于农」的旧名，十八到四十岁的男丁都登记在府兵册上，约六万人，平时务农，农闲时操练，每人每年轮番戍守一个月，常备的只有约六千名轮值的府兵和各府的教头。府兵分腹里、沿边两路，每路由一名路总管统辖，路下按承天、稷丰、衡源、鹿鸣四府各设府总管。秋收后的一个月集训按[[per_pwyd4e]]编定的章程，在稷丰校场打靶、筑堤、演练堵口，2044 年衡河大水时四府府兵上堤抢险，保住了稷丰平原的稻田。女子不入府兵册，但各村的妇女会负责集训期间的伙食，在乡里也叫「后营」。"
+      zh: "府兵沿用唐代「寓兵于农」的旧名，十八到四十岁的男丁都登记在府兵册上，约六万人，平时务农，农闲时操练，每人每年轮番戍守一个月，常备的只有约 {{force.strength}} 名轮值的府兵和各府的教头。府兵分腹里、沿边两路，每路由一名路总管统辖，路下按承天、稷丰、衡源、鹿鸣四府各设府总管。秋收后的一个月集训按[[per_pwyd4e]]编定的章程，在稷丰校场打靶、筑堤、演练堵口，2044 年衡河大水时四府府兵上堤抢险，保住了稷丰平原的稻田。女子不入府兵册，但各村的妇女会负责集训期间的伙食，在乡里也叫「后营」。"
       en: "The Prefectural Militia keep the Tang name and principle of 'the soldier lodged in the farmer': every man from eighteen to forty is on its rolls, about 60,000 in all, farming in peacetime, drilling in the slack season and serving a month's turn of garrison duty each year, so that only about 6,000 militiamen on their turn and the prefectures' drillmasters are under arms at any time. The militia are in two circuits, the Heartland and the Border, each under a circuit commander, with a prefectural commander for each of Chengtian, Jifeng, Hengyuan and Luming below them. The month of training after the harvest follows the rules drawn up by [[per_pwyd4e]], with shooting, dyke-building and breach-closing drills on the Jifeng range, and in the great Heng flood of 2044 the militia of all four prefectures went up on the dykes and saved the rice fields of the Jifeng plain. Women are not on the rolls, but the village women's associations cook for the men during training and are known locally as the rear camp."
 
   - id: mil_vedydv

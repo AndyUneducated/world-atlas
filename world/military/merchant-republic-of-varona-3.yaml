@@ -9,6 +9,7 @@ forces:
   - id: mil_6n28q6
     precedence: 8
     state: div_hxyyfe
+    regular: true
     type: service
     branch: navy
     arms: [naval]
@@ -44,7 +45,8 @@ forces:
       - {zh: 海军少校, en: Lieutenant Commander}
       - {zh: 海军中校, en: Commander}
       - {zh: 海军上校, en: Captain}
-      - {zh: 海军少将, en: Rear Admiral}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+      - {zh: 海军中将, en: Vice Admiral, grade: lieutenant_general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 夏季白色海军常服，硬肩章，左胸一排勋表，白顶大檐帽，帽徽是金色舵轮外绕一圈缆绳；冬季和礼仪场合换深蓝色双排扣常服，袖口金色袖章。海神节上军官佩一条细金链。
@@ -159,6 +161,7 @@ forces:
   - id: mil_cyda5e
     precedence: 12
     state: div_hxyyfe
+    regular: false
     type: militia
     arms: [guard]
     names: {zh: 瓦罗纳城市卫队, en: Varona City Guard, art-x-ranova: "Mpiambina ny tanànan'i Varona"}
@@ -188,8 +191,8 @@ forces:
       - {zh: 旗手, en: Standard-Bearer}
       - {zh: 副连队长, en: Lieutenant of a Company}
       - {zh: 连队长, en: Company Captain}
-      - {zh: 卫队副队长, en: Lieutenant of the Guard}
-      - {zh: 卫队队长, en: Captain of the Guard}
+      - {zh: 卫队副队长, en: Lieutenant of the Guard, grade: brigadier}
+      - {zh: 卫队队长, en: Captain of the Guard, grade: major_general}
     uniform:
       zh: 深蓝色短上衣和灰色长裤，左肩斜挂一条本连颜色的肩带（十二个街区连和三个商会连各有颜色），黑色软檐帽上别一枚铜质舵轮徽。海神节游行时，各连旗手扛着长戟和连旗走在船队前面。
       en: A short dark blue tunic and grey trousers, with a sash in the company's colour over the left shoulder (each of the twelve quarter companies and three guild companies has its own) and a brass ship's-wheel badge on a soft black cap. In the Sea Festival procession each company's standard-bearer marches ahead of the boats with a halberd and the company flag.

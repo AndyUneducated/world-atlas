@@ -95,6 +95,24 @@ def uniform(roles: list[dict], ents: dict) -> str | None:
     return None
 
 
+_RUNGS: dict[int, dict[str, list[dict]]] = {}  # the cards being read → each state's rungs (one pass over the cards, not one a portrait)
+
+
+def rank_dress(card: dict, ents: dict) -> str | None:
+    """M324: the dress of the card's rank alone, where its rung of a ladder of the card's state gives one (`uniform`
+    on the rung: a rank whose holder is dressed apart from the rest of the force). The rung is the longest the
+    rank's words contain; of two as long, the one they name first (as atlas/ranks.py matches a rank)."""
+    if id(ents) not in _RUNGS:
+        _RUNGS.clear()
+        by_state = _RUNGS.setdefault(id(ents), {})
+        for e in ents.values():
+            if e.get("kind") == "force":
+                by_state.setdefault(e.get("state"), []).extend(r for r in e["force"].get("ranks") or [] if r.get("zh"))
+    rank = (card.get("rank") or {}).get("zh") or ""
+    found = [(-len(r["zh"]), rank.index(r["zh"]), r["zh"], r) for r in _RUNGS[id(ents)].get(card.get("state"), []) if r["zh"] in rank]
+    return ((min(found, key=lambda x: x[:3])[3].get("uniform") or {}).get("prompt") if found else None) or None
+
+
 def portrait_inputs(card: dict, roles: list[dict], looks: dict, take: int, ents: dict) -> dict:
     """What a person's portrait is drawn from: the card's age, sex and own look, their state's look (or their own
     descent), the dress of their role with the rank and the headwear their card adds, and what the id and the take
@@ -125,7 +143,7 @@ def portrait_inputs(card: dict, roles: list[dict], looks: dict, take: int, ents:
         wear = dress["monarch"]
     elif card.get("rank"):
         rank = card["rank"].get("en") or ""
-        wear = uniform(roles, ents) or dress.get("military") or "military uniform with shoulder boards and ribbon bars"
+        wear = rank_dress(card, ents) or uniform(roles, ents) or dress.get("military") or "military uniform with shoulder boards and ribbon bars"
         if dress.get("navy") and NAVAL.search(rank) and not re.search("nav(al|y)", wear):
             wear = dress["navy"]  # a sailor on a joint staff keeps the sea service's uniform
     elif card.get("clergy") and dress.get("clergy"):

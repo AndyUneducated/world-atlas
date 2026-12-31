@@ -12,6 +12,7 @@ forces:
   - id: mil_nghs1n
     precedence: 16
     state: div_t5zph6
+    regular: true
     type: armed_forces
     names: {zh: 萨希利亚伊斯兰共和国武装部队, en: Armed Forces of the Islamic Republic of Sahiliya, art-x-kasiri: "Majeshi ya Jamhuri ya Kiislamu ya Sahiliya"}
     aliases: {zh: [萨希利亚武装部队, 萨希利亚总参谋部], en: [Sahiliyan Armed Forces, Sahiliyan General Staff]}
@@ -45,8 +46,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 沙色常服，肩章，左胸一排勋表；帽徽是金色的新月和五角星，下面托着一艘单桅帆船。女军人在帽下戴沙色短头巾。
@@ -56,8 +59,8 @@ forces:
       zh: 三个机械化步兵旅的轮式装甲车和牵引火炮，八艘巡逻舰和两艘导弹艇，一个战斗机中队和一个运输直升机中队；守护者卫队另有快艇、无人机和轻步兵，北部山口和边境沿线修有二十多座据点。
       en: Wheeled armoured vehicles and towed guns for three mechanised infantry brigades, eight patrol ships and two missile boats, one fighter squadron and one transport helicopter squadron; the Guardians Corps adds fast boats, drones and light infantry, and more than twenty strongpoints stand along the northern passes and the border.
     notes:
-      zh: "共和国武装部队 2017 年由原联合共和国西海岸守备旅和海军西海岸巡逻支队改编而成，现役约三万人，全部是 18 至 30 岁的男女志愿兵，服役三年；战时北部各省的预备役可以征召。宪法规定总统是武装部队最高统帅，总参谋长由内阁任命、国民议会国防与安全委员会听证，军衔为少将，是全军唯一的少将。武装部队由两部分组成：沙色军服的正规军（陆、海、空军），和穿橄榄绿军服的[[mil_zs7qdt]]，两者都归总参谋部统一指挥，但卫队另有自己的军衔、军校和宗教学者委员会派驻的代表。总参谋部设在首都，每个旅、每艘舰都配有一名随军伊玛目，由武装部队首席伊玛目统管。现役军人不得加入政党。"
-      en: "The Republic's Armed Forces were formed in 2017 from the United Republic's West Coast Garrison Brigade and the navy's West Coast Patrol Squadron. They number about 30,000, all volunteers, men and women aged 18 to 30 serving three years; in war the reservists of the northern provinces may be called up. Under the constitution the President is commander-in-chief; the Chief of the General Staff is appointed by the cabinet after a hearing in the National Assembly's Defence and Security Committee and, at major general, holds the highest rank in the forces. The Armed Forces have two parts: the regular army, navy and air force in sand-coloured uniforms, and the [[mil_zs7qdt]] in olive green. Both answer to the General Staff, but the Guard has its own ranks, its own officers' school and representatives of the Council of Religious Scholars. The General Staff sits in the capital; every brigade and every ship has a military imam, under the Chief Imam of the Armed Forces, and serving soldiers may not join a party."
+      zh: "共和国武装部队 2017 年由原联合共和国西海岸守备旅和海军西海岸巡逻支队改编而成，现役约 {{force.strength}} 人，全部是 18 至 30 岁的男女志愿兵，服役三年；战时北部各省的预备役可以征召。宪法规定总统是武装部队最高统帅，总参谋长由内阁任命、国民议会国防与安全委员会听证，军衔为上将，是全军唯一的上将。武装部队由两部分组成：沙色军服的正规军（陆、海、空军），和穿橄榄绿军服的[[mil_zs7qdt]]，两者都归总参谋部统一指挥，但卫队另有自己的军衔、军校和宗教学者委员会派驻的代表。总参谋部设在首都，每个旅、每艘舰都配有一名随军伊玛目，由武装部队首席伊玛目统管。现役军人不得加入政党。"
+      en: "The Republic's Armed Forces were formed in 2017 from the United Republic's West Coast Garrison Brigade and the navy's West Coast Patrol Squadron. They number about 30,000, all volunteers, men and women aged 18 to 30 serving three years; in war the reservists of the northern provinces may be called up. Under the constitution the President is commander-in-chief; the Chief of the General Staff is appointed by the cabinet after a hearing in the National Assembly's Defence and Security Committee and, as a general, holds the highest rank in the forces. The Armed Forces have two parts: the regular army, navy and air force in sand-coloured uniforms, and the [[mil_zs7qdt]] in olive green. Both answer to the General Staff, but the Guard has its own ranks, its own officers' school and representatives of the Council of Religious Scholars. The General Staff sits in the capital; every brigade and every ship has a military imam, under the Chief Imam of the Armed Forces, and serving soldiers may not join a party."
 
   - id: mil_8jys3z
     precedence: 17
@@ -225,7 +228,8 @@ forces:
       - {zh: 海军少校, en: Lieutenant Commander}
       - {zh: 海军中校, en: Commander}
       - {zh: 海军上校, en: Captain}
-      - {zh: 海军准将, en: Commodore}
+      - {zh: 海军准将, en: Commodore, grade: brigadier}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
     uniform:
       zh: 白色热带海军常服，肩章，白顶大檐帽，帽徽是金色新月和锚；舰上穿卡其色工作服。
       en: A white tropical naval service uniform with shoulder boards and a white-topped peaked cap with a gold crescent-and-anchor badge; khaki working dress at sea.
@@ -300,7 +304,9 @@ forces:
       - {zh: 卫队少校, en: Guard Major}
       - {zh: 卫队中校, en: Guard Lieutenant Colonel}
       - {zh: 卫队上校, en: Guard Colonel}
-      - {zh: 卫队准将, en: Guard Brigadier General}
+      - {zh: 卫队准将, en: Guard Brigadier General, grade: brigadier}
+      - {zh: 卫队少将, en: Guard Major General, grade: major_general}
+      - {zh: 卫队中将, en: Guard Lieutenant General, grade: lieutenant_general}
     uniform:
       zh: 深橄榄绿军服，衬衫扣到领口、不打领带，肩章上的军衔前加一道绿色横杠；帽徽是一支竖起的步枪立在打开的《古兰经》上，外围绿色新月和阿拉伯文的第 8 章 60 节。野战时披黑白格子披巾。卫队军人一律蓄全须。
       en: A dark olive-green uniform with the shirt buttoned to the throat and no tie, a green bar across the shoulder boards before the rank; the cap badge is an upright rifle on an open Qur'an inside a green crescent, ringed with verse 8:60 in Arabic. In the field a black-and-white check shawl. Guardsmen all wear full beards.
@@ -309,7 +315,7 @@ forces:
       zh: 轻步兵和山地步兵、皮卡和轻型装甲车、迫击炮、自制和进口的侦察与攻击无人机，海上部队有三十多艘武装快艇和几艘改装的单桅帆船。卫队没有固定翼飞机。
       en: Light and mountain infantry, pickups and light armoured cars, mortars, home-built and imported reconnaissance and strike drones; the naval force has more than thirty armed fast boats and several converted dhows. The Corps has no fixed-wing aircraft.
     notes:
-      zh: "守护者卫队起源于 2017 年守卫沿海各城协商会议的清真寺和商会志愿者，宪法通过后于 2018 年正式成立，誓言「守护共和国、宪法和教法」。它是武装部队中独立的一支，有自己的军衔、军校、地面部队、海上部队和清真寺民兵[[mil_y6j1cm]]，作战时归总参谋长统一指挥，平时由总统根据宗教学者委员会的提名任命总司令。宗教学者委员会在卫队及其各部队都派有代表，负责宗教教育和审查军官的品行。卫队只收男性穆斯林，军人一律蓄须，彼此称「兄弟」，指挥官按海岸的波斯旧俗被尊称为「萨达尔」。人民劳动党多次在议会提出把卫队并入陆军，都没有通过；卫队的预算每年都是议会辩论最激烈的一项。卫队的兵力五千八百人只算全职军人，[[mil_y6j1cm]]登记的两万两千名志愿队员另计，不在这个数字里。首都老城的政府区由卫队的[[mil_z1t40a]]把守。"
+      zh: "守护者卫队起源于 2017 年守卫沿海各城协商会议的清真寺和商会志愿者，宪法通过后于 2018 年正式成立，誓言「守护共和国、宪法和教法」。它是武装部队中独立的一支，有自己的军衔、军校、地面部队、海上部队和清真寺民兵[[mil_y6j1cm]]，作战时归总参谋长统一指挥，平时由总统根据宗教学者委员会的提名任命总司令。宗教学者委员会在卫队及其各部队都派有代表，负责宗教教育和审查军官的品行。卫队只收男性穆斯林，军人一律蓄须，彼此称「兄弟」，指挥官按海岸的波斯旧俗被尊称为「萨达尔」。人民劳动党多次在议会提出把卫队并入陆军，都没有通过；卫队的预算每年都是议会辩论最激烈的一项。卫队的兵力 {{force.strength}} 人只算全职军人，[[mil_y6j1cm]]登记的 {{mil_y6j1cm.force.strength}} 名志愿队员另计，不在这个数字里。首都老城的政府区由卫队的[[mil_z1t40a]]把守。"
       en: "The Guardians Corps grew out of the mosque and guild volunteers who guarded the consultative assembly of the coastal towns in 2017, and was formally founded in 2018 after the constitution was adopted, sworn to 'guard the Republic, the constitution and the shari'a'. It is a separate force within the Armed Forces, with its own ranks, officers' school, ground and naval forces and mosque militia, the [[mil_y6j1cm]]; in war it answers to the Chief of the General Staff, and in peace its commander-in-chief is appointed by the President on the nomination of the Council of Religious Scholars. The Council keeps a representative in the Corps and in each of its forces, in charge of religious instruction and of vetting officers' conduct. The Corps takes Muslim men only; its men all wear beards and call one another 'brother', and by an old Persian custom of the coast its commanders are addressed as 'sardar'. The People's Labour Party has moved several times in parliament to merge it into the Army without success, and its budget is the most bitterly debated line of each year. The Corps' strength of 5,800 counts full-time guards only; the 22,000 registered volunteers of the [[mil_y6j1cm]] are counted separately and are not in the figure. The government quarter of the capital's old town is held by the Corps' [[mil_z1t40a]]."
 
   - id: mil_592dkz
@@ -398,12 +404,13 @@ forces:
       zh: 步枪和机枪，各清真寺的无线电台，少量皮卡；女队员的救护和难民接待分队有自己的救护车。
       en: Rifles and machine guns, radios in each mosque and a few pickups; the women's ambulance and refugee reception units have ambulances of their own.
     notes:
-      zh: "信士动员队 2030 年西岸战争爆发后由北部各省的清真寺组建，登记队员约两万两千人，平时务农、打鱼、经商，每周在清真寺操练一次，战时守卫村镇、道路和清真寺，替陆军和卫队腾出兵力。它按清真寺编成小队，每个小队由一位伊玛目和一位卫队教官带领。女队员编在救护和难民接待分队，不持枪，在北部收容和护送难民有功，全队因此获茉莉奖章。人权组织曾批评动员队在北部村庄设卡盘查，政府的回应是它的检查站都已划归警察监督。"
+      zh: "信士动员队 2030 年西岸战争爆发后由北部各省的清真寺组建，登记队员约 {{force.strength}} 人，平时务农、打鱼、经商，每周在清真寺操练一次，战时守卫村镇、道路和清真寺，替陆军和卫队腾出兵力。它按清真寺编成小队，每个小队由一位伊玛目和一位卫队教官带领。女队员编在救护和难民接待分队，不持枪，在北部收容和护送难民有功，全队因此获茉莉奖章。人权组织曾批评动员队在北部村庄设卡盘查，政府的回应是它的检查站都已划归警察监督。"
       en: "The Mobilisation of the Faithful was raised by the mosques of the northern provinces when the West Coast War broke out in 2030. It has about 22,000 registered members who farm, fish and trade in peacetime, drill at the mosque once a week, and in war guard the villages, roads and mosques to free the Army and the Guard for the fighting. It is organised in mosque squads, each led by an imam and a Guard instructor. Women members serve unarmed in the ambulance and refugee reception units, whose work sheltering and escorting refugees in the north won the whole militia the Jasmine Medal. Human rights groups have criticised its checkpoints in northern villages; the government's reply is that they are all now under police supervision."
 
   - id: mil_a1f6s3
     precedence: 27
     state: div_t5zph6
+    regular: false
     type: coast_guard
     arms: [border]
     names: {zh: 萨希利亚海岸与边境警卫队, en: Sahiliya Coast and Border Guard, art-x-kasiri: "Walinzi wa Pwani na Mipaka"}
@@ -432,7 +439,7 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
     uniform:
       zh: 海岸大队穿白色短袖衬衫和深蓝色长裤，左臂一道绿白两色斜条和灯塔徽章，白顶大檐帽；边境大队穿卡其色制服和绿色贝雷帽。
       en: The coastal groups wear a white short-sleeved shirt with dark blue trousers, a green-and-white diagonal stripe and a lighthouse badge on the left sleeve and a white-topped peaked cap; the border groups wear khaki with a green beret.

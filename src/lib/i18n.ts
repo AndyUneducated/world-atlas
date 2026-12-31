@@ -92,6 +92,8 @@ const STRINGS = {
   orderHigher: { zh: "上一级荣誉", en: "Next higher" },
   orderLower: { zh: "下一级荣誉", en: "Next lower" },
   forceRanks: { zh: "军衔", en: "Ranks" },
+  forceRankUntil: { zh: "已取消，止于", en: "abolished" },
+  rankInflation: { zh: "军衔膨胀", en: "Inflated ranks" },
   forceUniform: { zh: "军服", en: "Uniform" },
   forceChildren: { zh: "下属单位", en: "Subordinate forces" },
   forceGarrisons: { zh: "驻地", en: "Garrisons" },

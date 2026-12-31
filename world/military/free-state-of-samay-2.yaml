@@ -8,6 +8,7 @@ forces:
   - id: mil_vp9wdk
     precedence: 5
     state: div_gebca7
+    regular: true
     type: armed_forces
     names: {zh: 萨马伊国防军, en: Samay Defence Force}
     aliases: {zh: [萨马伊国防军司令部], en: [Samayan Defence Force]}
@@ -39,8 +40,9 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 沙色常服，肩章，深蓝色贝雷帽，帽徽是三个相扣的圆环围着一座银色火山，不用任何宗教符号；野战时穿沙绿两色的热带迷彩。
@@ -154,6 +156,7 @@ forces:
   - id: mil_3n5nmb
     precedence: 9
     state: div_gebca7
+    regular: true
     type: coast_guard
     names: {zh: 萨马伊海岸警卫队, en: Samay Coast Guard}
     aliases: {zh: [萨马伊海岸警卫队司令部], en: [Samayan Coast Guard]}
@@ -179,7 +182,7 @@ forces:
       - {zh: 海军少校, en: Lieutenant Commander}
       - {zh: 海军中校, en: Commander}
       - {zh: 海军上校, en: Captain}
-      - {zh: 海军准将, en: Commodore}
+      - {zh: 海军准将, en: Commodore, grade: brigadier}
     uniform:
       zh: 白色短袖衬衫配深蓝色肩章和深蓝色长裤，白顶大檐帽的帽徽是一只海龟；执勤时穿深蓝色作训服，左臂一道橙色斜条。
       en: A white short-sleeved shirt with dark blue shoulder boards and dark blue trousers, a white-topped peaked cap with a turtle badge; on duty, dark blue working dress with an orange diagonal stripe on the left sleeve.

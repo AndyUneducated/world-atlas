@@ -12,6 +12,7 @@ forces:
   - id: mil_nk7q1f
     precedence: 6
     state: div_zybzvt
+    regular: true
     type: guard
     names: {zh: 太阳卫队, en: Sun Guard, art-x-ranova: "Mpiambina ny Masoandro"}
     aliases: {zh: [太阳之子卫队], en: [Guard of the Son of the Sun]}
@@ -44,6 +45,7 @@ forces:
       - {order: ord_sa9dnp, years: [2033], manner: {zh: "集体授予", en: "conferred on the Guard"}}
       - {order: ord_7mo7g3, years: [2047], manner: {zh: "集体授予", en: "conferred on the Guard"}}
       - {order: ord_dcwiqj, grade: full_tocapu, years: [2040], manner: {zh: "卫队旗", en: "on the Guard's standard"}, note: {zh: "太阳之子亲手披在卫队旗杆上", en: "draped over the staff by the Son of the Sun himself"}}
+    ranks_ungraded: below_general
     ranks:
       - {zh: 十夫长, en: Captain of Ten}
       - {zh: 五十夫长, en: Captain of Fifty}
@@ -58,7 +60,7 @@ forces:
       zh: 步枪和冲锋枪、仪仗用的长矛和木盾、一支迎日号角队、几辆巡逻车，另管太阳之子出行时的金轿和随轿驮队。
       en: Rifles and sub-machine guns, ceremonial spears and wooden shields, a corps of dawn horns, a few patrol vehicles, and the Son of the Sun's golden litter with its pack train on his journeys.
     notes:
-      zh: "太阳卫队是开国君主 2017 年冬至在日之广场组建的，最初只是守着神庙粮仓的几百名劳役者，如今一千五百人，守卫日宫、太阳神庙和王家大粮仓，太阳之子出行时随轿护卫。卫兵从日裔王族的子弟和四方总督每年从服劳役的青年中挑选的人里招募，入队时在神庙金墙前向第一缕阳光宣誓。每天清晨卫队的号角与神庙的迎日礼同时吹响，冬至取火时卫队在日之广场围成内外两圈，卫队长守东门。都城四道区的城防由卫队分出的四道守备队担任。卫队日祭司由太阳神庙委派，保管卫队旗上那面小金镜，每年冬至用它从新火里引火点燃营中的灶。"
+      zh: "太阳卫队是开国君主 2017 年冬至在日之广场组建的，最初只是守着神庙粮仓的几百名劳役者，如今 {{force.strength}} 人，守卫日宫、太阳神庙和王家大粮仓，太阳之子出行时随轿护卫。卫兵从日裔王族的子弟和四方总督每年从服劳役的青年中挑选的人里招募，入队时在神庙金墙前向第一缕阳光宣誓。每天清晨卫队的号角与神庙的迎日礼同时吹响，冬至取火时卫队在日之广场围成内外两圈，卫队长守东门。都城四道区的城防由卫队分出的四道守备队担任。卫队日祭司由太阳神庙委派，保管卫队旗上那面小金镜，每年冬至用它从新火里引火点燃营中的灶。"
       en: "The Sun Guard was raised by the founder in the Square of the Sun at the 2017 winter solstice, at first a few hundred men on labour service guarding the temple granaries; today it is {{force.strength}} strong and guards the Palace of the Sun, the Temple of the Sun and the Great Royal Granary, and escorts the Son of the Sun's litter on his journeys. Its men come from the sons of the Sunborn lineage and from young men picked each year by the four governors from those on labour service, and on joining they swear before the temple's golden wall at the first ray of the sun. Every morning the Guard's horns sound together with the temple's greeting of the sun, and at the solstice kindling the Guard stands in two rings around the Square of the Sun, its captain at the east gate. The city defence of the capital's Four Roads District is held by the Four Roads Garrison, split off from the Guard. The Guard's sun priest, sent by the Temple of the Sun, keeps the small gold mirror on the Guard's standard and with it each solstice carries the new fire to the barracks hearths."
 
   - id: mil_rjx61a
@@ -139,6 +141,7 @@ forces:
   - id: mil_jgk5a9
     precedence: 9
     state: div_zybzvt
+    regular: true
     type: armed_forces
     arms: [mountain]
     names: {zh: 山地军, en: Mountain Army, art-x-ranova: "Tafika an-Tendrombohitra"}
@@ -185,7 +188,7 @@ forces:
       - {zh: 百夫长, en: Captain of a Hundred}
       - {zh: 五百夫长, en: Captain of Five Hundred}
       - {zh: 千夫长, en: Captain of a Thousand}
-      - {zh: 统帅, en: Commander}
+      - {zh: 统帅, en: Commander, grade: major_general}
     uniform:
       zh: 不染色的褐色驼毛野战短衣和短斗篷，带护耳的彩线针织帽，腰系番红花黄的布带；军衔是左胸一枚带光芒的太阳圆盘（铜、银、金三种，光芒从一道到十二道，统帅是一面十六道光的金盘，象征十六河谷），肩上的彩色绳结标明所属的千人队。检阅和冬至时换上方格纹织衣，持木盾和长矛。
       en: An undyed brown vilona-wool field tunic and short poncho, a knitted cap with ear flaps in coloured yarn and a saffron sash; rank is a rayed sun disc on the left breast (bronze, silver or gold, from one ray to twelve; the Commander wears a gold disc of sixteen rays for the sixteen valleys), and coloured knotted cords on the shoulder mark the Thousand. For reviews and the solstice a woven tocapu tunic, a wooden shield and a long spear.
@@ -194,7 +197,7 @@ forces:
       zh: 约六千支步枪和轻机枪、八十一毫米迫击炮约四十门、老式双管高射炮二十四门，没有坦克和飞机；东隘和日门山口的石堡与烽火台，一千二百头维洛纳驼的驮队，沿王道架设的军用电话线。
       en: About 6,000 rifles and light machine guns, some 40 81 mm mortars and 24 old twin-barrelled anti-aircraft guns, with no tanks and no aircraft; the forts and beacon towers of the East Pass and the Sun Gate Pass, a pack train of 1,200 vilonas, and military telephone lines along the royal roads.
     notes:
-      zh: "山地军是 2017 年冬由[[per_hxtyry]]等几名在联合共和国陆军服过役的军官用服劳役的男子组建的，现役七千二百人，分为东方、北山、西方、南山四个千人队，东方千人队又称第一旅，北山千人队又称第二旅，西方和南山两个千人队平时只有骨干，负责训练每年轮来服役的男子。十八到五十岁的男子每年服劳役时都在南坡射击场学几周射击，然后编入各村的预备役，全国约有四万人。每个千人队有一名由太阳神庙委派的日祭司，百夫长以上的军官要在神庙受「执光礼」，此后由他们在石堡上主持每天的迎日礼；冬至夜各石堡用驿卒送来的新火点燃烽火台。武器大多是在安西拉交易所用黄金换来的，每一支枪都记在结绳院的绳账上。"
+      zh: "山地军是 2017 年冬由[[per_hxtyry]]等几名在联合共和国陆军服过役的军官用服劳役的男子组建的，现役 {{force.strength}} 人，分为东方、北山、西方、南山四个千人队，东方千人队又称第一旅，北山千人队又称第二旅，西方和南山两个千人队平时只有骨干，负责训练每年轮来服役的男子。十八到五十岁的男子每年服劳役时都在南坡射击场学几周射击，然后编入各村的预备役，全国约有四万人。每个千人队有一名由太阳神庙委派的日祭司，百夫长以上的军官要在神庙受「执光礼」，此后由他们在石堡上主持每天的迎日礼；冬至夜各石堡用驿卒送来的新火点燃烽火台。武器大多是在安西拉交易所用黄金换来的，每一支枪都记在结绳院的绳账上。"
       en: "The Mountain Army was raised in the winter of 2017 from men on labour service by a few officers who had served in the United Republic Army, among them [[per_hxtyry]]. It has 7,200 regulars in four Thousands, the Eastern, Northern, Western and Southern; the Eastern is also called the 1st Brigade and the Northern the 2nd, while the Western and Southern Thousands are cadres in peacetime that train the men who come in each year on their turn of service. Every man from 18 to 50 spends a few weeks of his labour service learning to shoot at the Southern Slope range and is then enrolled in his village's reserve, some 40,000 in all. Each Thousand has a sun priest sent by the Temple of the Sun, and every officer from Captain of a Hundred up is consecrated in the temple in the Rite of the Light-Bearer, after which he leads the daily greeting of the sun on the walls of his fort; on the solstice night each fort lights its beacon with the new fire brought by the runners. Most of its weapons were bought with gold at the Ansira exchange house, and every rifle is on the House of Cords' accounts."
 
   - id: mil_3ea39h
@@ -378,6 +381,7 @@ forces:
   - id: mil_8dpgba
     precedence: 15
     state: div_zybzvt
+    regular: true
     type: coast_guard
     names: {zh: 海岸守望队, en: Coast Watch, art-x-ranova: "Mpiambina ny Morontsiraka"}
     aliases: {zh: [太阳神国度海岸守望队], en: [Coast Watch of the Realm of the Sun God]}
@@ -407,6 +411,7 @@ forces:
     honours:
       - {order: ord_4tg6yg, grade: bronze_mace, years: [2041], manner: {zh: "集体授予", en: "conferred on the Watch"}, note: {zh: "风暴中救起十一条渔船", en: "for bringing in eleven fishing boats in a storm"}}
       - {order: ord_sa9dnp, years: [2033], manner: {zh: "集体授予", en: "conferred on the Watch"}}
+    ranks_ungraded: below_general
     ranks:
       - {zh: 十夫长, en: Captain of Ten}
       - {zh: 五十夫长, en: Captain of Fifty}
@@ -420,5 +425,5 @@ forces:
       zh: 四艘巡逻艇和一艘搜救艇，都停在安西拉海岸守望站；日落灯塔旁的一座瞭望哨。
       en: Four patrol boats and a rescue boat, all at the Ansira Coast Watch Station, and a lookout post beside the Sunset Lighthouse.
     notes:
-      zh: "海岸守望队 2019 年由西方总督府用安西拉的渔民组建，只有三百人，守着王国唯一的出海口。它巡查海岸、护送交易船进港、在海上搜救，也拦截乘渔船出海、想逃往贝洛瓦的年轻人，因此在港口很不受欢迎。它是王国三支武装力量中唯一由女子统领的：守望长[[per_3wzbwq]]出身王族旁支，不服劳役，是太阳之子特旨任命的。按王国的说法，太阳每晚在安西拉外沉入大海，守望队的夜班就是替太阳守夜；每年冬至，新火由驿卒送到港口后，守望队用它点亮日落灯塔旁的瞭望哨。"
+      zh: "海岸守望队 2019 年由西方总督府用安西拉的渔民组建，只有 {{force.strength}} 人，守着王国唯一的出海口。它巡查海岸、护送交易船进港、在海上搜救，也拦截乘渔船出海、想逃往贝洛瓦的年轻人，因此在港口很不受欢迎。它是王国三支武装力量中唯一由女子统领的：守望长[[per_3wzbwq]]出身王族旁支，不服劳役，是太阳之子特旨任命的。按王国的说法，太阳每晚在安西拉外沉入大海，守望队的夜班就是替太阳守夜；每年冬至，新火由驿卒送到港口后，守望队用它点亮日落灯塔旁的瞭望哨。"
       en: "The Coast Watch was raised in 2019 by the Western governor's office from the fishermen of Ansira; just {{force.strength}} strong, it guards the kingdom's only outlet to the sea. It patrols the coast, escorts trading ships into harbour and searches at sea, and it also stops young people trying to put to sea in fishing boats for Belova, which makes it unpopular in the port. It is the only one of the kingdom's three forces led by a woman: the Chief of the Watch, [[per_3wzbwq]], is of a cadet branch of the royal lineage, owes no labour service and was appointed by special decree of the Son of the Sun. As the kingdom tells it, the sun sinks into the sea off Ansira each night, and the Watch's night shift keeps watch in its place; each solstice, when the runners bring the new fire to the port, the Watch lights the lookout post beside the Sunset Lighthouse with it."

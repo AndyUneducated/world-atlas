@@ -9,6 +9,7 @@ forces:
   - id: mil_b3ajzn
     precedence: 7
     state: div_4f0pgt
+    regular: true
     type: armed_forces
     names: {zh: 贝洛瓦国防军, en: Belova Defence Force, art-x-ranova: "Tafika Miaro an'i Belova"}
     aliases: {zh: [贝洛瓦国防军司令部], en: [Belova Defence Force headquarters, Belovan Defence Force]}
@@ -40,8 +41,9 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier General}
-      - {zh: 少将, en: Major General}
+      - {zh: 准将, en: Brigadier General, grade: brigadier}
+      - {zh: 少将, en: Major General, grade: major_general}
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 沙色常服，肩章，左胸姓名牌和一排勋表；日常戴沙色作训帽，礼仪场合戴深棕色贝雷帽，帽徽是一只金色的海湾帆船。野战服是沙色和灰绿色的数码迷彩。
@@ -156,6 +158,7 @@ forces:
   - id: mil_kvg3k9
     precedence: 11
     state: div_4f0pgt
+    regular: true
     type: coast_guard
     names: {zh: 贝洛瓦海岸警卫队, en: Belova Coast Guard, art-x-ranova: "Mpiambina morontsiraka an'i Belova"}
     aliases: {zh: [贝洛瓦海岸警卫队司令部], en: [Belova Coast Guard headquarters, Belovan Coast Guard]}
@@ -179,7 +182,7 @@ forces:
       - {zh: 海岸警卫队少校, en: Lieutenant Commander}
       - {zh: 海岸警卫队中校, en: Commander}
       - {zh: 海岸警卫队上校, en: Captain}
-      - {zh: 海岸警卫队准将, en: Commodore}
+      - {zh: 海岸警卫队准将, en: Commodore, grade: brigadier}
     uniform:
       zh: 白色夏季制服和白顶大檐帽，肩章上是金色条纹，左胸一排勋表；巡逻时穿深蓝色作训服，右臂一道红色斜条。
       en: A white summer uniform and white-topped peaked cap, gold stripes on the shoulder boards and a row of ribbon bars; on patrol, dark blue working dress with a red diagonal stripe on the right sleeve.

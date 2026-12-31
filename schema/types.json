@@ -238,6 +238,10 @@
   "$doc": "A state's card block (nation: in world/divisions and the registry).",
   "ideology": "text[]",
   "government": "text",
+  "regime?": {
+   "$doc": "The family of its regime (M324): what kind of state it is for the rules that differ by it. A state that has forces states it (atlas/ranks.py: its general officers are held to the band of its regime and regular strength, world/registry/rank-bands.yaml).",
+   "$type": "#regime"
+  },
   "head": "@Seat",
   "heir?": {
    "$doc": "The heir to a hereditary head of state, or the open question of the succession.",
@@ -284,6 +288,10 @@
   "military": {
    "active": "int",
    "reserve": "int",
+   "rank_inflation?": {
+    "$doc": "The sentence that says its ranks are inflated (M324): it has more general officers, or a higher rank at the top, than the band of its regime and regular strength, and on purpose. A state that states it is held to be above its band (atlas/ranks.py: it cannot be claimed idly) and within the table's limits for such a state; the card shows the sentence in its military section, and no other text of the card need repeat it.",
+    "$type": "text"
+   },
    "strength": {
     "$doc": "1 (token) to 5 (great power).",
     "$enum": [
@@ -295,9 +303,14 @@
     ]
    },
    "forces": {
+    "$doc": "Its armed and security forces by name, each with a force card at the top of a tree (world/military).",
     "$list": {
      "names": "text",
-     "branches": "#force_branch[]"
+     "branches": {
+      "$doc": "The branches that serve in it: its top force's and those of every force under it (M324: written by the build from the force cards, atlas/military.py write_branches; a source that lists them is refused).",
+      "$type": "#force_branch[]",
+      "$source": "built"
+     }
     }
    },
    "service": "text",
@@ -795,11 +808,11 @@
   "garrisons?": "id:place[]",
   "strength": "int",
   "strength_apart?": {
-   "$doc": "Of `strength`, the people the total of the force above does not count (M317), and why (`as`: they are counted in another force's strength, named in `in`; they stand on a roll of their own; they are reservists). The forces under a force, less what each holds apart, are together no stronger than it (atlas/military.py strength_errors). Written only by a force that has one above it.",
+   "$doc": "Of `strength`, the people the total of the force above does not count (M317), and why (`as`: they are counted in another force's strength, named in `in`; they stand on a roll of their own; they are reservists; M324: they are the services' people under this command, the services named in `in`). The forces under a force, less what each holds apart, are together no stronger than it (atlas/military.py strength_errors). Written only by a force that has one above it.",
    "count": "int",
    "as": "#strength_apart",
    "in?": {
-    "$doc": "For `double_counted`, and only for it: the force or forces whose strength these people are counted in (not this force's own line above or below). Held: together they are strong enough for all that is counted into them beside their own forces (atlas/military.py strength_errors).",
+    "$doc": "For `double_counted` and `under_command`, and only for them: the force or forces whose strength these people are counted in (not this force's own line above or below). Held (atlas/military.py strength_errors): for double_counted, together they are strong enough for all that is counted into them beside their own forces; for under_command, no service named has more of its branch under commands than it is strong, and the commands together command no more than the services have.",
     "$type": "id:force | id:force[]"
    }
   },
@@ -820,7 +833,36 @@
    "$type": "@Honour[]",
    "$source": "@HonourRecord[]"
   },
-  "ranks?": "text[]",
+  "ranks?": {
+   "$doc": "The officers' rank ladder, lowest first (on the armed forces or a service). M324: a rung of general officers states its `grade` (schema/enums.json general_grade), whatever the rung is called; atlas/ranks.py holds the grades to rise up the ladder and counts the state's generals by them.",
+   "$list": {
+    "zh": "str",
+    "en": "str",
+    "grade?": "#general_grade",
+    "personal?": {
+     "$doc": "A rank created by decree for one holder (M324): at most one person holds it, and it is not judged against the band's highest grade (it still counts as a general officer).",
+     "$type": "bool"
+    },
+    "until?": {
+     "$doc": "The year a reform took the rung off the ladder (M324): nobody holds it now; a career entry before that year may still state it, and the check of careers knows its grade.",
+     "$type": "int"
+    },
+    "uniform?": {
+     "$doc": "The dress of this rank alone, where it differs from the force's (M324): a portrait of its holder is drawn in it (atlas/pictures.py), in place of the force's uniform.",
+     "zh": "str",
+     "en": "str",
+     "prompt": "str"
+    }
+   }
+  },
+  "regular?": {
+   "$doc": "On a force with none above it, and only there (M324): whether its people are counted in its state's regular strength (`nation.military.active`): true for standing forces, false for a militia, a reserve, part-time volunteers, or a police or paramilitary the state counts apart. The state's `active` is the sum of its forces that say true (atlas/ranks.py); that figure picks the band of its general officers.",
+   "$type": "bool"
+  },
+  "ranks_ungraded?": {
+   "$doc": "On a force whose ladder (`ranks`) has no graded rung (M324): that it ends below general officers' grades.",
+   "$type": "#ranks_ungraded"
+  },
   "enlisted_ranks?": {
    "$doc": "The enlisted grades its senior enlisted advisers bear (M315), beside `ranks`, the officers' ladder: a person whose record says rank_standing: enlisted bears one of them (atlas/military.py rank_errors).",
    "$type": "text[]"

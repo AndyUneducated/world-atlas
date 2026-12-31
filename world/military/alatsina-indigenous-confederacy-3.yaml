@@ -11,6 +11,7 @@ forces:
   - id: mil_zwd0d3
     precedence: 8
     state: div_ht80hm
+    regular: true
     type: militia
     arms: [guard]
     names: {zh: 阿拉齐纳氏族自卫队, en: Alatsina Clan Defence Force, art-x-ranova: "Fiarovan'ny Foko Alatsina"}
@@ -45,8 +46,8 @@ forces:
       - {zh: 战头, en: Clan War Leader}
       - {zh: 分队副队长, en: Deputy Detachment Leader}
       - {zh: 分队队长, en: Detachment Leader}
-      - {zh: 副统领, en: Deputy Commander}
-      - {zh: 统领, en: Commander}
+      - {zh: 副统领, en: Deputy Commander, grade: brigadier}
+      - {zh: 统领, en: Commander, grade: major_general}
     uniform:
       zh: 没有军服，队员穿自己的衣服，胸前斜挎子弹带；男队员多裹头巾，女队员戴串珠项链，天冷时披赭白条纹的毯子披肩。唯一的标志是左臂上的一条赭红布带，上面刻着九道缺口，代表九个氏族。战头另在布带上系一撮瘤牛尾毛。
       en: No uniform; members wear their own clothes with a cartridge belt slung across the chest, the men mostly in head cloths, the women with beaded necklaces, and an ochre and white striped blanket shawl in the cold. The only mark is an ochre-red band on the left arm cut with nine notches for the nine clans; war leaders tie a tuft of zebu tail hair to it.
@@ -55,7 +56,7 @@ forces:
       zh: 约四千支步枪，多为旧式步枪和猎枪，少量轻机枪和缴获的火箭筒；三百多辆摩托车，十几辆皮卡；对讲机和手机组成的牧人瞭望网；没有重武器。
       en: About 4,000 rifles, mostly old rifles and hunting guns, a few light machine guns and captured rocket launchers; more than three hundred motorcycles and a dozen pick-up trucks; the Herders' Watch network of handheld radios and mobile telephones; no heavy weapons.
     notes:
-      zh: "阿拉齐纳氏族自卫队是九个氏族 2017 年在阿拉齐纳的篝火旁订立盟约时组建的，最初只是各氏族护卫牛群的年轻人。2022 年齐马罗沃发动南方战争，自卫队扩大到约四千人，掩护数十万牧民赶着牛群南撤，五年的公开战争中邦联仍失去了约三分之一的土地。这四千人是各分队的常备队员，[[mil_ws39as]]的一万两千名牧民另算。自卫队按氏族领地编成伊特拉、阿拉齐纳、曼加和法里四个分队，每个分队里各氏族的战头带本氏族的队员；十八岁以上的男女自愿加入，不发军饷，由氏族按家户供给口粮。统领由九氏族议事会推举，现任统领是[[per_jkgzd7]]。它的眼睛是[[per_6zyy3s]]主持的牧人瞭望网：边境牧区的牧人用对讲机和手机报告齐马罗沃一侧的动向，自卫队的摩托车巡逻队往往比越境抢牛的人先到。"
+      zh: "阿拉齐纳氏族自卫队是九个氏族 2017 年在阿拉齐纳的篝火旁订立盟约时组建的，最初只是各氏族护卫牛群的年轻人。2022 年齐马罗沃发动南方战争，自卫队扩大到约 {{force.strength}} 人，掩护数十万牧民赶着牛群南撤，五年的公开战争中邦联仍失去了约三分之一的土地。这 {{force.strength}} 人是各分队的常备队员，[[mil_ws39as]]的 {{mil_ws39as.force.strength}} 名牧民另算。自卫队按氏族领地编成伊特拉、阿拉齐纳、曼加和法里四个分队，每个分队里各氏族的战头带本氏族的队员；十八岁以上的男女自愿加入，不发军饷，由氏族按家户供给口粮。统领由九氏族议事会推举，现任统领是[[per_jkgzd7]]。它的眼睛是[[per_6zyy3s]]主持的牧人瞭望网：边境牧区的牧人用对讲机和手机报告齐马罗沃一侧的动向，自卫队的摩托车巡逻队往往比越境抢牛的人先到。"
       en: "The Alatsina Clan Defence Force was formed when the nine clans made their covenant at the fire in Alatsina in 2017, and at first was just the young men and women of each clan who guarded its herds. When Tsimarovo launched the Southern War in 2022 it grew to about 4,000 and covered the flight of hundreds of thousands of herders driving their cattle south, though in five years of open war the Confederacy still lost about a third of its land. The 4,000 are the standing members of the detachments; the 12,000 herders of the [[mil_ws39as]] are counted separately. The force is organised by clan territory into four detachments, Itra, Alatsina, Manga and Fary, in which each clan's war leader leads the clan's own members; men and women over eighteen volunteer, receive no pay and are fed by their clans household by household. Its commander is chosen by the Council of the Nine Clans; the present commander is [[per_jkgzd7]]. Its eyes are the Herders' Watch run by [[per_6zyy3s]]: herders in the border pastures report movements on the Tsimarovo side by radio and mobile telephone, and the force's motorcycle patrols often reach a cattle raid before the raiders do."
 
   - id: mil_2de66k
@@ -207,7 +208,7 @@ forces:
       zh: 各家自己的猎枪、长矛和砍刀，牛角号；自卫队仓库里为预备队存着约两千支旧步枪。
       en: Each family's own hunting guns, spears and machetes, and cattle-horn trumpets; the force's stores hold about two thousand old rifles for the reserve.
     notes:
-      zh: "牧民预备队 2022 年南方战争爆发时组建，九个氏族的成年牧民都在名册上，约一万二千人，平时放牧，战时听到牛角号就带着自家的枪和长矛到指定的牧场集合，由各氏族的战头带领。2022 年到 2027 年的公开战争中，预备队三次应召，掩护牛群南撤、守卫水井和牧道。召集人由九氏族议事会从年长的战头中推举，现任召集人[[per_h9v591]]是拉诺齐氏族的老战头。预备队平时最重要的工作是牧人瞭望网：每个放牧的人都是自卫队的眼睛。"
+      zh: "牧民预备队 2022 年南方战争爆发时组建，九个氏族的成年牧民都在名册上，约 {{force.strength}} 人，平时放牧，战时听到牛角号就带着自家的枪和长矛到指定的牧场集合，由各氏族的战头带领。2022 年到 2027 年的公开战争中，预备队三次应召，掩护牛群南撤、守卫水井和牧道。召集人由九氏族议事会从年长的战头中推举，现任召集人[[per_h9v591]]是拉诺齐氏族的老战头。预备队平时最重要的工作是牧人瞭望网：每个放牧的人都是自卫队的眼睛。"
       en: "The Herders' Reserve was formed when the Southern War broke out in 2022. The grown herders of all nine clans, about {{force.strength}} people, are on its rolls; they herd in peacetime and in war, at the sound of the cattle horn, gather with their own guns and spears at an appointed pasture under their clans' war leaders. In the open war of 2022 to 2027 the reserve was called out three times, to cover the herds driven south and guard the wells and drove roads. Its convener is chosen by the Council of the Nine Clans from among the older war leaders; the present convener, [[per_h9v591]], is an old war leader of the Ranotsy clan. In peacetime its most important work is the Herders' Watch: everyone out with the herds is an eye of the Defence Force."
 
   # ── M240: sectors and guards of the detachments, by district; Ranotsy (div_rkwagr) and Valoha (div_1tdckp) are held

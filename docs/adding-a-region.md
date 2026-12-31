@@ -131,7 +131,7 @@ python pipeline/tools/pools.py check
 
 `world/military/<词干>-<序号>.yaml`，规则见 [military.md](military.md)。词干是这个国家的文件名前缀，登记在 `world/registry/files.yaml`（一般用英文国名的短横线写法，定下后不再改），人物名片也用它。编号 `python pipeline/new_id.py mil N`。
 军事强国（L2 部队满 1,000 人就要写到 L3）写在国家自己的记录上：`traits.military_power: true`（M315，代码里不再有名单）。
-起步用脚手架：`python pipeline/new_region.py forces <国家编号> --stem <词干> --zh 某国国防军 --en "…"` 登记词干并写出 `world/military/<词干>-1.yaml`，里面是按新结构写好的三条记录（武装力量整体、一个写明 `branch` 的军种、一个写明 `arms` 和 `number` 的旅），编号已取好，文字是 TODO。以后加的部队写进 `python pipeline/new_card.py force <国家编号> [支数]` 给出的文件。
+起步用脚手架：先在国家记录的 `nation` 里写好 `regime`（M324），再跑 `python pipeline/new_region.py forces <国家编号> --stem <词干> --zh 某国国防军 --en "…" --strength <正规兵力>`。它登记词干并写出 `world/military/<词干>-1.yaml`，里面是按新结构写好的三条记录（武装力量整体、一个写明 `branch` 的军种、一个写明 `arms` 和 `number` 的旅），编号已取好，文字是 TODO；武装力量整体带着给定的兵力、`regular: true` 和一张军衔序列，序列写到这个兵力所在那一档允许的最高一级，将官级带 `grade`，注释里写明本档的最高军衔和将官人数范围（`world/registry/rank-bands.yaml`）。以后加的部队写进 `python pipeline/new_card.py force <国家编号> [支数]` 给出的文件。
 部队是什么写成字段（M314，`military.md`「军种、兵种、编制、番号」）：军种 `branch`（每个军种必写，树顶的部队类型给不出军种的也必写）、兵种 `arms`、
 编制 `echelon`、番号 `number`、联盟部队的 `union`；名字不当数据读，只和字段核对。徽标的国家传统写在 `world/registry/insignia.yaml`（键是国家或联盟的编号，
 色带按军种、图案按兵种，不写名字的正则）；番号不连排的国家或有空号的，写 `world/registry/numbering.yaml`。
@@ -217,7 +217,7 @@ npx tsc -b && npm run dev # 浏览器里看一遍
 10. **国家和地区的特性写在它自己的记录上**（M315，`docs/schema.md`「国家和地区的特性」有完整的表；缺了 `build.py --check` 报错并指出是哪个国家、哪一项）。新地区要写的：
    - 每个国家（和不在地图上的国家的每块领地）：`road_system`（它怎样称呼各级公路：`trunk` 干线 / 次级，`tiered` 国家 / 领地 / 市；新的叫法在 `schema/enums.json` 的 `road_system` 加一行）。
    - 生成器的 `streets.nation_naming` 点了名的国家：`street_names: {people: <语言>, words: <语言>}`（街名用谁的人名库、用哪种语言的地名词根）。
-   - 每个国家的 `traits.military_power: true` 或 `false`（必写）。公路编号不连排的（沿用现实编号、军用代号）：`world/registry/numbering.yaml` 该国的 `roads`。
+   - 每个国家的 `traits.military_power: true` 或 `false`（必写）。有部队的国家在 `nation` 里写 `regime`（体制家族）；每支没有上级的部队写 `regular`，`nation.military.active` 等于写 `true` 的部队兵力之和；军衔序列里相当于将官的每一级写 `grade`（自有称号也写）：将官人数和最高军衔按 `world/registry/rank-bands.yaml` 核对（M324，[military.md](military.md)「将官和兵力」），`build.py --check` 不过会指出是哪个国家、差在哪里。五千人以上的国家要有将官的人物名片才过得了。国家名片的 `nation.military.forces` 只写部队名字，军种由构建从部队名片取。公路编号不连排的（沿用现实编号、军用代号）：`world/registry/numbering.yaml` 该国的 `roads`。
    - 以国家为键的几张表各加一条：`world/people/honours.yaml`（`pomp`、`cult` 都写）、`world/people/looks.yaml`、`world/names/profiles.yaml`（`langs` 必写；有西语的写 `double_surname`）、`world/registry/plates.yaml`、`world/registry/flag-system.yaml`。
    - 新语言：`schema/enums.json` 的 `name_lang` 加一个值，`world/names/languages.yaml` 加一行，每一项都写（车站、货运站、地铁线的叫法，街名的拼法，人名的组成和规则；没有的写 `null`）。城市名后面带着本地区土地的名字的，在生成器写 `city_endings`。
    - 有人写 `rank_standing: enlisted` 的国家，在武装力量的记录上写 `enlisted_ranks`（士官级的叫法）。

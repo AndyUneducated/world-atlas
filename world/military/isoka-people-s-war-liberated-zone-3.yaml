@@ -11,6 +11,7 @@ forces:
   - id: mil_zf56w5
     precedence: 12
     state: div_9w60j4
+    regular: true
     type: armed_forces
     names: {zh: 拉诺瓦人民解放军, en: Ranova People's Liberation Army, art-x-ranova: "Tafika Vahoaka Manafaka an'i Ranova"}
     aliases: {zh: [人民解放军（游击队）, 伊索卡游击队], en: [Ranovan People's Liberation Army, Isoka guerrillas]}
@@ -60,7 +61,7 @@ forces:
       - {zh: 政治委员, en: "Political Commissar (battalion and above, beside the commander)"}
       - {zh: 纵队副司令, en: Deputy Column Commander}
       - {zh: 纵队司令, en: Column Commander}
-      - {zh: 总指挥, en: Commander-in-Chief}
+      - {zh: 总指挥, en: Commander-in-Chief, grade: major_general}
     uniform:
       zh: 没有统一的军服，也没有军衔标志：褪色的绿色游击服或缴获的迷彩上衣，软帽上一颗小红星，头巾遮住半张脸；指挥员和政治委员只是多一个图囊、一支手枪。脚上多是自己用轮胎底缝的凉鞋。
       en: No uniform as such and no badges of rank, only a faded green guerrilla jacket or a captured camouflage shirt, a soft cap with a small red star and a head cloth across half the face; commanders and commissars are told apart only by a map case and a pistol. Most fighters wear sandals they cut from tyre treads.
@@ -69,7 +70,7 @@ forces:
       zh: 约四千支步枪，多为联合共和国时期的旧枪和缴获的突击步枪；几十挺轻机枪，二十多门缴获的迫击炮，大量自制和缴获的地雷，矿山炸药做的爆破器材，手摇发电的电台；没有车辆，物资靠人背和骡子驮。
       en: About 4,000 rifles, mostly old United Republic weapons and captured assault rifles; a few dozen light machine guns, some twenty captured mortars, a great many home-made and captured landmines, demolition charges made from mine explosives and hand-cranked radios. It has no vehicles; supplies go on porters' backs and on mules.
     notes:
-      zh: "拉诺瓦人民解放军是[[pty_ct67m0]]的军队，2017 年 10 月党的骨干进入伊索卡山区时组建，最初只有几十人，在土地革命中扩大到三个纵队、约五千名战士。它没有军衔，只有职务：从战斗员、班长到中队长、大队长、支队长和纵队司令，每一级指挥员身边都有一名党派来的政治指导员或政治委员，重要命令要两人共同签署；全军由革命军事委员会领导，委员会主席是[[per_6vx2n0]]，总指挥是[[per_144zj9]]。总部设在[[poi_gmfmvp]]，弹药存放在[[poi_0nsyy4]]，新兵在[[poi_438nhb]]训练。它没有成文的兵役法，在控制区的村庄里强征十四五岁的少年，人权组织记录了大量儿童兵；十二岁起的孩子先编进红色少年团站岗放哨，许多家庭为躲避征兵逃往邻国。2028 年到 2037 年梅纳瓦利和安博哈拉的多次清剿使几个纵队遭受重创，此后部队分散在山洞和密林里，以袭击邻国的矿区、种植园和警察局、绑架人质和埋设地雷为主要作战方式。"
+      zh: "拉诺瓦人民解放军是[[pty_ct67m0]]的军队，2017 年 10 月党的骨干进入伊索卡山区时组建，最初只有几十人，在土地革命中扩大到三个纵队、约 {{force.strength}} 名战士。它没有军衔，只有职务：从战斗员、班长到中队长、大队长、支队长和纵队司令，每一级指挥员身边都有一名党派来的政治指导员或政治委员，重要命令要两人共同签署；全军由革命军事委员会领导，委员会主席是[[per_6vx2n0]]，总指挥是[[per_144zj9]]。总部设在[[poi_gmfmvp]]，弹药存放在[[poi_0nsyy4]]，新兵在[[poi_438nhb]]训练。它没有成文的兵役法，在控制区的村庄里强征十四五岁的少年，人权组织记录了大量儿童兵；十二岁起的孩子先编进红色少年团站岗放哨，许多家庭为躲避征兵逃往邻国。2028 年到 2037 年梅纳瓦利和安博哈拉的多次清剿使几个纵队遭受重创，此后部队分散在山洞和密林里，以袭击邻国的矿区、种植园和警察局、绑架人质和埋设地雷为主要作战方式。"
       en: "The Ranova People's Liberation Army is the army of the [[pty_ct67m0]]. It was formed in October 2017, when the party's cadres went into the Isoka hills, with a few dozen people, and grew during the land revolution to three columns and some 5,000 fighters. It has no ranks, only posts: fighter, section leader, then company, battalion, detachment and column commander; beside every commander stands a political instructor or commissar sent by the party, and important orders need both signatures. The army is led by the Revolutionary Military Commission, chaired by [[per_6vx2n0]], and its commander is [[per_144zj9]]. Its headquarters is at the [[poi_gmfmvp]], its ammunition is kept in the [[poi_0nsyy4]] and its recruits are trained at the [[poi_438nhb]]. It has no written law of service and takes boys and girls of fourteen and fifteen by force from the villages it holds; human-rights organisations have documented widespread use of child soldiers, children from twelve stand sentry in the Red Youth Corps, and many families have fled to the neighbouring states to keep their children from it. The offensives of Menavaly and Ambohara between 2028 and 2037 badly mauled several columns; since then the army has been dispersed in caves and forest, and fights mainly by raiding mines, plantations and police posts in the neighbouring states, by kidnapping and by laying mines."
 
   - id: mil_cdy0dw
@@ -179,12 +180,13 @@ forces:
       zh: 三个支队，轻武器和缴获的迫击炮；在卡里附近的山洞里有一个修械所，能修步枪、翻装子弹，还有一所油印学校。
       en: Three detachments with small arms and captured mortars; in caves near Kary it has an arms workshop that can repair rifles and reload cartridges, and a duplicated-sheet school.
     notes:
-      zh: "第三纵队守卫[[div_ctv1dd]]周围的山区：第一支队守东面与安博哈拉对峙的[[div_6n1jta]]，第二支队守南面的金矿[[div_xgqexk]]，第三支队守西部的[[div_v7g2cb]]和交通线；指挥部平时在[[poi_za34jm]]，遇到清剿就搬进附近的山洞，修械所和油印学校一直设在洞里；全纵队约九百人，是人数最多的一支纵队（同名组织见[[org_7kvt4t]]）。它由第一批进山的游击队员组建，在清剿中几次遭受重创又几次重建，2035 年起由[[per_ek7y39]]任司令。近年它通过安巴罗托管地与安博哈拉接触，探讨以特赦、排雷和土地保障换取放下武器，成为和谈派的主力；党派来的政治委员「铁犁」同志是山林派，纵队里的命令因此常常要争论很久。人权组织记录了纵队在卡里的村庄里强征青少年，其中不少是儿童兵，伊索卡的山村互救会要求任何协议都先交出被强征的孩子。"
+      zh: "第三纵队守卫[[div_ctv1dd]]周围的山区：第一支队守东面与安博哈拉对峙的[[div_6n1jta]]，第二支队守南面的金矿[[div_xgqexk]]，第三支队守西部的[[div_v7g2cb]]和交通线；指挥部平时在[[poi_za34jm]]，遇到清剿就搬进附近的山洞，修械所和油印学校一直设在洞里；全纵队约 {{force.strength}} 人，是人数最多的一支纵队（同名组织见[[org_7kvt4t]]）。它由第一批进山的游击队员组建，在清剿中几次遭受重创又几次重建，2035 年起由[[per_ek7y39]]任司令。近年它通过安巴罗托管地与安博哈拉接触，探讨以特赦、排雷和土地保障换取放下武器，成为和谈派的主力；党派来的政治委员「铁犁」同志是山林派，纵队里的命令因此常常要争论很久。人权组织记录了纵队在卡里的村庄里强征青少年，其中不少是儿童兵，伊索卡的山村互救会要求任何协议都先交出被强征的孩子。"
       en: "The Third Column holds the hills round [[div_ctv1dd]], its 1st Detachment in [[div_6n1jta]] facing Ambohara, its 2nd at the gold workings of [[div_xgqexk]] and its 3rd in [[div_v7g2cb]] on the line of communication, with its command post at [[poi_za34jm]], moved into the caves nearby whenever an offensive comes, and its arms workshop and duplicated-sheet school always in the caves; with about 900 fighters it is the largest single column in the field (see also the organisation of the same name, [[org_7kvt4t]]). It was formed by the first guerrillas to go into the hills, was badly mauled and rebuilt several times, and has been commanded by [[per_ek7y39]] since 2035. In recent years it has opened contacts with Ambohara through the Ambaro Trust Territory about laying down arms for an amnesty, mine clearance and guarantees over land, and it is the main force of the Talks Wing; its party-appointed political commissar, Comrade Iron Plough, belongs to the Hill Line, so the column's orders are often argued over for a long time. Human-rights organisations have documented its forced recruitment of teenagers in the villages of Kary, many of them child soldiers, and Isoka's Hill Villages' Mutual Aid Society demands that any agreement first return the children taken."
 
   - id: mil_9t48w7
     precedence: 16
     state: div_9w60j4
+    regular: false
     type: militia
     names: {zh: 解放区民兵, en: Liberated Zone Militia}
     aliases: {zh: [伊索卡解放区民兵], en: [Isoka Liberated Zone Militia]}
@@ -214,14 +216,14 @@ forces:
       - {zh: 民兵班长, en: Militia Section Leader}
       - {zh: 民兵中队长, en: Militia Company Commander}
       - {zh: 民兵大队长, en: Militia Battalion Commander}
-      - {zh: 副司令员, en: Deputy Commander}
-      - {zh: 司令员, en: Commander}
+      - {zh: 副司令员, en: Deputy Commander, grade: major_general}
+      - {zh: 司令员, en: Commander, grade: lieutenant_general}
     uniform:
       zh: 没有军服，民兵穿自己的衣服，执勤时左臂系一条红布，持枪的民兵软帽上缝一颗红星。
       en: No uniform; militia members wear their own clothes and a strip of red cloth on the left arm on duty, and those who carry rifles sew a red star on their soft caps.
       prompt: "plain worn farmer's clothes, a strip of red cloth tied round the left arm, a soft cap with a small red star, an old rifle on a sling, a terraced hill village behind, face partly shaded by a head cloth"
     equipment:
-      zh: 名册上约三万人，但只有三千多人有枪，多是游击队换下来的旧步枪；其余用砍刀、长矛、铜锣和信号烟。
+      zh: 名册上约 {{force.strength}} 人，但只有三千多人有枪，多是游击队换下来的旧步枪；其余用砍刀、长矛、铜锣和信号烟。
       en: About 30,000 on the rolls, but only some 3,000 have rifles, mostly old ones handed down by the guerrillas; the rest have machetes, spears, gongs and smoke signals.
     notes:
       zh: "解放区民兵 2019 年革命委员会成立时组建，解放区所有十八岁以上的成年村民都必须参加，按村编中队、按乡编大队，平时种地，轮流在村口站岗、守卫[[poi_c2y7vw]]、背运游击队的粮食和弹药，清剿时掩护村民转移、在山路上埋雷。七个大队的兵力只算基干民兵，合起来不到六千人，其余两万四千来人留在各村中队的名册上，由民兵司令部统一登记。民兵也是游击队的兵源：每年征兵时，各中队要按名册交出十五六岁的少年，人权组织把这一做法列为强征儿童兵。司令员[[per_15m1wf]]本人十五岁时就是这样被征进第一纵队的，2043 年起任司令员；群众工作部部长[[per_0p2t95]]负责民兵的组织和动员。两个镇子[[div_53b665]]和[[div_te2f3n]]没有游击队驻扎，镇口的岗哨、集市和配给站由民兵中队直接守卫。村民说，民兵的铜锣一响，全村半个小时就能走空。"

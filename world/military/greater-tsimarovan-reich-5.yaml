@@ -1,6 +1,6 @@
 # Armed forces (M229): Greater Tsimarovan Reich (div_rbcxzz). Modelled on Nazi Germany, as DECISIONS 2026-12-18 allows:
-# a Reich Defence Force (army, coastal fleet and air force, about 44,000 under arms) beside the Party's own armed
-# bodies, the black-shirted Protection Squadron (SS, about 11,000 full-time, with the Leader's bodyguard standard, an
+# a Reich Defence Force (army, coastal fleet and air force, about 80,000 under arms since M324) beside the Party's own armed
+# bodies, the black-shirted Protection Squadron (SS, about 15,000 full-time, with the Leader's bodyguard standard, an
 # armed SS for the Southern War, the death's-head guard units of the detention camps and the border command) and the
 # brown-shirted Storm Detachment (SA), the militia of the settler villages. The army has no divisions: four brigades
 # under three military districts (Wehrkreise) and the South-West Operational Group, which has held the occupied
@@ -12,13 +12,14 @@ forces:
   - id: mil_fzpqep
     precedence: 56
     state: div_rbcxzz
+    regular: true
     type: armed_forces
     names: {zh: 齐马罗沃帝国国防军, en: Reich Defence Force of Tsimarovo, art-x-ranova: "Tafika Mpiaro ny Fanjakana Tsimarovo"}
     aliases: {zh: [帝国国防军, 齐马罗沃国防军], en: [Reich Defence Force, Tsimarovan Defence Force]}
     founded: "2017.11"
     hq: poi_ty7ze2
     garrisons: [poi_ty7ze2, poi_fe8bjg, poi_5k5pnb]
-    strength: 44000
+    strength: 80000
     commander:
       title: {zh: 总司令, en: Commander-in-Chief}
       name: {zh: 齐亚罗马米·巴科贝, en: Tsiaromamy Bakobe}
@@ -55,17 +56,23 @@ forces:
       - {order: ord_3hmk4e, grade: first_class, years: [2045], manner: {zh: "集体授予", en: "conferred on the force"}, note: {zh: "帝国元首七十寿辰阅兵", en: "at the parade for the Reich Leader's seventieth birthday"}}
       - {order: ord_b8m0tj, years: [2047], manner: {zh: "全军授予", en: "conferred on the whole force"}}
     ranks:
-      - {zh: 少尉, en: Second Lieutenant}
-      - {zh: 中尉, en: Lieutenant}
-      - {zh: 上尉, en: Captain}
+      - {zh: 少尉, en: Leutnant}
+      - {zh: 中尉, en: Oberleutnant}
+      - {zh: 上尉, en: Hauptmann}
       - {zh: 少校, en: Major}
-      - {zh: 中校, en: Lieutenant Colonel}
-      - {zh: 上校, en: Colonel}
-      - {zh: 准将, en: Brigadier}
-      - {zh: 少将, en: Major General}
-      - {zh: 中将, en: Lieutenant General}
-      - {zh: 上将, en: General}
-      - {zh: 帝国元帅, en: Reich Marshal}
+      - {zh: 中校, en: Oberstleutnant}
+      - {zh: 上校, en: Oberst}
+      - {zh: 准将, en: Brigadier, grade: brigadier, until: 2049}
+      - {zh: 少将, en: Generalmajor, grade: major_general}
+      - {zh: 中将, en: Generalleutnant, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general, until: 2049}
+      - {zh: 帝国元帅, en: Reich Marshal, grade: marshal, until: 2049}
+      - {zh: 步兵上将, en: General der Infanterie, grade: general}
+      - {zh: 装甲兵上将, en: General der Panzertruppe, grade: general}
+      - {zh: 航空兵上将, en: General der Flieger, grade: general}
+      - {zh: 大将, en: Generaloberst, grade: army_general}
+      - {zh: 帝国陆军元帅, en: Generalfeldmarschall, grade: marshal}
+      - {zh: 大齐马罗沃帝国大元帅, en: Reichsmarschall des Großtsimarovanischen Reiches, grade: grand_marshal, personal: true, uniform: {zh: "白色上装，金色领章，其余同国防军常服；全军只有大元帅一人穿。", en: "A white tunic with gold collar patches, otherwise as the Defence Force's service dress; worn by the Reichsmarschall alone.", prompt: "a white military tunic with gold collar patches, a small eagle over the right breast, a red armband with a black swastika on a white disc, a field-grey peaked cap with a small eagle badge, a parade ground behind"}}
     uniform:
       zh: 原野灰色常服，深绿色领子上缀银色领章，右胸一只展翅的帝国鹰，左臂红底白圆盘黑色卐字臂章；军官戴原野灰大檐帽，帽墙上方一只小鹰，下方是红白黑三色帽徽；长筒马靴。
       en: A field-grey service tunic with silver collar patches on a dark green collar, a spread Reich eagle over the right breast and a red armband with a black swastika on a white disc on the left arm; officers wear a field-grey peaked cap with a small eagle above a red, white and black cockade, and high riding boots.
@@ -74,8 +81,8 @@ forces:
       zh: 一个装甲旅的国产中型坦克和步兵战车，三个步兵旅的福罗纳卡车、自行火炮和迫击炮；海岸舰队的两艘老式护卫舰、十余艘巡逻艇和一个海岸炮兵营；空军的一个攻击机中队、一个无人机大队和一个防空导弹营。
       en: Home-built medium tanks and infantry fighting vehicles for one armoured brigade; Forona lorries, self-propelled guns and mortars for three infantry brigades; two old frigates, a dozen patrol boats and a coastal artillery battalion in the Coastal Fleet; and one attack squadron, one drone group and one air-defence missile battalion in the air force.
     notes:
-      zh: "齐马罗沃帝国国防军在 2017 年 11 月建国时由国社党的武装纵队和倒向国社党的联合共和国南方驻军合编而成，统辖陆军、海岸舰队和空军约四万四千人，另有九万名预备役。军官只从持一等血统证书的公民中选拔，帝国军事学院的学员入学当年按规定加入[[pty_c0mwhz]]，每个营都配有一名国社党指导官。国防军是南方战争的主力，2022 年攻入阿拉齐纳原住民氏族的牧区，此后由西南作战集群常驻被占地区，国际调查机构记录的强迫迁徙和集体惩罚有不少发生在它的作战地域，周边国家因此对齐马罗沃实施武器禁运。装备大多由[[org_p6btwk]]制造，零件和燃料靠经梅纳瓦利的走私补充。每年建国日，国防军在中轴大道阅兵场以正步通过帝国元首[[per_gecp6d]]的检阅台。"
-      en: "The Reich Defence Force of Tsimarovo was formed when the state was founded in November 2017, from the Party's armed columns and the United Republic's southern garrisons that went over to them. It commands some {{force.strength}} troops in the army, the Coastal Fleet and the air force, with 90,000 reservists. Officers are chosen only from holders of first-grade lineage certificates; cadets of the Reich Military Academy join the [[pty_c0mwhz]] in the year they enter, and every battalion has a National Socialist leadership officer. The Defence Force bore the brunt of the Southern War, invading the grazing lands of the Indigenous clans of Alatsina in 2022, and its South-West Operational Group has held the occupied lands ever since; many of the forced removals and collective punishments documented by international investigators took place in its area of operations, and the neighbouring states keep an arms embargo on Tsimarovo for it. Most of its equipment is made by the [[org_p6btwk]], with spare parts and fuel smuggled in through Menavaly. Every Founding Day it goose-steps across the Central Axis Parade Ground past the stand of the Reich Leader, [[per_gecp6d]]."
+      zh: "齐马罗沃帝国国防军在 2017 年 11 月建国时由国社党的武装纵队和倒向国社党的联合共和国南方驻军合编而成，统辖陆军、海岸舰队和空军约 {{force.strength/10000~1}} 万人，另有九万名预备役。2049 年 11 月国防军改行新的将官军衔，旧衔一律换成新衔：取消准将，原来的准将换授中将，上将按兵种称步兵上将、装甲兵上将、航空兵上将，其上是大将、帝国陆军元帅；元帅以上授权杖，大元帅是专为总司令一人设的军衔，权杖镶着盐湖的白水晶，白色上装和金色领章只有他一人穿。帝国元首是武装力量最高统帅，不另授军衔。军官只从持一等血统证书的公民中选拔，帝国军事学院的学员入学当年按规定加入[[pty_c0mwhz]]，每个营都配有一名国社党指导官。国防军是南方战争的主力，2022 年攻入阿拉齐纳原住民氏族的牧区，此后由西南作战集群常驻被占地区，国际调查机构记录的强迫迁徙和集体惩罚有不少发生在它的作战地域，周边国家因此对齐马罗沃实施武器禁运。装备大多由[[org_p6btwk]]制造，零件和燃料靠经梅纳瓦利的走私补充。每年建国日，国防军在中轴大道阅兵场以正步通过帝国元首[[per_gecp6d]]的检阅台。"
+      en: "The Reich Defence Force of Tsimarovo was formed when the state was founded in November 2017, from the Party's armed columns and the United Republic's southern garrisons that went over to them. It commands some {{force.strength}} troops in the army, the Coastal Fleet and the air force, with 90,000 reservists. In November 2049 it took new general officers' ranks and every old rank was exchanged for a new one: there is no brigadier any more (the brigadiers became Generalleutnant), generals are named by their arm (General der Infanterie, der Panzertruppe, der Flieger), and above them stand the Generaloberst and the Generalfeldmarschall; from field marshal up a baton goes with the rank, and the Reichsmarschall, a rank created for the Commander-in-Chief alone, has a baton set with white crystal from the salt lake and is the only one to wear a white tunic with gold collar patches. The Reich Leader is supreme commander and holds no rank. Officers are chosen only from holders of first-grade lineage certificates; cadets of the Reich Military Academy join the [[pty_c0mwhz]] in the year they enter, and every battalion has a National Socialist leadership officer. The Defence Force bore the brunt of the Southern War, invading the grazing lands of the Indigenous clans of Alatsina in 2022, and its South-West Operational Group has held the occupied lands ever since; many of the forced removals and collective punishments documented by international investigators took place in its area of operations, and the neighbouring states keep an arms embargo on Tsimarovo for it. Most of its equipment is made by the [[org_p6btwk]], with spare parts and fuel smuggled in through Menavaly. Every Founding Day it goose-steps across the Central Axis Parade Ground past the stand of the Reich Leader, [[per_gecp6d]]."
 
   - id: mil_xfpxz0
     precedence: 57
@@ -88,7 +95,7 @@ forces:
     founded: "2017.11"
     hq: poi_ty7ze2
     garrisons: [poi_w3wkes, poi_4hemgq]
-    strength: 36000
+    strength: 66000
     commander:
       title: {zh: 陆军参谋长, en: Chief of Staff of the Army}
       name: {zh: 齐里·拉韦洛齐亚罗, en: Tsiry Ravelotsiaro}
@@ -127,7 +134,7 @@ forces:
     zone: [div_j0txx6, div_2xgnjq, div_9vbtbv, div_4twxc8, div_hh9c2y, div_6f6mv6, div_4e6kz6]
     colour: "#6F7363"
     garrisons: [poi_zz41xn, poi_7gvtrt, poi_5k5pnb, poi_4hemgq, poi_fe8bjg]
-    strength: 15000
+    strength: 26000
     commander:
       title: {zh: 军区司令, en: District Commander}
       name: {zh: 坦贾基扎拉·拉索阿哈雷纳, en: Tanjakizara Rasoaharena}
@@ -162,7 +169,7 @@ forces:
     zone: [div_d63nh6, div_m52kpf, div_719k5s, div_w3xn11, div_2yjhhr]
     colour: "#8A6A45"
     garrisons: [poi_es9ehg, poi_6xd069]
-    strength: 7000
+    strength: 12500
     commander:
       title: {zh: 军区司令, en: District Commander}
       name: {zh: 海因戈蒂亚纳·拉索阿坦泰利, en: Haingotiana Rasoatantely}
@@ -197,7 +204,7 @@ forces:
     zone: [div_vqr33a]
     colour: "#55663F"
     garrisons: [poi_gq5rd8, poi_w3wkes]
-    strength: 8000
+    strength: 14500
     commander:
       title: {zh: 军区司令, en: District Commander}
       name: {zh: 埃里韦洛·安德里安卡贾托基, en: Herivelo Andriankajatoky}
@@ -230,7 +237,7 @@ forces:
     hq: poi_w3wkes
     zone: [div_hbcywq, div_pk3nyq]
     colour: "#7A4A3A"
-    strength: 6000
+    strength: 13000
     commander:
       title: {zh: 集群司令, en: Group Commander}
       name: {zh: 托乔·拉哈里沃拉齐奥里, en: Tojo Raharivolatsiory}
@@ -265,7 +272,7 @@ forces:
     founded: "2017.12"
     hq: poi_4dphx6
     garrisons: [poi_4dphx6, poi_1nb17n, poi_7z2k7s]
-    strength: 3000
+    strength: 5000
     commander:
       title: {zh: 海岸舰队司令, en: Commander of the Coastal Fleet}
       name: {zh: 马米蒂亚纳·法拉法纳希, en: Mamitiana Farafanahy}
@@ -281,14 +288,16 @@ forces:
       - {order: ord_8q0382, years: [2022], manner: {zh: "集体授予", en: "conferred on the fleet"}, note: {zh: "押运南方战争的第一批走私军需船队", en: "for escorting the first smuggled supply convoys of the Southern War"}}
       - {order: ord_81qxqr, grade: second_class, years: [2040], manner: {zh: "集体授予", en: "conferred on the fleet"}, note: {zh: "伊拉希港扩建", en: "for the expansion of the port of Ilahy"}}
     ranks:
-      - {zh: 海军少尉, en: Ensign}
-      - {zh: 海军中尉, en: Sub-Lieutenant}
-      - {zh: 海军上尉, en: Lieutenant (Navy)}
-      - {zh: 海军少校, en: Lieutenant Commander}
-      - {zh: 海军中校, en: Commander}
-      - {zh: 海军上校, en: Captain (Navy)}
-      - {zh: 海军准将, en: Commodore}
-      - {zh: 海军少将, en: Rear Admiral}
+      - {zh: 海军少尉, en: Leutnant zur See}
+      - {zh: 海军中尉, en: Oberleutnant zur See}
+      - {zh: 海军上尉, en: Kapitänleutnant}
+      - {zh: 海军少校, en: Korvettenkapitän}
+      - {zh: 海军中校, en: Fregattenkapitän}
+      - {zh: 海军上校, en: Kapitän zur See}
+      - {zh: 海军准将, en: Commodore, grade: brigadier, until: 2049}
+      - {zh: 海军少将, en: Konteradmiral, grade: major_general}
+      - {zh: 海军中将, en: Vizeadmiral, grade: lieutenant_general}
+      - {zh: 海军上将, en: Admiral, grade: general}
     uniform:
       zh: 深蓝色双排扣海军上衣，金色纽扣和袖口金色袖章，右胸金色帝国鹰，白顶大檐帽上一只金鹰；阅兵时左臂戴卐字臂章，水兵戴深蓝色无檐帽，帽带上写「帝国海岸舰队」。
       en: A dark blue double-breasted naval jacket with gold buttons and gold sleeve rings, a gold Reich eagle over the right breast and a gold eagle on the white-topped peaked cap; a swastika armband on the left arm on parade, and sailors' dark blue caps with ribbons reading 'Reich Coastal Fleet'.
@@ -312,7 +321,7 @@ forces:
     founded: "2018.06"
     hq: poi_v7a0cj
     garrisons: [poi_v7a0cj, poi_6xd069, poi_3wv73j, poi_z6aq5d]
-    strength: 5000
+    strength: 9000
     commander:
       title: {zh: 空军司令, en: Commander of the Air Force}
       name: {zh: 马哈罗·拉扎菲索洛, en: Maharo Razafisolo}
@@ -341,6 +350,7 @@ forces:
   - id: mil_dz1rst
     precedence: 64
     state: div_rbcxzz
+    regular: true
     type: gendarmerie
     arms: [party_guard, guard]
     names: {zh: 齐马罗沃党卫队, en: Tsimarovo Protection Squadron, art-x-ranova: "Ekipa Mpiaro ny Antoko"}
@@ -348,7 +358,7 @@ forces:
     founded: "2018.04"
     hq: poi_000jds
     garrisons: [poi_000jds, poi_yjeze0]
-    strength: 11000
+    strength: 15000
     commander:
       title: {zh: 全国领袖, en: National Leader}
       name: {zh: 费诺·莱佐, en: Feno Lezo}
@@ -382,10 +392,11 @@ forces:
       - {zh: 一级突击队大队长, en: Obersturmbannführer}
       - {zh: 旗队长, en: Standartenführer}
       - {zh: 区队长, en: Oberführer}
-      - {zh: 旅队长, en: Brigadeführer}
-      - {zh: 地区总队长, en: Gruppenführer}
-      - {zh: 全国总指挥, en: Obergruppenführer}
-      - {zh: 全国领袖, en: Reichsführer}
+      - {zh: 旅队长, en: Brigadeführer, grade: major_general}
+      - {zh: 地区总队长, en: Gruppenführer, grade: lieutenant_general}
+      - {zh: 全国总指挥, en: Obergruppenführer, grade: general}
+      - {zh: 最高总指挥, en: Oberst-Gruppenführer, grade: army_general}
+      - {zh: 全国领袖, en: Reichsführer, grade: marshal}
     uniform:
       zh: 黑色制服和黑色马裤，右领章是两道银色闪电符文，左领章标军阶；黑色大檐帽上一只银鹰和一枚银色骷髅；左臂红底白圆盘黑色卐字臂章，袖口一道黑底银字袖标。
       en: A black tunic and black breeches, two silver lightning runes on the right collar patch and the grade on the left; a black peaked cap with a silver eagle and a silver death's head; a red armband with a black swastika on a white disc on the left arm and a black cuff title lettered in silver.
@@ -394,8 +405,8 @@ forces:
       zh: 武装党卫队的轻型装甲车和自行迫击炮，元首警卫旗队的装甲车队，骷髅总队看守的拘押营和第一国家监狱，边境大队的巡逻车和边境检查站。
       en: Light armoured vehicles and self-propelled mortars in the Armed Protection Squadron, the armoured motorcade of the Leader's Bodyguard Standard, the detention camps and State Prison No. 1 guarded by the Death's Head units, and the patrol vehicles and checkpoints of the Border Command.
     notes:
-      zh: "齐马罗沃党卫队是[[pty_c0mwhz]]的武装组织，2018 年由帝国元首[[per_gecp6d]]下令以国社党护卫队为基础组建，组织、军阶、制服和骷髅标志都照搬纳粹德国的党卫队。它不归国防军指挥，只对全国领袖和帝国元首负责，负责帝国元首的警卫、边境、拘押营和国内镇压，另有一支参加南方战争的武装党卫队，在帝国议会中占二十席。队员必须持一等血统证书，申请者要交五代族谱由血统登记局审核。国际调查机构记录的集体惩罚、任意拘押和集中营式拘押营多由党卫队执行，全国领袖[[per_xw3dr5]]和多名高级领袖被多国制裁，多数邻国禁止展示它的闪电符文和骷髅标志。"
-      en: "The Tsimarovo Protection Squadron is the armed body of the [[pty_c0mwhz]], formed in 2018 on the Reich Leader [[per_gecp6d]]'s order from the Party's protection squads, with the organisation, grades, uniforms and death's-head emblem of Nazi Germany's SS. It is not under the Defence Force and answers only to its National Leader and the Reich Leader; it guards the Reich Leader, the borders and the detention camps, carries out internal repression, fields an Armed Protection Squadron in the Southern War and holds twenty seats in the Reich Assembly. Its members must hold first-grade lineage certificates, and applicants submit five generations of family tree to the Lineage Registry. Much of the collective punishment, arbitrary detention and camp-style internment documented by international investigators was its work; its National Leader, [[per_xw3dr5]], and several senior leaders are under sanctions, and most neighbouring states ban the display of its runes and death's head."
+      zh: "齐马罗沃党卫队是[[pty_c0mwhz]]的武装组织，2018 年由帝国元首[[per_gecp6d]]下令以国社党护卫队为基础组建，组织、军阶、制服和骷髅标志都照搬纳粹德国的党卫队。它不归国防军指挥，只对全国领袖和帝国元首负责，负责帝国元首的警卫、边境、拘押营和国内镇压，另有一支参加南方战争的武装党卫队，在帝国议会中占二十席。队员必须持一等血统证书，申请者要交五代族谱由血统登记局审核。国际调查机构记录的集体惩罚、任意拘押和集中营式拘押营多由党卫队执行，全国领袖[[per_xw3dr5]]和多名高级领袖被多国制裁，多数邻国禁止展示它的闪电符文和骷髅标志。2049 年党卫队随国防军改制提衔，新设党卫队最高总指挥一级，在全国领袖之下，由武装党卫队司令[[per_vjthvw]]担任；武装党卫队的将领佩两个军衔，例如党卫队地区总队长兼武装党卫队中将。"
+      en: "The Tsimarovo Protection Squadron is the armed body of the [[pty_c0mwhz]], formed in 2018 on the Reich Leader [[per_gecp6d]]'s order from the Party's protection squads, with the organisation, grades, uniforms and death's-head emblem of Nazi Germany's SS. It is not under the Defence Force and answers only to its National Leader and the Reich Leader; it guards the Reich Leader, the borders and the detention camps, carries out internal repression, fields an Armed Protection Squadron in the Southern War and holds twenty seats in the Reich Assembly. Its members must hold first-grade lineage certificates, and applicants submit five generations of family tree to the Lineage Registry. Much of the collective punishment, arbitrary detention and camp-style internment documented by international investigators was its work; its National Leader, [[per_xw3dr5]], and several senior leaders are under sanctions, and most neighbouring states ban the display of its runes and death's head. In 2049 the Squadron's ranks were raised with the Defence Force's reform and the grade of SS-Oberst-Gruppenführer was created, next below the National Leader, for the commander of the Armed Protection Squadron, [[per_vjthvw]]; its generals bear two ranks, as in SS-Gruppenführer und Generalleutnant der Waffen-SS."
 
   - id: mil_e8w2vj
     precedence: 65
@@ -409,7 +420,7 @@ forces:
     founded: "2018.04"
     hq: bld_xpzbw3
     garrisons: [poi_000jds]
-    strength: 1800
+    strength: 2200
     commander:
       title: {zh: 警卫旗队长, en: Commander of the Bodyguard Standard}
       name: {zh: 菲蒂亚瓦纳·拉韦洛阿拉, en: Fitiavana Raveloala}
@@ -449,7 +460,7 @@ forces:
     aliases: {zh: [齐马罗沃武装党卫队, 武装党卫队「祖源」旅], en: [Waffen Protection Squadron, Armed Protection Squadron Brigade 'Origin']}
     founded: "2022.01"
     hq: poi_000jds
-    strength: 3500
+    strength: 5500
     commander:
       title: {zh: 武装党卫队司令, en: Commander of the Armed Protection Squadron}
       name: {zh: 兰托·安德里亚马纳利纳, en: Lanto Andriamanalina}
@@ -492,7 +503,7 @@ forces:
     founded: "2022.06"
     hq: poi_yjeze0
     garrisons: [poi_yjeze0]
-    strength: 2400
+    strength: 3000
     commander:
       title: {zh: 骷髅总队总队长, en: Inspector of the Death's Head Units}
       name: {zh: 齐里·安德里亚钦巴, en: Tsiry Andriatsimba}
@@ -534,7 +545,7 @@ forces:
     hq: poi_es9ehg
     zone: [div_3tka8x, div_6f6mv6, div_gsan5c, div_b99b3a, div_v56t9x, div_2yjhhr, div_719k5s, div_pk3nyq, div_hbcywq]
     colour: "#4A4A55"
-    strength: 2300
+    strength: 3000
     commander:
       title: {zh: 边境大队总长, en: Chief of the Border Command}
       name: {zh: 洛瓦托乔·拉扎菲塔尼马拉拉, en: Lovatojo Razafitanimalala}
@@ -573,7 +584,7 @@ forces:
     aliases: {zh: [齐马罗沃普通党卫队], en: [Tsimarovan General Protection Squadron]}
     founded: "2018.04"
     hq: poi_000jds
-    strength: 1000
+    strength: 1300
     commander:
       title: {zh: 普通党卫队总长, en: Chief of the General Protection Squadron}
       name: {zh: 菲蒂亚哈里·拉扎芬卡西纳, en: Fitiahary Razafinkasina}
@@ -595,8 +606,8 @@ forces:
       en: The Protection Squadron's black uniform, with the number of the city standard on the left collar patch and the city's name on the cuff title; part-time members off duty wear only a black shirt and the swastika armband.
       prompt: "a black military tunic with silver runes on the collar patch and a numbered left collar patch, a black peaked cap with a silver skull badge, a red swastika armband, a city street at night behind"
     equipment:
-      zh: 五个城市旗队的轻武器、巡逻车和档案室，约一千名专职队员和七千名兼职队员。
-      en: Small arms, patrol cars and records offices for five city standards, with about a thousand full-time and seven thousand part-time members.
+      zh: 五个城市旗队的轻武器、巡逻车和档案室，约 {{force.strength}} 名专职队员和七千名兼职队员。
+      en: Small arms, patrol cars and records offices for five city standards, with about {{force.strength}} full-time and seven thousand part-time members.
     notes:
       zh: "普通党卫队是党卫队在五座城市的地方组织，分为首都、[[div_s0cxrv]]港、[[div_vqr33a]]、[[div_2xgnjq]]和[[div_fv1vhe]]五个旗队，每个旗队的政治负责人由当地的市行政长官兼任。专职队员负责街区的监视、党的集会警卫和协助秘密国家警察抓人，兼职队员是白天在工厂和机关上班、晚上穿上黑衫值勤的一等公民。现任全国领袖[[per_xw3dr5]]和内政部长[[per_4kmg3x]]都当过城市旗队的旗队长。"
       en: "The General Protection Squadron is the Squadron's local organisation in the five cities, in five standards: the capital, the port of [[div_s0cxrv]], [[div_vqr33a]], [[div_2xgnjq]] and [[div_fv1vhe]], each with the city's administrator as its political head. Its full-time members watch the neighbourhoods, guard Party rallies and help the Secret State Police make arrests; its part-time members are first-grade citizens who work in factories and offices by day and put on the black shirt for duty at night. Both the present National Leader, [[per_xw3dr5]], and the Minister of the Interior, [[per_4kmg3x]], once commanded city standards."
@@ -604,6 +615,7 @@ forces:
   - id: mil_c2qwqn
     precedence: 70
     state: div_rbcxzz
+    regular: false
     type: militia
     arms: [stormtroops]
     names: {zh: 冲锋队, en: Storm Detachment, art-x-ranova: "Andian-tafika Mpanafika"}
@@ -640,9 +652,10 @@ forces:
       - {zh: 突击队中队长, en: Sturmführer}
       - {zh: 突击队大队长, en: Sturmbannführer}
       - {zh: 旗队长, en: Standartenführer}
-      - {zh: 旅队长, en: Brigadeführer}
-      - {zh: 地区总队长, en: Gruppenführer}
-      - {zh: 全国总指挥, en: Obergruppenführer}
+      - {zh: 旅队长, en: Brigadeführer, grade: major_general}
+      - {zh: 地区总队长, en: Gruppenführer, grade: lieutenant_general}
+      - {zh: 全国总指挥, en: Obergruppenführer, grade: general}
+      - {zh: 冲锋队参谋长, en: Stabschef der SA, grade: army_general}
     uniform:
       zh: 褐色衬衫、褐色领带和褐色马裤，褐色平顶军帽，左臂红底白圆盘黑色卐字臂章，腰间武装带；定居者村的队员下地时只把臂章套在工作服上。
       en: A brown shirt with a brown tie and brown breeches, a brown kepi, a red armband with a black swastika on a white disc on the left arm and a Sam Browne belt; in the settler villages members working the fields wear just the armband over their work clothes.
@@ -651,8 +664,8 @@ forces:
       zh: 步枪、轻机枪和迫击炮，各定居者村的武器库和瞭望塔，皮卡和马匹；战时编成二十多个守备营，归国防军指挥。
       en: Rifles, light machine guns and mortars, the armouries and watchtowers of the settler villages, pickups and horses; in war it forms more than twenty garrison battalions under the Defence Force.
     notes:
-      zh: "冲锋队是[[pty_c0mwhz]]的褐衫民兵，2013 年随国社党成立，组织、制服和军阶照搬纳粹德国的冲锋队。建国后它的主力变成定居者村：南方战争以来在被占牧区和西南边境建起的一百多座定居者村里，十六至六十岁的男子一律编入冲锋队，平时种地放牧，轮流在村口的瞭望塔值勤，战时编成守备营。冲锋队的首长按纳粹德国的叫法称参谋长，现任参谋长[[per_7ww78h]]本人就是定居者村的村领导人，总部设在国社党总部褐宫。人权组织记录了冲锋队在定居者村周边驱赶和袭击原住民牧民的大量案例。"
-      en: "The Storm Detachment is the brown-shirted militia of the [[pty_c0mwhz]], founded with the Party in 2013, with the organisation, uniform and grades of Nazi Germany's SA. Since the founding of the state its mainstay has been the settler villages: in the hundred-odd villages built in the occupied grazing lands and along the south-western border since the Southern War, every man from sixteen to sixty belongs to it, farming and herding in peacetime, taking turns in the watchtower at the village gate and forming garrison battalions in war. Its head is called the Chief of Staff, as in Nazi Germany; the present holder, [[per_7ww78h]], is himself the leader of a settler village, and its headquarters is in the Party's Brown House. Human rights groups have documented many cases of the Detachment driving off and attacking Indigenous herders around the settler villages."
+      zh: "冲锋队是[[pty_c0mwhz]]的褐衫民兵，2013 年随国社党成立，组织、制服和军阶照搬纳粹德国的冲锋队。建国后它的主力变成定居者村：南方战争以来在被占牧区和西南边境建起的一百多座定居者村里，十六至六十岁的男子一律编入冲锋队，平时种地放牧，轮流在村口的瞭望塔值勤，战时编成守备营。冲锋队的首长按纳粹德国的叫法称参谋长，2049 年起它的最高一级军衔也叫冲锋队参谋长，现任参谋长[[per_7ww78h]]本人就是定居者村的村领导人，总部设在国社党总部褐宫。人权组织记录了冲锋队在定居者村周边驱赶和袭击原住民牧民的大量案例。"
+      en: "The Storm Detachment is the brown-shirted militia of the [[pty_c0mwhz]], founded with the Party in 2013, with the organisation, uniform and grades of Nazi Germany's SA. Since the founding of the state its mainstay has been the settler villages: in the hundred-odd villages built in the occupied grazing lands and along the south-western border since the Southern War, every man from sixteen to sixty belongs to it, farming and herding in peacetime, taking turns in the watchtower at the village gate and forming garrison battalions in war. Its head is called the Chief of Staff, as in Nazi Germany, and since 2049 its highest grade bears the same name, Stabschef der SA; the present holder, [[per_7ww78h]], is himself the leader of a settler village, and its headquarters is in the Party's Brown House. Human rights groups have documented many cases of the Detachment driving off and attacking Indigenous herders around the settler villages."
 
   - id: mil_q7gndv
     precedence: 71
@@ -741,7 +754,7 @@ forces:
     zone: [div_1tw78h, div_yk7kt5, div_3yng03]
     colour: "#A39B6B"
     garrisons: [poi_zz41xn, poi_4hemgq]
-    strength: 2600
+    strength: 5200
     commander:
       title: {zh: 首都警备司令（兼第 1 步兵旅旅长）, en: Commander of the Capital Garrison (and of the 1st Infantry Brigade)}
       name: {zh: 哈辛博拉·维科, en: Hasimbola Viko}
@@ -774,7 +787,7 @@ forces:
     zone: [div_4twxc8]
     colour: "#3F5F7F"
     garrisons: [poi_4dphx6, poi_1nb17n, poi_7z2k7s]
-    strength: 1700
+    strength: 3000
     commander:
       title: {zh: 基地司令, en: Commander of the Base}
       name: {zh: 尼林加里·拉瓦里托基, en: Niringary Ravaritoky}
@@ -808,7 +821,7 @@ forces:
     zone: [div_719k5s, div_m52kpf]
     colour: "#B08A5C"
     garrisons: [poi_es9ehg]
-    strength: 2600
+    strength: 4300
     commander:
       title: {zh: 旅长, en: Brigade Commander}
       name: {zh: 哈里佐·拉韦洛洛瓦, en: Harizo Ravelolova}
@@ -843,7 +856,7 @@ forces:
     zone: [div_chw69z, div_v56t9x]
     colour: "#7E9160"
     garrisons: [poi_gq5rd8, poi_w3wkes]
-    strength: 2400
+    strength: 4300
     commander:
       title: {zh: 旅长, en: Brigade Commander}
       name: {zh: 奥尼里沃·安德里安贾沃纳, en: Onirivo Andrianjavona}
@@ -875,7 +888,7 @@ forces:
     hq_in: div_hbcywq
     zone: [div_hbcywq]
     colour: "#9A5B47"
-    strength: 1500
+    strength: 3400
     commander:
       title: {zh: 地段司令, en: Sector Commander}
       name: {zh: 哈辛贾卡·洛瓦哈贾马里纳, en: Hasinjaka Lovahajamarina}
@@ -905,7 +918,7 @@ forces:
     zone: [div_pk3nyq]
     colour: "#5E3A2E"
     garrisons: [poi_6xd069]
-    strength: 1800
+    strength: 3900
     commander:
       title: {zh: 地段司令, en: Sector Commander}
       name: {zh: 拉哈特里扎拉·拉拉凯塔, en: Lahatrizara Raraketa}
@@ -934,7 +947,7 @@ forces:
     hq_in: div_6f6mv6
     zone: [div_6f6mv6, div_gsan5c]
     colour: "#2E2E38"
-    strength: 700
+    strength: 910
     commander:
       title: {zh: 区队长, en: District Leader}
       name: {zh: 西特拉卡·瓦特拉瓦维, en: Sitraka Vatravavy}
@@ -966,7 +979,7 @@ forces:
     hq_in: div_719k5s
     zone: [div_719k5s]
     colour: "#6A5F70"
-    strength: 400
+    strength: 520
     commander:
       title: {zh: 区队长, en: District Leader}
       name: {zh: 菲蒂亚哈里·塔欣齐拉维纳, en: Fitiahary Tahintsilavina}
@@ -1000,7 +1013,7 @@ forces:
     zone: [div_932fbs]
     colour: "#6C7F94"
     garrisons: [poi_v7a0cj, poi_3wv73j, poi_z6aq5d]
-    strength: 1700
+    strength: 4400
     commander:
       title: {zh: 联队长, en: Wing Commander}
       name: {zh: 菲托乔·博塔沃拉, en: Fitojo Botavola}

@@ -1,8 +1,8 @@
 # Armed forces (M229): Sultanate of Nusira (div_38z2mg). A rich island sultanate of 900,000 with 9,000 regulars: the
 # Sultan of Nusira's Armed Forces (Royal Army of one infantry brigade, a Royal Navy of patrol ships, a Royal Air Force
 # of helicopters and one fighter squadron) and the Sultan's Royal Guard, which answers to the Sultan alone. Both are
-# listed on the state's card. The Sultan is Supreme Commander; the Chief of the General Staff is the only serving
-# major-general (the Crown Prince holds the same rank). Ranks are British in pattern with their Arabic names, as in
+# listed on the state's card. The Sultan is Supreme Commander; the Chief of the General Staff is the only
+# lieutenant-general (M324; the Crown Prince is a major-general). Ranks are British in pattern with their Arabic names, as in
 # the Gulf monarchies; the Navy and the Air Force have their own. Founded 2017 from the United Republic's Islands
 # Garrison Battalion and coastal patrol craft. Honours: pomp high (DECISIONS 2026-12-18), so titles and unit
 # citations are many. Women citizens may volunteer; they serve in the Guard's women's section and in support posts.
@@ -10,6 +10,7 @@ forces:
   - id: mil_wry76w
     precedence: 10
     state: div_38z2mg
+    regular: true
     type: armed_forces
     names: {zh: 努西拉王家武装部队, en: "Sultan of Nusira's Armed Forces", art-x-kasiri: "Majeshi ya Sultani wa Nusira"}
     aliases: {zh: [王家武装部队, 努西拉王家武装部队总参谋部], en: [Royal Armed Forces of Nusira, "Sultan's Armed Forces"]}
@@ -48,9 +49,10 @@ forces:
       - {zh: 少校, en: "Major (Raid)"}
       - {zh: 中校, en: "Lieutenant-Colonel (Muqaddam)"}
       - {zh: 上校, en: "Colonel (Aqid)"}
-      - {zh: 准将, en: "Brigadier (Amid)"}
-      - {zh: 少将, en: "Major-General (Liwa)"}
-      - {zh: "上将（只授予苏丹本人，荣誉军衔）", en: "General (Fariq Awwal; held by the Sultan alone, honorary)"}
+      - {zh: "准将", en: "Brigadier (Amid)", grade: brigadier}
+      - {zh: "少将", en: "Major-General (Liwa)", grade: major_general}
+      - {zh: "中将", en: "Lieutenant-General (Fariq)", grade: lieutenant_general}
+      - {zh: "上将（只授予苏丹本人，荣誉军衔）", en: "General (Fariq Awwal; held by the Sultan alone, honorary)", grade: general}
     enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
     uniform:
       zh: 沙黄色英式常服，金色肩章，左胸两排勋表；礼服是白色立领上衣配紫红金三色腰带，腰间插一柄银柄卡西里短剑，头上缠印有王家格纹的羊毛头巾。帽徽是金色王徽：两把交叉的弯刀托着一柄短剑，上面是六个锯齿的冠。
@@ -60,7 +62,7 @@ forces:
       zh: 一个步兵旅的轮式装甲车和牵引榴弹炮，四艘巡逻舰和十几艘巡逻艇，一个战斗机中队、一个运输直升机中队，努西拉雷达站；许多舰艇、飞机和雷达由外国合同技术人员维护。
       en: Wheeled armoured vehicles and towed howitzers for one infantry brigade, four patrol ships and a dozen patrol boats, a fighter squadron and a transport helicopter squadron, and the Nusira radar station; many of the ships, aircraft and radars are kept running by foreign contract technicians.
     notes:
-      zh: "王家武装部队是 2017 年苏丹宣布恢复主权后用联合共和国群岛守备营的大部和留在群岛的海岸巡逻艇改编而成的，建军谕令由当时的王储、今天的苏丹[[per_48rqhy]]签署。苏丹是最高统帅，国防部大臣和总参谋长对他一人负责，全军只有九千人，其中七千六百人属王家武装部队，其余属苏丹御卫队。男性公民 18 至 30 岁服 12 个月国民役，女性可以志愿参加，外籍劳工不得入伍；装备昂贵，许多军官和技术人员却是外国合同人员。2030 至 2032 年西岸战争期间，王家武装部队向萨希利亚派出军事援助团，这是它唯一的一次海外行动。总参谋部和皇家陆军司令部同在首都郊外的一座院子里，每年登基纪念日在海滨大道举行阅兵。"
+      zh: "王家武装部队是 2017 年苏丹宣布恢复主权后用联合共和国群岛守备营的大部和留在群岛的海岸巡逻艇改编而成的，建军谕令由当时的王储、今天的苏丹[[per_48rqhy]]签署。苏丹是最高统帅，国防部大臣和总参谋长对他一人负责，全军只有九千人，其中 {{force.strength}} 人属王家武装部队，其余属苏丹御卫队。男性公民 18 至 30 岁服 12 个月国民役，女性可以志愿参加，外籍劳工不得入伍；装备昂贵，许多军官和技术人员却是外国合同人员。2030 至 2032 年西岸战争期间，王家武装部队向萨希利亚派出军事援助团，这是它唯一的一次海外行动。总参谋部和皇家陆军司令部同在首都郊外的一座院子里，每年登基纪念日在海滨大道举行阅兵。"
       en: "The Royal Armed Forces were formed in 2017, after the Sultan proclaimed sovereignty restored, from most of the United Republic's Islands Garrison Battalion and the coastal patrol boats left in the islands; the founding decree was signed by the then Crown Prince, today's Sultan, [[per_48rqhy]]. The Sultan is Supreme Commander, and the Minister of Defence and the Chief of the General Staff answer to him alone. The whole military numbers only nine thousand, 7,600 of them in the Royal Armed Forces and the rest in the Sultan's Royal Guard. Male citizens aged 18 to 30 serve twelve months of national service, women may volunteer and foreign workers may not enlist; the equipment is expensive, but many of the officers and technicians are foreigners on contract. In the West Coast War of 2030–2032 the forces sent a military aid mission to Sahiliya, their only operation abroad. The General Staff and the Royal Army's headquarters share a compound outside the capital, and every Accession Day the forces parade along the seafront."
 
   - id: mil_yp5gx4
@@ -168,7 +170,7 @@ forces:
       - {zh: 海军上尉, en: "Lieutenant-Commander (Naqib Bahri)"}
       - {zh: 海军中校, en: "Commander (Muqaddam Bahri)"}
       - {zh: 海军上校, en: "Captain (Aqid Bahri)"}
-      - {zh: 海军准将, en: "Commodore (Amid Bahri)"}
+      - {zh: "海军准将", en: "Commodore (Amid Bahri)", grade: brigadier}
     uniform:
       zh: 白色热带海军制服，金色肩章，白顶大檐帽上是金色锚与王徽；礼服时佩短剑、系紫红金腰带；舰上穿深蓝色作训服。
       en: A white tropical naval uniform with gold shoulder boards and a white-topped peaked cap bearing a gold anchor under the royal crest; in full dress, the dagger and the purple-red and gold sash; dark blue working dress at sea.
@@ -214,7 +216,7 @@ forces:
       - {zh: 空军少校, en: "Squadron Leader (Raid Jawwi)"}
       - {zh: 空军中校, en: "Wing Commander (Muqaddam Jawwi)"}
       - {zh: 空军上校, en: "Group Captain (Aqid Jawwi)"}
-      - {zh: 空军准将, en: "Air Commodore (Amid Jawwi)"}
+      - {zh: "空军准将", en: "Air Commodore (Amid Jawwi)", grade: brigadier}
     uniform:
       zh: 浅蓝灰色英式空军常服，胸前金色飞行徽章，大檐帽上是一对金色翅膀托着王徽；礼服时同样佩短剑、系紫红金腰带。
       en: A light blue-grey British-pattern air force service dress with gold pilot's wings on the chest and a peaked cap whose badge is a pair of gold wings beneath the royal crest; in full dress, the dagger and the purple-red and gold sash as well.
@@ -229,6 +231,7 @@ forces:
   - id: mil_v8579v
     precedence: 15
     state: div_38z2mg
+    regular: true
     type: guard
     names: {zh: 苏丹御卫队, en: "Sultan's Royal Guard", art-x-kasiri: "Walinzi wa Kifalme wa Sultani"}
     aliases: {zh: [努西拉苏丹御卫队, 苏丹御卫队司令部], en: ["Sultan's Guard", Royal Guard of Nusira]}
@@ -265,7 +268,7 @@ forces:
       - {zh: 少校, en: "Major of the Guard (Raid)"}
       - {zh: 中校, en: "Lieutenant-Colonel of the Guard (Muqaddam)"}
       - {zh: 上校, en: "Colonel of the Guard (Aqid)"}
-      - {zh: 准将, en: "Brigadier of the Guard (Amid)"}
+      - {zh: "准将", en: "Brigadier of the Guard (Amid)", grade: brigadier}
     uniform:
       zh: 礼服是白色长袍外罩紫红色短上衣，胸前斜挎银扣皮弹带，腰间系紫红金腰带、插一柄银鞘卡西里短剑，左侧挂弯刀，头缠紫红白格纹头巾，头巾尾端垂在左肩；骑兵仪仗另披紫红色斗篷。日常执勤穿沙黄色作训服，戴紫红色贝雷帽。
       en: In full dress, a white long robe under a short purple-red jacket, a leather bandolier with silver buckles across the chest, the purple-red and gold sash with a silver-sheathed Kasiri dagger, a curved sword on the left hip and a purple-red and white check turban with its tail falling over the left shoulder; the mounted escort adds a purple-red cloak. On ordinary duty, sand-khaki fatigues and a purple-red beret.

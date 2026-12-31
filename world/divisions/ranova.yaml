@@ -83,13 +83,13 @@ divisions:
       judges: 5
       law: {zh: "联合共和国宪法", en: "The Constitution of the United Republic"}
       notes: {zh: "流亡政府在安巴罗没有司法管辖权。宪法委员会由联合共和国最高法院的最后几名法官和他们推选的法学家组成，只就宪法解释和流亡政府的内部争议发表意见，没有强制力。", en: "The government in exile has no jurisdiction in Ambaro. The Constitutional Council, made up of the last judges of the United Republic's Supreme Court and jurists they co-opted, gives opinions only on the constitution and the government's own disputes, with no power to enforce them."}
+    regime: mandate
     military:
       active: 40
       reserve: 0
       strength: 1
       forces:
       - names: {zh: 拉诺瓦联合共和国礼宾卫队, en: "United Republic of Ranova Honour Guard"}
-        branches: [guard]
       service: {"zh": "无兵役；流亡政府没有武装力量，四十人的礼宾卫队从侨民和难民中志愿招募，不携带实弹", "en": "no military service; the government in exile has no armed forces, and its forty-strong honour guard is recruited from volunteers among the diaspora and refugees and carries no live rounds"}
       equipment: {zh: "安巴罗是非军事区，流亡政府没有武装力量，只有一支四十人的礼宾卫队，在升旗和国家纪念日上执勤，不携带实弹。", en: "Ambaro is demilitarised and the government in exile has no armed forces, only a forty-strong honour guard that stands at flag-raisings and national days and carries no live rounds."}
     wars:
@@ -185,15 +185,14 @@ divisions:
     bloc: bloc:covenant
     bloc_role: {zh: 盟主, en: Leader}
     recognition: 29
+    regime: electoral
     military:
       active: 85000
       reserve: 120000
       strength: 5
       forces:
       - names: {zh: 安博哈拉联邦武装部队, en: "Ambohara Federal Armed Forces"}
-        branches: [army, navy, air_force, air_defence]
       - names: {zh: 安博哈拉国民警卫队, en: "Ambohara National Guard"}
-        branches: [gendarmerie]
       service: {"zh": "18–25 岁男性义务兵役，服役 18 个月，此后在预备役服役至 45 岁；女性可志愿入伍；出于宗教良心拒服兵役者可在教会医院和学校服 24 个月替代役", "en": "18–25 years of age for compulsory military service for men, 18-month service obligation, then reserve duty to age 45; women may volunteer; conscientious objectors on religious grounds may do 24 months' alternative service in church hospitals and schools"}
       equipment: {zh: 全岛规模最大的军队：主战坦克与装甲旅、两支舰队、喷气战斗机中队和防空导弹网，装备多来自圣约同盟的伙伴国。, en: 'The largest armed forces on the island: main battle tanks and armoured brigades, two fleets, jet fighter squadrons and an air-defence missile network, mostly supplied by the League''s partners abroad.'}
       budget_gdp: 4.8
@@ -541,17 +540,15 @@ divisions:
       judges: 9
       law: {zh: "社会主义法制（成文法）", en: "Socialist legality (codified law)"}
       notes: {zh: "最高人民法院向人民代表大会负责，法官由党组织提名。涉及国家安全的案件由国家安全部移送特别法庭审理，辩护律师须经批准才能执业。", en: "The Supreme People's Court answers to the People's Congress and its judges are nominated by the party. Cases touching state security go to a special tribunal on referral from the Ministry of State Security, and defence lawyers practise only with official approval."}
+    regime: cadre
     military:
       active: 60000
       reserve: 150000
       strength: 4
       forces:
       - names: {zh: 阿瓦拉齐人民军, en: "Avaratsy People's Army"}
-        branches: [army, navy, air_force]
       - names: {zh: 阿瓦拉齐人民内卫军, en: "Avaratsy People's Internal Security Troops"}
-        branches: [gendarmerie, border_guard]
       - names: {zh: 工农赤卫队, en: "Workers' and Peasants' Red Guards"}
-        branches: [militia]
       service: {"zh": "18 岁起男性义务兵役 36 个月，女性 24 个月；退役后编入预备役，17–60 岁成年人一律编入工农赤卫队，每年参加军训", "en": "18 years of age for compulsory military service, 36-month service obligation for men and 24 months for women; afterwards reserve duty, and every adult aged 17–60 serves in the Workers' and Peasants' Red Guards with yearly training"}
       equipment: {zh: 数量庞大的炮兵和装甲部队、岸防导弹和老式战斗机，民兵体系覆盖每一个村庄和工厂。, en: 'Large artillery and armoured forces, coastal missiles and older fighters, with a militia that reaches every village and factory.'}
       budget_gdp: 6.5
@@ -788,19 +785,16 @@ divisions:
       judges: 7
       law: {zh: "社会主义法制与领袖教导", en: "Socialist legality and the Leader's teachings"}
       notes: {zh: "审判以「一心团结」思想和历代领袖的教导为准绳。政治案件不经中央裁判所，而由国家保卫部的特别审判庭不公开审理，被判刑者的家属常被一并流放到内陆劳动营。吞并法尼里后，特别审判庭在当地的旧海关楼不公开开庭，审理被列为「敌对成分」的前公社代表和民兵。", en: "Trials are guided by the One-Heart Unity doctrine and the teachings of the successive Leaders. Political cases bypass the Central Court and are heard in secret by the Ministry of State Protection's special tribunal; the families of those convicted are often banished with them to labour camps inland. Since the annexation of Faniry the special tribunal has sat behind closed doors in the town's old customs house to try former commune delegates and militia members classed as 'hostile elements'."}
+    regime: totalitarian
     military:
-      active: 30000
+      active: 39200
       reserve: 200000
       strength: 3
       forces:
       - names: {zh: 马索沃利人民军, en: "Masovoly People's Army"}
-        branches: [army, navy, air_force, air_defence]
       - names: {zh: 领袖保卫局, en: "Leader's Guard Bureau"}
-        branches: [guard]
       - names: {zh: 社会安全军, en: "Masovoly Social Security Forces"}
-        branches: [gendarmerie, border_guard]
       - names: {zh: 一心团结赤卫队, en: "One-Heart Unity Red Guards"}
-        branches: [militia]
       service: {"zh": "17 岁起男性义务兵役 3 年，女性须服 18 个月劳动服务或志愿入伍；退役后编入预备役至 50 岁，所有成年人须参加一心团结赤卫队；家庭成分「不良」者只能编入劳动部队", "en": "17 years of age for compulsory military service for men, 3-year service obligation; women do 18 months' labour service or may volunteer; reserve duty to age 50 afterwards, and every adult belongs to the One Heart Red Guards; those of 'bad' family background serve only in labour units"}
       equipment: {zh: 以步兵、火炮和地下坑道为主，海岸布满炮台，空军只有少量老式战斗机和运输机，据称拥有短程弹道导弹。, en: 'Mostly infantry, artillery and underground tunnels, with batteries along the coast, an air force of a few old fighters and transports and, reportedly, short-range ballistic missiles.'}
       budget_gdp: 18.0
@@ -991,17 +985,16 @@ divisions:
       judges: 7
       law: {zh: "领袖法令与民族法典", en: "The Leader's decrees and the National Code"}
       notes: {zh: "法官须是国家社会主义工人党成员，法院按「民族利益」原则审判，可以不经正当程序判处「危害民族罪」。原住民和卡西里人在法庭上的证词效力低于「定居者后裔」，人权组织把这一制度列为种族隔离。", en: "Judges must belong to the National Socialist Tsimarovan Workers' Party; the court judges by the 'national interest' and may convict of 'crimes against the nation' without due process. The testimony of indigenous and Kasiri people counts for less than that of the 'settlers' descendants', a system human rights organisations describe as apartheid."}
+    regime: totalitarian
     military:
-      active: 55000
+      rank_inflation: {zh: "2049 年 11 月帝国元首下令改行新的将官军衔并普遍提衔：国防军取消准将，旧衔一律换成新衔；军衔比这样的兵力通常有的高出一截，有两名元帅级军官，其上还有专为国防军总司令一人设的大元帅。", en: "In November 2049 the Reich Leader decreed new general officers' ranks and a general promotion: the Defence Force dropped the rank of brigadier and every old rank was exchanged for a new one; its ranks stand higher than a force of this strength usually has, with two officers of marshal's grade and above them a Reichsmarschall, a rank created for the Commander-in-Chief alone."}
+      active: 95000
       reserve: 90000
       strength: 4
       forces:
       - names: {zh: 齐马罗沃帝国国防军, en: "Reich Defence Force of Tsimarovo"}
-        branches: [army, navy, air_force]
       - names: {zh: 齐马罗沃党卫队, en: "Tsimarovo Protection Squadron"}
-        branches: [gendarmerie, border_guard]
       - names: {zh: 冲锋队, en: "Storm Detachment"}
-        branches: [militia]
       service: {"zh": "18–25 岁一等和二等公民男性义务兵役 24 个月，军官只从一等公民中选拔；原住民和卡西里人不得服兵役，须服两年「劳动服务」；定居者村 16–60 岁男子编入冲锋队，帝国青年团成员 14 岁起接受军训", "en": "18–25 years of age for compulsory military service for first- and second-grade citizen men, 24-month service obligation, with officers drawn only from first-grade citizens; indigenous and Kasiri people are barred from the forces and must do two years' 'labour service'; men aged 16–60 in settler villages serve in the Storm Detachment, and Reich Youth members train from age 14"}
       equipment: {zh: 一个装甲旅、自行火炮和国产军用卡车，空军有少量攻击机，党卫队负责内部镇压、集中营和边境。, en: 'An armoured brigade, self-propelled guns and home-built military lorries, a few attack aircraft, and a Protection Squadron for internal repression, the camps and the borders.'}
       budget_gdp: 7.0
@@ -1213,13 +1206,13 @@ divisions:
       none: {zh: "不设立法机关：运动首领的命令即是法令，先锋议会只在首领召集时开会。", en: "No legislature: the leader's orders are law, and the Vanguard Council meets only when he calls it."}
     judiciary:
       none: {zh: "不设法院：纠纷和「违纪」由武装支队就地处置，没有成文法，也没有辩护和上诉。", en: "No courts: disputes and 'breaches of discipline' are dealt with on the spot by the armed detachments, with no written law, defence or appeal."}
+    regime: totalitarian
     military:
       active: 3000
       reserve: 2000
       strength: 2
       forces:
       - names: {zh: 新秩序先锋支队, en: "New Order Vanguard Detachments"}
-        branches: [paramilitary, navy]
       service: {"zh": "无成文兵役法；运动成员须加入先锋支队，城内青年男性常被征召到巡逻队和检查站执勤，另从海外招募外国志愿者", "en": "no written conscription law; members of the movement must join the Vanguard Detachments, young men in the city are often called up for patrols and checkpoints, and foreign volunteers are recruited abroad"}
       equipment: {zh: 轻步兵、改装皮卡、无人机和走私来的轻武器，外国志愿者在旧兵营受训。, en: 'Light infantry, technicals, drones and smuggled small arms; foreign volunteers train in the old barracks.'}
     wars:
@@ -1336,7 +1329,7 @@ divisions:
       - {zh: "矿业与能源部", en: "Ministry of Mines and Energy"}
       - {zh: "公共工程部", en: "Ministry of Public Works"}
       - {zh: "卫生与教育部", en: "Ministry of Health and Education"}
-      notes: {zh: "总理和各部部长由国家拯救委员会任命，总理是一名退役陆军中将。国防、内政和矿业等要害部门由现役将领掌管，其余部门交给技术官僚。政府自称「过渡」，但还政于民的时间表已多次推迟。", en: "The prime minister, a retired army lieutenant-general, and the ministers are appointed by the National Salvation Committee. Serving generals run the key ministries of defence, the interior and mines; technocrats run the rest. The government calls itself transitional, but its timetable for a return to civilian rule has been put back again and again."}
+      notes: {zh: "总理和各部部长由国家拯救委员会任命，总理是一名退役后又由委员会列回现役的陆军上将。国防、内政和矿业等要害部门由现役将领掌管，其余部门交给技术官僚。政府自称「过渡」，但还政于民的时间表已多次推迟。", en: "The prime minister, an army general restored to the active list by the committee, and the ministers are appointed by the National Salvation Committee. Serving generals run the key ministries of defence, the interior and mines; technocrats run the rest. The government calls itself transitional, but its timetable for a return to civilian rule has been put back again and again."}
     legislature:
       names: {zh: 国家拯救委员会, en: National Salvation Committee}
       seats: 21
@@ -1359,15 +1352,15 @@ divisions:
       judges: 7
       law: {zh: "大陆法传统，紧急状态法令优先", en: "Civil-law tradition, with emergency decrees taking precedence"}
       notes: {zh: "紧急状态下，涉及安全和「破坏国家团结」的案件一律移交特别军事法庭，最高法院无权审查国家拯救委员会的法令。普通民事案件仍按旧共和国的法典审理。", en: "Under the state of emergency, every case touching security or 'undermining national unity' goes to a special military tribunal, and the Supreme Court may not review the Committee's decrees. Ordinary civil cases are still tried under the old republic's codes."}
+    regime: authoritarian
     military:
+      rank_inflation: {zh: "军衔一再膨胀：现任委员会自 2046 年起每逢国家拯救日成批晋升军官，两万多人的军队和宪兵有五十来位将官，委员会主席三年里由少将升到陆军大将。", en: "Ranks have swollen: since 2046 the present committee has promoted officers in batches every National Salvation Day, forces and a gendarmerie of some twenty-five thousand have about fifty general officers, and the chairman went from major general to General of the Army in three years."}
       active: 25000
       reserve: 10000
       strength: 3
       forces:
       - names: {zh: 梅纳瓦利武装部队, en: "Menavaly Armed Forces"}
-        branches: [army, air_force]
       - names: {zh: 梅纳瓦利国家宪兵, en: "Menavaly National Gendarmerie"}
-        branches: [gendarmerie]
       service: {"zh": "18 岁起男性义务兵役 24 个月，但执行不严，多数士兵为志愿入伍；17 岁经家长同意可入伍；女性可志愿加入国家宪兵", "en": "18 years of age for compulsory military service for men, 24-month service obligation, loosely enforced, as most soldiers volunteer; enlistment from 17 with parental consent; women may volunteer for the National Gendarmerie"}
       equipment: {zh: 轻型装甲车、武装直升机和一个攻击机中队，阿纳拉空军基地是全国最重要的军事设施。, en: 'Light armoured vehicles, helicopter gunships and one ground-attack squadron; Anala air base is the country''s most important military installation.'}
       budget_gdp: 5.5
@@ -1504,15 +1497,14 @@ divisions:
     bloc: bloc:covenant
     bloc_role: {zh: 成员, en: Member}
     recognition: 31
+    regime: electoral
     military:
       active: 30000
       reserve: 40000
       strength: 3
       forces:
       - names: {zh: 萨希利亚伊斯兰共和国武装部队, en: "Armed Forces of the Islamic Republic of Sahiliya"}
-        branches: [army, navy, air_force]
       - names: {zh: 萨希利亚海岸与边境警卫队, en: "Sahiliya Coast and Border Guard"}
-        branches: [coast_guard, border_guard]
       service: {"zh": "18–30 岁男女志愿服役，服役期 3 年；无义务兵役，战时北部各省可征召预备役", "en": "18–30 years of age for voluntary military service for men and women, 3-year service obligation; no conscription, though reservists in the northern provinces may be called up in wartime"}
       equipment: {zh: 机械化步兵旅、巡逻舰和一个战斗机中队，北部山口和边境沿线修有据点。, en: 'Mechanised infantry brigades, patrol ships and one fighter squadron, with strongpoints along the northern passes and the border.'}
       budget_gdp: 3.5
@@ -1736,15 +1728,14 @@ divisions:
       judges: 5
       law: {zh: "武装组织对教法的极端解释", en: "The armed group's extremist reading of religious law"}
       notes: {zh: "法庭由武装组织任命的宗教人士组成，判决不经上诉即执行。联合国和人权组织记录了大量即决处决、肉刑和对妇女的强迫婚姻，萨希利亚的宗教学者委员会宣布这些法庭的判决在教法上无效。", en: "The courts are made up of clerics appointed by the armed group, and their sentences are carried out without appeal. The United Nations and human rights organisations have documented many summary executions, corporal punishments and forced marriages of women; Sahiliya's Council of Religious Scholars has declared the courts' rulings void in religious law."}
+    regime: sacred
     military:
       active: 6000
       reserve: 0
       strength: 2
       forces:
       - names: {zh: 贾巴利亚圣战者, en: "Jabaliya Mujahideen"}
-        branches: [paramilitary, navy]
       - names: {zh: 劝善惩恶队, en: "Hisbah Religious Police"}
-        branches: [police]
       service: {"zh": "无成文兵役法；武装组织在控制区村庄招募和强征男性，人权组织记录到其中有未成年人；女性不得参战", "en": "no written conscription law; the armed group recruits and press-gangs men in the villages it holds, and human rights organisations have recorded minors among them; women may not fight"}
       equipment: {zh: 轻武器、迫击炮、简易爆炸装置和走私快艇，靠山区地形和走私网络维持。, en: 'Small arms, mortars, improvised explosives and smugglers'' speedboats, sustained by the mountain terrain and smuggling networks.'}
     wars:
@@ -1905,13 +1896,13 @@ divisions:
       judges: 9
       law: {zh: "原住民习惯法", en: "Indigenous customary law"}
       notes: {zh: "普通纠纷先在村中由长老调解，长老法庭只审理跨氏族的案件，九名法官每个氏族一名。判罚以赔偿牛只和恢复关系为主，邦联不设监狱，屡犯者可被逐出氏族。", en: "Ordinary disputes are first mediated by village elders; the Court of Elders, one judge from each of the nine clans, hears only cases between clans. Its penalties are mostly compensation in cattle and the mending of relations; the confederacy has no prisons, and repeat offenders may be cast out of their clan."}
+    regime: communal
     military:
       active: 4000
       reserve: 12000
       strength: 1
       forces:
       - names: {zh: 阿拉齐纳氏族自卫队, en: "Alatsina Clan Defence Force"}
-        branches: [militia]
       service: {"zh": "无义务兵役；各氏族 18 岁以上的男女自愿加入氏族自卫队，战时牧民应召组成预备队", "en": "no conscription; men and women of every clan aged 18 and over may volunteer for the Clan Defence Force, and herders answer the call as a reserve in wartime"}
       equipment: {zh: 轻武器和摩托车巡逻队，依靠熟悉地形和牧民的情报网络防御。, en: 'Small arms and motorcycle patrols, relying on knowledge of the land and the herders'' intelligence network.'}
     wars:
@@ -2106,13 +2097,13 @@ divisions:
       judges: 5
       law: {zh: "公社公约与协商调解", en: "The communes' compacts and mediation"}
       notes: {zh: "联合会不设职业法官和监狱。纠纷由公社全体大会抽签产生的五人调解庭处理，以赔偿和和解为主，最严重的处罚是把当事人逐出公社；跨公社的纠纷由双方各出两人、再抽签一人组成调解庭。", en: "The federation has no professional judges and no prisons. Disputes go to five-member panels drawn by lot by the commune's general assembly, which seek compensation and reconciliation; the heaviest penalty is expulsion from the commune. For disputes between communes, each side names two members and a fifth is drawn by lot."}
+    regime: communal
     military:
       active: 2000
       reserve: 15000
       strength: 1
       forces:
       - names: {zh: 伊瓦洛人民民兵, en: "Ivalo People's Militia"}
-        branches: [militia]
       service: {"zh": "无义务兵役；人民民兵完全自愿参加，成年公社成员可报名受训，指挥员由民兵选举产生并可随时召回", "en": "no compulsory military service; the People's Militia is wholly voluntary, any adult member of a commune may sign up for training, and its commanders are elected by the militia and may be recalled at any time"}
       equipment: {zh: 自愿参加的民兵，轻武器和少量迫击炮，指挥员由民兵选举产生。, en: A volunteer militia with small arms and a few mortars; its commanders are elected by the militia.}
     wars:
@@ -2376,15 +2367,14 @@ divisions:
       judges: 3
       law: {zh: "黎明教经典与先知启示", en: "The scriptures of the Dawn and the Prophet's revelations"}
       notes: {zh: "审判庭兼管宗教和世俗案件，由三名使徒组成。「背教」和「质疑先知」被视为最重的罪行，判处没收财产并逐出圣城；离开黎明国的前信徒讲述了强迫劳动和隔离家庭的做法。", en: "The tribunal of three apostles hears both religious and worldly cases. 'Apostasy' and 'doubting the Prophet' are the gravest offences, punished by forfeiture and expulsion from the Holy City; former believers who left the Realm have described forced labour and the separation of families."}
+    regime: sacred
     military:
       active: 800
       reserve: 0
       strength: 1
       forces:
       - names: {zh: 黎明圣殿护卫队, en: "Temple Guard of the Dawn"}
-        branches: [guard]
       - names: {zh: 黎明守望队, en: "Watch of the Dawn"}
-        branches: [police]
       service: {"zh": "无成文兵役法；圣殿护卫队员由十二使徒长老会从成年男性信徒中挑选，信徒不得拒绝", "en": "no written conscription law; Temple Guards are chosen by the Council of Twelve Apostles from adult male believers, who may not refuse"}
       equipment: {zh: 只有一支装备轻武器的护卫队，守卫圣城和黎明塔。, en: Only a lightly armed guard that protects the holy city and the Tower of the Dawn.}
     wars: []
@@ -2515,17 +2505,15 @@ divisions:
       judges: 7
       law: {zh: "大陆法传统", en: "Civil-law tradition"}
       notes: {zh: "法官由总统提名、国会批准。三十多年来涉及卡特尔的重大案件大多以撤诉或无罪告终，多名坚持审理的法官遇害或流亡，国际组织对安博维司法独立的评价很低。", en: "Judges are nominated by the president and confirmed by Congress. Over thirty-odd years most major cases against the cartel have ended in withdrawal or acquittal, several judges who pressed on have been killed or driven abroad, and international bodies rate Ambovy's judicial independence very poorly."}
+    regime: authoritarian
     military:
       active: 5000
       reserve: 3000
       strength: 2
       forces:
       - names: {zh: 安博维国民军, en: "Ambovy National Army"}
-        branches: [army]
       - names: {zh: 安博维总统卫队, en: "Ambovy Presidential Guard"}
-        branches: [guard]
       - names: {zh: 三家族护卫队, en: "Three Families' Guards"}
-        branches: [private_military]
       service: {"zh": "18–24 岁男性名义上须服 12 个月兵役，实际很少征召，富裕家庭可缴费免役；三家族护卫队从棚户区招募青年，据报道包括 16 岁以下的少年", "en": "18–24 years of age for nominally compulsory military service for men, 12-month obligation, rarely enforced, and wealthy families may buy exemption; the Three Families' Guards recruit young men from the shanty towns, reportedly including boys under 16"}
       equipment: {zh: 小规模的国民军之外，卡特尔拥有装备精良的私人武装和多架轻型飞机。, en: 'Besides a small national army, the cartel keeps well-equipped private militias and a number of light aircraft.'}
     wars:
@@ -2686,15 +2674,14 @@ divisions:
       judges: 5
       law: {zh: "革命纪律与《解放区土地法》", en: "Revolutionary discipline and the Land Law of the Liberated Zone"}
       notes: {zh: "人民法庭在村庄里公开审判「地主」「叛徒」和刑事案件，判决常在群众大会上宣布。人权组织记录了大量未经正当程序的处决和强迫「改造」，被告没有辩护律师。", en: "The People's Tribunals try 'landlords', 'traitors' and criminal cases in public in the villages, often announcing sentences at mass meetings. Human rights organisations have documented many executions without due process and forced 're-education'; the accused have no defence counsel."}
+    regime: communal
     military:
       active: 5000
       reserve: 0
       strength: 2
       forces:
       - names: {zh: 拉诺瓦人民解放军, en: "Ranova People's Liberation Army"}
-        branches: [paramilitary]
       - names: {zh: 解放区民兵, en: "Liberated Zone Militia"}
-        branches: [militia]
       service: {"zh": "无成文兵役法；游击队在控制区强征青少年，人权组织记录了大量儿童兵；成年村民须参加民兵", "en": "no written conscription law; the guerrillas forcibly conscript teenagers in the zone they hold, and human rights organisations have documented widespread use of child soldiers; adult villagers must serve in the militia"}
       equipment: {zh: 轻武器、地雷和缴获的迫击炮，以山洞、密林和农民网络为依托。, en: 'Small arms, landmines and captured mortars, relying on caves, dense forest and peasant networks.'}
     wars:
@@ -2876,15 +2863,14 @@ divisions:
       judges: 6
       law: {zh: "成文法与佛教戒律传统", en: "Codified law and the Buddhist precepts"}
       notes: {zh: "国王是司法的最终来源，可以赦免和减刑，每年佛诞节都会大赦一批轻罪犯人。寺院内部的纠纷由僧团自行裁决，不进入世俗法院。", en: "The King is the ultimate source of justice and may pardon or commute; every year on the Buddha's birthday a batch of minor offenders is amnestied. Disputes within the monasteries are settled by the Sangha and never come before the secular courts."}
+    regime: court
     military:
       active: 4000
       reserve: 3000
       strength: 1
       forces:
       - names: {zh: 洛哈瓦托皇家陆军, en: "Royal Lohavato Army"}
-        branches: [army]
       - names: {zh: 洛哈瓦托王室卫队, en: "Royal Lohavato Guard"}
-        branches: [guard]
       service: {"zh": "18–24 岁男女志愿加入皇家陆军，服役 3 年后转入预备役；无义务兵役", "en": "18–24 years of age for voluntary military service for men and women in the Royal Army, 3 years' service followed by the reserve; no conscription"}
       equipment: {zh: 一支小型步兵部队和王室卫队，国防主要依靠圣约同盟的保护。, en: A small infantry force and the Royal Guard; defence relies mainly on the Covenant League's protection.}
     wars: []
@@ -3017,15 +3003,14 @@ divisions:
     bloc: bloc:secular
     bloc_role: {zh: 成员, en: Member}
     recognition: 31
+    regime: electoral
     military:
       active: 12000
       reserve: 8000
       strength: 2
       forces:
       - names: {zh: 贝洛瓦国防军, en: "Belova Defence Force"}
-        branches: [army, air_force, special_forces]
       - names: {zh: 贝洛瓦海岸警卫队, en: "Belova Coast Guard"}
-        branches: [coast_guard]
       service: {"zh": "18–30 岁公民可志愿服役，服役期 3 年；无义务兵役", "en": "18–30 years of age for voluntary military service, 3-year service obligation; no conscription"}
       equipment: {zh: 规模不大但装备先进：无人机、巡逻艇、直升机和防空系统，部分由外国承包商维护。, en: 'Small but well equipped: drones, patrol boats, helicopters and air defences, some maintained by foreign contractors.'}
       budget_gdp: 2.2
@@ -3204,15 +3189,14 @@ divisions:
       judges: 7
       law: {zh: "伊斯兰教法与苏丹谕令", en: "Sharia and the Sultan's decrees"}
       notes: {zh: "民事和家庭案件按教法审理，商业和油气合同案件由单独的商事法庭按成文法审理，外国公司可以选择国际仲裁。苏丹拥有最终裁决和赦免权。", en: "Civil and family cases are tried under sharia; commercial and oil-and-gas contract cases go to a separate commercial court under codified law, and foreign companies may choose international arbitration. The Sultan has the final word and the power of pardon."}
+    regime: court
     military:
       active: 9000
       reserve: 3000
       strength: 2
       forces:
       - names: {zh: 努西拉王家武装部队, en: "Sultan of Nusira's Armed Forces"}
-        branches: [army, navy, air_force]
       - names: {zh: 苏丹御卫队, en: "Sultan's Royal Guard"}
-        branches: [guard]
       service: {"zh": "18–30 岁男性公民服 12 个月国民役，女性公民可志愿参加；外籍劳工不得入伍", "en": "18–30 years of age for 12 months' compulsory national service for male citizens; women citizens may volunteer; foreign workers may not enlist"}
       equipment: {zh: 装备昂贵：巡逻舰、直升机和一个战斗机中队，许多军官和技术人员是外国合同人员。, en: 'Expensive equipment: patrol ships, helicopters and a fighter squadron, with many officers and technicians on foreign contracts.'}
       budget_gdp: 5.0
@@ -3366,15 +3350,14 @@ divisions:
     bloc: bloc:covenant
     bloc_role: {zh: 成员, en: Member}
     recognition: 35
+    regime: electoral
     military:
       active: 5000
       reserve: 4000
       strength: 2
       forces:
       - names: {zh: 米拉卡皇家武装部队, en: "Royal Miraka Armed Forces"}
-        branches: [army, navy, guard]
       - names: {zh: 米拉卡海岸警卫队, en: "Miraka Coast Guard"}
-        branches: [coast_guard]
       service: {"zh": "18 岁起志愿服役，无义务兵役；退役人员转入预备役", "en": "18 years of age for voluntary military service; no conscription; former regulars pass into the reserve"}
       equipment: {zh: 以海军和海岸警卫队为主，巡逻舰负责搜救海上难民和打击走私。, en: Mainly navy and coast guard; patrol ships rescue refugees at sea and fight smuggling.}
       budget_gdp: 1.8
@@ -3534,13 +3517,13 @@ divisions:
       judges: 6
       law: {zh: "大陆法（民法典传统）", en: "Civil law (in the code tradition)"}
       notes: {zh: "司法权以大公的名义行使，法官多从邻近岛国聘任。公国的商事法庭审理迅速、程序保密，许多外国公司的合同选择萨拉卡法律；反洗钱组织则批评银行保密制度妨碍了跨境调查。", en: "Justice is done in the Prince's name, and many judges are engaged from neighbouring island states. The commercial court is quick and confidential, so many foreign companies choose Saraka law for their contracts, while anti-money-laundering bodies complain that bank secrecy obstructs cross-border investigations."}
+    regime: mercantile
     military:
       active: 250
       reserve: 0
       strength: 1
       forces:
       - names: {zh: 大公宪兵队, en: "Prince's Carabiniers"}
-        branches: [guard, gendarmerie]
       service: {"zh": "无武装部队，无义务兵役；大公宪兵队招募 21 岁以上志愿者，国防由条约委托给外国", "en": "no armed forces and no conscription; the Prince's Carabiniers recruit volunteers aged 21 and over, and defence is entrusted to foreign powers by treaty"}
       equipment: {zh: 只有一支礼仪和治安用的宪兵队，国防由条约委托给外国。, en: Only a ceremonial and police corps of carabiniers; defence is entrusted to foreign powers by treaty.}
     wars: []
@@ -3681,13 +3664,13 @@ divisions:
       judges: 3
       law: {zh: "雇佣合同与公司章程", en: "Employment contracts and the company's articles"}
       notes: {zh: "特许领不设公共法院，一切纠纷按雇佣合同提交公司仲裁庭，仲裁员由董事会聘任。严重违规者被解约并驱逐出岛，刑事案件按与客户国家签订的协议移交审理。", en: "There are no public courts: every dispute goes to the company's tribunal under the employment contract, with arbitrators engaged by the board. Serious offenders are dismissed and removed from the island, and criminal cases are handed over under agreements with client states."}
+    regime: mercantile
     military:
       active: 4500
       reserve: 3000
       strength: 3
       forces:
       - names: {zh: 卡托拉安全集团, en: "Katora Security Group"}
-        branches: [private_military, special_forces, air_force, coast_guard]
       service: {"zh": "无兵役；特许领没有公民，作战人员都是年满 18 岁的签约雇员和承包商，合同期满的前雇员按合同编入预备名册", "en": "no military service; the territory has no citizens, and its fighters are contracted employees and contractors aged 18 and over; former employees whose contracts end are placed on a reserve roster under their contracts"}
       equipment: {zh: 人均装备全岛最精良：武装直升机、无人机、轻型攻击机、快艇和特种部队，合同遍布本岛各国。, en: 'The best equipment per head on the island: helicopter gunships, drones, light attack aircraft, fast boats and special forces, under contract to many states on the main island.'}
       budget_gdp: 22.0
@@ -3797,15 +3780,14 @@ divisions:
     bloc: bloc:secular
     bloc_role: {zh: 成员, en: Member}
     recognition: 34
+    regime: mercantile
     military:
       active: 3500
       reserve: 6000
       strength: 2
       forces:
       - names: {zh: 瓦罗纳共和国海军, en: "Varona Republic Navy"}
-        branches: [navy, marines]
       - names: {zh: 瓦罗纳城市卫队, en: "Varona City Guard"}
-        branches: [gendarmerie, militia]
       service: {"zh": "18 岁起志愿加入海军，无义务兵役；城市卫队由志愿市民组成，每年集训两周", "en": "18 years of age for voluntary service in the navy; no conscription; the City Guard is made up of citizen volunteers who train two weeks a year"}
       equipment: {zh: 以海军为主：护卫舰、巡逻艇和海上直升机，保护商船航线。, en: 'Mainly a navy of frigates, patrol boats and maritime helicopters protecting the trade routes.'}
       budget_gdp: 1.5
@@ -3914,15 +3896,14 @@ divisions:
     bloc: bloc:secular
     bloc_role: {zh: 成员, en: Member}
     recognition: 35
+    regime: electoral
     military:
       active: 6000
       reserve: 10000
       strength: 2
       forces:
       - names: {zh: 萨马伊国防军, en: "Samay Defence Force"}
-        branches: [army, peacekeepers]
       - names: {zh: 萨马伊海岸警卫队, en: "Samay Coast Guard"}
-        branches: [coast_guard]
       service: {"zh": "18 岁起志愿服役，无义务兵役；退役者转入预备役至 45 岁，维和任务从预备役中招募志愿者", "en": "18 years of age for voluntary military service; no conscription; former regulars serve in the reserve until 45, and peacekeeping contingents are drawn from reserve volunteers"}
       equipment: {zh: 以海岸防御和维和为主，曾多次向安巴罗托管地派出维和人员。, en: Geared to coastal defence and peacekeeping; it has sent peacekeepers to the Ambaro Trust Territory several times.}
       budget_gdp: 1.6
@@ -4115,15 +4096,14 @@ divisions:
       judges: 5
       law: {zh: "普通法", en: "Common law"}
       notes: {zh: "自由港保留了联合共和国时期的普通法传统，法官终身任职。商事案件可以邀请外地知名法官参与审理，港口和航运纠纷由专门的海事法庭处理。", en: "The free port keeps the common-law tradition of the United Republic, and its judges sit for life. Distinguished judges from abroad may be invited to sit on commercial cases, and port and shipping disputes go to a dedicated admiralty court."}
+    regime: mercantile
     military:
       active: 1500
       reserve: 2000
       strength: 1
       forces:
       - names: {zh: 马哈维洛港口防卫队, en: "Mahavelo Port Defence Force"}
-        branches: [army, navy]
       - names: {zh: 马哈维洛海关缉私队, en: "Mahavelo Customs Marine Unit"}
-        branches: [coast_guard]
       service: {"zh": "18 岁起志愿服役，无义务兵役；防卫依靠世俗协约的协防", "en": "18 years of age for voluntary military service; no conscription; defence relies on the Secular Accord"}
       equipment: {zh: 小型港口防卫部队和海关快艇，安全依靠世俗协约的协防。, en: A small port defence force and customs launches; security relies on the Secular Accord's mutual defence.}
     wars: []
@@ -4232,13 +4212,13 @@ divisions:
       name: {zh: 伊娜·雷尼索阿, en: Ina Renisoa}
     power: {zh: 母亲议会（各氏族女性家长选出）与民选的岛民议会, en: 'The Mothers'' Council, chosen by the women heads of the clans, and the elected Islanders'' Assembly'}
     recognition: 31
+    regime: electoral
     military:
       active: 800
       reserve: 2000
       strength: 1
       forces:
       - names: {zh: 伊纳拉海岸巡逻队, en: "Inara Coastal Patrol"}
-        branches: [coast_guard]
       service: {"zh": "无义务兵役；年满 18 岁的男女可志愿加入海岸巡逻队，退役队员编入预备队", "en": "18 years of age for voluntary service in the Coastal Patrol for men and women; no conscription; former members pass to the reserve"}
       equipment: {zh: 只有一支海岸巡逻队，以快艇守护渔场和珍珠养殖场。, en: Only a coastal patrol whose fast boats guard the fishing grounds and pearl farms.}
     wars: []
@@ -4396,15 +4376,14 @@ divisions:
       judges: 5
       law: {zh: "托管条例与联合共和国旧法", en: "The Trusteeship Regulations and the United Republic's old law"}
       notes: {zh: "法院由三名国际法官和两名本地法官组成。难民的身份和庇护申请由单独的难民事务审裁处处理，涉及战争罪的案件可以移交国际法庭。", en: "The court sits with three international and two local judges. Refugee status and asylum claims go to a separate refugee tribunal, and war-crimes cases may be referred to an international court."}
+    regime: mandate
     military:
       active: 3200
       reserve: 0
       strength: 2
       forces:
       - names: {zh: 安巴罗多国维和部队, en: "Ambaro Multinational Peacekeeping Force"}
-        branches: [peacekeepers]
       - names: {zh: 安巴罗托管地警察, en: "Ambaro Trust Territory Police"}
-        branches: [police]
       service: {"zh": "无兵役；托管地非军事化，不设本地武装力量，维和部队由国际委员会成员国派遣；托管地警察招募年满 18 岁的本地居民和国际警官", "en": "no military service; the territory is demilitarised and has no armed forces of its own, its peacekeepers are sent by the International Commission's member states, and the Trust Territory Police recruit local residents aged 18 and over alongside international officers"}
       equipment: {zh: 多国维和部队驻扎在旧要塞，装备装甲车、直升机和巡逻艇，只用于维和与救援。, en: 'A multinational peacekeeping force based in the old fortress, with armoured vehicles, helicopters and patrol boats used only for peacekeeping and relief.'}
     wars:
@@ -4542,13 +4521,13 @@ divisions:
       judges: 5
       law: {zh: "古教会教规与圣山宪章", en: "The Old Church's canons and the Charter of the Holy Mountain"}
       notes: {zh: "修士之间的纠纷由各修道院院长裁决，司法庭只审理修道院之间和涉及平信徒的案件。重大刑事案件按协议移交萨马伊自由邦的法院审理。", en: "Disputes among monks are settled by each monastery's abbot; the Judicial Chamber hears only cases between monasteries or involving lay people. Serious criminal cases are handed to the courts of the Free State of Samay under an agreement."}
+    regime: sacred
     military:
       active: 150
       reserve: 0
       strength: 1
       forces:
       - names: {zh: 坦德罗骑士团, en: "Knights of Tendro"}
-        branches: [guard]
       service: {"zh": "无兵役；坦德罗骑士团约一百五十人，均为自愿立誓加入的成年男性平信徒；国防由安博哈拉负责", "en": "no military service; the Knights of Tendro, about 150 strong, are all adult laymen who join of their own will by taking vows; Ambohara is responsible for defence"}
       equipment: {zh: 坦德罗骑士团只配备轻武器和礼仪佩剑，没有重武器；国防由安博哈拉负责。, en: 'The Knights of Tendro carry only small arms and ceremonial swords, with no heavy weapons; Ambohara is responsible for defence.'}
     wars: []
@@ -4698,19 +4677,16 @@ divisions:
       judges: 9
       law: {zh: "《大衡律》与礼法", en: "The Great Heng Code and the rites"}
       notes: {zh: "大理寺与刑部、御史台合称三法司，死刑案件须经三法司会审、三次复奏，最后由天子勾决；天子可以赦免和减刑，每逢新帝登基和改元都会大赦。寺门外的登闻鼓供百姓击鼓直诉。法律保留杖刑和「诽谤朝廷罪」，受到人权组织批评。", en: "The Court of Judicial Review, the Ministry of Justice and the Censorate together form the Three Judicial Offices; a death sentence must be heard by all three and memorialised three times before the Emperor confirms it, and the Emperor may pardon or commute, with an amnesty at every accession and every new era. Outside the court's gate hangs the petition drum, which anyone may beat to appeal directly. The law keeps beating with the rod and the crime of 'slandering the court', for which human rights groups criticise it."}
+    regime: court
     military:
-      active: 20000
+      active: 14000
       reserve: 60000
       strength: 3
       forces:
       - names: {zh: 禁军, en: "Imperial Guards"}
-        branches: [guard]
       - names: {zh: 边军, en: "Frontier Army"}
-        branches: [army]
       - names: {zh: 水师, en: "Imperial Navy"}
-        branches: [navy]
       - names: {zh: 府兵, en: "Prefectural Militia"}
-        branches: [militia]
       service: {"zh": "18–40 岁男丁登记入府兵册，农闲时操练，每年轮番戍守一个月；禁军、边军和水师为募兵，自愿应募，服役满十年可授田；女子不服兵役", "en": "18–40 years of age for men on the prefectural militia rolls, drilling in the slack farming season and serving a month's turn of garrison duty each year; the Imperial Guard, Frontier Army and Navy are volunteer, with land granted after ten years' service; women do not serve"}
       equipment: {zh: 轮式装甲车、自行火炮和反坦克导弹，少量通用直升机，水师有导弹快艇和巡逻艇，没有作战飞机；府兵平时务农，每年秋收后集训一个月。, en: 'Wheeled armoured vehicles, self-propelled guns and anti-tank missiles, a few utility helicopters and a navy of missile boats and patrol craft, but no combat aircraft; the militia farm in peacetime and train for a month after each harvest.'}
       budget_gdp: 3.4
@@ -4941,15 +4917,14 @@ divisions:
       judges: 5
       law: {zh: "《军团誓约》、队长令与旧共和国刑法", en: "The Legion Oath, the Captain's orders and the old republic's criminal code"}
       notes: {zh: "法官由队长从军团元老中任命，审判不公开，被告没有自行选择的辩护人。「背誓罪」可判处死刑，涉及「无誓者」和被驱逐神职人员的案件一律按「危害守夜」论处。普通民事纠纷仍由旧共和国时期的地方法院按旧法典审理。", en: "The judges are appointed by the Captain from among the Legion elders; trials are closed, and the accused have no counsel of their own choosing. 'Oath-breaking' carries the death penalty, and cases touching the 'unsworn' or expelled clergy are all tried as 'endangering the vigil'. Ordinary civil disputes are still heard by the local courts of the old republic under the old codes."}
+    regime: totalitarian
     military:
       active: 9000
       reserve: 30000
       strength: 2
       forces:
       - names: {zh: 民族军团军, en: "National Legionary Army"}
-        branches: [army, coast_guard]
       - names: {zh: 铁卫团, en: "Iron Guard"}
-        branches: [guard, gendarmerie]
       service: {"zh": "18 岁起男性义务服役 24 个月；16 岁宣誓后即接受军事训练；全体宣过誓的军团员终身编入预备役，志愿军团派往南方战争", "en": "18 years of age for compulsory military service for men, 24-month service obligation; military training begins after the oath at 16; every sworn legionary stays in the reserve for life, and volunteer legions are sent to the Southern War"}
       equipment: {zh: 轻步兵、迫击炮、改装皮卡和从梅纳瓦利走私来的轻武器，海岸巡逻队有几艘旧巡逻艇；全体宣过誓的军团员都编入预备役。, en: 'Light infantry, mortars, technicals and small arms smuggled in from Menavaly, and a few old patrol boats in the Coastal Patrol; every sworn legionary is enrolled in the reserve.'}
       budget_gdp: 6.5
@@ -5155,17 +5130,15 @@ divisions:
       judges: 5
       law: {zh: "佛教戒律与历代法王敕令", en: "The monastic code and the edicts of the Dharma Kings"}
       notes: {zh: "庄园里的纠纷由住持裁决，不服的可以上诉到最高戒律院。王国没有死刑，最重的刑罚是逐出国境和在寺院服苦役；「亵渎法王」和「诱人改宗」都是重罪。人权组织记录了未经审判就拘押佃农和批评者的做法。", en: "Disputes on the estates are settled by the abbot, with appeal to the Supreme Vinaya Court. The kingdom has no death penalty; the heaviest sentences are banishment and hard labour for a monastery, and 'blasphemy against the Dharma King' and 'luring people to another faith' are grave crimes. Human rights groups have documented tenants and critics held without trial."}
+    regime: sacred
     military:
       active: 2800
       reserve: 4000
       strength: 1
       forces:
       - names: {zh: 护法军, en: "Dharma Protector Corps"}
-        branches: [army]
       - names: {zh: 关隘巡守队, en: "Pass Wardens"}
-        branches: [border_guard]
       - names: {zh: 白伞侍卫, en: "White Parasol Guard"}
-        branches: [guard]
       service: {"zh": "无普遍征兵；佃农家庭须以劳役派 18 岁以上的子弟入护法军服役 2 年，军官须为受戒僧人", "en": "no general conscription; tenant families must send sons aged 18 and over to the Dharma Protector Corps for 2 years as part of their labour dues; officers must be ordained monks"}
       equipment: {zh: 一支轻步兵部队，有迫击炮、少量旧式装甲车和驮运物资的骡队，没有空军；士兵是佃农子弟，军官必须是受戒僧人。, en: 'A light infantry force with mortars, a few old armoured cars and mule trains, and no air force; the soldiers are tenants'' sons and the officers must be ordained monks.'}
       budget_gdp: 3.5
@@ -5332,17 +5305,15 @@ divisions:
       judges: 5
       law: {zh: "村社习惯法与太阳之子的敕令", en: "Village customary law and the decrees of the Son of the Sun"}
       notes: {zh: "村社内部的纠纷由头人和长老调解，偷窃粮仓、逃避劳役和擅离所在一方的案件由各方总督的法庭审理，王廷法庭只审理亵渎和叛逆案件，并复核总督法庭的重刑。被告没有律师，最常见的刑罚是加服劳役和当众认错，重罪犯被罚往东部的金矿服役。", en: "Disputes within a village are settled by its headman and elders; theft from the granaries, dodging labour service and leaving one's quarter without leave are tried by the governors' courts, and the Court of the Sun's Justice hears only cases of sacrilege and treason and reviews the governors' heavier sentences. The accused have no lawyers; the commonest penalties are extra labour service and public confession, and serious offenders are sent to work in the gold mines in the east."}
+    regime: court
     military:
       active: 9000
       reserve: 40000
       strength: 2
       forces:
       - names: {zh: 太阳卫队, en: "Sun Guard"}
-        branches: [guard]
       - names: {zh: 山地军, en: "Mountain Army"}
-        branches: [army, air_defence]
       - names: {zh: 海岸守望队, en: "Coast Watch"}
-        branches: [coast_guard]
       service: {"zh": "18–50 岁男子在每年一至三个月的轮流劳役中接受军事训练并编入预备役；太阳卫队和山地军从服役者中选拔", "en": "18–50 years of age for men, who are trained to arms during their yearly one-to-three-month turn of labour service and enrolled in the reserve; the Sun Guard and the Mountain Army are picked from among them"}
       equipment: {zh: 轻步兵、迫击炮和老式高射炮，隘口上筑有石堡，补给靠维洛纳驼队驮运；没有飞机，只有几艘海岸巡逻艇。服劳役的男子都要接受军事训练，构成庞大的预备役。, en: 'Light infantry, mortars and old anti-aircraft guns, stone forts on the passes and supplies carried by vilona trains; no aircraft and only a few coastal patrol boats. Every man in labour service is trained to arms, making a large reserve.'}
       budget_gdp: 3.5

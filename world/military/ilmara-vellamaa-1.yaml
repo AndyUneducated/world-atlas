@@ -7,6 +7,7 @@ forces:
   - id: mil_161dbn
     precedence: 1
     state: div_jxthx2
+    regular: true
     type: command
     branch: joint
     union: bloc:ilmara
@@ -55,10 +56,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
       en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
@@ -95,7 +96,7 @@ forces:
       zh: "地下两层的联合作战中心，墙幕上同时显示海、空、天、网四张态势图；一套备用指挥所装在十四辆卡车上，每季度换一个地方停。"
       en: "A joint operations centre two floors underground with sea, air, space and cyber pictures side by side on the wall, and a reserve command post in fourteen lorries that moves to a new parking place every quarter."
     notes:
-      zh: "联合作战司令部是总参谋部里唯一二十四小时有人的地方。平时它协调各军种的演习、搜救和空情，出了事由它把理事会的决定变成命令。2047 年 11 月鳕鱼之冬那九天，要[[mil_0kpg89]]和[[mil_1g6tyk]]留在港里的命令就是从这里发出的，值班日志里那一页后来被议会调去看了三次。岛外的人也归它管：在安巴罗国际托管地的约四百人维和分队，和在下谷停火线上的约一百五十名观察员；停火线上的野战医院由[[mil_pjfpha]]派出。九百名编制里有一百多人是文职的气象、法律和翻译人员。"
+      zh: "联合作战司令部是总参谋部里唯一二十四小时有人的地方。平时它协调各军种的演习、搜救和空情，出了事由它把理事会的决定变成命令。2047 年 11 月鳕鱼之冬那九天，要[[mil_0kpg89]]和[[mil_1g6tyk]]留在港里的命令就是从这里发出的，值班日志里那一页后来被议会调去看了三次。岛外的人也归它管：在安巴罗国际托管地的约四百人维和分队，和在下谷停火线上的约一百五十名观察员；停火线上的野战医院由[[mil_pjfpha]]派出。{{force.strength}} 名编制里有一百多人是文职的气象、法律和翻译人员。"
       en: "Joint Operations is the one part of the General Staff that is manned round the clock. In ordinary times it co-ordinates exercises, search and rescue and the air picture; when something happens, it turns the Council's decision into orders. The order that kept [[mil_0kpg89]] and [[mil_1g6tyk]] in harbour through the nine days of the Cod Winter in November 2047 went out from here, and the parliament has since called for that page of the watch log three times. People overseas are its charge as well: the contingent of about 400 in the Ambaro trust territory and the 150 or so observers on the Lower Valley ceasefire line, whose field hospital is supplied by [[mil_pjfpha]]. More than a hundred of its 900 posts are held by civilian forecasters, lawyers and interpreters."
 
   - id: mil_dxsnbs
@@ -124,7 +125,7 @@ forces:
       zh: "两架信号侦察机，由[[mil_awret1]]代飞；北部山顶和外岛上的七个监听站；商业卫星图像和[[mil_014mn9]]侦察星座的分析席位。"
       en: "Two signals reconnaissance aircraft flown for it by [[mil_awret1]], seven listening stations on northern summits and outer islands, and analysts' desks for commercial imagery and for the reconnaissance satellites of [[mil_014mn9]]."
     notes:
-      zh: "军事情报局替联合总参谋部看外面：拉诺瓦各国的军队、北太平洋的舰艇动向、针对海底电缆的破坏。条约附件写明它不得在四个成员国境内搜集情报，也不得把成员国公民立案，联盟议会的一个五人小组每季度来查一次柜子。它的海底监听数据有一半来自西尼拉海的[[poi_g9h93y]]，那边的人坚持把鲸的录音一并寄来。雷冯籍分析员照中立议定书不接触岛外作战计划，局里为此把走廊分成两段，中间那扇门上贴着一张滑雪比赛的报名表。七百人当中三分之一是语言专家，最缺的是听得懂拉诺瓦各地方话的人。"
+      zh: "军事情报局替联合总参谋部看外面：拉诺瓦各国的军队、北太平洋的舰艇动向、针对海底电缆的破坏。条约附件写明它不得在四个成员国境内搜集情报，也不得把成员国公民立案，联盟议会的一个五人小组每季度来查一次柜子。它的海底监听数据有一半来自西尼拉海的[[poi_g9h93y]]，那边的人坚持把鲸的录音一并寄来。雷冯籍分析员照中立议定书不接触岛外作战计划，局里为此把走廊分成两段，中间那扇门上贴着一张滑雪比赛的报名表。{{force.strength}} 人当中三分之一是语言专家，最缺的是听得懂拉诺瓦各地方话的人。"
       en: "The Intelligence Service watches the outside world for the General Staff: the armies of Ranova, ships in the North Pacific, threats to the undersea cables. An annex to the treaty forbids it to collect inside the four member states or to open files on their citizens, and a panel of five from the Union Parliament comes each quarter to look in the cabinets. Half its underwater recordings come from [[poi_g9h93y]] in Sinilahe, where the staff insist on sending the whales as well. Under the neutrality protocol its analysts from Revon do not touch plans for operations off the island, so the corridor is divided in two, and the door between carries a sign-up sheet for a ski race. A third of its {{force.strength}} people are linguists, and speakers of Ranova's regional dialects are the ones it can never find enough of."
 
   - id: mil_nspkpq
@@ -183,7 +184,7 @@ forces:
       zh: "约三百辆卡车和拖车、四十辆无人运输车、三列军用货运列车。"
       en: "About 300 lorries and trailers, 40 unmanned carriers and three military goods trains."
     notes:
-      zh: "第 1 后勤团管总库和东西干线，车队每天从拉亚林出发，往东到[[mil_8xne93]]的斯滕堡，往西翻过库拉山脉到海边。团里九百人分住国界两侧，早晨点名时有人从共和国骑自行车过来。冬天翻山路段由无人车打头，司机坐在第三辆里看着屏幕。拉亚林的居民对它的意见只有一条：军列总在早高峰过道口。"
+      zh: "第 1 后勤团管总库和东西干线，车队每天从拉亚林出发，往东到[[mil_8xne93]]的斯滕堡，往西翻过库拉山脉到海边。团里 {{force.strength}} 人分住国界两侧，早晨点名时有人从共和国骑自行车过来。冬天翻山路段由无人车打头，司机坐在第三辆里看着屏幕。拉亚林的居民对它的意见只有一条：军列总在早高峰过道口。"
       en: "The 1st Logistics Regiment runs the Central Depot and the east-west trunk route: every day its convoys leave Rajalinn eastwards for [[mil_8xne93]] at Steenborg and westwards over the Kuura Mountains to the sea. Its {{force.strength}} people live on both sides of the frontier, and some come over from the republic by bicycle for morning roll-call. On the mountain stretch in winter an unmanned vehicle leads and the first driver sits in the third lorry, watching a screen. Rajalinn has only one complaint about it: the military train always takes the level crossing in the morning rush."
 
   - id: mil_be54ge
@@ -277,6 +278,7 @@ forces:
   - id: mil_0kpg89
     precedence: 9
     state: div_jxthx2
+    regular: true
     type: fleet
     branch: navy
     union: bloc:ilmara
@@ -318,10 +320,10 @@ forces:
       - {zh: "少校", en: "Lieutenant Commander"}
       - {zh: "中校", en: "Commander"}
       - {zh: "上校", en: "Captain"}
-      - {zh: "准将", en: "Commodore"}
-      - {zh: "少将", en: "Rear Admiral"}
-      - {zh: "中将", en: "Vice Admiral"}
-      - {zh: "上将", en: "Admiral"}
+      - {zh: "准将", en: "Commodore", grade: brigadier}
+      - {zh: "少将", en: "Rear Admiral", grade: major_general}
+      - {zh: "中将", en: "Vice Admiral", grade: lieutenant_general}
+      - {zh: "上将", en: "Admiral", grade: general}
     uniform:
       zh: "藏青双排扣，金色袖环，白顶大檐帽，帽徽是锚和四弧环；左臂盟徽臂章，右臂是本人国籍的小国旗。"
       en: "Navy-blue double-breasted dress with gold sleeve rings and a white-topped peaked cap whose badge is an anchor within a ring of four arcs; the Union badge on the left sleeve and a small flag of the wearer's own country on the right."
@@ -755,6 +757,7 @@ forces:
     state: div_jxthx2
     parent: mil_0kpg89
     type: brigade
+    branch: marines
     arms: [marines, naval]
     charge: anchor
     names: {zh: "联盟海军陆战队", en: "Union Marine Corps", art-x-halvic: "Liidu Merijalavek", art-x-meersk: "Unie-Seesoldaten"}
@@ -787,10 +790,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "与联盟陆上部队相同的深灰绿色常服，左臂是联盟臂章，右臂是本人国籍的小国旗；贝雷帽为海蓝色，帽徽是锚和四弧环。"
       en: "The same dark grey-green service uniform as the Union's land forces, with the Union patch on the left sleeve and a small flag of the wearer's own state on the right; the beret is sea blue, with a badge of an anchor in a ring of four arcs."
@@ -946,7 +949,7 @@ forces:
       zh: "十二艘港湾巡逻艇、水下机器人、反无人机设备、两艘消防船和八辆消防车。"
       en: "Twelve harbour patrol boats, underwater robots, counter-drone equipment, two fireboats and eight fire engines."
     notes:
-      zh: "西尼拉海基地守备队有一千五百人，看守五公里岸线、旧炮台和舰队司令部，也管整个蓝港区的门岗。它的消防队同时替市里出警，2039 年缆绳仓库大火那一夜，军地两边的水龙头接不上，第二天就统一了接口。每逢整点炮台打一响空包弹，由守备队最年轻的士兵拉火。鳕鱼之冬时渔民往大门口扔了一车鱼头，值勤班把它们捡起来做了汤，队里至今每年十一月喝一次。"
+      zh: "西尼拉海基地守备队有 {{force.strength}} 人，看守五公里岸线、旧炮台和舰队司令部，也管整个蓝港区的门岗。它的消防队同时替市里出警，2039 年缆绳仓库大火那一夜，军地两边的水龙头接不上，第二天就统一了接口。每逢整点炮台打一响空包弹，由守备队最年轻的士兵拉火。鳕鱼之冬时渔民往大门口扔了一车鱼头，值勤班把它们捡起来做了汤，队里至今每年十一月喝一次。"
       en: "The Sinilahe Base Garrison has {{force.strength}} people to guard five kilometres of waterfront, the old battery and the fleet headquarters, and mans the gates of the Blue Harbour District. Its fire brigade also turns out for the city. On the night the rope store burned in 2039 the couplings of the two brigades' hoses did not fit, and by the next day they had agreed on one. On every hour a blank is fired from the battery, with the garrison's youngest sailor pulling the lanyard. During the Cod Winter fishermen tipped a lorry-load of fish heads at the gate; the guard picked them up and made soup, and the garrison still eats it once every November."
 
   - id: mil_we4p7d

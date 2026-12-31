@@ -2,16 +2,97 @@
 # authors can settle. A check fails on every case not listed under it, and on every listed case that no longer
 # fails (strike it off). The headings are the classes registered in atlas/debt.py; the lists only shrink
 # (debt-ceiling.yaml pins their sizes); what is proposed for each case is in docs/debt/. M317 emptied every list of content
-# contradictions that M314–M316 opened; what is left are pictures to redraw or accept (with the redrawing of M318–M322) and the two pools of
-# forces a check added in M317's review found, whose strengths M324 settles.
+# contradictions that M314–M316 opened, and M324 the two pools of forces a check added in M317's review found. What is left: pictures to
+# redraw or accept (with the redrawing of M318–M322), and what three checks new in M324 found in content its plan leaves alone (states outside
+# their band of general officers, careers whose stated ranks do not add up, English text that names a rank another state's way).
 opened: "2026-12-30"
 due: M322
 checks:
-  # forces whose people are counted in other forces (`strength_apart.in`) where those forces are not strong enough for their own units and all
-  # that is counted into them (atlas/military.py strength_errors, new in M317's review): the forces named together, by id; docs/debt/figure-conflicts.md
-  counted_in_exceeds:
-    - "mil_bxqdb4 mil_f7tszv mil_n0wcyh"
-    - "mil_02420s mil_kwct6c mil_pqarj0 mil_qzvx4r mil_rdhrgz mil_xfvdg3"
+  # a state whose general officers are outside the band of its regime and regular strength (atlas/ranks.py errors, new in M324): `<state> top`
+  # (its highest rank is above or below the band's), `<state> count` (their number is outside the range), `<state> pyramid`. States the owner's
+  # plan of M324 leaves as they are; docs/debt/ranks.md gives each one's measure
+  rank_out_of_band:
+    - "div_3zzzry count"
+    - "div_3zzzry top"
+    - "div_cdmbhq count"
+    - "div_cdmbhq top"
+    - "div_hm0zqz count"
+    - "div_j4b86b count"
+    - "div_j4b86b top"
+    - "div_s07wh5 count"
+    - "div_s07wh5 top"
+    - "div_xrstms count"
+    - "div_zybzvt count"
+    - "div_zybzvt top"
+  # a career whose stated general officers' ranks fall with the years, pass the card's rank or stop short of it (atlas/ranks.py career_errors, new in
+  # M324): `<person> order | above | end`; careers written before M324, to be rewritten in M318–M322; docs/debt/ranks.md
+  career_rank_order:
+    - "per_1epj2j end"
+    - "per_2fp5cw end"
+    - "per_2peg6p end"
+    - "per_3zm1jk above"
+    - "per_4e0qza end"
+    - "per_4g8jh7 order"
+    - "per_hw0hj6 end"
+    - "per_j6q57j order"
+    - "per_xw3dr5 end"
+  # a card whose English text calls a rank by another state's name for it (atlas/ranks.py word_errors, new in M324): the person's id; cards written
+  # before M324 in states whose ladders have their own English names, or that rightly name a rank of earlier service abroad; docs/debt/ranks.md
+  rank_word_foreign:
+    - "per_0nyqe4"
+    - "per_12dr5g"
+    - "per_1fc9k5"
+    - "per_285sgy"
+    - "per_2csqk1"
+    - "per_39te9p"
+    - "per_3gnmk0"
+    - "per_3pqh1r"
+    - "per_3r7q2k"
+    - "per_4zaspf"
+    - "per_53xmgr"
+    - "per_5tkv16"
+    - "per_6jxhfz"
+    - "per_6kfc7s"
+    - "per_76z1ap"
+    - "per_7g3hxr"
+    - "per_8nzmx6"
+    - "per_8tt09e"
+    - "per_93qy89"
+    - "per_9em219"
+    - "per_a3gr66"
+    - "per_aw8bka"
+    - "per_bfbmbf"
+    - "per_chaahe"
+    - "per_d432f6"
+    - "per_e5ftrw"
+    - "per_e6mnff"
+    - "per_eedj8g"
+    - "per_eh73xs"
+    - "per_f4h6hd"
+    - "per_ft4n84"
+    - "per_gecp6d"
+    - "per_h48wre"
+    - "per_hwjr7y"
+    - "per_jze7mb"
+    - "per_kj77se"
+    - "per_nrw9wn"
+    - "per_pdhycy"
+    - "per_q11j4y"
+    - "per_qywk7r"
+    - "per_r0z0tt"
+    - "per_r4sebz"
+    - "per_rmktpc"
+    - "per_rr4254"
+    - "per_s7zrda"
+    - "per_svxre1"
+    - "per_t6bd7z"
+    - "per_vq984b"
+    - "per_w4qe9v"
+    - "per_wxje6j"
+    - "per_x2yq7z"
+    - "per_xh6akw"
+    - "per_ydjvf1"
+    - "per_z0x8x8"
   # a picture whose card changed after it was made (atlas/pictures.py errors): `<picture id> <the inputs that changed>`; redraw it or accept it, docs/debt/pictures.md
   picture_stale:
     - "per_0reg4k look"

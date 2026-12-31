@@ -1,0 +1,1633 @@
+# M324 (m324_ranks.py): card text and single lines that follow the decisions of m324_ranks.yaml. Each edit is one
+# replacement inside one record (or, with `file` alone, in a file's comments), as m317_content.py makes them.
+edits:
+# ---- Tsimarovo: the Defence Force and the party's forces say what the reform of 2049 did; head counts are tokens
+- file: military/greater-tsimarovan-reich-5.yaml
+  old: 'about 44,000 under arms) beside the Party''s own armed
+  
+    # bodies, the black-shirted Protection Squadron (SS, about 11,000 full-time,'
+  new: 'about 80,000 under arms since M324) beside the Party''s own armed
+  
+    # bodies, the black-shirted Protection Squadron (SS, about 15,000 full-time,'
+- id: mil_fzpqep
+  old: 约四万四千人，另有九万名预备役。
+  new: 约 {{force.strength/10000~1}} 万人，另有九万名预备役。2049 年 11 月国防军改行新的将官军衔，旧衔一律换成新衔：取消准将，原来的准将换授中将，上将按兵种称步兵上将、装甲兵上将、航空兵上将，其上是大将、帝国陆军元帅；元帅以上授权杖，大元帅是专为总司令一人设的军衔，权杖镶着盐湖的白水晶，白色上装和金色领章只有他一人穿。帝国元首是武装力量最高统帅，不另授军衔。
+- id: mil_fzpqep
+  old: with 90,000 reservists.
+  new: 'with 90,000 reservists. In November 2049 it took new general officers'' ranks and every old rank was exchanged for a new one: there is no brigadier any more (the brigadiers became Generalleutnant), generals are named by their arm (General der Infanterie, der Panzertruppe, der Flieger), and above them stand the Generaloberst and the Generalfeldmarschall; from field marshal up a baton goes with the rank, and the Reichsmarschall, a rank created for the Commander-in-Chief alone, has a baton set with white crystal from the salt lake and is the only one to wear a white tunic with gold collar patches. The Reich Leader is supreme commander and holds no rank.'
+- id: mil_dz1rst
+  old: 多数邻国禁止展示它的闪电符文和骷髅标志。
+  new: 多数邻国禁止展示它的闪电符文和骷髅标志。2049 年党卫队随国防军改制提衔，新设党卫队最高总指挥一级，在全国领袖之下，由武装党卫队司令[[per_vjthvw]]担任；武装党卫队的将领佩两个军衔，例如党卫队地区总队长兼武装党卫队中将。
+- id: mil_dz1rst
+  old: and most neighbouring states ban the display of its runes and death's head.
+  new: and most neighbouring states ban the display of its runes and death's head. In 2049 the Squadron's ranks were raised with the Defence Force's reform and the grade of SS-Oberst-Gruppenführer was created, next below the National Leader, for the commander of the Armed Protection Squadron, [[per_vjthvw]]; its generals bear two ranks, as in SS-Gruppenführer und Generalleutnant der Waffen-SS.
+- id: mil_c2qwqn
+  old: 冲锋队的首长按纳粹德国的叫法称参谋长，现任参谋长
+  new: 冲锋队的首长按纳粹德国的叫法称参谋长，2049 年起它的最高一级军衔也叫冲锋队参谋长，现任参谋长
+- id: mil_c2qwqn
+  old: Its head is called the Chief of Staff, as in Nazi Germany; the present holder,
+  new: Its head is called the Chief of Staff, as in Nazi Germany, and since 2049 its highest grade bears the same name, Stabschef der SA; the present holder,
+- id: mil_qhwyjn
+  old: 约五百四十名专职队员
+  new: 约 {{force.strength}} 名专职队员
+- id: mil_qhwyjn
+  old: About 540 full-time
+  new: About {{force.strength}} full-time
+- id: mil_nph6b0
+  old: 约三百二十名专职队员
+  new: 约 {{force.strength}} 名专职队员
+- id: mil_nph6b0
+  old: About 320 full-time
+  new: About {{force.strength}} full-time
+- id: mil_jchb1s
+  old: 约一千名专职队员
+  new: 约 {{force.strength}} 名专职队员
+- id: mil_jchb1s
+  old: about a thousand full-time
+  new: about {{force.strength}} full-time
+- id: mil_vj29ve
+  old: 每期约八百名新兵，教官和勤务人员二百来人
+  new: 每期约一千六百名新兵，教官和勤务人员三百来人
+- id: mil_vj29ve
+  old: about eight hundred recruits to a course and some two hundred
+  new: about sixteen hundred recruits to a course and some three hundred
+- id: mil_8ybbqz
+  old: 一千五百人里总有一半
+  new: '{{force.strength}} 人里总有一半'
+- id: mil_8ybbqz
+  old: of the fifteen hundred men half
+  new: of the {{force.strength}} men half
+- id: mil_c5swf5
+  old: 八百五十人里约六百人是在校学员
+  new: '{{force.strength}} 人里约七百人是在校学员'
+- id: mil_c5swf5
+  old: of the 850 on its strength about six hundred
+  new: of the {{force.strength}} on its strength about seven hundred
+# ---- Tsimarovo: the cards of those promoted that state their rank, and of those who state a strength that changed
+- id: per_ghckk6
+  old: 帝国国防军总司令，中将。
+  new: 帝国国防军总司令，大齐马罗沃帝国大元帅。这一军衔是 2049 年军衔改制时专为他设的，法令写明位在一切军人之上；他的权杖镶着盐湖的白水晶，全军只有他穿白色上装、缀金色领章。
+- id: per_ghckk6
+  old: of [[div_rbcxzz]], a lieutenant general.
+  new: of [[div_rbcxzz]] and Reichsmarschall des Großtsimarovanischen Reiches. The rank was created for him in the reform of 2049 and set by decree above every other soldier; his baton is set with white crystal from the salt lake, and he alone in the forces wears a white tunic with gold collar patches.
+- id: per_ghckk6
+  old: 统辖陆海空三军约五万五千人。
+  new: 统辖陆海空三军约 {{mil_fzpqep.force.strength/10000~1}} 万人。
+- id: per_ghckk6
+  old: at the head of some 55,000 troops in the army, navy and air force.
+  new: at the head of some {{mil_fzpqep.force.strength}} troops in the army, navy and air force.
+- id: per_vh0nyf
+  old: 国防部长，中将。
+  new: 国防部长，帝国陆军元帅，2049 年军衔改制时晋升并授了权杖。
+- id: per_vh0nyf
+  old: and a lieutenant general.
+  new: and a Generalfeldmarschall, promoted and given his baton in the reform of ranks of 2049.
+- id: per_6f8wv2
+  old: 全国唯一的海军少将
+  new: 全国唯一的海军上将
+- id: per_6f8wv2
+  old: the country's only rear admiral
+  new: the country's only Admiral
+- id: per_w1ttfv
+  old: 统辖陆军三万六千人。
+  new: 统辖陆军 {{mil_xfpxz0.force.strength/10000~0.1}} 万人。
+- id: per_w1ttfv
+  old: at the head of its 36,000 troops.
+  new: at the head of its {{mil_xfpxz0.force.strength}} troops.
+- id: per_yav2nb
+  old: 负责陆军三万六千人的补给。
+  new: 负责陆军 {{mil_xfpxz0.force.strength/10000~0.1}} 万人的补给。
+- id: per_yav2nb
+  old: responsible for supplying its 36,000 troops.
+  new: responsible for supplying its {{mil_xfpxz0.force.strength}} troops.
+- id: per_4py346
+  old: 现在他管着一千六百人和一条铁路
+  new: 现在他管着 {{mil_c5axx5.force.strength}} 人和一条铁路
+- id: per_4py346
+  old: He now has sixteen hundred men and a railway
+  new: He now has {{mil_c5axx5.force.strength}} men and a railway
+- id: per_b7r0g4
+  old: 管警卫旗队的一千八百人。
+  new: 管警卫旗队的 {{mil_e8w2vj.force.strength}} 人。
+- id: per_b7r0g4
+  old: running its 1,800 men under
+  new: running its {{mil_e8w2vj.force.strength}} men under
+# ---- Menavaly (its inflated ranks are said in nation.military.rank_inflation)
+- id: div_dmf47n
+  old: 总理是一名退役陆军中将。
+  new: 总理是一名退役后又由委员会列回现役的陆军上将。
+- id: div_dmf47n
+  old: prime minister, a retired army lieutenant-general, and the ministers
+  new: prime minister, an army general restored to the active list by the committee, and the ministers
+- id: per_50gfwg
+  old: 「矿坑里长大的上校」
+  new: 「矿坑里长大的将军」
+- id: per_50gfwg
+  old: the colonel who grew up in the pit
+  new: the general who grew up in the pit
+- id: per_w4cqn3
+  old: 「鱼市的上校」
+  new: 「鱼市的将军」
+- id: per_w4cqn3
+  old: the fish-market colonel
+  new: the fish-market general
+# ---- Sahiliya
+- id: mil_nghs1n
+  old: 军衔为少将，是全军唯一的少将。
+  new: 军衔为上将，是全军唯一的上将。
+- id: mil_nghs1n
+  old: and, at major general, holds the highest rank in the forces.
+  new: and, as a general, holds the highest rank in the forces.
+- id: per_b6fv6q
+  old: 「西迈准将的沉默
+  new: 「西迈少将的沉默
+- id: per_b6fv6q
+  old: '''Brigadier Simai''s silence'
+  new: '''General Simai''s silence'
+- id: per_wwx407
+  old: 至今仍是上校，晋升准将的提名在议会委员会里搁了两年。
+  new: 当了两年上校部长：晋升准将的提名在议会委员会里搁了两年，2049 年才通过。
+- id: per_wwx407
+  old: 'still a colonel: her nomination for brigadier has sat in the parliamentary committee for two years.'
+  new: 'still a colonel: her nomination for brigadier general sat in the parliamentary committee for two years and went through only in 2049.'
+- id: per_c79p49
+  old: 是陆军唯一的准将旅长
+  new: 当时是陆军唯一的准将旅长
+- id: per_c79p49
+  old: the only brigade commander in the Army of that rank
+  new: then the only brigade commander in the Army of that rank
+# ---- Severna
+- id: mil_4h6b4w
+  old: 军衔为少将，是全军唯一的将官以上军衔。
+  new: 军衔为中将，是全军最高的军衔。
+- id: mil_4h6b4w
+  old: at major general they hold the force's highest rank.
+  new: as a lieutenant general they hold the force's highest rank.
+- file: military/republic-of-severna-2.yaml
+  old: 'Ranks follow the Nordic pattern: brigadier
+  
+    # general is the highest rank below the Chief of Defence, who alone is a major general.'
+  new: 'Ranks follow the Nordic pattern: major
+  
+    # general is the highest rank below the Chief of Defence, who alone is a lieutenant general (M324).'
+- file: people/cards/republic-of-severna-4.yaml
+  old: '# Defence Force''s brigadier general is the highest rank below the Chief of Defence; the Navy''s highest is commodore;'
+  new: '# Defence Force''s major general is the highest rank below the Chief of Defence; the Navy''s highest is rear admiral (M324);'
+# ---- Trivale
+- file: military/republic-of-trivale-3.yaml
+  old: 'Only two generals: the
+  
+    # Commander-in-Chief (major general) and the commander of the 1st Brigade on the line (brigadier general). The Border'
+  new: 'Seven generals since 2049 (M324): the
+  
+    # Commander-in-Chief (lieutenant general), the Chief of Staff and the commander of the 1st Brigade on the line (major
+  
+    # generals), the two deputies, the commander of the 2nd Brigade and the head of conscription (brigadier generals). The Border'
+- id: mil_14nb1y
+  old: 唯一由准将指挥的旅
+  new: 唯一由少将指挥的旅
+- id: mil_14nb1y
+  old: commanded by a brigadier general.
+  new: commanded by a major general.
+- id: per_bvvrdy
+  old: 晋少将，是国防军仅有的两名将官之一。
+  new: 晋少将，当时国防军只有两名将官；2049 年将官编制扩大，他晋升中将。
+- id: per_bvvrdy
+  old: with the rank of major general, one of the Defence Force's two generals.
+  new: with the rank of major general, when the Defence Force had only two generals; he was made lieutenant general when their number was raised in 2049.
+- id: per_7xeft0
+  old: 晋升准将，是国防军仅有的两名将官之一。
+  new: 晋升准将，当时是国防军仅有的两名将官之一，2049 年晋少将。
+- id: per_7xeft0
+  old: as a brigadier general, one of the Defence Force's only two generals.
+  new: as a brigadier general, then one of the Defence Force's only two generals; he was promoted major general in 2049.
+# ---- the others
+- file: military/sultanate-of-nusira-3.yaml
+  old: 'the Chief of the General Staff is the only serving
+  
+    # major-general (the Crown Prince holds the same rank).'
+  new: 'the Chief of the General Staff is the only
+  
+    # lieutenant-general (M324; the Crown Prince is a major-general).'
+- id: per_yjh0sv
+  old: 晋升中将，被看作
+  new: 晋升中将，2048 年晋上将，被看作
+- id: per_yjh0sv
+  old: and a lieutenant general the next year, and is counted
+  new: and a lieutenant general the next year and a general in 2048, and is counted
+- id: per_mmb7n5
+  old: 海军总司令，海军少将。
+  new: 海军总司令，海军中将。
+- id: per_mmb7n5
+  old: with the rank of rear admiral.
+  new: with the rank of vice admiral.
+- id: per_9fjhay
+  old: 唯一的少将
+  new: 唯一的中将
+- id: per_9fjhay
+  old: the only major general in
+  new: the only lieutenant general in
+- id: per_0yt2xk
+  old: 卫队长，准将军衔。
+  new: 卫队长，少将军衔。
+- id: per_0yt2xk
+  old: with the rank of brigadier.
+  new: with the rank of major general.
+- id: per_2wwap9
+  old: 司令，准将。
+  new: 司令，少将。
+- id: per_2wwap9
+  old: with the rank of brigadier general.
+  new: with the rank of major general.
+# ---- China and the United States: head counts of commands whose figures were cut are tokens
+- id: mil_764h6z
+  old: 官兵和文职技术人员约一万二千人
+  new: 官兵和文职技术人员约 {{force.strength}} 人
+- id: mil_764h6z
+  old: Its twelve thousand sailors and civilian technicians vote
+  new: Its {{force.strength}} sailors and civilian technicians vote
+- id: mil_bzqtkr
+  old: 侦察和通信部队共两万人。
+  new: 侦察和通信部队共 {{force.strength}} 人。
+- id: mil_bzqtkr
+  old: has only some twenty thousand troops in its own hands
+  new: has only some {{force.strength}} troops in its own hands
+- id: mil_r9p23p
+  old: 侦察和训练部队，约两万人。
+  new: 侦察和训练部队，约 {{force.strength}} 人。
+- id: mil_r9p23p
+  old: training troops, some twenty thousand people.
+  new: training troops, some {{force.strength}} people.
+- id: per_ckk50s
+  old: 他替三十八万名士兵说话
+  new: 他替 {{mil_gyqjwc.force.strength/10000~1}} 万名士兵说话
+- id: per_ckk50s
+  old: He speaks for some 380,000 service members
+  new: He speaks for some {{mil_gyqjwc.force.strength}} service members
+# ---- Tsimarovo: English text names a rank as the Defence Force's ladder does (285 edits; German since M324)
+- id: per_0gfbnk
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_0gfbnk
+  old: pany (captain)
+  new: pany (Hauptmann)
+- id: per_0tg3tf
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_0tg3tf
+  old: ajor, lieutenant colonel), hol
+  new: ajor, Oberstleutnant), hol
+- id: per_0tg3tf
+  old: t II (colonel)
+  new: t II (Oberst)
+- id: per_1a294x
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_1a294x
+  old: lion (captain)
+  new: lion (Hauptmann)
+- id: per_1a294x
+  old: 'roup; lieutenant colonel from '
+  new: 'roup; Oberstleutnant from '
+- id: per_21fm6q
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_21fm6q
+  old: valy (captain, majo
+  new: valy (Hauptmann, majo
+- id: per_21fm6q
+  old: 'taff (lieutenant colonel), in '
+  new: 'taff (Oberstleutnant), in '
+- id: per_21fm6q
+  old: 'taff; colonel from '
+  new: 'taff; Oberst from '
+- id: per_289c2x
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_289c2x
+  old: Army (captain)
+  new: Army (Hauptmann)
+- id: per_289c2x
+  old: ajor, lieutenant colonel), tak
+  new: ajor, Oberstleutnant), tak
+- id: per_289c2x
+  old: Army (lieutenant colonel, colonel) unde
+  new: Army (Oberstleutnant, Oberst) unde
+- id: per_2ehm0y
+  old: ioned second lieutenant
+  new: ioned Leutnant
+- id: per_2ehm0y
+  old: ' III (lieutenant colonel)'
+  new: ' III (Oberstleutnant)'
+- id: per_2ehm0y
+  old: ' III (colonel)'
+  new: ' III (Oberst)'
+- id: per_2jytk0
+  old: ' as a second lieutenant; plat'
+  new: ' as a Leutnant; plat'
+- id: per_2jytk0
+  old: moted colonel in 20
+  new: moted Oberst in 20
+- id: per_2jytk0
+  old: ' as a colonel and w'
+  new: ' as an Oberst and w'
+- id: per_2jytk0
+  old: ' as a colonel in 20'
+  new: ' as an Oberst in 20'
+- id: per_2v7xt4
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_2v7xt4
+  old: ' III (captain, majo'
+  new: ' III (Hauptmann, majo'
+- id: per_2v7xt4
+  old: ajor, lieutenant colonel)
+  new: ajor, Oberstleutnant)
+- id: per_2v7xt4
+  old: 'taff; colonel from '
+  new: 'taff; Oberst from '
+- id: per_35g81k
+  old: ioned second lieutenant
+  new: ioned Leutnant
+- id: per_35g81k
+  old: roup (lieutenant colonel), bui
+  new: roup (Oberstleutnant), bui
+- id: per_35g81k
+  old: ters (colonel), dra
+  new: ters (Oberst), dra
+- id: per_35g81k
+  old: 'orce; major general from '
+  new: 'orce; Generalmajor from '
+- id: per_39mpn5
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_39mpn5
+  old: ters (captain, majo
+  new: ters (Hauptmann, majo
+- id: per_39mpn5
+  old: Army (lieutenant colonel), tak
+  new: Army (Oberstleutnant), tak
+- id: per_39mpn5
+  old: 'gf]]; colonel from '
+  new: 'gf]]; Oberst from '
+- id: per_44mkgn
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_44mkgn
+  old: ters (captain)
+  new: ters (Hauptmann)
+- id: per_44mkgn
+  old: 'hief; lieutenant colonel from '
+  new: 'hief; Oberstleutnant from '
+- id: per_4mrx7f
+  old: ioned ensign; join
+  new: ioned Leutnant zur See; join
+- id: per_4mrx7f
+  old: Base (lieutenant)
+  new: Base (Kapitänleutnant)
+- id: per_4mrx7f
+  old: 'lion; lieutenant commander from '
+  new: 'lion; Korvettenkapitän from '
+- id: per_4p0pna
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_4p0pna
+  old: ound (captain, majo
+  new: ound (Hauptmann, majo
+- id: per_4p0pna
+  old: Army (lieutenant colonel), tak
+  new: Army (Oberstleutnant), tak
+- id: per_4p0pna
+  old: 'zv]]; colonel from '
+  new: 'zv]]; Oberst from '
+- id: per_4py346
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_4py346
+  old: ct I (first lieutenant, captain), gua
+  new: ct I (Oberleutnant, Hauptmann), gua
+- id: per_4py346
+  old: lion (lieutenant colonel); whe
+  new: lion (Oberstleutnant); whe
+- id: per_4py346
+  old: 'ct I; colonel from '
+  new: 'ct I; Oberst from '
+- id: per_4zjspq
+  old: ioned ensign; join
+  new: ioned Leutnant zur See; join
+- id: per_4zjspq
+  old: boat (sub-lieutenant, lieutenant)
+  new: boat (Oberleutnant zur See, Kapitänleutnant)
+- id: per_4zjspq
+  old: Base (lieutenant commander)
+  new: Base (Korvettenkapitän)
+- id: per_4zjspq
+  old: 'Base; commander from '
+  new: 'Base; Fregattenkapitän from '
+- id: per_5mnv56
+  old: ioned second lieutenant
+  new: ioned Leutnant
+- id: per_5mnv56
+  old: Army (captain, majo
+  new: Army (Hauptmann, majo
+- id: per_5mnv56
+  old: t II (lieutenant colonel)
+  new: t II (Oberstleutnant)
+- id: per_5mnv56
+  old: 'icer; colonel from '
+  new: 'icer; Oberst from '
+- id: per_63660g
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_63660g
+  old: 'gade (captain), on '
+  new: 'gade (Hauptmann), on '
+- id: per_63660g
+  old: '9c]]; lieutenant colonel from '
+  new: '9c]]; Oberstleutnant from '
+- id: per_6f8wv2
+  old: ioned ensign
+  new: ioned Leutnant zur See
+- id: per_6f8wv2
+  old: tain (commander)
+  new: tain (Fregattenkapitän)
+- id: per_6f8wv2
+  old: ters (captain)
+  new: ters (Kapitän zur See)
+- id: per_6f8wv2
+  old: 'leet; rear admiral from '
+  new: 'leet; Konteradmiral from '
+- id: per_6kn1yr
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_6kn1yr
+  old: Army (first lieutenant, captain)
+  new: Army (Oberleutnant, Hauptmann)
+- id: per_6kn1yr
+  old: 'Army; lieutenant colonel from '
+  new: 'Army; Oberstleutnant from '
+- id: per_6q36jq
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_6q36jq
+  old: orce (captain) unde
+  new: orce (Hauptmann) unde
+- id: per_6q36jq
+  old: 'Wing; lieutenant colonel from '
+  new: 'Wing; Oberstleutnant from '
+- id: per_6wwzav
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_6wwzav
+  old: tery (first lieutenant, captain)
+  new: tery (Oberleutnant, Hauptmann)
+- id: per_7sn23y
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_7sn23y
+  old: dron (captain)
+  new: dron (Hauptmann)
+- id: per_996h4e
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_996h4e
+  old: Army (captain)
+  new: Army (Hauptmann)
+- id: per_996h4e
+  old: ctor (captain, majo
+  new: ctor (Hauptmann, majo
+- id: per_aa6vq3
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_aa6vq3
+  old: 8n]] (captain)
+  new: 8n]] (Hauptmann)
+- id: per_ar3h0k
+  old: ioned lieutenant
+  new: ioned Oberleutnant
+- id: per_ar3h0k
+  old: ajor, lieutenant colonel), wri
+  new: ajor, Oberstleutnant), wri
+- id: per_ar3h0k
+  old: ters (lieutenant colonel, colonel)
+  new: ters (Oberstleutnant, Oberst)
+- id: per_ay4bpe
+  old: ioned ensign; join
+  new: ioned Leutnant zur See; join
+- id: per_ay4bpe
+  old: maro (sub-lieutenant, lieutenant)
+  new: maro (Oberleutnant zur See, Kapitänleutnant)
+- id: per_ay4bpe
+  old: ters (lieutenant commander), arr
+  new: ters (Korvettenkapitän), arr
+- id: per_ay4bpe
+  old: lahy (commander)
+  new: lahy (Fregattenkapitän)
+- id: per_ay4bpe
+  old: 'v2]]; captain from '
+  new: 'v2]]; Kapitän zur See from '
+- id: per_azznbn
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_azznbn
+  old: raft (captain), fly
+  new: raft (Hauptmann), fly
+- id: per_b3ghyg
+  old: ioned lieutenant
+  new: ioned Oberleutnant
+- id: per_b3ghyg
+  old: ment (lieutenant colonel), res
+  new: ment (Oberstleutnant), res
+- id: per_b3ghyg
+  old: sion (colonel)
+  new: sion (Oberst)
+- id: per_bfjpef
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_bfjpef
+  old: 4d]] (lieutenant, captain)
+  new: 4d]] (Oberleutnant, Hauptmann)
+- id: per_bfjpef
+  old: '4d]]; lieutenant colonel from '
+  new: '4d]]; Oberstleutnant from '
+- id: per_bj00py
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_bj00py
+  old: ters (captain, majo
+  new: ters (Hauptmann, majo
+- id: per_bj00py
+  old: 'zone, lieutenant colonel from '
+  new: 'zone, Oberstleutnant from '
+- id: per_bq84rd
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_bq84rd
+  old: orce (captain); wro
+  new: orce (Hauptmann); wro
+- id: per_bq84rd
+  old: 'nm]]; lieutenant colonel from '
+  new: 'nm]]; Oberstleutnant from '
+- id: per_bstyxy
+  old: ioned ensign; join
+  new: ioned Leutnant zur See; join
+- id: per_bstyxy
+  old: base (sub-lieutenant, then lieutenant)
+  new: base (Oberleutnant zur See, then Kapitänleutnant)
+- id: per_bstyxy
+  old: ship (lieutenant commander) unde
+  new: ship (Korvettenkapitän) unde
+- id: per_bstyxy
+  old: 'a6]]; commander from '
+  new: 'a6]]; Fregattenkapitän from '
+- id: per_bx0qe3
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_bx0qe3
+  old: t II (captain); one
+  new: t II (Hauptmann); one
+- id: per_bx0qe3
+  old: ment; lieutenant colonel; unde
+  new: ment; Oberstleutnant; unde
+- id: per_bzweh0
+  old: nk of captain (medi
+  new: nk of Hauptmann (medi
+- id: per_bzweh0
+  old: ajor, lieutenant colonel)
+  new: ajor, Oberstleutnant)
+- id: per_bzweh0
+  old: ital (colonel), als
+  new: ital (Oberst), als
+- id: per_c14b1a
+  old: ioned ensign; join
+  new: ioned Leutnant zur See; join
+- id: per_c14b1a
+  old: base (lieutenant, lieutenant commander), sto
+  new: base (Kapitänleutnant, Korvettenkapitän), sto
+- id: per_c14b1a
+  old: ship (commander)
+  new: ship (Fregattenkapitän)
+- id: per_c14b1a
+  old: 'nder; captain from '
+  new: 'nder; Kapitän zur See from '
+- id: per_c3xerw
+  old: ioned captain
+  new: ioned Hauptmann
+- id: per_c3xerw
+  old: ' III; lieutenant colonel from '
+  new: ' III; Oberstleutnant from '
+- id: per_c3xyaf
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_c3xyaf
+  old: t II (lieutenant colonel) unde
+  new: t II (Oberstleutnant) unde
+- id: per_c3xyaf
+  old: 'tf]]; colonel from '
+  new: 'tf]]; Oberst from '
+- id: per_c6j4nm
+  old: ioned second lieutenant (engi
+  new: ioned Leutnant (engi
+- id: per_c6j4nm
+  old: roup (captain, majo
+  new: roup (Hauptmann, majo
+- id: per_c6j4nm
+  old: hool (lieutenant colonel)
+  new: hool (Oberstleutnant)
+- id: per_c6j4nm
+  old: 'hool; colonel from '
+  new: 'hool; Oberst from '
+- id: per_chqva4
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_chqva4
+  old: dron (lieutenant, captain); eje
+  new: dron (Oberleutnant, Hauptmann); eje
+- id: per_chqva4
+  old: orce (lieutenant colonel), und
+  new: orce (Oberstleutnant), und
+- id: per_chqva4
+  old: orce; colonel the s
+  new: orce; Oberst the s
+- id: per_d258dk
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_d258dk
+  old: 'lion (lieutenant, captain); in '
+  new: 'lion (Oberleutnant, Hauptmann); in '
+- id: per_d258dk
+  old: ajor, lieutenant colonel), tak
+  new: ajor, Oberstleutnant), tak
+- id: per_d3qs4q
+  old: ioned second lieutenant (engi
+  new: ioned Leutnant (engi
+- id: per_d3qs4q
+  old: dron (captain)
+  new: dron (Hauptmann)
+- id: per_d3qs4q
+  old: ters (lieutenant colonel)
+  new: ters (Oberstleutnant)
+- id: per_d432f6
+  old: moted captain in 20
+  new: moted Kapitän zur See in 20
+- id: per_d432f6
+  old: ' as a naval captain and b'
+  new: ' as a Kapitän zur See and b'
+- id: per_d432f6
+  old: ' as a naval captain, he r'
+  new: ' as a Kapitän zur See, he r'
+- id: per_d9662x
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_d9662x
+  old: lion (captain, majo
+  new: lion (Hauptmann, majo
+- id: per_d9662x
+  old: ajor, lieutenant colonel), wit
+  new: ajor, Oberstleutnant), wit
+- id: per_d9662x
+  old: 'wa]]; colonel from '
+  new: 'wa]]; Oberst from '
+- id: per_dzm1a6
+  old: ioned ensign; join
+  new: ioned Leutnant zur See; join
+- id: per_dzm1a6
+  old: tain (sub-lieutenant, then lieutenant) unde
+  new: tain (Oberleutnant zur See, then Kapitänleutnant) unde
+- id: per_dzm1a6
+  old: lahy (lieutenant commander), suc
+  new: lahy (Korvettenkapitän), suc
+- id: per_dzm1a6
+  old: lahy (commander)
+  new: lahy (Fregattenkapitän)
+- id: per_dzm1a6
+  old: 'leet; captain from '
+  new: 'leet; Kapitän zur See from '
+- id: per_ea2kwf
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_ea2kwf
+  old: lion (lieutenant, captain)
+  new: lion (Oberleutnant, Hauptmann)
+- id: per_ea2kwf
+  old: ajor, lieutenant colonel)
+  new: ajor, Oberstleutnant)
+- id: per_ea2kwf
+  old: 'xg]]; colonel from '
+  new: 'xg]]; Oberst from '
+- id: per_ehyyc1
+  old: ioned ensign; join
+  new: ioned Leutnant zur See; join
+- id: per_ehyyc1
+  old: pany (sub-lieutenant)
+  new: pany (Oberleutnant zur See)
+- id: per_ehyyc1
+  old: 'lion; lieutenant from '
+  new: 'lion; Kapitänleutnant from '
+- id: per_fagd0y
+  old: nk of captain
+  new: nk of Hauptmann
+- id: per_fagd0y
+  old: 'tial; lieutenant colonel from '
+  new: 'tial; Oberstleutnant from '
+- id: per_fnje5r
+  old: ioned second lieutenant
+  new: ioned Leutnant
+- id: per_fnje5r
+  old: ters (captain), hel
+  new: ters (Hauptmann), hel
+- id: per_fnje5r
+  old: ajor, lieutenant colonel), hol
+  new: ajor, Oberstleutnant), hol
+- id: per_fnje5r
+  old: 'mand (lieutenant colonel, colonel), in '
+  new: 'mand (Oberstleutnant, Oberst), in '
+- id: per_fnje5r
+  old: ters (colonel)
+  new: ters (Oberst)
+- id: per_g1fxjz
+  old: ioned ensign
+  new: ioned Leutnant zur See
+- id: per_g1fxjz
+  old: base (lieutenant)
+  new: base (Kapitänleutnant)
+- id: per_g1fxjz
+  old: mand (lieutenant commander)
+  new: mand (Korvettenkapitän)
+- id: per_g1fxjz
+  old: 'leet; commander from '
+  new: 'leet; Fregattenkapitän from '
+- id: per_ge3d8a
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_ge3d8a
+  old: Army (lieutenant colonel); too
+  new: Army (Oberstleutnant); too
+- id: per_ge3d8a
+  old: Army (colonel)
+  new: Army (Oberst)
+- id: per_ghckk6
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_ghckk6
+  old: Army (colonel; brig
+  new: Army (Oberst; brig
+- id: per_ghckk6
+  old: 'taff (major general from '
+  new: 'taff (Generalmajor from '
+- id: per_ghckk6
+  old: 'orce (lieutenant general from '
+  new: 'orce (Generalleutnant from '
+- id: per_gqvxag
+  old: ioned second lieutenant
+  new: ioned Leutnant
+- id: per_gqvxag
+  old: Army (captain, majo
+  new: Army (Hauptmann, majo
+- id: per_gqvxag
+  old: ajor, lieutenant colonel), kee
+  new: ajor, Oberstleutnant), kee
+- id: per_gqvxag
+  old: Base (lieutenant colonel)
+  new: Base (Oberstleutnant)
+- id: per_gqvxag
+  old: Army (colonel)
+  new: Army (Oberst)
+- id: per_gxe4px
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_gxe4px
+  old: ' III (captain); beg'
+  new: ' III (Hauptmann); beg'
+- id: per_h3ydmc
+  old: ioned ensign; join
+  new: ioned Leutnant zur See; join
+- id: per_h3ydmc
+  old: lion (lieutenant)
+  new: lion (Kapitänleutnant)
+- id: per_h3ydmc
+  old: lion (lieutenant commander)
+  new: lion (Korvettenkapitän)
+- id: per_he91fw
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_he91fw
+  old: lion (captain), wit
+  new: lion (Hauptmann), wit
+- id: per_he91fw
+  old: '46]]; lieutenant colonel from '
+  new: '46]]; Oberstleutnant from '
+- id: per_hwjyc1
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_hwjyc1
+  old: Army (lieutenant, captain), rot
+  new: Army (Oberleutnant, Hauptmann), rot
+- id: per_hwjyc1
+  old: roup (lieutenant colonel)
+  new: roup (Oberstleutnant)
+- id: per_jdze9p
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_jdze9p
+  old: lion (captain)
+  new: lion (Hauptmann)
+- id: per_jdze9p
+  old: '56]]; lieutenant colonel from '
+  new: '56]]; Oberstleutnant from '
+- id: per_jkht1v
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_jkht1v
+  old: Army (captain, majo
+  new: Army (Hauptmann, majo
+- id: per_jkht1v
+  old: '8a]]; lieutenant colonel from '
+  new: '8a]]; Oberstleutnant from '
+- id: per_jnqjm6
+  old: ioned lieutenant
+  new: ioned Oberleutnant
+- id: per_jnqjm6
+  old: Army (captain, majo
+  new: Army (Hauptmann, majo
+- id: per_jnqjm6
+  old: 'ison; lieutenant colonel from '
+  new: 'ison; Oberstleutnant from '
+- id: per_kftr5r
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_kftr5r
+  old: lion (lieutenant, captain)
+  new: lion (Oberleutnant, Hauptmann)
+- id: per_kftr5r
+  old: tion (captain, majo
+  new: tion (Hauptmann, majo
+- id: per_kftr5r
+  old: 'orce; lieutenant colonel from '
+  new: 'orce; Oberstleutnant from '
+- id: per_kz1ss3
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_kz1ss3
+  old: orce (first lieutenant), wor
+  new: orce (Oberleutnant), wor
+- id: per_kz1ss3
+  old: he]] (captain) unde
+  new: he]] (Hauptmann) unde
+- id: per_m36156
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_m36156
+  old: gade (captain)
+  new: gade (Hauptmann)
+- id: per_m36156
+  old: ters (lieutenant colonel), for
+  new: ters (Oberstleutnant), for
+- id: per_m36156
+  old: '0y]]; colonel from '
+  new: '0y]]; Oberst from '
+- id: per_m3xd38
+  old: ioned ensign; join
+  new: ioned Leutnant zur See; join
+- id: per_m3xd38
+  old: boat (sub-lieutenant, lieutenant)
+  new: boat (Oberleutnant zur See, Kapitänleutnant)
+- id: per_m3xd38
+  old: 'base; lieutenant commander from '
+  new: 'base; Korvettenkapitän from '
+- id: per_mqk6ap
+  old: ' as a lieutenant (engi'
+  new: ' as an Oberleutnant (engi'
+- id: per_mqk6ap
+  old: he]] (lieutenant colonel)
+  new: he]] (Oberstleutnant)
+- id: per_mqk6ap
+  old: 'orce; colonel from '
+  new: 'orce; Oberst from '
+- id: per_mztkxy
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_mztkxy
+  old: camp (captain, majo
+  new: camp (Hauptmann, majo
+- id: per_mztkxy
+  old: ment (lieutenant colonel)
+  new: ment (Oberstleutnant)
+- id: per_mztkxy
+  old: ' III; colonel from '
+  new: ' III; Oberst from '
+- id: per_mztkxy
+  old: 'was a second lieutenant then '
+  new: 'was a Leutnant then '
+- id: per_p2qha8
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_p2qha8
+  old: nder (lieutenant, captain)
+  new: nder (Oberleutnant, Hauptmann)
+- id: per_p2qha8
+  old: orce (lieutenant colonel), dir
+  new: orce (Oberstleutnant), dir
+- id: per_p2qha8
+  old: 'orce; colonel from '
+  new: 'orce; Oberst from '
+- id: per_pnf2se
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_pnf2se
+  old: roup (lieutenant colonel, colonel)
+  new: roup (Oberstleutnant, Oberst)
+- id: per_pyjqp6
+  old: ioned captain and p
+  new: ioned Hauptmann and p
+- id: per_pyjqp6
+  old: ajor, lieutenant colonel), che
+  new: ajor, Oberstleutnant), che
+- id: per_pyjqp6
+  old: fice (colonel), run
+  new: fice (Oberst), run
+- id: per_s57hxr
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_s57hxr
+  old: ters (captain, majo
+  new: ters (Hauptmann, majo
+- id: per_s57hxr
+  old: ajor, lieutenant colonel), hol
+  new: ajor, Oberstleutnant), hol
+- id: per_s57hxr
+  old: Army (colonel) unde
+  new: Army (Oberst) unde
+- id: per_sf0m9c
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_sf0m9c
+  old: t II (captain)
+  new: t II (Hauptmann)
+- id: per_sf0m9c
+  old: ment (lieutenant colonel)
+  new: ment (Oberstleutnant)
+- id: per_sf0m9c
+  old: 't II; colonel from '
+  new: 't II; Oberst from '
+- id: per_sr4nf5
+  old: ioned ensign
+  new: ioned Leutnant zur See
+- id: per_sr4nf5
+  old: lahy (lieutenant, lieutenant commander)
+  new: lahy (Kapitänleutnant, Korvettenkapitän)
+- id: per_sr4nf5
+  old: 'leet; commander from '
+  new: 'leet; Fregattenkapitän from '
+- id: per_sx5zwa
+  old: ioned second lieutenant
+  new: ioned Leutnant
+- id: per_sx5zwa
+  old: roup (lieutenant colonel), dir
+  new: roup (Oberstleutnant), dir
+- id: per_sx5zwa
+  old: roup (colonel)
+  new: roup (Oberst)
+- id: per_sx5zwa
+  old: 'ence; major general from '
+  new: 'ence; Generalmajor from '
+- id: per_t92tzv
+  old: ioned second lieutenant
+  new: ioned Leutnant
+- id: per_t92tzv
+  old: roup (lieutenant colonel)
+  new: roup (Oberstleutnant)
+- id: per_t92tzv
+  old: Army (colonel; brig
+  new: Army (Oberst; brig
+- id: per_t92tzv
+  old: 'roup; major general from '
+  new: 'roup; Generalmajor from '
+- id: per_ta8ya3
+  old: ioned lieutenant
+  new: ioned Oberleutnant
+- id: per_ta8ya3
+  old: orce (captain, majo
+  new: orce (Hauptmann, majo
+- id: per_ta8ya3
+  old: 'orce; lieutenant colonel from '
+  new: 'orce; Oberstleutnant from '
+- id: per_vh0nyf
+  old: ioned second lieutenant
+  new: ioned Leutnant
+- id: per_vh0nyf
+  old: army (colonel)
+  new: army (Oberst)
+- id: per_vh0nyf
+  old: 'dier, major general from '
+  new: 'dier, Generalmajor from '
+- id: per_vh0nyf
+  old: 'army (lieutenant general from '
+  new: 'army (Generalleutnant from '
+- id: per_w1ttfv
+  old: ioned second lieutenant
+  new: ioned Leutnant
+- id: per_w1ttfv
+  old: ters (lieutenant colonel, colonel), hel
+  new: ters (Oberstleutnant, Oberst), hel
+- id: per_w1ttfv
+  old: 'orce; major general from '
+  new: 'orce; Generalmajor from '
+- id: per_wy8xx0
+  old: ioned captain
+  new: ioned Hauptmann
+- id: per_wy8xx0
+  old: 'ct I, lieutenant colonel from '
+  new: 'ct I, Oberstleutnant from '
+- id: per_x5m0p3
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_x5m0p3
+  old: orce (lieutenant colonel), set
+  new: orce (Oberstleutnant), set
+- id: per_x5m0p3
+  old: orce (colonel)
+  new: orce (Oberst)
+- id: per_xdbt9x
+  old: ioned ensign; join
+  new: ioned Leutnant zur See; join
+- id: per_xdbt9x
+  old: mand (sub-lieutenant, then
+  new: mand (Oberleutnant zur See, then
+- id: per_xdbt9x
+  old: ters (lieutenant commander)
+  new: ters (Korvettenkapitän)
+- id: per_xdbt9x
+  old: 'pq]]; Commander from '
+  new: 'pq]]; Fregattenkapitän from '
+- id: per_y5y05z
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_y5y05z
+  old: Army (captain, majo
+  new: Army (Hauptmann, majo
+- id: per_y5y05z
+  old: ajor, lieutenant colonel); put
+  new: ajor, Oberstleutnant); put
+- id: per_y5y05z
+  old: taff (lieutenant colonel)
+  new: taff (Oberstleutnant)
+- id: per_y5y05z
+  old: Army (colonel)
+  new: Army (Oberst)
+- id: per_yav2nb
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_yav2nb
+  old: Army (lieutenant colonel) unde
+  new: Army (Oberstleutnant) unde
+- id: per_yav2nb
+  old: 'Army; colonel from '
+  new: 'Army; Oberst from '
+- id: per_yqx3qn
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_yqx3qn
+  old: dron (lieutenant, captain) unde
+  new: dron (Oberleutnant, Hauptmann) unde
+- id: per_yqx3qn
+  old: 'a8]]; lieutenant colonel from '
+  new: 'a8]]; Oberstleutnant from '
+- id: per_z2a8xg
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_z2a8xg
+  old: Army (lieutenant colonel, colonel)
+  new: Army (Oberstleutnant, Oberst)
+- id: per_z2a8xg
+  old: 'ct I; major general from '
+  new: 'ct I; Generalmajor from '
+- id: per_z6c5gf
+  old: ioned second lieutenant; join
+  new: ioned Leutnant; join
+- id: per_z6c5gf
+  old: Army (captain, majo
+  new: Army (Hauptmann, majo
+- id: per_z6c5gf
+  old: Army (lieutenant colonel), wit
+  new: Army (Oberstleutnant), wit
+- id: per_z6c5gf
+  old: Army (colonel) unde
+  new: Army (Oberst) unde
+- id: per_zzmp07
+  old: tial (lieutenant colonel), try
+  new: tial (Oberstleutnant), try
+- id: per_zzmp07
+  old: tial (colonel)
+  new: tial (Oberst)
+# ---- head counts typed in Chinese numerals that are a force's strength: tokens (170 edits; the figure check reads Chinese numerals since M324)
+- id: poi_d17hy0
+  old: 一千四百人
+  new: ' {{mil_9qr4pr.force.strength}} 人'
+- id: poi_8dd31y
+  old: 七百人
+  new: ' {{mil_brq4k3.force.strength}} 人'
+- id: poi_xf8eej
+  old: 两千六百人
+  new: ' {{mil_8dhpb7.force.strength}} 人'
+- id: poi_fpkqk0
+  old: 一万一千五百人
+  new: ' {{mil_awret1.force.strength}} 人'
+- id: poi_8gk3xh
+  old: 四百五十人
+  new: ' {{mil_b9n891.force.strength}} 人'
+- id: poi_3hv66f
+  old: 四千人
+  new: ' {{mil_014mn9.force.strength}} 人'
+- id: poi_yvgf11
+  old: 九百五十人
+  new: ' {{mil_775cd0.force.strength}} 人'
+- id: poi_c4k9wk
+  old: 四百五十人
+  new: ' {{mil_2s4p3b.force.strength}} 人'
+- id: poi_yqjdax
+  old: 七百人
+  new: ' {{mil_z8v6jc.force.strength}} 人'
+- id: poi_sb1m8c
+  old: 五百人
+  new: ' {{mil_yn8jk2.force.strength}} 人'
+- id: poi_bgdf2k
+  old: 七百人
+  new: ' {{mil_jph5vk.force.strength}} 人'
+- id: poi_ap8ykc
+  old: 九千五百人
+  new: '{{mil_smfhnc.force.strength}} 人'
+- id: poi_r1n0g1
+  old: 九百五十人
+  new: ' {{mil_62bvbr.force.strength}} 人'
+- id: poi_vq1jff
+  old: 八百五十人
+  new: ' {{mil_ghcdkg.force.strength}} 人'
+- id: poi_ck55v2
+  old: 九百人
+  new: ' {{mil_cf5qea.force.strength}} 人'
+- id: poi_xjq9b3
+  old: 一千三百人
+  new: ' {{mil_rystvy.force.strength}} 人'
+- id: mil_0amb1e
+  old: 三千六百人
+  new: ' {{force.strength}} 人'
+- id: mil_0bqn23
+  old: 九百名
+  new: '{{force.strength}} 名'
+- id: mil_1918e1
+  old: 七百五十名
+  new: ' {{force.strength}} 名'
+- id: mil_1trfec
+  old: 九百人
+  new: ' {{force.strength}} 人'
+- id: mil_1xjtb1
+  old: 九千八百人
+  new: '{{force.strength}} 人'
+- id: mil_2bsqqw
+  old: 九百人
+  new: ' {{force.strength}} 人'
+- id: mil_2d0dmk
+  old: 三百五十人
+  new: ' {{force.strength}} 人'
+- id: mil_2mtwtc
+  old: 九百五十名
+  new: ' {{force.strength}} 名'
+- id: mil_2p9rfm
+  old: 五百名
+  new: ' {{force.strength}} 名'
+- id: mil_2rct76
+  old: 六百人
+  new: ' {{force.strength}} 人'
+- id: mil_301nag
+  old: 一百五十万人
+  new: ' {{force.strength}} 人'
+- id: mil_3d0wqj
+  old: 六千四百人
+  new: '{{force.strength}} 人'
+- id: mil_3d452y
+  old: 九百五十名
+  new: ' {{force.strength}} 名'
+- id: mil_3d452y
+  old: 九百五十人
+  new: ' {{force.strength}} 人'
+- id: mil_3g9xx6
+  old: 八百五十名
+  new: ' {{force.strength}} 名'
+- id: mil_3ja95s
+  old: 二百五十人
+  new: ' {{force.strength}} 人'
+- id: mil_42tb6v
+  old: 两百五十人
+  new: ' {{force.strength}} 人'
+- id: mil_4h6b4w
+  old: 一万八千名
+  new: ' {{force.strength}} 名'
+- id: mil_56g3en
+  old: 一万二千名
+  new: ' {{force.strength}} 名'
+- id: mil_5cktrw
+  old: 一千五百人
+  new: ' {{force.strength}} 人'
+- id: mil_5kzsqd
+  old: 一千五百人
+  new: '{{force.strength}} 人'
+- id: mil_6qawbh
+  old: 九百八十人
+  new: '{{force.strength}} 人'
+- id: mil_6vx0vf
+  old: 二万五百人
+  new: ' {{force.strength}} 人'
+- id: mil_7gbtve
+  old: 全营六百人
+  new: 全营 {{force.strength}} 人
+- id: mil_7pyr3q
+  old: 九千人
+  new: ' {{force.strength}} 人'
+- id: mil_7vnxht
+  old: 六万九千名
+  new: ' {{force.strength}} 名'
+- id: mil_8dpgba
+  old: 三百人
+  new: ' {{force.strength}} 人'
+- id: mil_8gngvr
+  old: 一万四千人
+  new: ' {{force.strength}} 人'
+- id: mil_8xne93
+  old: 一万两千五百人
+  new: '{{force.strength}} 人'
+- id: mil_90rvy6
+  old: 十七万人
+  new: '{{force.strength}} 人'
+- id: mil_94gfh0
+  old: 六万人
+  new: ' {{force.strength}} 人'
+- id: mil_98btv9
+  old: 一万四千人
+  new: ' {{force.strength}} 人'
+- id: mil_9t48w7
+  old: 三万人
+  new: ' {{force.strength}} 人'
+- id: mil_a01zwd
+  old: 六百五十名
+  new: ' {{force.strength}} 名'
+- id: mil_baeefk
+  old: 一千人
+  new: ' {{force.strength}} 人'
+- id: mil_bjehzh
+  old: 九百五十人
+  new: '{{force.strength}} 人'
+- id: mil_btftyg
+  old: 两千八百人
+  new: ' {{force.strength}} 人'
+- id: mil_d003me
+  old: 一百五十人
+  new: ' {{force.strength}} 人'
+- id: mil_dj3znc
+  old: 十二万五千人
+  new: ' {{force.strength}} 人'
+- id: mil_dxsnbs
+  old: 七百人
+  new: '{{force.strength}} 人'
+- id: mil_e0g278
+  old: 九百名
+  new: ' {{force.strength}} 名'
+- id: mil_fva82n
+  old: 三千六百名
+  new: ' {{force.strength}} 名'
+- id: mil_h3egz2
+  old: 九百五十人
+  new: '{{force.strength}} 人'
+- id: mil_h8q3r6
+  old: 一百六十人
+  new: '{{force.strength}} 人'
+- id: mil_hkrqvm
+  old: 九百八十人
+  new: ' {{force.strength}} 人'
+- id: mil_hr1nrb
+  old: 二百万人
+  new: ' {{force.strength}} 人'
+- id: mil_j7w1rs
+  old: 十一万八千人
+  new: ' {{force.strength}} 人'
+- id: mil_jahrfv
+  old: 一百六十人
+  new: ' {{force.strength}} 人'
+- id: mil_jgk5a9
+  old: 七千二百人
+  new: ' {{force.strength}} 人'
+- id: mil_kxkkn1
+  old: 一千五百名
+  new: ' {{force.strength}} 名'
+- id: mil_msq3fx
+  old: 八万五千人
+  new: ' {{force.strength}} 人'
+- id: mil_nghs1n
+  old: 三万人
+  new: ' {{force.strength}} 人'
+- id: mil_nk7q1f
+  old: 一千五百人
+  new: ' {{force.strength}} 人'
+- id: mil_p70f0x
+  old: 六千名
+  new: ' {{force.strength}} 名'
+- id: mil_pepjtn
+  old: 八百名
+  new: ' {{force.strength}} 名'
+- id: mil_pxqwe8
+  old: 九百人
+  new: ' {{force.strength}} 人'
+- id: mil_qcpe6y
+  old: 八百人
+  new: ' {{force.strength}} 人'
+- id: mil_qgbw17
+  old: 三千人
+  new: ' {{force.strength}} 人'
+- id: mil_qjwyc0
+  old: 四千五百人
+  new: ' {{force.strength}} 人'
+- id: mil_r8k95c
+  old: 两百八十人
+  new: ' {{force.strength}} 人'
+- id: mil_rbxzyc
+  old: 七百名
+  new: ' {{force.strength}} 名'
+- id: mil_s0196m
+  old: 九百人
+  new: ' {{force.strength}} 人'
+- id: mil_s9j0qj
+  old: 一千五百人
+  new: ' {{force.strength}} 人'
+- id: mil_t5jmjg
+  old: 一万三千人
+  new: ' {{force.strength}} 人'
+- id: mil_tcbd36
+  old: 四百五十人
+  new: '{{force.strength}} 人'
+- id: mil_vk31kb
+  old: 四千二百人
+  new: ' {{force.strength}} 人'
+- id: mil_vzbp8b
+  old: 四千人
+  new: '{{force.strength}} 人'
+- id: mil_wa3akf
+  old: 七百人
+  new: '{{force.strength}} 人'
+- id: mil_wry76w
+  old: 七千六百人
+  new: ' {{force.strength}} 人'
+- id: mil_ws39as
+  old: 一万二千人
+  new: ' {{force.strength}} 人'
+- id: mil_ww5g1n
+  old: 九百人
+  new: ' {{force.strength}} 人'
+- id: mil_xn7qsy
+  old: 三万四千人
+  new: ' {{force.strength}} 人'
+- id: mil_y6j1cm
+  old: 两万两千人
+  new: ' {{force.strength}} 人'
+- id: mil_zbgtcj
+  old: 六千人
+  new: ' {{force.strength}} 人'
+- id: mil_zf56w5
+  old: 五千名
+  new: ' {{force.strength}} 名'
+- id: mil_zs7qdt
+  old: 兵力五千八百人
+  new: 兵力 {{force.strength}} 人
+- id: mil_zs7qdt
+  old: 两万两千名
+  new: ' {{mil_y6j1cm.force.strength}} 名'
+- id: mil_zwd0d3
+  old: 到约四千人，掩
+  new: 到约 {{force.strength}} 人，掩
+- id: mil_zwd0d3
+  old: 。这四千人是各
+  new: 。这 {{force.strength}} 人是各
+- id: mil_zwd0d3
+  old: 一万两千名
+  new: ' {{mil_ws39as.force.strength}} 名'
+- id: per_0c6zn0
+  old: 九百多人
+  new: ' {{mil_zbv7aj.force.strength}} 多人'
+- id: per_0yt2xk
+  old: 三千人
+  new: ' {{mil_qgbw17.force.strength}} 人'
+- id: per_0z9b01
+  old: 九百名
+  new: ' {{mil_pxqwe8.force.strength}} 名'
+- id: per_2wwap9
+  old: 一千五百人
+  new: ' {{mil_kxkkn1.force.strength}} 人'
+- id: per_2wwap9
+  old: 1,500 troops
+  new: '{{mil_kxkkn1.force.strength}} troops'
+- id: per_31gdgk
+  old: 四千五百名
+  new: ' {{mil_qjwyc0.force.strength}} 名'
+- id: per_4cg73s
+  old: 四千人
+  new: ' {{mil_014mn9.force.strength}} 人'
+- id: per_78vh76
+  old: 9,500 people
+  new: '{{mil_smfhnc.force.strength}} people'
+- id: per_9bj373
+  old: 一万八千人
+  new: ' {{mil_4h6b4w.force.strength}} 人'
+- id: per_9bj373
+  old: 18,000 people
+  new: '{{mil_4h6b4w.force.strength}} people'
+- id: per_9fjhay
+  old: 四千人
+  new: ' {{div_gd73a5.nation.military.active}} 人'
+- id: per_9napyw
+  old: 六千人
+  new: ' {{mil_1n61xm.force.strength}} 人'
+- id: per_a7tnnq
+  old: 四千人
+  new: ' {{div_gd73a5.nation.military.active}} 人'
+- id: per_ap6bys
+  old: 一万六千名
+  new: ' {{mil_2vmwmv.force.strength}} 名'
+- id: per_ap6bys
+  old: 16,000 soldiers
+  new: '{{mil_2vmwmv.force.strength}} soldiers'
+- id: per_ay14br
+  old: 八百人
+  new: ' {{mil_qcpe6y.force.strength}} 人'
+- id: per_ay14br
+  old: 800 men
+  new: '{{mil_qcpe6y.force.strength}} men'
+- id: per_b140c4
+  old: 八百名
+  new: ' {{mil_qcpe6y.force.strength}} 名'
+- id: per_bankpt
+  old: 一千三百人
+  new: ' {{mil_01qzdc.force.strength}} 人'
+- id: per_bankpt
+  old: 1,300 men
+  new: '{{mil_01qzdc.force.strength}} men'
+- id: per_bmes3d
+  old: 一百六十名
+  new: '{{mil_h8q3r6.force.strength}} 名'
+- id: per_bvvrdy
+  old: 一万二千人
+  new: '{{mil_56g3en.force.strength}} 人'
+- id: per_cfawhz
+  old: 一万人
+  new: ' {{mil_xgmfer.force.strength}} 人'
+- id: per_d10g65
+  old: 六千人
+  new: ' {{div_gebca7.nation.military.active}} 人'
+- id: per_d1hmav
+  old: 九百人
+  new: ' {{mil_ssm1p2.force.strength}} 人'
+- id: per_d1hmav
+  old: 900 people
+  new: '{{mil_ssm1p2.force.strength}} people'
+- id: per_dbr6e7
+  old: 两千八百人
+  new: ' {{mil_vgvy2c.force.strength}} 人'
+- id: per_e174ar
+  old: 二千八百名
+  new: ' {{mil_vgvy2c.force.strength}} 名'
+- id: per_e174ar
+  old: 2,800 men
+  new: '{{mil_vgvy2c.force.strength}} men'
+- id: per_ek7y39
+  old: 九百人
+  new: ' {{mil_s0196m.force.strength}} 人'
+- id: per_eqd88n
+  old: 三千二百名
+  new: ' {{mil_kzhp54.force.strength}} 名'
+- id: per_eqd88n
+  old: 3,200 troops
+  new: '{{mil_kzhp54.force.strength}} troops'
+- id: per_gfm9fn
+  old: 六百多人
+  new: ' {{mil_b0dh7w.force.strength}} 多人'
+- id: per_gfm9fn
+  old: 600 people
+  new: '{{mil_b0dh7w.force.strength}} people'
+- id: per_jayh1e
+  old: 一万七千人
+  new: ' {{mil_y95yew.force.strength}} 人'
+- id: per_jgtfyv
+  old: 七万多名
+  new: ' {{mil_t4mctc.force.strength}} 多名'
+- id: per_jkgzd7
+  old: 四千人
+  new: ' {{mil_zwd0d3.force.strength}} 人'
+- id: per_jt35xn
+  old: 四千二百人
+  new: ' {{mil_z72gff.force.strength}} 人'
+- id: per_jt35xn
+  old: 4,200 men
+  new: '{{mil_z72gff.force.strength}} men'
+- id: per_kcq4kc
+  old: 一百五十万人
+  new: ' {{mil_301nag.force.strength}} 人'
+- id: per_m9d5dv
+  old: 四千三百人
+  new: ' {{mil_yyass0.force.strength}} 人'
+- id: per_majdpd
+  old: 四千八百人
+  new: '{{mil_ys9wnj.force.strength}} 人'
+- id: per_mmb7n5
+  old: 三千五百人
+  new: ' {{mil_6n28q6.force.strength}} 人'
+- id: per_mmb7n5
+  old: 3,500 sailors
+  new: '{{mil_6n28q6.force.strength}} sailors'
+- id: per_ng111p
+  old: 八万五千名
+  new: ' {{mil_msq3fx.force.strength}} 名'
+- id: per_p77hky
+  old: 四千名
+  new: ' {{mil_zwd0d3.force.strength}} 名'
+- id: per_pfjk77
+  old: 一千三百人
+  new: ' {{mil_we4p7d.force.strength}} 人'
+- id: per_pfjk77
+  old: 1,300 people
+  new: '{{mil_we4p7d.force.strength}} people'
+- id: per_pfkjag
+  old: 八百名
+  new: ' {{mil_krys2k.force.strength}} 名'
+- id: per_pgsde1
+  old: 五千人
+  new: ' {{mil_2t6mv7.force.strength}} 人'
+- id: per_pyfz37
+  old: 一千五百名
+  new: ' {{mil_5kzsqd.force.strength}} 名'
+- id: per_qt1v57
+  old: 九千人
+  new: ' {{div_38z2mg.nation.military.active}} 人'
+- id: per_s73ymj
+  old: 八百名
+  new: '{{mil_qcpe6y.force.strength}} 名'
+- id: per_sebbgh
+  old: 六千五百名
+  new: ' {{mil_2gxqgj.force.strength}} 名'
+- id: per_sebbgh
+  old: 6,500 men
+  new: '{{mil_2gxqgj.force.strength}} men'
+- id: per_sebt3v
+  old: 四千五百名
+  new: '{{mil_pg5wqd.force.strength}} 名'
+- id: per_sfrvq1
+  old: 二百五十人
+  new: ' {{mil_3ja95s.force.strength}} 人'
+- id: per_sfrvq1
+  old: 250 members
+  new: '{{mil_3ja95s.force.strength}} members'
+- id: per_te9s92
+  old: 四千八百人
+  new: ' {{mil_ys9wnj.force.strength}} 人'
+- id: per_te9s92
+  old: 4,800 people
+  new: '{{mil_ys9wnj.force.strength}} people'
+- id: per_tv486r
+  old: 三千六百名
+  new: '{{mil_a8jmj7.force.strength}} 名'
+- id: per_tv486r
+  old: 3,600 soldiers
+  new: '{{mil_a8jmj7.force.strength}} soldiers'
+- id: per_v77yj5
+  old: 一千人
+  new: ' {{mil_baeefk.force.strength}} 人'
+- id: per_va49kh
+  old: 九千名
+  new: ' {{mil_7pyr3q.force.strength}} 名'
+- id: per_wytaeb
+  old: 三千名
+  new: ' {{mil_pf0rgy.force.strength}} 名'
+- id: per_y8h17c
+  old: 九百八十人
+  new: ' {{mil_nbtag0.force.strength}} 人'
+- id: per_y8h17c
+  old: 980 people
+  new: '{{mil_nbtag0.force.strength}} people'
+- id: per_ykbptq
+  old: 二百五十人
+  new: ' {{mil_3ja95s.force.strength}} 人'
+- id: per_ykbptq
+  old: 250 strong
+  new: '{{mil_3ja95s.force.strength}} strong'
+- id: per_z7p57p
+  old: 一千一百人
+  new: ' {{mil_c8x5r6.force.strength}} 人'
+- id: per_z7p57p
+  old: 1,100 men
+  new: '{{mil_c8x5r6.force.strength}} men'
+- id: cfl_tqpyhf
+  old: 四千人
+  new: ' {{mil_zwd0d3.force.strength}} 人'
+- id: cfl_qbkys4
+  old: 五千名
+  new: ' {{mil_zf56w5.force.strength}} 名'
+- id: mil_8f88p9
+  old: 七百五十人
+  new: ' {{force.strength}} 人'

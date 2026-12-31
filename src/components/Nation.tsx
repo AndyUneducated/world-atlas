@@ -472,6 +472,10 @@ function ArmedForces({
           ...(m.service
             ? ([[t("service", lang), m.service[lang]]] as [string, ReactNode][])
             : []),
+          // a state whose ranks are inflated on purpose says so in a field of its own (M324), and here is where it is shown
+          ...(m.rank_inflation
+            ? ([[t("rankInflation", lang), m.rank_inflation[lang]]] as [string, ReactNode][])
+            : []),
           [
             t("forces", lang),
             m.forces.length ? (

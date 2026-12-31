@@ -8,6 +8,7 @@ forces:
   - id: mil_awret1
     precedence: 1
     state: div_cdmbhq
+    regular: true
     type: service
     branch: air_force
     arms: [air]
@@ -57,10 +58,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
       en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
@@ -432,6 +433,7 @@ forces:
   - id: mil_014mn9
     precedence: 14
     state: div_cdmbhq
+    regular: true
     type: command
     branch: space_force
     arms: [space]
@@ -471,10 +473,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "深灰绿常服，立领改翻领，左臂盟徽臂章（盟蓝底，金色圆盘和四片互不相连的白桨），右臂是本人国籍的小国旗；贝雷帽，兵种色帽徽底（步兵绿、装甲黑、炮兵红、网络紫、军医白、航天深蓝、空军天蓝）。"
       en: "A dark grey-green service uniform, the old stand-up collar now turned down; on the left sleeve the Union patch (a gold disc and four separate white oar blades on Union blue), on the right a small flag of the wearer's own nationality; a beret with a cap badge backed in the colour of the arm (infantry green, armour black, artillery red, cyber purple, medical white, space dark blue, air force sky blue)."
@@ -607,6 +609,7 @@ forces:
   - id: mil_9qr4pr
     precedence: 19
     state: div_cdmbhq
+    regular: true
     type: guard
     names: {zh: "大公卫队", en: "Grand Ducal Guard", art-x-meersk: "Groothertogelike Garde"}
     founded: "1573"
@@ -644,10 +647,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "绛红上衣，黑裤侧缝金绦，黑色矮筒帽上插一根游隼羽；军官佩金色绶带，骑兵外加短披风。平日执勤穿黑色作训服，左臂绣金隼。"
       en: "A crimson tunic, black trousers with gold braid down the seam and a low black shako with a single peregrine feather; officers wear a gold sash and the cavalry a short cape. For everyday duty, black working dress with a gold falcon on the left sleeve."
@@ -722,6 +725,7 @@ forces:
   - id: mil_8dhpb7
     precedence: 22
     state: div_cdmbhq
+    regular: true
     type: coast_guard
     charge: falcon_anchor
     names: {zh: "大公国海岸警卫队", en: "Coast Guard of the Grand Duchy", art-x-meersk: "Kustwacht van het Groothertogdom"}
@@ -760,10 +764,10 @@ forces:
       - {zh: "少校", en: "Lieutenant Commander"}
       - {zh: "中校", en: "Commander"}
       - {zh: "上校", en: "Captain"}
-      - {zh: "准将", en: "Commodore"}
-      - {zh: "少将", en: "Rear Admiral"}
-      - {zh: "中将", en: "Vice Admiral"}
-      - {zh: "上将", en: "Admiral"}
+      - {zh: "准将", en: "Commodore", grade: brigadier}
+      - {zh: "少将", en: "Rear Admiral", grade: major_general}
+      - {zh: "中将", en: "Vice Admiral", grade: lieutenant_general}
+      - {zh: "上将", en: "Admiral", grade: general}
     uniform:
       zh: "藏青双排扣上衣，金色袖环，白顶大檐帽，帽徽是锚上一只金隼；出海穿橙色救生工作服，胸前白字写船名。"
       en: "A navy double-breasted jacket with gold sleeve rings and a white-topped peaked cap whose badge is a gold falcon on an anchor; at sea, orange survival overalls with the vessel's name in white on the chest."
@@ -872,6 +876,7 @@ forces:
   - id: mil_8z5s48
     precedence: 26
     state: div_cdmbhq
+    regular: false
     type: militia
     charge: oak
     names: {zh: "大公国志愿后备队", en: "Volunteer Reserve of the Grand Duchy", art-x-meersk: "Vriwillige Reserve van het Groothertogdom"}
@@ -908,10 +913,10 @@ forces:
       - {zh: "少校", en: "Major"}
       - {zh: "中校", en: "Lieutenant Colonel"}
       - {zh: "上校", en: "Colonel"}
-      - {zh: "准将", en: "Brigadier General"}
-      - {zh: "少将", en: "Major General"}
-      - {zh: "中将", en: "Lieutenant General"}
-      - {zh: "上将", en: "General"}
+      - {zh: "准将", en: "Brigadier General", grade: brigadier}
+      - {zh: "少将", en: "Major General", grade: major_general}
+      - {zh: "中将", en: "Lieutenant General", grade: lieutenant_general}
+      - {zh: "上将", en: "General", grade: general}
     uniform:
       zh: "灰绿色作训服，左臂绣一只金隼，软檐帽；正式场合穿深灰上衣，绛红领章，不佩剑。"
       en: "Grey-green working dress with a gold falcon on the left sleeve and a soft peaked cap; on formal occasions a dark grey jacket with crimson collar patches and no sword."

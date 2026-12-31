@@ -1,0 +1,1491 @@
+# M324 (m324_ranks.py): the decisions of the rank uplift, the owner's plan of 2026-12-30 carried out on the people there are,
+# and of its review (2026-12-31).
+#
+# states      each state that has forces: the family of its regime (nation.regime)
+# inflation   the states whose ranks are inflated on purpose: the sentence their card shows (nation.military.rank_inflation)
+# regular     each force with none above it: whether its state's regular strength counts it
+# active      a state's regular strength where it was not the sum of its regular forces (nation.military.active), from → to
+# ladders     by force: `grades` (rung → its grade), `add` (new rungs, at the top or `after` a rung), `en` (a rung's English
+#             name changed), `retire` (rungs a reform took off the ladder, with the year: they stay, with `until`)
+# ungraded    a ladder with no rung that stands for a general officer's grade
+# promotions  who holds which rank now, the rank the decision was taken on (`was`), and the entries the career gains (`steps`:
+#             one a grade, each in a year after the last promotion the career states; a reform's exchange of ranks is one)
+# rank_en     a ladder's English names changed: the cards of that state that bear exactly that rank follow
+# strengths   a force's strength, from → to; `apart` the same for a count held apart that is the whole strength
+# commands    theatres and unified commands: their people are the services' under their command (as: under_command)
+# fields      a force's own line set: a branch or a type corrected, or people said to be counted in other forces
+# branches    derived: a state's record no longer lists each force's branches (the build writes them from the force cards)
+states:
+  'country:CN': cadre
+  'country:US': electoral
+  div_0cazhp: communal
+  div_38z2mg: court
+  div_3w5wwh: mercantile
+  div_3zzzry: mercantile
+  div_4f0pgt: electoral
+  div_4nnakk: electoral
+  div_5b4193: sacred
+  div_78xf6t: electoral
+  div_7t7xz6: mandate
+  div_9w60j4: communal
+  div_a78y7e: electoral
+  div_b0atcb: mercantile
+  div_c28art: sacred
+  div_cdmbhq: electoral
+  div_dmf47n: authoritarian
+  div_gd73a5: court
+  div_gebca7: electoral
+  div_gempde: mercantile
+  div_hm0zqz: totalitarian
+  div_ht80hm: communal
+  div_hxyyfe: mercantile
+  div_j4b86b: mandate
+  div_jxthx2: electoral
+  div_mj41d0: electoral
+  div_mxk885: electoral
+  div_nyb354: electoral
+  div_nyhhhg: sacred
+  div_p735rv: mandate
+  div_pz96n8: communal
+  div_q7nhd9: totalitarian
+  div_r9whm0: cadre
+  div_rbcxzz: totalitarian
+  div_s07wh5: totalitarian
+  div_sh6pkn: authoritarian
+  div_srn7wv: authoritarian
+  div_st5cb2: court
+  div_t5zph6: electoral
+  div_wnxb26: electoral
+  div_xrstms: electoral
+  div_zw79v9: sacred
+  div_zybzvt: court
+fields:
+  mil_pmv5yc: {branch: marines}
+  mil_qjwyc0: {branch: private_military}
+  mil_xqega0: {branch: air_defence}
+  mil_zxt6p8: {branch: militia}
+  mil_z3p7sg: {branch: police}
+  mil_6j582e: {branch: border_guard}
+  mil_j3mpgk: {branch: police}
+  mil_tfjp9f: {branch: coast_guard}
+  mil_6e95tf: {branch: army}
+  mil_t4mctc: {type: command, arms: '[special]'}
+  mil_8tw47h: {strength_apart: '{count: 62000, as: double_counted, in: [mil_0ynz0d, mil_bmdjpd, mil_sv11ge]}'}
+  mil_5kmbgf: {strength_apart: '{count: 27000, as: double_counted, in: [mil_0ynz0d, mil_bmdjpd, mil_sv11ge]}'}
+  mil_vmhw2c: {strength_apart: '{count: 46000, as: double_counted, in: [mil_rap96p, mil_nak6ex, mil_r2s6qz, mil_tc8xkq, mil_0xse6b, mil_79hay9, mil_dcjjfd, mil_sj7htg, mil_8ft5xk]}'}
+  mil_chwd67: {strength_apart: '{count: 13000, as: double_counted, in: [mil_rap96p, mil_nak6ex, mil_r2s6qz, mil_tc8xkq, mil_0xse6b, mil_79hay9, mil_dcjjfd, mil_sj7htg, mil_8ft5xk]}'}
+inflation:
+  div_dmf47n: {zh: 军衔一再膨胀：现任委员会自 2046 年起每逢国家拯救日成批晋升军官，两万多人的军队和宪兵有五十来位将官，委员会主席三年里由少将升到陆军大将。, en: 'Ranks have swollen: since 2046 the present committee has promoted officers in batches every National Salvation Day, forces and a gendarmerie of some twenty-five thousand have about fifty general officers, and the chairman went from major general to General of the Army in three years.'}
+  div_rbcxzz: {zh: 2049 年 11 月帝国元首下令改行新的将官军衔并普遍提衔：国防军取消准将，旧衔一律换成新衔；军衔比这样的兵力通常有的高出一截，有两名元帅级军官，其上还有专为国防军总司令一人设的大元帅。, en: 'In November 2049 the Reich Leader decreed new general officers'' ranks and a general promotion: the Defence Force dropped the rank of brigadier and every old rank was exchanged for a new one; its ranks stand higher than a force of this strength usually has, with two officers of marshal''s grade and above them a Reichsmarschall, a rank created for the Commander-in-Chief alone.'}
+regular:
+  mil_014mn9: true
+  mil_0amb1e: true
+  mil_0djx4b: false
+  mil_0kpg89: true
+  mil_0ydhn8: true
+  mil_161dbn: true
+  mil_1g6tyk: true
+  mil_1n61xm: true
+  mil_2jrqjt: false
+  mil_2p9rfm: false
+  mil_2t6mv7: true
+  mil_301nag: false
+  mil_3d0wqj: true
+  mil_3ja95s: true
+  mil_3n5nmb: true
+  mil_4h6b4w: true
+  mil_4nk54x: true
+  mil_56g3en: true
+  mil_5fxtfe: false
+  mil_6n28q6: true
+  mil_6vx0vf: true
+  mil_7b759m: false
+  mil_7bd6mq: false
+  mil_7gsnm5: true
+  mil_7pyr3q: true
+  mil_7vnxht: true
+  mil_892xnz: true
+  mil_8dhpb7: true
+  mil_8dpgba: true
+  mil_8r55dz: true
+  mil_8xne93: true
+  mil_8z5s48: false
+  mil_94gfh0: true
+  mil_9qr4pr: true
+  mil_9t48w7: false
+  mil_9zz062: false
+  mil_a0dr2j: true
+  mil_a1f6s3: false
+  mil_awret1: true
+  mil_b3ajzn: true
+  mil_baeefk: true
+  mil_btftyg: false
+  mil_c2qwqn: false
+  mil_c9k98s: false
+  mil_cdt7fw: false
+  mil_cfwhwd: true
+  mil_cyda5e: false
+  mil_d003me: true
+  mil_dz1rst: true
+  mil_f60gmh: false
+  mil_fmjgk8: true
+  mil_fs8wcx: false
+  mil_ft7j77: true
+  mil_fzpqep: true
+  mil_gdhbxr: false
+  mil_h8q3r6: false
+  mil_hjvze1: false
+  mil_hkrqvm: false
+  mil_hr1nrb: true
+  mil_j7w1rs: true
+  mil_j7wf8j: true
+  mil_j7wfj4: false
+  mil_jffr7v: true
+  mil_jgk5a9: true
+  mil_jhmg5z: false
+  mil_jvh4ep: true
+  mil_krys2k: true
+  mil_kvg3k9: true
+  mil_kxkkn1: true
+  mil_kzhp54: true
+  mil_msq3fx: true
+  mil_n4x2k8: false
+  mil_nghs1n: true
+  mil_nk7q1f: true
+  mil_nn8z24: true
+  mil_p70f0x: false
+  mil_pf0rgy: true
+  mil_pg5wqd: false
+  mil_pjfpha: true
+  mil_pxqwe8: false
+  mil_qcpe6y: true
+  mil_qgbw17: true
+  mil_qjwyc0: true
+  mil_qxwa2f: false
+  mil_rd16ka: true
+  mil_smfhnc: true
+  mil_srzb6v: true
+  mil_v8579v: true
+  mil_va1dbq: true
+  mil_vgvy2c: true
+  mil_vp9wdk: true
+  mil_vrx7fp: true
+  mil_vtjzm8: true
+  mil_vzbp8b: true
+  mil_wry76w: true
+  mil_xkapnz: true
+  mil_ys9wnj: true
+  mil_yyass0: true
+  mil_z3p7sg: false
+  mil_zbgtcj: true
+  mil_zf56w5: true
+  mil_zwd0d3: true
+  mil_zxt6p8: true
+active:
+  'country:US': {from: 1320000, to: 1324000}
+  div_jxthx2: {from: 66300, to: 63100}
+  div_xrstms: {from: 33100, to: 30300}
+  div_cdmbhq: {from: 20700, to: 19500}
+  div_s07wh5: {from: 30000, to: 39200}
+  div_rbcxzz: {from: 55000, to: 95000}
+  div_st5cb2: {from: 20000, to: 14000}
+  div_pz96n8: {from: 1500, to: 1000}
+ladders:
+  mil_zwd0d3:  # 阿拉齐纳氏族自卫队
+    grades: {副统领: brigadier, 统领: major_general}
+  mil_kzhp54:  # 安巴罗多国维和部队
+    grades: {准将: brigadier, 少将: major_general}
+  mil_msq3fx:  # 安博哈拉联邦武装部队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_5n8vxt:  # 安博哈拉联邦海军
+    grades: {海军准将: brigadier, 海军少将: major_general, 海军中将: lieutenant_general}
+  mil_2jrqjt:  # 安博哈拉国民警卫队
+    grades: {国民警卫队准将: brigadier, 国民警卫队少将: major_general}
+  mil_qgbw17:  # 城邦卫队
+    grades: {准将: brigadier}
+    add:
+      - {zh: 少将, en: Major General, grade: major_general}
+  mil_v68ybb:  # 共管行政署瓦尼亚警察局
+    grades: {警察总监: major_general}
+  mil_p5bdah:  # 共管行政署卡斯特里亚警察局
+    grades: {警察少将: major_general}
+  mil_cfwhwd:  # 马索沃利人民军
+    grades: {少将: major_general, 中将: lieutenant_general, 上将: general, 大将: army_general, 次帅: marshal, 元帅: marshal, 大元帅: grand_marshal}
+  mil_y4yw0s:  # 人民军海军
+    grades: {海军少将: major_general, 海军中将: lieutenant_general, 海军上将: general}
+  mil_vtjzm8:  # 伊瓦洛人民民兵
+    grades: {轮值协调员: major_general}
+  mil_kxkkn1:  # 马哈维洛港口防卫队
+    grades: {准将: brigadier}
+    add:
+      - {zh: 少将, en: Major General, grade: major_general}
+  mil_vp9wdk:  # 萨马伊国防军
+    grades: {准将: brigadier, 少将: major_general}
+    add:
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+  mil_3n5nmb:  # 萨马伊海岸警卫队
+    grades: {海军准将: brigadier}
+  mil_0amb1e:  # 禁军
+    grades: {正三品·昭武将军: brigadier, 从二品·镇国将军: major_general, 从二品·定国将军: major_general, 正二品·骠骑将军: lieutenant_general, 正二品·龙虎将军: lieutenant_general, 从一品·荣禄大夫: general, 正一品·特进光禄大夫: general}
+  mil_ft7j77:  # 边军
+    grades: {正三品·昭武将军: brigadier, 从二品·镇国将军: major_general, 从二品·定国将军: major_general, 正二品·骠骑将军: lieutenant_general, 正二品·龙虎将军: lieutenant_general}
+  mil_rd16ka:  # 水师
+    grades: {正三品·昭武将军: brigadier, 从二品·镇国将军: major_general, 从二品·定国将军: major_general}
+  mil_p70f0x:  # 府兵
+    grades: {正三品·昭武将军: brigadier, 从二品·定国将军: major_general}
+  mil_fzpqep:  # 齐马罗沃帝国国防军
+    retire: {准将: 2049, 上将: 2049, 帝国元帅: 2049}
+    en: {少尉: Leutnant, 中尉: Oberleutnant, 上尉: Hauptmann, 少校: Major, 中校: Oberstleutnant, 上校: Oberst, 少将: Generalmajor, 中将: Generalleutnant}
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general, 帝国元帅: marshal}
+    add:
+      - {zh: 步兵上将, en: General der Infanterie, grade: general}
+      - {zh: 装甲兵上将, en: General der Panzertruppe, grade: general}
+      - {zh: 航空兵上将, en: General der Flieger, grade: general}
+      - {zh: 大将, en: Generaloberst, grade: army_general}
+      - {zh: 帝国陆军元帅, en: Generalfeldmarschall, grade: marshal}
+      - {zh: 大齐马罗沃帝国大元帅, en: Reichsmarschall des Großtsimarovanischen Reiches, grade: grand_marshal, personal: true, uniform: {zh: 白色上装，金色领章，其余同国防军常服；全军只有大元帅一人穿。, en: 'A white tunic with gold collar patches, otherwise as the Defence Force''s service dress; worn by the Reichsmarschall alone.', prompt: 'a white military tunic with gold collar patches, a small eagle over the right breast, a red armband with a black swastika on a white disc, a field-grey peaked cap with a small eagle badge, a parade ground behind'}}
+  mil_2scb4s:  # 帝国国防军海岸舰队
+    retire: {海军准将: 2049}
+    en: {海军少尉: Leutnant zur See, 海军中尉: Oberleutnant zur See, 海军上尉: Kapitänleutnant, 海军少校: Korvettenkapitän, 海军中校: Fregattenkapitän, 海军上校: Kapitän zur See, 海军少将: Konteradmiral}
+    grades: {海军准将: brigadier, 海军少将: major_general}
+    add:
+      - {zh: 海军中将, en: Vizeadmiral, grade: lieutenant_general}
+      - {zh: 海军上将, en: Admiral, grade: general}
+  mil_1n61xm:  # 联盟联合防空反导司令部
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_pjfpha:  # 联盟军医与救援司令部
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_zxt6p8:  # 邦联民兵军
+    grades: {旅指挥官: brigadier, 师指挥官: major_general, 军团指挥官: lieutenant_general}
+  mil_va1dbq:  # 州卫队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_8r55dz:  # 邦联湖海警卫队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_8xne93:  # 联盟东部军
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_3d0wqj:  # 联盟网络与无人系统司令部
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_1g6tyk:  # 联盟第3舰队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_892xnz:  # 共和国卫队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_vzbp8b:  # 共和国海岸警卫队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_btftyg:  # 共和国后备军
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_awret1:  # 联盟空军
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_014mn9:  # 联盟航天司令部
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_9qr4pr:  # 大公卫队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_8dhpb7:  # 大公国海岸警卫队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_8z5s48:  # 大公国志愿后备队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_161dbn:  # 联盟联合总参谋部
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_0kpg89:  # 联盟联合舰队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_pmv5yc:  # 联盟海军陆战队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_smfhnc:  # 联盟西部军
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_jffr7v:  # 联盟特种作战司令部
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_jvh4ep:  # 王家卫队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_ys9wnj:  # 王国海岸警卫队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_0djx4b:  # 王国乡土防卫军
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_zbgtcj:  # 贾巴利亚圣战者
+    grades: {阵线埃米尔: brigadier, 军事首领: major_general}
+  mil_nghs1n:  # 萨希利亚伊斯兰共和国武装部队
+    grades: {准将: brigadier, 少将: major_general}
+    add:
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+      - {zh: 上将, en: General, grade: general}
+  mil_6nhddr:  # 萨希利亚伊斯兰共和国海军
+    grades: {海军准将: brigadier}
+    add:
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+  mil_zs7qdt:  # 萨希利亚共和国守护者卫队
+    grades: {卫队准将: brigadier}
+    add:
+      - {zh: 卫队少将, en: Guard Major General, grade: major_general}
+      - {zh: 卫队中将, en: Guard Lieutenant General, grade: lieutenant_general}
+  mil_a1f6s3:  # 萨希利亚海岸与边境警卫队
+    grades: {准将: brigadier}
+  mil_zf56w5:  # 拉诺瓦人民解放军
+    grades: {总指挥: major_general}
+  mil_9t48w7:  # 解放区民兵
+    grades: {副司令员: major_general, 司令员: lieutenant_general}
+  mil_qjwyc0:  # 卡托拉安全集团
+    grades: {副作战总监: brigadier, 作战总监: major_general}
+  mil_srzb6v:  # 洛哈瓦托皇家陆军
+    grades: {准将: brigadier, 少将: major_general, 上将: general}
+    add:
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general, after: 少将}
+  mil_yyass0:  # 米拉卡皇家武装部队
+    grades: {准将: brigadier, 少将: major_general}
+  mil_dzg680:  # 皇家米拉卡海军
+    grades: {海军准将: brigadier, 海军少将: major_general, 海军中将: lieutenant_general, 海军上将: general}
+  mil_xkapnz:  # 米拉卡海岸警卫队
+    grades: {准将（海岸警卫队）: brigadier}
+  mil_vgvy2c:  # 护法军
+    grades: {副统领: brigadier, 统领: major_general}
+  mil_6n28q6:  # 瓦罗纳共和国海军
+    grades: {海军少将: major_general}
+    add:
+      - {zh: 海军中将, en: Vice Admiral, grade: lieutenant_general}
+  mil_cyda5e:  # 瓦罗纳城市卫队
+    grades: {卫队副队长: brigadier, 卫队队长: major_general}
+  mil_7pyr3q:  # 民族军团军
+    grades: {副司令: brigadier, 军团司令: major_general, 佳音司令: lieutenant_general}
+  mil_jhmg5z:  # 铁卫团
+    grades: {副总指挥: brigadier, 总指挥: major_general}
+  mil_pf0rgy:  # 新秩序先锋支队
+    grades: {指挥官: brigadier, 总指挥: major_general, 运动首领: major_general}
+  mil_hr1nrb:  # 中国人民解放军
+    grades: {少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_bxqdb4:  # 中国人民解放军海军
+    grades: {海军少将: major_general, 海军中将: lieutenant_general, 海军上将: general}
+  mil_9zz062:  # 中国人民武装警察部队
+    grades: {少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_jgk5a9:  # 山地军
+    grades: {统帅: major_general}
+  mil_2t6mv7:  # 安博维国民军
+    grades: {准将: brigadier, 少将: major_general}
+    add:
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+  mil_pg5wqd:  # 三家族护卫队
+    grades: {副首领: brigadier, 首领: major_general}
+  mil_b3ajzn:  # 贝洛瓦国防军
+    grades: {准将: brigadier, 少将: major_general}
+    add:
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+  mil_kvg3k9:  # 贝洛瓦海岸警卫队
+    grades: {海岸警卫队准将: brigadier}
+  mil_7vnxht:  # 卡斯特里亚国民军
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_kbnna9:  # 卡斯特里亚国民军海军
+    grades: {海军少将: major_general, 海军中将: lieutenant_general}
+  mil_4nk54x:  # 国家安全总局特勤部队
+    grades: {国家安全总局少将: major_general, 国家安全总局中将: lieutenant_general, 国家安全总局上将: general}
+  mil_4h6b4w:  # 塞韦尔纳国防军
+    grades: {准将: brigadier, 少将: major_general}
+    add:
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+  mil_20z4va:  # 塞韦尔纳国防军海军
+    grades: {海军准将: brigadier}
+    add:
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+  mil_c9k98s:  # 海岸警卫队
+    grades: {警卫队准将: brigadier}
+  mil_56g3en:  # 共和国国防军
+    grades: {准将: brigadier, 少将: major_general}
+    add:
+      - {zh: 中将, en: Lieutenant General, grade: lieutenant_general}
+  mil_6vx0vf:  # 梅纳瓦利武装部队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general}
+    add:
+      - {zh: 上将, en: General, grade: general}
+      - {zh: 大将, en: General of the Army, grade: army_general}
+  mil_wdq7gx:  # 梅纳瓦利空军
+    grades: {空军准将: brigadier, 空军少将: major_general}
+    add:
+      - {zh: 空军中将, en: Lieutenant General (Air Force), grade: lieutenant_general}
+      - {zh: 空军上将, en: General (Air Force), grade: general}
+  mil_0ydhn8:  # 梅纳瓦利国家宪兵
+    grades: {宪兵准将: brigadier, 宪兵少将: major_general}
+    add:
+      - {zh: 宪兵中将, en: Lieutenant General of Gendarmerie, grade: lieutenant_general}
+  mil_94gfh0:  # 阿瓦拉齐人民军
+    grades: {少将: major_general, 中将: lieutenant_general, 上将: general, 大将: army_general}
+  mil_33hxw9:  # 阿瓦拉齐人民海军
+    grades: {海军少将: major_general, 海军中将: lieutenant_general, 海军上将: general}
+  mil_301nag:  # 工农赤卫队
+    grades: {少将（赤卫队）: major_general, 中将（赤卫队）: lieutenant_general, 上将（赤卫队）: general}
+  mil_wry76w:  # 努西拉王家武装部队
+    grades: {准将: brigadier, 少将: major_general, 上将（只授予苏丹本人，荣誉军衔）: general}
+    add:
+      - {zh: 中将, en: Lieutenant-General (Fariq), grade: lieutenant_general, after: 少将}
+  mil_ne5pt2:  # 努西拉皇家海军
+    grades: {海军准将: brigadier}
+  mil_4y1114:  # 努西拉皇家空军
+    grades: {空军准将: brigadier}
+  mil_v8579v:  # 苏丹御卫队
+    grades: {准将: brigadier}
+  mil_7gsnm5:  # 美国武装部队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_pqarj0:  # 美国海军
+    grades: {海军少将（下级）: brigadier, 海军少将: major_general, 海军中将: lieutenant_general, 海军上将: general}
+  mil_rdhrgz:  # 美国海岸警卫队
+    grades: {海岸警卫队少将（下级）: brigadier, 海岸警卫队少将: major_general, 海岸警卫队中将: lieutenant_general, 海岸警卫队上将: general}
+  mil_fs8wcx:  # 美国国民警卫队
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_j7w1rs:  # 联邦国防军
+    grades: {准将: brigadier, 少将: major_general, 中将: lieutenant_general, 上将: general}
+  mil_2wkba1:  # 联邦国防军海军
+    grades: {海军准将: brigadier, 海军少将: major_general, 海军中将: lieutenant_general}
+  mil_hjvze1:  # 联邦边防和海岸警卫队
+    grades: {边防准将: brigadier, 边防少将: major_general}
+  mil_dz1rst:  # 齐马罗沃党卫队
+    grades: {旅队长: major_general, 地区总队长: lieutenant_general, 全国总指挥: general, 全国领袖: marshal}
+    add:
+      - {zh: 最高总指挥, en: Oberst-Gruppenführer, grade: army_general, after: 全国总指挥}
+  mil_c2qwqn:  # 冲锋队
+    grades: {旅队长: major_general, 地区总队长: lieutenant_general, 全国总指挥: general}
+    add:
+      - {zh: 冲锋队参谋长, en: Stabschef der SA, grade: army_general}
+ungraded:
+  mil_0j4fwy: below_general
+  mil_2p9rfm: below_general
+  mil_3ja95s: below_general
+  mil_7bd6mq: below_general
+  mil_8dpgba: below_general
+  mil_baeefk: below_general
+  mil_d003me: below_general
+  mil_h8q3r6: below_general
+  mil_hkrqvm: below_general
+  mil_j7wfj4: below_general
+  mil_krys2k: below_general
+  mil_n4x2k8: below_general
+  mil_nk7q1f: below_general
+  mil_nn8z24: below_general
+  mil_pxqwe8: below_general
+  mil_qcpe6y: below_general
+  mil_ta9m3y: below_general
+  mil_z3p7sg: below_general
+promotions:
+  - id: per_ghckk6
+    was: {zh: 中将, en: Lieutenant General}
+    rank: {zh: 大齐马罗沃帝国大元帅, en: Reichsmarschall des Großtsimarovanischen Reiches}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，帝国元首下令设大齐马罗沃帝国大元帅一衔，位在一切军人之上，只授一人；他由中将晋升大齐马罗沃帝国大元帅，同时得到镶盐湖白水晶的权杖, en: 'Under the reform of ranks the Reich Leader created the rank of Reichsmarschall des Großtsimarovanischen Reiches, set by decree above every other soldier and to be held by one man; he was raised to it from Generalleutnant and given a baton set with white crystal from the salt lake'}
+  - id: per_vh0nyf
+    was: {zh: 中将, en: Lieutenant General}
+    rank: {zh: 帝国陆军元帅, en: Generalfeldmarschall}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由中将晋升帝国陆军元帅，授权杖, en: Under the reform of ranks raised from Generalleutnant to Generalfeldmarschall and given a marshal's baton}
+  - id: per_35g81k
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 领元帅衔的大将, en: Generaloberst im Range eines Generalfeldmarschalls}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由少将晋升大将，领元帅衔, en: 'Under the reform of ranks raised from Generalmajor to Generaloberst, with the standing of a Generalfeldmarschall'}
+  - id: per_w1ttfv
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 大将, en: Generaloberst}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由少将晋升大将, en: Under the reform of ranks promoted from Generalmajor to Generaloberst}
+  - id: per_z2a8xg
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 步兵上将, en: General der Infanterie}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由少将晋升步兵上将, en: Under the reform of ranks promoted from Generalmajor to General der Infanterie}
+  - id: per_t92tzv
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 步兵上将, en: General der Infanterie}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由少将晋升步兵上将, en: Under the reform of ranks promoted from Generalmajor to General der Infanterie}
+  - id: per_sx5zwa
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 装甲兵上将, en: General der Panzertruppe}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由少将晋升装甲兵上将, en: Under the reform of ranks promoted from Generalmajor to General der Panzertruppe}
+  - id: per_x5m0p3
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 航空兵上将, en: General der Flieger}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将换授航空兵上将, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier was exchanged for General der Flieger'}
+  - id: per_6f8wv2
+    was: {zh: 海军少将, en: Rear Admiral}
+    rank: {zh: 海军上将, en: Admiral}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由海军少将晋升海军上将, en: Under the reform of ranks promoted from Konteradmiral to Admiral}
+  - id: per_0tg3tf
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 中将, en: Generalleutnant}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将换授中将, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier was exchanged for Generalleutnant'}
+  - id: per_289c2x
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 中将, en: Generalleutnant}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将换授中将, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier was exchanged for Generalleutnant'}
+  - id: per_2ehm0y
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 中将, en: Generalleutnant}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将换授中将, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier was exchanged for Generalleutnant'}
+  - id: per_ar3h0k
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 中将, en: Generalleutnant}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将换授中将, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier was exchanged for Generalleutnant'}
+  - id: per_fnje5r
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 中将, en: Generalleutnant}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将换授中将, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier was exchanged for Generalleutnant'}
+  - id: per_gqvxag
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 中将, en: Generalleutnant}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将换授中将, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier was exchanged for Generalleutnant'}
+  - id: per_pnf2se
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 中将, en: Generalleutnant}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将换授中将, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier was exchanged for Generalleutnant'}
+  - id: per_pyjqp6
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 中将, en: Generalleutnant}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将换授中将, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier was exchanged for Generalleutnant'}
+  - id: per_z6c5gf
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 中将, en: Generalleutnant}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将换授中将, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier was exchanged for Generalleutnant'}
+  - id: per_bzweh0
+    was: {zh: 准将（军医）, en: Brigadier (Medical Service)}
+    rank: {zh: 中将（军医）, en: Generalstabsarzt}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将（军医）换授中将（军医）, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier (Medical Service) was exchanged for Generalstabsarzt'}
+  - id: per_zzmp07
+    was: {zh: 准将（军法）, en: Brigadier (Legal Service)}
+    rank: {zh: 中将（军法）, en: Generalstabsrichter}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，准将一级取消，原衔准将（军法）换授中将（军法）, en: 'Under the reform of ranks, which did away with the brigadier, the rank of Brigadier (Legal Service) was exchanged for Generalstabsrichter'}
+  - id: per_21fm6q
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_2v7xt4
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_39mpn5
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_4p0pna
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_5mnv56
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_b3ghyg
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_c3xyaf
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_c6j4nm
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_chqva4
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_d9662x
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_ea2kwf
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_ge3d8a
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_m36156
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_mqk6ap
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_p2qha8
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_s57hxr
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_yav2nb
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Generalmajor}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由上校晋升少将, en: Under the reform of ranks promoted from Oberst to Generalmajor}
+  - id: per_ay4bpe
+    was: {zh: 海军上校, en: Captain (Navy)}
+    rank: {zh: 海军少将, en: Konteradmiral}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由海军上校晋升海军少将, en: Under the reform of ranks promoted from Kapitän zur See to Konteradmiral}
+  - id: per_c14b1a
+    was: {zh: 海军上校, en: Captain (Navy)}
+    rank: {zh: 海军少将, en: Konteradmiral}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由海军上校晋升海军少将, en: Under the reform of ranks promoted from Kapitän zur See to Konteradmiral}
+  - id: per_dzm1a6
+    was: {zh: 海军上校, en: Captain (Navy)}
+    rank: {zh: 海军少将, en: Konteradmiral}
+    steps:
+      - {when: '2049.11', zh: 军衔改制，由海军上校晋升海军少将, en: Under the reform of ranks promoted from Kapitän zur See to Konteradmiral}
+  - id: per_vjthvw
+    was: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    rank: {zh: 党卫队最高总指挥兼武装党卫队大将, en: SS-Oberst-Gruppenführer und Generaloberst der Waffen-SS}
+    steps:
+      - {when: '2049.11', zh: 武装党卫队扩编，新设党卫队最高总指挥一衔，在全国领袖之下；他由旅队长晋升党卫队最高总指挥，兼武装党卫队大将, en: 'When the Armed Protection Squadron was enlarged the grade of SS-Oberst-Gruppenführer was created, next below the National Leader; he was raised to it from Brigadeführer and is also Generaloberst der Waffen-SS'}
+  - id: per_11hb7b
+    was: {zh: 党卫队地区总队长, en: Gruppenführer of the Protection Squadron}
+    rank: {zh: 党卫队全国总指挥, en: Obergruppenführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队地区总队长晋升党卫队全国总指挥, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Gruppenführer of the Protection Squadron to Obergruppenführer of the Protection Squadron'}
+  - id: per_30e9th
+    was: {zh: 党卫队地区总队长, en: Group Leader of the Protection Squadron}
+    rank: {zh: 党卫队全国总指挥, en: Obergruppenführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队地区总队长晋升党卫队全国总指挥, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Group Leader of the Protection Squadron to Obergruppenführer of the Protection Squadron'}
+  - id: per_afvhrh
+    was: {zh: 党卫队地区总队长, en: Gruppenführer of the Protection Squadron}
+    rank: {zh: 党卫队全国总指挥, en: Obergruppenführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队地区总队长晋升党卫队全国总指挥, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Gruppenführer of the Protection Squadron to Obergruppenführer of the Protection Squadron'}
+  - id: per_3s7fwx
+    was: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    rank: {zh: 党卫队地区总队长, en: Gruppenführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队旅队长晋升党卫队地区总队长, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Protection Squadron to Gruppenführer of the Protection Squadron'}
+  - id: per_dwp1qh
+    was: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    rank: {zh: 党卫队地区总队长, en: Gruppenführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队旅队长晋升党卫队地区总队长, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Protection Squadron to Gruppenführer of the Protection Squadron'}
+  - id: per_jvkj95
+    was: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    rank: {zh: 党卫队地区总队长, en: Gruppenführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队旅队长晋升党卫队地区总队长, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Protection Squadron to Gruppenführer of the Protection Squadron'}
+  - id: per_v8kj6x
+    was: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    rank: {zh: 党卫队地区总队长, en: Gruppenführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队旅队长晋升党卫队地区总队长, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Protection Squadron to Gruppenführer of the Protection Squadron'}
+  - id: per_4vbwdm
+    was: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    rank: {zh: 党卫队地区总队长兼武装党卫队中将, en: SS-Gruppenführer und Generalleutnant der Waffen-SS}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队旅队长晋升党卫队地区总队长兼武装党卫队中将, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Protection Squadron to SS-Gruppenführer und Generalleutnant der Waffen-SS'}
+  - id: per_0ymjga
+    was: {zh: 党卫队区队长, en: Oberführer of the Protection Squadron}
+    rank: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队区队长晋升党卫队旅队长, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Oberführer of the Protection Squadron to Brigadeführer of the Protection Squadron'}
+  - id: per_604x5y
+    was: {zh: 党卫队区队长, en: Oberführer of the Protection Squadron}
+    rank: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队区队长晋升党卫队旅队长, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Oberführer of the Protection Squadron to Brigadeführer of the Protection Squadron'}
+  - id: per_atckjd
+    was: {zh: 党卫队区队长, en: Oberführer of the Protection Squadron}
+    rank: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队区队长晋升党卫队旅队长, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Oberführer of the Protection Squadron to Brigadeführer of the Protection Squadron'}
+  - id: per_ttptkm
+    was: {zh: 党卫队区队长, en: Oberführer of the Protection Squadron}
+    rank: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队区队长晋升党卫队旅队长, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Oberführer of the Protection Squadron to Brigadeführer of the Protection Squadron'}
+  - id: per_wwckgq
+    was: {zh: 党卫队区队长, en: Oberführer of the Protection Squadron}
+    rank: {zh: 党卫队旅队长, en: Brigadeführer of the Protection Squadron}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队区队长晋升党卫队旅队长, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Oberführer of the Protection Squadron to Brigadeführer of the Protection Squadron'}
+  - id: per_8pf8xc
+    was: {zh: 党卫队区队长, en: Oberführer of the Protection Squadron}
+    rank: {zh: 党卫队旅队长兼武装党卫队少将, en: SS-Brigadeführer und Generalmajor der Waffen-SS}
+    steps:
+      - {when: '2049.11', zh: 党卫队随国防军改制提衔，由党卫队区队长晋升党卫队旅队长兼武装党卫队少将, en: 'When the Squadron''s ranks were raised with the Defence Force''s reform, promoted from Oberführer of the Protection Squadron to SS-Brigadeführer und Generalmajor der Waffen-SS'}
+  - id: per_7ww78h
+    was: {zh: 冲锋队全国总指挥, en: Senior Group Leader of the Storm Detachment}
+    rank: {zh: 冲锋队参谋长, en: Stabschef der SA}
+    steps:
+      - {when: '2049.11', zh: 冲锋队的最高一级改称冲锋队参谋长，军衔和职务从此同名；他由全国总指挥改授冲锋队参谋长, en: 'The Storm Detachment''s highest grade was renamed Stabschef der SA, so that rank and office bear one name; his rank of Obergruppenführer was exchanged for it'}
+  - id: per_1zzjbc
+    was: {zh: 冲锋队地区总队长, en: Gruppenführer of the Storm Detachment}
+    rank: {zh: 冲锋队全国总指挥, en: Obergruppenführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队地区总队长晋升冲锋队全国总指挥, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Gruppenführer of the Storm Detachment to Obergruppenführer of the Storm Detachment'}
+  - id: per_mm7r3e
+    was: {zh: 冲锋队地区总队长, en: Gruppenführer of the Storm Detachment}
+    rank: {zh: 冲锋队全国总指挥, en: Obergruppenführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队地区总队长晋升冲锋队全国总指挥, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Gruppenführer of the Storm Detachment to Obergruppenführer of the Storm Detachment'}
+  - id: per_04j1vr
+    was: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    rank: {zh: 冲锋队地区总队长, en: Gruppenführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旅队长晋升冲锋队地区总队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Storm Detachment to Gruppenführer of the Storm Detachment'}
+  - id: per_a9h98n
+    was: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    rank: {zh: 冲锋队地区总队长, en: Gruppenführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旅队长晋升冲锋队地区总队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Storm Detachment to Gruppenführer of the Storm Detachment'}
+  - id: per_bhxa48
+    was: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    rank: {zh: 冲锋队地区总队长, en: Gruppenführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旅队长晋升冲锋队地区总队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Storm Detachment to Gruppenführer of the Storm Detachment'}
+  - id: per_jxhdew
+    was: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    rank: {zh: 冲锋队地区总队长, en: Gruppenführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旅队长晋升冲锋队地区总队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Storm Detachment to Gruppenführer of the Storm Detachment'}
+  - id: per_p7qhq1
+    was: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    rank: {zh: 冲锋队地区总队长, en: Gruppenführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旅队长晋升冲锋队地区总队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Storm Detachment to Gruppenführer of the Storm Detachment'}
+  - id: per_q39akr
+    was: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    rank: {zh: 冲锋队地区总队长, en: Gruppenführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旅队长晋升冲锋队地区总队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Brigadeführer of the Storm Detachment to Gruppenführer of the Storm Detachment'}
+  - id: per_150ns2
+    was: {zh: 冲锋队旗队长, en: Standartenführer of the Storm Detachment}
+    rank: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旗队长晋升冲锋队旅队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Standartenführer of the Storm Detachment to Brigadeführer of the Storm Detachment'}
+  - id: per_kkszjn
+    was: {zh: 冲锋队旗队长, en: Standartenführer of the Storm Detachment}
+    rank: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旗队长晋升冲锋队旅队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Standartenführer of the Storm Detachment to Brigadeführer of the Storm Detachment'}
+  - id: per_z4f83p
+    was: {zh: 冲锋队旗队长, en: Standartenführer of the Storm Detachment}
+    rank: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旗队长晋升冲锋队旅队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Standartenführer of the Storm Detachment to Brigadeführer of the Storm Detachment'}
+  - id: per_ac1thx
+    was: {zh: 冲锋队旗队长, en: Standartenführer of the Storm Detachment}
+    rank: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旗队长晋升冲锋队旅队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Standartenführer of the Storm Detachment to Brigadeführer of the Storm Detachment'}
+  - id: per_2ffbfs
+    was: {zh: 冲锋队旗队长, en: Standartenführer of the Storm Detachment}
+    rank: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旗队长晋升冲锋队旅队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Standartenführer of the Storm Detachment to Brigadeführer of the Storm Detachment'}
+  - id: per_qgknxf
+    was: {zh: 冲锋队旗队长, en: Standartenführer of the Storm Detachment}
+    rank: {zh: 冲锋队旅队长, en: Brigadeführer of the Storm Detachment}
+    steps:
+      - {when: '2049.11', zh: 冲锋队随国防军改制提衔，由冲锋队旗队长晋升冲锋队旅队长, en: 'When the Detachment''s ranks were raised with the Defence Force''s reform, promoted from Standartenführer of the Storm Detachment to Brigadeführer of the Storm Detachment'}
+  - id: per_a1qqcc
+    was: {zh: 陆军少将, en: Major General (Army)}
+    rank: {zh: 陆军大将, en: General of the Army}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军中将, en: Promoted Lieutenant General (Army) on National Salvation Day}
+      - {when: '2047', zh: 国家拯救日晋升陆军上将, en: Promoted General (Army) on National Salvation Day}
+      - {when: '2048', zh: 国家拯救日由国家拯救委员会授予陆军大将军衔, en: On National Salvation Day the National Salvation Committee conferred on him the rank of General of the Army}
+  - id: per_c6nnxj
+    was: {zh: 陆军中将（退役）, en: 'Lieutenant General (Army, retired)'}
+    rank: {zh: 陆军上将, en: General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日恢复现役，晋升陆军上将, en: Restored to the active list on National Salvation Day and promoted General (Army)}
+  - id: per_5ayet2
+    was: {zh: 陆军少将, en: Major General (Army)}
+    rank: {zh: 陆军上将, en: General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军中将, en: Promoted Lieutenant General (Army) on National Salvation Day}
+      - {when: '2047', zh: 国家拯救日晋升陆军上将, en: Promoted General (Army) on National Salvation Day}
+  - id: per_g6ceej
+    was: {zh: 空军少将, en: Major General (Air Force)}
+    rank: {zh: 空军上将, en: General (Air Force)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升空军中将, en: Promoted Lieutenant General (Air Force) on National Salvation Day}
+      - {when: '2047', zh: 国家拯救日晋升空军上将, en: Promoted General (Air Force) on National Salvation Day}
+  - id: per_0fxpfx
+    was: {zh: 陆军少将, en: Major General (Army)}
+    rank: {zh: 陆军中将, en: Lieutenant General (Army)}
+    steps:
+      - {when: '2047', zh: 国家拯救日晋升陆军中将, en: Promoted Lieutenant General (Army) on National Salvation Day}
+  - id: per_7h0rc3
+    was: {zh: 陆军少将, en: Major General (Army)}
+    rank: {zh: 陆军中将, en: Lieutenant General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军中将, en: Promoted Lieutenant General (Army) on National Salvation Day}
+  - id: per_9828gx
+    was: {zh: 陆军少将, en: Major General (Army)}
+    rank: {zh: 陆军中将, en: Lieutenant General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军中将, en: Promoted Lieutenant General (Army) on National Salvation Day}
+  - id: per_sebbgh
+    was: {zh: 陆军少将, en: Major General (Army)}
+    rank: {zh: 陆军中将, en: Lieutenant General (Army)}
+    steps:
+      - {when: '2048', zh: 国家拯救日晋升陆军中将, en: Promoted Lieutenant General (Army) on National Salvation Day}
+  - id: per_y8sxnd
+    was: {zh: 陆军少将, en: Major General (Army)}
+    rank: {zh: 陆军中将, en: Lieutenant General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军中将, en: Promoted Lieutenant General (Army) on National Salvation Day}
+  - id: per_ht44by
+    was: {zh: 空军少将, en: Major General (Air Force)}
+    rank: {zh: 空军中将, en: Lieutenant General (Air Force)}
+    steps:
+      - {when: '2048', zh: 国家拯救日晋升空军中将, en: Promoted Lieutenant General (Air Force) on National Salvation Day}
+  - id: per_sf8xqh
+    was: {zh: 宪兵少将, en: Major General (Gendarmerie)}
+    rank: {zh: 宪兵中将, en: Lieutenant General of Gendarmerie}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升宪兵中将, en: Promoted Lieutenant General of Gendarmerie on National Salvation Day}
+  - id: per_tdwqvx
+    was: {zh: 宪兵少将, en: Major General (Gendarmerie)}
+    rank: {zh: 宪兵中将, en: Lieutenant General of Gendarmerie}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升宪兵中将, en: Promoted Lieutenant General of Gendarmerie on National Salvation Day}
+  - id: per_1dysng
+    was: {zh: 陆军准将, en: Brigadier General (Army)}
+    rank: {zh: 陆军少将, en: Major General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将, en: Promoted Major General (Army) on National Salvation Day}
+  - id: per_1n0fej
+    was: {zh: 陆军准将, en: Brigadier General (Army)}
+    rank: {zh: 陆军少将, en: Major General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将, en: Promoted Major General (Army) on National Salvation Day}
+  - id: per_2px6gg
+    was: {zh: 陆军准将, en: Brigadier General (Army)}
+    rank: {zh: 陆军少将, en: Major General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将, en: Promoted Major General (Army) on National Salvation Day}
+  - id: per_4p96yg
+    was: {zh: 陆军准将, en: Brigadier General (Army)}
+    rank: {zh: 陆军少将, en: Major General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将, en: Promoted Major General (Army) on National Salvation Day}
+  - id: per_677q97
+    was: {zh: 陆军准将, en: Brigadier General (Army)}
+    rank: {zh: 陆军少将, en: Major General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将, en: Promoted Major General (Army) on National Salvation Day}
+  - id: per_e17pnf
+    was: {zh: 陆军准将, en: Brigadier General (Army)}
+    rank: {zh: 陆军少将, en: Major General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将, en: Promoted Major General (Army) on National Salvation Day}
+  - id: per_sgeexe
+    was: {zh: 陆军准将, en: Brigadier General (Army)}
+    rank: {zh: 陆军少将, en: Major General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将, en: Promoted Major General (Army) on National Salvation Day}
+  - id: per_vv677k
+    was: {zh: 陆军准将, en: Brigadier General (Army)}
+    rank: {zh: 陆军少将, en: Major General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将, en: Promoted Major General (Army) on National Salvation Day}
+  - id: per_8sgvw9
+    was: {zh: 陆军准将, en: Brigadier General (Army Medical Service)}
+    rank: {zh: 陆军少将, en: Major General (Army Medical Service)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将, en: Promoted Major General (Army Medical Service) on National Salvation Day}
+  - id: per_jfw428
+    was: {zh: 陆军准将（军法）, en: Brigadier General (Army Legal Service)}
+    rank: {zh: 陆军少将（军法）, en: Major General (Army Legal Service)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将（军法）, en: Promoted Major General (Army Legal Service) on National Salvation Day}
+  - id: per_ymprg0
+    was: {zh: 陆军准将（军法）, en: Brigadier General (Army Legal Service)}
+    rank: {zh: 陆军少将（军法）, en: Major General (Army Legal Service)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军少将（军法）, en: Promoted Major General (Army Legal Service) on National Salvation Day}
+  - id: per_dxsyms
+    was: {zh: 空军准将, en: Brigadier General (Air Force)}
+    rank: {zh: 空军少将, en: Major General (Air Force)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升空军少将, en: Promoted Major General (Air Force) on National Salvation Day}
+  - id: per_ydfqjz
+    was: {zh: 空军准将, en: Brigadier General (Air Force)}
+    rank: {zh: 空军少将, en: Major General (Air Force)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升空军少将, en: Promoted Major General (Air Force) on National Salvation Day}
+  - id: per_rw9kdk
+    was: {zh: 宪兵准将, en: Brigadier General of Gendarmerie}
+    rank: {zh: 宪兵少将, en: Major General of Gendarmerie}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升宪兵少将, en: Promoted Major General of Gendarmerie on National Salvation Day}
+  - id: per_eg53ps
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_f5rnkq
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_rf6hpf
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_xdtfrj
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_z9f2hp
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_50gfwg
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_cxkwns
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_fx1tpy
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_qt0ga8
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_xsnpkr
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_r8chz9
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_2512sh
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_c4cxjz
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_w5jqjd
+    was: {zh: 陆军上校, en: Colonel}
+    rank: {zh: 陆军准将, en: Brigadier General (Army)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升陆军准将, en: Promoted Brigadier General (Army) on National Salvation Day}
+  - id: per_n2wxck
+    was: {zh: 宪兵上校, en: Colonel of Gendarmerie}
+    rank: {zh: 宪兵准将, en: Brigadier General of Gendarmerie}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升宪兵准将, en: Promoted Brigadier General of Gendarmerie on National Salvation Day}
+  - id: per_w4cqn3
+    was: {zh: 宪兵上校, en: Colonel of Gendarmerie}
+    rank: {zh: 宪兵准将, en: Brigadier General of Gendarmerie}
+    steps:
+      - {when: '2047', zh: 国家拯救日晋升宪兵准将, en: Promoted Brigadier General of Gendarmerie on National Salvation Day}
+  - id: per_kdmcwq
+    was: {zh: 空军上校, en: Colonel (Air Force)}
+    rank: {zh: 空军准将, en: Brigadier General (Air Force)}
+    steps:
+      - {when: '2046', zh: 国家拯救日晋升空军准将, en: Promoted Brigadier General (Air Force) on National Salvation Day}
+  - id: per_k9efyc
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 上将, en: General}
+    steps:
+      - {when: '2048', zh: 晋升中将, en: Promoted Lieutenant General}
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升上将, en: Promoted General when the armed forces enlarged their establishment of general officers}
+  - id: per_nc0syk
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 中将, en: Lieutenant General}
+    steps:
+      - {when: '2048', zh: 晋升少将, en: Promoted Major General}
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升中将, en: Promoted Lieutenant General when the armed forces enlarged their establishment of general officers}
+  - id: per_j0c9q6
+    was: {zh: 卫队准将, en: Guard Brigadier General}
+    rank: {zh: 卫队中将, en: Guard Lieutenant General}
+    steps:
+      - {when: '2048', zh: 晋升卫队少将, en: Promoted Guard Major General}
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升卫队中将, en: Promoted Guard Lieutenant General when the armed forces enlarged their establishment of general officers}
+  - id: per_kbmtnv
+    was: {zh: 退役准将, en: Brigadier General (retired)}
+    rank: {zh: 退役中将, en: Lieutenant General (retired)}
+    steps:
+      - {when: '2048', zh: 国民议会通过决议，按国防部长的职务授予退役少将军衔, en: 'By resolution of the National Assembly given the rank of major general on the retired list, as the office of Minister of Defence carries'}
+      - {when: '2049.03', zh: 武装部队扩大将官编制，国民议会再次决议，晋为退役中将, en: 'When the armed forces enlarged their establishment of general officers the National Assembly resolved again, and he was made lieutenant general on the retired list'}
+  - id: per_jkhqa5
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升少将, en: Promoted Major General when the armed forces enlarged their establishment of general officers}
+  - id: per_b6fv6q
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升少将, en: Promoted Major General when the armed forces enlarged their establishment of general officers}
+  - id: per_rh59be
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升少将, en: Promoted Major General when the armed forces enlarged their establishment of general officers}
+  - id: per_vxppet
+    was: {zh: 海军准将, en: Commodore}
+    rank: {zh: 海军少将, en: Rear Admiral}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升海军少将, en: Promoted Rear Admiral when the armed forces enlarged their establishment of general officers}
+  - id: per_263208
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升准将, en: Promoted Brigadier General when the armed forces enlarged their establishment of general officers}
+  - id: per_6yjqxw
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升准将, en: Promoted Brigadier General when the armed forces enlarged their establishment of general officers}
+  - id: per_n4ygtr
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升准将, en: Promoted Brigadier General when the armed forces enlarged their establishment of general officers}
+  - id: per_wwx407
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升准将, en: Promoted Brigadier General when the armed forces enlarged their establishment of general officers}
+  - id: per_e0qxxf
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升准将, en: Promoted Brigadier General when the armed forces enlarged their establishment of general officers}
+  - id: per_ejd3rc
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升准将, en: Promoted Brigadier General when the armed forces enlarged their establishment of general officers}
+  - id: per_ex5337
+    was: {zh: 卫队上校, en: Guard Colonel}
+    rank: {zh: 卫队准将, en: Guard Brigadier General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升卫队准将, en: Promoted Guard Brigadier General when the armed forces enlarged their establishment of general officers}
+  - id: per_j25npe
+    was: {zh: 卫队上校, en: Guard Colonel}
+    rank: {zh: 卫队准将, en: Guard Brigadier General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升卫队准将, en: Promoted Guard Brigadier General when the armed forces enlarged their establishment of general officers}
+  - id: per_ywp6wf
+    was: {zh: 卫队上校, en: Guard Colonel}
+    rank: {zh: 卫队准将, en: Guard Brigadier General}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升卫队准将, en: Promoted Guard Brigadier General when the armed forces enlarged their establishment of general officers}
+  - id: per_xndqfp
+    was: {zh: 海军上校, en: Captain}
+    rank: {zh: 海军准将, en: Commodore}
+    steps:
+      - {when: '2049.03', zh: 武装部队扩大将官编制，晋升海军准将, en: Promoted Commodore when the armed forces enlarged their establishment of general officers}
+  - id: per_9bj373
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 中将, en: Lieutenant General}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升中将, en: Promoted Lieutenant General when the Defence Force revised its establishment of general officers}
+  - id: per_6w1ahk
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升少将, en: Promoted Major General when the Defence Force revised its establishment of general officers}
+  - id: per_vyhq57
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升少将, en: Promoted Major General when the Defence Force revised its establishment of general officers}
+  - id: per_6dyttg
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升少将, en: Promoted Major General when the Defence Force revised its establishment of general officers}
+  - id: per_sxg7k1
+    was: {zh: 海军准将, en: Commodore}
+    rank: {zh: 海军少将, en: Rear Admiral}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升海军少将, en: Promoted Rear Admiral when the Defence Force revised its establishment of general officers}
+  - id: per_d1r7tm
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升准将, en: Promoted Brigadier General when the Defence Force revised its establishment of general officers}
+  - id: per_d30htn
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升准将, en: Promoted Brigadier General when the Defence Force revised its establishment of general officers}
+  - id: per_rtjnhy
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升准将, en: Promoted Brigadier General when the Defence Force revised its establishment of general officers}
+  - id: per_z4xavs
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升准将, en: Promoted Brigadier General when the Defence Force revised its establishment of general officers}
+  - id: per_6e5jrk
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升准将, en: Promoted Brigadier General when the Defence Force revised its establishment of general officers}
+  - id: per_mhbf4n
+    was: {zh: 海军上校, en: Captain (Navy)}
+    rank: {zh: 海军准将, en: Commodore}
+    steps:
+      - {when: '2049.06', zh: 国防军调整将官编制，晋升海军准将, en: Promoted Commodore when the Defence Force revised its establishment of general officers}
+  - id: per_bvvrdy
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 中将, en: Lieutenant General}
+    steps:
+      - {when: '2049.05', zh: 国防军调整将官编制，晋升中将, en: Promoted Lieutenant General when the Defence Force revised its establishment of general officers}
+  - id: per_7xeft0
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.05', zh: 国防军调整将官编制，晋升少将, en: Promoted Major General when the Defence Force revised its establishment of general officers}
+  - id: per_pb0eyx
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2048', zh: 晋升准将, en: Promoted Brigadier General}
+      - {when: '2049.05', zh: 国防军调整将官编制，晋升少将, en: Promoted Major General when the Defence Force revised its establishment of general officers}
+  - id: per_75ex7g
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.05', zh: 国防军调整将官编制，晋升准将, en: Promoted Brigadier General when the Defence Force revised its establishment of general officers}
+  - id: per_a4p55c
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.05', zh: 国防军调整将官编制，晋升准将, en: Promoted Brigadier General when the Defence Force revised its establishment of general officers}
+  - id: per_h8tntk
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.05', zh: 国防军调整将官编制，晋升准将, en: Promoted Brigadier General when the Defence Force revised its establishment of general officers}
+  - id: per_zj1fh1
+    was: {zh: 上校, en: Colonel}
+    rank: {zh: 准将, en: Brigadier General}
+    steps:
+      - {when: '2049.05', zh: 国防军调整将官编制，晋升准将, en: Promoted Brigadier General when the Defence Force revised its establishment of general officers}
+  - id: per_vq5hk2
+    was: {zh: 中将, en: Lieutenant General}
+    rank: {zh: 上将, en: General}
+    steps:
+      - {when: '2048.10', zh: 晋升上将, en: Promoted General}
+  - id: per_fe2y6y
+    was: {zh: 中将, en: Lieutenant General}
+    rank: {zh: 上将, en: General}
+    steps:
+      - {when: '2048.10', zh: 晋升上将, en: Promoted General}
+  - id: per_8xysmn
+    was: {zh: 中将, en: Lieutenant General}
+    rank: {zh: 上将, en: General}
+    steps:
+      - {when: '2049.01', zh: 晋升上将, en: Promoted General}
+  - id: per_nybr2f
+    was: {zh: 中将, en: Lieutenant General}
+    rank: {zh: 上将, en: General}
+    steps:
+      - {when: '2049.01', zh: 晋升上将, en: Promoted General}
+  - id: per_yjh0sv
+    was: {zh: 中将, en: Lieutenant General}
+    rank: {zh: 上将, en: General}
+    steps:
+      - {when: '2048.07', zh: 晋升上将, en: Promoted General}
+  - id: per_1jgtem
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 中将, en: Lieutenant General}
+    steps:
+      - {when: '2049.04', zh: 晋升中将, en: Promoted Lieutenant General}
+  - id: per_w66dcy
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.04', zh: 晋升少将, en: Promoted Major General}
+  - id: per_xb1vmf
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.04', zh: 晋升少将, en: Promoted Major General}
+  - id: per_d10g65
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 中将, en: Lieutenant General}
+    steps:
+      - {when: '2049.02', zh: 晋升中将, en: Promoted Lieutenant General}
+  - id: per_1fj4pv
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.02', zh: 晋升少将, en: Promoted Major General}
+  - id: per_pgsde1
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 中将, en: Lieutenant General}
+    steps:
+      - {when: '2048.12', zh: 晋升中将, en: Promoted Lieutenant General}
+  - id: per_b676jr
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2048.12', zh: 晋升少将, en: Promoted Major General}
+  - id: per_mmb7n5
+    was: {zh: 海军少将, en: Rear Admiral}
+    rank: {zh: 海军中将, en: Vice Admiral}
+    steps:
+      - {when: '2049.05', zh: 晋升海军中将, en: Promoted Vice Admiral}
+  - id: per_qt1v57
+    was: {zh: 少将, en: Major-General}
+    rank: {zh: 中将, en: Lieutenant-General}
+    steps:
+      - {when: '2049.03', zh: 晋升中将, en: Promoted Lieutenant-General}
+  - id: per_9fjhay
+    was: {zh: 皇家陆军少将, en: 'Major General, Royal Army'}
+    rank: {zh: 皇家陆军中将, en: 'Lieutenant General, Royal Army'}
+    steps:
+      - {when: '2048.11', zh: 晋升皇家陆军中将, en: 'Promoted Lieutenant General, Royal Army'}
+  - id: per_m9d5dv
+    was: {zh: 海军少将, en: Rear Admiral}
+    rank: {zh: 海军中将, en: Vice Admiral}
+    steps:
+      - {when: '2049.07', zh: 晋升海军中将, en: Promoted Vice Admiral}
+  - id: per_0yt2xk
+    was: {zh: 准将, en: Brigadier}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.01', zh: 晋升少将, en: Promoted Major General}
+  - id: per_2wwap9
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.09', zh: 晋升少将, en: Promoted Major General}
+  - id: per_eqd88n
+    was: {zh: 准将（萨马伊国防军）, en: Brigadier General (Samay Defence Force)}
+    rank: {zh: 少将（萨马伊国防军）, en: Major General (Samay Defence Force)}
+    steps:
+      - {when: '2049.04', zh: 晋升少将（萨马伊国防军）, en: Promoted Major General (Samay Defence Force)}
+  - id: per_w5rt1m
+    was: {zh: 准将, en: Commodore}
+    rank: {zh: 少将, en: Rear Admiral}
+    steps:
+      - {when: '2049.03', zh: 晋升少将, en: Promoted Rear Admiral}
+  - id: per_qgbr8n
+    was: {zh: 少将, en: Major General}
+    rank: {zh: 中将, en: Lieutenant General}
+    steps:
+      - {when: '2049.03', zh: 晋升中将, en: Promoted Lieutenant General}
+  - id: per_xghsvw
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.03', zh: 晋升少将, en: Promoted Major General}
+  - id: per_vmw5de
+    was: {zh: 准将, en: Brigadier General}
+    rank: {zh: 少将, en: Major General}
+    steps:
+      - {when: '2049.03', zh: 晋升少将, en: Promoted Major General}
+rank_en:
+  div_rbcxzz:
+    少尉: Leutnant
+    中尉: Oberleutnant
+    上尉: Hauptmann
+    中校: Oberstleutnant
+    上校: Oberst
+    中校（军法）: Oberstleutnant (Legal Service)
+    上校（退役）: Oberst a. D.
+    海军上尉: Kapitänleutnant
+    海军少校: Korvettenkapitän
+    海军中校: Fregattenkapitän
+    海军上校: Kapitän zur See
+    海军上校（退役）: Kapitän zur See a. D.
+strengths:
+  mil_fzpqep: {from: 44000, to: 80000}
+  mil_xfpxz0: {from: 36000, to: 66000}
+  mil_dhwc85: {from: 15000, to: 26000}
+  mil_aaxf3r: {from: 4200, to: 6000}
+  mil_34ma9s: {from: 1500, to: 2300}
+  mil_c5axx5: {from: 1600, to: 2500}
+  mil_ma3czv: {from: 2600, to: 5200}
+  mil_nbgqvg: {from: 7000, to: 12500}
+  mil_wy5134: {from: 1000, to: 1900}
+  mil_vj29ve: {from: 1000, to: 1900}
+  mil_hg6j37: {from: 2600, to: 4300}
+  mil_4a9vr6: {from: 8000, to: 14500}
+  mil_wsx8m5: {from: 1300, to: 2100}
+  mil_8ybbqz: {from: 1500, to: 2500}
+  mil_r3efvb: {from: 2400, to: 4300}
+  mil_6waj2s: {from: 6000, to: 13000}
+  mil_6hc1zk: {from: 750, to: 900}
+  mil_r43yg9: {from: 1500, to: 3400}
+  mil_wkv8tm: {from: 1800, to: 3900}
+  mil_2scb4s: {from: 3000, to: 5000}
+  mil_nzmsp9: {from: 850, to: 950}
+  mil_nqkpb9: {from: 1700, to: 3000}
+  mil_yfcpe7: {from: 550, to: 900}
+  mil_8kx04e: {from: 650, to: 950}
+  mil_dr5xgx: {from: 5000, to: 9000}
+  mil_xn0w5c: {from: 700, to: 950}
+  mil_jp4h87: {from: 900, to: 980}
+  mil_c5swf5: {from: 850, to: 950}
+  mil_xefxbb: {from: 1700, to: 4400}
+  mil_1h064d: {from: 640, to: 1900}
+  mil_bzvz8n: {from: 560, to: 1400}
+  mil_dz1rst: {from: 11000, to: 15000}
+  mil_e8w2vj: {from: 1800, to: 2200}
+  mil_zjck8z: {from: 720, to: 880}
+  mil_q8pmsz: {from: 640, to: 780}
+  mil_0j5sgp: {from: 3500, to: 5500}
+  mil_8mvyg5: {from: 1350, to: 2100}
+  mil_7shwyh: {from: 780, to: 1200}
+  mil_p0a994: {from: 380, to: 580}
+  mil_gn00vg: {from: 1650, to: 2600}
+  mil_1kc3cm: {from: 720, to: 1120}
+  mil_p05hqg: {from: 700, to: 1080}
+  mil_b83hpk: {from: 2400, to: 3000}
+  mil_687dsf: {from: 1350, to: 1700}
+  mil_tcscks: {from: 600, to: 760}
+  mil_yr1f9b: {from: 520, to: 650}
+  mil_rdaqc4: {from: 650, to: 800}
+  mil_wg03ve: {from: 300, to: 370}
+  mil_ng3bq5: {from: 230, to: 280}
+  mil_5xcap4: {from: 2300, to: 3000}
+  mil_pe7gd6: {from: 470, to: 610}
+  mil_6v80n3: {from: 370, to: 480}
+  mil_27brdk: {from: 700, to: 910}
+  mil_5kdp10: {from: 400, to: 520}
+  mil_jchb1s: {from: 1000, to: 1300}
+  mil_qhwyjn: {from: 540, to: 700}
+  mil_nph6b0: {from: 320, to: 420}
+  mil_e4kcge: {from: 380000, to: 277000}
+  mil_yk6j7d: {from: 330000, to: 235000}
+  mil_00ya7t: {from: 300000, to: 180000}
+  mil_kmb0ge: {from: 300000, to: 259000}
+  mil_y7qa4g: {from: 260000, to: 245000}
+  mil_ggyzcs: {from: 52000, to: 48000}
+  mil_bzqtkr: {from: 20000, to: 14500}
+  mil_3j687y: {from: 22000, to: 16000}
+  mil_j7rdrd: {from: 25000, to: 18000}
+  mil_r9p23p: {from: 20000, to: 14500}
+  mil_kc5qyr: {from: 10000, to: 7000}
+  mil_4p7prd: {from: 70000, to: 44000}
+  mil_en5c2e: {from: 90000, to: 56000}
+  mil_sdpeyy: {from: 60000, to: 37500}
+  mil_764h6z: {from: 12000, to: 7500}
+  mil_rap96p: {from: 17000, to: 10500}
+  mil_nak6ex: {from: 19000, to: 12000}
+  mil_r2s6qz: {from: 16000, to: 10000}
+  mil_tc8xkq: {from: 23000, to: 14500}
+  mil_0xse6b: {from: 26000, to: 16000}
+  mil_79hay9: {from: 18000, to: 11000}
+  mil_dcjjfd: {from: 19000, to: 12000}
+  mil_sj7htg: {from: 16000, to: 10000}
+  mil_8ft5xk: {from: 10000, to: 6000}
+  mil_wg3mhz: {from: 3400, to: 2100}
+  mil_q5pfms: {from: 2600, to: 1600}
+  mil_ak64ab: {from: 4000, to: 2500}
+  mil_krw0cs: {from: 148000, to: 124000}
+  mil_q7e448: {from: 50000, to: 30000}
+  mil_4094zc: {from: 15000, to: 9000}
+  mil_jyw96d: {from: 16500, to: 10000}
+  mil_3yfbjj: {from: 9000, to: 5500}
+  mil_p26tm7: {from: 30000, to: 20000}
+  mil_njkdtw: {from: 11000, to: 7500}
+  mil_hf7h06: {from: 10000, to: 6500}
+  mil_jqzqbz: {from: 2400, to: 1600}
+  mil_zh5z67: {from: 18000, to: 13000}
+  mil_vghkwc: {from: 4000, to: 3000}
+  mil_8z8xd3: {from: 6300, to: 4500}
+  mil_yaq6v5: {from: 16000, to: 10400}
+  mil_x1v7nf: {from: 5600, to: 3600}
+  mil_qh6ays: {from: 3500, to: 2300}
+  mil_kjzh20: {from: 82000, to: 44000}
+  mil_ecyz7c: {from: 31000, to: 17000}
+  mil_03temr: {from: 27000, to: 14500}
+  mil_c6ckgt: {from: 3200, to: 1700}
+  mil_ms98pt: {from: 26000, to: 14000}
+  mil_8wfdb9: {from: 7200, to: 3900}
+  mil_afhese: {from: 7600, to: 4100}
+  mil_xgmfer: {from: 12000, to: 10000}
+  mil_m4ecx2: {from: 70000, to: 50000}
+  mil_ztmzhb: {from: 42000, to: 27000}
+  mil_gyqjwc: {from: 380000, to: 160000}
+  mil_t4mctc: {from: 72000, to: 70000}
+  mil_ph0v97: {from: 150000, to: 84000}
+  mil_w19xfa: {from: 128000, to: 86000}
+apart:
+  mil_e4kcge: {from: 380000, to: 277000}
+  mil_yk6j7d: {from: 330000, to: 235000}
+  mil_00ya7t: {from: 300000, to: 180000}
+  mil_kmb0ge: {from: 300000, to: 259000}
+  mil_y7qa4g: {from: 260000, to: 245000}
+  mil_ggyzcs: {from: 52000, to: 48000}
+  mil_xgmfer: {from: 12000, to: 10000}
+  mil_m4ecx2: {from: 70000, to: 50000}
+  mil_ztmzhb: {from: 42000, to: 27000}
+  mil_gyqjwc: {from: 380000, to: 160000}
+  mil_t4mctc: {from: 72000, to: 70000}
+  mil_ph0v97: {from: 150000, to: 84000}
+  mil_w19xfa: {from: 128000, to: 86000}
+commands:
+- mil_e4kcge
+- mil_yk6j7d
+- mil_00ya7t
+- mil_kmb0ge
+- mil_y7qa4g
+- mil_ggyzcs
+- mil_xgmfer
+- mil_9m67er
+- mil_m4ecx2
+- mil_ztmzhb
+- mil_raphwx
+- mil_44c45d
+- mil_gyqjwc
+- mil_s3spaa
+- mil_t4mctc
+- mil_ph0v97
+- mil_w19xfa
+branches: derived

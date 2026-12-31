@@ -10,6 +10,7 @@ forces:
   - id: mil_94gfh0
     precedence: 75
     state: div_r9whm0
+    regular: true
     type: armed_forces
     names: {zh: 阿瓦拉齐人民军, en: Avaratsy People's Army}
     aliases: {zh: [阿瓦拉齐人民军总参谋部, 阿瓦拉齐人民军总政治部], en: [General Staff of the Avaratsy People's Army]}
@@ -49,10 +50,10 @@ forces:
       - {zh: 少校, en: Major}
       - {zh: 中校, en: Lieutenant-Colonel}
       - {zh: 上校, en: Colonel}
-      - {zh: 少将, en: Major-General}
-      - {zh: 中将, en: Lieutenant-General}
-      - {zh: 上将, en: Colonel-General}
-      - {zh: 大将, en: General of the Army}
+      - {zh: 少将, en: Major-General, grade: major_general}
+      - {zh: 中将, en: Lieutenant-General, grade: lieutenant_general}
+      - {zh: 上将, en: Colonel-General, grade: general}
+      - {zh: 大将, en: General of the Army, grade: army_general}
     uniform:
       zh: 深绿色常服，红色领章和肩章镶边，高顶大檐帽，帽徽是齿轮和稻穗环绕的红星；胸前挂满一整块勋表，下面别着几枚星形勋章；将官的大檐帽帽檐上有两道金色橡叶刺绣。
       en: A dark green service uniform with red piping on the collar tabs and shoulder boards and a high-crowned peaked cap whose badge is a red star in a wreath of cogwheel and rice ears; a full block of ribbon bars on the chest with several star medals pinned beneath; generals have two rows of gold oak leaves on the cap peak.
@@ -61,7 +62,7 @@ forces:
       zh: 老式主战坦克约二百辆，步兵战车和装甲输送车约四百辆，牵引火炮、自行火炮和多管火箭炮共六百多门，岸防导弹四个营，导弹艇和鱼雷艇十余艘，老式战斗机约三十架；装备多来自中国和兄弟国家的援助。
       en: About 200 older main battle tanks, some 400 infantry fighting vehicles and armoured personnel carriers, more than 600 towed and self-propelled guns and rocket launchers, four coastal missile battalions, more than ten missile and torpedo boats and about thirty older fighters, most of it supplied by China and the fraternal countries.
     notes:
-      zh: "阿瓦拉齐人民军是阿瓦拉齐共产党领导的武装力量，2017 年 8 月由投向工人赤卫队的联合共和国北方驻军改编而成，次年就投入了高原战争。人民军现役约六万人、预备役约十五万人，男性服三十六个月、女性服二十四个月义务兵役，军费占国内生产总值六个百分点以上。最高领导是共产党中央军事委员会，总书记兼任主席，第一副主席[[per_svxre1]]主持日常工作；总参谋部指挥作战，总政治部向每个集团军、军区、师和团派驻政治委员。人民军在 2020 年获全军「红旗」称号，三次获集体授勋，每年解放日在沃希马希港举行阅兵，坦克、火炮和岸防导弹从港口大道开过。"
+      zh: "阿瓦拉齐人民军是阿瓦拉齐共产党领导的武装力量，2017 年 8 月由投向工人赤卫队的联合共和国北方驻军改编而成，次年就投入了高原战争。人民军现役约 {{force.strength}} 人、预备役约十五万人，男性服三十六个月、女性服二十四个月义务兵役，军费占国内生产总值六个百分点以上。最高领导是共产党中央军事委员会，总书记兼任主席，第一副主席[[per_svxre1]]主持日常工作；总参谋部指挥作战，总政治部向每个集团军、军区、师和团派驻政治委员。人民军在 2020 年获全军「红旗」称号，三次获集体授勋，每年解放日在沃希马希港举行阅兵，坦克、火炮和岸防导弹从港口大道开过。"
       en: "The Avaratsy People's Army is the armed force led by the Communist Party of Avaratsy. It was formed in August 2017 from the United Republic's northern garrison, which had gone over to the workers' red guards, and went into the Highland War the next year. It has about 60,000 regulars and 150,000 reservists, with thirty-six months' national service for men and twenty-four for women, and defence takes more than six per cent of GDP. Its supreme authority is the Party's Central Military Commission, chaired by the General Secretary, with [[per_svxre1]] as First Vice-Chairman running its daily work; the General Staff commands operations and the Main Political Directorate posts a political commissar to every army, military district, division and regiment. The army received the title 'Red Banner' in 2020 and has been decorated as a whole three times, and each Liberation Day it parades at Vohimahy harbour, its tanks, guns and coastal missiles rolling along the harbour avenue."
 
   - id: mil_a36e16
@@ -138,7 +139,7 @@ forces:
       zh: 第 1、第 2 集团军和军区直属的炮兵师、工兵旅，停火线北侧约一百三十公里的碉堡、雷区和反坦克壕，以及马罗瓦托野战训练场。
       en: The 1st and 2nd Armies with the district's own artillery division and engineer brigade, some 130 kilometres of bunkers, minefields and anti-tank ditches on the north side of the ceasefire line, and the Marovato field training range.
     notes:
-      zh: "马罗瓦托军区是阿瓦拉齐的前线军区，负责停火线以北的马罗瓦托和安巴拉努西两市，军区司令员同时任停火线防御总指挥部总指挥。高原战争中人民军从这里攻上高原北缘，又在联邦军的反攻中退回停火线；此后[[per_svxre1]]任军区司令员的六年里，停火线北侧修起了一百三十公里的碉堡和雷区。军区部署着第 1、第 2 两个集团军，人民军一大半的兵力和大部分火炮都在这里：军区的三万四千人里，三万人在两个集团军，其余四千人是军区机关和直属部队平时的骨干。停火线上的前沿县和马罗卡西坡由两个集团军分守，军区直属的炮兵师、工兵旅和矿工赤卫营守两市的城区、矿山、钢铁联合企业和通往马索沃利的北方公路。马罗瓦托的铬镍矿区就在停火线后面，矿工赤卫营在战时归军区指挥。军区三次获北方红旗勋章，军区礼堂的旗架上挂着全部的勋章绶带。"
+      zh: "马罗瓦托军区是阿瓦拉齐的前线军区，负责停火线以北的马罗瓦托和安巴拉努西两市，军区司令员同时任停火线防御总指挥部总指挥。高原战争中人民军从这里攻上高原北缘，又在联邦军的反攻中退回停火线；此后[[per_svxre1]]任军区司令员的六年里，停火线北侧修起了一百三十公里的碉堡和雷区。军区部署着第 1、第 2 两个集团军，人民军一大半的兵力和大部分火炮都在这里：军区的 {{force.strength}} 人里，三万人在两个集团军，其余四千人是军区机关和直属部队平时的骨干。停火线上的前沿县和马罗卡西坡由两个集团军分守，军区直属的炮兵师、工兵旅和矿工赤卫营守两市的城区、矿山、钢铁联合企业和通往马索沃利的北方公路。马罗瓦托的铬镍矿区就在停火线后面，矿工赤卫营在战时归军区指挥。军区三次获北方红旗勋章，军区礼堂的旗架上挂着全部的勋章绶带。"
       en: "The Marovato Military District is Avaratsy's front-line district, covering the cities of Marovato and Ambalanosy north of the ceasefire line, and its commander is also commander of the Ceasefire Line Defence Headquarters. In the Highland War the People's Army went up onto the northern rim of the plateau from here, and fell back to the line in the Federal counter-offensive; in the six years [[per_svxre1]] commanded the district, 130 kilometres of bunkers and minefields went up on the north side of the line. Both the 1st and 2nd Armies are deployed here, with well over half of the People's Army's strength and most of its guns: of the district's {{force.strength}} people 30,000 are in the two armies, and the other 4,000 are its headquarters and the peacetime cadres of its own units. The two armies hold the front-line districts of the ceasefire line and the west slope of Maroka, while the district's own artillery division, engineer brigade and miners' red guard battalions hold the towns, the mines, the steelworks and the Northern Highway to Masovoly behind them. The chrome and nickel mines of Marovato lie just behind the line, and in war the miners' red guard battalions come under the district. It has received the Order of the Northern Red Banner three times, and the ribbons of all its orders hang from the flag stands in the district hall."
 
   - id: mil_29vv7h
@@ -544,9 +545,9 @@ forces:
       - {zh: 海军少校, en: Captain 3rd Rank}
       - {zh: 海军中校, en: Captain 2nd Rank}
       - {zh: 海军上校, en: Captain 1st Rank}
-      - {zh: 海军少将, en: Rear Admiral}
-      - {zh: 海军中将, en: Vice Admiral}
-      - {zh: 海军上将, en: Admiral}
+      - {zh: 海军少将, en: Rear Admiral, grade: major_general}
+      - {zh: 海军中将, en: Vice Admiral, grade: lieutenant_general}
+      - {zh: 海军上将, en: Admiral, grade: general}
     uniform:
       zh: 黑色海军常服，金色肩章，白顶大檐帽，帽徽是红星压在锚上；水兵穿蓝白条纹海魂衫和飘带无檐帽，帽带上写着舰名。
       en: A black naval service uniform with gold shoulder boards and a white-topped peaked cap whose badge is a red star on an anchor; sailors wear blue-and-white striped vests and ribboned caps lettered with their ship's name.
@@ -669,6 +670,7 @@ forces:
   - id: mil_gdhbxr
     precedence: 92
     state: div_r9whm0
+    regular: false
     type: gendarmerie
     names: {zh: 阿瓦拉齐人民内卫军, en: Avaratsy People's Internal Security Troops}
     aliases: {zh: [阿瓦拉齐人民内卫军司令部], en: [Avaratsy Internal Security Troops]}
@@ -852,6 +854,7 @@ forces:
   - id: mil_301nag
     precedence: 97
     state: div_r9whm0
+    regular: false
     type: militia
     arms: [guard]
     names: {zh: 工农赤卫队, en: Workers' and Peasants' Red Guards}
@@ -892,9 +895,9 @@ forces:
       - {zh: 少校（赤卫队）, en: Major (Red Guards)}
       - {zh: 中校（赤卫队）, en: Lieutenant-Colonel (Red Guards)}
       - {zh: 上校（赤卫队）, en: Colonel (Red Guards)}
-      - {zh: 少将（赤卫队）, en: Major-General (Red Guards)}
-      - {zh: 中将（赤卫队）, en: Lieutenant-General (Red Guards)}
-      - {zh: 上将（赤卫队）, en: Colonel-General (Red Guards)}
+      - {zh: 少将（赤卫队）, en: Major-General (Red Guards), grade: major_general}
+      - {zh: 中将（赤卫队）, en: Lieutenant-General (Red Guards), grade: lieutenant_general}
+      - {zh: 上将（赤卫队）, en: Colonel-General (Red Guards), grade: general}
     uniform:
       zh: 灰绿色野战夹克和同色船形帽，左臂戴红色袖标，袖标上是黄色的齿轮和稻穗；指挥员的领口有红色领章，胸前挂勋表。
       en: A grey-green field jacket and matching side cap, with a red armband on the left arm bearing a yellow cogwheel and rice ears; commanders wear red collar tabs and ribbon bars on the chest.
@@ -903,7 +906,7 @@ forces:
       zh: 步枪、机枪、迫击炮和老式高射炮，每个工厂和集体农庄的赤卫营都有自己的武器库，城市总队另有卡车和防空警报网。
       en: Rifles, machine guns, mortars and old anti-aircraft guns; every factory and collective farm battalion has its own arms store, and the city commands have trucks and the air-raid warning network.
     notes:
-      zh: "工农赤卫队是 2017 年大分裂时接管沃希马希港和马罗瓦托矿山的工人赤卫队的后身，阿瓦拉齐人把这一天当作建国之日。十七至六十岁的成年人按工厂、矿山、集体农庄和街道编成赤卫连和赤卫营，各市编成总队，每年参加军训，赤卫队名义上约有一百五十万人。高原战争中，赤卫营守卫后方的厂矿和海岸，用牛车和卡车把粮食运到前线，战后获劳动红旗勋章。总指挥[[per_nmqazf]]上任后恢复了每年两次的全国防空演习，要求沿海经济区的合资企业也设立赤卫连。"
+      zh: "工农赤卫队是 2017 年大分裂时接管沃希马希港和马罗瓦托矿山的工人赤卫队的后身，阿瓦拉齐人把这一天当作建国之日。十七至六十岁的成年人按工厂、矿山、集体农庄和街道编成赤卫连和赤卫营，各市编成总队，每年参加军训，赤卫队名义上约有 {{force.strength}} 人。高原战争中，赤卫营守卫后方的厂矿和海岸，用牛车和卡车把粮食运到前线，战后获劳动红旗勋章。总指挥[[per_nmqazf]]上任后恢复了每年两次的全国防空演习，要求沿海经济区的合资企业也设立赤卫连。"
       en: "The Workers' and Peasants' Red Guards descend from the workers' red guards who took the port of Vohimahy and the Marovato mines in the Sundering of 2017, the day Avaratsy counts as its founding. Adults aged 17 to 60 are organised into red guard companies and battalions by factory, mine, collective farm and street, and into a command for each city, and train every year; on paper the Red Guards number about one and a half million. In the Highland War the battalions guarded the factories, mines and coast behind the front and carried grain to the front by ox-cart and lorry, for which they received the Order of the Red Banner of Labour. Their Commander-in-Chief, [[per_nmqazf]], has restored the twice-yearly national air-raid drill and required the joint ventures of the coastal economic zone to form red guard companies too."
 
   - id: mil_48b233

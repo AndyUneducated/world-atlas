@@ -124,7 +124,7 @@ def licence_plates(b: Build) -> None:
     plates.annotate(b.world, b.cards)
 
 
-@step("cards", reads=("sources", "cards"), writes=("cards", "garrisons", "kind:force"))
+@step("cards", reads=("sources", "cards"), writes=("cards", "garrisons", "nation", "kind:force"))  # nation: each listed force's branches (M324)
 def forces(b: Build) -> None:
     for msg in military.annotate(b.world, b.cards):
         warn(msg)
@@ -170,7 +170,7 @@ def belonging(b: Build) -> None:
     belong.annotate(b.world, b.cards)
 
 
-@step("cards", reads=("sources", "cards"), writes=("cards", *TEXT_KEYS))  # it fills the tokens of any text
+@step("cards", reads=("sources", "cards"), writes=("cards", "force", *TEXT_KEYS))  # it fills the tokens of any text (M324: a force's own texts too, its equipment line)
 def figures_in_text(b: Build) -> None:
     """M314: the figures and records card text names with {{tokens}} are filled in from the fields (atlas/figures.py),
     once every card exists and each knows where it belongs. A token that cannot be filled stops the build."""

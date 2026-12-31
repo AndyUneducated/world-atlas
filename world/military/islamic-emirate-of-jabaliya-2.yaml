@@ -10,6 +10,7 @@ forces:
   - id: mil_zbgtcj
     precedence: 4
     state: div_5b4193
+    regular: true
     type: militia
     names: {zh: 贾巴利亚圣战者, en: Jabaliya Mujahideen, art-x-kasiri: "Mujahidina wa Jabaliya"}
     aliases: {zh: [贾巴利亚圣战者武装, 坚山运动武装人员], en: [Jabaliya mujahideen fighters, Steadfast Mountain Movement fighters]}
@@ -51,8 +52,8 @@ forces:
       - {zh: 小组埃米尔, en: Ameer of a Group}
       - {zh: 科曼丹, en: Qomandan}
       - {zh: 营埃米尔, en: Ameer of a Battalion}
-      - {zh: 阵线埃米尔, en: Ameer of a Front}
-      - {zh: 军事首领, en: Military Chief}
+      - {zh: 阵线埃米尔, en: Ameer of a Front, grade: brigadier}
+      - {zh: 军事首领, en: Military Chief, grade: major_general}
     uniform:
       zh: 没有制服：深色或土色的长衫灯笼裤（沙瓦尔克米兹），外罩迷彩夹克或旧军用背心，胸前挂弹匣胸挂，头缠深色头巾，脸常用头巾的一角遮住半边。各营扛一面白旗，上书黑色的清真言；指挥官与普通武装人员的穿着几乎看不出分别，只有指挥官腰间多一支手枪和一部对讲机。
       en: No uniform as such. Fighters wear a dark or earth-coloured long tunic and baggy trousers (shalwar kameez) with a camouflage jacket or an old army vest over it, an ammunition chest rig and a dark wound turban, its loose end often drawn across half the face. Each battalion carries a white banner with the profession of faith in black; commanders dress almost exactly like their men, with only a pistol at the hip and a handheld radio to tell them apart.
@@ -61,7 +62,7 @@ forces:
       zh: 突击步枪、通用机枪和火箭筒，八十多门迫击炮，几门缴获的无后坐力炮，大量简易爆炸装置，皮卡和摩托车，马尔萨的十几艘走私快艇；没有装甲车、火炮和飞机。
       en: Assault rifles, general-purpose machine guns and rocket launchers, more than eighty mortars, a few captured recoilless guns, a great many improvised explosive devices, pick-up trucks and motorcycles, and a dozen or so smugglers' speedboats at Marsa; no armour, artillery or aircraft.
     notes:
-      zh: "贾巴利亚圣战者是[[pty_102926]]的武装，2018 年运动宣布建立「酋长国」时由回国的武装人员和山区招来的青年组成，现有约六千人，没有成文的编制，也没有军衔。它按地域分成贾巴勒和马尔萨两条阵线，另有直属埃米尔的坚山营和马尔萨的快艇队，武器、弹药和燃料由山谷武器仓库的后勤队统一调配。名义上它听命于军事委员会负责人[[per_rab4h7]]，但野战的军事首领另有其人，只以化名「阿布·乌拜达」见于运动的广播，各国情报部门至今说不准他的真实身份。武装人员靠在控制区村庄招募和强征补充，人权组织记录到其中有未成年人；女性一律不得参战，也不得进入营地。萨希利亚、安博哈拉和努西拉的军队三十年来多次清剿，它都退进丘陵的山洞，等清剿部队撤走再出来。"
+      zh: "贾巴利亚圣战者是[[pty_102926]]的武装，2018 年运动宣布建立「酋长国」时由回国的武装人员和山区招来的青年组成，现有约 {{force.strength}} 人，没有成文的编制，也没有军衔。它按地域分成贾巴勒和马尔萨两条阵线，另有直属埃米尔的坚山营和马尔萨的快艇队，武器、弹药和燃料由山谷武器仓库的后勤队统一调配。名义上它听命于军事委员会负责人[[per_rab4h7]]，但野战的军事首领另有其人，只以化名「阿布·乌拜达」见于运动的广播，各国情报部门至今说不准他的真实身份。武装人员靠在控制区村庄招募和强征补充，人权组织记录到其中有未成年人；女性一律不得参战，也不得进入营地。萨希利亚、安博哈拉和努西拉的军队三十年来多次清剿，它都退进丘陵的山洞，等清剿部队撤走再出来。"
       en: "The Jabaliya Mujahideen are the armed wing of the [[pty_102926]]. They were formed in 2018, when the Movement proclaimed its 'emirate', from fighters back from abroad and young men raised in the hills, and now number about 6,000, with no written establishment and no ranks. They are divided by territory into two fronts, Jabal and Marsa, with the Steadfast Mountain Battalion under the emir's own hand and the speedboat squadron at Marsa; arms, ammunition and fuel are issued by the logistics team at the valley arms depot. On paper they answer to the head of the Military Commission, [[per_rab4h7]], but the field chief is someone else, known on the Movement's broadcasts only by the nom de guerre 'Abu Ubaida', whose real identity no intelligence service has pinned down. They fill their ranks by recruiting and press-ganging men in the villages they hold, and human rights groups have recorded minors among them; women may not fight or even enter a camp. For thirty years the armies of Sahiliya, Ambohara and Nusira have swept the hills again and again, and each time the fighters have gone back into the caves and come out when the troops left."
 
   - id: mil_xj6v8z
@@ -208,6 +209,7 @@ forces:
   - id: mil_pxqwe8
     precedence: 9
     state: div_5b4193
+    regular: false
     type: other
     branch: police
     arms: [police]
@@ -231,6 +233,7 @@ forces:
       - title: {zh: "礼拜督查", en: "Inspector of Prayers"}
         name: {zh: "巴卡里·胡迈德", en: "Bakari Humaid"}
     motto: {zh: "命人行善，止人作恶", en: "Enjoin the good, forbid the evil"}
+    ranks_ungraded: below_general
     ranks:
       - {zh: 穆赫塔斯卜, en: Muhtasib}
       - {zh: 集市穆赫塔斯卜, en: Muhtasib of the Market}
@@ -243,7 +246,7 @@ forces:
       zh: 藤条和皮鞭、几辆装着高音喇叭的皮卡、登记居民衣着和礼拜出勤的册子；巡逻时由武装人员带步枪随行。
       en: Canes and whips, a few pick-ups with loudspeakers and the registers in which residents' dress and attendance at prayers are written down; armed fighters with rifles go with the patrols.
     notes:
-      zh: "劝善惩恶队是劝善惩恶委员会手下的宗教警察，2019 年由委员会副负责人[[per_8mw6aw]]组建，现由他任命的[[per_0z9b01]]带领，约九百人，都是男人。他们在[[div_2e6j0g]]和[[div_ddag7p]]的街头、集市和清真寺门口巡查，检查男人的胡须和衣着、礼拜出勤，搜缴收音机、电视和照片，把被查出的人带到教法法庭或当街责打。礼拜时间一到，他们开着装高音喇叭的皮卡挨家催人进清真寺，店铺不关门的要罚款。它不属于贾巴利亚圣战者，但巡逻时由武装人员随行，拘押的人关在贾巴勒拘押所。"
+      zh: "劝善惩恶队是劝善惩恶委员会手下的宗教警察，2019 年由委员会副负责人[[per_8mw6aw]]组建，现由他任命的[[per_0z9b01]]带领，约 {{force.strength}} 人，都是男人。他们在[[div_2e6j0g]]和[[div_ddag7p]]的街头、集市和清真寺门口巡查，检查男人的胡须和衣着、礼拜出勤，搜缴收音机、电视和照片，把被查出的人带到教法法庭或当街责打。礼拜时间一到，他们开着装高音喇叭的皮卡挨家催人进清真寺，店铺不关门的要罚款。它不属于贾巴利亚圣战者，但巡逻时由武装人员随行，拘押的人关在贾巴勒拘押所。"
       en: "The Hisbah are the religious police of the Commission for the Promotion of Virtue. They were raised in 2019 by the Commission's then deputy head, [[per_8mw6aw]], and are led today by his appointee, [[per_0z9b01]]: some nine hundred of them, every one a man. They patrol the streets, markets and mosque doors of [[div_2e6j0g]] and [[div_ddag7p]], checking men's beards and dress and their attendance at prayers, seizing radios, television sets and photographs, and taking those they catch before the sharia courts or beating them in the street. When the call to prayer sounds they drive pick-ups with loudspeakers from house to house to drive people into the mosques, and shops that stay open are fined. They are not part of the Jabaliya Mujahideen, but armed fighters go with their patrols, and those they arrest are held at the Jabal detention centre."
 
   # M240: the battalions facing Zanara across the front (the islet training camp in Kisiwani lies in no front's zone).
