@@ -952,6 +952,10 @@ class _Atlas:
                 for i, r in enumerate(f.get(key) or []):
                     if isinstance(r, dict) and isinstance(r.get("zh"), str):
                         self.rungs.setdefault(r["zh"], []).append((f"{f.get('id')} {key}", i, r))
+        # the ladders that are ladders of military rank: those that grade their general officers (M324 `grade`). A
+        # corps that "has no ranks, only offices" lists its offices in the same place; nobody is promoted through them
+        self.graded = {key for rs in self.rungs.values() for key, _, r in rs if r.get("grade")}
+        self.ladder_state = {f"{f.get('id')} {key}": str(f.get("state")) for f in world.forces for key in ("ranks", "enlisted_ranks")}
         self.by_state = ranks.ladders(world)
         # a conflict's names as words (to refuse the old way of naming a war), longest first
         self.war_words = []
@@ -1196,7 +1200,8 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
                 say(f"career[{ranked[-1].i}].rank is {ranked[-1].get('rank')}, the last the career states; the card's rank is {own['zh']}")
             elif standing is None:
                 places = [(lad, i) for lad, i, _ in atlas.rungs.get(own["zh"], [])]
-                senior = places and min(i for _, i in places) >= SENIOR_RUNG
+                mine = [(lad, i) for lad, i in places if atlas.ladder_state.get(lad) == state]  # the rung on their own state's ladders: another state's may share its name
+                senior = mine and min(i for _, i in mine) >= SENIOR_RUNG and any(lad in atlas.graded for lad, _ in mine)
                 lower = any(la == lb and i < j for e in ranked[:-1] for la, i, _ in atlas.rungs.get(e.get("rank"), []) for lb, j in places)
                 if senior and not lower:
                     say(f"the card's rank is {own['zh']}, the third rung of its ladder or higher, and no earlier entry states a lower rank: a rank is reached from one below")
@@ -1222,12 +1227,16 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
             elif k == "organization" and (atlas.cards[eid].get("state") in own_states):
                 say(f"career[{e.i}].abroad {eid} is an organisation of the person's own state: abroad is a host outside it")
 
-    # every link of an entry is to a card: a party international, or anything else without a card, is named in words
+    # every link of an entry is one the text can carry (the id grammar `loose` of schema/card.json, people.RULES["link"]) and is to a card: a party international
+    # or a bloc has a card and no link in text, and is named in words like anything without a card
     # (the site would show the brackets; verify.py refuses them in the built text, this says so before a build)
     link_any = re.compile(r"\[\[([^\[\]]+)\]\]")
     for e in es:
-        for target in sorted({t for lang in ("zh", "en") for t in link_any.findall(e.get(lang) or "")} - set(atlas.cards)):
-            say(f"career[{e.i}] links [[{target}]], which is no card: name it in words")
+        for target in sorted({t for lang in ("zh", "en") for t in link_any.findall(e.get(lang) or "")}):
+            if target not in atlas.cards:
+                say(f"career[{e.i}] links [[{target}]], which is no card: name it in words")
+            elif not re.fullmatch(schema.ids()["loose"], target):
+                say(f"career[{e.i}] links [[{target}]], a card that text does not link: name it in words")
 
     # 15. a war is named by its link, in its years
     linked_wars: set[str] = set()

@@ -224,7 +224,7 @@ detained "to the present". An entry runs to the present (–今) only if it answ
 person is in now (retired, exile, a break), or is work in a body without a card.
 A war is named by its link ([[cfl_…]], the pack lists them), never by its name in words, and only in an entry whose
 years meet the war's; in English the sentence keeps its article ("after the [[cfl_…]]"). Other states and bodies are
-named by link. A span of time (study, post, idle …) says where and what in at least 8 characters of zh; a dated turn
+named by link; a party international or a bloc (`intl:…`, `bloc:…`) may be a `body` and is named in words, never linked. A span of time (study, post, idle …) says where and what in at least 8 characters of zh; a dated turn
 in at least 4 (「加入[[pty_…]]」 is enough); the median of a person's post entries is 20 or more.
 
 LENGTH, by age in 2050 (or at death): {LENGTH}.
@@ -246,6 +246,8 @@ sick, care or sabbatical. detained: a `detained` with a post after it. exile: an
 side: a `side` that has ended, or one held now that answers no row of `posts` (the posts a card holds now beside
 its first are fixed and are not counted). forces / civil / elected are the populations the pack gives each person (civil counts everyone not
 of the forces).
+An invented early job is not the parent's trade at the parent's workplace (two reviews found that in eight of ten):
+give each a job of the place and the years, different from the next person's. Not every year away is for a newborn.
 No two of your people share a plot: not every detention is an accident, a suspension of some months and a return at
 the same grade; some end a career, some end in a court, some are never explained. Not every `care` is a father's
 stroke. Use the unit's and the office's names exactly as their cards and the other careers of the state write them
@@ -275,6 +277,9 @@ FLAVOUR for {FAMILY} (pointers, not text to copy): {FLAVOUR}
 HOW TO EDIT. In place, in your own files, one person at a time: replace the lines from `career:` to the next key of
 the same card and nothing else. Never reformat a file, never reorder cards, never touch a neighbouring card: bound
 every edit to its card (from `  - id:` to the next). Every entry is one line `      - {when: …}`.
+A few files write the old entries at four spaces (`    - {when: …}`): an edit that inserts the new career must take
+every old entry of that career out in the same step, or the file no longer reads and stops every other writer. After
+each file, load it (`.venv/bin/python -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" <file>`) before going on.
 
 SELF-CHECK, after every file and before you report (it builds nothing and writes nothing):
   .venv/bin/python pipeline/tools/people.py careers {FILES_ARGS} --quota {QUOTA_FILE} --base {BASE}
@@ -288,7 +293,8 @@ kind that has none (tier on a business post, step on the first post, line on an 
 order; a post or side before 18; a break that overlaps work; two years uncovered; a `removed` with no post ending
 then; a row of `posts` answered by no entry or by two; a rank that is no rung, or that falls without a `down` or a
 removal; a `body` that is no card, or a card of a kind a body cannot be (a person, a war), or older than the entry;
-an `abroad` that is the person's own state, a town, or missing on a `mission`; a war named in words; a commander of
+an `abroad` that is the person's own state, a town, or missing on a `mission`; a war named in words; a link to
+what is no card, or to an international or a bloc ([[intl:…]]); a commander of
 a war whose career does not link it; an honour year inside a `detained` or `idle`; an office another person holds;
 a party joined before it existed; a career too short for the age; entries too thin.
 
